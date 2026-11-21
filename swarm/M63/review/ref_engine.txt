@@ -1,0 +1,84 @@
+level 3: 16 invariant unknowns, rank 12, kernel 4 (0.0s)
+level 4: 20 invariant unknowns, rank 15, kernel 5 (0.0s)
+background through level 4: all equations of levels <= 4 hold identically (0.1s)
+q = 2[x^2]u_z = -4*h*s - 2*a3;  [x^2]u_y = a1;  [xy]u_x = -2*a2;  [x^2y]chi = h - 1/4*g - 3*a0
+levels 8, 9: symbols factored (0.2s)
+H1 at n = 9 (T(s psi) = 2 d_y Lap psi, T(g) = 0, T(kk) = 8(h+s) k_xy, background through level 4): True (0.3s)
+level-8 directions completed (0.4s)
+X0 completed: F7 has zero z-type stage-9 rows, stream compensation found, levels 7-9 linearised equations hold (1.1s)
+G: monomials outside the 12 invariant ones: []
+   (5, 0, 1): 2688*s
+   (3, 2, 1): -26880*s
+   (1, 4, 1): 13440*s
+   (3, 1, 2): 0
+   (1, 3, 2): 0
+   (3, 0, 3): 0
+   (1, 2, 3): 0
+   (1, 1, 4): 0
+   (1, 0, 5): 0
+SH: monomials outside the 12 invariant ones: []
+   (5, 0, 1): 5376*h + 2688*s
+   (3, 2, 1): -53760*h - 26880*s
+   (1, 4, 1): 26880*h + 13440*s
+   (3, 1, 2): 0
+   (1, 3, 2): 0
+   (3, 0, 3): 0
+   (1, 2, 3): 0
+   (1, 1, 4): 0
+   (1, 0, 5): 0
+SB: monomials outside the 12 invariant ones: []
+   (5, 0, 1): -336*g
+   (3, 2, 1): 0
+   (1, 4, 1): 0
+   (3, 1, 2): 0
+   (1, 3, 2): 0
+   (3, 0, 3): 0
+   (1, 2, 3): 0
+   (1, 1, 4): 0
+   (1, 0, 5): 0
+K: monomials outside the 12 invariant ones: []
+   (5, 0, 1): -1344*h^2 - 504*h*g - 6720*h*s + 1344*g*s + 2688*s^2 + 2688*a3 - 168
+   (3, 2, 1): -13440*h^2 + 5040*h*g + 13440*h*s - 13440*g*s - 26880*s^2 - 26880*a3 + 1680
+   (1, 4, 1): 20160*h^2 - 2520*h*g + 20160*h*s + 6720*g*s + 13440*s^2 + 13440*a3 - 840
+   (3, 1, 2): 6720*h
+   (1, 3, 2): -6720*h
+   (3, 0, 3): 0
+   (1, 2, 3): 0
+   (1, 1, 4): 0
+   (1, 0, 5): 0
+X0: monomials outside the 12 invariant ones: []
+   (5, 0, 1): -176736*h^3*s + 67032*h^2*g*s - 85344*h^2*s^2 + 64512*h^2*a3 - 5544*h*g^2*s + 35280*h*g*s^2 - 7392*h*g*a3 + 29568*h*s^3 + 98112*h*s*a3 - 5544*h*s + 3696*h*a1 - 336*h*a2 - 2352*g^2*s^2 - 1344*g*s^3 - 2016*g*s*a3 + 1596*g*s + 28224*s^2*a3 - 3360*s^2 + 18144*s*a0 + 2016*s*a2
+   (3, 2, 1): 557760*h^3*s - 556080*h^2*g*s + 262080*h^2*s^2 - 430080*h^2*a3 + 95760*h*g^2*s - 292320*h*g*s^2 + 100800*h*g*a3 - 188160*h*s^3 - 658560*h*s*a3 + 35280*h*s - 23520*h*a1 - 36960*h*a2 + 47040*g^2*s^2 + 26880*g*s^3 + 47040*g*s*a3 - 5880*g*s - 174720*s^2*a3 + 20160*s^2 - 20160*s*a0 - 20160*s*a2
+   (1, 4, 1): 3360*h^3*s + 130200*h^2*g*s + 3360*h^2*s^2 + 107520*h^2*a3 - 47880*h*g^2*s + 72240*h*g*s^2 - 50400*h*g*a3 + 40320*h*s^3 + 168000*h*s*a3 - 7560*h*s + 5040*h*a1 + 38640*h*a2 - 23520*g^2*s^2 - 13440*g*s^3 - 23520*g*s*a3 - 2100*g*s + 33600*s^2*a3 - 3360*s^2 - 70560*s*a0 + 10080*s*a2
+   (3, 1, 2): 47040*h^2*s + 35280*h*g*s + 80640*h*s^2 + 13440*h*a3 - 40320*s*a3 + 1680*s
+   (1, 3, 2): -20160*h^2*s - 35280*h*g*s - 26880*h*s^2 - 13440*h*a3 + 40320*s*a3 - 1680*s
+   (3, 0, 3): 2240*h*s
+   (1, 2, 3): -6720*h*s
+   (1, 1, 4): 0
+   (1, 0, 5): 0
+
+G: z^1 rows = 2688*s Re zeta^5, nothing at z^>=2                       True
+SH: z^1 rows = 5376*h + 2688*s Re zeta^5, nothing at z^>=2             True
+SB: z^1 rows = -336 g x^5, nothing at z^>=2                            True
+F8 = (2h+s) G - s SH: zero on all nine z-type rows                     True
+K: z^2 rows = 1680 h Im zeta^4 ([x^3yz^2] = 6720h, [xy^3z^2] = -6720h), nothing at z^>=3 True
+X0: [x^3 z^3] = 2240 h s                                               True
+X0: [x y^2 z^3] = -6720 h s                                            True
+X0: [x y z^4] = [x z^5] = 0                                            True
+X0: [x^3yz^2] + [xy^3z^2] = 26880 h s (h + 2s)                         True
+l1 kills G, SH, SB, K                                                  True
+l1 kills X0                                                            True
+l2 kills G, SH, SB, K                                                  True
+l2 kills X0                                                            True
+l3 kills G, SH, SB, K                                                  True
+l3 kills X0                                                            True
+l4 kills G, SH, SB, K                                                  True
+l4 kills X0                                                            True
+l5o kills G, SH, SB, K                                                 True
+l5o(X0) = Omega (result.md Sec. 5, intrinsic form), identically        True
+no z-type entry of any column depends on the 4-jet                     True
+control: F7 with the wrong ratio (2h+s) : -2s is rejected (stage-9 z-type rows do not vanish) True
+control: l5o(X0) = Omega + h s is false                                True
+control: [x^3 z^3](X0) = 2240 h s + q h s is false                     True
+control: s(x^6 y^2) (not in ker T_9) has no level-9 response           True
+ALL CHECKS PASS (2.1s)

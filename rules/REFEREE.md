@@ -34,6 +34,8 @@ Input: the lane's `swarm/<ID>/MISSION.md`, `result.md`, `NOTES.md`, its proofs a
    - **Open ends**: pending cluster requests, the smallest next steps.
    No hard length limit: write what the orchestrator and the next agents need, each thing once,
    with pointers instead of restated detail.
+5. Your own scripts and logs that the review or the graph cites go into `swarm/<ID>/review/` (committed with the
+   review; nothing over 2 MB); other scratch files stay outside the repository.
    An exploration lane (no required result) is refereed the same way for what it claims; say which of its
    observations are new.
 Later results about the lane's statements (for example cluster outcomes) are checked by a cluster-result check (below)

@@ -1,0 +1,6 @@
+(24,11,20) mod 43, core[8]: VDIM9 536 VDIMF 1  (8 s)
+(38,12,7) mod 43, core[17]: VDIM9 536 VDIMF 1  (10 s)
+(38,12,7) mod 43, core[5]: VDIM9 536 VDIMF 1  (9 s)
+(24,11,20) mod 43, core[5]: VDIM9 536 VDIMF 0  (8 s)
+MAXRSS_KB 62988 ELAPSED 35.54
+RC 0 WALL 35.545993038

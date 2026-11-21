@@ -1,4 +1,4 @@
-Last updated 2026-11-21 10:15 by the referee of M62 (Claude Opus 5.5)
+Last updated 2026-11-21 12:00 by the referee of M63 (Claude Opus 5.5)
 
 # Round 9: ideas and unexplained regularities
 
@@ -16,7 +16,9 @@ had no IDEAS.md: ideas it raised and did not follow up, and observations it coul
   stage-10 extension obstruction).
 - First test: about 40 minutes, written in the panel answer (one coefficient through the stage-9 line calculation,
   compared entry by entry with the Cartesian `phi_coeffs` on a stored invariant jet).
-- State: open. Offered to M60 as optional; "not attempted" (`swarm/M60/result.md`).
+- State: open. Offered to M60 as optional; "not attempted" (`swarm/M60/result.md`). M63 did not compute it either and
+  reads the invariant stage-10 obstruction as organised by d_z along the axis (z-exponent), not by d_x along the
+  symmetry line (`swarm/M63/result.md` Sec. 5; heuristic).
 
 ### I2. Stage-10 obstructions in the finite stage-9 algebra (source: `rounds/R8/panel/answer_astra.md` Sec. 3)
 
@@ -26,8 +28,9 @@ had no IDEAS.md: ideas it raised and did not follow up, and observations it coul
 - First test: about 45 minutes, written in the panel answer (M31's stage-pure reduction mod 65521 at (3, 5, 7) for (i)
   and at (1, 6) for (ii-a), Singular `kbase` and `reduce`).
 - State: partly explored (M51's rank modulo I_9: 7 of 14 stage-10 polynomials in I_9 at random points, the rest of
-  rank 5; M52's radical membership over the stage-9 variety); the lift to an identity, the panel's deliverable, was
-  not attempted.
+  rank 5; M52's radical membership over the stage-9 variety). M63 named the five functions on the stage-9 variety
+  ([[f306189d|Stage-10 obstruction at invariant crossing jets: five functionals (M63)]]); the lift to an identity, the
+  panel's deliverable, was not attempted.
 
 ### I3. Tangent cone along the symmetric family (source: `rounds/R8/panel/answer_opus.md` Sec. 5)
 
@@ -48,7 +51,8 @@ had no IDEAS.md: ideas it raised and did not follow up, and observations it coul
 - Idea: a criterion decidable at stage 9 that implies (i) and fails only on an explicit set, which is then closed at
   stage 10. M40's (R_A) is a candidate; it failed once, at (1, 3, 39) mod 53.
 - First test: none written down.
-- State: open.
+- State: open. M63: stage 10 itself is five explicit functions on the stage-9 cover, equivalent to stage 10 for
+  h g s != 0 (failure set empty), but as hard to decide (none is a unit; K71). A smaller criterion was not found.
 
 ### I6. M60's structural reduction (R1)-(R3) of the Q != 0 part of (AX)(i) (source: `swarm/M60/MISSION.md`, `result.md`)
 
@@ -97,6 +101,49 @@ had no IDEAS.md: ideas it raised and did not follow up, and observations it coul
   labels? Then one (AX0)(ii) export at a rational h, with `swarm/M62/chk_sing.py a1`-style checking.
 - State: open.
 
+### I15. Axis-derivative tower of the essential conditions (source: `swarm/M63/result.md` Sec. 10, I-a)
+
+- Idea: the five stage-10 functions read as axis derivatives of one essential z-free condition per stage 5-9
+  (a(l) := [x] C_1(l) gives the stage-6, 8, 10 functions a^(1)(0), a^(3)(0), a^(5)(0)). If the essential conditions
+  close up as an ODE system along the axis in finitely many functions, (i) becomes a statement about that system; if
+  not, that is why each stage adds new functions.
+- First test: identify a(l) with M37's Lemma H / Lemma C quantities at low order (is C_1 = 0 the axis lemma?).
+- State: open.
+
+### I16. The obstruction count at general (non-invariant) axis jets (source: `swarm/M63/result.md` Sec. 10, I-b)
+
+- Idea: the same bookkeeping predicts, at general axis-type stage-9 jets, 21 rows with z, 9 fibre directions of rank 7
+  and a stage-10 cokernel of 14 (5 invariant + 9 odd), and 8 new functions at stage 9. A confirmed count would carry
+  the structure to (AXG_10) / (A*_10) and to the pressure statements at stage 11.
+- First test: drop the parity restriction in `swarm/M63/review/ref_engine.py` (exact, seconds) and compute the rank
+  of the 9 fibre directions on the 21 z-rows; compare with M36's general jets or the odd rows of M40's engine.
+- State: open.
+
+### I17. (ii-a) without the row c17 and without nr2-pivots (source: `swarm/M63/result.md` Sec. 7, 10, I-c)
+
+- Idea: at s0 = 0 the five coefficient functionals [x z^5], [x y z^4], [x^3 z^3], [x y^2 z^3],
+  [x^3 y z^2] + [x y^3 z^2] of Phi_6 are necessary at every jet (exact, [[f306189d|Stage-10 obstruction at invariant
+  crossing jets: five functionals (M63)]]); export V9 plus these five from M40's model as a necessary subsystem of
+  the first target that needs neither M52's row c17 (N17) nor nr2-dependent pivots.
+- First test: the F4 cost on one of M52's lines (h0 = 1) against chart AN (629-796 s, 8.6 GB on the cluster), locally
+  in 3 GB.
+- State: open.
+
+### I18. The (transversal degree, z-exponent) bigrading as elimination weights (source: `swarm/M63/result.md` Sec. 10, I-d)
+
+- Idea: CORE10's rows core[8], core[5], core[9], core[6], core[17] have z-exponents 5, 4, 3, 2, 1 and degrees 7-11;
+  the bigrading is a candidate for the Kummer weights of K70 on CORE10.
+- First test: weights from the bigrading on one (AX)(i) line, against M60's weights (K70).
+- State: open.
+
+### I19. U3 test: CORE10's pivots against the jet-side leading coefficients (source: `swarm/M63/result.md` Sec. 10, I-e)
+
+- Idea: check that CORE10's 18 pivot monomials are products of the leading coefficients s, g, h, h s of the fibre
+  directions at stages 5-10 (ledger U3).
+- First test: the stage-L columns at L = 5..10 with `swarm/M63/review/ref_stages.py` (seconds), against
+  `rounds/R8/cluster_out/M43_CORE10/` pivots.
+- State: open.
+
 ## Unexplained regularities (ledger)
 
 ### U1. Stage 10 is generated by few functions over the stage-9 ideal (source: `swarm/M51/REVIEW.md` verdicts 4-5; `swarm/M52/result.md` Sec. 7 item 4, O1)
@@ -111,7 +158,12 @@ had no IDEAS.md: ideas it raised and did not follow up, and observations it coul
 - Why it matters: if the reason were known, stage 10 might be replaced by a few explicit functions on the stage-9
   variety, and (i) and the first target of (ii-a) might be decided structurally. A possible lead: K28 (a re-centred
   stage-10 jet is a tangent vector of the stage-9 variety).
-- State: unexplained; the same shape in (i) and (ii-a).
+- State: explained by M63 (`swarm/M63/REVIEW.md` verdicts 1-7; exact). The number of independent stage-10 functions is
+  the cokernel dimension 5 of the invariant stage-10 system, at every invariant stage-9 jet with h g s != 0: the
+  system is triangular in the z-exponent, and the five functionals are explicit ([[f306189d|Stage-10 obstruction at
+  invariant crossing jets: five functionals (M63)]]). The k-rank of a row set depends on the generating set (CORE10's
+  span and M63's F1..F5 together have dimension 6). It gives no decision (K71). Not explained: which of CORE10's 14
+  rows are redundant, and the affine factors Lq, Lq' of the exact identities (`swarm/M63/PRIOR_ART.md`).
 
 ### U2. Stage 9 fails on exceptional sets (points, curves), stage 10 repairs it, again and again (source: `knowledge/` K7; `swarm/M52/result.md` O3)
 
@@ -140,7 +192,13 @@ had no IDEAS.md: ideas it raised and did not follow up, and observations it coul
   with (16h + g) b1 = -g y2 at stage 5.
 - Why it matters: such pivots usually come from a grading or a group action; finding it could reduce a parameter, and
   would predict the split charts (M52's L) from the jet structure.
-- State: unexplained.
+- Candidate (M63, heuristic): in M40's jet model the pivots of the stage-10 free block are 2688 s, -336 g, 1680 h,
+  2240 h s (exact, [[584ee5f0|Fibre directions are triangular in the z-exponent, stages 9-11 (M63)]]). Each is the
+  leading coefficient of a constant-coefficient operator on harmonic data, built from second-jet entries (strain s,
+  2h + s, g = W(0)/2, h). At s = 0 the last two pivots become h q and Omega_0, and M52's N17 satisfies
+  nr2 N17 = const Omega_0 on V9 ([[c6e4bc52|CORE10's and M52's stage-10 rows as jet functionals (M63)]], CLAIM).
+  Test: I19.
+- State: unexplained for CORE10's pivots; a candidate source at the top stage (M63).
 
 ### U4. Real zeros of det S where stage 10 still excludes the jet (source: `swarm/M56/REVIEW.md`)
 
@@ -168,3 +226,21 @@ had no IDEAS.md: ideas it raised and did not follow up, and observations it coul
 - Why it matters: the low stages carry fewer independent conditions than labels; a structural reason (a symmetry of
   T and D at low order?) might predict which higher rows are redundant (U1) and where non-monomial factors appear (U3).
 - State: unexplained.
+
+### U7. Repeated factors of the triangular structure (source: `swarm/M63/result.md` Sec. 9-10; `swarm/M63/REVIEW.md`)
+
+- Observation: in the stage-L columns of the fibre directions (L = 9, 10, 11; exact), the non-harmonic parts carry the
+  same factors 2(h+2s) (K: z^1 rows against the z^2 pivot) and 12(h+2s) (X0: z^2 against z^3) at every stage. The
+  third-generation pivot is (8/3) h s f_xxxy. The invisible direction F8 = (chi = (2h+s) f, u = s grad f),
+  f = Im zeta^n, has no known meaning, and 2h + s = 0 is one of M40's degree-drop planes.
+- Why it matters: a hand derivation of these factors would complete the proof of the structure by hand and might show
+  a symmetry or normalisation behind F8.
+- State: unexplained.
+
+### U8. Many degenerate stage-9 fibres at small primes (source: `swarm/M63/result.md` Sec. 8; `swarm/M63/runs/e6_census_p43.txt`)
+
+- Observation: 40 of 110 random F_43-points with h0 g0 s0 != 0 had a stage-9 fibre of vdim 535/534 or a non-reduced
+  one (mod 47: 23 of 70). That is about a third, more than the four known drop planes give (about 4/p).
+- Why it matters: censuses at small primes (K54) lose a third of their points, and the drop locus may be larger than
+  known.
+- State: unexplained (not looked into).

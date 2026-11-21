@@ -1,4 +1,4 @@
-# Last updated 2026-11-20 21:50 by the referee of M52 (Claude Opus 5.5)
+# Last updated 2026-11-21 11:50 by the referee of M63 (Claude Opus 5.5)
 # Layout of the overview rendered by `swarm/sw facts render` (sections, group order, group headings, header).
 # Groups not named here are rendered at the end of the section for the kind of their facts.
 
@@ -199,6 +199,10 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
 "Q2" = [
   "8fed9423",  # Q2. Proof of (AX)
   "ae63ff29",  # Re-centring mechanism (M40 Theorem 2)
+  "d23b8cb5",  # Invariant stage 10 is the re-centring condition (M63)
+  "584ee5f0",  # Fibre directions are triangular in the z-exponent, stages 9-11 (M63)
+  "f306189d",  # Stage-10 obstruction at invariant crossing jets: five functionals (M63)
+  "c6e4bc52",  # CORE10's and M52's stage-10 rows as jet functionals (M63)
   "0e3b3ff8",  # M40 Theorem 3: (R) gives (AX)(i) and (AX)(ii-a)
   "accd84a5",  # (R): M40's stage-9 conditions (R_A), (R_B)
   "c9108d5f",  # (R) fails at exceptional parameters

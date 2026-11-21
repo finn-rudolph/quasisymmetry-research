@@ -1,4 +1,4 @@
-Last updated 2026-11-21 10:15 by the cluster-result checker of CEN3c, CEN3q, G4, G4G (Claude Opus 5.5)
+Last updated 2026-11-21 11:55 by the referee of M63 (Claude Opus 5.5)
 
 # Knowledge base: mathematics (approaches and their limits)
 
@@ -221,6 +221,23 @@ Rewrite an entry when its lesson changes; do not append updates.
   given rank C = 26, computed). E_T(R) not searched.
 - Evidence: exact (interval arithmetic on M40's model over Q, rerun) + second engine (JetSys, 2000 bits). Source:
   `swarm/M56/result.md`, `REVIEW.md`; added 2026-11-19 by the referee of M56
+
+### K71. The invariant stage-10 obstruction is explicit, but naming it does not decide (AX)(i)
+- Lesson: At invariant crossing jets the stage-L conditions are triangular in the z-exponent: the top kernel level
+  meets the rows without z, the five fibre directions reach the rows with z with rank 4 (pivots s, g, h, hs), so stage
+  10 is exactly five explicit functions on the 536-sheet stage-9 cover, four with jet-independent coefficients
+  ([[f306189d|Stage-10 obstruction at invariant crossing jets: five functionals (M63)]]). None is a unit on the cover
+  (F_p census), so (AX)(i) stays the emptiness of their common zeros on a 3-fold: the K63 elimination, not a
+  shortcut. Use the structure for meaning (CORE10's rows, M52's N17), for small necessary subsystems ((ii-a): five
+  constant-coefficient functionals at every s = 0 jet) and for counts (stage 11: 12 new functions), not as a decision
+  route. Columns of fibre directions at any stage are computed exactly in seconds (`swarm/M63/review/ref_engine.py`).
+- Scope: invariant jets at the crossing, stages 9-11, all (h, g, s) with h g s != 0 (s = 0: off Omega_0 = 0); the
+  census only at 43 and 47 (CLAIM). Not examined: the odd sector and general axis jets, pressure, the redundancy of
+  CORE10's 14 rows (Lq, Lq').
+- Evidence: exact (identities over Q, three engines: M63 REVIEW verdicts 4-7); CLAIM (census, engine matches;
+  verdicts 8-11). Source: `swarm/M63/result.md`, `swarm/M63/REVIEW.md`; added 2026-11-21 by the referee of M63
+- Reopen if: a relation among the five functions on the cover, or a grading from the (transversal degree, z-exponent)
+  structure that lowers the elimination degree on planes (`rounds/R9/IDEAS.md` I18).
 
 ## Constructions, closed lines, near-axis
 

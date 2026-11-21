@@ -1,0 +1,39 @@
+Referee of M63, 2026-11-21: reruns (commands: review/rerun.sh). Wall time, peak RSS, outcome. "identical" = the
+output equals the committed log after removing timings (diff).
+
+LANE RUNS, REPRODUCED
+e3_freeblock.py 67108859 0 0 0 1 (stage 10, h g s symbolic)   39.9 s  0.63 GB  identical to runs/e3_sym_p67108859.txt
+e3_freeblock.py 67108837 0 0 0 1                              39.9 s  0.63 GB  identical to runs/e3_sym_p67108837.txt
+e7_indep.py                                                   20.8 s  0.09 GB  identical to runs/e7_indep.txt
+e8_indep3.py 5 (seed 1)                                       74.8 s  0.10 GB  ALL CHECKS PASS at 5 points other than the
+    log's; e8_indep3.py 6 7 (88.2 s): points 0-4 identical to the committed runs/e8_indep3.txt (which has 5 points,
+    not 6; seed 7 is not recorded in the file), point 5 = (4/3, 3/2, -5) also passes
+e4_functions.py 65521 3 5 7 --save                            87.0 s  0.87 GB  identical to runs/e4_3_5_7_p65521.txt
+e5_core10_match.py (that JSON)                                11.5 s  0.25 GB  identical to runs/e5_3_5_7_p65521.txt
+e9_theta.py 65521 3 5 7                                       65.2 s  0.87 GB  identical to runs/e9_theta_3_5_7_p65521.txt
+    (the committed log also holds one `[sw]` reminder line)
+prior/chart_m52.py ... --at h0=1,g0=6 --p 65521 --out an_1_6   4.9 s  0.14 GB  an_1_6.ms byte-identical to the lane's
+    (not in git) file, sha256 1efeab7cc9025108...
+e4_functions.py 65521 1 6 0 --c 0 --save                      81.8 s  0.87 GB  identical to runs/e4_1_6_0_p65521.txt
+e10_m52_match.py an_1_6.ms (that JSON)                         9.7 s  0.04 GB  identical to runs/e10_1_6_0_p65521.txt
+
+FRESH FIBRES AND PRIMES (lane code)
+e4_functions.py 65497 61513 34525 11447 --save                97.9 s  0.87 GB  536 points in 4 orbits; rank A 7, rank [A|b]
+    8 at every orbit; F1..F5 independent of fibre and level 9; criterion = M40's rank test; no F_i vanishes
+e5_core10_match.py (that JSON)                                 8.5 s  0.09 GB  minimal polynomials of nr2 + 7 ni2 equal
+    (degree 536); F1 = -9724 core[8], F2 = 2619 core[5], F3, F4 in span CORE10, F5 not; Om*F3 in span(CORE10, F5)
+chart_m52.py ... --at h0=1,g0=7 --p 65519 --out an_1_7         4.5 s  0.14 GB  an_1_7.ms sha256 10d17bd71dff011a...
+e4_functions.py 65519 1 7 0 --c 0 --save                      74.9 s  0.87 GB  338 points in 4 orbits; rank A 7 at every
+    orbit; Omega_0 != 0 everywhere; criterion = M40's rank test
+review/e10_fresh.py an_1_7.ms (that JSON)                      9.5 s  0.04 GB  minimal polynomial of nr2 equal (degree
+    338); M52's rows not constant combinations (rank 10); c15 in span{nr2^k F_j, |k| <= 1}; N17 * nr2 = const Omega_0
+    (e10_fresh.py = e10_m52_match.py with N17 = (g0 + 4) s1v + 16 nr2 - 2 g0 - 94, M52 result.md Sec. 2, h0 = 1,
+    instead of the hard-coded g0 = 6 values)
+
+REFEREE'S OWN CHECKS
+review/ref_engine.py                                           2.1 s  0.09 GB  ALL CHECKS PASS (exact over Q, h, g, s,
+    3-jet and 4-jet symbolic; four negative controls rejected)
+review/ref_stages.py 9 10 11                                   5.1 s  0.09 GB  ALL STAGE CHECKS PASS
+review/ref_census_pts.py 43 ...                               35.5 s  0.06 GB  vdim std(I_9 + core[8]) = 1 at
+    (24,11,20); core[17] and core[5]: 1 at (38,12,7); control core[5] at (24,11,20): 0 (census hits confirmed by a
+    second method)

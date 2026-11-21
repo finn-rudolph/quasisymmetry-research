@@ -1,4 +1,4 @@
-Last updated 2026-11-21 10:15 by the referee of M62 (Claude Opus 5.5)
+Last updated 2026-11-21 11:55 by the referee of M63 (Claude Opus 5.5)
 
 # Knowledge base: index (read by every agent at start)
 
@@ -23,7 +23,7 @@ Entry format in the topic files (omit "Reopen if" when it does not apply):
     - Reopen if: <what would make the approach worth trying again>
 
 Rules: rewrite, do not append (no "Update" bullets; history is in git); change the index line with the entry; a new
-entry only when none fits (next free K71); superseded entries are deleted, with a row in `review_log.md` (reason, what
+entry only when none fits (next free K72); superseded entries are deleted, with a row in `review_log.md` (reason, what
 superseded them, the commit that still holds the text); every index line states its scope. Tags: [AX] (AX)-family incl.
 (AX0), (AX_p); [Q5] general case; [sym]; [W] closed lines; [constr]; [real]; [pressure]; [GB] Gröbner/F4; [msolve];
 [cert] over Q; [num]; [census]; [engine] second engines; [cluster]; [tool]; [brief]; [review]; [git].
@@ -124,6 +124,8 @@ superseded them, the commit that still holds the text); every index line states 
   special chart, not its generic one (K18).
 - K66 [AX][real] (AX)(i) over R: det S takes both signs on real invariant stage-9 jets (certified): no sign statement
   gives (i); (R_A) over R open with no route.
+- K71 [AX] The invariant stage-10 obstruction is five explicit functions on the stage-9 cover (triangular in the
+  z-exponent, all h g s != 0; M63, exact); none is a unit (census, CLAIM): meaning and counts, no route to (i).
 
 ## Methods and tools (`methods.md`)
 
@@ -148,7 +150,8 @@ superseded them, the commit that still holds the text); every index line states 
 - K27 [Q5] Level-L conditions on Z_(L-1) are Taylor coefficients of one function, linear in the strain (vacuum M18,
   MHS M19; proved).
 - K28 [AX] Re-centring along the axis: a stage-9 test for (i) and the nr2-half of (ii-a) (M40 Thm 2), seconds per
-  slice; fails at exceptional parameters: a filter, not an all-parameter route.
+  slice; fails at exceptional parameters: a filter, not an all-parameter route. With the whole re-centring vector it
+  is stage 10 at invariant crossing jets (M63, proved).
 - K29 [engine] Cross-check exporters by F_p spans per stage at random parameters, not by an expected linear ideal at
   a point (referee findings, M31, M34).
 - K30 [num] The surface-free test T is a necessary filter for fields without flux label; never minimise it (L1, L4).
@@ -163,7 +166,8 @@ superseded them, the commit that still holds the text); every index line states 
   second target in 155 s; the first chart did not decide planes, but decided the guard line 8h0 + g0 = 0 at stage 10
   in 12 min where the native run took 7.7 h / 172 GB).
 - K44 [msolve] msolve 0.11 `-S` does not saturate (pitfalls above).
-- K45 [AX] A solution "point" of a reduced jet model can be an affine family (pitfalls above).
+- K45 [AX] A solution "point" of a reduced jet model can be an affine family (pitfalls above); at invariant stage 9:
+  four level-8 directions of ker T_9 and one level-7 direction (M63, exact).
 - K46 [num][real] Real invariant stage-9 jets: exact Q-models at multiprecision points, Krawczyk at 2000 bits (M56).
 - K47 [num] A large root is not an escaping root: follow one root across >= 3 eps (M42, M43, M46).
 - K49 [num] Periodic linear problems: monodromy of the index-reduced ODE; find the codimension of kernels (M45).

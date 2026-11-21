@@ -1,4 +1,4 @@
-Last updated 2026-11-20 11:04 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-21 12:00 by the referee of M63 (Claude Opus 5.5)
 
 # Round 10: ideas (a note for the future; round 10 is not open)
 
@@ -16,7 +16,9 @@ from round 9.
   five independent stage-10 functions on the stage-9 variety, and ask whether they decide (AX)(i) by structure.
   Natural tools: R9 I1 (differentiate along the symmetry line), R9 I2 (the finite stage-9 algebra).
 - First test: none fixed; start from `swarm/M51/` (identities, `rank10.py`) and M50's core.
-- State: open. Model: Fable or Astra (after the usage resets).
+- State: tested by M63 (round 9; `swarm/M63/REVIEW.md`): the count is explained (triangular z-exponent structure,
+  cokernel 5 at every invariant stage-9 jet with h g s != 0, five explicit functionals; exact), and there is no
+  structural route to (i) (no functional is a unit; K71). Follow-ups: R9 IDEAS I15-I19, U7, U8.
 
 ### I8. Why is stage 10 the deciding stage? (source: R9 U2)
 

@@ -1,0 +1,46 @@
+level 3: 16 invariant unknowns, rank 12, kernel 4 (0.0s)
+level 4: 20 invariant unknowns, rank 15, kernel 5 (0.0s)
+background through level 4: all equations of levels <= 4 hold identically (0.1s)
+q = 2[x^2]u_z = -4*h*s - 2*a3;  [x^2]u_y = a1;  [xy]u_x = -2*a2;  [x^2y]chi = h - 1/4*g - 3*a0
+stage 9: free directions of level 7 (G, SH, SB, K) and 6 (X0) (0.2s)
+   12 invariant rows, 9 z-type
+   all columns supported on invariant monomials                                                 True
+   G = g(Im z^n): 8 s f_xxy z (= 1680 s Re z^4), nothing else on z-type rows                    True
+   SH = s(Re z^n): 8 (2h+s) psi_xxx z, nothing else on z-type rows                              True
+   SB = s(x^n): -g n(n-1)(n-2) x^(n-3) z (= -210 g x^4 z), nothing else                         True
+   stream formula -8(2h+s) psi_xyy - g d_x Lap2 psi on SH and SB                                True
+   (2h+s) G - s SH: zero on all z-type rows                                                     True
+   K: z^2 rows = -8 h k_xxy (k = Re z^(n-1)), nothing at z^>=3                                  True
+   X0: z^3 rows = (8/3) h s f_xxxy (f = Im z^(n-1)), nothing at z^>=4                           True
+   rank of the free block on the 9 z-type rows at a random rational point (hgs != 0): 4 -> cokernel 5
+   at s = 0 (h, g, jet random): rank 4
+   stage-9 functional [z^5] kills all five columns                                              True
+   stage-9 functional [yz^4] kills all five columns                                             True
+   stage-9 functional [x^2z^3]+[y^2z^3] kills all five columns                                  True
+   stage-9 functional [x^2yz^2]+3[y^3z^2]-12(h+2s)[x^2z^3] kills all five columns               True
+stage 10: free directions of level 8 (G, SH, SB, K) and 7 (X0) (1.6s)
+   12 invariant rows, 9 z-type
+   all columns supported on invariant monomials                                                 True
+   G = g(Im z^n): 8 s f_xxy z (= 2688 s Re z^5), nothing else on z-type rows                    True
+   SH = s(Re z^n): 8 (2h+s) psi_xxx z, nothing else on z-type rows                              True
+   SB = s(x^n): -g n(n-1)(n-2) x^(n-3) z (= -336 g x^5 z), nothing else                         True
+   stream formula -8(2h+s) psi_xyy - g d_x Lap2 psi on SH and SB                                True
+   (2h+s) G - s SH: zero on all z-type rows                                                     True
+   K: z^2 rows = -8 h k_xxy (k = Re z^(n-1)), nothing at z^>=3                                  True
+   X0: z^3 rows = (8/3) h s f_xxxy (f = Im z^(n-1)), nothing at z^>=4                           True
+   rank of the free block on the 9 z-type rows at a random rational point (hgs != 0): 4 -> cokernel 5
+   at s = 0 (h, g, jet random): rank 4
+stage 11: free directions of level 9 (G, SH, SB, K) and 8 (X0) (3.3s)
+   20 invariant rows, 16 z-type
+   all columns supported on invariant monomials                                                 True
+   G = g(Im z^n): 8 s f_xxy z (= 4032 s Re z^6), nothing else on z-type rows                    True
+   SH = s(Re z^n): 8 (2h+s) psi_xxx z, nothing else on z-type rows                              True
+   SB = s(x^n): -g n(n-1)(n-2) x^(n-3) z (= -504 g x^6 z), nothing else                         True
+   stream formula -8(2h+s) psi_xyy - g d_x Lap2 psi on SH and SB                                True
+   (2h+s) G - s SH: zero on all z-type rows                                                     True
+   K: z^2 rows = -8 h k_xxy (k = Re z^(n-1)), nothing at z^>=3                                  True
+   X0: z^3 rows = (8/3) h s f_xxxy (f = Im z^(n-1)), nothing at z^>=4                           True
+   rank of the free block on the 16 z-type rows at a random rational point (hgs != 0): 4 -> cokernel 12
+   at s = 0 (h, g, jet random): rank 4
+   X0 z^3 entries: {(4, 0, 3): '4480*h*s', (2, 2, 3): '-26880*h*s', (0, 4, 3): '4480*h*s'}
+ALL STAGE CHECKS PASS (5.1s)

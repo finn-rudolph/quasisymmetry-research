@@ -1,4 +1,4 @@
-Last updated 2026-11-21 10:15 by the cluster-result checker of CEN3c, CEN3q, G4, G4G (Claude Opus 5.5)
+Last updated 2026-11-21 11:55 by the referee of M63 (Claude Opus 5.5)
 
 # Knowledge base: ledger of attempts per open statement
 
@@ -59,6 +59,12 @@ Open: all parameters, the guard locus h0 = 0, anything over Q beyond p0.
   17-19); stage-12 plane export > 3 GB; its structural reduction (R1)-(R3) of the Q != 0 part not reached. The
   in-plane generic line closes at the same weighted degree in 9 s: the plane's cost is the second parameter, not the
   order. K63, K70; `swarm/M60/REVIEW.md`.
+- M63 (round 9): structure of stage 10 over stage 9 (ledger U1): triangular in the z-exponent, rank 7 and cokernel 5
+  at every invariant stage-9 jet with h g s != 0, five explicit functionals (four with jet-independent coefficients),
+  the same pattern at stages 9 and 11; CORE10's rows identified with them. Stopped: no single function is a unit on
+  the cover (census mod 43, 47, CLAIM), so (i) is still the common-zero emptiness of five functions on X9 (K63, K71).
+  Scope: invariant jets, all parameters (exact); census at two small primes. [[f306189d|Stage-10 obstruction at
+  invariant crossing jets: five functionals (M63)]]; `swarm/M63/REVIEW.md`.
 - X37 (round 8): formulation benchmarks for (ii-a) and (i). Stopped: the symbolic (i) plane unresolved locally.
   `swarm/X37/result.md`.
 - Guard locus h0 = 0: AXh0 (M27, ran in round 7, stage 10, 65521): no answer in 22 h at 70 GB; M31 H9 (stage 9 on
@@ -68,7 +74,8 @@ Open: all parameters, the guard locus h0 = 0, anything over Q beyond p0.
 - Not tried: CORE10's split charts or the weighted order on the cluster; a K65 certificate on a weighted line (measure
   its size). Leads: `rounds/R9/IDEAS.md` I1 (differentiate along the symmetry line), I2 (stage-10 polynomials in the
   stage-9 algebra; partly explored), I3 (tangent cone along the symmetric family), I4 (generic fibre plus special
-  lines), I5 (stage-9 criterion with a small failure set), I6 (M60's (R1)-(R3)); ledger U1, U3, U4, U5, U6.
+  lines), I5 (stage-9 criterion with a small failure set), I6 (M60's (R1)-(R3)); ledger U3, U4, U5, U6, U7 (U1
+  explained by M63).
 
 ## (AX)(ii-a) first target (no stage-10 jet with nr2 != 0), mod p and over Q
 
@@ -108,6 +115,10 @@ Pieces: the plane h0 g0 (8h0 + g0) != 0, the lines h0 = 0 and 8h0 + g0 = 0 (each
   not the plane chart B. Scope: stage 10, this formulation, msolve 0.11 DRL. Row subsets chosen at points: K19 (5).
   Untried: `rounds/R9/IDEAS.md` I11 (chart AN over F_p(h0, g0)), I12 (weighted F4). `swarm/M52/result.md`,
   `REVIEW.md`.
+- M63 (round 9): at s0 = 0 the five coefficient functionals [x z^5], [x y z^4], [x^3 z^3], [x y^2 z^3],
+  [x^3 y z^2] + [x y^3 z^2] of Phi_6 are necessary at every invariant stage-9 jet (exact); with V9 they form a necessary
+  subsystem without M52's row c17 and nr2-pivots (cost not measured: `rounds/R9/IDEAS.md` I17); M52's N17 is
+  Omega_0 / nr2 on V9 (CLAIM, two fibres on h0 = 1). Stopped: exploration lane, no decision. `swarm/M63/REVIEW.md`.
 - Over Q: nothing yet. Plan (R8 RESULTS Sec. 6): K67 on M52's charts B and AN (measure D first); K65 on h0 = 0 and
   8h0 + g0 = 0. 65519 is the second prime of every decided piece (h0 = 0 also at 32003, 8h0 + g0 = 0 also at 32009).
   Follow-up: R9 `LANES.md` A1, A4.

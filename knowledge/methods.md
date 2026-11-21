@@ -1,4 +1,4 @@
-Last updated 2026-11-21 10:15 by the cluster-result checker of CEN3c, CEN3q, G4, G4G (Claude Opus 5.5)
+Last updated 2026-11-21 11:55 by the referee of M63 (Claude Opus 5.5)
 
 # Knowledge base: methods and tools
 
@@ -158,15 +158,20 @@ header. msolve usage: `rules/LANE.md`; cluster operations: `rules/CLUSTER.md`; l
   5, M37 Prop. T). At the invariant jets of (AX) this is one test for (i) and for the nr2-half of (ii-a): the odd
   second-jet velocity (q + 4hs, -q + (g - 4h)s) must lie in Pi(y) = (dP, du11)(odd tangent space) (M40 Theorem 2).
   It decides a slice in seconds. Like any stage-L statement, it fails at exceptional parameters where stage L+1 still
-  holds (K7). Use it as a pointwise filter or a support reduction, not as an all-parameter route. Only "stage L+1 =>
-  test" is proved; re-centring along e_z sees 21 of the 28 stage-10 conditions.
+  holds (K7). Use it as a pointwise filter or a support reduction, not as an all-parameter route. With the whole
+  re-centring vector xi(y) the test is stage 10 itself at invariant crossing jets: the nine invariant stage-10
+  conditions with z are M(y) xi(y), the three without z never obstruct ([[d23b8cb5|Invariant stage 10 is the
+  re-centring condition (M63)]]); v in Pi keeps only the second-jet part (two of the five obstruction dimensions),
+  which is why it can fail where stage 10 holds.
 - Scope: M40: (R) holds with every jet transversally rigid on 20 slices (two primes). (R_B) fails at stage 9 on a curve
   E_q (degree 336 on g0 = 6; two primes, two engines); (R_A) fails at (1,3,39) mod 53 (one small prime). Stage 10
-  holds at every failure tested. Over R: real transversal rigidity is false, (R_A) open (K66).
-- Evidence: proved (implications; M32, M37, M40 refereed); CLAIM mod p (rest). Source: M32, M37, M40 `theorem.md`,
-  `swarm/M40/REVIEW.md`;
+  holds at every failure tested. Over R: real transversal rigidity is false, (R_A) open (K66). The equivalence with
+  xi(y) is proved for invariant jets at the crossing (stage 10, all parameters); at general jets re-centring along
+  e_z sees 21 of the 28 stage-10 conditions and the other 7 were not examined.
+- Evidence: proved (implications; M32, M37, M40 refereed; the equivalence: M63 REVIEW verdicts 1-2); CLAIM mod p
+  (rest). Source: M32, M37, M40 `theorem.md`, `swarm/M40/REVIEW.md`, `swarm/M63/REVIEW.md`;
   added 2026-11-18 (rounds 1-7), updated 2026-11-19 by the referee of M40; rewritten 2026-11-20 by the round-8
-  knowledge review
+  knowledge review and 2026-11-21 by the referee of M63
 
 ### K27. Stage conditions as Taylor coefficients of one function
 - Lesson: On Z_{L-1} the genuine level-L conditions are the degree-(L-4) Taylor coefficients of one explicit function
@@ -191,8 +196,14 @@ header. msolve usage: `rules/LANE.md`; cluster operations: `rules/CLUSTER.md`; l
   a check that the tested quantity does not depend on them. List the free coordinates, and repeat every pointwise rank
   test at random values of them.
 - Scope: M40 `m40_point.full_point` (default 0), and likewise M32's det M. e7_4 and e8_6 enter the columns Pp, q11,
-  o3_3. Independence of det M and Pi was checked at the orbits of 5 slices (mod 32003 and 53); it is not proved.
-- Evidence: exact mod p at sample orbits. Source: `swarm/M40/REVIEW.md`; added 2026-11-19 by the referee of M40
+  o3_3. Independence of det M and Pi was checked at the orbits of 5 slices (mod 32003 and 53); it is not proved. What
+  the five are (M63, exact, every jet with h g != 0): the four even level-8 directions of ker T_9 and one level-7
+  direction ([[584ee5f0|Fibre directions are triangular in the z-exponent, stages 9-11 (M63)]]); the stage-10
+  conditions are affine in them, and the obstruction does not depend on them ([[f306189d|Stage-10 obstruction at
+  invariant crossing jets: five functionals (M63)]]).
+- Evidence: exact mod p at sample orbits; the description exact (M63 REVIEW verdicts 6-7). Source:
+  `swarm/M40/REVIEW.md`, `swarm/M63/REVIEW.md`; added 2026-11-19 by the referee of M40; rewritten 2026-11-21 by the
+  referee of M63
 
 ## Gröbner bases, msolve, Singular
 

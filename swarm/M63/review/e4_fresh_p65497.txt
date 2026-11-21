@@ -1,0 +1,15 @@
+slice (61513,34525,11447) p=65497 chart i: ok, 536 points in 4 orbits (degrees [1, 1, 110, 424]); free ['e7_4', 'e8_0', 'e8_2', 'e8_5', 'e8_6'] (61.4s)
+orbit deg   1: rank A 7, rank [A|b] 8; F1..F5 zero: .....; independent of fibre and e9: True (l5o alone: False); Omega zero: False; criterion agrees with rank test: True (62.6s)
+orbit deg   1: rank A 7, rank [A|b] 8; F1..F5 zero: .....; independent of fibre and e9: True (l5o alone: False); Omega zero: False; criterion agrees with rank test: True (63.7s)
+orbit deg 110: rank A 7, rank [A|b] 8; F1..F5 zero: .....; independent of fibre and e9: True (l5o alone: False); Omega zero: False; criterion agrees with rank test: True (67.2s)
+orbit deg 424: rank A 7, rank [A|b] 8; F1..F5 zero: .....; independent of fibre and e9: True (l5o alone: False); Omega zero: False; criterion agrees with rank test: True (81.6s)
+points with all five F_i = 0 (stage-10 jets): 0 of 536
+F1 vanishes at 0 of the points
+F2 vanishes at 0 of the points
+F3 vanishes at 0 of the points
+F4 vanishes at 0 of the points
+F5 vanishes at 0 of the points
+saved: minimal polynomial of T = nr2 + 7 ni2 (degree 536) and F1..F5 as polynomials in T -> swarm/M63/work/F_fresh_p65497.json.out
+done (97.7s)
+MAXRSS_KB 869308 ELAPSED 97.93
+RC 0 WALL 97.935143759

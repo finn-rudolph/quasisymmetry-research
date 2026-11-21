@@ -1,4 +1,4 @@
-Last updated 2026-11-21 10:15 by the cluster-result checker of CEN3c, CEN3q, G4, G4G (Claude Opus 5.5)
+Last updated 2026-11-21 11:55 by the referee of M63 (Claude Opus 5.5)
 
 # Knowledge reviews
 
@@ -221,3 +221,14 @@ touched.
 | K7 | M | rewritten (finite-set bullet of Scope, Evidence line) | CEN3 on h0 = 0 at a third prime (65519); the eliminant's F_p-roots are exactly the census hits at 229 and 251 (completeness test passed) |
 | K62 | T | rewritten (Evidence) | G4's check and degree read and graded (CLAIM) in the M47 REVIEW addendum; "M47's REVIEW has no addendum" no longer true |
 | attempts.md | A | rewritten ((ii-a): the M41 line and "Over Q"; (AX_p): the M47 line) | CEN3 completeness and 65519; G4 and G4G graded, guard curves of G4G identified over Q and sampled |
+
+## Review of M63 (21 Nov)
+
+By the referee of M63 (`swarm/M63/REVIEW.md`, Knowledge changes). One row per entry touched.
+
+| Entry | File | Action | Reason |
+|---|---|---|---|
+| K28 | T | rewritten (Lesson, Scope, Evidence, index line) | M63: with the whole re-centring vector the test is stage 10 at invariant crossing jets (z-free conditions never obstruct; proved, M63 REVIEW verdicts 1-2); v in Pi keeps two of five obstruction dimensions |
+| K45 | T | rewritten (Scope, Evidence, index line) | M63: the five free coordinates are ker T_9 on the even level 8 (four) and one level-7 direction, at every jet with h g != 0 (exact) |
+| K71 | M | added | M63: the invariant stage-10 obstruction is five explicit functions on the stage-9 cover; none is a unit; the structure gives meaning and counts, no decision route for (AX)(i); a 2-second exact engine for column questions |
+| attempts.md | A | appended ((AX)(i) and (ii-a) first target: M63 lines) and rewritten ((AX)(i) "Not tried": U1 explained) | M63 refereed |

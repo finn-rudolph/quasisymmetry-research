@@ -1,0 +1,8 @@
+point 0: (h,g,s) = (-1,-7/3,-3/2), q = -3/2; kernel dims used: level 3: 4, level 4: 5; system 401 x 343, rank 322; non-invariant monomials zero: True; z^4, z^5 zero: True; [x^3z^3] = 2240hs: True; [xy^2z^3] = -6720hs: True; z^2 sum = 26880hs(h+2s): True; l5o = Omega: True (14.7s)
+point 1: (h,g,s) = (-9,8,3/2), q = 46; kernel dims used: level 3: 4, level 4: 5; system 401 x 343, rank 322; non-invariant monomials zero: True; z^4, z^5 zero: True; [x^3z^3] = 2240hs: True; [xy^2z^3] = -6720hs: True; z^2 sum = 26880hs(h+2s): True; l5o = Omega: True (29.3s)
+point 2: (h,g,s) = (3/5,-2,-1/2), q = -4/5; kernel dims used: level 3: 4, level 4: 5; system 401 x 343, rank 322; non-invariant monomials zero: True; z^4, z^5 zero: True; [x^3z^3] = 2240hs: True; [xy^2z^3] = -6720hs: True; z^2 sum = 26880hs(h+2s): True; l5o = Omega: True (44.3s)
+point 3: (h,g,s) = (9/5,3/2,-4/5), q = 114/25; kernel dims used: level 3: 4, level 4: 5; system 401 x 343, rank 322; non-invariant monomials zero: True; z^4, z^5 zero: True; [x^3z^3] = 2240hs: True; [xy^2z^3] = -6720hs: True; z^2 sum = 26880hs(h+2s): True; l5o = Omega: True (59.4s)
+point 4: (h,g,s) = (7/5,-3/4,-2), q = 36/5; kernel dims used: level 3: 4, level 4: 5; system 401 x 343, rank 322; non-invariant monomials zero: True; z^4, z^5 zero: True; [x^3z^3] = 2240hs: True; [xy^2z^3] = -6720hs: True; z^2 sum = 26880hs(h+2s): True; l5o = Omega: True (74.2s)
+ALL CHECKS PASS
+MAXRSS_KB 99464 ELAPSED 74.76
+RC 0 WALL 74.767589200
