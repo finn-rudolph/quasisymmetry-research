@@ -146,6 +146,19 @@ free directions in all coordinates), `e1_explore.py` (logs `runs/e1_3_5_7_p32003
    re-centring vector, and v is the image of the obstruction class under a rank-2 map Theta_y (defined where
    rank M = 28): v in Pi carries 2 of the 5 dimensions.
 
+10. **s = 0 and M52** (`e4_functions.py 65521 1 6 0 --c 0`, `e10_m52_match.py`; logs `runs/e4_1_6_0_p65521.txt`,
+    `runs/e10_1_6_0_p65521.txt`; CLAIM, one fibre). At (1,6,0), chart q != 0: the five constant functionals [xz^5],
+    [xyz^4], [x^3z^3], [xy^2z^3], [x^3yz^2] + [xy^3z^2] are fibre-independent, none vanishes on the 338 jets, rank A = 7,
+    Omega_0 != 0 everywhere, criterion = M40's rank test. Against M52's chart AN (prior/work/an_1_6.ms): the minimal
+    polynomial of nr2 over the fibre is the same (338 jets identified); M52's rows are NOT constant combinations of
+    the functionals (the chart has nr2- and s1v-dependent pivots; only c15 lies in span{nr2^k F_j, |k| <= 1}); but
+    **M52's non-unit coefficient N17 (a6v-coefficient of the dropped row c17) times nr2 is a constant multiple of
+    Omega_0 on the 338 points**: N17 is the coefficient of the last free direction in the z^1 rows at s = 0.
+11. **Decision test: single functionals** (`e6_census.py`, `runs/e6_census_p43.txt`; exact mod 43 at 70 random
+    parameter points with reduced fibres of degree 536): each of core[8], core[5], core[9], core[6], core[17] has a
+    zero on V9 at some points (3, 3, 1, 2, 1 points; about 1.6 expected for a hypersurface); never all five. So no
+    single functional is a unit on the stage-9 cover. Second prime 47 running (`runs/e6_census_p47.txt`).
+
 **H4 (hand proof of the g-term).** delta_n = g(f). Level-(n+1) response X = -(z^2/2) f_x + z m + X0 (Delta_2 m = 0,
 Delta_2 X0 = f_x), w = grad X - z R0 - (z^2/2) R1 - c(x,y), R0 = (u11 f_x + u12 f_y - (u11 x + u12 y) f_xx - (u21 x - u11 y) f_xy,
 u21 f_x - u11 f_y - (u11 x + u12 y) f_xy - (u21 x - u11 y) f_yy, -f_x), div_2 R0 = 0. Then

@@ -1,0 +1,19 @@
+slice (1,6,0) p=65521 chart A: ok, 338 points in 10 orbits (degrees [1, 1, 1, 1, 3, 4, 9, 64, 93, 161]); free ['e7_0', 'e8_0', 'e8_2', 'e8_5', 'e8_6'] (64.1s)
+orbit deg   1: rank A 7, rank [A|b] 8; F1..F5 zero: .....; independent of fibre and e9: True (l5o alone: False); Omega zero: False; criterion agrees with rank test: True (65.3s)
+orbit deg   1: rank A 7, rank [A|b] 8; F1..F5 zero: .....; independent of fibre and e9: True (l5o alone: False); Omega zero: False; criterion agrees with rank test: True (66.4s)
+orbit deg   1: rank A 7, rank [A|b] 8; F1..F5 zero: .....; independent of fibre and e9: True (l5o alone: False); Omega zero: False; criterion agrees with rank test: True (67.6s)
+orbit deg   1: rank A 7, rank [A|b] 8; F1..F5 zero: .....; independent of fibre and e9: True (l5o alone: False); Omega zero: False; criterion agrees with rank test: True (68.8s)
+orbit deg   3: rank A 7, rank [A|b] 8; F1..F5 zero: .....; independent of fibre and e9: True (l5o alone: False); Omega zero: False; criterion agrees with rank test: True (70.5s)
+orbit deg   4: rank A 7, rank [A|b] 8; F1..F5 zero: .....; independent of fibre and e9: True (l5o alone: False); Omega zero: False; criterion agrees with rank test: True (72.0s)
+orbit deg   9: rank A 7, rank [A|b] 8; F1..F5 zero: .....; independent of fibre and e9: True (l5o alone: False); Omega zero: False; criterion agrees with rank test: True (73.6s)
+orbit deg  64: rank A 7, rank [A|b] 8; F1..F5 zero: .....; independent of fibre and e9: True (l5o alone: False); Omega zero: False; criterion agrees with rank test: True (76.2s)
+orbit deg  93: rank A 7, rank [A|b] 8; F1..F5 zero: .....; independent of fibre and e9: True (l5o alone: False); Omega zero: False; criterion agrees with rank test: True (79.5s)
+orbit deg 161: rank A 7, rank [A|b] 8; F1..F5 zero: .....; independent of fibre and e9: True (l5o alone: False); Omega zero: False; criterion agrees with rank test: True (84.8s)
+points with all five F_i = 0 (stage-10 jets): 0 of 338
+F1 vanishes at 0 of the points
+F2 vanishes at 0 of the points
+F3 vanishes at 0 of the points
+F4 vanishes at 0 of the points
+F5 vanishes at 0 of the points
+saved: minimal polynomial of T = nr2 + 0 ni2 (degree 338) and F1..F5 as polynomials in T -> swarm/M63/work/F_1_6_0_p65521.json.out
+done (85.9s)

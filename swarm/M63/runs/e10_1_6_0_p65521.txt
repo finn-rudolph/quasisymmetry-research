@@ -1,0 +1,29 @@
+['VDIM 338'] Singular 9.7 s, rc 0
+minimal polynomial of nr2 over the fibre: M52 chart = M40 engine: True (degree 338)
+M52: non-zero stage-10 normal forms ['c6', 'c13', 'c14', 'c15', 'c16', 'c18', 'c23', 'c24'], rank 5
+M40: rank of the five constant functionals on the 338 points: 5
+rank(span M52 + span M40) = 10   (5 = the same space of functions)
+   [x z^5] Phi_6 in span M52: False
+   [x y z^4] Phi_6 in span M52: False
+   [x^3 z^3] Phi_6 in span M52: False
+   [x y^2 z^3] Phi_6 in span M52: False
+   [x^3 y z^2]+[x y^3 z^2] Phi_6 in span M52: False
+   c6: in span M40: False; proportional to: []
+   c13: in span M40: False; proportional to: []
+   c14: in span M40: False; proportional to: []
+   c15: in span M40: False; proportional to: []
+   c16: in span M40: False; proportional to: []
+   c18: in span M40: False; proportional to: []
+   c23: in span M40: False; proportional to: []
+   c24: in span M40: False; proportional to: []
+span{nr2^k F_j, 0 <= k <= 0} has rank 5; M52 rows inside: []
+span{nr2^k F_j, -1 <= k <= 1} has rank 15; M52 rows inside: ['c15']
+span{nr2^k F_j, -2 <= k <= 2} has rank 25; M52 rows inside: ['c15']
+span{nr2^k F_j, -3 <= k <= 3} has rank 35; M52 rows inside: ['c15']
+span{nr2^k F_j, -4 <= k <= 4} has rank 45; M52 rows inside: ['c15']
+span{nr2^k F_j, -6 <= k <= 6} has rank 65; M52 rows inside: ['c15']
+Omega_0 and N17 have no zero on the 338 points: True, True
+N17 * nr2^1 is a constant multiple of Omega_0 on the 338 points
+Omega_0 in span{nr2^k N17, |k| <= 3}: True
+N17 in span{nr2^k Omega_0, nr2^k, |k| <= 3}: True
+done (10.4s)

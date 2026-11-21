@@ -1,0 +1,9 @@
+p = 43, 110 random points with h0 g0 s0 != 0 (seed 2), 931 s
+skipped fibres (vdim != 536, not reduced, or no separating T): 40: [((39, 3, 38), ('vdim', 535)), ((26, 33, 24), ('vdim', 535)), ((35, 29, 33), ('vdim', 535)), ((16, 15, 2), ('not reduced', 11)), ((12, 21, 12), ('vdim', 534)), ((23, 24, 29), ('vdim', 535)), ((32, 18, 32), ('vdim', 535)), ((11, 40, 18), ('vdim', 535)), ((33, 36, 34), ('vdim', 535)), ((14, 32, 33), ('vdim', 535))]
+core[8]: zero somewhere on V9 at 3 of 70 points (point, number of zeros): [((24, 11, 20), 1), ((11, 36, 12), 1), ((9, 33, 33), 1)]
+core[5]: zero somewhere on V9 at 3 of 70 points (point, number of zeros): [((28, 18, 34), 1), ((38, 12, 7), 1), ((1, 19, 2), 1)]
+core[9]: zero somewhere on V9 at 1 of 70 points (point, number of zeros): [((22, 17, 17), 1)]
+core[6]: zero somewhere on V9 at 2 of 70 points (point, number of zeros): [((4, 6, 6), 1), ((12, 34, 1), 1)]
+core[17]: zero somewhere on V9 at 1 of 70 points (point, number of zeros): [((38, 12, 7), 1)]
+all five together (stage-10 jets): []
+expected number of hits per function if its zero set dominates a hypersurface: about 1.6
