@@ -1,10 +1,11 @@
-Last updated 2026-11-21 11:38 by M61 (Claude Opus 5.5)
+Last updated 2026-11-21 11:44 by M61 (Claude Opus 5.5)
 
 # M61 notes
 
-Status: step 4 calibration done (11:36). Local end-to-end test of the cluster pipeline (gen_solve + gen.sh, line
-target only) running; then register IIA10W; then step 2 (X37 / pcross on g0 = 6) and step 5.
-The default-order (2,4,1,1,2) l1 run was stopped by hand at 35 s (superseded; to rerun while the cluster runs).
+Status: cluster request IIA10W registered 11:41 (`cluster/README.md`; REQ row in rounds/R9/JOBS.md); waiting for
+SUB/OUT (`swarm/sw jobs M61`). Local: step 2 running (X37's first chart on g0 = 6, DRL 30 min then weights x2 30 min,
+`step2.sh`, 11:42-12:45); then pcross on g0 = 6 (weighted), then step 5 (c15 count on l1), then the (2,4,1,1,2)
+default-order l1 rerun for the record.
 
 ## Setup
 - Generator `chart61.py` (copy of `prior/chart61.py`, ROOT fixed, default scratch dir `$M61_SCR` or
@@ -63,6 +64,12 @@ The default-order (2,4,1,1,2) l1 run was stopped by hand at 35 s (superseded; to
   65521 (largest matrix 67572 x 71566 at weighted degree 31). Input sha256 66ed1eb5... (65521: da614562...).
   `runs/log_lANr_l1234_k48224_p65519.txt`. With chart B (the plane chart B restricted, fact ae723db4) and the same
   split (lcheck): the first target on l1 (off its guard points) mod 65521 and 65519. CLAIM (two primes).
+- 11:52 Step 2, I13: X37's first chart on g0 = 6, stage 10, DRL (input dcfdc3a9... = X37's g6_chart.ms), -t 2 -l 44
+  -m 300, 6 GB: NO ANSWER, SIGSEGV at the cap after 624 s (peak 5.7 GB); F4 degree 13, 1106 pairs left, largest
+  matrix 295352 x 490219 at degree 13 (X37's own run: 180 s cap at degree 10). `runs/log_x37_g6_L10_p65521.txt`.
+- 11:41 Pipeline test (K37): gen_solve.sh + `cluster/gen.sh` locally, line target only: generator rc 0 (core
+  f45b0a4a..., line da614562..., plane 8b94098f...), line UNIT in 279 s, 1.98 GB (`runs/pipeline_test_65521.txt`).
+  Request IIA10W registered (ASK line cut at 300 chars; the README is complete).
 - 11:36 Calibration, DRL plane chart AN (the IIA10 input fbc9658e...), same options: SIGSEGV at the 6 GB cap after
   1149 s (peak RSS 5.37 GB); 222 rounds, degree 16-18; pair list 4.8k (150 s) -> 22.4k (1124 s), growing; largest
   matrix 41101 x 342879; 14452 new elements, 10257 zero reductions; RSS ~0.27 GB per minute. Against the weighted
