@@ -1,0 +1,3 @@
+qexp swarm/M31/qexp.py sha256 8c026667df2f2b012bd7be5ed8b5b66d505f318a2a44a024ffb90b7ff4c345a6
+qexp QEng(9, sym, *-16, 0, n2zero=1): 32 conditions, stage counts {5: 0, 6: 1, 7: 5, 8: 8, 9: 18}, pending []; variables ['h0', 'a2v', 'a3v', 'a4v', 'a5v', 's1v', 's2v', 's3v', 's4v', 's5v', 'nr3', 'nr4', 'nr5', 'nr6', 'ni3', 'ni4', 'ni5', 'ni6']
+wrote /tmp/claude-1000/-home-d92-Code-mhd/67fe763b-ccb5-459c-80d4-fcdf4052e1b3/scratchpad/m62/partB/b2_iib_A_L9_qexp_fresh.json sha256 bccb797ff31c82b222ae993511ff15cb71a51772fb8f7582d8dc7a85ece206d8 (0.1s)

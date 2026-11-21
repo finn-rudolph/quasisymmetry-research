@@ -1,0 +1,10 @@
+e50 dump /tmp/claude-1000/-home-d92-Code-mhd/67fe763b-ccb5-459c-80d4-fcdf4052e1b3/scratchpad/m62/faults/dump_swap.sing sha256 e154b0651d6dce535f3992477251f2435f77c159d9f8fbf841bda18405c56f57
+qexp dump /tmp/claude-1000/-home-d92-Code-mhd/67fe763b-ccb5-459c-80d4-fcdf4052e1b3/scratchpad/m62/qexp_sym_L10.json sha256 d098f96d8717556b65133f6ef9dbb87002b455f2db300004b6cc0a25a61db206
+e50 rows 55, qexp rows 55
+  ratio qexp/e50 = 1: 52 rows
+  ratio qexp/e50 = 1*h0^1: 1 rows ['6:D[1,1,0]']
+  e50 row 11 (stage 8) has no same-stage partner left: duplicate of qexp ['7:T[0,0,3] ratio 1']
+  proportional with a NON-monomial ratio: [(8, 0, '(56)/(448*h0 - 56*g0)'), (8, 2, '(56*h0)/(448*h0 - 56*g0)')]
+e50 rows: 55, paired 53, duplicates 1, without partner [3]; qexp rows: 55, without a same-stage partner ['7:T[0,0,3]', '8:T[1,0,3]']
+A1 FLINT: FAIL
+done 5.1s

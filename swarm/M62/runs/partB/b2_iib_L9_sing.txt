@@ -1,0 +1,12 @@
+e50 dump /tmp/claude-1000/-home-d92-Code-mhd/67fe763b-ccb5-459c-80d4-fcdf4052e1b3/scratchpad/m62/partB/b2_iib_L9_e50.sing sha256 0c7f7b5fca7b29bac26da7d05300d70e8fa9908ed7eed59ddb5c243de343d7a5
+qexp dump /home/d92/Code/mhd/swarm/M31/cert/iib_L9.json sha256 e33a5917ad3c686713be82a5ed25c65d514b7726d41094f5101092ba43cf4431
+converted qexp dump -> /tmp/claude-1000/-home-d92-Code-mhd/67fe763b-ccb5-459c-80d4-fcdf4052e1b3/scratchpad/m62/partB/w_b2_iib_L9/a1_qexp_conv.sing sha256 fa4c4c9a70d98fd61e251f808cb0cba74f0ddfe6b1427fe30a5c1ef88158dadf
+Singular /tmp/claude-1000/-home-d92-Code-mhd/67fe763b-ccb5-459c-80d4-fcdf4052e1b3/scratchpad/m62/partB/w_b2_iib_L9/a1_check.sing: exit 0, 0.1s, 116 output lines, 0 error lines
+  Singular read: 0c7f7b5fca7b29bac26da7d05300d70e8fa9908ed7eed59ddb5c243de343d7a5  /tmp/claude-1000/-home-d92-Code-mhd/67fe763b-ccb5-459c-80d4-fcdf4052e1b3/scratchpad/m62/partB/b2_iib_L9_e50.sing
+  Singular read: fa4c4c9a70d98fd61e251f808cb0cba74f0ddfe6b1427fe30a5c1ef88158dadf  /tmp/claude-1000/-home-d92-Code-mhd/67fe763b-ccb5-459c-80d4-fcdf4052e1b3/scratchpad/m62/partB/w_b2_iib_L9/a1_qexp_conv.sing
+rows: e50 37 (stages {5: 1, 6: 2, 7: 8, 8: 8, 9: 18}), qexp 37; term counts read by Singular = sources: yes
+  ratio Q=m*E 1: 36 rows
+  ratio Q=m*E h0: 1 rows ['6:D[1,1,0]']
+e50 rows: 37, paired 37, duplicates 0, without partner []; qexp rows: 37, without a same-stage partner []
+A1 SINGULAR: PASS (every qexp row = term * an e50 row of the same stage; the other e50 rows are duplicates of qexp rows of lower or equal stage)
+done 0.2s

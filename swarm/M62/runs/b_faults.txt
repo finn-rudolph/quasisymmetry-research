@@ -1,0 +1,14 @@
+== fault F-B1: p0 export, the duplicate row 2 (stage 6, D[1,1,0]) changed
+row 2 (stage 6): term '-6*a2v' -> '-5*a2v'; /tmp/claude-1000/-home-d92-Code-mhd/67fe763b-ccb5-459c-80d4-fcdf4052e1b3/scratchpad/m62/partB/fB1.sing sha256 62d60100180a03c5ed56f06652a3f2ee4338b7538054a698ab3e24de28c092df
+e50 rows: 55, paired 53, duplicates 1, without partner [2]; qexp rows: 53, without a same-stage partner []
+A1 FLINT: FAIL
+e50 rows: 55, paired 53, duplicates 1, without partner [3]; qexp rows: 53, without a same-stage partner []
+A1 SINGULAR: FAIL
+== fault F-B5: h0 = 0 specialisation, row 30 changed
+row 30 (stage 9): term '-3108*g0^5*a2v*s1v' -> '-3107*g0^5*a2v*s1v'; /tmp/claude-1000/-home-d92-Code-mhd/67fe763b-ccb5-459c-80d4-fcdf4052e1b3/scratchpad/m62/partB/fB5.sing sha256 b7a62f64c300957480644b10bafb4bd947a66bddb9a1ea78a51041f6312c9992
+qexp rows specialised at h0=0: 1 become zero: ['6:D[1,1,0]']
+e50 rows: 54, paired 53, duplicates 0, without partner [30]; qexp rows: 54, without a same-stage partner ['9:D[2,0,3]']
+A1 FLINT: FAIL
+qexp rows specialised at h0=0: 1 become zero: ['6:D[1,1,0]']
+e50 rows: 54, paired 53, duplicates 0, without partner [31]; qexp rows: 55, without a same-stage partner ['9:D[2,0,3]']
+A1 SINGULAR: FAIL

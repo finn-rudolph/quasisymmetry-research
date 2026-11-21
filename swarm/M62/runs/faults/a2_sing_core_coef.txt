@@ -1,0 +1,15 @@
+read /tmp/claude-1000/-home-d92-Code-mhd/67fe763b-ccb5-459c-80d4-fcdf4052e1b3/scratchpad/m62/faults/core_coef sha256 b4b71ad289a873f057522220399adc2adaaa412911dec87e80a8d190e0061329
+read /tmp/claude-1000/-home-d92-Code-mhd/67fe763b-ccb5-459c-80d4-fcdf4052e1b3/scratchpad/m62/harm_elim.out.core.log sha256 efad8599a2e400e7da49c017da0537a1596d0574a71ba7e6f57e66fccd9e9ed0
+read /home/d92/Code/mhd/rounds/R8/cluster_out/M43_CORE10/coresym_L10.json.gz sha256 6760dd27f98399b3f26b4f9214f85a58dd462213735fbdfc1db3661bd7461063
+CORE10: stage9 5 polynomials (each in the stage10 list: True), stage10 19; e50 core 18 polynomials, stages {9: 5, 10: 13}
+converted: /tmp/claude-1000/-home-d92-Code-mhd/67fe763b-ccb5-459c-80d4-fcdf4052e1b3/scratchpad/m62/faults/w_core_coef/a2_core10_conv.sing sha256 7177ed6d3da1caeae0df5a86db1883f421ef8578102f6de338e01d732a2a6348; /tmp/claude-1000/-home-d92-Code-mhd/67fe763b-ccb5-459c-80d4-fcdf4052e1b3/scratchpad/m62/faults/w_core_coef/a2_e50core_conv.sing sha256 26ba8df5ddeda2dbf0837714bf3f5a660c648591ccc13400da376de2ea6870f1
+Singular /tmp/claude-1000/-home-d92-Code-mhd/67fe763b-ccb5-459c-80d4-fcdf4052e1b3/scratchpad/m62/faults/w_core_coef/a2_check.sing: exit 0, 1.7s, 82 output lines, 0 error lines
+  Singular read: 7177ed6d3da1caeae0df5a86db1883f421ef8578102f6de338e01d732a2a6348  /tmp/claude-1000/-home-d92-Code-mhd/67fe763b-ccb5-459c-80d4-fcdf4052e1b3/scratchpad/m62/faults/w_core_coef/a2_core10_conv.sing
+  Singular read: 26ba8df5ddeda2dbf0837714bf3f5a660c648591ccc13400da376de2ea6870f1  /tmp/claude-1000/-home-d92-Code-mhd/67fe763b-ccb5-459c-80d4-fcdf4052e1b3/scratchpad/m62/faults/w_core_coef/a2_e50core_conv.sing
+term counts read by Singular = sources: yes; stage-9 polynomials of CORE10 found in its stage-10 list: 5 of 5
+matches (e50 i -> CORE10 j (0-based), sign): 0->0(-1) 1->1(-1) 2->2(-1) 4->4(+1) 5->5(-1) 6->6(+1) 7->7(+1) 8->8(+1) 9->9(+1) 10->10(+1) 11->11(-1) 12->12(-1) 13->13(-1) 14->15(+1) 15->16(+1) 16->17(+1) 17->18(-1)
+e50 polynomials without a unique partner: [3]; CORE10 polynomials without a unique partner (0-based): [3, 14]
+C_14 - (2h0 - g0) C_2 == 0 (C_14 != 0): True
+pivots: 18 e50, 18 CORE10; same variable and stage, polynomial equal up to sign: True; signs [-1, 1, -1, -1, -1, -1, 1, 1, 1, -1, -1, 1, -1, -1, 1, 1, -1, -1]
+A2 SINGULAR: FAIL
+done 4.8s

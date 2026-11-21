@@ -1,0 +1,53 @@
+qexp QEng(10, sym, sym, 0, n2zero=0) (pivot rows taken from this call): 55 conditions, stage counts {5: 1, 6: 2, 7: 8, 8: 8, 9: 18, 10: 18}, pending [] (5.8s)
+qexp c-jet pivot rows: {5: ['T[0,1,0]', 'T[0,0,1]'], 6: ['T[1,1,0]', 'T[1,0,1]'], 7: ['T[0,3,0]', 'T[0,2,1]', 'T[0,1,2]', 'T[2,0,1]'], 8: ['T[1,3,0]', 'T[1,2,1]', 'T[1,1,2]', 'T[3,0,1]'], 9: ['T[0,3,2]', 'T[0,4,1]', 'T[0,5,0]', 'T[2,2,1]', 'T[0,1,4]', 'T[4,0,1]'], 10: ['T[1,3,2]', 'T[1,4,1]', 'T[1,5,0]', 'T[3,2,1]', 'T[1,1,4]', 'T[5,0,1]']}
+  e50 stage 5: P ['T[0,0,1]', 'T[0,1,0]'], Delta = 8294400 * h0^0 g0^0 s0^0; 1 conditions, 0.0s
+  e50 stage 6: P ['T[1,0,1]', 'T[1,1,0]'], Delta = 57600 * h0^0 g0^0 s0^0; 2 conditions, 0.0s
+  e50 stage 7: P ['T[0,1,2]', 'T[0,2,1]', 'T[0,3,0]', 'T[2,0,1]'], Delta = 11705057280000 * h0^0 g0^0 s0^0; 8 conditions, 0.1s
+  e50 stage 8: P ['T[1,1,2]', 'T[1,2,1]', 'T[1,3,0]', 'T[3,0,1]'], Delta = 105345515520000 * h0^0 g0^0 s0^0; 8 conditions, 0.6s
+  e50 stage 9: P ['T[0,1,4]', 'T[0,3,2]', 'T[0,4,1]', 'T[0,5,0]', 'T[2,2,1]', 'T[4,0,1]'], Delta = -2247279722135348576256000000 * h0^0 g0^0 s0^0; 18 conditions, 3.3s
+  e50 stage 10: P ['T[1,1,4]', 'T[1,3,2]', 'T[1,4,1]', 'T[1,5,0]', 'T[3,2,1]', 'T[5,0,1]'], Delta = -8191334587183345560453120000000 * h0^0 g0^0 s0^0; 18 conditions, 11.3s
+e50: 55 conditions, stage counts {5: 1, 6: 2, 7: 8, 8: 8, 9: 18, 10: 18}, labels [(5, 'D[0,0,1]'), (6, 'D[1,0,1]'), (6, 'D[1,1,0]'), (7, 'T[0,0,3]'), (7, 'T[2,1,0]'), (7, 'D[0,0,3]'), (7, 'D[0,1,2]'), (7, 'D[0,2,1]'), (7, 'D[0,3,0]'), (7, 'D[2,0,1]'), (7, 'D[2,1,0]'), (8, 'T[1,0,3]'), (8, 'T[3,1,0]'), (8, 'D[1,0,3]'), (8, 'D[1,1,2]'), (8, 'D[1,2,1]'), (8, 'D[1,3,0]'), (8, 'D[3,0,1]'), (8, 'D[3,1,0]'), (9, 'T[0,0,5]'), (9, 'T[0,2,3]'), (9, 'T[2,0,3]'), (9, 'T[2,1,2]'), (9, 'T[2,3,0]'), (9, 'T[4,1,0]'), (9, 'D[0,0,5]'), (9, 'D[0,1,4]'), (9, 'D[0,2,3]'), (9, 'D[0,3,2]'), (9, 'D[0,4,1]'), (9, 'D[0,5,0]'), (9, 'D[2,0,3]'), (9, 'D[2,1,2]'), (9, 'D[2,2,1]'), (9, 'D[2,3,0]'), (9, 'D[4,0,1]'), (9, 'D[4,1,0]'), (10, 'T[1,0,5]'), (10, 'T[1,2,3]'), (10, 'T[3,0,3]'), (10, 'T[3,1,2]'), (10, 'T[3,3,0]'), (10, 'T[5,1,0]'), (10, 'D[1,0,5]'), (10, 'D[1,1,4]'), (10, 'D[1,2,3]'), (10, 'D[1,3,2]'), (10, 'D[1,4,1]'), (10, 'D[1,5,0]'), (10, 'D[3,0,3]'), (10, 'D[3,1,2]'), (10, 'D[3,2,1]'), (10, 'D[3,3,0]'), (10, 'D[5,0,1]'), (10, 'D[5,1,0]')]
+wrote /tmp/claude-1000/-home-d92-Code-mhd/67fe763b-ccb5-459c-80d4-fcdf4052e1b3/scratchpad/m62/partB/b5_iia_g6_e50.sing sha256 bbea6c512d930bc7bee1dbb33bb4b13ec443869208c3f509150a26835559dada (24.3s)
+== flint vs stored iia_L10.json specialised g0=6
+e50 dump /tmp/claude-1000/-home-d92-Code-mhd/67fe763b-ccb5-459c-80d4-fcdf4052e1b3/scratchpad/m62/partB/b5_iia_g6_e50.sing sha256 bbea6c512d930bc7bee1dbb33bb4b13ec443869208c3f509150a26835559dada
+qexp dump swarm/M31/runs/iia_L10.json sha256 589e1d85a7eee1da4234d1deca1937543d27927409bc6b77512252fb5b7b1f65
+qexp rows specialised at g0=6: 0 become zero: []
+e50 rows 55, qexp rows 55
+  ratio qexp/e50 = 32: 13 rows
+  ratio qexp/e50 = 16: 9 rows
+  ratio qexp/e50 = 64: 9 rows
+  ratio qexp/e50 = 8: 7 rows
+  ratio qexp/e50 = 128: 6 rows
+  ratio qexp/e50 = 4: 3 rows ['6:D[1,0,1]', '7:D[0,2,1]', '7:D[0,3,0]']
+  ratio qexp/e50 = 2: 2 rows ['5:D[0,0,1]', '7:T[2,1,0]']
+  ratio qexp/e50 = 24: 2 rows ['7:T[0,0,3]', '7:D[0,0,3]']
+  ratio qexp/e50 = 384: 2 rows ['10:T[3,3,0]', '10:D[1,4,1]']
+  ratio qexp/e50 = 2*h0^1: 1 rows ['6:D[1,1,0]']
+  ratio qexp/e50 = 48: 1 rows ['9:T[2,3,0]']
+  proportional with a NON-monomial ratio: [(8, 0, '(32)/(64*h0 - 48)'), (8, 2, '(32*h0)/(64*h0 - 48)')]
+e50 rows: 55, paired 55, duplicates 0, without partner []; qexp rows: 55, without a same-stage partner []
+A1 FLINT: PASS (every qexp row = monomial * an e50 row of the same stage; the other e50 rows are duplicates of qexp rows of lower or equal stage)
+done 0.9s
+== Singular vs stored iia_L10.json specialised g0=6
+e50 dump /tmp/claude-1000/-home-d92-Code-mhd/67fe763b-ccb5-459c-80d4-fcdf4052e1b3/scratchpad/m62/partB/b5_iia_g6_e50.sing sha256 bbea6c512d930bc7bee1dbb33bb4b13ec443869208c3f509150a26835559dada
+qexp dump swarm/M31/runs/iia_L10.json sha256 589e1d85a7eee1da4234d1deca1937543d27927409bc6b77512252fb5b7b1f65
+converted qexp dump -> /tmp/claude-1000/-home-d92-Code-mhd/67fe763b-ccb5-459c-80d4-fcdf4052e1b3/scratchpad/m62/partB/w_b5_g6/a1_qexp_conv.sing sha256 97c5df5bb9ae7bc5215364c1be91d204d42bb170053f8c40d5060aceebca47f8
+Singular /tmp/claude-1000/-home-d92-Code-mhd/67fe763b-ccb5-459c-80d4-fcdf4052e1b3/scratchpad/m62/partB/w_b5_g6/a1_check.sing: exit 0, 0.4s, 225 output lines, 0 error lines
+  Singular read: bbea6c512d930bc7bee1dbb33bb4b13ec443869208c3f509150a26835559dada  /tmp/claude-1000/-home-d92-Code-mhd/67fe763b-ccb5-459c-80d4-fcdf4052e1b3/scratchpad/m62/partB/b5_iia_g6_e50.sing
+  Singular read: 97c5df5bb9ae7bc5215364c1be91d204d42bb170053f8c40d5060aceebca47f8  /tmp/claude-1000/-home-d92-Code-mhd/67fe763b-ccb5-459c-80d4-fcdf4052e1b3/scratchpad/m62/partB/w_b5_g6/a1_qexp_conv.sing
+qexp rows specialised at g0=6: 0 become zero: []
+rows: e50 55 (stages {5: 1, 6: 2, 7: 8, 8: 8, 9: 18, 10: 18}), qexp 55; term counts read by Singular = sources: yes
+  ratio Q=m*E 32: 13 rows
+  ratio Q=m*E 16: 9 rows
+  ratio Q=m*E 64: 9 rows
+  ratio Q=m*E 8: 7 rows
+  ratio Q=m*E 128: 6 rows
+  ratio Q=m*E 4: 3 rows ['6:D[1,0,1]', '7:D[0,2,1]', '7:D[0,3,0]']
+  ratio Q=m*E 2: 2 rows ['5:D[0,0,1]', '7:T[2,1,0]']
+  ratio Q=m*E 24: 2 rows ['7:T[0,0,3]', '7:D[0,0,3]']
+  ratio Q=m*E 384: 2 rows ['10:T[3,3,0]', '10:D[1,4,1]']
+  ratio Q=m*E 2*h0: 1 rows ['6:D[1,1,0]']
+  ratio Q=m*E 48: 1 rows ['9:T[2,3,0]']
+e50 rows: 55, paired 55, duplicates 0, without partner []; qexp rows: 55, without a same-stage partner []
+A1 SINGULAR: PASS (every qexp row = term * an e50 row of the same stage; the other e50 rows are duplicates of qexp rows of lower or equal stage)
+done 0.8s

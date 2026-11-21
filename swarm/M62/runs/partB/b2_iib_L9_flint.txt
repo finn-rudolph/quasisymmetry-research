@@ -1,0 +1,9 @@
+e50 dump /tmp/claude-1000/-home-d92-Code-mhd/67fe763b-ccb5-459c-80d4-fcdf4052e1b3/scratchpad/m62/partB/b2_iib_L9_e50.sing sha256 0c7f7b5fca7b29bac26da7d05300d70e8fa9908ed7eed59ddb5c243de343d7a5
+qexp dump /home/d92/Code/mhd/swarm/M31/cert/iib_L9.json sha256 e33a5917ad3c686713be82a5ed25c65d514b7726d41094f5101092ba43cf4431
+e50 rows 37, qexp rows 37
+  ratio qexp/e50 = 1: 36 rows
+  ratio qexp/e50 = 1*h0^1: 1 rows ['6:D[1,1,0]']
+  proportional with a NON-monomial ratio: [(8, 0, '(16)/(128*h0 - 16*g0)'), (8, 2, '(16*h0)/(128*h0 - 16*g0)')]
+e50 rows: 37, paired 37, duplicates 0, without partner []; qexp rows: 37, without a same-stage partner []
+A1 FLINT: PASS (every qexp row = monomial * an e50 row of the same stage; the other e50 rows are duplicates of qexp rows of lower or equal stage)
+done 0.1s

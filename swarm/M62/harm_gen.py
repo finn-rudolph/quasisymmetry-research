@@ -8,7 +8,9 @@ elimination of prior/harm_sym.py LineForced.run (copy of swarm/M50/e50line.py Li
 The only hook: the instance's E.raw returns the substituted raw rows (no code copied here).
 Writes the e50 conditions in e50line's .sing format (ideal RAW, intvec ST), like harm_sym.py --dump.
 
-usage: harm_gen.py L h0 g0 s0 n2zero out.sing        (h0, g0, s0: 'sym', a rational, or for g0 '*c')
+usage: harm_gen.py L h0 g0 s0 n2zero out.sing [--pivcall h0p g0p s0p]
+  (h0, g0, s0: 'sym', a rational, or for g0 '*c').  --pivcall: take the c-jet pivot rows from QEng(L, h0p, g0p, s0p,
+  n2zero) instead (for a symbolic export that a certificate specialises AFTER the elimination, e.g. h0 = 0).
 """
 import sys, os, time, hashlib
 from fractions import Fraction
@@ -21,13 +23,14 @@ import harm_sym     # noqa: E402  (LineForced)
 import e50line      # noqa: E402
 
 L, h0, g0, s0, n2, out = int(sys.argv[1]), sys.argv[2], sys.argv[3], sys.argv[4], int(sys.argv[5]), sys.argv[6]
+pc = sys.argv[sys.argv.index('--pivcall') + 1:sys.argv.index('--pivcall') + 4] if '--pivcall' in sys.argv else [h0, g0, s0]
 t0 = time.time()
-Q = harm_p0.QLog(L, h0, g0, s0, n2zero=bool(n2), verbose=False)
+Q = harm_p0.QLog(L, pc[0], pc[1], pc[2], n2zero=bool(n2), verbose=False)
 for w in range(5, L + 1):
     Q.solve_stage(w)
 piv = {w: [lab for u, lab in Q.pivlog.get(w, [])] for w in range(5, L + 1)}
-print('qexp QEng(%d, %s, %s, %s, n2zero=%d): %d conditions, stage counts %s, pending %s (%.1fs)' % (
-    L, h0, g0, s0, n2, len(Q.conditions), {w: sum(1 for c in Q.conditions if c[0] == w) for w in range(5, L + 1)},
+print('qexp QEng(%d, %s, %s, %s, n2zero=%d) (pivot rows taken from this call): %d conditions, stage counts %s, pending %s (%.1fs)' % (
+    L, pc[0], pc[1], pc[2], n2, len(Q.conditions), {w: sum(1 for c in Q.conditions if c[0] == w) for w in range(5, L + 1)},
     Q.pending, time.time() - t0), flush=True)
 print('qexp c-jet pivot rows: %s' % piv, flush=True)
 assert not Q.pending, 'pending c-jets: e50 does not implement them'
@@ -58,8 +61,8 @@ for w in sorted(conds):
     for lab, f in conds[w]:
         polys.append(e50line.sing_int_poly(f)); st.append(w)
 with open(out, 'w') as fo:
-    fo.write('// e50 conditions, QEng(%d, %s, %s, %s, n2zero=%d) specialisation, c-jet pivot rows of qexp, %d rows\n' % (
-        L, h0, g0, s0, n2, len(polys)))
+    fo.write('// e50 conditions, QEng(%d, %s, %s, %s, n2zero=%d) specialisation, c-jet pivot rows of qexp %s, %d rows\n' % (
+        L, h0, g0, s0, n2, pc, len(polys)))
     fo.write('ideal RAW =\n' + ',\n'.join(polys) + ';\n')
     fo.write('intvec ST = %s;\n' % ','.join(str(x) for x in st))
 print('e50: %d conditions, stage counts %s, labels %s' % (len(polys), {w: st.count(w) for w in sorted(set(st))},

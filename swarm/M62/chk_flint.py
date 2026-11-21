@@ -3,7 +3,7 @@ Supersedes the prior check's comparisons (prior/harm_sym.py compares in memory a
 prior/cmp_cores_prop.py reads CORE10 through M49's cache and does not compare stages).  Own text parser; CORE10 from
 the cluster file (json + gzip).  Prints the sha256 of every file it reads.
 
-(A1)  chk_flint.py a1 <e50 dump .sing> <qexp dump .json>
+(A1)  chk_flint.py a1 <e50 dump .sing> <qexp dump .json> [name=value: specialise the qexp rows, drop zero rows]
       E_i, Q_j (stage of Q_j <= stage of E_i, equal jet supports) are proportional over Q(h0, g0, s0):
       E_i c_Q(m0) - Q_j c_E(m0) == 0 for a jet monomial m0 of Q_j (c_.(m0) its coefficient, a polynomial in h0, g0, s0),
       and the ratio c_Q/c_E is a constant times a Laurent monomial in h0, g0, s0.  PASS iff every qexp row has such a
@@ -73,7 +73,7 @@ def is_mono(P):
     return len(P) == 1
 
 
-def a1(dump, qjson):
+def a1(dump, qjson, spec=None):
     print('e50 dump %s sha256 %s' % (dump, sha(dump)))
     print('qexp dump %s sha256 %s' % (qjson, sha(qjson)))
     txt = open(dump).read()
@@ -96,6 +96,13 @@ def a1(dump, qjson):
             num, _, den = v.partition('/')
             d[tuple(e)] = fmpq(int(num), int(den) if den else 1)
         Q.append(ctx.from_dict(d)); stq.append(st); labs.append(lab)
+    if spec:                                         # specialise the qexp side after its elimination (e.g. h0=0)
+        nm, val = spec.split('=')
+        Q = [F.subs({nm: fmpq(int(val))}) for F in Q]
+        keep = [j for j, F in enumerate(Q) if not F.is_zero()]
+        print('qexp rows specialised at %s: %d become zero: %s' % (spec, len(Q) - len(keep),
+                                                                  ['%d:%s' % (stq[j], labs[j]) for j in range(len(Q)) if j not in keep]))
+        Q, stq, labs = [Q[j] for j in keep], [stq[j] for j in keep], [labs[j] for j in keep]
     print('e50 rows %d, qexp rows %d' % (len(E), len(Q)), flush=True)
     npar = len(PARS)
     supp = lambda F: frozenset(tuple(m[npar:]) for m in F.monoms())
@@ -212,7 +219,7 @@ def a2(core, corelog, c10gz):
 if __name__ == '__main__':
     t0 = time.time()
     if sys.argv[1] == 'a1':
-        a1(*sys.argv[2:4])
+        a1(*sys.argv[2:4], spec=(sys.argv[4] if len(sys.argv) > 4 else None))
     else:
         a2(*sys.argv[2:5])
     print('done %.1fs' % (time.time() - t0))

@@ -5,7 +5,7 @@ core file's 'CORE <stage> <poly>' lines are only wrapped into assignments).  Sin
 this driver only writes the scripts, prints the sha256 of every file, runs Singular, scans its FULL output for errors
 ('? error', 'halt', missing DONE) and does the bookkeeping (bijection, stages, term counts against the sources).
 
-(A1)  chk_sing.py a1 <e50 dump .sing> <qexp dump .json> <workdir>
+(A1)  chk_sing.py a1 <e50 dump .sing> <qexp dump .json> <workdir> [name=value: specialise the qexp rows in Singular]
       For each e50 row E_i and qexp row Q_j with stage(Q_j) <= stage(E_i): are they related by Q_j = m E_i or
       E_i = m Q_j with m a non-zero TERM in (h0, g0, s0) only (m = lead(Q_j)/lead(E_i), then the identity
       Q_j - m E_i == 0 in Q[jets, h0, g0, s0])?  PASS iff every qexp row has such a partner of the SAME stage (one e50
@@ -50,7 +50,7 @@ def hashes_cmd(paths):
     return 'int rc = system("sh", "sha256sum %s");\n' % ' '.join("'%s'" % p for p in paths)
 
 
-def a1(dump, qjson, workdir):
+def a1(dump, qjson, workdir, spec=None):
     print('e50 dump %s sha256 %s' % (dump, TS.sha(dump)))
     print('qexp dump %s sha256 %s' % (qjson, TS.sha(qjson)))
     txt = open(dump).read()
@@ -77,6 +77,8 @@ int ne = ncols(RAW); int nq = ncols(Q); int i; int j; poly m;
 "NE " + string(ne) + " NQ " + string(nq) + " NST " + string(size(ST)) + " NSQ " + string(size(SQ));
 for (i = 1; i <= ne; i++) { "SIZEE " + string(i) + " " + string(size(RAW[i])); }
 for (j = 1; j <= nq; j++) { "SIZEQ " + string(j) + " " + string(size(Q[j])); }
+SPECLINE
+for (j = 1; j <= nq; j++) { "SIZEQS " + string(j) + " " + string(size(Q[j])); }
 for (i = 1; i <= ne; i++)
 {
   for (j = 1; j <= nq; j++)
@@ -101,6 +103,12 @@ for (i = 1; i <= ne; i++)
 "DONE";
 quit;
 '''
+    if spec:
+        nm, val = spec.split('=')
+        assert nm in PARS and re.match(r'^-?\d+$', val)
+        S = S.replace('SPECLINE', 'Q = subst(Q, %s, %s);  // the qexp rows specialised after their elimination' % (nm, val))
+    else:
+        S = S.replace('SPECLINE', '')
     out, ok = run_singular(S, workdir, 'a1_check')
     for l in out.splitlines():
         if re.match(r'^[0-9a-f]{64}  ', l):
@@ -111,10 +119,16 @@ quit;
     szq = {int(a): int(b) for a, b in re.findall(r'^SIZEQ (\d+) (\d+)$', out, re.M)}
     bad_sizes = [('E', i) for i in range(1, ne + 1) if sze.get(i) != nt_e[i - 1]] + \
                 [('Q', j) for j in range(1, nq + 1) if szq.get(j) != nt_q[j - 1]]
+    szs = {int(a): int(b) for a, b in re.findall(r'^SIZEQS (\d+) (\d+)$', out, re.M)}
+    zeroq = [j for j in range(1, nq + 1) if szs.get(j) == 0]
+    if spec:
+        print('qexp rows specialised at %s: %d become zero: %s' % (spec, len(zeroq), ['%d:%s' % (st_q[j - 1], labs[j - 1]) for j in zeroq]))
     matches = [(int(a), int(b), c, d) for a, b, c, d in re.findall(r'^MATCH (\d+) (\d+) (\S+) m=(.*)$', out, re.M)]
     rel = {(i, j): '%s %s' % (kind, mm) for i, j, kind, mm in matches}
     prim, used = {}, set()                       # one same-stage e50 partner per qexp row (first free one)
     for j in range(1, nq + 1):
+        if j in zeroq:
+            continue
         for i in range(1, ne + 1):
             if i not in used and st_e[i - 1] == st_q[j - 1] and (i, j) in rel:
                 prim[j] = i; used.add(i)
@@ -132,11 +146,11 @@ quit;
             print('  e50 row %d (stage %d) has no same-stage partner left: duplicate of qexp %s' % (
                 i, st_e[i - 1], ['%d:%s %s' % (st_q[j - 1], labs[j - 1], rel[(i, j)]) for j in js]))
     nomatch_e = [i for i, js in dup.items() if not js]
-    nomatch_q = ['%d:%s' % (st_q[j - 1], labs[j - 1]) for j in range(1, nq + 1) if j not in prim]
+    nomatch_q = ['%d:%s' % (st_q[j - 1], labs[j - 1]) for j in range(1, nq + 1) if j not in prim and j not in zeroq]
     print('e50 rows: %d, paired %d, duplicates %d, without partner %s; qexp rows: %d, without a same-stage partner %s' % (
         ne, len(prim), len(dup) - len(nomatch_e), nomatch_e, nq, nomatch_q))
-    verdict = (ok and not bad_sizes and not nomatch_e and not nomatch_q and len(prim) == nq == len(conds)
-               and ne == len(st_e))
+    verdict = (ok and not bad_sizes and not nomatch_e and not nomatch_q and len(prim) == nq - len(zeroq)
+               and nq == len(conds) and ne == len(st_e))
     print('A1 SINGULAR: %s' % ('PASS (every qexp row = term * an e50 row of the same stage; the other e50 rows are '
                                'duplicates of qexp rows of lower or equal stage)' if verdict else 'FAIL'))
     return verdict
@@ -254,7 +268,7 @@ if __name__ == '__main__':
     t0 = time.time()
     mode = sys.argv[1]
     if mode == 'a1':
-        a1(*sys.argv[2:5])
+        a1(*sys.argv[2:5], spec=(sys.argv[5] if len(sys.argv) > 5 else None))
     elif mode == 'a2':
         a2(*sys.argv[2:6])
     print('done %.1fs' % (time.time() - t0))

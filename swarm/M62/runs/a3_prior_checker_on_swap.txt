@@ -1,0 +1,22 @@
+core /tmp/claude-1000/-home-d92-Code-mhd/67fe763b-ccb5-459c-80d4-fcdf4052e1b3/scratchpad/m62/faults/core_swap sha256 14faf59b3e783be280b9bf1cc4cde721b49d59442955079aa6e5453f66b07e28
+CORE10 cache /home/d92/Code/mhd/swarm/M49/runs/core10_compact.pkl.out sha256 f1b3a2457d4bd848ffff494d3c093b5d2dd2e2fa9b5d92dd7d6c6dfe84644961 (refereed: f1b3a245...)
+this core: 18 polynomials (stages [9, 9, 9, 9, 9, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10]); CORE10: 19
+  poly 0 (stage 9, 1829 terms): proportional to CORE10 [(0, '(110592)/(-110592)')]
+  poly 1 (stage 9, 6698 terms): proportional to CORE10 [(1, '(-1270874112)/(1270874112)')]
+  poly 2 (stage 9, 1829 terms): proportional to CORE10 [(13, '(110592)/(-110592)')]
+  poly 3 (stage 9, 3301 terms): proportional to CORE10 [(3, '(-14123008)/(-14123008)')]
+  poly 4 (stage 9, 14032 terms): proportional to CORE10 [(4, '(113814536192)/(113814536192)')]
+  poly 5 (stage 10, 8349 terms): proportional to CORE10 [(5, '(4798283776)/(-4798283776)')]
+  poly 6 (stage 10, 25180 terms): proportional to CORE10 [(6, '(-37748736)/(-37748736)')]
+  poly 7 (stage 10, 4262 terms): proportional to CORE10 [(7, '(-28246016)/(-28246016)')]
+  poly 8 (stage 10, 4285 terms): proportional to CORE10 [(8, '(-25952256)/(-25952256)')]
+  poly 9 (stage 10, 14207 terms): proportional to CORE10 [(9, '(-280703795200)/(-280703795200)')]
+  poly 10 (stage 10, 10767 terms): proportional to CORE10 [(10, '(1270874112)/(1270874112)')]
+  poly 11 (stage 10, 8446 terms): proportional to CORE10 [(11, '(-5083496448)/(5083496448)')]
+  poly 12 (stage 10, 8352 terms): proportional to CORE10 [(12, '(4798283776)/(-4798283776)')]
+  poly 13 (stage 10, 783 terms): proportional to CORE10 [(2, '(-33792)/(33792)'), (14, '(-33792)/(67584*h0 - 33792*g0)')]
+  poly 14 (stage 10, 25179 terms): proportional to CORE10 [(15, '(-37748736)/(-37748736)')]
+  poly 15 (stage 10, 14032 terms): proportional to CORE10 [(16, '(113814536192)/(113814536192)')]
+  poly 16 (stage 10, 40435 terms): proportional to CORE10 [(17, '(-14495514624)/(-14495514624)')]
+  poly 17 (stage 10, 14032 terms): proportional to CORE10 [(18, '(-113814536192)/(113814536192)')]
+RESULT: 18 of 18 polynomials proportional to a CORE10 polynomial; CORE10 polynomials not hit: []; polynomials of this core not hit: []

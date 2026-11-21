@@ -1,0 +1,16 @@
+swarm/M31/runs/i3_L10.json sha256 d098f96d8717556b65133f6ef9dbb87002b455f2db300004b6cc0a25a61db206: 55 conditions
+  ROW D[1,1,0] remainder_zero 1 quotient h0
+  ROW D[0,3,0] remainder_zero 1 quotient 8*h0-g0
+  errors: 0, DONE: True
+swarm/M31/runs/iia_L10.json sha256 589e1d85a7eee1da4234d1deca1937543d27927409bc6b77512252fb5b7b1f65: 55 conditions
+  ROW D[1,1,0] remainder_zero 1 quotient h0
+  ROW D[0,3,0] remainder_zero 1 quotient 8*h0-g0
+  errors: 0, DONE: True
+swarm/M31/runs/iib_L9.json sha256 e33a5917ad3c686713be82a5ed25c65d514b7726d41094f5101092ba43cf4431: 37 conditions
+  ROW D[1,1,0] remainder_zero 1 quotient h0
+  ROW D[0,3,0] remainder_zero 1 quotient 8*h0-g0
+  errors: 0, DONE: True
+swarm/M54/runs/iib_A_L10.json sha256 0a93ee55d5da93b637364faeb5c7ebe6cd44d2285b68af7f9f9bb937e56f2384: 50 conditions
+  no D[0,0,1]
+/tmp/claude-1000/-home-d92-Code-mhd/67fe763b-ccb5-459c-80d4-fcdf4052e1b3/scratchpad/m62/partB/b1_p0_qexp_fresh.json sha256 8754e8b1831a0329ccccacf43492aa4c31a744d9d709abab0c03ee3e41e3e08b: 53 conditions
+  errors: 0, DONE: True

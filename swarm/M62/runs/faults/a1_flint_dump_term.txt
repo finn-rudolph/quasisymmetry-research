@@ -1,0 +1,9 @@
+e50 dump /tmp/claude-1000/-home-d92-Code-mhd/67fe763b-ccb5-459c-80d4-fcdf4052e1b3/scratchpad/m62/faults/dump_term.sing sha256 2feda54f623e497783d04114a0afb81110bb1e3080cdb93a4304c700f7101060
+qexp dump /tmp/claude-1000/-home-d92-Code-mhd/67fe763b-ccb5-459c-80d4-fcdf4052e1b3/scratchpad/m62/qexp_sym_L10.json sha256 d098f96d8717556b65133f6ef9dbb87002b455f2db300004b6cc0a25a61db206
+e50 rows 55, qexp rows 55
+  ratio qexp/e50 = 1: 53 rows
+  ratio qexp/e50 = 1*h0^1: 1 rows ['6:D[1,1,0]']
+  proportional with a NON-monomial ratio: [(8, 0, '(56)/(448*h0 - 56*g0)'), (8, 2, '(56*h0)/(448*h0 - 56*g0)')]
+e50 rows: 55, paired 54, duplicates 0, without partner [49]; qexp rows: 55, without a same-stage partner ['10:D[1,5,0]']
+A1 FLINT: FAIL
+done 5.1s

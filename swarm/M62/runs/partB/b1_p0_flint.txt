@@ -1,0 +1,9 @@
+e50 dump /tmp/claude-1000/-home-d92-Code-mhd/67fe763b-ccb5-459c-80d4-fcdf4052e1b3/scratchpad/m62/partB/b1_p0_e50.sing sha256 4c27e7d989b0aa72a791a08e1a2edce7cf19289a755ed03c1bf8cb6697e7f62a
+qexp dump /tmp/claude-1000/-home-d92-Code-mhd/67fe763b-ccb5-459c-80d4-fcdf4052e1b3/scratchpad/m62/partB/b1_p0_qexp_fresh.json sha256 8754e8b1831a0329ccccacf43492aa4c31a744d9d709abab0c03ee3e41e3e08b
+e50 rows 55, qexp rows 53
+  ratio qexp/e50 = 1: 53 rows
+  e50 row 2 (stage 6) has no same-stage partner left: duplicate of qexp ['5:D[0,0,1] ratio 1']
+  e50 row 8 (stage 7) has no same-stage partner left: duplicate of qexp ['5:D[0,0,1] ratio 1']
+e50 rows: 55, paired 53, duplicates 2, without partner []; qexp rows: 53, without a same-stage partner []
+A1 FLINT: PASS (every qexp row = monomial * an e50 row of the same stage; the other e50 rows are duplicates of qexp rows of lower or equal stage)
+done 0.3s
