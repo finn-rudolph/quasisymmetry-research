@@ -1,11 +1,12 @@
-Last updated 2026-11-21 11:44 by M61 (Claude Opus 5.5)
+Last updated 2026-11-21 13:17 by M61 (Claude Opus 5.5)
 
 # M61 notes
 
-Status: cluster request IIA10W registered 11:41 (`cluster/README.md`; REQ row in rounds/R9/JOBS.md); waiting for
-SUB/OUT (`swarm/sw jobs M61`). Local: step 2 running (X37's first chart on g0 = 6, DRL 30 min then weights x2 30 min,
-`step2.sh`, 11:42-12:45); then pcross on g0 = 6 (weighted), then step 5 (c15 count on l1), then the (2,4,1,1,2)
-default-order l1 rerun for the record.
+Status: (13:17, after an API-limit pause 12:08-13:15; nothing was running) cluster request IIA10W registered 11:41,
+no SUB row yet (`swarm/sw jobs M61`). Local: step 2 X37 legs done (both no answer, 11:52 and 12:05 below); pcross on
+g0 = 6 next (generated once in 109 s at 12:08: 13 polys, unknowns a2..a6, nr2, nr3, ni2, degree <= 29, pcross guards
+h0 and h0 + 40951 (= 16h0 + 6); no weight vector in 1..3 covers every unknown). Then step 5 (c15 count on l1), then
+the (2,4,1,1,2) default-order l1 rerun for the record.
 
 ## Setup
 - Generator `chart61.py` (copy of `prior/chart61.py`, ROOT fixed, default scratch dir `$M61_SCR` or
@@ -67,6 +68,10 @@ default-order l1 rerun for the record.
 - 11:52 Step 2, I13: X37's first chart on g0 = 6, stage 10, DRL (input dcfdc3a9... = X37's g6_chart.ms), -t 2 -l 44
   -m 300, 6 GB: NO ANSWER, SIGSEGV at the cap after 624 s (peak 5.7 GB); F4 degree 13, 1106 pairs left, largest
   matrix 295352 x 490219 at degree 13 (X37's own run: 180 s cap at degree 10). `runs/log_x37_g6_L10_p65521.txt`.
+- 12:05 I13 weighted: X37's chart with every unknown weight 2 (a2v 6, s1v 4, nr3 8), h0 weight 1 (sha256
+  2f694327...): pair list exploded (7k at 60 s, 26.8k at 360 s, 37k at 750 s; weighted degree 21-26, 2.7 GB):
+  stopped by hand at 755 s. `runs/log_x37_g6_L10_kx2_p65521_stopped_by_hand.txt`. In X37's chart (14 unknowns, max
+  degree 26 attained by pure h0 terms) no weight vector puts more than 4 unknowns into top forms (wsearch).
 - 11:41 Pipeline test (K37): gen_solve.sh + `cluster/gen.sh` locally, line target only: generator rc 0 (core
   f45b0a4a..., line da614562..., plane 8b94098f...), line UNIT in 279 s, 1.98 GB (`runs/pipeline_test_65521.txt`).
   Request IIA10W registered (ASK line cut at 300 chars; the README is complete).
