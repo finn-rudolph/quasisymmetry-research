@@ -1,0 +1,7 @@
+chi: degree 4, 34 terms; deg T 21, deg W 15, deg D 26 (0.1s)
+(I2) W (N.grad B - B.grad N) + (B.grad W) N == T (B x grad F): [True, True, True]
+(I3) div N == 0: True  (so W^2 div(N/W) = -N.grad W = -D)
+(I4) W (A.grad T - B.grad D) == 2 (T A.grad W - D B.grad W): True  (degree 43, 15180 terms each side)
+negative control (factor 1 instead of 2): False
+done 5.9s
+[sw] 25 min since your last sync: update swarm/M64/NOTES.md, then run  swarm/sw sync M64 <TAG> "..."
