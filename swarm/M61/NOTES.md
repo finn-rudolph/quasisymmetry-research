@@ -1,11 +1,12 @@
-Last updated 2026-11-21 14:37 by M61 (Claude Opus 5.5)
+Last updated 2026-11-21 14:52 by M61 (Claude Opus 5.5)
 
 # M61 notes
 
-Status: IIA10W SUBMITTED 13:16 by the orchestrator: jobs 29972585 (65521) and 29972586 (65519), 16 cores, 380 GB,
-25 h, mit_preemptable, gen_solve -j 16 -t 84000, out/M61/IIA10W_P (answer at the latest about 13:00 on 22 Nov unless
-preempted). Local: pcross (a2 3, nr3 3, ni2 2) on g0 = 6 running (13:42-14:02, `step2b.sh`); then step 5 (c15 count on
-l1, input `t5_l123_c15_N_k222.ms`), then the (2,4,1,1,2) default-order l1 rerun and x2 weights on h0 = 1, g0 = 6.
+Status (14:42): all local steps of the brief done (1 deliverable; 2 DEAD within budget; 3 gate passed; 4 request
+submitted; 5 measured at both primes). WAITING for IIA10W: jobs 29972585 (65521),
+29972586 (65519), running since 13:16 (16 cores, 380 GB, 25 h, msolve cap 84000 s). To continue: `swarm/sw jobs M61`
+for OUT rows; logs in `rounds/R9/cluster_out/M61_IIA10W/`; then update `result.md` Sec. 1-2 and 6 (plane `[1]` at
+both primes = stop criterion (a); NO ANSWER = (b): write the measured negative with scope) and sync.
 
 ## Setup
 - Generator `chart61.py` (copy of `prior/chart61.py`, ROOT fixed, default scratch dir `$M61_SCR` or
@@ -97,7 +98,8 @@ l1, input `t5_l123_c15_N_k222.ms`), then the (2,4,1,1,2) default-order l1 rerun 
   the informative row c15 on l1, weights (a2v, a3v, nr3) = 2 (prod 8), -l 2 exact, 65521 (input 4c66bbba...):
   NON-UNIT, vdim 31968 = 8 x 3996, in 802 s, 2.3 GB. So 3996 points of V9 over l1 meet c15 = 0: the special curve
   {(h0, g0): c15 vanishes at a point of V9} has degree about 4000 (intersection count with a generic line, with
-  multiplicity; chart N includes the chart-B points). `runs/log_t5_l123_c15_N_k222.txt`. measured (one prime).
+  multiplicity; chart N includes the chart-B points). `runs/log_t5_l123_c15_N_k222.txt`. 65519 (51e7026b...): the
+  same vdim 31968 in 812 s (`runs/log_t5_l123_c15_N_k222_p65519.txt`). measured (two primes).
 - STEP 2 RESULT (DEAD within its budget, 1.5 h): no second formulation or engine decides g0 = 6 locally at 6 GB: X37's
   first chart (DRL dies at 6 GB at 624 s, degree 13, 1106 pairs left; x2 weights explode) and pcross (two weightings,
   no answer in 20 min each). Deliverable 1 stays one engine (qexp + M52's core). The plane's cross-check will be pcross
