@@ -1,4 +1,4 @@
-Last updated 2026-11-21 15:34 by X38 (Codex)
+Last updated 2026-11-21 15:35 by X38 (Codex)
 
 # X38 working notes — closure costed, campaign registered
 
@@ -13,9 +13,14 @@ No new plane decision yet. P1 factor stage completed44.4s,584MiB: removed g^1180
 The first linear root is g=-48 and all three stripped constant rows vanish there;
 no residual factor divides any leading coefficient. Thus residuals are NOT leading
 degree-drop artefacts. Files: runs/residual_factor_2147483647.txt and exact factor
-coefficients runs/residual_2147483647.factors.txt. Next P2 factor stage (same command
-with2147483629, log runs/residual_factor_2147483629.txt,3GB/600s); then calibrate one
-linear and the largest extension factor before running the rest.
+coefficients runs/residual_2147483647.factors.txt. P2 also completed43.9s/584MiB,
+same removed multiplicities and squarefree residual degree2318, but18 irreducible
+factors (largest830); splitting differs as expected. No residual factor divides
+ANY leading coefficient at either prime. Exact full factors are recorded.
+Next active calibration (3GB/600s): `swarm/sw run X38
+swarm/X38/residual_analysis.py fibres 2147483647 --ids 1 5`, to
+runs/residual_fibre_calibration.txt: one linear factor and the largest degree1649
+extension factor. Measure before full local completion. No new cluster request.
 
 Next: factor the degree2318 residual at both primes, first measuring/gating local
 cost. Record multiplicities at g=0,6,-12 separately. Then inspect stripped fibres:
