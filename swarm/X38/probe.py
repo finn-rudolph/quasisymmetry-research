@@ -1,0 +1,190 @@
+# Last updated 2026-11-21 09:08 by X38 (Codex)
+"""X38 fixed-support experiments. Run only through swarm/sw run X38.
+
+support SYS SUPP --polyorder nat|rev|xasc|xdesc|wasc|wdesc --weights 2,4,1,3,2,1
+struct SYS SUPP STRUCT --order degasc --prime P
+series SYS STRUCT PREFIX --N N --prime P
+degree SERIES --save D.txt [--tails] [--factor]
+convert CORE.pkl OUT.json H G S   (H,G,S affine pairs, e.g. 3,0 -7,2 2,11)
+
+Support generators are permuted only for Singular, then mapped back to original
+labels. A modular core is never silently interpreted at a different prime.
+"""
+import argparse
+import datetime
+import hashlib
+import json
+import os
+import pickle
+import random
+import sys
+import time
+from fractions import Fraction
+
+sys.path.insert(0, 'swarm/M53')
+import cert_line as cl
+from singrun import run
+import numpy as np
+from flint import nmod_poly, nmod_mpoly_ctx
+
+
+def stamp():
+    return datetime.datetime.now().strftime('%Y-%m-%d %H:%M')
+
+
+def support(a):
+    S, polys = cl.load_system(a.system)
+    P = a.prime
+    assert S.get('source', {}).get('modulus', P) == P
+    names = S['vars']
+    weights = tuple(map(int, a.weights.split(','))) if a.weights else (1,) * len(names)
+    assert len(weights) == len(names)
+    perm = list(range(len(polys)))
+    def degree(i):
+        return max(sum(e) for k, e in polys[i])
+    def wdegree(i):
+        return max(sum(x*y for x, y in zip(e, weights)) for k, e in polys[i])
+    if a.polyorder == 'rev':
+        perm.reverse()
+    elif a.polyorder in ('xasc', 'xdesc', 'wasc', 'wdesc'):
+        perm.sort(key=degree if a.polyorder.startswith('x') else wdegree,
+                  reverse=a.polyorder.endswith('desc'))
+    elif a.polyorder != 'nat':
+        raise ValueError(a.polyorder)
+    t0 = random.Random(a.seed).randrange(1, P)
+    order = 'wp(%s)' % ','.join(map(str, weights)) if a.weighted else 'dp'
+    body = ['ring r=%d,(%s),%s;' % (P, ','.join(names), order), 'option(redSB);',
+            'ideal I=' + ',\n'.join(cl.sing_poly(cl.at_point_modp(polys[i], t0, P), names)
+                                    for i in perm) + ';',
+            'int tick=timer; system("--ticks-per-sec",1000); tick=timer;',
+            'matrix T=lift(I,ideal(1)); print("LIFT ms "+string(timer-tick));',
+            'int i; poly q; poly acc=0;',
+            'for(i=1;i<=nrows(T);i++){acc=acc+I[i]*T[i,1];}',
+            'print("CHECK "+string(acc));',
+            'for(i=1;i<=nrows(T);i++){q=T[i,1]; while(q!=0){'
+            'print("SUPP "+string(i)+" "+string(leadexp(q)));q=q-lead(q);}}',
+            'print("END");quit;']
+    script, out = a.support + '.sing', a.support + '.txt'
+    with open(script, 'w') as f:
+        f.write('// Last updated %s by X38 (Codex)\n' % stamp() + '\n'.join(body) + '\n')
+    rc, elapsed, peak, why = run(script, out, a.seconds, 2.7)
+    txt = open(out).read().splitlines()
+    assert 'CHECK 1' in txt and 'END' in txt and not any(l.lstrip().startswith('?') for l in txt), \
+        (rc, why, txt[:10])
+    supp = [set() for _ in polys]
+    for line in txt:
+        if line.startswith('SUPP '):
+            _, i, ex = line.split(None, 2)
+            supp[perm[int(i)-1]].add(tuple(map(int, ex.split(','))))
+    ss = [sorted(s, key=lambda e: (-sum(e), tuple(-x for x in e))) for s in supp]
+    result = dict(system_sha256=cl.sha256_file(a.system), support=ss,
+                  points=[dict(P=P,t0=t0,seconds=elapsed,peak_gb=peak)],
+                  experiment=dict(polyorder=a.polyorder, monomial_order=order, seed=a.seed))
+    json.dump(result, open(a.support, 'w'))
+    print('SUPPORT', a.polyorder, order, 'P', P, 't0', t0, 'cols', sum(map(len, ss)),
+          'per_cofactor', list(map(len, ss)), 'seconds', round(elapsed, 3),
+          'peak_gb', round(peak, 3), 'sha256', cl.sha256_file(a.support), flush=True)
+
+
+def convert(a):
+    D = pickle.load(open(a.core, 'rb'))
+    assert D['params'] == ['t','u','v']
+    P, names = D['p'], D['names']
+    jets = [n for n in names if n not in D['params']]
+    names2 = jets + ['tt', 'T']
+    C = nmod_mpoly_ctx.get(names, P, 'degrevlex')
+    C2 = nmod_mpoly_ctx.get(names2, P, 'degrevlex')
+    gens = dict(zip(names2, C2.gens()))
+    pairs = [tuple(map(Fraction, s.split(','))) for s in (a.h,a.g,a.s)]
+    line = {n: C2.constant(cl.mod_coef(b, P)) + cl.mod_coef(c, P)*gens['T']
+            for n,(b,c) in zip(D['params'], pairs)}
+    image = [line[n] if n in line else gens[n] for n in names]
+    polys = []
+    for d in D['polys']:
+        f = C.from_dict(d).compose(*image, ctx=C2)
+        polys.append({(m[-1], tuple(m[:-1])): Fraction(int(c))
+                      for m,c in zip(f.monoms(),f.coeffs())})
+    guard = line['t']*line['u']*line['v']*gens['tt']-1
+    polys.append({(m[-1],tuple(m[:-1])): Fraction(int(c))
+                  for m,c in zip(guard.monoms(),guard.coeffs())})
+    # Explicitly verify all eliminated pivot factors are only parameter monomials.
+    assert all(len(g)==1 for g in D['guards']), 'non-monomial pivot guard'
+    src = dict(modulus=P, core_sha256=cl.sha256_file(a.core),
+               line=[a.h,a.g,a.s], meta=D['meta'])
+    cl.write_system(a.output, 't', jets+['tt'], polys,
+                    ['core%d'%i for i in range(len(polys)-1)]+['guard'], src)
+    print('CONVERT', len(polys), 'polynomials', jets, 'P', P,
+          'terms',sum(map(len,polys)), 'sha256',cl.sha256_file(a.output), flush=True)
+
+
+def degree(a):
+    Z=np.load(a.series)
+    P,t0,X=int(Z['P']),int(Z['t0']),Z['ser'].astype(np.int64)
+    N,n=X.shape
+    assert n < 32768
+    M=nmod_poly([0]*N+[1],P)
+    dd=[]
+    for seed in (5,6):
+        rng=random.Random(seed)
+        w=np.array([rng.randrange(1,P) for _ in range(n)],dtype=np.int64)
+        assert n==1 or len(set(map(int,w)))>1
+        y=((X@(w>>16))%P*65536+(X@(w&65535))%P)%P
+        f=nmod_poly(list(map(int,y)),P)
+        num,den=cl.ratrec_poly(f,M,P,(N-a.margin)//2)
+        certain=den.degree()>=0 and num.degree()+den.degree()+a.margin<=N
+        print('PADE P',P,'N',N,'n',n,'seed',seed,'numerator',num.degree(),
+              'denominator',den.degree(),'certain',certain,flush=True)
+        assert certain, 'insufficient series length'
+        dd.append(den*pow(int(den.coeffs()[-1]),-1,P))
+    assert dd[0]==dd[1], 'independent projections disagree'
+    den=dd[0]
+    if a.tails:
+        maxnum=-1
+        for j in range(n):
+            q=nmod_poly(list(map(int,X[:,j])),P).mul_low(den,N)
+            assert q.degree()+a.margin<N, ('non-polynomial tail',j,q.degree(),N)
+            maxnum=max(maxnum,q.degree())
+        print('ALL_NUMERATOR_TAILS_OK',n,'maximum_degree',maxnum,flush=True)
+    D=den.compose(nmod_poly([-t0%P,1],P))
+    D=D*pow(int(D.coeffs()[-1]),-1,P)
+    if a.save:
+        with open(a.save,'w') as f:
+            f.write('Last updated %s by X38 (Codex)\nP %d\n'%(stamp(),P))
+            f.write(' '.join(map(str,map(int,D.coeffs())))+'\n')
+    print('DENOMINATOR degree',D.degree(),'sha256',
+          hashlib.sha256(str(list(map(int,D.coeffs()))).encode()).hexdigest(),flush=True)
+    if a.factor:
+        _,fs=D.factor()
+        print('FACTORS',sorted((f.degree(),e) for f,e in fs),flush=True)
+        print('ROOTS',sorted((-int(f[0])*pow(int(f[1]),-1,P)%P,e)
+                             for f,e in fs if f.degree()==1),flush=True)
+
+
+def main():
+    ap=argparse.ArgumentParser()
+    sp=ap.add_subparsers(dest='mode',required=True)
+    p=sp.add_parser('support');p.add_argument('system');p.add_argument('support')
+    p.add_argument('--polyorder',default='nat');p.add_argument('--weighted',action='store_true')
+    p.add_argument('--weights');p.add_argument('--seed',type=int,default=1)
+    p.add_argument('--seconds',type=int,default=180);p.add_argument('--prime',type=int,default=2147483647)
+    p=sp.add_parser('struct');p.add_argument('system');p.add_argument('support');p.add_argument('structure')
+    p.add_argument('--order',default='degasc');p.add_argument('--prime',type=int,default=2147483647)
+    p=sp.add_parser('series');p.add_argument('system');p.add_argument('structure');p.add_argument('prefix')
+    p.add_argument('--N',type=int,required=True);p.add_argument('--prime',type=int,default=2147483647)
+    p=sp.add_parser('degree');p.add_argument('series');p.add_argument('--save');p.add_argument('--tails',action='store_true')
+    p.add_argument('--factor',action='store_true');p.add_argument('--margin',type=int,default=20)
+    p=sp.add_parser('convert');p.add_argument('core');p.add_argument('output')
+    for x in ('h','g','s'):p.add_argument(x)
+    a=ap.parse_args()
+    print('START',stamp(),a.mode,flush=True)
+    if a.mode=='support':support(a)
+    elif a.mode=='convert':convert(a)
+    elif a.mode=='degree':degree(a)
+    else:
+        S,_=cl.load_system(a.system)
+        assert S.get('source',{}).get('modulus',a.prime)==a.prime
+        cl.PRIMES=[a.prime]
+        if a.mode=='struct':cl.struct(a.system,a.support,a.structure,a.order)
+        else:cl.series(a.system,a.structure,a.prefix,0,1,a.N,2)
+
+if __name__=='__main__':main()

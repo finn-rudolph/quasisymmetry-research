@@ -1,0 +1,8 @@
+stage 5: unknown c-jets ['cr5_0', 'ci5_0'] -> solved 2, pending []; 1 new conditions, terms [23] (0.0s)
+stage 6: unknown c-jets ['cr5_1', 'ci5_1'] -> solved 2, pending []; 2 new conditions, terms [174, 23] (0.0s)
+stage 7: unknown c-jets ['cr7_0', 'ci7_0', 'cr5_2', 'ci5_2'] -> solved 4, pending []; 8 new conditions, terms [294, 106, 475, 313, 174, 37, 612, 211] (0.1s)
+stage 8: unknown c-jets ['cr7_1', 'ci7_1', 'cr5_3', 'ci5_3'] -> solved 4, pending []; 8 new conditions, terms [1048, 637, 1718, 1086, 651, 271, 1778, 805] (0.3s)
+stage 9: unknown c-jets ['cr9_0', 'ci9_0', 'cr7_2', 'ci7_2', 'cr5_4', 'ci5_4'] -> solved 6, pending []; 18 new conditions, terms [2814, 1167, 2888, 2288, 635, 2279, 4367, 2935, 1917, 1168, 676, 279, 4853, 3005, 2379, 1065, 4870, 2391] (3.6s)
+stage 10: unknown c-jets ['cr9_1', 'ci9_1', 'cr7_3', 'ci7_3', 'cr5_5', 'ci5_5'] -> solved 6, pending []; 18 new conditions, terms [7809, 4313, 7289, 6976, 3620, 2420, 6978, 11723, 8488, 6430, 4345, 2430, 1090, 12293, 7933, 7032, 12305, 6107] (13.4s)
+stage 11: unknown c-jets ['cr11_0', 'ci11_0', 'cr9_2', 'ci9_2', 'cr7_4', 'ci7_4', 'cr5_6', 'ci5_6'] -> solved 8, pending []; 32 new conditions, terms [18279, 4331, 21414, 22478, 14323, 8068, 2030, 21443, 22536, 14318, 8055, 22444, 26861, 19749, 16768, 11240, 6922, 4458, 2464, 1090, 33013, 23045, 22616, 14345, 8385, 3722, 33013, 23042, 22624, 14323, 32960, 14280] (63.8s)
+EXPORTED L=11 (sym,sym,sym): 87 conditions, 31 variables, 91.0s -> swarm/X38/work/raw11.json
