@@ -1,13 +1,15 @@
-Last updated 2026-11-21 09:10 by X38 (Codex)
+Last updated 2026-11-21 09:13 by X38 (Codex)
 
 # X38 working notes
 
 ## RESUME HERE
 
-Status: exact raw stage-11 export complete in 91 seconds (runs/export11.txt).
-Current run: `SW_TIMEOUT=600 swarm/sw run X38 swarm/M60/core60.py
-swarm/X38/work/raw11.json 2147483647 t u v swarm/X38/work/core11.pkl --order lin
-> swarm/X38/runs/core11.txt 2>&1`; expected ~115 s, under 3 GB.
+Status: exact raw stage-11 export complete in 91 s; symbolic modular core in 81 s.
+Current run (tool session 80885): convert core11.pkl to work/l11.json, then sequential
+`SW_TIMEOUT=210 swarm/sw run X38 swarm/X38/probe.py support work/l11.json
+work/l11_ORDER.supp --polyorder ORDER --seconds 180` for nat,rev,xasc,xdesc (paths
+all prefixed swarm/X38/). Logs runs/l11_ORDER_support.txt. Each lift expected seconds,
+180 s hard internal cap, 2.7 GB RSS. No other computation running.
 Current step: measure stage-11 and reordered lift supports. Baseline from PRIOR_ART.md:
 fixed support has 6585 columns, square rank 4577; in-plane line denominator degrees
 3805 / 3751 for two orders, gcd degree 21. Existing evidence is under prior/.
@@ -38,6 +40,14 @@ algorithm variants. They do not run computations or alter files.
   in S2 is proportional to g0+4h0. This is a projection degeneracy, not yet an
   explanation of fixed-support poles. Compare full coefficient-matrix consistency
   on g0=2h0 and g0=-4h0 before calling the common factors intrinsic.
+- Complete written proofs now in theorem.md (unrefereed): C2 projection changes from
+  birational to degree two at g=-4h; C4 specializes into C1 at g=2h in weighted
+  projective space; guarded monomial rescaling preserves non-guard certificate poles;
+  rank consistency caveat; explicit counterexamples to finiteness/common-curve
+  conclusions from one affine line.
+- Implementation correction: stage11 core has modular coefficients, so all legs of
+  its calibration use the SAME prime; probe.py enforces source.modulus. Conversion
+  initially rejected flint integer exponents in JSON, fixed by explicit int casts.
 
 ## Ranked candidates (provisional, before source inspection)
 

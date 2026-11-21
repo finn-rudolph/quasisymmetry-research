@@ -1,4 +1,4 @@
-# Last updated 2026-11-21 09:08 by X38 (Codex)
+# Last updated 2026-11-21 09:12 by X38 (Codex)
 """X38 fixed-support experiments. Run only through swarm/sw run X38.
 
 support SYS SUPP --polyorder nat|rev|xasc|xdesc|wasc|wdesc --weights 2,4,1,3,2,1
@@ -89,7 +89,7 @@ def support(a):
 def convert(a):
     D = pickle.load(open(a.core, 'rb'))
     assert D['params'] == ['t','u','v']
-    P, names = D['p'], D['names']
+    P, names = int(D['p']), D['names']
     jets = [n for n in names if n not in D['params']]
     names2 = jets + ['tt', 'T']
     C = nmod_mpoly_ctx.get(names, P, 'degrevlex')
@@ -102,15 +102,15 @@ def convert(a):
     polys = []
     for d in D['polys']:
         f = C.from_dict(d).compose(*image, ctx=C2)
-        polys.append({(m[-1], tuple(m[:-1])): Fraction(int(c))
+        polys.append({(int(m[-1]), tuple(map(int,m[:-1]))): Fraction(int(c))
                       for m,c in zip(f.monoms(),f.coeffs())})
     guard = line['t']*line['u']*line['v']*gens['tt']-1
-    polys.append({(m[-1],tuple(m[:-1])): Fraction(int(c))
+    polys.append({(int(m[-1]),tuple(map(int,m[:-1]))): Fraction(int(c))
                   for m,c in zip(guard.monoms(),guard.coeffs())})
     # Explicitly verify all eliminated pivot factors are only parameter monomials.
     assert all(len(g)==1 for g in D['guards']), 'non-monomial pivot guard'
     src = dict(modulus=P, core_sha256=cl.sha256_file(a.core),
-               line=[a.h,a.g,a.s], meta=D['meta'])
+               line=[a.h,a.g,a.s], meta_description=str(D['meta']))
     cl.write_system(a.output, 't', jets+['tt'], polys,
                     ['core%d'%i for i in range(len(polys)-1)]+['guard'], src)
     print('CONVERT', len(polys), 'polynomials', jets, 'P', P,
@@ -160,6 +160,58 @@ def degree(a):
                              for f,e in fs if f.degree()==1),flush=True)
 
 
+def prune(a):
+    """Discover active canonical columns, checking the entire polynomial identity.
+
+    Samples are evidence only; final support must be checked over the function field.
+    An optional --other system is an off-line specialization with the same labels.
+    """
+    from flint import nmod_mat
+    S, polys, st, pu, ent, one, n = cl.load_struct(a.system,a.structure)
+    P=a.prime
+    assert S.get('source',{}).get('modulus',P)==P
+    if a.other:
+        S2,polys=cl.load_system(a.other)
+        assert S2['vars']==S['vars']
+        assert [p['label'] for p in S2['polys']]==[p['label'] for p in S['polys']]
+        assert S2.get('source',{}).get('modulus',P)==P
+    rowpos={tuple(e):i for i,e in enumerate(st['pivot_monomials'])}
+    active=set()
+    rng=random.Random(272+a.seed)
+    for trial in range(a.points):
+        t=rng.randrange(1,P)
+        fs=[cl.at_point_modp(f,t,P) for f in polys]
+        M=[[0]*n for _ in range(n)]
+        for c,(i,m) in enumerate(pu):
+            for e,v in fs[i].items():
+                mu=tuple(x+y for x,y in zip(m,e))
+                if mu in rowpos:
+                    M[rowpos[mu]][c]=v
+        start=time.time()
+        x=nmod_mat(M,P).solve(nmod_mat([[int(j==one)] for j in range(n)],P))
+        x=[int(x[j,0]) for j in range(n)]
+        del M
+        residual={(0,)*len(S['vars']):-1}
+        nz=[]
+        for c,((i,m),v) in enumerate(zip(pu,x)):
+            if not v:continue
+            nz.append(c);active.add(c)
+            for e,fc in fs[i].items():
+                mu=tuple(x+y for x,y in zip(m,e))
+                residual[mu]=(residual.get(mu,0)+v*fc)%P
+        bad=sum(v%P!=0 for v in residual.values())
+        print('PRUNE_SAMPLE',trial,'P',P,'t',t,'n',n,'nonzero',len(nz),
+              'full_rows',len(residual),'bad_rows',bad,'solve_seconds',round(time.time()-start,2),flush=True)
+        assert bad==0,'non-pivot coefficient equations fail'
+    supp=[[] for _ in polys]
+    for c in sorted(active):
+        i,m=pu[c];supp[i].append(m)
+    json.dump(dict(system_sha256=cl.sha256_file(a.system),support=supp,
+                   pruning=dict(source=cl.sha256_file(a.structure),points=a.points,
+                                prime=P,other=a.other)),open(a.support,'w'))
+    print('PRUNED_SUPPORT',n,'to',len(active),'per_cofactor',list(map(len,supp)),flush=True)
+
+
 def main():
     ap=argparse.ArgumentParser()
     sp=ap.add_subparsers(dest='mode',required=True)
@@ -175,11 +227,15 @@ def main():
     p.add_argument('--factor',action='store_true');p.add_argument('--margin',type=int,default=20)
     p=sp.add_parser('convert');p.add_argument('core');p.add_argument('output')
     for x in ('h','g','s'):p.add_argument(x)
+    p=sp.add_parser('prune');p.add_argument('system');p.add_argument('structure');p.add_argument('support')
+    p.add_argument('--other');p.add_argument('--points',type=int,default=2)
+    p.add_argument('--seed',type=int,default=1);p.add_argument('--prime',type=int,default=2147483647)
     a=ap.parse_args()
     print('START',stamp(),a.mode,flush=True)
     if a.mode=='support':support(a)
     elif a.mode=='convert':convert(a)
     elif a.mode=='degree':degree(a)
+    elif a.mode=='prune':prune(a)
     else:
         S,_=cl.load_system(a.system)
         assert S.get('source',{}).get('modulus',a.prime)==a.prime
