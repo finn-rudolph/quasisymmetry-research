@@ -1,0 +1,47 @@
+2026-11-21 14:24:35 RING Q,R,zz
+2026-11-21 14:24:35 stage 9 kernel 5 new_generators 5 cumulative 5
+2026-11-21 14:24:35 stage 10 kernel 5 new_generators 5 cumulative 10
+2026-11-21 14:24:35 stage 11 kernel 12 new_generators 2 cumulative 12
+2026-11-21 14:24:35 stage 12 kernel 12 new_generators 2 cumulative 14
+2026-11-21 14:24:35 stage 13 kernel 21 new_generators 0 cumulative 14
+2026-11-21 14:24:35 stage 14 kernel 21 new_generators 0 cumulative 14
+2026-11-21 14:24:35 stage 15 kernel 32 new_generators 0 cumulative 14
+2026-11-21 14:24:35 stage 16 kernel 32 new_generators 0 cumulative 14
+2026-11-21 14:24:35 stage 17 kernel 45 new_generators 0 cumulative 14
+2026-11-21 14:24:35 stage 18 kernel 45 new_generators 0 cumulative 14
+2026-11-21 14:24:35 stage 19 kernel 60 new_generators 0 cumulative 14
+2026-11-21 14:24:35 stage 20 kernel 60 new_generators 0 cumulative 14
+2026-11-21 14:24:35 stage 21 kernel 77 new_generators 0 cumulative 14
+2026-11-21 14:24:35 stage 22 kernel 77 new_generators 0 cumulative 14
+2026-11-21 14:24:35 stage 23 kernel 96 new_generators 0 cumulative 14
+2026-11-21 14:24:35 stage 24 kernel 96 new_generators 0 cumulative 14
+2026-11-21 14:24:35 stage 25 kernel 117 new_generators 0 cumulative 14
+2026-11-21 14:24:35 stage 26 kernel 117 new_generators 0 cumulative 14
+2026-11-21 14:24:36 stage 27 kernel 140 new_generators 0 cumulative 14
+2026-11-21 14:24:36 stage 28 kernel 140 new_generators 0 cumulative 14
+2026-11-21 14:24:36 stage 29 kernel 165 new_generators 0 cumulative 14
+2026-11-21 14:24:36 stage 30 kernel 165 new_generators 0 cumulative 14
+2026-11-21 14:24:36 RING Q,R,zz,yz
+2026-11-21 14:24:36 stage 9 kernel 5 new_generators 5 cumulative 5
+2026-11-21 14:24:36 stage 10 kernel 5 new_generators 5 cumulative 10
+2026-11-21 14:24:36 stage 11 kernel 12 new_generators 1 cumulative 11
+2026-11-21 14:24:36 stage 12 kernel 12 new_generators 1 cumulative 12
+2026-11-21 14:24:36 stage 13 kernel 21 new_generators 0 cumulative 12
+2026-11-21 14:24:36 stage 14 kernel 21 new_generators 0 cumulative 12
+2026-11-21 14:24:36 stage 15 kernel 32 new_generators 0 cumulative 12
+2026-11-21 14:24:36 stage 16 kernel 32 new_generators 0 cumulative 12
+2026-11-21 14:24:36 stage 17 kernel 45 new_generators 0 cumulative 12
+2026-11-21 14:24:36 stage 18 kernel 45 new_generators 0 cumulative 12
+2026-11-21 14:24:36 stage 19 kernel 60 new_generators 0 cumulative 12
+2026-11-21 14:24:36 stage 20 kernel 60 new_generators 0 cumulative 12
+2026-11-21 14:24:36 stage 21 kernel 77 new_generators 0 cumulative 12
+2026-11-21 14:24:36 stage 22 kernel 77 new_generators 0 cumulative 12
+2026-11-21 14:24:37 stage 23 kernel 96 new_generators 0 cumulative 12
+2026-11-21 14:24:37 stage 24 kernel 96 new_generators 0 cumulative 12
+2026-11-21 14:24:37 stage 25 kernel 117 new_generators 0 cumulative 12
+2026-11-21 14:24:37 stage 26 kernel 117 new_generators 0 cumulative 12
+2026-11-21 14:24:37 stage 27 kernel 140 new_generators 0 cumulative 12
+2026-11-21 14:24:37 stage 28 kernel 140 new_generators 0 cumulative 12
+2026-11-21 14:24:38 stage 29 kernel 165 new_generators 0 cumulative 12
+2026-11-21 14:24:38 stage 30 kernel 165 new_generators 0 cumulative 12
+2026-11-21 14:24:38 DONE

@@ -1,4 +1,4 @@
-Last updated 2026-11-21 14:20 by X39 (Codex)
+Last updated 2026-11-21 14:25 by X39 (Codex)
 
 # The crossing obstruction tower: what differentiation does
 
@@ -165,6 +165,57 @@ Thus simply taking admissible x,xx,yy,yz,zz derivatives never completes the
 generic frozen tower in finitely many stages, if (CF) holds universally. This
 does not rule out mixed derivative combinations, a moving connection, or finite
 nonlinear differential closure.
+
+## 4a. Mixed operators restore finite generation (hand proof, conditional on CF)
+
+There is a positive answer in the frozen model after choosing the operators
+correctly. Define constant-coefficient operators
+
+    Q = g d_xx + v d_yy,     R = (d_xx+d_yy)^2,     W = d_zz.
+
+All three preserve the annihilator tower. For Q the defects in (D) cancel:
+`g(2m beta)+v(-6mgP)=0`. For R, direct calculation gives
+`Delta_2^2 D_m=8t z d_yy R_m`, which lies in the harmonic A-column;
+`Delta_2^2 C_m=0`; A maps to zero and B to the lower B-column.
+W was already handled. The yz operator can also be included.
+
+Freeze the low jet over a characteristic-zero field k, assume hgs != 0 and
+**h != s**, and identify coefficient functionals with polynomials in dual
+variables xi,eta,zeta by dividing each monomial weight by its factorial. Then
+derivative lift is ordinary multiplication. Let
+
+    q=g xi^2+v eta^2,   r=(xi^2+eta^2)^2,   w=zeta^2,
+    S=k[q,r,w].
+
+The polynomial ring k[xi,eta,zeta] is finite over S. To prove this, adjoin
+b=xi^2+eta^2, which is integral since b^2=r. Then
+
+    xi^2=(q-v b)/(g-v),  eta^2=(g b-q)/(g-v),  zeta^2=w,
+
+where g-v=4(h-s) != 0. Each dual variable is integral over S[b], so adjoining
+them produces a finite S-module. The direct sum K of the homogeneous K_L for
+L>=9 is an S-submodule of this finite module, by the three operator identities.
+S is Noetherian, hence K is finitely generated over S.
+
+This proves **finite generation of the canonical frozen model for hgs(h-s)!=0**,
+without claiming six generators, a uniform degree bound, or nonlinear closure.
+For the actual PDE tower it is conditional on the all-stage formula (CF).
+The guard h=s belongs to this proof of finiteness, not to M63's image rank.
+
+A small exact model experiment (`model_generators.py`, `runs/model_generators.txt`)
+at h,g,s=(2,3,5), alpha=7 finds the following minimal graded counts **through
+stage 30**. These are counts over the named fixed operator rings, not universal
+counts of essential nonlinear conditions:
+
+| Ring of lifts | New seeds at stages 9,10,11,12 | New seeds at stages 13--30 |
+|---|---|---|
+| Q,R,zz | 5,5,2,2 (total 14) | zero |
+| Q,R,zz,yz | 5,5,1,1 (total 12) | zero |
+
+All chosen lifts are checked to annihilate the model image. A degree bound or
+a presentation of the module would be needed to certify that these lists are
+complete beyond stage 30. This is a concrete finite algebra problem, much
+smaller than the nonlinear common-zero question of AX.
 
 ## 5. The exact stage-9/10 defect
 

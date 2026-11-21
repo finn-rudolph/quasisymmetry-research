@@ -1,4 +1,4 @@
-# Last updated 2026-11-21 14:18 by X39 (Codex)
+# Last updated 2026-11-21 14:25 by X39 (Codex)
 """Test a four-column canonical image and factor degree-to-degree defects.
 Run: swarm/sw run X39 swarm/X39/canonical.py [maxstage].
 Exact identities with h,g,s and the low jet symbolic; uses the referee engine.
@@ -28,6 +28,29 @@ for L in range(9,Lmax+1):
     def q(nam,a,j,c): return cv(cols[nam].get((a,j,c),E.ZERO))
     px=q('X0',m,0,3)
     pk=q('K',m,1,2)/(m+1)
+    # Check the entire triangular shape, not merely chosen low-z coefficients.
+    assert simp(px-sp.Rational(8,3)*h*s*(m+4)*(m+3)*(m+2)*(m+1))==0
+    assert simp(pk-8*h*(m+4)*(m+3)*(m+2))==0
+    for name in E.DIRS:
+        for (a0,j,zpow),entry in cols[name].items():
+            if zpow==0: continue
+            val=cv(entry)
+            if name in ('G','SH'):
+                want=q(name,m+2,0,1)*(-1)**(j//2)*b(m+2,j) if zpow==1 and j%2==0 else 0
+                assert simp(val-want)==0
+            elif name=='SB':
+                assert zpow==1 and j==0
+            elif name=='K':
+                assert zpow<=2
+                if zpow==2: assert simp(val-pk*(-1)**((j-1)//2)*b(m+1,j))==0
+            else:
+                assert zpow<=3
+                if zpow==3: assert simp(val-px*(-1)**(j//2)*b(m,j))==0
+    # Check all potentially absent W and V monomials as well.
+    for j in range(0,m+1,2): assert simp(q('X0',m-j,j,3)-px*(-1)**(j//2)*b(m,j))==0
+    for j in range(1,m+2,2): assert simp(q('K',m+1-j,j,2)-pk*(-1)**((j-1)//2)*b(m+1,j))==0
+    assert simp(q('G',m+2,0,1)-8*s*(m+5)*(m+4)*(m+3))==0
+    assert simp(q('SB',m+2,0,1)+g*(m+5)*(m+4)*(m+3))==0
     shift=simp((q('X0',m,1,2)/px+6*H)/(m+1))
     def u(j): return simp(q('X0',m+2-j,j,1)/px-shift*q('K',m+2-j,j,1)/pk)
     # Remove 12H² y² Re(zeta)^m; solve remaining r² Re(zeta)^m modulo harmonic and x-only.

@@ -1,4 +1,4 @@
-Last updated 2026-11-21 14:20 by X39 (Codex)
+Last updated 2026-11-21 14:25 by X39 (Codex)
 
 # X39 working notes
 
@@ -28,5 +28,6 @@ Status: canonical image formula found and checked symbolically through stage 19;
 7. **Canonical image (exact symbolic stages 9--19; all-stage conjecture):** `structure.md` Sec. 2 gives four polynomials A_m,B_m,C_m,D_m spanning the image, with m=L-7 and only one low-jet scalar in D. `canonical.py`, `runs/canonical_corrected.txt`. The first simple guessed form fails at stage 11; `runs/canonical.txt` preserves that failure. The correction involves E=(s-h)(5h+4s).
 8. **Hand proof conditional on that canonical image:** Sec. 3--4 gives the transfer defects beta=3(5h+4s)(g-4h+4s) for dx and -6m g(5h+4s) for yy; yz/zz always transfer. On hgs(5h+4s)(g-4h+4s)!=0, p_m=z(x²+y²)Re(x+iy)^m witnesses a missing admissible direction at EVERY stage. No all-stage PDE identity is silently assumed; finite stages are checked.
 9. **Written scope audit and positive lemma:** `structure.md` Sec. 6--9 correct T/F, proves abstract finite invariant-ideal closure on the regular M25 chart, and gives t'=1,t^N=0 as a counterexample to inferring a deciding stage from generator count. Still no proof of AX(i), no formal integrability theorem, no universal symbolic-m derivation.
+10. **Better lead: mixed operators give conditional finite generation.** `structure.md` Sec. 4a proves Q=g d_xx+(g-4h+4s)d_yy, R=Delta_2^2 and d_zz preserve the canonical annihilator. On hgs(h-s)!=0 their dual polynomial ring has finite index in k[xi,eta,zeta], so Noetherianity proves the canonical tower finitely generated. This is distinct from the failing recursion by individually admissible pure derivatives. Exact model counts through stage 30: 14 seeds at stages 9--12 for Q,R,zz; 12 when yz is added; no further seeds through30. `model_generators.py`, `runs/model_generators.txt`. No bound beyond30 claimed. h=s and nonlinear crossing closure remain open.
 
 Next: finish independent canonical image check, review the written identities and guards, write result.md with explicit open ends, sync and stop. No cluster requests.
