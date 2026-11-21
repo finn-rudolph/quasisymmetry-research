@@ -1,4 +1,4 @@
-model: (0,0,0) p=67108859 sym=True; stage-10 terms [2470, 2487, 2073, 2255, 2302, 2355, 1375, 1707, 1931, 2104, 2228, 2295] (39.6s)
+model: (0,0,0) p=67108859 sym=True; stage-10 terms [2470, 2487, 2073, 2255, 2302, 2355, 1375, 1707, 1931, 2104, 2228, 2295] (71.4s)
 stage-9 column of G vanishes identically: True
 stage-9 column of SH vanishes identically: True
 stage-9 column of SB vanishes identically: True
@@ -10,6 +10,13 @@ stage-9 column of F7 = (2h+s) g(Im z^7) - s s(Re z^7): zero on the 9 z-type rows
 X0 built: stage-9 column vanishes identically: True
 q = -2*k3 - 4*ph*ps ;  r = -6*s03   (canonical level-3 coordinates ['s03', 's23', 'g3', 'k3'])
    q replaces the canonical coordinate k3
+[x^2 y] chi = 3*g3 + 1*ph - 1/4*pg
+[u0_110] = 2*s23
+[u0_101] = -1*q - 2*ph*ps
+[u1_200] = -3*s03
+[u1_020] = -1*s23
+[u2_200] = 1/2*q
+[u2_020] = -1/2*q - 2*ph*ps
 
 G:
    z^0 rows: (5, 1, 0): -2688*q - 69888*ph*ps + 10752*pg*ps; (3, 3, 0): 8960*q + 161280*ph*ps - 35840*pg*ps; (1, 5, 0): -2688*q - 26880*ph*ps + 10752*pg*ps
@@ -95,4 +102,5 @@ X0, z^1 rows in full:
    (3, 2, 1): 70560*s03*ph + 36960*s23*ph + 20160*s23*ps + 20160*g3*ps + 215040*q*ph^2 - 50400*q*ph*pg + 329280*q*ph*ps - 23520*q*pg*ps + 87360*q*ps^2 + 1417920*ph^3*ps - 757680*ph^2*pg*ps + 1579200*ph^2*ps^2 + 95760*ph*pg^2*ps - 386400*ph*pg*ps^2 + 161280*ph*ps^3 + 35280*ph*ps + 47040*pg^2*ps^2 + 26880*pg*ps^3 - 5880*pg*ps + 20160*ps^2
    (1, 4, 1): -15120*s03*ph - 38640*s23*ph - 10080*s23*ps + 70560*g3*ps - 53760*q*ph^2 + 25200*q*ph*pg - 84000*q*ph*ps + 11760*q*pg*ps - 16800*q*ps^2 - 211680*ph^3*ps + 231000*ph^2*pg*ps - 332640*ph^2*ps^2 - 47880*ph*pg^2*ps + 119280*ph*pg*ps^2 - 26880*ph*ps^3 - 7560*ph*ps - 23520*pg^2*ps^2 - 13440*pg*ps^3 - 2100*pg*ps - 3360*ps^2
 
-done (39.6s)
+done (71.5s)
+[sw] 12 min since your last sync: update swarm/M63/NOTES.md, then run  swarm/sw sync M63 <TAG> "..."

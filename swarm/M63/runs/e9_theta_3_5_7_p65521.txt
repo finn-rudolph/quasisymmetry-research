@@ -1,0 +1,13 @@
+slice (3,5,7) p=65521 chart i: ok, 536 points in 7 orbits (degrees [1, 4, 10, 13, 81, 197, 230]); free ['e7_4', 'e8_0', 'e8_2', 'e8_5', 'e8_6'] (81.9s)
+orbit deg   1, random fibre point 0: M is 28 x 32 (stage-9 rows 9), rank 28; system consistent True; x_P = q + 4hs: True; x_u11 = -q + (g-4h)s: True (82.2s)
+orbit deg   1, random fibre point 1: M is 28 x 32 (stage-9 rows 9), rank 28; system consistent True; x_P = q + 4hs: True; x_u11 = -q + (g-4h)s: True (82.4s)
+orbit deg   4, random fibre point 0: M is 28 x 32 (stage-9 rows 9), rank 28; system consistent True; x_P = q + 4hs: True; x_u11 = -q + (g-4h)s: True (82.8s)
+orbit deg   4, random fibre point 1: M is 28 x 32 (stage-9 rows 9), rank 28; system consistent True; x_P = q + 4hs: True; x_u11 = -q + (g-4h)s: True (83.1s)
+orbit deg  10, random fibre point 0: M is 28 x 32 (stage-9 rows 9), rank 28; system consistent True; x_P = q + 4hs: True; x_u11 = -q + (g-4h)s: True (83.5s)
+orbit deg  10, random fibre point 1: M is 28 x 32 (stage-9 rows 9), rank 28; system consistent True; x_P = q + 4hs: True; x_u11 = -q + (g-4h)s: True (83.9s)
+orbit deg  13, random fibre point 0: M is 28 x 32 (stage-9 rows 9), rank 28; system consistent True; x_P = q + 4hs: True; x_u11 = -q + (g-4h)s: True (84.3s)
+orbit deg  13, random fibre point 1: M is 28 x 32 (stage-9 rows 9), rank 28; system consistent True; x_P = q + 4hs: True; x_u11 = -q + (g-4h)s: True (84.6s)
+orbit deg  81, random fibre point 0: M is 28 x 32 (stage-9 rows 9), rank 28; system consistent True; x_P = q + 4hs: True; x_u11 = -q + (g-4h)s: True (85.3s)
+orbit deg  81, random fibre point 1: M is 28 x 32 (stage-9 rows 9), rank 28; system consistent True; x_P = q + 4hs: True; x_u11 = -q + (g-4h)s: True (85.9s)
+H2 CHECK PASSED at all tested jets
+[sw] 18 min since your last sync: update swarm/M63/NOTES.md, then run  swarm/sw sync M63 <TAG> "..."

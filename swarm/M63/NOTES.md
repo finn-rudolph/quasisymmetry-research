@@ -1,8 +1,8 @@
-Last updated 2026-11-21 12:05 by M63 (Claude Fable 5.2)
+Last updated 2026-11-21 09:53 by M63 (Claude Fable 5.2)
 
 # M63 notes (lane memory)
 
-**Status (11:20):** STRUCTURE THEOREM measured with (h, g, s) and the low jet SYMBOLIC at two primes (item 5 below):
+**Status (09:53; earlier time stamps in this file were guessed and ran ahead of the clock):** STRUCTURE THEOREM measured with (h, g, s) and the low jet SYMBOLIC at two primes (item 5 below):
 the free block is triangular in the z-exponent, all leading coefficients are parameter monomials, rank 4 on the
 z-type rows at EVERY jet when h g s != 0; four of the five obstruction functionals are constant. Next: evaluate the
 five functions at orbits (consistency with rank [A|b]), match with CORE10, independent exact check, decision tests.
@@ -121,6 +121,30 @@ free directions in all coordinates), `e1_explore.py` (logs `runs/e1_3_5_7_p32003
      core[17] = a F5 + b Omega F3 + (constants) . (F1..F4), i.e. CORE10 used another combination of the two z^3 rows
      as pivot row. So the 5-dimensional span of CORE10's stage-10 normal forms IS span(l1..l4 Phi_6) + one version
      of the fifth functional: core[8] = [x z^5] Phi_6, core[5] = [x y z^4] Phi_6 up to constants.
+
+7. **Independent exact checks (no M16/M21/M40 code; sympy + flint fmpq; from Delta(u.grad|grad chi|^2) and the
+   linearised equations).**
+   - `e7_indep.py` (`runs/e7_indep.txt`), over Q with (h, g, s) and the general invariant 3-jet SYMBOLIC: H1 at n = 9;
+     the z-type coefficients of the second-generation columns G, SH, SB, F8 (all zero), K equal the formulas of
+     item 5; negative control s(x^6 y^2): level-9 equations unsolvable. EXACT, two engines.
+   - `e8_indep3.py` (`runs/e8_indep3.txt`), over Q at 6 random rational points (random level-3/4 kernel coordinates):
+     the third-generation column X0: nothing at z^4, z^5; [x^3z^3] = 2240 h s; [xy^2z^3] = -6720 h s; z^2 sum
+     26880 h s (h+2s); l5o(X0) = Omega. Exact at points, two engines.
+   - Intrinsic form of Omega (engine, symbolic): s03 = -[x^2]u_y / 3, s23 = [xy]u_x / 2, g3 = ([x^2y]chi - h + g/4)/3:
+     Omega = -13440 h [x^2]u_y - 20160 h [xy]u_x + 53760 s [x^2y]chi + q (134400h^2 + 134400hs - 107520s^2)
+             + 967680h^3s - 436800h^2gs + 322560h^2s^2 - 430080hgs^2 - 967680hs^3 - 40320hs + 3360gs.
+8. **Hand proof of the stream term** (same method as H4): for delta_n = s(psi) with d_y Delta_2 psi = 0 the level-(n+1)
+   response is X = -(z^2/2) psi_y + z m + X0, and eps_n = g(m) + kk(-psi_y) + stream with u_x = m_x - R0x + tau d_y d_theta psi,
+   R0x = (-Px + hy) psi_xy + (hx + Py) psi_yy + P psi_y + h psi_x; hence
+   T_(n+1)(eps_n) = -8 (2h+s) psi_xyy - 2 (h + tau) d_x Delta_2 psi + 4P (psi_xxy - psi_yyy) - 8 (u11 - P) psi_xxy.
+   At invariant jets tau = g/2 - h: -8 (2h+s) psi_xyy - g d_x Delta_2 psi; psi harmonic: 8 (2h+s) psi_xxx; psi = x^8: -336 g x^5.
+   Both agree with the engine and with e7. So the pivots s, 2h+s, g are: the strain, 2h + strain, and 2(h + torsion) = W(0)/2.
+
+9. **H2 checked inside M40's engine** (`e9_theta.py`, `runs/e9_theta_3_5_7_p65521.txt`; CLAIM, one slice, 5 orbits,
+   two random fibre points each): solving M(y) x = (0; c [Phi_6]_(z-type)) gives (x_P, x_u11) = (q + 4hs, -q + (g-4h)s)
+   = v(y), with rank M = 28. So the z-type rows are the stage-9 rows of the linearised odd system on the
+   re-centring vector, and v is the image of the obstruction class under a rank-2 map Theta_y (defined where
+   rank M = 28): v in Pi carries 2 of the 5 dimensions.
 
 **H4 (hand proof of the g-term).** delta_n = g(f). Level-(n+1) response X = -(z^2/2) f_x + z m + X0 (Delta_2 m = 0,
 Delta_2 X0 = f_x), w = grad X - z R0 - (z^2/2) R1 - c(x,y), R0 = (u11 f_x + u12 f_y - (u11 x + u12 y) f_xx - (u21 x - u11 y) f_xy,

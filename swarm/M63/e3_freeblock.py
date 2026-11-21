@@ -194,6 +194,15 @@ def nice(f):
     return f.compose(*imgs).compose(*subs2) if not f.is_zero() else f
 
 
+# intrinsic meaning of the canonical level-3 coordinates: Taylor coefficients of the jet (for independent checks)
+S_ = M.S
+free_ = M.R.harmonic_basis()[2]
+for i_, c_ in enumerate(S_.cols):
+    if c_[0] == 'chi' and c_[1] == 3 and tuple(free_[c_[2]]) == (2, 1, 0):
+        print('[x^2 y] chi = %s' % pstr(nice(B['X0'][i_])))
+for key in ('u0_110', 'u0_101', 'u1_200', 'u1_020', 'u2_200', 'u2_020'):
+    if key in B['extras'] and not isinstance(B['extras'][key], dict):
+        print('[%s] = %s' % (key, pstr(nice(B['extras'][key]))))
 mons = [m for m, f in eqs[10]]
 zc = L.zclass(mons)
 for nm in ('G', 'SH', 'SB', 'F8', 'K', 'X0'):

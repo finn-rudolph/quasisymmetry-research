@@ -22,7 +22,8 @@ h, g, s = args[1:4]
 save = args[args.index('--save') + 1] if '--save' in args else None
 cT = int(args[args.index('--c') + 1]) if '--c' in args else 7
 t0 = time.time()
-sl = L.Slice(p, h, g, s)
+chart = args[args.index('--chart') + 1] if '--chart' in args else None
+sl = L.Slice(p, h, g, s, chart=chart)
 hh, gg, ss = [modp(a, p) for a in sl.hgs]
 M10 = sl.M10
 names3, Tm3 = L.to_canon(M10, 3, 'even')
@@ -88,6 +89,8 @@ for ob in sorted(sl.orbits, key=lambda o: o.deg):
         l5o = (Phi[row[(3, 2, 1)]] + K(2) * Phi[row[(1, 4, 1)]]
                - K(2 * (hh + 2 * ss)) * (Phi[row[(3, 1, 2)]] - Phi[row[(1, 3, 2)]]))
         F5 = K(2240 * hh * ss) * l5o - Om * R3
+        if ss == 0:          # s = 0: the five constant functionals (NOTES item 5); l5o is a sixth where Omega_0 = 0
+            return [F1, F2, R3, Phi[row[(1, 2, 3)]], Phi[row[(3, 1, 2)]] + Phi[row[(1, 3, 2)]], l5o, R3]
         return [F1, F2, F3, F4, F5, l5o, R3]
     F = Fs(sy['b'])
     # independence of the fibre and of the level-9 coordinates: a second evaluation at random values
@@ -98,7 +101,12 @@ for ob in sorted(sl.orbits, key=lambda o: o.deg):
     indep6 = (F[5] - Fb[5]).is_zero()
     zero = [x.is_zero() for x in F[:5]]
     ext = (rA == rAb)
-    ok = (ext == all(zero)) if (hh * gg * ss) % p else None
+    if (hh * gg * ss) % p:
+        ok = (ext == all(zero))
+    elif (hh * gg) % p:
+        ok = (ext == (all(zero) and (F[5].is_zero() or not Om.is_zero()))) and (rA == (7 if not Om.is_zero() else 6))
+    else:
+        ok = None
     print('orbit deg %3d: rank A %d, rank [A|b] %d; F1..F5 zero: %s; independent of fibre and e9: %s (l5o alone: %s); '
           'Omega zero: %s; criterion agrees with rank test: %s (%.1fs)'
           % (d, rA, rAb, ''.join('Z' if z else '.' for z in zero), indep, indep6, Om.is_zero(), ok,
