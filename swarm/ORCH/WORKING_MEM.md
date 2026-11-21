@@ -1,4 +1,4 @@
-Last updated 2026-11-21 08:55 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-21 09:22 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -14,7 +14,7 @@ full `render`); lessons: `knowledge/INDEX.md`; round 8's record: `rounds/R8/RESU
 2. Cluster: `timeout 60 ssh -o BatchMode=yes engaging 'squeue --me'`. The login drops often; if denied, ask the user
    for `! ssh engaging true`. Outcomes of finished jobs: `swarm/ORCH/cluster_out.py <lane>/<request> <ids> -o <dir>`
    (drafts the OUT row; then `--meaning "..." --append`).
-3. The watcher is not running (no job). Start it with the first submission: `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_|
+3. The watcher: restart it after every notification (if jobs run): `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_|
    M41-cen3| M41-CEN3| M47-G4pts| M49-OCERT| M31-LDvD| M55-| M47-G4solve| M37-' bash swarm/ORCH/watch_cluster_local.sh`
    (background; restart after every notification).
 
@@ -30,8 +30,10 @@ full `render`); lessons: `knowledge/INDEX.md`; round 8's record: `rounds/R8/RESU
   (X38 = 8-11, M63 = 12-15). Then read each PRIOR_ART.md + MISSION.md critically, show the user, launch on the user's
   go (LANES rows, commit; Claude lanes: Agent tool; X38: `CODEX_MODEL=gpt-6-astra CODEX_EFFORT=ultra
   swarm/ORCH/codex_lane.sh X38 8-11`).
-- Not yet decided by the user: the G4 / G4G cluster-result check (R9 LANES A3; logs in `rounds/R8/cluster_out/`) and
-  the small CEN3 jobs (A1, A4). No cluster job running; the login was refused at 08:12 (ask for `! ssh engaging true`).
+- Cluster (login back 09:15): M41/CEN3c (completeness at 229, 251, control 223) and M41/CEN3q (65519, three steps)
+  submitted 09:20 (`rounds/R9/JOBS.md`); watcher running (`WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3'`).
+  When they end: `cluster_out.py`, OUT rows, then one batched cluster-result check (CEN3c + CEN3q, and M47 G4 / G4G
+  from the logs in `rounds/R8/cluster_out/`; R9 LANES A1, A3, A4), after the brief agents finish (memory).
 - Cancelling or otherwise destroying cluster jobs: only on the user's explicit go. `mit_normal` showed week-long
   start estimates on 20 Nov; `mit_preemptable` starts fast but restarts long jobs from scratch.
 
