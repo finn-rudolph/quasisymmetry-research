@@ -1,4 +1,4 @@
-Last updated 2026-11-21 09:26 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-21 09:39 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -20,8 +20,9 @@ full `render`); lessons: `knowledge/INDEX.md`; round 8's record: `rounds/R8/RESU
 
 ## State (21 Nov 09:06)
 
-- Lanes running (launched 09:05; rows in `rounds/R9/LANES.md`): M62 (CORE10 = M50's core, exact; Opus max, cores
-  4-7), M63 (U1, why stage 10 is five functions; Fable max, cores 12-15), X38 ((AX)(i) all parameters, one plane by
+- M62 (CORE10 = M50's core) ended 09:38, stop criterion met; its referee (Opus xhigh, cores 4-7) running since
+  09:39; then review the diff (`git diff knowledge/ rounds/R9/IDEAS.md`), commit, tell the user.
+- Lanes running (rows in `rounds/R9/LANES.md`): M63 (U1, why stage 10 is five functions; Fable max, cores 12-15), X38 ((AX)(i) all parameters, one plane by
   certificates; Astra ultra, cores 8-11, `swarm/ORCH/codex_lane.sh` in the background; logs
   `swarm/.state/codex_X38.log`). X38 has little Astra usage: when it stops (launcher exits or turns fail), the user
   and the orchestrator choose a successor model; the successor continues from `swarm/X38/MISSION.md` + `NOTES.md`
