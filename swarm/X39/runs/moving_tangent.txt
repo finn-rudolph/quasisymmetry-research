@@ -1,0 +1,21 @@
+2026-11-21 14:44:46 BACKGROUND h,g,s 2 3 5 valid tangent through4
+2026-11-21 14:44:47 L 9 domain 178 rankB 166 ker 12 firstloss 0 first-flat dim 12 rankI 7 flat image rank 7 union 7 motion rank modI 3 kernel ambiguity modI 1 combined rank 173
+2026-11-21 14:44:47 L 10 domain 236 rankB 224 ker 12 firstloss 1 first-flat dim 11 rankI 7 flat image rank 6 union 7 motion rank modI 2 kernel ambiguity modI 1 combined rank 231
+2026-11-21 14:44:48 L 11 domain 282 rankB 269 ker 13 firstloss 1 first-flat dim 12 rankI 8 flat image rank 7 union 8 motion rank modI 2 kernel ambiguity modI 1 combined rank 277
+2026-11-21 14:44:48 BACKGROUND h,g,s 2 12 -1 valid tangent through4
+2026-11-21 14:44:49 L 9 domain 178 rankB 166 ker 12 firstloss 0 first-flat dim 12 rankI 7 flat image rank 7 union 7 motion rank modI 3 kernel ambiguity modI 1 combined rank 173
+2026-11-21 14:44:50 L 10 domain 236 rankB 224 ker 12 firstloss 1 first-flat dim 11 rankI 7 flat image rank 6 union 7 motion rank modI 2 kernel ambiguity modI 1 combined rank 231
+2026-11-21 14:44:50 L 11 domain 282 rankB 269 ker 13 firstloss 1 first-flat dim 12 rankI 8 flat image rank 7 union 8 motion rank modI 2 kernel ambiguity modI 1 combined rank 277
+2026-11-21 14:44:50 BACKGROUND h,g,s 4 3 -5 valid tangent through4
+2026-11-21 14:44:51 L 9 domain 178 rankB 166 ker 12 firstloss 0 first-flat dim 12 rankI 7 flat image rank 7 union 7 motion rank modI 3 kernel ambiguity modI 0 combined rank 173
+2026-11-21 14:44:52 L 10 domain 236 rankB 224 ker 12 firstloss 0 first-flat dim 12 rankI 7 flat image rank 7 union 7 motion rank modI 3 kernel ambiguity modI 0 combined rank 231
+2026-11-21 14:44:53 L 11 domain 282 rankB 269 ker 13 firstloss 0 first-flat dim 13 rankI 8 flat image rank 8 union 8 motion rank modI 3 kernel ambiguity modI 0 combined rank 277
+2026-11-21 14:44:53 BACKGROUND h,g,s 2 3 0 valid tangent through4
+2026-11-21 14:44:53 L 9 domain 178 rankB 166 ker 12 firstloss 0 first-flat dim 12 rankI 7 flat image rank 7 union 7 motion rank modI 1 kernel ambiguity modI 0 combined rank 173
+2026-11-21 14:44:54 L 10 domain 236 rankB 224 ker 12 firstloss 0 first-flat dim 12 rankI 7 flat image rank 7 union 7 motion rank modI 1 kernel ambiguity modI 0 combined rank 231
+2026-11-21 14:44:54 L 11 domain 282 rankB 269 ker 13 firstloss 0 first-flat dim 13 rankI 8 flat image rank 8 union 8 motion rank modI 1 kernel ambiguity modI 0 combined rank 277
+2026-11-21 14:44:55 BACKGROUND h,g,s 2 3 2 valid tangent through4
+2026-11-21 14:44:55 L 9 domain 178 rankB 166 ker 12 firstloss 0 first-flat dim 12 rankI 7 flat image rank 7 union 7 motion rank modI 3 kernel ambiguity modI 1 combined rank 173
+2026-11-21 14:44:56 L 10 domain 236 rankB 224 ker 12 firstloss 1 first-flat dim 11 rankI 7 flat image rank 6 union 7 motion rank modI 2 kernel ambiguity modI 1 combined rank 231
+2026-11-21 14:44:57 L 11 domain 282 rankB 269 ker 13 firstloss 1 first-flat dim 12 rankI 8 flat image rank 7 union 8 motion rank modI 2 kernel ambiguity modI 1 combined rank 277
+2026-11-21 14:44:57 DONE

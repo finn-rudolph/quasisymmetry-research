@@ -2,5 +2,11 @@ level 3: 16 invariant unknowns, rank 12, kernel 4 (0.0s)
 level 4: 20 invariant unknowns, rank 15, kernel 5 (0.0s)
 background through level 4: all equations of levels <= 4 hold identically (0.0s)
 q = 2[x^2]u_z = -4*h*s - 2*a3;  [x^2]u_y = a1;  [xy]u_x = -2*a2;  [x^2y]chi = h - 1/4*g - 3*a0
-BACKGROUND CONVERTED 0.67
-COMPLETED 1 terms 2 [3, 3, 2] 6.26
+BACKGROUND CONVERTED 0.75
+COMPLETED 1 terms 2 [3, 3, 2] 1.61
+STREAM COMPENSATION 2 2.11
+COMPLETED 2 terms 7 [14, 14, 9] 4.41
+COLUMN TERMS 6 5.85
+CANONICAL RESIDUAL TERMS 0
+SYMBOLIC DEGREE DENOMINATOR ROOTS [-1, 0, 1, 2]
+SYMBOLIC N X0 CANONICAL IDENTITY PASS 5.93

@@ -1,4 +1,4 @@
-Last updated 2026-11-21 14:40 by X39 analytic subagent (Codex)
+Last updated 2026-11-21 14:43 by X39 analytic subagent (Codex)
 
 # Moving affine obstruction classes at the crossing
 
@@ -51,6 +51,19 @@ Changing t_* by ker A does not change (3), by the proof of (1). Thus a fibre
 position is needed to evaluate this convenient formula, but the resulting
 class is independent of that choice on a constant-rank chart. An arbitrary
 choice of a quotient connection supplies no reason for (3) to vanish.
+
+The phrase "specified base velocity" is essential. In a jet quotient the
+physical re-centring vector may itself depend on free fibre coordinates:
+differentiating a high coefficient produces a lower coefficient. Independence
+of (3) under changing t_* with V FIXED does not show that this physical V
+projects. For an autonomous quotient motion one additionally needs
+`d pi(V_ambient)` constant along the fibres of the chosen jet projection, or,
+for a weaker obstruction-only statement, independence of the resulting
+obstruction derivative modulo the lower equations. For a local vertical
+vector Z, projectability is equivalently `[Z,V_ambient]` vertical. This is a
+separate test from preserving im A. The four/fifth split can be interpreted
+as a partial test on obstruction functions, but not as proof of projectability
+of the whole motion.
 
 The same fact appears in left-kernel coordinates. If lambda A=0, then
 

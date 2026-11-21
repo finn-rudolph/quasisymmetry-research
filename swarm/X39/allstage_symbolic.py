@@ -1,4 +1,4 @@
-# Last updated 2026-11-21 14:38 by X39 (Codex, symbolic-structure subagent)
+# Last updated 2026-11-21 14:44 by X39 (Codex, symbolic-structure subagent)
 """Indeterminate-degree symbol completion in complex harmonic coordinates.
 
 Run only via swarm/sw run X39 swarm/X39/allstage_symbolic.py.
@@ -21,6 +21,7 @@ ONE=pr.one
 II=pr.ground_new(base.from_sympy(sp.I))
 NN=pr.ground_new(base.from_sympy(N))
 h,g,s=pg[:3]
+N_DEN_ROOTS=set()
 
 def scalar(x):
     if hasattr(x,'ring'): return x
@@ -75,12 +76,24 @@ def lap2(p): return p.der(0).der(1)*4
 def lap(p): return lap2(p)+dz(dz(p))
 def dot(a,b): return sum((x*y for x,y in zip(a,b)),P())
 def adv(a,b): return [dot(a,grad(p)) for p in b]
+def mulpart(p,q,degree):
+    assert not(p.high and q.high)
+    out={}
+    for m,c in p.d.items():
+        for n,d in q.d.items():
+            if sum(m)+sum(n)!=degree: continue
+            key=tuple(m[i]+n[i] for i in range(3))
+            out[key]=out.get(key,ZERO)+c*d
+    return P(out,p.high or q.high)
+def dotpart(a,b,degree):return sum((mulpart(p,q,degree) for p,q in zip(a,b)),P())
+def advpart(a,b,degree):return [dotpart(a,grad(p),degree) for p in b]
 def pairadd(a,b):return (a[0]+b[0],[x+y for x,y in zip(a[1],b[1])])
 def stream(p):return (P(high=p.high),[dy(p),-dx(p),P(high=p.high)])
 def invlap(p):
     out={}
     for (a,b,c),v in p.d.items():
         assert c==0 and b>=0
+        if p.high: N_DEN_ROOTS.add(-a-1)
         den=4*(NN+a+1 if p.high else scalar(a+1))*scalar(b+1)
         out[(a+1,b+1,0)]=v/den
     return P(out,p.high)
@@ -91,6 +104,7 @@ def invdy(p):
         assert c==0 and b>=0
         falling=1; rising=ONE
         for j in range(b+1):
+            N_DEN_ROOTS.add(-a-j-1)
             rising*=NN+a+j+1
             if j: falling*=b-j+1
             out+=P({(a+j+1,b-j,0):v*falling/(II*rising)},True)
@@ -121,17 +135,17 @@ zz=P({(0,0,1):1})
 r2=P({(1,1,0):1})
 print('BACKGROUND CONVERTED',round(monotonic()-START,2),flush=True)
 
-def linear(bg,d):
+def linear(bg,d,brdegree,dotdegree):
     chi,u=bg; f,w=d
     B=grad(chi);b=grad(f)
-    br=[a-bb+c-dd for a,bb,c,dd in zip(adv(w,B),adv(B,w),adv(u,b),adv(b,u))]
-    return br,dot(w,B)+dot(u,b)
+    br=[a-bb+c-dd for a,bb,c,dd in zip(advpart(w,B,brdegree),advpart(B,w,brdegree),advpart(u,b,brdegree),advpart(b,u,brdegree))]
+    return br,dotpart(w,B,dotdegree)+dotpart(u,b,dotdegree)
 
 def symbol_complete(direction,offset):
     # level N+offset: bracket degree N+offset-2, dot degree N+offset-1.
-    br,dotrow=linear(BG,direction)
-    R=[-p.part(offset-2) for p in br]
-    R0=-dotrow.part(offset-1)
+    br,dotrow=linear(BG,direction,offset-2,offset-1)
+    R=[-p for p in br]
+    R0=-dotrow
     T=(R[2]+dz(R0))*scalar(sp.Rational(1,2))
     X=T.integ_z().integ_z()-invlap(T.at_z(0))-zz*invlap(T.at_z(1))
     assert lap(X).iszero(),('inconsistent harmonic symbol',offset,list(lap(X).d))
@@ -141,16 +155,18 @@ def symbol_complete(direction,offset):
     for i in range(3): assert (dz(grad(X)[i])-dz(v[i])-R[i]).iszero(),('symbol bracket',offset,i)
     assert (v[2]+dz(X)-R0).iszero()
     out=pairadd(direction,(X,v))
-    checkb,checkd=linear(BG,out)
-    assert all(p.part(offset-2).iszero() for p in checkb) and checkd.part(offset-1).iszero()
+    checkb,checkd=linear(BG,out,offset-2,offset-1)
+    assert all(p.iszero() for p in checkb) and checkd.iszero()
     print('COMPLETED',offset,'terms',len(X.d),[len(p.d) for p in v],round(monotonic()-START,2),flush=True)
     return out
 
 def phi(direction,degree):
     chi,u=BG; f,w=direction; B=grad(chi)
-    F=dot(B,B)
-    raw=dot(w,grad(F))+dot(u,grad(dot(B,grad(f))*2))
-    return lap(raw.part(degree+2))
+    target=degree+2
+    F=sum((dotpart(B,B,j) for j in range(target+3)),P())
+    inner=sum((dotpart(B,grad(f),j)*2 for j in range(-1,target+2)),P(high=True))
+    raw=dotpart(w,grad(F),target)+dotpart(u,grad(inner),target)
+    return lap(raw)
 
 # Positive branch of (2h+s)g(Im t^N)-s stream(Re t^N).
 seed=(P({(0,0,0):(2*h+s)/(2*II)},True),[P(high=True)]*3)
@@ -197,4 +213,5 @@ rem-=coefA*AA
 print('CANONICAL RESIDUAL TERMS',len(rem.d),flush=True)
 for key,val in rem.d.items(): print('RESIDUAL',key,str(val),flush=True)
 assert rem.iszero(),'canonical X0 positive-branch identity failed'
+print('SYMBOLIC DEGREE DENOMINATOR ROOTS',sorted(N_DEN_ROOTS),flush=True)
 print('SYMBOLIC N X0 CANONICAL IDENTITY PASS',round(monotonic()-START,2),flush=True)
