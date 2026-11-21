@@ -1,4 +1,4 @@
-Last updated 2026-11-20 22:07 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-21 15:01 by the orchestrator (Claude Opus 5.5)
 
 # Rules for referees and prior-art checkers
 
@@ -30,7 +30,9 @@ Input: the lane's `swarm/<ID>/MISSION.md`, `result.md`, `NOTES.md`, its proofs a
      scope, pointer). Make these changes yourself in `knowledge/` (entry, its index line, `attempts.md`, a row in
      `review_log.md`) and list them here.
    - **Ideas and unexplained observations**: what the lane raised or found and did not follow or explain; add them to
-     the round's `IDEAS.md` yourself (template `rounds/template/IDEAS.md`) and list them here.
+     the round's `IDEAS.md` yourself (template `rounds/template/IDEAS.md`) and list them here. For every idea or
+     regularity of `IDEAS.md` the lane tried, set its state: a brief verdict (worked / did not work / partly) and a
+     pointer to the lane's files and this review (`rules/ORCH.md`, "Keeping the files clean").
    - **Open ends**: pending cluster requests, the smallest next steps.
    No hard length limit: write what the orchestrator and the next agents need, each thing once,
    with pointers instead of restated detail.
