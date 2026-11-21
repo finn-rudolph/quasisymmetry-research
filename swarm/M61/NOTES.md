@@ -1,9 +1,10 @@
-Last updated 2026-11-21 09:49 by M61 (Claude Opus 5.5)
+Last updated 2026-11-21 10:02 by M61 (Claude Opus 5.5)
 
 # M61 notes
 
-Status: step 1 DONE (deliverable 1). Step 3a running (generic line l1 at 65521, then three order variants on l1:
-params-last, (3,5,1,2,2), (4,8,2,2,4); `step3a.sh` in scratch, started 09:47).
+Status: step 1 DONE (deliverable 1). Step 3a running: order variants on l1 at 65521 (params-last DONE `[1]`;
+(3,5,1,2,2) running, then (4,8,2,2,4); `step3a.sh`), then the (2,4,1,1,2) default-order l1 run (`chain2.sh`; the
+first attempt failed at 09:47 on a wrong file name: the l1 inputs are `lANr_l1234_*`, the variants `lANr_l123_*`).
 
 ## Setup
 - Generator `chart61.py` (copy of `prior/chart61.py`, ROOT fixed, default scratch dir `$M61_SCR` or
@@ -44,6 +45,12 @@ params-last, (3,5,1,2,2), (4,8,2,2,4); `step3a.sh` in scratch, started 09:47).
   on the line g0 = 6 with h0 (8h0 + 6) != 0 holds mod 65521 and 65519: chart B `[1]`, chart AN (weighted
   (2,5,1,1,2)) `[1]`, both charts split on E0 = c4 with the same L'. (h0 = 0 and h0 = -3/4 belong to the guard-line
   pieces.) Cross-checks pending: X37's first chart (second formulation, same exporter) and pcross (step 2).
+- 10:00 **Generic line l1 = (1234 + 567t, 891 + 2345t), chart AN, weights (2,4,1,1,2), variable order
+  a2v, a3v, s1v, nr2, nr3, t (parameter LAST before zt): `[1]` at 65521 in 813.6 s, peak RSS 4106 MB** (-t 4 -l 44
+  -m 300, 6 GB cap; input sha256 71d9fc4a...). CLAIM (one prime). End-game: all pairs reduce to zero from ~540 s;
+  a degree-20 round with 1 pair (84k x 88k) at 683 s, a degree-23 round with 2 pairs (182520 x 186514, the 4.1 GB
+  peak) at 774 s gives one new element, then everything collapses to 1 (rounds at degree 12 and 7). The decisive
+  step is ONE or TWO S-pairs at the top weighted degree with a huge reducer set. `runs/log_lANr_l123_plast_p65521.txt`.
 - 09:40 `core61.py` (copy of M52's core.py, output dir configurable) rebuilds the core byte-identically (f45b0a4a...,
   24 s): the cluster generator can build the core into its own output directory.
 - Weighted plane input (2,4,1,1,2), 65521: sha256 d2b7b5545995ed8e..., 2.26 MB.
