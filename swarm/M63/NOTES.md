@@ -157,7 +157,17 @@ free directions in all coordinates), `e1_explore.py` (logs `runs/e1_3_5_7_p32003
 11. **Decision test: single functionals** (`e6_census.py`, `runs/e6_census_p43.txt`; exact mod 43 at 70 random
     parameter points with reduced fibres of degree 536): each of core[8], core[5], core[9], core[6], core[17] has a
     zero on V9 at some points (3, 3, 1, 2, 1 points; about 1.6 expected for a hypersurface); never all five. So no
-    single functional is a unit on the stage-9 cover. Second prime 47 running (`runs/e6_census_p47.txt`).
+    single functional is a unit on the stage-9 cover. Mod 47 (`runs/e6_census_p47.txt`), 47 usable points: 2, 1, 1, 1, 0
+    points; never all five.
+
+12. **The same structure one stage down** (`e3_freeblock.py 67108859 0 0 0 1 9`, `runs/e3_sym_stage9.txt`; M40's
+    engine, (h,g,s) symbolic, one prime; CLAIM). Stage 9 over stage 8, free directions of level 7 (G, SH, SB, K) and
+    level 6 (X0): G: z^1: 1680 s Re z^4 (= 8 s d_x^2 d_y Im z^7); SH: 1680 (2h+s) Re z^4; SB: -210 g x^4;
+    (2h+s) G - s SH: zero on all z-type rows; K: z^2: 960 h Im z^3 (= -8 h d_x^2 d_y Re z^6), z^1 non-harmonic part
+    = 2(h+2s) times the z^2 pivot; X0: z^3: 960 h s Re z^2, z^2 non-harmonic part = 12(h+2s) times the z^3 pivot.
+    So the five equations of V9 over the stage-8 variety are the functionals [z^5], [y z^4], [x^2z^3] + [y^2z^3],
+    [x^2yz^2] + 3[y^3z^2] - 12(h+2s)[x^2z^3], and one on the z^1 rows: the structure, the pivots s, 2h+s, g, h, hs and
+    the factors 2(h+2s), 12(h+2s) are the same at both stages.
 
 **H4 (hand proof of the g-term).** delta_n = g(f). Level-(n+1) response X = -(z^2/2) f_x + z m + X0 (Delta_2 m = 0,
 Delta_2 X0 = f_x), w = grad X - z R0 - (z^2/2) R1 - c(x,y), R0 = (u11 f_x + u12 f_y - (u11 x + u12 y) f_xx - (u21 x - u11 y) f_xy,

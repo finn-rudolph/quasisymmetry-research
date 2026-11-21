@@ -1,0 +1,94 @@
+model: (0,0,0) p=67108859 sym=True; stage-10 terms [1105, 1137, 877, 1000, 994, 1030, 475, 686, 779, 882, 924, 967] (15.8s)
+top stage 9: free directions of level 7 (G, SH, SB, K) and level 6 (X0)
+stage-8 column of G vanishes identically: True
+stage-8 column of SH vanishes identically: True
+stage-8 column of SB vanishes identically: True
+stage-8 column of K vanishes identically: True
+stage-8 column of F8 vanishes identically: True
+lower-stage column of F7 = (2h+s) g(Im z^n) - s s(Re z^n), n = NL - 1: zero on the z-type rows: True
+   g(Im z^7) alone: non-zero z-type rows of the lower stage: []
+   s(Re z^7) alone: non-zero z-type rows of the lower stage: []
+X0 built: stage-8 column vanishes identically: True
+q = -2*k3 - 4*ph*ps ;  r = -6*s03   (canonical level-3 coordinates ['s03', 's23', 'g3', 'k3'])
+   q replaces the canonical coordinate k3
+[x^2 y] chi = 3*g3 + 1*ph - 1/4*pg
+[u0_110] = 2*s23
+[u0_101] = -1*q - 2*ph*ps
+[u1_200] = -3*s03
+[u1_020] = -1*s23
+[u2_200] = 1/2*q
+[u2_020] = -1/2*q - 2*ph*ps
+
+G:
+   z^0 rows: (4, 1, 0): -1680*q - 33600*ph*ps + 5880*pg*ps + 3360*ps^2; (2, 3, 0): 3360*q + 40320*ph*ps - 11760*pg*ps - 6720*ps^2; (0, 5, 0): -336*q - 1344*ph*ps + 1176*pg*ps + 672*ps^2
+   z^1 (4, 0, 1): 1680*ps
+   z^1 (2, 2, 1): -10080*ps
+   z^1 (0, 4, 1): 1680*ps
+   z^2 (2, 1, 2): 0
+   z^2 (0, 3, 2): 0
+   z^3 (2, 0, 3): 0
+   z^3 (0, 2, 3): 0
+   z^4 (0, 1, 4): 0
+   z^5 (0, 0, 5): 0
+
+SH:
+   z^0 rows: (4, 1, 0): 1680*q + 5040*ph^2 + 1680*ph*pg + 15120*ph*ps; (2, 3, 0): -3360*q - 10080*ph^2 - 3360*ph*pg - 30240*ph*ps; (0, 5, 0): 336*q + 1008*ph^2 + 336*ph*pg + 3024*ph*ps
+   z^1 (4, 0, 1): 3360*ph + 1680*ps
+   z^1 (2, 2, 1): -20160*ph - 10080*ps
+   z^1 (0, 4, 1): 3360*ph + 1680*ps
+   z^2 (2, 1, 2): 0
+   z^2 (0, 3, 2): 0
+   z^3 (2, 0, 3): 0
+   z^3 (0, 2, 3): 0
+   z^4 (0, 1, 4): 0
+   z^5 (0, 0, 5): 0
+
+SB:
+   z^0 rows: (4, 1, 0): -420*q + 420*ph^2 - 420*ph*pg - 1680*ph*ps; (2, 3, 0): 0; (0, 5, 0): 0
+   z^1 (4, 0, 1): -210*pg
+   z^1 (2, 2, 1): 0
+   z^1 (0, 4, 1): 0
+   z^2 (2, 1, 2): 0
+   z^2 (0, 3, 2): 0
+   z^3 (2, 0, 3): 0
+   z^3 (0, 2, 3): 0
+   z^4 (0, 1, 4): 0
+   z^5 (0, 0, 5): 0
+
+F8:
+   z^0 rows: (4, 1, 0): <7 terms, degree 3, in pg,ph,ps,q>; (2, 3, 0): <7 terms, degree 3, in pg,ph,ps,q>; (0, 5, 0): <7 terms, degree 3, in pg,ph,ps,q>
+   z^1 (4, 0, 1): 0
+   z^1 (2, 2, 1): 0
+   z^1 (0, 4, 1): 0
+   z^2 (2, 1, 2): 0
+   z^2 (0, 3, 2): 0
+   z^3 (2, 0, 3): 0
+   z^3 (0, 2, 3): 0
+   z^4 (0, 1, 4): 0
+   z^5 (0, 0, 5): 0
+
+K:
+   z^0 rows: (4, 1, 0): <12 terms, degree 3, in g3,pg,ph,ps,q,s03,s23>; (2, 3, 0): <12 terms, degree 3, in g3,pg,ph,ps,q,s03,s23>; (0, 5, 0): <12 terms, degree 3, in g3,pg,ph,ps,q,s03,s23>
+   z^1 (4, 0, 1): -960*q - 480*ph^2 - 360*ph*pg - 7440*ph*ps + 840*pg*ps + 1680*ps^2 - 120
+   z^1 (2, 2, 1): 5760*q - 8640*ph^2 + 2160*ph*pg + 21600*ph*ps - 5040*pg*ps - 10080*ps^2 + 720
+   z^1 (0, 4, 1): -960*q + 3360*ph^2 - 360*ph*pg + 240*ph*ps + 840*pg*ps + 1680*ps^2 - 120
+   z^2 (2, 1, 2): 2880*ph
+   z^2 (0, 3, 2): -960*ph
+   z^3 (2, 0, 3): 0
+   z^3 (0, 2, 3): 0
+   z^4 (0, 1, 4): 0
+   z^5 (0, 0, 5): 0
+
+X0:
+   z^0 rows: (4, 1, 0): <37 terms, degree 5, in e4_4,g3,pg,ph,ps,q,s03,s23>; (2, 3, 0): <37 terms, degree 5, in e4_4,g3,pg,ph,ps,q,s03,s23>; (0, 5, 0): <35 terms, degree 5, in e4_4,g3,pg,ph,ps,q,s03,s23>
+   z^1 (4, 0, 1): <20 terms, degree 4, in g3,pg,ph,ps,q,s03,s23>
+   z^1 (2, 2, 1): <20 terms, degree 4, in g3,pg,ph,ps,q,s03,s23>
+   z^1 (0, 4, 1): <19 terms, degree 4, in g3,pg,ph,ps,q,s03,s23>
+   z^2 (2, 1, 2): -2880*q*ph + 8640*q*ps + 17280*ph^2*ps + 13680*ph*pg*ps + 63360*ph*ps^2 + 720*ps
+   z^2 (0, 3, 2): 960*q*ph - 2880*q*ps - 1920*ph^2*ps - 4560*ph*pg*ps - 13440*ph*ps^2 - 240*ps
+   z^3 (2, 0, 3): 960*ph*ps
+   z^3 (0, 2, 3): -960*ph*ps
+   z^4 (0, 1, 4): 0
+   z^5 (0, 0, 5): 0
+
+done (15.9s)

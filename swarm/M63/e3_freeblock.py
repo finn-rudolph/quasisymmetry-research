@@ -6,7 +6,8 @@ directions written in canonical kernel coordinates (NOTES.md):
     F8 = (2h+s) G - s SH      (the predicted kernel direction f*_8)
 No stage-9 point is used: the stage-10 polynomials of M40's engine are differentiated.  Level-3 coordinates are
 replaced by canonical ones and then by q = 2[x^2]u_z, r = 2[x^2]u_y where these are affine in one of them.
-usage: swarm/sw run M63 swarm/M63/e3_freeblock.py p h g s [sym]     (sym = 1: h, g, s -> h+ph, g+pg, s+ps symbolic)
+usage: swarm/sw run M63 swarm/M63/e3_freeblock.py p h g s [sym] [L]   (sym = 1: h, g, s -> h+ph, g+pg, s+ps symbolic;
+       L = top stage, default 10; for L != 10 the names G, SH, SB, K, F8, X0 mean the same directions at levels L-2, L-3)
 Last updated 2026-11-21 by M63 (Claude Fable 5.2)
 """
 import sys, time
@@ -18,8 +19,10 @@ from fractions import Fraction
 p = int(sys.argv[1])
 h, g, s = [Fraction(a) for a in sys.argv[2:5]]
 sym = len(sys.argv) > 5 and sys.argv[5] == '1'
+LT = int(sys.argv[6]) if len(sys.argv) > 6 else 10        # top stage (10 = the lane's case; 9, 11 for comparison)
+NL = LT - 2                                               # level of the four top free directions
 t0 = time.time()
-M = Model(p, 10, verbose=False)
+M = Model(p, LT, verbose=False)
 params = {'ph': (1, 0, 0), 'pg': (0, 1, 0), 'ps': (0, 0, 1)} if sym else None
 B = M.build(h, g, s, params=params, verbose=False)
 names = B['names']
@@ -28,9 +31,10 @@ gens = B['gens']
 ix = {n: i for i, n in enumerate(names)}
 nv = len(names)
 print('model: (%s,%s,%s) p=%d sym=%s; stage-10 terms %s (%.1fs)'
-      % (h, g, s, p, sym, [len(f) for st, m, f in B['inv'] if st == 10], time.time() - t0), flush=True)
-eqs = {st: [(tuple(int(x) for x in mon), f) for stg, mon, f in B['inv'] if stg == st] for st in (9, 10)}
-can = {n: L.to_canon(M, n, 'even') for n in (3, 7, 8, 9)}
+      % (h, g, s, p, sym, [len(f) for st, m, f in B['inv'] if st == LT], time.time() - t0), flush=True)
+print('top stage %d: free directions of level %d (G, SH, SB, K) and level %d (X0)' % (LT, NL, NL - 1))
+eqs = {st: [(tuple(int(x) for x in mon), f) for stg, mon, f in B['inv'] if stg == st] for st in (LT - 1, LT)}
+can = {n: L.to_canon(M, n, 'even') for n in (3, NL - 1, NL, NL + 1)}
 inv = {n: L.solve_mod(can[n][1], np.eye(can[n][1].shape[0], dtype=np.int64), p) for n in can}
 ZERO = ctx.from_dict({})
 
@@ -88,50 +92,50 @@ def stream_coeffs(poly):
     return {'s%d' % m[1]: c for m, c in poly.items()}
 
 
-re8, im8 = L.re_im_zeta(8)
-re7, im7 = L.re_im_zeta(7)
-re6, im6 = L.re_im_zeta(6)
+re8, im8 = L.re_im_zeta(NL)
+re7, im7 = L.re_im_zeta(NL - 1)
+re6, im6 = L.re_im_zeta(NL - 2)
 r2re6 = L.padd(L.pmulmon(re6, (2, 0, 0)), L.pmulmon(re6, (0, 2, 0)))
 ONE = const(1)
 DIR = {
-    'G': [(ONE, 8, {'g': 1})],
-    'SH': [(ONE, 8, stream_coeffs(re8))],
-    'SB': [(ONE, 8, {'s0': 1})],
-    'K': [(ONE, 8, {'k': 1}), (ZERO - (hP + sP), 8, stream_coeffs(r2re6))],
-    'F8': [(2 * hP + sP, 8, {'g': 1}), (ZERO - sP, 8, stream_coeffs(re8))],
+    'G': [(ONE, NL, {'g': 1})],
+    'SH': [(ONE, NL, stream_coeffs(re8))],
+    'SB': [(ONE, NL, {'s0': 1})],
+    'K': [(ONE, NL, {'k': 1}), (ZERO - (hP + sP), NL, stream_coeffs(r2re6))],
+    'F8': [(2 * hP + sP, NL, {'g': 1}), (ZERO - sP, NL, stream_coeffs(re8))],
 }
-F7 = [(2 * hP + sP, 7, {'g': 1}), (ZERO - sP, 7, stream_coeffs(re7))]
+F7 = [(2 * hP + sP, NL - 1, {'g': 1}), (ZERO - sP, NL - 1, stream_coeffs(re7))]
 # ---- the level-8 directions lie in ker T_9 (stage-9 columns vanish identically)
 for nm, parts in DIR.items():
-    c9 = combo(9, parts)
-    print('stage-9 column of %s vanishes identically: %s' % (nm, all(f.is_zero() for f in c9)))
+    c9 = combo(LT - 1, parts)
+    print('stage-%d column of %s vanishes identically: %s' % (LT - 1, nm, all(f.is_zero() for f in c9)))
 # ---- X0: the stage-9 column of F7 must vanish on the z-type rows; compensation on the z-free rows by level-8 streams
-mons9 = [m for m, f in eqs[9]]
-c9 = combo(9, F7)
+mons9 = [m for m, f in eqs[LT - 1]]
+c9 = combo(LT - 1, F7)
 zt = [i for i, m in enumerate(mons9) if m[2] >= 1]
 zf = [i for i, m in enumerate(mons9) if m[2] == 0]
-print('stage-9 column of F7 = (2h+s) g(Im z^7) - s s(Re z^7): zero on the 9 z-type rows: %s'
+print('lower-stage column of F7 = (2h+s) g(Im z^n) - s s(Re z^n), n = NL - 1: zero on the z-type rows: %s'
       % all(c9[i].is_zero() for i in zt))
 for alt, parts in (('g(Im z^7) alone', [(ONE, 7, {'g': 1})]), ('s(Re z^7) alone', [(ONE, 7, stream_coeffs(re7))])):
-    ca = combo(9, parts)
-    print('   %s: non-zero z-type rows of stage 9: %s' % (alt, [mons9[i] for i in zt if not ca[i].is_zero()]))
-T9 = basis_cols(9, 8)
-piv = ['s2', 's4', 's6']
-Q = np.zeros((3, 3), dtype=np.int64)
+    ca = combo(LT - 1, parts)
+    print('   %s: non-zero z-type rows of the lower stage: %s' % (alt, [mons9[i] for i in zt if not ca[i].is_zero()]))
+T9 = basis_cols(LT - 1, NL)
+piv = ['s%d' % (2 * i) for i in range(1, len(zf) + 1)]
+Q = np.zeros((len(zf), len(zf)), dtype=np.int64)
 for a, i in enumerate(zf):
     for b, nm in enumerate(piv):
-        f = T9[can[8][0].index(nm)][i]
+        f = T9[can[NL][0].index(nm)][i]
         assert f.is_constant()
         Q[a, b] = 0 if f.is_zero() else int(f.coefficient(0))
-Qinv = L.solve_mod(Q, np.eye(3, dtype=np.int64), p)
+Qinv = L.solve_mod(Q, np.eye(len(zf), dtype=np.int64), p)
 comp = []
 for b, nm in enumerate(piv):
     w = ZERO
     for a, i in enumerate(zf):
         w = w - int(Qinv[b, a]) * c9[i]
-    comp.append((w, 8, {nm: 1}))
+    comp.append((w, NL, {nm: 1}))
 X0 = F7 + comp
-print('X0 built: stage-9 column vanishes identically: %s' % all(f.is_zero() for f in combo(9, X0)))
+print('X0 built: stage-%d column vanishes identically: %s' % (LT - 1, all(f.is_zero() for f in combo(LT - 1, X0))))
 DIR['X0'] = X0
 
 # ---- change of variables for printing: e3 -> canonical level-3 coordinates -> (q, r) where possible
@@ -203,10 +207,10 @@ for i_, c_ in enumerate(S_.cols):
 for key in ('u0_110', 'u0_101', 'u1_200', 'u1_020', 'u2_200', 'u2_020'):
     if key in B['extras'] and not isinstance(B['extras'][key], dict):
         print('[%s] = %s' % (key, pstr(nice(B['extras'][key]))))
-mons = [m for m, f in eqs[10]]
+mons = [m for m, f in eqs[LT]]
 zc = L.zclass(mons)
 for nm in ('G', 'SH', 'SB', 'F8', 'K', 'X0'):
-    col = combo(10, DIR[nm])
+    col = combo(LT, DIR[nm])
     print('\n%s:' % nm)
     for c in sorted(zc):
         if c == 0:
@@ -215,6 +219,9 @@ for nm in ('G', 'SH', 'SB', 'F8', 'K', 'X0'):
         for i in zc[c]:
             print('   z^%d %s: %s' % (c, mons[i], pstr(nice(col[i]))))
 # ---- the left kernel on the z-type rows: lambda_1..lambda_4 constant, lambda_5 with one jet-dependent coefficient
+if LT != 10:
+    print('\ndone (%.1fs)' % (time.time() - t0))
+    sys.exit(0)
 row = {m: i for i, m in enumerate(mons)}
 LAM = {
     'l1 = [x z^5]': {(1, 0, 5): ONE},
