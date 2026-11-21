@@ -1,0 +1,25 @@
+level 3: 16 invariant unknowns, rank 12, kernel 4 (0.0s)
+level 4: 20 invariant unknowns, rank 15, kernel 5 (0.0s)
+background through level 4: all equations of levels <= 4 hold identically (0.0s)
+q = 2[x^2]u_z = -4*h*s - 2*a3;  [x^2]u_y = a1;  [xy]u_x = -2*a2;  [x^2y]chi = h - 1/4*g - 3*a0
+L 9 m 2 canonical U residuals [] V failures [] K failures []
+a_m = (48*a0*s + 4*a1*h - 12*a2*h + 80*a3*h**2 + 80*a3*h*s - 64*a3*s**2 + 110*g*h**2*s + 112*g*h*s**2 + 3*g*s - 56*h**3*s + 16*h**2*s**2 + 64*h*s**3 - 4*h*s)/(4*h*s)
+L 10 m 3 canonical U residuals [] V failures [] K failures []
+a_m = 3*(48*a0*s + 4*a1*h - 12*a2*h + 80*a3*h**2 + 80*a3*h*s - 64*a3*s**2 + 130*g*h**2*s + 128*g*h*s**2 + 3*g*s - 136*h**3*s + 32*h**2*s**2 + 128*h*s**3 - 4*h*s)/(16*h*s)
+beta_m = 3*(5*h + 4*s)*(g - 4*h + 4*s)
+L 11 m 4 canonical U residuals [(6, -16*(-h + s)*(5*h + 4*s)/5)] V failures [] K failures []
+a_m = 3*(48*a0*s + 4*a1*h - 12*a2*h + 80*a3*h**2 + 80*a3*h*s - 64*a3*s**2 + 150*g*h**2*s + 144*g*h*s**2 + 3*g*s - 216*h**3*s + 48*h**2*s**2 + 192*h*s**3 - 4*h*s)/(20*h*s)
+beta_m = 3*(5*h + 4*s)*(g - 4*h + 4*s)
+L 12 m 5 canonical U residuals [(6, -16*(-h + s)*(5*h + 4*s))] V failures [] K failures []
+a_m = (48*a0*s + 4*a1*h - 12*a2*h + 80*a3*h**2 + 80*a3*h*s - 64*a3*s**2 + 170*g*h**2*s + 160*g*h*s**2 + 3*g*s - 296*h**3*s + 64*h**2*s**2 + 256*h*s**3 - 4*h*s)/(8*h*s)
+beta_m = 3*(5*h + 4*s)*(g - 4*h + 4*s)
+L 13 m 6 canonical U residuals [(6, -48*(-h + s)*(5*h + 4*s)), (8, 36*(-h + s)*(5*h + 4*s)/7)] V failures [] K failures []
+a_m = 3*(48*a0*s + 4*a1*h - 12*a2*h + 80*a3*h**2 + 80*a3*h*s - 64*a3*s**2 + 190*g*h**2*s + 176*g*h*s**2 + 3*g*s - 376*h**3*s + 80*h**2*s**2 + 320*h*s**3 - 4*h*s)/(28*h*s)
+beta_m = 3*(5*h + 4*s)*(g - 4*h + 4*s)
+L 14 m 7 canonical U residuals [(6, -112*(-h + s)*(5*h + 4*s)), (8, 36*(-h + s)*(5*h + 4*s))] V failures [] K failures []
+a_m = 3*(48*a0*s + 4*a1*h - 12*a2*h + 80*a3*h**2 + 80*a3*h*s - 64*a3*s**2 + 210*g*h**2*s + 192*g*h*s**2 + 3*g*s - 456*h**3*s + 96*h**2*s**2 + 384*h*s**3 - 4*h*s)/(32*h*s)
+beta_m = 3*(5*h + 4*s)*(g - 4*h + 4*s)
+L 15 m 8 canonical U residuals [(6, -224*(-h + s)*(5*h + 4*s)), (8, 144*(-h + s)*(5*h + 4*s)), (10, -32*(-h + s)*(5*h + 4*s)/5)] V failures [] K failures []
+a_m = (48*a0*s + 4*a1*h - 12*a2*h + 80*a3*h**2 + 80*a3*h*s - 64*a3*s**2 + 230*g*h**2*s + 208*g*h*s**2 + 3*g*s - 536*h**3*s + 112*h**2*s**2 + 448*h*s**3 - 4*h*s)/(12*h*s)
+beta_m = 3*(5*h + 4*s)*(g - 4*h + 4*s)
+DONE

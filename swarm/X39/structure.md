@@ -1,0 +1,294 @@
+Last updated 2026-11-21 14:20 by X39 (Codex)
+
+# The crossing obstruction tower: what differentiation does
+
+Evidence convention: hand proofs below are complete arguments but **unrefereed**. The
+canonical PDE image formula is **exact at stages 9--19**, relative to the referee
+engine; its extension to all stages is a **conjecture**, explicitly isolated from
+the conditional all-stage arguments. Rational samples are CLAIMs about general
+parameters. No statement here decides (AX)(i).
+
+## 1. Three meanings of generation
+
+Let V_L be the space of homogeneous polynomials of degree L-4, odd under
+(y,z)->(-y,-z), with only terms containing z. Let I_L be the image of M63's five
+fibre columns, and K_L=I_L^perp. Write pi for deletion of z-free terms. A derivative
+D gives a dual lift lambda -> lambda o pi D.
+
+There are different assertions:
+
+1. **Weak containment:** K_L is contained in the span of all lower lifts. The
+   span can contain functionals which do not belong to K_L.
+2. **Generation by admissible lifts:** K_L equals the sum, over D, of
+   `(lift_D K_lower) intersect K_L`.
+3. **Nonlinear differential closure:** actual obstruction functions, including
+   their coefficient derivatives and affine residuals, generate a differential
+   ideal whose constraints are preserved by a specified motion.
+
+The prior test measures (1). It does not measure (2) or (3). At a generic rational
+background, its stage-11 span has dimension 13, while K_11 has dimension 12.
+Requiring each derivative family to annihilate the fibre leaves dimension 10.
+At stages 12--17 the admissible sum has codimension 1 in K_L. Two independently
+written PDE engines reproduce these counts. See `runs/admissible.txt` and
+`runs/independent_admissible.txt`.
+
+This does not invalidate cancellation between different differential consequences:
+such cancellation can be useful. It does invalidate treating the frozen K_L as
+a module closed under the named derivative operations. Nor does a failure of (2)
+prove that the nonlinear problem requires infinitely many independent functions.
+
+## 2. A canonical form of the image
+
+Set, for L>=9,
+
+    m=L-7, r2=x^2+y^2, R_j=Re(x+iy)^j, S_j=Im(x+iy)^j,
+    H=h+2s, P=5h+4s, v=g-4h+4s,
+    E=(s-h)P, beta=3Pv, t=36h(2h+s)=12(H^2-E).
+
+Assume hgs != 0. Let Omega be exactly M63's intrinsic polynomial (`result.md`
+Sec. 5), and put
+
+    alpha=-Omega/(17920hs) - 3H^2/2,
+    c_m=(4alpha+30E+(m-3)beta)/(m+1).
+
+The following four polynomials span the five-column image:
+
+    A_m = z R_(m+2),
+    B_m = z x^(m+2),
+    C_m = -2H z r2 R_m + z^2 S_(m+1),
+    D_m = z(t y^2 R_m + c_m r2 R_m) - 6H z^2 y R_m + z^3 R_m.       (CF)
+
+**Evidence for (CF).** `canonical.py` proves equality of the coefficient
+polynomials with h,g,s and all invariant free 3- and 4-jet entries symbolic, for
+every L=9,...,19. It works modulo the harmonic and x-only z columns, which are
+exactly A_m and B_m. Every coefficient is checked, not only the pivots. The
+4-jet drops out. The proof is computational at these finitely many stages, not
+a proof with m indeterminate. The second PDE engine checks the image spaces at
+specified rational backgrounds; its log states the stages actually checked.
+
+The formula also explains a failed intermediate guess. Initially D_m was guessed
+with `12H^2 y^2 R_m+a_m r2 R_m` as its z coefficient. This fits stages 9 and 10,
+but fails at stage 11 by `-16 E y^6/5`, modulo the chosen harmonic/x-only gauges.
+The general missing term is
+
+    12E/((m+1)(m+2)) (y d_y-4)(y d_y-2) R_(m+2),
+
+modulo an x-only term. Using
+`2y S_(m+1)=r2 R_m-R_(m+2)` reduces this correction to (CF).
+The simple two-stage guess therefore would have missed the y-direction defect.
+The failed test is retained in `runs/canonical.txt`; the corrected check is
+`runs/canonical_corrected.txt`.
+
+The only all-stage hypothesis used below is: **(CF) equals the actual five-column
+image at each stage under discussion.** Whether those five columns exhaust the
+entire moving fibre on every exceptional stratum is a further question. Generic
+stages 9--11 have the referee's fibre argument; the present computation never
+silently applies that argument at h=0 or rank-changing s=0 points.
+
+## 3. Conditional all-stage derivative lemma (hand proof)
+
+For the image (CF), let p_m=z r2 R_m. For m>=2, p_m is not in I_m=span(A_m,B_m,C_m,D_m).
+Indeed its z^3 and z^2 coefficients force the D and C coefficients to be zero.
+If p_m=a A_m+b B_m, applying Delta_2 to the z coefficient gives
+`4(m+1)R_m=b(m+2)(m+1)x^m`, impossible for m>=2.
+
+The recurrence `(m+1)c_m-m c_(m-1)=beta` gives, modulo the indicated target image,
+
+    pi d_x D_m   = beta p_(m-1)                 mod I_(m-1),
+    pi d_xx D_m  = 2m beta p_(m-2)              mod I_(m-2),
+    pi d_yy D_m  = -6m g P p_(m-2)              mod I_(m-2).       (D)
+
+The corresponding derivatives of A,B,C lie in the target image. All the axis
+identities are exact:
+
+    pi d_zz D_m = 6 A_(m-2),
+    pi d_yz D_m = -3m C_(m-2)-6H(m+2) A_(m-2),
+    pi d_yz C_m = 2(m+1) A_(m-2),
+    pi d_zz C_m = 0,
+
+and the projected yz/zz derivatives of A,B vanish.
+
+Proof details. Use d_x R_j=jR_(j-1), d_y R_j=-jS_(j-1),
+d_y S_j=jR_(j-1), and
+
+    d_x(r2 R_m)=R_(m+1)+(m+1)r2 R_(m-1),
+    2y S_(m-1)=r2 R_(m-2)-R_m.
+
+Differentiating D_m in x gives m D_(m-1), a harmonic z term, and
+`((m+1)c_m-m c_(m-1))p_(m-1)`. Differentiating again gives the first two
+congruences. For yy, first compute Delta_2 D_m: its z^2 term is
+`12Hm S_(m-1)`, and its z term, modulo harmonic polynomials, is
+`-2m t r2 R_(m-2)`. Subtract `12Hm C_(m-2)` to obtain
+`(24mH^2-2mt)p_(m-2)=24mE p_(m-2)` modulo the image.
+Subtract the xx congruence: `24mE-2m beta=-6mgP`.
+Direct differentiation gives the four axis identities. The same elementary
+identities applied to C show its x/xx/yy derivatives stay in the target image;
+this is immediate for A and B. This proves (D).
+
+Each full-row derivative map is onto V_lower (integrate the desired monomial in
+the named variables), so its dual lift is injective. Its failure to map K_lower
+into K_high is dual to the image of `I_high` in `V_lower/I_lower`.
+By (D) this failure has rank exactly one when the displayed scalar is nonzero,
+and zero when it is zero. This proves the line/axis dimension statements without
+counting unknowns. Use m>=3 for x and m>=4 for the second derivatives.
+
+Consequences on hgs != 0:
+
+| Motion | Transfers every functional precisely when |
+|---|---|
+| d_x or d_xx | (5h+4s)(g-4h+4s)=0 |
+| d_yy | 5h+4s=0 |
+| d_yz or d_zz | always |
+
+These are exact for the tested stage pairs through stage 19, and conditional on
+(CF) for all stages. The factor `g-4h+4s=2a'(0)` has an immediate geometric
+meaning. A geometric meaning of `5h+4s` is still open. It changes derivative
+transfer, not the rank four of the original image.
+
+## 4. Why one new admissible direction persists (hand proof, conditional on CF)
+
+Suppose hgs P v != 0. For each of x,xx,yy, a lower functional whose lift is
+admissible must annihilate p_lower, by (D). But
+
+    pi d_x p_m  = (m+1)p_(m-1)+A_(m-1),
+    pi d_xx p_m = m(m+1)p_(m-2)+2(m+1)A_(m-2),
+    pi d_yy p_m = -m(m+1)p_(m-2)+2(m+1)A_(m-2),
+    pi d_yz p_m = pi d_zz p_m = 0.
+
+Therefore p_m annihilates the sum of all individually admissible lower lifts.
+Since p_m is not in I_m, some element of K_m does not annihilate it. The sum is
+strictly smaller than K_m at every stage L>=11. This proves codimension **at
+least one**, not the stronger sampled value of exactly one from stage 12 onward.
+At stage 11 the actual computed codimension is two.
+
+Thus simply taking admissible x,xx,yy,yz,zz derivatives never completes the
+generic frozen tower in finitely many stages, if (CF) holds universally. This
+does not rule out mixed derivative combinations, a moving connection, or finite
+nonlinear differential closure.
+
+## 5. The exact stage-9/10 defect
+
+Let l5_10 be M63's fifth functional with its displayed normalization. The inverse
+x lift is defined by dividing a row weight at (a,b,c) by a and moving it to
+(a-1,b,c); this is possible for all invariant stage-10 monomials. Direct exact
+symbolic evaluation gives
+
+    inverse_x(2240hs l5_10)(G,SH,SB,K) = (0,0,0,0),
+    inverse_x(2240hs l5_10)(X0_9)
+       =4300800 h^2 s^2 (5h+4s)(g-4h+4s).                       (E10)
+
+`defect.py` and `runs/defect.txt` contain the identity computation. The independent
+engine evaluates the same identity on its own backgrounds (including a nonzero
+control), and rejects the old assertion that the loss occurs everywhere on
+hgs != 0. At the two planes in (E10), all five stage-10 functionals are x lifts
+of stage-9 functionals. Away from them exactly four are.
+
+## 6. Actual derivatives and the two proposed formulations of AX
+
+Let R=Phi_5 and f=lambda(y)R on an ambient jet chart. Translation covariance gives
+
+    V_x f = (V_x lambda)R + (lambda o d_x)Phi_6.
+
+At a full stage-9 jet R=0. The first term vanishes even for a jet-dependent lambda.
+This proves the derivative interpretation of the four existing symbolic
+identities:
+
+    F1=V_x f1, F2=V_x f2, F3=V_x f3, F4=(V_x f4)/3,
+
+with the normalizations of X39's prior script. Every raw invariant stage-10 row
+is an x derivative of a raw stage-9 row, because its x exponent is positive.
+The fifth is new only **after fibre elimination**: generally its inverse lift
+does not annihilate X0_9. Along z, the full stage-10 condition is the odd
+stage-9 linearized system evaluated on the axis re-centring vector (M63's
+refereed equivalence). The second-order zz/yz statements above concern frozen
+row spaces; yz also differentiates in the transverse y direction.
+
+An x translation preserves the half-turn but generally leaves the crossing:
+M27's E0 gives a'(0)=2s-2h+g/2 at k=1,a=0. Therefore the proposed (T) is not a
+vector field tangent to a subset of the crossing cover. Its correct reading is
+an ambient contact-direction condition, with representative/fibre choices
+quantified. On hgs != 0, the four derivatives plus F5=0 are equivalent to the
+five M63 consistency conditions, hence to existence of the corresponding
+stage-10 extension after those choices. This is a reformulation of the same
+common-zero problem, with no autonomous motion on the cover constructed.
+
+For repeated derivatives, terms such as `2(V_x lambda)(V_x R)` must also be
+accounted for; frozen row multiplication is not the total derivative of a
+reduced obstruction function by itself.
+
+The proposed (F), stated for **full formal solutions** of L13, is implied by
+finite (AX)(i). The converse needs a new extension theorem from finite jets to
+formal L13 solutions. A genuine finite equivalent is: every finite line jet at
+a=0,k=1,g!=0 satisfying **all** nominal-stage <=10 equations has s0=0.
+Keep the polynomial L13 equations and their required x derivatives, plus all
+level-5 equations seen at this stage (through x order one); never divide by a,
+s, or h at the crossing. This is M25/M27's finite formulation and retains the
+original algebraic difficulty.
+
+M27's induction at j>=2 uses both nonzero indicial factors and strict remainder
+order inequalities. At j=0,1 both arguments change. Factors 16h+g and 8h+g are
+handled by combinations of equations in the j>=2 proof; they are not new
+exceptions to (CF). A tangent-cone computation at the symmetric family is local
+and does not exclude distant components with s!=0.
+
+## 7. A positive finite-closure lemma away from the crossing (hand proof)
+
+On M25's regular chart ashkg != 0, include 1+a^2 among the inverted factors over
+C. Let q be its twelve phase coordinates and X its rational vector field. All
+denominators of X and transverse reconstruction are powers of a finite list of
+polynomials; choose their product G. Higher transverse constraints, after
+substitution of determined derivatives, lie in
+
+    R=Q[q_1,...,q_12,G^(-1)]
+
+(or its harmless complexification). Differentiation by X preserves R: it sends
+G^(-1) to -G^(-2)XG. For all reduced higher constraints f_j, form
+
+    I=(X^r f_j : all j, r>=0) in R.
+
+R is Noetherian, so this ideal is generated by finitely many of those elements,
+say F1,...,FN. The ideal is X-stable, since differentiation of any finite linear
+combination of generators in the defining infinite list remains in I. Hence
+XF=A(q)F for a matrix with entries in R. Along a regular integral curve, this
+is a homogeneous linear ODE for F. Uniqueness implies F(0)=0 => F identically
+zero, and all original f_j vanish. Conversely any solution of all the
+constraints lies in this invariant set. This is finite nonlinear constraint
+closure on the regular chart.
+
+This argument supplies no explicit generators, no order bound, no nonemptiness,
+and no extension across a=0. It cannot be used to settle AX. Along the axis,
+M37's count of newly introduced functions is heuristic and the available model
+does not supply an analogous finite phase ring. It is not a proof that no
+alternative finite axis formulation exists.
+
+## 8. Finite generation does not bound the deciding stage (hand counterexample)
+
+For the regular scalar flow t'=1 with one constraint f(t)=t^N=0, the point t=0
+satisfies f,Xf,...,X^(N-1)f=0, but X^N f=N! is nonzero. Thus even one genuine
+constraint generator can lead to incompatibility arbitrarily late under
+prolongation. The generator count alone gives no stage bound. In the crossing
+problem, frozen cokernel generation provides still less information. Formal
+integrability would additionally require compatible affine equations and the
+appropriate prolongation-surjectivity/rank statements. The claim in PRIOR_ART
+that the measured six-generator pattern implies formal integrability after
+stage 10 is therefore not justified.
+
+## 9. Exceptional cases and limits
+
+| Stratum | What follows here |
+|---|---|
+| hgs P v != 0 | rank-four model; x/xx/yy each lose one; valid-lift sum misses at least one |
+| hgs != 0, v=0, P!=0 | all x/xx transfer, yy still loses one; sampled new direction at stage 11 only |
+| hgs != 0, P=0 | every named derivative transfers; sampled K9 generates through stage 17 |
+| hgs != 0, 2h+s=0 | original rank unchanged; t=0 in CF; generic derivative loss can remain |
+| s=0, hg Omega0!=0 | M63's coordinate kernel; all sampled lifts transfer; a new generator at stage 11 when starting from K9 |
+| s=0, Omega0=0 | five-column rank drops; do not identify this model with the full fibre without rebuilding it |
+| h=0 | same warning: five columns have rank <=3; AX(i) still needs this locus |
+| g=0 | outside AX and outside the present normalizations |
+
+The stage-7 obstruction on s=0 means that "five seeds at stage 9 plus one at
+stage 11" is not a globally minimal generator count when earlier stages are
+allowed. Determining a minimal set there, and proving the canonical formula
+with m symbolic, remain open tasks. None of the rational backgrounds in the
+new tests is asserted to be a stage-9 solution; the polynomial identities
+concern the fibre-image construction on low crossing jets.
