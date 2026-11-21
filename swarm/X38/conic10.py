@@ -1,4 +1,4 @@
-# Last updated 2026-11-21 15:47 by X38 (Codex, conic-route collaborator)
+# Last updated 2026-11-21 18:03 by X38 (Codex)
 """Cheap capped CORE10 test on the existing certificate-cover conic.
 
 Plane h=3; g=t; s=(t-24)*(t+42)/(48*t). Clear only powers of the

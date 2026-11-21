@@ -1,11 +1,30 @@
-Last updated 2026-11-21 15:58 by X38 (Codex)
+Last updated 2026-11-21 18:05 by X38 (Codex)
 
-# X38 working notes — residual classified; plane OPEN
+# X38 working notes — final authorized conic closure attempt
 
 ## RESUME HERE
 
-STOPPED after completing the user's requested follow-up to X38/plane_closure.
-No local process or pending X38 request remains. The authoritative current
+RESUMED explicitly by the user at18:03: one final focused conic closure, up to
+1800s/run and6GB for one heavy process at a time. Plan: same stage11 core as the
+certificates, doubled unknown weights(4,2,6,4,10), parameter weight1. M61 measured
+doubling as beneficial on lines; stage11 was cheaper than CORE10 in M60/X38.
+First run source/hash/substitution, characteristic and planted-point controls
+at both certificate primes. Then one6GB/1800s solver run per prime, sequentially.
+If this formulation fails, consider only CORE10 doubled weights(4,8,2,6,4) as a
+distinct bounded fallback. No cluster request. The user's new authorization
+supersedes the previous90s stopping gate; no unrelated campaign is planned.
+
+Current controls: SW_TIMEOUT=120 swarm/sw run X38 swarm/X38/conic_final.py
+2147483647 --stage11 [actual CLI: --stage 11] --weights4,2,6,4,10 [space required]
+--prefix swarm/X38/work/conic11_heavy_2147483647 --controls-only,
+output runs/conic11_controls_2147483647.txt; session52843, started18:04:56,
+default3GB. Before the full run update this block with its command and session.
+qslib/msolve.py explicitly requires p<2^31, so both requested primes fit; actual
+near-limit nonunit controls will verify this solver installation accepts them.
+Read-only collaborators inspect weights/code and compare the observed conic to
+M31/M46/X39/M64 records. No one else runs a heavy computation.
+
+The previous continuation stopped after fully classifying residuals. The current
 findings, factor degrees and special-fibre table are in result.md; full proofs
 of the residual classification are in residual_theory.md. All modular outcomes
 remain CLAIM/unrefereed. Do not rerun the curve recovery or million-degree
