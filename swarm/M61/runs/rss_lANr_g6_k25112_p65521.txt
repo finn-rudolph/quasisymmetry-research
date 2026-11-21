@@ -1,0 +1,22 @@
+# elapsed_s rss_mb last_flushed_f4_row (lANr_g6_k25112_p65521.ms)
+     15    212 deg 15 sel 139 pairs 1881 mat 3319x13860 new 89 zero 51
+     30    311 deg 15 sel 139 pairs 1881 mat 3319x13860 new 89 zero 51
+     45    400 deg 15 sel 139 pairs 1881 mat 3319x13860 new 89 zero 51
+     60    480 deg 17 sel 300 pairs 4484 mat 12380x29246 new 83 zero 217
+     75    563 deg 17 sel 300 pairs 4484 mat 12380x29246 new 83 zero 217
+     90    700 deg 17 sel 300 pairs 4484 mat 12380x29246 new 83 zero 217
+    105    765 deg 17 sel 300 pairs 4484 mat 12380x29246 new 83 zero 217
+    120    812 deg 14 sel 15 pairs 3922 mat 1236x7770 new 9 zero 6
+    135    847 deg 14 sel 15 pairs 3922 mat 1236x7770 new 9 zero 6
+    150    876 deg 14 sel 15 pairs 3922 mat 1236x7770 new 9 zero 6
+    165    897 deg 14 sel 15 pairs 3922 mat 1236x7770 new 9 zero 6
+    180    956 deg 13 sel 300 pairs 15343 mat 3520x9449 new 300 zero 0
+    195    956 deg 13 sel 300 pairs 15343 mat 3520x9449 new 300 zero 0
+    210    956 deg 13 sel 300 pairs 15343 mat 3520x9449 new 300 zero 0
+    225    956 deg 14 sel 300 pairs 4325 mat 8373x12052 new 0 zero 302
+    240   1163 deg 14 sel 300 pairs 4325 mat 8373x12052 new 0 zero 302
+    255   1260 deg 14 sel 300 pairs 4325 mat 8373x12052 new 0 zero 302
+    270   1627 deg 14 sel 300 pairs 4325 mat 8373x12052 new 0 zero 302
+    285   2102 deg 14 sel 300 pairs 4325 mat 8373x12052 new 0 zero 302
+    300   2390 deg 14 sel 300 pairs 4325 mat 8373x12052 new 0 zero 302
+    315   2491 deg 14 sel 300 pairs 4325 mat 8373x12052 new 0 zero 302
