@@ -1,9 +1,9 @@
-Last updated 2026-11-21 14:50 by M64 (Claude Fable 5.2)
+Last updated 2026-11-21 16:05 by M64 (Claude Fable 5.2)
 
 # M64 notes (exploration lane: U3 monomial pivots, U2 why stage 10)
 
-Status: Part 1 in progress. The dictionary line model <-> jet model is derived (items 1-4 below; checks so far on the
-prior logs and `syz.py`); verification scripts being written. Part 2 (count model) planned (item P2).
+Status: Part 1 items 1-2 (dictionary, 18 pivots) DONE and verified exactly; U6 derived (u6.py running); next: s0 = 0
+predictions, symmetry statement, then Part 2 (count table), then result.md.
 
 ## Picture so far (hand derivations; evidence per item)
 
@@ -39,15 +39,54 @@ prior logs and `syz.py`); verification scripts being written. Part 2 (count mode
    8: 4, 9: 4, 10: 4) = min(z-type rows, 4): matches core10.log exactly (a2 | a3 | a4 ni4 nr4 ni3 | a5 ni5 nr5 s3 |
    a6 ni6 nr6 s4 | a7 ni7 nr7 s5).
 
+## Done since (all exact over Q, (h0,g0,s0) symbolic; logs in runs/)
+6. `dict.py` -> `runs/dict_L10.txt`: items 2-3 hold EXACTLY at stages 5-10 with NO fitted constant (W0 = 2 g0 read
+   from the engine): a_(w-3), ni_(w-3), s_(w-4) occur only in the rows D[i,0,l], with coefficient
+   (-1)^l 2 W0 [x^i y^l] d_y E(P), P = jet-side column under the constant dictionary; dependent column confirmed.
+7. `dict2.py` -> `runs/dict2_L10.txt`: the row rule for all rows: Delta E = d_z Phi-column, E = 0 at the labels of the
+   c-jet pivot rows and on the line; T[i,j,k] = (-1)^k (j+1) W0 [x^i y^k z^(j+1)] E, D[i,j,k] = (-1)^k 2 W0 (k+1)
+   [x^i y^(k+1) z^j] E. The harmonic freedom of E has dimension #c-jets + 1 at every stage (the c-jets ARE the
+   first-generation harmonic freedom). Checked: (K) d/dnr_n = -K - (n+1)(h+s)(d/dni - d/da) + (h+s) sig_n d/ds,
+   sig_n = C(n-1,2) - 1 + n(n+1)/2: at w = 10 all 18 rows agree with M63's full K column (incl. alpha and q = 2 nr2);
+   at w = 7..9 the c = 2 rows agree with the pivot 8h(w-3)(w-4)(w-5) Im zeta^(w-6). (X) the combination
+   X0 = (w-3)[(w-4) s d/ds_(w-5) - 2h d/da_(w-4) - s d/dni_(w-4)] on the rows T[.,1,.], D[.,2,.] equals the E-rule
+   image of (8/3) h s f_xxxy at stages 7, 8, 9, 10: M63's third-generation pivot is now exact over Q, second engine.
+   In line coordinates the c = 3 rows carry s_(w-5) and ni_(w-4) with const h g (e.g. T[5,1,0]: 128 hg, 384 hg), so
+   the line-model pivot of s_(w-5) is h0 g0^k and M63's h s is the normalisation X0 = 42 s d/ds5 + ... (lead of
+   the brief confirmed).
+8. `piv18.py`, `piv18_table.py` -> `runs/piv18_L10.txt`, `runs/piv18_table.txt`, `runs/piv18_L10.json`: instrumented
+   replay of M43's elimination reproduces the 18 pivots, and every exponent vector equals
+   (block entry or 2x2 minor) + sum_e d_e exp(pivot_e) - (stripped guard content): all 18 OK. Block entries used:
+   a: s0 g0^k; ni: minor s0 g0^k / (s0 g0) -> g0^k; nr: h0 g0^k; s_(w-5) (and ni3 at stage 7): h0 g0^k on a T[.,1,.]
+   row. E.g. a7v: (0,2,1) + (16,30,16) - (10,29,11) = (6,3,6).
+9. U6 by hand from the syzygy (degree 1 and 2 parts): D[1,1,0] = h0 D[0,0,1] (h0 from B_1 = grad(xy - h0 xz)),
+   D[0,3,0] = -(h0 + [y^2 z]chi_3)/3 D[0,0,1] = -(8h0 - g0)/12 D[0,0,1] ([y^2 z]chi_3 = h0 - g0/4). `u6.py` checks
+   both on the un-normalised rows and the relation count per stage (running).
+10. X39 (finished, resumed) has the jet-side image for all stages 9-19 in closed form (CF): A = z R_(m+2),
+   B = z x^(m+2), C = -2H z r2 R_m + z^2 S_(m+1), D = z(...) - 6H z^2 y R_m + z^3 R_m, H = h+2s, m = L-7. With the
+   dictionary this gives the line block at every stage (conditional on CF beyond 19).
+
+## Predictions worked out (to be written up / tested)
+- s0 = 0: a column gone (G = tangent of the symmetric family, free function a(X)); (ni_n, s_(n-1)) have 2x2
+  minors 8 h g (m' - m) v_l v_l' (monomial) on any two D-levels; single entries 8m h0 + g0 (ni), 16m h0 + g0 (s).
+  Only stages 5, 6 have a single D-row, so only 8h0 + g0 (ni2, ni3) and 16h0 + g0 (s1, s2) are forced; 24h0 + g0
+  (ni on a level-5 row) is avoidable -> predicted NOT special. Consistent: M52's guards h0, g0, 8h0+g0; 338 jets
+  also on 8h0 + g0 = 0; (ii-b) special only on 16h0 + g0 = 0 (stage-5 condition reduces to (16h0+g0) s1 = 0).
+- N17: Omega_0 = -6720 h (2[x^2]u_y + 3[xy]u_x - 20 h q) in line coordinates is affine in (s1, ni2, nr2) with
+  s1 : ni2 = 6 : 4; eliminating ni2 by the stage-5 condition gives the s1-coefficient 4(4h+g)/(8h+g): M52's
+  "-(4h0 + g0)" for N17. L (a3 at stage 7) is NOT explained by the top-level structure (at stages 7, 8 the
+  third-generation column of a lies in the image of the second-generation columns).
+
 ## Plan
-- `dict.py`: assert items 2-3 on the raw export for w = 5..10 (11 if it fits), incl. nr <-> K and s_(w-5) <-> X0.
-- `u6.py`: U6 and the other redundant rows from the syzygy (stages 6-8 exactly).
-- `piv18.py`: instrumented replay of M43's elimination: each of the 18 pivots = block monomial x accumulated
-  pivot powers / stripped content.
-- Predictions: s0 = 0 forms (8m h0 + g0 on a level-(2m-1) row: 24h0 + g0 only if ni is pivoted on a level-5 row),
-  M48's 2h+s, M52's L, N17.
+- s0 = 0 script (optional): top-block ranks on strata; third-generation coefficient of a at s0 = 0, stages 9, 10.
+- Symmetry statement (item 5 of the brief). U7: only via X39's (CF) (H = h+2s); not derived.
 - P2: count table (z-type rows floor((L-3)/2)^2 minus 4 pivots: 0, 0, 0, 0, 5, 5, 12 new functions at stages
   5..11; stage 10 is the first stage where the cumulative count 10 exceeds 5 fibre unknowns + d parameters).
+- result.md.
 
 ## Dead ends
-(none yet)
+- A symmetry behind the invisible direction F = (2h+s) G - s SH: none found. In line coordinates
+  F = n s0 d/ds_(n-1) - 2 h0 d/da_n - s0 d/dni_n, i.e. (da, d Im m, ds) = (-2h0 phi, -s0 phi, s0 phi'); it is not the
+  top part of a reparametrisation of the line (that would move Re m) nor of the dilation. It is the kernel of a
+  rank-1 map on the 2-dim space of z-independent gradient perturbations (dB, du) = (alpha grad f, beta grad f)
+  (SH = s(Re zeta^n) is du = -grad f): column = 8 f_xxy (alpha s - beta (2h+s)).
