@@ -1,0 +1,20 @@
+gen_solve: 1 target(s), timeout 1200s each, threads 4, mode g2, pairs 300, elim 0, linalg 44
+gen_solve: generator: bash swarm/M61/cluster/gen.sh 65521 gstest
+raw conditions: 55, 5.3s, RSS 140
+guards ['g0', '8*h0 + g0', 'h0']
+done 23.4s RSS 489
+core sha256 f45b0a4addfcc69e47d261dca819be583bfeb567cdff5633518649a6302a5ce6
+CHART {"spec": "plane", "chart": "AN", "p": 65521, "stage": 10, "dropped": [["a6v", "c17"]], "eliminated": [["a4v", "c2"], ["a5v", "c12"]], "n17": "drop", "N17": null, "E0": "c4", "E0_terms": 276, "a3v_coeff_terms": 21, "L": "h0^3 + 57128*h0^2*s1v + 29307*h0^2 + 54072*h0*s1v + 23042*h0*nr2 + 7916*h0
+CHART {"spec": "plane", "chart": "AN", "p": 65521, "stage": 10, "dropped": [["a6v", "c17"]], "eliminated": [["a4v", "c2"], ["a5v", "c12"]], "n17": "drop", "N17": null, "E0": "c4", "E0_terms": 396, "a3v_coeff_terms": 15, "L": "h0^3 + 36855*h0^2*g0 + 52212*h0*g0^2 + 17404*h0*g0*s1v + 32759*h0*nr2 + 81
+da6145620c9cff99bfd30db2917146901767ff87d2d04f40bff623571ea78b07  gstest/iiaW_65521_l1.ms
+8b94098febad31757b74c1fcae30f852bd4a932d7b76c53264f2d7fb5b4ad2a2  gstest/iiaW_65521_AN.ms
+gen_solve: generator rc=0 seconds=31
+== target gstest/iiaW_65521_l1.ms: sha256 da6145620c9cff99, 1116383 bytes
+   input: 7 variables, characteristic 65521, 24 polynomials; lint OK
+   cmd: msolve -f gstest/iiaW_65521_l1.ms -o gstest/iiaW_65521_l1.ms.answer -t 4 -g 2 -m 300 -l 44 -v 2
+   rc=0 seconds=279.4 maxrss_kb=1981088 timed_out=0 timeout=1200s omp_num_threads=4 rlimit_as=4GB
+   answer: UNIT (1 elements, mode g2)
+   head: [1]:
+gen_solve: summary
+   gstest/iiaW_65521_l1.ms: UNIT (1 elements, mode g2)
+gen_solve: end 2026-11-21T11:41:06-05:00 elapsed 310s; targets without answer: 0 of 1

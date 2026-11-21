@@ -1,9 +1,9 @@
-Last updated 2026-11-21 11:18 by M61 (Claude Opus 5.5)
+Last updated 2026-11-21 11:38 by M61 (Claude Opus 5.5)
 
 # M61 notes
 
-Status: step 4 calibration: weighted plane done (no answer in 30 min, see 11:16); DRL plane running 11:16-11:46
-(`step3c.sh`). Then: cluster request IIA10W (README drafted), then step 2 (X37 / pcross on g0 = 6) and step 5.
+Status: step 4 calibration done (11:36). Local end-to-end test of the cluster pipeline (gen_solve + gen.sh, line
+target only) running; then register IIA10W; then step 2 (X37 / pcross on g0 = 6) and step 5.
 The default-order (2,4,1,1,2) l1 run was stopped by hand at 35 s (superseded; to rerun while the cluster runs).
 
 ## Setup
@@ -63,6 +63,13 @@ The default-order (2,4,1,1,2) l1 run was stopped by hand at 35 s (superseded; to
   65521 (largest matrix 67572 x 71566 at weighted degree 31). Input sha256 66ed1eb5... (65521: da614562...).
   `runs/log_lANr_l1234_k48224_p65519.txt`. With chart B (the plane chart B restricted, fact ae723db4) and the same
   split (lcheck): the first target on l1 (off its guard points) mod 65521 and 65519. CLAIM (two primes).
+- 11:36 Calibration, DRL plane chart AN (the IIA10 input fbc9658e...), same options: SIGSEGV at the 6 GB cap after
+  1149 s (peak RSS 5.37 GB); 222 rounds, degree 16-18; pair list 4.8k (150 s) -> 22.4k (1124 s), growing; largest
+  matrix 41101 x 342879; 14452 new elements, 10257 zero reductions; RSS ~0.27 GB per minute. Against the weighted
+  plane at the same time (~1120 s): pairs 22k vs 10.4k, RSS 5.0 vs 3.6-3.9 GB, new elements 14.5k vs ~6.3k. The
+  weighted order halves the plane's growth rates (pairs, memory); on lines it gave 3-10x. M52's DRL plane on the
+  cluster at 20-23 h: degree 15-17, pairs 71k -> 63k (shrinking), matrices up to 170k x 589k, 75 GB.
+  `runs/log_cal_iia_65521_AN.txt`, `runs/rss_cal_iia_65521_AN.txt`.
 - 11:16 Calibration, plane chart AN, weights (4,8,2,2,4), 65521, -t 4 -l 44 -m 300, 6 GB cap (input sha256
   8b94098f...): NO ANSWER at the 1800 s limit (by design), peak RSS 4.5 GB; 611 rounds, weighted degree 28-31 (max 31),
   pair list 4.2k (160 s) -> 11.8k (1800 s), still growing; largest matrix 106985 x 309254 at degree 31; 7076 new
