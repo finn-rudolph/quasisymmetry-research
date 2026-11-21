@@ -1,9 +1,9 @@
-Last updated 2026-11-21 10:22 by M61 (Claude Opus 5.5)
+Last updated 2026-11-21 10:33 by M61 (Claude Opus 5.5)
 
 # M61 notes
 
-Status: step 3 (order/weight exploration on l1 at 65521): (4,8,2,2,4) is 3x faster than (2,4,1,1,2); testing
-(8,16,4,4,8) and (6,12,3,3,6) (`step3b.sh`, 10:20-), then the gate with the best vector (l1 at 65519, l2 at both).
+Status: step 3 gate running with (4,8,2,2,4): l1 at 65519, l2 = (31415+9265t, 35897+9323t) at 65521 and 65519;
+then step 4 calibration: plane chart AN (4,8,2,2,4) 30 min at 6 GB, then DRL plane 30 min (`step3c.sh`, 10:32-).
 The default-order (2,4,1,1,2) l1 run was stopped by hand at 35 s (superseded; to rerun while the cluster runs).
 
 ## Setup
@@ -59,6 +59,15 @@ The default-order (2,4,1,1,2) l1 run was stopped by hand at 35 s (superseded; to
   (sha256 da614562...). `runs/log_lANr_l123_k48224_p65521.txt`. CLAIM (one prime). 3x faster and half the memory of
   (2,4,1,1,2) (params-last 814 s / 4.1 GB) and (3,5,1,2,2) (776 s / 3.0 GB). Same trend as the planted control:
   heavier unknowns (a lighter parameter) are faster. Order of the parameter relative to the unknowns is the knob.
+- 10:37 **Gate, line l1 at both primes, (4,8,2,2,4): `[1]` at 65519 in 279.4 s, 1934 MB**, F4 profile identical to
+  65521 (largest matrix 67572 x 71566 at weighted degree 31). Input sha256 66ed1eb5... (65521: da614562...).
+  `runs/log_lANr_l1234_k48224_p65519.txt`. With chart B (the plane chart B restricted, fact ae723db4) and the same
+  split (lcheck): the first target on l1 (off its guard points) mod 65521 and 65519. CLAIM (two primes).
+- 10:32 Scale of the unknown weights against the parameter (l1, 65521, default order, -t 4 -l 44 -m 300, 6 GB):
+  x1 = (2,4,1,1,2): ~800 s (params-last 814 s / 4.1 GB; (3,5,1,2,2) 776 s / 3.0 GB; the prior art's default-order
+  run died at the 3 GB cap at 592 s); x2 = (4,8,2,2,4): 285 s / 1.93 GB (degree 31); x3 = (6,12,3,3,6): 318 s /
+  2.24 GB (degree 40); x4 = (8,16,4,4,8): 507 s / 2.98 GB (degree 49). Optimum near x2: chosen for the gate and the
+  plane. `runs/log_lANr_l1234_k*_p65521.txt`. CLAIM (each a `[1]` at 65521).
 - 09:40 `core61.py` (copy of M52's core.py, output dir configurable) rebuilds the core byte-identically (f45b0a4a...,
   24 s): the cluster generator can build the core into its own output directory.
 - Weighted plane input (2,4,1,1,2), 65521: sha256 d2b7b5545995ed8e..., 2.26 MB.
