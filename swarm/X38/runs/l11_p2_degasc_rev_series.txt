@@ -1,0 +1,2 @@
+START 2026-11-21 09:26 series
+[   27.2s] series: prime 0 (2147483629), t0 = 1181024430, 3400 coefficients, n = 1000, nnz(B) = 3792572

@@ -1,0 +1,2 @@
+START 2026-11-21 09:25 struct
+[    2.7s] struct: order degasc, 1206 unknowns, 1057 equations, rank 1000, square system 1000 x 1000, t-degree of entries <= 28

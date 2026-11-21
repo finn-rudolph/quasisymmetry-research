@@ -1,0 +1,5 @@
+START 2026-11-21 09:22 degree
+PADE P 2147483647 N 3600 n 1000 seed 5 numerator 1393 denominator 1398 certain True
+PADE P 2147483647 N 3600 n 1000 seed 6 numerator 1393 denominator 1398 certain True
+ALL_NUMERATOR_TAILS_OK 1000 maximum_degree 1393
+DENOMINATOR degree 1398 sha256 a31068e21c43800ea06464b6943b21af181ea8953cbf17d706d853ada867f445

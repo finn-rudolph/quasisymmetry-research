@@ -1,0 +1,4 @@
+START 2026-11-21 09:23 prune
+PRUNE_SAMPLE 0 P 2147483647 t 412445355 n 1000 nonzero 844 full_rows 902 bad_rows 0 solve_seconds 0.37
+PRUNE_SAMPLE 1 P 2147483647 t 1429480795 n 1000 nonzero 844 full_rows 902 bad_rows 0 solve_seconds 0.37
+PRUNED_SUPPORT 1000 to 844 per_cofactor [0, 0, 0, 0, 0, 0, 0, 99, 0, 0, 0, 53, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 53, 3, 11, 21, 33, 75, 0, 0, 0, 33, 0, 0, 0, 33, 53, 75, 125, 3, 21, 33, 69, 3, 3, 11, 20, 3, 11, 0]

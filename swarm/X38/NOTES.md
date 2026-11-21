@@ -1,14 +1,19 @@
-Last updated 2026-11-21 09:21 by X38 (Codex)
+Last updated 2026-11-21 09:27 by X38 (Codex)
 
 # X38 working notes
 
 ## RESUME HERE
 
 Status: exact raw stage-11 export complete in 91 s; symbolic modular core in 81 s.
-Current run: full identity verification of best degasc; convert coordinate lines
-(3,t,2) and (3,-7,t); REUSE SAME PIVOTS using probe.py rebind; N3600 series with
-/usr/bin/time metrics; independent Pade/all tails. Logs runs/l11_{g,s}_*.txt and
-l11_best_verify.txt. SW_TIMEOUT=600 per series, expected ~1 min, <3 GB.
+Current run: full restartable plane sampler on g=101 with pruned n=844 support,
+N2300, then focused controls (Pade cancellation, planted interpolation, numerator
+fault), then full-support ranks at (h,g,s)=(3,6,17),(3,-12,17), both primes.
+Logs runs/sample_v101.txt, tool_controls.txt, special_P_G_rank.txt. One heavy
+process at a time, SW_TIMEOUT=600 for sample, expected ~1 minute, <3 GB.
+Second prime COMPLETE: same n=1000, d=1583/1591, gcd degree 17 with identical
+multiplicities. Full degasc polynomial identity passes on all 902 rows at both
+2147483647 and 2147483629 (runs/l11_p2_*.txt). Target pruning keeps 844 columns;
+two off-diagonal g-line sample checks have zero residual on all rows, each solve 0.37 s.
 Best tested support weights (2,1,3,2,5,1): n=1000; d=1583 (degasc), 1591
 (degasc_rev), N4000 series about 32 s. Gcd measured in runs/l11_best_gcd.txt.
 Stage11 first weighted FULL coefficient identity PASSES: 943 active rows, 885
@@ -88,6 +93,17 @@ algorithm variants. They do not run computations or alter files.
 | Stage11 weight search | pending | pending | 13 weights: supports 1206..4973; smallest at (2,1,3,2,5,1). Runs/l11_w*_support.txt |
 | Stage11 weights (2,1,3,2,5,1), degasc | 1000 | 1583 | runs/l11_best_degasc_*.txt; two independent projections, all tails |
 | Same, degasc_rev | 1000 | 1591 | runs/l11_best_degasc_rev_*.txt; 32.4 s for N4000 |
+| Same fixed pivots, (3,t,2) | 1000 | 1398 | runs/l11_g_{series,degree}.txt; N3600, 22.94 s, 470 MiB |
+| Same fixed pivots, (3,-7,t) | 1000 | 1093 | runs/l11_s_{series,degree}.txt; N3600, 22.18 s, 451 MiB |
+| Best second prime 2147483629 | 1000 | 1583 / 1591 | runs/l11_p2_*; gcd 17; full degasc identity PASS |
+| Target-pruned best support | 844 | pending new-line calibration | runs/l11_best_prune.txt and l11_best_pruned_struct.txt |
+
+Best full identity: 902 active coefficient rows, 844 nonzero columns, PASS exactly
+mod first prime (runs/l11_best_verify.txt). Two-order gcd degree 17: s0^9, g0^5,
+(g0-6)^2,(g0+12), interpreted only on the tested line, not as a global common-curve proof.
+Coordinate costs imply about 1408 vertical lines/order/prime at N~2236; complete
+three-order/two-prime campaign still tens of core-hours before closure. Draft request
+will cost the complete campaign, not treat one cheap slice as a plane decision.
 
 ## Dead ends and open items
 
