@@ -25,8 +25,8 @@ full `render`); lessons: `knowledge/INDEX.md`; round 8's record: `rounds/R8/RESU
 - Lanes running (rows in `rounds/R9/LANES.md`): M63 (U1; Fable max, cores 12-15); X38 ((AX)(i), one plane by
   certificates; Astra ultra, cores 8-11): stopped 09:42 at D3, resumed 09:46 in the same Codex session with a custom
   message (`swarm/.state/X38.resume_msg.txt`; not via the launcher, which exits when result.md exists; process
-  `codex exec resume`, log lines appended to `swarm/.state/codex_X38.log`). When it ends: referee. If Astra's usage
-  ends first: the user chooses a successor model.
+  `codex exec resume`, log lines appended to `swarm/.state/codex_X38.log`). When it ends: referee. Astra usage is
+  no longer short (the user, 21 Nov): no handover expected.
 - M61 ((ii-a) chart AN by weighted F4, I12; Opus max, cores 0-3) launched 21 Nov 09:26 (fourth lane).
 - U1 and B1 were briefed under swapped IDs; the directories and IDs were swapped after the checks (the user swapped
   the models).
