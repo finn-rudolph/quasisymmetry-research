@@ -124,7 +124,9 @@ global bivariate identity without a justified degree bound or reconstructed cofa
 Principal replay: `bash swarm/X38/reproduce.sh`. Tools are `probe.py`,
 `plane_samples.py`, `validate_tools.py`; all Python is run through `swarm/sw run X38`.
 Large regenerable systems and series remain ignored under `work/`; committed evidence
-is the small text logs and denominator files in `runs/`. No package or network use.
+is the small text logs and denominator files in `runs/`. A read-only index audit found
+all 136 source/evidence files tracked and below 2 MB (`runs/record_check.txt`).
+No package or network use.
 
 ## What this says about the structure
 

@@ -8,8 +8,9 @@ Status: lane finished under the brief's D3 option. Read result.md for the comple
 report and evidence. No computation is running. No cluster request was registered
 or submitted. Do not restart the lane; the remaining work is a separate campaign.
 
-The last action is a record audit and final `swarm/sw sync X38`. All mathematical
-claims remain unrefereed; no plane or all-parameter statement was decided.
+Record audit complete: 136 source/evidence files are tracked and below 2 MB,
+with no missing files (runs/record_check.txt). Final sync includes that audit log.
+All mathematical claims remain unrefereed; no plane or all-parameter statement was decided.
 
 ## Main measurements
 
