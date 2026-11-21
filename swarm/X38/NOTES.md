@@ -1,14 +1,17 @@
-Last updated 2026-11-21 09:13 by X38 (Codex)
+Last updated 2026-11-21 09:15 by X38 (Codex)
 
 # X38 working notes
 
 ## RESUME HERE
 
 Status: exact raw stage-11 export complete in 91 s; symbolic modular core in 81 s.
-Current run: struct on stage11 weighted support, exact singleton-row zero-column
-peeling, then struct again. Commands are `probe.py struct ...l11_wp.supp ...l11_wp.st`,
-`probe.py peel ...l11_wp.st ...l11_wp_peel.supp`, then struct on the peeled support.
-Logs runs/l11_wp_{struct,peel,peel_struct}.txt; expected <1 min, <3 GB.
+Current run: probe.py verify of l11_wp.st, l11_wp_ser_2147483647.npz and
+runs/D_l11_wp.txt, full coefficient identity in F_p[t,x], all rows (no pivot-only
+check). SW_TIMEOUT=600, log runs/l11_wp_verify.txt. Expected <1 min, <3 GB.
+Stage11 weighted lift n=1083, d=1823 (both independent projections agree,
+all 1083 numerator tails checked). N=4000 series took 39.3 s. This is a substantial
+reduction from n=4577,d=3805, but plane cost still must be measured on coordinate lines.
+Singleton-row peeling removes no columns; target-specific solve pruning remains open.
 Support experiments: stage11 dp gives 3042 columns; wp(2,1,3,2,4,1) gives 1462.
 CORE10 dp gives 6585; wp(2,4,1,3,2,1) gives 2888. Reverse generators changes which
 duplicate rows appear but not total support size. Stage11 degree sorting equals nat.
@@ -74,7 +77,7 @@ algorithm variants. They do not run computations or alter files.
 | Prior CORE10 degasc_rev | 4577 | 3751 | prior/padedeg_gl_degasc_rev_N9000.txt (one prime) |
 | Stage11 normal/reverse/x-degree lift | pending | pending | runs/l11_*_support.txt: 3042 cofactor columns, vs 6585 baseline |
 | CORE10 weighted lift | pending | pending | runs/l10_wp_support.txt: 2888 cofactor columns |
-| Stage11 weighted lift | pending | pending | runs/l11_wp_support.txt: 1462 cofactor columns |
+| Stage11 weighted lift | 1083 | 1823 | runs/l11_wp_{support,struct,series,degree}.txt: N4000, 39.3 s, two projections and all tails; D in runs/D_l11_wp.txt |
 
 ## Dead ends and open items
 

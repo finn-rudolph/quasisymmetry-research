@@ -1,4 +1,4 @@
-# Last updated 2026-11-21 09:12 by X38 (Codex)
+# Last updated 2026-11-21 09:14 by X38 (Codex)
 """X38 fixed-support experiments. Run only through swarm/sw run X38.
 
 support SYS SUPP --polyorder nat|rev|xasc|xdesc|wasc|wdesc --weights 2,4,1,3,2,1
@@ -250,6 +250,46 @@ def peel(a):
           'per_cofactor',list(map(len,ss)),flush=True)
 
 
+def verify(a):
+    """Full coefficient identity in F_p[s,x], independent of the sparse recurrence.
+
+    All coefficient rows are included; use --fault to exercise the checker.
+    """
+    S,polys,st,pu,ent,one,n=cl.load_struct(a.system,a.structure)
+    Z=np.load(a.series)
+    P,t0,X=int(Z['P']),int(Z['t0']),Z['ser'].astype(np.int64)
+    lines=open(a.denominator).read().splitlines()
+    if lines[0].startswith('Last updated'):lines=lines[1:]
+    assert lines[0]=='P %d'%P
+    D=nmod_poly(list(map(int,lines[1].split())),P)
+    ds=D.compose(nmod_poly([t0,1],P))
+    N=X.shape[0]
+    ns=[nmod_poly(list(map(int,X[:,j])),P).mul_low(ds,N) for j in range(n)]
+    assert all(q.degree()+20<N for q in ns)
+    if a.fault:ns[0]+=1
+    byx=[]
+    for f in polys:
+        entries={}
+        for (k,e),q in f.items():
+            entries.setdefault(e,{})[k]=cl.mod_coef(q,P)
+        byx.append({e:nmod_poly([c.get(k,0) for k in range(max(c)+1)],P).compose(
+                    nmod_poly([t0,1],P)) for e,c in entries.items()})
+    residual={(0,)*len(S['vars']):-ds}
+    for j,(i,m) in enumerate(pu):
+        if not ns[j]:continue
+        for e,c in byx[i].items():
+            mu=tuple(x+y for x,y in zip(m,e))
+            z=ns[j]*c
+            residual[mu]=residual[mu]+z if mu in residual else z
+    bad=sum(bool(f) for f in residual.values())
+    print('FULL_IDENTITY','FAIL' if bad else 'PASS','P',P,'rows',len(residual),
+          'bad_rows',bad,'active_columns',sum(bool(q) for q in ns),'D_degree',D.degree(),
+          'system_sha256',cl.sha256_file(a.system),
+          'structure_sha256',cl.sha256_file(a.structure),
+          'denominator_sha256',cl.sha256_file(a.denominator),flush=True)
+    assert not bad,'full polynomial certificate identity fails'
+
+
 def main():
     ap=argparse.ArgumentParser()
     sp=ap.add_subparsers(dest='mode',required=True)
@@ -269,6 +309,8 @@ def main():
     p.add_argument('--other');p.add_argument('--points',type=int,default=2)
     p.add_argument('--seed',type=int,default=1);p.add_argument('--prime',type=int,default=2147483647)
     p=sp.add_parser('peel');p.add_argument('system');p.add_argument('structure');p.add_argument('support')
+    p=sp.add_parser('verify');p.add_argument('system');p.add_argument('structure');p.add_argument('series')
+    p.add_argument('denominator');p.add_argument('--fault',action='store_true')
     a=ap.parse_args()
     print('START',stamp(),a.mode,flush=True)
     if a.mode=='support':support(a)
@@ -276,6 +318,7 @@ def main():
     elif a.mode=='degree':degree(a)
     elif a.mode=='prune':prune(a)
     elif a.mode=='peel':peel(a)
+    elif a.mode=='verify':verify(a)
     else:
         S,_=cl.load_system(a.system)
         assert S.get('source',{}).get('modulus',a.prime)==a.prime
