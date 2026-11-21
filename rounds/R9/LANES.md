@@ -3,7 +3,7 @@ Last updated 2026-11-21 08:42 by the orchestrator (Claude Opus 5.5)
 # Round 9: lanes
 
 Status: opened 20 Nov. Lanes agreed with the user on 21 Nov: M61 (B2, chart AN of (ii-a)), M62 (B5, CORE10 = M50's
-core), M63 (B1, (AX)(i) at all parameters, Fable), X38 (explanation lane on U1, Astra); briefs being written. No
+core), X38 (B1, (AX)(i) at all parameters, Astra), M63 (explanation lane on U1, Fable); briefs being written. No
 cluster job running. Process: `rules/` (decisions summarised in `IDEAS.md` Sec. 2). Explanation lanes for later:
 `rounds/R10/IDEAS.md`.
 
