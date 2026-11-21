@@ -1,4 +1,4 @@
-Last updated 2026-11-21 10:17 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-21 10:18 by the orchestrator (Claude Opus 5.5)
 
 # Round 9: lanes
 
@@ -72,5 +72,5 @@ Next free IDs: M64 (Claude), X39 (Codex).
 | M52 | (round 8) (ii-a) first target for all (h0, g0 != 0) at stage 10 mod p, split symbolic core (`swarm/M52/MISSION.md`; row in `rounds/R8/LANES.md`) | Opus max, cores 12-15 | 19 Nov 08:34 | ended 20 Nov; refereed jointly with CEN3, AXP2b (`REVIEW.md`): charts ACCEPTED as constructions, plane chart B and line h0 = 1 CLAIM at two primes; chart AN open |
 | M62 | B5: CORE10 equals M50's core exactly (harmonised pivots, two checkers); then qexp's other exports (`swarm/M62/MISSION.md`) | Opus max, cores 4-7 | 21 Nov 09:04 | ended 09:38; refereed (`REVIEW.md`): all ACCEPTED (exact); CORE10, e50, qexp's exports exact; pivot lemma |
 | M63 | U1: why stage 10 is five functions on the stage-9 variety (coker of the 12 x 12 invariant system), and what it says about (i), (ii-a); exploration (`swarm/M63/MISSION.md`) | Fable max, cores 12-15 | 21 Nov 09:04 | running |
-| X38 | B1: (AX)(i) at all parameters: one plane mod p by certificates over its function field, or a reduction (`swarm/X38/MISSION.md`) | Astra ultra, cores 8-11 | 21 Nov 09:04 | stopped 09:42 at D3 (certificate 844 columns, degree ~1590; plane open); resumed 09:46 toward D1 (closure, cluster request), the user's go |
+| X38 | B1: (AX)(i) at all parameters: one plane mod p by certificates over its function field, or a reduction (`swarm/X38/MISSION.md`) | Astra ultra, cores 8-11 | 21 Nov 09:04 | resumed turn ended 10:16: closure costed, request X38/plane_closure (about 120 core-hours, both primes) submitted step by step (`JOBS.md`); lane idle until the answers |
 | M61 | B2: (ii-a) first target, chart AN on the whole (h0, g0)-plane mod p by weighted F4 (I12); g0 = 6 at two primes; one cluster request (`swarm/M61/MISSION.md`) | Opus max, cores 0-3 | 21 Nov 09:26 | running |

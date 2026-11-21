@@ -1,4 +1,4 @@
-Last updated 2026-11-21 09:57 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-21 10:18 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -22,18 +22,17 @@ full `render`); lessons: `knowledge/INDEX.md`; round 8's record: `rounds/R8/RESU
 
 - M62 (CORE10 = M50's core) ended 09:38, stop criterion met; its referee (Opus xhigh, cores 4-7) running since
   09:39; then review the diff (`git diff knowledge/ rounds/R9/IDEAS.md`), commit, tell the user.
-- Lanes running (rows in `rounds/R9/LANES.md`): M63 (U1; Fable max, cores 12-15); X38 ((AX)(i), one plane by
-  certificates; Astra ultra, cores 8-11): stopped 09:42 at D3, resumed 09:46 in the same Codex session with a custom
-  message (`swarm/.state/X38.resume_msg.txt`; not via the launcher, which exits when result.md exists; process
-  `codex exec resume`, log lines appended to `swarm/.state/codex_X38.log`). When it ends: referee. Astra usage is
-  no longer short (the user, 21 Nov): no handover expected.
+- Lanes: M63 (U1; Fable max, cores 12-15) and M61 running. X38 ((AX)(i), plane h0 = 3 by stage-11 certificates;
+  Astra ultra, cores 8-11) idle since 10:16 after its resumed turn (custom resume message in
+  `swarm/.state/X38.resume_msg.txt`; the launcher exits when result.md exists, so resume with `codex exec resume
+  <thread>` as done at 09:46). Its request X38/plane_closure runs in five gated steps (`swarm/X38/cluster/README.md`):
+  1 bootstrap (submitted), 2 recovery arrays (6 sections x ~178 tasks, waves of <= 64 per prime), 3 reduce, 4 four
+  resultants, 5 merge/fibres. Read each gate before the next step; then referee X38 with the answers.
 - M61 ((ii-a) chart AN by weighted F4, I12; Opus max, cores 0-3) launched 21 Nov 09:26 (fourth lane).
 - U1 and B1 were briefed under swapped IDs; the directories and IDs were swapped after the checks (the user swapped
   the models).
-- Cluster: no job running. CEN3c (229, 251 PASSED; 223 control as expected) and CEN3q (65519: steps 1-2 and the
-  second engine UNIT) done, rows in `rounds/R9/JOBS.md`. Cluster-result check of CEN3c + CEN3q + M47 G4 / G4G
-  (Opus xhigh, cores 16-19) running since 09:57; then review its diff (graph, attempts, M52 / M47 REVIEW
-  addenda), commit. Watcher not running (no job).
+- Cluster: X38/plane_closure step 1 running (`rounds/R9/JOBS.md`); watcher running
+  (`WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3'`). CEN3c/CEN3q and M47 G4/G4G checked and committed.
 - Cancelling or otherwise destroying cluster jobs: only on the user's explicit go. `mit_normal` showed week-long
   start estimates on 20 Nov; `mit_preemptable` starts fast but restarts long jobs from scratch.
 
