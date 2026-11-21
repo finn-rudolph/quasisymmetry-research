@@ -1,0 +1,27 @@
+export built (29.9s)
+
+(K) the nr_(w-3) column against -K + stream compensation
+   stage 7 (c = 2 rows only): 3 of 3 rows agree
+   stage 8 (c = 2 rows only): 3 of 3 rows agree
+   stage 9 (c = 2 rows only): 5 of 5 rows agree
+   stage 10 (all rows, full K column): 18 of 18 rows agree
+
+(X) X0 = (w-3)[(w-4) s d/ds_(w-5) - 2h d/da_(w-4) - s d/dni_(w-4)] on the rows T[.,1,.], D[.,2,.]
+   stage 7 D[0,2,1]  s: -128*h*g + -8*g^2 + -64*g*s          a: -96*g*s            ni: -192*h*g + -24*g^2 + -192*g*s X0: 0                      predicted 0                      OK
+   stage 7 T[2,1,0]  s: 64*h*g                               a: 0                  ni: 96*h*g                 X0: 384*h*g*s              predicted 384*h*g*s              OK
+   stage 7: 2 of 2 rows agree
+   stage 8 D[1,2,1]  s: -384*h*g + -24*g^2 + -192*g*s        a: -384*g*s           ni: -768*h*g + -96*g^2 + -768*g*s X0: 0                      predicted 0                      OK
+   stage 8 T[3,1,0]  s: 64*h*g                               a: 0                  ni: 128*h*g                X0: 640*h*g*s              predicted 640*h*g*s              OK
+   stage 8: 2 of 2 rows agree
+   stage 9 D[0,2,3]  s: 512*h*g + 16*g^2 + 256*g*s           a: 640*g*s            ni: 1280*h*g + 80*g^2 + 1280*g*s X0: 0                      predicted 0                      OK
+   stage 9 D[2,2,1]  s: -48*g^2 + -384*g*s                   a: -960*g*s           ni: -240*g^2 + -1920*g*s   X0: 11520*h*g*s            predicted 11520*h*g*s            OK
+   stage 9 T[2,1,2]  s: -384*h*g                             a: 0                  ni: -960*h*g               X0: -5760*h*g*s            predicted -5760*h*g*s            OK
+   stage 9 T[4,1,0]  s: 128*h*g                              a: 0                  ni: 320*h*g                X0: 1920*h*g*s             predicted 1920*h*g*s             OK
+   stage 9: 4 of 4 rows agree
+   stage 10 D[1,2,3]  s: 2560*h*g + 80*g^2 + 1280*g*s         a: 3840*g*s           ni: 7680*h*g + 480*g^2 + 7680*g*s X0: 0                      predicted 0                      OK
+   stage 10 D[3,2,1]  s: -80*g^2 + -640*g*s                   a: -1920*g*s          ni: -480*g^2 + -3840*g*s   X0: 26880*h*g*s            predicted 26880*h*g*s            OK
+   stage 10 T[3,1,2]  s: -640*h*g                             a: 0                  ni: -1920*h*g              X0: -13440*h*g*s           predicted -13440*h*g*s           OK
+   stage 10 T[5,1,0]  s: 128*h*g                              a: 0                  ni: 384*h*g                X0: 2688*h*g*s             predicted 2688*h*g*s             OK
+   stage 10: 4 of 4 rows agree
+
+ALL (K), (X): True   (29.9s)
