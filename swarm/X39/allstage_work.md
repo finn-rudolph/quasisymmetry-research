@@ -1,4 +1,4 @@
-Last updated 2026-11-21 14:58 by X39 (Codex, symbolic-structure subagent)
+Last updated 2026-11-21 14:59 by X39 (Codex, symbolic-structure subagent)
 
 # All-stage image work
 
@@ -125,7 +125,7 @@ Claim 1. The full stabilizer algebra of K inside R0 is
 
 In particular every positive-degree planar stabilizer is divisible by b; there is no anisotropic quartic restoring the finite-ring argument of structure.md Sec. 4a.
 
-Proof. Write D_m=D_m^0+beta*p_m, with p_m=z r2 R_m and with D_m^0 obtained by replacing c_m=beta+C/(m+1) by C/(m+1). Since E=0, the model I_m^0=span(A_m,B_m,C_m,D_m^0) is stable under x,yy,yz,zz derivatives by the formulas of structure.md with beta=0. Thus it is stable under every operator in R0.
+Proof. Write D_m=D_m^0+beta*p_m, with p_m=z r2 R_m and with D_m^0 obtained by replacing c_m=beta+C/(m+1) by C/(m+1). This is an auxiliary polynomial model, not another physical low jet with beta=0. Its c recurrence has zero defect; since t=12H^2, its Delta_2 defect is also zero. The unsimplified yy defect is the difference 24mE-2m beta_formal, hence zero for this auxiliary model. Its yz/zz identities are unchanged. Therefore I_m^0=span(A_m,B_m,C_m,D_m^0) is stable under x,yy,yz,zz derivatives, and thus under every operator in R0. One must not substitute beta=0 into the physically simplified coefficient -6mgP while retaining the physical hg!=0.
 
 Consider a homogeneous planar symbol P(xi,eta), even in eta, of positive degree d. Put p=P(1,i), adjoining i to k for the calculation if necessary. On harmonic polynomials, P(d_x,d_y)R_m=p*(m)_d R_(m-d), where (m)_d is the falling factorial. Product differentiation gives
 
@@ -162,3 +162,5 @@ The S-action on this quotient factors through S_planar=k+bA: positive zeta power
 an infinite-dimensional k-vector space. Finite generation would give a finite-dimensional quotient, a contradiction. Thus J and hence K are not finite over S. Finite generation over any smaller stabilizing algebra would imply finite generation over S with the same generators, also impossible. QED.
 
 This is an exact structural distinction between h!=s (the mixed-operator Noetherian argument) and h=s. It does not preclude degree-dependent operators, a moving connection, weak containment using individually inadmissible lifts, or finite nonlinear differential closure. It explains why merely searching for another planar quartic cannot repair the h=s case.
+
+Independent analytic check: the independent-check subagent re-derived the product-rule defect, the stabilizer criterion, and the zeta^1 quotient argument; it found no mathematical error. This is internal cross-checking, not a formal swarm referee grade.
