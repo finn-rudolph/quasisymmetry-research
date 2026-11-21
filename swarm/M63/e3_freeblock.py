@@ -30,7 +30,7 @@ ctx = B['ctx']
 gens = B['gens']
 ix = {n: i for i, n in enumerate(names)}
 nv = len(names)
-print('model: (%s,%s,%s) p=%d sym=%s; stage-10 terms %s (%.1fs)'
+print('model: (%s,%s,%s) p=%d sym=%s; top-stage terms %s (%.1fs)'
       % (h, g, s, p, sym, [len(f) for st, m, f in B['inv'] if st == LT], time.time() - t0), flush=True)
 print('top stage %d: free directions of level %d (G, SH, SB, K) and level %d (X0)' % (LT, NL, NL - 1))
 eqs = {st: [(tuple(int(x) for x in mon), f) for stg, mon, f in B['inv'] if stg == st] for st in (LT - 1, LT)}
@@ -116,7 +116,7 @@ zt = [i for i, m in enumerate(mons9) if m[2] >= 1]
 zf = [i for i, m in enumerate(mons9) if m[2] == 0]
 print('lower-stage column of F7 = (2h+s) g(Im z^n) - s s(Re z^n), n = NL - 1: zero on the z-type rows: %s'
       % all(c9[i].is_zero() for i in zt))
-for alt, parts in (('g(Im z^7) alone', [(ONE, 7, {'g': 1})]), ('s(Re z^7) alone', [(ONE, 7, stream_coeffs(re7))])):
+for alt, parts in (('g(Im z^n) alone', [(ONE, NL - 1, {'g': 1})]), ('s(Re z^n) alone', [(ONE, NL - 1, stream_coeffs(re7))])):
     ca = combo(LT - 1, parts)
     print('   %s: non-zero z-type rows of the lower stage: %s' % (alt, [mons9[i] for i in zt if not ca[i].is_zero()]))
 T9 = basis_cols(LT - 1, NL)

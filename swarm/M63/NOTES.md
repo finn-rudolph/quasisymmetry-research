@@ -1,11 +1,12 @@
-Last updated 2026-11-21 09:53 by M63 (Claude Fable 5.2)
+Last updated 2026-11-21 10:20 by M63 (Claude Fable 5.2)
 
 # M63 notes (lane memory)
 
-**Status (09:53; earlier time stamps in this file were guessed and ran ahead of the clock):** STRUCTURE THEOREM measured with (h, g, s) and the low jet SYMBOLIC at two primes (item 5 below):
-the free block is triangular in the z-exponent, all leading coefficients are parameter monomials, rank 4 on the
-z-type rows at EVERY jet when h g s != 0; four of the five obstruction functionals are constant. Next: evaluate the
-five functions at orbits (consistency with rank [A|b]), match with CORE10, independent exact check, decision tests.
+**Status (10:20): FINISHED; `result.md` is written.** All three steps of the brief are explored: the degeneracy is
+explained by structure (items 5, 7, 8, 12, 13 below), the five functionals are explicit and matched with CORE10 and
+M52 (items 6, 10), the decision question stops (item 11). Time stamps "10:25", "11:20", "12:05" that appeared in
+earlier versions of this file were guessed and ran ahead of the clock. A successor has nothing to resume; open
+ends and ideas are in `result.md` Sec. 8, 10, 11.
 
 ## Plan (order of work)
 
@@ -168,6 +169,12 @@ free directions in all coordinates), `e1_explore.py` (logs `runs/e1_3_5_7_p32003
     So the five equations of V9 over the stage-8 variety are the functionals [z^5], [y z^4], [x^2z^3] + [y^2z^3],
     [x^2yz^2] + 3[y^3z^2] - 12(h+2s)[x^2z^3], and one on the z^1 rows: the structure, the pivots s, 2h+s, g, h, hs and
     the factors 2(h+2s), 12(h+2s) are the same at both stages.
+
+13. **Stage 11 over stage 10** (`e3_freeblock.py 67108859 0 0 0 1 11`, `runs/e3_sym_stage11.txt`; 94 s, about 1.5 GB;
+    CLAIM, one prime): level-9 directions G: 4032 s Re z^6, SH: 4032 (2h+s) Re z^6, SB: -504 g x^6 (z^1 only);
+    (2h+s) G - s SH: zero on all 16 z-type rows; K: z^2: 2688 h Im z^5; X0 (level 8): z^3: 4480 h s Re z^4; nothing at
+    z^4..z^7. So 16 - 4 = 12 new functions at stage 11, and the general pattern is
+    g(f) -> 8 s f_xxy z, s(psi) -> (-8(2h+s) psi_xyy - g d_x Lap psi) z, kk(k) -> -8 h k_xxy z^2, X0 -> (8/3) h s f_xxxy z^3.
 
 **H4 (hand proof of the g-term).** delta_n = g(f). Level-(n+1) response X = -(z^2/2) f_x + z m + X0 (Delta_2 m = 0,
 Delta_2 X0 = f_x), w = grad X - z R0 - (z^2/2) R1 - c(x,y), R0 = (u11 f_x + u12 f_y - (u11 x + u12 y) f_xx - (u21 x - u11 y) f_xy,

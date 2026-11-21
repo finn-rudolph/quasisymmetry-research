@@ -1,4 +1,4 @@
-model: (0,0,0) p=67108859 sym=True; stage-10 terms [1105, 1137, 877, 1000, 994, 1030, 475, 686, 779, 882, 924, 967] (15.8s)
+model: (0,0,0) p=67108859 sym=True; top-stage terms [1105, 1137, 877, 1000, 994, 1030, 475, 686, 779, 882, 924, 967] (15.7s)
 top stage 9: free directions of level 7 (G, SH, SB, K) and level 6 (X0)
 stage-8 column of G vanishes identically: True
 stage-8 column of SH vanishes identically: True
@@ -6,8 +6,8 @@ stage-8 column of SB vanishes identically: True
 stage-8 column of K vanishes identically: True
 stage-8 column of F8 vanishes identically: True
 lower-stage column of F7 = (2h+s) g(Im z^n) - s s(Re z^n), n = NL - 1: zero on the z-type rows: True
-   g(Im z^7) alone: non-zero z-type rows of the lower stage: []
-   s(Re z^7) alone: non-zero z-type rows of the lower stage: []
+   g(Im z^n) alone: non-zero z-type rows of the lower stage: [(3, 0, 1), (1, 2, 1)]
+   s(Re z^n) alone: non-zero z-type rows of the lower stage: [(3, 0, 1), (1, 2, 1)]
 X0 built: stage-8 column vanishes identically: True
 q = -2*k3 - 4*ph*ps ;  r = -6*s03   (canonical level-3 coordinates ['s03', 's23', 'g3', 'k3'])
    q replaces the canonical coordinate k3
@@ -91,4 +91,4 @@ X0:
    z^4 (0, 1, 4): 0
    z^5 (0, 0, 5): 0
 
-done (15.9s)
+done (15.8s)

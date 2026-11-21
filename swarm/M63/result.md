@@ -1,4 +1,4 @@
-Last updated 2026-11-21 10:12 by M63 (Claude Fable 5.2)
+Last updated 2026-11-21 10:20 by M63 (Claude Fable 5.2)
 
 # M63 result: why stage 10 is five functions on the stage-9 variety (ledger U1)
 
@@ -165,7 +165,8 @@ and (2,-3,5) mod 65519 (`e4_functions.py`, `runs/e4_*.txt`; CLAIM).
   d_l^3 C_3; nothing of d_l^4 C_2, d_l^5 C_1. So the five functions are
   d_l^5 C_1, d_l^4 C_2, Delta_2 d_l^3 C_3, Delta_2 d_l^2 C_4 (corrected), and d_l C_5 modulo (harmonic, x^5):
   **one essential z-free condition per stage 5, ..., 9, differentiated 5, ..., 1 times along the axis.**
-  The same bookkeeping at stage 9 gives 5 (the "5 equations in 5 unknowns" of M32) and predicts 12 at stage 11.
+  The same bookkeeping at stage 9 gives 5 (the "5 equations in 5 unknowns" of M32) and 12 at stage 11; both
+  structures were then found in the engine (Sec. 9, item 3).
 - **v in Pi (M40 Theorem 2).** Where rank M(y) = 28, x -> (x_P, x_u11) of M(y)^(-1)(0; w) is a linear map Theta_y
   from the z-type rows to k^2 that kills A_free (v does not depend on the fibre), so it factors through the
   5-dimensional cokernel and Theta_y([b]) = v(y) (checked, Sec. 3). **v in Pi carries the 2-dimensional quotient
@@ -229,7 +230,8 @@ and (2,-3,5) mod 65519 (`e4_functions.py`, `runs/e4_*.txt`; CLAIM).
   gcd(C_f(T), minpoly(T)) (9 s per point).
 - 40 of 110 random fibres mod 43 had vdim 535/534 or a non-reduced fibre and were skipped; this rate (about 1/3) is
   higher than the four known drop planes explain (not looked into).
-- Not attempted: h = 0 in detail; d_x along the symmetry line; Lq, Lq'; stage 11; the non-invariant sector.
+- Not attempted: h = 0 in detail; d_x along the symmetry line; Lq, Lq'; the non-invariant sector; a second prime
+  for the stage-9 and stage-11 structure runs.
 
 ## 9. What this says about the structure (graded)
 
@@ -239,16 +241,24 @@ and (2,-3,5) mod 65519 (`e4_functions.py`, `runs/e4_*.txt`; CLAIM).
    operators with coefficients s, 2h+s, g, h, hs.
 2. (exact) The obstruction count is forced by harmonicity: per z-exponent there is one harmonic polynomial of the
    right parity, so at most one dimension is absorbed per generation (plus x^5 by the one non-harmonic stream).
-3. (CLAIM at stage 9: `runs/e3_sym_stage9.txt`, M40's engine, (h,g,s) symbolic, one prime; heuristic beyond) The
-   same structure holds one stage down, with the same universal pattern: stage 9 over stage 8 has the columns
-   1680 s Re zeta^4, 1680 (2h+s) Re zeta^4, -210 g x^4 (z^1), 960 h Im zeta^3 (z^2), 960 h s Re zeta^2 (z^3), the
-   invisible combination (2h+s) G - s SH, and the same correction factors 2(h+2s) and 12(h+2s). In general
-   g(f) -> 8 s f_xxy z, s(psi) -> (-8 (2h+s) psi_xyy - g d_x Delta_2 psi) z, kk(k) -> -8 h k_xxy z^2 + ...
-   So V9 is cut out of the stage-8 variety by the five analogous functionals ([z^5], [y z^4], [x^2z^3] + [y^2z^3],
-   ...), each stage has 4 new free directions + 1 persistent one, and the new functions of stage L are the axis
-   derivatives of orders 1..(L-5) of essential z-free conditions of the earlier stages. The whole tower is the
-   Taylor expansion along the axis of "essential transversal conditions"; stage 10 is where the fifth derivative
-   of the lowest one appears.
+3. (CLAIM: M40's engine, (h,g,s) symbolic, one prime; `runs/e3_sym_stage9.txt`, `runs/e3_sym_stage11.txt`) **The
+   same structure holds at stages 9 and 11**, with one universal pattern. For the free directions of level n = L - 2
+   (and X0 of level n - 1) of stage L:
+
+       g(f)      -> 8 s f_xxy z                                   (1680 s Re zeta^4, 2688 s Re zeta^5, 4032 s Re zeta^6)
+       s(psi)    -> (-8 (2h+s) psi_xyy - g d_x Delta_2 psi) z     (harmonic: 8 (2h+s) psi_xxx; psi = x^n: -g n(n-1)(n-2) x^(n-3))
+       kk(k)     -> -8 h k_xxy z^2 + (z^1 part)                    (960 h Im zeta^3, 1680 h Im zeta^4, 2688 h Im zeta^5)
+       X0        -> (8/3) h s f_xxxy z^3 + (z^2, z^1 parts)        (960 h s Re zeta^2, 2240 h s Re zeta^3, 4480 h s Re zeta^4)
+       (2h+s) g(f) - s s(conj) -> 0 on every z-type row;  nothing reaches z^4 and higher,
+
+   and the non-harmonic parts come with the same factors 2(h+2s) and 12(h+2s) (checked at stages 9 and 10). So V9
+   is cut out of the stage-8 variety by the five analogous functionals ([z^5], [y z^4], [x^2z^3] + [y^2z^3], ...);
+   each stage has 4 new free directions + 1 persistent one; stage 11 has 16 z-type rows of which 4 dimensions are
+   absorbed: 12 new functions. The new functions of stage L are the axis derivatives of orders 1..(L-5) of
+   essential z-free conditions of the earlier stages (heuristic beyond the three stages computed).
+   Why the leading terms are harmonic: a constant-coefficient operator in (x, y) maps harmonic polynomials to
+   harmonic ones, and each linear factor of the background is converted by the final Laplacian,
+   Delta_2(x h) = 2 h_x for harmonic h (hand computation H4; heuristic as a general statement).
 4. (CLAIM, two engines) CORE10's five functions are these axis derivatives; the (i) problem in M31's coordinates and
    in M40's coordinates is the same five functions on the same 536 points.
 5. (heuristic) The difference between (i) and (ii-a) is visible in the pivots: at s = 0 the symmetric direction
@@ -265,9 +275,11 @@ Ideas:
   (is C_1 = 0 the axis lemma?). If the essential conditions close up as an ODE system in finitely many functions
   modulo the absorbed parts, (i) becomes a statement about that system; if they do not close, that is the reason
   each stage adds five new functions.
-- **I-b. Predicted counts** (cheap tests of item 3 above): stage 11, invariant sector: 16 z-type rows minus 4 =
-  12 new functions; general (non-symmetric) axis-type jets at stage 10: 21 z-type rows, 9 free directions of rank
-  7, cokernel 14. Test with M40's Model(p, 11) and with M36's general jets.
+- **I-b. Predicted count for general jets** (a test of item 3 above outside the invariant sector): at general
+  (non-symmetric) axis-type stage-9 jets the same bookkeeping gives 21 z-type rows, 9 free directions of rank 7,
+  cokernel 14 at stage 10 (5 in the invariant sector + 9 in the odd one), and 8 new functions at stage 9. Test with
+  M36's general jets (rho_10) or with the odd rows of M40's engine. Stage 11 in the invariant sector (12 new
+  functions) is the relevant count for the pressure statements, which are decided at stage 11 (K6).
 - **I-c. (ii-a) without the row c17 and without nr2-pivots**: export V9 and the five constant functionals from
   M40's model (they are necessary at every jet with s = 0) and measure the F4 cost on M52's lines against chart AN.
 - **I-d. Weights from the structure**: the bigrading (transversal degree, z-exponent) is the natural candidate for
@@ -277,8 +289,8 @@ Ideas:
   the lower stages (the same computation as `e3_freeblock.py` at stages 5-9).
 
 Not explained:
-- Why the second and third generation map harmonic data to harmonic polynomials (only computed), and why the
-  non-harmonic parts come with the same factor: 2(h+2s) (K, c = 1 against c = 2) and 12(h+2s) (X0, c = 2 against c = 3).
+- Why the non-harmonic parts come with the same factor: 2(h+2s) (K, c = 1 against c = 2) and 12(h+2s) (X0, c = 2
+  against c = 3), at every stage computed; and the constant 8/3 in the third-generation pivot.
 - What F8 = (chi = (2h+s) f, u = s grad f) means; 2h + s = 0 is one of M40's degree-drop planes.
 - The affine factors Lq, Lq'; the exact identities for core[7], core[11], core[16].
 - The high rate of degenerate fibres mod 43.
@@ -301,7 +313,8 @@ Not explained:
 
 `NOTES.md` (derivations H0-H4, items 1-11); `m63lib.py`; `e1_explore.py` (`runs/e1_3_5_7_p32003.txt`);
 `e2_columns.py` (`runs/e2_3_5_7_p32003.txt`, superseded by e3); `e3_freeblock.py` (`runs/e3_sym_p67108859.txt`,
-`runs/e3_sym_p67108837.txt`, `runs/e3_3_5_7.txt`); `e4_functions.py` (`runs/e4_3_5_7_p65521.txt`,
+`runs/e3_sym_p67108837.txt`, `runs/e3_3_5_7.txt`, `runs/e3_sym_stage9.txt`, `runs/e3_sym_stage11.txt`; the two
+stage-10 logs were written before the last argument L was added and are unchanged by it); `e4_functions.py` (`runs/e4_3_5_7_p65521.txt`,
 `runs/e4_2_m3_5_p65519.txt`, `runs/e4_1_6_0_p65521.txt`); `e5_core10_match.py` (`runs/e5_3_5_7_p65521.txt`,
 `runs/e5_2_m3_5_p65519.txt`); `e6_census.py` (`runs/e6_census_p43.txt`, `runs/e6_census_p47.txt`);
 `e7_indep.py` (`runs/e7_indep.txt`); `e8_indep3.py` (`runs/e8_indep3.txt`); `e9_theta.py`
