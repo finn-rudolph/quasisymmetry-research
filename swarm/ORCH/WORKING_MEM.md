@@ -1,4 +1,4 @@
-Last updated 2026-11-21 10:24 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-21 10:34 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -32,8 +32,12 @@ full `render`); lessons: `knowledge/INDEX.md`; round 8's record: `rounds/R8/RESU
 - M61 ((ii-a) chart AN by weighted F4, I12; Opus max, cores 0-3) launched 21 Nov 09:26 (fourth lane).
 - U1 and B1 were briefed under swapped IDs; the directories and IDs were swapped after the checks (the user swapped
   the models).
-- Cluster: X38/plane_closure step 1 running (`rounds/R9/JOBS.md`); watcher running
-  (`WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3'`). CEN3c/CEN3q and M47 G4/G4G checked and committed.
+- Cluster: X38/plane_closure step 1 passed all gates (both primes); steps 2-3 running since 10:34: 6 recovery arrays
+  (36 tasks each, `swarm/ORCH/cluster/index_wave.sh`), 6 reduces chained afterany, sentinel 29954604
+  (X38-recovery-done); watcher watches only the sentinel (`WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3|
+  X38-blk-| X38-red-'`). On the sentinel: read the six reduce logs (GLOBAL_POLYNOMIAL_IDENTITY_PASS, D.npz, recovered
+  total degrees: B <= 2.6e6, eliminated degrees <= 1150); failed array tasks: resubmit those indices (the sampler
+  skips completed lines). Then step 4 (four resultants, 1 core, 4G, 3h; both primes together), step 5 (merge).
 - Cancelling or otherwise destroying cluster jobs: only on the user's explicit go. `mit_normal` showed week-long
   start estimates on 20 Nov; `mit_preemptable` starts fast but restarts long jobs from scratch.
 
