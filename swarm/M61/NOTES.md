@@ -1,9 +1,9 @@
-Last updated 2026-11-21 10:33 by M61 (Claude Opus 5.5)
+Last updated 2026-11-21 10:47 by M61 (Claude Opus 5.5)
 
 # M61 notes
 
-Status: step 3 gate running with (4,8,2,2,4): l1 at 65519, l2 = (31415+9265t, 35897+9323t) at 65521 and 65519;
-then step 4 calibration: plane chart AN (4,8,2,2,4) 30 min at 6 GB, then DRL plane 30 min (`step3c.sh`, 10:32-).
+Status: step 3 gate DONE (two generic lines, both primes). Step 4 calibration running: plane chart AN (4,8,2,2,4)
+30 min at 6 GB (10:46-11:16), then DRL plane 30 min (11:16-11:46) (`step3c.sh`).
 The default-order (2,4,1,1,2) l1 run was stopped by hand at 35 s (superseded; to rerun while the cluster runs).
 
 ## Setup
@@ -63,6 +63,10 @@ The default-order (2,4,1,1,2) l1 run was stopped by hand at 35 s (superseded; to
   65521 (largest matrix 67572 x 71566 at weighted degree 31). Input sha256 66ed1eb5... (65521: da614562...).
   `runs/log_lANr_l1234_k48224_p65519.txt`. With chart B (the plane chart B restricted, fact ae723db4) and the same
   split (lcheck): the first target on l1 (off its guard points) mod 65521 and 65519. CLAIM (two primes).
+- 10:46 **Gate, line l2 = (31415 + 9265t, 35897 + 9323t), (4,8,2,2,4): `[1]` at 65521 (283.0 s) and 65519
+  (281.4 s), 1934 MB**; inputs cf3d95c9... / fccab1e9... All four generic-line runs have the identical F4 profile
+  (37219 pairs reduced, max pair list 11962, largest matrix 67572 x 71566 at weighted degree 31, CPU ~410 s on 4
+  threads): the generic structure, not the line, sets the cost. `runs/log_lANr_l3141_k48224_p*.txt`. CLAIM.
 - 10:32 Scale of the unknown weights against the parameter (l1, 65521, default order, -t 4 -l 44 -m 300, 6 GB):
   x1 = (2,4,1,1,2): ~800 s (params-last 814 s / 4.1 GB; (3,5,1,2,2) 776 s / 3.0 GB; the prior art's default-order
   run died at the 3 GB cap at 592 s); x2 = (4,8,2,2,4): 285 s / 1.93 GB (degree 31); x3 = (6,12,3,3,6): 318 s /
