@@ -1,0 +1,170 @@
+swarm/M31/qexp.py sha256 8c026667df2f2b012bd7be5ed8b5b66d505f318a2a44a024ffb90b7ff4c345a6
+swarm/M50/e50.py sha256 9fbc32a2e5618afbac4db05857cce49768341810bef124c5297a7d785197dae7
+swarm/M50/e50line.py sha256 83f02145e3aa54204d19a2eb50f01c7287724766d9b4929bf7c2d4aceea29f57
+swarm/M62/prior/harm_p0.py sha256 96aef237dc7ecbeb10991860f58ebfc5829c12868a415499aff3d82c4ae88701
+swarm/M62/prior/harm_sym.py sha256 9c18001da47b96490867c5ec3701bd5f5f4e4888e4facc1192b1d12a5c2afae9
+
+==== qexp.QEng.solve_stage (80 lines) -> harm_p0.QLog.solve_stage (81 lines): 4 lines removed, 5 added
+--- qexp.QEng.solve_stage
++++ harm_p0.QLog.solve_stage
+@@ -1,3 +1,4 @@
+ def solve_stage(self, w):
+-    t0 = time.time()
++    if self.pivlog is None:
++        self.pivlog = {}
+     chi, ls = self.chi_at_stage(w)
+@@ -11,2 +12,4 @@
+                 eqs.append(['%s[%d,%d,%d]' % ((nm,) + key), self.canon(ser[key])])
++    self.rawlabels = getattr(self, 'rawlabels', {})
++    self.rawlabels[w] = [lab for lab, f in eqs]
+     unknowns = []
+@@ -36,2 +39,3 @@
+             f = eqs[r][1]
++            self.pivlog.setdefault(w, []).append((u, eqs[r][0]))          # the one added line
+             expr = self.canon((self.gen[u] * cf - f) * inv)
+@@ -76,5 +80,2 @@
+     self.conditions += new
+-    if self.verbose:
+-        print('stage %d: unknown c-jets %s -> solved %d, pending %s; %d new conditions, terms %s (%.1fs)'
+-              % (w, unknowns, len(solved), self.pending, len(new), [len(f) for st, lab, f in new], time.time() - t0), flush=True)
+     return res, ls
+
+==== e50line.Line.run (77 lines) -> harm_sym.LineForced.run (84 lines): 22 lines removed, 29 added
+--- e50line.Line.run
++++ harm_sym.LineForced.run
+@@ -1,2 +1,3 @@
+ def run(self):
++    """copy of e50line.Line.run (swarm/M50/e50line.py) with P = the rows whose labels are in self.forced[w]"""
+     E = self.E
+@@ -4,4 +5,7 @@
+     raw = E.raw()
+-    if self.verbose:
+-        print('raw rows %s, %.1fs' % ({w: len(r) for w, r in raw.items()}, time.time() - t0), flush=True)
++    if self.subst:                           # fixed-parameter exports: s0 = 0 and/or nr2 = 0 in the raw rows
++        imgs = list(E.ctx.gens())
++        for n in self.subst:
++            imgs[E.ix[n]] = E.zero
++        raw = {w: [(lab, f.compose(*imgs)) for lab, f in rows] for w, rows in raw.items()}
+     cj = cjet_names(E.L)
+@@ -10,2 +14,3 @@
+     self.deltas = {}
++    self.plabs = {}
+     rng = random.Random(5)
+@@ -30,18 +35,22 @@
+             b.append(br)
+-        # pivot rows by rank at a random rational t
+-        tvs = {n: Fraction(rng.randint(10, 10 ** 6), rng.randint(10, 10 ** 6)) for n in self.params}
+-        sub = {n: flint.fmpq(v.numerator, v.denominator) for n, v in tvs.items()}
+-        ev = lambda c: (c.subs(sub).leading_coefficient() if not c.is_zero() else flint.fmpq(0))
+-        Anum = [[ev(c) for c in row] for row in A]
+-        P, rk = [], 0
+-        for r in range(len(rows)):
+-            cand = P + [r]
+-            M = flint.fmpq_mat([Anum[i] for i in cand])
+-            if M.rank() > rk:
+-                P, rk = cand, rk + 1
+-            if rk == len(top):
+-                break
+-        assert rk == len(top), 'stage %d: c-jet matrix rank %d < %d' % (w, rk, len(top))
++        if self.forced is not None:
++            P = [i for i, lab in enumerate(labs) if lab in set(self.forced[w])]
++            assert len(P) == len(top), 'stage %d: %d forced rows for %d c-jets' % (w, len(P), len(top))
++        else:
++            tvs = {n: Fraction(rng.randint(10, 10 ** 6), rng.randint(10, 10 ** 6)) for n in self.params}
++            sub = {n: flint.fmpq(v.numerator, v.denominator) for n, v in tvs.items()}
++            ev = lambda c: (c.subs(sub).leading_coefficient() if not c.is_zero() else flint.fmpq(0))
++            Anum = [[ev(c) for c in row] for row in A]
++            P, rk = [], 0
++            for r in range(len(rows)):
++                cand = P + [r]
++                M = flint.fmpq_mat([Anum[i] for i in cand])
++                if M.rank() > rk:
++                    P, rk = cand, rk + 1
++                if rk == len(top):
++                    break
++        self.plabs[w] = [labs[i] for i in P]
+         AP = [A[i] for i in P]
+-        Delta = det(AP)
++        Delta = e50line.det(AP)
++        assert not Delta.is_zero(), 'stage %d: forced pivot block singular' % w
+         ge = self.guard_exponents(Delta)
+@@ -49,3 +58,3 @@
+         self.deltas[w] = (str(ge[0]), ge[1])
+-        adj = adjugate(AP)
++        adj = e50line.adjugate(AP)
+         bP = [b[i] for i in P]
+@@ -71,6 +80,4 @@
+         solved.append((top, nums, Delta))
+-        if self.verbose:
+-            print('stage %d: Delta = %s * h0^%d g0^%d s0^%d; %d conditions, terms %s, %.1fs' % (
+-                w, ge[0], ge[1][0], ge[1][1], ge[1][2], len(out), [len(f) for l, f in out], time.time() - t0),
+-                flush=True)
++        print('  e50 stage %d: P %s, Delta = %s * h0^%d g0^%d s0^%d; %d conditions, %.1fs' % (
++            w, self.plabs[w], ge[0], ge[1][0], ge[1][1], ge[1][2], len(out), time.time() - t0), flush=True)
+     self.conds = conds
+
+==== e50.eliminate_cjets (64 lines) -> harm_p0.elim_forced (48 lines): 30 lines removed, 14 added
+--- e50.eliminate_cjets
++++ harm_p0.elim_forced
+@@ -1,7 +1,5 @@
+-def eliminate_cjets(E, raw, verbose=True):
+-    """Stage by stage: the top c-jets of stage w enter the stage-w rows linearly with constant coefficients (checked);
+-    they are solved by Gauss-Jordan with constant pivots and substituted into all later rows.
+-    Returns {w: [(label, poly)]} (c-jet free) and the pivot log."""
++def elim_forced(E, raw, piv):
++    """copy of e50.eliminate_cjets (swarm/M50/e50.py l. 346-412); pivot rows restricted to piv[w] (labels) if given"""
+     ctx = E.ctx
+-    cj = cjet_names(E.L)
++    cj = e50.cjet_names(E.L)
+     solved = {}
+@@ -13,21 +11,10 @@
+             rows = [(lab, f.compose(*imgs)) for lab, f in rows]
+-        top = [n for n in cj if cjet_stage(n) == w]
+-        lower = [n for n in cj if cjet_stage(n) < w]
+-        rows = [(lab, f) for lab, f in rows if not f.is_zero()]
+-        for lab, f in rows:
+-            dg = f.degrees()
+-            assert all(dg[E.ix[n]] == 0 for n in lower), 'lower c-jet left in %s' % lab
+-            for n in top:
+-                if dg[E.ix[n]] > 1:
+-                    raise AssertionError('stage %d row %s not linear in %s' % (w, lab, n))
+-                if dg[E.ix[n]] == 1:
+-                    cf = f.derivative(E.ix[n])
+-                    if not cf.is_constant():
+-                        raise AssertionError('stage %d row %s: coefficient of %s not constant' % (w, lab, n))
+-        rows = [[lab, f] for lab, f in rows]
++        top = [n for n in cj if e50.cjet_stage(n) == w]
++        rows = [[lab, f] for lab, f in rows if not f.is_zero()]
++        allowed = None if piv is None else set(piv.get(w, []))
+         for n in top:
+             iv = E.ix[n]
+-            cand = [r for r in rows if r[1].degrees()[iv] == 1]
++            cand = [r for r in rows if r[1].degrees()[iv] == 1 and (allowed is None or r[0] in allowed)]
+             if not cand:
+-                raise AssertionError('stage %d: %s cannot be solved' % (w, n))
++                raise AssertionError('stage %d: %s cannot be solved from the given rows' % (w, n))
+             r = min(cand, key=lambda r: len(r[1]))
+@@ -35,7 +22,8 @@
+             cf = f.derivative(iv)
++            assert cf.is_constant()
+             c = cf.leading_coefficient()
+-            inv = E.ctx.constant(c ** -1) if not E.p else E.ctx.constant(pow(int(c), -1, E.p))
+-            expr = (E.gen[n] * cf - f) * inv                  # n = expr
+-            assert expr.degrees()[iv] == 0
+-            log.append((w, n, r[0], str(c)))
++            expr = (E.gen[n] * cf - f) * E.ctx.constant(c ** -1)
++            log.append((w, n, r[0]))
++            if allowed is not None:
++                allowed.discard(r[0])
+             new = []
+@@ -57,8 +45,4 @@
+         for lab, f in rows:
+-            dg = f.degrees()
+-            assert all(dg[E.ix[n]] == 0 for n in cj), 'c-jet left in condition %s' % lab
++            assert all(f.degrees()[E.ix[n]] == 0 for n in cj), 'c-jet left in %s' % lab
+         conds[w] = rows
+-        if verbose:
+-            print('stage %d: %d rows, solved %s, %d conditions, terms %s' % (
+-                w, len(raw[w]), top, len(conds[w]), [len(f) for lab, f in conds[w]]), flush=True)
+     return conds, log
+[sw] 37 min since your last sync: update swarm/M62/NOTES.md, then run  swarm/sw sync M62 <TAG> "..."
