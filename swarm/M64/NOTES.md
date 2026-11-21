@@ -23,7 +23,7 @@ Time stamps in this file before 14:56 were guessed and ran ahead of the clock.
    - 2h d/da_n - s d/dni_n]: exactly the prior check's dependent column (w-3) s0 [s_(w-4)] = 2 h0 [a] + s0 [ni].
    Check on `prior/stageblocks.txt` (stage 10): with G = 2688 s R, SH = 2688 (2h+s) R, SB = -336 g X the three
    line columns a, ni, s6 are reproduced with R -> -u/336, X -> -v/336 (u = (-12,4,1), v = (-4,2,1) on
-   D[1,0,5], D[3,0,3], D[5,0,1]): 3 non-trivial checks pass. Script to assert this for w = 5..10: `dict.py` (todo).
+   D[1,0,5], D[3,0,3], D[5,0,1]): 3 non-trivial checks pass. Asserted for w = 5..11 by `dict.py` (item 6, 12).
 3. **Rows.** In the witness gauge (e_br = e_div = 0, u.B = 1 + eps) with E := d_z^2 eps: Delta E = d_z Phi_(w-4),
    T_(w-4) = W0 d_z E, D_(w-4) = 2 W0 d_y E (hand derivation). So T-rows of axis exponent j <-> Phi rows with
    z-exponent j+2, D-rows of axis exponent j <-> z-exponent j+1 (the shift seen in the prior check). For a column
@@ -35,7 +35,7 @@ Time stamps in this file before 14:56 were guessed and ran ahead of the clock.
    #P_(w-5)^even relations modulo lower stages; the rest = number of z-type rows of Phi_(w-4):
    stage 5: 1, 6: 2-1 = 1, 7: 8-4 = 4, 8: 8-4 = 4, 9: 18-9 = 9, 10: 18-9 = 9, 11: 32-16 = 16. Matches M63's z-type
    row counts (1, 1, 4, 4, 9, 9, 16) and M51's "7 of 14 in I_9 + rank 5" (14 - 9 = 5). U6 (D[1,1,0] = h0 D[0,0,1])
-   is the degree-1 part of the syzygy: the h0 comes from B_1 = grad(xy - h0 xz). To verify exactly (todo: `u6.py`).
+   is the degree-1 part of the syzygy: the h0 comes from B_1 = grad(xy - h0 xz). Verified exactly by `u6.py` (item 9).
 5. Count check of CORE10's 14 + 4 pivots against the jet side: per stage the pivots are (stage 5: 1, 6: 1, 7: 4,
    8: 4, 9: 4, 10: 4) = min(z-type rows, 4): matches core10.log exactly (a2 | a3 | a4 ni4 nr4 ni3 | a5 ni5 nr5 s3 |
    a6 ni6 nr6 s4 | a7 ni7 nr7 s5).
