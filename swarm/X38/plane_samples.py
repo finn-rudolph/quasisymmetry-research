@@ -1,4 +1,4 @@
-# Last updated 2026-11-21 09:34 by X38 (Codex)
+# Last updated 2026-11-21 09:58 by X38 (Codex)
 """Restartable denominator-curve sampler for the plane h0=3 (X38, mod p).
 
 Run via swarm/sw run X38. Sample writes D plus a completion manifest only after
@@ -51,11 +51,14 @@ def sample(a):
     basis_sha=hashlib.sha256(json.dumps(basis,sort_keys=True).encode()).hexdigest()
     signature=dict(core=probe.cl.sha256_file(a.core),structure=basis_sha,
                    axis=a.axis,fixed=a.fixed,N=a.N)
+    keep=getattr(a,'numerators',False)
+    if keep:signature['numerators']=True
     key=hashlib.sha256(json.dumps(signature,sort_keys=True).encode()).hexdigest()
     df=out/(a.tag+'.D.txt');mf=out/(a.tag+'.meta.txt')
     if mf.exists() and df.exists():
         old=json.loads(mf.read_text().split('\n',1)[1])
         assert old['key']==key and old['D_sha256']==probe.cl.sha256_file(df)
+        if keep:assert old['numerator_sha256']==probe.cl.sha256_file(out/old['numerator_file'])
         print('EXISTS VERIFIED',a.tag,key,flush=True);return
     tmp=owned('swarm/X38/work/sample_'+a.tag+'_'+key[:12]);tmp.mkdir(parents=True,exist_ok=True)
     P=int(pickle.load(open(a.core,'rb'))['p'])
@@ -70,7 +73,7 @@ def sample(a):
     ser=prefix+'_%d.npz'%P
     tempd=str(tmp/'D.txt')
     t=time.time();probe.degree(NS(series=ser,margin=20,tails=True,factor=False,save=tempd))
-    probe.verify(NS(system=sysf,structure=stf,series=ser,denominator=tempd,fault=False))
+    _,t0,ns=probe.verify(NS(system=sysf,structure=stf,series=ser,denominator=tempd,fault=False))
     checking=time.time()-t
     _,D=load_den(tempd)
     os.replace(tempd,df)
@@ -80,6 +83,14 @@ def sample(a):
               seconds=dict(convert=conversion,series=series_time,checking=checking,total=time.time()-start),
               maxrss_kb=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
               full_line_identity=True)
+    if keep:
+        nf=out/(a.tag+'.N.npz');width=max(q.degree() for q in ns)+1
+        nums=np.array([[int(q[i]) for i in range(width)] for q in ns],dtype=np.uint32)
+        np.savez_compressed(nf,P=P,t0=t0,N=nums)
+        meta.update(numerator_file=nf.name,numerator_sha256=probe.cl.sha256_file(nf),
+                    numerator_width=width,numerator_count=len(ns),numerator_center=t0)
+    meta['seconds']['total']=time.time()-start
+    meta['maxrss_kb']=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
     mt=mf.with_suffix('.tmp')
     mt.write_text('Last updated %s by X38 (Codex)\n'%probe.stamp()+json.dumps(meta,sort_keys=True)+'\n')
     os.replace(mt,mf)
@@ -138,6 +149,7 @@ def main():
     for n in ('core','structure','outdir','tag'):q.add_argument(n)
     q.add_argument('--axis',choices=['g','s'],required=True);q.add_argument('--fixed',type=int,required=True)
     q.add_argument('--N',type=int,required=True)
+    q.add_argument('--numerators',action='store_true')
     q=sub.add_parser('assemble');q.add_argument('horizontal');q.add_argument('directory');q.add_argument('output')
     q.add_argument('--anchor',type=int,default=2);q.add_argument('--check-horizontal',nargs=2)
     a=p.parse_args();sample(a) if a.cmd=='sample' else assemble(a)

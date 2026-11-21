@@ -1,4 +1,4 @@
-Last updated 2026-11-21 09:53 by X38 (Codex)
+Last updated 2026-11-21 10:00 by X38 (Codex)
 
 # X38 working notes — resumed toward D1
 
@@ -11,7 +11,11 @@ The previous result.md stays until the final update. Read it for prior evidence.
 
 Immediate plan: finish larger-block/full-size interpolation benchmarks, implement
 the deterministic streamed certificate gate and register the full campaign.
-One closure scaling run is active (runs/closure_scaling_large.txt; poll it).
+One actual-dimension closure/streaming budget run is active
+(runs/closure_actual_budget.txt; poll it). Full-size interpolation completed:
+2.5M nodes in76.57s/2,086,732KiB; chunk2048 full total-degree1600 pair predicts
+4.65 CPU-hours (runs/closure_scaling_large.txt). The more relevant 1100x1400
+rectangle and chunk8192 are being measured now.
 Bounded-memory geometric-convolution evaluation is validated against independent
 dense evaluation at degrees64,128,256,512,1024,1600. At1600/chunk256 it predicts
 9.22 CPU-hours per full resultant, including evaluation+scalar resultants but not
@@ -25,6 +29,16 @@ lines, where a bounds the g-degree of every original coefficient-matrix entry.
 Agreement at all L+a lines proves the polynomial identity by a residual degree
 bound, without storing all bivariate numerators. Read-only collaborators are
 checking this argument and the closure implementation. No conclusion yet.
+
+campaign.py now implements prepare/block/reduce, with numerator archives and
+deterministic full vector comparisons; closure_theory.md contains the proofs.
+Code review found no mathematical gap after hardening plan degree/hash checks.
+First real prepare completed:844 columns, (deg_g,deg_s)=(1398,1093), exact
+entry g-degree bound20, so1399 training+20 validation=1419 lines suffice.
+Current conservative N2700 sample cost37.44s/1.80GiB in the prepare process,
+which retains an unnecessary core copy; old isolated N2300 sample was22s.
+Do not silently reuse the old52-hour estimate for the new full campaign.
+Keep result.md unchanged until the final write; no request registered yet.
 
 Record audit complete: 136 source/evidence files are tracked and below 2 MB,
 with no missing files (runs/record_check.txt). Final sync includes that audit log.

@@ -1,4 +1,4 @@
-# Last updated 2026-11-21 09:39 by X38 (Codex)
+# Last updated 2026-11-21 09:56 by X38 (Codex)
 """X38 fixed-support experiments. Run only through swarm/sw run X38.
 
 support SYS SUPP --polyorder nat|rev|xasc|xdesc|wasc|wdesc --weights 2,4,1,3,2,1
@@ -291,6 +291,7 @@ def verify(a):
           'structure_sha256',cl.sha256_file(a.structure),
           'denominator_sha256',cl.sha256_file(a.denominator),flush=True)
     assert not bad,'full polynomial certificate identity fails'
+    return P,t0,ns
 
 
 def rebind(a):

@@ -1,4 +1,4 @@
-# Last updated 2026-11-21 09:57 by X38 (Codex)
+# Last updated 2026-11-21 09:59 by X38 (Codex)
 """Bounded-memory exact modular resultant closure; run through swarm/sw run X38.
 
 Arrays C[i,j] are coefficients of eliminated x^i and retained y^j.
@@ -13,7 +13,7 @@ from pathlib import Path
 import resource
 import time
 import numpy as np
-from flint import nmod_poly, nmod_mpoly_ctx, fmpz
+from flint import nmod_poly, nmod_mpoly_ctx, fmpz, fq_default_ctx, fq_default_poly_ctx
 
 P0=2147483647
 T0=time.time()
@@ -74,28 +74,51 @@ def trim(C):
     nz=np.argwhere(C);assert len(nz)
     return C[:nz[:,0].max()+1,:nz[:,1].max()+1].copy()
 
-def resultant(A,B,P,chunk=1024,method='geom',bound=None):
+def resultant(A,B,P,chunk=1024,method='geom',bound=None,cache=None):
     """Interpolate padded-degree Sylvester resultant, skipping degree-drop fibres.
 
     For total degrees d,e, degree_y Res_x <= d*e even when x-leading
     coefficients are nonconstant. Use d*e+1 good distinct points. Degree-drop
     specializations are skipped, never silently used with the wrong degree.
     """
-    if bound is None:bound=total_degree(A)*total_degree(B)
+    m,n=A.shape[0]-1,B.shape[0]-1
+    assert m>0 and n>0, 'constant-in-eliminated-variable curves require a separate content check'
+    if bound is None:
+        bound=min(n*total_degree(A)+m*total_degree(B)-m*n,
+                  n*(A.shape[1]-1)+m*(B.shape[1]-1))
     assert bound+100<P-1
     need=bound+1;q=primitive(P);xs=[];ys=[];start=1;offset=0
+    cachekey=hashlib.sha256(A.tobytes()+B.tobytes()+str((P,A.shape,B.shape,bound,chunk,method)).encode()).hexdigest()
+    if cache is not None:
+        cache=Path(cache).resolve();assert cache.is_relative_to(Path('swarm/X38').resolve())
+        cache.mkdir(parents=True,exist_ok=True)
     ev=res=0.
     while len(xs)<need+20:
         cnt=min(chunk,need+20-len(xs));pts=[];v=start
         for _ in range(cnt):pts.append(v);v=v*q%P
+        cf=cache/('%09d.npz'%offset) if cache else None
+        if cf and cf.exists():
+            z=np.load(cf);assert str(z['key'])==cachekey and int(z['count'])==cnt and int(z['start'])==start
+            xx=z['xs'].tolist();yy=z['ys'].tolist()
+            assert str(z['digest'])==hashlib.sha256(z['xs'].tobytes()+z['ys'].tobytes()).hexdigest()
+            xs.extend(xx);ys.extend(yy);offset+=cnt;start=v
+            continue
         t=time.time()
         if method=='geom':EA=geom_eval(A,P,start,q,cnt);EB=geom_eval(B,P,start,q,cnt)
         else:EA=dense_eval(A,P,pts);EB=dense_eval(B,P,pts)
         ev+=time.time()-t;t=time.time()
+        xx=[];yy=[]
         for i,x in enumerate(pts):
             if not EA[i,-1] or not EB[i,-1]:continue
             y=int(nmod_poly(EA[i].tolist(),P).resultant(nmod_poly(EB[i].tolist(),P)))
-            xs.append(x);ys.append(y)
+            xx.append(x);yy.append(y)
+        xs.extend(xx);ys.extend(yy)
+        if cf:
+            xx=np.array(xx,dtype=np.uint32);yy=np.array(yy,dtype=np.uint32)
+            temp=cf.with_suffix('.tmp')
+            with temp.open('wb') as f:np.savez_compressed(f,key=cachekey,count=cnt,start=start,xs=xx,ys=yy,
+                digest=hashlib.sha256(xx.tobytes()+yy.tobytes()).hexdigest())
+            temp.replace(cf)
         res+=time.time()-t;offset+=cnt;start=v
         assert offset<P-1
         if offset//(16*chunk)!=(offset-cnt)//(16*chunk):log('samples',len(xs),'/',need+20,'eval_s',round(ev,2),'resultant_s',round(res,2))
@@ -137,23 +160,80 @@ def mpoly(C,P):
 
 def close(args):
     P=args.prime
+    assert 2<P<2**31 and fmpz(P).is_prime()
+    assert len(args.files)>=2
+    for path in args.files:
+        sha=hashlib.sha256(Path(path).read_bytes()).hexdigest();log('INPUT',path,'sha256',sha)
+        if args.require_global:
+            meta=json.loads((Path(path).parent/'global_identity.txt').read_text().split('\n',1)[1])
+            assert meta['status']=='GLOBAL_POLYNOMIAL_IDENTITY_PASS' and meta['P']==P and meta['D_sha']==sha
     cs=[strip(load(f,P,args.transpose),P,args.vertical) for f in args.files]
+    assert all(c.shape[0]>1 for c in cs)
     t=time.time();G=mpoly(cs[0],P)
     for c in cs[1:]:G=G.gcd(mpoly(c,P))
     log('BIVARIATE_GCD','degree',G.total_degree(),'terms',len(G),'seconds',time.time()-t)
-    if G.total_degree()>0:log('STOP shared curve remains');return
-    rs=[resultant(cs[0],c,P,args.chunk,args.method) for c in cs[1:]]
+    if G.total_degree()>0:log('STOP shared curve remains');raise SystemExit(2)
+    hashes=[hashlib.sha256(Path(f).read_bytes()).hexdigest() for f in args.files]
+    rs=[]
+    for i,c in enumerate(cs[1:]):
+        if args.pair is not None and args.pair!=i:continue
+        rf=Path(args.save+'_R%d.npz'%i) if args.save else None
+        if args.merge:
+            assert rf is not None
+            z=np.load(rf);assert int(z['P'])==P and z['hashes'].tolist()==hashes
+            assert z['vertical'].tolist()==args.vertical and bool(z['transpose'])==args.transpose
+            r=nmod_poly(z['R'].tolist(),P)
+        else:
+            r=resultant(cs[0],c,P,args.chunk,args.method,
+                cache=(args.save+'.pair%d'%i) if args.save else None)
+            if rf:
+                assert rf.resolve().is_relative_to(Path('swarm/X38').resolve())
+                rf.parent.mkdir(parents=True,exist_ok=True)
+                with rf.with_suffix('.tmp').open('wb') as f:np.savez_compressed(f,P=P,
+                    R=np.array([int(v) for v in r.coeffs()],dtype=np.uint32),hashes=hashes,
+                    vertical=args.vertical,transpose=args.transpose)
+                rf.with_suffix('.tmp').replace(rf)
+        rs.append(r)
+    if args.pair is not None:
+        assert len(rs)==1
+        log('RESULTANT JOB COMPLETE pair',args.pair,'NOT a plane decision');return
     R=rs[0]
     for r in rs[1:]:R=R.gcd(r)
     original=R.degree()
     for root in [0]+args.vertical:
         fac=nmod_poly([-root%P,1],P)
         while R and not int(R(root%P)):R=R//fac
-    log('CLOSURE','gcd_degree',original,'residual_degree',R.degree(),
-        'PASS no common zeros off excluded lines' if R.degree()==0 else 'OPEN residual projections need fibre closure')
+    log('PROJECTION','gcd_degree',original,'residual_degree',R.degree())
+    ok=R.degree()==0
+    if not ok and R and R.degree()<=args.fibre_limit:
+        ok=fibres(cs,R,P,args.fibre_limit)
+    log('CLOSURE','PASS no common zeros off excluded lines' if ok else 'OPEN shared curve or residual fibre needs original-jet closure')
     if args.save:
         out=Path(args.save).resolve();assert out.is_relative_to(Path('swarm/X38').resolve())
         np.savez_compressed(out,P=P,**{'R'+str(i):np.array([int(v) for v in r.coeffs()],dtype=np.uint32) for i,r in enumerate(rs)})
+    if not ok:raise SystemExit(2)
+
+def fibres(cs,R,P,limit):
+    """Test every algebraic projection root, including extension-field roots."""
+    _,factors=R.factor();ok=True
+    for q,e in factors:
+        assert q.degree()<=limit
+        if q.degree()==1:
+            root=-int(q[0])*pow(int(q[1]),-1,P)%P
+            ps=[nmod_poly([int(nmod_poly(row.tolist(),P)(root)) for row in c],P) for c in cs]
+        else:
+            field=fq_default_ctx(modulus=q,fq_type='FQ_NMOD')
+            ring=fq_default_poly_ctx(field)
+            ps=[ring([field([int(v) for v in (nmod_poly(row.tolist(),P)%q).coeffs()]) for row in c]) for c in cs]
+        H=ps[0]
+        for f in ps[1:]:H=H.gcd(f)
+        # Only x=0 is excluded here. Do not discard other points sharing its projection.
+        degree=H.degree();valuation=next((i for i in range(degree+1) if H[i]),-1)
+        passed=degree>=0 and degree==valuation
+        log('FIBRE','extension_degree',q.degree(),'multiplicity',e,'gcd_degree',degree,
+            'x_valuation',valuation,'PASS' if passed else 'OPEN')
+        ok=ok and passed
+    return ok
 
 def benchmark(args):
     P=args.prime;rng=np.random.default_rng(38);q=primitive(P)
@@ -184,6 +264,9 @@ def main():
     p=argparse.ArgumentParser();ss=p.add_subparsers(dest='cmd',required=True)
     a=ss.add_parser('close');a.add_argument('files',nargs='+');a.add_argument('--transpose',action='store_true')
     a.add_argument('--vertical',type=int,nargs='*',default=[]);a.add_argument('--method',choices=['geom','dense'],default='geom');a.add_argument('--save')
+    a.add_argument('--fibre-limit',type=int,default=20000)
+    a.add_argument('--require-global',action='store_true')
+    a.add_argument('--pair',type=int,choices=[0,1]);a.add_argument('--merge',action='store_true')
     a=ss.add_parser('bench');a.add_argument('--degrees',type=int,nargs='*',default=[64,128,256,512,1024,1600]);a.add_argument('--interpolation',type=int,nargs='*',default=[10000,40000,160000])
     for a in ss.choices.values():a.add_argument('--prime',type=int,default=P0);a.add_argument('--chunk',type=int,default=256)
     a=p.parse_args();close(a) if a.cmd=='close' else benchmark(a)
