@@ -1,4 +1,4 @@
-Last updated 2026-11-21 15:57 by X38 (Codex)
+Last updated 2026-11-21 15:58 by X38 (Codex)
 
 # X38 working notes — residual classified; plane OPEN
 
@@ -67,6 +67,10 @@ Local replay commands are in cluster/README.md. All Python runs used swarm/sw
 run X38, default3GB, one heavy process at a time. All writes stayed in X38.
 Final tracked-file audit is runs/record_check.txt; no large work arrays are cited
 as committed evidence. New evidence is CLAIM pending formal referee review.
+The audit passes for194 source/evidence files, with none missing or over2MB.
+A separate collaborator's final read-only review found no substantive overclaim;
+the Gauss-lemma justification for deriving conic divisibility from exact zero
+substitution has been added to residual_theory.md. This is not a referee grade.
 
 The historical sections below retain earlier reasoning and measurements. Where
 they describe a planned campaign or line-only information, result.md is the

@@ -1,4 +1,4 @@
-Last updated 2026-11-21 15:46 by X38 (Codex, residual-review collaborator)
+Last updated 2026-11-21 15:58 by X38 (Codex, residual-review collaborator)
 
 # Reading the finite residual of the X38 certificate cover
 
@@ -125,6 +125,13 @@ contain the factor
 
     F(g,s)=g*s-N(g),
     N(g)=(g^2+18g-1008)/48=(g-24)(g+42)/48.                     (2a)
+
+Exact zero substitution A(g,N/g)=C(g,N/g)=0 is also sufficient to establish
+this divisibility. Over k(g)[s] the factor theorem gives F|A and F|C. Since
+gcd(g,N)=1 (here N(0)=-21 is nonzero at the two primes), F is primitive in
+k[g][s], so Gauss's lemma gives the divisions already in k[g,s]. Alternatively,
+the zero substitutions directly prove the root-existence steps below without
+constructing either quotient. No numerical sampling replaces these identities.
 
 Assume deg_s B=n=1087 and deg_s C<1087, as in the recorded campaign. Define
 the UNIVARIATE polynomial
