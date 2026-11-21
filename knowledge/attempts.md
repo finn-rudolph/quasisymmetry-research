@@ -1,4 +1,4 @@
-Last updated 2026-11-21 11:55 by the referee of M63 (Claude Opus 5.5)
+Last updated 2026-11-21 18:30 by the referee of M64 (Claude Opus 5.5)
 
 # Knowledge base: ledger of attempts per open statement
 
@@ -65,6 +65,20 @@ Open: all parameters, the guard locus h0 = 0, anything over Q beyond p0.
   the cover (census mod 43, 47, CLAIM), so (i) is still the common-zero emptiness of five functions on X9 (K63, K71).
   Scope: invariant jets, all parameters (exact); census at two small primes. [[f306189d|Stage-10 obstruction at
   invariant crossing jets: five functionals (M63)]]; `swarm/M63/REVIEW.md`.
+- X39 (round 9): the obstruction tower at the crossing (I1, I15): derivatives along the line (d_x) and the axis
+  (d_zz), finite generation, the (T)/(F) forms of (i), a moving connection off a = 0. Stopped: the tower is explicit
+  at every stage and finitely generated off h0 = s0 (exact, [[97381efd|Finite generation of the frozen obstruction
+  tower, and its failure on h = s (X39)]]), but frozen lifts omit the affine source and the image jumps at a = 0
+  (CLAIM, sample families); (T) and (F) restate the common-zero problem; no identity excludes the common zeros.
+  Scope: frozen low jets, h g != 0. K71; `swarm/X39/REVIEW.md`.
+- M64 (round 9): where the monomial pivots come from (U3) and why stage 10 decides (U2). The line model is the jet
+  model in the gauge u = N/W, T and D satisfy a syzygy (half of the raw rows redundant; U6), a parameter-free
+  dictionary maps M63's fibre columns to qexp's rows (exact, stages 5-11), CORE10's 18 pivots are single 2-jet block
+  entries times history ([[cf78fbd6|Source of CORE10's monomial pivots (M64)]]); an expected-dimension count recounted
+  on strata ((AX)(i) on h0 = 0: two functions already at stage 7, empty over a generic point of the plane). Stopped:
+  no symmetry and no parameter reduction (the block is inhomogeneous; the dependent direction is not a symmetry); the
+  count explains which stage has excess, not the emptiness (K63, K71). Scope: invariant line system, h g s symbolic;
+  dimensions on strata CLAIM (two primes). K9, K42; `swarm/M64/REVIEW.md`.
 - X37 (round 8): formulation benchmarks for (ii-a) and (i). Stopped: the symbolic (i) plane unresolved locally.
   `swarm/X37/result.md`.
 - Guard locus h0 = 0: AXh0 (M27, ran in round 7, stage 10, 65521): no answer in 22 h at 70 GB; M31 H9 (stage 9 on
@@ -72,10 +86,12 @@ Open: all parameters, the guard locus h0 = 0, anything over Q beyond p0.
   equations in 12 unknowns): degree-12 wall at 3 GB; census only (M41). s0 = -2h0, g0 = 8h0, 16h0 + g0 = 0 are not
   guards of CORE10 and need no run once it is decided ([[73f54d5f|(AX)(i)]]).
 - Not tried: CORE10's split charts or the weighted order on the cluster; a K65 certificate on a weighted line (measure
-  its size). Leads: `rounds/R9/IDEAS.md` I1 (differentiate along the symmetry line), I2 (stage-10 polynomials in the
-  stage-9 algebra; partly explored), I3 (tangent cone along the symmetric family), I4 (generic fibre plus special
-  lines), I5 (stage-9 criterion with a small failure set), I6 (M60's (R1)-(R3)); ledger U3, U4, U5, U6, U7 (U1
-  explained by M63).
+  its size). Leads: `rounds/R9/IDEAS.md` I1 (differentiate along the symmetry line; tried by X39, no smaller form),
+  I2 (stage-10 polynomials in the stage-9 algebra; partly explored), I3 (tangent cone along the symmetric family), I4
+  (generic fibre plus special lines), I5 (stage-9 criterion with a small failure set), I6 (M60's (R1)-(R3)), I20
+  (transport on the stage-9 cover), I23 (h0 = 0 through its stage-7/8 functions), I24 (census of triples and
+  quadruples of the five stage-10 functions); ledger U4, U5, U7, U9-U12 (U1 explained by M63; U3 for CORE10 and U6 by
+  M64).
 
 ## (AX)(ii-a) first target (no stage-10 jet with nr2 != 0), mod p and over Q
 
@@ -119,6 +135,13 @@ Pieces: the plane h0 g0 (8h0 + g0) != 0, the lines h0 = 0 and 8h0 + g0 = 0 (each
   [x^3 y z^2] + [x y^3 z^2] of Phi_6 are necessary at every invariant stage-9 jet (exact); with V9 they form a necessary
   subsystem without M52's row c17 and nr2-pivots (cost not measured: `rounds/R9/IDEAS.md` I17); M52's N17 is
   Omega_0 / nr2 on V9 (CLAIM, two fibres on h0 = 1). Stopped: exploration lane, no decision. `swarm/M63/REVIEW.md`.
+- M64 (round 9): the first target at s0 = 0 in M31's export by M43's rule: unit pivots 1, 1, 4, 3, 3, the first
+  function already at stage 8 (exact count), 338 jets with nr2 != 0 at stage 9 (CLAIM, two primes); 8h0 + g0 and
+  16h0 + g0 are forced only by the single rows of stages 5-6, so the guard line 8h0 + g0 = 0 is a pivot artefact
+  (two charts instead: `rounds/R9/IDEAS.md` I22) and 24h0 + g0 = 0 is not special (generic point of the line, stages
+  9-10, CLAIM two primes); M52's N17 is Omega_0 modulo the stage-5 condition, exactly, for all (h0, g0) off
+  8h0 + g0 = 0 ([[c6e4bc52|CORE10's and M52's stage-10 rows as jet functionals (M63)]]). M52's L is not explained.
+  Stopped: exploration lane, no decision. `swarm/M64/REVIEW.md` verdicts 6-8.
 - Over Q: nothing yet. Plan (R8 RESULTS Sec. 6): K67 on M52's charts B and AN (measure D first); K65 on h0 = 0 and
   8h0 + g0 = 0. 65519 is the second prime of every decided piece (h0 = 0 also at 32003, 8h0 + g0 = 0 also at 32009).
   Follow-up: R9 `LANES.md` A1, A4.

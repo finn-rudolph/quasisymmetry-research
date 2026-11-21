@@ -1,4 +1,4 @@
-Last updated 2026-11-21 11:55 by the referee of M63 (Claude Opus 5.5)
+Last updated 2026-11-21 18:31 by the referee of M64 (Claude Opus 5.5)
 
 # Knowledge reviews
 
@@ -232,3 +232,24 @@ By the referee of M63 (`swarm/M63/REVIEW.md`, Knowledge changes). One row per en
 | K45 | T | rewritten (Scope, Evidence, index line) | M63: the five free coordinates are ker T_9 on the even level 8 (four) and one level-7 direction, at every jet with h g != 0 (exact) |
 | K71 | M | added | M63: the invariant stage-10 obstruction is five explicit functions on the stage-9 cover; none is a unit; the structure gives meaning and counts, no decision route for (AX)(i); a 2-second exact engine for column questions |
 | attempts.md | A | appended ((AX)(i) and (ii-a) first target: M63 lines) and rewritten ((AX)(i) "Not tried": U1 explained) | M63 refereed |
+
+## Review of X39 (21 Nov)
+
+By the referee of X39 (`swarm/X39/REVIEW.md`, Knowledge changes). One row per entry touched.
+
+| Entry | File | Action | Reason |
+|---|---|---|---|
+| K71 | M | rewritten (title, Lesson, Scope, Evidence, Reopen if, index line) | X39: the obstruction tower is explicit at every stage and finitely generated off h = s (exact, X39 REVIEW verdicts 2-6); frozen lifts omit the affine source and the image jumps at a = 0 (verdict 13, CLAIM); a generator count bounds no deciding stage (verdict 9); tool pointers (symbolic-degree engine, pooled engine) |
+| attempts.md | A | appended ((AX)(i): X39 line) and rewritten ((AX)(i) "Leads": I1 tried, I20, U9-U11) | X39 refereed |
+
+## Review of M64 (21 Nov)
+
+By the referee of M64 (`swarm/M64/REVIEW.md`, Knowledge changes). One row per entry touched.
+
+| Entry | File | Action | Reason |
+|---|---|---|---|
+| K42 | T | rewritten (Scope, new "Why monomials" bullet, Evidence, index line) | M64: CORE10's pivots are single 2-jet block entries through a parameter-free dictionary (exact, M64 REVIEW verdicts 2, 4); other pivot rows meet the forms g0 + 8m(h0+s0), g0 + 8m(2h0+s0); 8h0 - g0 explained by the T-D syzygy (verdict 5) |
+| K9 | M | rewritten (a count that worked, Scope, Evidence, index line) | M64's count (z-type rows after the T-D syzygy minus unit pivots recounted on the stratum, `strata.py`) matched every stage-9 set tested (verdicts 5, 11; dimensions CLAIM, two primes) |
+| K7 | M | rewritten ("Why stage 10" bullet, "Not shown", Evidence, index line) | U2 explained only as an expected-dimension statement (M64 verdict 11, heuristic) |
+| attempts.md | A | appended ((AX)(i) and (AX)(ii-a) first target: M64 lines) and rewritten ((AX)(i) "Leads": U3, U6 explained; I23, I24, U12) | M64 refereed |
+

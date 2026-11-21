@@ -1,0 +1,34 @@
+stratum h0=sym g0=*-16 s0=0, L=9: raw conditions per stage {5: 0, 6: 1, 7: 5, 8: 8, 9: 18} (0.2s)
+after pass 5: pivots by stage {}; polynomials left by stage {}; unknowns in them [] (0.2s)
+   pass 6: ni3  from D[1,0,1]  (stage 6), pivot -12 * (h0)^1
+after pass 6: pivots by stage {6: 1}; polynomials left by stage {}; unknowns in them [] (0.3s)
+   pass 7: ni4  from D[2,0,1]  (stage 7), pivot 96 * (h0)^2
+   pass 7: nr4  from T[2,0,1]  (stage 7), pivot 192 * (h0)^2
+   pass 7: nr3  from T[2,1,0]  (stage 7), pivot 6 * (188*h0^2 - 1)^1
+   pass 7: s3v  from D[0,0,3]  (stage 7), pivot 384 * (188*h0^2 - 1)^1 * (h0)^3
+after pass 7: pivots by stage {6: 1, 7: 4}; polynomials left by stage {}; unknowns in them [] (0.4s)
+   pass 8: ni5  from D[3,0,1]  (stage 8), pivot 30720 * (188*h0^2 - 1)^2 * (h0)^4
+   pass 8: nr5  from T[3,0,1]  (stage 8), pivot -30720 * (188*h0^2 - 1)^2 * (h0)^4
+   pass 8: s4v  from D[1,0,3]  (stage 8), pivot 24576 * (188*h0^2 - 1)^2 * (h0)^5
+after pass 8: pivots by stage {6: 1, 7: 4, 8: 3}; polynomials left by stage {8: 1}; unknowns in them ['a2v', 'a3v', 's1v', 's2v'] (0.5s)
+   pass 9: ni6  from D[4,0,1]  (stage 9), pivot 737280 * (188*h0^2 - 1)^3 * (h0)^6
+   pass 9: nr6  from T[4,0,1]  (stage 9), pivot -2949120 * (188*h0^2 - 1)^3 * (h0)^6
+   pass 9: s5v  from D[2,0,3]  (stage 9), pivot 1966080 * (188*h0^2 - 1)^3 * (h0)^7
+after pass 9: pivots by stage {6: 1, 7: 4, 8: 3, 9: 3}; polynomials left by stage {8: 1, 9: 8}; unknowns in them ['a2v', 'a3v', 'a4v', 'a5v', 's1v', 's2v'] (0.5s)
+guards ['h0', '188*h0^2 - 1']
+   left: stage 8 T[3,1,0]  41 terms, degree 11
+   left: stage 9 T[2,3,0]  41 terms, degree 11
+   left: stage 9 T[2,2,1]  66 terms, degree 13
+   left: stage 9 D[2,3,0]  66 terms, degree 13
+   left: stage 9 T[4,1,0]  96 terms, degree 15
+   left: stage 9 T[2,1,2]  99 terms, degree 15
+   left: stage 9 D[2,2,1]  99 terms, degree 15
+   left: stage 9 T[2,0,3]  198 terms, degree 19
+   left: stage 9 D[0,0,5]  275 terms, degree 21
+Krull dimensions mod 65521 at random parameters {'h0': 29649}; ambient space: 6 unknowns ['a2v', 'a3v', 'a4v', 'a5v', 's1v', 's2v'] + guard s1v != 0 (the guard variable is one more coordinate, so dim is that of the open set)
+   stage <= 5: 1 generators, dim 6, vdim -1
+   stage <= 6: 1 generators, dim 6, vdim -1
+   stage <= 7: 1 generators, dim 6, vdim -1
+   stage <= 8: 2 generators, dim 5, vdim -1
+   stage <= 9: 10 generators, dim -1, vdim 0
+done 0.6s

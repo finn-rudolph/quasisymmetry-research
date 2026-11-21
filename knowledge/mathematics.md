@@ -1,4 +1,4 @@
-Last updated 2026-11-21 11:55 by the referee of M63 (Claude Opus 5.5)
+Last updated 2026-11-21 18:25 by the referee of M64 (Claude Opus 5.5)
 
 # Knowledge base: mathematics (approaches and their limits)
 
@@ -125,14 +125,18 @@ Rewrite an entry when its lesson changes; do not append updates.
     decided the first target of (ii-a) at stage 11 in 125 s / 1.5 GB and at stage 10 in 662-771 s / 3.2 GB on two
     threads, where M27's native stage-10 run took 7.7 h / 172 GB on 32 cores. Most of the gain is the chart; stage 11
     gave a further factor of about 6 in time (thread counts differ).
-  - Not shown: that L+1 always suffices; why stage 10 repairs stage 9 (`rounds/R9/IDEAS.md`, ledger U2); that every
-    statement has a stage-L failure: (AX0_2)(i) shows no stage-9 curve on random lines (`swarm/M59/REVIEW.md`
-    verdict 7, CLAIM, one prime; isolated points not excluded).
+  - Why stage 10 (heuristic, M64; `rounds/R9/IDEAS.md` U2): an expected-dimension count (K9): stages 5-8 impose
+    nothing on the low jets, stage 9 is square (five level-5 equations on five free unknowns: a finite cover, or a set
+    of dimension d - 1 on a stratum with one more function), stage 10 is the first with excess. It says where to plan
+    the statement, not why the stage-10 set is empty.
+  - Not shown: that L+1 always suffices; the emptiness at stage L+1; that every statement has a stage-L failure:
+    (AX0_2)(i) shows no stage-9 curve on random lines (`swarm/M59/REVIEW.md` verdict 7, CLAIM, one prime; isolated
+    points not excluded).
 - Evidence: CLAIM mod p (cases); the pattern is heuristic. Source: referee_round3 M31, M34 addenda 2-3; M35
   `result.md` 4.2; M26 A5; `swarm/M40/REVIEW.md`, `swarm/M41/REVIEW.md` (verdict 5, Open ends), `swarm/M47/REVIEW.md`,
-  `swarm/M48/REVIEW.md`, `swarm/X37/REVIEW.md`, `swarm/M52/REVIEW.md`;
+  `swarm/M48/REVIEW.md`, `swarm/X37/REVIEW.md`, `swarm/M52/REVIEW.md`, `swarm/M64/REVIEW.md` (verdict 11);
   added 2026-11-18 (extraction from rounds 1-7); rewritten 2026-11-20 by the round-8 knowledge review and by the
-  referee of M52; rewritten 2026-11-21 by the cluster-result checker of CEN3c, CEN3q
+  referee of M52; rewritten 2026-11-21 by the cluster-result checker of CEN3c, CEN3q and by the referee of M64
 - Reopen if: a lemma needs the lowest stage: then eliminate to the parameters and certify the exceptional set (K23,
   K65).
 
@@ -152,11 +156,21 @@ Rewrite an entry when its lesson changes; do not append updates.
   the open conditions that exclude them (at least G != 0). Use counts to choose the first stage worth running (after
   linear elimination; profile tails count as unknowns, so pressure needs one stage more); compute the actual rank on
   the solution stratum before resting a lane on a count. Krull counts bound dimension from below only.
+- A count that worked (M64, the (AX) line system): raw labels overcount by about a factor 2, because the T-D syzygy
+  makes the rows R = 2(k+1) T[i,j,k+1] + (j+1) D[i,j+1,k] redundant modulo the lower stages ([[d3987f71|T and D as
+  residuals of the slaved field u = N/W, and their syzygy (M64)]]); the independent rows of stage w are the
+  floor((w-3)/2)^2 z-type rows of Phi. Subtract the unit (parameter-only) pivots recounted on the stratum with M43's
+  rule (`swarm/M64/strata.py L h0 g0 s0 p0 [guard]`, seconds, with Krull dimensions mod p), then take the first stage
+  where the cumulative functions exceed unknowns + parameter dimension. This reproduced every stage-9 set tested
+  (s0 = 0: first function at stage 8, 338 jets; h0 = 0: functions from stage 7, empty over a generic point; h0 = s0
+  = 0; the (ii-b) line) and none was larger than counted. Run it before stating a new finite statement.
 - Scope: L2/M7 vs X1 (closed lines), M3 vs M10, M16, M15, M19, X33, M32 vs M36; at the first zero-dimensional stage
   real solutions were present in every case examined (e.g. (AX)(i) at stage 9: degree 536 over a generic slice, 55
-  real of the 535 points at (1, 6, 1), CLAIM).
+  real of the 535 points at (1, 6, 1), CLAIM). M64's count: invariant (AX) strata only (dimensions CLAIM, two primes;
+  the count itself heuristic); it predicts expected dimensions, never emptiness (K63, K71).
 - Evidence: record (refereed). Source: referee M3, M10, M15, M16, M18, X1, X8, M32, M36; M31, M35 `result.md`;
-  added 2026-11-18 (extraction from rounds 1-7); rewritten 2026-11-20 by the round-8 knowledge review
+  `swarm/M64/REVIEW.md` (verdicts 5, 11); added 2026-11-18 (extraction from rounds 1-7); rewritten 2026-11-20 by the
+  round-8 knowledge review; rewritten 2026-11-21 by the referee of M64
 
 ### K5. Pointwise statements at axis points without symmetry need stage >= 10
 - Lesson: In the general vacuum case no pointwise statement at stage <= 9 at an axis point can hold: real stage-9 jets
@@ -222,22 +236,34 @@ Rewrite an entry when its lesson changes; do not append updates.
 - Evidence: exact (interval arithmetic on M40's model over Q, rerun) + second engine (JetSys, 2000 bits). Source:
   `swarm/M56/result.md`, `REVIEW.md`; added 2026-11-19 by the referee of M56
 
-### K71. The invariant stage-10 obstruction is explicit, but naming it does not decide (AX)(i)
+### K71. The invariant obstruction tower is explicit at every stage, but naming or generating it does not decide (AX)(i)
 - Lesson: At invariant crossing jets the stage-L conditions are triangular in the z-exponent: the top kernel level
   meets the rows without z, the five fibre directions reach the rows with z with rank 4 (pivots s, g, h, hs), so stage
   10 is exactly five explicit functions on the 536-sheet stage-9 cover, four with jet-independent coefficients
   ([[f306189d|Stage-10 obstruction at invariant crossing jets: five functionals (M63)]]). None is a unit on the cover
   (F_p census), so (AX)(i) stays the emptiness of their common zeros on a 3-fold: the K63 elimination, not a
-  shortcut. Use the structure for meaning (CORE10's rows, M52's N17), for small necessary subsystems ((ii-a): five
-  constant-coefficient functionals at every s = 0 jet) and for counts (stage 11: 12 new functions), not as a decision
-  route. Columns of fibre directions at any stage are computed exactly in seconds (`swarm/M63/review/ref_engine.py`).
-- Scope: invariant jets at the crossing, stages 9-11, all (h, g, s) with h g s != 0 (s = 0: off Omega_0 = 0); the
-  census only at 43 and 47 (CLAIM). Not examined: the odd sector and general axis jets, pressure, the redundancy of
-  CORE10's 14 rows (Lq, Lq').
-- Evidence: exact (identities over Q, three engines: M63 REVIEW verdicts 4-7); CLAIM (census, engine matches;
-  verdicts 8-11). Source: `swarm/M63/result.md`, `swarm/M63/REVIEW.md`; added 2026-11-21 by the referee of M63
-- Reopen if: a relation among the five functions on the cover, or a grading from the (transversal degree, z-exponent)
-  structure that lowers the elimination degree on planes (`rounds/R9/IDEAS.md` I18).
+  shortcut. The image is explicit at every stage (four columns, one jet scalar; [[eaaacfba|Fibre image at invariant
+  crossing jets, every stage L >= 9 (X39)]]); d_x transfers all but one functional off two planes ([[7ba570a5|Line
+  and axis lifts of the frozen obstruction tower (X39)]]); the tower is finitely generated over mixed
+  constant-coefficient operators off h = s and not on h = s ([[97381efd|Finite generation of the frozen obstruction
+  tower, and its failure on h = s (X39)]]). None of this decides (i): lifts at a frozen jet omit the affine source and
+  the motion of the image (which jumps at a = 0, X39 REVIEW verdict 13), and a generator count bounds no deciding
+  stage (t' = 1 with t^N = 0 fails only at order N): no Cartan-Kuranishi explanation of U2 from such counts. Use the
+  structure for meaning, small necessary subsystems ((ii-a): five constant-coefficient functionals at every s = 0 jet)
+  and counts, not as a decision route. Tools: columns at one stage in seconds (`swarm/M63/review/ref_engine.py`); all
+  stages at once with the degree symbolic (`swarm/X39/allstage_symbolic.py`, 9 s); image and fibre together without
+  naming directions (`swarm/X39/review/ref_pooled.py`, exact to L = 31 in seconds).
+- Scope: invariant jets at the crossing; M63: stages 9-11, h g s != 0 (s = 0: off Omega_0 = 0); X39: every L >= 9,
+  h g != 0 (h = 0 not covered), one frozen low jet (sliding fibres over fixed levels <= L-4); the census only at 43 and
+  47 (CLAIM); the jump at a = 0 on three sample families (CLAIM). Not examined: the odd sector and general axis jets,
+  pressure, the redundancy of CORE10's 14 rows (Lq, Lq'), transport on the actual stage-9 cover.
+- Evidence: exact (identities over Q, three engines: M63 REVIEW verdicts 4-7; degree-symbolic identity plus an
+  independent pooled engine: X39 REVIEW verdicts 1-6); CLAIM (census, engine matches; M63 verdicts 8-11; X39 verdict
+  13). Source: `swarm/M63/REVIEW.md`, `swarm/X39/REVIEW.md`; added 2026-11-21 by the referee of M63, rewritten
+  2026-11-21 by the referee of X39
+- Reopen if: a relation among the five functions on the cover; a grading from the (transversal degree, z-exponent)
+  structure that lowers the elimination degree on planes (`rounds/R9/IDEAS.md` I18); a transport of the obstruction
+  that keeps the stage-9 equations and survives a = 0 (`rounds/R9/IDEAS.md` I20).
 
 ## Constructions, closed lines, near-axis
 

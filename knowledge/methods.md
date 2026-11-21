@@ -1,4 +1,4 @@
-Last updated 2026-11-21 11:55 by the referee of M63 (Claude Opus 5.5)
+Last updated 2026-11-21 18:23 by the referee of M64 (Claude Opus 5.5)
 
 # Knowledge base: methods and tools
 
@@ -57,13 +57,23 @@ header. msolve usage: `rules/LANE.md`; cluster operations: `rules/CLUSTER.md`; l
   113 s / 0.13 GB in Singular over Q(h0, g0, s0) (K58), 3 min / 1.8 GB with flint on the cluster (CORE10). An
   independent exporter and elimination (M50's) with qexp's c-jet pivot labels give CORE10 exactly, the same 18 pivots
   (M62); with its own labels two pivots differ by powers of g0. 8h0 - g0 is no guard: raw D[0,3,0] = (8h0 - g0)
-  D[0,0,1] ([[383be15b|D[1,1,0] and D[0,3,0] are multiples of D[0,0,1] (M62)]]). Similar structure: (AX0)(i) after
-  promoting g_1 (K59); (ii-a) with pivot factors h0, g0, 8h0 + g0 (M52). Why the pivots are monomials is unexplained
-  (`rounds/R9/IDEAS.md`, ledger U3).
-- Evidence: exact (stage 9 symbolic, M42; stage 10: CORE10, refereed with M43, M49, M50, M62). Source: M42
-  `core_sym.py`, `REVIEW.md` (`core_line`); `rounds/R8/cluster_out/M43_CORE10/`; `swarm/M50/REVIEW.md`;
-  `swarm/M62/REVIEW.md`; added 2026-11-18 by the referee of M42; rewritten 2026-11-20 by the round-8 knowledge review;
-  rewritten 2026-11-21 by the referee of M62
+  D[0,0,1] ([[383be15b|D[1,1,0] and D[0,3,0] are multiples of D[0,0,1] (M62)]]), a consequence of the syzygy between
+  T and D that makes about half of the raw rows of every stage redundant ([[d3987f71|T and D as residuals of the
+  slaved field u = N/W, and their syzygy (M64)]]). Similar structure: (AX0)(i) after promoting g_1 (K59); (ii-a) with
+  pivot factors h0, g0, 8h0 + g0 (M52).
+- Why monomials (M64, exact for CORE10): the unknowns entering at stage w (a, ni, nr, s) are a parameter-free change
+  of basis of M63's fibre directions, and the stage's linear block is triangular with leading entries s0, g0, h0,
+  h0 s0 (times powers of g0) ([[892a2711|Dictionary between M31's line rows and the jet-side fibre columns, stages 5-11
+  (M64)]]); every CORE10 pivot is such an entry times earlier pivots over stripped guards ([[cf78fbd6|Source of
+  CORE10's monomial pivots (M64)]]). The same blocks hold g0 + 8m(h0+s0) (ni) and g0 + 8m(2h0+s0) (s) on a row of
+  transverse level 2m-1: a pivot order or row choice other than CORE10's meets these linear forms (at s0 = 0 they
+  are the guards 8h0 + g0, 16h0 + g0; only stages 5-6, with a single row, force them). Choose pivot rows by the block
+  structure to avoid guards.
+- Evidence: exact (stage 9 symbolic, M42; stage 10: CORE10, refereed with M43, M49, M50, M62; the explanation: M64
+  REVIEW verdicts 2, 4). Source: M42 `core_sym.py`, `REVIEW.md` (`core_line`); `rounds/R8/cluster_out/M43_CORE10/`;
+  `swarm/M50/REVIEW.md`; `swarm/M62/REVIEW.md`; `swarm/M64/REVIEW.md`; added 2026-11-18 by the referee of M42;
+  rewritten 2026-11-20 by the round-8 knowledge review; rewritten 2026-11-21 by the referee of M62 and by the referee
+  of M64
 
 ### K43. Charts on the non-zero normal coordinate: the second target of (AX)(ii-a) in minutes
 - Lesson: split a target pair by which coordinate is non-zero. On each chart, scale the non-symmetric jets by that

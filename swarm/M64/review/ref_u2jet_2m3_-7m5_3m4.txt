@@ -1,0 +1,6 @@
+W(0) = -14/5 (2 g0 = -14/5 )
+u(0) (M31 frame) = [0, 1, 0]
+[x^2] u_z(31)   = ni2    (claim: ni2)
+[x z] u_x(31)   = -2*ni2 - 2*s1v + 3/2    (claim: -(2 s1 + 2 ni2))
+[x^2] u_y(31)   = nr2    (claim: nr2)
+[x^2]u_y(40) = -ni2 and q = 2 nr2 exactly: True;  [xy]u_x(40) = 2 s1 + 2 ni2 - 2 s0 exactly: True;  M64 form (no s0 term) exact: False

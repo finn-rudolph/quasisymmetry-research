@@ -1,4 +1,4 @@
-Last updated 2026-11-21 11:55 by the referee of M63 (Claude Opus 5.5)
+Last updated 2026-11-21 18:27 by the referee of M64 (Claude Opus 5.5)
 
 # Knowledge base: index (read by every agent at start)
 
@@ -98,10 +98,13 @@ superseded them, the commit that still holds the text); every index line states 
 - K6 [AX] Lemma F: the crossing of axis and symmetry line turns line statements into ONE pointwise statement
   (stellarator-symmetric; W-zeros of order <= 5; with pressure (i), (ii-a) at stage 11).
 - K7 [AX] Stage-L statements fail at exceptional parameters (finite sets, curves, almost a line with pressure) where
-  stage L+1 holds everywhere tested: plan L+1 (mod p; pattern heuristic, unexplained).
+  stage L+1 holds everywhere tested: plan L+1 (mod p; pattern heuristic; an expected-dimension count says why stage
+  10 is the first with excess, not why it is empty, M64).
 - K8 [real] Exceptional loci often have no real points (M18-M26, X23): a non-unit ideal is no counterexample; plan the
   real step.
-- K9 [GB] Counts of conditions against unknowns were wrong >= 8 times (rounds 1-7): compute the rank on the stratum.
+- K9 [GB] Counts of conditions against unknowns were wrong >= 8 times (rounds 1-7): compute the rank on the stratum;
+  for the (AX) line system count z-type rows (labels overcount by the T-D syzygy) minus unit pivots recounted on the
+  stratum (`swarm/M64/strata.py`, seconds; M64).
 - K10 [pressure] Ported to pressure the conclusion is axisymmetry: seek exact low-stage counterexamples and add an
   isodynamic guard before a campaign (X24, X32, X36).
 - K11 [constr] Optimised QA fields stall at a near-axis floor scaling with the radius (one basin); explicit near-axis
@@ -124,8 +127,9 @@ superseded them, the commit that still holds the text); every index line states 
   special chart, not its generic one (K18).
 - K66 [AX][real] (AX)(i) over R: det S takes both signs on real invariant stage-9 jets (certified): no sign statement
   gives (i); (R_A) over R open with no route.
-- K71 [AX] The invariant stage-10 obstruction is five explicit functions on the stage-9 cover (triangular in the
-  z-exponent, all h g s != 0; M63, exact); none is a unit (census, CLAIM): meaning and counts, no route to (i).
+- K71 [AX] The invariant stage-10 obstruction is five explicit functions on the stage-9 cover (M63), the whole tower is
+  explicit at every stage and finitely generated off h = s (X39; exact, h g != 0); none is a unit, generator counts
+  bound no deciding stage: meaning and counts, no route to (i).
 
 ## Methods and tools (`methods.md`)
 
@@ -161,7 +165,8 @@ superseded them, the commit that still holds the text); every index line states 
 - K39 [msolve] Whitelist-lint every msolve input (pitfalls above; msolve 0.11.0).
 - K40 [msolve][engine] A shared library is a common mode: keep one leg off `qslib`, and lint that leg too.
 - K42 [AX][GB] (AX)(i) eliminates with constant x monomial pivots through stage 10 (CORE10; M50's pipeline gives it
-  exactly, M62): the symbolic core (113 s) and lines are cheap and exact; specialise the core for families.
+  exactly, M62): the symbolic core (113 s) and lines are cheap and exact; specialise the core for families. Why: the
+  per-stage blocks have single 2-jet leading entries (M64); other pivot rows meet g0 + 8m(h0+s0)-type guards.
 - K43 [AX][GB] Charts on the non-zero normal coordinate remove the symmetric component without saturation ((ii-a)'s
   second target in 155 s; the first chart did not decide planes, but decided the guard line 8h0 + g0 = 0 at stage 10
   in 12 min where the native run took 7.7 h / 172 GB).

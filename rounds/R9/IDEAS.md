@@ -1,4 +1,4 @@
-Last updated 2026-11-21 12:00 by the referee of M63 (Claude Opus 5.5)
+Last updated 2026-11-21 18:36 by the referee of M64 (Claude Opus 5.5)
 
 # Round 9: ideas and unexplained regularities
 
@@ -16,9 +16,10 @@ had no IDEAS.md: ideas it raised and did not follow up, and observations it coul
   stage-10 extension obstruction).
 - First test: about 40 minutes, written in the panel answer (one coefficient through the stage-9 line calculation,
   compared entry by entry with the Cartesian `phi_coeffs` on a stored invariant jet).
-- State: open. Offered to M60 as optional; "not attempted" (`swarm/M60/result.md`). M63 did not compute it either and
-  reads the invariant stage-10 obstruction as organised by d_z along the axis (z-exponent), not by d_x along the
-  symmetry line (`swarm/M63/result.md` Sec. 5; heuristic).
+- State: tried by X39: partly. Four of M63's five stage-10 functionals are d_x-derivatives of the stage-9 ones (all
+  five on (5h+4s)(g-4h+4s) = 0); at every stage d_x loses at most one functional, d_zz and d_yz none
+  ([[7ba570a5|Line and axis lifts of the frozen obstruction tower (X39)]]). No smaller form of stage 10, no decision.
+  Details: `swarm/X39/structure.md` Sec. 3-6, `swarm/X39/REVIEW.md` verdicts 1-4, 10.
 
 ### I2. Stage-10 obstructions in the finite stage-9 algebra (source: `rounds/R8/panel/answer_astra.md` Sec. 3)
 
@@ -37,7 +38,8 @@ had no IDEAS.md: ideas it raised and did not follow up, and observations it coul
 - Idea: Lemma F at j = 0, 1 with level 5 along the symmetric family, i.e. study the stage-10 conditions to first
   order at the symmetric jets instead of globally.
 - First test: none written down beyond the panel answer.
-- State: open. It was M42's optional item (B); not done (`swarm/M42/REVIEW.md` verdict 11).
+- State: open. It was M42's optional item (B); not done (`swarm/M42/REVIEW.md` verdict 11). X39's side question, not
+  reached (`swarm/X39/result.md`, "Remaining work").
 
 ### I4. Generic fibre plus finitely many special lines for (AX)(i) (source: `swarm/M60/REVIEW.md`; `rounds/R8/RESULTS.md` Sec. 6)
 
@@ -53,6 +55,9 @@ had no IDEAS.md: ideas it raised and did not follow up, and observations it coul
 - First test: none written down.
 - State: open. M63: stage 10 itself is five explicit functions on the stage-9 cover, equivalent to stage 10 for
   h g s != 0 (failure set empty), but as hard to decide (none is a unit; K71). A smaller criterion was not found.
+  M64's count (heuristic): a criterion from k of the five functions fails on a set of expected dimension 3 - k of the
+  cover, so a finite failure set needs k >= 3, an empty one k >= 4; cheaper necessary conditions exist only on the
+  strata h0 = 0 (stage 7) and s0 = 0 (stage 8) (`swarm/M64/REVIEW.md` verdicts 6, 11, 12).
 
 ### I6. M60's structural reduction (R1)-(R3) of the Q != 0 part of (AX)(i) (source: `swarm/M60/MISSION.md`, `result.md`)
 
@@ -108,7 +113,11 @@ had no IDEAS.md: ideas it raised and did not follow up, and observations it coul
   close up as an ODE system along the axis in finitely many functions, (i) becomes a statement about that system; if
   not, that is why each stage adds new functions.
 - First test: identify a(l) with M37's Lemma H / Lemma C quantities at low order (is C_1 = 0 the axis lemma?).
-- State: open.
+- State: tried by X39: did not work as posed (no invariant obstruction at stages 6-8: a'(0), a'''(0) are absorbed;
+  C_1 = 0 is no condition; `swarm/X39/PRIOR_ART.md`). The obstructions close only in a frozen sense: finitely
+  generated over mixed constant-coefficient operators off h = s, not on h = s ([[97381efd|Finite generation of the
+  frozen obstruction tower, and its failure on h = s (X39)]]); nonlinear closure only abstractly on M25's regular
+  chart; nothing decides (i). Details: `swarm/X39/result.md`, `swarm/X39/REVIEW.md` verdicts 5-10.
 
 ### I16. The obstruction count at general (non-invariant) axis jets (source: `swarm/M63/result.md` Sec. 10, I-b)
 
@@ -117,7 +126,8 @@ had no IDEAS.md: ideas it raised and did not follow up, and observations it coul
   the structure to (AXG_10) / (A*_10) and to the pressure statements at stage 11.
 - First test: drop the parity restriction in `swarm/M63/review/ref_engine.py` (exact, seconds) and compute the rank
   of the 9 fibre directions on the 21 z-rows; compare with M36's general jets or the odd rows of M40's engine.
-- State: open.
+- State: open. M64's bookkeeping (heuristic) predicts 3 new functions at stage 8 and 8 at stage 9 and reproduces M36's
+  3-folds (14 - 11 = 3); untested (`swarm/M64/result.md` Sec. 6.2).
 
 ### I17. (ii-a) without the row c17 and without nr2-pivots (source: `swarm/M63/result.md` Sec. 7, 10, I-c)
 
@@ -142,6 +152,51 @@ had no IDEAS.md: ideas it raised and did not follow up, and observations it coul
   directions at stages 5-10 (ledger U3).
 - First test: the stage-L columns at L = 5..10 with `swarm/M63/review/ref_stages.py` (seconds), against
   `rounds/R8/cluster_out/M43_CORE10/` pivots.
+- State: tried by M64: worked, in the exponent-and-row form (as posed, "products of s, g, h, hs", it is vacuous for
+  monomials): every CORE10 pivot is a single 2-jet block entry times earlier pivots over stripped guards
+  ([[cf78fbd6|Source of CORE10's monomial pivots (M64)]]); `swarm/M64/REVIEW.md` verdict 4.
+
+### I20. Transport of the obstruction on the actual stage-9 cover (source: `swarm/X39/result.md`, "Remaining work"; `swarm/X39/REVIEW.md`)
+
+- Idea: X39's moving chart off a = 0 (H(a) = H0 + u(a) ell, one affine scalar ell b_P) was built on arbitrary
+  compatible 4-jets, where the image jumps at a = 0 (U11). Keep the lower nonlinear equations (stage-9 jets on M25's
+  regular chart approaching a = 0) and the affine source, and ask whether the jump survives there; a transport that
+  stays regular through a = 0 on the cover would be a new route to (i).
+- First test: none known (X39 found none; a real stage-9 family through the crossing is not at hand).
+- State: open.
+
+### I21. The potential E as an exporter (source: `swarm/M64/result.md` Sec. 9, J4; `swarm/M64/REVIEW.md`)
+
+- Idea: export stage L as one unknown polynomial E (Delta E = d_z Phi, the rows are W0 d_z E and 2 W0 d_y E;
+  [[892a2711|Dictionary between M31's line rows and the jet-side fibre columns, stages 5-11 (M64)]]): the factor-2
+  redundancy of the raw rows and the c-jet elimination disappear by construction.
+- First test: build the stage-9 system of (AX)(i) this way and compare its size and terms with qexp's (hours).
+- State: open.
+
+### I22. Two charts instead of the guard line 8h0 + g0 = 0 for (ii-a) (source: `swarm/M64/result.md` Sec. 9, J1)
+
+- Idea: at s0 = 0 the stage-5 row is 2(8h0 + g0) ni2 + (16h0 + g0) s1 + ...; pivot ni2 (needs 8h0 + g0 != 0) or s1
+  (needs 16h0 + g0 != 0), and from stage 7 on take (ni_n, s_(n-1)) together with a monomial minor. Two cores then
+  cover the plane off h0 g0 = 0 without a separate guard line (`swarm/M64/REVIEW.md` verdicts 4, 7).
+- First test: `swarm/M64/strata.py`-style elimination with s1, s2 forced as the stage-5/6 pivots; compare the core
+  size with M52's (minutes).
+- State: open.
+
+### I23. (AX)(i) on h0 = 0 through its low-stage functions (source: `swarm/M64/result.md` Sec. 9, J2)
+
+- Idea: on h0 = 0 the line system has functions from stage 7 on (2 at stage 7 with 40 and 106 terms, 2 more at stage
+  8; `swarm/M64/runs/strata_h0_L9.txt`); eliminate these small ones first for [[344bb284|(AX)(i) on the guard locus
+  h0 = 0]], where M51's h0 = 0 core hit a degree-12 wall.
+- First test: Krull dimension and degree of the stage-8 system over the (g0, s0)-plane, then lines of the plane at
+  stage 10 with the stage-7/8 functions first.
+- State: open.
+
+### I24. A census of triples and quadruples of the five stage-10 functions (source: `swarm/M64/result.md` Sec. 9, J5)
+
+- Idea: by M64's count, triples of the five functions should have common zeros on the stage-9 cover only over
+  isolated parameter points and quadruples none; a quadruple empty at every F_p-point would give (i) without the
+  jet-dependent fifth functional.
+- First test: M63's `e6_census.py` on triples and quadruples at a small prime (minutes per prime).
 - State: open.
 
 ## Unexplained regularities (ledger)
@@ -178,7 +233,12 @@ had no IDEAS.md: ideas it raised and did not follow up, and observations it coul
   decided so far holds (all CLAIM mod p).
 - Why it matters: a common mechanism would explain why stage 10 is the deciding stage and might give the
   all-parameter statements without computing them.
-- State: unexplained.
+- State: partly explained (heuristic) by M64: an expected-dimension count (independent rows = z-type rows after the
+  T-D syzygy, unit pivots recounted on each stratum) says that stages 5-8 impose nothing on the low jets, stage 9 is
+  square and stage 10 the first stage with excess; every stage-9 set tested has the counted dimension (K7, K9;
+  `swarm/M64/REVIEW.md` verdict 11). Unexplained: the emptiness at stage 10 (K63, K71), and why the counts are square
+  (U12). X39: a generator count of the obstruction tower bounds no deciding stage (t' = 1, t^N), and the frozen
+  tower, finitely generated by stage 14 off h0 = s0, does not explain stage 10 (`swarm/X39/REVIEW.md` verdicts 5, 9).
 
 ### U3. Pivots are constants times products of a few fixed forms (source: `knowledge/` K42, K59; `swarm/M50/REVIEW.md`; `swarm/M52/result.md` O2)
 
@@ -198,7 +258,15 @@ had no IDEAS.md: ideas it raised and did not follow up, and observations it coul
   2h + s, g = W(0)/2, h). At s = 0 the last two pivots become h q and Omega_0, and M52's N17 satisfies
   nr2 N17 = const Omega_0 on V9 ([[c6e4bc52|CORE10's and M52's stage-10 rows as jet functionals (M63)]], CLAIM).
   Test: I19.
-- State: unexplained for CORE10's pivots; a candidate source at the top stage (M63).
+- State: explained for CORE10 by M64 (exact): a parameter-free dictionary between the line unknowns and M63's fibre
+  directions makes each stage's block triangular with single 2-jet leading entries (s0, g0, h0, h0 s0 times powers
+  of g0), and every CORE10 pivot is such an entry times earlier pivots over stripped guards ([[892a2711|Dictionary
+  between M31's line rows and the jet-side fibre columns, stages 5-11 (M64)]], [[cf78fbd6|Source of CORE10's
+  monomial pivots (M64)]]); the linear forms g0 + 8m(h0+s0), g0 + 8m(2h0+s0) are other entries of the same block,
+  met by other pivot rows. No group action, no parameter reduction. M48's and M52's cores: readings; N17 is Omega_0
+  exactly ([[c6e4bc52|CORE10's and M52's stage-10 rows as jet functionals (M63)]]). Not explained: M52's L, the
+  parameter-only pivot 188 h0^2 - 1 on the (ii-b) line 16h0 + g0 = 0 (stage 7, `swarm/M64/runs/strata_iib16_L9.txt`).
+  `swarm/M64/REVIEW.md` verdicts 2-4, 8, 10.
 
 ### U4. Real zeros of det S where stage 10 still excludes the jet (source: `swarm/M56/REVIEW.md`)
 
@@ -225,7 +293,9 @@ had no IDEAS.md: ideas it raised and did not follow up, and observations it coul
   the rows qexp drops as duplicates at points.
 - Why it matters: the low stages carry fewer independent conditions than labels; a structural reason (a symmetry of
   T and D at low order?) might predict which higher rows are redundant (U1) and where non-monomial factors appear (U3).
-- State: unexplained.
+- State: explained by M64: they are the degree-1 and degree-2 parts of the syzygy between T and D, which makes about
+  half of the raw rows of every stage redundant modulo the lower stages ([[d3987f71|T and D as residuals of the
+  slaved field u = N/W, and their syzygy (M64)]]; `swarm/M64/REVIEW.md` verdict 5).
 
 ### U7. Repeated factors of the triangular structure (source: `swarm/M63/result.md` Sec. 9-10; `swarm/M63/REVIEW.md`)
 
@@ -235,7 +305,12 @@ had no IDEAS.md: ideas it raised and did not follow up, and observations it coul
   f = Im zeta^n, has no known meaning, and 2h + s = 0 is one of M40's degree-drop planes.
 - Why it matters: a hand derivation of these factors would complete the proof of the structure by hand and might show
   a symmetry or normalisation behind F8.
-- State: unexplained.
+- State: partly: the factors recur at every stage L >= 9 (X39's canonical image: C_m = -2(h+2s) z r R_m +
+  z^2 S_(m+1), D_m with -6(h+2s) z^2 y R_m and 36 h (2h+s) y^2 R_m, X0's pivot (8/3) h s N(N-1)(N-2)(N-3); exact,
+  [[eaaacfba|Fibre image at invariant crossing jets, every stage L >= 9 (X39)]]); a hand derivation and the meaning of
+  F8 are still missing. Tried by M64: no hand derivation; the line rows confirm (8/3) h s at stages 7-11 (exact);
+  readings (heuristic): h s as h times d_y u_x on the symmetry line, F8 as the remnant for s != 0 of the symmetric
+  family's free function a(X), not a symmetry (`swarm/M64/REVIEW.md` verdicts 3, 10).
 
 ### U8. Many degenerate stage-9 fibres at small primes (source: `swarm/M63/result.md` Sec. 8; `swarm/M63/runs/e6_census_p43.txt`)
 
@@ -244,3 +319,47 @@ had no IDEAS.md: ideas it raised and did not follow up, and observations it coul
 - Why it matters: censuses at small primes (K54) lose a third of their points, and the drop locus may be larger than
   known.
 - State: unexplained (not looked into).
+
+### U9. The transfer plane 5h + 4s = 0 (source: `swarm/X39/structure.md` Sec. 3, 5; `swarm/X39/REVIEW.md` verdicts 1, 3)
+
+- Observation: at invariant crossing jets with h g s != 0, on 5h + 4s = 0 every d_x, d_xx and d_yy lift of the
+  frozen obstruction tower transfers and M63's l5 is a d_x-lift (exact, every stage; [[7ba570a5|Line and axis lifts of
+  the frozen obstruction tower (X39)]]). The plane is no CORE10 guard and none of M31's four stage-9 drop planes; its
+  rewriting 9 zeta' = 5 R_d is no meaning (X39 REVIEW, Errors 2). The image jump at a = 0 persists there (U11).
+- Why it matters: if the plane is special for the nonlinear stage-9 cover, it is an exceptional locus of (i) to watch
+  (K7); if not, frozen transfer is blind to the nonlinear structure.
+- State: unexplained.
+
+### U10. h = s three times (source: `swarm/X39/plane_audit.md`; `swarm/X39/REVIEW.md` verdicts 6, 14)
+
+- Observation: h0 = s0 is one of M31's stage-9 degree-drop planes, with an escape to the cusp z5 (M46 Prop. 5,
+  [[322e3b60|The h0 = s0 escape goes to the cusp z5 (M46 Prop. 5)]]); at the crossing it is where the transverse flux
+  Hessian is scalar (circular quadratic section), and where the frozen obstruction tower stops being finitely
+  generated over constant-coefficient operators (proved, [[97381efd|Finite generation of the frozen obstruction tower,
+  and its failure on h = s (X39)]]).
+- Why it matters: a causal link would explain the escape geometrically and might predict the other drop planes
+  (4h0 + 5g0 = 0, g0 = 2h0, 2h0 + s0 = 0) from the structure of the tower.
+- State: unexplained.
+
+### U11. Off the crossing the obstruction quotient tends to the zero-strain one (source: `swarm/X39/moving_audit.md` Sec. 9; `swarm/X39/REVIEW.md` verdict 13)
+
+- Observation: on rational families of compatible invariant line 4-jets through the crossing (u0 = (0, a, 1)), the
+  limit as a -> 0 of the stage-9 and stage-10 obstruction images (rank 7) has the zero-strain z-type part
+  span(z R_(m+2), z x^(m+2), z r R_m, z^2 S_(m+1)) also for s != 0, while the crossing image is X39's CF (union rank 8);
+  at s = 0 the two agree (exact over Q(a) at (2,3,5), L = 9, 10, and (4,3,-5), L = 10; CLAIM).
+- Why it matters: in the limit from the regular line chart the strain-dependent fifth functional (with Omega) is
+  invisible; the information that decides (i) then sits in the jump at a = 0, which any line-ODE or transport argument
+  must treat explicitly (I20).
+- State: unexplained (three sample families; general parameters and L = 11 not computed).
+
+### U12. Five free low unknowns against five level-5 equations (source: `swarm/M64/result.md` Sec. 6.3, 9; `swarm/M64/REVIEW.md` verdict 11)
+
+- Observation: in M64's count for (AX)(i) the transverse levels 1 and 3 determine the four line functions and leave
+  exactly five free low unknowns (CORE10's s1, s2, nr2, nr3, ni2), and stage 9 adds exactly five level-5 equations:
+  the stage-9 fibre is finite and non-empty (536 points; heuristic count, exact pivot counts). The odd sector is
+  square as well (3 + 3 odd functions against four odd unknowns and (P, u11); M32's square matrix M(e), M36's Y').
+  Other leftovers of M64: the meaning of the stage-8 function on s0 = 0 (from T[3,1,0]).
+- Why it matters: a reason for the equality would explain why stage 9 never decides and stage 10 always has margin
+  (U2), and might extend to pressure and general jets (I16).
+- State: unexplained.
+

@@ -1,0 +1,44 @@
+stratum h0=0 g0=sym s0=sym, L=9: raw conditions per stage {5: 1, 6: 1, 7: 7, 8: 8, 9: 18} (2.0s)
+   pass 5: a2v  from D[0,0,1]  (stage 5), pivot 8 * (s0)^1
+after pass 5: pivots by stage {5: 1}; polynomials left by stage {}; unknowns in them [] (2.3s)
+   pass 6: a3v  from D[1,0,1]  (stage 6), pivot 96 * (s0)^2
+after pass 6: pivots by stage {5: 1, 6: 1}; polynomials left by stage {}; unknowns in them [] (2.6s)
+   pass 7: a4v  from D[0,0,3]  (stage 7), pivot 768 * (s0)^3
+   pass 7: ni4  from D[2,0,1]  (stage 7), pivot -96 * (g0)^1 * (s0)^2
+after pass 7: pivots by stage {5: 1, 6: 1, 7: 2}; polynomials left by stage {7: 2}; unknowns in them ['ni2', 'ni3', 'nr2', 'nr3', 's1v', 's2v'] (3.0s)
+   pass 8: a5v  from D[1,0,3]  (stage 8), pivot 30720 * (g0)^1 * (s0)^4
+   pass 8: ni5  from D[3,0,1]  (stage 8), pivot -3840 * (g0)^2 * (s0)^3
+after pass 8: pivots by stage {5: 1, 6: 1, 7: 2, 8: 2}; polynomials left by stage {7: 2, 8: 4}; unknowns in them ['ni2', 'ni3', 'nr2', 'nr3', 'nr4', 's1v', 's2v', 's3v'] (3.4s)
+   pass 9: a6v  from D[0,0,5]  (stage 9), pivot 552960 * (g0)^2 * (s0)^5
+   pass 9: ni6  from D[2,0,3]  (stage 9), pivot -46080 * (g0)^3 * (s0)^4
+after pass 9: pivots by stage {5: 1, 6: 1, 7: 2, 8: 2, 9: 2}; polynomials left by stage {7: 2, 8: 4, 9: 15}; unknowns in them ['ni2', 'ni3', 'nr2', 'nr3', 'nr4', 'nr5', 's1v', 's2v', 's3v', 's4v'] (3.5s)
+guards ['g0', 's0']
+   left: stage 7 T[2,1,0]  40 terms, degree 6
+   left: stage 7 T[0,0,3]  106 terms, degree 8
+   left: stage 8 D[1,2,1]  40 terms, degree 7
+   left: stage 8 T[3,1,0]  226 terms, degree 10
+   left: stage 8 T[1,0,3]  452 terms, degree 11
+   left: stage 8 D[1,1,2]  452 terms, degree 11
+   left: stage 9 D[0,4,1]  124 terms, degree 9
+   left: stage 9 D[4,1,0]  164 terms, degree 9
+   left: stage 9 T[2,3,0]  227 terms, degree 10
+   left: stage 9 D[2,3,0]  254 terms, degree 10
+   left: stage 9 D[0,2,3]  454 terms, degree 11
+   left: stage 9 T[0,2,3]  494 terms, degree 12
+   left: stage 9 D[0,3,2]  495 terms, degree 12
+   left: stage 9 T[4,1,0]  760 terms, degree 12
+   left: stage 9 D[2,2,1]  760 terms, degree 12
+   left: stage 9 T[2,1,2]  761 terms, degree 12
+   left: stage 9 D[0,1,4]  1663 terms, degree 15
+   left: stage 9 T[0,0,5]  1666 terms, degree 15
+   left: stage 9 T[2,0,3]  1667 terms, degree 15
+   left: stage 9 D[2,1,2]  1667 terms, degree 15
+   left: stage 9 D[4,0,1]  2513 terms, degree 16
+Krull dimensions mod 65521 at random parameters {'g0': 56739, 's0': 36687}; ambient space: 10 unknowns ['ni2', 'ni3', 'nr2', 'nr3', 'nr4', 'nr5', 's1v', 's2v', 's3v', 's4v']
+   stage <= 5: 0 generators, dim 10, vdim -1
+   stage <= 6: 0 generators, dim 10, vdim -1
+   stage <= 7: 2 generators, dim 8, vdim -1
+   stage <= 8: 6 generators, dim 6, vdim -1
+   stage <= 9: 21 generators, dim -1, vdim 0
+done 52.4s
+52.44 s, maxrss 86420 KB

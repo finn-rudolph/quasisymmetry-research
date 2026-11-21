@@ -1,0 +1,49 @@
+M64 referee log (Claude Opus 5.5), 21 Nov 2026. Workstation cores 12-15, ulimit -v 3 GB unless said.
+
+A. Reruns of the lane's scripts from git (HEAD 5662e57; `git archive` of swarm/M64, swarm/M31/qexp.py, swarm/M43/cluster,
+qslib into the session scratch directory; driver: review/rerun.sh). Output compared with the committed runs/*.txt after
+removing timings and the [sw] reminder lines.
+
+  15:41  syz.py 4 1                 6.0 s    identical
+  15:42  dict.py 10                29.5 s    identical (ALL (C1)-(C3) True)
+  15:42  dict2.py 10               29.7 s    identical (ALL (K), (X) True)
+  15:43  u6.py 10                  30.9 s    identical
+  15:44  piv18.py 10              104.1 s    FLINT out of memory at ulimit -v 3 GB (the lane ran it with SW_MEM_GB=6,
+                                             as its docstring says); rerun below
+  15:45  piv18_table.py            30.1 s    identical (on the committed json; again below on the rerun json)
+  15:45  strata.py 9 sym sym 0 1,-2,0 nr2              36.9 s   identical
+  15:46  strata.py 9 0 sym sym 0,-2,3/2                50.2 s   identical except that the current strata.py also prints
+                                                                vdim (the log was written before that line was added)
+  15:46  e0.py                       0.9 s   same (vdim print only)
+  15:47  strata.py 9 sym '*-24' 0 1,0,0 nr2            30.2 s   identical
+  15:47  M64_N2ZERO=1 strata.py 9 sym '*-16' 0 1,0,0 s1v  0.7 s  same (vdim print only)
+  15:50  dict.py 11                163.6 s   identical (ALL True)
+  15:52  dict2.py 11               162.4 s   identical (ALL True)
+  15:53  piv18.py 10 (ulimit -v 6 GB) 171.1 s, max RSS 1.6 GB: identical; runs/piv18_L10.json byte-identical;
+         its 18 pivots equal those of rounds/R8/cluster_out/M43_CORE10/core10.log, constants included
+  15:56  piv18_table.py (on the rerun json) 29.2 s: identical, "all 18 pivot exponent vectors reproduced: True"
+
+B. Independent checks (scripts in this directory, run from the repository root).
+
+  ref_dict.py: e50 (swarm/M50/e50.py) raw rows at a rational point, own c-jet elimination, own linear-algebra version of
+  the row rule (sympy); no code shared with qexp, m64lib, dict.py, dict2.py.
+    ref_dict.py 10 2/3 -7/5 3/4 qexp swarm/M50      3.2 s   ALL CHECKS PASS: True
+    ref_dict.py 10 -5/2 11/3 1/7 qexp swarm/M50     3.4 s   ALL CHECKS PASS: True
+    ref_dict.py 10 2/3 -7/5 3/4 alt swarm/M50       3.4 s   ALL CHECKS PASS: True (c-jet pivots on D-rows instead)
+    ref_dict.py 11 2/3 -7/5 3/4 qexp swarm/M50      9.5 s   ALL CHECKS PASS: True
+    ref_dict.py 11 -5/2 11/3 1/7 alt swarm/M50     12.3 s   ALL CHECKS PASS: True
+    NEG=1 ref_dict.py 10 2/3 -7/5 3/4 qexp          3.2 s   ALL CHECKS PASS: False (negative control: SB sign and
+                                                             X0 constant 3 instead of 8/3 are rejected)
+  ref_u2jet.py (e50, rational points) 2.2-2.3 s each; ref_u2jet_sym.py (qexp, h0 g0 symbolic; s0 = 0 and s0 symbolic):
+    [x^2]u_y = -ni2, q = 2 nr2 exact; [xy]u_x = 2 s1 + 2 ni2 - 2 s0 exact (M64's form lacks the -2 s0 term; it is right
+    at s0 = 0, where it is used).
+  ref_n17.py (sympy, 1 s): Omega_0 = 26880 h0/(8h0+g0) * bracket modulo qexp's stage-5 condition at s0 = 0; bracket =
+    M52's N17 exactly (the full polynomial of swarm/M52/REVIEW.md verdict 2, all h0, g0); on h0 = 1, bracket = -nr2 * N17
+    in M52's ratio-chart form.
+  strata_p.py (the lane's strata.py with PR, SEED from the environment), PR=65521 SEED=11:
+    9 sym sym 0 1,-2,0 nr2           41.0 s  pivots 1,1,4,3,3; dims 7,7,7,6,0; vdim 338
+    9 0 sym sym 0,-2,3/2             52.4 s  pivots 1,1,2,2,2; dims 10,10,8,6,-1
+    M64_N2ZERO=1 9 sym '*-16' 0 1,0,0 s1v  0.6 s  dims 6,6,6,5,-1
+    9 sym '*-24' 0 1,0,0 nr2         39.4 s  dims 7,7,7,6,0; vdim 338
+    9 sym '*-23' 0 1,0,0 nr2         39.8 s  dims 7,7,7,6,0; vdim 338
+    10 sym '*-24' 0 1,0,0 nr2        48.0 s  dims 8,8,8,7,1,-1 (stage 10 empty with nr2 != 0)

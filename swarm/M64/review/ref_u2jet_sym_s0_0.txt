@@ -1,0 +1,5 @@
+W(0) = 2*g0
+[x^2] u_y(40) = -[x^2] u_z(31) = -ni2
+[x y] u_x(40) = -[x z] u_x(31) = 2*s1v + 2*ni2
+[x^2] u_z(40) =  [x^2] u_y(31) = nr2
+2-jet dictionary [x^2]u_y = -ni2, [xy]u_x = 2 s1 + 2 ni2 - 2 s0, [x^2]u_z = nr2 (h0, g0 symbolic, s0 = 0): True

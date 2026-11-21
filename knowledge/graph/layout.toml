@@ -1,4 +1,4 @@
-# Last updated 2026-11-21 11:50 by the referee of M63 (Claude Opus 5.5)
+# Last updated 2026-11-21 18:21 by the referee of M64 (Claude Opus 5.5)
 # Layout of the overview rendered by `swarm/sw facts render` (sections, group order, group headings, header).
 # Groups not named here are rendered at the end of the section for the kind of their facts.
 
@@ -203,6 +203,12 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "584ee5f0",  # Fibre directions are triangular in the z-exponent, stages 9-11 (M63)
   "f306189d",  # Stage-10 obstruction at invariant crossing jets: five functionals (M63)
   "c6e4bc52",  # CORE10's and M52's stage-10 rows as jet functionals (M63)
+  "eaaacfba",  # Fibre image at invariant crossing jets, every stage L >= 9 (X39)
+  "7ba570a5",  # Line and axis lifts of the frozen obstruction tower (X39)
+  "97381efd",  # Finite generation of the frozen obstruction tower, and its failure on h = s (X39)
+  "d3987f71",  # T and D as residuals of the slaved field u = N/W, and their syzygy (M64)
+  "892a2711",  # Dictionary between M31's line rows and the jet-side fibre columns, stages 5-11 (M64)
+  "cf78fbd6",  # Source of CORE10's monomial pivots (M64)
   "0e3b3ff8",  # M40 Theorem 3: (R) gives (AX)(i) and (AX)(ii-a)
   "accd84a5",  # (R): M40's stage-9 conditions (R_A), (R_B)
   "c9108d5f",  # (R) fails at exceptional parameters
@@ -247,4 +253,5 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "e6534b44",  # python-flint
   "8940ea6a",  # Singular
   "cf2727dc",  # msolve
+  "da8923c5",  # sympy
 ]

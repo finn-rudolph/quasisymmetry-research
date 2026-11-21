@@ -1,0 +1,322 @@
+Last updated 2026-11-21 15:40 by the referee of X39 (Claude Opus 5.5)
+
+Output of swarm/X39/review/ref_pooled.py (exact over Q; one block per run; HGS, SEED as printed; the last block is the negative control NEG=1, which must MISMATCH).
+
+== pooled_235
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 9 exact (h,g,s)=(2,3,5) seed 1: unknowns 178, eq rows 195, ker B 12 (expect 7+5), image rank 7 (z-free rows 3), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [0.2s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 10 exact (h,g,s)=(2,3,5) seed 1: unknowns 236, eq rows 274, ker B 12 (expect 7+5), image rank 7 (z-free rows 3), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [0.3s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 11 exact (h,g,s)=(2,3,5) seed 1: unknowns 282, eq rows 331, ker B 13 (expect 8+5), image rank 8 (z-free rows 4), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [0.4s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 12 exact (h,g,s)=(2,3,5) seed 1: unknowns 354, eq rows 432, ker B 13 (expect 8+5), image rank 8 (z-free rows 4), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [0.5s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 13 exact (h,g,s)=(2,3,5) seed 1: unknowns 410, eq rows 503, ker B 14 (expect 9+5), image rank 9 (z-free rows 5), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [0.6s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 14 exact (h,g,s)=(2,3,5) seed 1: unknowns 496, eq rows 626, ker B 14 (expect 9+5), image rank 9 (z-free rows 5), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [0.8s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 15 exact (h,g,s)=(2,3,5) seed 1: unknowns 562, eq rows 711, ker B 15 (expect 10+5), image rank 10 (z-free rows 6), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [1.0s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 16 exact (h,g,s)=(2,3,5) seed 1: unknowns 662, eq rows 856, ker B 15 (expect 10+5), image rank 10 (z-free rows 6), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [1.2s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 17 exact (h,g,s)=(2,3,5) seed 1: unknowns 738, eq rows 955, ker B 16 (expect 11+5), image rank 11 (z-free rows 7), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [1.4s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 18 exact (h,g,s)=(2,3,5) seed 1: unknowns 852, eq rows 1122, ker B 16 (expect 11+5), image rank 11 (z-free rows 7), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [1.8s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 19 exact (h,g,s)=(2,3,5) seed 1: unknowns 938, eq rows 1235, ker B 17 (expect 12+5), image rank 12 (z-free rows 8), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [2.1s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 20 exact (h,g,s)=(2,3,5) seed 1: unknowns 1066, eq rows 1424, ker B 17 (expect 12+5), image rank 12 (z-free rows 8), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [2.6s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 21 exact (h,g,s)=(2,3,5) seed 1: unknowns 1162, eq rows 1551, ker B 18 (expect 13+5), image rank 13 (z-free rows 9), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [3.1s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 22 exact (h,g,s)=(2,3,5) seed 1: unknowns 1304, eq rows 1762, ker B 18 (expect 13+5), image rank 13 (z-free rows 9), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [3.9s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 25 exact (h,g,s)=(2,3,5) seed 1: unknowns 1682, eq rows 2291, ker B 20 (expect 15+5), image rank 15 (z-free rows 11), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [6.5s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 31 exact (h,g,s)=(2,3,5) seed 1: unknowns 2642, eq rows 3671, ker B 23 (expect 18+5), image rank 18 (z-free rows 14), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [18.6s]
+ALL OK (45.3s)
+EXIT 0 WALL 45.395687521 s
+
+== pooled_3m72
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 9 exact (h,g,s)=(3,-7,2) seed 2: unknowns 178, eq rows 195, ker B 12 (expect 7+5), image rank 7 (z-free rows 3), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [0.2s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 10 exact (h,g,s)=(3,-7,2) seed 2: unknowns 236, eq rows 274, ker B 12 (expect 7+5), image rank 7 (z-free rows 3), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [0.3s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 11 exact (h,g,s)=(3,-7,2) seed 2: unknowns 282, eq rows 331, ker B 13 (expect 8+5), image rank 8 (z-free rows 4), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [0.4s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 12 exact (h,g,s)=(3,-7,2) seed 2: unknowns 354, eq rows 432, ker B 13 (expect 8+5), image rank 8 (z-free rows 4), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [0.5s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 13 exact (h,g,s)=(3,-7,2) seed 2: unknowns 410, eq rows 503, ker B 14 (expect 9+5), image rank 9 (z-free rows 5), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [0.7s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 14 exact (h,g,s)=(3,-7,2) seed 2: unknowns 496, eq rows 626, ker B 14 (expect 9+5), image rank 9 (z-free rows 5), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [0.8s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 15 exact (h,g,s)=(3,-7,2) seed 2: unknowns 562, eq rows 711, ker B 15 (expect 10+5), image rank 10 (z-free rows 6), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [1.0s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 16 exact (h,g,s)=(3,-7,2) seed 2: unknowns 662, eq rows 856, ker B 15 (expect 10+5), image rank 10 (z-free rows 6), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [1.2s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 17 exact (h,g,s)=(3,-7,2) seed 2: unknowns 738, eq rows 955, ker B 16 (expect 11+5), image rank 11 (z-free rows 7), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [1.5s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 18 exact (h,g,s)=(3,-7,2) seed 2: unknowns 852, eq rows 1122, ker B 16 (expect 11+5), image rank 11 (z-free rows 7), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [1.8s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 19 exact (h,g,s)=(3,-7,2) seed 2: unknowns 938, eq rows 1235, ker B 17 (expect 12+5), image rank 12 (z-free rows 8), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [2.1s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 20 exact (h,g,s)=(3,-7,2) seed 2: unknowns 1066, eq rows 1424, ker B 17 (expect 12+5), image rank 12 (z-free rows 8), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [2.7s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 27 exact (h,g,s)=(3,-7,2) seed 2: unknowns 1978, eq rows 2715, ker B 21 (expect 16+5), image rank 16 (z-free rows 12), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [9.3s]
+ALL OK (22.8s)
+EXIT 0 WALL 22.847726199 s
+
+== pooled_m164
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 9 exact (h,g,s)=(-1,6,4) seed 3: unknowns 178, eq rows 195, ker B 12 (expect 7+5), image rank 7 (z-free rows 3), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [0.2s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 10 exact (h,g,s)=(-1,6,4) seed 3: unknowns 236, eq rows 274, ker B 12 (expect 7+5), image rank 7 (z-free rows 3), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [0.3s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 11 exact (h,g,s)=(-1,6,4) seed 3: unknowns 282, eq rows 331, ker B 13 (expect 8+5), image rank 8 (z-free rows 4), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [0.4s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 12 exact (h,g,s)=(-1,6,4) seed 3: unknowns 354, eq rows 432, ker B 13 (expect 8+5), image rank 8 (z-free rows 4), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [0.5s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 13 exact (h,g,s)=(-1,6,4) seed 3: unknowns 410, eq rows 503, ker B 14 (expect 9+5), image rank 9 (z-free rows 5), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [0.6s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 14 exact (h,g,s)=(-1,6,4) seed 3: unknowns 496, eq rows 626, ker B 14 (expect 9+5), image rank 9 (z-free rows 5), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [0.8s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 15 exact (h,g,s)=(-1,6,4) seed 3: unknowns 562, eq rows 711, ker B 15 (expect 10+5), image rank 10 (z-free rows 6), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [1.0s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 16 exact (h,g,s)=(-1,6,4) seed 3: unknowns 662, eq rows 856, ker B 15 (expect 10+5), image rank 10 (z-free rows 6), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [1.2s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 23 exact (h,g,s)=(-1,6,4) seed 3: unknowns 1410, eq rows 1903, ker B 19 (expect 14+5), image rank 14 (z-free rows 10), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [4.6s]
+ALL OK (9.9s)
+EXIT 0 WALL 9.904281208 s
+
+== pooled_P0
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 9 exact (h,g,s)=(4,3,-5) seed 4: unknowns 178, eq rows 195, ker B 12 (expect 7+5), image rank 7 (z-free rows 3), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [0.2s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 10 exact (h,g,s)=(4,3,-5) seed 4: unknowns 236, eq rows 274, ker B 12 (expect 7+5), image rank 7 (z-free rows 3), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [0.3s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 11 exact (h,g,s)=(4,3,-5) seed 4: unknowns 282, eq rows 331, ker B 13 (expect 8+5), image rank 8 (z-free rows 4), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [0.4s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 12 exact (h,g,s)=(4,3,-5) seed 4: unknowns 354, eq rows 432, ker B 13 (expect 8+5), image rank 8 (z-free rows 4), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [0.5s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 13 exact (h,g,s)=(4,3,-5) seed 4: unknowns 410, eq rows 503, ker B 14 (expect 9+5), image rank 9 (z-free rows 5), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [0.6s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 14 exact (h,g,s)=(4,3,-5) seed 4: unknowns 496, eq rows 626, ker B 14 (expect 9+5), image rank 9 (z-free rows 5), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [0.8s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 15 exact (h,g,s)=(4,3,-5) seed 4: unknowns 562, eq rows 711, ker B 15 (expect 10+5), image rank 10 (z-free rows 6), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [1.0s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 16 exact (h,g,s)=(4,3,-5) seed 4: unknowns 662, eq rows 856, ker B 15 (expect 10+5), image rank 10 (z-free rows 6), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [1.2s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 21 exact (h,g,s)=(4,3,-5) seed 4: unknowns 1162, eq rows 1551, ker B 18 (expect 13+5), image rank 13 (z-free rows 9), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [3.1s]
+ALL OK (8.3s)
+EXIT 0 WALL 8.395105751 s
+
+== pooled_v0
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 9 exact (h,g,s)=(2,4,1) seed 5: unknowns 178, eq rows 195, ker B 12 (expect 7+5), image rank 7 (z-free rows 3), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [0.2s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 10 exact (h,g,s)=(2,4,1) seed 5: unknowns 236, eq rows 274, ker B 12 (expect 7+5), image rank 7 (z-free rows 3), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [0.3s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 11 exact (h,g,s)=(2,4,1) seed 5: unknowns 282, eq rows 331, ker B 13 (expect 8+5), image rank 8 (z-free rows 4), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [0.4s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 12 exact (h,g,s)=(2,4,1) seed 5: unknowns 354, eq rows 432, ker B 13 (expect 8+5), image rank 8 (z-free rows 4), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [0.5s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 13 exact (h,g,s)=(2,4,1) seed 5: unknowns 410, eq rows 503, ker B 14 (expect 9+5), image rank 9 (z-free rows 5), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [0.6s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 14 exact (h,g,s)=(2,4,1) seed 5: unknowns 496, eq rows 626, ker B 14 (expect 9+5), image rank 9 (z-free rows 5), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [0.8s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 15 exact (h,g,s)=(2,4,1) seed 5: unknowns 562, eq rows 711, ker B 15 (expect 10+5), image rank 10 (z-free rows 6), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [1.0s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 16 exact (h,g,s)=(2,4,1) seed 5: unknowns 662, eq rows 856, ker B 15 (expect 10+5), image rank 10 (z-free rows 6), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [1.2s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 21 exact (h,g,s)=(2,4,1) seed 5: unknowns 1162, eq rows 1551, ker B 18 (expect 13+5), image rank 13 (z-free rows 9), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [3.1s]
+ALL OK (8.3s)
+EXIT 0 WALL 8.331784495 s
+
+== pooled_hs
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 9 exact (h,g,s)=(3,5,3) seed 6: unknowns 178, eq rows 195, ker B 12 (expect 7+5), image rank 7 (z-free rows 3), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [0.2s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 10 exact (h,g,s)=(3,5,3) seed 6: unknowns 236, eq rows 274, ker B 12 (expect 7+5), image rank 7 (z-free rows 3), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [0.3s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 11 exact (h,g,s)=(3,5,3) seed 6: unknowns 282, eq rows 331, ker B 13 (expect 8+5), image rank 8 (z-free rows 4), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [0.4s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 12 exact (h,g,s)=(3,5,3) seed 6: unknowns 354, eq rows 432, ker B 13 (expect 8+5), image rank 8 (z-free rows 4), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [0.5s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 13 exact (h,g,s)=(3,5,3) seed 6: unknowns 410, eq rows 503, ker B 14 (expect 9+5), image rank 9 (z-free rows 5), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [0.7s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 14 exact (h,g,s)=(3,5,3) seed 6: unknowns 496, eq rows 626, ker B 14 (expect 9+5), image rank 9 (z-free rows 5), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [0.8s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 15 exact (h,g,s)=(3,5,3) seed 6: unknowns 562, eq rows 711, ker B 15 (expect 10+5), image rank 10 (z-free rows 6), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [1.0s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 16 exact (h,g,s)=(3,5,3) seed 6: unknowns 662, eq rows 856, ker B 15 (expect 10+5), image rank 10 (z-free rows 6), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [1.2s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 21 exact (h,g,s)=(3,5,3) seed 6: unknowns 1162, eq rows 1551, ker B 18 (expect 13+5), image rank 13 (z-free rows 9), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [3.1s]
+ALL OK (8.5s)
+EXIT 0 WALL 8.508071568 s
+
+== pooled_2hs0
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 9 exact (h,g,s)=(2,3,-4) seed 7: unknowns 178, eq rows 195, ker B 12 (expect 7+5), image rank 7 (z-free rows 3), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [0.3s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 10 exact (h,g,s)=(2,3,-4) seed 7: unknowns 236, eq rows 274, ker B 12 (expect 7+5), image rank 7 (z-free rows 3), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [0.3s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 11 exact (h,g,s)=(2,3,-4) seed 7: unknowns 282, eq rows 331, ker B 13 (expect 8+5), image rank 8 (z-free rows 4), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [0.4s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 12 exact (h,g,s)=(2,3,-4) seed 7: unknowns 354, eq rows 432, ker B 13 (expect 8+5), image rank 8 (z-free rows 4), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [0.5s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 13 exact (h,g,s)=(2,3,-4) seed 7: unknowns 410, eq rows 503, ker B 14 (expect 9+5), image rank 9 (z-free rows 5), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [0.6s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 14 exact (h,g,s)=(2,3,-4) seed 7: unknowns 496, eq rows 626, ker B 14 (expect 9+5), image rank 9 (z-free rows 5), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [0.8s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 15 exact (h,g,s)=(2,3,-4) seed 7: unknowns 562, eq rows 711, ker B 15 (expect 10+5), image rank 10 (z-free rows 6), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [1.0s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 16 exact (h,g,s)=(2,3,-4) seed 7: unknowns 662, eq rows 856, ker B 15 (expect 10+5), image rank 10 (z-free rows 6), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [1.2s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 21 exact (h,g,s)=(2,3,-4) seed 7: unknowns 1162, eq rows 1551, ker B 18 (expect 13+5), image rank 13 (z-free rows 9), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [3.1s]
+ALL OK (8.2s)
+EXIT 0 WALL 8.251703132 s
+
+== pooled_s0
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 9 exact (h,g,s)=(2,3,0) seed 8: unknowns 178, eq rows 195, ker B 12 (expect 7+5), image rank 7 (z-free rows 3), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [0.2s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 10 exact (h,g,s)=(2,3,0) seed 8: unknowns 236, eq rows 274, ker B 12 (expect 7+5), image rank 7 (z-free rows 3), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [0.3s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 11 exact (h,g,s)=(2,3,0) seed 8: unknowns 282, eq rows 331, ker B 13 (expect 8+5), image rank 8 (z-free rows 4), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [0.4s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 12 exact (h,g,s)=(2,3,0) seed 8: unknowns 354, eq rows 432, ker B 13 (expect 8+5), image rank 8 (z-free rows 4), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [0.5s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 13 exact (h,g,s)=(2,3,0) seed 8: unknowns 410, eq rows 503, ker B 14 (expect 9+5), image rank 9 (z-free rows 5), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [0.6s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 14 exact (h,g,s)=(2,3,0) seed 8: unknowns 496, eq rows 626, ker B 14 (expect 9+5), image rank 9 (z-free rows 5), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [0.8s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 15 exact (h,g,s)=(2,3,0) seed 8: unknowns 562, eq rows 711, ker B 15 (expect 10+5), image rank 10 (z-free rows 6), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [0.9s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 16 exact (h,g,s)=(2,3,0) seed 8: unknowns 662, eq rows 856, ker B 15 (expect 10+5), image rank 10 (z-free rows 6), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [1.2s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 21 exact (h,g,s)=(2,3,0) seed 8: unknowns 1162, eq rows 1551, ker B 18 (expect 13+5), image rank 13 (z-free rows 9), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [3.0s]
+ALL OK (8.1s)
+EXIT 0 WALL 8.197732676 s
+
+== pooled_s0b
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 9 exact (h,g,s)=(1,-5,0) seed 9: unknowns 178, eq rows 195, ker B 12 (expect 7+5), image rank 7 (z-free rows 3), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [0.2s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 10 exact (h,g,s)=(1,-5,0) seed 9: unknowns 236, eq rows 274, ker B 12 (expect 7+5), image rank 7 (z-free rows 3), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [0.3s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 11 exact (h,g,s)=(1,-5,0) seed 9: unknowns 282, eq rows 331, ker B 13 (expect 8+5), image rank 8 (z-free rows 4), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [0.4s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 12 exact (h,g,s)=(1,-5,0) seed 9: unknowns 354, eq rows 432, ker B 13 (expect 8+5), image rank 8 (z-free rows 4), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [0.5s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 13 exact (h,g,s)=(1,-5,0) seed 9: unknowns 410, eq rows 503, ker B 14 (expect 9+5), image rank 9 (z-free rows 5), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [0.6s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 14 exact (h,g,s)=(1,-5,0) seed 9: unknowns 496, eq rows 626, ker B 14 (expect 9+5), image rank 9 (z-free rows 5), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [0.8s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 19 exact (h,g,s)=(1,-5,0) seed 9: unknowns 938, eq rows 1235, ker B 17 (expect 12+5), image rank 12 (z-free rows 8), z-type image rank 4, CF rank 4, joined 4 -> CF+EXHAUSTION OK  [2.1s]
+ALL OK (5.0s)
+EXIT 0 WALL 5.065745189 s
+
+== pooled_neg2
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 9 exact (h,g,s)=(2,3,5) seed 1: unknowns 178, eq rows 195, ker B 12 (expect 7+5), image rank 7 (z-free rows 3), z-type image rank 4, CF rank 4, joined 5 -> MISMATCH  [0.2s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 13 exact (h,g,s)=(2,3,5) seed 1: unknowns 410, eq rows 503, ker B 14 (expect 9+5), image rank 9 (z-free rows 5), z-type image rank 4, CF rank 4, joined 5 -> MISMATCH  [0.6s]
+level 3: 16 invariant unknowns, rank 12, free 4
+level 4: 20 invariant unknowns, rank 15, free 5
+L 20 exact (h,g,s)=(2,3,5) seed 1: unknowns 1066, eq rows 1424, ker B 17 (expect 12+5), image rank 12 (z-free rows 8), z-type image rank 4, CF rank 4, joined 5 -> MISMATCH  [2.6s]
+SOME MISMATCH (3.6s)
+EXIT 0 WALL 3.601839849 s

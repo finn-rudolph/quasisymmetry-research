@@ -1,0 +1,4 @@
+Omega_0 - 26880 h0/(8h0+g0) * bracket  modulo D[0,0,1] (ni2 eliminated): 0
+bracket - M52 result.md printed terms: -2*nr2 (the omitted "..." term)
+bracket - N17 (M52 REVIEW verdict 2): 0
+bracket(h0=1, s1v = nr2 t) + nr2 * N17_M52(h0=1): 0

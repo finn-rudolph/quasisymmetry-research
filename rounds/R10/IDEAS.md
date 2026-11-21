@@ -1,4 +1,4 @@
-Last updated 2026-11-21 12:00 by the referee of M63 (Claude Opus 5.5)
+Last updated 2026-11-21 18:37 by the referee of M64 (Claude Opus 5.5)
 
 # Round 10: ideas (a note for the future; round 10 is not open)
 
@@ -25,7 +25,9 @@ from round 9.
 - Idea: find a common mechanism for the stage-9 failures at isolated parameters ((AX)(i), (ii-a), (AX0)(i), (AX0)(ii))
   that stage 10 removes; start from M40's re-centring mechanism ((R) => (i), failing at isolated points) and K7.
 - First test: none fixed.
-- State: open. Model: Fable or Astra.
+- State: tried by M64 (round 9): partly. An expected-dimension count with unit pivots recounted on each stratum says
+  why stage 10 is the first stage with excess and matches every stage-9 set tested (heuristic); it does not explain
+  the emptiness at stage 10 (R9 U2, U12; `swarm/M64/REVIEW.md` verdict 11). Model: Fable or Astra.
 
 ### I9. Where do the monomial pivots come from? (source: R9 U3)
 
@@ -33,7 +35,9 @@ from round 9.
   linear forms). Look for the grading or group action behind it. If it removed one parameter, (AX)(i) would become a
   two-parameter statement, where K67 (bivariate certificates) already works.
 - First test: none fixed; M52 found no weighted homogeneity in the (ii-a) core (`swarm/M52/NOTES.md`).
-- State: open. Model: Fable or Astra.
+- State: tried by M64 (round 9): answered for CORE10, no parameter reduction. The pivots are single 2-jet entries of a
+  triangular per-stage block reached through a parameter-free dictionary, not a grading or group action (exact; R9
+  U3; `swarm/M64/REVIEW.md` verdicts 2-4, 10).
 
 ### I10. What does (R_A) mean, and why are there no rational exceptional points? (source: R9 U4, U5)
 

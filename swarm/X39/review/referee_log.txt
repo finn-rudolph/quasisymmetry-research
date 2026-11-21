@@ -1,0 +1,29 @@
+Last updated 2026-11-21 15:40 by the referee of X39 (Claude Opus 5.5)
+
+Reruns of X39's scripts by the referee (commands: review/rerun.sh), on a `git archive` copy of HEAD 4cbc9c8 in the
+session scratch directory, cores 4-7, `ulimit -v` 3 GB. "identical" = identical to the committed log in swarm/X39/runs/
+(or prior/) after removing timestamps and timings; for moving_triangular the committed L9 and P0 logs predate the
+chart printing, so only the lines EXACT SPECIALIZATION, LIMIT IMAGE, SATURATED IMAGE PIVOT, TRIANGULAR, LOW BACKGROUND
+were compared (identical), and the chart lines were checked against result.md / moving_audit.md (9d, 9e).
+
+| script | wall time | outcome |
+|---|---|---|
+| defect.py | 0.9 s | identical: 0,0,0,0, 4300800 h^2 s^2 (5h+4s)(g-4h+4s) |
+| allstage_symbolic.py | 9.4 s | identical: ALL SYMBOLIC N CANONICAL IDENTITIES PASS; denominator roots -1, 0, 1, 2 |
+| prior/p1_line_derivative.py 15 | 6.9 s | identical |
+| model_generators.py 30 | 3.1 s | identical: 14 (Q,R,zz) and 12 (Q,R,zz,yz) generators at stages 9-12, none at 13-30 |
+| check_admissible.py 17 | 10.9 s | identical |
+| independent_admissible.py 2 3 5 17 | 6.6 s | identical: ALL CHECKS PASS |
+| canonical.py 19 | 20.6 s | identical: PASS at L = 9..19, beta_m = 3(5h+4s)(g-4h+4s) |
+| moving_triangular.py 2 3 5 9 | 25.8 s | key lines identical: ker0 12, kerQa 10, image0 7, limit 7, union 8 |
+| moving_triangular.py 2 3 5 10 | 33.0 s | identical to runs/moving_chart_L10.txt; H'(0) = (1,0,-3,0,0)^T (0,0,0,1,0,-8,2)/24 |
+| moving_triangular.py 4 3 -5 10 | 32.8 s | key lines identical: union 8 (chart: H'(0) rows prop. to (0,0,0,1,0,-16,2)) |
+| moving_triangular.py 2 3 0 10 | 36.3 s | identical: kerQa 11, union 7 |
+
+Referee's own checks (no X39 code):
+
+| script | wall time | outcome |
+|---|---|---|
+| ref_pooled.py (9 parameter points, 90 (L, point) pairs, L = 9..31) | 125 s in all | all CF+EXHAUSTION OK (exact over Q); ref_pooled.txt |
+| ref_pooled.py NEG=1 (alpha + 1) | 3.6 s | MISMATCH at L = 9, 13, 20 (control rejected) |
+| ref_frozen.py 12 30 | 26.7 s | ALL PASS; ref_frozen.txt |

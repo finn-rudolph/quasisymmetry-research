@@ -1,0 +1,18 @@
+e50 raw rows at (h0, g0, s0) = ('2/3', '-7/5', '3/4') built (0.6s); W(0) = -14/5 (2 g0 = -14/5); mode alt
+stage 5: 4 rows, c-jet pivot rows ['D[0,1,0]', 'D[0,0,1]'], 1 left (0.6s)
+stage 6: 4 rows, c-jet pivot rows ['D[1,1,0]', 'D[1,0,1]'], 2 left (0.6s)
+stage 7: 12 rows, c-jet pivot rows ['D[2,1,0]', 'D[2,0,1]', 'D[0,3,0]', 'D[0,2,1]'], 8 left (0.7s)
+stage 8: 12 rows, c-jet pivot rows ['D[3,1,0]', 'D[3,0,1]', 'D[1,3,0]', 'D[1,2,1]'], 8 left (0.7s)
+stage 9: 24 rows, c-jet pivot rows ['D[4,1,0]', 'D[4,0,1]', 'D[2,3,0]', 'D[2,2,1]', 'D[0,5,0]', 'D[0,4,1]'], 18 left (1.0s)
+stage 10: 24 rows, c-jet pivot rows ['D[5,1,0]', 'D[5,0,1]', 'D[3,3,0]', 'D[3,2,1]', 'D[1,5,0]', 'D[1,4,1]'], 18 left (1.9s)
+stage 5 (A) a, ni, s columns: 3 entries, 0 mismatches
+stage 6 (A) a, ni, s columns: 6 entries, 0 mismatches
+stage 7 (A) a, ni, s columns: 24 entries, 0 mismatches
+stage 7 (B) nr column on the Z^1 rows (K pivot): 3 rows, 0 mismatches
+stage 8 (A) a, ni, s columns: 24 entries, 0 mismatches
+stage 8 (B) nr column on the Z^1 rows (K pivot): 3 rows, 0 mismatches
+stage 9 (A) a, ni, s columns: 54 entries, 0 mismatches
+stage 9 (B) nr column on the Z^1 rows (K pivot): 5 rows, 0 mismatches
+stage 10 (A) a, ni, s columns: 54 entries, 0 mismatches
+stage 10 (B) nr column on all rows (full K): 18 rows, 0 mismatches
+ALL CHECKS PASS: True  (L = 10, point ('2/3', '-7/5', '3/4'), mode alt; 2.9s)
