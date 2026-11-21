@@ -1,4 +1,4 @@
-Last updated 2026-11-21 09:06 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-21 09:26 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -26,8 +26,7 @@ full `render`); lessons: `knowledge/INDEX.md`; round 8's record: `rounds/R8/RESU
   `swarm/.state/codex_X38.log`). X38 has little Astra usage: when it stops (launcher exits or turns fail), the user
   and the orchestrator choose a successor model; the successor continues from `swarm/X38/MISSION.md` + `NOTES.md`
   (RESUME HERE), as a Claude lane under a new M-ID or as X38 resumed with `CODEX_THREAD`.
-- Brief for M61 ((ii-a) chart AN, I11 / I12 / I13; Opus max, cores 0-3) still being written by its agent; then
-  read, show the user, launch on the go (fourth lane).
+- M61 ((ii-a) chart AN by weighted F4, I12; Opus max, cores 0-3) launched 21 Nov 09:26 (fourth lane).
 - U1 and B1 were briefed under swapped IDs; the directories and IDs were swapped after the checks (the user swapped
   the models).
 - Cluster: M41/CEN3c (completeness at 229, 251, control 223) and M41/CEN3q (65519, three steps) submitted 08:24

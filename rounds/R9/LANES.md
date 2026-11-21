@@ -1,9 +1,9 @@
-Last updated 2026-11-21 09:04 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-21 09:26 by the orchestrator (Claude Opus 5.5)
 
 # Round 9: lanes
 
-Status: opened 20 Nov. Lanes agreed with the user on 21 Nov: M61 (B2, chart AN of (ii-a); brief being written), M62
-(B5), X38 (B1, Astra), M63 (U1, Fable): running. Cluster jobs: `JOBS.md`. Process: `rules/` (decisions summarised in `IDEAS.md` Sec. 2). Explanation lanes for later:
+Status: opened 20 Nov. Lanes agreed with the user on 21 Nov: M61 (B2, chart AN of (ii-a)), M62 (B5), X38
+(B1, Astra), M63 (U1, Fable): running. Cluster jobs: `JOBS.md`. Process: `rules/` (decisions summarised in `IDEAS.md` Sec. 2). Explanation lanes for later:
 `rounds/R10/IDEAS.md`.
 
 ## Open items from round 8 (the user decides which become lanes)
@@ -76,3 +76,4 @@ Next free IDs: M64 (Claude), X39 (Codex).
 | M62 | B5: CORE10 equals M50's core exactly (harmonised pivots, two checkers); then qexp's other exports (`swarm/M62/MISSION.md`) | Opus max, cores 4-7 | 21 Nov 09:04 | running |
 | M63 | U1: why stage 10 is five functions on the stage-9 variety (coker of the 12 x 12 invariant system), and what it says about (i), (ii-a); exploration (`swarm/M63/MISSION.md`) | Fable max, cores 12-15 | 21 Nov 09:04 | running |
 | X38 | B1: (AX)(i) at all parameters: one plane mod p by certificates over its function field, or a reduction (`swarm/X38/MISSION.md`) | Astra ultra, cores 8-11 | 21 Nov 09:04 | running; little Astra usage: handover to a successor expected |
+| M61 | B2: (ii-a) first target, chart AN on the whole (h0, g0)-plane mod p by weighted F4 (I12); g0 = 6 at two primes; one cluster request (`swarm/M61/MISSION.md`) | Opus max, cores 0-3 | 21 Nov 09:26 | running |

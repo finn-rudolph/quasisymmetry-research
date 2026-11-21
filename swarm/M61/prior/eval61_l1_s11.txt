@@ -1,0 +1,9 @@
+line system built in 0.8 s; degrees in t: [12, 18, 15, 19, 12, 17, 23, 15, 19, 18, 13, 18]
+1 evaluations, 2.14 s each, 0 skipped
+10 evaluations, 2.22 s each, 0 skipped
+50 evaluations, 2.04 s each, 0 skipped
+200 evaluations, 1.76 s each, 0 skipped
+400 evaluations, 1.79 s each, 0 skipped
+600 evaluations, 1.71 s each, 0 skipped
+coefficient of w^337: {'n': 600, 'deg_num': 299, 'deg_den': 294}
+EVAL {"line": "1234,567,891,2345", "n": 700, "sec_per_eval": 1.66, "res": {"337": {"n": 600, "deg_num": 299, "deg_den": 294}}}

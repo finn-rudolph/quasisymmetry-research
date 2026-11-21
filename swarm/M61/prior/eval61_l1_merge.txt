@@ -1,0 +1,9 @@
+line system built in 0.3 s; degrees in t: [12, 18, 15, 19, 12, 17, 23, 15, 19, 18, 13, 18]
+merged 1393 evaluations
+coefficient of w^337: {'n': 600, 'deg_num': 299, 'deg_den': 294}
+coefficient of w^336: {'n': 700, 'deg_num': 339, 'deg_den': 329}
+coefficient of w^300: None
+coefficient of w^169: None
+coefficient of w^1: None
+coefficient of w^0: None
+EVAL {"line": "1234,567,891,2345", "n": 1393, "sec_per_eval": 0.0, "res": {"337": {"n": 600, "deg_num": 299, "deg_den": 294}, "336": {"n": 700, "deg_num": 339, "deg_den": 329}, "300": null, "169": null, "1": null, "0": null}}
