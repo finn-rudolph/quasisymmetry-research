@@ -1,4 +1,4 @@
-Last updated 2026-11-21 15:37 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-21 18:03 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -30,11 +30,14 @@ full `render`); lessons: `knowledge/INDEX.md`; round 8's record: `rounds/R8/RESU
   identity for the (AX0) pipelines, Opus, short). The user asked whether the X38 plane decides (i): no (one plane,
   stage 11, mod p; no route to all parameters); recommended letting the running steps finish, no all-parameter
   campaign on this route.
-- Cluster (rows in `rounds/R9/JOBS.md`): X38/plane_closure done: identities PASS, both merges CLOSURE OPEN (residual
-  degree 2318 > fibre gate 2000). X38 resumed 15:29 (`swarm/.state/X38.resume_msg2.txt`; cluster files copied to
-  `swarm/X38/work/cluster_copy/`) to factor the residual and fibre-check it locally if cheap; then referee X38.
-  M61/IIA10W running at both primes (65521 restarted 14:40 after a preemption); watcher: restart with
-  `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-'`.
+- X38: the closure residual (degree 2318) is 2317 genuine common points of the three certificates, all on the conic
+  48 g s = (g - 24)(g + 42) of h = 3 (i.e. 16 h g s = (g - 8h)(g + 14h)); the plane is OPEN until (i) holds on the
+  conic. The user (18:00, "resume") : X38 resumed 18:03 (`swarm/.state/X38.resume_msg3.txt`) for a local weighted run
+  on the conic at the certificate primes; then referee X38.
+- Session restart at about 16:00 (orchestrator process ended): M64's referee was stopped mid-review and resumed by
+  SendMessage 18:02; X39's referee finished (uncommitted, shared files): commit both reviews together after M64's.
+  The cluster login dropped: asked the user for `! ssh engaging true`. M61/IIA10W (29972585/6) state unknown since
+  15:27; watcher not running: restart with `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-'`.
 - The user (13:35): exploring the ideas of `IDEAS.md` is worth more than further mod-p / plane computations (they do
   not settle a statement in full strength); let the running jobs finish, start no new campaigns of that kind. Two
   exploration lanes agreed: X39 (I1 + I15: is the obstruction a derivative of lower-stage conditions along the axis /
