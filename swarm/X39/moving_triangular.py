@@ -1,4 +1,4 @@
-# Last updated 2026-11-21 14:58 by X39 (Codex)
+# Last updated 2026-11-21 15:03 by X39 (Codex)
 """Exact Q(a) moving-image computation by successive symbol completions.
 Run only via swarm/sw run X39. Uses same exact low4-jet family as moving_exact.
 """
@@ -70,16 +70,26 @@ def at0(f):
     if vv:return fmpq(0)
     mn=min(k[0] for k in f.numer.to_dict());md=min(k[0] for k in f.denom.to_dict())
     return fmpq(str(f.numer.to_dict()[(mn,)]))/fmpq(str(f.denom.to_dict()[(md,)]))
-basis=[]
+basis=[];pivot_rows=[]
 while cols:
     idx=min(range(len(cols)),key=lambda j:min(val(f) for f in cols[j]));nu=min(val(f) for f in cols[idx])
     if nu==100000:break
     col=[f/a**nu for f in cols.pop(idx)];row=next(i for i,f in enumerate(col) if at0(f))
-    pivot=col[row];col=[f/pivot for f in col];basis.append(col)
+    pivot=col[row];col=[f/pivot for f in col];basis.append(col);pivot_rows.append(row)
     cols=[[f-c[row]*p for f,p in zip(c,col)] for c in cols]
     assert all(not c[row] for c in cols)
     log('SATURATED IMAGE PIVOT',len(basis),'row',mon[row],'valuation',nu)
 limit=Mat(len(mon),len(basis),[at0(c[i]) for i in range(len(mon)) for c in basis])
+nonpivot=[i for i in range(len(mon)) if i not in pivot_rows]
+frame=dm([{i:c for i,c in enumerate(col) if c} for col in basis],list(range(len(mon))))
+U=frame.extract(pivot_rows,list(range(len(basis))))
+chart=frame.extract(nonpivot,list(range(len(basis))))*U.inv()
+assert (frame.extract(nonpivot,list(range(len(basis))))-chart*U).is_zero_matrix
+hc=chart.to_list()
+log('MOVING CHART pivot rows',pivot_rows,'complement rows',nonpivot)
+log('MOVING CHART H(a)',repr(hc))
+log('MOVING CHART H(0)',repr([[at0(c) for c in row] for row in hc]))
+log('MOVING CHART dH(0)',repr([[at0(c.diff(a)) for c in row] for row in hc]))
 bg0=({m:conv(Q(str(at0(c)))) for m,c in bg[0].items()},[{m:conv(Q(str(at0(c)))) for m,c in p.items()} for p in bg[1]])
 levels=list(range(L-3,L));unks=E.unknowns(levels);units=[E.unit(unk) for unk in unks]
 raw=[E.rows(E.linear(bg0,v),levels) for v in units];keys=sorted(set().union(*(set(c) for c in raw)))

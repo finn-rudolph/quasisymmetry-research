@@ -1,4 +1,4 @@
-Last updated 2026-11-21 14:48 by X39 (Codex, independent-check subagent)
+Last updated 2026-11-21 15:10 by X39 (Codex)
 
 # Plane audit: 5h+4s=0 and h=s
 
@@ -159,6 +159,8 @@ this particular frozen operator ring, while leaving M63's rank four intact.
 The same section proves that adding d_yz does not restore finite generation:
 the zeta^1 dual layer would have to be finitely generated over k[xi^2+eta^2],
 but its homogeneous dimensions are unbounded.
+The final section of `allstage_work.md` further excludes finite generation
+over ANY preserving constant-coefficient operator algebra on h=s,hg!=0.
 
 ## 4. Relation to the line flow and to (ii-a)/(ii-b)
 

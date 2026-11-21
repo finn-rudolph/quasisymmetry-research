@@ -1,148 +1,267 @@
-Last updated 2026-11-21 14:32 by X39 (Codex)
+Last updated 2026-11-21 15:10 by X39 (Codex)
 
-# X39 result: derivative transfer, corrected closure, and its limits
+# X39 result: the frozen tower, moving affine classes, and the crossing
 
-Exploration finished. No FOUND and no proof of (AX)(i). No computation or cluster
-request remains pending. The complete derivations, hypotheses and case table are
-in `structure.md`. New hand arguments are unrefereed; no knowledge-graph status
-is claimed to have changed.
+The resumed exploration adds an all-stage canonical formula, a sliding-fibre
+proof, an effective finite presentation, a sharp failure of constant-operator
+closure on h=s, and explicit moving connections with an exact obstruction to
+extending the prescribed image over the full low-jet base. **It does not prove
+(AX)(i), over the reals or over the complexes.**
 
-## Established results and evidence
+Evidence is exact computation or hand proof, **unrefereed**. Separate internal
+agents read and rederived the new hand arguments; this is not a formal referee
+grade and changes no knowledge-graph status. Parameter samples remain CLAIMs
+about general parameters. No computation or cluster request remains pending.
 
-1. **The stage-10 fifth functional has an exact, factored line-transfer defect.**
-   Its inverse x lift, with M63's scaling 2240hs, annihilates G,SH,SB,K and takes
-   the value
+## 1. Moving connection and the nonlinear limitation
 
-       4300800 h^2 s^2 (5h+4s)(g-4h+4s)
+`moving_audit.md` gives the full construction, hypotheses and case table. For
+an affine extension A(y)t+b(y)=0 of constant rank, choose a pivot block
+U=A[P,J], put H=A[N,J]U^-1 and use the Schur residual
 
-   on X0 at stage 9. Consequently the first four functionals transfer as in the
-   prior test, but all five transfer on either `5h+4s=0` or `g-4h+4s=0`, even
-   when hgs!=0. The latter factor is `2a'(0)`: translation along the symmetry
-   line is then tangent to the crossing condition to first order.
-   **Evidence:** exact symbolic identity, `defect.py`, `runs/defect.txt`;
-   independent Cartesian PDE check at rational backgrounds in
-   `independent_admissible.py`, `runs/independent_admissible.txt`.
+    c=b_N-H b_P,       Lambda=[-H,I].
 
-2. **A four-column canonical image makes the distinction between directions
-   explicit.** Formula (CF) in `structure.md` Sec. 2 contains one low-jet scalar
-   and a rational dependence on m=L-7. It is verified with the parameters and
-   invariant low jet symbolic at every stage 9--19; the independent PDE engine
-   verifies equality of image spaces at a rational background at stages 9--17.
-   **Evidence:** exact finite-stage identities, `canonical.py`,
-   `runs/canonical_corrected.txt`; independent point checks in the log above.
-   The formula for arbitrary m remains a conjecture. Exhaustion of the full
-   moving fibre beyond the established low stages also requires an argument.
+This constructs a rational quotient connection. On the affine solution locus,
+its intrinsic total derivative is
 
-3. **Conditional on (CF), the directional defect has rank at most one at every
-   stage.** x/xx transfer everything exactly when
-   `(5h+4s)(g-4h+4s)=0`; yy transfers everything exactly when `5h+4s=0`;
-   yz/zz always transfer. This explains both the persistent X0 direction and
-   why the jet-dependent Omega row is the one that fails.
-   **Evidence:** complete hand proof, `structure.md` Sec. 3, unrefereed. The
-   conclusions hold for the tested finite-stage model without an all-stage
-   hypothesis. The factor 5h+4s changes transfer, not the original rank four.
+    Vc=Lambda(Vb+(VA)t).
 
-4. **The prior six-generator observation needs a distinction.** Its weak span
-   allows cancellation of lifts which individually fail to annihilate the
-   fibre. At generic rational backgrounds the sum of individually admissible
-   x/xx/yy/yz/zz lifts misses two dimensions at stage 11 and one at stages
-   12--17. A hand witness proves a missing direction at every higher stage in
-   the canonical model when `hgs(5h+4s)(g-4h+4s)!=0`.
-   **Evidence:** two exact rational PDE engines for the finite counts;
-   conditional hand proof in Sec. 4. This is not a proof of infinitely many
-   independent nonlinear conditions.
+The frozen calculation omits (VA)t. Differentiating the left-kernel basis
+contributes (V Lambda)b, which need not vanish when only [b]=0. Earlier equations
+Bt+d=0 also require [B1 t+d1]=0 in coker B0. Moreover the physical velocity must
+project through the fibre before it becomes a quotient flow. These are complete
+linear-algebra arguments, unrefereed, not assumptions of integrability.
 
-5. **Mixed operators give a positive finite-generation result.** The operators
+For M63's actual five stage-10 functions, an explicit complement gives
 
-       Q=g d_xx+(g-4h+4s)d_yy,  R=(d_xx+d_yy)^2,  d_zz
+    Gamma=-2 d(h+2s) E_54,
+    nabla f5=df5-2 d(h+2s) f4,
 
-   preserve the canonical tower. On `hgs(h-s)!=0`, its dual polynomial module
-   is finite over the ring they generate; Noetherianity proves that the
-   canonical annihilator tower is finitely generated. **Evidence:** complete
-   conditional hand proof, Sec. 4a, unrefereed. This restores a valid module
-   argument without asserting six generators. An exact model experiment
-   through stage 30 finds 14 seeds for these operators, or 12 with yz added,
-   all in stages 9--12. These numbers are **CLAIMs beyond the tested degrees**,
-   not certified global minima: `model_generators.py`, `runs/model_generators.txt`.
+and the other components df_i. The source corrections are explicit in §1b.
+This chosen connection is flat; optional flatness proves no physical constraint.
 
-6. **On s=0, hg Omega0!=0, the canonical specialization has three minimal
-   generators**, at stages 7,9,11, when earlier stages are admitted. They are
-   the three explicit dual polynomials (G0) in Sec. 4b. **Evidence:** complete
-   hand proof for the specialized model, conditional for the full PDE tower;
-   finite-stage specialization follows from the symbolic checks. The prior
-   "five at stage 9 plus one at stage 11" was not a globally minimal count.
+An analytic symbol frame off a=0 also exists. Its divided difference extends
+to M63's K direction and satisfies, including normalization,
 
-7. **The nonlinear line constraints do close abstractly away from the crossing.**
-   On M25's regular twelve-dimensional rational-flow chart, the ideal generated
-   by all constraints and all flow derivatives is Noetherian and invariant.
-   It has a finite constraint system preserved by the flow. **Evidence:**
-   complete hand proof, Sec. 7, unrefereed. This gives no explicit order bound
-   and excludes a=0, precisely where AX is needed. The axis count remains
-   heuristic; it is not an impossibility theorem for every finite axis model.
+    partial_a(pi_z T K_a)|0 = pi_z Gen2 G_(n-1).
+
+One apparent singular top transfer is therefore absorbed by an older generation.
+It does not regularize the complete moving image.
+
+**Exact image-specialization counterexample on the compatible four-jet base.**
+`moving_triangular.py` constructs analytic rational-a backgrounds satisfying all
+equations through level four, then computes the complete high kernel over Q(a).
+Saturation over Q[a]_(a) gives the intrinsic limiting image:
+
+| crossing labels h,g,s | stage | crossing image | limiting image | span of both |
+|---|---:|---:|---:|---:|
+| 2,3,5 | 9 | 7 | 7 | 8 |
+| 2,3,5 | 10 | 7 | 7 | 8 |
+| 4,3,-5 (5h+4s=0) | 10 | 7 | 7 | 8 |
+| 2,3,0 | 10 | 7 | 7 | 7 |
+
+Pure y^4 z at stage9 and x y^4 z at stage10 belong to the generic limiting
+image but not to the crossing CF image. Thus the prescribed images do not
+extend as a continuous rank-seven subbundle over **all** compatible four-jets.
+Equality of ranks was insufficient. The P=0 control shows that removing the
+first frozen defect does not remove this transverse jump.
+
+The complete off-cross Schur matrices H(a), H(0), H'(0) are printed in the logs.
+For the generic stage10 family they have the particularly simple form
+
+    H(a)=H0+u(a) ell,     ell=(0,0,0,1,0,-8,2),
+    u(a)=(a(1+a^2)/3,-a^2,-a,a^2/2,-a^3/10)^T/(8a^2+a+8).
+
+Here H0 has only entry (row2,column6)=-1, in the logged pivot order. The full
+motion is a rank-one graph correction, driven by the single affine residual
+ell*b_P. In particular H'(0)=(1,0,-3,0,0)^T ell/24. The actual derivative is
+`b_N'-H b_P'-H' b_P`. This extends a connection for the limiting image, which
+is different from the prescribed crossing image. The s=0 control has matching
+images and a different nonzero rank-one affine correction.
+
+The exact triangular counts also show that, on the tested nonzero-s families,
+no older X0 coordinate survives off a=0: the kernel consists of the top symbol
+and three completed preceding-level directions. That explains the loss of two
+crossing fibre directions. Two-jet-only dependence of the whole off-cross image
+is suggested by the small H(a), but has not been proved for general parameters.
+
+Evidence: `runs/moving_triangular.txt`, `moving_triangular_L10.txt`,
+`moving_triangular_P0.txt`, `moving_triangular_s0.txt`, `moving_chart_L10.txt`.
+The complete-symbol and saturation proofs were checked internally. These are
+**not stage-9 solution families and not physical line trajectories**. Off a=0,
+g labels the input two-jet coefficient r=h-g/2; it is not asserted to equal a
+constant line-normalized g. The conclusion is a concrete exact example,
+unrefereed, not an all-parameter moving theorem.
+
+**Line versus axis.** Physical line motion has a'(0)=(g-4h+4s)/2 and normally
+exits a=0. Axis re-centring exits invariant parity and uses the full odd
+stage-9 linearized system on M63's specified vector; M40's two-coordinate
+projection is weaker. `moving_audit.md` compares the raw Cartan identities,
+normalizing-frame terms, second affine derivatives and M64's row-frame change.
+
+**Full real (AX)(i).** The required assertion excludes every real invariant
+stage-10 jet with g s!=0, including h=0, with no sign restriction on the flux
+Hessian and no deletion of either special plane. On hgs!=0 it remains absence
+of real common zeros of the five complete affine consistency functions on the
+real stage-9 cover. Restricting the moving blocks to that cover, transporting
+the affine source and proving projectability requires the lower nonlinear
+equations omitted by the frozen image. No identity here makes those common
+zeros impossible. The h=0 fibre is still separate. This is exactly where the
+connection construction stops and restates the common-zero problem. An
+all-order formal/analytic nonexistence theorem would not itself settle the
+finite stage10 assertion.
+
+## 2. All-stage CF and fibre exhaustion
+
+CF in `structure.md` is now an **exact indeterminate-degree identity**.
+`allstage_symbolic.py` works over
+
+    Q(i)(N)[h,g,s, all free invariant 3/4-jet coefficients], N=L-3.
+
+It constructs both high responses by an explicit constant-symbol right inverse,
+kills the intermediate obstruction by a stream, and checks every equation and
+every coefficient of all five image columns. Polynomiality, invariant parity,
+real gauge coefficients and possible degree poles are checked. Inverse poles
+are only N=-1,0,1,2; normalizing X0 also excludes N=3, outside L>=9. No degree
+interpolation is used. `runs/allstage_symbolic.txt` ends with ALL SYMBOLIC N
+CANONICAL IDENTITIES PASS. Earlier independent Cartesian checks through stage17
+are cross-checks, not the reason for the all-stage quantifier.
+
+`allstage_work.md` gives the written construction and separate fibre argument.
+For every L>=9 and hg!=0, fix levels <=L-4 and assume the stage-(L-1) fibre is
+nonempty. Modulo the unrestricted top symbol, that affine fibre has exactly
+five directions: four at level L-2 and F_(L-3)=(2h+s)G-s SH with its completion.
+Successive transfers prove this at every stage, including s=0 and s=Omega0=0.
+The N=5 second-generation boundary needed at L=9 is justified explicitly.
+h=0 is excluded. This is the sliding projection Z_(L-1)->Z_(L-4), not all later
+fibres over one fixed six-jet.
+
+Consequently the frozen derivative identities are all-stage statements on
+hgs!=0 whenever both source and target stages are >=9. With P=5h+4s and
+v=g-4h+4s:
+
+- x/xx lose one dimension exactly when Pv!=0;
+- yy loses one exactly when P!=0;
+- yz/zz always transfer;
+- the generic sum of individually admissible pure-derivative lifts keeps
+  missing a direction, witnessed by z(x^2+y^2)Re(x+iy)^m.
+
+The initial fifth-functional defect remains `4300800 h^2 s^2 P v`; the other
+four stage10 functionals transfer. The prior six-generator count allowed
+cancellation of individually inadmissible lifts, so it was not a module theorem.
+Neither its failure nor CF proves infinitely many nonlinear constraints.
+
+## 3. Finite presentation, and sharp failure on h=s
+
+For a frozen low jet with hgs(h-s)!=0, set
+
+    Q=g d_xx+v d_yy, R=(d_xx+d_yy)^2, Z=d_zz.
+
+`finite_presentation.md` proves that the CF annihilator tail L>=9 has a
+homogeneous presentation over k[Q,R,Z] with **generators through stage14 and
+relations through stage16**. It uses a free rank-eight ambient module, an
+image quotient free of rank eight over k[Q], and two commuting 4-by-4 action
+matrices for each parity. This is a bounded finite construction recipe, not
+merely Noetherian existence. The generator bound persists after adding yz;
+no corresponding relation bound over the larger ring is claimed.
+
+The exact model check at (h,g,s,alpha)=(2,3,5,7) therefore certifies **14 minimal
+generators**, or **12 with yz**, for all stages of that sample, arising at
+stages9--12. The no-new-generator checks at stages13--14 plus the bound suffice;
+checks through30 are extra verification. Those minimal counts are not asserted
+for every parameter; the degree bound is uniform on its stated chart.
+
+On **h=s, hg!=0**, failure is stronger than a bad denominator. The final section
+of `allstage_work.md` identifies the full constant-coefficient stabilizer as
+
+    {P : P(xi,eta,0) is in k+(xi^2+eta^2)k[xi,eta^2]}.
+
+The frozen tower is **not finitely generated over this maximal algebra**, hence
+not over any preserving constant-coefficient operator algebra. Its zeta^1
+projection is eta^2 b A, with A=k[xi,eta^2], b=xi^2+eta^2. This is isomorphic
+to A over k+bA, and A/bA is infinite-dimensional k[xi]. The proof includes the
+general homogeneous-operator defect and was independently rederived. Another
+constant quartic cannot repair this stratum. Moving or degree-dependent
+operators and nonlinear closure remain possible.
+
+The earlier s=0 three-seed model at stages7,9,11 remains in `structure.md` §4b.
+Its continuation below L=9 has not been identified with every actual low-stage
+PDE fibre here; the all-stage proof does not upgrade that separate issue.
+
+## 4. Meaning and project history of the two planes
+
+`plane_audit.md` compares AX(i), (ii-a), (ii-b), CORE10, M31, M46 and M64.
+
+- h=s is the known stage9 degree-drop/escape plane leading to M46's cusp z5.
+  It is not a CORE10 guard. It makes Hess_perp psi=diag(-v/2,-g/2)=-g I/2,
+  a circular quadratic section. The mixed operator is exactly
+  -2 cofactor(Hess_perp psi):Hess_perp, becoming g Delta_2 there. This explains
+  the operator degeneration, but not causally the cusp escape.
+- No earlier named 5h+4s plane was found. In M37's conformal geometry it is
+  exactly 9 zeta'=5 R_d(zeta) at the crossing. This characterizes the ratio5/9
+  without deriving why it enters transfer. Its nonlinear stage9 exceptional-set
+  meaning remains unknown; the moving control rules out interpreting the first
+  cancellation as full transverse flatness.
+- On s=0 both planes reduce to h=0, distinct from nonzero-h lines 8h+g=0 and
+  16h+g=0. M64's factors 8m(h+s)+g and 8m(2h+s)+g belong to a different
+  row/column filtration. Neither plane is an additional CORE10 pivot guard.
 
 ## What this says about the structure
 
-- **Which are derivatives:** all raw stage-10 invariant rows are x derivatives
-  of raw stage-9 rows. Four reduced functionals are generically derivatives of
-  reduced stage-9 functionals; the fifth also is on the two planes above.
-  Along the axis, the full obstruction is M63's odd stage-9 linearized system
-  evaluated on the re-centring vector. zz and yz preserve the canonical frozen
-  annihilators, with yz also involving a transverse derivative.
-- **Whether it closes:** simple admissible pure derivatives fail, while a
-  specific mixed-operator ring gives conditional finite generation on
-  hgs(h-s)!=0. On regular line points, finite nonlinear invariant-ideal closure
-  exists abstractly. Neither statement proves nonlinear closure at the
-  singular crossing. The frozen, moving, and nonlinear questions are distinct.
-- **What AX(i) becomes:** the four ambient line derivatives plus the remaining
-  fifth function give M63's common-zero problem on hgs!=0, with fibre choices
-  quantified. Translation is generally not a flow on the crossing cover, since
-  a'(0)!=0. The finite Fuchsian formulation is equivalent to AX within the
-  chosen real or complex field; a formulation restricted to full formal L13
-  solutions is only implied by finite AX without an extension theorem.
-- **Why this does not decide stage 10:** even one genuine constraint generator
-  can produce arbitrarily delayed inconsistency: t'=1, t^N=0 passes N-1
-  derivatives at zero and fails the Nth. Sec. 8 proves this counterexample.
-  The prior inference from generator count to formal integrability is invalid.
-  The observed exceptional-parameter repair at stage 10 remains unexplained.
+**Exact/unrefereed:** the frozen sliding-fibre tower is explicit at every stage.
+It has bounded constant-operator generation on hgs(h-s)!=0, but no such finite
+generation on h=s. A single finite constant-operator closure for all crossing
+parameters cannot be inferred from the first-stage pattern.
 
-## Failed routes, open ends, and next useful work
+**Exact example/unrefereed:** moving the full image exchanges a direction even
+when ranks match. Actual lower solution data and the affine source cannot be
+discarded in passing to nonlinear dynamics.
 
-- The first guessed canonical form fits stages 9--10 but fails at stage 11.
-  Its missing term led to the corrected formula; `runs/canonical.txt` records
-  the failure. Neither a dimension count nor two adjacent stages suffice.
-- Prove (CF) with m symbolic, then separately prove the fibre exhaustion
-  induction. This is the most direct way to turn the conditional structural
-  results into all-stage PDE statements.
-- Compute a finite presentation over the mixed-operator ring, with a degree
-  bound. The model experiment supplies candidate seed degrees and a small
-  reproducible linear-algebra tool; it does not supply the bound.
-- Understand the meaning of 5h+4s and the exceptional h=s locus of the finite-ring
-  proof. Original rank-changing loci h=0 and s=Omega0=0 require the full fibre
-  to be rebuilt; this work did not do that.
-- Construct a moving connection off a=0 and compare total derivatives of the
-  affine obstruction classes. That is the missing bridge to nonlinear closure.
-  The first-integral and Fuchsian arguments currently restate rather than solve
-  the all-parameter common-zero problem. No real sign argument was found.
-- The tangent-cone side question was not computed; it remains local to the
-  symmetric family and would not exclude remote components.
+**Hand proof, unrefereed:** on M25's regular a s h k g!=0 chart the rational
+line flow has an abstract finite invariant constraint ideal by Noetherianity
+(`structure.md` §7). This gives no deciding order at the crossing. Even one
+constraint t^N=0 under t'=1 delays failure until its Nth derivative; generator
+count cannot explain stage10. Proposed links to exceptional-parameter repair
+or cusp geometry remain heuristic.
 
-No plane/line eliminations, cluster work, installations, or network access were
-used. All new artifacts are under `swarm/X39/`.
+## Remaining work and stop reason
 
-## Reproduction
+The four requested directions now have substantive answers or a concrete
+limitation. More arbitrary low-jet samples would not settle the restriction to
+the nonlinear stage9 cover. The next meaningful step is to retain that cover's
+equations in the affine transport, or find a new real identity excluding all
+its complete common zeros, with h=0 included. No such identity or smaller closed
+physical system was found. Extending a connection to a different limiting image
+would change the problem.
 
-Run from the repository root, sequentially through `swarm/sw run X39`:
+Useful tools are the symbolic-degree right inverse, bounded presentation recipe,
+and successive-symbol rational-a kernel/image algorithm. Open ideas include
+deriving ratio5/9 geometrically, explaining the circular-section cusp collision,
+and a degree-dependent transport surviving the maximal-stabilizer failure. No
+tangent-cone computation or real sign certificate was obtained.
 
-    swarm/X39/defect.py
-    swarm/X39/check_admissible.py 17
-    swarm/X39/canonical.py 19
-    swarm/X39/independent_admissible.py 2 3 5 17
-    swarm/X39/independent_admissible.py 2 12 -1 17
-    swarm/X39/independent_admissible.py 4 3 -5 17
-    swarm/X39/independent_admissible.py 2 3 0 17
-    swarm/X39/model_generators.py 30
+Failures are recorded: the first CF guess failed at stage11; unfiltered symbolic
+products were wasteful; full Q(a) RREF was interrupted after three minutes with
+no answer and replaced successfully by triangular completion. `NOTES.md`
+records corrections and evidence scopes.
 
-The scripts distinguish polynomial identities, rational-background tests and
-abstract-model computations. Rational backgrounds satisfy the equations through
-level 4; they are not asserted to extend to stage 9. `runs/manifest.txt` records
-artifact sizes and hashes. The final sync commits the deliverables and evidence.
+## Files and reproduction
+
+All files are under swarm/X39/. Run Python only through `swarm/sw run X39`:
+
+    allstage_symbolic.py
+    moving_triangular.py 2 3 5 9
+    moving_triangular.py 2 3 5 10
+    moving_triangular.py 4 3 -5 10
+    moving_triangular.py 2 3 0 10
+    model_generators.py 30
+    audit_artifacts.py
+
+Earlier checks: `independent_admissible.py` (parameters and maximum stage),
+`defect.py`, `check_admissible.py`, `canonical.py`. The intermediate tools
+`moving_blocks.py`, `moving_tangent.py`, `moving_series.py` retain diagnostic
+steps. `moving_exact.py` retains the unsuccessful large-matrix implementation
+and supplies the verified low-family setup to the successful triangular tool.
+`runs/manifest.txt` records sizes and hashes. Final swarm/sw sync commits the
+deliverables and .txt evidence. No network, installation or cluster run was
+used. Authored artifacts stay under swarm/X39/; git/bulletin actions used swarm/sw.

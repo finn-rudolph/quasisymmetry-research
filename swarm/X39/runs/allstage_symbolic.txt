@@ -1,3 +1,4 @@
+Last updated 2026-11-21 15:10 by X39 (Codex); captured computation output follows
 level 3: 16 invariant unknowns, rank 12, kernel 4 (0.0s)
 level 4: 20 invariant unknowns, rank 15, kernel 5 (0.0s)
 background through level 4: all equations of levels <= 4 hold identically (0.0s)

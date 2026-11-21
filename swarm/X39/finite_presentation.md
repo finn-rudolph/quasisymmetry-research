@@ -1,9 +1,10 @@
-Last updated 2026-11-21 14:48 by X39 (Codex, independent-check subagent)
+Last updated 2026-11-21 15:10 by X39 (Codex)
 
 # A finite presentation and degree bound for the canonical frozen model
 
 Evidence: **hand proof, unrefereed**, about the explicitly defined canonical
-model (CF) of `structure.md`, not an unconditional all-stage PDE assertion.
+model (CF) of `structure.md`. Its identification with all-stage frozen sliding
+fibres is supplied separately by `allstage_work.md`, not assumed in this proof.
 The model has arbitrary frozen scalar alpha and characteristic-zero field k.
 Assume hgs(h-s)!=0 until Section 6. Write v=g-4h+4s and
 
@@ -198,7 +199,7 @@ which supplies the missing all-stage justification for that sample.
 
 ## 6. On h=s the smaller mixed ring genuinely fails
 
-If h=s and g!=0, then v=g,
+On the PDE stratum assume h=s!=0 and g!=0. Then v=g,
 
     q=g(xi^2+eta^2),  r=q^2/g^2,
 
@@ -237,3 +238,8 @@ Neither failure rules out other operators, a moving connection, or
 finite nonlinear closure. Geometrically h=s makes the transverse flux
 Hessian scalar, as shown in `plane_audit.md`; the mixed quadratic
 operator becomes a multiple of the ordinary transverse Laplacian.
+
+The subsequent final section of `allstage_work.md` strengthens this to failure
+over the FULL preserving constant-coefficient operator algebra on h=s,hg!=0.
+That argument closes the alternative-constant-operator question left by this
+particular finite-ring proof; moving and degree-dependent closure remain open.

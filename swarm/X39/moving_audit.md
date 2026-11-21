@@ -1,4 +1,4 @@
-Last updated 2026-11-21 14:49 by X39 analytic subagent (Codex)
+Last updated 2026-11-21 15:08 by X39 analytic subagent (Codex)
 
 # Moving affine obstruction classes at the crossing
 
@@ -551,6 +551,238 @@ across a=0 prove the real common-zero set is empty.
    under the resulting SPECIFIED motion. That last question concerns affine
    source identities, not just a connection or a finite symbol module, and is
    where a genuinely smaller route to (AX)(i) would have to appear.
+
+## 9. An exact transverse image-limit obstruction, with its limited scope
+
+The new root computation `moving_triangular.py`, recorded in
+`runs/moving_triangular.txt` and `runs/moving_triangular_L10.txt`, constructs
+a rational family over Q(a) with
+(h,g,s)=(2,3,5). Its printed chi/u background satisfies the witness equations
+through stage 4 exactly; every denominator has a nonzero value at a=0. This
+is not asserted to be a stage-9 solution, and a is an independently varied
+parameter, not physical line arclength. The calculations are at L=9 and L=10:
+the moving unknown levels are respectively 6,7,8 and 7,8,9, and the final
+images are the degree-5 and degree-6 Phi obstructions. Thus the second test is
+at the actual deciding stage of (AX). Evidence is **exact, relative to this PDE implementation**;
+the present audit independently checks the algebraic limiting procedure and
+the interpretation, not all printed matrix entries with a second PDE engine.
+
+Let B(a) be the homogeneous lower linear block on these levels and P(a) their
+Phi map. Both computations find
+
+    dim ker B(0)=12,       dim ker B over Q(a)=10,
+    dim I(0)=7,           dim I_lim=7,
+    dim(I(0)+I_lim)=8,
+
+where `I(0)=P(0)ker B(0)` and I_lim is the saturated rational-image limit.
+The full invariant residual space here has dimension 12, so both quotients
+have dimension five. Their images nevertheless have DIFFERENT limits, with
+intersection dimension six.
+
+### 9a. Why the rational saturation algorithm computes the intrinsic limit
+
+Let O=Q[a]_(a), F=Q(a), and I_F the F-column space of the image matrix. Its
+intrinsic limiting subspace is the reduction of `I_F intersect O^N` modulo a.
+The algorithm repeatedly chooses a nonzero column, divides by the smallest
+a-valuation among its entries, normalizes one resulting unit entry to one,
+and eliminates that pivot row from all remaining columns. Later columns have
+zero entries in every earlier pivot row. Each recorded column is in O^N,
+and the recorded columns span I_F over F.
+
+Their pivot-row matrix is triangular with diagonal one, also after setting
+a=0. Therefore the reductions are independent. More strongly they span the
+entire saturated lattice: if u is any element of `I_F intersect O^N`, its
+coefficient on the first basis column is its first pivot entry, hence lies in
+O. Subtract it and repeat at the next pivot row. All coefficients lie in O.
+Thus the O-span of the recorded columns equals `I_F intersect O^N`. The
+computed reduction is independent of the original rational basis and is not
+the possibly smaller limit of an arbitrarily chosen unsaturated column lattice.
+
+The successive symbol completion also spans the complete homogeneous lower
+kernel. At each level it adds a particular solution for the independent symbol
+columns, retains the kernel of the residual compatibility matrix on preceding
+directions, and then adds the full current symbol kernel. Every solution has
+this decomposition; new symbol directions cannot depend on lower-level ones.
+The rational tilted harmonic polynomial used in the code is
+`sqrt(1+a^2) Im(zeta_a^n)`; odd powers make its coefficients rational in a.
+Its divided difference has the same analytic kk limit as (9).
+
+For completeness, that is the FULL invariant symbol basis when a!=0.
+The dot equation `D chi+u_z=0` and the z-component of the bracket equation
+`D chi_z=partial_z u_z` imply `D chi_z=0`. Hence
+
+    chi=f(x,y)+F(x,Y),           Y=y-a z.
+
+For a!=0 the variables y,Y are independent. Odd parity allows f and F to be
+chosen individually odd in their second variables: their even parts, if any,
+must be opposite x-only functions and cancel. Harmonicity then gives
+`(d_xx+d_yy)f=C(x)` and `(d_xx+(1+a^2)d_YY)F=-C(x)`; odd parity forces C=0.
+Each homogeneous odd planar harmonic family is one-dimensional and is exactly
+the f or tilted F already used. Subtracting their A/B symbol elements leaves
+chi=0. The bracket and dot equations then say that u is z-independent with
+u_z=0; divergence zero makes its planar part an arbitrary stream field with
+homogeneous even-in-y potential of degree n. These are precisely the stream
+columns in the code. Replacing A,B by A,(A-B)/(an) is invertible over Q(a).
+This proves completeness of the initial symbol basis and hence of the
+successive construction above.
+
+### 9b. A visible witness for the exchanged direction
+
+At L=9 the last printed limit column is the pure monomial y^4 z. It is not in the
+special-fibre image. After the three z-free rows are removed, the crossing
+model is CF with m=2:
+
+    A=z(x^4-6x^2y^2+y^4),   B=z x^4,
+    C has nonzero z^2 Im(zeta^3),
+    D has nonzero z^3 Re(zeta^2).
+
+An expression for y^4 z in this span would first have D coefficient zero
+from its z^3 part, then C coefficient zero from its z^2 part, then A coefficient
+zero from its x^2 y^2 z part. The remaining B cannot produce y^4 z. Conversely
+all printed limit columns have zero z^3 rows, while D in the crossing image
+has a nonzero z^3 part. Thus the mismatch can be seen without relying solely
+on the joined-rank calculation.
+
+At L=10 the last limit column is instead the pure monomial x y^4 z. The same
+argument applies with m=3: D is excluded by its nonzero z^3 Re(zeta^3) part,
+C by its z^2 Im(zeta^4) part, and A=z Re(zeta^5) by its x^3 y^2 z coefficient.
+B=z x^5 cannot supply x y^4 z. Again every limit column has zero z^3 rows.
+
+### 9c. Consequence and non-consequence
+
+On the base of ALL compatible low four-jets, there cannot be an ordinary
+continuous image subbundle of the fixed residual-row bundle whose fibres are
+these actual I(a) for a!=0 and the original I(0) at the crossing. A continuous
+subbundle would define a continuous map to the Grassmannian, forcing its
+special fibre to equal I_lim. Equal dimensions are not sufficient.
+
+Consequently the particular construction (17)--(20) cannot be extended over
+this path while simultaneously retaining the actual off-cross image and the
+original crossing image. One can replace the special image by its limiting
+image, use a singular/meromorphic row identification, or retain a larger
+filtered/implicit system, but those are changes of formulation that need
+justification. An abstract rank-five bundle with an unrelated identification
+is not a quotient connection for these equations.
+
+This does NOT rule out a regular image connection after restricting to the
+actual stage-8/stage-9 solution locus, which the tested low-jet family may not
+meet. It does not compute the affine source, does not test the specified
+physical x velocity, and does not decide (AX) over the reals or complexes.
+It does decisively refute the proposed shortcut "the combined image has the
+same rank on both sides, therefore its ordinary quotient connection extends
+over every compatible low background." Other stages and special planes still
+need their own exact limiting comparisons.
+
+### 9d. Exact controls and an off-cross Schur chart
+
+Two more completed L=10 tests refine that conclusion:
+
+| Crossing labels (h,g,s) | Generic kernel dimension | Crossing kernel dimension | Image/limit/union ranks |
+|---|---|---|---|
+| (4,3,-5), so 5h+4s=0 | 10 | 12 | 7 / 7 / 8 |
+| (2,3,0), zero strain | 11 | 12 | 7 / 7 / 7 |
+
+Logs: `runs/moving_triangular_P0.txt` and `runs/moving_triangular_s0.txt`.
+These are again the printed rational families of compatible four-jets, not
+families of stage-9 solutions. The P=0 test contains the same pure x y^4 z
+limit witness. Thus eliminating the frozen derivative defect on that plane
+does not remove this transverse image-limit defect. At zero strain the exact
+limiting image DOES equal the crossing image in this sample, despite the
+lower-kernel dimension changing. This realizes the possibility described in
+Section 2; neither conclusion is inferred merely from rank counts.
+
+The zero-strain log additionally prints the complete rational 5-by-7 Schur
+matrix H(a), its value, and its derivative. In the monomial order of Section
+1b (or the full twelve-row order printed in the log), its pivot row indices
+are `[0,1,2,3,4,6,7]` and its complement indices `[5,8,9,10,11]`, zero-based.
+It gives an explicit connection-ready affine expression
+
+    c(a)=b_N(a)-H(a)b_P(a),
+    c'(a)=b_N'(a)-H(a)b_P'(a)-H'(a)b_P(a).                 (32)
+
+The entries of H are rational functions regular at zero. The only nonzero
+entry of H(0) is row 2, column 5 (one-based), equal to -1. Its derivative has
+the compact rank-one form
+
+    H'(0)=(1/1057) (64,95,-192,0,0)^T (0,0,0,1,-8,0,2).   (33)
+
+This specifies every derivative entry without reproducing the large rational
+matrix. In particular the affine correction is a multiple of
+`b_(3,2,1)-8 b_(3,1,2)+2 b_(1,4,1)`. The complement residuals are, in order,
+the coefficients at x^3 z^3, x y^3 z^2, x y^2 z^3, x y z^4, x z^5; at zero
+the second residual also includes x^3 y z^2. This reproduces the five
+zero-strain crossing functionals in the chosen order.
+
+This is an actually computed off-cross image chart, not only the formal
+projector recipe. Its derivative parameter is the chosen rational family,
+not the physical line contact motion. Nor has the complete affine source b(a)
+on the stage-9 solution set been constructed. Consequently (32)--(33) specify
+exactly the missing source term to test, rather than supplying its vanishing.
+
+### 9e. The generic off-cross chart is an explicit rank-one graph motion
+
+The completed generic L=10 rerun, `runs/moving_chart_L10.txt`, prints a much
+smaller rational Schur matrix. Its pivot order is `[0,1,2,3,6,4,7]` and its
+complement order is unchanged. Every printed entry is captured by
+
+    D(a)=8a^2+a+8,
+    ell=(0,0,0,1,0,-8,2),
+    u(a)=D(a)^(-1) (a(1+a^2)/3, -a^2, -a, a^2/2, -a^3/10)^T,
+    H(a)=H0+u(a) ell,                                     (34)
+
+where H0 has only entry (row 2,column 6)=-1, using one-based indices. This
+factorization is checked directly against the displayed rational matrix; it
+is a rational identity on the PARTICULAR printed low-jet family. In particular
+
+    H'(0)=(1,0,-3,0,0)^T (0,0,0,1,0,-8,2)/24.             (35)
+
+The entire image motion in this chart is therefore a rank-one graph change.
+For an arbitrary affine source in this chart the exact residual is
+
+    c(a)=b_N-H0 b_P-u(a) ell b_P.                          (36)
+
+One scalar `ell b_P` drives the change, although the source itself can have
+other a dependence. The same scalar is the coefficient combination
+`b_(3,2,1)-8 b_(3,1,2)+2 b_(1,4,1)` found in the zero-strain derivative.
+Over the reals D(a)>0 for every a, since its discriminant is 1-256<0; this
+particular chart denominator has no real zeros. That observation does not
+remove denominators or compatibility conditions in the low-jet family itself.
+
+H0 defines exactly the zero-strain coordinate quotient, even though the
+generic example has crossing s=5. It is the SATURATED LIMIT quotient, which
+differs from the actual nonzero-strain crossing quotient by Section 9b. Thus
+(34) supplies a completely explicit off-cross connection-ready chart, but it
+also displays why substituting a=0 in that chart changes the crossing problem.
+This is a stronger description than simply observing equal ranks.
+
+### 9f. Which high-level directions survive off the crossing
+
+There is one further rigorous deduction on the tested Q(a) families. For real
+nonzero a and nonzero strain, or over their rational-function field, the
+invariant first-generation transfer on a level-n symbol, n>=4, in the k=1
+normalization used here has kernel dimension three. The stream transfer is
+onto the z-free rows and has a two-dimensional
+kernel (harmonic even stream and the x-only stream). The A harmonic family
+can be corrected by a stream to have zero transfer, adding one dimension.
+The tilted B family has a nonzero z-dependent transfer for a!=0,s!=0 by (11),
+so cannot add another kernel direction. This also follows from M18's transfer
+calculation in the invariant sector.
+
+In each generic triangular completion log, the final "old compatible" space
+has dimension exactly three before adding the top symbol kernel. It already
+contains the three pure level-(L-2) first-transfer-kernel directions, with
+their top completions. Hence these exhaust that space: its projection to
+level L-3 is zero. The complete three-level kernel on those families is the
+top symbol plus those three completed directions. No older persistent X0
+coordinate survives off a=0. This conclusion uses the exact logged dimension
+together with the preceding inclusion, not a guess from the total kernel count.
+
+This explains which component is lost in the staged fibre bookkeeping.
+It does NOT by itself prove that the off-cross image is a function of the
+second jet alone: second-generation Phi terms can involve third-jet data,
+and their disappearance modulo the top image would require an additional
+identity. The small matrix (34) makes that cancellation a promising structural
+test, but no all-background or all-stage assertion is made here.
 
 Sources: M18 theorem.md Lemma 1 Remark 2 and Lemma 2; M25 theorem.md Lemma 3,
 Propositions 2 and 5; M27 theorem.md sections 1--3; M32 theorem.md Lemma 5;

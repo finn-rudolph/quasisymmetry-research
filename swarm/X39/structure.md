@@ -1,12 +1,14 @@
-Last updated 2026-11-21 14:32 by X39 (Codex)
+Last updated 2026-11-21 15:02 by X39 (Codex)
 
 # The crossing obstruction tower: what differentiation does
 
-Evidence convention: hand proofs below are complete arguments but **unrefereed**. The
-canonical PDE image formula is **exact at stages 9--19**, relative to the referee
-engine; its extension to all stages is a **conjecture**, explicitly isolated from
-the conditional all-stage arguments. Rational samples are CLAIMs about general
-parameters. No statement here decides (AX)(i).
+Evidence convention: hand proofs below are complete arguments but **unrefereed**.
+The continuation in `allstage_work.md` and `allstage_symbolic.py` establishes the
+canonical image for every L>=9 by an exact indeterminate-degree identity, with
+a separate sliding-fibre proof for hg!=0. `finite_presentation.md` adds effective
+generation/relation bounds; `moving_audit.md` treats the affine connection.
+Rational samples remain CLAIMs about general parameters. No statement decides
+(AX)(i), and the constant-coefficient conclusions concern a frozen low jet.
 
 ## 1. Three meanings of generation
 
@@ -62,9 +64,10 @@ The following four polynomials span the five-column image:
 polynomials with h,g,s and all invariant free 3- and 4-jet entries symbolic, for
 every L=9,...,19. It works modulo the harmonic and x-only z columns, which are
 exactly A_m and B_m. Every coefficient is checked, not only the pivots. The
-4-jet drops out. The proof is computational at these finitely many stages, not
-a proof with m indeterminate. The second PDE engine checks the image spaces at
-specified rational backgrounds; its log states the stages actually checked.
+4-jet drops out. These original checks were finite-stage; the subsequent exact
+indeterminate-degree proof is in `allstage_work.md`. The second PDE engine checks
+the image spaces at specified rational backgrounds; its log states the stages
+actually checked.
 
 The formula also explains a failed intermediate guess. Initially D_m was guessed
 with `12H^2 y^2 R_m+a_m r2 R_m` as its z coefficient. This fits stages 9 and 10,
@@ -79,16 +82,14 @@ The simple two-stage guess therefore would have missed the y-direction defect.
 The failed test is retained in `runs/canonical.txt`; the corrected check is
 `runs/canonical_corrected.txt`.
 
-The only all-stage hypothesis used below is: **(CF) equals the actual five-column
-image at each stage under discussion.** Whether those five columns exhaust the
-entire moving fibre on every exceptional stratum is a further question. Generic
-stages 9--11 have the referee's fibre argument; the present computation never
-silently applies that argument at h=0 or rank-changing s=0 points.
-Even at generic stages beyond 11, identifying the five-column model with the
-entire fibre requires a separate inductive argument; checking (CF) alone does
-not establish that identification.
+The originally conditional hypothesis below was equality of (CF) with the
+actual five-column image. It is now established exactly at every L>=9 in
+`allstage_work.md`, which also exhausts nonempty sliding fibres
+Z_(L-1)->Z_(L-4), modulo the top symbol, when hg!=0. This includes s=0;
+h=0 remains outside that fibre argument. It does not describe every later
+fibre over a single fixed six-jet or supply nonlinear formal integrability.
 
-## 3. Conditional all-stage derivative lemma (hand proof)
+## 3. All-stage derivative lemma (hand proof, using CF)
 
 For the image (CF), let p_m=z r2 R_m. For m>=2, p_m is not in I_m=span(A_m,B_m,C_m,D_m).
 Indeed its z^3 and z^2 coefficients force the D and C coefficients to be zero.
@@ -143,12 +144,12 @@ Consequences on hgs != 0:
 | d_yy | 5h+4s=0 |
 | d_yz or d_zz | always |
 
-These are exact for the tested stage pairs through stage 19, and conditional on
-(CF) for all stages. The factor `g-4h+4s=2a'(0)` has an immediate geometric
-meaning. A geometric meaning of `5h+4s` is still open. It changes derivative
+These are all-stage identities using the now established CF. The factor
+`g-4h+4s=2a'(0)` has an immediate geometric meaning. `plane_audit.md` gives a
+geometric characterization of `5h+4s`, without explaining its ratio 5/9. It changes derivative
 transfer, not the rank four of the original image.
 
-## 4. Why one new admissible direction persists (hand proof, conditional on CF)
+## 4. Why one new admissible direction persists (hand proof, using CF)
 
 Suppose hgs P v != 0. For each of x,xx,yy, a lower functional whose lift is
 admissible must annihilate p_lower, by (D). But
@@ -169,7 +170,7 @@ generic frozen tower in finitely many stages, if (CF) holds universally. This
 does not rule out mixed derivative combinations, a moving connection, or finite
 nonlinear differential closure.
 
-## 4a. Mixed operators restore finite generation (hand proof, conditional on CF)
+## 4a. Mixed operators restore finite generation (hand proof, using CF)
 
 There is a positive answer in the frozen model after choosing the operators
 correctly. Define constant-coefficient operators
@@ -202,7 +203,9 @@ S is Noetherian, hence K is finitely generated over S.
 
 This proves **finite generation of the canonical frozen model for hgs(h-s)!=0**,
 without claiming six generators, a uniform degree bound, or nonlinear closure.
-For the actual PDE tower it is conditional on the all-stage formula (CF).
+For the frozen sliding-fibre PDE tower, CF is now established at all stages
+L>=9. The effective bounds and the h=s failure are in `finite_presentation.md`
+and the last section of `allstage_work.md`; no moving closure follows.
 The guard h=s belongs to this proof of finiteness, not to M63's image rank.
 
 A small exact model experiment (`model_generators.py`, `runs/model_generators.txt`)
@@ -380,13 +383,13 @@ stage 10 is therefore not justified.
 | hgs != 0, P=0 | every named derivative transfers; sampled K9 generates through stage 17 |
 | hgs != 0, 2h+s=0 | original rank unchanged; t=0 in CF; generic derivative loss can remain |
 | s=0, hg Omega0!=0 | M63's coordinate kernel; all sampled lifts transfer; a new generator at stage 11 when starting from K9 |
-| s=0, Omega0=0 | five-column rank drops; do not identify this model with the full fibre without rebuilding it |
+| s=0, hg!=0, Omega0=0 | five-column image rank drops; the all-stage sliding fibre still has five directions |
 | h=0 | same warning: five columns have rank <=3; AX(i) still needs this locus |
 | g=0 | outside AX and outside the present normalizations |
 
-The stage-7 obstruction on s=0 means that "five seeds at stage 9 plus one at
-stage 11" is not a globally minimal generator count when earlier stages are
-allowed; Sec. 4b gives the three generators of the canonical specialization.
-Proving the canonical formula with m symbolic remains open. None of the rational backgrounds in the
-new tests is asserted to be a stage-9 solution; the polynomial identities
-concern the fibre-image construction on low crossing jets.
+In the model continuation to earlier stages, the stage-7 obstruction on s=0
+means that "five seeds at stage9 plus one at stage11" is not globally minimal;
+Sec. 4b gives the three model generators. Identification with the actual PDE
+at those earlier stages remains separate. The symbolic-degree proof now settles
+CF for L>=9. None of the rational backgrounds in these tests is asserted to be
+a stage-9 solution; the identities concern fibre images on low crossing jets.
