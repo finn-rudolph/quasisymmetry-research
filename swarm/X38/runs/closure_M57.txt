@@ -1,0 +1,11 @@
+[0.046s] STRIP [('x', 4), ('y', 9)] shape (162, 123) total 161
+[0.147s] STRIP [('x', 4), ('y', 10)] shape (224, 168) total 223
+[0.240s] STRIP [('x', 4), ('y', 8)] shape (218, 164) total 217
+[0.299s] BIVARIATE_GCD degree 0 terms 1 seconds 0.05827069282531738
+[6.844s] samples 16384 / 35924 eval_s 4.41 resultant_s 2.14
+[13.389s] samples 32768 / 35924 eval_s 8.82 resultant_s 4.27
+[15.185s] RESULTANT degrees 161 223 bound 35903 actual 31535 eval_s 9.679 resultant_s 4.679 interpolate_s 0.521 peak_KiB 75440
+[21.654s] samples 16384 / 34958 eval_s 4.34 resultant_s 2.12
+[28.113s] samples 32768 / 34958 eval_s 8.69 resultant_s 4.24
+[29.489s] RESULTANT degrees 161 217 bound 34937 actual 30725 eval_s 9.277 resultant_s 4.518 interpolate_s 0.501 peak_KiB 76496
+[29.778s] CLOSURE gcd_degree 2389 residual_degree 0 PASS no common zeros off excluded lines

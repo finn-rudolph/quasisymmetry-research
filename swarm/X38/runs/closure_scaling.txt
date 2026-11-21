@@ -1,0 +1,9 @@
+[0.050s] BENCH {"P": 2147483647, "degree": 64, "chunk": 256, "geom_s": 0.011981487274169922, "dense_s": 0.002221345901489258, "geom_pair_s": 0.023658037185668945, "resultant_s": 0.010383367538452148, "per_pair_full_hours": 0.00015133206939531697, "peak_KiB": 50452} checks 256
+[0.134s] BENCH {"P": 2147483647, "degree": 128, "chunk": 256, "geom_s": 0.025966405868530273, "dense_s": 0.008560895919799805, "geom_pair_s": 0.051926612854003906, "resultant_s": 0.022792339324951172, "per_pair_full_hours": 0.0013284180028777983, "peak_KiB": 52560} checks 256
+[0.345s] BENCH {"P": 2147483647, "degree": 256, "chunk": 256, "geom_s": 0.06187605857849121, "dense_s": 0.032190799713134766, "geom_pair_s": 0.12430429458618164, "resultant_s": 0.05150866508483887, "per_pair_full_hours": 0.012502445679209712, "peak_KiB": 55376} checks 256
+[1.006s] BENCH {"P": 2147483647, "degree": 512, "chunk": 256, "geom_s": 0.17118597030639648, "dense_s": 0.17508959770202637, "geom_pair_s": 0.34201884269714355, "resultant_s": 0.13396859169006348, "per_pair_full_hours": 0.13539249781622656, "peak_KiB": 63052} checks 256
+[3.302s] BENCH {"P": 2147483647, "degree": 1024, "chunk": 256, "geom_s": 0.5374369621276855, "dense_s": 0.7987568378448486, "geom_pair_s": 1.0737152099609375, "resultant_s": 0.3896217346191406, "per_pair_full_hours": 1.6649538447666499, "peak_KiB": 88784} checks 256
+[11.259s] BENCH {"P": 2147483647, "degree": 1600, "chunk": 256, "geom_s": 1.2479450702667236, "dense_s": 4.561954498291016, "geom_pair_s": 2.4972336292266846, "resultant_s": 0.8229231834411621, "per_pair_full_hours": 9.222661415566948, "peak_KiB": 136896} checks 256
+[11.369s] INTERPOLATION 10000 seconds 0.10809969902038574 peak_KiB 141280
+[11.943s] INTERPOLATION 40000 seconds 0.5697567462921143 peak_KiB 153836
+[14.935s] INTERPOLATION 160000 seconds 2.965627431869507 peak_KiB 218448

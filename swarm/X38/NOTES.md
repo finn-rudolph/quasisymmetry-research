@@ -1,4 +1,4 @@
-Last updated 2026-11-21 09:48 by X38 (Codex)
+Last updated 2026-11-21 09:53 by X38 (Codex)
 
 # X38 working notes — resumed toward D1
 
@@ -9,8 +9,16 @@ closure on fully recovered M57 analogue curves, then register a gated full plane
 campaign if feasible. No computation is running yet. No request registered.
 The previous result.md stays until the final update. Read it for prior evidence.
 
-Immediate plan: benchmark bounded-memory resultant evaluation/interpolation and
-bivariate gcd at degrees 161/223/217, then degree scaling toward 1600. Investigate
+Immediate plan: finish larger-block/full-size interpolation benchmarks, implement
+the deterministic streamed certificate gate and register the full campaign.
+One closure scaling run is active (runs/closure_scaling_large.txt; poll it).
+Bounded-memory geometric-convolution evaluation is validated against independent
+dense evaluation at degrees64,128,256,512,1024,1600. At1600/chunk256 it predicts
+9.22 CPU-hours per full resultant, including evaluation+scalar resultants but not
+interpolation. Larger blocks should reduce overhead; measure before cost conclusion.
+The COMPLETE real M57 analogue (degrees161/223/217) reproduces resultant degrees
+31535/30725 and gcd g^2389 in29.78s/75MiB (runs/closure_M57.txt); this is a CLAIM
+matching M57's other implementation, not an X38 plane decision. Investigate
 deterministic streamed global certificate verification: interpolate full numerator
 vectors in g at L training lines, accumulate their interpolated values at a extra
 lines, where a bounds the g-degree of every original coefficient-matrix entry.
