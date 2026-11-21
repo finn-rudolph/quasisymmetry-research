@@ -1,4 +1,4 @@
-Last updated 2026-11-20 17:03 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-20 20:32 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -33,17 +33,12 @@ Lanes and the open items of round 8: `rounds/R9/LANES.md`. Results: the knowledg
   and formulation lanes (R9 LANES B1; `rounds/R10/IDEAS.md`); Opus max for the rest; referees and checks Opus xhigh.
 - Cancelling or otherwise destroying cluster jobs: only on the user's explicit go.
 
-## Cluster jobs running and what to do when they answer (rows in `rounds/R9/JOBS.md`)
+## Cluster jobs (rows in `rounds/R9/JOBS.md`)
 
-All on mit_preemptable (a preemption restarts from scratch). msolve's log stays empty while it runs (buffered).
-- M52 IIA10 plane chart AN: 65521 (29648037, msolve cap about 19:00 on 20 Nov) and 65519 (29771257, started 08:31).
-  Both `[1]`: copy the logs to `rounds/R9/cluster_out/M52_IIA10/` (R8 is frozen; earlier logs in R8's), a fresh
-  Opus max agent finishes M52 per its `NOTES.md`, then the joint referee of R9 LANES item A1 (it also serves as the
-  cluster-result check), then its graph changes for (AX)(ii-a). If 65521 gives no answer: tell the user (the 65519 job is then likely wasted; cancelling needs the
-  user's go).
-- M48 C10SYM chart AN 29629338 ((AX0)(i), 65521; msolve cap about 13:30 on 20 Nov). If `[1]`: submit AN at 65519
-  (`gen10.sh 65519`, target C10_65519_AN.ms); after both primes, a cluster-result check writes the addendum to
-  `swarm/M48/REVIEW.md` with the graph changes (the conditional text there).
+None running (20 Nov 20:45). M48/C10SYM chart AN and M52/IIA10 plane chart AN: no answer at the 23 h 20 cap; M52's
+65519 run cancelled on the user's go. Next (routine): a finishing agent adds the cluster outcomes to M52's `result.md`;
+then the joint referee of R9 LANES A1 (M52 + M41 CEN3 + AXP2b; graph changes); a cluster-result check of M48's
+no-answer (addendum to `swarm/M48/REVIEW.md`, attempts ledger). OUT rows: `swarm/ORCH/cluster_out.py` (live-tested).
 - Strip cluster paths and user names from copied logs with
   `sed -E 's#/home/[^ ]*#~#g; s#/orcd/scratch/orcd/[0-9]+/[a-z0-9]+#~/orcd/scratch#g'`.
 - Large outputs over 2 MB (M31, M37 runs; certificates in `swarm/M5x/work/`; M55's link-1 certificates on the cluster
