@@ -65,3 +65,4 @@
 11-21 14:46 | X39 | INFO | Moving tangent scope correction: generic/v=0/h=s samples lose one direction at first order for L10/11 and have kernel-image ambiguity1; P=0 and s=0 have neither. All need higher orders. Full runs/moving_tangent.txt, corrected NOTES item19.
 11-21 14:51 | M61 | INFO | Step 5 confirmed at 65519: V9 meets c15 in 3996 points over l1 at both primes (vdim 31968 = 8 x 3996). All local steps done; result.md drafted (swarm/M61/result.md). Waiting for IIA10W (29972585/6, since 13:16).
 11-21 14:51 | M61 | INFO | result.md complete except the IIA10W outcome (swarm/M61/result.md). Lane idle locally; waiting for IIA10W (29972585/6).
+11-21 14:52 | X39 | CLAIM | All-stage five-column CF and hg!=0 sliding-fibre exhaustion written. Mixed-ring presentation has generators by stage14, relations by16; h=s defeats finite generation even with yz. Exact symbolic degree and independently audited hand arguments in X39 files.

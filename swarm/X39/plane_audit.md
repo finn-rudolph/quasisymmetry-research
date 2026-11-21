@@ -1,4 +1,4 @@
-Last updated 2026-11-21 14:37 by X39 (Codex, independent-check subagent)
+Last updated 2026-11-21 14:48 by X39 (Codex, independent-check subagent)
 
 # Plane audit: 5h+4s=0 and h=s
 
@@ -140,6 +140,26 @@ does **not** coincide with loss of the dx defect. On 5h+4s=0, E and beta both
 vanish, and s-h=-9h/4 remains nonzero when hgs!=0. These are different special
 cases despite sharing the factor E=0.
 
+The mixed operator also has a direct flux-geometric expression. Write
+v=g-4h+4s and use (G1) to obtain
+
+    Q_flux=Hess_perp psi=diag(-v/2,-g/2),
+    g d_xx+v d_yy = -2 cofactor(Q_flux):Hess_perp.                (G4)
+
+Here the colon is contraction of the two 2 by 2 matrices, with the second
+matrix acting on the scalar argument of the differential operator. This is
+an exact identity: cofactor(Q_flux)=diag(-g/2,-v/2). In particular the mixed
+operator is elliptic for real definite Q_flux (g v>0), and at h=s it is
+g Delta_2. Then its squared symbol and the symbol of Delta_2^2 are dependent.
+`finite_presentation.md` Section 6 proves that the canonical annihilator
+cannot be finitely generated over just {Q,Delta_2^2,d_zz} on h=s: its
+quadratic Hilbert growth exceeds the linear growth allowed by that
+two-generator ring. Thus the isotropic locus causes an actual failure of
+this particular frozen operator ring, while leaving M63's rank four intact.
+The same section proves that adding d_yz does not restore finite generation:
+the zeta^1 dual layer would have to be finitely generated over k[xi^2+eta^2],
+but its homogeneous dimensions are unbounded.
+
 ## 4. Relation to the line flow and to (ii-a)/(ii-b)
 
 M27's E0 at k=1,a=0 is
@@ -182,8 +202,8 @@ and coefficient ratios (`swarm/M64/NOTES.md:15`--32). No claim there identifies
 - Whether 5h+4s=0 is special for the nonlinear stage-9 cover or only for
   the frozen derivative-transfer module. Its absence from the recorded
   four-plane sample list does not decide this.
-- Whether h=s circularity explains M46's cusp collision or the failure of
-  X39's particular finite-module proof at h=s. The identities connect the
-  loci but do not prove such a mechanism.
+- Whether h=s circularity explains M46's cusp collision. Its relation to
+  failure of the specified mixed-operator ring is now established in
+  `finite_presentation.md`; the boundary collision needs a further argument.
 - All-parameter (AX)(i) remains open. None of the observations above gives
   a stage-10 solution or a nonexistence certificate.

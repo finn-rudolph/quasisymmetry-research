@@ -1,4 +1,4 @@
-# Last updated 2026-11-21 14:44 by X39 (Codex, symbolic-structure subagent)
+# Last updated 2026-11-21 14:51 by X39 (Codex, symbolic-structure subagent)
 """Indeterminate-degree symbol completion in complex harmonic coordinates.
 
 Run only via swarm/sw run X39 swarm/X39/allstage_symbolic.py.
@@ -160,6 +160,19 @@ def symbol_complete(direction,offset):
     print('COMPLETED',offset,'terms',len(X.d),[len(p.d) for p in v],round(monotonic()-START,2),flush=True)
     return out
 
+def check_branch(direction,label):
+    # Conjugate coefficients and swap t,w to form a real polynomial. The
+    # following phase test is exactly the desired half-turn parity.
+    support=[]
+    for component,p in enumerate([direction[0]]+direction[1]):
+        parity=-1 if component in (0,1) else 1
+        for (a,b,c),v in p.d.items():
+            assert a+6>=0 and b>=0 and c>=0,('not polynomial at N=6',label,a,b,c)
+            sign=parity*((-1)**c)
+            assert all(base.from_sympy(co.as_expr().xreplace({sp.I:-sp.I}))==sign*co for co in v.values()),('half-turn phase',label,component,a,b,c)
+            support.append(a)
+    print('BRANCH POLYNOMIAL AND INVARIANT',label,'min t shift',min(support),flush=True)
+
 def phi(direction,degree):
     chi,u=BG; f,w=direction; B=grad(chi)
     target=degree+2
@@ -179,6 +192,7 @@ direction=pairadd(direction,stream(psi))
 assert phi(direction,-2).iszero()
 print('STREAM COMPENSATION',len(psi.d),round(monotonic()-START,2),flush=True)
 direction=symbol_complete(direction,2)
+check_branch(direction,'X0')
 column=phi(direction,-1).ztype()
 print('COLUMN TERMS',len(column.d),round(monotonic()-START,2),flush=True)
 
@@ -213,5 +227,67 @@ rem-=coefA*AA
 print('CANONICAL RESIDUAL TERMS',len(rem.d),flush=True)
 for key,val in rem.d.items(): print('RESIDUAL',key,str(val),flush=True)
 assert rem.iszero(),'canonical X0 positive-branch identity failed'
+def realcoefficient(c):
+    # Formal conjugation fixes N and all background parameters.
+    return all(co.as_expr().xreplace({sp.I:-sp.I})==co.as_expr() for co in c.values())
+assert realcoefficient(coefA) and realcoefficient(coefC),'X0 gauge shifts not real'
+print('X0 GAUGE SHIFTS REAL',flush=True)
+
+# First/second generations at level N+1, with the same symbolic N.
+rn=P({(0,0,0):scalar(sp.Rational(1,2))},True)
+kseed=(zz*rn,[zz*dx(rn),zz*dy(rn),-rn])
+kseed=pairadd(kseed,stream(P({(0,1,0):-(h+s)/2},True)))
+kdir=symbol_complete(kseed,2)
+check_branch(kdir,'K')
+kcol=phi(kdir,-1).ztype()
+pk=8*h*NN*(NN-1)*(NN-2)
+kr=kcol-pk*CC
+ka=2*kr.d.get((-2,0,1),ZERO)
+kr-=ka*AA
+assert kr.iszero(),'canonical K positive-branch identity failed'
+assert realcoefficient(ka),'K gauge shift not real'
+print('SYMBOLIC N K CANONICAL IDENTITY PASS',round(monotonic()-START,2),flush=True)
+for name,seed,want in [
+    ('G',(P({(1,0,0):ONE/(2*II)},True),[P(high=True)]*3),8*s*(NN+1)*NN*(NN-1)),
+    ('SH',stream(P({(1,0,0):scalar(sp.Rational(1,2))},True)),8*(2*h+s)*(NN+1)*NN*(NN-1))]:
+    completed=symbol_complete(seed,2)
+    check_branch(completed,name)
+    col=phi(completed,-1).ztype()
+    assert (col-want*AA).iszero(),name+' harmonic column failed'
+    print('SYMBOLIC N',name,'IDENTITY PASS',round(monotonic()-START,2),flush=True)
+
+# Independent coordinate chart for the non-harmonic stream x^(N+1).
+def convert_cart(poly):
+    out={}
+    for powers,co in poly.to_dict().items():
+        key=tuple(map(int,powers[:3])); value=scalar(str(co))
+        for par,e in zip(pg,powers[3:]):value*=par**int(e)
+        out[key]=out.get(key,ZERO)+value
+    return P(out)
+BG=(convert_cart(ns['chi']),[convert_cart(p) for p in ns['u']])
+def dx(p):return p.der(0)
+def dy(p):return p.der(1)
+def lap2(p):return dx(dx(p))+dy(dy(p))
+def invlap(p):
+    assert p.high
+    out=P(high=True)
+    for (a,b,c),v in p.d.items():
+        assert c==0 and b>=0
+        falling=1;rising=ONE
+        for k in range(1,b+3):
+            rising*=NN+a+k
+            N_DEN_ROOTS.add(-a-k)
+            if k>=2 and k%2==0:
+                j=(k-2)//2
+                if j:
+                    falling*=(b-2*j+2)*(b-2*j+1)
+                out+=P({(a+k,b-2*j,0):v*((-1)**j)*falling/rising},True)
+    assert lap2(out).d==p.d
+    return out
+sbdir=symbol_complete(stream(P({(1,0,0):1},True)),2)
+sbcol=phi(sbdir,-1).ztype()
+sbwant=P({(-2,0,1):-g*(NN+1)*NN*(NN-1)},True)
+assert (sbcol-sbwant).iszero(),'SB x-only column failed'
+print('SYMBOLIC N SB IDENTITY PASS',round(monotonic()-START,2),flush=True)
 print('SYMBOLIC DEGREE DENOMINATOR ROOTS',sorted(N_DEN_ROOTS),flush=True)
-print('SYMBOLIC N X0 CANONICAL IDENTITY PASS',round(monotonic()-START,2),flush=True)
+print('ALL SYMBOLIC N CANONICAL IDENTITIES PASS',round(monotonic()-START,2),flush=True)

@@ -1,4 +1,4 @@
-Last updated 2026-11-21 14:43 by X39 analytic subagent (Codex)
+Last updated 2026-11-21 14:49 by X39 analytic subagent (Codex)
 
 # Moving affine obstruction classes at the crossing
 
@@ -85,6 +85,148 @@ The right side must lie in im A. The derivatives of y entering A^(j),b^(j)
 are additional data unless a lower-order evolution equation already fixes
 them. Formula (5) is a finite calculation at each r; it does not by itself
 close the nonlinear hierarchy.
+
+### 1a. An explicit rational quotient connection on a minor chart
+
+This is a construction, not just existence of some connection. Let rank A=r.
+Choose r independent columns J and r rows P with invertible minor U=A[P,J].
+Order P first and write
+
+    A[:,J]=W=[U; V],       H=V U^(-1),
+    Lambda=[-H, Id],       S0=[0; Id],       P0=S0 Lambda.     (17)
+
+Here Id has size dim E-r. The rank assumption gives `Lambda A=0`;
+`Lambda S0=Id`, `ker Lambda=im A`, and `P0^2=P0`. These formulas are rational
+with guard det U!=0. The exact reduced affine coordinates and a particular
+solution of the pivot equations are
+
+    c=b_N-H b_P,
+    (t_*)_J=-U^(-1)b_P,       (t_*)_(not J)=0.              (18)
+
+The full equations evaluated at t_* are `[0;c]`. A connection on the quotient
+is obtained by declaring the frame [S0] constant. Its matrix is zero in these
+coordinates, but its derivative of the SOURCE is not the frozen expression:
+
+    nabla_X c=Xc=Lambda(Xb)-(XH)b_P,
+    XH=(XV-H XU)U^(-1)=Lambda(XW)U^(-1).                  (19)
+
+Thus (19) explicitly equals `Lambda(Xb+(XA)t_*)`. It is computable directly
+from one selected minor, its inverse, and the affine residual. No differentiable
+choice of every free fibre coordinate is required on this constant-rank chart.
+What is still required is the specified derivative X of ALL entries, including
+the off-cross entries. This construction supplies no identities making (19)
+zero.
+
+For a geometric moving complement, choose any right inverse S of Lambda and
+put P=S Lambda. In the associated quotient coordinates the induced projection
+connection is
+
+    Gamma_X=Lambda(XS)=-(XLambda)S,
+    nabla_X c=Xc+Gamma_X c.                                (20)
+
+Over the reals a canonical Euclidean choice is
+
+    S=Lambda^T (Lambda Lambda^T)^(-1).
+
+The inverse exists whenever Lambda has full row rank; its Gram matrix is
+positive definite. P is then the orthogonal projector onto the annihilator
+complement. This construction adds no real guard beyond the selected rank
+chart, although its complexification needs the Gram determinant guard. Formula
+(20) reduces to (19) at c=0, as it must. Changing a quotient frame by c'=G c
+changes Gamma to `G Gamma G^(-1)-(XG)G^(-1)`; changing the complement can change
+the connection itself, not merely its coordinates.
+
+For commuting coordinate derivatives Xi,Xj the curvature matrix is explicitly
+
+    F_ij=Xi Gamma_j-Xj Gamma_i+[Gamma_i,Gamma_j]
+        =Lambda[(Xi P),(Xj P)]S.                           (21)
+
+For noncommuting motions subtract Gamma_[Xi,Xj] in the first expression. If
+the ambient row bundle already has a nonflat connection, its curvature
+projected by Lambda and S must be added. The coordinate complement S0 gives a
+flat connection on this chart. Therefore curvature of an arbitrarily chosen
+orthogonal/projector connection is NOT an intrinsic PDE incompatibility; it
+cannot by itself prove (AX). A PDE-specific transport, or an invariant property
+of the affine equations, must first single out a connection.
+
+For a specified path and compatible first fibre velocity dot(t), assume F=0
+and dot(F)=0 at the base point. Direct differentiation gives the second
+intrinsic consistency condition
+
+    Lambda(ddot(b)+ddot(A)t_*+2 dot(A)dot(t))=0.             (22)
+
+The term A ddot(t) is killed by Lambda. Derivatives of Lambda multiply F or
+dot(F) and disappear because BOTH lower equations hold. In connection form,
+when c=nabla_X c=0, `nabla_X^2 c=X^2 c` at that point; terms involving Gamma
+multiply lower constraints. Mixed derivatives have the analogous two terms
+`(Xi A)(Xj t)+(Xj A)(Xi t)`, together with the mixed derivative of A and b.
+Their antisymmetrization is curvature times c plus the commutator-motion term;
+both must be accounted for before comparing normalized line and axis flows.
+
+At h=0 the particular M63 rank-four chart need not exist: its K and X0 pivots
+vanish. One may construct (17) on each actual constant-rank stratum using a
+different minor, but neither (17) nor the Gram inverse shows that those strata
+carry no real solutions. This identifies exactly where a constructed connection
+falls short of the all-real target.
+
+### 1b. The connection matrix for M63's actual five stage-10 functionals
+
+Here the preceding construction can be made completely explicit on the crossing
+chart hgs!=0. Order the nine z-type rows as
+
+    r1=x^5 z, r2=x^3 y^2 z, r3=x y^4 z,
+    r4=x^3 y z^2, r5=x y^3 z^2,
+    r6=x^3 z^3, r7=x y^2 z^3, r8=x y z^4, r9=x z^5.
+
+Write H=h+2s and kappa=Omega/(2240hs). Use M63's rational left-kernel basis
+
+    f1=b9, f2=b8, f3=3b6+b7,
+    f4=b4+b5-12H b6,
+    f5=b2+2b3-2H(b4-b5)-kappa b6,
+
+where b is the full affine z-row representative. Let Lambda be this 5-by-9
+matrix. With e_j denoting coordinate vectors in the nine-dimensional row space,
+the following right inverse is exact:
+
+    S=[e9, e8, e7, e5-2H e2, e2],        Lambda S=Id.       (28)
+
+The complement spanned by S is the CONSTANT coordinate subspace with row indices
+9,8,7,5,2; only its chosen quotient frame varies. Consequently its connection
+is explicitly
+
+    Gamma=Lambda dS=-2 dH E_(5,4),
+    nabla f_i=df_i (i<=4),       nabla f5=df5-2dH f4.        (29)
+
+It is flat: dGamma=0 and Gamma wedge Gamma=0. This statement concerns this
+chosen chart connection, not a claim that physical contact transport is flat
+on the reduced crossing variety.
+
+In terms of the affine representative, (29) reads
+
+    nabla f4=lambda4 db-12 dH b6,
+    nabla f5=lambda5 db-4 dH b4+(24H dH-dkappa)b6,           (30)
+
+and the first three components have constant coefficient rows. Thus even this
+very simple flat connection exposes nontrivial affine terms. Vanishing of
+f1,...,f5 does not force b4 or b6 to vanish, so deleting those terms would not
+be justified. If instead the fifth function is the polynomial
+F5=p f5, p=2240hs, its connection entries are
+
+    Gamma_(5,4)=-2p dH,      Gamma_(5,5)=-dp/p.             (31)
+
+All other entries remain zero. The same source condition results after this
+invertible change of frame on hs!=0.
+
+Equations (28)--(31) are an explicit construction using the ACTUAL accepted
+stage-10 functionals. They are valid for velocities tangent to the parameter/
+low-jet chart on which those functionals were defined. A physical x velocity
+usually has a nonzero a component, and a physical axis velocity has odd
+components. Their missing transverse derivatives of Lambda and S cannot be
+recovered by pretending that (28) is already an extension of the PDE image to
+those directions. They must be supplied by the moving off-cross block. Nor
+does the connection extend through h=0 or s=0 merely because its displayed
+Gamma happens not to contain those denominators: the underlying Lambda uses
+kappa and its rank-four annihilator chart degenerates there.
 
 ## 2. Lower equations must be transported too
 
@@ -258,6 +400,91 @@ the full stage-9 equations only when the extension obstruction vanishes. Using
 that tangency as a premise in constructing a flow on Z9 would assume the
 condition being tested. Higher axis derivatives require the next jets, exactly
 as in (5), unless another evolution theorem supplies them.
+
+### 5a. Exact line/axis comparison before and after elimination
+
+There is a common explicit comparison in the FULL residual row spaces. Let
+R_d be the homogeneous degree-d part of Psi=Delta(u.grad|grad chi|^2), without
+restricting its parity sector. Let P_i be the constant monomial matrix for
+partial_i from degree d+1 to degree d. On ambient jets translation covariance
+gives `D_i R_d=P_i R_(d+1)`. If the re-centred jet is also rotated/scaled back
+to normal form, let Omega_i^d be that infinitesimal action on degree-d rows.
+Then, with X_i the normalized contact motion,
+
+    X_i R_d=P_i R_(d+1)+Omega_i^d R_d,
+    X_i(Lambda R_d)
+      =Lambda P_i R_(d+1)+(X_i Lambda+Lambda Omega_i^d)R_d.  (23)
+
+This is the actual comparison formula; all matrices are explicit once the
+normalization is specified. M63's rho is Omega_z in this notation. At a full
+lower solution R_d=0, the second term vanishes. For i=x the invariant sector
+is preserved; for i=z it changes to the opposite parity sector and gives
+M63's odd-linearized system. Thus the two tests are related by the SAME raw
+translation identity, but they do not define two vector fields on the same
+invariant quotient chart.
+
+At second order, differentiation of (23) introduces terms multiplying R_d
+and R_(d+1), including derivatives of Lambda and Omega. They all vanish if
+BOTH full residual levels vanish, leaving
+
+    X_j X_i(Lambda R_d)=Lambda P_i P_j R_(d+2)              (24)
+
+at such a jet, with the specified normalized contact motions. If the normalized
+motions do not commute, their commutator action must be included when comparing
+orders; at the stated lower solution it acts through the corresponding lower
+residual/gauge terms. With only the REDUCED obstruction Lambda R_d=0, neither
+(23)'s last term nor the second-order corrections can be omitted. Equations
+(19) and (22) are their explicit Schur-complement versions.
+
+An additional projectability issue persists even if (17) is regular. On the
+unreduced jet tower, Cartesian total derivatives commute, but a total derivative
+maps a jet one level higher into the tangent space of the lower jet space.
+It is not already a vector field on a fixed finite truncation. A proposed
+finite quotient flow must prove that its observable derivatives depend only
+on retained coordinates and that the necessary upper-jet choices are compatible.
+On M25's regular chart the ODE proves this; at the crossing it is precisely
+one of the missing statements.
+
+### 5b. What M64's row dictionary adds to the construction
+
+M64's current NOTES (items 1--3) gives the exact slaved-witness identities
+
+    u=(grad F cross grad G)/W,
+    W^2[u,B]=T(B cross grad F),       W^2 div u=-D,
+
+and a hand top-row dictionary in the witness residual gauge:
+
+    E=d_z^2 eps,  Delta E=d_z Phi,
+    T=W0 d_z E,        D=2 W0 d_y E.                       (25)
+
+The stated degree shifts and the inverse-Laplacian/Dirichlet prescription are
+important: (25) is a map of appropriate residual columns/rows modulo the lower
+equations, not an identification of T, D and Phi as the same scalar function.
+M64 is verifying the exported-row correspondence; this audit does not promote
+an unchecked affine correspondence to a theorem.
+
+This dictionary supplies a concrete way to compute a change of quotient frame.
+If its induced row map J(y) is verified on the COMPLETE affine residuals so
+that `c_line=J c_jet` on a rank chart, their constructed connections are related
+by
+
+    Gamma_line,X=J Gamma_jet,X J^(-1)-(XJ)J^(-1).            (26)
+
+Hence their covariant derivatives agree under J. Verifying only J A_jet=A_line
+is insufficient: the affine sources must agree modulo the images as well.
+The term XJ is exactly what a frozen dictionary omits.
+
+One coefficient of this correction is available without a large computation.
+On the line, `W=2 k g b^6` and `b'/b=k`, so
+
+    X_x W / W = k'/k+g'/g+6k.                              (27)
+
+On an actual axis with u parallel to B, `X_z W=0` by M37 Lemma C. Consequently
+the W factors in (25) have a nontrivial line connection term and a vanishing
+axis term on compatible axis data. Dividing T,D by their indicated W factors
+removes this simple row scaling. It does not remove the derivative of the
+inverse-Laplacian gauge, the contact-frame motion, or the moving-image term.
+This is a usable normalization for the affine comparison, not a closure proof.
 
 ## 6. What M25's regular phase chart supplies, and what it does not
 

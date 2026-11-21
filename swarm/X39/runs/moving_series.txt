@@ -1,0 +1,34 @@
+2026-11-21 14:49:32 BACKGROUND h,g,s 2 3 5 formal a order 4 solves through4
+2026-11-21 14:49:33 L 9 order 1 formal dims 24 base ker 12 base image 7 original image 7 first-motion ambiguity 1
+2026-11-21 14:49:33 L 9 order 2 formal dims 35 base ker 11 base image 6 original image 7 first-motion ambiguity 1
+2026-11-21 14:49:33 L 9 order 3 formal dims 45 base ker 10 base image 5 original image 7 first-motion ambiguity 1
+2026-11-21 14:49:33 L 9 order 4 formal dims 55 base ker 10 base image 5 original image 7 first-motion ambiguity 1
+2026-11-21 14:49:33 L 9 candidate saturated image rank 7 union with crossing 8 valuations [0, 0, 0, 0, 0, 1, 2] finite-order only
+2026-11-21 14:49:35 L 10 order 1 formal dims 23 base ker 11 base image 6 original image 7 first-motion ambiguity 1
+2026-11-21 14:49:35 L 10 order 2 formal dims 34 base ker 11 base image 6 original image 7 first-motion ambiguity 1
+2026-11-21 14:49:35 L 10 order 3 formal dims 44 base ker 10 base image 5 original image 7 first-motion ambiguity 1
+2026-11-21 14:49:35 L 10 order 4 formal dims 54 base ker 10 base image 5 original image 7 first-motion ambiguity 1
+2026-11-21 14:49:35 L 10 candidate saturated image rank 7 union with crossing 8 valuations [0, 0, 0, 0, 0, 1, 2] finite-order only
+2026-11-21 14:49:35 BACKGROUND h,g,s 4 3 -5 formal a order 4 solves through4
+2026-11-21 14:49:37 L 9 order 1 formal dims 24 base ker 12 base image 7 original image 7 first-motion ambiguity 0
+2026-11-21 14:49:37 L 9 order 2 formal dims 35 base ker 11 base image 6 original image 7 first-motion ambiguity 0
+2026-11-21 14:49:37 L 9 order 3 formal dims 45 base ker 10 base image 5 original image 7 first-motion ambiguity 0
+2026-11-21 14:49:37 L 9 order 4 formal dims 55 base ker 10 base image 5 original image 7 first-motion ambiguity 0
+2026-11-21 14:49:37 L 9 candidate saturated image rank 7 union with crossing 8 valuations [0, 0, 0, 0, 0, 1, 2] finite-order only
+2026-11-21 14:49:38 L 10 order 1 formal dims 24 base ker 12 base image 7 original image 7 first-motion ambiguity 0
+2026-11-21 14:49:39 L 10 order 2 formal dims 34 base ker 10 base image 5 original image 7 first-motion ambiguity 0
+2026-11-21 14:49:39 L 10 order 3 formal dims 44 base ker 10 base image 5 original image 7 first-motion ambiguity 0
+2026-11-21 14:49:39 L 10 order 4 formal dims 54 base ker 10 base image 5 original image 7 first-motion ambiguity 0
+2026-11-21 14:49:39 L 10 candidate saturated image rank 7 union with crossing 8 valuations [0, 0, 0, 0, 0, 1, 2] finite-order only
+2026-11-21 14:49:39 BACKGROUND h,g,s 2 3 0 formal a order 4 solves through4
+2026-11-21 14:49:40 L 9 order 1 formal dims 24 base ker 12 base image 7 original image 7 first-motion ambiguity 0
+2026-11-21 14:49:40 L 9 order 2 formal dims 36 base ker 12 base image 7 original image 7 first-motion ambiguity 0
+2026-11-21 14:49:40 L 9 order 3 formal dims 47 base ker 11 base image 6 original image 7 first-motion ambiguity 0
+2026-11-21 14:49:40 L 9 order 4 formal dims 58 base ker 11 base image 6 original image 7 first-motion ambiguity 0
+2026-11-21 14:49:40 L 9 candidate saturated image rank 7 union with crossing 7 valuations [0, 0, 0, 0, 0, 0, 2] finite-order only
+2026-11-21 14:49:41 L 10 order 1 formal dims 24 base ker 12 base image 7 original image 7 first-motion ambiguity 0
+2026-11-21 14:49:41 L 10 order 2 formal dims 35 base ker 11 base image 6 original image 7 first-motion ambiguity 0
+2026-11-21 14:49:41 L 10 order 3 formal dims 46 base ker 11 base image 6 original image 7 first-motion ambiguity 0
+2026-11-21 14:49:41 L 10 order 4 formal dims 57 base ker 11 base image 6 original image 7 first-motion ambiguity 0
+2026-11-21 14:49:41 L 10 candidate saturated image rank 7 union with crossing 7 valuations [0, 0, 0, 0, 0, 0, 2] finite-order only
+2026-11-21 14:49:41 DONE
