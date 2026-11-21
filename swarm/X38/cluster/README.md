@@ -1,4 +1,4 @@
-Last updated 2026-11-21 10:11 by X38 (Codex)
+Last updated 2026-11-21 10:12 by X38 (Codex)
 
 # X38 cluster requests
 
@@ -175,6 +175,8 @@ scalar resultants with independent Python-integer Euclidean arithmetic at both31
 primes and Singular at65521, and tests degree-drop and checkpoint handling. Singular's
 resultant backend rejects31-bit primes; this limitation is recorded explicitly.
 Replay the complete analogue with `bash swarm/X38/replay_closure.sh`.
+`../runs/closure_gate_controls.txt` exercises both shared-pair mixture branches,
+saved-resultant merge, and rejection of certificates from different ideals.
 
 Answers gate both primes together. The orchestrator may pause X38 after registration
 while jobs are pending. X38 has submitted no cluster jobs.

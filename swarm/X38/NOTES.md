@@ -1,4 +1,4 @@
-Last updated 2026-11-21 10:11 by X38 (Codex)
+Last updated 2026-11-21 10:12 by X38 (Codex)
 
 # X38 working notes — resumed toward D1
 
@@ -21,8 +21,9 @@ test, with complete proof in closure_theory.md and planted/fault controls.
 Implemented: campaign.py prepare/block/reduce, closure.py geometric blocks,
 checkpointed split resultants, same-core/plane manifest gates, exact extension
 fibres and coprime mixtures. cluster/plane_campaign.sh gives all phases. Remaining
-last control: exercise mixtures and reject mismatched global manifests. Final
-record audit and request registration remain. No hidden long run is active.
+controls now pass: both mixture branches and mismatched-core rejection in
+runs/closure_gate_controls.txt. Final record audit and request registration
+remain. No hidden long run is active.
 
 Immediate plan: finish larger-block/full-size interpolation benchmarks, implement
 the deterministic streamed certificate gate and register the full campaign.

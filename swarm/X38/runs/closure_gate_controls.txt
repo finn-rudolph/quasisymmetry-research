@@ -1,0 +1,31 @@
+[0.020s] INPUT swarm/X38/work/closure_gate_controls/0/D.npz sha256 3f4e5c25014cebc26c42537039398349e72d8f1defd3b218b2260ab39eeb7da8
+[0.020s] INPUT swarm/X38/work/closure_gate_controls/1/D.npz sha256 b426fc088bdc7fdff2427c8458a98ca6df119222286bb82e4dfaf6ccd7c53b83
+[0.020s] INPUT swarm/X38/work/closure_gate_controls/2/D.npz sha256 7eafd72a85bf276ee1762f0c0355ff39558cee17350ed3d07b70521419de8d15
+[0.021s] STRIP [('x', 0), ('y', 0)] shape (3, 1) total 2
+[0.021s] STRIP [('x', 0), ('y', 0)] shape (3, 1) total 2
+[0.021s] STRIP [('x', 0), ('y', 0)] shape (3, 1) total 2
+[0.021s] BIVARIATE_GCD degree 0 terms 1 seconds 0.0001633167266845703
+[0.022s] PAIR MIXTURE 0 original plus 1 times other; coprime gcd checked
+[0.024s] RESULTANT degrees 2 2 bound 0 actual 0 eval_s 0.0 resultant_s 0.001 interpolate_s 0.0 peak_KiB 48344
+[0.024s] PAIR MIXTURE 1 original plus 2 times other; coprime gcd checked
+[0.026s] RESULTANT degrees 2 2 bound 0 actual 0 eval_s 0.0 resultant_s 0.001 interpolate_s 0.0 peak_KiB 48344
+[0.026s] PROJECTION gcd_degree 0 residual_degree 0
+[0.026s] CLOSURE PASS no common zeros off excluded lines
+CONTROL PASS both shared anchored pairs replaced by coprime mixtures
+[0.026s] INPUT swarm/X38/work/closure_gate_controls/0/D.npz sha256 3f4e5c25014cebc26c42537039398349e72d8f1defd3b218b2260ab39eeb7da8
+[0.027s] INPUT swarm/X38/work/closure_gate_controls/1/D.npz sha256 b426fc088bdc7fdff2427c8458a98ca6df119222286bb82e4dfaf6ccd7c53b83
+[0.027s] INPUT swarm/X38/work/closure_gate_controls/2/D.npz sha256 7eafd72a85bf276ee1762f0c0355ff39558cee17350ed3d07b70521419de8d15
+[0.027s] STRIP [('x', 0), ('y', 0)] shape (3, 1) total 2
+[0.027s] STRIP [('x', 0), ('y', 0)] shape (3, 1) total 2
+[0.027s] STRIP [('x', 0), ('y', 0)] shape (3, 1) total 2
+[0.027s] BIVARIATE_GCD degree 0 terms 1 seconds 8.487701416015625e-05
+[0.028s] PAIR MIXTURE 0 original plus 1 times other; coprime gcd checked
+[0.028s] PAIR MIXTURE 1 original plus 2 times other; coprime gcd checked
+[0.028s] PROJECTION gcd_degree 0 residual_degree 0
+[0.028s] CLOSURE PASS no common zeros off excluded lines
+CONTROL PASS saved pair archives merge to the same closure
+[0.029s] INPUT swarm/X38/work/closure_gate_controls/0/D.npz sha256 3f4e5c25014cebc26c42537039398349e72d8f1defd3b218b2260ab39eeb7da8
+[0.029s] INPUT swarm/X38/work/closure_gate_controls/1/D.npz sha256 b426fc088bdc7fdff2427c8458a98ca6df119222286bb82e4dfaf6ccd7c53b83
+[0.029s] INPUT swarm/X38/work/closure_gate_controls/2/D.npz sha256 7eafd72a85bf276ee1762f0c0355ff39558cee17350ed3d07b70521419de8d15
+CONTROL PASS mismatched core provenance rejected
+ALL CLOSURE GATE CONTROLS PASS
