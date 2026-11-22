@@ -1,4 +1,4 @@
-Last updated 2026-11-22 13:42 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-22 13:49 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -25,7 +25,10 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
 - Paused: M61 until M61/IIA10W answers (29972585 at 65521, latest about 14:00 EST 22 Nov; 29972586 at 65519, latest
   about 01:00 EST 23 Nov); then resume M61 (SendMessage or a fresh lane from `swarm/M61/NOTES.md`; its logs now go to
   `rounds/R10/cluster_out/M61_IIA10W/`, not R9's), then its referee (it also enters M61's new ideas in R10 from I34).
-- Cluster: M67/CENQ (quadruple census at 15 primes, 30083360-30083376; the user's go 13:40) and M61/IIA10W run.
+- Cluster: M67/CENQ (quadruple census at 15 primes, 30083360-30083376; the user's go 13:40), M70's seven jobs
+  (30083787-30083793; ET_LINES, ET_PLANES, ET_H0) and M61/IIA10W 65519 run. M61/IIA10W 65521: plane chart AN UNIT
+  (13:42; OUT row): the (ii-a) first target mod 65521 on the whole plane (CLAIM). Proposed to the user: start the
+  prior-art check of the (ii-a) lift over Q now.
   Watcher: `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]'` (the prep job and the
   sentinel M67-cenqdone are watched); restart it after every notification. When CENQ is done: OUT rows via
   cluster_out.py, then a cluster-result check (Opus xhigh) before anything changes the graph or IDEAS U5/I24.
