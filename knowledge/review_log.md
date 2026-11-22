@@ -1,4 +1,4 @@
-Last updated 2026-11-21 18:31 by the referee of M64 (Claude Opus 5.5)
+Last updated 2026-11-21 20:33 by the referee of X38 (Claude Opus 5.5)
 
 # Knowledge reviews
 
@@ -252,4 +252,16 @@ By the referee of M64 (`swarm/M64/REVIEW.md`, Knowledge changes). One row per en
 | K9 | M | rewritten (a count that worked, Scope, Evidence, index line) | M64's count (z-type rows after the T-D syzygy minus unit pivots recounted on the stratum, `strata.py`) matched every stage-9 set tested (verdicts 5, 11; dimensions CLAIM, two primes) |
 | K7 | M | rewritten ("Why stage 10" bullet, "Not shown", Evidence, index line) | U2 explained only as an expected-dimension statement (M64 verdict 11, heuristic) |
 | attempts.md | A | appended ((AX)(i) and (AX)(ii-a) first target: M64 lines) and rewritten ((AX)(i) "Leads": U3, U6 explained; I23, I24, U12) | M64 refereed |
+
+## Review of X38 (21 Nov)
+
+By the referee of X38 (`swarm/X38/REVIEW.md`, Knowledge changes). One row per entry touched.
+
+| Entry | File | Action | Reason |
+|---|---|---|---|
+| K67 | T | rewritten (title, new mod-p bullet, Scope, Evidence, index line) | X38: L + a complete line identities with an entry-degree bound are a plane certificate (lemma ACCEPTED, X38 REVIEW verdict 4); two resultants, the fibre bound (verdict 6) and weighted F4 on the residual conic decided h0 = 3 at stage 11 mod p (verdict 11, CLAIM); costs from the cluster logs |
+| K63 | M | rewritten (Lesson's last sentence, Evidence, index line) | a plane of (AX)(i) was decided mod p by certificates, not by F4 (X38 REVIEW verdict 11) |
+| K65 | T | rewritten (two bullets, Evidence, index line) | guarded diagonal rescaling cannot lower certificate denominators, a weighted point-lift support did (X38 theorem.md Lemma 3, REVIEW verdicts 1-2); the prior check's Pade projections were one vector (verdict 3) |
+| K31 | T | rewritten (one bullet, Evidence, index line) | the workstation suspends: X38's "clock discrepancy" was a 32-min suspend (REVIEW, Errors 1; journalctl) |
+| attempts.md | A | appended ((AX)(i): X38 line) and rewritten ((AX)(i) "Not tried" and "Leads": I4 tried, I25, U13) | X38 refereed |
 

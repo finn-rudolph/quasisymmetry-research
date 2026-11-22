@@ -1,4 +1,4 @@
-# Last updated 2026-11-21 18:21 by the referee of M64 (Claude Opus 5.5)
+# Last updated 2026-11-21 20:31 by the referee of X38 (Claude Opus 5.5)
 # Layout of the overview rendered by `swarm/sw facts render` (sections, group order, group headings, header).
 # Groups not named here are rendered at the end of the section for the kind of their facts.
 
@@ -136,6 +136,8 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "fc3ae9bc",  # (AX)(i) generic validity
   "0ffe66e9",  # (AX)(i) on the line (1, -2, t)
   "1de2d8ff",  # (AX)(i) on four lines (M60)
+  "7773d0ac",  # (AX)(i) on the lines (3, 6, t), (3, -12, t) (X38)
+  "97c10cc1",  # (AX)(i) at stage 11 on the plane h0 = 3 (X38)
   "344bb284",  # (AX)(i) on the guard locus h0 = 0
 ]
 "(AX0)(ii)" = [
@@ -247,6 +249,9 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "8f6ac40d",  # M53's certificate tools
   "83929bb4",  # M57's certificate tools
   "a521a1ae",  # M59's certificate tools
+  "eb84e467",  # X38's plane-certificate pipeline
+  "72c2e645",  # Plane certificates from line certificates (X38)
+  "91e6b7a5",  # Fibre bound for three certificate curves (X38)
   "5883af2c",  # OCERT's verifiers
 ]
 "External tools" = [

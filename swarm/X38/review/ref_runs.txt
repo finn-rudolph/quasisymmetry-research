@@ -1,0 +1,134 @@
+Last updated 2026-11-21 20:37 by the referee of X38 (Claude Opus 5.5)
+
+# Referee's runs for swarm/X38/REVIEW.md (workstation, cores 8-11, ulimit -v <= 3 GB, one thread)
+
+## ref_residual.py P (independent residual classification from the copied cluster arrays)
+[    0.0s] HASHES OK 2147483647
+[    0.7s] STRIP degasc [('s', 9), ('g', 5), (6, 2), (-12, 1)] s-degree 1084 g-degree 1390 total 1566
+[    1.5s] STRIP degasc_rev [('s', 9), ('g', 6), (6, 2), (-12, 1)] s-degree 1087 g-degree 1396 total 1573
+[    2.2s] STRIP degasc_r7 [('s', 9), ('g', 6), (6, 2), (-12, 1)] s-degree 1085 g-degree 1396 total 1571
+[    2.2s] CONIC SUBSTITUTION zero(A, B, C) = True False True deg T_B 2650
+[    5.1s] MPOLY REMAINDER mod 48gs-(g-24)(g+42): A zero 2.9s
+[    8.1s] MPOLY REMAINDER mod 48gs-(g-24)(g+42): C zero 2.9s
+[   11.0s] MPOLY REMAINDER mod 48gs-(g-24)(g+42): B nonzero 3.0s
+[   11.8s] RESULTANT DEGREES 2192826 2192834
+[   11.8s] SPOT g0 = 907261787 R0 match True R1 match True
+[   11.9s] SPOT g0 = 598628281 R0 match True R1 match True
+[   11.9s] SPOT g0 = 307600179 R0 match True R1 match True
+[  116.7s] GCD degree 120458 104.8s
+[  116.8s] MULTIPLICITIES at g = 0, 6, -12: {0: 118026, 6: 113, -12: 1} residual degree 2318
+[  116.8s] Qres = (g+48) Qoff, deg Qoff 2317 squarefree True
+[  116.8s] gcd(lc_s(A), Qres) degree 0
+[  116.8s] gcd(lc_s(B), Qres) degree 0
+[  116.8s] gcd(lc_s(C), Qres) degree 0
+[  116.8s] T_B: removed {0: 332, 6: 1, -12: 0} remaining degree 2317 equals Qoff: True
+[  116.8s] Qoff coprime to g N; A, B, C vanish at (-48, 0); N(-48) != 0
+[  116.8s] PASS P 2147483647 peak_MiB 615
+wall 117.01 s, maxrss 630160 KB
+
+[    0.0s] HASHES OK 2147483629
+[    0.7s] STRIP degasc [('s', 9), ('g', 5), (6, 2), (-12, 1)] s-degree 1084 g-degree 1390 total 1566
+[    1.4s] STRIP degasc_rev [('s', 9), ('g', 6), (6, 2), (-12, 1)] s-degree 1087 g-degree 1396 total 1573
+[    2.1s] STRIP degasc_r7 [('s', 9), ('g', 6), (6, 2), (-12, 1)] s-degree 1085 g-degree 1396 total 1571
+[    2.2s] CONIC SUBSTITUTION zero(A, B, C) = True False True deg T_B 2650
+[    5.1s] MPOLY REMAINDER mod 48gs-(g-24)(g+42): A zero 2.9s
+[    8.0s] MPOLY REMAINDER mod 48gs-(g-24)(g+42): C zero 2.9s
+[   10.9s] MPOLY REMAINDER mod 48gs-(g-24)(g+42): B nonzero 2.9s
+[   11.7s] RESULTANT DEGREES 2192826 2192834
+[   11.7s] SPOT g0 = 2072053992 R0 match True R1 match True
+[   11.8s] SPOT g0 = 1006739957 R0 match True R1 match True
+[   11.8s] SPOT g0 = 1061816749 R0 match True R1 match True
+[  115.6s] GCD degree 120458 103.8s
+[  115.7s] MULTIPLICITIES at g = 0, 6, -12: {0: 118026, 6: 113, -12: 1} residual degree 2318
+[  115.7s] Qres = (g+48) Qoff, deg Qoff 2317 squarefree True
+[  115.7s] gcd(lc_s(A), Qres) degree 0
+[  115.7s] gcd(lc_s(B), Qres) degree 0
+[  115.7s] gcd(lc_s(C), Qres) degree 0
+[  115.7s] T_B: removed {0: 332, 6: 1, -12: 0} remaining degree 2317 equals Qoff: True
+[  115.7s] Qoff coprime to g N; A, B, C vanish at (-48, 0); N(-48) != 0
+[  115.7s] PASS P 2147483629 peak_MiB 615
+wall 115.91 s, maxrss 630008 KB
+
+## ref_residual.py 2147483629 --fault (one coefficient of B changed before the conic test)
+[    2.0s] CONIC SUBSTITUTION zero(A, B, C) = True False True deg T_B 2650
+[   87.9s] FAULT INJECTED: +1 on the constant g-coefficient of s^543 in B
+[   87.9s] T_B: removed {0: 332, 6: 0, -12: 0} remaining degree 2318 equals Qoff: False
+AssertionError: third-curve conic intersection differs from Qoff
+
+## fresh vertical line g = 987654321 at P1 (X38 plane_samples.py sample, scratch copy writing to scratch; pruned degasc structure, basis sha 0d955bc2...)
+DENOMINATOR degree 1093 sha256 bd1412b024b8e7e5f3eaa0f323443daedea25dce83b4cf3feb54efc174c35b99
+FULL_IDENTITY PASS P 2147483647 rows 902 bad_rows 0 active_columns 844 D_degree 1093 system_sha256 8accbed412f7d26509257ff69f998b05fb25f3804037c91752943a7993f8d
+wall 47.55 s, maxrss 1308160 KB
+
+## ref_line_vs_plane.py 2147483647 degasc <fresh line D> 987654321
+D.npz sha256 0150c5f513b382172103ff323b5bb6d806d8cf8aa092a4e1b1258d05275e2ba7
+restricted degree 1093 line degree 1093 equal up to scalar True
+
+## X38 probe.py verify on the comparison line (P1, degasc), without and with --fault
+FULL_IDENTITY PASS P 2147483647 rows 902 bad_rows 0 active_columns 844 D_degree 1583 system_sha256 5c555bf7680
+FULL_IDENTITY FAIL P 2147483647 rows 902 bad_rows 64 active_columns 844 D_degree 1583 system_sha256 5c555bf768
+
+## ref_curves_on_lines.py (all seven comparisons; the P2 degasc_r7 line D computed by the referee, review/D_line_p2_degasc_r7.txt)
+P 2147483647 degasc     vs D_l11_best_degasc.txt                points 2543  proportional True  (deg line 1583, D bidegree (1398, 1093))
+P 2147483647 degasc_rev vs D_l11_best_degasc_rev.txt            points 2553  proportional True  (deg line 1591, D bidegree (1405, 1096))
+P 2147483647 degasc_r7  vs D_l11_third.txt                      points 2551  proportional True  (deg line 1589, D bidegree (1405, 1094))
+P 2147483629 degasc     vs D_l11_p2_degasc.txt                  points 2543  proportional True  (deg line 1583, D bidegree (1398, 1093))
+P 2147483629 degasc_rev vs D_l11_p2_degasc_rev.txt              points 2553  proportional True  (deg line 1591, D bidegree (1405, 1096))
+P 2147483647 degasc     vs D_l11_g.txt                          points 2543  proportional True  (deg line 1398, D bidegree (1398, 1093))
+P 2147483647 degasc     vs D_l11_s.txt                          points 2543  proportional True  (deg line 1093, D bidegree (1398, 1093))
+ALL PROPORTIONAL
+wall 248.82 s, maxrss 158044 KB
+
+P 2147483629 degasc_r7  vs D_line_p2_degasc_r7.txt              points 2551  proportional True  (deg line 1589, D bidegree (1405, 1094))
+(this eighth comparison run separately: ref_curves_on_lines.py 2147483629 degasc_r7)
+
+## ref_conic_input.py P (lane generator rerun + own substitution vs committed runs/conic11_heavy_P.ms.gz)
+P1: committed sha256 c6435dd9... = logged; (1) regenerated with the lane generator: sha256 equal; (2) guard zg0 t(t-24)(t+42) - 1: True; own substitution 52 rows = committed 52 rows up to row scalars; PASS; 28.5 s, 1.33 GB
+P2: committed sha256 bc61dace... = logged; (1) regenerated: equal; (2) guard True; 52 = 52 rows equal up to row scalars; PASS; 29.1 s, 1.33 GB
+
+## msolve 0.11.0 rerun of the committed conic input at P1 (direct call, no qslib): msolve -f in.ms -o out -t 1 -g 2 -m 300 -l 44 -v 2
+input sha256 c6435dd9fb9068dd8643a9b17139f5609a7b541f0b940e3cad5757f1ce313588
+output: [1] (reduced basis of length 1); output sha256 dbd3e658aeb472afdccb6963e33af5511e6b48a53ba4007b25125065a809543c (= lane's output_sha256)
+User time (seconds): 903.03
+Elapsed (wall clock) time (h:mm:ss or m:ss): 15:15.02
+Maximum resident set size (kbytes): 861516
+(the workstation was suspended 19:25:44-20:00:38 during this run, journalctl; the elapsed time above excludes it)
+
+## ref_points.py: own writer (no qslib), msolve -l 2 direct; e50 = M50's exporter+elimination, core10 = CORE10
+point_e50_2147483647_3_1266654004_748658343: source sha256 415b9ca96325789f, input sha256 51d72bcc42bacbd2, 19 polys, rc 0, 0.11 s, unit True
+point_e50_2147483629_3_11_1777368078: source sha256 415b9ca96325789f, input sha256 440e54f4e407c97f, 19 polys, rc 0, 0.10 s, unit True
+point_core10_2147483647_3_1266654004_748658343: source sha256 6760dd27f98399b3, input sha256 aa1920531a7657d1, 19 polys, rc 0, 0.10 s, unit True
+point_core10_2147483629_3_11_1777368078: source sha256 6760dd27f98399b3, input sha256 195041c42f48ec1c, 19 polys, rc 0, 0.09 s, unit True
+point_e50_2147483647_3_5_1601664883: source sha256 415b9ca96325789f, input sha256 2aa2606b416964b9, 19 polys, rc 0, 0.09 s, unit True
+point_e50_2147483647_3_1000003_436388157: source sha256 415b9ca96325789f, input sha256 0fc64e3e14fb1a90, 19 polys, rc 0, 0.09 s, unit True
+point_e50_2147483647_3_1234567891_1373261560: source sha256 415b9ca96325789f, input sha256 98de02af9349cb4c, 19 polys, rc 0, 0.09 s, unit True
+point_e50_2147483629_3_5_152113420: source sha256 415b9ca96325789f, input sha256 85a4183495bcd174, 19 polys, rc 0, 0.09 s, unit True
+point_e50_2147483629_3_1000003_1554139560: source sha256 415b9ca96325789f, input sha256 0f7b5d2981324180, 19 polys, rc 0, 0.10 s, unit True
+point_e50_2147483629_3_1234567891_1168963982: source sha256 415b9ca96325789f, input sha256 469763428f201989, 19 polys, rc 0, 0.09 s, unit True
+control stage-9 rows only (e50, P 2147483647): 7 polys, 0.32 s, unit False, basis length 294
+  vdim of that basis (standard monomials): 536
+control stage-9 rows only (core10, P 2147483647): 5 polys, 0.39 s, unit False, basis length 294
+  vdim of that basis (standard monomials): 536
+line_core10_2147483647_g6_w24132: source sha256 6760dd27f98399b3, input sha256 4abe3de28ab09c54, 19 polys, rc 0, 16.79 s, unit True
+line_e50_2147483647_g6_w25132: source sha256 415b9ca96325789f, input sha256 573fd1691b9a7349, 20 polys, rc 0, 14.94 s, unit True
+line_core10_2147483647_g-12_w24132: source sha256 6760dd27f98399b3, input sha256 f17461b465f28202, 20 polys, rc 0, 12.14 s, unit True
+line_e50_2147483647_g-12_w25132: source sha256 415b9ca96325789f, input sha256 130c3fa5480b7afe, 20 polys, rc 0, 14.57 s, unit True
+line_core10_2147483629_g6_w24132: source sha256 6760dd27f98399b3, input sha256 ae9a806a2ff21c7b, 19 polys, rc 0, 13.05 s, unit True
+line_e50_2147483629_g6_w25132: source sha256 415b9ca96325789f, input sha256 5c4c031731a6b3f0, 20 polys, rc 0, 16.78 s, unit True
+line_core10_2147483629_g-12_w24132: source sha256 6760dd27f98399b3, input sha256 7c08ed70d356eadb, 20 polys, rc 0, 13.74 s, unit True
+line_e50_2147483629_g-12_w25132: source sha256 415b9ca96325789f, input sha256 fa9c170c90d0d26e, 20 polys, rc 0, 14.35 s, unit True
+all inputs: python -m qslib.msolve lint: 0 errors; warnings only on the e50 lines at g0 = 6 (polynomial 14 repeats an earlier one there, harmless)
+
+## ref_lemmas12.py (sympy; theorem.md Lemmas 1-2 against M46 theorem.md Sec. 3)
+Lemma 1 identity (1): True
+g = -4h: S1, I2, S2 even in t: True ; N3 not: True
+g = -4h forms: [4*(t**2 + 1)/h, -2*(3*t**2 + 1)/h, 8*(t - 1)**2*(t + 1)**2/h**3]
+Lemma 2 X(q,s): [-40*q - 64*s, 960*q + 2048*s, q, 16*q/3, 36*q + 64*s] X(0): [-64*s, 2048*s, 0, 0, 64*s]
+
+## ref_residual.py P rerun after adding the factor step (full output lines of that step; times differ: other load)
+[   88.5s] FACTOR degrees of Qres (multiplicity): [(1, 1), (1, 1), (3, 1), (7, 1), (657, 1), (1649, 1)] 7.8s
+[   88.5s] Qres equals the lane's committed residual (runs/residual_2147483647.factors.txt): True
+[   88.5s] PASS P 2147483647 peak_MiB 615
+[   77.6s] FACTOR degrees of Qres (multiplicity): [(1, 1), (2, 1), (2, 1), (2, 1), (2, 1), (4, 1), (4, 1), (7, 1), (14, 1), (21, 1), (32, 1), (37, 1), (54, 1), (174, 1), (179, 1), (243, 1), (710, 1), (830, 1)] 6.6s
+[   77.6s] Qres equals the lane's committed residual (runs/residual_2147483629.factors.txt): True
+[   77.6s] PASS P 2147483629 peak_MiB 615

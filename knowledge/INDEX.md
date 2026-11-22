@@ -1,4 +1,4 @@
-Last updated 2026-11-21 18:27 by the referee of M64 (Claude Opus 5.5)
+Last updated 2026-11-21 20:32 by the referee of X38 (Claude Opus 5.5)
 
 # Knowledge base: index (read by every agent at start)
 
@@ -124,7 +124,7 @@ superseded them, the commit that still holds the text); every index line states 
 - K63 [AX][GB] (AX)(i): no plane fits in 3 GB in any direct-F4 form tried (charts, subsets, rescaling, stage 11,
   weighted); lines are cheap; the cost is the second parameter. Do not brief a cluster run of the full system or of a
   plane calibration (M51's referee). CORE10's split charts not tried on the cluster; (ii-a)'s split core closed its
-  special chart, not its generic one (K18).
+  special chart, not its generic one (K18). One plane (h0 = 3, stage 11) was decided mod p by certificates (K67, X38).
 - K66 [AX][real] (AX)(i) over R: det S takes both signs on real invariant stage-9 jets (certified): no sign statement
   gives (i); (R_A) over R open with no route.
 - K71 [AX] The invariant stage-10 obstruction is five explicit functions on the stage-9 cover (M63), the whole tower is
@@ -160,7 +160,8 @@ superseded them, the commit that still holds the text); every index line states 
   a point (referee findings, M31, M34).
 - K30 [num] The surface-free test T is a necessary filter for fields without flux label; never minimise it (L1, L4).
 - K31 [tool] Workstation pitfalls: Singular under ulimit and its syntax traps, msolve under `ulimit -v` without
-  `OMP_NUM_THREADS` (start-up SIGSEGV), JAX / numpy caps, `pkill -f`, `import *`.
+  `OMP_NUM_THREADS` (start-up SIGSEGV), JAX / numpy caps, `pkill -f`, `import *`; the workstation suspends (wall
+  clock jumps; report CPU time).
 - K38 [engine] Cheap second engine: Cartesian PDE residuals of a normal-form engine's fields (M35; M50's e50).
 - K39 [msolve] Whitelist-lint every msolve input (pitfalls above; msolve 0.11.0).
 - K40 [msolve][engine] A shared library is a common mode: keep one leg off `qslib`, and lint that leg too.
@@ -192,9 +193,12 @@ superseded them, the commit that still holds the text); every index line states 
 - K62 [GB][cluster] Exports by interpolation of numeric runs: measure the degree, check off the grid ((AX_p); CLAIM).
 - K64 [GB] Positive control for a `[1]` on a line: stage L-1, or it plus ONE polynomial outside I_(L-1); may not exist.
 - K65 [cert] One parameter over Q: fixed-support certificates, several column orders, chains, per-entry
-  reconstruction (to 981 x 981 locally; larger on the cluster).
+  reconstruction (to 981 x 981 locally; larger on the cluster); the support sets the size, a rescaling cannot; Pade
+  projections need independent weights.
 - K67 [cert] Two parameters over Q: three bivariate certificates + exact local intersection bounds + one resultant
-  gcd mod p (3.5-6 core-h per plane); three parameters: no method yet.
+  gcd mod p (3.5-6 core-h per plane); mod p only: L + a complete line identities are a plane certificate, two
+  resultants + a fibre bound + F4 on the residual curve (X38, (AX)(i) on h0 = 3, ~100 core-h); three parameters: no
+  method yet.
 - K70 [msolve][GB] Weighted F4 by Kummer substitution (sound): (AX)(i) lines in seconds where DRL died; planes not.
 
 ## Process (`process.md`)

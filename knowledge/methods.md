@@ -1,4 +1,4 @@
-Last updated 2026-11-21 18:23 by the referee of M64 (Claude Opus 5.5)
+Last updated 2026-11-21 20:32 by the referee of X38 (Claude Opus 5.5)
 
 # Knowledge base: methods and tools
 
@@ -292,10 +292,13 @@ header. msolve usage: `rules/LANE.md`; cluster operations: `rules/CLUSTER.md`; l
   - `pkill -f <pattern>` kills the calling shell when the pattern is in its own command line (kill by PID);
     `from <other lane's module> import *` rebinds module-level paths; judge progress by CPU time.
   - `patch` is not installed on the workstation: use `git apply`.
+  - The workstation suspends (21 Nov: 18:17-18:49 and 19:25-20:00; `journalctl | grep -i 'time jump'`): date stamps
+    and wall-clock times jump by the sleep, CPU and monotonic times do not. Report CPU or monotonic time; a gap
+    between wall and CPU time is a suspend, not a solver anomaly (X38's "clock discrepancy").
 - Evidence: observed. Source: referee M32, M34; M27 `result.md` Sec. 4; M28, M35, M38 `NOTES.md`; M26 `result.md`;
-  `swarm/M50/REVIEW.md`; `swarm/M59/REVIEW.md`; `swarm/M52/REVIEW.md` (tool note);
+  `swarm/M50/REVIEW.md`; `swarm/M59/REVIEW.md`; `swarm/M52/REVIEW.md` (tool note); `swarm/X38/REVIEW.md` (Errors 1);
   added 2026-11-18 (extraction from rounds 1-7); rewritten 2026-11-20 by the round-8 knowledge review and by the
-  referee of M52
+  referee of M52, 2026-11-21 by the referee of X38
 
 ### K29. Exporter cross-checks that discriminate
 - Lesson: Comparing two exporters by the ideal at a point is weak when the expected ideal is linear. Compare the F_p
@@ -374,6 +377,13 @@ header. msolve usage: `rules/LANE.md`; cluster operations: `rules/CLUSTER.md`; l
     t^7). Probe the gcds of D mod one prime across order FAMILIES first (`order_probe.py`).
   - Calibrate the gcd test at stage L-1 (K64): on M54's stage-9 line system the eliminant mod p (degree 248) divided
     both D.
+  - The support, not a rescaling, sets the size: a guarded diagonal (monomial) rescaling of unknowns and rows with a
+    fixed support and pivots leaves every non-guard denominator valuation unchanged (X38 `theorem.md` Lemma 3,
+    ACCEPTED), whereas a support from a point lift in a weighted order cut (AX)(i)'s line certificate from 6585
+    columns, d >= 3805 (CORE10, dp) to 1206 columns, d = 1583 (stage 11, wp(2,1,3,2,5)).
+  - Pade of one random projection gives a divisor of the common denominator: use two independent weight vectors
+    (`random.Random(seed)` re-created per entry gives a constant vector, so X38's brief compared one projection with
+    itself), and check the identity on all rows (`swarm/X38/probe.py` degree, verify).
   - For several vanishing coordinates, certify them one at a time and set the proven ones to 0 (supports fell from
     1295 to 120, 9, 3, 3, 3 unknowns).
   - A reduced system taken from another lane needs its own reduction certificate: M54 replayed the generator inside
@@ -399,10 +409,11 @@ header. msolve usage: `rules/LANE.md`; cluster operations: `rules/CLUSTER.md`; l
   take about 1 GB on disk: delete them after recon. Two parameters: K67.
 - Evidence: exact (M53 Theorems 1, 2; M54; M55; refereed). Reconstruction item measured (M53's link locally; L1CERT on
   the cluster). Source: `swarm/M53/result.md` "Method", `theorem.md`, `REVIEW.md`; `swarm/M54/REVIEW.md`;
-  `swarm/M55/REVIEW.md`; `rounds/R8/JOBS.md` (M55 rows);
+  `swarm/M55/REVIEW.md`; `rounds/R8/JOBS.md` (M55 rows); `swarm/X38/REVIEW.md` (verdicts 1-3);
   added 2026-11-19 by the referee of M53 and the orchestrator; rewritten 2026-11-20 by the round-8 knowledge review
+  and 2026-11-21 by the referee of X38
 
-### K67. Two-parameter statements over Q: bivariate certificates, closed by local bounds plus one resultant mod p
+### K67. Two-parameter statements: bivariate certificates over Q (closed by local bounds plus one resultant mod p), and mod-p plane decisions from line certificates
 - Lesson: a plane statement that is `[1]` mod p lifts to Q as in K65, with series on vertical lines, Pade, one
   horizontal line for the scale and interpolation in h0 (`swarm/M57/biv_cert.py`, `recon_biv.py`): 0.3-0.9e6
   coefficients of <= 750 bits, 40-90 primes, about 1 core-h per column order, exact checks in seconds. Each
@@ -422,13 +433,27 @@ header. msolve usage: `rules/LANE.md`; cluster operations: `rules/CLUSTER.md`; l
     through the gcd.
   - Pitfall: tangent cones compared after dehomogenising miss a common tangent along an axis; use Newton polygons.
     Parity (K55) makes face roots degenerate (strict transforms even in h).
+  - Mod p only, where the plane's F4 is out of reach (X38, (AX)(i) on h0 = 3, stage 11): complete line identities on
+    L + a vertical lines, a = the largest g-degree of the rows, with every numerator coefficient validated, ARE a
+    bivariate identity ([[72c2e645|Plane certificates from line certificates (X38)]]; no spare-line heuristic). Then
+    two formal resultants (against a mixture C + 2B where a pair shares a curve), their gcd, the fibre bound
+    [[91e6b7a5|Fibre bound for three certificate curves (X38)]] (one exhibited point is the whole fibre), and the
+    residual on the shared curve closed by weighted F4 (K70) on its parametrisation at the same primes (31-bit primes
+    work in msolve 0.11). Expect such a residual: two orders shared the conic 48 g s = (g - 24)(g + 42) and the third
+    cut it in 2317 points; mixtures cannot remove those base points.
 - Scope: (AX)(ii-a) chart B, stage 10 (210 x 210 pivot systems; shared points: the origin, four points on g0 = 0,
   [0:1:0]; two orders were not enough: 29,110 common points mod p); (AX0_2)(i) (45 equations, square 422: the whole
   (h, s)-plane in about 6 core-h locally, three orders, 1.6-2.1e6 coefficients of <= 1060 bits, 47-60 primes).
-  Three parameters ((AX)(i), (AX0)(i)): not tried; no method yet (`rounds/R8/RESULTS.md` Sec. 2.1).
-- Evidence: exact (M57 Theorems 1, 2, Lemma C; M59 Theorems 1, 2; refereed). Source: `swarm/M57/theorem.md`,
-  `REVIEW.md`; `swarm/M59/theorem.md`, `REVIEW.md`;
-  added 2026-11-19 by the referee of M57; rewritten 2026-11-20 by the round-8 knowledge review
+  X38 (mod p only): 844 x 844 pivot systems, curves of total degree about 1580 with 1e6 terms; about 86 core-h of
+  line sampling (6 x 1420 lines, 35 s, 1.9 GB each), four resultants of degree 2.2e6 (2 h, 1.9 GB each), residual
+  analysis 2 min, the conic by F4 13-15 min and 1.3 GB per prime; a 2000-degree fibre gate stopped the merge although
+  the conic shortcut took seconds. Over Q at that size: not tried. Three parameters ((AX)(i), (AX0)(i)): no method
+  yet; one plane costs about 100 core-h (`rounds/R8/RESULTS.md` Sec. 2.1).
+- Evidence: exact (M57 Theorems 1, 2, Lemma C; M59 Theorems 1, 2; refereed); X38: lemmas ACCEPTED, the plane CLAIM mod
+  two primes. Source: `swarm/M57/theorem.md`, `REVIEW.md`; `swarm/M59/theorem.md`, `REVIEW.md`;
+  `swarm/X38/REVIEW.md` (verdicts 4-11), `swarm/X38/cluster/README.md`;
+  added 2026-11-19 by the referee of M57; rewritten 2026-11-20 by the round-8 knowledge review and 2026-11-21 by the
+  referee of X38
 
 ## Local analysis at infinity, escaping solutions
 

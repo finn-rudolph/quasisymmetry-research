@@ -1,4 +1,4 @@
-Last updated 2026-11-21 18:36 by the referee of M64 (Claude Opus 5.5)
+Last updated 2026-11-21 20:33 by the referee of X38 (Claude Opus 5.5)
 
 # Round 9: ideas and unexplained regularities
 
@@ -46,7 +46,10 @@ had no IDEAS.md: ideas it raised and did not follow up, and observations it coul
 - Idea: decide (AX)(i) over the generic point of a plane (a certificate over the function field) and then the
   finitely many special lines where it can fail; the in-plane generic line is `[1]` in 9 s in a weighted order (M60).
 - First test: the size of the certificate on one weighted line (K65 measurement).
-- State: open.
+- State: tried by X38: partly worked. Not over the function field but by its mod-p form: line certificates on about
+  1420 vertical lines per column order interpolated to the plane, a finite residual on a conic closed by F4; the plane
+  h0 = 3 is decided at stage 11 mod two 31-bit primes (CLAIM, ~100 core-h); stage 10, other planes, Q open.
+  `swarm/X38/result.md`, `swarm/X38/REVIEW.md` verdicts 4-11; I25.
 
 ### I5. A stage-9 criterion with an explicit, small failure set (source: `swarm/M51/REVIEW.md`; `rounds/R8/RESULTS.md` Sec. 6)
 
@@ -197,6 +200,19 @@ had no IDEAS.md: ideas it raised and did not follow up, and observations it coul
   isolated parameter points and quadruples none; a quadruple empty at every F_p-point would give (i) without the
   jet-dependent fifth functional.
 - First test: M63's `e6_census.py` on triples and quadruples at a small prime (minutes per prime).
+- State: open.
+
+### I25. X38's plane route on further planes, at stage 10, or over F_p(h0) (source: `swarm/X38/REVIEW.md`, Open ends)
+
+- Idea: the X38 pipeline (line certificates -> plane certificate -> resultants -> F4 on the residual curve) decided
+  h0 = 3 at stage 11 mod p for about 100 core-h. Variants: (a) another plane, to see whether the residual is again a
+  conic (U13); (b) stage 10 on h0 = 3 with CORE10's weighted support (2888 columns, d 3376 on a line: about twice the
+  degrees); (c) certificates over F_p(h0) for the family of planes (special planes then finitely many); (d) a second
+  exporter (e50) on the conic.
+- First test: (a) on h0 = 1 or 5, degasc and degasc_r7 line certificates on one in-plane line (minutes): do their
+  denominators share the two roots predicted by either extension in U13? (b) one vertical-line sample of CORE10 at
+  stage 10 on h0 = 3 for the cost law; (d) e50 or CORE10 at stage 10 on the parametrised conic with heavier Kummer
+  weights, one run of at most 30 min.
 - State: open.
 
 ## Unexplained regularities (ledger)
@@ -361,5 +377,17 @@ had no IDEAS.md: ideas it raised and did not follow up, and observations it coul
   Other leftovers of M64: the meaning of the stage-8 function on s0 = 0 (from T[3,1,0]).
 - Why it matters: a reason for the equality would explain why stage 9 never decides and stage 10 always has margin
   (U2), and might extend to pressure and general jets (I16).
+- State: unexplained.
+
+### U13. Two certificate orders share the conic 48 g0 s0 = (g0 - 24)(g0 + 42) on h0 = 3 (source: `swarm/X38/result.md`, `quadric_records.md`; `swarm/X38/REVIEW.md` verdicts 7, 13)
+
+- Observation: the stage-11 certificate denominators of the column orders degasc and degasc_r7 on h0 = 3 both contain
+  F = 48 g0 s0 - (g0 - 24)(g0 + 42), at 2147483647 and 2147483629 (exact mod p; CLAIM); degasc_rev does not and cuts
+  F in 2317 points, the base points of the cover. At the hole found at 2147483647 the full 1206-column support still
+  expresses 1. On s0 = 0, F meets g0 = 24, -42 = 8h0, -14h0; candidate extensions 16 h g s = (g - 8h)(g + 14h) (cubic)
+  or 48 g s = (g - 8h)(g + 14h) (quadric) agree on h0 = 3. No recorded locus (M31, M46, X39, M64) contains it.
+- Why it matters: intrinsic (a stratum of the stage-9 cover or of the support module) or an artefact of two orders; an
+  explanation would predict the residual on other planes and so the cost of I25 (whose test (a) is the cheapest
+  check of this entry).
 - State: unexplained.
 

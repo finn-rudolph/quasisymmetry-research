@@ -1,4 +1,4 @@
-Last updated 2026-11-21 18:25 by the referee of M64 (Claude Opus 5.5)
+Last updated 2026-11-21 20:32 by the referee of X38 (Claude Opus 5.5)
 
 # Knowledge base: mathematics (approaches and their limits)
 
@@ -207,7 +207,8 @@ Rewrite an entry when its lesson changes; do not append updates.
   Newton polytopes (total degree 27 -> 21, a generic line 3x faster, the plane h0 = 3 not), eight stage-11
   formulations (DRL and weighted; weighted degree 17-19, ~30k pairs). The plane's cost is the second parameter, not the
   order (the in-plane generic line closes at the same degree in 9 s). Do not brief a cluster run of the full system or
-  of a plane calibration; a successor needs a structural reduction of the Q != 0 part (`attempts.md`, (AX)(i)).
+  of a plane calibration. A plane was decided by another route: line certificates interpolated to the plane, their
+  finite residual closed by F4 on a curve (X38: h0 = 3 at stage 11, mod two 31-bit primes, about 100 core-h; K67).
 - Scope: msolve 0.11, 3 GB, 65521 / 65519; stage-12 export of a plane > 3 GB. Not tried on the cluster: CORE10's split
   charts and the weighted order (round 7's unsplit symbolic runs in other formulations, M25 AX and M27 AXP1, gave no
   answer in 22-24 h at up to 380 GB). The referee of M51 advised against a cluster calibration on a plane: the free
@@ -217,9 +218,9 @@ Rewrite an entry when its lesson changes; do not append updates.
   as a measurement, not a decision. The same plane wall elsewhere: M48's C10SYM chart AN (pending) and M47's
   (h^, g0)-plane (71 GB, no answer; K61).
 - Evidence: measured. Source: M51 `result.md`, `runs/results.jsonl`, `swarm/M51/REVIEW.md` (items 3, 8, Open ends);
-  M60 `result.md`, `swarm/M60/REVIEW.md`;
+  M60 `result.md`, `swarm/M60/REVIEW.md`; `swarm/X38/REVIEW.md` (verdict 11);
   added 2026-11-19 by the referee of M51; rewritten 2026-11-20 by the round-8 knowledge review and ("Reopen if") by
-  the referee of M52
+  the referee of M52, 2026-11-21 by the referee of X38
 - Reopen if: the request M48/C10SYM chart AN answers (AN/B cost ratio), a plane log converges, a formulation decides
   a plane of the Q != 0 part locally, or a split-core formulation whose plane fits (cf. (ii-a): M52's split core closed
   the plane chart B at 84 GB, CLAIM, refereed; its chart AN gave no answer, like M48's: K18).

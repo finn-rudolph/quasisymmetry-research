@@ -1,4 +1,4 @@
-Last updated 2026-11-21 18:30 by the referee of M64 (Claude Opus 5.5)
+Last updated 2026-11-21 20:33 by the referee of X38 (Claude Opus 5.5)
 
 # Knowledge base: ledger of attempts per open statement
 
@@ -81,17 +81,26 @@ Open: all parameters, the guard locus h0 = 0, anything over Q beyond p0.
   dimensions on strata CLAIM (two primes). K9, K42; `swarm/M64/REVIEW.md`.
 - X37 (round 8): formulation benchmarks for (ii-a) and (i). Stopped: the symbolic (i) plane unresolved locally.
   `swarm/X37/result.md`.
+- X38 (round 9): I4 as fixed-support certificates on the plane h0 = 3 at stage 11 (M60's core; support from a
+  weighted point lift, 1206 -> 844 columns, line denominators of degree about 1590), three orders on about 1420
+  vertical lines each on the cluster (X38/plane_closure, ~100 core-h), interpolation with an entry-degree bound,
+  resultants, residual on the conic 48 g0 s0 = (g0 - 24)(g0 + 42) closed by one weighted-F4 run per prime.
+  Stopped: done; the plane at stage 11 is decided mod 2147483647 and 2147483629 ([[97c10cc1|(AX)(i) at stage 11 on the
+  plane h0 = 3 (X38)]], CLAIM; one exporter chain); the lines g0 = 6, -12 at stage 10 ([[7773d0ac|(AX)(i) on the lines
+  (3, 6, t), (3, -12, t) (X38)]]). Scope: h0 = 3, stage 11, two primes; not stage 10 on the plane, not other planes,
+  not Q. K65, K67; `swarm/X38/REVIEW.md`.
 - Guard locus h0 = 0: AXh0 (M27, ran in round 7, stage 10, 65521): no answer in 22 h at 70 GB; M31 H9 (stage 9 on
   h0 = 0, 65521 only): H9i timeout at 5 h 33 min, 68 GB, the (ii-a) parts OOM-killed at 128 GB; M51's h0 = 0 core (41
   equations in 12 unknowns): degree-12 wall at 3 GB; census only (M41). s0 = -2h0, g0 = 8h0, 16h0 + g0 = 0 are not
   guards of CORE10 and need no run once it is decided ([[73f54d5f|(AX)(i)]]).
-- Not tried: CORE10's split charts or the weighted order on the cluster; a K65 certificate on a weighted line (measure
-  its size). Leads: `rounds/R9/IDEAS.md` I1 (differentiate along the symmetry line; tried by X39, no smaller form),
-  I2 (stage-10 polynomials in the stage-9 algebra; partly explored), I3 (tangent cone along the symmetric family), I4
-  (generic fibre plus special lines), I5 (stage-9 criterion with a small failure set), I6 (M60's (R1)-(R3)), I20
-  (transport on the stage-9 cover), I23 (h0 = 0 through its stage-7/8 functions), I24 (census of triples and
-  quadruples of the five stage-10 functions); ledger U4, U5, U7, U9-U12 (U1 explained by M63; U3 for CORE10 and U6 by
-  M64).
+- Not tried: CORE10's split charts or the weighted order on the cluster; X38's certificate route at stage 10, on
+  another plane or over F_p(h0); a second exporter on X38's conic. Leads: `rounds/R9/IDEAS.md` I1 (differentiate along
+  the symmetry line; tried by X39, no smaller form), I2 (stage-10 polynomials in the stage-9 algebra; partly
+  explored), I3 (tangent cone along the symmetric family), I4 (generic fibre plus special lines; tried by X38: one
+  plane at stage 11 mod p), I25 (X38's route on further planes), I5 (stage-9 criterion with a small failure set), I6
+  (M60's (R1)-(R3)), I20 (transport on the stage-9 cover), I23 (h0 = 0 through its stage-7/8 functions), I24 (census
+  of triples and quadruples of the five stage-10 functions); ledger U4, U5, U7, U9-U13 (U1 explained by M63; U3 for
+  CORE10 and U6 by M64).
 
 ## (AX)(ii-a) first target (no stage-10 jet with nr2 != 0), mod p and over Q
 
