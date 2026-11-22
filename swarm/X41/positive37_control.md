@@ -1,4 +1,4 @@
-Last updated 2026-11-22 17:07 by X41 (Codex), moving-family assistant
+Last updated 2026-11-22 17:11 by X41 (Codex), moving-family assistant
 
 # A simple conditional stage-11 point at 37
 
@@ -103,3 +103,52 @@ Evidence files: `runs/candidate37_solve.json`,
 `runs/positive37_control.json`, `runs/positive37_control.txt`, and the
 reproducible script `positive37_control.py`. The all-parameter problem
 continues in the parent lane.
+
+## Higher precision control
+
+`hensel37_control.py` performs exact modular Newton steps through 37^2,
+37^4 and 37^8. It solves the four-by-four linear system by scalar Gaussian
+elimination over Z/(37^n), choosing only unit pivots, and explicitly checks
+that every correction is divisible by the previous modulus. At EVERY
+precision all thirteen conditional residuals vanish, and the reconstructed
+normal vector annihilates all 87 original J rows modulo the full modulus.
+There is no precision loss in these direct checks. Every coefficient
+denominator and every evaluated reconstruction denominator is explicitly
+checked to be a 37-unit. The reduced T[3,3,0] row is never specialized.
+
+For modulus 37^8=3512479453921 the four coordinates are
+
+    h  =2180075458285,  g =2307074490441,
+    a2 = 635603861911,  a3=2832183315292.
+
+Complete background and kernel data, guards and Newton corrections are
+in `runs/hensel37_control.json`; the short log is
+`runs/hensel37_control.txt`. The run took 2.15 seconds and less than 75 MB.
+These finite congruences are an exact control of the lifting argument,
+not rational reconstruction of the algebraic coordinates.
+
+## Feasibility of the next quadratic obstruction check
+
+No quadratic exporter has yet been launched at this new seed. Existing
+`algebra_quadratic.py` already obtains the normal quadratic term from two
+independent exporters (M31's QEng and M50's Exporter), and compares ranks
+of J, [J|D_a J v] and their augmentations by Q(v,v). Its stage-10
+two-exporter build at (1,6) took 8.2 seconds, but stage 11 has not been
+timed here. A new targeted driver can use L=11, numeric h=1,g=19 and
+the single F_37-rational kernel above; no number-field or parameter-plane
+solve is needed. The exact original J provides both background and
+parameter derivative columns cheaply by monomial differentiation.
+
+One normalization issue must be handled explicitly: numeric-parameter
+exporters primitive-normalize rows after specialization. Their J and
+Q(v,v) rows can therefore differ from the generic original-J rows by
+nonzero row scalars. Before appending the generic D_(h,g) J v columns,
+match these scalars using the complete linear-in-normal polynomial at
+(h,g)=(1,19), with the background variables still symbolic. Record every
+scalar valuation at 37; an unmatched or nonunit scalar needs a separate
+integral treatment. Differentiating the parameter-dependent row scalar
+introduces a multiple of Jv, which vanishes at the kernel point, so only
+the scalar itself affects the derivative columns. An independent M50
+exporter and scalar Gaussian rank replay should check any obstruction
+claim. Full stage-11 nonlinear exporters are a separately scheduled
+computation; this feasibility inspection does not assert its outcome.

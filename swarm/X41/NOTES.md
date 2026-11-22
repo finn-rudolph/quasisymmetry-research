@@ -1,6 +1,14 @@
-Last updated 2026-11-22 17:09 by X41 (Codex)
+Last updated 2026-11-22 17:18 by X41 (Codex)
 
 Status: RESUMED by explicit user/orchestrator instruction. Turn1 report archived as result_turn1.md; the active target is all-parameter Sigma10 and Gamma11.
+
+## 2026-11-22 17:18: full S9 motion of the constructed nonic cover
+
+- nonic_motion.py gives exact degree9 squarefree specializations and gcd(P,U)=1 at18rationalpairs. Real counts vary:3 at(1,5),1 at(1,6),7 at(1,3),5 at(2,3); both firstpairs areelliptic. Independent SymPy with Python groundarithmetic confirms selectedSturm counts, discriminantsigns, Qirreducibility and two-prime factordegrees. Files nonic_motion.md/.py,runs/nonic_motion.json/.txt;0.08s arithmetic,69MB.
+- Written proof in nonic_motion.md: at(1,6), irreducibledegree9 plus Frobenius types(2)(3) and(5)(2)(2) forces S9 by an elementary block/transposition argument. Good specialization embeds this in the generic arithmetic group, hence arithmeticS9. Opposite real discriminantsigns at(1,5),(1,6) show discriminantnonsquareoverC(h,g); geometricgroup is normalinS9 andcontainsanoddpermutation, hence geometricS9 too. This explains how the NINE CONSTRUCTED backgrounds move as one cover, with everypermutation possible. FullSigma10necessity remainsopen. Structureassistant sanity-check agreesinoutline; formalrefereereviewpending.
+- Atleastone realcollision occurs for h=1,5<g<6; finiteflatness onthatinterval rulesoutescapeina2,a3. E41 remains only a primitive-coordinatechartfactor, not an asserted truebranchdivisor. No explicitbranchdiscriminant expansion computed.
+- Exact Newton control now reaches37^8 for the isolatedstage11resonance. All13residuals andall87originalJrows vanishmodfullmodulus at37^2,37^4,37^8, with all evaluateddenominators37units. Files hensel37_control.py,runs/hensel37_control.json/.txt. This is finiteprecisionverification supporting the alreadywrittenexactHenselproof, not itselfanexactrootcoordinateformula.
+- Fourclusterrequests remainREQ, noSUB/OUT. Original localgeneric10Q_dp stillactive,~54minutes,1.8GBRSS/2.4GBVmPeak, under10500s/default3GB. Two-exporter quadraticcheckatHenselseed isbeingpreparedaslighttargetedwork; source-normalization handling isexplicit.
 
 ## 2026-11-22 17:09: characteristic-zero stage11 resonance and ratio certificate route
 

@@ -1,0 +1,491 @@
+{
+  "updated": "2026-11-22 17:10 by X41 (Codex)",
+  "original_source_sha256": "2c1d48c575cbbf9f62db468c1945f9de3961edac3b19a5a3d9beadaea1c9fb35",
+  "candidate_source_sha256": "092261962af4c98afd2efba5bfd60af926cc96ef7b82bc68eb72512073b7c670",
+  "original_coefficient_count": 66456,
+  "records": [
+    {
+      "exponent": 2,
+      "modulus": 1369,
+      "point": {
+        "h0": 408,
+        "g0": 611,
+        "a2v": 938,
+        "a3v": 514,
+        "a4v": 621,
+        "a5v": 1055,
+        "a6v": 791,
+        "a7v": 1228,
+        "a8v": 0
+      },
+      "normal": {
+        "s0": 1,
+        "s1v": 433,
+        "nr2": 174,
+        "nr3": 877,
+        "s7v": 1112,
+        "ni8": 1075,
+        "nr8": 88,
+        "s6v": 67,
+        "ni7": 1044,
+        "nr7": 801,
+        "s5v": 1110,
+        "ni6": 1151,
+        "nr6": 1147,
+        "s4v": 1009,
+        "ni5": 394,
+        "nr5": 45,
+        "s3v": 569,
+        "ni4": 724,
+        "nr4": 4,
+        "s2v": 508,
+        "ni3": 330,
+        "ni2": 1284
+      },
+      "four_residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "all13_residuals": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "original_nonzero_rows": [],
+      "original_rows_checked": 87,
+      "original_residual_valuation_lower_bound": 2,
+      "reconstruction_denominator_v37": {
+        "a4v": 0,
+        "a5v": 0,
+        "a6v": 0,
+        "a7v": 0,
+        "low": 0,
+        "normal:s7v": 0,
+        "normal:ni8": 0,
+        "normal:nr8": 0,
+        "normal:s6v": 0,
+        "normal:ni7": 0,
+        "normal:nr7": 0,
+        "normal:s5v": 0,
+        "normal:ni6": 0,
+        "normal:nr6": 0,
+        "normal:s4v": 0,
+        "normal:ni5": 0,
+        "normal:nr5": 0,
+        "normal:s3v": 0,
+        "normal:ni4": 0,
+        "normal:nr4": 0,
+        "normal:s2v": 0,
+        "normal:ni3": 0,
+        "normal:ni2": 0
+      },
+      "guards": {
+        "h0": 408,
+        "g0": 611,
+        "g0+8*h0": 1137,
+        "g0+16*h0": 294,
+        "g0-2*h0": 1164,
+        "g0-8*h0": 85,
+        "g0+6*h0": 321,
+        "2*h0-g0": 205,
+        "U": 322,
+        "E41": 1116,
+        "E": 981,
+        "C": 548,
+        "K": 1318
+      },
+      "newton_correction": {
+        "a2v": 444,
+        "a3v": 888,
+        "h0": 962,
+        "g0": 777
+      }
+    },
+    {
+      "exponent": 4,
+      "modulus": 1874161,
+      "point": {
+        "h0": 780738,
+        "g0": 1041051,
+        "a2v": 900371,
+        "a3v": 1814439,
+        "a4v": 1001360,
+        "a5v": 1554870,
+        "a6v": 92514,
+        "a7v": 752809,
+        "a8v": 0
+      },
+      "normal": {
+        "s0": 1,
+        "s1v": 419347,
+        "nr2": 1770291,
+        "nr3": 1783315,
+        "s7v": 299554,
+        "ni8": 1741074,
+        "nr8": 1437538,
+        "s6v": 1727745,
+        "ni7": 73601,
+        "nr7": 783869,
+        "s5v": 432345,
+        "ni6": 866359,
+        "nr6": 288637,
+        "s4v": 1160552,
+        "ni5": 992919,
+        "nr5": 1752365,
+        "s3v": 1861040,
+        "ni4": 125303,
+        "nr4": 1690719,
+        "s2v": 1355818,
+        "ni3": 1127017,
+        "ni2": 655666
+      },
+      "four_residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "all13_residuals": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "original_nonzero_rows": [],
+      "original_rows_checked": 87,
+      "original_residual_valuation_lower_bound": 4,
+      "reconstruction_denominator_v37": {
+        "a4v": 0,
+        "a5v": 0,
+        "a6v": 0,
+        "a7v": 0,
+        "low": 0,
+        "normal:s7v": 0,
+        "normal:ni8": 0,
+        "normal:nr8": 0,
+        "normal:s6v": 0,
+        "normal:ni7": 0,
+        "normal:nr7": 0,
+        "normal:s5v": 0,
+        "normal:ni6": 0,
+        "normal:nr6": 0,
+        "normal:s4v": 0,
+        "normal:ni5": 0,
+        "normal:nr5": 0,
+        "normal:s3v": 0,
+        "normal:ni4": 0,
+        "normal:nr4": 0,
+        "normal:s2v": 0,
+        "normal:ni3": 0,
+        "normal:ni2": 0
+      },
+      "guards": {
+        "h0": 780738,
+        "g0": 1041051,
+        "g0+8*h0": 1664472,
+        "g0+16*h0": 413732,
+        "g0-2*h0": 1353736,
+        "g0-8*h0": 417630,
+        "g0+6*h0": 102996,
+        "2*h0-g0": 520425,
+        "U": 1662288,
+        "E41": 1130541,
+        "E": 536260,
+        "C": 396189,
+        "K": 659807
+      },
+      "newton_correction": {
+        "a2v": 974728,
+        "a3v": 60236,
+        "h0": 1093831,
+        "g0": 833721
+      }
+    },
+    {
+      "exponent": 8,
+      "modulus": 3512479453921,
+      "point": {
+        "h0": 2180075458285,
+        "g0": 2307074490441,
+        "a2v": 635603861911,
+        "a3v": 2832183315292,
+        "a4v": 1450837759646,
+        "a5v": 111722166241,
+        "a6v": 286510581228,
+        "a7v": 2582800768519,
+        "a8v": 0
+      },
+      "normal": {
+        "s0": 1,
+        "s1v": 766397328755,
+        "nr2": 2062105509532,
+        "nr3": 1005618476924,
+        "s7v": 496356847116,
+        "ni8": 957568694965,
+        "nr8": 3282645031385,
+        "s6v": 1243267658637,
+        "ni7": 3220884440015,
+        "nr7": 466305159796,
+        "s5v": 2160878078769,
+        "ni6": 1280135292443,
+        "nr6": 2589356119525,
+        "s4v": 1516499149473,
+        "ni5": 3345069141354,
+        "nr5": 1707311821018,
+        "s3v": 1023348117709,
+        "ni4": 706069666282,
+        "nr4": 3495062692306,
+        "s2v": 3108872741745,
+        "ni3": 559215160358,
+        "ni2": 106899050784
+      },
+      "four_residuals": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "all13_residuals": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "original_nonzero_rows": [],
+      "original_rows_checked": 87,
+      "original_residual_valuation_lower_bound": 8,
+      "reconstruction_denominator_v37": {
+        "a4v": 0,
+        "a5v": 0,
+        "a6v": 0,
+        "a7v": 0,
+        "low": 0,
+        "normal:s7v": 0,
+        "normal:ni8": 0,
+        "normal:nr8": 0,
+        "normal:s6v": 0,
+        "normal:ni7": 0,
+        "normal:nr7": 0,
+        "normal:s5v": 0,
+        "normal:ni6": 0,
+        "normal:nr6": 0,
+        "normal:s4v": 0,
+        "normal:ni5": 0,
+        "normal:nr5": 0,
+        "normal:s3v": 0,
+        "normal:ni4": 0,
+        "normal:nr4": 0,
+        "normal:s2v": 0,
+        "normal:ni3": 0,
+        "normal:ni2": 0
+      },
+      "guards": {
+        "h0": 2180075458285,
+        "g0": 2307074490441,
+        "g0+8*h0": 2185280887116,
+        "g0+16*h0": 2063487283791,
+        "g0-2*h0": 1459403027792,
+        "g0-8*h0": 2428868093766,
+        "g0+6*h0": 1337609424467,
+        "2*h0-g0": 2053076426129,
+        "U": 1992581525073,
+        "E41": 125013291724,
+        "E": 118271340326,
+        "C": 3377549628915,
+        "K": 878335583262
+      },
+      "newton_correction": {
+        "a2v": 2876876492381,
+        "a3v": 680297953068,
+        "h0": 1332404776374,
+        "g0": 1205406004531
+      }
+    }
+  ],
+  "zero_graph_residual_scalar_valuations": [
+    {
+      "labels": [
+        "T[0,0,7]"
+      ],
+      "key": "M",
+      "coefficient_min_v37": 0
+    },
+    {
+      "labels": [
+        "T[0,0,7]"
+      ],
+      "key": "S",
+      "coefficient_min_v37": 0
+    },
+    {
+      "labels": [
+        "T[2,0,5]"
+      ],
+      "key": "M",
+      "coefficient_min_v37": 0
+    },
+    {
+      "labels": [
+        "T[2,0,5]"
+      ],
+      "key": "S",
+      "coefficient_min_v37": 0
+    },
+    {
+      "labels": [
+        "T[2,2,3]",
+        "T[4,2,1]",
+        "D[0,2,5]",
+        "D[4,3,0]"
+      ],
+      "key": "M",
+      "coefficient_min_v37": 0
+    },
+    {
+      "labels": [
+        "T[2,2,3]",
+        "T[4,2,1]",
+        "D[0,2,5]",
+        "D[4,3,0]"
+      ],
+      "key": "S",
+      "coefficient_min_v37": 0
+    },
+    {
+      "labels": [
+        "T[4,0,3]"
+      ],
+      "key": "M",
+      "coefficient_min_v37": 0
+    },
+    {
+      "labels": [
+        "T[4,0,3]"
+      ],
+      "key": "S",
+      "coefficient_min_v37": 0
+    },
+    {
+      "labels": [
+        "T[4,1,2]",
+        "T[6,1,0]"
+      ],
+      "key": "M",
+      "coefficient_min_v37": 0
+    },
+    {
+      "labels": [
+        "T[4,1,2]",
+        "T[6,1,0]"
+      ],
+      "key": "S",
+      "coefficient_min_v37": 0
+    },
+    {
+      "labels": [
+        "D[0,1,6]"
+      ],
+      "key": "M",
+      "coefficient_min_v37": 0
+    },
+    {
+      "labels": [
+        "D[0,1,6]"
+      ],
+      "key": "S",
+      "coefficient_min_v37": 0
+    },
+    {
+      "labels": [
+        "D[0,3,4]",
+        "D[2,3,2]"
+      ],
+      "key": "M",
+      "coefficient_min_v37": 0
+    },
+    {
+      "labels": [
+        "D[0,3,4]",
+        "D[2,3,2]"
+      ],
+      "key": "S",
+      "coefficient_min_v37": 0
+    },
+    {
+      "labels": [
+        "D[2,2,3]"
+      ],
+      "key": "M",
+      "coefficient_min_v37": 0
+    },
+    {
+      "labels": [
+        "D[2,2,3]"
+      ],
+      "key": "S",
+      "coefficient_min_v37": 0
+    },
+    {
+      "labels": [
+        "D[4,1,2]"
+      ],
+      "key": "M",
+      "coefficient_min_v37": 0
+    },
+    {
+      "labels": [
+        "D[4,1,2]"
+      ],
+      "key": "S",
+      "coefficient_min_v37": 0
+    },
+    {
+      "labels": [
+        "D[4,2,1]"
+      ],
+      "key": "M",
+      "coefficient_min_v37": 0
+    },
+    {
+      "labels": [
+        "D[4,2,1]"
+      ],
+      "key": "S",
+      "coefficient_min_v37": 0
+    }
+  ],
+  "valuation_policy": "Every evaluated polynomial coefficient denominator and reconstruction denominator is explicitly checked to be a37-unit. The reduced T333 row is not evaluated. All87 original residuals are checked modulo the full37^n, with no precision loss.",
+  "scope": "Finite exact congruences; no rational reconstruction. Existence of exact characteristic-zero lift follows separately from multivariate Hensel and rational ideal identities.",
+  "elapsed_seconds": 2.1492550373077393,
+  "rss_kb": 74436
+}

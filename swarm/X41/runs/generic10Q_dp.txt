@@ -45,3 +45,12 @@ RUNNING 2520.2 VmPeak:	 1280592 kB VmRSS:	  658868 kB solver_bytes 31
 RUNNING 2580.2 VmPeak:	 1280592 kB VmRSS:	  658868 kB solver_bytes 31
 RUNNING 2640.2 VmPeak:	 1280592 kB VmRSS:	  646580 kB solver_bytes 31
 RUNNING 2700.2 VmPeak:	 1280592 kB VmRSS:	  660916 kB solver_bytes 31
+RUNNING 2760.2 VmPeak:	 1362504 kB VmRSS:	  746932 kB solver_bytes 31
+RUNNING 2820.2 VmPeak:	 1470104 kB VmRSS:	  839380 kB solver_bytes 31
+RUNNING 2880.2 VmPeak:	 1668936 kB VmRSS:	 1053332 kB solver_bytes 31
+RUNNING 2940.2 VmPeak:	 1842332 kB VmRSS:	 1225256 kB solver_bytes 31
+RUNNING 3000.2 VmPeak:	 2008424 kB VmRSS:	 1342144 kB solver_bytes 31
+RUNNING 3060.2 VmPeak:	 2170904 kB VmRSS:	 1554080 kB solver_bytes 31
+RUNNING 3120.2 VmPeak:	 2259880 kB VmRSS:	 1612172 kB solver_bytes 31
+RUNNING 3180.2 VmPeak:	 2278312 kB VmRSS:	 1662864 kB solver_bytes 31
+RUNNING 3240.2 VmPeak:	 2427740 kB VmRSS:	 1776456 kB solver_bytes 31

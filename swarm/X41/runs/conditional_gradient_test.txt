@@ -1,0 +1,7 @@
+DEGREE 0 SHAPE 813 6 MAXRSS_KB 33648
+RESULT {'degree': 0, 'rows': 813, 'unknowns': 4, 'rank_sources': 4, 'rank_augmented': 6, 'both_targets_representable': False} SECONDS 0.128
+DEGREE 1 SHAPE 1050 18 MAXRSS_KB 37896
+RESULT {'degree': 1, 'rows': 1050, 'unknowns': 16, 'rank_sources': 16, 'rank_augmented': 18, 'both_targets_representable': False} SECONDS 0.184
+DEGREE 2 SHAPE 1317 42 MAXRSS_KB 46376
+RESULT {'degree': 2, 'rows': 1317, 'unknowns': 40, 'rank_sources': 40, 'rank_augmented': 42, 'both_targets_representable': False} SECONDS 0.321
+DONE MAXRSS_KB 47904 SECONDS 0.323

@@ -1,0 +1,4 @@
+LIFT37^2 point {'h0': 408, 'g0': 611, 'a2v': 938, 'a3v': 514, 'a4v': 621, 'a5v': 1055, 'a6v': 791, 'a7v': 1228, 'a8v': 0} all13 zero; original87 rows zero; all guards37-units
+LIFT37^4 point {'h0': 780738, 'g0': 1041051, 'a2v': 900371, 'a3v': 1814439, 'a4v': 1001360, 'a5v': 1554870, 'a6v': 92514, 'a7v': 752809, 'a8v': 0} all13 zero; original87 rows zero; all guards37-units
+LIFT37^8 point {'h0': 2180075458285, 'g0': 2307074490441, 'a2v': 635603861911, 'a3v': 2832183315292, 'a4v': 1450837759646, 'a5v': 111722166241, 'a6v': 286510581228, 'a7v': 2582800768519, 'a8v': 0} all13 zero; original87 rows zero; all guards37-units
+DONE seconds 2.15 rss_kb 74436 bytes 10158

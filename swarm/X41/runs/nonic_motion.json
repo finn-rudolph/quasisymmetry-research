@@ -1,0 +1,254 @@
+{
+  "updated": "2026-11-22 17:16 by X41 (Codex)",
+  "source_sha256": "36382419ae84f61c8411a858699a1e587374e961ade2734bdef0f73d4c4bb23a",
+  "rows": [
+    {
+      "h": "1",
+      "g": "6",
+      "degree": 9,
+      "graph_unit": true,
+      "squarefree": true,
+      "real_count_sturm": 1,
+      "elliptic": true,
+      "independent_real_count": 1,
+      "discriminant_sign": 1,
+      "Q_factor_degrees": [
+        [
+          9,
+          1
+        ]
+      ],
+      "coefficients": [
+        "-36029467045746209818681540608",
+        "-9076878440497224499932954624",
+        "-1026161320631869645460078592",
+        "-64792284694911572143767552",
+        "-2448442543316774600835072",
+        "-56493639515104755056640",
+        "-815123201755170471936",
+        "-7587481311636357120",
+        "-42984599634051072",
+        "-123695058124800"
+      ],
+      "modular": [
+        {
+          "p": 65521,
+          "factors": [
+            [
+              "x + 6181",
+              1
+            ],
+            [
+              "x + 6735",
+              1
+            ],
+            [
+              "x + 21551",
+              1
+            ],
+            [
+              "x + 39184",
+              1
+            ],
+            [
+              "x^2 + 2993*x + 42894",
+              1
+            ],
+            [
+              "x^3 + 41341*x^2 + 42807*x + 50934",
+              1
+            ]
+          ],
+          "degrees": [
+            1,
+            1,
+            1,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "p": 65519,
+          "factors": [
+            [
+              "x^2 + 1052*x + 38011",
+              1
+            ],
+            [
+              "x^2 + 17969*x + 34938",
+              1
+            ],
+            [
+              "x^5 + 34042*x^4 + 353*x^3 + 22004*x^2 + 17030*x + 62356",
+              1
+            ]
+          ],
+          "degrees": [
+            2,
+            2,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "h": "1",
+      "g": "19",
+      "degree": 9,
+      "graph_unit": true,
+      "squarefree": true,
+      "real_count_sturm": 1,
+      "elliptic": true
+    },
+    {
+      "h": "1",
+      "g": "3",
+      "degree": 9,
+      "graph_unit": true,
+      "squarefree": true,
+      "real_count_sturm": 7,
+      "elliptic": false,
+      "independent_real_count": 7,
+      "discriminant_sign": -1
+    },
+    {
+      "h": "1",
+      "g": "5",
+      "degree": 9,
+      "graph_unit": true,
+      "squarefree": true,
+      "real_count_sturm": 3,
+      "elliptic": true,
+      "independent_real_count": 3,
+      "discriminant_sign": -1
+    },
+    {
+      "h": "1",
+      "g": "7",
+      "degree": 9,
+      "graph_unit": true,
+      "squarefree": true,
+      "real_count_sturm": 1,
+      "elliptic": true
+    },
+    {
+      "h": "2",
+      "g": "3",
+      "degree": 9,
+      "graph_unit": true,
+      "squarefree": true,
+      "real_count_sturm": 5,
+      "elliptic": false
+    },
+    {
+      "h": "2",
+      "g": "5",
+      "degree": 9,
+      "graph_unit": true,
+      "squarefree": true,
+      "real_count_sturm": 7,
+      "elliptic": false
+    },
+    {
+      "h": "2",
+      "g": "7",
+      "degree": 9,
+      "graph_unit": true,
+      "squarefree": true,
+      "real_count_sturm": 7,
+      "elliptic": false
+    },
+    {
+      "h": "2",
+      "g": "9",
+      "degree": 9,
+      "graph_unit": true,
+      "squarefree": true,
+      "real_count_sturm": 3,
+      "elliptic": true
+    },
+    {
+      "h": "3",
+      "g": "4",
+      "degree": 9,
+      "graph_unit": true,
+      "squarefree": true,
+      "real_count_sturm": 5,
+      "elliptic": false
+    },
+    {
+      "h": "3",
+      "g": "7",
+      "degree": 9,
+      "graph_unit": true,
+      "squarefree": true,
+      "real_count_sturm": 7,
+      "elliptic": false
+    },
+    {
+      "h": "3",
+      "g": "11",
+      "degree": 9,
+      "graph_unit": true,
+      "squarefree": true,
+      "real_count_sturm": 3,
+      "elliptic": false
+    },
+    {
+      "h": "4",
+      "g": "3",
+      "degree": 9,
+      "graph_unit": true,
+      "squarefree": true,
+      "real_count_sturm": 3,
+      "elliptic": false
+    },
+    {
+      "h": "4",
+      "g": "5",
+      "degree": 9,
+      "graph_unit": true,
+      "squarefree": true,
+      "real_count_sturm": 5,
+      "elliptic": false
+    },
+    {
+      "h": "-1",
+      "g": "5",
+      "degree": 9,
+      "graph_unit": true,
+      "squarefree": true,
+      "real_count_sturm": 3,
+      "elliptic": true
+    },
+    {
+      "h": "-2",
+      "g": "3",
+      "degree": 9,
+      "graph_unit": true,
+      "squarefree": true,
+      "real_count_sturm": 3,
+      "elliptic": true
+    },
+    {
+      "h": "1/2",
+      "g": "3",
+      "degree": 9,
+      "graph_unit": true,
+      "squarefree": true,
+      "real_count_sturm": 1,
+      "elliptic": true
+    },
+    {
+      "h": "3/2",
+      "g": "5",
+      "degree": 9,
+      "graph_unit": true,
+      "squarefree": true,
+      "real_count_sturm": 5,
+      "elliptic": false
+    }
+  ],
+  "scope": "Exact root counts and factor tests for conditional nonic; full necessity remains separate."
+}

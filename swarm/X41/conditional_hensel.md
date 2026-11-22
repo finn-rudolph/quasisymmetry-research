@@ -1,8 +1,8 @@
-Last updated 2026-11-22 17:05 by X41 (Codex), structural assistant
+Last updated 2026-11-22 17:09 by X41 (Codex), structural assistant
 
-# Removing the graph guard and lifting an isolated conditional resonance
+# An algebraic stage-11 resonance from Hensel lifting
 
-Evidence: written exact argument, unrefereed. The finite-flat and graph identities used below have the independent internal audit in `conditional_audit.md`. This note proves implications; it does not assert that the proposed modulo-37 root or Jacobian test has passed. Necessity of the candidate low-normal formulas for every resonance is not assumed or proved.
+Evidence: exact construction with a complete written argument, unrefereed. The finite-flat and graph identities have the independent internal audit in `conditional_audit.md`; the successful finite-field seed, direct original-J control and scalar certificate evaluations are recorded in `positive37_control.md` and `runs/positive37_control.json`. Section 7 proves existence of an algebraic stage-11 resonance and its local isolation after fixing the free top tail. Necessity of the candidate low-normal formulas on every background is not assumed or proved.
 
 ## 1. Rings and exact hypotheses
 
@@ -85,7 +85,7 @@ Thus xi itself is an algebraic point, with a chosen embedding K -> Q_p. This is 
 
 The isolation statement is limited to the conditional four-coordinate incidence scheme, where the low-normal formulas have already been imposed and the affine background variables reconstructed. It does not prove isolation in the full normalized jet scheme, because necessity of those low formulas is still open. Any known free top-tail coordinate must also be fixed or quotiented before calling the reconstructed jet point isolated. Nor does this argument by itself prove that its parameter pair is isolated in the projection of the full resonance scheme. A p-adic embedding does not prove the existence of a real embedding or a real resonance.
 
-## 6. Return to the original normalized Jacobian and the proposed p=37 test
+## 6. Return to the original normalized Jacobian and the p=37 seed
 
 Assume the exact high-normal and affine reconstruction identities of the conditional presentation on D!=0. At the algebraic point above, reconstruct the background coefficients, the low normal coordinates from their candidate formulas, and the remaining normal coordinates from the saved affine pivots. All denominators are nonzero in K. These identities imply the ORIGINAL stage-11 normalized Jacobian equations
 
@@ -93,9 +93,28 @@ Assume the exact high-normal and affine reconstruction identities of the conditi
 
 The normalization makes v nonzero. This is an actual characteristic-zero resonance constructed inside the conditional family, regardless of whether that family is complete. It is not a nonsymmetric solution of the nonlinear jet equations or a solution of the original equilibrium problem.
 
-For the proposed p=37 residue parameters hbar=1,gbar=19, the parameter factors are already nonzero:
+The exact finite-field seed and all control data are in `positive37_control.md`. In variable order (X,Y,h,g), the seed is
 
-    (h,g,g+8h,g+16h,g-2h,g-8h)=(1,19,27,35,17,11) mod 37,
-    6h+g=25 mod 37,  2h-g=20 mod 37.
+    xbar=(13,33,1,19) in F_37^4.
 
-The missing hypotheses are an exact residue pair (Xbar,Ybar), simultaneous vanishing of the four chosen integer polynomials, and the nonzero 4-by-4 Jacobian determinant. This note does not assert those tests passed. If they do pass, and the precise polynomial/reconstruction identities are retained as above, the result is a Hensel certificate for an algebraic conditional stage-11 resonance. No E41 guard and no good-reduction claim for the original high-normal elimination are needed.
+The control verifies simultaneous vanishing of the four core equations and all thirteen residuals, a unit square Jacobian determinant, nonvanishing of all required parameter guards, and nonvanishing of C,E,K. It also directly checks all 87 rows of the reconstructed original J11 over F_37 and their ranks. Those original-J modular checks are additional controls; the characteristic-zero existence proof uses Hensel followed by the exact rational reconstruction identities, not an unsupported good-reduction inference.
+
+For a separate hand check of the small determinant reported in the control, elimination in its displayed four-by-four matrix gives first pivots 10 and 11 and the remaining two-by-two matrix [[12,7],[31,20]]. Thus its determinant is 10*11*(12*20-7*31)=14 modulo 37, as reported.
+
+## 7. Actual existence and local full-incidence theorem
+
+**Theorem (exact construction, written proof unrefereed).** There is a number field K with an embedding into Q_37 and a characteristic-zero normalized stage-11 resonance over K on the original guarded parameter chart. Its chosen p-adic embedding has
+
+    (a2,a3,h,g) congruent to (13,33,1,19) modulo 37.
+
+After fixing the free top-tail coordinate a8=0, this point is reduced and isolated in the FULL normalized incidence scheme, including variable h and g. In particular the characteristic-zero normalized stage-11 failure set is nonempty over Qbar. This theorem does not assert a real point or that h=1,g=19 as exact characteristic-zero numbers.
+
+**Proof.** The exact control establishes all hypotheses of Section 3 with p=37. Hensel therefore gives xi in Z_37^4. Sections 2-4 show that it satisfies all thirteen conditional equations over Q_37. Section 5 proves that its coordinates generate a number field K and that the conditional incidence is reduced and isolated at this point. The reconstruction identities then give a background jet and a nonzero normalized vector v over K satisfying the original J11*v=0 with v_s0=1, as explained in Section 6.
+
+It remains to upgrade conditional isolation to the full normalized incidence. The scalar control establishes that C and E are nonzero at the residue seed and have valid integral representatives there. They therefore remain nonzero at xi. On D*C*E!=0, the exact four-operation certificate of `runs/offset_linear_certificate.json.gz` expresses two independent linear forms in (u1,u2) as combinations of the FULL shifted equations. Their determinant is a nonzero rational multiple of h^2*g*(8h+g)*C*E. Inverting this determinant puts u1 and u2 themselves in that full ideal. The original linear u3 equation has invertible coefficient proportional to (8h+g)*C, so u3 also belongs to the full ideal.
+
+Consequently imposing the three candidate low-normal formulas adds no equations to the localized full ideal: they already belong to it. The previously checked high-normal and affine background eliminations are triangular coordinate eliminations with invertible pivots on D!=0. Hence, with the free a8 fixed, the full normalized incidence and the conditional thirteen-equation incidence are scheme-theoretically identical in a neighborhood of xi. The latter is reduced and zero-dimensional by the square-Jacobian argument. This proves the claimed local full-incidence isolation. The independent C*K chart recorded in `runs/offset11_linear_certificate.json.gz` is also valid at the seed, but the C*E certificate alone suffices. QED.
+
+The top-tail product described in `structural_analysis.md` Section 7 explains the qualification about a8. Restoring that free coordinate restores the corresponding smooth one-dimensional local product; it is not an isolated point of the unquotiented incidence scheme.
+
+This theorem establishes a local incidence component and its single parameter image. It does not prove global finiteness of Gamma11, classify its other points, or rule out a different incidence component whose projection passes through the same parameter pair. The remaining global necessity and parameter-stratum questions are unchanged.

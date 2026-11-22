@@ -1,0 +1,30 @@
+{
+  "updated": "2026-11-22 17:15 by X41 (Codex)",
+  "records": [
+    {
+      "degree": 0,
+      "rows": 813,
+      "unknowns": 4,
+      "rank_sources": 4,
+      "rank_augmented": 6,
+      "both_targets_representable": false
+    },
+    {
+      "degree": 1,
+      "rows": 1050,
+      "unknowns": 16,
+      "rank_sources": 16,
+      "rank_augmented": 18,
+      "both_targets_representable": false
+    },
+    {
+      "degree": 2,
+      "rows": 1317,
+      "unknowns": 40,
+      "rank_sources": 40,
+      "rank_augmented": 42,
+      "both_targets_representable": false
+    }
+  ],
+  "scope": "Only polynomial coefficients of bounded TOTAL degree in A,r,z; failure does not rule out rational or higher-degree gradient identities."
+}
