@@ -1,4 +1,4 @@
-Last updated 2026-11-22 13:37 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-22 13:42 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -25,8 +25,10 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
 - Paused: M61 until M61/IIA10W answers (29972585 at 65521, latest about 14:00 EST 22 Nov; 29972586 at 65519, latest
   about 01:00 EST 23 Nov); then resume M61 (SendMessage or a fresh lane from `swarm/M61/NOTES.md`; its logs now go to
   `rounds/R10/cluster_out/M61_IIA10W/`, not R9's), then its referee (it also enters M61's new ideas in R10 from I34).
-- Watcher restarted 10:12 on R10's bulletin (`WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-'`);
-  restart it after every notification while jobs run.
+- Cluster: M67/CENQ (quadruple census at 15 primes, 30083360-30083376; the user's go 13:40) and M61/IIA10W run.
+  Watcher: `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]'` (the prep job and the
+  sentinel M67-cenqdone are watched); restart it after every notification. When CENQ is done: OUT rows via
+  cluster_out.py, then a cluster-result check (Opus xhigh) before anything changes the graph or IDEAS U5/I24.
 - Round 10 (understanding first, aimed at (i) on Z): prior-art checks M68, M69, X41 done, none launched (M68: monodromy
   S_536, Z's container is pi(E_T); M69: conic an artefact; X41: local only, re-aimed brief kept). Running: lane M70
   (E_T as the container of (i)'s failure set; Opus max, cores 4-7; launched 12:45). Cluster requests as it needs them
