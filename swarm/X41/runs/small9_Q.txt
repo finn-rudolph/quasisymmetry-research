@@ -1,0 +1,4 @@
+input 8ce082811ff2658f732176bcb44cbc28f0b65603fe5f6e307e0787ea7661ed04 nvar 7 nrows 12
+seconds 3.7249108469986822 rss 36948 ok True reason  unit False vdim None
+basis elements 126 max chars 93970
+Singular verifier input written NOT RUN /home/d92/Code/mhd/swarm/X41/runs/small_L9_p0_h1_g6.sing

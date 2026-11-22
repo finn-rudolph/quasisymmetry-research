@@ -1,0 +1,18 @@
+saved J sha256 2ba251368c3ba6576f12f1267be93f8ad6c7f0bddcdc0b8d052e079833351045
+e50 sha256 9fbc32a2e5618afbac4db05857cce49768341810bef124c5297a7d785197dae7
+check script sha256 99a8076a6c8e5e9ffa02f34537022b555d3edcc9be9c47a94b24ec7e27536e3f
+e50 Cartesian raw built 1.66 seconds
+independent c-jet pivots [(5, 'u5_0', 'T[0,1,0]', '2880'), (5, 'v5_0', 'T[0,0,1]', '62639'), (6, 'u5_1', 'T[1,1,0]', '2880'), (6, 'v5_1', 'T[1,0,1]', '62639'), (7, 'u5_2', 'T[0,3,0]', '63839'), (7, 'v5_2', 'T[0,2,1]', '3600'), (7, 'u7_0', 'T[0,1,2]', '30959'), (7, 'v7_0', 'T[2,0,1]', '17135'), (8, 'u5_3', 'T[1,3,0]', '60479'), (8, 'v5_3', 'T[1,2,1]', '10800'), (8, 'u7_1', 'T[1,1,2]', '30959'), (8, 'v7_1', 'T[3,0,1]', '49391'), (9, 'u5_4', 'T[0,3,2]', '62639'), (9, 'v5_4', 'T[0,4,1]', '61919'), (9, 'u7_2', 'T[0,5,0]', '6804'), (9, 'v7_2', 'T[4,0,1]', '51407'), (9, 'u9_0', 'T[0,1,4]', '18483'), (9, 'v9_0', 'T[2,2,1]', '701'), (10, 'u5_5', 'T[1,3,2]', '51119'), (10, 'v5_5', 'T[1,4,1]', '47519'), (10, 'u7_3', 'T[1,5,0]', '20412'), (10, 'v7_3', 'T[5,0,1]', '43948'), (10, 'u9_1', 'T[1,1,4]', '18483'), (10, 'v9_1', 'D[3,3,0]', '14404')]
+e50 eliminated 2.85 seconds
+Exact polynomial top-tail flow identity VERIFIED over F_p
+POINT generic p 65519 h,g 1 6 a [1, 2, 3, 4, 5, 6]
+ stage 5 ranks(qexp,e50,joint) (1, 1, 1) AGREE
+ stage 6 ranks(qexp,e50,joint) (2, 2, 2) AGREE
+ stage 7 ranks(qexp,e50,joint) (6, 6, 6) AGREE
+ stage 8 ranks(qexp,e50,joint) (10, 10, 10) AGREE
+ stage 9 ranks(qexp,e50,joint) (16, 16, 16) AGREE
+ stage 10 ranks(qexp,e50,joint) (19, 19, 19) AGREE
+ final rank without s0 18 of 18
+ negative control extra s0 equation REJECTED
+dump sha256 b917817f482905177e47c86a8e047d7631dd68a63a212d91b7746469aa652c74
+ALL CUMULATIVE ROW SPACES AGREE; seconds 3.75

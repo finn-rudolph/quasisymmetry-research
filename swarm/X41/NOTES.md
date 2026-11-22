@@ -1,4 +1,4 @@
-Last updated 2026-11-22 15:31 by X41 (Codex)
+Last updated 2026-11-22 15:45 by X41 (Codex)
 
 Status: active; reading required sources and preparing exact structural elimination of the normal linearisation.
 
@@ -47,3 +47,12 @@ Complete required reading; inspect saved J schema and prior scripts; derive exac
 - Therefore isolated a7 zeros of intrinsic quadratic/higher obstruction at fixed lower background are impossible at stage10. This corrects the brief's proposed a7 tuning. The h=0 case remains separate.
 - At the four modular resonances, exact free-tail product plus rank Da=5 proves the fixed-parameter resonance scheme locally smooth (dimension1); the quadratic local lemma then excludes all nonsymmetric formal arcs there, not merely arcs with a-a*=O(s0). Moving h,g still requires total-space smoothness.
 - Module inversion over Q at (1,6) reached G=identity and verified A*TT=I, but its nonminimal lift produced a residual GB timeout at180s (runs/module9_1_6.txt). Next: bounded-degree coefficient linear algebra (bounded_inverse.py), retaining every normal coefficient variable including a5.
+
+## 2026-11-22 15:45: characteristic-zero construction and stage-11 mechanism
+
+- small_msolve.py at (1,6) over Q returned a degree9 stage10 basis in0.15s, and unit stage11 basis in0.04s (solver results CLAIM). At (3,5), stage10 degree9 again. Stage9 raw GB was huge; its oversized output was removed after recording regeneration hashes. No inference of all-parameter validity.
+- shape_check.py turns the degree9 shape into an EXACT CONSTRUCTION: all55 original J10 rows vanish modulo an irreducible squarefree P(T) of degree9, T=a6. Thus nine distinct resonant backgrounds over Qbar, with exactly ONE real one by exact Sturm count. a6 of the real one is in (5530107.995947315,5530107.995948136); exact rational interval in runs/shape_1_6.json. This does not yet prove completeness of the nine.
+- New stage11 mechanism, exact: after retaining a7 as an indeterminate, every reduced stage11 row is affine in a7. The 2x2 compatibility minor for T[0,0,7] and D[0,0,7] is coprime to P. These two newly available level7 rows alone exclude every a7 over all nine constructed backgrounds (a8 free). runs/shape_check.txt and shape_1_6.json.
+- algebra_quadratic.py covers ALL factors of P mod65521 (degrees1,1,1,1,2,3), with good denominators. Both independent exporters qexp/e50 give J, [J|DaJv], [J|DaJv|Q] ranks18,23,24, and their augmented row spaces agree. Saved minors: runs/algebra_quadratic_p65521.json. This is a finite-algebra certificate, not sampling.
+- structural_analysis.md Sec8 proves finite-algebra rank lifting: for monic P integral at p and matrices with p-unit denominators, rank bounds at every modular factor lift to all characteristic-zero roots (finite module + Nakayama). Together with exact Jv=0 and the free-tail upper bound23, this supplies the rank hypotheses for local rigidity at the nine Qbar points. A second prime and standalone theorem writeup are next.
+- Bounded left inverse over Q at (1,6) exists at multiplier degree5 (degree<=4 inconsistent), checked by exact polynomial multiplication. Compact certificate runs/bounded_inverse_certificate.json.gz (266kB); oversized residuals removed with hashes in bounded_artifacts.txt. This proves the ii-half injective at every background on this fixed parameter pair, relative to the exact guarded reduction.

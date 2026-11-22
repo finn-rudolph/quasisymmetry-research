@@ -1,0 +1,8 @@
+#Reduced Groebner basis data
+#---
+#field characteristic: 0
+#variable order:       vs1, vr2, vr3, a2v, a3v, a4v, a5v, a6v, a7v
+#monomial order:       graded reverse lexicographical
+#length of basis:      1 element
+#---
+[1]:

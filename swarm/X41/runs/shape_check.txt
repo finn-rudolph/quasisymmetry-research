@@ -1,0 +1,14 @@
+INPUT HASHES {'shape': '39536fcaa96fccb824c3a2ac05f5740f747bff3db26683b7840f215036475892', 'reduced': 'dd234f44f2ead47d48d944d43bd443ee069c7d82f8114eccc9a17783de4669d7', 'J10': '2ba251368c3ba6576f12f1267be93f8ad6c7f0bddcdc0b8d052e079833351045', 'J11': '2c1d48c575cbbf9f62db468c1945f9de3961edac3b19a5a3d9beadaea1c9fb35'}
+SHAPE degree 9 squarefree True
+Q factor degrees/multiplicities [(9, 1)]
+EXACT REAL ROOT COUNT by Sturm 1
+real a6 isolating intervals (decimal display; exact endpoints saved) [(5530107.995947315, 5530107.995948136, 1)]
+reconstructed normal coordinates 22 seconds 0.78
+ORIGINAL J10 rows 55 nonzero 0 seconds 1.45
+ORIGINAL J11 rows 87 nonzero 11 seconds 3.46
+fixed a7=a8=0 stage11 residual gcd degree 0
+ALL a7 affine stage11 test: rows 29 gcd degree 0 EXCLUDED
+tail witnesses [('minor', (0, 12), 0)]
+OUTPUT /home/d92/Code/mhd/swarm/X41/runs/shape_1_6.json bytes 431833 sha256 fe828e988ced1b31a0e103dcab53b5a0bb56b6dd917fba1fd603918fce67df10
+DONE seconds 4.61
+[sw] 12 min since your last sync: update swarm/X41/NOTES.md, then run  swarm/sw sync X41 <TAG> "..."

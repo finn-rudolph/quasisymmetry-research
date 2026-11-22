@@ -1,0 +1,10 @@
+shape sha256 fe828e988ced1b31a0e103dcab53b5a0bb56b6dd917fba1fd603918fce67df10
+two exporters built seconds 7.706
+factor degree 1 ranks [18, 23, 24, 18, 23, 24, 24] CHECKED
+factor degree 1 ranks [18, 23, 24, 18, 23, 24, 24] CHECKED
+factor degree 1 ranks [18, 23, 24, 18, 23, 24, 24] CHECKED
+factor degree 1 ranks [18, 23, 24, 18, 23, 24, 24] CHECKED
+factor degree 2 ranks [18, 23, 24, 18, 23, 24, 24] CHECKED
+factor degree 3 ranks [18, 23, 24, 18, 23, 24, 24] CHECKED
+ALL NINE roots covered; good denominators; certificate 99431ac2c74f36aeda85f4ab208c93e347e3da8314044b2ee0803763f08b9414 seconds 11.095
+[sw] 13 min since your last sync: update swarm/X41/NOTES.md, then run  swarm/sw sync X41 <TAG> "..."

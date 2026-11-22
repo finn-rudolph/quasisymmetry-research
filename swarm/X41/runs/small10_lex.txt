@@ -1,0 +1,7 @@
+// ** G is no standard basis
+input remainder 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+// ** G is no standard basis
+LEX DIM 0 MULT 9
+
+
+exit 0 elapsed 0.1549997329711914

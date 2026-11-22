@@ -1,0 +1,2 @@
+input b3baf9239754da30f1163b5c304255503e2fc22f4eb7500058e7260b0a09b7e1 nvar 9 nrows 56
+seconds 0.04184738099866081 rss 36820 ok True reason  unit True vdim 0

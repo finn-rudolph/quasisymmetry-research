@@ -10,8 +10,21 @@ coefficient system 101 x 60 with 3 RHS; nonzeros 1005
 ranks A,augmented 35 38 consistent False RREF seconds 0.002
 TRY MULTIPLIER DEGREE 2
 coefficient system 232 x 180 with 3 RHS; nonzeros 3015
-ranks A,augmented 105 108 consistent False RREF seconds 0.014
+ranks A,augmented 105 108 consistent False RREF seconds 0.019
 TRY MULTIPLIER DEGREE 3
 coefficient system 447 x 420 with 3 RHS; nonzeros 7035
-ranks A,augmented 245 248 consistent False RREF seconds 0.102
-NO BOUNDED INVERSE through degree 3 ; this is a support bound, not nonexistence of a polynomial inverse
+ranks A,augmented 245 248 consistent False RREF seconds 0.14
+TRY MULTIPLIER DEGREE 4
+coefficient system 772 x 840 with 3 RHS; nonzeros 14070
+ranks A,augmented 490 493 consistent False RREF seconds 0.79
+TRY MULTIPLIER DEGREE 5
+coefficient system 1236 x 1512 with 3 RHS; nonzeros 25326
+ranks A,augmented 878 878 consistent True RREF seconds 123.348
+L*A=I VERIFIED by exact polynomial multiplication
+negative control L[0,0]+=1 REJECTED
+normal solution term counts [130, 130, 130]
+wrote /home/d92/Code/mhd/swarm/X41/runs/bounded_1_6.json.gz bytes 8216413 sha256 dfffc84999f120dbed7b361dd21fb54d1987ac48134455f3b44449a484b3e542
+emitted NOT RUN /home/d92/Code/mhd/swarm/X41/runs/bounded_1_6_L9.sing variables ['a2v', 'a3v', 'a4v', 'a5v'] rows 12
+emitted NOT RUN /home/d92/Code/mhd/swarm/X41/runs/bounded_1_6_L10.sing variables ['a2v', 'a3v', 'a4v', 'a5v', 'a6v'] rows 27
+emitted NOT RUN /home/d92/Code/mhd/swarm/X41/runs/bounded_1_6_L11.sing variables ['a2v', 'a3v', 'a4v', 'a5v', 'a6v', 'a7v'] rows 56
+DONE seconds 133.232
