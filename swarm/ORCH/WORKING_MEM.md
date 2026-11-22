@@ -1,4 +1,4 @@
-Last updated 2026-11-21 18:11 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-21 19:14 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -30,10 +30,9 @@ full `render`); lessons: `knowledge/INDEX.md`; round 8's record: `rounds/R8/RESU
   identity for the (AX0) pipelines, Opus, short). The user asked whether the X38 plane decides (i): no (one plane,
   stage 11, mod p; no route to all parameters); recommended letting the running steps finish, no all-parameter
   campaign on this route.
-- X38: the closure residual (degree 2318) is 2317 genuine common points of the three certificates, all on the conic
-  48 g s = (g - 24)(g + 42) of h = 3 (i.e. 16 h g s = (g - 8h)(g + 14h)); the plane is OPEN until (i) holds on the
-  conic. The user (18:00, "resume") : X38 resumed 18:03 (`swarm/.state/X38.resume_msg3.txt`) for a local weighted run
-  on the conic at the certificate primes; then referee X38.
+- X38 ended 19:13 (four turns): D1, plane h0 = 3 at nominal stage 11 closed mod 2147483647 and 2147483629 (CLAIM,
+  one exporter; the residual conic 48 g s = (g - 24)(g + 42), i.e. 16 h g s = (g - 8h)(g + 14h), closed by [1]).
+  Referee with the campaign's cluster-result check (Opus xhigh, cores 8-11) running since 19:14.
 - X39 and M64 refereed and committed (0c4cf23). M61/IIA10W running (65519: 4 h 47 at 18:03, 36.9 GB; 65521 restarted
   14:40; caps about 12:40 and 14:00 on 22 Nov); watcher running (`WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3|
   M41-CEN3| X38-'`).
