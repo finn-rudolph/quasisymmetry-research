@@ -1,0 +1,7 @@
+H0_POLE s7v h_order 4 N0terms 19 remainder_terms 0 degreeX -1 zero True
+H0_POLE ni8 h_order 4 N0terms 19 remainder_terms 0 degreeX -1 zero True
+H0_POLE nr8 h_order 3 N0terms 19 remainder_terms 0 degreeX -1 zero True
+H0_POLE s6v h_order 2 N0terms 19 remainder_terms 0 degreeX -1 zero True
+H0_POLE ni7 h_order 2 N0terms 19 remainder_terms 0 degreeX -1 zero True
+H0_POLE nr7 h_order 1 N0terms 19 remainder_terms 0 degreeX -1 zero True
+DONE candidate_h0_poles.json bytes 20124 seconds 0.213 rss 35364

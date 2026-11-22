@@ -27,10 +27,12 @@ POLY b_at_xe terms 3 degrees (6, 0, 0, 0)
 FACTORS b_at_xe [('314876*h0^4 + 9833*h0^2 - 207', 1), ('h0', 2)]
 POLY c_at_xe terms 5 degrees (11, 0, 0, 0)
 FACTORS c_at_xe [('38064000252*h0^8 + 857191440*h0^6 - 142015345*h0^4 + 966666*h0^2 + 9055', 1), ('h0', 3)]
+POLY f_at_xe terms 4 degrees (9, 0, 0, 0)
+FACTORS f_at_xe [('1912012484*h0^6 + 91883829*h0^4 - 550363*h0^2 - 16552', 1), ('h0', 3)]
 POLY simple_test_at_xe terms 5 degrees (12, 0, 0, 0)
 FACTORS simple_test_at_xe [('3888627431152*h0^8 - 75457728016*h0^6 - 15750211733*h0^4 + 66240447*h0^2 + 2286320', 1), ('h0', 4)]
 POLY R7_monic_mod_Delta terms 15 degrees (3, 0, 7, 0)
 GCD infinity c_at_e_root_numerator h0^4
 GCD infinity R_simple_spurious_test h0^4
 GCD infinity delta_graph_bc h0^4
-DONE seconds 0.054 rss 34896
+DONE seconds 0.071 rss 34980

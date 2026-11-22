@@ -1,0 +1,14 @@
+{
+  "updated": "2026-11-22 17:33 by X41 (Codex)",
+  "passed": true,
+  "seconds": 14.170772547993693,
+  "sources": {
+    "conditional_macaulay.json.gz": "11caccfe46ca95e3b19ea0d326158a7b9d5da7aecae39ce799e53b67f5991bb9",
+    "macaulay_degree.json.gz": "0b885bdf41a11a35db07d38a91cbf145145057ab15de432530e421d5e02a684a",
+    "macaulay_pencil_r6.json.gz": "05a75a232f209d2bc45cdd61767ed73ad831154f5b9a6b173d36faef8bc4fd10",
+    "macaulay_pencil_z1.json.gz": "4a1dc7210fb02aedf8f2907d2e820a91e65fdc3729f5ecded351ac0f4ae6a6ce"
+  },
+  "script_sha256": "2df6d40dbd5d782082179f128db3e124b5e0425a089c1cc108e8b14320b38fbd",
+  "solver_log_sha256": "a9933cc4e4891d7736bce907bdfc754db83dedc4de4dbc74cc759295c5afc009",
+  "scope": "Independent Singular checks of two polynomial leading-kernel identities, independence, all four exact univariate determinant pencils, their gcds and fault injection. No GB."
+}

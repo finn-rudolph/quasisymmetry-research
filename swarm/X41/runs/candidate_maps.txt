@@ -1,0 +1,19 @@
+MAP {'variable': 's7v', 'stage': 11, 'label': 'D[2,0,5]', 'numerator_terms': 749, 'denominator': 'h0^4*g0^7', 'denominator_factors': [('h0', 4), ('g0', 7)]} seconds 0.134 rss 40012
+MAP {'variable': 'ni8', 'stage': 11, 'label': 'D[4,0,3]', 'numerator_terms': 749, 'denominator': 'h0^4*g0^7', 'denominator_factors': [('h0', 4), ('g0', 7)]} seconds 0.226 rss 40012
+MAP {'variable': 'nr8', 'stage': 11, 'label': 'D[2,1,4]', 'numerator_terms': 512, 'denominator': 'h0^3*g0^6', 'denominator_factors': [('h0', 3), ('g0', 6)]} seconds 0.294 rss 40012
+MAP {'variable': 's6v', 'stage': 10, 'label': 'D[1,0,5]', 'numerator_terms': 416, 'denominator': 'h0^2*g0^6', 'denominator_factors': [('h0', 2), ('g0', 6)]} seconds 0.349 rss 40012
+MAP {'variable': 'ni7', 'stage': 10, 'label': 'D[5,0,1]', 'numerator_terms': 416, 'denominator': 'h0^2*g0^6', 'denominator_factors': [('h0', 2), ('g0', 6)]} seconds 0.398 rss 40012
+MAP {'variable': 'nr7', 'stage': 10, 'label': 'D[1,1,4]', 'numerator_terms': 271, 'denominator': 'h0*g0^5', 'denominator_factors': [('h0', 1), ('g0', 5)]} seconds 0.432 rss 40012
+MAP {'variable': 's5v', 'stage': 9, 'label': 'D[4,0,1]', 'numerator_terms': 218, 'denominator': 'g0^5', 'denominator_factors': [('g0', 5)]} seconds 0.46 rss 40012
+MAP {'variable': 'ni6', 'stage': 9, 'label': 'D[2,0,3]', 'numerator_terms': 218, 'denominator': 'g0^5', 'denominator_factors': [('g0', 5)]} seconds 0.484 rss 40012
+MAP {'variable': 'nr6', 'stage': 9, 'label': 'T[0,0,5]', 'numerator_terms': 140, 'denominator': 'g0^4', 'denominator_factors': [('g0', 4)]} seconds 0.5 rss 40012
+MAP {'variable': 's4v', 'stage': 8, 'label': 'D[3,0,1]', 'numerator_terms': 118, 'denominator': 'g0^4', 'denominator_factors': [('g0', 4)]} seconds 0.512 rss 40012
+MAP {'variable': 'ni5', 'stage': 8, 'label': 'D[1,0,3]', 'numerator_terms': 118, 'denominator': 'g0^4', 'denominator_factors': [('g0', 4)]} seconds 0.524 rss 40012
+MAP {'variable': 'nr5', 'stage': 8, 'label': 'T[1,0,3]', 'numerator_terms': 70, 'denominator': 'g0^3', 'denominator_factors': [('g0', 3)]} seconds 0.531 rss 40012
+MAP {'variable': 's3v', 'stage': 7, 'label': 'D[0,0,3]', 'numerator_terms': 57, 'denominator': 'g0^3', 'denominator_factors': [('g0', 3)]} seconds 0.536 rss 40012
+MAP {'variable': 'ni4', 'stage': 7, 'label': 'D[2,0,1]', 'numerator_terms': 57, 'denominator': 'g0^3', 'denominator_factors': [('g0', 3)]} seconds 0.541 rss 40012
+MAP {'variable': 'nr4', 'stage': 7, 'label': 'T[0,0,3]', 'numerator_terms': 30, 'denominator': 'g0^2', 'denominator_factors': [('g0', 2)]} seconds 0.543 rss 40012
+MAP {'variable': 's2v', 'stage': 7, 'label': 'T[2,1,0]', 'numerator_terms': 23, 'denominator': 'g0^2', 'denominator_factors': [('g0', 2)]} seconds 0.545 rss 40012
+MAP {'variable': 'ni3', 'stage': 6, 'label': 'D[1,0,1]', 'numerator_terms': 23, 'denominator': 'g0^2', 'denominator_factors': [('g0', 2)]} seconds 0.547 rss 40012
+MAP {'variable': 'ni2', 'stage': 5, 'label': 'D[0,0,1]', 'numerator_terms': 7, 'denominator': 'g0', 'denominator_factors': [('g0', 1)]} seconds 0.548 rss 40012
+DONE candidate_maps.json bytes 125035 complete True background-products 7 coefficient-images 95

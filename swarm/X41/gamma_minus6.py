@@ -1,4 +1,4 @@
-# Last updated 2026-11-22 17:23 by X41 (Codex), structural assistant
+# Last updated 2026-11-22 17:29 by X41 (Codex), structural assistant
 """Light exact norms for the conditional stage11 family at g=-6h; no GB."""
 import gzip,json,subprocess,time,resource
 from pathlib import Path
@@ -45,13 +45,19 @@ for label in ['D[0,0,7]','D[6,0,1]']:
     source=next(r['poly'] for r in p['residual'] if r['stage']==11 and r['label']==label)
     HH=transform(source,18);N=clear_substitution(HH,1,b,cc,c);q,r=divmod_A(N,P)
     assert N==q*P+r
+    hc=coeff(HH,1);dy=len(hc)-1;T=zero
+    for j in range(1,dy+1):
+        for k in range(j):T+=hc[j]*b**(dy-j)*(b*B)**(j-1-k)*(-cc)**k
+    assert b**dy*HH-N==F*T
     print('BEGIN',label,'raw terms',len(HH),'Nterms',len(N),'remainder terms',len(r),
           'degrees',r.degrees(),'seconds',round(time.time()-start,3),flush=True)
     norm=P.resultant(r,'A')
     assert norm and not any(norm.degrees()[:2])
     print('NORM',label,'degreez',norm.degrees()[2],'terms',len(norm),
           'seconds',round(time.time()-start,3),'rss',resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,flush=True)
-    rows.append({'label':label,'H':str(HH),'N':str(N),'quotient':str(q),'remainder':str(r),'norm':str(norm)})
+    rows.append({'label':label,'H':str(HH),'N':str(N),'quotient':str(q),'remainder':str(r),'norm':str(norm),
+                 'B_degree':dy,'denominator_clearing_quotient':str(T),
+                 'identity':'b^B_degree*H-N = F*denominator_clearing_quotient'})
     if resource.getrusage(resource.RUSAGE_SELF).ru_maxrss>200000:raise SystemExit('Light work RSS bound; preserve main run')
 n0=parse(rows[0]['norm'],c,names);n1=parse(rows[1]['norm'],c,names);common=n0.gcd(n1)
 unit,factors=common.factor();rebuilt=c.constant(unit)

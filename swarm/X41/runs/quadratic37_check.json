@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-22 17:23 by X41 (Codex)",
+  "updated": "2026-11-22 17:27 by X41 (Codex)",
   "p": 37,
   "source_sha256": {
     "quadratic37_q_full.json": "1a7e7d052bf88621f04a9797f717681b6fb5eb2a8b8e6eef914f452c1682e5d7",
@@ -10,6 +10,11 @@
     "quadratic37_e_g.json": "76bd81fadabbe21d8db34c344b64cb2901b65eee4384f98a4140495b25206a10"
   },
   "original_J_sha256": "2c1d48c575cbbf9f62db468c1945f9de3961edac3b19a5a3d9beadaea1c9fb35",
+  "exporter_source_sha256": {
+    "swarm/M31/qexp.py": "8c026667df2f2b012bd7be5ed8b5b66d505f318a2a44a024ffb90b7ff4c345a6",
+    "swarm/M50/e50.py": "9fbc32a2e5618afbac4db05857cce49768341810bef124c5297a7d785197dae7",
+    "swarm/X41/quadratic37_export.py": "1b7ddd4c1e7c6c18452d60e2d9e6b3e395c2cece3f0e5dc1a2b76def4ab2930d"
+  },
   "columns": [
     "s0",
     "s1v",
@@ -36622,6 +36627,6 @@
   },
   "negative_control": "Replacing Q by0 removes the augmentation rank increase in both exporters.",
   "scope": "Exact targeted mod37 quadratic arithmetic. Characteristic-zero local rigidity requires the written Hensel/local-scheme/minor lifting argument.",
-  "elapsed_seconds": 1.5519325733184814,
-  "rss_kb": 53032
+  "elapsed_seconds": 1.5462892055511475,
+  "rss_kb": 53056
 }

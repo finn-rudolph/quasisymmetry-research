@@ -1,0 +1,11 @@
+PREPARED swarm/X41/runs/affine10_Q_local6 source_sha256 2e5c61975ebe692529481edb9ba51185ab42947dc7cd1eb401fa9f61208ffcdc driver_sha256 2b1b7424b0fe328c0629b39ac99db5b7ae774b6b43d27a8f873503d215a1428b rows 17 variables ['vs1', 'vr2', 'vr3', 'a2v', 'a3v'] prime 0 order dp
+CHILD_PID 20 SCRIPT affine10_Q_local6.sing
+RUNNING 60.0 VmPeak:	  714264 kB VmRSS:	   99840 kB log_bytes 27
+RUNNING 120.0 VmPeak:	  755224 kB VmRSS:	  140800 kB log_bytes 27
+RUNNING 180.0 VmPeak:	  949428 kB VmRSS:	  335388 kB log_bytes 27
+RUNNING 240.0 VmPeak:	 1037116 kB VmRSS:	  403184 kB log_bytes 27
+RUNNING 300.0 VmPeak:	 1037116 kB VmRSS:	  403184 kB log_bytes 27
+RUNNING 360.1 VmPeak:	 1037116 kB VmRSS:	  403184 kB log_bytes 27
+RUNNING 420.1 VmPeak:	 1037116 kB VmRSS:	  403184 kB log_bytes 27
+RUNNING 480.1 VmPeak:	 1037116 kB VmRSS:	  403184 kB log_bytes 27
+RUNNING 540.1 VmPeak:	 1037116 kB VmRSS:	  399088 kB log_bytes 27

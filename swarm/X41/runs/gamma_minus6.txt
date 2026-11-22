@@ -1,7 +1,7 @@
-BEGIN D[0,0,7] raw terms 46 Nterms 86 remainder terms 83 degrees (7, 0, 13) seconds 0.017
-NORM D[0,0,7] degreez 104 terms 105 seconds 0.053 rss 33828
+BEGIN D[0,0,7] raw terms 46 Nterms 86 remainder terms 83 degrees (7, 0, 13) seconds 0.016
+NORM D[0,0,7] degreez 104 terms 105 seconds 0.052 rss 33796
 BEGIN D[6,0,1] raw terms 45 Nterms 86 remainder terms 83 degrees (7, 0, 13) seconds 0.062
-NORM D[6,0,1] degreez 104 terms 105 seconds 0.098 rss 34340
+NORM D[6,0,1] degreez 104 terms 105 seconds 0.098 rss 34308
 COMMON NORMS degree 48 factors [('851706*z^8 + 308876257*z^7 + 239333439728*z^6 + 9723992009542*z^5 - 864437942957504*z^4 + 4463396482292606*z^3 + 2336201655754660576*z^2 - 170157950741406290496*z - 6230157771823186894848', 6)]
 REGULAR-CHART REMAINDER 1 removed [['graph', 6]]
-DONE seconds 0.117 rss 36520 bytes 43394
+DONE seconds 0.119 rss 36488 bytes 46235

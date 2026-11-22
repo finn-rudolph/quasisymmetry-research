@@ -1,6 +1,17 @@
-Last updated 2026-11-22 17:25 by X41 (Codex)
+Last updated 2026-11-22 17:35 by X41 (Codex)
 
 Status: RESUMED by explicit user/orchestrator instruction. Turn1 report archived as result_turn1.md; the active target is all-parameter Sigma10 and Gamma11.
+
+## 2026-11-22 17:35: certified finite conditional Gamma11 container
+
+- CONDITIONAL finiteness is now established by exact certificates checked in TWO engines: conditional_container.md. Two explicit26x26 Macaulay determinants D0(r,z),D1(r,z) belong to the four-core ideal. Two polynomial kernel vectors bound their zdegrees by44,51; the bounds are attained at r=6 and gcd(D0(6,z),D1(6,z))=1. Hence all possible commonfactors arevertical. The exact z=1pencilgcd isr^24(r-2), so onr(r-2)!=0 the commonzero locus isfinite. This gives an explicit finite implicitcontainer for the constructed stage11projection (no bivariatedetexpansion needed). IndependentSingular verifiesallmatrixrowidentities,kernels,degreebounds,pencildeterminants,gcds,faultinjection;14.17s. Files conditional_macaulay.py,macaulay_degree.py,macaulay_pencil.py,check_macaulay*.py andruns/check_macaulay_finite.*.
+- This doesNOTprovefullGamma11finite: low-normalnecessity onallbackgrounds/parameters isstillthemainopenquestion. Norarethefinitecontainerpointslocatedorallcertifiedactualresonances. The originalparameterguardcase table remainsseparate. Noresult.md isbeingwritten.
+- Exactconditionalg=-6hstage11emptiness nowhaswrittenproofandcertificates coveringtheDeltaandgraphdegeneratefibres: gamma_minus6.md. Two degree104norms haveBezoutgcdQ8^6; overQ[z]/Q8 an(A-A0)^2 idealidentity plusunitverticalB fibre excludesallcandidates. Separatearithmeticreplay/refereereviewpending. Previous8/7stage10degreeclassificationremainsvalid.
+- guard_escape.md proveshowthemissingstage10sheetsescapeatg=-6h: a2staysbounded bythemonicnonic, ordinarya3 haspoleh^2*Delta/(8*(g+6h)); atfourDelta roots twoPuiseuxsheets haveinverse-square-rootpoles. Exactcoefficients/Bezoutguardsrecorded. Thisexplains9→8/7, withoutclaimingfullSigma10completeness.
+- moving_rigidity.md upgradesallnineconstructed(1,6) stage10localtheorems toALLOWmovingh,g: differentiatingtheetaleconstructedfamily putsDhgJvintheold[J,Da]span, preservingranks23,24; fullresonancegermregularity followsfromdimension/tangentcount. Exactlinkbetweena6shapeanda2nonic checkedbynonic_shape_link.py,json,txt (allF/G/P,graph,low,andbackgroundidentities). Proofauditpending. Finiteetalerankloci alsoyieldabaseZariskiopenneighborhoodof(1,6)withallninesheetslocallyrigid.
+- quadratic37_control.md nowcontainstheexactQbarstage11localrigiditytheorem, includingmovingparametersandramifiedarcs, basedontwoexporters/unit30minorandHenselconstruction. Thispointisfirst-orderresonantbutnonlinearlylocallyrigid. Itdoesnotassertarealembedding.
+- candidatemapreconstructionhascanceledALLoldlinear-ratio denominatorfactors identically; remainingdenominatorsonlyh,g. Stage9mapsalreadyg-only. h-polesarebeingtestedforcancellationmodF/G,andoriginalJforwardidentitiesarebeingcheckedbeforeanyguardextensionisclaimed. candidate_maps.py/runs.
+- Mainheavyjobaffine10_Q_local6 isactiveunder6GB/10500s, started17:26; at8minutesRSS403MB,exactliftstdinprogress. Old8-variablejobendedandisexplicitlyinvalidated; nootherheavyprocessruns. AllfourclusterrequestsarestillREQonly.
 
 ## 2026-11-22 17:25: local allocation escalation and fail-closed runner repair
 

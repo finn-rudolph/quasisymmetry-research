@@ -1,4 +1,4 @@
-# Last updated 2026-11-22 17:21 by X41 (Codex), moving-family assistant
+# Last updated 2026-11-22 17:27 by X41 (Codex), moving-family assistant
 """Independent modular linear algebra for the two targeted quadratic exports."""
 import gzip,hashlib,json,resource,subprocess,time
 from fractions import Fraction
@@ -92,6 +92,8 @@ def main():
         assert flint_rank(N0)==eliminate(M)['rank']
     stamp=subprocess.check_output(['date','+%Y-%m-%d %H:%M'],text=True).strip()
     out={'updated':stamp+' by X41 (Codex)','p':P,'source_sha256':sources,'original_J_sha256':hashlib.sha256(path.read_bytes()).hexdigest(),
+         'exporter_source_sha256':{str(p.relative_to(HERE.parent.parent)):hashlib.sha256(p.read_bytes()).hexdigest()
+                                  for p in [HERE.parent.parent/'swarm/M31/qexp.py',HERE.parent.parent/'swarm/M50/e50.py',HERE/'quadratic37_export.py']},
          'columns':cols,'moving_columns':order,'engines':engines,'original_matrix':orig,'original_Da8':orig8,'original_labels':original_labels,
          'original_rank_certificate':orig_rank,'original_Da8_rank_certificate':orig8rank,'rowspace_comparisons':comparisons,
          'negative_control':'Replacing Q by0 removes the augmentation rank increase in both exporters.',

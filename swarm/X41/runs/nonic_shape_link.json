@@ -1,0 +1,22 @@
+{
+  "updated": "2026-11-22 17:34 by X41 (Codex)",
+  "sources": {
+    "shape_1_6.json": "fe828e988ced1b31a0e103dcab53b5a0bb56b6dd917fba1fd603918fce67df10",
+    "quadratic_elimination.json": "36382419ae84f61c8411a858699a1e587374e961ade2734bdef0f73d4c4bb23a",
+    "candidate_presentation.json": "092261962af4c98afd2efba5bfd60af926cc96ef7b82bc68eb72512073b7c670"
+  },
+  "checks": {
+    "F": "zero in Q[a6]/P6",
+    "G": "zero in Q[a6]/P6",
+    "P": "zero in Q[a6]/P6",
+    "graph": "U unit and U*a3+V=0",
+    "low_s0": "matches turn1",
+    "low_s1v": "matches turn1",
+    "low_nr2": "matches turn1",
+    "low_nr3": "matches turn1",
+    "a4v": "matches turn1",
+    "a5v": "matches turn1",
+    "a6v": "matches turn1"
+  },
+  "scope": "Exact equality of the two nine-point constructions at(1,6); no full Sigma10 completeness asserted."
+}

@@ -1,0 +1,1 @@
+ALL LINK IDENTITIES PASSED {'F': 'zero in Q[a6]/P6', 'G': 'zero in Q[a6]/P6', 'P': 'zero in Q[a6]/P6', 'graph': 'U unit and U*a3+V=0', 'low_s0': 'matches turn1', 'low_s1v': 'matches turn1', 'low_nr2': 'matches turn1', 'low_nr3': 'matches turn1', 'a4v': 'matches turn1', 'a5v': 'matches turn1', 'a6v': 'matches turn1'} seconds 0.052

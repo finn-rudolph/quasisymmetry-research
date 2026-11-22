@@ -1,4 +1,4 @@
 ENGINE q ranks [('J', 21), ('J_Q', 22), ('J_Da', 27), ('J_Da_Q', 28), ('J_Da_Dhg', 29), ('J_Da_Dhg_Q', 30)] functional support 21
 ENGINE e ranks [('J', 21), ('J_Q', 22), ('J_Da', 27), ('J_Da_Q', 28), ('J_Da_Dhg', 29), ('J_Da_Dhg_Q', 30)] functional support 20
 COMPARISONS {'J': {'canonical_equal': True, 'stacked_rank': 21}, 'J_Da': {'canonical_equal': True, 'stacked_rank': 27}, 'J_Da_Dhg': {'canonical_equal': True, 'stacked_rank': 29}, 'J_Da_Dhg_Q': {'canonical_equal': True, 'stacked_rank': 30}, 'original_J_Da_Dhg': {'canonical_equal': True, 'rank': 29, 'Da8_augmented_rank': 29}}
-DONE seconds 1.567 rss_kb 53032 bytes 539894
+DONE seconds 1.563 rss_kb 53056 bytes 540220

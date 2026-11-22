@@ -1,4 +1,4 @@
-# Last updated 2026-11-22 17:20 by X41 (Codex), structural assistant
+# Last updated 2026-11-22 17:32 by X41 (Codex), structural assistant
 """Exact light cubic/quartic specialization at g=-6h; no GB or solver."""
 import itertools,json,subprocess,time,resource
 from pathlib import Path
@@ -48,11 +48,13 @@ Delta=314876*h**4+9833*h**2-207
 xe=(297*h**3-35*h)/4
 beval=clear_substitution(b,2,one,-xe,c)
 ceval=ce/e1**3
+feval=fe/e1**2
 teval=tnum/e1**3
 assert beval==576*h**2*Delta
 assert clear_substitution(e,2,one,-xe,c)==0
 assert Delta.gcd(ceval).is_constant()
 assert Delta.gcd(teval).is_constant()
+assert Delta.gcd(feval).is_constant()
 assert Delta.gcd(bc).is_constant()
 assert Delta.gcd(Delta.derivative(0)).is_constant()
 def reduce_delta(p):
@@ -79,7 +81,7 @@ items={'b':b,'c':f0,'e':e,'f':f,'ell':ell,'R8':R,
        'leading_R8':coefficients(R,2)[8],'delta_infinity':delta,
        'delta_graph_bc':bc,'c_at_e_root_numerator':ce,
        'R_simple_spurious_test':tnum,'Delta':Delta,'x_e':xe,
-       'b_at_xe':beval,'c_at_xe':ceval,'simple_test_at_xe':teval,
+       'b_at_xe':beval,'c_at_xe':ceval,'f_at_xe':feval,'simple_test_at_xe':teval,
        'R7_monic_mod_Delta':Q7monic}
 record={};factor_records={}
 for label,p in items.items():
@@ -114,7 +116,7 @@ def bezout(A,B):
     assert s0*A+t0*B==one
     return [str(s0),str(t0)]
 bezout_records={label:bezout(Delta,p) for label,p in
-                [('c_at_xe',ceval),('simple_test_at_xe',teval),
+                [('c_at_xe',ceval),('f_at_xe',feval),('simple_test_at_xe',teval),
                  ('delta_graph_bc',bc),('Delta_derivative',Delta.derivative(0))]}
 out={'updated':subprocess.check_output(['date','+%Y-%m-%d %H:%M'],text=True).strip(),
      'names':names,'polynomials':record,'factorizations':factor_records,

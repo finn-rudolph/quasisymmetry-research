@@ -1,0 +1,10 @@
+{
+  "updated": "2026-11-22 17:26 by X41 (Codex)",
+  "passed": true,
+  "matrices": 6,
+  "seconds": 0.3236190669995267,
+  "source_sha256": "11caccfe46ca95e3b19ea0d326158a7b9d5da7aecae39ce799e53b67f5991bb9",
+  "script_sha256": "ad84b57b1145d8723bfac85e4f5c5ca1d5f223cb872b4e8a4a4c55513f26a578",
+  "solver_log_sha256": "1b274b7f3db0d0b0db8db45e4872f943e1762e3ff48ca608315e8bfce4259f51",
+  "scope": "Independent exact polynomial row reconstruction and numeric rational determinant checks. Symbolic adjugate membership follows algebraically; no expanded bivariate determinant is claimed."
+}
