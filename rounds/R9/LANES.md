@@ -1,4 +1,4 @@
-Last updated 2026-11-22 00:25 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-22 00:46 by the orchestrator (Claude Opus 5.5)
 
 # Round 9: lanes
 
@@ -81,3 +81,4 @@ Next free IDs: M67 (Claude), X41 (Codex).
 | M64 | U3 + U2: where the monomial pivots come from (per-stage triangular blocks; predicted special lines incl. 24h0 + g0), and why stage 10 decides (count model); exploration (`swarm/M64/MISSION.md`) | Fable max, cores 12-15 | 21 Nov 14:08 | ended 15:35; refereed (`REVIEW.md`): gauge and syzygy, dictionary (stages 5-11), CORE10's pivots, U6, N17 = Omega_0 ACCEPTED; count model for U2 heuristic |
 | M65 | (AX)(i) over the reals: the elliptic scope g(g - 4h + 4s) > 0 (check first), a mechanism where reality enters, (R_A) over R; exploration (`swarm/M65/MISSION.md`) | Fable max, cores 12-15 | 21 Nov 20:12 | running |
 | X40 | I20: the stage-9 / stage-10 obstruction off the crossing (Fuchsian degeneration in a0), U11, U10, U9; the analytic version of (AX)(i); exploration (`swarm/X40/MISSION.md`) | Astra ultra, cores 4-7 | 21 Nov 20:12 | ended 20:40; refereed (`REVIEW.md`): closure lemma, scope table ACCEPTED; U11 on an actual arc CLAIM; Theorem 1 at any finite stage / analytic version recorded (c288533e) |
+| M66 | I16: the stage-10 obstruction at general (non-symmetric) axis-type jets (count 14; general re-centring identity; odd-sector rigidity near the invariant family; Y'); what (AXG_10) / (A*_10) reduce to besides (AX)(i); exploration (`swarm/M66/MISSION.md`) | Fable max, cores 8-11 | 22 Nov 00:46 | running |

@@ -1,0 +1,23 @@
+L 8 exact 2-jet (P,h,u11,u12,u21)=(-1,-7/3,-3/2,5/4,3/7) inv=0: unknowns 277, eq rows 294, ker B 21 (= top 12 + 9), image rank 12: z-free 5 of 5 rows, z-type 7 of 10 rows -> coker 3; rank on rows with z^k, k>=1..: [7, 4, 2, 0] [0.5s]
+L 9 exact 2-jet (P,h,u11,u12,u21)=(-1,-7/3,-3/2,5/4,3/7) inv=0: unknowns 364, eq rows 405, ker B 22 (= top 13 + 9), image rank 13: z-free 6 of 6 rows, z-type 7 of 15 rows -> coker 8; rank on rows with z^k, k>=1..: [7, 4, 2, 0, 0] [0.7s]
+L 10 exact 2-jet (P,h,u11,u12,u21)=(-1,-7/3,-3/2,5/4,3/7) inv=0: unknowns 463, eq rows 534, ker B 23 (= top 14 + 9), image rank 14: z-free 7 of 7 rows, z-type 7 of 21 rows -> coker 14; rank on rows with z^k, k>=1..: [7, 4, 2, 0, 0, 0] [1.0s]
+L 11 exact 2-jet (P,h,u11,u12,u21)=(-1,-7/3,-3/2,5/4,3/7) inv=0: unknowns 574, eq rows 681, ker B 24 (= top 15 + 9), image rank 15: z-free 8 of 8 rows, z-type 7 of 28 rows -> coker 21; rank on rows with z^k, k>=1..: [7, 4, 2, 0, 0, 0, 0] [1.3s]
+done (3.7s)
+[sw] 13 min since your last sync: update swarm/M66/NOTES.md, then run  swarm/sw sync M66 <TAG> "..."
+L 10 exact 2-jet (P,h,u11,u12,u21)=(-8,-7/3,-2/3,0,-3/5) inv=0: unknowns 463, eq rows 534, ker B 23 (= top 14 + 9), image rank 14: z-free 7 of 7 rows, z-type 7 of 21 rows -> coker 14; rank on rows with z^k, k>=1..: [7, 4, 2, 0, 0, 0] [1.0s]
+done (1.0s)
+[sw] 13 min since your last sync: update swarm/M66/NOTES.md, then run  swarm/sw sync M66 <TAG> "..."
+L 8 exact 2-jet (P,h,u11,u12,u21)=(0,2,0,1/2,7/2) inv=1: unknowns 277, eq rows 294, ker B 21 (= top 12 + 9), image rank 12: z-free 5 of 5 rows, z-type 7 of 10 rows -> coker 3; rank on rows with z^k, k>=1..: [7, 4, 2, 0] [0.2s]
+   invariant z-type rows: 4, rank 4 -> coker 0; filtration [4, 2, 1, 0]
+   odd z-type rows: 6, rank 3 -> coker 3; filtration [3, 2, 1, 0]
+L 9 exact 2-jet (P,h,u11,u12,u21)=(0,2,0,1/2,7/2) inv=1: unknowns 364, eq rows 405, ker B 22 (= top 13 + 9), image rank 13: z-free 6 of 6 rows, z-type 7 of 15 rows -> coker 8; rank on rows with z^k, k>=1..: [7, 4, 2, 0, 0] [0.3s]
+   invariant z-type rows: 9, rank 4 -> coker 5; filtration [4, 2, 1, 0, 0]
+   odd z-type rows: 6, rank 3 -> coker 3; filtration [3, 2, 1, 0, 0]
+L 10 exact 2-jet (P,h,u11,u12,u21)=(0,2,0,1/2,7/2) inv=1: unknowns 463, eq rows 534, ker B 23 (= top 14 + 9), image rank 14: z-free 7 of 7 rows, z-type 7 of 21 rows -> coker 14; rank on rows with z^k, k>=1..: [7, 4, 2, 0, 0, 0] [0.5s]
+   invariant z-type rows: 9, rank 4 -> coker 5; filtration [4, 2, 1, 0, 0, 0]
+   odd z-type rows: 12, rank 3 -> coker 9; filtration [3, 2, 1, 0, 0, 0]
+L 11 exact 2-jet (P,h,u11,u12,u21)=(0,2,0,1/2,7/2) inv=1: unknowns 574, eq rows 681, ker B 24 (= top 15 + 9), image rank 15: z-free 8 of 8 rows, z-type 7 of 28 rows -> coker 21; rank on rows with z^k, k>=1..: [7, 4, 2, 0, 0, 0, 0] [0.7s]
+   invariant z-type rows: 16, rank 4 -> coker 12; filtration [4, 2, 1, 0, 0, 0, 0]
+   odd z-type rows: 12, rank 3 -> coker 9; filtration [3, 2, 1, 0, 0, 0, 0]
+done (1.8s)
+[sw] 13 min since your last sync: update swarm/M66/NOTES.md, then run  swarm/sw sync M66 <TAG> "..."

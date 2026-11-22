@@ -1,0 +1,12 @@
+prime 2305843009213693921, i = sqrt(-1) = 583529827753931384; label = the 2-jet (P, h, u11, u12, u21) chosen mod p
+[generic control] inv=0: unknowns 463, eq rows 534, ker B 23 (= top 14 + 9), image rank 14: z-free 7 of 7 rows, z-type 7 of 21 rows -> coker 14; rank on rows with z^k, k>=1..: [7, 4, 2, 0, 0, 0] [0.4s]
+[P = i h (h = 2)] inv=0: unknowns 463, eq rows 534, ker B 24 (= top 14 + 10), image rank 14: z-free 7 of 7 rows, z-type 7 of 21 rows -> coker 14; rank on rows with z^k, k>=1..: [7, 4, 2, 0, 0, 0] [0.4s]
+[P = -i h (h = 2)] inv=0: unknowns 463, eq rows 534, ker B 24 (= top 14 + 10), image rank 14: z-free 7 of 7 rows, z-type 7 of 21 rows -> coker 14; rank on rows with z^k, k>=1..: [7, 4, 2, 0, 0, 0] [0.4s]
+[P = h = 0] inv=0: unknowns 463, eq rows 534, ker B 25 (= top 14 + 11), image rank 14: z-free 7 of 7 rows, z-type 7 of 21 rows -> coker 14; rank on rows with z^k, k>=1..: [7, 4, 2, 0, 0, 0] [0.3s]
+[W = 0 (u12 = h)] inv=0: unknowns 463, eq rows 534, ker B 24 (= top 14 + 10), image rank 14: z-free 7 of 7 rows, z-type 7 of 21 rows -> coker 14; rank on rows with z^k, k>=1..: [7, 4, 2, 0, 0, 0] [0.4s]
+[S = 0 (u11 = 0, u12 + u21 = 0)] inv=0: unknowns 463, eq rows 534, ker B 23 (= top 14 + 9), image rank 14: z-free 7 of 7 rows, z-type 7 of 21 rows -> coker 14; rank on rows with z^k, k>=1..: [7, 2, 0, 0, 0, 0] [0.4s]
+[u11 = i s2 (s2 = 3/2), P h generic] inv=0: unknowns 463, eq rows 534, ker B 23 (= top 14 + 9), image rank 14: z-free 7 of 7 rows, z-type 7 of 21 rows -> coker 14; rank on rows with z^k, k>=1..: [7, 3, 1, 0, 0, 0] [0.4s]
+[u11 = i s2, P = 0] inv=0: unknowns 463, eq rows 534, ker B 23 (= top 14 + 9), image rank 14: z-free 7 of 7 rows, z-type 7 of 21 rows -> coker 14; rank on rows with z^k, k>=1..: [7, 3, 1, 0, 0, 0] [0.4s]
+[u11 = -i s2 (s2 = 3/2), P h generic] inv=0: unknowns 463, eq rows 534, ker B 23 (= top 14 + 9), image rank 14: z-free 7 of 7 rows, z-type 7 of 21 rows -> coker 14; rank on rows with z^k, k>=1..: [7, 3, 1, 0, 0, 0] [0.4s]
+[invariant type, h = 0 (P = u11 = 0)] inv=0: unknowns 463, eq rows 534, ker B 25 (= top 14 + 11), image rank 14: z-free 7 of 7 rows, z-type 7 of 21 rows -> coker 14; rank on rows with z^k, k>=1..: [7, 4, 2, 0, 0, 0] [0.3s]
+[h = P = 0, s2 = 0, u11 != 0] inv=0: unknowns 463, eq rows 534, ker B 25 (= top 14 + 11), image rank 14: z-free 7 of 7 rows, z-type 7 of 21 rows -> coker 14; rank on rows with z^k, k>=1..: [7, 4, 2, 0, 0, 0] [0.3s]

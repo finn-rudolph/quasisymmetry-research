@@ -1,0 +1,18 @@
+M36 jet swarm/M36/runs/real_jet9_a.json, 2-jet rounded to 40 digits: 0.475915, 0.050013, -0.382385, 0.164170, 0.010319
+L 9 exact 2-jet = M36 jet (40 digits) inv=0: unknowns 364, eq rows 405, ker B 22 (= top 13 + 9), image rank 13: z-free 6 of 6 rows, z-type 7 of 15 rows -> coker 8; rank on rows with z^k, k>=1..: [7, 4, 2, 0, 0] [2.5s]
+   singular values of the z-type image (orthonormal fibre basis), sv_k / sv_1: 1.0e+00 9.5e-01 6.3e-01 4.5e-01 2.0e-01 9.9e-02 1.8e-02 4.0e-15 2.5e-15
+   jet: |Phi_4(y)| = 6.756e-37 (stage-8 condition of the rounded jet; ~0 expected), |Phi_5(y)| = 2.568e-36, relative residual of Phi_5(y) modulo P(ker B) = 8.002e-01 (0 iff the levels <= 5 extend to stage 9)
+L 10 exact 2-jet = M36 jet (40 digits) inv=0: unknowns 463, eq rows 534, ker B 23 (= top 14 + 9), image rank 14: z-free 7 of 7 rows, z-type 7 of 21 rows -> coker 14; rank on rows with z^k, k>=1..: [7, 4, 2, 0, 0, 0] [3.4s]
+   singular values of the z-type image (orthonormal fibre basis), sv_k / sv_1: 1.0e+00 9.4e-01 6.4e-01 4.8e-01 2.3e-01 1.4e-01 2.8e-02 1.2e-14 4.4e-15
+   jet: |Phi_5(y)| = 2.766e-36 (stage-9 condition of the rounded jet; ~0 expected), |Phi_6(y)| = 6.934e+02, relative residual of Phi_6(y) modulo P(ker B) = 5.249e-02 (0 iff the levels <= 6 extend to stage 10)
+done (13.7s)
+[sw] 13 min since your last sync: update swarm/M66/NOTES.md, then run  swarm/sw sync M66 <TAG> "..."
+M36 jet swarm/M36/runs/real_jet9_ell.json, 2-jet rounded to 40 digits: 0.121233, 0.656447, -0.282969, 2.032683, -0.112730
+L 9 exact 2-jet = M36 jet (40 digits) inv=0: unknowns 364, eq rows 405, ker B 22 (= top 13 + 9), image rank 13: z-free 6 of 6 rows, z-type 7 of 15 rows -> coker 8; rank on rows with z^k, k>=1..: [7, 4, 2, 0, 0] [2.5s]
+   singular values of the z-type image (orthonormal fibre basis), sv_k / sv_1: 1.0e+00 9.4e-01 3.3e-01 3.1e-01 2.4e-01 2.3e-01 8.1e-02 9.1e-15 3.2e-15
+   jet: |Phi_4(y)| = 3.666e-36 (stage-8 condition of the rounded jet; ~0 expected), |Phi_5(y)| = 2.422e-35, relative residual of Phi_5(y) modulo P(ker B) = 4.248e-01 (0 iff the levels <= 5 extend to stage 9)
+L 10 exact 2-jet = M36 jet (40 digits) inv=0: unknowns 463, eq rows 534, ker B 23 (= top 14 + 9), image rank 14: z-free 7 of 7 rows, z-type 7 of 21 rows -> coker 14; rank on rows with z^k, k>=1..: [7, 4, 2, 0, 0, 0] [3.4s]
+   singular values of the z-type image (orthonormal fibre basis), sv_k / sv_1: 1.0e+00 8.3e-01 2.8e-01 2.7e-01 2.5e-01 2.4e-01 1.7e-01 1.3e-14 8.1e-15
+   jet: |Phi_5(y)| = 1.909e-35 (stage-9 condition of the rounded jet; ~0 expected), |Phi_6(y)| = 3.645e+05, relative residual of Phi_6(y) modulo P(ker B) = 5.049e-02 (0 iff the levels <= 6 extend to stage 10)
+done (13.6s)
+[sw] 14 min since your last sync: update swarm/M66/NOTES.md, then run  swarm/sw sync M66 <TAG> "..."
