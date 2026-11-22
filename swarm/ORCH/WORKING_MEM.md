@@ -1,4 +1,4 @@
-Last updated 2026-11-22 00:47 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-22 00:53 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -44,10 +44,8 @@ full `render`); lessons: `knowledge/INDEX.md`; round 8's record: `rounds/R8/RESU
   I27): the user asked to decide with the running results: lane 1 after M65's referee (only the quadruple of the
   four constant-coefficient functionals is open: M65 certified real TRIPLE zeros), lane 3 after M61's 65521 answer
   (at the latest about 14:00 EST), lane 2 held.
-- M65 ((AX)(i) over R: elliptic scope g(g - 4h + 4s) > 0 to verify first; Fable max, cores 12-15) and X40 (obstruction
-  off the crossing, Fuchsian degeneration in a0; the analytic version (AX)(i)^an; Astra ultra, cores 4-7) launched
-  20:12 on the user's go. Next free IDs: M67, X41 (codex_lane.sh accepts X1..X40: extend its list before X41). Still
-  offered: the non-symmetric sector (I16), (ii-a) over Q after M61, closing round 9; M64's referee suggests I22, I24.
+- M65 ended 00:45; its referee (Opus xhigh, cores 12-15) runs since 00:53 and answers whether the quadruple question
+  (I24: do the four constant-coefficient functionals vanish together?) is still open: then decide lane 1 (delegated).
 - Cancelling or otherwise destroying cluster jobs: only on the user's explicit go. `mit_normal` showed week-long
   start estimates on 20 Nov; `mit_preemptable` starts fast but restarts long jobs from scratch.
 
