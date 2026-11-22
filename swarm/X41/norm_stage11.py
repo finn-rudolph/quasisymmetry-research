@@ -1,8 +1,8 @@
-# Last updated 2026-11-22 16:40 by X41 (Codex), moving-family assistant
+# Last updated 2026-11-22 16:42 by X41 (Codex), moving-family assistant
 """Exact conditional stage11 norm; lightweight allocation with explicit escalation.
 Run through swarm/sw run X41. --index selects one of the two nonzero residues.
 """
-import argparse,gzip,hashlib,json,resource,subprocess,time
+import argparse,atexit,gzip,hashlib,json,os,resource,signal,subprocess,time
 from pathlib import Path
 from flint import fmpq_mpoly_ctx,Ordering
 from schur import parse_generic,primitive
@@ -28,11 +28,16 @@ def pack(path):
 
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--index',type=int,choices=(0,1),default=0)
-    ap.add_argument('--memory-mib',type=int,default=170);args=ap.parse_args()
+    args=ap.parse_args()
     resource.setrlimit(resource.RLIMIT_CORE,(0,0))
-    old=resource.getrlimit(resource.RLIMIT_AS)
-    vm_kb=int(next(s.split()[1] for s in Path('/proc/self/status').read_text().splitlines() if s.startswith('VmSize:')))
-    resource.setrlimit(resource.RLIMIT_AS,(min(old[1],vm_kb*1024+args.memory_mib*1024**2),old[1]))
+    monitor_path=HERE/'runs'/f'stage11_norm{args.index}.monitor.txt'
+    monitor_code='deadline=$((SECONDS+10800)); while kill -0 "$1" 2>/dev/null && ((SECONDS<deadline)); do date "+%Y-%m-%d %H:%M:%S"; awk \'/^VmRSS:|^VmPeak:/ {print}\' "/proc/$1/status"; sleep 10; done'
+    monitor_log=monitor_path.open('w')
+    monitor=subprocess.Popen(['bash','-c',monitor_code,'monitor',str(os.getpid())],stdout=monitor_log,stderr=subprocess.STDOUT,start_new_session=True)
+    def stop_monitor():
+        if monitor.poll() is None:os.killpg(monitor.pid,signal.SIGTERM)
+        monitor.wait();monitor_log.close()
+    atexit.register(stop_monitor)
     start=time.time();path=HERE/'runs'/'graph_stage11.json';d=json.loads(path.read_text())
     names=d['names'];ctx=fmpq_mpoly_ctx.get(names,ordering=Ordering.lex)
     h,g,x,y=ctx.gens();parse=lambda s:parse_generic(s,ctx,names)
@@ -40,7 +45,7 @@ def main():
     assert len(rows)==2
     R=parse(rows[args.index]['remainder'])
     print('BEGIN norm',args.index,rows[args.index]['labels'],'Pterms',len(P),'Rterms',len(R),
-          'Pdegree',P.degrees()[2],'Rdegree',R.degrees()[2],'memory_mib',args.memory_mib,flush=True)
+          'Pdegree',P.degrees()[2],'Rdegree',R.degrees()[2],'memory_limit','lane wrapper only',flush=True)
     norm=P.resultant(R,'a2v')
     assert norm and not any(norm.degrees()[2:])
     print('NORM terms',len(norm),'total_degree',norm.total_degree(),'seconds',round(time.time()-start,3),

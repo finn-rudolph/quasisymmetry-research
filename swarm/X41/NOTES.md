@@ -1,4 +1,4 @@
-Last updated 2026-11-22 16:34 by X41 (Codex)
+Last updated 2026-11-22 16:44 by X41 (Codex)
 
 Status: RESUMED by explicit user/orchestrator instruction. Turn1 report archived as result_turn1.md; the active target is all-parameter Sigma10 and Gamma11.
 
@@ -96,3 +96,14 @@ Run the generic stage10 system over Q(h,g) in full degree reverse lexicographic 
 - Independently, affine_reduce.py imposes NONE of the candidate formulas and exactly eliminatesa4..a6(stage10) or a4..a7(stage11) by parameter-unit pivots. This yields equivalent systems in five unknowns(vs1,vr2,vr3,a2,a3), with17/44unique rows. Addedguards onlyh,g,8h+g. runs/affine10.json.gz(234KB), affine11.json.gz(1.41MB). This is the route to proving necessity.
 - Requested cluster jobs via swarm/sw ask: X41/sigma11_plane_dp, two full parameter planes at65521/65519,16cores128GB24h each, exactlinearalgebra, paircap300. README and clean-linted inputs committed; request44e6122. The normalized resonance question is polynomial and guarded; no modular answer will be treated as a Q theorem.
 - New affine_gb.py is being prepared to obtain generic degree9 and transformation certificates on the smaller exact five-variable presentation. Original long Q(h,g) std run continues; no local limit has been reached.
+
+## 2026-11-22 16:44: finite-flat candidate theorem and next parameter eliminations
+
+- parameter_structure.md now gives an exact written proof for the CONDITIONAL cubic/quartic family: on g*(6h+g)*(2h-g)!=0 it has affine length9 at EVERY parameter pair. Bezout gives12 total intersections and exactly3 at the sole point at infinity. The resultant makesa2 integral and the cubic makesa3 integral; constant9-dimensional fibres over the domain then imply finite locallyfree rank9. This explains nine structurally, without relying on samples. Full Sigma10 equality still needs the low-formula necessity proof.
+- The a2-graph coordinate adds an avoidable chart factorE41(h,g): Res(P,U) is a rationalunit times(2h-g)*(6h+g)^2*g^8*E41^2. E41 has degree41. It is a coordinate degeneracy, not an asserted true resonance exception.
+- After graphsubstitution, two DISTINCT stage11 residuals remain (D[0,0,7],D[6,0,1]), eachdegree8 ina2. Their polynomialgcd is1; identical termcounts did not make them the same polynomial. Allotherstage11residuals reducezero. Norms of both must constrain the SAME P-root; intersecting theirnormcurves onlygivesacontainer.
+- A trial directQnorm hit an artificial small allocation budget; this is not a result. The cap was removed, and the task is being escalated/reformulated: the originalconditionalF,G,H1,H2 involve just(a2,a3,h,g), avoiding E41 inflation. A strictplane generator and a concreteQ/two-primeclusterrequest are in preparation. The fullnormroute is retained.
+- Exact guardaudit: all85 affine10 and92 affine11 guardexpressions factor into exactlyh,g,g+8h,g+16h,g-2h,g-8h; no extra factor. runs/affine_guard_audit.json/txt.
+- Registered X41/sigma10_affine_Q (6d6d300):1core16GB48h, exactgeneric liftstd, bothideal inclusions, allS-pairs, threecandidatemembership identities, coefficientguards andfreshprocessreplay. Plantedmember/nonmember/faultcontrols pass. Both this and sigma11_plane_dp are requested; noSUB/OUT has yet been reported. Queueddriversare frozen.
+- Lightweight offsetanalysis finds one independentlinear equation and severalquadratic equations after shiftingbycandidateformulas. A furtherlinear elimination has a background-dependent coefficient C3; itszerochart is retained. This route may prove necessity without a largeGB; no exclusion isclaimed yet.
+- The originallocal genericQ(h,g) stage10 job remains active underits10500s budget; no mathematicalconclusion isdrawn from its elapsedtime.

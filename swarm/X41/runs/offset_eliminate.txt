@@ -1,0 +1,13 @@
+CHART u3 pivot, parameter/background coefficient terms 17 degrees (6, 4, 0, 0, 0, 1, 0)
+REDUCED 0 T[0,2,3] terms 502 coefficient terms [199, 103, 115, 85, 0] elapsed 0.013 rss 35628
+REDUCED 1 T[2,0,3] terms 2612 coefficient terms [806, 582, 522, 424, 278] elapsed 0.077 rss 37484
+REDUCED 3 T[4,1,0] terms 606 coefficient terms [260, 146, 115, 85, 0] elapsed 0.095 rss 37484
+REDUCED 10 T[3,2,1] terms 606 coefficient terms [260, 146, 115, 85, 0] elapsed 0.114 rss 37644
+REDUCED 11 T[3,3,0] terms 918 coefficient terms [312, 210, 174, 137, 85] elapsed 0.138 rss 37804
+REDUCED 13 D[1,2,3] terms 2964 coefficient terms [903, 665, 592, 481, 323] elapsed 0.21 rss 38924
+REDUCED 15 D[1,4,1] terms 502 coefficient terms [199, 103, 115, 85, 0] elapsed 0.223 rss 38924
+REDUCED 19 D[3,2,1] terms 2612 coefficient terms [806, 582, 522, 424, 278] elapsed 0.286 rss 39564
+RATIO PAIR [0, 1] coefficient terms [3038, 2681, 2109, 1493] common terms 1 seconds 0.305
+RATIO PAIR [0, 3] coefficient terms [1394, 1205, 900, 0] common terms 1 seconds 0.309
+RATIO PAIR [0, 10] coefficient terms [1394, 1205, 900, 0] common terms 1 seconds 0.314
+SAVED /home/d92/Code/mhd/swarm/X41/runs/offset_eliminate.json.gz bytes 389510 elapsed 0.762 rss 44700
