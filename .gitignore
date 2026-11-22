@@ -32,3 +32,16 @@ __pycache__/
 # Cluster outputs copied into a round are evidence: keep their logs (ORCH, 19 Nov)
 !rounds/*/cluster_out/**/*.out
 !rounds/*/cluster_out/**/*.log
+
+# Files over 2 MB kept outside git (rules: nothing larger than 2 MB in git); each is regenerable, see "Large files
+# outside git" in swarm/ORCH/WORKING_MEM.md. Explicit paths only, so that no small evidence file is ignored silently.
+/swarm/M31/runs/cert_iib_*.slp
+/swarm/M31/runs/i3_L10.json
+/swarm/M31/runs/iia_L10.json
+/swarm/M31/runs/i3_L10_elimA.txt
+/swarm/M31/runs/i_h0_L9_elimA_nr2.txt
+/swarm/M37/runs/bs9_1_2_m3_red9_satq11.ms
+/swarm/M37/runs/tr10_1_1_m3.json
+/swarm/M37/runs/tr10_1_1_m3_raw10.ms
+/swarm/M37/runs/tr10_2_3_m1.json
+/swarm/M37/runs/tr10_2_3_m1_raw10.ms
