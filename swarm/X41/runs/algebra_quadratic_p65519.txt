@@ -1,0 +1,9 @@
+shape sha256 fe828e988ced1b31a0e103dcab53b5a0bb56b6dd917fba1fd603918fce67df10
+two exporters built seconds 8.186
+stage9 ranks [15, 18, 19, 15, 18, 19]
+factor degree 5 ranks [18, 23, 24, 18, 23, 24, 24] CHECKED
+stage9 ranks [15, 18, 19, 15, 18, 19]
+factor degree 2 ranks [18, 23, 24, 18, 23, 24, 24] CHECKED
+stage9 ranks [15, 18, 19, 15, 18, 19]
+factor degree 2 ranks [18, 23, 24, 18, 23, 24, 24] CHECKED
+ALL NINE roots covered; good denominators; certificate 6b38b34186fd54161b8d2a798baff70c259efcf73e12207412b49e213d5b1eaf seconds 10.912

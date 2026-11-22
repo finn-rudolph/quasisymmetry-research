@@ -1,0 +1,5 @@
+guard/pivot entries audited 89
+bad rational contents []
+primitive h=1 parameter factors ['g0', 'g0 + 16', 'g0 + 8', 'g0 - 2', 'g0 - 8']
+primitive guards/pivots vanishing at known g19 control []
+[sw] 10 min since your last sync: update swarm/X41/NOTES.md, then run  swarm/sw sync X41 <TAG> "..."

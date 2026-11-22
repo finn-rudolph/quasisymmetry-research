@@ -1,6 +1,6 @@
-Last updated 2026-11-22 15:45 by X41 (Codex)
+Last updated 2026-11-22 15:56 by X41 (Codex)
 
-Status: active; reading required sources and preparing exact structural elimination of the normal linearisation.
+Status: finishing the lane report; exact local results and failed global attempts are complete, no computation remains active.
 
 ## Plan and constraints
 
@@ -19,7 +19,7 @@ Status: active; reading required sources and preparing exact structural eliminat
 
 ## Next
 
-Complete required reading; inspect saved J schema and prior scripts; derive exact residual resonance equations and record every guard.
+Finish result.md, audit evidence scope and file sizes, sync the completed lane. Global resonance loci remain open; do not infer completeness from the fast solver answer.
 
 ## 2026-11-22 15:16: exact initial reduction and structural corrections
 
@@ -52,7 +52,17 @@ Complete required reading; inspect saved J schema and prior scripts; derive exac
 
 - small_msolve.py at (1,6) over Q returned a degree9 stage10 basis in0.15s, and unit stage11 basis in0.04s (solver results CLAIM). At (3,5), stage10 degree9 again. Stage9 raw GB was huge; its oversized output was removed after recording regeneration hashes. No inference of all-parameter validity.
 - shape_check.py turns the degree9 shape into an EXACT CONSTRUCTION: all55 original J10 rows vanish modulo an irreducible squarefree P(T) of degree9, T=a6. Thus nine distinct resonant backgrounds over Qbar, with exactly ONE real one by exact Sturm count. a6 of the real one is in (5530107.995947315,5530107.995948136); exact rational interval in runs/shape_1_6.json. This does not yet prove completeness of the nine.
-- New stage11 mechanism, exact: after retaining a7 as an indeterminate, every reduced stage11 row is affine in a7. The 2x2 compatibility minor for T[0,0,7] and D[0,0,7] is coprime to P. These two newly available level7 rows alone exclude every a7 over all nine constructed backgrounds (a8 free). runs/shape_check.txt and shape_1_6.json.
+- New stage11 mechanism, exact: after retaining a7 as an indeterminate, every reduced stage11 row is affine in a7. The 2x2 compatibility minor for the reduced rows descending from T[0,0,7] and D[0,0,7] is coprime to P. Together with the high-pivot equations, these rows exclude every a7 over all nine constructed backgrounds (a8 free). runs/shape_check.txt and shape_1_6.json.
 - algebra_quadratic.py covers ALL factors of P mod65521 (degrees1,1,1,1,2,3), with good denominators. Both independent exporters qexp/e50 give J, [J|DaJv], [J|DaJv|Q] ranks18,23,24, and their augmented row spaces agree. Saved minors: runs/algebra_quadratic_p65521.json. This is a finite-algebra certificate, not sampling.
 - structural_analysis.md Sec8 proves finite-algebra rank lifting: for monic P integral at p and matrices with p-unit denominators, rank bounds at every modular factor lift to all characteristic-zero roots (finite module + Nakayama). Together with exact Jv=0 and the free-tail upper bound23, this supplies the rank hypotheses for local rigidity at the nine Qbar points. A second prime and standalone theorem writeup are next.
 - Bounded left inverse over Q at (1,6) exists at multiplier degree5 (degree<=4 inconsistent), checked by exact polynomial multiplication. Compact certificate runs/bounded_inverse_certificate.json.gz (266kB); oversized residuals removed with hashes in bounded_artifacts.txt. This proves the ii-half injective at every background on this fixed parameter pair, relative to the exact guarded reduction.
+
+## 2026-11-22 15:56: final cross-checks, negative results and scope
+
+- Both exporters now pass the complete finite-algebra check at65521 AND65519, including every irreducible factor (degrees5,2,2 at65519). Extraction asserts that every surviving monomial contains a listed normal variable. The exact rank-lifting argument and local smoothness proof are in theorem.md; the resulting fixed-(1,6) local rigidity statement covers all nine CONSTRUCTED backgrounds and every a7, including ramified arcs. It does not assume or establish completeness of the nine, or allow h,g to move.
+- Independent Singular polynomial multiplication checks the saved degree5 left inverse; deliberate corruption gives three nonzero entries. runs/verify_inverse.txt. The all-background injectivity of the block without s0 is therefore exact at(1,6), relative to the guarded high reduction.
+- Stage9 submatrices at the nine constructed stage10 points have modular ranks15,18,19 for J, J+Da and J+Da+Q in both exporters at both primes. This is an exact modular observation only: the characteristic-zero upper bound18 and smooth stage9 resonance scheme were NOT proved, so no stage9 quadratic rigidity conclusion follows.
+- DEAD within the specified bound: low_relations.py cannot express the three simple low-normal GB relations using augmented-row multipliers of degree<=2 over Q or degree<=4 mod65521. A larger or better structured module certificate may still exist. runs/low_relations.txt and low_relations_mod.txt.
+- DEAD at the60s cap: Singular lift of the stage11 unit answer over Q gave no certificate. runs/lift11.txt. Hence even fixed-(1,6) global emptiness remains a solver CLAIM; only the nine constructed backgrounds have the direct exact exclusion.
+- DEAD at the60s cap: one reduced h=1 line probe mod37 timed out at644MB with NO ANSWER, killed and reaped. runs/reduced_line37.txt. One residual denominator is divisible by37, so this was only a primitive-integral-model probe in any event. The89 guard/pivot checks all avoid37 and g19, but no eliminant/control was returned; no projection inference is valid. runs/guard37_audit.txt.
+- No cluster requests or active runs. The remaining generic Sigma9/Sigma10 presentation, Gamma11, moving-(h,g) arcs, h=0 and guard strata, and escape in lower a-coordinates require a new structural idea; repeated bounded eliminations supplied no such theorem. Final report will record the candidate horizontal-projection identity and stage9 quotient-rank observation as leads, not results.

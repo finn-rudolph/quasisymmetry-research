@@ -1,0 +1,7 @@
+D 0 matrix 79 27
+ranks 15 18 seconds 0.001890420913696289
+D 1 matrix 297 162
+ranks 87 90 seconds 0.04837799072265625
+D 2 matrix 767 567
+ranks 298 301 seconds 0.839277982711792
+NO certificate in tested support

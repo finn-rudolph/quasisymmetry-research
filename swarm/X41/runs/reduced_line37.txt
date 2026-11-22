@@ -1,0 +1,9 @@
+source sha256 dd234f44f2ead47d48d944d43bd443ee069c7d82f8114eccc9a17783de4669d7
+script sha256 f11c35f26022458c7fd3fa023efafcc99cc93c6d7460025ab4850bccf95310f5
+rational denominator divisible by37 rows [(10, 'T[3,3,0]')]
+scope: primitive integer model of exact guarded reduction; positive control requires g=19
+input sha256 40121db28ae7ff8a044a74ef8b4b00985697243757908b5af6b5b05071f4ba08 rows 57 variables ['vs1', 'vr2', 'vr3', 'a2v', 'a3v', 'a4v', 'a5v', 'a6v', 'a7v', 'invguard', 'g0'] eliminate first10 retain g0
+solver seconds 60.07465403599781 maxrss_kb 659316 ok False reason timeout after 60 s (killed)
+NO ANSWER; no conclusion about the projection
+DONE total seconds 61.9
+[sw] 10 min since your last sync: update swarm/X41/NOTES.md, then run  swarm/sw sync X41 <TAG> "..."

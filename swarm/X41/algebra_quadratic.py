@@ -1,4 +1,4 @@
-# Last updated 2026-11-22 15:43 by X41 (Codex)
+# Last updated 2026-11-22 15:52 by X41 (Codex)
 """All-orbit quadratic rank certificate on the degree-nine rational family.
 Good-prime finite-algebra lifting is proved in structural_analysis.md.
 Two independent exporters; never a point-sampling argument.
@@ -36,6 +36,8 @@ def extract(names,rows,normals,av,p):
         terms=[]
         for mon,co in f.to_dict().items():
             nd=sum(mon[j] for j in ni)
+            assert sum(mon)==nd+sum(mon[ix[n]] for n in av),(lab,'omitted variable')
+            assert nd>=1,(lab,'nonzero symmetric row')
             if nd in (1,2):
                 aa=tuple(mon[ix[n]] for n in av);xx=tuple(mon[j] for j in ni)
                 assert sum(mon)==sum(aa)+sum(xx),(lab,'unexpected variable')
@@ -105,6 +107,12 @@ def main():
         out={'factor':[int(c) for c in phi.coeffs()],'degree':phi.degree(),'ranks':ranks,'minors':[]}
         for label,z in zip(['J','J_Da','J_Da_Q'],results[:3]):
             out['minors'].append({'matrix':label,'rows':z[1],'cols':z[2]})
+        qi=[i for i,(st,lab,terms) in enumerate(qt) if st<=9]
+        ei=[i for i,(st,lab,terms) in enumerate(et) if st<=9]
+        stage9=[rank_minor([A[i] for i in inds],K)[0] for A,inds in ((J,qi),(M,qi),(N,qi),(EJ,ei),(EM,ei),(EN,ei))]
+        assert stage9[:3]==stage9[3:]
+        out['stage9_ranks']=stage9
+        print('stage9 ranks',stage9,flush=True)
         cert.append(out);total+=phi.degree()
         print('factor degree',phi.degree(),'ranks',ranks,'CHECKED',flush=True)
     assert total==9
