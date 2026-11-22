@@ -1,4 +1,4 @@
-Last updated 2026-11-22 10:59 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-22 11:38 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -27,17 +27,17 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
   `rounds/R10/cluster_out/M61_IIA10W/`, not R9's), then its referee (it also enters M61's new ideas in R10 from I34).
 - Watcher restarted 10:12 on R10's bulletin (`WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-'`);
   restart it after every notification while jobs run.
-- Round 10 lanes agreed (understanding first, aimed at (i) on Z): prior-art checks running for M68 (cover geometry,
-  Fable, cores 4-7), X41 (tangent cone I3, Astra, cores 12-15); then show the user both files of each and launch on
-  the go. M69 not launched (its check answered U13; no second-plane campaign: the user). M69's attempts line and K64's
-  mechanism (two orders sharing a cone through one syzygy) go to the next referee or the close.
+- Round 10 (understanding first, aimed at (i) on Z): prior-art checks M68, M69, X41 done, none launched (M68: monodromy
+  S_536, Z's container is pi(E_T); M69: conic an artefact; X41: local only, re-aimed brief kept). Running: M70's
+  prior-art check (E_T as Z's container; cores 4-7), then show the user both files and launch on the go. M69's
+  attempts line and K64's mechanism go to the next referee or the close.
 - Waiting for the user: the process check and the close's open questions (reported 22 Nov):
   six small rule proposals of the graph cleanup (kill-by-PID to COMMON; ORCH close order draft -> cleanups -> record
   referee; "superseded" in the cleanup table; prior-art check without a lane; model policy stated once; review_log row
   in ORCH "Lessons"); Q2 (8fed9423) restated to Theorem 1's scope?; Theorem G under Prop. Z and G* odd weight as
   implication facts?; graph README sentence for "in outline" footing; 11bdaf28's exporter link (minutes, M62's
   `harm_gen.py`); untracked large M31 json files (git-ignore?).
-- Next free IDs: M70, X42 (`swarm/ORCH/codex_lane.sh` accepts X1..X50).
+- Next free IDs: M71, X42 (`swarm/ORCH/codex_lane.sh` accepts X1..X50).
 - Cancelling or otherwise destroying cluster jobs: only on the user's explicit go. `mit_normal` showed week-long
   start estimates on 20 Nov; `mit_preemptable` starts fast but restarts long jobs from scratch.
 

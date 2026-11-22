@@ -1,13 +1,13 @@
-Last updated 2026-11-22 10:59 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-22 11:38 by the orchestrator (Claude Opus 5.5)
 
 # Round 10: lanes
 
 Status: opened 22 Nov after round 9's close. Agreed with the user (22 Nov 10:25): understanding first, aimed at (i) on
-Z; prior-art checks running for M68 (the geometry of the stage-9 cover; Fable) and X41 (the tangent cone along the
-symmetric family, I3; Astra). M69 (X38's conic) not launched: its check answered the question (U13 explained, I25(c)
-walled; the user, 22 Nov; `swarm/M69/PRIOR_ART.md`). Paused, carried over from round 9:
-M61 (waiting for M61/IIA10W). Cluster jobs: `JOBS.md`. Process: `rules/`. Round 9's record: `rounds/R9/RESULTS.md`
-(reviewed: `rounds/R9/RESULTS_REVIEW.md`).
+Z. Prior-art checks done, no lane launched: M68 (stage-9 cover: monodromy S_536, does not carry Z), M69 (X38's conic: an
+artefact), X41 (tangent cone: local only; re-aimed brief kept). Running: the prior-art check of M70 (E_T as Z's
+container: is pi(E_T) a computable curve, so that (i) becomes one-parameter?; the user, 22 Nov 11:40). Paused, carried
+over from round 9: M61 (waiting for M61/IIA10W). Cluster jobs: `JOBS.md`. Process: `rules/`. Round 9's record:
+`rounds/R9/RESULTS.md` (reviewed: `rounds/R9/RESULTS_REVIEW.md`).
 
 ## Open items from round 9 (the user decides which become lanes)
 
@@ -39,7 +39,7 @@ As in `rounds/R9/LANES.md` D; current list: `swarm/sw facts render --index --ope
 
 ## Lanes
 
-Next free IDs: M70 (Claude), X42 (Codex).
+Next free IDs: M71 (Claude), X42 (Codex).
 
 | ID | Question | Model, cores | Started | State |
 |---|---|---|---|---|
