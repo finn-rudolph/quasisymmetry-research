@@ -1,10 +1,11 @@
-Last updated 2026-11-22 13:57 by M71 (Claude Opus 5.5)
+Last updated 2026-11-22 14:03 by M71 (Claude Opus 5.5)
 
 # M71 notes
 
-**Status (13:57):** item 3 DONE (symbolic identity + .txt dump); item 2 checks DONE (pointwise symbolic in symb_L13; x-series symbolic to x^9 in series_dict). Next: item 4 (Fact E necessity, then full), then write-up (theorem.md, result.md), item 1, item 5.
-item 2 write-up and the qexp-parametrisation / (1.1) series checks; items 1, 4 (necessity, then Fact E in full: scope
-change 22 Nov), 5 (verdict table, split of 7a77245e into two statements).
+**Status (14:03):** computations for items 2, 3, 4 DONE (all exact, logs in runs/). Next: write theorem.md (Lemma A =
+Sec. 2.1, Lemma B gauge, Lemma 3 with hand proof of (b), Prop. L13, Fact E: Prop. N necessity, Prop. E in full via the
+principal symbol), then result.md (items 1-5, verdict table, split of 7a77245e). If time: Props. 4 (a) S1 display,
+4 (b), 5 (a)-(c) as algebra checks on the certified stored polynomials (not used by Theorem 1).
 
 Scope (orchestrator, 22 Nov, after launch): Fact E in full IS in scope (after the necessity direction); 7a77245e will
 be split, item 5 gives the two statements; M35 (pressure) stays out of scope.
@@ -46,6 +47,19 @@ be split, item 5 gives the two statements; M35 (pressure) stays out of scope.
   exact rationals to x^10 (s to x^9), 3 seeds, axis-type and general point; SYMBOLIC in all 52 qexp variables
   (h0, g0, s0, a_2..a_13, s_1..s_13, nr/ni_2..13) to x^9 (s to x^8) = every jet a stage-10 export uses; negative
   controls (E0: -4ks -> -3ks; gamma_3: -5 -> -4) fail as they should. NXS = 14 (x^10): MemoryError at 3 GB.
+
+- 14:01 **Fact E, per call** (`factE_calls.py`, log `runs/factE_calls.txt`, ALL OK, 31 s): qexp (sha256 8c026667,
+  imported read-only; dumps into swarm/M71/runs/ then deleted) rerun for the 7 calls behind the exact facts (M62 v4
+  table + CORE10): fresh dumps byte-identical to the certified files (d098f96d, e33a5917, 71df1c96, bccb797f, 0a93ee55,
+  589e1d85; M43's point call has no stored file), pending [] at every stage, EVERY pivot candidate examined is exactly
+  rational x g0^1 (rational x h0 on g0 = -16 h0; rational at numeric g0), no non-unit coefficient ever met, and each
+  condition = rational x unit^e x (row after elimination), e in {-3..2}: only powers of the unit stripped. exact.
+- 14:02 **Fact E in full, the two inputs** (`factE_symbol.py`, log `runs/factE_symbol.txt`, ALL OK, 21 checks):
+  (S1) symbolic, general point, M71 engine: the stage-5, 6, 7 unknowns enter [T]_{w-4}, [D]_{w-4} linearly with
+  d/dq = 2W0 (u0.grad)(B0.grad)^3 dchi/dq and 2W0 (u0.grad)((B0 x gradF0).grad)(B0.grad)^2 dchi/dq (W0 = 2k0g0,
+  B0 = e_y, u0 = e_y - a0 e_z, gradF0 = 2k0 e_x); control (symbol/2) detected. (S2) rank of the T-part = number of real
+  top unknowns at every stage 5..15, at a0 = 0, 3/7, -5/2. Proof for all w: holomorphic components triangular in m
+  with diagonal (1/2) m(m-1)(m-2)(m-3) (hand, theorem.md).
 
 ## Dead ends
 
