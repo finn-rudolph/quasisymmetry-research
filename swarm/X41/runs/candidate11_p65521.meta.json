@@ -1,0 +1,77 @@
+{
+  "updated": "2026-11-22 16:46 by X41 (Codex)",
+  "source_sha256": "092261962af4c98afd2efba5bfd60af926cc96ef7b82bc68eb72512073b7c670",
+  "input_sha256": "c7d920d85815a4620cd7581d80f0711422fc6683ca0c042e3e3a8d22e43139c5",
+  "input_file": "candidate11_p65521.ms",
+  "p": 65521,
+  "stage": 11,
+  "variables": [
+    "zinv",
+    "a2v",
+    "a3v",
+    "h0",
+    "g0"
+  ],
+  "rows": 14,
+  "residual_rows": 13,
+  "source_labels": [
+    [
+      9,
+      "D[0,0,5]"
+    ],
+    [
+      10,
+      "D[3,0,3]"
+    ],
+    [
+      11,
+      "T[0,0,7]"
+    ],
+    [
+      11,
+      "T[2,0,5]"
+    ],
+    [
+      11,
+      "T[4,0,3]"
+    ],
+    [
+      11,
+      "T[4,1,2]"
+    ],
+    [
+      11,
+      "D[0,0,7]"
+    ],
+    [
+      11,
+      "D[0,1,6]"
+    ],
+    [
+      11,
+      "D[0,3,4]"
+    ],
+    [
+      11,
+      "D[2,2,3]"
+    ],
+    [
+      11,
+      "D[4,1,2]"
+    ],
+    [
+      11,
+      "D[4,2,1]"
+    ],
+    [
+      11,
+      "D[6,0,1]"
+    ]
+  ],
+  "point": null,
+  "four_core": false,
+  "eliminate_first": 3,
+  "guard": "2048*h0^5*g0 - 896*h0^4*g0^2 - 96*h0^3*g0^3 + 14*h0^2*g0^4 + h0*g0^5",
+  "lint": "OK",
+  "scope": "Conditional on the proposed low-normal formulas. ALL residuals on originalD only; no E41/6h+g exclusions."
+}

@@ -1,0 +1,34 @@
+{
+  "updated": "2026-11-22 16:46 by X41 (Codex)",
+  "input_path": "swarm/X41/runs/guard11_hzero_p0.ms",
+  "input_sha256_uncompressed": "d576e5d44b2fe477b6d8cc6df2a1cc2900d627c60eb055eb2a9fb0b9337565c4",
+  "json_sha256": "39bff49a1c9f0334f7a1c3a1a659816ce762bdb629235318ace483dc4fb47a9b",
+  "prime": 0,
+  "variables": [
+    "u_s1v",
+    "u_ni2",
+    "a2v",
+    "a3v",
+    "a4v",
+    "a5v",
+    "a6v",
+    "a7v",
+    "invguard",
+    "tau"
+  ],
+  "dropped_variables": [
+    "u_ni8",
+    "a8v"
+  ],
+  "retained_parameters": [
+    "tau"
+  ],
+  "eliminate_first": 9,
+  "normalization": "v_s0=1",
+  "guard": "tau!=0",
+  "original_invisible_normal_columns": [],
+  "free_after_elimination": [
+    "ni8"
+  ],
+  "source_equivalence": "Original J specialized before elimination; only rational and tau-power units removed."
+}

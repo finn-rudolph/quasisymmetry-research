@@ -1,4 +1,4 @@
-Last updated 2026-11-22 16:40 by X41 (Codex), structural assistant
+Last updated 2026-11-22 16:49 by X41 (Codex), structural assistant
 
 # Parameter structure of normalized resonance
 
@@ -179,3 +179,26 @@ clears only powers of 12g and recorded parameter content, and records every resu
 Only two displayed rows are directly linear in the offsets, and they are the SAME polynomial: T[2,3,0] and D[1,5,0]. Thus this inspection supplies one linear relation, not three. Nine distinct zero-constant rows with at most 900 terms were exactly factored by `offset_factors.py` (0.10 seconds, 43 MB). Each remained a single irreducible factor of offset degree one or two. No simple product splitting was found. Files: `runs/affine_offsets.txt`, `runs/offset_factors.{txt,json}`.
 
 A next light possibility is to eliminate the six quadratic offset monomials from the coefficient matrix of the eight distinct degree-two, zero-constant rows, together with the one linear row. If their quadratic coefficient block has sufficiently small rank, polynomial row combinations can expose more linear offset equations. A rank over Q(h,g,a2,a3) would only prove a background-open statement; all new determinant loci would need separate treatment.
+
+## 8. Exact dense-background necessity, with explicit exceptional divisors
+
+The proposed light elimination has now been performed. Let X=a2 and Y=a3. The coefficient of u3 in the sole directly linear row factors, up to a nonzero rational scalar, as (8h+g)C, where
+
+    C = 416h^5-2024h^4g+1684h^3g^2+208h^3-413h^2g^3
+        -392h^2g+288h^2X+116hg^2-192hgX-28h+9g-16X.
+
+On C!=0, with the previously recorded parameter guards, solve that linear equation for u3 and substitute into the eight zero-constant rows of offset degree at most two. Their remaining quadratic block in (u1^2,u1*u2,u2^2) has rank exactly TWO over Q(h,g,X,Y). Polynomial row operations therefore give additional linear consequences. In particular, after the recorded normalization,
+
+    row(T[4,1,0]) - h^2 row(T[0,2,3])
+
+is linear in (u1,u2). No background content is discarded in obtaining this consequence: the only common factor removed is g. A second independent linear consequence follows by eliminating the two quadratic columns. Every content removed before the two linear rows appear depends only on h,g and is explicitly recorded in the certificate; no unnoticed background localization is used.
+
+The two coefficient rows have term counts (233,146) and (640,440). Their 2-by-2 determinant is a nonzero rational multiple of h^2*g*(8h+g)*C*E, where the irreducible polynomial E(h,g,X,Y) has 1553 terms and separate degrees (29,19,9,4). Exact factor multiplication and all polynomial row operations were checked. The full coefficients, factorization and derivation are in `runs/offset_linear_certificate.json.gz`, `runs/offset_rowrank.json.gz` and `runs/offset_rankfactors.json.gz`; the defining E is stored as the 1553-term determinant factor.
+
+Guard audit: the general Gaussian log also normalizes an UNUSED duplicate row 13 by g*(h+g/4). The factor g+4h is not an original guard. The actual certificate has been trimmed to the dependency graph of rows 0,1,3,11, whose four exact operations divide only by g and h+g/8. These operations were independently replayed as polynomial identities m*row-n*pivot=content*new_row. All base guard polynomials and all four used contents were exactly factored; every irreducible factor belongs to {h,g,g+8h,g+16h,g-2h,g-8h}. Thus g+4h is NOT inverted in the stated dense-background theorem. It remains visible in the broader exploratory Gaussian log to avoid silently hiding that optional division.
+
+Consequently, on the explicit open chart C*E!=0 and the recorded parameter guards, every normalized stage-10 resonance satisfies u1=u2=u3=0. This proves the three proposed low-normal formulas on that chart, independently of rational-slice sampling. Any additional component of the full normalized system on the original parameter chart must lie in C=0 or E=0. Neither divisor is asserted to contain an actual extra component. The nonzero-constant rows and higher-offset-degree rows have not yet been used to exclude them.
+
+The C=0 divisor is linear in X with coefficient 16(18h^2-12hg-1); any elimination of X on this divisor must separately retain the parameter locus 18h^2-12hg-1=0. The E divisor is not a parameter-only exceptional set, and generic-parameter specialization alone cannot remove it.
+
+All these runs were light polynomial arithmetic, with no Groebner solver: u3 elimination 0.76 s / 45 MB; quadratic-block elimination about 0.3 s / 40 MB; content factorization 0.22 s / 41 MB. They are finished. This is a meaningful reduction of the unresolved necessity problem, not a completeness theorem for Sigma10.

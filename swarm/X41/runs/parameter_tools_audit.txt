@@ -1,0 +1,4 @@
+syntax candidate_plane.py OK
+syntax norm_stage11.py OK
+syntax stage11_norm_check.py OK
+oversized []

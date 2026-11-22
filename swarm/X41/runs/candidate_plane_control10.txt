@@ -1,0 +1,2 @@
+GENERATED /home/d92/Code/mhd/swarm/X41/runs/candidate10_control16.ms sha256 8cf63951853fcd32acedc5fcca10958ea43a005080ffba8424061ad594013932 variables ('zinv', 'a2v', 'a3v') residual_rows 2 total_rows 3 eliminate_first 0 bytes 261 lint OK
+SCOPE Conditional on the proposed low-normal formulas. ALL residuals on originalD only; no E41/6h+g exclusions.

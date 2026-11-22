@@ -1,0 +1,18 @@
+PIVOT 0 column 0 terms [115, 85, 0, 199, 103] degrees (13, 10, 0, 0, 0, 3, 1) seconds 0.111
+ROW 1 terms [0, 354, 278, 739, 586] content terms 1 seconds 0.116
+ROW 3 terms [0, 0, 0, 233, 146] content terms 1 seconds 0.117
+ROW 11 terms [0, 115, 85, 279, 210] content terms 1 seconds 0.118
+ROW 13 terms [0, 354, 278, 739, 586] content terms 2 seconds 0.124
+ROW 19 terms [0, 354, 278, 739, 586] content terms 1 seconds 0.129
+PIVOT 11 column 1 terms [0, 115, 85, 279, 210] degrees (14, 10, 0, 0, 0, 3, 1) seconds 0.129
+ROW 1 terms [0, 0, 0, 640, 440] content terms 2 seconds 0.132
+ROW 13 terms [0, 0, 0, 640, 440] content terms 2 seconds 0.136
+ROW 19 terms [0, 0, 0, 640, 440] content terms 2 seconds 0.139
+PIVOT 3 column 3 terms [0, 0, 0, 233, 146] degrees (16, 10, 0, 0, 0, 4, 2) seconds 0.139
+ROW 1 terms [0, 0, 0, 0, 1] content terms 2799 seconds 0.147
+ROW 13 terms [0, 0, 0, 0, 1] content terms 2799 seconds 0.155
+ROW 19 terms [0, 0, 0, 0, 1] content terms 2799 seconds 0.163
+PIVOT 1 column 4 terms [0, 0, 0, 0, 1] degrees (0, 0, 0, 0, 0, 0, 0) seconds 0.164
+ROW 13 terms [0, 0, 0, 0, 0] content terms 0 seconds 0.164
+ROW 19 terms [0, 0, 0, 0, 0] content terms 0 seconds 0.164
+DONE rank 4 seconds 0.393 rss 41808

@@ -20,3 +20,10 @@ RUNNING 1020.1 VmPeak:	 1280592 kB VmRSS:	  620100 kB solver_bytes 31
 RUNNING 1080.1 VmPeak:	 1280592 kB VmRSS:	  620100 kB solver_bytes 31
 RUNNING 1140.1 VmPeak:	 1280592 kB VmRSS:	  620100 kB solver_bytes 31
 RUNNING 1200.1 VmPeak:	 1280592 kB VmRSS:	  620100 kB solver_bytes 31
+RUNNING 1260.1 VmPeak:	 1280592 kB VmRSS:	  620100 kB solver_bytes 31
+RUNNING 1320.1 VmPeak:	 1280592 kB VmRSS:	  620100 kB solver_bytes 31
+RUNNING 1380.1 VmPeak:	 1280592 kB VmRSS:	  620100 kB solver_bytes 31
+RUNNING 1440.1 VmPeak:	 1280592 kB VmRSS:	  620100 kB solver_bytes 31
+RUNNING 1500.1 VmPeak:	 1280592 kB VmRSS:	  620100 kB solver_bytes 31
+RUNNING 1560.1 VmPeak:	 1280592 kB VmRSS:	  620100 kB solver_bytes 31
+RUNNING 1620.1 VmPeak:	 1280592 kB VmRSS:	  620100 kB solver_bytes 31

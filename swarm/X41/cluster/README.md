@@ -1,4 +1,4 @@
-Last updated 2026-11-22 16:40 by X41 (Codex), parameter-input assistant
+Last updated 2026-11-22 16:51 by X41 (Codex)
 
 # Proposed X41 parameter jobs (not registered here)
 
@@ -170,3 +170,92 @@ and replays it. Outputs remain CLAIMs until the recorded certificate has an
 independent arithmetic check or referee re-derivation. Two planted members and
 one planted nonmember passed the optional-probe smoke and fresh-process replay
 in runs/affine_gb_probe_smoke.solver.txt and .replay.txt.
+## sigma11_candidate_plane
+
+Priority: high. This is the full conditional stage-11 parameter plane, with all 13 distinct residual equations after the proposed low-normal formulas and the exact unit-pivot elimination of a4,...,a7. The input has only a2,a3,h,g plus one guard inverse. It avoids the E41 graph denominator and does not exclude 6h+g=0.
+
+Request three independent jobs, characteristics 0, 65521 and 65519, submitted together. Each: 8 cores, 64 GB, 24 hours; solver budget 84000 seconds. Use the existing shell-job wrapper and these exact command strings from the repository root:
+
+    qslib/cluster/gen_solve.sh -g "python -B swarm/X41/candidate_plane.py --p 0 --stage 11 --tag candidate11_p0" -t 84000 -j 8 -m 300 -G g2 -e 3 -l 2 -o swarm/X41/cluster/out/candidate11_p0 -- swarm/X41/runs/candidate11_p0.ms
+
+    qslib/cluster/gen_solve.sh -g "python -B swarm/X41/candidate_plane.py --p 65521 --stage 11 --tag candidate11_p65521" -t 84000 -j 8 -m 300 -G g2 -e 3 -l 2 -o swarm/X41/cluster/out/candidate11_p65521 -- swarm/X41/runs/candidate11_p65521.ms
+
+    qslib/cluster/gen_solve.sh -g "python -B swarm/X41/candidate_plane.py --p 65519 --stage 11 --tag candidate11_p65519" -t 84000 -j 8 -m 300 -G g2 -e 3 -l 2 -o swarm/X41/cluster/out/candidate11_p65519 -- swarm/X41/runs/candidate11_p65519.ms
+
+All three input files have been generated and linted locally. Their variable order is zinv,a2v,a3v,h0,g0, so -e3 retains precisely h,g. All use deterministic linear algebra (-l2), since a non-unit ideal is an intended answer. The sole inverse equation is
+
+    zinv*h*g*(g+8h)*(g+16h)*(g-2h)*(g-8h)-1=0.
+
+The original-source guard strata remain separate questions. No E41 or 6h+g factor is inverted. The option --four-core exists only as a necessary superset; it is NOT used in these requests.
+
+Source artifact: swarm/X41/runs/candidate_presentation.json, SHA256
+
+    092261962af4c98afd2efba5bfd60af926cc96ef7b82bc68eb72512073b7c670.
+
+Locally checked input hashes:
+
+| characteristic | bytes | SHA256 |
+|---|---:|---|
+| 0 | 58540 | 1f49d60358c99daead016c88bbc3f1af676cc110d553a072cc08ff4a0d299759 |
+| 65521 | 50349 | c7d920d85815a4620cd7581d80f0711422fc6683ca0c042e3e3a8d22e43139c5 |
+| 65519 | 50324 | 94c188d7475a5d6cf69df52cfd2663526cf8e4f9ce5ac0dbbdfb868af5f8fa14 |
+
+Controls generated but no solver launched locally:
+
+    swarm/sw run X41 swarm/X41/candidate_plane.py --p 0 --stage 10 --point 1 6 --tag candidate10_control16
+    swarm/sw run X41 swarm/X41/candidate_plane.py --p 0 --stage 11 --point 1 6 --tag candidate11_control16
+
+The stage-10 point control should have degree nine; stage11 should be empty, consistently with turn1. The stage11 specialized input has harmless duplicate-polynomial lint warnings; all plane inputs lint OK. Metadata files record source labels, exact guards, variable order and hashes.
+
+Interpretation:
+
+- A zero-dimensional non-unit elimination ideal gives an explicit finite parameter container for this conditional family. Recover the a2,a3 fibres and certify the relevant ideal identities before upgrading evidence.
+- A positive-dimensional elimination ideal may identify a parameter curve; certify actual fibres before interpreting a projection closure. A genuine curve of conditional solutions is also a curve in the original normalized resonance system on the stated guard chart.
+- A unit ideal excludes this conditional family on the guard chart. Exclusion of the full original resonance locus still requires proving necessity of the three low-normal formulas.
+- Resource interruption is a scheduling signal: retain inputs and logs and escalate resources. It is not a mathematical result and does not end the lane.
+
+This job is useful independently of the ongoing generic Q(h,g) computation. Its mathematical applicability to ALL resonances is gated by the separate necessity argument; work on that argument and the original guard strata continues while these jobs run.
+## stage11_conditional_norms — optional, lower priority
+
+This request retains the direct norm route as a cross-check and parameter-container computation. The higher-priority request is sigma11_candidate_plane in CANDIDATE_PLANE_REQUEST.md, which avoids the large E41 graph factor.
+
+Two independent jobs, indices 0 and 1: each 1 core, 32 GB, 24 hours, shell timeout 84000 seconds. FLINT is used with its default single thread. Run from the repository root through the orchestrator's shell-job wrapper:
+
+    timeout --kill-after=60 84000 bash -c 'python -B swarm/X41/norm_stage11.py --index 0 --monitor-seconds 86400 && python -B swarm/X41/stage11_norm_check.py --index 0'
+
+    timeout --kill-after=60 84000 bash -c 'python -B swarm/X41/norm_stage11.py --index 1 --monitor-seconds 86400 && python -B swarm/X41/stage11_norm_check.py --index 1'
+
+The generator script is not an msolve job: it computes exact FLINT multivariate resultants Res_a2(P,R_i), strips only recorded old guards and graph factors, and retains the complete expanded norms. There is no ad hoc address-space cap. An independent bounded bash monitor records RSS and VmPeak to runs/stage11_norm<index>.monitor.txt every ten seconds, ending at process exit or its stated deadline.
+
+Inputs:
+
+- runs/graph_stage11.json, SHA256 ff981fc5577c53b524c7f67c2c157a136a9e584d4849ca8f4bc3b1899b89f35b;
+- P is the degree-nine a2 eliminant;
+- R0 and R1 are distinct degree-eight remainders from D[0,0,7] and D[6,0,1], each 3011 terms, coprime as polynomials in Q[h,g,a2].
+
+The local norm attempt reached the actual resultant calculation, then exceeded a temporary baseline-plus-170MiB virtual-memory increment. That increment has been removed. This is a resource escalation, not a mathematical outcome. The main lane's long generic computation remained active; no competing full-memory norm run was launched locally.
+
+Outputs per index:
+
+- runs/stage11_norm<index>.poly.txt, or its gzip/chunked form: the full norm;
+- runs/stage11_norm<index>.json, or gzip/chunks: removed parameter factors with exponents, scalar, remaining norm and any factorization;
+- runs/stage11_norm_check_<index>.json: eight independent modular Sylvester determinant checks at four parameter pairs and fresh primes 1000000007,1000000009, plus checks of the known-factor division and an intentional corrupted constant;
+- monitor text.
+
+Compression/chunking occurs only after retaining the content hash. Files larger than 1.9MB are gzip-compressed; if necessary the gzip stream is split into 1.8MB parts. The checker reads these bundles without depending on a single oversized committed file.
+
+Once both jobs have completed and passed their sample checks, run this dependent postprocessor (1 core, 32GB, up to 24h):
+
+    timeout --kill-after=60 84000 python -B swarm/X41/stage11_norm_check.py
+
+It repeats the independent determinant checks and computes the exact gcd of the two stripped parameter norms. The checker itself passed a local planted-polynomial self-test: exact gcds, modular determinants and deliberate corruption rejection (runs/stage11_norm_check_selftest.txt).
+
+Interpretation:
+
+- Constant stripped gcd implies their common parameter zero set is finite on the stated guard chart. It is only a container: the two norms can vanish at different roots of P.
+- A nonconstant gcd gives a possible shared parameter curve, not proof of a common P-root or an actual resonance curve.
+- The old D factors, 6h+g and E41 are separately retained exceptional charts. Removed graph factors do not become actual exceptional-parameter claims.
+- The family remains conditional until necessity of the low-normal formulas is established. Every ideal implication and guard therefore retains this qualification.
+- A timeout or memory limit triggers resource escalation, not a mathematical conclusion or lane termination.
+
+Do not register this optional request automatically if the smaller full conditional plane resolves the needed projection first.

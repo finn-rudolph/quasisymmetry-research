@@ -1,0 +1,31 @@
+{
+  "updated": "2026-11-22 16:48 by X41 (Codex)",
+  "source_sha256": "2c1d48c575cbbf9f62db468c1945f9de3961edac3b19a5a3d9beadaea1c9fb35",
+  "specialization": "h0=0, g0 and all a2..a8 arbitrary",
+  "vector": {
+    "s7v": "-8",
+    "ni8": "1",
+    "all_other_columns": "0"
+  },
+  "rows_checked": 87,
+  "all_products_zero": true,
+  "fault_s7_minus7_nonzero_rows": [
+    [
+      11,
+      "D[0,0,7]"
+    ],
+    [
+      11,
+      "D[2,0,5]"
+    ],
+    [
+      11,
+      "D[4,0,3]"
+    ],
+    [
+      11,
+      "D[6,0,1]"
+    ]
+  ],
+  "scope": "Exact homogeneous J11 kernel, v_s0=0; proves full column-rank failure at h0=0 but says nothing by itself about existence of a normalized v_s0=1 solution."
+}

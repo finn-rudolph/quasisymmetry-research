@@ -1,0 +1,2 @@
+GENERATED /home/d92/Code/mhd/swarm/X41/runs/candidate11_control16.ms sha256 0f3b75c8e74247a7195204cad8ff825fb73eda3fbce467fdcffa46b7aa30a115 variables ('zinv', 'a2v', 'a3v') residual_rows 13 total_rows 14 eliminate_first 0 bytes 1874 lint WARN: duplicate-polynomial x2
+SCOPE Conditional on the proposed low-normal formulas. ALL residuals on originalD only; no E41/6h+g exclusions.

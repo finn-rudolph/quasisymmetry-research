@@ -1,0 +1,2 @@
+GENERATED /home/d92/Code/mhd/swarm/X41/runs/candidate11_p65521.ms sha256 c7d920d85815a4620cd7581d80f0711422fc6683ca0c042e3e3a8d22e43139c5 variables ('zinv', 'a2v', 'a3v', 'h0', 'g0') residual_rows 13 total_rows 14 eliminate_first 3 bytes 50349 lint OK
+SCOPE Conditional on the proposed low-normal formulas. ALL residuals on originalD only; no E41/6h+g exclusions.

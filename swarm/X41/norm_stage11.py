@@ -1,4 +1,4 @@
-# Last updated 2026-11-22 16:42 by X41 (Codex), moving-family assistant
+# Last updated 2026-11-22 16:49 by X41 (Codex), moving-family assistant
 """Exact conditional stage11 norm; lightweight allocation with explicit escalation.
 Run through swarm/sw run X41. --index selects one of the two nonzero residues.
 """
@@ -28,12 +28,13 @@ def pack(path):
 
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--index',type=int,choices=(0,1),default=0)
-    args=ap.parse_args()
+    ap.add_argument('--monitor-seconds',type=int,default=10800);args=ap.parse_args()
+    assert args.monitor_seconds>0
     resource.setrlimit(resource.RLIMIT_CORE,(0,0))
     monitor_path=HERE/'runs'/f'stage11_norm{args.index}.monitor.txt'
-    monitor_code='deadline=$((SECONDS+10800)); while kill -0 "$1" 2>/dev/null && ((SECONDS<deadline)); do date "+%Y-%m-%d %H:%M:%S"; awk \'/^VmRSS:|^VmPeak:/ {print}\' "/proc/$1/status"; sleep 10; done'
+    monitor_code='deadline=$((SECONDS+$2)); while kill -0 "$1" 2>/dev/null && ((SECONDS<deadline)); do date "+%Y-%m-%d %H:%M:%S"; awk \'/^VmRSS:|^VmPeak:/ {print}\' "/proc/$1/status"; sleep 10; done'
     monitor_log=monitor_path.open('w')
-    monitor=subprocess.Popen(['bash','-c',monitor_code,'monitor',str(os.getpid())],stdout=monitor_log,stderr=subprocess.STDOUT,start_new_session=True)
+    monitor=subprocess.Popen(['bash','-c',monitor_code,'monitor',str(os.getpid()),str(args.monitor_seconds)],stdout=monitor_log,stderr=subprocess.STDOUT,start_new_session=True)
     def stop_monitor():
         if monitor.poll() is None:os.killpg(monitor.pid,signal.SIGTERM)
         monitor.wait();monitor_log.close()

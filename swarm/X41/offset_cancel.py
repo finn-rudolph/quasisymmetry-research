@@ -1,4 +1,4 @@
-# Last updated 2026-11-22 16:48 by X41 (Codex), structural assistant
+# Last updated 2026-11-22 16:44 by X41 (Codex), structural assistant
 """Authorized light cancellation of quadratic offset coefficients; no solver."""
 import gzip,json,subprocess,time,resource
 from pathlib import Path
