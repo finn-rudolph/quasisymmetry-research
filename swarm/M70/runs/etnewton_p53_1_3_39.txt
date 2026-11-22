@@ -1,0 +1,22 @@
+start: E_T jet {'e3_1': 49, 'e3_2': 40, 'e3_3': 32, 'e4_2': 52, 'e4_4': 40, 'w0': 7, 'w1': 13, 'w2': 6, 'w3': 51, 'g': 3, 's': 39} (3.1s)
+series evaluator: 280 polynomials (546245 terms) (5.0s)
+Jacobian at the start: rank 11 of 11
+  precision 2 (6.7s)
+  precision 4 (7.6s)
+  precision 8 (8.5s)
+  precision 16 (9.4s)
+  precision 32 (10.3s)
+  precision 64 (11.3s)
+  precision 128 (12.4s)
+  precision 256 (13.7s)
+  precision 512 (15.6s)
+  precision 1024 (18.6s)
+  precision 2048 (24.1s)
+  precision 4096 (35.3s)
+  precision 8192 (59.3s)
+residual zero mod t^8192: True
+  total degree 20: 231 unknowns, 8192 equations, nullity 0 (76.8s)
+  total degree 55: 1596 unknowns, 8192 equations, nullity 0 (82.9s)
+  total degree 90: 4186 unknowns, 8192 equations, nullity 0 (104.3s)
+  total degree 125: 8001 unknowns, 8192 equations, nullity 0 (146.9s)
+relation of total bidegree <= (None, None) found: False

@@ -1,4 +1,4 @@
-Last updated 2026-11-22 13:35 by lane M70 (Claude Opus 5.5)
+Last updated 2026-11-22 13:42 by lane M70 (Claude Opus 5.5)
 
 # M70 notes
 
@@ -88,3 +88,22 @@ Last updated 2026-11-22 13:35 by lane M70 (Claude Opus 5.5)
   at degree 119, 1 at 120 (`--selftest 120`). So E_T is not a low-degree curve; this is why every F4 form is heavy.
 - 2026-11-22 13:35 Chart form (w3 by row 18, DRL, 2 threads): still at F4 degree 11 with 5300 basis elements after 21 min CPU,
   2.1 GB (slower than the kernel form); left to its 900 s wall timeout.
+- 2026-11-22 13:39 Orchestrator (13:3x): the cluster limit is lifted; requests as the work needs them, each well-formed (a
+  formulation measured locally and known to start). MISSION.md updated accordingly.
+- 2026-11-22 13:39 Chart form on the s-line mod 43: SIGSEGV at 2.7 GB after 825 s, F4 degree 14 (matrix 64785 x 96510)
+  (`runs/etl_chart_23_26_t_p43.txt`). So DRL kernel form dies at degree 13, chart form at degree 14 (3 GB).
+- 2026-11-22 13:39 **Second prime:** Newton at (1, 3, 39) mod 53 (`runs/etnewton_p53_1_3_39.txt`): Jacobian rank 11 (smooth,
+  transversal), branch to t^8192, no relation of total degree <= 125: degree >= 126 there too (CLAIM, two primes).
+- 2026-11-22 13:39 Cluster generator `cluster/gen_targets.sh OUT L43 L31 P43 P31` (builds the cores from git, 3 min, then writes
+  the E_T targets; tested locally, all four targets lint clean; sha256 in NOTES below when submitted).
+- 2026-11-22 13:42 **h = 0 chart (exact over Z on the Q-model; `h0_chart.py`, `runs/h0_chart.txt`, 5 s):** at h = 0 the even
+  conditions reduce with 17 monomial pivots (integer x g^a s^b) to 11 equations in 10 unknowns (e3_1, e3_2, e3_3,
+  e4_2, e4_3, e4_4, e5_3, e5_4, e6_4, e6_5), 34-1692 terms; free: e7_4, e7_5, e8_0, e8_2, e8_5, e8_6 (six, one more
+  than generic). Overdetermined by one: the jets exist over a curve C0 of the (g, s)-plane (M64's count 11/10).
+  Odd at h = 0: 16 pivots (integer x s^b; no g), 12 rows x 11 columns left (C0' = 9 columns o3_0, o3_2, o3_3, o4_2,
+  o4_3, o5_3, o5_4, o6_3, o6_4; Pp, q11), zero columns o7_4, o7_5, o8_0, o8_4, o8_5. So rank C <= 25 at h = 0, and
+  dim Pi = 2 - (rank N0 - rank C0'). **K45 fails at h = 0:** N0 composed with the h = 0 substitution depends on the
+  free coordinate e7_5 (`h0_rigid.py`). Counts: non-rigid jets at h = 0 = 24 equations in 24 unknowns (finitely many,
+  e7_5 included); E_T at h = 0 ("ET0") = 24 equations in 23 unknowns: expected EMPTY. If ET0 is inconsistent, M40
+  Theorem 2 (no hypothesis on h) gives (AX)(i) on the guard plane h0 = 0 at stage 10 (fact 344bb284 open).
+  Running: `h0_rigid.py 65521 --solve ET0` (msolve -g 1, 3 GB); `h0_line.py 101 3,0 0,1` (C0 on a line; slow).

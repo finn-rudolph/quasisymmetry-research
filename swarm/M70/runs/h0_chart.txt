@@ -1,0 +1,27 @@
+h = 0: 28 non-zero even conditions (6657 terms)
+   1: e4_1  pivot 3 h^0 g^0 s^0 (equation 10 terms); monomial contents removed []; 27 equations left, max 610 terms (0.1s)
+   2: e5_2  pivot -4 h^0 g^0 s^0 (equation 32 terms); monomial contents removed []; 26 equations left, max 684 terms (0.2s)
+   3: e6_1  pivot -120 h^0 g^0 s^0 (equation 84 terms); monomial contents removed []; 25 equations left, max 690 terms (0.3s)
+   4: e6_3  pivot 24 h^0 g^0 s^0 (equation 109 terms); monomial contents removed []; 24 equations left, max 719 terms (0.4s)
+   5: e7_3  pivot -48 h^0 g^0 s^0 (equation 244 terms); monomial contents removed []; 23 equations left, max 750 terms (0.5s)
+   6: e7_2  pivot -192 h^0 g^0 s^0 (equation 284 terms); monomial contents removed []; 22 equations left, max 736 terms (0.6s)
+   7: e8_1  pivot -2520 h^0 g^0 s^0 (equation 517 terms); monomial contents removed []; 21 equations left, max 736 terms (0.6s)
+   8: e8_4  pivot -576 h^0 g^0 s^0 (equation 661 terms); monomial contents removed []; 20 equations left, max 731 terms (0.6s)
+   9: e8_3  pivot 1920 h^0 g^0 s^0 (equation 731 terms); monomial contents removed []; 19 equations left, max 663 terms (0.6s)
+  10: e3_0  pivot -24 h^0 g^0 s^1 (equation 9 terms); monomial contents removed [(0, 0, 1)]; 18 equations left, max 1059 terms (0.7s)
+  11: e4_0  pivot 96 h^0 g^0 s^2 (equation 50 terms); monomial contents removed [(0, 0, 1), (0, 0, 2), (0, 0, 3), (0, 0, 4)]; 17 equations left, max 1393 terms (0.8s)
+  12: e5_0  pivot 1920 h^0 g^0 s^3 (equation 175 terms); monomial contents removed [(0, 0, 2), (0, 0, 3)]; 16 equations left, max 1484 terms (1.0s)
+  13: e5_1  pivot -48 h^0 g^1 s^2 (equation 173 terms); monomial contents removed [(0, 0, 1), (0, 0, 2), (0, 1, 2)]; 15 equations left, max 1750 terms (1.1s)
+  14: e6_0  pivot 15360 h^0 g^0 s^4 (equation 576 terms); monomial contents removed [(0, 0, 3), (0, 0, 4)]; 14 equations left, max 1835 terms (1.3s)
+  15: e6_2  pivot -960 h^0 g^2 s^3 (equation 647 terms); monomial contents removed [(0, 1, 3), (0, 2, 3), (0, 3, 3)]; 13 equations left, max 1964 terms (1.4s)
+  16: e7_0  pivot 1290240 h^0 g^0 s^5 (equation 1513 terms); monomial contents removed [(0, 0, 5)]; 12 equations left, max 1921 terms (1.4s)
+  17: e7_1  pivot 23040 h^0 g^3 s^4 (equation 1921 terms); monomial contents removed []; 11 equations left, max 1692 terms (1.4s)
+even reduction at h = 0: 11 equations in 10 unknowns ['e3_1', 'e3_2', 'e3_3', 'e4_2', 'e4_3', 'e4_4', 'e5_3', 'e5_4', 'e6_4', 'e6_5']; terms [93, 34, 283, 170, 1692, 907, 489, 908, 477, 318, 343]; jet degrees [4, 3, 6, 5, 8, 7, 6, 7, 6, 6, 6]; (g,s)-degrees [[4, 6], [3, 3], [4, 8], [5, 7], [8, 11], [6, 11], [5, 9], [6, 11], [5, 9], [6, 8], [5, 8]]
+   pivots [('e4_1', 3, [0, 0]), ('e5_2', -4, [0, 0]), ('e6_1', -120, [0, 0]), ('e6_3', 24, [0, 0]), ('e7_3', -48, [0, 0]), ('e7_2', -192, [0, 0]), ('e8_1', -2520, [0, 0]), ('e8_4', -576, [0, 0]), ('e8_3', 1920, [0, 0]), ('e3_0', -24, [0, 1]), ('e4_0', 96, [0, 2]), ('e5_0', 1920, [0, 3]), ('e5_1', -48, [1, 2]), ('e6_0', 15360, [0, 4]), ('e6_2', -960, [2, 3]), ('e7_0', 1290240, [0, 5]), ('e7_1', 23040, [3, 4])]
+   free (in no equation): ['e7_4', 'e7_5', 'e8_0', 'e8_2', 'e8_5', 'e8_6']
+   equations free of jets (conditions on (g, s) alone): 0
+odd elimination at h = 0: 16 monomial pivots [('o3_1', 4, [0, 0]), ('o4_1', -4, [0, 0]), ('o4_0', 192, [0, 1]), ('o5_1', -24, [0, 1]), ('o5_2', 12, [0, 1]), ('o5_0', 384, [0, 2]), ('o6_2', -96, [0, 2]), ('o6_1', -96, [0, 2]), ('o6_0', 23040, [0, 3]), ('o7_3', -576, [0, 3]), ('o7_1', -11520, [0, 3]), ('o7_2', 960, [0, 3]), ('o7_0', -46080, [0, 4]), ('o8_3', -7680, [0, 4]), ('o8_2', 2304, [0, 4]), ('o8_1', -23040, [0, 4])]
+   rows left (stage): [(5, 6), (9, 7), (12, 8), (13, 8), (16, 8), (17, 8), (18, 8), (21, 9), (22, 9), (25, 9), (26, 9), (27, 9)]; zero rows: []
+   C columns left: ['o3_0', 'o3_2', 'o3_3', 'o4_2', 'o4_3', 'o5_3', 'o5_4', 'o6_3', 'o6_4', 'o7_4', 'o7_5', 'o8_0', 'o8_4', 'o8_5']; identically zero on the rows left: ['o7_4', 'o7_5', 'o8_0', 'o8_4', 'o8_5']
+   odd core at h = 0: 12 x 11, columns ['o3_0', 'o3_2', 'o3_3', 'o4_2', 'o4_3', 'o5_3', 'o5_4', 'o6_3', 'o6_4', 'Pp', 'q11']; entry terms [[3, 4, 8, 0, 0, 0, 0, 0, 0, 16, 11], [15, 21, 36, 2, 8, 0, 0, 0, 0, 67, 52], [135, 146, 241, 37, 95, 4, 15, 0, 0, 418, 370], [75, 89, 145, 16, 44, 2, 8, 0, 0, 252, 212], [79, 92, 146, 17, 49, 2, 8, 0, 0, 250, 207], [47, 60, 104, 6, 26, 0, 2, 0, 0, 203, 156], [27, 32, 76, 2, 8, 0, 0, 0, 0, 152, 124], [499, 587, 947, 176, 381, 33, 91, 4, 16, 1443, 1416], [312, 364, 565, 101, 216, 19, 49, 2, 8, 886, 904], [307, 359, 558, 97, 215, 18, 48, 2, 8, 872, 860], [267, 302, 495, 80, 176, 6, 30, 0, 2, 833, 711], [191, 204, 331, 48, 122, 6, 20, 0, 0, 583, 531]]
+saved (5.3s)

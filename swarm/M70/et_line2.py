@@ -93,6 +93,7 @@ def main():
     ap.add_argument('--variant', default='ker'); ap.add_argument('--timeout', type=int, default=600)
     ap.add_argument('--threads', type=int, default=1); ap.add_argument('--nosolve', action='store_true')
     ap.add_argument('--weights', default='', help='Kummer weights, e.g. e3_1=2,e3_3=1,w0=1')
+    ap.add_argument('--write', default='', help='write the msolve input to this path and stop (for cluster runs)')
     ap.add_argument('--wsearch', type=int, default=0, help='search jet weights in 1..B (cover rule of M60)')
     a = ap.parse_args()
     p = a.p
@@ -165,6 +166,10 @@ def main():
     print('%s variant %s, P0 %s, dirs %s: %d equations in %d unknowns %s; terms %s; degrees %s; guards: %d factors (%.1fs)' % (
         'line' if len(dirs) == 1 else 'plane', a.variant, P0, dirs, len(polys), len(used), used,
         [len(f) for f in polys], [int(f.total_degree()) for f in polys], len(guards), time.time() - t0), flush=True)
+    if a.write:
+        info = msolve.write_input(a.write, polys, p, variables=used)
+        print('wrote %s (variables in this order: %s)' % (a.write, used), flush=True)
+        return
     if a.nosolve:
         return
     tag = '%s_%s_%s_p%d_%d' % (a.variant, a.P0.replace(',', '_'), a.d.replace(',', '_'), p, os.getpid())
