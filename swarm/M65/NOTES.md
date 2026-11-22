@@ -1,4 +1,4 @@
-Last updated 2026-11-22 00:27 by M65 (Claude Fable 5.2)
+Last updated 2026-11-22 00:31 by M65 (Claude Fable 5.2)
 
 # M65 notes: (AX)(i) over the reals
 
@@ -82,3 +82,4 @@ l. 1415-1460.
   the stored 1300-bit points, other rows 1e-4..1e-7, det J != 0.
 - NEXT: write result.md (sections of rules/LANE.md End), scope.md done; optional: JetSys second engine for the E_T
   point (recipe: M56 REVIEW verdict 1; needs M40's X0 lifted to Q) -- otherwise for the referee.
+- 2026-11-22 00:31: result.md written (Sec. 0-9), scope.md written. No process running. Optional next: JetSys leg.
