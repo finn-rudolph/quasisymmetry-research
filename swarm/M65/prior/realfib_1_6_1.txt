@@ -1,0 +1,18 @@
+# swarm/sw run M65 swarm/M65/prior/realfib.py 128 1,6,1   (2026-11-21, cores 12-15, 3 GB; stdout verbatim)
+P = (1, 6, 1): msolve 2028.1 s, input sha256 b8cffb30be15..., 55 real points
+  signs evaluated in 5.4 s
+  core[ 5]: + 27 - 28 undecided   0   log10 rel size min -30.2 median -5.7
+  core[ 6]: + 22 - 33 undecided   0   log10 rel size min -36.0 median -6.7
+  core[ 7]: +  0 -  0 undecided  55   log10 rel size min -96.3 median -82.4
+  core[ 8]: + 29 - 26 undecided   0   log10 rel size min -31.7 median -6.1
+  core[ 9]: + 22 - 33 undecided   0   log10 rel size min -36.1 median -6.9
+  core[10]: +  0 -  0 undecided  55   log10 rel size min -96.2 median -82.6
+  core[11]: +  0 -  0 undecided  55   log10 rel size min -96.2 median -82.5
+  core[12]: + 27 - 28 undecided   0   log10 rel size min -30.9 median -6.0
+  core[13]: +  0 -  0 undecided  55   log10 rel size min -91.2 median -81.3
+  core[14]: +  0 -  0 undecided  55   log10 rel size min -90.6 median -80.6
+  core[15]: + 22 - 33 undecided   0   log10 rel size min -36.0 median -6.7
+  core[16]: +  0 -  0 undecided  55   log10 rel size min -92.0 median -82.8
+  core[17]: + 26 - 29 undecided   0   log10 rel size min -32.4 median -7.3
+  core[18]: +  0 -  0 undecided  55   log10 rel size min -92.0 median -82.8
+  sign patterns (core[8], core[5], core[9], core[6], core[17]) per real point: ----- +++-- +-+-- +-+-- -+--- ----- ++--- ++--+ ++-++ --+-- -+-++ +---- +-+++ -++++ ++--- +-+-+ +--++ -+--- +-+-+ --+++ +-+-- -+-++ ----+ -+-++ +-+-+ +---+ +-+-- +-+++ -+--- -+-+- --+-- +-+-- ----+ ++-++ -+-++ -+--+ ++--- -++-- ++--- ++-++ -++-+ ---+- -+-++ -+-++ --+++ ++++- +-+-- ----- ++++- ++--- ---++ --+++ +---- ++--- +--+-

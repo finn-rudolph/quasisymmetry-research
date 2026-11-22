@@ -1,0 +1,8 @@
+P = (1, 6, 1): 55 real points; all 55 x 5 signs certified
+  subsets of size 1 with a constant combination positive at all 55 real points: none
+  subsets of size 2 with a constant combination positive at all 55 real points: none
+  subsets of size 3 with a constant combination positive at all 55 real points: none
+  subsets of size 4 with a constant combination positive at all 55 real points: none
+  subsets of size 5 with a constant combination positive at all 55 real points: none
+  sign patterns (rows (8, 5, 9, 6, 17)): ----- +++-- +-+-- +-+-- -+--- ----- ++--- ++--+ ++-++ --+-- -+-++ +---- +-+++ -++++ ++--- +-+-+ +--++ -+--- +-+-+ --+++ +-+-- -+-++ ----+ -+-++ +-+-+ +---+ +-+-- +-+++ -+--- -+-+- --+-- +-+-- ----+ ++-++ -+-++ -+--+ ++--- -++-- ++--- ++-++ -++-+ ---+- -+-++ -+-++ --+++ ++++- +-+-- ----- ++++- ++--- ---++ --+++ +---- ++--- +--+-
+  distinct sign patterns: 25 of 32; antipodal pairs present: 10

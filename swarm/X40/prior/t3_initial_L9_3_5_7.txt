@@ -1,0 +1,18 @@
+asym sha 0e4d1507120cb015 cross sha b557d54fb10a9393
+condition 1: lowest a0-order 0, terms of leading form 15
+condition 2: lowest a0-order 0, terms of leading form 15
+condition 3: lowest a0-order 0, terms of leading form 15
+condition 4: lowest a0-order 0, terms of leading form 15
+condition 5: lowest a0-order 0, terms of leading form 15
+condition 6: lowest a0-order 0, terms of leading form 15
+condition 7: lowest a0-order 0, terms of leading form 15
+condition 8: lowest a0-order 0, terms of leading form 15
+zero set of the leading forms in (k1,h1,k2,h2,k3,g1,g2): dim 6
+its projection to (k1,h1,k2,g1,g2): dim 7 vdim -1
+crossing cover: dim 2 vdim -1
+projection + crossing ideal: dim 2 vdim -1
+projection ideal contained in crossing ideal (cover inside the leading-form set): 1
+crossing ideal contained in projection ideal (leading-form set lies over the cover): 0
+
+
+exit 0 10.7s

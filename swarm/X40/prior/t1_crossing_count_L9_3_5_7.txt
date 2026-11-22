@@ -1,0 +1,6 @@
+input swarm/X40/prior/t1_a0_L9_3_5_7_p65521.ms sha256 b557d54fb10a9393 vars ['k1', 'h1', 'k2', 'g1', 'g2'] polys 7
+dim 0
+vdim 536
+
+
+exit 0 3.6s

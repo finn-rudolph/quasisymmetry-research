@@ -1,0 +1,6 @@
+asym sha 0e4d1507120cb015 cross sha b557d54fb10a9393
+Singular error: no more memory
+System 2508608k:2508608k Appl 2443179k/65228k Malloc 72k/0k Valloc 2508336k/65228k Pages 627084/0 Regions 1620:1620 Internal: 189232
+halt 14
+exit 14 364.2s
+STOPPED by the brief writer: Singular out of memory at the 3 GB limit after 364 s (std in the ordering (ds(1),dp(7))).

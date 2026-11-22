@@ -1,0 +1,171 @@
+# swarm/sw run M65 swarm/M65/prior/realfib.py 128 1,6,3/5 2,3,5 -1,6,1 1,20,1/3 1,6,-1 -1,6,-3 2,3,-5 1,1,-1/2 1,6,1/10 1,6,10   (2026-11-21, cores 12-15; per-point msolve timeout 420 s; stdout verbatim)
+P = (1, 6, 3/5): msolve 146.4 s, input sha256 1ca4be15a4bb..., 66 real points
+  signs evaluated in 6.4 s
+  core[ 5]: + 32 - 34 undecided   0   log10 rel size min -31.3 median -5.5
+  core[ 6]: + 27 - 39 undecided   0   log10 rel size min -36.3 median -6.6
+  core[ 7]: +  0 -  0 undecided  66   log10 rel size min -96.4 median -82.3
+  core[ 8]: + 29 - 37 undecided   0   log10 rel size min -32.0 median -6.2
+  core[ 9]: + 34 - 32 undecided   0   log10 rel size min -36.7 median -7.0
+  core[10]: +  0 -  0 undecided  66   log10 rel size min -96.0 median -82.3
+  core[11]: +  0 -  0 undecided  66   log10 rel size min -96.0 median -81.8
+  core[12]: + 32 - 34 undecided   0   log10 rel size min -31.3 median -5.7
+  core[13]: +  0 -  0 undecided  66   log10 rel size min -91.2 median -81.3
+  core[14]: +  0 -  0 undecided  66   log10 rel size min -90.6 median -80.4
+  core[15]: + 27 - 39 undecided   0   log10 rel size min -36.3 median -6.6
+  core[16]: +  0 -  0 undecided  66   log10 rel size min -92.8 median -82.5
+  core[17]: + 29 - 37 undecided   0   log10 rel size min -32.8 median -7.4
+  core[18]: +  0 -  0 undecided  66   log10 rel size min -92.8 median -82.5
+  sign patterns (core[8], core[5], core[9], core[6], core[17]) per real point: +---- ---+- -++-- +-+-+ ----- +++++ --+-- +-+-+ +-+-- ++--- -++-- --+++ ++-++ -+-++ +++++ -+--- -+--- -+--- +-+-- --+++ -+--- +-+-- -+-++ +---- +-+-- +-+-+ +-+-- -+-++ ---++ --+-- +-+-- -+--+ -+--+ -+-++ +-+-- ++-++ -+-++ ----+ +-+-- --+++ ++--- +-++- --+++ -+--+ --+-- -+--+ ++-++ -++-+ ---+- -++-- -+-++ --+-- -+-++ --+++ +-++- ++++- -++-- ----- --+-+ ++++- ++++- ++--- --+++ +---- ++--- +--+-
+P = (2, 3, 5): msolve 162.4 s, input sha256 a5353a97a52a..., 64 real points
+  signs evaluated in 6.9 s
+  core[ 5]: + 28 - 36 undecided   0   log10 rel size min -30.5 median -8.0
+  core[ 6]: + 32 - 32 undecided   0   log10 rel size min -34.9 median -9.4
+  core[ 7]: +  0 -  0 undecided  64   log10 rel size min -98.0 median -84.9
+  core[ 8]: + 34 - 30 undecided   0   log10 rel size min -31.2 median -8.4
+  core[ 9]: + 28 - 36 undecided   0   log10 rel size min -34.3 median -8.6
+  core[10]: +  0 -  0 undecided  64   log10 rel size min -98.0 median -86.3
+  core[11]: +  0 -  0 undecided  64   log10 rel size min -98.0 median -85.8
+  core[12]: + 28 - 36 undecided   0   log10 rel size min -30.7 median -8.2
+  core[13]: +  0 -  0 undecided  64   log10 rel size min -93.0 median -83.6
+  core[14]: +  0 -  0 undecided  64   log10 rel size min -92.9 median -83.6
+  core[15]: + 32 - 32 undecided   0   log10 rel size min -34.9 median -9.4
+  core[16]: +  0 -  0 undecided  64   log10 rel size min -94.9 median -85.4
+  core[17]: + 30 - 34 undecided   0   log10 rel size min -32.4 median -9.9
+  core[18]: +  0 -  0 undecided  64   log10 rel size min -94.9 median -85.4
+  sign patterns (core[8], core[5], core[9], core[6], core[17]) per real point: ++--+ +-+-- +-+++ +---- ++-++ +--++ --+-+ +--++ -+-++ ----- +-+-- -+-+- --+-- ++-++ --+++ -+-++ ----- +--++ -+-+- -+--- +-+-- ++-++ +--++ --+-- -+--- -++++ +-+++ -++-- ++-++ ++-+- -++-- -+--- -+-+- -++-- ++--- +-+++ +-+++ ----+ --+++ --+++ -++-- +-++- --+++ --+++ -+++- +--+- +-+-- ++--- ++--+ +++-+ ----+ +-+-- ----+ +--+- +-+-- +--++ ----- --++- ++--- +++-- ---++ ++--+ ++--- +--+-
+P = (-1, 6, 1): msolve 128.7 s, input sha256 e55aa1140336..., 74 real points
+  signs evaluated in 6.7 s
+  core[ 5]: + 39 - 35 undecided   0   log10 rel size min -30.6 median -6.8
+  core[ 6]: + 39 - 35 undecided   0   log10 rel size min -35.3 median -7.6
+  core[ 7]: +  0 -  0 undecided  74   log10 rel size min -95.8 median -82.7
+  core[ 8]: + 34 - 40 undecided   0   log10 rel size min -31.0 median -6.4
+  core[ 9]: + 32 - 42 undecided   0   log10 rel size min -35.3 median -7.8
+  core[10]: +  0 -  0 undecided  74   log10 rel size min -95.8 median -83.9
+  core[11]: +  0 -  0 undecided  74   log10 rel size min -95.8 median -83.2
+  core[12]: + 39 - 35 undecided   0   log10 rel size min -30.7 median -6.8
+  core[13]: +  0 -  0 undecided  74   log10 rel size min -91.4 median -82.2
+  core[14]: +  0 -  0 undecided  74   log10 rel size min -91.3 median -81.7
+  core[15]: + 39 - 35 undecided   0   log10 rel size min -35.3 median -7.6
+  core[16]: +  0 -  0 undecided  74   log10 rel size min -92.6 median -83.9
+  core[17]: + 46 - 28 undecided   0   log10 rel size min -31.9 median -8.3
+  core[18]: +  0 -  0 undecided  74   log10 rel size min -92.6 median -83.9
+  sign patterns (core[8], core[5], core[9], core[6], core[17]) per real point: ---++ ---++ ++++- +-+-+ -+-+- ++--+ ----+ ---++ ++++- -+-++ ++--+ -+-++ -+++- -+-++ -+-++ +-+-+ ----+ +---- ----+ -++++ +--++ -+++- -+--+ ----- ---++ -+--- ---++ ++-++ --+++ --+++ ++--- ----- ++--+ --+++ -+--- -+++- -++++ +-+-- --+-+ -+-++ ++--+ -++-+ -+-+- --+-- +++++ +---- +---- +--++ --+++ ++++- -+-++ +++-- --+++ +-++- -++-- +-+-- ++--+ +++++ +++++ ----- ---++ ++--+ --+-- ++--+ ++--- +++++ -++-- ++--+ ---++ +-++- +-+-+ +-++- ++--+ +--++
+P = (1, 20, 1/3): msolve 191.2 s, input sha256 42902c30f0cf..., 86 real points
+  signs evaluated in 9.2 s
+  core[ 5]: + 51 - 35 undecided   0   log10 rel size min -33.5 median -5.5
+  core[ 6]: + 38 - 48 undecided   0   log10 rel size min -39.6 median -6.6
+  core[ 7]: +  0 -  0 undecided  86   log10 rel size min -97.2 median -81.8
+  core[ 8]: + 41 - 45 undecided   0   log10 rel size min -34.4 median -6.2
+  core[ 9]: + 44 - 42 undecided   0   log10 rel size min -39.6 median -7.1
+  core[10]: +  0 -  0 undecided  86   log10 rel size min -97.6 median -82.4
+  core[11]: +  0 -  0 undecided  86   log10 rel size min -97.6 median -82.2
+  core[12]: + 51 - 35 undecided   0   log10 rel size min -34.0 median -5.8
+  core[13]: +  0 -  0 undecided  86   log10 rel size min -90.6 median -80.6
+  core[14]: +  0 -  0 undecided  86   log10 rel size min -91.2 median -80.7
+  core[15]: + 38 - 48 undecided   0   log10 rel size min -39.6 median -6.6
+  core[16]: +  0 -  0 undecided  86   log10 rel size min -93.6 median -82.3
+  core[17]: + 39 - 47 undecided   0   log10 rel size min -35.5 median -7.0
+  core[18]: +  0 -  0 undecided  86   log10 rel size min -93.6 median -82.3
+  sign patterns (core[8], core[5], core[9], core[6], core[17]) per real point: ++++- --+-- --+++ -++-- --+++ +++++ -+--- ----- ----- ----- -+--- ----- +++-- ++-++ -+-++ ++-++ --+-- -+-++ -++-- --+-- -++++ ++--- ++--- -+-++ --+-- ++-++ --++- +++++ ++-++ ++-++ ----- +-+-+ --+-- +-+-- +++++ ++-++ ----- -+-++ -+-++ -++-- ++-++ --++- --++- --+-+ ++--- +--+- --+-- ++--- +++-- ++-++ -+--+ -+-++ ---+- ----- +-++- +-+-- -++-+ -++-+ ++--+ +-+-- -+--+ ++-+- +---+ -++-+ +++-+ -+--+ -++-+ -+--+ +-++- -++-+ +---+ +-+-- --+++ -+-++ ++++- +++-- --+-+ ++++- ++++- ++++- --+++ ++--- ++++- +---- ++--- +--+-
+P = (1, 6, -1): msolve 126.9 s, input sha256 6463157feea4..., 86 real points
+  signs evaluated in 8.7 s
+  core[ 5]: + 40 - 46 undecided   0   log10 rel size min -31.7 median -5.4
+  core[ 6]: + 53 - 33 undecided   0   log10 rel size min -36.7 median -6.2
+  core[ 7]: +  0 -  0 undecided  86   log10 rel size min -97.6 median -82.0
+  core[ 8]: + 41 - 45 undecided   0   log10 rel size min -31.8 median -5.1
+  core[ 9]: + 42 - 44 undecided   0   log10 rel size min -36.5 median -6.3
+  core[10]: +  0 -  0 undecided  86   log10 rel size min -97.9 median -82.0
+  core[11]: +  0 -  0 undecided  86   log10 rel size min -97.9 median -81.8
+  core[12]: + 40 - 46 undecided   0   log10 rel size min -31.7 median -5.5
+  core[13]: +  0 -  0 undecided  86   log10 rel size min -93.1 median -81.2
+  core[14]: +  0 -  0 undecided  86   log10 rel size min -92.8 median -81.2
+  core[15]: + 53 - 33 undecided   0   log10 rel size min -36.7 median -6.2
+  core[16]: +  0 -  0 undecided  86   log10 rel size min -94.6 median -82.7
+  core[17]: + 45 - 41 undecided   0   log10 rel size min -33.3 median -6.6
+  core[18]: +  0 -  0 undecided  86   log10 rel size min -94.6 median -82.7
+  sign patterns (core[8], core[5], core[9], core[6], core[17]) per real point: +++++ +-+-+ +-++- ++-+- -+-+- ++-+- -+-++ +---+ -++++ ++++- --+-+ +---- -++-+ -+-+- --+-- --++- -++-- ---++ +--++ +---+ ++--- ---+- ++--- +-+++ +-+++ +-+++ +---+ -+-+- +--++ -++-+ +--++ ---++ -+-+- +--++ +---+ -+-++ +---+ --+++ --+++ --+++ --+++ +-+++ +-+-+ +++++ +++++ ++--+ --++- --+-+ ---+- ---++ ++-++ +--+- +---- +-++- ++-+- -++-- --++- +-+++ +---+ -+-+- -++-- ---+- +--++ ++--- +--++ +++++ +++-- -++-+ --+++ -++++ +---- +--+- -+-+- -+++- -++-- -++-+ -++++ ++--- --+-+ -++-- -++-- -+-+- -++-- ---+- -+-+- -----
+P = (-1, 6, -3): msolve 152.4 s, input sha256 7b6387a2a11a..., 72 real points
+  signs evaluated in 8.0 s
+  core[ 5]: + 28 - 44 undecided   0   log10 rel size min -30.6 median -6.7
+  core[ 6]: + 42 - 30 undecided   0   log10 rel size min -34.9 median -8.0
+  core[ 7]: +  0 -  0 undecided  72   log10 rel size min -97.0 median -83.9
+  core[ 8]: + 39 - 33 undecided   0   log10 rel size min -31.1 median -7.2
+  core[ 9]: + 39 - 33 undecided   0   log10 rel size min -35.2 median -8.0
+  core[10]: +  0 -  0 undecided  72   log10 rel size min -97.0 median -84.0
+  core[11]: +  0 -  0 undecided  72   log10 rel size min -97.0 median -83.8
+  core[12]: + 28 - 44 undecided   0   log10 rel size min -30.7 median -6.9
+  core[13]: +  0 -  0 undecided  72   log10 rel size min -92.1 median -82.3
+  core[14]: +  0 -  0 undecided  72   log10 rel size min -92.1 median -82.4
+  core[15]: + 42 - 30 undecided   0   log10 rel size min -34.9 median -8.0
+  core[16]: +  0 -  0 undecided  72   log10 rel size min -94.2 median -84.6
+  core[17]: + 36 - 36 undecided   0   log10 rel size min -32.3 median -8.5
+  core[18]: +  0 -  0 undecided  72   log10 rel size min -94.2 median -84.6
+  sign patterns (core[8], core[5], core[9], core[6], core[17]) per real point: +-+++ ---++ -+-+- +++++ +--+- +---+ +--+- ++-+- ++-+- -+++- +++++ --+++ -+++- ++++- +--+- -+++- +++++ -++-+ ++++- ---+- +++++ -++-- ++-+- ---+- ---+- +--+- ---+- ---+- --+-+ +-++- -++-- +--+- +++-+ --++- +--+- +--++ --+-+ ---++ +++-+ +-+-+ +++-- +++-- --+-+ +---+ +-+-+ +++-+ --+-+ +--+- +-+-- +--+- +--++ +--+- ++--+ +---+ +---- +-+++ +++-+ -++-+ +---- --+-+ +---- --+++ ---+- --+-- -++-+ --+++ -++-+ -+-++ --+++ --+-- -+-++ ----+
+P = (2, 3, -5): msolve 177.3 s, input sha256 87798bcff16d..., 80 real points
+  signs evaluated in 9.2 s
+  core[ 5]: + 39 - 41 undecided   0   log10 rel size min -30.8 median -8.8
+  core[ 6]: + 43 - 37 undecided   0   log10 rel size min -35.7 median -9.9
+  core[ 7]: +  0 -  0 undecided  80   log10 rel size min -98.1 median -84.4
+  core[ 8]: + 29 - 51 undecided   0   log10 rel size min -31.2 median -8.0
+  core[ 9]: + 39 - 41 undecided   0   log10 rel size min -35.8 median -9.2
+  core[10]: +  0 -  0 undecided  80   log10 rel size min -98.2 median -85.4
+  core[11]: +  0 -  0 undecided  80   log10 rel size min -98.2 median -84.9
+  core[12]: + 39 - 41 undecided   0   log10 rel size min -30.9 median -8.8
+  core[13]: +  0 -  0 undecided  80   log10 rel size min -93.2 median -83.6
+  core[14]: +  0 -  0 undecided  80   log10 rel size min -93.2 median -83.2
+  core[15]: + 43 - 37 undecided   0   log10 rel size min -35.7 median -9.9
+  core[16]: +  0 -  0 undecided  80   log10 rel size min -95.0 median -85.7
+  core[17]: + 44 - 36 undecided   0   log10 rel size min -32.7 median -10.6
+  core[18]: +  0 -  0 undecided  80   log10 rel size min -95.0 median -85.7
+  sign patterns (core[8], core[5], core[9], core[6], core[17]) per real point: ----+ +-+++ +---+ +---- +-+-- -+-++ +-+-- ---+- ---++ --+++ ++-++ +-+-- -+-+- --+++ -+++- -+++- -+-++ ++++- ++--- -++-+ -+--+ -+++- ++-++ ---+- +++++ +-+-+ -++-+ ---+- +---+ -++-+ -++-+ ----+ ---+- +---+ -++-+ +--++ -++-+ ---+- +---- ---+- +-+-- +-++- ++--+ ++--+ ----+ ++--+ +--+- +--+- -+--+ -+++- ---++ --+++ ---+- +--++ ---+- ----- -++-+ -++-+ --++- -++-+ -++-+ --++- -++-+ -++++ -+--- +--++ ---+- +++-+ +++-+ +-++- -++-+ +++++ -++-- -+-+- --++- --+++ -+-+- -++++ -+-+- -----
+P = (1, 1, -1/2): msolve 96.7 s, input sha256 18e3b65e20aa..., 60 real points
+  signs evaluated in 6.3 s
+  core[ 5]: + 41 - 19 undecided   0   log10 rel size min -31.6 median -7.3
+  core[ 6]: + 33 - 27 undecided   0   log10 rel size min -37.1 median -8.8
+  core[ 7]: +  0 -  0 undecided  60   log10 rel size min -96.3 median -82.6
+  core[ 8]: + 25 - 35 undecided   0   log10 rel size min -31.6 median -7.4
+  core[ 9]: + 32 - 28 undecided   0   log10 rel size min -36.5 median -8.1
+  core[10]: +  0 -  0 undecided  60   log10 rel size min -97.2 median -83.9
+  core[11]: +  0 -  0 undecided  60   log10 rel size min -97.2 median -83.4
+  core[12]: + 41 - 19 undecided   0   log10 rel size min -31.8 median -7.4
+  core[13]: +  0 -  0 undecided  60   log10 rel size min -91.5 median -82.0
+  core[14]: +  0 -  0 undecided  60   log10 rel size min -91.5 median -81.4
+  core[15]: + 33 - 27 undecided   0   log10 rel size min -37.1 median -8.8
+  core[16]: +  0 -  0 undecided  60   log10 rel size min -93.5 median -83.9
+  core[17]: + 27 - 33 undecided   0   log10 rel size min -34.1 median -9.7
+  core[18]: +  0 -  0 undecided  60   log10 rel size min -93.5 median -83.9
+  sign patterns (core[8], core[5], core[9], core[6], core[17]) per real point: +++++ +-+-- --+-- -+-++ -+-+- -+-+- +-+-- -+-++ -++++ -+++- -++-- +++-- +-+-+ -++++ -++++ -++++ -+++- -+-+- -+++- -+++- ++--- +-+-- --+++ +++++ ----- +-+-- ++-+- +--++ ++-+- ++-+- -+-++ -++-+ -+++- -+-+- -++++ ++--- --+-+ -++-+ +++-+ ----- -+--+ -++-+ ++--+ ++--- +--++ --+-- +++-+ +--+- ++-+- ++--+ -++++ +--+- -++-- --+++ ++--- +---+ --+++ -+-+- -+-+- -----
+P = (1, 6, 1/10): msolve 165.9 s, input sha256 966df3c0d79f..., 106 real points
+  signs evaluated in 8.6 s
+  core[ 5]: + 65 - 41 undecided   0   log10 rel size min -33.4 median -6.7
+  core[ 6]: + 55 - 51 undecided   0   log10 rel size min -39.7 median -8.5
+  core[ 7]: +  0 -  0 undecided 106   log10 rel size min -96.6 median -81.7
+  core[ 8]: + 42 - 64 undecided   0   log10 rel size min -34.0 median -6.6
+  core[ 9]: + 47 - 59 undecided   0   log10 rel size min -39.7 median -8.3
+  core[10]: +  0 -  0 undecided 106   log10 rel size min -98.1 median -82.1
+  core[11]: +  0 -  0 undecided 106   log10 rel size min -98.1 median -81.9
+  core[12]: + 65 - 41 undecided   0   log10 rel size min -33.7 median -6.9
+  core[13]: +  0 -  0 undecided 106   log10 rel size min -90.6 median -80.5
+  core[14]: +  0 -  0 undecided 106   log10 rel size min -90.5 median -80.4
+  core[15]: + 55 - 51 undecided   0   log10 rel size min -39.7 median -8.5
+  core[16]: +  0 -  0 undecided 106   log10 rel size min -93.1 median -82.3
+  core[17]: + 48 - 58 undecided   0   log10 rel size min -35.9 median -8.6
+  core[18]: +  0 -  0 undecided 106   log10 rel size min -93.1 median -82.3
+  sign patterns (core[8], core[5], core[9], core[6], core[17]) per real point: --+-- ++++- -+-+- --++- -+--+ -++-- -++-- -++-- -+--- --+++ -++-- --+++ +-+-+ -++-+ ----+ +-+-+ ----- ----- ----- ----+ +---- -+--- +-++- ++-++ +-++- ++-++ +-+++ +++++ ++-+- --+-- -+--+ -+--- +-++- -+--- ++-+- ++-++ -++++ -++-- -+--+ -+--- -+-+- ++-++ -+-++ ++-++ -+--- ----- -+-+- -+-+- -++-- -+-++ -+-++ ++++- -++++ --+-- +--++ ++-+- --+-- --+++ ++-+- --+++ -+-++ -+-++ +---- ----- -+--+ -+-++ ++--- +-+-+ ++++- -+--- --+++ +---+ -+-+- ++-++ +-+-- +-++- ++--+ -+-++ +-+-- ---+- -++-+ -+-++ ---++ -++-+ -++-- ++-+- ----+ +-++- -+--+ -++-+ -+--+ -+--+ --+++ -+-++ ++++- ++++- ++++- --+-+ ++++- +-++- ++++- ++--- --+++ +---- ++--- +--+-
+P = (1, 6, 10): msolve 179.2 s, input sha256 872a09fe3dfa..., 74 real points
+  signs evaluated in 8.9 s
+  core[ 5]: + 34 - 40 undecided   0   log10 rel size min -31.1 median -9.3
+  core[ 6]: + 37 - 37 undecided   0   log10 rel size min -35.7 median -10.7
+  core[ 7]: +  0 -  0 undecided  74   log10 rel size min -98.6 median -84.0
+  core[ 8]: + 36 - 38 undecided   0   log10 rel size min -31.6 median -8.8
+  core[ 9]: + 37 - 37 undecided   0   log10 rel size min -35.9 median -10.1
+  core[10]: +  0 -  0 undecided  74   log10 rel size min -98.6 median -85.3
+  core[11]: +  0 -  0 undecided  74   log10 rel size min -98.6 median -84.5
+  core[12]: + 34 - 40 undecided   0   log10 rel size min -31.3 median -9.4
+  core[13]: +  0 -  0 undecided  74   log10 rel size min -93.7 median -83.0
+  core[14]: +  0 -  0 undecided  74   log10 rel size min -93.7 median -83.0
+  core[15]: + 37 - 37 undecided   0   log10 rel size min -35.7 median -10.7
+  core[16]: +  0 -  0 undecided  74   log10 rel size min -96.0 median -85.0
+  core[17]: + 38 - 36 undecided   0   log10 rel size min -33.2 median -11.3
+  core[18]: +  0 -  0 undecided  74   log10 rel size min -96.0 median -85.0
+  sign patterns (core[8], core[5], core[9], core[6], core[17]) per real point: +-+-+ +---- +--+- +-++- +--+- ++--+ -+-++ ---++ ++++- ----- +-+++ -+-++ -+-++ ++-++ ++-++ +++++ +-+++ +-+-+ --+-- +-+-- ----- --+-- -+--- ---++ --+-- ++--- -+--- +-+-- +-+-- +-+-- -+-++ +-+-+ -+-++ +-+-- +++++ -+-++ -+--+ --+++ ----+ -+-++ +-+++ --+-- --+++ -++++ -+--- -++-- +-+++ +-++- ++--- --+++ --++- ----- +-+++ -++-- -+-++ +-+-- +-+-- --+++ -++-- ----+ -++-- +-++- +--+- -+--+ -++-- ++-++ ++--+ -+--+ ++++- -+-++ ---++ ++--+ ++--- +--+-

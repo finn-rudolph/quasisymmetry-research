@@ -1,0 +1,15 @@
+round 1: 6 nonzero new leading forms (mod the h2-relation)
+terms of the new leading forms: 
+   21 terms, degree 3
+   21 terms, degree 3
+   21 terms, degree 3
+   21 terms, degree 3
+   21 terms, degree 3
+   21 terms, degree 3
+rank: the new leading forms have 1 standard-basis elements; dim of V(Lam, new) = 6 in (a0 and) 7 low coordinates
+new leading forms in (h2-rel, k3-rel): 1
+new leading forms in the crossing ideal (stage-9 conditions + h2, k3 relations): 1
+factors of the first new leading form:
+   deg 3, terms 21, k3-degree 1, mult 1
+
+

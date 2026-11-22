@@ -1,0 +1,7 @@
+crossing ideal (stage-9 conditions + h2, k3 relations) in the 7 low coordinates: dim 0, vdim over a0-free part 536
+condition 1: new lead at a0-order 0: 15 terms, degree 3; in (h2,k3)-relations: 1; in crossing ideal: 1; h2-degree 1, k3-degree 0
+condition 2: new lead at a0-order 2: 37 terms, degree 3; in (h2,k3)-relations: 0; in crossing ideal: 1; h2-degree 1, k3-degree 0
+condition 3: new lead at a0-order 1: 37 terms, degree 3; in (h2,k3)-relations: 0; in crossing ideal: 1; h2-degree 1, k3-degree 1
+condition 4: new lead at a0-order 3: 67 terms, degree 4; in (h2,k3)-relations: 0; in crossing ideal: 1; h2-degree 2, k3-degree 1
+condition 5: new lead at a0-order 3: 66 terms, degree 4; in (h2,k3)-relations: 0; in crossing ideal: 1; h2-degree 2, k3-degree 1
+STOPPED by the brief writer after 43 min of Singular (single thread, under 100 MB): conditions 6-8 and the final dimension and inclusion tests were not reached.
