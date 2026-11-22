@@ -1,0 +1,5 @@
+p 65521 pt [21223, 62120, 9887]: Singular vdim 536, charpoly squarefree True, pattern [273, 145, 60, 53, 4, 1]; msolve pattern [273, 145, 60, 53, 4, 1]; equal: True (29.0 s)
+p 65521 pt [35120, 6169, 23966]: Singular vdim 536, charpoly squarefree True, pattern [197, 171, 98, 42, 18, 7, 2, 1]; msolve pattern [197, 171, 98, 42, 18, 7, 2, 1]; equal: True (29.3 s)
+p 65521 pt [2458, 5633, 28420]: Singular vdim 536, charpoly squarefree True, pattern [489, 36, 4, 2, 2, 2, 1]; msolve pattern [489, 36, 4, 2, 2, 2, 1]; equal: True (29.9 s)
+p 43 pt [24, 38, 4]: Singular vdim 536, charpoly squarefree True, pattern [462, 50, 23, 1]; msolve pattern [462, 50, 23, 1]; equal: True (22.1 s)
+p 43 pt [8, 15, 41]: Singular vdim 536, charpoly squarefree True, pattern [330, 110, 62, 34]; msolve pattern [330, 110, 62, 34]; equal: True (17.6 s)

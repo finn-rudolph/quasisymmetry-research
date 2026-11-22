@@ -1,0 +1,1 @@
+frob_p32003.jsonl: 200 records, 200 usable; transitive True; elements with a prime cycle in (268, 533]: 25; even 98, odd 102; S_536: True

@@ -1,4 +1,4 @@
-Last updated 2026-11-22 14:45 by the referee of M70 (Claude Opus 5.5)
+Last updated 2026-11-22 16:16 by the batch referee of M68, M69, M73 (Claude Opus 5.5)
 
 # Knowledge base: methods and tools
 
@@ -175,9 +175,12 @@ header. msolve usage: `rules/LANE.md`; cluster operations: `rules/CLUSTER.md`; l
 - Scope: M70 on E_T of (AX)(i) (11 x 11 square system, 280 polynomials, 5.5e5 terms): K = 8192 in 16-60 s, the rank at
   D = 125 (8001 unknowns) in about 90 s at 2.1 GB, mod 43 and mod 53; the dense rank is the limit (n about 8000 in
   3 GB). It gives a lower bound only; a relation found would give the degree and the equation of the projection. Over
-  C it needs good reduction at the prime.
-- Evidence: exact mod p (M70 REVIEW verdict 6: reruns, compose check to t^8192, control at D = 125). Source:
-  `swarm/M70/et_newton.py`, `swarm/M70/review/ref_branch.py`; added 2026-11-22 by the referee of M70
+  C it needs good reduction at the prime. Not a probe of other functions at the point: a function's valuation along
+  the branch is 0 iff it is non-zero at the start point, so composing it with the branch says nothing beyond its value
+  there (M73: F1..F5 along both E_T branches).
+- Evidence: exact mod p (M70 REVIEW verdict 6: reruns, compose check to t^8192, control at D = 125; M73 REVIEW
+  verdict 4 for the limit). Source: `swarm/M70/et_newton.py`, `swarm/M70/review/ref_branch.py`; `swarm/M73/REVIEW.md`;
+  added 2026-11-22 by the referee of M70; rewritten 2026-11-22 by the batch referee of M68, M69, M73
 - Reopen if: a structured (Hermite-Pade) solver is needed past D of about 125 (`rounds/R10/IDEAS.md` I40).
 
 ### K28. Re-centring along the axis: stage L+1 is stage L prolonged along xi; M40's test is a filter
@@ -357,12 +360,19 @@ header. msolve usage: `rules/LANE.md`; cluster operations: `rules/CLUSTER.md`; l
   (2h0 - g0) core[2], so "stage 9 + core[14]" is a curve, and it blew 2 GB. Run the control with the decided run's
   options. A planted point (constants shifted) checks only the writer, the guard and the parser. Such a control need
   not exist: decide a factor shared by two orders' stage-(L-1) denominators by an elimination (seconds) before using
-  it as a control, since it can be an order artefact.
+  it as a control, since it can be an order artefact. Two orders share an artefact locus when one syzygy of the
+  support lies in both their column sets: then both square sections are singular there while the full support keeps
+  its rank; a third order, or the rank of the full support at a point of the locus, tells it from an intrinsic one.
 - Scope: on (1, -2, t) both controls are finite and non-unit (1837 and 6024 points, 17 s and 214 s), where stage 10
   is `[1]`; a planted point solves in 0.05 s. For (AX0_2)(i) the stage-9 line systems already have no solution with
-  g_M s != 0 (CLAIM, three lines mod one prime), so no stage-9 control exists there.
-- Evidence: measured. Source: `swarm/M51/REVIEW.md` item 1; `swarm/M59/REVIEW.md`;
-  added 2026-11-19 by the referee of M51; rewritten 2026-11-20 by the round-8 knowledge review
+  g_M s != 0 (CLAIM, three lines mod one prime), so no stage-9 control exists there. The syzygy mechanism: X38's
+  stage-11 orders degasc and degasc_r7 share the quadric cone 48 g s = (g - 8h)(g + 14h) on every plane and line
+  tested (eight lines at 2147483647, two at 2147483629), because there one of the eight degree-5 syzygies avoids the
+  15 columns the two orders leave out; degasc_rev does not share it (CLAIM mod p, M69).
+- Evidence: measured; the syzygy mechanism CLAIM (exact ranks mod p at points). Source: `swarm/M51/REVIEW.md` item 1;
+  `swarm/M59/REVIEW.md`; `swarm/M69/PRIOR_ART.md`, `swarm/M69/REVIEW.md` (verdicts 1-2, 6); added 2026-11-19 by the
+  referee of M51; rewritten 2026-11-20 by the round-8 knowledge review, 2026-11-22 by the batch referee of M68, M69,
+  M73
 
 ## Certificates over Q
 
@@ -584,13 +594,18 @@ header. msolve usage: `rules/LANE.md`; cluster operations: `rules/CLUSTER.md`; l
   135 core-h for 53-113, no hit; triple hits isolated, pair hits about p/2 per prime); controls (ii-b) stage 9 (56 of
   143 primes) and (ii-a) stage 9 on h0 = 0 (8 of 15). Blind to orbits whose Galois group rarely fixes a point
   (regular action: 1/n per prime); a hit cannot be lifted pointwise (CRT works on a line eliminant). A census is
-  evidence, never a proof. The generic fibre degree can drop at small primes (CORE10's stage-9 cover: 535 instead of
-  536 at p = 29 and 41, measured by M67's prior-art check; `rounds/R9/IDEAS.md` U8): measure it per prime before
-  reading hits or labelling fibres as generic.
-- Evidence: CLAIM mod p (census), heuristic (reading). Source: M41 `result.md`, `census.py`, `REVIEW.md`;
-  `rounds/R8/RESULTS_REVIEW.md` item 1; `swarm/M67/PRIOR_ART.md` (bad primes), `swarm/M67/REVIEW.md` (verdicts 5-6);
-  added 2026-11-19 by the referee of M41; rewritten 2026-11-20 by the round-8 knowledge review, 2026-11-22 by the
-  round-9 knowledge review and by the referee of M67's census
+  evidence, never a proof. At small primes many fibres degenerate: CORE10's stage-9 cover has generic degree 535 at
+  p = 29 and 41 (M67), and at p = 43, 47 a third of the F_p-points have an escaping sheet (the escape cone D, about
+  14/p of the points: M31's four planes, 5g0 = 12h0, 5g0 = 12s0 and non-planar cone components, degree about 184 on a
+  line) or a non-reduced fibre (about 0.8/p); at 65521 one point in 200 (M68). The cover's monodromy group is S_536
+  ([[13abce5a|Monodromy of the stage-9 cover of (AX)(i) is S_536 (M68)]]), so an F_p-point carries an F_p-rational
+  stage-9 jet with probability about 1 - 1/e. Measure the fibre degree per prime and per point before reading hits or
+  labelling fibres as generic.
+- Evidence: CLAIM mod p (census), heuristic (reading); the monodromy exact, accepted in outline. Source: M41
+  `result.md`, `census.py`, `REVIEW.md`; `rounds/R8/RESULTS_REVIEW.md` item 1; `swarm/M67/PRIOR_ART.md` (bad primes),
+  `swarm/M67/REVIEW.md` (verdicts 5-6); `swarm/M68/PRIOR_ART.md` T1-T4, `swarm/M68/REVIEW.md` (verdicts 1-5); added
+  2026-11-19 by the referee of M41; rewritten 2026-11-20 by the round-8 knowledge review, 2026-11-22 by the round-9
+  knowledge review, by the referee of M67's census and by the batch referee of M68, M69, M73
 
 ## Numerics
 

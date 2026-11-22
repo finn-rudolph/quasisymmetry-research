@@ -1,4 +1,4 @@
-Last updated 2026-11-22 14:46 by the referee of M70 (Claude Opus 5.5)
+Last updated 2026-11-22 16:16 by the batch referee of M68, M69, M73 (Claude Opus 5.5)
 
 # Knowledge reviews
 
@@ -377,3 +377,16 @@ By the referee of M70 (`swarm/M70/REVIEW.md`, Knowledge changes). One row per en
 | K73 | T | new (index line; next free K74) | an F4-free method that worked: Newton branches mod p and a relation finder bound a curve's degree, with a planted-curve control (verdict 6); no entry fitted |
 | attempts.md | A | (AX)(i): M70 line appended; guard-locus line (ET0, M70/ET_H0); open leads (I39-I41, U20) | M70 refereed |
 
+
+## Short referee of M68, M69, M73 (22 Nov)
+
+By the batch referee of the prior-art checks M68, M69, M73 (`swarm/M68/REVIEW.md`, `swarm/M69/REVIEW.md`,
+`swarm/M73/REVIEW.md`, Knowledge changes). One row per entry touched.
+
+| Entry | File | Action | Reason |
+|---|---|---|---|
+| K54 | T | rewritten (Scope's last sentence, Evidence, index line) | M68 refereed: a third of CORE10's stage-9 fibres at p = 43, 47 degenerate (escape cone D about 14/p, branch locus B about 0.8/p; CLAIM), the cover's monodromy S_536 (exact, accepted in outline) gives 1 - 1/e for an F_p-rational sheet (M68 REVIEW verdicts 1-5) |
+| K64 | T | rewritten (Lesson's last sentence, Scope, Evidence, index line) | M69 refereed: two certificate orders share an artefact locus when one syzygy of the support lies in both column sets (X38's quadric cone; CLAIM mod p; M69 REVIEW verdicts 1-2, 6) |
+| attempts.md | A | (AXG'_10) statement paragraph: the odd weight and Prop. Z point to the new implication facts a9af98f1, 313adedb and their hypotheses 58ff8e19, af717400 | task B of the batch (M66 REVIEW verdicts 12, 13 made implication facts) |
+| K73 | T | rewritten (Scope, Evidence) | a branch carries no information about another function beyond its value at the start point (M73 REVIEW verdict 4) |
+| attempts.md | A | (AX)(i): M68, M69, M73 lines; "Not tried" (other planes closed, F_p(h0) walled) and the open leads (U8, U13 explained, I41 answered; U18, U19 open) rewritten | M68, M69, M73 refereed |

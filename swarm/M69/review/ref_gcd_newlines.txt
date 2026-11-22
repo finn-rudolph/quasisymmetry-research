@@ -1,0 +1,8 @@
+== rebind_r7 P 2147483647 line [(7, 0), (3, 5), (-11, 4)]: degrees degasc 1583, degasc_r7 1589, degasc_rev 1591
+   gcd(degasc, degasc_r7): linear loci {'g': 5, 's': 9, 'g-2h': 2, 'g+4h': 1}; rest degree 2: Fq equal; Fc no; Fx (control) no
+   gcd(degasc, degasc_rev): linear loci {'g': 5, 's': 9, 'g-2h': 2, 'g+4h': 1}; rest degree 0: Fq no; Fc no; Fx (control) no
+   gcd(degasc_r7, degasc_rev): linear loci {'g': 6, 's': 9, 'g-2h': 2, 'g+4h': 1}; rest degree 0: Fq no; Fc no; Fx (control) no
+== rebind_r3d P 2147483647 line [(2, 3), (-5, 7), (9, -4)]: degrees degasc 1636, degasc_r7 1641, degasc_rev 1643
+   gcd(degasc, degasc_r7): linear loci {'h': 9, 'g': 5, 's': 9, 'g-2h': 2, 'g+4h': 1}; rest degree 2: Fq equal; Fc no; Fx (control) no
+   gcd(degasc, degasc_rev): linear loci {'h': 9, 'g': 5, 's': 9, 'g-2h': 2, 'g+4h': 1}; rest degree 0: Fq no; Fc no; Fx (control) no
+   gcd(degasc_r7, degasc_rev): linear loci {'h': 9, 'g': 6, 's': 9, 'g-2h': 2, 'g+4h': 1}; rest degree 0: Fq no; Fc no; Fx (control) no

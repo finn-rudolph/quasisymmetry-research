@@ -1,4 +1,4 @@
-Last updated 2026-11-22 14:45 by the referee of M70 (Claude Opus 5.5)
+Last updated 2026-11-22 16:16 by the batch referee of M68, M69, M73 (Claude Opus 5.5)
 
 # Knowledge base: index (read by every agent at start)
 
@@ -200,7 +200,8 @@ superseded them, the commit that still holds the text); every index line states 
 - K53 [AX][cert] Escape to a boundary point uniformly in p by one embedded length L(p) >= L(p0); no weights; cleared
   infinity over p0 for (AX)(i), relative to qexp and CORE10.
 - K54 [census] F_p census of every point at 15-25 primes with a positive control locates exceptional parameters
-  (a known non-empty finite set showed points at 7 of 21 primes); evidence only, blind to rarely-fixed Galois orbits.
+  (a known non-empty finite set showed points at 7 of 21 primes); evidence only, blind to rarely-fixed Galois orbits;
+  at p = 43, 47 a third of CORE10's stage-9 fibres degenerate (escape cone, branch locus; monodromy S_536; M68).
 - K55 [AX] M31's (AX) exports are odd-even symmetric in (h0, g0, s0) (exact): +- pairs, even line eliminants.
 - K56 [cert] Generic lower bound of a local length: a rational dual basis verified as identities (M49).
 - K58 [GB] Monomial pivots: eliminate in Singular over `ring (0,h0,g0,s0)`, log every cleardenom content as a guard
@@ -211,7 +212,8 @@ superseded them, the commit that still holds the text); every index line states 
 - K60 [msolve] Dense cores: `-m 300`; judge by CPU time; second prime in (2^15, 2^16) for `-l 44`.
 - K61 [AX][pressure] (AX_p) in h^, c0: whole (c0, p0)-planes with numeric pivots in 30 s; the h^ direction is the wall.
 - K62 [GB][cluster] Exports by interpolation of numeric runs: measure the degree, check off the grid ((AX_p); CLAIM).
-- K64 [GB] Positive control for a `[1]` on a line: stage L-1, or it plus ONE polynomial outside I_(L-1); may not exist.
+- K64 [GB] Positive control for a `[1]` on a line: stage L-1, or it plus ONE polynomial outside I_(L-1); may not exist;
+  a factor shared by two orders' denominators can be an artefact of one syzygy (X38's quadric cone, M69).
 - K65 [cert] One parameter over Q: fixed-support certificates, several column orders, chains, per-entry
   reconstruction (to 981 x 981 locally; larger on the cluster); the support sets the size, a rescaling cannot; Pade
   projections need independent weights.

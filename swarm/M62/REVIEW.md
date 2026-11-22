@@ -1,4 +1,4 @@
-Last updated 2026-11-21 10:35 by the referee of M62 (Claude Opus 5.5)
+Last updated 2026-11-22 15:43 by the batch referee of M68, M69, M73 (addendum on 11bdaf28; Claude Opus 5.5)
 
 # M62 REVIEW: CORE10 is the second engine's core, exactly; qexp's other exports equal e50's
 
@@ -232,3 +232,36 @@ Added to `rounds/R9/IDEAS.md`:
   may want the line). The referee wrote `swarm/M62/review/` (`rerun.sh`, `referee_faults.py`, `own_d030.py`,
   `pass9_only.py`, `referee_log.txt`), cited above and in the new graph entries; keep them, or drop them together with
   those citations.
+
+## Addendum (22 Nov 2026): X37's stage-9 export on g0 = -8h0 (11bdaf28)
+
+Written 2026-11-22 15:43 by the batch referee of the prior-art checks M68, M69, M73 (R9 `RESULTS_REVIEW.md`, open end 2): the one
+qexp export behind an exact fact that verdict 4 did not cover. Script `review/addendum_x37_s9.sh` (M62's scripts
+unchanged; one new helper `review/spec_json.py`), log `review/addendum_x37_s9_log.txt`; core 8, under 3 GB, 31 s.
+- Which file. [11bdaf28] is X37's stage-9 conditional (`swarm/X37/conditional_proof.md`): `resultants.py` ->
+  `conditional.system_on_diagonal(level=9)` -> `generate.raw_export(9)`, which reads `swarm/X37/runs/iia_L9.raw.json`
+  (not in git, 1018886 bytes, 18 Nov 22:07; sha256 d39979c1..., recorded nowhere in X37), written by
+  `QEng(9, 'sym', 'sym', '0')` (n2zero False) through `QEng.dump`. qexp.py is unchanged since 17 Nov (8c026667).
+- Fresh = stored: `qexp_dump.py 9 sym sym 0 0` writes the same JSON plus four keys (h0, g0, s0, n2zero) that X37's
+  `raw_export` does not pass; without them it is byte-identical to the stored file. So the export is regenerable from
+  git.
+- e50 vs qexp, symbolic: `harm_gen.py 9 sym sym 0 0` (qexp's c-jet pivot labels of this call; e50's Delta = const x
+  g0^e, e = 2, 0, 0, 1, 4): 37 rows each, stage counts 1, 2, 8, 8, 18; a stage-preserving bijection with 36 rows
+  identical and qexp's D[1,1,0] = h0 times its partner, no extra rows. `chk_flint.py a1` PASS, `chk_sing.py a1` PASS
+  (as verdict 4's (10, sym, sym, 0, 0) row, one stage lower). The flint checker also lists e50's D[0,3,0] as
+  proportional to D[0,0,1] with the non-monomial ratio 8h0 - g0 (verdict 7's identity; informational, not a failure).
+- The specialisation the conditional makes after the export's elimination, g0 -> -8 h0 (as h0 -> 0 for [ec334c80]):
+  e50 with g0 = -8 h0 substituted in its raw rows before its elimination (`harm_gen.py 9 sym '*-8' 0 0 --pivcall sym
+  sym 0`; Delta = const x h0^2, const, const, const, const x h0^2) against the stored export with g0 -> -8 h0
+  substituted after it (`spec_json.py`; the checkers' own substitution argument takes integers only; no row becomes
+  zero): 37 = 37 rows, every qexp row a non-zero constant or a constant times h0 times its same-stage e50 partner;
+  both checkers PASS. On the line h0 != 0 (8h0 - g0 = 16 h0), so every ratio is a unit there.
+- Tie to the certificate: X37's reduction from the stored file (`resultants.py --export`, 0.5 s) reproduces
+  `swarm/X37/stage9_equations.json` byte for byte, and the three resultants have X37's recorded hashes
+  (`runs/diag_s9_resultants.txt`; degrees 31, 33, 51, gcd 0).
+- Control: one coefficient of the stored stage-9 row T[0,0,5] changed by +1 in a copy: FAIL in both checkers, at that
+  row.
+- **ACCEPTED (exact, two checkers), as an exporter identity for this call** (QEng(9, sym, sym, 0), and its
+  specialisation at g0 = -8 h0). Scope: the exporter link only, as in verdict 4; X37's chart reduction and resultants
+  are X37 REVIEW verdict 3 (not re-checked here beyond the byte-identical reproduction above). Graph: [11bdaf28]'s
+  evidence names qexp in `depends_on` and e50 in `checked_by`, with this addendum.

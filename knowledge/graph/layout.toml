@@ -1,4 +1,4 @@
-# Last updated 2026-11-22 14:44 by the referee of M70 (Claude Opus 5.5)
+# Last updated 2026-11-22 16:16 by the batch referee of M68, M69, M73 (Claude Opus 5.5)
 # Layout of the overview rendered by `swarm/sw facts render` (sections, group order, group headings, header).
 # Groups not named here are rendered at the end of the section for the kind of their facts.
 
@@ -188,6 +188,7 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
 "(AXG'_9)" = [
   "57782af9",  # (AXG'_9)
   "1da07e86",  # (AXG'_L)
+  "af717400",  # (AXG'_L) for curves (M66 Prop. Z)
   "cdb49a21",  # The 6-jets of M36's certified real stage-9 jets do not extend to stage 10 (M66)
   "1be56361",  # Stage-10 extension is relatively closed near the invariant family (M66)
 ]
@@ -197,6 +198,7 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
 ]
 "(A*_L)" = [
   "2a32ce71",  # (A*_L)
+  "58ff8e19",  # (A^a_L) (odd weight)
   "ab73d952",  # (A*_9)
 ]
 "(W)" = [
@@ -251,6 +253,7 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "e5f61417",  # Odd core N of M40's model (M70)
   "176699ef",  # Even core EC9 and K45 for Pi (M70)
   "841e645a",  # M40's model on the guard plane h = 0 (M70)
+  "13abce5a",  # Monodromy of the stage-9 cover of (AX)(i) is S_536 (M68)
 ]
 "Q6-Q9" = [
   "f67de93b",  # Q6. Exceptional symmetric data

@@ -1,0 +1,155 @@
+# Log of swarm/M62/review/addendum_x37_s9.sh, run 2026-11-22 15:43 on core 8 (ulimit -v 3 GB); scratch directory written as <scratch>
+8c026667df2f2b012bd7be5ed8b5b66d505f318a2a44a024ffb90b7ff4c345a6  swarm/M31/qexp.py
+9fbc32a2e5618afbac4db05857cce49768341810bef124c5297a7d785197dae7  swarm/M50/e50.py
+83f02145e3aa54204d19a2eb50f01c7287724766d9b4929bf7c2d4aceea29f57  swarm/M50/e50line.py
+38fcd7b43bb4bb37828d1f463dfe13010febcc3ab59bae3e397ebf357c8ef46b  swarm/M62/harm_gen.py
+df144898a29f4c0f2e17003a0be57c525a3481c4ffe7b2fd266d5be46de78c39  swarm/M62/chk_flint.py
+99e1db72f83590bbc9fea86827a8b70b0ba13f98021a207a8b6cf595541814e8  swarm/M62/chk_sing.py
+b95f819173b8e5127ebce4fbdd35a6ec220327fc897ae7d3f59e59735a7388cb  swarm/M62/tosing.py
+a851c488f06764ce583f349e471ccdca07271fb99a8c59f43c5684522337a55d  swarm/M62/qexp_dump.py
+d39979c1649298b08a556e6e7649d2257a0e2d68bb548395f840f64e37cca774  swarm/X37/runs/iia_L9.raw.json
+### <home>/Code/mhd/.venv/bin/python swarm/M62/harm_gen.py 9 sym sym 0 0 <scratch>/s9_e50.sing
+qexp QEng(9, sym, sym, 0, n2zero=0) (pivot rows taken from this call): 37 conditions, stage counts {5: 1, 6: 2, 7: 8, 8: 8, 9: 18}, pending [] (1.9s)
+qexp c-jet pivot rows: {5: ['T[0,1,0]', 'T[0,0,1]'], 6: ['T[1,1,0]', 'T[1,0,1]'], 7: ['T[0,3,0]', 'T[0,2,1]', 'T[0,1,2]', 'T[2,0,1]'], 8: ['T[1,3,0]', 'T[1,2,1]', 'T[1,1,2]', 'T[3,0,1]'], 9: ['T[0,3,2]', 'T[0,4,1]', 'T[0,5,0]', 'T[2,2,1]', 'T[0,1,4]', 'T[4,0,1]']}
+  e50 stage 5: P ['T[0,0,1]', 'T[0,1,0]'], Delta = 230400 * h0^0 g0^2 s0^0; 1 conditions, 0.0s
+  e50 stage 6: P ['T[1,0,1]', 'T[1,1,0]'], Delta = 14745600 * h0^0 g0^0 s0^0; 2 conditions, 0.0s
+  e50 stage 7: P ['T[0,1,2]', 'T[0,2,1]', 'T[0,3,0]', 'T[2,0,1]'], Delta = 1534205267804160000 * h0^0 g0^0 s0^0; 8 conditions, 0.2s
+  e50 stage 8: P ['T[1,1,2]', 'T[1,2,1]', 'T[1,3,0]', 'T[3,0,1]'], Delta = 294567411418398720000 * h0^0 g0^1 s0^0; 8 conditions, 1.1s
+  e50 stage 9: P ['T[0,1,4]', 'T[0,3,2]', 'T[0,4,1]', 'T[0,5,0]', 'T[2,2,1]', 'T[4,0,1]'], Delta = -15252532008352062294249374220288000000 * h0^0 g0^4 s0^0; 18 conditions, 7.8s
+e50: 37 conditions, stage counts {5: 1, 6: 2, 7: 8, 8: 8, 9: 18}, labels [(5, 'D[0,0,1]'), (6, 'D[1,0,1]'), (6, 'D[1,1,0]'), (7, 'T[0,0,3]'), (7, 'T[2,1,0]'), (7, 'D[0,0,3]'), (7, 'D[0,1,2]'), (7, 'D[0,2,1]'), (7, 'D[0,3,0]'), (7, 'D[2,0,1]'), (7, 'D[2,1,0]'), (8, 'T[1,0,3]'), (8, 'T[3,1,0]'), (8, 'D[1,0,3]'), (8, 'D[1,1,2]'), (8, 'D[1,2,1]'), (8, 'D[1,3,0]'), (8, 'D[3,0,1]'), (8, 'D[3,1,0]'), (9, 'T[0,0,5]'), (9, 'T[0,2,3]'), (9, 'T[2,0,3]'), (9, 'T[2,1,2]'), (9, 'T[2,3,0]'), (9, 'T[4,1,0]'), (9, 'D[0,0,5]'), (9, 'D[0,1,4]'), (9, 'D[0,2,3]'), (9, 'D[0,3,2]'), (9, 'D[0,4,1]'), (9, 'D[0,5,0]'), (9, 'D[2,0,3]'), (9, 'D[2,1,2]'), (9, 'D[2,2,1]'), (9, 'D[2,3,0]'), (9, 'D[4,0,1]'), (9, 'D[4,1,0]')]
+wrote <scratch>/s9_e50.sing sha256 99c92de3721282672ade965c141b87692ac3921238003a13a56fb464b1f6028a (12.6s)
+### exit 0 12.738600521 s
+### <home>/Code/mhd/.venv/bin/python swarm/M62/qexp_dump.py 9 sym sym 0 0 <scratch>/s9_qexp_fresh.json
+qexp swarm/M31/qexp.py sha256 8c026667df2f2b012bd7be5ed8b5b66d505f318a2a44a024ffb90b7ff4c345a6
+qexp QEng(9, sym, sym, 0, n2zero=0): 37 conditions, stage counts {5: 1, 6: 2, 7: 8, 8: 8, 9: 18}, pending []; variables ['h0', 'g0', 'a2v', 'a3v', 'a4v', 'a5v', 's1v', 's2v', 's3v', 's4v', 's5v', 'nr2', 'nr3', 'nr4', 'nr5', 'nr6', 'ni2', 'ni3', 'ni4', 'ni5', 'ni6']
+wrote <scratch>/s9_qexp_fresh.json sha256 749e47b321ebeadd09048e6e092b2ce75fdd3ce069e8a5569d6252762cc8334f (3.0s)
+### exit 0 3.151357116 s
+fresh qexp dump (without the four extra keys) == stored export, byte-identical
+### <home>/Code/mhd/.venv/bin/python swarm/M62/chk_flint.py a1 <scratch>/s9_e50.sing swarm/X37/runs/iia_L9.raw.json
+e50 dump <scratch>/s9_e50.sing sha256 99c92de3721282672ade965c141b87692ac3921238003a13a56fb464b1f6028a
+qexp dump swarm/X37/runs/iia_L9.raw.json sha256 d39979c1649298b08a556e6e7649d2257a0e2d68bb548395f840f64e37cca774
+e50 rows 37, qexp rows 37
+  ratio qexp/e50 = 1: 36 rows
+  ratio qexp/e50 = 1*h0^1: 1 rows ['6:D[1,1,0]']
+  proportional with a NON-monomial ratio: [(8, 0, '(32)/(256*h0 - 32*g0)'), (8, 2, '(32*h0)/(256*h0 - 32*g0)')]
+e50 rows: 37, paired 37, duplicates 0, without partner []; qexp rows: 37, without a same-stage partner []
+A1 FLINT: PASS (every qexp row = monomial * an e50 row of the same stage; the other e50 rows are duplicates of qexp rows of lower or equal stage)
+done 0.9s
+### exit 0 .969656705 s
+### <home>/Code/mhd/.venv/bin/python swarm/M62/chk_sing.py a1 <scratch>/s9_e50.sing swarm/X37/runs/iia_L9.raw.json <scratch>/w_s9
+e50 dump <scratch>/s9_e50.sing sha256 99c92de3721282672ade965c141b87692ac3921238003a13a56fb464b1f6028a
+qexp dump swarm/X37/runs/iia_L9.raw.json sha256 d39979c1649298b08a556e6e7649d2257a0e2d68bb548395f840f64e37cca774
+converted qexp dump -> <scratch>/w_s9/a1_qexp_conv.sing sha256 448f5cde979db3f9c90e0f4c38090601c485aa1c82ce710479544d91e6674236
+Singular <scratch>/w_s9/a1_check.sing: exit 0, 0.4s, 153 output lines, 0 error lines
+  Singular read: 99c92de3721282672ade965c141b87692ac3921238003a13a56fb464b1f6028a  <scratch>/s9_e50.sing
+  Singular read: 448f5cde979db3f9c90e0f4c38090601c485aa1c82ce710479544d91e6674236  <scratch>/w_s9/a1_qexp_conv.sing
+rows: e50 37 (stages {5: 1, 6: 2, 7: 8, 8: 8, 9: 18}), qexp 37; term counts read by Singular = sources: yes
+  ratio Q=m*E 1: 36 rows
+  ratio Q=m*E h0: 1 rows ['6:D[1,1,0]']
+e50 rows: 37, paired 37, duplicates 0, without partner []; qexp rows: 37, without a same-stage partner []
+A1 SINGULAR: PASS (every qexp row = term * an e50 row of the same stage; the other e50 rows are duplicates of qexp rows of lower or equal stage)
+done 0.7s
+### exit 0 .767880665 s
+### <home>/Code/mhd/.venv/bin/python swarm/M62/harm_gen.py 9 sym *-8 0 0 <scratch>/s9diag_e50.sing --pivcall sym sym 0
+qexp QEng(9, sym, sym, 0, n2zero=0) (pivot rows taken from this call): 37 conditions, stage counts {5: 1, 6: 2, 7: 8, 8: 8, 9: 18}, pending [] (2.6s)
+qexp c-jet pivot rows: {5: ['T[0,1,0]', 'T[0,0,1]'], 6: ['T[1,1,0]', 'T[1,0,1]'], 7: ['T[0,3,0]', 'T[0,2,1]', 'T[0,1,2]', 'T[2,0,1]'], 8: ['T[1,3,0]', 'T[1,2,1]', 'T[1,1,2]', 'T[3,0,1]'], 9: ['T[0,3,2]', 'T[0,4,1]', 'T[0,5,0]', 'T[2,2,1]', 'T[0,1,4]', 'T[4,0,1]']}
+  e50 stage 5: P ['T[0,0,1]', 'T[0,1,0]'], Delta = 14745600 * h0^2 g0^0 s0^0; 1 conditions, 0.0s
+  e50 stage 6: P ['T[1,0,1]', 'T[1,1,0]'], Delta = -57600 * h0^0 g0^0 s0^0; 2 conditions, 0.0s
+  e50 stage 7: P ['T[0,1,2]', 'T[0,2,1]', 'T[0,3,0]', 'T[2,0,1]'], Delta = 11705057280000 * h0^0 g0^0 s0^0; 8 conditions, 0.1s
+  e50 stage 8: P ['T[1,1,2]', 'T[1,2,1]', 'T[1,3,0]', 'T[3,0,1]'], Delta = -35115171840000 * h0^0 g0^0 s0^0; 8 conditions, 0.7s
+  e50 stage 9: P ['T[0,1,4]', 'T[0,3,2]', 'T[0,4,1]', 'T[0,5,0]', 'T[2,2,1]', 'T[4,0,1]'], Delta = 27744194100436402176000000 * h0^2 g0^0 s0^0; 18 conditions, 3.5s
+e50: 37 conditions, stage counts {5: 1, 6: 2, 7: 8, 8: 8, 9: 18}, labels [(5, 'D[0,0,1]'), (6, 'D[1,0,1]'), (6, 'D[1,1,0]'), (7, 'T[0,0,3]'), (7, 'T[2,1,0]'), (7, 'D[0,0,3]'), (7, 'D[0,1,2]'), (7, 'D[0,2,1]'), (7, 'D[0,3,0]'), (7, 'D[2,0,1]'), (7, 'D[2,1,0]'), (8, 'T[1,0,3]'), (8, 'T[3,1,0]'), (8, 'D[1,0,3]'), (8, 'D[1,1,2]'), (8, 'D[1,2,1]'), (8, 'D[1,3,0]'), (8, 'D[3,0,1]'), (8, 'D[3,1,0]'), (9, 'T[0,0,5]'), (9, 'T[0,2,3]'), (9, 'T[2,0,3]'), (9, 'T[2,1,2]'), (9, 'T[2,3,0]'), (9, 'T[4,1,0]'), (9, 'D[0,0,5]'), (9, 'D[0,1,4]'), (9, 'D[0,2,3]'), (9, 'D[0,3,2]'), (9, 'D[0,4,1]'), (9, 'D[0,5,0]'), (9, 'D[2,0,3]'), (9, 'D[2,1,2]'), (9, 'D[2,2,1]'), (9, 'D[2,3,0]'), (9, 'D[4,0,1]'), (9, 'D[4,1,0]')]
+wrote <scratch>/s9diag_e50.sing sha256 271ebc1a835c760d864016811c15c703ccca1c61e2a8c5ca06f13f748ac0d185 (10.1s)
+### exit 0 10.229017321 s
+### <home>/Code/mhd/.venv/bin/python swarm/M62/review/spec_json.py swarm/X37/runs/iia_L9.raw.json -8 <scratch>/s9diag_qexp.json
+read iia_L9.raw.json sha256 d39979c1649298b08a556e6e7649d2257a0e2d68bb548395f840f64e37cca774: 37 rows
+g0 -> -8 h0: 37 rows kept, 0 become zero: []
+wrote s9diag_qexp.json sha256 5cc76b9b8e5e2f90685c0951fdcdd3bf97af03edc15429211a402231e2f2d638
+### exit 0 .340838846 s
+### <home>/Code/mhd/.venv/bin/python swarm/M62/chk_flint.py a1 <scratch>/s9diag_e50.sing <scratch>/s9diag_qexp.json
+e50 dump <scratch>/s9diag_e50.sing sha256 271ebc1a835c760d864016811c15c703ccca1c61e2a8c5ca06f13f748ac0d185
+qexp dump <scratch>/s9diag_qexp.json sha256 5cc76b9b8e5e2f90685c0951fdcdd3bf97af03edc15429211a402231e2f2d638
+e50 rows 37, qexp rows 37
+  ratio qexp/e50 = 32: 10 rows
+  ratio qexp/e50 = 64: 8 rows
+  ratio qexp/e50 = 16: 3 rows ['6:D[1,0,1]', '7:D[0,2,1]', '7:D[2,0,1]']
+  ratio qexp/e50 = -256*h0^1: 3 rows ['9:T[2,1,2]', '9:T[4,1,0]', '9:D[2,2,1]']
+  ratio qexp/e50 = -512*h0^1: 3 rows ['9:D[0,5,0]', '9:D[2,0,3]', '9:D[4,0,1]']
+  ratio qexp/e50 = -32: 2 rows ['7:T[0,0,3]', '9:D[2,1,2]']
+  ratio qexp/e50 = 4: 1 rows ['5:D[0,0,1]']
+  ratio qexp/e50 = 4*h0^1: 1 rows ['6:D[1,1,0]']
+  ratio qexp/e50 = 2: 1 rows ['7:T[2,1,0]']
+  ratio qexp/e50 = 64*h0^1: 1 rows ['7:D[0,3,0]']
+  ratio qexp/e50 = 32*h0^1: 1 rows ['7:D[2,1,0]']
+  ratio qexp/e50 = -32*h0^1: 1 rows ['8:D[1,3,0]']
+  ratio qexp/e50 = 256: 1 rows ['9:D[0,1,4]']
+  ratio qexp/e50 = 128: 1 rows ['9:D[0,3,2]']
+e50 rows: 37, paired 37, duplicates 0, without partner []; qexp rows: 37, without a same-stage partner []
+A1 FLINT: PASS (every qexp row = monomial * an e50 row of the same stage; the other e50 rows are duplicates of qexp rows of lower or equal stage)
+done 0.3s
+### exit 0 .388564514 s
+### <home>/Code/mhd/.venv/bin/python swarm/M62/chk_sing.py a1 <scratch>/s9diag_e50.sing <scratch>/s9diag_qexp.json <scratch>/w_s9diag
+e50 dump <scratch>/s9diag_e50.sing sha256 271ebc1a835c760d864016811c15c703ccca1c61e2a8c5ca06f13f748ac0d185
+qexp dump <scratch>/s9diag_qexp.json sha256 5cc76b9b8e5e2f90685c0951fdcdd3bf97af03edc15429211a402231e2f2d638
+converted qexp dump -> <scratch>/w_s9diag/a1_qexp_conv.sing sha256 22cd64102b4c5bc7ce66111eb121170e3911092b0059d3a0c419edecb0374894
+Singular <scratch>/w_s9diag/a1_check.sing: exit 0, 0.2s, 155 output lines, 0 error lines
+  Singular read: 271ebc1a835c760d864016811c15c703ccca1c61e2a8c5ca06f13f748ac0d185  <scratch>/s9diag_e50.sing
+  Singular read: 22cd64102b4c5bc7ce66111eb121170e3911092b0059d3a0c419edecb0374894  <scratch>/w_s9diag/a1_qexp_conv.sing
+rows: e50 37 (stages {5: 1, 6: 2, 7: 8, 8: 8, 9: 18}), qexp 37; term counts read by Singular = sources: yes
+  ratio Q=m*E 32: 10 rows
+  ratio Q=m*E 64: 8 rows
+  ratio Q=m*E 16: 3 rows ['6:D[1,0,1]', '7:D[0,2,1]', '7:D[2,0,1]']
+  ratio Q=m*E -256*h0: 3 rows ['9:T[2,1,2]', '9:T[4,1,0]', '9:D[2,2,1]']
+  ratio Q=m*E -512*h0: 3 rows ['9:D[0,5,0]', '9:D[2,0,3]', '9:D[4,0,1]']
+  ratio Q=m*E -32: 2 rows ['7:T[0,0,3]', '9:D[2,1,2]']
+  ratio Q=m*E 4: 1 rows ['5:D[0,0,1]']
+  ratio Q=m*E 4*h0: 1 rows ['6:D[1,1,0]']
+  ratio Q=m*E 2: 1 rows ['7:T[2,1,0]']
+  ratio Q=m*E 64*h0: 1 rows ['7:D[0,3,0]']
+  ratio Q=m*E 32*h0: 1 rows ['7:D[2,1,0]']
+  ratio Q=m*E -32*h0: 1 rows ['8:D[1,3,0]']
+  ratio Q=m*E 256: 1 rows ['9:D[0,1,4]']
+  ratio Q=m*E 128: 1 rows ['9:D[0,3,2]']
+e50 rows: 37, paired 37, duplicates 0, without partner []; qexp rows: 37, without a same-stage partner []
+A1 SINGULAR: PASS (every qexp row = term * an e50 row of the same stage; the other e50 rows are duplicates of qexp rows of lower or equal stage)
+done 0.4s
+### exit 0 .428040857 s
+### <home>/Code/mhd/.venv/bin/python resultants.py --export <scratch>/x37/replayed.raw.json
+Variables ['H', 'B', 'W'] scaling (1, 1, 0) inverted B True
+After B, degrees (H,W) [(5, 4), (6, 6), (4, 6), (5, 10), (4, 11), (4, 16)]
+T[2,3,0]/T[0,2,3] ; T[2,3,0]/T[2,1,2] degree 31 sha256 1803809d4df7e1ee503043d9db273f5ff557f2143ea1490193a4086ac802d790 gcd degree 31
+T[2,3,0]/T[0,2,3] ; T[2,3,0]/T[2,0,3] degree 33 sha256 d12ab806779f598aca724a7d9604d7fcdda8706d32d037a1f89cb0ccd9e3dee5 gcd degree 8
+T[2,3,0]/T[0,2,3] ; T[0,2,3]/T[2,1,2] degree 51 sha256 4ae178acf660dfd96dc10e9982672393b352c8dc08cd0126906ed2042c1b82ad gcd degree 0
+EXACT: no simultaneous zero with h*b1 nonzero
+### exit 0 .499351562 s
+stage9_equations.json reproduced byte for byte
+fault: stage-9 row T[0,0,5], monomial 9,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0: 250880 -> 250881
+### <home>/Code/mhd/.venv/bin/python swarm/M62/chk_flint.py a1 <scratch>/s9_e50.sing <scratch>/s9_fault.json
+e50 dump <scratch>/s9_e50.sing sha256 99c92de3721282672ade965c141b87692ac3921238003a13a56fb464b1f6028a
+qexp dump <scratch>/s9_fault.json sha256 ac09bf349515c0c69b81c5b197c3d1e31ad00cd9c06a9880fe56a9fd8e603ac9
+e50 rows 37, qexp rows 37
+  ratio qexp/e50 = 1: 35 rows
+  ratio qexp/e50 = 1*h0^1: 1 rows ['6:D[1,1,0]']
+  proportional with a NON-monomial ratio: [(8, 0, '(32)/(256*h0 - 32*g0)'), (8, 2, '(32*h0)/(256*h0 - 32*g0)')]
+e50 rows: 37, paired 36, duplicates 0, without partner [19]; qexp rows: 37, without a same-stage partner ['9:T[0,0,5]']
+A1 FLINT: FAIL
+done 0.9s
+### exit 0 .974766997 s
+### <home>/Code/mhd/.venv/bin/python swarm/M62/chk_sing.py a1 <scratch>/s9_e50.sing <scratch>/s9_fault.json <scratch>/w_fault
+e50 dump <scratch>/s9_e50.sing sha256 99c92de3721282672ade965c141b87692ac3921238003a13a56fb464b1f6028a
+qexp dump <scratch>/s9_fault.json sha256 ac09bf349515c0c69b81c5b197c3d1e31ad00cd9c06a9880fe56a9fd8e603ac9
+converted qexp dump -> <scratch>/w_fault/a1_qexp_conv.sing sha256 f25320a33a118ec8340a8fb054ac7e18e4d241ed679be8dc69d5b7ea50a07dbd
+Singular <scratch>/w_fault/a1_check.sing: exit 0, 0.4s, 152 output lines, 0 error lines
+  Singular read: 99c92de3721282672ade965c141b87692ac3921238003a13a56fb464b1f6028a  <scratch>/s9_e50.sing
+  Singular read: f25320a33a118ec8340a8fb054ac7e18e4d241ed679be8dc69d5b7ea50a07dbd  <scratch>/w_fault/a1_qexp_conv.sing
+rows: e50 37 (stages {5: 1, 6: 2, 7: 8, 8: 8, 9: 18}), qexp 37; term counts read by Singular = sources: yes
+  ratio Q=m*E 1: 35 rows
+  ratio Q=m*E h0: 1 rows ['6:D[1,1,0]']
+e50 rows: 37, paired 36, duplicates 0, without partner [20]; qexp rows: 37, without a same-stage partner ['9:T[0,0,5]']
+A1 SINGULAR: FAIL
+done 0.7s
+### exit 0 .787158517 s
+99c92de3721282672ade965c141b87692ac3921238003a13a56fb464b1f6028a  <scratch>/s9_e50.sing
+271ebc1a835c760d864016811c15c703ccca1c61e2a8c5ca06f13f748ac0d185  <scratch>/s9diag_e50.sing
+5cc76b9b8e5e2f90685c0951fdcdd3bf97af03edc15429211a402231e2f2d638  <scratch>/s9diag_qexp.json
+749e47b321ebeadd09048e6e092b2ce75fdd3ce069e8a5569d6252762cc8334f  <scratch>/s9_qexp_fresh.json

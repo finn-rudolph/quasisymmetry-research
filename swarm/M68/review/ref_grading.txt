@@ -1,0 +1,7 @@
+variables ['s1v', 's2v', 'nr2', 'nr3', 'ni2']
+core[0]: 1829 terms, B-degree 7; top layer 114 terms, weights [33]; layer 1 289 terms, weights [29, 39]
+core[1]: 6698 terms, B-degree 9; top layer 315 terms, weights [41]; layer 1 755 terms, weights [37, 47]
+core[2]: 783 terms, B-degree 6; top layer 60 terms, weights [24]; layer 1 118 terms, weights [20, 30]
+core[3]: 3301 terms, B-degree 8; top layer 169 terms, weights [32]; layer 1 364 terms, weights [28, 38]
+core[4]: 14032 terms, B-degree 10; top layer 596 terms, weights [50]; layer 1 1221 terms, weights [46, 56]
+weighted Bezout number of the B-top system: 30240 / 48 = 630.0 (generic affine fibre 536)

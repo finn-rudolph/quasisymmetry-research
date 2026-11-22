@@ -1,0 +1,9 @@
+frob_p65521.jsonl: 200 records, 199 usable; transitive True; elements with a prime cycle in (268, 533]: 24; even 100, odd 99; S_536: True
+frob_p65519.jsonl: 200 records, 200 usable; transitive True; elements with a prime cycle in (268, 533]: 20; even 108, odd 92; S_536: True
+frob_p1009.jsonl: 200 records, 194 usable; transitive True; elements with a prime cycle in (268, 533]: 23; even 95, odd 99; S_536: True
+frob_p47.jsonl: 200 records, 129 usable; transitive True; elements with a prime cycle in (268, 533]: 18; even 70, odd 59; S_536: True
+frob_p43.jsonl: 200 records, 126 usable; transitive True; elements with a prime cycle in (268, 533]: 18; even 66, odd 60; S_536: True
+control S_536        : transitive True; prime cycles in (268, 533]: 25; even 101, odd 99; S_536: True
+control A_536        : transitive True; prime cycles in (268, 533]: 24; even 200, odd 0; S_536: False
+control S_268 wr S_2 : transitive True; prime cycles in (268, 533]: 0; even 91, odd 109; S_536: False
+control S_535 x S_1  : transitive False; prime cycles in (268, 533]: 21; even 113, odd 87; S_536: False

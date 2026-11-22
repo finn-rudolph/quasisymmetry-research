@@ -1,0 +1,103 @@
+# Referee of M73: T1 and T2 rerun (t1_points.py, t2_core10.py unchanged, in a git-archive copy of HEAD 5cced4a; taskset -c 9, ulimit -v 3 GB); <scratch> = the session scratch directory
+Sun 22 Nov 15:51:11 EST 2026
+== t1_points.py 43 23 26 11 <scratch>/tmp/etnewton_43_23_26_11_K8192.pkl
+slice (23,26,11) p=43 chart i: ok, 536 points in 5 orbits (degrees [1, 6, 6, 61, 462]); free ['e7_4', 'e8_0', 'e8_2', 'e8_5', 'e8_6'] (52.7s)
+branch t = 0: nr2 = 23, ni2 = 7 (from e3_3 = 30, e3_1 = 36)
+orbit deg   1: rank A 7, rank [A|b] 8, F1..F5 zero: ..... nr2 = 23, ni2 = 7  <== the E_T branch point
+      values: F1 = 35, F2 = 8, F3 = 40, F4 = 33, F5 = 6; Omega = 23; R3 = [x^3 z^3]Phi_6 = 36; l5o = 40 (53.5s)
+orbit deg   6: rank A 7, rank [A|b] 8, F1..F5 zero: ..... (54.5s)
+orbit deg   6: rank A 7, rank [A|b] 8, F1..F5 zero: ..... (55.4s)
+orbit deg  61: rank A 7, rank [A|b] 8, F1..F5 zero: ..... (56.6s)
+orbit deg 462: rank A 7, rank [A|b] 8, F1..F5 zero: ..... (61.6s)
+F_i zero at how many of the 536 jets: [0, 0, 0, 0, 0]
+orbits matching the branch point: 1
+done (61.6s)
+== t1_points.py 53 1 3 39 <scratch>/tmp/etnewton_53_1_3_39_K8192.pkl
+slice (1,3,39) p=53 chart i: ok, 536 points in 7 orbits (degrees [1, 2, 13, 17, 18, 235, 250]); free ['e7_4', 'e8_0', 'e8_2', 'e8_5', 'e8_6'] (53.1s)
+branch t = 0: nr2 = 49, ni2 = 4 (from e3_3 = 32, e3_1 = 49)
+orbit deg   1: rank A 7, rank [A|b] 8, F1..F5 zero: ..... nr2 = 49, ni2 = 4  <== the E_T branch point
+      values: F1 = 31, F2 = 10, F3 = 5, F4 = 6, F5 = 11; Omega = 7; R3 = [x^3 z^3]Phi_6 = 23; l5o = 24 (54.0s)
+orbit deg   2: rank A 7, rank [A|b] 8, F1..F5 zero: ..... (54.8s)
+orbit deg  13: rank A 7, rank [A|b] 8, F1..F5 zero: ..... (55.8s)
+orbit deg  17: rank A 7, rank [A|b] 8, F1..F5 zero: ..... (56.8s)
+orbit deg  18: rank A 7, rank [A|b] 8, F1..F5 zero: ..... (57.8s)
+orbit deg 235: rank A 7, rank [A|b] 8, F1..F5 zero: ..... (60.4s)
+orbit deg 250: rank A 7, rank [A|b] 8, F1..F5 zero: ..... (63.1s)
+F_i zero at how many of the 536 jets: [0, 0, 0, 0, 0]
+orbits matching the branch point: 1
+done (63.1s)
+== t1_points.py 43 2 26 17
+slice (2,26,17) p=43 chart i: ok, 536 points in 8 orbits (degrees [1, 7, 8, 9, 16, 27, 71, 397]); free ['e7_4', 'e8_0', 'e8_2', 'e8_5', 'e8_6'] (52.9s)
+orbit deg   1: rank A 7, rank [A|b] 8, F1..F5 zero: ZZ... nr2 = 12, ni2 = 0 (53.8s)
+orbit deg   7: rank A 7, rank [A|b] 8, F1..F5 zero: ..... (54.7s)
+orbit deg   8: rank A 7, rank [A|b] 8, F1..F5 zero: ..... (55.7s)
+orbit deg   9: rank A 7, rank [A|b] 8, F1..F5 zero: ..... (56.6s)
+orbit deg  16: rank A 7, rank [A|b] 8, F1..F5 zero: ..... (57.6s)
+orbit deg  27: rank A 7, rank [A|b] 8, F1..F5 zero: ..... (58.6s)
+orbit deg  71: rank A 7, rank [A|b] 8, F1..F5 zero: ..... (59.9s)
+orbit deg 397: rank A 7, rank [A|b] 8, F1..F5 zero: ..... (64.2s)
+F_i zero at how many of the 536 jets: [1, 1, 0, 0, 0]
+done (64.2s)
+== t1_points.py 43 12 2 2
+slice (12,2,2) p=43 chart i: ok, 535 points in 7 orbits (degrees [1, 1, 8, 8, 38, 219, 260]); free ['e7_4', 'e8_0', 'e8_2', 'e8_5', 'e8_6'] (52.9s)
+orbit deg   1: rank A 7, rank [A|b] 8, F1..F5 zero: ZZZ.. nr2 = 12, ni2 = 19 (53.8s)
+orbit deg   1: rank A 7, rank [A|b] 8, F1..F5 zero: ..... nr2 = 2, ni2 = 20 (54.6s)
+orbit deg   8: rank A 7, rank [A|b] 8, F1..F5 zero: ..... (55.6s)
+orbit deg   8: rank A 7, rank [A|b] 8, F1..F5 zero: ..... (56.6s)
+orbit deg  38: rank A 7, rank [A|b] 8, F1..F5 zero: ..... (57.7s)
+orbit deg 219: rank A 7, rank [A|b] 8, F1..F5 zero: ..... (60.2s)
+orbit deg 260: rank A 7, rank [A|b] 8, F1..F5 zero: ..... (63.1s)
+F_i zero at how many of the 535 jets: [1, 1, 1, 0, 0]
+done (63.1s)
+== t1_points.py 53 1 20 22
+slice (1,20,22) p=53 chart i: ok, 536 points in 6 orbits (degrees [1, 1, 2, 3, 21, 508]); free ['e7_4', 'e8_0', 'e8_2', 'e8_5', 'e8_6'] (52.7s)
+orbit deg   1: rank A 7, rank [A|b] 8, F1..F5 zero: ZZ... nr2 = 19, ni2 = 14 (53.5s)
+orbit deg   1: rank A 7, rank [A|b] 8, F1..F5 zero: ..... nr2 = 36, ni2 = 50 (54.4s)
+orbit deg   2: rank A 7, rank [A|b] 8, F1..F5 zero: ..... (55.2s)
+orbit deg   3: rank A 7, rank [A|b] 8, F1..F5 zero: ..... (56.1s)
+orbit deg  21: rank A 7, rank [A|b] 8, F1..F5 zero: ..... (57.0s)
+orbit deg 508: rank A 7, rank [A|b] 8, F1..F5 zero: ..... (62.5s)
+F_i zero at how many of the 536 jets: [1, 1, 0, 0, 0]
+done (62.5s)
+Sun 22 Nov 15:56:26 EST 2026
+Sun 22 Nov 15:56:42 EST 2026
+== t2_core10.py 43 23 26 11 23 7
+CORE10 at (23,26,11) mod 43 with nr2 = 23, ni2 = 7: ok, 1 point(s) (2.9s)
+  orbit degree 1, mult 1: {'s1v': '29', 's2v': '10', 'nr2': '23', 'nr3': '15', 'ni2': '7'}
+    core[5..18] at the point: 5: 29, 6: 28, 7: 0, 8: 18, 9: 24, 10: 0, 11: 0, 12: 29, 13: 0, 14: 0, 15: 28, 16: 0, 17: 41, 18: 0
+    zero pattern (rows 5..18): ..Z..ZZ.ZZ.Z.Z
+done (2.9s)
+== t2_core10.py 53 1 3 39 49 4
+CORE10 at (1,3,39) mod 53 with nr2 = 49, ni2 = 4: ok, 1 point(s) (0.2s)
+  orbit degree 1, mult 1: {'s1v': '48', 's2v': '33', 'nr2': '49', 'nr3': '44', 'ni2': '4'}
+    core[5..18] at the point: 5: 26, 6: 30, 7: 0, 8: 7, 9: 1, 10: 0, 11: 0, 12: 26, 13: 0, 14: 0, 15: 30, 16: 0, 17: 32, 18: 0
+    zero pattern (rows 5..18): ..Z..ZZ.ZZ.Z.Z
+done (0.2s)
+== t2_core10.py 43 2 26 17 12 0
+CORE10 at (2,26,17) mod 43 with nr2 = 12, ni2 = 0: ok, 1 point(s) (0.2s)
+  orbit degree 1, mult 1: {'s1v': '35', 's2v': '15', 'nr2': '12', 'nr3': '14', 'ni2': '0'}
+    core[5..18] at the point: 5: 0, 6: 32, 7: 0, 8: 0, 9: 20, 10: 0, 11: 0, 12: 0, 13: 0, 14: 0, 15: 32, 16: 0, 17: 36, 18: 0
+    zero pattern (rows 5..18): Z.ZZ.ZZZZZ.Z.Z
+done (0.2s)
+== t2_core10.py 43 12 2 2 12 19
+CORE10 at (12,2,2) mod 43 with nr2 = 12, ni2 = 19: ok, 1 point(s) (0.2s)
+  orbit degree 1, mult 1: {'s1v': '34', 's2v': '38', 'nr2': '12', 'nr3': '30', 'ni2': '19'}
+    core[5..18] at the point: 5: 0, 6: 2, 7: 0, 8: 0, 9: 0, 10: 0, 11: 0, 12: 0, 13: 0, 14: 0, 15: 2, 16: 0, 17: 22, 18: 0
+    zero pattern (rows 5..18): Z.ZZZZZZZZ.Z.Z
+done (0.2s)
+== t2_core10.py 53 1 20 22 19 14
+CORE10 at (1,20,22) mod 53 with nr2 = 19, ni2 = 14: ok, 1 point(s) (0.2s)
+  orbit degree 1, mult 1: {'s1v': '7', 's2v': '38', 'nr2': '19', 'nr3': '51', 'ni2': '14'}
+    core[5..18] at the point: 5: 0, 6: 11, 7: 0, 8: 0, 9: 22, 10: 0, 11: 0, 12: 0, 13: 0, 14: 0, 15: 11, 16: 0, 17: 2, 18: 0
+    zero pattern (rows 5..18): Z.ZZ.ZZZZZ.Z.Z
+done (0.2s)
+== t2_core10.py 43 23 26 11 24 7
+CORE10 at (23,26,11) mod 43 with nr2 = 24, ni2 = 7: empty, 0 point(s) (0.2s)
+done (0.2s)
+== t2_core10.py 53 1 3 39 50 4
+CORE10 at (1,3,39) mod 53 with nr2 = 50, ni2 = 4: empty, 0 point(s) (0.2s)
+done (0.2s)
+== t2_core10.py 43 23 26 11 23 8
+CORE10 at (23,26,11) mod 43 with nr2 = 23, ni2 = 8: empty, 0 point(s) (0.2s)
+done (0.2s)
+Sun 22 Nov 15:56:47 EST 2026

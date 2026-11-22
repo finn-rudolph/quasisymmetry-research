@@ -1,0 +1,14 @@
+# Referee of M73: ref_double_point.py 71 29 33 50 21 29 107 45 52 8 81 67 43 23 26 11 23 7 53 1 3 39 49 4 (same copy, core 9)
+Sun 22 Nov 16:08:02 EST 2026
+(29,33,50) mod 71: CORE10 jet with nr2 = 21, ni2 = 29: {'s1v': 26, 's2v': 28, 'nr2': 21, 'nr3': 38, 'ni2': 29} (ok); Jacobian of core[0..4] there: rank 5 of 5 (simple point)
+(45,52,8) mod 107: CORE10 jet with nr2 = 81, ni2 = 67: {'s1v': 5, 's2v': 45, 'nr2': 81, 'nr3': 97, 'ni2': 67} (ok); Jacobian of core[0..4] there: rank 4 of 5 (NOT a simple point of the fibre)
+(23,26,11) mod 43: CORE10 jet with nr2 = 23, ni2 = 7: {'s1v': 29, 's2v': 10, 'nr2': 23, 'nr3': 15, 'ni2': 7} (ok); Jacobian of core[0..4] there: rank 5 of 5 (simple point)
+(1,3,39) mod 53: CORE10 jet with nr2 = 49, ni2 = 4: {'s1v': 48, 's2v': 33, 'nr2': 49, 'nr3': 44, 'ni2': 4} (ok); Jacobian of core[0..4] there: rank 5 of 5 (simple point)
+Sun 22 Nov 16:08:03 EST 2026
+# positive control: ref_double_control.py 71 29 33 50; ref_double_control.py 107 45 52 8
+Sun 22 Nov 16:08:26 EST 2026
+(29,33,50) mod 71: charpoly degree 536, repeated factors [(1, 2)]
+  T = 20: point {'s1v': '10', 's2v': '1', 'nr2': '8', 'nr3': '47', 'ni2': '7'} (orbit degree 1): Jacobian rank 4
+(45,52,8) mod 107: charpoly degree 534, repeated factors [(1, 2)]
+  T = 106: point {'s1v': '5', 's2v': '45', 'nr2': '81', 'nr3': '97', 'ni2': '67'} (orbit degree 1): Jacobian rank 4
+Sun 22 Nov 16:08:37 EST 2026

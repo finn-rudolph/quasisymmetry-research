@@ -1,0 +1,13 @@
+on Fq           (1, 44843, 12190): vdim 536; eliminant degree 536, squarefree True
+on Fq           (5, 2445, 6564): vdim 536; eliminant degree 536, squarefree True
+on Fq           (7, 6281, 21688): vdim 536; eliminant degree 536, squarefree True
+on Fq           (52521, 10939, 61347): vdim 536; eliminant degree 536, squarefree True
+on Fq           (4370, 39658, 32738): vdim 536; eliminant degree 536, squarefree True
+on Fq           (22585, 21499, 60781): vdim 536; eliminant degree 536, squarefree True
+on Fq           (60286, 59941, 41248): vdim 536; eliminant degree 536, squarefree True
+on Fq           (57218, 51646, 64447): vdim 536; eliminant degree 536, squarefree True
+on Fq           (52086, 56669, 35985): vdim 536; eliminant degree 536, squarefree True
+on Fq           (35993, 27167, 33163): vdim 536; eliminant degree 536, squarefree True
+control 5g=12h  (30463, 60007, 54320): vdim 533; eliminant degree 533, squarefree True
+control 5g=12h  (28073, 54271, 37162): vdim 533; eliminant degree 533, squarefree True
+control 5g=12h  (28682, 16420, 54436): vdim 533; eliminant degree 533, squarefree True

@@ -1,0 +1,12 @@
+# Referee of M73: ref_mismatch.py 71 29 33 50 107 45 52 8 31 13 28 6 (same copy, core 9); two random linear forms per point (seeds 1, 2)
+== ref_mismatch.py
+(29,33,50) mod 71 CORE10: vdim 536 (kbase 536), charpoly degree 536, squarefree part degree 535 (distinct points if T separates), repeated factors (degree, multiplicity) [(1, 2)] (11.3s)
+(29,33,50) mod 71 CORE10: vdim 536 (kbase 536), charpoly degree 536, squarefree part degree 535 (distinct points if T separates), repeated factors (degree, multiplicity) [(1, 2)] (11.3s)
+(29,33,50) mod 71 M40 model: msolve -g 1 vdim 536; parametrisation ok, 535 distinct points, orbit degrees [1, 1, 1, 1, 74, 141, 316], factors of w with multiplicity > 1: [] (25.5s)
+(45,52,8) mod 107 CORE10: vdim 534 (kbase 534), charpoly degree 534, squarefree part degree 533 (distinct points if T separates), repeated factors (degree, multiplicity) [(1, 2)] (11.4s)
+(45,52,8) mod 107 CORE10: vdim 534 (kbase 534), charpoly degree 534, squarefree part degree 533 (distinct points if T separates), repeated factors (degree, multiplicity) [(1, 2)] (11.4s)
+(45,52,8) mod 107 M40 model: msolve -g 1 vdim 534; parametrisation ok, 533 distinct points, orbit degrees [1, 2, 3, 241, 286], factors of w with multiplicity > 1: [] (25.8s)
+(13,28,6) mod 31 CORE10: vdim 536 (kbase 536), charpoly degree 536, squarefree part degree 536 (distinct points if T separates), repeated factors (degree, multiplicity) [] (11.4s)
+(13,28,6) mod 31 CORE10: vdim 536 (kbase 536), charpoly degree 536, squarefree part degree 536 (distinct points if T separates), repeated factors (degree, multiplicity) [] (11.4s)
+(13,28,6) mod 31 M40 model: msolve -g 1 vdim 536; parametrisation ok, 536 distinct points, orbit degrees [1, 1, 2, 2, 5, 7, 23, 35, 139, 321], factors of w with multiplicity > 1: [] (25.5s)
+Sun 22 Nov 16:04:53 EST 2026

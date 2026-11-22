@@ -1,0 +1,6 @@
+onFq     (h,g,s)=(7,686087737,740941099): dim K5 = 8; rank of K5 on the left-out columns {'A': 7, 'C': 7, 'R': 8, 'A+C': 7}; common left-out column(s) [(7, (0, 4, 0, 1, 0, 0))]
+onFq     (h,g,s)=(255808013,1079144366,1691169241): dim K5 = 8; rank of K5 on the left-out columns {'A': 7, 'C': 7, 'R': 8, 'A+C': 7}; common left-out column(s) [(7, (0, 4, 0, 1, 0, 0))]
+onFc_h7  (h,g,s)=(7,2042992639,45157563): dim K5 = 8; rank of K5 on the left-out columns {'A': 8, 'C': 8, 'R': 8, 'A+C': 8}; common left-out column(s) [(7, (0, 4, 0, 1, 0, 0))]
+onFx_h7  (h,g,s)=(7,1099130910,1858426780): dim K5 = 8; rank of K5 on the left-out columns {'A': 8, 'C': 8, 'R': 8, 'A+C': 8}; common left-out column(s) [(7, (0, 4, 0, 1, 0, 0))]
+random   (h,g,s)=(1389847500,1846837193,2046445861): dim K5 = 8; rank of K5 on the left-out columns {'A': 8, 'C': 8, 'R': 8, 'A+C': 8}; common left-out column(s) [(7, (0, 4, 0, 1, 0, 0))]
+wall 49.29 s, peak 1336380 KiB

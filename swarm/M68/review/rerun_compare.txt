@@ -1,0 +1,20 @@
+m40_census_cycles: identical to the committed log
+top_layers: identical to the committed log
+line_trace_planes: identical to the committed log
+h_points: DIFFERS
+scaling_check_b: identical to the committed log
+plane_candidates: identical to the committed log
+Sun 22 Nov 15:51:51 EST 2026
+--- timings (wall, peak RSS)
+frob 32003 wall 232.30 s, peak 69328 KiB
+h_points wall 95.36 s, peak 75520 KiB
+line_trace_planes wall 11.69 s, peak 34268 KiB
+m40_census_cycles wall 0.10 s, peak 16680 KiB
+plane_candidates wall 67.90 s, peak 72668 KiB
+scaling_check_b wall 54.21 s, peak 75476 KiB
+top_layers wall 3.05 s, peak 118484 KiB
+--- h_points: diff rerun vs committed
+9c9
+< H-point (1, 7, 8) (M40: 536 jets, v in Pi: False): CORE10 vdim 536; eliminants (degree, squarefree) for 3 random forms: [(536, True), (536, True)] -> fibre reduced
+---
+> H-point (1, 7, 8) (M40: 536 jets, v in Pi: False): CORE10 vdim 536; eliminants (degree, squarefree) for 3 random forms: [(536, True), (536, True), (536, True)] -> fibre reduced

@@ -1,0 +1,52 @@
+# Referee of M73: T0 = M73's regen_branches.sh rerun (one core, taskset -c 9)
+Sun 22 Nov 15:42:39 EST 2026
+16 primes built (241s)
+Q-model: 28 even conditions (14443 terms), 521 odd entries (34306 terms), extras ['u0_101', 'u0_110', 'u1_002', 'u1_011', 'u1_020', 'u1_200', 'u2_020', 'u2_200']; largest coefficient 6 digits; primes in denominators [2, 3, 5]; check prime 67108661 passed; 242s
+canonical sha256 of the Q-model: 88ab5152bf3c220a86180645d66bbb375395a7b6a949ec60c1809645600eafc1
+start: E_T jet {'e3_1': 36, 'e3_2': 18, 'e3_3': 30, 'e4_2': 10, 'e4_4': 40, 'w0': 31, 'w1': 34, 'w2': 34, 'w3': 16, 'g': 26, 's': 11} (3.3s)
+series evaluator: 280 polynomials (546245 terms) (5.1s)
+Jacobian at the start: rank 11 of 11
+  precision 2 (6.6s)
+  precision 4 (7.4s)
+  precision 8 (8.1s)
+  precision 16 (8.9s)
+  precision 32 (9.7s)
+  precision 64 (10.5s)
+  precision 128 (11.5s)
+  precision 256 (12.7s)
+  precision 512 (14.4s)
+  precision 1024 (17.1s)
+  precision 2048 (22.0s)
+  precision 4096 (31.9s)
+  precision 8192 (53.2s)
+residual zero mod t^8192: True
+  bidegree (D, D), D = 1: 4 unknowns, 8192 equations, nullity 0 (74.8s)
+  bidegree (D, D), D = 2: 9 unknowns, 8192 equations, nullity 0 (74.8s)
+relation of total bidegree <= (None, None) found: False
+start: E_T jet {'e3_1': 49, 'e3_2': 40, 'e3_3': 32, 'e4_2': 52, 'e4_4': 40, 'w0': 7, 'w1': 13, 'w2': 6, 'w3': 51, 'g': 3, 's': 39} (3.2s)
+series evaluator: 280 polynomials (546245 terms) (5.1s)
+Jacobian at the start: rank 11 of 11
+  precision 2 (6.7s)
+  precision 4 (7.5s)
+  precision 8 (8.3s)
+  precision 16 (9.1s)
+  precision 32 (9.9s)
+  precision 64 (10.8s)
+  precision 128 (11.8s)
+  precision 256 (13.1s)
+  precision 512 (14.8s)
+  precision 1024 (17.8s)
+  precision 2048 (23.3s)
+  precision 4096 (33.5s)
+  precision 8192 (55.4s)
+residual zero mod t^8192: True
+  bidegree (D, D), D = 1: 4 unknowns, 8192 equations, nullity 0 (77.2s)
+  bidegree (D, D), D = 2: 9 unknowns, 8192 equations, nullity 0 (77.3s)
+relation of total bidegree <= (None, None) found: False
+29a34dd7ff0644e91c6cc29836b9dcf47717cd1e6996964247a3dfe9c77d198b  <scratch>/tmp/etnewton_43_23_26_11_K8192.pkl
+fa2604e912f312ea948d87bbd24ee5d6b2352482091872fc0818bf3a0131713f  <scratch>/tmp/etnewton_53_1_3_39_K8192.pkl
+Sun 22 Nov 15:51:03 EST 2026
+# cores_summary.txt sha256 lines:
+sha256 even core EC9 (5 equations): a909996400f9d23c9e3473a608bc9c413986fc45c133624febd9906944f4c3c8
+sha256 odd core N before substitution: 23fa5a4fb90da5e1632012e93b0b2ec053f44a012e91231fa1a8db93f8a49450
+sha256 composed N (in the 5 core unknowns): 88922cc755e18e12b2240079f4cd09d5b544b640aa1cb9b27cfad44c18a9b0e6

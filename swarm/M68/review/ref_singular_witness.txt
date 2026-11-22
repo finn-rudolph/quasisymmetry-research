@@ -1,0 +1,8 @@
+p 65521 pt [42411, 37877, 65084]: Singular vdim 536, charpoly squarefree True, pattern [531, 5]; msolve pattern [531, 5]; equal: True (10.3 s)
+p 65521 pt [35120, 6169, 23966]: Singular vdim 536, charpoly squarefree True, pattern [197, 171, 98, 42, 18, 7, 2, 1]; msolve pattern [197, 171, 98, 42, 18, 7, 2, 1]; equal: True (10.2 s)
+p 65521 pt [24200, 39965, 37116]: Singular vdim 536, charpoly squarefree True, pattern [383, 108, 28, 12, 2, 1, 1, 1]; msolve pattern [383, 108, 28, 12, 2, 1, 1, 1]; equal: True (13.6 s)
+p 65521 pt [2458, 5633, 28420]: Singular vdim 536, charpoly squarefree True, pattern [489, 36, 4, 2, 2, 2, 1]; msolve pattern [489, 36, 4, 2, 2, 2, 1]; equal: True (19.6 s)
+p 43 pt [28, 17, 26]: Singular vdim 536, charpoly squarefree True, pattern [528, 7, 1]; msolve pattern [528, 7, 1]; equal: True (10.2 s)
+p 43 pt [8, 15, 41]: Singular vdim 536, charpoly squarefree True, pattern [330, 110, 62, 34]; msolve pattern [330, 110, 62, 34]; equal: True (5.8 s)
+p 43 pt [32, 27, 3]: Singular vdim 536, charpoly squarefree True, pattern [271, 123, 53, 28, 26, 15, 15, 4, 1]; msolve pattern [271, 123, 53, 28, 26, 15, 15, 4, 1]; equal: True (7.4 s)
+decision from these Singular patterns alone (the rules of ref_frob.py): p 65521: transitive, prime cycle 383 in (268, 533], parities even and odd -> S_536; p 43: transitive, prime cycle 271, parities even and odd -> S_536

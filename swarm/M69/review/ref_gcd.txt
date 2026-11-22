@@ -1,0 +1,32 @@
+== rebind_ctlh3 P 2147483647 line [(3, 0), (-7, 2), (2, 11)]: degrees degasc 1583, degasc_r7 1589, degasc_rev 1591
+   gcd(degasc, degasc_r7): linear loci {'g': 5, 's': 9, 'g-2h': 2, 'g+4h': 1}; rest degree 2: Fq equal; Fc equal; Fx (control) no
+   gcd(degasc, degasc_rev): linear loci {'g': 5, 's': 9, 'g-2h': 2, 'g+4h': 1}; rest degree 0: Fq no; Fc no; Fx (control) no
+   gcd(degasc_r7, degasc_rev): linear loci {'g': 6, 's': 9, 'g-2h': 2, 'g+4h': 1}; rest degree 0: Fq no; Fc no; Fx (control) no
+== rebind_h1 P 2147483647 line [(1, 0), (-7, 2), (2, 11)]: degrees degasc 1583, degasc_r7 1589, degasc_rev 1591
+   gcd(degasc, degasc_r7): linear loci {'g': 5, 's': 9, 'g-2h': 2, 'g+4h': 1}; rest degree 2: Fq equal; Fc no; Fx (control) no
+   gcd(degasc, degasc_rev): linear loci {'g': 5, 's': 9, 'g-2h': 2, 'g+4h': 1}; rest degree 0: Fq no; Fc no; Fx (control) no
+   gcd(degasc_r7, degasc_rev): linear loci {'g': 6, 's': 9, 'g-2h': 2, 'g+4h': 1}; rest degree 0: Fq no; Fc no; Fx (control) no
+== rebind_h5 P 2147483647 line [(5, 0), (-7, 2), (2, 11)]: degrees degasc 1583, degasc_r7 1589, degasc_rev 1591
+   gcd(degasc, degasc_r7): linear loci {'g': 5, 's': 9, 'g-2h': 2, 'g+4h': 1}; rest degree 2: Fq equal; Fc no; Fx (control) no
+   gcd(degasc, degasc_rev): linear loci {'g': 5, 's': 9, 'g-2h': 2, 'g+4h': 1}; rest degree 0: Fq no; Fc no; Fx (control) no
+   gcd(degasc_r7, degasc_rev): linear loci {'g': 6, 's': 9, 'g-2h': 2, 'g+4h': 1}; rest degree 0: Fq no; Fc no; Fx (control) no
+== rebind_l3d P 2147483647 line [(3, 5), (-7, 2), (2, 11)]: degrees degasc 1636, degasc_r7 1641, degasc_rev 1643
+   gcd(degasc, degasc_r7): linear loci {'h': 9, 'g': 5, 's': 9, 'g-2h': 2, 'g+4h': 1}; rest degree 2: Fq equal; Fc no; Fx (control) no
+   gcd(degasc, degasc_rev): linear loci {'h': 9, 'g': 5, 's': 9, 'g-2h': 2, 'g+4h': 1}; rest degree 0: Fq no; Fc no; Fx (control) no
+   gcd(degasc_r7, degasc_rev): linear loci {'h': 9, 'g': 6, 's': 9, 'g-2h': 2, 'g+4h': 1}; rest degree 0: Fq no; Fc no; Fx (control) no
+== rebind_hline P 2147483647 line [(3, 1), (1234, 0), (567, 0)]: degrees degasc 1595, degasc_r7 1602, degasc_rev 1603
+   gcd(degasc, degasc_r7): linear loci {'h': 9, 'g-2h': 2, 'g+4h': 1}; rest degree 2: Fq equal; Fc no; Fx (control) no
+   gcd(degasc, degasc_rev): linear loci {'h': 9, 'g-2h': 2, 'g+4h': 1}; rest degree 0: Fq no; Fc no; Fx (control) no
+   gcd(degasc_r7, degasc_rev): linear loci {'h': 9, 'g-2h': 2, 'g+4h': 1}; rest degree 0: Fq no; Fc no; Fx (control) no
+== fresh_fh1 P 2147483647 line [(1, 0), (5, 3), (-4, 7)]: degrees degasc 1583, degasc_r7 1589, degasc_rev 1591
+   gcd(degasc, degasc_r7): linear loci {'g': 5, 's': 9, 'g-2h': 2, 'g+4h': 1}; rest degree 2: Fq equal; Fc no; Fx (control) no
+   gcd(degasc, degasc_rev): linear loci {'g': 5, 's': 9, 'g-2h': 2, 'g+4h': 1}; rest degree 0: Fq no; Fc no; Fx (control) no
+   gcd(degasc_r7, degasc_rev): linear loci {'g': 6, 's': 9, 'g-2h': 2, 'g+4h': 1}; rest degree 0: Fq no; Fc no; Fx (control) no
+== fresh_fh1p2 P 2147483629 line [(1, 0), (5, 3), (-4, 7)]: degrees degasc 1583, degasc_r7 1589, degasc_rev 1591
+   gcd(degasc, degasc_r7): linear loci {'g': 5, 's': 9, 'g-2h': 2, 'g+4h': 1}; rest degree 2: Fq equal; Fc no; Fx (control) no
+   gcd(degasc, degasc_rev): linear loci {'g': 5, 's': 9, 'g-2h': 2, 'g+4h': 1}; rest degree 0: Fq no; Fc no; Fx (control) no
+   gcd(degasc_r7, degasc_rev): linear loci {'g': 6, 's': 9, 'g-2h': 2, 'g+4h': 1}; rest degree 0: Fq no; Fc no; Fx (control) no
+== fresh_f3dp2 P 2147483629 line [(3, 5), (-7, 2), (2, 11)]: degrees degasc 1636, degasc_r7 1641, degasc_rev 1643
+   gcd(degasc, degasc_r7): linear loci {'h': 9, 'g': 5, 's': 9, 'g-2h': 2, 'g+4h': 1}; rest degree 2: Fq equal; Fc no; Fx (control) no
+   gcd(degasc, degasc_rev): linear loci {'h': 9, 'g': 5, 's': 9, 'g-2h': 2, 'g+4h': 1}; rest degree 0: Fq no; Fc no; Fx (control) no
+   gcd(degasc_r7, degasc_rev): linear loci {'h': 9, 'g': 6, 's': 9, 'g-2h': 2, 'g+4h': 1}; rest degree 0: Fq no; Fc no; Fx (control) no

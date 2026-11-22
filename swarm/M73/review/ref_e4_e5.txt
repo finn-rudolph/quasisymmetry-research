@@ -1,0 +1,99 @@
+# Referee of M73: M63's e4_functions.py --save and e5_core10_match.py (unchanged) at the two E_T slices (same copy, core 9)
+Sun 22 Nov 15:56:53 EST 2026
+== e4_functions.py 43 23 26 11 --save
+slice (23,26,11) p=43 chart i: ok, 536 points in 5 orbits (degrees [1, 6, 6, 61, 462]); free ['e7_4', 'e8_0', 'e8_2', 'e8_5', 'e8_6'] (51.5s)
+orbit deg   1: rank A 7, rank [A|b] 8; F1..F5 zero: .....; independent of fibre and e9: True (l5o alone: False); Omega zero: False; criterion agrees with rank test: True (52.4s)
+orbit deg   6: rank A 7, rank [A|b] 8; F1..F5 zero: .....; independent of fibre and e9: True (l5o alone: False); Omega zero: False; criterion agrees with rank test: True (53.4s)
+orbit deg   6: rank A 7, rank [A|b] 8; F1..F5 zero: .....; independent of fibre and e9: True (l5o alone: False); Omega zero: False; criterion agrees with rank test: True (54.4s)
+orbit deg  61: rank A 7, rank [A|b] 8; F1..F5 zero: .....; independent of fibre and e9: True (l5o alone: False); Omega zero: False; criterion agrees with rank test: True (55.6s)
+orbit deg 462: rank A 7, rank [A|b] 8; F1..F5 zero: .....; independent of fibre and e9: True (l5o alone: False); Omega zero: False; criterion agrees with rank test: True (60.9s)
+points with all five F_i = 0 (stage-10 jets): 0 of 536
+F1 vanishes at 0 of the points
+F2 vanishes at 0 of the points
+F3 vanishes at 0 of the points
+F4 vanishes at 0 of the points
+F5 vanishes at 0 of the points
+saved: minimal polynomial of T = nr2 + 7 ni2 (degree 536) and F1..F5 as polynomials in T -> <scratch>/tmp/e4_43.json
+done (76.8s)
+== e5_core10_match.py (p = 43)
+VDIM 536
+SHAPE 536 536 536 15
+point (h0,g0,s0) = [23, 26, 11] mod 43; T = nr2 + 7 ni2; Singular 5.4 s
+minimal polynomial of T over the fibre: CORE10 side = M40 side: True (degree 536)
+CORE10: non-zero normal forms [5, 6, 8, 9, 12, 15, 17], rank 5
+M40:    rank of F1..F5 = 5
+rank(span CORE10 + span F1..F5) = 6   (5 means: the same 5-dimensional space of functions on the 536 points)
+   F1 in span CORE10: True
+   F2 in span CORE10: True
+   F3 in span CORE10: True
+   F4 in span CORE10: True
+   F5 in span CORE10: False
+rank(span CORE10 + span F1..F4) = 5
+basis of span CORE10: core[5, 6, 8, 9, 17]
+   F1 = [0, 0, -10, 0, 0] . core[5, 6, 8, 9, 17]  (verified True)
+   F2 = [-19, 0, 0, 0, 0] . core[5, 6, 8, 9, 17]  (verified True)
+   F3 = [0, 0, -14, 5, 0] . core[5, 6, 8, 9, 17]  (verified True)
+   F4 = [5, -11, -17, 3, 0] . core[5, 6, 8, 9, 17]  (verified True)
+candidates for the fifth CORE10 function: rank(span CORE10 + F5) = 6
+   rank(CORE10 + F5 + Om*F1..Om*F4) = 9 (9 or less means a combination F5 + Om * sum c_i F_i is in span CORE10)
+   Om*F1 in span(CORE10, F5): False;  in span CORE10 alone: False
+   Om*F2 in span(CORE10, F5): False;  in span CORE10 alone: False
+   Om*F3 in span(CORE10, F5): True;  in span CORE10 alone: False
+   Om*F4 in span(CORE10, F5): False;  in span CORE10 alone: False
+   q*F1 in span(CORE10, F5): False;  in span CORE10 alone: False
+   q*F2 in span(CORE10, F5): False;  in span CORE10 alone: False
+   q*F3 in span(CORE10, F5): False;  in span CORE10 alone: False
+   q*F4 in span(CORE10, F5): False;  in span CORE10 alone: False
+   q*F5 in span(CORE10, F5): False;  in span CORE10 alone: False
+   rank(CORE10 + F1..F5 + all extras) = 14 of 6 + 9
+done (6.2s)
+== e4_functions.py 53 1 3 39 --save
+slice (1,3,39) p=53 chart i: ok, 536 points in 7 orbits (degrees [1, 2, 13, 17, 18, 235, 250]); free ['e7_4', 'e8_0', 'e8_2', 'e8_5', 'e8_6'] (50.8s)
+orbit deg   1: rank A 7, rank [A|b] 8; F1..F5 zero: .....; independent of fibre and e9: True (l5o alone: False); Omega zero: False; criterion agrees with rank test: True (51.7s)
+orbit deg   2: rank A 7, rank [A|b] 8; F1..F5 zero: .....; independent of fibre and e9: True (l5o alone: False); Omega zero: False; criterion agrees with rank test: True (52.6s)
+orbit deg  13: rank A 7, rank [A|b] 8; F1..F5 zero: .....; independent of fibre and e9: True (l5o alone: False); Omega zero: False; criterion agrees with rank test: True (53.6s)
+orbit deg  17: rank A 7, rank [A|b] 8; F1..F5 zero: .....; independent of fibre and e9: True (l5o alone: False); Omega zero: False; criterion agrees with rank test: True (54.6s)
+orbit deg  18: rank A 7, rank [A|b] 8; F1..F5 zero: .....; independent of fibre and e9: True (l5o alone: False); Omega zero: False; criterion agrees with rank test: True (55.7s)
+orbit deg 235: rank A 7, rank [A|b] 8; F1..F5 zero: .....; independent of fibre and e9: True (l5o alone: False); Omega zero: False; criterion agrees with rank test: True (58.4s)
+orbit deg 250: rank A 7, rank [A|b] 8; F1..F5 zero: .....; independent of fibre and e9: True (l5o alone: False); Omega zero: False; criterion agrees with rank test: True (61.3s)
+points with all five F_i = 0 (stage-10 jets): 0 of 536
+F1 vanishes at 0 of the points
+F2 vanishes at 0 of the points
+F3 vanishes at 0 of the points
+F4 vanishes at 0 of the points
+F5 vanishes at 0 of the points
+saved: minimal polynomial of T = nr2 + 7 ni2 (degree 536) and F1..F5 as polynomials in T -> <scratch>/tmp/e4_53.json
+done (65.9s)
+== e5_core10_match.py (p = 53)
+VDIM 536
+SHAPE 536 536 536 15
+point (h0,g0,s0) = [1, 3, 39] mod 53; T = nr2 + 7 ni2; Singular 5.3 s
+minimal polynomial of T over the fibre: CORE10 side = M40 side: True (degree 536)
+CORE10: non-zero normal forms [5, 6, 8, 9, 12, 15, 17], rank 5
+M40:    rank of F1..F5 = 5
+rank(span CORE10 + span F1..F5) = 6   (5 means: the same 5-dimensional space of functions on the 536 points)
+   F1 in span CORE10: True
+   F2 in span CORE10: True
+   F3 in span CORE10: True
+   F4 in span CORE10: True
+   F5 in span CORE10: False
+rank(span CORE10 + span F1..F4) = 5
+basis of span CORE10: core[5, 6, 8, 9, 17]
+   F1 = [0, 0, 12, 0, 0] . core[5, 6, 8, 9, 17]  (verified True)
+   F2 = [-20, 0, 0, 0, 0] . core[5, 6, 8, 9, 17]  (verified True)
+   F3 = [0, 0, 14, 13, 0] . core[5, 6, 8, 9, 17]  (verified True)
+   F4 = [13, -22, -25, 26, 0] . core[5, 6, 8, 9, 17]  (verified True)
+candidates for the fifth CORE10 function: rank(span CORE10 + F5) = 6
+   rank(CORE10 + F5 + Om*F1..Om*F4) = 9 (9 or less means a combination F5 + Om * sum c_i F_i is in span CORE10)
+   Om*F1 in span(CORE10, F5): False;  in span CORE10 alone: False
+   Om*F2 in span(CORE10, F5): False;  in span CORE10 alone: False
+   Om*F3 in span(CORE10, F5): True;  in span CORE10 alone: False
+   Om*F4 in span(CORE10, F5): False;  in span CORE10 alone: False
+   q*F1 in span(CORE10, F5): False;  in span CORE10 alone: False
+   q*F2 in span(CORE10, F5): False;  in span CORE10 alone: False
+   q*F3 in span(CORE10, F5): False;  in span CORE10 alone: False
+   q*F4 in span(CORE10, F5): False;  in span CORE10 alone: False
+   q*F5 in span(CORE10, F5): False;  in span CORE10 alone: False
+   rank(CORE10 + F1..F5 + all extras) = 14 of 6 + 9
+done (6.1s)
+Sun 22 Nov 15:59:29 EST 2026

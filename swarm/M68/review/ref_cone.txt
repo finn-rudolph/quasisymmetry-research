@@ -1,0 +1,20 @@
+p 65521 P (52623, 49631, 49639)  planes 4h0+5g0        vdim along the ray [(1, 535), (2, 535), (3, 535), (7, 535), (12345, 535), (65520, 535)]  cone: True  drop constant: True
+p 65521 P (35709, 20358, 0)      on a coordinate plane (outside h0 g0 s0 != 0)
+p 65521 P (42668, 50690, 7202)   planes -              vdim along the ray [(1, 535), (2, 535), (3, 535), (7, 535), (12345, 535), (65520, 535)]  cone: True  drop constant: True
+p 65521 P (57338, 35242, 795)    planes -              vdim along the ray [(1, 535), (2, 535), (3, 535), (7, 535), (12345, 535), (65520, 535)]  cone: True  drop constant: True
+p 65521 P (1827, 43951, 7991)    planes -              vdim along the ray [(1, 535), (2, 535), (3, 535), (7, 535), (12345, 535), (65520, 535)]  cone: True  drop constant: True
+p 65521 P (17932, 21275, 35147)  planes -              vdim along the ray [(1, 535), (2, 535), (3, 535), (7, 535), (12345, 535), (65520, 535)]  cone: True  drop constant: True
+p 65521 P (23767, 9235, 1312)    planes -              vdim along the ray [(1, 535), (2, 535), (3, 535), (7, 535), (12345, 535), (65520, 535)]  cone: True  drop constant: True
+p 65521 P (8026, 4828, 49469)    planes 2h0+s0         vdim along the ray [(1, 534), (2, 534), (3, 534), (7, 534), (12345, 534), (65520, 534)]  cone: True  drop constant: True
+p 65521 P (51000, 10366, 37659)  planes -              vdim along the ray [(1, 535), (2, 535), (3, 535), (7, 535), (12345, 535), (65520, 535)]  cone: True  drop constant: True
+p 65521 P (29582, 59164, 33900)  planes g0=2h0         vdim along the ray [(1, 534), (2, 534), (3, 534), (7, 534), (12345, 534), (65520, 534)]  cone: True  drop constant: True
+p 65521 P (3785, 11670, 37623)   planes 5g0=12s0       vdim along the ray [(1, 535), (2, 535), (3, 535), (7, 535), (12345, 535), (65520, 535)]  cone: True  drop constant: True
+p 65521 P (45594, 6867, 45594)   planes h0=s0          vdim along the ray [(1, 535), (2, 535), (3, 535), (7, 535), (12345, 535), (65520, 535)]  cone: True  drop constant: True
+p 65521 P (0, 60185, 44524)      on a coordinate plane (outside h0 g0 s0 != 0)
+p 65521 P (32043, 63799, 60503)  planes 5g0=12h0       vdim along the ray [(1, 533), (2, 533), (3, 533), (7, 533), (12345, 533), (65520, 533)]  cone: True  drop constant: True
+p 65521 P (4162, 0, 964)         on a coordinate plane (outside h0 g0 s0 != 0)
+p  1009 P (1000, 227, 48)        planes -              vdim along the ray [(1, 535), (2, 535), (3, 535), (5, 535), (7, 535), (11, 535), (500, 535), (1008, 535)]  cone: True  drop constant: True
+p  1009 P (270, 289, 5)          planes -              vdim along the ray [(1, 535), (2, 535), (3, 535), (5, 535), (7, 535), (11, 535), (500, 535), (1008, 535)]  cone: True  drop constant: True
+p  1009 P (188, 436, 917)        planes -              vdim along the ray [(1, 534), (2, 535), (3, 535), (5, 535), (7, 535), (11, 535), (500, 535), (1008, 534)]  cone: True  drop constant: False
+p  1009 P (352, 289, 305)        planes 2h0+s0         vdim along the ray [(1, 534), (2, 534), (3, 534), (5, 534), (7, 534), (11, 534), (500, 534), (1008, 534)]  cone: True  drop constant: True
+p  1009 P (842, 317, 842)        planes h0=s0          vdim along the ray [(1, 535), (2, 535), (3, 535), (5, 535), (7, 535), (11, 535), (500, 535), (1008, 535)]  cone: True  drop constant: True

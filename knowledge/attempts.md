@@ -1,4 +1,4 @@
-Last updated 2026-11-22 14:46 by the referee of M70 (Claude Opus 5.5)
+Last updated 2026-11-22 16:16 by the batch referee of M68, M69, M73 (Claude Opus 5.5)
 
 # Knowledge base: ledger of attempts per open statement
 
@@ -119,6 +119,20 @@ D_ell = {g0 s0 != 0, g0 (g0 - 4h0 + 4s0) > 0} ([[6394de0d|Scope of (AX) in Theor
   (generic stage-9 degree 535); CLAIM ([[09dced9c|F1..F4 have no common zero on the stage-9 cover (M67)]]), evidence
   that (i) holds without the jet-dependent F5, no proof (proving it is the K63 elimination). `swarm/M67/PRIOR_ART.md`,
   `swarm/M67/REVIEW.md`.
+- M68 (round 10 prior-art check; no lane): the geometry of the stage-9 cover (monodromy, branch and escape loci) as a
+  way to split (i) or to locate Z. Stopped: answered by the first test: the monodromy group is S_536
+  ([[13abce5a|Monodromy of the stage-9 cover of (AX)(i) is S_536 (M68)]], exact, accepted in outline), so nothing
+  splits; U8's degenerate fibres are the escape cone D (degree about 184 on a line, six rational planes) plus a
+  branch locus B (CLAIM, census at 43, 47); the odd degeneracy H is not in the ramification locus (18 points mod 53);
+  Z's container is E_T ([[dd5bb762|Support of (AX)(i) at stage 10 is E_T (M40 Theorem 2)]]), not a locus of the
+  cover. Scope: CORE10's stage-9 cover; samples at six primes. K54; `swarm/M68/PRIOR_ART.md`, `swarm/M68/REVIEW.md`.
+- M69 (round 10 prior-art check; no lane): I25(a) and U13, X38's plane route on another plane and over F_p(h0).
+  Stopped: X38's residual conic is an artefact of two certificate orders (they share the quadric cone
+  48 g s = (g - 8h)(g + 14h) through one syzygy, on every plane; CLAIM mod p, a prediction on h0 = 7 checked by the
+  referee), so a further plane's residual is predictable, but each plane costs about 100 core-h and decides one value
+  of h0 mod p (closed by the user, 22 Nov); the route over F_p(h0) is walled by size: the certificates have degree about
+  1600 in h (measured on one line), so about 1600 planes' worth of samples (heuristic). Scope: X38's stage-11 support
+  and its three orders. K64; `swarm/M69/PRIOR_ART.md`, `swarm/M69/REVIEW.md`.
 - M70 (round 10): I34, (i) through its container E_T (the stage-9 jets where M40's test fails; [[dd5bb762|Support of
   (AX)(i) at stage 10 is E_T (M40 Theorem 2)]], h0 = 0 included). Exact on M56's Q-model: rank C <= 26 at every jet,
   the odd core N (6 x 6) and the even core EC9 (5 unknowns), K45 closed on h g s != 0 ([[bcdabf6c|rank C <= 26 at
@@ -129,6 +143,13 @@ D_ell = {g0 s0 != 0, g0 (g0 - 4h0 + 4s0) > 0} ([[6394de0d|Scope of (AX) in Theor
   mod 43) died at 3 GB (K63). Pending on the cluster: M70/ET_LINES (line control), M70/ET_PLANES (h = 23 mod 43 with
   control; h = 1 mod 2^31 - 1, then stage 10 at every E_T point: the first stage-10 plane), M70/ET_H0. Scope: E_T's
   structure for all parameters (exact); its size at two F_p-points. K45, K63, K73; `swarm/M70/REVIEW.md`.
+- M73 (round 10 prior-art check, no lane): I41, F1..F5 composed with M70's two Newton branches of E_T. Stopped:
+  answered by the first test: at both E_T jets ((23, 26, 11) mod 43, (1, 3, 39) mod 53) each F_i is non-zero (M40's
+  engine; F1..F4 also from CORE10's rows), so every valuation is 0 and no F_i vanishes identically on the two
+  components; the values decide this, a branch adds nothing. M67's 17 census triple jets are all rigid (none on H or
+  E_T; two of the 17 fibres have a double point, at (45, 52, 8) mod 107 the triple jet itself). Scope: two E_T points
+  and 17 census points, exact mod p (CLAIM). Left: E_T ∩ {F1 = 0} as an elimination over all parameters (behind K63,
+  after M70/ET_LINES). `swarm/M73/PRIOR_ART.md`, `swarm/M73/REVIEW.md`.
 - Guard locus h0 = 0: AXh0 (M27, ran in round 7, stage 10, 65521): no answer in 22 h at 70 GB; M31 H9 (stage 9 on
   h0 = 0, 65521 only): H9i timeout at 5 h 33 min, 68 GB, the (ii-a) parts OOM-killed at 128 GB; M51's h0 = 0 core (41
   equations in 12 unknowns): degree-12 wall at 3 GB; census only (M41); M64's count: functions from stage 7, stage 9
@@ -137,16 +158,17 @@ D_ell = {g0 s0 != 0, g0 (g0 - 4h0 + 4s0) > 0} ([[6394de0d|Scope of (AX) in Theor
   3 GB; cluster request M70/ET_H0; every F_31-rational invariant stage-9 jet over h = 0 is rigid, CLAIM).
   s0 = -2h0, g0 = 8h0, 16h0 + g0 = 0 are not guards of CORE10 and need no run once it is decided
   ([[73f54d5f|(AX)(i)]]).
-- Not tried: CORE10's split charts or the weighted order on the cluster; X38's certificate route at stage 10, on
-  another plane or over F_p(h0); a second exporter on X38's conic; a weighted-F4 line test of core[0..4] +
-  core[5, 6, 8, 9] against the full CORE10 (M67's option, not run; R10 IDEAS I17). Leads in
+- Not tried: CORE10's split charts or the weighted order on the cluster; X38's certificate route at stage 10; a
+  second exporter on X38's conic (another plane: closed by the user, 22 Nov; over F_p(h0): walled, M69); a
+  weighted-F4 line test of core[0..4] + core[5, 6, 8, 9] against the full CORE10 (M67's option, not run; R10 IDEAS
+  I17). Leads in
   `rounds/R9/IDEAS.md`, tried in round 9 without a route: I1 (X39), I2 (partly), I4 (X38: one plane at stage 11 mod
   p), I5 (nothing lighter than the five functions), I20 (X40), I24 (M67: census, no quadruple zero); set aside: I6.
   Open, in `rounds/R10/IDEAS.md` (numbers kept): I3 (tangent cone along the symmetric family), I17 (smaller necessary
   subsystems), I18 (the bigrading as elimination weights), I23 (h0 = 0 through its stage-7/8 functions), I25 (X38's
-  route on further planes), I26 (the prescribed contact derivative), I27 (closure at singular fibres), I28
-  (collinearity on H), I29 (certified real exclusion on boxes of D_ell), I39-I41 (M70: ET0, Newton degree probes,
-  stage 10 along an E_T branch); ledger U2, U3 (rest), U5, U8, U10-U15, U17, U20.
+  route at stage 10 or with a second exporter on the conic), I26 (the prescribed contact derivative), I27 (closure at
+  singular fibres), I28 (collinearity on H), I29 (certified real exclusion on boxes of D_ell), I39, I40 (M70: ET0,
+  Newton degree probes; I41 answered by M73); ledger U2, U3 (rest), U5, U10-U12, U14, U15, U17-U20.
 
 ## (AX)(ii-a) first target (no stage-10 jet with nr2 != 0), mod p and over Q
 
@@ -245,8 +267,10 @@ Statement: [[5120c321|(AX_p)]]; [[190c9e49|Theorem A_p]] needs it; it contains v
 Statement: Theorem G needs [[1da07e86|(AXG'_L)]] (jets with strain and (P, u11) != 0), whose scope contains no
 half-turn-invariant jet, so it does not contain (AX)(i) (M32 Remark 2); [[2d14d9a0|(AXG_10)]] is (AX)(i) plus the
 non-invariant jets with P = u11 = 0 plus (AXG'_10) (M66 REVIEW verdict 12). [[d9e8e3c6|Theorem G*]] with weight 1
-needs [[2a32ce71|(A*_L)]], whose invariant part is (AX)(i); with an odd weight its hypothesis (A^a_L) has no invariant
-jet (referee_round3 M37 (c)). For arcs only curves of jets with strain must be excluded (M37 T.2; M66 Prop. Z). K5.
+needs [[2a32ce71|(A*_L)]], whose invariant part is (AX)(i); with an odd weight
+([[a9af98f1|Theorem G* with an odd weight]]) its hypothesis [[58ff8e19|(A^a_L) (odd weight)]] has no invariant jet.
+For arcs only curves of jets with strain must be excluded ([[313adedb|Theorem G for curves of jets (M66 Prop. Z)]],
+from [[af717400|(AXG'_L) for curves (M66 Prop. Z)]]). K5.
 
 - M32 (round 7): Theorem G from (AXG'_L); slices G9c-e `[1]` at stage 9 (fixed rational second jets). Missed Y' (K20).
 - M36 (round 7): (AXG'_9) FALSE (certified real stage-9 jets with strain, a real 3-fold Y'); none of 186 sampled real

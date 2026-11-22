@@ -1,0 +1,9 @@
+samples with a value: 3040 of 3040; p 65521
+(deg N, deg D) = (686, 681): held-out samples 1672, failing 0
+  gcd(N, D) degree 0 (0: reduced fraction)
+  distinct poles (degree of the radical of D): 187
+  F_p-rational poles: 15: [1236, 8538, 13632, 24655, 30130, 34399, 35254, 41528, 54124, 55788, 57243, 59125, 59395, 61770, 64727]
+  factor degrees (degree, multiplicity): [(40, 4), (29, 2), (18, 4), (13, 2), (10, 4), (7, 4), (6, 4), (6, 1), (5, 6), (5, 4), (5, 2), (4, 6), (4, 4), (4, 4), (3, 4), (3, 4), (3, 4), (3, 2), (2, 4), (2, 4), (1, 14), (1, 11), (1, 9), (1, 8), (1, 8), (1, 8), (1, 6), (1, 4), (1, 4), (1, 4), (1, 4), (1, 4), (1, 4), (1, 3), (1, 2)]
+  M68 den_roots equal: True
+(deg N, deg D) = (685, 680): held-out samples 1674, failing 1674
+(deg N, deg D) = (687, 682): singular
