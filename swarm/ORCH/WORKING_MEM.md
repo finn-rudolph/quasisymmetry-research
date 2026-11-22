@@ -1,4 +1,4 @@
-Last updated 2026-11-22 16:17 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-22 16:18 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -31,8 +31,11 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
   before the graph changes; ET_H0 [1] would give (AX)(i) on h0 = 0) and M61/IIA10W 65519 (29972586, latest about 01:00
   EST 23 Nov). Watcher: Monitor (30 min, re-arm), `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-|
   M67-cenq-[0-9]'`; background bash watchers die with exit 144 since 22 Nov 11:30.
-- Running: X41 (Astra, cores 12-15, launched 15:13 detached: `setsid nohup swarm/ORCH/codex_lane.sh X41 12-15 30`;
-  turns in `swarm/.state/codex_X41.log`; pgrep -f "codex_lane.sh X41"; a Monitor watches the launcher's end). Prior-art
+- X41 ended 16:01 after one turn (fixed pair (1, 6) only; Gamma11 open; runs killed at 60-480 s): asked the user
+  whether to resume it (CODEX_THREAD from swarm/.state/X41.thread; remove result.md first or use codex exec resume) or
+  referee it. Was: X41 (Astra, cores 12-15, launched 15:13 detached: `setsid nohup swarm/ORCH/codex_lane.sh X41 12-15 30`;
+  turns in `swarm/.state/codex_X41.log`; pgrep -f "codex_lane.sh X41"; a Monitor watching it with pgrep -f matched its own
+  command line and never fired: watch by PID or by a file instead). Prior-art
   check of M73 done: no lane (answered; batched into the short referee); I41 dropped as a lane (the user). When
   M70/ET_PLANES answers (after its cluster-result check): launch the stage-10 test at its E_T points as a short Opus
   max lane from `swarm/M73/MISSION.md` (the user's go, 22 Nov 15:42; update the brief's inputs first). M72 dropped.
