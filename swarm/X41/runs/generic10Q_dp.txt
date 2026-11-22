@@ -27,3 +27,6 @@ RUNNING 1440.1 VmPeak:	 1280592 kB VmRSS:	  620100 kB solver_bytes 31
 RUNNING 1500.1 VmPeak:	 1280592 kB VmRSS:	  620100 kB solver_bytes 31
 RUNNING 1560.1 VmPeak:	 1280592 kB VmRSS:	  620100 kB solver_bytes 31
 RUNNING 1620.1 VmPeak:	 1280592 kB VmRSS:	  620100 kB solver_bytes 31
+RUNNING 1680.1 VmPeak:	 1280592 kB VmRSS:	  620100 kB solver_bytes 31
+RUNNING 1740.1 VmPeak:	 1280592 kB VmRSS:	  620100 kB solver_bytes 31
+RUNNING 1800.1 VmPeak:	 1280592 kB VmRSS:	  620100 kB solver_bytes 31

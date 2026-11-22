@@ -1,0 +1,273 @@
+INFINITY_COEFFICIENTS_OK
+SYLVESTER_AND_GRAPH_IDENTITIES_OK
+NONIC_LEADING_COEFFICIENT_OK
+FAULT_INJECTION_REJECTED
+   ? identifier `QQ` in use
+   ? error occurred in or before swarm/X41/runs/check_conditional_singular.sing line 105: `poly rowpoly,raw,MM,QQ,SS,rem;int dy,k;`
+   ? wrong type declaration. type 'help poly;'
+   ? `MM` is undefined
+   ? error occurred in or before swarm/X41/runs/check_conditional_singular.sing line 110: `*h0^2 - 3825116851124412623093760000*h0*g0 + 956279212781103155773440000*g0^2;`
+   ? `cring`(QQ) = `polyBucket` is not supported
+   ? expected `cring` = `cring`
+   ? error occurred in or before swarm/X41/runs/check_conditional_singular.sing line 111: `587626476276285440000*g0^8 - 187133750732191794822447068935618560000*g0^7*a2v;`
+   ? `SS` is undefined
+   ? error occurred in or before swarm/X41/runs/check_conditional_singular.sing line 112: `SS=756431799172552300953600*h0*g0^2 - 378215899586276150476800*g0^3;`
+   ? `rem` is undefined
+   ? error occurred in or before swarm/X41/runs/check_conditional_singular.sing line 113: `rem=0;`
+   ? `MM` is undefined
+   ? error occurred in or before ::chartUnit line 0: `parameter poly pp; `
+   ? wrong type declaration. type 'help poly;'
+   ? leaving ::chartUnit (0)
+   skipping text from `;` error at token `)`
+   ? `SS` is undefined
+   ? error occurred in or before ::chartUnit line 0: `parameter poly pp; `
+   ? wrong type declaration. type 'help poly;'
+   ? leaving ::chartUnit (0)
+   skipping text from `;` error at token `)`
+   ? `MM` is not defined
+   ? error occurred in or before swarm/X41/runs/check_conditional_singular.sing line 115: `checkZero(MM*raw-QQ*P-SS*rem,"STAGE11_0");`
+STAGE11_IDENTITY_OK 0
+   ? `MM` is undefined
+   ? error occurred in or before swarm/X41/runs/check_conditional_singular.sing line 121: `*h0^2 - 3825116851124412623093760000*h0*g0 + 956279212781103155773440000*g0^2;`
+   ? `cring`(QQ) = `polyBucket` is not supported
+   ? expected `cring` = `cring`
+   ? error occurred in or before swarm/X41/runs/check_conditional_singular.sing line 122: `4352805883616952320000*g0^7 + 46783437683047948705611767233904640000*g0^6*a2v;`
+   ? `SS` is undefined
+   ? error occurred in or before swarm/X41/runs/check_conditional_singular.sing line 123: `SS=756431799172552300953600*h0*g0^2 - 378215899586276150476800*g0^3;`
+   ? `rem` is undefined
+   ? error occurred in or before swarm/X41/runs/check_conditional_singular.sing line 124: `rem=0;`
+   ? `MM` is undefined
+   ? error occurred in or before ::chartUnit line 0: `parameter poly pp; `
+   ? wrong type declaration. type 'help poly;'
+   ? leaving ::chartUnit (0)
+   skipping text from `;` error at token `)`
+   ? `SS` is undefined
+   ? error occurred in or before ::chartUnit line 0: `parameter poly pp; `
+   ? wrong type declaration. type 'help poly;'
+   ? leaving ::chartUnit (0)
+   skipping text from `;` error at token `)`
+   ? `MM` is not defined
+   ? error occurred in or before swarm/X41/runs/check_conditional_singular.sing line 126: `checkZero(MM*raw-QQ*P-SS*rem,"STAGE11_1");`
+STAGE11_IDENTITY_OK 1
+   ? `MM` is undefined
+   ? error occurred in or before swarm/X41/runs/check_conditional_singular.sing line 132: `MM=61847529062400*h0 - 30923764531200*g0;`
+   ? `cring`(QQ) = `polyBucket` is not supported
+   ? expected `cring` = `cring`
+   ? error occurred in or before swarm/X41/runs/check_conditional_singular.sing line 133: `h0^2*g0^2 + 1512863598345104601907200*h0*g0^3 + 378215899586276150476800*g0^4;`
+   ? `SS` is undefined
+   ? error occurred in or before swarm/X41/runs/check_conditional_singular.sing line 134: `SS=-73383542784*h0*g0^2 - 12230590464*g0^3;`
+   ? `rem` is undefined
+   ? error occurred in or before swarm/X41/runs/check_conditional_singular.sing line 135: `rem=0;`
+   ? `MM` is undefined
+   ? error occurred in or before ::chartUnit line 0: `parameter poly pp; `
+   ? wrong type declaration. type 'help poly;'
+   ? leaving ::chartUnit (0)
+   skipping text from `;` error at token `)`
+   ? `SS` is undefined
+   ? error occurred in or before ::chartUnit line 0: `parameter poly pp; `
+   ? wrong type declaration. type 'help poly;'
+   ? leaving ::chartUnit (0)
+   skipping text from `;` error at token `)`
+   ? `MM` is not defined
+   ? error occurred in or before swarm/X41/runs/check_conditional_singular.sing line 137: `checkZero(MM*raw-QQ*P-SS*rem,"STAGE11_2");`
+STAGE11_IDENTITY_OK 2
+   ? `MM` is undefined
+   ? error occurred in or before swarm/X41/runs/check_conditional_singular.sing line 143: `*h0^2 - 3825116851124412623093760000*h0*g0 + 956279212781103155773440000*g0^2;`
+   ? `cring`(QQ) = `polyBucket` is not supported
+   ? expected `cring` = `cring`
+   ? error occurred in or before swarm/X41/runs/check_conditional_singular.sing line 144: `587626476276285440000*g0^8 - 187133750732191794822447068935618560000*g0^7*a2v;`
+   ? `SS` is undefined
+   ? error occurred in or before swarm/X41/runs/check_conditional_singular.sing line 145: `SS=756431799172552300953600*h0*g0^2 - 378215899586276150476800*g0^3;`
+   ? `rem` is undefined
+   ? error occurred in or before swarm/X41/runs/check_conditional_singular.sing line 146: `rem=0;`
+   ? `MM` is undefined
+   ? error occurred in or before ::chartUnit line 0: `parameter poly pp; `
+   ? wrong type declaration. type 'help poly;'
+   ? leaving ::chartUnit (0)
+   skipping text from `;` error at token `)`
+   ? `SS` is undefined
+   ? error occurred in or before ::chartUnit line 0: `parameter poly pp; `
+   ? wrong type declaration. type 'help poly;'
+   ? leaving ::chartUnit (0)
+   skipping text from `;` error at token `)`
+   ? `MM` is not defined
+   ? error occurred in or before swarm/X41/runs/check_conditional_singular.sing line 148: `checkZero(MM*raw-QQ*P-SS*rem,"STAGE11_3");`
+STAGE11_IDENTITY_OK 3
+   ? `MM` is undefined
+   ? error occurred in or before swarm/X41/runs/check_conditional_singular.sing line 154: `MM=61847529062400*h0 - 30923764531200*g0;`
+   ? `cring`(QQ) = `polyBucket` is not supported
+   ? expected `cring` = `cring`
+   ? error occurred in or before swarm/X41/runs/check_conditional_singular.sing line 155: `h0^2*g0^3 + 2269295397517656902860800*h0*g0^4 - 378215899586276150476800*g0^5;`
+   ? `SS` is undefined
+   ? error occurred in or before swarm/X41/runs/check_conditional_singular.sing line 156: `SS=-73383542784*h0*g0^2 - 12230590464*g0^3;`
+   ? `rem` is undefined
+   ? error occurred in or before swarm/X41/runs/check_conditional_singular.sing line 157: `rem=0;`
+   ? `MM` is undefined
+   ? error occurred in or before ::chartUnit line 0: `parameter poly pp; `
+   ? wrong type declaration. type 'help poly;'
+   ? leaving ::chartUnit (0)
+   skipping text from `;` error at token `)`
+   ? `SS` is undefined
+   ? error occurred in or before ::chartUnit line 0: `parameter poly pp; `
+   ? wrong type declaration. type 'help poly;'
+   ? leaving ::chartUnit (0)
+   skipping text from `;` error at token `)`
+   ? `MM` is not defined
+   ? error occurred in or before swarm/X41/runs/check_conditional_singular.sing line 159: `checkZero(MM*raw-QQ*P-SS*rem,"STAGE11_4");`
+STAGE11_IDENTITY_OK 4
+   ? `MM` is undefined
+   ? error occurred in or before swarm/X41/runs/check_conditional_singular.sing line 165: `4 - 28278852872684334749125635501937064682344664508068601528320000000000*g0^5;`
+   ? `cring`(QQ) = `polyBucket` is not supported
+   ? expected `cring` = `cring`
+   ? error occurred in or before swarm/X41/runs/check_conditional_singular.sing line 168: `33182288545860358117474143558693351019354160022809477120000000000*g0^11*a2v^4;`
+   ? `SS` is undefined
+   ? error occurred in or before swarm/X41/runs/check_conditional_singular.sing line 169: `1616691767344501916552489369245707302002240180853943056880401121280*h0^2*g0^4;`
+   ? `rem` is undefined
+   ? error occurred in or before swarm/X41/runs/check_conditional_singular.sing line 181: `404382948449320960000*g0^7*a2v^6 - 3092003277525267687155957760000*g0^6*a2v^7;`
+   ? `MM` is undefined
+   ? error occurred in or before ::chartUnit line 0: `parameter poly pp; `
+   ? wrong type declaration. type 'help poly;'
+   ? leaving ::chartUnit (0)
+   skipping text from `;` error at token `)`
+   ? `SS` is undefined
+   ? error occurred in or before ::chartUnit line 0: `parameter poly pp; `
+   ? wrong type declaration. type 'help poly;'
+   ? leaving ::chartUnit (0)
+   skipping text from `;` error at token `)`
+   ? `MM` is not defined
+   ? error occurred in or before swarm/X41/runs/check_conditional_singular.sing line 183: `checkZero(MM*raw-QQ*P-SS*rem,"STAGE11_5");`
+STAGE11_IDENTITY_OK 5
+   ? `MM` is undefined
+   ? error occurred in or before swarm/X41/runs/check_conditional_singular.sing line 189: `*h0^2 - 3825116851124412623093760000*h0*g0 + 956279212781103155773440000*g0^2;`
+   ? `cring`(QQ) = `polyBucket` is not supported
+   ? expected `cring` = `cring`
+   ? error occurred in or before swarm/X41/runs/check_conditional_singular.sing line 190: `587626476276285440000*g0^7 + 187133750732191794822447068935618560000*g0^6*a2v;`
+   ? `SS` is undefined
+   ? error occurred in or before swarm/X41/runs/check_conditional_singular.sing line 191: `SS=756431799172552300953600*h0*g0^2 - 378215899586276150476800*g0^3;`
+   ? `rem` is undefined
+   ? error occurred in or before swarm/X41/runs/check_conditional_singular.sing line 192: `rem=0;`
+   ? `MM` is undefined
+   ? error occurred in or before ::chartUnit line 0: `parameter poly pp; `
+   ? wrong type declaration. type 'help poly;'
+   ? leaving ::chartUnit (0)
+   skipping text from `;` error at token `)`
+   ? `SS` is undefined
+   ? error occurred in or before ::chartUnit line 0: `parameter poly pp; `
+   ? wrong type declaration. type 'help poly;'
+   ? leaving ::chartUnit (0)
+   skipping text from `;` error at token `)`
+   ? `MM` is not defined
+   ? error occurred in or before swarm/X41/runs/check_conditional_singular.sing line 194: `checkZero(MM*raw-QQ*P-SS*rem,"STAGE11_6");`
+STAGE11_IDENTITY_OK 6
+   ? `MM` is undefined
+   ? error occurred in or before swarm/X41/runs/check_conditional_singular.sing line 200: `MM=61847529062400*h0 - 30923764531200*g0;`
+   ? `cring`(QQ) = `polyBucket` is not supported
+   ? expected `cring` = `cring`
+   ? error occurred in or before swarm/X41/runs/check_conditional_singular.sing line 201: `3*g0^2 + 10590045188415732213350400*h0^2*g0^3 - 378215899586276150476800*g0^5;`
+   ? `SS` is undefined
+   ? error occurred in or before swarm/X41/runs/check_conditional_singular.sing line 202: `SS=-73383542784*h0*g0^2 - 12230590464*g0^3;`
+   ? `rem` is undefined
+   ? error occurred in or before swarm/X41/runs/check_conditional_singular.sing line 203: `rem=0;`
+   ? `MM` is undefined
+   ? error occurred in or before ::chartUnit line 0: `parameter poly pp; `
+   ? wrong type declaration. type 'help poly;'
+   ? leaving ::chartUnit (0)
+   skipping text from `;` error at token `)`
+   ? `SS` is undefined
+   ? error occurred in or before ::chartUnit line 0: `parameter poly pp; `
+   ? wrong type declaration. type 'help poly;'
+   ? leaving ::chartUnit (0)
+   skipping text from `;` error at token `)`
+   ? `MM` is not defined
+   ? error occurred in or before swarm/X41/runs/check_conditional_singular.sing line 205: `checkZero(MM*raw-QQ*P-SS*rem,"STAGE11_7");`
+STAGE11_IDENTITY_OK 7
+   ? `MM` is undefined
+   ? error occurred in or before swarm/X41/runs/check_conditional_singular.sing line 211: `*h0^2 - 3825116851124412623093760000*h0*g0 + 956279212781103155773440000*g0^2;`
+   ? `cring`(QQ) = `polyBucket` is not supported
+   ? expected `cring` = `cring`
+   ? error occurred in or before swarm/X41/runs/check_conditional_singular.sing line 212: `822447068935618560000*g0^6 - 561401252196575384467341206806855680000*g0^5*a2v;`
+   ? `SS` is undefined
+   ? error occurred in or before swarm/X41/runs/check_conditional_singular.sing line 213: `SS=1512863598345104601907200*h0*g0^2 - 756431799172552300953600*g0^3;`
+   ? `rem` is undefined
+   ? error occurred in or before swarm/X41/runs/check_conditional_singular.sing line 214: `rem=0;`
+   ? `MM` is undefined
+   ? error occurred in or before ::chartUnit line 0: `parameter poly pp; `
+   ? wrong type declaration. type 'help poly;'
+   ? leaving ::chartUnit (0)
+   skipping text from `;` error at token `)`
+   ? `SS` is undefined
+   ? error occurred in or before ::chartUnit line 0: `parameter poly pp; `
+   ? wrong type declaration. type 'help poly;'
+   ? leaving ::chartUnit (0)
+   skipping text from `;` error at token `)`
+   ? `MM` is not defined
+   ? error occurred in or before swarm/X41/runs/check_conditional_singular.sing line 216: `checkZero(MM*raw-QQ*P-SS*rem,"STAGE11_8");`
+STAGE11_IDENTITY_OK 8
+   ? `MM` is undefined
+   ? error occurred in or before swarm/X41/runs/check_conditional_singular.sing line 222: `*h0^2 - 3825116851124412623093760000*h0*g0 + 956279212781103155773440000*g0^2;`
+   ? `cring`(QQ) = `polyBucket` is not supported
+   ? expected `cring` = `cring`
+   ? error occurred in or before swarm/X41/runs/check_conditional_singular.sing line 223: `587626476276285440000*g0^7 + 187133750732191794822447068935618560000*g0^6*a2v;`
+   ? `SS` is undefined
+   ? error occurred in or before swarm/X41/runs/check_conditional_singular.sing line 224: `SS=756431799172552300953600*h0*g0^2 - 378215899586276150476800*g0^3;`
+   ? `rem` is undefined
+   ? error occurred in or before swarm/X41/runs/check_conditional_singular.sing line 225: `rem=0;`
+   ? `MM` is undefined
+   ? error occurred in or before ::chartUnit line 0: `parameter poly pp; `
+   ? wrong type declaration. type 'help poly;'
+   ? leaving ::chartUnit (0)
+   skipping text from `;` error at token `)`
+   ? `SS` is undefined
+   ? error occurred in or before ::chartUnit line 0: `parameter poly pp; `
+   ? wrong type declaration. type 'help poly;'
+   ? leaving ::chartUnit (0)
+   skipping text from `;` error at token `)`
+   ? `MM` is not defined
+   ? error occurred in or before swarm/X41/runs/check_conditional_singular.sing line 227: `checkZero(MM*raw-QQ*P-SS*rem,"STAGE11_9");`
+STAGE11_IDENTITY_OK 9
+   ? `MM` is undefined
+   ? error occurred in or before swarm/X41/runs/check_conditional_singular.sing line 233: `MM=61847529062400*h0 - 30923764531200*g0;`
+   ? `cring`(QQ) = `polyBucket` is not supported
+   ? expected `cring` = `cring`
+   ? error occurred in or before swarm/X41/runs/check_conditional_singular.sing line 234: `h0^2*g0^3 + 3025727196690209203814400*h0*g0^4 - 378215899586276150476800*g0^5;`
+   ? `SS` is undefined
+   ? error occurred in or before swarm/X41/runs/check_conditional_singular.sing line 235: `SS=-73383542784*h0*g0^2 - 12230590464*g0^3;`
+   ? `rem` is undefined
+   ? error occurred in or before swarm/X41/runs/check_conditional_singular.sing line 236: `rem=0;`
+   ? `MM` is undefined
+   ? error occurred in or before ::chartUnit line 0: `parameter poly pp; `
+   ? wrong type declaration. type 'help poly;'
+   ? leaving ::chartUnit (0)
+   skipping text from `;` error at token `)`
+   ? `SS` is undefined
+   ? error occurred in or before ::chartUnit line 0: `parameter poly pp; `
+   ? wrong type declaration. type 'help poly;'
+   ? leaving ::chartUnit (0)
+   skipping text from `;` error at token `)`
+   ? `MM` is not defined
+   ? error occurred in or before swarm/X41/runs/check_conditional_singular.sing line 238: `checkZero(MM*raw-QQ*P-SS*rem,"STAGE11_10");`
+STAGE11_IDENTITY_OK 10
+   ? `MM` is undefined
+   ? error occurred in or before swarm/X41/runs/check_conditional_singular.sing line 244: `4 - 28278852872684334749125635501937064682344664508068601528320000000000*g0^5;`
+   ? `cring`(QQ) = `polyBucket` is not supported
+   ? expected `cring` = `cring`
+   ? error occurred in or before swarm/X41/runs/check_conditional_singular.sing line 247: `33182288545860358117474143558693351019354160022809477120000000000*g0^11*a2v^4;`
+   ? `SS` is undefined
+   ? error occurred in or before swarm/X41/runs/check_conditional_singular.sing line 248: `1616691767344501916552489369245707302002240180853943056880401121280*h0^2*g0^4;`
+   ? `rem` is undefined
+   ? error occurred in or before swarm/X41/runs/check_conditional_singular.sing line 260: `585363571389235200000*g0^7*a2v^6 - 2566994407576100364563251200000*g0^6*a2v^7;`
+   ? `MM` is undefined
+   ? error occurred in or before ::chartUnit line 0: `parameter poly pp; `
+   ? wrong type declaration. type 'help poly;'
+   ? leaving ::chartUnit (0)
+   skipping text from `;` error at token `)`
+   ? `SS` is undefined
+   ? error occurred in or before ::chartUnit line 0: `parameter poly pp; `
+   ? wrong type declaration. type 'help poly;'
+   ? leaving ::chartUnit (0)
+   skipping text from `;` error at token `)`
+   ? `MM` is not defined
+   ? error occurred in or before swarm/X41/runs/check_conditional_singular.sing line 262: `checkZero(MM*raw-QQ*P-SS*rem,"STAGE11_11");`
+STAGE11_IDENTITY_OK 11
+ALL_CONDITIONAL_CHECKS_PASSED
+RESULT False SECONDS 0.305 PEAK_RSS_SAMPLE_KB 23424 JSON_SHA256 0e734e39e1e78935281fcb79dfc0ff9e643c4210d507a414d718795ec670c5d2

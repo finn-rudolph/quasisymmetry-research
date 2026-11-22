@@ -1,0 +1,67 @@
+CUBIC 8 terms 3833 rss 39320
+CUBIC 12 terms 4402 rss 39800
+CUBIC 14 terms 3833 rss 39800
+PIVOT q0*u1 column 0 contains_E False terms [115, 85, 0, 0, 199, 103, 0, 0, 0] seconds 0.501
+ROW q1*u1 terms [0, 354, 278, 0, 739, 586, 0, 0, 0] content terms 1 seconds 0.505 rss 42344
+ROW q3*u1 terms [0, 0, 0, 0, 233, 146, 0, 0, 0] content terms 1 seconds 0.506 rss 42344
+ROW q11*u1 terms [0, 115, 85, 0, 279, 210, 0, 0, 0] content terms 1 seconds 0.506 rss 42344
+ROW c8 terms [0, 314, 250, 0, 634, 506, 278, 882, 593] content terms 1 seconds 0.509 rss 42696
+ROW c12 terms [0, 314, 250, 0, 716, 587, 369, 1055, 735] content terms 1 seconds 0.512 rss 42696
+ROW c14 terms [0, 314, 250, 0, 634, 506, 278, 882, 593] content terms 1 seconds 0.515 rss 42696
+PIVOT q0*u2 column 1 contains_E False terms [0, 115, 85, 0, 0, 199, 103, 0, 0] seconds 0.519
+ROW q1*u1 terms [0, 0, 0, 0, 739, 524, 317, 0, 0] content terms 1 seconds 0.52 rss 42696
+ROW q1*u2 terms [0, 0, 354, 278, 0, 739, 586, 0, 0] content terms 1 seconds 0.524 rss 42696
+ROW q3*u2 terms [0, 0, 0, 0, 0, 233, 146, 0, 0] content terms 1 seconds 0.525 rss 42696
+ROW q11*u1 terms [0, 0, 0, 0, 279, 183, 103, 0, 0] content terms 1 seconds 0.525 rss 42696
+ROW q11*u2 terms [0, 0, 115, 85, 0, 279, 210, 0, 0] content terms 1 seconds 0.526 rss 42696
+ROW c8 terms [0, 0, 0, 0, 634, 514, 307, 882, 593] content terms 1 seconds 0.528 rss 42696
+ROW c12 terms [0, 0, 0, 0, 716, 588, 371, 1055, 735] content terms 1 seconds 0.529 rss 42696
+ROW c14 terms [0, 0, 0, 0, 634, 514, 309, 882, 593] content terms 1 seconds 0.53 rss 42696
+PIVOT q11*u2 column 2 contains_E False terms [0, 0, 115, 85, 0, 279, 210, 0, 0] seconds 0.531
+ROW q1*u2 terms [0, 0, 0, 0, 0, 640, 440, 0, 0] content terms 2 seconds 0.533 rss 42696
+PIVOT q3*u1 column 4 contains_E False terms [0, 0, 0, 0, 233, 146, 0, 0, 0] seconds 0.538
+ROW q0 terms [0, 0, 0, 0, 0, 1201, 0, 1912, 1331] content terms 1 seconds 0.54 rss 42696
+ROW q1 terms [0, 0, 0, 0, 0, 2973, 2325, 4461, 3643] content terms 1 seconds 0.55 rss 43336
+ROW q1*u1 terms [0, 0, 0, 0, 0, 3184, 2516, 0, 0] content terms 1 seconds 0.558 rss 43656
+ROW q3 terms [0, 0, 0, 0, 0, 1201, 0, 2222, 1592] content terms 1 seconds 0.562 rss 43656
+ROW q11 terms [0, 0, 0, 0, 0, 1549, 1205, 2473, 1973] content terms 1 seconds 0.565 rss 43816
+ROW q11*u1 terms [0, 0, 0, 0, 0, 1739, 1331, 0, 0] content terms 1 seconds 0.568 rss 43976
+ROW c8 terms [0, 0, 0, 0, 0, 3294, 2436, 4787, 3669] content terms 1 seconds 0.577 rss 44616
+ROW c12 terms [0, 0, 0, 0, 0, 3681, 2728, 5377, 4186] content terms 1 seconds 0.589 rss 45736
+ROW c14 terms [0, 0, 0, 0, 0, 3300, 2441, 4787, 3669] content terms 1 seconds 0.599 rss 46216
+PIVOT q3*u2 column 5 contains_E False terms [0, 0, 0, 0, 0, 233, 146, 0, 0] seconds 0.609
+ROW q0 terms [0, 0, 0, 0, 0, 0, 4761, 7929, 6173] content terms 1 seconds 0.637 rss 47336
+ROW q1 terms [0, 0, 0, 0, 0, 0, 6053, 10143, 8590] content terms 17 seconds 0.869 rss 52456
+ROW q1*u1 terms [0, 0, 0, 0, 0, 0, 1, 0, 0] content terms 9468 seconds 0.966 rss 54696
+ROW q1*u2 terms [0, 0, 0, 0, 0, 0, 1553, 0, 0] content terms 17 seconds 0.975 rss 54696
+ROW q3 terms [0, 0, 0, 0, 0, 0, 4761, 8815, 6959] content terms 1 seconds 1.006 rss 54696
+ROW q11 terms [0, 0, 0, 0, 0, 0, 5209, 8872, 7518] content terms 2 seconds 1.087 rss 55016
+ROW q11*u1 terms [0, 0, 0, 0, 0, 0, 1, 0, 0] content terms 5817 seconds 1.132 rss 56296
+ROW c8 terms [0, 0, 0, 0, 0, 0, 6564, 10820, 8627] content terms 17 seconds 1.366 rss 59976
+ROW c12 terms [0, 0, 0, 0, 0, 0, 7331, 11940, 9628] content terms 17 seconds 1.62 rss 62696
+ROW c14 terms [0, 0, 0, 0, 0, 0, 6564, 10821, 8627] content terms 17 seconds 1.853 rss 64456
+PIVOT q1*u1 column 6 contains_E False terms [0, 0, 0, 0, 0, 0, 1, 0, 0] seconds 1.868
+ROW q0 terms [0, 0, 0, 0, 0, 0, 0, 199, 103] content terms 2046 seconds 2.086 rss 65416
+ROW q1 terms [0, 0, 0, 0, 0, 0, 0, 363, 236] content terms 2046 seconds 2.434 rss 66728
+ROW q1*u2 terms [0, 0, 0, 0, 0, 0, 0, 0, 0] content terms 0 seconds 2.435 rss 66728
+ROW q3 terms [0, 0, 0, 0, 0, 0, 0, 260, 146] content terms 2046 seconds 2.683 rss 67208
+ROW q11 terms [0, 0, 0, 0, 0, 0, 0, 268, 174] content terms 2046 seconds 2.892 rss 68168
+ROW q11*u1 terms [0, 0, 0, 0, 0, 0, 0, 0, 0] content terms 0 seconds 2.893 rss 68168
+ROW c8 terms [0, 0, 0, 0, 0, 0, 0, 410, 244] content terms 2046 seconds 3.185 rss 69448
+ROW c12 terms [0, 0, 0, 0, 0, 0, 0, 515, 322] content terms 2046 seconds 3.541 rss 71208
+ROW c14 terms [0, 0, 0, 0, 0, 0, 0, 411, 244] content terms 2046 seconds 3.837 rss 72168
+PIVOT q0 column 7 contains_E False terms [0, 0, 0, 0, 0, 0, 0, 199, 103] seconds 3.845
+ROW q1 terms [0, 0, 0, 0, 0, 0, 0, 0, 1] content terms 1863 seconds 3.85 rss 74088
+ROW q3 terms [0, 0, 0, 0, 0, 0, 0, 0, 1] content terms 1397 seconds 3.854 rss 74088
+ROW q11 terms [0, 0, 0, 0, 0, 0, 0, 0, 1] content terms 1519 seconds 3.859 rss 74088
+ROW c8 terms [0, 0, 0, 0, 0, 0, 0, 0, 1] content terms 1868 seconds 3.864 rss 74088
+ROW c12 terms [0, 0, 0, 0, 0, 0, 0, 0, 1] content terms 2259 seconds 3.871 rss 74088
+ROW c14 terms [0, 0, 0, 0, 0, 0, 0, 0, 1] content terms 1868 seconds 3.877 rss 74088
+PIVOT q1 column 8 contains_E False terms [0, 0, 0, 0, 0, 0, 0, 0, 1] seconds 3.877
+ROW q3 terms [0, 0, 0, 0, 0, 0, 0, 0, 0] content terms 0 seconds 3.877 rss 74088
+ROW q11 terms [0, 0, 0, 0, 0, 0, 0, 0, 0] content terms 0 seconds 3.877 rss 74088
+ROW c8 terms [0, 0, 0, 0, 0, 0, 0, 0, 0] content terms 0 seconds 3.877 rss 74088
+ROW c12 terms [0, 0, 0, 0, 0, 0, 0, 0, 0] content terms 0 seconds 3.877 rss 74088
+ROW c14 terms [0, 0, 0, 0, 0, 0, 0, 0, 0] content terms 0 seconds 3.877 rss 74088
+Trace exceeds 2 MB: save exact dependency graph in bounded gzip shards.
+DONE completed pivots 8 bytes 208268 seconds 6.94 rss 94408

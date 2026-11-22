@@ -1,0 +1,14 @@
+ROW 0 labels [[9, 'D[0,0,5]'], [10, 'T[1,0,5]'], [10, 'T[3,0,3]'], [10, 'D[3,1,2]'], [11, 'T[2,2,3]'], [11, 'T[4,2,1]'], [11, 'D[0,2,5]'], [11, 'D[4,3,0]']] weights [3, 5, 7, 9, 11] degrees {'A': 3, 'B': 2, 'r': 10, 'z': 4} terms 102 total_degree 10
+ROW 1 labels [[10, 'D[3,0,3]']] weights [4, 6, 8, 10, 12, 14] degrees {'A': 4, 'B': 2, 'r': 13, 'z': 5} terms 195 total_degree 13
+ROW 2 labels [[11, 'T[0,0,7]']] weights [6, 8, 10, 12, 14, 16] degrees {'A': 4, 'B': 2, 'r': 14, 'z': 5} terms 259 total_degree 14
+ROW 3 labels [[11, 'T[2,0,5]']] weights [5, 7, 9, 11, 13, 15] degrees {'A': 4, 'B': 2, 'r': 13, 'z': 5} terms 223 total_degree 13
+ROW 4 labels [[11, 'T[4,0,3]']] weights [6, 8, 10, 12, 14, 16] degrees {'A': 4, 'B': 2, 'r': 14, 'z': 5} terms 256 total_degree 14
+ROW 5 labels [[11, 'T[4,1,2]'], [11, 'T[6,1,0]']] weights [4, 6, 8, 10, 12] degrees {'A': 3, 'B': 2, 'r': 11, 'z': 4} terms 123 total_degree 11
+ROW 6 labels [[11, 'D[0,0,7]']] weights [6, 8, 10, 12, 14, 16, 18] degrees {'A': 4, 'B': 3, 'r': 15, 'z': 6} terms 363 total_degree 15
+ROW 7 labels [[11, 'D[0,1,6]']] weights [5, 7, 9, 11, 13, 15] degrees {'A': 4, 'B': 2, 'r': 13, 'z': 5} terms 226 total_degree 13
+ROW 8 labels [[11, 'D[0,3,4]'], [11, 'D[2,3,2]']] weights [4, 6, 8, 10, 12] degrees {'A': 3, 'B': 2, 'r': 11, 'z': 4} terms 123 total_degree 11
+ROW 9 labels [[11, 'D[2,2,3]']] weights [4, 6, 8, 10, 12, 14] degrees {'A': 4, 'B': 2, 'r': 13, 'z': 5} terms 195 total_degree 13
+ROW 10 labels [[11, 'D[4,1,2]']] weights [5, 7, 9, 11, 13, 15] degrees {'A': 4, 'B': 2, 'r': 13, 'z': 5} terms 226 total_degree 13
+ROW 11 labels [[11, 'D[4,2,1]']] weights [4, 6, 8, 10, 12] degrees {'A': 3, 'B': 2, 'r': 11, 'z': 4} terms 123 total_degree 11
+ROW 12 labels [[11, 'D[6,0,1]']] weights [6, 8, 10, 12, 14, 16, 18] degrees {'A': 4, 'B': 3, 'r': 15, 'z': 6} terms 360 total_degree 15
+ALL ROW IDENTITIES CHECKED; count 13 zdegree_max 6 bytes 53789 sha256 90d818cb962b069110d426fc09f9cc4726a50098b0ec41e6fdc5f6617eb648b3 seconds 0.065 rss_kb 34260

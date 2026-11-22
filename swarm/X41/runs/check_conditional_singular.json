@@ -1,0 +1,18 @@
+{
+  "updated": "2026-11-22 16:54 by X41 (Codex)",
+  "sources": {
+    "swarm/X41/runs/quadratic_elimination.json": "36382419ae84f61c8411a858699a1e587374e961ade2734bdef0f73d4c4bb23a",
+    "swarm/X41/runs/graph_stage11.json": "ff981fc5577c53b524c7f67c2c157a136a9e584d4849ca8f4bc3b1899b89f35b",
+    "swarm/X41/runs/candidate_presentation.json": "092261962af4c98afd2efba5bfd60af926cc96ef7b82bc68eb72512073b7c670"
+  },
+  "script_sha256": "29f13fb4d504e20d51621c88708ac624746f65c60617980ec0d0e7e24512156c",
+  "solver_log_sha256": "1919b0b2751cb39d94158cb80ace832483d0276cfcfb46ecd7c69048fe701def",
+  "script_bytes": 612421,
+  "passed": true,
+  "returncode": 0,
+  "limit_reason": null,
+  "peak_rss_sample_kb": 24620,
+  "elapsed_seconds": 0.3547406399884494,
+  "stage11_identities": 12,
+  "scope": "Exact independent-engine polynomial identities, no GB. Verifies conditional degree coefficients, Sylvester determinant, graph equations, stage11 cleared remainders, and multiplier units. Does not prove low-normal necessity or recompute the larger P/U graph resultant."
+}
