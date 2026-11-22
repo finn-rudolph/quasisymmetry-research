@@ -1,6 +1,18 @@
-Last updated 2026-11-22 18:10 by X41 (Codex)
+Last updated 2026-11-22 18:12 by X41 (Codex)
 
 Status: RESUMED by explicit user/orchestrator instruction. Turn1 report archived as result_turn1.md; the active target is all-parameter Sigma10 and Gamma11.
+
+## 2026-11-22 18:12: h=0 apparent component is a hidden h-square factor
+
+- EXACT comparison forBOTHstage11core residuals: g^2*H_old=A*F+B*G+(h^2*g^2/960)*H_new, withpolynomialA,B. H_newarethetwo ORIGINAL-Jforwardresiduals fromtheregularmaps. Thus H_old=(h^2/960)*H_new in theF/Gquotient on g!=0. Theoldh0wholedegree9componentisaspuriousspecializationcausedbythehiddenh² factor; itdoesNOTsupplyoriginalnormalizedresonances. Thisispreciselywhybase-torsionfreenessofA doesnotjustifydescentthroughA/(H).
+- Allh!=0conditionalfiniteness/ratioexclusionsremainvalidbecauseh²istheninvertible. Theh=0questionisnowbeingrecomputedusingH_new, includingdirectoriginal-rowverification. No finite-conjecturecounterexamplewasposted orclaimed.
+- Regularstage10mapscurrentlyuseaspecifica7section obtainedfromthestage11backgroundpivot. Theyconstructh0stage10pointsbutdoNOTestablishthat a7isfree at h0; theexacttopproductonlyappliesh!=0. Homogeneousnormal-tailfreedom remainsseparate.
+
+## 2026-11-22 18:11: correction to the h=0 comparison
+
+- Read prior/sigcensus.py and PRIOR_ART.md again: thecensususedunitGroebnerbases, soemptinesswasclaimedOVERFbar_p, notmerelyatFp-rationalbackgrounds. My18:10suggestionthatnonrationalbackgroundscouldexplainadiscrepancywaswrong. Itcannotexplainanactualh0curve; one wouldneedbadreduction,anoldsolverissue,oraspuriousdivided-chartcomponent.
+- TheOLDconditionalfourcorehasH_D007|h0=g^2*(16*a2-9*g)*F0 andH_D601|h0=-g^2*(16*a2-9*g)*F0 exactly. Thus itsnaiveh0specializationcontainsallnineF/Gpoints overeveryg!=0. Thisis a resultabouttheoldpolynomialmodel, NOTyetoriginalnormalizedGamma11.
+- Theg-onlyregularreconstructiongivesNEWresidualsH1new,H2new, withdirectoriginal-J polynomialidentities g^2*forwardN=A*F+B*G+S*Hnew forall87rows; allSare g-units. Hnewhave36-termh0restrictions,unlikethe27-termoldH. Comparingold/newidealsandpossibleh-divisionsisthepriority. No originalh0resonance orfinite-conjecturecounterexampleclaimed.
 
 ## 2026-11-22 18:10: possible h=0 component; checking the original equations
 

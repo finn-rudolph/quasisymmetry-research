@@ -5,8 +5,8 @@ from pathlib import Path
 from flint import fmpq_mpoly_ctx,Ordering
 from affine_reduce import parse,clear_substitution
 H=Path(__file__).resolve().parent
-ap=argparse.ArgumentParser();ap.add_argument('--hzero',action='store_true');args=ap.parse_args()
-tag='guard_hzero' if args.hzero else 'guard_ratio2'
+ap=argparse.ArgumentParser();ap.add_argument('--hzero',action='store_true');ap.add_argument('--original',action='store_true');args=ap.parse_args()
+tag=('guard_hzero' if args.hzero else 'guard_ratio2')+('_original' if args.original else '')
 d=json.loads((H/'runs/quadratic_elimination.json').read_text());src=json.loads((H/'runs/candidate_presentation.json').read_text())
 onames=d['names'];old=fmpq_mpoly_ctx.get(onames,ordering=Ordering.lex);h,g,X,Y=old.gens();one=old.constant(1)
 names=['A','B','z'];c=fmpq_mpoly_ctx.get(names,ordering=Ordering.lex);A,B,z=c.gens();zero=c.constant(0);newone=c.constant(1)
@@ -55,8 +55,13 @@ out={'updated':subprocess.check_output(['date','+%Y-%m-%d %H:%M'],text=True).str
      'graph_factorization':[[str(q),int(m)] for q,m in gf],
      'R_leading':str(rco[-1]),'leading_factors':[[str(q),int(m)] for q,m in factors],'rows':[]}
 for label in ['D[0,0,7]','D[6,0,1]']:
-    s=next(r['poly'] for r in src['residual'] if r['stage']==11 and r['label']==label)
-    HH=transform(s,18);N=clear_substitution(HH,1,U,V,c)
+    if args.original:
+        direct=json.loads((H/'runs/candidate_forward_reduce.json').read_text())
+        s=next(r['H'] for r in direct['nonzero_remainders'] if r['label']==label)
+        raw=parse(s,old,onames)
+        W=max(int(m[0]+m[1]+3*m[2]+5*m[3]) for m in raw.to_dict())
+    else:s=next(r['poly'] for r in src['residual'] if r['stage']==11 and r['label']==label);W=18
+    HH=transform(s,W);N=clear_substitution(HH,1,U,V,c)
     hc=coeff(HH,1);dy=len(hc)-1;T=zero
     for j in range(1,dy+1):
         for k in range(j):T+=hc[j]*U**(dy-j)*(U*B)**(j-1-k)*(-V)**k
@@ -65,7 +70,7 @@ for label in ['D[0,0,7]','D[6,0,1]']:
     norm=R.resultant(N,'A')
     print('NORM',label,'zero',not norm,'degrees',norm.degrees(),'terms',len(norm),
           'seconds',round(time.time()-start,3),'rss',resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,flush=True)
-    out['rows'].append({'label':label,'H':str(HH),'N':str(N),'norm':str(norm),
+    out['rows'].append({'label':label,'H':str(HH),'N':str(N),'norm':str(norm),'weight':W,
                         'B_degree':dy,'clearing_quotient':str(T)})
     if resource.getrusage(resource.RUSAGE_SELF).ru_maxrss>200000:raise SystemExit('light RSS bound')
 N0=parse(out['rows'][0]['norm'],c,names);N1=parse(out['rows'][1]['norm'],c,names)

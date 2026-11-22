@@ -1,0 +1,3 @@
+NONZERO 11 D[0,0,7] Hterms 272 h0terms 36
+NONZERO 11 D[6,0,1] Hterms 272 h0terms 36
+DONE 2 nonzero rows bytes 51603 seconds 0.217
