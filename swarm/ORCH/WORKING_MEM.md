@@ -1,4 +1,4 @@
-Last updated 2026-11-22 15:42 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-22 15:49 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -39,6 +39,11 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
 - M61: resume after 65519 answers (or now on the 65521 answer, if the user prefers), then its referee.
 - Round 10 so far: M68, M69, X41 prior-art only (X41's re-aimed brief kept); M70, M71 refereed; M67/CENQ checked
   (`swarm/M67/REVIEW.md`). M69's attempts line and K64's mechanism go to the next referee or the close.
+- Idea panel on (i) (the user, 22 Nov 16:55): a dossier writer (Opus xhigh) writes `rounds/R10/panel/DOSSIER.md`;
+  then three panelists independently: Fable (Agent, model fable), Opus (Agent), Astra (`codex exec`, gpt-6-astra ultra,
+  detached, `-o rounds/R10/panel/answer_astra.md`); answers `rounds/R10/panel/answer_<model>.md`; then filter against
+  the attempts ledger and bring the user a shortlist. Note: round 8's Fable panel answer already had S_536 (M68 repeated
+  it).
 - The close's open questions decided (the user, 22 Nov 15:55: all as recommended): rule edits done (26fa508); Q2 kept as
   stated; a short referee (Opus xhigh, cores 8-11) runs for M68's and M69's findings, the two Theorem G implication
   facts (M66 v12, v13) and 11bdaf28's exporter link (M62's method); review its diff and commit.
