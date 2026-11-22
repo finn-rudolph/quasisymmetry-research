@@ -1,0 +1,8 @@
+CORE10 read (19 polynomials), sha256 ok, 2.7s
+point chain_L3_from_8-6.json[0]: rows [8, 6, 5], free ['s', 'g', 'h'], fixed {}; (h, g, s) = (1.342181352504, 11.626504748182, 0.265847879138)
+exact rational values at the stored point (log10 |f| / f_abs, sign), 79.9s:
+   stage 9  core[0..4]: 0:-394  1:-395  2:-394  3:-395  4:-394
+   stage 10 core[5..18]: 5:-395+  6:-395+  7:-395-  8:-394-  9:-6-  10:-394+  11:-394-  12:-394+  13:-394-  14:-394-  15:-396-  16:-394+  17:-7+  18:-394+
+interval evaluations: 30.9s
+Krawczyk (mpmath iv, 1600 bits, box 2^-300 relative): PASS; max |K - m| / r = 1.79e-80; total 113.5s
+g v = 85.119628, g s = 3.090882

@@ -1,4 +1,4 @@
-Last updated 2026-11-22 00:13 by the referee of X40 (Claude Opus 5.5)
+Last updated 2026-11-22 01:21 by the referee of M65 (Claude Opus 5.5)
 
 # Round 9: ideas and unexplained regularities
 
@@ -60,7 +60,10 @@ had no IDEAS.md: ideas it raised and did not follow up, and observations it coul
   h g s != 0 (failure set empty), but as hard to decide (none is a unit; K71). A smaller criterion was not found.
   M64's count (heuristic): a criterion from k of the five functions fails on a set of expected dimension 3 - k of the
   cover, so a finite failure set needs k >= 3, an empty one k >= 4; cheaper necessary conditions exist only on the
-  strata h0 = 0 (stage 7) and s0 = 0 (stage 8) (`swarm/M64/REVIEW.md` verdicts 6, 11, 12).
+  strata h0 = 0 (stage 7) and s0 = 0 (stage 8) (`swarm/M64/REVIEW.md` verdicts 6, 11, 12). M65: over R the count is
+  seen at k = 1, 2, 3: (R_A) fails on a real curve in D_ell, and the triples (core[8], core[6], core[5]),
+  (core[8], core[17], core[6]) have certified real isolated zeros there ([[d3459ac5|Real common zeros of three
+  stage-10 rows in D_ell (M65)]], [[45dd7b17|(R_A) over R]]; `swarm/M65/REVIEW.md` verdicts 2, 4).
 
 ### I6. M60's structural reduction (R1)-(R3) of the Q != 0 part of (AX)(i) (source: `swarm/M60/MISSION.md`, `result.md`)
 
@@ -203,8 +206,14 @@ had no IDEAS.md: ideas it raised and did not follow up, and observations it coul
 - Idea: by M64's count, triples of the five functions should have common zeros on the stage-9 cover only over
   isolated parameter points and quadruples none; a quadruple empty at every F_p-point would give (i) without the
   jet-dependent fifth functional.
-- First test: M63's `e6_census.py` on triples and quadruples at a small prime (minutes per prime).
-- State: open.
+- First test: an exhaustive census over F_p^3 (half by the sign symmetry) at two or three small primes: msolve on
+  CORE10's core[0..4] + core[5], core[8] (pair: about p hits per prime, the positive control), + core[6] at pair hits
+  (triple: O(1) hits), + core[9] at triple hits (quadruple F1..F4). Measured: 0.1 s per msolve call; about 30 min on
+  four cores at p = 31 (`swarm/M65/review/ref_i24_timing.txt`). M63's random-point `e6_census.py` cannot see
+  triples (isolated parameter points).
+- State: open. M65: the certified real triple (core[8], core[6], core[5]) is three independent members of
+  span(F1..F4) (M63 REVIEW verdict 9, CLAIM); the fourth (core[9]) is non-zero there. The quadruple lies in the triple set
+  (finite by the count); untested (`swarm/M65/REVIEW.md`, last section).
 
 ### I25. X38's plane route on further planes, at stage 10, or over F_p(h0) (source: `swarm/X38/REVIEW.md`, Open ends)
 
@@ -240,6 +249,37 @@ had no IDEAS.md: ideas it raised and did not follow up, and observations it coul
 - First test: the Jacobian rank of the 56 raw rows (`swarm/X40/full_jet_arc.py` adapted to the point, seconds) at a
   rational point of M52's 338 non-symmetric stage-9 jets on s0 = 0 and at a sheet of a nonreduced fibre of the M63
   census; rank 37 there means the point continues and the route is empty at it.
+- State: open.
+
+### I28. (i) on the non-rigid surface H as four collinearity conditions (source: `swarm/M65/result.md` Sec. 4.4, 7 N1; `swarm/M65/REVIEW.md` verdict 6)
+
+- Idea: on H = {det S = 0} one combination of F1..F5 (the left null vector of the stage-9 matrix M_0) vanishes
+  identically, and y extends iff the re-centring class [xi_0] is proportional to the kernel vector [n] in X_0 / X_f:
+  four conditions on a surface. A plane elimination could add det S (or the bordered null-vector system) and drop one
+  function; on the curve E_T only three scalar conditions are left.
+- First test: check the counts (dim X_0 = 9, dim M_0(X_f) = 4) and the vanishing combination at one F_p-point of H
+  with M40's engine (minutes); then compare the F4 degree of {stage 9, det S, four functions} with CORE10 on a line.
+- State: open.
+
+### I29. Certified real exclusion of stage-10 jets on compact boxes of D_ell (source: `swarm/M65/result.md` Sec. 7 N2)
+
+- Idea: CORE10's real cover is cheap to certify on (0.2 s per 8 x 8 evaluation, Krawczyk in seconds; parametric
+  Krawczyk in mpmath, `swarm/M65/review/ref_iv_transport.py`): exclude real stage-10 jets over a compact box of the
+  wedge g > 0, v > 0 sheet by sheet, with parameter intervals. Evidence only: it cannot reach the boundary planes or
+  infinity, and sheet completeness needs a certified real root count at the box's points.
+- First test: one box of relative width 1e-3 around (1, 6, 3/5) (66 real sheets): time the parametric certificate per
+  sheet and per row.
+- State: open.
+
+### I30. Isotropy audit of the general family (source: `swarm/M65/result.md` Sec. 2.2, 7 N3, N4; `swarm/M65/REVIEW.md` verdict 8)
+
+- Idea: at invariant jets the weight-2 quantities of the normal plane have one real component, so the norm forms that
+  carry K8's complex exceptions restrict to squares; in the general family ((AXG'_L), (A*_L), M36's Y') the pivots
+  are genuine complex numbers (strain s1 + i s2, (s1 - P) + i (s2 - T)) whose norms are definite. Is Y' attached to an
+  isotropic cone over C, and is Y'(R) only the pitchfork branch through H_R? Also (N4): on D_ell the flux form defines a
+  second conformal structure on the normal plane; whether the cover or the five functions simplify in that frame.
+- First test: the degeneracy loci of M36's Y' (pivots of its square matrix M(e)) listed and tested for definite forms
+  (hand plus one mod-p rank computation; an hour).
 - State: open.
 
 ## Unexplained regularities (ledger)
@@ -317,7 +357,10 @@ had no IDEAS.md: ideas it raised and did not follow up, and observations it coul
   about a dozen numerical crossings), yet there v is not in Pi, so M40 Theorem 2 still excludes them at stage 10.
 - Why it matters: it separates transversal rigidity (false over R) from the condition (R_A) that actually holds;
   what (R_A) means geometrically is unknown.
-- State: unexplained.
+- State: explained in part by M65: (R_A) itself fails over R on a real curve inside D_ell, at whose certified point
+  stage 10 still excludes the jet ([[45dd7b17|(R_A) over R]], [[13aaadad|Stage 10 excludes the real E_T jet (M65)]]);
+  det S = 0 with v not in Pi is the generic point of H. Reading of (R_A) as the 2-jet part of four collinearity
+  conditions on H: heuristic (`swarm/M65/result.md` Sec. 4.4; `swarm/M65/REVIEW.md` verdicts 4-6).
 
 ### U5. No exceptional F_p-point at any prime tested (source: `swarm/M41/REVIEW.md`, `result.md`)
 
@@ -326,7 +369,8 @@ had no IDEAS.md: ideas it raised and did not follow up, and observations it coul
   component defined over Q.
 - Why it matters: either the sets are empty (what (AX) needs) or they have no rational structure; an explanation of
   which would say what kind of argument can close (i).
-- State: unexplained.
+- State: unexplained. M65 (real picture) adds no explanation: no sign or definite form forces E_10(R) to be empty
+  (`swarm/M65/result.md` Sec. 6 item 5, heuristic).
 
 ### U6. Two low conditions are multiples of the first one (source: `swarm/M62/result.md` Sec. 10; `swarm/M62/REVIEW.md` verdict 7)
 
@@ -429,3 +473,22 @@ had no IDEAS.md: ideas it raised and did not follow up, and observations it coul
   check of this entry).
 - State: unexplained.
 
+### U14. Small stage-10 rows and sensitive sheets at non-rigid real jets (source: `swarm/M65/result.md` Sec. 7 O4, O5)
+
+- Observation: at the certified E_T(R) jet the five informative rows have relative sizes 1e-7.5 to 1e-11 (median on
+  the real cover 1e-5 to 1e-7) and stay so along the numerical arc; both non-rigid real jets examined closely sit near
+  folds or on very sensitive sheets (M56: 0.003 in s from a fold; M65: the CORE10 sheet moves 10 % for 5e-4 in h).
+  Numerical (uncertified trackers), two examples.
+- Why it matters: if stage-10 rows are systematically small on H (one combination vanishes there identically, I28),
+  H is where (i) is closest to failing; a relation between H (odd Jacobian) and folds (even Jacobian) would be a new
+  structure.
+- State: unexplained.
+
+### U15. The real non-rigid curves on h = 1 reach s = 0 (source: `swarm/M65/result.md` Sec. 7 O1-O3)
+
+- Observation: both curves of H_R on h = 1 followed by M65 (through M56's two zeros) end at s -> 0 with g != 0
+  (g = 20.16 and 3.91); one crosses v = 0 into g v < 0 without change; sigma stays in [-1, -0.21] on it with an
+  unexplained tracker artefact at (3.76, 2.05). Numerical (pseudo-arclength, 400 bits, uncertified).
+- Why it matters: the limit jets on s = 0 would be points of the (ii-a) picture (E_q? Omega_0 = 0?) attached to H;
+  a real link between (i)'s non-rigid surface and (ii-a)'s exceptional curve.
+- State: unexplained.

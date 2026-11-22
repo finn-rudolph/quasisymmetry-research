@@ -1,0 +1,24 @@
+Referee of M65: reruns of the lane's scripts from git (commit bd113495) on a scratch copy of swarm/M65, swarm/M56,
+swarm/M40, swarm/M21, swarm/M16, qslib, rounds/R8/cluster_out/M43_CORE10 (git archive HEAD), cores 12-15, ulimit -v 3 GB.
+Commands from the scratch repository root, PYTHONPATH=<scratch root>, OMP_NUM_THREADS=1.
+
+1. python swarm/M65/s1_scope_check.py                    -> identical to runs/s1_scope_check.txt; 0.9 s, 68 MB
+2. python swarm/M65/s2_parity.py                         -> identical to runs/parity.txt; < 1 s
+3. python swarm/M65/prior/realfib_lp.py 1,6,1 swarm/M65/prior/fib_1_6_1_msolve_real_boxes.txt
+                                                          -> identical to prior/realfib_lp_1_6_1.txt; 5.1 s, 304 MB
+4. python swarm/M56/m56_qmodel.py 15                     -> Q-model rebuilt from git (qmodel.pkl not in git); 259 s, 662 MB
+5. python swarm/M65/s9_et_cert.py swarm/M65/runs/ET1_k22.json
+                                                          -> runs/etcert_ET1_k22.txt identical apart from the date line;
+                                                             Krawczyk PASS, max margin 5.249e-143; 7.5 s, 81 MB
+6. python swarm/M65/s12_jetsys.py swarm/M65/runs/etcert_ET1_k22.json
+                                                          -> runs/jetsys_ET1_k22.txt identical apart from date/timing lines;
+                                                             184 s (96 s of it the X0 lift), 645 MB
+7. python <review>/ref_recert_core10.py <the four runs/*.json of the CORE10 zeros>  (M65DIR=<scratch>/swarm/M65)
+                                                          -> ref_recert_core10.txt: all 7 Krawczyk PASS; 11 s, 250 MB
+8. REPO=<scratch> python <review>/ref_iv_krawczyk.py swarm/M65/runs/chain_L3_from_8-6.json 0 300 1600
+                                                          -> ref_iv_krawczyk_8-6-5.txt; 114 s, 247 MB
+   REPO=<scratch> python <review>/ref_iv_krawczyk.py swarm/M65/runs/chain_L3_from_8-17.json 0 300 1600
+                                                          -> ref_iv_krawczyk_8-17-6.txt; 132 s, 249 MB
+9. python <review>/ref_et_check.py swarm/M65/runs/etcert_ET1_k22.json   -> ref_et_check.txt; 87 s, 88 MB
+10. python <review>/ref_iv_transport.py swarm/M65/runs/etcert_ET1_k22.json 480 400 1600 -> ref_iv_transport.txt; 23 s, 294 MB
+11. python <review>/ref_i24_timing.py 31 4 1 <workdir>; ... 65521 2 1 <workdir>   -> ref_i24_timing.txt; 9 s

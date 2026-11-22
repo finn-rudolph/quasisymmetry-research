@@ -1,4 +1,4 @@
-Last updated 2026-11-22 00:15 by the referee of X40 (Claude Opus 5.5)
+Last updated 2026-11-22 01:21 by the referee of M65 (Claude Opus 5.5)
 
 # Knowledge base: ledger of attempts per open statement
 
@@ -19,7 +19,9 @@ Statement: no invariant stage-10 jet with s0 != 0 ([[73f54d5f|(AX)(i)]], [[8fed9
 one point p0 = (1, -2, 3/2) over Q (M43) and generic validity (outside a non-explicit proper closed Z; M42-M50).
 Open: all parameters, the guard locus h0 = 0, anything over Q beyond p0. Theorem 1 needs (i) only at some finite
 stage at each parameter point ([[f785685f|(AX)(i) at finite stages]], [[c288533e|Theorem 1]]; X40
-REVIEW verdict 13): stage-11 and stage-12 results count, and stages combine across regions.
+REVIEW verdict 13): stage-11 and stage-12 results count, and stages combine across regions. It needs (i) only on
+D_ell = {g0 s0 != 0, g0 (g0 - 4h0 + 4s0) > 0} ([[6394de0d|Scope of (AX) in Theorem 1: the elliptic region D_ell
+(M65)]]): not on the hyperbolic region nor on the plane v = 0, which holds p0.
 
 - M25, M27 (rounds 4-5): (i) on 34 slices (30 + 4; CLAIM mod p). referee_round3 M27.
 - M25 AX, M27 AXP1, AXm2h (submitted rounds 4-5, ran in round 7): unsplit symbolic Gröbner runs (M25's line variables;
@@ -54,8 +56,8 @@ REVIEW verdict 13): stage-11 and stage-12 results count, and stages combine acro
   referee's Newton-polytope rescaling. Stopped: gate failed: plane h0 = 3 at an F4 degree-14 wall in 3 GB; the line
   (1, -2, t) decided at two primes (CLAIM); exact identities core[14] = (2h0 - g0) core[2] etc. K63; `swarm/M51/`.
 - M56 (round 8): real-jet sign route (det S on real invariant stage-9 jets). Stopped: det S takes both signs
-  (certified zeros on (h, g) = (1, 6)): dead for any sign statement; (R_A) over R open, E_T(R) not searched; rank
-  C = 26 at its zeros computed, not certified. K66.
+  (certified zeros on (h, g) = (1, 6)): dead for any sign statement; rank C = 26 at its zeros computed, not
+  certified; E_T(R) left to M65. K66.
 - M60 (round 8): stage 11; weighted F4 by Kummer substitution (K70); eight stage-11 plane formulations; stage 12.
   Stopped: lines `[1]` in 5-71 s (four lines, two primes, three cores; CLAIM); no plane in 3 GB (weighted degree
   17-19); stage-12 plane export > 3 GB; its structural reduction (R1)-(R3) of the Q != 0 part not reached. The
@@ -99,6 +101,14 @@ REVIEW verdict 13): stage-11 and stage-12 results count, and stages combine acro
   source is nonzero in the common quotient, F5 is no single residue; the contact derivative restates the five
   functions (K71). Scope: (3, 5, 7) and four special-plane points mod 65521, one arc (CLAIM); h0 = 0, s0 = 0 not
   covered. K72; `swarm/X40/REVIEW.md`.
+- M65 (round 9): (AX)(i) over R (exploration): the real scope, real zeros of the stage-10 rows on CORE10's cover,
+  E_T(R) (U4), an isotropy audit of the loci of (i). Stopped: no real mechanism. Inside D_ell det S changes sign
+  (M56), E_T(R) is a non-empty real curve ([[45dd7b17|(R_A) over R]] refuted; stage 10 excludes its certified point,
+  [[13aaadad|Stage 10 excludes the real E_T jet (M65)]]), two triples of rows have certified real common zeros
+  ([[d3459ac5|Real common zeros of three stage-10 rows in D_ell (M65)]]); no row or constant combination has a sign
+  on a real fibre (12 points, CLAIM); the only definite form among the loci, kappa^2 + 4h^2, has no real point and no
+  known exception (heuristic). Scope: certified points and one numerical arc in D_ell; other triples and the
+  quadruple F1..F4 untested. K66; `swarm/M65/REVIEW.md`.
 - Guard locus h0 = 0: AXh0 (M27, ran in round 7, stage 10, 65521): no answer in 22 h at 70 GB; M31 H9 (stage 9 on
   h0 = 0, 65521 only): H9i timeout at 5 h 33 min, 68 GB, the (ii-a) parts OOM-killed at 128 GB; M51's h0 = 0 core (41
   equations in 12 unknowns): degree-12 wall at 3 GB; census only (M41). s0 = -2h0, g0 = 8h0, 16h0 + g0 = 0 are not
@@ -110,8 +120,9 @@ REVIEW verdict 13): stage-11 and stage-12 results count, and stages combine acro
   plane at stage 11 mod p), I25 (X38's route on further planes), I5 (stage-9 criterion with a small failure set), I6
   (M60's (R1)-(R3)), I20 (transport on the stage-9 cover; tried by X40, no route), I26 (the prescribed contact
   derivative with the affine source kept), I27 (closure at singular fibres), I23 (h0 = 0 through its stage-7/8
-  functions), I24 (census of triples and quadruples of the five stage-10 functions); ledger U4, U5, U7, U9-U13 (U1
-  explained by M63; U3 for CORE10 and U6 by M64).
+  functions), I24 (census of triples and quadruples of the five stage-10 functions; one msolve call 0.1 s per point,
+  M65 REVIEW), I28 (collinearity on H), I29 (certified real exclusion on boxes of D_ell), I30 (isotropy of the general
+  family); ledger U5, U7, U9-U15 (U1 explained by M63; U3 for CORE10 and U6 by M64; U4 in part by M65).
 
 ## (AX)(ii-a) first target (no stage-10 jet with nr2 != 0), mod p and over Q
 

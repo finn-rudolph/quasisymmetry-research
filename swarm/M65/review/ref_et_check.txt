@@ -1,0 +1,9 @@
+point: (h, g, s) = (1, 2.987628171595727, 1.153860011850802), g v = 10.764628; Q-model rebuilt; 0.7s
+1. exact F at the stored point: log10 max |F_i| = -354 (max |y| = 8.478e+05)
+   q = -9.003737094046697286966, r = 22.53354136126811104269, v = (-4.388297046643488400229, 7.835601724126724896997)
+   C (28 x 30)                        28 singular values; log10 (sigma_k / sigma_1), smallest four: -10, -10, -427, -427
+   [C | c_P | c_u]                    28 singular values; log10 (sigma_k / sigma_1), smallest four: -10, -10, -11, -371
+   [C | v_P c_P + v_u c_u]            28 singular values; log10 (sigma_k / sigma_1), smallest four: -11, -11, -372, -427
+   control [C | v_u c_P + v_P c_u]    28 singular values; log10 (sigma_k / sigma_1), smallest four: -11, -12, -12, -428
+   3.0s
+3. Jacobian of sys_ET vs central differences (step 2^-1000 relative, 3600 bits), all 56 x 56 entries: log10 max relative deviation = -601;  87.1s

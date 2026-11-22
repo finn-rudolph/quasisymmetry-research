@@ -1,4 +1,4 @@
-Last updated 2026-11-22 00:13 by the referee of X40 (Claude Opus 5.5)
+Last updated 2026-11-22 01:21 by the referee of M65 (Claude Opus 5.5)
 
 # Knowledge base: methods and tools
 
@@ -578,11 +578,18 @@ header. msolve usage: `rules/LANE.md`; cluster operations: `rules/CLUSTER.md`; l
   - choose pivots modulo p at the exact image of a rational point: rounded arb midpoints broke the rank identities
     (rank 335 for 332), and arb_mat.det then returned only a bound with midpoint 0; for the 334 x 334 full matrix use
     point evaluation (the interval version at 1e-301 boxes fails);
-  - a pseudo-arclength tracker jumped sheets near folds: only certificates count.
+  - a second model by a parametric Krawczyk: certify the jet's image in the other model (CORE10) over the first
+    certificate's parameter box and match exact invariants (nr2 = q/2 to 361 digits; M65 REVIEW verdict 5);
+  - a pseudo-arclength tracker jumped sheets near folds: only certificates count;
+  - pitfalls (M65): Python max() and < on overlapping arb balls are no order (a maximum returned the first ball); a
+    Jacobian missing terms gave linear Newton convergence at a fixed rate and a failing Krawczyk at a correct zero
+    (print the convergence history; test J against central differences); per-coordinate relative scaling stalls a
+    tracker or reports false folds when a coordinate crosses 0 (scale by level groups).
 - Scope: M40's `m40_float.py`, `m40_real.py`, `t13_real.py` (float64) against `t17`, `t18` (exact, 50 digits) at
-  (1,6,1) and (1,6,3/5); M56 on (h, g) = (1, 6).
+  (1,6,1) and (1,6,3/5); M56 on (h, g) = (1, 6); M65 (E_T(R) on M56's Q-model, CORE10's real cover, 1600-4400 bits).
 - Evidence: exact against float comparison; M56 items refereed. Source: M40 `NOTES.md` (dead ends), `REVIEW.md`;
-  `swarm/M56/REVIEW.md`; added 2026-11-19 by the referee of M40; rewritten 2026-11-20 by the round-8 knowledge review
+  `swarm/M56/REVIEW.md`; `swarm/M65/result.md` Sec. 5, `REVIEW.md` (verdicts 4-5); added 2026-11-19 by the referee
+  of M40; rewritten 2026-11-20 by the round-8 knowledge review, 2026-11-22 by the referee of M65
 - Reopen if: a weighting of the jet coordinates by level brings the real jets to size O(1).
 
 ### K24. Calibrate before reading a numerical result as evidence

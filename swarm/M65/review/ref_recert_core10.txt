@@ -1,0 +1,9 @@
+core loaded 3.3s; FastPoly selftest: True
+chain_L3_from_8-6.json[0] rows [8, 6, 5] free ['s', 'g', 'h'] fixed {}: stored point 1302 bits; Krawczyk PASS, max margin 1.12e-169; 1.5s
+chain_L3_from_8-17.json[0] rows [8, 17, 6] free ['s', 'g', 'h'] fixed {}: stored point 1301 bits; Krawczyk PASS, max margin 1.26e-169; 2.1s
+chain_L2_from_r8_2.json[0] rows [8, 17] free ['s', 'g'] fixed {'h': '1'}: stored point 1302 bits; Krawczyk PASS, max margin 2.72e-171; 0.6s
+chain_L2_from_r8_2.json[1] rows [8, 6] free ['s', 'g'] fixed {'h': '1'}: stored point 1302 bits; Krawczyk PASS, max margin 3.49e-171; 0.5s
+search_L1_r8.json[0] rows [8] free ['s'] fixed {'h': '1', 'g': '6'}: stored point 1301 bits; Krawczyk PASS, max margin 1.13e-173; 0.2s
+search_L1_r8.json[1] rows [8] free ['s'] fixed {'h': '1', 'g': '6'}: stored point 1301 bits; Krawczyk PASS, max margin 3.05e-171; 0.2s
+search_L1_r8.json[2] rows [8] free ['s'] fixed {'h': '1', 'g': '6'}: stored point 1303 bits; Krawczyk PASS, max margin 1.32e-171; 0.1s
+total 10.9s

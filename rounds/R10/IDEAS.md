@@ -1,4 +1,4 @@
-Last updated 2026-11-21 18:37 by the referee of M64 (Claude Opus 5.5)
+Last updated 2026-11-22 01:21 by the referee of M65 (Claude Opus 5.5)
 
 # Round 10: ideas (a note for the future; round 10 is not open)
 
@@ -44,4 +44,6 @@ from round 9.
 - Idea: explain why stage 10 excludes the real stage-9 jets where det S = 0 (v not in Pi), and whether the exceptional
   sets E_10 are empty or merely without F_p-points; either answer says what kind of argument can close (i).
 - First test: none fixed.
-- State: open. Model: Fable or Astra.
+- State: open; first half answered in part by M65: (R_A) fails over R on a real curve in D_ell where stage 10 still
+  excludes the jet (certified point; `swarm/M65/REVIEW.md` verdicts 4-5); the meaning of (R_A) as a collinearity on
+  H is heuristic (R9 I28). The second half (U5) untouched. Model: Fable or Astra.

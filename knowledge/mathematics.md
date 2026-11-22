@@ -1,4 +1,4 @@
-Last updated 2026-11-22 00:15 by the referee of X40 (Claude Opus 5.5)
+Last updated 2026-11-22 01:21 by the referee of M65 (Claude Opus 5.5)
 
 # Knowledge base: mathematics (approaches and their limits)
 
@@ -145,9 +145,11 @@ Rewrite an entry when its lesson changes; do not append updates.
   ideal over Q or F_p is often no counterexample. Plan from the start: eliminate to the parameters and show the
   eliminant has no real zero, or guard the positive form and prove the statement on the complement. Where reality is
   used, a purely complex-algebraic proof cannot exist.
-- Scope: M18 (transfer rank), M22 R(9), M24 (B), X23, M26 (S0).
+- Scope: M18 (transfer rank), M22 R(9), M24 (B), X23, M26 (S0). Not seen for (AX)(i): its degeneracy loci are real
+  planes, and its sub-systems have real points where Theorem 1 needs it (M65's isotropy audit, heuristic; K66).
 - Evidence: exact (two primes; X23 over Q). Source: M18, M22, M24, X23 `result.md`; referee M22, X23;
-  added 2026-11-18 (extraction from rounds 1-7)
+  `swarm/M65/REVIEW.md` (verdict 8); added 2026-11-18 (extraction from rounds 1-7); rewritten 2026-11-22 by the
+  referee of M65
 
 ### K9. Counts of conditions against unknowns are heuristic
 - Lesson: "Overdetermined by k" and "a zero set of dimension d is expected" were wrong or unexplained in at least eight
@@ -192,16 +194,22 @@ Rewrite an entry when its lesson changes; do not append updates.
   factors). When a statement on a curve has too many parameters, look for such a point first. The pointwise
   statement is applied only to the jets of the analytic solution: any finite stage serves, chosen per part and per
   parameter point, and so does the analytic version ([[c288533e|Theorem 1]]); plan stage 11 or 12
-  where it is cheaper (K7), and combine stages across regions.
+  where it is cheaper (K7), and combine stages across regions. It is applied only where the flux Hessian at the
+  crossing is definite: (i) on D_ell = {g s != 0, g (g - 4h + 4s) > 0}, (ii) on g (g - 4h) > 0 ([[6394de0d|Scope of
+  (AX) in Theorem 1: the elliptic region D_ell (M65)]]); state the scope of a finite statement by the theorem that
+  uses it.
 - Scope: stellarator-symmetric case only (needs the line and its parity). The finite-stage reading was checked for
   Theorem 1 (M27 Theorem A), not written out for Theorems A0, A_p. With pressure the profile tails add unknowns:
   (AX_p) is stated at stage 11 for (i) and (ii-a) (M35 REVIEW); (ii-b) and chart B of (ii-a) are decided at stage 10
   on whole (c0, p0)-planes at fixed (h^, g0) (M47, CLAIM mod p; K61). Not covered: zero order M >= 6, h(x0) = 0
-  with M >= 2, g == 0 near x0; a statement for all M is impossible (helicoid fields, M34).
+  with M >= 2, g == 0 near x0; a statement for all M is impossible (helicoid fields, M34). The D_ell restriction is
+  for Theorem 1 (definite Hessian; a strict-extremum axis adds v = 0); Theorem A at a general axis point needs all
+  real parameters.
 - Evidence: proved in outline (indicial tables machine-checked; the finite-stage reading ACCEPTED as an implication,
-  X40 REVIEW verdict 13). Source: M25, M27, M34, M35 `theorem.md`; referee_round3 M27, M34; `swarm/M35/REVIEW.md`;
-  `swarm/X40/REVIEW.md`; added 2026-11-18 (extraction from rounds 1-7); rewritten 2026-11-20 by the round-8
-  knowledge review, 2026-11-22 by the referee of X40
+  X40 REVIEW verdict 13; the D_ell scope ACCEPTED, M65 REVIEW verdict 1). Source: M25, M27, M34, M35 `theorem.md`;
+  referee_round3 M27, M34; `swarm/M35/REVIEW.md`; `swarm/X40/REVIEW.md`; `swarm/M65/scope.md`, `REVIEW.md`; added
+  2026-11-18 (extraction from rounds 1-7); rewritten 2026-11-20 by the round-8 knowledge review, 2026-11-22 by the
+  referees of X40 and M65
 
 ### K63. (AX)(i) for all parameters by direct F4 on CORE10: planes are the wall
 - Lesson: No plane of (AX)(i) fits in 3 GB in any direct-F4 form tried, while lines are cheap. With Q the non-monomial
@@ -230,17 +238,28 @@ Rewrite an entry when its lesson changes; do not append updates.
   a plane of the Q != 0 part locally, or a split-core formulation whose plane fits (cf. (ii-a): M52's split core closed
   the plane chart B at 84 GB, CLAIM, refereed; its chart AN gave no answer, like M48's: K18).
 
-### K66. (AX)(i) over R: real transversal rigidity fails; only (R_A) is left, and it is not a sign statement
-- Lesson: det S (2 x 2 Schur complement of M40's odd matrix) takes both signs on real invariant stage-9 jets with
-  g s != 0, so no sign statement for det S on V_9(R) can give (i). M40's Theorem 2 needs only v not in Pi (R_A).
-  Its failure set E_T(R) is cut out by two equations: proving it empty is a real-algebraic-curve problem with no
-  known method (K18). Do not brief another rigidity or positivity probe for (i). E_T(R) can be searched by
-  continuing det S = 0 in (h, g) and following sigma = det[v, k], but even its emptiness would not be provable.
-- Scope: (h, g) = (1, 6), s in [3/5, 1]: two certified zeros (s = 0.97464, 0.81491), about 12 numerical crossings
-  on 55 branches (uncertified tracker that jumps sheets near folds; counts soft); v not in Pi at both (sin 0.20, 0.95;
-  given rank C = 26, computed). E_T(R) not searched.
-- Evidence: exact (interval arithmetic on M40's model over Q, rerun) + second engine (JetSys, 2000 bits). Source:
-  `swarm/M56/result.md`, `REVIEW.md`; added 2026-11-19 by the referee of M56
+### K66. (AX)(i) over R: no real mechanism; reality enters Theorem 1 only through the scope D_ell
+- Lesson: Over R, inside the region Theorem 1 uses (D_ell = {g s != 0, g (g - 4h + 4s) > 0}; [[6394de0d|Scope of
+  (AX) in Theorem 1: the elliptic region D_ell (M65)]]), (i) has the incidence structure it has over C: det S takes
+  both signs on real invariant stage-9 jets, E_T(R) (real jets with v in Pi, where M40's re-centring test is silent)
+  is a non-empty real curve ([[45dd7b17|(R_A) over R]], refuted; stage 10 still excludes its certified point), and two
+  triples of the five informative stage-10 rows have certified real common zeros ([[d3459ac5|Real common zeros of
+  three stage-10 rows in D_ell (M65)]]). So no sign, rigidity, (R_A) or three-row criterion gives (i) over R, also not
+  on D_ell. Do not brief another real-mechanism lane for (i); use D_ell as the domain of real or certified-numerical
+  methods.
+- Scope: det S: (h, g) = (1, 6), two certified zeros (M56). E_T(R): one certified point over (1, 2.988, 1.154) and a
+  numerical arc for h in [0.405, 1.807], all in D_ell (M65). Triples (core[8], core[6], core[5]) and (core[8],
+  core[17], core[6]) at one point each, pairs on h = 1, single rows (core[9] only by a parity argument, CLAIM); the
+  LP at 12 rational points: no row and no constant combination of rows has a sign on a real fibre (CLAIM: msolve's
+  real boxes). Not tested: other triples, the quadruple F1..F4 (`rounds/R9/IDEAS.md` I24), the general family
+  (I30). Isotropy audit (no positive definite form among the loci of (i) except kappa^2 + 4h^2, which has no real
+  point and no known exception): heuristic.
+- Evidence: exact (Krawczyk on M40's model over Q and on CORE10, rerun; an independent interval engine in mpmath;
+  a parametric CORE10 transport matching the jet to 361 digits) + second engine (JetSys, numerical). Source:
+  `swarm/M56/result.md`, `REVIEW.md`; `swarm/M65/result.md`, `scope.md`, `REVIEW.md` (verdicts 1-5, 8);
+  added 2026-11-19 by the referee of M56; rewritten 2026-11-22 by the referee of M65
+- Reopen if: a jet-dependent (Positivstellensatz-type) identity is in hand, or a real structure of the general
+  family appears (`rounds/R9/IDEAS.md` I30).
 
 ### K71. The invariant obstruction tower is explicit at every stage, but naming or generating it does not decide (AX)(i)
 - Lesson: At invariant crossing jets the stage-L conditions are triangular in the z-exponent: the top kernel level

@@ -1,4 +1,4 @@
-Last updated 2026-11-22 00:13 by the referee of X40 (Claude Opus 5.5)
+Last updated 2026-11-22 01:21 by the referee of M65 (Claude Opus 5.5)
 
 # Knowledge reviews
 
@@ -275,3 +275,15 @@ By the referee of X40 (`swarm/X40/REVIEW.md`, Knowledge changes). One row per en
 | K71 | M | rewritten (Lesson, Scope, Evidence, Reopen if, index line) | transport on the actual stage-9 cover examined: closure excludes no smooth sheet, the jump persists on an actual arc, F5 is no single residue (X40 REVIEW verdicts 1, 6, 7, 11) |
 | K6 | M | rewritten (Lesson, Scope, Evidence, index line) | Theorem 1 needs (AX) only on the jets of the analytic solution: any finite stage per part and point, or the analytic version (X40 REVIEW verdict 13, ACCEPTED as an implication) |
 | attempts.md | A | (AX)(i): statement paragraph rewritten (finite stages serve), X40 line appended, "Leads" rewritten (I20 tried; I26, I27) | X40 refereed |
+
+## Review of M65 (22 Nov)
+
+By the referee of M65 (`swarm/M65/REVIEW.md`, Knowledge changes). One row per entry touched.
+
+| Entry | File | Action | Reason |
+|---|---|---|---|
+| K66 | M | rewritten (title, Lesson, Scope, Evidence, Reopen if, index line) | M65: inside D_ell E_T(R) is not empty and two triples of stage-10 rows have real common zeros (certified, M65 REVIEW verdicts 2, 4, 5); "(R_A) over R open" was out of date; reality enters Theorem 1 only through the scope (verdict 1) |
+| K6 | M | rewritten (Lesson, Scope, Evidence, index line) | Theorem 1 needs (AX) only where the flux Hessian at the crossing is definite: (i) on D_ell, (ii) on g (g - 4h) > 0 (M65 REVIEW verdict 1, ACCEPTED) |
+| K8 | M | rewritten (Scope, Evidence, index line) | not seen for (AX)(i): its loci are real planes, its sub-systems have real points (M65 verdict 8, heuristic) |
+| K46 | T | rewritten (two bullets, Scope, Evidence, index line; pitfall line "Numerics") | M65: second model by a parametric Krawczyk with exact invariants (verdict 5); arb balls and Python's max / <, Jacobian errors seen as linear Newton convergence, trackers with per-coordinate relative scales (result.md Sec. 5, 10) |
+| attempts.md | A | (AX)(i): statement paragraph (D_ell), M56 line (E_T(R) clause), M65 line appended, "Leads" rewritten (I24 costed; I28-I30; U4 in part, U14, U15) | M65 refereed |

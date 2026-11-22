@@ -1,4 +1,4 @@
-Last updated 2026-11-22 00:13 by the referee of X40 (Claude Opus 5.5)
+Last updated 2026-11-22 01:21 by the referee of M65 (Claude Opus 5.5)
 
 # Knowledge base: index (read by every agent at start)
 
@@ -83,7 +83,8 @@ superseded them, the commit that still holds the text); every index line states 
 - Numerics: float64 at real invariant stage-9 jets gives wrong ranks and spurious sign changes (coefficients up to
   3e100); rounded arb midpoints broke rank identities; a pseudo-arclength tracker jumped sheets near folds; a stall or
   a least-squares "floor" read as an obstruction was withdrawn about ten times (check the Jacobian spectrum,
-  calibrate). Only certificates count. K46, K24.
+  calibrate); Python's max() and < do not order arb balls; a Jacobian error shows as linear Newton convergence and a
+  failing Krawczyk at a correct zero (test J against central differences). Only certificates count. K46, K24.
 
 ## Mathematics (`mathematics.md`)
 
@@ -97,12 +98,13 @@ superseded them, the commit that still holds the text); every index line states 
   M37; proved, computer-assisted): plan stage >= 10.
 - K6 [AX] Lemma F: the crossing of axis and symmetry line turns line statements into ONE pointwise statement
   (stellarator-symmetric; W-zeros of order <= 5; with pressure (i), (ii-a) at stage 11); Theorem 1 needs it only on
-  the jets of the analytic solution: any finite stage per part and point serves, or the analytic version (X40 REVIEW).
+  the jets of the analytic solution: any finite stage per part and point serves, or the analytic version (X40 REVIEW),
+  and only where the flux Hessian at the crossing is definite: (i) on D_ell, (ii) on g (g - 4h) > 0 (M65 REVIEW).
 - K7 [AX] Stage-L statements fail at exceptional parameters (finite sets, curves, almost a line with pressure) where
   stage L+1 holds everywhere tested: plan L+1 (mod p; pattern heuristic; an expected-dimension count says why stage
   10 is the first with excess, not why it is empty, M64).
 - K8 [real] Exceptional loci often have no real points (M18-M26, X23): a non-unit ideal is no counterexample; plan the
-  real step.
+  real step (not seen for (AX)(i): K66).
 - K9 [GB] Counts of conditions against unknowns were wrong >= 8 times (rounds 1-7): compute the rank on the stratum;
   for the (AX) line system count z-type rows (labels overcount by the T-D syzygy) minus unit pivots recounted on the
   stratum (`swarm/M64/strata.py`, seconds; M64).
@@ -126,8 +128,8 @@ superseded them, the commit that still holds the text); every index line states 
   weighted); lines are cheap; the cost is the second parameter. Do not brief a cluster run of the full system or of a
   plane calibration (M51's referee). CORE10's split charts not tried on the cluster; (ii-a)'s split core closed its
   special chart, not its generic one (K18). One plane (h0 = 3, stage 11) was decided mod p by certificates (K67, X38).
-- K66 [AX][real] (AX)(i) over R: det S takes both signs on real invariant stage-9 jets (certified): no sign statement
-  gives (i); (R_A) over R open with no route.
+- K66 [AX][real] (AX)(i) over R: no real mechanism inside D_ell: det S changes sign, E_T(R) is not empty, two triples
+  of stage-10 rows vanish at real points (certified); reality enters Theorem 1 only through the scope D_ell.
 - K71 [AX] The invariant stage-10 obstruction is five explicit functions on the stage-9 cover (M63), the whole tower is
   explicit at every stage and finitely generated off h = s (X39; exact, h g != 0); none is a unit, generator counts
   bound no deciding stage; off the crossing every smooth sheet continues and the image jump persists on an actual arc
@@ -176,7 +178,8 @@ superseded them, the commit that still holds the text); every index line states 
 - K44 [msolve] msolve 0.11 `-S` does not saturate (pitfalls above).
 - K45 [AX] A solution "point" of a reduced jet model can be an affine family (pitfalls above); at invariant stage 9:
   four level-8 directions of ker T_9 and one level-7 direction (M63, exact).
-- K46 [num][real] Real invariant stage-9 jets: exact Q-models at multiprecision points, Krawczyk at 2000 bits (M56).
+- K46 [num][real] Real invariant stage-9 jets: exact Q-models at multiprecision points, Krawczyk at 2000 bits (M56);
+  a second model by a parametric Krawczyk with exact invariants matched (M65).
 - K47 [num] A large root is not an escaping root: follow one root across >= 3 eps (M42, M43, M46).
 - K49 [num] Periodic linear problems: monodromy of the index-reduced ODE; find the codimension of kernels (M45).
 - K53 [AX][cert] Escape to a boundary point uniformly in p by one embedded length L(p) >= L(p0); no weights; cleared

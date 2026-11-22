@@ -1,0 +1,10 @@
+Newton (mpmath, 1600 bits) at the stored E_T parameters: 6 iterations, last relative step 1.48e-474; 10.8s
+parametric Krawczyk (P: relative radius 2^-480; X: 2^-400): PASS, max |K - m| / r = 1.74e-14; 13.8s
+x = (21.02560935479051059166977, -27.39947948367457693124515, -4.501868547023348643483022, -11.74213728700686214494038, -11.26677068063405552134391)
+nr2 - q/2 = -1.311e-361,  ni2 + r/2 = 3.9336e-361  (q, r exact from the Q-model at the stored jet; relative: 1.46e-362, 1.75e-362)
+   core[8] over X x P: sign + (certified iff not 0?), log10 |f| / f_abs = -7.5
+   core[5] over X x P: sign + (certified iff not 0?), log10 |f| / f_abs = -8.6
+   core[9] over X x P: sign - (certified iff not 0?), log10 |f| / f_abs = -9.4
+   core[6] over X x P: sign + (certified iff not 0?), log10 |f| / f_abs = -10.9
+   core[17] over X x P: sign + (certified iff not 0?), log10 |f| / f_abs = -10.9
+total 22.0s
