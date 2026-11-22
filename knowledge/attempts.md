@@ -1,4 +1,4 @@
-Last updated 2026-11-21 20:33 by the referee of X38 (Claude Opus 5.5)
+Last updated 2026-11-22 00:15 by the referee of X40 (Claude Opus 5.5)
 
 # Knowledge base: ledger of attempts per open statement
 
@@ -17,7 +17,9 @@ Append a line per new attempt; rewrite a line when its outcome changes.
 
 Statement: no invariant stage-10 jet with s0 != 0 ([[73f54d5f|(AX)(i)]], [[8fed9423|Q2. Proof of (AX)]]). Proved:
 one point p0 = (1, -2, 3/2) over Q (M43) and generic validity (outside a non-explicit proper closed Z; M42-M50).
-Open: all parameters, the guard locus h0 = 0, anything over Q beyond p0.
+Open: all parameters, the guard locus h0 = 0, anything over Q beyond p0. Theorem 1 needs (i) only at some finite
+stage at each parameter point ([[f785685f|(AX)(i) at finite stages]], [[c288533e|Theorem 1]]; X40
+REVIEW verdict 13): stage-11 and stage-12 results count, and stages combine across regions.
 
 - M25, M27 (rounds 4-5): (i) on 34 slices (30 + 4; CLAIM mod p). referee_round3 M27.
 - M25 AX, M27 AXP1, AXm2h (submitted rounds 4-5, ran in round 7): unsplit symbolic Gröbner runs (M25's line variables;
@@ -89,6 +91,14 @@ Open: all parameters, the guard locus h0 = 0, anything over Q beyond p0.
   plane h0 = 3 (X38)]], CLAIM; one exporter chain); the lines g0 = 6, -12 at stage 10 ([[7773d0ac|(AX)(i) on the lines
   (3, 6, t), (3, -12, t) (X38)]]). Scope: h0 = 3, stage 11, two primes; not stage 10 on the plane, not other planes,
   not Q. K65, K67; `swarm/X38/REVIEW.md`.
+- X40 (round 9): I20, the obstruction off the crossing: the pointwise stage-9 varieties at a0 != 0 with (h0, g0, s0)
+  frozen and their limit a0 -> 0 (full-jet closure, actual arcs, bounded-input images, the affine source).
+  Stopped: at a smooth crossing fibre every sheet is a bounded limit of regular stage-9 jets
+  ([[e6dbe69f|Bounded stage-9 continuation at smooth crossing fibres (X40)]], proved), so closure excludes nothing;
+  the image jump (U11) persists on an actual arc, the bounded-input image is smaller (Smith torsion 1, 2), the affine
+  source is nonzero in the common quotient, F5 is no single residue; the contact derivative restates the five
+  functions (K71). Scope: (3, 5, 7) and four special-plane points mod 65521, one arc (CLAIM); h0 = 0, s0 = 0 not
+  covered. K72; `swarm/X40/REVIEW.md`.
 - Guard locus h0 = 0: AXh0 (M27, ran in round 7, stage 10, 65521): no answer in 22 h at 70 GB; M31 H9 (stage 9 on
   h0 = 0, 65521 only): H9i timeout at 5 h 33 min, 68 GB, the (ii-a) parts OOM-killed at 128 GB; M51's h0 = 0 core (41
   equations in 12 unknowns): degree-12 wall at 3 GB; census only (M41). s0 = -2h0, g0 = 8h0, 16h0 + g0 = 0 are not
@@ -98,9 +108,10 @@ Open: all parameters, the guard locus h0 = 0, anything over Q beyond p0.
   the symmetry line; tried by X39, no smaller form), I2 (stage-10 polynomials in the stage-9 algebra; partly
   explored), I3 (tangent cone along the symmetric family), I4 (generic fibre plus special lines; tried by X38: one
   plane at stage 11 mod p), I25 (X38's route on further planes), I5 (stage-9 criterion with a small failure set), I6
-  (M60's (R1)-(R3)), I20 (transport on the stage-9 cover), I23 (h0 = 0 through its stage-7/8 functions), I24 (census
-  of triples and quadruples of the five stage-10 functions); ledger U4, U5, U7, U9-U13 (U1 explained by M63; U3 for
-  CORE10 and U6 by M64).
+  (M60's (R1)-(R3)), I20 (transport on the stage-9 cover; tried by X40, no route), I26 (the prescribed contact
+  derivative with the affine source kept), I27 (closure at singular fibres), I23 (h0 = 0 through its stage-7/8
+  functions), I24 (census of triples and quadruples of the five stage-10 functions); ledger U4, U5, U7, U9-U13 (U1
+  explained by M63; U3 for CORE10 and U6 by M64).
 
 ## (AX)(ii-a) first target (no stage-10 jet with nr2 != 0), mod p and over Q
 

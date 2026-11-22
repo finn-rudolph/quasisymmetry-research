@@ -1,4 +1,4 @@
-Last updated 2026-11-21 20:32 by the referee of X38 (Claude Opus 5.5)
+Last updated 2026-11-22 00:15 by the referee of X40 (Claude Opus 5.5)
 
 # Knowledge base: mathematics (approaches and their limits)
 
@@ -189,14 +189,19 @@ Rewrite an entry when its lesson changes; do not append updates.
 - Lesson: Where the axis crosses a symmetry line the line ODEs have a regular singular point; its indicial analysis
   replaced statements on whole lines with many parameters by ONE pointwise statement with fewer parameters. The most
   productive structural step of rounds 5-7; it carried over to zeros of W on the line and to pressure (same indicial
-  factors). When a statement on a curve has too many parameters, look for such a point first.
-- Scope: stellarator-symmetric case only (needs the line and its parity). With pressure the profile tails add unknowns:
+  factors). When a statement on a curve has too many parameters, look for such a point first. The pointwise
+  statement is applied only to the jets of the analytic solution: any finite stage serves, chosen per part and per
+  parameter point, and so does the analytic version ([[c288533e|Theorem 1]]); plan stage 11 or 12
+  where it is cheaper (K7), and combine stages across regions.
+- Scope: stellarator-symmetric case only (needs the line and its parity). The finite-stage reading was checked for
+  Theorem 1 (M27 Theorem A), not written out for Theorems A0, A_p. With pressure the profile tails add unknowns:
   (AX_p) is stated at stage 11 for (i) and (ii-a) (M35 REVIEW); (ii-b) and chart B of (ii-a) are decided at stage 10
   on whole (c0, p0)-planes at fixed (h^, g0) (M47, CLAIM mod p; K61). Not covered: zero order M >= 6, h(x0) = 0
   with M >= 2, g == 0 near x0; a statement for all M is impossible (helicoid fields, M34).
-- Evidence: proved in outline (indicial tables machine-checked). Source: M25, M27, M34, M35 `theorem.md`;
-  referee_round3 M27, M34; `swarm/M35/REVIEW.md`;
-  added 2026-11-18 (extraction from rounds 1-7); rewritten 2026-11-20 by the round-8 knowledge review
+- Evidence: proved in outline (indicial tables machine-checked; the finite-stage reading ACCEPTED as an implication,
+  X40 REVIEW verdict 13). Source: M25, M27, M34, M35 `theorem.md`; referee_round3 M27, M34; `swarm/M35/REVIEW.md`;
+  `swarm/X40/REVIEW.md`; added 2026-11-18 (extraction from rounds 1-7); rewritten 2026-11-20 by the round-8
+  knowledge review, 2026-11-22 by the referee of X40
 
 ### K63. (AX)(i) for all parameters by direct F4 on CORE10: planes are the wall
 - Lesson: No plane of (AX)(i) fits in 3 GB in any direct-F4 form tried, while lines are cheap. With Q the non-monomial
@@ -249,22 +254,30 @@ Rewrite an entry when its lesson changes; do not append updates.
   constant-coefficient operators off h = s and not on h = s ([[97381efd|Finite generation of the frozen obstruction
   tower, and its failure on h = s (X39)]]). None of this decides (i): lifts at a frozen jet omit the affine source and
   the motion of the image (which jumps at a = 0, X39 REVIEW verdict 13), and a generator count bounds no deciding
-  stage (t' = 1 with t^N = 0 fails only at order N): no Cartan-Kuranishi explanation of U2 from such counts. Use the
+  stage (t' = 1 with t^N = 0 fails only at order N): no Cartan-Kuranishi explanation of U2 from such counts. Off the
+  crossing (X40) the transport does not help either: at a smooth crossing fibre every sheet is a bounded limit of
+  stage-9 jets with a != 0 ([[e6dbe69f|Bounded stage-9 continuation at smooth crossing fibres (X40)]]; K72), so
+  closure excludes nothing; the image jump survives on an actual stage-9 arc, with Smith torsion that output
+  saturation hides; the actual affine source is nonzero in the common quotient, and F5 is no single residue there;
+  the contact derivative of the level-5 functions is again stage 10. Use the
   structure for meaning, small necessary subsystems ((ii-a): five constant-coefficient functionals at every s = 0 jet)
   and counts, not as a decision route. Tools: columns at one stage in seconds (`swarm/M63/review/ref_engine.py`); all
   stages at once with the degree symbolic (`swarm/X39/allstage_symbolic.py`, 9 s); image and fibre together without
   naming directions (`swarm/X39/review/ref_pooled.py`, exact to L = 31 in seconds).
 - Scope: invariant jets at the crossing; M63: stages 9-11, h g s != 0 (s = 0: off Omega_0 = 0); X39: every L >= 9,
   h g != 0 (h = 0 not covered), one frozen low jet (sliding fibres over fixed levels <= L-4); the census only at 43 and
-  47 (CLAIM); the jump at a = 0 on three sample families (CLAIM). Not examined: the odd sector and general axis jets,
-  pressure, the redundancy of CORE10's 14 rows (Lq, Lq'), transport on the actual stage-9 cover.
+  47 (CLAIM); the jump at a = 0 on three sample families and one actual stage-9 arc at (3, 5, 7) mod 65521 (CLAIM);
+  X40's closure at fixed (h, g, s), five reduced fibres mod 65521. Not examined: the odd sector and general axis jets,
+  pressure, the redundancy of CORE10's 14 rows (Lq, Lq'), the prescribed contact derivative with the affine source
+  kept (I26), closure at singular fibres (s = 0, h = 0; I27).
 - Evidence: exact (identities over Q, three engines: M63 REVIEW verdicts 4-7; degree-symbolic identity plus an
-  independent pooled engine: X39 REVIEW verdicts 1-6); CLAIM (census, engine matches; M63 verdicts 8-11; X39 verdict
-  13). Source: `swarm/M63/REVIEW.md`, `swarm/X39/REVIEW.md`; added 2026-11-21 by the referee of M63, rewritten
-  2026-11-21 by the referee of X39
+  independent pooled engine: X39 REVIEW verdicts 1-6); proved (X40's closure lemma, X40 REVIEW verdict 1); CLAIM
+  (census, engine matches; M63 verdicts 8-11; X39 verdict 13; X40 verdicts 2, 6, 7). Source: `swarm/M63/REVIEW.md`,
+  `swarm/X39/REVIEW.md`, `swarm/X40/REVIEW.md`; added 2026-11-21 by the referee of M63, rewritten 2026-11-21 by the
+  referee of X39, 2026-11-22 by the referee of X40
 - Reopen if: a relation among the five functions on the cover; a grading from the (transversal degree, z-exponent)
-  structure that lowers the elimination degree on planes (`rounds/R9/IDEAS.md` I18); a transport of the obstruction
-  that keeps the stage-9 equations and survives a = 0 (`rounds/R9/IDEAS.md` I20).
+  structure that lowers the elimination degree on planes (`rounds/R9/IDEAS.md` I18); a source-preserving contact
+  computation that isolates F5 off the crossing (I26), or a closure exclusion at a singular fibre (I27).
 
 ## Constructions, closed lines, near-axis
 

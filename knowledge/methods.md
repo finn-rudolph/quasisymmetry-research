@@ -1,4 +1,4 @@
-Last updated 2026-11-21 20:32 by the referee of X38 (Claude Opus 5.5)
+Last updated 2026-11-22 00:13 by the referee of X40 (Claude Opus 5.5)
 
 # Knowledge base: methods and tools
 
@@ -505,6 +505,26 @@ header. msolve usage: `rules/LANE.md`; cluster operations: `rules/CLUSTER.md`; l
 - Evidence: numerical (msolve roots, 60-digit Newton by the referee). Source: M43 `esc_num.py`, `esc_match.py`,
   `REVIEW.md`; `swarm/M46/REVIEW.md`;
   added 2026-11-19 by the referee of M43; rewritten 2026-11-20 by the round-8 knowledge review
+
+### K72. Degenerating jet families: count local generators, do not saturate; bounded inputs, not saturated images
+- Lesson: To decide whether a solution at a special parameter (a0 = 0, the crossing) is a limit of solutions at
+  a0 != 0 with all coordinates bounded, bound the number of local generators of the ideal uniformly near a0 = 0 and
+  test the special fibre for smoothness of the expected dimension; then the family is smooth over a0 and every such
+  point continues (formally, and analytically over R or C). For invariant stage-9 jets the T-D syzygy gives 28 T rows
+  and 9 D rows, 37 generators in 43 coordinates, and a reduced finite crossing algebra in shape position certifies
+  every sheet in seconds ([[e6dbe69f|Bounded stage-9 continuation at smooth crossing fibres (X40)]]). Global
+  saturation by a0 did not fit in 3 GB at stage 9 and answers only the projected question; an a0-adic division in
+  projected coordinates (h2, k3 on the regular chart, g5, k6 at the crossing) is a chart artefact, not a singular
+  family. For limits of obstruction images along a family, compute the image of the bounded input lattice (kernel
+  saturated in the input; Smith form for an affine source), not the output-saturated limit: they differ by torsion
+  (ranks 5 against 7, Smith orders 1, 2, on X39's family and on an actual arc).
+- Scope: stage 9 at fixed (h0, g0, s0) (a frozen slice, not the re-centring of a solution, which moves h, g, s and
+  obeys the contact identities); five reduced fibres mod 65521; one actual arc. Gives no exclusion at smooth fibres
+  (every sheet continues; K71); not tested at singular fibres (s0 = 0, h0 = 0, nonreduced), where a failed Jacobian
+  test is no exclusion. A dimension count alone does not suffice (a^2 = 0 has a smooth reduced special fibre).
+- Evidence: proved (the lemma, ACCEPTED; the lattice lemma, ACCEPTED); CLAIM mod 65521 (the fibres, two solvers; the
+  arc, one engine). Source: `swarm/X40/closure_audit.md`, `moving_analysis.md`, `actual_arc.md`, `REVIEW.md` (verdicts
+  1-6); added 2026-11-22 by the referee of X40
 
 ## Censuses and sampling
 

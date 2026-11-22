@@ -1,4 +1,4 @@
-Last updated 2026-11-21 20:41 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-22 00:15 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -30,16 +30,13 @@ full `render`); lessons: `knowledge/INDEX.md`; round 8's record: `rounds/R8/RESU
   identity for the (AX0) pipelines, Opus, short). The user asked whether the X38 plane decides (i): no (one plane,
   stage 11, mod p; no route to all parameters); recommended letting the running steps finish, no all-parameter
   campaign on this route.
-- X38 refereed and committed (1ace8ba): plane h0 = 3 at stage 11 CLAIM (97c10cc1, deliberately not part of the
-  stage-10 fact 73f54d5f). Open: whether Theorem 1 accepts (AX) at any finite stage (M60's brief reading, not a
-  refereed fact) and the analytic version: X40 is asked to check it; record it after X40's referee. The six reduce logs
-  `out/X38/log/red_*.out` still to copy into `rounds/R9/cluster_out/X38_plane_closure/` (cluster_out.py with the
-  reduce job IDs 29954544, 29954581, 29954583, 29954585, 29954587, 29954603) when the login is back (dropped ~20:30).
+- X38 refereed and committed (1ace8ba); its reduce logs copied into the record.
 - X39 and M64 refereed and committed (0c4cf23). M61/IIA10W running (65519: 4 h 47 at 18:03, 36.9 GB; 65521 restarted
   14:40; caps about 12:40 and 14:00 on 22 Nov); watcher running (`WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3|
   M41-CEN3| X38-'`).
-- X40 ended 20:40 (one turn, result.md; stop judged justified, not resumed); its referee (Opus xhigh, cores 4-7)
-  runs since 20:41 and also rules on whether Theorem 1 accepts (AX) at any finite stage / the analytic version.
+- X40 refereed and committed: Theorem 1 accepts (AX) at any finite stage and its analytic version (c288533e
+  supersedes 80cae07b; 71997388, f785685f; X38's stage-11 plane counts). Restriction to elliptic crossings waits for
+  M65's referee.
 - M65 ((AX)(i) over R: elliptic scope g(g - 4h + 4s) > 0 to verify first; Fable max, cores 12-15) and X40 (obstruction
   off the crossing, Fuchsian degeneration in a0; the analytic version (AX)(i)^an; Astra ultra, cores 4-7) launched
   20:12 on the user's go. Next free IDs: M66, X41 (codex_lane.sh accepts X1..X40: extend its list before X41). Still

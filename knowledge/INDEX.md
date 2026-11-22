@@ -1,4 +1,4 @@
-Last updated 2026-11-21 20:32 by the referee of X38 (Claude Opus 5.5)
+Last updated 2026-11-22 00:13 by the referee of X40 (Claude Opus 5.5)
 
 # Knowledge base: index (read by every agent at start)
 
@@ -23,7 +23,7 @@ Entry format in the topic files (omit "Reopen if" when it does not apply):
     - Reopen if: <what would make the approach worth trying again>
 
 Rules: rewrite, do not append (no "Update" bullets; history is in git); change the index line with the entry; a new
-entry only when none fits (next free K72); superseded entries are deleted, with a row in `review_log.md` (reason, what
+entry only when none fits (next free K73); superseded entries are deleted, with a row in `review_log.md` (reason, what
 superseded them, the commit that still holds the text); every index line states its scope. Tags: [AX] (AX)-family incl.
 (AX0), (AX_p); [Q5] general case; [sym]; [W] closed lines; [constr]; [real]; [pressure]; [GB] Gröbner/F4; [msolve];
 [cert] over Q; [num]; [census]; [engine] second engines; [cluster]; [tool]; [brief]; [review]; [git].
@@ -96,7 +96,8 @@ superseded them, the commit that still holds the text); every index line states 
 - K5 [AX] General vacuum case: at axis points without symmetry no pointwise statement at stage <= 9 holds (M36,
   M37; proved, computer-assisted): plan stage >= 10.
 - K6 [AX] Lemma F: the crossing of axis and symmetry line turns line statements into ONE pointwise statement
-  (stellarator-symmetric; W-zeros of order <= 5; with pressure (i), (ii-a) at stage 11).
+  (stellarator-symmetric; W-zeros of order <= 5; with pressure (i), (ii-a) at stage 11); Theorem 1 needs it only on
+  the jets of the analytic solution: any finite stage per part and point serves, or the analytic version (X40 REVIEW).
 - K7 [AX] Stage-L statements fail at exceptional parameters (finite sets, curves, almost a line with pressure) where
   stage L+1 holds everywhere tested: plan L+1 (mod p; pattern heuristic; an expected-dimension count says why stage
   10 is the first with excess, not why it is empty, M64).
@@ -129,7 +130,8 @@ superseded them, the commit that still holds the text); every index line states 
   gives (i); (R_A) over R open with no route.
 - K71 [AX] The invariant stage-10 obstruction is five explicit functions on the stage-9 cover (M63), the whole tower is
   explicit at every stage and finitely generated off h = s (X39; exact, h g != 0); none is a unit, generator counts
-  bound no deciding stage: meaning and counts, no route to (i).
+  bound no deciding stage; off the crossing every smooth sheet continues and the image jump persists on an actual arc
+  (X40): meaning and counts, no route to (i).
 
 ## Methods and tools (`methods.md`)
 
@@ -200,6 +202,9 @@ superseded them, the commit that still holds the text); every index line states 
   resultants + a fibre bound + F4 on the residual curve (X38, (AX)(i) on h0 = 3, ~100 core-h); three parameters: no
   method yet.
 - K70 [msolve][GB] Weighted F4 by Kummer substitution (sound): (AX)(i) lines in seconds where DRL died; planes not.
+- K72 [AX][GB] Is a special-parameter jet a bounded limit of regular ones? Count local generators (syzygy: 37 in 43 at
+  stage 9) and test the special fibre for smoothness, do not saturate; for limits of images use the bounded input
+  lattice and Smith torsion, not output saturation (X40; stage 9, frozen (h, g, s), five fibres and one arc mod p).
 
 ## Process (`process.md`)
 

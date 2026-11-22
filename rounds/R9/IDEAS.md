@@ -1,4 +1,4 @@
-Last updated 2026-11-21 20:33 by the referee of X38 (Claude Opus 5.5)
+Last updated 2026-11-22 00:13 by the referee of X40 (Claude Opus 5.5)
 
 # Round 9: ideas and unexplained regularities
 
@@ -166,7 +166,11 @@ had no IDEAS.md: ideas it raised and did not follow up, and observations it coul
   regular chart approaching a = 0) and the affine source, and ask whether the jump survives there; a transport that
   stays regular through a = 0 on the cover would be a new route to (i).
 - First test: none known (X39 found none; a real stage-9 family through the crossing is not at hand).
-- State: open.
+- State: tried by X40: did not work as a route to (i), partly as explanation: at a smooth crossing fibre every sheet
+  is a bounded limit of regular stage-9 jets (proved), so closure excludes nothing; the jump persists on an actual
+  stage-9 arc with Smith torsion, the affine source is nonzero in the common quotient, F5 is no single residue, and
+  the contact derivative restates the five functions (CLAIM, one arc mod 65521). Next: I26, I27. Details
+  `swarm/X40/result.md`, `swarm/X40/REVIEW.md` (verdicts 1-7, 11).
 
 ### I21. The potential E as an exporter (source: `swarm/M64/result.md` Sec. 9, J4; `swarm/M64/REVIEW.md`)
 
@@ -213,6 +217,29 @@ had no IDEAS.md: ideas it raised and did not follow up, and observations it coul
   denominators share the two roots predicted by either extension in U13? (b) one vertical-line sample of CORE10 at
   stage 10 on h0 = 3 for the cost law; (d) e50 or CORE10 at stage 10 on the parametrised conic with heavier Kummer
   weights, one run of at most 30 min.
+- State: open.
+
+### I26. The prescribed contact derivative on the smooth stage-9 family (source: `swarm/X40/result.md` Sec. 7 item 4; `swarm/X40/REVIEW.md`)
+
+- Idea: X40 computed the stage-10 image and the affine source along a frozen-(h, g, s) arc in two different fibre
+  cuts (fixed Cartesian low 4-jet; fixed five line coordinates) but not along the re-centring direction. Identify the
+  two cuts with their affine sources through M64's dictionary (with its a-derivative and the eliminated
+  reconstruction terms), then impose the contact tangent D_tau f_j = f_(j+1) - (w + j) k1 f_j (h, g, s moving) on the
+  smooth family of [[e6dbe69f|Bounded stage-9 continuation at smooth crossing fibres (X40)]], and read off which
+  a-order carries M63's F5 (with Omega).
+- First test: at X40's rational sheet ((3, 5, 7) mod 65521), finite-series blocks with `swarm/X40/arc_linear.py`
+  through a^3 (lower pivots 1, 3 and output orders 1, 2 fix the precision needed), minutes.
+- State: open.
+
+### I27. Full-jet closure at singular crossing fibres (source: `swarm/X40/result.md` Sec. 7 item 5; `swarm/X40/REVIEW.md` verdict 2)
+
+- Idea: X40's closure lemma makes every sheet of a smooth crossing fibre a bounded limit of regular stage-9 jets; only
+  at singular fibres (s0 = 0 with its symmetric excess component, h0 = 0, nonreduced fibres such as the degenerate
+  fibres of U8) can the closure of the regular locus (with h, g, s varying) cut out a proper subset and give a new
+  necessary condition. A failed Jacobian test there is no exclusion: it needs a local deformation analysis.
+- First test: the Jacobian rank of the 56 raw rows (`swarm/X40/full_jet_arc.py` adapted to the point, seconds) at a
+  rational point of M52's 338 non-symmetric stage-9 jets on s0 = 0 and at a sheet of a nonreduced fibre of the M63
+  census; rank 37 there means the point continues and the route is empty at it.
 - State: open.
 
 ## Unexplained regularities (ledger)
@@ -341,7 +368,10 @@ had no IDEAS.md: ideas it raised and did not follow up, and observations it coul
 - Observation: at invariant crossing jets with h g s != 0, on 5h + 4s = 0 every d_x, d_xx and d_yy lift of the
   frozen obstruction tower transfers and M63's l5 is a d_x-lift (exact, every stage; [[7ba570a5|Line and axis lifts of
   the frozen obstruction tower (X39)]]). The plane is no CORE10 guard and none of M31's four stage-9 drop planes; its
-  rewriting 9 zeta' = 5 R_d is no meaning (X39 REVIEW, Errors 2). The image jump at a = 0 persists there (U11).
+  rewriting 9 zeta' = 5 R_d is no meaning (X39 REVIEW, Errors 2). The image jump at a = 0 persists there (U11). X40:
+  no resonance of the level-1/3 correction block at any stage (determinant (m+2)(m+1)^2/2, exact), and at (4, 3, -5)
+  mod 65521 the crossing fibre is reduced with 536 sheets, all in the bounded a-closure (CLAIM; X40 REVIEW verdicts 2,
+  8): not special for the stage-9 cover at that point.
 - Why it matters: if the plane is special for the nonlinear stage-9 cover, it is an exceptional locus of (i) to watch
   (K7); if not, frozen transfer is blind to the nonlinear structure.
 - State: unexplained.
@@ -352,7 +382,9 @@ had no IDEAS.md: ideas it raised and did not follow up, and observations it coul
   [[322e3b60|The h0 = s0 escape goes to the cusp z5 (M46 Prop. 5)]]); at the crossing it is where the transverse flux
   Hessian is scalar (circular quadratic section), and where the frozen obstruction tower stops being finitely
   generated over constant-coefficient operators (proved, [[97381efd|Finite generation of the frozen obstruction tower,
-  and its failure on h = s (X39)]]).
+  and its failure on h = s (X39)]]). X40: on h = s the crossing is transverse (a'(0) = g/2), the level-1/3 block has
+  no resonance, and at (3, 5, 3) mod 65521 all 535 finite sheets are reduced and in the bounded a-closure (CLAIM): the
+  escape is a degeneration at infinity, not in a (X40 REVIEW verdicts 2, 8, 10).
 - Why it matters: a causal link would explain the escape geometrically and might predict the other drop planes
   (4h0 + 5g0 = 0, g0 = 2h0, 2h0 + s0 = 0) from the structure of the tower.
 - State: unexplained.
@@ -362,11 +394,17 @@ had no IDEAS.md: ideas it raised and did not follow up, and observations it coul
 - Observation: on rational families of compatible invariant line 4-jets through the crossing (u0 = (0, a, 1)), the
   limit as a -> 0 of the stage-9 and stage-10 obstruction images (rank 7) has the zero-strain z-type part
   span(z R_(m+2), z x^(m+2), z r R_m, z^2 S_(m+1)) also for s != 0, while the crossing image is X39's CF (union rank 8);
-  at s = 0 the two agree (exact over Q(a) at (2,3,5), L = 9, 10, and (4,3,-5), L = 10; CLAIM).
+  at s = 0 the two agree (exact over Q(a) at (2,3,5), L = 9, 10, and (4,3,-5), L = 10; CLAIM). X40: the same jump
+  (crossing 7, limit 7, union 8, limit = the zero-strain coordinate image at s = 7) on an actual stage-9 arc with all
+  stage-9 equations imposed ((3, 5, 7) mod 65521, one sheet; CLAIM). The output-saturated limit is not what bounded
+  inputs reach: the bounded-input image has rank 5, the map has Smith orders 1, 2 (also on X39's (2,3,5) family), and
+  the lower block has pivots of orders 1, 3; their relation to the regular chart's a, a^2 pivots is not explained.
+  The affine source is not strain-blind (nonzero in the common quotient). X40 REVIEW verdicts 4-7.
 - Why it matters: in the limit from the regular line chart the strain-dependent fifth functional (with Omega) is
   invisible; the information that decides (i) then sits in the jump at a = 0, which any line-ODE or transport argument
-  must treat explicitly (I20).
-- State: unexplained (three sample families; general parameters and L = 11 not computed).
+  must treat explicitly (I20, I26).
+- State: unexplained (survives on actual stage-9 jets; why the saturated limit is the zero-strain image, and what the
+  Smith orders mean, are open; general parameters and L = 11 not computed).
 
 ### U12. Five free low unknowns against five level-5 equations (source: `swarm/M64/result.md` Sec. 6.3, 9; `swarm/M64/REVIEW.md` verdict 11)
 

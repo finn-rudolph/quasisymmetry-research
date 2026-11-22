@@ -1,4 +1,4 @@
-Last updated 2026-11-21 20:33 by the referee of X38 (Claude Opus 5.5)
+Last updated 2026-11-22 00:13 by the referee of X40 (Claude Opus 5.5)
 
 # Knowledge reviews
 
@@ -265,3 +265,13 @@ By the referee of X38 (`swarm/X38/REVIEW.md`, Knowledge changes). One row per en
 | K31 | T | rewritten (one bullet, Evidence, index line) | the workstation suspends: X38's "clock discrepancy" was a 32-min suspend (REVIEW, Errors 1; journalctl) |
 | attempts.md | A | appended ((AX)(i): X38 line) and rewritten ((AX)(i) "Not tried" and "Leads": I4 tried, I25, U13) | X38 refereed |
 
+## Review of X40 (22 Nov)
+
+By the referee of X40 (`swarm/X40/REVIEW.md`, Knowledge changes). One row per entry touched.
+
+| Entry | File | Action | Reason |
+|---|---|---|---|
+| K72 | T | added (entry, index line; next free K73) | X40: closure of the degenerating stage-9 family by a 37-generator count and a smooth special fibre (lemma ACCEPTED, X40 REVIEW verdict 1; five fibres reduced mod 65521, two solvers, verdict 2); bounded-input against output-saturated images (lattice lemma ACCEPTED, verdict 4; samples CLAIM, verdicts 5-6). No existing entry covers degenerations in a parameter |
+| K71 | M | rewritten (Lesson, Scope, Evidence, Reopen if, index line) | transport on the actual stage-9 cover examined: closure excludes no smooth sheet, the jump persists on an actual arc, F5 is no single residue (X40 REVIEW verdicts 1, 6, 7, 11) |
+| K6 | M | rewritten (Lesson, Scope, Evidence, index line) | Theorem 1 needs (AX) only on the jets of the analytic solution: any finite stage per part and point, or the analytic version (X40 REVIEW verdict 13, ACCEPTED as an implication) |
+| attempts.md | A | (AX)(i): statement paragraph rewritten (finite stages serve), X40 line appended, "Leads" rewritten (I20 tried; I26, I27) | X40 refereed |

@@ -1,4 +1,4 @@
-# Last updated 2026-11-21 20:31 by the referee of X38 (Claude Opus 5.5)
+# Last updated 2026-11-22 00:14 by the referee of X40 (Claude Opus 5.5)
 # Layout of the overview rendered by `swarm/sw facts render` (sections, group order, group headings, header).
 # Groups not named here are rendered at the end of the section for the kind of their facts.
 
@@ -72,7 +72,7 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
 "(AX)" = "(AX) (the finite input of Theorem 1)"
 "(AX)(ii-b)" = "(AX)(ii-b) (stage 10; all complex (h0, g0), g0 != 0)"
 "(AX)(ii-a)" = "(AX)(ii-a) (stage 10; (h0, g0), g0 != 0)"
-"(AX)(i)" = "(AX)(i) (stage 10; no jet with s0 != 0; (h0, g0, s0))"
+"(AX)(i)" = "(AX)(i) (no jet with s0 != 0; (h0, g0, s0); stage 10 unless the title says otherwise)"
 "(AX0)" = "(AX0) (the finite input of Theorem A0)"
 "(AX0)(ii)" = "(AX0)(ii) (simple zero; stage 10; every complex h)"
 "(AX0)(i)" = "(AX0)(i) (simple zero; stage 10; (h, s, g_1))"
@@ -131,12 +131,22 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "c4655d1a",  # (AX)(ii-a) first target on 8h0 + g0 = 0
   "b99154b5",  # (AX)(ii-a) on h0 = 0 fails at stage 9 at finitely many g0
 ]
+"Theorem 1" = [
+  "c288533e",  # Theorem 1
+  "80cae07b",  # Theorem 1 at stage 10
+]
+"(AX)" = [
+  "1ca0e753",  # (AX)
+  "71997388",  # (AX) at finite stages
+  "383be15b",  # D[1,1,0] and D[0,3,0] are multiples of D[0,0,1] (M62)
+]
 "(AX)(i)" = [
   "73f54d5f",  # (AX)(i)
   "fc3ae9bc",  # (AX)(i) generic validity
   "0ffe66e9",  # (AX)(i) on the line (1, -2, t)
   "1de2d8ff",  # (AX)(i) on four lines (M60)
   "7773d0ac",  # (AX)(i) on the lines (3, 6, t), (3, -12, t) (X38)
+  "f785685f",  # (AX)(i) at finite stages
   "97c10cc1",  # (AX)(i) at stage 11 on the plane h0 = 3 (X38)
   "344bb284",  # (AX)(i) on the guard locus h0 = 0
 ]
@@ -220,6 +230,7 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "45dd7b17",  # (R_A) over R
   "322e3b60",  # The h0 = s0 escape goes to the cusp z5 (M46 Prop. 5)
   "ca81d136",  # E_10 of (AX)(i), (ii-a) has no component over Q (M41)
+  "e6dbe69f",  # Bounded stage-9 continuation at smooth crossing fibres (X40)
 ]
 "Q6-Q9" = [
   "f67de93b",  # Q6. Exceptional symmetric data

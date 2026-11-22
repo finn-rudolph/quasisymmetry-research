@@ -1,0 +1,68 @@
+Last updated 2026-11-21 20:58 by the referee of X40 (Claude Opus 5.5)
+
+Referee reruns of X40 (21 Nov, 20:46-20:57), workstation cores 4-7. Scratch copy: `git archive HEAD swarm/X40 swarm/M25
+swarm/X39 swarm/M63 swarm/M64 qslib` into the session scratch directory (plus swarm/M25/runs/stage6_real.pkl, which
+is git-ignored, copied from the working tree: sha256 d49b230d...). Python: .venv, PYTHONPATH = scratch/swarm/X40 and
+the scratch root, `ulimit -v` 3 GB, `taskset -c 4-7`. Wall times below.
+
+1. Lane scripts (commands of result.md Sec. 8, without swarm/sw; outputs compared with the committed runs/ and work/):
+   prior/t1_export.py 9 3 5 7 65521 (X40_OUT=scratch)  114 s  both exports byte-identical: sha256 b557d54f (crossing),
+                                                              0e4d1507 (a0 symbolic)
+   cover_check.py                                       21 s  LENGTH 536, shape, squarefree, factor degrees
+                                                              1,4,10,13,81,197,230 (as committed)
+   special_shapes.py                                    81 s  535 (3,5,3), 536 (4,3,-5), 536 (3,-16,7), 534 (3,5,-6):
+                                                              all CERTIFIED_REDUCED_SHAPE (as committed)
+   full_jet_arc.py 7                                    24 s  both tops: RAW_ROWS 56, RANK 37 (37 x 37 minor, all 43
+                                                              fibre columns, and with the a column); all raw residuals
+                                                              zero through a^7; untruncated engine check; JSON equal
+   arc_witness.py                                        1 s  low-4 witness verified mod a^8, both tops; JSON equal
+   arc_image.py 0                                        5 s  bounded 5, crossing 7, limit 7, cross+limit 8,
+                                                              zero_strain+limit 7 (log identical up to time stamps)
+   line_affine_export.py                                10 s  48 variables; ranks 32 / 42 / 10 / 43; JSON equal
+   line_affine_reduce.py                                 1 s  augmented 11 / 11 / 12; source nonzero at a^0 (identical)
+   bounded_image.py 2 3 5 10                           105 s  kernel 10, bounded image 5, crossing 7, saturated 7,
+                                                              intersection 6; Smith valuations 0,0,0,0,0,1,2 (identical)
+   l13_numeric_tail.py --L 12                            1 s  PASS (identical)
+   a_zero_reduction.py                                   3 s  PASS; principal-row bracket as in fuchsian_analysis Sec. 5
+   Coordinate count of M25's stage-9 engine: 48 names = 5 fixed (k0, h0, g0, a0, a1) + 25 line + 18 harmonic: 43
+   fibre coordinates (closure_audit.md Sec. 2).
+
+2. Second solver for the reducedness of the crossing algebras (my check; same exporter, M25's engine):
+   msolve 0.11 -P 1 -t 4 under review/msolve_watchdog.sh (msolve crashes under ulimit -v, K31), each < 1 s, < 15 MB;
+   review/msolve_squarefree.py reads the parametrisation and tests the eliminating polynomial (python-flint).
+   Inputs: the crossing export t1_a0_L9_3_5_7_p65521.ms (sha256 b557d54f) and the four special fibres written from
+   X40's regenerated work/special_<tag>.json by review/special_to_ms.py (sha256 d7cebe2b hs, f6644661 P0, 6fd48f2d v0,
+   5196d600 twohs0; all lint clean, qslib.msolve lint).
+   == param357
+   FILE t1out/param357.out SHA256 4d42778b90b02861
+   DIM 0 PRIME 65521 IDEAL_DEGREE 536 VARS ['k1', 'h1', 'k2', 'g1', 'g2'] LINEAR_FORM [0, 0, 0, 0, 1]
+   ELIM_DEGREE 536 GCD(P,P') DEGREE 0
+   FACTOR_DEGREES [1, 4, 10, 13, 81, 197, 230] MULTIPLICITIES [1]
+   REDUCED
+   == param_hs
+   FILE t1out/param_hs.out SHA256 b4c0aff916edae99
+   DIM 0 PRIME 65521 IDEAL_DEGREE 535 VARS ['k1', 'h1', 'k2', 'g1', 'g2'] LINEAR_FORM [0, 0, 0, 0, 1]
+   ELIM_DEGREE 535 GCD(P,P') DEGREE 0
+   FACTOR_DEGREES [1, 3, 6, 11, 13, 40, 51, 410] MULTIPLICITIES [1]
+   REDUCED
+   == param_P0
+   FILE t1out/param_P0.out SHA256 608cd872a9a841ba
+   DIM 0 PRIME 65521 IDEAL_DEGREE 536 VARS ['k1', 'h1', 'k2', 'g1', 'g2'] LINEAR_FORM [0, 0, 0, 0, 1]
+   ELIM_DEGREE 536 GCD(P,P') DEGREE 0
+   FACTOR_DEGREES [1, 6, 14, 106, 108, 301] MULTIPLICITIES [1]
+   REDUCED
+   == param_v0
+   FILE t1out/param_v0.out SHA256 1e066a0687162820
+   DIM 0 PRIME 65521 IDEAL_DEGREE 536 VARS ['k1', 'h1', 'k2', 'g1', 'g2'] LINEAR_FORM [0, 0, 0, 0, 1]
+   ELIM_DEGREE 536 GCD(P,P') DEGREE 0
+   FACTOR_DEGREES [1, 1, 4, 6, 81, 132, 311] MULTIPLICITIES [1]
+   REDUCED
+   == param_twohs0
+   FILE t1out/param_twohs0.out SHA256 a71e9782a0ba040d
+   DIM 0 PRIME 65521 IDEAL_DEGREE 534 VARS ['k1', 'h1', 'k2', 'g1', 'g2'] LINEAR_FORM [0, 0, 0, 0, 1]
+   ELIM_DEGREE 534 GCD(P,P') DEGREE 0
+   FACTOR_DEGREES [1, 1, 1, 1, 2, 2, 6, 9, 53, 64, 164, 230] MULTIPLICITIES [1]
+   REDUCED
+   (hs = (3,5,3), P0 = (4,3,-5), v0 = (3,-16,7), twohs0 = (3,5,-6).) In every case msolve's ideal degree equals the
+   degree of a squarefree eliminating polynomial: the ideal is radical, i.e. the fibre is reduced, agreeing with
+   Singular's shape check. The factor degrees at (3,5,7) equal Singular's and M63's census.
