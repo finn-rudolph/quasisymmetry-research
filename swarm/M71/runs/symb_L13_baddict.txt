@@ -1,0 +1,22 @@
+c_1, c_3 built: terms of [x^6] c_1: 65, [x^4] c_3: 171
+PASS chi exactly harmonic (degree <= 7, 2347 terms)  [0.0 s]
+B F G H N W done 0.0 s; sizes F 2153 G 1629 H 1197 N [1566, 2015, 2012] W 1851
+T 3723 D 4572 terms, 0.0 s
+PASS B_x = 0 on l (x^0..x^6)  [0.0 s]
+PASS B_y - i B_z = c_1 on l (x^0..x^6)  [0.0 s]
+PASS (B.B') = k |B|^2 on l (x^0..x^5)  [0.0 s]
+PASS B_z B_y' - B_y B_z' = h |B|^2 on l (x^0..x^5)  [0.0 s]
+PASS W = 2 k g |B|^6 on l (x^0..x^4)  [0.1 s]
+PASS N_x = 0 on l (x^0..x^4)  [0.1 s]
+FAIL a W = B_z N_y - B_y N_z on l (x^0..x^4)  [a = B_z u_y - B_y u_z, u = N/W]  [0.1 s]
+PASS u.B = 1 on l: B_y N_y + B_z N_z = W (x^0..x^4)  [0.1 s]
+FAIL Lemma 3 (a): u_c c_1 = 1 - i a on l (x^0..x^4)  [0.1 s]
+PASS G_x = F_y = F_z = 0 at 0 (so V00 = F_x (G_y + i G_z))  [0.1 s]
+FAIL Lemma 3 (a): V00 = -2 g0 k0 (a0 + i)  [0.1 s]
+PASS Lemma 3 (a): Om00 = i W(0) = 2 i k0 g0  [0.1 s]
+FAIL Lemma 3 (c): 2 k r = 2kh - 2k^2 a - 2a(2h^2 - k') - (1+a^2) g at 0  (r = -d_z u_x)  [0.1 s]
+FAIL Lemma 3 (c): t = a' + h - k a at 0  (t = -d_x u_z)  [0.1 s]
+FAIL Lemma 3 (c), (E0): 4 k s = 2(ka)' + 4kh - 4(k^2+h^2)a - (1+a^2)g on l (x^0..x^3), s = b S_u(e_x, e_par x e_x)  [0.1 s]
+(--bad-dict run: the line-function checks above must FAIL)
+FAILED 0.1 s
+[sw] 14 min since your last sync: update swarm/M71/NOTES.md, then run  swarm/sw sync M71 <TAG> "..."

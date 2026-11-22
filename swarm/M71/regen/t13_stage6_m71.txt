@@ -1,0 +1,16 @@
+degrees of T11 in gamma5 jets: [1, 1, 1, 0]  D11: [1, 1, 1, 0]
+T11 eliminated: terms 82017 powers 3 1 0.09941935539245605
+D11 eliminated: terms 95296 powers 3 1 0.19890260696411133
+R1 re : terms 0 -> 0 0.2019028663635254
+R1 im : terms 42 -> (g0)^1 | 1 nontrivial factor(s): 42 terms^1 0.2074124813079834
+T11 re : terms 1173 -> (k0)^2 * (g0)^4 | 1 nontrivial factor(s): 1173 terms^1 2.4949183464050293
+T11 im : terms 1137 -> (k0)^2 * (g0)^4 | 1 nontrivial factor(s): 1137 terms^1 2.5050604343414307
+D11 re : terms 1428 -> (k0)^3 * (g0)^4 | 1 nontrivial factor(s): 1428 terms^1 5.629061460494995
+D11 im : terms 1496 -> (k0)^3 * (g0)^4 | 1 nontrivial factor(s): 1496 terms^1 5.6440393924713135
+R1_im terms 42 degrees in stage-6 jets {'k4': 0, 'h4': 0, 'a3': 0, 'g3': 0} stage-5 jets {'k3': 0, 'h3': 0, 'a2': 1, 'g2': 0}
+T11_re terms 1173 degrees in stage-6 jets {'k4': 0, 'h4': 0, 'a3': 1, 'g3': 1} stage-5 jets {'k3': 1, 'h3': 1, 'a2': 2, 'g2': 1}
+T11_im terms 1137 degrees in stage-6 jets {'k4': 0, 'h4': 0, 'a3': 1, 'g3': 1} stage-5 jets {'k3': 1, 'h3': 1, 'a2': 2, 'g2': 1}
+D11_re terms 1428 degrees in stage-6 jets {'k4': 1, 'h4': 0, 'a3': 1, 'g3': 1} stage-5 jets {'k3': 1, 'h3': 1, 'a2': 2, 'g2': 1}
+D11_im terms 1496 degrees in stage-6 jets {'k4': 1, 'h4': 0, 'a3': 1, 'g3': 1} stage-5 jets {'k3': 1, 'h3': 1, 'a2': 2, 'g2': 1}
+[sw] 13 min since your last sync: update swarm/M71/NOTES.md, then run  swarm/sw sync M71 <TAG> "..."
+exit 0

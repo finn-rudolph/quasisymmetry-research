@@ -1,0 +1,62 @@
+c_1, c_3 built: terms of [x^6] c_1: 65, [x^4] c_3: 171
+PASS chi exactly harmonic (degree <= 7, 2343 terms)  [0.0 s]
+B F G H N W done 0.0 s; sizes F 2147 G 1567 H 1174 N [1470, 1987, 1974] W 1853
+T 3334 D 4142 terms, 0.0 s
+PASS B_x = 0 on l (x^0..x^6)  [0.0 s]
+PASS B_y - i B_z = c_1 on l (x^0..x^6)  [0.0 s]
+PASS (B.B') = k |B|^2 on l (x^0..x^5)  [0.0 s]
+PASS B_z B_y' - B_y B_z' = h |B|^2 on l (x^0..x^5)  [0.0 s]
+PASS W = 2 k g |B|^6 on l (x^0..x^4)  [0.1 s]
+PASS N_x = 0 on l (x^0..x^4)  [0.1 s]
+PASS a W = B_z N_y - B_y N_z on l (x^0..x^4)  [a = B_z u_y - B_y u_z, u = N/W]  [0.1 s]
+PASS u.B = 1 on l: B_y N_y + B_z N_z = W (x^0..x^4)  [0.1 s]
+PASS Lemma 3 (a): u_c c_1 = 1 - i a on l (x^0..x^4)  [0.1 s]
+PASS G_x = F_y = F_z = 0 at 0 (so V00 = F_x (G_y + i G_z))  [0.1 s]
+PASS Lemma 3 (a): V00 = -2 g0 k0 (a0 + i)  [0.1 s]
+PASS Lemma 3 (a): Om00 = i W(0) = 2 i k0 g0  [0.1 s]
+PASS Lemma 3 (c): 2 k r = 2kh - 2k^2 a - 2a(2h^2 - k') - (1+a^2) g at 0  (r = -d_z u_x)  [0.1 s]
+PASS Lemma 3 (c): t = a' + h - k a at 0  (t = -d_x u_z)  [0.1 s]
+PASS Lemma 3 (c), (E0): 4 k s = 2(ka)' + 4kh - 4(k^2+h^2)a - (1+a^2)g on l (x^0..x^3), s = b S_u(e_x, e_par x e_x)  [0.1 s]
+T_{1,0}(0): top stage 5; [x] T_{1,0}: top stage 6; D_{1,0}(0): top stage 5
+PASS T_{1,0}(0) complex-linear in c_5(0) (d/ds50 = i d/dr50: no conj c_5)  [0.1 s]
+PASS pivot n = 1: A = 120 i V00  (Th = iT: -120 V00, M25 Prop. 2 (i))  [0.1 s]
+PASS T_{1,0}(0) = A c_5(0) + b0 with b0 free of c_5, c_7  [0.1 s]
+PASS [x] T_{1,0}: coefficient of c_5'(0) is A, of c_5(0) is A1, complex-linear (no conj)  [0.1 s]
+PASS [x] T_{1,0} = A c_5'(0) + A1 c_5(0) + b1 with b1 free of c_5, c_7  [0.1 s]
+PASS pivot n = 3: [w^3] T(0) = 840 i V00 c_7(0) + (free of c_7, conj c_7)  (Th: -840 V00)  [0.1 s]
+swarm/M71/runs/stage6_real.pkl sha256 d49b230d6ac3eaa654414075da7bddd9ab287b4112da5fc56f07cab2cd6a2828
+stored R1_im: 42 terms, variables ['k0', 'k1', 'k2', 'h0', 'h1', 'a0', 'a1', 'a2', 'g0', 'g1']
+stored R1_re: 0 terms, variables (zero)
+stored T11_re: 1173 terms, variables ['k0', 'k1', 'k2', 'k3', 'h0', 'h1', 'h2', 'h3', 'a0', 'a1', 'a2', 'a3', 'g0', 'g1', 'g2', 'g3']
+stored T11_im: 1137 terms, variables ['k0', 'k1', 'k2', 'k3', 'h0', 'h1', 'h2', 'h3', 'a0', 'a1', 'a2', 'a3', 'g0', 'g1', 'g2', 'g3']
+stored D11_re: 1428 terms, variables ['k0', 'k1', 'k2', 'k3', 'k4', 'h0', 'h1', 'h2', 'h3', 'a0', 'a1', 'a2', 'a3', 'g0', 'g1', 'g2', 'g3']
+stored D11_im: 1496 terms, variables ['k0', 'k1', 'k2', 'k3', 'k4', 'h0', 'h1', 'h2', 'h3', 'a0', 'a1', 'a2', 'a3', 'g0', 'g1', 'g2', 'g3']
+PASS R1: Re E1 = 0 identically  [0.1 s]
+PASS R1: Im E1 = -g0 R1_stored identically (Im E1: 42 terms)  [0.1 s]
+PASS R1: E1 free of c_5, c_7  [0.1 s]
+PASS R1 negative control (one stored coefficient + 1) detected  [0.1 s]
+(Delta T)_{1,0}(0): 532 + 641 terms; (Delta D)_{1,0}(0): 736 + 678 terms
+PASS (Delta T)_{1,0}(0) free of stage-7 jets top stage 6  [0.2 s]
+PASS (Delta D)_{1,0}(0) free of stage-7 jets top stage 6  [0.2 s]
+A 1+1 terms, N0 37+47, N1 156+162
+(Delta T)_{1,0}: monomials in (c5, conj c5, c5', conj c5'): [(0, 0, 0, 0), (0, 0, 1, 0), (0, 1, 0, 0), (1, 0, 0, 0), (1, 1, 0, 0)]; per-variable degrees [1, 1, 1, 0]; minimal powers (2, 1)
+  (Delta T)_{1,0} eliminated with powers (3, 1): 1137 + 1173 terms [0.2 s]
+PASS (Delta T)_{1,0}: per-variable degrees in (c5, conj c5, c5', conj c5') are (1, 1, 1, 0) as in M25 (so aT^3 conj(aT)) minimal powers (2, 1)  [0.2 s]
+PASS aT^3 conj(aT) = -A^3 conj(A)  [0.2 s]
+Psi_T: 1137 + 1173 terms
+PASS L13 T11_re: Re/Im of aT^3 conj(aT) i (Delta T)_{1,0} = -(240^4/2) k0^2 g0^4 T11_re, identically  [0.2 s]
+PASS L13 T11_re negative control (one stored coefficient + 1) detected  [0.2 s]
+PASS L13 T11_im: Re/Im of aT^3 conj(aT) i (Delta T)_{1,0} = -(240^4/2) k0^2 g0^4 T11_im, identically  [0.2 s]
+PASS L13 T11_im negative control (one stored coefficient + 1) detected  [0.2 s]
+PASS Psi_T free of c_5, c_7 and of stage-7 jets  [0.2 s]
+(Delta D)_{1,0}: monomials in (c5, conj c5, c5', conj c5'): [(0, 0, 0, 0), (0, 0, 1, 0), (0, 1, 0, 0), (1, 0, 0, 0), (1, 1, 0, 0)]; per-variable degrees [1, 1, 1, 0]; minimal powers (2, 1)
+  (Delta D)_{1,0} eliminated with powers (3, 1): 1428 + 1496 terms [0.2 s]
+PASS (Delta D)_{1,0}: per-variable degrees are (1, 1, 1, 0) as in M25 (so aT^3 conj(aT)) minimal powers (2, 1)  [0.2 s]
+Psi_D: 1428 + 1496 terms
+PASS L13 D11_re: Re/Im of aT^3 conj(aT) (Delta D)_{1,0} = 240^4 k0^3 g0^4 D11_re, identically  [0.2 s]
+PASS L13 D11_re negative control (one stored coefficient + 1) detected  [0.2 s]
+PASS L13 D11_im: Re/Im of aT^3 conj(aT) (Delta D)_{1,0} = 240^4 k0^3 g0^4 D11_im, identically  [0.2 s]
+PASS L13 D11_im negative control (one stored coefficient + 1) detected  [0.2 s]
+PASS Psi_D free of c_5, c_7 and of stage-7 jets  [0.2 s]
+ALL OK (41 checks) 0.2 s
+[sw] 14 min since your last sync: update swarm/M71/NOTES.md, then run  swarm/sw sync M71 <TAG> "..."
