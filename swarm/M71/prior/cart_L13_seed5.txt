@@ -1,0 +1,20 @@
+stage6_real.pkl sha256 d49b230d6ac3eaa654414075da7bddd9ab287b4112da5fc56f07cab2cd6a2828
+seed 5 degrees pa pb qa qb 3 1 3 1
+base point: k0 -1/6 h0 2/7 a0 -1883/435 g0 -145/21
+PASS R1: Re E1 = 0 (off shell)
+PASS R1: E1 independent of c_5
+PASS R1: Im E1 / R1_stored independent of a stage-5 jet ratio 145/21, g0 = -145/21, ratio/g0 = -1
+PASS R1: same ratio along a second stage-5 direction
+c_5(0), c_5'(0) solved (Th_{1,0} = Th_{1,0}' = 0 at the base point) 0.1 s
+PASS T11_re: Cartesian / stored independent of the stage-6 jets ratio -2263299200000000/21609; stored values vary: True
+PASS T11_im: Cartesian / stored independent of the stage-6 jets ratio -2263299200000000/21609; stored values vary: True
+PASS D11_re: Cartesian / stored independent of the stage-6 jets ratio -2263299200000000/64827; stored values vary: True
+PASS D11_im: Cartesian / stored independent of the stage-6 jets ratio -2263299200000000/64827; stored values vary: True
+PASS T11_re: ratio unchanged under 6 random changes of all jets of stage >= 4
+PASS T11_im: ratio unchanged under 6 random changes of all jets of stage >= 4
+PASS D11_re: ratio unchanged under 6 random changes of all jets of stage >= 4
+PASS D11_im: ratio unchanged under 6 random changes of all jets of stage >= 4
+PASS R1_im: ratio unchanged under 6 random changes of all jets of stage >= 4
+normalised ratios (should not depend on the seed): R1: ratio/g0 = -1;  T11: ratio/(k0^2 g0^4) = -1658880000;  D11: ratio/(k0^3 g0^4) = 3317760000
+PASS negative control (T11_re with one coefficient + 1 must fail): fails as it should
+ALL OK seed 5 0.4 s

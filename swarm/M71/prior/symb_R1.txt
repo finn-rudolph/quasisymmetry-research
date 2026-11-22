@@ -1,0 +1,11 @@
+Cartesian T, D done 4.4 s
+W(0) = 2 k0 g0: True
+line jets done 4.7 s
+stage6_real.pkl sha256 d49b230d6ac3eaa654414075da7bddd9ab287b4112da5fc56f07cab2cd6a2828
+R1 uses ['k0', 'k1', 'k2', 'h0', 'h1', 'a0', 'a1', 'a2', 'g0', 'g1']
+R1 composed: terms 99 4.7 s
+Re E1 = 0 identically: True
+Im E1 + g0 R1_stored(jets) = 0 identically: True (Im E1 terms 99)
+E1 free of c_5, c_7 (gamma_5 eliminated, no stage-7 jets): True
+negative control (one R1 coefficient + 1) detected: True
+ALL OK 4.8 s
