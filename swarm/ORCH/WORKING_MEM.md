@@ -1,4 +1,4 @@
-Last updated 2026-11-22 00:53 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-22 00:54 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -18,34 +18,25 @@ full `render`); lessons: `knowledge/INDEX.md`; round 8's record: `rounds/R8/RESU
    M41-cen3| M41-CEN3| M47-G4pts| M49-OCERT| M31-LDvD| M55-| M47-G4solve| M37-' bash swarm/ORCH/watch_cluster_local.sh`
    (background; restart after every notification).
 
-## State (21 Nov 11:04)
+## State (22 Nov 00:54 EST)
 
-- Lanes (`rounds/R9/LANES.md`): M61 ((ii-a) chart AN by weighted F4; Opus max, cores 0-3) paused 14:55 until
-  M61/IIA10W answers: then resume it by SendMessage (its agent) or as a fresh Claude lane from `swarm/M61/NOTES.md`. M62 and M63
-  ended and refereed (committed). X38 ((AX)(i), plane h0 = 3 by stage-11 certificates; Astra ultra, cores 8-11) idle
-  since 10:16, waiting for its cluster campaign; to resume it use `codex exec resume <thread>` with a custom message
-  (as at 09:46, `swarm/.state/X38.resume_msg.txt`; the launcher exits when result.md exists). Then referee X38.
-- Two lane slots free. Candidates told to the user (21 Nov), not yet chosen: (ii-a) first target from the five
-  constant functionals (I17); the obstruction count at non-symmetric axis jets (I16; (AXG_10), Theorem G); I14 (exact
-  identity for the (AX0) pipelines, Opus, short). The user asked whether the X38 plane decides (i): no (one plane,
-  stage 11, mod p; no route to all parameters); recommended letting the running steps finish, no all-parameter
-  campaign on this route.
-- X38 refereed and committed (1ace8ba); its reduce logs copied into the record.
-- X39 and M64 refereed and committed (0c4cf23). M61/IIA10W running (65519: 4 h 47 at 18:03, 36.9 GB; 65521 restarted
-  14:40; caps about 12:40 and 14:00 on 22 Nov); watcher running (`WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3|
-  M41-CEN3| X38-'`).
-- X40 refereed and committed: Theorem 1 accepts (AX) at any finite stage and its analytic version (c288533e
-  supersedes 80cae07b; 71997388, f785685f; X38's stage-11 plane counts). Restriction to elliptic crossings waits for
-  M65's referee.
-- M66 (I16: the non-symmetric obstruction; Fable max, cores 8-11) launched 00:46 (the user's go 00:24).
-- The user (00:47, going to sleep): the orchestrator decides lane 1 itself (after M65's referee), without waiting for
-  confirmation. Lane 3 waits for M61's answer and the user; lane 2 held.
-- Lanes 1-3 proposed to the user 00:35 (four functionals I24/U12; the fifth functional I26/U11; singular fibres at s0 = 0
-  I27): the user asked to decide with the running results: lane 1 after M65's referee (only the quadruple of the
-  four constant-coefficient functionals is open: M65 certified real TRIPLE zeros), lane 3 after M61's 65521 answer
-  (at the latest about 14:00 EST), lane 2 held.
-- M65 ended 00:45; its referee (Opus xhigh, cores 12-15) runs since 00:53 and answers whether the quadruple question
-  (I24: do the four constant-coefficient functionals vanish together?) is still open: then decide lane 1 (delegated).
+- The user is asleep (since about 00:50); the orchestrator decides lane 1 itself (delegated); lane 3 waits for M61's
+  answer and the user; lane 2 held. Report a short summary when the user is back.
+- Running: M66 (I16, the obstruction at general axis-type jets; Fable max, cores 8-11; launched 00:46). M65's referee
+  (Opus xhigh, cores 12-15, since 00:55): then review its diff and commit; its REVIEW.md ends with an answer on whether
+  the quadruple question (I24: do the four constant-coefficient stage-10 functionals vanish together on the cover
+  with s != 0?) is still open and its cheapest test.
+- Lane 1 (delegated): if the quadruple question is open and informative, brief it (fresh Opus xhigh brief agent; its
+  first test is the quadruple check, minutes; model Fable; cores 12-15 after the referee) and launch without waiting
+  for the user; if moot, record why in `rounds/R9/IDEAS.md` (I24) via the referee or a short note.
+- Paused: M61 ((ii-a) chart AN by weighted F4) until M61/IIA10W answers (29972585 at 65521 since 14:40 on 21 Nov,
+  latest about 14:00 EST 22 Nov; 29972586 at 65519 restarted about 23:50, latest about 23:30 EST 22 Nov); then resume
+  M61 by SendMessage or as a fresh lane from `swarm/M61/NOTES.md`. Watcher running (`WATCH_IGNORE=' K1-|
+  M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-'`); the login drops often: then ask the user for `! ssh engaging true`.
+- Done and committed since 21 Nov morning: M62, M63, X38 (plane h0 = 3 at stage 11 CLAIM), X39, M64, X40 (Theorem 1
+  at any finite stage: c288533e) refereed; CEN3 / G4 cluster checks. Proposed and still open with the user: lane 2
+  (the fifth functional, I26/U11), lane 3 (singular fibres at s0 = 0, I27), alternates I23, U13; closing round 9.
+- Next free IDs: M67, X41 (`swarm/ORCH/codex_lane.sh` accepts X1..X40: extend its list before X41).
 - Cancelling or otherwise destroying cluster jobs: only on the user's explicit go. `mit_normal` showed week-long
   start estimates on 20 Nov; `mit_preemptable` starts fast but restarts long jobs from scratch.
 
