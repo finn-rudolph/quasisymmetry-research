@@ -1,0 +1,5 @@
+n = 6: T_(n+1) on the 11 kernel elements as stated (z-free; stream onto P_3(x,y), rank 4): True
+n = 7: T_(n+1) on the 12 kernel elements as stated (z-free; stream onto P_4(x,y), rank 5): True
+n = 8: T_(n+1) on the 13 kernel elements as stated (z-free; stream onto P_5(x,y), rank 6): True
+n = 9: T_(n+1) on the 14 kernel elements as stated (z-free; stream onto P_6(x,y), rank 7): True
+ALL CHECKS PASS

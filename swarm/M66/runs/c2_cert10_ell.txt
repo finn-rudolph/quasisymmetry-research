@@ -1,0 +1,14 @@
+jet swarm/M36/runs/real_jet9_ell.json: lam = 3.3454, uniform absolute radius R = 1.585e-36 (contains the Krawczyk box of cert9.py)
+control: |Phi_5| on the box <= [4.5514e-30 +/- 2.93e-35] (the stage-9 condition; ~0)
+   [x^0 y^0 z^6] Phi_6 on the box = [-4.435805788235424801383000 +/- 2.28e-25]   excludes 0: True
+   [x^1 y^0 z^5] Phi_6 on the box = [-227.6937869540339229060454 +/- 2.49e-23]   excludes 0: True
+   [x^0 y^1 z^5] Phi_6 on the box = [8.856688475933558755020298 +/- 1.99e-25]   excludes 0: True
+   [x^2 y^0 z^4] Phi_6 on the box = [263.2670426451596597655524 +/- 4.70e-23]   excludes 0: True
+   [x^1 y^1 z^4] Phi_6 on the box = [-765.5448455019466271804047 +/- 7.71e-24]   excludes 0: True
+   [x^0 y^2 z^4] Phi_6 on the box = [-55.79429174055252302999961 +/- 4.30e-24]   excludes 0: True
+ball evaluation done (0s)
+exact solution x1 of levels <= 4 next to the stored point: max |x1 - x0| on levels <= 3 = 1.05e-61; R1 = 1.585e-36
+B at x1: 534 x 463, exact rank 440 (kernel 23) (2s)
+||M0^-1||_inf <= [3.63038e+5 +/- 0.464] (ball arithmetic, 600 bits) (11s)
+max row sum of |dB/dx| = 3268.0; ||M0^-1|| * R1 * that <= [1.87992e-27 +/- 1.93e-33]  ->  rank B = 440 on the box: True (12s)
+VERDICT: the 6-jet of the certified stage-9 jet does NOT extend to stage 10 (a z^>=4 coefficient of Phi_6 excludes 0 on the box; fibre = the 23 named directions)

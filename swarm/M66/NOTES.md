@@ -1,4 +1,4 @@
-Last updated 2026-11-22 01:20 by M66 (Claude Fable 5.2)
+Last updated 2026-11-22 01:28 by M66 (Claude Fable 5.2)
 
 # M66 NOTES (lane memory)
 
@@ -65,6 +65,24 @@ K(c) = kk(Re(c zeta^(n-1))) + stream compensation, X(c) = g(Re(nu c zeta^(n-1)))
    axis-type normal form (any 2-jet): c [Phi_6]_(a,b,c) = [D Phi_5(y)[xi(y)]]_(a,b,c-1) for all 21 z-type monomials,
    xi(y) = d_z y + a(y).y. With the z-free rows always filled (first generation, all 2-jets): stage 10 <=> xi(y) is
    tangent to N_9 for some fibre point. M63's proof never used the symmetry.
+
+8. (exact, `a7_T10.py`, `runs/a7_T10.txt`) First generation on the WHOLE level-n kernel, n = 6..9, general 2-jet:
+   T(s(psi)) = 2 d_y Lap_2 psi, T(g) = 0, T(kk(Re(c zeta^(n-1)))) = 8(n-1)(n-2) Re(mu c zeta^(n-3)); z-free; stream
+   onto P_(n-3)(x, y). So the 7 z-free rows of stage 10 never obstruct (K28's open part), at any 2-jet.
+9. (numerical on exact data, `c1_graded.py`, `runs/c1_cert.txt`, `runs/c1_samples.txt`) Graded residuals
+   r_6 <= ... <= r_1 (rows with z-exponent >= c modulo the projected image) at 43 real stage-9 jets of M36
+   (2 certified, 41 float64): at all 21 general jets with strain and at the 4 non-invariant jets over symmetric-type
+   2-jets EVERY graded piece is non-zero, already r_6 = |[Z^6]Phi_6| (3e-8 .. 1e-3 of |b|; float noise 1e-13 at the
+   10 jets with S = 0, which extend). At the 8 invariant jets [Z^6] = 0 (odd-type functional), first non-zero piece
+   r_5 = [x Z^5] (M63's l1). Signs of the six constant functionals [Z^6], [xZ^5], [yZ^5], [x^2Z^4], [xyZ^4], [y^2Z^4]
+   on the 21 general jets: 9+/12-, 8/13, 13/8, 12/9, 7/14, 12/9: no definiteness.
+10. (exact, interval arithmetic; `c2_cert10.py`, `runs/c2_cert10_a.txt`, `runs/c2_cert10_ell.txt`) CERTIFIED: the
+   6-jets of M36's two certified real stage-9 jets (Theorems 4, 4') do not extend to stage 10. On the Krawczyk box:
+   [z^6]Phi_6 = -0.0011614248... (jet a), all six coefficients with z-exponent >= 4 exclude 0 (both jets);
+   rank B = 440 on the box (||M0^-1|| R1 max|dB/dx| <= 2.3e-30, 1.9e-27), so the fibre is the 23 named directions,
+   whose columns have no coefficient with z-exponent >= 4 (items 1, 8). First exact stage-10 statement on Y'
+   (K5: "float evidence only"). Unrefereed. Note: B has kernel 21, not 23, at the stored point (not an exact
+   solution of levels <= 3); the block must be built at an exact solution next to it.
 
 ## Plan
 
