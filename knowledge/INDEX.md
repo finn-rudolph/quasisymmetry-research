@@ -1,4 +1,4 @@
-Last updated 2026-11-22 16:16 by the batch referee of M68, M69, M73 (Claude Opus 5.5)
+Last updated 2026-11-22 16:22 by the orchestrator (Claude Opus 5.5)
 
 # Knowledge base: index (read by every agent at start)
 
@@ -23,7 +23,7 @@ Entry format in the topic files (omit "Reopen if" when it does not apply):
     - Reopen if: <what would make the approach worth trying again>
 
 Rules: rewrite, do not append (no "Update" bullets; history is in git); change the index line with the entry; a new
-entry only when none fits (next free K74); superseded entries are deleted, with a row in `review_log.md` (reason, what
+entry only when none fits (next free K75); superseded entries are deleted, with a row in `review_log.md` (reason, what
 superseded them, the commit that still holds the text); every index line states its scope. Tags: [AX] (AX)-family incl.
 (AX0), (AX_p); [Q5] general case; [sym]; [W] closed lines; [constr]; [real]; [pressure]; [GB] Gröbner/F4; [msolve];
 [cert] over Q; [num]; [census]; [engine] second engines; [cluster]; [tool]; [brief]; [review]; [git].
@@ -243,6 +243,8 @@ superseded them, the commit that still holds the text); every index line states 
 - K68 [brief] Round 8: all 18 prior-art checks changed their brief, 5 briefs repeated earlier attempts; round 9: none
   repeated, 4 of 9 carried a wrong premise: let a check measure the first test, read `attempts.md` before drafting,
   and source every premise a brief states as fact.
+- K74 [lane] Codex (Astra) lanes ended their first turn early, reading a local timeout or memory cap as "no answer":
+  the rules now forbid it; resume such a lane with a focused message.
 - K69 [git] Evidence that git ignores is not in the record, nor are the inputs and helpers of a cited run (pitfalls
   above).
 

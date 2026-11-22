@@ -1,4 +1,4 @@
-Last updated 2026-11-22 09:20 by the round-9 knowledge review (Claude Opus 5.5)
+Last updated 2026-11-22 16:22 by the orchestrator (Claude Opus 5.5)
 
 # Knowledge base: process (briefs, referees, evidence, git)
 
@@ -127,6 +127,16 @@ are in `rules/`; an entry here is the evidence behind a rule or a lesson no rule
   timeout made AXm2h "COMPLETED", so Slurm cancelled its `afternotok` replacements (`rounds/R8/JOBS.md`).
 - Evidence: job logs. Source: `rounds/R1-R7/JOBS.md` (X32, X34, X36, AXP2b, UP rows); M26 `result.md` A5;
   `rounds/R8/JOBS.md` (M39/gen_solve-test, M27/AXm2h rows); added 2026-11-18 (extraction from rounds 1-7)
+
+### K74. Codex (Astra) lanes end early: a local limit was read as a result
+- Lesson: X38, X39, X40 and X41 each ended their first turn with `result.md` while their main question was open; X41
+  (22 Nov) killed its exact runs after 60-480 s and reported "no answer" at a fixed parameter pair. Resumed with a
+  focused message, X38 and X39 produced their main results. Rule since 22 Nov (`rules/LANE.md` item 4; the Codex
+  launcher's first and continue messages): a run stopped by a local limit is not a result; rerun longer, with more
+  memory, or ask for the cluster; never end the lane because of it.
+- Scope: Codex lanes on gpt-6-astra, rounds 9-10; Claude lanes did not show it.
+- Evidence: record. Source: `rounds/R9/LANES.md` (X38-X40 rows), `swarm/X41/result_turn1.md` (timeouts table),
+  `swarm/.state/codex_X4*.log`; added 2026-11-22 by the orchestrator (the user's instruction)
 
 ### K69. Evidence that git ignores is not in the record
 - Lesson: `*.out` and `*.log` are git-ignored (a LaTeX rule; `swarm/` also ignores `*.pkl`), and `git add` of a

@@ -49,13 +49,18 @@ turn while one of your runs is still going.
 negative results plainly, and state hypotheses exactly.
 - Do not stop merely because a first pass is complete or a fallback deliverable of your brief is reached: stop when the \
 brief's questions are explored as far as you can take them, or its stop criterion is met.
+- A run stopped by a timeout or the local memory cap is not a result: rerun it longer (SW_TIMEOUT up to 10800) or with \
+SW_MEM_GB up to 6, and if it needs more, write a cluster request (rules/LANE.md, Cluster requests; the cluster is free) \
+and work on while it runs. Never stop, write result.md or report 'no answer' because runs hit local limits: be patient, \
+the lane's main computation deserves hours, not minutes.
 - When the lane is finished (answered, or you are honestly stuck with nothing promising left), write \
 swarm/$id/result.md (what was established, evidence level of each item, files, what remains open), sync it, and stop. \
 If you stop before that, you will be resumed and asked to continue."
 
 NEXT="Continue your lane $id where you left off. First check git status -- swarm/$id and your run outputs, sync \
 anything uncommitted, re-read swarm/$id/NOTES.md, skim new bulletin lines (swarm/sw read $id), then carry on. Same \
-rules as before. If the lane is finished, write swarm/$id/result.md, sync, and stop."
+rules as before (a run stopped by a local limit is not a result: rerun longer, with more memory, or ask for the \
+cluster). If the lane is finished, write swarm/$id/result.md, sync, and stop."
 
 thread=${CODEX_THREAD:-}
 quick=0; turn=0
