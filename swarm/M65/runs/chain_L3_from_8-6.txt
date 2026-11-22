@@ -7,3 +7,14 @@ direction +1: start signs {5: 1, 9: -1, 17: 1}
    step 101 (accepted 100): (h, g, s) = (1.3083, 11.465, 0.25881), g*v = 83.31, max|x| = 9.22, step 0.2, signs --+; 165s
    step 126 (accepted 125): (h, g, s) = (1.3083, 11.465, 0.25881), g*v = 83.31, max|x| = 9.22, step 0.2, signs --+; 185s
    step 151 (accepted 150): (h, g, s) = (1.3083, 11.465, 0.25881), g*v = 83.31, max|x| = 9.22, step 0.2, signs --+; 198s
+   step 176 (accepted 175): (h, g, s) = (1.3083, 11.465, 0.25881), g*v = 83.31, max|x| = 9.22, step 0.2, signs --+; 214s
+   step 201 (accepted 200): (h, g, s) = (1.3083, 11.465, 0.25881), g*v = 83.31, max|x| = 9.22, step 0.2, signs --+; 230s
+   step 226 (accepted 225): (h, g, s) = (1.3083, 11.465, 0.25881), g*v = 83.31, max|x| = 9.22, step 0.2, signs --+; 239s
+   step 251 (accepted 250): (h, g, s) = (1.3083, 11.465, 0.25881), g*v = 83.31, max|x| = 9.22, step 0.2, signs --+; 248s
+   step 276 (accepted 275): (h, g, s) = (1.3083, 11.465, 0.25881), g*v = 83.31, max|x| = 9.22, step 0.2, signs --+; 257s
+   step 301 (accepted 300): (h, g, s) = (1.3083, 11.465, 0.25881), g*v = 83.31, max|x| = 9.22, step 0.2, signs --+; 267s
+   step 326 (accepted 325): (h, g, s) = (1.3083, 11.465, 0.25881), g*v = 83.31, max|x| = 9.22, step 0.2, signs --+; 276s
+   step 351 (accepted 350): (h, g, s) = (1.3083, 11.465, 0.25881), g*v = 83.31, max|x| = 9.22, step 0.2, signs --+; 285s
+   step 376 (accepted 375): (h, g, s) = (1.3083, 11.465, 0.25881), g*v = 83.31, max|x| = 9.22, step 0.2, signs --+; 294s
+   step 401 (accepted 400): (h, g, s) = (1.3083, 11.465, 0.25881), g*v = 83.31, max|x| = 9.22, step 0.2, signs --+; 304s
+   step 426 (accepted 425): (h, g, s) = (1.3083, 11.465, 0.25881), g*v = 83.31, max|x| = 9.22, step 0.2, signs --+; 313s

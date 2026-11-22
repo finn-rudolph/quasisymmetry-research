@@ -1,4 +1,4 @@
-Last updated 2026-11-21 20:48 by M65 (Claude Fable 5.2)
+Last updated 2026-11-22 00:09 by M65 (Claude Fable 5.2)
 
 # M65 notes: (AX)(i) over the reals
 
@@ -40,3 +40,19 @@ l. 1415-1460.
   0.9746379668391487934119 (M56: ...879341), sigma = sin(v, Pi) = +0.200846 (M56: 0.2008). 1-2 s per continuation
   step. RUNNING (2026-11-21 20:48): continuation in g from k22, both directions (runs/et_k22_up.txt, et_k22_dn.txt; tmax 2000 s
   each). Then k34. Computing time used for the probe so far: ~1 min.
+- 2026-11-22 00:08: LEVEL 3 DONE: two certified REAL TRIPLE zeros in D_ell (Krawczyk PASS, margins 1e-169):
+  rows (8,6,5) at (h,g,s) = (1.3421813525, 11.6265047482, 0.265847879138), g v = 85.12, other rows rel. size 1e-6;
+  rows (8,17,6) at (0.624914812888, 4.48604450999, 0.272087943969), g v = 13.79, other rows 1e-5, 1e-6.
+  Files runs/chain_L3_from_8-6.txt/.json, runs/chain_L3_from_8-17.txt (its json: check). So over R on D_ell three
+  independent combinations of the five functions vanish together: the real statement has margin 2 like the complex
+  one. (Tracker uncertified; zeros certified. Tracker pitfall: per-coordinate relative scaling stalls when a
+  coordinate crosses zero; the 8-6 run stalled after its zero for that reason.)
+- 2026-11-22 00:08: E_T probe: natural-parameter continuation in g stalled three times ("fold") because of my jump filter with
+  relative scaling (not real folds); direct Newton on ET from k22 did not converge (26 its). Replaced by
+  pseudo-arclength (s7_et_arc.py, level-wise scaling). RUNNING (2026-11-22 00:08): runs/etarc_k22_p.txt, runs/etarc_k34_p.txt
+  (tmax 1500 s each). So far sigma stays +0.19..+0.23 on the k22 curve for g in [3.8, 8.2] and -0.95..-0.91 on the
+  k34 curve for g in [6, 6.7]. Probe computing time used so far: about 25 min of the 2 h.
+- 2026-11-22 00:09: the session was paused from about 21:00 to 00:07 (wall clock jumped); the two arclength runs stopped on
+  their wall-clock limit after 58 / 44 steps (logs in runs/old/). s7 now limits CPU time. RELAUNCHED (2026-11-22 00:09): four
+  arclength runs (k22 and k34, both directions, 1300 s CPU each): runs/etarc_k22_p.txt, _k22_m, _k34_p, _k34_m.
+  Probe CPU time used before this launch: about 25 min; after these four: about 110 min -> then the probe STOPS.

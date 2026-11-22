@@ -1,0 +1,2 @@
+# s6_et_newton swarm/M56/runs/cert_1_6_1_m2o5_k22.json: H point polished (True, 4 its): s = 0.974637966839149; 2026-11-21 20:52
+Newton on ET from (g, s) = (6, 0.974638): converged False (26 its, |dz| 5.88e+02); at (g, s) = (3.565608565702187, 1.135242186965562); 62s

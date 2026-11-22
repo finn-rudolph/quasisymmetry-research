@@ -1,9 +1,0 @@
-# s4_chain: curve {stage 9, rows (8, 6)} in (x, s,g,h), fixed {}; start: swarm/M65/runs/chain_L2_from_r8_2.json[1]; watch [5, 9, 17]; 2026-11-21 20:45
-direction +1: start signs {5: 1, 9: -1, 17: 1}
-   step 26 (accepted 25): (h, g, s) = (1.2021, 9.1563, 0.29147), g*v = 50.49, max|x| = 33.5, step 0.0269, signs +-+; 39s
-   step 51 (accepted 50): (h, g, s) = (1.3478, 11.44, 0.27185), g*v = 81.63, max|x| = 18.7, step 0.0527, signs +-+; 76s
-   step 62: ZERO of rows (8, 6, 5) at (h, g, s) = (1.3421813525, 11.6265047482, 0.265847879138), g*v = 85.1196 (ell); x = (9.68708, -7.05054, 0.562432, 6.19951, -7.3076); Krawczyk PASS (max margin 1.1e-169); log10 rel size core[8,5,9,6,17] = -1324 -1325 -6 -1325 -6
-   step 76 (accepted 75): (h, g, s) = (1.3101, 11.475, 0.25913), g*v = 83.44, max|x| = 9.25, step 0.2, signs --+; 142s
-   step 101 (accepted 100): (h, g, s) = (1.3083, 11.465, 0.25881), g*v = 83.31, max|x| = 9.22, step 0.2, signs --+; 165s
-   step 126 (accepted 125): (h, g, s) = (1.3083, 11.465, 0.25881), g*v = 83.31, max|x| = 9.22, step 0.2, signs --+; 185s
-   step 151 (accepted 150): (h, g, s) = (1.3083, 11.465, 0.25881), g*v = 83.31, max|x| = 9.22, step 0.2, signs --+; 198s

@@ -196,6 +196,22 @@ class Model:
         q = e['q']
         return R, J, dict(q=q, v=(q + 4 * h * s, -q + (g - 4 * h) * s))
 
+    def sys_Hg(self, z, h, cvec):
+        """z = (y[28], n[28], s, g) as arbs: the curve H_R /\ {h fixed}. Returns R (57), J (57 x 58), info."""
+        y, n, s, g = z[:28], z[28:56], z[56], z[57]
+        e = self.evaluate(y, h, g, s, n=n)
+        ig, is_ = self.ip[1], self.ip[2]
+        R = list(e['F']) + [sum((e['M'][r][c] * n[c] for c in range(28)), arb(0)) for r in range(28)]
+        R.append(sum((cvec[c] * n[c] for c in range(28)), arb(0)) - 1)
+        J = []
+        for r in range(28):
+            J.append([e['dF'][r][i] for i in self.U] + [arb(0)] * 28 + [e['dF'][r][is_], e['dF'][r][ig]])
+        for r in range(28):
+            J.append([e['G'][r][i] for i in self.U] + [e['M'][r][c] for c in range(28)] + [e['G'][r][is_], e['G'][r][ig]])
+        J.append([arb(0)] * 28 + list(cvec) + [arb(0), arb(0)])
+        q = e['q']
+        return R, J, dict(q=q, v=(q + 4 * h * s, -q + (g - 4 * h) * s))
+
     def null_vector(self, y, h, g, s):
         """approximate null vector n = (w; k) of M_I at a point where det S ~ 0 (arb midpoints): k = (S01, -S00)
         from the Schur complement on M56's rows J / Jc, w = -C_JI^-1 M_J,(P,u) k."""

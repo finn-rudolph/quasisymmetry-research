@@ -25,7 +25,7 @@ PREC = 500
 def main():
     a = sys.argv[1:]
     opt = {}
-    for key in ('--tag', '--tmax', '--gmin', '--gmax'):
+    for key in ('--tag', '--tmax', '--gmin', '--gmax', '--dgmax'):
         if key in a:
             k = a.index(key)
             opt[key] = a[k + 1]
@@ -34,6 +34,7 @@ def main():
     d2 = json.load(open(a[0].replace('.json', '_cert2.json')))
     dg0 = Fraction(a[1]); nsteps = int(a[2])
     tag = opt.get('--tag', os.path.basename(a[0])[5:-5] + ('_up' if dg0 > 0 else '_dn'))
+    dgmax = float(opt.get('--dgmax', 0.5))
     tmax = float(opt.get('--tmax', 3000)); gmin = float(opt.get('--gmin', 0.3)); gmax = float(opt.get('--gmax', 40))
     log = open(os.path.join(HERE, 'runs', 'et_%s.txt' % tag), 'a')
 
@@ -121,7 +122,7 @@ def main():
             out('SIGN CHANGE of sigma between g = %.8f and g = %.8f' % (E.qfl(gcur), E.qfl(gn)))
             found = (path[-2], path[-1])
             break
-        if its <= 4 and abs(E.qfl(dg)) < 0.25:
+        if its <= 6 and abs(E.qfl(dg)) < dgmax:
             dg = dg * fmpq(3, 2)
     res = dict(cert=a[0], path=[(E.qfl(p[0]), E.qfl(p[1][56]), p[2]) for p in path])
     if found:
