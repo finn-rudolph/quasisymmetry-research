@@ -1,4 +1,4 @@
-Last updated 2026-11-22 00:31 by M65 (Claude Fable 5.2)
+Last updated 2026-11-22 00:41 by M65 (Claude Fable 5.2)
 
 # M65 result: (AX)(i) over the reals. Does reality play a role?
 
@@ -31,7 +31,8 @@ real shortcut could sit is now occupied by certified real points.
 3. **U4 (item 3): answered.** E_T(R) is not empty: on M56's Q-model there is a certified real invariant stage-9 jet
    over (h, g, s) = (1, 2.98762817159572731809..., 1.15386001185080222168...), inside D_ell (g v = 10.76), with
    v = (-4.388, 7.836) != 0 and v in Pi. So (R_A) fails over R, on a real curve through this point, in the elliptic
-   region; M40's stage-9 mechanism is silent there over R exactly as over C. The same real jet was found in CORE10
+   region; M40's stage-9 mechanism is silent there over R exactly as over C. A second engine (JetSys, 2400 bits)
+   confirms v in Pi at the transported jet to 645 digits. The same real jet was found in CORE10
    (nr2 = q/2, ni2 = -r/2 to 20 digits, unique among 57 real fibre points) and all five stage-10 rows are certified
    non-zero at it: stage 10 excludes it. Meaning of (R_A): Sec. 4.3.
 4. **Real picture (item 4).** Real points are 10-20 % of the 536 at every point tested, with no difference between
@@ -201,8 +202,25 @@ So **(R_A)(1, g, s) fails over R at this real jet, which lies in D_ell**; and si
 (y, w, g, s) is invertible there, the implicit function theorem in h gives a real-analytic arc of such jets:
 **E_T(R) is a real curve through this point** (expected dimension 1, as over C; M40 Sec. 5).
 
-Evidence: exact (interval certificate) on M56's Q-model; CLAIM overall: one engine for the odd matrix. What ties it
-to earlier refereed work: the bordered system 'H' (det S = 0 as M_I n = 0) converges quadratically to M56's
+Evidence: exact (interval certificate) on M56's Q-model, and a second engine (next paragraph); CLAIM overall until
+refereed.
+
+**Second engine (`s12_jetsys.py`, `runs/jetsys_ET1_k22.txt`; the recipe of M56 REVIEW verdict 1).** M40's jet map X0
+(594 Taylor coefficients, 27943 terms) lifted to Q over 5 primes with a check prime; the polished point written as a
+jet of `qslib.engines.jetsys` (JetSys, written from the definition of the witness system) at 2400 bits:
+- all JetSys equations of levels <= 8 vanish (1e-697 or smaller; max |X| = 1e5.9); the odd coefficients are 0; the
+  Jacobian has 380 odd rows, 385 even rows, none mixed (parity transcription);
+- A_odd (380 odd rows x 343 odd unknowns of levels 3..9) has numerical rank 332 (one zero column, 10 dependent
+  columns with remainders 1e-652; gap of 648 orders), the count of M56's referee; after elimination 48 rows remain;
+- on them the columns c_P = J e_P, c_u = J e_u11 leave (r_P, r_u) = (-0.66493, -0.37239) and (0.69347, 0.38837) on two
+  rows and 0 on 46 (rank 1: Pi is a line), and **v_P r_P + v_u r_u = 0 to 645 digits** on all 48 rows (control with
+  the swapped vector: O(1)). The kernel direction (r_u, -r_P) is proportional to v = (-4.3883, 7.8356), and
+  r_P / r_u = 1.7856 equals S_00 / S_01 of the Q-model.
+So in the full system, written by an independent engine, [A_odd | c_P | c_u] has a kernel vector with
+(dP, du11)-part v(y): v in Pi(y). (Numerical at 2400 bits, not an interval certificate; X0 is common to both legs but
+is checked by the JetSys residuals.)
+
+What ties the first leg to earlier refereed work: the bordered system 'H' (det S = 0 as M_I n = 0) converges quadratically to M56's
 certified zero s* = 0.9746379668391487934 (20 digits agree) and reproduces sigma = sin(v, Pi) = 0.200846 and M56's
 matrix S there; the E_T point lies on the same real curve of H_R /\ {h = 1}, followed from that zero by
 pseudo-arclength (uncertified) down to g = 2.99, where sigma changes sign. A first run of the certificate failed
@@ -263,9 +281,8 @@ there is none on D_ell.
   after some zeros (the run from the pair (8, 6) stalled after its triple); the located zeros are unaffected.
 - No sign statement was looked for beyond the prior art's LP (K66); no Positivstellensatz search, no plane
   elimination, no cluster request.
-- Not done: a second engine for "v in Pi" at the E_T point (JetSys transport, recipe in M56 REVIEW verdict 1; it
-  needs M40's X0 lifted to Q). The stored point for it: `runs/etcert_ET1_k22.json` (1200-bit rationals, y in M40's
-  kernel coordinates in the order of M56's QModel.U, then w, g, s).
+- The stored E_T point: `runs/etcert_ET1_k22.json` (1200-bit rationals: y in M40's kernel coordinates in the order
+  of M56's QModel.U, then w, g, s). The JetSys leg is numerical (2400 bits); an interval version was not written.
 - Not done: mapping of H_R or E_T(R) (the brief: interpret, do not map); real zeros of quadruples (not decidable by
   search); the hyperbolic region beyond the prior art's counts.
 
@@ -327,8 +344,9 @@ Observations not explained:
 
 ## 8. Suggested next routes
 
-1. Referee: the JetSys leg for the E_T point (Sec. 5), then the status of (R_A) over R (fact 45dd7b17) can change
-   from "open" to "fails at a certified real jet in D_ell"; and the scope statement of `scope.md` (a short read).
+1. Referee: the E_T point (Sec. 4.1: certificate, JetSys leg, CORE10 transport); then the status of (R_A) over R
+   (fact 45dd7b17) can change from "open" to "fails at a certified real jet in D_ell"; and the scope statement of
+   `scope.md` (a short read).
 2. Record the scope: Theorem 1 needs (AX)_ell only (fact 80cae07b / 73f54d5f could carry the note); any later real
    or certified-numerical method works on the wedge g > 0, v > 0.
 3. Do not brief another real-mechanism lane for (i) (K66 stands, now with E_T(R) and the triples); the open real
@@ -343,7 +361,8 @@ Observations not explained:
   `s4_chain.py`, `s8_exact_check.py`; `runs/search_L1_r8.*`, `runs/chain_L2_from_r8_2.*`, `runs/chain_L3_from_8-6.*`,
   `runs/chain_L3_from_8-17.*`, `runs/exact_check.txt`.
 - `m65_et.py` (systems 'H', 'Hg', 'ET' on M56's Q-model), `s5_et_probe.py`, `s6_et_newton.py`, `s7_et_arc.py`,
-  `s9_et_cert.py`, `s10_fibre.py`, `s11_transport.py`; `runs/etarc_*.txt/.json`, `runs/ET1_k22.json`,
+  `s9_et_cert.py`, `s10_fibre.py`, `s11_transport.py`, `s12_jetsys.py` (second engine; `runs/jetsys_ET1_k22.txt`;
+  its cache `work/x0_Q.pkl` is not in git, rebuilt in 95 s); `runs/etarc_*.txt/.json`, `runs/ET1_k22.json`,
   `runs/etcert_ET1_k22.txt/.json`, `runs/fib_1_3_23o20.boxes.txt`, `runs/transport_ET1_k22.txt`; first attempts in
   `runs/old/`.
 
@@ -354,6 +373,7 @@ Observations not explained:
     swarm/sw run M65 swarm/M65/s4_chain.py swarm/M65/runs/chain_L2_from_r8_2.json 0 h --steps 500 --tag L3_from_8-17
     swarm/sw run M65 swarm/M65/s7_et_arc.py swarm/M56/runs/cert_1_6_1_m2o5_k22.json -1 3000 --tag k22_m    # 2 min
     swarm/sw run M65 swarm/M65/s9_et_cert.py swarm/M65/runs/ET1_k22.json                                   # 10 s
+    swarm/sw run M65 swarm/M65/s12_jetsys.py swarm/M65/runs/etcert_ET1_k22.json                            # 3 min
     swarm/sw run M65 swarm/M65/s10_fibre.py 1,3,23/20                                                      # msolve, 3 min
     swarm/sw run M65 swarm/M65/s11_transport.py swarm/M65/runs/etcert_ET1_k22.json swarm/M65/runs/fib_1_3_23o20.boxes.txt -9.0037370940466972870 22.533541361268111043
 

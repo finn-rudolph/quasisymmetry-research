@@ -1,0 +1,15 @@
+# s12_jetsys swarm/M65/runs/etcert_ET1_k22.json, PREC 2400; 2026-11-22 00:38
+X0 over Q: 594 unknowns, 27943 terms, largest coefficient 6 digits, primes [67108859, 67108837, 67108819, 67108777, 67108763, 67108757] (last = check) (0s)
+second jet read from the JetSys jet: P = 0, T = -1.00000000000, u11 = 0, u12 = -0.493814085798, u21 = 2.80153410950, k = 1.0000000  (expected 0, -h, 0, h - g/2, 2s - h + g/2, 1)
+   h - g/2 = -0.493814085798, 2s - h + g/2 = 2.80153410950
+Check A: log10 max |residual| per level: 1: -inf 2: -inf 3: -722 4: -720 5: -702 6: -699 7: -699 8: -697 9: 7   (max |X| = 1e5.9; 765 equations)
+invariance: log10 max |odd coefficient of X| = -inf
+Check B: rows with odd-column entries only: 380; with even-column entries only (or none): 385; mixed: 0 (must be 0)
+A_odd: 380 odd rows x 343 odd unknowns of levels 3..9; eliminating (3s so far)
+numerical rank of A_odd: 332 of 343 columns (1 zero columns); pivots, log10 relative to the column: smallest -4.3; dependent columns: 10, their largest remainder: 1e-652 relative (gap between the two groups: 648 orders)
+Check C: non-pivot rows: 48 (their A-part: 1e-650 relative); log10 max |r_P| = -0.2, log10 max |r_u| = -0.4; rows where (r_P, r_u) is not numerically 0: 2
+   row 181: r_P = -0.6649293980, r_u = -0.3723910194;  log10 |v_P r_P + v_u r_u| - log10 max(|v_P r_P|, |v_u r_u|) = -646;  control with (v_u, v_P): 0.1
+   row 303: r_P = 0.6934678249, r_u = 0.3883738499;  log10 |v_P r_P + v_u r_u| - log10 max(|v_P r_P|, |v_u r_u|) = -645;  control with (v_u, v_P): 0.1
+   over all 48 non-pivot rows: log10 max |v_P r_P + v_u r_u| - log10 max(|v_P| |r_P|, |v_u| |r_u|) = -645   (v = (-4.38829704664, 7.83560172413))
+   2 x 2 minor of (r_P, r_u) on the rows 181, 303: 1e-645 relative (rank 1: Pi is a line, as in M56 REVIEW verdict 1)
+# done 87s

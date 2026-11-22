@@ -1,4 +1,4 @@
-Last updated 2026-11-22 00:31 by M65 (Claude Fable 5.2)
+Last updated 2026-11-22 00:41 by M65 (Claude Fable 5.2)
 
 # M65 notes: (AX)(i) over the reals
 
@@ -83,3 +83,8 @@ l. 1415-1460.
 - NEXT: write result.md (sections of rules/LANE.md End), scope.md done; optional: JetSys second engine for the E_T
   point (recipe: M56 REVIEW verdict 1; needs M40's X0 lifted to Q) -- otherwise for the referee.
 - 2026-11-22 00:31: result.md written (Sec. 0-9), scope.md written. No process running. Optional next: JetSys leg.
+- 2026-11-22 00:41: **JetSys second engine DONE** (s12_jetsys.py, runs/jetsys_ET1_k22.txt): X0 lifted to Q (5 primes + check, 95 s,
+  cache work/x0_Q.pkl not in git); transported jet satisfies all JetSys equations of levels <= 8 (1e-697); A_odd
+  380 x 343, rank 332 (gap 648 orders); 48 non-pivot rows; v_P r_P + v_u r_u = 0 to 645 digits, (r_P, r_u) rank 1,
+  control O(1). First version used Python max() on overlapping arb balls (wrong maxima, printed -inf): replaced by
+  log10 of midpoints. result.md updated (Sec. 0, 4.1, 5, 8, 9).
