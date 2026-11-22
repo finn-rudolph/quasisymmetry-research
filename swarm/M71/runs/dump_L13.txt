@@ -1,0 +1,11 @@
+swarm/M71/runs/stage6_real.pkl sha256 d49b230d6ac3eaa654414075da7bddd9ab287b4112da5fc56f07cab2cd6a2828
+swarm/M25/runs/stage6_real.pkl sha256 d49b230d6ac3eaa654414075da7bddd9ab287b4112da5fc56f07cab2cd6a2828
+regenerated pkl byte-identical to M25's: True
+swarm/M71/runs/L13_polys.txt sha256 d01b2f37ca44c992bc3e4bbe8fdcea33604523e55a1705539ed34b46901afa87 bytes 244478
+round trip R1_im: 42 terms, equal: True
+round trip T11_re: 1173 terms, equal: True
+round trip T11_im: 1137 terms, equal: True
+round trip D11_re: 1428 terms, equal: True
+round trip D11_im: 1496 terms, equal: True
+R1_re is identically zero (not written)
+ALL OK

@@ -1,8 +1,8 @@
-Last updated 2026-11-22 13:46 by M71 (Claude Opus 5.5)
+Last updated 2026-11-22 13:57 by M71 (Claude Opus 5.5)
 
 # M71 notes
 
-**Status (13:46):** item 3 main identity DONE (exact symbolic, 41 checks, 0.2 s). Next: dump (L13) to .txt + sha256;
+**Status (13:57):** item 3 DONE (symbolic identity + .txt dump); item 2 checks DONE (pointwise symbolic in symb_L13; x-series symbolic to x^9 in series_dict). Next: item 4 (Fact E necessity, then full), then write-up (theorem.md, result.md), item 1, item 5.
 item 2 write-up and the qexp-parametrisation / (1.1) series checks; items 1, 4 (necessity, then Fact E in full: scope
 change 22 Nov), 5 (verdict table, split of 7a77245e into two statements).
 
@@ -34,6 +34,18 @@ be split, item 5 gives the two statements; M35 (pressure) stays out of scope.
   aT^(d0+2d1) conj(aT)^(e0+2e1) = aT^3 conj(aT), one extra complex factor aT = 240 g k (a + i). So the stored
   T11, D11 are Re, Im of (a + i) x (minimal numerator) up to real factors. Harmless for real a (a + i != 0); for
   complex parameters a = -i would be spurious. Lemma F and Theorem 1 use real a only.
+
+- 13:50 **(L13) text dump** `runs/L13_polys.txt` (sha256 d01b2f37ca44c992bc3e4bbe8fdcea33604523e55a1705539ed34b46901afa87,
+  244 KB; reader `l13io.py`; writer `dump_L13.py`, log `runs/dump_L13.txt`: round trip exact for all five). symb_L13.py
+  now reads the .txt by default (41 checks ALL OK; also ALL OK from M25's original pkl).
+- 13:56 **Item 2 series checks** (`series_dict.py`, log `runs/series_dict_sym13.txt`, ALL OK, 18 checks):
+  A1 M25 Sec. 2.2's V00, Om00 with gamma_3 from (b) = -2gk(a+i), 2ikg (algebra; realvars' images), control;
+  A2 U := c_1 (u_c)'' = -ia'' + 2i lambda a' + (lambda^2 - lambda')(1 - ia) and U m = (1-ia) m'', m'/m = -ia'/(1-ia) - lambda
+  (M27 (1.1)), jets symbolic; A3 Sec. 2.2's V00, Om00 with gamma_3 FREE = Cartesian F_x(G_y + iG_z), iW at c_1(0) = 1;
+  B qexp's recipe (own implementation from M31 Sec. 1.1) -> chi -> geometric (c_1, a, u_c = m, W = 2kgb^6, strain s):
+  exact rationals to x^10 (s to x^9), 3 seeds, axis-type and general point; SYMBOLIC in all 52 qexp variables
+  (h0, g0, s0, a_2..a_13, s_1..s_13, nr/ni_2..13) to x^9 (s to x^8) = every jet a stage-10 export uses; negative
+  controls (E0: -4ks -> -3ks; gamma_3: -5 -> -4) fail as they should. NXS = 14 (x^10): MemoryError at 3 GB.
 
 ## Dead ends
 
