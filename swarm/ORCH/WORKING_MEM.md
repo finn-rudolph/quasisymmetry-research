@@ -28,7 +28,7 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
 - Cluster: M67/CENQ (quadruple census at 15 primes, 30083360-30083376; the user's go 13:40), M70's seven jobs
   (30083787-30083793; ET_LINES, ET_PLANES, ET_H0) and M61/IIA10W 65519 run. M61/IIA10W 65521: plane chart AN UNIT
   (13:42; OUT row): the (ii-a) first target mod 65521 on the whole plane (CLAIM). Running: the prior-art check of
-  M72 ((ii-a) first target over Q by K67; cores 12-15; the user's go 14:15).
+  M72 ((ii-a) first target over Q by K67; cores 12-15; the user's go 14:08).
   Watcher: `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]'` (the prep job and the
   sentinel M67-cenqdone are watched); restart it after every notification. When CENQ is done: OUT rows via
   cluster_out.py, then a cluster-result check (Opus xhigh) before anything changes the graph or IDEAS U5/I24.
