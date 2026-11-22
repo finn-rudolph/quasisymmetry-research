@@ -38,12 +38,12 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
 - M61: resume after 65519 answers (or now on the 65521 answer, if the user prefers), then its referee.
 - Round 10 so far: M68, M69, X41 prior-art only (X41's re-aimed brief kept); M70, M71 refereed; M67/CENQ checked
   (`swarm/M67/REVIEW.md`). M69's attempts line and K64's mechanism go to the next referee or the close.
-- Waiting for the user: the process check and the close's open questions (reported 22 Nov):
+- Waiting for the user: the close's open questions (reported 22 Nov; explained again 22 Nov 15:50):
   six small rule proposals of the graph cleanup (kill-by-PID to COMMON; ORCH close order draft -> cleanups -> record
   referee; "superseded" in the cleanup table; prior-art check without a lane; model policy stated once; review_log row
   in ORCH "Lessons"); Q2 (8fed9423) restated to Theorem 1's scope?; Theorem G under Prop. Z and G* odd weight as
   implication facts?; graph README sentence for "in outline" footing; 11bdaf28's exporter link (minutes, M62's
-  `harm_gen.py`); untracked large M31 json files (git-ignore?).
+  `harm_gen.py`).
 - Next free IDs: M74, X42 (`swarm/ORCH/codex_lane.sh` accepts X1..X50).
 - Cancelling or otherwise destroying cluster jobs: only on the user's explicit go. `mit_normal` showed week-long
   start estimates on 20 Nov; `mit_preemptable` starts fast but restarts long jobs from scratch.
