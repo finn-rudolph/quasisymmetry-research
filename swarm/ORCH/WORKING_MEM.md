@@ -1,4 +1,4 @@
-Last updated 2026-11-22 16:03 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-22 16:04 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -42,7 +42,9 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
 - Idea panel on (i) (the user, 22 Nov 15:46): a dossier writer (Opus xhigh) writes `rounds/R10/panel/DOSSIER.md`;
   then three panelists independently: Fable (Agent, model fable), Opus (Agent), Astra (`codex exec`, gpt-6-astra ultra,
   detached, `-o rounds/R10/panel/answer_astra.md`); answers `rounds/R10/panel/answer_<model>.md`; then filter against
-  the attempts ledger and bring the user a shortlist. Note: round 8's Fable panel answer already had S_536 (M68 repeated
+  the attempts ledger and bring the user a shortlist. Dossier committed (64f252e); panelists running since 16:04:
+  Fable (cores 0-3), Opus max (cores 4-7), Astra (cores 16-19, detached; `swarm/.state/panel_astra.*`). After the batch
+  referee: I3's state in R10 IDEAS (X41 running since 15:13) still to update. Note: round 8's Fable panel answer already had S_536 (M68 repeated
   it).
 - The close's open questions decided (the user, 22 Nov about 15:30: all as recommended): rule edits done (26fa508); Q2 kept as
   stated; a short referee (Opus xhigh, cores 8-11) runs for M68's and M69's findings, the two Theorem G implication
