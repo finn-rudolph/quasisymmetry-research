@@ -1,0 +1,33 @@
+odd core N: rows [12, 16, 18, 21, 22, 27], columns ['o3_0', 'o3_2', 'o3_3', 'o4_2', 'Pp', 'q11']
+   N <- e4_1  (34 entries changed): largest entry 18301 terms (1.4s)
+   N <- e5_2  (29 entries changed): largest entry 17269 terms (2.5s)
+   N <- e6_1  (14 entries changed): largest entry 17239 terms (3.3s)
+   N <- e6_3  (15 entries changed): largest entry 13863 terms (4.1s)
+   N <- e7_3  (2 entries changed): largest entry 13863 terms (4.3s)
+   N <- e7_2  (3 entries changed): largest entry 11188 terms (4.6s)
+   N <- e8_1  (0 entries changed): largest entry 11188 terms (4.6s)
+   N <- e8_4  (0 entries changed): largest entry 11188 terms (4.6s)
+   N <- e8_3  (0 entries changed): largest entry 11188 terms (4.6s)
+   N <- e3_0  (35 entries changed): largest entry 10595 terms (5.4s)
+   N <- e4_0  (32 entries changed): largest entry 11315 terms (6.3s)
+   N <- e4_3  (32 entries changed): largest entry 11625 terms (7.1s)
+   N <- e5_4  (27 entries changed): largest entry 11773 terms (8.0s)
+   N <- e5_0  (22 entries changed): largest entry 11650 terms (8.9s)
+   N <- e5_1  (24 entries changed): largest entry 13002 terms (9.8s)
+   N <- e5_3  (23 entries changed): largest entry 12836 terms (10.9s)
+   N <- e6_5  (13 entries changed): largest entry 13145 terms (11.7s)
+   N <- e6_0  (7 entries changed): largest entry 13123 terms (12.3s)
+   N <- e6_4  (8 entries changed): largest entry 13100 terms (12.9s)
+   N <- e6_2  (8 entries changed): largest entry 13814 terms (13.5s)
+   N <- e7_5  (2 entries changed): largest entry 13810 terms (13.8s)
+   N <- e7_0  (0 entries changed): largest entry 13810 terms (13.8s)
+   N <- e7_1  (0 entries changed): largest entry 13810 terms (13.8s)
+variables in N after the even substitution: ['e3_1', 'e3_2', 'e3_3', 'e4_2', 'e4_4']
+free coordinates in it (K45): none
+  row 12: 1105/6/[11, 8, 11]/31b  1459/6/[11, 8, 11]/32b  2384/7/[12, 9, 12]/35b  205/4/[9, 6, 8]/28b  3480/7/[13, 10, 13]/36b  3473/7/[13, 10, 11]/36b
+  row 16: 368/5/[8, 6, 9]/24b  541/5/[9, 6, 9]/25b  948/6/[10, 7, 10]/28b  62/3/[7, 2, 6]/22b  1502/6/[10, 8, 11]/28b  1454/6/[11, 8, 9]/28b
+  row 18: 50/3/[4, 3, 7]/16b  82/3/[5, 3, 7]/17b  192/4/[6, 5, 8]/20b  5/1/[3, 1, 4]/14b  220/4/[6, 5, 9]/20b  298/4/[7, 5, 7]/20b
+  row 21: 5140/8/[16, 11, 14]/45b  6588/8/[16, 12, 14]/45b  10165/9/[17, 13, 15]/48b  1393/6/[14, 9, 11]/42b  13781/9/[18, 14, 16]/49b  13810/9/[18, 14, 14]/49b
+  row 22: 2296/7/[13, 9, 13]/39b  2934/7/[13, 9, 13]/40b  4819/8/[14, 11, 14]/43b  539/5/[11, 7, 10]/36b  6983/8/[15, 12, 15]/44b  6960/8/[15, 12, 13]/44b
+  row 27: 1259/6/[11, 8, 12]/33b  1639/6/[11, 8, 12]/34b  2710/7/[12, 9, 13]/37b  233/4/[9, 6, 9]/30b  4000/7/[13, 10, 14]/38b  3971/7/[13, 10, 12]/38b
+saved Ncore_q.pkl (19.4s)

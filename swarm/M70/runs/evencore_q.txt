@@ -1,0 +1,34 @@
+even conditions: 28, terms 14443, max degree 8
+   1: e4_1  pivot 3 h^0 g^0 s^0 (equation 18 terms); monomial contents removed []; 27 equations left, max 1578 terms (0.2s)
+   2: e5_2  pivot -4 h^0 g^0 s^0 (equation 98 terms); monomial contents removed []; 26 equations left, max 2286 terms (0.4s)
+   3: e6_1  pivot -120 h^0 g^0 s^0 (equation 296 terms); monomial contents removed []; 25 equations left, max 2345 terms (0.6s)
+   4: e6_3  pivot 24 h^0 g^0 s^0 (equation 356 terms); monomial contents removed []; 24 equations left, max 2425 terms (0.8s)
+   5: e7_3  pivot -96 h^0 g^0 s^0 (equation 1004 terms); monomial contents removed []; 23 equations left, max 2924 terms (1.1s)
+   6: e7_2  pivot 192 h^0 g^0 s^0 (equation 1100 terms); monomial contents removed []; 22 equations left, max 2916 terms (1.2s)
+   7: e8_1  pivot -10080 h^0 g^0 s^0 (equation 2407 terms); monomial contents removed []; 21 equations left, max 2916 terms (1.2s)
+   8: e8_4  pivot 576 h^0 g^0 s^0 (equation 2781 terms); monomial contents removed []; 20 equations left, max 2902 terms (1.2s)
+   9: e8_3  pivot 1920 h^0 g^0 s^0 (equation 2902 terms); monomial contents removed []; 19 equations left, max 2233 terms (1.2s)
+  10: e3_0  pivot -24 h^0 g^0 s^1 (equation 17 terms); monomial contents removed [(0, 0, 1)]; 18 equations left, max 3634 terms (1.4s)
+  11: e4_0  pivot 96 h^0 g^0 s^2 (equation 107 terms); monomial contents removed [(0, 0, 1), (0, 0, 2), (0, 0, 3), (0, 0, 4)]; 17 equations left, max 4288 terms (1.7s)
+  12: e4_3  pivot -32 h^1 g^0 s^1 (equation 91 terms); monomial contents removed [(0, 0, 1), (0, 0, 2)]; 16 equations left, max 6233 terms (2.1s)
+  13: e5_4  pivot -6144 h^2 g^0 s^2 (equation 326 terms); monomial contents removed [(1, 0, 1), (1, 0, 2), (2, 0, 1), (2, 0, 2), (2, 0, 3), (2, 0, 4)]; 15 equations left, max 10016 terms (2.6s)
+  14: e5_0  pivot 61440 h^2 g^0 s^3 (equation 878 terms); monomial contents removed [(2, 0, 3)]; 14 equations left, max 10280 terms (3.2s)
+  15: e5_1  pivot -768 h^2 g^1 s^2 (equation 714 terms); monomial contents removed [(2, 0, 2), (2, 1, 2)]; 13 equations left, max 11498 terms (3.9s)
+  16: e5_3  pivot 24576 h^3 g^0 s^2 (equation 754 terms); monomial contents removed [(2, 0, 2), (3, 0, 2)]; 12 equations left, max 11631 terms (4.6s)
+  17: e6_5  pivot -98304 h^4 g^0 s^3 (equation 1723 terms); monomial contents removed [(3, 0, 3), (4, 0, 3), (5, 0, 3)]; 11 equations left, max 11737 terms (5.3s)
+  18: e6_0  pivot -983040 h^4 g^0 s^4 (equation 3812 terms); monomial contents removed [(4, 0, 4), (5, 0, 4)]; 10 equations left, max 11718 terms (6.0s)
+  19: e6_4  pivot -393216 h^5 g^0 s^3 (equation 3287 terms); monomial contents removed [(4, 0, 3)]; 9 equations left, max 12713 terms (6.6s)
+  20: e6_2  pivot -1966080 h^5 g^2 s^3 (equation 4594 terms); monomial contents removed [(5, 1, 3), (5, 2, 3), (5, 3, 3), (7, 3, 3)]; 8 equations left, max 13873 terms (7.0s)
+  21: e7_5  pivot 47185920 h^6 g^0 s^4 (equation 6564 terms); monomial contents removed [(5, 0, 4), (7, 0, 4)]; 7 equations left, max 15299 terms (7.5s)
+  22: e7_0  pivot -660602880 h^6 g^0 s^5 (equation 12779 terms); monomial contents removed [(6, 0, 5), (7, 0, 5)]; 6 equations left, max 14248 terms (7.8s)
+  23: e7_1  pivot 11796480 h^6 g^3 s^4 (equation 14248 terms); monomial contents removed []; 5 equations left, max 12490 terms (7.8s)
+core: 5 equations in ['e3_1', 'e3_2', 'e3_3', 'e4_2', 'e4_4']; terms [12490, 2892, 6000, 1614, 683]; total degrees [22, 16, 19, 15, 12]; jet degrees [23, 17, 21, 15, 13]
+eliminated 23: ['e4_1', 'e5_2', 'e6_1', 'e6_3', 'e7_3', 'e7_2', 'e8_1', 'e8_4', 'e8_3', 'e3_0', 'e4_0', 'e4_3', 'e5_4', 'e5_0', 'e5_1', 'e5_3', 'e6_5', 'e6_0', 'e6_4', 'e6_2', 'e7_5', 'e7_0', 'e7_1']; free (in no equation, not eliminated): ['e7_4', 'e8_0', 'e8_2', 'e8_5', 'e8_6']
+pivots: [('e4_1', 3, [0, 0, 0]), ('e5_2', -4, [0, 0, 0]), ('e6_1', -120, [0, 0, 0]), ('e6_3', 24, [0, 0, 0]), ('e7_3', -96, [0, 0, 0]), ('e7_2', 192, [0, 0, 0]), ('e8_1', -10080, [0, 0, 0]), ('e8_4', 576, [0, 0, 0]), ('e8_3', 1920, [0, 0, 0]), ('e3_0', -24, [0, 0, 1]), ('e4_0', 96, [0, 0, 2]), ('e4_3', -32, [1, 0, 1]), ('e5_4', -6144, [2, 0, 2]), ('e5_0', 61440, [2, 0, 3]), ('e5_1', -768, [2, 1, 2]), ('e5_3', 24576, [3, 0, 2]), ('e6_5', -98304, [4, 0, 3]), ('e6_0', -983040, [4, 0, 4]), ('e6_4', -393216, [5, 0, 3]), ('e6_2', -1966080, [5, 2, 3]), ('e7_5', 47185920, [6, 0, 4]), ('e7_0', -660602880, [6, 0, 5]), ('e7_1', 11796480, [6, 3, 4])]
+monomial contents removed (h, g, s exponents): [(0, 0, 1), (0, 0, 2), (0, 0, 3), (0, 0, 4), (1, 0, 1), (1, 0, 2), (2, 0, 1), (2, 0, 2), (2, 0, 3), (2, 0, 4), (2, 1, 2), (3, 0, 2), (3, 0, 3), (4, 0, 3), (4, 0, 4), (5, 0, 3), (5, 0, 4), (5, 1, 3), (5, 2, 3), (5, 3, 3), (6, 0, 5), (7, 0, 4), (7, 0, 5), (7, 3, 3)]
+   core equation: 12490 terms, degree in (h, g, s) [17, 13, 13], jet degree 9, max coefficient 44 bits
+   core equation: 2892 terms, degree in (h, g, s) [12, 9, 10], jet degree 7, max coefficient 31 bits
+   core equation: 6000 terms, degree in (h, g, s) [14, 11, 11], jet degree 8, max coefficient 38 bits
+   core equation: 1614 terms, degree in (h, g, s) [11, 8, 9], jet degree 6, max coefficient 29 bits
+   core equation: 683 terms, degree in (h, g, s) [9, 7, 7], jet degree 5, max coefficient 23 bits
+saved; 10.2s

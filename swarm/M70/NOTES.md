@@ -1,8 +1,8 @@
-Last updated 2026-11-22 12:58 by lane M70 (Claude Opus 5.5)
+Last updated 2026-11-22 13:07 by lane M70 (Claude Opus 5.5)
 
 # M70 notes
 
-**Status (2026-11-22 12:58):** item 1 (a) done (exact odd core over Z on the Q-model); next: kernel vectors, even core, K45.
+**Status (2026-11-22 13:07):** item 1 (a)-(c) done exactly (odd core, rank C <= 26, even core EC9, K45 closed on h g s != 0); next: cross-checks (slices vs M, M16 full Jacobian, CORE10), then item 2.
 
 ## Plan
 - Item 1 (required): exact odd core over Q (symbolic (h,g,s)), 22 monomial pivots as guards, 4 zero columns,
@@ -33,3 +33,23 @@ Last updated 2026-11-22 12:58 by lane M70 (Claude Opus 5.5)
   27-minors vanish on the dense set h s != 0, so identically: a polynomial identity in the jet and (h, g, s)).
   Sizes of N over Z equal the prior check's mod-p sizes (up to one cancellation mod p); coefficients <= 45 bits.
   N before any even substitution contains e7_4 (rows 21, 22, columns Pp, q11): K45 needs the even reduction.
+- 2026-11-22 13:02 **Item 1 (b), exact, independent of (a):** `rankC_cert.py` (0.2 s), log `runs/rankC_cert.txt`. Four explicit
+  kernel vectors of C, verified C k = 0 on all 28 rows over Q[jet, h, g, s]. Structure (read off the Q-model, checked):
+  the level 7-8 odd columns occur only in rows 10, 11, 14, 19-26; o8_0 in none (zero column); level 8 only in rows
+  19, 20, 23, with entries B8 = [[-12, -12/5, 0, 0, 336(h+s)], [0, -24, -40, 0, -3360(h+s)], [0, 0, -20, -420,
+  1680(h+s)]] (rank 3 everywhere: the o8_1..o8_3 minor is -5760); the other eight rows touching level 7 have
+  parameter-only entries on o7_0..o7_4 (A7, 8 x 5, rank 4 over Q(h,g,s)) with kernel x = (2h+s, s, 6s, -20s, 6s).
+  Kernel of C: e(o8_0), ker B8 = <(-7, 35, -21, 1, 0), (84(h+s), -280(h+s), 84(h+s), 0, 1)> (level 8), and x extended
+  by a level-8 solution y (jet dependent, 6 terms). So rank C <= 26 at EVERY jet and every (h, g, s), and why: the odd
+  analogue of K45's free even directions (3 at level 8, 1 at level 7; even: 4 + 1).
+- 2026-11-22 13:07 **Item 1 (c), exact (on the Q-model):** `evencore_q.py` (10 s; log `runs/evencore_q.txt`): the 28 even
+  conditions reduce with 23 monomial pivots (integer x h^a g^b s^c: 9 constants, then s, s^2, hs, ..., h^6 g^3 s^4;
+  g occurs in three) to EC9 = 5 equations in (e3_1, e3_2, e3_3, e4_2, e4_4), 683-12490 terms, jet degrees 5-9,
+  (h,g,s)-degrees <= 17, coefficients <= 44 bits; free (in no equation): e7_4, e8_0, e8_2, e8_5, e8_6 (as at slices).
+  `evencore_q.py --compose` (19 s; `runs/Ncompose_q.txt`): N composed with the substitution, rows scaled by monomials:
+  **only the 5 core unknowns and (h, g, s) occur: K45 closed exactly on h g s != 0** (N on the invariant locus is a
+  function of the levels-3/4 core coordinates; E_T is a union of whole 5-dimensional free families). Composed N:
+  entry jet degrees row 18: 3,3,4,1,4,4 ... row 21: 8,8,9,6,9,9; terms 5-13810; (h,g,s)-degrees <= 18.
+  Bad primes of all reductions (pivots, removed integer contents, row scales): {2, 3, 5, 7} only
+  (`runs/cores_summary.txt`): the cores reduce correctly mod every p >= 11, 37, 43, 53 included (the prior check's
+  "53 bad" came from mod-p arithmetic without content removal). sha256: EC9 a9099964..., composed N 88922cc7...
