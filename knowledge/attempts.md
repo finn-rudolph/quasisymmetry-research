@@ -125,13 +125,12 @@ D_ell = {g0 s0 != 0, g0 (g0 - 4h0 + 4s0) > 0} ([[6394de0d|Scope of (AX) in Theor
 - Not tried: CORE10's split charts or the weighted order on the cluster; X38's certificate route at stage 10, on
   another plane or over F_p(h0); a second exporter on X38's conic; the quadruple census at 15-25 primes (K54) or a
   weighted-F4 line test of core[0..4] + core[5, 6, 8, 9] against the full CORE10 (M67's options, not run). Leads in
-  `rounds/R9/IDEAS.md`: tried in round 9 without a route: I1 (X39), I4 (X38: one plane at stage 11 mod p), I20 (X40),
-  I24 (M67: census, no quadruple zero); open: I2 (stage-10 polynomials in the stage-9 algebra; partly explored), I3
-  (tangent cone along the symmetric family), I5 (stage-9 criterion with a small failure set), I6 (M60's (R1)-(R3)),
-  I18 (the bigrading as elimination weights), I23 (h0 = 0 through its stage-7/8 functions), I25 (X38's route on
-  further planes), I26 (the prescribed contact derivative with the affine source kept), I27 (closure at singular
-  fibres), I28 (collinearity on H), I29 (certified real exclusion on boxes of D_ell), I30 (isotropy of the general
-  family); ledger U5, U7, U9-U15 (U1 explained by M63; U3 for CORE10 and U6 by M64; U4 in part by M65).
+  `rounds/R9/IDEAS.md`, tried in round 9 without a route: I1 (X39), I2 (partly), I4 (X38: one plane at stage 11 mod
+  p), I5 (nothing lighter than the five functions), I20 (X40), I24 (M67: census, no quadruple zero); set aside: I6.
+  Open, in `rounds/R10/IDEAS.md` (numbers kept): I3 (tangent cone along the symmetric family), I17 (smaller necessary
+  subsystems), I18 (the bigrading as elimination weights), I23 (h0 = 0 through its stage-7/8 functions), I25 (X38's
+  route on further planes), I26 (the prescribed contact derivative), I27 (closure at singular fibres), I28
+  (collinearity on H), I29 (certified real exclusion on boxes of D_ell); ledger U2, U3 (rest), U5, U8, U10-U15, U17.
 
 ## (AX)(ii-a) first target (no stage-10 jet with nr2 != 0), mod p and over Q
 
@@ -165,7 +164,8 @@ Pieces: the plane h0 g0 (8h0 + g0) != 0, the lines h0 = 0 and 8h0 + g0 = 0 (each
   629-796 s, 8.6 GB); all CLAIM, refereed. Stopped: the plane chart AN, no answer at 65521 (84000 s cap, 75 GB, F4
   degree 17, 63k pairs pending, about 1.3 of 32 cores busy), cancelled at 65519; locally (3 GB) no chart AN line and
   not the plane chart B. Scope: stage 10, this formulation, msolve 0.11 DRL. Row subsets chosen at points: K19 (5).
-  Next: `rounds/R9/IDEAS.md` I12 (weighted F4; M61, below), I11 (chart AN over F_p(h0, g0); untried).
+  Next: `rounds/R10/IDEAS.md` I12 (weighted F4; M61, below); I11 (chart AN over F_p(h0, g0)) set aside on M61's
+  prior-art measurement (`rounds/R9/IDEAS.md` I11).
   `swarm/M52/result.md`, `REVIEW.md`.
 - M63 (round 9): at s0 = 0 the five coefficient functionals [x z^5], [x y z^4], [x^3 z^3], [x y^2 z^3],
   [x^3 y z^2] + [x y^3 z^2] of Phi_6 are necessary at every invariant stage-9 jet (exact); with V9 they form a necessary
