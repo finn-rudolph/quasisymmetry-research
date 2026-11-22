@@ -31,8 +31,8 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
   S_536, Z's container is pi(E_T); M69: conic an artefact; X41: local only, re-aimed brief kept). Running: lane M70
   (E_T as the container of (i)'s failure set; Opus max, cores 4-7; launched 12:45). The user allowed ONE cluster
   request at its gate: only if E_T on a line works locally and the plane does not fit in 6 GB. Running: lane M71
-  (trust base: M25 read where Theorem 1 uses it; Opus max, cores 8-11; narrower scope: Fact E in full and M35 not in
-  scope; whether the referee splits 7a77245e: ask the user at the referee). After M61/IIA10W answers: propose the
+  (trust base: M25 read where Theorem 1 uses it; Opus max, cores 8-11; narrower scope plus Fact E in full (M35 not in
+  scope); its referee splits 7a77245e into the part Theorem 1 uses and the rest (the user, 22 Nov). After M61/IIA10W answers: propose the
   (ii-a) first target over Q (K67 lift of chart L = 0, and chart AN if M61 gives [1]) to the user (agreed to decide
   then). X41's re-aimed brief kept, not launched. M69's
   attempts line and K64's mechanism go to the next referee or the close.

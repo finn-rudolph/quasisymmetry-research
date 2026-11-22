@@ -91,15 +91,16 @@ sentence each on who uses them. Read them in full only if time is left.
      powers of g0 stripped, and e50's h0 on D[1,1,0] off h0 = 0.
    - Check the stripped contents from the stored logs or a rerun of one call per export.
    - This closes Fact E for Theorem 1 and every unit-ideal fact.
-   - Not in scope (the user, 22 Nov: the narrower scope): Fact E in full (equivalence). Record in `result.md` how it
-     could be closed (Prop. 2 (i) for all n, or the per-call pivot logs) as a suggestion.
+   - In scope (the user, 22 Nov), after the necessity direction: Fact E in full (equivalence), by Prop. 2 (i) for all
+     n (the symbol argument, `PRIOR_ART.md` Sec. 4) or by the per-call pivot logs. The existence-type facts need it
+     (stage-9 covers, E_T points, X40's closure, the "fails at stage 9" claims).
 5. **Verdict table and graph proposal.** One row per M25 step (Lemma 1; Sec. 2.1-2.2; Prop. 2; Lemma 3 (a), (b),
    (c); Prop. 4 (a), (b); Prop. 5 (a)-(c) and the T11/D11 construction). Columns:
    - used by Theorem 1? used by which other facts: M34's Lemma F0 (Theorem A0), M35, X40's e6dbe69f, M27's engine;
    - verdict (proved / gap / needs X);
    - evidence and files.
    Then a graph-ready proposal for [7a77245e], [c288533e], [8da8c3b8]: what the referee could upgrade, and whether
-   7a77245e should be split into the part Theorem 1 uses and the rest (the orchestrator decides).
+   7a77245e is to be split into the part Theorem 1 uses and the rest (the user, 22 Nov): give the two statements.
 6. Not in scope (the user, 22 Nov): the same symbolic Cartesian identity for M35's line system with pressure
    [992e4afc]; a suggestion for `rounds/R10/IDEAS.md`.
 
