@@ -23,11 +23,10 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
 - Round 9 closed (the user, 22 Nov); round 10 opened with no lane chosen (`rounds/R10/LANES.md`: A finishing M61, B
   the IDEAS review's shortlist of five exploration lanes, C housekeeping). Record `rounds/R9/RESULTS.md` refereed.
 - Paused: M61 until M61/IIA10W answers (29972585 at 65521, latest about 14:00 EST 22 Nov; 29972586 at 65519, latest
-  about 23:30 EST); then resume M61 (SendMessage or a fresh lane from `swarm/M61/NOTES.md`; its logs now go to
+  about 01:00 EST 23 Nov); then resume M61 (SendMessage or a fresh lane from `swarm/M61/NOTES.md`; its logs now go to
   `rounds/R10/cluster_out/M61_IIA10W/`, not R9's), then its referee (it also enters M61's new ideas in R10 from I34).
-- The cluster login dropped at about 09:45: ask the user for `! ssh engaging true`, then restart the watcher
-  (`WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-'`); the old watcher (task btemi25n6) may still run:
-  stop it first.
+- Watcher restarted 10:12 on R10's bulletin (`WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-'`);
+  restart it after every notification while jobs run.
 - Waiting for the user: round 10's lanes; the process check and the close's open questions (reported 22 Nov):
   six small rule proposals of the graph cleanup (kill-by-PID to COMMON; ORCH close order draft -> cleanups -> record
   referee; "superseded" in the cleanup table; prior-art check without a lane; model policy stated once; review_log row
