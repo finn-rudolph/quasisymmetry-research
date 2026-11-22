@@ -1,4 +1,4 @@
-Last updated 2026-11-22 10:59 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-22 11:11 by the orchestrator (Claude Opus 5.5)
 
 # Round 10: ideas and unexplained regularities
 
@@ -197,7 +197,11 @@ Map of the carried entries:
   unchecked.)
 - First test: check the counts (dim X_0 = 9, dim M_0(X_f) = 4) and the vanishing combination at one F_p-point of H
   with M40's engine (minutes); then compare the F4 degree of {stage 9, det S, four functions} with CORE10 on a line.
-- State: open.
+- State: open. M68's prior-art check (22 Nov) reads M40 Theorem 2 (ae63ff29, proved) as a container: every stage-10
+  jet's truncation lies in E_T, so the parameters where (i) fails lie in pi(E_T), expected to be a curve (M40 Sec. 5;
+  locally M65's square system at h0 = 1): (i) is a statement along a curve. Computing E_T was walled in round 8 at
+  3 GB (det M with 5e4 terms at a slice; the kernel form crashed msolve at 2.1 GB; `swarm/M60/PRIOR_ART.md`).
+  `swarm/M68/PRIOR_ART.md`.
 
 ### I29. Certified real exclusion of stage-10 jets on compact boxes of D_ell (source: `rounds/R9/IDEAS.md` I29; `swarm/M65/result.md` Sec. 7 N2)
 
@@ -293,7 +297,12 @@ Map of the carried entries:
   29 and 41 (bad primes; `swarm/M67/PRIOR_ART.md`, `swarm/M67/prior/s9_vdim_sample_p*.txt`).
 - Why it matters: censuses at small primes (K54) lose a third of their points, and the drop locus may be larger than
   the four known planes.
-- State: unexplained (not looked into).
+- State: explained by M68's prior-art check (CLAIM, mod 43, 47 on the plane h0 = 1 and one line mod 65521;
+  unrefereed; no lane): the degenerate fibres are the escape locus D (vdim < 536; a cone of degree about 187, about
+  14/p of the points; it contains M31's four planes and 5g0 = 12h0, 5g0 = 12s0) plus the branch locus B (non-reduced
+  fibres; not a cone, about 0.8/p). D is a cone because the top forms at infinity (M42/M46's weight B) carry a hidden
+  grading (exact). The monodromy of the stage-9 cover is S_536 at five primes (no splitting, blocks or deck
+  transformations). Neither D nor B carries Z (I28). `swarm/M68/PRIOR_ART.md`.
 
 ### U10. h = s three times (source: `rounds/R9/IDEAS.md` U10; `swarm/X39/plane_audit.md`; `swarm/X39/REVIEW.md` verdicts 6, 14)
 
@@ -413,4 +422,7 @@ Map of the carried entries:
   homogeneous top parts of the rows (M46's B-tops) is suggested, not checked.
 - Why it matters: a hidden grading of the top parts would say which loci of the certificates (and possibly of Z) are
   cones, and give a weighting in which they are visible.
-- State: unexplained (M68's prior-art check was told).
+- State: partly explained by M68's prior-art check: the escape locus D is a cone because the top forms at infinity
+  have a hidden grading (weights (3, 1, 4, 2, 3) on (s1v, s2v, nr2, nr3, ni2), 5 on h0, g0, s0; exact); g0 = 2h0 is a
+  plane of D; g0 = -4h0 and the quadric cone are not in D (a reading through leading weighted forms of the
+  certificate orders is untested).

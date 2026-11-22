@@ -1,0 +1,6 @@
+M40 census mod 53, plane h = 1: 746 points, 457 with 536 simple jets
+   transitivity: orbit sizes compatible with every element: []; full 536-cycles: 1
+   elements with a prime cycle q, n/2 < q <= n-3: 48, e.g. [(479, ('1', '1', '5')), (521, ('1', '1', '9')), (317, ('1', '1', '14'))]
+   signs: even 218, odd 239
+   share with a fixed point: 0.650 (S_n: 0.632); mean #fixed points 1.04 (S_n: 1); mean #cycles 6.99 (S_n: 6.86)
+   => G = S_536 (transitive, contains a prime cycle > n/2 hence A_n by Jordan, both signs)

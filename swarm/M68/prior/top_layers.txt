@@ -1,0 +1,38 @@
+core[0]: B-degree 7, 64 terms
+   layer 0 (B-degree 7): 20 x-monomials, parameter degrees [2, 3, 4, 5, 6]
+   layer 1 (B-degree 6): 17 x-monomials, parameter degrees [2, 3, 4, 5, 6, 7]
+   layer 2 (B-degree 5): 10 x-monomials, parameter degrees [2, 3, 4, 5, 6, 7, 8]
+   layer 3 (B-degree 4): 8 x-monomials, parameter degrees [2, 3, 4, 5, 6, 7, 8, 9, 10]
+   B-degree(x) + parameter degree over all terms: [6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+core[1]: B-degree 9, 135 terms
+   layer 0 (B-degree 9): 38 x-monomials, parameter degrees [2, 3, 4, 5, 6, 7]
+   layer 1 (B-degree 8): 32 x-monomials, parameter degrees [2, 3, 4, 5, 6, 7, 8, 9]
+   layer 2 (B-degree 7): 21 x-monomials, parameter degrees [2, 3, 4, 5, 6, 7, 8, 9, 10]
+   layer 3 (B-degree 6): 17 x-monomials, parameter degrees [2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+   B-degree(x) + parameter degree over all terms: [6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+core[2]: B-degree 6, 43 terms
+   layer 0 (B-degree 6): 16 x-monomials, parameter degrees [1, 2, 3, 4]
+   layer 1 (B-degree 5): 10 x-monomials, parameter degrees [1, 2, 3, 4, 5]
+   layer 2 (B-degree 4): 8 x-monomials, parameter degrees [1, 2, 3, 4, 5, 6, 7]
+   layer 3 (B-degree 3): 4 x-monomials, parameter degrees [2, 3, 4, 5, 6, 7, 8]
+   B-degree(x) + parameter degree over all terms: [5, 6, 7, 8, 9, 10, 11, 12]
+core[3]: B-degree 8, 94 terms
+   layer 0 (B-degree 8): 29 x-monomials, parameter degrees [1, 2, 3, 4, 5]
+   layer 1 (B-degree 7): 21 x-monomials, parameter degrees [1, 2, 3, 4, 5, 6, 7]
+   layer 2 (B-degree 6): 17 x-monomials, parameter degrees [1, 2, 3, 4, 5, 6, 7, 8]
+   layer 3 (B-degree 5): 10 x-monomials, parameter degrees [1, 2, 3, 4, 5, 6, 7, 8, 9]
+   B-degree(x) + parameter degree over all terms: [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+core[4]: B-degree 10, 190 terms
+   layer 0 (B-degree 10): 54 x-monomials, parameter degrees [3, 4, 5, 6, 7, 8, 9]
+   layer 1 (B-degree 9): 39 x-monomials, parameter degrees [3, 4, 5, 6, 7, 8, 9, 10]
+   layer 2 (B-degree 8): 32 x-monomials, parameter degrees [3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+   layer 3 (B-degree 7): 21 x-monomials, parameter degrees [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+   B-degree(x) + parameter degree over all terms: [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]
+grading making the top 1 B-layer(s) of every row homogeneous (layer k with its own constant): {(c4/5 - 7/5, 2*c4/5 - 19/5, c4/10 - 1/5, 3*c4/10 - 13/5, c4/5 - 7/5, 7*c4/10 - 2/5, 9*c4/10 - 4/5, 3*c4/5 - 6/5, 4*c4/5 - 8/5, c4)}
+grading making the top 2 B-layer(s) of every row homogeneous (layer k with its own constant): EmptySet
+grading making whole rows homogeneous: EmptySet
+core[0] B-top form: T(lam P, mu^-v x) / T(P, x) = mu^k with k = [(-2,)] for mu = 2, 3, 5, 7
+core[1] B-top form: T(lam P, mu^-v x) / T(P, x) = mu^k with k = [(-4,)] for mu = 2, 3, 5, 7
+core[2] B-top form: T(lam P, mu^-v x) / T(P, x) = mu^k with k = [(-6,)] for mu = 2, 3, 5, 7
+core[3] B-top form: T(lam P, mu^-v x) / T(P, x) = mu^k with k = [(-8,)] for mu = 2, 3, 5, 7
+core[4] B-top form: T(lam P, mu^-v x) / T(P, x) = mu^k with k = [(0,)] for mu = 2, 3, 5, 7

@@ -1,0 +1,2 @@
+input: 11 polynomials, 14083 terms, 282385 bytes, sha256 5e1bf227a917ab55
+msolve -g 1, 4 threads: 89 s; answer ok False, status killed by signal 11 (SIGSEGV)

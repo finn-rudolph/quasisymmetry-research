@@ -1,0 +1,8 @@
+trace on the line: deg num 686, deg den 681 (checked at 40 held-out samples)
+distinct poles (degree of the radical of den): 187; F_p-rational: 15
+  h0 = s0        meets the line at t = 13632: pole order 8
+  4h0 + 5g0 = 0  meets the line at t = 59125: pole order 2
+  g0 = 2h0       meets the line at t = 55788: pole order 8
+  2h0 + s0 = 0   meets the line at t =  8538: pole order 4
+  5g0 = 12h0     meets the line at t =  1236: pole order 11
+  5g0 = 12s0     meets the line at t = 30130: pole order 8

@@ -1,0 +1,30 @@
+== frob_p65521.jsonl: 200 points, 199 usable (vdim = deg = 536, squarefree); others (vdim, eliminant degree, squarefree): {(534, 534, True): 1}
+   transitivity: orbit sizes compatible with every element: []; full 536-cycles: 0
+   elements with a prime cycle q, n/2 < q <= n-3: 24, e.g. [(383, [24200, 39965, 37116]), (269, [40244, 24657, 9736]), (359, [30540, 31484, 31709])]
+   signs: even 100, odd 99
+   share with a fixed point: 0.673 (S_n: 0.632); mean #fixed points 1.07 (S_n: 1); mean #cycles 6.79 (S_n: 6.86)
+   => G = S_536 (transitive, contains a prime cycle > n/2 hence A_n by Jordan, both signs)
+== frob_p65519.jsonl: 200 points, 200 usable (vdim = deg = 536, squarefree); others (vdim, eliminant degree, squarefree): {}
+   transitivity: orbit sizes compatible with every element: []; full 536-cycles: 0
+   elements with a prime cycle q, n/2 < q <= n-3: 20, e.g. [(433, [27822, 3874, 54189]), (421, [41120, 38208, 62110]), (389, [40244, 24657, 9736])]
+   signs: even 108, odd 92
+   share with a fixed point: 0.625 (S_n: 0.632); mean #fixed points 0.94 (S_n: 1); mean #cycles 6.99 (S_n: 6.86)
+   => G = S_536 (transitive, contains a prime cycle > n/2 hence A_n by Jordan, both signs)
+== frob_p1009.jsonl: 200 points, 194 usable (vdim = deg = 536, squarefree); others (vdim, eliminant degree, squarefree): {(535, 535, True): 3, (534, 534, True): 2, (536, 535, True): 1}
+   transitivity: orbit sizes compatible with every element: []; full 536-cycles: 0
+   elements with a prime cycle q, n/2 < q <= n-3: 23, e.g. [(367, [148, 554, 121]), (491, [747, 460, 295]), (373, [41, 986, 685])]
+   signs: even 95, odd 99
+   share with a fixed point: 0.701 (S_n: 0.632); mean #fixed points 1.05 (S_n: 1); mean #cycles 6.94 (S_n: 6.86)
+   => G = S_536 (transitive, contains a prime cycle > n/2 hence A_n by Jordan, both signs)
+== frob_p47.jsonl: 200 points, 129 usable (vdim = deg = 536, squarefree); others (vdim, eliminant degree, squarefree): {(535, 535, True): 39, (534, 534, True): 10, (534, 533, True): 1, (536, 535, True): 5, (533, 533, True): 6, (535, 534, True): 2, (536, None, None): 5, (531, None, None): 1, (535, None, None): 1, (533, 532, True): 1}
+   transitivity: orbit sizes compatible with every element: []; full 536-cycles: 0
+   elements with a prime cycle q, n/2 < q <= n-3: 18, e.g. [(409, [26, 4, 15]), (433, [9, 16, 26]), (389, [27, 23, 44])]
+   signs: even 70, odd 59
+   share with a fixed point: 0.659 (S_n: 0.632); mean #fixed points 0.98 (S_n: 1); mean #cycles 7.05 (S_n: 6.86)
+   => G = S_536 (transitive, contains a prime cycle > n/2 hence A_n by Jordan, both signs)
+== frob_p43.jsonl: 200 points, 126 usable (vdim = deg = 536, squarefree); others (vdim, eliminant degree, squarefree): {(535, 535, True): 34, (534, 534, True): 15, (531, 531, True): 2, (536, 535, True): 3, (535, 534, True): 3, (533, 533, True): 11, (536, None, None): 3, (532, 532, True): 1, (535, None, None): 1, (535, 533, True): 1}
+   transitivity: orbit sizes compatible with every element: []; full 536-cycles: 0
+   elements with a prime cycle q, n/2 < q <= n-3: 18, e.g. [(271, [32, 27, 3]), (307, [35, 7, 24]), (349, [23, 42, 6])]
+   signs: even 66, odd 60
+   share with a fixed point: 0.651 (S_n: 0.632); mean #fixed points 0.94 (S_n: 1); mean #cycles 6.97 (S_n: 6.86)
+   => G = S_536 (transitive, contains a prime cycle > n/2 hence A_n by Jordan, both signs)
