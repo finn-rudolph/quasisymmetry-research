@@ -1,11 +1,11 @@
-Last updated 2026-11-22 14:03 by M71 (Claude Opus 5.5)
+Last updated 2026-11-22 14:15 by M71 (Claude Opus 5.5)
 
 # M71 notes
 
-**Status (14:03):** computations for items 2, 3, 4 DONE (all exact, logs in runs/). Next: write theorem.md (Lemma A =
-Sec. 2.1, Lemma B gauge, Lemma 3 with hand proof of (b), Prop. L13, Fact E: Prop. N necessity, Prop. E in full via the
-principal symbol), then result.md (items 1-5, verdict table, split of 7a77245e). If time: Props. 4 (a) S1 display,
-4 (b), 5 (a)-(c) as algebra checks on the certified stored polynomials (not used by Theorem 1).
+**Status (14:15): DONE (stop criterion met: items 1-5 done).** `result.md` (verdicts, table, graph proposal with the
+two statements of the split), `theorem.md` (proofs), `rerun.sh` (all checks, ~2 min, ALL OK at 14:13). Optional
+Props. 4-5 checks also done (`runs/props45.txt`). Nothing left for a successor except the suggestions in result.md
+Sec. 8 (I-a pressure case, I-b Count, I-c engine for pjet2, I-d general points).
 
 Scope (orchestrator, 22 Nov, after launch): Fact E in full IS in scope (after the necessity direction); 7a77245e will
 be split, item 5 gives the two statements; M35 (pressure) stays out of scope.
@@ -65,9 +65,14 @@ be split, item 5 gives the two statements; M35 (pressure) stays out of scope.
 
 (none)
 
+- 14:07-14:12 **write-up**: `theorem.md` (Lemma A, Lemma B, Lemma 3 + hand proof of (b), Prop. L13, Prop. N, Lemmas S,
+  R, Prop. E); `result.md` (items 1-5, table, Sec. 5.1 graph proposal: split of 7a77245e into "the part Theorem 1 uses"
+  (proved) and "the rest" (in outline); c288533e and 8da8c3b8 upgrade proposals).
+- 14:11 **Props. 4-5 (optional)** (`props45.py`, `runs/props45.txt`, ALL OK, 18 checks): Prop. 4 (a) R1 = -2(2k^2 g s' -
+  S1) with the displayed 48-term S1; Prop. 4 (b) identity; Prop. 5 (a)-(c) factorisations (CA irreducible, 911 terms;
+  derivative factors as stated; M25's normalisation has one more power of k in (a), (c)). exact relative to (L13).
+- 14:13 `rerun.sh`: every cited check reruns in 1 min 41 s, ALL OK (the --bad-dict control prints FAILED as required).
+
 ## Next steps
 
-1. Dump the five stored polynomials to `runs/L13_polys.txt` (+ sha256), and make symb_L13 able to read the .txt.
-2. Item 2: write Lemma 3 (b) hand proof (3-jet at a point; done on paper: G_y = -a0 g0, G_z = -g0 at c_1(0) = 1);
-   qexp's (a, m, s) parametrisation and U = (1 - ia) m''/m as x-series identities.
-3. Item 4 (Fact E), item 5, result.md.
+None in scope. Suggestions: result.md Sec. 8.

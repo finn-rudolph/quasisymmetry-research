@@ -1,4 +1,4 @@
-Last updated 2026-11-22 14:07 by M71 (Claude Opus 5.5)
+Last updated 2026-11-22 14:15 by M71 (Claude Opus 5.5)
 
 # M71 result: the trust base of Theorem 1 (M25's line system where Theorem 1 uses it)
 
@@ -104,6 +104,8 @@ reading M25's original pkl). Done symbolically (not the fallback):
   d49b230d6ac3eaa654414075da7bddd9ab287b4112da5fc56f07cab2cd6a2828); `dump_L13.py` writes `runs/L13_polys.txt`
   (sha256 d01b2f37ca44c992bc3e4bbe8fdcea33604523e55a1705539ed34b46901afa87, 244 KB, reader `l13io.py`; round trip exact,
   `runs/dump_L13.txt`). Facts can cite the .txt; the pkl stays git-ignored.
+- R1 has a second symbolic check in other coordinates: `prior/symb_R1.py` (c-jets as variables, the stored R1 composed
+  with the geometric line jets computed with 1/k0, 1/g0; `prior/symb_R1.txt`, ALL OK).
 - Finding (not an error): the minimal fraction-free multiplier is A^2 conj(A); M25's `elim5` uses the per-variable bound
   aT^3 conj(aT), so the stored T11, D11 are Re, Im of (a + i) times the minimal numerator (up to real factors). For real a
   nothing changes; a complex-parameter statement built on (L13) would see a spurious a = -i.
@@ -162,10 +164,10 @@ L = Theorem L / (P_G), (U), (S) (superseded for Theorem 1 by Theorem A; inputs o
 | Lemma 3 (c), (E0), strain | T1 (Lemma F, (AX) meaning), X, E | proved | M26 Lemma third + off shell via M64; symbolic + series to x^9 |
 | M27 (1.1), U = (1 - ia) m''/m | T1 (Lemma F's variables) | exact (symbolic) | `runs/series_dict_sym13.txt` A2 |
 | Prop. 4 (a): E1 = -i g R1, Re E1 = 0, R1 free of stage 5 except a'' | T1, A0, P | proved (exact symbolic identity) | `theorem.md` Prop. L13 (a) |
-| Prop. 4 (a): the displayed S1, (E1) 2k^2 g s' = S1 | L, (U), (S) analyses | not used by T1; see Sec. 5.2 | - |
-| Prop. 4 (b) zero-strain identity | L ((S) branch) | not used by T1; see Sec. 5.2 | - |
+| Prop. 4 (a): the displayed S1 (48 terms), (E1) 2k^2 g s' = S1 | L, (U), (S) analyses | not used by T1; exact (R1 = -2(2k^2 g s' - S1) identically) | Sec. 5.2, `runs/props45.txt` |
+| Prop. 4 (b) zero-strain identity | L ((S) branch) | not used by T1; exact | Sec. 5.2, `runs/props45.txt` |
 | T11/D11 construction (gamma_5, gamma_5' elimination, factors stripped) | T1, A0 | proved (exact symbolic identity) | `theorem.md` Prop. L13 (c); `runs/symb_L13.txt`; `runs/L13_polys.txt` |
-| Prop. 5 (a)-(c): g''', k'''' pivots, CA, no second condition, 12-dim phase space | L, (P_G) analysis | not used by T1; see Sec. 5.2 | - |
+| Prop. 5 (a)-(c): g''', k'''' pivots, CA, no second condition, 12-dim phase space | L, (P_G) analysis | not used by T1; exact up to M25's normalising monomials in k | Sec. 5.2, `runs/props45.txt` |
 | Umbilic remark (rank 3 at h = 0) | L ((U)) | not used by T1; not re-read | M25 t31, t35 |
 | Sec. 6 Theorem L | Theorem B [0aaac2d6] (via M26) | not used by T1; not re-read | referee_round3 M25, M26 |
 
@@ -185,9 +187,11 @@ L = Theorem L / (P_G), (U), (S) (superseded for Theorem 1 by Theorem A; inputs o
    symbolic identity in a second engine, `swarm/M71/theorem.md` Sec. 1-4, `runs/symb_L13.txt`,
    `runs/series_dict_sym13.txt`). The referee could grade it ACCEPTED.
 2. *M25's line system, the rest.* Prop. 2 (ii) beyond the top-stage linearity (the formal "iff" for the differential
-   ideal, the stage assertions of all generators, the Count), Prop. 4 (a)'s S1 form and Prop. 4 (b), Prop. 5 (a)-(c), the
-   umbilic remark, Sec. 6 (Theorem L). Status unchanged: accepted in outline (referee_round3 M25), except where Sec. 5.2
-   reports a check. Users: Theorem L / Theorem B's inputs, M27's engine (pjet2), M25's slices.
+   ideal, the stage assertions of all generators, the Count), the umbilic remark, Sec. 6 (Theorem L), and the series
+   machinery of Sec. 2.2 (covariant derivative, Lam, J, V) as implemented in `linesys.py`. Status unchanged: accepted
+   in outline (referee_round3 M25). Users: Theorem L / Theorem B's inputs, M27's engine (pjet2), M25's slices.
+   Prop. 4 (a)'s S1 form and (E1), Prop. 4 (b) and Prop. 5 (a)-(c) are now exact identities on the certified (L13)
+   (Sec. 5.2); the referee may attach them to statement 1 (as consequences) or keep them here with an exact grade.
    Prop. 2 (i) for all n (the pivots) is proved by M71 Lemmas S, R; it belongs with Fact E (below) or as a third small
    fact "pivots of the line system at axis-type points (all stages)".
 
@@ -201,14 +205,32 @@ M22 Prop. 2 / Cor. 3 and M24 Lemmas N, K are as before). The same footing serves
 proved for every L (Prop. E, Lemmas S, R), with the per-call logs as checks. The remaining trust in an exact (AX) fact
 is then qexp's code (read in Prop. N/E; equal to e50 polynomial by polynomial, M62) and the reductions after the export.
 
+### 5.2 Props. 4 and 5 (not used by Theorem 1), exact on the certified (L13)
+
+`props45.py` (own code; Laurent variables 1/k, 1/g; reads `runs/L13_polys.txt`), log `runs/props45.txt`, ALL OK
+(18 checks, 0.6 s). Exact algebra, so these hold exactly once (L13) does (Sec. 3):
+- Prop. 4 (a): R1 has no stage-5 jet but a'', linearly, coefficient -2k^2 g (stored sign); with s from (E0),
+  R1 = -2 (2k^2 g s' - S1) identically, S1 exactly the displayed 48-term polynomial; control (k'' term dropped) detected.
+- Prop. 4 (b): S1|_(s=0) = 2k^2 (8kh + g) U_im - 4k^2 (5k^2 + 4h^2 + ga - 4k') U_re with a', a'' from (E0) at s = 0,
+  identically; control (4k' -> 3k') detected.
+- Prop. 5, after a'' from R1 = 0, a''' = (a'')', a' from (E0): (a) T11 contains of the stage-6 jets only g''',
+  dT11_im/dg''' = -a dT11_re/dg''', dT11_re/dg''' = const s g a (1 + a^2) k^3; D11 contains k'''' and g''' but not h'''',
+  2a dD11_im/dk'''' = (1 - a^2) dD11_re/dk'''', dD11_re/dk'''' = const g (1 + a^2) h a^2 k^3; (b) a T11_re + T11_im =
+  const k^(-1) g (1 + a^2) x CA with CA irreducible of 911 terms, linear in (k''', h''', g''), dCA/dh''' = const
+  (1 + a^2) h a^2 k^5, dCA/dk''' = const a (1 + a^2) k^3 (9k^3 a + 8kh^2 a + 2kga^2 + 8k^2 h - 8kk'a + 3hga),
+  dCA/dg'' = k^2 x (48 terms); (c) (a^2 - 1) D11_re + 2a D11_im is k''''-free and its fraction-free elimination of g'''
+  with T11_re is const s a^2 (1 + a^2)^2 g^2 k^2 x CA: no second condition. All as M25 states, except that M25's
+  normalisation carries one more power of k in the factors of (a) and (c) (M25's t14-t16 multiply by powers of k;
+  immaterial for k != 0).
+
 ## 6. What failed, open ends
 
 - Nothing failed. The symbolic route was not walled (T, D to degree 3 with 30 symbolic jets: 0.2 s), so the fallback
   (samples + code read) was not needed.
 - The x-series check of qexp's recipe with all variables symbolic stops at x^9 (x^10 ran out of 3 GB); x^10 is covered at
   exact rational points and, for all orders, by the pointwise proof.
-- Not re-read (not used by Theorem 1): Prop. 2 (ii) and the Count, Prop. 4 (b), Prop. 5, the umbilic remark, Theorem L
-  (Sec. 5.2 below reports what was checked if anything).
+- Not re-read (not used by Theorem 1): Prop. 2 (ii) beyond the pivots and the top-stage linearity, the Count, the
+  umbilic remark, Theorem L. Props. 4 (b) and 5 were checked (Sec. 5.2).
 - No cluster requests.
 
 ## 7. What this says about the structure (graded)
@@ -237,3 +259,17 @@ is then qexp's code (read in Prop. N/E; equal to e50 polynomial by polynomial, M
   (1/2)(1 - i a0) m(m-1)(m-2)(m-3) x 2W0); an exporter at general points (P_G-type statements) inherits Fact E in full.
 - Observation (unexplained, minor): T11_re, T11_im, D11_re, D11_im are each irreducible over Q (t13's factorisation,
   `regen/t13_stage6_m71.txt`); nothing uses it.
+
+## 9. Files (all in `swarm/M71/`; rerun everything with `bash swarm/M71/rerun.sh`, about 2 minutes, < 3 GB)
+
+- `theorem.md`: Lemma A (Sec. 2.1), Lemma B (gauge), Lemma 3 with proofs (new hand proof of (b)), Proposition L13,
+  Fact E (Prop. N, Lemmas S, R, Prop. E).
+- Engine: `m71eng.py` (graded truncated polynomials in x, y, z over Q[jets]; harmonic chi from c_m series; Cartesian
+  B, F, G, H, N, W, T, D; series helpers). Shares no code with M25 or M31.
+- Item 3: `symb_L13.py` -> `runs/symb_L13.txt`; `--bad-dict` -> `runs/symb_L13_baddict.txt`; `regen/t13_stage6_m71.py`
+  -> `regen/t13_stage6_m71.txt` (and the git-ignored `runs/stage6_real.pkl`); `dump_L13.py`, `l13io.py` ->
+  `runs/L13_polys.txt`, `runs/dump_L13.txt`.
+- Item 2: `series_dict.py` -> `runs/series_dict_sym13.txt`.
+- Item 4: `factE_calls.py` -> `runs/factE_calls.txt`; `factE_symbol.py` -> `runs/factE_symbol.txt`.
+- Sec. 5.2: `props45.py` -> `runs/props45.txt`.
+- Prior-art check (first test): `PRIOR_ART.md`, `prior/` (cart_L13 at 5 seeds, symb_R1, symb_probe, degrees).
