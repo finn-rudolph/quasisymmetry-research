@@ -1,4 +1,4 @@
-Last updated 2026-11-22 14:16 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-22 15:11 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -18,29 +18,22 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
    M41-cen3| M41-CEN3| M47-G4pts| M49-OCERT| M31-LDvD| M55-| M47-G4solve| M37-' bash swarm/ORCH/watch_cluster_local.sh`
    (background; restart after every notification).
 
-## State (11-22 09:50 EST)
+## State (11-22 15:11 EST)
 
-- Round 9 closed (the user, 22 Nov); round 10 opened with no lane chosen (`rounds/R10/LANES.md`: A finishing M61, B
-  the IDEAS review's shortlist of five exploration lanes, C housekeeping). Record `rounds/R9/RESULTS.md` refereed.
-- Paused: M61 until M61/IIA10W answers (29972585 at 65521, latest about 14:00 EST 22 Nov; 29972586 at 65519, latest
-  about 01:00 EST 23 Nov); then resume M61 (SendMessage or a fresh lane from `swarm/M61/NOTES.md`; its logs now go to
-  `rounds/R10/cluster_out/M61_IIA10W/`, not R9's), then its referee (it also enters M61's new ideas in R10 from I34).
-- Cluster: M67/CENQ (quadruple census at 15 primes, 30083360-30083376; the user's go 13:40), M70's seven jobs
-  (30083787-30083793; ET_LINES, ET_PLANES, ET_H0) and M61/IIA10W 65519 run. M61/IIA10W 65521: plane chart AN UNIT
-  (13:42; OUT row): the (ii-a) first target mod 65521 on the whole plane (CLAIM). Running: the prior-art check of
-  M72 ((ii-a) first target over Q by K67; cores 12-15; the user's go 14:08).
-  Watcher: `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]'` (the prep job and the
-  sentinel M67-cenqdone are watched); restart it after every notification. When CENQ is done: OUT rows via
-  cluster_out.py, then a cluster-result check (Opus xhigh) before anything changes the graph or IDEAS U5/I24.
-- Round 10 (understanding first, aimed at (i) on Z): prior-art checks M68, M69, X41 done, none launched (M68: monodromy
-  S_536, Z's container is pi(E_T); M69: conic an artefact; X41: local only, re-aimed brief kept). M70 ended (E_T;
-  result.md); its referee runs (cores 4-7); its cluster outcomes go through a cluster-result check. Cluster requests as it needs them
-  (the cluster is free, only the user's fair share shrinks: `rules/CLUSTER.md`, the user, 22 Nov). M71 ended 14:15, its
-  referee runs (cores 8-11) (trust base: M25 read where Theorem 1 uses it; narrower scope plus Fact E in full (M35 not in
-  scope); its referee splits 7a77245e into the part Theorem 1 uses and the rest (the user, 22 Nov). After M61/IIA10W answers: propose the
-  (ii-a) first target over Q (K67 lift of chart L = 0, and chart AN if M61 gives [1]) to the user (agreed to decide
-  then). X41's re-aimed brief kept, not launched. M69's
-  attempts line and K64's mechanism go to the next referee or the close.
+- One orchestrator only: this session again (the user, 22 Nov 15:10); the parallel session (mhd-f1) has ended. Its
+  referees of M70 and M71 finished and are committed (8423c7e); its M72 prior-art check left PRIOR_ART.md only
+  (recommendation: do not launch as posed; chart B liftable, ~1e2 core-h, does not change Theorem 1's status; a
+  MISSION.md for the reduced lane needs a fresh agent if the user wants it).
+- Theorem 1 (vacuum, stellarator-symmetric, elliptic axis) is now ACCEPTED as an implication (M71); what it still
+  needs: (AX) on its scope: (i) on Z inside D_ell (container: E_T, dd5bb762; E_T components of degree >= 126 mod p),
+  (ii-a) first target (mod 65521 on the whole plane, CLAIM; 65519 running), everything over Q.
+- Cluster: M70's seven jobs (30083787-30083793: ET_LINES, ET_PLANES, ET_H0; outcomes need a cluster-result check
+  before the graph changes; ET_H0 [1] would give (AX)(i) on h0 = 0) and M61/IIA10W 65519 (29972586, latest about 01:00
+  EST 23 Nov). Watcher: Monitor (30 min, re-arm), `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-|
+  M67-cenq-[0-9]'`; background bash watchers die with exit 144 since 22 Nov 11:30.
+- M61: resume after 65519 answers (or now on the 65521 answer, if the user prefers), then its referee.
+- Round 10 so far: M68, M69, X41 prior-art only (X41's re-aimed brief kept); M70, M71 refereed; M67/CENQ checked
+  (`swarm/M67/REVIEW.md`). M69's attempts line and K64's mechanism go to the next referee or the close.
 - Waiting for the user: the process check and the close's open questions (reported 22 Nov):
   six small rule proposals of the graph cleanup (kill-by-PID to COMMON; ORCH close order draft -> cleanups -> record
   referee; "superseded" in the cleanup table; prior-art check without a lane; model policy stated once; review_log row
