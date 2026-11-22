@@ -1,4 +1,4 @@
-Last updated 2026-11-22 11:38 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-22 12:44 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -28,8 +28,9 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
 - Watcher restarted 10:12 on R10's bulletin (`WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-'`);
   restart it after every notification while jobs run.
 - Round 10 (understanding first, aimed at (i) on Z): prior-art checks M68, M69, X41 done, none launched (M68: monodromy
-  S_536, Z's container is pi(E_T); M69: conic an artefact; X41: local only, re-aimed brief kept). Running: M70's
-  prior-art check (E_T as Z's container; cores 4-7), then show the user both files and launch on the go. M69's
+  S_536, Z's container is pi(E_T); M69: conic an artefact; X41: local only, re-aimed brief kept). Running: lane M70
+  (E_T as the container of (i)'s failure set; Opus max, cores 4-7; launched 12:45). The user allowed ONE cluster
+  request at its gate: only if E_T on a line works locally and the plane does not fit in 6 GB. M69's
   attempts line and K64's mechanism go to the next referee or the close.
 - Waiting for the user: the process check and the close's open questions (reported 22 Nov):
   six small rule proposals of the graph cleanup (kill-by-PID to COMMON; ORCH close order draft -> cleanups -> record

@@ -1,4 +1,4 @@
-Last updated 2026-11-22 12:30 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-22 12:44 by the orchestrator (Claude Opus 5.5)
 
 # Round 10: ideas and unexplained regularities
 
@@ -260,7 +260,7 @@ Map of the carried entries:
   6 x 6 matrix N; E_T = two rank conditions); E_T is a curve by plane censuses mod 37, 43 and M40's mod 53; a new E_T
   point (23, 26, 11) mod 43, excluded by stage 10; E_T itself not computed (msolve crashed at 3-6 GB on the plane
   h = 1 and on lines).
-- State: lane M70 proposed (`swarm/M70/MISSION.md`); the user decides.
+- State: being tried by M70 (launched 22 Nov; `swarm/M70/MISSION.md`).
 
 ## Unexplained regularities (ledger)
 
