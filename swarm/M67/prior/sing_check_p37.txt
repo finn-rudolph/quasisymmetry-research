@@ -1,0 +1,9 @@
+CORE10 sha256 6760dd27f98399b3f26b4f9214f85a58dd462213735fbdfc1db3661bd7461063
+points: 2 triple/quad hits, 2 other pair hits, 2 census non-hits (each with its mirror)
+listed (6, 16, 31) {'stage9': 535, 'pair': 1, 'tripA': 1, 'tripB': 0, 'quad': 0} | mirror (31, 21, 6) {'stage9': 535, 'pair': 1, 'tripA': 1, 'tripB': 0, 'quad': 0} | same True | ['tripA'] 13s
+listed (11, 17, 15) {'stage9': 534, 'pair': 1, 'tripA': 0, 'tripB': 1, 'quad': 0} | mirror (26, 20, 22) {'stage9': 534, 'pair': 1, 'tripA': 0, 'tripB': 1, 'quad': 0} | same True | ['tripB'] 13s
+pairhit (9, 13, 16) {'stage9': 536, 'pair': 1, 'tripA': 0, 'tripB': 0, 'quad': 0} | mirror (28, 24, 21) {'stage9': 536, 'pair': 1, 'tripA': 0, 'tripB': 0, 'quad': 0} | same True |  13s
+pairhit (4, 28, 9) {'stage9': 536, 'pair': 1, 'tripA': 0, 'tripB': 0, 'quad': 0} | mirror (33, 9, 28) {'stage9': 536, 'pair': 1, 'tripA': 0, 'tripB': 0, 'quad': 0} | same True |  13s
+nonhit (9, 8, 32) {'stage9': 536, 'pair': 0, 'tripA': 0, 'tripB': 0, 'quad': 0} | mirror (28, 29, 5) {'stage9': 536, 'pair': 0, 'tripA': 0, 'tripB': 0, 'quad': 0} | same True |  13s
+nonhit (15, 31, 25) {'stage9': 536, 'pair': 0, 'tripA': 0, 'tripB': 0, 'quad': 0} | mirror (22, 6, 12) {'stage9': 536, 'pair': 0, 'tripA': 0, 'tripB': 0, 'quad': 0} | same True |  13s
+[sw] 18 min since your last sync: update swarm/M67/NOTES.md, then run  swarm/sw sync M67 <TAG> "..."

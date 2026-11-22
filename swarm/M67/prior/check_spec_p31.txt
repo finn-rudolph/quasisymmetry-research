@@ -1,0 +1,13 @@
+sha256 6760dd27f98399b3f26b4f9214f85a58dd462213735fbdfc1db3661bd7461063
+point (11, 5, 13) specialisation identical for rows (0, 1, 2, 3, 4, 5, 6, 8, 9)
+point (21, 2, 3) specialisation identical for rows (0, 1, 2, 3, 4, 5, 6, 8, 9)
+point (27, 18, 4) specialisation identical for rows (0, 1, 2, 3, 4, 5, 6, 8, 9)
+point (12, 19, 2) specialisation identical for rows (0, 1, 2, 3, 4, 5, 6, 8, 9)
+point (30, 17, 7) specialisation identical for rows (0, 1, 2, 3, 4, 5, 6, 8, 9)
+work (2, 3, 14) unit None 0.18 s
+work (14, 3, 8) unit None 0.15 s
+work (3, 18, 14) unit None 0.12 s
+work (2, 27, 19) unit None 0.12 s
+work (4, 8, 21) unit None 0.18 s
+work (21, 19, 2) unit None 0.15 s
+[sw] 51 min since your last sync: update swarm/M67/NOTES.md, then run  swarm/sw sync M67 <TAG> "..."

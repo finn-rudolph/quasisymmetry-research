@@ -1,0 +1,9 @@
+CORE10 sha256 6760dd27f98399b3f26b4f9214f85a58dd462213735fbdfc1db3661bd7461063
+points: 1 triple/quad hits, 3 other pair hits, 3 census non-hits (each with its mirror)
+listed (13, 28, 6) {'stage9': 536, 'pair': 1, 'tripA': 0, 'tripB': 1, 'quad': 0} | mirror (18, 3, 25) {'stage9': 536, 'pair': 1, 'tripA': 0, 'tripB': 1, 'quad': 0} | same True | ['tripB'] 13s
+pairhit (4, 23, 30) {'stage9': 536, 'pair': 1, 'tripA': 0, 'tripB': 0, 'quad': 0} | mirror (27, 8, 1) {'stage9': 536, 'pair': 1, 'tripA': 0, 'tripB': 0, 'quad': 0} | same True |  13s
+pairhit (9, 4, 20) {'stage9': 535, 'pair': 1, 'tripA': 0, 'tripB': 0, 'quad': 0} | mirror (22, 27, 11) {'stage9': 535, 'pair': 1, 'tripA': 0, 'tripB': 0, 'quad': 0} | same True |  13s
+pairhit (2, 21, 27) {'stage9': 534, 'pair': 1, 'tripA': 0, 'tripB': 0, 'quad': 0} | mirror (29, 10, 4) {'stage9': 534, 'pair': 1, 'tripA': 0, 'tripB': 0, 'quad': 0} | same True |  13s
+nonhit (5, 4, 16) {'stage9': 536, 'pair': 0, 'tripA': 0, 'tripB': 0, 'quad': 0} | mirror (26, 27, 15) {'stage9': 536, 'pair': 0, 'tripA': 0, 'tripB': 0, 'quad': 0} | same True |  13s
+nonhit (13, 15, 16) {'stage9': 535, 'pair': 0, 'tripA': 0, 'tripB': 0, 'quad': 0} | mirror (18, 16, 15) {'stage9': 535, 'pair': 0, 'tripA': 0, 'tripB': 0, 'quad': 0} | same True |  13s
+nonhit (11, 13, 26) {'stage9': 536, 'pair': 0, 'tripA': 0, 'tripB': 0, 'quad': 0} | mirror (20, 18, 5) {'stage9': 536, 'pair': 0, 'tripA': 0, 'tripB': 0, 'quad': 0} | same True |  13s

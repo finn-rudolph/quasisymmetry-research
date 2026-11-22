@@ -1,0 +1,51 @@
+# M67 I24 census, p = 41, h0 in 1..20, g0, s0 in 1..40: 32000 points, 4 workers
+HIT (1, 20, 31) {'pair': ('basis', 1), 'stage9': ('basis', 535), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+HIT (1, 23, 19) {'pair': ('basis', 1), 'stage9': ('basis', 534), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 1000 / 32000 points, 33 s
+# 2000 / 32000 points, 69 s
+# 3000 / 32000 points, 100 s
+HIT (3, 3, 40) {'pair': ('basis', 1), 'stage9': ('basis', 535), 'tripA': ('basis', 1), 'tripB': ('unit', 0), 'quad': ('unit', 0), 'drops': []}
+HIT (3, 9, 2) {'pair': ('basis', 1), 'stage9': ('basis', 535), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 4000 / 32000 points, 127 s
+# 5000 / 32000 points, 159 s
+# 6000 / 32000 points, 194 s
+# 7000 / 32000 points, 228 s
+# 8000 / 32000 points, 260 s
+# 9000 / 32000 points, 286 s
+# 10000 / 32000 points, 313 s
+HIT (7, 33, 10) {'pair': ('basis', 1), 'stage9': ('basis', 534), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 11000 / 32000 points, 339 s
+# 12000 / 32000 points, 366 s
+# 13000 / 32000 points, 392 s
+# 14000 / 32000 points, 418 s
+# 15000 / 32000 points, 445 s
+# 16000 / 32000 points, 471 s
+# 17000 / 32000 points, 498 s
+# 18000 / 32000 points, 524 s
+# 19000 / 32000 points, 550 s
+# 20000 / 32000 points, 577 s
+# 21000 / 32000 points, 603 s
+HIT (14, 29, 11) {'pair': ('basis', 1), 'stage9': ('basis', 535), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 22000 / 32000 points, 630 s
+# 23000 / 32000 points, 656 s
+HIT (15, 31, 38) {'pair': ('basis', 1), 'stage9': ('basis', 535), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+HIT (15, 36, 3) {'pair': ('basis', 1), 'stage9': ('basis', 531), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 24000 / 32000 points, 683 s
+# 25000 / 32000 points, 709 s
+# 26000 / 32000 points, 735 s
+HIT (17, 14, 32) {'pair': ('basis', 1), 'stage9': ('basis', 534), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 27000 / 32000 points, 762 s
+HIT (18, 2, 26) {'pair': ('basis', 1), 'stage9': ('basis', 533), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': ['4h+5g=0']}
+# 28000 / 32000 points, 788 s
+# 29000 / 32000 points, 815 s
+# 30000 / 32000 points, 841 s
+# 31000 / 32000 points, 867 s
+# 32000 / 32000 points, 894 s
+# done: 32000 points in 894 s; msolve failures (no answer twice): 0
+SUMMARY pair   hits: 10 (half) = 20 (all F_p^3 with hgs != 0); vdim-536 and off the 4 drop planes: 0; drop planes or vdim != 536: 10
+SUMMARY tripA  hits: 1 (half) = 2 (all F_p^3 with hgs != 0); vdim-536 and off the 4 drop planes: 0; drop planes or vdim != 536: 1
+SUMMARY tripB  hits: 0 (half) = 0 (all F_p^3 with hgs != 0); vdim-536 and off the 4 drop planes: 0; drop planes or vdim != 536: 0
+SUMMARY quad   hits: 0 (half) = 0 (all F_p^3 with hgs != 0); vdim-536 and off the 4 drop planes: 0; drop planes or vdim != 536: 0
+LIST tripA (3, 3, 40) {'pair': ('basis', 1), 'stage9': ('basis', 535), 'tripA': ('basis', 1), 'tripB': ('unit', 0), 'quad': ('unit', 0), 'drops': []}
+# pair-hit vdims (pair, stage9): [(1, 531), (1, 533), (1, 534), (1, 534), (1, 534), (1, 535), (1, 535), (1, 535), (1, 535), (1, 535)]
+[sw] 31 min since your last sync: update swarm/M67/NOTES.md, then run  swarm/sw sync M67 <TAG> "..."

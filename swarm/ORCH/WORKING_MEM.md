@@ -1,4 +1,4 @@
-Last updated 2026-11-22 02:18 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-22 08:02 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -24,10 +24,10 @@ full `render`); lessons: `knowledge/INDEX.md`; round 8's record: `rounds/R8/RESU
   answer and the user; lane 2 held. Report a short summary when the user is back.
 - M66 (I16) ended 02:18; its referee (Opus xhigh, cores 8-11) running; then review the diff and commit. M65
   refereed and committed (b5e3d25): scope D_ell ACCEPTED; (R) refuted over R.
-- Lane 1 (delegated) decided 01:23: the quadruple question (I24) is open; M65's referee judged it "worth a census, not a
-  lane". A brief agent for M67 (Opus xhigh, cores 12-15) runs the census at p = 31 (and 37/41) as its first test;
-  PRIOR_ART.md holds the result; MISSION.md only if the result calls for a lane. Then: commit, set I24's state (via a
-  referee-style note or the next referee), tell the user.
+- Lane 1 (delegated): the I24 census ran as M67's prior-art check (swarm/M67/PRIOR_ART.md): the quadruple of the four
+  constant-coefficient functionals has no common zero at p = 29-47 (331 032 points; pairs and triples hit as
+  controls); no lane needed. I24's state line written by the orchestrator in rounds/R9/IDEAS.md (uncommitted: commit
+  with M66's review, which edits the same file). Next free IDs: M68 (M67 used for the census).
 - Paused: M61 ((ii-a) chart AN by weighted F4) until M61/IIA10W answers (29972585 at 65521 since 14:40 on 21 Nov,
   latest about 14:00 EST 22 Nov; 29972586 at 65519 restarted about 23:50, latest about 23:30 EST 22 Nov); then resume
   M61 by SendMessage or as a fresh lane from `swarm/M61/NOTES.md`. Watcher running (`WATCH_IGNORE=' K1-|
@@ -35,7 +35,7 @@ full `render`); lessons: `knowledge/INDEX.md`; round 8's record: `rounds/R8/RESU
 - Done and committed since 21 Nov morning: M62, M63, X38 (plane h0 = 3 at stage 11 CLAIM), X39, M64, X40 (Theorem 1
   at any finite stage: c288533e) refereed; CEN3 / G4 cluster checks. Proposed and still open with the user: lane 2
   (the fifth functional, I26/U11), lane 3 (singular fibres at s0 = 0, I27), alternates I23, U13; closing round 9.
-- Next free IDs: M67, X41 (`swarm/ORCH/codex_lane.sh` accepts X1..X40: extend its list before X41).
+- Next free IDs: M68, X41 (`swarm/ORCH/codex_lane.sh` accepts X1..X40: extend its list before X41).
 - Cancelling or otherwise destroying cluster jobs: only on the user's explicit go. `mit_normal` showed week-long
   start estimates on 20 Nov; `mit_preemptable` starts fast but restarts long jobs from scratch.
 

@@ -1,0 +1,65 @@
+# M67 I24 census, p = 43, h0 in 1..21, g0, s0 in 1..42: 37044 points, 4 workers
+# 1000 / 37044 points, 27 s
+# 2000 / 37044 points, 60 s
+HIT (2, 26, 17) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 3000 / 37044 points, 95 s
+# 4000 / 37044 points, 128 s
+# 5000 / 37044 points, 163 s
+# 6000 / 37044 points, 194 s
+HIT (4, 30, 6) {'pair': ('basis', 1), 'stage9': ('basis', 533), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 7000 / 37044 points, 229 s
+# 8000 / 37044 points, 263 s
+HIT (5, 24, 16) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 9000 / 37044 points, 298 s
+# 10000 / 37044 points, 325 s
+HIT (7, 10, 8) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 11000 / 37044 points, 351 s
+HIT (7, 32, 31) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 12000 / 37044 points, 378 s
+# 13000 / 37044 points, 405 s
+# 14000 / 37044 points, 431 s
+HIT (8, 41, 19) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+HIT (9, 5, 5) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+HIT (9, 13, 21) {'pair': ('basis', 1), 'stage9': ('basis', 533), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 15000 / 37044 points, 458 s
+# 16000 / 37044 points, 485 s
+# 17000 / 37044 points, 512 s
+# 18000 / 37044 points, 538 s
+# 19000 / 37044 points, 564 s
+HIT (12, 2, 2) {'pair': ('basis', 1), 'stage9': ('basis', 535), 'tripA': ('unit', 0), 'tripB': ('basis', 1), 'quad': ('unit', 0), 'drops': []}
+# 20000 / 37044 points, 591 s
+# 21000 / 37044 points, 618 s
+# 22000 / 37044 points, 644 s
+# 23000 / 37044 points, 671 s
+HIT (14, 16, 1) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 24000 / 37044 points, 697 s
+# 25000 / 37044 points, 724 s
+# 26000 / 37044 points, 750 s
+# 27000 / 37044 points, 777 s
+# 28000 / 37044 points, 803 s
+# 29000 / 37044 points, 830 s
+HIT (17, 34, 29) {'pair': ('basis', 1), 'stage9': ('basis', 534), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': ['g=2h']}
+# 30000 / 37044 points, 856 s
+# 31000 / 37044 points, 883 s
+# 32000 / 37044 points, 909 s
+HIT (19, 24, 41) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 33000 / 37044 points, 936 s
+HIT (19, 33, 42) {'pair': ('basis', 1), 'stage9': ('basis', 534), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+HIT (19, 37, 1) {'pair': ('basis', 1), 'stage9': ('basis', 533), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 34000 / 37044 points, 962 s
+HIT (20, 12, 37) {'pair': ('basis', 1), 'stage9': ('basis', 535), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+HIT (20, 14, 32) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+HIT (20, 21, 16) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+HIT (20, 35, 18) {'pair': ('basis', 1), 'stage9': ('basis', 535), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 35000 / 37044 points, 990 s
+# 36000 / 37044 points, 1016 s
+HIT (21, 19, 41) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 37000 / 37044 points, 1043 s
+# done: 37044 points in 1044 s; msolve failures (no answer twice): 0
+SUMMARY pair   hits: 19 (half) = 38 (all F_p^3 with hgs != 0); vdim-536 and off the 4 drop planes: 11; drop planes or vdim != 536: 8
+SUMMARY tripA  hits: 0 (half) = 0 (all F_p^3 with hgs != 0); vdim-536 and off the 4 drop planes: 0; drop planes or vdim != 536: 0
+SUMMARY tripB  hits: 1 (half) = 2 (all F_p^3 with hgs != 0); vdim-536 and off the 4 drop planes: 0; drop planes or vdim != 536: 1
+SUMMARY quad   hits: 0 (half) = 0 (all F_p^3 with hgs != 0); vdim-536 and off the 4 drop planes: 0; drop planes or vdim != 536: 0
+LIST tripB (12, 2, 2) {'pair': ('basis', 1), 'stage9': ('basis', 535), 'tripA': ('unit', 0), 'tripB': ('basis', 1), 'quad': ('unit', 0), 'drops': []}
+# pair-hit vdims (pair, stage9): [(1, 533), (1, 533), (1, 533), (1, 534), (1, 534), (1, 535), (1, 535), (1, 535), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536)]
+[sw] 49 min since your last sync: update swarm/M67/NOTES.md, then run  swarm/sw sync M67 <TAG> "..."

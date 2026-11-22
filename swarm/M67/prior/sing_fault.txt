@@ -1,0 +1,7 @@
+CORE10 sha256 6760dd27f98399b3f26b4f9214f85a58dd462213735fbdfc1db3661bd7461063
+points: 1 triple/quad hits, 0 other pair hits, 0 census non-hits (each with its mirror)
+listed (13, 28, 6) {'stage9': 536, 'pair': 1, 'tripA': 0, 'tripB': 1, 'quad': 0} | mirror (18, 3, 25) {'stage9': 536, 'pair': 1, 'tripA': 0, 'tripB': 1, 'quad': 0} | same True | ['tripB'] 13s
+fault: core[8] + 1 -> ({'stage9': 536, 'pair': 0, 'tripA': 0, 'tripB': 0, 'quad': 0}, [])
+fault: core[9] + 1 -> ({'stage9': 536, 'pair': 1, 'tripA': 0, 'tripB': 0, 'quad': 0}, [])
+restored -> ({'stage9': 536, 'pair': 1, 'tripA': 0, 'tripB': 1, 'quad': 0}, [])
+[sw] 51 min since your last sync: update swarm/M67/NOTES.md, then run  swarm/sw sync M67 <TAG> "..."

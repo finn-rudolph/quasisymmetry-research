@@ -1,0 +1,84 @@
+# M67 I24 census, p = 47, h0 in 1..23, g0, s0 in 1..46: 48668 points, 4 workers
+# 1000 / 48668 points, 27 s
+HIT (1, 43, 6) {'pair': ('basis', 1), 'stage9': ('basis', 534), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 2000 / 48668 points, 54 s
+# 3000 / 48668 points, 81 s
+HIT (2, 24, 18) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 4000 / 48668 points, 108 s
+HIT (3, 8, 25) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('basis', 1), 'quad': ('unit', 0), 'drops': []}
+# 5000 / 48668 points, 134 s
+HIT (3, 34, 7) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+HIT (3, 39, 4) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 6000 / 48668 points, 161 s
+HIT (3, 43, 7) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+HIT (4, 2, 31) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 7000 / 48668 points, 188 s
+HIT (4, 29, 5) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 8000 / 48668 points, 215 s
+# 9000 / 48668 points, 242 s
+HIT (5, 20, 10) {'pair': ('basis', 1), 'stage9': ('basis', 535), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 10000 / 48668 points, 269 s
+# 11000 / 48668 points, 295 s
+# 12000 / 48668 points, 322 s
+# 13000 / 48668 points, 348 s
+# 14000 / 48668 points, 375 s
+# 15000 / 48668 points, 401 s
+# 16000 / 48668 points, 428 s
+# 17000 / 48668 points, 455 s
+HIT (9, 14, 14) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 18000 / 48668 points, 481 s
+# 19000 / 48668 points, 508 s
+HIT (10, 2, 5) {'pair': ('basis', 1), 'stage9': ('basis', 535), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 20000 / 48668 points, 535 s
+HIT (10, 39, 40) {'pair': ('basis', 1), 'stage9': ('basis', 535), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': ['4h+5g=0']}
+# 21000 / 48668 points, 562 s
+# 22000 / 48668 points, 588 s
+# 23000 / 48668 points, 615 s
+# 24000 / 48668 points, 642 s
+HIT (12, 23, 18) {'pair': ('basis', 1), 'stage9': ('basis', 534), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 25000 / 48668 points, 668 s
+# 26000 / 48668 points, 695 s
+HIT (13, 17, 46) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+HIT (13, 19, 21) {'pair': ('basis', 1), 'stage9': ('basis', 533), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': ['2h+s=0']}
+# 27000 / 48668 points, 722 s
+HIT (14, 2, 30) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 28000 / 48668 points, 749 s
+HIT (14, 23, 29) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 29000 / 48668 points, 776 s
+HIT (14, 34, 11) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 30000 / 48668 points, 802 s
+HIT (15, 11, 35) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+HIT (15, 22, 21) {'pair': ('basis', 1), 'stage9': ('basis', 535), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 31000 / 48668 points, 829 s
+# 32000 / 48668 points, 856 s
+# 33000 / 48668 points, 883 s
+# 34000 / 48668 points, 909 s
+# 35000 / 48668 points, 936 s
+# 36000 / 48668 points, 963 s
+HIT (18, 6, 19) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 37000 / 48668 points, 990 s
+HIT (18, 24, 18) {'pair': ('basis', 1), 'stage9': ('basis', 535), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': ['h=s']}
+# 38000 / 48668 points, 1016 s
+# 39000 / 48668 points, 1043 s
+# 40000 / 48668 points, 1070 s
+HIT (20, 10, 32) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 41000 / 48668 points, 1096 s
+# 42000 / 48668 points, 1123 s
+# 43000 / 48668 points, 1150 s
+# 44000 / 48668 points, 1176 s
+# 45000 / 48668 points, 1203 s
+# 46000 / 48668 points, 1230 s
+HIT (23, 9, 10) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 47000 / 48668 points, 1257 s
+HIT (23, 24, 1) {'pair': ('basis', 1), 'stage9': ('basis', 533), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': ['2h+s=0']}
+# 48000 / 48668 points, 1283 s
+HIT (23, 46, 10) {'pair': ('basis', 1), 'stage9': ('basis', 534), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': ['g=2h']}
+HIT (23, 46, 28) {'pair': ('basis', 1), 'stage9': ('basis', 534), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': ['g=2h']}
+# done: 48668 points in 1301 s; msolve failures (no answer twice): 0
+SUMMARY pair   hits: 27 (half) = 54 (all F_p^3 with hgs != 0); vdim-536 and off the 4 drop planes: 16; drop planes or vdim != 536: 11
+SUMMARY tripA  hits: 0 (half) = 0 (all F_p^3 with hgs != 0); vdim-536 and off the 4 drop planes: 0; drop planes or vdim != 536: 0
+SUMMARY tripB  hits: 1 (half) = 2 (all F_p^3 with hgs != 0); vdim-536 and off the 4 drop planes: 1; drop planes or vdim != 536: 0
+SUMMARY quad   hits: 0 (half) = 0 (all F_p^3 with hgs != 0); vdim-536 and off the 4 drop planes: 0; drop planes or vdim != 536: 0
+LIST tripB (3, 8, 25) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('basis', 1), 'quad': ('unit', 0), 'drops': []}
+# pair-hit vdims (pair, stage9): [(1, 533), (1, 533), (1, 534), (1, 534), (1, 534), (1, 534), (1, 535), (1, 535), (1, 535), (1, 535), (1, 535), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536)]
+[sw] 76 min since your last sync: update swarm/M67/NOTES.md, then run  swarm/sw sync M67 <TAG> "..."

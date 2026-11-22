@@ -1,0 +1,12 @@
+p = 41, 200 random points (seed 3): (stage-9 vdim, on a drop plane?) -> count
+   (534, 'drop') 7
+   (533, 'drop') 8
+   (532, 'drop') 9
+   (531, 'drop') 1
+   (535, 'off') 133
+   (534, 'off') 30
+   (533, 'off') 4
+   (532, 'off') 1
+   (531, 'off') 5
+   (530, 'off') 2
+[sw] 34 min since your last sync: update swarm/M67/NOTES.md, then run  swarm/sw sync M67 <TAG> "..."
