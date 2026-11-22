@@ -1,4 +1,4 @@
-Last updated 2026-11-22 00:15 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-22 00:25 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -37,9 +37,12 @@ full `render`); lessons: `knowledge/INDEX.md`; round 8's record: `rounds/R8/RESU
 - X40 refereed and committed: Theorem 1 accepts (AX) at any finite stage and its analytic version (c288533e
   supersedes 80cae07b; 71997388, f785685f; X38's stage-11 plane counts). Restriction to elliptic crossings waits for
   M65's referee.
+- The user (00:24, 22 Nov): start a lane for I16 (the non-symmetric obstruction count; Theorem G / G*). M66, Fable max,
+  cores 8-11; brief agent running since 00:25. The user's go is given: launch when the brief is in unless it changes
+  the question substantially (then show the user first).
 - M65 ((AX)(i) over R: elliptic scope g(g - 4h + 4s) > 0 to verify first; Fable max, cores 12-15) and X40 (obstruction
   off the crossing, Fuchsian degeneration in a0; the analytic version (AX)(i)^an; Astra ultra, cores 4-7) launched
-  20:12 on the user's go. Next free IDs: M66, X41 (codex_lane.sh accepts X1..X40: extend its list before X41). Still
+  20:12 on the user's go. Next free IDs: M67, X41 (codex_lane.sh accepts X1..X40: extend its list before X41). Still
   offered: the non-symmetric sector (I16), (ii-a) over Q after M61, closing round 9; M64's referee suggests I22, I24.
 - Cancelling or otherwise destroying cluster jobs: only on the user's explicit go. `mit_normal` showed week-long
   start estimates on 20 Nov; `mit_preemptable` starts fast but restarts long jobs from scratch.
