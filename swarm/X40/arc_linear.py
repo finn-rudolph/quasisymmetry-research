@@ -1,4 +1,4 @@
-# Last updated 2026-11-21 20:29 by X40
+# Last updated 2026-11-21 20:34 by X40
 """Small DVR Schur and saturated-image calculations for truncated F_p[a] matrices.
 See moving_analysis.md for bounded-input versus saturated-output distinction.
 Array entries are nmod_mat coefficients, ordered from a^0 upward.
@@ -112,4 +112,5 @@ def quotient(basis,piv,source):
         for j in range(1,n+1):rhs=rhs-U[j]*coords[n-j]
         coords.append(inv*rhs)
     full=mm(basis,coords,N)
+    assert all(not (source[k]-full[k])[i,0] for k in range(N+1) for i in piv)
     return [take(source[i]-full[i],comp,[0]) for i in range(N+1)],comp

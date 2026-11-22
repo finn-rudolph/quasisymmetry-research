@@ -1,0 +1,6 @@
+RESULT_SHA256 0334425cf5ff1b050fa07125d3bbc5d755a3efb206f6fa54a1ff555c38a02a6c
+CITED_ARTIFACTS 24 ALL_EXIST_NONEMPTY_UNDER_2MB True
+ROOT_PYTHON_SOURCES_PARSE True
+ALL_LANE_FILES_UNDER_2MB True COUNT 71
+IGNORE_RULE_AUDIT: cited paths have no .out/.log suffix and are not cache/build paths.
+GIT: no direct git command; final inclusion uses swarm/sw sync.

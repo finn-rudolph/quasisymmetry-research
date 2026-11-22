@@ -1,8 +1,8 @@
-Last updated 2026-11-21 20:33 by X40
+Last updated 2026-11-21 20:40 by X40
 
 # X40 working notes
 
-Status: active; reading and structural analysis of the full jet closure before choosing a computation.
+Status: complete; see result.md. No running computation or cluster request.
 
 The prior-art computations are retained in `prior/` and are CLAIMs at one prime. The initial question is whether retaining eliminated top coordinates makes the full stage-9 variety smooth over a at a crossing sheet. If the full crossing fibre is reduced and has the expected dimension, a local implicit-function argument may answer closure sheetwise without the costly low-projection saturation. Against this route: crossing sheets may be nonreduced or have rank loss; dimension counts alone do not prove smoothness. A small exact finite-field Jacobian check can test it at the specified parameter point.
 
@@ -31,4 +31,16 @@ Next: finish saved arc and shape checks; test whether the U11 lattice distinctio
 
 - `special_shapes.py`, `runs/special_shapes.txt`: all four explicit crossing fibres are geometrically reduced with six free top coordinates: (3,5,3), h=s, length535; (4,3,-5), 5h+4s=0, length536; (3,-16,7), a1=0, length536; (3,5,-6), 2h+s=0, length534. Shape, squarefreeness, inclusion+equal colength and +1 fault checks pass. Thus every finite sheet at these sample points has bounded full stage9 continuation by the same conditional lemma. U10's h-s escape at infinity is a different degeneration; it does not remove a finite sheet from a-closure here. One-prime sample CLAIMs.
 - `line_affine_export.py`, `line_affine_reduce.py`, associated runs: on the actual arc, with five low coordinates fixed in the relative fibre, crossing lower rank32, pooled42, affine augmented43. Generic regular kernel dimension14, lower Smith orders1,3; bounded/crossing/saturated images8/10/10, union11, output orders1,2. Actual affine source is outside even the sum of crossing and limit images (augmented union12); its saturated quotient is explicitly computed through a^2 and already nonzero at a^0. This is the whole affine source, not only frozen columns. It agrees with earlier nonextension of this sample; no F5-only residue is isolated because shared obstruction components are already nonzero.
-- `fuchsian_analysis.md` Section7: the accepted all-stage canonical image projected to the four level1/3 rows has determinant (m+2)(m+1)^2/2 after column normalization. Hence h=s, 5h+4s=0 and a1=0 are not additional resonances of that correction block. Formal L13 completion still needs a locality/stabilization bridge; a small numeric tail check through12 is running.
+- `fuchsian_analysis.md` Section7: the accepted all-stage canonical image projected to the four level1/3 rows has determinant (m+2)(m+1)^2/2 after column normalization. Hence h=s, 5h+4s=0 and a1=0 are not additional resonances of that correction block. Formal L13 completion still needs a locality/stabilization bridge; the numeric tail check through12 subsequently passed.
+
+## Final handoff
+
+`result.md` consolidates the findings, evidence levels, case table, files, and open ends. `actual_arc.md` includes the finite-series precision proof using structural rank bounds; the raw-line all-order image interpretation retains a separate stage10 upper-bound caveat. `line_affinity_audit.md` proves affinity on the actual high-supported kernel, not on all48 ambient directions.
+
+The L13 check through stage12 passed at generic fixed low data (11,13,17,19,23), with no compatibility row and six transient top coordinates. Its first support audit mishandled the degree -1 of zero polynomials; the condition now tests positive degree and the corrected run passes.
+
+Verification failures and process accounting: the deliberately changed shape-basis recomputation reached its180s timeout; backward high-degree reduction was stopped. Two verification calls briefly overlapped while a prior termination was unresolved; both sessions were explicitly closed and no result relies on either. Successful shape verification instead uses forward inclusion and equal finite colength, with a cheap +1 fault. No process, wait loop, or cluster request remains.
+
+Stop reason: the smooth full-jet closure question, bounded-input image distinction, actual-arc U11 test, and affine source sample are completed to their stated scope. Finite/analytic AX(i), a general nonsymmetric Fuchsian convergence theorem, singular h=0/s=0 fibre closure, and an identification of F5 as a particular residue remain open. Repeating regular samples would not answer them. Final evidence audit checks paths/sizes and the repository ignore rules; git operations remain exclusively through swarm/sw.
+
+Final scope reviews applied: crossing-algebra form restricted to tested points; all-stage L13 count remains conditional on full pivots; torsion belongs to the image-map cokernel, not the input kernel lattice. `runs/artifact_check.txt` passes: all24 cited artifacts exist and are nonempty, all71 lane files are below2MB, root Python sources parse, and cited files are not ignored output/cache paths. Final result is ready for referee review; no knowledge-graph claim was promoted.

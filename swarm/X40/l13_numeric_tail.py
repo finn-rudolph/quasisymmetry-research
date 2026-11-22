@@ -1,4 +1,4 @@
-# Last updated 2026-11-21 20:27 by X40
+# Last updated 2026-11-21 20:33 by X40
 """Small exact finite-field tail check for M25's levels1,3 only.
 Run via swarm/sw run X40, with output redirected inside X40/runs.
 The five persistent low coordinates are fixed numerically to prevent growth.
@@ -44,7 +44,7 @@ for w in range(5,args.L+1):
         # may occur only in the displayed six-dimensional transient tail.
         active=set(E.core+pending)
         val_support={E.names[i] for n,f in E.val.items() if jet_stage(n)<=w
-                     for i,d in enumerate(f.degrees()) if d}
+                     for i,d in enumerate(f.degrees()) if d>0}
         assert val_support<=active, (w,val_support-active)
 print('PASS: no compatibility row through stage',args.L,
       'and six transient top coordinates at stages8..L.',flush=True)

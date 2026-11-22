@@ -4,9 +4,10 @@ Only normal levels1,3; gamma_m>=9 fixed zero because they do not enter.
 stage 5 eliminated [] core ['k3', 'h2', 'h3'] pending [] pending_harmonics [] conditions 0 condition_variables [] seconds 0.004
 stage 6 eliminated [] core ['k3', 'h2', 'h3'] pending ['g3', 'k4', 'h4'] pending_harmonics [] conditions 0 condition_variables [] seconds 0.009
 stage 7 eliminated ['k3', 'h2'] core ['h3'] pending ['k4', 'h4', 'g4', 'k5', 'h5'] pending_harmonics [] conditions 0 condition_variables [] seconds 0.03
-stage 8 eliminated ['h3'] core [] pending ['g4', 'k5', 'h5', 'g5', 'k6', 'h6'] pending_harmonics [] conditions 0 condition_variables [] seconds 0.059
-Traceback (most recent call last):
-  File "/home/d92/Code/mhd/swarm/X40/l13_numeric_tail.py", line 48, in <module>
-    assert val_support<=active, (w,val_support-active)
-           ^^^^^^^^^^^^^^^^^^^
-AssertionError: (8, {'a8', 'h1', 'k2', 'k10', 'K5_2', 'G5_5', 'a9', 'K5_3', 'g7', 'K5_4', 'g0', 'G7_2', 'k9', 'h3', 'a6', 'G7_3', 'K9_3', 'h10', 'a0', 'K5_0', 'a5', 'K7_3', 'K5_6', 'g2', 'G7_0', 'g6', 'k0', 'G9_2', 'h0', 'k8', 'K7_5', 'G7_1', 'K5_1', 'a3', 'G9_0', 'h8', 'K7_0', 'h9', 'k4', 'G11_0', 'G5_4', 'g9', 'G5_6', 'G7_5', 'h2', 'a2', 'K9_2', 'K7_2', 'G5_0', 'K7_4', 'k1', 'G5_7', 'K7_1', 'h4', 'g8', 'a7', 'G9_1', 'K9_1', 'a4', 'G5_1', 'G5_2', 'K11_0', 'h7', 'G9_3', 'K5_5', 'k3', 'k7', 'g1', 'K11_1', 'a1', 'G7_4', 'K5_7', 'G5_3', 'K9_0', 'G11_1', 'g3'})
+stage 8 eliminated ['h3'] core [] pending ['g4', 'k5', 'h5', 'g5', 'k6', 'h6'] pending_harmonics [] conditions 0 condition_variables [] seconds 0.06
+stage 9 eliminated [] core [] pending ['g5', 'k6', 'h6', 'g6', 'k7', 'h7'] pending_harmonics [] conditions 0 condition_variables [] seconds 0.105
+stage 10 eliminated [] core [] pending ['g6', 'k7', 'h7', 'g7', 'k8', 'h8'] pending_harmonics [] conditions 0 condition_variables [] seconds 0.171
+stage 11 eliminated [] core [] pending ['g7', 'k8', 'h8', 'g8', 'k9', 'h9'] pending_harmonics [] conditions 0 condition_variables [] seconds 0.27
+stage 12 eliminated [] core [] pending ['g8', 'k9', 'h9', 'g9', 'k10', 'h10'] pending_harmonics [] conditions 0 condition_variables [] seconds 0.416
+PASS: no compatibility row through stage 12 and six transient top coordinates at stages8..L.
+Stable low determinations {'k3': '4020', 'h2': '41174', 'h3': '26773', 'a2': '46359', 'a3': '33068'}

@@ -1,4 +1,4 @@
-Last updated 2026-11-21 20:28 by X40
+Last updated 2026-11-21 20:39 by X40
 
 # Line transport: analytic scope, tangencies, and the identically-zero branch
 
@@ -140,4 +140,4 @@ What would prove unique formal L13 completion from five low data: (a) the finite
 
 The likely bridge in (b) is high-tail degree locality: X39's responses through three succeeding levels depend only on the low four-jet, and the M64 gauge identities identify their projected residuals with the line rows. Omitted higher transverse residuals should not alter these lowest four rows. However the accepted CF theorem is explicitly stated for full sliding fibres, and the directly checked line dictionary stops at stage11. This note does not silently promote that locality argument to a proved all-stage formal-completion theorem. A complete proof must write the partial-jet version of the gauge reduction (or an explicit all-stage recurrence) and verify (c). The new exact determinant is available for that proof.
 
-`l13_numeric_tail.py` is prepared as a small check of this distinction, fixing the five persistent data at (11,13,17,19,23) over F_65521 and retaining only normal levels1,3 through stage12. It tests absence of leftover compatibility rows and tracks the six transient coordinates. Its output, when run by the root process, belongs to `runs/l13_numeric_tail.txt`; a pass is evidence at this single finite-field point, not the missing all-stage bridge.
+`l13_numeric_tail.py` passed this small check, fixing the five persistent data at (11,13,17,19,23) over F_65521 and retaining only normal levels1,3 through stage12. There is no leftover compatibility row at any checked stage. The six transient coordinates at stage8 are (g4,k5,h5,g5,k6,h6); at stage12 they are (g8,k9,h9,g9,k10,h10), and every intervening stage shifts the list upward by one. The supporting log is `runs/l13_numeric_tail.txt`. The initial support audit was corrected to treat the degree -1 of a zero polynomial as absent support (the condition is degree>0); the completed check passes. This is a CLAIM using exact arithmetic at one finite-field parameter/data point, not the missing all-stage bridge or a convergence theorem.
