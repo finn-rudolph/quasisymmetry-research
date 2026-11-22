@@ -1,4 +1,4 @@
-Last updated 2026-11-22 00:46 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-22 00:47 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -38,6 +38,8 @@ full `render`); lessons: `knowledge/INDEX.md`; round 8's record: `rounds/R8/RESU
   supersedes 80cae07b; 71997388, f785685f; X38's stage-11 plane counts). Restriction to elliptic crossings waits for
   M65's referee.
 - M66 (I16: the non-symmetric obstruction; Fable max, cores 8-11) launched 00:46 (the user's go 00:24).
+- The user (00:47, going to sleep): the orchestrator decides lane 1 itself (after M65's referee), without waiting for
+  confirmation. Lane 3 waits for M61's answer and the user; lane 2 held.
 - Lanes 1-3 proposed to the user 00:35 (four functionals I24/U12; the fifth functional I26/U11; singular fibres at s0 = 0
   I27): the user asked to decide with the running results: lane 1 after M65's referee (only the quadruple of the
   four constant-coefficient functionals is open: M65 certified real TRIPLE zeros), lane 3 after M61's 65521 answer
