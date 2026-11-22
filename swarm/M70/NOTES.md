@@ -1,8 +1,8 @@
-Last updated 2026-11-22 13:46 by lane M70 (Claude Opus 5.5)
+Last updated 2026-11-22 14:03 by lane M70 (Claude Opus 5.5)
 
 # M70 notes
 
-**Status (2026-11-22 13:46):** result.md drafted (items 1-4, h = 0, case table); cluster requests pending; ET0 mod 65521 running locally (3 GB); generator from-scratch test running.
+**Status (2026-11-22 14:03):** STOPPED (exploration lane; items taken as far as they go locally). result.md final. Pending cluster jobs 30083787-30083793 (ET_LINES, ET_PLANES, ET_H0); a successor reads their answers (result.md Sec. 3, 4).
 
 ## Plan
 - Item 1 (required): exact odd core over Q (symbolic (h,g,s)), 22 monomial pivots as guards, 4 zero columns,
@@ -117,3 +117,20 @@ Last updated 2026-11-22 13:46 by lane M70 (Claude Opus 5.5)
   1.9 GB): C0 has many points per line (high degree), as M31's H9i (5.5 h) suggested.
 - 2026-11-22 13:46 Plane h = 23 mod 43, kernel form, local (3 GB, 2 threads): SIGSEGV at 2.7 GB after 436 s, F4 degree 14
   (matrices 122857 x 541853) (`runs/etp_ker_h23_p43.txt`). result.md written (draft; final after ET0).
+- 2026-11-22 13:48 Generator from scratch (`gentest3`): Q-model, cores and targets rebuilt with identical sha256 (L43 875a304b,
+  P31 5ec5e1a6, h0_ET0_p65519 32e6c2d8): the cluster generator is reproducible.
+- 2026-11-22 13:48 Started `h0_census.py 31` (all 900 points of F_31^2 with g s != 0 at h = 0, three shares, about 2 s per point):
+  C0's F_31-points, and at each jet rank C0', rank N0 (three random e7_5), v in Pi, and M40's full M at rational jets
+  (control for ET_H0 and a second evaluation of the h = 0 chart). Logs `runs/h0_census_p31*.jsonl`.
+- 2026-11-22 13:49 h = 0 census mod 31, first hits: (g, s) = (2, 19), (21, 17): one F_31-rational jet each; rank C0' = 9,
+  rank N0 = 11 (dim Pi = 0) at three random e7_5; M40's full M at the same jet: rank C = 25, rank M = 27, dim Pi = 0,
+  agreeing with N0; the engine's 28 even conditions hold at the jet. (Census running.) result.md: degree statements
+  made precise (a general plane meets E_T in >= 126 points; for h = c only Dh + Dl >= 126, max >= 45).
+- 2026-11-22 13:49 Orchestrator submitted all seven targets (JOBS.md SUB 13:48): 30083787 L43, 30083788 L31, 30083789 P43,
+  30083790 P31, 30083791 ET0 65521, 30083792 ET0 65519, 30083793 control 65521 (outputs out/M70/ET_LINES/<L>,
+  ET_PLANES/<P>, ET_H0/<p65521, p65519, ctl65521>). Pending.
+- 2026-11-22 13:51 ET0 (h = 0, 65521, -g 1, 1 thread, 3 GB): SIGSEGV after 536 s at F4 degree 9 (16232 basis elements,
+  matrices 47061 x 227844) (`runs/h0_ET0_p65521.txt`). Starts; cluster job 30083791 runs it.
+- 2026-11-22 14:03 **h = 0 census mod 31 done** (900 points): 26 C0-points, one F_31-rational jet each; all rigid (rank C0' = 9,
+  rank N0 = 11 at three e7_5), none in E_T; M40's full M agrees at all 26 (rank C = 25, dim Pi = 0); engine's even
+  conditions hold at every jet. CLAIM (one prime, census). result.md Sec. 4 and the case table updated. Lane stops.

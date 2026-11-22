@@ -43,7 +43,7 @@ control). Locally the plane P43 (12 equations in 12 unknowns, up to 19243 terms,
 `runs/etp_ker_h23_p43.txt`; the prior check's reduce_ff form of the plane died at 6 GB after 671 s.
 Independent evidence on the size (`runs/etnewton_p43_23_26_11.txt`, `runs/etnewton_p53_1_3_39.txt`): the component
 of E_T through each known point has degree >= 126 (no relation of total degree <= 125 on its Newton branch), so a
-plane meets E_T in >= 126 points: d is large.
+general plane meets E_T in >= 126 points: d is large.
 
     OUT=~/orcd/scratch/orch/out/M70/ET_PLANES
     # job 1: the plane h = 23 mod 43, eliminated to (u, t) = (s, g): its E_T points' (g, s); control (26, 11)

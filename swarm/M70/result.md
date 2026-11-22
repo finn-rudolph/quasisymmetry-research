@@ -1,4 +1,4 @@
-Last updated 2026-11-22 13:46 by lane M70 (Claude Opus 5.5)
+Last updated 2026-11-22 14:03 by lane M70 (Claude Opus 5.5)
 
 # M70 result: the exact odd core, the size of E_T, and the guard plane h = 0
 
@@ -17,7 +17,8 @@ about 3 minutes (`cluster/gen_targets.sh`, or the four scripts in the order of S
      column), two level-8 vectors spanning ker B8 (B8 = the constant/(h+s) block of the three stage-9 rows that see
      level 8; rank 3 everywhere), and one level-7 vector x = (2h + s, s, 6s, -20s, 6s) on (o7_0..o7_4), killed by all
      eight other rows that see level 7, extended by a level-8 correction. Even: 4 + 1 free directions; odd: 3 + 1.
-     This closes M56's gap (fact b7c9bea6: "ker S = Pi needs rank C = 26").
+     This closes the identity half of M56's gap (fact b7c9bea6: "ker S = Pi needs rank C = 26"; the lower bound 26
+     holds at generic jets, mod p).
    - **the odd core N** (6 x 6): 22 pivots, each an integer times h^a s^b (no g; a <= 6, b <= 4), every removed
      content an integer or a monomial in h, s (`oddcore_q.py`). So on h s != 0: rank C = 22 + rank C',
      rank M = 22 + rank N, **Pi(y) = (dP, du11)(ker N(y))**; rows 12, 16, 18 (stage 8), 21, 22, 27 (stage 9), columns
@@ -44,8 +45,8 @@ about 3 minutes (`cluster/gen_targets.sh`, or the four scripts in the order of S
    Jacobian of the square E_T system has full rank: E_T is a smooth curve there, transversal to the planes h = const
    (the mod-p analogue of M65's Krawczyk point); Newton lifting gives its branch to t-adic precision 8192 in 16-60 s;
    **no polynomial relation Q(h, g + 7s) of total degree <= 125 vanishes on either branch** (controlled: a random
-   curve of degree 120 is found exactly). So each of these components of pi(E_T) has degree >= 126, and **a plane
-   meets E_T in at least 126 points**: E_T is computable in principle but not small, which is why every F4 form is
+   curve of degree 120 is found exactly). So each of these components of pi(E_T) has degree >= 126, and **a general plane
+   meets E_T in at least 126 points** (for the planes h = c only Dh + Dl >= 126 and max(Dh, Dl) >= 45 are shown): E_T is computable in principle but not small, which is why every F4 form is
    heavy. Gate (a) fails locally in every F4 formulation tried; with the cluster now free, three requests are filed
    (`cluster/README.md`): ET_LINES (the line control at cluster scale), ET_PLANES (h = 23 mod 43 with its control;
    h = 1 mod 2^31 - 1, all E_T points, then stage 10 at each), ET_H0 (below). Items 3-4: Sec. 5-6 (assessment only).
@@ -138,13 +139,17 @@ series; Newton doubles the precision.
   same way: nullity 0 at degree 119, 1 at 120.
 Reading: E_T is locally a smooth curve, transversal to h = const, at both points (a mod-p certificate of the
 dimension statement, like M65's over R); the component through each point has degree >= 126 in (h, g, s)-space, so
-E_T meets a plane in >= 126 points (over F_p-bar). E_T on a plane is therefore a zero-dimensional system of degree
->= 126 (more with the w-coordinates' multiplicity, if any): no quick local route exists, and the plane is a
+E_T meets a general plane in >= 126 points (over F_p-bar). For the pencil h = c the relation's bidegree (Dh, Dl)
+satisfies Dh + Dl >= 126 and, by the bidegree test (D, D) <= (44, 44) at 43, max(Dh, Dl) >= 45; Dl (the count on
+h = c) is not bounded separately. E_T on a general plane is therefore a zero-dimensional system of degree
+>= 126: no quick local route exists, and the plane is a
 cluster-scale F4 problem (ET_PLANES).
 
 **2.3 Gate.** (a) fails locally in every F4 formulation tried; (b) was measured anyway (2.1). With the user's lifted
 cluster limit (orchestrator, 13:3x) the line control, both planes and the h = 0 system are requested
-(`cluster/README.md`; `rounds/R10/JOBS.md` rows of 22 Nov); the answers were not in when this lane stopped.
+(`cluster/README.md`); submitted 22 Nov 13:48 as jobs 30083787 (L43), 30083788 (L31), 30083789 (P43),
+30083790 (P31), 30083791-30083793 (ET_H0: ET0 at 65521, 65519; control) (`rounds/R10/JOBS.md`); the answers were not
+in when this lane stopped.
 
 ## 3. What would decide (i) on a plane once ET_PLANES answers (instructions for a successor)
 
@@ -173,8 +178,18 @@ Counts (heuristic until computed): non-rigid jets (Pi != 0) = 24 equations in 24
 included); E_T at h = 0 ("ET0": the even core, N0 [w; v] = 0, guard g s) = 24 equations in 23 unknowns, expected
 EMPTY. **If ET0 is inconsistent, (AX)(i) holds on h0 = 0 at stage 10** by M40 Theorem 2 (ACCEPTED; no hypothesis on
 h) and Corollary 2.1 (a) (s != 0 gives v != 0). Local: the h = 0 even core on one line of the (g, s)-plane mod 101 did
-not finish in 300 s (`h0_line.py`; C0 has many points per line); ET0 mod 65521 at 3 GB: `runs/h0_ET0_p65521.txt`.
-Requested: ET_H0 (ET0 at 65521 and 65519, -g 1, with the even core alone as the consistency control).
+not finish in 300 s (`h0_line.py`; C0 has many points per line); ET0 mod 65521 (msolve -g 1, one thread, 3 GB):
+SIGSEGV after 536 s at F4 degree 9 (basis 16232 elements, matrices 47061 x 227844) (`runs/h0_ET0_p65521.txt`): the
+formulation starts; it needs the cluster.
+Requested: ET_H0 (ET0 at 65521 and 65519, -g 1, with the even core alone as the consistency control; jobs
+30083791-30083793).
+**Census of the plane h = 0 mod 31** (`h0_census.py`, `runs/h0_census_p31_*.jsonl`, all 900 points with g s != 0;
+CLAIM, one prime, evidence only): the even core has solutions at 26 points (one F_31-rational jet each: C0 has about
+p points, a curve), at every one of them rank C0' = 9 and rank N0 = 11 for three random values of e7_5 (dim Pi = 0:
+**every F_31-rational invariant stage-9 jet over h = 0 is transversally rigid**, so none is in E_T), and M40's full
+28 x 32 matrix at the same jet (built by the h = 0 substitution, the engine's 28 even conditions checked at it) gives
+rank C = 25, dim Pi = 0 at all 26, agreeing with N0. This is the K64-type control for ET_H0 (C0 is not empty) and
+evidence for its expected [1]; it decides nothing beyond F_31-points (M41's census already has stage 10 there).
 
 ## 5. What this says about Z (the container), with its case table (K33)
 
@@ -185,7 +200,7 @@ set F of (i) lies in pi(E_T) (h0 = 0 included), and (i) holds off pi(E_T) wherev
 |---|---|---|
 | g s != 0, h != 0 (chart h g s != 0) | E_T = {EC9, rank [C' \| N v] <= rank C'}: an explicit determinantal curve in the 5 core unknowns; whole free families (K45 closed); locally smooth and transversal to h = const at both known points mod p; components of degree >= 126 | exact (structure); CLAIM (smoothness, degree bound; two primes) |
 | rank C' < 4 | not examined (no jet with rank C' < 4 met at the 95 orbits checked); E_T's kernel form misses it by construction | open |
-| h = 0 | own chart: E_T at h = 0 is 24 equations in 23 unknowns; K45 fails (e7_5 enters N0); empty would give (i) on h0 = 0 | exact (chart); open (the decision: ET_H0) |
+| h = 0 | own chart: E_T at h = 0 is 24 equations in 23 unknowns; K45 fails (e7_5 enters N0); all 26 F_31-rational jets over h = 0 are rigid (census); empty would give (i) on h0 = 0 | exact (chart); CLAIM (census, one prime); open (the decision: ET_H0) |
 | s = 0 | outside (i) (Corollary 2.1 (b) is (ii-a)'s) | - |
 | g = 0 | outside (AX) | - |
 | the guard monomials of the reductions (h, g, s) | only h = 0 is a guard inside (i)'s domain (g s != 0 there) | exact |
@@ -216,7 +231,7 @@ fibre: cluster scale at best).
   6 x 6 core N is the odd analogue of CORE10, and E_T is a 2-condition determinantal locus on the 5-dimensional core.
 - (exact) v = (-2 e3_3, 2 e3_3 + g s): the second-jet velocity is affine in one core unknown.
 - (CLAIM, two primes) E_T is a smooth curve at its known points, transversal to h = const, of degree >= 126 per
-  component: the stage-9 mechanism fails on a large curve, not a small special one; (i) along E_T is a high-degree
+  component (a general plane meets it in >= 126 points): the stage-9 mechanism fails on a large curve, not a small special one; (i) along E_T is a high-degree
   one-parameter problem.
 - (heuristic) The guard plane h = 0 behaves differently: the free family grows to six, Pi depends on the free
   coordinate e7_5, and E_T at h = 0 is overdetermined by one (expected empty), unlike the generic chart where it is a
