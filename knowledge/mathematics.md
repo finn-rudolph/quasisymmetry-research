@@ -1,4 +1,4 @@
-Last updated 2026-11-22 14:30 by the referee of M67's census (Claude Opus 5.5)
+Last updated 2026-11-22 14:45 by the referee of M70 (Claude Opus 5.5)
 
 # Knowledge base: mathematics (approaches and their limits)
 
@@ -213,10 +213,12 @@ Rewrite an entry when its lesson changes; do not append updates.
   fixed (h^, g0) (M47, CLAIM mod p; K61). Not covered: zero order M >= 6, h(x0) = 0 with M >= 2, g == 0 near x0; a
   statement for all M is impossible (helicoid fields, M34). The D_ell restriction is for Theorem 1 (definite Hessian;
   a strict-extremum axis adds v = 0); Theorem A at a general axis point needs all real parameters.
-- Evidence: proved in outline (indicial tables machine-checked; the finite-stage reading ACCEPTED as an implication,
-  X40 REVIEW verdicts 11, 13; the D_ell scope ACCEPTED, M65 REVIEW verdict 1). Source: M25, M27, M34, M35
-  `theorem.md`; referee_round3 M27, M34; `swarm/M35/REVIEW.md`; `swarm/X40/REVIEW.md`; `swarm/M65/scope.md`,
-  `REVIEW.md`; added 2026-11-18 (extraction from rounds 1-7); rewritten 2026-11-22 by the round-9 knowledge review
+- Evidence: proved for vacuum: Theorem 1 and Theorems A0, A0^(2), A0^(M) ACCEPTED as implications once M25's part
+  was proved (M71 REVIEW verdicts 11-13); indicial tables machine-checked; the finite-stage reading ACCEPTED as an
+  implication (X40 REVIEW verdicts 11, 13); the D_ell scope ACCEPTED (M65 REVIEW verdict 1). With pressure in outline
+  (M35's line system). Source: M25, M27, M34, M35, M71 `theorem.md`; referee_round3 M27, M34; `swarm/M35/REVIEW.md`;
+  `swarm/X40/REVIEW.md`; `swarm/M65/scope.md`, `REVIEW.md`; `swarm/M71/REVIEW.md`; added 2026-11-18 (extraction from
+  rounds 1-7); rewritten 2026-11-22 by the round-9 knowledge review; Evidence rewritten 2026-11-22 by the referee of M71
 
 ### K63. (AX)(i) for all parameters by direct F4: planes are the wall
 - Lesson: No plane of (AX)(i) fits in 3 GB in any direct-F4 form tried, while lines are cheap. With Q the non-monomial
@@ -227,8 +229,11 @@ Rewrite an entry when its lesson changes; do not append updates.
   Newton polytopes (total degree 27 -> 21, a generic line 3x faster, the plane h0 = 3 not), eight stage-11
   formulations (DRL and weighted; weighted degree 17-19, ~30k pairs). The plane's cost is the second parameter, not the
   order (the in-plane generic line closes at the same degree in 9 s). Do not brief a cluster run of the full system or
-  of a plane calibration. One plane was decided by another route: line certificates interpolated to the plane, their
-  finite residual closed by F4 on a curve (X38: h0 = 3 at stage 11, mod two 31-bit primes, about 100 core-h; K67).
+  of a plane calibration. Reducing (i) to its container E_T does not make a plane small: the odd sector is a 6 x 6
+  core, but E_T's components through its known F_p-points have degree >= 126 (mod p), and every E_T form (kernel, chart,
+  reduce_ff) died at 3 GB on a line already (M70). One plane was decided by another route: line certificates
+  interpolated to the plane, their finite residual closed by F4 on a curve (X38: h0 = 3 at stage 11, mod two 31-bit
+  primes, about 100 core-h; K67).
 - Scope: msolve 0.11, 3 GB, 65521 / 65519; stage-12 export of a plane > 3 GB. On the cluster: round 7's unsplit
   symbolic runs in other formulations (M25 AX, M27 AXP1) gave no answer in 22-24 h at up to 380 GB; the free
   calibration M51's referee named instead of a plane run, M48's C10SYM chart AN (chart Q != 0 of a 3-parameter
@@ -236,12 +241,17 @@ Rewrite an entry when its lesson changes; do not append updates.
   2026-11-20). By that referee's rule, chart Q != 0 of a 3-parameter monomial-pivot core by F4 in DRL is dead and the
   direct DRL route for (i) is closed. Not tried on the cluster: CORE10's split charts and the weighted order (M61's
   request M61/IIA10W tests the weighted order on (ii-a)'s generic chart). The same plane wall: M52's (ii-a) chart AN
-  (K18), M47's (h^, g0)-plane (71 GB, no answer; K61).
+  (K18), M47's (h^, g0)-plane (71 GB, no answer; K61). E_T (M70, msolve 0.11, 3 GB): the s-line (23, 26, t) mod 43
+  through a known E_T point in the kernel form (EC9 + N [w; v], 11 unknowns) and the chart form (F4 degree 13-14), the
+  plane h = 23 mod 43 (F4 degree 14, 123k x 542k), the prior check's reduce_ff form on a plane at 6 GB; weighted
+  orders blocked (no weight vector covers every unknown) ([[29d8475f|E_T mod 43, 53: smooth points on components of
+  degree >= 126 (M70)]]); on the cluster M70/ET_LINES and M70/ET_PLANES (with controls) are the test.
 - Evidence: measured. Source: M51 `result.md`, `runs/results.jsonl`, `swarm/M51/REVIEW.md` (items 3, 8, Open ends);
   M60 `result.md`, `swarm/M60/REVIEW.md`; `swarm/M48/REVIEW.md` (Addendum 2026-11-20); `swarm/X38/REVIEW.md` (verdict
-  11); added 2026-11-19 by the referee of M51; rewritten 2026-11-22 by the round-9 knowledge review
+  11); `swarm/M70/REVIEW.md` (verdicts 6-7); added 2026-11-19 by the referee of M51; rewritten 2026-11-22 by the
+  round-9 knowledge review and by the referee of M70
 - Reopen if: the weighted order decides a plane of a split chart at cluster scale (M61/IIA10W), a plane log
-  converges, or a formulation decides a plane of the Q != 0 part locally.
+  converges, a formulation decides a plane of the Q != 0 part locally, or M70/ET_PLANES answers with its control.
 
 ### K66. (AX)(i) over R: no real mechanism; reality enters Theorem 1 only through the scope D_ell
 - Lesson: Inside the region Theorem 1 uses (D_ell = {g s != 0, g (g - 4h + 4s) > 0}, K6), (i) over R has the

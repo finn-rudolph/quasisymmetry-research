@@ -6,7 +6,7 @@ group = "(AX)(ii-a)"
 tags = ["AX", "vacuum", "cert"]
 status = "proved"
 part_of = "1ca0e753|(AX)"
-updated = "2026-11-22 09:16 by the graph cleanup agent of round 9's close (Claude Opus 5.5)"
+updated = "2026-11-22 14:44 by the referee of M71 (Claude Opus 5.5)"
 statement = """
 (AX)(ii-a), second target, at stage 10 for all complex (h0, g0) with g0 != 0: every invariant vacuum stage-10 jet
 (k0 = 1, s0 = 0) with nr2 = 0 has ni2 = 0 (nr2 = 0 => ni2 = 0)."""
@@ -26,7 +26,7 @@ depends_on = [
   "ec334c80|(AX)(ii-a) second target on h0 = 0 (X37)",
   "f54f8dbc|X37's chart B",
   "8da8c3b8|qexp",
-  "7a77245e|M25's line system",
+  "0daabb1d|M25's line system: the part Theorem 1 uses (M71)",
   "83929bb4|M57's certificate tools",
   "e6534b44|python-flint",
   "8940ea6a|Singular",

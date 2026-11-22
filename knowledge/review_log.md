@@ -1,4 +1,4 @@
-Last updated 2026-11-22 14:31 by the referee of M67's census (Claude Opus 5.5)
+Last updated 2026-11-22 14:46 by the referee of M70 (Claude Opus 5.5)
 
 # Knowledge reviews
 
@@ -354,3 +354,26 @@ By the referee of M67's census (`swarm/M67/REVIEW.md`, Knowledge changes). One r
 | K54 | T | rewritten (Lesson, Scope, Evidence, index line) | the quadruple census at 21 primes 29-113 (5.2 M points of the half, no hit); the predicted one-in-three detection rate measured on finite sets known to be non-empty (two triples of CORE10 rows, one with a certified real zero: each seen at 7 of 21 primes); 0.1 s per point for msolve -g 1 on the 9-row subsystem (M67 REVIEW verdicts 3, 5, 6) |
 | K66 | M | rewritten (Scope: the census sentence; Evidence trail) | "no common zero over the closure of F_p at six primes" -> at the F_p-points of 21 primes, with a pointer to fact 09dced9c (verdict 5) |
 | attempts.md | A | rewritten ((AX)(i): M67 line; "Not tried") | the census extended to 21 primes on the cluster (M67/CENQ); the census option removed from "Not tried" (done), the line-test option kept (R10 IDEAS I17) |
+
+## Review of M71 (22 Nov)
+
+By the referee of M71 (`swarm/M71/REVIEW.md`, Knowledge changes). One row per entry touched.
+
+| Entry | File | Action | Reason |
+|---|---|---|---|
+| K38 | T | rewritten (title, Lesson, Scope, Evidence, index line) | M71: the Cartesian second engine made symbolic by parametrising it by the line functions ((L13) and Lemma 3 with all jets of stage <= 7 at a general point, 0.2 s; M71 REVIEW verdict 6, ACCEPTED); exporter rows checked against an independent recipe (verdict 5); pitfall: per-variable fraction-free multipliers leave a spurious complex factor ((a + i) in M25's T11, D11) |
+| K6 | M | rewritten (Evidence) | Theorem 1 and Theorems A0, A0^(2), A0^(M) ACCEPTED as implications once M25's part was proved (M71 REVIEW verdicts 11-13); "proved in outline" was out of date |
+| attempts.md | A | "Trust base of the exact (AX) and (AX0) results" rewritten (first bullet; M71 line; last bullet with I14, I35) | M71 refereed: M25's Theorem-1 part and Fact E ACCEPTED; 7a77245e split |
+
+## Review of M70 (22 Nov)
+
+By the referee of M70 (`swarm/M70/REVIEW.md`, Knowledge changes). One row per entry touched.
+
+| Entry | File | Action | Reason |
+|---|---|---|---|
+| K45 | T | rewritten (Lesson, Scope, Evidence, index line; pitfall line "Reading jets") | the gap is closed exactly for Pi and E_T on h g s != 0 (M70 REVIEW verdict 3); at h = 0 the family grows to six and e7_5 enters N0 (verdict 5) |
+| K63 | M | rewritten (Lesson, Scope, Evidence, Reopen if, index line) | the E_T formulations die at 3 GB on a line already and E_T's components have degree >= 126 mod p (verdicts 6-7): reducing (i) to E_T does not shrink a plane |
+| K42 | T | rewritten (Scope, Evidence, index line) | M40's engine has the same monomial-pivot structure in both sectors, exact cores in about 3 min (verdicts 2-3) |
+| K73 | T | new (index line; next free K74) | an F4-free method that worked: Newton branches mod p and a relation finder bound a curve's degree, with a planted-curve control (verdict 6); no entry fitted |
+| attempts.md | A | (AX)(i): M70 line appended; guard-locus line (ET0, M70/ET_H0); open leads (I39-I41, U20) | M70 refereed |
+

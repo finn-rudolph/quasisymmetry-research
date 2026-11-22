@@ -1,4 +1,4 @@
-Last updated 2026-11-22 14:31 by the referee of M67's census (Claude Opus 5.5)
+Last updated 2026-11-22 14:46 by the referee of M70 (Claude Opus 5.5)
 
 # Round 10: ideas and unexplained regularities
 
@@ -260,7 +260,79 @@ Map of the carried entries:
   6 x 6 matrix N; E_T = two rank conditions); E_T is a curve by plane censuses mod 37, 43 and M40's mod 53; a new E_T
   point (23, 26, 11) mod 43, excluded by stage 10; E_T itself not computed (msolve crashed at 3-6 GB on the plane
   h = 1 and on lines).
-- State: being tried by M70 (launched 22 Nov; `swarm/M70/MISSION.md`).
+- State: tried by M70: partly. The container is exact (a corollary of Theorem 2, h0 = 0 included; lemma dd5bb762) and
+  E_T's structure is exact on M56's Q-model (rank C <= 26 everywhere, the 6 x 6 odd core N, the 5-unknown even core,
+  K45 closed on h g s != 0; the h = 0 chart), but E_T is not small: its components through the two known F_p-points
+  have degree >= 126 (mod p), and no local F4 form computes it on a line. The cluster tests (M70/ET_LINES, ET_PLANES,
+  ET_H0) are pending. `swarm/M70/result.md`, `swarm/M70/REVIEW.md`.
+
+### I35. (L13)-type symbolic Cartesian identity for M35's line system with pressure (source: `swarm/M71/result.md` Sec. 8 I-a; `swarm/M71/REVIEW.md`)
+
+- Idea: do for [[992e4afc|M35's line system with pressure]] what M71 did for M25: a Cartesian engine for M35's
+  system (S) parametrised by its line functions (vacuum's plus the two profiles), recomputing the geometric line data,
+  and the level-1 and level-3 output of M35 as exact symbolic identities at a general point. This is the standard M35's
+  referee named (M35 REVIEW v2) and would lift Theorem A_p's footing from "in outline" as M71 lifted Theorem 1's.
+- First test: about an hour: extend `swarm/M71/m71eng.py` (B = grad chi replaced by M35's fields) and check M35's
+  level-1 polynomial at one general point symbolically, as `symb_L13.py` does for R1 (0.2 s there).
+- State: open (the user put it out of M71's scope, 22 Nov).
+
+### I36. The Count of M25 Prop. 2 from M64's syzygy, at all stages (source: `swarm/M71/result.md` Sec. 8 I-b; `swarm/M71/REVIEW.md` verdict 15)
+
+- Idea: prove M25's "Count" (at normal level n: n - 1 conditions from T, one from D) for all n from M64's syzygy
+  A'.grad(T/W^2) = B.grad(D/W^2), as M71 proved Prop. 2 (i) for all n from the principal symbol; its degree-0 part on l
+  is Re E1 = 0 (exact, M71). It would move the rest of Prop. 2 out of
+  [[e3024e53|M25's line system: the rest]] (in outline) and explain why one D-condition per level survives.
+- First test: the degree-1 part of the syzygy on l against M25's level-3 statement Prop. 5 (c) ("no second
+  condition"), symbolically with `m71eng.py` (minutes).
+- State: open.
+
+### I37. M71's Cartesian engine as a second engine for M27's engine at level 5 (source: `swarm/M71/result.md` Sec. 8 I-c)
+
+- Idea: [[c708dfbd|M27's engine]] (M25's pjet2 on `linesys.py`) is open, cross-checked only at samples mod p. A
+  Cartesian engine parametrised by the line functions computes T, D to normal degree 3 with all jets symbolic in
+  0.2 s; normal degree 5 (level 5, nominal stage 9), symbolically or at exact rational points, would check pjet2's
+  level-5 conditions on a second engine and put M27's CLAIM-level facts on two engines.
+- First test: `m71eng.py` at total degree 9 at one rational point; size and time; compare one level-5 row.
+- State: open.
+
+### I38. Fact E in full for exporters at general (non-axis) points (source: `swarm/M71/result.md` Sec. 8 I-d; `swarm/M71/REVIEW.md` verdict 9)
+
+- Idea: M71's Lemmas S, R hold at every point with B, k, W != 0: the stage-w block is 2 W0 times a matrix triangular in
+  m with diagonal (1/2)(1 - i a0) m(m-1)(m-2)(m-3). An exporter at general points (Theorems G, G*; (P_G)-type
+  statements) therefore has Fact E in full, but a real exporter pivoting on real rows meets the 2 x 2 blocks of
+  1 - i a0, i.e. the non-monomial guard 1 + a0^2 (no real zero), unless it pivots on complex combinations.
+- First test: run a general-point export (M66's or X39's) with its pivot log and check that its pivots are
+  W0 (1 - i a0)-type blocks and nothing else (minutes).
+- State: open.
+
+### I39. (AX)(i) on h0 = 0 by Theorem 2 alone: E_T at h = 0 (ET0) (source: `swarm/M70/result.md` Sec. 4, 8 I-a; `swarm/M70/REVIEW.md` verdict 5)
+
+- Idea: at h = 0 M70's exact chart leaves the even system overdetermined by one (jets only over a curve C0) and a
+  12 x 11 odd core N0; E_T at h = 0 (ET0: the even core, N0 [w; v] = 0 with e7_5 and nine w as unknowns, g s z = 1) is
+  24 equations in 23 unknowns. If it is inconsistent, (i) holds on the open guard locus h0 = 0 (fact 344bb284) by
+  Theorem 2, without stage 10.
+- First test: running as the cluster request M70/ET_H0 (ET0 at 65521, 65519; the even core as control). Add
+  `h0_chartA_p65521.ms` (Pi != 0 at all, expected finite and non-empty) as the control of the N0 part (K64), and a
+  second engine (JetSys, or M40's full M) at chartA's points before the fact changes. If ET0 is not [1], its finitely
+  many points need pointwise stage-10 tests.
+- State: being tried (request M70/ET_H0).
+
+### I40. Newton branches as a degree probe for other exceptional loci (source: `swarm/M70/result.md` Sec. 8 I-b; `swarm/M70/REVIEW.md` verdict 6)
+
+- Idea: at a smooth F_p-point of a square system along a curve, Newton lifting gives the branch to t^8192 in seconds
+  and a dense rank bounds its degree (K73). Apply it to E_q of (ii-a), to the curve C0 of h0 = 0, to H's plane
+  sections, to C_B of M52; a structured Hermite-Pade solver would push the bound past degree 125.
+- First test: C0 at one of its 26 F_31-points (the even core at h = 0 with (g, s) as unknowns; minutes).
+- State: open.
+
+### I41. Stage 10 along an E_T branch (source: `swarm/M70/result.md` Sec. 8 I-c)
+
+- Idea: compose CORE10's five informative stage-10 functionals F1..F5 (M63) with M70's Newton branch of E_T; their
+  t-adic valuations at the two known F_p-points measure how close E_T comes to a stage-10 jet, and a common zero of
+  all five along a branch would be a counterexample candidate.
+- First test: seconds per branch (the branches are pickled by `et_newton.py`; F1..F5 in M40's engine,
+  `swarm/M63/e4_functions.py`). Tests a neighbourhood of two points only, not the curve.
+- State: open.
 
 ## Unexplained regularities (ledger)
 
@@ -461,3 +533,14 @@ Map of the carried entries:
   most likely sit (the census covers D's F_p-points like all others).
 - State: unexplained. Tests: more data (each census prime adds about one triple hit); at a tripA hit in D, compare the
   triple's zero jet with the stage-9 sheet that escapes there (is it that sheet's neighbour, or unrelated?).
+
+### U20. E_T is large where it is cut by two conditions; at h = 0 the staircase halves (source: `swarm/M70/result.md` Sec. 8 O-1, O-2; `swarm/M70/REVIEW.md` verdicts 5-6)
+
+- Observation: E_T is two conditions on the 536-sheeted stage-9 cover, yet its components through (23, 26, 11) mod 43
+  and (1, 3, 39) mod 53 have degree >= 126 (exact mod p), while censuses see O(1) E_T points per plane. At h = 0 the
+  odd core keeps 9 columns and 12 rows (6 x 6 generically), a sixth free coordinate e7_5 enters it, and every one of
+  the 26 F_31-points of C0 carries exactly one invariant stage-9 jet (CLAIM, one prime).
+- Why it matters: E_T's degree sets the cost of every E_T route (planes, (i) along the curve, exactness over Q); a
+  formula (536 x something?) would say whether ET_PLANES can finish. The h-pivots carrying half of the odd staircase
+  may be why h0 = 0 behaves differently from the generic chart (I23, I39).
+- State: unexplained.

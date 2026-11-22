@@ -1,0 +1,15 @@
+A: rows with level-8 entries [19, 20, 23]; rows with level-7 but no level-8 entries [10, 11, 14, 21, 22, 24, 25, 26]; o8_0 occurs in a row: False
+A: A7 entries free of jet variables: True; B8 entries free of jet variables: True; J7 (rows R8 x o7_0..4) jet-dependent: True
+A: 5 x 5 minors of A7 not identically zero: 0 of 56
+A: 3 x 3 minors of B8: [-5760, -120960, 483840*(ph + ps), -201600, 1612800*(ph + ps), 16934400*(ph + ps), -40320, 483840*(ph + ps), 6773760*(ph + ps), 5644800*(ph + ps)]
+A: A7 x = 0 for x = (2h+s, s, 6s, -20s, 6s): True
+A: done (0.9s)
+B: engine mod 33554393 built (9s); names equal to the Q-model's: True
+B: odd matrix of the engine mod 33554393 (not a CRT prime) against the Q-model reduced mod p: 0 of 521 non-zero entries differ
+B: the 28 even conditions and the 8 extras (q = 2 u2_200, ...) of the engine mod 33554393 against the Q-model: 0, 0 differ
+B: generic rank C at 4 random points: [26, 26, 26, 26]; the four kernel vectors in ker C and independent: [True, True, True, True]
+B: h=0     rank C at 4 random points: [25, 25, 25, 25]
+B: s=0     rank C at 4 random points: [26, 26, 26, 26]
+B: h=s=0   rank C at 4 random points: [25, 25, 25, 25]
+B: g=0     rank C at 4 random points: [26, 26, 26, 26]
+B: done (10s)

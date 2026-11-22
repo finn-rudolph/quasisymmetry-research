@@ -1,0 +1,25 @@
+# Referee of M70: reruns from git (HEAD c49b77e..cc3e4a6) on a scratch copy (git archive of swarm/{M70,M56,M40,M46,M21,
+# M16,M63,M65}, qslib, rounds/R8/cluster_out/M43_CORE10), M70_TMP in the scratchpad, cores 4-7, ulimit -v 3 GB,
+# python-flint 0.9.0, sympy 1.14.0, msolve 0.11.0. Wall-clock times.
+
+swarm/M70/qmodel.py 15 4            66 s   canonical sha256 88ab5152bf3c220a86180645d66bbb375395a7b6a949ec60c1809645600eafc1 (= the lane's; check prime 67108661 passed)
+swarm/M70/oddcore_q.py              28 s   log identical to runs/oddcore_q.txt (up to timings); 22 pivots, core rows 12,16,18,21,22,27, zero columns o7_4,o8_0,o8_4,o8_5
+swarm/M70/rankC_cert.py             0.5 s  log identical to runs/rankC_cert.txt: C k = 0 for the four vectors over Q[jet, h, g, s]
+swarm/M70/evencore_q.py             10 s   log identical to runs/evencore_q.txt
+swarm/M70/evencore_q.py --compose   20 s   log identical to runs/Ncompose_q.txt (no free coordinate in the composed N)
+swarm/M70/cores_summary.py          7 s    sha256 EC9 a909996400f9..., raw N 23fa5a4fb90d..., composed N 88922cc755e1... (= the lane's); bad primes {2,3,5,7}
+swarm/M70/h0_chart.py               4 s    log identical to runs/h0_chart.txt
+swarm/M70/h0_rigid.py 65521         2 s    N0 composed contains e7_5 (the only free coordinate in it); ET0 24 equations in 23 unknowns
+swarm/M70/h0_census.py 31 (points 45-50, 390-394, 614-618)  35 s on 3 cores: identical records ((2,19), (21,17): one rational jet, rank C0' 9, rank N0 11, M40's M rank C 25, rank M 27)
+swarm/M70/prior/ext10_check.py 43 23 26 11   73 s   M40's slice test FAIL (one rational jet, dim Pi 1, v in Pi); stage 10: none of the 536 jets extends (ref_ext10_p43.txt)
+swarm/M70/et_newton.py 43 23,26,11 8192 7 --total --Dmin 125   92 s, 2.1 GB   Jacobian rank 11, residual 0 mod t^8192, nullity 0 at total degree 125 (ref_etnewton.txt)
+swarm/M70/et_newton.py 53 1,3,39 8192 7 --total --Dmin 125     91 s   the same (ref_etnewton.txt)
+swarm/M70/et_newton.py 43 0,0,0 8192 --selftest 125            91 s   control at the bound: nullity 0 at 124, 1 at 125 (ref_etnewton.txt)
+
+# Referee's own checks (scripts in this directory)
+ref_rankC.py                10 s   (S1) by sympy minors on the Q-model + M40's engine at the fresh prime 33554393 (ref_rankC.txt)
+ref_jetsys.py <p> <slices>  1-3 s per slice   JetSys at 16 F_p-rational jets of 8 slices and 4 jets over h = 0 mod 31 (ref_jetsys.txt)
+ref_jetsys.py 33554393 random   2 s   the count at random (non-solution) invariant jets: 27, why it is not comparable (ref_jetsys_random.txt)
+ref_dictionary.py           8 s    nr2 = -e3_3 - 2hs against CORE10, with the control -2s (ref_dictionary.txt)
+ref_k45.py                  5 s    composed N = raw N x row scale, independent of the free coordinates, at 3 random points (ref_k45.txt)
+ref_branch.py               4 s (K = 300) to about 8 min (K = 8192)   both Newton branches to t^8192 by flint compose; Jacobian rank 11 (ref_branch.txt)

@@ -1,0 +1,28 @@
+swarm/M31/qexp.py sha256 8c026667df2f2b012bd7be5ed8b5b66d505f318a2a44a024ffb90b7ff4c345a6
+stage 5 seed 1: 6 coefficients of T, D of total degree 1 compared (4 non-zero), mismatches 0
+stage 5 seed 2: 6 coefficients of T, D of total degree 1 compared (4 non-zero), mismatches 0
+stage 5 seed 3: 6 coefficients of T, D of total degree 1 compared (4 non-zero), mismatches 0
+stage 6 seed 1: 12 coefficients of T, D of total degree 2 compared (4 non-zero), mismatches 0
+stage 6 seed 2: 12 coefficients of T, D of total degree 2 compared (4 non-zero), mismatches 0
+stage 6 seed 3: 12 coefficients of T, D of total degree 2 compared (4 non-zero), mismatches 0
+stage 7 seed 1: 20 coefficients of T, D of total degree 3 compared (12 non-zero), mismatches 0
+stage 7 seed 2: 20 coefficients of T, D of total degree 3 compared (12 non-zero), mismatches 0
+stage 7 seed 3: 20 coefficients of T, D of total degree 3 compared (12 non-zero), mismatches 0
+stage 8 seed 1: 30 coefficients of T, D of total degree 4 compared (12 non-zero), mismatches 0
+stage 8 seed 2: 30 coefficients of T, D of total degree 4 compared (12 non-zero), mismatches 0
+stage 8 seed 3: 30 coefficients of T, D of total degree 4 compared (12 non-zero), mismatches 0
+stage 9 seed 1: 42 coefficients of T, D of total degree 5 compared (24 non-zero), mismatches 0
+stage 9 seed 2: 42 coefficients of T, D of total degree 5 compared (24 non-zero), mismatches 0
+stage 9 seed 3: 42 coefficients of T, D of total degree 5 compared (24 non-zero), mismatches 0
+stage 10 seed 1: 56 coefficients of T, D of total degree 6 compared (24 non-zero), mismatches 0
+stage 10 seed 2: 56 coefficients of T, D of total degree 6 compared (24 non-zero), mismatches 0
+stage 10 seed 3: 56 coefficients of T, D of total degree 6 compared (24 non-zero), mismatches 0
+stage 11 seed 1: 72 coefficients of T, D of total degree 7 compared (40 non-zero), mismatches 0
+stage 11 seed 2: 72 coefficients of T, D of total degree 7 compared (40 non-zero), mismatches 0
+stage 11 seed 3: 72 coefficients of T, D of total degree 7 compared (40 non-zero), mismatches 0
+NEGATIVE CONTROL (gamma_3: -5 -> -4) stage 7 seed 1: 20 coefficients of T, D of total degree 3 compared (12 non-zero), mismatches 12
+ALL OK (22 runs)
+
+real	0m1.968s
+user	0m1.923s
+sys	0m0.041s

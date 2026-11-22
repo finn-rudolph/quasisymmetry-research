@@ -1,0 +1,4 @@
+Q-model: u2_200 = -2 ph^1*ps^1 + -1 e3_3^1;  u1_200 = 1 e3_1^1
+(3,5,7) mod 65521: char. polynomial of nr2 + 7 ni2 (degree 536) equal to CORE10's with nr2 = -e3_3 - 2hs: True; with nr2 = -e3_3 - 2s: False
+(2,-3,5) mod 65521: char. polynomial of nr2 + 7 ni2 (degree 536) equal to CORE10's with nr2 = -e3_3 - 2hs: True; with nr2 = -e3_3 - 2s: False
+(23,26,11) mod 43: char. polynomial of nr2 + 7 ni2 (degree 536) equal to CORE10's with nr2 = -e3_3 - 2hs: True; with nr2 = -e3_3 - 2s: False

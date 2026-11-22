@@ -1,4 +1,4 @@
-Last updated 2026-11-22 14:30 by the referee of M67's census (Claude Opus 5.5)
+Last updated 2026-11-22 14:45 by the referee of M70 (Claude Opus 5.5)
 
 # Knowledge base: index (read by every agent at start)
 
@@ -23,7 +23,7 @@ Entry format in the topic files (omit "Reopen if" when it does not apply):
     - Reopen if: <what would make the approach worth trying again>
 
 Rules: rewrite, do not append (no "Update" bullets; history is in git); change the index line with the entry; a new
-entry only when none fits (next free K73); superseded entries are deleted, with a row in `review_log.md` (reason, what
+entry only when none fits (next free K74); superseded entries are deleted, with a row in `review_log.md` (reason, what
 superseded them, the commit that still holds the text); every index line states its scope. Tags: [AX] (AX)-family incl.
 (AX0), (AX_p); [Q5] general case; [sym]; [W] closed lines; [constr]; [real]; [pressure]; [GB] Gröbner/F4; [msolve];
 [cert] over Q; [num]; [census]; [engine] second engines; [cluster]; [tool]; [brief]; [review]; [git].
@@ -79,7 +79,8 @@ superseded them, the commit that still holds the text); every index line states 
 - Sampling: slices, F_p statistics and Krull counts see only dominant components, and a `[1]` decides only its slice.
   A census is evidence, never proof. K20, K54.
 - Reading jets: a truncated jet looks non-symmetric (free top coefficients; test degrees <= n-2); a solution "point"
-  of a reduced jet model can be an affine family (repeat tests at random free coordinates); "the largest root" at one
+  of a reduced jet model can be an affine family (repeat tests at random free coordinates; on a guard locus the family
+  can grow: h = 0 of M40's engine); "the largest root" at one
   eps can be a static root, not an escaping one. K26, K45, K47. Closure lemmas: tangent cones compared after
   dehomogenising miss a common tangent along an axis; use Newton polygons. K67.
 - Numerics: float64 at real invariant stage-9 jets gives wrong ranks and spurious sign changes (coefficients up to
@@ -130,7 +131,8 @@ superseded them, the commit that still holds the text); every index line states 
 - K50 [W] L2's (W) branch does not bifurcate by first-order bending from a B_phi = 0 cylinder whose B0 has a critical
   point (r^5, ACCEPTED); other bases, finite c_a open.
 - K63 [AX][GB] (AX)(i): no plane fits in 3 GB in any direct-F4 form tried (charts, subsets, rescaling, stage 11,
-  weighted); lines are cheap; the cost is the second parameter. Do not brief a cluster run of the full system or of a
+  weighted; E_T forms die on a line already, its components having degree >= 126 mod p, M70); lines are cheap; the
+  cost is the second parameter. Do not brief a cluster run of the full system or of a
   plane calibration (M51's referee); the named calibration (M48's chart AN) timed out, so direct DRL F4 for (i) is
   closed. CORE10's split charts and the weighted order not tried on the cluster; (ii-a)'s split core closed only its
   special chart (K18). One plane (h0 = 3, stage 11) was decided mod p by certificates (K67, X38).
@@ -174,18 +176,22 @@ superseded them, the commit that still holds the text); every index line states 
 - K31 [tool] Workstation pitfalls: Singular under ulimit and its syntax traps, msolve under `ulimit -v` without
   `OMP_NUM_THREADS` (start-up SIGSEGV), JAX / numpy caps, `pkill -f`, `import *`; the workstation suspends (wall
   clock jumps; report CPU time).
-- K38 [engine] Cheap second engine: Cartesian PDE residuals of a normal-form engine's fields (M35; M50's e50).
+- K38 [engine] Cheap second engine: Cartesian PDE residuals of a normal-form engine's fields (M35; M50's e50);
+  symbolic when it is parametrised by the line functions ((L13) in 0.2 s, M71); per-variable fraction-free
+  multipliers leave spurious complex factors.
 - K39 [msolve] Whitelist-lint every msolve input (pitfalls above; msolve 0.11.0).
 - K40 [msolve][engine] A shared library is a common mode: keep one leg off `qslib`, and lint that leg too.
 - K42 [AX][GB] (AX)(i) eliminates with constant x monomial pivots through stage 10 (CORE10; M50's pipeline gives it
   exactly, M62): the symbolic core (113 s) and lines are cheap and exact; specialise the core for families. Why: the
-  per-stage blocks have single 2-jet leading entries (M64); other pivot rows meet g0 + 8m(h0+s0)-type guards.
+  per-stage blocks have single 2-jet leading entries (M64); other pivot rows meet g0 + 8m(h0+s0)-type guards. M40's
+  engine too, both sectors (M70: exact 5-unknown even core, 6 x 6 odd core, about 3 min).
 - K43 [AX][GB] Charts on the non-zero normal coordinate remove the symmetric component without saturation ((ii-a)'s
   second target in 155 s; the first chart did not decide planes, but decided the guard line 8h0 + g0 = 0 at stage 10
   in 12 min where the native run took 7.7 h / 172 GB).
 - K44 [msolve] msolve 0.11 `-S` does not saturate (pitfalls above).
 - K45 [AX] A solution "point" of a reduced jet model can be an affine family (pitfalls above); at invariant stage 9:
-  four level-8 directions of ker T_9 and one level-7 direction (M63, exact).
+  four level-8 directions of ker T_9 and one level-7 direction (M63, exact); Pi and E_T do not depend on them on
+  h g s != 0 (M70, exact); at h = 0 a sixth (e7_5) enters the odd core.
 - K46 [num][real] Real invariant stage-9 jets: exact Q-models at multiprecision points, Krawczyk at 2000 bits (M56);
   a second model by a parametric Krawczyk (parameters in the box, not at the midpoint) with exact invariants matched
   (M65).
@@ -217,6 +223,8 @@ superseded them, the commit that still holds the text); every index line states 
 - K72 [AX][GB] Is a special-parameter jet a bounded limit of regular ones? Count local generators (syzygy: 37 in 43 at
   stage 9) and test the special fibre for smoothness, do not saturate; for limits of images use the bounded input
   lattice and Smith torsion, not output saturation (X40; stage 9, frozen (h, g, s), five fibres and one arc mod p).
+- K73 [GB] A curve's degree without F4: Newton branch mod p at a smooth point (t^8192 in seconds) and the rank of the
+  monomials of degree <= D on it (D <= 125 in 3 GB), with a planted-curve control; a lower bound (M70, E_T >= 126).
 
 ## Process (`process.md`)
 

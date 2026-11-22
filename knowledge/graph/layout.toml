@@ -1,4 +1,4 @@
-# Last updated 2026-11-22 14:32 by the referee of M67's census (Claude Opus 5.5)
+# Last updated 2026-11-22 14:44 by the referee of M70 (Claude Opus 5.5)
 # Layout of the overview rendered by `swarm/sw facts render` (sections, group order, group headings, header).
 # Groups not named here are rendered at the end of the section for the kind of their facts.
 
@@ -219,6 +219,7 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
 "Q2" = [
   "8fed9423",  # Q2. Proof of (AX)
   "ae63ff29",  # Re-centring mechanism (M40 Theorem 2)
+  "dd5bb762",  # Support of (AX)(i) at stage 10 is E_T (M40 Theorem 2)
   "0e3b3ff8",  # M40 Theorem 3: (R) gives (AX)(i) and (AX)(ii-a)
   "accd84a5",  # (R): M40's stage-9 conditions (R_A), (R_B)
   "c9108d5f",  # (R) fails at exceptional parameters
@@ -227,6 +228,7 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "b7c9bea6",  # At the non-rigid real jets v is not in Pi (M56)
   "45dd7b17",  # (R_A) over R
   "13aaadad",  # Stage 10 excludes the real E_T jet (M65)
+  "29d8475f",  # E_T mod 43, 53: smooth points on components of degree >= 126 (M70)
   "d3459ac5",  # Real common zeros of three stage-10 rows in D_ell (M65)
   "09dced9c",  # F1..F4 have no common zero on the stage-9 cover (M67)
   "322e3b60",  # The h0 = s0 escape goes to the cusp z5 (M46 Prop. 5)
@@ -245,6 +247,10 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "892a2711",  # Dictionary between M31's line rows and the jet-side fibre columns, stages 5-11 (M64)
   "cf78fbd6",  # Source of CORE10's monomial pivots (M64)
   "c6e4bc52",  # CORE10's and M52's stage-10 rows as jet functionals (M63)
+  "bcdabf6c",  # rank C <= 26 at every jet (M70)
+  "e5f61417",  # Odd core N of M40's model (M70)
+  "176699ef",  # Even core EC9 and K45 for Pi (M70)
+  "841e645a",  # M40's model on the guard plane h = 0 (M70)
 ]
 "Q6-Q9" = [
   "f67de93b",  # Q6. Exceptional symmetric data
@@ -253,6 +259,8 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "06d4c149",  # Q9. Cases outside every theorem
 ]
 "Exporters and engines" = [
+  "0daabb1d",  # M25's line system: the part Theorem 1 uses (M71)
+  "e3024e53",  # M25's line system: the rest
   "7a77245e",  # M25's line system
   "8da8c3b8",  # qexp
   "c708dfbd",  # M27's engine

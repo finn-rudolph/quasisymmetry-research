@@ -1,0 +1,18 @@
+PASS 3-jet harmonic
+PASS B(0) = e_y
+PASS grad F(0) = 2 k0 e_x
+PASS G_x(0) = 0
+PASS G_y(0) = (5/2)k0^2 + (3/2)h0^2 - (3/2)k1 + 12 Re c3
+PASS G_z(0) = -3 k0 h0 + h1/2 - 12 Im c3
+PASS W(0) = -2 k0 G_z
+PASS u(0) = (0, 1, -G_y/G_z)
+PASS a0 = G_y/G_z, g0 = -G_z
+PASS Lemma 3 (b): 24 Re c3 = -5k^2 - 3h^2 + 3k' - 2 g a
+PASS Lemma 3 (b): 24 Im c3 = 2g - 6kh + h'
+PASS control (-5 -> -4) fails
+PASS Lemma 3 (a): V00 = -2 g0 k0 (a0 + i)
+ALL OK (13 checks)
+
+real	0m2.248s
+user	0m2.203s
+sys	0m0.036s

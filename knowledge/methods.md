@@ -1,4 +1,4 @@
-Last updated 2026-11-22 14:30 by the referee of M67's census (Claude Opus 5.5)
+Last updated 2026-11-22 14:45 by the referee of M70 (Claude Opus 5.5)
 
 # Knowledge base: methods and tools
 
@@ -60,7 +60,9 @@ header. msolve usage: `rules/LANE.md`; cluster operations: `rules/CLUSTER.md`; l
   D[0,0,1] ([[383be15b|D[1,1,0] and D[0,3,0] are multiples of D[0,0,1] (M62)]]), a consequence of the syzygy between
   T and D that makes about half of the raw rows of every stage redundant ([[d3987f71|T and D as residuals of the
   slaved field u = N/W, and their syzygy (M64)]]). Similar structure: (AX0)(i) after promoting g_1 (K59); (ii-a) with
-  pivot factors h0, g0, 8h0 + g0 (M52).
+  pivot factors h0, g0, 8h0 + g0 (M52); M40's jet engine in both sectors (M70: the even conditions by 23 pivots to a
+  core in five unknowns, the odd matrix by 22 pivots in (h, s) to a 6 x 6 core; exact over Q from M56's Q-model in
+  about 3 min with fmpz_mpoly, contents logged; [[e5f61417|Odd core N of M40's model (M70)]]).
 - Why monomials (M64, exact for CORE10): the unknowns entering at stage w (a, ni, nr, s) are a parameter-free change
   of basis of M63's fibre directions, and the stage's linear block is triangular with leading entries s0, g0, h0,
   h0 s0 (times powers of g0) ([[892a2711|Dictionary between M31's line rows and the jet-side fibre columns, stages 5-11
@@ -71,9 +73,9 @@ header. msolve usage: `rules/LANE.md`; cluster operations: `rules/CLUSTER.md`; l
   structure to avoid guards.
 - Evidence: exact (stage 9 symbolic, M42; stage 10: CORE10, refereed with M43, M49, M50, M62; the explanation: M64
   REVIEW verdicts 2, 4). Source: M42 `core_sym.py`, `REVIEW.md` (`core_line`); `rounds/R8/cluster_out/M43_CORE10/`;
-  `swarm/M50/REVIEW.md`; `swarm/M62/REVIEW.md`; `swarm/M64/REVIEW.md`; added 2026-11-18 by the referee of M42;
-  rewritten 2026-11-20 by the round-8 knowledge review; rewritten 2026-11-21 by the referee of M62 and by the referee
-  of M64
+  `swarm/M50/REVIEW.md`; `swarm/M62/REVIEW.md`; `swarm/M64/REVIEW.md`; `swarm/M70/REVIEW.md` (verdicts 2-3); added
+  2026-11-18 by the referee of M42; rewritten 2026-11-20 by the round-8 knowledge review; rewritten 2026-11-21 by the
+  referee of M62 and by the referee of M64; scope extended 2026-11-22 by the referee of M70
 
 ### K43. Charts on the non-zero normal coordinate: the second target of (AX)(ii-a) in minutes
 - Lesson: split a target pair by which coordinate is non-zero. On each chart, scale the non-symmetric jets by that
@@ -163,6 +165,21 @@ header. msolve usage: `rules/LANE.md`; cluster operations: `rules/CLUSTER.md`; l
 - Reopen if: a formulation removes the second parameter's cost (e.g. a generic-fibre certificate plus finitely many
   special lines, K65/K67), or a plane log converges.
 
+### K73. The degree of a curve without F4: Newton branches mod p and a relation finder
+- Lesson: Where F4 cannot solve a curve's plane sections, its size can still be measured: at a smooth F_p-point of a
+  square system with a parameter t, Newton's iteration in F_p[t]/(t^K) gives the branch in seconds (exact, the
+  precision doubles), and the rank of the K x n matrix of the monomials of total degree <= D in two coordinates on the
+  branch (n = (D + 1)(D + 2)/2 < K) says whether a plane relation of degree <= D exists; none means every component
+  through the point has degree > D, so a general plane meets it in more than D points. Controls: a planted random
+  curve of degree D found at D and not at D - 1, and the branch re-checked by another evaluator (no truncation).
+- Scope: M70 on E_T of (AX)(i) (11 x 11 square system, 280 polynomials, 5.5e5 terms): K = 8192 in 16-60 s, the rank at
+  D = 125 (8001 unknowns) in about 90 s at 2.1 GB, mod 43 and mod 53; the dense rank is the limit (n about 8000 in
+  3 GB). It gives a lower bound only; a relation found would give the degree and the equation of the projection. Over
+  C it needs good reduction at the prime.
+- Evidence: exact mod p (M70 REVIEW verdict 6: reruns, compose check to t^8192, control at D = 125). Source:
+  `swarm/M70/et_newton.py`, `swarm/M70/review/ref_branch.py`; added 2026-11-22 by the referee of M70
+- Reopen if: a structured (Hermite-Pade) solver is needed past D of about 125 (`rounds/R10/IDEAS.md` I40).
+
 ### K28. Re-centring along the axis: stage L+1 is stage L prolonged along xi; M40's test is a filter
 - Lesson: A stage-(L+1) jet re-centred along the axis gives a Zariski tangent vector of the stage-L variety (M32 Lemma
   5, M37 Prop. T). With the whole re-centring vector xi(y) this is the next stage itself, at every axis-type jet and
@@ -204,17 +221,21 @@ header. msolve usage: `rules/LANE.md`; cluster operations: `rules/CLUSTER.md`; l
 - Lesson: After constant-pivot elimination of the invariant stage-9 system, five even kernel coordinates of levels 7-8
   occur in no condition. Each solution "point" is therefore a 5-dimensional affine family of jets, and two of these
   coordinates enter the linearised odd matrix M. A pointwise test that sets them to 0 speaks for the family only after
-  a check that the tested quantity does not depend on them. List the free coordinates, and repeat every pointwise rank
-  test at random values of them.
+  a check that the tested quantity does not depend on them: prove it on the parameters' chart, or keep the free
+  coordinates as unknowns or repeat the test at random values of them. Re-check on every guard locus: there the family
+  can grow and a coordinate can enter the test.
 - Scope: M40 `m40_point.full_point` (default 0), and likewise M32's det M. e7_4 and e8_6 enter the columns Pp, q11,
-  o3_3. Independence of det M and Pi was checked at the orbits of 5 slices (mod 32003 and 53); it is not proved. What
-  the five are (M63, exact, every jet with h g != 0): the four even level-8 directions of ker T_9 and one level-7
-  direction ([[584ee5f0|Fibre directions are triangular in the z-exponent, stages 9-11 (M63)]]); the stage-10
-  conditions are affine in them, and the obstruction does not depend on them ([[f306189d|Stage-10 obstruction at
-  invariant crossing jets: five functionals (M63)]]).
-- Evidence: exact mod p at sample orbits; the description exact (M63 REVIEW verdicts 6-7). Source:
-  `swarm/M40/REVIEW.md`, `swarm/M63/REVIEW.md`; added 2026-11-19 by the referee of M40; rewritten 2026-11-21 by the
-  referee of M63
+  o3_3 of M. What the five are (M63, exact, every jet with h g != 0): the four even level-8 directions of ker T_9 and
+  one level-7 direction ([[584ee5f0|Fibre directions are triangular in the z-exponent, stages 9-11 (M63)]]); the
+  stage-10 conditions are affine in them, and the obstruction does not depend on them ([[f306189d|Stage-10
+  obstruction at invariant crossing jets: five functionals (M63)]]). For Pi, (R_A) and E_T the gap is closed exactly
+  on h g s != 0: M40's odd core composed with the even core EC9 contains none of them ([[176699ef|Even core EC9 and
+  K45 for Pi (M70)]]). At h = 0 the family has six members (e7_5 joins) and e7_5 enters the odd core N0
+  ([[841e645a|M40's model on the guard plane h = 0 (M70)]]); whether Pi depends on it is not known (not at the 26
+  F_31-rational jets of h = 0), so E_T at h = 0 keeps e7_5 as an unknown (M70's ET0).
+- Evidence: exact (M70 on M56's Q-model: REVIEW verdicts 3, 5; M63 REVIEW verdicts 6-7); mod p at sample orbits
+  before (M40's referee). Source: `swarm/M40/REVIEW.md`, `swarm/M63/REVIEW.md`, `swarm/M70/REVIEW.md`; added
+  2026-11-19 by the referee of M40; rewritten 2026-11-21 by the referee of M63 and 2026-11-22 by the referee of M70
 
 ## Gröbner bases, msolve, Singular
 
@@ -308,15 +329,27 @@ header. msolve usage: `rules/LANE.md`; cluster operations: `rules/CLUSTER.md`; l
   polynomials). Engines that divide by g0 cannot be used at g = 0.
 - Evidence: referee findings. Source: referee_round3 M31; M34 `NOTES.md`; added 2026-11-18 (extraction from rounds 1-7)
 
-### K38. A cheap second engine: Cartesian residuals of a normal-form engine
+### K38. Cheap second engine: Cartesian residuals of a normal-form engine; symbolic when parametrised by line functions
 - Lesson: An engine that solves for normal Taylor coefficients in gauge-covariant variables can be checked at any level
   in seconds to minutes: rebuild polynomial fields from its coefficients, compute the PDE residuals in x, y, z and
   compare with the engine's conditions and line quantities (strain, witness). This is the second engine a one-engine
-  `[1]` needs (`rules/COMMON.md`, Standards; K57).
-- Scope: identity at random rational sample points, not symbolic; done for M35's engine through level 10 and, as
-  M50's e50, for the (AX)(i) exporter.
-- Evidence: exact at sample points. Source: `swarm/M35/v3_cartesian.py`, `swarm/M35/review_checks/cart8.py`;
-  `swarm/M50/REVIEW.md`; added 2026-11-18 by the referee of M35
+  `[1]` needs (`rules/COMMON.md`, Standards; K57). It becomes a symbolic identity, not a sample check, if the Cartesian
+  engine is parametrised by the line functions themselves (c_1 = exp(int lambda), c_3 from the gamma_3 dictionary,
+  higher c_m free) and then recomputes the geometric line data from its fields: that shows the parametrisation is a
+  section, with a stage-triangular inverse, and the stored polynomials are read in the engine's own variables, with
+  no composition. Pivot unknowns are eliminated fraction-free (multiply by the pivot power, substitute numerators).
+  An exporter's raw rows can be checked the same way: build its recipe independently, substitute numbers for all its
+  generators, compare every Taylor coefficient. Pitfall: a per-variable degree bound for the fraction-free multiplier
+  (M25's `elim5`: aT^3 conj(aT) where aT^2 conj(aT) suffices) leaves a spurious factor (a + i), harmless for real
+  parameters; divide it out before any complexified use.
+- Scope: at sample points for M35's engine through level 10 and, as M50's e50, for the (AX)(i) exporter; symbolic for
+  M25's level-1 and level-3 output (L13) and Lemma 3, all 30 jets of stage <= 7 at a general point, 0.2 s (M71); qexp's
+  raw rows at stages 5-11 against an independent recipe, 2 s (M71's referee). M35's pressure line system: not yet
+  (R10 IDEAS I35).
+- Evidence: exact at sample points (M35, M50); exact symbolic identity (M71 REVIEW verdict 6, ACCEPTED). Source:
+  `swarm/M35/v3_cartesian.py`, `swarm/M35/review_checks/cart8.py`; `swarm/M50/REVIEW.md`; `swarm/M71/symb_L13.py`,
+  `swarm/M71/review/ref_qexp_rows.py`, `swarm/M71/REVIEW.md`; added 2026-11-18 by the referee of M35; rewritten
+  2026-11-22 by the referee of M71
 
 ### K64. Positive controls for a unit test on a line: stage L-1, or stage L-1 plus one polynomial outside I_(L-1)
 - Lesson: the finite control for a stage-L `[1]` on a line is the stage-(L-1) core in the same chart, or that core plus

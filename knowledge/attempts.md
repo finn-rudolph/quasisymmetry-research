@@ -1,4 +1,4 @@
-Last updated 2026-11-22 14:30 by the referee of M67's census (Claude Opus 5.5)
+Last updated 2026-11-22 14:46 by the referee of M70 (Claude Opus 5.5)
 
 # Knowledge base: ledger of attempts per open statement
 
@@ -119,11 +119,24 @@ D_ell = {g0 s0 != 0, g0 (g0 - 4h0 + 4s0) > 0} ([[6394de0d|Scope of (AX) in Theor
   (generic stage-9 degree 535); CLAIM ([[09dced9c|F1..F4 have no common zero on the stage-9 cover (M67)]]), evidence
   that (i) holds without the jet-dependent F5, no proof (proving it is the K63 elimination). `swarm/M67/PRIOR_ART.md`,
   `swarm/M67/REVIEW.md`.
+- M70 (round 10): I34, (i) through its container E_T (the stage-9 jets where M40's test fails; [[dd5bb762|Support of
+  (AX)(i) at stage 10 is E_T (M40 Theorem 2)]], h0 = 0 included). Exact on M56's Q-model: rank C <= 26 at every jet,
+  the odd core N (6 x 6) and the even core EC9 (5 unknowns), K45 closed on h g s != 0 ([[bcdabf6c|rank C <= 26 at
+  every jet (M70)]], [[e5f61417|Odd core N of M40's model (M70)]], [[176699ef|Even core EC9 and K45 for Pi (M70)]]); the
+  h = 0 chart ([[841e645a|M40's model on the guard plane h = 0 (M70)]]). Stopped: E_T is not small: its components
+  through the two known F_p-points have degree >= 126 (Newton branches, mod 43, 53; [[29d8475f|E_T mod 43, 53: smooth
+  points on components of degree >= 126 (M70)]]), and every F4 form of E_T (kernel, chart; lines, the plane h = 23
+  mod 43) died at 3 GB (K63). Pending on the cluster: M70/ET_LINES (line control), M70/ET_PLANES (h = 23 mod 43 with
+  control; h = 1 mod 2^31 - 1, then stage 10 at every E_T point: the first stage-10 plane), M70/ET_H0. Scope: E_T's
+  structure for all parameters (exact); its size at two F_p-points. K45, K63, K73; `swarm/M70/REVIEW.md`.
 - Guard locus h0 = 0: AXh0 (M27, ran in round 7, stage 10, 65521): no answer in 22 h at 70 GB; M31 H9 (stage 9 on
   h0 = 0, 65521 only): H9i timeout at 5 h 33 min, 68 GB, the (ii-a) parts OOM-killed at 128 GB; M51's h0 = 0 core (41
   equations in 12 unknowns): degree-12 wall at 3 GB; census only (M41); M64's count: functions from stage 7, stage 9
-  empty over a generic point of the plane (CLAIM; I23). s0 = -2h0, g0 = 8h0, 16h0 + g0 = 0 are not guards of CORE10
-  and need no run once it is decided ([[73f54d5f|(AX)(i)]]).
+  empty over a generic point of the plane (CLAIM; I23); M70: by M40 Theorem 2, (i) on h0 = 0 follows from the
+  inconsistency of ET0 (E_T at h = 0 in M70's exact h = 0 chart, 24 equations in 23 unknowns; locally F4 degree 9 at
+  3 GB; cluster request M70/ET_H0; every F_31-rational invariant stage-9 jet over h = 0 is rigid, CLAIM).
+  s0 = -2h0, g0 = 8h0, 16h0 + g0 = 0 are not guards of CORE10 and need no run once it is decided
+  ([[73f54d5f|(AX)(i)]]).
 - Not tried: CORE10's split charts or the weighted order on the cluster; X38's certificate route at stage 10, on
   another plane or over F_p(h0); a second exporter on X38's conic; a weighted-F4 line test of core[0..4] +
   core[5, 6, 8, 9] against the full CORE10 (M67's option, not run; R10 IDEAS I17). Leads in
@@ -132,7 +145,8 @@ D_ell = {g0 s0 != 0, g0 (g0 - 4h0 + 4s0) > 0} ([[6394de0d|Scope of (AX) in Theor
   Open, in `rounds/R10/IDEAS.md` (numbers kept): I3 (tangent cone along the symmetric family), I17 (smaller necessary
   subsystems), I18 (the bigrading as elimination weights), I23 (h0 = 0 through its stage-7/8 functions), I25 (X38's
   route on further planes), I26 (the prescribed contact derivative), I27 (closure at singular fibres), I28
-  (collinearity on H), I29 (certified real exclusion on boxes of D_ell); ledger U2, U3 (rest), U5, U8, U10-U15, U17.
+  (collinearity on H), I29 (certified real exclusion on boxes of D_ell), I39-I41 (M70: ET0, Newton degree probes,
+  stage 10 along an E_T branch); ledger U2, U3 (rest), U5, U8, U10-U15, U17, U20.
 
 ## (AX)(ii-a) first target (no stage-10 jet with nr2 != 0), mod p and over Q
 
@@ -328,15 +342,23 @@ inputs (P_G), (U), (S), (S0), (R*) of [[0aaac2d6|Theorem B]].
 
 ## Trust base of the exact (AX) and (AX0) results
 
-- Inputs accepted only in outline: M25's line system (Lemma 1, Props. 2, 4, 5); qexp's Fact E. Done: K38 Cartesian
-  residuals (M35), M50's second engine (K57), M54's `engine2_slice.py`.
+- Inputs accepted only in outline until round 10: M25's line system (Lemma 1, Props. 2, 4, 5); qexp's Fact E. Earlier
+  checks: K38 Cartesian residuals (M35), M50's second engine (K57), M54's `engine2_slice.py`.
 - M62 (round 9): harmonised pivot labels, then polynomial identities file against file (K57). Stopped: done, exact,
   two checkers: CORE10 = e50 + M50's elimination; qexp's exports behind M43 Prop. 1, M31 Theorem 1 (charts A-D2), M54,
   X37 (plane, h0 = 0), M52's split core, M53 (g0 = 6), M57 equal e50's. Scope: the exporter link only (shared model,
   formulas, python-flint; reductions after the export not checked). `swarm/M62/REVIEW.md` verdicts 1-4.
+- M71 (round 10): M25 read to proof level where Theorem 1 uses it; 7a77245e split (the user, 22 Nov). Stopped: done.
+  [[0daabb1d|M25's line system: the part Theorem 1 uses (M71)]] ACCEPTED: Lemma 1; the harmonic expansion and gauge;
+  Lemma 3 off shell with a hand proof of (b); (L13) an exact symbolic identity in an independent Cartesian engine
+  (all jets of stage <= 7, multipliers exactly powers of k, g as M27 states; a harmless extra factor (a + i)).
+  [[8da8c3b8|qexp]]: Fact E's necessity and Fact E in full proved for every call (principal symbol 4 g0 d_y^4; pivots
+  rational x g0). Theorem 1 and Theorems A0, A0^(2), A0^(M) ACCEPTED as implications (M22 Prop. 2 read as M26 Prop.
+  base). Scope left: [[e3024e53|M25's line system: the rest]] (Prop. 2 (ii), the Count, `linesys.py`, Theorem L; in
+  outline). `swarm/M71/REVIEW.md` verdicts 6, 9, 11-14.
 - Still at sample points: M35's adapted-variable engine with X29's exporter + M34's driver
-  ([[dbdb7d35|X29's exporter with M34's driver]]); idea `rounds/R9/IDEAS.md` I14. Open: a full read of M25; Fact E in
-  full. `rounds/R8/RESULTS.md` Sec. 3.
+  ([[dbdb7d35|X29's exporter with M34's driver]]), the (AX0) exporter link (R10 IDEAS I14); M35's pressure line
+  system [[992e4afc|M35's line system with pressure]] (R10 IDEAS I35). `rounds/R8/RESULTS.md` Sec. 3.
 
 ## Closed finite statements: how they were closed (templates for the open ones)
 

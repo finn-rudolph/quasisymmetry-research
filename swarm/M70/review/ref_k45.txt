@@ -1,0 +1,3 @@
+point 0 (h, g, s random mod 33554393): composed N = raw N x row scale at both draws of the free coordinates: True; raw N equal for the two draws (e7_4, e8_* changed): True
+point 1 (h, g, s random mod 33554393): composed N = raw N x row scale at both draws of the free coordinates: True; raw N equal for the two draws (e7_4, e8_* changed): True
+point 2 (h, g, s random mod 33554393): composed N = raw N x row scale at both draws of the free coordinates: True; raw N equal for the two draws (e7_4, e8_* changed): True

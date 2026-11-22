@@ -6,7 +6,7 @@ group = "(AX)(i)"
 tags = ["AX", "vacuum", "cert"]
 status = "proved"
 part_of = "73f54d5f|(AX)(i)"
-updated = "2026-11-20 14:16 by the graph migration agent (Claude Opus 5.5)"
+updated = "2026-11-22 14:44 by the referee of M71 (Claude Opus 5.5)"
 statement = """
 (AX)(i) at stage 10 holds for all complex (h0, g0, s0) off a proper Zariski-closed Z in A^3 defined over Q (Z
 contains h0 g0 s0 = 0; not explicit)."""
@@ -42,7 +42,7 @@ depends_on = [
   "8da8c3b8|qexp",
   "73a41666|CORE10",
   "5883af2c|OCERT's verifiers",
-  "7a77245e|M25's line system",
+  "0daabb1d|M25's line system: the part Theorem 1 uses (M71)",
   "e6534b44|python-flint",
   "8940ea6a|Singular",
 ]

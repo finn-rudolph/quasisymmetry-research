@@ -1,13 +1,12 @@
-Last updated 2026-11-22 14:16 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-22 15:11 by the orchestrator (Claude Opus 5.5)
 
 # Round 10: lanes
 
 Status: opened 22 Nov after round 9's close. Agreed with the user (22 Nov 10:25): understanding first, aimed at (i) on
 Z. Prior-art checks done, no lane launched: M68 (stage-9 cover: monodromy S_536, does not carry Z), M69 (X38's conic: an
-artefact), X41 (tangent cone: local only; re-aimed brief kept). Ended, referee running: M70 (E_T as the container of (i)'s
-failure set; its seven cluster jobs run); M71 (trust base: M25's line system read to proof level
-where Theorem 1 uses it; narrower scope plus Fact E in full; 7a77245e to be split; the user, 22 Nov). Running: the prior-art check of M72 (the (ii-a)
-first target exactly over Q by K67; the user, 22 Nov, after M61's 65521 answer). Paused, carried
+artefact), X41 (tangent cone: local only; re-aimed brief kept). Ended and refereed: M70 (E_T as the container of (i)'s
+failure set; its seven cluster jobs run), M71 (trust base: Theorem 1 now ACCEPTED as an implication). Unfinished: the prior-art check of M72 (the (ii-a)
+first target exactly over Q by K67; the user, 22 Nov, after M61's 65521 answer; its session ended before MISSION.md). Paused, carried
 over from round 9: M61 (waiting for M61/IIA10W). Cluster jobs: `JOBS.md`. Process: `rules/`. Round 9's record:
 `rounds/R9/RESULTS.md` (reviewed: `rounds/R9/RESULTS_REVIEW.md`).
 
@@ -46,5 +45,5 @@ Next free IDs: M73 (Claude), X42 (Codex).
 | ID | Question | Model, cores | Started | State |
 |---|---|---|---|---|
 | M61 | (round 9) B2: (ii-a) first target, chart AN on the whole (h0, g0)-plane mod p by weighted F4 (I12); g0 = 6 at two primes; one cluster request (`swarm/M61/MISSION.md`; row in `rounds/R9/LANES.md`) | Opus max, cores 0-3 | 21 Nov 09:26 | paused since 21 Nov 14:55 until M61/IIA10W answers (NOTES.md RESUME HERE) |
-| M70 | I34: E_T as the container of (i)'s failure set: the exact odd core (rank C <= 26, N), E_T on a line then a plane mod p (gate; one cluster request if the line works locally and the plane does not fit in 6 GB), what this says about Z (`swarm/M70/MISSION.md`) | Opus max, cores 4-7 | 22 Nov 12:44 | ended 14:03; exact odd and even cores, rank C <= 26, K45 closed on hgs != 0; E_T degree >= 126 (CLAIM); local F4 walls; seven cluster jobs run; referee running |
-| M71 | Trust base of Theorem 1: M25's line system read to proof level where Theorem 1 uses it (Lemma 1, the harmonic expansion, Lemma 3, the (L13) polynomials symbolically in a second engine), Fact E in full; verdict table per step and the split of 7a77245e (`swarm/M71/MISSION.md`) | Opus max, cores 8-11 | 22 Nov 13:31 | ended 14:15; every M25 step Theorem 1 uses proved (hand + exact symbolic identities in a second engine), Fact E in full, no gap; referee running |
+| M70 | I34: E_T as the container of (i)'s failure set: the exact odd core (rank C <= 26, N), E_T on a line then a plane mod p (gate; one cluster request if the line works locally and the plane does not fit in 6 GB), what this says about Z (`swarm/M70/MISSION.md`) | Opus max, cores 4-7 | 22 Nov 12:44 | ended 14:03; refereed (`REVIEW.md`): rank C <= 26, odd core N, even core EC9, the container lemma dd5bb762 ACCEPTED (exact); E_T components of degree >= 126 mod 43, 53; cluster outcomes pending a check |
+| M71 | Trust base of Theorem 1: M25's line system read to proof level where Theorem 1 uses it (Lemma 1, the harmonic expansion, Lemma 3, the (L13) polynomials symbolically in a second engine), Fact E in full; verdict table per step and the split of 7a77245e (`swarm/M71/MISSION.md`) | Opus max, cores 8-11 | 22 Nov 13:31 | ended 14:15; refereed (`REVIEW.md`): every M25 step Theorem 1 uses proved (0daabb1d), Fact E proved in full; Theorem 1 and A0s ACCEPTED as implications |
