@@ -1,0 +1,51 @@
+Sun 22 Nov 15:31:31 EST 2026
+== t1_points.py 43 23 26 11 etnewton_43_23_26_11_K8192.pkl
+slice (23,26,11) p=43 chart i: ok, 536 points in 5 orbits (degrees [1, 6, 6, 61, 462]); free ['e7_4', 'e8_0', 'e8_2', 'e8_5', 'e8_6'] (52.6s)
+branch t = 0: nr2 = 23, ni2 = 7 (from e3_3 = 30, e3_1 = 36)
+orbit deg   1: rank A 7, rank [A|b] 8, F1..F5 zero: ..... nr2 = 23, ni2 = 7  <== the E_T branch point
+      values: F1 = 35, F2 = 8, F3 = 40, F4 = 33, F5 = 6; Omega = 23; R3 = [x^3 z^3]Phi_6 = 36; l5o = 40 (53.8s)
+orbit deg   6: rank A 7, rank [A|b] 8, F1..F5 zero: ..... (54.8s)
+orbit deg   6: rank A 7, rank [A|b] 8, F1..F5 zero: ..... (55.7s)
+orbit deg  61: rank A 7, rank [A|b] 8, F1..F5 zero: ..... (56.9s)
+orbit deg 462: rank A 7, rank [A|b] 8, F1..F5 zero: ..... (61.9s)
+F_i zero at how many of the 536 jets: [0, 0, 0, 0, 0]
+orbits matching the branch point: 1
+done (61.9s)
+== t1_points.py 53 1 3 39 etnewton_53_1_3_39_K8192.pkl
+slice (1,3,39) p=53 chart i: ok, 536 points in 7 orbits (degrees [1, 2, 13, 17, 18, 235, 250]); free ['e7_4', 'e8_0', 'e8_2', 'e8_5', 'e8_6'] (52.5s)
+branch t = 0: nr2 = 49, ni2 = 4 (from e3_3 = 32, e3_1 = 49)
+orbit deg   1: rank A 7, rank [A|b] 8, F1..F5 zero: ..... nr2 = 49, ni2 = 4  <== the E_T branch point
+      values: F1 = 31, F2 = 10, F3 = 5, F4 = 6, F5 = 11; Omega = 7; R3 = [x^3 z^3]Phi_6 = 23; l5o = 24 (53.4s)
+orbit deg   2: rank A 7, rank [A|b] 8, F1..F5 zero: ..... (54.3s)
+orbit deg  13: rank A 7, rank [A|b] 8, F1..F5 zero: ..... (55.2s)
+orbit deg  17: rank A 7, rank [A|b] 8, F1..F5 zero: ..... (56.2s)
+orbit deg  18: rank A 7, rank [A|b] 8, F1..F5 zero: ..... (57.2s)
+orbit deg 235: rank A 7, rank [A|b] 8, F1..F5 zero: ..... (59.8s)
+orbit deg 250: rank A 7, rank [A|b] 8, F1..F5 zero: ..... (62.6s)
+F_i zero at how many of the 536 jets: [0, 0, 0, 0, 0]
+orbits matching the branch point: 1
+done (62.6s)
+== t1_points.py 43 2 26 17
+slice (2,26,17) p=43 chart i: ok, 536 points in 8 orbits (degrees [1, 7, 8, 9, 16, 27, 71, 397]); free ['e7_4', 'e8_0', 'e8_2', 'e8_5', 'e8_6'] (53.0s)
+orbit deg   1: rank A 7, rank [A|b] 8, F1..F5 zero: ZZ... nr2 = 12, ni2 = 0 (53.9s)
+orbit deg   7: rank A 7, rank [A|b] 8, F1..F5 zero: ..... (54.8s)
+orbit deg   8: rank A 7, rank [A|b] 8, F1..F5 zero: ..... (55.8s)
+orbit deg   9: rank A 7, rank [A|b] 8, F1..F5 zero: ..... (56.7s)
+orbit deg  16: rank A 7, rank [A|b] 8, F1..F5 zero: ..... (57.7s)
+orbit deg  27: rank A 7, rank [A|b] 8, F1..F5 zero: ..... (58.7s)
+orbit deg  71: rank A 7, rank [A|b] 8, F1..F5 zero: ..... (60.0s)
+orbit deg 397: rank A 7, rank [A|b] 8, F1..F5 zero: ..... (64.3s)
+F_i zero at how many of the 536 jets: [1, 1, 0, 0, 0]
+done (64.3s)
+== t1_points.py 43 12 2 2
+slice (12,2,2) p=43 chart i: ok, 535 points in 7 orbits (degrees [1, 1, 8, 8, 38, 219, 260]); free ['e7_4', 'e8_0', 'e8_2', 'e8_5', 'e8_6'] (52.8s)
+orbit deg   1: rank A 7, rank [A|b] 8, F1..F5 zero: ZZZ.. nr2 = 12, ni2 = 19 (53.7s)
+orbit deg   1: rank A 7, rank [A|b] 8, F1..F5 zero: ..... nr2 = 2, ni2 = 20 (54.6s)
+orbit deg   8: rank A 7, rank [A|b] 8, F1..F5 zero: ..... (55.5s)
+orbit deg   8: rank A 7, rank [A|b] 8, F1..F5 zero: ..... (56.5s)
+orbit deg  38: rank A 7, rank [A|b] 8, F1..F5 zero: ..... (57.6s)
+orbit deg 219: rank A 7, rank [A|b] 8, F1..F5 zero: ..... (60.0s)
+orbit deg 260: rank A 7, rank [A|b] 8, F1..F5 zero: ..... (62.8s)
+F_i zero at how many of the 535 jets: [1, 1, 1, 0, 0]
+done (62.8s)
+Sun 22 Nov 15:35:43 EST 2026
