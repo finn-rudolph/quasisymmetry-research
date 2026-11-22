@@ -25,3 +25,4 @@
 11-22 16:21 | X41 | INFO | resumed: aiming at Gamma11 over all (h0, g0)
 11-22 16:29 | X41 | INFO | Resumed parameter work: 16 rational slices confirm simple candidate low-normal formulas and degree9; exact generic proof pending. Long Q(h,g) stage10 run active (10500s budget); preparing guarded plane jobs. See NOTES.md and runs/moving_fit.json.
 11-22 16:31 | X41 | ASK | cluster request X41/sigma11_plane_dp: All-parameter Gamma11: two guarded stage11 plane jobs, primes65521/65519, 16cores128GB24h each. Inputs generated/linted; full dp then projection. Long local Q(h,g) stage10 work continues. Commands: swarm/X41/cluster/README.md. (details swarm/X41/cluste [cut]
+11-22 16:34 | X41 | CLAIM | Exact conditional parameter nonic: Sigma10 low-formula model has degree9 in a2, leading coefficient const*(2h-g). Necessity still open. Independent unconditional reduction now has only5unknowns. Plane cluster jobs requested. Files: swarm/X41/NOTES.md.

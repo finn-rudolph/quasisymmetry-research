@@ -1,0 +1,7 @@
+standard max_degree 29 sum_degree 966 kummer_degree 1 missing ['u_s1v', 'u_nr3', 'a2v', 'a3v', 'a4v', 'a5v', 'a6v', 'a7v']
+nearest_missing {'u_s1v': {'deficit': 1, 'row': 0}, 'u_nr3': {'deficit': 2, 'row': 0}, 'a2v': {'deficit': 2, 'row': 0}, 'a3v': {'deficit': 4, 'row': 0}, 'a4v': {'deficit': 6, 'row': 0}, 'a5v': {'deficit': 8, 'row': 2}, 'a6v': {'deficit': 10, 'row': 10}, 'a7v': {'deficit': 12, 'row': 23}}
+jet_plus_one max_degree 29 sum_degree 966 kummer_degree 120960 missing ['a3v', 'a4v', 'a5v', 'a6v', 'a7v']
+nearest_missing {'a3v': {'deficit': 1, 'row': 0}, 'a4v': {'deficit': 2, 'row': 0}, 'a5v': {'deficit': 3, 'row': 2}, 'a6v': {'deficit': 4, 'row': 10}, 'a7v': {'deficit': 5, 'row': 23}}
+physical_index max_degree 30 sum_degree 1017 kummer_degree 60480 missing ['u_s1v', 'u_nr3', 'a2v', 'a3v', 'a4v', 'a5v', 'a6v', 'a7v']
+nearest_missing {'u_s1v': {'deficit': 1, 'row': 0}, 'u_nr3': {'deficit': 1, 'row': 0}, 'a2v': {'deficit': 1, 'row': 0}, 'a3v': {'deficit': 2, 'row': 0}, 'a4v': {'deficit': 3, 'row': 1}, 'a5v': {'deficit': 4, 'row': 6}, 'a6v': {'deficit': 5, 'row': 19}, 'a7v': {'deficit': 6, 'row': 35}}
+SUPPORT_EQUAL_ROWS 52 OF 52 REPORT /home/d92/Code/mhd/swarm/X41/runs/weight_support.json

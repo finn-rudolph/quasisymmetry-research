@@ -1,0 +1,12 @@
+SOURCE dd234f44f2ead47d48d944d43bd443ee069c7d82f8114eccc9a17783de4669d7
+START rows 56 variables ['vs1', 'vr2', 'vr3', 'a2v', 'a3v', 'a4v', 'a5v', 'a6v', 'a7v'] terms 62310
+PIVOT a4v stage 8 label T[3,1,0] coefficient 8/15*h0^2 + 1/15*h0*g0 rhs terms 134 seconds 1.11
+AFTER a4v rows 53 terms 110943 maxdegree 31 seconds 2.76
+PIVOT a5v stage 9 label T[2,1,2] coefficient 10/191*h0^5*g0 + 5/382*h0^4*g0^2 + 5/6112*h0^3*g0^3 rhs terms 669 seconds 2.76
+AFTER a5v rows 51 terms 138267 maxdegree 31 seconds 5.29
+PIVOT a6v stage 10 label T[3,1,2] coefficient 15/764*h0^8*g0^2 + 45/6112*h0^7*g0^3 + 45/48896*h0^6*g0^4 + 15/391168*h0^5*g0^5 rhs terms 2290 seconds 5.29
+AFTER a6v rows 50 terms 158739 maxdegree 32 seconds 8.1
+PIVOT a7v stage 11 label D[2,2,3] coefficient 21/3056*h0^11*g0^3 + 21/6112*h0^10*g0^4 + 63/97792*h0^9*g0^5 + 21/391168*h0^8*g0^6 + 21/12517376*h0^7*g0^7 rhs terms 6244 seconds 8.11
+AFTER a7v rows 49 terms 157451 maxdegree 33 seconds 10.5
+OUTPUT compressed bytes 1409956 sha256 bda4f397cef5946ea1d6e94250584f355d1711ef522c5991e177a6b497e1268b
+SAVED /home/d92/Code/mhd/swarm/X41/runs/affine11.json.gz remaining ['vs1', 'vr2', 'vr3', 'a2v', 'a3v'] seconds 12.46

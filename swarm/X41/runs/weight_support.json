@@ -1,0 +1,203 @@
+{
+  "updated": "2026-11-22 16:33 by X41 (Codex)",
+  "input_sha256": {
+    "sigma11_plane_p65521.ms": "6da75e6ce82e84672e68056b97043ee3329e30f752ea7a38cda008c48c84a270",
+    "sigma11_plane_p65519.ms": "d0ed6e7647b154dc826b145716ca47ef07d3fe241f13c788a6689c29c243d73b"
+  },
+  "equal_support_rows": 52,
+  "rows": 52,
+  "variables": [
+    "u_s1v",
+    "u_nr2",
+    "u_nr3",
+    "a2v",
+    "a3v",
+    "a4v",
+    "a5v",
+    "a6v",
+    "a7v",
+    "invguard",
+    "h0",
+    "g0"
+  ],
+  "results": [
+    {
+      "name": "standard",
+      "weights": {
+        "u_s1v": 1,
+        "u_nr2": 1,
+        "u_nr3": 1,
+        "a2v": 1,
+        "a3v": 1,
+        "a4v": 1,
+        "a5v": 1,
+        "a6v": 1,
+        "a7v": 1,
+        "invguard": 1,
+        "h0": 1,
+        "g0": 1
+      },
+      "kummer_degree": 1,
+      "max_degree": 29,
+      "sum_degree": 966,
+      "missing": [
+        "u_s1v",
+        "u_nr3",
+        "a2v",
+        "a3v",
+        "a4v",
+        "a5v",
+        "a6v",
+        "a7v"
+      ],
+      "nearest_missing": {
+        "u_s1v": {
+          "deficit": 1,
+          "row": 0
+        },
+        "u_nr3": {
+          "deficit": 2,
+          "row": 0
+        },
+        "a2v": {
+          "deficit": 2,
+          "row": 0
+        },
+        "a3v": {
+          "deficit": 4,
+          "row": 0
+        },
+        "a4v": {
+          "deficit": 6,
+          "row": 0
+        },
+        "a5v": {
+          "deficit": 8,
+          "row": 2
+        },
+        "a6v": {
+          "deficit": 10,
+          "row": 10
+        },
+        "a7v": {
+          "deficit": 12,
+          "row": 23
+        }
+      }
+    },
+    {
+      "name": "jet_plus_one",
+      "weights": {
+        "u_s1v": 2,
+        "u_nr2": 1,
+        "u_nr3": 3,
+        "a2v": 3,
+        "a3v": 4,
+        "a4v": 5,
+        "a5v": 6,
+        "a6v": 7,
+        "a7v": 8,
+        "invguard": 1,
+        "h0": 1,
+        "g0": 1
+      },
+      "kummer_degree": 120960,
+      "max_degree": 29,
+      "sum_degree": 966,
+      "missing": [
+        "a3v",
+        "a4v",
+        "a5v",
+        "a6v",
+        "a7v"
+      ],
+      "nearest_missing": {
+        "a3v": {
+          "deficit": 1,
+          "row": 0
+        },
+        "a4v": {
+          "deficit": 2,
+          "row": 0
+        },
+        "a5v": {
+          "deficit": 3,
+          "row": 2
+        },
+        "a6v": {
+          "deficit": 4,
+          "row": 10
+        },
+        "a7v": {
+          "deficit": 5,
+          "row": 23
+        }
+      }
+    },
+    {
+      "name": "physical_index",
+      "weights": {
+        "u_s1v": 2,
+        "u_nr2": 2,
+        "u_nr3": 3,
+        "a2v": 2,
+        "a3v": 3,
+        "a4v": 4,
+        "a5v": 5,
+        "a6v": 6,
+        "a7v": 7,
+        "invguard": 1,
+        "h0": 1,
+        "g0": 1
+      },
+      "kummer_degree": 60480,
+      "max_degree": 30,
+      "sum_degree": 1017,
+      "missing": [
+        "u_s1v",
+        "u_nr3",
+        "a2v",
+        "a3v",
+        "a4v",
+        "a5v",
+        "a6v",
+        "a7v"
+      ],
+      "nearest_missing": {
+        "u_s1v": {
+          "deficit": 1,
+          "row": 0
+        },
+        "u_nr3": {
+          "deficit": 1,
+          "row": 0
+        },
+        "a2v": {
+          "deficit": 1,
+          "row": 0
+        },
+        "a3v": {
+          "deficit": 2,
+          "row": 0
+        },
+        "a4v": {
+          "deficit": 3,
+          "row": 1
+        },
+        "a5v": {
+          "deficit": 4,
+          "row": 6
+        },
+        "a6v": {
+          "deficit": 5,
+          "row": 19
+        },
+        "a7v": {
+          "deficit": 6,
+          "row": 35
+        }
+      }
+    }
+  ],
+  "scope": "Union of supports at two validated good primes; no solver and no quotient-length control."
+}

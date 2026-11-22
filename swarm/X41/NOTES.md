@@ -1,4 +1,4 @@
-Last updated 2026-11-22 16:29 by X41 (Codex)
+Last updated 2026-11-22 16:34 by X41 (Codex)
 
 Status: RESUMED by explicit user/orchestrator instruction. Turn1 report archived as result_turn1.md; the active target is all-parameter Sigma10 and Gamma11.
 
@@ -88,3 +88,11 @@ Run the generic stage10 system over Q(h,g) in full degree reverse lexicographic 
 - Candidate formulas: v_nr2=(g-4h)/2; v_s1=(8*a2+8*h^3-14*h^2*g+g^3+8*h-6*g)/g; v_nr3=2*(g-4h)*a2/g+N/(12*g), where N=3*g^4-18*h*g^3-18*h^2*g^2+180*h^3*g-96*h^4-16*g^2+108*h*g-96*h^2. The last formula fitted12slices and matched4withheld slices exactly (negative/fractional parameters included); runs/moving_fit.json and moving_fit.txt.
 - Structural reading finds parameter-unit pivots for background coordinates after v_s0=1: a4 at stage8, a5 at stage9, a6 at stage10, and potentially a7 at stage11. Eliminating these before polynomial GB is a substantive simplification; a2 is a more promising primitive coordinate than the large a6 shape.
 - Cluster generator is being validated at both65521 and65519, with all guards retained and bad-prime denominators rejected. Guard strata must use the original J, not specialize divided reduced equations.
+
+## 2026-11-22 16:34: parameter nonic, unconditional five-variable model, cluster request
+
+- New exact CONDITIONAL construction: after the three candidate low-normal formulas, background pivots a4,a5,a6,a7 have denominators onlyg. Stage9 becomes one cubic F(a2,a3); stage10 adds one quartic G(a2,a3), both quadratic in a3; stage11 has13remaining equations. runs/candidate_presentation.json and candidate_presentation.txt. This constructs a subfamily until necessity of the low formulas is certified.
+- Exact elimination gives Res_a3(F,G)=2654208*g^2*P(a2), with P degree9 in a2,813terms in(h,g,a2), totaldegree28. Its leading coefficient is30923764531200*(2h-g), an existing guard factor. A linear combination is U(a2)*a3+V(a2), degrees3 and4; gcd(U,V)=1 inQ[h,g,a2] does not exclude isolated common zeros in parameter fibres. runs/quadratic_elimination.json. Graph/resultant guards and degenerate fibres are being retained.
+- Independently, affine_reduce.py imposes NONE of the candidate formulas and exactly eliminatesa4..a6(stage10) or a4..a7(stage11) by parameter-unit pivots. This yields equivalent systems in five unknowns(vs1,vr2,vr3,a2,a3), with17/44unique rows. Addedguards onlyh,g,8h+g. runs/affine10.json.gz(234KB), affine11.json.gz(1.41MB). This is the route to proving necessity.
+- Requested cluster jobs via swarm/sw ask: X41/sigma11_plane_dp, two full parameter planes at65521/65519,16cores128GB24h each, exactlinearalgebra, paircap300. README and clean-linted inputs committed; request44e6122. The normalized resonance question is polynomial and guarded; no modular answer will be treated as a Q theorem.
+- New affine_gb.py is being prepared to obtain generic degree9 and transformation certificates on the smaller exact five-variable presentation. Original long Q(h,g) std run continues; no local limit has been reached.

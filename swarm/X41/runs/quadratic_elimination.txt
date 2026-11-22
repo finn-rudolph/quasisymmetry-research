@@ -1,0 +1,10 @@
+RESULTANT checked two independent formulas; seconds 0.023
+P degree_a2 9 terms 813 total_degree 28
+U degree_a2 3 terms 60 V degree_a2 4 terms 159
+U,V common 1 reduced Udegree 3
+PARAMETER content 2654208*g0^2
+P leading coefficient 61847529062400*h0 - 30923764531200*g0
+FACTORS resultant_parameter_content {'rational_content': '2654208', 'factors': [['g0', 2]]}
+FACTORS P_leading {'rational_content': '30923764531200', 'factors': [['2*h0 - g0', 1]]}
+FACTORS U_V_common {'rational_content': '1', 'factors': []}
+DONE bytes 85343 sha256 36382419ae84f61c8411a858699a1e587374e961ade2734bdef0f73d4c4bb23a rss_kb 35324 seconds 0.028
