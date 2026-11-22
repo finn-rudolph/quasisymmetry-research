@@ -1,0 +1,11 @@
+m = 2: beta_L / c5 = +48 * (-i sigma eta) * i E_C    (24 m (m-1) = 48): True
+   alpha_L / c5: variables P h t0 t1 t2 t4 t5 t6 t7 u11 u12 u21
+m = 3: beta_L / c5 = +144 * (-i sigma eta) * i E_C    (24 m (m-1) = 144): True
+   alpha_L / c5: variables P h t0 t1 t2 t4 t5 t6 t7 u11 u12 u21
+m = 4: beta_L / c5 = +288 * (-i sigma eta) * i E_C    (24 m (m-1) = 288): True
+   alpha_L / c5: variables P h t0 t1 t2 t4 t5 t6 t7 u11 u12 u21
+ah_m / m affine in m (second difference zero): True
+A1 := ah_4/4 - ah_3/3: variables P h u11 u12 u21; (14, 14) terms
+A1 divisible by -i sigma eta: True
+A1 / (-i sigma eta) = (60*P*u12 - 60*P*u21 - 48*u11*u12 + 48*u11*u21) + i (-60*h*u12 + 60*h*u21 - 24*u12^2 + 24*u21^2)
+A0 := ah_3/3: variables P h t0 t1 t2 t4 t5 t6 t7 u11 u12 u21; (51, 50) terms

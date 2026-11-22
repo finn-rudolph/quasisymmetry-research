@@ -1,0 +1,35 @@
+G1: nine numeric columns at 2-jet (P,h,u11,u12,u21) = -1, -7/3, -3/2, 5/4, 3/7 (0.3s)
+pooled: ker 23, z-type image rank 7 of 21 rows (1.3s)
+rank pooled 7, rank G1 7, rank of both together 7  -> equal spans: True
+control (the y^3 Z^3 entry of X1 changed by 1): rank 8 -> True
+2-jet functionals (all Z^>=4 coefficients; Lap_2 p_3; Lap_2 p_2 + 12 lam.grad p_3): 11, of which 0 fail on the pooled image
+control (lambda + 1): 3 fail
+ALL CHECKS PASS (1.3s)
+G1: nine numeric columns at 2-jet (P,h,u11,u12,u21) = -8, -7/3, -2/3, 1/3, -3/5 (0.3s)
+pooled: ker 23, z-type image rank 7 of 21 rows (1.3s)
+rank pooled 7, rank G1 7, rank of both together 7  -> equal spans: True
+control (the y^3 Z^3 entry of X1 changed by 1): rank 8 -> True
+2-jet functionals (all Z^>=4 coefficients; Lap_2 p_3; Lap_2 p_2 + 12 lam.grad p_3): 11, of which 0 fail on the pooled image
+control (lambda + 1): 3 fail
+ALL CHECKS PASS (1.3s)
+G1: nine numeric columns at 2-jet (P,h,u11,u12,u21) = -2/5, 4, 2/5, 1, 9 (0.2s)
+pooled: ker 22, z-type image rank 7 of 15 rows (0.9s)
+rank pooled 7, rank G1 7, rank of both together 7  -> equal spans: True
+control (the y^2 Z^3 entry of X1 changed by 1): rank 8 -> True
+2-jet functionals (all Z^>=4 coefficients; Lap_2 p_3; Lap_2 p_2 + 12 lam.grad p_3): 6, of which 0 fail on the pooled image
+control (lambda + 1): 2 fail
+ALL CHECKS PASS (0.9s)
+G1: nine numeric columns at 2-jet (P,h,u11,u12,u21) = -2/3, -1, 3/4, -5, -7 (0.4s)
+pooled: ker 24, z-type image rank 7 of 28 rows (1.6s)
+rank pooled 7, rank G1 7, rank of both together 7  -> equal spans: True
+control (the y^4 Z^3 entry of X1 changed by 1): rank 8 -> True
+2-jet functionals (all Z^>=4 coefficients; Lap_2 p_3; Lap_2 p_2 + 12 lam.grad p_3): 17, of which 0 fail on the pooled image
+control (lambda + 1): 4 fail
+ALL CHECKS PASS (1.6s)
+G1: nine numeric columns at 2-jet (P,h,u11,u12,u21) = -1/6, 2/7, 7, 5/7, -1/3 (0.3s)
+pooled: ker 23, z-type image rank 7 of 21 rows (1.3s)
+rank pooled 7, rank G1 7, rank of both together 7  -> equal spans: True
+control (the y^3 Z^3 entry of X1 changed by 1): rank 8 -> True
+2-jet functionals (all Z^>=4 coefficients; Lap_2 p_3; Lap_2 p_2 + 12 lam.grad p_3): 11, of which 0 fail on the pooled image
+control (lambda + 1): 3 fail
+ALL CHECKS PASS (1.3s)

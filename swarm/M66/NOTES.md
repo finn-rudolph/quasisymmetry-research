@@ -1,4 +1,4 @@
-Last updated 2026-11-22 01:10 by M66 (Claude Fable 5.2)
+Last updated 2026-11-22 01:20 by M66 (Claude Fable 5.2)
 
 # M66 NOTES (lane memory)
 
@@ -36,6 +36,35 @@ K(c) = kk(Re(c zeta^(n-1))) + stream compensation, X(c) = g(Re(nu c zeta^(n-1)))
    common origin of M63's / X39's factors 2(h+2s), 12(h+2s) (ledger U7). The Z-part of X (third order) does not
    follow the shear law (3-jet enters: t0, t1, t2, t4..t7; no 4-jet): 156 / 148 terms, stored in
    `runs/a3_xres_L10.pkl`.
+
+3. (exact; `runs/a3_L11.txt`) Items 1-2 hold at L = 11 as well (constants 4032, 2688, 4480).
+4. (exact at 5 random rational general 4-jets, L = 9, 10, 10, 10, 11; `a4_crosscheck.py`, `runs/a4_crosscheck.txt`)
+   SECOND ENGINE: the span of G1's nine columns equals the z-type image of the pooled engine (rank 7 = 7 = 7 together;
+   control: one changed entry gives 8), and the 11 functionals with 2-jet coefficients kill the pooled image
+   (control lambda + 1 fails): all coefficients with Z^>=4; Lap_2 p_3; Lap_2 p_2 + 12 (lam_r d_x + lam_i d_y) p_3.
+5. (exact, G1 symbolic, L = 9, 10, 11; `a5_omega.py`, `a5b_div.py`, `a5c_allL.py`, `a5d_mdep.py`, logs in runs/)
+   Third-order term of X(c). With m = L - 7, c'' = c5 (-i sigma eta c) the Z^3 coordinate (p_3 = Re(c'' zeta^m)):
+       R := d_y Lap_2 (p_1 + 4 l p_2 + 12 l^2 p_3)
+          = Re( m [ (m-3) A1 + A0 ] c'' zeta^(m-1) ) + 24 m (m-1) r^2 Re( i E_C c'' zeta^(m-3) ),
+       E_C = (eta - sigma)(5 eta + 4 sigma),   A1 = -12 (u12 - u21)(5 eta + 4 sigma),
+       A0 = (3-jet-dependent complex number)/(-i sigma eta): the general Omega (51 + 50 terms; runs/a5d_A0A1.pkl);
+   complex-linear in c'' (one complex alpha serves both X(1), X(i)); affine in m (second difference zero); at m = 2
+   the r^2 term is the anti-linear Re(i E_C c'' conj(zeta)). This is X39's canonical form (CF) complexified:
+   H -> lambda/i, E -> E_C, 6E - beta -> 3 (5h+4s)(u12 - u21), alpha -> A0; so the all-stage general image is
+   conjecturally X39's CF with complex structure constants (verified here at three stages only).
+6. Stage-10 functionals at a general jet (from 1, 2, 5): for p = sum p_k Z^k in P_6(x, y, Z), l = lam_r x + lam_i y:
+     p_6 (1), p_5 (2), p_4 (3)                                   constant coefficients
+     Lap_2 p_3 (2)                                                constant
+     Lap_2 p_2 + 12 (lam . grad) p_3 (3)                          2-jet (linear in lambda)
+     Lap_2 d_y Lap_2 (p_1 + 4 l p_2 + 12 l^2 p_3) - 576 Re(i E_C c''(p_3))   (1)   2-jet (polynomial)
+     harmonic part of d_y Lap_2 (p_1 + 4 l p_2 + 12 l^2 p_3) - Re(3 A0 c''(p_3) zeta^2)  (2)   3-jet, rational in sigma eta
+   = 14.  Invariant sector: 3 + 1 + 1 = 5 (M63's l1..l5); odd sector 5 + 3 + 1 = 9.
+7. (exact identities at random rational polynomial pairs, `a6_recentring.py`, `runs/a6_recentring.txt`; hand proof
+   in result.md) GENERAL RE-CENTRING IDENTITY: (T) d_z Phi_6(y) = D Phi_5(y)[d_z y] for every polynomial pair with
+   chi_9 harmonic; (E) D Phi_5(y)[a.y] = a.Phi_5(y) for rotations, dilation, scaling. Hence on every stage-9 jet in
+   axis-type normal form (any 2-jet): c [Phi_6]_(a,b,c) = [D Phi_5(y)[xi(y)]]_(a,b,c-1) for all 21 z-type monomials,
+   xi(y) = d_z y + a(y).y. With the z-free rows always filled (first generation, all 2-jets): stage 10 <=> xi(y) is
+   tangent to N_9 for some fibre point. M63's proof never used the symmetry.
 
 ## Plan
 

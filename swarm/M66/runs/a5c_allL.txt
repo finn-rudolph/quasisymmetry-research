@@ -1,0 +1,13 @@
+L = 9: R(c) of degree 1 in (x, y)
+   harmonic part of degree 1 (r^0 coefficient): complex-linear in c: False; (53, 50) terms; variables: P h t0 t1 t2 t4 t5 t6 t7 u11 u12 u21
+L = 10: R(c) of degree 2 in (x, y)
+   harmonic part of degree 2 (r^0 coefficient): complex-linear in c: True; (51, 50) terms; variables: P h t0 t1 t2 t4 t5 t6 t7 u11 u12 u21
+   harmonic part of degree 0 (r^2 coefficient): complex-linear in c: False; (26, 0) terms; variables: P h u11 u12 u21
+      divisible by -i sigma eta: False
+L = 11: R(c) of degree 3 in (x, y)
+   harmonic part of degree 3 (r^0 coefficient): complex-linear in c: True; (52, 50) terms; variables: P h t0 t1 t2 t4 t5 t6 t7 u11 u12 u21
+   harmonic part of degree 1 (r^2 coefficient): complex-linear in c: True; (26, 24) terms; variables: P h u11 u12 u21
+      divisible by -i sigma eta: True
+      quotient: Re = 12902400*P*h - 645120*P*u12 - 645120*P*u21 + 1290240*h*u11 + 5160960*u11*u12 + 5160960*u11*u21
+                Im = 6451200*P^2 + 1290240*P*u11 - 6451200*h^2 + 645120*h*u12 + 645120*h*u21 - 5160960*u11^2 + 1290240*u12^2 + 2580480*u12*u21 + 1290240*u21^2
+      quotient = 1290240 * i (eta - sigma)(5 eta + 4 sigma) + rest; rest = (0, 0)
