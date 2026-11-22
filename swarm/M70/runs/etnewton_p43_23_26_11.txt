@@ -1,0 +1,13 @@
+  precision 4096 (34.6s)
+  precision 8192 (50.2s)
+residual zero mod t^8192: True
+  total degree 50: 1326 unknowns, 8192 equations, nullity 0 (74.5s)
+  total degree 65: 2211 unknowns, 8192 equations, nullity 0 (87.3s)
+  total degree 80: 3321 unknowns, 8192 equations, nullity 0 (102.4s)
+  total degree 95: 4656 unknowns, 8192 equations, nullity 0 (125.2s)
+  total degree 110: 6216 unknowns, 8192 equations, nullity 0 (156.6s)
+  total degree 125: 8001 unknowns, 8192 equations, nullity 0 (199.6s)
+relation of total bidegree <= (None, None) found: False
+ 477567       09:03 00:16:36 2128640 msolve -f /tmp/claude-1000/-home-d92-Code-mhd/67fe763b-ccb5-459
+
+[exited with code 0]

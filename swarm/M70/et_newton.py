@@ -79,6 +79,17 @@ class Series:
         return out
 
 
+def inv_series(f, k, p):
+    """1/f mod t^k for f with a unit constant term (Newton iteration)"""
+    g = nmod_poly([pow(int(f[0]), -1, p)], p)
+    n = 1
+    two = nmod_poly([2], p)
+    while n < k:
+        n = min(2 * n, k)
+        g = g.mul_low(two - f.mul_low(g, n), n)
+    return g
+
+
 def build(p):
     E = pickle.load(open(os.path.join(TMP, 'evencore_q.pkl'), 'rb'))
     NC = pickle.load(open(os.path.join(TMP, 'Ncore_q.pkl'), 'rb'))
@@ -93,12 +104,65 @@ def build(p):
     return ctx, ec, N
 
 
+def selftest(p, D0, K, seed=1):
+    """control for the relation finder: a random curve P(h, l) = 0 of total degree D0 over F_p, a smooth point with
+    dP/dl != 0, its branch l(t) by Newton in F_p[[t]]; the finder must return total degree D0."""
+    import random
+    rng = random.Random(seed)
+    while True:
+        h0 = rng.randrange(p); l0 = rng.randrange(p)
+        coef = {(a, b): rng.randrange(p) for a in range(D0 + 1) for b in range(D0 + 1 - a)}
+        # force P(h0, l0) = 0 by adjusting the constant term
+        val = sum(c * pow(h0, a, p) * pow(l0, b, p) for (a, b), c in coef.items()) % p
+        coef[(0, 0)] = (coef[(0, 0)] - val) % p
+        dl = sum(c * b * pow(h0, a, p) * pow(l0, b - 1, p) for (a, b), c in coef.items() if b) % p
+        if dl:
+            break
+    hser = nmod_poly([h0, 1], p)
+    l = nmod_poly([l0], p)
+    k = 1
+    while k < K:
+        k = min(2 * k, K)
+        hp = [nmod_poly([1], p)]; lp = [nmod_poly([1], p)]
+        for _ in range(D0):
+            hp.append(hp[-1].mul_low(hser, k)); lp.append(lp[-1].mul_low(l, k))
+        F = nmod_poly([], p); Fl = nmod_poly([], p)
+        for (a, b), c in coef.items():
+            F += c * hp[a].mul_low(lp[b], k)
+            if b:
+                Fl += (c * b % p) * hp[a].mul_low(lp[b - 1], k)
+        l = l - F.mul_low(inv_series(Fl, k, p), k)
+        l = nmod_poly(l.coeffs()[:k], p)
+    return h0, l
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('p', type=int); ap.add_argument('P0'); ap.add_argument('K', type=int)
     ap.add_argument('c', type=int, nargs='?', default=7); ap.add_argument('--Dmax', type=int, default=0)
+    ap.add_argument('--Dstep', type=int, default=1); ap.add_argument('--Dmin', type=int, default=1)
+    ap.add_argument('--total', action='store_true', help='relations of total degree <= D (else bidegree (D, D))')
+    ap.add_argument('--selftest', type=int, default=0, help='control: a random curve of this total degree')
     a = ap.parse_args()
     p, K, cl = a.p, a.K, a.c
+    if a.selftest:
+        t0 = time.time()
+        h0, l = selftest(p, a.selftest, K)
+        hser = nmod_poly([h0, 1], p)
+        hp = [nmod_poly([1], p)]; lp = [nmod_poly([1], p)]
+        for _ in range(a.selftest + 2):
+            hp.append(hp[-1].mul_low(hser, K)); lp.append(lp[-1].mul_low(l, K))
+        for D in (a.selftest - 1, a.selftest):
+            cols = []
+            for aa in range(D + 1):
+                for bb in range(D + 1 - aa):
+                    c = hp[aa].mul_low(lp[bb], K).coeffs()
+                    cols.append([int(x) for x in c] + [0] * (K - len(c)))
+            n = len(cols)
+            Mt = nmod_mat([[cols[j][i] for j in range(n)] for i in range(K)], p)
+            print('selftest (random curve of total degree %d mod %d): total degree %d -> nullity %d (%.1fs)' % (
+                a.selftest, p, D, n - Mt.rank(), time.time() - t0), flush=True)
+        return
     h0, g0, s0 = [int(x) % p for x in a.P0.split(',')]
     t0 = time.time()
     ctx, ec, N = build(p)
@@ -214,7 +278,7 @@ def main():
         for c in range(11):
             piv = next(r for r in range(c, 11) if M[r][c].degree() >= 0 and int(M[r][c][0]) % p)
             M[c], M[piv] = M[piv], M[c]
-            inv = M[c][c].inv_series(k2)
+            inv = inv_series(M[c][c], k2, p)
             M[c] = [x.mul_low(inv, k2) for x in M[c]]
             for r in range(11):
                 if r != c and M[r][c].degree() >= 0:
@@ -234,14 +298,14 @@ def main():
     hser = nmod_poly([h0, 1], p)
     hp = [nmod_poly([1], p)]
     lp = [nmod_poly([1], p)]
-    Dmax = a.Dmax or int((K - 20) ** 0.5) - 1
+    Dmax = a.Dmax or (int((2 * K) ** 0.5) - 3 if a.total else int((K - 20) ** 0.5) - 1)
     for _ in range(Dmax + 1):
         hp.append(hp[-1].mul_low(hser, K)); lp.append(lp[-1].mul_low(l, K))
     found = None
-    for D in range(1, Dmax + 1):
+    for D in list(range(a.Dmin, Dmax + 1, a.Dstep)) + ([Dmax] if (Dmax - a.Dmin) % a.Dstep else []):
         cols = []
         for aa in range(D + 1):
-            for bb in range(D + 1):
+            for bb in range(D + 1 - (aa if a.total else 0)):
                 c = hp[aa].mul_low(lp[bb], K).coeffs()
                 cols.append([int(x) for x in c] + [0] * (K - len(c)))
         n = len(cols)
@@ -249,7 +313,7 @@ def main():
             break
         Mt = nmod_mat([[cols[j][i] for j in range(n)] for i in range(K)], p)
         rk = Mt.rank()
-        print('  bidegree (%d, %d): %d unknowns, %d equations, nullity %d (%.1fs)' % (D, D, n, K, n - rk, time.time() - t0), flush=True)
+        print('  %s %d: %d unknowns, %d equations, nullity %d (%.1fs)' % ('total degree' if a.total else 'bidegree (D, D), D =', D, n, K, n - rk, time.time() - t0), flush=True)
         if rk < n:
             found = D
             break

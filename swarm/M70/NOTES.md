@@ -1,8 +1,8 @@
-Last updated 2026-11-22 13:27 by lane M70 (Claude Opus 5.5)
+Last updated 2026-11-22 13:35 by lane M70 (Claude Opus 5.5)
 
 # M70 notes
 
-**Status (2026-11-22 13:14):** item 1 done (exact cores + cross-checks); starting item 2 (E_T on a line through (23,26,11) mod 43).
+**Status (2026-11-22 13:35):** item 1 done; item 2: F4 line forms fail at 3 GB; Newton route: E_T component through (23,26,11) mod 43 has degree > 125. Running: Newton at (1,3,39) mod 53; next: h = 0 chart.
 
 ## Plan
 - Item 1 (required): exact odd core over Q (symbolic (h,g,s)), 22 monomial pivots as guards, 4 zero columns,
@@ -78,3 +78,13 @@ Last updated 2026-11-22 13:27 by lane M70 (Claude Opus 5.5)
 - 2026-11-22 13:27 Started `et_newton.py` (F4-free route of the brief): Newton lifting of E_T's branch through a known F_p-point in
   F_p[[h - h0]] on the square system (EC9 + kernel, 11 x 11), then a relation Q(h, g + c s) = 0 by linear algebra:
   gives the degree of the branch's curve over the h-line = its number of points on a plane h = const.
+- 2026-11-22 13:35 **Newton route (CLAIM, exact mod 43, one prime):** `et_newton.py 43 23,26,11 8192 7 --total ...`
+  (`runs/etnewton_p43_23_26_11.txt`): the 11 x 11 Jacobian of the square E_T system (EC9 + N [w; v] = 0 in
+  (jet, w, g, s), h the parameter) has rank 11 at the F_43-rational E_T jet over (23, 26, 11): **E_T is a smooth curve
+  there, transversal to h = 23** (Hensel; the mod-p analogue of M65's Krawczyk point). The branch was lifted to
+  t-adic precision 8192 in 16 s (residual 0 mod t^8192). **No polynomial relation Q(h, g + 7s) of total degree <= 125**
+  vanishes on it: the component of pi(E_T) through this point has degree >= 126, so a plane meets it in >= 126 points
+  (over F_43-bar). Finder control: a random curve of total degree 120 mod 43, its branch lifted the same way: nullity 0
+  at degree 119, 1 at 120 (`--selftest 120`). So E_T is not a low-degree curve; this is why every F4 form is heavy.
+- 2026-11-22 13:35 Chart form (w3 by row 18, DRL, 2 threads): still at F4 degree 11 with 5300 basis elements after 21 min CPU,
+  2.1 GB (slower than the kernel form); left to its 900 s wall timeout.
