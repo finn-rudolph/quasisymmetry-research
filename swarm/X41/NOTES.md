@@ -1,6 +1,15 @@
-Last updated 2026-11-22 17:45 by X41 (Codex)
+Last updated 2026-11-22 18:10 by X41 (Codex)
 
 Status: RESUMED by explicit user/orchestrator instruction. Turn1 report archived as result_turn1.md; the active target is all-parameter Sigma10 and Gamma11.
+
+## 2026-11-22 18:10: possible h=0 component; checking the original equations
+
+- IMPORTANT newconditionalobservation: onh=0,g!=0, theF/Gstage10resultantisnonic withconstantleadingcoefficient, butBOTHstage11norms vanishidentically inz=1/g^2. Structureassistantiscomputingthecommonfactor. Thismaygiveapositive-dimensionalconditionalparametercomponent; thefinite-containerproofonlycoveredh!=0. ItisNOTyetafulloriginal-Jcounterexample. Movingagent'sregularmapsanddirectorigrunarebeingusedtocheckthisfirst. EarlierFp31/37censusescouldmissnon-rationalgeometricpoints, soare notareason todismissit.
+- DirectoriginalJsubstitutionintheregularcandidate mapscompleted2.68s/53MB: everyforwardrowispolynomial(allgdenominatorscancel), independentb8,30nonzerorowsbeforeFG/core reduction. Exactmembershipidentitiesarebeingextracted; noforwardequivalenceassertedbeforethischeck.
+- moving_rigidity.md wasauditedbythemovingassistantwithnogap, subjecttoexplicitlyusingthefreea7productfortheglobalrank23upperbound. Theetaletangentidentityandfullgermdimensionargumentarevalid; exactshape-linkcheckpassed.
+- Preparedremainingoriginalguardrequests sigma11_guard_lines_q: fourtau-unitreducedmodelsatg/h=-16,-8,2,8, with43/44/51/45rowsand5/5/6/5unknowns. Onecore16GB48h each, priorityafterhzero; commandsandallconcreteinputs inclmetadata inREADME. Noactualguardmodelsolvedlocally. Tosync/register now.
+- UnconditionalMacaulayprobeextendedtodegree8: matrix2500x952rank785mod65521at(r,z)=(6,1), constantNOTinrowspan. Theconstantalsonotinrowspanatdegrees6,7. Theseareboundedmodularsupporttests, notQnonexistenceproofsorastopreason; nootherweights/completionsexcluded.
+- Mainaffine10_Q_local6 stillactiveunder6GB/10500s; latestmonitorelapsed1981s (~33min),RSS1.2GB. Old8-variable3GBinterruptionremainsinvalidatedanddistinct. ClusterrequestsremainREQ; noSUB/OUT. Noresult.md.
 
 ## 2026-11-22 17:45: ratio exclusions, regular maps and original h=0 request
 

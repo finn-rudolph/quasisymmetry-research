@@ -1,4 +1,4 @@
-Last updated 2026-11-22 17:37 by X41 (Codex), independent assistant
+Last updated 2026-11-22 17:46 by X41 (Codex), independent assistant
 
 # Proposed X41 parameter jobs (not registered here)
 
@@ -381,3 +381,40 @@ independently checked D=tau-3. No actual h=0 model was solved locally by
 this request's author. The driver also accepts the other four original
 guard-line residual models; those are not requested here and do not yet
 include additional background-pivot reduction.
+
+## sigma11_guard_lines_q
+
+Priority after sigma11_hzero_q. Four independent original guard lines, each
+1 core, 16 GB, 48 hours. Schedule separately; no local full-model run is
+requested. The new guard_affine_gb.py entry point reuses the hzero certificate
+engine without changing its file and selects the further reduced exact line
+models. Commands from the repository root:
+
+    MALLOC_ARENA_MAX=2 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -B swarm/X41/guard_affine_gb.py --line g_m16 --order dp --seconds 172000 --tag sigma11_g_m16_Q --replay > swarm/X41/runs/sigma11_g_m16_Q.txt 2>&1
+    MALLOC_ARENA_MAX=2 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -B swarm/X41/guard_affine_gb.py --line g_m8 --order dp --seconds 172000 --tag sigma11_g_m8_Q --replay > swarm/X41/runs/sigma11_g_m8_Q.txt 2>&1
+    MALLOC_ARENA_MAX=2 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -B swarm/X41/guard_affine_gb.py --line g_2 --order dp --seconds 172000 --tag sigma11_g_2_Q --replay > swarm/X41/runs/sigma11_g_2_Q.txt 2>&1
+    MALLOC_ARENA_MAX=2 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -B swarm/X41/guard_affine_gb.py --line g_8 --order dp --seconds 172000 --tag sigma11_g_8_Q --replay > swarm/X41/runs/sigma11_g_8_Q.txt 2>&1
+
+Every model starts by specializing the original J11 at (h,g)=(tau,c*tau),
+then performs only parameter-unit normal pivots and background pivots for
+a4,a5,a6,a7. The sole hypothesis is tau!=0, and v_s0=1 is retained.
+No candidate low-normal formulas are imposed. The new reductions are
+guard_affine_lines.py with runs/guard_affine_lines.txt; the light exact
+arithmetic completed in under eight seconds and 48 MB total peak RSS.
+
+| line | c | distinct rows | retained unknowns over Q(tau) | source |
+|---|---:|---:|---|---|
+| g_m16 | -16 | 43 | u_s1v,u_nr2,u_nr3,a2v,a3v | runs/guard_affine_g_m16.json.gz |
+| g_m8 | -8 | 44 | u_nr2,u_nr3,u_ni2,a2v,a3v | runs/guard_affine_g_m8.json.gz |
+| g_2 | 2 | 51 | u_s1v,u_s2v,u_ni2,u_ni3,a2v,a3v | runs/guard_affine_g_2.json.gz |
+| g_8 | 8 | 45 | u_nr2,u_nr3,u_ni2,a2v,a3v | runs/guard_affine_g_8.json.gz |
+
+All four concrete inputs, Singular drivers and manifests have been generated
+under runs/sigma11_g_*_Q.*. Each uses one source chunk below 1.8 MB. Manifests
+retain the exact source hashes, background pivot equations, original normal
+pivots, omitted variables and free directions. The same denominator-cleared
+unit certificate, fresh replay, fatal-log rejection and chunking contract
+as sigma11_hzero_q applies. Each checked unit certificate bounds that line's
+possible normalized resonances by the finite roots of D_c(tau); these fibres
+remain to be classified. A nonunit basis, timeout or memory limit has the
+same carefully limited interpretation as in the preceding request.

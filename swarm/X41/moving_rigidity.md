@@ -1,4 +1,4 @@
-Last updated 2026-11-22 17:30 by X41 (Codex)
+Last updated 2026-11-22 18:10 by X41 (Codex)
 
 # The nine stage-10 resonances are rigid even when parameters move
 
@@ -103,7 +103,9 @@ is closed in the finite cover, so its image in the parameter base is closed.
 The exact ranks at all nine points over (1,6) show that this image misses (1,6).
 Its complement is the asserted nonempty Zariski-open neighborhood.
 
-On this open set, the etale tangent identity bounds [J,Da,Dh,Dg] by23; the
+On this open set, the exact free-a7 product places Da7 in im J. The five
+remaining background derivative columns therefore bound [J,Da] by18+5=23.
+The etale tangent identity then bounds [J,Da,Dh,Dg] by23; the
 listed minors give ranks18,23,24. The proof of Sections 2 and 3 applies to all
 nine sheets. The closed image can equivalently be defined by a finite-module
 Fitting ideal, or by multiplication matrices after the nonic graph reduction.

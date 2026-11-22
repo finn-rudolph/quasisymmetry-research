@@ -1,21 +1,27 @@
 # Last updated 2026-11-22 17:44 by X41 (Codex), structural assistant
 """Light exact conditional F/G and H1/H2 specialization at g=2h; no GB."""
-import gzip,json,subprocess,time,resource
+import argparse,gzip,json,subprocess,time,resource
 from pathlib import Path
 from flint import fmpq_mpoly_ctx,Ordering
 from affine_reduce import parse,clear_substitution
 H=Path(__file__).resolve().parent
+ap=argparse.ArgumentParser();ap.add_argument('--hzero',action='store_true');args=ap.parse_args()
+tag='guard_hzero' if args.hzero else 'guard_ratio2'
 d=json.loads((H/'runs/quadratic_elimination.json').read_text());src=json.loads((H/'runs/candidate_presentation.json').read_text())
 onames=d['names'];old=fmpq_mpoly_ctx.get(onames,ordering=Ordering.lex);h,g,X,Y=old.gens();one=old.constant(1)
 names=['A','B','z'];c=fmpq_mpoly_ctx.get(names,ordering=Ordering.lex);A,B,z=c.gens();zero=c.constant(0);newone=c.constant(1)
 start=time.time()
 def transform(s,W):
-    f=clear_substitution(parse(s,old,onames),1,one,-2*h,old);out={};back={}
+    original=parse(s,old,onames)
+    if args.hzero:f=old.from_dict({mon:co for mon,co in original.to_dict().items() if mon[0]==0})
+    else:f=clear_substitution(original,1,one,-2*h,old)
+    out={};back={}
     for mon,co in f.to_dict().items():
-        ih,ig,ix,iy=map(int,mon);assert ig==0
-        gap=W-ih-3*ix-5*iy;assert gap>=0 and gap%2==0
+        ih,ig,ix,iy=map(int,mon);assert (ih==0 if args.hzero else ig==0)
+        gap=W-(ig if args.hzero else ih)-3*ix-5*iy;assert gap>=0 and gap%2==0
         key=(ix,iy,gap//2);assert key not in out;out[key]=co
-        back[(W-3*ix-5*iy-2*key[2],0,ix,iy)]=co
+        exponent=W-3*ix-5*iy-2*key[2]
+        back[(0,exponent,ix,iy) if args.hzero else (exponent,0,ix,iy)]=co
     assert old.from_dict(back)==f
     return c.from_dict(out)
 def coeff(f,index):
@@ -73,5 +79,5 @@ if common:
 else:out['norm_gcd']='0'
 payload=gzip.compress((json.dumps(out,separators=(',',':'))+'\n').encode(),mtime=0)
 assert len(payload)<2000000,len(payload)
-(H/'runs/guard_ratio2.json.gz').write_bytes(payload)
+(H/'runs'/(tag+'.json.gz')).write_bytes(payload)
 print('DONE seconds',round(time.time()-start,3),'rss',resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,'bytes',len(payload),flush=True)

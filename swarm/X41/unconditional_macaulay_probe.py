@@ -1,4 +1,4 @@
-# Last updated 2026-11-22 17:37 by X41 (Codex)
+# Last updated 2026-11-22 17:51 by X41 (Codex)
 """Unconditional stage11 support census and bounded light modular rank probe.
 No GB and no candidate normal formulas. Full symbolic support is retained.
 """
@@ -44,9 +44,12 @@ for degree in range(5,args.maxdegree+1):
             for m,co in rows[i][1].items():rr[ix[tuple(x+y for x,y in zip(m,mult))]]=co
             matrix.append(rr)
         M=nmod_mat(matrix,p);rank=M.rank();report['rank_mod65521_r6_z1']=rank
+        unit=[0]*len(support);unit[ix[(0,0,0,0,0)]]=1
+        augmented=nmod_mat(matrix+[unit],p);arank=augmented.rank()
+        report['constant_in_rowspan_mod65521']=arank==rank
         print('RANK',rank,'of',len(support),'seconds',round(time.time()-start,3),
-              'rss',resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,flush=True)
-        del matrix,M
+              'constant_member',arank==rank,'rss',resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,flush=True)
+        del matrix,M,augmented
     reports.append(report)
 out={'updated':subprocess.check_output(['date','+%Y-%m-%d %H:%M'],text=True).strip()+' by X41 (Codex)',
      'source_sha256':hashlib.sha256(raw).hexdigest(),'reports':reports,
