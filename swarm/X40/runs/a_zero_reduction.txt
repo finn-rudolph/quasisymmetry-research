@@ -1,0 +1,8 @@
+input swarm/M25/runs/stage6_real.pkl sha256 d49b230d6ac3eaa654414075da7bddd9ab287b4112da5fc56f07cab2cd6a2828
+R1_im terms 13 factorization -8*k0**2*(-4*h0**4 - 13*h0**2*k0**2 + 6*h0*h1*k0 + 20*h0*k0**2*s0 - 10*h0*k0*s1 - 4*h0*k1*s0 + 2*h1*k0*s0 + 5*k0**4 - 9*k0**2*k1 + 4*k0**2*s0**2 - 2*k0*s0*s1 + 4*k1**2 - 4*k1*s0**2)
+T11_re terms 105 top coefficients {'k3': '128*h0*k0**5*(-h0 + s0)'}
+T11_im terms 63 top coefficients {}
+D11_re terms 107 top coefficients {'k3': '128*h0*k0**5*(-h0 + s0)'}
+D11_im terms 176 top coefficients {'k3': '32*k0**4*(-h0 + s0)*(-20*h0**2 - 28*h0*s0 + 9*k0**2 - 8*k1 + 8*s0**2)', 'h3': '-128*k0**5*(-h0 + s0)*(h0 + s0)', 's3': '128*k0**5*(-h0 + s0)*(2*h0 + s0)'}
+Independent displayed E1 / principal B: 4*k0**2
+Independent E1 restriction agrees: PASS

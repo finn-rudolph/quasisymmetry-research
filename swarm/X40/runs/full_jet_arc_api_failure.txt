@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/home/d92/Code/mhd/swarm/X40/full_jet_arc.py", line 76, in <module>
+    assert all(f.coefficient(tuple([0]*len(E.names)))==0 for f in rows.values())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/swarm/X40/full_jet_arc.py", line 76, in <genexpr>
+    assert all(f.coefficient(tuple([0]*len(E.names)))==0 for f in rows.values())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "flint/types/nmod_mpoly.pyx", line 638, in flint.types.nmod_mpoly.nmod_mpoly.coefficient
+TypeError: int() argument must be a string, a bytes-like object or a real number, not 'tuple'
