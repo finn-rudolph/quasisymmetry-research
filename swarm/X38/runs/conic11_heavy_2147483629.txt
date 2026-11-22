@@ -57,3 +57,31 @@ msolve overall time           0.56 sec (elapsed) /  0.56 sec (cpu)
 
 SOLVER_TAIL_END
 PLANTED_SAME_OPTIONS_PASS {"P": 2147483629, "exact_control_linalg": 2, "identical_full_basis": true, "linalg": 44, "vdim": 1920}
+SOLVER_RESULT {"P": 2147483629, "basis": ["1"], "command": ["msolve", "-f", "/home/d92/Code/mhd/swarm/X38/work/conic11_heavy_2147483629.ms", "-o", "/home/d92/Code/mhd/swarm/X38/work/conic11_heavy_2147483629.ms.gb.txt", "-t", "1", "-g", "2", "-m", "300", "-l", "44", "-v", "2"], "file": "/home/d92/Code/mhd/swarm/X38/work/conic11_heavy_2147483629.ms", "input_sha256": "bc61dacec18b078ce91bba3f9492faf224f35123ee00cacf99a4f00fbba478f9", "output_sha256": "3164d9795f2b9276a024cac8a56b3b0618585dd500762717d398f830c7276e47", "peak_KiB": 1292788, "reason": "", "returncode": 0, "seconds": 807.5013108769999, "status": "unit", "timed_out": false}
+SOLVER_TAIL_BEGIN
+  0.0%
+-----------------------------------------
+
+---------- COMPUTATIONAL DATA -----------
+size of basis                     1
+#terms in basis                   1
+#pairs reduced                29575
+#GM criterion              91208589
+#redundant elements           13508
+#rows reduced                 59229
+#zero reductions              16158
+max. matrix data              78749 x 102099 (1.374%)
+max. symbolic hash table size  2^17
+max. basis hash table size     2^21
+-----------------------------------------
+
+Grobner basis has a single element
+No solution
+
+
+------------------------------------------------------------------------------------
+msolve overall time         807.44 sec (elapsed) / 804.53 sec (cpu)
+------------------------------------------------------------------------------------
+
+SOLVER_TAIL_END
+CONIC_FINAL_OUTCOME {"P": 2147483629, "outcome": "UNIT_CLAIM", "stage": 11, "total_seconds": 829.6024405956268, "weights": [4, 2, 6, 4, 10]}

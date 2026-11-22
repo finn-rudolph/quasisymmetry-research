@@ -1,0 +1,8 @@
+#Reduced Groebner basis data
+#---
+#field characteristic: 2147483629
+#variable order:       zg0, s1v, nr2, nr3, ni2, ni3, t
+#monomial order:       graded reverse lexicographical
+#length of basis:      1 element
+#---
+[1]:

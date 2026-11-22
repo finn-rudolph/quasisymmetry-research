@@ -1,4 +1,4 @@
-Last updated 2026-11-21 19:04 by X38 (Codex)
+Last updated 2026-11-21 19:09 by X38 (Codex)
 
 # X38 working notes — final authorized conic closure attempt
 
@@ -33,14 +33,19 @@ do not silently report the realtime value as CPU cost or infer a cause.
 P1 session69288 ended0. Independent point check still pending; no final plane
 status change untilP2 and that check.
 
-ACTIVE P2 run (start18:55, expected within31min monotonic, one6GB process,
-tool session78490; at19:04 weighted degree29, same profile asP1):
+P2 COMPLETE at19:09:23, UNIT_CLAIM. Solver elapsed807.44s/CPU804.53s;
+same29575 pairs and maximum78749x102099 matrix asP1. Session78490 ended0.
+Both long runs are finished, both raw bases/logs and compressed inputs saved.
+Command used (no longer active):
 SW_MEM_GB=6 SW_TIMEOUT=1860 swarm/sw run X38 swarm/X38/conic_final.py
 2147483629 --stage 11 --weights 4,2,6,4,10 --seconds 1800
 --prefix swarm/X38/work/conic11_heavy_2147483629
 > swarm/X38/runs/conic11_heavy_2147483629.txt 2>&1
 Solver log: work/conic11_heavy_2147483629.ms.solver.txt. Poll until finished;
 do not end with it active. Same-prime hash pin matches certificate core.
+NEXT: two sequential independent point identities, default3GB/120s wrapper,
+Singular60s cap each, stdout runs/conic_point_P.txt and --prefix inruns/.
+Final plane status waits for these gates; no other solver run is planned.
 P1 deterministic/probabilistic planted bases also agree, vdim1920.
 Read-only collaborators inspect weights/code and compare the observed conic to
 M31/M46/X39/M64 records. No one else runs a heavy computation.
