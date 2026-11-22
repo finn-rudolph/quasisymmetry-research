@@ -1,4 +1,4 @@
-Last updated 2026-11-20 22:07 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-22 15:36 by the orchestrator (Claude Opus 5.5)
 
 # The fact graph: schema and conventions
 
@@ -120,6 +120,9 @@ counts, the title makes the file readable, and `check` requires it to be the tar
   M34`, `swarm/M55/REVIEW.md#Addendum`).
 - Quote check: the grade words of the quote ("ACCEPTED", "in outline", "rejected") and of `grade` must occur in the
   cited verdicts (whitespace-normalised). It catches an edited grade, not every edited word.
+- An entry's grade is no stronger than its footing: when a result's proof applies a fact that is accepted only in
+  outline (or that fact's conclusion is the result's conclusion), the entry is "accepted in outline", even if the
+  verdict accepts the new argument in full; the note says which footing limits it.
 - An entry without `covers` supports the whole statement. Results on samples (slices, points, a census at small
   primes) are entries with `covers`; a region with its own verdict (a line, a plane, a guard locus, a chart) is a
   part fact (`part_of`) with the restricted statement. A census or a slice never makes a statement more than CLAIM.

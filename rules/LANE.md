@@ -1,4 +1,4 @@
-Last updated 2026-11-22 00:53 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-22 15:35 by the orchestrator (Claude Opus 5.5)
 
 # Rules for lanes
 
@@ -17,8 +17,7 @@ If `swarm/<ID>/NOTES.md` exists, continue from it; do not redo it.
 1. **Own directory only.** Write only inside `swarm/<ID>/`. Read anything in the repository. Do not edit `rules/`,
    `rounds/`, `reports/`, `refs/`, `qslib/`, `src/` or another lane's directory (import from other lanes by path or copy
    into yours). No git commands, not even read-only ones; use `swarm/sw` only (`swarm/sw changed <ID>` lists your
-   uncommitted files). Kill only your own processes, by PID; never `pkill -f` or a pattern kill (it matches other
-   agents' commands). Do not install packages. Stay inside the repository. If a tool call is denied, do not retry it
+   uncommitted files). Do not install packages. Stay inside the repository. If a tool call is denied, do not retry it
    in another form; work around it or note it.
 2. **`NOTES.md` is your memory.** Keep it current: a status line, what was done (result, evidence level, file), dead
    ends with the reason, next steps. A fresh agent must be able to continue from `MISSION.md` and `NOTES.md` alone.

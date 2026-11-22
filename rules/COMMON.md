@@ -1,4 +1,4 @@
-Last updated 2026-11-22 09:21 by the graph and rules cleanup agent of round 9's close (Claude Opus 5.5)
+Last updated 2026-11-22 15:35 by the orchestrator (Claude Opus 5.5)
 
 # Rules for every agent (lanes, referees, checkers, orchestrator)
 
@@ -72,6 +72,8 @@ Tags:
 
 - 20 cores, about 15 GB RAM in total, of which about 7 GB are free for lanes. Lanes get core blocks (written by the
   orchestrator into `swarm/.state/<ID>.cores`) and 2-3 GB each; the orchestrator's own runs use `taskset -c 16-19`.
+- Processes: every agent (lane, referee, checker) kills only its own processes, by PID; never `pkill -f` or a pattern
+  kill (it matches other agents' commands).
 - Python: `.venv`, built by `uv sync` from `pyproject.toml` and `uv.lock` (pinned: numpy, scipy, sympy, mpmath,
   python-flint, jax, matplotlib; pytest for tests). The same pins hold on the cluster. Lanes cannot install packages;
   a new dependency is a change to `pyproject.toml` by the orchestrator (`uv lock`, `uv sync`), so ask for it.

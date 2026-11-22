@@ -1,4 +1,4 @@
-Last updated 2026-11-22 09:23 by the graph and rules cleanup agent of round 9's close (Claude Opus 5.5)
+Last updated 2026-11-22 15:35 by the orchestrator (Claude Opus 5.5)
 
 # Rules for the orchestrator
 
@@ -20,9 +20,8 @@ Also binding: `rules/COMMON.md`; cluster work: `rules/CLUSTER.md`. Working state
 ## The user's standing rules
 
 - At most 4 lanes run at the same time (all kinds together).
-- Models: Fable (Claude) and Astra (Codex), at maximum effort, are kept for structural, explanatory and
-  formulation lanes (the "why" questions); libraries, measurements, replays and pipeline lanes run on Opus at maximum
-  effort, which is also the fallback when Fable is out. Referees, checkers and assessors: Opus at effort xhigh.
+- Models: `rules/COMMON.md`, Setup (Fable and Astra for the "why" questions, Opus max for libraries, measurements,
+  replays and pipelines, Opus xhigh for referees, checkers and assessors).
 - If a lane requests a cluster job its next steps depend on and the job cannot run soon (maintenance, outage), pause
   the lane (message: no new runs, `NOTES.md` with RESUME HERE, sync, return) and resume it when the result is in, or
   earlier if it can do useful work meanwhile. If the job is not crucial, let the lane continue.
@@ -44,7 +43,10 @@ Also binding: `rules/COMMON.md`; cluster work: `rules/CLUSTER.md`. Working state
    repository, runs the cheapest decisive first test, and writes `swarm/<ID>/PRIOR_ART.md` and `swarm/<ID>/MISSION.md`
    together. The orchestrator reads both critically and shows the user the result; the user approves, sends it back with
    changes, or drops the lane. (The value of this step lies in a fresh agent's search and measurement before the brief
-   is fixed, not in a second opinion on a finished brief.)
+   is fixed, not in a second opinion on a finished brief.) A check that answers its question, or whose lane the user
+   drops, launches no lane: its findings go into the round's `IDEAS.md` as unrefereed CLAIMs (pointer to
+   `PRIOR_ART.md`); before they enter the knowledge graph or the knowledge base, a short referee (Opus xhigh; several
+   checks may be batched) checks them.
 3. On the user's go: write the core block into `swarm/.state/<ID>.cores`, add a row to `rounds/<current>/LANES.md`,
    commit, launch (Claude: Agent tool, prompt "You are lane <ID> ... read rules/LANE.md"; Codex:
    `swarm/ORCH/codex_lane.sh <ID> <cores>`).
@@ -70,13 +72,16 @@ Also binding: `rules/COMMON.md`; cluster work: `rules/CLUSTER.md`. Working state
   entries short.
 - For a complex matter (a pattern across several lanes or rounds), launch an independent agent (Opus, effort xhigh at
   most) to assess it and draft the entry; merge selectively.
-- If a lesson in the knowledge base is out of date, superseded, or became irrelevant, delete it. The knowledge base 
-  should stay clean and focused.
+- If a lesson in the knowledge base is out of date, superseded, or became irrelevant, delete it, with a row in
+  `knowledge/review_log.md` (reason, the commit that holds the text). The knowledge base should stay clean and
+  focused.
 
 ## A round's life
 
 A round is a set of lanes the user starts together; the user decides when it ends.
 - Closing round `R<n>`:
+  Order: the record's draft (1) and the cleanup cycle (2) run at the same time; the record's referee starts when both
+  are done, so that it checks the graph as the cleanups left it; then the closing notes (3) and the process check (4).
   1. Record: a drafter writes `rounds/R<n>/RESULTS.md`, a short account "what we understand now":
      mechanisms, surprises, what changed in the picture of the problem, with pointers to facts of the knowledge graph
      and to the ledger in `IDEAS.md`; it does not restate the graph. A fresh referee checks it against the sources and,
@@ -90,8 +95,8 @@ A round is a set of lanes the user starts together; the user decides when it end
      entries against their sources, merge duplicates, rewrite what collected updates, remove what is no longer relevant
      to a future decision (superseded knowledge entries are deleted, with a row in `knowledge/review_log.md`: reason,
      the commit that holds the text), and tighten text that says too much. They give the orchestrator a table: item ->
-     kept / rewritten / merged / removed, with the reason. The orchestrator checks that nothing live was lost and
-     commits. Done before the next round's first lane is launched.
+     kept / rewritten / merged / superseded / removed, with the reason. The orchestrator checks that nothing live was
+     lost and commits. Done before the next round's first lane is launched.
   3. A closing note at the top of the round's `LANES.md` and a last row or line in `JOBS.md` and
      `BULLETIN.md`, pointing to the next round. From then on the round's files are frozen. The round's `IDEAS.md` is
      closed in the same way: ideas and regularities move to the next round's `IDEAS.md` with their numbers as "Keeping
