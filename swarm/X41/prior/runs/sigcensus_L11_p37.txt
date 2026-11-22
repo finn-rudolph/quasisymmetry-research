@@ -1,0 +1,3 @@
+L=11 p=37: 1332 points (h0 in F_p, g0 != 0), 2 with Sigma non-empty, 0 no answer; 930s
+hits: [(1, 19), (36, 18)]
+no answer: []

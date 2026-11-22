@@ -1,0 +1,10 @@
+L=11 built 287.9s; 87 conditions; nonsym (22) ['s0', 's1v', 's2v', 's3v', 's4v', 's5v', 's6v', 's7v', 'nr2', 'nr3', 'nr4', 'nr5', 'nr6', 'nr7', 'nr8', 'ni2', 'ni3', 'ni4', 'ni5', 'ni6', 'ni7', 'ni8']; a ['a2v', 'a3v', 'a4v', 'a5v', 'a6v', 'a7v', 'a8v']; other ['g0', 'h0']
+conditions not vanishing on L: 0
+stage 5: 1 rows; cols s0:a s1v:hg nr2:hg ni2:hg
+stage 6: 2 rows; cols s0:a s1v:a s2v:hg nr2:a nr3:hg ni2:a ni3:hg
+stage 7: 8 rows; cols s0:a s1v:a s2v:a s3v:hg nr2:a nr3:a nr4:hg ni2:a ni3:a ni4:hg
+stage 8: 8 rows; cols s0:a s1v:a s2v:a s3v:a s4v:hg nr2:a nr3:a nr4:a nr5:hg ni2:a ni3:a ni4:a ni5:hg
+stage 9: 18 rows; cols s0:a s1v:a s2v:a s3v:a s4v:a s5v:hg nr2:a nr3:a nr4:a nr5:a nr6:hg ni2:a ni3:a ni4:a ni5:a ni6:hg
+stage 10: 18 rows; cols s0:a s1v:a s2v:a s3v:a s4v:a s5v:a s6v:hg nr2:a nr3:a nr4:a nr5:a nr6:a nr7:hg ni2:a ni3:a ni4:a ni5:a ni6:a ni7:hg
+stage 11: 32 rows; cols s0:a s1v:a s2v:a s3v:a s4v:a s5v:a s6v:a s7v:hg nr2:a nr3:a nr4:a nr5:a nr6:a nr7:a nr8:hg ni2:a ni3:a ni4:a ni5:a ni6:a ni7:a ni8:hg
+wrote /home/d92/Code/mhd/swarm/X41/prior/runs/J_L11.json.gz (517562 bytes) in 361.1s

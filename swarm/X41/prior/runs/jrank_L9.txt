@@ -1,0 +1,19 @@
+L=9: 37 rows x 16 cols; parameters ['h0', 'g0', 'a2v', 'a3v', 'a4v', 'a5v', 'a6v']
+max degree in a / in (h0,g0) / terms, per column:
+  s0:4/11/136 s1v:3/11/82 s2v:2/9/43 s3v:2/7/22 s4v:1/5/9 s5v:0/3/2 nr2:3/10/99 nr3:3/10/59 nr4:2/8/30 nr5:1/6/14 nr6:0/4/3 ni2:3/11/83 ni3:2/9/44 ni4:2/7/22 ni5:1/5/9 ni6:0/3/2
+Q, random point (h0,g0,a) = ['20/7', '3/4', '-17/9', '22/3', '-2', '10/3', '0']:
+   st5: rk 1/4 (without s0: 1/3); st6: rk 2/7 (without s0: 2/6); st7: rk 6/10 (without s0: 6/9); st8: rk 10/13 (without s0: 10/12); st9: rk 16/16 (without s0: 15/15)
+Q, random point (h0,g0,a) = ['23/5', '-3', '-5/9', '15/2', '27', '-8', '0']:
+   st5: rk 1/4 (without s0: 1/3); st6: rk 2/7 (without s0: 2/6); st7: rk 6/10 (without s0: 6/9); st8: rk 10/13 (without s0: 10/12); st9: rk 16/16 (without s0: 15/15)
+Q, random point (h0,g0,a) = ['-9', '-23/3', '-1', '-19/6', '-3', '-2', '-25/3']:
+   st5: rk 1/4 (without s0: 1/3); st6: rk 2/7 (without s0: 2/6); st7: rk 6/10 (without s0: 6/9); st8: rk 10/13 (without s0: 10/12); st9: rk 16/16 (without s0: 15/15)
+h0=0         mod 65521: rank 15/16 (without s0: 14/15); kernel [{'s5v': -6, 'ni6': 1}]
+g0=-16h0     mod 65521: rank 16/16 (without s0: 15/15)
+g0=-8h0      mod 65521: rank 16/16 (without s0: 15/15)
+g0=4h0       mod 65521: rank 16/16 (without s0: 15/15)
+g0=2h0       mod 65521: rank 16/16 (without s0: 15/15)
+g0=-24h0     mod 65521: rank 16/16 (without s0: 15/15)
+g0=8h0       mod 65521: rank 16/16 (without s0: 15/15)
+g0=-14h0     mod 65521: rank 16/16 (without s0: 15/15)
+4h0+5g0=0    mod 65521: rank 16/16 (without s0: 15/15)
+generic      mod 65521: rank 16/16 (without s0: 15/15)

@@ -1,0 +1,14 @@
+dim I = 1
+Sigma fibre (a-space): dim 1, degree 9, 15 generators
+  gen 1: deg 2, 10 terms
+  gen 2: deg 2, 10 terms
+  gen 3: deg 2, 10 terms
+  gen 4: deg 2, 10 terms
+  gen 5: deg 2, 10 terms
+  gen 6: deg 2, 10 terms
+  gen 7: deg 2, 10 terms
+  gen 8: deg 2, 10 terms
+  gen 9: deg 2, 10 terms
+  gen 10: deg 2, 10 terms
+  gen 11: deg 2, 10 terms
+  gen 12: deg 2, 10 terms

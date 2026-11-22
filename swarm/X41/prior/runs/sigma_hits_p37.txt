@@ -1,0 +1,6 @@
+sig_L11_st11_s0_1_19_p37: a=['a2v', 'a3v', 'a4v', 'a5v', 'a6v', 'a7v', 'a8v'], 22 cols, 88 eqs; 0.1s, maxrss 54564 kB: not unit: 28 basis elements, vdim None
+sig_L11_st11_ii_1_19_p37: a=['a2v', 'a3v', 'a4v', 'a5v', 'a6v', 'a7v'], 21 cols, 88 eqs; 0.1s, maxrss 54380 kB: [1]
+sig_L11_st11_s0_m1_m19_p37: a=['a2v', 'a3v', 'a4v', 'a5v', 'a6v', 'a7v', 'a8v'], 22 cols, 88 eqs; 0.1s, maxrss 54560 kB: not unit: 28 basis elements, vdim None
+sig_L11_st11_ii_m1_m19_p37: a=['a2v', 'a3v', 'a4v', 'a5v', 'a6v', 'a7v'], 21 cols, 88 eqs; 0.1s, maxrss 54312 kB: [1]
+sig_L11_st11_s0_1_18_p37: a=['a2v', 'a3v', 'a4v', 'a5v', 'a6v', 'a7v', 'a8v'], 22 cols, 88 eqs; 0.1s, maxrss 54380 kB: [1]
+sig_L11_st11_ii_1_18_p37: a=['a2v', 'a3v', 'a4v', 'a5v', 'a6v', 'a7v'], 21 cols, 88 eqs; 0.1s, maxrss 54576 kB: [1]

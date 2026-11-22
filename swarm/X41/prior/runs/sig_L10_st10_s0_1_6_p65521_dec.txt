@@ -1,0 +1,57 @@
+dim I = 1
+Sigma fibre (a-space): dim 1, degree 9, 15 generators
+  gen 1: deg 2, 10 terms
+  gen 2: deg 2, 10 terms
+  gen 3: deg 2, 10 terms
+  gen 4: deg 2, 10 terms
+  gen 5: deg 2, 10 terms
+  gen 6: deg 2, 10 terms
+  gen 7: deg 2, 10 terms
+  gen 8: deg 2, 10 terms
+  gen 9: deg 2, 10 terms
+  gen 10: deg 2, 10 terms
+  gen 11: deg 2, 10 terms
+  gen 12: deg 2, 10 terms
+minimal primes: 6
+  prime 1: dim 1, degree 1
+a6v+1345,
+a5v-11604,
+a4v-29840,
+a3v+12553,
+a2v+6735
+// ** redefining Q ()) + ", degree " + string(mult(Q))); if (size(string(Q)) < 600) { print(Q); } ) runs/sig_L10_st10_s0_1_6_p65521_dec.sing:70
+  prime 2: dim 1, degree 1
+a6v+2597,
+a5v+2943,
+a4v-8399,
+a3v+10667,
+a2v+21551
+// ** redefining Q ()) + ", degree " + string(mult(Q))); if (size(string(Q)) < 600) { print(Q); } ) runs/sig_L10_st10_s0_1_6_p65521_dec.sing:70
+  prime 3: dim 1, degree 1
+a6v+26764,
+a5v-1739,
+a4v+8677,
+a3v-26043,
+a2v+6181
+// ** redefining Q ()) + ", degree " + string(mult(Q))); if (size(string(Q)) < 600) { print(Q); } ) runs/sig_L10_st10_s0_1_6_p65521_dec.sing:70
+  prime 4: dim 1, degree 1
+a6v-17880,
+a5v-3472,
+a4v+134,
+a3v+4605,
+a2v-26337
+// ** redefining Q ()) + ", degree " + string(mult(Q))); if (size(string(Q)) < 600) { print(Q); } ) runs/sig_L10_st10_s0_1_6_p65521_dec.sing:70
+  prime 5: dim 1, degree 2
+a5v+5157*a6v-32503,
+a4v-13866*a6v+31750,
+a3v+28703*a6v+11944,
+a2v-26402*a6v-12869,
+a6v^2+12129*a6v+13758
+// ** redefining Q ()) + ", degree " + string(mult(Q))); if (size(string(Q)) < 600) { print(Q); } ) runs/sig_L10_st10_s0_1_6_p65521_dec.sing:70
+  prime 6: dim 1, degree 3
+a4v+11883*a5v+32175*a6v+17706,
+a3v+32407*a5v+31341*a6v+6087,
+a2v-10622*a5v-10225*a6v+18998,
+a6v^2-24861*a5v-24205*a6v-14184,
+a5v*a6v+17949*a5v-7970*a6v+7808,
+a5v^2+10925*a5v-12159*a6v+19332
