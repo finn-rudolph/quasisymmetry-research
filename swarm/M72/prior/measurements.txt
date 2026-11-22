@@ -1,0 +1,274 @@
+# M72 prior-art first test: raw outputs (copied from the scratch directory; times are the tools' own)
+# line l1: (h0, g0) = (1234 + 567t, 891 + 2345t); prime 2^31 - 1; M52 core f45b0a4a; chart72.py --ratio 1 --line 1234,567,891,2345 --p 2147483647
+
+## system hashes
+7d457079c820e098534245698884bd46bc4506b11d9f3e1641e35175ed995cf2  l1_B.json
+cae004eed4417d838e277ad285c4a9b51d61c43f90c22af7208df88b6477bc52  l1_AN.json
+d167f17e791fb5d5b1266a679f096c49605dd7c8c832601f6be85c97fb151144  l1_N.json
+ad6451dd88f590b39c9fcd90634dec7180fe7a29af507e2502146abb9d184540  l1_A.json
+1cc2c4a294f801ba31132b0ef8438b2d4951fcf69eee45e197024ac37625cc8f  l1_N5.json
+2c6b61aa35ff0736467331cf1186a6a85221a55b1c5b8c8f7e0b7e51b8e2ea07  q_l1_B.json
+9dacbc4d469c1a2de749b0bb664de36544afcdf47344c45b84f3b07a8c64b774  q_l1_N.json
+a7f766d62c00e4ece1cfe935909d8dae69b28b548e14ab3230342b0cddf932b0  diag.json
+a764b454cbd2ccfd498435c7e932cf47c7a8142d5337064f9cd13eb2c0b38583  hzero.json
+
+## supports (Singular lift at t0 = 288545019; ordering)
+-- supp_B.log
+[    0.6s] support point 0: t0 = 288545019, 1789 terms, LIFT ms 96, 0.4 s, 0.02 GB
+[    0.6s] support: 1789 unknowns, per cofactor [0, 0, 0, 0, 0, 16, 0, 0, 257, 91, 0, 0, 91, 16, 16, 0, 27, 91, 273, 4, 16, 91, 16, 784]
+-- supp_Bw.log
+[    0.4s] support point 0: t0 = 288545019, 1852 terms, LIFT ms 73, 0.2 s, 0.00 GB
+[    0.4s] support: 1852 unknowns, per cofactor [0, 0, 0, 0, 0, 16, 0, 0, 276, 0, 0, 0, 111, 16, 16, 0, 29, 111, 276, 4, 16, 111, 16, 854]
+-- supp_AN.log
+[   47.5s] support point 0: t0 = 288545019, 38881 terms, LIFT ms 42929, 47.1 s, 0.37 GB
+[   47.8s] support: 38881 unknowns, per cofactor [0, 0, 0, 0, 0, 515, 0, 0, 6711, 0, 515, 0, 1825, 515, 515, 0, 572, 1825, 6711, 515, 515, 1825, 515, 15807]
+-- supp_ANw.log
+[   22.1s] support point 0: t0 = 288545019, 19132 terms, LIFT ms 20471, 21.6 s, 0.20 GB
+[   22.2s] support: 19132 unknowns, per cofactor [0, 0, 0, 0, 0, 0, 0, 0, 2944, 0, 0, 0, 1444, 344, 344, 0, 577, 1444, 2944, 176, 344, 1444, 0, 7127]
+-- supp_ANw1.log
+[   15.0s] support point 0: t0 = 288545019, 15735 terms, LIFT ms 13862, 14.6 s, 0.16 GB
+[   15.1s] support: 15735 unknowns, per cofactor [0, 0, 0, 0, 0, 0, 0, 0, 2484, 0, 0, 0, 1200, 288, 288, 0, 477, 1200, 2484, 128, 288, 1200, 0, 5698]
+-- supp_Nw1.log
+[   12.2s] support point 0: t0 = 288545019, 13451 terms, LIFT ms 11051, 11.8 s, 0.14 GB
+[   12.3s] support: 13451 unknowns, per cofactor [0, 0, 0, 0, 0, 0, 0, 0, 1876, 0, 0, 0, 864, 222, 222, 0, 353, 864, 1876, 54, 222, 864, 0, 6034]
+-- supp_Aw1.log
+[   28.4s] support point 0: t0 = 288545019, 21269 terms, LIFT ms 26240, 27.7 s, 0.28 GB
+[   28.4s] support: 21269 unknowns, per cofactor [0, 0, 0, 2100, 263, 0, 0, 0, 0, 150, 0, 2100, 243, 263, 0, 375, 0, 3791, 150, 243, 2100, 263, 9228]
+-- sweepN1.txt
+l1_N wp(1,2,1,1,1,1) [   23.8s] support: 22189 unknowns, 
+      per cofactor [0, 0, 0, 0, 0, 275, 0, 0, 3274, 0, 217, 0, 977, 260, 275, 0, 407, 977, 3285, 217, 260, 985, 275, 10505]
+l1_N wp(3,6,1,1,3,1) [   12.3s] support: 17971 unknowns, 
+      per cofactor [0, 0, 0, 0, 0, 0, 0, 0, 2497, 0, 0, 0, 1119, 297, 297, 0, 451, 1119, 2497, 116, 297, 1119, 0, 8162]
+l1_N wp(2,4,1,1,2,4) [    2.6s] support: 5269 unknowns, 
+      per cofactor [0, 0, 0, 0, 0, 0, 0, 0, 915, 0, 0, 0, 455, 199, 199, 0, 306, 455, 915, 115, 199, 455, 0, 1056]
+l1_N wp(2,5,1,1,2,1) [   18.8s] support: 25685 unknowns, 
+      per cofactor [0, 0, 0, 0, 0, 0, 0, 0, 3758, 0, 0, 0, 1770, 319, 319, 0, 628, 1770, 3758, 54, 319, 1770, 0, 11220]
+-- sweepN2.txt
+l1_N wp(4,8,1,1,4,1) [   15.4s] support: 21597 unknowns, 
+      per cofactor [0, 0, 0, 0, 0, 0, 0, 0, 2959, 0, 0, 0, 1415, 386, 386, 0, 605, 1415, 2959, 185, 392, 1415, 0, 9480]
+l1_N wp(2,4,2,1,2,1) [   10.7s] support: 16081 unknowns, 
+      per cofactor [0, 0, 0, 0, 0, 234, 0, 0, 1906, 928, 0, 0, 918, 196, 244, 0, 514, 928, 2044, 48, 196, 918, 244, 6763]
+l1_N wp(2,4,1,2,2,1) [   24.0s] support: 26283 unknowns, 
+      per cofactor [0, 0, 0, 0, 1047, 159, 0, 1122, 3186, 1047, 97, 322, 1038, 151, 159, 0, 436, 1133, 3269, 97, 322, 1058, 159, 11481]
+l1_N dp [   30.4s] support: 27126 unknowns, 
+      per cofactor [0, 0, 0, 0, 0, 155, 0, 0, 3985, 0, 155, 0, 1411, 340, 340, 0, 472, 1411, 3986, 155, 340, 1416, 340, 12620]
+-- sweepN3.txt
+l1_N wp(2,4,1,1,2,8) [    1.6s] support: 1767 unknowns, 
+      per cofactor [0, 0, 0, 0, 0, 0, 0, 0, 390, 0, 0, 0, 189, 81, 81, 0, 127, 189, 390, 50, 81, 189, 0, 0]
+l1_N wp(2,4,1,1,2,16) [    1.6s] support: 1767 unknowns, 
+      per cofactor [0, 0, 0, 0, 0, 0, 0, 0, 390, 0, 0, 0, 189, 81, 81, 0, 127, 189, 390, 50, 81, 189, 0, 0]
+l1_N wp(1,2,1,1,1,4) [    3.4s] support: 5269 unknowns, 
+      per cofactor [0, 0, 0, 0, 0, 0, 0, 0, 1018, 0, 0, 0, 536, 241, 241, 0, 360, 536, 1018, 81, 241, 536, 0, 461]
+l1_N wp(2,4,1,1,2,6) [    1.6s] support: 2547 unknowns, 
+      per cofactor [0, 0, 0, 0, 0, 0, 0, 0, 513, 0, 0, 0, 246, 106, 106, 0, 165, 246, 513, 68, 106, 246, 0, 232]
+-- sweepN4.txt
+l1_N wp(1,2,1,1,1,8) [    3.0s] support: 4329 unknowns, 
+      per cofactor [0, 0, 0, 0, 0, 0, 0, 0, 908, 0, 0, 0, 484, 219, 219, 0, 333, 484, 908, 71, 219, 484, 0, 0]
+l1_N wp(3,6,1,1,3,12) [    1.4s] support: 2310 unknowns, 
+      per cofactor [0, 0, 0, 0, 0, 0, 0, 0, 527, 0, 0, 0, 245, 97, 97, 0, 165, 245, 527, 65, 97, 245, 0, 0]
+l1_N wp(2,5,1,1,2,8) [    1.6s] support: 2060 unknowns, 
+      per cofactor [0, 0, 0, 0, 0, 0, 0, 0, 443, 0, 0, 0, 225, 99, 99, 0, 147, 225, 443, 55, 99, 225, 0, 0]
+l1_N wp(1,1,1,1,1,8) [    3.6s] support: 3954 unknowns, 
+      per cofactor [0, 0, 0, 0, 0, 178, 0, 0, 736, 0, 0, 0, 387, 178, 178, 0, 269, 387, 736, 68, 178, 387, 178, 94]
+-- sweepN5.txt
+l1_N wp(4,8,2,2,4,16) [    1.6s] support: 1767 unknowns, 
+      per cofactor [0, 0, 0, 0, 0, 0, 0, 0, 390, 0, 0, 0, 189, 81, 81, 0, 127, 189, 390, 50, 81, 189, 0, 0]
+l1_N wp(2,4,2,1,2,8) [    2.0s] support: 3457 unknowns, 
+      per cofactor [0, 0, 0, 0, 0, 0, 0, 0, 670, 0, 0, 0, 348, 152, 152, 0, 251, 348, 670, 110, 152, 348, 0, 256]
+l1_N wp(2,4,1,2,2,8) [    2.6s] support: 2706 unknowns, 
+      per cofactor [0, 0, 0, 0, 0, 0, 0, 0, 574, 0, 0, 0, 270, 104, 104, 0, 177, 270, 574, 60, 104, 270, 0, 199]
+l1_N wp(3,5,1,1,2,8) [    1.8s] support: 2834 unknowns, 
+      per cofactor [0, 0, 0, 0, 0, 0, 0, 0, 640, 0, 0, 0, 320, 127, 127, 0, 173, 320, 640, 31, 136, 320, 0, 0]
+-- sweepAN3.txt
+l1_AN wp(2,4,1,1,2,4) [    1.8s] support: 2133 unknowns, 
+      per cofactor [0, 0, 0, 0, 0, 0, 0, 0, 434, 0, 0, 0, 201, 81, 81, 0, 127, 201, 434, 50, 81, 201, 0, 242]
+l1_AN wp(2,4,1,1,2,8) [    1.6s] support: 1767 unknowns, 
+      per cofactor [0, 0, 0, 0, 0, 0, 0, 0, 390, 0, 0, 0, 189, 81, 81, 0, 127, 189, 390, 50, 81, 189, 0, 0]
+l1_AN wp(2,4,1,1,2,16) [    1.6s] support: 1767 unknowns, 
+      per cofactor [0, 0, 0, 0, 0, 0, 0, 0, 390, 0, 0, 0, 189, 81, 81, 0, 127, 189, 390, 50, 81, 189, 0, 0]
+-- sweepB3.txt
+l1_B wp(2,4,1,2,4) [    0.4s] support: 451 unknowns, 
+      per cofactor [0, 0, 0, 0, 0, 0, 0, 0, 91, 0, 0, 0, 41, 15, 15, 0, 27, 41, 91, 11, 15, 41, 0, 63]
+l1_B wp(2,4,1,2,8) [    0.4s] support: 330 unknowns, 
+      per cofactor [0, 0, 0, 0, 0, 0, 0, 0, 73, 0, 0, 0, 35, 14, 14, 0, 26, 35, 73, 11, 14, 35, 0, 0]
+l1_B wp(1,1,1,1,4) [    0.4s] support: 469 unknowns, 
+      per cofactor [0, 0, 0, 0, 0, 0, 0, 0, 108, 0, 0, 0, 53, 19, 19, 0, 30, 53, 108, 7, 19, 53, 0, 0]
+l1_B wp(1,1,1,1,8) [    0.4s] support: 469 unknowns, 
+      per cofactor [0, 0, 0, 0, 0, 0, 0, 0, 108, 0, 0, 0, 53, 19, 19, 0, 30, 53, 108, 7, 19, 53, 0, 0]
+-- diag (X37 first chart on 8h0 + g0 = 0, t = h0; dp, then wp(1,1,1,1,1,1,8))
+[  140.9s] support point 0: t0 = 288545019, 52156 terms, LIFT ms 132018, 140.7 s, 0.57 GB
+[  141.2s] support: 52156 unknowns, per cofactor [0, 688, 0, 7880, 0, 884, 0, 137, 0, 264, 2293, 137, 137, 264, 0, 7896, 0, 884, 264, 2388, 2388, 25652]
+[   40.9s] support point 0: t0 = 288545019, 110749 terms, LIFT ms 19126, 40.5 s, 0.34 GB
+[   41.8s] support: 110749 unknowns, per cofactor [0, 8207, 0, 23386, 0, 0, 0, 0, 0, 0, 11770, 4153, 2452, 0, 0, 23386, 14, 4153, 4153, 11770, 11770, 5535]
+-- hzero (X37 first chart on h0 = 0, t = g0; dp)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: lift failed at t0 = 288545019 (rc -9, RSS 2.80 GB): ['']
+
+## structs and series
+[    3.5s] struct: order degasc_rev, 1789 unknowns, 1267 equations, rank 1252, square system 1252 x 1252, t-degree of entries <= 28
+[   43.0s] series: prime 0 (2147483647), t0 = 1181024430, 6000 coefficients, n = 1252, nnz(B) = 931084
+[   45.0s] series: prime 0 (2147483647), t0 = 1181024430, 6000 coefficients, n = 1252, nnz(B) = 952336
+[   10.0s] struct: order degasc, 2133 unknowns, 2038 equations, rank 1817, square system 1817 x 1817, t-degree of entries <= 25
+[  159.1s] series: prime 0 (2147483647), t0 = 1181024430, 6000 coefficients, n = 1817, nnz(B) = 4269900
+[   10.3s] struct: order degasc, 1915 unknowns, 1770 equations, rank 1642, square system 1642 x 1642, t-degree of entries <= 25
+[  263.0s] series: prime 0 (2147483647), t0 = 1181024430, 6500 coefficients, n = 1642, nnz(B) = 4463325
+[    8.0s] struct: order nat, 1767 unknowns, 1658 equations, rank 1503, square system 1503 x 1503, t-degree of entries <= 25
+[  163.6s] series: prime 0 (2147483647), t0 = 1181024430, 6500 coefficients, n = 1503, nnz(B) = 3887425
+[    9.7s] struct: order degasc_r1, 1767 unknowns, 1658 equations, rank 1503, square system 1503 x 1503, t-degree of entries <= 25
+[  189.4s] series: prime 0 (2147483647), t0 = 1181024430, 6500 coefficients, n = 1503, nnz(B) = 4107625
+[    0.4s] struct: order nat, 330 unknowns, 297 equations, rank 264, square system 264 x 264, t-degree of entries <= 28
+[    4.3s] series: prime 0 (2147483647), t0 = 1181024430, 3000 coefficients, n = 264, nnz(B) = 318164
+[    0.5s] struct: order degasc_r1, 330 unknowns, 297 equations, rank 264, square system 264 x 264, t-degree of entries <= 28
+[    4.7s] series: prime 0 (2147483647), t0 = 1181024430, 3000 coefficients, n = 264, nnz(B) = 350140
+[   33.6s] struct: order degasc, 3954 unknowns, 2988 equations, rank 2721, square system 2721 x 2721, t-degree of entries <= 25
+[  438.0s] series: prime 0 (2147483647), t0 = 1181024430, 7000 coefficients, n = 2721, nnz(B) = 9099000
+[  138.8s] series: prime 0 (2147483647), t0 = 1181024430, 6000 coefficients, n = 1503, nnz(B) = 4087825
+[  138.8s] series: prime 0 (2147483647), t0 = 1181024430, 6000 coefficients, n = 1503, nnz(B) = 4101275
+[    4.9s] series: prime 0 (2147483647), t0 = 1181024430, 3000 coefficients, n = 264, nnz(B) = 349020
+[    4.9s] series: prime 0 (2147483647), t0 = 1181024430, 3000 coefficients, n = 264, nnz(B) = 348768
+
+## Pade degrees and factor degrees of D(t) mod p
+-- padeB_degasc
+P 2147483647 N 6000 n 1252 seed 5: deg num 919, deg den 919, certain True
+P 2147483647 N 6000 n 1252 seed 6: deg num 919, deg den 919, certain True
+D(t): degree 919; factor degrees (deg, mult): [(1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 3), (1, 5), (1, 9), (1, 12), (1, 14), (2, 1), (3, 1), (3, 1), (5, 1), (7, 1), (9, 1), (12, 1), (14, 1), (15, 1), (26, 1), (33, 1), (111, 1), (125, 1), (129, 1), (140, 1), (234, 1)]
+F_P roots of D: [140135615, 149532426, 195064577, 255956182, 441127304, 605688270, 1223798915, 1335194523, 2003293434, 2006395061, 2054550242, 2061347112, 2123305343]
+guard root h0 = 0 at t = 140135615: D(t) = 0
+guard root g0 = 0 at t = 1335194523: D(t) = 0
+-- padeB_degasc_rev
+P 2147483647 N 6000 n 1252 seed 5: deg num 870, deg den 870, certain True
+P 2147483647 N 6000 n 1252 seed 6: deg num 870, deg den 870, certain True
+D(t): degree 870; factor degrees (deg, mult): [(1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 2), (1, 3), (1, 3), (1, 5), (1, 6), (1, 13), (1, 14), (2, 1), (2, 1), (3, 1), (3, 1), (3, 1), (3, 1), (7, 1), (9, 1), (12, 1), (19, 1), (21, 1), (22, 1), (50, 1), (55, 1), (219, 1), (387, 1)]
+F_P roots of D: [140135615, 182935524, 195064577, 441127304, 605688270, 811121117, 811800400, 990812420, 1335194523, 1402881823, 1482664905, 2003293434, 2006395061, 2064941681]
+guard root h0 = 0 at t = 140135615: D(t) = 0
+guard root g0 = 0 at t = 1335194523: D(t) = 0
+-- padeBz_degasc
+P 2147483647 N 3000 n 264 seed 5: deg num 632, deg den 647, certain True
+P 2147483647 N 3000 n 264 seed 6: deg num 632, deg den 647, certain True
+D(t): degree 647; factor degrees (deg, mult): [(1, 1), (1, 1), (1, 1), (1, 2), (1, 9), (1, 9), (2, 1), (2, 1), (2, 1), (3, 1), (7, 1), (54, 1), (87, 1), (467, 1)]
+F_P roots of D: [140135615, 195064577, 537936391, 605688270, 1335194523, 2006395061]
+guard root h0 = 0 at t = 140135615: D(t) = 0
+guard root g0 = 0 at t = 1335194523: D(t) = 0
+-- padeBz_degasc_rev
+P 2147483647 N 3000 n 264 seed 5: deg num 646, deg den 661, certain True
+P 2147483647 N 3000 n 264 seed 6: deg num 646, deg den 661, certain True
+D(t): degree 661; factor degrees (deg, mult): [(1, 1), (1, 1), (1, 1), (1, 2), (1, 9), (1, 9), (2, 1), (3, 1), (15, 1), (30, 1), (588, 1)]
+F_P roots of D: [140135615, 195064577, 584074861, 605688270, 1335194523, 1518658095]
+guard root h0 = 0 at t = 140135615: D(t) = 0
+guard root g0 = 0 at t = 1335194523: D(t) = 0
+-- padeNz_degasc
+P 2147483647 N 6000 n 1503 seed 5: deg num 2635, deg den 2648, certain True
+P 2147483647 N 6000 n 1503 seed 6: deg num 2635, deg den 2648, certain True
+D(t): degree 2648; factor degrees (deg, mult): [(1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 3), (1, 6), (1, 9), (1, 10), (2, 1), (2, 1), (2, 1), (2, 1), (2, 1), (2, 2), (3, 1), (3, 1), (7, 1), (8, 1), (43, 1), (652, 1), (778, 1), (1102, 1)]
+F_P roots of D: [140135615, 152236508, 195064577, 359272273, 605688270, 623963611, 720873441, 1237214356, 1335194523, 1427534703, 1441547562, 1892632707, 2061347112, 2074256933]
+guard root h0 = 0 at t = 140135615: D(t) = 0
+guard root g0 = 0 at t = 1335194523: D(t) = 0
+-- padeNz_degasc_rev
+P 2147483647 N 6000 n 1503 seed 5: deg num 2710, deg den 2723, certain True
+P 2147483647 N 6000 n 1503 seed 6: deg num 2710, deg den 2723, certain True
+D(t): degree 2723; factor degrees (deg, mult): [(1, 1), (1, 1), (1, 1), (1, 3), (1, 3), (1, 3), (1, 4), (1, 7), (1, 10), (1, 11), (2, 1), (2, 3), (3, 1), (4, 1), (5, 1), (5, 1), (6, 1), (8, 1), (11, 1), (13, 1), (15, 1), (87, 1), (114, 1), (421, 1), (621, 1), (1358, 1)]
+F_P roots of D: [140135615, 195064577, 420185136, 436397741, 605688270, 1335194523, 1466527464, 1555839111, 1773874326, 2061347112]
+guard root h0 = 0 at t = 140135615: D(t) = 0
+guard root g0 = 0 at t = 1335194523: D(t) = 0
+-- padeAN4_degasc
+P 2147483647 N 6000 n 1817 seed 5: deg num 2635, deg den 2648, certain True
+P 2147483647 N 6000 n 1817 seed 6: deg num 2635, deg den 2648, certain True
+D(t): degree 2648; factor degrees (deg, mult): [(1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 3), (1, 6), (1, 9), (1, 10), (2, 1), (2, 1), (2, 1), (2, 1), (2, 1), (2, 2), (3, 1), (3, 1), (7, 1), (8, 1), (43, 1), (652, 1), (778, 1), (1102, 1)]
+F_P roots of D: [140135615, 152236508, 195064577, 359272273, 605688270, 623963611, 720873441, 1237214356, 1335194523, 1427534703, 1441547562, 1892632707, 2061347112, 2074256933]
+guard root h0 = 0 at t = 140135615: D(t) = 0
+guard root g0 = 0 at t = 1335194523: D(t) = 0
+-- pade serBz_nat
+P 2147483647 N 3000 n 264 seed 5: deg num 814, deg den 829, certain True
+P 2147483647 N 3000 n 264 seed 6: deg num 814, deg den 829, certain True
+D(t): degree 829; factor degrees (deg, mult): [(1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 3), (1, 3), (1, 3), (1, 3), (1, 14), (1, 17), (2, 1), (3, 1), (4, 1), (4, 3), (4, 3), (5, 1), (6, 3), (6, 3), (12, 3), (30, 1), (41, 1), (70, 1), (111, 1), (112, 1), (118, 1), (189, 1)]
+-- pade serBz_degasc_r1
+P 2147483647 N 3000 n 264 seed 5: deg num 616, deg den 631, certain True
+P 2147483647 N 3000 n 264 seed 6: deg num 616, deg den 631, certain True
+D(t): degree 631; factor degrees (deg, mult): [(1, 1), (1, 1), (1, 2), (1, 9), (1, 9), (2, 1), (3, 1), (45, 1), (559, 1)]
+-- pade serNz_nat
+P 2147483647 N 6500 n 1503 seed 5: deg num 3255, deg den 3244, certain False
+P 2147483647 N 6500 n 1503 seed 6: deg num 3255, deg den 3244, certain False
+-- pade serNz_degasc_r1
+P 2147483647 N 6500 n 1503 seed 5: deg num 2782, deg den 2795, certain True
+P 2147483647 N 6500 n 1503 seed 6: deg num 2782, deg den 2795, certain True
+D(t): degree 2795; factor degrees (deg, mult): [(1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 3), (1, 6), (1, 9), (1, 9), (2, 1), (2, 1), (2, 1), (3, 1), (3, 1), (7, 1), (8, 1), (8, 1), (11, 1), (45, 1), (138, 1), (144, 1), (268, 1), (412, 1), (698, 1), (1008, 1)]
+-- pade serN5_degasc
+P 2147483647 N 6500 n 1642 seed 5: deg num 2648, deg den 2661, certain True
+P 2147483647 N 6500 n 1642 seed 6: deg num 2648, deg den 2661, certain True
+D(t): degree 2661; factor degrees (deg, mult): [(1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 4), (1, 6), (1, 10), (1, 10), (2, 1), (2, 1), (2, 1), (2, 1), (2, 2), (3, 1), (3, 1), (3, 1), (4, 1), (4, 1), (4, 1), (7, 1), (12, 1), (14, 1), (31, 1), (65, 1), (78, 1), (99, 1), (558, 1), (711, 1), (1010, 1)]
+-- pade serNbig_degasc
+P 2147483647 N 7000 n 2721 seed 5: deg num 3248, deg den 3261, certain True
+P 2147483647 N 7000 n 2721 seed 6: deg num 3248, deg den 3261, certain True
+D(t): degree 3261; factor degrees (deg, mult): [(1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 2), (1, 5), (1, 7), (1, 10), (1, 15), (2, 1), (2, 1), (2, 2), (8, 1), (8, 1), (14, 1), (47, 1), (91, 1), (393, 1), (552, 1), (885, 1), (1208, 1)]
+-- pade qserB_degasc
+P 2147483647 N 3000 n 264 seed 5: deg num 632, deg den 647, certain True
+P 2147483647 N 3000 n 264 seed 6: deg num 632, deg den 647, certain True
+D(t): degree 647; factor degrees (deg, mult): [(1, 1), (1, 1), (1, 1), (1, 2), (1, 9), (1, 9), (2, 1), (2, 1), (2, 1), (3, 1), (7, 1), (54, 1), (87, 1), (467, 1)]
+
+## gcds of D(t) (same line, same prime)
+-- D_B_degasc vs D_B_degasc_rev
+deg D1 919, deg D2 870, deg gcd 42
+gcd factors (deg, mult): [(1, 1), (1, 1), (1, 1), (1, 5), (1, 5), (1, 12), (1, 14), (3, 1)]
+F_P roots of gcd: [140135615, 195064577, 441127304, 605688270, 1335194523, 2003293434, 2006395061]
+-- D_Bz_degasc vs D_Bz_degasc_rev
+deg D1 647, deg D2 661, deg gcd 21
+gcd factors (deg, mult): [(1, 1), (1, 2), (1, 9), (1, 9)]
+F_P roots of gcd: [140135615, 195064577, 605688270, 1335194523]
+-- D_Nz_degasc vs D_Nz_degasc_rev
+deg D1 2648, deg D2 2723, deg gcd 29
+gcd factors (deg, mult): [(1, 1), (1, 3), (1, 6), (1, 9), (1, 10)]
+F_P roots of gcd: [140135615, 195064577, 605688270, 1335194523, 2061347112]
+-- D_B_degasc vs D_Bz_degasc
+deg D1 919, deg D2 647, deg gcd 25
+gcd factors (deg, mult): [(1, 1), (1, 1), (1, 2), (1, 9), (1, 9), (3, 1)]
+F_P roots of gcd: [140135615, 195064577, 605688270, 1335194523, 2006395061]
+-- D_Bz_degasc vs D_Nz_degasc
+deg D1 647, deg D2 2648, deg gcd 18
+gcd factors (deg, mult): [(1, 1), (1, 2), (1, 6), (1, 9)]
+F_P roots of gcd: [140135615, 195064577, 605688270, 1335194523]
+-- D_AN4_degasc vs D_Nz_degasc
+deg D1 2648, deg D2 2648, deg gcd 2648
+gcd factors (deg, mult): [(1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 3), (1, 6), (1, 9), (1, 10), (2, 1), (2, 1), (2, 1), (2, 1), (2, 1), (2, 2), (3, 1), (3, 1), (7, 1), (8, 1), (43, 1), (652, 1), (778, 1), (1102, 1)]
+F_P roots of gcd: [140135615, 152236508, 195064577, 359272273, 605688270, 623963611, 720873441, 1237214356, 1335194523, 1427534703, 1441547562, 1892632707, 2061347112, 2074256933]
+-- D_Nbig vs D_Nz_degasc
+deg D1 3261, deg D2 2648, deg gcd 34
+gcd factors (deg, mult): [(1, 1), (1, 1), (1, 1), (1, 1), (1, 3), (1, 6), (1, 9), (1, 10), (2, 1)]
+F_P roots of gcd: [140135615, 195064577, 359272273, 605688270, 623963611, 1335194523, 1892632707, 2061347112]
+-- D_qB_degasc vs D_Bz_degasc
+deg D1 647, deg D2 647, deg gcd 647
+gcd factors (deg, mult): [(1, 1), (1, 1), (1, 1), (1, 2), (1, 9), (1, 9), (2, 1), (2, 1), (2, 1), (3, 1), (7, 1), (54, 1), (87, 1), (467, 1)]
+F_P roots of gcd: [140135615, 195064577, 537936391, 605688270, 1335194523, 2006395061]
+-- chart B zt-free, gcd of four orders (degasc, degasc_rev, nat, degasc_r1): 20 [(1, 1), (1, 1), (1, 9), (1, 9)]
+-- chart N zt-free, gcd of three orders (degasc, degasc_rev, degasc_r1): 28 [(1, 1), (1, 3), (1, 6), (1, 9), (1, 9)]
+   root t=140135615: h0=0 g0=53020075; g0 - 2h0 = 53020075, g0 - 20h0 = 53020075, 8h0 + g0 = 53020075
+   root t=195064577: h0=1079950396 g0=12417145; g0 - 2h0 = 0, g0 - 20h0 = 2035729342, 8h0 + g0 = 62085725
+   root t=605688270: h0=1975350451 g0=852303374; g0 - 2h0 = 1196569766, g0 - 20h0 = 0, 8h0 + g0 = 1622721453
+   root t=1335194523: h0=1141052031 g0=0; g0 - 2h0 = 2012863232, g0 - 20h0 = 801279497, 8h0 + g0 = 538481660
+   root t=2061347112: h0=552709770 g0=2020772781; g0 - 2h0 = 915353241, g0 - 20h0 = 1703995616, 8h0 + g0 = 0
+
+## exact canonical solution at points (heights72.py; chart over Q from chartq72.py; struct from l1)
+-- N at 3_0_5_0
+n 1503, matrix entries <= 89 bits, non-zero unknowns 1394; common denominator 14806 bits, largest numerator 14798 bits; 9.0 s
+-- B at 3_0_5_0 (E0 forced to c4)
+n 264, matrix entries <= 86 bits, non-zero unknowns 226; common denominator 3054 bits, largest numerator 3035 bits; 0.1 s
+-- N at 2_0_m3_0
+n 1503, matrix entries <= 83 bits, non-zero unknowns 1394; common denominator 13899 bits, largest numerator 13886 bits; 8.6 s
+-- B at 2_0_m3_0 (E0 forced to c4)
+n 264, matrix entries <= 79 bits, non-zero unknowns 226; common denominator 2713 bits, largest numerator 2708 bits; 0.1 s
+-- N at m3_0_7_0
+n 1503, matrix entries <= 99 bits, non-zero unknowns 1394; common denominator 16506 bits, largest numerator 16499 bits; 11.5 s
+-- B at m3_0_7_0 (E0 forced to c4)
+n 264, matrix entries <= 103 bits, non-zero unknowns 226; common denominator 3471 bits, largest numerator 3450 bits; 0.1 s
+
+## point tests, rows only (no inverse row), Singular std mod 2^31 - 1 (ptsing72.py)
+sl_N_0_1_0_2.json t0=3 inv=0: DIM -1 VDIM 0 rc=0 0.4s 0.02GB 
+sl_N_0_1_0_20.json t0=3 inv=0: DIM -1 VDIM 0 rc=0 0.4s 0.02GB 
+sl_B_0_1_0_2.json t0=3 inv=0: DIM -1 VDIM 0 rc=0 0.2s 0.00GB 
+l1_N.json t0=5 inv=0: DIM -1 VDIM 0 rc=0 0.4s 0.02GB 
+l1_B.json t0=5 inv=0: DIM -1 VDIM 0 rc=0 0.2s 0.00GB 
+
+## stage-11 split core (core72.py 11 nr2) under ulimit -v 3 GB
+  pass 9: elim nr4 (stage 7, pivot 192*h0*g0), 80 polys, max terms 47224, 120.7s, RSS 837 MB
+FLINT exception (General error):
+    Unable to allocate memory (17501029).
+timeout: the monitored command dumped core
