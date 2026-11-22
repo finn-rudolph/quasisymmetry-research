@@ -1,4 +1,4 @@
-# Last updated 2026-11-22 18:11 by X41 (Codex), structural assistant
+# Last updated 2026-11-22 18:17 by X41 (Codex), structural assistant
 """Exact common-factor analysis of conditional h=0 stage11; no solver."""
 import gzip,json,subprocess,time,resource
 from pathlib import Path

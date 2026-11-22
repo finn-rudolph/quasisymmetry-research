@@ -1,4 +1,4 @@
-# Last updated 2026-11-22 17:44 by X41 (Codex), structural assistant
+# Last updated 2026-11-22 18:17 by X41 (Codex), structural assistant
 """Light exact conditional F/G and H1/H2 specialization at g=2h; no GB."""
 import argparse,gzip,json,subprocess,time,resource
 from pathlib import Path

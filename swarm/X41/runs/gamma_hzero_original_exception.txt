@@ -1,0 +1,23 @@
+EUCLID remaining degrees 4 3 seconds 0.003 rss 33900
+EUCLID remaining degrees 3 2 seconds 0.004 rss 33900
+EUCLID remaining degrees 2 1 seconds 0.011 rss 33900
+EUCLID remaining degrees 1 -1 seconds 0.062 rss 33900
+COMMON b,c ROOT A0 terms 15
+EUCLID remaining degrees 8 7 seconds 0.155 rss 34380
+EUCLID remaining degrees 7 6 seconds 0.575 rss 35340
+EUCLID remaining degrees 6 5 seconds 2.162 rss 37740
+EUCLID remaining degrees 5 4 seconds 6.056 rss 41260
+EUCLID remaining degrees 4 3 seconds 14.227 rss 46508
+EUCLID remaining degrees 3 2 seconds 28.436 rss 54060
+EUCLID remaining degrees 2 -1 seconds 46.713 rss 62328
+EUCLID remaining degrees 8 2 seconds 50.938 rss 62968
+EUCLID remaining degrees 2 -1 seconds 50.957 rss 62968
+THREE A POLYS gcd=(A-A0)^2 verified
+EUCLID remaining degrees 3 2 seconds 51.195 rss 62968
+EUCLID remaining degrees 2 1 seconds 51.199 rss 62968
+EUCLID remaining degrees 1 0 seconds 51.231 rss 62968
+EUCLID remaining degrees 0 -1 seconds 51.323 rss 62968
+EUCLID remaining degrees 3 0 seconds 51.361 rss 62968
+EUCLID remaining degrees 0 -1 seconds 51.362 rss 62968
+VERTICAL G,H1,H2 gcd degree 0 value 1
+DONE bytes 421 seconds 54.13 rss 80200

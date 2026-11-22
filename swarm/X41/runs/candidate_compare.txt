@@ -1,0 +1,4 @@
+COMPARE D[0,0,7] factor 1/960*h0^2*g0^2 h0Rterms 124 individual_gcd_X_degree 0
+COMPARE D[6,0,1] factor 1/960*h0^2*g0^2 h0Rterms 124 individual_gcd_X_degree 0
+H0_COMMON_GCD g0 Xdegree 0
+DONE candidate_compare.json bytes 70823 seconds 0.086

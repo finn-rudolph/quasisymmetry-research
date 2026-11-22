@@ -1,4 +1,4 @@
-Last updated 2026-11-22 17:52 by X41 (Codex), structural assistant
+Last updated 2026-11-22 18:16 by X41 (Codex), structural assistant
 
 # The conditional family on g=2h and global four-core descent
 
@@ -88,3 +88,5 @@ The checked graph identities show that every residual other than F,G,H1,H2 has z
     I_all=(F,G,H_D[0,0,7],H_D[6,0,1])
 
 holds in Q[h,g,1/g,X,Y], with no h, ratio-line, 6h+g or E41 exclusions. This is an equality of the conditional polynomial ideals. Extending the actual original-J forward maps, and proving necessity of the low-normal formulas in the full incidence, remain separate issues.
+
+Subsequent original-map audit: these H1,H2 are the legacy reduced residuals. The directly reconstructed original-J remainders satisfy [H_old]=(h^2/960)*[H_new] in the F/G quotient. Thus the legacy ideal equality remains correct but has a spurious component at h=0; it must not be interpreted as an original-J equivalence there. `guard_hzero.md` proves emptiness for the NEW original-forward remainders at h=0, including every graph-degenerate fibre. On the present g=2h,h!=0 line the h^2 factor is a unit, so the emptiness conclusion is unaffected.

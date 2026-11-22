@@ -1,0 +1,27 @@
+EUCLID remaining degrees 4 3 seconds 0.002 rss 33532
+EUCLID remaining degrees 3 2 seconds 0.004 rss 33532
+EUCLID remaining degrees 2 1 seconds 0.01 rss 33532
+EUCLID remaining degrees 1 -1 seconds 0.058 rss 33852
+COMMON b,c ROOT A0 terms 15
+EUCLID remaining degrees 8 7 seconds 0.148 rss 34172
+EUCLID remaining degrees 7 6 seconds 0.533 rss 35292
+EUCLID remaining degrees 6 5 seconds 2.019 rss 37532
+EUCLID remaining degrees 5 4 seconds 5.683 rss 41372
+EUCLID remaining degrees 4 3 seconds 13.403 rss 46204
+EUCLID remaining degrees 3 2 seconds 26.722 rss 54104
+EUCLID remaining degrees 2 -1 seconds 44.706 rss 62076
+EUCLID remaining degrees 8 2 seconds 48.932 rss 62716
+EUCLID remaining degrees 2 -1 seconds 48.954 rss 62716
+THREE A POLYS gcd=(A-A0)^2 verified
+EUCLID remaining degrees 3 2 seconds 49.215 rss 62716
+EUCLID remaining degrees 2 1 seconds 49.218 rss 62716
+EUCLID remaining degrees 1 0 seconds 49.248 rss 62716
+EUCLID remaining degrees 0 -1 seconds 49.34 rss 62716
+EUCLID remaining degrees 3 0 seconds 49.378 rss 62716
+EUCLID remaining degrees 0 -1 seconds 49.379 rss 62716
+VERTICAL G,H1,H2 gcd degree 0 value 1
+Traceback (most recent call last):
+  File "/home/d92/Code/mhd/swarm/X41/gamma_minus6_exception.py", line 110, in <module>
+    assert len(payload)<2000000,len(payload)
+           ^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2842411

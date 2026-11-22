@@ -1,4 +1,4 @@
-# Last updated 2026-11-22 17:25 by X41 (Codex)
+# Last updated 2026-11-22 18:18 by X41 (Codex)
 """Certified generic-fibre GB from the unconditional five-variable reduction.
 
 No run without parent authorization. Invoke local Python through swarm/sw run.
@@ -82,7 +82,7 @@ def restore(rec,folder):
     return target
 
 
-def input_parts(base,polys,stamp):
+def input_parts(base,polys,stamp,expression_limit=500000):
     """Small executable source pieces, including if one row exceeds 2MB."""
     pieces=[];chunk=[];size=0
     def flush():
@@ -98,10 +98,10 @@ def input_parts(base,polys,stamp):
         assert ''.join(terms)==p.replace(' ','')
         lines=[f'I[{i}]=0;'];expression=''
         for term in terms:
-            if len(expression)+len(term)>500000:
-                lines.append(f'I[{i}]=I[{i}]+('+expression+');');expression=''
+            if expression and len(expression)+len(term)>expression_limit:
+                lines.append(f'I[{i}]=I[{i}]+('+expression.lstrip('+')+');');expression=''
             expression+=term
-        if expression:lines.append(f'I[{i}]=I[{i}]+('+expression+');')
+        if expression:lines.append(f'I[{i}]=I[{i}]+('+expression.lstrip('+')+');')
         for line in lines:
             if size+len(line)+1>LIMIT-100:flush()
             chunk.append(line);size+=len(line)+1

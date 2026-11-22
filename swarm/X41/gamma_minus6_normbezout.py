@@ -1,13 +1,14 @@
-# Last updated 2026-11-22 17:29 by X41 (Codex), structural assistant
+# Last updated 2026-11-22 18:17 by X41 (Codex), structural assistant
 """Exact univariate Bezout witness for the two degree104 line norms."""
 import argparse,gzip,json,subprocess,time,resource,hashlib
 from pathlib import Path
 from flint import fmpq_mpoly_ctx,fmpq_poly,Ordering
 from affine_reduce import parse
 H=Path(__file__).resolve().parent
-ap=argparse.ArgumentParser();ap.add_argument('--ratio2',action='store_true');args=ap.parse_args()
-source='guard_ratio2' if args.ratio2 else 'gamma_minus6'
-tag='gamma_ratio2_normbezout' if args.ratio2 else 'gamma_minus6_normbezout'
+ap=argparse.ArgumentParser();ap.add_argument('--ratio2',action='store_true');ap.add_argument('--hzero-original',action='store_true');args=ap.parse_args()
+assert not (args.ratio2 and args.hzero_original)
+source='guard_hzero_original' if args.hzero_original else ('guard_ratio2' if args.ratio2 else 'gamma_minus6')
+tag='gamma_hzero_original_normbezout' if args.hzero_original else ('gamma_ratio2_normbezout' if args.ratio2 else 'gamma_minus6_normbezout')
 d=json.loads(gzip.decompress((H/'runs'/(source+'.json.gz')).read_bytes()))
 c=fmpq_mpoly_ctx.get(d['names'],ordering=Ordering.lex);start=time.time()
 def univ(s):
@@ -16,7 +17,7 @@ def univ(s):
     for mon,co in p.to_dict().items():values[mon[2]]=co
     return fmpq_poly(values)
 N=[univ(r['norm']) for r in d['rows']]
-C=univ(d['norm_gcd']) if args.ratio2 else univ(d['graph_Q8'])**6
+C=univ(d['norm_gcd']) if (args.ratio2 or args.hzero_original) else univ(d['graph_Q8'])**6
 q0,r0=divmod(N[0],C);q1,r1=divmod(N[1],C);assert not r0 and not r1
 g,s,t=q0.xgcd(q1);assert g==1 and s*q0+t*q1==1
 assert s*N[0]+t*N[1]==C

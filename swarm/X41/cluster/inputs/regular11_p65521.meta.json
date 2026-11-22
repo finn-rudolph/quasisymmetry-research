@@ -1,0 +1,31 @@
+{
+  "updated": "2026-11-22 18:19 by X41 (Codex)",
+  "p": 65521,
+  "stage": 11,
+  "point": null,
+  "variables": [
+    "zinv",
+    "a2v",
+    "a3v",
+    "h0",
+    "g0"
+  ],
+  "input_sha256": "037edb22cbaa2f8bfca64fa20321e65f1406b25df9520ef1c62df34bfb9ba113",
+  "rows": 5,
+  "source_labels": [
+    "F",
+    "G",
+    "D[0,0,7]",
+    "D[6,0,1]"
+  ],
+  "only_guard": "g0",
+  "eliminate_first": 3,
+  "source_sha256": {
+    "candidate_regular.json": "db701306b3ba96d3fff30e1fb0da053d9a7a8c3f856b6ffc53c6e98a38ab104d",
+    "candidate_forward.json": "97f648430013f6b28bb8d3364b3e40a16f02c1af00a3c22e192708c76d2eac9b",
+    "candidate_forward_reduce.json": "8f956fb7e1eff31439fb2c3e197ef93dc8ff2a9542de19b9aeae6bd33d16022b",
+    "candidate_compare.json": "d76067c1c840608745be807e6229b7296bb7646965b017e2bde41504ee46ddf9"
+  },
+  "lint": "OK",
+  "scope": "Constructed normalized original-J resonance family with g-only regular maps. Full low-normal necessity is unproved; this is not allSigma11."
+}

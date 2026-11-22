@@ -1,4 +1,4 @@
-Last updated 2026-11-22 17:46 by X41 (Codex), independent assistant
+Last updated 2026-11-22 18:20 by X41 (Codex)
 
 # Proposed X41 parameter jobs (not registered here)
 
@@ -418,3 +418,65 @@ as sigma11_hzero_q applies. Each checked unit certificate bounds that line's
 possible normalized resonances by the finite roots of D_c(tau); these fibres
 remain to be classified. A nonunit basis, timeout or memory limit has the
 same carefully limited interpretation as in the preceding request.
+
+## sigma11_regular_plane
+
+**Priority:** preferred replacement for the still-requested
+`sigma11_candidate_plane` when scheduling candidate-point location. Keep the
+older frozen inputs and outputs as a comparison. This request does not replace
+the full affine/ratio necessity jobs, which ask a different question.
+
+**Three independent jobs:** Q,65521,65519; each 8 cores,64 GB,24 hours.
+Use exact linear algebra (`-l 2`), pair cap300, solver timeout84000 seconds.
+From repository root:
+
+    qslib/cluster/gen_solve.sh -g "python -B swarm/X41/regular_plane.py --p 0 --tag regular11_p0" -t 84000 -j 8 -m 300 -G g2 -e 3 -l 2 -o swarm/X41/cluster/out/regular11_p0 -- swarm/X41/cluster/inputs/regular11_p0.ms
+
+    qslib/cluster/gen_solve.sh -g "python -B swarm/X41/regular_plane.py --p 65521 --tag regular11_p65521" -t 84000 -j 8 -m 300 -G g2 -e 3 -l 2 -o swarm/X41/cluster/out/regular11_p65521 -- swarm/X41/cluster/inputs/regular11_p65521.ms
+
+    qslib/cluster/gen_solve.sh -g "python -B swarm/X41/regular_plane.py --p 65519 --tag regular11_p65519" -t 84000 -j 8 -m 300 -G g2 -e 3 -l 2 -o swarm/X41/cluster/out/regular11_p65519 -- swarm/X41/cluster/inputs/regular11_p65519.ms
+
+The five variables are `zinv,a2v,a3v,h0,g0`; eliminating the first three
+retains the parameter plane. There are five equations: F,G,H1_new,H2_new,
+g0*zinv-1. No h, ratio,6h+g or E41 guard is imposed. The generator uses
+`qslib.msolve.write_input` and rejects failed strict lint. Input and source
+certificate hashes are in the adjacent `.meta.json` files.
+
+The exact construction is documented in `regular_reconstruction.md`.
+`runs/candidate_regular.json` gives all background/normal maps with only
+g denominators. `candidate_forward.py` substitutes them into the ORIGINAL
+87-row J11. `runs/candidate_forward_reduce.json` gives polynomial identities
+for every row, with precisely H1_new,H2_new as the nonzero remainders.
+Every solution of these five input equations therefore constructs an actual
+normalized original-J11 resonance. Full necessity of the low-normal formulas
+is still unproved; the input describes the constructed family, not allSigma11.
+
+This model also removes a hidden boundary artifact. The old conditional
+stage-11 residuals satisfy, modulo F,G,
+
+    H_old = h0^2*H_new/960.
+
+The old four-equation core consequently acquires an artificial h0=0
+component. The new original-forward residuals retain the true constraints
+there. Exact multipliers are in `runs/candidate_compare.json`.
+
+**Requested outputs:** complete solver logs, input hash, characteristic,
+dimension and degree, eliminated parameter ideal, and enough coordinate data
+to reconstruct every finite point. Preserve any rational univariate
+representation or full basis available. The purpose is to LOCATE the finite
+constructed parameter set, following the structural finiteness work, rather
+than merely observe a generic unit ideal. If a positive-dimensional component
+is reported, retain it and its guard status for diagnosis; do not discard it.
+
+Characteristic-zero msolve output is evidence until a polynomial/quotient
+certificate is replayed. Verify candidate coordinates against the four source
+polynomials and the exact original-J forward identities. Modular agreement
+at two primes is a control, not a Q classification. A unit answer over Q
+would contradict the already certified simple Hensel resonance and must
+trigger source/solver diagnosis rather than an exclusion claim.
+
+**Local preparation only:** Q and both-prime full inputs plus the mod37
+point(1,19) control are generated and linted. No full plane solver is launched
+locally by this request. The known control has (a2,a3)=(13,33) modulo37.
+Resource stops are scheduling interruptions and require continuation or
+rescheduling, not a mathematical "no answer" result.

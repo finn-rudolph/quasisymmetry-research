@@ -1,0 +1,79 @@
+{
+  "updated": "2026-11-22 18:19 by X41 (Codex)",
+  "ratio": -6,
+  "sources": {
+    "swarm/X41/runs/gamma_minus6.json.gz": "8a85524a67142e9c87fd544d2eef1b4da79aec12cc81bdef3e519973ed974969",
+    "swarm/X41/runs/gamma_minus6_normbezout.json.gz": "af05599438263c0a18ed0c0a4ad86883f36b043742706b8c760905bebc172814",
+    "swarm/X41/runs/gamma_minus6_exception.json.gz": "26c0a3e0df886530466edba4f80d030f4a7a3df1987ad71acf4ac8919e1d9e29"
+  },
+  "source_polynomials": 124,
+  "coefficient_unit_inverses": 16,
+  "scope": "Independent exact Singular arithmetic replay; no GB. Known monic one-polynomial modulus reductions, norm resultants, every recorded inverse and explicit nilpotent unit identity.",
+  "passed": true,
+  "seconds": 111.20457824598998,
+  "peak_RSS_KB": 35212,
+  "limit_reason": null,
+  "fatal_log_messages": [],
+  "artifacts": [
+    {
+      "name": "check_gamma_minus6.arithinput000.sing",
+      "bytes": 1699680,
+      "sha256": "7a92c4984c979f5ac7cdd34aeece44513f8c6c8b24945c5197a49f166bdcd6fe",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_gamma_minus6.arithinput000.sing",
+          "sha256": "7a92c4984c979f5ac7cdd34aeece44513f8c6c8b24945c5197a49f166bdcd6fe"
+        }
+      ]
+    },
+    {
+      "name": "check_gamma_minus6.arithinput001.sing",
+      "bytes": 1685965,
+      "sha256": "ca49716078a914c8938b9ad57db7fff2c45229159d9e46fcc56392382e76937b",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_gamma_minus6.arithinput001.sing",
+          "sha256": "ca49716078a914c8938b9ad57db7fff2c45229159d9e46fcc56392382e76937b"
+        }
+      ]
+    },
+    {
+      "name": "check_gamma_minus6.arithinput002.sing",
+      "bytes": 717608,
+      "sha256": "52f11ea32315c57cae9e357d04ea929b1f0f22a9a3a66fc37230c1fab8c573eb",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_gamma_minus6.arithinput002.sing",
+          "sha256": "52f11ea32315c57cae9e357d04ea929b1f0f22a9a3a66fc37230c1fab8c573eb"
+        }
+      ]
+    },
+    {
+      "name": "check_gamma_minus6.sing",
+      "bytes": 7949,
+      "sha256": "b4feb75677c9ae48286faf0a343a649c7f58458cdf3e833d5326581f995bf05b",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_gamma_minus6.sing",
+          "sha256": "b4feb75677c9ae48286faf0a343a649c7f58458cdf3e833d5326581f995bf05b"
+        }
+      ]
+    },
+    {
+      "name": "check_gamma_minus6.solver.txt",
+      "bytes": 145,
+      "sha256": "f5867a62e77610a9659dfd1624a8f2f245225df6928613308b8e574c29345e12",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_gamma_minus6.solver.txt",
+          "sha256": "f5867a62e77610a9659dfd1624a8f2f245225df6928613308b8e574c29345e12"
+        }
+      ]
+    }
+  ]
+}

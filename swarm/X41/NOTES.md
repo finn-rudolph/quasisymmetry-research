@@ -1,6 +1,14 @@
-Last updated 2026-11-22 18:12 by X41 (Codex)
+Last updated 2026-11-22 18:20 by X41 (Codex)
 
 Status: RESUMED by explicit user/orchestrator instruction. Turn1 report archived as result_turn1.md; the active target is all-parameter Sigma10 and Gamma11.
+
+## 2026-11-22 18:20: globally regular constructed family and point-location request
+
+- guard_hzero.md nowprovesemptinessoftheNEWoriginal-forwardfamilyonh=0,g!=0, includingall15Q15graphdegeneratefibres. ItscompletefinitealgebracertificateisfourboundedchunkswithSHAmanifest; normBezout770KB. Oldh²artifactisexplicitlyseparated. Independentlinecertificateauditcontinues.
+- regular_reconstruction.md assemblesexactg-onlymaps,FGcorrections,taila8=Psi+h*b8,anddirectorigrationalidentitiesforall87J11rows. ThefourpolysF,G,H1new,H2new plusg!=0constructactualnormalizedresonancesglobally. Theirh!=0parameterprojectionisfinitebytheMacaulayproofplusratio2exclusion; theirh0fibreisempty. Hence the CONSTRUCTEDfamilyhasfiniteparameterprojectionoverallg!=0. Fullnecessityisstillunproved.
+- Newpreferredpoint-locationclusterrequestsigma11_regular_plane: F,G,H1new,H2new,g*zinv-1 in5vars, Qandtwo primes,each8cores64GB24h, eliminationretainsh,g. Inputs19.8/14.9/14.9KBarestrictlintclean; mod37knownpointcontrolpasses. Thisispreferredoveroldcandidateplane(stillREQ), notareplacementforfullnecessityjobs. RequestmergedintoREADME; separateproposalfiledeletedsofactlivesonce. Readyforsync/ASK.
+- Newinput-emittercornercasefoundandfixed: continuationchunksstarting'+' couldproduceSingular-invalid '+(+...)'. Addedleadingplustrimandemptychunkavoidance inaffine_gb.input_parts; exacttinypositive/negativechunkreplaypasses(input_emitter_check.py/txt). Auditfoundnoaffectedcurrent/queuedactualinput,onlynewindependentcheckerinputs; sourcepolynomialdataunchanged. Thisisasecondexplicitcorrectness-onlyfreezeexception.
+- StructureassistantnowattackingFULLh0low-formulanecessitybyinvertibleoffsetsonoriginal37-rowfourunknownmodel. Movingassistantischeckingstage10h0a7/normal-tailtradeandsmallpointlocatortasks. Mainaffine10_Q_local6active,~43minmonitorelapsed,1.2GBRSS; allclusterrequestsstillREQ. Noresult.md.
 
 ## 2026-11-22 18:12: h=0 apparent component is a hidden h-square factor
 

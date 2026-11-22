@@ -1,0 +1,1 @@
+GENERATED /home/d92/Code/mhd/swarm/X41/cluster/inputs/regular11_p0.ms rows 5 bytes 19804 sha256 f51eddfe452ebfc69910b62faa471a53d6afe5a0fe9a286a3f6ff1bc847c8d3b lint OK

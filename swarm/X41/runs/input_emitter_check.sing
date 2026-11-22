@@ -1,0 +1,6 @@
+// Last updated 2026-11-22 18:18 by X41 (Codex)
+ring R=0,(x),dp;ideal I;
+execute(read("swarm/X41/runs/input_emitter_check.input000.sing"));
+if(I[1]!=(x^3+x^2+x+1)){ERROR("POSITIVE_CHUNK_FAILED");}
+if(I[2]!=(-x^4+x^3-x^2+x-1)){ERROR("SIGNED_CHUNK_FAILED");}
+print("INPUT_CHUNK_REPLAY_OK");quit;
