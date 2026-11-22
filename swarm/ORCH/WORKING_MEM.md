@@ -18,23 +18,21 @@ full `render`); lessons: `knowledge/INDEX.md`; round 8's record: `rounds/R8/RESU
    M41-cen3| M41-CEN3| M47-G4pts| M49-OCERT| M31-LDvD| M55-| M47-G4solve| M37-' bash swarm/ORCH/watch_cluster_local.sh`
    (background; restart after every notification).
 
-## State (22 Nov 00:54 EST)
+## State (22 Nov 08:02 EST)
 
-- The user is asleep (since about 00:50); the orchestrator decides lane 1 itself (delegated); lane 3 waits for M61's
-  answer and the user; lane 2 held. Report a short summary when the user is back.
-- M66 (I16) ended 02:18; its referee (Opus xhigh, cores 8-11) running; then review the diff and commit. M65
-  refereed and committed (b5e3d25): scope D_ell ACCEPTED; (R) refuted over R.
-- Lane 1 (delegated): the I24 census ran as M67's prior-art check (swarm/M67/PRIOR_ART.md): the quadruple of the four
-  constant-coefficient functionals has no common zero at p = 29-47 (331 032 points; pairs and triples hit as
-  controls); no lane needed. I24's state line written by the orchestrator in rounds/R9/IDEAS.md (uncommitted: commit
-  with M66's review, which edits the same file). Next free IDs: M68 (M67 used for the census).
-- Paused: M61 ((ii-a) chart AN by weighted F4) until M61/IIA10W answers (29972585 at 65521 since 14:40 on 21 Nov,
-  latest about 14:00 EST 22 Nov; 29972586 at 65519 restarted about 23:50, latest about 23:30 EST 22 Nov); then resume
-  M61 by SendMessage or as a fresh lane from `swarm/M61/NOTES.md`. Watcher running (`WATCH_IGNORE=' K1-|
-  M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-'`); the login drops often: then ask the user for `! ssh engaging true`.
-- Done and committed since 21 Nov morning: M62, M63, X38 (plane h0 = 3 at stage 11 CLAIM), X39, M64, X40 (Theorem 1
-  at any finite stage: c288533e) refereed; CEN3 / G4 cluster checks. Proposed and still open with the user: lane 2
-  (the fifth functional, I26/U11), lane 3 (singular fibres at s0 = 0, I27), alternates I23, U13; closing round 9.
+- No lane running. Refereed and committed overnight: M65 (scope D_ell; (R) refuted over R), M66 (general re-centring
+  identity; 14 functionals with complex pivots; Y' 6-jets do not extend at stage 10; Theorem G needs (AXG'_10), not
+  (AX)(i)). Lane 1 (delegated): the I24 census (M67 prior-art step, no lane): the quadruple of the four
+  constant-coefficient functionals has no common zero at p = 29-47.
+- Referee decisions taken: G* with odd weight stays a note on d9e8e3c6 / 2a32ce71 (not new in substance); stale lines
+  in M66's result.md / NOTES.md stay noted in its REVIEW (lane files are the lane's record).
+- Paused: M61 until M61/IIA10W answers (29972585 at 65521, latest about 14:00 EST 22 Nov; 29972586 at 65519, latest
+  about 23:30 EST); then resume M61 (SendMessage or a fresh lane from `swarm/M61/NOTES.md`), then its referee. The
+  watcher may have died with the login: check `squeue` and restart it (`WATCH_IGNORE=' K1-| M41_(iia|i|iib)_|
+  M41-cen3| M41-CEN3| X38-'`).
+- Waiting for the user: lane 3 (singular fibres at s0 = 0, I27; after M61's answer), lane 2 (the fifth functional,
+  I26/U11), new ideas from the overnight reviews (I28-I33, U14-U17), and closing round 9 (RESULTS.md "what we
+  understand now").
 - Next free IDs: M68, X41 (`swarm/ORCH/codex_lane.sh` accepts X1..X40: extend its list before X41).
 - Cancelling or otherwise destroying cluster jobs: only on the user's explicit go. `mit_normal` showed week-long
   start estimates on 20 Nov; `mit_preemptable` starts fast but restarts long jobs from scratch.
