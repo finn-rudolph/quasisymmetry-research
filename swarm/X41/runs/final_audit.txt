@@ -1,0 +1,12 @@
+Last updated 2026-11-22 16:01 by X41 (Codex)
+Markdown linked artifacts 21 missing []
+Files over 2000000 bytes []
+result.md 16268 56e08bb62b25483cc8417ddc9d40718b784c27603909cc8e524663ce6faf73d6
+theorem.md 13840 94eb2bb2872ec6ef1ca371e0e8f6977de99d7a3f3011032313d1cb31db3f1635
+structural_analysis.md 31922 ef62092d60b4809d80c717f3c1a203e1348b8224a2313430992e6d6cb5363564
+runs/shape_1_6.json 431833 fe828e988ced1b31a0e103dcab53b5a0bb56b6dd917fba1fd603918fce67df10
+runs/reduced_L11.json.gz 674788 dd234f44f2ead47d48d944d43bd443ee069c7d82f8114eccc9a17783de4669d7
+runs/bounded_inverse_certificate.json.gz 266138 1b60487caf965e5a2529866c5efd566332545c044131dfcf363a728f47f1814f
+runs/algebra_quadratic_p65521.json 20878 fd7a1773d42687c7e1f9fea2a090cb94ecab80957999c5cf87995d9034b1d515
+runs/algebra_quadratic_p65519.json 12868 6b38b34186fd54161b8d2a798baff70c259efcf73e12207412b49e213d5b1eaf
+Artifact audit passed; git operations and final commit are performed only through swarm/sw.

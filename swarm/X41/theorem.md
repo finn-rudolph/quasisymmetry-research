@@ -1,4 +1,4 @@
-Last updated 2026-11-22 15:49 by X41 (Codex), structural assistant
+Last updated 2026-11-22 15:58 by X41 (Codex)
 
 # Nine exact resonances and local rigidity at (h0,g0)=(1,6)
 
@@ -122,7 +122,7 @@ Write t=s0 and denote the other normal variables by z. The same invertible block
 
     z=t eta(a,t).
 
-Every nearby solution must have this form. Divide the remaining equations by t to obtain an analytic compatibility system G(a,t), with G(a,0)=R(a). Solve five independent components for (a2,...,a6), leaving a7 and t free. The remaining residual H(a7,t) vanishes identically for t=0 because the resonance scheme is exactly the line just established. Hence H=t K.
+Every nearby solution must have this form. If t=0, this already gives z=0. To exclude a solution or integral formal arc with t nonzero, divide the remaining equations by t to obtain an analytic compatibility system G(a,t), with G(a,0)=R(a). The divided equations are only necessary on this putative nonsymmetric branch; symmetric points off the resonance locus need not satisfy them. Solve five independent components for (a2,...,a6), leaving a7 and t free. The remaining residual H(a7,t) vanishes identically for t=0 because the resonance scheme is exactly the line just established. Hence H=t K.
 
 At the base point, the class of K(a7,0) is Q(v,v) modulo im J10 and the five background derivative directions. It is nonzero by (Q), so at least one component of K is a unit in the local analytic or formal ring. Therefore H=0 forces t=0, and the first implicit solution then gives z=0.
 

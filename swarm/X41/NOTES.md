@@ -1,6 +1,6 @@
-Last updated 2026-11-22 15:56 by X41 (Codex)
+Last updated 2026-11-22 16:01 by X41 (Codex)
 
-Status: finishing the lane report; exact local results and failed global attempts are complete, no computation remains active.
+Status: finished exploration. result.md and theorem.md contain the deliverables; no computation remains active, and there are no cluster requests.
 
 ## Plan and constraints
 
@@ -19,7 +19,7 @@ Status: finishing the lane report; exact local results and failed global attempt
 
 ## Next
 
-Finish result.md, audit evidence scope and file sizes, sync the completed lane. Global resonance loci remain open; do not infer completeness from the fast solver answer.
+No further lane runs planned. Referee review is the next external step. Global resonance loci remain open; do not infer completeness from the fast solver answer. New structural routes and reusable tools are listed in result.md.
 
 ## 2026-11-22 15:16: exact initial reduction and structural corrections
 
@@ -66,3 +66,10 @@ Finish result.md, audit evidence scope and file sizes, sync the completed lane. 
 - DEAD at the60s cap: Singular lift of the stage11 unit answer over Q gave no certificate. runs/lift11.txt. Hence even fixed-(1,6) global emptiness remains a solver CLAIM; only the nine constructed backgrounds have the direct exact exclusion.
 - DEAD at the60s cap: one reduced h=1 line probe mod37 timed out at644MB with NO ANSWER, killed and reaped. runs/reduced_line37.txt. One residual denominator is divisible by37, so this was only a primitive-integral-model probe in any event. The89 guard/pivot checks all avoid37 and g19, but no eliminant/control was returned; no projection inference is valid. runs/guard37_audit.txt.
 - No cluster requests or active runs. The remaining generic Sigma9/Sigma10 presentation, Gamma11, moving-(h,g) arcs, h=0 and guard strata, and escape in lower a-coordinates require a new structural idea; repeated bounded eliminations supplied no such theorem. Final report will record the candidate horizontal-projection identity and stage9 quotient-rank observation as leads, not results.
+
+## 2026-11-22 16:01: completed report and final audit
+
+- result.md records exact constructions, conditional and applied local proofs, the guard/case table, failed attempts, scope, new ideas and unexplained observations. The strongest conclusion is fixed-(1,6) local stage10 rigidity at all nine constructed backgrounds/all a7, plus stage11 rank22 there/all a7,a8. It remains a CLAIM pending referee review, with exact arithmetic and written proof.
+- A separate read-only audit found no substantive gap in the finite-algebra Nakayama lift, local smoothness proof or quadratic normalization. theorem.md now explicitly restricts the divided system F/t=0 to putative nonsymmetric branches; symmetric points off resonance need not satisfy it.
+- runs/final_audit.txt checks that all Markdown-linked artifacts exist, every file under this lane is below2000000 bytes, and records hashes of the principal certificates. The helper reports no cluster jobs for X41. Both assistants and all timed subprocesses have finished.
+- Stop reason: the structural and bounded computational variants pursued here are exhausted; a useful exact local theorem has been obtained, while the generic questions need the new simplifications described in result.md. No claim of a global solution, complete resonance census, or uniform control at infinity is made.
