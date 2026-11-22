@@ -1,4 +1,4 @@
-Last updated 2026-11-22 15:11 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-22 15:14 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -31,6 +31,10 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
   before the graph changes; ET_H0 [1] would give (AX)(i) on h0 = 0) and M61/IIA10W 65519 (29972586, latest about 01:00
   EST 23 Nov). Watcher: Monitor (30 min, re-arm), `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-|
   M67-cenq-[0-9]'`; background bash watchers die with exit 144 since 22 Nov 11:30.
+- Running: X41 (Astra, cores 12-15, launched 15:13 detached: `setsid nohup swarm/ORCH/codex_lane.sh X41 12-15 30`;
+  turns in `swarm/.state/codex_X41.log`; pgrep -f "codex_lane.sh X41"; a Monitor watches the launcher's end). Prior-art
+  check of M73 (I41: stage 10 along E_T branches; Opus max lane, cores 4-7; the user's go for both, 15:12: launch
+  M73 directly if its check confirms the question, else ask). M72 dropped (the user).
 - M61: resume after 65519 answers (or now on the 65521 answer, if the user prefers), then its referee.
 - Round 10 so far: M68, M69, X41 prior-art only (X41's re-aimed brief kept); M70, M71 refereed; M67/CENQ checked
   (`swarm/M67/REVIEW.md`). M69's attempts line and K64's mechanism go to the next referee or the close.
@@ -40,7 +44,7 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
   in ORCH "Lessons"); Q2 (8fed9423) restated to Theorem 1's scope?; Theorem G under Prop. Z and G* odd weight as
   implication facts?; graph README sentence for "in outline" footing; 11bdaf28's exporter link (minutes, M62's
   `harm_gen.py`); untracked large M31 json files (git-ignore?).
-- Next free IDs: M73, X42 (`swarm/ORCH/codex_lane.sh` accepts X1..X50).
+- Next free IDs: M74, X42 (`swarm/ORCH/codex_lane.sh` accepts X1..X50).
 - Cancelling or otherwise destroying cluster jobs: only on the user's explicit go. `mit_normal` showed week-long
   start estimates on 20 Nov; `mit_preemptable` starts fast but restarts long jobs from scratch.
 
