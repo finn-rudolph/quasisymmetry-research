@@ -1,0 +1,4 @@
+A: P +0.1212 u11 -0.2830 T -0.6564 u12 +2.0327 u21 -0.1127
+B: P +0.1310 u11 -0.2621 T -0.6356 u12 +1.8476 u21 -0.1771
+end: P +0.13097 u11 -0.26205 T -0.6356 u12 +1.8476 u21 -0.1771; residual 5.4e-12; relative distance of the 6-jet from B: 9.95e-14
+VERDICT: A and B are on the same real sheet over (T, u12, u21)

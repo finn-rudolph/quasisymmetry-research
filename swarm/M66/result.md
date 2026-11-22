@@ -1,4 +1,4 @@
-Last updated 2026-11-22 02:07 by M66 (Claude Fable 5.2)
+Last updated 2026-11-22 02:17 by M66 (Claude Fable 5.2)
 
 # M66 result: the stage-10 obstruction at general axis-type jets, and what Theorem G / G* really need
 
@@ -31,14 +31,15 @@ a referee. Jets are not fields.
   order of differentiation along the axis.
 - **C. Y'.** At 25 real non-invariant stage-9 jets of M36 every graded piece of the obstruction is non-zero; the
   single polynomial functional [z^6]Phi_6 (the sixth axis derivative of the stage-4 condition; it vanishes
-  identically on invariant jets) already excludes all of them (float64 on exact ranks). **Certified (interval arithmetic): the 6-jets of M36's
-  two certified real jets (Theorems 4, 4') do not extend to stage 10.** No sign structure: each of the six
+  identically on invariant jets) already excludes all of them (float64 on exact ranks). **Certified (interval
+  arithmetic): the 6-jets of M36's two certified real jets (Theorems 4, 4') do not extend to stage 10.** No sign structure: each of the six
   constant functionals takes both signs on the samples.
-- **B. The pitchfork is real.** Walking inside the invariant family from one of M36's real invariant jets, a real
-  point of H = {det M = 0} is met (12th odd singular value 3e-15 against 4e-8), and from it real NON-invariant
+- **B. The pitchfork is real.** Walking inside the invariant family from M36's real invariant jets, real points of
+  H = {det M = 0} are met on 3 of 4 paths (12th odd singular value 3e-15 against 4e-8), and from each real NON-invariant
   stage-9 jets branch off with odd part proportional to the branch parameter, nullity 26 and parameter rank 3:
   the signature of Y'. Conversely 2 of M36's 21 real jets of Y' (one hyperbolic; one elliptic, next to the
-  certified jet of Theorem 4') are carried by a homotopy to invariant jets on H; 4 land on M36's curve of
+  certified jet of Theorem 4' and on the same real sheet as it) are carried by a homotopy to invariant jets on H
+  (which do not extend to stage 10: r_1 = 0.15, 0.07); 4 land on M36's curve of
   non-invariant jets over symmetric-type 2-jets, 15 are undecided (folds, float64). So at least part of Y' is the
   symmetry-breaking branch of the invariant family along H (numerical, float64; M40's prediction, never checked
   before). A "(TR_10)" adds nothing to the reduction (closedness).
@@ -338,8 +339,20 @@ built at an exact solution (levels 3, 4 re-solved), and the box radius enlarged 
 - Control of the tools: from the branch jet at t = 3e-2 the homotopy (P, u11) -> s (P, u11), s -> 0 (`b3_homotopy.py`)
   returns to the invariant family with odd part = 0.069 s down to s = 9e-8, at another point of H
   ((T, u12, u21) = (-0.78181, 0.29518, -0.62105), odd-block s_12/s_13 = 8e-5).
-So a real 3-fold of the type of Y' is attached to the invariant family along H(R), as M40 Sec. 6 predicted.
-Evidence: numerical (float64, well-scaled jets, clean gaps); one point of H, one start. Not certified (K46).
+- More starts (`runs/b1_more.txt`, `runs/b1_K10_d1.txt`): of four short paths in the invariant family three meet H(R),
+  and at each point the branch is found in the same way:
+
+  | start | (T, u12, u21) at the point of H | s2, W0, det Q | s_12 / s_13 | branch: odd part at t = 3e-3, 1e-2, 3e-2 | residual, nullity, parameter rank |
+  |---|---|---|---|---|---|
+  | `symtype[5]` | (-0.72450, 0.19631, -0.45398) | -0.129, 2.11, -0.62 | 3e-15 / 4e-8 | 0.0155, 0.050, 0.225 | 9e-13, 26, 3 |
+  | `symtype[10]` | (-0.26931, 0.01968, -1.33136) | -0.656, 1.00, -0.40 | 3e-15 / 9e-7 | 0.0073, 0.024, 0.070 | 7e-14, 26, 3 |
+  | `symtype[6]` (elliptic) | (-0.09981, -0.86135, 0.36657) | -0.247, 3.84, +0.26 | 4e-15 / 3e-7 | 0.035, 0.117, 0.257 | 1e-12, 26, 3 |
+
+  (`symtype[14]`, one direction: no point of H within the path.) A first run on `symtype[10]` took a non-zero local
+  minimum (9e-8 against 1e-6) for a point of H because of an absolute threshold; the criterion is now relative.
+So a real 3-fold of the type of Y' is attached to the invariant family along H(R), on the hyperbolic and on the
+elliptic side, as M40 Sec. 6 predicted. Evidence: numerical (float64, well-scaled jets, clean gaps); three points of
+H. Not certified (K46).
 
 ### 5.3 Do M36's samples of Y' lie on such branches? (numerical; undecided)
 
@@ -350,7 +363,13 @@ s from 1 down by factors 0.8, Gauss-Newton with (P, u11) pinned at each step.
   (T, u12, u21) = (0.03744, -1.17954, -0.60565), |S| = 0.89, W0 = 4.57; `ell[1]` (elliptic, next to the certified jet
   of Theorem 4') lands at (-0.64346, 1.85767, -0.10215), |S| = 0.88, W0 = -4.86, det Q = 0.905 > 0. In both the odd
   part of the 6-jet is proportional to s down to s = 1e-3 (2.90 s and 0.320 s) and at the end point the odd block has
-  s_12/s_13 = 2e-10 and 8e-9. **So part of M36's Y' is the pitchfork branch of H(R), also on the elliptic side.**
+  s_12/s_13 = 2e-10 and 8e-9; the two invariant jets reached do not extend to stage 10 (graded residuals
+  `runs/b3_graded_ends.txt`: [x z^5] = -6e-4, -2e-3 of |b|, r_1 = 0.15, 0.07; (AX)(i) at two more real points of H,
+  float). **So part of M36's Y' is the pitchfork branch of H(R), also on the elliptic side.**
+- **The certified elliptic jet of M36's Theorem 4' (`ell[0]`) is on the same real sheet as `ell[1]`**
+  (`b5_connect.py`, `runs/b5_ell0_ell1.txt`: continuation over the straight segment between their (T, u12, u21), 20
+  steps, arrives at `ell[1]` with 6-jet distance 1e-13). So the certified elliptic jet is connected through real
+  stage-9 jets to the invariant family at an elliptic real point of H (numerical).
 - 4 of 21 reach s = 1e-3 at a NON-invariant jet over a symmetric-type 2-jet (odd part 3e-4 .. 0.27): M36's curve C6.
 - 15 of 21 stop at a turning point of s (between 0.13 and 0.93), among them the two certified jets (jet a at
   s = 0.59; jet ell at s = 0.13 with odd part = 0.293 s, i.e. on its way to H when Gauss-Newton stalls at residual
@@ -359,6 +378,9 @@ s from 1 down by factors 0.8, Gauss-Newton with (P, u11) pinned at each step.
   continuation; `runs/b4_ell0.txt`, `runs/b4_jeta.txt`) for the two certified jets: stalls at s = 0.26 (jet ell, odd
   part 0.295 s, residual floor 2e-8, coefficients 3e3) and s = 0.62 (jet a, coefficients growing to 4e3). Float64 is
   the limit here (K46); multiprecision continuation was not written.
+- Jet a (Theorem 4, hyperbolic): homotopies from 5 neighbours on its real component (M36's random walk, 26 points,
+  which drifts to W0 = 0; `b6_walk.py`, `runs/b6_walk_jeta.txt`, `runs/b6_homotopy_jeta.txt`) all stop at turning
+  points: undecided.
 - M36's walk samples (`samp_A.npz`, 224 points) never come closer to the invariant family than an odd fraction 0.085.
 - A descent of the odd part along Y' (`b2_descend.py`) stalls (2 of 2 samples); kept only as a record.
 Reading (heuristic): the real non-invariant stage-9 jets seen so far are consistent with ONE picture: Y' is the
@@ -446,8 +468,9 @@ for the arc statement; the expected dimension of E_10 on a 3-fold is -11.
 - The shear law has no derivation; the third-generation pivot and the third-order term have no hand proof.
 - The all-stage general canonical form: three stages only.
 - The count of the stage-9 set on eta = 0; Y' on M37's curve C; the rank of the 14 functions along Y': not done.
-- Connectivity of Y'(R) to H(R): shown for 2 of 21 samples only; the two certified jets are undecided (float64
-  stalls near H at coefficients 3e3; a descent of the odd part stalls; M36's walks never approach Y_inv).
+- Connectivity of Y'(R) to H(R): shown for 2 of 21 samples and, through a same-sheet continuation, for the certified
+  elliptic jet; the certified hyperbolic jet a is undecided (turning points; float64 stalls near H at coefficients
+  3e3; a descent of the odd part stalls; M36's walks never approach Y_inv and drift to W0 = 0).
 - First interval run: B built at the stored decimals has kernel 21 (see 4.2). First controls of two checkers were
   blind (a changed entry on a monomial inside the image; a non-harmonic monomial without z): replaced.
 - The six constant functionals were tested for a sign only; combinations (sums of squares over the pivot norms) were
@@ -490,11 +513,12 @@ Ideas:
 - **J2. (A^a_10) as the target of certified numerics** (the referee's odd weight): a 2-fold instead of a 3-fold,
   and a free parameter a; with the second-order condition at the maximum. Stage 9 cannot decide it (the referee's
   range of a*).
-- **J3. The Phi_0 tower as a chart-free filter.** t_k = [z^k] Phi_k, k = 4, 5, 6 are polynomials in the jet (no
-  pivots, no fibre): three explicit functions whose common zero set on the stage-7 jets contains every non-invariant
-  stage-10 jet. With [x z^5], [y z^5], [x^a y^b z^4] (five more at stage 10, three at stage 9) this is a
-  pivot-free necessary subsystem of (AXG'_10), the analogue of I17. First test: its F4 cost on one of M37's
-  2-parameter slices against the full export (TS10e).
+- **J3. The Phi_0 tower as a chart-free filter.** t_k = [z^k] Phi_k, k = 4, 5, 6, are polynomial functions of the
+  jet that kill the fibre (no pivot enters the functional): every non-invariant stage-10 jet has t_4 = t_5 = t_6 = 0,
+  and with [x z^5], [y z^5], [x^a y^b z^4] there are six such functions at stage 10, three at stage 9, one at stage 8.
+  Caveat: in a reduced model the levels 5..9 are still eliminated with the pivots W0, sigma, eta, so the natural
+  home of this subsystem is the unreduced coefficient system (M36's 706 unknowns, certified numerics) or a filter
+  after a solve; as an F4 formulation it is the analogue of I17 and untested.
 - **J4. Guards from the pivots**: W0, u11^2 + s2^2, P^2 + h^2 (Sec. 3) for any exact run on general jets; expect
   complex stage-10 jets on the isotropic cones (K8).
 - **J5. Certified exclusion on Y' by one functional** (4.2): the method (rank of B on a box + a constant functional)
@@ -532,7 +556,7 @@ Not explained:
 2. A lane on the non-invariant real components (J7): certify the pitchfork, connect M36's certified jets to H in
    multiprecision, look for real components that do not touch H; then a certified description of a compact piece
    of Y' (J5), with (A^a_10) as target (2-folds).
-3. J3 as a formulation test before any further cluster run on general jets (K18).
+3. J4 (guards) and J3 (filter) before any further exact run on general jets (K18).
 4. `m66lib.py` (engine G1): any stage 9..11 column with everything symbolic in under a minute; `Engine(j2=, sub3=,
    sub4=)` specialises to a stratum or a family (invariant jets: `a9_m63check.py`); it would give the pressure
    analogue if the system and the kernel names are replaced. `c1_graded.py`: graded obstruction of any stage-9 jet
@@ -549,6 +573,7 @@ Not explained:
 `c1_graded.py` (`runs/c1_cert.txt`, `runs/c1_samples.txt`); `c2_cert10.py` (`runs/c2_cert10_a.txt`,
 `runs/c2_cert10_ell.txt`); `runs/d1_strata.txt` (pooled engine on strata); `d2_eta0.py` (`runs/d2_eta0.txt`);
 `b1_pitchfork.py` (`runs/b1_K5_d1.txt`, `runs/b1_graded_K5_d1.txt`, `runs/b1_more.txt`, `runs/b1_*.npz`);
-`b2_descend.py` (dead); `b3_homotopy.py`, `b3_batch.sh` (`runs/b3_batch.txt`, `runs/b3_end_*.npz`); `b4_curve.py`
-(`runs/b4_ell0.txt`, `runs/b4_jeta.txt`); `prior/` (the prior-art test and the
+`b2_descend.py` (dead); `b3_homotopy.py`, `b3_batch.sh` (`runs/b3_batch.txt`, `runs/b3_graded_ends.txt`,
+`runs/b3_end_*.npz`); `b4_curve.py` (`runs/b4_ell0.txt`, `runs/b4_jeta.txt`); `b5_connect.py`
+(`runs/b5_ell0_ell1.txt`); `b6_walk.py` (`runs/b6_walk_jeta.txt`, `runs/b6_homotopy_jeta.txt`); `prior/` (the prior-art test and the
 pooled engine). No cluster request. Memory: every run within 3 GB.

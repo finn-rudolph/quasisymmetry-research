@@ -1,8 +1,8 @@
-Last updated 2026-11-22 02:08 by M66 (Claude Fable 5.2)
+Last updated 2026-11-22 02:17 by M66 (Claude Fable 5.2)
 
 # M66 NOTES (lane memory)
 
-Status: A, C, D, E done and written (result.md); B answered by a hand argument; optional follow-ups below.
+Status: FINISHED (2026-11-22 02:17). A-E explored and written (result.md); B includes a numerical pitchfork at three real points of H.
 columns of stage 10 (and 9) at a GENERAL axis-type jet are identified in complex form (exact, one engine so far);
 L = 11 running. Next: second engine cross-check, functionals, re-centring identity (proof + check), then D, C, B, E.
 
@@ -122,9 +122,21 @@ K(c) = kk(Re(c zeta^(n-1))) + stream compensation, X(c) = g(Re(nu c zeta^(n-1)))
 20. (exact at one point, `d2_eta0.py`) On eta = 0 the filtration 7, 4, 2 does not depend on the level-3 kk
    coordinates c_k.
 
+21. (numerical) More pitchforks (`runs/b1_more.txt`, `runs/b1_K10_d1.txt`): symtype[10] -> H point
+   (T, u12, u21) = (-0.26931, 0.01968, -1.33136) (hyperbolic), symtype[6] -> (-0.09981, -0.86135, 0.36657)
+   (ELLIPTIC, det Q = +0.26); branches of Y' type at both (residual 1e-12 .. 7e-14, nullity 26, rank 3);
+   symtype[14]: no point of H on its path. First run on symtype[10] was wrong (absolute threshold took a non-zero
+   minimum 9e-8 for a point of H): criterion now s12 < 1e-4 s13.
+22. (numerical, `b5_connect.py`) The certified elliptic jet ell[0] (M36 Thm 4') is on the same real sheet over
+   (T, u12, u21) as ell[1] (continuation over the segment, 6-jet distance 1e-13), and ell[1] reaches H (item 18): so
+   the certified elliptic jet is connected to the invariant family at an elliptic real point of H.
+   Jet a: 5 neighbours from M36's walk (`b6_walk.py`; drifts to W0 = 0): all homotopies stop at turning points.
+   The invariant jets reached on H do not extend (`runs/b3_graded_ends.txt`: r_1 = 0.15, 0.07).
+23. result.md updated with items 16-22 (2026-11-22 02:17). Lane finished; nothing running.
+
 ## Next steps (if a fresh agent continues)
 
-- Nothing is running except possibly `b1_pitchfork.py` on other starts (`runs/b1_more.txt`).
+- Nothing is running.
 - Open follow-ups (result.md Sec. 9, 10): certify one pitchfork (J7); multiprecision continuation from M36's
   certified jets to H; the shear (O1); the all-stage general canonical form; J3.
 

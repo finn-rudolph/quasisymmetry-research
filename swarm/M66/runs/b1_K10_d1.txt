@@ -1,0 +1,9 @@
+start: symtype[10], residual 2.4e-13, T -0.3177 u12 -0.0954 u21 -1.3776 s2 -0.7365 W0 +1.6522, max|X| 4.5e+01
+   refined minimum near step 1: s12 = 9.30e-08
+   refined minimum near step 7: s12 = 3.21e-15
+H point: s12 3.21e-15, s11 6.3e-17, s13 8.5e-07; 2-jet T -0.26931 u12 +0.01968 u21 -1.33136; s2 -0.6558 W0 +0.9985; max|X| 3.6e+01
+kernel vector: (dP, du11) = (5.952e-02, 1.620e-01) (unit vector in scaled odd coordinates)
+t = +3e-02 (u11 pinned): residual 7.5e-14 (ok, 5 it); P +0.01979 u11 +0.03000 T -0.28730 u12 +0.01323 u21 -1.34905; odd part of the 6-jet 7.00e-02; nullity 26 (gap 2e+07), parameter rank 3; distance from the H point 7.80e-02
+t = +1e-02 (u11 pinned): residual 7.4e-14 (ok, 3 it); P +0.00731 u11 +0.01000 T -0.27094 u12 +0.01852 u21 -1.33243; odd part of the 6-jet 2.44e-02; nullity 26 (gap 1e+07), parameter rank 3; distance from the H point 2.47e-02
+t = +3e-03 (u11 pinned): residual 6.7e-14 (ok, 3 it); P +0.00220 u11 +0.00300 T -0.26946 u12 +0.01957 u21 -1.33145; odd part of the 6-jet 7.33e-03; nullity 26 (gap 4e+06), parameter rank 3; distance from the H point 7.34e-03
+t = -1e-02 (u11 pinned): residual 7.4e-14 (ok, 3 it); P -0.00731 u11 -0.01000 T -0.27094 u12 +0.01852 u21 -1.33243; odd part of the 6-jet 2.44e-02; nullity 26 (gap 1e+07), parameter rank 3; distance from the H point 2.47e-02

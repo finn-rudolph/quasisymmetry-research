@@ -2,3 +2,25 @@ start: symtype[14], residual 7.9e-13, T -0.2069 u12 -1.1674 u21 +0.5898 s2 -0.28
 local minima of s12 at steps []: []
 no point of H located on this path
 ---
+start: symtype[10], residual 2.4e-13, T -0.3177 u12 -0.0954 u21 -1.3776 s2 -0.7365 W0 +1.6522, max|X| 4.5e+01
+local minima of s12 at steps [1, 7]: ['9.3e-08', '1.3e-08']
+   refined minimum near step 1: s12 = 9.30e-08
+   refined minimum near step 7: s12 = 3.21e-15
+H point: s12 9.30e-08, s11 1.2e-16, s13 1.2e-06; 2-jet T -0.31191 u12 -0.08160 u21 -1.37209; s2 -0.7268 W0 +1.5740; max|X| 4.0e+01
+kernel vector: (dP, du11) = (-1.525e-02, -2.708e-02) (unit vector in scaled odd coordinates)
+t = +3e-02 (u11 pinned): residual 1.4e-08 (stuck, 46 it); P +0.00641 u11 -0.03000 T -0.11939 u12 -0.23207 u21 -0.89334; odd part of the 6-jet 1.26e-01; nullity 26 (gap 5e+06), parameter rank 3; distance from the H point 5.95e-01
+t = +1e-02 (u11 pinned): residual 4.6e-09 (maxit, 200 it); P -0.00412 u11 -0.01000 T -0.09099 u12 -0.27820 u21 -0.84922; odd part of the 6-jet 9.03e-02; nullity 26 (gap 2e+06), parameter rank 3; distance from the H point 9.25e-01
+t = +3e-03 (u11 pinned): residual 3.0e-02 (maxit, 200 it); P -0.00215 u11 -0.00300 T -0.21371 u12 -0.11860 u21 -1.21234; odd part of the 6-jet 2.76e-02; nullity 25 (gap 3e+00), parameter rank 3; distance from the H point 1.76e-01
+t = -1e-02 (u11 pinned): residual 4.6e-09 (maxit, 200 it); P +0.00412 u11 +0.01000 T -0.09099 u12 -0.27820 u21 -0.84922; odd part of the 6-jet 9.03e-02; nullity 26 (gap 2e+06), parameter rank 3; distance from the H point 9.25e-01
+---
+start: symtype[6], residual 9.0e-13, T -0.1111 u12 -0.8472 u21 +0.3643 s2 -0.2415 W0 +3.8333, max|X| 1.5e+02
+local minima of s12 at steps [4, 9]: ['2.6e-08', '1.6e-08']
+   refined minimum near step 4: s12 = 3.55e-15
+   refined minimum near step 9: s12 = 1.61e-08
+H point: s12 3.55e-15, s11 6.8e-17, s13 3.0e-07; 2-jet T -0.09981 u12 -0.86135 u21 +0.36657; s2 -0.2474 W0 +3.8446; max|X| 2.1e+02
+kernel vector: (dP, du11) = (-1.197e-02, -5.250e-02) (unit vector in scaled odd coordinates)
+t = +3e-02 (u11 pinned): residual 1.0e-12 (stuck, 24 it); P -0.00785 u11 -0.03000 T -0.10959 u12 -0.91728 u21 +0.50184; odd part of the 6-jet 2.57e-01; nullity 26 (gap 1e+07), parameter rank 3; distance from the H point 4.53e-01
+t = +1e-02 (u11 pinned): residual 9.9e-13 (ok, 10 it); P -0.00484 u11 -0.01000 T -0.10231 u12 -0.85760 u21 +0.36842; odd part of the 6-jet 1.17e-01; nullity 26 (gap 2e+07), parameter rank 3; distance from the H point 1.19e-01
+t = +3e-03 (u11 pinned): residual 9.6e-13 (ok, 6 it); P -0.00137 u11 -0.00300 T -0.10001 u12 -0.86108 u21 +0.36686; odd part of the 6-jet 3.49e-02; nullity 26 (gap 1e+07), parameter rank 3; distance from the H point 3.50e-02
+t = -1e-02 (u11 pinned): residual 9.9e-13 (ok, 10 it); P +0.00484 u11 +0.01000 T -0.10231 u12 -0.85760 u21 +0.36842; odd part of the 6-jet 1.17e-01; nullity 26 (gap 2e+07), parameter rank 3; distance from the H point 1.19e-01
+---

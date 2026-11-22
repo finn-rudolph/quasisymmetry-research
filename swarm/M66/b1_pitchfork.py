@@ -1,4 +1,4 @@
-# Last updated 2026-11-22 01:44 by M66 (Claude Fable 5.2)
+# Last updated 2026-11-22 02:09 by M66 (Claude Fable 5.2)
 """M66 b1: is there a real branch of NON-invariant stage-9 jets leaving the invariant family along H = {det M = 0}?
 
 Float64, M36's tools (`swarm/M36/jetlib.py`: Gauss-Newton on the 706-coefficient system, dilation-scaled SVD).
@@ -142,7 +142,8 @@ for i in cands:
         if b - a < 1e-10:
             break
     print('   refined minimum near step %d: s12 = %.2e' % (i, best[0]), flush=True)
-    if best[0] < 1e-6 and found is None:
+    # a point of H: the 12th singular value far below the 13th (an absolute threshold accepted a non-zero minimum once)
+    if best[0] < 1e-4 * s_odd(best[1])[2] and found is None:
         found = best[1]
 if found is None:
     print('no point of H located on this path')
