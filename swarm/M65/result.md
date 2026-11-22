@@ -1,4 +1,4 @@
-Last updated 2026-11-22 00:51 by M65 (Claude Fable 5.2)
+Last updated 2026-11-22 00:52 by M65 (Claude Fable 5.2)
 
 # M65 result: (AX)(i) over the reals. Does reality play a role?
 
@@ -18,8 +18,9 @@ real shortcut could sit is now occupied by certified real points.
    (h, g, s) -> -(h, g, s) it is two open convex wedges. The reduction removes the hyperbolic region and the
    parabolic plane v = 0 (which contains p0 = (1, -2, 3/2), the one point where (i) is exact over Q), and no other
    known special locus: every guard and drop plane meets D_ell.
-2. **Mechanism (item 2): none, with reasons.** (a) No sign: each of the five stage-10 functions has certified real
-   zeros on the real stage-9 cover inside D_ell; so do pairs; so do TRIPLES (two certified real jets in D_ell where
+2. **Mechanism (item 2): none, with reasons.** (a) No sign: each of the five stage-10 functions has real zeros on
+   the real stage-9 cover inside D_ell (certified for four of the five rows, by a parity argument for all five); so
+   do pairs; so do TRIPLES (two certified real jets in D_ell where
    three of the five vanish and the other two do not). A real argument on D_ell must use at least four of the five
    functions together, exactly as the complex count says (margin 2). (b) Isotropy audit: among all mechanisms and
    degeneracy loci of (i) there is one positive definite form, kappa^2 + 4h^2 (the planes h = +-i/2), and (i) shows
@@ -34,7 +35,7 @@ real shortcut could sit is now occupied by certified real points.
    region; M40's stage-9 mechanism is silent there over R exactly as over C. A second engine (JetSys, 2400 bits)
    confirms v in Pi at the transported jet to 645 digits. The same real jet was found in CORE10
    (nr2 = q/2, ni2 = -r/2 to 20 digits, unique among 57 real fibre points) and all five stage-10 rows are certified
-   non-zero at it: stage 10 excludes it. Meaning of (R_A): Sec. 4.3.
+   non-zero at it: stage 10 excludes it. Meaning of (R_A): Sec. 4.4.
 4. **Real picture (item 4).** Real points are 10-20 % of the 536 at every point tested, with no difference between
    the regions (prior art); single functions, pairs, triples, H_R, E_T(R) all have real points in D_ell (this lane).
 
@@ -235,7 +236,8 @@ quadratic and the test passes.
   with no change of behaviour.
   At (3.76, 2.05) the tracker shows a sign flip of sigma without passing through 0 (-0.250 to +0.251) and Newton on
   'ET' diverges: a tracker artefact (uncertified path), not a point of E_T.
-- Newton on 'ET' directly from M56's zero k22: no convergence (26 iterations); the continuation was needed.
+- Newton on 'ET' directly from M56's zero k22: no convergence (26 iterations, `runs/etn_k22.txt`); the continuation
+  was needed.
 
 **4.3 Second model: the same jet in CORE10** (`s11_transport.py`, `runs/transport_ET1_k22.txt`). msolve's real fibre
 at (1, 3, 23/20) (72 real points), Newton to (1, g, s) of 4.1: 57 distinct real fibre points; exactly one has
@@ -396,3 +398,21 @@ Observations not explained:
 
 (`swarm/M56/runs/qmodel.pkl` is not in git: rebuild it with `swarm/sw run M56 swarm/M56/m56_qmodel.py 15`, 2.5 min.)
 No cluster request is pending. No process of this lane is running.
+
+## 10. Candidate entries for the knowledge base and the fact graph (for the orchestrator)
+
+- K66 (rewrite): (AX)(i) over R. Besides det S (M56): each stage-10 function, pairs and triples of them have certified
+  real zeros in D_ell, and E_T(R) is not empty (certified point in D_ell, second engine JetSys, CORE10 transport). So
+  neither transversal rigidity, nor (R_A), nor any criterion from at most three of the five functions holds over R,
+  also not on the region Theorem 1 uses. Reopen only with a jet-dependent (Positivstellensatz-type) identity in hand.
+- New lesson [real][brief]: Theorem 1 needs (AX) only where the flux Hessian at the crossing is definite:
+  g (g - 4h + 4s) > 0 for (i), g (g - 4h) > 0 for (ii). State the scope of a finite statement by the theorem that
+  uses it; p0 = (1, -2, 3/2) lies on the boundary v = 0 and is not needed.
+- Tool pitfalls [num]: (a) Python `max()` and `<` on overlapping arb balls are not order relations (a maximum over
+  balls returned the first element; printed -inf): compare log10 of midpoints or use arb's certain comparisons one
+  by one. (b) Trackers with per-coordinate relative scales stall or report false folds when a coordinate crosses
+  zero: scale by groups. (c) An inexact Jacobian shows as linear Newton convergence with a fixed rate (0.014 here)
+  and a failing Krawczyk test at a correct zero: print the convergence history. (d) Wall-clock limits fire after a
+  session pause: limit CPU time.
+- Facts: (R_A) over R [45dd7b17]: evidence for "fails over R at a certified real jet in D_ell" (after refereeing);
+  (AX)(i) [73f54d5f] and Theorem 1 [80cae07b]: note on the scope D_ell (after refereeing `scope.md`).

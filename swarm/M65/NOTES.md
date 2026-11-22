@@ -1,10 +1,9 @@
-Last updated 2026-11-22 00:51 by M65 (Claude Fable 5.2)
+Last updated 2026-11-22 00:52 by M65 (Claude Fable 5.2)
 
 # M65 notes: (AX)(i) over the reals
 
-Status (2026-11-21 20:19): started. Reading done so far: rules, MISSION, PRIOR_ART, M24 Thm 1, M27 Thm A, M32 Lemma 2 / Thm G,
-M37 Lemma H / C, M40 theorem.md, M56 result, M63 Sec. 2-5, 7, X39 plane_audit Sec. 2-3, moving_audit Sec. 7, guide
-l. 1415-1460.
+Status (2026-11-22 00:52): FINISHED. result.md (Sec. 0-10) and scope.md are complete; all items 1-4 of the brief answered;
+no process running, no cluster request. A fresh agent has nothing left to do except optional items of result.md Sec. 7-8.
 
 ## Plan (items of the brief)
 
@@ -92,3 +91,5 @@ l. 1415-1460.
   all in D_ell, crosses h = s near 1.42; CORE10 jet tracked independently matches q/2, -r/2 at all 110 points; rows
   keep signs ++-++ except core[6], which changes sign between h = 0.4527 and 0.4431. result.md Sec. 4.5 added.
   No process running.
+- 2026-11-22 00:52: tidied runs/ (first attempts in runs/old/ with a README); result.md Sec. 10 (candidate knowledge entries) added.
+  LANE ENDED.

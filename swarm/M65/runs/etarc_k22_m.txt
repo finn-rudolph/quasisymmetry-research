@@ -15,3 +15,4 @@ SIGN CHANGE of sigma between (g, s) = (2.99415517, 1.15363348) and (2.97084431, 
 Newton on ET: converged True (33 its, 8.8e-61); (g, s) = (2.987628171595727, 1.153860011850802)
 E_T(R) point: (h, g, s) = (1, 2.9876281715957273554806761, 1.1538600118508022251972989); g*v = 10.764628 (ell); q = -9.00373709404670; v = (-4.38829704664, 7.83560172413); max |y| = 8.478e+05; Krawczyk FAIL (max margin 2.41e+66)
 # done 121s cpu, 103 accepted steps
+# note (M65, 2026-11-22 00:51): this run used the Jacobian of 'ET' without dq/dg, dq/ds (Newton linear, Krawczyk FAIL above); the zero is right; certificate with the corrected Jacobian: runs/etcert_ET1_k22.txt

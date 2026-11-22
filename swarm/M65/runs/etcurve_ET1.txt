@@ -146,3 +146,5 @@ h = 0.40581  g = 1.45135458  s = 0.64467967  g*v =    3.493 ell  v = (-0.8084, 1
 h = 0.40530  g = 1.48252115  s = 0.63566139  g*v =    3.564 ell  v = (-0.8208, 1.7632)  max|y| = 5.2e+01  CORE10: conv True, |nr2 - q/2| = 5.7e-03, |ni2 + r/2| = 7.2e-02, rows[8,5,9,6,17] signs +-+--, log10 rel -8 -11 -10 -11 -12
 h = 0.40556  g = 1.46350019  s = 0.64105111  g*v =    3.520 ell  v = (-0.8131, 1.7513)  max|y| = 4.8e+01  CORE10: conv True, |nr2 - q/2| = 0.0e+00, |ni2 + r/2| = 0.0e+00, rows[8,5,9,6,17] signs ++--+, log10 rel -8 -9 -10 -11 -11
 h = 0.40530  g = 1.48252115  s = 0.63566139  g*v =    3.564 ell  v = (-0.8208, 1.7632)  max|y| = 5.2e+01  CORE10: conv True, |nr2 - q/2| = 0.0e+00, |ni2 + r/2| = 0.0e+00, rows[8,5,9,6,17] signs ++--+, log10 rel -8 -9 -10 -11 -11
+h = 0.40524  g = 1.49105013  s = 0.63334814  g*v =    3.584 ell  v = (-0.8244, 1.7688)  max|y| = 5.4e+01  CORE10: conv True, |nr2 - q/2| = 0.0e+00, |ni2 + r/2| = 0.0e+00, rows[8,5,9,6,17] signs ++--+, log10 rel -8 -9 -10 -11 -11
+# stopped by hand at the turning point in h (h = 0.4052): natural parametrisation cannot pass it
