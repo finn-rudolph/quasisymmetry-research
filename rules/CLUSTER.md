@@ -1,4 +1,4 @@
-Last updated 2026-11-20 22:07 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-22 09:21 by the graph and rules cleanup agent of round 9's close (Claude Opus 5.5)
 
 # Cluster rules (orchestrator only)
 
@@ -30,7 +30,7 @@ Lanes request jobs as in `rules/LANE.md` (Cluster requests). This file is how th
 - `mit_preemptable`: 1024 cores / 4 TB per user, at most 48 h; a preempted job is requeued and restarts FROM SCRATCH
   (msolve cannot checkpoint). Nodes up to about 1.5 TB. Exclude node1305.
 - At most 256 queued or running jobs per user, every array task counted (QOSMaxSubmitJobPerUserLimit): split large
-  censuses into waves, or let one task handle several points / primes.
+  censuses into waves, or let one task handle several points / primes (`index_wave.sh`).
 - A user may raise the time limit of a PENDING job (`scontrol update JobId=<id> TimeLimit=2-00:00:00`), not of a
   running one. To continue after a likely timeout, queue a replacement with `--dependency=afternotok:<id>`.
 - Scheduling: after a maintenance reservation the oldest pending jobs start first (age priority, about 4e4, outweighs
@@ -47,7 +47,8 @@ Lanes request jobs as in `rules/LANE.md` (Cluster requests). This file is how th
   `qslib/cluster/gen_solve.sh` (run through `shell_job.sbatch`: a generator, then msolve on each target with timeout,
   lint and answer parsing; exit 1 if any target has no answer, so `afternotok` fires; `qslib/README.md`). Use
   `gen_solve.sh` for new requests. Other generic drivers: `python_job.sbatch`,
-  `singular_cert.sbatch`, `gen_then_solve.sbatch`; `watch_jobs.sh` is a watcher to run ON the cluster.
+  `singular_cert.sbatch`, `gen_then_solve.sbatch`, `index_wave.sh` (several consecutive indices in one array task,
+  for the 256-job limit); `watch_jobs.sh` is a watcher to run ON the cluster.
 - Never edit a driver that queued or running jobs execute (bash reads scripts lazily; git replaces files, which is
   safe, but in-place edits are not): add a mode or copy to a new name.
 - Exact Gröbner runs: `msolve -g 2 -m 2000` (pair cap; without it exact runs were OOM-killed at 380 GB in the symbolic
@@ -64,9 +65,9 @@ Lanes request jobs as in `rules/LANE.md` (Cluster requests). This file is how th
 - When an answer gates a lane or a statement, submit both primes at once, not the second after the
   first has answered.
 - Rows of `JOBS.md`: `| time | request | event | job IDs | details |`, events `REQ` (lane, via `swarm/sw ask`),
-  `SUB`, `OUT`, `NOTE`. Append only; never edit earlier rows. The time comes from the clock (`date '+%m-%d %H:%M'`,
-  or `cluster_out.py`), never from memory: hand-written times were wrong twice. Jobs of earlier rounds are logged in the current round's
-  `JOBS.md` when they report.
+  `SUB`, `OUT`, `NOTE`. Append only; never edit earlier rows. Times from `date '+%m-%d %H:%M'` or `cluster_out.py`
+  (`rules/COMMON.md`, Files; hand-written times were wrong twice). Jobs of earlier rounds are logged in the current
+  round's `JOBS.md` when they report.
 
 ## Watcher
 

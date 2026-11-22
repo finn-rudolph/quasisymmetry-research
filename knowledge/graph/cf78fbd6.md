@@ -2,10 +2,10 @@
 id = "cf78fbd6"
 title = "Source of CORE10's monomial pivots (M64)"
 kind = "side result"
-group = "Q2"
+group = "Q2 invariant jets"
 tags = ["AX", "GB"]
 status = "proved"
-updated = "2026-11-21 18:10 by the referee of M64 (Claude Opus 5.5)"
+updated = "2026-11-22 09:16 by the graph cleanup agent of round 9's close (Claude Opus 5.5)"
 statement = """
 In M43's elimination of qexp's (AX)(i) export to CORE10 (`rounds/R8/cluster_out/M43_CORE10/core10.log`), the exponent
 vector in (h0, g0, s0) of each of the 18 pivots equals that of its block entry, plus the sum over the earlier

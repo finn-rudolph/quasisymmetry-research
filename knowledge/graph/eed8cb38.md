@@ -2,10 +2,10 @@
 id = "eed8cb38"
 title = "Stage-10 obstruction at general axis-type jets: nine directions, complex pivots, 14 functionals (M66)"
 kind = "lemma"
-group = "General axis jets"
+group = "Q5 general axis jets"
 tags = ["general", "vacuum"]
 status = "proved"
-updated = "2026-11-22 02:43 by the referee of M66 (Claude Opus 5.5)"
+updated = "2026-11-22 09:16 by the graph cleanup agent of round 9's close (Claude Opus 5.5)"
 statement = """
 Let L be 10 or 11, n = L - 2, zeta = x + i y, and y a real stage-(L-1) jet at an axis-type point in M36's normal form
 with second jet (P, h, u11, u12, u21) (h = -T); sigma = u11 + i s2 with s2 = (u12 + u21)/2, eta = -P + i h,

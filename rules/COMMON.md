@@ -1,4 +1,4 @@
-Last updated 2026-11-21 15:37 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-22 09:21 by the graph and rules cleanup agent of round 9's close (Claude Opus 5.5)
 
 # Rules for every agent (lanes, referees, checkers, orchestrator)
 
@@ -7,8 +7,9 @@ Role-specific rules: `rules/LANE.md`, `rules/REFEREE.md`, `rules/ORCH.md`, `rule
 ## Files
 
 - Every maintained file starts with the line `Last updated <YYYY-MM-DD HH:MM> by <agent>` (workstation time; take it
-  from `date`, as every time you write into a file, NOTES entries and table rows included; never from memory). Update the line whenever you change the file. Exceptions: bulletins and job logs (every line carries
-  its own time); fact files in `knowledge/graph/` (the `updated` field of their front matter).
+  from `date`, as every time you write into a file, NOTES entries and table rows included; never from memory). Update
+  the line whenever you change the file. Exceptions: bulletins and job logs (every line carries its own time); fact
+  files in `knowledge/graph/` (the `updated` field of their front matter).
 - Each fact lives in one place. When you move text, delete it where it was; refer to it by file and section.
 - Exactly one round is active; its name is in `rounds/CURRENT` (e.g. `R8`). Its directory holds `LANES.md` (the lanes
   of the round), `IDEAS.md` (ideas and unexplained regularities), `BULLETIN.md` and `JOBS.md` (cluster requests and

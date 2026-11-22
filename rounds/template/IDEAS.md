@@ -6,10 +6,8 @@ So that no idea is lost (`rules/ORCH.md`, "A round's life"). Every idea raised i
 entry: from panels, lanes (`result.md` open ends), referees' leads, prior-art checks, the user, the orchestrator. The
 ledger lists observations that hold in the data but that nobody can explain yet; they are candidate questions for
 exploration lanes. Rewrite an entry when its state changes; do not append. A tried idea gets a brief verdict and a
-pointer to the lane's and the referee's files, not the details. Numbers are kept when an entry is carried over. At the
-round's close, unexplored ideas and unexplained entries move to the next round's IDEAS.md; an explored idea moves only
-if it is still promising and its information is not already recorded elsewhere (`rules/ORCH.md`, "Keeping the files
-clean"); the others stay here with their verdict.
+pointer to the lane's and the referee's files, not the details. Numbers are kept when an entry is carried over; what
+moves to the next round at the close: `rules/ORCH.md`, "Keeping the files clean".
 
 ## Ideas
 

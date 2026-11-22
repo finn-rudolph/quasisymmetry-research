@@ -2,10 +2,10 @@
 id = "e6dbe69f"
 title = "Bounded stage-9 continuation at smooth crossing fibres (X40)"
 kind = "side result"
-group = "Q2"
+group = "Q2 invariant jets"
 tags = ["AX", "vacuum"]
 status = "proved"
-updated = "2026-11-22 00:10 by the referee of X40 (Claude Opus 5.5)"
+updated = "2026-11-22 09:16 by the graph cleanup agent of round 9's close (Claude Opus 5.5)"
 statement = """
 At an axis-type point of the symmetry line (vacuum, stellarator-symmetric; k0 = 1, (h0, g0, s0) fixed, g0 != 0) the
 ideal of the invariant stage-9 conditions of M25's line system, in its 43 jet coordinates and a0 (a1 by (E0)), is

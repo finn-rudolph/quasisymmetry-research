@@ -6,7 +6,7 @@ group = "(AX)(ii-a)"
 tags = ["AX", "vacuum", "cert"]
 status = "proved"
 part_of = "1ca0e753|(AX)"
-updated = "2026-11-21 10:10 by the referee of M62 (Claude Opus 5.5)"
+updated = "2026-11-22 09:16 by the graph cleanup agent of round 9's close (Claude Opus 5.5)"
 statement = """
 (AX)(ii-a), second target, at stage 10 for all complex (h0, g0) with g0 != 0: every invariant vacuum stage-10 jet
 (k0 = 1, s0 = 0) with nr2 = 0 has ni2 = 0 (nr2 = 0 => ni2 = 0)."""
@@ -42,5 +42,5 @@ covers = "all 8 lines tested"
 stage = "10"
 primes = "two primes"
 note = "Independent engine (M40): the chart nr2 = 0, ni2 != 0 is empty at stage 10 on all 8 lines tested."
-checked_by = ["388e24d8|M40's engine"]
+depends_on = ["388e24d8|M40's engine", "cf2727dc|msolve"]
 +++

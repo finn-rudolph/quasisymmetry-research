@@ -1,4 +1,4 @@
-# Last updated 2026-11-22 02:43 by the referee of M66 (Claude Opus 5.5)
+# Last updated 2026-11-22 09:23 by the graph cleanup agent of round 9's close (Claude Opus 5.5)
 # Layout of the overview rendered by `swarm/sw facts render` (sections, group order, group headings, header).
 # Groups not named here are rendered at the end of the section for the kind of their facts.
 
@@ -16,7 +16,7 @@ uses. Files and verdict references: `swarm/sw facts show <id>`.
 "mod p" = unit ideal at 65521 and 32003/32009 unless said otherwise (65519 for M48, M51, M52, M60). No proof here
 has been read by a human. Verdicts: lanes' `REVIEW.md` ("M57 REVIEW, verdict 3" or "M57 v3"); rounds 3-7:
 `swarm/ORCH/referee_round3.md` ("referee_round3 <lane>"). Requests (`M52/IIA10`): `rounds/R*/JOBS.md`, outputs
-`rounds/R8/cluster_out/`. Round 8's record: `rounds/R8/RESULTS.md`.
+`rounds/R*/cluster_out/`. The rounds' records (from round 8): `rounds/R*/RESULTS.md`.
 """
 
 index_title = "Facts: index"
@@ -44,7 +44,7 @@ groups = ["Theorem 1", "Theorem B", "Theorem A0", "Theorem A_p", "Theorem G", "T
 [[sections]]
 name = "Finite statements"
 groups = ["(AX)", "(AX)(ii-b)", "(AX)(ii-a)", "(AX)(i)", "(AX0)", "(AX0)(ii)", "(AX0)(i)", "(AX0_2)", "(AX0_M)",
-          "(AX_p)", "Theorem B inputs", "(AXG'_9)", "(AXG_10)", "(A*_L)", "General axis jets"]
+          "(AX_p)", "Theorem B inputs", "(AXG'_9)", "(AXG_10)", "(A*_L)"]
 
 [[sections]]
 name = "Side results"
@@ -52,7 +52,7 @@ groups = ["(W)", "One-torus test", "Early constructions"]
 
 [[sections]]
 name = "Open questions (guide Sec. 7 numbering)"
-groups = ["Q2", "Q3", "Q4", "Q5", "Q6-Q9"]
+groups = ["Q2", "Q2 invariant jets", "Q3", "Q4", "Q5", "Q5 general axis jets", "Q6-Q9"]
 
 [[sections]]
 name = "Tools and engines (the trust base)"
@@ -69,7 +69,7 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
 "Theorem G*" = "Theorem G* (general vacuum, closed axes)"
 "Near-symmetry rigidity" = "Near-symmetry rigidity (vacuum, MHS)"
 "Theorems Q, K2" = "Theorems Q, K2 (MHS, actual fields)"
-"(AX)" = "(AX) (the finite input of Theorem 1)"
+"(AX)" = "(AX) (the finite input of Theorem 1: at stage 10, or at finite stages)"
 "(AX)(ii-b)" = "(AX)(ii-b) (stage 10; all complex (h0, g0), g0 != 0)"
 "(AX)(ii-a)" = "(AX)(ii-a) (stage 10; (h0, g0), g0 != 0)"
 "(AX)(i)" = "(AX)(i) (no jet with s0 != 0; (h0, g0, s0); stage 10 unless the title says otherwise)"
@@ -82,14 +82,15 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
 "Theorem B inputs" = "(P_G), (U), (S), (S0), (R*) (inputs of Theorem B; M26 Statements 43-48; stages as computed)"
 "(AXG'_9)" = "(AXG'_9) and (AXG'_L) (finite input of Theorem G)"
 "(A*_L)" = "(A*_L) (finite input of Theorem G*)"
-"General axis jets" = "Stage-L structure at general axis-type jets (inputs of Theorems G, G*)"
 "(W)" = "(W) on closed-line surfaces (side question of the user; not the Boozer form)"
 "One-torus test" = "One-torus test, linear (M28 G7; axisymmetric flux tori)"
 "Early constructions" = "Early constructions (rounds 1-3)"
 "Q2" = "Q2. Proof of (AX)"
+"Q2 invariant jets" = "Q2: structure of the stage-L conditions of (AX) (invariant crossing jets, M31's line rows)"
 "Q3" = "Q3. Crossing with W = 0"
 "Q4" = "Q4. Pressure"
 "Q5" = "Q5. General case far from symmetry"
+"Q5 general axis jets" = "Q5: structure of the stage-L conditions at general axis-type jets (behind (AXG'_L), (A*_L))"
 "Checkers" = "Certificate checkers"
 
 # Order of the facts in a group (ids; the overview lists the others after them by kind and title).
@@ -140,7 +141,6 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
 "(AX)" = [
   "1ca0e753",  # (AX)
   "71997388",  # (AX) at finite stages
-  "383be15b",  # D[1,1,0] and D[0,3,0] are multiples of D[0,0,1] (M62)
 ]
 "(AX)(i)" = [
   "73f54d5f",  # (AX)(i)
@@ -190,7 +190,7 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "1da07e86",  # (AXG'_L)
   "cdb49a21",  # The 6-jets of M36's certified real stage-9 jets do not extend to stage 10 (M66)
 ]
-"General axis jets" = [
+"Q5 general axis jets" = [
   "c437be02",  # General re-centring identity at axis-type jets (M66)
   "eed8cb38",  # Stage-10 obstruction at general axis-type jets: nine directions, complex pivots, 14 functionals (M66)
 ]
@@ -218,16 +218,6 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
 "Q2" = [
   "8fed9423",  # Q2. Proof of (AX)
   "ae63ff29",  # Re-centring mechanism (M40 Theorem 2)
-  "d23b8cb5",  # Invariant stage 10 is the re-centring condition (M63)
-  "584ee5f0",  # Fibre directions are triangular in the z-exponent, stages 9-11 (M63)
-  "f306189d",  # Stage-10 obstruction at invariant crossing jets: five functionals (M63)
-  "c6e4bc52",  # CORE10's and M52's stage-10 rows as jet functionals (M63)
-  "eaaacfba",  # Fibre image at invariant crossing jets, every stage L >= 9 (X39)
-  "7ba570a5",  # Line and axis lifts of the frozen obstruction tower (X39)
-  "97381efd",  # Finite generation of the frozen obstruction tower, and its failure on h = s (X39)
-  "d3987f71",  # T and D as residuals of the slaved field u = N/W, and their syzygy (M64)
-  "892a2711",  # Dictionary between M31's line rows and the jet-side fibre columns, stages 5-11 (M64)
-  "cf78fbd6",  # Source of CORE10's monomial pivots (M64)
   "0e3b3ff8",  # M40 Theorem 3: (R) gives (AX)(i) and (AX)(ii-a)
   "accd84a5",  # (R): M40's stage-9 conditions (R_A), (R_B)
   "c9108d5f",  # (R) fails at exceptional parameters
@@ -239,7 +229,20 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "d3459ac5",  # Real common zeros of three stage-10 rows in D_ell (M65)
   "322e3b60",  # The h0 = s0 escape goes to the cusp z5 (M46 Prop. 5)
   "ca81d136",  # E_10 of (AX)(i), (ii-a) has no component over Q (M41)
+]
+"Q2 invariant jets" = [
+  "d23b8cb5",  # Invariant stage 10 is the re-centring condition (M63)
+  "584ee5f0",  # Fibre directions are triangular in the z-exponent, stages 9-11 (M63)
+  "f306189d",  # Stage-10 obstruction at invariant crossing jets: five functionals (M63)
+  "eaaacfba",  # Fibre image at invariant crossing jets, every stage L >= 9 (X39)
+  "7ba570a5",  # Line and axis lifts of the frozen obstruction tower (X39)
+  "97381efd",  # Finite generation of the frozen obstruction tower, and its failure on h = s (X39)
   "e6dbe69f",  # Bounded stage-9 continuation at smooth crossing fibres (X40)
+  "d3987f71",  # T and D as residuals of the slaved field u = N/W, and their syzygy (M64)
+  "383be15b",  # D[1,1,0] and D[0,3,0] are multiples of D[0,0,1] (M62)
+  "892a2711",  # Dictionary between M31's line rows and the jet-side fibre columns, stages 5-11 (M64)
+  "cf78fbd6",  # Source of CORE10's monomial pivots (M64)
+  "c6e4bc52",  # CORE10's and M52's stage-10 rows as jet functionals (M63)
 ]
 "Q6-Q9" = [
   "f67de93b",  # Q6. Exceptional symmetric data

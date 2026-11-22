@@ -2,10 +2,10 @@
 id = "eaaacfba"
 title = "Fibre image at invariant crossing jets, every stage L >= 9 (X39)"
 kind = "lemma"
-group = "Q2"
+group = "Q2 invariant jets"
 tags = ["AX"]
 status = "proved"
-updated = "2026-11-21 15:40 by the referee of X39 (Claude Opus 5.5)"
+updated = "2026-11-22 09:16 by the graph cleanup agent of round 9's close (Claude Opus 5.5)"
 statement = """
 For every L >= 9, with m = L - 7 and n = L - 2, at every invariant stage-(L-1) jet y at the crossing over (h, g, s)
 with h g != 0: the invariant stage-(L-1) jets with the same levels <= L-4 as y form an affine space whose directions,

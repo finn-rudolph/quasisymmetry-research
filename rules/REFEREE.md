@@ -1,4 +1,4 @@
-Last updated 2026-11-21 15:01 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-22 09:21 by the graph and rules cleanup agent of round 9's close (Claude Opus 5.5)
 
 # Rules for referees and prior-art checkers
 
@@ -38,10 +38,9 @@ Input: the lane's `swarm/<ID>/MISSION.md`, `result.md`, `NOTES.md`, its proofs a
    with pointers instead of restated detail.
 5. Your own scripts and logs that the review or the graph cites go into `swarm/<ID>/review/` (committed with the
    review; nothing over 2 MB); other scratch files stay outside the repository.
-   An exploration lane (no required result) is refereed the same way for what it claims; say which of its
-   observations are new.
-Later results about the lane's statements (for example cluster outcomes) are checked by a cluster-result check (below)
-before they change the knowledge graph.
+An exploration lane (no required result) is refereed the same way for what it claims; say which of its observations
+are new. Later results about the lane's statements (for example cluster outcomes) are checked by a cluster-result
+check (below) before they change the knowledge graph.
 
 ## Cluster-result check (after a lane's review)
 

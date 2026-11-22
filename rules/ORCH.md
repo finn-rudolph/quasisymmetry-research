@@ -1,4 +1,4 @@
-Last updated 2026-11-21 15:01 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-22 09:23 by the graph and rules cleanup agent of round 9's close (Claude Opus 5.5)
 
 # Rules for the orchestrator
 
@@ -96,10 +96,10 @@ A round is a set of lanes the user starts together; the user decides when it end
      `BULLETIN.md`, pointing to the next round. From then on the round's files are frozen. The round's `IDEAS.md` is
      closed in the same way: ideas and regularities move to the next round's `IDEAS.md` with their numbers as "Keeping
      the files clean" says; the others stay with their verdict.
-  4. Process check (from round 9): compare the round with the previous one on the baselines in `IDEAS.md` Sec. 2
-     (memory walls, lane-slot use, briefs that repeated earlier work, grade drifts found by the record's review,
-     cluster results that changed the graph without a referee, strongest-model hours on non-structural lanes); report to
-     the user.
+  4. Process check (from round 9): compare the round with the previous one on the baselines in the top-level
+     `IDEAS.md` Sec. 2 (memory walls, lane-slot use, briefs that repeated earlier work, grade drifts found by the
+     record's review, cluster results that changed the graph without a referee, strongest-model hours on
+     non-structural lanes); report to the user.
 - Opening round `R<n+1>`: create `rounds/R<n+1>/` from `rounds/template/`: `LANES.md` (the round's plan and lanes, with
   a section of the open items carried over), `IDEAS.md` (the open ideas and the ledger carried over; merge a note file
   the directory may already hold), `BULLETIN.md`, `JOBS.md` (a NOTE row for each job of an earlier round still running);
@@ -108,9 +108,9 @@ A round is a set of lanes the user starts together; the user decides when it end
   `rounds/CURRENT`).
 - During a round, every idea gets an entry in the round's `IDEAS.md` (template `rounds/template/IDEAS.md`) so that none
   is lost: panel answers, lanes' open ends, referees' leads, prior-art checks, the user, the orchestrator. Each ends as
-  tested (pointer), set aside (reason) or carried over. Its second part is the ledger of unexplained regularities:
-  observations that hold in the data but that nobody can explain; they are the candidate questions for exploration
-  lanes. The top-level `IDEAS.md` keeps longer-range and governance ideas.
+  tried (verdict, pointer), set aside (reason) or carried over. Its second part is the ledger of unexplained
+  regularities: observations that hold in the data but that nobody can explain; they are the candidate questions for
+  exploration lanes. The top-level `IDEAS.md` keeps longer-range and governance ideas.
 
 ## Keeping the files clean
 
