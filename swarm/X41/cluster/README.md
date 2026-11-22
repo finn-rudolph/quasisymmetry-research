@@ -1,4 +1,4 @@
-Last updated 2026-11-22 17:05 by X41 (Codex), parameter-input assistant
+Last updated 2026-11-22 17:37 by X41 (Codex), independent assistant
 
 # Proposed X41 parameter jobs (not registered here)
 
@@ -324,3 +324,60 @@ control produced and verified D=r-3; the nonunit control correctly returned
 dimension1. Both passed exact certificate checks, injected-error rejection and
 fresh-process replay: runs/ratio_unit_smoke.txt and ratio_nonunit_smoke.txt.
 No actual scaled model was solved locally by this request's author.
+
+## sigma11_hzero_q
+
+Priority high among original guard-line jobs. Resources: 1 core, 16 GB,
+48 hours. Run from the repository root through the orchestrator's shell job:
+
+    MALLOC_ARENA_MAX=2 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -B swarm/X41/guard_generic_gb.py --line hzero --order dp --seconds 172000 --tag sigma11_hzero_Q --replay > swarm/X41/runs/sigma11_hzero_Q.txt 2>&1
+
+The exact source is runs/hzero_affine_probe.json.gz, SHA256
+f3c4a6a276ddb1fae37384ec7f73dcf3edae697b0a909eeeda7b3f5725e9aa72.
+It has 37 equations in (S,N,a2v,a3v) over Q(tau), with h=0,g=tau!=0,
+S=v_s1v and N=v_ni2, and v_s0=1 throughout. The prepared input is one
+629601-byte chunk, runs/sigma11_hzero_Q.input000.sing. Its portable driver,
+verifier and manifest were generated locally without solving this model.
+
+This model specializes the ORIGINAL saved J11 before normal elimination.
+Four subsequent background pivots solve a4,a5,a6,a7 with coefficients
+384,-7680*tau,368640*tau,-10321920*tau^2. Every division is by a rational
+scalar or a power of tau, so no further point on this punctured line is
+discarded. In particular this is not a specialization of a generic chart
+that had already divided by h. The original free tail is retained in the
+source metadata: a8 is free, and the remaining normal ni8 is free with
+reconstruction. A homogeneous v_s0=0 tail kernel exists on h=0; this job
+answers normalized existence and must not be interpreted as full column
+rank there.
+
+The new driver uses affine_gb.py's certificate and hardened process helpers.
+It stores a basis G and matrices T,U with I*T=G and G*U=I, verifies every
+S-pair and deliberate-error rejection, and saves all coefficient denominators.
+If G=[1], it forms the monic polynomial D(tau), the lcm of all coefficient
+denominators of T, and checks the polynomial identity
+
+    D(tau)=sum_i C_i(tau,S,N,a2v,a3v)*I_i
+
+over Q[tau,S,N,a2v,a3v], with every coefficient denominator of C checked
+to be a rational scalar. It replays the certificate in a fresh Singular
+process. Fatal allocation/restart logs, missing markers, incomplete identities
+or incomplete denominator clearing are rejected even if the process exits 0.
+Artifacts larger than 1.8MB are compressed and chunked; hashes allow exact
+fresh-process restoration and replay.
+
+Interpretation: a checked unit identity confines normalized h=0 resonances
+to the finite set of nonzero roots of D(tau). Constant D proves no normalized
+resonance on the punctured line. A nonconstant D is only a container, and
+its root fibres remain separate tasks. A nonunit answer is retained with
+dimension and, when zero-dimensional over Q(tau), vector-space length;
+it gives a generic incidence diagnosis without asserting a real point.
+Timeout or memory exhaustion is no mathematical outcome and requires
+resource escalation. No FGLM is attempted on a positive-dimensional result.
+
+Validation: tiny planted unit and dimension-one controls passed exact
+identities, fault injection and fresh-process replay in
+runs/guard_unit_smoke.txt and runs/guard_nonunit_smoke.txt. The unit control
+independently checked D=tau-3. No actual h=0 model was solved locally by
+this request's author. The driver also accepts the other four original
+guard-line residual models; those are not requested here and do not yet
+include additional background-pivot reduction.

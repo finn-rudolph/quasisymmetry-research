@@ -1,0 +1,3 @@
+H0_POLE s7v h_order 1 N0terms 61 remainder_terms 187 degreeX 8 zero False
+H0_POLE ni8 h_order 1 N0terms 61 remainder_terms 187 degreeX 8 zero False
+DONE candidate_hcancel_poles.json bytes 74512 seconds 0.193 rss 36212

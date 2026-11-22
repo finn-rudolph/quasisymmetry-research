@@ -1,0 +1,49 @@
+{
+  "updated": "2026-11-22 17:44 by X41 (Codex)",
+  "passed": true,
+  "records": [
+    {
+      "r": -16,
+      "determinant_z_degrees": [
+        44,
+        51
+      ],
+      "gcd": "1"
+    },
+    {
+      "r": -8,
+      "determinant_z_degrees": [
+        44,
+        51
+      ],
+      "gcd": "1"
+    },
+    {
+      "r": 8,
+      "determinant_z_degrees": [
+        44,
+        51
+      ],
+      "gcd": "1"
+    },
+    {
+      "r": -6,
+      "determinant_z_degrees": [
+        44,
+        51
+      ],
+      "gcd": "1"
+    }
+  ],
+  "source_sha256": "11caccfe46ca95e3b19ea0d326158a7b9d5da7aecae39ce799e53b67f5991bb9",
+  "pencil_sources": {
+    "macaulay_pencil_r-16.json.gz": "5c773b04aeb2a725a260081d1ae7edb3394cfe1a39db9a63a2124a15c88609c7",
+    "macaulay_pencil_r-8.json.gz": "a46b42d28ad971340ed4b724db3970b30f6f727375f2963f97abdc9e102f1276",
+    "macaulay_pencil_r8.json.gz": "ddf6670b17139c2f1b2d9d126e8fc4ccf4d8ca7b6736bd27634f762469390c01",
+    "macaulay_pencil_r-6.json.gz": "4cf2fab76d6fa8b68cbf035484c97d2e1d284eccd36fefe96e632999f812fe5d"
+  },
+  "script_sha256": "aa7eac7ea07352bff248de805a9f1274c8e92e42810ec5eb4bf1b2ebf3416c0e",
+  "solver_log_sha256": "389320e537bc17d8dcdd8601a74677228f8b41ce66c0a0b3b4315ed9c08f0080",
+  "seconds": 8.850177593994886,
+  "scope": "Exact unit gcds of two determinant pencils imply no solutions to the polynomial conditional four-core model at these r, for any z. Interpretation as original jets requires valid candidate maps; no unconditional exclusion."
+}

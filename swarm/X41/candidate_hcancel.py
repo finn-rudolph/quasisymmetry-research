@@ -1,4 +1,4 @@
-# Last updated 2026-11-22 17:35 by X41 (Codex), moving-family assistant
+# Last updated 2026-11-22 17:37 by X41 (Codex), moving-family assistant
 """Exact h-adic pole cancellation modulo F,G using tiny polynomial divisions."""
 import hashlib,json,resource,subprocess,time
 from pathlib import Path
@@ -12,6 +12,42 @@ def main():
     ctx=fmpq_mpoly_ctx.get(names,ordering=Ordering.lex);h,g,x,y,a8=ctx.gens();zero,one=ctx.constant(0),ctx.constant(1)
     parse=lambda s:parse_generic(s,ctx,names);ath0=lambda f:f.compose(zero,g,x,y,a8)
     F,G=[parse(q[k]) for k in ['F','G']];F0,G0=ath0(F),ath0(G)
+    def fraction(n,d=one):
+        if not n:return zero,one
+        z=n.gcd(d);n=n/z;d=d/z;c=d.leading_coefficient();return n/c,d/c
+    def plus(a,b):return fraction(a[0]*b[1]+b[0]*a[1],a[1]*b[1])
+    def times(a,b):return fraction(a[0]*b[0],a[1]*b[1])
+    def negate(a):return -a[0],a[1]
+    def inv(a):assert a[0];return fraction(a[1],a[0])
+    def bgcoeffs(f):
+        pieces={}
+        for m,c in f.to_dict().items():
+            assert not m[0]
+            key=(m[2],m[3]);mm=list(m);mm[2]=mm[3]=0
+            pieces.setdefault(key,{})[tuple(mm)]=c
+        return {k:ctx.from_dict(v) for k,v in pieces.items()}
+    def small_linear_representation(N):
+        basis=[x*F0,y*F0,F0,G0];cols=[bgcoeffs(f) for f in basis];rhs=bgcoeffs(N)
+        mons=sorted(set(rhs).union(*(set(c) for c in cols)),reverse=True)
+        rows=[[fraction(c.get(m,zero)) for c in cols]+[fraction(rhs.get(m,zero))] for m in mons]
+        at=0;pivots=[]
+        for j in range(4):
+            options=[(len(rows[k][j][0]),k) for k in range(at,len(rows)) if rows[k][j][0]]
+            if not options:continue
+            k=min(options)[1];rows[k],rows[at]=rows[at],rows[k]
+            scale=inv(rows[at][j]);rows[at]=[times(v,scale) for v in rows[at]]
+            for k in range(len(rows)):
+                if k!=at and rows[k][j][0]:
+                    c=rows[k][j];rows[k]=[plus(v,negate(times(c,w))) for v,w in zip(rows[k],rows[at])]
+            pivots.append(j);at+=1
+        if any(all(not v[0] for v in row[:4]) and row[4][0] for row in rows):return None
+        sol=[(zero,one)]*4
+        for i,j in enumerate(pivots):sol[j]=rows[i][4]
+        try:values=[n/d for n,d in sol]
+        except Exception:return None
+        A=values[0]*x+values[1]*y+values[2];B=values[3]
+        assert N==A*F0+B*G0
+        return A,B,'four_column_linear_algebra'
     def representation(N):
         if not N:return zero,zero,'zero'
         for fs,gs,swap in [(F0,G0,False),(G0,F0,True)]:
@@ -24,7 +60,7 @@ def main():
                 b=r/gs
                 return (b,a,'divide_GF') if swap else (a,b,'divide_FG')
             except Exception:pass
-        return None
+        return small_linear_representation(N)
     maps={};certs=[]
     for name,m in d['normal_maps'].items():
         original=parse(m['numerator']);den=parse(m['denominator']);n=original

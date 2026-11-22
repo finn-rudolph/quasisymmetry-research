@@ -1,0 +1,1 @@
+VERIFIED exact Bezout identity; quotient degrees 83 54 multiplier degrees 53 82 bytes 1311355 seconds 1.889 rss 50380

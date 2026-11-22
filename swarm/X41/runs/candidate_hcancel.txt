@@ -2,12 +2,11 @@ CANCEL s0 h_before 0 h_after 0 terms 1 den 1
 CANCEL s1v h_before 0 h_after 0 terms 6 den g0
 CANCEL nr2 h_before 0 h_after 0 terms 2 den 1
 CANCEL nr3 h_before 0 h_after 0 terms 10 den g0
-NEEDS_MORE_LINEAR_ALGEBRA s7v step 3 N0terms 38 degreeXY 4
-CANCEL s7v h_before 4 h_after 2 terms 689 den h0^2*g0^7
-NEEDS_MORE_LINEAR_ALGEBRA ni8 step 3 N0terms 38 degreeXY 4
-CANCEL ni8 h_before 4 h_after 2 terms 689 den h0^2*g0^7
-NEEDS_MORE_LINEAR_ALGEBRA nr8 step 3 N0terms 32 degreeXY 4
-CANCEL nr8 h_before 3 h_after 1 terms 452 den h0*g0^6
+NEEDS_MORE_LINEAR_ALGEBRA s7v step 4 N0terms 61 degreeXY 5
+CANCEL s7v h_before 4 h_after 1 terms 651 den h0*g0^7
+NEEDS_MORE_LINEAR_ALGEBRA ni8 step 4 N0terms 61 degreeXY 5
+CANCEL ni8 h_before 4 h_after 1 terms 651 den h0*g0^7
+CANCEL nr8 h_before 3 h_after 0 terms 420 den g0^6
 CANCEL s6v h_before 2 h_after 0 terms 370 den g0^6
 CANCEL ni7 h_before 2 h_after 0 terms 370 den g0^6
 CANCEL nr7 h_before 1 h_after 0 terms 252 den g0^5
@@ -23,4 +22,4 @@ CANCEL nr4 h_before 0 h_after 0 terms 30 den g0^2
 CANCEL s2v h_before 0 h_after 0 terms 23 den g0^2
 CANCEL ni3 h_before 0 h_after 0 terms 23 den g0^2
 CANCEL ni2 h_before 0 h_after 0 terms 7 den g0
-DONE all_g_only False bytes 331569 seconds 0.111 rss 34520
+DONE all_g_only False bytes 325160 seconds 0.231 rss 34724

@@ -1,0 +1,74 @@
+// Last updated 2026-11-22 17:37 by X41 (Codex)
+short=0;option(redSB);
+ring Base=(0,tau),(x,y),dp;ideal I;
+execute(read("swarm/X41/runs/guard_unit_smoke.input000.sing"));
+
+proc checkCertificate(ideal II, ideal GG, matrix FF, matrix BB)
+{
+  matrix EE=matrix(II)*FF-matrix(GG);
+  if(size(ideal(EE))!=0){ERROR("FORWARD_IDENTITY_FAILED");}
+  print("FORWARD_IDENTITY_OK");
+  EE=matrix(GG)*BB-matrix(II);
+  if(size(ideal(EE))!=0){ERROR("REVERSE_IDENTITY_FAILED");}
+  print("REVERSE_IDENTITY_OK");
+  // reduce performs division by this list. The S-pairs below CHECK the claim.
+  attrib(GG,"isSB",1);
+  int i,j,k,n,ct; intvec ei,ej; poly lm,sp,rr;
+  for(i=1;i<=size(GG);i++){
+    if(GG[i]==0){ERROR("ZERO_BASIS_ENTRY");}
+    if(leadcoef(GG[i])!=1){ERROR("NONMONIC_BASIS_ENTRY");}
+    for(j=i+1;j<=size(GG);j++){
+      ei=leadexp(GG[i]);ej=leadexp(GG[j]);lm=1;
+      for(k=1;k<=nvars(basering);k++){
+        n=ei[k];if(ej[k]>n){n=ej[k];}lm=lm*var(k)^n;
+      }
+      sp=(lm/lead(GG[i]))*GG[i]-(lm/lead(GG[j]))*GG[j];
+      rr=reduce(sp,GG);
+      if(rr!=0){ERROR("BUCHBERGER_FAILED");}ct++;
+    }
+  }
+  print("BUCHBERGER_OK "+string(ct));
+  if(size(reduce(II,GG))!=0){ERROR("INPUT_REDUCTION_FAILED");}
+  // An injected error must change the checked polynomial identity.
+  FF[1,1]=FF[1,1]+1;
+  EE=matrix(II)*FF-matrix(GG);
+  if(size(ideal(EE))==0){ERROR("FAULT_INJECTION_MISSED");}
+  print("FAULT_INJECTION_REJECTED");
+}
+
+
+proc saveMatrix(matrix AA,string nm,string path)
+{
+  write(path,"// Last updated 2026-11-22 17:37 by X41 (Codex)");
+  write(path,"matrix "+nm+"["+string(nrows(AA))+"]["+string(ncols(AA))+"];");
+  int i,j;
+  for(i=1;i<=nrows(AA);i++){for(j=1;j<=ncols(AA);j++){
+    if(AA[i,j]!=0){write(path,nm+"["+string(i)+","+string(j)+"]="+string(AA[i,j])+";");}
+  }}
+}
+proc saveDenominators(matrix AA,string nm,string path)
+{
+  int i,j; poly pp;number dd;
+  for(i=1;i<=nrows(AA);i++){for(j=1;j<=ncols(AA);j++){
+    pp=AA[i,j];
+    while(pp!=0){
+      dd=denominator(leadcoef(pp));
+      if(dd!=1){write(path,nm+"["+string(i)+","+string(j)+"] "+string(dd));}
+      pp=pp-lead(pp);
+    }
+  }}
+}
+
+execute(read("swarm/X41/runs/guard_unit_smoke.G.sing"));ideal G=ideal(GM);
+execute(read("swarm/X41/runs/guard_unit_smoke.T.sing"));execute(read("swarm/X41/runs/guard_unit_smoke.U.sing"));checkCertificate(I,G,TT,UU);
+if(size(G)!=1 || G[1]!=1){ERROR("UNIT_EXPECTED");}
+number multiplierD=tau + (-3);matrix CT=multiplierD*TT;
+saveMatrix(CT,"CT","swarm/X41/runs/guard_unit_smoke.CT.sing");write("swarm/X41/runs/guard_unit_smoke.CTdenominators.txt","Last updated 2026-11-22 17:37 by X41 (Codex)");
+saveDenominators(CT,"CT","swarm/X41/runs/guard_unit_smoke.CTdenominators.txt");
+ring PolynomialRing=0,(x,y,tau),dp;ideal I;
+execute(read("swarm/X41/runs/guard_unit_smoke.input000.sing"));
+execute(read("swarm/X41/runs/guard_unit_smoke.CT.sing"));poly multiplier=tau + (-3);
+matrix E=matrix(I)*CT-matrix(ideal(multiplier));if(size(ideal(E))!=0){ERROR("POLYNOMIAL_UNIT_IDENTITY_FAILED");}
+print("POLYNOMIAL_UNIT_IDENTITY_OK");CT[1,1]=CT[1,1]+1;
+E=matrix(I)*CT-matrix(ideal(multiplier));if(size(ideal(E))==0){ERROR("POLYNOMIAL_FAULT_MISSED");}
+print("POLYNOMIAL_FAULT_REJECTED");print("CERTIFICATE_COMPLETE");quit;

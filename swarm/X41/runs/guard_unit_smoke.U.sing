@@ -1,0 +1,4 @@
+// Last updated 2026-11-22 17:37 by X41 (Codex)
+matrix UU[1][2];
+UU[1,1]=x;
+UU[1,2]=x+(-tau+3);

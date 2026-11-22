@@ -1,6 +1,15 @@
-Last updated 2026-11-22 17:35 by X41 (Codex)
+Last updated 2026-11-22 17:45 by X41 (Codex)
 
 Status: RESUMED by explicit user/orchestrator instruction. Turn1 report archived as result_turn1.md; the active target is all-parameter Sigma10 and Gamma11.
+
+## 2026-11-22 17:45: ratio exclusions, regular maps and original h=0 request
+
+- Two Macaulay determinant pencils have unitgcd on each r=-16,-8,8,-6. IndependentSingular checks all8pencils,4gcds andfaultinjection in8.85s. Thus no zero oftheconditionalfourcore occurs onanyofthese ratios, foranyz. conditional_container.md Sec7; nofulloriginalguardexclusion inferred.
+- Conditionalr=2 nowhasstage10finiteflatrank8 onz!=0 (resultantleadingcoefficientunit*z). Stage11normgcd=z*Q14^4; finitealgebraQ[z]/Q14 gives(A-A0)^2inthecoreideal andunitverticalBfibre, excludingall14remainingvalues. Structureassistantwritingtheexactproof; run19.3s/58MB, certificate1.60MB. OriginalJ interpretationawaitsregular-mapforwardcheck.
+- Exactnormalreconstructionnowadmitsg-onlydenominatorsinALL22maps, afterFG correctionsanda8=Psi(g,a2,a3)+h*b8. Tailderivativesare(-4,1/2) ins7,ni8, matchingtheknownh=0tail(-8,1). Thisisaregularparametrizedconstructedfamily; genericfixeda8canescapeash→0. candidate_regularize.py,runs/candidate_regular.json/txt. DirectoriginalJforwardidentitiesareinprogress; nofullh=0necessityclaim.
+- Preparedsigma11_hzero_q: originalJ11specializedh=0beforedivision, tau=g!=0,37equations/fourunknowns(S,N,a2,a3) aftertau-unitbackgroundpivots. Exactcertificate+denominator-clearedD(tau)identity,1core16GB48h. Unit/nonunitsmokesandfreshreplayspassed. guard_generic_gb.py andcluster/README.md; toregisterwiththissync. ThisaddressestheNORMALIZEDh=0question, distinctfromtheunavoidabletailkernel.
+- UnconditionalMacaulaylightprobe: fullsymbolicsupportretained; degree6matrix338x291hasmodularrank186, degree7matrix1009x548rank412 at(r,z)=(6,1). Degree8/9supports952/1556columns, notyetrow-reduced. Nofull-supportminorcertificatefromthesetests. Thisdoesnotexcludeaconstantmembershipcertificateorotherweighted/supportchoices. Fileunconditional_macaulay_probe.py/json/txt;7.68s/60MB.
+- Mainaffine10_Q_local6remainsactive,~18minutes/10500s,RSS966MB. AllclusterrequestsremainREQ. Noresult.md.
 
 ## 2026-11-22 17:35: certified finite conditional Gamma11 container
 

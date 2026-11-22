@@ -1,0 +1,4 @@
+// Last updated 2026-11-22 17:37 by X41 (Codex)
+matrix CT[2][1];
+CT[1,1]=1;
+CT[2,1]=-1;

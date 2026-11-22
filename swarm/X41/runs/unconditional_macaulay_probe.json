@@ -1,0 +1,34 @@
+{
+  "updated": "2026-11-22 17:37 by X41 (Codex)",
+  "source_sha256": "49899f562e5a5cb3d22c0538e832bd98d54cc6bd43f2cb3d5130797e1f71663e",
+  "reports": [
+    {
+      "degree": 5,
+      "rows": 86,
+      "columns": 138
+    },
+    {
+      "degree": 6,
+      "rows": 338,
+      "columns": 291,
+      "rank_mod65521_r6_z1": 186
+    },
+    {
+      "degree": 7,
+      "rows": 1009,
+      "columns": 548,
+      "rank_mod65521_r6_z1": 412
+    },
+    {
+      "degree": 8,
+      "rows": 2500,
+      "columns": 952
+    },
+    {
+      "degree": 9,
+      "rows": 5418,
+      "columns": 1556
+    }
+  ],
+  "scope": "Support counts and modular ranks only. A full-support nonzero minor could give a Q polynomial determinant certificate; no such certificate is inferred from deficient ranks."
+}

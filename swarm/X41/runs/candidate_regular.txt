@@ -1,0 +1,23 @@
+REGULAR s0 terms 1 den 1
+REGULAR s1v terms 6 den g0
+REGULAR nr2 terms 2 den 1
+REGULAR nr3 terms 10 den g0
+REGULAR s7v terms 591 den g0^7
+REGULAR ni8 terms 591 den g0^7
+REGULAR nr8 terms 420 den g0^6
+REGULAR s6v terms 370 den g0^6
+REGULAR ni7 terms 370 den g0^6
+REGULAR nr7 terms 252 den g0^5
+REGULAR s5v terms 218 den g0^5
+REGULAR ni6 terms 218 den g0^5
+REGULAR nr6 terms 140 den g0^4
+REGULAR s4v terms 118 den g0^4
+REGULAR ni5 terms 118 den g0^4
+REGULAR nr5 terms 70 den g0^3
+REGULAR s3v terms 57 den g0^3
+REGULAR ni4 terms 57 den g0^3
+REGULAR nr4 terms 30 den g0^2
+REGULAR s2v terms 23 den g0^2
+REGULAR ni3 terms 23 den g0^2
+REGULAR ni2 terms 7 den g0
+DONE candidate_regular.json bytes 127489 seconds 0.131 tail {'s7v': '-4', 'ni8': '1/2'}

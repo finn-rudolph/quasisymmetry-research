@@ -1,13 +1,15 @@
-# Last updated 2026-11-22 17:33 by X41 (Codex), moving-family assistant
+# Last updated 2026-11-22 17:36 by X41 (Codex), moving-family assistant
 """Light exact first divisibility test for remaining h poles in the FG algebra."""
-import hashlib,json,resource,subprocess,time
+import argparse,hashlib,json,resource,subprocess,time
 from pathlib import Path
 from flint import fmpq_mpoly_ctx,Ordering
 from schur import parse_generic,primitive
 HERE=Path(__file__).resolve().parent
 
 def main():
-    t=time.time();mp=HERE/'runs/candidate_maps.json';d=json.loads(mp.read_text())
+    ap=argparse.ArgumentParser();ap.add_argument('--maps',default='candidate_maps');ap.add_argument('--tag',default='candidate_h0_poles');args=ap.parse_args()
+    assert args.maps.replace('_','').isalnum() and args.tag.replace('_','').isalnum()
+    t=time.time();mp=HERE/'runs'/f'{args.maps}.json';d=json.loads(mp.read_text())
     qp=HERE/'runs/quadratic_elimination.json';q=json.loads(qp.read_text())
     names=d['names'];ctx=fmpq_mpoly_ctx.get(names,ordering=Ordering.lex);h,g,x,y,a8=ctx.gens();zero=ctx.constant(0)
     parse=lambda s:parse_generic(s,ctx,names)
@@ -48,7 +50,7 @@ def main():
          'graph_resultant_at_h0':str(ru),'normal_poles':records,'ratio_lines':lines,
          'scope':'Nonzero h0 remainder proves the corresponding numerator is nonzero moduloFG on the generic g/graph chart, so that displayed h pole cannot be removed by FG congruence. Zero is only a first divisibility test.',
          'elapsed_seconds':time.time()-t,'rss_kb':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss}
-    dest=HERE/'runs/candidate_h0_poles.json';dest.write_text(json.dumps(out,separators=(',',':'))+'\n')
+    dest=HERE/'runs'/f'{args.tag}.json';dest.write_text(json.dumps(out,separators=(',',':'))+'\n')
     assert dest.stat().st_size<2000000
     print('DONE',dest.name,'bytes',dest.stat().st_size,'seconds',round(time.time()-t,3),'rss',out['rss_kb'],flush=True)
 

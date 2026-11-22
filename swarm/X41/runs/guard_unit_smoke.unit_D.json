@@ -1,0 +1,11 @@
+{
+  "updated": "2026-11-22 17:37 by X41 (Codex)",
+  "polynomial": "tau + (-3)",
+  "coefficients_ascending": [
+    "-3",
+    "1"
+  ],
+  "degree": 1,
+  "distinct_denominators": 1,
+  "source_denominators_sha256": "c2eb5e8816029b62e9c9bb8918509d0497bc38a9b0b7cc51995408fcb833f275"
+}

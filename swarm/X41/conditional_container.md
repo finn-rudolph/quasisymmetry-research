@@ -1,4 +1,4 @@
-Last updated 2026-11-22 17:33 by X41 (Codex), independent assistant
+Last updated 2026-11-22 17:44 by X41 (Codex), independent assistant
 
 # A finite conditional parameter container
 
@@ -126,3 +126,20 @@ prime of the pure two-dimensional quotient contains 6h+g. Localization at
 6h+g is injective and the already verified residual identities descend.
 The fibre-length drop causes no flaw because global finite flatness across
 that line is not claimed. No logical gap was found in this audit.
+
+## 7. Four exact line exclusions in the polynomial conditional model
+
+For each c in {-16,-8,8,-6}, the two exact pencils D0(c,z),D1(c,z)
+have gcd one in Q[z]. Therefore their common zero set is empty, and the
+polynomial four-core system has no solution at r=c for any z. This uses
+the same adjugate ideal identities and does not require a degree bound.
+`check_macaulay_lines.py` independently checked all eight determinant
+identities, four gcds and an injected error in Singular (8.85 seconds,
+no Groebner basis). Data and transcript are `runs/check_macaulay_lines.json`
+and `runs/check_macaulay_lines.txt`, with source hashes recorded in the JSON.
+
+The r=-6 statement is an independent certificate of conditional emptiness
+within the original D chart. The other three ratios are original guard
+lines. Interpreting their polynomial conditional models as original jets
+requires the separate candidate-map extension argument; no unconditional
+original-J exclusion on any guard line is asserted here.

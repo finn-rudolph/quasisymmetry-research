@@ -1,13 +1,18 @@
-# Last updated 2026-11-22 17:27 by X41 (Codex), structural assistant
+# Last updated 2026-11-22 17:44 by X41 (Codex), structural assistant
 """Exact Euclidean certificates over Q[z]/(Q8), including vertical B fibres."""
-import gzip,json,subprocess,time,resource
+import argparse,gzip,json,subprocess,time,resource
 from pathlib import Path
 from flint import fmpq_mpoly_ctx,Ordering
 from affine_reduce import parse
 H=Path(__file__).resolve().parent
-d=json.loads(gzip.decompress((H/'runs/gamma_minus6.json.gz').read_bytes()))
+ap=argparse.ArgumentParser();ap.add_argument('--ratio2',action='store_true');args=ap.parse_args()
+source='guard_ratio2' if args.ratio2 else 'gamma_minus6'
+tag='gamma_ratio2_exception' if args.ratio2 else 'gamma_minus6_exception'
+d=json.loads(gzip.decompress((H/'runs'/(source+'.json.gz')).read_bytes()))
 names=d['names'];c=fmpq_mpoly_ctx.get(names,ordering=Ordering.lex);A,B,z=c.gens();zero=c.constant(0);one=c.constant(1)
-Q=parse(d['graph_Q8'],c,names);assert Q.degrees()==(0,0,8)
+if args.ratio2:Q=max((parse(s,c,names) for s,m in d['norm_gcd_factors']),key=lambda p:p.degrees()[2])
+else:Q=parse(d['graph_Q8'],c,names)
+assert Q.degrees()==(0,0,14 if args.ratio2 else 8)
 Q=Q/Q.leading_coefficient();start=time.time();inverse_cache={};inverse_records=[]
 def zdivmod(a,b):
     out=zero
@@ -63,11 +68,14 @@ def coeff(f,index):
         mm=list(mon);k=mm[index];mm[index]=0;groups.setdefault(k,{})[tuple(mm)]=co
     return trim([red(c.from_dict(groups.get(i,{}))) for i in range(max(groups,default=-1)+1)])
 def aspoly(pp,var):return sum((q*var**i for i,q in enumerate(pp)),zero)
-bb=coeff(parse(d['b'],c,names),0);cc=coeff(parse(d['c'],c,names),0)
+bb=coeff(parse(d['U' if args.ratio2 else 'b'],c,names),0)
+cc=coeff(parse(d['V' if args.ratio2 else 'c'],c,names),0)
 bcg,bcs,bct=pxgcd(bb,cc);assert len(bcg)==2 and bcg[-1]==one
 a0=-bcg[0];print('COMMON b,c ROOT A0 terms',len(a0),flush=True)
-P=coeff(parse(d['P8_monic'],c,names),0)
-N=[coeff(parse(r['remainder'],c,names),0) for r in d['rows']]
+P=coeff(parse(d['R' if args.ratio2 else 'P8_monic'],c,names),0)
+P_scale=inv(P[-1]);P=scale(P,P_scale)
+Nsource=[coeff(parse(r['N' if args.ratio2 else 'remainder'],c,names),0) for r in d['rows']]
+Ndiv=[pdivmod(n,P) for n in Nsource];N=[r for q,r in Ndiv]
 g01,s01,t01=pxgcd(P,N[0]);allg,sg,tg=pxgcd(g01,N[1])
 comb=[times(sg,s01),times(sg,t01),tg]
 assert plus(plus(times(comb[0],P),times(comb[1],N[0])),times(comb[2],N[1]))==allg
@@ -79,13 +87,17 @@ def eval_A0(f):
     for mon,co in f.to_dict().items():
         result[mon[1]]=result.get(mon[1],zero)+c.constant(co)*powers[mon[0]]*z**mon[2]
     return trim([red(result.get(i,zero)) for i in range(max(result,default=-1)+1)])
-GG=eval_A0(parse(d['G'],c,names));HH=[eval_A0(parse(r['H'],c,names)) for r in d['rows']]
+GG=eval_A0(parse(d['F' if args.ratio2 else 'G'],c,names));HH=[eval_A0(parse(r['H'],c,names)) for r in d['rows']]
 g01,s01,t01=pxgcd(GG,HH[0]);vg,sg,tg=pxgcd(g01,HH[1])
 vcomb=[times(sg,s01),times(sg,t01),tg]
 assert plus(plus(times(vcomb[0],GG),times(vcomb[1],HH[0])),times(vcomb[2],HH[1]))==vg
 print('VERTICAL G,H1,H2 gcd degree',len(vg)-1,'value',str(aspoly(vg,B)),flush=True)
 out={'updated':subprocess.check_output(['date','+%Y-%m-%d %H:%M'],text=True).strip(),'names':names,
      'Q8_monic':str(Q),'A0':str(a0),'bc_gcd':str(aspoly(bcg,A)),
+     'source':source,'pair_labels':['U','V'] if args.ratio2 else ['b','c'],
+     'P_used':str(aspoly(P,A)),'P_scale':str(P_scale),
+     'N_used':[str(aspoly(n,A)) for n in N],
+     'N_division_quotients':[str(aspoly(q,A)) for q,r in Ndiv],
      'bc_bezout':[str(aspoly(bcs,A)),str(aspoly(bct,A))],
      'A_three_gcd':str(aspoly(allg,A)),'A_three_bezout':[str(aspoly(a,A)) for a in comb],
      'vertical_polys':[str(aspoly(a,B)) for a in [GG]+HH],
@@ -94,5 +106,5 @@ out={'updated':subprocess.check_output(['date','+%Y-%m-%d %H:%M'],text=True).str
      'scope':'Exact identities in Q[z]/(Q8); every coefficient inverse carries a Bezout certificate. All Q8 roots are treated together.'}
 payload=gzip.compress((json.dumps(out,separators=(',',':'))+'\n').encode(),mtime=0)
 assert len(payload)<2000000,len(payload)
-(H/'runs/gamma_minus6_exception.json.gz').write_bytes(payload)
+(H/'runs'/(tag+'.json.gz')).write_bytes(payload)
 print('DONE bytes',len(payload),'seconds',round(time.time()-start,3),'rss',resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,flush=True)

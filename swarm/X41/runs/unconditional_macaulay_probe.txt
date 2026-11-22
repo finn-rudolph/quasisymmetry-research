@@ -1,0 +1,9 @@
+SOURCE 44 degrees [4, 5, 3, 4, 5, 5, 5, 6, 4, 4, 5, 5, 5, 4, 6, 6, 5, 7, 5, 6, 6, 6, 5, 4, 7, 6, 6, 5, 6, 7, 7, 5, 5, 5, 5, 4, 6, 5, 4, 7, 6, 6, 7, 5]
+SUPPORT {'degree': 5, 'rows': 86, 'columns': 138} seconds 6.349
+SUPPORT {'degree': 6, 'rows': 338, 'columns': 291} seconds 6.371
+RANK 186 of 291 seconds 6.447 rss 47304
+SUPPORT {'degree': 7, 'rows': 1009, 'columns': 548} seconds 6.521
+RANK 412 of 548 seconds 7.004 rss 60424
+SUPPORT {'degree': 8, 'rows': 2500, 'columns': 952} seconds 7.207
+SUPPORT {'degree': 9, 'rows': 5418, 'columns': 1556} seconds 7.676
+DONE seconds 7.68 rss 60424
