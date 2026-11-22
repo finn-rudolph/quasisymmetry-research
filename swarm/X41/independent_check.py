@@ -1,4 +1,4 @@
-# Last updated 2026-11-22 15:17 by X41 (Codex), independent-check assistant
+# Last updated 2026-11-22 15:30 by X41 (Codex)
 """Independent e50 check of X41's saved normal Jacobian at symmetric points.
 
 No qexp code is called. e50 independently builds Cartesian T,D and eliminates
@@ -103,6 +103,12 @@ def main():
     mine, elimlog = eliminate_cjets(E, raw, verbose=False)
     print('independent c-jet pivots', elimlog, flush=True)
     print('e50 eliminated', round(time.time()-t0, 2), 'seconds', flush=True)
+    n = L - 3
+    for st in sorted(mine):
+        for lab, f in mine[st]:
+            rel = n * E.gen['t'] * f.derivative(E.ix[f's{n-1}v']) - E.const(2*h) * f.derivative(E.ix[f'a{n}v']) - E.gen['t'] * f.derivative(E.ix[f'ni{n}'])
+            assert not rel, ('top-tail identity failed', st, lab)
+    print('Exact polynomial top-tail flow identity VERIFIED over F_p', flush=True)
     normals = ['t' if n == 's0' else n for n in cols]
     normal_idx = {E.ix[n] for n in E.names if n == 't' or n.startswith('s') or n.startswith('nr') or n.startswith('ni')}
     # Extract the exact normal-linear terms before evaluating a. All normal
@@ -154,6 +160,42 @@ def main():
         M = [r for w, lab, r in erows]
         without_s0 = [[v for i, v in enumerate(r) if cols[i] != 's0'] for r in M]
         print(' final rank without s0', rank(without_s0, p), 'of', len(cols)-1, flush=True)
+        if rank(M,p) == len(cols)-1 and rank(without_s0,p) == len(cols)-1:
+            from flint import nmod_mat
+            mat = nmod_mat(len(M),len(cols),[int(z) for row in M for z in row],p)
+            ker, nullity = mat.nullspace()
+            assert nullity == 1
+            inv = pow(int(ker[cols.index('s0'),0]),-1,p)
+            vd = {n:int(ker[j,0])*inv%p for j,n in enumerate(normals)}
+            b=[]; deriv=[]
+            for st in sorted(mine):
+                for lab,f in mine[st]:
+                    qq=0; da=[0]*len(avars)
+                    for mon,co in f.to_dict().items():
+                        nd=sum(mon[j] for j in normal_idx)
+                        if nd not in (1,2):continue
+                        term=int(co)
+                        for j in normal_idx:
+                            if mon[j]:term=term*pow(vd.get(E.names[j],0),mon[j],p)%p
+                        if nd==2:
+                            for nm in avars:
+                                term=term*pow(aval[nm],mon[E.ix[nm]],p)%p
+                            qq=(qq+term)%p
+                        else:
+                            for k,nm in enumerate(avars):
+                                degree=mon[E.ix[nm]]
+                                if not degree:continue
+                                tval=term*degree%p
+                                for other in avars:
+                                    exponent=mon[E.ix[other]]-(other==nm)
+                                    tval=tval*pow(aval[other],exponent,p)%p
+                                da[k]=(da[k]+tval)%p
+                    b.append(qq);deriv.append(da)
+            augmented=[row+da for row,da in zip(M,deriv)]
+            qaug=[row+[q] for row,q in zip(augmented,b)]
+            ranks2=(rank(M,p),rank(augmented,p),rank(qaug,p))
+            print(' independent quadratic ranks J,J+Da,J+Da+Q',ranks2,flush=True)
+            assert ranks2 == (18,23,24), ('quadratic mismatch',label,ranks2)
         # A deliberately added unit s0 equation must be detected at a resonant
         # point: its kernel has v_s0 != 0. At generic points use stage 5.
         base = M if rank(M, p) < len(cols) and rank(without_s0, p) == len(cols)-1 else [r for w, lab, r in erows if w <= 5]
@@ -164,7 +206,7 @@ def main():
     if args.dump:
         dest = HERE / 'runs' / args.dump
         assert dest.parent.resolve() == (HERE/'runs').resolve()
-        dest.write_text(json.dumps({'p':p,'L':L,'h':str(h),'g':str(g),'cols':cols,'records':records}, indent=2)+'\n')
+        dest.write_text(json.dumps({'p':p,'L':L,'h':str(h),'g':str(g),'cols':cols,'records':records}, indent=2,default=int)+'\n')
         print('dump sha256', hashlib.sha256(dest.read_bytes()).hexdigest(), flush=True)
     print('ALL CUMULATIVE ROW SPACES AGREE; seconds', round(time.time()-t0, 2), flush=True)
 

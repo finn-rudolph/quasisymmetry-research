@@ -1,0 +1,6 @@
+input /home/d92/Code/mhd/swarm/X41/runs/module9_1_6_p0.sing sha256 ccbb8a2d75ba042453afbd31c3cf20d36c7ab239e7dbb050445e5d1b1ea9bccd
+TIMEOUT 180.1181881427765
+MODULE gen(1),gen(2),gen(3)
+IDENTITY CHECK 0,0,0,0,0,0,0,0,0
+RHS computed
+

@@ -1,4 +1,4 @@
-# Last updated 2026-11-22 15:19 by X41 (Codex)
+# Last updated 2026-11-22 15:25 by X41 (Codex)
 """Polynomial left inverse for the three low normal columns, then Sigma.
 This run uses Singular liftstd; its output identities are checked by multiplication.
 Use: module_reduce.py L generic|h,g [prime]
@@ -21,8 +21,8 @@ params=f'({p},h0,g0)' if mode=='generic' else str(p)
 tag=f'module{L}_{mode.replace(",","_")}_p{p}';base=HERE/'runs'/tag
 script='option(redSB);\nring R='+params+',('+','.join(av)+'),dp;\nmodule A='+',\n'.join(polys)+';\n'
 script+='matrix B[1]['+str(len(rhs))+']='+','.join(rhs)+';\nmatrix TT; module G=liftstd(A,TT);\n'
-script+='print("MODULE "+string(G)); print("IDENTITY CHECK "+string(matrix(G)-matrix(A)*TT));\n'
-script+='matrix C=B*TT; print("RHS "+string(C));\n'
+script+='number cc; int i; int j; for(j=1;j<=size(G);j++){cc=leadcoef(G[j]);G[j]=G[j]/cc;for(i=1;i<=nrows(TT);i++){TT[i,j]=TT[i,j]/cc;}} print("MODULE "+string(G)); print("IDENTITY CHECK "+string(matrix(G)-matrix(A)*TT));\n'
+script+='matrix C=B*TT; print("RHS computed");\n'
 # For G=identity, solve v=-C^T. General G not accepted.
 script+='if (size(G)!=3 || G[1]!=[1,0,0] || G[2]!=[0,1,0] || G[3]!=[0,0,1]) { print("NO IDENTITY BASIS"); quit; }\n'
 script+='matrix E=B-C*matrix(A); ideal I=E; ideal S=std(I);\nprint("SIGMA DIM "+string(dim(S))+" MULT "+string(mult(S))+" SIZE "+string(size(S)));\n'

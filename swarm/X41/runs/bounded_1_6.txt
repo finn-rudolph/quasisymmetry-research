@@ -1,0 +1,17 @@
+source sha256 dd234f44f2ead47d48d944d43bd443ee069c7d82f8114eccc9a17783de4669d7
+script sha256 86bd06910950910babd16757a93b507ae9a59a9c1543755a23162ea71ce7ae43
+normal block 12 x 3; inverse input stage 9 h,g 1 6 normal maxdegree 4
+active multiplier variables ['a2v', 'a3v', 'a4v', 'a5v']
+TRY MULTIPLIER DEGREE 0
+coefficient system 31 x 12 with 3 RHS; nonzeros 201
+ranks A,augmented 7 10 consistent False RREF seconds 0.001
+TRY MULTIPLIER DEGREE 1
+coefficient system 101 x 60 with 3 RHS; nonzeros 1005
+ranks A,augmented 35 38 consistent False RREF seconds 0.002
+TRY MULTIPLIER DEGREE 2
+coefficient system 232 x 180 with 3 RHS; nonzeros 3015
+ranks A,augmented 105 108 consistent False RREF seconds 0.014
+TRY MULTIPLIER DEGREE 3
+coefficient system 447 x 420 with 3 RHS; nonzeros 7035
+ranks A,augmented 245 248 consistent False RREF seconds 0.102
+NO BOUNDED INVERSE through degree 3 ; this is a support bound, not nonexistence of a polynomial inverse

@@ -1,4 +1,4 @@
-Last updated 2026-11-22 15:23 by X41 structural assistant (Codex)
+Last updated 2026-11-22 15:29 by X41 structural assistant (Codex)
 
 # Local obstruction lemma and comparison with M63
 
@@ -233,3 +233,57 @@ The equations F(y,t xi)/t may contain excess components supported on t=0; dividi
 For a negative conclusion, the argument excludes all t!=0 solutions sufficiently near the chosen normalized direction. To turn this into exclusion of every nearby nonsymmetric jet through the background point, require J restricted to s0=0 to be injective. Then the first implicit-function step of Section 1 expresses every nearby zero as x=t xi(y,t), with xi bounded and tending to the unique normalized direction. Without that hypothesis, other directions or unbounded xi can escape this chart.
 
 The integers 19 and 18 above are a template, not independently verified facts in this note. A nominal syzygy count of 19 is insufficient: exhibit row reductions with units, exact syzygies expressing discarded rows, or a local ideal certificate. Likewise a rank calculation at one finite-field point proves neither characteristic-zero smoothness nor a globally scalar compatibility module.
+
+## 7. The newest a-coordinate is an exact product factor when h0!=0
+
+Source and scope: M64/result.md Sections 1.2 and 1.4, and the exact checks (C1)-(C3) in swarm/M64/dict.py. They concern the FULL un-normalized raw stage-w polynomials, not merely their normal linearization on L. For n=w-3, the newest coordinates a_n, s_(n-1), ni_n occur linearly with coefficients depending only on (h0,g0,s0), and their columns satisfy
+
+    n s0 partial_(s_(n-1)) F
+      = 2 h0 partial_(a_n) F + s0 partial_(ni_n) F.
+
+The cited source records this exactly for stages 5 through 11. At cumulative stage L, take n=L-3. Earlier stages do not involve these newest coordinates, so the same identity holds for EVERY raw condition of the cumulative stage-L system. The argument below is conditional only on that full-polynomial identity and on using an equivalent raw condition system on its stated guards. An identity checked only on L would not suffice.
+
+Write a=a_n, S=s_(n-1), N=ni_n, h=h0 and t=s0. The polynomial vector field
+
+    V = -2h partial_a + n t partial_S - t partial_N
+
+annihilates every condition. Its coefficients are constant along its own flow because h and t are unchanged. The flow is
+
+    a -> a-2h tau,   S -> S+n t tau,   N -> N-t tau.
+
+On h!=0, choose tau=a/(2h). Define invariant coordinates
+
+    Z_S = S + n t a/(2h),
+    Z_N = N - t a/(2h).
+
+Then for the full vector of raw equations,
+
+    F(other,a,S,N) = F(other,0,Z_S,Z_N).
+
+Proof by direct coefficients: write a row as F0+c_a a+c_S S+c_N N, with F0 independent of the three coordinates. The column identity is 2h c_a=t(n c_S-c_N). Substitution on the right gives precisely the original row. Alternatively integrate V F=0 in characteristic zero. This proves a polynomial identity over the ring with h inverted, not merely an equivalence of zeros.
+
+Consequently the full finite-stage scheme on h!=0 is isomorphic to
+
+    A^1_(a_n) times {F(other,0,Z_S,Z_N)=0}.
+
+The isomorphism fixes every lower coordinate, h0, g0, and s0; it is invertible by S=Z_S-n t a/(2h), N=Z_N+t a/(2h). It preserves the symmetric family L and preserves the nonsymmetric locus s0!=0. At stage 10 this is exactly the free a7-coordinate, paired with s6 and ni7; at stage 9 it is a6, paired with s5 and ni6.
+
+### Consequences for normalized resonance and higher obstructions
+
+In the normalized chart x=t xi, t=s0 and xi_s0=1, the same change reads
+
+    Xi_S = xi_S + n a/(2h),
+    Xi_N = xi_N - a/(2h).
+
+The divided system F/t in these coordinates is independent of a_n identically. Thus the normalized resonance scheme is a product with a_n, and every intrinsic higher-order continuation or obstruction locus is likewise independent of a_n under this identification. In particular, at stage 10 and fixed (h0,g0,a2,...,a6), a quadratic obstruction cannot vanish at isolated a7 values. Either the obstruction class vanishes for all a7, or it vanishes for none. The same applies to actual existence of nonsymmetric branches.
+
+A numerical formula for an obstruction may change with a7 because its kernel vector, cokernel basis, or selected pivots change. Its zero locus must remain unchanged after the above transport. Apparent isolated a7 zeros would indicate an extra chart denominator, a non-intrinsic component chosen from a vector obstruction, or a computation error; they cannot represent a genuine change of the full local system under the exact identity.
+
+For the stage-9 continuation template of Section 6, this makes the correct free tangent coordinate explicit: once the exact product is used, the scalar compatibility is independent of a6. If Sigma9 is a smooth curve in lower backgrounds times the a6-line, a transverse zero of the scalar compatibility must be transverse in the curve direction; the IFT then keeps a6 free.
+
+### Caveats
+
+- This conclusion uses the full derivative-column identity. The weaker statement partial_a F|L=0 only describes the symmetric family and would not imply a product at nonlinear order.
+- Raw versus normalized rows matters. If one passes to another list of generators, record the exact ideal equivalence and its guards. The product identity holds directly for the raw polynomials; an individual rescaled generator need not be V-invariant if its scaling factor is not invariant.
+- h0=0 is a separate case: division by 2h0 is unavailable. There the column identity implies n partial_S F=partial_N F (in characteristic zero, cancelling t in the polynomial ring), giving an invisible top normal direction rather than elimination of a_n. This is consistent with the top-tail phenomenon, and does not settle that chart.
+- The product is algebraic, but its coordinate change contains t*a_n/h0. It does not by itself give a Euclidean neighborhood of uniform width as |a_n| tends to infinity or h0 tends to zero. Escape in the quotient coordinates can still occur. For bounded a_n and h0 bounded away from zero, the local identifications are regular.

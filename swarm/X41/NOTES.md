@@ -1,4 +1,4 @@
-Last updated 2026-11-22 15:25 by X41 (Codex)
+Last updated 2026-11-22 15:31 by X41 (Codex)
 
 Status: active; reading required sources and preparing exact structural elimination of the normal linearisation.
 
@@ -39,3 +39,11 @@ Complete required reading; inspect saved J schema and prior scripts; derive exac
 - The 2.56 MB stage-11 JSON was replaced by runs/reduced_L11.json.gz (675 kB); the original sync omitted the oversized file as expected. No result relies on an uncommitted large file.
 
 - 2026-11-22 15:25: DEAD for this formulation/cap: generic stage-9 block ideal elimination in 3 normal + 4 background variables over Q(h,g) gave no answer in 480 seconds (runs/smallgb9.txt). Subprocess was killed and reaped by timeout. Switching to polynomial module inversion; no inference about resonance emptiness.
+
+## 2026-11-22 15:31: independent check and exact free-tail mechanism
+
+- independent_check.py uses e50 (independent Cartesian exporter and c-jet elimination) and own modular Gaussian rank code. At (1,6) mod65521, cumulative row spaces agree through stage10 at one generic background and all four rational resonances. All four quadratic ranks independently reproduce (18,23,24), with a7=0. Fault control rejected. Evidence: exact modular, unrefereed; runs/independent65521.txt and .json. No inference to characteristic zero.
+- Exact hand consequence of accepted M64 dictionary: on h!=0, each stage L is a product with the top a_n, n=L-3. Invariants are S=s_(n-1)+n*s0*a_n/(2h), N=ni_n-s0*a_n/(2h). Full raw polynomials annihilated by -2h d_a+n*s0 d_s-s0 d_ni. structural_analysis.md Sec.7 proves it; e50 verifies full polynomial identity mod65521 at (1,6).
+- Therefore isolated a7 zeros of intrinsic quadratic/higher obstruction at fixed lower background are impossible at stage10. This corrects the brief's proposed a7 tuning. The h=0 case remains separate.
+- At the four modular resonances, exact free-tail product plus rank Da=5 proves the fixed-parameter resonance scheme locally smooth (dimension1); the quadratic local lemma then excludes all nonsymmetric formal arcs there, not merely arcs with a-a*=O(s0). Moving h,g still requires total-space smoothness.
+- Module inversion over Q at (1,6) reached G=identity and verified A*TT=I, but its nonminimal lift produced a residual GB timeout at180s (runs/module9_1_6.txt). Next: bounded-degree coefficient linear algebra (bounded_inverse.py), retaining every normal coefficient variable including a5.

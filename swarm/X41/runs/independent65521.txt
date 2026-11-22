@@ -1,0 +1,58 @@
+saved J sha256 2ba251368c3ba6576f12f1267be93f8ad6c7f0bddcdc0b8d052e079833351045
+e50 sha256 9fbc32a2e5618afbac4db05857cce49768341810bef124c5297a7d785197dae7
+check script sha256 99a8076a6c8e5e9ffa02f34537022b555d3edcc9be9c47a94b24ec7e27536e3f
+e50 Cartesian raw built 1.78 seconds
+independent c-jet pivots [(5, 'u5_0', 'T[0,1,0]', '2880'), (5, 'v5_0', 'T[0,0,1]', '62641'), (6, 'u5_1', 'T[1,1,0]', '2880'), (6, 'v5_1', 'T[1,0,1]', '62641'), (7, 'u5_2', 'T[0,3,0]', '63841'), (7, 'v5_2', 'T[0,2,1]', '3600'), (7, 'u7_0', 'T[0,1,2]', '30961'), (7, 'v7_0', 'T[2,0,1]', '17137'), (8, 'u5_3', 'T[1,3,0]', '60481'), (8, 'v5_3', 'T[1,2,1]', '10800'), (8, 'u7_1', 'T[1,1,2]', '30961'), (8, 'v7_1', 'T[3,0,1]', '49393'), (9, 'u5_4', 'T[0,3,2]', '62641'), (9, 'v5_4', 'T[0,4,1]', '61921'), (9, 'u7_2', 'T[0,5,0]', '6804'), (9, 'v7_2', 'T[4,0,1]', '51409'), (9, 'u9_0', 'T[0,1,4]', '18477'), (9, 'v9_0', 'T[2,2,1]', '739'), (10, 'u5_5', 'T[1,3,2]', '51121'), (10, 'v5_5', 'T[1,4,1]', '47521'), (10, 'u7_3', 'T[1,5,0]', '20412'), (10, 'v7_3', 'T[5,0,1]', '4637'), (10, 'u9_1', 'T[1,1,4]', '18477'), (10, 'v9_1', 'D[3,3,0]', '14396')]
+e50 eliminated 2.99 seconds
+Exact polynomial top-tail flow identity VERIFIED over F_p
+POINT generic p 65521 h,g 1 6 a [1, 2, 3, 4, 5, 6]
+ stage 5 ranks(qexp,e50,joint) (1, 1, 1) AGREE
+ stage 6 ranks(qexp,e50,joint) (2, 2, 2) AGREE
+ stage 7 ranks(qexp,e50,joint) (6, 6, 6) AGREE
+ stage 8 ranks(qexp,e50,joint) (10, 10, 10) AGREE
+ stage 9 ranks(qexp,e50,joint) (16, 16, 16) AGREE
+ stage 10 ranks(qexp,e50,joint) (19, 19, 19) AGREE
+ final rank without s0 18 of 18
+ negative control extra s0 equation REJECTED
+POINT resonance1 p 65521 h,g 1 6 a [58786, 52968, 29840, 11604, 64176, 0]
+ stage 5 ranks(qexp,e50,joint) (1, 1, 1) AGREE
+ stage 6 ranks(qexp,e50,joint) (2, 2, 2) AGREE
+ stage 7 ranks(qexp,e50,joint) (6, 6, 6) AGREE
+ stage 8 ranks(qexp,e50,joint) (10, 10, 10) AGREE
+ stage 9 ranks(qexp,e50,joint) (15, 15, 15) AGREE
+ stage 10 ranks(qexp,e50,joint) (18, 18, 18) AGREE
+ final rank without s0 18 of 18
+ independent quadratic ranks J,J+Da,J+Da+Q (18, 23, 24)
+ negative control extra s0 equation REJECTED
+POINT resonance2 p 65521 h,g 1 6 a [43970, 54854, 8399, 62578, 62924, 0]
+ stage 5 ranks(qexp,e50,joint) (1, 1, 1) AGREE
+ stage 6 ranks(qexp,e50,joint) (2, 2, 2) AGREE
+ stage 7 ranks(qexp,e50,joint) (6, 6, 6) AGREE
+ stage 8 ranks(qexp,e50,joint) (10, 10, 10) AGREE
+ stage 9 ranks(qexp,e50,joint) (15, 15, 15) AGREE
+ stage 10 ranks(qexp,e50,joint) (18, 18, 18) AGREE
+ final rank without s0 18 of 18
+ independent quadratic ranks J,J+Da,J+Da+Q (18, 23, 24)
+ negative control extra s0 equation REJECTED
+POINT resonance3 p 65521 h,g 1 6 a [59340, 26043, 56844, 1739, 38757, 0]
+ stage 5 ranks(qexp,e50,joint) (1, 1, 1) AGREE
+ stage 6 ranks(qexp,e50,joint) (2, 2, 2) AGREE
+ stage 7 ranks(qexp,e50,joint) (6, 6, 6) AGREE
+ stage 8 ranks(qexp,e50,joint) (10, 10, 10) AGREE
+ stage 9 ranks(qexp,e50,joint) (15, 15, 15) AGREE
+ stage 10 ranks(qexp,e50,joint) (18, 18, 18) AGREE
+ final rank without s0 18 of 18
+ independent quadratic ranks J,J+Da,J+Da+Q (18, 23, 24)
+ negative control extra s0 equation REJECTED
+POINT resonance4 p 65521 h,g 1 6 a [26337, 60916, 65387, 3472, 17880, 0]
+ stage 5 ranks(qexp,e50,joint) (1, 1, 1) AGREE
+ stage 6 ranks(qexp,e50,joint) (2, 2, 2) AGREE
+ stage 7 ranks(qexp,e50,joint) (6, 6, 6) AGREE
+ stage 8 ranks(qexp,e50,joint) (10, 10, 10) AGREE
+ stage 9 ranks(qexp,e50,joint) (15, 15, 15) AGREE
+ stage 10 ranks(qexp,e50,joint) (18, 18, 18) AGREE
+ final rank without s0 18 of 18
+ independent quadratic ranks J,J+Da,J+Da+Q (18, 23, 24)
+ negative control extra s0 equation REJECTED
+dump sha256 17b6a68167a6bddb4dc4df1f1c1f486fb42c93cf8d058de7b49d99453c1a66b0
+ALL CUMULATIVE ROW SPACES AGREE; seconds 8.05
