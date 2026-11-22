@@ -1,4 +1,4 @@
-Last updated 2026-11-22 00:41 by M65 (Claude Fable 5.2)
+Last updated 2026-11-22 00:51 by M65 (Claude Fable 5.2)
 
 # M65 result: (AX)(i) over the reals. Does reality play a role?
 
@@ -272,6 +272,19 @@ Over R nothing changes: H_R is a real surface, n a real line field on it, sigma 
 with a sign change (4.1); E_T(R) is its zero curve. No sign, parity or definiteness was found in sigma, and by 4.1
 there is none on D_ell.
 
+**4.5 A walk along E_T(R)** (`s13_et_curve.py`, `runs/etcurve_ET1.txt`; numerical: continuation in h of the system
+'ET' at 400 bits from the certified point, not certified; 110 points). The curve was followed for h from 0.405 (where
+it turns back in h) to 1.807: (g, s) runs from (1.48, 0.64) to (6.40, 1.68), g v from 3.2 to 37.7, **all of it in
+D_ell**; it crosses the plane h = s near h = 1.42 without incident. At every step the CORE10 jet, continued
+independently by Newton on the stage-9 core, has nr2 = q/2 and ni2 = -r/2 (to the 16 digits printed): the two models
+stay matched along the curve. The five stage-10 rows keep the signs (+, +, -, +, +) on the whole arc except that
+**core[6] changes sign between h = 0.4527 and 0.4431** (near (g, s) = (1.270, 0.764); its relative size drops to
+1e-13 there): numerically, a real jet in D_ell with v in Pi at which one more stage-10 function vanishes. The other
+four rows stay away from 0 (1e-8 to 1e-12 relative). So on E_T(R), as the count says for a curve, single further
+functions vanish at isolated points and nothing more was seen.
+(The CORE10 sheet of this jet is very sensitive to the parameters: a step of 5e-3 in h loses Newton, steps of 5e-4
+with a secant predictor work.)
+
 ## 5. What failed, and dead ends
 
 - Newton from real fibre points for three rows at once (8 x 8 system): no convergence (5 of 5 starts). Replaced by
@@ -299,9 +312,10 @@ there is none on D_ell.
 3. **Why K8 has no analogue here** (heuristic, structural): the complex exceptions of the project sit on isotropic
    loci of weight-2 quantities; on the fixed locus of the half-turn these quantities have one real component and
    their norms are squares. The invariant family has no isotropic directions to lose.
-4. **The two halves of the cokernel behave alike over R** (certified on one example): the 2-dimensional quotient
-   seen by re-centring (v, Pi) and the 3-dimensional rest each vanish on real jets (E_T(R); triples of rows), and at
-   the certified E_T jet the rest is non-zero.
+4. **The two halves of the cokernel behave alike over R** (certified on one example; the walk of Sec. 4.5 is
+   numerical): the 2-dimensional quotient seen by re-centring (v, Pi) and the 3-dimensional rest each vanish on real
+   jets (E_T(R); triples of rows); at the certified E_T jet all five rows are non-zero, and along E_T(R) one row
+   changes sign once on the arc followed.
 5. **U5** (no F_p-point of E_10): the real results add one remark. Since E_T(R) is a real curve and each further
    function vanishes at real points of the cover, emptiness of E_10(R) is not forced by any sign; E_10 is "empty by
    count" over R as over C, or non-empty in codimension-2 coincidences that no method of this lane can see.
@@ -338,9 +352,12 @@ Observations not explained:
   (5.13, 0.515); on the k22 curve it is monotone in g. No reading.
 - **O3.** The tracker artefact at (g, s) = (3.76, 2.05) on the k34 curve (sign flip of sigma without a zero, step
   sizes collapsing): possibly a crossing of two branches of H_R or a jump of sheets. Not resolved.
-- **O4.** The sign patterns of the five rows at the certified E_T jet are (+, +, -, +, +) with relative sizes 1e-7.5
-  to 1e-11, smaller than the median on the real cover (1e-5 to 1e-7). Whether stage-10 rows are systematically small
-  on H (one combination vanishes there) was not examined.
+- **O4.** The five rows at the certified E_T jet have relative sizes 1e-7.5 to 1e-11, smaller than the median on the
+  real cover (1e-5 to 1e-7), and stay so along E_T(R). Whether stage-10 rows are systematically small on H (one
+  combination vanishes there, Sec. 4.4) was not examined.
+- **O5.** Both non-rigid real jets examined closely sit near folds or on very sensitive sheets of the real cover
+  (M56: y* is 0.003 in s from a fold; here: the CORE10 sheet of the E_T jet moves by 10 % for a change of 5e-4 in h).
+  H concerns the odd Jacobian, folds the even one; no relation is known. Possibly a coincidence of two sheets.
 
 ## 8. Suggested next routes
 
@@ -363,8 +380,8 @@ Observations not explained:
 - `m65_et.py` (systems 'H', 'Hg', 'ET' on M56's Q-model), `s5_et_probe.py`, `s6_et_newton.py`, `s7_et_arc.py`,
   `s9_et_cert.py`, `s10_fibre.py`, `s11_transport.py`, `s12_jetsys.py` (second engine; `runs/jetsys_ET1_k22.txt`;
   its cache `work/x0_Q.pkl` is not in git, rebuilt in 95 s); `runs/etarc_*.txt/.json`, `runs/ET1_k22.json`,
-  `runs/etcert_ET1_k22.txt/.json`, `runs/fib_1_3_23o20.boxes.txt`, `runs/transport_ET1_k22.txt`; first attempts in
-  `runs/old/`.
+  `runs/etcert_ET1_k22.txt/.json`, `runs/fib_1_3_23o20.boxes.txt`, `runs/transport_ET1_k22.txt`; `s13_et_curve.py`,
+  `runs/etcurve_ET1.txt` (walk along E_T(R)); first attempts in `runs/old/`.
 
     swarm/sw run M65 swarm/M65/s1_scope_check.py
     swarm/sw run M65 swarm/M65/s3_search.py 8 s h=1,g=6 swarm/M65/prior/fib_1_6_1_msolve_real_boxes.txt 1,6,1 --only 2,3,5 --tag L1_r8

@@ -1,4 +1,4 @@
-Last updated 2026-11-22 00:41 by M65 (Claude Fable 5.2)
+Last updated 2026-11-22 00:51 by M65 (Claude Fable 5.2)
 
 # M65 notes: (AX)(i) over the reals
 
@@ -88,3 +88,7 @@ l. 1415-1460.
   380 x 343, rank 332 (gap 648 orders); 48 non-pivot rows; v_P r_P + v_u r_u = 0 to 645 digits, (r_P, r_u) rank 1,
   control O(1). First version used Python max() on overlapping arb balls (wrong maxima, printed -inf): replaced by
   log10 of midpoints. result.md updated (Sec. 0, 4.1, 5, 8, 9).
+- 2026-11-22 00:51: walk along E_T(R) (s13_et_curve.py, runs/etcurve_ET1.txt; numerical): h from 0.405 (turning point) to 1.807,
+  all in D_ell, crosses h = s near 1.42; CORE10 jet tracked independently matches q/2, -r/2 at all 110 points; rows
+  keep signs ++-++ except core[6], which changes sign between h = 0.4527 and 0.4431. result.md Sec. 4.5 added.
+  No process running.

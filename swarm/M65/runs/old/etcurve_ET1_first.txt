@@ -1,0 +1,7 @@
+# s13_et_curve swarm/M65/runs/etcert_ET1_k22.json, dh 1/50, 60 steps; 2026-11-22 00:41
+h = 1.00000  g = 2.98762817  s = 1.15386001  g*v =   10.765 ell  v = (-4.3883, 7.8356)  max|y| = 8.5e+05  CORE10: conv True, |nr2 - q/2| = 0.0e+00, |ni2 + r/2| = 0.0e+00, rows[8,5,9,6,17] signs ++-++, log10 rel -7 -9 -9 -11 -11
+h = 1.00500  g = 3.00752923  s = 1.15693933  g*v =   10.873 ell  v = (-4.4399, 7.9194)  max|y| = 9.1e+05  CORE10: conv False, |nr2 - q/2| = 7.9e-01, |ni2 + r/2| = 1.8e+01, rows[8,5,9,6,17] signs -++--, log10 rel -6 -8 -8 -9 -9
+   CORE10 match lost; stop this direction
+h = 0.99500  g = 2.96775601  s = 1.15078305  g*v =   10.657 ell  v = (-4.3371, 7.7523)  max|y| = 7.9e+05  CORE10: conv False, |nr2 - q/2| = 1.1e-01, |ni2 + r/2| = 1.5e+00, rows[8,5,9,6,17] signs -++--, log10 rel -6 -7 -8 -8 -8
+   CORE10 match lost; stop this direction
+# done
