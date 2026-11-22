@@ -11,6 +11,7 @@
 #                                                          swarm/<ID>/cluster/README.md): REQ row in JOBS.md + ASK line
 #   swarm/sw jobs   <ID>                                   show the JOBS.md rows of your requests
 #   swarm/sw status                                        one line per agent
+#   swarm/sw changed <ID>                                  your uncommitted files in swarm/<ID>/ (instead of git status)
 #   swarm/sw facts  <command> [args]                       the fact graph knowledge/graph/: render, check, show,
 #                                                          search, revoke, id (swarm/facts.py; no agent id)
 #
@@ -217,6 +218,9 @@ case $cmd in
     [ $# -eq 1 ] || die "usage: swarm/sw jobs <ID>"
     need_id "$1"; do_jobs "$1" ;;
   status) do_status ;;
+  changed)
+    [ $# -eq 1 ] || die "usage: swarm/sw changed <ID>"
+    need_id "$1"; git -C "$ROOT" status --short -- "swarm/$1" ;;
   facts)
     py="$ROOT/.venv/bin/python"
     [ -x "$py" ] || py=python3
