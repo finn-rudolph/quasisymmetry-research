@@ -1,0 +1,1 @@
+(23,26,11) p=43: E_T [{'rC': 26, 'rM': 27, 'dpi': 1, 'vin': True, 'deg': 1, 'free_checks': [[26, 27, 1, True], [26, 27, 1, True]]}]

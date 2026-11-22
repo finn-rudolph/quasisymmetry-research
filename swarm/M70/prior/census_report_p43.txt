@@ -1,0 +1,6 @@
+p = 43: 372 points (0 errors); vdim distribution {536: 216, 535: 75, 0: 41, 534: 29, 533: 5, 532: 4}; points with a non-reduced orbit (not tested): 0
+H (some jet with dim Pi > 0): 9 points = 1.04 p per p^2 points of the plane (x p: 1.04)
+   orbit degrees at H points: Counter({1: 9}); rank patterns (rC, rM, dpi): Counter({(26, 27, 1): 9})
+E_T (some jet with v in Pi): 1 points: [(23, 26, 11, [(1, 26, 27)])]
+free-coordinate checks (K45): 9 H orbits tested twice at random free values; mismatches: none
+mean seconds per point: 5.74

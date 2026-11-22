@@ -1,0 +1,12 @@
+(3,5,7) p=65521: free coordinates ['e7_4', 'e8_0', 'e8_2', 'e8_5', 'e8_6']; in the odd core after substitution: none
+   even core: 5 equations in 5 unknowns ['e3_1', 'e3_2', 'e3_3', 'e4_2', 'e4_4'], terms [41, 187, 135, 92, 64], degrees [5, 9, 8, 7, 6]
+   odd core N in them (terms/degree): 42/6 44/6 65/7 17/4 93/7 96/7 | 27/5 27/5 44/6 9/3 64/6 64/6 | 9/3 9/3 17/4 2/1 23/4 24/4 | 94/8 97/8 136/9 44/6 187/9 190/9 | 65/7 65/7 97/8 27/5 135/8 134/8 | 42/6 44/6 65/7 17/4 93/7 96/7
+   7 orbits (536 jets): odd core agrees with M at 7 orbits; (deg, rank C, rank M, rank C', rank N, vin N, vin M) where not generic: [] (10.8s)
+(1,6,1) p=65521: free coordinates ['e7_4', 'e8_0', 'e8_2', 'e8_5', 'e8_6']; in the odd core after substitution: none
+   even core: 5 equations in 5 unknowns ['e3_1', 'e3_2', 'e3_3', 'e4_2', 'e4_4'], terms [40, 187, 135, 91, 63], degrees [5, 9, 8, 7, 6]
+   odd core N in them (terms/degree): 42/6 44/6 65/7 17/4 93/7 96/7 | 27/5 27/5 43/6 9/3 64/6 64/6 | 8/3 9/3 16/4 2/1 23/4 24/4 | 94/8 97/8 136/9 44/6 187/9 190/9 | 65/7 65/7 97/8 27/5 135/8 134/8 | 42/6 44/6 65/7 17/4 93/7 96/7
+   10 orbits (535 jets): odd core agrees with M at 10 orbits; (deg, rank C, rank M, rank C', rank N, vin N, vin M) where not generic: [] (11.9s)
+(2,-3,5) p=65521: free coordinates ['e7_4', 'e8_0', 'e8_2', 'e8_5', 'e8_6']; in the odd core after substitution: none
+   even core: 5 equations in 5 unknowns ['e3_1', 'e3_2', 'e3_3', 'e4_2', 'e4_4'], terms [41, 187, 135, 92, 64], degrees [5, 9, 8, 7, 6]
+   odd core N in them (terms/degree): 42/6 44/6 65/7 17/4 93/7 96/7 | 27/5 27/5 44/6 9/3 63/6 64/6 | 9/3 9/3 17/4 2/1 23/4 24/4 | 94/8 97/8 136/9 44/6 187/9 190/9 | 65/7 65/7 97/8 27/5 135/8 134/8 | 42/6 44/6 65/7 17/4 93/7 96/7
+   3 orbits (536 jets): odd core agrees with M at 3 orbits; (deg, rank C, rank M, rank C', rank N, vin N, vin M) where not generic: [] (12.4s)

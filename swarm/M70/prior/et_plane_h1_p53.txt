@@ -1,0 +1,20 @@
+odd core: 21 pivots [('o3_1', '4'), ('o4_1', '37'), ('o4_3', '51'), ('o4_0', '16*ss'), ('o5_2', '8*ss'), ('o5_4', '35*ss'), ('o5_1', '46*ss'), ('o5_0', '44*ss^2'), ('o6_1', '10*ss^2'), ('o6_4', '42*ss^2'), ('o6_2', '9*ss^2'), ('o6_0', '26*ss^3'), ('o7_1', '3*ss^3'), ('o7_3', '34*ss^3'), ('o6_3', '7*ss^2'), ('o7_5', '6*ss^3'), ('o7_2', '14*ss^3'), ('o7_0', '4*ss^4'), ('o8_1', '24*ss^4'), ('o8_3', '23*ss^4'), ('o8_2', '44*ss^4')]; rows [7, 12, 17, 18, 21, 22, 27]; columns ['o3_0', 'o3_2', 'o3_3', 'o4_2', 'o5_3', 'Pp', 'q11']; entry terms [[192, 228, 400, 30, 2, 644, 625], [450, 549, 964, 99, 11, 1424, 1480], [235, 282, 482, 39, 3, 784, 784], [53, 64, 150, 5, 0, 268, 248], [3104, 3638, 5969, 838, 119, 8951, 9216], [1319, 1490, 2488, 314, 36, 3898, 3923], [595, 685, 1195, 126, 14, 1827, 1848]] (82.3s)
+reduce_ff: 12 equations in ['e3_1', 'e3_2', 'e3_3', 'e4_2', 'e4_4', 'gg', 'ss', 'w0', 'w1', 'w2', 'w3', 'w4']; terms [1453, 5453, 2828, 886, 425, 2600, 5394, 2901, 564, 22702, 11328, 6533]; degrees [13, 19, 16, 12, 10, 14, 17, 14, 10, 21, 19, 18]; eliminated 23 (12 constant, 11 unit, 2 parameter pivots) (35.1s)
+guards: ['ss', 'gg']
+solve: no-answer: killed by signal 11 (SIGSEGV); 0 solutions in 0 orbits; orbit degrees [] (377.4s)
+Traceback (most recent call last):
+  File "/home/d92/Code/mhd/swarm/M70/prior/et_plane.py", line 126, in <module>
+    print('polynomial of g over the solutions: degree %d, squarefree part %d, factor degrees %s' % (tot.degree(), sq.degree(), fac))
+      ^^^^^^^^^^^^^^^
+  File "/home/d92/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/__init__.py", line 231, in dumps
+    return _default_encoder.encode(obj)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/encoder.py", line 200, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/encoder.py", line 258, in iterencode
+    return _iterencode(o, 0)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/d92/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type fmpz is not JSON serializable

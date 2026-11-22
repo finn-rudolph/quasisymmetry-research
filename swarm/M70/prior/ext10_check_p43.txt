@@ -1,0 +1,2 @@
+M40 slice test: (23,26,11) p=43: i: ok, 536 pts in 5 orbits, NOT TRANSVERSALLY RIGID (deg, rC, rM, dpi, vin): [(1, 26, 27, 1, True)]; FAIL (2.7s)
+(23,26,11) p=43: stage 9 ok, 536 points; stage 10 (orbit degree, rank A, rank [A|b], extends, affine check): [(462, 7, 8, False, True), (1, 7, 8, False, True), (6, 7, 8, False, True), (6, 7, 8, False, True), (61, 7, 8, False, True)]; POINTS THAT EXTEND: 0 (20.6s)

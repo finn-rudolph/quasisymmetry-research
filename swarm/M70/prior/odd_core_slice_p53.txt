@@ -1,0 +1,8 @@
+(1,3,39) p=53: free coordinates ['e7_4', 'e8_0', 'e8_2', 'e8_5', 'e8_6']; in the odd core after substitution: none
+   7 orbits (536 jets): odd core agrees with M at 7 orbits; (deg, rank C, rank M, rank C', rank N, vin N, vin M) where not generic: [(1, 26, 27, 4, 5, True, True)] (8.5s)
+(1,2,16) p=53: free coordinates ['e7_4', 'e8_0', 'e8_2', 'e8_5', 'e8_6']; in the odd core after substitution: none
+   7 orbits (534 jets): odd core agrees with M at 7 orbits; (deg, rank C, rank M, rank C', rank N, vin N, vin M) where not generic: [(1, 26, 27, 4, 5, False, False)] (8.5s)
+(3,5,7) p=53: free coordinates ['e7_4', 'e8_0', 'e8_2', 'e8_5', 'e8_6']; in the odd core after substitution: none
+   6 orbits (536 jets): odd core agrees with M at 6 orbits; (deg, rank C, rank M, rank C', rank N, vin N, vin M) where not generic: [] (7.8s)
+(2,-4,1) p=53: free coordinates ['e7_4', 'e8_0', 'e8_2', 'e8_5', 'e8_6']; in the odd core after substitution: none
+   6 orbits (536 jets): odd core agrees with M at 6 orbits; (deg, rank C, rank M, rank C', rank N, vin N, vin M) where not generic: [] (8.8s)

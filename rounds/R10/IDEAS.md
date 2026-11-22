@@ -1,4 +1,4 @@
-Last updated 2026-11-22 11:25 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-22 12:30 by the orchestrator (Claude Opus 5.5)
 
 # Round 10: ideas and unexplained regularities
 
@@ -249,6 +249,18 @@ Map of the carried entries:
 - First test: evaluate them on M36's samples and on the branch jets of I31 (done for [z^6] at 25 jets, M66 Sec. 4.1);
   then one F4 run of these six with stage 9 on a 2-parameter slice meeting Y', locally first (K70).
 - State: open.
+
+### I34. E_T as the container of (i)'s failure set (source: `swarm/M68/PRIOR_ART.md` (3), Recommendation; `swarm/M70/PRIOR_ART.md`)
+
+- Idea: by M40's reduction of the support (Theorem 2, ACCEPTED), every stage-10 counterexample to (i) lies over
+  pi(E_T), the parameters of the stage-9 jets where M40's test fails; if pi(E_T) is a computable curve, (i) becomes a
+  one-parameter problem (K65) and the failure set an explicit curve.
+- First test: done by M70's prior-art check (CLAIM, unrefereed): the reading holds for the failure set F (not for
+  generic validity's Z); the odd sector has a small core (22 of C's 26 pivots monomial, rank C <= 26 identically, a
+  6 x 6 matrix N; E_T = two rank conditions); E_T is a curve by plane censuses mod 37, 43 and M40's mod 53; a new E_T
+  point (23, 26, 11) mod 43, excluded by stage 10; E_T itself not computed (msolve crashed at 3-6 GB on the plane
+  h = 1 and on lines).
+- State: lane M70 proposed (`swarm/M70/MISSION.md`); the user decides.
 
 ## Unexplained regularities (ledger)
 
