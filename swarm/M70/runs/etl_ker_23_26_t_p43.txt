@@ -1,0 +1,12 @@
+line variant ker, P0 [23, 26, 0], dirs [[0, 0, 1]]: 12 equations in 11 unknowns ['z', 'w0', 'w1', 'w2', 'w3', 'e4_4', 'e4_2', 'e3_2', 'e3_1', 'e3_3', 't']; terms [920, 367, 621, 238, 128, 1263, 760, 216, 3307, 2178, 1448, 2]; degrees [14, 11, 13, 10, 8, 14, 13, 10, 17, 16, 15, 2]; guards: 1 factors (1.3s)
+Traceback (most recent call last):
+  File "/home/d92/Code/mhd/swarm/M70/et_line2.py", line 173, in <module>
+    res, P = solve_logged(polys, used, p, path, a.timeout, a.threads, logp)
+    ^^^^^^
+  File "/home/d92/Code/mhd/swarm/M70/et_line2.py", line 143, in main
+    wfix = {k: int(v) for k, v in (x.split('=') for x in a.weights.split(','))} if a.weights else {}
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/swarm/M70/et_line2.py", line 83, in solve_logged
+    res = dict(ok=run.answer.ok, reason=getattr(run.answer, 'reason', ''), seconds=round(run.seconds, 1), rss=run.rss)
+                                                                                                              ^^^^^^^
+AttributeError: 'Run' object has no attribute 'rss'

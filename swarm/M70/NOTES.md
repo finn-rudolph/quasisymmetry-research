@@ -1,4 +1,4 @@
-Last updated 2026-11-22 13:14 by lane M70 (Claude Opus 5.5)
+Last updated 2026-11-22 13:27 by lane M70 (Claude Opus 5.5)
 
 # M70 notes
 
@@ -64,3 +64,17 @@ Last updated 2026-11-22 13:14 by lane M70 (Claude Opus 5.5)
   points: dim Pi = 1, v in Pi; the H points: dim Pi = 1, v not in Pi). Where M40's slice reduction has other unknowns
   ((2,13,10) mod 43) the jet is built by EC9's own substitution and all 28 even conditions are checked at it.
   Note: v = (q + 4hs, -q + (g - 4h)s) = (-2 e3_3, 2 e3_3 + g s) in the core unknowns.
+- 2026-11-22 13:23 **Item 2, line control, kernel form (EC9 + N, DRL):** `et_line2.py 43 23,26,0 0,0,1 --variant ker`
+  (s-line (23, 26, t) through the E_T point t = 11): 12 equations in 11 unknowns (5 jet, 4 w, t, z), terms 128-3307,
+  degrees 8-17. msolve (2 threads, 3 GB): F4 reached degree 12 (matrices 80k x 270k, 150 s per step) and died at
+  degree 13 (6942 pairs) at the 3 GB cap after about 7 min CPU (`runs/etl_ker_23_26_t_p43.txt`, log in M70_TMP).
+  Wall measured; same as the prior check's reduce_ff form. Observation: on the s-line the top forms of N's entries
+  are pure powers of t (total degree = t-degree): the monomial pivots load s; jets need weights.
+- 2026-11-22 13:27 Weighted order (K70) for the line: no weight vector with jets in 1..5, t in 1..3 puts every unknown in a
+  weighted top form (cover rule of M60); under the physical weights (level-3 jets 2, level-4 3, w 3/4, t 1) the top
+  forms involve only e3_3 and t. Kummer weights also multiply vdim by prod w (about 3e4 for the best candidates), so a
+  line WITH a solution (the control) is out of reach in solve mode at such weights (M60's experience). Scripts:
+  `et_line2.py --wsearch`, M70_TMP/wneed.py (ad hoc).
+- 2026-11-22 13:27 Started `et_newton.py` (F4-free route of the brief): Newton lifting of E_T's branch through a known F_p-point in
+  F_p[[h - h0]] on the square system (EC9 + kernel, 11 x 11), then a relation Q(h, g + c s) = 0 by linear algebra:
+  gives the degree of the branch's curve over the h-line = its number of points on a plane h = const.
