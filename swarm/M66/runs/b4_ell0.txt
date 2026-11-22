@@ -1,0 +1,6 @@
+start ell.npz[0]: s 1, odd part 2.844e-01, P +0.1212 u11 -0.2830 T -0.6564 u12 +2.0327 u21 -0.1127, s2 +0.960, W0 -5.505; curve: (P, u11) || (0.121, -0.283), T + u12 = 1.3762
+   step   0: s +0.8469, odd part 2.437e-01, P +0.1027 u11 -0.2396 T -0.6592 u12 +2.0354 u21 -0.0861, |S| 1.004, max|X| 3.4e+03
+   step  15: s +0.2583, odd part 7.629e-02, P +0.0313 u11 -0.0731 T -0.6654 u12 +2.0416 u21 -0.0248, |S| 1.011, max|X| 3.2e+03
+end (stuck (no corrector convergence)) after 25 steps: s +2.56e-01 (min |s| seen 2.56e-01), odd part 7.557e-02, P +3.10e-02 u11 -7.24e-02 T -0.66541 u12 +2.04164 u21 -0.02469, |S| 1.0111, W0 -5.5049, nullity 26 (gap 7e+06), residual 2.1e-08, max|X| 3.2e+03
+VERDICT: undecided (stuck (no corrector convergence))
+[sw] 12 min since your last sync: update swarm/M66/NOTES.md, then run  swarm/sw sync M66 <TAG> "..."

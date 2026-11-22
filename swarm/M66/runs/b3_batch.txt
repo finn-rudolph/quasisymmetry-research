@@ -1,0 +1,78 @@
+start s9_seed2.npz[1]: odd part 5.147e-01, P +0.4759 u11 -0.3824 T -0.0500 u12 +0.1642 u21 +0.0103, s2 +0.087, W0 -0.457
+   step size exhausted at s = 5.936e-01 (fold or singular point of the curve)
+end: s 5.94e-01, odd part 2.622e-01, P +2.82e-01 u11 -2.27e-01 T -0.06077 u12 +0.09088 u21 +0.14186, |S| 0.2551, W0 -0.1204, nullity 26 (gap 2e+05), odd block s12 3.85e-07 s13 1.39e-06, residual 8.9e-09, max|X| 1.0e+02, 20 step halvings
+VERDICT: did not reach the symmetric type (stopped at s = 5.94e-01; odd part / s over the last decade: 0.441 0.442 0.442 0.442)
+start s9_seed2.npz[2]: odd part 3.516e-01, P -0.5452 u11 -0.2027 T -0.3107 u12 +0.2908 u21 +0.2155, s2 +0.253, W0 +0.080
+   step size exhausted at s = 7.629e-01 (fold or singular point of the curve)
+end: s 7.63e-01, odd part 2.433e-01, P -4.16e-01 u11 -1.55e-01 T -0.34885 u12 +0.33551 u21 +0.07687, |S| 0.2577, W0 +0.0534, nullity 26 (gap 4e+05), odd block s12 5.32e-04 s13 5.70e-04, residual 9.7e-09, max|X| 2.1e+02, 18 step halvings
+VERDICT: did not reach the symmetric type (stopped at s = 7.63e-01; odd part / s over the last decade: 0.322 0.321 0.319 0.319)
+start s9_seed2.npz[3]: odd part 4.079e-01, P +0.0017 u11 -0.5305 T +0.4329 u12 -0.9842 u21 -0.1475, s2 -0.566, W0 +2.205
+end: s 9.90e-04, odd part 8.441e-02, P +1.68e-06 u11 -5.25e-04 T +0.22874 u12 -0.69398 u21 +0.25452, |S| 0.2197, W0 +1.8610, nullity 26 (gap 2e+07), odd block s12 9.67e-17 s13 5.38e-07, residual 8.7e-13, max|X| 1.0e+02, 0 step halvings
+VERDICT: reached a NON-invariant jet over a symmetric-type 2-jet (odd part 8.44e-02)
+start s9_seed2.npz[4]: odd part 1.424e-01, P -0.1303 u11 +0.0506 T +0.0651 u12 -0.0626 u21 +0.1795, s2 +0.058, W0 -0.010
+   step size exhausted at s = 1.867e-01 (fold or singular point of the curve)
+end: s 1.87e-01, odd part 8.071e-02, P -2.43e-02 u11 +9.45e-03 T +0.26076 u12 -0.23119 u21 +0.36671, |S| 0.0684, W0 -0.1183, nullity 26 (gap 2e+04), odd block s12 8.68e-18 s13 9.67e-18, residual 1.0e-08, max|X| 5.5e+01, 24 step halvings
+VERDICT: did not reach the symmetric type (stopped at s = 1.87e-01; odd part / s over the last decade: 0.432 0.432 0.432 0.432)
+start s9_seed2.npz[5]: odd part 2.791e-01, P -0.1018 u11 -0.3156 T -0.2683 u12 -0.1694 u21 -0.5073, s2 -0.338, W0 +1.751
+   step size exhausted at s = 7.400e-01 (fold or singular point of the curve)
+end: s 7.40e-01, odd part 2.118e-01, P -7.54e-02 u11 -2.34e-01 T -0.21369 u12 -0.24737 u21 -0.44872, |S| 0.4191, W0 +1.8443, nullity 26 (gap 4e+05), odd block s12 7.00e-05 s13 1.09e-04, residual 9.8e-09, max|X| 1.6e+02, 18 step halvings
+VERDICT: did not reach the symmetric type (stopped at s = 7.40e-01; odd part / s over the last decade: 0.286 0.286 0.286 0.286)
+start s9_seed2.npz[6]: odd part 2.479e-01, P -0.2029 u11 +0.0120 T +0.2123 u12 -0.1194 u21 +0.0635, s2 -0.028, W0 -0.371
+   step size exhausted at s = 8.648e-01 (fold or singular point of the curve)
+end: s 8.65e-01, odd part 9.271e-02, P -1.76e-01 u11 +1.04e-02 T +0.09881 u12 -0.00855 u21 -0.03638, |S| 0.0248, W0 -0.3610, nullity 26 (gap 4e+04), odd block s12 5.58e-18 s13 6.72e-18, residual 1.0e-08, max|X| 2.3e+02, 22 step halvings
+VERDICT: did not reach the symmetric type (stopped at s = 8.65e-01; odd part / s over the last decade: 0.107 0.107 0.107 0.107)
+start s9_seed2.npz[7]: odd part 6.268e-01, P -0.1839 u11 +1.2069 T +0.0728 u12 -1.9059 u21 -0.2700, s2 -1.088, W0 +7.332
+end: s 9.90e-04, odd part 2.873e-03, P -1.82e-04 u11 +1.20e-03 T +0.03744 u12 -1.17954 u21 -0.60565, |S| 0.8926, W0 +4.5684, nullity 26 (gap 1e+06), odd block s12 7.58e-17 s13 4.38e-07, residual 1.1e-12, max|X| 1.8e+02, 0 step halvings
+VERDICT: approaches an INVARIANT jet with strain and W0 != 0, a point of H: odd part = 2.901 s down to s = 9.9e-04, odd-block s12/s13 = 1.7e-10
+start s9_seed2.npz[8]: odd part 3.089e-01, P -0.0668 u11 -0.0073 T +0.8975 u12 -0.4567 u21 +0.5783, s2 +0.061, W0 -1.763
+end: s 9.90e-04, odd part 2.648e-01, P -6.61e-05 u11 -7.19e-06 T +0.88455 u12 -0.40452 u21 +0.54452, |S| 0.0700, W0 -1.9201, nullity 26 (gap 2e+06), odd block s12 1.65e-07 s13 3.74e-05, residual 1.0e-12, max|X| 2.9e+02, 0 step halvings
+VERDICT: reached a NON-invariant jet over a symmetric-type 2-jet (odd part 2.65e-01)
+start s9_seed2.npz[9]: odd part 7.380e-01, P -0.2402 u11 +1.3823 T -0.1094 u12 +0.2530 u21 +0.0240, s2 +0.138, W0 -0.574
+   step size exhausted at s = 2.850e-01 (fold or singular point of the curve)
+end: s 2.85e-01, odd part 3.242e-01, P -6.85e-02 u11 +3.94e-01 T -0.07029 u12 +0.12340 u21 +0.33207, |S| 0.4551, W0 -0.2124, nullity 26 (gap 2e+05), odd block s12 1.22e-05 s13 2.36e-05, residual 1.0e-08, max|X| 1.0e+03, 24 step halvings
+VERDICT: did not reach the symmetric type (stopped at s = 2.85e-01; odd part / s over the last decade: 1.138 1.138 1.138 1.138)
+start s9_seed2.npz[10]: odd part 2.717e-01, P +0.1342 u11 -0.2303 T -0.3813 u12 +0.3591 u21 +0.1513, s2 +0.255, W0 +0.089
+   step size exhausted at s = 4.276e-01 (fold or singular point of the curve)
+end: s 4.28e-01, odd part 1.073e-01, P +5.74e-02 u11 -9.85e-02 T -0.18604 u12 +0.14132 u21 +0.32121, |S| 0.2514, W0 +0.1789, nullity 26 (gap 1e+04), odd block s12 1.63e-06 s13 8.47e-06, residual 1.0e-08, max|X| 1.0e+02, 19 step halvings
+VERDICT: did not reach the symmetric type (stopped at s = 4.28e-01; odd part / s over the last decade: 0.247 0.250 0.251 0.251)
+start s9_seed2.npz[11]: odd part 2.942e-01, P +0.0888 u11 +0.1365 T -0.4588 u12 -0.1350 u21 +0.3527, s2 +0.109, W0 +2.375
+end: s 9.47e-04, odd part 3.296e-02, P +8.41e-05 u11 +1.29e-04 T -0.32143 u12 +0.06189 u21 +0.06396, |S| 0.0629, W0 +1.0382, nullity 26 (gap 3e+05), odd block s12 8.63e-09 s13 2.92e-08, residual 5.5e-13, max|X| 9.6e+01, 1 step halvings
+VERDICT: reached a NON-invariant jet over a symmetric-type 2-jet (odd part 3.30e-02)
+start s9_seed2.npz[12]: odd part 3.314e-01, P +0.4819 u11 +0.1255 T +0.2646 u12 -0.1310 u21 -0.1042, s2 -0.118, W0 -0.534
+   step size exhausted at s = 9.326e-01 (fold or singular point of the curve)
+end: s 9.33e-01, odd part 2.966e-01, P +4.49e-01 u11 +1.17e-01 T +0.26390 u12 -0.11913 u21 -0.10811, |S| 0.1631, W0 -0.5791, nullity 26 (gap 1e+06), odd block s12 2.06e-06 s13 4.76e-06, residual 9.4e-09, max|X| 2.8e+01, 19 step halvings
+VERDICT: did not reach the symmetric type (stopped at s = 9.33e-01; odd part / s over the last decade: 0.318 0.318 0.318 0.318)
+start s9_seed2.npz[13]: odd part 1.881e-01, P +0.2790 u11 +0.1610 T +0.0651 u12 -0.0670 u21 -0.3939, s2 -0.230, W0 +0.008
+   step size exhausted at s = 5.674e-01 (fold or singular point of the curve)
+end: s 5.67e-01, odd part 1.014e-01, P +1.58e-01 u11 +9.13e-02 T +0.13265 u12 -0.13274 u21 -0.06123, |S| 0.1332, W0 +0.0004, nullity 26 (gap 2e+04), odd block s12 9.97e-18 s13 1.17e-17, residual 1.0e-08, max|X| 1.4e+02, 20 step halvings
+VERDICT: did not reach the symmetric type (stopped at s = 5.67e-01; odd part / s over the last decade: 0.179 0.179 0.179 0.179)
+start s9_seed2.npz[14]: odd part 7.308e-01, P +0.3759 u11 -1.2203 T -0.0134 u12 +0.6055 u21 -0.3263, s2 +0.140, W0 -2.369
+   step size exhausted at s = 5.220e-01 (fold or singular point of the curve)
+end: s 5.22e-01, odd part 5.446e-01, P +1.96e-01 u11 -6.37e-01 T -0.13673 u12 +0.23359 u21 -0.96687, |S| 0.7349, W0 -0.3874, nullity 26 (gap 8e+05), odd block s12 4.04e-18 s13 4.82e-18, residual 9.3e-09, max|X| 1.1e+02, 23 step halvings
+VERDICT: did not reach the symmetric type (stopped at s = 5.22e-01; odd part / s over the last decade: 1.042 1.043 1.043 1.043)
+start s9_seed2.npz[15]: odd part 2.601e-01, P -0.1942 u11 -0.0028 T +0.4863 u12 -0.0031 u21 +0.0240, s2 +0.010, W0 -1.933
+   step size exhausted at s = 6.967e-01 (fold or singular point of the curve)
+end: s 6.97e-01, odd part 2.235e-01, P -1.35e-01 u11 -1.98e-03 T +0.49663 u12 -0.01326 u21 +0.03905, |S| 0.0130, W0 -1.9335, nullity 26 (gap 3e+05), odd block s12 7.03e-05 s13 1.16e-04, residual 1.0e-08, max|X| 7.7e+02, 19 step halvings
+VERDICT: did not reach the symmetric type (stopped at s = 6.97e-01; odd part / s over the last decade: 0.320 0.321 0.321 0.321)
+start s9_seed2.npz[16]: odd part 1.361e-01, P -0.0438 u11 +0.0610 T -0.1838 u12 +0.1707 u21 -0.1085, s2 +0.031, W0 +0.052
+end: s 9.47e-04, odd part 2.755e-04, P -4.14e-05 u11 +5.78e-05 T -0.08011 u12 +0.08011 u21 -0.01942, |S| 0.0303, W0 +0.0000, nullity 32 (gap 7e+02), odd block s12 1.52e-17 s13 1.97e-17, residual 8.4e-12, max|X| 2.9e+01, 1 step halvings
+VERDICT: reached a NON-invariant jet over a symmetric-type 2-jet (odd part 2.76e-04)
+start base_a.npz[1]: odd part 5.103e-01, P -0.4723 u11 +0.5658 T -0.0072 u12 +0.1214 u21 -0.0325, s2 +0.044, W0 -0.457
+   step size exhausted at s = 8.943e-01 (fold or singular point of the curve)
+end: s 8.94e-01, odd part 4.627e-01, P -4.22e-01 u11 +5.06e-01 T -0.05833 u12 +0.12030 u21 -0.01815, |S| 0.5086, W0 -0.2479, nullity 26 (gap 2e+05), odd block s12 5.93e-18 s13 6.79e-18, residual 1.0e-08, max|X| 3.4e+02, 21 step halvings
+VERDICT: did not reach the symmetric type (stopped at s = 8.94e-01; odd part / s over the last decade: 0.517 0.517 0.517 0.517)
+start base_a.npz[2]: odd part 4.090e-01, P -0.2046 u11 +0.2982 T +0.1986 u12 -0.0845 u21 -0.2383, s2 -0.161, W0 -0.457
+   step size exhausted at s = 6.143e-01 (fold or singular point of the curve)
+end: s 6.14e-01, odd part 3.767e-01, P -1.26e-01 u11 +1.83e-01 T +0.36045 u12 -0.29019 u21 +0.07374, |S| 0.2128, W0 -0.2810, nullity 26 (gap 4e+05), odd block s12 1.31e-17 s13 1.43e-17, residual 9.9e-09, max|X| 3.1e+01, 21 step halvings
+VERDICT: did not reach the symmetric type (stopped at s = 6.14e-01; odd part / s over the last decade: 0.606 0.613 0.613 0.613)
+start base_a.npz[3]: odd part 3.780e-01, P -0.3017 u11 +0.3952 T +0.3653 u12 -0.2511 u21 -0.4050, s2 -0.328, W0 -0.457
+   step size exhausted at s = 9.131e-01 (fold or singular point of the curve)
+end: s 9.13e-01, odd part 3.498e-01, P -2.75e-01 u11 +3.61e-01 T +0.35327 u12 -0.27847 u21 -0.42998, |S| 0.5057, W0 -0.2992, nullity 26 (gap 1e+05), odd block s12 1.84e-18 s13 2.22e-18, residual 9.9e-09, max|X| 1.5e+03, 18 step halvings
+VERDICT: did not reach the symmetric type (stopped at s = 9.13e-01; odd part / s over the last decade: 0.383 0.383 0.383 0.383)
+start ell.npz[0]: odd part 2.844e-01, P +0.1212 u11 -0.2830 T -0.6564 u12 +2.0327 u21 -0.1127, s2 +0.960, W0 -5.505
+   step size exhausted at s = 1.323e-01 (fold or singular point of the curve)
+end: s 1.32e-01, odd part 3.878e-02, P +1.60e-02 u11 -3.74e-02 T -0.67087 u12 +2.07502 u21 -0.05303, |S| 1.0117, W0 -5.6166, nullity 26 (gap 9e+06), odd block s12 3.74e-13 s13 3.36e-07, residual 1.0e-08, max|X| 3.6e+03, 21 step halvings
+VERDICT: did not reach the symmetric type (stopped at s = 1.32e-01; odd part / s over the last decade: 0.293 0.293 0.293 0.293)
+start ell.npz[1]: odd part 3.121e-01, P +0.1310 u11 -0.2621 T -0.6356 u12 +1.8476 u21 -0.1771, s2 +0.835, W0 -4.848
+end: s 9.90e-04, odd part 3.169e-04, P +1.30e-04 u11 -2.60e-04 T -0.64346 u12 +1.85767 u21 -0.10215, |S| 0.8778, W0 -4.8568, nullity 26 (gap 8e+04), odd block s12 3.66e-15 s13 4.36e-07, residual 4.2e-12, max|X| 1.8e+03, 0 step halvings
+VERDICT: approaches an INVARIANT jet with strain and W0 != 0, a point of H: odd part = 0.320 s down to s = 9.9e-04, odd-block s12/s13 = 8.4e-09

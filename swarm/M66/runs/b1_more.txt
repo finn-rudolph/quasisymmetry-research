@@ -1,0 +1,4 @@
+start: symtype[14], residual 7.9e-13, T -0.2069 u12 -1.1674 u21 +0.5898 s2 -0.2888 W0 +5.4973, max|X| 1.8e+02
+local minima of s12 at steps []: []
+no point of H located on this path
+---

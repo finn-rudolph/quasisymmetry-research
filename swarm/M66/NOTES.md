@@ -1,4 +1,4 @@
-Last updated 2026-11-22 01:54 by M66 (Claude Fable 5.2)
+Last updated 2026-11-22 02:08 by M66 (Claude Fable 5.2)
 
 # M66 NOTES (lane memory)
 
@@ -111,15 +111,25 @@ K(c) = kk(Re(c zeta^(n-1))) + stream compensation, X(c) = g(Re(nu c zeta^(n-1)))
    real jets of Y' running: `b3_batch.sh` -> `runs/b3_batch.txt`.
    PITFALL met: `pkill -f <pattern>` killed my own shell (K31); kill by PID.
 
-## Plan
+18. (numerical, `runs/b3_batch.txt`) Homotopy batch over M36's 21 real jets of Y': 2 reach an invariant jet on H
+   (s9_seed2[7] hyperbolic; ell[1] elliptic, det Q = 0.905 at the landing point; odd part proportional to s down
+   to 1e-3, odd-block s12/s13 = 2e-10, 8e-9); 4 land on a non-invariant jet over a symmetric-type 2-jet (C6);
+   15 stop at a turning point of s (both certified jets among them). `b4_curve.py` (curve with W0 fixed, tangent
+   continuation) stalls for the two certified jets (float64 residual floor 2e-8 at coefficients 3e3).
+   M36's walk samples (samp_A) never come closer to Y_inv than odd fraction 0.085.
+19. (remark) Third-order constants in terms of Q = Hess_perp psi: eta - sigma = i Q_tf, u12 - u21 = tr Q,
+   W0 = -4 Q_bb; i E_C = -Q_tf (5 eta + 4 sigma), A1 = -12 tr Q (5 eta + 4 sigma).
+20. (exact at one point, `d2_eta0.py`) On eta = 0 the filtration 7, 4, 2 does not depend on the level-3 kk
+   coordinates c_k.
 
-A. remaining: L = 11 (running); second engine (pooled, rational points; jetsys numeric); the 14 functionals;
-   re-centring identity (hand proof, exact check).
-D. strata with named directions (which direction is lost where; who takes over).
-C. the 14 functions on M36's Y' jets graded by z-exponent; Prop. T inside the 14; first integrals.
-B. odd sector at invariant stage-9 jets; pitchfork at real H points (M56, M65).
-E. write-up.
+## Next steps (if a fresh agent continues)
+
+- Nothing is running except possibly `b1_pitchfork.py` on other starts (`runs/b1_more.txt`).
+- Open follow-ups (result.md Sec. 9, 10): certify one pitchfork (J7); multiprecision continuation from M36's
+  certified jets to H; the shear (O1); the all-stage general canonical form; J3.
 
 ## Dead ends
 
-(none yet)
+- b2_descend.py (steepest descent of the odd part along Y'): stalls; use b3 / b4.
+- Controls that could not fail (a4: entry on a monomial inside the image; a6: non-harmonic monomial without z): replaced.
+- c2: B built at the stored decimals has kernel 21; build it at an exact solution.

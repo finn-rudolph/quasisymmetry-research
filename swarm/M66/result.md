@@ -1,4 +1,4 @@
-Last updated 2026-11-22 01:39 by M66 (Claude Fable 5.2)
+Last updated 2026-11-22 02:07 by M66 (Claude Fable 5.2)
 
 # M66 result: the stage-10 obstruction at general axis-type jets, and what Theorem G / G* really need
 
@@ -34,6 +34,14 @@ a referee. Jets are not fields.
   identically on invariant jets) already excludes all of them (float64 on exact ranks). **Certified (interval arithmetic): the 6-jets of M36's
   two certified real jets (Theorems 4, 4') do not extend to stage 10.** No sign structure: each of the six
   constant functionals takes both signs on the samples.
+- **B. The pitchfork is real.** Walking inside the invariant family from one of M36's real invariant jets, a real
+  point of H = {det M = 0} is met (12th odd singular value 3e-15 against 4e-8), and from it real NON-invariant
+  stage-9 jets branch off with odd part proportional to the branch parameter, nullity 26 and parameter rank 3:
+  the signature of Y'. Conversely 2 of M36's 21 real jets of Y' (one hyperbolic; one elliptic, next to the
+  certified jet of Theorem 4') are carried by a homotopy to invariant jets on H; 4 land on M36's curve of
+  non-invariant jets over symmetric-type 2-jets, 15 are undecided (folds, float64). So at least part of Y' is the
+  symmetry-breaking branch of the invariant family along H (numerical, float64; M40's prediction, never checked
+  before). A "(TR_10)" adds nothing to the reduction (closedness).
 - **D. Strata.** The cokernel at stage 10 is 14 at every special 2-jet tested (S = 0, W0 = 0, eta = 0, and the loci
   lambda, nu, mu, eta - sigma, 5 eta + 4 sigma = 0); only the fibre grows (10 on W0 = 0, 11 on eta = 0) and the
   filtration changes on S = 0. Over R the rank structure can change only on S = 0, eta = 0, W0 = 0; over C on the
@@ -151,6 +159,10 @@ column p = sum p_k Z^k let p~_j = sum_(k >= j) binom(k, j) (2l)^(k-j) p_k (the c
       d_y Lap_2 p~_1 = Re( m [ (m-3) A1 + A0 ] c'' zeta^(m-1) ) + 24 m (m-1) r^2 Re( i E_C c'' zeta^(m-3) ),
       A1 = -12 (u12 - u21)(5 eta + 4 sigma),      A0 = (a polynomial in the 2-jet and 3-jet, 101 terms)/(-i sigma eta).
 
+  In terms of Q = Hess_perp psi = [[h - u21, P + u11], [P + u11, u12 - h]] (M32 Lemma 2 (d)): eta - sigma = i Q_tf
+  (Q_tf = (h - s2) + i (P + u11) the trace-free part), u12 - u21 = tr Q, W0 = -4 Q_bb. So
+  i E_C = -Q_tf (5 eta + 4 sigma) and A1 = -12 tr Q (5 eta + 4 sigma): **the third-order term is linear in the flux-
+  surface shape Hess_perp psi, with the common factor 5 eta + 4 sigma**; "h = s" of the invariant theory is Q_tf = 0.
   Complex-linear in c'' (at m = 2 the last term is the anti-linear r^2 zeta^(-1) = conj(zeta)); the second difference
   in m vanishes; the r^2 coefficient is a holomorphic polynomial in (sigma, eta). A0 is the general Omega
   (`runs/a5d_A0.txt`). This is X39's (CF) with H -> lambda/i, E -> E_C, 6E - beta -> 3 (5h+4s)(u12 - u21),
@@ -286,23 +298,73 @@ built at an exact solution (levels 3, 4 re-solved), and the box radius enlarged 
 - Not done: the rank of the differentials of the 14 functions along Y'; the functions on M37's curve C; other
   components than Y_inv and Y' (M36 C7 found none from random starts).
 
-## 5. Direction B: the odd sector near the invariant family (hand reading; no new computation)
+## 5. Direction B: the odd sector near the invariant family
+
+### 5.1 The logic (hand reading)
 
 - At an invariant stage-9 jet y0 with det M(y0) != 0 (off H) the stage-9 scheme is the invariant family near y0
   (M32), so there is no non-invariant stage-9 jet, hence none of stage 10, near y0.
 - At y0 in H with one-dimensional kernel n, Lyapunov-Schmidt with the Z/2 symmetry gives the branch
-  o = t n(e) + O(t^3) over {a(e) + c(e) t^2 + ... = 0}, a 3-fold meeting Y_inv along H (heuristic: the two
-  non-degeneracy conditions were not checked at M56's / M65's real points of H). On it the 14 functions are
+  o = t n(e) + O(t^3) over {a(e) + c(e) t^2 + ... = 0}, a 3-fold meeting Y_inv along H. On it the 14 functions are
   F_i(e) + O(t^2) (5 invariant-type) and t (N(e) n(e) + O(t^2)) (9 odd-type, N the nine new odd rows).
 - **A "(TR_10)" (injectivity of [M; N] at invariant stage-9 jets) adds nothing to the reduction**: the set of 6-jets
   that extend to stage 10 is closed where the fibre rank is constant (it is 7 for W0 sigma eta != 0), so
   non-invariant stage-10 jets can accumulate only at invariant STAGE-10 jets. Near every invariant stage-9 jet that
   does not extend, (AXG'_10) holds by closedness; (TR_10) would matter only at a counterexample to (AX)(i).
   So "near the invariant family (AXG_10) reduces to (AX)(i)" is true and trivial, and it is not uniform (the
-  neighbourhood shrinks towards E_10 if that is not empty).
-- The pitchfork question (is M36's Y' the branch through H_R?) was not decided. The real branch exists wherever H_R
-  is a simple real point set with a, c non-degenerate; whether it is connected to M36's samples is a continuation
-  problem on the 706-coefficient system (K21, K46).
+  neighbourhood shrinks towards E_10 if that is not empty). Both (AX)(i) and the part of (AXG'_10) near the
+  invariant family are statements on the surface H: invariant stage-10 jets lie on H (off H the odd vector xi is not
+  tangent), where "y extends" is M65's four collinearity conditions.
+
+### 5.2 The pitchfork at a real point of H (numerical, float64, M36's tools; `b1_pitchfork.py`, `runs/b1_K5_d1.txt`, `runs/b1_graded_K5_d1.txt`)
+
+"Never checked that Y' is such a branch" (brief). Checked at one real point:
+- Continuation inside the invariant family from M36's real invariant jet `symtype[5]` ((T, u12, u21) =
+  (-0.7403, 0.1587, -0.4691), s2 = -0.155, W0 = 2.33) along the direction (0.364, 0.864, 0.348) of (T, u12, u21),
+  even equations only. The 12th smallest singular value of the dilation-scaled odd block of the full Jacobian
+  (380 rows, 351 odd unknowns; 11 odd fibre directions are always null, s_11 ~ 1e-16) has a V-shaped minimum; golden
+  section brings it to **3e-15 with the 13th at 4e-8: a real point y_H of H** at
+  (T, u12, u21) = (-0.72450, 0.19631, -0.45398), s2 = -0.129, W0 = 2.11, det Q = -0.62, max coefficient 1e3.
+  Its kernel vector n has (dP, du11) = (-0.311, 0.177) (so Pi(y_H) is a line, M40).
+- From y_H + t n with P pinned at its perturbed value (invariant jets excluded), Gauss-Newton on all stage-9 equations
+  converges (residual 9e-13) for t = 3e-3, 1e-2, 3e-2 and -1e-2 to **real non-invariant stage-9 jets**: odd part of the
+  6-jet 0.0155, 0.050, 0.225 (proportional to t), (P, u11) = (-0.006, 0.0018), (-0.02, 0.0082), (-0.06, -0.0015),
+  nullity 26 with singular-value gap 1e6 and parameter rank 3: M36's signature of Y' (C1). t -> -t gives the
+  half-turn image.
+- Graded obstruction (Sec. 4.1) there: at y_H the odd-type functionals vanish exactly and the invariant-type ones do
+  not ([x z^5] = -8e-7, [x y z^4] = 3e-5 of |b|, r_1 = 1.5e-2: this real invariant jet on H does not extend, (AX)(i)
+  at one more real point, float); on the branch [z^6] = 3.4e-7, 1.3e-6, 2.1e-6 at the three t and changes sign
+  with t, the invariant-type coefficients stay as at y_H: the O(t) / O(1) pattern of 5.1.
+- Control of the tools: from the branch jet at t = 3e-2 the homotopy (P, u11) -> s (P, u11), s -> 0 (`b3_homotopy.py`)
+  returns to the invariant family with odd part = 0.069 s down to s = 9e-8, at another point of H
+  ((T, u12, u21) = (-0.78181, 0.29518, -0.62105), odd-block s_12/s_13 = 8e-5).
+So a real 3-fold of the type of Y' is attached to the invariant family along H(R), as M40 Sec. 6 predicted.
+Evidence: numerical (float64, well-scaled jets, clean gaps); one point of H, one start. Not certified (K46).
+
+### 5.3 Do M36's samples of Y' lie on such branches? (numerical; undecided)
+
+Homotopy (`b3_homotopy.py`, `b3_batch.sh`, `runs/b3_batch.txt`): from each of M36's 21 real jets of Y' with strain
+(16 of `s9_seed2.npz`, 3 of `base_a.npz`, 2 of `ell.npz`) follow real stage-9 jets with (P, u11) = s (P0, u110),
+s from 1 down by factors 0.8, Gauss-Newton with (P, u11) pinned at each step.
+- **2 of 21 reach the invariant family at a real point of H**: `s9_seed2[7]` (hyperbolic) lands at
+  (T, u12, u21) = (0.03744, -1.17954, -0.60565), |S| = 0.89, W0 = 4.57; `ell[1]` (elliptic, next to the certified jet
+  of Theorem 4') lands at (-0.64346, 1.85767, -0.10215), |S| = 0.88, W0 = -4.86, det Q = 0.905 > 0. In both the odd
+  part of the 6-jet is proportional to s down to s = 1e-3 (2.90 s and 0.320 s) and at the end point the odd block has
+  s_12/s_13 = 2e-10 and 8e-9. **So part of M36's Y' is the pitchfork branch of H(R), also on the elliptic side.**
+- 4 of 21 reach s = 1e-3 at a NON-invariant jet over a symmetric-type 2-jet (odd part 3e-4 .. 0.27): M36's curve C6.
+- 15 of 21 stop at a turning point of s (between 0.13 and 0.93), among them the two certified jets (jet a at
+  s = 0.59; jet ell at s = 0.13 with odd part = 0.293 s, i.e. on its way to H when Gauss-Newton stalls at residual
+  1e-8). Undecided for these: the surface {(P, u11) proportional to (P0, u110)} on Y' has folds over s.
+- Curve following through folds (`b4_curve.py`: (P, u11) proportional to the start values and W0 fixed, tangent
+  continuation; `runs/b4_ell0.txt`, `runs/b4_jeta.txt`) for the two certified jets: stalls at s = 0.26 (jet ell, odd
+  part 0.295 s, residual floor 2e-8, coefficients 3e3) and s = 0.62 (jet a, coefficients growing to 4e3). Float64 is
+  the limit here (K46); multiprecision continuation was not written.
+- M36's walk samples (`samp_A.npz`, 224 points) never come closer to the invariant family than an odd fraction 0.085.
+- A descent of the odd part along Y' (`b2_descend.py`) stalls (2 of 2 samples); kept only as a record.
+Reading (heuristic): the real non-invariant stage-9 jets seen so far are consistent with ONE picture: Y' is the
+symmetry-breaking branch of the invariant family along H, a 3-fold on which the half-turn acts by t -> -t, whose
+closure meets the symmetric type in H and in the curve C6. Not shown: that every real point of Y' is connected to
+H(R); that there is no other real component.
 
 ## 6. Direction E: what this says about (AXG_10) / (A*_10) and Theorem G / G*
 
@@ -383,8 +445,9 @@ for the arc statement; the expected dimension of E_10 on a 3-fold is -11.
 - No reduction of the non-invariant part to a small explicit statement; no positivity.
 - The shear law has no derivation; the third-generation pivot and the third-order term have no hand proof.
 - The all-stage general canonical form: three stages only.
-- The pitchfork at real points of H; the count of the stage-9 set on eta = 0; Y' on M37's curve C; the rank of the
-  14 functions along Y': not done.
+- The count of the stage-9 set on eta = 0; Y' on M37's curve C; the rank of the 14 functions along Y': not done.
+- Connectivity of Y'(R) to H(R): shown for 2 of 21 samples only; the two certified jets are undecided (float64
+  stalls near H at coefficients 3e3; a descent of the odd part stalls; M36's walks never approach Y_inv).
 - First interval run: B built at the stored decimals has kernel 21 (see 4.2). First controls of two checkers were
   blind (a changed entry on a monomial inside the image; a non-harmonic monomial without z): replaced.
 - The six constant functionals were tested for a sign only; combinations (sums of squares over the pivot norms) were
@@ -410,7 +473,13 @@ for the arc statement; the expected dimension of E_10 on a 3-fold is -11.
    prolongation tower of Corollary R1 with 14 explicit functions per step.
 5. (numerical + two certified points) On Y' stage 10 fails in every graded piece; nothing vanishes there that the
    count does not force to vanish.
-6. (heuristic) The general route is robust against isolated coincidences (Prop. Z) where the crossing route is not;
+6. (numerical) The non-invariant real jets found so far fit one picture: Y' is the Z/2-symmetry-breaking branch of
+   the invariant family along the surface H = {det M = 0} (a pitchfork: odd part ~ t, half-turn t -> -t), on the
+   hyperbolic and on the elliptic side. Then H carries both finite statements: (AX)(i) is "four collinearity
+   conditions on H" (M65 N1), and the first-order data of Y' along H (the kernel field n) live in the exact
+   invariant model. The axis of a hypothetical stellarator-symmetric solution runs in Y' and crosses H at the
+   crossing points.
+7. (heuristic) The general route is robust against isolated coincidences (Prop. Z) where the crossing route is not;
    its obstacle is geometric (describe the non-invariant real components), not the margin.
 
 ## 9. New ideas, and observations not explained
@@ -431,6 +500,12 @@ Ideas:
 - **J5. Certified exclusion on Y' by one functional** (4.2): the method (rank of B on a box + a constant functional)
   works for any certified stage-9 jet and for boxes of jets; with a parametrisation of a compact piece of Y'
   (M36's walks) it gives certified regions.
+- **J7. Y' from H, exactly.** If Y' is the pitchfork branch, its germ along H is computable in the invariant
+  model: n(e) from M(e) (M40's engine, M56's Q-model), then the second-order coefficients a, c. First test: certify
+  one real pitchfork (Krawczyk on the bordered system at M56's / M65's certified points of H, then a Newton-Kantorovich
+  ball for a non-invariant jet at small t); then multiprecision continuation from M36's certified jets to H
+  (float64 stalls, Sec. 5.3). A positive answer for all samples would make "the non-invariant components" a
+  3-fold with an explicit boundary, and (AXG'_10) near H a statement about H.
 - **J6. A leafwise reading of the shear**: the image is, to two orders, Re f(zeta, Z') with f holomorphic in zeta
   on the planes Z' = Z - 2 Re(conj(lambda) zeta) = const; equivalently it is killed by
   (d_x + 2 lam_r d_Z)^2 + (d_y + 2 lam_i d_Z)^2. If the exact structure is a (non-flat) leafwise harmonicity, E_C and
@@ -438,10 +513,12 @@ Ideas:
 
 Not explained:
 - **O1.** Why the shear vector is 2 (2 S_perp + Hess_perp chi) n (n the curvature normal), i.e. lambda = eta + 2 sigma.
-- **O2.** The holomorphic form of the r^2 coefficient, 24 m (m-1) i (eta - sigma)(5 eta + 4 sigma), and of
-  A1 = -12 (u12 - u21)(5 eta + 4 sigma): the vorticity enters only here.
+- **O2.** Why the trace-free part and the trace of Hess_perp psi enter the third-order term with the common factor
+  5 eta + 4 sigma (r^2 coefficient -24 m (m-1) Q_tf (5 eta + 4 sigma), A1 = -12 tr Q (5 eta + 4 sigma)), and nowhere
+  earlier except through W0 = -4 Q_bb.
 - **O3.** On eta = 0 the filtration 7, 4, 2 is restored by two new directions (Sec. 3): which pivots replace eta and
-  sigma eta there (eta' ?).
+  sigma eta there. Not the level-3 kk coordinates c_k: with c_k = 0 the ranks are the same (`d2_eta0.py`,
+  `runs/d2_eta0.txt`, one rational point).
 - **O4.** r_6 is small (1e-8 .. 1e-3 of |b|) on Y' although never zero: scaling of the monomials, or a reason?
 - **O5.** B at a non-solution next to a stage-9 jet has kernel 21: which two of the 23 directions need the lower
   equations (presumably X(c), through Phi_0 = 0).
@@ -452,8 +529,9 @@ Not explained:
    (short). Then facts: the general re-centring identity; the fibre image at general jets, L = 9..11;
    non-extension of M36's two certified jets (exact); a note at 6493f896 / 2d14d9a0 / d9e8e3c6 on (AXG'_10) and on
    (A^a_L).
-2. A lane on the non-invariant real components: the pitchfork at M56's / M65's points of H (is Y' the branch?),
-   and a certified description of a compact piece of Y' (J5), with (A^a_10) as target (2-folds).
+2. A lane on the non-invariant real components (J7): certify the pitchfork, connect M36's certified jets to H in
+   multiprecision, look for real components that do not touch H; then a certified description of a compact piece
+   of Y' (J5), with (A^a_10) as target (2-folds).
 3. J3 as a formulation test before any further cluster run on general jets (K18).
 4. `m66lib.py` (engine G1): any stage 9..11 column with everything symbolic in under a minute; `Engine(j2=, sub3=,
    sub4=)` specialises to a stratum or a family (invariant jets: `a9_m63check.py`); it would give the pressure
@@ -469,5 +547,8 @@ Not explained:
 (`runs/a5_omega.txt`, `a5c_allL.txt`, `a5d_mdep.txt`, `a5d_A0.txt`); `a6_recentring.py` (`runs/a6_recentring.txt`);
 `a7_T10.py` (`runs/a7_T10.txt`); `a8_phi0.py` (`runs/a8_phi0.txt`); `a9_m63check.py` (`runs/a9_m63check.txt`);
 `c1_graded.py` (`runs/c1_cert.txt`, `runs/c1_samples.txt`); `c2_cert10.py` (`runs/c2_cert10_a.txt`,
-`runs/c2_cert10_ell.txt`); `runs/d1_strata.txt` (pooled engine on strata); `prior/` (the prior-art test and the
+`runs/c2_cert10_ell.txt`); `runs/d1_strata.txt` (pooled engine on strata); `d2_eta0.py` (`runs/d2_eta0.txt`);
+`b1_pitchfork.py` (`runs/b1_K5_d1.txt`, `runs/b1_graded_K5_d1.txt`, `runs/b1_more.txt`, `runs/b1_*.npz`);
+`b2_descend.py` (dead); `b3_homotopy.py`, `b3_batch.sh` (`runs/b3_batch.txt`, `runs/b3_end_*.npz`); `b4_curve.py`
+(`runs/b4_ell0.txt`, `runs/b4_jeta.txt`); `prior/` (the prior-art test and the
 pooled engine). No cluster request. Memory: every run within 3 GB.

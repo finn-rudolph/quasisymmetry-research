@@ -1,0 +1,7 @@
+start s9_seed2.npz[1]: s 1, odd part 5.147e-01, P +0.4759 u11 -0.3824 T -0.0500 u12 +0.1642 u21 +0.0103, s2 +0.087, W0 -0.457; curve: (P, u11) || (0.476, -0.382), T + u12 = 0.1142
+   step   0: s +0.9834, odd part 4.979e-01, P +0.4680 u11 -0.3760 T -0.0437 u12 +0.1579 u21 +0.0100, |S| 0.385, max|X| 4.5e+01
+   step  15: s +0.7066, odd part 2.964e-01, P +0.3363 u11 -0.2702 T +0.0225 u12 +0.0917 u21 -0.1496, |S| 0.272, max|X| 6.6e+02
+   step  30: s +0.6254, odd part 2.529e-01, P +0.2976 u11 -0.2391 T +0.0731 u12 +0.0410 u21 -0.3238, |S| 0.278, max|X| 4.1e+03
+end (stuck (no corrector convergence)) after 42 steps: s +6.26e-01 (min |s| seen 6.21e-01), odd part 2.527e-01, P +2.98e-01 u11 -2.39e-01 T +0.07344 u12 +0.04072 u21 -0.32394, |S| 0.2780, W0 -0.4566, nullity 26 (gap 3e+05), residual 3.0e-08, max|X| 4.2e+03
+VERDICT: undecided (stuck (no corrector convergence))
+[sw] 12 min since your last sync: update swarm/M66/NOTES.md, then run  swarm/sw sync M66 <TAG> "..."
