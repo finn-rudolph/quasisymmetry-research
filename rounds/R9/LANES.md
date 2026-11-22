@@ -1,6 +1,9 @@
-Last updated 2026-11-22 08:02 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-22 09:49 by the orchestrator (Claude Opus 5.5)
 
 # Round 9: lanes
+
+CLOSED 22 Nov 09:49 by the user; frozen. Open items and the carried-over lane M61: `rounds/R10/LANES.md`; the
+round's refereed record: `RESULTS.md` (review `RESULTS_REVIEW.md`; snapshot `STATUS.md`).
 
 Status: opened 20 Nov. Lanes agreed with the user on 21 Nov: M61 (B2, chart AN of (ii-a)): running; X38 (B1,
 Astra): cluster campaign; M63 (U1, Fable) and M62 (B5): ended and refereed;

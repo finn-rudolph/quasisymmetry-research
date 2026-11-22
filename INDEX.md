@@ -40,10 +40,11 @@ Research project: an exact quasisymmetric MHD equilibrium, or a proof that none 
   archives: `referee_round2.md`, `referee_round3.md` (referee reports of rounds 2-7, one section per lane, cluster
   addenda), `vacuum_U_background.md`, `guide_factcheck.md`.
 - `rounds/template/`: templates for a new round's `IDEAS.md`, `JOBS.md`, `BULLETIN.md` (`rules/ORCH.md`, "A round's
-  life"). `rounds/R10/IDEAS.md`: ideas and regularities for round 10 (not open yet), with those carried over from
-  round 9.
-- `rounds/R9/`: round 9 (closing): `LANES.md`, `IDEAS.md`, `BULLETIN.md`, `JOBS.md`, `RESULTS.md` (+
-  `RESULTS_REVIEW.md`), `STATUS.md` (snapshot), `cluster_out/` (cluster logs cited as evidence).
+  life").
+- `rounds/R10/`: round 10 (current): `LANES.md`, `IDEAS.md` (with the entries carried over from round 9),
+  `BULLETIN.md`, `JOBS.md`.
+- `rounds/R9/`: round 9 (closed): `LANES.md`, `IDEAS.md`, `BULLETIN.md`, `JOBS.md`, the refereed record `RESULTS.md`
+  (+ `RESULTS_REVIEW.md`), `STATUS.md` (snapshot), `cluster_out/` (cluster logs cited as evidence).
 - `rounds/R8/`: round 8 (closed): `LANES.md`, `STATUS.md`, `BULLETIN.md`, `JOBS.md`, the refereed record
   `RESULTS.md` (+ `RESULTS_REVIEW.md`), `cluster_out/` (cluster logs cited as evidence), `panel/` (a dossier and three
   models' answers).
