@@ -1,4 +1,4 @@
-Last updated 2026-11-22 00:54 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-22 01:23 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -22,13 +22,12 @@ full `render`); lessons: `knowledge/INDEX.md`; round 8's record: `rounds/R8/RESU
 
 - The user is asleep (since about 00:50); the orchestrator decides lane 1 itself (delegated); lane 3 waits for M61's
   answer and the user; lane 2 held. Report a short summary when the user is back.
-- Running: M66 (I16, the obstruction at general axis-type jets; Fable max, cores 8-11; launched 00:46). M65's referee
-  (Opus xhigh, cores 12-15, since 00:55): then review its diff and commit; its REVIEW.md ends with an answer on whether
-  the quadruple question (I24: do the four constant-coefficient stage-10 functionals vanish together on the cover
-  with s != 0?) is still open and its cheapest test.
-- Lane 1 (delegated): if the quadruple question is open and informative, brief it (fresh Opus xhigh brief agent; its
-  first test is the quadruple check, minutes; model Fable; cores 12-15 after the referee) and launch without waiting
-  for the user; if moot, record why in `rounds/R9/IDEAS.md` (I24) via the referee or a short note.
+- Running: M66 (I16, the obstruction at general axis-type jets; Fable max, cores 8-11; launched 00:46). M65
+  refereed and committed (b5e3d25): scope D_ell ACCEPTED; (R) refuted over R.
+- Lane 1 (delegated) decided 01:23: the quadruple question (I24) is open; M65's referee judged it "worth a census, not a
+  lane". A brief agent for M67 (Opus xhigh, cores 12-15) runs the census at p = 31 (and 37/41) as its first test;
+  PRIOR_ART.md holds the result; MISSION.md only if the result calls for a lane. Then: commit, set I24's state (via a
+  referee-style note or the next referee), tell the user.
 - Paused: M61 ((ii-a) chart AN by weighted F4) until M61/IIA10W answers (29972585 at 65521 since 14:40 on 21 Nov,
   latest about 14:00 EST 22 Nov; 29972586 at 65519 restarted about 23:50, latest about 23:30 EST 22 Nov); then resume
   M61 by SendMessage or as a fresh lane from `swarm/M61/NOTES.md`. Watcher running (`WATCH_IGNORE=' K1-|
