@@ -1,12 +1,12 @@
-Last updated 2026-11-22 12:52 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-22 13:31 by the orchestrator (Claude Opus 5.5)
 
 # Round 10: lanes
 
 Status: opened 22 Nov after round 9's close. Agreed with the user (22 Nov 10:25): understanding first, aimed at (i) on
 Z. Prior-art checks done, no lane launched: M68 (stage-9 cover: monodromy S_536, does not carry Z), M69 (X38's conic: an
 artefact), X41 (tangent cone: local only; re-aimed brief kept). Running: M70 (E_T as the container of (i)'s failure set; the
-user, 22 Nov 12:45, with one cluster request allowed at its gate); the prior-art check of M71 (trust base: a
-full read of M25's line system with M64's gauge identity; the user, 22 Nov). After M61's answer: decide the (ii-a)
+user, 22 Nov 12:45, with one cluster request allowed at its gate); M71 (trust base: M25's line system read to proof level
+where Theorem 1 uses it; narrower scope, the user, 22 Nov). After M61's answer: decide the (ii-a)
 first target over Q (K67 lift; the user). Paused, carried
 over from round 9: M61 (waiting for M61/IIA10W). Cluster jobs: `JOBS.md`. Process: `rules/`. Round 9's record:
 `rounds/R9/RESULTS.md` (reviewed: `rounds/R9/RESULTS_REVIEW.md`).
@@ -47,3 +47,4 @@ Next free IDs: M72 (Claude), X42 (Codex).
 |---|---|---|---|---|
 | M61 | (round 9) B2: (ii-a) first target, chart AN on the whole (h0, g0)-plane mod p by weighted F4 (I12); g0 = 6 at two primes; one cluster request (`swarm/M61/MISSION.md`; row in `rounds/R9/LANES.md`) | Opus max, cores 0-3 | 21 Nov 09:26 | paused since 21 Nov 14:55 until M61/IIA10W answers (NOTES.md RESUME HERE) |
 | M70 | I34: E_T as the container of (i)'s failure set: the exact odd core (rank C <= 26, N), E_T on a line then a plane mod p (gate; one cluster request if the line works locally and the plane does not fit in 6 GB), what this says about Z (`swarm/M70/MISSION.md`) | Opus max, cores 4-7 | 22 Nov 12:44 | running |
+| M71 | Trust base of Theorem 1: M25's line system read to proof level where Theorem 1 uses it (Lemma 1, the harmonic expansion, Lemma 3, the (L13) polynomials symbolically in a second engine), Fact E's necessity direction; verdict table per step (`swarm/M71/MISSION.md`) | Opus max, cores 8-11 | 22 Nov 13:31 | running |
