@@ -1,8 +1,10 @@
-Last updated 2026-11-22 09:49 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-22 10:25 by the orchestrator (Claude Opus 5.5)
 
 # Round 10: lanes
 
-Status: opened 22 Nov after round 9's close; no lane chosen yet (the user decides). Paused, carried over from round 9:
+Status: opened 22 Nov after round 9's close. Agreed with the user (22 Nov 10:25): understanding first, aimed at (i) on
+Z; three questions, prior-art checks running: M68 (the geometry of the stage-9 cover; Fable), M69 (is X38's conic
+intrinsic, U13 + I25a; Opus max), X41 (the tangent cone along the symmetric family, I3; Astra). Paused, carried over from round 9:
 M61 (waiting for M61/IIA10W). Cluster jobs: `JOBS.md`. Process: `rules/`. Round 9's record: `rounds/R9/RESULTS.md`
 (reviewed: `rounds/R9/RESULTS_REVIEW.md`).
 
@@ -37,7 +39,7 @@ As in `rounds/R9/LANES.md` D; current list: `swarm/sw facts render --index --ope
 
 ## Lanes
 
-Next free IDs: M68 (Claude), X41 (Codex; extend `swarm/ORCH/codex_lane.sh`'s list first).
+Next free IDs: M70 (Claude), X42 (Codex).
 
 | ID | Question | Model, cores | Started | State |
 |---|---|---|---|---|
