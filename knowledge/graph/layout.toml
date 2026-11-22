@@ -1,4 +1,4 @@
-# Last updated 2026-11-22 09:23 by the graph cleanup agent of round 9's close (Claude Opus 5.5)
+# Last updated 2026-11-22 09:35 by the referee of round 9's record (Claude Opus 5.5)
 # Layout of the overview rendered by `swarm/sw facts render` (sections, group order, group headings, header).
 # Groups not named here are rendered at the end of the section for the kind of their facts.
 
@@ -189,6 +189,7 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "57782af9",  # (AXG'_9)
   "1da07e86",  # (AXG'_L)
   "cdb49a21",  # The 6-jets of M36's certified real stage-9 jets do not extend to stage 10 (M66)
+  "1be56361",  # Stage-10 extension is relatively closed near the invariant family (M66)
 ]
 "Q5 general axis jets" = [
   "c437be02",  # General re-centring identity at axis-type jets (M66)
