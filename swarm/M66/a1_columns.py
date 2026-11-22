@@ -1,4 +1,4 @@
-# Last updated 2026-11-22 01:35 by M66 (Claude Fable 5.2)
+# Last updated 2026-11-22 00:56 by M66 (Claude Fable 5.2)
 """M66 a1: second-generation columns of the level-n named directions at a GENERAL axis-type jet (all symbolic).
 
 For n = L-2 (default L = 10, n = 8): the seven elements of ker T_(n+1) on the level-n symbol kernel,

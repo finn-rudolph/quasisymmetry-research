@@ -1,4 +1,4 @@
-# Last updated 2026-11-22 02:55 by M66 (Claude Fable 5.2)
+# Last updated 2026-11-22 01:13 by M66 (Claude Fable 5.2)
 """M66 a5: structure of the third-order term of X(c) (the general Omega), stage 10.
 
 R(c) := d_y Lap_2 (p_1 + 4 l p_2 + 12 l^2 p_3) of the column X(c) (c = 1, i), a quadratic form in (x, y), read from

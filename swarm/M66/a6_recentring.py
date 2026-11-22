@@ -1,4 +1,4 @@
-# Last updated 2026-11-22 03:40 by M66 (Claude Fable 5.2)
+# Last updated 2026-11-22 01:36 by M66 (Claude Fable 5.2)
 """M66 a6: exact check of the two identities behind the GENERAL re-centring identity (no symmetry, any 2-jet).
 
 Psi(y) = Delta(u.grad|grad chi|^2), Phi_k(y) = [Psi(y_(<=k+3))]_k.  For a random rational polynomial pair y (chi of
@@ -135,7 +135,7 @@ print('    control (dilation weight 2 instead of 3): fails: %s' % c2)
 ok &= c2
 print('ALL CHECKS PASS' if ok else 'SOME CHECK FAILED')
 
-# ---- appended 2026-11-22 03:50: a sound control for (T).  The harmonicity of chi_9 matters only through
+# ---- a sound control for (T).  The harmonicity of chi_9 matters only through
 # omitted = 2 [(du0.grad)(B0.grad) + (u0.grad)(dB0.grad)] Lap chi_9,  du0 = d_z u_1, dB0 = grad d_z chi_2.
 B0 = [chi.get(m, Fr(0)) for m in ((1, 0, 0), (0, 1, 0), (0, 0, 1))]
 u0 = [w.get((0, 0, 0), Fr(0)) for w in u]

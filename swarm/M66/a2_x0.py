@@ -1,4 +1,4 @@
-# Last updated 2026-11-22 01:45 by M66 (Claude Fable 5.2)
+# Last updated 2026-11-22 00:57 by M66 (Claude Fable 5.2)
 """M66 a2: the two level-(n-1) fibre directions (third generation) at a general axis-type jet, all symbolic.
 
 F(c) = g(Re(nu c z^m)) - s(Re(sigma c z^m)), m = n-1 = L-3, sigma = u11 + i s2, nu = (2h + s2) + i (2P - u11),

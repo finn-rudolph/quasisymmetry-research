@@ -1,4 +1,4 @@
-# Last updated 2026-11-22 04:05 by M66 (Claude Fable 5.2)
+# Last updated 2026-11-22 01:22 by M66 (Claude Fable 5.2)
 """M66 c1: the stage-10 obstruction at M36's REAL stage-9 jets, graded by the z-exponent.
 
 For each jet y (levels <= 9): b = z-type coefficients of Phi_6(y); A = z-type image of the fibre (pooled engine at the

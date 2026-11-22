@@ -1,4 +1,4 @@
-# Last updated 2026-11-22 03:05 by M66 (Claude Fable 5.2)
+# Last updated 2026-11-22 01:13 by M66 (Claude Fable 5.2)
 """M66 a5b: the r^2-part B(c) = Re(beta' c) of R(c) (stage 10): is beta' divisible by -i sigma eta, and what is the
 quotient in terms of sigma, eta and their conjugates?  Also: gcd structure of alpha (the 3-jet-dependent part)."""
 import pickle

@@ -1,0 +1,9 @@
+background invariant under the half-turn: True
+[x^3 z^3] = 2240 h s                                                   True
+l1 = [x z^5] = 0, l2 = [x y z^4] = 0                                   True
+l3 = 3[x^3z^3] + [xy^2z^3] = 0                                         True
+l4 = [x^3yz^2] + [xy^3z^2] - 12(h+2s)[x^3z^3] = 0                      True
+l5o(X0) = Omega of M63 (intrinsic form), identically in h, g, s and the invariant 3-jet True
+control: l5o(X0) = Omega + h s is false                                True
+X(-i) has no odd-type z-rows at invariant jets                         True
+ALL CHECKS PASS

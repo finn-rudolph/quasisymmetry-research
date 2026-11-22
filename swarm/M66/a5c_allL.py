@@ -1,4 +1,4 @@
-# Last updated 2026-11-22 03:15 by M66 (Claude Fable 5.2)
+# Last updated 2026-11-22 01:14 by M66 (Claude Fable 5.2)
 """M66 a5c: the third-order term R(c) = d_y Lap_2 (p_1 + 4 l p_2 + 12 l^2 p_3) of X(c) at stages L = 9, 10, 11.
 
 R(c) in P_k(x, y), k = L - 8.  Decompose R = H_k + r^2 H_(k-2) (k <= 3), H_d = Re(a_d(c) zeta^d), and test:

@@ -1,4 +1,4 @@
-# Last updated 2026-11-22 05:05 by M66 (Claude Fable 5.2)
+# Last updated 2026-11-22 01:28 by M66 (Claude Fable 5.2)
 """M66 a7: first-generation transfer T_(n+1) on the whole level-n symbol kernel at a general axis-type jet (exact,
 2-jet symbolic), n = 6..9:  T(s(psi)) = 2 d_y Lap_2 psi;  T(g(f)) = 0;
 T(kk(Re(c zeta^(n-1)))) = 8 (n-1)(n-2) Re(mu c zeta^(n-3)), mu = sigma + eta.  In particular every column is z-free,

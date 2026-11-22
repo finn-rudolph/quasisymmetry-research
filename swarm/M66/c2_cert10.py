@@ -1,4 +1,4 @@
-# Last updated 2026-11-22 04:50 by M66 (Claude Fable 5.2)
+# Last updated 2026-11-22 01:27 by M66 (Claude Fable 5.2)
 """M66 c2: interval certificate that the 6-jet of a certified real stage-9 jet of M36 does not extend to stage 10.
 
 Input: `swarm/M36/runs/real_jet9_{a,ell}.json` (M36 Theorems 4, 4': a stage-9 jet y* exists in the box

@@ -1,0 +1,27 @@
+Phi_0 = 0 solved for the y^3 stream coordinate: t3 = -4/3*P^2*u11 + 2/3*P*h*u12 + 2/3*P*h*u21 + 4/3*P*u11^2 - 1/3*P*u12^2 + 1/3*P*u21^2 + 4/3*P*t6 - 4/3*h*u11*u12 - 4/3*h*t7 - 4/3*u11*t6 - 2/3*u12*t7 - 2/3*u21*t7
+level-3 coefficients of the background in terms of the coordinates:
+   [xxx] chi = -1/6*P + 1/6*u11 + t4
+   [xxy] chi = 1/2*h + 1/2*u12 + 3*t5
+   [xxz] chi = -P*u11 + h*u12 + t6 + 1
+   [xyy] chi = -3*t4
+   [xyz] chi = P*u12 - P*u21 + 2*t7
+   [xzz] chi = 1/2*P - 1/2*u11
+   [yyy] chi = -t5
+   [yyz] chi = P*u11 - h*u12 - t6
+   [yzz] chi = -1/2*h - 1/2*u12
+   [zzz] chi = -1/3
+   [xx] u_x = 3*t1
+   [xy] u_x = -6*t0
+   [xz] u_x = -2*P*u11 + h*u12 + h*u21 + 2*t6
+   [yy] u_x = -4*P^2*u11 + 2*P*h*u12 + 2*P*h*u21 + 4*P*u11^2 - P*u12^2 + P*u21^2 + 4*P*t6 - 4*h*u11*u12 - 4*h*t7 - 4*u11*t6 - 2*u12*t7 - 2*u21*t7 - 3*t1
+   [yz] u_x = -P*u12 - P*u21 - 2*h*u11 + 2*t7
+   [zz] u_x = -u11
+   [xx] u_y = -3*t0 - 3*t2
+   [xy] u_y = -6*t1
+   [xz] u_y = P*u12 + P*u21 + 2*h*u11 + 2*t7
+   [yy] u_y = 3*t0
+   [yz] u_y = 2*P*u11 - h*u12 - h*u21 - 2*t6
+   [zz] u_y = -1/2*u12 - 1/2*u21
+   [xx] u_z = 2*P*u11 - h*u12 - h*u21 - t6
+   [xy] u_z = -2*t7
+   [yy] u_z = t6

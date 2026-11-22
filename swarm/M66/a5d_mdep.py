@@ -1,4 +1,4 @@
-# Last updated 2026-11-22 03:25 by M66 (Claude Fable 5.2)
+# Last updated 2026-11-22 01:15 by M66 (Claude Fable 5.2)
 """M66 a5d: m-dependence of the third-order term (m = L - 7 = 2, 3, 4), against the complexified X39 canonical form.
 
 R_L(c) = d_y Lap_2 p~_1(X(c)) = Re(alpha_L c zeta^(m-1)) + r^2 Re(beta_L c zeta^(m-3))   [m = 2: r^2 zeta^(-1) = conj(zeta)]

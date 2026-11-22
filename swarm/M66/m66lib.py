@@ -1,4 +1,4 @@
-# Last updated 2026-11-22 01:25 by M66 (Claude Fable 5.2)
+# Last updated 2026-11-22 01:36 by M66 (Claude Fable 5.2)
 """M66 symbolic engine G1: named fibre directions at GENERAL axis-type jets, everything symbolic.
 
 Generalises the M63 referee's `swarm/M63/review/ref_engine.py` (same method, python-flint fmpq_mpoly over Q) from the
@@ -388,7 +388,7 @@ def solve_stream(target, n):
     return psi
 
 
-# ---------------------------------------------------------------- named fibre directions (added 2026-11-22 02:00)
+# ---------------------------------------------------------------- named fibre directions
 def cre(cplx, c, re_, im_):
     """Re(cplx * c * zeta^k) with zeta^k = re_ + i im_; cplx = (a, b) polynomials, c = (cr, ci) rationals"""
     a, b = cplx

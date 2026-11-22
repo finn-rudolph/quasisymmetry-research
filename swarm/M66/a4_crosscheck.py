@@ -1,4 +1,4 @@
-# Last updated 2026-11-22 02:40 by M66 (Claude Fable 5.2)
+# Last updated 2026-11-22 01:12 by M66 (Claude Fable 5.2)
 """M66 a4: second-engine check of the named fibre columns at random rational general 4-jets.
 
 Engine G1 (`m66lib.py`, named directions, particular solutions + compensations) against the pooled engine of the

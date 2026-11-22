@@ -1,8 +1,8 @@
-Last updated 2026-11-22 01:28 by M66 (Claude Fable 5.2)
+Last updated 2026-11-22 01:41 by M66 (Claude Fable 5.2)
 
 # M66 NOTES (lane memory)
 
-Status (2026-11-22 01:10): direction A in progress. Symbolic engine G1 written and working (`m66lib.py`); the nine fibre
+Status: A, C, D, E done and written (result.md); B answered by a hand argument; optional follow-ups below.
 columns of stage 10 (and 9) at a GENERAL axis-type jet are identified in complex form (exact, one engine so far);
 L = 11 running. Next: second engine cross-check, functionals, re-centring identity (proof + check), then D, C, B, E.
 
@@ -83,6 +83,15 @@ K(c) = kk(Re(c zeta^(n-1))) + stream compensation, X(c) = g(Re(nu c zeta^(n-1)))
    whose columns have no coefficient with z-exponent >= 4 (items 1, 8). First exact stage-10 statement on Y'
    (K5: "float evidence only"). Unrefereed. Note: B has kernel 21, not 23, at the stored point (not an exact
    solution of levels <= 3); the block must be built at an exact solution next to it.
+
+11. (exact, `a9_m63check.py`) G1 on invariant jets reproduces M63's refereed formulas: l1..l4 kill X(-i),
+   [x^3z^3] = 2240 h s, l5o = Omega identically (invariant 3-jet symbolic).
+12. (exact at points, `runs/d1_strata.txt`) Strata, L = 8..11: cokernel 14 at stage 10 everywhere tested; fibre 10
+   on W0 = 0, 11 on eta = 0 (filtration 7, 4, 2 kept), filtration 7, 2, 0 on S = 0 (coker 4 at L = 8).
+13. (hand proofs, result.md Sec. 6) E: Theorem G needs (AXG'_10), which contains no invariant jet; G* with weight
+   exp(a x~) has a hypothesis (A^a_L) without invariant jets (A_a = a g s E there); for arcs "no curve of stage-10
+   jets" suffices (Prop. Z).
+14. result.md written (first full version, 2026-11-22 01:41).
 
 ## Plan
 
