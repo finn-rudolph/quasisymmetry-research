@@ -1,4 +1,4 @@
-Last updated 2026-11-22 15:21 by X41 (Codex)
+Last updated 2026-11-22 15:25 by X41 (Codex)
 
 Status: active; reading required sources and preparing exact structural elimination of the normal linearisation.
 
@@ -37,3 +37,5 @@ Complete required reading; inspect saved J schema and prior scripts; derive exac
 - Independent exporter test prepared in independent_check.py (e50 + own Gaussian ranks), not run concurrently with the heavy job.
 - Guard factorisation of first reduction: h,g,8h+g,16h+g,2h-g,8h-g (runs/structure9.txt); all must be included until chart cleanup.
 - The 2.56 MB stage-11 JSON was replaced by runs/reduced_L11.json.gz (675 kB); the original sync omitted the oversized file as expected. No result relies on an uncommitted large file.
+
+- 2026-11-22 15:25: DEAD for this formulation/cap: generic stage-9 block ideal elimination in 3 normal + 4 background variables over Q(h,g) gave no answer in 480 seconds (runs/smallgb9.txt). Subprocess was killed and reaped by timeout. Switching to polynomial module inversion; no inference about resonance emptiness.
