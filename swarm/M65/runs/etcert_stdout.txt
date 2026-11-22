@@ -1,6 +1,6 @@
 /home/d92/Code/mhd/swarm/M65/m65_et.py:202: SyntaxWarning: invalid escape sequence '\ '
   """z = (y[28], n[28], s, g) as arbs: the curve H_R /\ {h fixed}. Returns R (57), J (57 x 58), info."""
-# s9_et_cert swarm/M65/runs/ET1_k22.json; PREC 3600, RHO 500; 2026-11-22 00:15
+# s9_et_cert swarm/M65/runs/ET1_k22.json; PREC 3600, RHO 500; 2026-11-22 00:18
    it 0: |dz| = 7.470e-85, lambda = 1
 Newton at 400 bits: converged True in 1 its (last |dz| 7.47e-85)
    it 0: |dz| = 2.522e-114, lambda = 1
@@ -11,8 +11,9 @@ Krawczyk on the box of relative radius 2^-500: PASS (max margin 5.249e-143; all 
 zero: (h, g, s) = (1, 2.987628171595727318093194120914423948418, 1.153860011850802221684247067700032171478)
 g*v = 10.7646281152625  => D_ell (elliptic);  g*s = 3.447304677
 q = -9.0037370940466972870;  v = (-4.3882970466434884002, 7.8356017241267248970);  max |y| = 8.4784e+05, min |y| = 2.6631e-01
-max |F| = 0.000e+00 (even conditions), max |M_I (w; v)| = 0.000e+00
+log10 max |F| = -916 (even conditions); log10 max |M_I (w; v)| = -915; r = 2 u1_200 = 22.533541361268111043
 Schur complement S (rows J^c of M56): [[110472.46, 61869.654], [-76124.069, -42632.977]]
-|S v| / (|S| |v|) = (0.00e+00, 0.00e+00);  det S / |S|^2 = 0.00e+00;  det C_JI: log10 |.| = 59.3 (non-zero)
-sigma = det[v, k] / (|v| |k|) with k = (S01, -S00): -0.000e+00;  k = (61869.654, -110472.46)
-# done 7s
+log10 of |S v| / (|S| |v|): (-922, -922);  log10 |det S| / |S|^2: -923;  log10 |det C_JI| = 59.3 (non-zero: True)
+log10 |sigma| = -922 (sigma = det[v, k] / (|v| |k|), k = (S01, -S00) = (61869.654, -110472.46))
+exact check (fmpq_mpoly, M56 QModel.evalF) at the point rounded to 1200 bits: log10 max |F| = -354
+# done 9s

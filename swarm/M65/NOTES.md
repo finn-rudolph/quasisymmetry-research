@@ -1,4 +1,4 @@
-Last updated 2026-11-22 00:17 by M65 (Claude Fable 5.2)
+Last updated 2026-11-22 00:27 by M65 (Claude Fable 5.2)
 
 # M65 notes: (AX)(i) over the reals
 
@@ -68,3 +68,17 @@ l. 1415-1460.
   RUNNING: msolve fibre at (1, 3, 23/20) (runs/fib_1_3_23o20.boxes.txt) to transport the E_T jet to CORE10
   (nr2 = q/2, ni2 = -r/2) and evaluate the five stage-10 rows there (stage 10 must exclude it).
   Probe CPU so far: about 45 min.
+- 2026-11-22 00:27: E_T certificate cleaned (runs/etcert_ET1_k22.txt): Newton quadratic, Krawczyk PASS 5.2e-143, |S v| rel 1e-922,
+  det C_JI != 0, exact fmpq check of F 1e-354 at 1200 bits; q = -9.00373709404669728703, r = 22.533541361268111043.
+- 2026-11-22 00:27: TRANSPORT to CORE10 (s11_transport.py, runs/transport_ET1_k22.txt): msolve fibre at (1, 3, 23/20) (72 real
+  points, 164 s), Newton to (1, g*, s*): 57 distinct real fibre points; exactly one has nr2 = q/2, ni2 = -r/2 (20
+  digits; next nearest 1.7 away); Krawczyk PASS; all five informative stage-10 rows are NON-ZERO there with certified
+  signs (+,+,-,+,+), rel. sizes 1e-7.5..1e-10.9: stage 10 excludes the E_T jet. Two engines agree on the jet.
+- 2026-11-22 00:27: arcs finished (CPU 306 + 121 + 671 + 743 s): k22 curve: sigma > 0 from the E_T point (g = 2.988) up to s -> 0
+  at g = 20.16; k34 curve: sigma in [-1, -0.21], runs from s -> 0 at g = 3.91 (crossing v = 0 into g v < 0 for small
+  s) up to g = 10.5 and back to (3.76, 2.05), where the tracker shows a spurious sign flip (-0.250 -> +0.251, Newton
+  on ET fails: an artefact, not a zero). PROBE CLOSED: about 50 min CPU of the 2 h.
+- 2026-11-22 00:27: exact re-evaluation of the certified CORE10 zeros (s8, runs/exact_check.txt): imposed rows 1e-394 relative at
+  the stored 1300-bit points, other rows 1e-4..1e-7, det J != 0.
+- NEXT: write result.md (sections of rules/LANE.md End), scope.md done; optional: JetSys second engine for the E_T
+  point (recipe: M56 REVIEW verdict 1; needs M40's X0 lifted to Q) -- otherwise for the referee.

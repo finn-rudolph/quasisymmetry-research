@@ -53,7 +53,14 @@ def main():
     out('g*v = %s  => %s;  g*s = %s' % (arb(gv).str(15, radius=False), 'D_ell (elliptic)' if gv > 0 else 'hyperbolic', arb(g * s).str(10, radius=False)))
     out('q = %s;  v = (%s, %s);  max |y| = %.4e, min |y| = %.4e' % (info['q'].str(20, radius=False), info['v'][0].str(20, radius=False),
         info['v'][1].str(20, radius=False), max(abs(E.qfl(x)) for x in z[:28]), min(abs(E.qfl(x)) for x in z[:28])))
-    out('max |F| = %.3e (even conditions), max |M_I (w; v)| = %.3e' % (max(abs(float(f.mid())) for f in R[:28]), max(abs(float(f.mid())) for f in R[28:])))
+    def l10(a):
+        m, e = a.mid().man_exp()
+        m = int(m)
+        import math
+        return float('-inf') if m == 0 else math.log10(abs(m)) + int(e) * math.log10(2)
+    out('log10 max |F| = %.0f (even conditions); log10 max |M_I (w; v)| = %.0f; r = 2 u1_200 = %s'
+        % (max(l10(f) for f in R[:28]), max(l10(f) for f in R[28:]),
+           arb(Mo.QM.rpoly(*Mo.QM.vals(z[:28], [h, g, s]))).str(20, radius=False)))
     # 3. independent of 'ET': Schur complement on M56's rows
     e = Mo.evaluate([arb(x) for x in z[:28]], harb, arb(g), arb(s))
     M = e['M']
@@ -63,15 +70,22 @@ def main():
     S = [[M[r][26 + j] - sum((M[r][k] * X[k, j] for k in range(26)), arb(0)) for j in range(2)] for r in QM.Jc]
     v = info['v']
     Sv = [S[i][0] * v[0] + S[i][1] * v[1] for i in range(2)]
-    nS = max(abs(float(S[i][j].mid())) for i in range(2) for j in range(2))
+    nS = max(abs(S[i][j]) for i in range(2) for j in range(2))
+    nv = (v[0] ** 2 + v[1] ** 2).sqrt()
     detS = S[0][0] * S[1][1] - S[0][1] * S[1][0]
     out('Schur complement S (rows J^c of M56): [[%s, %s], [%s, %s]]' % tuple(S[i][j].str(8, radius=False) for i in range(2) for j in range(2)))
-    out('|S v| / (|S| |v|) = (%.2e, %.2e);  det S / |S|^2 = %.2e;  det C_JI: log10 |.| = %.1f (non-zero)'
-        % (abs(float((Sv[0] / (nS * (v[0] ** 2 + v[1] ** 2).sqrt())).mid())), abs(float((Sv[1] / (nS * (v[0] ** 2 + v[1] ** 2).sqrt())).mid())),
-           abs(float((detS / nS ** 2).mid())), float(abs(CJI.det()).log().mid()) / 2.302585092994046))
+    out('log10 of |S v| / (|S| |v|): (%.0f, %.0f);  log10 |det S| / |S|^2: %.0f;  log10 |det C_JI| = %.1f (non-zero: %s)'
+        % (l10(Sv[0] / (nS * nv)), l10(Sv[1] / (nS * nv)), l10(detS / nS ** 2), l10(CJI.det()), not CJI.det().contains(0)))
     k1 = (S[0][1], -S[0][0])
-    sig = (v[0] * k1[1] - v[1] * k1[0]) / ((v[0] ** 2 + v[1] ** 2).sqrt() * (k1[0] ** 2 + k1[1] ** 2).sqrt())
-    out('sigma = det[v, k] / (|v| |k|) with k = (S01, -S00): %.3e;  k = (%s, %s)' % (float(sig.mid()), k1[0].str(8, radius=False), k1[1].str(8, radius=False)))
+    sig = (v[0] * k1[1] - v[1] * k1[0]) / (nv * (k1[0] ** 2 + k1[1] ** 2).sqrt())
+    out('log10 |sigma| = %.0f (sigma = det[v, k] / (|v| |k|), k = (S01, -S00) = (%s, %s))' % (l10(sig), k1[0].str(8, radius=False), k1[1].str(8, radius=False)))
+    # exact rational evaluation of the even conditions at the stored 1200-bit point (flint fmpq_mpoly, no ball arithmetic)
+    zr = [E.rnd(x, 1200) for x in z]
+    vq = QM.vals(zr[:28], [h, zr[54], zr[55]])
+    Fq = QM.evalF(vq)
+    import math
+    sizes = [(-1e9 if f == 0 else (abs(int(f.p)).bit_length() - int(f.q).bit_length()) * math.log10(2)) for f in Fq]
+    out('exact check (fmpq_mpoly, M56 QModel.evalF) at the point rounded to 1200 bits: log10 max |F| = %.0f' % max(sizes))
     json.dump(dict(h=d['h'], g=str(Fraction(int(g.p), int(g.q)))[:60], gf=gf, sf=sf, gv=E.qfl(gv), krawczyk=ok, max_margin=max(marg), rho_bits=RHO,
                    prec=PREC, z=[str(Fraction(int(E.rnd(x, 1200).p), int(E.rnd(x, 1200).q))) for x in z]),
               open(os.path.join(HERE, 'runs', 'etcert_%s.json' % tag), 'w'))

@@ -1,0 +1,1 @@
+P = (Fraction(1, 1), Fraction(3, 1), Fraction(23, 20)): msolve 164.0 s, input sha256 4d550240ae88, 72 real points -> /home/d92/Code/mhd/swarm/M65/runs/fib_1_3_23o20.boxes.txt

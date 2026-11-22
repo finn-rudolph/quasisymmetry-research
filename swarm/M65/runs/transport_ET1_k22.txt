@@ -1,0 +1,10 @@
+# s11_transport swarm/M65/runs/etcert_ET1_k22.json: target (h, g, s) = (1, 2.98762817159572735548, 1.15386001185080222520); nr2 = q/2 = -4.501868547023348, ni2 = -r/2 = -11.266770680634055; 72 starts from swarm/M65/runs/fib_1_3_23o20.boxes.txt; 2026-11-22 00:21
+57 of 72 starts converged to 57 distinct real fibre points at the target parameters
+   start  14: nr2 = -4.501868547023, ni2 = -11.266770680634   (|nr2 - q/2| = 0.00e+00, |ni2 + r/2| = 0.00e+00)
+   start  13: nr2 = -2.805512695855, ni2 = -15.333719907266   (|nr2 - q/2| = 1.70e+00, |ni2 + r/2| = 4.07e+00)
+   start  15: nr2 = -1.957256477203, ni2 = -4.472322138793   (|nr2 - q/2| = 2.54e+00, |ni2 + r/2| = 6.79e+00)
+   start  12: nr2 = -0.943264541082, ni2 = -20.630349530070   (|nr2 - q/2| = 3.56e+00, |ni2 + r/2| = 9.36e+00)
+matched point: x = (21.02560935479051059166977, -27.39947948367457693124515, -4.501868547023348643483022, -11.74213728700686214494038, -11.26677068063405552134391); Krawczyk (5 x 5, parameters at the midpoint): PASS (max margin 4.4e-169)
+nr2 - q/2 = 0.000e+00; ni2 + r/2 = 0.000e+00  (q, r as given on the command line to 16 digits)
+stage-10 rows at the jet (ball evaluation, signs certified): core[8]: sign +, log10 |f|/f_abs = -7.5; core[5]: sign +, log10 |f|/f_abs = -8.6; core[9]: sign -, log10 |f|/f_abs = -9.4; core[6]: sign +, log10 |f|/f_abs = -10.9; core[17]: sign +, log10 |f|/f_abs = -10.9
+# done
