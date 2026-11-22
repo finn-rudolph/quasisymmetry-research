@@ -1,4 +1,4 @@
-# Last updated 2026-11-22 16:27 by X41 (Codex), parameter-input assistant
+# Last updated 2026-11-22 16:29 by X41 (Codex), parameter-input assistant
 """Deterministic strict msolve inputs for X41 resonance parameter families.
 
 Default: saved exact reduced system, retaining its complete parameter guard.
@@ -183,6 +183,14 @@ def main():
                 f+=cf if n=='s0' else cf*gen['u_'+n]
             if f:rows.append(f);labels.append((st,lab))
     rows.append(gen['invguard']*guard-1);labels.append(('guard','inverse'))
+    unique_rows=[];unique_labels=[];same={};duplicate_labels=[]
+    for f,label in zip(rows,labels):
+        key=str(f)
+        if key in same:
+            duplicate_labels.append({'duplicate':label,'retained':unique_labels[same[key]]})
+        else:
+            same[key]=len(unique_rows);unique_rows.append(f);unique_labels.append(label)
+    rows,labels=unique_rows,unique_labels
     weights={n:1 for n in names}
     if a.weights:
         for pair in a.weights.split(','):
@@ -227,6 +235,7 @@ def main():
               'dropped_variables':dropped,'unconstrained_normal_directions':dropped_normal,
               'unconstrained_background_coordinates':dropped_background,'free_parameter_coordinates':dropped_parameters,
               'eliminate_first':elim,'row_labels':labels,'guard':str(guard),
+              'exact_duplicate_rows_removed':duplicate_labels,
               'guard_factorizations':all_factor_records,'kummer_weights':weights,
               'kummer_degree':math.prod(weights[n] for n in actual_names),'weighted_max_degree':int(maxdegree),
               'weighted_sum_degree':int(degree_sum),'top_form_missing_unknowns':missing,

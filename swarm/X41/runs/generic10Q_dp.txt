@@ -4,3 +4,6 @@ RUNNING 60.0 VmPeak:	  708176 kB VmRSS:	   94964 kB solver_bytes 14
 RUNNING 120.0 VmPeak:	  755468 kB VmRSS:	  142224 kB solver_bytes 14
 RUNNING 180.0 VmPeak:	  755468 kB VmRSS:	  142192 kB solver_bytes 14
 RUNNING 240.0 VmPeak:	  755468 kB VmRSS:	  142256 kB solver_bytes 31
+RUNNING 300.0 VmPeak:	  757816 kB VmRSS:	  144732 kB solver_bytes 31
+RUNNING 360.0 VmPeak:	  825400 kB VmRSS:	  204928 kB solver_bytes 31
+RUNNING 420.0 VmPeak:	  825400 kB VmRSS:	  202880 kB solver_bytes 31

@@ -1,0 +1,29 @@
+SUBSTITUTED rows 56 nonzero 56 max_terms 1276 seconds 0.799
+PIVOT a4v 8 T[3,1,0] num_terms 46 den -384*g0 new_guard None
+AFTER a4v nonzero 48 max_terms 896 seconds 0.966 rss_kb 40292
+PIVOT a5v 9 T[2,0,3] num_terms 80 den -3840*g0 new_guard None
+AFTER a5v nonzero 30 max_terms 709 seconds 1.072 rss_kb 40292
+PIVOT a6v 10 T[3,1,2] num_terms 163 den -46080*g0^2 new_guard None
+AFTER a6v nonzero 23 max_terms 521 seconds 1.138 rss_kb 40292
+PIVOT a7v 11 T[2,1,4] num_terms 249 den -645120*g0^2 new_guard None
+AFTER a7v nonzero 22 max_terms 363 seconds 1.172 rss_kb 40292
+FINAL STAGE 9 unique_nonzero 1 active ['a2v', 'a3v', 'g0', 'h0'] degrees [11]
+ POLY 0 terms 102 a_degree 3 a2_degree 3 a3_degree 2
+FINAL STAGE 10 unique_nonzero 2 active ['a2v', 'a3v', 'g0', 'h0'] degrees [11, 14]
+ POLY 0 terms 102 a_degree 3 a2_degree 3 a3_degree 2
+ POLY 1 terms 195 a_degree 4 a2_degree 4 a3_degree 2
+FINAL STAGE 11 unique_nonzero 13 active ['a2v', 'a3v', 'g0', 'h0'] degrees [11, 12, 14, 15, 16, 18]
+ POLY 0 terms 102 a_degree 3 a2_degree 3 a3_degree 2
+ POLY 1 terms 123 a_degree 3 a2_degree 3 a3_degree 2
+ POLY 2 terms 123 a_degree 3 a2_degree 3 a3_degree 2
+ POLY 3 terms 123 a_degree 3 a2_degree 3 a3_degree 2
+ POLY 4 terms 195 a_degree 4 a2_degree 4 a3_degree 2
+ POLY 5 terms 195 a_degree 4 a2_degree 4 a3_degree 2
+ POLY 6 terms 223 a_degree 4 a2_degree 4 a3_degree 2
+ POLY 7 terms 226 a_degree 4 a2_degree 4 a3_degree 2
+ POLY 8 terms 226 a_degree 4 a2_degree 4 a3_degree 2
+ POLY 9 terms 256 a_degree 4 a2_degree 4 a3_degree 2
+ POLY 10 terms 259 a_degree 4 a2_degree 4 a3_degree 2
+ POLY 11 terms 360 a_degree 4 a2_degree 4 a3_degree 3
+ POLY 12 terms 363 a_degree 4 a2_degree 4 a3_degree 3
+DONE bytes 648251 sha256 092261962af4c98afd2efba5bfd60af926cc96ef7b82bc68eb72512073b7c670 seconds 1.229

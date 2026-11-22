@@ -1,4 +1,4 @@
-Last updated 2026-11-22 16:28 by X41 (Codex), parameter-input assistant
+Last updated 2026-11-22 16:30 by X41 (Codex), parameter-input assistant
 
 # Proposed X41 parameter jobs (not registered here)
 
@@ -7,7 +7,7 @@ question. These are normalized FIRST-ORDER resonance systems, not CORE10's full
 nonlinear (AX)(i) system. A modular answer remains a CLAIM until independently
 checked. In particular a modular unit ideal is not a characteristic-zero proof.
 
-## SIGMA11_PLANE_DP
+## sigma11_plane_dp
 
 Two separate jobs, one at each prime 65521 and 65519. Resources per job: 16 cores,
 128 GB, 24 hours; exact linear algebra (-l 2), pair cap300. Priority high. Run from

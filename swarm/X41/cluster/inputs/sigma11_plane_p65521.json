@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-22 16:27 by X41 (Codex)",
+  "updated": "2026-11-22 16:29 by X41 (Codex)",
   "source": "swarm/X41/runs/reduced_L11.json.gz",
   "source_sha256": "dd234f44f2ead47d48d944d43bd443ee069c7d82f8114eccc9a17783de4669d7",
   "stage": 11,
@@ -92,23 +92,7 @@
     ],
     [
       9,
-      "D[0,3,2]"
-    ],
-    [
-      9,
-      "D[2,1,2]"
-    ],
-    [
-      9,
       "D[2,2,1]"
-    ],
-    [
-      9,
-      "D[2,3,0]"
-    ],
-    [
-      9,
-      "D[4,1,0]"
     ],
     [
       10,
@@ -248,10 +232,6 @@
     ],
     [
       11,
-      "D[0,7,0]"
-    ],
-    [
-      11,
       "D[2,2,3]"
     ],
     [
@@ -292,6 +272,58 @@
     ]
   ],
   "guard": "2048*h0^5*g0 - 896*h0^4*g0^2 - 96*h0^3*g0^3 + 14*h0^2*g0^4 + h0*g0^5",
+  "exact_duplicate_rows_removed": [
+    {
+      "duplicate": [
+        9,
+        "D[0,3,2]"
+      ],
+      "retained": [
+        9,
+        "T[0,2,3]"
+      ]
+    },
+    {
+      "duplicate": [
+        9,
+        "D[2,1,2]"
+      ],
+      "retained": [
+        9,
+        "T[2,0,3]"
+      ]
+    },
+    {
+      "duplicate": [
+        9,
+        "D[2,3,0]"
+      ],
+      "retained": [
+        8,
+        "T[3,1,0]"
+      ]
+    },
+    {
+      "duplicate": [
+        9,
+        "D[4,1,0]"
+      ],
+      "retained": [
+        8,
+        "T[3,1,0]"
+      ]
+    },
+    {
+      "duplicate": [
+        11,
+        "D[0,7,0]"
+      ],
+      "retained": [
+        10,
+        "D[1,5,0]"
+      ]
+    }
+  ],
   "guard_factorizations": [
     {
       "content": "-1/11776",
@@ -1501,7 +1533,7 @@
   },
   "kummer_degree": 1,
   "weighted_max_degree": 29,
-  "weighted_sum_degree": 1020,
+  "weighted_sum_degree": 966,
   "top_form_missing_unknowns": [
     "u_s1v",
     "u_nr3",
@@ -1512,7 +1544,7 @@
     "a6v",
     "a7v"
   ],
-  "input_sha256": "c2e661fb2de9cd95aa3527b39128a55695d532dc20d44b1b5797a86c8056dd0f",
+  "input_sha256": "6da75e6ce82e84672e68056b97043ee3329e30f752ea7a38cda008c48c84a270",
   "projection_scope": "On the explicit guard open set only. For Kummer parameter weights>1, retained coordinates are root variables; apply the saved power map.",
   "good_prime_scope": "Every source/output coefficient denominator and recorded parameter guard/pivot audited. Historical scalar row operations of the saved reduced exporter are not independently replayed; verify against original J before decisive use."
 }
