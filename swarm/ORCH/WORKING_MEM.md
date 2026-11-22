@@ -1,4 +1,4 @@
-Last updated 2026-11-22 16:22 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-22 18:06 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -36,6 +36,10 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
   continue loop up to 30 turns while result.md is absent; turn 1's file is `result_turn1.md`). Monitor by PID (kill -0),
   never by pgrep -f (it matches the monitor's own command). Rule added (the user): runs stopped by local limits are not
   results (`rules/LANE.md` 4, the Codex launcher's messages; K74).
+- Session restarted about 18:00 (usage limit): the Fable and Opus panelists could not be resumed (no transcripts)
+  and were relaunched; Astra's answer committed (073a490). X41 is productive (wrapper PID 545915) and filed five
+  cluster requests (REQ rows 16:31-17:45): submit with `swarm/ORCH/cluster/submit_X41.sh` from the cluster checkout
+  after `git pull` (9 jobs), then SUB rows. The cluster login dropped: asked the user for `! ssh engaging true`.
 - M61: resume after 65519 answers (or now on the 65521 answer, if the user prefers), then its referee.
 - Round 10 so far: M68, M69, X41 prior-art only (X41's re-aimed brief kept); M70, M71 refereed; M67/CENQ checked
   (`swarm/M67/REVIEW.md`). M69's attempts line and K64's mechanism go to the next referee or the close.
