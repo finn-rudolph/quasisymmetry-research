@@ -1,0 +1,61 @@
+M69 s9_fibre p = 65521, 8 points per set, seed 1, 2026-11-22 10:35
+  on F (h0=3)            (3, 8806, 44802) -> ('vdim 536, reduced (squarefree charpoly of T)',)
+  on F (h0=3)            (3, 37304, 10864) -> ('vdim 536, reduced (squarefree charpoly of T)',)
+  on F (h0=3)            (3, 55538, 10119) -> ('vdim 536, reduced (squarefree charpoly of T)',)
+  on F (h0=3)            (3, 52578, 13330) -> ('vdim 536, reduced (squarefree charpoly of T)',)
+  on F (h0=3)            (3, 50055, 48259) -> ('vdim 536, reduced (squarefree charpoly of T)',)
+  on F (h0=3)            (3, 4136, 31717) -> ('vdim 536, reduced (squarefree charpoly of T)',)
+  on F (h0=3)            (3, 16717, 39314) -> ('vdim 536, reduced (squarefree charpoly of T)',)
+  on F (h0=3)            (3, 7728, 52685) -> ('vdim 536, reduced (squarefree charpoly of T)',)
+SUMMARY on F (h0=3)            {'vdim 536, reduced (squarefree charpoly of T)': 8}
+  on Fq (h0=1,5,random)  (1, 49871, 26567) -> ('vdim 536, reduced (squarefree charpoly of T)',)
+  on Fq (h0=1,5,random)  (5, 30950, 56243) -> ('vdim 536, reduced (squarefree charpoly of T)',)
+  on Fq (h0=1,5,random)  (42703, 24879, 25675) -> ('vdim 536, reduced (squarefree charpoly of T)',)
+  on Fq (h0=1,5,random)  (1, 13760, 26519) -> ('vdim 536, reduced (squarefree charpoly of T)',)
+  on Fq (h0=1,5,random)  (5, 31973, 35399) -> ('vdim 536, reduced (squarefree charpoly of T)',)
+  on Fq (h0=1,5,random)  (1858, 58545, 17434) -> ('vdim 536, reduced (squarefree charpoly of T)',)
+  on Fq (h0=1,5,random)  (1, 25547, 40061) -> ('vdim 536, reduced (squarefree charpoly of T)',)
+  on Fq (h0=1,5,random)  (5, 39810, 21713) -> ('vdim 536, reduced (squarefree charpoly of T)',)
+SUMMARY on Fq (h0=1,5,random)  {'vdim 536, reduced (squarefree charpoly of T)': 8}
+  off F (h0=3)           (3, 49957, 50277) -> ('vdim 536, reduced (squarefree charpoly of T)',)
+  off F (h0=3)           (3, 139, 45603) -> ('vdim 536, reduced (squarefree charpoly of T)',)
+  off F (h0=3)           (3, 29189, 17455) -> ('vdim 536, reduced (squarefree charpoly of T)',)
+  off F (h0=3)           (3, 47287, 52549) -> ('vdim 536, reduced (squarefree charpoly of T)',)
+  off F (h0=3)           (3, 14993, 38742) -> ('vdim 536, reduced (squarefree charpoly of T)',)
+  off F (h0=3)           (3, 61950, 6700) -> ('vdim 536, reduced (squarefree charpoly of T)',)
+  off F (h0=3)           (3, 59076, 20804) -> ('vdim 536, reduced (squarefree charpoly of T)',)
+  off F (h0=3)           (3, 2005, 1463) -> ('vdim 536, reduced (squarefree charpoly of T)',)
+SUMMARY off F (h0=3)           {'vdim 536, reduced (squarefree charpoly of T)': 8}
+  random                 (1668, 42569, 35483) -> ('vdim 536, reduced (squarefree charpoly of T)',)
+  random                 (604, 61549, 57753) -> ('vdim 536, reduced (squarefree charpoly of T)',)
+  random                 (24983, 44990, 14196) -> ('vdim 536, reduced (squarefree charpoly of T)',)
+  random                 (63508, 27664, 47570) -> ('vdim 536, reduced (squarefree charpoly of T)',)
+  random                 (1904, 34579, 14529) -> ('vdim 536, reduced (squarefree charpoly of T)',)
+  random                 (50050, 28698, 61550) -> ('vdim 536, reduced (squarefree charpoly of T)',)
+  random                 (32494, 36233, 15276) -> ('vdim 536, reduced (squarefree charpoly of T)',)
+  random                 (22656, 15131, 44358) -> ('vdim 536, reduced (squarefree charpoly of T)',)
+SUMMARY random                 {'vdim 536, reduced (squarefree charpoly of T)': 8}
+[147s] END
+	Command being timed: ".venv/bin/python swarm/M69/prior/s9_fibre.py 65521 8 1"
+	User time (seconds): 145.51
+	System time (seconds): 1.02
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:27.05
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 76228
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 47
+	Minor (reclaiming a frame) page faults: 413213
+	Voluntary context switches: 20813
+	Involuntary context switches: 4863
+	Swaps: 0
+	File system inputs: 15984
+	File system outputs: 40
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

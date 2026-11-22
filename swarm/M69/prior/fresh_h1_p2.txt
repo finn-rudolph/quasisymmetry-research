@@ -1,0 +1,72 @@
+M69 line_certs fresh P 2147483629 line fh1p2 ('1,0', '5,3', '-4,7') N 4000 2026-11-22 10:42
+CONVERT 53 polynomials ['s1v', 'nr2', 'nr3', 'ni2', 'ni3'] P 2147483629 terms 121558 sha256 104757159dbfbdb180d78ff622ae506fea77ee6c31b3b93cef2c36e90eecfb7c
+[9s] converted
+SUPPORT nat wp(2,1,3,2,5,1) P 2147483629 t0 288545019 cols 1206 per_cofactor [0, 0, 0, 0, 0, 0, 0, 155, 0, 0, 0, 71, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 71, 3, 14, 25, 43, 107, 0, 0, 0, 43, 0, 0, 0, 43, 71, 107, 213, 3, 25, 43, 107, 3, 3, 14, 25, 3, 14, 0] seconds 0.601 peak_gb 0.027 sha256 d9aa6fed012dcb4f60292041b84f8bcfe4b94246ddc087d26d6e20d3d2f86900
+[10s] support learned
+[   17.0s] struct: order degasc, 1206 unknowns, 1057 equations, rank 1000, square system 1000 x 1000, t-degree of entries <= 28
+[   98.7s] series: prime 0 (2147483629), t0 = 1181024430, 4000 coefficients, n = 1000, nnz(B) = 3765916
+PADE P 2147483629 N 4000 n 1000 seed 5 numerator 1578 denominator 1583 certain True
+PADE P 2147483629 N 4000 n 1000 seed 6 numerator 1578 denominator 1583 certain True
+ALL_NUMERATOR_TAILS_OK 1000 maximum_degree 1578
+DENOMINATOR degree 1583 sha256 892e34f902c3f220411fd7eddf19c1ce1ec37465290a470e32a65d5c3411b102
+FULL_IDENTITY PASS P 2147483629 rows 902 bad_rows 0 active_columns 844 D_degree 1583 system_sha256 104757159dbfbdb180d78ff622ae506fea77ee6c31b3b93cef2c36e90eecfb7c structure_sha256 41ed13889cfcfa7cc7285840430cf5c0ce3c40283613ec1beb5583a10bc840f9 denominator_sha256 38a34a76892972155cbfaedd981e1dfd329886ac01e34df31cf04ad172aaff31
+VERIFY degasc certificate
+[114s] degasc done
+[  120.3s] struct: order degasc_r7, 1206 unknowns, 1057 equations, rank 1000, square system 1000 x 1000, t-degree of entries <= 28
+[  194.6s] series: prime 0 (2147483629), t0 = 1181024430, 4000 coefficients, n = 1000, nnz(B) = 3777592
+PADE P 2147483629 N 4000 n 1000 seed 5 numerator 1584 denominator 1589 certain True
+PADE P 2147483629 N 4000 n 1000 seed 6 numerator 1584 denominator 1589 certain True
+ALL_NUMERATOR_TAILS_OK 1000 maximum_degree 1584
+DENOMINATOR degree 1589 sha256 1f18e253bee00ea7860767fc08a5869970779bff37bc499dbc05b64a301b76f1
+FULL_IDENTITY PASS P 2147483629 rows 902 bad_rows 0 active_columns 844 D_degree 1589 system_sha256 104757159dbfbdb180d78ff622ae506fea77ee6c31b3b93cef2c36e90eecfb7c structure_sha256 dddb164fb50585dbe744a06b2a42ee86f7fc2ac32896089c985492b68abcfbb8 denominator_sha256 e697aea09a051dd1fdee166f94d95b487f96f90af6ffbc5aa1e9858de995baba
+VERIFY degasc_r7 certificate
+[209s] degasc_r7 done
+[  216.0s] struct: order degasc_rev, 1206 unknowns, 1057 equations, rank 1000, square system 1000 x 1000, t-degree of entries <= 28
+[  295.0s] series: prime 0 (2147483629), t0 = 1181024430, 4000 coefficients, n = 1000, nnz(B) = 3792572
+PADE P 2147483629 N 4000 n 1000 seed 5 numerator 1586 denominator 1591 certain True
+PADE P 2147483629 N 4000 n 1000 seed 6 numerator 1586 denominator 1591 certain True
+ALL_NUMERATOR_TAILS_OK 1000 maximum_degree 1586
+DENOMINATOR degree 1591 sha256 ce3f3fa620fb3f2cd0ad66f1de69e27df05f3c59dd0f00242f100dca2fce00c0
+FULL_IDENTITY PASS P 2147483629 rows 902 bad_rows 0 active_columns 842 D_degree 1591 system_sha256 104757159dbfbdb180d78ff622ae506fea77ee6c31b3b93cef2c36e90eecfb7c structure_sha256 fa0a61ca82df31d2d473ba0e36032fdc53be9f48dcd30008a572011984f83048 denominator_sha256 78eaa73ffac97729223d756bd0d90bcaeb7859e7e7a42478f0eb6ef937ba788d
+VERIFY degasc_rev certificate
+[309s] degasc_rev done
+GCD degasc, degasc_r7: degrees 1583, 1589 -> gcd degree 19
+   factor degree 1 ^2 : g-2h
+   factor degree 1 ^1 : g+4h
+   factor degree 1 ^9 : s
+   factor degree 1 ^5 : g
+   factor degree 2 ^1 : Fq=48gs-(g-8h)(g+14h)
+GCD degasc, degasc_rev: degrees 1583, 1591 -> gcd degree 17
+   factor degree 1 ^2 : g-2h
+   factor degree 1 ^1 : g+4h
+   factor degree 1 ^9 : s
+   factor degree 1 ^5 : g
+GCD degasc_r7, degasc_rev: degrees 1589, 1591 -> gcd degree 18
+   factor degree 1 ^2 : g-2h
+   factor degree 1 ^1 : g+4h
+   factor degree 1 ^9 : s
+   factor degree 1 ^6 : g
+[309s] END
+	Command being timed: ".venv/bin/python swarm/M69/prior/line_certs.py fresh 2147483629 fh1p2 1,0 5,3 -4,7 4000 SCRATCH/work"
+	User time (seconds): 305.68
+	System time (seconds): 1.92
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 5:09.09
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1305420
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 592688
+	Voluntary context switches: 63
+	Involuntary context switches: 435
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 216
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

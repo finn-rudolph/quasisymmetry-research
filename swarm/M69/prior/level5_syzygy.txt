@@ -1,0 +1,28 @@
+onF      (h,g,s)=(3,971477687,1702107906): dim K5 = 8; rank of K5 on the left-out columns {'A': 7, 'C': 7, 'R': 8, 'A+C': 7}; common left-out column(s) [(7, (0, 4, 0, 1, 0, 0))]
+onF      (h,g,s)=(3,1859167399,1413356356): dim K5 = 8; rank of K5 on the left-out columns {'A': 7, 'C': 7, 'R': 8, 'A+C': 7}; common left-out column(s) [(7, (0, 4, 0, 1, 0, 0))]
+onFq_h1  (h,g,s)=(1,1202102036,246859803): dim K5 = 8; rank of K5 on the left-out columns {'A': 7, 'C': 7, 'R': 8, 'A+C': 7}; common left-out column(s) [(7, (0, 4, 0, 1, 0, 0))]
+offF     (h,g,s)=(3,1840099286,1984727111): dim K5 = 8; rank of K5 on the left-out columns {'A': 8, 'C': 8, 'R': 8, 'A+C': 8}; common left-out column(s) [(7, (0, 4, 0, 1, 0, 0))]
+offF     (h,g,s)=(3,1677652995,999975905): dim K5 = 8; rank of K5 on the left-out columns {'A': 8, 'C': 8, 'R': 8, 'A+C': 8}; common left-out column(s) [(7, (0, 4, 0, 1, 0, 0))]
+	Command being timed: ".venv/bin/python swarm/M69/prior/level5_syzygy.py SCRATCH/work"
+	User time (seconds): 44.34
+	System time (seconds): 3.11
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:47.62
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1335464
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 1674386
+	Voluntary context switches: 1
+	Involuntary context switches: 93
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 16
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

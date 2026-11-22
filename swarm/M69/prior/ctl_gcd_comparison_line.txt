@@ -1,0 +1,17 @@
+GCD degasc, degasc_r7: degrees 1583, 1589 -> gcd degree 19
+   factor degree 1 ^2 : g-2h
+   factor degree 1 ^5 : g
+   factor degree 1 ^1 : g+4h
+   factor degree 1 ^1 : Fq=48gs-(g-8h)(g+14h), Fc=16hgs-(g-8h)(g+14h), F3=48gs-(g-24)(g+42)
+   factor degree 1 ^9 : s
+   factor degree 1 ^1 : Fq=48gs-(g-8h)(g+14h), Fc=16hgs-(g-8h)(g+14h), F3=48gs-(g-24)(g+42)
+GCD degasc, degasc_rev: degrees 1583, 1591 -> gcd degree 17
+   factor degree 1 ^2 : g-2h
+   factor degree 1 ^5 : g
+   factor degree 1 ^1 : g+4h
+   factor degree 1 ^9 : s
+GCD degasc_rev, degasc_r7: degrees 1591, 1589 -> gcd degree 18
+   factor degree 1 ^2 : g-2h
+   factor degree 1 ^6 : g
+   factor degree 1 ^1 : g+4h
+   factor degree 1 ^9 : s

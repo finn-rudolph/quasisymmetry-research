@@ -1,0 +1,15 @@
+level <=  0:   23 columns; left out: {'degasc': 0, 'degasc_r7': 0, 'degasc_rev': 0}; degasc == degasc_r7: True; degasc == degasc_rev: True
+level <=  1:  105 columns; left out: {'degasc': 0, 'degasc_r7': 0, 'degasc_rev': 0}; degasc == degasc_r7: True; degasc == degasc_rev: True
+level <=  2:  277 columns; left out: {'degasc': 0, 'degasc_r7': 0, 'degasc_rev': 0}; degasc == degasc_r7: True; degasc == degasc_rev: True
+level <=  3:  503 columns; left out: {'degasc': 0, 'degasc_r7': 0, 'degasc_rev': 0}; degasc == degasc_r7: True; degasc == degasc_rev: True
+level <=  4:  740 columns; left out: {'degasc': 0, 'degasc_r7': 0, 'degasc_rev': 0}; degasc == degasc_r7: True; degasc == degasc_rev: True
+level <=  5:  947 columns; left out: {'degasc': 8, 'degasc_r7': 8, 'degasc_rev': 8}; degasc == degasc_r7: False; degasc == degasc_rev: False
+    degasc leaves out (core row, cofactor monomial): [(7, (0, 4, 0, 1, 0, 0)), (45, (0, 2, 0, 3, 0, 0)), (45, (0, 3, 0, 2, 0, 0)), (45, (0, 3, 1, 1, 0, 0)), (45, (0, 4, 0, 0, 1, 0)), (45, (0, 4, 0, 1, 0, 0)), (45, (0, 4, 1, 0, 0, 0)), (49, (0, 5, 0, 0, 0, 0))]
+    degasc_r7 leaves out (core row, cofactor monomial): [(7, (0, 2, 1, 2, 0, 0)), (7, (0, 4, 0, 1, 0, 0)), (11, (2, 3, 0, 0, 0, 0)), (39, (0, 5, 0, 0, 0, 0)), (41, (0, 1, 0, 4, 0, 0)), (41, (0, 2, 2, 1, 0, 0)), (41, (1, 1, 0, 3, 0, 0)), (41, (1, 2, 0, 1, 1, 0))]
+    degasc_rev leaves out (core row, cofactor monomial): [(7, (1, 4, 0, 0, 0, 0)), (7, (2, 1, 0, 2, 0, 0)), (7, (2, 2, 0, 1, 0, 0)), (7, (2, 2, 1, 0, 0, 0)), (7, (2, 3, 0, 0, 0, 0)), (7, (3, 1, 0, 1, 0, 0)), (7, (3, 2, 0, 0, 0, 0)), (7, (4, 1, 0, 0, 0, 0))]
+level <=  6: 1082 columns; left out: {'degasc': 88, 'degasc_r7': 88, 'degasc_rev': 88}; degasc == degasc_r7: False; degasc == degasc_rev: False
+level <=  7: 1155 columns; left out: {'degasc': 157, 'degasc_r7': 157, 'degasc_rev': 157}; degasc == degasc_r7: False; degasc == degasc_rev: False
+level <=  8: 1188 columns; left out: {'degasc': 189, 'degasc_r7': 189, 'degasc_rev': 189}; degasc == degasc_r7: False; degasc == degasc_rev: False
+level <=  9: 1201 columns; left out: {'degasc': 201, 'degasc_r7': 201, 'degasc_rev': 201}; degasc == degasc_r7: False; degasc == degasc_rev: False
+level <= 10: 1205 columns; left out: {'degasc': 205, 'degasc_r7': 205, 'degasc_rev': 205}; degasc == degasc_r7: False; degasc == degasc_rev: False
+level <= 11: 1206 columns; left out: {'degasc': 206, 'degasc_r7': 206, 'degasc_rev': 206}; degasc == degasc_r7: False; degasc == degasc_rev: False

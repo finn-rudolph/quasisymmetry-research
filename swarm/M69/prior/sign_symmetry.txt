@@ -1,0 +1,2 @@
+unknowns ['s1v', 'nr2', 'nr3', 'ni2', 'ni3'] parameters ['t', 'u', 'v'] rows 52
+parities (odd = 1) making every row sign-homogeneous: [(1, 0, 0, 1, 1)]

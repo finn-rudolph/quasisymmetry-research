@@ -1,0 +1,48 @@
+onF (h,g,s) = (3, 1337671203, 947366383)
+   total    (level, columns, rank, kernel dim): [(0, 23, 23, 0), (1, 105, 105, 0), (2, 277, 277, 0), (3, 503, 503, 0), (4, 740, 740, 0), (5, 947, 939, 8), (6, 1082, 994, 88), (7, 1155, 998, 157), (8, 1188, 999, 189), (9, 1201, 1000, 201), (10, 1205, 1000, 205), (11, 1206, 1000, 206)]
+   weighted (level, columns, rank, kernel dim): [(7, 1, 1, 0), (8, 3, 3, 0), (9, 10, 10, 0), (10, 20, 20, 0), (11, 43, 43, 0), (12, 79, 79, 0), (13, 141, 141, 0), (14, 236, 236, 0), (15, 378, 377, 1), (16, 584, 578, 6), (17, 829, 796, 33), (18, 1074, 950, 124), (19, 1206, 1000, 206)]
+   degasc kernel vector: 149 columns, max total degree 5, max weighted level 16; columns of the support NOT selected by degasc_rev among them: 1
+   degasc_rev: selected columns independent at this point
+onF (h,g,s) = (3, 548563997, 2115793508)
+   total    (level, columns, rank, kernel dim): [(0, 23, 23, 0), (1, 105, 105, 0), (2, 277, 277, 0), (3, 503, 503, 0), (4, 740, 740, 0), (5, 947, 939, 8), (6, 1082, 994, 88), (7, 1155, 998, 157), (8, 1188, 999, 189), (9, 1201, 1000, 201), (10, 1205, 1000, 205), (11, 1206, 1000, 206)]
+   weighted (level, columns, rank, kernel dim): [(7, 1, 1, 0), (8, 3, 3, 0), (9, 10, 10, 0), (10, 20, 20, 0), (11, 43, 43, 0), (12, 79, 79, 0), (13, 141, 141, 0), (14, 236, 236, 0), (15, 378, 377, 1), (16, 584, 578, 6), (17, 829, 796, 33), (18, 1074, 950, 124), (19, 1206, 1000, 206)]
+   degasc kernel vector: 149 columns, max total degree 5, max weighted level 16; columns of the support NOT selected by degasc_rev among them: 1
+   degasc_rev: selected columns independent at this point
+offF (h,g,s) = (3, 1592975437, 769949151)
+   total    (level, columns, rank, kernel dim): [(0, 23, 23, 0), (1, 105, 105, 0), (2, 277, 277, 0), (3, 503, 503, 0), (4, 740, 740, 0), (5, 947, 939, 8), (6, 1082, 994, 88), (7, 1155, 998, 157), (8, 1188, 999, 189), (9, 1201, 1000, 201), (10, 1205, 1000, 205), (11, 1206, 1000, 206)]
+   weighted (level, columns, rank, kernel dim): [(7, 1, 1, 0), (8, 3, 3, 0), (9, 10, 10, 0), (10, 20, 20, 0), (11, 43, 43, 0), (12, 79, 79, 0), (13, 141, 141, 0), (14, 236, 236, 0), (15, 378, 377, 1), (16, 584, 578, 6), (17, 829, 796, 33), (18, 1074, 950, 124), (19, 1206, 1000, 206)]
+offF (h,g,s) = (3, 1707665180, 1482723312)
+   total    (level, columns, rank, kernel dim): [(0, 23, 23, 0), (1, 105, 105, 0), (2, 277, 277, 0), (3, 503, 503, 0), (4, 740, 740, 0), (5, 947, 939, 8), (6, 1082, 994, 88), (7, 1155, 998, 157), (8, 1188, 999, 189), (9, 1201, 1000, 201), (10, 1205, 1000, 205), (11, 1206, 1000, 206)]
+   weighted (level, columns, rank, kernel dim): [(7, 1, 1, 0), (8, 3, 3, 0), (9, 10, 10, 0), (10, 20, 20, 0), (11, 43, 43, 0), (12, 79, 79, 0), (13, 141, 141, 0), (14, 236, 236, 0), (15, 378, 377, 1), (16, 584, 578, 6), (17, 829, 796, 33), (18, 1074, 950, 124), (19, 1206, 1000, 206)]
+onFq_h1 (h,g,s) = (1, 2023896566, 969954591)
+   total    (level, columns, rank, kernel dim): [(0, 23, 23, 0), (1, 105, 105, 0), (2, 277, 277, 0), (3, 503, 503, 0), (4, 740, 740, 0), (5, 947, 939, 8), (6, 1082, 994, 88), (7, 1155, 998, 157), (8, 1188, 999, 189), (9, 1201, 1000, 201), (10, 1205, 1000, 205), (11, 1206, 1000, 206)]
+   weighted (level, columns, rank, kernel dim): [(7, 1, 1, 0), (8, 3, 3, 0), (9, 10, 10, 0), (10, 20, 20, 0), (11, 43, 43, 0), (12, 79, 79, 0), (13, 141, 141, 0), (14, 236, 236, 0), (15, 378, 377, 1), (16, 584, 578, 6), (17, 829, 796, 33), (18, 1074, 950, 124), (19, 1206, 1000, 206)]
+offFq_h1 (h,g,s) = (1, 1807131033, 1588920085)
+   total    (level, columns, rank, kernel dim): [(0, 23, 23, 0), (1, 105, 105, 0), (2, 277, 277, 0), (3, 503, 503, 0), (4, 740, 740, 0), (5, 947, 939, 8), (6, 1082, 994, 88), (7, 1155, 998, 157), (8, 1188, 999, 189), (9, 1201, 1000, 201), (10, 1205, 1000, 205), (11, 1206, 1000, 206)]
+   weighted (level, columns, rank, kernel dim): [(7, 1, 1, 0), (8, 3, 3, 0), (9, 10, 10, 0), (10, 20, 20, 0), (11, 43, 43, 0), (12, 79, 79, 0), (13, 141, 141, 0), (14, 236, 236, 0), (15, 378, 377, 1), (16, 584, 578, 6), (17, 829, 796, 33), (18, 1074, 950, 124), (19, 1206, 1000, 206)]
+levels where the rank on F differs from off F (total, weighted):
+   total []
+   weighted []
+	Command being timed: ".venv/bin/python swarm/M69/prior/block_rank.py 2147483647 SCRATCH/work"
+	User time (seconds): 102.07
+	System time (seconds): 3.90
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:46.28
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1380404
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 1979351
+	Voluntary context switches: 1
+	Involuntary context switches: 360
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 32
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

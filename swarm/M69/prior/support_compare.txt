@@ -1,0 +1,4 @@
+X38 support == relearned on (1,5+3t,-4+7t) at P1: True ; at P2: True
+degasc same pivot columns as X38 (h0=3): True
+degasc_r7 same pivot columns as X38 (h0=3): True
+degasc_rev same pivot columns as X38 (h0=3): True

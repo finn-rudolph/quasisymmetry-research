@@ -1,0 +1,71 @@
+M69 line_certs rebind P 2147483647 line ctlh3 ('3,0', '-7,2', '2,11') N 4000 2026-11-22 10:31
+CONVERT 53 polynomials ['s1v', 'nr2', 'nr3', 'ni2', 'ni3'] P 2147483647 terms 121558 sha256 5c555bf768036133ccf6e4dd71a789692fec548e7b0e9fc6c9a395b1f5a1ad70
+[5s] converted
+REBIND n 1000 system_sha256 5c555bf768036133ccf6e4dd71a789692fec548e7b0e9fc6c9a395b1f5a1ad70
+[   37.2s] series: prime 0 (2147483647), t0 = 1181024430, 4000 coefficients, n = 1000, nnz(B) = 3765916
+PADE P 2147483647 N 4000 n 1000 seed 5 numerator 1578 denominator 1583 certain True
+PADE P 2147483647 N 4000 n 1000 seed 6 numerator 1578 denominator 1583 certain True
+ALL_NUMERATOR_TAILS_OK 1000 maximum_degree 1578
+DENOMINATOR degree 1583 sha256 610acb25bdbffc16f8ef3fda8eb8f168e78bb84552f52a03e0ab6fefa9061dc5
+FULL_IDENTITY PASS P 2147483647 rows 902 bad_rows 0 active_columns 844 D_degree 1583 system_sha256 5c555bf768036133ccf6e4dd71a789692fec548e7b0e9fc6c9a395b1f5a1ad70 structure_sha256 edf66d18d7a7ed5797848aa1bbe02b12dd0fc8edfdc2ea35f3b273d655a478e6 denominator_sha256 d738ce5d407a7cfbaed5944b30e8a3d5526ae2f75c81a3b5a72490e1eba9ae89
+VERIFY degasc certificate
+[41s] degasc done
+REBIND n 1000 system_sha256 5c555bf768036133ccf6e4dd71a789692fec548e7b0e9fc6c9a395b1f5a1ad70
+[   74.4s] series: prime 0 (2147483647), t0 = 1181024430, 4000 coefficients, n = 1000, nnz(B) = 3777592
+PADE P 2147483647 N 4000 n 1000 seed 5 numerator 1584 denominator 1589 certain True
+PADE P 2147483647 N 4000 n 1000 seed 6 numerator 1584 denominator 1589 certain True
+ALL_NUMERATOR_TAILS_OK 1000 maximum_degree 1584
+DENOMINATOR degree 1589 sha256 0891afdca4e81a59264036d9b3606bd6214a3d7d7f2b5a5b84737fa9cff3a5b2
+FULL_IDENTITY PASS P 2147483647 rows 902 bad_rows 0 active_columns 844 D_degree 1589 system_sha256 5c555bf768036133ccf6e4dd71a789692fec548e7b0e9fc6c9a395b1f5a1ad70 structure_sha256 9c1d53d400faac24ba9104a6a919d0cb6dec13833d7caae79f4385958e2ce1a1 denominator_sha256 381a9a36e8d445528294228181c68e4e3ce4d173fd82ae0202654fd01830c11a
+VERIFY degasc_r7 certificate
+[78s] degasc_r7 done
+REBIND n 1000 system_sha256 5c555bf768036133ccf6e4dd71a789692fec548e7b0e9fc6c9a395b1f5a1ad70
+[  111.6s] series: prime 0 (2147483647), t0 = 1181024430, 4000 coefficients, n = 1000, nnz(B) = 3792572
+PADE P 2147483647 N 4000 n 1000 seed 5 numerator 1586 denominator 1591 certain True
+PADE P 2147483647 N 4000 n 1000 seed 6 numerator 1586 denominator 1591 certain True
+ALL_NUMERATOR_TAILS_OK 1000 maximum_degree 1586
+DENOMINATOR degree 1591 sha256 d51ec5528097acf3b0d0eb33f9d64520946651a0d09acbb664cd60127708c409
+FULL_IDENTITY PASS P 2147483647 rows 902 bad_rows 0 active_columns 842 D_degree 1591 system_sha256 5c555bf768036133ccf6e4dd71a789692fec548e7b0e9fc6c9a395b1f5a1ad70 structure_sha256 685ecb0fae58df6648f9c2b05a641212427210e53de387f8b93945794063cc00 denominator_sha256 694f12977cabd6329ce2e5b36f021233733e626195459e4dbc9fc66f2a90d4e8
+VERIFY degasc_rev certificate
+[116s] degasc_rev done
+GCD degasc, degasc_r7: degrees 1583, 1589 -> gcd degree 19
+   factor degree 1 ^2 : g-2h
+   factor degree 1 ^5 : g
+   factor degree 1 ^1 : g+4h
+   factor degree 1 ^1 : Fq=48gs-(g-8h)(g+14h), Fc=16hgs-(g-8h)(g+14h), F3=48gs-(g-24)(g+42)
+   factor degree 1 ^9 : s
+   factor degree 1 ^1 : Fq=48gs-(g-8h)(g+14h), Fc=16hgs-(g-8h)(g+14h), F3=48gs-(g-24)(g+42)
+GCD degasc, degasc_rev: degrees 1583, 1591 -> gcd degree 17
+   factor degree 1 ^2 : g-2h
+   factor degree 1 ^5 : g
+   factor degree 1 ^1 : g+4h
+   factor degree 1 ^9 : s
+GCD degasc_r7, degasc_rev: degrees 1589, 1591 -> gcd degree 18
+   factor degree 1 ^2 : g-2h
+   factor degree 1 ^6 : g
+   factor degree 1 ^1 : g+4h
+   factor degree 1 ^9 : s
+[116s] END
+	Command being timed: ".venv/bin/python swarm/M69/prior/line_certs.py rebind 2147483647 ctlh3 3,0 -7,2 2,11 4000 SCRATCH/work"
+	User time (seconds): 114.28
+	System time (seconds): 1.02
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:55.66
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1305576
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 44
+	Minor (reclaiming a frame) page faults: 535668
+	Voluntary context switches: 107
+	Involuntary context switches: 769
+	Swaps: 0
+	File system inputs: 25128
+	File system outputs: 304
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

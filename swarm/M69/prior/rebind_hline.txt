@@ -1,0 +1,68 @@
+M69 line_certs rebind P 2147483647 line hline ('3,1', '1234,0', '567,0') N 4500 2026-11-22 10:43
+CONVERT 53 polynomials ['s1v', 'nr2', 'nr3', 'ni2', 'ni3'] P 2147483647 terms 125062 sha256 15b9d3cf926090eff4995dbb95b4d542656b7a274babdc777436dd7e37fe5181
+[8s] converted
+REBIND n 1000 system_sha256 15b9d3cf926090eff4995dbb95b4d542656b7a274babdc777436dd7e37fe5181
+[   63.1s] series: prime 0 (2147483647), t0 = 1181024430, 4500 coefficients, n = 1000, nnz(B) = 3631419
+PADE P 2147483647 N 4500 n 1000 seed 5 numerator 1591 denominator 1595 certain True
+PADE P 2147483647 N 4500 n 1000 seed 6 numerator 1591 denominator 1595 certain True
+ALL_NUMERATOR_TAILS_OK 1000 maximum_degree 1591
+DENOMINATOR degree 1595 sha256 52bd6bd1f195d8945e6413903f6349d64f8ee8654ff7f5f69673b934f54f12c6
+FULL_IDENTITY PASS P 2147483647 rows 902 bad_rows 0 active_columns 844 D_degree 1595 system_sha256 15b9d3cf926090eff4995dbb95b4d542656b7a274babdc777436dd7e37fe5181 structure_sha256 6946796fea6e250b6f81db960b99a7072b3f24e60e13a7de896fe38411303562 denominator_sha256 faaa23846babce94162864f1f589c739a1b32ba1849aa3cd637f1f35659a469e
+VERIFY degasc certificate
+[72s] degasc done
+REBIND n 1000 system_sha256 15b9d3cf926090eff4995dbb95b4d542656b7a274babdc777436dd7e37fe5181
+[  128.0s] series: prime 0 (2147483647), t0 = 1181024430, 4500 coefficients, n = 1000, nnz(B) = 3642678
+PADE P 2147483647 N 4500 n 1000 seed 5 numerator 1598 denominator 1602 certain True
+PADE P 2147483647 N 4500 n 1000 seed 6 numerator 1598 denominator 1602 certain True
+ALL_NUMERATOR_TAILS_OK 1000 maximum_degree 1598
+DENOMINATOR degree 1602 sha256 858ac36cd151414d334caf82c900d0eae96ddd28f7fbf3ad742e39d07decaa02
+FULL_IDENTITY PASS P 2147483647 rows 902 bad_rows 0 active_columns 844 D_degree 1602 system_sha256 15b9d3cf926090eff4995dbb95b4d542656b7a274babdc777436dd7e37fe5181 structure_sha256 b2ccfd4e31e216fd9ce94d364c96a7bec35736702d700099c8e745bf4b283791 denominator_sha256 1acfffd4134306971145355a3570c3bd43d539a8e0780bd959829fc01b59c131
+VERIFY degasc_r7 certificate
+[137s] degasc_r7 done
+REBIND n 1000 system_sha256 15b9d3cf926090eff4995dbb95b4d542656b7a274babdc777436dd7e37fe5181
+[  192.0s] series: prime 0 (2147483647), t0 = 1181024430, 4500 coefficients, n = 1000, nnz(B) = 3657123
+PADE P 2147483647 N 4500 n 1000 seed 5 numerator 1599 denominator 1603 certain True
+PADE P 2147483647 N 4500 n 1000 seed 6 numerator 1599 denominator 1603 certain True
+ALL_NUMERATOR_TAILS_OK 1000 maximum_degree 1599
+DENOMINATOR degree 1603 sha256 0224a3a1720692909338946ffc950a63a0fc389d4c26eb03687d495e80a72a58
+FULL_IDENTITY PASS P 2147483647 rows 902 bad_rows 0 active_columns 842 D_degree 1603 system_sha256 15b9d3cf926090eff4995dbb95b4d542656b7a274babdc777436dd7e37fe5181 structure_sha256 5b0c73b0fb3c53651e4c7816ab59413a4655d2f8223d1fe96d08e3f044f60faf denominator_sha256 bac4c7e04bc9e6e05f23cb320cbdcadbfb280b603bae6ce704e4bf42ca730a94
+VERIFY degasc_rev certificate
+[201s] degasc_rev done
+GCD degasc, degasc_r7: degrees 1595, 1602 -> gcd degree 14
+   factor degree 1 ^1 : g+4h
+   factor degree 1 ^1 : Fq=48gs-(g-8h)(g+14h)
+   factor degree 1 ^1 : Fq=48gs-(g-8h)(g+14h)
+   factor degree 1 ^2 : g-2h
+   factor degree 1 ^9 : h
+GCD degasc, degasc_rev: degrees 1595, 1603 -> gcd degree 12
+   factor degree 1 ^1 : g+4h
+   factor degree 1 ^2 : g-2h
+   factor degree 1 ^9 : h
+GCD degasc_r7, degasc_rev: degrees 1602, 1603 -> gcd degree 12
+   factor degree 1 ^1 : g+4h
+   factor degree 1 ^2 : g-2h
+   factor degree 1 ^9 : h
+[201s] END
+	Command being timed: ".venv/bin/python swarm/M69/prior/line_certs.py rebind 2147483647 hline 3,1 1234,0 567,0 4500 SCRATCH/work"
+	User time (seconds): 198.45
+	System time (seconds): 1.46
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:20.71
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1305692
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 590629
+	Voluntary context switches: 17
+	Involuntary context switches: 520
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 280
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

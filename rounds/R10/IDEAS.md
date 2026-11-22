@@ -1,4 +1,4 @@
-Last updated 2026-11-22 09:22 by the R9 IDEAS cleanup agent (Claude Opus 5.5)
+Last updated 2026-11-22 10:54 by the orchestrator (Claude Opus 5.5)
 
 # Round 10: ideas and unexplained regularities
 
@@ -158,7 +158,11 @@ Map of the carried entries:
   denominators share the two roots predicted by either extension in U13? (b) one vertical-line sample of CORE10 at
   stage 10 on h0 = 3 for the cost law; (d) e50 or CORE10 at stage 10 on the parametrised conic with heavier Kummer
   weights, one run of at most 30 min.
-- State: open.
+- State: (a) done by M69's prior-art check: the residual on every plane h0 = c is the conic of U13's quadric cone
+  (CLAIM). (c) walled by size: the certificates have degree about 1600 in h (measured on a line where only h moves),
+  so certificates over F_p(h0) need about 1600 planes' worth of samples; one more plane costs about 100 core-h and
+  decides one value of h0 mod p (not recommended: Z is not known to lie in finitely many planes). (b), (d) open.
+  `swarm/M69/PRIOR_ART.md`.
 
 ### I26. The prescribed contact derivative on the smooth stage-9 family (source: `rounds/R9/IDEAS.md` I26; `swarm/X40/result.md` Sec. 7 item 4; `swarm/X40/REVIEW.md`)
 
@@ -343,7 +347,11 @@ Map of the carried entries:
 - Why it matters: intrinsic (a stratum of the stage-9 cover or of the support module) or an artefact of two orders;
   an explanation would predict the residual on other planes and so the cost of I25 (whose test (a) is the cheapest
   check of this entry).
-- State: unexplained.
+- State: explained by M69's prior-art check (CLAIM, mod p on sample lines, unrefereed; no lane): an artefact of the
+  two orders, but a predictable one: they share the homogeneous quadric cone 48 g s = (g - 8h)(g + 14h) (lines in
+  h0 = 1, 5 and off the planes), where one of the eight stage-11 syzygies avoids every column both orders omit; the
+  stage-9 fibres on it are reduced with 536 points, the support keeps its rank. Not a piece of Z. Details
+  `swarm/M69/PRIOR_ART.md`; the homogeneity is U18.
 
 ### U14. Small stage-10 rows and sensitive sheets at non-rigid real jets (source: `rounds/R9/IDEAS.md` U14; `swarm/M65/result.md` Sec. 7 O4, O5)
 
@@ -395,3 +403,13 @@ Map of the carried entries:
   harmonicity.
 - State: unexplained (M64 tried a hand derivation of the invariant factors and found none: `swarm/M64/REVIEW.md`
   verdicts 3, 10).
+
+### U18. Homogeneous loci of an inhomogeneous core (source: `swarm/M69/PRIOR_ART.md`, ledger candidate)
+
+- Observation: the quadric cone shared by X38's two certificate orders, 48 g s = (g - 8h)(g + 14h), and the stripped
+  special lines g = 2h, g = -4h are homogeneous in (h, g, s), although the core has no scaling symmetry (M46
+  `theorem.md` Sec. 3; M64: the block entries are inhomogeneous in every weighting, v10). A reading through jointly
+  homogeneous top parts of the rows (M46's B-tops) is suggested, not checked.
+- Why it matters: a hidden grading of the top parts would say which loci of the certificates (and possibly of Z) are
+  cones, and give a weighting in which they are visible.
+- State: unexplained (M68's prior-art check was told).
