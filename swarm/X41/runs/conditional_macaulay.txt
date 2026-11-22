@@ -1,0 +1,13 @@
+MACAULAY {'kind': 'core', 'degree': 4, 'rows': 6, 'columns': 13, 'rank_at_6_1': 6} MAXRSS_KB 33916
+MACAULAY {'kind': 'core', 'degree': 5, 'rows': 15, 'columns': 19, 'rank_at_6_1': 15} MAXRSS_KB 33916
+MACAULAY {'kind': 'core', 'degree': 6, 'rows': 28, 'columns': 26, 'rank_at_6_1': 26} MAXRSS_KB 34252
+CERTIFICATE core DEGREE 6 SIZE 26 VARIANT forward POINT_DET_DIGITS 231
+CERTIFICATE core DEGREE 6 SIZE 26 VARIANT reverse POINT_DET_DIGITS 248
+CERTIFICATE core DEGREE 6 SIZE 26 VARIANT rotate POINT_DET_DIGITS 240
+MACAULAY {'kind': 'all', 'degree': 4, 'rows': 21, 'columns': 13, 'rank_at_6_1': 6} MAXRSS_KB 35280
+MACAULAY {'kind': 'all', 'degree': 5, 'rows': 51, 'columns': 19, 'rank_at_6_1': 15} MAXRSS_KB 35440
+MACAULAY {'kind': 'all', 'degree': 6, 'rows': 94, 'columns': 26, 'rank_at_6_1': 26} MAXRSS_KB 35920
+CERTIFICATE all DEGREE 6 SIZE 26 VARIANT forward POINT_DET_DIGITS 231
+CERTIFICATE all DEGREE 6 SIZE 26 VARIANT reverse POINT_DET_DIGITS 245
+CERTIFICATE all DEGREE 6 SIZE 26 VARIANT rotate POINT_DET_DIGITS 251
+DONE BYTES 47454 SECONDS 0.433 MAXRSS_KB 38320 SHA256 11caccfe46ca95e3b19ea0d326158a7b9d5da7aecae39ce799e53b67f5991bb9

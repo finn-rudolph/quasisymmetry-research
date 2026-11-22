@@ -1,0 +1,5 @@
+// Last updated 2026-11-22 17:26 by X41 (Codex)
+matrix PM[1][3];
+PM[1,1]=(-g0)*x+y;
+PM[1,2]=x^2+(-h0);
+PM[1,3]=x;

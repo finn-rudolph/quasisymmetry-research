@@ -1,9 +1,10 @@
-# Last updated 2026-11-22 16:24 by X41 (Codex)
+# Last updated 2026-11-22 17:25 by X41 (Codex)
 """Long generic-fibre GB, with explicit resource status and retained artifacts.
 Run only through swarm/sw run X41. Rational-function coefficients keep h,g symbolic.
 """
 import argparse,gzip,hashlib,json,os,signal,subprocess,time
 from pathlib import Path
+from singular_log_audit import fatal_messages
 HERE=Path(__file__).resolve().parent
 
 def retain(path):
@@ -78,12 +79,13 @@ def main():
             time.sleep(2)
     elapsed=time.monotonic()-start
     raw=log.read_text(errors='replace')
-    completed=child.returncode==0 and 'COMPLETED_GENERIC_GB' in raw and not any(line.lstrip().startswith('?') for line in raw.splitlines())
+    fatal=fatal_messages(raw)
+    completed=child.returncode==0 and 'COMPLETED_GENERIC_GB' in raw and not fatal and 'INPUT_REMAINDER_SIZE 0' in raw
     for line in raw.splitlines():
         if any(mark in line for mark in ['INPUT_ROWS','INTERRED_ROWS','GENERIC_DIM','INPUT_REMAINDER','LEX_SIZE','COMPLETED','error','memory','?']):print(line[:1000],flush=True)
     artifacts=[]
     for suffix in ('.basis.txt','.lex.txt','.solver.txt'):artifacts+=retain(Path(str(base)+suffix))
-    status={'updated':stamp+' by X41','completed':completed,'local_limit':limit,'returncode':child.returncode,
+    status={'updated':subprocess.check_output(['date','+%Y-%m-%d %H:%M'],text=True).strip()+' by X41','completed':completed,'local_limit':limit or bool(fatal),'fatal_log_messages':fatal,'returncode':child.returncode,
             'elapsed':elapsed,'artifacts':artifacts,'prime':a.prime,'stage':a.stage,'order':a.order}
     Path(str(base)+'.status.json').write_text(json.dumps(status,indent=2)+'\n')
     print('STATUS',status,flush=True)

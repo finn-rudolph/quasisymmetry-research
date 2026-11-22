@@ -1,2 +1,12 @@
 INPUT_ROWS 27
 INTERRED_ROWS 14
+FLINT exception (General error):
+    Unable to allocate memory (101187584).
+Singular : signal 6 (v: 44105):
+current line:>>ideal G=std(I);<<
+Segment fault/Bus error occurred at 14 because of 246 (r:1795382644)
+please inform the authors
+trying to restart...
+GENERIC_DIM 8 SIZE 0 MULT 1
+INPUT_REMAINDER_SIZE 14
+COMPLETED_GENERIC_GB

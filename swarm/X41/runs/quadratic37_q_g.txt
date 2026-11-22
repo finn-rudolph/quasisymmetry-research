@@ -1,0 +1,9 @@
+PROGRESS Q stage5 seconds 0.011 rss_kb 33280
+PROGRESS Q stage6 seconds 0.023 rss_kb 33440
+PROGRESS Q stage7 seconds 0.06 rss_kb 33760
+PROGRESS Q stage8 seconds 0.11 rss_kb 34240
+PROGRESS Q stage9 seconds 0.215 rss_kb 34880
+PROGRESS Q stage10 seconds 0.361 rss_kb 36348
+PROGRESS Q stage11 seconds 0.632 rss_kb 37628
+PROGRESS done seconds 0.635 rss_kb 37628
+DONE quadratic37_q_g.json rows 88 bytes 18701

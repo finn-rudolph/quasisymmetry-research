@@ -54,3 +54,17 @@ RUNNING 3060.2 VmPeak:	 2170904 kB VmRSS:	 1554080 kB solver_bytes 31
 RUNNING 3120.2 VmPeak:	 2259880 kB VmRSS:	 1612172 kB solver_bytes 31
 RUNNING 3180.2 VmPeak:	 2278312 kB VmRSS:	 1662864 kB solver_bytes 31
 RUNNING 3240.2 VmPeak:	 2427740 kB VmRSS:	 1776456 kB solver_bytes 31
+RUNNING 3300.2 VmPeak:	 2556456 kB VmRSS:	 1905416 kB solver_bytes 31
+RUNNING 3360.2 VmPeak:	 2688104 kB VmRSS:	 2035380 kB solver_bytes 31
+RUNNING 3420.3 VmPeak:	 2807968 kB VmRSS:	 2141532 kB solver_bytes 31
+RUNNING 3480.3 VmPeak:	 2943800 kB VmRSS:	 2094584 kB solver_bytes 31
+RUNNING 3540.3 VmPeak:	 3070440 kB VmRSS:	 2232796 kB solver_bytes 31
+INPUT_ROWS 27
+INTERRED_ROWS 14
+FLINT exception (General error):
+    Unable to allocate memory (101187584).
+Segment fault/Bus error occurred at 14 because of 246 (r:1795382644)
+GENERIC_DIM 8 SIZE 0 MULT 1
+INPUT_REMAINDER_SIZE 14
+COMPLETED_GENERIC_GB
+STATUS {'updated': '2026-11-22 16:24 by X41', 'completed': True, 'local_limit': False, 'returncode': 0, 'elapsed': 3580.2632379290008, 'artifacts': ['generic10Q_dp.basis.txt', 'generic10Q_dp.solver.txt'], 'prime': 0, 'stage': 10, 'order': 'dp'}

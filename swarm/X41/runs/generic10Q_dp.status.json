@@ -1,0 +1,24 @@
+{
+  "updated": "2026-11-22 17:26 by X41 (Codex)",
+  "completed": false,
+  "local_limit": true,
+  "returncode": 0,
+  "elapsed": 3580.2632379290008,
+  "artifacts": [
+    "generic10Q_dp.basis.txt",
+    "generic10Q_dp.solver.txt"
+  ],
+  "prime": 0,
+  "stage": 10,
+  "order": "dp",
+  "original_runner_misclassified_completed": true,
+  "fatal_log_messages": [
+    "FLINT exception (General error):",
+    "Unable to allocate memory (101187584).",
+    "Singular : signal 6 (v: 44105):",
+    "Segment fault/Bus error occurred at 14 because of 246 (r:1795382644)",
+    "trying to restart..."
+  ],
+  "audit": "Singular recovered after allocation failure and continued with emptyG; every generated basis artifact is INVALID. No mathematical result.",
+  "escalation": "Equivalent five-variable exact certificate run with SW_MEM_GB6/SW_TIMEOUT10800; cluster request sigma10_affine_Q remains pending."
+}

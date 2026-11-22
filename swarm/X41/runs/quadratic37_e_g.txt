@@ -1,0 +1,10 @@
+PROGRESS E raw seconds 0.183 rss_kb 45696
+PROGRESS E stage5 seconds 0.187 rss_kb 45888
+PROGRESS E stage6 seconds 0.194 rss_kb 46080
+PROGRESS E stage7 seconds 0.207 rss_kb 46080
+PROGRESS E stage8 seconds 0.222 rss_kb 46080
+PROGRESS E stage9 seconds 0.253 rss_kb 46080
+PROGRESS E stage10 seconds 0.287 rss_kb 46080
+PROGRESS E stage11 seconds 0.359 rss_kb 46240
+PROGRESS done seconds 0.361 rss_kb 46240
+DONE quadratic37_e_g.json rows 88 bytes 18442

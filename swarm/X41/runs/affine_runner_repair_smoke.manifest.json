@@ -1,0 +1,201 @@
+{
+  "updated": "2026-11-22 17:26 by X41 (Codex)",
+  "source": "swarm/X41/runs/affine10.json.gz",
+  "source_sha256": "2e5c61975ebe692529481edb9ba51185ab42947dc7cd1eb401fa9f61208ffcdc",
+  "driver_sha256": "a0f3a478a848f1b6fa11368533a771f7efc3e5a4da355c6f91d93cb34ab7e300",
+  "stage": 10,
+  "prime": 0,
+  "order": "dp",
+  "variables": [
+    "x",
+    "y"
+  ],
+  "input_rows": 3,
+  "input_row_labels": [
+    "planted",
+    "planted",
+    "planted"
+  ],
+  "source_guards": [],
+  "seconds": 60,
+  "smoke": true,
+  "candidate_relations": [
+    "y-g0*x",
+    "x^2-h0",
+    "x"
+  ],
+  "scope": "Generic fibre only until every coefficient denominator is factored and its zero locus handled. Certificate checks use Singular exact arithmetic; independent checker/referee still required.",
+  "escalation": "Local timeout/memory is not a mathematical result. Use SW_TIMEOUT10800/SW_MEM_GB6, then cluster 1 core16GB48h or more.",
+  "run": {
+    "completed": true,
+    "resource_limit": false,
+    "fatal_log_messages": [],
+    "returncode": 0,
+    "elapsed_seconds": 1.0039912680076668
+  },
+  "replay": {
+    "completed": true,
+    "resource_limit": false,
+    "fatal_log_messages": [],
+    "returncode": 0,
+    "elapsed_seconds": 1.0028526290116133
+  },
+  "artifacts": [
+    {
+      "name": "affine_runner_repair_smoke.input000.sing",
+      "bytes": 135,
+      "sha256": "8fb2d0fa39fc21d5858a77ca9db85dcb24b973189befd2b183c2183b6b065fa3",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "affine_runner_repair_smoke.input000.sing",
+          "sha256": "8fb2d0fa39fc21d5858a77ca9db85dcb24b973189befd2b183c2183b6b065fa3"
+        }
+      ]
+    },
+    {
+      "name": "affine_runner_repair_smoke.sing",
+      "bytes": 4402,
+      "sha256": "a0f3a478a848f1b6fa11368533a771f7efc3e5a4da355c6f91d93cb34ab7e300",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "affine_runner_repair_smoke.sing",
+          "sha256": "a0f3a478a848f1b6fa11368533a771f7efc3e5a4da355c6f91d93cb34ab7e300"
+        }
+      ]
+    },
+    {
+      "name": "affine_runner_repair_smoke.verify.sing",
+      "bytes": 2133,
+      "sha256": "867adf3985ced42f69943586c86debd9592fdb70b85c5a7016a00dec386cd14c",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "affine_runner_repair_smoke.verify.sing",
+          "sha256": "867adf3985ced42f69943586c86debd9592fdb70b85c5a7016a00dec386cd14c"
+        }
+      ]
+    },
+    {
+      "name": "affine_runner_repair_smoke.solver.txt",
+      "bytes": 314,
+      "sha256": "2df67415a4fb35834ae36aadce52d871faa69eeffbbfa2fa40fbe891567bbeda",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "affine_runner_repair_smoke.solver.txt",
+          "sha256": "2df67415a4fb35834ae36aadce52d871faa69eeffbbfa2fa40fbe891567bbeda"
+        }
+      ]
+    },
+    {
+      "name": "affine_runner_repair_smoke.G.sing",
+      "bytes": 109,
+      "sha256": "fabb11a4abfad2d1c761463c393c6b3ac8e1a2be7e71ae4f6d986de8d87e20a3",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "affine_runner_repair_smoke.G.sing",
+          "sha256": "fabb11a4abfad2d1c761463c393c6b3ac8e1a2be7e71ae4f6d986de8d87e20a3"
+        }
+      ]
+    },
+    {
+      "name": "affine_runner_repair_smoke.T.sing",
+      "bytes": 107,
+      "sha256": "e9d8fe142b9cbb09db565cdea610142c13bfd207d54bf3a04def3df341dd5318",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "affine_runner_repair_smoke.T.sing",
+          "sha256": "e9d8fe142b9cbb09db565cdea610142c13bfd207d54bf3a04def3df341dd5318"
+        }
+      ]
+    },
+    {
+      "name": "affine_runner_repair_smoke.U.sing",
+      "bytes": 145,
+      "sha256": "8b7e0603621c237e2609599818a3e955966b9223edea1b02b08e93bbb37a79d5",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "affine_runner_repair_smoke.U.sing",
+          "sha256": "8b7e0603621c237e2609599818a3e955966b9223edea1b02b08e93bbb37a79d5"
+        }
+      ]
+    },
+    {
+      "name": "affine_runner_repair_smoke.denominators.txt",
+      "bytes": 197,
+      "sha256": "e7c4153eba3ecd8a2c0bf2bdca7ce7033cd2018b7634ca30456da74340d634c8",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "affine_runner_repair_smoke.denominators.txt",
+          "sha256": "e7c4153eba3ecd8a2c0bf2bdca7ce7033cd2018b7634ca30456da74340d634c8"
+        }
+      ]
+    },
+    {
+      "name": "affine_runner_repair_smoke.staircase.txt",
+      "bytes": 3,
+      "sha256": "8a6441a890310374286a55376173a0cf019ace9bdcdf2f64135513582191df4a",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "affine_runner_repair_smoke.staircase.txt",
+          "sha256": "8a6441a890310374286a55376173a0cf019ace9bdcdf2f64135513582191df4a"
+        }
+      ]
+    },
+    {
+      "name": "affine_runner_repair_smoke.PM.sing",
+      "bytes": 114,
+      "sha256": "8008f75cdcde5fde978fc957b4afc9057a46c2b5ad0a1c2f67d5d5d30b2bab6e",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "affine_runner_repair_smoke.PM.sing",
+          "sha256": "8008f75cdcde5fde978fc957b4afc9057a46c2b5ad0a1c2f67d5d5d30b2bab6e"
+        }
+      ]
+    },
+    {
+      "name": "affine_runner_repair_smoke.RM.sing",
+      "bytes": 83,
+      "sha256": "19c91b59d9c224cadd615549c74a28767183a02ccb8c3d6e442c1de9e8a00044",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "affine_runner_repair_smoke.RM.sing",
+          "sha256": "19c91b59d9c224cadd615549c74a28767183a02ccb8c3d6e442c1de9e8a00044"
+        }
+      ]
+    },
+    {
+      "name": "affine_runner_repair_smoke.VV.sing",
+      "bytes": 129,
+      "sha256": "e1118424b77656386da067c6f1ef439ca205f9d9176e4b7852f77d83d5035069",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "affine_runner_repair_smoke.VV.sing",
+          "sha256": "e1118424b77656386da067c6f1ef439ca205f9d9176e4b7852f77d83d5035069"
+        }
+      ]
+    },
+    {
+      "name": "affine_runner_repair_smoke.replay.txt",
+      "bytes": 197,
+      "sha256": "c872554c7dc46a85abc03e81159ac95c85e7884ca023eb606549f4c2301a6a5a",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "affine_runner_repair_smoke.replay.txt",
+          "sha256": "c872554c7dc46a85abc03e81159ac95c85e7884ca023eb606549f4c2301a6a5a"
+        }
+      ]
+    }
+  ]
+}

@@ -33,4 +33,4 @@ POLY R7_monic_mod_Delta terms 15 degrees (3, 0, 7, 0)
 GCD infinity c_at_e_root_numerator h0^4
 GCD infinity R_simple_spurious_test h0^4
 GCD infinity delta_graph_bc h0^4
-DONE seconds 0.044 rss 35240
+DONE seconds 0.054 rss 34896

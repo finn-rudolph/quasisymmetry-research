@@ -1,4 +1,4 @@
-# Last updated 2026-11-22 16:41 by X41 (Codex), parameter-input assistant
+# Last updated 2026-11-22 17:25 by X41 (Codex)
 """Certified generic-fibre GB from the unconditional five-variable reduction.
 
 No run without parent authorization. Invoke local Python through swarm/sw run.
@@ -20,6 +20,7 @@ import argparse, gzip, hashlib, json, os, re, signal, subprocess, time
 from fractions import Fraction
 from pathlib import Path
 from parameter_inputs import parse_terms
+from singular_log_audit import fatal_messages
 
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parent.parent
@@ -198,14 +199,15 @@ def run_child(script,log,seconds,probes=False):
             for sig,handler in prior.items():signal.signal(sig,handler)
     # Output is modest; certificates and denominator streams go to other files.
     raw=log.read_text(errors='replace')
-    bad=any(x.lstrip().startswith('?') for x in raw.splitlines())
+    fatal=fatal_messages(raw)
+    bad=bool(fatal)
     markers=['FORWARD_IDENTITY_OK','REVERSE_IDENTITY_OK','BUCHBERGER_OK','FAULT_INJECTION_REJECTED','CERTIFICATE_COMPLETE']
     if probes:markers.append('PROBE_IDENTITIES_OK')
     passed=child.returncode==0 and not bad and all(m in raw for m in markers)
     for line in raw.splitlines():
         if any(m in line for m in markers+['GENERIC_','INPUT_','LIFT_','REVERSE_LIFT','LEX_','PROBE ','error','memory','?']):
             print(line[:1000],flush=True)
-    return {'completed':passed,'resource_limit':limited,'returncode':child.returncode,'elapsed_seconds':time.monotonic()-start}
+    return {'completed':passed,'resource_limit':limited or bool(fatal),'fatal_log_messages':fatal,'returncode':child.returncode,'elapsed_seconds':time.monotonic()-start}
 
 
 def main():

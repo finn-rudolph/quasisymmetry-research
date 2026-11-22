@@ -1,0 +1,2 @@
+PLANTED_FATAL_AND_PASS_CONTROLS_OK
+OLD_RUN_INVALIDATED 3580.2632379290008 seconds ['FLINT exception (General error):', 'Unable to allocate memory (101187584).', 'Singular : signal 6 (v: 44105):', 'Segment fault/Bus error occurred at 14 because of 246 (r:1795382644)', 'trying to restart...']

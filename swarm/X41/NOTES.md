@@ -1,6 +1,15 @@
-Last updated 2026-11-22 17:18 by X41 (Codex)
+Last updated 2026-11-22 17:25 by X41 (Codex)
 
 Status: RESUMED by explicit user/orchestrator instruction. Turn1 report archived as result_turn1.md; the active target is all-parameter Sigma10 and Gamma11.
+
+## 2026-11-22 17:25: local allocation escalation and fail-closed runner repair
+
+- Original8-variable generic10Q_dp ran3580seconds then exhausted the3GB address-space cap. Singular/FLINT printed an allocation failure and signal, RESTARTED internally, continued with emptyG, and returnedexit0. The old runner falselymarkedcompletion. Human logaudit caught this immediately; the statusJSON is corrected, its basis is explicitlyINVALID, and no mathematicalresult is inferred. Originalrawlogs retained unchanged. This is a resource interruption, not a negative result or stopping reason.
+- Added singular_log_audit.py and fail-closed detection toparameter_gb.py andaffine_gb.run_child. This is a deliberate exception to the queued-driverfreeze for correctness only: no polynomialinput or certificatealgorithm changed. Planted fatal/success controls and a new tiny certificate/replay smoke will run before the new mainjob. All drivers importing affine_gb inherit the fix. Cluster commands need the new helperfile, committed withthischange.
+- Nextmainjob: SW_TIMEOUT10800 SW_MEM_GB6, equivalent unconditional FIVE-variable stage10 system viaaffine_gb.py, exactliftstd certificate plus threecandidate membership probes,10500seconds,tagaffine10_Q_local6,replay. A16GB48h version is alreadyrequested oncluster; requestsstillREQ. No originalheavychild remains.
+- New exact conditionalg=-6hclassification: rank8finiteflat offDelta=314876h^4+9833h^2-207; rank7 atallfourDelta roots. guard_minus6.md/.py and11KBexactJSON includeBezoutcertificates andallgraphguards. Section5 usescompleteintersectionpurity+finitefibres toremove6h+g fromALL13=fourcore ideal equality onoriginalD. Independent auditpending.
+- AtHenselstage11seed, BOTH independentexporters give ranksJ21, J+Da27, J+Da+Dhg29, withQ raisingeachby1. Original-J derivative rowspaces independentlymatch; addingfreeDa8changesnothing. Exactminor/cokernelfunctionaldata inquadratic37_check.json; localrigidityproofforactualalgebraicresonance isbeingwritten. Shortexportsused364/435MB sequentially, directions<49MB; allfinished.
+- Weightedtopformprobe ontheunconditional17stage10generators foundnoaxis-free positiveweightvectorin[1,8]^5; naturalweights leavefourcoordinateaxes. This onlylimitsanuncompleted-generatorpropernesscertificate; it doesnotproveescapeorimpossibilityofotherweights/addedconsequences. infinity_probe.py/json.
 
 ## 2026-11-22 17:18: full S9 motion of the constructed nonic cover
 

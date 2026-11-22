@@ -1,4 +1,4 @@
-# Last updated 2026-11-22 17:12 by X41 (Codex), structural assistant
+# Last updated 2026-11-22 17:20 by X41 (Codex), structural assistant
 """Exact light cubic/quartic specialization at g=-6h; no GB or solver."""
 import itertools,json,subprocess,time,resource
 from pathlib import Path
@@ -97,8 +97,28 @@ for label,p in [('c_at_e_root_numerator',ce),('R_simple_spurious_test',tnum),('d
     gg=delta.gcd(p)
     record['gcd_infinity_'+label]=str(gg)
     print('GCD infinity',label,gg,flush=True)
+def univar_divmod(A,B):
+    assert B and not any(B.degrees()[1:])
+    Q=zero
+    while A and A.degrees()[0]>=B.degrees()[0]:
+        term=(A.leading_coefficient()/B.leading_coefficient())*h**(A.degrees()[0]-B.degrees()[0])
+        Q+=term;A-=term*B
+    return Q,A
+def bezout(A,B):
+    r0,r1=A,B;s0,s1=one,zero;t0,t1=zero,one
+    while r1:
+        q,r=univar_divmod(r0,r1)
+        r0,r1=r1,r;s0,s1=s1,s0-q*s1;t0,t1=t1,t0-q*t1
+    assert r0.is_constant()
+    s0=s0/r0;t0=t0/r0
+    assert s0*A+t0*B==one
+    return [str(s0),str(t0)]
+bezout_records={label:bezout(Delta,p) for label,p in
+                [('c_at_xe',ceval),('simple_test_at_xe',teval),
+                 ('delta_graph_bc',bc),('Delta_derivative',Delta.derivative(0))]}
 out={'updated':subprocess.check_output(['date','+%Y-%m-%d %H:%M'],text=True).strip(),
      'names':names,'polynomials':record,'factorizations':factor_records,
+     'bezout_against_Delta':bezout_records,
      'identities_checked':['F=bY+c','G=eY^2+fY+ell','R8=b^2G-(ebY+fb-ec)F',
                            'old_resultant_specialized=e*R8','delta_infinity=Res_X(b,e)',
                            'b(x_e)=576h^2*Delta','Delta squarefree',
