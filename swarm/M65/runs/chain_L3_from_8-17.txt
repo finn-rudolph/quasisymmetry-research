@@ -1,0 +1,6 @@
+# s4_chain: curve {stage 9, rows (8, 17)} in (x, s,g,h), fixed {}; start: swarm/M65/runs/chain_L2_from_r8_2.json[0]; watch [5, 9, 6]; 2026-11-21 20:45
+direction +1: start signs {5: 1, 9: -1, 6: -1}
+   step 24 (accepted 25): (h, g, s) = (1.4043, 8.669, 0.49138), g*v = 43.49, max|x| = 86.7, step 0.108, signs +--; 43s
+   step 49 (accepted 50): (h, g, s) = (2.0057, 12.113, 0.6712), g*v = 82.06, max|x| = 483, step 0.108, signs +--; 88s
+   step 74 (accepted 75): (h, g, s) = (3.1581, 18.827, 1.0261), g*v = 193.9, max|x| = 4.5e+03, step 0.151, signs +--; 133s
+   step 99 (accepted 100): (h, g, s) = (4.9865, 29.572, 1.5992), g*v = 473.8, max|x| = 4.35e+04, step 0.151, signs +--; 178s

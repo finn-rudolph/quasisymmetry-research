@@ -1,0 +1,9 @@
+(5) div u = 0 ; [u,B] order 0 = [0, 0, 0] ; (u.B - 1) order 1 = 0
+(1) Jacobian of B x u at 0 = [[-g/2 + 2*h - 2*s, 0, 0], [0, -g/2, 0], [0, 0, 0]]
+    Q = Hess_perp psi = [[-g/2 + 2*h - 2*s, 0], [0, -g/2]]  equals diag(-v/2, -g/2), v = g - 4h + 4s: True
+    det Q - g v/4 = 0
+(2) M32 Lemma 2 (d): True ; M24 diag(h - t, r - h): True
+(3) nu^2 - det Q = [0, 0] ; e^2 - g/v = [0, 0]
+    s + tau + (nu/2)(e + 1/e) = 0
+(4) z^2 + d - g(s - h) = 0 ; (tau + s)^2 - d - (h - s)^2 = 0 ; tau + s - (g + v)/4 = 0
+ALL OK

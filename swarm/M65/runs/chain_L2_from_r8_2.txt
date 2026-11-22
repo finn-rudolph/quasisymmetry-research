@@ -1,0 +1,32 @@
+# s4_chain: curve {stage 9, rows (8,)} in (x, s,g), fixed {'h': '1'}; start: swarm/M65/runs/search_L1_r8.json[2]; watch [5, 9, 6, 17]; 2026-11-21 20:42
+direction +1: start signs {5: 1, 9: -1, 6: -1, 17: -1}
+   step 24 (accepted 25): (h, g, s) = (1, 6.1522, 0.40035), g*v = 23.09, max|x| = 12.3, step 0.02, signs +---; 12s
+   step 45: ZERO of rows (8, 17) at (h, g, s) = (1, 6.42297168676, 0.375008308533), g*v = 25.1973 (ell); x = (6.18768, -17.8394, 0.292565, 2.77943, -5.60448); Krawczyk PASS (max margin 2.7e-171); log10 rel size core[8,5,9,6,17] = -1325 -5 -6 -7 -1325
+   step 49 (accepted 50): (h, g, s) = (1, 6.5408, 0.36326), g*v = 26.12, max|x| = 19.1, step 0.02, signs +--+; 39s
+   step 57: ZERO of rows (8, 6) at (h, g, s) = (1, 6.79875546514, 0.337485997536), g*v = 28.206 (ell); x = (5.68142, -20.0415, 0.313478, 2.64609, -4.91253); Krawczyk PASS (max margin 3.5e-171); log10 rel size core[8,5,9,6,17] = -1326 -5 -6 -1326 -7
+   step 74 (accepted 75): (h, g, s) = (1, 7.3656, 0.28855), g*v = 33.29, max|x| = 17.1, step 0.02, signs +-++; 64s
+   step 99 (accepted 100): (h, g, s) = (1, 8.0156, 0.25277), g*v = 40.29, max|x| = 10.8, step 0.02, signs +-++; 79s
+   step 124 (accepted 125): (h, g, s) = (1, 8.3541, 0.24083), g*v = 44.42, max|x| = 6.57, step 0.02, signs +-++; 93s
+   step 149 (accepted 150): (h, g, s) = (1, 8.531, 0.23563), g*v = 46.69, max|x| = 5, step 0.02, signs +-++; 106s
+   step 174 (accepted 175): (h, g, s) = (1, 8.6294, 0.23291), g*v = 47.99, max|x| = 5.04, step 0.02, signs +-++; 118s
+   step 199 (accepted 200): (h, g, s) = (1, 8.6862, 0.23139), g*v = 48.75, max|x| = 5.06, step 0.02, signs +-++; 130s
+   step 224 (accepted 225): (h, g, s) = (1, 8.7196, 0.2305), g*v = 49.19, max|x| = 5.08, step 0.02, signs +-++; 143s
+   step 249 (accepted 250): (h, g, s) = (1, 8.7395, 0.22997), g*v = 49.46, max|x| = 5.09, step 0.02, signs +-++; 155s
+   step 274 (accepted 275): (h, g, s) = (1, 8.7514, 0.22966), g*v = 49.62, max|x| = 5.09, step 0.02, signs +-++; 169s
+   step 299 (accepted 300): (h, g, s) = (1, 8.7585, 0.22947), g*v = 49.72, max|x| = 5.1, step 0.02, signs +-++; 183s
+direction +1 done: 300 accepted steps, 183s
+direction -1: start signs {5: 1, 9: -1, 6: -1, 17: -1}
+   step 24 (accepted 25): (h, g, s) = (1, 5.9188, 0.41855), g*v = 21.27, max|x| = 6.61, step 0.02, signs +---; 197s
+   step 49 (accepted 50): (h, g, s) = (1, 5.8729, 0.42156), g*v = 20.9, max|x| = 6.62, step 0.02, signs +---; 211s
+   step 74 (accepted 75): (h, g, s) = (1, 5.8461, 0.42321), g*v = 20.69, max|x| = 6.62, step 0.02, signs +---; 226s
+   step 99 (accepted 100): (h, g, s) = (1, 5.8302, 0.42415), g*v = 20.56, max|x| = 6.62, step 0.02, signs +---; 240s
+   step 124 (accepted 125): (h, g, s) = (1, 5.8207, 0.4247), g*v = 20.49, max|x| = 6.62, step 0.02, signs +---; 254s
+   step 149 (accepted 150): (h, g, s) = (1, 5.815, 0.42503), g*v = 20.44, max|x| = 6.62, step 0.02, signs +---; 268s
+   step 174 (accepted 175): (h, g, s) = (1, 5.8107, 0.42527), g*v = 20.41, max|x| = 6.62, step 0.0392, signs +---; 282s
+   step 199 (accepted 200): (h, g, s) = (1, 5.8067, 0.42549), g*v = 20.37, max|x| = 6.62, step 0.2, signs +---; 295s
+   step 224 (accepted 225): (h, g, s) = (1, 5.8064, 0.42551), g*v = 20.37, max|x| = 6.62, step 0.2, signs +---; 307s
+   step 249 (accepted 250): (h, g, s) = (1, 5.8064, 0.42551), g*v = 20.37, max|x| = 6.62, step 0.2, signs +---; 317s
+   step 274 (accepted 275): (h, g, s) = (1, 5.8064, 0.42551), g*v = 20.37, max|x| = 6.62, step 0.2, signs +---; 326s
+   step 299 (accepted 300): (h, g, s) = (1, 5.8064, 0.42551), g*v = 20.37, max|x| = 6.62, step 0.2, signs +---; 334s
+direction -1 done: 300 accepted steps, 334s
+# done: 2 certified zeros of level 2; 2 in D_ell; 334s

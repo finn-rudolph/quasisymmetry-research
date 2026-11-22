@@ -1,4 +1,4 @@
-Last updated 2026-11-21 20:19 by M65 (Claude Fable 5.2)
+Last updated 2026-11-21 20:48 by M65 (Claude Fable 5.2)
 
 # M65 notes: (AX)(i) over the reals
 
@@ -18,3 +18,25 @@ l. 1415-1460.
 
 ## Log
 - 2026-11-21 20:19: started; nothing computed yet.
+- 2026-11-21 20:37: s1_scope_check.py: Q = diag(-v/2, -g/2), det Q = g v/4, near-axis dictionary (nu^2 = det Q, eta^4 = g/v),
+  Lemma H values at the crossing: ALL OK (runs/s1_scope_check.txt; exact, sympy).
+- 2026-11-21 20:37: s2_parity.py (runs/parity.txt): from the prior-art logs, a parity argument (hand) shows that each of the five
+  informative rows has a real zero on the real cover over a segment inside D_ell (chamber +++++++: (1,6,3/5),
+  (1,20,1/3), (1,6,1/10)); CLAIM (msolve boxes; degree constant on the chamber assumed).
+- 2026-11-21 20:37: m65_core.py (FastPoly: rigorous arb evaluation of CORE10 rows and partials, selftest against exact fmpq_mpoly
+  PASS; damped Newton; Krawczyk in ball arithmetic) and s3_search.py. First test (rows 8, free s, h=1, g=6, 8 starts
+  from the (1,6,1) fibre): 3 certified real zeros of core[8] = c F1 in D_ell (s = 0.60096, 0.70875, 0.41273), the
+  other four rows far from 0 there. 4-9 s per start.
+- (stopped, superseded) (2026-11-21 20:37): triple search rows 8,5,9 free h,g,s from the 55 real points of (1,6,1) -> runs/search_T859_from161.txt
+  (PID via ps; SW_TIMEOUT=1500). Next: pairs (rows 8,5 free g,s at h=1), other triples, quadruple sanity (must not converge).
+- LESSON: never pkill -f (killed my own shell once); kill by PID.
+- 2026-11-21 20:48: the triple search by Newton from fibre points does not converge (5 of 5 starts failed): replaced by a CHAIN
+  (s4_chain.py): level-1 zero -> follow the curve {stage 9, F_a = 0} over h = 1, watch the other rows -> pair zeros
+  -> free h, follow the curve of pair zeros, watch -> triple zeros. Level 2 done from runs/search_L1_r8.json[2]:
+  certified REAL PAIR zeros in D_ell: rows (8,17) at (1, 6.42297, 0.37501), rows (8,6) at (1, 6.79876, 0.33749)
+  (runs/chain_L2_from_r8_2.txt/.json; Krawczyk PASS). Level 3 RUNNING (2026-11-21 20:48): runs/chain_L3_from_8-17.txt, _8-6.txt.
+- 2026-11-21 20:48: m65_et.py + s5_et_probe.py (E_T(R) probe on M56's Q-model, read-only from swarm/M56/runs/qmodel.pkl): bordered
+  system H (y, null vector n, s) validated at M56's certified zero k22: quadratic Newton convergence, s* =
+  0.9746379668391487934119 (M56: ...879341), sigma = sin(v, Pi) = +0.200846 (M56: 0.2008). 1-2 s per continuation
+  step. RUNNING (2026-11-21 20:48): continuation in g from k22, both directions (runs/et_k22_up.txt, et_k22_dn.txt; tmax 2000 s
+  each). Then k34. Computing time used for the probe so far: ~1 min.

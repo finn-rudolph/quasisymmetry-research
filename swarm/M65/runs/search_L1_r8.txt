@@ -1,0 +1,5 @@
+# s3_search rows (8,) free ('s',) fixed {'h': '1', 'g': '6'} start fibre 1,6,1 (55 real points), prec 400; 2026-11-21 20:42
+start   2: zero at (h, g, s) = (1, 6, 0.600961421646), g*v = 26.4231 (ell), x = (-85.9402, 34552.1, 0.887008, 217.955, 47.977); Krawczyk PASS (max margin 1.1e-173); log10 rel size of core[8,5,9,6,17] = -1325 -4 -5 -5 -5; 24 its, 6s
+start   3: zero at (h, g, s) = (1, 6, 0.708751516242), g*v = 29.01 (ell), x = (186.491, 18277.8, 2.26346, 119.267, -175.997); Krawczyk PASS (max margin 3.1e-171); log10 rel size of core[8,5,9,6,17] = -1325 -6 -7 -7 -7; 12 its, 4s
+start   5: zero at (h, g, s) = (1, 6, 0.412729252158), g*v = 21.9055 (ell), x = (6.58258, -7.58799, 0.248265, 2.747, -6.2439); Krawczyk PASS (max margin 1.3e-171); log10 rel size of core[8,5,9,6,17] = -1326 -5 -6 -7 -7; 29 its, 7s
+# done: 3 certified distinct zeros, 3 in D_ell (g s != 0, g v > 0); 21s
