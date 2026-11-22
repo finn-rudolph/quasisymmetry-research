@@ -1,4 +1,4 @@
-# Last updated 2026-11-21 09:41 by X38 (Codex)
+# Last updated 2026-11-21 18:56 by X38 (Codex)
 """Read-only index audit through swarm/sw run X38; never invokes a git command."""
 from pathlib import Path
 import struct
@@ -25,7 +25,7 @@ paths=[]
 for f in Path('swarm/X38').rglob('*'):
     if not f.is_file() or 'work' in f.parts:continue
     if f.name=='record_check.txt':continue  # this output is created by this audit
-    if f.suffix in ('.md','.py','.sh','.txt'):paths.append(f.as_posix())
+    if f.suffix in ('.md','.py','.sh','.txt','.sing','.gz','.json'):paths.append(f.as_posix())
 missing=[p for p in paths if p not in tracked]
 oversize=[p for p in paths if Path(p).stat().st_size>2*1024*1024]
 print('INDEX VERSION',version,'X38 source/evidence files checked',len(paths))

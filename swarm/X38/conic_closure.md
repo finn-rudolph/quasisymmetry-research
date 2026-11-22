@@ -1,4 +1,4 @@
-Last updated 2026-11-21 18:07 by X38 (Codex)
+Last updated 2026-11-21 19:00 by X38 (Codex)
 
 # Conditional closure of the h=3 plane through its residual conic
 
@@ -57,7 +57,8 @@ are included in its domain.
 Fix one prime, and suppose the following four hypotheses are verified there:
 
 1. Each of the three recovered raw denominators D_A,D_B,D_C has a global
-   identity D_i=sum_j U_ij f_j in the nominal-stage11 core over the h=3 plane.
+   identity D_i=sum_j U_ij f_j in the nominal-stage11 core over the h=3 plane,
+   allowing the standard inverse row rho*(3gs)-1 among the generators.
 2. The exact stripping and residual classification of residual_theory.md hold:
    off g=0,6,-12,s=0, the common zero set of D_A,D_B,D_C consists of the2317
    points Qoff(g)=0,48gs=(g-24)(g+42).
@@ -74,6 +75,12 @@ forces D_i(g,s)=0. Hypothesis2 places its parameters on the guarded conic.
 The source reduction and rational substitution above map it to a zero of the
 system in4, after taking Kummer roots and setting z=H^(-1). The unit ideal
 has no zero, a contradiction. All parameter cases in g*s!=0 are covered. QED.
+
+For the inverse-row convention in hypothesis1, initially set rho=(3gs)^(-1).
+Under the conic map and z*H=1, it can equivalently be set to rho=16*t*z:
+3gs=3N and (3N)*(16tz)=H*z=1. Thus the plane certificate's inverse variable
+and the conic solver's inverse variable are compatible despite their different
+guard polynomials. No certificate identity needs to omit the inverse row.
 
 If the conic unit decision is at stage10 instead, the same conclusion follows
 by truncation in the last step. In neither case do the stage11 global

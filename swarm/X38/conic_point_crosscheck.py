@@ -1,4 +1,4 @@
-# Last updated 2026-11-21 18:10 by X38 (Codex, conic-route collaborator)
+# Last updated 2026-11-21 18:56 by X38 (Codex, conic-route collaborator)
 """Independent point certificate check; invoke only through swarm/sw run X38.
 
 No conic generator, qslib writer, or qslib runner is imported. Evaluate the
@@ -207,6 +207,7 @@ def main():
     for i,line in enumerate(lines):
         if not line.startswith('X38_CF '):continue
         index,coefficient,monomial=line[7:].split('|')
+        if not rows[int(index)-1]:continue
         c=int(coefficient)%args.prime
         bad=(c+1)%args.prime or 1
         assert bad!=c

@@ -1,4 +1,4 @@
-Last updated 2026-11-21 18:54 by X38 (Codex)
+Last updated 2026-11-21 19:04 by X38 (Codex)
 
 # X38 working notes — final authorized conic closure attempt
 
@@ -33,7 +33,8 @@ do not silently report the realtime value as CPU cost or infer a cause.
 P1 session69288 ended0. Independent point check still pending; no final plane
 status change untilP2 and that check.
 
-NEXT ACTIVE P2 run (start18:55, expected within31min monotonic, one6GB process):
+ACTIVE P2 run (start18:55, expected within31min monotonic, one6GB process,
+tool session78490; at19:04 weighted degree29, same profile asP1):
 SW_MEM_GB=6 SW_TIMEOUT=1860 swarm/sw run X38 swarm/X38/conic_final.py
 2147483629 --stage 11 --weights 4,2,6,4,10 --seconds 1800
 --prefix swarm/X38/work/conic11_heavy_2147483629
@@ -60,6 +61,14 @@ That independent writer directly specializes all52 original rows, verifies
 Singular lift cofactors by Python-integer multiplication and rejects a one-term
 cofactor fault. P1 sample is an actual residual point; P2 is g11 ontheconic.
 This is a second solver/writer sample check, still ONE original exporter chain.
+The unexecuted work/finalize_conic.py is ready to rewrite final result/notes/
+README, but asserts BOTH unit outcomes, compressed-input/output hashes and
+BOTH independent point identities plus fault rejections before any write.
+AfterP2 finishes copy its raw basis and solver log to runs/, gzip its input
+there (P1 already saved,1.604MB), then run point checks sequentially with
+--prefix swarm/X38/runs/conic_point_P and stdout runs/conic_point_P.txt.
+Only then execute the finalizer through swarm/sw. Audit/sync all new artifacts
+after reports are written. No fallback run needed if P2matchesP1.
 
 The previous continuation stopped after fully classifying residuals. The current
 findings, factor degrees and special-fibre table are in result.md; full proofs
