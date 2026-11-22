@@ -1,4 +1,4 @@
-Last updated 2026-11-22 00:09 by M65 (Claude Fable 5.2)
+Last updated 2026-11-22 00:17 by M65 (Claude Fable 5.2)
 
 # M65 notes: (AX)(i) over the reals
 
@@ -56,3 +56,15 @@ l. 1415-1460.
   their wall-clock limit after 58 / 44 steps (logs in runs/old/). s7 now limits CPU time. RELAUNCHED (2026-11-22 00:09): four
   arclength runs (k22 and k34, both directions, 1300 s CPU each): runs/etarc_k22_p.txt, _k22_m, _k34_p, _k34_m.
   Probe CPU time used before this launch: about 25 min; after these four: about 110 min -> then the probe STOPS.
+- 2026-11-22 00:17: **E_T(R) IS NOT EMPTY (CLAIM, one engine).** On the H_R curve through M56's zero k22 (h = 1), going down in
+  g, sigma changes sign near (g, s) = (2.99, 1.154); Newton on ET converged; after fixing a Jacobian bug in
+  m65_et.sys_ET (q depends on the parameters: dq/dg, dq/ds were missing; it had made Newton linear, rate 0.014, and
+  the first Krawczyk FAIL) the certificate PASSES: runs/etcert_ET1_k22.txt:
+  (h, g, s) = (1, 2.98762817159572731809..., 1.15386001185080222168...), g v = 10.7646 (D_ell), v = (-4.388, 7.836),
+  S v = 0, det C_JI != 0, Krawczyk margin 5e-143 (box radius 2^-500 relative, 3600 bits). So (R_A)(1, g, s) fails
+  over R at a real jet in D_ell; by the implicit function theorem (Jacobian invertible) E_T(R) is a real curve
+  through it. Start file runs/ET1_k22.json (copy of the first arc run's output, runs/old/etarc_k22_m_first.json).
+- 2026-11-22 00:17: other arcs: k22_p ran to s -> 0 at g = 20.16 without a sign change of sigma (323 steps); k34_p, k34_m running.
+  RUNNING: msolve fibre at (1, 3, 23/20) (runs/fib_1_3_23o20.boxes.txt) to transport the E_T jet to CORE10
+  (nr2 = q/2, ni2 = -r/2) and evaluate the five stage-10 rows there (stage 10 must exclude it).
+  Probe CPU so far: about 45 min.

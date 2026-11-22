@@ -176,7 +176,9 @@ class Model:
             M26, M27 = e['M'][r][26], e['M'][r][27]
             row = [e['G'][r][i] + (M26 - M27) * e['dq'][i] for i in self.U]
             row += [e['M'][r][c] for c in range(26)]
-            row += [e['G'][r][ig] + M27 * s, e['G'][r][is_] + M26 * (4 * h) + M27 * (g - 4 * h)]
+            dqg, dqs = e['dq'][ig], e['dq'][is_]          # q depends on the parameters too
+            row += [e['G'][r][ig] + M27 * s + (M26 - M27) * dqg,
+                    e['G'][r][is_] + M26 * (4 * h) + M27 * (g - 4 * h) + (M26 - M27) * dqs]
             J.append(row)
         return R, J, dict(q=q, v=(vP, vu))
 
