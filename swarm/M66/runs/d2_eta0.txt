@@ -1,0 +1,6 @@
+generic 2-jet, random 3-jet                    fibre  9, filtration (z^>=1,2,3,4) [7, 4, 2, 0], coker 14
+eta = 0, random 3-jet                          fibre 11, filtration (z^>=1,2,3,4) [7, 4, 2, 0], coker 14
+eta = 0, c_k = 0 (t6 = t7 = 0)                 fibre 11, filtration (z^>=1,2,3,4) [7, 4, 2, 0], coker 14
+eta = 0, t7 = 0                                fibre 11, filtration (z^>=1,2,3,4) [7, 4, 2, 0], coker 14
+eta = 0, t6 = 0                                fibre 11, filtration (z^>=1,2,3,4) [7, 4, 2, 0], coker 14
+generic 2-jet, c_k = 0 (control)               fibre  9, filtration (z^>=1,2,3,4) [7, 4, 2, 0], coker 14

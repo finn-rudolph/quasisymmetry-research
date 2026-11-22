@@ -1,4 +1,4 @@
-Last updated 2026-11-22 01:41 by M66 (Claude Fable 5.2)
+Last updated 2026-11-22 01:54 by M66 (Claude Fable 5.2)
 
 # M66 NOTES (lane memory)
 
@@ -92,6 +92,24 @@ K(c) = kk(Re(c zeta^(n-1))) + stream compensation, X(c) = g(Re(nu c zeta^(n-1)))
    exp(a x~) has a hypothesis (A^a_L) without invariant jets (A_a = a g s E there); for arcs "no curve of stage-10
    jets" suffices (Prop. Z).
 14. result.md written (first full version, 2026-11-22 01:41).
+
+15. (CORRECTION of item 13, 2026-11-22 01:54) The odd weight for G* and "(AXG'_10) does not contain (AX)(i)" are in the record
+   (referee_round3 M37 item (c), M36 "Meaning", M32 Remark 2); result.md Sec. 6 now cites them; new there is only the
+   link to the prolongation tower (Corollary R1) and the case table.
+16. (numerical, float64, M36's tools; `b1_pitchfork.py`, `runs/b1_K5_d1.txt`, `runs/b1_graded_K5_d1.txt`) PITCHFORK at
+   a real point of H. Walk inside Y_inv from M36's invariant jet symtype[5] along (dT, du12, du21) =
+   (0.364, 0.864, 0.348): the 12th smallest singular value of the scaled odd block dips to 3e-15 (13th: 4e-8) at
+   (T, u12, u21) = (-0.72450, 0.19631, -0.45398), s2 = -0.129, W0 = 2.11: a real point of H. From y_H + t n with P
+   pinned, Gauss-Newton converges (residual 9e-13) to real NON-invariant stage-9 jets, odd part of the 6-jet
+   proportional to t (0.0155, 0.050, 0.225 at t = 3e-3, 1e-2, 3e-2), nullity 26 (gap 1e6), parameter rank 3: the
+   signature of Y'. t -> -t gives the half-turn image. On the branch the odd-type functionals are O(t)
+   ([Z^6] = 3.4e-7, 1.3e-6, 2.1e-6, sign flips with t), the invariant-type ones O(1), as Lyapunov-Schmidt predicts;
+   at the H point itself [Z^6] = 0 exactly and r_1 = 1.5e-2 (this real invariant jet on H does not extend).
+17. (`b2_descend.py`: DEAD as a tool) steepest descent of the odd part along Y' stalls (2 of 2 samples of M36); only
+   its endgame (pin P, shrink) works. Replaced by `b3_homotopy.py`: (P, u11) -> s (P, u11), s -> 0, Gauss-Newton with
+   both pinned; control from the branch point: odd part = 0.069 s down to s = 9e-8, lands on H. Batch over M36's 21
+   real jets of Y' running: `b3_batch.sh` -> `runs/b3_batch.txt`.
+   PITFALL met: `pkill -f <pattern>` killed my own shell (K31); kill by PID.
 
 ## Plan
 

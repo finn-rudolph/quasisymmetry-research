@@ -38,15 +38,18 @@ a referee. Jets are not fields.
   lambda, nu, mu, eta - sigma, 5 eta + 4 sigma = 0); only the fibre grows (10 on W0 = 0, 11 on eta = 0) and the
   filtration changes on S = 0. Over R the rank structure can change only on S = 0, eta = 0, W0 = 0; over C on the
   hypersurfaces u11^2 + s2^2 = 0 and P^2 + h^2 = 0 (guards for any exact run).
-- **E. What Theorem G / G* need.** (i) Theorem G rests on (AXG'_L), not on (AXG_L): its hypothesis says nothing about
-  jets over symmetric-type 2-jets, so **it does not contain (AX)(i)**; (AXG_10) = (AX)(i) and (a statement on
-  non-invariant jets over symmetric-type 2-jets) and (AXG'_10). (ii) New remark: Theorem G* with the weight
-  w = exp(a x~), x~ = (P + s1)/kappa, a != 0, has a finite hypothesis (A^a_L) that **contains no invariant jet**
-  (on invariant jets its defining function equals a g s E != 0); the referee's objection to (A*_L) is an artefact of
-  w = 1. (iii) For arcs, emptiness is not needed: Theorem G follows if the real stage-10 jets with strain off the
-  symmetric type form a set without curves (hand proof). (iv) No reduction of the non-invariant part to a small
-  statement was found: it is 14 named functions on real 3-folds (2-folds for G*) that have no exact description;
-  near the invariant family it is implied by closedness alone.
+- **E. What Theorem G / G* need.** The brief's premise "(AXG_10) and (A*_10) contain (AX)(i), so nothing decides the
+  general statements without it" holds for these two statements but not for the theorems: the record already has
+  (M32 Remark 2; referee_round3, M32, M36 and M37 (c)) that Theorem G rests on (AXG'_L), whose restriction to
+  invariant jets is empty, and that G* with a weight odd under the half-turn has no invariant jet in its hypothesis.
+  Sec. 6 states this as a case table (K33) with the directions of the implications: (AXG_10) = (AX)(i) and (a
+  statement on non-invariant jets over symmetric-type 2-jets) and (AXG'_10); **Theorem G / G* need only the last
+  one (resp. its part on a pencil of surfaces), and (AX)(i) is logically independent of it.** What this lane adds:
+  by Corollary R1, M37's tangency formulation (T.2 / T.4) IS the stage tower (the set where xi is tangent to N_L is
+  N_(L+1)), so "curves tangent to v" and "stage L+1, L+2, ..." are the same finite statements; for arcs it suffices
+  that the real stage-10 jets with strain off the symmetric type contain no curve (Prop. Z). No reduction of the
+  non-invariant part to a small statement was found: it is 14 named functions on real 3-folds (2-folds for G*)
+  that have no exact description; near the invariant family it is implied by closedness alone.
 
 ## 1. Setting and conventions
 
@@ -317,37 +320,36 @@ Real stage-10 jets at an axis-type point with W0 != 0 and S(0) != 0, by type of 
 (AXG_10) = I and II and III and IV. (AXG'_10) = III and IV. Directions: Theorem G <= (AXG'_L) (M32, ACCEPTED);
 (AXG_L) => (AXG'_L); (AX)(i) and (AXG'_10) are logically independent statements about disjoint sets of jets.
 
-### 6.2 Theorem G does not contain (AX)(i)
+### 6.2 Theorem G does not contain (AX)(i) (from the record; restated because the brief and K5 speak of (AXG_10))
 
 M32 proved Theorem G from (AXG'_L): jets with strain whose 2-jet is of symmetric type are allowed, and Corollary 4
-removes them along an arc. M36 proposed (AXG_10) as the "natural replacement" after refuting (AXG'_9), and the
-later record (K5, the brief of this lane) speaks of (AXG_10) and concludes that the general statements contain
-(AX)(i). They do not have to: **the hypothesis Theorem G needs at stage 10 is (AXG'_10), whose restriction to
-invariant jets is empty.** (M32 Remark 2 already says that (AXG'_L) would replace (AX) altogether.) So there are two
-independent finite routes to "no closed elliptic axis" in the stellarator-symmetric case: (AX) at the crossing
-(three parameters, exact algebra, walled), and (AXG'_10) on the non-invariant components (no exact description).
+removes them along an arc ("obtained pointwise at every point of an arc where S != 0 and then differentiated",
+referee_round3 M32). M36 proposed (AXG_10) as the "natural replacement" after refuting (AXG'_9); the referee of M36
+keeps both ("(AXG'_10) and (AXG_10) are open", "M32's Remark 2 ((AXG') replacing (AX)) now needs L >= 10"). So
+**the hypothesis Theorem G needs at stage 10 is (AXG'_10), whose restriction to invariant jets is empty**: there are
+two independent finite routes to "no closed elliptic axis" in the stellarator-symmetric case, (AX) at the crossing
+(three parameters, an exact model, walled: K63) and (AXG'_10) on the non-invariant components (no exact model:
+TS10e). The sentence of the brief, "no general-jet structure decides (AXG_10) without (AX)(i)", is true and
+beside the point for Theorem G.
 
-### 6.3 Theorem G* with an odd weight needs no invariant jet (new remark; hand proof from M37 Sec. 4)
+### 6.3 Theorem G* with an odd weight (referee_round3 M37, item (c); here with the structure)
 
-M37 Remark G*.1: for any positive scaling-invariant function w of the 2-jet, Theorem G* holds with A replaced by
-A_w := kappa^2 D(w E / kappa^2)/w. Take w = exp(a x~), x~ = (P + s1)/kappa = Q_nb/kappa (the off-diagonal entry of
-Hess_perp psi in the Frenet frame over the curvature; odd under the half-turn), a real. In normal form
+The referee of M37: (A*_L) with w = 1 contains (AX)(i) (A = 0 on invariant jets), but G*.1 with the weight
+w = exp(a x~), x~ = (P + s1)/kappa (odd under the half-turn), escapes it. In the coordinates of engine G1
+(normal form, `runs/a8_phi0.txt`):
 
     A_a = A + a x~' E,    x~' = s2 W0 / 2 + u11 (P + u11)   (M37 H.5),    E = 2 |sigma|^2,
     A = 8 Re(sigma c_k) + 8 u11 Re(conj(eta) sigma) + 4 u11 |sigma|^2          (c_k = t6 - i t7, the level-3 kk coordinate).
 
-**(A^a_L)**: there is no real stage-L jet at an axis-type point with W0 != 0, S != 0 and A_a = 0.
-**Proposition W.** (a) (A^a_L) for one a and one L implies the conclusion of Theorem G* (M37's proof with w). (b) On a
-half-turn-invariant jet A = 0 and x~' = g s, so A_a = 2 a g s^3 != 0 for a g s != 0: for a != 0 the statement
-(A^a_L) contains no invariant jet. (c) In an actual stellarator-symmetric field the maximum of exp(a x~) E / kappa^2 on
-a closed axis with W != 0 is never at a crossing point (there the derivative is a g s times the value).
-So for closed axes the finite hypothesis can be chosen to avoid (AX)(i) and to live on a 2-dimensional subset of
-Y': {A_a = 0}, a pencil of surfaces indexed by a (one linear condition on the hyperbolic acceleration z''), with
-14 functions on it. The referee's remark "(A*_L) contains (AX)(i)" concerns w = 1 only.
-Check of (b): A and x~' above are read from engine G1's 3-jet (`runs/a8_phi0.txt`); at invariant jets u11 = P = 0
-and the odd coordinate t7 = 0.
+**(A^a_L)**: there is no real stage-L jet at an axis-type point with W0 != 0, S != 0 and A_a = 0. It implies the
+conclusion of Theorem G* (M37's proof with w); on a half-turn-invariant jet A = 0 and x~' = g s, so
+A_a = 2 a g s^3 != 0: no invariant jet satisfies the hypothesis; in an actual stellarator-symmetric field the maximum
+of exp(a x~) E / kappa^2 is never at a crossing. The set concerned is {A_a = 0} in Y': for each 2-jet one affine
+condition on the hyperbolic acceleration (c_k); a pencil of 2-folds indexed by a, with the 14 functions on it. The
+referee measured a* = -A/(x~' E) between -3.0e3 and 1.8e3 on 44 jets of Y': no a makes the stage-9 statement true;
+at stage 10 the count is 14 functions on a 2-fold.
 
-### 6.4 For arcs emptiness is not needed (hand proof)
+### 6.4 Curves, not points (M37 T.2 made exact by Corollary R1)
 
 **Proposition Z.** Let E_L be the set of real stage-L jets at axis-type points with W0 != 0, S != 0 and
 (P, u11) != (0, 0). If E_L contains no real-analytic curve along which the 2-jet moves (for instance if it is
@@ -355,9 +357,12 @@ finite, or totally disconnected), the conclusion of Theorem G holds.
 Proof. Let S != 0 on an arc I of an axis with W != 0. The normal-form jets y(l) are stage-L jets, real-analytic in
 l, with 2-jet velocity v(y(l)) != 0 (M37: v = 0 forces S = 0). If (P, u11) != 0 somewhere on I, an open sub-arc gives
 a curve in E_L along which the 2-jet moves: excluded. So P = u11 = 0 on I and M32's Corollary 4 gives S = 0.  QED
-So an isolated real stage-10 jet with strain is fatal for the crossing statement (AX)(i) but harmless for the arc
-statement; by Corollary R1 a curve inside E_10 tangent to xi consists of stage-11 jets, and so on up the tower.
-Expected dimension of E_10 on a 3-fold: -11.
+This is M37's T.2 with the symmetric-type exception. What Corollary R1 adds: the curve of jets of an actual axis has
+velocity xi(y) modulo the fibre, and {y in N_L : xi(y) tangent to N_L} = N_(L+1). So T.4's iteration C_1, C_2, ...
+with the whole re-centring vector is the stage tower itself; M37's C_1 (2-jet tangency only, a curve on Y') contains
+the stage-10 set, and "no curve in E_L tangent to xi" is the statement "E_(L+1) has no such curve", and so on.
+Consequences: an isolated real stage-10 jet with strain is fatal for the crossing statement (AX)(i) but harmless
+for the arc statement; the expected dimension of E_10 on a 3-fold is -11.
 
 ### 6.5 Answers to the brief's questions
 
@@ -398,10 +403,11 @@ Expected dimension of E_10 on a 3-fold: -11.
 3. (exact) The z-exponent is the order of the axis derivative; the obstruction space of stage L is graded by it, and
    the odd sector contains the pure towers xi^c C_k with constant coefficients, which do not exist on invariant jets
    below [x z^5].
-4. (hand proof) Theorem G and Theorem G* do not depend on the bottleneck of Theorem 1. Their finite inputs can be
-   stated on non-invariant jets only ((AXG'_10); (A^a_10)), and for arcs zero-dimensionality suffices. The brief's
-   expectation "the same bottleneck and nothing else" is wrong in the other direction: a different statement, on a
-   set without exact description.
+4. (from the record, restated; Sec. 6) Theorem G and Theorem G* do not depend on the bottleneck of Theorem 1: their
+   finite inputs can be stated on non-invariant jets only ((AXG'_10); (A^a_10)), and for arcs it is curves of jets
+   that must be excluded, not points. The brief's expectation "the same bottleneck and nothing else" is wrong in the
+   other direction: a different statement, on a set without exact description. New here: that statement is the
+   prolongation tower of Corollary R1 with 14 explicit functions per step.
 5. (numerical + two certified points) On Y' stage 10 fails in every graded piece; nothing vanishes there that the
    count does not force to vanish.
 6. (heuristic) The general route is robust against isolated coincidences (Prop. Z) where the crossing route is not;
@@ -410,11 +416,11 @@ Expected dimension of E_10 on a 3-fold: -11.
 ## 9. New ideas, and observations not explained
 
 Ideas:
-- **J1. Use (AXG'_10) / Prop. Z, not (AXG_10).** Record in the fact graph that Theorem G's input at stage 10 is
-  (AXG'_10) and that it is independent of (AX)(i); K5 and the attempts ledger speak of (AXG_10).
-- **J2. (A^a_L) with the odd weight** (6.3). First test: on M36's samples the function rho = -A/(x~' E); a value of a
-  outside the range of rho on a compact piece makes that piece irrelevant for G*. Combine with the second-order
-  condition at the maximum.
+- **J1. Use (AXG'_10) / Prop. Z, not (AXG_10)**, in briefs, K5 and the attempts ledger (the fact graph is right:
+  6493f896 rests on 1da07e86); note there that (AXG'_10) is independent of (AX)(i).
+- **J2. (A^a_10) as the target of certified numerics** (the referee's odd weight): a 2-fold instead of a 3-fold,
+  and a free parameter a; with the second-order condition at the maximum. Stage 9 cannot decide it (the referee's
+  range of a*).
 - **J3. The Phi_0 tower as a chart-free filter.** t_k = [z^k] Phi_k, k = 4, 5, 6 are polynomials in the jet (no
   pivots, no fibre): three explicit functions whose common zero set on the stage-7 jets contains every non-invariant
   stage-10 jet. With [x z^5], [y z^5], [x^a y^b z^4] (five more at stage 10, three at stage 9) this is a
@@ -442,8 +448,8 @@ Not explained:
 
 ## 10. Suggested next routes; uses of the tools
 
-1. Referee: Prop. R / Corollary R1 (short), the columns (two engines), Sec. 4.2 (a 12 s certificate), Props. W, Z
-   (short hand proofs). Then facts: the general re-centring identity; the fibre image at general jets, L = 9..11;
+1. Referee: Prop. R / Corollary R1 (short), the columns (two engines), Sec. 4.2 (a 12 s certificate), Prop. Z
+   (short). Then facts: the general re-centring identity; the fibre image at general jets, L = 9..11;
    non-extension of M36's two certified jets (exact); a note at 6493f896 / 2d14d9a0 / d9e8e3c6 on (AXG'_10) and on
    (A^a_L).
 2. A lane on the non-invariant real components: the pitchfork at M56's / M65's points of H (is Y' the branch?),
