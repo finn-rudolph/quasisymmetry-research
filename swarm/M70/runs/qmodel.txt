@@ -1,0 +1,5 @@
+16 primes built (65s)
+Q-model: 28 even conditions (14443 terms), 521 odd entries (34306 terms), extras ['u0_101', 'u0_110', 'u1_002', 'u1_011', 'u1_020', 'u1_200', 'u2_020', 'u2_200']; largest coefficient 6 digits; primes in denominators [2, 3, 5]; check prime 67108661 passed; 66s
+canonical sha256 of the Q-model: 88ab5152bf3c220a86180645d66bbb375395a7b6a949ec60c1809645600eafc1
+M56's stored Q-model (swarm/M56/runs/qmodel.pkl) equal to this one, entry by entry: True
+  its canonical sha256: 88ab5152bf3c220a86180645d66bbb375395a7b6a949ec60c1809645600eafc1

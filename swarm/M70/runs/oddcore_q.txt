@@ -1,0 +1,35 @@
+odd matrix: 28 rows x 32 columns, 34306 terms; row scales (lcm of denominators) [1, 2, 4, 8, 16, 24, 32, 48, 96, 192, 384, 1920]
+  pivot  1: row  0 col o3_1  4 * h^0 g^0 s^0; monomial contents removed (h,g,s exps): [(0, 0, 0)]; largest remaining row 3638 terms (0s)
+  pivot  2: row  1 col o4_1  -4 * h^0 g^0 s^0; monomial contents removed (h,g,s exps): [(0, 0, 0)]; largest remaining row 4797 terms (0s)
+  pivot  3: row  5 col o4_3  48 * h^1 g^0 s^0; monomial contents removed (h,g,s exps): [(0, 0, 0)]; largest remaining row 8151 terms (0s)
+  pivot  4: row  4 col o4_0  384 * h^1 g^0 s^1; monomial contents removed (h,g,s exps): [(1, 0, 0)]; largest remaining row 13778 terms (1s)
+  pivot  5: row  3 col o5_1  -96 * h^1 g^0 s^1; monomial contents removed (h,g,s exps): [(1, 0, 1)]; largest remaining row 18543 terms (1s)
+  pivot  6: row  2 col o5_2  24 * h^1 g^0 s^1; monomial contents removed (h,g,s exps): [(1, 0, 1)]; largest remaining row 18530 terms (2s)
+  pivot  7: row  9 col o5_4  384 * h^2 g^0 s^1; monomial contents removed (h,g,s exps): [(1, 0, 1)]; largest remaining row 24253 terms (2s)
+  pivot  8: row  8 col o5_0  -3072 * h^2 g^0 s^2; monomial contents removed (h,g,s exps): [(2, 0, 1), (2, 0, 2), (3, 0, 2)]; largest remaining row 35989 terms (3s)
+  pivot  9: row  6 col o6_1  1536 * h^2 g^0 s^2; monomial contents removed (h,g,s exps): [(2, 0, 2)]; largest remaining row 40328 terms (4s)
+  pivot 10: row 13 col o6_4  -61440 * h^3 g^0 s^2; monomial contents removed (h,g,s exps): [(2, 0, 2)]; largest remaining row 50890 terms (5s)
+  pivot 11: row  7 col o6_2  -1536 * h^3 g^0 s^2; monomial contents removed (h,g,s exps): [(3, 0, 2), (4, 0, 2), (4, 0, 3)]; largest remaining row 50856 terms (6s)
+  pivot 12: row 17 col o5_3  1536 * h^3 g^0 s^1; monomial contents removed (h,g,s exps): [(2, 0, 1), (3, 0, 1)]; largest remaining row 83632 terms (8s)
+  pivot 13: row 15 col o6_0  1474560 * h^4 g^0 s^3; monomial contents removed (h,g,s exps): [(4, 0, 2), (4, 0, 3), (5, 0, 3)]; largest remaining row 107812 terms (11s)
+  pivot 14: row 11 col o7_3  18432 * h^4 g^0 s^3; monomial contents removed (h,g,s exps): [(4, 0, 3)]; largest remaining row 119481 terms (13s)
+  pivot 15: row 26 col o6_3  -491520 * h^5 g^0 s^2; monomial contents removed (h,g,s exps): [(4, 0, 2)]; largest remaining row 135838 terms (15s)
+  pivot 16: row 25 col o7_5  -1966080 * h^6 g^0 s^3; monomial contents removed (h,g,s exps): [(5, 0, 3)]; largest remaining row 155038 terms (18s)
+  pivot 17: row 14 col o7_1  -2949120 * h^6 g^0 s^3; monomial contents removed (h,g,s exps): [(6, 0, 3)]; largest remaining row 155351 terms (20s)
+  pivot 18: row 10 col o7_2  245760 * h^6 g^0 s^3; monomial contents removed (h,g,s exps): [(6, 0, 3), (8, 0, 4)]; largest remaining row 155339 terms (21s)
+  pivot 19: row 24 col o7_0  -23592960 * h^6 g^0 s^4; monomial contents removed (h,g,s exps): [(6, 0, 3), (7, 0, 4)]; largest remaining row 174319 terms (23s)
+  pivot 20: row 23 col o8_3  3932160 * h^6 g^0 s^4; monomial contents removed (h,g,s exps): [(6, 0, 4)]; largest remaining row 174242 terms (24s)
+  pivot 21: row 20 col o8_2  1179648 * h^6 g^0 s^4; monomial contents removed (h,g,s exps): [(6, 0, 4)]; largest remaining row 174390 terms (24s)
+  pivot 22: row 19 col o8_1  11796480 * h^6 g^0 s^4; monomial contents removed (h,g,s exps): []; largest remaining row 74049 terms (24s)
+pivots: 22; rows without pivot (stage): [(12, 8), (16, 8), (18, 8), (21, 9), (22, 9), (27, 9)]; C columns without pivot: ['o3_0', 'o3_2', 'o3_3', 'o4_2', 'o7_4', 'o8_0', 'o8_4', 'o8_5']; of these identically zero on those rows: ['o7_4', 'o8_0', 'o8_4', 'o8_5']
+odd core N: rows [12, 16, 18, 21, 22, 27], columns ['o3_0', 'o3_2', 'o3_3', 'o4_2', 'Pp', 'q11']
+  row 12 (stage 8): 1194/12/13/27b  1648/12/14/28b  2848/13/14/30b  154/10/9/25b  4329/14/18/31b  4693/14/18/31b
+  row 16 (stage 8): 387/9/10/21b  532/9/12/22b  960/10/12/24b  41/7/5/19b  1553/11/14/25b  1603/11/17/25b
+  row 18 (stage 8): 74/6/7/13b  96/6/7/14b  226/7/12/16b  5/4/1/11b  391/8/12/17b  384/8/14/17b
+  row 21 (stage 9): 6580/17/19/41b  8644/17/20/41b  14082/18/20/44b  1562/15/14/39b  20650/19/24/45b  22531/19/24/45b
+  row 22 (stage 9): 2756/14/15/35b  3649/14/17/36b  6071/15/18/39b  537/12/12/33b  9157/16/20/40b  9850/16/23/39b
+  row 27 (stage 9): 1437/13/13/29b  1898/13/14/30b  3295/14/17/32b  196/11/9/27b  5088/15/18/33b  5463/15/20/33b
+jet variables in N: ['e3_0', 'e3_1', 'e3_2', 'e3_3', 'e4_0', 'e4_1', 'e4_2', 'e4_3', 'e4_4', 'e5_0', 'e5_1', 'e5_2', 'e5_3', 'e5_4', 'e6_0', 'e6_1', 'e6_2', 'e6_3', 'e6_4', 'e6_5', 'e7_2', 'e7_3', 'e7_4', 'e7_5']
+free coordinates (K45) in N before any even substitution: ['e7_4']
+total 28.0s
+[sw] 11 min since your last sync: update swarm/M70/NOTES.md, then run  swarm/sw sync M70 <TAG> "..."
