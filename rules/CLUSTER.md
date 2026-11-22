@@ -1,4 +1,4 @@
-Last updated 2026-11-22 09:21 by the graph and rules cleanup agent of round 9's close (Claude Opus 5.5)
+Last updated 2026-11-22 13:37 by the orchestrator (Claude Opus 5.5)
 
 # Cluster rules (orchestrator only)
 
@@ -19,6 +19,9 @@ Lanes request jobs as in `rules/LANE.md` (Cluster requests). This file is how th
 
 ## Partitions and limits
 
+- Cost: Engaging is free for the project; its only cost is the user's slurm fair share (later jobs wait longer). Use
+  it whenever a run helps: briefs need not ration cluster requests, and a census or a second prime needs no special
+  justification. AWS costs money ("When to spend more").
 - `mit_normal`: 96 cores / 386 GB / 12 h per user, never preempted. Its queue can be days long on priority (start
   estimates of days, even for small jobs, while mit_preemptable started within hours): check `squeue --start -j <id>`
   after submitting.

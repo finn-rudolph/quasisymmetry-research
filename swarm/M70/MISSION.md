@@ -171,7 +171,8 @@ a census of E_T adds no evidence for (i)); stage-10 plane campaigns without E_T 
 
 ## Limits and stop criterion
 
-- At most one cluster request, only after item 2's local formulations are measured (Gate). Write only inside
+- Cluster requests as the work needs them (the cluster is free; the user, 22 Nov), each well-formed: measure the
+  local formulations of item 2 first (Gate), so that a request names a formulation that is known to start. Write only inside
   `swarm/M70/`; logs `.txt`, nothing over 2 MB.
 - Stop when item 1 is done and items 2-4 are taken as far as they go, or when your context is nearly used. Then write
   `result.md` and sync with a final line.

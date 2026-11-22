@@ -1,4 +1,4 @@
-Last updated 2026-11-22 13:31 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-22 13:37 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -29,8 +29,8 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
   restart it after every notification while jobs run.
 - Round 10 (understanding first, aimed at (i) on Z): prior-art checks M68, M69, X41 done, none launched (M68: monodromy
   S_536, Z's container is pi(E_T); M69: conic an artefact; X41: local only, re-aimed brief kept). Running: lane M70
-  (E_T as the container of (i)'s failure set; Opus max, cores 4-7; launched 12:45). The user allowed ONE cluster
-  request at its gate: only if E_T on a line works locally and the plane does not fit in 6 GB. Running: lane M71
+  (E_T as the container of (i)'s failure set; Opus max, cores 4-7; launched 12:45). Cluster requests as it needs them
+  (the cluster is free, only the user's fair share shrinks: `rules/CLUSTER.md`, the user, 22 Nov). Running: lane M71
   (trust base: M25 read where Theorem 1 uses it; Opus max, cores 8-11; narrower scope plus Fact E in full (M35 not in
   scope); its referee splits 7a77245e into the part Theorem 1 uses and the rest (the user, 22 Nov). After M61/IIA10W answers: propose the
   (ii-a) first target over Q (K67 lift of chart L = 0, and chart AN if M61 gives [1]) to the user (agreed to decide
