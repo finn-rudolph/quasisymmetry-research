@@ -1,0 +1,880 @@
+{
+  "updated": "2026-11-22 17:04 by X41 (Codex)",
+  "model": "full",
+  "smoke": null,
+  "source": "swarm/X41/runs/scaled_affine11.json.gz",
+  "source_sha256": "49899f562e5a5cb3d22c0538e832bd98d54cc6bd43f2cb3d5130797e1f71663e",
+  "frozen_helper_sha256": "254a26ee9bf2e9615bbfa757b63c09dc3615f45da15c7ee3b3cfcab8d0264541",
+  "driver_sha256": "b09ddb83c24b5b4e03ee4e527291d77a8c3bd7e3cebecae74b42b3eebf2c917c",
+  "variables": [
+    "S",
+    "R2",
+    "R3",
+    "A",
+    "B",
+    "z",
+    "invz"
+  ],
+  "parameter_field": "Q(r)",
+  "order": "dp",
+  "input_rows": 45,
+  "row_labels": [
+    [
+      [
+        9,
+        "T[0,2,3]"
+      ],
+      [
+        9,
+        "D[0,3,2]"
+      ]
+    ],
+    [
+      [
+        9,
+        "T[2,0,3]"
+      ],
+      [
+        9,
+        "D[2,1,2]"
+      ]
+    ],
+    [
+      [
+        9,
+        "T[2,3,0]"
+      ],
+      [
+        10,
+        "D[1,5,0]"
+      ],
+      [
+        11,
+        "D[0,7,0]"
+      ]
+    ],
+    [
+      [
+        9,
+        "T[4,1,0]"
+      ],
+      [
+        10,
+        "D[5,1,0]"
+      ]
+    ],
+    [
+      [
+        9,
+        "D[0,0,5]"
+      ]
+    ],
+    [
+      [
+        10,
+        "T[1,0,5]"
+      ]
+    ],
+    [
+      [
+        10,
+        "T[1,2,3]"
+      ]
+    ],
+    [
+      [
+        10,
+        "T[3,0,3]"
+      ]
+    ],
+    [
+      [
+        10,
+        "T[3,2,1]"
+      ]
+    ],
+    [
+      [
+        10,
+        "T[3,3,0]"
+      ]
+    ],
+    [
+      [
+        10,
+        "T[5,1,0]"
+      ]
+    ],
+    [
+      [
+        10,
+        "D[1,2,3]"
+      ]
+    ],
+    [
+      [
+        10,
+        "D[1,3,2]"
+      ]
+    ],
+    [
+      [
+        10,
+        "D[1,4,1]"
+      ]
+    ],
+    [
+      [
+        10,
+        "D[3,0,3]"
+      ]
+    ],
+    [
+      [
+        10,
+        "D[3,1,2]"
+      ]
+    ],
+    [
+      [
+        10,
+        "D[3,2,1]"
+      ]
+    ],
+    [
+      [
+        11,
+        "T[0,0,7]"
+      ]
+    ],
+    [
+      [
+        11,
+        "T[0,4,3]"
+      ]
+    ],
+    [
+      [
+        11,
+        "T[2,0,5]"
+      ]
+    ],
+    [
+      [
+        11,
+        "T[2,1,4]"
+      ]
+    ],
+    [
+      [
+        11,
+        "T[2,2,3]"
+      ]
+    ],
+    [
+      [
+        11,
+        "T[2,3,2]"
+      ]
+    ],
+    [
+      [
+        11,
+        "T[2,5,0]"
+      ]
+    ],
+    [
+      [
+        11,
+        "T[4,0,3]"
+      ]
+    ],
+    [
+      [
+        11,
+        "T[4,1,2]"
+      ]
+    ],
+    [
+      [
+        11,
+        "T[4,2,1]"
+      ]
+    ],
+    [
+      [
+        11,
+        "T[4,3,0]"
+      ]
+    ],
+    [
+      [
+        11,
+        "T[6,1,0]"
+      ]
+    ],
+    [
+      [
+        11,
+        "D[0,0,7]"
+      ]
+    ],
+    [
+      [
+        11,
+        "D[0,1,6]"
+      ]
+    ],
+    [
+      [
+        11,
+        "D[0,2,5]"
+      ]
+    ],
+    [
+      [
+        11,
+        "D[0,3,4]"
+      ]
+    ],
+    [
+      [
+        11,
+        "D[0,4,3]"
+      ]
+    ],
+    [
+      [
+        11,
+        "D[0,5,2]"
+      ]
+    ],
+    [
+      [
+        11,
+        "D[0,6,1]"
+      ]
+    ],
+    [
+      [
+        11,
+        "D[2,3,2]"
+      ]
+    ],
+    [
+      [
+        11,
+        "D[2,4,1]"
+      ]
+    ],
+    [
+      [
+        11,
+        "D[2,5,0]"
+      ]
+    ],
+    [
+      [
+        11,
+        "D[4,1,2]"
+      ]
+    ],
+    [
+      [
+        11,
+        "D[4,2,1]"
+      ]
+    ],
+    [
+      [
+        11,
+        "D[4,3,0]"
+      ]
+    ],
+    [
+      [
+        11,
+        "D[6,0,1]"
+      ]
+    ],
+    [
+      [
+        11,
+        "D[6,1,0]"
+      ]
+    ],
+    [
+      [
+        "guard",
+        "z_inverse"
+      ]
+    ]
+  ],
+  "source_chart": "h!=0; r=g/h,z=1/h^2,S=vs1/h^2,R2=vr2/h,R3=vr3/h^3,A=a2/h^3,B=a3/h^5",
+  "source_guard": "r^5*z + 14*r^4*z - 96*r^3*z - 896*r^2*z + 2048*r*z",
+  "scaled_source_guards": [
+    {
+      "original": "-1/1472*h0^7*g0^3 - 1/11776*h0^6*g0^4",
+      "h_power": 10,
+      "scaled": "-1/11776*r^4 - 1/1472*r^3"
+    },
+    {
+      "original": "-1/23552*h0^11*g0^5 - 1/188416*h0^10*g0^6",
+      "h_power": 16,
+      "scaled": "-1/188416*r^6 - 1/23552*r^5"
+    },
+    {
+      "original": "-1/368*h0^5*g0^2 - 1/2944*h0^4*g0^3",
+      "h_power": 7,
+      "scaled": "-1/2944*r^3 - 1/368*r^2"
+    },
+    {
+      "original": "-1/5888*h0^9*g0^4 - 1/47104*h0^8*g0^5",
+      "h_power": 13,
+      "scaled": "-1/47104*r^5 - 1/5888*r^4"
+    },
+    {
+      "original": "-1/92*h0^3*g0 - 1/736*h0^2*g0^2",
+      "h_power": 4,
+      "scaled": "-1/736*r^2 - 1/92*r"
+    },
+    {
+      "original": "-7/4416*h0^10*g0^4 - 7/17664*h0^9*g0^5 - 7/282624*h0^8*g0^6",
+      "h_power": 14,
+      "scaled": "-7/282624*r^6 - 7/17664*r^5 - 7/4416*r^4"
+    },
+    {
+      "original": "1/138*h0^2*g0 + 1/1104*h0*g0^2",
+      "h_power": 3,
+      "scaled": "1/1104*r^2 + 1/138*r"
+    },
+    {
+      "original": "1/17664*h0^8*g0^4 + 1/141312*h0^7*g0^5",
+      "h_power": 12,
+      "scaled": "1/141312*r^5 + 1/17664*r^4"
+    },
+    {
+      "original": "1/3680*h0^6*g0^3 + 1/29440*h0^5*g0^4",
+      "h_power": 9,
+      "scaled": "1/29440*r^4 + 1/3680*r^3"
+    },
+    {
+      "original": "1/376832*h0^12*g0^6 + 1/3014656*h0^11*g0^7",
+      "h_power": 18,
+      "scaled": "1/3014656*r^7 + 1/376832*r^6"
+    },
+    {
+      "original": "1/736*h0^4*g0^2 + 1/5888*h0^3*g0^3",
+      "h_power": 6,
+      "scaled": "1/5888*r^3 + 1/736*r^2"
+    },
+    {
+      "original": "1/82432*h0^10*g0^5 + 1/659456*h0^9*g0^6",
+      "h_power": 15,
+      "scaled": "1/659456*r^6 + 1/82432*r^5"
+    },
+    {
+      "original": "10/191*h0^5*g0 + 5/382*h0^4*g0^2 + 5/6112*h0^3*g0^3",
+      "h_power": 6,
+      "scaled": "5/6112*r^3 + 5/382*r^2 + 10/191*r"
+    },
+    {
+      "original": "12/23*h0^2 + 3/23*h0*g0 + 3/368*g0^2",
+      "h_power": 2,
+      "scaled": "3/368*r^2 + 3/23*r + 12/23"
+    },
+    {
+      "original": "15/764*h0^8*g0^2 + 45/6112*h0^7*g0^3 + 45/48896*h0^6*g0^4 + 15/391168*h0^5*g0^5",
+      "h_power": 10,
+      "scaled": "15/391168*r^5 + 45/48896*r^4 + 45/6112*r^3 + 15/764*r^2"
+    },
+    {
+      "original": "2/7*h0 + 1/28*g0",
+      "h_power": 1,
+      "scaled": "1/28*r + 2/7"
+    },
+    {
+      "original": "21/3056*h0^11*g0^3 + 21/6112*h0^10*g0^4 + 63/97792*h0^9*g0^5 + 21/391168*h0^8*g0^6 + 21/12517376*h0^7*g0^7",
+      "h_power": 14,
+      "scaled": "21/12517376*r^7 + 21/391168*r^6 + 63/97792*r^5 + 21/6112*r^4 + 21/3056*r^3"
+    },
+    {
+      "original": "3/184*h0^8*g0^3 + 9/2944*h0^7*g0^4 + 3/23552*h0^6*g0^5",
+      "h_power": 11,
+      "scaled": "3/23552*r^5 + 9/2944*r^4 + 3/184*r^3"
+    },
+    {
+      "original": "35/28612*h0^12*g0^5 + 105/457792*h0^11*g0^6 + 35/3662336*h0^10*g0^7",
+      "h_power": 17,
+      "scaled": "35/3662336*r^7 + 105/457792*r^6 + 35/28612*r^5"
+    },
+    {
+      "original": "4/51*h0^4*g0 + 1/51*h0^3*g0^2 + 1/816*h0^2*g0^3",
+      "h_power": 5,
+      "scaled": "1/816*r^3 + 1/51*r^2 + 4/51*r"
+    },
+    {
+      "original": "5/138*h0^6*g0^2 + 5/736*h0^5*g0^3 + 5/17664*h0^4*g0^4",
+      "h_power": 8,
+      "scaled": "5/17664*r^4 + 5/736*r^3 + 5/138*r^2"
+    },
+    {
+      "original": "8/15*h0^2 + 1/15*h0*g0",
+      "h_power": 2,
+      "scaled": "1/15*r + 8/15"
+    },
+    {
+      "original": "g0",
+      "h_power": 1,
+      "scaled": "r"
+    },
+    {
+      "original": "h0",
+      "h_power": 1,
+      "scaled": "1"
+    },
+    {
+      "original": "h0 + 1/8*g0",
+      "h_power": 1,
+      "scaled": "1/8*r + 1"
+    },
+    {
+      "original": "h0 - 1/8*g0",
+      "h_power": 1,
+      "scaled": "-1/8*r + 1"
+    },
+    {
+      "original": "h0*g0",
+      "h_power": 2,
+      "scaled": "r"
+    },
+    {
+      "original": "h0*g0 + 1/8*g0^2",
+      "h_power": 2,
+      "scaled": "1/8*r^2 + r"
+    },
+    {
+      "original": "h0^10*g0^3 + 3/8*h0^9*g0^4 + 3/64*h0^8*g0^5 + 1/512*h0^7*g0^6",
+      "h_power": 13,
+      "scaled": "1/512*r^6 + 3/64*r^5 + 3/8*r^4 + r^3"
+    },
+    {
+      "original": "h0^10*g0^4 + 1/4*h0^9*g0^5 + 1/64*h0^8*g0^6",
+      "h_power": 14,
+      "scaled": "1/64*r^6 + 1/4*r^5 + r^4"
+    },
+    {
+      "original": "h0^10*g0^5 + 1/4*h0^9*g0^6 + 1/64*h0^8*g0^7",
+      "h_power": 15,
+      "scaled": "1/64*r^7 + 1/4*r^6 + r^5"
+    },
+    {
+      "original": "h0^10*g0^5 + 1/8*h0^9*g0^6",
+      "h_power": 15,
+      "scaled": "1/8*r^6 + r^5"
+    },
+    {
+      "original": "h0^10*g0^5 + 3/16*h0^9*g0^6 + 1/128*h0^8*g0^7",
+      "h_power": 15,
+      "scaled": "1/128*r^7 + 3/16*r^6 + r^5"
+    },
+    {
+      "original": "h0^10*g0^6 + 1/8*h0^9*g0^7",
+      "h_power": 16,
+      "scaled": "1/8*r^7 + r^6"
+    },
+    {
+      "original": "h0^10*g0^7 + 1/8*h0^9*g0^8",
+      "h_power": 17,
+      "scaled": "1/8*r^8 + r^7"
+    },
+    {
+      "original": "h0^11*g0^3 + 1/2*h0^10*g0^4 + 3/32*h0^9*g0^5 + 1/128*h0^8*g0^6 + 1/4096*h0^7*g0^7",
+      "h_power": 14,
+      "scaled": "1/4096*r^7 + 1/128*r^6 + 3/32*r^5 + 1/2*r^4 + r^3"
+    },
+    {
+      "original": "h0^11*g0^4 + 1/2*h0^10*g0^5 + 3/32*h0^9*g0^6 + 1/128*h0^8*g0^7 + 1/4096*h0^7*g0^8",
+      "h_power": 15,
+      "scaled": "1/4096*r^8 + 1/128*r^7 + 3/32*r^6 + 1/2*r^5 + r^4"
+    },
+    {
+      "original": "h0^11*g0^5 + 1/4*h0^10*g0^6 + 1/64*h0^9*g0^7",
+      "h_power": 16,
+      "scaled": "1/64*r^7 + 1/4*r^6 + r^5"
+    },
+    {
+      "original": "h0^11*g0^5 + 1/8*h0^10*g0^6",
+      "h_power": 16,
+      "scaled": "1/8*r^6 + r^5"
+    },
+    {
+      "original": "h0^11*g0^6 + 1/8*h0^10*g0^7",
+      "h_power": 17,
+      "scaled": "1/8*r^7 + r^6"
+    },
+    {
+      "original": "h0^12*g0^6 + 1/4*h0^11*g0^7 + 1/64*h0^10*g0^8",
+      "h_power": 18,
+      "scaled": "1/64*r^8 + 1/4*r^7 + r^6"
+    },
+    {
+      "original": "h0^12*g0^6 + 1/8*h0^11*g0^7",
+      "h_power": 18,
+      "scaled": "1/8*r^7 + r^6"
+    },
+    {
+      "original": "h0^12*g0^6 + 3/16*h0^11*g0^7 + 1/128*h0^10*g0^8",
+      "h_power": 18,
+      "scaled": "1/128*r^8 + 3/16*r^7 + r^6"
+    },
+    {
+      "original": "h0^12*g0^7 + 1/8*h0^11*g0^8",
+      "h_power": 19,
+      "scaled": "1/8*r^8 + r^7"
+    },
+    {
+      "original": "h0^13*g0^6 + 1/4*h0^12*g0^7 + 1/64*h0^11*g0^8",
+      "h_power": 19,
+      "scaled": "1/64*r^8 + 1/4*r^7 + r^6"
+    },
+    {
+      "original": "h0^14*g0^7 + 1/8*h0^13*g0^8",
+      "h_power": 21,
+      "scaled": "1/8*r^8 + r^7"
+    },
+    {
+      "original": "h0^14*g0^7 + 3/16*h0^13*g0^8 + 1/128*h0^12*g0^9",
+      "h_power": 21,
+      "scaled": "1/128*r^9 + 3/16*r^8 + r^7"
+    },
+    {
+      "original": "h0^15*g0^7 + 1/4*h0^14*g0^8 + 1/64*h0^13*g0^9",
+      "h_power": 22,
+      "scaled": "1/64*r^9 + 1/4*r^8 + r^7"
+    },
+    {
+      "original": "h0^2",
+      "h_power": 2,
+      "scaled": "1"
+    },
+    {
+      "original": "h0^2 + 1/4*h0*g0 + 1/64*g0^2",
+      "h_power": 2,
+      "scaled": "1/64*r^2 + 1/4*r + 1"
+    },
+    {
+      "original": "h0^2 + 1/8*h0*g0",
+      "h_power": 2,
+      "scaled": "1/8*r + 1"
+    },
+    {
+      "original": "h0^2 - 3/8*h0*g0 - 1/16*g0^2",
+      "h_power": 2,
+      "scaled": "-1/16*r^2 - 3/8*r + 1"
+    },
+    {
+      "original": "h0^2*g0 + 1/4*h0*g0^2 + 1/64*g0^3",
+      "h_power": 3,
+      "scaled": "1/64*r^3 + 1/4*r^2 + r"
+    },
+    {
+      "original": "h0^2*g0 + 1/8*h0*g0^2",
+      "h_power": 3,
+      "scaled": "1/8*r^2 + r"
+    },
+    {
+      "original": "h0^2*g0^2 + 1/8*h0*g0^3",
+      "h_power": 4,
+      "scaled": "1/8*r^3 + r^2"
+    },
+    {
+      "original": "h0^3 + 1/8*h0^2*g0",
+      "h_power": 3,
+      "scaled": "1/8*r + 1"
+    },
+    {
+      "original": "h0^3*g0 + 1/8*h0^2*g0^2",
+      "h_power": 4,
+      "scaled": "1/8*r^2 + r"
+    },
+    {
+      "original": "h0^3*g0^2 + 1/8*h0^2*g0^3",
+      "h_power": 5,
+      "scaled": "1/8*r^3 + r^2"
+    },
+    {
+      "original": "h0^4 + 1/8*h0^3*g0",
+      "h_power": 4,
+      "scaled": "1/8*r + 1"
+    },
+    {
+      "original": "h0^4*g0 + 1/4*h0^3*g0^2 + 1/64*h0^2*g0^3",
+      "h_power": 5,
+      "scaled": "1/64*r^3 + 1/4*r^2 + r"
+    },
+    {
+      "original": "h0^4*g0 + 1/8*h0^3*g0^2",
+      "h_power": 5,
+      "scaled": "1/8*r^2 + r"
+    },
+    {
+      "original": "h0^4*g0 - 3/8*h0^3*g0^2 - 1/16*h0^2*g0^3",
+      "h_power": 5,
+      "scaled": "-1/16*r^3 - 3/8*r^2 + r"
+    },
+    {
+      "original": "h0^4*g0^2 + 1/4*h0^3*g0^3 + 1/64*h0^2*g0^4",
+      "h_power": 6,
+      "scaled": "1/64*r^4 + 1/4*r^3 + r^2"
+    },
+    {
+      "original": "h0^4*g0^2 + 1/8*h0^3*g0^3",
+      "h_power": 6,
+      "scaled": "1/8*r^3 + r^2"
+    },
+    {
+      "original": "h0^4*g0^3 + 1/8*h0^3*g0^4",
+      "h_power": 7,
+      "scaled": "1/8*r^4 + r^3"
+    },
+    {
+      "original": "h0^5*g0 + 1/4*h0^4*g0^2 + 1/64*h0^3*g0^3",
+      "h_power": 6,
+      "scaled": "1/64*r^3 + 1/4*r^2 + r"
+    },
+    {
+      "original": "h0^5*g0^2 + 1/4*h0^4*g0^3 + 1/64*h0^3*g0^4",
+      "h_power": 7,
+      "scaled": "1/64*r^4 + 1/4*r^3 + r^2"
+    },
+    {
+      "original": "h0^5*g0^2 + 1/8*h0^4*g0^3",
+      "h_power": 7,
+      "scaled": "1/8*r^3 + r^2"
+    },
+    {
+      "original": "h0^5*g0^3 + 1/8*h0^4*g0^4",
+      "h_power": 8,
+      "scaled": "1/8*r^4 + r^3"
+    },
+    {
+      "original": "h0^6*g0^2 + 3/16*h0^5*g0^3 + 1/128*h0^4*g0^4",
+      "h_power": 8,
+      "scaled": "1/128*r^4 + 3/16*r^3 + r^2"
+    },
+    {
+      "original": "h0^6*g0^2 + 3/8*h0^5*g0^3 + 3/64*h0^4*g0^4 + 1/512*h0^3*g0^5",
+      "h_power": 8,
+      "scaled": "1/512*r^5 + 3/64*r^4 + 3/8*r^3 + r^2"
+    },
+    {
+      "original": "h0^6*g0^3 + 1/4*h0^5*g0^4 + 1/64*h0^4*g0^5",
+      "h_power": 9,
+      "scaled": "1/64*r^5 + 1/4*r^4 + r^3"
+    },
+    {
+      "original": "h0^6*g0^3 + 1/8*h0^5*g0^4",
+      "h_power": 9,
+      "scaled": "1/8*r^4 + r^3"
+    },
+    {
+      "original": "h0^6*g0^3 + 3/16*h0^5*g0^4 + 1/128*h0^4*g0^5",
+      "h_power": 9,
+      "scaled": "1/128*r^5 + 3/16*r^4 + r^3"
+    },
+    {
+      "original": "h0^6*g0^4 + 1/8*h0^5*g0^5",
+      "h_power": 10,
+      "scaled": "1/8*r^5 + r^4"
+    },
+    {
+      "original": "h0^7*g0^2 + 1/4*h0^6*g0^3 + 1/64*h0^5*g0^4",
+      "h_power": 9,
+      "scaled": "1/64*r^4 + 1/4*r^3 + r^2"
+    },
+    {
+      "original": "h0^7*g0^2 + 3/8*h0^6*g0^3 + 3/64*h0^5*g0^4 + 1/512*h0^4*g0^5",
+      "h_power": 9,
+      "scaled": "1/512*r^5 + 3/64*r^4 + 3/8*r^3 + r^2"
+    },
+    {
+      "original": "h0^7*g0^3 + 1/8*h0^6*g0^4",
+      "h_power": 10,
+      "scaled": "1/8*r^4 + r^3"
+    },
+    {
+      "original": "h0^7*g0^3 + 3/16*h0^6*g0^4 + 1/128*h0^5*g0^5",
+      "h_power": 10,
+      "scaled": "1/128*r^5 + 3/16*r^4 + r^3"
+    },
+    {
+      "original": "h0^7*g0^4 + 1/8*h0^6*g0^5",
+      "h_power": 11,
+      "scaled": "1/8*r^5 + r^4"
+    },
+    {
+      "original": "h0^8*g0 + 3/8*h0^7*g0^2 + 3/64*h0^6*g0^3 + 1/512*h0^5*g0^4",
+      "h_power": 9,
+      "scaled": "1/512*r^4 + 3/64*r^3 + 3/8*r^2 + r"
+    },
+    {
+      "original": "h0^8*g0^2 + 3/8*h0^7*g0^3 + 3/64*h0^6*g0^4 + 1/512*h0^5*g0^5",
+      "h_power": 10,
+      "scaled": "1/512*r^5 + 3/64*r^4 + 3/8*r^3 + r^2"
+    },
+    {
+      "original": "h0^8*g0^3 + 3/16*h0^7*g0^4 + 1/128*h0^6*g0^5",
+      "h_power": 11,
+      "scaled": "1/128*r^5 + 3/16*r^4 + r^3"
+    },
+    {
+      "original": "h0^8*g0^3 + 3/8*h0^7*g0^4 + 3/64*h0^6*g0^5 + 1/512*h0^5*g0^6",
+      "h_power": 11,
+      "scaled": "1/512*r^6 + 3/64*r^5 + 3/8*r^4 + r^3"
+    },
+    {
+      "original": "h0^8*g0^4 + 1/8*h0^7*g0^5",
+      "h_power": 12,
+      "scaled": "1/8*r^5 + r^4"
+    },
+    {
+      "original": "h0^8*g0^4 + 3/16*h0^7*g0^5 + 1/128*h0^6*g0^6",
+      "h_power": 12,
+      "scaled": "1/128*r^6 + 3/16*r^5 + r^4"
+    },
+    {
+      "original": "h0^8*g0^5 + 1/8*h0^7*g0^6",
+      "h_power": 13,
+      "scaled": "1/8*r^6 + r^5"
+    },
+    {
+      "original": "h0^9*g0^3 + 1/2*h0^8*g0^4 + 3/32*h0^7*g0^5 + 1/128*h0^6*g0^6 + 1/4096*h0^5*g0^7",
+      "h_power": 12,
+      "scaled": "1/4096*r^7 + 1/128*r^6 + 3/32*r^5 + 1/2*r^4 + r^3"
+    },
+    {
+      "original": "h0^9*g0^4 + 1/8*h0^8*g0^5",
+      "h_power": 13,
+      "scaled": "1/8*r^5 + r^4"
+    },
+    {
+      "original": "h0^9*g0^4 + 3/16*h0^8*g0^5 + 1/128*h0^7*g0^6",
+      "h_power": 13,
+      "scaled": "1/128*r^6 + 3/16*r^5 + r^4"
+    },
+    {
+      "original": "h0^9*g0^5 + 1/8*h0^8*g0^6",
+      "h_power": 14,
+      "scaled": "1/8*r^6 + r^5"
+    },
+    {
+      "original": "h0^9*g0^5 + 3/16*h0^8*g0^6 + 1/128*h0^7*g0^7",
+      "h_power": 14,
+      "scaled": "1/128*r^7 + 3/16*r^6 + r^5"
+    }
+  ],
+  "case_table": [
+    {
+      "case": "h=0",
+      "scope": "Outside ratio chart; original-J line reduction required; homogeneous free tail exists."
+    },
+    {
+      "case": "r=0",
+      "scope": "g=0, outside AX."
+    },
+    {
+      "case": "r=-16",
+      "scope": "Original generic guard line g=-16*h; use original-J line input."
+    },
+    {
+      "case": "r=-8",
+      "scope": "Original generic guard line g=-8*h; use original-J line input."
+    },
+    {
+      "case": "r=2",
+      "scope": "Original generic guard line g=2*h; use original-J line input."
+    },
+    {
+      "case": "r=8",
+      "scope": "Original generic guard line g=8*h; use original-J line input."
+    },
+    {
+      "case": "z=0",
+      "scope": "Removed by z*invz-1; no finite h with z=1/h^2."
+    },
+    {
+      "case": "D(r)=0",
+      "scope": "A unit certificate only gives a finite ratio-line container here; solve each root fibre separately."
+    },
+    {
+      "case": "real reconstruction",
+      "scope": "Requires z>0. Complex z!=0 has two square-root lifts; h,g simultaneous sign is quotiented."
+    }
+  ],
+  "scope": "Full model imposes no low-normal candidates. Conditional model remains conditional. A checked generic unit certificate bounds ratio values by D(r)=0, plus all separate guard cases; it does not make Gamma11 a finite set of parameter pairs.",
+  "escalation": "No conclusion from timeout/memory: preserve artifacts and extend resources or reformulate.",
+  "state": "generated",
+  "artifacts": [
+    {
+      "name": "sigma11_ratio_full_Q.input000.sing",
+      "bytes": 1720707,
+      "sha256": "382de63873b1b3c308da1c15f7987dc613c400f666c986b56d40d3cae56782ad",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "sigma11_ratio_full_Q.input000.sing",
+          "sha256": "382de63873b1b3c308da1c15f7987dc613c400f666c986b56d40d3cae56782ad"
+        }
+      ]
+    },
+    {
+      "name": "sigma11_ratio_full_Q.input001.sing",
+      "bytes": 1633371,
+      "sha256": "fd60fbce30db575d8938c9ff132b6a5241bed6e10693d50c4d0ef6270da1f8a9",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "sigma11_ratio_full_Q.input001.sing",
+          "sha256": "fd60fbce30db575d8938c9ff132b6a5241bed6e10693d50c4d0ef6270da1f8a9"
+        }
+      ]
+    },
+    {
+      "name": "sigma11_ratio_full_Q.input002.sing",
+      "bytes": 1059325,
+      "sha256": "34c0f2b23a8c26ec89f6f53500e3cd8a6422577285af22b738da537bceee67d7",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "sigma11_ratio_full_Q.input002.sing",
+          "sha256": "34c0f2b23a8c26ec89f6f53500e3cd8a6422577285af22b738da537bceee67d7"
+        }
+      ]
+    },
+    {
+      "name": "sigma11_ratio_full_Q.sing",
+      "bytes": 3686,
+      "sha256": "b09ddb83c24b5b4e03ee4e527291d77a8c3bd7e3cebecae74b42b3eebf2c917c",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "sigma11_ratio_full_Q.sing",
+          "sha256": "b09ddb83c24b5b4e03ee4e527291d77a8c3bd7e3cebecae74b42b3eebf2c917c"
+        }
+      ]
+    },
+    {
+      "name": "sigma11_ratio_full_Q.verify.sing",
+      "bytes": 1830,
+      "sha256": "fe268a99a149446c08c35f7d7dec40b602b2b4bdb66b80c7f752b91d62a2e6f4",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "sigma11_ratio_full_Q.verify.sing",
+          "sha256": "fe268a99a149446c08c35f7d7dec40b602b2b4bdb66b80c7f752b91d62a2e6f4"
+        }
+      ]
+    }
+  ]
+}

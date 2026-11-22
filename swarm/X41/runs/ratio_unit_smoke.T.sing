@@ -1,0 +1,4 @@
+// Last updated 2026-11-22 17:03 by X41 (Codex)
+matrix TT[3][1];
+TT[1,1]=1/(r-3);
+TT[2,1]=-1/(r-3);

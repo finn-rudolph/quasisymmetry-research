@@ -1,0 +1,18 @@
+ROW 0 weight_range 3 11 terms 296 degrees {'S': 1, 'R2': 2, 'R3': 1, 'A': 3, 'B': 1, 'r': 8, 'z': 4} total_degree 8
+ROW 1 weight_range 4 16 terms 893 degrees {'S': 2, 'R2': 2, 'R3': 2, 'A': 4, 'B': 2, 'r': 10, 'z': 6} total_degree 11
+ROW 2 weight_range 3 9 terms 132 degrees {'S': 1, 'R2': 1, 'R3': 1, 'A': 3, 'B': 1, 'r': 7, 'z': 3} total_degree 7
+ROW 3 weight_range 3 13 terms 407 degrees {'S': 1, 'R2': 2, 'R3': 1, 'A': 4, 'B': 1, 'r': 8, 'z': 5} total_degree 9
+ROW 4 weight_range 7 21 terms 2278 degrees {'S': 3, 'R2': 3, 'R3': 2, 'A': 5, 'B': 2, 'r': 15, 'z': 7} total_degree 15
+ROW 5 weight_range 7 21 terms 2278 degrees {'S': 3, 'R2': 3, 'R3': 2, 'A': 5, 'B': 2, 'r': 15, 'z': 7} total_degree 15
+ROW 6 weight_range 5 17 terms 1270 degrees {'S': 2, 'R2': 3, 'R3': 2, 'A': 4, 'B': 2, 'r': 12, 'z': 6} total_degree 12
+ROW 7 weight_range 7 23 terms 3186 degrees {'S': 3, 'R2': 3, 'R3': 2, 'A': 5, 'B': 2, 'r': 16, 'z': 8} total_degree 16
+ROW 8 weight_range 4 14 terms 505 degrees {'S': 1, 'R2': 2, 'R3': 1, 'A': 4, 'B': 1, 'r': 9, 'z': 5} total_degree 10
+ROW 9 weight_range 5 15 terms 655 degrees {'S': 2, 'R2': 2, 'R3': 1, 'A': 4, 'B': 1, 'r': 11, 'z': 5} total_degree 11
+ROW 10 weight_range 5 19 terms 1666 degrees {'S': 2, 'R2': 3, 'R3': 2, 'A': 5, 'B': 2, 'r': 13, 'z': 7} total_degree 13
+ROW 11 weight_range 5 17 terms 1059 degrees {'S': 2, 'R2': 2, 'R3': 2, 'A': 4, 'B': 2, 'r': 11, 'z': 6} total_degree 12
+ROW 12 weight_range 5 17 terms 1270 degrees {'S': 2, 'R2': 3, 'R3': 2, 'A': 4, 'B': 2, 'r': 12, 'z': 6} total_degree 12
+ROW 13 weight_range 3 11 terms 296 degrees {'S': 1, 'R2': 2, 'R3': 1, 'A': 3, 'B': 1, 'r': 8, 'z': 4} total_degree 8
+ROW 14 weight_range 9 27 terms 6238 degrees {'S': 4, 'R2': 4, 'R3': 2, 'A': 6, 'B': 2, 'r': 19, 'z': 9} total_degree 19
+ROW 15 weight_range 7 23 terms 3186 degrees {'S': 3, 'R2': 3, 'R3': 2, 'A': 5, 'B': 2, 'r': 16, 'z': 8} total_degree 16
+ROW 16 weight_range 4 16 terms 895 degrees {'S': 2, 'R2': 2, 'R3': 2, 'A': 4, 'B': 2, 'r': 10, 'z': 6} total_degree 11
+CHECKED source_rows 21 unique 17 guards 85 terms 26510 max_z_degree 9 bytes 189386 sha256 50eab62f5bf8aeb5c8ff80e1db00a4f8623b4ea3d49bd732e0f6a8ad0a498989 seconds 0.891 rss_kb 43212

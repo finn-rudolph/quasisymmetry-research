@@ -1,10 +1,13 @@
-# Last updated 2026-11-22 16:42 by X41 (Codex), structural assistant
+# Last updated 2026-11-22 17:01 by X41 (Codex), structural assistant
 """Authorized light exact elimination of the one linear offset row; no GB."""
-import gzip,json,hashlib,subprocess,time,resource
+import argparse,gzip,json,hashlib,subprocess,time,resource,re
 from pathlib import Path
 from flint import fmpq_mpoly_ctx,Ordering
 from affine_reduce import parse,clean,clear_substitution
-H=Path(__file__).resolve().parent;source=H/'runs'/'affine_offsets.json.gz'
+H=Path(__file__).resolve().parent
+ap=argparse.ArgumentParser();ap.add_argument('--input',default='affine_offsets');ap.add_argument('--tag',default='offset_eliminate')
+args=ap.parse_args();assert all(re.fullmatch(r'[A-Za-z0-9_]+',s) for s in [args.input,args.tag])
+source=H/'runs'/(args.input+'.json.gz')
 d=json.loads(gzip.decompress(source.read_bytes()));names=d['names']
 c=fmpq_mpoly_ctx.get(names,ordering=Ordering.lex);gen=c.gens();zero=c.constant(0)
 linear=next(r for r in d['rows'] if r['direct_linear'])
@@ -22,7 +25,9 @@ for row in d['rows']:
         div=f.gcd(C)
         if div.is_constant():break
         f=f/div
-    f=clean(f,c,base_guards)
+    row_guards=set()
+    f=clean(f,c,row_guards)
+    base_guards.update(row_guards)
     column=[zero]*5
     exponents=[(1,0),(0,1),(2,0),(1,1),(0,2)]
     grouped=[{} for e in exponents]
@@ -35,7 +40,8 @@ for row in d['rows']:
     coeffs.append(column)
     records.append({'index':row['index'],'stage':row['stage'],'label':row['label'],
                     'polynomial':str(f),'coefficient_order':['u1','u2','u1^2','u1*u2','u2^2'],
-                    'coefficients':[str(a) for a in column]})
+                    'coefficients':[str(a) for a in column],
+                    'new_parameter_guards':sorted(row_guards)})
     print('REDUCED',row['index'],row['label'],'terms',len(f),'coefficient terms',[len(a) for a in column],
           'elapsed',round(time.time()-start,3),'rss',resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,flush=True)
     if resource.getrusage(resource.RUSAGE_SELF).ru_maxrss>200000:break
@@ -63,10 +69,11 @@ if coeffs:
 stamp=subprocess.check_output(['date','+%Y-%m-%d %H:%M'],text=True).strip()
 out={'updated':stamp+' by X41 (Codex)','source_sha256':hashlib.sha256(source.read_bytes()).hexdigest(),
      'names':names,'chart_guard':str(C),'u3_numerator':str(-B),'base_guards':sorted(base_guards),
+     'input_guards':d['guards'],
      'rows':records,'ratio_necessary_equations':ratios,
      'scope':'Equivalent zero-offset row subsystem on C!=0; nonzero-constant rows still required; no branch excluded.'}
 payload=gzip.compress((json.dumps(out,separators=(',',':'),default=int)+'\n').encode(),mtime=0)
 assert len(payload)<2000000,len(payload)
-p=H/'runs'/'offset_eliminate.json.gz';p.write_bytes(payload)
+p=H/'runs'/(args.tag+'.json.gz');p.write_bytes(payload)
 print('SAVED',p,'bytes',len(payload),'elapsed',round(time.time()-start,3),
       'rss',resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,flush=True)

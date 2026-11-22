@@ -1,14 +1,19 @@
-# Last updated 2026-11-22 16:38 by X41 (Codex), structural assistant
+# Last updated 2026-11-22 16:56 by X41 (Codex), structural assistant
 """LIGHT exact deviation analysis on unconditional affine10; never runs GB.
 Use via swarm/sw run X41 after root authorization. All low formulas are used
 only as an invertible coordinate shift, never imposed as equations.
 """
-import gzip,hashlib,json,subprocess,time,resource
+import argparse,gzip,hashlib,json,subprocess,time,resource,re
 from pathlib import Path
 from flint import fmpq_mpoly_ctx,Ordering
 from affine_reduce import parse,clean
 H=Path(__file__).resolve().parent
-source=H/'runs'/'affine10.json.gz'
+ap=argparse.ArgumentParser()
+ap.add_argument('--input',default='affine10')
+ap.add_argument('--tag',default='affine_offsets')
+args=ap.parse_args()
+assert all(re.fullmatch(r'[A-Za-z0-9_]+',s) for s in [args.input,args.tag])
+source=H/'runs'/(args.input+'.json.gz')
 data=json.loads(gzip.decompress(source.read_bytes()))
 names=['h0','g0','u1','u2','u3','a2v','a3v']
 c=fmpq_mpoly_ctx.get(names,ordering=Ordering.lex)
@@ -78,5 +83,5 @@ out={'updated':stamp+' by X41 (Codex)','source_sha256':hashlib.sha256(source.rea
      'scope':'Exact invertible deviation coordinate change on g0!=0; no low relation imposed.'}
 payload=gzip.compress((json.dumps(out,separators=(',',':'),default=int)+'\n').encode(),mtime=0)
 assert len(payload)<2000000,len(payload)
-path=H/'runs'/'affine_offsets.json.gz';path.write_bytes(payload)
+path=H/'runs'/(args.tag+'.json.gz');path.write_bytes(payload)
 print('SAVED',path,'bytes',len(payload),'sha256',hashlib.sha256(payload).hexdigest(),flush=True)

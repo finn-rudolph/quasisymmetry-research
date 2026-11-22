@@ -1,0 +1,4 @@
+RATIO -863970157/12296169600 DIFFERENCE TERMS [233, 147]
+DIFF 0 factor shapes [(233, 1, (15, 11, 0, 0, 0, 4, 2))]
+DIFF 1 factor shapes [(1, 1, (0, 1, 0, 0, 0, 0, 0)), (147, 1, (14, 9, 0, 0, 0, 4, 2))]
+GCD OLD/NEW EXCEPTION 1

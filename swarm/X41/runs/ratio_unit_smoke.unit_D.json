@@ -1,0 +1,12 @@
+{
+  "updated": "2026-11-22 17:03 by X41 (Codex)",
+  "polynomial": "r + (-3)",
+  "coefficients_ascending": [
+    "-3",
+    "1"
+  ],
+  "degree": 1,
+  "distinct_denominators": 1,
+  "Tdenominators_sha256": "e41dde22c91f442c4d3c9620762ba409c10fd963faf584083ff61d881a9a3cb6",
+  "scope": "Candidate denominator-clearing polynomial; valid container only after polynomial identity check passes."
+}

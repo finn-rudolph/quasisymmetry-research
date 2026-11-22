@@ -1,0 +1,4 @@
+// Last updated 2026-11-22 17:03 by X41 (Codex)
+matrix GM[1][2];
+GM[1,1]=z*invz-1;
+GM[1,2]=x^2+(-r);

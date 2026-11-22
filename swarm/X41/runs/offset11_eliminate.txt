@@ -1,0 +1,16 @@
+CHART u3 pivot, parameter/background coefficient terms 17 degrees (6, 4, 0, 0, 0, 1, 0)
+REDUCED 0 T[0,2,3] terms 502 coefficient terms [199, 103, 115, 85, 0] elapsed 0.013 rss 45944
+REDUCED 1 T[2,0,3] terms 2612 coefficient terms [806, 582, 522, 424, 278] elapsed 0.075 rss 47640
+REDUCED 3 T[4,1,0] terms 606 coefficient terms [260, 146, 115, 85, 0] elapsed 0.092 rss 47640
+REDUCED 10 T[3,2,1] terms 606 coefficient terms [260, 146, 115, 85, 0] elapsed 0.11 rss 47640
+REDUCED 11 T[3,3,0] terms 918 coefficient terms [312, 210, 174, 137, 85] elapsed 0.133 rss 47640
+REDUCED 13 D[1,2,3] terms 2964 coefficient terms [903, 665, 592, 481, 323] elapsed 0.202 rss 47960
+REDUCED 15 D[1,4,1] terms 502 coefficient terms [199, 103, 115, 85, 0] elapsed 0.215 rss 47960
+REDUCED 19 D[3,2,1] terms 2612 coefficient terms [806, 582, 522, 424, 278] elapsed 0.275 rss 47960
+REDUCED 27 T[2,5,0] terms 918 coefficient terms [312, 210, 174, 137, 85] elapsed 0.298 rss 47960
+REDUCED 39 D[0,6,1] terms 502 coefficient terms [199, 103, 115, 85, 0] elapsed 0.313 rss 47960
+REDUCED 43 D[2,5,0] terms 1072 coefficient terms [358, 246, 204, 161, 103] elapsed 0.341 rss 47960
+RATIO PAIR [0, 1] coefficient terms [3038, 2681, 2109, 1493] common terms 1 seconds 0.357
+RATIO PAIR [0, 3] coefficient terms [1394, 1205, 900, 0] common terms 1 seconds 0.362
+RATIO PAIR [0, 10] coefficient terms [1394, 1205, 900, 0] common terms 1 seconds 0.366
+SAVED /home/d92/Code/mhd/swarm/X41/runs/offset11_eliminate.json.gz bytes 422062 elapsed 0.857 rss 51848

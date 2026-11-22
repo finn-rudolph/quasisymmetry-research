@@ -1,4 +1,4 @@
-# Last updated 2026-11-22 16:54 by X41 (Codex), parameter-input assistant
+# Last updated 2026-11-22 16:55 by X41 (Codex), parameter-input assistant
 """Independent Singular polynomial checks for the conditional degree theorem.
 
 No GB, resultant command, or reuse of the flint elimination routines. Derive
@@ -19,8 +19,14 @@ def main():
     qp=HERE/'runs'/'quadratic_elimination.json';gp=HERE/'runs'/'graph_stage11.json'
     cp=HERE/'runs'/'candidate_presentation.json'
     q=json.loads(qp.read_text());graph=json.loads(gp.read_text());candidate=json.loads(cp.read_text())
+    assert q['source_sha256']==digest(cp)
     assert graph['source_quadratic_sha256']==digest(qp)
     assert graph['source_presentation_sha256']==digest(cp)
+    assert all(graph[k]==q[k] for k in ('P','U','V'))
+    assert {r['poly'] for r in candidate['residual'] if r['stage']<=9 and r['poly']!='0'}=={q['F']}
+    assert {r['poly'] for r in candidate['residual'] if r['stage']<=10 and r['poly']!='0'}=={q['F'],q['G']}
+    assert {r['label'] for r in candidate['residual'] if r['stage']==11 and r['poly']!='0'}=={
+      label for row in graph['residuals'] for label in row['labels']}
     rows={r['label']:r for r in candidate['residual']}
     stamp=subprocess.check_output(['date','+%Y-%m-%d %H:%M'],text=True).strip()
     lines=['// Last updated '+stamp+' by X41 (Codex)','short=0;',
@@ -86,6 +92,8 @@ proc chartUnit(poly pp)
       'checkZero(aa*G-ee*F-U*a3v-V,"GRAPH_LINEAR_IDENTITY");',
       'checkZero(aa*V^2-bb*V*U+cc*U^2-aa*determinant,"F_GRAPH_IDENTITY");',
       'checkZero(ee*V^2-ff*V*U+ll*U^2-ee*determinant,"G_GRAPH_IDENTITY");',
+      'poly bezoutL=aa*U*a3v-aa*V+bb*U;',
+      'checkZero(aa*determinant-(U^2+ee*bezoutL)*F+aa*bezoutL*G,"EXPLICIT_RESULTANT_MEMBERSHIP");',
       'print("SYLVESTER_AND_GRAPH_IDENTITIES_OK");',
       'checkZero(diff(P,a3v),"P_Y_INDEPENDENCE");',
       'poly deriv=P;number fact=1;',
@@ -96,13 +104,13 @@ proc chartUnit(poly pp)
       'SYL[3,3]=SYL[3,3]+a2v^4;SYL[4,4]=SYL[4,4]+a2v^4;',
       'if(det(SYL)==determinant){ERROR("FAULT_INJECTION_MISSED");}',
       'print("FAULT_INJECTION_REJECTED");',
-      'poly rowpoly,raw,stageMul,stageQuot,stageFactor,stageRem;int dy,k;']
+      'poly rowpoly,raw,reconstructedRow,stageMul,stageQuot,stageFactor,stageRem;int dy,k;']
     for index,entry in enumerate(graph['residuals']):
         labels=entry['labels'];f=rows[labels[0]]['poly']
         assert all(rows[label]['stage']==11 and rows[label]['poly']==f for label in labels)
         lines+=['rowpoly='+f+';','dy='+str(entry['a3_denominator_power'])+';',
-          'raw=0;for(k=0;k<=dy;k++){raw=raw+coefficientY(rowpoly,k)*(-V)^k*U^(dy-k);}',
-          'checkZero(coefficientY(rowpoly,dy+1),"GRAPH_Y_DEGREE_BOUND");',
+          'raw=0;reconstructedRow=0;for(k=0;k<=dy;k++){raw=raw+coefficientY(rowpoly,k)*(-V)^k*U^(dy-k);reconstructedRow=reconstructedRow+coefficientY(rowpoly,k)*a3v^k;}',
+          'checkZero(rowpoly-reconstructedRow,"GRAPH_Y_COEFFICIENTS");',
           'stageMul='+entry['M']+';','stageQuot='+entry['Q']+';','stageFactor='+entry['S']+';','stageRem='+entry['remainder']+';',
           'chartUnit(stageMul);chartUnit(stageFactor);',
           'checkZero(stageMul*raw-stageQuot*P-stageFactor*stageRem,"STAGE11_'+str(index)+'");',

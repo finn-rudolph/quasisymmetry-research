@@ -1,0 +1,222 @@
+{
+  "updated": "2026-11-22 17:04 by X41 (Codex)",
+  "model": "conditional",
+  "smoke": null,
+  "source": "swarm/X41/runs/scaled_conditional.json",
+  "source_sha256": "90d818cb962b069110d426fc09f9cc4726a50098b0ec41e6fdc5f6617eb648b3",
+  "frozen_helper_sha256": "254a26ee9bf2e9615bbfa757b63c09dc3615f45da15c7ee3b3cfcab8d0264541",
+  "driver_sha256": "4b7bfec3e8aa5552f1b2e44e508c3a0f8d3795dd96383d9a1bd8bfa8142f1ebb",
+  "variables": [
+    "A",
+    "B",
+    "z",
+    "invz"
+  ],
+  "parameter_field": "Q(r)",
+  "order": "dp",
+  "input_rows": 14,
+  "row_labels": [
+    [
+      [
+        9,
+        "D[0,0,5]"
+      ],
+      [
+        10,
+        "T[1,0,5]"
+      ],
+      [
+        10,
+        "T[3,0,3]"
+      ],
+      [
+        10,
+        "D[3,1,2]"
+      ],
+      [
+        11,
+        "T[2,2,3]"
+      ],
+      [
+        11,
+        "T[4,2,1]"
+      ],
+      [
+        11,
+        "D[0,2,5]"
+      ],
+      [
+        11,
+        "D[4,3,0]"
+      ]
+    ],
+    [
+      [
+        10,
+        "D[3,0,3]"
+      ]
+    ],
+    [
+      [
+        11,
+        "T[0,0,7]"
+      ]
+    ],
+    [
+      [
+        11,
+        "T[2,0,5]"
+      ]
+    ],
+    [
+      [
+        11,
+        "T[4,0,3]"
+      ]
+    ],
+    [
+      [
+        11,
+        "T[4,1,2]"
+      ],
+      [
+        11,
+        "T[6,1,0]"
+      ]
+    ],
+    [
+      [
+        11,
+        "D[0,0,7]"
+      ]
+    ],
+    [
+      [
+        11,
+        "D[0,1,6]"
+      ]
+    ],
+    [
+      [
+        11,
+        "D[0,3,4]"
+      ],
+      [
+        11,
+        "D[2,3,2]"
+      ]
+    ],
+    [
+      [
+        11,
+        "D[2,2,3]"
+      ]
+    ],
+    [
+      [
+        11,
+        "D[4,1,2]"
+      ]
+    ],
+    [
+      [
+        11,
+        "D[4,2,1]"
+      ]
+    ],
+    [
+      [
+        11,
+        "D[6,0,1]"
+      ]
+    ],
+    [
+      [
+        "guard",
+        "z_inverse"
+      ]
+    ]
+  ],
+  "source_chart": "h0!=0; r=g0/h0, z=1/h0^2, A=a2v/h0^3, B=a3v/h0^5",
+  "source_guard": "r^5*z + 14*r^4*z - 96*r^3*z - 896*r^2*z + 2048*r*z",
+  "scaled_source_guards": [],
+  "case_table": [
+    {
+      "case": "h=0",
+      "scope": "Outside ratio chart; original-J line reduction required; homogeneous free tail exists."
+    },
+    {
+      "case": "r=0",
+      "scope": "g=0, outside AX."
+    },
+    {
+      "case": "r=-16",
+      "scope": "Original generic guard line g=-16*h; use original-J line input."
+    },
+    {
+      "case": "r=-8",
+      "scope": "Original generic guard line g=-8*h; use original-J line input."
+    },
+    {
+      "case": "r=2",
+      "scope": "Original generic guard line g=2*h; use original-J line input."
+    },
+    {
+      "case": "r=8",
+      "scope": "Original generic guard line g=8*h; use original-J line input."
+    },
+    {
+      "case": "z=0",
+      "scope": "Removed by z*invz-1; no finite h with z=1/h^2."
+    },
+    {
+      "case": "D(r)=0",
+      "scope": "A unit certificate only gives a finite ratio-line container here; solve each root fibre separately."
+    },
+    {
+      "case": "real reconstruction",
+      "scope": "Requires z>0. Complex z!=0 has two square-root lifts; h,g simultaneous sign is quotiented."
+    }
+  ],
+  "scope": "Full model imposes no low-normal candidates. Conditional model remains conditional. A checked generic unit certificate bounds ratio values by D(r)=0, plus all separate guard cases; it does not make Gamma11 a finite set of parameter pairs.",
+  "escalation": "No conclusion from timeout/memory: preserve artifacts and extend resources or reformulate.",
+  "state": "generated",
+  "artifacts": [
+    {
+      "name": "sigma11_ratio_conditional_Q.input000.sing",
+      "bytes": 45786,
+      "sha256": "642ff00e92d30fbd78e44fe810e62494ce7f098381acdd43cd51a473d8bea982",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "sigma11_ratio_conditional_Q.input000.sing",
+          "sha256": "642ff00e92d30fbd78e44fe810e62494ce7f098381acdd43cd51a473d8bea982"
+        }
+      ]
+    },
+    {
+      "name": "sigma11_ratio_conditional_Q.sing",
+      "bytes": 3619,
+      "sha256": "4b7bfec3e8aa5552f1b2e44e508c3a0f8d3795dd96383d9a1bd8bfa8142f1ebb",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "sigma11_ratio_conditional_Q.sing",
+          "sha256": "4b7bfec3e8aa5552f1b2e44e508c3a0f8d3795dd96383d9a1bd8bfa8142f1ebb"
+        }
+      ]
+    },
+    {
+      "name": "sigma11_ratio_conditional_Q.verify.sing",
+      "bytes": 1714,
+      "sha256": "01a1f4033d8a32bde6c9fb39d80a743b25c8f5bd2a72a3786e97f00a67155cd7",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "sigma11_ratio_conditional_Q.verify.sing",
+          "sha256": "01a1f4033d8a32bde6c9fb39d80a743b25c8f5bd2a72a3786e97f00a67155cd7"
+        }
+      ]
+    }
+  ]
+}

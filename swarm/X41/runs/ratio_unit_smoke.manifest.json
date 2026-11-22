@@ -1,0 +1,253 @@
+{
+  "updated": "2026-11-22 17:03 by X41 (Codex)",
+  "model": "full",
+  "smoke": "unit",
+  "source": "swarm/X41/runs/scaled_affine11.json.gz",
+  "source_sha256": "49899f562e5a5cb3d22c0538e832bd98d54cc6bd43f2cb3d5130797e1f71663e",
+  "frozen_helper_sha256": "254a26ee9bf2e9615bbfa757b63c09dc3615f45da15c7ee3b3cfcab8d0264541",
+  "driver_sha256": "33c84b2150fcf2c267e91bd460de4f8b0bbad4644176b2196b17c0ce2cf2e603",
+  "variables": [
+    "x",
+    "z",
+    "invz"
+  ],
+  "parameter_field": "Q(r)",
+  "order": "dp",
+  "input_rows": 3,
+  "row_labels": [
+    "planted",
+    "planted",
+    "planted"
+  ],
+  "source_chart": "h!=0; r=g/h,z=1/h^2,S=vs1/h^2,R2=vr2/h,R3=vr3/h^3,A=a2/h^3,B=a3/h^5",
+  "source_guard": "r^5*z + 14*r^4*z - 96*r^3*z - 896*r^2*z + 2048*r*z",
+  "scaled_source_guards": [],
+  "case_table": [
+    {
+      "case": "planted control",
+      "scope": "No original-jet interpretation."
+    }
+  ],
+  "scope": "Full model imposes no low-normal candidates. Conditional model remains conditional. A checked generic unit certificate bounds ratio values by D(r)=0, plus all separate guard cases; it does not make Gamma11 a finite set of parameter pairs.",
+  "escalation": "No conclusion from timeout/memory: preserve artifacts and extend resources or reformulate.",
+  "run": {
+    "completed": true,
+    "resource_limit": false,
+    "returncode": 0,
+    "elapsed_seconds": 1.0052376110106707
+  },
+  "diagnosis": {
+    "dimension": -1,
+    "basis_size": 1,
+    "vdim": 0,
+    "unit": 1
+  },
+  "unit_certificate": {
+    "completed": true,
+    "resource_limit": false,
+    "returncode": 0,
+    "elapsed_seconds": 1.0024631950072944,
+    "D_degree": 1,
+    "D_sha256": "3561dbdf6c3febcd2808ea3f28f978e116cbd76eb89dce5f1e10a133dbda92e6"
+  },
+  "replay": {
+    "completed": true,
+    "resource_limit": false,
+    "returncode": 0,
+    "elapsed_seconds": 1.0009141669870587
+  },
+  "artifacts": [
+    {
+      "name": "ratio_unit_smoke.CT.sing",
+      "bytes": 88,
+      "sha256": "9e1cbfee27928f6be342013cb8409665805b164052dd0c110ffaf153d3e63660",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "ratio_unit_smoke.CT.sing",
+          "sha256": "9e1cbfee27928f6be342013cb8409665805b164052dd0c110ffaf153d3e63660"
+        }
+      ]
+    },
+    {
+      "name": "ratio_unit_smoke.CTdenominators.txt",
+      "bytes": 45,
+      "sha256": "555482087e07ab244dcd3d662d38f6c441782cf26ea92aeb27f0d09ea6a9529b",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "ratio_unit_smoke.CTdenominators.txt",
+          "sha256": "555482087e07ab244dcd3d662d38f6c441782cf26ea92aeb27f0d09ea6a9529b"
+        }
+      ]
+    },
+    {
+      "name": "ratio_unit_smoke.G.sing",
+      "bytes": 76,
+      "sha256": "716c42c5787cf44f68685764060c1ab802bb190a001549e90a51f03bfad8f56c",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "ratio_unit_smoke.G.sing",
+          "sha256": "716c42c5787cf44f68685764060c1ab802bb190a001549e90a51f03bfad8f56c"
+        }
+      ]
+    },
+    {
+      "name": "ratio_unit_smoke.T.sing",
+      "bytes": 100,
+      "sha256": "566591bdab811eaae2f21fc45b1ae68aa26d5ec7ead87c0d220f8edc15c94779",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "ratio_unit_smoke.T.sing",
+          "sha256": "566591bdab811eaae2f21fc45b1ae68aa26d5ec7ead87c0d220f8edc15c94779"
+        }
+      ]
+    },
+    {
+      "name": "ratio_unit_smoke.Tdenominators.txt",
+      "bytes": 73,
+      "sha256": "e41dde22c91f442c4d3c9620762ba409c10fd963faf584083ff61d881a9a3cb6",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "ratio_unit_smoke.Tdenominators.txt",
+          "sha256": "e41dde22c91f442c4d3c9620762ba409c10fd963faf584083ff61d881a9a3cb6"
+        }
+      ]
+    },
+    {
+      "name": "ratio_unit_smoke.U.sing",
+      "bytes": 112,
+      "sha256": "56a4b4d11e1d0a3cd591f4326e7a168b9bf0a7a5cdfca2108d2a030878051ff1",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "ratio_unit_smoke.U.sing",
+          "sha256": "56a4b4d11e1d0a3cd591f4326e7a168b9bf0a7a5cdfca2108d2a030878051ff1"
+        }
+      ]
+    },
+    {
+      "name": "ratio_unit_smoke.denominators.txt",
+      "bytes": 45,
+      "sha256": "555482087e07ab244dcd3d662d38f6c441782cf26ea92aeb27f0d09ea6a9529b",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "ratio_unit_smoke.denominators.txt",
+          "sha256": "555482087e07ab244dcd3d662d38f6c441782cf26ea92aeb27f0d09ea6a9529b"
+        }
+      ]
+    },
+    {
+      "name": "ratio_unit_smoke.input000.sing",
+      "bytes": 128,
+      "sha256": "9df4bf481ac6502176c8a1915b6ebfc3f88a7bd0710533d00494386ecea2952e",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "ratio_unit_smoke.input000.sing",
+          "sha256": "9df4bf481ac6502176c8a1915b6ebfc3f88a7bd0710533d00494386ecea2952e"
+        }
+      ]
+    },
+    {
+      "name": "ratio_unit_smoke.replay.txt",
+      "bytes": 156,
+      "sha256": "b32843e78d732d451563b9645d841fb5121d07d5ed7bbec461d8c1405f2e29c4",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "ratio_unit_smoke.replay.txt",
+          "sha256": "b32843e78d732d451563b9645d841fb5121d07d5ed7bbec461d8c1405f2e29c4"
+        }
+      ]
+    },
+    {
+      "name": "ratio_unit_smoke.sing",
+      "bytes": 3496,
+      "sha256": "33c84b2150fcf2c267e91bd460de4f8b0bbad4644176b2196b17c0ce2cf2e603",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "ratio_unit_smoke.sing",
+          "sha256": "33c84b2150fcf2c267e91bd460de4f8b0bbad4644176b2196b17c0ce2cf2e603"
+        }
+      ]
+    },
+    {
+      "name": "ratio_unit_smoke.solver.txt",
+      "bytes": 184,
+      "sha256": "4fc1122393e8f2a9fc557527f86f87724d92ee39c326db41932433a816835f7b",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "ratio_unit_smoke.solver.txt",
+          "sha256": "4fc1122393e8f2a9fc557527f86f87724d92ee39c326db41932433a816835f7b"
+        }
+      ]
+    },
+    {
+      "name": "ratio_unit_smoke.unit_D.json",
+      "bytes": 389,
+      "sha256": "3561dbdf6c3febcd2808ea3f28f978e116cbd76eb89dce5f1e10a133dbda92e6",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "ratio_unit_smoke.unit_D.json",
+          "sha256": "3561dbdf6c3febcd2808ea3f28f978e116cbd76eb89dce5f1e10a133dbda92e6"
+        }
+      ]
+    },
+    {
+      "name": "ratio_unit_smoke.unitconvert.sing",
+      "bytes": 3221,
+      "sha256": "abe3dfdaed892f23afb2bf385cd03f70434ce6a615c08296815327e06575fa2b",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "ratio_unit_smoke.unitconvert.sing",
+          "sha256": "abe3dfdaed892f23afb2bf385cd03f70434ce6a615c08296815327e06575fa2b"
+        }
+      ]
+    },
+    {
+      "name": "ratio_unit_smoke.unitconvert.txt",
+      "bytes": 156,
+      "sha256": "b32843e78d732d451563b9645d841fb5121d07d5ed7bbec461d8c1405f2e29c4",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "ratio_unit_smoke.unitconvert.txt",
+          "sha256": "b32843e78d732d451563b9645d841fb5121d07d5ed7bbec461d8c1405f2e29c4"
+        }
+      ]
+    },
+    {
+      "name": "ratio_unit_smoke.unitverify.sing",
+      "bytes": 2928,
+      "sha256": "76ac1f5d926cea6e12b374a4d662c7347b6e1d73a826e4fe7bb61ef5d84a9a56",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "ratio_unit_smoke.unitverify.sing",
+          "sha256": "76ac1f5d926cea6e12b374a4d662c7347b6e1d73a826e4fe7bb61ef5d84a9a56"
+        }
+      ]
+    },
+    {
+      "name": "ratio_unit_smoke.verify.sing",
+      "bytes": 1668,
+      "sha256": "09411dcc9f4836a512a99625cf3b0a8d45a8f0c75131d27ca967339f8bc55a80",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "ratio_unit_smoke.verify.sing",
+          "sha256": "09411dcc9f4836a512a99625cf3b0a8d45a8f0c75131d27ca967339f8bc55a80"
+        }
+      ]
+    }
+  ]
+}

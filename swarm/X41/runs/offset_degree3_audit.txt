@@ -1,0 +1,12 @@
+FACTOR C terms 17 factors [(2, 1), (12, 1)] seconds 4.328 rss 59332
+FACTOR linear_u1 terms 199 factors [(199, 1)] seconds 4.332 rss 59332
+FACTOR step_0 terms 1 factors [(1, 1)] seconds 4.332 rss 59332
+FACTOR step_1 terms 1 factors [(1, 1)] seconds 4.332 rss 59332
+FACTOR step_8 terms 1 factors [(1, 1)] seconds 4.332 rss 59332
+FACTOR step_17 terms 1 factors [(1, 1), (1, 2)] seconds 4.333 rss 59332
+FACTOR step_25 terms 17 factors [(2, 1), (12, 1)] seconds 4.333 rss 59332
+FACTOR step_26 terms 9468 factors [(1, 1), (3829, 1), (2, 2), (12, 2)] seconds 4.549 rss 60772
+FACTOR step_34 terms 2046 factors [(233, 2)] seconds 4.605 rss 60772
+FACTOR step_35 terms 2046 factors [(233, 2)] seconds 4.66 rss 60772
+FACTOR step_41 terms 1863 factors [(1, 1), (1, 1), (2, 1), (12, 1), (965, 1)] seconds 4.699 rss 60772
+DONE selected initial 7 steps 13 factors 8 bytes 730255 seconds 5.258 rss 63988

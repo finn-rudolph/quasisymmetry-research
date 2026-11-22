@@ -1,4 +1,4 @@
-Last updated 2026-11-22 16:49 by X41 (Codex), structural assistant
+Last updated 2026-11-22 17:01 by X41 (Codex), structural assistant
 
 # Parameter structure of normalized resonance
 
@@ -202,3 +202,53 @@ Consequently, on the explicit open chart C*E!=0 and the recorded parameter guard
 The C=0 divisor is linear in X with coefficient 16(18h^2-12hg-1); any elimination of X on this divisor must separately retain the parameter locus 18h^2-12hg-1=0. The E divisor is not a parameter-only exceptional set, and generic-parameter specialization alone cannot remove it.
 
 All these runs were light polynomial arithmetic, with no Groebner solver: u3 elimination 0.76 s / 45 MB; quadratic-block elimination about 0.3 s / 40 MB; content factorization 0.22 s / 41 MB. They are finished. This is a meaningful reduction of the unresolved necessity problem, not a completeness theorem for Sigma10.
+
+## 9. A second exact chart meets every component of E
+
+The authorized degree-three coefficient calculation included the zero-constant cubic rows and u1/u2 multiples of quadratic rows. No Groebner computation was used. The final dependency-minimal certificate needs only three stage-9 rows q0=T[0,2,3], q1=T[2,0,3], q3=T[4,1,0] and four of their u1/u2 multiples. Thus the cubic rows are unnecessary for this particular result.
+
+Thirteen polynomial row operations give an equation u2=0 and a linear equation L1*u1+L2*u2=0 after inverting explicitly listed contents. Inverting L1 then gives u1=0, and the previously solved u3 equation gives u3=0. The contents and L1 factor into original parameter factors, C, and four background factors of 199,233,965,3829 terms, respectively. Let H be the product of those four background factors. Each factor has exact gcd one with E. Hence gcd(E,H)=1; C also has gcd one with E.
+
+The complete, dependency-minimal proof is `runs/offset_degree3_certificate.json.gz` (about 730 KB), generated and exactly replayed by `offset_degree3_audit.py`. It stores all seven input rows, the thirteen operations, final equations, all content factorizations and their sources. Factor products were checked, and E was never inverted. The broader exploratory trace is preserved in `runs/offset_degree3.json.gz` and its bounded `offset_degree3_steps_*.json.gz` shards; no individual file exceeds 2 MB.
+
+Therefore the low-normal candidates are necessary on the second open chart C*H!=0, using only stage-9 conditions and the old parameter guards. Combined with Section 8, any additional stage-10 component must lie in
+
+    {C=0} union {E=0 and H=0}.
+
+This does not exclude extra components that dominate parameter space: E=H=0 is a codimension-at-least-two background locus in the four variables (h,g,X,Y), and could still project dominantly onto the parameter plane. The nonzero-constant equations remain necessary. The statement only reduces the exceptional locus; it is not global necessity or a classification of Sigma10.
+
+The degree-three arithmetic took about 5-7 seconds and peaked below 100 MB. Exact replay, dependency trimming and factor audit took about 5 seconds and 64 MB. All these runs finished.
+
+## 10. Exact weighted form of the C divisor
+
+On h!=0 put r=g/h, z=1/h^2, A=X/h^3, B=Y/h^5. Direct termwise substitution gives
+
+    C/h^5 = 416-2024r+1684r^2-413r^3
+            +(288-192r-16z)A
+            +(208-392r+116r^2)z+(-28+9r)z^2.
+
+Thus the C chart solves A linearly unless 18-12r-z=0. That parameter/background divisor must be retained separately. The candidate formulas normalize to
+
+    rho/h=(r-4)/2,
+    S/h^2=[8A+8-14r+r^3+(8-6r)z]/r,
+    R/h^3=2(r-4)A/r
+           +[3r^4-18r^3-18r^2+180r-96
+             +(-16r^2+108r-96)z]/(12r).
+
+These formulas are polynomial in z after inverting r, and affine in z. Their algebraic validity follows from the explicit formulas, without assuming that all other equations have the same weight parity.
+
+## 11. Additional stage-11 linear consequence
+
+The unconditional affine stage-11 system was shifted by exactly the same invertible offset change. Of its new rows, T[2,5,0], D[0,6,1], D[2,5,0] have zero offset constant and degree two; D[0,7,0] has degree one and is exactly the already known linear relation. The new T[2,5,0] row produces, after the same two quadratic-column eliminations, another linear equation with coefficient term counts (234,147).
+
+Pairing this new equation with the first old linear equation gives determinant
+
+    nonzero rational scalar * h^2*g*(8h+g)*C*K,
+
+where K has 691 terms and separate degrees (h,g,X,Y)=(22,15,7,3). Exact gcd(E,K)=1. The four-operation proof and factorization are in `runs/offset11_linear_certificate.json.gz` (about 32 KB); the gcd is checked in `runs/offset11_difference.json.gz`.
+
+An explicit guard audit matters here. Cleaning the unused D[0,6,1] row after u3 substitution introduces the additional factor g-5h. This is not an original guard. That row is not used in the selected proof. `offset_eliminate.py` now records cleaning guards row by row, and the stage-11 certificate includes only the used inputs 0,3,11,27. Its input guards and removed contents have all been exactly factored against the original six factors {h,g,g+8h,g+16h,g-2h,g-8h}; the audit passes. Thus this stated result does not require g-5h!=0. The broader exploratory row matrix explicitly retains the optional g-5h localization.
+
+On the original parameter chart and C!=0, every stage-11 solution outside E=K=0 must therefore satisfy all three candidate low-normal formulas. The joint exceptional locus is sharper than the earlier E divisor. Since E and K are coprime as polynomials in Q[h,g,X,Y], they are also coprime after passing to Q(h,g)[X,Y]; their intersection is zero-dimensional over the generic parameter field. This only makes the candidate extra backgrounds finite over that field. It does not show that no extra solution exists, and it does not make the projection finite in parameter space. The C=0 chart, all nonzero-constant stage-11 rows and all excluded parameter strata remain necessary.
+
+The full stage-11 offset extraction took about seven seconds and 70 MB; the low-degree linear algebra took under two seconds and 52 MB. The certificate replay and factor audit completed. No process from these calculations remains running.

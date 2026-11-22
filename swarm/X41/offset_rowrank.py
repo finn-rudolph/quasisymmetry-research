@@ -1,11 +1,13 @@
-# Last updated 2026-11-22 16:45 by X41 (Codex), structural assistant
+# Last updated 2026-11-22 17:01 by X41 (Codex), structural assistant
 """Light polynomial Gaussian elimination; background divisions are recorded."""
-import gzip,json,subprocess,time,resource
+import argparse,gzip,json,subprocess,time,resource,re
 from pathlib import Path
 from flint import fmpq_mpoly_ctx,Ordering
 from affine_reduce import parse
 H=Path(__file__).resolve().parent
-d=json.loads(gzip.decompress((H/'runs/offset_eliminate.json.gz').read_bytes()))
+ap=argparse.ArgumentParser();ap.add_argument('--input',default='offset_eliminate');ap.add_argument('--tag',default='offset_rowrank')
+args=ap.parse_args();assert all(re.fullmatch(r'[A-Za-z0-9_]+',s) for s in [args.input,args.tag])
+d=json.loads(gzip.decompress((H/'runs'/(args.input+'.json.gz')).read_bytes()))
 names=d['names'];c=fmpq_mpoly_ctx.get(names,ordering=Ordering.lex)
 rows=[];seen=set();start=time.time();steps=[];pivots=[]
 for r in d['rows']:
@@ -47,6 +49,6 @@ out={'updated':subprocess.check_output(['date','+%Y-%m-%d %H:%M'],text=True).str
      'steps':steps,'scope':'Gaussian rank over background fraction field; all divisions recorded, not all backgrounds.'}
 payload=gzip.compress((json.dumps(out,separators=(',',':'))+'\n').encode(),mtime=0)
 assert len(payload)<2000000
-(H/'runs/offset_rowrank.json.gz').write_bytes(payload)
+(H/'runs'/(args.tag+'.json.gz')).write_bytes(payload)
 print('DONE rank',len(pivots),'seconds',round(time.time()-start,3),
       'rss',resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,flush=True)

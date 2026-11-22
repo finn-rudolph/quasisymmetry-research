@@ -1,6 +1,14 @@
-Last updated 2026-11-22 16:54 by X41 (Codex)
+Last updated 2026-11-22 17:09 by X41 (Codex)
 
 Status: RESUMED by explicit user/orchestrator instruction. Turn1 report archived as result_turn1.md; the active target is all-parameter Sigma10 and Gamma11.
+
+## 2026-11-22 17:09: characteristic-zero stage11 resonance and ratio certificate route
+
+- Exact arithmetic now certifies the F37 seed (h,g,a2,a3)=(1,19,13,33): all13 conditional residuals vanish, the four-core Jacobian determinant is14, and all87 original J11 rows annihilate the reconstructed normalized vector. Original J ranks21/22, withouts0 rank21; all66456 coefficient denominators are37-units. Guards D=20,6h+g=25,U=26,E41=6,C=30,E=19,K=23. Files positive37_control.md/.py and runs/positive37_control.json/.txt.
+- Written torsion-free descent from the conditional finite-flat rank9 algebra shows all13 residuals generate the same ideal as F,G,H_D007,H_D601 off originalD and6h+g, without the E41 graph exclusion. Multivariate Hensel therefore lifts the simple seed to an algebraic characteristic-zero normalized stage11 resonance. The C*E/C*K necessity certificates identify this local full incidence with the conditional model, isolated after quotienting the known free a8 tail. No assertion yet that Gamma11 is globally finite, or that no other incidence branch projects through this parameter pair. Proof being consolidated in conditional_hensel.md; unrefereed.
+- Exact weighted scaling is now checked coefficient by coefficient for both full affine systems and all13 conditional rows: r=g/h,z=1/h^2,A=a2/h^3,B=a3/h^5,S=vs1/h^2,R2=vr2/h,R3=vr3/h^3. The finite etale double cover h^2*z=1 recovers the h!=0 original chart. scaled_chart.md and runs/scaled_affine11.json.gz (1.25MB) record all guards; no6h+g/E41 exclusions.
+- New concrete cluster request sigma11_ratio_Q uses the FULL unconditional scaled system over Q(r), 7unknowns including z and its inverse,1core32GB48h. A unit certificate explicitly clears transformation denominators to a polynomial identity D(r)=I*C, confining Gamma11 to finitely many ratio lines; each remaining fibre would still need examination. Generated inputs and planted unit/nonunit certificate replay controls passed; no actual scaled model solved locally. README section and scaled_generic_gb.py.
+- Long local generic10Q_dp remains active (~45minutes/10500s,650MBRSS), with no limit reached. Three previous cluster requests remain REQ only. Lightweight Newton lifting and structural simplification continue while it runs; no result.md is being written.
 
 ## Plan and constraints
 

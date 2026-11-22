@@ -1,4 +1,4 @@
-Last updated 2026-11-22 16:51 by X41 (Codex)
+Last updated 2026-11-22 17:05 by X41 (Codex), parameter-input assistant
 
 # Proposed X41 parameter jobs (not registered here)
 
@@ -259,3 +259,68 @@ Interpretation:
 - A timeout or memory limit triggers resource escalation, not a mathematical conclusion or lane termination.
 
 Do not register this optional request automatically if the smaller full conditional plane resolves the needed projection first.
+
+## sigma11_ratio_Q
+
+Priority high for the FULL unconditional model. Resources: 1 core, 32 GB,
+48 hours. This replaces the two symbolic coefficient parameters h,g by the
+single ratio parameter r=g/h, with the scale z=1/h^2 retained as an unknown.
+Run through the orchestrator's shell_job.sbatch from the repository root:
+
+    MALLOC_ARENA_MAX=2 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -B swarm/X41/scaled_generic_gb.py --model full --order dp --seconds 172000 --tag sigma11_ratio_full_Q --replay > swarm/X41/runs/sigma11_ratio_full_Q.txt 2>&1
+
+The input is all44 unconditional rows of runs/scaled_affine11.json.gz plus
+z*invz-1, over Q(r), with unknowns(S,R2,R3,A,B,z,invz). No low-normal candidate
+is imposed. The prepared input has three chunks of1720707,1633371,1059325bytes;
+all paths are repository-relative. The generator rechecks every scaled source
+guard against r*(r+8)*(r+16)*(r-2)*(r-8), and retains the original case table.
+
+The driver imports the frozen affine_gb.py certificate helpers without editing
+that file. It saves the monic basis G, matrices T,U with I*T=G and G*U=I,
+checks every S-pair, and requires a deliberately corrupted identity to fail.
+If G=[1], it takes the least common multiple D(r) of all coefficient
+DENOMINATORS in T, verifies that each divides D, constructs C=D*T, and then
+checks the actual polynomial identity
+
+    D(r)=sum_i C_i(r,S,R2,R3,A,B,z,invz)*I_i
+
+in a fresh polynomial ring over Q, with r as a polynomial variable. Every
+coefficient denominator of C is checked to be a rational scalar. The complete
+certificate is replayed in a fresh process. Large artifacts are gzip-compressed
+and chunked below1.8MB; manifests retain original and chunk hashes.
+
+Expected outcomes:
+
+- Checked unit certificate with nonzero D: all full normalized stage11
+  resonances on the source chart lie over the finitely many roots of D(r).
+  This gives a finite collection of ratio lines g=r*h, not a finite set of
+  parameter pairs. Each remaining ratio fibre and every original guard line
+  still needs examination. Denominator roots may be certificate artifacts.
+- Nonunit basis: retain both ideal-inclusion certificates, its dimension and
+  finite length when applicable. This diagnoses generic-ratio solutions over
+  an algebraic closure; it does not by itself give a real solution. No FGLM is
+  attempted, and no unit conclusion is inferred from a partial basis.
+- Resource limit: retain the exact formulation and partial artifacts, then
+  extend memory/time or use structural simplification. No mathematical
+  conclusion follows from the limit.
+
+Case table: h=0 is outside this ratio chart; r=0 is g=0 outside AX; ratios
+-16,-8,2,8 are the original removed guard lines. They have separate original-J
+inputs in runs/guard11_*. The condition z!=0 is enforced explicitly; z=0
+corresponds to no finite h. Real reconstruction additionally requires z>0;
+over an algebraic closure every nonzero z has two lifts h with h^2*z=1.
+The extra r=-6 and E41 graph guards are NOT imposed in this formulation.
+
+Optional lower-priority CONDITIONAL companion, only if separately scheduled:
+
+    MALLOC_ARENA_MAX=2 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -B swarm/X41/scaled_generic_gb.py --model conditional --order dp --seconds 172000 --tag sigma11_ratio_conditional_Q --replay > swarm/X41/runs/sigma11_ratio_conditional_Q.txt 2>&1
+
+This uses all13 rows of runs/scaled_conditional.json plus z*invz-1 in
+(A,B,z,invz), still over Q(r). Its certificate would bound only the branch
+satisfying the candidate low-normal formulas until necessity is proved.
+
+Local validation was limited to generation and tiny planted controls. The unit
+control produced and verified D=r-3; the nonunit control correctly returned
+dimension1. Both passed exact certificate checks, injected-error rejection and
+fresh-process replay: runs/ratio_unit_smoke.txt and ratio_nonunit_smoke.txt.
+No actual scaled model was solved locally by this request's author.
