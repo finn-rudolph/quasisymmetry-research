@@ -1,4 +1,4 @@
-Last updated 2026-11-22 15:28 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-22 15:36 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -38,12 +38,9 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
 - M61: resume after 65519 answers (or now on the 65521 answer, if the user prefers), then its referee.
 - Round 10 so far: M68, M69, X41 prior-art only (X41's re-aimed brief kept); M70, M71 refereed; M67/CENQ checked
   (`swarm/M67/REVIEW.md`). M69's attempts line and K64's mechanism go to the next referee or the close.
-- Waiting for the user: the close's open questions (reported 22 Nov; explained again 22 Nov 15:50):
-  six small rule proposals of the graph cleanup (kill-by-PID to COMMON; ORCH close order draft -> cleanups -> record
-  referee; "superseded" in the cleanup table; prior-art check without a lane; model policy stated once; review_log row
-  in ORCH "Lessons"); Q2 (8fed9423) restated to Theorem 1's scope?; Theorem G under Prop. Z and G* odd weight as
-  implication facts?; graph README sentence for "in outline" footing; 11bdaf28's exporter link (minutes, M62's
-  `harm_gen.py`).
+- The close's open questions decided (the user, 22 Nov 15:55: all as recommended): rule edits done (26fa508); Q2 kept as
+  stated; a short referee (Opus xhigh, cores 8-11) runs for M68's and M69's findings, the two Theorem G implication
+  facts (M66 v12, v13) and 11bdaf28's exporter link (M62's method); review its diff and commit.
 - Next free IDs: M74, X42 (`swarm/ORCH/codex_lane.sh` accepts X1..X50).
 - Cancelling or otherwise destroying cluster jobs: only on the user's explicit go. `mit_normal` showed week-long
   start estimates on 20 Nov; `mit_preemptable` starts fast but restarts long jobs from scratch.
