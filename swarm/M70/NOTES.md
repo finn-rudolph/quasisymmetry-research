@@ -1,8 +1,8 @@
-Last updated 2026-11-22 13:42 by lane M70 (Claude Opus 5.5)
+Last updated 2026-11-22 13:46 by lane M70 (Claude Opus 5.5)
 
 # M70 notes
 
-**Status (2026-11-22 13:35):** item 1 done; item 2: F4 line forms fail at 3 GB; Newton route: E_T component through (23,26,11) mod 43 has degree > 125. Running: Newton at (1,3,39) mod 53; next: h = 0 chart.
+**Status (2026-11-22 13:46):** result.md drafted (items 1-4, h = 0, case table); cluster requests pending; ET0 mod 65521 running locally (3 GB); generator from-scratch test running.
 
 ## Plan
 - Item 1 (required): exact odd core over Q (symbolic (h,g,s)), 22 monomial pivots as guards, 4 zero columns,
@@ -107,3 +107,13 @@ Last updated 2026-11-22 13:42 by lane M70 (Claude Opus 5.5)
   e7_5 included); E_T at h = 0 ("ET0") = 24 equations in 23 unknowns: expected EMPTY. If ET0 is inconsistent, M40
   Theorem 2 (no hypothesis on h) gives (AX)(i) on the guard plane h0 = 0 at stage 10 (fact 344bb284 open).
   Running: `h0_rigid.py 65521 --solve ET0` (msolve -g 1, 3 GB); `h0_line.py 101 3,0 0,1` (C0 on a line; slow).
+- 2026-11-22 13:44 Registered cluster requests (README `cluster/README.md`, generator `cluster/gen_targets.sh`, tested from
+  scratch: cores rebuilt with the same sha256, targets lint clean): **ET_LINES** (L43 control, L31 generic),
+  **ET_PLANES** (P43 with control (26, 11) via -e 10; P31 solve), **ET_H0** (h = 0: ET0 at 65521, 65519, control).
+  Pending answers. Follow-up when P31 answers: stage 10 at every E_T orbit of the plane (M40's ext10 at the full jet
+  built by EC9's substitution, as in `crosscheck.py`'s fullpt); when ET_H0 answers [1]: cross-check by a second engine
+  (e.g. M40's own h = 0 slice reduction at census points) before any claim on 344bb284.
+- 2026-11-22 13:44 h = 0 even core on the line (3, t) of the (g, s)-plane mod 101 (`h0_line.py`): no answer in 300 s (msolve,
+  1.9 GB): C0 has many points per line (high degree), as M31's H9i (5.5 h) suggested.
+- 2026-11-22 13:46 Plane h = 23 mod 43, kernel form, local (3 GB, 2 threads): SIGSEGV at 2.7 GB after 436 s, F4 degree 14
+  (matrices 122857 x 541853) (`runs/etp_ker_h23_p43.txt`). result.md written (draft; final after ET0).
