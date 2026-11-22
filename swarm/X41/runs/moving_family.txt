@@ -1,0 +1,17 @@
+SLICE 1 3 vdim 9 sec 0.078 rss 37876 checks [True, True, True, True] nr3const 41/12
+SLICE 1 5 vdim 9 sec 0.094 rss 50764 checks [True, True, True, True] nr3const 23/60
+SLICE 1 7 vdim 9 sec 0.106 rss 50764 checks [True, True, True, True] nr3const 1187/84
+SLICE 2 3 vdim 9 sec 0.101 rss 50924 checks [True, True, True, True] nr3const 509/12
+SLICE 2 5 vdim 9 sec 0.105 rss 50924 checks [True, True, True, True] nr3const 307/12
+SLICE 2 7 vdim 9 sec 0.089 rss 50924 checks [True, True, True, True] nr3const 215/84
+SLICE 2 9 vdim 9 sec 0.108 rss 50924 checks [True, True, True, True] nr3const -235/36
+SLICE 3 4 vdim 9 sec 0.098 rss 50924 checks [True, True, True, True] nr3const 410/3
+SLICE 3 7 vdim 9 sec 0.109 rss 50924 checks [True, True, True, True] nr3const 7607/84
+SLICE 3 11 vdim 9 sec 0.109 rss 50924 checks [True, True, True, True] nr3const -1105/132
+SLICE 4 3 vdim 9 sec 0.102 rss 50924 checks [True, True, True, True] nr3const 1769/12
+SLICE 4 5 vdim 9 sec 0.114 rss 50924 checks [True, True, True, True] nr3const 18923/60
+SLICE -1 5 vdim 9 sec 0.116 rss 50924 checks [True, True, True, True] nr3const 1643/60
+SLICE -2 3 vdim 9 sec 0.109 rss 50924 checks [True, True, True, True] nr3const -2155/12
+SLICE 1/2 3 vdim 9 sec 0.077 rss 50924 checks [True, True, True, True] nr3const 5/12
+SLICE 3/2 5 vdim 9 sec 0.1 rss 50924 checks [True, True, True, True] nr3const 233/60
+DONE 16 slices elapsed 5.322 json_sha256 2d94f0a7eceb998f0653c8687442226f60f1eea16421289341ff52976b45af86

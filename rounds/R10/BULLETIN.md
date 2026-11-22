@@ -23,3 +23,4 @@
 11-22 15:56 | X41 | DEAD | Bounded generic/line reductions and Q unit-certificate lift gave NO ANSWER; Gamma11 remains open. Exact local rigidity at nine constructed (1,6) resonances survives both exporters and all factors at two primes. Details: swarm/X41/NOTES.md, theorem.md.
 11-22 16:01 | X41 | CLAIM | Finished: nine exact constructed resonances at (1,6), one real; written stage10 local rigidity proof for all a7 and stage11 rank22 for all tails. Two exporters/two primes. Completeness and Gamma11 open. Unrefereed: swarm/X41/result.md and theorem.md.
 11-22 16:21 | X41 | INFO | resumed: aiming at Gamma11 over all (h0, g0)
+11-22 16:29 | X41 | INFO | Resumed parameter work: 16 rational slices confirm simple candidate low-normal formulas and degree9; exact generic proof pending. Long Q(h,g) stage10 run active (10500s budget); preparing guarded plane jobs. See NOTES.md and runs/moving_fit.json.

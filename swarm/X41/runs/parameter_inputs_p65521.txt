@@ -1,0 +1,5 @@
+GENERATED /home/d92/Code/mhd/swarm/X41/cluster/inputs/sigma11_plane_p65521.ms rows 57 variables 12 sha256 c2e661fb2de9cd95aa3527b39128a55695d532dc20d44b1b5797a86c8056dd0f
+PARAMETERS ['h0', 'g0'] ELIMINATE_FIRST 10 GUARD 2048*h0^5*g0 - 896*h0^4*g0^2 - 96*h0^3*g0^3 + 14*h0^2*g0^4 + h0*g0^5
+DROPPED_VARIABLES [] UNCONSTRAINED_NORMAL_DIRECTIONS []
+KUMMER_DEGREE 1 WEIGHTED_MAX_DEGREE 29 MISSING_TOP ['u_s1v', 'u_nr3', 'a2v', 'a3v', 'a4v', 'a5v', 'a6v', 'a7v']
+METADATA /home/d92/Code/mhd/swarm/X41/cluster/inputs/sigma11_plane_p65521.json

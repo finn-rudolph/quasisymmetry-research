@@ -1,10 +1,10 @@
-Last updated 2026-11-22 16:01 by X41 (Codex)
+Last updated 2026-11-22 16:29 by X41 (Codex)
 
-Status: finished exploration. result.md and theorem.md contain the deliverables; no computation remains active, and there are no cluster requests.
+Status: RESUMED by explicit user/orchestrator instruction. Turn1 report archived as result_turn1.md; the active target is all-parameter Sigma10 and Gamma11.
 
 ## Plan and constraints
 
-- Work only in swarm/X41; no network, package installs, direct git or cluster runs.
+- Work only in swarm/X41; no network, package installs, direct git or direct cluster access. Cluster requests through swarm/sw ask are now explicitly authorized.
 - All Python goes through swarm/sw run X41; one heavy process at a time, default 3 GB.
 - Start from prior/J matrices, but derive guarded resonance conditions structurally and seek an independent check.
 - Separate first-order resonance from actual branches and local conclusions from the global (AX)(i) problem.
@@ -19,7 +19,7 @@ Status: finished exploration. result.md and theorem.md contain the deliverables;
 
 ## Next
 
-No further lane runs planned. Referee review is the next external step. Global resonance loci remain open; do not infer completeness from the fast solver answer. New structural routes and reusable tools are listed in result.md.
+Run the generic stage10 system over Q(h,g) in full degree reverse lexicographic order, with a three-hour local budget. Prepare larger parameter-plane jobs and weighted variants for the cluster in parallel. Examine the moving degree-nine family and seek a finite flat presentation plus parameter resultant. Do not recreate result.md before the all-parameter question is answered or full-length attempts and escalations leave a genuine mathematical impasse.
 
 ## 2026-11-22 15:16: exact initial reduction and structural corrections
 
@@ -73,3 +73,18 @@ No further lane runs planned. Referee review is the next external step. Global r
 - A separate read-only audit found no substantive gap in the finite-algebra Nakayama lift, local smoothness proof or quadratic normalization. theorem.md now explicitly restricts the divided system F/t=0 to putative nonsymmetric branches; symmetric points off resonance need not satisfy it.
 - runs/final_audit.txt checks that all Markdown-linked artifacts exist, every file under this lane is below2000000 bytes, and records hashes of the principal certificates. The helper reports no cluster jobs for X41. Both assistants and all timed subprocesses have finished.
 - Stop reason: the structural and bounded computational variants pursued here are exhausted; a useful exact local theorem has been obtained, while the generic questions need the new simplifications described in result.md. No claim of a global solution, complete resonance census, or uniform control at infinity is made.
+
+## 2026-11-22 16:24: continuation authorized; previous local limits are not results
+
+- First action renamed result.md to result_turn1.md, followed by the requested INFO sync (8d49641).
+- Read updated rules/LANE.md item4 and K65/K70. The short timeouts in turn1 are resource interruptions, not dead approaches. Their historical logs and report remain archived; they do not justify stopping the all-parameter task.
+- Main generic attempt will use the full dp order at stage10, unlike turn1's expensive block-lp stage9 elimination. Budget up to10500s inside SW_TIMEOUT10800, default3GB; memory/time pressure will be escalated, including cluster requests.
+- Structural assistant examines universal low-normal relations and grading; independent assistant prepares strict, guarded parameter generators and cluster commands. Neither is authorized to run a competing heavy process.
+
+## 2026-11-22 16:29: moving-family calibration and new exact pivot route
+
+- One heavy run remains active: generic10Q_dp over Q(h,g), stage10, default3GB/10500s. It has completed input interreduction and is computing std; RSS about142MB at240s.
+- A separate expressly authorized lightweight calibration took5.32s, peak50MiB:16 varied rational(h,g) pairs all have solver degree9 and the same three simple low-normal relations. This is slice evidence only, not a generic proof. runs/moving_family.json and moving_family.txt.
+- Candidate formulas: v_nr2=(g-4h)/2; v_s1=(8*a2+8*h^3-14*h^2*g+g^3+8*h-6*g)/g; v_nr3=2*(g-4h)*a2/g+N/(12*g), where N=3*g^4-18*h*g^3-18*h^2*g^2+180*h^3*g-96*h^4-16*g^2+108*h*g-96*h^2. The last formula fitted12slices and matched4withheld slices exactly (negative/fractional parameters included); runs/moving_fit.json and moving_fit.txt.
+- Structural reading finds parameter-unit pivots for background coordinates after v_s0=1: a4 at stage8, a5 at stage9, a6 at stage10, and potentially a7 at stage11. Eliminating these before polynomial GB is a substantive simplification; a2 is a more promising primitive coordinate than the large a6 shape.
+- Cluster generator is being validated at both65521 and65519, with all guards retained and bad-prime denominators rejected. Guard strata must use the original J, not specialize divided reduced equations.

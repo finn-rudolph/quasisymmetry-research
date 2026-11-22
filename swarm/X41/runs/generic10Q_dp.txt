@@ -1,0 +1,6 @@
+source dd234f44f2ead47d48d944d43bd443ee069c7d82f8114eccc9a17783de4669d7 script b630646c8a3e18df4d80bdd7f0c1fb6dd48f556f8fd5ecd0cf2b16215fd20b01 stage 10 prime 0 order dp vars ['vs1', 'vr2', 'vr3', 'a2v', 'a3v', 'a4v', 'a5v', 'a6v'] seconds 10500
+CHILD_PID 20
+RUNNING 60.0 VmPeak:	  708176 kB VmRSS:	   94964 kB solver_bytes 14
+RUNNING 120.0 VmPeak:	  755468 kB VmRSS:	  142224 kB solver_bytes 14
+RUNNING 180.0 VmPeak:	  755468 kB VmRSS:	  142192 kB solver_bytes 14
+RUNNING 240.0 VmPeak:	  755468 kB VmRSS:	  142256 kB solver_bytes 31
