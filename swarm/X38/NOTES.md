@@ -1,4 +1,4 @@
-Last updated 2026-11-21 19:11 by X38 (Codex)
+Last updated 2026-11-21 19:12 by X38 (Codex)
 
 # X38 working notes — D1 achieved as a two-prime stage11 CLAIM
 
@@ -84,7 +84,8 @@ report the stage11plane as finite-stage10 or infer an all-h surface fromh3.
 The new conic identity makes further extension-field fibre runs redundant.
 No additional cluster request is needed for the completed plane calculation.
 
-The tracked-file audit is runs/record_check.txt, including .gz and .sing evidence.
+The tracked-file audit is runs/record_check.txt:221 files PASS, none missing or
+oversized, including .gz and .sing evidence.
 All writes are in X38, Python runs through swarm/sw, no network or packages.
 
 ## Historical measurements before the cluster outcome
@@ -133,10 +134,10 @@ the deterministic validation count, current timing, and measured closure. The
 original M57 dense evaluation backend would allocate tens of GB; the new geometric
 chunk backend avoids this, with full-size interpolation measured below2GiB.
 
-The prior D3 curve-only draft is superseded by the full gated plane_closure
-request in cluster/README.md. Closure is now calibrated; no plane is decided
-until all global identities and both-prime closure gates pass. This does not
-declare I4 dead.
+The prior D3 curve-only draft was superseded by the full gated plane_closure
+request in cluster/README.md. At that historical stage closure was calibrated
+but the plane was undecided. The completed global identities, residual analysis
+and conic units now decide the nominal-stage11 plane as recorded above.
 
 ## Shared factors and exact reasoning
 
@@ -192,4 +193,7 @@ Corrections found:
   assemble that mixed demonstration folder. The draft campaign uses a fresh folder.
 
 Interpolation output alone is insufficient. The new campaign reducer adds all
-numerator-vector checks and a rigorous residual degree bound. The full X38 plane remains OPEN after the completed campaign for the exact residual described in result.md; h=0, all parameters and Q are also open.
+numerator-vector checks and a rigorous residual degree bound. The residual left
+by the original campaign has now been closed on its conic at both primes;
+the current nominal-stage11 plane decision is in result.md. Finite stage10,
+h=0, other planes, all parameters and Q remain open.

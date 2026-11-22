@@ -1,4 +1,4 @@
-Last updated 2026-11-21 19:11 by X38 (Codex)
+Last updated 2026-11-21 19:12 by X38 (Codex)
 
 # X38 result: h=3 plane decided at nominal stage11 modulo two primes
 
@@ -279,4 +279,6 @@ The finite stage10 plane, other h-planes, characteristic zero and an intrinsic
 explanation remain open. Earlier weighted-support measurements and exact
 conditional lemmas remain in NOTES.md, theorem.md and closure_theory.md.
 No new cluster request was registered. All local runs have finished; X38 stops.
-The final tracked-file audit is [record_check.txt](runs/record_check.txt).
+The final tracked-file audit passes for221 source/evidence files, including
+compressed inputs and Singular scripts: none missing or over2MB
+([record_check.txt](runs/record_check.txt)).
