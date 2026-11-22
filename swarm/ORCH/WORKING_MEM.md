@@ -1,4 +1,4 @@
-Last updated 2026-11-22 14:04 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-22 14:08 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -27,8 +27,8 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
   `rounds/R10/cluster_out/M61_IIA10W/`, not R9's), then its referee (it also enters M61's new ideas in R10 from I34).
 - Cluster: M67/CENQ (quadruple census at 15 primes, 30083360-30083376; the user's go 13:40), M70's seven jobs
   (30083787-30083793; ET_LINES, ET_PLANES, ET_H0) and M61/IIA10W 65519 run. M61/IIA10W 65521: plane chart AN UNIT
-  (13:42; OUT row): the (ii-a) first target mod 65521 on the whole plane (CLAIM). Proposed to the user: start the
-  prior-art check of the (ii-a) lift over Q now.
+  (13:42; OUT row): the (ii-a) first target mod 65521 on the whole plane (CLAIM). Running: the prior-art check of
+  M72 ((ii-a) first target over Q by K67; cores 12-15; the user's go 14:15).
   Watcher: `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]'` (the prep job and the
   sentinel M67-cenqdone are watched); restart it after every notification. When CENQ is done: OUT rows via
   cluster_out.py, then a cluster-result check (Opus xhigh) before anything changes the graph or IDEAS U5/I24.
@@ -47,7 +47,7 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
   in ORCH "Lessons"); Q2 (8fed9423) restated to Theorem 1's scope?; Theorem G under Prop. Z and G* odd weight as
   implication facts?; graph README sentence for "in outline" footing; 11bdaf28's exporter link (minutes, M62's
   `harm_gen.py`); untracked large M31 json files (git-ignore?).
-- Next free IDs: M72, X42 (`swarm/ORCH/codex_lane.sh` accepts X1..X50).
+- Next free IDs: M73, X42 (`swarm/ORCH/codex_lane.sh` accepts X1..X50).
 - Cancelling or otherwise destroying cluster jobs: only on the user's explicit go. `mit_normal` showed week-long
   start estimates on 20 Nov; `mit_preemptable` starts fast but restarts long jobs from scratch.
 
