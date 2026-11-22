@@ -1,0 +1,16 @@
+2026-11-21 20:29:13 START ACTUAL ARC IMAGE top [0, 0, 0, 0, 0, 0] unknowns 236 precision 7
+2026-11-21 20:29:15 LOWER SCHUR PIVOT valuation 1 remaining 11 known_order 6
+2026-11-21 20:29:15 LOWER SCHUR PIVOT valuation 3 remaining 10 known_order 4
+2026-11-21 20:29:15 BOUNDED INPUT rank 5 crossing 7 lower valuations [1, 3]
+2026-11-21 20:29:15 OUTPUT SATURATION PIVOT row (5, 1, 0) valuation 0 known_order 4
+2026-11-21 20:29:15 OUTPUT SATURATION PIVOT row (3, 3, 0) valuation 0 known_order 4
+2026-11-21 20:29:15 OUTPUT SATURATION PIVOT row (1, 5, 0) valuation 0 known_order 4
+2026-11-21 20:29:15 OUTPUT SATURATION PIVOT row (5, 0, 1) valuation 0 known_order 4
+2026-11-21 20:29:15 OUTPUT SATURATION PIVOT row (3, 2, 1) valuation 0 known_order 4
+2026-11-21 20:29:15 OUTPUT SATURATION PIVOT row (3, 1, 2) valuation 1 known_order 3
+2026-11-21 20:29:15 OUTPUT SATURATION PIVOT row (1, 4, 1) valuation 2 known_order 2
+2026-11-21 20:29:15 ACTUAL ARC LIMIT bounded 5 crossing 7 limit 7 cross+limit 8 zero_strain+limit 7 bounded+cross 7 bounded+limit 7
+2026-11-21 20:29:15 MONOMIALS [(5, 1, 0), (5, 0, 1), (3, 3, 0), (3, 2, 1), (3, 1, 2), (3, 0, 3), (1, 5, 0), (1, 4, 1), (1, 3, 2), (1, 2, 3), (1, 1, 4), (1, 0, 5)]
+2026-11-21 20:29:15 LIMIT IMAGE [[1, 0, 0, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0, 0], [0, 1, 0, 0, 0, 0, 0], [0, 0, 0, 65511, 1, 0, 0], [0, 0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0, 0], [0, 0, 0, 5, 32760, 6556, 1], [0, 0, 0, 0, 0, 65520, 0], [0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0]]
+2026-11-21 20:29:15 BOUNDED IMAGE [[0, 0, 65497, 39303, 0, 0, 43004, 54043, 17266, 63159], [0, 0, 0, 0, 0, 0, 64753, 65451, 14, 462], [0, 0, 0, 65489, 65441, 0, 42896, 0, 3702, 14056], [0, 0, 0, 0, 0, 0, 7680, 0, 65281, 58801], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 65497, 64849, 36092, 0, 38778, 64328], [0, 0, 0, 0, 0, 0, 61681, 0, 120, 3360], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]]
+2026-11-21 20:29:15 DONE ACTUAL ARC IMAGE

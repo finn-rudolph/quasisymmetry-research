@@ -1,4 +1,4 @@
-Last updated 2026-11-21 20:20 by X40
+Last updated 2026-11-21 20:29 by X40
 
 # X40 working notes
 
@@ -19,3 +19,10 @@ Next: finish required readings; inspect M25 elimination records to retain polyno
 - `fuchsian_analysis.md`: analytic (i) can replace only finite (i), retaining (ii-a),(ii-b). Closure catches all finite vanishing orders of a, but a negative fixed-(h,g,s) slice result does not exclude a genuine recentering with moving parameters. Under the definite flux Hessian a1 is nonzero; strict-extremum geometry excludes a identically zero. On h=s,g!=0, a1=g/2, so U10 is not line tangency.
 
 Next: finish saved arc and shape checks; test whether the U11 lattice distinction can be measured on the actual arc without a new costly rational-function campaign; examine special-plane consequences through the smoothness criterion. Ordinary stage9 closure does not impose contact identities and cannot itself decide stage10.
+
+## Actual stage9 arc: U11 persists
+
+- Saved bounded arcs now solve all56 raw stage9 equations through a^7 for both top choices; `runs/full_jet_arc_order7.txt`, `work/full_jet_arcs.json`. Original untruncated M25 evaluation confirms the same coefficients. This is not a contact/recentring arc.
+- Final `runs/cover_check.txt` verifies squarefree shape length536, forward ideal inclusion and a +1 fault. Equal finite colength proves equality, avoiding the expensive backward reduction. Two extra verification attempts were stopped (fault-basis recomputation timed out; backward high-degree reduction unnecessary). No result depends on them.
+- `arc_witness.py` reconstructs chi and u=N/W in Cartesian coordinates and verifies the actual low4 witness equations modulo a^8. On the first actual arc, `arc_image.py`, `runs/arc_image_0_order7.txt`: lower B Smith orders1,3; bounded-input image rank5, crossing rank7, saturated limitrank7, unionrank8; limit agrees exactly with the zero-strain coordinate image. Output Smith orders1,2 after5units. Thus restricting to the actual stage9 solution locus does not remove U11 on this arc. CLAIM: exact mod65521, one sheet, one arc; same high-fibre engine as X39.
+- New task: include the affine source in the raw line frame on that same actual arc. `line_affine_export.py` freezes the five crossing low coordinates, retains every other coordinate through stage10 and exports lower Jacobian B, later map P, and source b. Its relative fibre is distinct from X39's fixed-low4 fibre; compare with that caveat.

@@ -1,4 +1,4 @@
-# Last updated 2026-11-21 20:19 by X40
+# Last updated 2026-11-21 20:25 by X40
 """Inspect a stored M25 crossing ideal by exact Singular FGLM; no msolve.
 
 Usage: swarm/sw run X40 swarm/X40/cover_check.py
@@ -41,7 +41,8 @@ for(i=2;i<=size(H);i++) {{
 if(det(Sh)==0) {{ shape=0; }}
 print("SHAPE_LINEAR "+string(shape));
 ideal Icheck=imap(r,I);
-print("INPUT_REDUCES_TO_SHAPE "+string(reduce(Icheck,H)==0));
+print("INPUT_REMAINDER_SIZE "+string(size(reduce(Icheck,H))));
+print("FAULT_REMAINDER "+string(reduce(Icheck[1]+1,H)));
 list ff=factorize(f);
 for(i=2;i<=size(ff[1]);i++) {{ print("FACTOR "+string(deg(ff[1][i]))+" MULT "+string(ff[2][i])); }}
 print("SQUAREFREE_GCD "+string(gcd(f,diff(f,var(nvars(s))))));

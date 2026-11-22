@@ -1,4 +1,4 @@
-// Last updated 2026-11-21 20:20 by X40
+// Last updated 2026-11-21 20:25 by X40
 ring r=65521,(k1,h1,k2,g1,g2),dp;
 option(redSB);
 ideal I=k1^6+63216*k1^5+2598*k1^4*h1+50630*k1^3*h1^2+41695*k1^4*k2+17770*k1^4*g1+21592*k1^3*h1*g1+9307*k1^3*g1^2+5038*k1^4+26800*k1^3*h1+22060*k1^2*h1^2+59564*k1*h1^3+41992*k1^3*k2+41696*k1^2*h1*k2+43436*k1^3*g1+31830*k1^2*h1*g1+9536*k1*h1^2*g1+50077*k1^2*k2*g1+35969*k1^2*g1^2+55439*k1*h1*g1^2+27972*k1*g1^3+18172*k1^3*g2+25048*k1^3+14732*k1^2*h1+43367*k1*h1^2+57227*h1^3+12958*k1^2*k2+55561*k1*h1*k2+44673*k1*k2^2+35013*k1^2*g1+20955*k1*h1*g1+58012*h1^2*g1+36817*k1*k2*g1+37348*h1*k2*g1+49691*k1*g1^2+14144*h1*g1^2+54*k2*g1^2+28562*g1^3+52621*k1^2*g2+55138*k1*h1*g2+4256*k1*g1*g2+32487*k1^2+10639*k1*h1+29996*h1^2+62718*k1*k2+38406*h1*k2+23647*k2^2+5790*k1*g1+47649*h1*g1+19081*k2*g1+26430*g1^2+5369*k1*g2+54604*h1*g2+18674*k2*g2+29826*g1*g2+17027*k1+64423*h1+52340*k2+30269*g1+40512*g2+18039,
@@ -30,7 +30,8 @@ for(i=2;i<=size(H);i++) {
 if(det(Sh)==0) { shape=0; }
 print("SHAPE_LINEAR "+string(shape));
 ideal Icheck=imap(r,I);
-print("INPUT_REDUCES_TO_SHAPE "+string(reduce(Icheck,H)==0));
+print("INPUT_REMAINDER_SIZE "+string(size(reduce(Icheck,H))));
+print("FAULT_REMAINDER "+string(reduce(Icheck[1]+1,H)));
 list ff=factorize(f);
 for(i=2;i<=size(ff[1]);i++) { print("FACTOR "+string(deg(ff[1][i]))+" MULT "+string(ff[2][i])); }
 print("SQUAREFREE_GCD "+string(gcd(f,diff(f,var(nvars(s))))));

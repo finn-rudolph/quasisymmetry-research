@@ -1,0 +1,17 @@
+INPUT swarm/X40/prior/t1_a0_L9_3_5_7_p65521.ms SHA256 b557d54fb10a9393a4d081f3bd691413fb295c5dc6beb8b44a79b41c7d0ad4d8
+TIMEOUT b'CROSS_DIM 0 LENGTH 536\nLEX_COUNT 5\nLEX_DEGREES 536 TERMS 537\nLEX_DEGREES 535 TERMS 537\nLEX_DEGREES 535 TERMS 537\nLEX_DEGREES 535 TERMS 537\nLEX_DEGREES 535 TERMS 537\nFIRST_VARS g2\nSHAPE_LINEAR 1\nINPUT_REMAINDER_SIZE 0\n' b''
+Traceback (most recent call last):
+  File "/home/d92/Code/mhd/swarm/X40/cover_check.py", line 66, in <module>
+    print(run.stdout)
+          ^^^^^^^^^^^^
+  File "/home/d92/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/subprocess.py", line 550, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/subprocess.py", line 1209, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/subprocess.py", line 2116, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+  File "/home/d92/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/subprocess.py", line 1253, in _check_timeout
+    raise TimeoutExpired(
+subprocess.TimeoutExpired: Command '['Singular', '-q', 'swarm/X40/work/cover_check.sing']' timed out after 180 seconds

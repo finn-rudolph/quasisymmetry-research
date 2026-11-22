@@ -1,4 +1,4 @@
-# Last updated 2026-11-21 20:20 by X40
+# Last updated 2026-11-21 20:27 by X40
 """Bounded stage-9 arcs at one rational crossing sheet, without a-pivots.
 
 Raw M25 T,D residuals are evaluated in a truncated polynomial ring. First use
@@ -17,6 +17,7 @@ from slice import setup
 from flint import nmod_mat
 
 P = 65521
+ORDER = int(sys.argv[1]) if len(sys.argv)>1 else 4
 LOW = dict(k1=-5071, h1=-14401, k2=-19003, g1=-31682, g2=-27849)
 FREE = ['g5', 'k6', 'h6', 'g6', 'k7', 'h7']
 t0 = time.monotonic()
@@ -92,7 +93,7 @@ for top in ([0]*6,[2,3,5,7,11,13]):
     inv=square.inv()
     coeffs={n:[point[n]] for n in E.names}
     history=[]
-    for order in range(1,5):
+    for order in range(1,ORDER+1):
         T=TruncEng(order)
         t=T.gen['a0']
         for n in T.names:
@@ -123,14 +124,14 @@ for top in ([0]*6,[2,3,5,7,11,13]):
         history.append(order)
         print('ARC_ORDER',order,'ALL_RAW_RESIDUALS_ZERO',True,flush=True)
     # A second arithmetic path evaluates the original, UNTRUNCATED engine on
-    # the resulting polynomial jets, then checks coefficients through a^4.
+    # the resulting polynomial jets, then checks coefficients through a^ORDER.
     U=Eng(P,9,{},[])
     for n in U.names:
         U.val[n]=sum((U.c(c)*U.gen['a0']**j for j,c in enumerate(coeffs[n])),U.zero)
     direct=U.fields(9)
     assert all(not c for kind in ('Th','Dn') for f in direct[kind][0].values()
-               for m,c in f.to_dict().items() if sum(m)<=4)
-    print('UNTRUNCATED_ENGINE_CHECK_ORDER4',True,flush=True)
+               for m,c in f.to_dict().items() if sum(m)<=ORDER)
+    print('UNTRUNCATED_ENGINE_CHECK_ORDER',ORDER,True,flush=True)
     records.append(dict(prime=P,hgs=[3,5,7],top=top,coefficients=coeffs,verified_orders=history))
 
 out=Path('swarm/X40/work/full_jet_arcs.json')

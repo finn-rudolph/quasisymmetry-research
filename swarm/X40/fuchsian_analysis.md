@@ -1,4 +1,4 @@
-Last updated 2026-11-21 20:20 by X40
+Last updated 2026-11-21 20:28 by X40
 
 # Line transport: analytic scope, tangencies, and the identically-zero branch
 
@@ -33,6 +33,16 @@ Case table:
 | a identically zero | no implication from the a != 0 locus | separate branch |
 
 **Parameters must vary.** A genuine recentering varies k,h,g,s; pointwise dilation setting k=1 changes the normalized h,g,s too. Therefore excluding a point only from the closure of a family with (h,g,s) frozen does not exclude an analytic germ through that point. One needs the closure of the total family, or an additional result identifying total closure with the frozen slice near the point. This limitation applies to a negative slice test; a positive slice lift is automatically a positive lift in the total family.
+
+The normalized contact direction is explicit. Put K=k(X), and for a function f of dilation weight w write fbar_j=f^(j)/K^(w+j). Reparametrize by d tau/dX=K. The chain rule gives
+
+    D_tau fbar_j=fbar_(j+1)-(w+j) kbar_1 fbar_j.
+
+Indeed differentiation before dividing by K gives f^(j+1)/K^(w+j) minus (w+j)f^(j)K'/K^(w+j+1), and K'/K^2=kbar_1. The weights are w(a)=0, w(k)=w(h)=w(s)=1, w(g)=2. In particular, on the normalized chart,
+
+    D a=a1,  D h=h1-k1 h,  D g=g1-2k1 g,  D s=s1-k1 s,  D k0=0.
+
+For a homogeneous residual of weight d, the dilation correction is minus d*k1 times that residual. It vanishes on its zero locus, so this normalization does not remove the contact-tangency obstruction. This derivation concerns the invariant line variables k,h,a,g,s; coordinates of a moving spatial frame require their own frame corrections.
 
 **Closure is not contact transport.** Even a full-jet arc of stage-L solutions can choose successive jets independently. It need not satisfy d_X f_j=f_(j+1), the identities that make it the recentering of one function. Thus membership in C_L is necessary but not sufficient for an analytic solution. A smoothness proof showing every crossing sheet is in C_9 would dispose of stage-9 closure exclusion, while leaving stage-10 tangency and higher compatibility untouched.
 
@@ -92,3 +102,42 @@ Thus this restriction does not make the principal equation identically equal to 
 ## 6. Consequence for the proposed route
 
 The strongest clean reduction currently available from these arguments is: a closure exclusion on the **total full-jet family** at any stage implies analytic (i) for crossings with a not identically zero; for nested-torus/strict-extremum hypotheses that covers all relevant crossings, and definite Hessian even guarantees transversality. This is weaker than finite (i), and it still has to be combined with (ii) to recover M27 Theorem A. The actual mathematical work is proving the closure exclusion or contact incompatibility; these arguments supply neither. They remove unnecessary tangency cases and expose the parameter-freezing and missing-contact hazards in a proposed proof.
+
+## 7. An all-stage nonresonance block from the accepted canonical image
+
+This section goes beyond the finite M64 checks by using X39's indeterminate-degree CF identity, which has been accepted in the fact graph. It gives an exact all-stage rank statement. Its interpretation as a full formal solution theorem needs the bridge specified below.
+
+For L>=9 put m=L-7, H=h+2s, t=36h(2h+s), and use X39's four columns A_m,B_m,C_m,D_m. Project them onto the four coefficient rows of transverse levels1 and3:
+
+    x^(m+2) z,  x^m y^2 z,  x^m y z^2,  x^m z^3.
+
+Writing C2=binomial(m+2,2), C0=binomial(m,2), their matrix is
+
+    [ 1       1       -2H                c_m               ]
+    [-C2      0       -2H(1-C0)          t+c_m(1-C0)        ]
+    [ 0       0        m+1              -6H                ]
+    [ 0       0        0                 1                 ].
+
+Its determinant is
+
+    C2*(m+1) = (m+2)(m+1)^2/2.
+
+Proof: R_j=x^j-binomial(j,2)x^(j-2)y^2+..., S_j=j*x^(j-1)y+..., and r^2 R_m=x^(m+2)+(1-binomial(m,2))*x^m y^2+.... Substitution in CF gives the displayed matrix. It is block triangular and its upper-left determinant is C2. Therefore it is invertible for every integer m>=2 in characteristic zero. The raw directions have the nonzero scales given in X39 `allstage_work.md`: G has a factor s, SB a factor g, K a factor h, and X0 a factor h s, times integer falling factorials with no positive-degree zeros in this range. Thus h g s !=0 is sufficient, with no further low-data guard.
+
+This determinant is independent of Omega, alpha, beta, H, t and c_m. In particular, h=s, 5h+4s=0, 2h+s=0, and g-4h+4s=0 do not cause a loss of rank of this four-row correction block. This precisely excludes those planes as parameter resonances of the **projected frozen tail block**. It does not say that the nonlinear regular-chart vector field has been put into Fuchsian normal form.
+
+The corresponding finite-coordinate count is worth keeping explicit. In M25's chi-only stage-L truncation at fixed k0=1,h0,g0,s0,a0=0, harmonic elimination and (E0) leave
+
+    (L-2)+(L-2)+(L-3)+(L-4)=4L-11
+
+nonharmonic coordinates. Levels1 and3 contribute
+
+    (L-4)+3(L-6)=4L-22
+
+rows for L>=7. When these pivots are full, the finite L13 fibre has dimension11, independent of L. At stage9 its coordinates are the five persistent low coordinates (k1,h1,k2,g1,g2) and six transient top coordinates (g5,k6,h6,g6,k7,h7). M64's smaller witness/line filtration records five low coordinates plus the newest dependent F; that should not be confused with all the transient top directions of the chi-only truncation.
+
+What would prove unique formal L13 completion from five low data: (a) the finite seed elimination through stage8 is valid on the hgs chart; (b) the above homogeneous corrections act on *every* L13-only partial jet, not merely the full sliding fibres in the statement of X39's theorem; (c) after solving each new block, all remaining freedom has strictly increasing jet order, so every fixed coefficient is eventually determined. Under these hypotheses, recursive affine elimination produces compatible coefficients, every finite-order coefficient stabilizes, and the resulting formal series solves L13; applying the same pivots to the first differing coefficient of two solutions gives uniqueness. No analytic convergence follows merely from the existence of these formal recurrences.
+
+The likely bridge in (b) is high-tail degree locality: X39's responses through three succeeding levels depend only on the low four-jet, and the M64 gauge identities identify their projected residuals with the line rows. Omitted higher transverse residuals should not alter these lowest four rows. However the accepted CF theorem is explicitly stated for full sliding fibres, and the directly checked line dictionary stops at stage11. This note does not silently promote that locality argument to a proved all-stage formal-completion theorem. A complete proof must write the partial-jet version of the gauge reduction (or an explicit all-stage recurrence) and verify (c). The new exact determinant is available for that proof.
+
+`l13_numeric_tail.py` is prepared as a small check of this distinction, fixing the five persistent data at (11,13,17,19,23) over F_65521 and retaining only normal levels1,3 through stage12. It tests absence of leftover compatibility rows and tracks the six transient coordinates. Its output, when run by the root process, belongs to `runs/l13_numeric_tail.txt`; a pass is evidence at this single finite-field point, not the missing all-stage bridge.

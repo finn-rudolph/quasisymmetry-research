@@ -1,0 +1,8 @@
+2026-11-21 20:26:36 START ACTUAL ARC IMAGE top [0, 0, 0, 0, 0, 0] unknowns 236 precision 4
+2026-11-21 20:26:38 LOWER SCHUR PIVOT valuation 1 remaining 11 known_order 3
+2026-11-21 20:26:38 LOWER SCHUR PIVOT valuation 3 remaining 10 known_order 1
+Traceback (most recent call last):
+  File "/home/d92/Code/mhd/swarm/X40/arc_image.py", line 97, in <module>
+    assert N>=2,('insufficient precision for output limit',N)
+           ^^^^
+AssertionError: ('insufficient precision for output limit', 1)
