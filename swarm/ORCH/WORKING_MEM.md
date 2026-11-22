@@ -1,4 +1,4 @@
-Last updated 2026-11-22 15:39 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-22 15:42 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -33,8 +33,9 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
   M67-cenq-[0-9]'`; background bash watchers die with exit 144 since 22 Nov 11:30.
 - Running: X41 (Astra, cores 12-15, launched 15:13 detached: `setsid nohup swarm/ORCH/codex_lane.sh X41 12-15 30`;
   turns in `swarm/.state/codex_X41.log`; pgrep -f "codex_lane.sh X41"; a Monitor watches the launcher's end). Prior-art
-  check of M73 done: no lane (answered; batched into the short referee); its contingent brief (stage-10 test at
-  ET_PLANES' E_T points) waits for that answer: ask the user then (short lane vs inside the cluster check). M72 dropped.
+  check of M73 done: no lane (answered; batched into the short referee); I41 dropped as a lane (the user). When
+  M70/ET_PLANES answers (after its cluster-result check): launch the stage-10 test at its E_T points as a short Opus
+  max lane from `swarm/M73/MISSION.md` (the user's go, 22 Nov 16:30; update the brief's inputs first). M72 dropped.
 - M61: resume after 65519 answers (or now on the 65521 answer, if the user prefers), then its referee.
 - Round 10 so far: M68, M69, X41 prior-art only (X41's re-aimed brief kept); M70, M71 refereed; M67/CENQ checked
   (`swarm/M67/REVIEW.md`). M69's attempts line and K64's mechanism go to the next referee or the close.

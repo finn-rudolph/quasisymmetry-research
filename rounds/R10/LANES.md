@@ -1,4 +1,4 @@
-Last updated 2026-11-22 15:39 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-22 15:42 by the orchestrator (Claude Opus 5.5)
 
 # Round 10: lanes
 
@@ -8,8 +8,8 @@ artefact), X41 (tangent cone: local only; re-aimed brief kept). Ended and refere
 failure set; its seven cluster jobs run), M71 (trust base: Theorem 1 now ACCEPTED as an implication). Dropped after its prior-art check: M72 (the (ii-a) first
 target exactly over Q by K67: chart AN walled, chart B would not change Theorem 1's status; the user, 22 Nov).
 Running: X41 (stage-11 local theorem near the symmetric family; Astra). M73 (I41: stage 10 along E_T branches) not
-launched: its check answered the question (all five functionals non-zero at both E_T points: generic); a contingent
-brief waits for M70/ET_PLANES. Paused, carried
+launched: its check answered the question (all five functionals non-zero at both E_T points: generic); its contingent
+brief runs as a short lane when M70/ET_PLANES answers (the user). Paused, carried
 over from round 9: M61 (waiting for M61/IIA10W). Cluster jobs: `JOBS.md`. Process: `rules/`. Round 9's record:
 `rounds/R9/RESULTS.md` (reviewed: `rounds/R9/RESULTS_REVIEW.md`).
 
