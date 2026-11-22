@@ -1,0 +1,6 @@
+Last updated 2026-11-22 16:37 by X41 (Codex); coefficient denominators, all must be units
+G[1,1] (g0)
+TT[2,1] (g0)
+UU[1,1] (g0)
+UU[2,1] (g0^2)
+UU[2,3] (g0)

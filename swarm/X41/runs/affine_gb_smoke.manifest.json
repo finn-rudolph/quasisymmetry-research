@@ -1,0 +1,158 @@
+{
+  "updated": "2026-11-22 16:37 by X41 (Codex)",
+  "source": "runs/affine10.json.gz",
+  "source_sha256": "2e5c61975ebe692529481edb9ba51185ab42947dc7cd1eb401fa9f61208ffcdc",
+  "driver_sha256": "3b920eee08530f8e635c4eae8b2650d8348d8d72c4473ec491091773b9c0bfff",
+  "stage": 10,
+  "prime": 0,
+  "order": "dp",
+  "variables": [
+    "x",
+    "y"
+  ],
+  "input_rows": 3,
+  "input_row_labels": [
+    "planted",
+    "planted",
+    "planted"
+  ],
+  "source_guards": [],
+  "seconds": 20,
+  "smoke": true,
+  "scope": "Generic fibre only until every coefficient denominator is factored and its zero locus handled. Certificate checks use Singular exact arithmetic; independent checker/referee still required.",
+  "escalation": "Local timeout/memory is not a mathematical result. Use SW_TIMEOUT10800/SW_MEM_GB6, then cluster 1 core16GB48h or more.",
+  "run": {
+    "completed": true,
+    "resource_limit": false,
+    "returncode": 0,
+    "elapsed_seconds": 1.0008835869957693
+  },
+  "replay": {
+    "completed": true,
+    "resource_limit": false,
+    "returncode": 0,
+    "elapsed_seconds": 1.0010610790050123
+  },
+  "artifacts": [
+    {
+      "name": "affine_gb_smoke.input000.sing",
+      "bytes": 135,
+      "sha256": "1077a46a7683a46fbfd29a01a9e589625d28253255a8c618b8b501942c3c7f5a",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "affine_gb_smoke.input000.sing",
+          "sha256": "1077a46a7683a46fbfd29a01a9e589625d28253255a8c618b8b501942c3c7f5a"
+        }
+      ]
+    },
+    {
+      "name": "affine_gb_smoke.sing",
+      "bytes": 3426,
+      "sha256": "3b920eee08530f8e635c4eae8b2650d8348d8d72c4473ec491091773b9c0bfff",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "affine_gb_smoke.sing",
+          "sha256": "3b920eee08530f8e635c4eae8b2650d8348d8d72c4473ec491091773b9c0bfff"
+        }
+      ]
+    },
+    {
+      "name": "affine_gb_smoke.verify.sing",
+      "bytes": 1639,
+      "sha256": "d5718eae57da02d73ffac6536d702c4bc07b4d66b8740b23a2d62c7f190ff62f",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "affine_gb_smoke.verify.sing",
+          "sha256": "d5718eae57da02d73ffac6536d702c4bc07b4d66b8740b23a2d62c7f190ff62f"
+        }
+      ]
+    },
+    {
+      "name": "affine_gb_smoke.solver.txt",
+      "bytes": 219,
+      "sha256": "85e77e96adfe6b587b6d548228362f9f3e28d17f84625f710d041c3870cf4347",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "affine_gb_smoke.solver.txt",
+          "sha256": "85e77e96adfe6b587b6d548228362f9f3e28d17f84625f710d041c3870cf4347"
+        }
+      ]
+    },
+    {
+      "name": "affine_gb_smoke.G.sing",
+      "bytes": 109,
+      "sha256": "3dfe6b62dd0ff9bda9c55d9a2139d4813cab8aaa4a80303536f2f16a8106ddd7",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "affine_gb_smoke.G.sing",
+          "sha256": "3dfe6b62dd0ff9bda9c55d9a2139d4813cab8aaa4a80303536f2f16a8106ddd7"
+        }
+      ]
+    },
+    {
+      "name": "affine_gb_smoke.T.sing",
+      "bytes": 107,
+      "sha256": "07287f09912ef5f151cdbab2b028559e9f412c4650d81e15f0f6af794accf721",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "affine_gb_smoke.T.sing",
+          "sha256": "07287f09912ef5f151cdbab2b028559e9f412c4650d81e15f0f6af794accf721"
+        }
+      ]
+    },
+    {
+      "name": "affine_gb_smoke.U.sing",
+      "bytes": 145,
+      "sha256": "fe0e7d2601614a96d5bb04c3e3e260b38a5803e49f5fed742d08781dcf7c5f0b",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "affine_gb_smoke.U.sing",
+          "sha256": "fe0e7d2601614a96d5bb04c3e3e260b38a5803e49f5fed742d08781dcf7c5f0b"
+        }
+      ]
+    },
+    {
+      "name": "affine_gb_smoke.denominators.txt",
+      "bytes": 156,
+      "sha256": "dcbf84e21e27fed1de2b18084a67b9bb7221e8c20c78226ceac8034214d25111",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "affine_gb_smoke.denominators.txt",
+          "sha256": "dcbf84e21e27fed1de2b18084a67b9bb7221e8c20c78226ceac8034214d25111"
+        }
+      ]
+    },
+    {
+      "name": "affine_gb_smoke.staircase.txt",
+      "bytes": 3,
+      "sha256": "8a6441a890310374286a55376173a0cf019ace9bdcdf2f64135513582191df4a",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "affine_gb_smoke.staircase.txt",
+          "sha256": "8a6441a890310374286a55376173a0cf019ace9bdcdf2f64135513582191df4a"
+        }
+      ]
+    },
+    {
+      "name": "affine_gb_smoke.replay.txt",
+      "bytes": 162,
+      "sha256": "6cd140fc26d585d1b74b96a855e98a90d99d036f6c35be78a223e0d4a750cd0a",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "affine_gb_smoke.replay.txt",
+          "sha256": "6cd140fc26d585d1b74b96a855e98a90d99d036f6c35be78a223e0d4a750cd0a"
+        }
+      ]
+    }
+  ]
+}

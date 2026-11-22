@@ -1,4 +1,4 @@
-Last updated 2026-11-22 16:30 by X41 (Codex), parameter-input assistant
+Last updated 2026-11-22 16:40 by X41 (Codex), parameter-input assistant
 
 # Proposed X41 parameter jobs (not registered here)
 
@@ -118,3 +118,55 @@ alternative (K65): fixed cofactor supports, two distinct column-order families,
 exact polynomial D(t)=sum C_i(t,x)F_i(t,x), and explicit treatment of every zero
 of the common denominator. Kummer weighting can lower that support, but a
 rescaling within fixed support does not remove non-guard denominator factors.
+
+## sigma10_affine_Q
+
+Priority high. One exact generic-fibre certificate job over Q(h0,g0), using the
+unconditional five-variable affine reduction. Resources: 1 core, 16 GB, 48 hours.
+Singular's standard-basis algorithm is single-threaded here. Run from repository
+root through the orchestrator's shell_job.sbatch:
+
+    MALLOC_ARENA_MAX=2 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -B swarm/X41/affine_gb.py --stage 10 --prime 0 --order dp --seconds 172000 --tag affine10_Q_cluster --candidate-relations --replay > swarm/X41/runs/affine10_Q_cluster.txt 2>&1
+
+The generator and source are swarm/X41/affine_gb.py and
+swarm/X41/runs/affine10.json.gz. There are 17 distinct input rows in
+(vs1,vr2,vr3,a2v,a3v), with h0,g0 in the coefficient field. A prepared input is
+runs/affine10_Q_cluster.input000.sing, but the command regenerates it from the
+source, records both hashes and avoids stale certificate outputs.
+
+The driver computes G=liftstd(I,T), normalizes G to be monic, and retains the
+forward identity I*T=G. It computes and retains U with G*U=I, checks both matrix
+identities and every Buchberger S-pair, and deliberately corrupts one matrix
+entry to require rejection. It records the generic dimension, standard-monomial
+basis when zero-dimensional, and all rational-function coefficient denominators.
+It also reduces the three candidate low-normal formulas from
+parameter_structure.md Section 1 without imposing them, retaining their exact
+remainders and representation G*V=P-R. The completed certificate is replayed in
+a fresh Singular process without another GB computation.
+
+Expected results and implications:
+
+- Dimension0, quotient length9, all three candidate remainders zero: exact
+  generic-fibre membership and length evidence supporting equality with the
+  conditional two-variable family. The saved identities enable independent
+  verification. Factor every recorded denominator before asserting finite
+  flatness over a parameter open set; this open set may be smaller than the
+  source guard chart. Every removed parameter locus remains a separate case.
+- Nonzero candidate remainder: the proposed formula is not in the computed
+  ideal over Q(h0,g0), once the certificate passes. Do not infer nonvanishing on
+  the reduced variety without checking radical membership.
+- Different finite length, positive dimension, or the unit ideal: retain the
+  full certificate and inspect the formulation before interpreting geometry.
+  No FGLM operation is attempted in positive dimension.
+- Timeout or memory exhaustion: no mathematical conclusion. Preserve status
+  and partial artifacts, raise the appropriate resource, or use the reduced
+  formulation's structure. Optional later finite-field fallback uses the same
+  driver with --prime65521, a fresh tag, and a separately authorized job.
+
+All large completed artifacts are gzip-compressed and, if needed, split into
+files below1.8MB with hashes in runs/affine10_Q_cluster.manifest.json. The script
+also generates a standalone verifier; --verify-only restores chunked artifacts
+and replays it. Outputs remain CLAIMs until the recorded certificate has an
+independent arithmetic check or referee re-derivation. Two planted members and
+one planted nonmember passed the optional-probe smoke and fresh-process replay
+in runs/affine_gb_probe_smoke.solver.txt and .replay.txt.

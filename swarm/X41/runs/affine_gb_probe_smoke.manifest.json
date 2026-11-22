@@ -1,0 +1,199 @@
+{
+  "updated": "2026-11-22 16:39 by X41 (Codex)",
+  "source": "runs/affine10.json.gz",
+  "source_sha256": "2e5c61975ebe692529481edb9ba51185ab42947dc7cd1eb401fa9f61208ffcdc",
+  "driver_sha256": "cceae25017000a207f485a059cf6581a8f7f01be53026a7f79660727d26d2b54",
+  "stage": 10,
+  "prime": 0,
+  "order": "dp",
+  "variables": [
+    "x",
+    "y"
+  ],
+  "input_rows": 3,
+  "input_row_labels": [
+    "planted",
+    "planted",
+    "planted"
+  ],
+  "source_guards": [],
+  "seconds": 20,
+  "smoke": true,
+  "candidate_relations": [
+    "y-g0*x",
+    "x^2-h0",
+    "x"
+  ],
+  "scope": "Generic fibre only until every coefficient denominator is factored and its zero locus handled. Certificate checks use Singular exact arithmetic; independent checker/referee still required.",
+  "escalation": "Local timeout/memory is not a mathematical result. Use SW_TIMEOUT10800/SW_MEM_GB6, then cluster 1 core16GB48h or more.",
+  "run": {
+    "completed": true,
+    "resource_limit": false,
+    "returncode": 0,
+    "elapsed_seconds": 1.0008590420038672
+  },
+  "replay": {
+    "completed": true,
+    "resource_limit": false,
+    "returncode": 0,
+    "elapsed_seconds": 1.0009846650063992
+  },
+  "artifacts": [
+    {
+      "name": "affine_gb_probe_smoke.input000.sing",
+      "bytes": 135,
+      "sha256": "0fd54061dbada35d0241e868a792977ad899b23f22327ef60e7de343be48e7df",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "affine_gb_probe_smoke.input000.sing",
+          "sha256": "0fd54061dbada35d0241e868a792977ad899b23f22327ef60e7de343be48e7df"
+        }
+      ]
+    },
+    {
+      "name": "affine_gb_probe_smoke.sing",
+      "bytes": 4524,
+      "sha256": "cceae25017000a207f485a059cf6581a8f7f01be53026a7f79660727d26d2b54",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "affine_gb_probe_smoke.sing",
+          "sha256": "cceae25017000a207f485a059cf6581a8f7f01be53026a7f79660727d26d2b54"
+        }
+      ]
+    },
+    {
+      "name": "affine_gb_probe_smoke.verify.sing",
+      "bytes": 2129,
+      "sha256": "e1448c385677cf467292e8ff23e722372aca7376024f40e2c25e7eb0ac528b8f",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "affine_gb_probe_smoke.verify.sing",
+          "sha256": "e1448c385677cf467292e8ff23e722372aca7376024f40e2c25e7eb0ac528b8f"
+        }
+      ]
+    },
+    {
+      "name": "affine_gb_probe_smoke.solver.txt",
+      "bytes": 314,
+      "sha256": "2df67415a4fb35834ae36aadce52d871faa69eeffbbfa2fa40fbe891567bbeda",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "affine_gb_probe_smoke.solver.txt",
+          "sha256": "2df67415a4fb35834ae36aadce52d871faa69eeffbbfa2fa40fbe891567bbeda"
+        }
+      ]
+    },
+    {
+      "name": "affine_gb_probe_smoke.G.sing",
+      "bytes": 109,
+      "sha256": "a58940404398bee76d33fd78a494701d98576b434275099da37f850e545c96f2",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "affine_gb_probe_smoke.G.sing",
+          "sha256": "a58940404398bee76d33fd78a494701d98576b434275099da37f850e545c96f2"
+        }
+      ]
+    },
+    {
+      "name": "affine_gb_probe_smoke.T.sing",
+      "bytes": 107,
+      "sha256": "3ecfcd81a7ab89cc8e3b4da11a418a0fca53ae1a128860ade5491bd011922047",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "affine_gb_probe_smoke.T.sing",
+          "sha256": "3ecfcd81a7ab89cc8e3b4da11a418a0fca53ae1a128860ade5491bd011922047"
+        }
+      ]
+    },
+    {
+      "name": "affine_gb_probe_smoke.U.sing",
+      "bytes": 145,
+      "sha256": "be67ad5d0069760390c3f8c953e1aa805963bcab2769791f178d13d8eedb055e",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "affine_gb_probe_smoke.U.sing",
+          "sha256": "be67ad5d0069760390c3f8c953e1aa805963bcab2769791f178d13d8eedb055e"
+        }
+      ]
+    },
+    {
+      "name": "affine_gb_probe_smoke.denominators.txt",
+      "bytes": 197,
+      "sha256": "ba7f1039ed164614af2ed81e5bcf1588ae93343e560b69c156d94840611f295e",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "affine_gb_probe_smoke.denominators.txt",
+          "sha256": "ba7f1039ed164614af2ed81e5bcf1588ae93343e560b69c156d94840611f295e"
+        }
+      ]
+    },
+    {
+      "name": "affine_gb_probe_smoke.staircase.txt",
+      "bytes": 3,
+      "sha256": "8a6441a890310374286a55376173a0cf019ace9bdcdf2f64135513582191df4a",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "affine_gb_probe_smoke.staircase.txt",
+          "sha256": "8a6441a890310374286a55376173a0cf019ace9bdcdf2f64135513582191df4a"
+        }
+      ]
+    },
+    {
+      "name": "affine_gb_probe_smoke.PM.sing",
+      "bytes": 114,
+      "sha256": "0f1d48d075ea5f2329a7b45415a225cff9055fd463bed4c301e91360ccf2aec3",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "affine_gb_probe_smoke.PM.sing",
+          "sha256": "0f1d48d075ea5f2329a7b45415a225cff9055fd463bed4c301e91360ccf2aec3"
+        }
+      ]
+    },
+    {
+      "name": "affine_gb_probe_smoke.RM.sing",
+      "bytes": 83,
+      "sha256": "1ca0de30245dc83cbbf77ab2856ada90bb031bbddc5d97b94b7c27f0488d61ee",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "affine_gb_probe_smoke.RM.sing",
+          "sha256": "1ca0de30245dc83cbbf77ab2856ada90bb031bbddc5d97b94b7c27f0488d61ee"
+        }
+      ]
+    },
+    {
+      "name": "affine_gb_probe_smoke.VV.sing",
+      "bytes": 129,
+      "sha256": "f891db0cc2ca0ac87a50521396c5b093ed840c76039bda5b0802dbfff6141412",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "affine_gb_probe_smoke.VV.sing",
+          "sha256": "f891db0cc2ca0ac87a50521396c5b093ed840c76039bda5b0802dbfff6141412"
+        }
+      ]
+    },
+    {
+      "name": "affine_gb_probe_smoke.replay.txt",
+      "bytes": 257,
+      "sha256": "618cbd83a75df704a43484f2e292a4a5182312caef8a67db9fa911414771be08",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "affine_gb_probe_smoke.replay.txt",
+          "sha256": "618cbd83a75df704a43484f2e292a4a5182312caef8a67db9fa911414771be08"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+BEGIN norm 0 ['D[0,0,7]'] Pterms 813 Rterms 3011 Pdegree 9 Rdegree 8 memory_mib 170
+FLINT exception (General error):
+    Unable to allocate memory (50593792).
+timeout: the monitored command dumped core
+swarm/sw: line 110:    17 Aborted                    taskset -c "$cores" timeout "$t" "$py" "$@"

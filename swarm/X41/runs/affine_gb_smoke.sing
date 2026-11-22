@@ -1,0 +1,79 @@
+// Last updated 2026-11-22 16:37 by X41 (Codex)
+short=0; option(redSB);
+ring R=(0,h0,g0),(x,y),dp;
+ideal I;
+execute(read("/home/d92/Code/mhd/swarm/X41/runs/affine_gb_smoke.input000.sing"));
+
+proc checkCertificate(ideal II, ideal GG, matrix FF, matrix BB)
+{
+  matrix EE=matrix(II)*FF-matrix(GG);
+  if(size(ideal(EE))!=0){ERROR("FORWARD_IDENTITY_FAILED");}
+  print("FORWARD_IDENTITY_OK");
+  EE=matrix(GG)*BB-matrix(II);
+  if(size(ideal(EE))!=0){ERROR("REVERSE_IDENTITY_FAILED");}
+  print("REVERSE_IDENTITY_OK");
+  int i,j,k,n,ct; intvec ei,ej; poly lm,sp,rr;
+  for(i=1;i<=size(GG);i++){
+    if(GG[i]==0){ERROR("ZERO_BASIS_ENTRY");}
+    if(leadcoef(GG[i])!=1){ERROR("NONMONIC_BASIS_ENTRY");}
+    for(j=i+1;j<=size(GG);j++){
+      ei=leadexp(GG[i]);ej=leadexp(GG[j]);lm=1;
+      for(k=1;k<=nvars(basering);k++){
+        n=ei[k];if(ej[k]>n){n=ej[k];}lm=lm*var(k)^n;
+      }
+      sp=(lm/lead(GG[i]))*GG[i]-(lm/lead(GG[j]))*GG[j];
+      rr=reduce(sp,GG);
+      if(rr!=0){ERROR("BUCHBERGER_FAILED");}ct++;
+    }
+  }
+  print("BUCHBERGER_OK "+string(ct));
+  if(size(reduce(II,GG))!=0){ERROR("INPUT_REDUCTION_FAILED");}
+  // An injected error must change the checked polynomial identity.
+  FF[1,1]=FF[1,1]+1;
+  EE=matrix(II)*FF-matrix(GG);
+  if(size(ideal(EE))==0){ERROR("FAULT_INJECTION_MISSED");}
+  print("FAULT_INJECTION_REJECTED");
+}
+
+
+proc saveMatrix(matrix AA,string nm,string path)
+{
+  write(path,"// Last updated 2026-11-22 16:37 by X41 (Codex)");
+  write(path,"matrix "+nm+"["+string(nrows(AA))+"]["+string(ncols(AA))+"];");
+  int i,j;
+  for(i=1;i<=nrows(AA);i++){for(j=1;j<=ncols(AA);j++){
+    if(AA[i,j]!=0){write(path,nm+"["+string(i)+","+string(j)+"]="+string(AA[i,j])+";");}
+  }}
+}
+proc saveDenominators(matrix AA,string nm,string path)
+{
+  int i,j; poly pp;number dd;
+  for(i=1;i<=nrows(AA);i++){for(j=1;j<=ncols(AA);j++){
+    pp=AA[i,j];
+    while(pp!=0){
+      dd=denominator(leadcoef(pp));
+      if(dd!=1){write(path,nm+"["+string(i)+","+string(j)+"] "+string(dd));}
+      pp=pp-lead(pp);
+    }
+  }}
+}
+
+print("INPUT_ROWS "+string(size(I)));
+matrix TT; print("LIFT_STARTED"); ideal G=liftstd(I,TT); print("LIFT_FINISHED");
+int i,j;number lc;
+for(j=1;j<=size(G);j++){lc=leadcoef(G[j]);G[j]=G[j]/lc;for(i=1;i<=nrows(TT);i++){TT[i,j]=TT[i,j]/lc;}}
+attrib(G,"isSB",1);
+print("GENERIC_DIM "+string(dim(G))+" BASIS_SIZE "+string(size(G))+" VDIM "+string(vdim(G)));
+saveMatrix(matrix(G),"GM","/home/d92/Code/mhd/swarm/X41/runs/affine_gb_smoke.G.sing");
+saveMatrix(TT,"TT","/home/d92/Code/mhd/swarm/X41/runs/affine_gb_smoke.T.sing");
+print("REVERSE_LIFT_STARTED"); matrix UU=lift(G,I); print("REVERSE_LIFT_FINISHED");
+saveMatrix(UU,"UU","/home/d92/Code/mhd/swarm/X41/runs/affine_gb_smoke.U.sing");
+checkCertificate(I,G,TT,UU);
+write("/home/d92/Code/mhd/swarm/X41/runs/affine_gb_smoke.denominators.txt","Last updated 2026-11-22 16:37 by X41 (Codex); coefficient denominators, all must be units");
+saveDenominators(matrix(I),"I","/home/d92/Code/mhd/swarm/X41/runs/affine_gb_smoke.denominators.txt");
+saveDenominators(matrix(G),"G","/home/d92/Code/mhd/swarm/X41/runs/affine_gb_smoke.denominators.txt");
+saveDenominators(TT,"TT","/home/d92/Code/mhd/swarm/X41/runs/affine_gb_smoke.denominators.txt");
+saveDenominators(UU,"UU","/home/d92/Code/mhd/swarm/X41/runs/affine_gb_smoke.denominators.txt");
+if(dim(G)==0){write("/home/d92/Code/mhd/swarm/X41/runs/affine_gb_smoke.staircase.txt",kbase(G));}
+print("CERTIFICATE_COMPLETE");
+quit;

@@ -1,0 +1,24 @@
+SOURCE 2e5c61975ebe692529481edb9ba51185ab42947dc7cd1eb401fa9f61208ffcdc
+ROW 0 9 T[0,2,3] degree 2 terms 227 constant 0 common [0, 0, 0] DIRECT_LINEAR False
+ROW 1 9 T[2,0,3] degree 2 terms 736 constant 0 common [0, 0, 0] DIRECT_LINEAR False
+ROW 2 9 T[2,3,0] degree 1 terms 80 constant 0 common [0, 0, 0] DIRECT_LINEAR True
+ROW 3 9 T[4,1,0] degree 2 terms 299 constant 0 common [0, 0, 0] DIRECT_LINEAR False
+ROW 4 9 D[0,0,5] degree 3 terms 2048 constant 165 common [0, 0, 0] DIRECT_LINEAR False
+ROW 5 9 D[0,3,2] degree 2 terms 227 constant 0 common [0, 0, 0] DIRECT_LINEAR False
+ROW 6 9 D[2,1,2] degree 2 terms 736 constant 0 common [0, 0, 0] DIRECT_LINEAR False
+ROW 7 10 T[1,0,5] degree 3 terms 2048 constant 165 common [0, 0, 0] DIRECT_LINEAR False
+ROW 8 10 T[1,2,3] degree 3 terms 1055 constant 0 common [0, 0, 0] DIRECT_LINEAR False
+ROW 9 10 T[3,0,3] degree 3 terms 2872 constant 186 common [0, 0, 0] DIRECT_LINEAR False
+ROW 10 10 T[3,2,1] degree 2 terms 372 constant 0 common [0, 0, 0] DIRECT_LINEAR False
+ROW 11 10 T[3,3,0] degree 2 terms 490 constant 0 common [0, 0, 0] DIRECT_LINEAR False
+ROW 12 10 T[5,1,0] degree 3 terms 1365 constant 0 common [0, 0, 0] DIRECT_LINEAR False
+ROW 13 10 D[1,2,3] degree 2 terms 867 constant 0 common [0, 0, 0] DIRECT_LINEAR False
+ROW 14 10 D[1,3,2] degree 3 terms 1055 constant 0 common [0, 0, 0] DIRECT_LINEAR False
+ROW 15 10 D[1,4,1] degree 2 terms 227 constant 0 common [0, 0, 0] DIRECT_LINEAR False
+ROW 16 10 D[1,5,0] degree 1 terms 80 constant 0 common [0, 0, 0] DIRECT_LINEAR True
+ROW 17 10 D[3,0,3] degree 4 terms 5665 constant 318 common [0, 0, 0] DIRECT_LINEAR False
+ROW 18 10 D[3,1,2] degree 3 terms 2872 constant 186 common [0, 0, 0] DIRECT_LINEAR False
+ROW 19 10 D[3,2,1] degree 2 terms 737 constant 0 common [0, 0, 0] DIRECT_LINEAR False
+ROW 20 10 D[5,1,0] degree 2 terms 299 constant 0 common [0, 0, 0] DIRECT_LINEAR False
+DIRECT LINEAR ROW COUNT 2 seconds 0.917 maxrss_kb 43584
+SAVED /home/d92/Code/mhd/swarm/X41/runs/affine_offsets.json.gz bytes 236893 sha256 1b75983a69ccd528ce7739f717a8211d4123caad4e780eac0a4c34b728f4f90c

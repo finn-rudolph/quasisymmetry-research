@@ -1,0 +1,19 @@
+FACTOR START 0 T[0,2,3] terms 227
+FACTORED 0 [(1, 2, 227)] elapsed 0.006 maxrss_kb 35532
+FACTOR START 1 T[2,0,3] terms 736
+FACTORED 1 [(1, 2, 736)] elapsed 0.026 maxrss_kb 40092
+FACTOR START 2 T[2,3,0] terms 80
+FACTORED 2 [(1, 1, 80)] elapsed 0.028 maxrss_kb 40092
+FACTOR START 3 T[4,1,0] terms 299
+FACTORED 3 [(1, 2, 299)] elapsed 0.035 maxrss_kb 40092
+FACTOR START 10 T[3,2,1] terms 372
+FACTORED 10 [(1, 2, 372)] elapsed 0.043 maxrss_kb 40092
+FACTOR START 11 T[3,3,0] terms 490
+FACTORED 11 [(1, 2, 490)] elapsed 0.053 maxrss_kb 40092
+FACTOR START 13 D[1,2,3] terms 867
+FACTORED 13 [(1, 2, 867)] elapsed 0.075 maxrss_kb 42732
+FACTOR START 15 D[1,4,1] terms 227
+FACTORED 15 [(1, 2, 227)] elapsed 0.08 maxrss_kb 42732
+FACTOR START 19 D[3,2,1] terms 737
+FACTORED 19 [(1, 2, 737)] elapsed 0.099 maxrss_kb 42732
+DONE 0.101

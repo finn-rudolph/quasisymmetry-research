@@ -1,0 +1,4 @@
+// Last updated 2026-11-22 16:41 by X41 (Codex)
+matrix GM[1][2];
+GM[1,1]=x-1/(g0)*y;
+GM[1,2]=y^2+(-h0*g0^2);

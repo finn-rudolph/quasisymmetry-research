@@ -1,0 +1,20 @@
+PREPARED /home/d92/Code/mhd/swarm/X41/runs/affine_gb_probe_smoke source_sha256 2e5c61975ebe692529481edb9ba51185ab42947dc7cd1eb401fa9f61208ffcdc driver_sha256 cceae25017000a207f485a059cf6581a8f7f01be53026a7f79660727d26d2b54 rows 3 variables ['x', 'y'] prime 0 order dp
+CHILD_PID 22 SCRIPT affine_gb_probe_smoke.sing
+INPUT_ROWS 3
+LIFT_STARTED
+LIFT_FINISHED
+GENERIC_DIM 0 BASIS_SIZE 2 VDIM 2
+REVERSE_LIFT_STARTED
+REVERSE_LIFT_FINISHED
+FORWARD_IDENTITY_OK
+REVERSE_IDENTITY_OK
+BUCHBERGER_OK 1
+FAULT_INJECTION_REJECTED
+CERTIFICATE_COMPLETE
+CHILD_PID 31 SCRIPT affine_gb_probe_smoke.verify.sing
+FORWARD_IDENTITY_OK
+REVERSE_IDENTITY_OK
+BUCHBERGER_OK 1
+FAULT_INJECTION_REJECTED
+CERTIFICATE_COMPLETE
+STATUS {'completed': True, 'resource_limit': False, 'returncode': 0, 'elapsed_seconds': 1.0008590420038672} MANIFEST /home/d92/Code/mhd/swarm/X41/runs/affine_gb_probe_smoke.manifest.json

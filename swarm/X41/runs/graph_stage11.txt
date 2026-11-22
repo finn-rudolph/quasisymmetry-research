@@ -1,0 +1,18 @@
+BEGIN graph resultant degree9 bydegree3
+GRAPH_RESULTANT terms 1726 degree 93 seconds 0.176 rss 35860
+GRAPH_FACTORS content -661708586276889375918791318565963337014722257379704340280474849732143874048 factors [('2*h0 - g0', 1, 1, 2), ('6*h0 + g0', 2, 1, 2), ('saved in JSON', 2, 41, 429), ('g0', 8, 1, 1)]
+GRAPH_RESULTANT independently checked via Res(U,V)^2
+STAGE11 0 labels ['T[0,0,7]'] raw_terms 1287 remainder_terms 0 a2degree -1 steps 2 seconds 0.251 rss 38484
+STAGE11 1 labels ['T[2,0,5]'] raw_terms 1212 remainder_terms 0 a2degree -1 steps 2 seconds 0.277 rss 38484
+STAGE11 2 labels ['T[2,2,3]', 'T[4,2,1]', 'D[0,2,5]', 'D[4,3,0]'] raw_terms 876 remainder_terms 0 a2degree -1 steps 1 seconds 0.286 rss 38484
+STAGE11 3 labels ['T[4,0,3]'] raw_terms 1287 remainder_terms 0 a2degree -1 steps 2 seconds 0.314 rss 38484
+STAGE11 4 labels ['T[4,1,2]', 'T[6,1,0]'] raw_terms 939 remainder_terms 0 a2degree -1 steps 1 seconds 0.324 rss 38484
+STAGE11 5 labels ['D[0,0,7]'] raw_terms 2950 remainder_terms 3011 a2degree 8 steps 5 seconds 0.507 rss 39924
+STAGE11 6 labels ['D[0,1,6]'] raw_terms 1210 remainder_terms 0 a2degree -1 steps 2 seconds 0.533 rss 39924
+STAGE11 7 labels ['D[0,3,4]', 'D[2,3,2]'] raw_terms 937 remainder_terms 0 a2degree -1 steps 1 seconds 0.543 rss 39924
+STAGE11 8 labels ['D[2,2,3]'] raw_terms 1140 remainder_terms 0 a2degree -1 steps 2 seconds 0.567 rss 39924
+STAGE11 9 labels ['D[4,1,2]'] raw_terms 1210 remainder_terms 0 a2degree -1 steps 2 seconds 0.593 rss 39924
+STAGE11 10 labels ['D[4,2,1]'] raw_terms 939 remainder_terms 0 a2degree -1 steps 1 seconds 0.603 rss 39924
+STAGE11 11 labels ['D[6,0,1]'] raw_terms 2950 remainder_terms 3011 a2degree 8 steps 5 seconds 0.786 rss 40564
+DISTINCT NONZERO STAGE11 REMAINDERS 2
+DONE graph_stage11.json bytes 823880 sha256 ff981fc5577c53b524c7f67c2c157a136a9e584d4849ca8f4bc3b1899b89f35b seconds 0.8
