@@ -1,0 +1,29 @@
+cluster_out.py copy of job 29954587 (request X38/plane_closure), 11-22 00:09 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+29954587|X38-red-2147483629-degasc_rev|mit_preemptable|COMPLETED|0:0|00:06:11|01:00:00|2026-11-21T11:20:26|2026-11-21T11:26:37|0|node1291|1|4G||~/orcd/scratch/orch/mhd|~
+29954587.batch|batch||COMPLETED|0:0|00:06:11||2026-11-21T11:20:26|2026-11-21T11:26:37||node1291|1||4195032K||
+29954587.extern|extern||COMPLETED|0:0|00:06:11||2026-11-21T11:20:26|2026-11-21T11:26:37||node1291|1||||
+
+== Slurm log red_2147483629_degasc_rev.out (1592 bytes, found via sacct StdOut); path ~
+host node1291 job 29954587 start 2026-11-21T11:20:28-05:00: X38_SCHEDULER=1 bash swarm/X38/cluster/plane_campaign.sh reduce 2147483629 degasc_rev
+STREAM 0 / 1426 seconds 3.670301914215088
+STREAM 100 / 1426 seconds 28.822165966033936
+STREAM 200 / 1426 seconds 53.946770429611206
+STREAM 300 / 1426 seconds 79.07487607002258
+STREAM 400 / 1426 seconds 104.17775201797485
+STREAM 500 / 1426 seconds 129.27594804763794
+STREAM 600 / 1426 seconds 154.39891171455383
+STREAM 700 / 1426 seconds 179.49295663833618
+STREAM 800 / 1426 seconds 204.59070754051208
+STREAM 900 / 1426 seconds 229.68983674049377
+STREAM 1000 / 1426 seconds 254.80474734306335
+STREAM 1100 / 1426 seconds 279.9826064109802
+STREAM 1200 / 1426 seconds 305.2627696990967
+STREAM 1300 / 1426 seconds 330.5295886993408
+STREAM 1400 / 1426 seconds 355.8280563354492
+ASSEMBLED INTERPOLATION CLAIM P 2147483629 bidegree 1405 1096 total_degree 1591 terms 1049336 spare 20 independent_horizontal True sha256 e66d0614566218c7f03334ee9f250e8c0850e5bc77f2a9c844ab3997347e74b6
+GLOBAL POLYNOMIAL IDENTITY PASS {"status": "GLOBAL_POLYNOMIAL_IDENTITY_PASS", "P": 2147483629, "plane": "h=3", "core_sha": "da4f8c1ef378c8abe55b3e0eab0711ad8e9f3ae11a97f976850b5aa5a3995059", "basis_sha": "9157c91ff7c4aacb2fc71c6bc83482e351b55ed03aef949c708e68d0cdd6ea8d", "D_sha": "e66d0614566218c7f03334ee9f250e8c0850e5bc77f2a9c844ab3997347e74b6", "degree_bound_residual": 1425, "distinct_full_line_checks": 1426, "train": 1406, "extra": 20, "numerators": 842, "width": 1096, "common_center": 1181024430, "seconds": 369.4543528556824}
+rc=0 end 2026-11-21T11:26:37-05:00
+
