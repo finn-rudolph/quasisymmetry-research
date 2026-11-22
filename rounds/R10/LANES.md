@@ -1,11 +1,13 @@
-Last updated 2026-11-22 12:44 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-22 12:52 by the orchestrator (Claude Opus 5.5)
 
 # Round 10: lanes
 
 Status: opened 22 Nov after round 9's close. Agreed with the user (22 Nov 10:25): understanding first, aimed at (i) on
 Z. Prior-art checks done, no lane launched: M68 (stage-9 cover: monodromy S_536, does not carry Z), M69 (X38's conic: an
 artefact), X41 (tangent cone: local only; re-aimed brief kept). Running: M70 (E_T as the container of (i)'s failure set; the
-user, 22 Nov 12:45, with one cluster request allowed at its gate). Paused, carried
+user, 22 Nov 12:45, with one cluster request allowed at its gate); the prior-art check of M71 (trust base: a
+full read of M25's line system with M64's gauge identity; the user, 22 Nov). After M61's answer: decide the (ii-a)
+first target over Q (K67 lift; the user). Paused, carried
 over from round 9: M61 (waiting for M61/IIA10W). Cluster jobs: `JOBS.md`. Process: `rules/`. Round 9's record:
 `rounds/R9/RESULTS.md` (reviewed: `rounds/R9/RESULTS_REVIEW.md`).
 
@@ -39,7 +41,7 @@ As in `rounds/R9/LANES.md` D; current list: `swarm/sw facts render --index --ope
 
 ## Lanes
 
-Next free IDs: M71 (Claude), X42 (Codex).
+Next free IDs: M72 (Claude), X42 (Codex).
 
 | ID | Question | Model, cores | Started | State |
 |---|---|---|---|---|

@@ -1,4 +1,4 @@
-Last updated 2026-11-22 12:44 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-22 12:52 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -30,7 +30,10 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
 - Round 10 (understanding first, aimed at (i) on Z): prior-art checks M68, M69, X41 done, none launched (M68: monodromy
   S_536, Z's container is pi(E_T); M69: conic an artefact; X41: local only, re-aimed brief kept). Running: lane M70
   (E_T as the container of (i)'s failure set; Opus max, cores 4-7; launched 12:45). The user allowed ONE cluster
-  request at its gate: only if E_T on a line works locally and the plane does not fit in 6 GB. M69's
+  request at its gate: only if E_T on a line works locally and the plane does not fit in 6 GB. Running: the prior-art check
+  of M71 (trust base: full read of M25 with M64's gauge identity; cores 8-11). After M61/IIA10W answers: propose the
+  (ii-a) first target over Q (K67 lift of chart L = 0, and chart AN if M61 gives [1]) to the user (agreed to decide
+  then). X41's re-aimed brief kept, not launched. M69's
   attempts line and K64's mechanism go to the next referee or the close.
 - Waiting for the user: the process check and the close's open questions (reported 22 Nov):
   six small rule proposals of the graph cleanup (kill-by-PID to COMMON; ORCH close order draft -> cleanups -> record
@@ -38,7 +41,7 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
   in ORCH "Lessons"); Q2 (8fed9423) restated to Theorem 1's scope?; Theorem G under Prop. Z and G* odd weight as
   implication facts?; graph README sentence for "in outline" footing; 11bdaf28's exporter link (minutes, M62's
   `harm_gen.py`); untracked large M31 json files (git-ignore?).
-- Next free IDs: M71, X42 (`swarm/ORCH/codex_lane.sh` accepts X1..X50).
+- Next free IDs: M72, X42 (`swarm/ORCH/codex_lane.sh` accepts X1..X50).
 - Cancelling or otherwise destroying cluster jobs: only on the user's explicit go. `mit_normal` showed week-long
   start estimates on 20 Nov; `mit_preemptable` starts fast but restarts long jobs from scratch.
 
