@@ -1,4 +1,4 @@
-Last updated 2026-11-21 20:19 by X40
+Last updated 2026-11-21 20:32 by X40
 
 # Bounded jet limits versus the zero-strain image limit
 
@@ -98,3 +98,6 @@ Equivalently the relative residual module on this prescribed family is
 Output saturation discards the torsion summands of total length three. In Smith coordinates, after the five free obstruction functions vanish, bounded affine reconstruction still requires one numerator divisible by a and another by a^2: two constant cancellations and one first-derivative cancellation. These orders make the Fuchsian issue explicit, but the actual affine numerators have not been computed. In particular the calculation does not identify either torsion coordinate with M63's F5 or prove that F5 is a first residue.
 
 The bounded image visible in the printed matrix consists of the three z-free rows and the two c=1 directions spanned by z*x^5 and z*Re(x+i*y)^5; it has no c>=2 entries. Thus, on this family, the crossing K image (with c=2) and X0 image (with c=3) are precisely the two crossing image directions unavailable to bounded homogeneous lifts with this background path fixed. The saturated image recovers a c=2 direction and adds the nonharmonic c=1 direction, which accounts for rank seven and the rank-eight union with I_cross. This reading is an exact span comparison from the printed matrices and M63's triangular column formula, on hgs!=0 at this sample.
+
+
+Actual stage-9 arcs now give a stronger test: see `actual_arc.md` for the converted witness backgrounds, the finite-precision rank proof, persistence of U11, and the raw-line affine source test. Those results are recorded there rather than duplicated here.

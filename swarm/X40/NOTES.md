@@ -1,4 +1,4 @@
-Last updated 2026-11-21 20:29 by X40
+Last updated 2026-11-21 20:33 by X40
 
 # X40 working notes
 
@@ -26,3 +26,9 @@ Next: finish saved arc and shape checks; test whether the U11 lattice distinctio
 - Final `runs/cover_check.txt` verifies squarefree shape length536, forward ideal inclusion and a +1 fault. Equal finite colength proves equality, avoiding the expensive backward reduction. Two extra verification attempts were stopped (fault-basis recomputation timed out; backward high-degree reduction unnecessary). No result depends on them.
 - `arc_witness.py` reconstructs chi and u=N/W in Cartesian coordinates and verifies the actual low4 witness equations modulo a^8. On the first actual arc, `arc_image.py`, `runs/arc_image_0_order7.txt`: lower B Smith orders1,3; bounded-input image rank5, crossing rank7, saturated limitrank7, unionrank8; limit agrees exactly with the zero-strain coordinate image. Output Smith orders1,2 after5units. Thus restricting to the actual stage9 solution locus does not remove U11 on this arc. CLAIM: exact mod65521, one sheet, one arc; same high-fibre engine as X39.
 - New task: include the affine source in the raw line frame on that same actual arc. `line_affine_export.py` freezes the five crossing low coordinates, retains every other coordinate through stage10 and exports lower Jacobian B, later map P, and source b. Its relative fibre is distinct from X39's fixed-low4 fibre; compare with that caveat.
+
+## Special strata and the actual affine source
+
+- `special_shapes.py`, `runs/special_shapes.txt`: all four explicit crossing fibres are geometrically reduced with six free top coordinates: (3,5,3), h=s, length535; (4,3,-5), 5h+4s=0, length536; (3,-16,7), a1=0, length536; (3,5,-6), 2h+s=0, length534. Shape, squarefreeness, inclusion+equal colength and +1 fault checks pass. Thus every finite sheet at these sample points has bounded full stage9 continuation by the same conditional lemma. U10's h-s escape at infinity is a different degeneration; it does not remove a finite sheet from a-closure here. One-prime sample CLAIMs.
+- `line_affine_export.py`, `line_affine_reduce.py`, associated runs: on the actual arc, with five low coordinates fixed in the relative fibre, crossing lower rank32, pooled42, affine augmented43. Generic regular kernel dimension14, lower Smith orders1,3; bounded/crossing/saturated images8/10/10, union11, output orders1,2. Actual affine source is outside even the sum of crossing and limit images (augmented union12); its saturated quotient is explicitly computed through a^2 and already nonzero at a^0. This is the whole affine source, not only frozen columns. It agrees with earlier nonextension of this sample; no F5-only residue is isolated because shared obstruction components are already nonzero.
+- `fuchsian_analysis.md` Section7: the accepted all-stage canonical image projected to the four level1/3 rows has determinant (m+2)(m+1)^2/2 after column normalization. Hence h=s, 5h+4s=0 and a1=0 are not additional resonances of that correction block. Formal L13 completion still needs a locality/stabilization bridge; a small numeric tail check through12 is running.

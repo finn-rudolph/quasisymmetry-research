@@ -1,0 +1,64 @@
+POINT hs hgs (3, 5, 3) prime 65521
+STAGE 5 eliminated [] conditions 0
+STAGE 6 eliminated [] conditions 0
+STAGE 7 eliminated ['k3', 'h2'] conditions 0
+STAGE 8 eliminated ['h3'] conditions 0
+STAGE 9 eliminated [] conditions 7
+CORE ['k1', 'k2', 'h1', 'g1', 'g2'] PENDING ['g5', 'k6', 'h6', 'g6', 'k7', 'h7'] USED ['k1', 'h1', 'k2', 'g1', 'g2']
+INPUT swarm/X40/work/special_hs.json SHA256 f3e874adb1511d676c33af653e12f3ca1180a4bb798f6e7ead3de0246aecb858
+DIM 0 LENGTH 535
+LEX_COUNT 5 ELIM_DEGREE 535
+SHAPE_LINEAR 1
+SQUAREFREE_GCD 1
+INPUT_REMAINDER_SIZE 0
+FAULT_REMAINDER 1
+
+CERTIFIED_REDUCED_SHAPE hs SECONDS 17.841
+POINT P0 hgs (4, 3, -5) prime 65521
+STAGE 5 eliminated [] conditions 0
+STAGE 6 eliminated [] conditions 0
+STAGE 7 eliminated ['k3', 'h2'] conditions 0
+STAGE 8 eliminated ['h3'] conditions 0
+STAGE 9 eliminated [] conditions 7
+CORE ['k1', 'k2', 'h1', 'g1', 'g2'] PENDING ['g5', 'k6', 'h6', 'g6', 'k7', 'h7'] USED ['k1', 'h1', 'k2', 'g1', 'g2']
+INPUT swarm/X40/work/special_P0.json SHA256 7bae0fb5708ee2caa622ec78adbaaca50cb959f1cae8dd3bd3f0b47b98e4cbed
+DIM 0 LENGTH 536
+LEX_COUNT 5 ELIM_DEGREE 536
+SHAPE_LINEAR 1
+SQUAREFREE_GCD 1
+INPUT_REMAINDER_SIZE 0
+FAULT_REMAINDER 1
+
+CERTIFIED_REDUCED_SHAPE P0 SECONDS 17.632
+POINT v0 hgs (3, -16, 7) prime 65521
+STAGE 5 eliminated [] conditions 0
+STAGE 6 eliminated [] conditions 0
+STAGE 7 eliminated ['k3', 'h2'] conditions 0
+STAGE 8 eliminated ['h3'] conditions 0
+STAGE 9 eliminated [] conditions 7
+CORE ['k1', 'k2', 'h1', 'g1', 'g2'] PENDING ['g5', 'k6', 'h6', 'g6', 'k7', 'h7'] USED ['k1', 'h1', 'k2', 'g1', 'g2']
+INPUT swarm/X40/work/special_v0.json SHA256 5075ef96c86a78aaf247fcd69395b52f48f898d75f6ef22f2314d2d078b975d6
+DIM 0 LENGTH 536
+LEX_COUNT 5 ELIM_DEGREE 536
+SHAPE_LINEAR 1
+SQUAREFREE_GCD 1
+INPUT_REMAINDER_SIZE 0
+FAULT_REMAINDER 1
+
+CERTIFIED_REDUCED_SHAPE v0 SECONDS 17.832
+POINT twohs0 hgs (3, 5, -6) prime 65521
+STAGE 5 eliminated [] conditions 0
+STAGE 6 eliminated [] conditions 0
+STAGE 7 eliminated ['k3', 'h2', 'h3'] conditions 0
+STAGE 8 eliminated [] conditions 0
+STAGE 9 eliminated [] conditions 7
+CORE ['k1', 'k2', 'h1', 'g1', 'g2'] PENDING ['g5', 'k6', 'h6', 'g6', 'k7', 'h7'] USED ['k1', 'h1', 'k2', 'g1', 'g2']
+INPUT swarm/X40/work/special_twohs0.json SHA256 551795b42855c9d78ddac0f8763bd27f2093b07661402522cc9a024515121277
+DIM 0 LENGTH 534
+LEX_COUNT 5 ELIM_DEGREE 534
+SHAPE_LINEAR 1
+SQUAREFREE_GCD 1
+INPUT_REMAINDER_SIZE 0
+FAULT_REMAINDER 1
+
+CERTIFIED_REDUCED_SHAPE twohs0 SECONDS 18.629
