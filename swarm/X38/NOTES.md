@@ -1,150 +1,91 @@
-Last updated 2026-11-21 19:09 by X38 (Codex)
+Last updated 2026-11-21 19:11 by X38 (Codex)
 
-# X38 working notes — final authorized conic closure attempt
+# X38 working notes — D1 achieved as a two-prime stage11 CLAIM
 
 ## RESUME HERE
 
-RESUMED explicitly by the user at18:03: one final focused conic closure, up to
-1800s/run and6GB for one heavy process at a time. Plan: same stage11 core as the
-certificates, doubled unknown weights(4,2,6,4,10), parameter weight1. M61 measured
-doubling as beneficial on lines; stage11 was cheaper than CORE10 in M60/X38.
-First run source/hash/substitution, characteristic and planted-point controls
-at both certificate primes. Then one6GB/1800s solver run per prime, sequentially.
-If this formulation fails, consider only CORE10 doubled weights(4,8,2,6,4) as a
-distinct bounded fallback. No cluster request. The user's new authorization
-supersedes the previous90s stopping gate; no unrelated campaign is planned.
+STOPPED after the user's final focused step. No local process or pending X38
+request remains. The nominal-stage11 h=3, g*s!=0 plane is decided over the
+algebraic closure at2147483647 and2147483629, CLAIM/one exporter chain.
+Both conic runs return[1]; both independent actual-point identities pass,
+including Python-integer cofactor products and a rejected cofactor fault.
+The full scope, costs, case split and structural comparison are in result.md.
+Finite stage10 on the whole plane, other h, and characteristic zero remain open.
 
-Controls PASS at both requested primes: the installation accepts p<2^31; a
-guarded point returns vdim1, and planted stage11 rows with all Kummer weights
-return vdim1920. Deterministic linalg2 and target linalg44 give the same full
-planted basis at P2; the P1 full run repeats this new comparison before solving.
-All104 direct row-specialization checks pass at each prime. A first reporting
-failure from FLINT integer JSON types was fixed by converting source exponents
-to Python ints; log retained as conic11_initial_reporting_error.txt.
+Do not rerun curve recovery, resultants or residual fibres: those completed
+earlier. All2317 off-boundary cover points are on the rational conic, now closed
+at stage11. g=6,-12 had whole-line CORE10 units at the same primes already.
+g=0,s=0 and the boundary point(-48,0) are outside the statement's guard.
 
-P1 conic COMPLETE, UNIT_CLAIM: basis[1] at2147483647, stage11,
-weights(4,2,6,4,10). qslib monotonic782.45s, msolve CPU777.42s, peak1292688KiB.
-Full run log, raw solver transcript and basis copied to runs/conic11_heavy_P1.*
-(P1 in actual names is2147483647). Outputsha dbd3e658aeb472afdccb6963e33af5511e6b48a53ba4007b25125065a809543c.
-Clock discrepancy: msolve realtime2696.41s, driver time.time total2718.08s,
-versus monotonic782.45s. Date jumped from18:17 to18:54 on the next poll;
-the1800s monotonic timeout was enabled and did not fire. Preserve both timings,
-do not silently report the realtime value as CPU cost or infer a cause.
-P1 session69288 ended0. Independent point check still pending; no final plane
-status change untilP2 and that check.
+## Final continuation: why this formulation and what was checked
 
-P2 COMPLETE at19:09:23, UNIT_CLAIM. Solver elapsed807.44s/CPU804.53s;
-same29575 pairs and maximum78749x102099 matrix asP1. Session78490 ended0.
-Both long runs are finished, both raw bases/logs and compressed inputs saved.
-Command used (no longer active):
-SW_MEM_GB=6 SW_TIMEOUT=1860 swarm/sw run X38 swarm/X38/conic_final.py
-2147483629 --stage 11 --weights 4,2,6,4,10 --seconds 1800
---prefix swarm/X38/work/conic11_heavy_2147483629
-> swarm/X38/runs/conic11_heavy_2147483629.txt 2>&1
-Solver log: work/conic11_heavy_2147483629.ms.solver.txt. Poll until finished;
-do not end with it active. Same-prime hash pin matches certificate core.
-NEXT: two sequential independent point identities, default3GB/120s wrapper,
-Singular60s cap each, stdout runs/conic_point_P.txt and --prefix inruns/.
-Final plane status waits for these gates; no other solver run is planned.
-P1 deterministic/probabilistic planted bases also agree, vdim1920.
-Read-only collaborators inspect weights/code and compare the observed conic to
-M31/M46/X39/M64 records. No one else runs a heavy computation.
+The earlier CORE10 probe stopped after90s and did not decide the conic. The
+user then explicitly authorized up to1800s/run and6GB for one heavy process
+at a time. We chose the same52-row stage11 cores as the certificates (source
+hash pinned separately at each prime), and doubled jet weights to(4,2,6,4,10)
+with parameter weight1. This uses M61's measured benefit from heavier unknowns
+relative to a line parameter, and M60/X38's smaller stage11 formulations.
+No CORE10 fallback was needed once both stage11 runs returned[1].
 
-New review/proof files: conic_closure.md proves the exact rational substitution,
-Kummer/guard equivalence and the conditional plane case split. quadric_records.md
-compares M31/M46/X39/M64, with exact intersections. Important scope: the conic
-is pair-common, while B cuts it to2317 points; the three do not vanish on the
-whole conic. The proposed16hgs=(g-8h)(g+14h) extension is not established byh3
-alone and has total degree3, whereas48gs=(g-8h)(g+14h) is another extension
-agreeing ath3 and is quadratic. No existing scaling theorem selects one.
-Only the factor g-8h in M64's accepted row syzygy was identified; no full
-intrinsic meaning of the conic follows. Root independently read cited formulas.
+conic_final.py performs the explicit rational substitution using conic10.py,
+clears only powers of t, retains all52 rows, and uses guardt(t-24)(t+42).
+Both primes satisfy msolve's documented p<2^31 bound and pass actual prime/
+guard smoke tests. All104 direct row-specialization checks pass per prime.
+Planted shifted-row controls have vdim1920; linalg2 and44 yield identical
+full planted bases at BOTH primes. The first setup run hit only a JSON fmpz
+reporting error, fixed by integer conversion; its log remains preserved.
 
-If conic solve is UNIT, run the same formulation atP2, then run
-conic_point_crosscheck.py at each prime (<=60s Singular, default3GB).
-That independent writer directly specializes all52 original rows, verifies
-Singular lift cofactors by Python-integer multiplication and rejects a one-term
-cofactor fault. P1 sample is an actual residual point; P2 is g11 ontheconic.
-This is a second solver/writer sample check, still ONE original exporter chain.
-The unexecuted work/finalize_conic.py is ready to rewrite final result/notes/
-README, but asserts BOTH unit outcomes, compressed-input/output hashes and
-BOTH independent point identities plus fault rejections before any write.
-AfterP2 finishes copy its raw basis and solver log to runs/, gzip its input
-there (P1 already saved,1.604MB), then run point checks sequentially with
---prefix swarm/X38/runs/conic_point_P and stdout runs/conic_point_P.txt.
-Only then execute the finalizer through swarm/sw. Audit/sync all new artifacts
-after reports are written. No fallback run needed if P2matchesP1.
+Both main runs used SW_MEM_GB=6 SW_TIMEOUT=1860, msolve1800s, one thread,
+-g2 -l44 -m300. Full run logs, raw solver profiles, raw[1] bases and compressed
+complete inputs are runs/conic11_heavy_P.*. Decompressed input hashes are
+verified against the run; each committed compressed input is under2MB.
+Metrics and hashes: runs/conic_final_summary.txt. P1's realtime and monotonic
+clocks disagree; all values and the observed date jump are explicitly retained
+in result.md. Neither run hit its configured monotonic timeout.
 
-The previous continuation stopped after fully classifying residuals. The current
-findings, factor degrees and special-fibre table are in result.md; full proofs
-of the residual classification are in residual_theory.md. All modular outcomes
-remain CLAIM/unrefereed. Do not rerun the curve recovery or million-degree
-resultants: they completed, with six global identities PASS.
+conic_point_crosscheck.py is independent of the conic substitution and qslib
+writer/runner. It directly specializes the same original52-row stage11 source,
+writes native Singular wp(2,1,3,2,5), obtains lift cofactors and checks the full
+identity with Python-integer polynomial multiplication. A changed cofactor
+coefficient is rejected. P1 checks the actual residual rational point; P2
+checks g11 on the conic. These are independent writer/solver sample checks,
+not a second original exporter or a full independent symbolic conic decision.
+Full scripts/transcripts are committed in runs/conic_point_P.*.
 
-The degree2318 residual has been completely checked at BOTH primes. Off the
-excluded/previously closed lines, there are2317 genuine common certificate points
-on48gs=(g-24)(g+42), plus the excluded boundary point(-48,0). They are cover holes,
-not exhibited jets. No residual factor is a leading-degree-drop or projection-only
-artefact. A and C share exactly this conic; B meets it in the residual. The
-squarefree resultant gcd bounds each fibre gcd by1, so a rational substitution
-checks every extension orbit exhaustively. Direct degree1649 extension arithmetic
-and independent actual rational-fibre checks agree. The plane is OPEN, not D1.
+conic_closure.md proves rational-graph localization, Kummer equivalence and
+the plane case split, including compatibility with the certificate inverse
+rowrho*3gs-1. A collaborator independently reviewed the argument and found
+no gap, but this is not a formal referee grade. residual_theory.md remains
+the exhaustive fibre proof; all previous factor data remain in runs/.
 
-Last cheap closure test: conic10.py at P1 timed out after90.03s,704MiB,
-NO_DECISIVE_ANSWER (empty solver output). No second-prime test or new campaign
-followed this failed gate. The process is finished. Input generation and38
-specialization controls passed. Log: runs/conic10_2147483647.txt.
+## Structural limits and successor guidance
 
-If explicitly resumed, prioritize a structural explanation of the conic or a
-certificate restricted to Fp[g]/(Qoff). The current user prioritized structure,
-not more mod-p campaigns. The finite curve intersection has already been solved;
-only original-jet closure or a different certificate remains. Raising the old
-fibre gate or running more extension gcds will not close these genuine points.
-See result.md, "What this says about the structure", for open ideas and scope.
+One final cheap comparison used the already checked point cofactors, with no
+new solver run: at the actual P1 residual point they match the original local
+1206-column learned support EXACTLY; same at the P2 conic sample. The full
+support therefore expresses1 on that P1 fibre, while the three selected
+denominators vanish. This is not a fibre-level full-support obstruction.
+Do not infer a regular local certificate or uniform statement on the conic;
+theorem.md section4 warns that consistency at a rank drop is insufficient.
+Files: compare_point_support.py, runs/conic_point_support.txt and the two
+committed learned-support copies, whose source hashes match the earlier logs.
 
-## Completed continuation and reasoning
+quadric_records.md compares M31,M46,X39,M64 in their shared parameter conventions.
+Only A,C vanish along the conic; B cuts it to2317 points. The proposed extension
+16hgs=(g-8h)(g+14h) is degree3 and unestablished away fromh3; the homogeneous
+quadric48gs=(g-8h)(g+14h) is another extension agreeing onthisplane. No scaling
+symmetry selects one. M64's g-8h row syzygy is a factor overlap, not a proof of
+an intrinsic parameter stratum. No complete relation was identified in the
+requested earlier records. The fixed-plane intersections are written out.
 
-The orchestrator supplied ignored work/cluster_copy/P/closure.npz and three
-P/ORDER/D.npz files. residual_analysis.py checks them against copied sha256.txt
-and committed merge-log INPUT hashes, and checks all global manifests have the
-same core/plane. Exact factor and fibre records under runs/ carry those hashes.
-Six global manifests have also been copied to runs/cluster_identity_P_ORDER.txt.
+Future work, only if explicitly resumed: interpret the factor structurally,
+extend to anotherhplane or obtain characteristic-zero certificates. Do not
+report the stage11plane as finite-stage10 or infer an all-h surface fromh3.
+The new conic identity makes further extension-field fibre runs redundant.
+No additional cluster request is needed for the completed plane calculation.
 
-The factor stage removed very high powers by binary-power exact divisions;
-repeated division118026 times would waste time. It exposed squarefree residuals
-and no leading drops at either prime. Native calibration on a linear factor and
-the largest degree1649 factor confirmed actual common points and measured the
-cost before any broader local work. Pair bivariate gcds then revealed the conic,
-which permits the much cheaper complete substitution check. No unmeasured
-extension-field campaign was needed. result.md gives all timings and multiplicities.
-
-Independent_fibre.py separately strips the raw arrays with Python-integer
-synthetic division, evaluates by Horner, and uses plain list polynomial Euclid.
-It agrees with the full native gcd coefficients on every rational residual and
-g=0,6,-12 at BOTH primes. g=0 has finite common points AND formal infinity roots;
-its giant resultant valuation was not apportioned. The other special fibres
-have no common infinity root. The original raw curves vanish on all removed
-lines; never confuse them with the stripped-fibre descriptions.
-
-residual_theory.md records the DVR/Sylvester nullity proof, conic substitution
-lemma, exact extension-orbit representation, and reducedness of the localized
-three-curve intersection. This is not a theorem about the original jet scheme.
-The reporting keyword/JSON errors are retained as negative logs; they were fixed
-before mathematical results were saved. The final capped conic attempt followed
-the cheap-completion allowance and produced no decision, as recorded above.
-
-Local replay commands are in cluster/README.md. All Python runs used swarm/sw
-run X38, default3GB, one heavy process at a time. All writes stayed in X38.
-Final tracked-file audit is runs/record_check.txt; no large work arrays are cited
-as committed evidence. New evidence is CLAIM pending formal referee review.
-The audit passes for194 source/evidence files, with none missing or over2MB.
-A separate collaborator's final read-only review found no substantive overclaim;
-the Gauss-lemma justification for deriving conic divisibility from exact zero
-substitution has been added to residual_theory.md. This is not a referee grade.
-
-The historical sections below retain earlier reasoning and measurements. Where
-they describe a planned campaign or line-only information, result.md is the
-current outcome and cluster/README.md distinguishes the completed plan from replay.
+The tracked-file audit is runs/record_check.txt, including .gz and .sing evidence.
+All writes are in X38, Python runs through swarm/sw, no network or packages.
 
 ## Historical measurements before the cluster outcome
 

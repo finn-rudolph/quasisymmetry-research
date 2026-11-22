@@ -1,11 +1,20 @@
-Last updated 2026-11-21 18:06 by X38 (Codex, structural review subagent)
+Last updated 2026-11-21 19:11 by X38 (Codex, structural review subagent)
 
 # The certificate conic against the existing geometric records
 
-Scope: repository reading and hand algebra only; no computation was run for
-this review. Source line numbers refer to the versions read at the timestamp
-above. New algebra below is exact but unrefereed. Modular conclusions retain
-the evidence grade CLAIM.
+Scope: the comparisons below use repository reading and hand algebra, with
+sources read at18:06; the final computational outcome is added explicitly here.
+Source line numbers refer to those versions. New algebra below is exact but
+unrefereed. Modular conclusions retain the evidence grade CLAIM.
+
+Final outcome: the whole guarded conic is[1] at nominal stage11 at BOTH primes;
+see result.md and runs/conic11_heavy_P.*. The plane is consequently decided
+at that stage and those primes. Independent point identities pass. At the
+actual P1 residual point the checked lift uses exactly the original local
+1206-column learned support (runs/conic_point_support.txt). Thus the FULL
+support can express1 on that fibre even though the chosen denominators vanish.
+This alone would not establish a regular certificate near the point or on the
+whole conic; the whole-conic result comes from the separate original-equation run.
 
 ## What is established on h=3
 

@@ -1,25 +1,95 @@
-Last updated 2026-11-21 15:58 by X38 (Codex)
+Last updated 2026-11-21 19:11 by X38 (Codex)
 
-# X38 result: plane OPEN; every residual fibre classified at both primes
+# X38 result: h=3 plane decided at nominal stage11 modulo two primes
 
-**The h=3, g*s!=0 nominal-stage11 plane remains OPEN at both primes. D1 is not
-achieved.** The six recovered certificate identities pass, but this particular
-three-certificate cover misses exactly **2317 distinct parameter points** over
-each algebraic closure, after the previously closed g=6,-12 lines are removed.
-Every remaining point lies on the same simple rational conic
+**D1 achieved as a CLAIM:** there is no invariant nominal-stage11 jet with
+**h=3 and g*s!=0**, over the algebraic closure of either **Fp for
+p=2147483647 or p=2147483629**. The remaining conic is `[1]` at both primes.
+Combining it with the three global certificate identities and the separately
+closed g=6,-12 lines covers the entire guarded plane.
 
-    48*g*s = (g-24)*(g+42).
+This is **one original exporter chain**, with independently written
+specialization, Singular point identities and Python-integer identity checks
+as sample cross-checks. It remains unrefereed **CLAIM**, not a characteristic-zero
+proof. It does not establish the finite stage10 statement on the whole plane,
+other h-planes, or all parameters. The higher nominal stage serves the analytic
+field implication specified by the brief; no analytic family is constructed.
 
-These are common zeros of certificate denominators, **not exhibited jet solutions**.
-All residual fibres have now been checked locally and exhaustively. No further
-cluster fibre job is needed. A capped attempt to close the original equations
-on the conic timed out; no additional campaign or request was registered.
+## Conic decision and controls
 
-All modular conclusions here are **CLAIM**, computed in exact finite-field
-arithmetic and not formally refereed. An independently written Python-integer
-engine checks the actual rational fibres at both primes. The proof of the
-exhaustive residual shortcut is written in [residual_theory.md](residual_theory.md).
-Neither two-prime agreement nor these slice computations establishes a result over Q.
+Use the SAME per-prime stage11 core as the certificates (all52 rows), substitute
+g=t, h=3, s=(t-24)(t+42)/(48t), clear only powers of the guarded t, and invert
+H=t(t-24)(t+42). Kummer weights on (s1v,nr2,nr3,ni2,ni3) are(4,2,6,4,10);
+the parameter and inverse variable have weight1. All rows are retained.
+The doubling relative to the successful line weights follows M61's measured
+line observation; the earlier 90-second CORE10 attempt had used smaller weights.
+
+msolve0.11.0 accepts prime characteristic **p<2^31**, so both requested primes
+fit. Actual guarded-point smoke tests at BOTH primes return the right
+characteristic and a non-unit basis of degree1. No replacement prime or
+characteristic-zero fallback was used. Inputs use qslib's strict writer and
+linter, with positive reduced coefficients below p; no fractions are written.
+
+All104 direct coefficient checks (52 rows at t=11,17) pass at each prime.
+Planted shifted-row systems, pinned to a nonzero guarded point, give exactly
+vdim1920=product(weights). Deterministic `-l2` and the target's `-l44` yield
+identical full planted bases at both primes. These controls check the writer,
+guard and Kummer implementation; they are not independent jet exporters.
+
+Target options: `-g2 -l44 -m300 -t1`, solver timeout1800s, one6GB process at a
+time through `SW_MEM_GB=6 SW_TIMEOUT=1860 swarm/sw run X38`. Both runs finish
+normally with reduced basis `[1]` and no timeout:
+
+| Prime | Basis | Runner monotonic time | Solver CPU time | Reported peak |
+|---|---|---:|---:|---:|
+| 2147483647 | [1] | 782.45 s | 777.42 s | 1.233 GiB |
+| 2147483629 | [1] | 807.50 s | 804.53 s | 1.233 GiB |
+
+P1 has a recorded clock discrepancy: msolve's realtime elapsed2696.41s and the
+driver's time.time total2718.08s disagree with the runner's monotonic782.45s
+and CPU777.42s. The observed date jumped between polls. The configured1800s
+monotonic cap did not fire; the cause of the clock discrepancy was not established.
+All original timing fields are preserved, rather than silently conflated.
+
+Evidence: `runs/conic11_heavy_P.txt`, `.solver.txt`, `.gb.txt`, and the COMPLETE
+input `.ms.gz` (under2MB each; decompressed hashes match the run). The exact
+metric/hash summary is [conic_final_summary.txt](runs/conic_final_summary.txt).
+Generator: [conic_final.py](conic_final.py); substitution implementation:
+[conic10.py](conic10.py). Local reproduction commands are in cluster/README.md.
+
+**Independent actual-point checks PASS at both primes.** At P1 the point is
+the actual residual cover hole (g,s)=(1266654004,748658343); at P2 it is the
+conic sample g=11,s=-689/528. The separate writer directly specializes all52
+source rows, uses Singular's native weighted order(2,1,3,2,5), obtains lift
+cofactors, and verifies sum C_i*f_i=1 in Singular AND with independent Python
+integer dictionary multiplication. A one-coefficient cofactor fault is rejected
+by the latter checker. Files: `runs/conic_point_P.txt`, `.singular.txt` and
+`.sing`; script [conic_point_crosscheck.py](conic_point_crosscheck.py).
+These sample checks do not independently decide the full conic or replace
+the shared original source reduction.
+
+## Exactly how the plane is covered
+
+| Parameter case on h=3 | Why it is covered or excluded |
+|---|---|
+| g*s=0 | Outside the statement's guard; no closure claimed there |
+| g=6 or g=-12, s!=0 | Earlier CORE10 `[1]` on EACH ENTIRE line at these SAME two primes, hence also stage11; runs/wline_P_G.txt |
+| Other guarded points where some recovered raw D_i!=0 | Its globally verified identity excludes a stage11 jet |
+| Common zeros of all three raw D_i, off those lines | Exact residual classification puts all2317 points on48gs=(g-24)(g+42); the new whole-conic `[1]` excludes them |
+| Residual point(-48,0) | Excluded by s=0; it is off the conic |
+| Conic parameters t=24,-42 | Precisely its s=0 points, excluded by the guard |
+| t=0 | g=0 is excluded; it is not an affine point of this conic at either prime |
+
+The conic run does NOT exclude g=6 or-12; its nonzero-s intersections with those
+lines are included. h=0 is not a point of the fixed h=3 plane. The complete
+conditional algebra, including inverse-variable compatibility and the
+faithfully flat Kummer substitution, is in [conic_closure.md](conic_closure.md).
+The three-curve residual proof is [residual_theory.md](residual_theory.md).
+All reasoning is over the algebraic closure, so extension-field points are covered.
+
+The earlier OPEN residual analysis is preserved below as the input to this
+closure. It identified certificate-cover failures, not jet solutions; the new
+conic decision now excludes every one at nominal stage11.
 
 ## Inputs, stripping, and the resultant gcd
 
@@ -130,7 +200,7 @@ Evidence: [independent fibre checks](runs/independent_fibre.txt), generated by
 already have CORE10 unit-ideal CLAIMs at these same two primes; their logs are
 `runs/wline_P_G.txt`. The g=0 and s=0 lines are outside this plane's guard.
 
-## Cost, checks, and the bounded failed closure attempt
+## Residual costs and the earlier90-second failed attempt
 
 | Local operation | Measured cost | Evidence |
 |---|---|---|
@@ -141,7 +211,7 @@ already have CORE10 unit-ideal CLAIMs at these same two primes; their logs are
 | Independent actual rational/special fibres | 10.89s /9.94s, at most330MiB | runs/independent_fibre.txt |
 | Original CORE10 equations on whole conic, P1 only | timeout90.03s, about704MiB, NO ANSWER | runs/conic10_2147483647.txt |
 
-Every run used the default3GB through `swarm/sw run X38`, one heavy process at
+Every residual-analysis run used the default3GB through `swarm/sw run X38`, one heavy process at
 a time. The residual shortcut checks all factors at both primes, so a cluster
 extension-fibre request would duplicate completed work. Native degree1649 timing
 is an actual common-root case, not just a random-polynomial benchmark.
@@ -152,7 +222,7 @@ weights(2,4,1,3,2), and imposes t(t-24)(t+42)!=0. All38 coefficient comparisons
 at t=11,17 pass before msolve. The generated system has20 polynomials and
 parameter degree at most38. msolve(-g2,-l44,-m300,1thread) reached degree22
 matrices before the90-second cap. Its output is empty: **neither unit nor nonunit
-was established**. The second prime was not run after this failed cheap gate.
+was established**. At the earlier stopping point the second CORE10 prime was not run after this failed cheap gate. The subsequently authorized stage11 run above closes both primes.
 `conic10.py` and its log preserve the exact inputs/hashes for a future structural
 investigation; this is not a claim that every conic formulation is infeasible.
 
@@ -160,41 +230,53 @@ Two corrected reporting errors are retained in `runs/residual_fibre_logging_erro
 and `runs/residual_structure_type_error.txt`: a logging keyword collision and a
 FLINT-integer JSON conversion. Neither produced mathematical evidence.
 
+
 ## What this says about the structure
 
-**CLAIM, exact at the stated primes:** the apparent degree2318 projection problem
-is a degree2317 finite intersection on a rational conic, plus one boundary point.
-The third section shares that conic with the first. Replacing C by C+2B makes an
-anchored resultant nonzero, but does not improve the three-certificate cover:
-Res(F,C+2B)=2Res(F,B), so the points F=B=0 necessarily survive in both resultants.
-Triple bivariate gcd1 rules out a common curve, not a finite base locus.
+**CLAIM, exact at the two stated primes on h=3:** A and C share the conic
+48gs=(g-24)(g+42). B does not vanish identically there; it cuts the common locus
+to the2317 finite points described above. Thus the three certificates fail
+together at those points ON the conic, not along the entire conic. Their finite
+base locus has now been closed by the original nominal-stage11 equations.
+Replacing C by C+2B repairs a zero pair resultant but cannot remove F=B=0.
 
-**Heuristic next ideas, not new requests:** study why this specific conic divides
-the two chosen sections; test whether an additional section or a larger support
-removes its finite base locus; or reformulate the original equations restricted
-to s=N/g before another elimination. A fourth section would only need checking
-on the finite algebra Fp[g]/(Qoff), rather than recovering another full plane curve,
-if a suitable identity can be constructed there. No cost or existence guarantee
-for that identity is claimed. The conic itself is not an intrinsic obstruction
-merely because it occurs in two selected denominators.
+There is a further **exact sample observation, CLAIM**: the verified1206-term
+point lift at the actual P1 residual point has EXACTLY the original local
+1206-column learned support, generator by generator and monomial by monomial.
+The P2 conic sample matches its own original learned support too. Evidence:
+[conic_point_support.txt](runs/conic_point_support.txt), with complete support
+copies in `runs/conic_learned_support_P.txt` and the independently checked
+cofactors above. Thus the P1 hole is not a failure of the FULL support to
+express1 on that fibre, despite all three selected denominators vanishing.
+This does not assert a regular certificate near that point or on the entire
+conic: fibre consistency at a rank drop is weaker (theorem.md section4).
 
-Unexplained: the source of this small conic in the selected square sections;
-the valuation118026 at g=0; whether any of the2317 parameter points supports an
-original jet; and whether a support change removes them uniformly. Agreement
-of the conic coefficients at two primes motivates structural analysis over Q
-but is not a lift or proof over Q.
+The proposed extension **16hgs=(g-8h)(g+14h)** agrees with the measured conic
+at h=3, but is not established for other h. It has ordinary total degree3 in
+(h,g,s). The different homogeneous quadric **48gs=(g-8h)(g+14h)** has the same
+h=3 slice. The full core has no known scaling symmetry selecting an extension.
+Accordingly no all-h quadric or surface is claimed from this one plane.
 
-Earlier work remains in NOTES.md, theorem.md, closure_theory.md and their linked
-logs: weighted stage11 supports reduced the line denominator degrees to1583/1591;
-the global identities were recovered with a deterministic degree bound; and the
-four full resultants completed in about2h each. Those achievements do not settle
-finite stage10, all parameter planes, or characteristic zero.
+The requested comparison is recorded with source references and exact fixed-plane
+intersections in [quadric_records.md](quadric_records.md):
 
-The completed request and local replay commands are in
-[cluster/README.md](cluster/README.md). There are no pending X38 requests and no
-active local run. The user-requested residual investigation is complete; X38 stops
-with this precisely described OPEN branch.
+| Record | Relation to the observed conic |
+|---|---|
+| M31 degree-drop planes h=s,4h+5g=0,g=2h,2h+s=0 | Proper intersections onh=3; none is the conic; the sampled planes were not a complete discriminant |
+| M46 boundary curves and rank factors | Objects over parameter space; listed factors and chart/collision planes do not identify this conic; no escaping-jet interpretation follows |
+| X39 planes5h+4s=0 andg-4h+4s=0 | Proper intersections, not equality; the accepted interpretation concerns frozen transfer, not nonlinear jet existence |
+| M64 dictionary | The accepted syzygy12D[0,3,0]=(g-8h)D[0,0,1] shares one named factor; no g+14h factor or complete conic relation was identified |
 
-Final read-only index audit:194 source/evidence files tracked, none missing or
-over2MB ([record_check.txt](runs/record_check.txt)). No git subprocess, network or
-package installation was used by the lane.
+**Meaning visible:** this is a low-degree factor of two chosen square certificate
+sections, with their finite base locus removed by another local original-equation
+calculation. **Meaning still open:** why that factor occurs, whether it is
+intrinsic to a larger certificate module or a stage9 discriminant, and whether
+an analogous surface occurs on other h-planes. The existing dictionary does not
+settle these questions. No nonlinear geometric explanation or global scaling
+law is inferred from the matching small coefficients at two primes.
+
+The finite stage10 plane, other h-planes, characteristic zero and an intrinsic
+explanation remain open. Earlier weighted-support measurements and exact
+conditional lemmas remain in NOTES.md, theorem.md and closure_theory.md.
+No new cluster request was registered. All local runs have finished; X38 stops.
+The final tracked-file audit is [record_check.txt](runs/record_check.txt).

@@ -1,0 +1,43 @@
+Last updated 2026-11-21 19:11 by X38 (Codex)
+[
+  {
+    "P": 2147483647,
+    "cofactor_terms": 1206,
+    "core_sha256": "4673274155b817d5ffec29101310dcf8d06cf90e58052a3b2002bef3083e62bd",
+    "cpu_seconds": 777.42,
+    "input_sha256": "c6435dd9fb9068dd8643a9b17139f5609a7b541f0b940e3cad5757f1ce313588",
+    "monotonic_seconds": 782.449708813001,
+    "output_sha256": "dbd3e658aeb472afdccb6963e33af5511e6b48a53ba4007b25125065a809543c",
+    "peak_KiB": 1292688,
+    "point_seconds": 7.211172367999097,
+    "solver_elapsed_seconds": 2696.41,
+    "stage": 11,
+    "weights": [
+      4,
+      2,
+      6,
+      4,
+      10
+    ]
+  },
+  {
+    "P": 2147483629,
+    "cofactor_terms": 1206,
+    "core_sha256": "da4f8c1ef378c8abe55b3e0eab0711ad8e9f3ae11a97f976850b5aa5a3995059",
+    "cpu_seconds": 804.53,
+    "input_sha256": "bc61dacec18b078ce91bba3f9492faf224f35123ee00cacf99a4f00fbba478f9",
+    "monotonic_seconds": 807.5013108769999,
+    "output_sha256": "3164d9795f2b9276a024cac8a56b3b0618585dd500762717d398f830c7276e47",
+    "peak_KiB": 1292788,
+    "point_seconds": 7.136703156000294,
+    "solver_elapsed_seconds": 807.44,
+    "stage": 11,
+    "weights": [
+      4,
+      2,
+      6,
+      4,
+      10
+    ]
+  }
+]

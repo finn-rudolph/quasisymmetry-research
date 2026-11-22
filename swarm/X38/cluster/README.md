@@ -1,20 +1,39 @@
-Last updated 2026-11-21 15:57 by X38 (Codex)
+Last updated 2026-11-21 19:11 by X38 (Codex)
 
 # X38 cluster requests
 
 ## plane_closure
 
-**COMPLETED; final mathematical status OPEN.** Six global identities passed;
-all four resultants completed in about2h each. The original merge stopped at
-the2000-degree fibre cap. The full degree2318 residual has since been factored
-and its fibres exhaustively classified locally at both primes. It contains
-2317 genuine off-boundary certificate points on a rational conic and one s=0
-point. Details, exact factor degrees, provenance and costs: [../result.md](../result.md).
+**COMPLETED; D1 achieved as a nominal-stage11 plane CLAIM at both primes.**
+The original three-certificate merge was OPEN; the final locally authorized
+conic runs return[1] at2147483647 and2147483629 and close its entire residual.
+Independent actual-point identities pass. Exact scope and the excluded-locus
+case split are in [../result.md](../result.md); proof in conic_closure.md.
+No new cluster request was needed or registered. All runs are finished.
 
-**No follow-up cluster request is registered or needed for the fibre analysis.**
-A local90-second original-equation conic probe returned NO ANSWER; no broader
-campaign followed. Commands below the next section retain the original submitted
-plan for reproduction, not instructions to resubmit completed work.
+### Final conic calculation: completed, local replay only
+
+Same per-prime core hashes as the plane certificates. Run sequentially from
+the repository root, one heavy process at a time:
+
+```bash
+SW_MEM_GB=6 SW_TIMEOUT=1860 swarm/sw run X38 swarm/X38/conic_final.py 2147483647 --stage 11 --weights 4,2,6,4,10 --seconds 1800 --prefix swarm/X38/work/conic11_heavy_2147483647 > swarm/X38/runs/conic11_heavy_2147483647.txt 2>&1
+SW_MEM_GB=6 SW_TIMEOUT=1860 swarm/sw run X38 swarm/X38/conic_final.py 2147483629 --stage 11 --weights 4,2,6,4,10 --seconds 1800 --prefix swarm/X38/work/conic11_heavy_2147483629 > swarm/X38/runs/conic11_heavy_2147483629.txt 2>&1
+SW_TIMEOUT=120 swarm/sw run X38 swarm/X38/conic_point_crosscheck.py 2147483647 --prefix swarm/X38/runs/conic_point_2147483647 > swarm/X38/runs/conic_point_2147483647.txt 2>&1
+SW_TIMEOUT=120 swarm/sw run X38 swarm/X38/conic_point_crosscheck.py 2147483629 --prefix swarm/X38/runs/conic_point_2147483629 > swarm/X38/runs/conic_point_2147483629.txt 2>&1
+```
+
+Each main run costs about13CPU-minutes, about1.23GiB reported peak. See the
+result table for exact costs and the P1 clock discrepancy. The solver cap is
+1800 monotonic seconds; wrapper1860 includes input generation and controls.
+Both primes fit p<2^31 and pass planted controls. Complete original msolve
+inputs are committed as runs/conic11_heavy_P.ms.gz, with their output bases
+and full solver logs beside them; decompress into X38work for replay.
+The nominal-stage11 conclusion does not imply finite stage10 on the full plane
+or characteristic zero. A timeout, crash or empty output would be NO ANSWER.
+
+The following sections preserve the completed residual analysis and original
+cluster plan for reproduction, not instructions to resubmit completed work.
 
 ### Completed local follow-up: replay only
 
@@ -46,16 +65,17 @@ is [../residual_theory.md](../residual_theory.md). Genuine common denominator
 points mean this cover is OPEN; they do not establish jet existence. A failed
 hypothesis means the shortcut cannot be used, not an empty fibre.
 
-The optional original-equation experiment is preserved as conic10.py. Its one
-P1 run under SW_TIMEOUT=180 with --seconds90 timed out; it is not an approved
-new long-running campaign and does not supply a second-prime claim.
+The earlier90-second CORE10 experiment is preserved as conic10.py. It timed
+out atP1; the subsequently authorized stage11 conic follow-up above succeeds
+atboth primes. The earlier timeout is not a negative mathematical result.
 
 ### Original registered plan (completed)
 
 Original priority: medium. **Registered11-21 10:12 as X38/plane_closure**;
 subsequently submitted and completed by the orchestrator, as recorded in JOBS.
 Reserve **120 single-core hours**, up to32 concurrent sampler tasks, and60GB scratch.
-This supersedes the unregistered curve-only draft. **The X38 plane is not decided.**
+This superseded the unregistered curve-only draft. At registration the plane
+was not decided; its final two-prime stage11 status is recorded above.
 
 Target: nominal stage11 on **h0=3, g0*s0!=0**, primes **2147483647 and2147483629**.
 Three fixed sections: degasc,degasc_rev,degasc_r7 of the wp(2,1,3,2,5,1) support.
