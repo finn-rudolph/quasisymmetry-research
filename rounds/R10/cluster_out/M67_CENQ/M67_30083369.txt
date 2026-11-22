@@ -1,0 +1,405 @@
+cluster_out.py copy of job 30083369 (request M67/CENQ), 11-22 14:19 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30083369|M67-cenq-89|mit_preemptable|COMPLETED|0:0|00:23:47|08:00:00|2026-11-22T13:44:13|2026-11-22T14:08:00|0|node2901|32|64G||~/orcd/scratch/orch/mhd|~
+30083369.batch|batch||COMPLETED|0:0|00:23:47||2026-11-22T13:44:13|2026-11-22T14:08:00||node2901|32||806352K||
+30083369.extern|extern||COMPLETED|0:0|00:23:47||2026-11-22T13:44:13|2026-11-22T14:08:00||node2901|32||||
+
+== Slurm log CENQ_p89.txt (17906 bytes, found via sacct StdOut); path ~
+host node2901 job 30083369 start 2026-11-22T13:44:16-05:00: export OMP_NUM_THREADS=1; W=/tmp/m67_cenq_${SLURM_JOB_ID}_89; python3 swarm/M67/prior/i24_census.py 89 32 $W; rc=$?; rm -rf $W; exit $rc
+# M67 I24 census, p = 89, h0 in 1..44, g0, s0 in 1..88: 340736 points, 32 workers
+HIT (1, 8, 83) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 1000 / 340736 points, 4 s
+HIT (1, 13, 48) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 2000 / 340736 points, 8 s
+# 3000 / 340736 points, 12 s
+# 4000 / 340736 points, 16 s
+# 5000 / 340736 points, 20 s
+# 6000 / 340736 points, 25 s
+# 7000 / 340736 points, 28 s
+# 8000 / 340736 points, 32 s
+# 9000 / 340736 points, 36 s
+# 10000 / 340736 points, 40 s
+# 11000 / 340736 points, 44 s
+# 12000 / 340736 points, 47 s
+# 13000 / 340736 points, 51 s
+# 14000 / 340736 points, 55 s
+# 15000 / 340736 points, 59 s
+# 16000 / 340736 points, 63 s
+# 17000 / 340736 points, 67 s
+# 18000 / 340736 points, 71 s
+# 19000 / 340736 points, 75 s
+# 20000 / 340736 points, 79 s
+HIT (3, 55, 60) {'pair': ('basis', 1), 'stage9': ('basis', 535), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 21000 / 340736 points, 83 s
+# 22000 / 340736 points, 86 s
+# 23000 / 340736 points, 90 s
+# 24000 / 340736 points, 94 s
+# 25000 / 340736 points, 98 s
+# 26000 / 340736 points, 102 s
+# 27000 / 340736 points, 106 s
+# 28000 / 340736 points, 110 s
+# 29000 / 340736 points, 114 s
+# 30000 / 340736 points, 118 s
+# 31000 / 340736 points, 122 s
+# 32000 / 340736 points, 125 s
+# 33000 / 340736 points, 130 s
+# 34000 / 340736 points, 133 s
+# 35000 / 340736 points, 137 s
+# 36000 / 340736 points, 141 s
+# 37000 / 340736 points, 145 s
+# 38000 / 340736 points, 149 s
+# 39000 / 340736 points, 153 s
+# 40000 / 340736 points, 157 s
+# 41000 / 340736 points, 161 s
+# 42000 / 340736 points, 165 s
+# 43000 / 340736 points, 168 s
+# 44000 / 340736 points, 172 s
+# 45000 / 340736 points, 176 s
+# 46000 / 340736 points, 180 s
+# 47000 / 340736 points, 184 s
+HIT (7, 16, 19) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 48000 / 340736 points, 188 s
+# 49000 / 340736 points, 192 s
+# 50000 / 340736 points, 196 s
+# 51000 / 340736 points, 200 s
+# 52000 / 340736 points, 204 s
+# 53000 / 340736 points, 208 s
+HIT (7, 80, 64) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+HIT (7, 84, 74) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 54000 / 340736 points, 211 s
+HIT (8, 7, 75) {'pair': ('basis', 1), 'stage9': ('basis', 535), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 55000 / 340736 points, 215 s
+# 56000 / 340736 points, 219 s
+# 57000 / 340736 points, 223 s
+# 58000 / 340736 points, 227 s
+# 59000 / 340736 points, 231 s
+# 60000 / 340736 points, 235 s
+# 61000 / 340736 points, 239 s
+# 62000 / 340736 points, 243 s
+# 63000 / 340736 points, 247 s
+# 64000 / 340736 points, 251 s
+HIT (9, 30, 71) {'pair': ('basis', 1), 'stage9': ('basis', 534), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': ['2h+s=0']}
+# 65000 / 340736 points, 255 s
+# 66000 / 340736 points, 259 s
+HIT (9, 48, 87) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 67000 / 340736 points, 263 s
+# 68000 / 340736 points, 267 s
+# 69000 / 340736 points, 270 s
+# 70000 / 340736 points, 274 s
+# 71000 / 340736 points, 278 s
+# 72000 / 340736 points, 282 s
+# 73000 / 340736 points, 286 s
+HIT (10, 49, 16) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 74000 / 340736 points, 291 s
+HIT (10, 56, 20) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 75000 / 340736 points, 294 s
+# 76000 / 340736 points, 298 s
+# 77000 / 340736 points, 302 s
+HIT (11, 3, 42) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 78000 / 340736 points, 306 s
+# 79000 / 340736 points, 310 s
+# 80000 / 340736 points, 314 s
+# 81000 / 340736 points, 318 s
+HIT (11, 50, 17) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 82000 / 340736 points, 322 s
+# 83000 / 340736 points, 326 s
+HIT (11, 73, 22) {'pair': ('basis', 1), 'stage9': ('basis', 535), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 84000 / 340736 points, 329 s
+# 85000 / 340736 points, 333 s
+# 86000 / 340736 points, 337 s
+# 87000 / 340736 points, 341 s
+# 88000 / 340736 points, 345 s
+# 89000 / 340736 points, 349 s
+# 90000 / 340736 points, 353 s
+HIT (12, 58, 87) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 91000 / 340736 points, 357 s
+# 92000 / 340736 points, 361 s
+# 93000 / 340736 points, 365 s
+# 94000 / 340736 points, 369 s
+# 95000 / 340736 points, 373 s
+# 96000 / 340736 points, 377 s
+# 97000 / 340736 points, 381 s
+# 98000 / 340736 points, 385 s
+HIT (13, 67, 84) {'pair': ('basis', 1), 'stage9': ('basis', 535), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 99000 / 340736 points, 389 s
+HIT (13, 78, 60) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 100000 / 340736 points, 392 s
+# 101000 / 340736 points, 397 s
+# 102000 / 340736 points, 400 s
+# 103000 / 340736 points, 405 s
+# 104000 / 340736 points, 408 s
+# 105000 / 340736 points, 412 s
+# 106000 / 340736 points, 416 s
+HIT (14, 65, 10) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 107000 / 340736 points, 420 s
+# 108000 / 340736 points, 424 s
+# 109000 / 340736 points, 428 s
+# 110000 / 340736 points, 432 s
+# 111000 / 340736 points, 436 s
+# 112000 / 340736 points, 440 s
+# 113000 / 340736 points, 443 s
+# 114000 / 340736 points, 447 s
+# 115000 / 340736 points, 451 s
+# 116000 / 340736 points, 455 s
+# 117000 / 340736 points, 459 s
+# 118000 / 340736 points, 463 s
+# 119000 / 340736 points, 468 s
+HIT (16, 42, 36) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 120000 / 340736 points, 472 s
+# 121000 / 340736 points, 477 s
+# 122000 / 340736 points, 481 s
+# 123000 / 340736 points, 485 s
+# 124000 / 340736 points, 489 s
+# 125000 / 340736 points, 492 s
+# 126000 / 340736 points, 496 s
+# 127000 / 340736 points, 501 s
+# 128000 / 340736 points, 505 s
+# 129000 / 340736 points, 509 s
+# 130000 / 340736 points, 514 s
+# 131000 / 340736 points, 518 s
+# 132000 / 340736 points, 523 s
+# 133000 / 340736 points, 527 s
+# 134000 / 340736 points, 531 s
+# 135000 / 340736 points, 535 s
+# 136000 / 340736 points, 539 s
+# 137000 / 340736 points, 543 s
+# 138000 / 340736 points, 547 s
+# 139000 / 340736 points, 551 s
+# 140000 / 340736 points, 555 s
+# 141000 / 340736 points, 560 s
+# 142000 / 340736 points, 564 s
+# 143000 / 340736 points, 569 s
+# 144000 / 340736 points, 573 s
+HIT (19, 57, 62) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 145000 / 340736 points, 577 s
+# 146000 / 340736 points, 582 s
+# 147000 / 340736 points, 586 s
+# 148000 / 340736 points, 591 s
+# 149000 / 340736 points, 595 s
+# 150000 / 340736 points, 599 s
+HIT (20, 37, 69) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 151000 / 340736 points, 603 s
+# 152000 / 340736 points, 607 s
+# 153000 / 340736 points, 611 s
+# 154000 / 340736 points, 614 s
+# 155000 / 340736 points, 618 s
+# 156000 / 340736 points, 622 s
+# 157000 / 340736 points, 626 s
+# 158000 / 340736 points, 630 s
+# 159000 / 340736 points, 634 s
+# 160000 / 340736 points, 638 s
+# 161000 / 340736 points, 643 s
+# 162000 / 340736 points, 647 s
+# 163000 / 340736 points, 651 s
+HIT (22, 15, 32) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 164000 / 340736 points, 656 s
+# 165000 / 340736 points, 660 s
+# 166000 / 340736 points, 665 s
+# 167000 / 340736 points, 669 s
+HIT (22, 59, 15) {'pair': ('basis', 1), 'stage9': ('basis', 535), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 168000 / 340736 points, 673 s
+# 169000 / 340736 points, 678 s
+# 170000 / 340736 points, 682 s
+# 171000 / 340736 points, 687 s
+HIT (23, 13, 37) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 172000 / 340736 points, 691 s
+# 173000 / 340736 points, 695 s
+# 174000 / 340736 points, 700 s
+# 175000 / 340736 points, 704 s
+# 176000 / 340736 points, 709 s
+# 177000 / 340736 points, 713 s
+HIT (23, 87, 27) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 178000 / 340736 points, 718 s
+# 179000 / 340736 points, 722 s
+# 180000 / 340736 points, 726 s
+# 181000 / 340736 points, 731 s
+HIT (24, 37, 65) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 182000 / 340736 points, 735 s
+# 183000 / 340736 points, 739 s
+# 184000 / 340736 points, 743 s
+HIT (24, 68, 55) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 185000 / 340736 points, 747 s
+# 186000 / 340736 points, 752 s
+# 187000 / 340736 points, 756 s
+# 188000 / 340736 points, 760 s
+# 189000 / 340736 points, 764 s
+# 190000 / 340736 points, 768 s
+# 191000 / 340736 points, 772 s
+# 192000 / 340736 points, 776 s
+# 193000 / 340736 points, 780 s
+# 194000 / 340736 points, 784 s
+# 195000 / 340736 points, 789 s
+# 196000 / 340736 points, 793 s
+# 197000 / 340736 points, 797 s
+# 198000 / 340736 points, 801 s
+# 199000 / 340736 points, 805 s
+# 200000 / 340736 points, 809 s
+# 201000 / 340736 points, 813 s
+# 202000 / 340736 points, 818 s
+# 203000 / 340736 points, 822 s
+# 204000 / 340736 points, 827 s
+# 205000 / 340736 points, 831 s
+# 206000 / 340736 points, 836 s
+# 207000 / 340736 points, 839 s
+# 208000 / 340736 points, 843 s
+HIT (27, 83, 81) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 209000 / 340736 points, 847 s
+# 210000 / 340736 points, 851 s
+# 211000 / 340736 points, 855 s
+HIT (28, 23, 51) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 212000 / 340736 points, 860 s
+# 213000 / 340736 points, 865 s
+# 214000 / 340736 points, 870 s
+# 215000 / 340736 points, 874 s
+# 216000 / 340736 points, 879 s
+# 217000 / 340736 points, 883 s
+# 218000 / 340736 points, 888 s
+# 219000 / 340736 points, 893 s
+# 220000 / 340736 points, 897 s
+# 221000 / 340736 points, 901 s
+# 222000 / 340736 points, 905 s
+# 223000 / 340736 points, 909 s
+# 224000 / 340736 points, 913 s
+# 225000 / 340736 points, 917 s
+HIT (30, 6, 64) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+HIT (30, 12, 18) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 226000 / 340736 points, 921 s
+# 227000 / 340736 points, 925 s
+# 228000 / 340736 points, 929 s
+# 229000 / 340736 points, 934 s
+# 230000 / 340736 points, 939 s
+HIT (30, 68, 83) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 231000 / 340736 points, 943 s
+HIT (30, 78, 17) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 232000 / 340736 points, 948 s
+# 233000 / 340736 points, 952 s
+# 234000 / 340736 points, 957 s
+# 235000 / 340736 points, 961 s
+# 236000 / 340736 points, 966 s
+# 237000 / 340736 points, 971 s
+# 238000 / 340736 points, 975 s
+# 239000 / 340736 points, 980 s
+# 240000 / 340736 points, 984 s
+HIT (32, 2, 17) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+HIT (32, 10, 56) {'pair': ('basis', 1), 'stage9': ('basis', 535), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': ['4h+5g=0']}
+# 241000 / 340736 points, 989 s
+# 242000 / 340736 points, 992 s
+# 243000 / 340736 points, 996 s
+# 244000 / 340736 points, 1000 s
+# 245000 / 340736 points, 1004 s
+# 246000 / 340736 points, 1008 s
+# 247000 / 340736 points, 1012 s
+# 248000 / 340736 points, 1017 s
+HIT (33, 7, 61) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 249000 / 340736 points, 1021 s
+# 250000 / 340736 points, 1025 s
+# 251000 / 340736 points, 1029 s
+# 252000 / 340736 points, 1033 s
+# 253000 / 340736 points, 1037 s
+# 254000 / 340736 points, 1041 s
+# 255000 / 340736 points, 1045 s
+HIT (33, 85, 78) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 256000 / 340736 points, 1049 s
+# 257000 / 340736 points, 1053 s
+# 258000 / 340736 points, 1057 s
+# 259000 / 340736 points, 1062 s
+# 260000 / 340736 points, 1066 s
+# 261000 / 340736 points, 1070 s
+# 262000 / 340736 points, 1075 s
+# 263000 / 340736 points, 1079 s
+# 264000 / 340736 points, 1084 s
+# 265000 / 340736 points, 1088 s
+# 266000 / 340736 points, 1093 s
+# 267000 / 340736 points, 1098 s
+# 268000 / 340736 points, 1102 s
+# 269000 / 340736 points, 1107 s
+# 270000 / 340736 points, 1111 s
+# 271000 / 340736 points, 1116 s
+# 272000 / 340736 points, 1120 s
+HIT (36, 14, 36) {'pair': ('basis', 1), 'stage9': ('basis', 535), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': ['h=s']}
+# 273000 / 340736 points, 1125 s
+# 274000 / 340736 points, 1129 s
+# 275000 / 340736 points, 1133 s
+# 276000 / 340736 points, 1137 s
+# 277000 / 340736 points, 1141 s
+# 278000 / 340736 points, 1145 s
+# 279000 / 340736 points, 1149 s
+# 280000 / 340736 points, 1153 s
+# 281000 / 340736 points, 1157 s
+# 282000 / 340736 points, 1161 s
+# 283000 / 340736 points, 1165 s
+# 284000 / 340736 points, 1170 s
+# 285000 / 340736 points, 1175 s
+# 286000 / 340736 points, 1179 s
+# 287000 / 340736 points, 1184 s
+# 288000 / 340736 points, 1188 s
+# 289000 / 340736 points, 1193 s
+# 290000 / 340736 points, 1198 s
+# 291000 / 340736 points, 1202 s
+# 292000 / 340736 points, 1207 s
+# 293000 / 340736 points, 1211 s
+# 294000 / 340736 points, 1216 s
+HIT (39, 8, 40) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 295000 / 340736 points, 1221 s
+# 296000 / 340736 points, 1225 s
+HIT (39, 30, 3) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 297000 / 340736 points, 1230 s
+# 298000 / 340736 points, 1234 s
+# 299000 / 340736 points, 1239 s
+# 300000 / 340736 points, 1245 s
+HIT (39, 75, 86) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+HIT (39, 77, 10) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 301000 / 340736 points, 1251 s
+# 302000 / 340736 points, 1255 s
+# 303000 / 340736 points, 1259 s
+# 304000 / 340736 points, 1263 s
+# 305000 / 340736 points, 1267 s
+# 306000 / 340736 points, 1271 s
+# 307000 / 340736 points, 1275 s
+# 308000 / 340736 points, 1279 s
+HIT (40, 74, 18) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 309000 / 340736 points, 1283 s
+# 310000 / 340736 points, 1287 s
+# 311000 / 340736 points, 1291 s
+# 312000 / 340736 points, 1295 s
+HIT (41, 29, 30) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 313000 / 340736 points, 1299 s
+HIT (41, 41, 69) {'pair': ('basis', 1), 'stage9': ('basis', 535), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 314000 / 340736 points, 1304 s
+# 315000 / 340736 points, 1308 s
+# 316000 / 340736 points, 1313 s
+# 317000 / 340736 points, 1317 s
+# 318000 / 340736 points, 1322 s
+# 319000 / 340736 points, 1326 s
+# 320000 / 340736 points, 1331 s
+# 321000 / 340736 points, 1336 s
+# 322000 / 340736 points, 1340 s
+# 323000 / 340736 points, 1345 s
+# 324000 / 340736 points, 1349 s
+# 325000 / 340736 points, 1354 s
+# 326000 / 340736 points, 1359 s
+# 327000 / 340736 points, 1363 s
+# 328000 / 340736 points, 1368 s
+# 329000 / 340736 points, 1372 s
+# 330000 / 340736 points, 1377 s
+# 331000 / 340736 points, 1382 s
+# 332000 / 340736 points, 1386 s
+# 333000 / 340736 points, 1391 s
+# 334000 / 340736 points, 1395 s
+# 335000 / 340736 points, 1400 s
+# 336000 / 340736 points, 1404 s
+# 337000 / 340736 points, 1408 s
+HIT (44, 57, 54) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 338000 / 340736 points, 1413 s
+# 339000 / 340736 points, 1416 s
+# 340000 / 340736 points, 1420 s
+# done: 340736 points in 1423 s; msolve failures (no answer twice): 0
+SUMMARY pair   hits: 46 (half) = 92 (all F_p^3 with hgs != 0); vdim-536 and off the 4 drop planes: 37; drop planes or vdim != 536: 9
+SUMMARY tripA  hits: 0 (half) = 0 (all F_p^3 with hgs != 0); vdim-536 and off the 4 drop planes: 0; drop planes or vdim != 536: 0
+SUMMARY tripB  hits: 0 (half) = 0 (all F_p^3 with hgs != 0); vdim-536 and off the 4 drop planes: 0; drop planes or vdim != 536: 0
+SUMMARY quad   hits: 0 (half) = 0 (all F_p^3 with hgs != 0); vdim-536 and off the 4 drop planes: 0; drop planes or vdim != 536: 0
+# pair-hit vdims (pair, stage9): [(1, 534), (1, 535), (1, 535), (1, 535), (1, 535), (1, 535), (1, 535), (1, 535), (1, 535), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536)]
+rc=0 end 2026-11-22T14:08:00-05:00
+

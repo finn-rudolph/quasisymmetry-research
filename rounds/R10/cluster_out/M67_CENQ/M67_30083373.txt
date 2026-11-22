@@ -1,0 +1,661 @@
+cluster_out.py copy of job 30083373 (request M67/CENQ), 11-22 14:19 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30083373|M67-cenq-107|mit_preemptable|COMPLETED|0:0|00:24:48|08:00:00|2026-11-22T13:44:13|2026-11-22T14:09:01|0|node4008|32|64G||~/orcd/scratch/orch/mhd|~
+30083373.batch|batch||COMPLETED|0:0|00:24:48||2026-11-22T13:44:13|2026-11-22T14:09:01||node4008|32||985408K||
+30083373.extern|extern||COMPLETED|0:0|00:24:48||2026-11-22T13:44:13|2026-11-22T14:09:01||node4008|32||||
+
+== Slurm log CENQ_p107.txt (26328 bytes, found via sacct StdOut); path ~
+host node4008 job 30083373 start 2026-11-22T13:44:16-05:00: export OMP_NUM_THREADS=1; W=/tmp/m67_cenq_${SLURM_JOB_ID}_107; python3 swarm/M67/prior/i24_census.py 107 32 $W; rc=$?; rm -rf $W; exit $rc
+# M67 I24 census, p = 107, h0 in 1..53, g0, s0 in 1..106: 595508 points, 32 workers
+# 1000 / 595508 points, 3 s
+# 2000 / 595508 points, 5 s
+# 3000 / 595508 points, 8 s
+# 4000 / 595508 points, 10 s
+# 5000 / 595508 points, 13 s
+# 6000 / 595508 points, 15 s
+# 7000 / 595508 points, 18 s
+# 8000 / 595508 points, 20 s
+# 9000 / 595508 points, 23 s
+# 10000 / 595508 points, 25 s
+HIT (1, 98, 29) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 11000 / 595508 points, 28 s
+# 12000 / 595508 points, 30 s
+HIT (2, 8, 71) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+HIT (2, 10, 31) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 13000 / 595508 points, 33 s
+HIT (2, 23, 28) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 14000 / 595508 points, 35 s
+# 15000 / 595508 points, 38 s
+# 16000 / 595508 points, 40 s
+# 17000 / 595508 points, 43 s
+# 18000 / 595508 points, 45 s
+# 19000 / 595508 points, 48 s
+# 20000 / 595508 points, 50 s
+# 21000 / 595508 points, 53 s
+# 22000 / 595508 points, 55 s
+# 23000 / 595508 points, 58 s
+# 24000 / 595508 points, 60 s
+# 25000 / 595508 points, 63 s
+# 26000 / 595508 points, 65 s
+# 27000 / 595508 points, 68 s
+# 28000 / 595508 points, 70 s
+# 29000 / 595508 points, 72 s
+# 30000 / 595508 points, 75 s
+# 31000 / 595508 points, 77 s
+# 32000 / 595508 points, 80 s
+# 33000 / 595508 points, 82 s
+# 34000 / 595508 points, 85 s
+# 35000 / 595508 points, 87 s
+# 36000 / 595508 points, 90 s
+# 37000 / 595508 points, 92 s
+# 38000 / 595508 points, 95 s
+# 39000 / 595508 points, 98 s
+# 40000 / 595508 points, 100 s
+# 41000 / 595508 points, 102 s
+# 42000 / 595508 points, 105 s
+# 43000 / 595508 points, 107 s
+# 44000 / 595508 points, 110 s
+# 45000 / 595508 points, 112 s
+HIT (5, 5, 58) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 46000 / 595508 points, 115 s
+# 47000 / 595508 points, 117 s
+# 48000 / 595508 points, 120 s
+# 49000 / 595508 points, 122 s
+# 50000 / 595508 points, 125 s
+# 51000 / 595508 points, 127 s
+# 52000 / 595508 points, 130 s
+# 53000 / 595508 points, 132 s
+# 54000 / 595508 points, 135 s
+# 55000 / 595508 points, 137 s
+# 56000 / 595508 points, 140 s
+# 57000 / 595508 points, 142 s
+# 58000 / 595508 points, 145 s
+# 59000 / 595508 points, 147 s
+# 60000 / 595508 points, 150 s
+# 61000 / 595508 points, 152 s
+# 62000 / 595508 points, 155 s
+# 63000 / 595508 points, 157 s
+# 64000 / 595508 points, 160 s
+# 65000 / 595508 points, 162 s
+# 66000 / 595508 points, 165 s
+# 67000 / 595508 points, 167 s
+# 68000 / 595508 points, 170 s
+# 69000 / 595508 points, 172 s
+# 70000 / 595508 points, 175 s
+# 71000 / 595508 points, 177 s
+# 72000 / 595508 points, 180 s
+# 73000 / 595508 points, 182 s
+# 74000 / 595508 points, 185 s
+# 75000 / 595508 points, 187 s
+# 76000 / 595508 points, 190 s
+# 77000 / 595508 points, 192 s
+# 78000 / 595508 points, 194 s
+# 79000 / 595508 points, 197 s
+# 80000 / 595508 points, 200 s
+# 81000 / 595508 points, 202 s
+# 82000 / 595508 points, 205 s
+# 83000 / 595508 points, 207 s
+# 84000 / 595508 points, 209 s
+# 85000 / 595508 points, 212 s
+# 86000 / 595508 points, 214 s
+# 87000 / 595508 points, 217 s
+# 88000 / 595508 points, 219 s
+# 89000 / 595508 points, 222 s
+# 90000 / 595508 points, 224 s
+# 91000 / 595508 points, 227 s
+# 92000 / 595508 points, 229 s
+# 93000 / 595508 points, 232 s
+# 94000 / 595508 points, 234 s
+# 95000 / 595508 points, 236 s
+# 96000 / 595508 points, 239 s
+# 97000 / 595508 points, 241 s
+# 98000 / 595508 points, 244 s
+# 99000 / 595508 points, 246 s
+# 100000 / 595508 points, 249 s
+HIT (9, 101, 14) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 101000 / 595508 points, 251 s
+# 102000 / 595508 points, 254 s
+# 103000 / 595508 points, 256 s
+# 104000 / 595508 points, 260 s
+# 105000 / 595508 points, 262 s
+# 106000 / 595508 points, 264 s
+# 107000 / 595508 points, 267 s
+# 108000 / 595508 points, 269 s
+# 109000 / 595508 points, 272 s
+# 110000 / 595508 points, 274 s
+# 111000 / 595508 points, 277 s
+# 112000 / 595508 points, 279 s
+# 113000 / 595508 points, 282 s
+# 114000 / 595508 points, 284 s
+# 115000 / 595508 points, 287 s
+# 116000 / 595508 points, 289 s
+HIT (11, 42, 101) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 117000 / 595508 points, 292 s
+# 118000 / 595508 points, 294 s
+# 119000 / 595508 points, 296 s
+# 120000 / 595508 points, 299 s
+# 121000 / 595508 points, 301 s
+# 122000 / 595508 points, 304 s
+# 123000 / 595508 points, 306 s
+# 124000 / 595508 points, 309 s
+# 125000 / 595508 points, 311 s
+# 126000 / 595508 points, 314 s
+# 127000 / 595508 points, 316 s
+# 128000 / 595508 points, 319 s
+# 129000 / 595508 points, 321 s
+# 130000 / 595508 points, 323 s
+# 131000 / 595508 points, 326 s
+HIT (12, 74, 105) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 132000 / 595508 points, 328 s
+# 133000 / 595508 points, 331 s
+# 134000 / 595508 points, 333 s
+# 135000 / 595508 points, 336 s
+# 136000 / 595508 points, 338 s
+# 137000 / 595508 points, 341 s
+# 138000 / 595508 points, 343 s
+# 139000 / 595508 points, 346 s
+# 140000 / 595508 points, 348 s
+# 141000 / 595508 points, 350 s
+# 142000 / 595508 points, 353 s
+# 143000 / 595508 points, 356 s
+# 144000 / 595508 points, 358 s
+# 145000 / 595508 points, 360 s
+# 146000 / 595508 points, 363 s
+# 147000 / 595508 points, 365 s
+# 148000 / 595508 points, 368 s
+# 149000 / 595508 points, 370 s
+# 150000 / 595508 points, 373 s
+# 151000 / 595508 points, 375 s
+# 152000 / 595508 points, 378 s
+# 153000 / 595508 points, 380 s
+HIT (14, 75, 68) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 154000 / 595508 points, 383 s
+HIT (14, 84, 28) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 155000 / 595508 points, 385 s
+# 156000 / 595508 points, 387 s
+# 157000 / 595508 points, 390 s
+# 158000 / 595508 points, 393 s
+# 159000 / 595508 points, 395 s
+# 160000 / 595508 points, 398 s
+HIT (15, 30, 101) {'pair': ('basis', 1), 'stage9': ('basis', 534), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': ['g=2h']}
+# 161000 / 595508 points, 400 s
+# 162000 / 595508 points, 402 s
+# 163000 / 595508 points, 405 s
+# 164000 / 595508 points, 407 s
+# 165000 / 595508 points, 410 s
+# 166000 / 595508 points, 413 s
+# 167000 / 595508 points, 415 s
+# 168000 / 595508 points, 418 s
+# 169000 / 595508 points, 420 s
+# 170000 / 595508 points, 423 s
+# 171000 / 595508 points, 425 s
+# 172000 / 595508 points, 427 s
+# 173000 / 595508 points, 430 s
+# 174000 / 595508 points, 432 s
+# 175000 / 595508 points, 435 s
+# 176000 / 595508 points, 437 s
+# 177000 / 595508 points, 440 s
+# 178000 / 595508 points, 442 s
+# 179000 / 595508 points, 445 s
+HIT (16, 100, 25) {'pair': ('basis', 1), 'stage9': ('basis', 535), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 180000 / 595508 points, 447 s
+# 181000 / 595508 points, 450 s
+HIT (17, 16, 25) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 182000 / 595508 points, 452 s
+# 183000 / 595508 points, 455 s
+# 184000 / 595508 points, 457 s
+# 185000 / 595508 points, 460 s
+# 186000 / 595508 points, 463 s
+# 187000 / 595508 points, 465 s
+# 188000 / 595508 points, 467 s
+# 189000 / 595508 points, 470 s
+# 190000 / 595508 points, 472 s
+# 191000 / 595508 points, 475 s
+# 192000 / 595508 points, 477 s
+# 193000 / 595508 points, 480 s
+# 194000 / 595508 points, 482 s
+# 195000 / 595508 points, 485 s
+# 196000 / 595508 points, 487 s
+HIT (18, 50, 27) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 197000 / 595508 points, 490 s
+# 198000 / 595508 points, 492 s
+# 199000 / 595508 points, 495 s
+# 200000 / 595508 points, 497 s
+# 201000 / 595508 points, 500 s
+# 202000 / 595508 points, 502 s
+# 203000 / 595508 points, 505 s
+# 204000 / 595508 points, 507 s
+# 205000 / 595508 points, 510 s
+# 206000 / 595508 points, 512 s
+# 207000 / 595508 points, 515 s
+# 208000 / 595508 points, 517 s
+# 209000 / 595508 points, 520 s
+HIT (19, 64, 97) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 210000 / 595508 points, 522 s
+# 211000 / 595508 points, 525 s
+# 212000 / 595508 points, 527 s
+# 213000 / 595508 points, 529 s
+# 214000 / 595508 points, 532 s
+# 215000 / 595508 points, 534 s
+HIT (20, 17, 83) {'pair': ('basis', 1), 'stage9': ('basis', 535), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 216000 / 595508 points, 537 s
+# 217000 / 595508 points, 539 s
+# 218000 / 595508 points, 542 s
+HIT (20, 46, 3) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 219000 / 595508 points, 544 s
+# 220000 / 595508 points, 547 s
+# 221000 / 595508 points, 549 s
+# 222000 / 595508 points, 552 s
+# 223000 / 595508 points, 554 s
+# 224000 / 595508 points, 557 s
+# 225000 / 595508 points, 559 s
+# 226000 / 595508 points, 562 s
+HIT (21, 14, 33) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 227000 / 595508 points, 564 s
+# 228000 / 595508 points, 567 s
+# 229000 / 595508 points, 569 s
+# 230000 / 595508 points, 572 s
+# 231000 / 595508 points, 574 s
+# 232000 / 595508 points, 577 s
+# 233000 / 595508 points, 579 s
+# 234000 / 595508 points, 582 s
+# 235000 / 595508 points, 584 s
+# 236000 / 595508 points, 587 s
+# 237000 / 595508 points, 589 s
+# 238000 / 595508 points, 592 s
+# 239000 / 595508 points, 594 s
+# 240000 / 595508 points, 597 s
+# 241000 / 595508 points, 599 s
+HIT (22, 50, 40) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 242000 / 595508 points, 602 s
+# 243000 / 595508 points, 604 s
+# 244000 / 595508 points, 607 s
+# 245000 / 595508 points, 609 s
+# 246000 / 595508 points, 612 s
+# 247000 / 595508 points, 614 s
+# 248000 / 595508 points, 617 s
+# 249000 / 595508 points, 619 s
+# 250000 / 595508 points, 622 s
+# 251000 / 595508 points, 624 s
+# 252000 / 595508 points, 627 s
+# 253000 / 595508 points, 629 s
+# 254000 / 595508 points, 631 s
+# 255000 / 595508 points, 634 s
+# 256000 / 595508 points, 636 s
+# 257000 / 595508 points, 639 s
+HIT (23, 94, 40) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 258000 / 595508 points, 641 s
+HIT (24, 2, 103) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 259000 / 595508 points, 644 s
+# 260000 / 595508 points, 646 s
+# 261000 / 595508 points, 649 s
+# 262000 / 595508 points, 651 s
+HIT (24, 36, 43) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 263000 / 595508 points, 654 s
+# 264000 / 595508 points, 656 s
+# 265000 / 595508 points, 659 s
+# 266000 / 595508 points, 661 s
+# 267000 / 595508 points, 664 s
+# 268000 / 595508 points, 666 s
+# 269000 / 595508 points, 669 s
+# 270000 / 595508 points, 671 s
+# 271000 / 595508 points, 673 s
+# 272000 / 595508 points, 676 s
+# 273000 / 595508 points, 678 s
+# 274000 / 595508 points, 681 s
+# 275000 / 595508 points, 683 s
+# 276000 / 595508 points, 686 s
+# 277000 / 595508 points, 688 s
+# 278000 / 595508 points, 691 s
+HIT (25, 88, 47) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 279000 / 595508 points, 693 s
+# 280000 / 595508 points, 696 s
+# 281000 / 595508 points, 698 s
+# 282000 / 595508 points, 701 s
+# 283000 / 595508 points, 703 s
+# 284000 / 595508 points, 706 s
+# 285000 / 595508 points, 708 s
+# 286000 / 595508 points, 711 s
+# 287000 / 595508 points, 713 s
+# 288000 / 595508 points, 716 s
+# 289000 / 595508 points, 718 s
+# 290000 / 595508 points, 721 s
+# 291000 / 595508 points, 723 s
+# 292000 / 595508 points, 725 s
+# 293000 / 595508 points, 728 s
+# 294000 / 595508 points, 730 s
+# 295000 / 595508 points, 733 s
+HIT (27, 31, 5) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 296000 / 595508 points, 735 s
+# 297000 / 595508 points, 738 s
+# 298000 / 595508 points, 740 s
+# 299000 / 595508 points, 743 s
+# 300000 / 595508 points, 745 s
+# 301000 / 595508 points, 748 s
+HIT (27, 88, 70) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 302000 / 595508 points, 750 s
+# 303000 / 595508 points, 753 s
+# 304000 / 595508 points, 755 s
+# 305000 / 595508 points, 757 s
+# 306000 / 595508 points, 760 s
+# 307000 / 595508 points, 762 s
+# 308000 / 595508 points, 765 s
+# 309000 / 595508 points, 767 s
+# 310000 / 595508 points, 770 s
+# 311000 / 595508 points, 772 s
+# 312000 / 595508 points, 775 s
+# 313000 / 595508 points, 777 s
+# 314000 / 595508 points, 780 s
+# 315000 / 595508 points, 782 s
+# 316000 / 595508 points, 785 s
+# 317000 / 595508 points, 787 s
+# 318000 / 595508 points, 790 s
+# 319000 / 595508 points, 792 s
+# 320000 / 595508 points, 795 s
+# 321000 / 595508 points, 797 s
+HIT (29, 67, 46) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 322000 / 595508 points, 799 s
+# 323000 / 595508 points, 802 s
+# 324000 / 595508 points, 804 s
+# 325000 / 595508 points, 807 s
+# 326000 / 595508 points, 810 s
+# 327000 / 595508 points, 812 s
+# 328000 / 595508 points, 814 s
+# 329000 / 595508 points, 817 s
+# 330000 / 595508 points, 819 s
+# 331000 / 595508 points, 822 s
+# 332000 / 595508 points, 824 s
+# 333000 / 595508 points, 827 s
+# 334000 / 595508 points, 829 s
+# 335000 / 595508 points, 832 s
+# 336000 / 595508 points, 834 s
+# 337000 / 595508 points, 837 s
+# 338000 / 595508 points, 839 s
+# 339000 / 595508 points, 842 s
+# 340000 / 595508 points, 844 s
+# 341000 / 595508 points, 846 s
+HIT (31, 38, 105) {'pair': ('basis', 1), 'stage9': ('basis', 535), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 342000 / 595508 points, 849 s
+# 343000 / 595508 points, 851 s
+# 344000 / 595508 points, 854 s
+# 345000 / 595508 points, 856 s
+# 346000 / 595508 points, 860 s
+# 347000 / 595508 points, 862 s
+# 348000 / 595508 points, 865 s
+HIT (32, 5, 93) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 349000 / 595508 points, 867 s
+# 350000 / 595508 points, 870 s
+# 351000 / 595508 points, 872 s
+# 352000 / 595508 points, 875 s
+# 353000 / 595508 points, 877 s
+# 354000 / 595508 points, 879 s
+# 355000 / 595508 points, 882 s
+# 356000 / 595508 points, 884 s
+HIT (32, 81, 89) {'pair': ('basis', 1), 'stage9': ('basis', 535), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 357000 / 595508 points, 887 s
+# 358000 / 595508 points, 889 s
+# 359000 / 595508 points, 892 s
+# 360000 / 595508 points, 894 s
+# 361000 / 595508 points, 897 s
+# 362000 / 595508 points, 899 s
+# 363000 / 595508 points, 902 s
+# 364000 / 595508 points, 904 s
+# 365000 / 595508 points, 907 s
+# 366000 / 595508 points, 909 s
+# 367000 / 595508 points, 911 s
+# 368000 / 595508 points, 914 s
+# 369000 / 595508 points, 916 s
+# 370000 / 595508 points, 919 s
+# 371000 / 595508 points, 921 s
+# 372000 / 595508 points, 924 s
+# 373000 / 595508 points, 926 s
+# 374000 / 595508 points, 929 s
+# 375000 / 595508 points, 931 s
+# 376000 / 595508 points, 934 s
+# 377000 / 595508 points, 936 s
+# 378000 / 595508 points, 939 s
+# 379000 / 595508 points, 941 s
+# 380000 / 595508 points, 944 s
+# 381000 / 595508 points, 946 s
+# 382000 / 595508 points, 949 s
+# 383000 / 595508 points, 951 s
+# 384000 / 595508 points, 953 s
+# 385000 / 595508 points, 956 s
+# 386000 / 595508 points, 958 s
+# 387000 / 595508 points, 961 s
+# 388000 / 595508 points, 963 s
+# 389000 / 595508 points, 966 s
+# 390000 / 595508 points, 968 s
+# 391000 / 595508 points, 971 s
+# 392000 / 595508 points, 973 s
+# 393000 / 595508 points, 976 s
+# 394000 / 595508 points, 978 s
+# 395000 / 595508 points, 981 s
+# 396000 / 595508 points, 983 s
+# 397000 / 595508 points, 986 s
+# 398000 / 595508 points, 988 s
+# 399000 / 595508 points, 991 s
+# 400000 / 595508 points, 993 s
+# 401000 / 595508 points, 996 s
+# 402000 / 595508 points, 998 s
+# 403000 / 595508 points, 1001 s
+# 404000 / 595508 points, 1003 s
+# 405000 / 595508 points, 1006 s
+# 406000 / 595508 points, 1008 s
+# 407000 / 595508 points, 1011 s
+# 408000 / 595508 points, 1013 s
+# 409000 / 595508 points, 1016 s
+# 410000 / 595508 points, 1018 s
+# 411000 / 595508 points, 1021 s
+# 412000 / 595508 points, 1023 s
+# 413000 / 595508 points, 1026 s
+# 414000 / 595508 points, 1028 s
+# 415000 / 595508 points, 1031 s
+# 416000 / 595508 points, 1033 s
+# 417000 / 595508 points, 1036 s
+# 418000 / 595508 points, 1038 s
+# 419000 / 595508 points, 1040 s
+# 420000 / 595508 points, 1043 s
+# 421000 / 595508 points, 1046 s
+HIT (38, 57, 71) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 422000 / 595508 points, 1048 s
+# 423000 / 595508 points, 1050 s
+HIT (38, 78, 71) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 424000 / 595508 points, 1053 s
+# 425000 / 595508 points, 1055 s
+# 426000 / 595508 points, 1058 s
+# 427000 / 595508 points, 1061 s
+# 428000 / 595508 points, 1064 s
+# 429000 / 595508 points, 1066 s
+# 430000 / 595508 points, 1069 s
+# 431000 / 595508 points, 1071 s
+# 432000 / 595508 points, 1073 s
+# 433000 / 595508 points, 1076 s
+# 434000 / 595508 points, 1078 s
+# 435000 / 595508 points, 1081 s
+# 436000 / 595508 points, 1083 s
+# 437000 / 595508 points, 1086 s
+# 438000 / 595508 points, 1088 s
+# 439000 / 595508 points, 1091 s
+# 440000 / 595508 points, 1093 s
+# 441000 / 595508 points, 1096 s
+# 442000 / 595508 points, 1098 s
+# 443000 / 595508 points, 1101 s
+# 444000 / 595508 points, 1103 s
+# 445000 / 595508 points, 1106 s
+# 446000 / 595508 points, 1108 s
+# 447000 / 595508 points, 1111 s
+HIT (40, 89, 75) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+HIT (40, 92, 24) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 448000 / 595508 points, 1113 s
+# 449000 / 595508 points, 1116 s
+# 450000 / 595508 points, 1118 s
+# 451000 / 595508 points, 1121 s
+# 452000 / 595508 points, 1123 s
+# 453000 / 595508 points, 1126 s
+# 454000 / 595508 points, 1128 s
+# 455000 / 595508 points, 1131 s
+# 456000 / 595508 points, 1133 s
+# 457000 / 595508 points, 1136 s
+# 458000 / 595508 points, 1138 s
+# 459000 / 595508 points, 1141 s
+# 460000 / 595508 points, 1143 s
+# 461000 / 595508 points, 1146 s
+# 462000 / 595508 points, 1148 s
+# 463000 / 595508 points, 1151 s
+# 464000 / 595508 points, 1153 s
+# 465000 / 595508 points, 1156 s
+# 466000 / 595508 points, 1158 s
+# 467000 / 595508 points, 1161 s
+# 468000 / 595508 points, 1163 s
+# 469000 / 595508 points, 1166 s
+# 470000 / 595508 points, 1168 s
+# 471000 / 595508 points, 1171 s
+HIT (42, 102, 38) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 472000 / 595508 points, 1173 s
+# 473000 / 595508 points, 1176 s
+# 474000 / 595508 points, 1178 s
+# 475000 / 595508 points, 1181 s
+# 476000 / 595508 points, 1183 s
+# 477000 / 595508 points, 1186 s
+# 478000 / 595508 points, 1188 s
+# 479000 / 595508 points, 1190 s
+# 480000 / 595508 points, 1193 s
+# 481000 / 595508 points, 1195 s
+# 482000 / 595508 points, 1198 s
+# 483000 / 595508 points, 1200 s
+# 484000 / 595508 points, 1203 s
+# 485000 / 595508 points, 1205 s
+# 486000 / 595508 points, 1208 s
+# 487000 / 595508 points, 1210 s
+# 488000 / 595508 points, 1213 s
+# 489000 / 595508 points, 1215 s
+# 490000 / 595508 points, 1218 s
+# 491000 / 595508 points, 1220 s
+# 492000 / 595508 points, 1223 s
+# 493000 / 595508 points, 1225 s
+HIT (44, 101, 59) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 494000 / 595508 points, 1228 s
+# 495000 / 595508 points, 1230 s
+# 496000 / 595508 points, 1233 s
+# 497000 / 595508 points, 1235 s
+# 498000 / 595508 points, 1238 s
+# 499000 / 595508 points, 1240 s
+HIT (45, 52, 8) {'pair': ('basis', 1), 'stage9': ('basis', 534), 'tripA': ('basis', 1), 'tripB': ('unit', 0), 'quad': ('unit', 0), 'drops': []}
+# 500000 / 595508 points, 1242 s
+# 501000 / 595508 points, 1247 s
+# 502000 / 595508 points, 1250 s
+# 503000 / 595508 points, 1253 s
+HIT (45, 84, 44) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 504000 / 595508 points, 1256 s
+# 505000 / 595508 points, 1258 s
+# 506000 / 595508 points, 1261 s
+# 507000 / 595508 points, 1263 s
+# 508000 / 595508 points, 1266 s
+HIT (46, 28, 84) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 509000 / 595508 points, 1268 s
+# 510000 / 595508 points, 1270 s
+# 511000 / 595508 points, 1273 s
+# 512000 / 595508 points, 1276 s
+# 513000 / 595508 points, 1278 s
+# 514000 / 595508 points, 1280 s
+# 515000 / 595508 points, 1283 s
+# 516000 / 595508 points, 1285 s
+# 517000 / 595508 points, 1288 s
+# 518000 / 595508 points, 1290 s
+# 519000 / 595508 points, 1293 s
+# 520000 / 595508 points, 1295 s
+# 521000 / 595508 points, 1298 s
+# 522000 / 595508 points, 1300 s
+HIT (47, 57, 50) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 523000 / 595508 points, 1303 s
+# 524000 / 595508 points, 1305 s
+# 525000 / 595508 points, 1308 s
+# 526000 / 595508 points, 1310 s
+# 527000 / 595508 points, 1313 s
+# 528000 / 595508 points, 1315 s
+# 529000 / 595508 points, 1318 s
+# 530000 / 595508 points, 1320 s
+# 531000 / 595508 points, 1323 s
+# 532000 / 595508 points, 1325 s
+# 533000 / 595508 points, 1328 s
+# 534000 / 595508 points, 1330 s
+# 535000 / 595508 points, 1333 s
+# 536000 / 595508 points, 1335 s
+# 537000 / 595508 points, 1338 s
+HIT (48, 86, 2) {'pair': ('basis', 1), 'stage9': ('basis', 535), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 538000 / 595508 points, 1340 s
+# 539000 / 595508 points, 1343 s
+# 540000 / 595508 points, 1345 s
+# 541000 / 595508 points, 1348 s
+# 542000 / 595508 points, 1351 s
+# 543000 / 595508 points, 1353 s
+# 544000 / 595508 points, 1355 s
+# 545000 / 595508 points, 1358 s
+# 546000 / 595508 points, 1360 s
+# 547000 / 595508 points, 1363 s
+# 548000 / 595508 points, 1365 s
+# 549000 / 595508 points, 1368 s
+HIT (49, 92, 92) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 550000 / 595508 points, 1370 s
+# 551000 / 595508 points, 1373 s
+# 552000 / 595508 points, 1375 s
+# 553000 / 595508 points, 1378 s
+# 554000 / 595508 points, 1380 s
+# 555000 / 595508 points, 1383 s
+HIT (50, 49, 101) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 556000 / 595508 points, 1385 s
+# 557000 / 595508 points, 1388 s
+HIT (50, 64, 52) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+HIT (50, 65, 12) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 558000 / 595508 points, 1390 s
+# 559000 / 595508 points, 1393 s
+# 560000 / 595508 points, 1395 s
+# 561000 / 595508 points, 1398 s
+# 562000 / 595508 points, 1400 s
+# 563000 / 595508 points, 1403 s
+# 564000 / 595508 points, 1405 s
+# 565000 / 595508 points, 1408 s
+# 566000 / 595508 points, 1410 s
+# 567000 / 595508 points, 1413 s
+# 568000 / 595508 points, 1415 s
+# 569000 / 595508 points, 1418 s
+# 570000 / 595508 points, 1420 s
+HIT (51, 79, 45) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 571000 / 595508 points, 1423 s
+# 572000 / 595508 points, 1425 s
+# 573000 / 595508 points, 1427 s
+# 574000 / 595508 points, 1430 s
+# 575000 / 595508 points, 1433 s
+# 576000 / 595508 points, 1435 s
+# 577000 / 595508 points, 1437 s
+# 578000 / 595508 points, 1440 s
+# 579000 / 595508 points, 1442 s
+# 580000 / 595508 points, 1445 s
+# 581000 / 595508 points, 1447 s
+# 582000 / 595508 points, 1450 s
+# 583000 / 595508 points, 1452 s
+# 584000 / 595508 points, 1455 s
+# 585000 / 595508 points, 1457 s
+# 586000 / 595508 points, 1461 s
+# 587000 / 595508 points, 1463 s
+# 588000 / 595508 points, 1466 s
+# 589000 / 595508 points, 1468 s
+# 590000 / 595508 points, 1471 s
+# 591000 / 595508 points, 1473 s
+# 592000 / 595508 points, 1476 s
+# 593000 / 595508 points, 1478 s
+# 594000 / 595508 points, 1481 s
+# 595000 / 595508 points, 1483 s
+HIT (53, 106, 51) {'pair': ('basis', 1), 'stage9': ('basis', 533), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': ['g=2h']}
+# done: 595508 points in 1484 s; msolve failures (no answer twice): 0
+SUMMARY pair   hits: 46 (half) = 92 (all F_p^3 with hgs != 0); vdim-536 and off the 4 drop planes: 38; drop planes or vdim != 536: 8
+SUMMARY tripA  hits: 1 (half) = 2 (all F_p^3 with hgs != 0); vdim-536 and off the 4 drop planes: 0; drop planes or vdim != 536: 1
+SUMMARY tripB  hits: 0 (half) = 0 (all F_p^3 with hgs != 0); vdim-536 and off the 4 drop planes: 0; drop planes or vdim != 536: 0
+SUMMARY quad   hits: 0 (half) = 0 (all F_p^3 with hgs != 0); vdim-536 and off the 4 drop planes: 0; drop planes or vdim != 536: 0
+LIST tripA (45, 52, 8) {'pair': ('basis', 1), 'stage9': ('basis', 534), 'tripA': ('basis', 1), 'tripB': ('unit', 0), 'quad': ('unit', 0), 'drops': []}
+# pair-hit vdims (pair, stage9): [(1, 533), (1, 534), (1, 534), (1, 535), (1, 535), (1, 535), (1, 535), (1, 535), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536)]
+rc=0 end 2026-11-22T14:09:01-05:00
+
