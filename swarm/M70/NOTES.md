@@ -1,8 +1,8 @@
-Last updated 2026-11-22 13:07 by lane M70 (Claude Opus 5.5)
+Last updated 2026-11-22 13:14 by lane M70 (Claude Opus 5.5)
 
 # M70 notes
 
-**Status (2026-11-22 13:07):** item 1 (a)-(c) done exactly (odd core, rank C <= 26, even core EC9, K45 closed on h g s != 0); next: cross-checks (slices vs M, M16 full Jacobian, CORE10), then item 2.
+**Status (2026-11-22 13:14):** item 1 done (exact cores + cross-checks); starting item 2 (E_T on a line through (23,26,11) mod 43).
 
 ## Plan
 - Item 1 (required): exact odd core over Q (symbolic (h,g,s)), 22 monomial pivots as guards, 4 zero columns,
@@ -53,3 +53,14 @@ Last updated 2026-11-22 13:07 by lane M70 (Claude Opus 5.5)
   Bad primes of all reductions (pivots, removed integer contents, row scales): {2, 3, 5, 7} only
   (`runs/cores_summary.txt`): the cores reduce correctly mod every p >= 11, 37, 43, 53 included (the prior check's
   "53 bad" came from mod-p arithmetic without content removal). sha256: EC9 a9099964..., composed N 88922cc7...
+- 2026-11-22 13:14 **Item 1 (d), cross-checks (CLAIM, mod p; second engines):** `crosscheck.py`, logs `runs/crosscheck_p{37,43,53,65521}.txt`.
+  14 slices, 95 Galois orbits, at 37, 43, 53, 65521 (incl. the E_T points (23,26,11) mod 43 and (1,3,39) mod 53 and 11
+  H points of the prior census): (i) EC9's jets = CORE10's stage-9 jets (equal characteristic polynomials of
+  nr2 + 7 ni2, degrees 534-536) through **nr2 = q/2 = -e3_3 - 2hs**, ni2 = -e3_1 (q = 2 u2_200 = -2 e3_3 - 4hs exactly
+  in the Q-model; M40's result.md writes -e3_3 - 2s, which is its value at h = 1, where it was checked); (ii) rank C',
+  rank N, "v in Pi" from the composed N agree with M40's full 28 x 32 M at every orbit, free coordinates at two random
+  values each (rank C = 22 + rank C', rank M - rank C = rank N - rank C'); (iii) M16's full bilinear Jacobian
+  (t16 method, no kernel coordinates) at all 25 F_p-rational jets: dim Pi and "v in Pi" equal to N's (both E_T
+  points: dim Pi = 1, v in Pi; the H points: dim Pi = 1, v not in Pi). Where M40's slice reduction has other unknowns
+  ((2,13,10) mod 43) the jet is built by EC9's own substitution and all 28 even conditions are checked at it.
+  Note: v = (q + 4hs, -q + (g - 4h)s) = (-2 e3_3, 2 e3_3 + g s) in the core unknowns.

@@ -1,0 +1,12 @@
+(3,5,7) p=65521: EC9 ok, 536 jets in 7 orbits; CORE10 stage 9 ok, 536 jets; char. polynomial of nr2 + 7 ni2 equal (dictionary nr2 = -e3_3 - 2hs, ni2 = -e3_1): True
+   N vs M40 full M at 7 of 7 orbits (2 random free values each): agree 7; non-generic orbits (deg, rank C', rank N, v in Pi): []
+   M16 full Jacobian at the 1 F_p-rational jets: all agree with N: True; details [(0, 0, False, False)]
+   (5.7s)
+(2,-3,5) p=65521: EC9 ok, 536 jets in 3 orbits; CORE10 stage 9 ok, 536 jets; char. polynomial of nr2 + 7 ni2 equal (dictionary nr2 = -e3_3 - 2hs, ni2 = -e3_1): True
+   N vs M40 full M at 3 of 3 orbits (2 random free values each): agree 3; non-generic orbits (deg, rank C', rank N, v in Pi): []
+   no F_p-rational jet at this slice (M16 check not applicable)
+   (6.0s)
+(1,6,1) p=65521: EC9 ok, 535 jets in 10 orbits; CORE10 stage 9 ok, 535 jets; char. polynomial of nr2 + 7 ni2 equal (dictionary nr2 = -e3_3 - 2hs, ni2 = -e3_1): True
+   N vs M40 full M at 10 of 10 orbits (2 random free values each): agree 10; non-generic orbits (deg, rank C', rank N, v in Pi): []
+   no F_p-rational jet at this slice (M16 check not applicable)
+   (5.5s)

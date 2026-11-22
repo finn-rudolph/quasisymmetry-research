@@ -1,0 +1,21 @@
+(23,26,11) p=43: EC9 ok, 536 jets in 5 orbits; CORE10 stage 9 ok, 536 jets; char. polynomial of nr2 + 7 ni2 equal (dictionary nr2 = -e3_3 - 2hs, ni2 = -e3_1): True
+   N vs M40 full M at 5 of 5 orbits (2 random free values each): agree 5; non-generic orbits (deg, rank C', rank N, v in Pi): [(1, 4, 5, True)]
+   M16 full Jacobian at the 1 F_p-rational jets: all agree with N: True; details [(1, 1, True, True)]
+   (4.4s)
+(2,13,10) p=43: EC9 ok, 535 jets in 6 orbits; CORE10 stage 9 ok, 535 jets; char. polynomial of nr2 + 7 ni2 equal (dictionary nr2 = -e3_3 - 2hs, ni2 = -e3_1): True
+   M40's slice reduction has other essential unknowns ['e3_1', 'e3_2', 'e3_3', 'e4_3', 'e4_4', 'e5_2', 'e5_3', 'e5_4'] here: the full jet is built with EC9's own substitution, and all 28 even conditions of the engine are checked at it
+   N vs M40 full M at 6 of 6 orbits (2 random free values each): agree 6; non-generic orbits (deg, rank C', rank N, v in Pi): [(1, 4, 5, False)]
+   M16 full Jacobian at the 1 F_p-rational jets: all agree with N: True; details [(1, 1, False, False)]
+   (12.3s)
+(3,27,27) p=43: EC9 ok, 536 jets in 6 orbits; CORE10 stage 9 ok, 536 jets; char. polynomial of nr2 + 7 ni2 equal (dictionary nr2 = -e3_3 - 2hs, ni2 = -e3_1): True
+   N vs M40 full M at 6 of 6 orbits (2 random free values each): agree 6; non-generic orbits (deg, rank C', rank N, v in Pi): [(1, 4, 5, False)]
+   M16 full Jacobian at the 1 F_p-rational jets: all agree with N: True; details [(1, 1, False, False)]
+   (4.3s)
+(21,39,4) p=43: EC9 ok, 535 jets in 8 orbits; CORE10 stage 9 ok, 535 jets; char. polynomial of nr2 + 7 ni2 equal (dictionary nr2 = -e3_3 - 2hs, ni2 = -e3_1): True
+   N vs M40 full M at 8 of 8 orbits (2 random free values each): agree 8; non-generic orbits (deg, rank C', rank N, v in Pi): [(1, 4, 5, False)]
+   M16 full Jacobian at the 1 F_p-rational jets: all agree with N: True; details [(1, 1, False, False)]
+   (4.6s)
+(26,2,7) p=43: EC9 ok, 536 jets in 7 orbits; CORE10 stage 9 ok, 536 jets; char. polynomial of nr2 + 7 ni2 equal (dictionary nr2 = -e3_3 - 2hs, ni2 = -e3_1): True
+   N vs M40 full M at 7 of 7 orbits (2 random free values each): agree 7; non-generic orbits (deg, rank C', rank N, v in Pi): [(1, 4, 5, False)]
+   M16 full Jacobian at the 2 F_p-rational jets: all agree with N: True; details [(0, 0, False, False), (1, 1, False, False)]
+   (5.3s)
