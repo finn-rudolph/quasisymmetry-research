@@ -1,0 +1,1 @@
+input /home/d92/Code/mhd/swarm/X41/runs/gb9_generic.sing bytes 98953
