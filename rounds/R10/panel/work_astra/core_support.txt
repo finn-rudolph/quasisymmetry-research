@@ -1,0 +1,13 @@
+Last updated 2026-11-22 16:23 by the Astra panelist
+source_sha256 6760dd27f98399b3f26b4f9214f85a58dd462213735fbdfc1db3661bd7461063
+row 0 terms 1829 total_degree 15 jet_degree 6
+row 1 terms 6698 total_degree 19 jet_degree 8
+row 2 terms 783 total_degree 12 jet_degree 5
+row 3 terms 3301 total_degree 16 jet_degree 7
+row 4 terms 14032 total_degree 22 jet_degree 9
+row 5 terms 8349 total_degree 21 jet_degree 8
+row 6 terms 25180 total_degree 25 jet_degree 10
+row 8 terms 4285 total_degree 18 jet_degree 7
+row 9 terms 14207 total_degree 22 jet_degree 9
+row 17 terms 40435 total_degree 27 jet_degree 11
+seconds 1.758 peak_MiB 227.6

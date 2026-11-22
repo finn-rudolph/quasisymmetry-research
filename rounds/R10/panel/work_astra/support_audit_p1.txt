@@ -1,0 +1,5 @@
+Last updated 2026-11-22 16:09 by the Astra panelist
+source swarm/X38/work/core11.pkl prime 2147483647
+support_sha256 82b9e8c21d770e36d7eafb60199d78e326cc1447b2c6ef569eb678bcc0b11e5d
+initial {'rows': 1057, 'columns': 1206, 'entries': 152117, 'coefficient_terms': 11319771, 'monomial_entries': 464}
+final {'pivots': 15, 'rows': 1042, 'columns': 1191, 'entries': 159974, 'coefficient_terms': 12491201, 'monomial_entries': 425, 'coefficient_products': 8000690, 'stop': '8M coefficient products', 'seconds': 26.563, 'peak_MiB': 1259.4}
