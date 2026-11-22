@@ -1,0 +1,47 @@
+== prior-art logs (local, 4 workers)
+p= 29 N(half)=  10976   327 s  | pair 20 (p/2 = 14.5) pair vdims [1] stage-9 vdims {532: 1, 533: 4, 534: 5, 535: 10} | tripA 0 tripB 0 quad tested 0 quad hits 0 | problems 0
+p= 31 N(half)=  13500   361 s  | pair  8 (p/2 = 15.5) pair vdims [1] stage-9 vdims {534: 1, 535: 2, 536: 5} | tripA 0 tripB 1 quad tested 1 quad hits 0 | problems 0
+      tripB (13, 28, 6) stage-9 vdim 536 drops [], tripB vdim 1, quad ('unit', 0)
+p= 37 N(half)=  23328   646 s  | pair 20 (p/2 = 18.5) pair vdims [1] stage-9 vdims {534: 2, 535: 2, 536: 16} | tripA 1 tripB 1 quad tested 2 quad hits 0 | problems 0
+      tripA (6, 16, 31) stage-9 vdim 535 drops [], tripA vdim 1, quad ('unit', 0)
+      tripB (11, 17, 15) stage-9 vdim 534 drops ['2h+s=0'], tripB vdim 1, quad ('unit', 0)
+p= 41 N(half)=  32000   894 s  | pair 10 (p/2 = 20.5) pair vdims [1] stage-9 vdims {531: 1, 533: 1, 534: 3, 535: 5} | tripA 1 tripB 0 quad tested 1 quad hits 0 | problems 0
+      tripA (3, 3, 40) stage-9 vdim 535 drops [], tripA vdim 1, quad ('unit', 0)
+p= 43 N(half)=  37044  1044 s  | pair 19 (p/2 = 21.5) pair vdims [1] stage-9 vdims {533: 3, 534: 2, 535: 3, 536: 11} | tripA 0 tripB 1 quad tested 1 quad hits 0 | problems 0
+      tripB (12, 2, 2) stage-9 vdim 535 drops [], tripB vdim 1, quad ('unit', 0)
+p= 47 N(half)=  48668  1301 s  | pair 27 (p/2 = 23.5) pair vdims [1] stage-9 vdims {533: 2, 534: 4, 535: 5, 536: 16} | tripA 0 tripB 1 quad tested 1 quad hits 0 | problems 0
+      tripB (3, 8, 25) stage-9 vdim 536 drops [], tripB vdim 1, quad ('unit', 0)
+   subtotal (half): {'pair': 104, 'tripA': 2, 'tripB': 4, 'quad': 0, 'N': 165516, 'quad tested': 6}; full F_p^3 points 331032
+== cluster logs (CENQ)
+p= 53 N(half)=  70304   279 s job 30083361 COMPLETED 0:0 elapsed 00:04:42 node node1336 MaxRSS(batch) 716744K | pair 28 (p/2 = 26.5) pair vdims [1] stage-9 vdims {534: 1, 535: 7, 536: 20} | tripA 0 tripB 0 quad tested 0 quad hits 0 | problems 0
+p= 59 N(half)=  97556   393 s job 30083362 COMPLETED 0:0 elapsed 00:06:37 node node1340 MaxRSS(batch) 1077040K | pair 17 (p/2 = 29.5) pair vdims [1] stage-9 vdims {535: 7, 536: 10} | tripA 0 tripB 0 quad tested 0 quad hits 0 | problems 0
+p= 61 N(half)= 108000   444 s job 30083363 COMPLETED 0:0 elapsed 00:07:27 node node1343 MaxRSS(batch) 771088K | pair 25 (p/2 = 30.5) pair vdims [1] stage-9 vdims {533: 1, 534: 2, 535: 6, 536: 16} | tripA 0 tripB 0 quad tested 0 quad hits 0 | problems 0
+p= 67 N(half)= 143748   597 s job 30083364 COMPLETED 0:0 elapsed 00:10:01 node node1344 MaxRSS(batch) 1168824K | pair 31 (p/2 = 33.5) pair vdims [1] stage-9 vdims {534: 2, 535: 7, 536: 22} | tripA 1 tripB 4 quad tested 5 quad hits 0 | problems 0
+      tripA (18, 13, 6) stage-9 vdim 535 drops [], tripA vdim 1, quad ('unit', 0)
+      tripB (17, 6, 45) stage-9 vdim 536 drops [], tripB vdim 1, quad ('unit', 0)
+      tripB (19, 62, 62) stage-9 vdim 536 drops [], tripB vdim 1, quad ('unit', 0)
+      tripB (21, 47, 25) stage-9 vdim 534 drops ['2h+s=0'], tripB vdim 1, quad ('unit', 0)
+      tripB (25, 19, 25) stage-9 vdim 535 drops ['h=s'], tripB vdim 1, quad ('unit', 0)
+p= 71 N(half)= 171500   686 s job 30083365 COMPLETED 0:0 elapsed 00:11:36 node node1918 MaxRSS(batch) 640944K | pair 38 (p/2 = 35.5) pair vdims [1] stage-9 vdims {533: 2, 535: 5, 536: 31} | tripA 1 tripB 1 quad tested 2 quad hits 0 | problems 0
+      tripA (4, 20, 40) stage-9 vdim 535 drops [], tripA vdim 1, quad ('unit', 0)
+      tripB (29, 33, 50) stage-9 vdim 536 drops [], tripB vdim 1, quad ('unit', 0)
+p= 73 N(half)= 186624   760 s job 30083366 COMPLETED 0:0 elapsed 00:12:43 node node1918 MaxRSS(batch) 701244K | pair 36 (p/2 = 36.5) pair vdims [1] stage-9 vdims {533: 1, 535: 4, 536: 31} | tripA 0 tripB 0 quad tested 0 quad hits 0 | problems 0
+p= 79 N(half)= 237276   920 s job 30083367 COMPLETED 0:0 elapsed 00:15:24 node node2011 MaxRSS(batch) 1405704K | pair 43 (p/2 = 39.5) pair vdims [1] stage-9 vdims {531: 1, 533: 2, 535: 4, 536: 36} | tripA 0 tripB 0 quad tested 0 quad hits 0 | problems 0
+p= 83 N(half)= 275684   574 s job 30083368 COMPLETED 0:0 elapsed 00:09:38 node node2523 MaxRSS(batch) 769656K | pair 45 (p/2 = 41.5) pair vdims [1] stage-9 vdims {535: 5, 536: 40} | tripA 0 tripB 0 quad tested 0 quad hits 0 | problems 0
+p= 89 N(half)= 340736  1423 s job 30083369 COMPLETED 0:0 elapsed 00:23:47 node node2901 MaxRSS(batch) 806352K | pair 46 (p/2 = 44.5) pair vdims [1] stage-9 vdims {534: 1, 535: 8, 536: 37} | tripA 0 tripB 0 quad tested 0 quad hits 0 | problems 0
+p= 97 N(half)= 442368  1324 s job 30083370 COMPLETED 0:0 elapsed 00:22:09 node node3626 MaxRSS(batch) 933464K | pair 56 (p/2 = 48.5) pair vdims [1] stage-9 vdims {534: 2, 535: 5, 536: 49} | tripA 0 tripB 1 quad tested 1 quad hits 0 | problems 0
+      tripB (23, 5, 37) stage-9 vdim 536 drops [], tripB vdim 1, quad ('unit', 0)
+p=101 N(half)= 500000  1394 s job 30083371 COMPLETED 0:0 elapsed 00:23:19 node node4004 MaxRSS(batch) 1022304K | pair 41 (p/2 = 50.5) pair vdims [1] stage-9 vdims {534: 1, 535: 7, 536: 33} | tripA 0 tripB 0 quad tested 0 quad hits 0 | problems 0
+p=103 N(half)= 530604  1958 s job 30083372 COMPLETED 0:0 elapsed 00:32:43 node node4005 MaxRSS(batch) 940908K | pair 42 (p/2 = 51.5) pair vdims [1] stage-9 vdims {533: 2, 535: 3, 536: 37} | tripA 1 tripB 0 quad tested 1 quad hits 0 | problems 0
+      tripA (24, 64, 73) stage-9 vdim 535 drops [], tripA vdim 1, quad ('unit', 0)
+p=107 N(half)= 595508  1484 s job 30083373 COMPLETED 0:0 elapsed 00:24:48 node node4008 MaxRSS(batch) 985408K | pair 46 (p/2 = 53.5) pair vdims [1] stage-9 vdims {533: 1, 534: 2, 535: 5, 536: 38} | tripA 1 tripB 0 quad tested 1 quad hits 0 | problems 0
+      tripA (45, 52, 8) stage-9 vdim 534 drops [], tripA vdim 1, quad ('unit', 0)
+p=109 N(half)= 629856  1374 s job 30083374 COMPLETED 0:0 elapsed 00:22:58 node node4405 MaxRSS(batch) 1077232K | pair 57 (p/2 = 54.5) pair vdims [1] stage-9 vdims {532: 1, 533: 1, 534: 2, 535: 6, 536: 47} | tripA 0 tripB 0 quad tested 0 quad hits 0 | problems 0
+p=113 N(half)= 702464  1533 s job 30083375 COMPLETED 0:0 elapsed 00:25:38 node node4408 MaxRSS(batch) 1624272K | pair 68 (p/2 = 56.5) pair vdims [1] stage-9 vdims {533: 1, 534: 1, 535: 7, 536: 59} | tripA 1 tripB 0 quad tested 1 quad hits 0 | problems 0
+      tripA (50, 87, 59) stage-9 vdim 536 drops [], tripA vdim 1, quad ('unit', 0)
+   subtotal (half): {'pair': 619, 'tripA': 5, 'tripB': 6, 'quad': 0, 'N': 5032228, 'quad tested': 11}; full F_p^3 points 10064456
+== all 21 primes (half): {'pair': 723, 'tripA': 7, 'tripB': 10, 'quad': 0, 'N': 5197744, 'quad tested': 17}; full F_p^3 points 10395488
+== escape locus D (stage-9 vdim < 536) at the 19 good primes: pair hits 693, in D 139 (0.201)
+   tripA hits 6, in D 5; binomial tail P(>= 5 of 6 | 0.201) = 0.0016; primes with a hit: 7 of 21
+   tripB hits 10, in D 4; binomial tail P(>= 4 of 10 | 0.201) = 0.1219; primes with a hit: 7 of 21
+PROBLEMS: none

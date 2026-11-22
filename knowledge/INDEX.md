@@ -1,4 +1,4 @@
-Last updated 2026-11-22 09:20 by the round-9 knowledge review (Claude Opus 5.5)
+Last updated 2026-11-22 14:30 by the referee of M67's census (Claude Opus 5.5)
 
 # Knowledge base: index (read by every agent at start)
 
@@ -193,8 +193,8 @@ superseded them, the commit that still holds the text); every index line states 
 - K49 [num] Periodic linear problems: monodromy of the index-reduced ODE; find the codimension of kernels (M45).
 - K53 [AX][cert] Escape to a boundary point uniformly in p by one embedded length L(p) >= L(p0); no weights; cleared
   infinity over p0 for (AX)(i), relative to qexp and CORE10.
-- K54 [census] F_p census of every point at 15-25 primes with a positive control locates exceptional parameters;
-  evidence only, blind to rarely-fixed Galois orbits.
+- K54 [census] F_p census of every point at 15-25 primes with a positive control locates exceptional parameters
+  (a known non-empty finite set showed points at 7 of 21 primes); evidence only, blind to rarely-fixed Galois orbits.
 - K55 [AX] M31's (AX) exports are odd-even symmetric in (h0, g0, s0) (exact): +- pairs, even line eliminants.
 - K56 [cert] Generic lower bound of a local length: a rational dual basis verified as identities (M49).
 - K58 [GB] Monomial pivots: eliminate in Singular over `ring (0,h0,g0,s0)`, log every cleardenom content as a guard

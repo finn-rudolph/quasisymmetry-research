@@ -1,4 +1,4 @@
-Last updated 2026-11-22 09:20 by the round-9 knowledge review (Claude Opus 5.5)
+Last updated 2026-11-22 14:31 by the referee of M67's census (Claude Opus 5.5)
 
 # Knowledge reviews
 
@@ -344,3 +344,13 @@ X40, M65 with (R) / (R_A) over R, M67's census, M62 for the trust base), (ii-a) 
 
 Not changed, though checked: the facts named in the edited entries (`swarm/sw facts check`: 0 errors, 1 known
 warning on 0e3b3ff8). No evidence level was raised.
+
+## Cluster-result check of M67/CENQ (22 Nov)
+
+By the referee of M67's census (`swarm/M67/REVIEW.md`, Knowledge changes). One row per entry touched.
+
+| Entry | File | Action | Reason |
+|---|---|---|---|
+| K54 | T | rewritten (Lesson, Scope, Evidence, index line) | the quadruple census at 21 primes 29-113 (5.2 M points of the half, no hit); the predicted one-in-three detection rate measured on finite sets known to be non-empty (two triples of CORE10 rows, one with a certified real zero: each seen at 7 of 21 primes); 0.1 s per point for msolve -g 1 on the 9-row subsystem (M67 REVIEW verdicts 3, 5, 6) |
+| K66 | M | rewritten (Scope: the census sentence; Evidence trail) | "no common zero over the closure of F_p at six primes" -> at the F_p-points of 21 primes, with a pointer to fact 09dced9c (verdict 5) |
+| attempts.md | A | rewritten ((AX)(i): M67 line; "Not tried") | the census extended to 21 primes on the cluster (M67/CENQ); the census option removed from "Not tried" (done), the line-test option kept (R10 IDEAS I17) |

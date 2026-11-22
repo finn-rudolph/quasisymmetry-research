@@ -1,0 +1,36 @@
+# Referee of M67, 2026-11-22 14:24: local rerun of a slice of M67/CENQ at HEAD (workstation, ulimit -v 3 GB):
+# OMP_NUM_THREADS=1 taskset -c 16-18 .venv/bin/python3 swarm/M67/prior/i24_census.py 67 3 <scratch> 17 19
+# /usr/bin/time: elapsed 8:03.25
+# M67 I24 census, p = 67, h0 in 17..19, g0, s0 in 1..66: 13068 points, 3 workers
+HIT (17, 6, 45) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('basis', 1), 'quad': ('unit', 0), 'drops': []}
+HIT (17, 15, 64) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 1000 / 13068 points, 39 s
+# 2000 / 13068 points, 77 s
+# 3000 / 13068 points, 116 s
+# 4000 / 13068 points, 153 s
+# 5000 / 13068 points, 190 s
+HIT (18, 13, 6) {'pair': ('basis', 1), 'stage9': ('basis', 535), 'tripA': ('basis', 1), 'tripB': ('unit', 0), 'quad': ('unit', 0), 'drops': []}
+# 6000 / 13068 points, 227 s
+# 7000 / 13068 points, 264 s
+HIT (18, 55, 3) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 8000 / 13068 points, 301 s
+HIT (18, 58, 55) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+HIT (19, 3, 1) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 9000 / 13068 points, 338 s
+# 10000 / 13068 points, 374 s
+# 11000 / 13068 points, 410 s
+# 12000 / 13068 points, 445 s
+HIT (19, 62, 62) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('basis', 1), 'quad': ('unit', 0), 'drops': []}
+# 13000 / 13068 points, 480 s
+# done: 13068 points in 483 s; msolve failures (no answer twice): 0
+SUMMARY pair   hits: 7 (half) = 14 (all F_p^3 with hgs != 0); vdim-536 and off the 4 drop planes: 6; drop planes or vdim != 536: 1
+SUMMARY tripA  hits: 1 (half) = 2 (all F_p^3 with hgs != 0); vdim-536 and off the 4 drop planes: 0; drop planes or vdim != 536: 1
+SUMMARY tripB  hits: 2 (half) = 4 (all F_p^3 with hgs != 0); vdim-536 and off the 4 drop planes: 2; drop planes or vdim != 536: 0
+SUMMARY quad   hits: 0 (half) = 0 (all F_p^3 with hgs != 0); vdim-536 and off the 4 drop planes: 0; drop planes or vdim != 536: 0
+LIST tripA (18, 13, 6) {'pair': ('basis', 1), 'stage9': ('basis', 535), 'tripA': ('basis', 1), 'tripB': ('unit', 0), 'quad': ('unit', 0), 'drops': []}
+LIST tripB (17, 6, 45) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('basis', 1), 'quad': ('unit', 0), 'drops': []}
+LIST tripB (19, 62, 62) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('basis', 1), 'quad': ('unit', 0), 'drops': []}
+# pair-hit vdims (pair, stage9): [(1, 535), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536), (1, 536)]
+rc=0
+# comparison with rounds/R10/cluster_out/M67_CENQ/M67_30083364.txt: its HIT/FAIL lines with h0 in 17..19 against the lines above
+# IDENTICAL (7 lines)

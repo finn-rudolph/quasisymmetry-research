@@ -1,0 +1,24 @@
+67 listed (17, 6, 45) AGREE {'stage9': 536, 'pair': 1, 'tripA': 0, 'tripB': 1, 'quad': 0}
+67 listed (18, 13, 6) AGREE {'stage9': 535, 'pair': 1, 'tripA': 1, 'tripB': 0, 'quad': 0}
+67 listed (19, 62, 62) AGREE {'stage9': 536, 'pair': 1, 'tripA': 0, 'tripB': 1, 'quad': 0}
+67 listed (21, 47, 25) AGREE {'stage9': 534, 'pair': 1, 'tripA': 0, 'tripB': 1, 'quad': 0}
+67 listed (25, 19, 25) AGREE {'stage9': 535, 'pair': 1, 'tripA': 0, 'tripB': 1, 'quad': 0}
+67 pairhit (17, 15, 64) AGREE {'stage9': 536, 'pair': 1, 'tripA': 0, 'tripB': 0, 'quad': 0}
+67 nonhit (10, 51, 7) AGREE {'stage9': 536, 'pair': 0, 'tripA': 0, 'tripB': 0, 'quad': 0}
+71 listed (4, 20, 40) AGREE {'stage9': 535, 'pair': 1, 'tripA': 1, 'tripB': 0, 'quad': 0}
+71 listed (29, 33, 50) AGREE {'stage9': 536, 'pair': 1, 'tripA': 0, 'tripB': 1, 'quad': 0}
+71 pairhit (19, 66, 21) AGREE {'stage9': 535, 'pair': 1, 'tripA': 0, 'tripB': 0, 'quad': 0}
+71 nonhit (10, 51, 7) AGREE {'stage9': 536, 'pair': 0, 'tripA': 0, 'tripB': 0, 'quad': 0}
+97 listed (23, 5, 37) AGREE {'stage9': 536, 'pair': 1, 'tripA': 0, 'tripB': 1, 'quad': 0}
+97 pairhit (20, 15, 55) AGREE {'stage9': 536, 'pair': 1, 'tripA': 0, 'tripB': 0, 'quad': 0}
+97 nonhit (10, 51, 84) AGREE {'stage9': 536, 'pair': 0, 'tripA': 0, 'tripB': 0, 'quad': 0}
+103 listed (24, 64, 73) AGREE {'stage9': 535, 'pair': 1, 'tripA': 1, 'tripB': 0, 'quad': 0}
+103 pairhit (22, 44, 35) AGREE {'stage9': 533, 'pair': 1, 'tripA': 0, 'tripB': 0, 'quad': 0}
+103 nonhit (10, 51, 84) AGREE {'stage9': 536, 'pair': 0, 'tripA': 0, 'tripB': 0, 'quad': 0}
+107 listed (45, 52, 8) AGREE {'stage9': 534, 'pair': 1, 'tripA': 1, 'tripB': 0, 'quad': 0}
+107 pairhit (24, 2, 103) AGREE {'stage9': 536, 'pair': 1, 'tripA': 0, 'tripB': 0, 'quad': 0}
+107 nonhit (10, 51, 84) AGREE {'stage9': 536, 'pair': 0, 'tripA': 0, 'tripB': 0, 'quad': 0}
+113 listed (50, 87, 59) AGREE {'stage9': 536, 'pair': 1, 'tripA': 1, 'tripB': 0, 'quad': 0}
+113 pairhit (40, 28, 101) AGREE {'stage9': 536, 'pair': 1, 'tripA': 0, 'tripB': 0, 'quad': 0}
+113 nonhit (10, 51, 84) AGREE {'stage9': 536, 'pair': 0, 'tripA': 0, 'tripB': 0, 'quad': 0}
+points 23 (each with its mirror), disagreements 0

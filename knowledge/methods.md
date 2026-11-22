@@ -1,4 +1,4 @@
-Last updated 2026-11-22 09:20 by the round-9 knowledge review (Claude Opus 5.5)
+Last updated 2026-11-22 14:30 by the referee of M67's census (Claude Opus 5.5)
 
 # Knowledge base: methods and tools
 
@@ -541,19 +541,23 @@ header. msolve usage: `rules/LANE.md`; cluster operations: `rules/CLUSTER.md`; l
 ### K54. F_p census with a calibrated positive control: where a pointwise statement fails
 - Lesson: To locate the exceptional parameters of a finite statement, test every F_p-point of the parameter space at
   many primes (stored symbolic export, mod-p pre-elimination with parameter pivots as guards, guard loci through the
-  raw conditions: 0.2-1.3 s per point). A generic sign-symmetric Galois orbit shows F_p-points at 1 - e^(-1/2) = 39 %
-  of primes (an S_n orbit at 63 %), so a negative needs 15-25 primes; components defined over Q give ~p^dim points.
+  raw conditions: 0.2-1.3 s per point; 0.1 s for msolve -g 1 on a 9-row subsystem of CORE10). A generic
+  sign-symmetric Galois orbit shows F_p-points at 1 - e^(-1/2) = 39 % of primes (an S_n orbit at 63 %), so a negative
+  needs 15-25 primes; components defined over Q give ~p^dim points. Measured on a set known to be non-empty (a triple
+  of CORE10 rows with a certified real zero; isolated points): F_p-points at 7 of 21 primes, about 1/3 as predicted.
 - Scope: (AX)(ii-a) over F_p^2 at 25 primes (tested: nr2, ni2 in the radical at each point, since symmetric jets
-  exist) and (i) over F_p^3 at 11 primes, stage 10 (2.2 M points, about 10^3 core-h, no hit); controls (ii-b) stage 9
-  (56 of 143 primes) and (ii-a) stage 9 on h0 = 0 (8 of 15). Blind to orbits whose Galois group rarely fixes a point
+  exist), (i) over F_p^3 at 11 primes, stage 10 (2.2 M points, about 10^3 core-h, no hit), and the four
+  constant-coefficient rows of (i) with the stage-9 core over F_p^3 at 21 primes 29-113 (5.2 M points of the half,
+  135 core-h for 53-113, no hit; triple hits isolated, pair hits about p/2 per prime); controls (ii-b) stage 9 (56 of
+  143 primes) and (ii-a) stage 9 on h0 = 0 (8 of 15). Blind to orbits whose Galois group rarely fixes a point
   (regular action: 1/n per prime); a hit cannot be lifted pointwise (CRT works on a line eliminant). A census is
   evidence, never a proof. The generic fibre degree can drop at small primes (CORE10's stage-9 cover: 535 instead of
   536 at p = 29 and 41, measured by M67's prior-art check; `rounds/R9/IDEAS.md` U8): measure it per prime before
   reading hits or labelling fibres as generic.
 - Evidence: CLAIM mod p (census), heuristic (reading). Source: M41 `result.md`, `census.py`, `REVIEW.md`;
-  `rounds/R8/RESULTS_REVIEW.md` item 1; `swarm/M67/PRIOR_ART.md` (bad primes);
+  `rounds/R8/RESULTS_REVIEW.md` item 1; `swarm/M67/PRIOR_ART.md` (bad primes), `swarm/M67/REVIEW.md` (verdicts 5-6);
   added 2026-11-19 by the referee of M41; rewritten 2026-11-20 by the round-8 knowledge review, 2026-11-22 by the
-  round-9 knowledge review
+  round-9 knowledge review and by the referee of M67's census
 
 ## Numerics
 

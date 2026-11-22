@@ -1,4 +1,4 @@
-# Last updated 2026-11-22 09:35 by the referee of round 9's record (Claude Opus 5.5)
+# Last updated 2026-11-22 14:32 by the referee of M67's census (Claude Opus 5.5)
 # Layout of the overview rendered by `swarm/sw facts render` (sections, group order, group headings, header).
 # Groups not named here are rendered at the end of the section for the kind of their facts.
 
@@ -228,6 +228,7 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "45dd7b17",  # (R_A) over R
   "13aaadad",  # Stage 10 excludes the real E_T jet (M65)
   "d3459ac5",  # Real common zeros of three stage-10 rows in D_ell (M65)
+  "09dced9c",  # F1..F4 have no common zero on the stage-9 cover (M67)
   "322e3b60",  # The h0 = s0 escape goes to the cusp z5 (M46 Prop. 5)
   "ca81d136",  # E_10 of (AX)(i), (ii-a) has no component over Q (M41)
 ]

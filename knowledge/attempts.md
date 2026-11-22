@@ -1,4 +1,4 @@
-Last updated 2026-11-22 09:19 by the round-9 knowledge review (Claude Opus 5.5)
+Last updated 2026-11-22 14:30 by the referee of M67's census (Claude Opus 5.5)
 
 # Knowledge base: ledger of attempts per open statement
 
@@ -110,21 +110,23 @@ D_ell = {g0 s0 != 0, g0 (g0 - 4h0 + 4s0) > 0} ([[6394de0d|Scope of (AX) in Theor
   on a real fibre (12 points, CLAIM); the only definite form among the loci, kappa^2 + 4h^2, has no real point and no
   known exception (heuristic). Scope: certified points and one numerical arc in D_ell; other triples untested over R
   (the quadruple F1..F4: M67's census). K66; `swarm/M65/REVIEW.md`.
-- M67 (round 9, census in a prior-art check; no lane): I24, the four constant-coefficient stage-10 functionals F1..F4
-  (= span of core[5], core[6], core[8], core[9]) with the stage-9 core, at every F_p-point with h0 g0 s0 != 0 (half,
-  by K55) at p = 29, 31, 37, 41, 43, 47 (85 min on 4 cores; Singular as a second engine at every triple hit).
-  Stopped: no common zero of the quadruple at any prime (331 032 points); pairs about p hits per prime, triples 12
-  isolated hits (controls). Scope: F_p-rational points only; 29 and 41 are bad primes (generic stage-9 degree 535);
-  CLAIM, evidence that (i) holds without the jet-dependent F5, no proof (proving it is the K63 elimination).
-  `swarm/M67/PRIOR_ART.md`.
+- M67 (round 9 prior-art check at p = 29-47; round 10 cluster request M67/CENQ at p = 53-113; no lane): I24, the four
+  constant-coefficient stage-10 functionals F1..F4 (= span of core[5], core[6], core[8], core[9]) with the stage-9
+  core, at every F_p-point with h0 g0 s0 != 0 (half, by K55) at 21 primes (85 min on 4 cores for 29-47, 135 core-h on
+  the cluster for 53-113; Singular as a second engine at every triple hit). Stopped: no common zero of the quadruple
+  at any prime (5 197 744 points of the half); pairs about p/2 hits per prime in the half (a curve), triples 17
+  isolated hits, each triple at 7 of 21 primes (controls). Scope: F_p-rational points only; 29 and 41 are bad primes
+  (generic stage-9 degree 535); CLAIM ([[09dced9c|F1..F4 have no common zero on the stage-9 cover (M67)]]), evidence
+  that (i) holds without the jet-dependent F5, no proof (proving it is the K63 elimination). `swarm/M67/PRIOR_ART.md`,
+  `swarm/M67/REVIEW.md`.
 - Guard locus h0 = 0: AXh0 (M27, ran in round 7, stage 10, 65521): no answer in 22 h at 70 GB; M31 H9 (stage 9 on
   h0 = 0, 65521 only): H9i timeout at 5 h 33 min, 68 GB, the (ii-a) parts OOM-killed at 128 GB; M51's h0 = 0 core (41
   equations in 12 unknowns): degree-12 wall at 3 GB; census only (M41); M64's count: functions from stage 7, stage 9
   empty over a generic point of the plane (CLAIM; I23). s0 = -2h0, g0 = 8h0, 16h0 + g0 = 0 are not guards of CORE10
   and need no run once it is decided ([[73f54d5f|(AX)(i)]]).
 - Not tried: CORE10's split charts or the weighted order on the cluster; X38's certificate route at stage 10, on
-  another plane or over F_p(h0); a second exporter on X38's conic; the quadruple census at 15-25 primes (K54) or a
-  weighted-F4 line test of core[0..4] + core[5, 6, 8, 9] against the full CORE10 (M67's options, not run). Leads in
+  another plane or over F_p(h0); a second exporter on X38's conic; a weighted-F4 line test of core[0..4] +
+  core[5, 6, 8, 9] against the full CORE10 (M67's option, not run; R10 IDEAS I17). Leads in
   `rounds/R9/IDEAS.md`, tried in round 9 without a route: I1 (X39), I2 (partly), I4 (X38: one plane at stage 11 mod
   p), I5 (nothing lighter than the five functions), I20 (X40), I24 (M67: census, no quadruple zero); set aside: I6.
   Open, in `rounds/R10/IDEAS.md` (numbers kept): I3 (tangent cone along the symmetric family), I17 (smaller necessary

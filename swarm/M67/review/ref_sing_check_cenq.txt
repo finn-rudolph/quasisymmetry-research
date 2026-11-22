@@ -1,0 +1,42 @@
+== p=67 job 30083364 14:25:08
+CORE10 sha256 6760dd27f98399b3f26b4f9214f85a58dd462213735fbdfc1db3661bd7461063
+points: 5 triple/quad hits, 1 other pair hits, 1 census non-hits (each with its mirror)
+listed (17, 6, 45) {'stage9': 536, 'pair': 1, 'tripA': 0, 'tripB': 1, 'quad': 0} | mirror (50, 61, 22) {'stage9': 536, 'pair': 1, 'tripA': 0, 'tripB': 1, 'quad': 0} | same True | ['tripB'] 14s
+listed (18, 13, 6) {'stage9': 535, 'pair': 1, 'tripA': 1, 'tripB': 0, 'quad': 0} | mirror (49, 54, 61) {'stage9': 535, 'pair': 1, 'tripA': 1, 'tripB': 0, 'quad': 0} | same True | ['tripA'] 14s
+listed (19, 62, 62) {'stage9': 536, 'pair': 1, 'tripA': 0, 'tripB': 1, 'quad': 0} | mirror (48, 5, 5) {'stage9': 536, 'pair': 1, 'tripA': 0, 'tripB': 1, 'quad': 0} | same True | ['tripB'] 14s
+listed (21, 47, 25) {'stage9': 534, 'pair': 1, 'tripA': 0, 'tripB': 1, 'quad': 0} | mirror (46, 20, 42) {'stage9': 534, 'pair': 1, 'tripA': 0, 'tripB': 1, 'quad': 0} | same True | ['tripB'] 14s
+listed (25, 19, 25) {'stage9': 535, 'pair': 1, 'tripA': 0, 'tripB': 1, 'quad': 0} | mirror (42, 48, 42) {'stage9': 535, 'pair': 1, 'tripA': 0, 'tripB': 1, 'quad': 0} | same True | ['tripB'] 14s
+pairhit (17, 15, 64) {'stage9': 536, 'pair': 1, 'tripA': 0, 'tripB': 0, 'quad': 0} | mirror (50, 52, 3) {'stage9': 536, 'pair': 1, 'tripA': 0, 'tripB': 0, 'quad': 0} | same True |  14s
+nonhit (10, 51, 7) {'stage9': 536, 'pair': 0, 'tripA': 0, 'tripB': 0, 'quad': 0} | mirror (57, 16, 60) {'stage9': 536, 'pair': 0, 'tripA': 0, 'tripB': 0, 'quad': 0} | same True |  14s
+== p=71 job 30083365 14:26:49
+CORE10 sha256 6760dd27f98399b3f26b4f9214f85a58dd462213735fbdfc1db3661bd7461063
+points: 2 triple/quad hits, 1 other pair hits, 1 census non-hits (each with its mirror)
+listed (4, 20, 40) {'stage9': 535, 'pair': 1, 'tripA': 1, 'tripB': 0, 'quad': 0} | mirror (67, 51, 31) {'stage9': 535, 'pair': 1, 'tripA': 1, 'tripB': 0, 'quad': 0} | same True | ['tripA'] 14s
+listed (29, 33, 50) {'stage9': 536, 'pair': 1, 'tripA': 0, 'tripB': 1, 'quad': 0} | mirror (42, 38, 21) {'stage9': 536, 'pair': 1, 'tripA': 0, 'tripB': 1, 'quad': 0} | same True | ['tripB'] 13s
+pairhit (19, 66, 21) {'stage9': 535, 'pair': 1, 'tripA': 0, 'tripB': 0, 'quad': 0} | mirror (52, 5, 50) {'stage9': 535, 'pair': 1, 'tripA': 0, 'tripB': 0, 'quad': 0} | same True |  13s
+nonhit (10, 51, 7) {'stage9': 536, 'pair': 0, 'tripA': 0, 'tripB': 0, 'quad': 0} | mirror (61, 20, 64) {'stage9': 536, 'pair': 0, 'tripA': 0, 'tripB': 0, 'quad': 0} | same True |  13s
+== p=97 job 30083370 14:27:44
+CORE10 sha256 6760dd27f98399b3f26b4f9214f85a58dd462213735fbdfc1db3661bd7461063
+points: 1 triple/quad hits, 1 other pair hits, 1 census non-hits (each with its mirror)
+listed (23, 5, 37) {'stage9': 536, 'pair': 1, 'tripA': 0, 'tripB': 1, 'quad': 0} | mirror (74, 92, 60) {'stage9': 536, 'pair': 1, 'tripA': 0, 'tripB': 1, 'quad': 0} | same True | ['tripB'] 13s
+pairhit (20, 15, 55) {'stage9': 536, 'pair': 1, 'tripA': 0, 'tripB': 0, 'quad': 0} | mirror (77, 82, 42) {'stage9': 536, 'pair': 1, 'tripA': 0, 'tripB': 0, 'quad': 0} | same True |  13s
+nonhit (10, 51, 84) {'stage9': 536, 'pair': 0, 'tripA': 0, 'tripB': 0, 'quad': 0} | mirror (87, 46, 13) {'stage9': 536, 'pair': 0, 'tripA': 0, 'tripB': 0, 'quad': 0} | same True |  13s
+== p=103 job 30083372 14:28:25
+CORE10 sha256 6760dd27f98399b3f26b4f9214f85a58dd462213735fbdfc1db3661bd7461063
+points: 1 triple/quad hits, 1 other pair hits, 1 census non-hits (each with its mirror)
+listed (24, 64, 73) {'stage9': 535, 'pair': 1, 'tripA': 1, 'tripB': 0, 'quad': 0} | mirror (79, 39, 30) {'stage9': 535, 'pair': 1, 'tripA': 1, 'tripB': 0, 'quad': 0} | same True | ['tripA'] 13s
+pairhit (22, 44, 35) {'stage9': 533, 'pair': 1, 'tripA': 0, 'tripB': 0, 'quad': 0} | mirror (81, 59, 68) {'stage9': 533, 'pair': 1, 'tripA': 0, 'tripB': 0, 'quad': 0} | same True |  13s
+nonhit (10, 51, 84) {'stage9': 536, 'pair': 0, 'tripA': 0, 'tripB': 0, 'quad': 0} | mirror (93, 52, 19) {'stage9': 536, 'pair': 0, 'tripA': 0, 'tripB': 0, 'quad': 0} | same True |  13s
+== p=107 job 30083373 14:29:08
+CORE10 sha256 6760dd27f98399b3f26b4f9214f85a58dd462213735fbdfc1db3661bd7461063
+points: 1 triple/quad hits, 1 other pair hits, 1 census non-hits (each with its mirror)
+listed (45, 52, 8) {'stage9': 534, 'pair': 1, 'tripA': 1, 'tripB': 0, 'quad': 0} | mirror (62, 55, 99) {'stage9': 534, 'pair': 1, 'tripA': 1, 'tripB': 0, 'quad': 0} | same True | ['tripA'] 13s
+pairhit (24, 2, 103) {'stage9': 536, 'pair': 1, 'tripA': 0, 'tripB': 0, 'quad': 0} | mirror (83, 105, 4) {'stage9': 536, 'pair': 1, 'tripA': 0, 'tripB': 0, 'quad': 0} | same True |  13s
+nonhit (10, 51, 84) {'stage9': 536, 'pair': 0, 'tripA': 0, 'tripB': 0, 'quad': 0} | mirror (97, 56, 23) {'stage9': 536, 'pair': 0, 'tripA': 0, 'tripB': 0, 'quad': 0} | same True |  13s
+== p=113 job 30083375 14:29:50
+CORE10 sha256 6760dd27f98399b3f26b4f9214f85a58dd462213735fbdfc1db3661bd7461063
+points: 1 triple/quad hits, 1 other pair hits, 1 census non-hits (each with its mirror)
+listed (50, 87, 59) {'stage9': 536, 'pair': 1, 'tripA': 1, 'tripB': 0, 'quad': 0} | mirror (63, 26, 54) {'stage9': 536, 'pair': 1, 'tripA': 1, 'tripB': 0, 'quad': 0} | same True | ['tripA'] 13s
+pairhit (40, 28, 101) {'stage9': 536, 'pair': 1, 'tripA': 0, 'tripB': 0, 'quad': 0} | mirror (73, 85, 12) {'stage9': 536, 'pair': 1, 'tripA': 0, 'tripB': 0, 'quad': 0} | same True |  13s
+nonhit (10, 51, 84) {'stage9': 536, 'pair': 0, 'tripA': 0, 'tripB': 0, 'quad': 0} | mirror (103, 62, 29) {'stage9': 536, 'pair': 0, 'tripA': 0, 'tripB': 0, 'quad': 0} | same True |  13s
+== end 14:30:31

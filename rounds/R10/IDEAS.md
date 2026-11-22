@@ -1,4 +1,4 @@
-Last updated 2026-11-22 12:44 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-22 14:31 by the referee of M67's census (Claude Opus 5.5)
 
 # Round 10: ideas and unexplained regularities
 
@@ -298,13 +298,17 @@ Map of the carried entries:
 
 - Observation: the stage-10 exceptional sets of (i) and (ii-a) have no F_p-point at any prime tested (F_p^2 at 25
   primes for (ii-a), F_p^3 at 11 primes for (i)), while positive controls were hit (CLAIM, M41). For (i) the same
-  holds for the four constant-coefficient functions alone (core[5, 6, 8, 9] on the stage-9 cover at the six primes
-  29-47, with isolated triple hits as controls; CLAIM, M67, R9 I24). Heuristic reading: no component defined over Q
-  ([[ca81d136|E_10 of (AX)(i), (ii-a) has no component over Q (M41)]]).
+  holds for the four constant-coefficient functions alone (core[5, 6, 8, 9] on the stage-9 cover, h0 g0 s0 != 0) at
+  the 21 primes 29-113 (5.2 M points of the half; pair hits about p/2 per prime and isolated triple hits as controls;
+  CLAIM, [[09dced9c|F1..F4 have no common zero on the stage-9 cover (M67)]], R9 I24). Heuristic reading: no component
+  defined over Q ([[ca81d136|E_10 of (AX)(i), (ii-a) has no component over Q (M41)]]).
 - Why it matters: either the sets are empty (what (AX) needs) or they have no rational structure; an explanation of
   which would say what kind of argument can close (i) (I10's second half).
 - State: unexplained. M65: no sign or definite form forces E_10(R) to be empty (`swarm/M65/result.md` Sec. 6 item 5,
-  heuristic).
+  heuristic). M67's census extended to 21 primes on the cluster (M67/CENQ, 22 Nov): no quadruple hit, and the triples,
+  one of which has a certified real zero, are seen at 7 of 21 primes each, as one generic Galois orbit would be; so
+  a non-empty finite quadruple set of that kind would have shown with probability about 1 - (2/3)^21 (heuristic;
+  `swarm/M67/REVIEW.md` verdicts 5-6).
 
 ### U8. Many degenerate stage-9 fibres at small primes (source: `rounds/R9/IDEAS.md` U8; `swarm/M63/result.md` Sec. 8; `swarm/M63/runs/e6_census_p43.txt`)
 
@@ -443,3 +447,17 @@ Map of the carried entries:
   have a hidden grading (weights (3, 1, 4, 2, 3) on (s1v, s2v, nr2, nr3, ni2), 5 on h0, g0, s0; exact); g0 = 2h0 is a
   plane of D; g0 = -4h0 and the quadric cone are not in D (a reading through leading weighted forms of the
   certificate orders is untested).
+
+### U19. The triple (8, 5, 6) vanishes mostly over the escape locus (source: `swarm/M67/REVIEW.md` verdict 8; `swarm/M67/review/ref_census_logs.txt`)
+
+- Observation: in M67's census (21 primes 29-113), 5 of the 6 hits of the triple core[8], core[5], core[6] at the 19
+  good primes lie over parameter points whose stage-9 fibre has vdim < 536, i.e. in M68's escape locus D (vdims 535,
+  535, 535, 535, 534 at p = 37, 67, 71, 103, 107; 536 at p = 113), against 139 of 693 pair hits (20 %): binomial tail
+  0.002 (post hoc, small numbers). None of the five lies on M31's four planes or on 5g0 = 12h0, 5g0 = 12s0. The other
+  triple, core[8], core[5], core[9]: 4 of 10 (tail 0.12), two of them on 2h0 + s0 = 0 (p = 37, 67). Each triple hit
+  has triple vdim 1 (CLAIM mod p; Singular agrees at every one).
+- Why it matters: M64's count treats the triple sets as generic isolated points; a concentration in D would mean that
+  the constant-coefficient functionals degenerate along the escape locus, the place where a quadruple zero would then
+  most likely sit (the census covers D's F_p-points like all others).
+- State: unexplained. Tests: more data (each census prime adds about one triple hit); at a tripA hit in D, compare the
+  triple's zero jet with the stage-9 sheet that escapes there (is it that sheet's neighbour, or unrelated?).

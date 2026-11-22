@@ -1,0 +1,23 @@
+# Referee of M67, 2026-11-22 14:16: local rerun of a slice of M67/CENQ at HEAD (workstation, ulimit -v 3 GB):
+# OMP_NUM_THREADS=1 taskset -c 16-19 .venv/bin/python3 swarm/M67/prior/i24_census.py 53 4 <scratch> 1 3
+# /usr/bin/time: elapsed 3:40.68
+# M67 I24 census, p = 53, h0 in 1..3, g0, s0 in 1..52: 8112 points, 4 workers
+# 1000 / 8112 points, 28 s
+HIT (1, 20, 22) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 2000 / 8112 points, 56 s
+# 3000 / 8112 points, 84 s
+# 4000 / 8112 points, 111 s
+# 5000 / 8112 points, 138 s
+# 6000 / 8112 points, 164 s
+# 7000 / 8112 points, 191 s
+HIT (3, 50, 4) {'pair': ('basis', 1), 'stage9': ('basis', 536), 'tripA': ('unit', 0), 'tripB': ('unit', 0), 'drops': []}
+# 8000 / 8112 points, 217 s
+# done: 8112 points in 220 s; msolve failures (no answer twice): 0
+SUMMARY pair   hits: 2 (half) = 4 (all F_p^3 with hgs != 0); vdim-536 and off the 4 drop planes: 2; drop planes or vdim != 536: 0
+SUMMARY tripA  hits: 0 (half) = 0 (all F_p^3 with hgs != 0); vdim-536 and off the 4 drop planes: 0; drop planes or vdim != 536: 0
+SUMMARY tripB  hits: 0 (half) = 0 (all F_p^3 with hgs != 0); vdim-536 and off the 4 drop planes: 0; drop planes or vdim != 536: 0
+SUMMARY quad   hits: 0 (half) = 0 (all F_p^3 with hgs != 0); vdim-536 and off the 4 drop planes: 0; drop planes or vdim != 536: 0
+# pair-hit vdims (pair, stage9): [(1, 536), (1, 536)]
+rc=0
+# comparison with rounds/R10/cluster_out/M67_CENQ/M67_30083361.txt: its HIT/FAIL lines with h0 in 1..3 against the lines above
+# IDENTICAL (2 lines)
