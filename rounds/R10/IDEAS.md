@@ -1,4 +1,4 @@
-Last updated 2026-11-22 10:54 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-22 10:59 by the orchestrator (Claude Opus 5.5)
 
 # Round 10: ideas and unexplained regularities
 
@@ -161,7 +161,8 @@ Map of the carried entries:
 - State: (a) done by M69's prior-art check: the residual on every plane h0 = c is the conic of U13's quadric cone
   (CLAIM). (c) walled by size: the certificates have degree about 1600 in h (measured on a line where only h moves),
   so certificates over F_p(h0) need about 1600 planes' worth of samples; one more plane costs about 100 core-h and
-  decides one value of h0 mod p (not recommended: Z is not known to lie in finitely many planes). (b), (d) open.
+  decides one value of h0 mod p. (c) and further single planes closed (the user, 22 Nov: no second-plane campaign; Z
+  is not known to lie in finitely many planes). (b), (d) open.
   `swarm/M69/PRIOR_ART.md`.
 
 ### I26. The prescribed contact derivative on the smooth stage-9 family (source: `rounds/R9/IDEAS.md` I26; `swarm/X40/result.md` Sec. 7 item 4; `swarm/X40/REVIEW.md`)
@@ -351,7 +352,7 @@ Map of the carried entries:
   two orders, but a predictable one: they share the homogeneous quadric cone 48 g s = (g - 8h)(g + 14h) (lines in
   h0 = 1, 5 and off the planes), where one of the eight stage-11 syzygies avoids every column both orders omit; the
   stage-9 fibres on it are reduced with 536 points, the support keeps its rank. Not a piece of Z. Details
-  `swarm/M69/PRIOR_ART.md`; the homogeneity is U18.
+  `swarm/M69/PRIOR_ART.md`; the homogeneity is U18. Closed (the user, 22 Nov).
 
 ### U14. Small stage-10 rows and sensitive sheets at non-rigid real jets (source: `rounds/R9/IDEAS.md` U14; `swarm/M65/result.md` Sec. 7 O4, O5)
 

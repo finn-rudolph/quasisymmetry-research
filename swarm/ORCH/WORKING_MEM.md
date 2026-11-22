@@ -1,4 +1,4 @@
-Last updated 2026-11-22 10:25 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-22 10:59 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -28,8 +28,9 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
 - Watcher restarted 10:12 on R10's bulletin (`WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-'`);
   restart it after every notification while jobs run.
 - Round 10 lanes agreed (understanding first, aimed at (i) on Z): prior-art checks running for M68 (cover geometry,
-  Fable, cores 4-7), M69 (X38's conic, Opus max, cores 8-11), X41 (tangent cone I3, Astra, cores 12-15); then show the
-  user both files of each and launch on the go.
+  Fable, cores 4-7), X41 (tangent cone I3, Astra, cores 12-15); then show the user both files of each and launch on
+  the go. M69 not launched (its check answered U13; no second-plane campaign: the user). M69's attempts line and K64's
+  mechanism (two orders sharing a cone through one syzygy) go to the next referee or the close.
 - Waiting for the user: the process check and the close's open questions (reported 22 Nov):
   six small rule proposals of the graph cleanup (kill-by-PID to COMMON; ORCH close order draft -> cleanups -> record
   referee; "superseded" in the cleanup table; prior-art check without a lane; model policy stated once; review_log row

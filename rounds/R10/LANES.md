@@ -1,10 +1,11 @@
-Last updated 2026-11-22 10:25 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-22 10:59 by the orchestrator (Claude Opus 5.5)
 
 # Round 10: lanes
 
 Status: opened 22 Nov after round 9's close. Agreed with the user (22 Nov 10:25): understanding first, aimed at (i) on
-Z; three questions, prior-art checks running: M68 (the geometry of the stage-9 cover; Fable), M69 (is X38's conic
-intrinsic, U13 + I25a; Opus max), X41 (the tangent cone along the symmetric family, I3; Astra). Paused, carried over from round 9:
+Z; prior-art checks running for M68 (the geometry of the stage-9 cover; Fable) and X41 (the tangent cone along the
+symmetric family, I3; Astra). M69 (X38's conic) not launched: its check answered the question (U13 explained, I25(c)
+walled; the user, 22 Nov; `swarm/M69/PRIOR_ART.md`). Paused, carried over from round 9:
 M61 (waiting for M61/IIA10W). Cluster jobs: `JOBS.md`. Process: `rules/`. Round 9's record: `rounds/R9/RESULTS.md`
 (reviewed: `rounds/R9/RESULTS_REVIEW.md`).
 
@@ -23,8 +24,7 @@ ledger of unexplained regularities: `IDEAS.md` (carried entries keep their round
 1. I27 with U8, U15: closure at singular crossing fibres (s0 = 0, h0 = 0, non-reduced fibres): the one place where
    closure can still add a necessary condition; first test in seconds.
 2. I3 with U2, U15: tangent cone along the symmetric family: exact over Q, never tried; first test under an hour.
-3. U13 with I25(a): is X38's conic on h0 = 3 intrinsic? Minutes; decides whether the plane route over F_p(h0) can be
-   planned.
+3. U13 with I25(a): answered by M69's prior-art check (an artefact of two certificate orders; I25(c) walled by size).
 4. I31 with I32, U12: Y' from H exactly (Theorem G): hours.
 5. I26 with U11: where the jet-dependent fifth functional F5 sits in the contact derivative (explains rather than
    decides; M67's census suggests (i) may not need F5).
