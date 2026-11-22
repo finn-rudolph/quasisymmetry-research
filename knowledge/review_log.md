@@ -1,4 +1,4 @@
-Last updated 2026-11-22 02:45 by the referee of M66 (Claude Opus 5.5)
+Last updated 2026-11-22 09:20 by the round-9 knowledge review (Claude Opus 5.5)
 
 # Knowledge reviews
 
@@ -299,3 +299,48 @@ By the referee of M66 (`swarm/M66/REVIEW.md`, Knowledge changes). One row per en
 | K71 | M | rewritten (Lesson, Scope, Evidence, index line) | general axis jets examined: the same structure with complex constants, no decision; odd functionals cannot carry a sign (verdicts 3, 4, 7) |
 | K21 | T | rewritten (Lesson, Scope, Evidence, index line) | certified non-extension of a certified point by fibre-constant coefficients in seconds; pitfall: fibre block at an exact solution (verdict 6) |
 | attempts.md | A | section retitled "(AXG'_10), (AXG_10), (A*_10)"; statement paragraph rewritten; M66 line and Leads appended | which finite statement Theorem G / G* need (verdict 12); M66 refereed |
+
+## Round 9 close (22 Nov): cleanup of round 9's knowledge changes
+
+By one Opus agent of the round's cleanup cycle (`rules/ORCH.md`, "A round's life" 2), 22 Nov 09:20. Scope: every
+entry that `git diff c0c4502..85ff841 -- knowledge/*.md` adds or changes, and `attempts.md` for the statements round 9
+worked on. Sources read: the REVIEWs of M62, M63, X39, M64, X38, X40, M65, M66 (verdicts, errors, knowledge changes),
+the addenda of 21 Nov in `swarm/M52/REVIEW.md` (CEN3c, CEN3q) and `swarm/M47/REVIEW.md` (G4, G4G), the addendum of
+20 Nov in `swarm/M48/REVIEW.md`, `swarm/M67/PRIOR_ART.md`, `swarm/M61/result.md`, `rounds/R9/LANES.md`,
+`swarm/sw facts render --index`. The text before this review is in commit 85ff841. Counts: kept 9, rewritten 13,
+merged 0, removed 0, added 0 (two ledger lines added: M67, M61).
+
+| Entry | File | Action | Reason |
+|---|---|---|---|
+| K5 | M | rewritten | the sentence "M66's brief missed the first point" is history of a brief, not a lesson (moved to the orchestrator as a process candidate); Scope wording tightened |
+| K6 | M | rewritten | Lesson made one statement (state a finite statement with the scope its theorem uses: any finite stage, D_ell); added that the analytic version replaces (AX) as a whole, analytic (i) alone does not suffice (X40 REVIEW verdict 11, Errors 2); index line shortened |
+| K7 | M | rewritten | (R_A) was listed only as a finite set mod 53; M65 shows it fails on a real curve E_T through a certified jet in D_ell where stage 10 excludes the jet (M65 REVIEW verdicts 4-5, "the K7 pattern"), now under curves; pointer to K6 (any finite stage); the cost-only bullet repeated K43's numbers, cut to a pointer; update trail removed |
+| K8 | M | kept | checked against M65 REVIEW verdict 8 |
+| K9 | M | rewritten | the M64 paragraph tightened; its duplicate "predicts expected dimensions, never emptiness" (Scope) merged into it; h0 = s0 = 0 has the pivot count only (M64 REVIEW verdict 11) |
+| K21 | T | kept | checked against M66 REVIEW verdict 6 |
+| K28 | T | rewritten | Scope said "(R_A) open (K66)", out of date since M65 refuted (R_A) over R (45dd7b17); Lesson reordered into one statement (the re-centring identity first, M40's test as a filter); title and index line |
+| K31 | T | rewritten | the suspend bullet tightened (exact suspend times dropped) |
+| K42 | T | kept | checked against M62 REVIEW verdicts 1, 2, 7 and M64 REVIEW verdicts 2, 4, 5 |
+| K45 | T | kept | checked against M63 REVIEW verdict 6 |
+| K46 | T | rewritten | M65 REVIEW Errors 5 (a CORE10 point certified at the midpoint parameters only; the referee's parametric Krawczyk covered the ball) added to the bullet, the index line and the pitfall line "Numerics" |
+| K54 | T | rewritten (Scope, Evidence) | the generic stage-9 degree of CORE10 drops to 535 at p = 29, 41 (M67's prior-art census, whose own log summaries mislabelled these primes; `rounds/R9/IDEAS.md` U8): measure it per prime |
+| K57 | P | kept | checked against M62 REVIEW verdicts 1-4, 9 |
+| K58 | T | kept | checked against M62 REVIEW verdicts 6-7 |
+| K62 | T | kept | checked against `swarm/M47/REVIEW.md` Addendum 2026-11-21 (G1) |
+| K63 | M | rewritten | Scope still called M48's C10SYM chart AN "pending" and carried M51's referee's conditional rule; the job gave no answer at the 84000 s cap (`swarm/M48/REVIEW.md` Addendum 2026-11-20), so the rule's outcome is recorded: direct DRL F4 for (i) closed; "Reopen if" names M61/IIA10W instead of the answered request; "on CORE10" dropped from the title (M60's stage-11 core too); index line |
+| K65 | T | kept | checked against X38 REVIEW verdicts 1-3 |
+| K66 | M | rewritten | "no ... three-row criterion gives (i)" overstated: two triples were tested (M65 REVIEW Errors 1); the untested quadruple was censused by M67 (CLAIM) |
+| K67 | T | rewritten | title shortened; Scope attributed "about 100 core-h per plane" to `rounds/R8/RESULTS.md` Sec. 2.1, but it is X38's figure |
+| K69 | P | rewritten | inputs and helpers of a cited run: a cluster helper not in git left a second-engine check conditional (`swarm/M52/REVIEW.md` Addendum 2026-11-21, A3, A7), a git-ignored `.pkl` input (X40 REVIEW Errors 4), an input over 2 MB regenerated by hash (M62 REVIEW, Reruns); index line and the pitfall line "Evidence that git ignores" |
+| K71 | M | rewritten | four referees' updates (M63, X39, X40, M66) merged into one statement with the four failed routes as bullets; "None is a unit on the cover" overstated: shown for CORE10's five rows, F1 and F2 among them (M63 REVIEW Errors 3); title and index line |
+| K72 | T | kept | checked against X40 REVIEW verdicts 1-6 |
+| attempts.md | A | rewritten ((AX)(i)) | lines in round order (X37, M62 moved); M40 line: "an E_T point at a second prime still owed" is moot, (R) is refuted exactly (accd84a5, M65 REVIEW verdict 4); M56 line; M63 line (unit overstatement, M63 REVIEW Errors 3); M67 line added (I24 census); guard locus: M64's count; "Not tried" and "Leads" split into tried in round 9 and open |
+| attempts.md | A | rewritten ((ii-a) first target) | M41 line condensed (CEN3 completed, M52 REVIEW Addendum 2026-11-21); X37 line; M52 line (I12 is M61's); M63 line: "N17 = Omega_0 / nr2, CLAIM, two fibres" superseded by M64's exact identity (M64 REVIEW verdict 8, kept in the M64 line); M61 line added (paused, unrefereed, M61/IIA10W pending); "R9 `LANES.md` A1, A4": there is no A4, B2 meant |
+| attempts.md | A | rewritten ((AXG'_10)) | the M66 line moved before "Not tried" |
+
+Round 9's attempts are now in the ledger for every statement worked on: (AX)(i) (X38's plane route, M63, X39, M64,
+X40, M65 with (R) / (R_A) over R, M67's census, M62 for the trust base), (ii-a) first target (M63, M64, M61 pending),
+(AXG'_10) (M66), trust base (M62).
+
+Not changed, though checked: the facts named in the edited entries (`swarm/sw facts check`: 0 errors, 1 known
+warning on 0e3b3ff8). No evidence level was raised.

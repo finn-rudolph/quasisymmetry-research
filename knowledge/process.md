@@ -1,4 +1,4 @@
-Last updated 2026-11-21 10:15 by the referee of M62 (Claude Opus 5.5)
+Last updated 2026-11-22 09:20 by the round-9 knowledge review (Claude Opus 5.5)
 
 # Knowledge base: process (briefs, referees, evidence, git)
 
@@ -19,20 +19,27 @@ are in `rules/`; an entry here is the evidence behind a rule or a lesson no rule
 - Evidence: record. Source: `rounds/R1-R7/HISTORY.md`; X16, X19, X25, X26, M20 `result.md`;
   added 2026-11-18 (extraction from rounds 1-7)
 
-### K68. A prior-art check that measures re-scopes most briefs; repeated work was earlier attempts
+### K68. A prior-art check that measures re-scopes most briefs; a brief's premises need their source
 - Lesson: In round 8 every one of the 18 prior-art checks asked for changes (M45, M53: "do not launch as written"),
   mostly because the checker measured sizes (support, degree, F4 wall, D) in under an hour: walled routes were
   dropped (M60: norms over the 536-cover, degree about 6000) and better leads found (M60: stage 11; M57: three
   certificates plus a closure lemma instead of the cluster). Five of the 18 briefs repeated earlier work (M44, M45,
   M53, M60, X37); what they repeated were earlier results and attempts, mostly not recorded as lessons, and every
-  check caught it. Treat a brief as a draft until its check has measured the first test; never skip the check for a
-  new question; read the statement's section of `attempts.md` before drafting.
-- Scope: round 8 (M39-M60, X37). A fresh referee review that had just scoped a short follow-up served as its check
-  (M49, M50, M54, M55); M56 (a 2 h probe) had none. Since 20 Nov a short lane's brief and check are written together
-  by one agent (`rules/ORCH.md`, "A lane's life" 2).
+  check caught it. In round 9 no brief repeated earlier work (0 of 9, with `attempts.md` read first), but 4 of 9
+  carried a wrong premise that the lane or its referee had to correct: the check's own over-reading (X38: a Pade test
+  comparing one projection with itself; X39: a weak-span count read as "six generators, formally integrable after
+  stage 10"; X40: "Fuchsian division", "analytic suffices") or a drifted knowledge entry (M66: K5's (AXG_10) for
+  (AXG'_10)). Treat a brief as a draft until its check has measured the first test; never skip the check for a new
+  question; read the statement's section of `attempts.md` before drafting; give every premise the brief states as
+  fact its source (a graph fact or a REVIEW verdict), and mark the check's own unrefereed readings as such.
+- Scope: rounds 8 (M39-M60, X37) and 9 (M61-M66, X38-X40). In round 8 a fresh referee review that had just scoped a
+  short follow-up served as its check (M49, M50, M54, M55); M56 (a 2 h probe) had none. Since 20 Nov a lane's brief
+  and check are written together by one agent (`rules/ORCH.md`, "A lane's life" 2).
 - Evidence: record. Source: `rounds/R8/LANES.md` (rows M39-M60), `swarm/M39-M60/PRIOR_ART.md`, `swarm/X37/PRIOR_ART.md`;
-  counts checked by the independent assessment of 20 Nov (`IDEAS.md` Sec. 2);
-  added 2026-11-19 by the orchestrator; rewritten 2026-11-20 by the round-8 knowledge review
+  counts checked by the independent assessment of 20 Nov (`IDEAS.md` Sec. 2); round 9: `swarm/X38/REVIEW.md` (Errors
+  5), `swarm/X39/REVIEW.md` (verdict 4, Errors 1), `swarm/X40/REVIEW.md` (Errors), `swarm/M66/REVIEW.md` (Errors 9);
+  added 2026-11-19 by the orchestrator; rewritten 2026-11-20 by the round-8 knowledge review, 2026-11-22 by the orchestrator
+  (round-9 close)
 
 ### K36. Human-readable accounts: a fresh test reader per draft
 - Lesson: For a text written for an outside reader, use a writer plus a test reader with only the target reader's
@@ -122,10 +129,17 @@ are in `rules/`; an entry here is the evidence behind a rule or a lesson no rule
   `rounds/R8/JOBS.md` (M39/gen_solve-test, M27/AXm2h rows); added 2026-11-18 (extraction from rounds 1-7)
 
 ### K69. Evidence that git ignores is not in the record
-- Lesson: `*.out` and `*.log` are git-ignored (a LaTeX rule), and `git add` of a directory skips them silently. In round
-  8, cited evidence existed only on the workstation: M55's Singular checks with fault controls (`runs/*.v2.out`), the
-  L1CERT, OCERT and CORE10 cluster logs copied into `cluster_out/`, and M48/M50 logs named in NOTES and result files
-  (23 cited files in all, 7 of them over 2 MB). Rule since 19 Nov (`rules/COMMON.md`): cited evidence goes to `.txt` or
-  is force-added; `cluster_out/` logs are tracked. Referees: check with `git ls-files` that cited files are in git.
-- Evidence: record (scan of ignored files named in tracked .md files, 19 Nov). Source: M55 finishing agent; ORCH
-  commit d6de1c9; added 2026-11-19 by the orchestrator
+- Lesson: `*.out` and `*.log` are git-ignored (a LaTeX rule; `swarm/` also ignores `*.pkl`), and `git add` of a
+  directory skips them silently. In round 8, cited evidence existed only on the workstation: M55's Singular checks with
+  fault controls (`runs/*.v2.out`), the L1CERT, OCERT and CORE10 cluster logs copied into `cluster_out/`, and M48/M50
+  logs named in NOTES and result files (23 cited files in all, 7 of them over 2 MB). Rule since 19 Nov
+  (`rules/COMMON.md`): cited evidence goes to `.txt` or is force-added; `cluster_out/` logs are tracked. Referees:
+  check with `git ls-files` that cited files are in git. The same holds for what a cited run reads: a cluster helper
+  that existed only on the cluster (M41's `u2g0.py`) left a second-engine check conditional until it was copied in; a
+  git-ignored `.pkl` input makes a script reproducible only from the working tree (X40's `a_zero_reduction.py`). An
+  input over 2 MB stays out of git only with its generator and sha256 recorded, so that a referee can regenerate it
+  (`swarm/M31/runs/iia_L10.json`, behind the exact (ii-a) facts).
+- Evidence: record (scan of ignored files named in tracked .md files, 19 Nov; round-9 referee findings). Source: M55
+  finishing agent; ORCH commit d6de1c9; `swarm/M52/REVIEW.md` (Addendum 2026-11-21, A3, A7); `swarm/X40/REVIEW.md`
+  (Errors 4); `swarm/M62/REVIEW.md` (Reruns); added 2026-11-19 by the orchestrator; rewritten 2026-11-22 by the
+  round-9 knowledge review

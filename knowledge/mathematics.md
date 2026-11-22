@@ -1,4 +1,4 @@
-Last updated 2026-11-22 02:44 by the referee of M66 (Claude Opus 5.5)
+Last updated 2026-11-22 09:20 by the round-9 knowledge review (Claude Opus 5.5)
 
 # Knowledge base: mathematics (approaches and their limits)
 
@@ -102,29 +102,28 @@ Rewrite an entry when its lesson changes; do not append updates.
 - Lesson: In every case examined (Scope), a finite statement that held on random slices at the first deciding stage L
   failed for some parameters at stage L (a finite set, a curve, or with pressure almost a whole line) and held at
   stage L+1 at every parameter tested; the L+1 run was also cheaper than eliminating to the exceptional set at L. State
-  theorems and plan symbolic runs at L+1 from the start. Appending the stage-L eliminant before stage L+1 (K19 (3))
-  works only when the stage-L failure set is finite.
-- Scope (all mod p):
+  theorems and plan symbolic runs at L+1 from the start (Theorem 1 accepts any finite stage, K6). Appending the stage-L
+  eliminant before stage L+1 (K19 (3)) works only when the stage-L failure set is finite.
+- Scope (mod p unless said):
   - finite sets: (AX)(ii-b) on 16 h0 + g0 = 0 (<= 248 values at stage 9); (AX0)(ii) (1554 values of h at stage 9,
     32003); (AX_p)(ii-b) (16 values of p0 on a line); (AX)(ii-a) on h0 = 0 (census hits at 8 of 15 primes 211-283,
-    +- pairs, one jet each; degree 2632 in g0 over the closure at 65521, 32003 and 65519 (CEN3), its F_p-roots
-    exactly the census hits at 229 and 251; none at stage 10 at the 57 primes tested, nor over the closure at those
-    three primes); X29's umbilic guards (M26); (AX)(i)'s (R_A) at
-    the one point (1, 3, 39) mod 53 (K28).
+    +- pairs, one jet each; an eliminant of degree 2632 in g0 over the closure at 65521, 32003 and 65519 (CEN3) whose
+    F_p-roots are exactly the census hits at 229 and 251; stage 10 holds at the 57 census primes and over the closure
+    at those three); X29's umbilic guards (M26).
   - curves: (AX0)(i) in (h, s) (a stage-9 hit on every line s = 1, 2, 3 mod 101 and 103, 14 hits in 16 rows mod 101;
     stage 10 holds on the lines s = 1, 2, h = 0, 1 and at every F_p-point of 5 primes); (AX)(i) on h0 = 0, apparently a
     curve (vdim-1 points at about 1/p of sampled points, 7 of 11 primes; stage 10 holds at every F_p-point of 11
-    primes); M40's (R_B) on a curve E_q (degree 336 on g0 = 6) (K28); (AX)(ii-a) in M52's chart L = 0: stage-9 jets
-    over a curve C_B of degree >= 1124 (1124 points on g0 = 5 and on g0 = 6, 837 on h0 = 2 at 65521; F_p-points at
-    103-131 and 65521), stage 10 empty on the whole plane (two primes; `swarm/M52/REVIEW.md` verdicts 4-6).
+    primes); M40's (R_B) on a curve E_q (degree 336 on g0 = 6) and (R_A) on E_T (mod 53 at (1, 3, 39); over R a real
+    curve through a certified jet in D_ell where stage 10 excludes the jet, exact, M65; K28, K66); (AX)(ii-a) in M52's
+    chart L = 0: stage-9 jets over a curve C_B of degree >= 1124 (1124 points on g0 = 5 and on g0 = 6, 837 on h0 = 2 at
+    65521; F_p-points at 103-131 and 65521), stage 10 empty on the whole plane (two primes; `swarm/M52/REVIEW.md`
+    verdicts 4-6).
   - generic: with pressure, chart B of (ii-a) at stage 9 is non-unit at 100 of 101 F_101-points of an h^-line (the
     profile tails add unknowns); stage 10 holds at every point of F_101 and F_103 and on the whole line over the closure
     (PB plus its pivot points, 65521). For pressure plan chart B at stage 10 directly.
-  - cost only (no stage-10 failure there: AXP2b `[1]` at 65521, 32009, and X37's chart at 65521, 65519, CLAIM,
-    `swarm/M52/REVIEW.md` verdict 13; stage 9 has 338 jets with nr2 != 0 at (1, -8)): on 8 h0 + g0 = 0 X37's chart
-    decided the first target of (ii-a) at stage 11 in 125 s / 1.5 GB and at stage 10 in 662-771 s / 3.2 GB on two
-    threads, where M27's native stage-10 run took 7.7 h / 172 GB on 32 cores. Most of the gain is the chart; stage 11
-    gave a further factor of about 6 in time (thread counts differ).
+  - cost only: on 8 h0 + g0 = 0 (stage 10 holds there, AXP2b and X37's chart, CLAIM) X37's chart decided the first
+    target of (ii-a) at stage 11 about 6 times faster than at stage 10; most of the gain over the native run is the
+    chart (K43).
   - Why stage 10 (heuristic, M64; `rounds/R9/IDEAS.md` U2): an expected-dimension count (K9): stages 5-8 impose
     nothing on the low jets, stage 9 is square (five level-5 equations on five free unknowns: a finite cover, or a set
     of dimension d - 1 on a stratum with one more function), stage 10 is the first with excess. It says where to plan
@@ -132,11 +131,11 @@ Rewrite an entry when its lesson changes; do not append updates.
   - Not shown: that L+1 always suffices; the emptiness at stage L+1; that every statement has a stage-L failure:
     (AX0_2)(i) shows no stage-9 curve on random lines (`swarm/M59/REVIEW.md` verdict 7, CLAIM, one prime; isolated
     points not excluded).
-- Evidence: CLAIM mod p (cases); the pattern is heuristic. Source: referee_round3 M31, M34 addenda 2-3; M35
-  `result.md` 4.2; M26 A5; `swarm/M40/REVIEW.md`, `swarm/M41/REVIEW.md` (verdict 5, Open ends), `swarm/M47/REVIEW.md`,
-  `swarm/M48/REVIEW.md`, `swarm/X37/REVIEW.md`, `swarm/M52/REVIEW.md`, `swarm/M64/REVIEW.md` (verdict 11);
-  added 2026-11-18 (extraction from rounds 1-7); rewritten 2026-11-20 by the round-8 knowledge review and by the
-  referee of M52; rewritten 2026-11-21 by the cluster-result checker of CEN3c, CEN3q and by the referee of M64
+- Evidence: CLAIM mod p (cases; E_T(R) exact); the pattern is heuristic. Source: referee_round3 M31, M34 addenda 2-3;
+  M35 `result.md` 4.2; M26 A5; `swarm/M40/REVIEW.md`, `swarm/M41/REVIEW.md` (verdict 5, Open ends),
+  `swarm/M47/REVIEW.md`, `swarm/M48/REVIEW.md`, `swarm/X37/REVIEW.md`, `swarm/M52/REVIEW.md` (verdicts 4-6, 13,
+  Addendum 2026-11-21), `swarm/M64/REVIEW.md` (verdict 11), `swarm/M65/REVIEW.md` (verdicts 4-5);
+  added 2026-11-18 (extraction from rounds 1-7); rewritten 2026-11-22 by the round-9 knowledge review
 - Reopen if: a lemma needs the lowest stage: then eliminate to the parameters and certify the exceptional set (K23,
   K65).
 
@@ -158,42 +157,42 @@ Rewrite an entry when its lesson changes; do not append updates.
   the open conditions that exclude them (at least G != 0). Use counts to choose the first stage worth running (after
   linear elimination; profile tails count as unknowns, so pressure needs one stage more); compute the actual rank on
   the solution stratum before resting a lane on a count. Krull counts bound dimension from below only.
-- A count that worked (M64, the (AX) line system): raw labels overcount by about a factor 2, because the T-D syzygy
-  makes the rows R = 2(k+1) T[i,j,k+1] + (j+1) D[i,j+1,k] redundant modulo the lower stages ([[d3987f71|T and D as
-  residuals of the slaved field u = N/W, and their syzygy (M64)]]); the independent rows of stage w are the
+- A count that worked (M64, the (AX) line system): the T-D syzygy ([[d3987f71|T and D as residuals of the slaved
+  field u = N/W, and their syzygy (M64)]]) makes about half of the raw rows of every stage redundant modulo the lower
+  stages (the rows R = 2(k+1) T[i,j,k+1] + (j+1) D[i,j+1,k]), so the independent rows of stage w are the
   floor((w-3)/2)^2 z-type rows of Phi. Subtract the unit (parameter-only) pivots recounted on the stratum with M43's
-  rule (`swarm/M64/strata.py L h0 g0 s0 p0 [guard]`, seconds, with Krull dimensions mod p), then take the first stage
-  where the cumulative functions exceed unknowns + parameter dimension. This reproduced every stage-9 set tested
-  (s0 = 0: first function at stage 8, 338 jets; h0 = 0: functions from stage 7, empty over a generic point; h0 = s0
-  = 0; the (ii-b) line) and none was larger than counted. Run it before stating a new finite statement.
+  rule (`swarm/M64/strata.py L h0 g0 s0 p0 [guard]`, seconds, Krull dimensions mod p) and take the first stage where
+  the cumulative functions exceed unknowns + parameter dimension. It reproduced every stage-9 set tested (s0 = 0: first
+  function at stage 8, 338 jets; h0 = 0: functions from stage 7, empty over a generic point; the (ii-b) line;
+  h0 = s0 = 0: pivot count only), and none was larger than counted. Run it before stating a new finite statement; it
+  predicts expected dimensions, never emptiness (K63, K71).
 - Scope: L2/M7 vs X1 (closed lines), M3 vs M10, M16, M15, M19, X33, M32 vs M36; at the first zero-dimensional stage
   real solutions were present in every case examined (e.g. (AX)(i) at stage 9: degree 536 over a generic slice, 55
   real of the 535 points at (1, 6, 1), CLAIM). M64's count: invariant (AX) strata only (dimensions CLAIM, two primes;
-  the count itself heuristic); it predicts expected dimensions, never emptiness (K63, K71).
+  the count itself heuristic).
 - Evidence: record (refereed). Source: referee M3, M10, M15, M16, M18, X1, X8, M32, M36; M31, M35 `result.md`;
-  `swarm/M64/REVIEW.md` (verdicts 5, 11); added 2026-11-18 (extraction from rounds 1-7); rewritten 2026-11-20 by the
-  round-8 knowledge review; rewritten 2026-11-21 by the referee of M64
+  `swarm/M64/REVIEW.md` (verdicts 5, 11); added 2026-11-18 (extraction from rounds 1-7); rewritten 2026-11-22 by the
+  round-9 knowledge review
 
 ### K5. Axis points without symmetry: stage >= 10, and the statement the theorem needs
 - Lesson: In the general vacuum case no pointwise statement at stage <= 9 at an axis point can hold: real stage-9 jets
   with strain and W != 0 exist (M36, certified), and Theorem G*'s hypothesis with weight 1 fails at L <= 9 on
-  half-turn-invariant jets. Plan at stage >= 10 or use information along the axis. Brief the finite statement the
+  half-turn-invariant jets. Plan at stage >= 10 or use information along the axis, and brief the finite statement the
   theorem uses: Theorem G needs [[1da07e86|(AXG'_L)]] (strain with (P, u11) != 0), whose scope contains no invariant
-  jet, so it does not contain (AX)(i); [[2d14d9a0|(AXG_10)]] adds (AX)(i) and the non-invariant jets of symmetric type,
-  which Theorem G does not need. Theorem G* with weight 1 needs (A*_L), which contains (AX)(i); with an odd weight
+  jet and so not (AX)(i); [[2d14d9a0|(AXG_10)]] adds (AX)(i) and the non-invariant jets of symmetric type, which
+  Theorem G does not need. Theorem G* with weight 1 needs (A*_L), which contains (AX)(i); with an odd weight
   exp(a x~) its hypothesis has no invariant jet. For arcs only real-analytic curves of jets with strain must be
   excluded (M37 T.2, M66 Prop. Z): an isolated real stage-10 jet is harmless there.
 - Scope: refuted (AXG'_L) for 3 <= L <= 9 (also for elliptic second jets) and (A*_9) (every real invariant stage-9 jet
   with s0 != 0 has A = 0, and such jets exist: M32's 55, certified in M56); open (AXG'_10), (AXG_10), (A*_10), the
   odd-weight (A^a_10), M37's Prop. F / Cor. F'. Stage 10 on M36's Y': exact only at two points
   ([[cdb49a21|The 6-jets of M36's certified real stage-9 jets do not extend to stage 10 (M66)]]), float elsewhere;
-  the obstacle is that the non-invariant real components have no exact or certified description (TS10e did not
+  what blocks more is that the non-invariant real components have no exact or certified description (TS10e did not
   finish), not the margin (14 functions on a 3-fold, [[eed8cb38|Stage-10 obstruction at general axis-type jets: nine
-  directions, complex pivots, 14 functionals (M66)]]). M66's brief missed the first point (M66 REVIEW, Errors 9).
+  directions, complex pivots, 14 functionals (M66)]]).
 - Evidence: proved (computer-assisted). Source: M32 `theorem.md` Sec. 3 (Remark 2), M36, M37 `result.md`;
   referee_round3 M32, M36, M37 ((a), (c)); `rounds/R8/RESULTS_REVIEW.md` item 10; `swarm/M66/REVIEW.md` (verdicts 6,
-  12, 13); added 2026-11-18 (extraction from rounds 1-7); rewritten 2026-11-20 by the round-8 knowledge review,
-  2026-11-22 by the referee of M66
+  12, 13); added 2026-11-18 (extraction from rounds 1-7); rewritten 2026-11-22 by the round-9 knowledge review
 
 ## The stellarator-symmetric reduction
 
@@ -201,27 +200,25 @@ Rewrite an entry when its lesson changes; do not append updates.
 - Lesson: Where the axis crosses a symmetry line the line ODEs have a regular singular point; its indicial analysis
   replaced statements on whole lines with many parameters by ONE pointwise statement with fewer parameters. The most
   productive structural step of rounds 5-7; it carried over to zeros of W on the line and to pressure (same indicial
-  factors). When a statement on a curve has too many parameters, look for such a point first. The pointwise
-  statement is applied only to the jets of the analytic solution: any finite stage serves, chosen per part and per
-  parameter point, and so does the analytic version ([[c288533e|Theorem 1]]); plan stage 11 or 12
-  where it is cheaper (K7), and combine stages across regions. It is applied only where the flux Hessian at the
-  crossing is definite: (i) on D_ell = {g s != 0, g (g - 4h + 4s) > 0}, (ii) on g (g - 4h) > 0 ([[6394de0d|Scope of
-  (AX) in Theorem 1: the elliptic region D_ell (M65)]]); state the scope of a finite statement by the theorem that
-  uses it.
+  factors). When a statement on a curve has too many parameters, look for such a point first. State a finite statement
+  with the scope its theorem uses: Theorem 1 applies (AX) only to the jets of the analytic solution, so any finite
+  stage serves, chosen per part and per parameter point, and so does the analytic version ([[c288533e|Theorem 1]]);
+  and only where the flux Hessian at the crossing is definite: (i) on D_ell = {g s != 0, g (g - 4h + 4s) > 0}, (ii) on
+  g (g - 4h) > 0 ([[6394de0d|Scope of (AX) in Theorem 1: the elliptic region D_ell (M65)]]). Plan stage 11 or 12 where
+  it is cheaper (K7), and combine stages across regions.
 - Scope: stellarator-symmetric case only (needs the line and its parity). The finite-stage reading was checked for
-  Theorem 1 (M27 Theorem A), not written out for Theorems A0, A_p. With pressure the profile tails add unknowns:
-  (AX_p) is stated at stage 11 for (i) and (ii-a) (M35 REVIEW); (ii-b) and chart B of (ii-a) are decided at stage 10
-  on whole (c0, p0)-planes at fixed (h^, g0) (M47, CLAIM mod p; K61). Not covered: zero order M >= 6, h(x0) = 0
-  with M >= 2, g == 0 near x0; a statement for all M is impossible (helicoid fields, M34). The D_ell restriction is
-  for Theorem 1 (definite Hessian; a strict-extremum axis adds v = 0); Theorem A at a general axis point needs all
-  real parameters.
+  Theorem 1 (M27 Theorem A), not written out for Theorems A0, A_p; the analytic version replaces (AX) as a whole
+  (analytic (i) alone does not suffice). With pressure the profile tails add unknowns: (AX_p) is stated at stage 11
+  for (i) and (ii-a) (M35 REVIEW); (ii-b) and chart B of (ii-a) are decided at stage 10 on whole (c0, p0)-planes at
+  fixed (h^, g0) (M47, CLAIM mod p; K61). Not covered: zero order M >= 6, h(x0) = 0 with M >= 2, g == 0 near x0; a
+  statement for all M is impossible (helicoid fields, M34). The D_ell restriction is for Theorem 1 (definite Hessian;
+  a strict-extremum axis adds v = 0); Theorem A at a general axis point needs all real parameters.
 - Evidence: proved in outline (indicial tables machine-checked; the finite-stage reading ACCEPTED as an implication,
-  X40 REVIEW verdict 13; the D_ell scope ACCEPTED, M65 REVIEW verdict 1). Source: M25, M27, M34, M35 `theorem.md`;
-  referee_round3 M27, M34; `swarm/M35/REVIEW.md`; `swarm/X40/REVIEW.md`; `swarm/M65/scope.md`, `REVIEW.md`; added
-  2026-11-18 (extraction from rounds 1-7); rewritten 2026-11-20 by the round-8 knowledge review, 2026-11-22 by the
-  referees of X40 and M65
+  X40 REVIEW verdicts 11, 13; the D_ell scope ACCEPTED, M65 REVIEW verdict 1). Source: M25, M27, M34, M35
+  `theorem.md`; referee_round3 M27, M34; `swarm/M35/REVIEW.md`; `swarm/X40/REVIEW.md`; `swarm/M65/scope.md`,
+  `REVIEW.md`; added 2026-11-18 (extraction from rounds 1-7); rewritten 2026-11-22 by the round-9 knowledge review
 
-### K63. (AX)(i) for all parameters by direct F4 on CORE10: planes are the wall
+### K63. (AX)(i) for all parameters by direct F4: planes are the wall
 - Lesson: No plane of (AX)(i) fits in 3 GB in any direct-F4 form tried, while lines are cheap. With Q the non-monomial
   factor of core[2]'s s2v-coefficient, chart Q = 0 decides coordinate lines in seconds and generic lines in minutes;
   the unsplit core decides lines in 5-71 s in a weighted order (K70; its DRL failure on a coordinate line was an
@@ -230,89 +227,86 @@ Rewrite an entry when its lesson changes; do not append updates.
   Newton polytopes (total degree 27 -> 21, a generic line 3x faster, the plane h0 = 3 not), eight stage-11
   formulations (DRL and weighted; weighted degree 17-19, ~30k pairs). The plane's cost is the second parameter, not the
   order (the in-plane generic line closes at the same degree in 9 s). Do not brief a cluster run of the full system or
-  of a plane calibration. A plane was decided by another route: line certificates interpolated to the plane, their
+  of a plane calibration. One plane was decided by another route: line certificates interpolated to the plane, their
   finite residual closed by F4 on a curve (X38: h0 = 3 at stage 11, mod two 31-bit primes, about 100 core-h; K67).
-- Scope: msolve 0.11, 3 GB, 65521 / 65519; stage-12 export of a plane > 3 GB. Not tried on the cluster: CORE10's split
-  charts and the weighted order (round 7's unsplit symbolic runs in other formulations, M25 AX and M27 AXP1, gave no
-  answer in 22-24 h at up to 380 GB). The referee of M51 advised against a cluster calibration on a plane: the free
-  calibration is M48's C10SYM chart AN (a 3-parameter monomial-pivot core, chart Q != 0). If it times out, record
-  "chart Q != 0 of a 3-parameter monomial-pivot core by F4" as dead and close the direct route for (AX)(i); if it is
-  `[1]`, record its AN/B cost ratio, and only then consider one job (chart B of CORE10 in the rescaled form at 65521)
-  as a measurement, not a decision. The same plane wall elsewhere: M48's C10SYM chart AN (pending) and M47's
-  (h^, g0)-plane (71 GB, no answer; K61).
+- Scope: msolve 0.11, 3 GB, 65521 / 65519; stage-12 export of a plane > 3 GB. On the cluster: round 7's unsplit
+  symbolic runs in other formulations (M25 AX, M27 AXP1) gave no answer in 22-24 h at up to 380 GB; the free
+  calibration M51's referee named instead of a plane run, M48's C10SYM chart AN (chart Q != 0 of a 3-parameter
+  monomial-pivot core), gave no answer at msolve's 84000 s cap (46 GB, F4 degree 21; `swarm/M48/REVIEW.md` Addendum
+  2026-11-20). By that referee's rule, chart Q != 0 of a 3-parameter monomial-pivot core by F4 in DRL is dead and the
+  direct DRL route for (i) is closed. Not tried on the cluster: CORE10's split charts and the weighted order (M61's
+  request M61/IIA10W tests the weighted order on (ii-a)'s generic chart). The same plane wall: M52's (ii-a) chart AN
+  (K18), M47's (h^, g0)-plane (71 GB, no answer; K61).
 - Evidence: measured. Source: M51 `result.md`, `runs/results.jsonl`, `swarm/M51/REVIEW.md` (items 3, 8, Open ends);
-  M60 `result.md`, `swarm/M60/REVIEW.md`; `swarm/X38/REVIEW.md` (verdict 11);
-  added 2026-11-19 by the referee of M51; rewritten 2026-11-20 by the round-8 knowledge review and ("Reopen if") by
-  the referee of M52, 2026-11-21 by the referee of X38
-- Reopen if: the request M48/C10SYM chart AN answers (AN/B cost ratio), a plane log converges, a formulation decides
-  a plane of the Q != 0 part locally, or a split-core formulation whose plane fits (cf. (ii-a): M52's split core closed
-  the plane chart B at 84 GB, CLAIM, refereed; its chart AN gave no answer, like M48's: K18).
+  M60 `result.md`, `swarm/M60/REVIEW.md`; `swarm/M48/REVIEW.md` (Addendum 2026-11-20); `swarm/X38/REVIEW.md` (verdict
+  11); added 2026-11-19 by the referee of M51; rewritten 2026-11-22 by the round-9 knowledge review
+- Reopen if: the weighted order decides a plane of a split chart at cluster scale (M61/IIA10W), a plane log
+  converges, or a formulation decides a plane of the Q != 0 part locally.
 
 ### K66. (AX)(i) over R: no real mechanism; reality enters Theorem 1 only through the scope D_ell
-- Lesson: Over R, inside the region Theorem 1 uses (D_ell = {g s != 0, g (g - 4h + 4s) > 0}; [[6394de0d|Scope of
-  (AX) in Theorem 1: the elliptic region D_ell (M65)]]), (i) has the incidence structure it has over C: det S takes
-  both signs on real invariant stage-9 jets, E_T(R) (real jets with v in Pi, where M40's re-centring test is silent)
-  is a non-empty real curve ([[45dd7b17|(R_A) over R]], refuted; stage 10 still excludes its certified point), and two
-  triples of the five informative stage-10 rows have certified real common zeros ([[d3459ac5|Real common zeros of
-  three stage-10 rows in D_ell (M65)]]). So no sign, rigidity, (R_A) or three-row criterion gives (i) over R, also not
-  on D_ell. Do not brief another real-mechanism lane for (i); use D_ell as the domain of real or certified-numerical
-  methods.
+- Lesson: Inside the region Theorem 1 uses (D_ell = {g s != 0, g (g - 4h + 4s) > 0}, K6), (i) over R has the
+  incidence structure it has over C: det S takes both signs on real invariant stage-9 jets; E_T(R) (real jets with v in
+  Pi, where M40's re-centring test is silent) is a non-empty real curve ([[45dd7b17|(R_A) over R]] refuted; stage 10
+  excludes its certified point); two triples of the informative stage-10 rows have certified real common zeros
+  ([[d3459ac5|Real common zeros of three stage-10 rows in D_ell (M65)]]). So no sign, rigidity or (R_A) statement,
+  and no criterion from those two triples, gives (i) over R on D_ell. Do not brief another real-mechanism lane for
+  (i); use D_ell as the domain of real or certified-numerical methods.
 - Scope: det S: (h, g) = (1, 6), two certified zeros (M56). E_T(R): one certified point over (1, 2.988, 1.154) and a
   numerical arc for h in [0.405, 1.807], all in D_ell (M65). Triples (core[8], core[6], core[5]) and (core[8],
   core[17], core[6]) at one point each, pairs on h = 1, single rows (core[9] only by a parity argument, CLAIM); the
   LP at 12 rational points: no row and no constant combination of rows has a sign on a real fibre (CLAIM: msolve's
-  real boxes). Not tested: other triples, the quadruple F1..F4 (`rounds/R9/IDEAS.md` I24), the general family
-  (I30). Isotropy audit (no positive definite form among the loci of (i) except kappa^2 + 4h^2, which has no real
-  point and no known exception): heuristic.
+  real boxes). Not tested over R: other triples (those with core[9] among them), the general family
+  (`rounds/R9/IDEAS.md` I30). The quadruple core[5, 6, 8, 9] (= span F1..F4) has no common zero over the closure of
+  F_p at six primes (M67's census, CLAIM; `attempts.md`, (AX)(i)). Isotropy audit (no positive definite form among
+  the loci of (i) except kappa^2 + 4h^2, which has no real point and no known exception): heuristic.
 - Evidence: exact (Krawczyk on M40's model over Q and on CORE10, rerun; an independent interval engine in mpmath;
   a parametric CORE10 transport matching the jet to 361 digits) + second engine (JetSys, numerical). Source:
-  `swarm/M56/result.md`, `REVIEW.md`; `swarm/M65/result.md`, `scope.md`, `REVIEW.md` (verdicts 1-5, 8);
-  added 2026-11-19 by the referee of M56; rewritten 2026-11-22 by the referee of M65
+  `swarm/M56/result.md`, `REVIEW.md`; `swarm/M65/result.md`, `scope.md`, `REVIEW.md` (verdicts 1-5, 8, Errors 1);
+  added 2026-11-19 by the referee of M56; rewritten 2026-11-22 by the round-9 knowledge review
 - Reopen if: a jet-dependent (Positivstellensatz-type) identity is in hand, or a real structure of the general
   family appears (`rounds/R9/IDEAS.md` I30).
 
-### K71. The invariant obstruction tower is explicit at every stage, but naming or generating it does not decide (AX)(i)
-- Lesson: At invariant crossing jets the stage-L conditions are triangular in the z-exponent: the top kernel level
-  meets the rows without z, the five fibre directions reach the rows with z with rank 4 (pivots s, g, h, hs), so stage
-  10 is exactly five explicit functions on the 536-sheet stage-9 cover, four with jet-independent coefficients
-  ([[f306189d|Stage-10 obstruction at invariant crossing jets: five functionals (M63)]]). None is a unit on the cover
-  (F_p census), so (AX)(i) stays the emptiness of their common zeros on a 3-fold: the K63 elimination, not a
-  shortcut. The image is explicit at every stage (four columns, one jet scalar; [[eaaacfba|Fibre image at invariant
-  crossing jets, every stage L >= 9 (X39)]]); d_x transfers all but one functional off two planes ([[7ba570a5|Line
-  and axis lifts of the frozen obstruction tower (X39)]]); the tower is finitely generated over mixed
-  constant-coefficient operators off h = s and not on h = s ([[97381efd|Finite generation of the frozen obstruction
-  tower, and its failure on h = s (X39)]]). None of this decides (i): lifts at a frozen jet omit the affine source and
-  the motion of the image (which jumps at a = 0, X39 REVIEW verdict 13), and a generator count bounds no deciding
-  stage (t' = 1 with t^N = 0 fails only at order N): no Cartan-Kuranishi explanation of U2 from such counts. Off the
-  crossing (X40) the transport does not help either: at a smooth crossing fibre every sheet is a bounded limit of
-  stage-9 jets with a != 0 ([[e6dbe69f|Bounded stage-9 continuation at smooth crossing fibres (X40)]]; K72), so
-  closure excludes nothing; the image jump survives on an actual stage-9 arc, with Smith torsion that output
-  saturation hides; the actual affine source is nonzero in the common quotient, and F5 is no single residue there;
-  the contact derivative of the level-5 functions is again stage 10. At general axis-type jets (no symmetry; M66)
-  the same structure holds with complex constants (pivots W0, strain sigma, Hess_perp chi eta and sigma eta; 14
-  functionals at stage 10, [[eed8cb38|Stage-10 obstruction at general axis-type jets: nine directions, complex pivots,
-  14 functionals (M66)]]) and decides nothing there either: no identity among the functions, and the odd-type ones
-  change sign under the half-turn or the reflection y -> -y, so only functionals invariant under both can carry a
-  sign. Use the structure for meaning, small necessary subsystems ((ii-a): five constant-coefficient functionals at
-  every s = 0 jet), certified pointwise exclusions (K21) and counts, not as a decision route. Tools: columns at one
-  stage in seconds (`swarm/M63/review/ref_engine.py`; general jets: `swarm/M66/m66lib.py`); all stages at once with
-  the degree symbolic (`swarm/X39/allstage_symbolic.py`, 9 s); image and fibre together without naming directions
-  (`swarm/X39/review/ref_pooled.py`, exact to L = 31 in seconds; general jets: `swarm/M66/prior/general_pooled.py`).
-- Scope: invariant jets at the crossing; M63: stages 9-11, h g s != 0 (s = 0: off Omega_0 = 0); X39: every L >= 9,
-  h g != 0 (h = 0 not covered), one frozen low jet (sliding fibres over fixed levels <= L-4); the census only at 43 and
-  47 (CLAIM); the jump at a = 0 on three sample families and one actual stage-9 arc at (3, 5, 7) mod 65521 (CLAIM);
-  X40's closure at fixed (h, g, s), five reduced fibres mod 65521; M66: general axis jets, stages 9-11, W0 sigma eta
-  != 0 (strata at points). Not examined: pressure, the redundancy of CORE10's 14 rows (Lq, Lq'), the prescribed
-  contact derivative with the affine source kept (I26), closure at singular fibres (s = 0, h = 0; I27).
-- Evidence: exact (identities over Q, three engines: M63 REVIEW verdicts 4-7; degree-symbolic identity plus an
-  independent pooled engine: X39 REVIEW verdicts 1-6; general jets: symbolic engine plus a pooled engine at points,
-  M66 REVIEW verdicts 3-4); proved (X40's closure lemma, X40 REVIEW verdict 1); CLAIM
-  (census, engine matches; M63 verdicts 8-11; X39 verdict 13; X40 verdicts 2, 6, 7). Source: `swarm/M63/REVIEW.md`,
+### K71. The stage-10 obstruction of (AX)(i) is explicit at every stage; naming, generating or transporting it does not decide (i)
+- Lesson: At invariant crossing jets the stage-L conditions are triangular in the z-exponent, and stage 10 is exactly
+  five explicit functions on the 536-sheet stage-9 cover, four with jet-independent coefficients
+  ([[f306189d|Stage-10 obstruction at invariant crossing jets: five functionals (M63)]]); the image is explicit at
+  every stage ([[eaaacfba|Fibre image at invariant crossing jets, every stage L >= 9 (X39)]]), and at general
+  axis-type jets the same structure holds with complex constants (pivots W0, sigma, eta, sigma eta; 14 functionals;
+  [[eed8cb38|Stage-10 obstruction at general axis-type jets: nine directions, complex pivots, 14 functionals
+  (M66)]]). Four ways to turn the structure into a decision failed:
+  - the functions (M63): each of CORE10's five informative stage-10 rows (F1, F2 among them) vanishes somewhere on
+    the cover (F_p census), so (i) stays the emptiness of a common zero set on a 3-fold: the K63 elimination;
+  - the tower (X39): d_x transfers all but one functional off two planes ([[7ba570a5|Line and axis lifts of the frozen
+    obstruction tower (X39)]]), and the tower is finitely generated over constant-coefficient operators off h = s, not
+    on it ([[97381efd|Finite generation of the frozen obstruction tower, and its failure on h = s (X39)]]); but lifts
+    at a frozen jet omit the affine source and the motion of the image (which jumps at a = 0), and a generator count
+    bounds no deciding stage (t' = 1 with t^N = 0 fails only at order N);
+  - transport off the crossing (X40): every sheet of a smooth crossing fibre is a bounded limit of stage-9 jets with
+    a != 0 ([[e6dbe69f|Bounded stage-9 continuation at smooth crossing fibres (X40)]]; K72), so closure excludes
+    nothing; the image jump persists on an actual stage-9 arc; F5 is no single residue; the contact derivative of the
+    level-5 functions is again stage 10;
+  - general jets (M66): no identity among the 14 functions, and those odd under the half-turn or y -> -y change sign
+    on the symmetric real set, so only functionals invariant under both can carry a sign.
+  Use the structure for meaning, small necessary subsystems ((ii-a): five constant-coefficient functionals at every
+  s = 0 jet; (i): the four constant-coefficient ones, censused by M67, `attempts.md`), certified pointwise exclusions
+  (K21) and counts (K9), not as a decision route. Tools: columns at one stage in seconds
+  (`swarm/M63/review/ref_engine.py`; general jets `swarm/M66/m66lib.py`); all stages with the degree symbolic
+  (`swarm/X39/allstage_symbolic.py`, 9 s); image and fibre together without naming directions
+  (`swarm/X39/review/ref_pooled.py`, exact to L = 31 in seconds; general jets `swarm/M66/prior/general_pooled.py`).
+- Scope: invariant jets at the crossing (M63: stages 9-11, h g s != 0, s = 0 off Omega_0 = 0; X39: every L >= 9,
+  h g != 0, one frozen low jet, sliding fibres over fixed levels <= L-4); census mod 43, 47; the jump at a = 0 on
+  three sample families and one actual arc at (3, 5, 7) mod 65521; X40's closure at fixed (h, g, s), five reduced
+  fibres mod 65521; general axis jets with W0 sigma eta != 0, stages 9-11 (M66; strata at points). Not examined:
+  pressure, h = 0, the redundancy of CORE10's 14 rows (Lq, Lq'), the contact derivative with the affine source kept
+  (I26), closure at singular fibres (s = 0, h = 0; I27).
+- Evidence: exact (identities over Q in two or three engines: M63 REVIEW verdicts 4-7, X39 REVIEW verdicts 1-6, M66
+  REVIEW verdicts 3-4); proved (the closure lemma, X40 REVIEW verdict 1); CLAIM (census, engine matches, the jump, the
+  fibres: M63 verdicts 8-11, X39 verdict 13, X40 verdicts 2, 6, 7). Source: `swarm/M63/REVIEW.md` (Errors 3),
   `swarm/X39/REVIEW.md`, `swarm/X40/REVIEW.md`, `swarm/M66/REVIEW.md` (verdicts 3, 4, 7); added 2026-11-21 by the
-  referee of M63, rewritten 2026-11-21 by the referee of X39, 2026-11-22 by the referees of X40 and M66
+  referee of M63; rewritten 2026-11-22 by the round-9 knowledge review
 - Reopen if: a relation among the five functions on the cover; a grading from the (transversal degree, z-exponent)
   structure that lowers the elimination degree on planes (`rounds/R9/IDEAS.md` I18); a source-preserving contact
-  computation that isolates F5 off the crossing (I26), or a closure exclusion at a singular fibre (I27).
+  computation that isolates F5 off the crossing (I26); a closure exclusion at a singular fibre (I27).
 
 ## Constructions, closed lines, near-axis
 

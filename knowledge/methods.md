@@ -1,4 +1,4 @@
-Last updated 2026-11-22 02:45 by the referee of M66 (Claude Opus 5.5)
+Last updated 2026-11-22 09:20 by the round-9 knowledge review (Claude Opus 5.5)
 
 # Knowledge base: methods and tools
 
@@ -163,27 +163,26 @@ header. msolve usage: `rules/LANE.md`; cluster operations: `rules/CLUSTER.md`; l
 - Reopen if: a formulation removes the second parameter's cost (e.g. a generic-fibre certificate plus finitely many
   special lines, K65/K67), or a plane log converges.
 
-### K28. Re-centring along the axis: stage L+1 tests from stage-L data
+### K28. Re-centring along the axis: stage L+1 is stage L prolonged along xi; M40's test is a filter
 - Lesson: A stage-(L+1) jet re-centred along the axis gives a Zariski tangent vector of the stage-L variety (M32 Lemma
-  5, M37 Prop. T). At the invariant jets of (AX) this is one test for (i) and for the nr2-half of (ii-a): the odd
-  second-jet velocity (q + 4hs, -q + (g - 4h)s) must lie in Pi(y) = (dP, du11)(odd tangent space) (M40 Theorem 2).
-  It decides a slice in seconds. Like any stage-L statement, it fails at exceptional parameters where stage L+1 still
-  holds (K7). Use it as a pointwise filter or a support reduction, not as an all-parameter route. With the whole
-  re-centring vector xi(y) the test is the next stage itself, at every axis-type jet and every stage: the conditions
-  of stage L+1 with z are D Phi_(L-4)(y)[xi(y)], those without z never obstruct ([[c437be02|General re-centring
-  identity at axis-type jets (M66)]]; at invariant crossing jets the nine with z are M(y) xi(y), [[d23b8cb5|Invariant
-  stage 10 is the re-centring condition (M63)]]). So stage L+1 is the prolongation of stage L along xi, and M37's
-  tangency tower (T.2, T.4) with the whole xi is the stage tower. v in Pi keeps only the second-jet part (two of the
-  five obstruction dimensions at invariant jets), which is why it can fail where stage 10 holds.
+  5, M37 Prop. T). With the whole re-centring vector xi(y) this is the next stage itself, at every axis-type jet and
+  every stage: the conditions of stage L+1 with z are D Phi_(L-4)(y)[xi(y)], those without z never obstruct
+  ([[c437be02|General re-centring identity at axis-type jets (M66)]]; at invariant crossing jets the nine with z are
+  M(y) xi(y), [[d23b8cb5|Invariant stage 10 is the re-centring condition (M63)]]); M37's tangency tower (T.2, T.4)
+  with the whole xi is the stage tower. M40's test keeps only the second-jet part: at the invariant jets of (AX) the
+  odd second-jet velocity (q + 4hs, -q + (g - 4h)s) must lie in Pi(y) = (dP, du11)(odd tangent space) (M40 Theorem
+  2), one test for (i) and for the nr2-half of (ii-a) that decides a slice in seconds. It sees two of the five
+  obstruction dimensions (in outline), so it fails at exceptional parameters where stage 10 holds (K7): use it as a
+  pointwise filter or a support reduction, not as an all-parameter route.
 - Scope: M40: (R) holds with every jet transversally rigid on 20 slices (two primes). (R_B) fails at stage 9 on a curve
-  E_q (degree 336 on g0 = 6; two primes, two engines); (R_A) fails at (1,3,39) mod 53 (one small prime). Stage 10
-  holds at every failure tested. Over R: real transversal rigidity is false, (R_A) open (K66). The equivalence with
-  xi(y) is proved at every axis-type jet (any second jet, every stage; M66), where the 7 z-free conditions of stage
-  10 never obstruct.
-- Evidence: proved (implications; M32, M37, M40 refereed; the equivalence: M63 REVIEW verdicts 1-2, M66 REVIEW
-  verdicts 1-2); CLAIM mod p (rest). Source: M32, M37, M40 `theorem.md`, `swarm/M40/REVIEW.md`, `swarm/M63/REVIEW.md`,
-  `swarm/M66/REVIEW.md`; added 2026-11-18 (rounds 1-7), updated 2026-11-19 by the referee of M40; rewritten
-  2026-11-20 by the round-8 knowledge review, 2026-11-21 by the referee of M63 and 2026-11-22 by the referee of M66
+  E_q (degree 336 on g0 = 6; two primes, two engines); (R_A) fails at (1, 3, 39) mod 53 and, over R, on a real curve
+  E_T through a certified jet in D_ell (M65; [[45dd7b17|(R_A) over R]] refuted). Stage 10 holds at every failure
+  tested. Real transversal rigidity is false (M56; K66). The identity with xi(y) is proved at every axis-type jet
+  (any second jet, every stage; M66).
+- Evidence: proved (implications: M32, M37, M40 refereed; the identity: M63 REVIEW verdicts 1-3, M66 REVIEW verdicts
+  1-2); exact (E_T(R): M65 REVIEW verdict 4); CLAIM mod p (rest). Source: M32, M37, M40 `theorem.md`,
+  `swarm/M40/REVIEW.md`, `swarm/M63/REVIEW.md`, `swarm/M65/REVIEW.md`, `swarm/M66/REVIEW.md`; added 2026-11-18
+  (rounds 1-7); rewritten 2026-11-22 by the round-9 knowledge review
 
 ### K27. Stage conditions as Taylor coefficients of one function
 - Lesson: On Z_{L-1} the genuine level-L conditions are the degree-(L-4) Taylor coefficients of one explicit function
@@ -294,9 +293,9 @@ header. msolve usage: `rules/LANE.md`; cluster operations: `rules/CLUSTER.md`; l
   - `pkill -f <pattern>` kills the calling shell when the pattern is in its own command line (kill by PID);
     `from <other lane's module> import *` rebinds module-level paths; judge progress by CPU time.
   - `patch` is not installed on the workstation: use `git apply`.
-  - The workstation suspends (21 Nov: 18:17-18:49 and 19:25-20:00; `journalctl | grep -i 'time jump'`): date stamps
-    and wall-clock times jump by the sleep, CPU and monotonic times do not. Report CPU or monotonic time; a gap
-    between wall and CPU time is a suspend, not a solver anomaly (X38's "clock discrepancy").
+  - The workstation suspends (about 30 min twice on 21 Nov; `journalctl | grep -i 'time jump'`): date stamps and
+    wall-clock times jump by the sleep, CPU and monotonic times do not. Report CPU or monotonic time; a gap between
+    wall and CPU time is a suspend, not a solver anomaly (X38's "clock discrepancy").
 - Evidence: observed. Source: referee M32, M34; M27 `result.md` Sec. 4; M28, M35, M38 `NOTES.md`; M26 `result.md`;
   `swarm/M50/REVIEW.md`; `swarm/M59/REVIEW.md`; `swarm/M52/REVIEW.md` (tool note); `swarm/X38/REVIEW.md` (Errors 1);
   added 2026-11-18 (extraction from rounds 1-7); rewritten 2026-11-20 by the round-8 knowledge review and by the
@@ -415,7 +414,7 @@ header. msolve usage: `rules/LANE.md`; cluster operations: `rules/CLUSTER.md`; l
   added 2026-11-19 by the referee of M53 and the orchestrator; rewritten 2026-11-20 by the round-8 knowledge review
   and 2026-11-21 by the referee of X38
 
-### K67. Two-parameter statements: bivariate certificates over Q (closed by local bounds plus one resultant mod p), and mod-p plane decisions from line certificates
+### K67. Two-parameter statements: bivariate certificates over Q; mod p, plane decisions from line certificates
 - Lesson: a plane statement that is `[1]` mod p lifts to Q as in K65, with series on vertical lines, Pade, one
   horizontal line for the scale and interpolation in h0 (`swarm/M57/biv_cert.py`, `recon_biv.py`): 0.3-0.9e6
   coefficients of <= 750 bits, 40-90 primes, about 1 core-h per column order, exact checks in seconds. Each
@@ -450,7 +449,7 @@ header. msolve usage: `rules/LANE.md`; cluster operations: `rules/CLUSTER.md`; l
   line sampling (6 x 1420 lines, 35 s, 1.9 GB each), four resultants of degree 2.2e6 (2 h, 1.9 GB each), residual
   analysis 2 min, the conic by F4 13-15 min and 1.3 GB per prime; a 2000-degree fibre gate stopped the merge although
   the conic shortcut took seconds. Over Q at that size: not tried. Three parameters ((AX)(i), (AX0)(i)): no method
-  yet; one plane costs about 100 core-h (`rounds/R8/RESULTS.md` Sec. 2.1).
+  yet (`rounds/R8/RESULTS.md` Sec. 2.1); X38's route costs about 100 core-h per plane mod p.
 - Evidence: exact (M57 Theorems 1, 2, Lemma C; M59 Theorems 1, 2; refereed); X38: lemmas ACCEPTED, the plane CLAIM mod
   two primes. Source: `swarm/M57/theorem.md`, `REVIEW.md`; `swarm/M59/theorem.md`, `REVIEW.md`;
   `swarm/X38/REVIEW.md` (verdicts 4-11), `swarm/X38/cluster/README.md`;
@@ -548,10 +547,13 @@ header. msolve usage: `rules/LANE.md`; cluster operations: `rules/CLUSTER.md`; l
   exist) and (i) over F_p^3 at 11 primes, stage 10 (2.2 M points, about 10^3 core-h, no hit); controls (ii-b) stage 9
   (56 of 143 primes) and (ii-a) stage 9 on h0 = 0 (8 of 15). Blind to orbits whose Galois group rarely fixes a point
   (regular action: 1/n per prime); a hit cannot be lifted pointwise (CRT works on a line eliminant). A census is
-  evidence, never a proof.
+  evidence, never a proof. The generic fibre degree can drop at small primes (CORE10's stage-9 cover: 535 instead of
+  536 at p = 29 and 41, measured by M67's prior-art check; `rounds/R9/IDEAS.md` U8): measure it per prime before
+  reading hits or labelling fibres as generic.
 - Evidence: CLAIM mod p (census), heuristic (reading). Source: M41 `result.md`, `census.py`, `REVIEW.md`;
-  `rounds/R8/RESULTS_REVIEW.md` item 1;
-  added 2026-11-19 by the referee of M41; rewritten 2026-11-20 by the round-8 knowledge review
+  `rounds/R8/RESULTS_REVIEW.md` item 1; `swarm/M67/PRIOR_ART.md` (bad primes);
+  added 2026-11-19 by the referee of M41; rewritten 2026-11-20 by the round-8 knowledge review, 2026-11-22 by the
+  round-9 knowledge review
 
 ## Numerics
 
@@ -588,8 +590,10 @@ header. msolve usage: `rules/LANE.md`; cluster operations: `rules/CLUSTER.md`; l
   - choose pivots modulo p at the exact image of a rational point: rounded arb midpoints broke the rank identities
     (rank 335 for 332), and arb_mat.det then returned only a bound with midpoint 0; for the 334 x 334 full matrix use
     point evaluation (the interval version at 1e-301 boxes fails);
-  - a second model by a parametric Krawczyk: certify the jet's image in the other model (CORE10) over the first
-    certificate's parameter box and match exact invariants (nr2 = q/2 to 361 digits; M65 REVIEW verdict 5);
+  - a second model by a parametric Krawczyk: certify the jet's image in the other model (CORE10) with the parameters
+    in a box that contains the first certificate's, and match exact invariants (nr2 = q/2 to 361 digits). A point
+    certified at the midpoint parameters only says nothing for the rest of the parameter ball (M65's transport; M65
+    REVIEW verdict 5, Errors 5);
   - a pseudo-arclength tracker jumped sheets near folds: only certificates count;
   - pitfalls (M65): Python max() and < on overlapping arb balls are no order (a maximum returned the first ball); a
     Jacobian missing terms gave linear Newton convergence at a fixed rate and a failing Krawczyk at a correct zero
@@ -598,8 +602,8 @@ header. msolve usage: `rules/LANE.md`; cluster operations: `rules/CLUSTER.md`; l
 - Scope: M40's `m40_float.py`, `m40_real.py`, `t13_real.py` (float64) against `t17`, `t18` (exact, 50 digits) at
   (1,6,1) and (1,6,3/5); M56 on (h, g) = (1, 6); M65 (E_T(R) on M56's Q-model, CORE10's real cover, 1600-4400 bits).
 - Evidence: exact against float comparison; M56 items refereed. Source: M40 `NOTES.md` (dead ends), `REVIEW.md`;
-  `swarm/M56/REVIEW.md`; `swarm/M65/result.md` Sec. 5, `REVIEW.md` (verdicts 4-5); added 2026-11-19 by the referee
-  of M40; rewritten 2026-11-20 by the round-8 knowledge review, 2026-11-22 by the referee of M65
+  `swarm/M56/REVIEW.md`; `swarm/M65/result.md` Sec. 5, `REVIEW.md` (verdicts 4-5, Errors 5); added 2026-11-19 by
+  the referee of M40; rewritten 2026-11-22 by the round-9 knowledge review
 - Reopen if: a weighting of the jet coordinates by level brings the real jets to size O(1).
 
 ### K24. Calibrate before reading a numerical result as evidence

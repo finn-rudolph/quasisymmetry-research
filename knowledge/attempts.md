@@ -1,4 +1,4 @@
-Last updated 2026-11-22 02:45 by the referee of M66 (Claude Opus 5.5)
+Last updated 2026-11-22 09:19 by the round-9 knowledge review (Claude Opus 5.5)
 
 # Knowledge base: ledger of attempts per open statement
 
@@ -35,9 +35,9 @@ D_ell = {g0 s0 != 0, g0 (g0 - 4h0 + 4s0) > 0} ([[6394de0d|Scope of (AX) in Theor
   referee_round3 M31.
 - M32 (round 7): mechanism (TR_9) (transversal rigidity at invariant stage-9 jets => (i)). Stopped: implication
   ACCEPTED; (TR_9) on 10 slices CLAIM. Scope: slices. referee_round3 M32; continued by M40.
-- M40 (round 8): re-centring, (R) => (i) and the nr2-half of (ii-a) (K28). Stopped: (R) holds on 20 slices, (R_A)
-  fails at (1, 3, 39) mod 53 (one small prime) where stage 10 holds: not an all-parameter route; an E_T point at a
-  second prime still owed (R8 RESULTS Sec. 6). `swarm/M40/REVIEW.md`.
+- M40 (round 8): re-centring, (R) => (i) and the nr2-half of (ii-a) (K28). Stopped: (R) holds on 20 slices, but (R_A)
+  fails at (1, 3, 39) mod 53 and, over R, on a real curve through a certified jet in D_ell (M65), where stage 10
+  holds: not an all-parameter route. `swarm/M40/REVIEW.md`.
 - M41 (round 8): F_p census of F_p^3 at the 11 primes 31-73 with positive controls (K54). Stopped: no hit (CLAIM);
   evidence only; on h0 = 0 stage 9 fails on what looks like a curve. `swarm/M41/REVIEW.md`.
 - M42 (round 8): generic validity by properness at a slice; weights {1..5}^5, toric (BKK), syzygy rounds. Stopped:
@@ -48,27 +48,30 @@ D_ell = {g0 s0 != 0, g0 (g0 - 4h0 + 4s0) > 0} ([[6394de0d|Scope of (AX) in Theor
   certificate (M49 OCERT), second engine for the pivot structure (M50). Outcome: generic validity PROVED
   (computer-assisted, relative to qexp and CORE10; CORE10 = the second engine's core exactly since M62). Does not give
   Z. K53, K56, K57, K58; `swarm/M46/`, `swarm/M49/`, `swarm/M50/REVIEW.md`.
-- M62 (round 9): trust base, not the statement: e50 with qexp's c-jet pivot labels plus M50's Singular elimination
-  reproduce CORE10 polynomial by polynomial (two checkers, exact); OCERT's verifier on M50's own core passes (prior
-  test) and is only a consistency check (same ideal, [[ec89daa4|M50's own core and CORE10 generate the same ideal
-  (M62)]]). Stopped: done. Scope: no new parameters. `swarm/M62/REVIEW.md`.
 - M51 (round 8): direct F4 on CORE10, charts Q = 0 / Q != 0, equation subsets, partial eliminations, sign charts; the
   referee's Newton-polytope rescaling. Stopped: gate failed: plane h0 = 3 at an F4 degree-14 wall in 3 GB; the line
   (1, -2, t) decided at two primes (CLAIM); exact identities core[14] = (2h0 - g0) core[2] etc. K63; `swarm/M51/`.
 - M56 (round 8): real-jet sign route (det S on real invariant stage-9 jets). Stopped: det S takes both signs
   (certified zeros on (h, g) = (1, 6)): dead for any sign statement; rank C = 26 at its zeros computed, not
-  certified; E_T(R) left to M65. K66.
+  certified. E_T(R): M65. K66.
 - M60 (round 8): stage 11; weighted F4 by Kummer substitution (K70); eight stage-11 plane formulations; stage 12.
   Stopped: lines `[1]` in 5-71 s (four lines, two primes, three cores; CLAIM); no plane in 3 GB (weighted degree
   17-19); stage-12 plane export > 3 GB; its structural reduction (R1)-(R3) of the Q != 0 part not reached. The
   in-plane generic line closes at the same weighted degree in 9 s: the plane's cost is the second parameter, not the
   order. K63, K70; `swarm/M60/REVIEW.md`.
+- X37 (round 8): formulation benchmarks for (ii-a) and (i). Stopped: the symbolic (i) plane unresolved locally.
+  `swarm/X37/result.md`.
+- M62 (round 9): trust base, not the statement: e50 with qexp's c-jet pivot labels plus M50's Singular elimination
+  reproduce CORE10 polynomial by polynomial (two checkers, exact); OCERT's verifier on M50's own core passes (prior
+  test) and is only a consistency check (same ideal, [[ec89daa4|M50's own core and CORE10 generate the same ideal
+  (M62)]]). Stopped: done. Scope: no new parameters. `swarm/M62/REVIEW.md`.
 - M63 (round 9): structure of stage 10 over stage 9 (ledger U1): triangular in the z-exponent, rank 7 and cokernel 5
   at every invariant stage-9 jet with h g s != 0, five explicit functionals (four with jet-independent coefficients),
-  the same pattern at stages 9 and 11; CORE10's rows identified with them. Stopped: no single function is a unit on
-  the cover (census mod 43, 47, CLAIM), so (i) is still the common-zero emptiness of five functions on X9 (K63, K71).
-  Scope: invariant jets, all parameters (exact); census at two small primes. [[f306189d|Stage-10 obstruction at
-  invariant crossing jets: five functionals (M63)]]; `swarm/M63/REVIEW.md`.
+  the same pattern at stages 9 and 11; CORE10's rows identified with them. Stopped: each of CORE10's five informative
+  stage-10 rows (F1, F2 among them) has zeros on the cover (census mod 43, 47, CLAIM), so (i) is still the
+  common-zero emptiness of five functions on X9 (K63, K71). Scope: invariant jets, all parameters (exact); census at
+  two small primes. [[f306189d|Stage-10 obstruction at invariant crossing jets: five functionals (M63)]];
+  `swarm/M63/REVIEW.md`.
 - X39 (round 9): the obstruction tower at the crossing (I1, I15): derivatives along the line (d_x) and the axis
   (d_zz), finite generation, the (T)/(F) forms of (i), a moving connection off a = 0. Stopped: the tower is explicit
   at every stage and finitely generated off h0 = s0 (exact, [[97381efd|Finite generation of the frozen obstruction
@@ -83,8 +86,6 @@ D_ell = {g0 s0 != 0, g0 (g0 - 4h0 + 4s0) > 0} ([[6394de0d|Scope of (AX) in Theor
   no symmetry and no parameter reduction (the block is inhomogeneous; the dependent direction is not a symmetry); the
   count explains which stage has excess, not the emptiness (K63, K71). Scope: invariant line system, h g s symbolic;
   dimensions on strata CLAIM (two primes). K9, K42; `swarm/M64/REVIEW.md`.
-- X37 (round 8): formulation benchmarks for (ii-a) and (i). Stopped: the symbolic (i) plane unresolved locally.
-  `swarm/X37/result.md`.
 - X38 (round 9): I4 as fixed-support certificates on the plane h0 = 3 at stage 11 (M60's core; support from a
   weighted point lift, 1206 -> 844 columns, line denominators of degree about 1590), three orders on about 1420
   vertical lines each on the cluster (X38/plane_closure, ~100 core-h), interpolation with an entry-degree bound,
@@ -107,21 +108,29 @@ D_ell = {g0 s0 != 0, g0 (g0 - 4h0 + 4s0) > 0} ([[6394de0d|Scope of (AX) in Theor
   [[13aaadad|Stage 10 excludes the real E_T jet (M65)]]), two triples of rows have certified real common zeros
   ([[d3459ac5|Real common zeros of three stage-10 rows in D_ell (M65)]]); no row or constant combination has a sign
   on a real fibre (12 points, CLAIM); the only definite form among the loci, kappa^2 + 4h^2, has no real point and no
-  known exception (heuristic). Scope: certified points and one numerical arc in D_ell; other triples and the
-  quadruple F1..F4 untested. K66; `swarm/M65/REVIEW.md`.
+  known exception (heuristic). Scope: certified points and one numerical arc in D_ell; other triples untested over R
+  (the quadruple F1..F4: M67's census). K66; `swarm/M65/REVIEW.md`.
+- M67 (round 9, census in a prior-art check; no lane): I24, the four constant-coefficient stage-10 functionals F1..F4
+  (= span of core[5], core[6], core[8], core[9]) with the stage-9 core, at every F_p-point with h0 g0 s0 != 0 (half,
+  by K55) at p = 29, 31, 37, 41, 43, 47 (85 min on 4 cores; Singular as a second engine at every triple hit).
+  Stopped: no common zero of the quadruple at any prime (331 032 points); pairs about p hits per prime, triples 12
+  isolated hits (controls). Scope: F_p-rational points only; 29 and 41 are bad primes (generic stage-9 degree 535);
+  CLAIM, evidence that (i) holds without the jet-dependent F5, no proof (proving it is the K63 elimination).
+  `swarm/M67/PRIOR_ART.md`.
 - Guard locus h0 = 0: AXh0 (M27, ran in round 7, stage 10, 65521): no answer in 22 h at 70 GB; M31 H9 (stage 9 on
   h0 = 0, 65521 only): H9i timeout at 5 h 33 min, 68 GB, the (ii-a) parts OOM-killed at 128 GB; M51's h0 = 0 core (41
-  equations in 12 unknowns): degree-12 wall at 3 GB; census only (M41). s0 = -2h0, g0 = 8h0, 16h0 + g0 = 0 are not
-  guards of CORE10 and need no run once it is decided ([[73f54d5f|(AX)(i)]]).
+  equations in 12 unknowns): degree-12 wall at 3 GB; census only (M41); M64's count: functions from stage 7, stage 9
+  empty over a generic point of the plane (CLAIM; I23). s0 = -2h0, g0 = 8h0, 16h0 + g0 = 0 are not guards of CORE10
+  and need no run once it is decided ([[73f54d5f|(AX)(i)]]).
 - Not tried: CORE10's split charts or the weighted order on the cluster; X38's certificate route at stage 10, on
-  another plane or over F_p(h0); a second exporter on X38's conic. Leads: `rounds/R9/IDEAS.md` I1 (differentiate along
-  the symmetry line; tried by X39, no smaller form), I2 (stage-10 polynomials in the stage-9 algebra; partly
-  explored), I3 (tangent cone along the symmetric family), I4 (generic fibre plus special lines; tried by X38: one
-  plane at stage 11 mod p), I25 (X38's route on further planes), I5 (stage-9 criterion with a small failure set), I6
-  (M60's (R1)-(R3)), I20 (transport on the stage-9 cover; tried by X40, no route), I26 (the prescribed contact
-  derivative with the affine source kept), I27 (closure at singular fibres), I23 (h0 = 0 through its stage-7/8
-  functions), I24 (census of triples and quadruples of the five stage-10 functions; one msolve call 0.1 s per point,
-  M65 REVIEW), I28 (collinearity on H), I29 (certified real exclusion on boxes of D_ell), I30 (isotropy of the general
+  another plane or over F_p(h0); a second exporter on X38's conic; the quadruple census at 15-25 primes (K54) or a
+  weighted-F4 line test of core[0..4] + core[5, 6, 8, 9] against the full CORE10 (M67's options, not run). Leads in
+  `rounds/R9/IDEAS.md`: tried in round 9 without a route: I1 (X39), I4 (X38: one plane at stage 11 mod p), I20 (X40),
+  I24 (M67: census, no quadruple zero); open: I2 (stage-10 polynomials in the stage-9 algebra; partly explored), I3
+  (tangent cone along the symmetric family), I5 (stage-9 criterion with a small failure set), I6 (M60's (R1)-(R3)),
+  I18 (the bigrading as elimination weights), I23 (h0 = 0 through its stage-7/8 functions), I25 (X38's route on
+  further planes), I26 (the prescribed contact derivative with the affine source kept), I27 (closure at singular
+  fibres), I28 (collinearity on H), I29 (certified real exclusion on boxes of D_ell), I30 (isotropy of the general
   family); ledger U5, U7, U9-U15 (U1 explained by M63; U3 for CORE10 and U6 by M64; U4 in part by M65).
 
 ## (AX)(ii-a) first target (no stage-10 jet with nr2 != 0), mod p and over Q
@@ -140,32 +149,28 @@ Pieces: the plane h0 g0 (8h0 + g0) != 0, the lines h0 = 0 and 8h0 + g0 = 0 (each
   (CLAIM); not an all-parameter route (K28). Its chart B (q = 0, r != 0: jets with nr2 = 0, ni2 != 0, the second
   target) is non-empty at stage 9 on a curve E_q (degree 336 on g0 = 6) and empty at stage 10 on the 8 lines tested
   (two primes, CLAIM; M40 REVIEW verdict 6, Errors 1-2).
-- M41 (round 8): census of F_p^2 at 25 primes and of four lines at 32 primes (nr2, ni2 in the radical everywhere;
-  CLAIM). CEN3 on h0 = 0 over the closure (chart u = g0^2): stage-9 eliminant of degree 1316, stage 10 with it appended
-  `[1]` at 65521, 32003 and 65519 (CEN3q, round 9), two engines sharing the eliminant (CLAIM, `swarm/M52/REVIEW.md`
-  verdict 12 and Addendum 2026-11-21). Completeness (CEN3c): the eliminant's F_p-roots are exactly the census hits at
-  229 and 251, none at the control 223; degree 1316 at six primes. The second engine's g0 conversion (`u2g0.py`) is
-  in git and correct (M52 REVIEW, Addendum 2026-11-21, A7).
-  On h0 = 0 stage 9 fails at finitely many g0 (CEN4: hits at 8 of 15 primes 211-283, +- pairs), all unit at stage 10
-  (K7). K54, K55; `swarm/M41/REVIEW.md`.
+- M41 (round 8; CEN3 completed in round 9): census of F_p^2 at 25 primes and of four lines at 32 primes (nr2, ni2 in
+  the radical everywhere; CLAIM). On h0 = 0 stage 9 fails at finitely many g0 (CEN4: hits at 8 of 15 primes 211-283,
+  +- pairs; CEN3: an eliminant of degree 1316 in u = g0^2 at six primes, whose F_p-roots are exactly the census hits
+  at 229 and 251), and stage 10 with it appended is `[1]` at 65521, 32003 and 65519 in two engines sharing the
+  eliminant (CLAIM, `swarm/M52/REVIEW.md` verdict 12 and Addendum 2026-11-21). K7, K54, K55; `swarm/M41/REVIEW.md`.
 - X37 (round 8): chart split on the non-zero normal coordinate (K43). The first chart (r2 != 0) did not decide g0 = 6
-  locally at stage 10 or 11; it decided 8h0 + g0 = 0 at stage 11 in 125 s (CLAIM, two primes), and (run by the
-  referee of M52) at stage 10 in 662-771 s / 3.2 GB at 65521 and 65519, and the point (0, 6)
-  in 0.57 s; AX11R (plane, stage 11, 65521 only): no answer in 23 h at 130 GB (F4 degree 18, then falling back). The
-  referee's probe of the first chart on h0 = 0 at stage 10: no answer in 480 s locally (F4 degree 13).
-  `swarm/X37/REVIEW.md`.
+  locally at stage 10 or 11; it decided 8h0 + g0 = 0 at stage 11 in 125 s and at stage 10 in 662-771 s / 3.2 GB (65521
+  and 65519, CLAIM), and the point (0, 6) in 0.57 s; AX11R (plane, stage 11, 65521 only): no answer in 23 h at
+  130 GB (F4 degree 18, then falling back). The referee's probe of the first chart on h0 = 0 at stage 10: no answer in
+  480 s locally (F4 degree 13). `swarm/X37/REVIEW.md`.
 - M52 (round 8, ended 20 Nov): split symbolic core (s0 = 0; top-down elimination over Q, pivot factors h0, g0,
   8h0 + g0; a6 row dropped, a4, a5 eliminated, ratio; charts on L: B = {L = 0}, AN = {L != 0}). Outcome: chart B
   `[1]` on the whole plane at 65521 and 65519 (5-8 h, 84 GB); the first target on h0 = 1 at both primes (chart AN
   629-796 s, 8.6 GB); all CLAIM, refereed. Stopped: the plane chart AN, no answer at 65521 (84000 s cap, 75 GB, F4
   degree 17, 63k pairs pending, about 1.3 of 32 cores busy), cancelled at 65519; locally (3 GB) no chart AN line and
   not the plane chart B. Scope: stage 10, this formulation, msolve 0.11 DRL. Row subsets chosen at points: K19 (5).
-  Untried: `rounds/R9/IDEAS.md` I11 (chart AN over F_p(h0, g0)), I12 (weighted F4). `swarm/M52/result.md`,
-  `REVIEW.md`.
+  Next: `rounds/R9/IDEAS.md` I12 (weighted F4; M61, below), I11 (chart AN over F_p(h0, g0); untried).
+  `swarm/M52/result.md`, `REVIEW.md`.
 - M63 (round 9): at s0 = 0 the five coefficient functionals [x z^5], [x y z^4], [x^3 z^3], [x y^2 z^3],
   [x^3 y z^2] + [x y^3 z^2] of Phi_6 are necessary at every invariant stage-9 jet (exact); with V9 they form a necessary
-  subsystem without M52's row c17 and nr2-pivots (cost not measured: `rounds/R9/IDEAS.md` I17); M52's N17 is
-  Omega_0 / nr2 on V9 (CLAIM, two fibres on h0 = 1). Stopped: exploration lane, no decision. `swarm/M63/REVIEW.md`.
+  subsystem without M52's row c17 and nr2-pivots (cost not measured: `rounds/R9/IDEAS.md` I17). Stopped:
+  exploration lane, no decision. `swarm/M63/REVIEW.md`.
 - M64 (round 9): the first target at s0 = 0 in M31's export by M43's rule: unit pivots 1, 1, 4, 3, 3, the first
   function already at stage 8 (exact count), 338 jets with nr2 != 0 at stage 9 (CLAIM, two primes); 8h0 + g0 and
   16h0 + g0 are forced only by the single rows of stages 5-6, so the guard line 8h0 + g0 = 0 is a pivot artefact
@@ -173,9 +178,15 @@ Pieces: the plane h0 g0 (8h0 + g0) != 0, the lines h0 = 0 and 8h0 + g0 = 0 (each
   9-10, CLAIM two primes); M52's N17 is Omega_0 modulo the stage-5 condition, exactly, for all (h0, g0) off
   8h0 + g0 = 0 ([[c6e4bc52|CORE10's and M52's stage-10 rows as jet functionals (M63)]]). M52's L is not explained.
   Stopped: exploration lane, no decision. `swarm/M64/REVIEW.md` verdicts 6-8.
+- M61 (round 9; paused, unrefereed): I12, weighted F4 (K70; unknown weights (2,4,1,1,2) and twice that, which was
+  2x faster on generic lines) on M52's chart AN. Local: chart AN `[1]` on h0 = 1 (110 s / 0.9 GB, where DRL took
+  629-796 s / 8.6 GB on 32 cores), on g0 = 6 (with chart B: the first target on g0 = 6 at both primes, one engine; X37's
+  chart and pcross as second formulations gave no answer within 6 GB) and on two generic lines (279-285 s, 1.9 GB);
+  the plane locally no answer in 30 min at 6 GB, growing at about half DRL's rate. Pending: the plane on the cluster
+  (M61/IIA10W). Scope: stage 10, 65521 and 65519, CLAIM (job logs and the lane's reading only). `swarm/M61/result.md`.
 - Over Q: nothing yet. Plan (R8 RESULTS Sec. 6): K67 on M52's charts B and AN (measure D first); K65 on h0 = 0 and
   8h0 + g0 = 0. 65519 is the second prime of every decided piece (h0 = 0 also at 32003, 8h0 + g0 = 0 also at 32009).
-  Follow-up: R9 `LANES.md` A1, A4.
+  Follow-up: R9 `LANES.md` A1, B2.
 
 ## (AX0)(i), simple zero of W at the crossing, stage 10, all (h, s, g_1)
 
@@ -228,7 +239,6 @@ jet (referee_round3 M37 (c)). For arcs only curves of jets with strain must be e
   (A*_9) false. referee_round3 M37.
 - TS10e (both primes), TS9e (round 7, 2-parameter slices meeting Y', plain msolve): no answer in 22 h at 149-261 GB;
   TS10h, BS10 cancelled 19 Nov. R8 JOBS.
-- Not tried: M60's weighted F4 (K70) on these slices, locally first.
 - M66 (round 9, exploration): the stage-10 structure at general axis jets: the invariant obstruction with complex
   constants (pivots W0, sigma, eta, sigma eta; 14 functionals; stage L+1 = the xi-prolongation of stage L;
   [[c437be02|General re-centring identity at axis-type jets (M66)]], [[eed8cb38|Stage-10 obstruction at general
@@ -238,6 +248,7 @@ jet (referee_round3 M37 (c)). For arcs only curves of jets with strain must be e
   2 of M36's 21 samples connect to H. Stopped: no reduction of (AXG'_10) to a small statement, no sign (odd
   functionals change sign under the half-turn); the non-invariant real components have no exact or certified
   description. Scope: W0 sigma eta != 0, strata at points. `swarm/M66/result.md`, `swarm/M66/REVIEW.md`.
+- Not tried: M60's weighted F4 (K70) on these slices, locally first.
 - Leads: `rounds/R9/IDEAS.md` I31 (certify the pitchfork; Y' from H), I32 (certified boxes of Y' with the odd weight),
   I33 (the odd constant-coefficient towers as a filter); guards W0, u11^2 + s2^2, P^2 + h^2 for any exact run.
 

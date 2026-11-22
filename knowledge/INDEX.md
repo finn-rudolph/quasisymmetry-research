@@ -1,4 +1,4 @@
-Last updated 2026-11-22 02:45 by the referee of M66 (Claude Opus 5.5)
+Last updated 2026-11-22 09:20 by the round-9 knowledge review (Claude Opus 5.5)
 
 # Knowledge base: index (read by every agent at start)
 
@@ -63,8 +63,10 @@ superseded them, the commit that still holds the text); every index line states 
   only if they split on the same factor: a chart rebuilt at a point or on a line can pick another factor by its size
   rule (M52's `chart.py --spec`); specialise the symbolic charts (`--at`) and compare the printed factors. K64, K19,
   K58, K59.
-- Evidence that git ignores: `*.out` and `*.log` are git-ignored and `git add <dir>` skips them silently. Cited
-  evidence goes to `.txt` or is force-added; referees check cited files with `git ls-files`. K69.
+- Evidence that git ignores: `*.out`, `*.log` (and `*.pkl` under `swarm/`) are git-ignored and `git add <dir>` skips
+  them silently. Cited evidence goes to `.txt` or is force-added; what a cited run reads (inputs, cluster helpers) must
+  be in git too, or, over 2 MB, regenerable from git with a recorded sha256; referees check cited files with
+  `git ls-files`. K69.
 - Cluster jobs: "COMPLETED" can hold empty answers (internal timeouts, drivers that go on after an OOM, a wrapper that
   swallows the exit status); check a driver's target list against the statement; a job chained with `afterany` on a
   check also runs when the check failed (test for "CHECK OK"). `swarm/sw run` sets a HARD memory limit that a script
@@ -84,7 +86,9 @@ superseded them, the commit that still holds the text); every index line states 
   3e100); rounded arb midpoints broke rank identities; a pseudo-arclength tracker jumped sheets near folds; a stall or
   a least-squares "floor" read as an obstruction was withdrawn about ten times (check the Jacobian spectrum,
   calibrate); Python's max() and < do not order arb balls; a Jacobian error shows as linear Newton convergence and a
-  failing Krawczyk at a correct zero (test J against central differences). Only certificates count. K46, K24.
+  failing Krawczyk at a correct zero (test J against central differences); a point certified at the midpoint
+  parameters says nothing for the rest of the parameter ball (put the parameters in the box). Only certificates
+  count. K46, K24.
 
 ## Mathematics (`mathematics.md`)
 
@@ -98,9 +102,9 @@ superseded them, the commit that still holds the text); every index line states 
   M37; proved, computer-assisted): plan stage >= 10, and brief (AXG'_10) for Theorem G (no invariant jet in its
   scope, so not (AX)(i)), not (AXG_10); G* with an odd weight avoids (AX)(i) too; for arcs only curves matter.
 - K6 [AX] Lemma F: the crossing of axis and symmetry line turns line statements into ONE pointwise statement
-  (stellarator-symmetric; W-zeros of order <= 5; with pressure (i), (ii-a) at stage 11); Theorem 1 needs it only on
-  the jets of the analytic solution: any finite stage per part and point serves, or the analytic version (X40 REVIEW),
-  and only where the flux Hessian at the crossing is definite: (i) on D_ell, (ii) on g (g - 4h) > 0 (M65 REVIEW).
+  (stellarator-symmetric; W-zeros of order <= 5; with pressure (i), (ii-a) at stage 11); Theorem 1 needs it at some
+  finite stage per part and parameter point (or the analytic version of all of (AX); X40) and only where the flux
+  Hessian at the crossing is definite: (i) on D_ell, (ii) on g (g - 4h) > 0 (M65).
 - K7 [AX] Stage-L statements fail at exceptional parameters (finite sets, curves, almost a line with pressure) where
   stage L+1 holds everywhere tested: plan L+1 (mod p; pattern heuristic; an expected-dimension count says why stage
   10 is the first with excess, not why it is empty, M64).
@@ -127,14 +131,15 @@ superseded them, the commit that still holds the text); every index line states 
   point (r^5, ACCEPTED); other bases, finite c_a open.
 - K63 [AX][GB] (AX)(i): no plane fits in 3 GB in any direct-F4 form tried (charts, subsets, rescaling, stage 11,
   weighted); lines are cheap; the cost is the second parameter. Do not brief a cluster run of the full system or of a
-  plane calibration (M51's referee). CORE10's split charts not tried on the cluster; (ii-a)'s split core closed its
-  special chart, not its generic one (K18). One plane (h0 = 3, stage 11) was decided mod p by certificates (K67, X38).
+  plane calibration (M51's referee); the named calibration (M48's chart AN) timed out, so direct DRL F4 for (i) is
+  closed. CORE10's split charts and the weighted order not tried on the cluster; (ii-a)'s split core closed only its
+  special chart (K18). One plane (h0 = 3, stage 11) was decided mod p by certificates (K67, X38).
 - K66 [AX][real] (AX)(i) over R: no real mechanism inside D_ell: det S changes sign, E_T(R) is not empty, two triples
   of stage-10 rows vanish at real points (certified); reality enters Theorem 1 only through the scope D_ell.
-- K71 [AX] The invariant stage-10 obstruction is five explicit functions on the stage-9 cover (M63), the whole tower is
-  explicit at every stage and finitely generated off h = s (X39; exact, h g != 0); none is a unit, generator counts
-  bound no deciding stage; off the crossing every smooth sheet continues and the image jump persists on an actual arc
-  (X40); at general axis jets the same with complex constants (M66): meaning and counts, no route to (i).
+- K71 [AX] Stage 10 of (AX)(i) is five explicit functions on the stage-9 cover (M63), explicit at every stage (X39) and
+  at general axis jets with complex constants (M66; exact); no single row is a unit, frozen lifts and generator
+  counts bound no deciding stage (X39), closure off the crossing excludes nothing (X40), odd functionals carry no sign
+  (M66): use it for meaning, subsystems and counts, not as a route to (i).
 
 ## Methods and tools (`methods.md`)
 
@@ -159,9 +164,10 @@ superseded them, the commit that still holds the text); every index line states 
 - K26 [num] A truncated jet looks non-symmetric until about the 10-jet at generic symmetric seeds (pitfalls above).
 - K27 [Q5] Level-L conditions on Z_(L-1) are Taylor coefficients of one function, linear in the strain (vacuum M18,
   MHS M19; proved).
-- K28 [AX] Re-centring along the axis: a stage-9 test for (i) and the nr2-half of (ii-a) (M40 Thm 2), seconds per
-  slice; fails at exceptional parameters: a filter, not an all-parameter route. With the whole re-centring vector it
-  is the next stage itself, at every axis-type jet and stage (M63 invariant, M66 general; proved).
+- K28 [AX] Re-centring: with the whole re-centring vector xi, stage L+1 is stage L prolonged along xi at every
+  axis-type jet and stage (M63 invariant, M66 general; proved). M40's second-jet test (v in Pi) for (i) and the
+  nr2-half of (ii-a) takes seconds per slice but fails at exceptional parameters (over R on a real curve, M65): a
+  filter, not an all-parameter route.
 - K29 [engine] Cross-check exporters by F_p spans per stage at random parameters, not by an expected linear ideal at
   a point (referee findings, M31, M34).
 - K30 [num] The surface-free test T is a necessary filter for fields without flux label; never minimise it (L1, L4).
@@ -181,7 +187,8 @@ superseded them, the commit that still holds the text); every index line states 
 - K45 [AX] A solution "point" of a reduced jet model can be an affine family (pitfalls above); at invariant stage 9:
   four level-8 directions of ker T_9 and one level-7 direction (M63, exact).
 - K46 [num][real] Real invariant stage-9 jets: exact Q-models at multiprecision points, Krawczyk at 2000 bits (M56);
-  a second model by a parametric Krawczyk with exact invariants matched (M65).
+  a second model by a parametric Krawczyk (parameters in the box, not at the midpoint) with exact invariants matched
+  (M65).
 - K47 [num] A large root is not an escaping root: follow one root across >= 3 eps (M42, M43, M46).
 - K49 [num] Periodic linear problems: monodromy of the index-reduced ODE; find the codimension of kernels (M45).
 - K53 [AX][cert] Escape to a boundary point uniformly in p by one embedded length L(p) >= L(p0); no weights; cleared
@@ -223,9 +230,11 @@ superseded them, the commit that still holds the text); every index line states 
 - K37 [cluster] Lane-written job wrappers: test on a tiny input, read every target's output (pitfalls above).
 - K57 [engine][review] A rerun is not a second engine: independent exporter and elimination; give the second the
   first's pivot labels and compare polynomial by polynomial (exact; M62), else at the ideal level (pitfalls above).
-- K68 [brief] Round 8: all 18 prior-art checks changed their brief, 5 briefs repeated earlier attempts: let a check
-  measure the first test; read `attempts.md` before drafting.
-- K69 [git] Evidence that git ignores is not in the record (pitfalls above).
+- K68 [brief] Round 8: all 18 prior-art checks changed their brief, 5 briefs repeated earlier attempts; round 9: none
+  repeated, 4 of 9 carried a wrong premise: let a check measure the first test, read `attempts.md` before drafting,
+  and source every premise a brief states as fact.
+- K69 [git] Evidence that git ignores is not in the record, nor are the inputs and helpers of a cited run (pitfalls
+  above).
 
 ## Archived and merged numbers
 
