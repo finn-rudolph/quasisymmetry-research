@@ -1,4 +1,4 @@
-Last updated 2026-11-22 01:23 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-22 02:18 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -22,7 +22,7 @@ full `render`); lessons: `knowledge/INDEX.md`; round 8's record: `rounds/R8/RESU
 
 - The user is asleep (since about 00:50); the orchestrator decides lane 1 itself (delegated); lane 3 waits for M61's
   answer and the user; lane 2 held. Report a short summary when the user is back.
-- Running: M66 (I16, the obstruction at general axis-type jets; Fable max, cores 8-11; launched 00:46). M65
+- M66 (I16) ended 02:18; its referee (Opus xhigh, cores 8-11) running; then review the diff and commit. M65
   refereed and committed (b5e3d25): scope D_ell ACCEPTED; (R) refuted over R.
 - Lane 1 (delegated) decided 01:23: the quadruple question (I24) is open; M65's referee judged it "worth a census, not a
   lane". A brief agent for M67 (Opus xhigh, cores 12-15) runs the census at p = 31 (and 37/41) as its first test;
