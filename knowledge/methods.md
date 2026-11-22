@@ -1,4 +1,4 @@
-Last updated 2026-11-22 01:21 by the referee of M65 (Claude Opus 5.5)
+Last updated 2026-11-22 02:45 by the referee of M66 (Claude Opus 5.5)
 
 # Knowledge base: methods and tools
 
@@ -169,19 +169,21 @@ header. msolve usage: `rules/LANE.md`; cluster operations: `rules/CLUSTER.md`; l
   second-jet velocity (q + 4hs, -q + (g - 4h)s) must lie in Pi(y) = (dP, du11)(odd tangent space) (M40 Theorem 2).
   It decides a slice in seconds. Like any stage-L statement, it fails at exceptional parameters where stage L+1 still
   holds (K7). Use it as a pointwise filter or a support reduction, not as an all-parameter route. With the whole
-  re-centring vector xi(y) the test is stage 10 itself at invariant crossing jets: the nine invariant stage-10
-  conditions with z are M(y) xi(y), the three without z never obstruct ([[d23b8cb5|Invariant stage 10 is the
-  re-centring condition (M63)]]); v in Pi keeps only the second-jet part (two of the five obstruction dimensions),
-  which is why it can fail where stage 10 holds.
+  re-centring vector xi(y) the test is the next stage itself, at every axis-type jet and every stage: the conditions
+  of stage L+1 with z are D Phi_(L-4)(y)[xi(y)], those without z never obstruct ([[c437be02|General re-centring
+  identity at axis-type jets (M66)]]; at invariant crossing jets the nine with z are M(y) xi(y), [[d23b8cb5|Invariant
+  stage 10 is the re-centring condition (M63)]]). So stage L+1 is the prolongation of stage L along xi, and M37's
+  tangency tower (T.2, T.4) with the whole xi is the stage tower. v in Pi keeps only the second-jet part (two of the
+  five obstruction dimensions at invariant jets), which is why it can fail where stage 10 holds.
 - Scope: M40: (R) holds with every jet transversally rigid on 20 slices (two primes). (R_B) fails at stage 9 on a curve
   E_q (degree 336 on g0 = 6; two primes, two engines); (R_A) fails at (1,3,39) mod 53 (one small prime). Stage 10
   holds at every failure tested. Over R: real transversal rigidity is false, (R_A) open (K66). The equivalence with
-  xi(y) is proved for invariant jets at the crossing (stage 10, all parameters); at general jets re-centring along
-  e_z sees 21 of the 28 stage-10 conditions and the other 7 were not examined.
-- Evidence: proved (implications; M32, M37, M40 refereed; the equivalence: M63 REVIEW verdicts 1-2); CLAIM mod p
-  (rest). Source: M32, M37, M40 `theorem.md`, `swarm/M40/REVIEW.md`, `swarm/M63/REVIEW.md`;
-  added 2026-11-18 (rounds 1-7), updated 2026-11-19 by the referee of M40; rewritten 2026-11-20 by the round-8
-  knowledge review and 2026-11-21 by the referee of M63
+  xi(y) is proved at every axis-type jet (any second jet, every stage; M66), where the 7 z-free conditions of stage
+  10 never obstruct.
+- Evidence: proved (implications; M32, M37, M40 refereed; the equivalence: M63 REVIEW verdicts 1-2, M66 REVIEW
+  verdicts 1-2); CLAIM mod p (rest). Source: M32, M37, M40 `theorem.md`, `swarm/M40/REVIEW.md`, `swarm/M63/REVIEW.md`,
+  `swarm/M66/REVIEW.md`; added 2026-11-18 (rounds 1-7), updated 2026-11-19 by the referee of M40; rewritten
+  2026-11-20 by the round-8 knowledge review, 2026-11-21 by the referee of M63 and 2026-11-22 by the referee of M66
 
 ### K27. Stage conditions as Taylor coefficients of one function
 - Lesson: On Z_{L-1} the genuine level-L conditions are the degree-(L-4) Taylor coefficients of one explicit function
@@ -558,11 +560,19 @@ header. msolve usage: `rules/LANE.md`; cluster operations: `rules/CLUSTER.md`; l
   coefficients from random starts, separate components by local nullity and the rank of the projection to the
   parameters, then certify a point by interval Newton / Krawczyk (Arb, mpmath). This gave a rigorous counterexample in
   one lane session where Gröbner bases were out of reach. Certificates prove one point or exclude one box, never a
-  branch; full-row contraction fails where the Jacobian is rank-deficient at every zero.
-- Scope: M36 (706 unknowns, 765 equations); X3, X12, X1, X14, M18, X27, X31 certificates. Homotopy continuation was
-  incomplete (M31: 396 of 535 points).
+  branch; full-row contraction fails where the Jacobian is rank-deficient at every zero. A certified stage-L point is
+  certified not to extend to stage L+1 in seconds when part of the obstruction is constant on its fibre: at general
+  axis-type jets the coefficients of Phi_6 with z^>=4 do not move along the 23-dimensional stage-9 fibre, so an arb
+  enclosure on the Krawczyk box plus a rank certificate of the level 7-9 block on the box suffices
+  (`swarm/M66/c2_cert10.py`, 12 s). Pitfall: build that block at an exact solution of levels <= 4 next to the stored
+  point; at the stored decimals (not a jet) its kernel is 21, not 23.
+- Scope: M36 (706 unknowns, 765 equations); X3, X12, X1, X14, M18, X27, X31 certificates; M66 (non-extension of
+  M36's two certified jets, [[cdb49a21|The 6-jets of M36's certified real stage-9 jets do not extend to stage 10
+  (M66)]]). Homotopy continuation was incomplete (M31: 396 of 535 points); float64 continuation on Y' stalls at folds
+  and near H (M66).
 - Evidence: proved (computer-assisted, refereed). Source: M36 `cert9.py`, `jetsys.py`; X3 `certify9.py`; X12, X14, M18;
-  added 2026-11-18 (extraction from rounds 1-7)
+  `swarm/M66/REVIEW.md` (verdict 6); added 2026-11-18 (extraction from rounds 1-7); rewritten 2026-11-22 by the
+  referee of M66
 
 ### K46. Real invariant jets of high stage need exact or multiprecision arithmetic
 - Lesson: The real invariant stage-9 jets of (AX)(i) are very badly scaled: the largest Taylor coefficient ranges from

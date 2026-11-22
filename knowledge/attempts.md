@@ -1,4 +1,4 @@
-Last updated 2026-11-22 01:21 by the referee of M65 (Claude Opus 5.5)
+Last updated 2026-11-22 02:45 by the referee of M66 (Claude Opus 5.5)
 
 # Knowledge base: ledger of attempts per open statement
 
@@ -213,10 +213,13 @@ Statement: [[5120c321|(AX_p)]]; [[190c9e49|Theorem A_p]] needs it; it contains v
   on the h^-line, CLAIM, one prime). `swarm/M47/`; `rounds/R8/cluster_out/M47_*`.
 - Not covered at all: W = 0 crossings and C(p_axis) = 0 with pressure. Over Q: nothing.
 
-## (AXG_10) / (A*_10): axis points without stellarator symmetry, stage 10
+## (AXG'_10), (AXG_10), (A*_10): axis points without stellarator symmetry, stage 10
 
-Statement: [[2d14d9a0|(AXG_10)]], [[d9e8e3c6|Theorem G*]] ([[2a32ce71|(A*_L)]]); (A*_10)'s invariant part is
-(AX)(i).
+Statement: Theorem G needs [[1da07e86|(AXG'_L)]] (jets with strain and (P, u11) != 0), whose scope contains no
+half-turn-invariant jet, so it does not contain (AX)(i) (M32 Remark 2); [[2d14d9a0|(AXG_10)]] is (AX)(i) plus the
+non-invariant jets with P = u11 = 0 plus (AXG'_10) (M66 REVIEW verdict 12). [[d9e8e3c6|Theorem G*]] with weight 1
+needs [[2a32ce71|(A*_L)]], whose invariant part is (AX)(i); with an odd weight its hypothesis (A^a_L) has no invariant
+jet (referee_round3 M37 (c)). For arcs only curves of jets with strain must be excluded (M37 T.2; M66 Prop. Z). K5.
 
 - M32 (round 7): Theorem G from (AXG'_L); slices G9c-e `[1]` at stage 9 (fixed rational second jets). Missed Y' (K20).
 - M36 (round 7): (AXG'_9) FALSE (certified real stage-9 jets with strain, a real 3-fold Y'); none of 186 sampled real
@@ -226,6 +229,17 @@ Statement: [[2d14d9a0|(AXG_10)]], [[d9e8e3c6|Theorem G*]] ([[2a32ce71|(A*_L)]]);
 - TS10e (both primes), TS9e (round 7, 2-parameter slices meeting Y', plain msolve): no answer in 22 h at 149-261 GB;
   TS10h, BS10 cancelled 19 Nov. R8 JOBS.
 - Not tried: M60's weighted F4 (K70) on these slices, locally first.
+- M66 (round 9, exploration): the stage-10 structure at general axis jets: the invariant obstruction with complex
+  constants (pivots W0, sigma, eta, sigma eta; 14 functionals; stage L+1 = the xi-prolongation of stage L;
+  [[c437be02|General re-centring identity at axis-type jets (M66)]], [[eed8cb38|Stage-10 obstruction at general
+  axis-type jets: nine directions, complex pivots, 14 functionals (M66)]]); exact non-extension at M36's two certified
+  jets ([[cdb49a21|The 6-jets of M36's certified real stage-9 jets do not extend to stage 10 (M66)]]); float: every
+  graded piece fails at 25 non-invariant jets, Y'-type branches leave the invariant family at three real points of H,
+  2 of M36's 21 samples connect to H. Stopped: no reduction of (AXG'_10) to a small statement, no sign (odd
+  functionals change sign under the half-turn); the non-invariant real components have no exact or certified
+  description. Scope: W0 sigma eta != 0, strata at points. `swarm/M66/result.md`, `swarm/M66/REVIEW.md`.
+- Leads: `rounds/R9/IDEAS.md` I31 (certify the pitchfork; Y' from H), I32 (certified boxes of Y' with the odd weight),
+  I33 (the odd constant-coefficient towers as a filter); guards W0, u11^2 + s2^2, P^2 + h^2 for any exact run.
 
 ## Q5: the general case far from symmetry (a real stage-10 jet with strain at a point of U)
 

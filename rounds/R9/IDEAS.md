@@ -1,4 +1,4 @@
-Last updated 2026-11-22 01:21 by the referee of M65 (Claude Opus 5.5)
+Last updated 2026-11-22 02:46 by the referee of M66 (Claude Opus 5.5)
 
 # Round 9: ideas and unexplained regularities
 
@@ -132,8 +132,14 @@ had no IDEAS.md: ideas it raised and did not follow up, and observations it coul
   the structure to (AXG_10) / (A*_10) and to the pressure statements at stage 11.
 - First test: drop the parity restriction in `swarm/M63/review/ref_engine.py` (exact, seconds) and compute the rank
   of the 9 fibre directions on the 21 z-rows; compare with M36's general jets or the odd rows of M40's engine.
-- State: open. M64's bookkeeping (heuristic) predicts 3 new functions at stage 8 and 8 at stage 9 and reproduces M36's
-  3-folds (14 - 11 = 3); untested (`swarm/M64/result.md` Sec. 6.2).
+- State: tried by M66: worked for the structure, no decision. The count holds (9 fibre directions, rank 7, cokernel
+  3, 8, 14, 21 at stages 8-11; 5 + 9 at invariant jets), and the obstruction is named: the invariant one with complex
+  constants (pivots W0, strain sigma, Hess_perp chi eta, sigma eta; 14 functionals at stage 10), stage L+1 is the
+  xi-prolongation of stage L at every axis-type jet ([[c437be02|General re-centring identity at axis-type jets (M66)]],
+  [[eed8cb38|Stage-10 obstruction at general axis-type jets: nine directions, complex pivots, 14 functionals
+  (M66)]]). On Y' only pointwise: [[cdb49a21|The 6-jets of M36's certified real stage-9 jets do not extend to stage 10
+  (M66)]]. The premise "(AXG_10) carries the structure to Theorem G" was mis-posed: Theorem G needs (AXG'_10), which
+  has no invariant jet (K5). Details: `swarm/M66/result.md`, `swarm/M66/REVIEW.md` verdicts 1-6, 12.
 
 ### I17. (ii-a) without the row c17 and without nr2-pivots (source: `swarm/M63/result.md` Sec. 7, 10, I-c)
 
@@ -211,9 +217,11 @@ had no IDEAS.md: ideas it raised and did not follow up, and observations it coul
   (triple: O(1) hits), + core[9] at triple hits (quadruple F1..F4). Measured: 0.1 s per msolve call; about 30 min on
   four cores at p = 31 (`swarm/M65/review/ref_i24_timing.txt`). M63's random-point `e6_census.py` cannot see
   triples (isolated parameter points).
-- State: open. M65: the certified real triple (core[8], core[6], core[5]) is three independent members of
-  span(F1..F4) (M63 REVIEW verdict 9, CLAIM); the fourth (core[9]) is non-zero there. The quadruple lies in the triple set
-  (finite by the count); untested (`swarm/M65/REVIEW.md`, last section).
+- State: tried by M67's prior-art check (census): worked as evidence. Exhaustive over F_p^3 (h g s != 0, half by K55) at
+  p = 29, 31, 37, 41, 43, 47: pairs (control) 208 hits, triples 4 + 8 isolated hits, the quadruple core[5, 6, 8, 9]
+  (= span F1..F4) no hit among 331 032 points: no curve, no recurring points (CLAIM; evidence that (i) holds without
+  the jet-dependent F5, never a proof; 29 and 41 are bad primes of CORE10's stage-9 core). No lane: proving emptiness
+  is the K63 elimination. Details `swarm/M67/PRIOR_ART.md`, `swarm/M67/prior/summary.txt`.
 
 ### I25. X38's plane route on further planes, at stage 10, or over F_p(h0) (source: `swarm/X38/REVIEW.md`, Open ends)
 
@@ -280,6 +288,41 @@ had no IDEAS.md: ideas it raised and did not follow up, and observations it coul
   second conformal structure on the normal plane; whether the cover or the five functions simplify in that frame.
 - First test: the degeneracy loci of M36's Y' (pivots of its square matrix M(e)) listed and tested for definite forms
   (hand plus one mod-p rank computation; an hour).
+- State: tried by M66: partly. The pivots of the general obstruction are W0 and the complex numbers sigma = u11 + i s2,
+  eta = -P + i h and sigma eta (exact); over C the structure degenerates on the cones u11^2 + s2^2 = 0, P^2 + h^2 = 0
+  (guards for exact runs), over R only on S = 0, eta = 0, W0 = 0. Y'-type branches leave the invariant family at three
+  real points of H (hyperbolic and elliptic) and 2 of M36's 21 samples of Y' connect to H (numerical, float64); the
+  other 15 stop at folds, so "Y'(R) is only the pitchfork branch" is undecided (I31). N4 not tried.
+  `swarm/M66/result.md` Sec. 3, 5; `swarm/M66/REVIEW.md` verdicts 3, 9-11.
+
+### I31. Y' from H, exactly: certify the pitchfork (source: `swarm/M66/result.md` Sec. 5.2-5.3, 9 J7; `swarm/M66/REVIEW.md` verdicts 9-10)
+
+- Idea: if the real non-invariant stage-9 components are the symmetry-breaking branch of the invariant family along
+  H = {det M = 0}, their germ along H is computable in the exact invariant model (the kernel field n(e) from M(e),
+  then the second-order coefficients of the Lyapunov-Schmidt equation), and (AXG'_10) near H becomes a statement on H.
+- First test: Krawczyk on the bordered system at one of M66's three real points of H (or M56's certified ones), then
+  a Newton-Kantorovich ball for a branch jet at small t; multiprecision continuation from M36's two certified jets to
+  H (float64 stalls at folds, `b4_curve.py`). Hours.
+- State: open.
+
+### I32. Certified exclusion on boxes of Y' with the odd weight (source: `swarm/M66/result.md` Sec. 4.2, 6.3, 9 J2, J5; `swarm/M66/REVIEW.md` verdicts 6, 12)
+
+- Idea: `c2_cert10.py`'s method (rank of the fibre block on a box plus a fibre-constant coefficient of Phi_6)
+  excludes stage-10 extension on boxes of real stage-9 jets; with the odd weight exp(a x~) of Theorem G* the set to
+  exclude is the 2-fold {A_a = 0} of Y', a free parameter a to choose, and no invariant jet is in scope.
+- First test: a box around one of M36's certified jets (parametric Krawczyk over a small range of the frozen
+  coordinates, then the six z^>=4 coefficients over the box); time per box. An hour.
+- State: open. Evidence only: boxes never reach the boundary or infinity, and completeness of the real components is
+  open (I31).
+
+### I33. The odd constant-coefficient towers as a filter (source: `swarm/M66/result.md` Sec. 2.5, 9 J3)
+
+- Idea: the coefficients [z^c] Phi_c (the axis derivatives of the stage-4 condition) and the other z^>=4 coefficients
+  of Phi_6 annihilate the fibre at general axis jets without any pivot: six polynomial functions of the jet that every
+  non-invariant stage-10 jet satisfies (three at stage 9, one at stage 8). A cheap necessary subsystem for unreduced
+  certified numerics or a filter after a solve; an F4 formulation is the analogue of I17.
+- First test: evaluate them on M36's samples and on the branch jets of I31 (done for [z^6] at 25 jets, M66 Sec. 4.1);
+  then one F4 run of these six with stage 9 on a 2-parameter slice meeting Y', locally first (K70).
 - State: open.
 
 ## Unexplained regularities (ledger)
@@ -397,7 +440,11 @@ had no IDEAS.md: ideas it raised and did not follow up, and observations it coul
   [[eaaacfba|Fibre image at invariant crossing jets, every stage L >= 9 (X39)]]); a hand derivation and the meaning of
   F8 are still missing. Tried by M64: no hand derivation; the line rows confirm (8/3) h s at stages 7-11 (exact);
   readings (heuristic): h s as h times d_y u_x on the symmetry line, F8 as the remnant for s != 0 of the symmetric
-  family's free function a(X), not a symmetry (`swarm/M64/REVIEW.md` verdicts 3, 10).
+  family's free function a(X), not a symmetry (`swarm/M64/REVIEW.md` verdicts 3, 10). M66 (exact at stages 9-11,
+  general axis jets): the factors 2(h+2s), 12(h+2s) are the invariant trace of one shear Z -> Z - 2 Re(conj(lambda)
+  zeta), lambda = eta + 2 sigma (lambda = i (h + 2s) on invariant jets), and F8 is the invariant member of the
+  invisible pair G(nu c) - SH(sigma c); 8/3 h s is the trace of (8/3) Re(-i sigma eta ...). Why the shear vector is
+  lambda: U17 (`swarm/M66/REVIEW.md` verdicts 3, 5).
 
 ### U8. Many degenerate stage-9 fibres at small primes (source: `swarm/M63/result.md` Sec. 8; `swarm/M63/runs/e6_census_p43.txt`)
 
@@ -415,7 +462,9 @@ had no IDEAS.md: ideas it raised and did not follow up, and observations it coul
   rewriting 9 zeta' = 5 R_d is no meaning (X39 REVIEW, Errors 2). The image jump at a = 0 persists there (U11). X40:
   no resonance of the level-1/3 correction block at any stage (determinant (m+2)(m+1)^2/2, exact), and at (4, 3, -5)
   mod 65521 the crossing fibre is reduced with 536 sheets, all in the bounded a-closure (CLAIM; X40 REVIEW verdicts 2,
-  8): not special for the stage-9 cover at that point.
+  8): not special for the stage-9 cover at that point. M66: at general axis jets 5h + 4s is the invariant trace of the
+  complex factor 5 eta + 4 sigma of the third-order term (E_C = (eta - sigma)(5 eta + 4 sigma), the (m-3) constant
+  -12 (u12 - u21)(5 eta + 4 sigma); exact, one symbolic engine): a structural home, not a meaning (U17).
 - Why it matters: if the plane is special for the nonlinear stage-9 cover, it is an exceptional locus of (i) to watch
   (K7); if not, frozen transfer is blind to the nonlinear structure.
 - State: unexplained.
@@ -459,7 +508,9 @@ had no IDEAS.md: ideas it raised and did not follow up, and observations it coul
   Other leftovers of M64: the meaning of the stage-8 function on s0 = 0 (from T[3,1,0]).
 - Why it matters: a reason for the equality would explain why stage 9 never decides and stage 10 always has margin
   (U2), and might extend to pressure and general jets (I16).
-- State: unexplained.
+- State: unexplained. M66: the consequence of the square odd sector is seen numerically: non-invariant branches of
+  the type of Y' leave the invariant family at real points of H (pitchfork, odd part proportional to t; I31); the
+  general count holds (I16).
 
 ### U13. Two certificate orders share the conic 48 g0 s0 = (g0 - 24)(g0 + 42) on h0 = 3 (source: `swarm/X38/result.md`, `quadric_records.md`; `swarm/X38/REVIEW.md` verdicts 7, 13)
 
@@ -482,7 +533,9 @@ had no IDEAS.md: ideas it raised and did not follow up, and observations it coul
 - Why it matters: if stage-10 rows are systematically small on H (one combination vanishes there identically, I28),
   H is where (i) is closest to failing; a relation between H (odd Jacobian) and folds (even Jacobian) would be a new
   structure.
-- State: unexplained.
+- State: unexplained. M66 (float64, three real points of H with strain, M36's frame): [x z^5] (M63's l1) is 8e-7 of
+  |Phi_6| at one and 6e-4, 2e-3 at two others; the full stage-10 residual is 1.5e-2, 0.15, 0.07
+  (`swarm/M66/runs/b1_graded_K5_d1.txt`, `b3_graded_ends.txt`): small rows on H are not uniform.
 
 ### U15. The real non-rigid curves on h = 1 reach s = 0 (source: `swarm/M65/result.md` Sec. 7 O1-O3)
 
@@ -491,4 +544,25 @@ had no IDEAS.md: ideas it raised and did not follow up, and observations it coul
   unexplained tracker artefact at (3.76, 2.05). Numerical (pseudo-arclength, 400 bits, uncertified).
 - Why it matters: the limit jets on s = 0 would be points of the (ii-a) picture (E_q? Omega_0 = 0?) attached to H;
   a real link between (i)'s non-rigid surface and (ii-a)'s exceptional curve.
+- State: unexplained.
+
+### U16. On eta = 0 two new directions restore the filtration (source: `swarm/M66/result.md` Sec. 3, 9 O3; `swarm/M66/runs/d1_strata.txt`, `d2_eta0.txt`)
+
+- Observation: on Hess_perp chi = 0 (P = h = 0, real codimension 2; S != 0, W0 != 0) K and X lose their pivots, the
+  fibre grows to 11, and the z-filtration of the stage-10 image is still 7, 4, 2 with cokernel 14; the level-3 kk
+  coordinates are not the new pivots (exact ranks at one rational point each; CLAIM).
+- Why it matters: eta = 0 identically on an arc is M23's zero-quadrupole class; case IV of M66's table for (AXG'_10)
+  needs the functionals there, which have the denominator sigma eta in the general form.
+- State: unexplained.
+
+### U17. The shear vector lambda = eta + 2 sigma and the factor 5 eta + 4 sigma (source: `swarm/M66/result.md` Sec. 2.4, 9 O1, O2, J6)
+
+- Observation: at general axis jets (stages 9-11, exact) the stage-L fibre image is, to its two top orders in z,
+  harmonic in (x, y) in the sheared axial variable Z' = Z - 2 Re(conj(lambda) zeta), lambda = eta + 2 sigma
+  (2 (2 S_perp + Hess_perp chi) n); its third-order term is linear in Hess_perp psi = Q with the common factor
+  5 eta + 4 sigma (r^2 coefficient with (eta - sigma)(5 eta + 4 sigma) = i Q_tf (5 eta + 4 sigma), the (m-3) constant
+  -12 tr Q (5 eta + 4 sigma)). On invariant jets these are U7's factors and U9's plane.
+- Why it matters: a derivation would complete the structure by hand (U7) and might give U9's plane a meaning; M66's
+  reading J6: the image is killed by (d_x + 2 lam_r d_Z)^2 + (d_y + 2 lam_i d_Z)^2 to two orders, and E_C, A0 would be
+  curvature terms of a leafwise harmonicity.
 - State: unexplained.

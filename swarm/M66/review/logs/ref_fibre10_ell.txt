@@ -1,0 +1,9 @@
+swarm/M36/runs/real_jet9_ell.json, coefficients rounded to 40 digits
+2-jet (P, h, u11, u12, u21) = (0.121233, 0.656447, -0.282969, 2.032683, -0.112730); W0 = 4 (h - u12) = -5.5049
+x1: levels 3-4 re-solved exactly (16 free coordinates kept from the jet); jetsys rows of levels <= 4 violated: 0
+   max change of a level-3/4 coordinate by the re-solve: 9.53e-40
+x1 (stage-4 jet): B 534 x 463, rank 440, ker 23; image rank all 14, z-free 7 of 7, z-type 7 of 21 (coker 14); filtration (rows z^>=1..6): [7, 4, 2, 0, 0, 0] (3s)
+control (chi_xxx += 1/3: not a jet): B 534 x 463, rank 442, ker 21; image rank all 12, z-free 7 of 7, z-type 5 of 21 (coker 16); filtration (rows z^>=1..6): [5, 2, 0, 0, 0, 0] (5s)
+control changes the result: True
+VERDICT: ker B = 23 and no fibre direction reaches z^>=4 at x1
+[runner] rc=0 wall=5.266511240 s

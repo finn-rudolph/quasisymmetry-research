@@ -1,4 +1,4 @@
-# Last updated 2026-11-22 01:21 by the referee of M65 (Claude Opus 5.5)
+# Last updated 2026-11-22 02:43 by the referee of M66 (Claude Opus 5.5)
 # Layout of the overview rendered by `swarm/sw facts render` (sections, group order, group headings, header).
 # Groups not named here are rendered at the end of the section for the kind of their facts.
 
@@ -44,7 +44,7 @@ groups = ["Theorem 1", "Theorem B", "Theorem A0", "Theorem A_p", "Theorem G", "T
 [[sections]]
 name = "Finite statements"
 groups = ["(AX)", "(AX)(ii-b)", "(AX)(ii-a)", "(AX)(i)", "(AX0)", "(AX0)(ii)", "(AX0)(i)", "(AX0_2)", "(AX0_M)",
-          "(AX_p)", "Theorem B inputs", "(AXG'_9)", "(AXG_10)", "(A*_L)"]
+          "(AX_p)", "Theorem B inputs", "(AXG'_9)", "(AXG_10)", "(A*_L)", "General axis jets"]
 
 [[sections]]
 name = "Side results"
@@ -82,6 +82,7 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
 "Theorem B inputs" = "(P_G), (U), (S), (S0), (R*) (inputs of Theorem B; M26 Statements 43-48; stages as computed)"
 "(AXG'_9)" = "(AXG'_9) and (AXG'_L) (finite input of Theorem G)"
 "(A*_L)" = "(A*_L) (finite input of Theorem G*)"
+"General axis jets" = "Stage-L structure at general axis-type jets (inputs of Theorems G, G*)"
 "(W)" = "(W) on closed-line surfaces (side question of the user; not the Boozer form)"
 "One-torus test" = "One-torus test, linear (M28 G7; axisymmetric flux tori)"
 "Early constructions" = "Early constructions (rounds 1-3)"
@@ -187,6 +188,11 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
 "(AXG'_9)" = [
   "57782af9",  # (AXG'_9)
   "1da07e86",  # (AXG'_L)
+  "cdb49a21",  # The 6-jets of M36's certified real stage-9 jets do not extend to stage 10 (M66)
+]
+"General axis jets" = [
+  "c437be02",  # General re-centring identity at axis-type jets (M66)
+  "eed8cb38",  # Stage-10 obstruction at general axis-type jets: nine directions, complex pivots, 14 functionals (M66)
 ]
 "(A*_L)" = [
   "2a32ce71",  # (A*_L)

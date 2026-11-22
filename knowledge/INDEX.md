@@ -1,4 +1,4 @@
-Last updated 2026-11-22 01:21 by the referee of M65 (Claude Opus 5.5)
+Last updated 2026-11-22 02:45 by the referee of M66 (Claude Opus 5.5)
 
 # Knowledge base: index (read by every agent at start)
 
@@ -95,7 +95,8 @@ superseded them, the commit that still holds the text); every index line states 
 - K4 [Q5] Far from symmetry every route met the stage-10/11 core, nonlinear at levels 3-5 (vacuum, formal; heuristic):
   a Q5 lane must say how it handles that core.
 - K5 [AX] General vacuum case: at axis points without symmetry no pointwise statement at stage <= 9 holds (M36,
-  M37; proved, computer-assisted): plan stage >= 10.
+  M37; proved, computer-assisted): plan stage >= 10, and brief (AXG'_10) for Theorem G (no invariant jet in its
+  scope, so not (AX)(i)), not (AXG_10); G* with an odd weight avoids (AX)(i) too; for arcs only curves matter.
 - K6 [AX] Lemma F: the crossing of axis and symmetry line turns line statements into ONE pointwise statement
   (stellarator-symmetric; W-zeros of order <= 5; with pressure (i), (ii-a) at stage 11); Theorem 1 needs it only on
   the jets of the analytic solution: any finite stage per part and point serves, or the analytic version (X40 REVIEW),
@@ -133,7 +134,7 @@ superseded them, the commit that still holds the text); every index line states 
 - K71 [AX] The invariant stage-10 obstruction is five explicit functions on the stage-9 cover (M63), the whole tower is
   explicit at every stage and finitely generated off h = s (X39; exact, h g != 0); none is a unit, generator counts
   bound no deciding stage; off the crossing every smooth sheet continues and the image jump persists on an actual arc
-  (X40): meaning and counts, no route to (i).
+  (X40); at general axis jets the same with complex constants (M66): meaning and counts, no route to (i).
 
 ## Methods and tools (`methods.md`)
 
@@ -146,7 +147,8 @@ superseded them, the commit that still holds the text); every index line states 
 - K20 [GB][census] Slices, samples and counts miss components over images of codim >= 1 (Y'); a `[1]` decides only
   its slice (proved by example).
 - K21 [num][real] Real points: Gauss-Newton on the unreduced coefficient system, Krawczyk for single points, never a
-  branch (M36, 706 unknowns).
+  branch (M36, 706 unknowns); a certified point's non-extension one stage up by fibre-constant coefficients, seconds
+  (M66; build the fibre block at an exact solution of levels <= 4).
 - K22 [cert] Exact rank at a rational point: a minor mod p below, a solution family above; mod p ignores positivity.
 - K23 [cert] Whole-system Singular lifts over Q time out: reduce first, then certify (subsets, SLPs, resultants,
   restricted supports, minors; rounds 3-8).
@@ -159,7 +161,7 @@ superseded them, the commit that still holds the text); every index line states 
   MHS M19; proved).
 - K28 [AX] Re-centring along the axis: a stage-9 test for (i) and the nr2-half of (ii-a) (M40 Thm 2), seconds per
   slice; fails at exceptional parameters: a filter, not an all-parameter route. With the whole re-centring vector it
-  is stage 10 at invariant crossing jets (M63, proved).
+  is the next stage itself, at every axis-type jet and stage (M63 invariant, M66 general; proved).
 - K29 [engine] Cross-check exporters by F_p spans per stage at random parameters, not by an expected linear ideal at
   a point (referee findings, M31, M34).
 - K30 [num] The surface-free test T is a necessary filter for fields without flux label; never minimise it (L1, L4).

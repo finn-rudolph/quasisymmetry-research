@@ -1,4 +1,4 @@
-Last updated 2026-11-22 01:21 by the referee of M65 (Claude Opus 5.5)
+Last updated 2026-11-22 02:45 by the referee of M66 (Claude Opus 5.5)
 
 # Knowledge reviews
 
@@ -287,3 +287,15 @@ By the referee of M65 (`swarm/M65/REVIEW.md`, Knowledge changes). One row per en
 | K8 | M | rewritten (Scope, Evidence, index line) | not seen for (AX)(i): its loci are real planes, its sub-systems have real points (M65 verdict 8, heuristic) |
 | K46 | T | rewritten (two bullets, Scope, Evidence, index line; pitfall line "Numerics") | M65: second model by a parametric Krawczyk with exact invariants (verdict 5); arb balls and Python's max / <, Jacobian errors seen as linear Newton convergence, trackers with per-coordinate relative scales (result.md Sec. 5, 10) |
 | attempts.md | A | (AX)(i): statement paragraph (D_ell), M56 line (E_T(R) clause), M65 line appended, "Leads" rewritten (I24 costed; I28-I30; U4 in part, U14, U15) | M65 refereed |
+
+## Review of M66 (22 Nov)
+
+By the referee of M66 (`swarm/M66/REVIEW.md`, Knowledge changes). One row per entry touched.
+
+| Entry | File | Action | Reason |
+|---|---|---|---|
+| K5 | M | rewritten (title, Lesson, Scope, Evidence, index line) | Theorem G needs (AXG'_L), whose scope has no invariant jet (M32 Remark 2); (AXG_10) adds (AX)(i); G* with an odd weight avoids it; for arcs only curves matter; first exact stage-10 statement on Y' (M66 REVIEW verdicts 6, 12, 13); M66's brief had followed the old wording (Errors 9) |
+| K28 | T | rewritten (Lesson's last sentence, Scope, Evidence, index line) | the re-centring identity holds at every axis-type jet and stage; the 7 z-free rows of stage 10 never obstruct (verdicts 1-2) |
+| K71 | M | rewritten (Lesson, Scope, Evidence, index line) | general axis jets examined: the same structure with complex constants, no decision; odd functionals cannot carry a sign (verdicts 3, 4, 7) |
+| K21 | T | rewritten (Lesson, Scope, Evidence, index line) | certified non-extension of a certified point by fibre-constant coefficients in seconds; pitfall: fibre block at an exact solution (verdict 6) |
+| attempts.md | A | section retitled "(AXG'_10), (AXG_10), (A*_10)"; statement paragraph rewritten; M66 line and Leads appended | which finite statement Theorem G / G* need (verdict 12); M66 refereed |

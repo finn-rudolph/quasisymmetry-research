@@ -1,4 +1,4 @@
-Last updated 2026-11-22 01:21 by the referee of M65 (Claude Opus 5.5)
+Last updated 2026-11-22 02:44 by the referee of M66 (Claude Opus 5.5)
 
 # Knowledge base: mathematics (approaches and their limits)
 
@@ -174,16 +174,26 @@ Rewrite an entry when its lesson changes; do not append updates.
   `swarm/M64/REVIEW.md` (verdicts 5, 11); added 2026-11-18 (extraction from rounds 1-7); rewritten 2026-11-20 by the
   round-8 knowledge review; rewritten 2026-11-21 by the referee of M64
 
-### K5. Pointwise statements at axis points without symmetry need stage >= 10
+### K5. Axis points without symmetry: stage >= 10, and the statement the theorem needs
 - Lesson: In the general vacuum case no pointwise statement at stage <= 9 at an axis point can hold: real stage-9 jets
-  with strain and W != 0 exist (M36, certified), and Theorem G*'s hypothesis fails at L <= 9 on half-turn-invariant
-  jets. Plan at stage >= 10 or use information along the axis.
+  with strain and W != 0 exist (M36, certified), and Theorem G*'s hypothesis with weight 1 fails at L <= 9 on
+  half-turn-invariant jets. Plan at stage >= 10 or use information along the axis. Brief the finite statement the
+  theorem uses: Theorem G needs [[1da07e86|(AXG'_L)]] (strain with (P, u11) != 0), whose scope contains no invariant
+  jet, so it does not contain (AX)(i); [[2d14d9a0|(AXG_10)]] adds (AX)(i) and the non-invariant jets of symmetric type,
+  which Theorem G does not need. Theorem G* with weight 1 needs (A*_L), which contains (AX)(i); with an odd weight
+  exp(a x~) its hypothesis has no invariant jet. For arcs only real-analytic curves of jets with strain must be
+  excluded (M37 T.2, M66 Prop. Z): an isolated real stage-10 jet is harmless there.
 - Scope: refuted (AXG'_L) for 3 <= L <= 9 (also for elliptic second jets) and (A*_9) (every real invariant stage-9 jet
-  with s0 != 0 has A = 0, and such jets exist: M32's 55, certified in M56); not refuted (AXG_10), (A*_10), M37's Prop.
-  F / Cor. F'. Non-extension of Y' jets to stage 10 is float evidence only.
-- Evidence: proved (computer-assisted). Source: M36, M37 `result.md`; referee_round3 M36, M37;
-  `rounds/R8/RESULTS_REVIEW.md` item 10;
-  added 2026-11-18 (extraction from rounds 1-7); rewritten 2026-11-20 by the round-8 knowledge review
+  with s0 != 0 has A = 0, and such jets exist: M32's 55, certified in M56); open (AXG'_10), (AXG_10), (A*_10), the
+  odd-weight (A^a_10), M37's Prop. F / Cor. F'. Stage 10 on M36's Y': exact only at two points
+  ([[cdb49a21|The 6-jets of M36's certified real stage-9 jets do not extend to stage 10 (M66)]]), float elsewhere;
+  the obstacle is that the non-invariant real components have no exact or certified description (TS10e did not
+  finish), not the margin (14 functions on a 3-fold, [[eed8cb38|Stage-10 obstruction at general axis-type jets: nine
+  directions, complex pivots, 14 functionals (M66)]]). M66's brief missed the first point (M66 REVIEW, Errors 9).
+- Evidence: proved (computer-assisted). Source: M32 `theorem.md` Sec. 3 (Remark 2), M36, M37 `result.md`;
+  referee_round3 M32, M36, M37 ((a), (c)); `rounds/R8/RESULTS_REVIEW.md` item 10; `swarm/M66/REVIEW.md` (verdicts 6,
+  12, 13); added 2026-11-18 (extraction from rounds 1-7); rewritten 2026-11-20 by the round-8 knowledge review,
+  2026-11-22 by the referee of M66
 
 ## The stellarator-symmetric reduction
 
@@ -278,22 +288,28 @@ Rewrite an entry when its lesson changes; do not append updates.
   stage-9 jets with a != 0 ([[e6dbe69f|Bounded stage-9 continuation at smooth crossing fibres (X40)]]; K72), so
   closure excludes nothing; the image jump survives on an actual stage-9 arc, with Smith torsion that output
   saturation hides; the actual affine source is nonzero in the common quotient, and F5 is no single residue there;
-  the contact derivative of the level-5 functions is again stage 10. Use the
-  structure for meaning, small necessary subsystems ((ii-a): five constant-coefficient functionals at every s = 0 jet)
-  and counts, not as a decision route. Tools: columns at one stage in seconds (`swarm/M63/review/ref_engine.py`); all
-  stages at once with the degree symbolic (`swarm/X39/allstage_symbolic.py`, 9 s); image and fibre together without
-  naming directions (`swarm/X39/review/ref_pooled.py`, exact to L = 31 in seconds).
+  the contact derivative of the level-5 functions is again stage 10. At general axis-type jets (no symmetry; M66)
+  the same structure holds with complex constants (pivots W0, strain sigma, Hess_perp chi eta and sigma eta; 14
+  functionals at stage 10, [[eed8cb38|Stage-10 obstruction at general axis-type jets: nine directions, complex pivots,
+  14 functionals (M66)]]) and decides nothing there either: no identity among the functions, and the odd-type ones
+  change sign under the half-turn or the reflection y -> -y, so only functionals invariant under both can carry a
+  sign. Use the structure for meaning, small necessary subsystems ((ii-a): five constant-coefficient functionals at
+  every s = 0 jet), certified pointwise exclusions (K21) and counts, not as a decision route. Tools: columns at one
+  stage in seconds (`swarm/M63/review/ref_engine.py`; general jets: `swarm/M66/m66lib.py`); all stages at once with
+  the degree symbolic (`swarm/X39/allstage_symbolic.py`, 9 s); image and fibre together without naming directions
+  (`swarm/X39/review/ref_pooled.py`, exact to L = 31 in seconds; general jets: `swarm/M66/prior/general_pooled.py`).
 - Scope: invariant jets at the crossing; M63: stages 9-11, h g s != 0 (s = 0: off Omega_0 = 0); X39: every L >= 9,
   h g != 0 (h = 0 not covered), one frozen low jet (sliding fibres over fixed levels <= L-4); the census only at 43 and
   47 (CLAIM); the jump at a = 0 on three sample families and one actual stage-9 arc at (3, 5, 7) mod 65521 (CLAIM);
-  X40's closure at fixed (h, g, s), five reduced fibres mod 65521. Not examined: the odd sector and general axis jets,
-  pressure, the redundancy of CORE10's 14 rows (Lq, Lq'), the prescribed contact derivative with the affine source
-  kept (I26), closure at singular fibres (s = 0, h = 0; I27).
+  X40's closure at fixed (h, g, s), five reduced fibres mod 65521; M66: general axis jets, stages 9-11, W0 sigma eta
+  != 0 (strata at points). Not examined: pressure, the redundancy of CORE10's 14 rows (Lq, Lq'), the prescribed
+  contact derivative with the affine source kept (I26), closure at singular fibres (s = 0, h = 0; I27).
 - Evidence: exact (identities over Q, three engines: M63 REVIEW verdicts 4-7; degree-symbolic identity plus an
-  independent pooled engine: X39 REVIEW verdicts 1-6); proved (X40's closure lemma, X40 REVIEW verdict 1); CLAIM
+  independent pooled engine: X39 REVIEW verdicts 1-6; general jets: symbolic engine plus a pooled engine at points,
+  M66 REVIEW verdicts 3-4); proved (X40's closure lemma, X40 REVIEW verdict 1); CLAIM
   (census, engine matches; M63 verdicts 8-11; X39 verdict 13; X40 verdicts 2, 6, 7). Source: `swarm/M63/REVIEW.md`,
-  `swarm/X39/REVIEW.md`, `swarm/X40/REVIEW.md`; added 2026-11-21 by the referee of M63, rewritten 2026-11-21 by the
-  referee of X39, 2026-11-22 by the referee of X40
+  `swarm/X39/REVIEW.md`, `swarm/X40/REVIEW.md`, `swarm/M66/REVIEW.md` (verdicts 3, 4, 7); added 2026-11-21 by the
+  referee of M63, rewritten 2026-11-21 by the referee of X39, 2026-11-22 by the referees of X40 and M66
 - Reopen if: a relation among the five functions on the cover; a grading from the (transversal degree, z-exponent)
   structure that lowers the elimination degree on planes (`rounds/R9/IDEAS.md` I18); a source-preserving contact
   computation that isolates F5 off the crossing (I26), or a closure exclusion at a singular fibre (I27).
