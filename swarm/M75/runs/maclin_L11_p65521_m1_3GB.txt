@@ -1,0 +1,1 @@
+maclin Lmax=11 p=65521 U1=1 fix={}: 51 rows, 29 monomial unknowns + ['A2', 'z', 'r'] + w: 488.1s, maxrss 2701948 kB: NO ANSWER killed by signal 11 (SIGSEGV)

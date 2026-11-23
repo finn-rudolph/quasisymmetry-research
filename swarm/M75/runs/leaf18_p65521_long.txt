@@ -1,0 +1,1 @@
+elimination perm=321 seed=0: last row is U1 = 0; 28 non-unit content factors

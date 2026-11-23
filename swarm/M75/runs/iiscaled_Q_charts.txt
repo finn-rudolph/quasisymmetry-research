@@ -1,0 +1,2 @@
+# M75: iiscaled.py 10 0 1 <timeout> chart=<j>: Singular std over Q (exact), whole chart ((r, z) unknown) (2026-11-23 03:01)
+iiscaled Lmax=10 OVER Q (Singular std) chart=3 fix={}: 23 distinct rows: 0.9s: [1]

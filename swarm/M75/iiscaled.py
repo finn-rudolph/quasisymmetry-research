@@ -2,7 +2,7 @@
 """M75 route 1: the v_s0 = 0 half on X41's chart, scaled (m75lib): unknowns A_n, U (random normalisation c.U = 1), r, z
 and the chart guard w*z*delta(r) = 1; msolve mod p. [1]: no kernel with v_s0 = 0 at any background over any (h0, g0)
 of the chart D != 0 (mod p, CLAIM). usage: iiscaled.py Lmax p seed [timeout] [r=.. z=.. chart=j]   (chart=j: U_i = 0 for i < j, U_j = 1; the three charts
-cover every kernel vector; without it a random normalisation c.U = 1)"""
+cover every kernel vector; without it a random normalisation c.U = 1); p = 0: Singular std over Q (exact)"""
 import sys, os, random, time
 from fractions import Fraction
 sys.path.insert(0, 'swarm/M75'); sys.path.insert(0, '.')
@@ -71,6 +71,12 @@ for (er, ez), co in G.terms():
 guard.update(gval)
 P.append(guard)
 path = '%s/iiscaled_L%d_p%d_s%d_c%d_%s.ms' % (SCR, Lmax, p, seed, chart, '_'.join('%s%s' % (k, str(v).replace('/', 'o')) for k, v in fix.items()))
+if p == 0:                                   # Singular std over Q (exact); use chart=j
+    assert chart, 'over Q use chart=j'
+    ans, secs = m75lib.run_singular(names, P, timeout, 'iiscaled_L%d_c%d_%s' % (Lmax, chart, '_'.join('%s%s' % (k, str(v).replace('/', 'o')) for k, v in fix.items())))
+    print('iiscaled Lmax=%d OVER Q (Singular std) chart=%d fix=%s: %d distinct rows, unknowns %s: %.1fs: %s' % (
+        Lmax, chart, {k: str(v) for k, v in fix.items()}, len(srows), names, secs, ans), flush=True)
+    sys.exit(0)
 info = msolve.write_input(path, P, p, names)
 run = msolve.run_msolve(path, timeout=timeout, mode='g2', threads=int(os.environ.get('M75_THREADS', '2')))
 a = run.answer

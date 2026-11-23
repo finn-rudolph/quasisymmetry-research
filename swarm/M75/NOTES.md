@@ -1,4 +1,4 @@
-Last updated 2026-11-23 02:57 by M75 (Claude Fable 5.2)
+Last updated 2026-11-23 03:08 by M75 (Claude Fable 5.2)
 
 # M75 notes
 
@@ -141,3 +141,28 @@ Budget ends 04:27.
 - Route 2 loci reconstructed (`recon.py`, candidates from one prime): r = 4; the conic 18 r^2 - 30 r - z + 16 = 0
   (same polynomial as the lowest a3-pivot of route 1); the point (28/25, -65/8); a quartic.
 - `result.md` drafted (checkpoint form); to be completed with the outcomes of the runs above.
+
+## Log 03:08
+
+- Leaves job ended by itself: 28 leaves, 17 [1], 0 not unit, 11 no answer (150 s cap each, about 0.53 GB): leaves
+  18-28 are UNFINISHED (`runs/leaves_p65521_L10_321_s0.txt`). One long run of leaf 18 (phi23) with a 1250 s cap is
+  running to get a time estimate (`runs/leaf18_p65521_long.txt`).
+- `maclin.py 11 65521 1` whole chart: the 3 GB run died with SIGSEGV at 2.7 GB after 488 s (the memory limit of
+  swarm/sw run: unfinished, `runs/maclin_L11_p65521_m1_3GB.txt`). Rerun with SW_MEM_GB=5 (the one large-memory run of
+  this lane), M75_PAIRS=4000, cap 2000 s: running (`runs/maclin_L11_p65521_m1_5GB.txt`).
+- Exact pointwise results (Singular std over Q, `m75lib.run_singular`; negative control: stage <= 8 at (6, 1) is
+  "NOT unit"): (a) the kernel system at (h0, g0) = (3,5), (1,6), (-2,7), (2,10), (5,-3), all three charts: [1] in
+  0.1-0.3 s each (`runs/iiscaled_Q_points.txt`): the v_s0 = 0 half is injective at every background over these five
+  points, exact; (b) chart U = (0, 0, 1) on the WHOLE chart: [1] over Q in 0.9 s (`runs/iiscaled_Q_charts.txt`);
+  chart U1 = 0, U2 = 1 whole chart over Q: running (1200 s cap); (c) the linearised system with A2 unknown at
+  (r, z) = (6,1), (5,4), (-3,2), m = 1, 2, 3: [1] over Q in 0.3 s (`runs/maclin_Q_points.txt`): the linear criterion
+  at every A2 over these points, by a second engine. Lines over Q did not finish at 100 s caps (iiscaled chart=1 r=6;
+  maclin r=6): unfinished. h0 = 0 over Q: chart (v_ni2 = 0, v_s1 = 1) [1] in 3 s; chart v_ni2 = 1 running (1300 s cap).
+- Route 2: calibration at two primes with the limit point A = (297 - 35 z)/4, R2 = -5, exactly X41's x_e
+  (`runs/conesys_calibration.txt`). Scan K = 3 at stage 11: 961 rays, 202 classes, 156 [1], 45 with solutions, 1
+  unfinished (`runs/cones_L11_p65521_K3.txt`); new loci: a cubic, the point (8/7, 30/7).
+- Idea A tested and negative in its plain form (`idea_a.py`): the linearisation of the NORMALIZED system (51 rows, 43
+  monomial unknowns) has rank 32 with and without the constant column at random b (mod 47 and 65521) and at the
+  referee's Gamma11 point (r, z, A2) = (6, 12, 40) mod 47: the constant is never in the row space, so the linear
+  system is always consistent and gives no container for Gamma11. It would need multiples of the rows by monomials
+  (a Macaulay matrix of higher degree).

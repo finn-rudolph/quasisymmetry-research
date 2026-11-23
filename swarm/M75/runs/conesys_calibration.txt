@@ -1,0 +1,14 @@
+# M75: conesys.py L p 0 0 0 0 1: the cone 'B = a3/h0^5 -> infinity alone' (2026-11-23 03:01)
+cone w=(0, 0, 0, 0, 1) L=10 p=65521 fix={}: 17 distinct initial forms in ['S', 'R2', 'R3', 'A'] (monomial ones: 0): 0.1s, maxrss 73868 kB: NOT unit, 7 basis elements
+  elimination ideal in (z, r): 1 generators
+    1*r^1+6
+cone w=(0, 0, 0, 0, 1) L=10 p=65519 fix={}: 17 distinct initial forms in ['S', 'R2', 'R3', 'A'] (monomial ones: 0): 0.1s, maxrss 73932 kB: NOT unit, 7 basis elements
+  elimination ideal in (z, r): 1 generators
+    1*r^1+6
+cone w=(0, 0, 0, 0, 1) L=11 p=65521 fix={}: 42 distinct initial forms in ['S', 'R2', 'R3', 'A'] (monomial ones: 0): 0.3s, maxrss 107404 kB: [1]
+cone w=(0, 0, 0, 0, 1) L=11 p=65519 fix={}: 42 distinct initial forms in ['S', 'R2', 'R3', 'A'] (monomial ones: 0): 0.1s, maxrss 106900 kB: [1]
+calibration r = -6, p = 65521: 4 basis elements
+    (1)*A + (35/4)*z + (None)
+    (1)*R3 + (65/6)*z + (None)
+    (1)*R2 + (5)
+    (1)*S + (-13/3)*z + (None)

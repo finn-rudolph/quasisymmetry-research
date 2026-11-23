@@ -4,7 +4,7 @@
 N(b) Y = 0 (the 51 rows of stage <= 11, linear in Y), Y_(U_m) = 1 for the chosen m, w z delta(r) = 1.
 A kernel vector with U_m != 0 at any background gives a solution, so [1] means: no kernel vector with U_m != 0 over
 any point of the chart (mod p). (Stronger than needed: it asks rank N(b) - rank N_hi(b) = 3 in the direction U_m.)
-usage: maclin.py Lmax p m [timeout] [threads] [r=..] [z=..]"""
+usage: maclin.py Lmax p m [timeout] [threads] [r=..] [z=..]     (r, z integers; p = 0: Singular std over Q, exact)"""
 import sys
 from fractions import Fraction
 sys.path.insert(0, 'swarm/M75'); sys.path.insert(0, '.')
@@ -52,8 +52,13 @@ for k, co in ((5, 1), (4, 14), (3, -96), (2, -896), (1, 2048)):
     g[tuple(ex)] = g.get(tuple(ex), 0) + c
 P.append(g)
 path = '%s/maclin_L%d_p%d_m%d_%s.ms' % (SCR, Lmax, p, m, '_'.join('%s%d' % kv for kv in fix.items()))
+if p == 0:                                   # Singular std over Q (exact)
+    ans, secs = m75lib.run_singular(names, P, timeout, 'maclin_L%d_m%d_%s' % (Lmax, m, '_'.join('%s%d' % kv for kv in fix.items())))
+    print('maclin Lmax=%d OVER Q (Singular std) U%d=1 fix=%s: %d rows, %d monomial unknowns + %s + w: %.1fs: %s' % (Lmax, m, fix, len(P) - 2, len(ys), bn, secs, ans), flush=True)
+    sys.exit(0)
 msolve.write_input(path, P, p, names)
-run = msolve.run_msolve(path, timeout=timeout, mode='g2', threads=threads)
+import os
+run = msolve.run_msolve(path, timeout=timeout, mode='g2', threads=threads, max_pairs=int(os.environ.get('M75_PAIRS', '0')))
 a = run.answer
 print('maclin Lmax=%d p=%d U%d=1 fix=%s: %d rows, %d monomial unknowns + %s + w: %.1fs, maxrss %s kB: %s' % (
     Lmax, p, m, fix, len(P) - 2, len(ys), bn, run.seconds, run.max_rss_kb,

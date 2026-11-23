@@ -75,30 +75,34 @@ exists"; one family of cones is excluded by an argument; one cone is cleared at 
    a, with mu J' = 0, mu j0 = 1 (J = [j0 | J']), and every stage-11 solution with s0 != 0 satisfies
    1 + s0 mu(y) N(y, xi, s0) = 0. So escape is never a statement about the face system alone: s0 cannot be small
    against a negative power of |a|, and the nonlinear terms N decide. (Argument; mu not computed.)
-3. Calibration (CLAIM, mod 65521; `conesys.py 10 65521 0 0 0 0 1`): for the cone "B = a3/h0^5 -> infinity, the rest
-   finite" the leading system of the 17 stage-10 rows has solutions exactly over r = -6 on the chart: X41's a3-pole
-   on g0 = -6 h0 (`swarm/X41/guard_escape.md`) is reproduced. At stage 11 the same cone is [1] (42 leading forms):
-   that escape is cut off at leading order by the stage-11 rows.
-4. Scan (CLAIM, mod 65521, one prime; `cones.py L 65521 2`, `runs/cones_L10_p65521_K2.txt`,
-   `runs/cones_L11_p65521_K2.txt`; loci reconstructed by `recon.py`, candidates): all 211 primitive weight vectors in
-   {0, 1, 2}^5 on (S, R2, R3, A, B); 80 classes at stage 11: 58 [1], 21 with solutions, 1 unfinished ((1,0,1,0,0),
-   30 s cap). A grid of rays is not a proof that every cone of the fan was met. Classes with solutions at stage 11:
+3. Calibration (CLAIM, mod 65521 and 65519; `conesys.py`, `calib.py`, `runs/conesys_calibration.txt`): for the cone
+   "B = a3/h0^5 -> infinity, the rest finite" the leading system of the 17 stage-10 rows has solutions exactly over
+   r = -6 on the chart, at the limit point A = (297 - 35 z)/4, R2 = -5 = (r-4)/2: X41's a3-pole on g0 = -6 h0 with its
+   x_e = (297 h0^3 - 35 h0)/4 (`swarm/X41/guard_escape.md`) is reproduced. At stage 11 the same cone is [1] at both
+   primes (42 leading forms): that escape is cut off at leading order by the stage-11 rows.
+4. Scan (CLAIM, mod 65521, one prime; `cones.py 11 65521 3`, `runs/cones_L11_p65521_K3.txt`; K = 2 at stages 10
+   and 11 in `runs/cones_L1*_p65521_K2.txt`; loci reconstructed by `recon.py`: candidates from one prime): all 961
+   primitive weight vectors in {0, .., 3}^5 on (S, R2, R3, A, B) fall into 202 classes of equal initial forms at
+   stage 11: 156 are [1], 45 have solutions, 1 is unfinished ((1,0,1,0,0), 20 s cap; A, B bounded). A grid of rays is
+   not a proof that every cone of the fan was met (K = 2 gave 80 classes, 21 with solutions). Classes with solutions:
 
-   | weights (S, R2, R3, A, B) | parameter locus of solutions | note |
+   | classes | parameter locus of the solutions | note |
    |---|---|---|
-   | (0,1,0,0,0), (0,1,1,0,0), (1,1,0,0,0), (1,1,1,0,0), (2,1,0,0,0), (2,1,2,0,0) | every (r, z) | A, B bounded: excluded by item 1 |
-   | (0,1,2,0,0), (1,0,2,0,0), (1,1,2,0,0), (1,0,0,0,0) | curves or finite sets in (r, z) | A, B bounded: excluded by item 1 |
-   | (1,0,1,1,0), (1,0,1,1,2) | every (r, z) | the direction of the constructed family: leading system R3 r = 2 (r-4) A, S + R3 = 2 A, the top parts of X41's relations (C); open |
-   | (2,1,0,2,0), (2,2,0,1,2) | every (r, z) | open |
-   | (1,0,0,1,0), (1,0,0,1,2) | r = 4 (g0 = 4 h0, the boundary of the elliptic face) | the previous direction with R3 bounded; open |
-   | (2,2,0,0,1), (2,2,2,0,1) | 18 r^2 - 30 r - z + 16 = 0, i.e. the real ellipse 18 g0^2 - 30 g0 h0 + 16 h0^2 = 1 (meets the elliptic face) | open |
-   | (0,2,0,1,2) | a quartic curve in (r, z) (not all coefficients reconstructed) | open |
-   | (0,2,0,0,1), (0,2,2,0,1) | the point (r, z) = (28/25, -65/8): z < 0, no real (h0, g0) | open, not real |
+   | 17 with A, B bounded (weights 0 on A and B) | every (r, z) for 6 of them, curves or finite sets for 11 | excluded by item 1 |
+   | 12, among them (1,0,1,1,0), (1,0,1,1,2), (2,1,0,2,0), (2,2,0,1,2), (0,2,3,0,1) | every (r, z) | (1,0,1,1,*) is the direction of the constructed family: its leading system is R3 r = 2 (r-4) A, S + R3 = 2 A (and R2 = (r-4)/2 when B grows), the top parts of X41's relations (C); open |
+   | 3: (1,0,0,1,0), (1,0,0,1,2), (1,0,0,1,3) | r = 4, i.e. g0 = 4 h0, the boundary of the elliptic face | the previous direction with R3 bounded; open |
+   | 4: (2,2,0,0,1), (2,2,2,0,1), (2,2,3,0,2), (3,3,0,1,3) | 18 r^2 - 30 r - z + 16 = 0: the real ellipse 18 g0^2 - 30 g0 h0 + 16 h0^2 = 1, which meets the elliptic face | open |
+   | 2: (0,2,0,1,2), (0,3,0,1,2) | a quartic curve in (r, z) (not all coefficients reconstructed) | open |
+   | 1: (0,2,3,1,0) | the cubic 57 r^3 - 78 r z + 18 r^2 + 80 z + 4 r - 96 = 0 | open |
+   | 4: (0,2,0,0,1), (0,2,2,0,1), (0,2,3,0,2), (0,3,0,1,3) | the point (r, z) = (28/25, -65/8): z < 0, no real (h0, g0) | open, not real |
+   | 2: (2,0,3,1,2), (2,1,3,1,2) | the point (r, z) = (8/7, 30/7): real, r (r - 4) < 0, outside the elliptic face | open |
 
-   The same classes with the same loci occur at stage 10, except the calibration cone. Solutions over every (r, z)
-   mean that the generators are degenerate at infinity there (K47, K53): they are not escaping solutions (the
-   stage-11 face system has finitely many solutions in all, so no branch at infinity exists), and by item 2 they do
-   not exclude escape either.
+   At stage 10 (K = 2) the same classes occur with the same loci, plus the calibration cone. Solutions over every
+   (r, z) mean that the generators are degenerate at infinity there (K47, K53): they are not escaping solutions (the
+   stage-11 face system has finitely many solutions in all, so it has no branch at infinity), and by item 2 they do
+   not exclude escape either. So, to the brief's question "over which (h0, g0) can a leading system at infinity have
+   solutions": at generator level over every (h0, g0), real and elliptic ones included, in the cones of the second
+   row; the special loci are r = 4, the ellipse, a quartic, a cubic and two points. None of this is an escape.
 
 ## 3. What failed and why
 

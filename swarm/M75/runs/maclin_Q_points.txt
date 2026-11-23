@@ -1,0 +1,10 @@
+# M75: maclin.py 11 0 <m> 60 1 r=<r0> z=<z0>: the linearised kernel system with A2 unknown, Singular std over Q (exact): [1] = the linear criterion (direction U_m) holds at every A2 over (r0, z0) (2026-11-23 03:03)
+maclin Lmax=11 OVER Q (Singular std) U1=1 fix={'r': 6, 'z': 1}: 51 rows, 29 monomial unknowns + ['A2'] + w: 0.3s: [1]
+maclin Lmax=11 OVER Q (Singular std) U2=1 fix={'r': 6, 'z': 1}: 51 rows, 29 monomial unknowns + ['A2'] + w: 0.3s: [1]
+maclin Lmax=11 OVER Q (Singular std) U3=1 fix={'r': 6, 'z': 1}: 51 rows, 29 monomial unknowns + ['A2'] + w: 0.1s: [1]
+maclin Lmax=11 OVER Q (Singular std) U1=1 fix={'r': 5, 'z': 4}: 51 rows, 29 monomial unknowns + ['A2'] + w: 0.3s: [1]
+maclin Lmax=11 OVER Q (Singular std) U2=1 fix={'r': 5, 'z': 4}: 51 rows, 29 monomial unknowns + ['A2'] + w: 0.3s: [1]
+maclin Lmax=11 OVER Q (Singular std) U3=1 fix={'r': 5, 'z': 4}: 51 rows, 29 monomial unknowns + ['A2'] + w: 0.2s: [1]
+maclin Lmax=11 OVER Q (Singular std) U1=1 fix={'r': -3, 'z': 2}: 51 rows, 29 monomial unknowns + ['A2'] + w: 0.3s: [1]
+maclin Lmax=11 OVER Q (Singular std) U2=1 fix={'r': -3, 'z': 2}: 51 rows, 29 monomial unknowns + ['A2'] + w: 0.3s: [1]
+maclin Lmax=11 OVER Q (Singular std) U3=1 fix={'r': -3, 'z': 2}: 51 rows, 29 monomial unknowns + ['A2'] + w: 0.3s: [1]

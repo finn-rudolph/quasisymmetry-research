@@ -22,3 +22,10 @@ leaf 20: phi deg 29, 1698 terms in ['r', 'z', 'A2'] (496031151752453376*r^29 - 7
 leaf 21: phi deg 30, 1810 terms in ['r', 'z', 'A2'] (2439432185235821568*r^30 - 2505800321096683008*r^2): 150.1s, 536104 kB: NO ANSWER timeout after 150 s (killed)
 leaf 22: phi deg 30, 1810 terms in ['r', 'z', 'A2'] (7642437783489854208*r^30 - 6873091377680780736*r^2): 150.1s, 533992 kB: NO ANSWER timeout after 150 s (killed)
 leaf 23: phi deg 30, 1810 terms in ['r', 'z', 'A2'] (843549461854343424*r^30 - 869112857113176768*r^29*): 150.0s, 533504 kB: NO ANSWER timeout after 150 s (killed)
+leaf 24: phi deg 31, 2018 terms in ['r', 'z', 'A2'] (2974956228276238080*r^31 - 1917184595345173440*r^3): 150.1s, 536696 kB: NO ANSWER timeout after 150 s (killed)
+leaf 25: phi deg 31, 2018 terms in ['r', 'z', 'A2'] (9723351923110985472*r^31 - 8870087452250587584*r^3): 150.0s, 536684 kB: NO ANSWER timeout after 150 s (killed)
+leaf 26: phi deg 38, 3214 terms in ['r', 'z', 'A2'] (851687706305567378029824*r^38 - 109024279742374683): 150.1s, 533892 kB: NO ANSWER timeout after 150 s (killed)
+leaf 27: phi deg 38, 3233 terms in ['r', 'z', 'A2'] (2896018268493788855343360*r^38 - 49456680443918134): 150.1s, 531964 kB: NO ANSWER timeout after 150 s (killed)
+leaf 28: phi deg 38, 3233 terms in ['r', 'z', 'A2'] (851687706305567378029824*r^38 - 109024279742374683): 150.1s, 533816 kB: NO ANSWER timeout after 150 s (killed)
+summary p=65521 rows of stage <= 10, perm=321 seed=0: 28 leaves, 17 [1], 0 not unit, 11 no answer
+[sw] 10 min since your last sync: update swarm/M75/NOTES.md, then run  swarm/sw sync M75 <TAG> "..."

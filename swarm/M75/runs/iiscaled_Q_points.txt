@@ -1,0 +1,18 @@
+# M75: iiscaled.py 10 0 1 60 chart=<j> r=<g0/h0> z=<1/h0^2>: Singular std over Q (exact) at rational (h0, g0) = (3,5), (1,6), (-2,7), (2,10), (5,-3), all backgrounds, the three charts of U (2026-11-23 03:00)
+iiscaled Lmax=10 OVER Q (Singular std) chart=1 fix={'r': '5/3', 'z': '1/9'}: 23 distinct rows: 0.3s: [1]
+iiscaled Lmax=10 OVER Q (Singular std) chart=2 fix={'r': '5/3', 'z': '1/9'}: 23 distinct rows: 0.1s: [1]
+iiscaled Lmax=10 OVER Q (Singular std) chart=3 fix={'r': '5/3', 'z': '1/9'}: 23 distinct rows: 0.2s: [1]
+iiscaled Lmax=10 OVER Q (Singular std) chart=1 fix={'r': '6', 'z': '1'}: 23 distinct rows: 0.1s: [1]
+iiscaled Lmax=10 OVER Q (Singular std) chart=2 fix={'r': '6', 'z': '1'}: 23 distinct rows: 0.2s: [1]
+iiscaled Lmax=10 OVER Q (Singular std) chart=3 fix={'r': '6', 'z': '1'}: 23 distinct rows: 0.1s: [1]
+iiscaled Lmax=10 OVER Q (Singular std) chart=1 fix={'r': '-7/2', 'z': '1/4'}: 23 distinct rows: 0.1s: [1]
+iiscaled Lmax=10 OVER Q (Singular std) chart=2 fix={'r': '-7/2', 'z': '1/4'}: 23 distinct rows: 0.2s: [1]
+iiscaled Lmax=10 OVER Q (Singular std) chart=3 fix={'r': '-7/2', 'z': '1/4'}: 23 distinct rows: 0.2s: [1]
+iiscaled Lmax=10 OVER Q (Singular std) chart=1 fix={'r': '5', 'z': '1/4'}: 23 distinct rows: 0.1s: [1]
+iiscaled Lmax=10 OVER Q (Singular std) chart=2 fix={'r': '5', 'z': '1/4'}: 23 distinct rows: 0.2s: [1]
+iiscaled Lmax=10 OVER Q (Singular std) chart=3 fix={'r': '5', 'z': '1/4'}: 23 distinct rows: 0.1s: [1]
+iiscaled Lmax=10 OVER Q (Singular std) chart=1 fix={'r': '-3/5', 'z': '1/25'}: 23 distinct rows: 0.1s: [1]
+iiscaled Lmax=10 OVER Q (Singular std) chart=2 fix={'r': '-3/5', 'z': '1/25'}: 23 distinct rows: 0.1s: [1]
+iiscaled Lmax=10 OVER Q (Singular std) chart=3 fix={'r': '-3/5', 'z': '1/25'}: 23 distinct rows: 0.2s: [1]
+iiscaled Lmax=8 OVER Q (Singular std) chart=1 fix={'r': '6', 'z': '1'}: 1 distinct rows: 0.1s: NOT unit (3 elements)
+iiscaled Lmax=9 OVER Q (Singular std) chart=1 fix={'r': '6', 'z': '1'}: 8 distinct rows: 0.4s: [1]
