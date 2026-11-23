@@ -1,4 +1,4 @@
-Last updated 2026-11-22 23:01 by X41 (Codex)
+Last updated 2026-11-22 23:54 by X41 (Codex)
 
 # Proposed X41 parameter jobs (not registered here)
 
@@ -824,3 +824,35 @@ parts, and the ten stdout files. If one determinant reaches a resource limit,
 keep earlier completed checkpoints and resume that lambda with more memory
 or time; do not infer vanishing, emptiness, or degree from the interruption.
 Drivers and this compact source are frozen after registration.
+
+## sigma10_hzero_unit_certificates
+
+Priority high: complete the ORIGINAL stage10 resonance classification on the
+entire h=0,g!=0 line. Two independent jobs, one per nonzero-offset chart U,V,
+each1core16GB12hours. Both charts returned the unit ideal over Q and two
+primes in about0.6seconds; the requested exact source combinations certify
+that conclusion, rather than relying on the solver. A local Singular lift
+reached1GB after304seconds and was interrupted only by the auxiliary scheduling
+allowance. It has not exhausted a full main/cluster budget.
+
+Commands from repository root:
+
+    PYTHONINTMAXSTRDIGITS=0 MALLOC_ARENA_MAX=2 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python -B swarm/X41/hzero10_unit_certificate.py --chart U --rss-kb 14500000 --seconds 43000 > swarm/X41/runs/hzero10_unit_U_cluster.txt 2>&1
+
+    PYTHONINTMAXSTRDIGITS=0 MALLOC_ARENA_MAX=2 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python -B swarm/X41/hzero10_unit_certificate.py --chart V --rss-kb 14500000 --seconds 43000 > swarm/X41/runs/hzero10_unit_V_cluster.txt 2>&1
+
+The frozen inputs runs/hzero10_extra_U_p0.ms and ...V... contain all12 exact
+original normalized stage10 residuals plus inv*z*U-1 or inv*z*V-1, where
+z=g^-2 and U,V are invertibly shifted/scaled low normals. The source is
+original J_L10 specialized BEFORE reduction; only rational/g units were
+removed. Union of the two charts covers every noncandidate point. If both
+identities I*C=1 pass, all h=0 stage10 resonances satisfy the candidate low
+formulas for every g!=0. The exact zero-offset source link and free-tail
+reconstruction are separate checked gates. A nonunit basis contradicts the
+discovery and must be investigated; any resource interruption is not a
+mathematical result and requires continuation/reformulation.
+
+Retain the JSON manifests, all compressed row-multiplier parts, full solver
+and monitor text logs, generated Singular scripts, and resource accounting.
+Every completed multiplier is sharded below2MB. Independent fresh-process
+source multiplication and source/scaling replay follow on return.

@@ -1,0 +1,20 @@
+{
+  "updated": "2026-11-22 23:53 by X41 (Codex)",
+  "format": "concatenated gzip JSON parts",
+  "parts": [
+    {
+      "file": "T_rank3_inverse_checkpoint.part000",
+      "bytes": 1200000,
+      "sha256": "f71f7b57fa88eeca141227cf87d187f5461cd161a98ebd18f213001ed74b431e"
+    },
+    {
+      "file": "T_rank3_inverse_checkpoint.part001",
+      "bytes": 628380,
+      "sha256": "9fb32d8437180534406afd7d7ca8e44581db636215536c65ec82dbb39d8885f9"
+    }
+  ],
+  "raw_sha256": "b0e6dd5568e7cc28bf903ca238682fcbf1e5d5d4bf7dc7a2b7157a23abcfba7c",
+  "compressed_sha256": "0071c752fe85fb0bd1ef1befcc9488532b7cf0129c48d7abc5cfe324d1f07dbe",
+  "raw_bytes": 3918072,
+  "compressed_bytes": 1828380
+}

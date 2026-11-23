@@ -45,3 +45,10 @@ PROGRESS {'elapsed': 662.0303041934967, 'peak_rss_kb': 62432}
 PROGRESS {'elapsed': 677.0771369934082, 'peak_rss_kb': 62832}
 PROGRESS {'elapsed': 692.1216435432434, 'peak_rss_kb': 62832}
 PROGRESS {'elapsed': 707.1665916442871, 'peak_rss_kb': 62832}
+PROGRESS {'elapsed': 722.2160968780518, 'peak_rss_kb': 62832}
+PROGRESS {'elapsed': 737.2576508522034, 'peak_rss_kb': 62832}
+PROGRESS {'elapsed': 752.2997770309448, 'peak_rss_kb': 70300}
+PROGRESS {'elapsed': 767.3425092697144, 'peak_rss_kb': 70300}
+PROGRESS {'elapsed': 782.385630607605, 'peak_rss_kb': 75616}
+PROGRESS {'elapsed': 797.4311146736145, 'peak_rss_kb': 82844}
+PROGRESS {'elapsed': 812.4744830131531, 'peak_rss_kb': 82868}

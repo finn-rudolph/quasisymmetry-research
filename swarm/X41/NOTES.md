@@ -1,4 +1,4 @@
-Last updated 2026-11-22 23:52 by X41 (Codex)
+Last updated 2026-11-22 23:53 by X41 (Codex)
 
 Status: RESUMED by explicit user/orchestrator instruction. Turn1 report archived as result_turn1.md; the active target is all-parameter Sigma10 and Gamma11.
 
@@ -6,8 +6,8 @@ Status: RESUMED by explicit user/orchestrator instruction. Turn1 report archived
 
 - Independent native-integer interval replay certifies all34 positive roots and signs of D and D-4NH:19 elliptic sign-orbits/38pairs,15 nonelliptic sign-orbits/30pairs. No elliptic-boundary point. real_constructed_points.md gives34 positive-g representatives, their simultaneous sign partners, and exact certificate references. rational_rur.md now incorporates the completed constructed1612 completeness theorem.
 - OriginalJ10 reductions on ALLfive removed parameter lines now saved in guard10_reduce.py/guard10_affine.py and bounded artifacts. Only tau-units removed; all free normals/backgrounds retained. h0 has12 equations in two low normals and two backgrounds, plus free reconstructed tail. Exact weighted invertible offsets and three linear consequences are saved in hzero10_*.
-- FULL h0stage10 noncandidate plane, separate charts U!=0 and V!=0, returns UNIT over Q and both65521/65519 (six0.6s/~58MB solves). This is still solver CLAIM. ExactQ source-combination liftU active withfull10800s budget and1GB auxiliary allowance after its300MB scheduling interruption; no mathematical inference from that interruption. A rational source identity for each chart would settle all g!=0 on h0. Original guardline offset charts are also prepared; first modular test active.
-- Mainheavy slot remains moving_family T rank3 forcedscalar inverse,6GB/full10800. Structure q=T=0 exactnumberfield source certificate active1GB/full10800 (reported52MB). Independent checker audits newstage10T finitecurve arguments. FullGammaactualnoncandidatepointclassification and stage10exceptionalparameters remain open; noresult.md.
+- FULL h0stage10 noncandidate plane, separate charts U!=0 and V!=0, returns UNIT over Q and both65521/65519 (six0.6s/~58MB solves). This is still solver CLAIM. ExactQ source-combination liftU hit1GB auxiliary scheduling boundary after304s, after its earlier300MB interruption; both children reaped. No mathematical inference. A larger cluster continuation is being requested while redundant exact module/minor equations are prepared to improve the local certificate. A rational source identity for each chart would settle all g!=0 on h0. Original guardline offset charts are also prepared; first modular test active.
+- Mainheavy slot remains moving_family T rank3 forcedscalar inverse,6GB/full10800; at801s/~947MB the exactQ inverse identity PASSED and scalar/offset maps continue. Structure q=T=0 exactnumberfield source certificate active1GB/full10800 (reported52MB). Independent checker audits newstage10T finitecurve arguments. FullGammaactualnoncandidatepointclassification and stage10exceptionalparameters remain open; noresult.md.
 
 ## 2026-11-22 23:39: constructed Gamma11 completely located and counted
 

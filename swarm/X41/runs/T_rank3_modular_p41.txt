@@ -1,0 +1,7 @@
+CENSUS 41 200 of 1681 hits 0 seconds 3.15
+CENSUS 41 400 of 1681 hits 0 seconds 4.1
+CENSUS 41 800 of 1681 hits 0 seconds 6.41
+CENSUS 41 1000 of 1681 hits 0 seconds 7.59
+CENSUS 41 1200 of 1681 hits 0 seconds 8.5
+CENSUS 41 1400 of 1681 hits 0 seconds 9.45
+DONE 41 {'total': 1681, 'parameter_guard': 241, 'q_zero': 35, 'Lambda_zero': 43, 'scalar_kernel_chart_empty': 0, 'first_constant_row_empty': 1333, 'second_constant_row_empty': 29, 'later_row_empty': 0, 'hits': 0} seconds 11.105 rss_kb 66664

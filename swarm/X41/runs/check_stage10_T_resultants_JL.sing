@@ -1,0 +1,58 @@
+// Last updated 2026-11-22 23:53 by X41 (Codex)
+ring R=0,(A,B,r,z),lp;short=0;ideal I;
+execute(read("swarm/X41/runs/check_stage10_T_resultants_JL.arithinput000.sing"));
+poly TLeading1=I[1];
+poly TConstant2=I[2];
+poly SourceT3=I[3];
+poly SourceACoefficient4=I[4];
+poly SourceACoefficient5=I[5];
+poly SourceACoefficient6=I[6];
+poly SourceACoefficient7=I[7];
+poly SourceACoefficient8=I[8];
+poly SourceACoefficient9=I[9];
+poly SourceACoefficient10=I[10];
+poly Cleared11=I[11];
+poly PrimitiveJ12=I[12];
+poly IntegerBCoefficient13=I[13];
+poly IntegerBCoefficient14=I[14];
+poly IntegerBCoefficient15=I[15];
+poly IntegerBCoefficient16=I[16];
+poly SourceACoefficient17=I[17];
+poly SourceACoefficient18=I[18];
+poly SourceACoefficient19=I[19];
+poly SourceACoefficient20=I[20];
+poly SourceACoefficient21=I[21];
+poly SourceACoefficient22=I[22];
+poly SourceACoefficient23=I[23];
+poly SourceACoefficient24=I[24];
+poly Cleared25=I[25];
+poly PrimitiveL26=I[26];
+poly IntegerBCoefficient27=I[27];
+poly IntegerBCoefficient28=I[28];
+poly IntegerBCoefficient29=I[29];
+poly IntegerBCoefficient30=I[30];
+poly Resultant31=I[31];
+poly Resultant32=I[32];
+poly Resultant33=I[33];
+poly Factor34=I[34];
+poly Factor35=I[35];
+poly KnownQc36=I[36];
+poly Factor37=I[37];
+poly Factor38=I[38];
+if((SourceT3-TLeading1*A-TConstant2)!=0){ERROR("ACTUAL_T_LINEAR_SOURCE");}
+if((TLeading1-16*(2*r-3*z+6))!=0){ERROR("ACTUAL_T_A_LEADING");}
+if((subst(TConstant2,z,(2*r+6)/3)+(1515*r^3-6408*r^2+4484*r+144)/3)!=0){ERROR("EXACT_FINITE_QZERO_CONTAINER");}
+if(((SourceACoefficient4*(-TConstant2)^6*TLeading1^0+SourceACoefficient5*(-TConstant2)^5*TLeading1^1+SourceACoefficient6*(-TConstant2)^4*TLeading1^2+SourceACoefficient7*(-TConstant2)^3*TLeading1^3+SourceACoefficient8*(-TConstant2)^2*TLeading1^4+SourceACoefficient9*(-TConstant2)^1*TLeading1^5+SourceACoefficient10*(-TConstant2)^0*TLeading1^6)-Cleared11)!=0){ERROR("EXACT_ORIGINAL_T_SUBSTITUTION_J");}
+if((Cleared11-PrimitiveJ12)!=0){ERROR("NO_DISCARDED_BACKGROUND_CONTENT_J");}
+if(((SourceACoefficient17*(-TConstant2)^7*TLeading1^0+SourceACoefficient18*(-TConstant2)^6*TLeading1^1+SourceACoefficient19*(-TConstant2)^5*TLeading1^2+SourceACoefficient20*(-TConstant2)^4*TLeading1^3+SourceACoefficient21*(-TConstant2)^3*TLeading1^4+SourceACoefficient22*(-TConstant2)^2*TLeading1^5+SourceACoefficient23*(-TConstant2)^1*TLeading1^6+SourceACoefficient24*(-TConstant2)^0*TLeading1^7)-Cleared25)!=0){ERROR("EXACT_ORIGINAL_T_SUBSTITUTION_L");}
+if((Cleared25-PrimitiveL26)!=0){ERROR("NO_DISCARDED_BACKGROUND_CONTENT_L");}
+poly ResultantSum33=Resultant31+Resultant32+Resultant33;
+poly FactorSum34=Factor34;
+poly FactorSum35=Factor35;
+if(FactorSum35/leadcoef(FactorSum35)!=KnownQc36/leadcoef(KnownQc36)){ERROR("ACTUAL_OLD_QC_CURVE");}
+poly FactorSum37=Factor37;
+poly FactorSum38=Factor38;
+if((ResultantSum33-((42535295865117307932921825928971026432)*FactorSum34^1*FactorSum35^1*FactorSum37^1*FactorSum38^18))!=0){ERROR("EXACT_FULL_RESULTANT_FACTOR_PRODUCT");}
+matrix Sylvester[6][6]=IntegerBCoefficient13,IntegerBCoefficient14,IntegerBCoefficient15,IntegerBCoefficient16,0,0,0,IntegerBCoefficient13,IntegerBCoefficient14,IntegerBCoefficient15,IntegerBCoefficient16,0,0,0,IntegerBCoefficient13,IntegerBCoefficient14,IntegerBCoefficient15,IntegerBCoefficient16,IntegerBCoefficient27,IntegerBCoefficient28,IntegerBCoefficient29,IntegerBCoefficient30,0,0,0,IntegerBCoefficient27,IntegerBCoefficient28,IntegerBCoefficient29,IntegerBCoefficient30,0,0,0,IntegerBCoefficient27,IntegerBCoefficient28,IntegerBCoefficient29,IntegerBCoefficient30;matrix Specialized[6][6];poly Got;poly Expected;int sample;int Completed=0;
+for(sample=20;sample<=116;sample++){Specialized=subst(Sylvester,r,sample);Got=det(Specialized);Expected=19683*subst(ResultantSum33,r,sample);if(Got!=Expected){ERROR("ACTUAL_EXACT_RESULTANT_PENCIL");}Completed++;if(Completed%16==0){print("EXACT_SOURCE_PENCILS "+string(Completed));}}
+if(Completed!=97){ERROR("INCOMPLETE_PROVED_DEGREE_GRID");}if(Got+1==Expected){ERROR("FAULT_NOT_REJECTED");}print("STAGE10_T_JL_RESULTANT_COMPLETE FAULT_REJECTED");quit;

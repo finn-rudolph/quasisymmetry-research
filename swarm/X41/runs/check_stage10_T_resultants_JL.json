@@ -1,0 +1,68 @@
+{
+  "passed": true,
+  "seconds": 0.8033305550052319,
+  "peak_RSS_KB": 25848,
+  "limit_reason": null,
+  "fatal_log_messages": [],
+  "updated": "2026-11-22 23:53 by X41 (Codex)",
+  "case": "JL",
+  "nominal_B_degrees": [
+    3,
+    3
+  ],
+  "global_r_degree_bound": 96,
+  "exact_source_pencils": 97,
+  "source_integer_resultant_scale": "19683",
+  "sources": {
+    "swarm/X41/runs/stage10_T_parameter.json.gz": "d10133f1aa191c9e4c5f8e019f7d9c9f88e7610a12bd0d24de16907f9516b0f1",
+    "swarm/X41/runs/stage10_background_probe.json.gz": "300156eac72f14cfb4121fed05def703a2bef840745baecc802dc85c4f00114e",
+    "swarm/X41/runs/scaled_offset_T_Qcurve.json.gz": "6825cafbb3e258091297f31bde7af7d8b8dfd1ebfe52704f2f552f21f9c82720",
+    "swarm/X41/runs/check_stage10_sources.json": "0bf3e3865b5a71597a01017bfab070897a3487170f3ce1cfaeecb5e6b62dca99",
+    "swarm/X41/runs/stage10_T_parameter_J_L_resultant_0.json.gz": "24a200bffb719bf8998f343d954f5220167a802ccf053429edd96d0168676817",
+    "swarm/X41/runs/stage10_T_parameter_J_L_resultant_1.json.gz": "0d9bfbb85ce9b7e5d3144e74e10cd44997a6f74d64a3e1154710fd981fbd26eb",
+    "swarm/X41/runs/stage10_T_parameter_J_L_resultant_2.json.gz": "a308bc1d0a50d320763359edfa72ec4904cd17db553627776b254db06186d3e5",
+    "swarm/X41/runs/stage10_T_parameter_J_L_factor0_0.json.gz": "4eab96d49587611f144199b4c23abe87deed713f50bdec6967bb2dfc2964bd1b",
+    "swarm/X41/runs/stage10_T_parameter_J_L_factor1_0.json.gz": "ae8eb625164f1a4ba0243561c25c55331f2020a77ad3f93d7c82dab9ffe5aa71",
+    "swarm/X41/runs/stage10_T_parameter_J_L_factor2_0.json.gz": "3f9331ac8e85813348094ceaf59091c7fcea795faa216bfd5704f8c51a84e8fb",
+    "swarm/X41/runs/stage10_T_parameter_J_L_factor3_0.json.gz": "c601a90473a4763bcc5aebc50372afc7cbf34d32cb7e855d68ea66c52de3cadc"
+  },
+  "artifacts": [
+    {
+      "name": "check_stage10_T_resultants_JL.arithinput000.sing",
+      "bytes": 797120,
+      "sha256": "7b06465d397868ced4093cf4ec14e98c4607d9a65d48ea4e5930bb1f3e1ea2eb",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_stage10_T_resultants_JL.arithinput000.sing",
+          "sha256": "7b06465d397868ced4093cf4ec14e98c4607d9a65d48ea4e5930bb1f3e1ea2eb"
+        }
+      ]
+    },
+    {
+      "name": "check_stage10_T_resultants_JL.sing",
+      "bytes": 4060,
+      "sha256": "e0af75b1941a0ffa42e8984db0ce11426ab0915c1bbdba7ef835a5cea4bf4e0d",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_stage10_T_resultants_JL.sing",
+          "sha256": "e0af75b1941a0ffa42e8984db0ce11426ab0915c1bbdba7ef835a5cea4bf4e0d"
+        }
+      ]
+    },
+    {
+      "name": "check_stage10_T_resultants_JL.solver.txt",
+      "bytes": 191,
+      "sha256": "cb43b23ca247d630ccf5bbbeef6a479349ffc348b5dfb9759fb6b8954a98edd0",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_stage10_T_resultants_JL.solver.txt",
+          "sha256": "cb43b23ca247d630ccf5bbbeef6a479349ffc348b5dfb9759fb6b8954a98edd0"
+        }
+      ]
+    }
+  ],
+  "scope": "Independent original T restriction, zero discarded contents, complete exact factor product including knownQc; deterministic source Sylvester determinant identity from a global assignment degree bound plus full exact Q[z] evaluation grid."
+}
