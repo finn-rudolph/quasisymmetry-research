@@ -1,0 +1,95 @@
+cluster_out.py copy of job 30083789 (request M70/ET_PLANES), 11-22 21:05 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30083789|M70-ETP-P43|mit_preemptable|OUT_OF_MEMORY|0:125|06:34:41|2-00:00:00|2026-11-22T14:29:13|2026-11-22T21:03:54|2|node5200|32|380G||~/orcd/scratch/orch/mhd|~
+30083789.batch|batch||OUT_OF_MEMORY|0:125|06:34:41||2026-11-22T14:29:13|2026-11-22T21:03:54||node5200|32||398456792K||
+30083789.extern|extern||COMPLETED|0:0|06:34:41||2026-11-22T14:29:13|2026-11-22T21:03:54||node5200|32||||
+
+== Slurm log job.txt (2499 bytes, found via sacct StdOut); path ~
+host node5200 job 30083789 start 2026-11-22T14:29:15-05:00: qslib/cluster/gen_solve.sh -g 'bash swarm/M70/cluster/gen_targets.sh ~ P43' -t 160000 -j 32 -m 2000 -G g2 -e 10 -o ~ -- ~
+gen_solve: host node5200 job 30083789 start 2026-11-22T14:29:15-05:00 msolve 0.11.0
+gen_solve: 1 target(s), timeout 160000s each, threads 32, mode g2, pairs 2000, elim 10
+gen_solve: Slurm time limit / left: 2-00:00:00 / 1-23:59:58
+gen_solve: generator: bash swarm/M70/cluster/gen_targets.sh ~ P43
+plane variant ker, P0 [23, 0, 0], dirs [[0, 1, 0], [0, 0, 1]]: 12 equations in 12 unknowns ['z', 'w0', 'w1', 'w2', 'w3', 'e4_4', 'e4_2', 'e3_2', 'e3_1', 'e3_3', 'u', 't']; terms [5439, 1444, 2805, 889, 424, 5620, 2568, 559, 19243, 10242, 6356, 2]; degrees [19, 13, 16, 12, 10, 17, 14, 10, 21, 19, 18, 3]; guards: 2 factors (1.6s)
+wrote ~ (variables in this order: ['z', 'w0', 'w1', 'w2', 'w3', 'e4_4', 'e4_2', 'e3_2', 'e3_1', 'e3_3', 'u', 't'])
+ce8593c03875812578d142c7e1e105a3dbac79798b2d160b942c3abdba4eb74d  ~
+gen_solve: generator rc=0 seconds=3
+== target ~ sha256 ce8593c038758125, 1230005 bytes
+   input: 12 variables, characteristic 43, 12 polynomials; lint OK
+   cmd: msolve -f ~ -o ~ -t 32 -g 2 -e 10 -m 2000 -v 2
+   rc=-9 seconds=23674.8 maxrss_kb=397656316 timed_out=0 timeout=160000s omp_num_threads=32 rlimit_as=unlimited
+   answer: NO ANSWER (killed by signal 9 (SIGKILL))
+   last messages:  34       6    3105  263097 x 2898832     0.58%        6 new       0 zero       228.43 | 242.59        |  35      96    3126  268376 x 2904138     0.57%       70 new      26 zero       215.86 | 307.36        |  36     148    3281
+gen_solve: summary
+   ~ NO ANSWER (killed by signal 9 (SIGKILL))
+gen_solve: end 2026-11-22T21:03:53-05:00 elapsed 23678s; targets without answer: 1 of 1
+rc=1 end 2026-11-22T21:03:53-05:00
+[2026-11-22T21:03:53.868] error: Detected 1 oom_kill event in StepId=30083789.batch. Some of the step tasks have been OOM Killed.
+
+== answer head (first 1200 bytes) of P43.ms.answer (0 bytes); path ~
+
+
+== msolve log tail (last 60 lines) of P43.ms.log (6209 bytes); path ~
+deg       current degree of pairs selected in this round
+sel       number of pairs selected in this round
+pairs     total number of pairs in pair list
+mat       matrix dimensions (# rows x # columns)
+density   density of the matrix
+new data  # new elements for basis in this round
+          # zero reductions during linear algebra
+time(rd)  time of the current f4 round in seconds given
+          for real and cpu time
+--------------------------------------------------------
+
+deg     sel   pairs        mat          density            new data         time(rd) in sec (real|cpu)
+------------------------------------------------------------------------------------------------------
+ 11       1      12      29 x 2467       19.83%        1 new       0 zero         0.00 | 0.03         
+ 12       3      12     665 x 2336        0.56%        3 new       0 zero         0.00 | 0.03         
+ 10       2      15      56 x 1111        5.06%        1 new       1 zero         0.00 | 0.00         
+ 11       2      15     103 x 3670        7.15%        1 new       1 zero         0.00 | 0.06         
+ 13       3      15     747 x 3926        0.94%        3 new       0 zero         0.00 | 0.06         
+ 13       2      20    1065 x 3971        0.67%        1 new       1 zero         0.00 | 0.06         
+ 14      12      21    2328 x 12250       0.75%       11 new       1 zero         0.01 | 0.21         
+ 15       5      44    5748 x 17788       0.30%        1 new       4 zero         0.01 | 0.20         
+ 16      15      42    7944 x 32268       0.46%       12 new       3 zero         0.04 | 0.30         
+ 16       4      74     809 x 21488       5.37%        4 new       0 zero         0.03 | 0.26         
+ 17      17      87    6803 x 35605       0.59%       13 new       4 zero         0.05 | 0.32         
+ 16       2     119     459 x 13610       6.97%        1 new       1 zero         0.01 | 0.19         
+ 17      10     122   19248 x 61377       0.22%        7 new       3 zero         0.10 | 0.49         
+ 18      24     140   20845 x 73701       0.28%       20 new       4 zero         0.16 | 0.56         
+ 19      37     176   31293 x 149462      0.28%       29 new       8 zero         0.52 | 1.12         
+ 17       5     246    5476 x 42707       1.14%        5 new       0 zero         0.09 | 0.38         
+ 18      15     240    7113 x 48849       0.95%       12 new       3 zero         0.11 | 0.49         
+ 19      34     267   31886 x 111487      0.26%       26 new       8 zero         0.36 | 1.11         
+ 20      52     322   37308 x 146743      0.32%       45 new       7 zero         0.88 | 1.91         
+ 18       5     428    7385 x 63501       1.35%        4 new       1 zero         0.23 | 0.65         
+ 19       1     440      24 x 10757      29.22%        1 new       0 zero         0.01 | 0.15         
+ 20      15     440   42230 x 164187      0.30%       10 new       5 zero         0.91 | 1.71         
+ 20       4     460   47599 x 180702      0.28%        3 new       1 zero         1.25 | 1.95         
+ 21      22     467   70701 x 403342      0.30%       19 new       3 zero         4.27 | 5.49         
+ 22      35     511  195193 x 704099      0.12%       32 new       3 zero         8.38 | 10.14        
+ 23      51     566  213173 x 937331      0.14%       48 new       3 zero        13.48 | 16.74        
+ 24      88     643   82503 x 538427      0.35%       84 new       4 zero         7.27 | 11.90        
+ 24       6     747   23405 x 238164      1.05%        4 new       2 zero         2.73 | 3.44         
+ 25      62     759   86074 x 615468      0.45%       48 new      14 zero        10.83 | 14.57        
+ 26     107     812  424267 x 1731903     0.12%      101 new       6 zero        42.65 | 53.40        
+ 27     139     922  160835 x 1233178     0.32%      117 new      22 zero        29.61 | 41.82        
+ 26       6    1106   38998 x 352335      0.98%        6 new       0 zero         6.53 | 7.48         
+ 27      44    1121   46600 x 403794      0.89%       34 new      10 zero         7.50 | 9.91         
+ 28      54    1190   90415 x 825095      0.61%       47 new       7 zero        20.76 | 25.25        
+ 29     201    1307  613436 x 3512340     0.15%      186 new      15 zero       154.03 | 220.37       
+ 30     272    1579 1665015 x 9935483     0.08%      211 new      61 zero       740.01 | 940.10       
+ 30       4    1791   67372 x 636410      0.94%        4 new       0 zero        17.46 | 18.90        
+ 31     391    1807 2177343 x 11897818     0.08%      265 new     126 zero      1151.10 | 1503.30      
+ 30       5    2111   68385 x 699000      1.03%        4 new       1 zero        29.89 | 31.45        
+ 31     211    2117  295106 x 2582097     0.44%      172 new      39 zero       232.48 | 357.82       
+ 32     196    2422  576913 x 4626472     0.26%      134 new      62 zero       518.80 | 761.32       
+ 33     197    2644 2916164 x 16944227     0.08%      146 new      51 zero      3400.77 | 4007.05      
+ 34      21    2802  887233 x 6744797     0.22%       15 new       6 zero      1084.49 | 1213.09      
+ 35     189    2842 4212246 x 21127109     0.07%      143 new      46 zero      5007.40 | 5577.03      
+ 34       6    3105  263097 x 2898832     0.58%        6 new       0 zero       228.43 | 242.59       
+ 35      96    3126  268376 x 2904138     0.57%       70 new      26 zero       215.86 | 307.36       
+ 36     148    3281
+
