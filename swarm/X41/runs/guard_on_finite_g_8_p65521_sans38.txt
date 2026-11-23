@@ -1,0 +1,9 @@
+ON-SUPPORT parameter degree 113 universal H degree (9, 45) seconds 0.613 rss 40308
+split 113 -> 4+109 seconds 0.631 rss 40468
+leaf Wdegree 4 EMPTY B seconds 0.654 rss 40468
+split 109 -> 87+22 seconds 0.687 rss 41012
+offset split 87 -> 68+19 seconds 2.4 rss 42932
+Wdegree 68 EMPTY scalar and infinity seconds 4.0 rss 44212
+Wdegree 19 EMPTY scalar and infinity seconds 5.332 rss 45012
+leaf Wdegree 22 EMPTY B seconds 5.645 rss 45172
+DONE seconds 6.859 rss 45332

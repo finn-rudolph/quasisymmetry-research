@@ -1,0 +1,58 @@
+ON-SUPPORT parameter degree 154 universal H degree (9, 69) seconds 0.939 rss 42336
+split 154 -> 4+150 seconds 0.963 rss 42336
+leaf Wdegree 4 EMPTY B seconds 0.993 rss 42336
+split 150 -> 122+28 seconds 1.037 rss 42880
+infinity split 122 -> 37+85 seconds 14.44 rss 95040
+OPEN projective infinity degeneracy degree 37 seconds 20.116 rss 113280
+offset split 85 -> 66+19 seconds 28.485 rss 150240
+Wdegree 66 EMPTY scalar and infinity seconds 35.861 rss 180320
+Wdegree 19 EMPTY scalar and infinity seconds 40.865 rss 192000
+leaf Wdegree 28 EMPTY B seconds 41.832 rss 237280
+Traceback (most recent call last):
+  File "/home/d92/Code/mhd/swarm/X41/guard_on_finite.py", line 224, in recurse
+    common=ring.gcd(common,q,'B necessary '+str(i))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/swarm/X41/guard_on_finite.py", line 92, in gcd
+    if not a:return self.scale(b,self.inv(b[-1]))
+                                 ^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/swarm/X41/guard_on_finite.py", line 70, in inv
+    if g!=1:raise Split(a,g)
+            ^^^^^^^^^^^^^^^^
+Split: (47140*x^10 + 15125*x^9 + 47439*x^8 + 29373*x^7 + 36291*x^6 + 28955*x^5 + 8027*x^4 + 58272*x^3 + 46505*x^2 + 60963*x + 40741, x^4 + 38527*x^3 + 36290*x^2 + 14423*x + 28604)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/d92/Code/mhd/swarm/X41/guard_on_finite.py", line 224, in recurse
+    common=ring.gcd(common,q,'B necessary '+str(i))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/swarm/X41/guard_on_finite.py", line 95, in gcd
+    s=self.inv(r[-1]) if r else self.one;qs.append(ps(q));ss.append(ser(s));a,b=b,self.scale(r,s)
+      ^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/swarm/X41/guard_on_finite.py", line 70, in inv
+    if g!=1:raise Split(a,g)
+            ^^^^^^^^^^^^^^^^
+Split: (27138*x^149 + 58813*x^148 + 55319*x^147 + 53413*x^146 + 22194*x^145 + 60897*x^144 + 32674*x^143 + 2898*x^142 + 55928*x^141 + 45104*x^140 + 46592*x^139 + 61384*x^138 + 8269*x^137 + 65223*x^136 + 65454*x^135 + 40517*x^134 + 38887*x^133 + 61531*x^132 + 57680*x^131 + 34011*x^130 + 36581*x^129 + 693*x^128 + 39781*x^127 + 27558*x^126 + 36756*x^125 + 44081*x^124 + 45614*x^123 + 20430*x^122 + 1374*x^121 + 4349*x^120 + 57492*x^119 + 58154*x^118 + 8254*x^117 + 22249*x^116 + 52038*x^115 + 2553*x^114 + 23053*x^113 + 55819*x^112 + 12812*x^111 + 4310*x^110 + 64866*x^109 + 45711*x^108 + 45332*x^107 + 60470*x^106 + 28976*x^105 + 21925*x^104 + 363*x^103 + 46502*x^102 + 55307*x^101 + 4015*x^100 + 38357*x^99 + 60669*x^98 + 35851*x^97 + 26384*x^96 + 44413*x^95 + 63924*x^94 + 12217*x^93 + 32677*x^92 + 13616*x^91 + 37919*x^90 + 54091*x^89 + 12161*x^88 + 34257*x^87 + 54475*x^86 + 17126*x^85 + 29571*x^84 + 41909*x^83 + 31940*x^82 + 33315*x^81 + 1725*x^80 + 13260*x^79 + 4774*x^78 + 18081*x^77 + 15175*x^76 + 37034*x^75 + 52512*x^74 + 10190*x^73 + 28135*x^72 + 64448*x^71 + 64648*x^70 + 24710*x^69 + 7408*x^68 + 4150*x^67 + 23284*x^66 + 47499*x^65 + 5921*x^64 + 24163*x^63 + 59565*x^62 + 34771*x^61 + 49103*x^60 + 11323*x^59 + 48301*x^58 + 50372*x^57 + 19724*x^56 + 4694*x^55 + 40515*x^54 + 27822*x^53 + 52204*x^52 + 29208*x^51 + 31092*x^50 + 19999*x^49 + 40085*x^48 + 62232*x^47 + 20893*x^46 + 39647*x^45 + 18726*x^44 + 36018*x^43 + 59321*x^42 + 23824*x^41 + 18829*x^40 + 47175*x^39 + 46475*x^38 + 27371*x^37 + 23519*x^36 + 63090*x^35 + 9509*x^34 + 8887*x^33 + 47183*x^32 + 63886*x^31 + 51222*x^30 + 60803*x^29 + 58495*x^28 + 31086*x^27 + 62008*x^26 + 40132*x^25 + 1569*x^24 + 59664*x^23 + 13051*x^22 + 26334*x^21 + 1890*x^20 + 59352*x^19 + 54738*x^18 + 44055*x^17 + 31769*x^16 + 41985*x^15 + 34861*x^14 + 3978*x^13 + 39975*x^12 + 58857*x^11 + 54212*x^10 + 33778*x^9 + 42291*x^8 + 41702*x^7 + 60288*x^6 + 46670*x^5 + 15761*x^4 + 48077*x^3 + 51163*x^2 + 4345*x + 25776, x^122 + 22601*x^121 + 32242*x^120 + 28776*x^119 + 3163*x^118 + 47307*x^117 + 24401*x^116 + 16110*x^115 + 36027*x^114 + 48772*x^113 + 44472*x^112 + 3168*x^111 + 60936*x^110 + 12706*x^109 + 13690*x^108 + 37228*x^107 + 10429*x^106 + 32956*x^105 + 39844*x^104 + 18398*x^103 + 29299*x^102 + 52377*x^101 + 48314*x^100 + 41743*x^99 + 9295*x^98 + 62585*x^97 + 36559*x^96 + 48064*x^95 + 55072*x^94 + 41583*x^93 + 51880*x^92 + 29976*x^91 + 63876*x^90 + 42156*x^89 + 23631*x^88 + 30452*x^87 + 38818*x^86 + 45516*x^85 + 4636*x^84 + 32896*x^83 + 26284*x^82 + 31805*x^81 + 30096*x^80 + 23671*x^79 + 947*x^78 + 29818*x^77 + 15717*x^76 + 17689*x^75 + 12500*x^74 + 65361*x^73 + 2654*x^72 + 64735*x^71 + 56895*x^70 + 9647*x^69 + 59062*x^68 + 35856*x^67 + 24163*x^66 + 8059*x^65 + 27149*x^64 + 35436*x^63 + 3665*x^62 + 18550*x^61 + 6704*x^60 + 40871*x^59 + 21712*x^58 + 19029*x^57 + 9676*x^56 + 7089*x^55 + 44052*x^54 + 47353*x^53 + 58408*x^52 + 25109*x^51 + 497*x^50 + 45851*x^49 + 56293*x^48 + 41176*x^47 + 57234*x^46 + 61122*x^45 + 18018*x^44 + 32035*x^43 + 10206*x^42 + 56409*x^41 + 58065*x^40 + 24967*x^39 + 19845*x^38 + 30602*x^37 + 41499*x^36 + 15741*x^35 + 27675*x^34 + 51246*x^33 + 3239*x^32 + 29515*x^31 + 62323*x^30 + 42738*x^29 + 5166*x^28 + 39469*x^27 + 60057*x^26 + 58924*x^25 + 29800*x^24 + 25033*x^23 + 22174*x^22 + 7059*x^21 + 49591*x^20 + 17414*x^19 + 10386*x^18 + 62642*x^17 + 65020*x^16 + 23690*x^15 + 25627*x^14 + 33330*x^13 + 62315*x^12 + 62592*x^11 + 7688*x^10 + 37063*x^9 + 52849*x^8 + 53158*x^7 + 33181*x^6 + 36360*x^5 + 34036*x^4 + 10327*x^3 + 20022*x^2 + 13853*x + 51349)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/d92/Code/mhd/swarm/X41/guard_on_finite.py", line 278, in <module>
+    rational_cover(Wq,necessary,rec);save('PARTIAL: completed finite branches retained')
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/swarm/X41/guard_on_finite.py", line 262, in rational_cover
+    node['status']='FINITE A COVER';node['tree']={};recurse(W,reduced,node['tree'])
+                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/swarm/X41/guard_on_finite.py", line 236, in recurse
+    recurse(d,AP,node['children'][0]);recurse(other,AP,node['children'][1])
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/swarm/X41/guard_on_finite.py", line 236, in recurse
+    recurse(d,AP,node['children'][0]);recurse(other,AP,node['children'][1])
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/swarm/X41/guard_on_finite.py", line 225, in recurse
+    if len(common)==1:node['status']='EMPTY B';report('leaf Wdegree '+str(W.degree())+' EMPTY B');return
+                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/swarm/X41/guard_on_finite.py", line 140, in report
+    if rss>200000:raise RuntimeError('Light RSS boundary')
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Light RSS boundary

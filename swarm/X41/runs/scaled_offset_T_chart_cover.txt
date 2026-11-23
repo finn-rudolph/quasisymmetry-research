@@ -1,0 +1,5 @@
+NORM ('row_2', 'row_3') 0 terms 1329 remaining_gcd_terms 1123 degrees (0, 48, 37)
+NORM ('row_2', 'row_3') 1 terms 1599 remaining_gcd_terms 320 degrees (0, 25, 19)
+NORM ('row_2', 'row_3') 2 terms 1734 remaining_gcd_terms 320 degrees (0, 25, 19)
+NORM ('row_2', 'row_23') 0 terms 1329 remaining_gcd_terms 1 degrees (0, 0, 0)
+OUTPUT {'file': 'scaled_offset_T_chart_cover.json.gz', 'sha256': 'c913d9e2e6ff0385d82d11de8fa6104cac5ed0ddd4b6213ae7204bb4d16cf73e', 'bytes': 472269} seconds 0.8930067879991839 rss_kb 41804

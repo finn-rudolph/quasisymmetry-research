@@ -1,0 +1,11 @@
+ON-SUPPORT parameter degree 151 universal H degree (9, 45) seconds 0.836 rss 44652
+split 151 -> 4+147 seconds 0.856 rss 44652
+leaf Wdegree 4 EMPTY B seconds 0.88 rss 44652
+split 147 -> 125+22 seconds 0.916 rss 44652
+infinity split 125 -> 38+87 seconds 2.702 rss 48248
+OPEN projective infinity degeneracy degree 38 seconds 4.101 rss 49528
+offset split 87 -> 68+19 seconds 5.619 rss 52088
+Wdegree 68 EMPTY scalar and infinity seconds 7.279 rss 54008
+Wdegree 19 EMPTY scalar and infinity seconds 8.55 rss 54968
+leaf Wdegree 22 EMPTY B seconds 8.812 rss 58328
+DONE seconds 9.777 rss 58328

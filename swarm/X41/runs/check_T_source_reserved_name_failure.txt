@@ -1,0 +1,58 @@
+1
+1
+EXACT_ORIGINAL_COMPACT_ROW_AND_PSEUDO_REDUCTIONS_OK 0
+1
+1
+EXACT_ORIGINAL_COMPACT_ROW_AND_PSEUDO_REDUCTIONS_OK 4
+1
+1
+EXACT_ORIGINAL_COMPACT_ROW_AND_PSEUDO_REDUCTIONS_OK 7
+EXACT_SOURCE_NORMS_AND_GLOBAL_QC_RC_DIVISIBILITY_DATA_OK
+   ? identifier `QQ` in use
+   ? error occurred in or before swarm/X41/runs/check_T_source.sing line 439: `B",1);poly LL=reduce(G0C1,Rtwo);poly QQ=reduce(G0C2,Rtwo);poly SS;poly Qpower;`
+   ? wrong type declaration. type 'help poly;'
+   ? `poly` * `cring` failed
+   ? expected `poly` * `poly`
+   ? expected `poly` * `vector`
+   ? expected `poly` * `ideal`
+   ? expected `poly` * `module`
+   ? expected `poly` * `matrix`
+   ? error occurred in or before swarm/X41/runs/check_T_source.sing line 441: `Qpower=reduce(Qpower*QQ,Rtwo);SS=reduce(-LL*SS+G4C2*Qpower,Rtwo);`
+   ? `poly` * `cring` failed
+   ? expected `poly` * `poly`
+   ? expected `poly` * `vector`
+   ? expected `poly` * `ideal`
+   ? expected `poly` * `module`
+   ? expected `poly` * `matrix`
+   ? error occurred in or before swarm/X41/runs/check_T_source.sing line 442: `Qpower=reduce(Qpower*QQ,Rtwo);SS=reduce(-LL*SS+G4C1*Qpower,Rtwo);`
+   ? `poly` * `cring` failed
+   ? expected `poly` * `poly`
+   ? expected `poly` * `vector`
+   ? expected `poly` * `ideal`
+   ? expected `poly` * `module`
+   ? expected `poly` * `matrix`
+   ? error occurred in or before swarm/X41/runs/check_T_source.sing line 443: `Qpower=reduce(Qpower*QQ,Rtwo);SS=reduce(-LL*SS+G4C0*Qpower,Rtwo);`
+   ? GLOBAL_RAW_SCALAR_R_SQUARED_4
+   ? `poly` * `cring` failed
+   ? expected `poly` * `poly`
+   ? expected `poly` * `vector`
+   ? expected `poly` * `ideal`
+   ? expected `poly` * `module`
+   ? expected `poly` * `matrix`
+   ? error occurred in or before swarm/X41/runs/check_T_source.sing line 446: `Qpower=reduce(Qpower*QQ,Rtwo);SS=reduce(-LL*SS+G7C2*Qpower,Rtwo);`
+   ? `poly` * `cring` failed
+   ? expected `poly` * `poly`
+   ? expected `poly` * `vector`
+   ? expected `poly` * `ideal`
+   ? expected `poly` * `module`
+   ? expected `poly` * `matrix`
+   ? error occurred in or before swarm/X41/runs/check_T_source.sing line 447: `Qpower=reduce(Qpower*QQ,Rtwo);SS=reduce(-LL*SS+G7C1*Qpower,Rtwo);`
+   ? `poly` * `cring` failed
+   ? expected `poly` * `poly`
+   ? expected `poly` * `vector`
+   ? expected `poly` * `ideal`
+   ? expected `poly` * `module`
+   ? expected `poly` * `matrix`
+   ? error occurred in or before swarm/X41/runs/check_T_source.sing line 448: `Qpower=reduce(Qpower*QQ,Rtwo);SS=reduce(-LL*SS+G7C0*Qpower,Rtwo);`
+   ? GLOBAL_RAW_SCALAR_R_SQUARED_7
+T_SOURCE_AND_GLOBAL_FACTOR_CERTIFICATE_COMPLETE

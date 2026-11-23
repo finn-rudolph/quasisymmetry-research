@@ -1,0 +1,120 @@
+{
+  "passed": true,
+  "seconds": 9.440999088008539,
+  "peak_RSS_KB": 64816,
+  "limit_reason": null,
+  "fatal_log_messages": [],
+  "updated": "2026-11-22 21:41 by X41 (Codex)",
+  "sources": {
+    "swarm/X41/runs/scaled_offset_T_compact.json.gz": "0c90ff2a7df1a004aede552f116ae7284b28c37336b5d7d3f378df100fb3cfed",
+    "swarm/X41/runs/scaled_offset_T_alternative.json.gz": "0135af840b86128485c0eebcdb2fe995b5aeca458dabf5c97c5b6f96459cb69b",
+    "swarm/X41/runs/scaled_offset_T_pencil_cert.json.gz": "78c8fa0efa12a2f95112c789bf9ec626f747ff10c046c054ff794f66d2776a0e",
+    "swarm/X41/runs/scaled_offset_T_pencil_finish.json.gz": "63517abe3effa869a4c474b4b7805f72654baaf5ef1e02072129f07682489601",
+    "swarm/X41/runs/scaled_offset_T_norm_factors.json.gz": "4f670a93cf8a2909f7976ebe71b1dd7f7b87b6bded5b03dc772d4d74657b123f",
+    "swarm/X41/runs/scaled_offsets_full.json.gz": "e70e32b84ad9041fc296dba6be6ff665d9d8979bf3d1c5440e306d7a5b4339af",
+    "swarm/X41/runs/scaled_affine11.json.gz": "49899f562e5a5cb3d22c0538e832bd98d54cc6bd43f2cb3d5130797e1f71663e",
+    "swarm/X41/runs/affine11.json.gz": "bda4f397cef5946ea1d6e94250584f355d1711ef522c5991e177a6b497e1268b",
+    "swarm/X41/runs/scaled_offset_T_compact_row0.json.gz": "bbd0153f808c373f9d4d4a5049a12d16520745afb81959a6c59230927353c6cd",
+    "swarm/X41/runs/scaled_offset_T_reduced_row0.json.gz": "770a4e784e2bb173d0cb78f6537841be991a757fab1a47c44fc59739ddf96e57",
+    "swarm/X41/runs/scaled_offset_T_compact_row4.json.gz": "ad53e2a7b14f51534f447e58df27cbbd829f76b12de0b479c93fd25334aef538",
+    "swarm/X41/runs/scaled_offset_T_reduced_row4.json.gz": "483754960dc18e8f95578e8adbd6f6d6e83e8f0ff4e7b6fd8608a6d9f9445c2a",
+    "swarm/X41/runs/scaled_offset_T_compact_row7.json.gz": "818af8f3514baedf0b90850f59df1710e90f7e0d728252c4ead70a58fdaa1146",
+    "swarm/X41/runs/scaled_offset_T_reduced_row7.json.gz": "75a49d958239f13568f23b0f0296bc5cd7cbc94219b5cdb397e2efd69e89a7db",
+    "swarm/X41/runs/scaled_offset_T_norm_L.json.gz": "bc5d7a7f79db0f141bf82bf2c18291610b4c789e3d8d5369b36ad6857a4d48e4",
+    "swarm/X41/runs/scaled_offset_T_norm_J.json.gz": "f9344578cff20b9dd47eeb1e9b453efb5ea0e93be662a26d8367e7a1d383eb0a",
+    "swarm/X41/runs/scaled_offset_T_norm_V.json.gz": "fcb1048ef16c7395d3f0c935a3152d9e03a5230b978c1d06582298d8e42a7c42"
+  },
+  "original_rows": [
+    0,
+    4,
+    7
+  ],
+  "source_parameter_unit_checks": 6,
+  "scope": "Exact independent original affine-weight/offset/compact source identities, Lambda-only pseudo-reductions, norms/proportionality/global factor data and r\u00b2 scalar divisibility. q-adic multiplicities and determinant pencils are separate checks.",
+  "artifacts": [
+    {
+      "name": "check_T_source.arithinput000.sing",
+      "bytes": 1698239,
+      "sha256": "9a8a2581167894e92145ece8de8a4245c8480807a6ab3563f4d0283ee4499820",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_T_source.arithinput000.sing",
+          "sha256": "9a8a2581167894e92145ece8de8a4245c8480807a6ab3563f4d0283ee4499820"
+        }
+      ]
+    },
+    {
+      "name": "check_T_source.arithinput001.sing",
+      "bytes": 1699820,
+      "sha256": "5eb7283998a24c8bd37504de020eef6702b6490b26803fc1d2159972479b5db1",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_T_source.arithinput001.sing",
+          "sha256": "5eb7283998a24c8bd37504de020eef6702b6490b26803fc1d2159972479b5db1"
+        }
+      ]
+    },
+    {
+      "name": "check_T_source.arithinput002.sing",
+      "bytes": 1687352,
+      "sha256": "44a4e06f34107ef788bc4c28e690925233935a85734ec9ba0b9c1556bc00bf3b",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_T_source.arithinput002.sing",
+          "sha256": "44a4e06f34107ef788bc4c28e690925233935a85734ec9ba0b9c1556bc00bf3b"
+        }
+      ]
+    },
+    {
+      "name": "check_T_source.arithinput003.sing",
+      "bytes": 1695314,
+      "sha256": "db71949a497e2494a93a3f31055600c01919448ee2826cabbbcb06944a1478c9",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_T_source.arithinput003.sing",
+          "sha256": "db71949a497e2494a93a3f31055600c01919448ee2826cabbbcb06944a1478c9"
+        }
+      ]
+    },
+    {
+      "name": "check_T_source.arithinput004.sing",
+      "bytes": 493349,
+      "sha256": "4854325272051f1dc3924db2485f35574121032f227c4c35f6cb7fd88f03e410",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_T_source.arithinput004.sing",
+          "sha256": "4854325272051f1dc3924db2485f35574121032f227c4c35f6cb7fd88f03e410"
+        }
+      ]
+    },
+    {
+      "name": "check_T_source.sing",
+      "bytes": 27033,
+      "sha256": "9a083c5428f8e869f0a830727d5355974e4612f29b9db9036e6687a57dd58475",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_T_source.sing",
+          "sha256": "9a083c5428f8e869f0a830727d5355974e4612f29b9db9036e6687a57dd58475"
+        }
+      ]
+    },
+    {
+      "name": "check_T_source.solver.txt",
+      "bytes": 279,
+      "sha256": "4d1f49aec777ef7bc26a36b65353ee5090704d9033173937553b0771666c39ab",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_T_source.solver.txt",
+          "sha256": "4d1f49aec777ef7bc26a36b65353ee5090704d9033173937553b0771666c39ab"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+MINOR 5 row_23 terms 691 degrees [7, 3, 15, 9] gcd_terms 691 Kmultiple True
+MINOR 7 row_10 terms 1862 degrees [9, 4, 20, 13] gcd_terms 1 Kmultiple False
+MINOR 9 row_18 terms 1448 degrees [8, 3, 19, 12] gcd_terms 1 Kmultiple False
+MINOR 11 row_27 terms 2092 degrees [9, 4, 21, 13] gcd_terms 1 Kmultiple False
+MINOR 12 row_34 terms 1448 degrees [8, 3, 19, 12] gcd_terms 1 Kmultiple False
+MINOR 13 row_43 terms 1862 degrees [9, 4, 20, 13] gcd_terms 1 Kmultiple False
+LIGHT_RESOURCE_SCOPE_MB 200 Any interruption requires larger continuation; not a result.
+RESULTANT_STARTED 9
+GNU MP: Cannot allocate memory (size=16)
+timeout: the monitored command dumped core
+swarm/sw: line 110:    17 Aborted                    taskset -c "$cores" timeout "$t" "$py" "$@"

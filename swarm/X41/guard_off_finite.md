@@ -1,10 +1,10 @@
-Last updated 2026-11-22 21:35 by X41 (Codex), structural assistant
+Last updated 2026-11-22 21:47 by X41 (Codex), structural assistant
 
 # Exact finite-model exclusion away from the linear guard support
 
 Evidence: exact rational resultants and finite-cover identities, exact finite-algebra arithmetic at p=65521, and the proof below. The new arithmetic chain awaits independent replay. Formal referee grading remains separate. The script's isolated modular diagnostic is not itself a characteristic-zero theorem.
 
-Completed at this update: r=-16. The computation for r=-8 is active; r=2,8 are not asserted here yet. For each completed line, every FULL original normalized stage-11 solution with nonzero offsets must satisfy L_r(A,z)=0, with L_r the actual line-specific support in `guard_generic_finiteness.md`. This conclusion retains all finite exceptional parameters. It does not classify the points on L_r=0.
+Completed at this update: all four lines r=-16,-8,2,8. Every FULL original normalized stage-11 solution with nonzero offsets must satisfy L_r(A,z)=0, with L_r the actual line-specific support in `guard_generic_finiteness.md`. This conclusion retains all finite exceptional parameters. It does not classify the points on L_r=0.
 
 ## 1. Exact finite parameter branches
 
@@ -32,15 +32,15 @@ is finite over O on every piece.
 
 The exact modular Euclidean calculation is over the ENTIRE algebra F_p[z]/W. Whenever a leading coefficient is a nonunit, the calculation records its gcd with W and splits into the two coprime factors. W is checked squarefree modulo p. Both children are treated. No irreducibility or rational-root assumption enters.
 
-At r=-16, the degree263/427 pieces split respectively into95+168 and95+332. The degree168 and332 parts and the separate degree1 leading-degeneration fibres have unit A ideals. On each degree95 part, the retained A equations give a monic linear gcd A-A0. Thus the reduction of C_A is explicitly identified, including every component.
+At r=-16,-8,8, the degree263/427 pieces split respectively into95+168 and95+332. The degree168 and332 parts and the separate degree1 leading-degeneration fibres have unit A ideals. On each degree95 part, the retained A equations give a monic linear gcd A-A0. At r=2 both squarefree parameter bounds have degree258; each splits4+254, with a unit A ideal on the degree254 part and a linear A graph on the degree4 part. Thus the reduction of C_A is explicitly identified, including every component.
 
 Now impose the ORIGINAL necessary background polynomials in A,B,z from `guard_rank_elim.py`. On each surviving modular component, their leading B-coefficients have a recorded Bezout combination equal to1. Since C_A is finite over O, the quotient of C_A by the leading-coefficient ideal has zero reduction and is zero. Aligning B-degrees as in Section2 gives a monic B-polynomial in the necessary ideal. Therefore the quotient C_AB by these B equations is finite over O as well.
 
-The modular Euclidean traces identify the full B quotient on each surviving component with B=B0. In particular C_AB/p C_AB is the explicitly recorded degree95 parameter algebra; no A- or B-root is omitted.
+The modular Euclidean traces identify the full B quotient on each surviving component with B=B0. In particular C_AB/p C_AB is the explicitly recorded degree95 parameter algebra (degree4 at r=2); no A- or B-root is omitted.
 
 ## 4. All actual maximal minors exclude the residual algebra
 
-Evaluate the full exact linear-module matrix M at A0,B0 modulo p. The driver computes its actual maximal minors, rather than using only the earlier selected subset. Repeated extended gcds of these minor values with W end at1 on both degree95 components. Hence the finite O-algebra
+Evaluate the full exact linear-module matrix M at A0,B0 modulo p. The driver computes its actual maximal minors, rather than using only the earlier selected subset. Repeated extended gcds of these minor values with W end at1 on every surviving degree95/4 component. Hence the finite O-algebra
 
     C=C_AB/(all maximal minors of M)
 

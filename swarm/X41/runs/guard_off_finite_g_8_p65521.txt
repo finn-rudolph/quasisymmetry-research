@@ -1,0 +1,11 @@
+rational leading split 264 -> 263+1 seconds 0.799 rss 56224
+split 263 -> 95+168 seconds 1.2 rss 56224
+EMPTY rank-drop base 95 seconds 1.702 rss 57040
+leaf Wdegree 168 EMPTY A seconds 2.736 rss 62960
+leaf Wdegree 1 EMPTY A seconds 3.478 rss 63760
+rational leading split 428 -> 427+1 seconds 4.518 rss 66480
+split 427 -> 95+332 seconds 5.318 rss 70160
+EMPTY rank-drop base 95 seconds 5.788 rss 71920
+leaf Wdegree 332 EMPTY A seconds 10.208 rss 87600
+leaf Wdegree 1 EMPTY A seconds 13.833 rss 89360
+DONE seconds 20.439 rss 91440

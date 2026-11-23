@@ -1,0 +1,5 @@
+MATRIX_RANK 2 seconds 0.197
+ORIGINAL_ROW 0 degree 1 gcd_degree 1 seconds 0.228
+ORIGINAL_ROW 4 degree 3 gcd_degree 0 seconds 0.481
+ORIGINAL_ROW 7 degree 3 gcd_degree 0 seconds 0.839
+OUTPUT {'file': 'scaled_offset_T_Lambda_fibre_r6_p65521.json.gz', 'sha256': '1dd5783a2e3598e3ee466342060a581dee43ae819b03b1fe43435e49f8457015', 'bytes': 3163} seconds 0.8436361799977021 rss_kb 43396

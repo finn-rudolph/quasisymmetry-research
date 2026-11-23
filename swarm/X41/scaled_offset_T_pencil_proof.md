@@ -1,4 +1,4 @@
-Last updated 2026-11-22 21:32 by X41 (Codex), moving-family assistant
+Last updated 2026-11-22 21:45 by X41 (Codex), moving-family assistant
 
 # A finite parameter container on the T-kernel scalar chart
 
@@ -179,10 +179,14 @@ S_i=J*S_i' and resultant multiplicativity give
 This identity remains valid at Rc=0 because its displayed denominator is
 a unit on the stated chart. At an actual root with J!=0, the original
 F=G_i=0 imply S_i'=0, so E_i=0. At an actual root with J=0, Q=0 and F
-forces L=0. But the exact gcd of Res(P,J) and Res(P,L) is Qc, up to a
-rational constant, so such a root is impossible when Qc!=0. This is a
-root-specific argument: it also handles a parameter on Rc for which
-some other root of P makes J vanish.
+forces L=0. The exact gcd of Res(P,J) and Res(P,L) is Qc, up to a
+rational constant. Thus, off Qc, this case lies in the finite plane
+intersection Rc=Res(P,L)/Qc=0. After dropping the already invertible q,
+this is Rc=R1533=0 in the norm-factor notation. Those two parameter
+polynomials are coprime. Their isolated common zeros are retained, not
+asserted impossible. The finite container is the union of this
+intersection and E4=E7=0. This root-specific argument also handles a
+parameter on Rc for which some other root of P makes J vanish.
 
 ## Remaining cases and exact limits
 

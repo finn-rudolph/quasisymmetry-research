@@ -1,0 +1,2 @@
+FACTORING degree 152
+FACTORS [(1, 1), (4, 1), (19, 1), (22, 1), (38, 1), (68, 1)] seconds 0.139 rss 36044

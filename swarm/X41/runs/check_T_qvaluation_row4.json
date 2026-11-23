@@ -1,0 +1,70 @@
+{
+  "passed": true,
+  "seconds": 5.72279282900854,
+  "peak_RSS_KB": 42900,
+  "limit_reason": null,
+  "fatal_log_messages": [],
+  "updated": "2026-11-22 21:43 by X41 (Codex)",
+  "row": 4,
+  "q_divisibility": 18,
+  "truncation": 3,
+  "sources": {
+    "swarm/X41/runs/scaled_offset_T_qvaluation.manifest.json": "8caa180da6e8b3e4bc3590795bb5b67cf6243e06373340ae593c0d217afd8ca8",
+    "swarm/X41/runs/scaled_offset_T_qvaluation.json.gz.part0": "d24b4324bd9f38f554c3af40a6eadb43112bcc8a570c0ff18bfd9132c261abd3",
+    "swarm/X41/runs/scaled_offset_T_qvaluation.json.gz.part1": "ad8fa43d4b2aed0723744348e846ddd2e754ada429d645a85524f0b5c6057593",
+    "swarm/X41/runs/scaled_offset_T_compact.json.gz": "0c90ff2a7df1a004aede552f116ae7284b28c37336b5d7d3f378df100fb3cfed",
+    "swarm/X41/runs/scaled_offset_T_compact_row0.json.gz": "bbd0153f808c373f9d4d4a5049a12d16520745afb81959a6c59230927353c6cd",
+    "swarm/X41/runs/scaled_offset_T_compact_row4.json.gz": "ad53e2a7b14f51534f447e58df27cbbd829f76b12de0b479c93fd25334aef538"
+  },
+  "scope": "Independent Fraction Taylor source transform and exact Singular truncated pseudo-reduction/multiplication determinant prove the global q-adic scalar-resultant divisibility.",
+  "artifacts": [
+    {
+      "name": "check_T_qvaluation_row4.arithinput000.sing",
+      "bytes": 1685610,
+      "sha256": "0b2f0c990bfa67a9c56879c0291fc665d7d6b95a459f64b0034a00bef14c613e",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_T_qvaluation_row4.arithinput000.sing",
+          "sha256": "0b2f0c990bfa67a9c56879c0291fc665d7d6b95a459f64b0034a00bef14c613e"
+        }
+      ]
+    },
+    {
+      "name": "check_T_qvaluation_row4.arithinput001.sing",
+      "bytes": 1341268,
+      "sha256": "afba0f989bef3c38786667d5681c31cb096612d366266b127a64b1e030a9e515",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_T_qvaluation_row4.arithinput001.sing",
+          "sha256": "afba0f989bef3c38786667d5681c31cb096612d366266b127a64b1e030a9e515"
+        }
+      ]
+    },
+    {
+      "name": "check_T_qvaluation_row4.sing",
+      "bytes": 4024,
+      "sha256": "cdd56803f4bb0cb1ddbf72088fc281bf3af4b3f25ff8156a47d13acb3959cd13",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_T_qvaluation_row4.sing",
+          "sha256": "cdd56803f4bb0cb1ddbf72088fc281bf3af4b3f25ff8156a47d13acb3959cd13"
+        }
+      ]
+    },
+    {
+      "name": "check_T_qvaluation_row4.solver.txt",
+      "bytes": 114,
+      "sha256": "ad4c4117b2471e78cb32eb4268cddbb439c197d5308e38974ce6fd84c4a2f827",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_T_qvaluation_row4.solver.txt",
+          "sha256": "ad4c4117b2471e78cb32eb4268cddbb439c197d5308e38974ce6fd84c4a2f827"
+        }
+      ]
+    }
+  ]
+}

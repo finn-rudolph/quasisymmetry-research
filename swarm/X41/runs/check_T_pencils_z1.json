@@ -1,0 +1,71 @@
+{
+  "passed": true,
+  "seconds": 41.728479898010846,
+  "peak_RSS_KB": 26284,
+  "limit_reason": null,
+  "fatal_log_messages": [],
+  "updated": "2026-11-22 21:47 by X41 (Codex)",
+  "fixed": "z",
+  "value": 1,
+  "degrees": [
+    {
+      "row": 4,
+      "determinant_degree": 628,
+      "quotient_degree": 236
+    },
+    {
+      "row": 7,
+      "determinant_degree": 631,
+      "quotient_degree": 241
+    }
+  ],
+  "determinant_method": "degree-bound-plus-exact-integer-evaluations",
+  "sources": {
+    "swarm/X41/runs/scaled_offset_T_compact.json.gz": "0c90ff2a7df1a004aede552f116ae7284b28c37336b5d7d3f378df100fb3cfed",
+    "swarm/X41/runs/scaled_offset_T_pencil_cert.json.gz": "78c8fa0efa12a2f95112c789bf9ec626f747ff10c046c054ff794f66d2776a0e",
+    "swarm/X41/runs/scaled_offset_T_pencil_finish.json.gz": "63517abe3effa869a4c474b4b7805f72654baaf5ef1e02072129f07682489601",
+    "swarm/X41/runs/scaled_offset_T_pencil_z1.json.gz": "0ed3584e5ece87c12476ce01812c9253737a8c1ee29bb639e652569c47ff65dc",
+    "swarm/X41/runs/scaled_offset_T_reduced_row0.json.gz": "770a4e784e2bb173d0cb78f6537841be991a757fab1a47c44fc59739ddf96e57",
+    "swarm/X41/runs/scaled_offset_T_reduced_row4.json.gz": "483754960dc18e8f95578e8adbd6f6d6e83e8f0ff4e7b6fd8608a6d9f9445c2a",
+    "swarm/X41/runs/scaled_offset_T_reduced_row7.json.gz": "75a49d958239f13568f23b0f0296bc5cd7cbc94219b5cdb397e2efd69e89a7db"
+  },
+  "scope": "Independent construction, degree-dual bounds, exact Singular determinants, global-factor quotient pencil divisions, and coprime quotient pencils. Global divisibility is a separate source/q-adic/norm argument.",
+  "artifacts": [
+    {
+      "name": "check_T_pencils_z1.arithinput000.sing",
+      "bytes": 1450823,
+      "sha256": "35feac92a89bf00d5d0a90bcd282c2590517a55f30c568a5cc638cbb7d5bb6bf",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_T_pencils_z1.arithinput000.sing",
+          "sha256": "35feac92a89bf00d5d0a90bcd282c2590517a55f30c568a5cc638cbb7d5bb6bf"
+        }
+      ]
+    },
+    {
+      "name": "check_T_pencils_z1.sing",
+      "bytes": 9371,
+      "sha256": "e2d804bf08af90442919776fbdcd93b9206a87d36b84e717ea2f48e37cf924e5",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_T_pencils_z1.sing",
+          "sha256": "e2d804bf08af90442919776fbdcd93b9206a87d36b84e717ea2f48e37cf924e5"
+        }
+      ]
+    },
+    {
+      "name": "check_T_pencils_z1.solver.txt",
+      "bytes": 781,
+      "sha256": "5114cf9fb7c3fe1b2ae3fca8f6e673e5573b2efe43b3c2845f5fab2fb10f0ebf",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_T_pencils_z1.solver.txt",
+          "sha256": "5114cf9fb7c3fe1b2ae3fca8f6e673e5573b2efe43b3c2845f5fab2fb10f0ebf"
+        }
+      ]
+    }
+  ]
+}

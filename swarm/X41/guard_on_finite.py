@@ -1,5 +1,5 @@
-# Last updated 2026-11-22 21:33 by X41 (Codex), structural assistant
-"""Finite-algebra probe of every exact off-support parameter branch; no sampled roots.
+# Last updated 2026-11-22 21:46 by X41 (Codex), structural assistant
+"""Finite-algebra probe on the exact linear guard support; no sampled roots.
 
 Dynamic evaluation splits nonunit coefficients instead of discarding them. Retains
 unit, split, Euclidean, and leading-cover witnesses. Q inference needs finite-model proof.
@@ -7,27 +7,50 @@ unit, split, Euclidean, and leading-cover witnesses. Q inference needs finite-mo
 import argparse,gzip,json,time,subprocess,resource,hashlib,itertools
 from pathlib import Path
 from fractions import Fraction
-from flint import nmod_poly,fmpq_poly,fmpq_mpoly_ctx,Ordering
+from flint import fmpq,nmod_poly,fmpq_poly,fmpq_mpoly_ctx,Ordering
 from affine_reduce import parse
 H=Path(__file__).resolve().parent
 ap=argparse.ArgumentParser();ap.add_argument('--line',choices=['g_m16','g_m8','g_2','g_8'],required=True)
-ap.add_argument('--prime',type=int,default=65521);args=ap.parse_args();line=args.line;p=args.prime;start=time.time()
+ap.add_argument('--prime',type=int,default=65521);ap.add_argument('--exclude-degree',type=int,default=0)
+args=ap.parse_args();line=args.line;p=args.prime;start=time.time()
 def load(s):
     d=json.loads(gzip.decompress((H/'runs'/s).read_bytes()))
     if 'serialized_json_parts' not in d:return d
     raw=b''.join(gzip.decompress((H/'runs'/q['file']).read_bytes()) for q in d['serialized_json_parts'])
     assert hashlib.sha256(raw).hexdigest()==d['serialized_sha256'];return json.loads(raw)
-el=load('guard_rank_elim_'+line+'.json.gz');fac=load('guard_plane_factors_'+line+'.json.gz')
-extra=load('guard_refine_plane_'+line+'.json.gz');bounds=load('guard_refine_norm_'+line+'.json.gz')
-assert bounds['status'].startswith('COMPLETE')
+el=load('guard_rank_elim_'+line+'.json.gz');core=load('guard_explicit_'+line+'_core.json.gz')
 names=el['names'];c=fmpq_mpoly_ctx.get(names,ordering=Ordering.lex);A,B,z=c.gens()
-U=[parse(q['quotient'],c,names) for q in fac['quotient_factorizations']+extra['extra_resultants']]
 BP=[parse(q['polynomial'],c,names) for q in el['necessary_polynomials']]
 mat=load('guard_module_'+line+'_d3_rank'+('_subset' if line=='g_2' else '')+'.json.gz')
 matrix_polys=[[parse(q,c,names) for q in row['coefficients']] for row in mat['linear_rows']]
 original=load('guard_offsets_'+line+'.json.gz');n=len(original['normal_names'])
 oc=fmpq_mpoly_ctx.get(original['names'],ordering=Ordering.lex)
 original_polys=[parse(q['polynomial'],oc,original['names']) for q in original['rows']]
+cc=fmpq_mpoly_ctx.get(core['names'],ordering=Ordering.lex);cb,cz=cc.gens()
+Dc=parse(core['A_denominator'],cc,core['names']);Cc=parse(core['A_constant'],cc,core['names'])
+def transfer(f):
+    """Original B becomes the first variable A of the univariate-cover utility."""
+    return c.from_dict({(m[0],0,m[1]):co for m,co in f.to_dict().items()})
+D=transfer(Dc);C=transfer(Cc)
+def clearA(f):
+    d=max(f.degrees()[0],0);out=cc.constant(0)
+    for m,co in f.to_dict().items():out+=co*(-Cc)**m[0]*Dc**(d-m[0])*cb**m[1]*cz**m[2]
+    return out,d
+necessary=[];necessary_records=[]
+for i,f in enumerate(BP):
+    q,d=clearA(f);necessary.append(transfer(q));necessary_records.append({'source_index':i,'A_clearing_power':d,'polynomial':str(q)})
+raw_w=[parse(s,cc,core['names']) for s in core['kernel']['raw_cofactors']]
+quad=[];quad_records=[]
+for qr in core['scalar_rows']:
+    i=qr['source_index'];f=original_polys[i];assert all(sum(m[:n]) in [1,2] for m in f.to_dict())
+    power=max(m[n] for m in f.to_dict());coefs=[cc.constant(0),cc.constant(0)]
+    for m,co in f.to_dict().items():
+        v=co*(-Cc)**m[n]*Dc**(power-m[n])*cb**m[n+1]*cz**m[n+2]
+        for w,k in zip(raw_w,m[:n]):v*=w**k
+        coefs[sum(m[:n])-1]+=v
+    quad.append(coefs);quad_records.append({'source_index':i,'A_clearing_power':power,'linear_quadratic':list(map(str,coefs))})
+Hraw=quad[0][0]*quad[1][1]-quad[1][0]*quad[0][1];assert Hraw
+necessary.append(transfer(Hraw))
 denoms=0
 def scalar(q):
     global denoms
@@ -100,17 +123,25 @@ def leading_certificate(W,coeffs):
     assert g==wW*W+sum((q*a for q,a in zip(weights,coeffs)),poly([]))
     return {'gcd':ser(g),'coefficients':ps(coeffs),'weights':ps(weights),'weight_W':ser(wW)}
 out={'updated':subprocess.check_output(['date','+%Y-%m-%d %H:%M'],text=True).strip(),'line':line,'prime':p,
-     'scope':'MODULAR finite-algebra diagnostic. No Q exclusion without verified leading covers and completion of every branch.','branches':[]}
+     'scope':'MODULAR finite-algebra diagnostic on L=0. Cover utility first variable A denotes original B ONLY in cover records; all matrix/source records use original A,B.',
+     'necessary_backgrounds':necessary_records,'raw_cofactor_quadratics':quad_records,'universal_compatibility':str(Hraw),'branches':[]}
 def save(status):
     out.update({'status':status,'p_unit_input_denominators':denoms})
-    raw=(json.dumps(out,separators=(',',':'))+'\n').encode();payload=gzip.compress(raw,mtime=0);tag='guard_off_finite_'+line+'_p'+str(p)
-    if len(payload)>=1900000:
-        parts=[]
-        for i,k in enumerate(range(0,len(raw),1600000)):
-            name=tag+'_part'+str(i).zfill(3)+'.txt.gz';block=gzip.compress(raw[k:k+1600000],mtime=0)
-            assert len(block)<1900000;(H/'runs'/name).write_bytes(block);parts.append({'file':name,'sha256':hashlib.sha256(block).hexdigest()})
-        payload=gzip.compress(json.dumps({'serialized_json_parts':parts,'serialized_sha256':hashlib.sha256(raw).hexdigest()}).encode(),mtime=0)
-    (H/'runs'/(tag+'.json.gz')).write_bytes(payload)
+    tag='guard_on_finite_'+line+'_p'+str(p)+('_sans'+str(args.exclude_degree) if args.exclude_degree else '')
+    target=H/'runs'/(tag+'.json.gz');temp=H/'runs'/(tag+'.json.gz.tmp')
+    encoder=json.JSONEncoder(separators=(',',':'),default=int)
+    with gzip.GzipFile(filename=str(temp),mode='wb',mtime=0) as stream:
+        for piece in encoder.iterencode(out):stream.write(piece.encode())
+        stream.write(b'\n')
+    if temp.stat().st_size<1900000:temp.replace(target);return
+    parts=[];sha=hashlib.sha256()
+    with gzip.open(temp,'rb') as stream:
+        while True:
+            block=stream.read(1600000)
+            if not block:break
+            sha.update(block);name=tag+'_part'+str(len(parts)).zfill(3)+'.txt.gz';packed=gzip.compress(block,mtime=0)
+            assert len(packed)<1900000;(H/'runs'/name).write_bytes(packed);parts.append({'file':name,'sha256':hashlib.sha256(packed).hexdigest()})
+    target.write_bytes(gzip.compress(json.dumps({'serialized_json_parts':parts,'serialized_sha256':sha.hexdigest()}).encode(),mtime=0));temp.unlink()
 def report(s):
     rss=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
     print(s,'seconds',round(time.time()-start,3),'rss',rss,flush=True)
@@ -170,7 +201,13 @@ def offset_check(W,a0,b0,node):
             coeff=[rr.red(q) for q in coeff];leads.append(coeff[degree]);coeff=rr.trim(coeff)
             source.append({'index':i,'original_offset_degree':int(degree),'polynomial':ps(coeff)})
         node['source_rows']=source;infinity=leading_certificate(W,leads);node['infinity_leading_cover']=infinity
-        if infinity['gcd']!=[1]:node['status']='OPEN projective infinity degeneracy';report(node['status']);return
+        if infinity['gcd']!=[1]:
+            bad=poly(infinity['gcd']);good,rem=divmod(W,bad);assert not rem
+            if good.degree()==0:node['status']='OPEN projective infinity degeneracy';report(node['status']+' degree '+str(W.degree()));return
+            assert bad.gcd(good)==1
+            node['status']='SPLIT infinity';node['children']=[{},{}]
+            report('infinity split '+str(W.degree())+' -> '+str(bad.degree())+'+'+str(good.degree()))
+            offset_check(bad,a0,b0,node['children'][0]);offset_check(good,a0,b0,node['children'][1]);return
         common=[]
         for q in source:
             vec=[poly(v) for v in q['polynomial']]
@@ -192,24 +229,13 @@ def recurse(W,AP,node):
         for i,f in enumerate(AP):
             q=ring.coeffA(f)
             if not q:continue
-            common=ring.gcd(common,q,'A source '+str(i))
-            if len(common)==1:node['status']='EMPTY A';report('leaf Wdegree '+str(W.degree())+' EMPTY A');return
-        node['A_gcd']=ps(common)
-        if len(common)!=2:node['status']='OPEN A degree '+str(len(common)-1);report(node['status']);return
-        a0=-common[0];node['A0']=ser(a0)
-        cover=leading_certificate(W,[ring.lcB_atA(f,a0) for f in BP]);node['B_leading_cover']=cover
-        if cover['gcd']!=[1]:node['status']='OPEN B leading-cover degeneracy';report(node['status']);return
-        bg=[]
-        for i,f in enumerate(BP):
-            q=ring.atA(f,a0)
-            if not q:continue
-            bg=ring.gcd(bg,q,'B necessary '+str(i))
-            if len(bg)==1:node['status']='EMPTY B';report('leaf Wdegree '+str(W.degree())+' EMPTY B');return
-        node['B_gcd']=ps(bg)
-        if len(bg)==2:
-            b0=-bg[0];node['B0']=ser(b0);node['status']='FINITE AB';node['offsets']={}
-            offset_check(W,a0,b0,node['offsets'])
-        else:node['status']='OPEN B degree '+str(len(bg)-1);report(node['status'])
+            common=ring.gcd(common,q,'B necessary '+str(i))
+            if len(common)==1:node['status']='EMPTY B';report('leaf Wdegree '+str(W.degree())+' EMPTY B');return
+        node['B_gcd']=ps(common)
+        if len(common)!=2:node['status']='OPEN B degree '+str(len(common)-1);report(node['status']);return
+        b0=-common[0];dv=ring.coeffA(D)[0];cv=ring.coeffA(C)[0]
+        a0=-ring.red(cv*ring.inv(dv));node['A0']=ser(a0);node['B0']=ser(b0);node['status']='FINITE AB';node['offsets']={}
+        offset_check(W,a0,b0,node['offsets'])
     except Split as e:
         d=e.g;other,rem=divmod(W,d);assert not rem and d.degree()>0 and other.degree()>0
         assert d.gcd(other)==1
@@ -243,15 +269,25 @@ def rational_cover(Wq,AP,node):
     if cover['gcd']!=[1]:node['status']='OPEN accidental modular A leading degeneracy';report(node['status']);return
     node['status']='FINITE A COVER';node['tree']={};recurse(W,reduced,node['tree'])
 try:
-    for entry in bounds['branches']:
-        f=parse(entry['intersection'],c,names);arr=[0]*(f.degrees()[2]+1)
-        for m,co in f.to_dict().items():assert not any(m[:2]);arr[m[2]]=co
-        Wq=fmpq_poly(arr);x=fmpq_poly([0,1])
-        while not Wq[0]:Wq,rem=divmod(Wq,x);assert not rem
-        Wq/=Wq[Wq.degree()];Wq/=Wq.gcd(Wq.derivative())
-        F=parse(entry['first_factor'],c,names);AP=[F]+U
-        rec={'index':entry['first_factor_index']};out['branches'].append(rec)
-        rational_cover(Wq,AP,rec);save('PARTIAL: completed finite branches retained')
+    def univ(f):
+        arr=[0]*(f.degrees()[1]+1)
+        for m,co in f.to_dict().items():assert m[0]==0;arr[m[1]]=co
+        return fmpq_poly(arr)
+    Wq=fmpq_poly([1]);x=fmpq_poly([0,1])
+    for r in core['parameter_factors']:
+        w=univ(parse(r['polynomial'],cc,core['names']))
+        while not w[0]:w,rem=divmod(w,x);assert not rem
+        w/=w[w.degree()];w/=w.gcd(w.derivative());Wq*=w/Wq.gcd(w)
+    dd=univ(Dc);ee=univ(Cc);gg,s,t=dd.xgcd(ee);assert gg==1
+    removed=Wq.gcd(dd);Wq/=removed
+    out['D_zero_exclusion']={'D':str(dd),'C':str(ee),'s':str(s),'t':str(t),'removed_W_factor':str(removed)}
+    if args.exclude_degree:
+        factors=load('guard_on_factor_'+line+'.json.gz');ff=next(q for q in factors['factors'] if q['degree']==args.exclude_degree)
+        omit=fmpq_poly([fmpq(q) for q in ff['coefficients']]);quotient,rem=divmod(Wq,omit);assert not rem
+        out['explicit_rational_factor_excluded']={'degree':args.exclude_degree,'coefficients':[str(q) for q in omit.coeffs()]};Wq=quotient
+    checkring=Ring(poly(Wq.coeffs()));checkring.inv(poly(dd.coeffs()));out['D_unit']=checkring.units
+    rec={};out['branches'].append(rec);report('ON-SUPPORT parameter degree '+str(Wq.degree())+' universal H degree '+str(Hraw.degrees()))
+    rational_cover(Wq,necessary,rec);save('PARTIAL: completed finite branches retained')
     save('COMPLETE DIAGNOSTIC: inspect every leaf and leading-cover witness before any Q inference')
     report('DONE')
 except Exception as e:
