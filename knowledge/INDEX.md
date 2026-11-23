@@ -1,4 +1,4 @@
-Last updated 2026-11-23 08:59 by the referee of checks without a lane (Claude Opus 5.5)
+Last updated 2026-11-23 10:30 by the referee of S1 (Claude Opus 5.5)
 
 # Knowledge base: index (read by every agent at start)
 
@@ -203,7 +203,7 @@ superseded them, the commit that still holds the text); every index line states 
 - K54 [census] F_p census of every point at 15-25 primes with a positive control locates exceptional parameters
   (a known non-empty finite set showed points at 7 of 21 primes); evidence only, blind to rarely-fixed Galois orbits;
   at p = 43, 47 a third of CORE10's stage-9 fibres degenerate (escape cone, branch locus; monodromy S_536; M68).
-- K55 [AX] M31's (AX) exports are odd-even symmetric in (h0, g0, s0) (exact): +- pairs, even line eliminants.
+- K55 [AX] (AX) is odd-even symmetric in (h0, g0, s0) (exact): the mirror z -> -z; +- pairs, even line eliminants.
 - K56 [cert] Generic lower bound of a local length: a rational dual basis verified as identities (M49).
 - K58 [GB] Monomial pivots: eliminate in Singular over `ring (0,h0,g0,s0)`, log every cleardenom content as a guard
   (unless its quotient is already a row).
@@ -234,7 +234,9 @@ superseded them, the commit that still holds the text); every index line states 
   a line had died at 3 GB; nonzero-offset cases only bounded; not for the 536-sheet cover of (i).
 - K77 [AX][cert] Injectivity at every background: linearise in (background monomial) x unknown; the unknowns in the
   row module = no kernel at any background; coprime contents of several fraction-free orders give the generic
-  statement by gcds (M75, J11's v_s0 = 0 half, 2 min where msolve did not finish in 3 GB); sufficient only; not at
+  statement by gcds (M75, J11's v_s0 = 0 half, 2 min where msolve did not finish in 3 GB); Macaulay-linearise all
+  parameters but one and the contents are univariate: exceptional sets exact by comparing factors, then number-field
+  rank tests (M76: the five lines exact in seconds; the chart off finitely many points); sufficient only; not at
   stages 9-10.
 - K78 [AX][sym] Escape along L at stage 11: generator-level leading systems only exclude, with or without the
   quadratic terms (Lemma D, M78: N is dominated off explicit curves); raw face cones without torus zeros are

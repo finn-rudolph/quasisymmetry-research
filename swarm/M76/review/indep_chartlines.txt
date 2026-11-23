@@ -1,0 +1,21 @@
+### 2026-11-23 10:19:05 taskset -c 4-7 python -B swarm/M76/review/indep_lines.py chart:3 2 0,1,2,10,11,12
+chart line r = 3: active columns [0, 1, 2] (U1, U2, U3)
+  51 residual rows (s0 dropped, nonzero), 29 Y-columns
+  ==> 0: common to all 6 orders: 0 factors, degrees []: []
+  ==> 1: common to all 6 orders: 0 factors, degrees []: []
+  ==> 2: common to all 6 orders: 0 factors, degrees []: []
+### wall 61.95 s, maxrss 87016 kB
+### 2026-11-23 10:20:07 taskset -c 4-7 python -B swarm/M76/review/indep_lines.py chart:-4 2 0,1,2,10,11,12
+chart line r = -4: active columns [0, 1, 2] (U1, U2, U3)
+  51 residual rows (s0 dropped, nonzero), 28 Y-columns
+  ==> 0: common to all 6 orders: 0 factors, degrees []: []
+  ==> 1: common to all 6 orders: 0 factors, degrees []: []
+  ==> 2: common to all 6 orders: 0 factors, degrees []: []
+### wall 62.74 s, maxrss 90448 kB
+### 2026-11-23 10:21:10 taskset -c 4-7 python -B swarm/M76/review/indep_lines.py chart:4/5 2 0,1,2,10,11,12
+chart line r = 4/5: active columns [0, 1, 2] (U1, U2, U3)
+  51 residual rows (s0 dropped, nonzero), 29 Y-columns
+  ==> 0: common to all 6 orders: 0 factors, degrees []: []
+  ==> 1: common to all 6 orders: 0 factors, degrees []: []
+  ==> 2: common to all 6 orders: 0 factors, degrees []: []
+### wall 71.62 s, maxrss 92304 kB

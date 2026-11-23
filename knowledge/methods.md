@@ -1,4 +1,4 @@
-Last updated 2026-11-23 08:59 by the referee of checks without a lane (Claude Opus 5.5)
+Last updated 2026-11-23 10:30 by the referee of S1 (Claude Opus 5.5)
 
 # Knowledge base: methods and tools
 
@@ -214,11 +214,16 @@ header. msolve usage: `rules/LANE.md`; cluster operations: `rules/CLUSTER.md`; l
 ### K55. (AX) systems are odd-even symmetric in the parameters
 - Lesson: M31's (AX) conditions are invariant up to sign under (h0, g0, s0) -> -(h0, g0, s0) with a_n, s_j, ni_n
   odd and nr_n even. Every exceptional set is symmetric (hits come in +- pairs), a census needs half the points, and
-  an eliminant on a line through the origin is even (chart u = t^2 halves its degree).
-- Scope: M31's exports (ii-a), (i), (ii-b) at stages 9-10; the u-chart did not make the h0 = 0 eliminant fit in 3 GB.
-  Parity makes face roots degenerate in closure arguments (K67).
+  an eliminant on a line through the origin is even (chart u = t^2 halves its degree). The symmetry is geometric: the
+  reflection z -> -z through the osculating plane of the axis at the crossing commutes with the half-turn, keeps the
+  normal form and maps jets over (h, g, s) to jets over -(h, g, s); being an isometry it holds for every stage, every
+  part and every engine, and needs no check per export.
+- Scope: M31's exports (ii-a), (i), (ii-b) at stages 9-10 (the computed instance); the u-chart did not make the
+  h0 = 0 eliminant fit in 3 GB. Parity makes face roots degenerate in closure arguments (K67).
 - Evidence: exact (supports; referee's evaluation check). Source: M41 `sign_symmetry.py`, `even_line.py`,
-  `swarm/M41/REVIEW.md` verdict 6; added 2026-11-19 by the referee of M41
+  `swarm/M41/REVIEW.md` verdict 6; the mirror: [[2126543d|Jet dictionary at an axis-type crossing: torsion, Frenet
+  shear, flux Hessian, sigma' (S1, M32)]] (f), `swarm/S1/REVIEW.md` verdict 10; added 2026-11-19 by the referee of
+  M41, rewritten 2026-11-23 by the referee of S1
 
 ### K45. In a reduced jet model a solution "point" can be a family
 - Lesson: After constant-pivot elimination of the invariant stage-9 system, five even kernel coordinates of levels 7-8
@@ -532,18 +537,37 @@ header. msolve usage: `rules/LANE.md`; cluster operations: `rules/CLUSTER.md`; l
   Gauss and Bezout give injectivity at every background for p off a hypersurface of the others, with no Gröbner basis.
   At sample points a Singular module std over Q[t] (t the last parameter) checks the criterion exactly in a second
   engine; an empty fibre over one point of each common factor's cylinder shows the failure set has dimension <= 1.
+- Exact exceptional sets (M76): linearise the parameters too, all but one, by Macaulay rows (A2^k row_i, k <= K; take
+  the smallest K at which every e_U is in the row space mod p at a random point). The contents are then univariate,
+  two irreducible factors either coincide or have no common root, so the exceptional set of several orders is read off
+  by comparing factor sets (no resultants), and each common factor is decided by an exact rank test over Q(t0)
+  (regular representation, or Singular over the number field). With two parameters left, "no factor common to all
+  orders" already gives a FINITE exceptional set (not located); common curves are decided by the one-parameter method
+  along them. Per-row factor sets (only the contents in the final row's history) are sharper than the global list.
+  Pivot orders matter: with M75's rule "one of the few smallest rows" the bivariate candidate sets reached degree 3322
+  (all artefacts); random or other orders leave different, few common factors, and at every one met so far Prop. 1
+  held. A pivot-independent measurement of the true exceptional polynomial: Singular quotient(Mac_K, gen(e_u)) over
+  F_p[t] (0.3 s; a pure power of the line parameter on all five lines).
 - Scope: M75, the v_s0 = 0 half of J11 on X41's chart (N: 51 x 29 over Q[r, z, A2], rank 24 = 21 + 3): 2 min on one
-  core, exact; every line took 0.1-0.4 s. Mod p a plain chart run is cheap too: the whole chart with U1 = 1 and the
+  core, exact; every line took 0.1-0.4 s. M76: the five lines outside the chart (Macaulay K = 2, 138-165 rows, 1-3 s
+  per order, common factors of degree <= 2) and the chart with (r, z) left (153 rows, 2-3 min per order, fmpz_mpoly).
+  Walls: the chart with r alone (Macaulay in z and A2, K_z = 6, K_A2 = 3: 1428 x 5220) did not finish phase 1 in Python
+  in 15 min / 2.15 GB (cluster M76/CHARTELIM); Singular quotients over Q[t] on a line ran out of time or memory in
+  10-25 min (mod p: 0.3 s); exact one-parameter checks at an irrational line r = r0 (Q(r0)-coordinates, 306 rows at
+  degree 2) did not finish in 10 min. Mod p a plain chart run is cheap too: the whole chart with U1 = 1 and the
   stage <= 10 rows alone is [1] in 3-4 min (16 threads, 2.3 GB; M75/LEAVES), where the lane's runs had stopped at
   its own caps (100 s; a random normalisation at 2.4 GB): give the whole chart a real time limit before splitting it.
-  Sufficient only: the special hypersurface (d not computed) needs other methods (exactly: open; mod p: that run). It
+  Sufficient only: a failure of the criterion at a point is not a kernel. It
   fails where the system is not linear enough: at stage 10 only two of the three U are in the row space, at stage 9 a3
   is an eigenvalue of a 3 x 3 matrix (the half really fails there on a curve, [[a2ecf21b|The v_s0 = 0 half fails at
   stage 9 (M75)]]); on the normalized system (a constant column) the constant never enters the row space, so it gives
   no container for Gamma11 without higher Macaulay degrees (M75's Idea A, CLAIM mod p).
-- Evidence: exact, ACCEPTED ([[f835a25f|The v_s0 = 0 half of J11 is injective off a curve of X41's chart (M75)]]).
-  Source: `swarm/M75/theorem.md`, `macelim.py`, `generic_verify.py`, `swarm/M75/REVIEW.md` (verdicts 2-3); added
-  2026-11-23 04:21 by the referee of M75
+- Evidence: exact, ACCEPTED ([[f835a25f|The v_s0 = 0 half of J11 is injective off a curve of X41's chart (M75)]];
+  [[eae5508f|The v_s0 = 0 half of J11 on the five lines outside X41's chart (M76)]]; [[b10530d6|The v_s0 = 0 half of
+  J11 is injective off finitely many points of X41's chart (M76)]]). Source: `swarm/M75/theorem.md`, `macelim.py`,
+  `generic_verify.py`, `swarm/M75/REVIEW.md` (verdicts 2-3); `swarm/M76/theorem.md`, `uelim.py`, `rootcheck.py`,
+  `chart2_elim.py`, `swarm/M76/REVIEW.md`; added 2026-11-23 04:21 by the referee of M75; rewritten 2026-11-23 10:12 by
+  the referee of M76
 
 ## Local analysis at infinity, escaping solutions
 

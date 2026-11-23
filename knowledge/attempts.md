@@ -1,4 +1,4 @@
-Last updated 2026-11-23 08:59 by the referee of checks without a lane (Claude Opus 5.5)
+Last updated 2026-11-23 10:30 by the referee of S1 (Claude Opus 5.5)
 
 # Knowledge base: ledger of attempts per open statement
 
@@ -180,6 +180,18 @@ D_ell = {g0 s0 != 0, g0 (g0 - 4h0 + 4s0) > 0} ([[6394de0d|Scope of (AX) in Theor
   feasible: 15-25 min, 2.3 GB each); Singular over Q on the lines did not finish (1300 s; the referee's module std
   over Q[tau, a2]: 600 s). Scope: first order along L and the edge s0 = 0 only; decides (i) at no point of D_ell.
   `swarm/M75/result.md`, `swarm/M75/theorem.md`, `swarm/M75/REVIEW.md` (M75/LEAVES: its Addendum 2026-11-23).
+- M76 (round 10, Opus; I49, I50, computational, 150 min): the v_s0 = 0 half of J11 exactly, by K77 with a2 (on the
+  chart A2) Macaulay-linearised too. (1) The five lines outside X41's chart: exact at every tau != 0 and every
+  background, footing qexp's J (X41's line reductions replayed exactly) ([[eae5508f|The v_s0 = 0 half of J11 on the
+  five lines outside X41's chart (M76)]], ACCEPTED): univariate contents, the 14 factors common to all orders (degree
+  <= 2) pass exact rank tests. (2) X41's chart: exact off a finite set F of (r, z) ([[b10530d6|The v_s0 = 0 half of
+  J11 is injective off finitely many points of X41's chart (M76)]], ACCEPTED): eight orders over Z[r, z] share only
+  r = 3, 7r + z = 24 and M75's conic, each decided along the curve; F is not located (mod 65521 about 30 F_p-points
+  per U_m, Prop. 1 at all of them). Stopped: at its checkpoint; the chart with r the only parameter (1428 x 5220 over
+  Z[r]) did not finish phase 1 in Python (15 min, 2.15 GB; cluster M76/CHARTELIM); Singular over Q on a line did not
+  finish (600 s; the referee's on h0 = 0: none in 1500 s); exact resultants to locate F not attempted (factor degrees
+  up to (93, 50)). Scope: first order along L, the edge s0 = 0; decides (i) at no point of D_ell.
+  `swarm/M76/result.md`, `swarm/M76/theorem.md`, `swarm/M76/REVIEW.md`.
 - M74 (round 10 prior-art check, no lane; I42): M40's rank C <= 26 identity one stage up, the odd stage-10 block of
   M40's engine reduced by M70's staircase. Stopped: answered by the first test: the block is overdetermined by nine
   (M66's nine odd functionals), its 15 x 6 core has jet-dependent entries in every row, and no jet-independent row in
@@ -201,6 +213,16 @@ D_ell = {g0 s0 != 0, g0 (g0 - 4h0 + 4s0) > 0} ([[6394de0d|Scope of (AX) in Theor
   pointwise face certificate exists mod p (F4 degree <= 7); over Q(r, z) not tried. Scope: the edge s0 = 0 only;
   M75's reduced-coordinate classes untouched (domination for X41's reduced rows not checked). `swarm/M78/PRIOR_ART.md`,
   `rounds/R10/CHECKS_REVIEW.md` (verdicts 7-9).
+- S1 (round 10, Opus; the user's question, exploration, no prior-art check, 40 min of 150): a physical reading of (AX)'s
+  parameters and loci. Outcome: the near-axis dictionary of M32 Sec. 2 (round 3) re-derived, now from the jet alone and
+  exact for every jet ([[2126543d|Jet dictionary at an axis-type crossing: torsion, Frenet shear, flux Hessian, sigma'
+  (S1, M32)]]): tau = g/2 - h, u a pure Frenet shear of rate 2 s0, on D_ell s0 = 0 iff sigma'(x0) = 0 (a renaming of
+  (i)'s conclusion, no new handle); for Boozer fields g v = 4 (2 pi (iota - N/M)/(kappa L))^2 ([[5cedd853|Near-axis
+  reading of D_ell: g0 v0 = 4 (2 pi (iota - N/M)/(kappa L))^2 (S1, M32)]]); the sign symmetry is the mirror (K55);
+  symmetric jets over D_ell are helical. No physical reading of the guard ratios, conics (U13, U24), resonances or
+  Galois data; M23's first-order involution is not a symmetry of the stage-9 escape locus D (CLAIM, 65521, 6 points per
+  plane). Stopped: question answered. Scope: readings only; decides nothing. Proposals: I53 (near-axis periodicity, a Q8
+  question), I54, I55. `swarm/S1/result.md`, `swarm/S1/REVIEW.md`.
 - Guard locus h0 = 0: AXh0 (M27, ran in round 7, stage 10, 65521): no answer in 22 h at 70 GB; M31 H9 (stage 9 on
   h0 = 0, 65521 only): H9i timeout at 5 h 33 min, 68 GB, the (ii-a) parts OOM-killed at 128 GB; M51's h0 = 0 core (41
   equations in 12 unknowns): degree-12 wall at 3 GB; census only (M41); M64's count: functions from stage 7, stage 9
@@ -216,7 +238,8 @@ D_ell = {g0 s0 != 0, g0 (g0 - 4h0 + 4s0) > 0} ([[6394de0d|Scope of (AX) in Theor
   `rounds/R9/IDEAS.md`, tried in round 9 without a route: I1 (X39), I2 (partly), I4 (X38: one plane at stage 11 mod
   p), I5 (nothing lighter than the five functions), I20 (X40), I24 (M67: census, no quadruple zero); set aside: I6.
   Tried in round 10: I3 (X41, partly: the stage-11 local statement near L), I43 (answered for the constructed
-  points by X41; M75, partly: the v_s0 = 0 half generic exact, escape reduced; left: I49-I52), I42 (M74: no identity),
+  points by X41; M75, partly: the v_s0 = 0 half generic exact, escape reduced; left: I49-I52), I50 (M76: worked, the
+  lines exact), I49 (M76, partly: the chart off a finite set F, not located), I42 (M74: no identity),
   I48 (M77: census, plane on the cluster), I52 (M78: void at generator level). Open, in
   `rounds/R10/IDEAS.md` (numbers kept): I17 (smaller necessary subsystems), I18 (the bigrading as elimination
   weights), I23 (h0 = 0 through its stage-7/8 functions), I25 (X38's route at stage 10 or with a second exporter on
@@ -392,11 +415,17 @@ inputs (P_G), (U), (S), (S0), (R*) of [[0aaac2d6|Theorem B]].
 - Q7: M28 Theorems Q, K2 (orbits on parallel planes or spheres; trigonometric degree <= 2 => axisymmetric). Degree
   >= 3 not attempted since.
 - Q8, near-axis: L1, M5, M13 (QA / QH floors scale with the radius: Garren-Boozer, K11); M3, M10 (nearly circular
-  axes, fourth order); X8 (vacuum tower about a 3D closed axis: third-order solutions, fourth-order floor); X28 (axis
-  hierarchy; eta = -1 exclusions); X30, X35 (mode-2 theorems over Q, all eta; toric reduction); M23 (vacuum third order
-  = a flow on 7 numbers; closed axes pass third order with pressure; fourth iff F4 = D4 = 0; fifth fails numerically);
-  X31 (M23's axes certified; both explicit families fail fifth order). Open: vacuum third order on closed axes
-  (periodic orbits of M23's flow); a structural argument at order >= 4.
+  axes, fourth order); X8 (vacuum tower about a stellarator-symmetric 3D closed axis, one QA basin, nfp = 2: second
+  order solved to 3.6e-11; third order NOT solved, a resolved positive local residual 4.6e-6 with the axis amplitude
+  free; fourth order unresolved; numerical CLAIMs, `swarm/X8/result.md`); X28 (axis hierarchy; eta = -1
+  exclusions); X30, X35 (mode-2 theorems over Q, all eta; toric reduction); M23 (vacuum third order = a flow on 7
+  numbers; closed axes pass third order with pressure; fourth iff F4 = D4 = 0; fifth fails numerically); X31 (M23's
+  axes certified; both explicit families fail fifth order; V2: at a stellarator-symmetric point with kappa(0) = nu = 1,
+  T(0) = 0 only the helix, exact). Open: vacuum third order on closed axes (periodic orbits of M23's flow; a local
+  decision needs Taylor order 15-20, M23); a structural argument at order >= 4. Proposed, not run: S1's P1 (R10 I53),
+  the stellarator-symmetric version as symmetric periodic orbits through Fix(R), with the question whether
+  periodicity forces sigma'(phi0) = 0 (then (AX)(i) would not be needed for Boozer fields); referee's assessment in
+  `swarm/S1/REVIEW.md` (Open ends).
 
 ## Q9: cases outside every theorem
 

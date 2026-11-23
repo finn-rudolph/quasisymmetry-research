@@ -1,0 +1,32 @@
+B(0) = [0, 1, 0]  Hess chi(0) xy, xz = 1 -h
+level<=3 equations: 13  solutions: 1
+fixed by the equations: {c0: 1 - c4}
+free parameters left (chi cubic, h, u): [c3, c4, cz0, cz3, cz4, h]
+k0 = 1  g0 = -4*c3 + 4*h  s0 = c3 - cz3/2 - h/2
+parametrisation by (g, s): [{c3: -g/4 + h, cz3: -g/2 + h - 2*s}]
+M71 Lemma 3 (c) check: r = -d_z u_x - (h - g/2) = 0 ;  t = -d_x u_z - (2s - r) = 0
+(a) gamma'(0) = [0, 1, 0]  gamma''(0) = [1, 0, 0]  curvature = 1
+    torsion = (g - 2*h)/2  ; torsion - (g/2 - h) = 0
+    frame at 0: t = [0, 1, 0]  n = [1, 0, 0]  b = [0, 0, -1]  ; b.n'(0) - tau = 0  ; n.b'(0) + tau = 0
+(b) curl(B x u) through degree 1: [0, 0, 0]
+    grad psi - B x u through degree 1: [0, 0, 0]
+    H t at 0 (must vanish): [0, 0, 0]
+    Q(0) = [[-g/2 + 2*h - 2*s, 0], [0, -g/2]]  ; Q(0) - diag(-v/2, -g/2) = [[0, 0], [0, 0]]
+    Q'(0) = [[0, g*s], [g*s, 0]]  ; Q'_nb(0) - g s = 0
+(c) M_u = [[0, 0], [2*s, 0]]  ; M_B = [[0, g/2], [-g/2 + 2*h, 0]]
+    M_B - (h K + tau J) = [[0, 0], [0, 0]]
+    D - J Q(0) = [[0, 0], [0, 0]]  ; det D - g v/4 = 0
+    transport Q' = -(M^T Q + Q M) for M = M_B: [[0, 0], [0, 0]]  ; for M = M_u: [[0, 0], [0, 0]]
+(d) det Q(0) - g v/4 = 0
+    sigma'(0) = Q'_nb/sqrt(det Q) = A*(-A*mu + 2*h) + mu  ; minus 2 A s = 0
+    A^2 = Q_nn/Q_bb inverse check: (Q_bb/Q_nn) - g/v = 0
+(e) on the ellipse chart: s = -A*mu/2 + h + mu/(2*A)  tau = A*mu - h
+    identity mu (1 + A^2) - 2 A tau - 2 A s = 0
+    Hess chi(0) in (n, b, t): [[0, h, 1], [h, 0, 0], [1, 0, 0]]  -> P = 0 , T = -h
+    T = tau + nu A  <=>  nu = [-mu]
+    M23 Riccati at sigma = 0: sigma' = -A**2*mu + 2*A*h + mu  ; minus 2 A s = 0
+    D5 on s = 0: h = mu*(A - 1)*(A + 1)/(2*A)  tau = mu*(A**2 + 1)/(2*A)  tau^2 - h^2 - mu^2 = 0
+    rotation jets (s = 0, tau = 0 <=> g = 2h): g v = -4*h**2
+(f) mirror z -> -z: sigma-odd: True  B(0) = [0, 1, 0]  k0 = 1  level<=3 equations still hold: True
+    (h, g, s) -> ( -h , -g , -s )  ; sum with (h, g, s): [0, 0, 0]
+    time 4.1 s

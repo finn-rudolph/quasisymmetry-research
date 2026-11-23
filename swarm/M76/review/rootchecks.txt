@@ -1,0 +1,97 @@
+### 2026-11-23 09:53:54 lane's rootcheck.py (scratch copy) on the 14 common factors
+line g_m16 K=2 f=19*x^2 + 3 (degree 2): A over Q(tau0) is 147 x 261, rank 95 (rank_Q 190); 0.3s
+  e_(0,u) in the row space over Q(tau0): {'nr2': True, 'nr3': True, 's1v': True}; all: True; 1.0s
+    wall 1.14 s
+line g_m8 K=2 f=80*x^2 + (-1) (degree 2): A over Q(tau0) is 153 x 261, rank 96 (rank_Q 192); 0.2s
+  e_(0,u) in the row space over Q(tau0): {'ni2': True, 'nr2': True, 'nr3': True}; all: True; 0.7s
+    wall 0.82 s
+line g_m8 K=2 f=1408*x^2 + (-1) (degree 2): A over Q(tau0) is 153 x 261, rank 96 (rank_Q 192); 0.3s
+  e_(0,u) in the row space over Q(tau0): {'ni2': True, 'nr2': True, 'nr3': True}; all: True; 0.8s
+    wall 0.95 s
+line g_m8 K=2 f=11*x^2 + 3 (degree 2): A over Q(tau0) is 153 x 261, rank 96 (rank_Q 192); 0.3s
+  e_(0,u) in the row space over Q(tau0): {'ni2': True, 'nr2': True, 'nr3': True}; all: True; 0.8s
+    wall 0.96 s
+line g_2 K=2 f=28*x^2 + (-1) (degree 2): A over Q(tau0) is 165 x 324, rank 108 (rank_Q 216); 0.5s
+  e_(0,u) in the row space over Q(tau0): {'ni2': True, 'ni3': True, 's1v': True, 's2v': True}; all: True; 1.9s
+    wall 2.07 s
+line g_2 K=2 f=2*x^2 + 3 (degree 2): A over Q(tau0) is 165 x 324, rank 108 (rank_Q 216); 0.5s
+  e_(0,u) in the row space over Q(tau0): {'ni2': True, 'ni3': True, 's1v': True, 's2v': True}; all: True; 2.2s
+    wall 2.32 s
+line g_2 K=2 f=18*x^2 + 1 (degree 2): A over Q(tau0) is 165 x 324, rank 108 (rank_Q 216); 0.6s
+  e_(0,u) in the row space over Q(tau0): {'ni2': True, 'ni3': True, 's1v': True, 's2v': True}; all: True; 2.3s
+    wall 2.42 s
+line g_2 K=2 f=x^2 + 3 (degree 2): A over Q(tau0) is 165 x 324, rank 108 (rank_Q 216); 0.7s
+  e_(0,u) in the row space over Q(tau0): {'ni2': True, 'ni3': True, 's1v': True, 's2v': True}; all: True; 2.1s
+    wall 2.37 s
+line g_2 K=2 f=2*x^2 + 1 (degree 2): A over Q(tau0) is 165 x 324, rank 108 (rank_Q 216); 0.4s
+  e_(0,u) in the row space over Q(tau0): {'ni2': True, 'ni3': True, 's1v': True, 's2v': True}; all: True; 1.5s
+    wall 1.64 s
+line g_2 K=2 f=10*x^2 + (-1) (degree 2): A over Q(tau0) is 165 x 324, rank 108 (rank_Q 216); 0.4s
+  e_(0,u) in the row space over Q(tau0): {'ni2': True, 'ni3': True, 's1v': True, 's2v': True}; all: True; 1.6s
+    wall 1.70 s
+line g_8 K=2 f=928*x^2 + (-1) (degree 2): A over Q(tau0) is 153 x 261, rank 95 (rank_Q 190); 0.3s
+  e_(0,u) in the row space over Q(tau0): {'ni2': True, 'nr2': True, 'nr3': True}; all: True; 0.8s
+    wall 0.95 s
+line hzero K=2 f=3*x + (-1) (degree 1): A over Q(tau0) is 138 x 392, rank 91 (rank_Q 91); 0.1s
+  e_(0,u) in the row space over Q(tau0): {'ni2': True, 's1v': True}; all: True; 0.2s
+    wall 0.32 s
+line hzero K=2 f=3*x + 1 (degree 1): A over Q(tau0) is 138 x 392, rank 91 (rank_Q 91); 0.1s
+  e_(0,u) in the row space over Q(tau0): {'ni2': True, 's1v': True}; all: True; 0.2s
+    wall 0.31 s
+line hzero K=2 f=5*x^2 + (-3) (degree 2): A over Q(tau0) is 138 x 392, rank 91 (rank_Q 182); 0.4s
+  e_(0,u) in the row space over Q(tau0): {'ni2': True, 's1v': True}; all: True; 1.0s
+    wall 1.11 s
+### 2026-11-23 09:54:13 referee's indep_rootcheck_sing.py (Singular over Q[a]/(f), own construction of N) on the 14 common factors
+line g_m16 K=2 f=19*T**2 + 3: 147 Macaulay rows x 261 columns; Singular over Q[a]/(f):
+  rank 95; target nr2 in row space: 1; target nr3 in row space: 1; target s1v in row space: 1; time 0 
+  (0.2s)
+line g_m8 K=2 f=80*T**2 - 1: 153 Macaulay rows x 261 columns; Singular over Q[a]/(f):
+  rank 96; target ni2 in row space: 1; target nr2 in row space: 1; target nr3 in row space: 1; time 0 
+  (0.2s)
+line g_m8 K=2 f=1408*T**2 - 1: 153 Macaulay rows x 261 columns; Singular over Q[a]/(f):
+  rank 96; target ni2 in row space: 1; target nr2 in row space: 1; target nr3 in row space: 1; time 0 
+  (0.2s)
+line g_m8 K=2 f=11*T**2 + 3: 153 Macaulay rows x 261 columns; Singular over Q[a]/(f):
+  rank 96; target ni2 in row space: 1; target nr2 in row space: 1; target nr3 in row space: 1; time 0 
+  (0.2s)
+line g_2 K=2 f=28*T**2 - 1: 165 Macaulay rows x 324 columns; Singular over Q[a]/(f):
+  rank 108; target ni2 in row space: 1; target ni3 in row space: 1; target s1v in row space: 1; target s2v in row space: 1; time 0 
+  (0.2s)
+line g_2 K=2 f=2*T**2 + 3: 165 Macaulay rows x 324 columns; Singular over Q[a]/(f):
+  rank 108; target ni2 in row space: 1; target ni3 in row space: 1; target s1v in row space: 1; target s2v in row space: 1; time 0 
+  (0.2s)
+line g_2 K=2 f=18*T**2 + 1: 165 Macaulay rows x 324 columns; Singular over Q[a]/(f):
+  rank 108; target ni2 in row space: 1; target ni3 in row space: 1; target s1v in row space: 1; target s2v in row space: 1; time 0 
+  (0.2s)
+line g_2 K=2 f=T**2 + 3: 165 Macaulay rows x 324 columns; Singular over Q[a]/(f):
+  rank 108; target ni2 in row space: 1; target ni3 in row space: 1; target s1v in row space: 1; target s2v in row space: 1; time 0 
+  (0.2s)
+line g_2 K=2 f=2*T**2 + 1: 165 Macaulay rows x 324 columns; Singular over Q[a]/(f):
+  rank 108; target ni2 in row space: 1; target ni3 in row space: 1; target s1v in row space: 1; target s2v in row space: 1; time 0 
+  (0.2s)
+line g_2 K=2 f=10*T**2 - 1: 165 Macaulay rows x 324 columns; Singular over Q[a]/(f):
+  rank 108; target ni2 in row space: 1; target ni3 in row space: 1; target s1v in row space: 1; target s2v in row space: 1; time 0 
+  (0.2s)
+line g_8 K=2 f=928*T**2 - 1: 153 Macaulay rows x 261 columns; Singular over Q[a]/(f):
+  rank 95; target ni2 in row space: 1; target nr2 in row space: 1; target nr3 in row space: 1; time 0 
+  (0.2s)
+line hzero K=2 f=3*T - 1: 138 Macaulay rows x 392 columns; Singular over Q[a]/(f):
+  rank 91; target ni2 in row space: 1; target s1v in row space: 1; time 0 
+  (0.1s)
+line hzero K=2 f=3*T + 1: 138 Macaulay rows x 392 columns; Singular over Q[a]/(f):
+  rank 91; target ni2 in row space: 1; target s1v in row space: 1; time 0 
+  (0.1s)
+line hzero K=2 f=5*T**2 - 3: 138 Macaulay rows x 392 columns; Singular over Q[a]/(f):
+  rank 91; target ni2 in row space: 1; target s1v in row space: 1; time 0 
+  (0.2s)
+### negative controls (K too small: membership must FAIL somewhere)
+line g_m16 K=1 f=19*T**2 + 3: 98 Macaulay rows x 232 columns; Singular over Q[a]/(f):
+  rank 69; target nr2 in row space: 0; target nr3 in row space: 0; target s1v in row space: 0; time 0 
+  (0.1s)
+line g_m16 K=0 f=19*T**2 + 3: 49 Macaulay rows x 203 columns; Singular over Q[a]/(f):
+  rank 37; target nr2 in row space: 0; target nr3 in row space: 0; target s1v in row space: 0; time 0 
+  (0.1s)
+line hzero K=0 f=3*T - 1: 46 Macaulay rows x 336 columns; Singular over Q[a]/(f):
+  rank 37; target ni2 in row space: 0; target s1v in row space: 0; time 0 
+  (0.1s)
+### 2026-11-23 09:55:26 done

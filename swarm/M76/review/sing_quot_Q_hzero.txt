@@ -1,0 +1,15 @@
+# Referee of M76, 2026-11-23: exact Singular quotient over Q[tau] on h0 = 0 (the smallest line), K = 2: taskset -c 4-7 python -B swarm/M76/sing_quot.py hzero 2 <timeout> 0 on a scratch copy.
+## first attempt (09:55), ulimit -v 3 GB, timeout 1200 s:
+
+Singular error: no more memory
+System 266740k:266740k Appl 246832k/2822k Malloc 235319k/0k Valloc 14336k/2822k Pages 3014/570 Regions 7:7 Internal: 968
+
+halt 14
+ 
+hzero K=2: 163.5s
+### wall 163.76 s, maxrss 285108 kB
+## second attempt (09:58), ulimit -v 6 GB, timeout 1500 s:
+NO ANSWER: Singular timed out after 1500 s
+hzero K=2: 1500.2s
+### wall 1500.45 s, maxrss 1025448 kB
+## reading: no answer (resource limit, no mathematical result); mod p the same computation takes 0.2 s (review/sing_quot_rerun.txt).

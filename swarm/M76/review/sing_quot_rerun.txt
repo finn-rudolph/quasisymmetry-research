@@ -1,0 +1,47 @@
+# Referee of M76, 2026-11-23 09:54: rerun of sing_quot.py (Singular quotient(Mac_K, gen(target)) over F_p[tau], factorised generator) on a scratch copy: taskset -c 4-7 python -B swarm/M76/sing_quot.py <line> <K> 300 <p>, p = 65521 (the lane's prime) and 32003 (new); 0.1-0.5 s each. Non-tau factors printed as <poly>. One line per target: generator degree, then the multiplicities of the factor list; "1,k" means the factor list is (1, t), i.e. the generator is t^k; on h0 = 0 at K = 1 the list has six (65521) or eight (32003) non-tau factors besides t^6.
+## g_m16 2 p=65521
+   target nr2: quotient generators 1, deg 9 | multiplicities    1,9
+   target nr3: quotient generators 1, deg 9 | multiplicities    1,9
+   target s1v: quotient generators 1, deg 10 | multiplicities    1,10
+## g_m8 2 p=65521
+   target ni2: quotient generators 1, deg 10 | multiplicities    1,10
+   target nr2: quotient generators 1, deg 9 | multiplicities    1,9
+   target nr3: quotient generators 1, deg 9 | multiplicities    1,9
+## g_2 2 p=65521
+   target ni2: quotient generators 1, deg 8 | multiplicities    1,8
+   target ni3: quotient generators 1, deg 8 | multiplicities    1,8
+   target s1v: quotient generators 1, deg 8 | multiplicities    1,8
+   target s2v: quotient generators 1, deg 8 | multiplicities    1,8
+## g_8 2 p=65521
+   target ni2: quotient generators 1, deg 10 | multiplicities    1,10
+   target nr2: quotient generators 1, deg 9 | multiplicities    1,9
+   target nr3: quotient generators 1, deg 9 | multiplicities    1,9
+## hzero 2 p=65521
+   target ni2: quotient generators 1, deg 5 | multiplicities    1,5
+   target s1v: quotient generators 1, deg 5 | multiplicities    1,5
+## hzero 1 p=65521
+   target ni2: quotient generators 1, deg 66 | multiplicities    1,1,1,1,1,1,1,6
+   target s1v: quotient generators 1, deg 66 | multiplicities    1,1,1,1,1,1,1,6
+## g_m16 2 p=32003
+   target nr2: quotient generators 1, deg 9 | multiplicities    1,9
+   target nr3: quotient generators 1, deg 9 | multiplicities    1,9
+   target s1v: quotient generators 1, deg 10 | multiplicities    1,10
+## g_m8 2 p=32003
+   target ni2: quotient generators 1, deg 10 | multiplicities    1,10
+   target nr2: quotient generators 1, deg 9 | multiplicities    1,9
+   target nr3: quotient generators 1, deg 9 | multiplicities    1,9
+## g_2 2 p=32003
+   target ni2: quotient generators 1, deg 8 | multiplicities    1,8
+   target ni3: quotient generators 1, deg 8 | multiplicities    1,8
+   target s1v: quotient generators 1, deg 8 | multiplicities    1,8
+   target s2v: quotient generators 1, deg 8 | multiplicities    1,8
+## g_8 2 p=32003
+   target ni2: quotient generators 1, deg 10 | multiplicities    1,10
+   target nr2: quotient generators 1, deg 9 | multiplicities    1,9
+   target nr3: quotient generators 1, deg 9 | multiplicities    1,9
+## hzero 2 p=32003
+   target ni2: quotient generators 1, deg 5 | multiplicities    1,5
+   target s1v: quotient generators 1, deg 5 | multiplicities    1,5
+## hzero 1 p=32003
+   target ni2: quotient generators 1, deg 66 | multiplicities    1,1,1,1,1,1,1,1,1,6
+   target s1v: quotient generators 1, deg 66 | multiplicities    1,1,1,1,1,1,1,1,1,6

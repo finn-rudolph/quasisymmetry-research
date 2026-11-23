@@ -1,4 +1,4 @@
-Last updated 2026-11-23 08:59 by the referee of checks without a lane (Claude Opus 5.5)
+Last updated 2026-11-23 10:30 by the referee of S1 (Claude Opus 5.5)
 
 # Knowledge reviews
 
@@ -420,3 +420,23 @@ By the referee of checks without a lane (`rounds/R10/CHECKS_REVIEW.md`, Knowledg
 | K78 | T | rewritten (index line) | M78's Lemma D (ACCEPTED, verdict 7): with the quadratic terms the raw generator-level leading systems along L are the face ones off explicit curves, so they only exclude (raw face cones without torus zeros) and never show escape; the reduced-coordinate classes of M75 are not covered (Errors 2-3) |
 | K71 | M | rewritten (a fifth failed way; index line) | M74 (verdicts 1-3): the odd stage-10 block has no jet-independent row in (dP, du11), so rank C <= 26 has no stage-11 analogue |
 | attempts.md | A | (AX)(i): lines M74, M77, M78; open leads (I42, I48, I52 tried) | the three checks refereed |
+
+## Review of M76 (23 Nov)
+
+By the referee of M76 (`swarm/M76/REVIEW.md`, Knowledge changes). One row per entry touched.
+
+| Entry | File | Action | Reason |
+|---|---|---|---|
+| K77 | T | rewritten (index line) | M76 (verdicts 3-5): Macaulay-linearising all parameters but one makes the contents univariate, so exceptional sets become exact by factor comparison and number-field rank tests (the five lines exact in seconds; the chart off a finite set); its walls (r-only chart in Python, Singular over Q) and the pivot-order artefacts recorded |
+| attempts.md | A | (AX)(i): M76 line; open leads (I49, I50 tried) | M76 refereed |
+
+## Review of S1 (23 Nov)
+
+By the referee of S1 (`swarm/S1/REVIEW.md`, Knowledge changes). One row per entry touched.
+
+| Entry | File | Action | Reason |
+|---|---|---|---|
+| K55 | T | rewritten (and index line) | S1 (verdict 10): the sign symmetry is the mirror z -> -z through the osculating plane at the crossing (exact), so it holds for every stage, part and engine |
+| attempts.md | A | (AX)(i): S1 line | S1 refereed: dictionary (= M32 Sec. 2, now jet-intrinsic), no physical reading of the ledger's loci, iota_1 not a symmetry of D (CLAIM) |
+| attempts.md | A | Q8 line rewritten | X8's entry said "third-order solutions, fourth-order floor" (its brief's title); its result is no third-order solution in one stellarator-symmetric QA basin (CLAIM); X31 V2 and S1's P1 (I53) added |
+| K68 | P | kept | S1 ran without a prior-art check (the user's choice) and re-derived M32 Sec. 2 (round 3) as new: one more instance of "never skip the check for a new question"; no rewrite needed |

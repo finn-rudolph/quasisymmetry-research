@@ -1,0 +1,96 @@
+# Referee of M76, 2026-11-23: reruns of the lane's scripts on a scratch copy of swarm/M76, swarm/M75 and X41's data files (sha256 of J_L11.json.gz and the five guard11 files equal to the recorded ones), cores 4-7, ulimit -v 3 GB, python-flint 0.9.0.
+## 1. replay.py (all five lines): taskset -c 4-7 python -B swarm/M76/replay.py; wall 6.8 s, 140 MB
+g_m16: 18 pivots replayed (all units), pivot rows equal to X41's: 18/18; residual rows: mine 49 distinct, X41 49, equal sets: True (1.3s)
+g_m8: 18 pivots replayed (all units), pivot rows equal to X41's: 18/18; residual rows: mine 51 distinct, X41 51, equal sets: True (1.4s)
+g_2: 17 pivots replayed (all units), pivot rows equal to X41's: 17/17; residual rows: mine 55 distinct, X41 55, equal sets: True (1.4s)
+g_8: 18 pivots replayed (all units), pivot rows equal to X41's: 18/18; residual rows: mine 51 distinct, X41 51, equal sets: True (1.5s)
+hzero: 18 pivots replayed (all units), pivot rows equal to X41's: 18/18; residual rows: mine 46 distinct, X41 46, equal sets: True (1.0s)
+ALL EQUAL: True {'g_m16': True, 'g_m8': True, 'g_2': True, 'g_8': True, 'hzero': True}
+   (referee: the 87 row labels of J_L11 are distinct, so replay.py's label-keyed row dictionary loses no row)
+## 2. uelim.py on the five lines (taskset -c 4-7 python -B swarm/M76/uelim.py <line> <K> <seeds>); per-elimination lines 'last row e_u: True' omitted (all True)
+### 09:47:55 uelim.py g_m16 2 0,1,2,3,101,102
+line g_m16 K=2: 49 base rows, Macaulay 147 rows, u=['nr2', 'nr3', 's1v']
+  ==> u=nr2: irreducible content factors common to all 6 eliminations: 1, tau-degrees [2]
+      19*x^2 + 3
+  ==> u=nr3: irreducible content factors common to all 6 eliminations: 1, tau-degrees [2]
+      19*x^2 + 3
+  ==> u=s1v: irreducible content factors common to all 6 eliminations: 1, tau-degrees [2]
+      19*x^2 + 3
+### wall 238.67 s, maxrss 103284 kB
+### 09:51:54 uelim.py g_m8 2 0,1,2,3
+line g_m8 K=2: 51 base rows, Macaulay 153 rows, u=['ni2', 'nr2', 'nr3']
+  ==> u=ni2: irreducible content factors common to all 4 eliminations: 3, tau-degrees [2, 2, 2]
+      1408*x^2 + (-1)
+      80*x^2 + (-1)
+      11*x^2 + 3
+  ==> u=nr2: irreducible content factors common to all 4 eliminations: 3, tau-degrees [2, 2, 2]
+      1408*x^2 + (-1)
+      80*x^2 + (-1)
+      11*x^2 + 3
+  ==> u=nr3: irreducible content factors common to all 4 eliminations: 3, tau-degrees [2, 2, 2]
+      1408*x^2 + (-1)
+      80*x^2 + (-1)
+      11*x^2 + 3
+### wall 22.72 s, maxrss 40704 kB
+### 09:52:17 uelim.py g_2 2 0,1,2,3
+line g_2 K=2: 55 base rows, Macaulay 165 rows, u=['ni2', 'ni3', 's1v', 's2v']
+  ==> u=ni2: irreducible content factors common to all 4 eliminations: 6, tau-degrees [2, 2, 2, 2, 2, 2]
+      2*x^2 + 1
+      18*x^2 + 1
+      10*x^2 + (-1)
+      x^2 + 3
+      2*x^2 + 3
+      28*x^2 + (-1)
+  ==> u=ni3: irreducible content factors common to all 4 eliminations: 6, tau-degrees [2, 2, 2, 2, 2, 2]
+      2*x^2 + 1
+      18*x^2 + 1
+      10*x^2 + (-1)
+      x^2 + 3
+      2*x^2 + 3
+      28*x^2 + (-1)
+  ==> u=s1v: irreducible content factors common to all 4 eliminations: 6, tau-degrees [2, 2, 2, 2, 2, 2]
+      2*x^2 + 1
+      18*x^2 + 1
+      10*x^2 + (-1)
+      x^2 + 3
+      2*x^2 + 3
+      28*x^2 + (-1)
+  ==> u=s2v: irreducible content factors common to all 4 eliminations: 5, tau-degrees [2, 2, 2, 2, 2]
+      2*x^2 + 1
+      10*x^2 + (-1)
+      x^2 + 3
+      2*x^2 + 3
+      28*x^2 + (-1)
+### wall 32.42 s, maxrss 43316 kB
+### 09:52:49 uelim.py g_8 2 0,1,2,3
+line g_8 K=2: 51 base rows, Macaulay 153 rows, u=['ni2', 'nr2', 'nr3']
+  ==> u=ni2: irreducible content factors common to all 4 eliminations: 1, tau-degrees [2]
+      928*x^2 + (-1)
+  ==> u=nr2: irreducible content factors common to all 4 eliminations: 1, tau-degrees [2]
+      928*x^2 + (-1)
+  ==> u=nr3: irreducible content factors common to all 4 eliminations: 1, tau-degrees [2]
+      928*x^2 + (-1)
+### wall 20.54 s, maxrss 40184 kB
+### 09:53:10 uelim.py hzero 1 0,1,2,3
+line hzero K=1: 46 base rows, Macaulay 92 rows, u=['ni2', 's1v']
+  ==> u=ni2: irreducible content factors common to all 4 eliminations: 1, tau-degrees [60]
+  ==> u=s1v: irreducible content factors common to all 4 eliminations: 1, tau-degrees [60]
+### wall 4.54 s, maxrss 37776 kB
+### 09:53:14 uelim.py hzero 2 0,1,2,3
+line hzero K=2: 46 base rows, Macaulay 138 rows, u=['ni2', 's1v']
+  ==> u=ni2: irreducible content factors common to all 4 eliminations: 3, tau-degrees [1, 1, 2]
+      3*x + 1
+      3*x + (-1)
+      5*x^2 + (-3)
+  ==> u=s1v: irreducible content factors common to all 4 eliminations: 3, tau-degrees [1, 1, 2]
+      3*x + 1
+      3*x + (-1)
+      5*x^2 + (-3)
+### wall 10.22 s, maxrss 39448 kB
+## sha256 of the rerun factor files against runs/SHA256.txt
+e2cd575c0e5c58f621b935aae8668e16723f14ec16604bcccf56292b95e29f29  uelim_g_m16_K2_0-1-2-3-101-102.json  equal to the lane's: yes
+30eae4d2ab27db6026439d1ee4bd1870347dc35e88855b7b6cb49cfaa673b969  uelim_g_m8_K2_0-1-2-3.json  equal to the lane's: yes
+2b28e874587fa7921bd59d23cce8a86d0868682bff8790086031c4146b238090  uelim_g_2_K2_0-1-2-3.json  equal to the lane's: yes
+b053394a0870505dfd3f43f539fe6d5aba40995d4240f41799009b721780b343  uelim_g_8_K2_0-1-2-3.json  equal to the lane's: yes
+e648f7bb2a81bbdc1a47fdfd822fa0a6a6850e25550c6313a9e7ca533791d978  uelim_hzero_K1_0-1-2-3.json  equal to the lane's: yes
+ed8a8a8fe0634f4a4fc7a27f25e8b600dbd94e8af5d253b8785e402be2ed96fd  uelim_hzero_K2_0-1-2-3.json  equal to the lane's: yes

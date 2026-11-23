@@ -1,0 +1,7 @@
+### 2026-11-23 10:04:39 referee's Singular root checks at the factors common to all of the referee's own orders (indep_lines_more.txt)
+line g_2 K=2 f=18*T**2 + 1: 165 Macaulay rows x 324 columns; Singular over Q[a]/(f):
+  rank 108; target ni2 in row space: 1; target ni3 in row space: 1; target s1v in row space: 1; target s2v in row space: 1; time 0 
+  (0.3s)
+line hzero K=2 f=3*T**2 - 4: 138 Macaulay rows x 392 columns; Singular over Q[a]/(f):
+  rank 91; target ni2 in row space: 1; target s1v in row space: 1; time 0 
+  (0.3s)

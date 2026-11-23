@@ -1,0 +1,6 @@
+# Referee of M76, 2026-11-23 10:08: taskset -c 4-7 python -B swarm/M76/review/chart_common_gcd.py <seeds 0-3: the referee's rerun of chart2_elim.py 2 0,1,2,3 (scratch copy, 655 s, 255 MB; factor sets identical to the lane's chart2_K2_0.json, chart2_K2_1-2-3.json for every (seed, target))> <seeds 4-7: the lane's chart2_K2_4-5-6-7.json, sha256 as in runs/SHA256.txt>
+U1: 8 orders (seeds [0, 1, 2, 3, 4, 5, 6, 7]); factors of seed 0 with a non-constant gcd against a factor of every other order: ['18*r^2 - 30*r - z + 16', '7*r + z - 24', 'r - 3']
+U2: 8 orders (seeds [0, 1, 2, 3, 4, 5, 6, 7]); factors of seed 0 with a non-constant gcd against a factor of every other order: ['18*r^2 - 30*r - z + 16', '7*r + z - 24', 'r - 3']
+U3: 8 orders (seeds [0, 1, 2, 3, 4, 5, 6, 7]); factors of seed 0 with a non-constant gcd against a factor of every other order: ['18*r^2 - 30*r - z + 16', '7*r + z - 24', 'r - 3']
+### wall 1257.98 s, maxrss 423916 kB
+## (a second invocation on seeds 0-3 alone was stopped by the referee after the eight-order result: not needed; the lane's combine2.py gives the same three for seeds 0-3 by string comparison, `runs/chart2_common.txt`)

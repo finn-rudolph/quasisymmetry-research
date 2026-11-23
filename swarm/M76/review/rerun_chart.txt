@@ -1,0 +1,257 @@
+# Referee of M76, 2026-11-23: reruns of the lane's chart scripts on a scratch copy (cores 4-7, ulimit -v 3 GB).
+## 1. taskset -c 4-7 python -B swarm/M76/chart2_elim.py 2 0,1,2,3 (09:57-10:08; wall 655 s, 255 MB)
+chart (r, z), A2-Macaulay K=2: 153 rows; targets ['U1', 'U2', 'U3']
+  seed 0: phase 1 done, 11 rows left; 49.5s
+    target U1: last row e_U: True; 32 non-unit factors, total degrees [1, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 3, 4, 5, 5, 5, 5, 5, 6, 9, 10, 19, 26, 37, 39, 41, 45, 48, 68, 90]
+    target U2: last row e_U: True; 32 non-unit factors, total degrees [1, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 3, 4, 5, 5, 5, 5, 5, 6, 9, 10, 19, 26, 37, 39, 41, 45, 48, 65, 90]
+    target U3: last row e_U: True; 32 non-unit factors, total degrees [1, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 3, 4, 5, 5, 5, 5, 5, 6, 9, 10, 19, 26, 37, 39, 41, 45, 48, 68, 90]
+  seed 0 done; 128.4s
+  seed 1: phase 1 done, 10 rows left; 28.7s
+    target U1: last row e_U: True; 54 non-unit factors, total degrees [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 4, 4, 5, 5, 5, 5, 6, 6, 7, 7, 8, 9, 9, 9, 10, 12, 13, 14, 26, 34, 51, 54, 60, 68, 94]
+    target U2: last row e_U: True; 54 non-unit factors, total degrees [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 4, 4, 5, 5, 5, 5, 6, 6, 7, 7, 8, 9, 9, 9, 10, 12, 13, 14, 26, 34, 51, 54, 60, 68, 93]
+    target U3: last row e_U: True; 54 non-unit factors, total degrees [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 4, 4, 5, 5, 5, 5, 6, 6, 7, 7, 8, 9, 9, 9, 10, 12, 13, 14, 26, 34, 51, 54, 60, 68, 94]
+  seed 1 done; 114.7s
+  seed 2: phase 1 done, 13 rows left; 68.8s
+    target U1: last row e_U: True; 37 non-unit factors, total degrees [1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 4, 5, 5, 5, 5, 7, 7, 8, 11, 13, 22, 26, 26, 30, 50, 53, 60, 73, 92]
+    target U2: last row e_U: True; 41 non-unit factors, total degrees [1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 4, 5, 5, 5, 5, 5, 7, 7, 8, 8, 11, 13, 22, 26, 26, 30, 50, 53, 60, 70, 90]
+    target U3: last row e_U: True; 37 non-unit factors, total degrees [1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 4, 5, 5, 5, 5, 7, 7, 8, 11, 13, 22, 26, 26, 30, 50, 53, 60, 68, 90]
+  seed 2 done; 239.3s
+  seed 3: phase 1 done, 13 rows left; 74.9s
+    target U1: last row e_U: True; 38 non-unit factors, total degrees [1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 4, 4, 4, 4, 5, 6, 7, 9, 10, 11, 17, 18, 21, 25, 30, 36, 37, 43, 45, 65, 91]
+    target U2: last row e_U: True; 38 non-unit factors, total degrees [1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 4, 4, 4, 4, 5, 6, 7, 9, 10, 11, 17, 18, 21, 25, 30, 36, 37, 43, 45, 67, 90]
+    target U3: last row e_U: True; 38 non-unit factors, total degrees [1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 4, 4, 4, 4, 5, 6, 7, 9, 10, 11, 17, 18, 21, 25, 30, 36, 37, 43, 45, 69, 93]
+  seed 3 done; 171.7s
+==> U1: factors common to all 4 eliminations: [(1, '7*r + z - 24'), (1, 'r - 3'), (2, '18*r^2 - 30*r - z + 16')]
+==> U2: factors common to all 4 eliminations: [(1, '7*r + z - 24'), (1, 'r - 3'), (2, '18*r^2 - 30*r - z + 16')]
+==> U3: factors common to all 4 eliminations: [(1, '7*r + z - 24'), (1, 'r - 3'), (2, '18*r^2 - 30*r - z + 16')]
+### wall 654.63 s, maxrss 255476 kB
+## comparison: the factor sets and the 'last row e_U' flags of all 12 (seed, target) runs equal those of the lane's chart2_K2_0.json and chart2_K2_1-2-3.json (whose sha256 equal runs/SHA256.txt): True
+## 2. uelim.py on the three common curves and r = -4, then rootcheck.py on their non-unit common factors (10:08-10:13)
+### 10:08:33 uelim.py chart:3 2 0,1,2,3
+line chart:3 K=2: 51 base rows, Macaulay 153 rows, u=['U1', 'U2', 'U3']
+  ==> u=U1: irreducible content factors common to all 4 eliminations: 2, tau-degrees [1, 1]
+      x + (-88)
+      7*x + (-177)
+  ==> u=U2: irreducible content factors common to all 4 eliminations: 2, tau-degrees [1, 1]
+      x + (-88)
+      7*x + (-177)
+  ==> u=U3: irreducible content factors common to all 4 eliminations: 2, tau-degrees [1, 1]
+      x + (-88)
+      7*x + (-177)
+### wall 22.51 s, maxrss 46660 kB
+### 10:08:56 uelim.py curve:24,-7 2 0,1,2,3
+line curve:24,-7 K=2: 51 base rows, Macaulay 153 rows, u=['U1', 'U2', 'U3']
+  ==> u=U1: irreducible content factors common to all 4 eliminations: 12, tau-degrees [1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 3]
+      5*x + (-4)
+      x + 8
+      22*x + (-75)
+      x + 4
+      x + (-2)
+      x + (-4)
+      x + (-1)
+      x + (-5)
+      7*x + (-24)
+      18*x^2 + (-23)*x + (-8)
+      16*x^2 + (-39)*x + 12
+      20*x^3 + 267*x^2 + (-488)*x + (-192)
+  ==> u=U2: irreducible content factors common to all 4 eliminations: 12, tau-degrees [1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 3]
+      5*x + (-4)
+      x + 8
+      22*x + (-75)
+      x + 4
+      x + (-2)
+      x + (-4)
+      x + (-1)
+      x + (-5)
+      7*x + (-24)
+      18*x^2 + (-23)*x + (-8)
+      16*x^2 + (-39)*x + 12
+      20*x^3 + 267*x^2 + (-488)*x + (-192)
+  ==> u=U3: irreducible content factors common to all 4 eliminations: 12, tau-degrees [1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 3]
+      5*x + (-4)
+      x + 8
+      22*x + (-75)
+      x + 4
+      x + (-2)
+      x + (-4)
+      x + (-1)
+      x + (-5)
+      7*x + (-24)
+      18*x^2 + (-23)*x + (-8)
+      16*x^2 + (-39)*x + 12
+      20*x^3 + 267*x^2 + (-488)*x + (-192)
+### wall 61.17 s, maxrss 51636 kB
+### 10:09:57 uelim.py curve:16,-30,18 2 0,1,2,3
+line curve:16,-30,18 K=2: 51 base rows, Macaulay 153 rows, u=['U1', 'U2', 'U3']
+  ==> u=U1: irreducible content factors common to all 4 eliminations: 9, tau-degrees [1, 1, 1, 1, 1, 1, 1, 2, 4]
+      x + 8
+      5*x + (-4)
+      x + (-2)
+      25*x + (-28)
+      x + 4
+      x + (-1)
+      x + (-4)
+      9*x^2 + (-15)*x + 8
+      90*x^4 + (-1691)*x^3 + 3144*x^2 + (-1216)*x + (-768)
+  ==> u=U2: irreducible content factors common to all 4 eliminations: 9, tau-degrees [1, 1, 1, 1, 1, 1, 1, 2, 4]
+      x + 8
+      5*x + (-4)
+      x + (-2)
+      25*x + (-28)
+      x + 4
+      x + (-1)
+      x + (-4)
+      9*x^2 + (-15)*x + 8
+      90*x^4 + (-1691)*x^3 + 3144*x^2 + (-1216)*x + (-768)
+  ==> u=U3: irreducible content factors common to all 4 eliminations: 9, tau-degrees [1, 1, 1, 1, 1, 1, 1, 2, 4]
+      x + 8
+      5*x + (-4)
+      x + (-2)
+      25*x + (-28)
+      x + 4
+      x + (-1)
+      x + (-4)
+      9*x^2 + (-15)*x + 8
+      90*x^4 + (-1691)*x^3 + 3144*x^2 + (-1216)*x + (-768)
+### wall 84.85 s, maxrss 50888 kB
+### 10:11:22 uelim.py chart:-4 2 0,1,2,3
+line chart:-4 K=2: 51 base rows, Macaulay 153 rows, u=['U1', 'U2', 'U3']
+  ==> u=U1: irreducible content factors common to all 4 eliminations: 1, tau-degrees [1]
+      x + (-424)
+  ==> u=U2: irreducible content factors common to all 4 eliminations: 1, tau-degrees [1]
+      x + (-424)
+  ==> u=U3: irreducible content factors common to all 4 eliminations: 1, tau-degrees [1]
+      x + (-424)
+### wall 23.68 s, maxrss 44820 kB
+sha256 uelim_chart_3_K2_0-1-2-3.json equal to the lane's: yes
+sha256 uelim_curve_24,-7_K2_0-1-2-3.json equal to the lane's: yes
+sha256 uelim_curve_16,-30,18_K2_0-1-2-3.json equal to the lane's: yes
+sha256 uelim_chart_-4_K2_0-1-2-3.json equal to the lane's: yes
+### 10:11:46 rootcheck.py on the non-unit common factors
+line chart:3 K=2 f=7*x + (-177) (degree 1): A over Q(tau0) is 153 x 261, rank 96 (rank_Q 96); 0.1s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 0.3s
+line chart:3 K=2 f=x + (-88) (degree 1): A over Q(tau0) is 153 x 261, rank 96 (rank_Q 96); 0.1s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 0.3s
+line curve:24,-7 K=2 f=x + (-4) (degree 1): A over Q(tau0) is 153 x 261, rank 95 (rank_Q 95); 0.1s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 0.3s
+line curve:24,-7 K=2 f=x + (-1) (degree 1): A over Q(tau0) is 153 x 261, rank 96 (rank_Q 96); 0.1s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 0.3s
+line curve:24,-7 K=2 f=x + (-5) (degree 1): A over Q(tau0) is 153 x 261, rank 96 (rank_Q 96); 0.1s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 0.3s
+line curve:24,-7 K=2 f=22*x + (-75) (degree 1): A over Q(tau0) is 153 x 261, rank 96 (rank_Q 96); 0.2s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 0.4s
+line curve:24,-7 K=2 f=x + 4 (degree 1): A over Q(tau0) is 153 x 261, rank 96 (rank_Q 96); 0.1s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 0.3s
+line curve:24,-7 K=2 f=5*x + (-4) (degree 1): A over Q(tau0) is 153 x 261, rank 96 (rank_Q 96); 0.1s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 0.3s
+line curve:24,-7 K=2 f=16*x^2 + (-39)*x + 12 (degree 2): A over Q(tau0) is 153 x 261, rank 96 (rank_Q 192); 0.7s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 2.0s
+line curve:24,-7 K=2 f=18*x^2 + (-23)*x + (-8) (degree 2): A over Q(tau0) is 153 x 261, rank 96 (rank_Q 192); 0.7s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 2.0s
+line curve:24,-7 K=2 f=20*x^3 + 267*x^2 + (-488)*x + (-192) (degree 3): A over Q(tau0) is 153 x 261, rank 96 (rank_Q 288); 2.0s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 6.0s
+line curve:16,-30,18 K=2 f=x + 4 (degree 1): A over Q(tau0) is 153 x 261, rank 96 (rank_Q 96); 0.1s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 0.3s
+line curve:16,-30,18 K=2 f=25*x + (-28) (degree 1): A over Q(tau0) is 153 x 261, rank 96 (rank_Q 96); 0.2s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 0.5s
+line curve:16,-30,18 K=2 f=x + (-1) (degree 1): A over Q(tau0) is 153 x 261, rank 96 (rank_Q 96); 0.1s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 0.3s
+line curve:16,-30,18 K=2 f=x + (-4) (degree 1): A over Q(tau0) is 153 x 261, rank 95 (rank_Q 95); 0.1s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 0.3s
+line curve:16,-30,18 K=2 f=5*x + (-4) (degree 1): A over Q(tau0) is 153 x 261, rank 96 (rank_Q 96); 0.2s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 0.4s
+line curve:16,-30,18 K=2 f=90*x^4 + (-1691)*x^3 + 3144*x^2 + (-1216)*x + (-768) (degree 4): A over Q(tau0) is 153 x 261, rank 96 (rank_Q 384); 5.7s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 17.6s
+line chart:-4 K=2 f=x + (-424) (degree 1): A over Q(tau0) is 153 x 252, rank 96 (rank_Q 96); 0.1s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 0.3s
+### 10:13:00 done
+## 3. uelim.py on the further chart lines r = 1, 4, 5, 40, -6, 4/5, 20/3 (factor lines omitted; counts as in the lane's logs), sha256 against runs/SHA256.txt where recorded
+### 10:24:13 uelim.py chart:1 2 0,1,2,3
+line chart:1 K=2: 50 base rows, Macaulay 150 rows, u=['U1', 'U2', 'U3']
+  ==> u=U1: irreducible content factors common to all 4 eliminations: 6, tau-degrees [1, 1, 1, 1, 1, 1]
+  ==> u=U2: irreducible content factors common to all 4 eliminations: 6, tau-degrees [1, 1, 1, 1, 1, 1]
+  ==> u=U3: irreducible content factors common to all 4 eliminations: 6, tau-degrees [1, 1, 1, 1, 1, 1]
+### wall 19.19 s
+### 10:24:32 uelim.py chart:4 2 0,1,2,3
+line chart:4 K=2: 51 base rows, Macaulay 153 rows, u=['U1', 'U2', 'U3']
+  ==> u=U1: irreducible content factors common to all 4 eliminations: 2, tau-degrees [1, 1]
+  ==> u=U2: irreducible content factors common to all 4 eliminations: 2, tau-degrees [1, 1]
+  ==> u=U3: irreducible content factors common to all 4 eliminations: 2, tau-degrees [1, 1]
+### wall 12.86 s
+### 10:24:45 uelim.py chart:5 2 0,1,2,3
+line chart:5 K=2: 51 base rows, Macaulay 153 rows, u=['U1', 'U2', 'U3']
+  ==> u=U1: irreducible content factors common to all 4 eliminations: 4, tau-degrees [1, 1, 1, 1]
+  ==> u=U2: irreducible content factors common to all 4 eliminations: 4, tau-degrees [1, 1, 1, 1]
+  ==> u=U3: irreducible content factors common to all 4 eliminations: 4, tau-degrees [1, 1, 1, 1]
+### wall 14.51 s
+### 10:24:59 uelim.py chart:40 2 0,1,2,3
+line chart:40 K=2: 51 base rows, Macaulay 153 rows, u=['U1', 'U2', 'U3']
+  ==> u=U1: irreducible content factors common to all 4 eliminations: 2, tau-degrees [1, 1]
+  ==> u=U2: irreducible content factors common to all 4 eliminations: 2, tau-degrees [1, 1]
+  ==> u=U3: irreducible content factors common to all 4 eliminations: 2, tau-degrees [1, 1]
+### wall 15.46 s
+### 10:25:15 uelim.py chart:-6 2 0,1,2,3
+line chart:-6 K=2: 51 base rows, Macaulay 153 rows, u=['U1', 'U2', 'U3']
+  ==> u=U1: irreducible content factors common to all 4 eliminations: 2, tau-degrees [1, 1]
+  ==> u=U2: irreducible content factors common to all 4 eliminations: 2, tau-degrees [1, 1]
+  ==> u=U3: irreducible content factors common to all 4 eliminations: 2, tau-degrees [1, 1]
+### wall 12.76 s
+### 10:25:28 uelim.py chart:4/5 2 0,1,2,3
+line chart:4/5 K=2: 51 base rows, Macaulay 153 rows, u=['U1', 'U2', 'U3']
+  ==> u=U1: irreducible content factors common to all 4 eliminations: 1, tau-degrees [1]
+  ==> u=U2: irreducible content factors common to all 4 eliminations: 1, tau-degrees [1]
+  ==> u=U3: irreducible content factors common to all 4 eliminations: 1, tau-degrees [1]
+### wall 15.97 s
+### 10:25:44 uelim.py chart:20/3 2 0,1,2,3
+line chart:20/3 K=2: 51 base rows, Macaulay 153 rows, u=['U1', 'U2', 'U3']
+  ==> u=U1: irreducible content factors common to all 4 eliminations: 2, tau-degrees [1, 1]
+  ==> u=U2: irreducible content factors common to all 4 eliminations: 2, tau-degrees [1, 1]
+  ==> u=U3: irreducible content factors common to all 4 eliminations: 2, tau-degrees [1, 1]
+### wall 15.50 s
+sha256 uelim_chart_1_K2_0-1-2-3.json equal to the lane's: yes
+sha256 uelim_chart_4_K2_0-1-2-3.json equal to the lane's: yes
+sha256 uelim_chart_5_K2_0-1-2-3.json equal to the lane's: yes
+sha256 uelim_chart_40_K2_0-1-2-3.json equal to the lane's: yes
+sha256 uelim_chart_-6_K2_0-1-2-3.json equal to the lane's: yes
+### 10:25:59 done
+## 4. rootcheck.py at their 19 common factors
+### 10:26:08 rootcheck.py on the common factors of the further chart lines (factor lists as in runs/rootcheck_chartlines*.txt)
+line chart:1 K=2 f=3*x + 2 (degree 1): A over Q(tau0) is 150 x 261, rank 96 (rank_Q 96); 0.0s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 0.1s
+line chart:1 K=2 f=29*x + 31 (degree 1): A over Q(tau0) is 150 x 261, rank 96 (rank_Q 96); 0.1s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 0.2s
+line chart:1 K=2 f=x + (-17) (degree 1): A over Q(tau0) is 150 x 261, rank 96 (rank_Q 96); 0.0s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 0.1s
+line chart:1 K=2 f=x + (-4) (degree 1): A over Q(tau0) is 150 x 261, rank 96 (rank_Q 96); 0.1s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 0.1s
+line chart:1 K=2 f=22*x + (-97) (degree 1): A over Q(tau0) is 150 x 261, rank 96 (rank_Q 96); 0.1s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 0.2s
+line chart:1 K=2 f=23*x + 16 (degree 1): A over Q(tau0) is 150 x 261, rank 96 (rank_Q 96); 0.1s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 0.2s
+line chart:4 K=2 f=3*x + (-130) (degree 1): A over Q(tau0) is 153 x 261, rank 95 (rank_Q 95); 0.1s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 0.1s
+line chart:4 K=2 f=x + (-184) (degree 1): A over Q(tau0) is 153 x 261, rank 95 (rank_Q 95); 0.1s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 0.1s
+line chart:5 K=2 f=3*x + (-2) (degree 1): A over Q(tau0) is 153 x 261, rank 96 (rank_Q 96); 0.1s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 0.2s
+line chart:5 K=2 f=x + (-316) (degree 1): A over Q(tau0) is 153 x 261, rank 96 (rank_Q 96); 0.1s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 0.2s
+line chart:5 K=2 f=335*x + (-22487) (degree 1): A over Q(tau0) is 153 x 261, rank 96 (rank_Q 96); 0.1s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 0.2s
+line chart:5 K=2 f=x + 11 (degree 1): A over Q(tau0) is 153 x 261, rank 96 (rank_Q 96); 0.1s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 0.2s
+line chart:40 K=2 f=x + (-27616) (degree 1): A over Q(tau0) is 153 x 261, rank 96 (rank_Q 96); 0.1s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 0.2s
+line chart:40 K=2 f=45*x + 81832 (degree 1): A over Q(tau0) is 153 x 261, rank 96 (rank_Q 96); 0.1s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 0.2s
+line chart:-6 K=2 f=61*x + (-1350) (degree 1): A over Q(tau0) is 153 x 261, rank 96 (rank_Q 96); 0.1s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 0.2s
+line chart:-6 K=2 f=x + (-844) (degree 1): A over Q(tau0) is 153 x 261, rank 96 (rank_Q 96); 0.1s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 0.2s
+line chart:4/5 K=2 f=25*x + (-88) (degree 1): A over Q(tau0) is 153 x 261, rank 96 (rank_Q 96); 0.1s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 0.2s
+line chart:20/3 K=2 f=x + (-616) (degree 1): A over Q(tau0) is 153 x 261, rank 96 (rank_Q 96); 0.1s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 0.2s
+line chart:20/3 K=2 f=15*x + (-1861) (degree 1): A over Q(tau0) is 153 x 261, rank 96 (rank_Q 96); 0.1s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 0.2s
+### 10:26:25 done

@@ -1,0 +1,92 @@
+### 2026-11-23 09:52:51 taskset -c 4-7 .venv/bin/python -B swarm/M76/review/indep_lines.py g_m16 2 0,1,2
+line g_m16: 18 pivots, active ['nr2', 'nr3', 's1v'], free (in no residual row) []
+  49 residual rows (s0 dropped, nonzero), 29 Y-columns
+  target nr2 seed 0: final row = const * e_u; 35 factors in its set, degrees [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 4, 4, 4, 6, 6, 6, 6, 8, 8, 10, 14, 16, 32, 38, 48, 52, 68, 68, 78, 86, 88, 96] (1.6s)
+  target nr2 seed 1: final row = const * e_u; 33 factors in its set, degrees [2, 2, 2, 2, 4, 4, 4, 6, 6, 8, 8, 16, 20, 30, 32, 38, 42, 44, 48, 50, 50, 52, 52, 54, 54, 54, 56, 60, 60, 62, 62, 76, 96] (6.1s)
+  target nr2 seed 2: final row = const * e_u; 40 factors in its set, degrees [2, 2, 2, 2, 2, 2, 2, 2, 4, 4, 6, 6, 10, 14, 16, 16, 18, 22, 22, 28, 32, 40, 42, 46, 48, 52, 54, 56, 60, 64, 64, 66, 66, 68, 70, 70, 72, 80, 82, 96] (7.9s)
+  ==> nr2: common to all 3 orders: 0 factors, degrees []: []
+  target nr3 seed 0: final row = const * e_u; 37 factors in its set, degrees [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 4, 4, 4, 6, 6, 6, 6, 8, 8, 10, 14, 18, 32, 38, 48, 52, 68, 74, 86, 96, 106, 110, 112, 116] (2.7s)
+  target nr3 seed 1: final row = const * e_u; 33 factors in its set, degrees [2, 2, 2, 2, 4, 4, 4, 6, 6, 8, 8, 16, 20, 30, 32, 38, 42, 44, 48, 50, 52, 54, 54, 56, 56, 56, 58, 62, 62, 64, 64, 78, 96] (6.3s)
+  target nr3 seed 2: final row = const * e_u; 40 factors in its set, degrees [2, 2, 2, 2, 2, 2, 2, 2, 4, 4, 6, 6, 10, 14, 16, 18, 18, 24, 24, 28, 32, 40, 42, 46, 50, 52, 56, 58, 62, 66, 66, 68, 68, 70, 72, 72, 74, 82, 84, 96] (8.5s)
+  ==> nr3: common to all 3 orders: 0 factors, degrees []: []
+  target s1v seed 0: final row = const * e_u; 37 factors in its set, degrees [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 4, 4, 4, 6, 6, 6, 6, 8, 8, 10, 14, 18, 32, 38, 48, 52, 68, 74, 86, 96, 106, 110, 112, 116] (2.4s)
+  target s1v seed 1: final row = const * e_u; 33 factors in its set, degrees [2, 2, 2, 2, 4, 4, 4, 6, 6, 8, 8, 16, 20, 30, 32, 38, 42, 44, 48, 50, 52, 54, 54, 56, 56, 56, 58, 62, 62, 64, 64, 78, 96] (6.4s)
+  target s1v seed 2: final row = const * e_u; 40 factors in its set, degrees [2, 2, 2, 2, 2, 2, 2, 2, 4, 4, 6, 6, 10, 14, 16, 18, 18, 24, 24, 28, 32, 40, 42, 46, 50, 52, 56, 58, 62, 66, 66, 68, 68, 70, 72, 72, 74, 82, 84, 96] (8.4s)
+  ==> s1v: common to all 3 orders: 0 factors, degrees []: []
+### wall 53.17 s, maxrss 103008 kB
+### 2026-11-23 09:53:44 taskset -c 4-7 .venv/bin/python -B swarm/M76/review/indep_lines.py g_m8 2 0,1,2
+line g_m8: 18 pivots, active ['ni2', 'nr2', 'nr3'], free (in no residual row) []
+  51 residual rows (s0 dropped, nonzero), 29 Y-columns
+  target ni2 seed 0: final row = const * e_u; 29 factors in its set, degrees [2, 2, 2, 2, 2, 2, 2, 2, 2, 4, 4, 4, 4, 6, 6, 6, 10, 20, 22, 24, 34, 46, 50, 50, 50, 58, 78, 78, 96] (1.2s)
+  target ni2 seed 1: final row = const * e_u; 34 factors in its set, degrees [2, 2, 2, 4, 4, 4, 6, 6, 8, 8, 8, 10, 14, 22, 26, 28, 44, 44, 54, 54, 56, 58, 60, 62, 62, 62, 64, 64, 66, 66, 66, 68, 80, 96] (6.2s)
+  target ni2 seed 2: final row = const * e_u; 30 factors in its set, degrees [2, 2, 2, 4, 4, 4, 6, 6, 12, 16, 26, 28, 30, 32, 32, 40, 42, 44, 48, 48, 50, 50, 52, 56, 58, 66, 82, 84, 84, 96] (3.6s)
+  ==> ni2: common to all 3 orders: 1 factors, degrees [96]: ['degree 96']
+  target nr2 seed 0: final row = const * e_u; 29 factors in its set, degrees [2, 2, 2, 2, 2, 2, 2, 2, 2, 4, 4, 4, 4, 6, 6, 6, 10, 18, 20, 22, 32, 44, 48, 48, 48, 56, 76, 76, 96] (1.2s)
+  target nr2 seed 1: final row = const * e_u; 34 factors in its set, degrees [2, 2, 2, 4, 4, 4, 6, 6, 8, 8, 8, 10, 14, 22, 26, 28, 44, 44, 54, 54, 54, 58, 58, 60, 60, 60, 62, 62, 64, 64, 64, 66, 78, 96] (7.1s)
+  target nr2 seed 2: final row = const * e_u; 30 factors in its set, degrees [2, 2, 2, 4, 4, 4, 6, 6, 12, 16, 24, 26, 28, 30, 30, 38, 40, 42, 46, 46, 48, 48, 50, 54, 56, 64, 80, 82, 82, 96] (3.4s)
+  ==> nr2: common to all 3 orders: 1 factors, degrees [96]: ['degree 96']
+  target nr3 seed 0: final row = const * e_u; 29 factors in its set, degrees [2, 2, 2, 2, 2, 2, 2, 2, 2, 4, 4, 6, 6, 6, 6, 6, 12, 20, 22, 24, 34, 46, 50, 50, 50, 58, 78, 78, 96] (1.3s)
+  target nr3 seed 1: final row = const * e_u; 34 factors in its set, degrees [2, 2, 2, 4, 4, 4, 6, 6, 8, 8, 8, 10, 14, 24, 28, 30, 46, 46, 56, 56, 56, 60, 60, 62, 62, 62, 64, 64, 66, 66, 66, 68, 80, 96] (6.6s)
+  target nr3 seed 2: final row = const * e_u; 30 factors in its set, degrees [2, 2, 2, 4, 4, 4, 6, 6, 14, 18, 26, 28, 30, 32, 32, 40, 42, 44, 48, 48, 50, 50, 52, 56, 58, 66, 82, 84, 84, 96] (4.8s)
+  ==> nr3: common to all 3 orders: 1 factors, degrees [96]: ['degree 96']
+### wall 38.73 s, maxrss 95512 kB
+### 2026-11-23 09:54:23 taskset -c 4-7 .venv/bin/python -B swarm/M76/review/indep_lines.py g_2 2 0,1,2
+line g_2: 17 pivots, active ['ni2', 'ni3', 's1v', 's2v'], free (in no residual row) []
+  55 residual rows (s0 dropped, nonzero), 36 Y-columns
+  target ni2 seed 0: final row = const * e_u; 53 factors in its set, degrees [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 4, 4, 4, 4, 4, 6, 6, 6, 6, 6, 8, 8, 8, 8, 8, 8, 8, 8, 10, 10, 18, 22, 28, 34, 36, 48, 50, 56, 62, 76, 84, 86, 88, 90, 90, 92, 98] (4.3s)
+  target ni2 seed 1: final row = const * e_u; 62 factors in its set, degrees [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 4, 4, 4, 4, 4, 4, 4, 4, 6, 6, 6, 6, 6, 6, 6, 10, 10, 10, 10, 10, 12, 14, 16, 16, 18, 26, 36, 46, 50, 50, 50, 54, 58, 58, 60, 66, 66, 70, 72, 86, 88, 88, 90, 90, 90, 98] (9.4s)
+  target ni2 seed 2: final row = const * e_u; 52 factors in its set, degrees [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 6, 6, 6, 6, 6, 6, 8, 10, 14, 20, 22, 24, 28, 28, 38, 40, 42, 42, 44, 64, 66, 68, 68, 68, 70, 72, 72, 76, 82, 96] (5.3s)
+  ==> ni2: common to all 3 orders: 3 factors, degrees [2, 2, 2]: ['39142*x^2 + (-4243)', '18*x^2 + 1', '10*x^2 + 1']
+  target ni3 seed 0: final row = const * e_u; 53 factors in its set, degrees [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 4, 4, 4, 4, 4, 6, 6, 6, 6, 6, 8, 8, 8, 8, 8, 8, 8, 8, 10, 10, 18, 22, 28, 34, 36, 48, 50, 58, 64, 78, 86, 88, 90, 92, 92, 94, 98] (4.5s)
+  target ni3 seed 1: final row = const * e_u; 62 factors in its set, degrees [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 4, 4, 4, 4, 4, 4, 4, 4, 4, 6, 6, 6, 6, 6, 8, 10, 10, 10, 10, 10, 12, 12, 16, 16, 18, 18, 26, 36, 48, 50, 52, 52, 56, 58, 58, 60, 66, 66, 70, 72, 88, 90, 90, 90, 92, 92, 98] (10.1s)
+  target ni3 seed 2: final row = const * e_u; 52 factors in its set, degrees [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 4, 4, 4, 4, 4, 4, 4, 4, 4, 6, 6, 6, 6, 6, 6, 6, 8, 12, 16, 22, 22, 24, 28, 30, 40, 42, 42, 44, 44, 66, 68, 70, 70, 70, 72, 74, 74, 78, 84, 96] (5.7s)
+  ==> ni3: common to all 3 orders: 2 factors, degrees [2, 2]: ['39142*x^2 + (-4243)', '18*x^2 + 1']
+  target s1v seed 0: final row = const * e_u; 53 factors in its set, degrees [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 4, 4, 4, 4, 4, 6, 6, 6, 6, 6, 8, 8, 8, 8, 8, 8, 8, 8, 10, 10, 18, 22, 26, 32, 34, 46, 48, 56, 62, 76, 84, 86, 88, 90, 90, 92, 98] (4.6s)
+  target s1v seed 1: final row = const * e_u; 62 factors in its set, degrees [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 4, 4, 4, 4, 4, 4, 4, 4, 4, 6, 6, 6, 6, 6, 8, 10, 10, 10, 10, 10, 12, 12, 16, 16, 16, 18, 26, 36, 48, 50, 52, 52, 56, 58, 58, 60, 66, 66, 70, 72, 86, 88, 88, 90, 90, 90, 98] (10.9s)
+  target s1v seed 2: final row = const * e_u; 52 factors in its set, degrees [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 4, 4, 4, 4, 4, 4, 4, 4, 4, 6, 6, 6, 6, 6, 6, 6, 8, 12, 16, 22, 22, 24, 28, 28, 38, 40, 42, 42, 44, 64, 66, 68, 68, 68, 70, 72, 72, 76, 82, 96] (6.0s)
+  ==> s1v: common to all 3 orders: 2 factors, degrees [2, 2]: ['39142*x^2 + (-4243)', '18*x^2 + 1']
+  target s2v seed 0: final row = const * e_u; 53 factors in its set, degrees [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 4, 4, 4, 4, 4, 4, 6, 6, 6, 6, 6, 8, 8, 8, 8, 8, 8, 8, 8, 10, 10, 18, 22, 28, 34, 36, 48, 50, 56, 62, 76, 84, 86, 88, 92, 92, 94, 98] (4.9s)
+  target s2v seed 1: final row = const * e_u; 62 factors in its set, degrees [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 4, 4, 4, 4, 4, 4, 4, 4, 4, 6, 6, 6, 6, 6, 10, 10, 10, 10, 10, 10, 12, 12, 16, 16, 18, 18, 26, 36, 48, 50, 52, 52, 56, 58, 58, 60, 66, 66, 70, 72, 88, 90, 90, 90, 92, 92, 98] (10.0s)
+  target s2v seed 2: final row = const * e_u; 52 factors in its set, degrees [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 4, 4, 4, 4, 4, 4, 4, 4, 4, 6, 6, 6, 6, 6, 6, 8, 8, 14, 18, 22, 24, 24, 28, 30, 40, 42, 42, 44, 44, 64, 68, 70, 70, 70, 72, 72, 74, 76, 84, 96] (6.0s)
+  ==> s2v: common to all 3 orders: 2 factors, degrees [2, 4]: ['39142*x^2 + (-4243)', '26*x^4 + 165*x^2 + 12']
+### wall 88.91 s, maxrss 100948 kB
+### 2026-11-23 09:55:52 taskset -c 4-7 .venv/bin/python -B swarm/M76/review/indep_lines.py g_8 2 0,1,2
+line g_8: 18 pivots, active ['ni2', 'nr2', 'nr3'], free (in no residual row) []
+  51 residual rows (s0 dropped, nonzero), 29 Y-columns
+  target ni2 seed 0: final row = const * e_u; 29 factors in its set, degrees [2, 2, 2, 2, 2, 2, 2, 2, 2, 4, 4, 4, 4, 6, 6, 6, 10, 20, 22, 24, 34, 46, 50, 50, 50, 58, 78, 78, 96] (1.3s)
+  target ni2 seed 1: final row = const * e_u; 34 factors in its set, degrees [2, 2, 2, 4, 4, 4, 6, 6, 8, 8, 8, 10, 14, 22, 26, 28, 44, 44, 54, 54, 56, 58, 60, 62, 62, 62, 64, 64, 64, 66, 66, 68, 80, 96] (6.5s)
+  target ni2 seed 2: final row = const * e_u; 30 factors in its set, degrees [2, 2, 2, 2, 4, 4, 4, 6, 6, 12, 16, 26, 28, 30, 32, 32, 40, 42, 44, 44, 50, 50, 52, 58, 58, 66, 82, 84, 84, 96] (3.3s)
+  ==> ni2: common to all 3 orders: 1 factors, degrees [96]: ['degree 96']
+  target nr2 seed 0: final row = const * e_u; 29 factors in its set, degrees [2, 2, 2, 2, 2, 2, 2, 2, 2, 4, 4, 4, 4, 6, 6, 6, 10, 18, 20, 22, 32, 44, 48, 48, 48, 56, 76, 76, 96] (1.3s)
+  target nr2 seed 1: final row = const * e_u; 34 factors in its set, degrees [2, 2, 2, 4, 4, 4, 6, 6, 8, 8, 8, 10, 14, 22, 26, 28, 44, 44, 54, 54, 54, 58, 58, 60, 60, 60, 62, 62, 62, 64, 64, 66, 78, 96] (6.0s)
+  target nr2 seed 2: final row = const * e_u; 30 factors in its set, degrees [2, 2, 2, 2, 4, 4, 4, 6, 6, 12, 16, 24, 26, 28, 30, 30, 38, 40, 42, 42, 48, 48, 50, 56, 56, 64, 80, 82, 82, 96] (3.0s)
+  ==> nr2: common to all 3 orders: 1 factors, degrees [96]: ['degree 96']
+  target nr3 seed 0: final row = const * e_u; 29 factors in its set, degrees [2, 2, 2, 2, 2, 2, 2, 2, 2, 4, 4, 6, 6, 6, 6, 6, 12, 20, 22, 24, 34, 46, 50, 50, 50, 58, 78, 78, 96] (1.4s)
+  target nr3 seed 1: final row = const * e_u; 34 factors in its set, degrees [2, 2, 2, 4, 4, 4, 6, 6, 8, 8, 8, 10, 14, 24, 28, 30, 46, 46, 56, 56, 56, 60, 60, 62, 62, 62, 64, 64, 64, 66, 66, 68, 80, 96] (6.3s)
+  target nr3 seed 2: final row = const * e_u; 30 factors in its set, degrees [2, 2, 2, 2, 4, 4, 4, 6, 6, 14, 18, 26, 28, 30, 32, 32, 40, 42, 44, 44, 50, 50, 52, 58, 58, 66, 82, 84, 84, 96] (3.2s)
+  ==> nr3: common to all 3 orders: 1 factors, degrees [96]: ['degree 96']
+### wall 35.82 s, maxrss 95636 kB
+### 2026-11-23 09:56:27 taskset -c 4-7 .venv/bin/python -B swarm/M76/review/indep_lines.py hzero 2 0,1,2
+line hzero: 18 pivots, active ['ni2', 's1v'], free (in no residual row) ['ni8']
+  46 residual rows (s0 dropped, nonzero), 28 Y-columns
+  target ni2 seed 0: final row = const * e_u; 26 factors in its set, degrees [1, 1, 2, 2, 2, 2, 2, 2, 4, 4, 4, 4, 4, 4, 8, 8, 10, 14, 20, 26, 40, 46, 48, 48, 52, 56] (1.1s)
+  target ni2 seed 1: final row = const * e_u; 26 factors in its set, degrees [2, 2, 4, 4, 4, 4, 4, 12, 14, 16, 20, 30, 36, 38, 40, 44, 46, 50, 50, 52, 52, 52, 52, 54, 54, 56] (2.3s)
+  target ni2 seed 2: final row = const * e_u; 36 factors in its set, degrees [2, 2, 2, 2, 2, 4, 4, 4, 4, 4, 4, 4, 6, 6, 6, 6, 6, 8, 8, 8, 10, 12, 14, 16, 20, 26, 30, 36, 36, 36, 40, 44, 46, 52, 58, 60] (1.9s)
+  ==> ni2: common to all 3 orders: 1 factors, degrees [2]: ['3*x^2 + (-4)']
+  target s1v seed 0: final row = const * e_u; 26 factors in its set, degrees [1, 1, 2, 2, 2, 2, 2, 2, 4, 4, 4, 4, 4, 4, 8, 8, 10, 14, 20, 26, 40, 46, 48, 48, 52, 56] (1.1s)
+  target s1v seed 1: final row = const * e_u; 26 factors in its set, degrees [2, 2, 4, 4, 4, 4, 4, 12, 14, 16, 20, 30, 36, 38, 40, 44, 46, 50, 50, 52, 52, 52, 52, 54, 54, 56] (2.4s)
+  target s1v seed 2: final row = const * e_u; 36 factors in its set, degrees [2, 2, 2, 2, 2, 4, 4, 4, 4, 4, 4, 4, 6, 6, 6, 6, 6, 8, 8, 8, 10, 12, 14, 16, 20, 26, 30, 36, 36, 36, 40, 44, 46, 52, 58, 60] (1.9s)
+  ==> s1v: common to all 3 orders: 1 factors, degrees [2]: ['3*x^2 + (-4)']
+### wall 15.36 s, maxrss 94612 kB
+### 2026-11-23 09:56:43 taskset -c 4-7 .venv/bin/python -B swarm/M76/review/indep_lines.py hzero 1 0,1,2
+line hzero: 18 pivots, active ['ni2', 's1v'], free (in no residual row) ['ni8']
+  46 residual rows (s0 dropped, nonzero), 28 Y-columns
+  target ni2 seed 0: final row = const * e_u; 26 factors in its set, degrees [1, 1, 2, 2, 2, 2, 2, 4, 4, 4, 4, 4, 4, 4, 12, 18, 20, 26, 30, 34, 42, 42, 46, 56, 56, 60] (0.4s)
+  target ni2 seed 1: final row = const * e_u; 31 factors in its set, degrees [2, 2, 2, 2, 2, 2, 2, 2, 4, 4, 4, 4, 4, 6, 8, 12, 14, 18, 24, 26, 28, 34, 44, 46, 48, 48, 50, 54, 54, 58, 60] (0.6s)
+  target ni2 seed 2: final row = const * e_u; 39 factors in its set, degrees [2, 2, 2, 2, 2, 2, 2, 4, 4, 4, 4, 4, 4, 4, 4, 6, 6, 6, 6, 6, 6, 6, 6, 12, 16, 18, 22, 24, 30, 32, 34, 38, 38, 40, 40, 42, 50, 50, 60] (0.9s)
+  ==> ni2: common to all 3 orders: 3 factors, degrees [2, 2, 60]: ['3*x^2 + (-8)', '3*x^2 + (-4)', 'degree 60']
+  target s1v seed 0: final row = const * e_u; 26 factors in its set, degrees [1, 1, 2, 2, 2, 2, 2, 4, 4, 4, 4, 4, 4, 4, 12, 18, 20, 26, 30, 34, 42, 42, 46, 56, 56, 60] (0.3s)
+  target s1v seed 1: final row = const * e_u; 31 factors in its set, degrees [2, 2, 2, 2, 2, 2, 2, 2, 4, 4, 4, 4, 4, 6, 8, 12, 14, 18, 24, 26, 28, 34, 44, 46, 48, 48, 50, 54, 54, 58, 60] (0.7s)
+  target s1v seed 2: final row = const * e_u; 39 factors in its set, degrees [2, 2, 2, 2, 2, 2, 2, 4, 4, 4, 4, 4, 4, 4, 4, 6, 6, 6, 6, 6, 6, 6, 6, 12, 16, 18, 22, 24, 30, 32, 34, 38, 38, 40, 40, 42, 50, 50, 60] (0.9s)
+  ==> s1v: common to all 3 orders: 3 factors, degrees [2, 2, 60]: ['3*x^2 + (-8)', '3*x^2 + (-4)', 'degree 60']
+### wall 8.50 s, maxrss 91584 kB

@@ -1,0 +1,20 @@
+chart (r, z), A2-Macaulay K=2: 153 rows, targets [0, 1, 2]
+  seed 0: phase 1 done, 11 rows left (178s)
+    target U1: final row = const * e_U; 37 factors, total degrees [1, 1, 1, 1, 2, 2, 3, 3, 3, 4, 4, 4, 4, 4, 5, 5, 6, 6, 7, 7, 7, 8, 8, 9, 10, 20, 26, 28, 29, 32, 41, 42, 44, 45, 45, 68, 90]
+    target U2: final row = const * e_U; 37 factors, total degrees [1, 1, 1, 1, 2, 2, 3, 3, 3, 4, 4, 4, 4, 4, 5, 5, 6, 6, 7, 7, 7, 8, 8, 9, 10, 20, 26, 28, 29, 32, 41, 42, 44, 45, 45, 67, 90]
+    target U3: final row = const * e_U; 37 factors, total degrees [1, 1, 1, 1, 2, 2, 3, 3, 3, 4, 4, 4, 4, 4, 5, 5, 6, 6, 7, 7, 7, 8, 8, 9, 10, 20, 26, 28, 29, 32, 41, 42, 44, 45, 45, 68, 90]
+  seed 0 done (310s)
+  seed 10: phase 1 done, 12 rows left (240s)
+    target U1: final row = const * e_U; 41 factors, total degrees [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 4, 6, 7, 8, 8, 9, 10, 14, 16, 16, 24, 26, 32, 33, 33, 38, 38, 45, 68, 91]
+    target U2: final row = const * e_U; 41 factors, total degrees [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 4, 6, 7, 8, 8, 9, 10, 14, 16, 16, 24, 26, 32, 33, 33, 38, 38, 45, 65, 91]
+    target U3: final row = const * e_U; 41 factors, total degrees [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 4, 6, 7, 8, 8, 9, 10, 14, 16, 16, 24, 26, 32, 33, 33, 38, 38, 45, 68, 91]
+  seed 10 done (364s)
+  seed 11: phase 1 done, 9 rows left (132s)
+    target U1: final row = const * e_U; 44 factors, total degrees [1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5, 6, 7, 9, 9, 9, 10, 12, 13, 22, 25, 26, 27, 29, 31, 34, 40, 41, 44, 59, 69, 92]
+    target U2: final row = const * e_U; 44 factors, total degrees [1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5, 6, 7, 9, 9, 9, 10, 12, 13, 22, 25, 26, 27, 29, 31, 34, 40, 41, 44, 59, 71, 93]
+    target U3: final row = const * e_U; 42 factors, total degrees [1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5, 6, 7, 9, 9, 9, 10, 12, 13, 22, 25, 26, 27, 29, 31, 34, 40, 41, 44, 59, 72, 85]
+  seed 11 done (229s)
+==> U1: factors of order 1 meeting a factor of every other order (gcd test), 3 orders: ['5*r - 4', 'r + 4', 'r - 3']
+==> U2: factors of order 1 meeting a factor of every other order (gcd test), 3 orders: ['5*r - 4', 'r + 4', 'r - 3']
+==> U3: factors of order 1 meeting a factor of every other order (gcd test), 3 orders: ['5*r - 4', 'r + 4', 'r - 3']
+### wall 904.32 s, maxrss 355420 kB
