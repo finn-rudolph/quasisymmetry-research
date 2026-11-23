@@ -91,8 +91,12 @@ class CoreG:
         self.prm = prm
         self.C = {}
         h, g, s = prm
+        if not hasattr(self, 'pmax'):
+            self.pmax = max(int(v[2].max()) for v in self.d.values()) + 1
+        ar = np.arange(self.pmax, dtype=float)
+        hp, gp, sp = h ** ar, g ** ar, s ** ar
         for j, (xm, pid, pe, cf) in self.d.items():
-            w = cf * h ** pe[:, 0] * g ** pe[:, 1] * s ** pe[:, 2]
+            w = cf * hp[pe[:, 0]] * gp[pe[:, 1]] * sp[pe[:, 2]]
             n = len(xm)
             self.C[j] = (np.bincount(pid, weights=w, minlength=n), np.bincount(pid, weights=np.abs(w), minlength=n))
 

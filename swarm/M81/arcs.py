@@ -26,6 +26,8 @@ S = PS = TR = CF = CX = U = REAL = None
 
 
 STOPDELL = os.environ.get('M81_STOPDELL', '1') == '1'
+ROWEVERY = int(os.environ.get('M81_ROWEVERY', '1'))       # CORE10 rows at every ROWEVERY-th accepted step
+ELIMGAP = int(os.environ.get('M81_ELIMGAP', '1'))         # elimination restarts at most every ELIMGAP steps
 
 
 def init(starts):
@@ -46,11 +48,13 @@ def wn(v, Y):
     return float(np.max(np.abs(v) / np.maximum(np.abs(Y), 1.0)))
 
 
-def tangent(Y):
-    """unit (scaled norm) tangent of the curve at Y (12, real), via the plane of the largest component"""
-    X = Y[:11]; h = Y[11]
-    F, JX, Fh = S.F(X.astype(complex), h)
-    A = np.zeros((11, 12)); A[:, :11] = JX.real; A[:, 11] = Fh.real
+def tangent(Y, A=None):
+    """unit (scaled norm) tangent of the curve at Y (12, real): null vector of A = [J_X | F_h] (evaluated here unless
+    given: the corrector's last Jacobian, at a point within the Newton tolerance of Y)"""
+    if A is None:
+        X = Y[:11]; h = Y[11]
+        F, JX, Fh = S.F(X.astype(complex), h)
+        A = np.zeros((11, 12)); A[:, :11] = JX.real; A[:, 11] = Fh.real
     c = np.maximum(np.abs(Y), 1.0)
     As = A * c[None, :]
     r = np.max(np.abs(As), axis=1); r[r == 0] = 1
@@ -71,6 +75,7 @@ def corrector(Yp, n, maxit=4):
         F, JX, Fh = S.F(Y[:11].astype(complex), Y[11])
         G = np.concatenate([F.real, [np.dot(n, Y - Yp)]])
         J = np.zeros((12, 12)); J[:11, :11] = JX.real; J[:11, 11] = Fh.real; J[11] = n
+        A = J[:11]
         try:
             if k == 0:
                 dY, cnd = trk.solve(J, -G, Y, cond=True)
@@ -78,7 +83,7 @@ def corrector(Yp, n, maxit=4):
             else:
                 dY = trk.solve(J, -G, Y)
         except np.linalg.LinAlgError:
-            return False, Y, 1.0, 1.0
+            return False, Y, 1.0, 1.0, None
         nd = wn(dY, Y)
         Y = Y + dY
         if k == 0:
@@ -87,11 +92,11 @@ def corrector(Yp, n, maxit=4):
             if prev > 1e-12:
                 theta = max(theta, nd / prev)
             if nd > tol and nd > o['thmax'] * prev:
-                return False, Y, d1, theta
+                return False, Y, d1, theta, None
         if nd < tol:
-            return True, Y, d1, theta
+            return True, Y, d1, theta, A
         prev = nd
-    return False, Y, d1, theta
+    return False, Y, d1, theta, None
 
 
 def plane(k, val):
@@ -105,7 +110,7 @@ def dellv(Y):
     return g * (g - 4 * h + 4 * s)
 
 
-def core_at(Y, xprev):
+def core_at(Y, xprev, allow_elim=True):
     """CORE10 point and rows at the E_T point Y; returns x, rows [(v, fabs)], how"""
     e31, e33, g, s, h = Y[0], Y[2], Y[9], Y[10], Y[11]
     nr2, ni2 = -e33 - 2 * h * s, -e31
@@ -113,16 +118,22 @@ def core_at(Y, xprev):
     how = 'cont'
     if xprev is not None:
         x0 = np.array(xprev, dtype=float); x0[2] = nr2; x0[4] = ni2
-        x, res = CF.core_newton(x0, prm)
+        x, res = CF.core_newton(x0, prm, its=4, tol=1e-13)
+        if not (res < 1e-11):
+            x, res = CF.core_newton(x, prm, its=8, tol=1e-15)
+        if res < 1e-11 and np.max(np.abs(x - x0) / np.maximum(np.abs(x0), 1.0)) > 0.5:
+            res = 1.0          # a jump: recompute by elimination
     else:
         res = 1.0
-    if not (res < 1e-12):
+    if not (res < 1e-11) and not allow_elim:
+        return None, None, 'skip'
+    if not (res < 1e-11):
         cands = CX.start(h, g, s, nr2, ni2)
         if not cands or cands[0][0] > 1e-9:
             return None, None, 'nostart'
         x, res = CF.core_newton(np.array(cands[0][1]), prm)
         how = 'elim'
-        if not (res < 1e-12):
+        if not (res < 1e-11):
             return None, None, 'elimfail'
     return x, CF.rowvals(x, prm), how
 
@@ -137,7 +148,7 @@ def match_h1(Y):
     return int(idx[k]), float(d[k]), Yp, float(res)
 
 
-def track(Y0, direction, maxsteps, x0, keep_every=25):
+def track(Y0, direction, maxsteps, x0, keep_every=25, stop_at=None, collect=None):
     o = TR.o
     Y = Y0.copy()
     t, _, _ = tangent(Y)
@@ -153,19 +164,20 @@ def track(Y0, direction, maxsteps, x0, keep_every=25):
     best = None; rowmin = [1.0] * 5
     prev = None
     nelim = nfail = 0
+    last_elim = -10 ** 9
     hr = [1.0, 1.0]
     while steps < maxsteps:
         k = 12
         Yp = Y + ds * t
         cY = np.maximum(np.abs(Y), 1.0)
-        ok, Yc, d1, theta = corrector(Yp, t / cY ** 2)
+        ok, Yc, d1, theta, Alast = corrector(Yp, t / cY ** 2)
         if not (ok and d1 <= o['d1max'] and (theta <= o['thmax'] or d1 < 1e-8)) or not np.all(np.isfinite(Yc)):
             ds *= 0.5
             if ds < 1e-12:
                 end = 'stepfail'
                 break
             continue
-        tn, smin, smin2 = tangent(Yc)
+        tn, smin, smin2 = tangent(Yc, Alast)
         if np.dot(tn / np.maximum(np.abs(Yc), 1), t / np.maximum(np.abs(Y), 1)) < 0:
             tn = -tn
         reason = None
@@ -195,11 +207,17 @@ def track(Y0, direction, maxsteps, x0, keep_every=25):
             cross.append(dict(index=j, dist=dist, step=steps, res=res1, g=float(Yp1[9]), s=float(Yp1[10]),
                               dell=float(dellv(Yp1))))
         hr = [min(hr[0], float(Yc[11])), max(hr[1], float(Yc[11]))]
-        xr, rows, how = core_at(Yc, x)
+        if steps % ROWEVERY == 0 or steps == 1:
+            xr, rows, how = core_at(Yc, x, allow_elim=(steps - last_elim >= ELIMGAP))
+            if how == 'elim':
+                last_elim = steps
+        else:
+            xr, rows, how = None, None, 'notsampled'
         rec = dict(step=steps, h=float(Yc[11]), g=float(Yc[9]), s=float(Yc[10]), dell=float(dellv(Yc)), arcl=arcl,
                    th=float(tn[11]), smin=float(smin), maxabs=float(np.max(np.abs(Yc[:11]))))
         if xr is None:
-            nfail += 1
+            if how != 'notsampled':
+                nfail += 1
             rec['core'] = how
         else:
             if how == 'elim':
@@ -216,7 +234,7 @@ def track(Y0, direction, maxsteps, x0, keep_every=25):
                 best = dict(rec)
             for i in range(5):
                 rowmin[i] = min(rowmin[i], abs(rho[i]))
-            if prev is not None and 'rho' in prev:
+            if prev is not None and 'rho' in prev:   # prev = the last record with rows
                 for i in range(5):
                     if np.sign(rho[i]) != np.sign(prev['rho'][i]):
                         oth = [j for j in range(5) if j != i]
@@ -225,7 +243,12 @@ def track(Y0, direction, maxsteps, x0, keep_every=25):
                                            rho_prev=prev['rho'], rho=rho, dell=rec['dell'], v=rec['v']))
         if steps % keep_every == 0:
             keep.append(rec)
-        prev = rec
+        if collect is not None:
+            collect.append((steps, Yc.copy()))
+        if stop_at is not None and steps == stop_at:
+            return dict(Y=Yc.copy(), x=x.copy(), rec=rec)
+        if 'rho' in rec:
+            prev = rec
         if steps > 20 and wn(Yc - Y0, Y0) < 1e-6:
             end = 'closed'
             break
@@ -269,6 +292,8 @@ def main():
         for line in open(outp):
             done.add(json.loads(line)['index'])
     todo = [r for r in recs if r['index'] not in done]
+    if os.environ.get('M81_SHUFFLE', '0') == '1':
+        np.random.default_rng(81).shuffle(todo)
     print('# arcs.py %s: %d start points (%s), %d done, %d to do; %d workers, MAXSTEPS %d; %s' % (
         pp, len(recs), which, len(done), len(todo), workers, maxsteps, time.strftime('%Y-%m-%d %H:%M')), flush=True)
     from concurrent.futures import ProcessPoolExecutor, FIRST_COMPLETED, wait

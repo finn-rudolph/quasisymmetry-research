@@ -66,23 +66,62 @@ if inter:
         print('  start %6d %-5s log10 N %.2f at (h, g, s) = (%.4f, %.4f, %.4f), rows %s, v %s, th %.2f' % (
             i, d, math.log10(N), b['h'], b['g'], b['s'], ' '.join('%.1f' % math.log10(abs(x)) for x in b['rho']),
             np.round(b['v'], 3), b['th']))
-# sign changes
-sc = [(c, i, d) for i, d, a in halves for c in a.get('signch', [])]
-print('\nrow sign changes along the half-arcs: %d; per row %s' % (len(sc), dict(Counter(names[c['row']] for c, _, _ in sc))))
+# sign changes: flips of one row within 40 steps of each other form a cluster; an odd cluster is one net sign change
+# (located at its middle), an even cluster is float64 noise (the row hovers below the resolution, about 1e-14 of f_abs)
+def net_changes(a):
+    out = []
+    by = {}
+    for c in a.get('signch', []):
+        by.setdefault(c['row'], []).append(c)
+    for row, L in by.items():
+        L.sort(key=lambda c: c['step'])
+        cl = [[L[0]]]
+        for c in L[1:]:
+            if c['step'] - cl[-1][-1]['step'] <= 40:
+                cl[-1].append(c)
+            else:
+                cl.append([c])
+        for C in cl:
+            if len(C) % 2 == 1:
+                m = C[len(C) // 2]
+                m = dict(m); m['nflips'] = len(C)
+                m['Nother'] = min(c['Nother'] for c in C)
+                out.append(m)
+    return out
+
+
+sc = [(c, i, d) for i, d, a in halves for c in net_changes(a)]
+raw = sum(len(a.get('signch', [])) for _, _, a in halves)
+print('\nrow sign changes along the half-arcs: %d raw flips, %d net sign changes after merging flips within 40 steps; '
+      'per row %s' % (raw, len(sc), dict(Counter(names[c['row']] for c, _, _ in sc))))
 if sc:
     No = np.array([c['Nother'] for c, _, _ in sc])
-    print('at a sign change, max of the other four |rho| (min over the two bracketing points): log10 min %.2f, median %.2f' % (
-        np.log10(No.min()), np.median(np.log10(No))))
+    print('at a net sign change, max of the other four |rho| (min over the flips of the cluster): log10 min %.2f, '
+          '5%% %.2f, median %.2f' % (np.log10(No.min()), np.percentile(np.log10(No), 5), np.median(np.log10(No))))
     for c, i, d in sorted(sc, key=lambda t: t[0]['Nother'])[:8]:
-        print('  start %6d %-5s %s changes sign near (h, g, s) = (%.4f, %.4f, %.4f): other rows log10 %.2f; rows before %s after %s' % (
-            i, d, names[c['row']], c['h'], c['g'], c['s'], math.log10(c['Nother']),
-            ' '.join('%.1f' % math.log10(abs(x)) for x in c['rho_prev']), ' '.join('%.1f' % math.log10(abs(x)) for x in c['rho'])))
-    print('half-arcs with at least one sign change: %d of %d; two rows changing sign within one step: %d' % (
-        len(set((i, d) for _, i, d in sc)), len(halves),
-        sum(1 for (i, d) in set((i, d) for _, i, d in sc) if len(set(c['step'] for c, i2, d2 in sc if (i2, d2) == (i, d))) < len([1 for c, i2, d2 in sc if (i2, d2) == (i, d)]))))
+        print('  start %6d %-5s %s changes sign near (h, g, s) = (%.4f, %.4f, %.4f) [%d flips]: other rows log10 %.2f; '
+              'rows %s' % (i, d, names[c['row']], c['h'], c['g'], c['s'], c['nflips'], math.log10(c['Nother']),
+                           ' '.join('%.1f' % math.log10(max(abs(x), 1e-300)) for x in c['rho'])))
+    print('half-arcs with at least one net sign change: %d of %d' % (len(set((i, d) for _, i, d in sc)), len(halves)))
+
+
 # turning points, crossings
-tp = sum(len(a.get('turns', [])) for _, _, a in halves)
-print('\nh-turning points passed: %d (on %d half-arcs)' % (tp, sum(1 for _, _, a in halves if a.get('turns'))))
+def net_turns(a):
+    T = a.get('turns', [])
+    if not T:
+        return []
+    cl = [[T[0]]]
+    for t in T[1:]:
+        if abs(t['h'] - cl[-1][-1]['h']) <= 1e-5 * max(1.0, abs(t['h'])):
+            cl[-1].append(t)
+        else:
+            cl.append([t])
+    return [C[0] for C in cl if len(C) % 2 == 1]
+
+
+tp = [(t, i, d) for i, d, a in halves for t in net_turns(a)]
+print('\nh-turning points passed (after merging sign flips of the tangent\'s h-component at one h): %d on %d half-arcs' % (
+    len(tp), len(set((i, d) for _, i, d in tp))))
 cr = [(c, i) for i, d, a in halves for c in a.get('cross', [])]
 known = [c for c, i in cr if c['dist'] < 1e-6]
 new = [c for c, i in cr if c['dist'] >= 1e-6 and c['res'] < 1e-13]

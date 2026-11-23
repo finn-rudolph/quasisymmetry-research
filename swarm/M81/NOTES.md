@@ -1,8 +1,11 @@
-Last updated 2026-11-23 16:00 by M81 (Claude Opus 5.5)
+Last updated 2026-11-23 16:17 by M81 (Claude Opus 5.5)
 
 # M81 notes
 
-Status (16:00): item 1 DONE: stage 10 excludes all 1127 certified real points (434 in D_ell), all five rows with
+Status (16:17): arcs run (shuffled D_ell starts, rows every 2nd step; scratch/arcs_dell.log) about 60 of 434 done,
+expected to end about 17:15-17:25; refine.py (item 3) certified the three smallest arc minima so far (all five rows
+certified, `scratch/refine.jsonl`); result.md drafted (Sec. 1-2 final). Cluster request ARCS registered 16:00.
+Earlier status (16:00): item 1 DONE: stage 10 excludes all 1127 certified real points (434 in D_ell), all five rows with
 certified signs at every point (`points_summary.txt`, `points_table.txt`; commands and hashes `RUNS.txt`). Item 2
 running: arcs from the 434 D_ell points (4 workers, MAXSTEPS 2000, stop at the D_ell boundary; scratch/arcs_dell.log).
 Cluster request ARCS written (`cluster/README.md`), not yet registered.
@@ -41,3 +44,16 @@ Cluster request ARCS written (`cluster/README.md`), not yet registered.
 - Stops: D_ell boundary, g/s/h sign change, |Y| > 1e8 or |h| > 1e3, step < 1e-12, MAXSTEPS, closed loop.
 - Dedupe: a start point reached by an earlier arc (h = 1 crossing matched to 1e-6) is skipped (covered_by).
 - First test (400 steps, 2 points): ~27 ms a step with per-term rows; min log10 N about -6.1 .. -6.4.
+
+## Arcs, first findings (16:17, about 60 arcs; numerical)
+- Per half-arc min N: median 1e-7.4; smallest 1e-12.1 (start 7900 plus, h 1.764, g -0.216, s 0.084, near v ~ 0 and
+  g s = -0.018), then 1e-11.0 (6183 minus, 4233 plus). All three refined (`refine.py`: re-track to the point, h*
+  dyadic, E_T certificate at h*, CORE10 Krawczyk, rows): all five rows certified non-zero, values as float64 to 0.01.
+- Rows below ~1e-14 of f_abs are at the float64 noise floor: repeated flips of one row within a few steps are noise
+  (merged in the summary: odd clusters = one net sign change).
+- h-turning points: the tangent's h-component flips sign repeatedly on stretches where h is nearly constant; the
+  count in the summary is unreliable (to be read from the h-sequence of the kept points instead).
+- CORE10 float64 continuation fails on some stretches (residual > 1e-11); elimination restarts at most every 10
+  steps; such steps have no rows (counted as nfail).
+- Arcs cross h = 1 at real points not in M79's union (about 20 per 30 arcs, all in D_ell): E_T(R) over h = 1 has more
+  real points than the union holds (by-product; not certified).

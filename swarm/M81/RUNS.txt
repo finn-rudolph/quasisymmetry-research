@@ -19,3 +19,7 @@ Item 1 (stage 10 at the certified real points of E_T over h = 1):
 Item 2 (arcs, local, D_ell starts, stop at the D_ell boundary):
   SW_TIMEOUT=10800 swarm/sw run M81 swarm/M81/arcs.py swarm/M81/starts.json swarm/M81/scratch/arcs_dell.jsonl 4 2000 dell
     (started 15:58; log scratch/arcs_dell.log)
+    restarts (resumable; finished arcs kept): 16:03 (faster CORE10 parameter part, tangent from the corrector's last
+    Jacobian), 16:07 (continuation residual threshold 1e-11), 16:11 with M81_ROWEVERY=2 M81_ELIMGAP=10 M81_SHUFFLE=1
+    (rows at every 2nd step, elimination restarts at most every 10 steps, remaining start points in a random order,
+    seed 81). The first 22 + 8 arcs in the file have rows at every step.
