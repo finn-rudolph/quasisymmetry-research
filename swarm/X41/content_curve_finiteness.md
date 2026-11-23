@@ -1,11 +1,11 @@
-Last updated 2026-11-22 22:05 by X41 (Codex)
+Last updated 2026-11-22 22:16 by X41 (Codex)
 
 # Full normalized stage-11 projection on the two module-content curves
 
-Evidence: exact monic-cover and unit certificates; the closed-fibre reverse
-ideal certificates and independent replay are in progress. The proof below
-uses the separately stated full T-branch finiteness theorem, whose new boundary
-and chart-coverage certificates also await independent replay.
+Evidence: exact monic-cover and unit certificates, independently replayed;
+`content_curve_audit.md` records all source/minor, normalization, degree27,
+whole finite-algebra unit and closed-fibre ideal checks. The full T-branch
+theorem used below is independently checked in `T_finiteness_audit.md`.
 
 On the original parameter guard, the FULL normalized Gamma11 projection is
 finite on each of the curves r=3 and 7r+z-24=0. Here r=g/h,z=h^-2. No actual
@@ -71,9 +71,10 @@ closed ideals have a monic linear A graph and a cubic B equation, with length3
 at65521 and65519. Files `scaled_offset_rank_probe_r3z1.*` and
 `scaled_offset_rank_probe_r6z-18.*` are the discovery records. For the proof,
 the length3 at65521 requires exact source reduction, reverse membership of
-the two graph equations, and the Buchberger check; those certificates are
-being independently produced. Merely trusting the solver output would not
-suffice.
+the two graph equations, and the Buchberger check. All those certificates
+passed at BOTH primes on BOTH curves, with the two inclusion matrices saved
+and replayed: `runs/check_content_closed_<curve>_p<prime>.json`. Merely trusting
+the solver output would not suffice.
 
 The exact T-branch construction provides
 
@@ -126,6 +127,7 @@ allocation interruption is preserved in its log and is not a mathematical
 result; this leading-only argument supplies the needed finiteness certificate.
 
 Independent source/degree/unit replay, exact closed-fibre reverse membership,
-and the full T-boundary audit must pass before this is marked independently
-checked. Actual exceptional parameter locations on these two curves remain
-open even after those checks.
+and the full T-boundary audit have all passed. The actual short-K minor
+membership was explicitly checked: the ratio to the rows0,1,5 minor is an
+O-unit, with closed values -7986/73 and -14112/73. Actual exceptional parameter
+locations on these two curves remain open.

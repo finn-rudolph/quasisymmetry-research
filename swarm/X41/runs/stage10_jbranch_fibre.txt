@@ -1,0 +1,2 @@
+EMPTY SCALAR AND INFINITY A degree 7
+DONE seconds 1.911 rss 42480

@@ -1,4 +1,4 @@
-Last updated 2026-11-22 21:50 by X41 (Codex)
+Last updated 2026-11-22 22:16 by X41 (Codex)
 
 # Current all-parameter case table
 
@@ -18,7 +18,10 @@ from `scaled_offset_necessity.md`, not an additional parameter-only guard.
 | h=0,g!=0 | EMPTY | Complete independent exact rank, coverage, W22 and W47 properness chain; `hzero_independent_audit.md` |
 | D!=0 and K!=0 | Full incidence equals the constructed four-core family, times freea8 | Three explicit linear-offset identities and parameter-unit reconstruction; `scaled_offset_short_audit.md` |
 | D!=0 and K=0, with zero offsets | Constructed family; its parameter projection is finite | Global g-only forward maps and finite-container proof; `regular_reconstruction.md`, `conditional_container.md` |
-| D!=0 and K=0, with nonzero offsets | OPEN: global projection finiteness and actual points unresolved | Fourteen exact cubic-module linear consequences constrain the rank-drop backgrounds; constants remain essential |
+| D!=0, nonzero offsets, T=0 | FULL parameter projection finite; exact locations OPEN | Independent full chart/curve/infinity proof, `T_finiteness_audit.md`; actual44-row point-location cluster request prepared |
+| D!=0, nonzero offsets, A18=0,T!=0 | Exact finite-projection proof, independent audit pending | Four small implicit resultant quotients with attained coprime pencils, `scaled_offset_A18_finiteness.md` |
+| D!=0, r=3 or7r+z-24=0 | FULL parameter projection finite; exact locations OPEN | FiniteO background algebras, exact closed length3 and T quotient, independently checked in `content_curve_audit.md` |
+| D!=0, K=0, nonzero offsets, outside all preceding cases | OPEN: global projection finiteness and actual points unresolved | Localized B-module closure uses only already handled T,A18 and content-curve factors; no arbitrary background factor is divided |
 | h!=0,g/h=-16,-8,8 | Full parameter projection finite; exact locations OPEN | Entire source/support/function-field/properness chain independently checked; `guard_line_generic_audit.md` |
 | h!=0,g=2h | Full parameter projection finite; exact locations OPEN | Separate original four-offset model and its linear-A support, independently checked; `guard_line_generic_audit.md` |
 

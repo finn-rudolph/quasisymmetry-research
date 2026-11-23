@@ -1,6 +1,12 @@
-Last updated 2026-11-22 22:13 by X41 (Codex)
+Last updated 2026-11-22 22:16 by X41 (Codex)
 
 Status: RESUMED by explicit user/orchestrator instruction. Turn1 report archived as result_turn1.md; the active target is all-parameter Sigma10 and Gamma11.
+
+## 2026-11-22 22:16: full content-curve lemma independently checked
+
+- content_curve_audit.md PASSED. Both r=3 and7r+z-24=0 now have independentlychecked FULL normalizedGamma11 finiteprojection proofs. Checksincludeall364source minors, bothideal inclusions/S-pairs/length3 atbothprimes, exact implicitSylvesterdegree27/leadingcoefficient, allnormalizationandjointB-leadingunits, trueK-minormembership, andpi-coordinateunitideal onrank3cubic. The localO³->D->C argument is sound. Actualexceptionalpoints onthese curves remainunlocated; alloriginalguardchainaudit follows.
+- sigma11_T_actual_plane registered22:13,3long jobs requested (Q/65521/65519, each8cores64GB25h):61equations9vars, ALL44originalrows+14validlinears+T+twoinverseguards. Inputscompressedunder2MB; noheavy localplane run. T_point_inputs.py andsourceinputs frozenafterregistration.
+- Root mainRURsession5966 remainsactive, latestk256 exactchecksPASS; no newOUTfromcluster. Moving strengthensB-module withallsourceB-prolongations afterhandlingT,A18,H,r3; structure'sgenericstage10 branch exclusions progress withmonicfinitecovers, nottime-limitedGBclaims. Noresult.md.
 
 ## 2026-11-22 22:13: audited T finiteness and complete original boundary proofs
 

@@ -1,4 +1,4 @@
-// Last updated 2026-11-22 22:13 by X41 (Codex)
+// Last updated 2026-11-22 22:14 by X41 (Codex)
 short=0;ring R=0,(A,B,r,z,t,b),lp;ideal I;
 execute(read("swarm/X41/runs/check_content_cover_H.arithinput000.sing"));
 poly RawM0_0=I[1];
@@ -233,7 +233,7 @@ if((M13_2-subst(subst((RawM13_2),r,t),z,24-7*t))!=0){ERROR("SOURCE_MATRIX_13_2")
 if((subst(subst((RawK),r,t),z,24-7*t)-Kunit*Kpoly)!=0){ERROR("K_NORMALIZATION");}
 poly Kminor=M0_0*(M1_1*M5_2-M1_2*M5_1)-M0_1*(M1_0*M5_2-M1_2*M5_0)+M0_2*(M1_0*M5_1-M1_1*M5_0);poly Kfactor=Kminor/Kpoly;
 if(Kminor-Kfactor*Kpoly!=0 || Kfactor==0 || subst(Kfactor,A,0)!=Kfactor || subst(Kfactor,B,0)!=Kfactor){ERROR("K_NOT_PARAMETER_MULTIPLE_OF_ACTUAL_MINOR");}
-print("ACTUAL_K_MINOR_CLOSED_UNIT "+string(subst((Kfactor),t,6)));
+short=0;print("ACTUAL_K_MINOR_RATIO "+string(Kfactor));print("ACTUAL_K_MINOR_CLOSED_UNIT "+string(subst((Kfactor),t,6)));
 if((M0_0*(M1_1*M9_2-M1_2*M9_1)-M0_1*(M1_0*M9_2-M1_2*M9_0)+M0_2*(M1_0*M9_1-M1_1*M9_0)-Kquot0*Kpoly-Unit0*F0)!=0){ERROR("MINOR_MEMBERSHIP_0");}
 if((M0_0*(M2_1*M9_2-M2_2*M9_1)-M0_1*(M2_0*M9_2-M2_2*M9_0)+M0_2*(M2_0*M9_1-M2_1*M9_0)-Kquot1*Kpoly-Unit1*F1)!=0){ERROR("MINOR_MEMBERSHIP_1");}
 if((M0_0*(M5_1*M9_2-M5_2*M9_1)-M0_1*(M5_0*M9_2-M5_2*M9_0)+M0_2*(M5_0*M9_1-M5_1*M9_0)-Kquot2*Kpoly-Unit2*F2)!=0){ERROR("MINOR_MEMBERSHIP_2");}

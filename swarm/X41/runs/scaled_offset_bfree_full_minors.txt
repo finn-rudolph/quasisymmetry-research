@@ -1,0 +1,4 @@
+FULL_DETERMINANT row_18_source_B1 terms 3296 degrees (13, 35, 22) gcd_degree (13, 35, 22)
+FULL_DETERMINANT row_10 terms 2662 degrees (12, 32, 20) gcd_degree (0, 0, 0)
+FULL_DETERMINANT row_27 terms 2662 degrees (12, 32, 20) gcd_degree (0, 0, 0)
+OUTPUT {'file': 'scaled_offset_bfree_full_minors.json.gz', 'sha256': '2f2bae62ef96de09c724f8bab71422f9cb772b26a47ec9226b7f762042167029', 'bytes': 515187} seconds 2.6518579839903396 rss_kb 79492

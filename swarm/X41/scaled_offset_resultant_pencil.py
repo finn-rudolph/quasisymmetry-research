@@ -11,7 +11,7 @@ HERE=Path(__file__).resolve().parent
 def worker(model,fixed,value,queue):
     start=time.monotonic();tag='scaled_offset_resultant_'+model+'_'+fixed+str(value)
     try:
-        path=HERE/'runs'/({'A18':'scaled_offset_A18.json.gz','A18extra':'scaled_offset_A18_extra.json.gz','bfree':'scaled_offset_bmodule_support.json.gz','bfreecross':'scaled_offset_bmodule_support.json.gz','bfreelocal':'scaled_offset_bfree_local_minors.json.gz'}[model])
+        path=HERE/'runs'/({'A18':'scaled_offset_A18.json.gz','A18extra':'scaled_offset_A18_extra.json.gz','bfree':'scaled_offset_bmodule_support.json.gz','bfreecross':'scaled_offset_bmodule_support.json.gz','bfreelocal':'scaled_offset_bfree_local_minors.json.gz','bfreefull':'scaled_offset_bfree_full_minors.json.gz'}[model])
         d=json.loads(gzip.decompress(path.read_bytes()));names=d['names'];c=fmpq_mpoly_ctx.get(names,ordering=Ordering.lex)
         G=parse(d['gcd'],c,names);records=d['anchored_minors'] if model.startswith('A18') else d['determinants']
         polynomials=[parse(rec['determinant'],c,names)/G for rec in records];pc=fmpq_mpoly_ctx.get(['r','z'],ordering=Ordering.lex)
@@ -56,7 +56,7 @@ def worker(model,fixed,value,queue):
     except BaseException as exc:traceback.print_exc();queue.put({'status':'error','error':repr(exc),'seconds':time.monotonic()-start})
 
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('--model',choices=['A18','A18extra','bfree','bfreelocal','bfreecross'],required=True);ap.add_argument('--fixed',choices=['r','z'],required=True)
+    ap=argparse.ArgumentParser();ap.add_argument('--model',choices=['A18','A18extra','bfree','bfreelocal','bfreecross','bfreefull'],required=True);ap.add_argument('--fixed',choices=['r','z'],required=True)
     ap.add_argument('--value',type=int,required=True);ap.add_argument('--rss-mb',type=int,default=200);ap.add_argument('--seconds',type=int,default=10600);args=ap.parse_args()
     ctx=multiprocessing.get_context('fork');queue=ctx.Queue();proc=ctx.Process(target=worker,args=(args.model,args.fixed,args.value,queue));start=time.monotonic();proc.start();peak=0;reason=None;last=0
     while proc.is_alive():

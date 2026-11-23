@@ -1,0 +1,60 @@
+{
+  "passed": true,
+  "seconds": 0.30269729100109544,
+  "peak_RSS_KB": 24264,
+  "limit_reason": null,
+  "fatal_log_messages": [],
+  "actual_minor_K_ratio_closed": "-14112/73",
+  "actual_minor_K_ratio": "-2/73*t^4-32/73*t^3-128/73*t^2",
+  "updated": "2026-11-22 22:14 by X41 (Codex)",
+  "curve": "H",
+  "all_rational_coefficients_p_integral": 14243,
+  "sources": {
+    "swarm/X41/runs/exceptional_rank_curve_H.json.gz": "94888620e1e81103cc074b99c0c48bec56da1ce3c8fe92982ef498cd3077e5a9",
+    "swarm/X41/runs/curve_cover_leading_H.json.gz": "3324571d241f113a98a3b14f0701294dc582f56958b298e6a04afcf6a9bf01ad",
+    "swarm/X41/runs/scaled_offset_module_cubic.json.gz": "e99ad62549751b887499db3349e1c987d254e8b9ac590c0cb0584a35eb071680",
+    "swarm/X41/runs/scaled_offset_short.json.gz": "d8d57a77be679ac152d399aaa5d1e24ba3215f2793ad86b84e8240412114a8da",
+    "swarm/X41/runs/scaled_offset_T_compact.json.gz": "0c90ff2a7df1a004aede552f116ae7284b28c37336b5d7d3f378df100fb3cfed",
+    "swarm/X41/runs/curve_T_quotient.json": "fa671c40c12d00affbbef849ddcf638c83e62e2449508a55c9158f784f66a3b9",
+    "swarm/X41/runs/check_scaled_offset_module_cubic.json": "d65133ff43cdf921cb53b39a0e169f2087f0717a48620fa4601458dda49032de"
+  },
+  "artifacts": [
+    {
+      "name": "check_content_cover_H.arithinput000.sing",
+      "bytes": 349717,
+      "sha256": "ca2b5ea102cf51991696130a95ed84fd87094b3fd03526e5f5cab76ba75565c6",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_content_cover_H.arithinput000.sing",
+          "sha256": "ca2b5ea102cf51991696130a95ed84fd87094b3fd03526e5f5cab76ba75565c6"
+        }
+      ]
+    },
+    {
+      "name": "check_content_cover_H.sing",
+      "bytes": 15940,
+      "sha256": "7ea4f16bf9f5bbb1897a8517eca101abb7d854447fd1f50bf11cc26c515e2ca9",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_content_cover_H.sing",
+          "sha256": "7ea4f16bf9f5bbb1897a8517eca101abb7d854447fd1f50bf11cc26c515e2ca9"
+        }
+      ]
+    },
+    {
+      "name": "check_content_cover_H.solver.txt",
+      "bytes": 212,
+      "sha256": "cde91a2281eae234efa1195649d1e534df93bfac02f01fafe510b71fdf3608ce",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_content_cover_H.solver.txt",
+          "sha256": "cde91a2281eae234efa1195649d1e534df93bfac02f01fafe510b71fdf3608ce"
+        }
+      ]
+    }
+  ],
+  "scope": "Exact actual source-minor membership, K unit ratio, implicit Sylvester Adegree27/leading coefficient, all rational coefficient integrality, joint B-leading and whole cubic pi unit ideals. No generic GB calculation."
+}

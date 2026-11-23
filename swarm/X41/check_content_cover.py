@@ -1,4 +1,4 @@
-# Last updated 2026-11-22 22:13 by X41 (Codex), independent assistant
+# Last updated 2026-11-22 22:14 by X41 (Codex), independent assistant
 """Independent exact source, Sylvester-leading and finite-cubic unit checks.
 Only polynomial identities, small determinants and univariate Euclid; no GB.
 """
@@ -17,7 +17,7 @@ def main():
     curve,cover,module,short,compact=[d for d,path in records];qp=HERE/'runs/curve_T_quotient.json';qd=json.loads(qp.read_text());qrec=next(v for v in qd['curves'] if v['curve']==args.curve)
     assert cover['source_sha256']==files.sha(records[0][1]) and cover['shortK_source_sha256']==files.sha(records[3][1]) and qd['source_sha256']==files.sha(records[4][1])
     for name,digest in curve['source_hashes'].items():assert files.sha(HERE/'runs'/name)==digest
-    oldcheck=HERE/'runs/check_scaled_offset_module_cubic.json';assert json.loads(oldcheck.read_text())['passed']
+    oldcheck=HERE/'runs/check_scaled_offset_module_cubic.json';oldreport=json.loads(oldcheck.read_text());assert oldreport['passed'] and oldreport['sources'][files.ref(records[2][1])]==files.sha(records[2][1])
     t0=cover['closed_parameter'];assert (args.curve,t0) in [('r3',1),('H',6)]
     polys=[];decl=[];checks=[];modchecks=[];coefficient_count=0
     def add(name,text):
@@ -38,7 +38,7 @@ def main():
     add('RawK',short['K']);add('Kpoly',curve['K']);add('Kunit',cover['normalization_units'][-1]['K_normalization_unit']);eq(spec('RawK')+'-Kunit*Kpoly','K_NORMALIZATION')
     checks+=['poly Kminor='+det([0,1,5])+';poly Kfactor=Kminor/Kpoly;',
        'if(Kminor-Kfactor*Kpoly!=0 || Kfactor==0 || subst(Kfactor,A,0)!=Kfactor || subst(Kfactor,B,0)!=Kfactor){ERROR("K_NOT_PARAMETER_MULTIPLE_OF_ACTUAL_MINOR");}',
-       'print("ACTUAL_K_MINOR_CLOSED_UNIT "+string('+closed('Kfactor')+'));']
+       'short=0;print("ACTUAL_K_MINOR_RATIO "+string(Kfactor));print("ACTUAL_K_MINOR_CLOSED_UNIT "+string('+closed('Kfactor')+'));']
     for i,rec in enumerate(curve['necessary_polynomials']):
         for key,prefix in [('polynomial','F'),('K_quotient','Kquot'),('removed_unit','Unit')]:add(prefix+str(i),rec[key])
         eq(det(rec['rows'])+'-Kquot'+str(i)+'*Kpoly-Unit'+str(i)+'*F'+str(i),'MINOR_MEMBERSHIP_'+str(i))
@@ -97,6 +97,7 @@ def main():
     log=Path(str(base)+'.solver.txt');report=run(script,log,'CONTENT_COVER_CERTIFICATE_COMPLETE',seconds=120)
     if report['passed']:
         line=next(v for v in log.read_text().splitlines() if v.startswith('ACTUAL_K_MINOR_CLOSED_UNIT '));value=Fraction(line.split()[-1]);assert value and value.numerator%p and value.denominator%p;report['actual_minor_K_ratio_closed']=str(value)
+        ratio=next(v.split(' ',1)[1] for v in log.read_text().splitlines() if v.startswith('ACTUAL_K_MINOR_RATIO '));assert all(c.denominator%p and set(m)<={'t'} for c,m in parse_terms(ratio));report['actual_minor_K_ratio']=ratio
     report.update(updated=stamp+' by X41 (Codex)',curve=args.curve,all_rational_coefficients_p_integral=coefficient_count,sources={files.ref(path):files.sha(path) for d,path in records}|{files.ref(qp):files.sha(qp),files.ref(oldcheck):files.sha(oldcheck)},artifacts=[files.pack(path) for path in parts+[script,log]],scope='Exact actual source-minor membership, K unit ratio, implicit Sylvester Adegree27/leading coefficient, all rational coefficient integrality, joint B-leading and whole cubic pi unit ideals. No generic GB calculation.')
     Path(str(base)+'.json').write_text(json.dumps(report,indent=2)+'\n');print('PASSED',report['passed'],'SECONDS',report['seconds'],'RSS',report['peak_RSS_KB'],flush=True)
     if not report['passed']:raise SystemExit(75)
