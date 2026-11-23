@@ -1,0 +1,4 @@
+# 2026-11-23T18:22:06-05:00 julia -t 4 swarm/M84/gb_trace.jl plain lANr_h1_k24112_p65521.ms (893d02e9) lANr_h1_k24112_p65519.ms (bb67d967); cores 16-19 (E-cores), 4 GB cgroup cap
+Groebner.jl 0.10.11, Julia 1.12.1, threads 4, mode plain
+input lANr_h1_k24112_p65521.ms: 7 variables, 24 polynomials, 31646 terms
+after warm-up: maxrss 0.71 GB

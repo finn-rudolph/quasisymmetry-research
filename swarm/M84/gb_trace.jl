@@ -1,7 +1,9 @@
-# Last updated 2026-11-23 18:15 by M84 (Claude Opus 5.5)
+# Last updated 2026-11-23 18:24 by M84 (Claude Opus 5.5)
 # M84 task 4: Groebner.jl trace learn/apply on msolve inputs (Groebner.jl 0.10.11, default Julia 1.12 environment).
 # Usage (from the repository root):
-#   julia -t <threads> swarm/M84/gb_trace.jl <learn.ms> <apply.ms> [<apply.ms> ...]
+#   julia -t <threads> swarm/M84/gb_trace.jl <mode> <learn.ms> <apply.ms> [<apply.ms> ...]
+#   mode: plain (groebner on each file), trace (learn on the first file, apply twice on each further one), all (both,
+#   with basis comparisons; for small tests)
 # Every .ms file must be in the strict format of qslib.msolve (lint it first) and declare the same variables.
 # Steps, each with wall time and Sys.maxrss() (peak RSS of the process so far):
 #   (0) warm-up on a tiny system of the same element types (JIT compilation; not timed as work);
@@ -83,51 +85,66 @@ function trace_stats(wt)
            "max columns $maxcols"
 end
 
+pr(xs...) = (println(xs...); flush(stdout))
+
+function warmup(n, p)
+    r = Groebner.PolyRing(n, Groebner.DegRevLex(), p)
+    z = zeros(UInt32, n); a = copy(z); a[1] = 1; b = copy(z); b[n] = 1
+    wm = [[a, z], [b, z]]; wc = [UInt64[1, 1], UInt64[1, 2]]
+    Groebner.groebner(r, wm, wc)
+    t, _, _ = Groebner.groebner_learn(r, wm, wc)
+    Groebner.groebner_apply!(t, r, wm, wc)
+end
+
+function plain(f)
+    vars, p, m, c = parse_ms(f)
+    ring = Groebner.PolyRing(length(vars), Groebner.DegRevLex(), p)
+    t = @elapsed (gm, gc) = Groebner.groebner(ring, m, c)
+    pr("STEP groebner $(basename(f)) p=$p: $(round(t, digits = 1)) s, $(answer(gm)), maxrss $(gb(Sys.maxrss())) GB")
+    return gm, gc
+end
+
+# modes: plain (a plain groebner run on each file), trace (learn on the first file, apply twice on each further
+# file), all (plain, learn and apply on everything, with basis comparisons; for small tests)
 function main(args)
-    learnfile = args[1]
-    applyfiles = args[2:end]
-    println("Groebner.jl $(pkgversion(Groebner)), Julia $(VERSION), threads $(Threads.nthreads())")
-    vars, p1, m1, c1 = parse_ms(learnfile)
-    println("learn input $(basename(learnfile)): $(length(vars)) variables, $(length(m1)) polynomials, " *
-            "$(sum(length, m1)) terms, p = $p1")
-    # (0) warm-up: the same element types, a tiny system
-    let n = length(vars), r = Groebner.PolyRing(n, Groebner.DegRevLex(), p1)
-        z = zeros(UInt32, n); a = copy(z); a[1] = 1; b = copy(z); b[n] = 1
-        wm = [[a, z], [b, z]]; wc = [UInt64[1, 1], UInt64[1, 2]]
-        Groebner.groebner(r, wm, wc)
-        t, _, _ = Groebner.groebner_learn(r, wm, wc)
-        Groebner.groebner_apply!(t, r, wm, wc)
+    mode = args[1]
+    files = args[2:end]
+    pr("Groebner.jl $(pkgversion(Groebner)), Julia $(VERSION), threads $(Threads.nthreads()), mode $mode")
+    vars, p1, m1, c1 = parse_ms(files[1])
+    pr("input $(basename(files[1])): $(length(vars)) variables, $(length(m1)) polynomials, $(sum(length, m1)) terms")
+    warmup(length(vars), p1)
+    pr("after warm-up: maxrss $(gb(Sys.maxrss())) GB")
+    if mode == "plain"
+        foreach(plain, files)
+        return
     end
-    println("after warm-up: maxrss $(gb(Sys.maxrss())) GB")
+    g1 = mode == "all" ? plain(files[1]) : nothing
     ring1 = Groebner.PolyRing(length(vars), Groebner.DegRevLex(), p1)
-    # (1) plain F4 at the learn prime
-    t = @elapsed (g1m, g1c) = Groebner.groebner(ring1, m1, c1)
-    println("STEP groebner p=$p1: $(round(t, digits = 1)) s, $(answer(g1m)), maxrss $(gb(Sys.maxrss())) GB")
-    # (2) learn
     # low-level interface: learn returns (trace, gb_monoms, gb_coeffs); apply returns (flag, gb_coeffs), the monomials
     # of the applied basis being the learned support trace.gb_support
     t = @elapsed begin
         trace, glm, glc = Groebner.groebner_learn(ring1, m1, c1)
     end
-    println("STEP learn p=$p1: $(round(t, digits = 1)) s, $(answer(glm)), maxrss $(gb(Sys.maxrss())) GB")
-    println("COMPARE learn basis == plain basis at p=$p1: $(Set(zip(glm, glc)) == Set(zip(g1m, g1c)))")
-    println("TRACE $(trace_stats(trace)); trace size $(gb(Base.summarysize(trace))) GB")
-    # (3) apply, then a plain run, at each further input
-    for f in applyfiles
+    pr("STEP learn p=$p1: $(round(t, digits = 1)) s, $(answer(glm)), maxrss $(gb(Sys.maxrss())) GB")
+    g1 === nothing || pr("COMPARE learn basis == plain basis at p=$p1: $(Set(zip(glm, glc)) == Set(zip(g1...)))")
+    pr("TRACE $(trace_stats(trace)); trace size $(gb(Base.summarysize(trace))) GB")
+    for f in files[2:end]
         v2, p2, m2, c2 = parse_ms(f)
         @assert v2 == vars "variables differ"
-        same = m2 == m1
-        println("apply input $(basename(f)): p = $p2, same support as the learn input: $same")
+        pr("apply input $(basename(f)): p = $p2, same support as the learn input: $(m2 == m1)")
         ring2 = Groebner.PolyRing(length(vars), Groebner.DegRevLex(), p2)
-        t = @elapsed begin
-            flag, gac = Groebner.groebner_apply!(trace, ring2, m2, c2)
+        local flag, gac
+        for k in 1:2
+            t = @elapsed begin
+                flag, gac = Groebner.groebner_apply!(trace, ring2, m2, c2)
+            end
+            pr("STEP apply#$k p=$p2: $(round(t, digits = 1)) s, flag $flag, $(answer(trace.gb_support)), " *
+               "maxrss $(gb(Sys.maxrss())) GB")
         end
-        gam = trace.gb_support
-        println("STEP apply p=$p2: $(round(t, digits = 1)) s, flag $flag, $(answer(gam)), maxrss $(gb(Sys.maxrss())) GB")
-        t = @elapsed (g2m, g2c) = Groebner.groebner(ring2, m2, c2)
-        println("STEP groebner p=$p2: $(round(t, digits = 1)) s, $(answer(g2m)), maxrss $(gb(Sys.maxrss())) GB")
-        same_basis = Set(zip(gam, gac)) == Set(zip(g2m, g2c))
-        println("COMPARE apply basis == plain basis at p=$p2: $same_basis")
+        if mode == "all"
+            g2 = plain(f)
+            pr("COMPARE apply basis == plain basis at p=$p2: $(Set(zip(trace.gb_support, gac)) == Set(zip(g2...)))")
+        end
     end
 end
 
