@@ -1,4 +1,4 @@
-Last updated 2026-11-23 02:58 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-23 03:47 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -37,9 +37,10 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
 - **For the user (morning):** X41 committed 615 MB in 3280 files (30% of the tracked bytes; K76): shrinking needs a
   history rewrite (the user's decision); rule proposals from K76 (artifact budget, full local run before a cluster
   request, lane audits called internal) for LANE.md: the user's go.
-- **M75 running** (Fable, cores 12-15, launched 01:57, budget to 04:27; brief by X41's referee: the v_s0 = 0 half of
-  J11 exactly, escape along L). At 04:27 send the checkpoint request (SendMessage to the M75 agent) if no result.md;
-  then checkpoint review or referee, and decide (the user: the orchestrator decides, asks when unsure).
+- **M75** stopped at its checkpoint 03:46 (`swarm/M75/result.md`, `theorem.md`). Decision (orchestrator): end, no
+  continuation (what is left is computation: 11 surfaces of degree 23-38, the five lines exact; and a new structural
+  question, I48). Referee (Opus xhigh, cores 12-15) started 03:47; asked to give cluster commands for the 11 surfaces
+  in REVIEW's Open ends and to say what a fresh lane on I48 would ask.
 - **Lane policy (the user, 11-23):** time budget per lane (Codex default 150 min via `CODEX_BUDGET_MIN`; Claude lanes:
   post the checkpoint request myself), checkpoint review, then I decide continue / fresh lane / end (ask the user when
   unsure); `rules/ORCH.md` "A lane's life", `rules/LANE.md` items 4, 7, K74.
