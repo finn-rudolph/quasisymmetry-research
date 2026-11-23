@@ -1,4 +1,4 @@
-Last updated 2026-11-23 05:10 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-23 05:27 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -39,8 +39,8 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
   request, lane audits called internal) for LANE.md: the user's go.
 - **M75** ended at its checkpoint 03:46; refereed (`swarm/M75/REVIEW.md`, committed): Prop. 2 ACCEPTED (f835a25f),
   stage 9 alone fails (a2ecf21b, CLAIM); K77, K78; IDEAS I49-I52. M75/LEAVES: all 20 UNIT (05:10; the whole chart in
-  3-4 min at both primes). Cluster-result check (Opus xhigh) of M75/LEAVES and X41/rur_exact_source_rerun running
-  since 05:15: review its diff (5dcb6653, 3806c377; REVIEW addenda), commit. Referee's next lanes (not launched; ask
+  3-4 min at both primes). Cluster-result check done and committed (ce9107b): 5dcb6653 CLAIM for every (h0, g0), g0 != 0
+  (two primes); new b1f6d4ba (J10's half, partial); X41 Verdict 4 ACCEPTED, 812095de ACCEPTED. Referee's next lanes (not launched; ask
   the user): an Opus lane "finish the v_s0 = 0 half exactly" (five lines I50, curve d = 0 I49); I48 (Opus
   pipeline); I52 (Fable/Astra, low). All concern the edge s0 = 0 only.
 - **Lane policy (the user, 11-23):** time budget per lane (Codex default 150 min via `CODEX_BUDGET_MIN`; Claude lanes:
