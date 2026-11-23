@@ -1,4 +1,4 @@
-Last updated 2026-11-23 08:47 by M76 (Claude Opus 5.5)
+Last updated 2026-11-23 08:56 by M76 (Claude Opus 5.5)
 
 # M76: the v_s0 = 0 half of J11 on the five removed lines, for every tau != 0 (exact)
 
@@ -109,8 +109,14 @@ recorded on s2v in row T[2,1,0] (`guard_reductions.md`).
 - mod p, a different method (`minors_p.py g_m16 2 3`): the gcd of the determinants of three random 95 x 95 minors of
   A_2 (as polynomials in tau mod 65521) is a power of tau: no rank drop of A_2 off tau = 0 mod p, consistent with
   19 tau^2 + 3 being an artefact.
-- Second engine (Singular, exact over Q): `sing_quot.py g_m16 2` computes quotient(Mac_2, e_(0, u)) in Q[tau], whose
-  generator is the smallest c(tau) with c e_(0,u) in Mac_2, independent of pivoting (result: Sec. 4 / NOTES.md).
+- Second engine (Singular), independent of the pivoting: `sing_quot.py <line> <K> 300 <p>` computes
+  quotient(Mac_K, gen(target)), the ideal of all c(tau) with c e_(0,u) in Mac_K, and factors its generator.
+  Mod 65521 and mod 65519 (`runs/sing_quot_modp.txt`, 0.2-0.5 s each): on all five lines at K = 2 the generator is a
+  pure power of tau (t^8 .. t^10; t^5 on h0 = 0) for every target, so mod p there is no exceptional tau != 0 at all
+  (the common factors of Sec. 2 (a) are artefacts of the pivot orders). On h0 = 0 at K = 1 the generator has degree
+  66 with non-tau factors, matching the degree-60 common factor of the K = 1 eliminations. CLAIM-level (two
+  primes); over Q the same Singular computation stopped at its 600 s cap (1 GB; unfinished, `sing_quot.py g_m16 2
+  600`), so the exact statement rests on Sec. 2.
 
 ## 4. Footing on qexp's raw J (in progress)
 

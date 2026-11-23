@@ -4,7 +4,8 @@ Macaulay rows A2^k * row_i (k <= K) of a line's linearised system (as in uelim.p
 c = (0, u), Singular computes the ideal quotient(M, gen(c)) = {f in Q[tau] : f e_c in M} (std, factorize). Its
 generator E_u(tau) is the smallest exceptional polynomial for this K: every tau0 with E_u(tau0) != 0 has e_u in the
 row space of A_K(tau0). Independent of uelim.py's pivoting and content bookkeeping.
-usage: sing_quot.py line K [timeout_s=600] [char=0]   (char > 0: a mod-p measurement, CLAIM-level)   (writes scratch/sq_<line>_K<K>.sing, runs Singular, prints its output)"""
+usage: sing_quot.py line K [timeout_s=600] [char=0] [targets=all] [zero=-]   (char > 0: a mod-p measurement,
+CLAIM-level; targets/zero as in uelim2.py: comma lists of normal names; zero normals have their columns deleted)   (writes scratch/sq_<line>_K<K>.sing, runs Singular, prints its output)"""
 import sys, subprocess, time
 sys.path.insert(0, 'swarm/M76')
 import m76lib
@@ -14,6 +15,10 @@ def LOAD(line, lmax=11):
     return m76lib.load_line(line, lmax)
 line = sys.argv[1]; K = int(sys.argv[2]); TO = int(sys.argv[3]) if len(sys.argv) > 3 else 600; CH = int(sys.argv[4]) if len(sys.argv) > 4 else 0
 d, ucols, N = LOAD(line)
+TG = None if len(sys.argv) <= 5 or sys.argv[5] == 'all' else sys.argv[5].split(',')
+ZERO = set() if len(sys.argv) <= 6 or sys.argv[6] == '-' else set(sys.argv[6].split(','))
+jz = {ucols.index(n) for n in ZERO}
+N = [{k: f for k, f in r.items() if k[1] not in jz} for r in N]; N = [r for r in N if r]
 hk, uk = m76lib.columns(N); keys = hk + uk; kidx = {k: i for i, k in enumerate(keys)}
 dA = m76lib.a2deg(N); ne = K + dA + 1; nc = ne * len(keys)
 gens = []
@@ -31,11 +36,12 @@ for kk in range(K + 1):
             p = '+'.join('(%d)*t^%d' % (v, i) for i, v in sorted(pol.items()) if v)
             if p: terms.append('(%s)*gen(%d)' % (p, col))
         gens.append('+'.join(terms))
-fn = 'swarm/M76/scratch/sq_%s_K%d_c%d.sing' % (line.replace(':', '_'), K, CH)
+fn = 'swarm/M76/scratch/sq_%s_K%d_c%d_z%d.sing' % (line.replace(':', '_'), K, CH, len(ZERO))
 with open(fn, 'w') as fh:
     fh.write('ring R = %d, (t), (c, dp);' % CH + '\noption(redSB);\nmodule M = ' + ',\n'.join(gens) + ';\n')
     fh.write('int tt = timer;\nmodule S = std(M);\nprint("std done, size " + string(size(S)));\n')
     for u in uk:
+        if TG is not None and ucols[u[1]] not in TG: continue
         c = kidx[u] + 1
         fh.write('ideal I = std(quotient(S, module(gen(%d))));\n' % c)
         fh.write('print("target %s: quotient generators " + string(size(I)) + ", deg " + string(deg(I[1])));\n' % ucols[u[1]])

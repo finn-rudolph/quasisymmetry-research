@@ -1,4 +1,4 @@
-Last updated 2026-11-23 08:55 by M76 (Claude Opus 5.5)
+Last updated 2026-11-23 08:59 by M76 (Claude Opus 5.5)
 
 # M76 notes
 
@@ -39,16 +39,20 @@ mod p cross-check (internal, different method): g_m16, gcd of three 95x95 minors
 
 (none)
 
-## Running / partial (2026-11-23 08:51)
+## Running / partial (2026-11-23 08:59)
 
-- Footing on qexp's raw J (`raw_all.sh`, `uelim2.py`, `combine.py`): stage 1 = the normals whose e_(0,j) are in
-  Mac_K (mod p: 15 of 21 at K = 5 on g/h = -16, -8, 8; K = 9 on g = 2h; 13 of 20 at K = 4 on h0 = 0), stage 2 = the
-  remaining 6-7 normals at K = 1 with the stage-1 columns deleted. raw g_m16 stage 1: seeds 0-3 all targets end in
-  e_u (10-37 s each); seeds 0, 1 share 4 quadratics, 3 quartics and one factor of degree 130 (more seeds/K running).
-- Second engine: Singular quotient(Mac_2, e_u) over Q[tau] on g_m16 (`sing_quot.py g_m16 2 600`): NO ANSWER, stopped at its 600 s cap (1 GB), unfinished; next: the same mod p (independent engine, CLAIM-level), or longer over Q.
-- Part B (chart): mod p, with r as the only parameter, Macaulay rows z^j A2^k row_i with KZ = 6, KA = 3 (or 5, 4)
-  put all e_U in the row space (1428 x 5220, rank 975; `chart_mac_test.py r`); with z as parameter not up to
-  K_r = 6, K_A2 = 4. `chart_elim.py` written (exact elimination over Z[r]), not yet run.
+- Second engine (Singular, `sing_quot.py`): quotient(Mac_K, gen(target)) mod 65521 and 65519 is a pure power of tau
+  on all five lines at K = 2, every target (`runs/sing_quot_modp.txt`, 0.2-0.5 s); h0 = 0 at K = 1: degree 66 with
+  non-tau factors (matches the K = 1 degree-60 factor). CLAIM-level. Over Q the same run stopped at 600 s (1 GB):
+  unfinished.
+- Footing on qexp's raw J (`raw_all.sh`, `uelim2.py`, `combine.py`): stage 1 at the mod-p minimal K (5; 9 on g = 2h;
+  4 on h0 = 0) leaves, on g/h = -16 and -8, a few quadratics/quartics and ONE factor of degree 130 common to seeds
+  0-3. Singular mod p shows why: at K = 5 the intrinsic quotient generator has degree 138-139 (structural for K = 5),
+  at K = 6 it is t^8-t^9. So stage 1 is rerun at K + 1 and combined with K (as on h0 = 0 in the reduced system).
+  Stage 2 (6 high normals, K = 1, stage-1 columns deleted): instant, every target e_u, NO common factor on -16, -8.
+  Seed 101 (random among all rows) on raw stage 1 stopped by me after 6 CPU-min (too slow; not needed).
+- Part B (chart): `chart_elim.py 6 3 0` running (1428 Macaulay rows over Z[r]; > 4 CPU-min in phase 1, 0.6 GB).
+  `m76lib.load_chart_line(r0)` + the line tools decide any rational exceptional r0 (K = 2 suffices on r = 3 mod p).
 
 ## Next steps
 

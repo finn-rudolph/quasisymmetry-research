@@ -1,0 +1,59 @@
+# M76 2026-11-23 08:56: swarm/sw run M76 swarm/M76/sing_quot.py <line> <K> 300 <p>: Singular quotient(Mac_K, gen(target)) over F_p[tau] (second engine, CLAIM-level); output: factorize(generator)
+## g_m16 K=2 p=65521
+std done, size 95 
+target nr2: quotient generators 1, deg 9 [1]: _[1]=1 _[2]=t [2]: 1,9 
+target nr3: quotient generators 1, deg 9 [1]: _[1]=1 _[2]=t [2]: 1,9 
+target s1v: quotient generators 1, deg 10 [1]: _[1]=1 _[2]=t [2]: 1,10 time 0 g_m16 K=2: 0.3s 
+## g_m16 K=2 p=65519
+std done, size 95 
+target nr2: quotient generators 1, deg 9 [1]: _[1]=1 _[2]=t [2]: 1,9 
+target nr3: quotient generators 1, deg 9 [1]: _[1]=1 _[2]=t [2]: 1,9 
+target s1v: quotient generators 1, deg 10 [1]: _[1]=1 _[2]=t [2]: 1,10 time 0 g_m16 K=2: 0.3s 
+## g_m8 K=2 p=65521
+std done, size 96 
+target ni2: quotient generators 1, deg 10 [1]: _[1]=1 _[2]=t [2]: 1,10 
+target nr2: quotient generators 1, deg 9 [1]: _[1]=1 _[2]=t [2]: 1,9 
+target nr3: quotient generators 1, deg 9 [1]: _[1]=1 _[2]=t [2]: 1,9 time 0 g_m8 K=2: 0.3s 
+## g_m8 K=2 p=65519
+std done, size 96 
+target ni2: quotient generators 1, deg 10 [1]: _[1]=1 _[2]=t [2]: 1,10 
+target nr2: quotient generators 1, deg 9 [1]: _[1]=1 _[2]=t [2]: 1,9 
+target nr3: quotient generators 1, deg 9 [1]: _[1]=1 _[2]=t [2]: 1,9 time 0 g_m8 K=2: 0.3s 
+## g_2 K=2 p=65521
+std done, size 108 
+target ni2: quotient generators 1, deg 8 [1]: _[1]=1 _[2]=t [2]: 1,8 
+target ni3: quotient generators 1, deg 8 [1]: _[1]=1 _[2]=t [2]: 1,8 
+target s1v: quotient generators 1, deg 8 [1]: _[1]=1 _[2]=t [2]: 1,8 
+target s2v: quotient generators 1, deg 8 [1]: _[1]=1 _[2]=t [2]: 1,8 time 0 g_2 K=2: 0.5s 
+## g_2 K=2 p=65519
+std done, size 108 
+target ni2: quotient generators 1, deg 8 [1]: _[1]=1 _[2]=t [2]: 1,8 
+target ni3: quotient generators 1, deg 8 [1]: _[1]=1 _[2]=t [2]: 1,8 
+target s1v: quotient generators 1, deg 8 [1]: _[1]=1 _[2]=t [2]: 1,8 
+target s2v: quotient generators 1, deg 8 [1]: _[1]=1 _[2]=t [2]: 1,8 time 1 g_2 K=2: 0.5s 
+## g_8 K=2 p=65521
+std done, size 95 
+target ni2: quotient generators 1, deg 10 [1]: _[1]=1 _[2]=t [2]: 1,10 
+target nr2: quotient generators 1, deg 9 [1]: _[1]=1 _[2]=t [2]: 1,9 
+target nr3: quotient generators 1, deg 9 [1]: _[1]=1 _[2]=t [2]: 1,9 time 0 g_8 K=2: 0.3s 
+## g_8 K=2 p=65519
+std done, size 95 
+target ni2: quotient generators 1, deg 10 [1]: _[1]=1 _[2]=t [2]: 1,10 
+target nr2: quotient generators 1, deg 9 [1]: _[1]=1 _[2]=t [2]: 1,9 
+target nr3: quotient generators 1, deg 9 [1]: _[1]=1 _[2]=t [2]: 1,9 time 0 g_8 K=2: 0.3s 
+## hzero K=1 p=65521
+std done, size 69 
+target ni2: quotient generators 1, deg 66 [1]: _[1]=1 _[2]=t+21911 _[3]=t-21911 _[4]=t2+2262 _[5]=t2-5728 _[6]=t27+11262t26+16222t25+9587t24-28448t23-22848t22-20613t21-1653t20+20476t19-25142t18+6172t17+23589t16+1270t15+22132t14+20596t13+11953t12+24763t11+27973t10-28265t9-12571t8+28850t7+31257t6+25257t5+18447t4-10702t3-28742t2-4145t-25742 _[7]=t27-11262t26+16222t25-9587t24-28448t23+22848t22-20613t21+1653t20+20476t19+25142t18+6172t17-23589t16+1270t15-22132t14+20596t13-11953t12+24763t11-27973t10-28265t9+12571t8+28850t7-31257t6+25257t5-18447t4-10702t3+28742t2-4145t+25742 _[8]=t [2]: 1,1,1,1,1,1,1,6 
+target s1v: quotient generators 1, deg 66 [1]: _[1]=1 _[2]=t+21911 _[3]=t-21911 _[4]=t2+2262 _[5]=t2-5728 _[6]=t27+11262t26+16222t25+9587t24-28448t23-22848t22-20613t21-1653t20+20476t19-25142t18+6172t17+23589t16+1270t15+22132t14+20596t13+11953t12+24763t11+27973t10-28265t9-12571t8+28850t7+31257t6+25257t5+18447t4-10702t3-28742t2-4145t-25742 _[7]=t27-11262t26+16222t25-9587t24-28448t23+22848t22-20613t21+1653t20+20476t19+25142t18+6172t17-23589t16+1270t15-22132t14+20596t13-11953t12+24763t11-27973t10-28265t9+12571t8+28850t7-31257t6+25257t5-18447t4-10702t3+28742t2-4145t+25742 _[8]=t [2]: 1,1,1,1,1,1,1,6 time 0 hzero K=1: 0.2s 
+## hzero K=1 p=65519
+std done, size 69 
+target ni2: quotient generators 1, deg 66 [1]: _[1]=1 _[2]=t2-874 _[3]=t4+13632t3-1259t2+2707t+32444 _[4]=t4-13632t3-1259t2-2707t+32444 _[5]=t50+23792t48+3338t46-30370t44-6185t42-1599t40+26838t38+28659t36-29290t34-27488t32-32650t30+31297t28-28994t26-26832t24-7507t22-10788t20-22880t18-25710t16-18436t14+20988t12-29435t10-6815t8+25101t6+10734t4-16782t2-9919 _[6]=t [2]: 1,1,1,1,1,6 
+target s1v: quotient generators 1, deg 66 [1]: _[1]=1 _[2]=t2-874 _[3]=t4+13632t3-1259t2+2707t+32444 _[4]=t4-13632t3-1259t2-2707t+32444 _[5]=t50+23792t48+3338t46-30370t44-6185t42-1599t40+26838t38+28659t36-29290t34-27488t32-32650t30+31297t28-28994t26-26832t24-7507t22-10788t20-22880t18-25710t16-18436t14+20988t12-29435t10-6815t8+25101t6+10734t4-16782t2-9919 _[6]=t [2]: 1,1,1,1,1,6 time 0 hzero K=1: 0.2s 
+## hzero K=2 p=65521
+std done, size 91 
+target ni2: quotient generators 1, deg 5 [1]: _[1]=1 _[2]=t [2]: 1,5 
+target s1v: quotient generators 1, deg 5 [1]: _[1]=1 _[2]=t [2]: 1,5 time 0 hzero K=2: 0.2s 
+## hzero K=2 p=65519
+std done, size 91 
+target ni2: quotient generators 1, deg 5 [1]: _[1]=1 _[2]=t [2]: 1,5 
+target s1v: quotient generators 1, deg 5 [1]: _[1]=1 _[2]=t [2]: 1,5 time 0 hzero K=2: 0.2s 
