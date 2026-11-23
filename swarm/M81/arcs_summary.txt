@@ -1,0 +1,77 @@
+# swarm/M81/scratch/arcs_dell.jsonl: 434 start points; tracked 375, skipped as covered by an earlier arc 59
+half-arcs: 750; end reasons {'large': 220, 'stepfail': 100, 'maxsteps': 357, 'dell_boundary': 62, 'gsh_zero': 11}
+steps per half-arc: median 1896, max 2000, total 1063052; core10 restarts by elimination 9013, core10 failures 79112
+h range covered: min 0.0019, max 29.4197
+
+per half-arc minimum of N: log10 min -16.77, 5% -14.81, median -9.83, max -3.50
+where the half-arc minimum sits: {'g s ~ 0': 338, 'interior': 205, 'at the arc end': 49, 'h-turning point': 42, 'v ~ 0': 36, 'D_ell boundary': 25, 'h ~ 0': 1, '|X| large': 54}
+the 12 smallest half-arc minima:
+  start  47336 plus  log10 N -16.77 at (h, g, s) = (0.8171, -0.0017, -1.5866), rows -16.9 -16.8 -16.9 -16.8 -17.2; g s ~ 0 (min(|g|,|s|) = 1.7e-03); v ~ 0 (|v| = 4.2e-03)
+  start  47336 minus log10 N -16.70 at (h, g, s) = (0.8742, -0.0022, -1.1185), rows -16.7 -17.4 -17.4 -17.1 -16.8; g s ~ 0 (min(|g|,|s|) = 2.2e-03); v ~ 0 (|v| = 2.0e-03); h-turning point (tangent h-component 1.1e-02)
+  start  52979 plus  log10 N -16.61 at (h, g, s) = (1.0059, -0.0011, -0.0011), rows -17.2 -16.8 -16.6 -16.7 -16.9; g s ~ 0 (min(|g|,|s|) = 1.1e-03); v ~ 0 (|v| = 2.2e-05)
+  start  51626 plus  log10 N -16.58 at (h, g, s) = (1.0779, -0.0022, -0.0000), rows -16.6 -16.7 -16.7 -16.6 -16.9; g s ~ 0 (min(|g|,|s|) = 3.4e-05); v ~ 0 (|v| = 7.3e-08)
+  start  47061 minus log10 N -16.58 at (h, g, s) = (0.8643, -0.0039, -1.8301), rows -16.9 -17.5 -17.3 -16.6 -17.0; g s ~ 0 (min(|g|,|s|) = 3.9e-03); v ~ 0 (|v| = 6.3e-03); h-turning point (tangent h-component 3.7e-02)
+  start  52979 minus log10 N -16.56 at (h, g, s) = (0.9666, -0.0003, -0.0006), rows -17.0 -16.6 -16.7 -16.8 -16.9; g s ~ 0 (min(|g|,|s|) = 3.3e-04); v ~ 0 (|v| = 5.7e-06); h-turning point (tangent h-component -2.1e-02)
+  start  45067 plus  log10 N -16.50 at (h, g, s) = (0.8786, -0.0002, 0.0076), rows -16.8 -16.5 -17.4 -16.9 -16.7; g s ~ 0 (min(|g|,|s|) = 1.7e-04); v ~ 0 (|v| = 1.3e-06)
+  start  53072 minus log10 N -16.49 at (h, g, s) = (0.7872, -0.0030, 0.0001), rows -300.0 -16.7 -16.7 -16.6 -16.5; g s ~ 0 (min(|g|,|s|) = 1.3e-04); v ~ 0 (|v| = 3.9e-07)
+  start  51151 minus log10 N -16.48 at (h, g, s) = (0.9899, -0.0056, -0.0050), rows -17.1 -16.5 -17.3 -17.0 -17.8; g s ~ 0 (min(|g|,|s|) = 5.0e-03); v ~ 0 (|v| = 2.4e-05); h-turning point (tangent h-component 9.9e-03)
+  start  52102 minus log10 N -16.34 at (h, g, s) = (0.9984, -0.0054, 0.0001), rows -17.2 -17.7 -16.3 -16.8 -16.9; g s ~ 0 (min(|g|,|s|) = 9.7e-05); v ~ 0 (|v| = 5.3e-07)
+  start  52102 plus  log10 N -16.26 at (h, g, s) = (1.0041, -0.0052, 0.0001), rows -16.8 -16.7 -16.7 -300.0 -16.3; g s ~ 0 (min(|g|,|s|) = 8.8e-05); v ~ 0 (|v| = 4.5e-07)
+  start  52754 plus  log10 N -16.20 at (h, g, s) = (1.0031, -0.0017, 0.0001), rows -16.5 -17.0 -17.7 -16.3 -16.2; g s ~ 0 (min(|g|,|s|) = 9.3e-05); v ~ 0 (|v| = 1.6e-07)
+interior half-arc minima (none of the tags): 205; log10 min -14.05, median -8.57
+  start  28086 plus  log10 N -14.05 at (h, g, s) = (2.6620, -0.1734, -5.4079), rows -14.1 -14.0 -15.2 -15.7 -17.4, v [0.084 0.854], th 0.46
+  start  42134 minus log10 N -13.91 at (h, g, s) = (0.8444, -0.0823, -1.6673), rows -15.1 -13.9 -14.4 -15.2 -17.3, v [-0.019  0.156], th -0.22
+  start  22774 minus log10 N -13.32 at (h, g, s) = (1.2841, -0.1061, -0.7591), rows -13.3 -13.3 -14.2 -14.5 -16.3, v [-0.021  0.102], th -0.35
+  start  45912 minus log10 N -13.32 at (h, g, s) = (1.2846, -0.1062, -0.7593), rows -13.3 -13.3 -14.2 -14.5 -15.6, v [-0.021  0.102], th 0.35
+  start  43778 plus  log10 N -12.94 at (h, g, s) = (1.1220, -0.0656, -1.4490), rows -13.0 -12.9 -12.9 -13.9 -15.0, v [0.067 0.028], th 0.29
+  start  37525 minus log10 N -12.69 at (h, g, s) = (1.7523, -0.2980, -1.1909), rows -12.7 -12.7 -12.9 -13.7 -15.9, v [0.066 0.289], th 0.08
+
+row sign changes along the half-arcs: 28169 raw flips, 1511 net sign changes after merging flips within 40 steps; per row {'core[6]': 377, 'core[5]': 234, 'core[17]': 300, 'core[9]': 302, 'core[8]': 298}
+at a net sign change, max of the other four |rho| (min over the flips of the cluster): log10 min -18.14, 5% -16.21, median -10.28
+  start  47061 minus core[9] changes sign near (h, g, s) = (0.8720, -0.0030, -1.9737) [75 flips]: other rows log10 -18.14; rows -16.5 -16.7 -16.1 -16.7 -16.7
+  start  52979 minus core[8] changes sign near (h, g, s) = (0.9784, -0.0006, -0.0008) [429 flips]: other rows log10 -17.14; rows -15.6 -17.0 -16.4 -16.1 -16.0
+  start  52979 minus core[9] changes sign near (h, g, s) = (0.9661, -0.0003, -0.0006) [43 flips]: other rows log10 -17.13; rows -15.8 -16.4 -16.3 -16.7 -16.9
+  start  51626 plus  core[9] changes sign near (h, g, s) = (1.0669, -0.0029, -0.0001) [409 flips]: other rows log10 -17.10; rows -16.0 -16.7 -16.4 -16.3 -16.4
+  start  51626 plus  core[17] changes sign near (h, g, s) = (1.0722, -0.0025, -0.0000) [351 flips]: other rows log10 -17.05; rows -15.7 -16.0 -16.6 -16.0 -17.0
+  start  52979 minus core[17] changes sign near (h, g, s) = (0.9792, -0.0006, -0.0008) [369 flips]: other rows log10 -16.95; rows -16.1 -16.0 -16.3 -16.1 -16.8
+  start  47061 minus core[6] changes sign near (h, g, s) = (0.8604, -0.0044, -1.7638) [1 flips]: other rows log10 -16.94; rows -16.9 -17.2 -17.1 -16.5 -17.2
+  start  47336 plus  core[5] changes sign near (h, g, s) = (0.8143, -0.0016, -1.5631) [83 flips]: other rows log10 -16.91; rows -15.6 -17.0 -16.6 -300.0 -17.3
+half-arcs with at least one net sign change: 431 of 750
+net sign changes with the other four rows resolved (Nother >= 1e-14, above the float64 floor): 1255; of these away from g, s, h ~ 0 (all > 0.05): 843; per row {'core[6]': 200, 'core[5]': 131, 'core[17]': 160, 'core[9]': 178, 'core[8]': 174}
+  there, Nother: log10 min -13.93, 5% -12.06, median -8.74; the smallest:
+   start  42134 minus core[8] at (h, g, s) = (0.8772, -0.0803, -1.6718): other rows log10 -13.93; rows -12.9 -13.9 -14.0 -14.9 -16.1
+   start  42134 minus core[8] at (h, g, s) = (0.8662, -0.0807, -1.6703): other rows log10 -13.93; rows -12.9 -13.9 -15.1 -16.1 -16.1
+   start  42134 minus core[9] at (h, g, s) = (0.8493, -0.0818, -1.6680): other rows log10 -13.91; rows -12.7 -13.9 -13.9 -14.8 -16.0
+   start  46998 minus core[5] at (h, g, s) = (0.8022, -0.0608, -0.9606): other rows log10 -13.50; rows -13.5 -15.8 -14.7 -15.5 -16.4
+   start  38868 minus core[17] at (h, g, s) = (1.9156, -0.1063, -1.0792): other rows log10 -13.50; rows -12.9 -13.7 -14.8 -16.3 -16.1
+   start  42134 minus core[6] at (h, g, s) = (0.8941, -0.0799, -1.6746): other rows log10 -13.45; rows -13.0 -13.9 -15.0 -16.0 -16.0
+
+h-turning points passed (after merging sign flips of the tangent's h-component at one h): 2775 on 369 half-arcs
+crossings of h = 1: 213; at a known certified real point 88 (other than the start: 66); at real points not in M79's union (polished residual < 1e-13) 125 (in D_ell: 125)
+distinct new real points over h = 1 (crossings not in M79's union, deduplicated at 1e-6): 110 (in D_ell 110)
+start points grouped by arcs through them: 373 groups; sizes [4, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+h-turning points read from the kept points (every 25th step): 694 on 339 of 750 half-arcs
+
+along the arcs (19535 kept points with rows): log10 N = -8.19 + 1.93 log10|g| + -0.16 log10|s| + -0.70 log10|h| (residual std 1.67)
+kept points with |s|, |h| > 0.05 (15499): log10 N = -8.26 + 1.87 log10|g| (residual std 1.50); furthest below:
+     start  43539 plus  (h, g, s) = (1.6400, -0.0374, -1.1064): log10 N -15.28, 4.35 below; rows -15.5 -15.3 -15.9 -17.4 -16.6
+     start  43539 plus  (h, g, s) = (1.6128, -0.0368, -1.0814): log10 N -15.29, 4.34 below; rows -15.4 -15.3 -15.9 -16.5 -16.5
+     start  43539 plus  (h, g, s) = (1.6311, -0.0372, -1.0982): log10 N -15.26, 4.33 below; rows -15.4 -15.3 -16.3 -16.6 -17.1
+     start  43539 plus  (h, g, s) = (1.6051, -0.0367, -1.0742): log10 N -15.22, 4.27 below; rows -15.4 -15.2 -15.7 -16.1 -16.5
+     start  43539 plus  (h, g, s) = (1.6217, -0.0370, -1.0895): log10 N -15.20, 4.26 below; rows -15.5 -15.2 -16.4 -16.3 -17.3
+     start  43539 plus  (h, g, s) = (1.5954, -0.0365, -1.0651): log10 N -15.17, 4.22 below; rows -15.3 -15.2 -15.9 -16.0 -16.4
+   |g| in [0, 0.01):  2006 kept points, log10 N median -13.01, min -16.43
+   |g| in [0.01, 0.1):  3816 kept points, log10 N median -11.62, min -15.29
+   |g| in [0.1, 1):  6421 kept points, log10 N median -9.12, min -13.40
+   |g| in [1, 3):  3704 kept points, log10 N median -7.66, min -11.86
+   |g| in [3, 10):  2329 kept points, log10 N median -6.77, min -9.46
+   |g| in [10, 1e+09):  1259 kept points, log10 N median -5.86, min -8.52
+   furthest below the fit (anomalously small for their g, s, h):
+     start    813 minus (h, g, s) = (0.0028, -1.1511, -0.0059): log10 N -10.19, 4.29 below the fit; rows -12.1 -10.2 -12.9 -11.7 -11.8
+     start    813 minus (h, g, s) = (0.0028, -1.1511, -0.0059): log10 N -10.19, 4.29 below the fit; rows -12.1 -10.2 -12.9 -11.7 -11.8
+     start    813 minus (h, g, s) = (0.0029, -1.1511, -0.0059): log10 N -10.14, 4.23 below the fit; rows -12.0 -10.1 -12.8 -11.6 -11.7
+     start  11610 plus  (h, g, s) = (0.0019, -13.5556, 0.0128): log10 N -7.99, 4.22 below the fit; rows -8.0 -9.4 -10.4 -11.3 -12.0
+     start  11610 plus  (h, g, s) = (0.0019, -13.5556, 0.0128): log10 N -7.99, 4.22 below the fit; rows -8.0 -9.4 -10.4 -11.3 -12.0
+     start  11610 plus  (h, g, s) = (0.0019, -13.5405, 0.0128): log10 N -7.98, 4.21 below the fit; rows -8.0 -9.4 -10.4 -11.3 -12.0
+     start  11610 plus  (h, g, s) = (0.0019, -13.5020, 0.0129): log10 N -7.98, 4.20 below the fit; rows -8.0 -9.4 -10.4 -11.3 -12.0
+     start  11610 plus  (h, g, s) = (0.0019, -13.4807, 0.0129): log10 N -7.97, 4.20 below the fit; rows -8.0 -9.4 -10.4 -11.3 -12.0

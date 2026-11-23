@@ -1,4 +1,4 @@
-Last updated 2026-11-23 16:16 by M81 (Claude Opus 5.5)
+Last updated 2026-11-23 17:08 by M81 (Claude Opus 5.5)
 
 # M81 result: stage 10 at the certified real points of E_T over h = 1, and along their real arcs (I56)
 
@@ -9,7 +9,33 @@ and restarts: `RUNS.txt`.
 
 ## 0. Answer in brief
 
-(DRAFT: item 2 and 3 numbers filled at the end)
+1. **Stage 10 excludes all 1127 certified real points of E_T over h = 1** (434 in D_ell, 693 outside), and at every
+   one of them **all five informative rows** core[8], core[5], core[9], core[6], core[17] are non-zero with certified
+   signs (exact, computer-assisted, relative to M40's engine, M56's Q-model and CORE10: the standard of 13aaadad,
+   extended from one point to 1127; CLAIM until refereed). Per point: the referee's E_T certificate rerun (the same
+   1127 points, the same D_ell signs), the CORE10 stage-9 point with nr2 = q/2, ni2 = -r/2 found by elimination and
+   certified by a parametric Krawczyk over the E_T box's parameters (match at least 106 digits), the rows' signs on the
+   Krawczyk box (`points_summary.txt`, `points_table.txt`). A second implementation (mpmath iv, the code of M65's
+   referee) agrees at 45 sampled points (internally checked).
+2. **Which rows carry the exclusion: all five, everywhere sampled; none is sign-definite.** Every row takes both signs
+   on the 434 points in D_ell, all 32 sign patterns occur, and along the arcs every row changes sign many times (843
+   resolved net sign changes away from the guard loci); at those zeros the other four rows stay at 1e-8.7 (median) of
+   their scale, at least 1e-13.9 (indicative) in the worst case found.
+3. **Scale and sizes.** N = max_i |row_i| / f_abs_i (f_abs_i: the sum of the absolute values of row i's terms, M65's
+   scale). At the certified points in D_ell: median 1e-9.2, range 1e-16.8 .. 1e-3.5. **N scales like g^2**
+   (log10 N = -7.7 + 1.9 log10 |g| across the points, -8.3 + 1.9 log10 |g| along the arcs, slope 2-3 on the stage-9
+   cover off E_T): the rows degenerate together at g = 0 (guard g s = 0, boundary of D_ell). This is where every small
+   value sits: all certified points with N < 1e-14 have |g| < 0.04; of the 764 kept arc points with float64
+   N < 1e-14, 99 % have |g| < 0.04 and all have |g| < 0.18.
+4. **Arcs (numerical, float64):** all 434 D_ell starts, 750 half-arcs, 1.06e6 steps, h in [0.002, 29.4], mostly
+   truncated (2000 steps, |X| large); minimum of N per half-arc: median 1e-9.8; smallest values at the float64 floor on
+   the way to g = 0 (|g| < 0.006, |v| < 0.007); interior minima down to 1e-14.1 in float64 at |g| <= 0.3. No place
+   where all five rows come close to zero together was seen away from g s ~ 0.
+5. **Item 3: every candidate refined is a certified exclusion.** Eleven arc points (the smallest interior minima, the
+   point furthest below the g^2 trend, three nearby zeros of three rows on one arc) re-certified at h* (dyadic): all
+   five rows non-zero at each; the smallest certified N on an arc is 1e-15.2 at |g| = 0.037, and 1e-10.95 for |g| > 0.5.
+6. By-product: the arcs cross h = 1 at 110 real points of E_T in D_ell that are not in M79's union (numerical).
+7. Pending: cluster request ARCS (job 30244094: the arcs through all 1127 starts, no stop at D_ell, 20000 steps).
 
 ## 1. Item 1: method
 
@@ -72,9 +98,71 @@ and log10 |rho| -7.45, -8.64, -9.44, -10.92, -10.92 (13aaadad: -7.5, -8.6, -9.4,
   which is the boundary of D_ell and a component of the guard g s = 0. Furthest below the g^2 trend: 46998
   (g = -0.036, s = -1.128; N = 1e-14.6, 4.1 decades below), 52979 (3.4), 18424 (g = -0.56, s = -4.38; 3.3).
 
-## 3. Item 2: the real arcs (numerical, float64; `arcs.py`, `summarize_arcs.py`)
+## 3. Item 2: the real arcs (numerical, float64; `arcs.py`; summary `arcs_summary.txt`)
 
-(in progress)
+**Method.** The curve: M70's 11 x 11 kernel form (M79's evaluator `etfast.py`) in Y = (X, h), X = (e3_1, e3_2, e3_3,
+e4_2, e4_4, w0..w3, g, s). Pseudo-arclength continuation from each certified start (polished at h = 1) in both
+directions: predictor along the tangent (null vector of the scaled [J_X | F_h]), corrector Newton on F = 0 plus the
+hyperplane orthogonal to the tangent, with M79's acceptance rules (tolerance max(1e-9, 2e-15 cond), first update at
+most 1e-3, contraction at most 0.1; step grown towards a first update of 1e-4, at most 5 % in the scaled norm). Since h
+is not the parameter, turning points in h are passed (the brief's "until a turning point" would have ended about half
+of the half-arcs early; they are recorded instead). Along the arc: CORE10's point with nr2 = -e3_3 - 2hs, ni2 = -e3_1
+continued by Gauss-Newton on core[0..4] with nr2, ni2 pinned (fallback: the elimination start), and the five rows in
+float64 (`c10f.py`; at the certified points float64 gives log10 |rho| to 0.01 down to 1e-14; below about 1e-14 of
+f_abs a row is at the float64 noise floor and its sign is not resolved). Stops: the D_ell boundary (the brief), g, s
+or h changing sign (or below 1e-7), |Y| > 1e8 or |h| > 1e3, a step below 1e-12 (scaled condition above about 1e9),
+2000 steps, return to the start. A start point that an earlier arc passed through at h = 1 is skipped. Rows at every
+step for the first 30 arcs, then at every 2nd step; the start points after the first 33 in a random order (seed 81).
+
+**Coverage** (`arcs_summary.txt`; output `scratch/arcs_dell.jsonl`, sha256 in `RUNS.txt`). All 434 D_ell starts:
+375 tracked, 59 skipped because an earlier arc had passed through them at h = 1. 750 half-arcs, median 1896 steps
+(1.06e6 steps in all), h from 0.0019 to 29.4. Ends: 2000 steps 357, |Y| > 1e8 220, step failure 100, D_ell boundary
+62, g, s or h = 0 11. So most half-arcs are truncated (MAXSTEPS, |Y| large), not ended at a natural boundary. The
+start points fall into 373 groups of points joined by a tracked arc (largest group 4): E_T(R) ∩ D_ell through these
+points consists of many long arcs. Turning points in h (read from the kept points): 694 on 339 of the 750 half-arcs.
+
+**Reliability of the arc rows.** Rows below about 1e-14 of f_abs are at the float64 floor in any case. In addition,
+from 16:07 on the CORE10 continuation accepted a relative residual of 1e-11 (to save time), and `polish_check.py`
+(`polish_check.txt`) shows that this, not the E_T point, limits the arc rows: at two refined points, float64 rows from a fully converged
+CORE10 point agree with the certified values (to 0.01-0.07 in log10 down to 1e-15.7), while the arc records were off
+by up to 2 decades for rows below 1e-13. **So arc values of N below about 1e-11 are indicative only**; the smallest
+interior ones were refined (Sec. 4). (`arcs.py` now converges to the floor by default, `M81_FULLCONV`; the cluster
+run ARCS uses the strict 16:00 version.) Rows are missing at 15 % of the sampled steps (CORE10 continuation failed;
+79112 steps).
+
+**The minimum of N along the arcs.** Per half-arc minimum: median 1e-9.8, 5 % quantile 1e-14.8, smallest 1e-16.8.
+Where it sits (first matching tag): near g s = 0 (min(|g|, |s|) < 0.05) 338, interior 205, |X| large 54, at the arc's
+end 49, near a turning point in h 42, |v| small 36, near the D_ell boundary 25, h ~ 0 1. All twelve smallest minima
+(1e-16.2 .. 1e-16.8, at the float64 floor) are at |g| < 0.006 with |v| < 0.007, i.e. on the way to g = 0 (and often
+s = 0). The interior minima (205): median 1e-8.6, smallest (float64) 1e-14.1 (arc 28086+, (h, g, s) = (2.66, -0.17,
+-5.41)), 1e-13.9 (42134-, (0.84, -0.08, -1.67)), 1e-13.3 (22774- and 45912-, the same place (1.284, -0.106, -0.759)),
+1e-12.9 (43778+), 1e-12.7 (37525-); all have |g| <= 0.3.
+
+**Why N is smallest there: the g^2 law.** Along the arcs (15499 kept points with |s|, |h| > 0.05),
+log10 N = -8.26 + 1.87 log10 |g| (residual standard deviation 1.5 decades); by |g|: median log10 N -13.0 for
+|g| < 0.01, -11.6 for 0.01-0.1, -9.1 for 0.1-1, -7.7 for 1-3, -6.8 for 3-10, -5.9 above 10. The same law holds across
+the certified points (Sec. 2: exponent 1.9) and on the stage-9 cover itself, off E_T (`gscan.py`, `gscan.txt`: a
+stage-9 point continued in g at fixed h = 1, s from index 813 goes from N = 1e-6.2 at g = -5.0 to 1e-11.2 at g = -0.09,
+slope 2-3, until the sheet folds). So the five rows degenerate together at g = 0 (a component of the guard g s = 0 and
+of the boundary of D_ell) in CORE10's chart, and the small N on E_T(R) is that degeneration, not a closeness of E_T to a
+stage-10 jet. The furthest below the trend away from s, h ~ 0 are arcs at |g| = 0.04-0.17 (43539+, 3-4 decades below;
+refined, Sec. 4): consistent with a higher order of vanishing on some branches (heuristic). Near v = 0: v = 0 forces
+g s = 0 (v = (q + 4hs, -q + (g - 4h)s) sums to g s), so "|v| small" is the same approach to the guard. Near turning
+points in h nothing special was seen (42 minima at a turning point, against 339 half-arcs that turn).
+
+**Sign changes.** 28169 raw sign flips of single rows, almost all repeated flips of rows at the float64 floor near
+g s = 0; after merging flips within 40 steps, 1511 net sign changes on 431 of the 750 half-arcs; 1255 of them with the
+other four rows above the floor, and 843 of those away from g, s, h ~ 0 (core[6] 200, core[9] 178, core[8] 174,
+core[17] 160, core[5] 131). **At these 843 zeros of one row, the largest of the other four rows** has median 1e-8.7,
+5 % quantile 1e-12.1, minimum 1e-13.9 (arc 42134- near (0.87, -0.080, -1.67), in the indicative range; refined nearby,
+Sec. 4). Every row changes sign many times on E_T(R) ∩ D_ell; where one vanishes, the others take over, and no point
+where two rows vanish together at a resolved level was seen (the closest: three rows of arc 7900+ within dh = 0.005,
+with the other two at 1e-12.4, refined).
+
+**By-product: new real points over h = 1.** The arcs crossed h = 1 213 times: 88 at certified points (66 other than
+their own start), and 125 at real points of E_T that are not in M79's union (polished residual below 1e-13), 110 of
+them distinct, all in D_ell (numerical, not certified). E_T(R) ∩ {h = 1} ∩ D_ell thus has at least 434 + 110 points
+(the 110 numerically); M79's union holds only part of the real fibre.
 
 ## 4. Item 3: refinement where all five rows are small together (`refine.py`, `scratch/refine.jsonl`)
 
@@ -84,12 +172,29 @@ steps at h = h* (exact: h* is a dyadic rational), q/2 = -e3_3 - 2h*s, -r/2 = -e3
 parametric Krawczyk, the five rows on X x P. Results (all at 400 bits, E_T box 2^-120; exact at the point, relative to
 M40's engine, M56's Q-model and CORE10; CLAIM until refereed):
 
-(REFINE TABLE)
+| arc point (start, direction) | h* | g | s | log10 rho: core[8], [5], [9], [6], [17] | signs |
+|---|---|---|---|---|---|
+| 7900+, smallest float64 arc minimum of the first runs | 1.76379892 | -0.2164 | 0.0838 | -12.11 -12.13 -13.11 -12.70 -12.36 | - + - - - |
+| 7900+, zero of core[9] | 1.76155026 | -0.2171 | 0.0882 | -11.87 -13.32 -14.66 -12.68 -12.36 | - - - - - |
+| 7900+, zero of core[5] | 1.76177646 | -0.2171 | 0.0878 | -11.89 -13.47 -14.00 -12.68 -12.36 | - + - - - |
+| 7900+, zero of core[8] | 1.76687761 | -0.2156 | 0.0782 | -13.88 -11.77 -12.77 -12.73 -12.35 | + + - - - |
+| 6183-, interior minimum | 1.44828437 | -0.5062 | -0.9772 | -10.98 -11.73 -11.92 -13.57 -14.96 | + - + - - |
+| 4233+, interior minimum (3.5 below the g-trend) | 1.22657346 | -2.4250 | -1.0723 | -10.98 -10.95 -11.76 -12.06 -12.23 | + + + + + |
+| 38868-, end of the computed arc | 1.74665910 | -0.0604 | -1.0346 | -13.50 -14.10 -15.69 -16.01 -17.12 | - + - + + |
+| 38868-, along core[17]'s small stretch | 1.76001989 | -0.1206 | -1.0763 | -12.62 -13.48 -14.57 -15.69 -16.59 | - + + - + |
+| 28086+, smallest interior minimum (float64 1e-14.05) | 2.66203786 | -0.1734 | -5.4079 | -13.28 -14.06 -15.70 -15.90 -17.13 | - + + - + |
+| 42134-, second interior minimum (float64 1e-13.91) | 0.84442374 | -0.0823 | -1.6673 | -12.92 -13.91 -15.05 -16.55 -17.88 | - + - + - |
+| 43539+, furthest below the g-trend (4.3 decades) | 1.61282274 | -0.0368 | -1.0814 | -15.35 -15.23 -16.02 -16.68 -17.56 | + - + - - |
 
-So every place where the arcs came closest (the smallest arc minima, and the three nearby zeros of core[9], core[5],
-core[8] on arc 7900+) is a certified exclusion with all five rows non-zero, and the certified values equal the
-float64 values to 0.01 in log10. Nothing on the arcs needed deciding beyond that: no point with all five rows below
-the float64 noise floor (1e-14 of f_abs) was seen away from the arc ends at h s -> 0.
+All eleven: E_T certified at h* (D_ell sign + on the box), CORE10 Krawczyk PASS, match 107-112 digits, all five signs
+certified (`refine.txt`).
+
+So every place where the arcs came closest away from the guard band (the smallest interior minima, the point
+furthest below the g^2 trend, and the three nearby zeros of core[9], core[5], core[8] on arc 7900+) is a certified
+exclusion with all five rows non-zero. The smallest certified N on an arc is 1e-15.2 (43539+, at |g| = 0.037); with
+|g| > 0.5 it is 1e-10.95 (4233+). Where the float64 arc values were above 1e-12 they equal the certified ones to
+0.05; below, the certified values are the ones to use. Not refined: the minima inside the guard band
+(min(|g|, |s|) < 0.05, N 1e-15 .. 1e-16.8 in float64), which approach g s = 0 where (i) is not asked.
 
 ## 5. What failed, limits, not done
 
@@ -101,20 +206,22 @@ the float64 noise floor (1e-14 of f_abs) was seen away from the arc ends at h s 
 - Arcs are numerical (float64, uncertified continuation). Rows below about 1e-14 of f_abs are at the float64 noise
   floor: one row can flip sign several times within a few steps there; the summary merges flips of one row within 40
   steps (an odd cluster = one net sign change, an even one = noise). The CORE10 float64 continuation fails on some
-  stretches (relative residual above 1e-11; elimination restarts at most every 10 steps): those steps have no rows.
+  stretches (relative residual above 1e-11; elimination restarts at most every 10, from 16:31 every 50 steps): those
+  steps have no rows (15 % of the sampled steps).
 - The tangent's h-component flips sign on stretches where h is nearly constant, so the tracker's own turning-point
   record over-counts; turning points are read from the h-sequence of the kept points (every 25th step) instead.
-- Local arcs: a random subset of the 434 D_ell starts (the order shuffled, seed 81), at most 2000 steps per
-  direction, stop at the D_ell boundary as the brief says; many half-arcs end at MAXSTEPS or at |X| > 1e8 (kernel
-  coordinates), a few at a step failure (scaled condition above about 1e9). The arcs from the 693 points outside
-  D_ell were not followed locally (cluster request ARCS).
+- Local arcs: all 434 D_ell starts, but at most 2000 steps per direction and a stop at the D_ell boundary (the brief);
+  357 of the 750 half-arcs end at MAXSTEPS and 220 at |X| > 1e8 (kernel coordinates), 100 at a step failure (scaled
+  condition above about 1e9): the arcs are pieces, not whole components. The arcs from the 693 points outside D_ell
+  were not followed locally (cluster request ARCS). The run was restarted three times for speed (`RUNS.txt`), so the
+  first 30 arcs have rows at every step and a strict CORE10 residual (1e-12), the rest every 2nd step and 1e-11.
 - Not done: interval continuation along the arcs (a certified tube would make "N > 0 on the arc" exact); a second
   engine for the arcs' rows (the float64 rows were compared with the 400-bit ones at the certified points only).
 
 ## 6. Unfinished runs and pending cluster requests
 
-- Local arcs (`arcs.py`, D_ell starts): (LOCAL ARCS STATE). Resumable with the command in `RUNS.txt` (finished start
-  points are skipped).
+- Local arcs (`arcs.py`, D_ell starts): finished (all 434 starts tracked or skipped as covered), but most half-arcs
+  were cut at 2000 steps or |X| > 1e8; resumable with the command in `RUNS.txt`. No local run is going.
 - Cluster request **M81/ARCS** (`cluster/README.md`; job 30244094, submitted 16:03, checkout 12a32a9, i.e. the 16:00
   version of `arcs.py`: rows at every step, elimination at every failed continuation; same method, slower): the arcs
   through all 1127 starts, no stop at the D_ell boundary (crossings recorded), at most 20000 steps per direction.
@@ -149,8 +256,8 @@ the float64 noise floor (1e-14 of f_abs) was seen away from the arc ends at h s 
   by one row; it is "full" at these points (the generic expectation for five functions at a point of a curve).
 - (exact signs, sample) No row is sign-definite on E_T(R) ∩ {h = 1} ∩ D_ell, and all 32 sign patterns occur: there is
   no positivity mechanism of the kind K66 looked for, row by row. Each row vanishes on E_T(R); along the arcs (numerical)
-  the zeros of different rows are separated, and at every zero the other four rows stay at least about 1e-12 of their
-  scale.
+  the zeros of different rows are separated: at the 843 resolved zeros away from the guard band the other four rows
+  have median 1e-8.7 and 5 % quantile 1e-12.1 of their scale (smallest 1e-13.9, indicative).
 - (numerical, heuristic reading) N scales like g^2, across the certified points, along the arcs, and on the stage-9
   cover itself (`gscan.py`): the five rows degenerate at g = 0 in CORE10's chart. The smallest N sit near g = 0 and
   near h s -> 0 at arc ends, which is structural (the guard loci), not a closeness of E_T to a stage-10 jet. Relative to
@@ -177,10 +284,30 @@ the float64 noise floor (1e-14 of f_abs) was seen away from the arc ends at h s 
 
 - Scripts: `points.py` (item 1), `c10.py` (CORE10: elimination start, Newton, parametric Krawczyk, rows; arb),
   `c10f.py` (float64 rows), `arcs.py` (item 2), `refine.py` (item 3), `xcheck_iv.py` (second implementation, mpmath
-  iv), `gscan.py` (rows near g = 0 on the stage-9 cover), `make_starts.py`, `summarize_points.py`,
-  `table_points.py`, `summarize_arcs.py`; `cluster/arcs_node.sh`, `cluster/README.md`.
+  iv), `gscan.py` (rows near g = 0 on the stage-9 cover), `polish_check.py` (what limits the arc rows),
+  `make_starts.py`, `summarize_points.py`, `table_points.py`, `summarize_arcs.py`, `table_refine.py`;
+  `cluster/arcs_node.sh`, `cluster/README.md`.
 - Logs and data in git: `points_summary.txt`, `points_table.txt` (per point: g, s, signs, the five log10 |rho|),
   `starts.json` (the 1127 starts with M79's kernel-form point and CORE10's point), `xcheck_iv.txt`, `xcheck_iv_2.txt`,
-  `arcs_summary.txt`, `refine.txt`, `gscan.txt`, `RUNS.txt` (commands, restarts, sha256 of the scratch outputs).
+  `arcs_summary.txt`, `refine.txt`, `gscan.txt`, `polish_check.txt`, `RUNS.txt` (commands, restarts, sha256 of the
+  scratch outputs).
 - Scratch (git-ignored, regenerable): `scratch/points.jsonl`, `scratch/points_hp.jsonl`, `scratch/arcs_dell.jsonl`,
   `scratch/refine.jsonl`, run logs.
+
+## 11. Candidate entries (for the orchestrator)
+
+- Fact (side result, next to 13aaadad and b86eef18): "Stage 10 excludes the 1127 certified real E_T jets over h = 1
+  (M81)": at each of the 1127 certified real points of E_T over h = 1 (b86eef18; 434 in D_ell), the CORE10 stage-9
+  point with nr2 = q/2, ni2 = -r/2 exists (parametric Krawczyk with the E_T box's parameters; match >= 106 digits) and
+  all five informative rows core[8], core[5], core[9], core[6], core[17] are non-zero (certified signs). Evidence:
+  exact (computer-assisted), relative to M40's engine, M56's Q-model and CORE10, the standard of 13aaadad; second
+  implementation (mpmath iv, the M65 referee's code) at 45 points. CLAIM until refereed. Notes: no row is
+  sign-definite on the sample (all 32 sign patterns in D_ell); N scales like g^2; the arcs (numerical) and the eleven
+  refined arc points (exact at the points) in `result.md` Sec. 3-4. Uses: 13aaadad's chain, b86eef18, 902f1626's
+  certificate code, CORE10 [73a41666], python-flint [e6534b44].
+- Knowledge (methods): the transport from an M40/M56 jet to CORE10's point by elimination (Sec. 9, first idea): 0.2 s
+  instead of a fibre solve; and "float64 resolves CORE10's rows to about 1e-14 of their term scale; below that use
+  arb" (Sec. 5).
+- IDEAS: I56 tried by M81 (answered for the sample: all excluded, all five rows; arcs numerical, partial); new
+  unexplained observation: the order-2 vanishing of the five rows at g = 0 (U-type), and the near-triple zero on arc
+  7900+.

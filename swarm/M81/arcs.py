@@ -28,6 +28,8 @@ S = PS = TR = CF = CX = U = REAL = None
 STOPDELL = os.environ.get('M81_STOPDELL', '1') == '1'
 ROWEVERY = int(os.environ.get('M81_ROWEVERY', '1'))       # CORE10 rows at every ROWEVERY-th accepted step
 ELIMGAP = int(os.environ.get('M81_ELIMGAP', '1'))         # elimination restarts at most every ELIMGAP steps
+FULLCONV = os.environ.get('M81_FULLCONV', '1') == '1'     # CORE10 Newton to the float64 floor at every sampled step
+# (the local run of 16:07-17:05 had FULLCONV off: its rows below about 1e-11 of f_abs are not reliable, M81 result.md)
 
 
 def init(starts):
@@ -121,6 +123,8 @@ def core_at(Y, xprev, allow_elim=True):
         x, res = CF.core_newton(x0, prm, its=4, tol=1e-13)
         if not (res < 1e-11):
             x, res = CF.core_newton(x, prm, its=8, tol=1e-15)
+        elif FULLCONV:
+            x, res = CF.core_newton(x, prm, its=3, tol=1e-16)   # to the float64 floor: rows below 1e-11 need it
         if res < 1e-11 and np.max(np.abs(x - x0) / np.maximum(np.abs(x0), 1.0)) > 0.5:
             res = 1.0          # a jump: recompute by elimination
     else:

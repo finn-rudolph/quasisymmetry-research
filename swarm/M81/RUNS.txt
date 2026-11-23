@@ -1,4 +1,4 @@
-Last updated 2026-11-23 15:59 by M81 (Claude Opus 5.5)
+Last updated 2026-11-23 17:08 by M81 (Claude Opus 5.5)
 
 M81 runs (commands from the repository root; outputs in swarm/M81/scratch/, git-ignored, regenerable; sha256 below)
 
@@ -40,3 +40,14 @@ Second implementation (mpmath iv; xcheck_iv.txt, xcheck_iv_2.txt):
 gscan.txt: .venv/bin/python swarm/M81/gscan.py swarm/M81/scratch/points.jsonl <46998|813|4233> 0.8 40
   M81_ROWEVERY=1000000 swarm/sw run M81 swarm/M81/refine.py swarm/M81/starts.json 38868 minus 2000 1.746659104094185 -0.06044284202225816 -1.0346227565649526
   M81_ROWEVERY=1000000 swarm/sw run M81 swarm/M81/refine.py swarm/M81/starts.json 38868 minus 1044 1.760019894263306 -0.12059042734418017 -1.0763469436318116
+  M81_ROWEVERY=1000000 swarm/sw run M81 swarm/M81/refine.py swarm/M81/starts.json 28086 plus 1876 2.6620378567401897 -0.1734381680740708 -5.407875841040533
+  M81_ROWEVERY=1000000 swarm/sw run M81 swarm/M81/refine.py swarm/M81/starts.json 42134 minus 530 0.8444237413229823 -0.0822758797416655 -1.667302193915082
+  M81_ROWEVERY=1000000 swarm/sw run M81 swarm/M81/refine.py swarm/M81/starts.json 43539 plus 1850 1.6128227382140414 -0.03682929582813673 -1.0813501128328515
+
+Item 2 final (17:05): all 434 D_ell starts done (375 tracked, 59 skipped as covered).
+  1286a624c6bb2f289566323f29247f71b91d8c4a2b1c9fd99bf5c352653535fd  scratch/arcs_dell.jsonl
+  summary (committed): swarm/sw run M81 swarm/M81/summarize_arcs.py swarm/M81/scratch/arcs_dell.jsonl > swarm/M81/arcs_summary.txt
+  polish_check (what limits the arc rows; log polish_check.txt):
+    M81_ROWEVERY=1000000 swarm/sw run M81 swarm/M81/polish_check.py swarm/M81/starts.json 42134 minus 530 0.8444237413229823 -0.0822758797416655 -1.667302193915082
+    M81_ROWEVERY=1000000 swarm/sw run M81 swarm/M81/polish_check.py swarm/M81/starts.json 28086 plus 1876 2.6620378567401897 -0.1734381680740708 -5.407875841040533
+Item 3 final: 30052415cafabc919e4d90d702e863c06f454a752edc837ca5a7d755751b61c1  scratch/refine.jsonl (11 records; table refine.txt)

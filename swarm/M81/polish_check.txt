@@ -1,0 +1,6 @@
+== polish_check.py 42134 minus 530 0.8444237413229823 -0.0822758797416655 -1.667302193915082
+tracked  E_T residual 3.0e-16, |dY| to polished 1.7e-08; CORE10 residual 5.0e-17; log10 rho -12.92 -13.91 -15.06 -16.77 -16.80
+polished E_T residual 3.3e-17, |dY| to polished 0.0e+00; CORE10 residual 7.6e-17; log10 rho -12.92 -13.91 -15.07 -17.37 -16.28
+== polish_check.py 28086 plus 1876 2.6620378567401897 -0.1734381680740708 -5.407875841040533
+tracked  E_T residual 3.9e-17, |dY| to polished 5.1e-08; CORE10 residual 5.1e-17; log10 rho -13.28 -14.06 -15.77 -15.93 -18.88
+polished E_T residual 6.5e-17, |dY| to polished 0.0e+00; CORE10 residual 4.4e-17; log10 rho -13.28 -14.06 -15.71 -15.90 -16.64
