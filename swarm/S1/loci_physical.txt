@@ -1,0 +1,40 @@
+g = 0 (W = 0)                                (tau,h,s): 2*(h + tau)
+                                             on s = 0 in (mu, A): 2*A*mu | on s = 0: g/h = 0, tau/h = -1, A^2 = 0, mu^2/h^2 = 0, elliptic: False
+v = 0 (flux Hessian degenerate)              (tau,h,s): 2*(-h + 2*s + tau)
+                                             on s = 0 in (mu, A): 2*mu/A | on s = 0: g/h = 4, tau/h = 1, A^2 = oo, mu^2/h^2 = 0, elliptic: False
+h = 0                                        (tau,h,s): h
+                                             on s = 0 in (mu, A): mu*(A - 1)*(A + 1)/(2*A) | on s = 0: A^2 = 1 (circle), tau = +-mu
+h = s (U10)                                  (tau,h,s): h - s
+                                             on s = 0 in (mu, A): mu*(A - 1)*(A + 1)/(2*A) | on s = 0: A^2 = 1 (circle), tau = +-mu
+g = 2h                                       (tau,h,s): 2*tau
+                                             on s = 0 in (mu, A): mu*(A**2 + 1)/A | on s = 0: g/h = 2, tau/h = 0, A^2 = -1, mu^2/h^2 = -1, elliptic: False
+g = 4h (M78 corner)                          (tau,h,s): -2*(h - tau)
+                                             on s = 0 in (mu, A): 2*mu/A | on s = 0: g/h = 4, tau/h = 1, A^2 = oo, mu^2/h^2 = 0, elliptic: False
+g = -4h (M75 r + 4 = 0)                      (tau,h,s): 2*(3*h + tau)
+                                             on s = 0 in (mu, A): 2*mu*(2*A**2 - 1)/A | on s = 0: g/h = -4, tau/h = -3, A^2 = 1/2, mu^2/h^2 = 8, elliptic: True
+16h + g = 0 (Lemma F R1, (ii-b) line)        (tau,h,s): 2*(9*h + tau)
+                                             on s = 0 in (mu, A): 2*mu*(5*A**2 - 4)/A | on s = 0: g/h = -16, tau/h = -9, A^2 = 4/5, mu^2/h^2 = 80, elliptic: True
+8h + g = 0 ((ii-a) guard)                    (tau,h,s): 2*(5*h + tau)
+                                             on s = 0 in (mu, A): 2*mu*(3*A**2 - 2)/A | on s = 0: g/h = -8, tau/h = -5, A^2 = 2/3, mu^2/h^2 = 24, elliptic: True
+g + 6h = 0 (ratio -6)                        (tau,h,s): 2*(4*h + tau)
+                                             on s = 0 in (mu, A): mu*(5*A**2 - 3)/A | on s = 0: g/h = -6, tau/h = -4, A^2 = 3/5, mu^2/h^2 = 15, elliptic: True
+g = 8h (ratio 8)                             (tau,h,s): -2*(3*h - tau)
+                                             on s = 0 in (mu, A): -2*mu*(A**2 - 2)/A | on s = 0: g/h = 8, tau/h = 3, A^2 = 2, mu^2/h^2 = 8, elliptic: True
+4h + 5g = 0 (M31 drop plane)                 (tau,h,s): 2*(7*h + 5*tau)
+                                             on s = 0 in (mu, A): 2*mu*(6*A**2 - 1)/A | on s = 0: g/h = -4/5, tau/h = -7/5, A^2 = 1/6, mu^2/h^2 = 24/25, elliptic: True
+5g = 12h (M68 escape plane)                  (tau,h,s): -2*(h - 5*tau)
+                                             on s = 0 in (mu, A): 2*mu*(2*A**2 + 3)/A | on s = 0: g/h = 12/5, tau/h = 1/5, A^2 = -3/2, mu^2/h^2 = -24/25, elliptic: False
+5g = 12s (M68 escape plane)                  (tau,h,s): -2*(-5*h + 6*s - 5*tau)
+                                             on s = 0 in (mu, A): 10*A*mu | on s = 0: g/h = 0, tau/h = -1, A^2 = 0, mu^2/h^2 = 0, elliptic: False
+2h + s = 0 (M31 drop plane)                  (tau,h,s): 2*h + s
+                                             on s = 0 in (mu, A): mu*(A - 1)*(A + 1)/A | on s = 0: A^2 = 1 (circle), tau = +-mu
+5h + 4s = 0 (X39 transfer plane)             (tau,h,s): 5*h + 4*s
+                                             on s = 0 in (mu, A): 5*mu*(A - 1)*(A + 1)/(2*A) | on s = 0: A^2 = 1 (circle), tau = +-mu
+h + 2s = 0 (guard)                           (tau,h,s): h + 2*s
+                                             on s = 0 in (mu, A): mu*(A - 1)*(A + 1)/(2*A) | on s = 0: A^2 = 1 (circle), tau = +-mu
+18g^2 - 30gh + 16h^2 = 1 (U24 conic)         (tau,h,s): 28*h**2 + 84*h*tau + 72*tau**2 - 1
+                                             on s = 0 in (mu, A): (46*A**4*mu**2 + 22*A**2*mu**2 - A**2 + 4*mu**2)/A**2
+48gs = (g - 8h)(g + 14h) (U13/U18 cone)      (tau,h,s): 4*(24*h**2 + 24*h*s - 5*h*tau + 24*s*tau - tau**2)
+                                             on s = 0 in (mu, A): 2*mu**2*(A**2 - 2)*(9*A**2 - 7)/A**2
+U22: 1 + h^2 - 2hg + g^2/2                   (tau,h,s): -h**2 + 2*tau**2 + 1
+                                             on s = 0 in (mu, A): (A**4*mu**2 + 6*A**2*mu**2 + 4*A**2 + mu**2)/(4*A**2)
