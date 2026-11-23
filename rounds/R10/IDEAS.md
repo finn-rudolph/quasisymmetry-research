@@ -431,7 +431,11 @@ Map of the carried entries:
   J10 (not proved generically; exact at five points, CLAIM on lines).
 - First test: the class at random rational (h0, g0) mod p on all nine sheets (prior/second.py at L = 10), then a norm
   over the rank-9 basis of `swarm/X41/candidate_free_basis.md`; minutes per point.
-- State: open.
+- State: M77's prior-art check (CLAIM, census, unrefereed): the second-order class vanishes at none of 68214
+  F_p-sheets of the nine-sheeted cover (p = 101-127, 668 branch points), with (h0, g0) fixed or moving; no common zero
+  curve of its components; the special lines obstructed at 40 points each (`swarm/M77/PRIOR_ART.md`). The plane
+  version (h0, g0 symbolic, two primes) runs on the cluster (M77/Q2PLANE, `JOBS.md`); the lane (an exact or reduced
+  formulation, `swarm/M77/MISSION.md`) waits for its answer.
 
 ### I49. The v_s0 = 0 half on all of X41's chart (source: `swarm/M75/result.md` Sec. 1, 6 item 1-2; `swarm/M75/REVIEW.md` verdicts 3, 6)
 
