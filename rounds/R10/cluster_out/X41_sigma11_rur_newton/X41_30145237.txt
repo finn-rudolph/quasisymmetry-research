@@ -1,0 +1,12 @@
+cluster_out.py copy of job 30145237 (request X41/sigma11_rur_newton), 11-22 23:41 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30145237|X41-rursafe|mit_preemptable|COMPLETED|0:0|00:10:58|12:00:00|2026-11-22T23:27:34|2026-11-22T23:38:32|0|node1317|1|16G||~/orcd/scratch/orch/mhd|~
+30145237.batch|batch||COMPLETED|0:0|00:10:58||2026-11-22T23:27:34|2026-11-22T23:38:32||node1317|1||885060K||
+30145237.extern|extern||COMPLETED|0:0|00:10:58||2026-11-22T23:27:34|2026-11-22T23:38:32||node1317|1||||
+
+== Slurm log X41-rursafe.txt (139 bytes, found via sacct StdOut); path ~
+host node1317 job 30145237 start 2026-11-22T23:27:53-05:00: bash swarm/X41/cluster/run_rur_lift_safe.sh
+rc=0 end 2026-11-22T23:38:32-05:00
+
