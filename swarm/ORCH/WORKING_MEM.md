@@ -1,4 +1,4 @@
-Last updated 2026-11-23 18:20 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-23 18:28 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -19,7 +19,7 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
    ssh commands that take long: give them `timeout 200` and wait; never start a second copy of a submission.
 3. Watching: run the cluster watcher as a background Bash task (`run_in_background`; no time limit; it exits on an
    event, then read its output, act, restart it): `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-|
-   M67-cenq-[0-9]| m75leaf_| S1-' bash swarm/ORCH/watch_cluster_local.sh`. Lane budget timers: background Bash
+   M67-cenq-[0-9]| m75leaf_| S1-| M84-' bash swarm/ORCH/watch_cluster_local.sh`. Lane budget timers: background Bash
    `until [ $(date +%s) -ge $D ]; do sleep 30; done`. (The exit-144 deaths of 22 Nov came from the user's laptop
    changing networks, the user 11-23; not a reason to use the 30-min Monitor.) A detached lane: `while kill -0 <PID>;
    do sleep 60; done` (never `pgrep -f`: it matches the watcher's own command line).
@@ -90,7 +90,9 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
   launch phase 1 only if M83's route is blocked and the user wants exactness, or a weighting <= ~1200 appears.
   `swarm/sw run` now caps RESIDENT memory by a cgroup (systemd user scope; M82: ulimit -v killed FLINT builds at
   0.8-1.3 GB RSS). To do: have the next referee record this tool pitfall in knowledge/ (and check whether K63's
-  'no plane fits in 3 GB' and M72's 'stage-11 core over Q does not fit' were ulimit artefacts). The user declined for now: the edges-of-Z lane, moving P31 to mit_normal.
+  'no plane fits in 3 GB' and M72's 'stage-11 core over Q does not fit' were ulimit artefacts).
+  M83 check done (committed); the user (18:24): LAUNCH -> **M83** LAUNCHED 18:25 (Fable max, cores 12-15, budget
+  20:55; send the checkpoint by SendMessage). Watcher ignores ' M84-' (M84 tends its own jobs). The user declined for now: the edges-of-Z lane, moving P31 to mit_normal.
 - **Idea panel on (i)** (`rounds/R10/panel/`): dossier (64f252e); answers of Astra (073a490: certified real atlas of
   E_T with obstruction zeros; elliptic Positivstellensatz) and Opus (9a8dc75: one plane section of E_T, lifted along h
   by Newton, decides every plane mod p; certified real arcs of E_T; (R) one stage up as an identity). **Fable**: answer PARTIAL,
