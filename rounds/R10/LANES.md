@@ -1,4 +1,4 @@
-Last updated 2026-11-23 17:45 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-23 18:25 by the orchestrator (Claude Opus 5.5)
 
 # Round 10: lanes
 
@@ -43,7 +43,7 @@ As in `rounds/R9/LANES.md` D; current list: `swarm/sw facts render --index --ope
 
 ## Lanes
 
-Next free IDs: M85 (Claude), X42 (Codex), S2. M82's check done (stage-11 certificate degree ~1500: not launched; `swarm/M82/PRIOR_ART.md`); M83's check running ((ii-a) mod-p UNIT to a proof). Strategy assessment: `STRATEGY_i.md`. M77: check done, lane waits for M77/Q2PLANE; M78: check, no lane.
+Next free IDs: M85 (Claude), X42 (Codex), S2. M82's check done (stage-11 certificate degree ~1500: not launched; `swarm/M82/PRIOR_ART.md`); M83's check done and launched. Strategy assessment: `STRATEGY_i.md`. M77: check done, lane waits for M77/Q2PLANE; M78: check, no lane.
 
 | ID | Question | Model, cores | Started | State |
 |---|---|---|---|---|
@@ -58,3 +58,4 @@ Next free IDs: M85 (Claude), X42 (Codex), S2. M82's check done (stage-11 certifi
 | M80 | I49: locate the finite set F of M76's Theorem B (b10530d6) exactly and decide each point; then 5dcb6653 is proved (`swarm/M80/MISSION.md`; no prior-art check, the user's decision: M76's referee searched) | Opus max, cores 4-7 | 23 Nov 10:45 | ended 12:43 (`result.md`, `theorem.md`): Theorem C (exact, not refereed): A_2 has generic rank 96 at every point of F off the decided curves (reduction mod 2^61-1 with a Newton-polygon integrality test; also at 2^62-57), refereed (`REVIEW.md`): Theorem C ACCEPTED (2b24f666), **5dcb6653 proved**; M76/CHARTELIM cancelled |
 | M81 | I56: stage 10 at the 1127 certified real points of E_T over h = 1 (434 in D_ell) and along their real arcs; certified exclusions, the five rows on E_T(R) (`swarm/M81/MISSION.md`; no prior-art check, the user's go) | Opus max, cores 8-11 | 23 Nov 15:33 | ended 17:30 (`result.md`): stage 10 excludes all 1127 certified real E_T points over h = 1 (certified signs of all five rows; exact, unrefereed), no common near-zero along 750 half-arcs (numerical), 110 new certified real points (1237 in all, 544 in D_ell); M81/ARCS running; referee running |
 | M84 | Solver infrastructure (the algorithms assessment's steps, all four chosen by the user): msolve master build, checkpointing (DMTCP), pair cap -m 0 at plane size, Groebner.jl trace learn/apply; scoping a msolve fork (trace over F_p, parallel symbolic preprocessing). Special rules: own cluster jobs, may install Groebner.jl (`swarm/M84/MISSION.md`) | Opus max, cores 16-19 | 23 Nov 18:00 | running; budget 180 min (checkpoint 21:00) |
+| M83 | (ii-a) first target: from the mod-p UNIT to a proof: the escape at infinity (gate: the open place h0 = 31962 mod 65521), the integrality lemma in complete-intersection form and M46's Lemma E in mixed characteristic for a referee, the strata of bad reduction (`swarm/M83/MISSION.md`, `PRIOR_ART.md`) | Fable, cores 12-15 | 23 Nov 18:25 | running; budget 150 min (checkpoint 20:55) |

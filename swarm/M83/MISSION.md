@@ -6,7 +6,7 @@ You are lane M83 (Claude Fable, maximum effort). Rules: `rules/COMMON.md`, `rule
 
 Cores 12-15 (`swarm/.state/M83.cores`), 3 GB per process (msolve: a 3 GB cgroup cap, `systemd-run --user --scope -q
 -p MemoryMax=3G -p MemorySwapMax=0`, because it reserves more virtual memory than `ulimit -v` allows; see
-`prior/dest_sample.py`). Kind: **structural lane** (proofs, with finite mod-p checks). **Time budget: 150 minutes**
+`prior/dest_sample.py`). Kind: **structural lane** (proofs, with finite mod-p checks). **Time budget: 150 minutes, until 20:55**
 (`rules/LANE.md` item 7), checkpoint at about 75 minutes: by then the gate below must be answered in `NOTES.md`.
 
 ## The question
