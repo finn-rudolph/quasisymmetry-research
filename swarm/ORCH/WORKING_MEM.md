@@ -1,4 +1,4 @@
-Last updated 2026-11-23 13:45 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-23 14:40 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -68,10 +68,10 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
   engine. LAUNCHED 09:50 (Opus max, cores 8-11, budget to 12:20; checkpoint by SendMessage if no result.md). ENDED 12:06: D_h >= 183889 (numerical),
   estimate 2.3e5-2.5e5; route 1 priced out. Referee RUNNING (Opus xhigh, cores 8-11, from 12:10). M79/ORBIT
   (30203976-79) still running: when they END (not before: a copy during a write gave zero rows), copy bfs_s<seed>/ into
-  swarm/M79/scratch/cl/, run `swarm/M79/final.sh` and `verify_all.py`. P31 CANCELLED 13:03 (the user). M79's referee handed back
-  INTERIM (REVIEW.md has TBDs; facts 902f1626 CLAIM, edc3b52d; uncommitted): its certification run (PIDs 956289-93) ends
-  ~14:07, then SendMessage the referee to finish (or rerun ref_cert_many.py to get the count; > 10^4 => 902f1626
-  ACCEPTED). Copy ORBIT's edges.jsonl too when the jobs end. The user declined for now: the edges-of-Z lane, moving P31 to mit_normal.
+  swarm/M79/scratch/cl/, run `swarm/M79/final.sh` and `verify_all.py`. P31 CANCELLED 13:03 (the user). Refereed (final, 14:40): 902f1626 PROVED
+  (> 10^4 exact), edc3b52d (numerical), b86eef18 (434 certified real points in D_ell). ORBIT s11, s12, s14 still
+  running: when they end, copy bfs_s<seed>/ incl. edges.jsonl into swarm/M79/scratch/cl/final/, OUT row (optional
+  merge + re-verify: bound ~2.35e5). Next lane: the user decides (I56, I57, I47 offered 13:45). The user declined for now: the edges-of-Z lane, moving P31 to mit_normal.
 - **Idea panel on (i)** (`rounds/R10/panel/`): dossier (64f252e); answers of Astra (073a490: certified real atlas of
   E_T with obstruction zeros; elliptic Positivstellensatz) and Opus (9a8dc75: one plane section of E_T, lifted along h
   by Newton, decides every plane mod p; certified real arcs of E_T; (R) one stage up as an identity). **Fable**: answer PARTIAL,
