@@ -1,4 +1,4 @@
-Last updated 2026-11-23 05:26 by the cluster-result checkers of M75 and X41 (Claude Opus 5.5)
+Last updated 2026-11-23 08:59 by the referee of checks without a lane (Claude Opus 5.5)
 
 # Knowledge base: ledger of attempts per open statement
 
@@ -180,6 +180,27 @@ D_ell = {g0 s0 != 0, g0 (g0 - 4h0 + 4s0) > 0} ([[6394de0d|Scope of (AX) in Theor
   feasible: 15-25 min, 2.3 GB each); Singular over Q on the lines did not finish (1300 s; the referee's module std
   over Q[tau, a2]: 600 s). Scope: first order along L and the edge s0 = 0 only; decides (i) at no point of D_ell.
   `swarm/M75/result.md`, `swarm/M75/theorem.md`, `swarm/M75/REVIEW.md` (M75/LEAVES: its Addendum 2026-11-23).
+- M74 (round 10 prior-art check, no lane; I42): M40's rank C <= 26 identity one stage up, the odd stage-10 block of
+  M40's engine reduced by M70's staircase. Stopped: answered by the first test: the block is overdetermined by nine
+  (M66's nine odd functionals), its 15 x 6 core has jet-dependent entries in every row, and no jet-independent row in
+  (dP, du11) exists (three coordinate-space points with independent Pi10 = span(v)); Pi10 lies in Pi9, and "v in
+  Pi10" over the two known E_T jets is an inconsistent 9 x 2 affine system ([[049269e1|Odd stage-10 block of M40's
+  model (M74)]], CLAIM mod p, one engine). Scope: the identity route to (i) at stage 11 is closed (K71); the 9 x 2
+  system is a per-point add-on for any E_T section (I44). `swarm/M74/PRIOR_ART.md`, `rounds/R10/CHECKS_REVIEW.md`.
+- M77 (round 10 prior-art check; I48): the stage-10 second-order class at X41's nine resonances, census over F_p^2.
+  Outcome: nonzero at all 68214 F_p-sheets (p = 101-127; branch points included), no common zero curve of its
+  components, [1] for the full fibre at points mod 65521, 65519, 101 ([[bb4140b9|The stage-10 second-order class has
+  no zero on the normalized resonances (M77)]], CLAIM). Stopped: the plane system with (h0, g0) symbolic exceeds 2.5
+  GB locally (cluster M77/Q2PLANE, pending); lane M77 briefed (a reduced formulation), waiting for that answer.
+  Scope: the a7-lowest escape regime and the stage-10 local statement near L over X41's chart.
+  `swarm/M77/PRIOR_ART.md`, `rounds/R10/CHECKS_REVIEW.md` (verdicts 4-6).
+- M78 (round 10 prior-art check, no lane; I52): weight-cone leading systems along L WITH the quadratic terms.
+  Stopped: answered by the first test: every nonlinear monomial of qexp's raw stage <= 11 conditions has an exact
+  dominator, so N never reaches a leading system off 2964 explicit curves of (h0, g0) ([[edcba67e|Exact-background
+  domination along L at stage 11 (M78 Lemma D)]], ACCEPTED): the method returns the raw face scan (K78). A
+  pointwise face certificate exists mod p (F4 degree <= 7); over Q(r, z) not tried. Scope: the edge s0 = 0 only;
+  M75's reduced-coordinate classes untouched (domination for X41's reduced rows not checked). `swarm/M78/PRIOR_ART.md`,
+  `rounds/R10/CHECKS_REVIEW.md` (verdicts 7-9).
 - Guard locus h0 = 0: AXh0 (M27, ran in round 7, stage 10, 65521): no answer in 22 h at 70 GB; M31 H9 (stage 9 on
   h0 = 0, 65521 only): H9i timeout at 5 h 33 min, 68 GB, the (ii-a) parts OOM-killed at 128 GB; M51's h0 = 0 core (41
   equations in 12 unknowns): degree-12 wall at 3 GB; census only (M41); M64's count: functions from stage 7, stage 9
@@ -195,7 +216,8 @@ D_ell = {g0 s0 != 0, g0 (g0 - 4h0 + 4s0) > 0} ([[6394de0d|Scope of (AX) in Theor
   `rounds/R9/IDEAS.md`, tried in round 9 without a route: I1 (X39), I2 (partly), I4 (X38: one plane at stage 11 mod
   p), I5 (nothing lighter than the five functions), I20 (X40), I24 (M67: census, no quadruple zero); set aside: I6.
   Tried in round 10: I3 (X41, partly: the stage-11 local statement near L), I43 (answered for the constructed
-  points by X41; M75, partly: the v_s0 = 0 half generic exact, escape reduced; left: I49-I52). Open, in
+  points by X41; M75, partly: the v_s0 = 0 half generic exact, escape reduced; left: I49-I52), I42 (M74: no identity),
+  I48 (M77: census, plane on the cluster), I52 (M78: void at generator level). Open, in
   `rounds/R10/IDEAS.md` (numbers kept): I17 (smaller necessary subsystems), I18 (the bigrading as elimination
   weights), I23 (h0 = 0 through its stage-7/8 functions), I25 (X38's route at stage 10 or with a second exporter on
   the conic), I26 (the prescribed contact derivative), I27 (closure at singular fibres), I28 (collinearity on H), I29

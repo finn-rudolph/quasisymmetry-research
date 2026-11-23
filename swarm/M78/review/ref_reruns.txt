@@ -1,0 +1,47 @@
+Last updated 2026-11-23 08:59 by the referee of checks without a lane (Claude Opus 5.5)
+
+# M78 prior-art check: referee reruns (cores 12-15, ulimit -v 2-3 GB; from the repository root)
+
+## 1. swarm/M78/prior/dominance.py 11 3 5 lp (9.8 s, 0.3 GB): identical to prior/dominance_runs.txt
+    L=11 (h0, g0) = (3, 5): built 4.9s; 85 conditions; normals ['s0', 's1v', 's2v', 's3v', 's4v', 's5v', 's6v', 's7v', 'nr2', 'nr3', 'nr4', 'nr5', 'nr6', 'nr7', 'nr8', 'ni2', 'ni3', 'ni4', 'ni5', 'ni6', 'ni7', 'ni8']; backgrounds ['a2v', 'a3v', 'a4v', 'a5v', 'a6v', 'a7v', 'a8v']; other []
+    rows 85; rows with zero face part: 0; nonlinear monomials 116339; undominated (alpha >= 0): 0; without an exact-background dominator (needed for alpha of any sign): 0
+    per stage: rows, face monomials, nonlinear monomials, undominated, no exact dominator, max normal degree
+      stage  5:  1 rows,       5 face,        7 nonlinear,      0 undominated,       0 no exact dominator, max k 3
+      stage  6:  1 rows,      13 face,       46 nonlinear,      0 undominated,       0 no exact dominator, max k 5
+      stage  7:  7 rows,     119 face,      539 nonlinear,      0 undominated,       0 no exact dominator, max k 6
+      stage  8:  8 rows,     259 face,     1830 nonlinear,      0 undominated,       0 no exact dominator, max k 7
+      stage  9: 18 rows,     893 face,     8898 nonlinear,      0 undominated,       0 no exact dominator, max k 9
+      stage 10: 18 rows,    1567 face,    22638 nonlinear,      0 undominated,       0 no exact dominator, max k 10
+      stage 11: 32 rows,    4027 face,    82381 nonlinear,      0 undominated,       0 no exact dominator, max k 12
+
+## 2. swarm/M78/prior/dominance_sym.py 11 (current version, no points section; 183 s, maxrss 1.35 GB, exit 0)
+
+Complete log (git-ignored, regenerable): 2969 lines, sha256 ff45ba04c31db2a1475f139967756cb2e97413369c5fa7482d464dc2a1986667.
+First lines:
+    L=11 built 156.7s; 87 conditions
+    nonlinear monomials 116358; with no exact dominator at generic (h0, g0): 0
+Summary by swarm/M78/review/ref_curve_summary.py LOG (curves = irreducible factors of the dominator gcds):
+    factor lines 2965 ; besides g0: 2964 ; incidences besides g0: 7539 ; g0 count: 27717
+    histogram [(1, 1233), (2, 696), (3, 321), (4, 271), (5, 161), (6, 127), (7, 50), (8, 41), (9, 29), (10, 26), (11, 8), (13, 1)]
+    linear curves 108 [(13, '2*h0 - g0'), (9, 'h0'), (8, '4*h0 - g0'), (7, '8*h0 - g0'), (4, '6*h0 - g0'), (4, '4*h0 + 5*g0'), (3, '12*h0 - 5*g0'), (2, '8*h0 + g0'), (2, '8*h0 + 3*g0'), (2, '63*h0 - 19*g0'), (2, '4*h0 - 13*g0'), (2, '4*h0 - 11*g0')]
+      r=4 (g0=4h0)   [8]
+      U24 conic      None
+      h0=0           [9]
+      g0=8h0         [7]
+      g0=-8h0        [2]
+      g0=-16h0       None
+      g0=2h0         [13]
+      g0=-6h0        [1]
+      g0=6h0         [4]
+      g0=3h0         [2]
+      M75 cubic      None
+      H: 7r+z=24     None
+Against the stored first-version log (swarm/M78/scratch/dominance_sym_L11.txt, sha256 ecafbd22..., cut by the abort): its 2920
+factor lines are all in the complete list; the complete list has 45 more (all met by one monomial): 2964 curves besides
+g0 = 0, 1233 of them met by one monomial (stored summary: 2918 and 1187). The counts at the special loci agree.
+
+## 3. Referee's own domination check, swarm/M78/review/ref_mydom.py (independent code, about 10 s each)
+    L=11 (h0,g0)=(7/3,-5): 85 conditions, 116344 nonlinear monomials, 0 without an exact dominator
+    L=11 (h0,g0)=(4,1): 85 conditions, 116336 nonlinear monomials, 0 without an exact dominator
+    L=11 (h0,g0)=(1,4): 85 conditions, 116224 nonlinear monomials, 8 without an exact dominator
+(1, 4) lies on g0 = 4h0: the 8 undominated monomials there are M78's positive control (item 2 of PRIOR_ART.md).

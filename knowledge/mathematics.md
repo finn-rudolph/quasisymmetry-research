@@ -1,4 +1,4 @@
-Last updated 2026-11-22 14:45 by the referee of M70 (Claude Opus 5.5)
+Last updated 2026-11-23 08:59 by the referee of checks without a lane (Claude Opus 5.5)
 
 # Knowledge base: mathematics (approaches and their limits)
 
@@ -285,7 +285,7 @@ Rewrite an entry when its lesson changes; do not append updates.
   every stage ([[eaaacfba|Fibre image at invariant crossing jets, every stage L >= 9 (X39)]]), and at general
   axis-type jets the same structure holds with complex constants (pivots W0, sigma, eta, sigma eta; 14 functionals;
   [[eed8cb38|Stage-10 obstruction at general axis-type jets: nine directions, complex pivots, 14 functionals
-  (M66)]]). Four ways to turn the structure into a decision failed:
+  (M66)]]). Five ways to turn the structure into a decision failed:
   - the functions (M63): each of CORE10's five informative stage-10 rows (F1, F2 among them) vanishes somewhere on
     the cover (F_p census), so (i) stays the emptiness of a common zero set on a 3-fold: the K63 elimination;
   - the tower (X39): d_x transfers all but one functional off two planes ([[7ba570a5|Line and axis lifts of the frozen
@@ -299,6 +299,10 @@ Rewrite an entry when its lesson changes; do not append updates.
     level-5 functions is again stage 10;
   - general jets (M66): no identity among the 14 functions, and those odd under the half-turn or y -> -y change sign
     on the symmetric real set, so only functionals invariant under both can carry a sign.
+  - one stage up (M74's prior-art check): the odd stage-10 block of M40's model is overdetermined by nine (M66's nine
+    odd functionals) and has no jet-independent row in (dP, du11) ([[049269e1|Odd stage-10 block of M40's model
+    (M74)]], CLAIM mod p): rank C <= 26 has no stage-10 analogue, so (i) at stage 11 by an identity is closed; what
+    remains is "v in Pi10" over E_T, a 9 x 2 affine system per E_T point (inconsistent at both known ones).
   Use the structure for meaning, small necessary subsystems ((ii-a): five constant-coefficient functionals at every
   s = 0 jet; (i): the four constant-coefficient ones, censused by M67, `attempts.md`), certified pointwise exclusions
   (K21) and counts (K9), not as a decision route. Tools: columns at one stage in seconds
@@ -313,9 +317,11 @@ Rewrite an entry when its lesson changes; do not append updates.
   (I26), closure at singular fibres (s = 0, h = 0; I27).
 - Evidence: exact (identities over Q in two or three engines: M63 REVIEW verdicts 4-7, X39 REVIEW verdicts 1-6, M66
   REVIEW verdicts 3-4); proved (the closure lemma, X40 REVIEW verdict 1); CLAIM (census, engine matches, the jump, the
-  fibres: M63 verdicts 8-11, X39 verdict 13, X40 verdicts 2, 6, 7). Source: `swarm/M63/REVIEW.md` (Errors 3),
-  `swarm/X39/REVIEW.md`, `swarm/X40/REVIEW.md`, `swarm/M66/REVIEW.md` (verdicts 3, 4, 7); added 2026-11-21 by the
-  referee of M63; rewritten 2026-11-22 by the round-9 knowledge review
+  fibres: M63 verdicts 8-11, X39 verdict 13, X40 verdicts 2, 6, 7; the odd block one stage up: CHECKS_REVIEW verdicts
+  1-3). Source: `swarm/M63/REVIEW.md` (Errors 3), `swarm/X39/REVIEW.md`, `swarm/X40/REVIEW.md`, `swarm/M66/REVIEW.md`
+  (verdicts 3, 4, 7), `swarm/M74/PRIOR_ART.md`, `rounds/R10/CHECKS_REVIEW.md` (verdicts 1-3); added 2026-11-21 by the
+  referee of M63; rewritten 2026-11-22 by the round-9 knowledge review, 2026-11-23 by the referee of checks without a
+  lane
 - Reopen if: a relation among the five functions on the cover; a grading from the (transversal degree, z-exponent)
   structure that lowers the elimination degree on planes (`rounds/R9/IDEAS.md` I18); a source-preserving contact
   computation that isolates F5 off the crossing (I26); a closure exclusion at a singular fibre (I27).

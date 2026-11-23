@@ -1,0 +1,24 @@
+Last updated 2026-11-23 08:59 by the referee of checks without a lane (Claude Opus 5.5)
+
+# M77 prior-art check: referee reruns (cores 12-15, ulimit -v 1-2 GB; from the repository root; TABLE = a scratch copy)
+
+1. `prior/q2build.py 10 TABLE` (33 s): sha256 657a9cf118ac30daed3de29627a13e9f48d155e5b649f824f6cb9b8bf77ffba6, the
+   PRIOR_ART.md hash.
+2. `prior/q2census.py TABLE 101 plane` (125 s, 0.16 GB): identical to prior/census_L10_p101.txt except the timing:
+   summary p=101 plane: {'pairs': 10201, 'guarded': 701, 'degdrop': 0, 'sheets': 9388, 'simple': 9168, 'multiple': 220, 'hit': 0, 'hitfix': 0, 'odd': 0}; 120.7s
+3. Cross-check by X41's own script (independent code path from qexp to the ranks) at a sheet away from (1, 6):
+   `prior/q2census.py TABLE 65521 point 7 -13`:
+   y=[7, 65508, 58154, 39403, 26181, 31014, 3853, 29647] mult 1 ranks J 18/19 fix 23/24 mov 23/24 obstructed
+   `swarm/X41/prior/second.py 10 7 -13 65521 58154,39403,26181,31014,3853,29647` (47 s):
+   rank J(P) = 18 of 19 columns; kernel dimension 1
+   ranks: [J] 18, [J|b] 19; [J|DaJ v] 23, with b 24; [J|DaJ v|DhgJ v] 23, with b 24
+   second order: (h0,g0) fixed: OBSTRUCTED; (h0,g0) moving: OBSTRUCTED
+   Agreement.
+4. q2ms.py omits beta_a7 (a7 fixed) while q2census.py includes D_a7 J v. `review/ref_a7col.py`: the a7 column adds no
+   rank at (7, -13) mod 65521 (23 -> 23, moving 23 -> 23) nor at the branch-point sheet (100, 95) mod 101 (22 -> 22,
+   moving 23 -> 23), as the product-coordinate identity predicts: the omission is harmless.
+5. `MSPATH=... THREADS=2 prior/q2ms.py TABLE 65521 3 5` (26 s, 0.5 GB): input sha256 963bd981d58ffab5 (as logged), [1].
+   New point `... 65521 7 -13` (26 s, 0.5 GB): sha256 c8d11ed571810118, [1].
+6. `prior/fgsing.py 65521 chart` (20 s, 0.26 GB; it SIGSEGVs under ulimit -v 1 GB): sha256 c955706100b32ea3 (as
+   logged), [1].
+Not rerun: the other five census primes, the components run, the special lines, q2vdim (1598 s).

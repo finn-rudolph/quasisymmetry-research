@@ -1,4 +1,4 @@
-Last updated 2026-11-23 05:26 by the cluster-result checker of M75 (Claude Opus 5.5)
+Last updated 2026-11-23 08:59 by the referee of checks without a lane (Claude Opus 5.5)
 
 # Knowledge base: methods and tools
 
@@ -616,22 +616,37 @@ header. msolve usage: `rules/LANE.md`; cluster operations: `rules/CLUSTER.md`; l
   arc, one engine). Source: `swarm/X40/closure_audit.md`, `moving_analysis.md`, `actual_arc.md`, `REVIEW.md` (verdicts
   1-6); added 2026-11-22 by the referee of X40
 
-### K78. Escape along the symmetric family: leading systems of the face equations decide nothing
+### K78. Escape along the symmetric family: generator-level leading systems only exclude, quadratic terms or not
 - Lesson: for non-symmetric stage-11 jets that approach the symmetric jets L as s0 -> 0 with the background
-  unbounded, the face system (s0 = 0: the normalized first-order resonances) is the wrong object. Its projection
-  Gamma11 is finite, so it has no escaping branch over a curve of (h0, g0), and generator-level initial systems on
-  weight cones gave spurious solutions over every (h0, g0) (12 of 202 classes; the K47/K53 pattern). Off Gamma11 every
-  stage-11 solution with s0 != 0 satisfies c(h0, g0) + s0 lambda(y, xi) . N = 0: the O(s0) (quadratic) terms decide.
-  Reduce first with M64's product coordinate: if a_n is the lowest unbounded background, the jets translate at stage
-  n + 3 into bounded non-symmetric jets converging to a finite point of L; n = 8 is excluded where the v_s0 = 0 half
-  holds, n = 7 and n = 6 become finite-background questions at stages 10 and 9 (a non-symmetric germ at a resonance,
-  I48 and its stage-9 analogue, or a failure of the v_s0 = 0 half there, which at stage 9 happens on a curve), and only
-  n <= 5 needs a weighted analysis of the full system with its quadratic terms.
-- Scope: stage 11 along L, first order and the product reduction (argument, accepted in outline). At stage 10 the face
-  system is two-dimensional and its leading systems do see X41's a3-pole on g0 = -6 h0 (calibration, CLAIM mod p).
-  Not done: the quadratic terms on any cone (M75's Idea C), I48.
-- Evidence: argument (accepted in outline); scan and calibration CLAIM mod p. Source: `swarm/M75/result.md` Sec. 2,
-  `swarm/M75/REVIEW.md` (verdicts 8-11, Errors 1-3); added 2026-11-23 04:21 by the referee of M75
+  unbounded, generator-level leading systems cannot show escape. The face system (s0 = 0: the normalized first-order
+  resonances) has the finite projection Gamma11, so no escaping branch over a curve of (h0, g0), yet its initial
+  systems on weight cones had solutions over every (h0, g0) (12 of 202 classes in X41's reduced coordinates; the
+  K47/K53 pattern). Adding the quadratic and higher terms N of G = J(y)(1, xi) + s0 N changes nothing at generator
+  level: in qexp's raw coordinates every monomial of normal degree >= 2 has an exact dominator (same condition, same
+  background monomial, a shared normal, nonzero coefficient), so along every arc with s0 -> 0 and all normals -> 0 the
+  terms of s0 N stay strictly below face terms, at every weight and whatever the backgrounds do
+  ([[edcba67e|Exact-background domination along L at stage 11 (M78 Lemma D)]]), off an explicit failure set Z_D (2964
+  curves of (h0, g0), among them g0 = 4h0, the corner of the elliptic face, h0 = 0, g0 = 2h0, 8h0, 6h0; and finitely
+  many points). Hence: a raw face cone whose leading system has no torus zero is a genuine exclusion off Z_D (the
+  face leading forms are necessary conditions there); a cone with torus zeros stays undecided with N as without (a
+  leading-system solution is realised by some small perturbation of the generators). Escape is an ideal-level
+  question: off Gamma11 every stage-11 solution with s0 != 0 satisfies c(h0, g0) + s0 lambda(a, xi) . N = 0. Reduce
+  first with M64's product coordinate: if a_n is the lowest unbounded background, the jets translate at stage n + 3
+  into bounded non-symmetric jets converging to a finite point of L; n = 8 is excluded where the v_s0 = 0 half holds,
+  n = 7 and n = 6 become finite-background questions at stages 10 and 9 (a non-symmetric germ at a resonance: I48,
+  [[bb4140b9|The stage-10 second-order class has no zero on the normalized resonances (M77)]], and its stage-9
+  analogue; or a failure of the v_s0 = 0 half there, which at stage 9 happens on a curve), and only n <= 5 is left,
+  where no generator-level method can decide.
+- Scope: stage 11 along L, the edge s0 = 0 only. Domination: raw qexp coordinates, (h0, g0) symbolic, stages <= 11
+  (exact; at (3, 5) also stages 9 and 10). Not checked for X41's reduced rows (S, R2, R3, A, B), where M75's scan
+  lives: its 156 `[1]` classes become exclusions only with that check (about 1 h, M78's follow-up), and its solution
+  classes (the constructed family's cone (1,0,1,1,0), the conic U24) are classes of the reduced face system. At stage
+  10 the face leading systems see X41's a3-pole on g0 = -6 h0 (calibration, CLAIM mod p).
+- Evidence: Lemma D proved (ACCEPTED, the computation exact relative to qexp); first order and the product reduction:
+  argument, accepted in outline; scan and calibration CLAIM mod p. Source: `swarm/M75/result.md` Sec. 2,
+  `swarm/M75/REVIEW.md` (verdicts 8-11, Errors 1-3), `swarm/M78/PRIOR_ART.md` items 1-2, `rounds/R10/CHECKS_REVIEW.md`
+  (verdicts 7-9, Errors 2-3); added 2026-11-23 04:21 by the referee of M75; rewritten 2026-11-23 08:59 by the referee
+  of checks without a lane
 
 ## Censuses and sampling
 

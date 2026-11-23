@@ -1,4 +1,4 @@
-Last updated 2026-11-23 07:26 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-23 08:59 by the referee of checks without a lane (Claude Opus 5.5)
 
 # Knowledge base: index (read by every agent at start)
 
@@ -141,7 +141,8 @@ superseded them, the commit that still holds the text); every index line states 
 - K71 [AX] Stage 10 of (AX)(i) is five explicit functions on the stage-9 cover (M63), explicit at every stage (X39) and
   at general axis jets with complex constants (M66; exact); no single row is a unit, frozen lifts and generator
   counts bound no deciding stage (X39), closure off the crossing excludes nothing (X40), odd functionals carry no sign
-  (M66): use it for meaning, subsystems and counts, not as a route to (i).
+  (M66), the odd block one stage up has no identity (M74): use it for meaning, subsystems and counts, not as a route
+  to (i).
 
 ## Methods and tools (`methods.md`)
 
@@ -235,9 +236,10 @@ superseded them, the commit that still holds the text); every index line states 
   row module = no kernel at any background; coprime contents of several fraction-free orders give the generic
   statement by gcds (M75, J11's v_s0 = 0 half, 2 min where msolve did not finish in 3 GB); sufficient only; not at
   stages 9-10.
-- K78 [AX][sym] Escape along L at stage 11: weight-cone leading systems of the face (s0 = 0) equations decide nothing
-  (Gamma11 finite; spurious generator-level solutions); the O(s0) terms do; M64's product coordinate turns
-  a7-/a6-lowest escape into stage-10/9 finite-background questions; a2..a5 lowest: open (M75).
+- K78 [AX][sym] Escape along L at stage 11: generator-level leading systems only exclude, with or without the
+  quadratic terms (Lemma D, M78: N is dominated off explicit curves); raw face cones without torus zeros are
+  exclusions, the rest needs the ideal level; M64's product coordinate turns a7-/a6-lowest escape into stage-10/9
+  finite-background questions; a2..a5 lowest: open (M75).
 
 ## Process (`process.md`)
 

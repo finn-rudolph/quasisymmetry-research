@@ -1,4 +1,4 @@
-Last updated 2026-11-23 04:22 by the referee of M75 (Claude Opus 5.5)
+Last updated 2026-11-23 08:59 by the referee of checks without a lane (Claude Opus 5.5)
 
 # Knowledge reviews
 
@@ -410,3 +410,13 @@ By the referee of M75 (`swarm/M75/REVIEW.md`, Knowledge changes). One row per en
 | K77 | T | new (index line; next free K79) | a method that worked: linearising in (background monomial) x unknown gives injectivity at every background by linear algebra and gcds, exact and generic, where whole-chart msolve runs did not finish in 3 GB (M75 REVIEW verdicts 2-3, ACCEPTED); no entry fitted (K65/K67/K75 are certificate and norm methods) |
 | K78 | T | new (index line) | a route that decides nothing: the face system's leading systems at infinity for escape along L at stage 11, and the product-coordinate reduction that replaces them (M75 REVIEW verdicts 9-11); K47/K53 are about other escapes |
 | attempts.md | A | (AX)(i): M75 line; open leads (I43 tried by M75; I49-I52; U23, U24) | M75 refereed |
+
+## Referee of checks without a lane: M74, M77, M78, the panel filter (23 Nov)
+
+By the referee of checks without a lane (`rounds/R10/CHECKS_REVIEW.md`, Knowledge changes). One row per entry touched.
+
+| Entry | File | Action | Reason |
+|---|---|---|---|
+| K78 | T | rewritten (index line) | M78's Lemma D (ACCEPTED, verdict 7): with the quadratic terms the raw generator-level leading systems along L are the face ones off explicit curves, so they only exclude (raw face cones without torus zeros) and never show escape; the reduced-coordinate classes of M75 are not covered (Errors 2-3) |
+| K71 | M | rewritten (a fifth failed way; index line) | M74 (verdicts 1-3): the odd stage-10 block has no jet-independent row in (dP, du11), so rank C <= 26 has no stage-11 analogue |
+| attempts.md | A | (AX)(i): lines M74, M77, M78; open leads (I42, I48, I52 tried) | the three checks refereed |

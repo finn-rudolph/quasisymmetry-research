@@ -1,0 +1,17 @@
+Last updated 2026-11-23 08:59 by the referee of checks without a lane (Claude Opus 5.5)
+
+# M74 prior-art check: referee reruns (cores 12-15, ulimit -v 2.5-2.9 GB; M74_TMP in a scratch directory)
+
+| command | time | against the stored log |
+|---|---|---|
+| `prior/odd10_staircase.py 67108859 slice 1234567 7654321 3141592` | 47 s | identical up to timings |
+| `prior/odd10_staircase.py 43 slice 23 26 11`, `... 53 slice 1 3 39` | about 40 s each | identical up to timings |
+| `prior/odd10_point.py 67108859 1234567 7654321 3141592 3` | 42 s | identical up to timings |
+| `prior/odd10_ET.py 43 23 26 11 23 7`, `prior/odd10_ET.py 53 1 3 39 49 4` (root of a scratch copy of HEAD: `git archive HEAD swarm/M16 swarm/M21 swarm/M40 swarm/M63 swarm/M74 qslib`, PYTHONPATH = that root) | 62 s each, 0.88 GB | identical up to timings |
+| `prior/odd10_staircase.py 67108859 sym --maxterms 3000000` | about 10 min, up to 1.2 GB | identical up to timings through "rows supported on (Pp, q11) alone: []" (log line 52: the 29 pivots, the 15 core rows, the zero columns, every core row on all six columns); the run then died writing its 150 MB pickle (user quota of /tmp exhausted), so the last block (constant combinations of the core rows, random-point ranks) was not reproduced |
+
+The three Pi10 vectors of odd10_point.py's trials, v = (6530678, 32296038), (27900923, 10925793),
+(9474487, 29352229) mod 67108859, are pairwise independent (2 x 2 determinants 49347222, 30470376, 48232013) and
+satisfy v1 + v2 = g s. This is the step of `rounds/R10/CHECKS_REVIEW.md` verdict 2: a combination of the rows that
+annihilates C10 and whose (Pp, q11) part depends on (h, g, s) alone has that part orthogonal to Pi10(y) at every point
+over the slice, hence zero; it replaces the unreproduced constant-combination block above for the question I42 asked.
