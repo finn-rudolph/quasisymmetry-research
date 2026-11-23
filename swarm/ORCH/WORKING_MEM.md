@@ -29,8 +29,8 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
   D_ell (container E_T: dd5bb762; E_T components of degree >= 126 mod p: 29d8475f), the (ii-a) first target (CLAIM mod
   65521 on the whole plane; 65519 running), everything over Q. The user's aim: understanding first, aimed at (i).
 - **X41** ended 11-23 01:07, refereed (`swarm/X41/REVIEW.md`, committed f651a22): foundation ACCEPTED; Gamma11
-  finite and the 1612-pair orbit accepted in outline. Open ends there: rerun X41's four Q source identities (cluster,
-  30 min, 6 GB) for Verdict 4; replay of the T-branch and W47 models; an Opus pipeline lane for the non-constructed
+  finite and the 1612-pair orbit accepted in outline. Open ends there: X41's four Q source identities rerun on the
+  cluster 02:22, all certified (OUT row; cluster-result check pending, batch it with X41's other outcomes); replay of the T-branch and W47 models; an Opus pipeline lane for the non-constructed
   Gamma11 points (I47) after X41/sigma11_plane_dp answers. X41's jobs still at SUB: `JOBS.md`; outcomes need the
   cluster-result check. Copy outputs with `ssh engaging 'cd .../swarm/X41/runs && tar cf - <files>' | tar xf - -C
   rounds/R10/cluster_out/X41_<request>/` (scp does not expand braces), scan for user names, commit.
