@@ -1,0 +1,3 @@
+CONSTANTS [(4, 8, (3, 2)), (5, 8, (3, 2)), (7, 8, (3, 2)), (14, 10, (4, 2)), (15, 8, (3, 2))]
+PROJECT 4 14 degree 9
+PASS: all original constant equations vanish on the entire reduced degree9 fibre; both T and E are units seconds 0.458

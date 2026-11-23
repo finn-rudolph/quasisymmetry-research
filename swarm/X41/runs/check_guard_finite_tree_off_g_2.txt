@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/d92/Code/mhd/swarm/X41/check_guard_finite_tree.py", line 169, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/home/d92/Code/mhd/swarm/X41/check_guard_finite_tree.py", line 164, in main
+    script=Path(str(base)+'.sing');script.write_text('\n'.join(['// Last updated '+stamp+' by X41 (Codex)','ring Q=0,('+','.join(names)+'),lp;short=0;ideal I;']+['execute(read("'+files.ref(path)+'"));' for path in parts]+decl+qchecks+['print("ALL_RATIONAL_FINITE_COVERS_AND_EXHAUSTIVE_SPLITS_OK");ring R=65521,('+','.join(names)+'),lp;short=0;ideal I=imap(Q,I);ideal ModW=z;attrib(ModW,"isSB",1);',procs]+decl+checks+['print("ALL_COMPLETE_MODULAR_SOURCE_BRANCHES_EXCLUDED");print("GUARD_FINITE_TREE_CERTIFICATE_COMPLETE");quit;'])+'\n');assert script.stat().st_size<1800000
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

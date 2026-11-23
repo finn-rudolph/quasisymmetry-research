@@ -1,15 +1,10 @@
 {
-  "passed": false,
-  "seconds": 1.907270884999889,
-  "peak_RSS_KB": 38472,
+  "passed": true,
+  "seconds": 1.90792599300039,
+  "peak_RSS_KB": 38380,
   "limit_reason": null,
-  "fatal_log_messages": [
-    "? BAD_RATIONAL_PARAMETER_COVER",
-    "? BAD_CLOSED_MODULUS_closed2",
-    "? BAD_CLOSED_MODULUS_closed4",
-    "? BAD_CLOSED_MODULUS_closed9"
-  ],
-  "updated": "2026-11-22 22:29 by X41 (Codex)",
+  "fatal_log_messages": [],
+  "updated": "2026-11-22 22:30 by X41 (Codex)",
   "line": "g_m16",
   "side": "on",
   "finite_leaves": [
@@ -34,36 +29,36 @@
     {
       "name": "check_guard_finite_tree_on_g_m16.arithinput000.sing",
       "bytes": 1334104,
-      "sha256": "e37b8cb737715ac3c987ba3d98ee7ac325c55f45204f50b918fd0aa17b4100ff",
+      "sha256": "82abf64a457008d1675be2e1ada7480684d1005fcd7d2f700c048416bc9a4c7b",
       "encoding": "raw",
       "parts": [
         {
           "name": "check_guard_finite_tree_on_g_m16.arithinput000.sing",
-          "sha256": "e37b8cb737715ac3c987ba3d98ee7ac325c55f45204f50b918fd0aa17b4100ff"
+          "sha256": "82abf64a457008d1675be2e1ada7480684d1005fcd7d2f700c048416bc9a4c7b"
         }
       ]
     },
     {
       "name": "check_guard_finite_tree_on_g_m16.sing",
       "bytes": 255622,
-      "sha256": "027d871dffccf46bc7a0015d5b8c00ad2d4cd5dada1b1f2c72485f6aa7c2dd06",
+      "sha256": "2a8f20ae400673dce67c855a575eae4ba849ddfd2c71a272b3d1545f7b1991b7",
       "encoding": "raw",
       "parts": [
         {
           "name": "check_guard_finite_tree_on_g_m16.sing",
-          "sha256": "027d871dffccf46bc7a0015d5b8c00ad2d4cd5dada1b1f2c72485f6aa7c2dd06"
+          "sha256": "2a8f20ae400673dce67c855a575eae4ba849ddfd2c71a272b3d1545f7b1991b7"
         }
       ]
     },
     {
       "name": "check_guard_finite_tree_on_g_m16.solver.txt",
-      "bytes": 267,
-      "sha256": "1445e48b52c28637d46fbef8bb56ca66ca91c5f7cf2a5a97882f23307b1a51d2",
+      "bytes": 137,
+      "sha256": "0fa896538f32840fcd15a484247d202053a4695d7c9d5338de5f049db7ac2f90",
       "encoding": "raw",
       "parts": [
         {
           "name": "check_guard_finite_tree_on_g_m16.solver.txt",
-          "sha256": "1445e48b52c28637d46fbef8bb56ca66ca91c5f7cf2a5a97882f23307b1a51d2"
+          "sha256": "0fa896538f32840fcd15a484247d202053a4695d7c9d5338de5f049db7ac2f90"
         }
       ]
     }

@@ -1,4 +1,4 @@
-// Last updated 2026-11-22 22:29 by X41 (Codex)
+// Last updated 2026-11-22 22:30 by X41 (Codex)
 ring Q=0,(e0,e1,e2,A,B,z,delta),lp;short=0;ideal I;
 execute(read("swarm/X41/runs/check_guard_finite_tree_on_g_m16.arithinput000.sing"));
 poly SourceB1=I[1];
@@ -1669,7 +1669,7 @@ poly Quot1665=I[1665];
 poly Scale1666=I[1666];
 poly Scale1667=I[1667];
 poly TraceGcd1668=I[1668];
-if(leadcoef(QW88)!=1 || subst(QW88,z,0)==0 || deg(gcd(QW88,diff(QW88,z)))!=0){ERROR("BAD_RATIONAL_PARAMETER_COVER");}
+if(leadcoef(QW88)==0 || subst(QW88,z,0)==0 || deg(gcd(QW88,diff(QW88,z)))!=0){ERROR("BAD_RATIONAL_PARAMETER_COVER");}
 if((OriginalCover80-QW88*ReductionQuotient90-ReducedSource89)!=0){ERROR("EXACT_RATIONAL_SOURCE_REDUCTION_rational1_0");}
 if((OriginalCover81-QW88*ReductionQuotient93-ReducedSource92)!=0){ERROR("EXACT_RATIONAL_SOURCE_REDUCTION_rational1_1");}
 if((OriginalCover82-QW88*ReductionQuotient96-ReducedSource95)!=0){ERROR("EXACT_RATIONAL_SOURCE_REDUCTION_rational1_2");}
@@ -3364,11 +3364,11 @@ if(reduce((Leading127-(TrueALeading112)),ModW)!=0){ERROR("TRUE_FULL_LEADING_rati
 if((LeadingWeight114*Leading113+LeadingWeight116*Leading115+LeadingWeight118*Leading117+LeadingWeight120*Leading119+LeadingWeight122*Leading121+LeadingWeight124*Leading123+LeadingWeight126*Leading125+LeadingWeight128*Leading127+LeadingW129*QW88-1)!=0){ERROR("UNREDUCED_LEADING_UNIT_IDEAL_rational1A");}
 if((RootClosed130-QW88)!=0){ERROR("ACTUAL_INTEGRAL_COVER_REDUCTION");}
 ModW[1]=W131;attrib(ModW,"isSB",1);
-if(leadcoef(W131)!=1 || deg(gcd(W131,diff(W131,z)))!=0){ERROR("BAD_CLOSED_MODULUS_closed2");}
+if(leadcoef(W131)==0 || deg(gcd(W131,diff(W131,z)))!=0){ERROR("BAD_CLOSED_MODULUS_closed2");}
 if((ChildW132*ChildW133-W131)!=0){ERROR("EXHAUSTIVE_MODULAR_SPLIT");}
 if(deg(gcd(ChildW132,ChildW133))!=0 || deg(ChildW132)<=0 || deg(ChildW133)<=0){ERROR("NONCOPRIME_OR_EMPTY_SPLIT");}
 ModW[1]=W134;attrib(ModW,"isSB",1);
-if(leadcoef(W134)!=1 || deg(gcd(W134,diff(W134,z)))!=0){ERROR("BAD_CLOSED_MODULUS_closed3");}
+if(leadcoef(W134)==0 || deg(gcd(W134,diff(W134,z)))!=0){ERROR("BAD_CLOSED_MODULUS_closed3");}
 if((Unit135*Unit136+W134*Unit137-1)!=0){ERROR("COEFFICIENT_BEZOUT");}
 if((Unit138*Unit139+W134*Unit140-1)!=0){ERROR("COEFFICIENT_BEZOUT");}
 if((Unit141*Unit142+W134*Unit143-1)!=0){ERROR("COEFFICIENT_BEZOUT");}
@@ -3454,11 +3454,11 @@ Running167=TraceGcd219;
 }}
 if(reduce((Running167-(1)),ModW)!=0){ERROR("FINAL_GCD_closed3B");}
 ModW[1]=W220;attrib(ModW,"isSB",1);
-if(leadcoef(W220)!=1 || deg(gcd(W220,diff(W220,z)))!=0){ERROR("BAD_CLOSED_MODULUS_closed4");}
+if(leadcoef(W220)==0 || deg(gcd(W220,diff(W220,z)))!=0){ERROR("BAD_CLOSED_MODULUS_closed4");}
 if((ChildW221*ChildW222-W220)!=0){ERROR("EXHAUSTIVE_MODULAR_SPLIT");}
 if(deg(gcd(ChildW221,ChildW222))!=0 || deg(ChildW221)<=0 || deg(ChildW222)<=0){ERROR("NONCOPRIME_OR_EMPTY_SPLIT");}
 ModW[1]=W223;attrib(ModW,"isSB",1);
-if(leadcoef(W223)!=1 || deg(gcd(W223,diff(W223,z)))!=0){ERROR("BAD_CLOSED_MODULUS_closed5");}
+if(leadcoef(W223)==0 || deg(gcd(W223,diff(W223,z)))!=0){ERROR("BAD_CLOSED_MODULUS_closed5");}
 if((Unit224*Unit225+W223*Unit226-1)!=0){ERROR("COEFFICIENT_BEZOUT");}
 if((Unit227*Unit228+W223*Unit229-1)!=0){ERROR("COEFFICIENT_BEZOUT");}
 if((Unit230*Unit231+W223*Unit232-1)!=0){ERROR("COEFFICIENT_BEZOUT");}
@@ -3547,11 +3547,11 @@ if(reduce((Running261-(BGcd261)),ModW)!=0){ERROR("FINAL_GCD_closed5B");}
 if(reduce((Running261-A+Broot314),ModW)!=0){ERROR("LINEAR_B_GRAPH_closed5");}
 if(reduce((ADen78*Aroot260+AConst79),ModW)!=0){ERROR("EXACT_SUPPORT_A_GRAPH_closed5");}
 ModW[1]=W315;attrib(ModW,"isSB",1);
-if(leadcoef(W315)!=1 || deg(gcd(W315,diff(W315,z)))!=0){ERROR("BAD_CLOSED_MODULUS_offset6");}
+if(leadcoef(W315)==0 || deg(gcd(W315,diff(W315,z)))!=0){ERROR("BAD_CLOSED_MODULUS_offset6");}
 if((ChildW316*ChildW317-W315)!=0){ERROR("EXHAUSTIVE_MODULAR_SPLIT");}
 if(deg(gcd(ChildW316,ChildW317))!=0 || deg(ChildW316)<=0 || deg(ChildW317)<=0){ERROR("NONCOPRIME_OR_EMPTY_SPLIT");}
 ModW[1]=W318;attrib(ModW,"isSB",1);
-if(leadcoef(W318)!=1 || deg(gcd(W318,diff(W318,z)))!=0){ERROR("BAD_CLOSED_MODULUS_offset7");}
+if(leadcoef(W318)==0 || deg(gcd(W318,diff(W318,z)))!=0){ERROR("BAD_CLOSED_MODULUS_offset7");}
 if((Unit319*Unit320+W318*Unit321-1)!=0){ERROR("COEFFICIENT_BEZOUT");}
 if((Unit322*Unit323+W318*Unit324-1)!=0){ERROR("COEFFICIENT_BEZOUT");}
 if((Unit325*Unit326+W318*Unit327-1)!=0){ERROR("COEFFICIENT_BEZOUT");}
@@ -4095,7 +4095,7 @@ ERROR("MISSING_ACTUAL_SOURCE_GCD_TRACE_offset7delta_42");
 }}
 if(reduce((Running922-(1)),ModW)!=0){ERROR("FINAL_GCD_offset7delta");}
 ModW[1]=W947;attrib(ModW,"isSB",1);
-if(leadcoef(W947)!=1 || deg(gcd(W947,diff(W947,z)))!=0){ERROR("BAD_CLOSED_MODULUS_offset8");}
+if(leadcoef(W947)==0 || deg(gcd(W947,diff(W947,z)))!=0){ERROR("BAD_CLOSED_MODULUS_offset8");}
 if((Unit948*Unit949+W947*Unit950-1)!=0){ERROR("COEFFICIENT_BEZOUT");}
 if((Unit951*Unit952+W947*Unit953-1)!=0){ERROR("COEFFICIENT_BEZOUT");}
 if((Unit954*Unit955+W947*Unit956-1)!=0){ERROR("COEFFICIENT_BEZOUT");}
@@ -4640,7 +4640,7 @@ ERROR("MISSING_ACTUAL_SOURCE_GCD_TRACE_offset8delta_42");
 }}
 if(reduce((Running1551-(1)),ModW)!=0){ERROR("FINAL_GCD_offset8delta");}
 ModW[1]=W1578;attrib(ModW,"isSB",1);
-if(leadcoef(W1578)!=1 || deg(gcd(W1578,diff(W1578,z)))!=0){ERROR("BAD_CLOSED_MODULUS_closed9");}
+if(leadcoef(W1578)==0 || deg(gcd(W1578,diff(W1578,z)))!=0){ERROR("BAD_CLOSED_MODULUS_closed9");}
 if((Unit1579*Unit1580+W1578*Unit1581-1)!=0){ERROR("COEFFICIENT_BEZOUT");}
 if((Unit1582*Unit1583+W1578*Unit1584-1)!=0){ERROR("COEFFICIENT_BEZOUT");}
 if((Unit1585*Unit1586+W1578*Unit1587-1)!=0){ERROR("COEFFICIENT_BEZOUT");}

@@ -1,0 +1,67 @@
+{
+  "passed": true,
+  "seconds": 2.007356014000834,
+  "peak_RSS_KB": 38992,
+  "limit_reason": null,
+  "fatal_log_messages": [],
+  "updated": "2026-11-22 22:31 by X41 (Codex)",
+  "line": "g_8",
+  "side": "on",
+  "finite_leaves": [
+    "EMPTY B",
+    "EMPTY scalar and infinity",
+    "EMPTY scalar and infinity",
+    "EMPTY B"
+  ],
+  "full_coefficient_integrality_checks": 72963,
+  "used_unit_witnesses": 49,
+  "used_euclidean_traces": 27,
+  "nodes": 9,
+  "sources": {
+    "swarm/X41/runs/guard_on_finite_g_8_p65521_sans38.json.gz": "7a50ec14647e99888ac1fd702f397834486fdb37ae8c21ed71ac6ae82d9d5fda",
+    "swarm/X41/runs/guard_rank_elim_g_8.json.gz": "641a8d1b8951fa49cb60ab4c202fd6b53b71be166cf1df171150a4a8413907c0",
+    "swarm/X41/runs/guard_module_g_8_d3_rank.json.gz": "7e116ee0184ab03f387c0c4372c69992b074ca9b59f7ac035f66cfdaba61daf8",
+    "swarm/X41/runs/guard_offsets_g_8.json.gz": "0504629e32a31dd86a14bba4820ebeccca46a1f659b89e8cc2bcdee681411ea5",
+    "swarm/X41/runs/guard_explicit_g_8_core.json.gz": "61097b5cce202edef8a01f174d8f8c73b8d3e8013bd16e2a3bca1a22a91d2d47",
+    "swarm/X41/runs/check_guard_core_source_g_8.json": "fddd19c83dac7636d8e8ffc908c26bd035e5ed73ca0a26673ac38e5195948fb5"
+  },
+  "artifacts": [
+    {
+      "name": "check_guard_finite_tree_on_g_8.arithinput000.sing",
+      "bytes": 1345114,
+      "sha256": "019cd6c7fd747b4ebce6d76fc77ab794fe2867f0c3dbba17b42fe21673305837",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_guard_finite_tree_on_g_8.arithinput000.sing",
+          "sha256": "019cd6c7fd747b4ebce6d76fc77ab794fe2867f0c3dbba17b42fe21673305837"
+        }
+      ]
+    },
+    {
+      "name": "check_guard_finite_tree_on_g_8.sing",
+      "bytes": 259227,
+      "sha256": "e2c18c32aacb7ca8c1788994590ec9daed1b696b6e27a580fe8d679825751caf",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_guard_finite_tree_on_g_8.sing",
+          "sha256": "e2c18c32aacb7ca8c1788994590ec9daed1b696b6e27a580fe8d679825751caf"
+        }
+      ]
+    },
+    {
+      "name": "check_guard_finite_tree_on_g_8.solver.txt",
+      "bytes": 137,
+      "sha256": "0fa896538f32840fcd15a484247d202053a4695d7c9d5338de5f049db7ac2f90",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_guard_finite_tree_on_g_8.solver.txt",
+          "sha256": "0fa896538f32840fcd15a484247d202053a4695d7c9d5338de5f049db7ac2f90"
+        }
+      ]
+    }
+  ],
+  "scope": "Independent rational cover/split identities and full leading coefficients; exact modular units/source Euclid, actual matrix minors/kernel and all original scalar/infinity sources. All leaves replayed; no generic GB or root selection. Large off-support resultant provenance is a separate gate."
+}

@@ -1,0 +1,5 @@
+bfree [0, 1] gcddegree 601
+bfree [0, 2] gcddegree 469
+bfreelocal [0, 2] gcddegree 140
+bfreeprofile [0, 1] gcddegree 8
+PRIMITIVE_FINAL_GCD x^8 + (-4)*x^7 + 4*x^6

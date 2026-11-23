@@ -1,0 +1,143 @@
+{
+  "passed": true,
+  "seconds": 3.311043517998769,
+  "peak_RSS_KB": 92344,
+  "limit_reason": null,
+  "fatal_log_messages": [],
+  "updated": "2026-11-22 22:31 by X41 (Codex)",
+  "line": "g_m8",
+  "side": "off",
+  "finite_leaves": [
+    "EMPTY rank-drop base",
+    "EMPTY A",
+    "EMPTY A",
+    "EMPTY rank-drop base",
+    "EMPTY A",
+    "EMPTY A"
+  ],
+  "full_coefficient_integrality_checks": 309726,
+  "used_unit_witnesses": 127,
+  "used_euclidean_traces": 41,
+  "nodes": 16,
+  "sources": {
+    "swarm/X41/runs/guard_off_finite_g_m8_p65521.json.gz": "4183a98d517d72f00a5796184097fa376ee3fdb4e6194b354d2e321a00ff31d1",
+    "swarm/X41/runs/guard_rank_elim_g_m8.json.gz": "43618ce04cde6f3dcdcbca49e40b613b11fe290940695d01b9998183b081192c",
+    "swarm/X41/runs/guard_module_g_m8_d3_rank.json.gz": "126153d1e84fe1f0994ea74c618397ed4b0cce02fb1babb978b9498b18344f8f",
+    "swarm/X41/runs/guard_offsets_g_m8.json.gz": "9e32b2ae0457c3cbc59f249fd6287ba1d04a60a9cc772a8ea2c969e2bd538f04",
+    "swarm/X41/runs/guard_refine_norm_g_m8.json.gz": "4a1249406f5457981da19d30792b34ebddbfba2a198d22488191970a6ff4b5df",
+    "swarm/X41/runs/guard_plane_factors_g_m8.json.gz": "dc25f7ea6a4e8a4bfbb0b81a7f9e21c0878a88b17e72462247d44feea5612676",
+    "swarm/X41/runs/guard_refine_plane_g_m8.json.gz": "39476a27070233316f849454c476bc6731bfde2a06c1309f5f461a309dbd9295",
+    "swarm/X41/runs/check_guard_sources_g_m8.json": "f51c1697905f2e797bb91a5c5f562c4b8feac92b864687e947e54dcc0ac9b9f6"
+  },
+  "artifacts": [
+    {
+      "name": "check_guard_finite_tree_off_g_m8.arithinput000.sing",
+      "bytes": 1698624,
+      "sha256": "60c5d94ffb934773f044106a5c84e964462ab56a9386ca419b31adb462fe3f48",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_guard_finite_tree_off_g_m8.arithinput000.sing",
+          "sha256": "60c5d94ffb934773f044106a5c84e964462ab56a9386ca419b31adb462fe3f48"
+        }
+      ]
+    },
+    {
+      "name": "check_guard_finite_tree_off_g_m8.arithinput001.sing",
+      "bytes": 1695964,
+      "sha256": "26a45575d0d26a11ef3c321da6f85eb38eb4747001f8943d35989f4493ecde37",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_guard_finite_tree_off_g_m8.arithinput001.sing",
+          "sha256": "26a45575d0d26a11ef3c321da6f85eb38eb4747001f8943d35989f4493ecde37"
+        }
+      ]
+    },
+    {
+      "name": "check_guard_finite_tree_off_g_m8.arithinput002.sing",
+      "bytes": 1688348,
+      "sha256": "543da5c2f59bec1b8cfe68a7061e7209762e5d480e94c5b2cf82303f8f9a26ab",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_guard_finite_tree_off_g_m8.arithinput002.sing",
+          "sha256": "543da5c2f59bec1b8cfe68a7061e7209762e5d480e94c5b2cf82303f8f9a26ab"
+        }
+      ]
+    },
+    {
+      "name": "check_guard_finite_tree_off_g_m8.arithinput003.sing",
+      "bytes": 1694192,
+      "sha256": "2293049dbff3fe25e673273759d0fe975f5e518c8602460a6c903578342e2121",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_guard_finite_tree_off_g_m8.arithinput003.sing",
+          "sha256": "2293049dbff3fe25e673273759d0fe975f5e518c8602460a6c903578342e2121"
+        }
+      ]
+    },
+    {
+      "name": "check_guard_finite_tree_off_g_m8.arithinput004.sing",
+      "bytes": 1685749,
+      "sha256": "11124dd1425cabca9829d61a8e77ac74aa47c0a30310152604b51c8fc13b2f19",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_guard_finite_tree_off_g_m8.arithinput004.sing",
+          "sha256": "11124dd1425cabca9829d61a8e77ac74aa47c0a30310152604b51c8fc13b2f19"
+        }
+      ]
+    },
+    {
+      "name": "check_guard_finite_tree_off_g_m8.arithinput005.sing",
+      "bytes": 1694306,
+      "sha256": "db818edfcf7916af81f767e08da5c18283e619b54e4d9dbb1afb47f857e31d20",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_guard_finite_tree_off_g_m8.arithinput005.sing",
+          "sha256": "db818edfcf7916af81f767e08da5c18283e619b54e4d9dbb1afb47f857e31d20"
+        }
+      ]
+    },
+    {
+      "name": "check_guard_finite_tree_off_g_m8.arithinput006.sing",
+      "bytes": 339545,
+      "sha256": "1c1b97adc04151934d68d20b3f10f30819c635a333b5bdaa42e5b0cf8999fc44",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_guard_finite_tree_off_g_m8.arithinput006.sing",
+          "sha256": "1c1b97adc04151934d68d20b3f10f30819c635a333b5bdaa42e5b0cf8999fc44"
+        }
+      ]
+    },
+    {
+      "name": "check_guard_finite_tree_off_g_m8.sing",
+      "bytes": 267576,
+      "sha256": "7ca3df07192ab199dd47325a78f724e16ab285ae2f01db8fc181964968ff9fbf",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_guard_finite_tree_off_g_m8.sing",
+          "sha256": "7ca3df07192ab199dd47325a78f724e16ab285ae2f01db8fc181964968ff9fbf"
+        }
+      ]
+    },
+    {
+      "name": "check_guard_finite_tree_off_g_m8.solver.txt",
+      "bytes": 137,
+      "sha256": "0fa896538f32840fcd15a484247d202053a4695d7c9d5338de5f049db7ac2f90",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_guard_finite_tree_off_g_m8.solver.txt",
+          "sha256": "0fa896538f32840fcd15a484247d202053a4695d7c9d5338de5f049db7ac2f90"
+        }
+      ]
+    }
+  ],
+  "scope": "Independent rational cover/split identities and full leading coefficients; exact modular units/source Euclid, actual matrix minors/kernel and all original scalar/infinity sources. All leaves replayed; no generic GB or root selection. Large off-support resultant provenance is a separate gate."
+}

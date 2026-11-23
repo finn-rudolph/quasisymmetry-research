@@ -1,6 +1,12 @@
-Last updated 2026-11-22 22:30 by X41 (Codex)
+Last updated 2026-11-22 22:33 by X41 (Codex)
 
 Status: RESUMED by explicit user/orchestrator instruction. Turn1 report archived as result_turn1.md; the active target is all-parameter Sigma10 and Gamma11.
+
+## 2026-11-22 22:33: full Gamma11 finiteness proof assembled; new charts await independent replay
+
+- Remaining off-T/A18/H/(r-3) chart now has a complete exact finite-projection proof: first necessary resultant has globalzdegree379, attainedatr5; allfourr5pencils havegcd1; allfourz1pencils havegcd scalar*r^6*(r-2)^2, supportedonlyon originalguards. bfree_leading_degree.md proves the globaldegree correction by an82-point exact identity test of a determinant with degree<=81. Moving assistant is assembling the complete source/row-operation chain and theorem. This is a primary exact proof, not yet independently checked.
+- Combined with the independently checked constructed,T,content-curve and originalguard-line finiteness cases, and primary A18 proof, this supplies an exhaustive primary proof that FULL normalized Gamma11 is finite for allg!=0. Independent checker prioritizes A18 andremainingchart. The stronger fullguard EMPTY classification is not needed for finiteness and continues separately. Actual complete point-location/counting remains open; noresult.md.
+- Generic FULL stage10 point completeness is also proved by the structural assistant's four exhaustive finite/proper branch exclusions. The whole constructed degree9 closed fibre additionally makes T*E a unit; the adjugate then upgrades generic support equality to ideal equality. stage10_generic_completeness.md is being finalized and independently checked; exceptional parameter specialization cases still need resolution.
 
 ## 2026-11-22 22:30: complementary module rows remove the last apparent curve on a test pencil
 

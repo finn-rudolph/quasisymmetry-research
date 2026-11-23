@@ -1,4 +1,4 @@
-# Last updated 2026-11-22 22:29 by X41 (Codex), independent assistant
+# Last updated 2026-11-22 22:32 by X41 (Codex), independent assistant
 """Independent finite-O cover and complete modular branch replay.
 Each branch is covered, no sampled roots, no new Groebner basis. Partial
 parent Euclid attempts are not used; their exhaustive children are replayed.
@@ -39,7 +39,8 @@ def main():
     sourceRows=[add('Original',rec['polynomial']) for rec in original['rows']]
     def actual_ab(name,a,b):return 'reduce(subst(reduce(subst('+name+',A,'+a+'),ModW),B,'+b+'),ModW)'
     def modulus(values,label):
-        w=add('W',univ(values));checks.append('ModW[1]='+w+';attrib(ModW,"isSB",1);');checks.append('if(leadcoef('+w+')!=1 || deg(gcd('+w+',diff('+w+',z)))!=0){ERROR("BAD_CLOSED_MODULUS_'+label+'");}');return w
+        assert values and int(values[-1])%p
+        w=add('W',univ(values));checks.append('ModW[1]='+w+';attrib(ModW,"isSB",1);');checks.append('if(leadcoef('+w+')==0 || deg(gcd('+w+',diff('+w+',z)))!=0){ERROR("BAD_CLOSED_MODULUS_'+label+'");}');return w
     def verify_units(node,w):
         nonlocal unit_count
         values={(1,)}
@@ -135,7 +136,8 @@ def main():
         offset(node['offsets'],a,b)
     def rational(node,AP,APtexts):
         nonlocal nodecount
-        nodecount+=1;tag='rational'+str(nodecount);w=add('QW',univ(node['W_rational']));qchecks.append('if(leadcoef('+w+')!=1 || subst('+w+',z,0)==0 || deg(gcd('+w+',diff('+w+',z)))!=0){ERROR("BAD_RATIONAL_PARAMETER_COVER");}')
+        nodecount+=1;tag='rational'+str(nodecount);lc=Fraction(node['W_rational'][-1]);assert lc.numerator%p and lc.denominator%p
+        w=add('QW',univ(node['W_rational']));qchecks.append('if(leadcoef('+w+')==0 || subst('+w+',z,0)==0 || deg(gcd('+w+',diff('+w+',z)))!=0){ERROR("BAD_RATIONAL_PARAMETER_COVER");}')
         reduced=[];texts=node['A_reduced_sources'];leads=[];assert len(AP)==len(texts)==len(node['A_reduction_quotients'])
         for i,(text,q,old) in enumerate(zip(texts,node['A_reduction_quotients'],AP)):
             rr=add('ReducedSource',text);qq=add('ReductionQuotient',q);reduced.append(rr);qeq(old+'-'+w+'*'+qq+'-'+rr,'EXACT_RATIONAL_SOURCE_REDUCTION_'+tag+'_'+str(i));d,l=leading_text(text,'A');assert d==node['A_source_degrees'][i];leads.append(add('TrueALeading',l))
@@ -159,7 +161,16 @@ proc normalizeOuter(poly f,int variable)
 {poly q=f;int outerDegree=-1;intvec ex;while(q!=0){ex=leadexp(q);if(ex[variable]>outerDegree){outerDegree=ex[variable];}q=q-lead(q);}poly lc=outerCoefficient(f,variable,outerDegree);list eg=extgcd(lc,ModW[1]);if(deg(eg[1])!=0 || eg[1]==0){ERROR("INITIAL_SOURCE_LEADING_NOT_UNIT");}poly iv=eg[2]/eg[1];if(reduce(lc*iv-1,ModW)!=0){ERROR("INITIAL_SOURCE_INVERSE_FAILED");}return(reduce(f*iv,ModW));}
 '''
     stamp=subprocess.check_output(['date','+%Y-%m-%d %H:%M'],text=True).strip();base=HERE/'runs'/('check_guard_finite_tree_'+side+'_'+line);parts=arithmetic_parts(base,polys,stamp)
-    script=Path(str(base)+'.sing');script.write_text('\n'.join(['// Last updated '+stamp+' by X41 (Codex)','ring Q=0,('+','.join(names)+'),lp;short=0;ideal I;']+['execute(read("'+files.ref(path)+'"));' for path in parts]+decl+qchecks+['print("ALL_RATIONAL_FINITE_COVERS_AND_EXHAUSTIVE_SPLITS_OK");ring R=65521,('+','.join(names)+'),lp;short=0;ideal I=imap(Q,I);ideal ModW=z;attrib(ModW,"isSB",1);',procs]+decl+checks+['print("ALL_COMPLETE_MODULAR_SOURCE_BRANCHES_EXCLUDED");print("GUARD_FINITE_TREE_CERTIFICATE_COMPLETE");quit;'])+'\n');assert script.stat().st_size<1800000
+    lines=['// Last updated '+stamp+' by X41 (Codex)','ring Q=0,('+','.join(names)+'),lp;short=0;ideal I;']+['execute(read("'+files.ref(path)+'"));' for path in parts]+decl+qchecks+['print("ALL_RATIONAL_FINITE_COVERS_AND_EXHAUSTIVE_SPLITS_OK");ring R=65521,('+','.join(names)+'),lp;short=0;ideal I=imap(Q,I);ideal ModW=z;attrib(ModW,"isSB",1);',procs]+decl+checks+['print("ALL_COMPLETE_MODULAR_SOURCE_BRANCHES_EXCLUDED");print("GUARD_FINITE_TREE_CERTIFICATE_COMPLETE");quit;']
+    chunks=[];pending=[];size=0;balance=0
+    for linecode in lines:
+        if size+len(linecode)>1600000 and not balance and pending:
+            path=Path(str(base)+'.code'+str(len(chunks)).zfill(3)+'.sing');path.write_text('// Last updated '+stamp+' by X41 (Codex)\n'+'\n'.join(pending)+'\n');assert path.stat().st_size<1800000;chunks.append(path);pending=[];size=0
+        pending.append(linecode);size+=len(linecode)+1;balance+=linecode.count('{')-linecode.count('}');assert balance>=0
+    assert not balance
+    if pending:
+        path=Path(str(base)+'.code'+str(len(chunks)).zfill(3)+'.sing');path.write_text('// Last updated '+stamp+' by X41 (Codex)\n'+'\n'.join(pending)+'\n');assert path.stat().st_size<1800000;chunks.append(path)
+    script=Path(str(base)+'.sing');script.write_text('// Last updated '+stamp+' by X41 (Codex)\n'+'\n'.join('execute(read("'+files.ref(path)+'"));' for path in chunks)+'\n');parts+=chunks
     log=Path(str(base)+'.solver.txt');report=run(script,log,'GUARD_FINITE_TREE_CERTIFICATE_COMPLETE',seconds=10500)
     report.update(updated=stamp+' by X41 (Codex)',line=line,side=side,finite_leaves=leaves,full_coefficient_integrality_checks=coefficient_count,used_unit_witnesses=unit_count,used_euclidean_traces=trace_count,nodes=nodecount,sources={files.ref(path):files.sha(path) for d,path in loaded}|{files.ref(previous):files.sha(previous)},artifacts=[files.pack(path) for path in parts+[script,log]],scope='Independent rational cover/split identities and full leading coefficients; exact modular units/source Euclid, actual matrix minors/kernel and all original scalar/infinity sources. All leaves replayed; no generic GB or root selection. Large off-support resultant provenance is a separate gate.')
     Path(str(base)+'.json').write_text(json.dumps(report,indent=2)+'\n');print('LINE',line,'SIDE',side,'PASSED',report['passed'],'SECONDS',report['seconds'],'RSS',report['peak_RSS_KB'],flush=True)

@@ -3,7 +3,7 @@
 import gzip,json,time,subprocess,hashlib
 from pathlib import Path
 from fractions import Fraction
-from flint import fmpq_mpoly_ctx,Ordering
+from flint import fmpq_mpoly_ctx,fmpq,Ordering
 from affine_reduce import parse
 H=Path(__file__).resolve().parent;start=time.time();p=65521;count=0;files=[]
 def load(s):
@@ -32,7 +32,7 @@ for row in mod['linear_consequences']:
     R=states[row['id']];assert not any(R[:-3]);small=[parse(s,c,names) for s in row['coefficients']];assert small==R[-3:];rows.append(small)
 common=parse(minor['common_after_parameter_units'],c,names);T=parse(minor['T_scaled'],c,names);E=parse(minor['common_divided_by_T'],c,names);assert common==T*E
 a,b,cc=[rows[i] for i in [0,1,4]];det=a[0]*(b[1]*cc[2]-b[2]*cc[1])-a[1]*(b[0]*cc[2]-b[2]*cc[0])+a[2]*(b[0]*cc[1]-b[1]*cc[0])
-assert det==c.constant(Fraction(27,5))*r**2*(r+8)**2*T*E
+assert det==c.constant(fmpq(27,5))*r**2*(r+8)**2*T*E
 scalar_records=[]
 for filename in ['scaled_offset_scalar.json.gz','scaled_offset_scalar09.json.gz']:
     d=load(filename);direction=[parse(s,c,names) for s in d['direction']];removed=parse(d['cross_removed_parameter_unit'],c,names);unit(removed)
@@ -50,7 +50,11 @@ for filename in ['scaled_offset_scalar.json.gz','scaled_offset_scalar09.json.gz'
         u=parse(rec['common'],c,names);unit(u)
         assert out[1]==u*parse(rec['primitive_linear'],c,names);assert out[2]==u*parse(rec['primitive_quadratic'],c,names)
         for s in ['primitive_linear','primitive_quadratic']:audit(parse(rec[s],c,names))
-    Hraw=parse(d['primitive_consistency'],c,names);fac=d['consistency_factorization'];prod=c.constant(Fraction(fac['unit']))
+    Hraw=parse(d['primitive_consistency'],c,names)
+    ls=[parse(q['primitive_linear'],c,names) for q in d['equations']]
+    qs=[parse(q['primitive_quadratic'],c,names) for q in d['equations']]
+    assert Hraw==ls[0]*qs[1]-ls[1]*qs[0]
+    fac=d['consistency_factorization'];prod=c.constant(fmpq(fac['unit']))
     for s,k in fac['factors']:prod*=parse(s,c,names)**k
     assert prod==Hraw
     J=next(parse(s,c,names) for s,k in fac['factors'] if len(parse(s,c,names))==574)
