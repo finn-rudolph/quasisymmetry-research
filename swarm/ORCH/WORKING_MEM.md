@@ -1,4 +1,4 @@
-Last updated 2026-11-23 10:45 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-23 11:25 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -17,10 +17,12 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
    ~/orcd/scratch/orch/out/>]` drafts the OUT row; then `--meaning "..." --append`. Answer files that a lane needs:
    scp them into `rounds/R10/cluster_out/<lane>_<request>/` and post an ORCH INFO line (`swarm/sw post ORCH INFO ...`).
    ssh commands that take long: give them `timeout 200` and wait; never start a second copy of a submission.
-3. Watching: background bash watchers die (exit 144) since 22 Nov 11:30. Use the Monitor tool (at most 30 min, re-arm
-   on expiry): cluster `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-' bash
-   swarm/ORCH/watch_cluster_local.sh` (fires on a job leaving the queue or a new ASK line); a detached lane by
-   `while kill -0 <PID>; do sleep 60; done` (never `pgrep -f`: it matches the monitor's own command line).
+3. Watching: run the cluster watcher as a background Bash task (`run_in_background`; no time limit; it exits on an
+   event, then read its output, act, restart it): `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-|
+   M67-cenq-[0-9]| m75leaf_| S1-' bash swarm/ORCH/watch_cluster_local.sh`. Lane budget timers: background Bash
+   `until [ $(date +%s) -ge $D ]; do sleep 30; done`. (The exit-144 deaths of 22 Nov came from the user's laptop
+   changing networks, the user 11-23; not a reason to use the 30-min Monitor.) A detached lane: `while kill -0 <PID>;
+   do sleep 60; done` (never `pgrep -f`: it matches the watcher's own command line).
 4. Codex lanes are launched detached (`setsid nohup ... & disown`), because the harness kills long background tasks.
 
 ## State (11-22 23:35 EST)
