@@ -1,0 +1,10 @@
+p=43 k=1 (nmod_poly): 1.92 ms per mul_low at K=16384
+p=43 k=  2: 16.1 ms per mul_low (8 x F_p); per orbit point-equivalent 4.21 x
+p=43 k=  8: 55.1 ms per mul_low (29 x F_p); per orbit point-equivalent 3.59 x
+p=43 k= 32: 330.9 ms per mul_low (172 x F_p); per orbit point-equivalent 5.39 x
+p=43 k=128: 1217.4 ms per mul_low (635 x F_p); per orbit point-equivalent 4.96 x
+p=2147483647 k=1 (nmod_poly): 6.12 ms per mul_low at K=16384
+p=2147483647 k=  2: 26.8 ms per mul_low (4 x F_p); per orbit point-equivalent 2.19 x
+p=2147483647 k=  8: 177.3 ms per mul_low (29 x F_p); per orbit point-equivalent 3.62 x
+p=2147483647 k= 32: 836.6 ms per mul_low (137 x F_p); per orbit point-equivalent 4.27 x
+p=2147483647 k=128: 2066.3 ms per mul_low (337 x F_p); per orbit point-equivalent 2.64 x

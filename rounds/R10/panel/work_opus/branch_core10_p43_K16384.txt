@@ -1,0 +1,26 @@
+branch (23, 26, 11) mod 43, K = 16384; CORE10 loaded (0.1s)
+CORE10 at t=0 with nr2=23, ni2=7: ok, 1 point(s), rational 1 (0.1s)
+  CORE10 jet: {'s1v': 29, 's2v': 10, 'nr2': 23, 'nr3': 15, 'ni2': 7}
+Newton on core[0, 1, 2] for (s1v, s2v, nr3); test core[3, 4] (0.1s)
+  precision 1024 (0.6s)
+  precision 2048 (0.8s)
+  precision 4096 (1.4s)
+  precision 8192 (2.9s)
+  precision 16384 (5.9s)
+sheet lifted to t^16384 in 5.9s
+  core[0] mod t^16384: ZERO
+  core[1] mod t^16384: ZERO
+  core[2] mod t^16384: ZERO
+  core[3] mod t^16384: ZERO
+  core[4] mod t^16384: ZERO
+stage-9 residuals evaluated (4.5s)
+  core[8] (4285 terms) along the branch: valuation 0, value at t=0: 18 (0.4s)
+  core[5] (8349 terms) along the branch: valuation 0, value at t=0: 29 (0.7s)
+  core[9] (14207 terms) along the branch: valuation 0, value at t=0: 24 (0.9s)
+  core[6] (25180 terms) along the branch: valuation 0, value at t=0: 28 (2.3s)
+  core[17] (40435 terms) along the branch: valuation 0, value at t=0: 41 (3.4s)
+total 18.3s
+	User time (seconds): 17.72
+	System time (seconds): 0.18
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:18.43
+	Maximum resident set size (kbytes): 379364

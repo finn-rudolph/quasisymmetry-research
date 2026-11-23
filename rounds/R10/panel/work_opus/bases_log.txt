@@ -1,0 +1,17 @@
+base s1v,h0,g0        fibre s2v,nr2,nr3,ni2,s0           vdim 1742  8.6s rss 176508 KB
+base s2v,h0,g0        fibre s1v,nr2,nr3,ni2,s0           vdim 3088  17.1s rss 217692 KB
+base nr2,h0,g0        fibre s1v,s2v,nr3,ni2,s0           vdim 815  1.7s rss 54384 KB
+base nr3,h0,g0        fibre s1v,s2v,nr2,ni2,s0           vdim 2083  8.9s rss 172928 KB
+base ni2,h0,g0        fibre s1v,s2v,nr2,nr3,s0           vdim 1742  8.7s rss 171740 KB
+base s1v,h0,s0        fibre s2v,nr2,nr3,ni2,g0           vdim 1814  5.9s rss 117148 KB
+base s2v,h0,s0        fibre s1v,nr2,nr3,ni2,g0           vdim 3511  13.5s rss 179708 KB
+base nr2,h0,s0        fibre s1v,s2v,nr3,ni2,g0           vdim 871  1.5s rss 52116 KB
+base nr3,h0,s0        fibre s1v,s2v,nr2,ni2,g0           vdim 2461  8.4s rss 146044 KB
+base ni2,h0,s0        fibre s1v,s2v,nr2,nr3,g0           vdim 1814  6.3s rss 130548 KB
+base s1v,g0,s0        fibre s2v,nr2,nr3,ni2,h0           vdim 2173  15.6s rss 280232 KB
+base s2v,g0,s0        fibre s1v,nr2,nr3,ni2,h0           vdim 4075  45.6s rss 525204 KB
+base nr2,g0,s0        fibre s1v,s2v,nr3,ni2,h0           vdim 1152  4.2s rss 88624 KB
+base nr3,g0,s0        fibre s1v,s2v,nr2,ni2,h0           vdim 2898  25.1s rss 440220 KB
+base ni2,g0,s0        fibre s1v,s2v,nr2,nr3,h0           vdim 2173  18.9s rss 298472 KB
+base s1v,s2v,h0       fibre nr2,nr3,ni2,g0,s0            NO ANSWER (timeout after 60 s (killed))  60.1s rss 585552 KB
+base s1v,nr2,h0       fibre s2v,nr3,ni2,g0,s0            NO ANSWER (timeout after 60 s (killed))  60.1s rss 610612 KB

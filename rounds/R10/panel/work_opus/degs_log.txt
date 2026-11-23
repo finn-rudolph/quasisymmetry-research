@@ -1,0 +1,20 @@
+loaded 19 polys in 0.1s
+core[ 0] terms   1829  deg x [3, 1, 6, 2, 3]  deg p [11, 8, 10]  tot 15  totx 6  totp 15  wdeg(B) 7
+core[ 1] terms   6698  deg x [4, 2, 8, 3, 4]  deg p [14, 11, 13]  tot 19  totx 8  totp 19  wdeg(B) 9
+core[ 2] terms    783  deg x [3, 1, 5, 2, 3]  deg p [9, 7, 8]  tot 12  totx 5  totp 12  wdeg(B) 6
+core[ 3] terms   3301  deg x [4, 1, 7, 2, 4]  deg p [12, 9, 11]  tot 16  totx 7  totp 16  wdeg(B) 8
+core[ 4] terms  14032  deg x [5, 2, 9, 3, 5]  deg p [17, 13, 14]  tot 22  totx 9  totp 22  wdeg(B) 10
+core[ 5] terms   8349  deg x [4, 2, 8, 3, 4]  deg p [16, 12, 13]  tot 21  totx 8  totp 21  wdeg(B) 9
+core[ 6] terms  25180  deg x [5, 2, 10, 3, 5]  deg p [19, 14, 16]  tot 25  totx 10  totp 25  wdeg(B) 11
+core[ 7] terms   4262  deg x [4, 1, 7, 2, 4]  deg p [13, 10, 11]  tot 17  totx 7  totp 17  wdeg(B) 8
+core[ 8] terms   4285  deg x [4, 1, 7, 2, 4]  deg p [14, 10, 11]  tot 18  totx 7  totp 18  wdeg(B) 8
+core[ 9] terms  14207  deg x [5, 2, 9, 3, 5]  deg p [17, 13, 14]  tot 22  totx 9  totp 22  wdeg(B) 10
+core[10] terms  10767  deg x [4, 2, 9, 3, 4]  deg p [16, 12, 14]  tot 21  totx 9  totp 21  wdeg(B) 10
+core[11] terms   8446  deg x [4, 2, 8, 3, 4]  deg p [15, 12, 13]  tot 20  totx 8  totp 20  wdeg(B) 9
+core[12] terms   8352  deg x [4, 2, 8, 3, 4]  deg p [16, 12, 13]  tot 21  totx 8  totp 21  wdeg(B) 9
+core[13] terms   1829  deg x [3, 1, 6, 2, 3]  deg p [11, 8, 10]  tot 15  totx 6  totp 15  wdeg(B) 7
+core[14] terms   1058  deg x [3, 1, 5, 2, 3]  deg p [10, 8, 8]  tot 13  totx 5  totp 13  wdeg(B) 6
+core[15] terms  25179  deg x [5, 2, 10, 3, 5]  deg p [19, 14, 16]  tot 25  totx 10  totp 25  wdeg(B) 11
+core[16] terms  14032  deg x [5, 2, 9, 3, 5]  deg p [17, 13, 14]  tot 22  totx 9  totp 22  wdeg(B) 10
+core[17] terms  40435  deg x [6, 2, 11, 4, 6]  deg p [21, 15, 17]  tot 27  totx 11  totp 27  wdeg(B) 12
+core[18] terms  14032  deg x [5, 2, 9, 3, 5]  deg p [17, 13, 14]  tot 22  totx 9  totp 22  wdeg(B) 10

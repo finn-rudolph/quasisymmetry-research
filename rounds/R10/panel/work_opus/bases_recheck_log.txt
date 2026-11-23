@@ -1,0 +1,3 @@
+base h0,g0,s0         fibre s1v,s2v,nr2,nr3,ni2          vdim 536  0.3s rss 52292 KB
+base nr2,h0,g0        fibre s1v,s2v,nr3,ni2,s0           vdim 815  3.0s rss 54024 KB
+base nr2,h0,s0        fibre s1v,s2v,nr3,ni2,g0           vdim 871  2.1s rss 52292 KB

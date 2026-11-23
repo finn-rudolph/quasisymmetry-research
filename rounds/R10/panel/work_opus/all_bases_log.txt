@@ -1,0 +1,2 @@
+base s1v,s2v,nr2      fibre nr3,ni2,h0,g0,s0             NO ANSWER (timeout after 60 s (killed))  60.1s rss 976548 KB
+base s1v,s2v,nr3      fibre nr2,ni2,h0,g0,s0             NO ANSWER (timeout after 60 s (killed))  60.1s rss 711584 KB
