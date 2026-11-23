@@ -10,15 +10,19 @@ IGN=${WATCH_IGNORE:-' K1-| M41_(iia|i|iib)_| M41-cen'}
 # q fails when ssh or squeue fails, so an empty queue (the last job gone) is told apart from a dropped connection.
 q() { local o; o=$(timeout 90 ssh -o BatchMode=yes engaging 'squeue --me -h -o "%i %j %T"' 2>/dev/null) || return 1
       printf '%s\n' "$o" | grep -v -E "$IGN" | grep -v '^\s*$' | sort; return 0; }
-nask=$(grep -c '| ASK |' $B)
-prev=$(q)
+# The last queue snapshot and ASK count persist across restarts (swarm/.state/watch_*), so that a job leaving or an
+# ASK posted between two runs of the watcher is still reported. Delete both files after a round change.
+SQ=swarm/.state/watch_queue.txt; SA=swarm/.state/watch_nask.txt
+if [ -f "$SA" ]; then nask=$(cat "$SA"); else nask=$(grep -c '| ASK |' $B); echo "$nask" > "$SA"; fi
+if [ -f "$SQ" ]; then prev=$(cat "$SQ"); else prev=$(q) && printf '%s\n' "$prev" > "$SQ"; fi
+first=1
 while true; do
-  sleep 300
+  [ "$first" = 1 ] && first=0 || sleep 300
   n=$(grep -c '| ASK |' $B)
-  if [ "$n" -gt "$nask" ]; then echo "$(date +%H:%M) new ASK on the bulletin:"; grep '| ASK |' $B | tail -n $((n - nask)) | cut -c1-600; exit 0; fi
+  if [ "$n" -gt "$nask" ]; then echo "$(date +%H:%M) new ASK on the bulletin:"; grep '| ASK |' $B | tail -n $((n - nask)) | cut -c1-600; echo "$n" > "$SA"; exit 0; fi
   cur=$(q) || continue
   gone=$(comm -23 <(echo "$prev" | awk 'NF{print $1" "$2}' | sort) <(echo "$cur" | awk 'NF{print $1" "$2}' | sort))
-  prev=$cur
+  prev=$cur; printf '%s\n' "$cur" > "$SQ"
   [ -z "$gone" ] && continue
   ids=$(echo "$gone" | awk '{print $1}' | tr '\n' ',')
   info=$(timeout 90 ssh -o BatchMode=yes engaging "sacct -j ${ids%,} -X -n -o JobID,JobName%40,State,Elapsed 2>/dev/null" 2>&1)
