@@ -50,7 +50,8 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
   question (can the structural findings of the (AX) systems be explained physically; is (AX) just mathematics; would
   a physics perspective help). Special rules (the user): no prior-art check, no bulletin posts (`swarm/sw commit`
   only), submits its own cluster jobs (names `S1-*`, outputs out/S1/, log `swarm/S1/cluster/JOBS.md`; may `git push`).
-  Send the checkpoint request by SendMessage at 11:55 if no result.md (it cannot read bulletin requests reliably).
+  ENDED 10:02 (result.md, commit 158f4b6; no cluster jobs). Referee RUNNING (Opus xhigh, cores 12-15, from ~10:08).
+  Its proposal P1 (vacuum near-axis third order with periodicity, ~1 lane-day) goes to the user after the review.
 - **Lane policy (the user, 11-23):** time budget per lane (Codex default 150 min via `CODEX_BUDGET_MIN`; Claude lanes:
   post the checkpoint request myself), checkpoint review, then I decide continue / fresh lane / end (ask the user when
   unsure); `rules/ORCH.md` "A lane's life", `rules/LANE.md` items 4, 7, K74.
