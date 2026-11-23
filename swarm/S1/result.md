@@ -7,8 +7,8 @@ Exploration lane (brief `swarm/S1/MISSION.md`, the user's question of 11-23). Ev
 script in this directory; nothing here has been refereed, so every new statement is at most CLAIM in the graph's
 sense, and the physical readings layered on top are marked heuristic where they go beyond the formulas.
 
-Files: `dictionary_check.py`, `helical_check.py`, `loci_physical.py`, `ls_qa_point.py` (each with its `.txt`
-output), `NOTES.md`.
+Files: `dictionary_check.py`, `helical_check.py`, `loci_physical.py`, `ls_qa_point.py`, `involution_planes.py`
+(each with its `.txt` output), `NOTES.md`.
 No cluster job was submitted (none was needed); none is running.
 
 ## 0. The answer in one paragraph
@@ -156,6 +156,12 @@ Might have one (heuristic leads, untested):
   Heuristic lead for U10: at A = 1 the first-order data are self-dual (curvature vector and flux-ellipse vector
   interchangeable, flux rotation Euclidean), a natural place for degree drops and for a failure of finite generation
   over Euclidean constant-coefficient operators.
+  **Test run (`involution_planes.py`, `.txt`; CLAIM, 6 random points per plane mod 65521, M68's tool and protocol):
+  iota_1 is not a symmetry of the stage-9 escape locus D.** The iota_1-images of D's four planes that involve g
+  (4h + 5g -> -24h + 5g + 20s, g = 2h -> -2h + g + 4s, 5g = 12h -> -8h + 5g + 20s, 5g = 12s -> -20h + 5g + 32s) have
+  vdim 536 at 6 of 6 points (not in D), while the invariant control h = s gives 535 at 6 of 6. So the first-order
+  involution does not organise D; it remains at most a symmetry of the first-order data. One coincidence: iota_1's
+  projective fixed plane g = 2h - 2s (tau = -s; there A^2 = -1) is M46's boundary minor 2h - g - 2s (not in D, vdim 536).
 
 No physical explanation found (`loci_physical.txt` maps each locus into (tau, h, s) and, on s = 0, into (mu, A)):
 - the ratios g0/h0 = -16, -8, -6, 8 (tau/h = -9, -5, -4, 3; on s = 0 elongations A^2 = 4/5, 2/3, 3/5, 2, all in the
@@ -286,11 +292,11 @@ the whole axis (P1).
   "backgrounds" a2, ..., a7 of X41/M75) as amplitudes of helical harmonics. Then read Gamma11, Sigma10 and U22-U24 in
   those amplitudes. Test: express M75's a2..a5 for one helical vacuum field computed independently (Bessel harmonics)
   and compare with qexp's background parametrisation.
-- **P4 (hours, plan; tests the U10 lead).** At A = 1 the flux rotation is Euclidean and the first-order data are fixed
-  by M23's involution up to sign. Test whether X39's failure of finite generation on h = s disappears if the
+- **P4 (hours, plan; tests the U10 lead; weakened).** At A = 1 the flux rotation is Euclidean and the first-order data
+  are fixed by M23's involution up to sign. The cheap half was run: iota_1 does not preserve D (Sec. 2), so U10 is not
+  explained by that involution. Still open: whether X39's failure of finite generation on h = s disappears if the
   constant-coefficient operators are replaced by the ones adapted to Q (the A-scaled transverse Laplacian
-  x_n -> A^(1/2) x_n), and whether M31's degree drop on h = s persists on the iota_1-image of a nearby generic line:
-  if yes, U10 is the coincidence of two gradings.
+  x_n -> A^(1/2) x_n). Low priority.
 - **P5 (no cost).** Report sigma' alongside s in all future (AX) discussions: "(AX)(i) = sigma'(phi0) = 0" is a
   sentence a near-axis physicist can check against their own codes (pyQSC-type first-order solvers give sigma'(0)
   directly; `ls_qa_point.py` is a 100-line version).
@@ -321,7 +327,8 @@ Observations not explained:
 - O2. The special guard ratios are, on s = 0, elongations A^2 in {3/5, 2/3, 4/5, 2} (and 1/2 for M75's g = -4h): all
   of the form p A^2 - q with small p, q; no physical meaning found.
 - O3. The first-order involution iota_1 (M23's K <-> M) pairs g = 8h with g = -4h (both special in U13/M75); the
-  partners of -16, -8, -6 do not appear in the records; all (h, s)-planes of the ledger are iota_1-invariant (trivially).
+  partners of -16, -8, -6 do not appear in the records; all (h, s)-planes of the ledger are iota_1-invariant (trivially);
+  its fixed plane g = 2h - 2s is one of M46's boundary minors. It is not a symmetry of D (test above).
 - O4. U15's second real non-rigid curve ends near the parabolic line g = 4h (iota -> N/M on the helical family).
 
 ## 7. Runs, cluster, what failed
@@ -330,6 +337,8 @@ Observations not explained:
   committed as `.txt`. A first version of `dictionary_check.py` with symbolic square roots ran > 2 min and was killed
   (my process); the committed version truncates series.
 - Cluster: none submitted, none running.
+- `involution_planes.py` (about a minute, msolve through M68's `m68lib`, 48 stage-9 fibres mod 65521): iota_1 is not
+  a symmetry of D (Sec. 2); output `involution_planes.txt`.
 - `helical_check.py` (about a minute): the rotation-rate meaning of sqrt(g v)/2 checked by field-line tracing on
   explicit helical vacuum fields (D6). The step from that rate to 2 pi (iota - N/M)/L on a toroidal QS field remains
   a hand derivation (Boozer bookkeeping).

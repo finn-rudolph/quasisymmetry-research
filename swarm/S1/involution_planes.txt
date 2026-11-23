@@ -1,0 +1,8 @@
+iota_1 image of 4h + 5g (D)              plane (-24, 5, 20): vdim at 6 random points: [536, 536, 536, 536, 536, 536]
+iota_1 image of g - 2h (D)               plane (-2, 1, 4): vdim at 6 random points: [536, 536, 536, 536, 536, 536]
+iota_1 image of 5g - 12h (D)             plane (-8, 5, 20): vdim at 6 random points: [536, 536, 536, 536, 536, 536]
+iota_1 image of 5g - 12s (D)             plane (-20, 5, 32): vdim at 6 random points: [536, 536, 536, 536, 536, 536]
+iota_1 image of h - s (D, invariant)     plane (-1, 0, 1): vdim at 6 random points: [535, 535, 535, 535, 535, 535]
+iota_1 image of 16h + g (M46, not D)     plane (-20, 1, 4): vdim at 6 random points: [536, 536, 536, 536, 536, 536]
+iota_1 image of 8h + g (not D)           plane (-12, 1, 4): vdim at 6 random points: [536, 536, 536, 536, 536, 536]
+fixed plane g = 2h - 2s                  plane (2, -1, -2): vdim at 6 random points: [536, 536, 536, 536, 536, 536]
