@@ -6,7 +6,23 @@ DRAFT: the numbers marked [..] are filled in at the checkpoint; NOTES.md holds t
 
 ## 0. Answer in brief
 
-[to be written at the checkpoint]
+1. **D_h > 5000: route 1 is priced out.** [N] distinct points of the fibre over h = 1 of E_T's component through
+   M65's real jet, every one verified (float64 Newton, residual <= 1e-14 relative to the sum of |terms| of each of the
+   11 equations, regular, pairwise scaled distance >= [..]): **D_h >= [N] (numerical)**, reached from M65's certified
+   jet by numerical monodromy in the h-plane (M70's 11 x 11 kernel form). Since D_T >= D_h, the panel's kill line
+   (D_T > ~5000) is crossed; route 1 would cost at least [N] x 7-30 core-min = [..] core-h on this component alone.
+2. **Estimate: D_h ~ 1e5 (heuristic).** Independent runs (other loop sets, same start) almost never meet: pooled
+   Lincoln-Petersen over all pairs [..] (exact Poisson 95 % [..]), under a uniform-sampling model that is biased
+   low here. Single-walk statistics are not usable: within one loop set, landings on known points are structural
+   (estimates 650-4500 that grow with the run), and fresh loops applied to a marked set land near their start
+   (recapture estimate 1.2e4, 95 % 5.9e3 .. 3.0e4, biased low). [P3]. Consistent with Fable's Porteous count
+   (1e5-1e6), not with the 126-500 route 1 assumed.
+3. **Tracker**: 100 times faster than the prior check (median 0.15 s per triangle loop against 27 s), reliable on
+   every test made (reversed loops 32/32 back at the start, half-step reruns 32/32 on the same point, no loop sends
+   two points to one, independent evaluation of 12 points in M56's raw Q-model: all on E_T with rank C = 26).
+4. **Real points**: [13] real points of this component over h = 1, [4] in D_ell (M65's and three new), numerical.
+5. HomotopyContinuation.jl could not serve as second engine: building the 130727-term system symbolically exceeds
+   the local memory (2.5 GB in 10 s). Cluster request ORBIT (4 x 62 workers) [state].
 
 ## 1. The tracker (item 1)
 

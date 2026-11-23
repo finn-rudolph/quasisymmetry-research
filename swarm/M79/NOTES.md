@@ -1,4 +1,4 @@
-Last updated 2026-11-23 10:37 by M79 (Claude Opus 5.5)
+Last updated 2026-11-23 10:56 by M79 (Claude Opus 5.5)
 
 # M79 NOTES
 
@@ -97,6 +97,9 @@ starts from B's points, landings counted in C's points), 11:50 final merge with 
   this scale; not pursued.
 - Real points (realpts.py): 13 distinct real points of the component over h = 1 among 1876 points at 10:33; 4 in
   D_ell = {g (g - 4h + 4s) > 0}: M65's and (g, s) = (-0.19167, 0.01713), (-0.05445, -0.52509), (1.40426, 0.69295).
+- probe P3 (probe_P3.txt; 10:38-10:55; 240 fresh loops around h = 0, seed 23; M = t1, B, probes B1, B2, prior: 887
+  points; O = C and D at 10:38 minus M: 1744 points): stay 60, fail 6, moved 174: 7 back in M (D_h ~ 2.2e4, exact
+  Poisson 95 % 1.1e4 .. 5.5e4; same-set, biased low), 0 in O: cross-run D_h > 8.2e4 at 95 % (uniform landing model).
 - HC.jl second engine: DEAD locally. Loading HomotopyContinuation takes 0.48 GB and reading the 130727 terms 0.58
   GB, but ModelKit's symbolic construction of the 41 base polynomials (poly_from_exponents_coefficients, SymEngine)
   passed 2.5 GB within 10 s (watchdog kill; scratch/hc_test2.log, hc_watch.log); the first attempt (full kernel form)
@@ -107,3 +110,10 @@ starts from B's points, landings counted in C's points), 11:50 final merge with 
   files; listed in result.md at the end).
 
 ## Next steps
+
+- 11:17 (bfsD ends): cross-run probe P3: `swarm/sw run M79 swarm/M79/probe.py swarm/M79/scratch/tmp M.npy 240 1 23
+  swarm/M79/scratch/probe_P3.npy 0.5 2.5 0 --other O.npy` with M = union of t1, B, probes, prior and O = C and D
+  (write both with merge.py --out). Landings in O estimate D_h with little locality bias.
+- 11:48 (bfsC ends): `swarm/M79/final.sh` (merge --verify --conj of everything incl. scratch/cl/ copies, overlaps,
+  stats, real points; logs final_*.txt). Then result.md (draft in place, [..] to fill), sync, stop.
+- If the cluster copies arrive (scratch/cl/bfs_s<seed>/): final.sh picks them up.

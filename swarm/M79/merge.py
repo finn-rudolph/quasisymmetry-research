@@ -94,6 +94,8 @@ def main():
             D[r, a + r] = np.inf
         dmin = min(dmin, D.min())
     print('union after checks: %d points; smallest pairwise scaled distance %.2e' % (len(U), dmin))
+    print('smallest |g| %.2e, smallest |s| %.2e (E_T needs g s != 0); largest |X_i| %.2e' % (
+        np.abs(U[:, 9]).min(), np.abs(U[:, 10]).min(), np.abs(U).max()))
     # conjugation closure of the union
     Uc = np.conj(U)
     key_u = np.round(U[:, 9].real, 4)
