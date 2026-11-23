@@ -1,0 +1,18 @@
+host node1327 job 30178980 start 2026-11-23T04:59:11-05:00: qslib/cluster/gen_solve.sh -g 'python -B swarm/M75/review/leaf_gen.py 65521 ~/orcd/scratch/orch/out/M75/LEAVES_65521_24 10 24' -G g1 -m 2000 -j 4 -t 7200 -o ~/orcd/scratch/orch/out/M75/LEAVES_65521_24 -- ~/orcd/scratch/orch/out/M75/LEAVES_65521_24/m75_leaf_p65521_L10_24.ms
+gen_solve: host node1327 job 30178980 start 2026-11-23T04:59:11-05:00 msolve 0.11.0
+gen_solve: 1 target(s), timeout 7200s each, threads 4, mode g1, pairs 2000, elim 0
+gen_solve: Slurm time limit / left: 3:00:00 / 2:59:58
+gen_solve: generator: python -B swarm/M75/review/leaf_gen.py 65521 ~/orcd/scratch/orch/out/M75/LEAVES_65521_24 10 24
+stage-11 elimination 321/0: last row U1 = 0, 28 content factors; rows of stage <= 10: 23 distinct; variables ['U1', 'U2', 'U3', 'A6', 'A5', 'A4', 'A3', 'A2', 'z', 'r', 'w']
+leaf 24: phi deg 31, 2018 terms -> ~/orcd/scratch/orch/out/M75/LEAVES_65521_24/m75_leaf_p65521_L10_24.ms sha256 b921b7026f579e29f88a0d939a7872852a397cd1c1ab23a100df5f6d46063471
+gen_solve: generator rc=0 seconds=5
+== target ~/orcd/scratch/orch/out/M75/LEAVES_65521_24/m75_leaf_p65521_L10_24.ms: sha256 b921b7026f579e29, 201213 bytes
+   input: 11 variables, characteristic 65521, 26 polynomials; lint OK
+   cmd: msolve -f ~/orcd/scratch/orch/out/M75/LEAVES_65521_24/m75_leaf_p65521_L10_24.ms -o ~/orcd/scratch/orch/out/M75/LEAVES_65521_24/m75_leaf_p65521_L10_24.ms.answer -t 4 -g 1 -m 2000 -v 2
+   rc=0 seconds=410.6 maxrss_kb=2324424 timed_out=0 timeout=7200s omp_num_threads=4 rlimit_as=unlimited
+   answer: UNIT (1 elements, mode g1)
+   head: [1]:
+gen_solve: summary
+   ~/orcd/scratch/orch/out/M75/LEAVES_65521_24/m75_leaf_p65521_L10_24.ms: UNIT (1 elements, mode g1)
+gen_solve: end 2026-11-23T05:06:07-05:00 elapsed 416s; targets without answer: 0 of 1
+rc=0 end 2026-11-23T05:06:07-05:00
