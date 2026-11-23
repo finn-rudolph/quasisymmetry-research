@@ -1,4 +1,4 @@
-Last updated 2026-11-22 15:35 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-23 07:26 by the orchestrator (Claude Opus 5.5)
 
 # Rules for every agent (lanes, referees, checkers, orchestrator)
 
@@ -65,6 +65,8 @@ Tags:
   exact certificate, a `FOUND`, a numerical "no solution" used as evidence) is cross-checked before the status changes:
   by a second, independently written engine (at least on one slice or sample) or by the referee's re-derivation. A bug
   in one engine must not decide a statement alone.
+- Checks a lane runs on its own work, by itself or by sub-agents it starts, are internal: call them "internally
+  checked", never "independent". A lane auditing itself does not replace the referee's check.
 - Report failures as plainly as successes. If a construction meets the letter of the conditions but is degenerate,
   say which condition is strained.
 

@@ -1,4 +1,4 @@
-Last updated 2026-11-23 04:21 by the referee of M75 (Claude Opus 5.5)
+Last updated 2026-11-23 07:26 by the orchestrator (Claude Opus 5.5)
 
 # Knowledge base: index (read by every agent at start)
 
@@ -259,8 +259,8 @@ superseded them, the commit that still holds the text); every index line states 
   decides whether the session continues; a lane stops when its question is answered; local-limit stops are
   unfinished runs.
 - K76 [lane][git] A Codex lane's artifacts and escalation (X41): 615 MB committed in parts below 2 MB, its own
-  sub-agent audits called "independent", cluster requests that ran 5-26 s: briefs set an artifact budget (generator +
-  hash), call lane audits internal, ask for a full local run before a cluster request.
+  sub-agent audits called "independent", cluster requests that ran 5-26 s: regenerable outputs into the git-ignored
+  `scratch/` (generator + hash committed); a lane's own checks are internal and never replace the referee's.
 - K69 [git] Evidence that git ignores is not in the record, nor are the inputs and helpers of a cited run (pitfalls
   above).
 

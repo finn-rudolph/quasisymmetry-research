@@ -1,4 +1,4 @@
-Last updated 2026-11-23 01:57 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-23 07:26 by the orchestrator (Claude Opus 5.5)
 
 # Knowledge base: process (briefs, referees, evidence, git)
 
@@ -150,10 +150,10 @@ are in `rules/`; an entry here is the evidence behind a rule or a lesson no rule
   below 2 MB to pass the size check), labelled audits by its own sub-agents "independent" (none re-derived its
   reduction; the referee did), and wrote NOTES.md without spaces. It escalated to the cluster after self-imposed light
   caps of 200 MB-1 GB rather than after a run at the full local limit: several requests finished in 5-26 s on the
-  cluster (one was then done locally in 75 s), while three point-location runs died at 64 GB. What a future brief
-  should say: regenerable outputs as generator + hash, not committed (an artifact budget); a lane's own audits are
-  "internal" and never replace the referee's check of the foundation; NOTES.md in plain prose; a cluster request
-  comes after a local run at the full local limit (`SW_MEM_GB` up to 6) that ran out, with its log.
+  cluster (one was then done locally in 75 s), while three point-location runs died at 64 GB. The rules now:
+  regenerable outputs go into the lane's git-ignored `scratch/`, with generator, command and sha256 committed
+  (`rules/LANE.md` item 4); a lane's own checks are internal and never replace the referee's (`rules/COMMON.md`,
+  Standards); NOTES.md in plain prose (item 2). Cluster requests stay free; early escalation costs only a round trip.
 - Scope: Codex lanes (gpt-6-astra) in round 10; the size check counts files, not a lane's total.
 - Evidence: record. Source: `swarm/X41/REVIEW.md` (Errors and overstatements, Knowledge changes), `rounds/R10/JOBS.md`
   (X41 rows), `git ls-files swarm/X41`; added 2026-11-23 by the orchestrator

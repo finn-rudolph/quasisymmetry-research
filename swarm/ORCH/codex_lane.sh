@@ -56,6 +56,8 @@ turn while one of your runs is still going.
 - Keep swarm/$id/NOTES.md current; sync at least every 10-15 minutes of work and after every notable result.
 - Evidence standards are in rules/COMMON.md: a LEMMA needs a written proof in your directory, numerics are CLAIMs, report \
 negative results plainly, and state hypotheses exactly.
+- Regenerable outputs go into swarm/$id/scratch/ (git-ignored); commit the generator, the command and the sha256. \
+Checks you or your sub-agents run on your own work are internal, never 'independent': the referee checks your work.
 - A run stopped by a timeout or the local memory cap is an unfinished run, not a result: report it as unfinished, \
 with what it would need (longer SW_TIMEOUT, more SW_MEM_GB, or a cluster request), never as 'no answer' or DEAD.
 - $BUDGET_LINE

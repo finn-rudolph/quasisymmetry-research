@@ -5,3 +5,4 @@ __pycache__/
 *.pkl
 *.h5
 *.hdf5
+*/scratch/
