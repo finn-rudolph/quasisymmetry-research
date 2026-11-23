@@ -1,0 +1,6 @@
+nr2 e_1: NOT reconstructed (deg num 684, deg den 674, n 1359)
+lam e_1: NOT reconstructed (deg num 684, deg den 674, n 1359)
+lam2 e_1: NOT reconstructed (deg num 684, deg den 674, n 1359)
+s1raw e_1: NOT reconstructed (deg num 684, deg den 674, n 1359)
+n3raw e_1: NOT reconstructed (deg num 684, deg den 674, n 1359)
+mu e_1: NOT reconstructed (deg num 684, deg den 674, n 1359)

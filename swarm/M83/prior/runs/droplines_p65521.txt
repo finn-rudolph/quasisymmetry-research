@@ -1,0 +1,16 @@
+== g0=2h0 (line 7,1,14,2)
+t = 0: dim 0 vdim 332
+t = 5: dim 0 vdim 332
+t = 1000: dim 0 vdim 332
+== g0=3h0 (line 7,1,21,3)
+t = 0: dim 0 vdim 331
+t = 5: dim 0 vdim 331
+t = 1000: dim 0 vdim 331
+== g0=h0 (line 7,1,7,1)
+t = 0: dim 0 vdim 337
+t = 5: dim 0 vdim 337
+t = 1000: dim 0 vdim 337
+== 5g0=12h0 (line 5,5,12,12)
+t = 0: dim 0 vdim 335
+t = 5: dim 0 vdim 335
+t = 1000: dim 0 vdim 335
