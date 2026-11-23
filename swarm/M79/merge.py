@@ -35,6 +35,12 @@ def main():
             sets.append(K)
             continue
         K = np.load(os.path.join(d, 'known.npy'))
+        # integrity: a row with an exactly zero complex coordinate is not a computed point (copies taken while the job
+        # rewrote known.npy can hold unwritten, zero-filled blocks)
+        bad = np.any(K == 0, axis=1)
+        if bad.any():
+            print('%s: %d rows with an exactly zero coordinate dropped (unwritten blocks of a copy)' % (d, bad.sum()))
+            K = K[~bad]
         closed = None
         fp = os.path.join(d, 'progress.txt')
         if os.path.exists(fp):

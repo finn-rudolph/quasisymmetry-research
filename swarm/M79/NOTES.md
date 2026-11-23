@@ -1,11 +1,11 @@
-Last updated 2026-11-23 11:53 by M79 (Claude Opus 5.5)
+Last updated 2026-11-23 11:58 by M79 (Claude Opus 5.5)
 
 # M79 NOTES
 
-Status (11:20): cluster ORBIT interim copy (orchestrator, 11:15-11:17) in scratch/cl/bfs_s11..s14: |K| = 26256,
-25368, 99662, 10253 (s13 at 61.6 min; s11, s14 preempted and resumed). Saturation fits (satfit.py, satfit_1115.txt):
-s13 D_h ~ 2.2e5; s11 1.1e5, s12 1.2e5, s14 1.35e5 (shorter K ranges). Merge of everything running (merge_1117.txt).
-Local C until 11:48, E until 11:44. Next copy at about 11:55: final merge, result.md, stop by 12:20.
+Status (11:58): CHECKPOINT. Final merge with the cluster's 11:55 copy: 183952 distinct points (746 zero-filled rows
+of the s13 copy dropped), pooled Lincoln-Petersen 2.31e5, s13 saturation fit 2.48e5; full re-verification of the
+final union running (verify_union_final.txt). result.md written (fill the verified count). ORBIT jobs keep running
+(s11, s13, s14 running, s12 pending after preemption); the orchestrator copies their final outputs.
 
 ## Setup
 
@@ -122,6 +122,10 @@ Local C until 11:48, E until 11:44. Next copy at about 11:55: final merge, resul
 - verify_all.py on the whole 11:17 union (verify_union_1117.txt, 1726 s): 133840 of 133886 pass; 46 fail only the
   last-update test at the noise floor. D_h >= 133840 (numerical, every counted point re-verified).
 - Local runs ended: C 6465 points (11:48), D 1118, E 627; none closed.
+- FINAL MERGE 11:57 (final_merge.txt, final_satfit.txt, final_realpts.txt): s11 36643, s12 27153, s13 145400 (746
+  zero rows dropped), s14 35037 + local; union 183952 (from 505846), closed under conjugation, closest pair 2.9e-3;
+  sample 2000: 1999 pass; pooled LP 2.31e5 (85951 shared; Poisson 2.29e5 .. 2.32e5); satfit s13 (K <= 145k) 2.48e5,
+  s11 1.42e5, s12 1.24e5, s14 1.94e5; real 1130, 434 in D_ell.
 - HC.jl second engine: DEAD locally. Loading HomotopyContinuation takes 0.48 GB and reading the 130727 terms 0.58
   GB, but ModelKit's symbolic construction of the 41 base polynomials (poly_from_exponents_coefficients, SymEngine)
   passed 2.5 GB within 10 s (watchdog kill; scratch/hc_test2.log, hc_watch.log); the first attempt (full kernel form)
@@ -133,9 +137,5 @@ Local C until 11:48, E until 11:44. Next copy at about 11:55: final merge, resul
 
 ## Next steps
 
-- 11:17 (bfsD ends): cross-run probe P3: `swarm/sw run M79 swarm/M79/probe.py swarm/M79/scratch/tmp M.npy 240 1 23
-  swarm/M79/scratch/probe_P3.npy 0.5 2.5 0 --other O.npy` with M = union of t1, B, probes, prior and O = C and D
-  (write both with merge.py --out). Landings in O estimate D_h with little locality bias.
-- 11:48 (bfsC ends): `swarm/M79/final.sh` (merge --verify --conj of everything incl. scratch/cl/ copies, overlaps,
-  stats, real points; logs final_*.txt). Then result.md (draft in place, [..] to fill), sync, stop.
-- If the cluster copies arrive (scratch/cl/bfs_s<seed>/): final.sh picks them up.
+See result.md Sec. 6: merge the ORBIT jobs' final outputs (final.sh + verify_all.py), certify real D_ell points,
+cancel or keep P31 (its vdim is >= the bound), HC.jl on a cluster node.
