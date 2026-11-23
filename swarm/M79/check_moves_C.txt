@@ -4,3 +4,20 @@ move 18 -(12)-> 372 [new]: reversed rev_ok, half step half_ok
 move 33 -(8)-> 673 [new]: reversed rev_ok, half step half_ok
 move 2 -(11)-> 47 [new]: reversed rev_ok, half step half_ok
 move 8 -(0)-> 154 [new]: reversed rev_ok, half step half_ok
+move 0 -(3)-> 3 [new]: reversed rev_ok, half step half_ok
+move 28 -(8)-> 563 [new]: reversed rev_ok, half step half_ok
+move 30 -(12)-> 613 [new]: reversed rev_ok, half step half_ok
+move 11 -(1)-> 206 [new]: reversed rev_ok, half step half_ok
+move 32 -(3)-> 643 [new]: reversed rev_ok, half step half_ok
+move 11 -(13)-> 222 [new]: reversed rev_ok, half step half_ok
+move 30 -(5)-> 605 [new]: reversed rev_ok, half step half_ok
+move 22 -(8)-> 438 [new]: reversed rev_ok, half step half_ok
+move 35 -(13)-> 726 [new]: reversed rev_ok, half step half_ok
+move 25 -(3)-> 486 [new]: reversed rev_ok, half step half_ok
+stay 34 -(7)-> 34: half step stay_ok
+stay 15 -(7)-> 15: half step stay_ok
+stay 24 -(4)-> 24: half step stay_ok
+stay 22 -(2)-> 22: half step stay_ok
+stay 14 -(4)-> 14: half step stay_ok
+stay 24 -(7)-> 24: half step stay_ok
+summary (117s): {"rev_ok": 16, "rev_bad": 0, "rev_fail": 0, "half_ok": 16, "half_bad": 0, "half_fail": 0, "stay_ok": 6, "stay_bad": 0, "stay_fail": 0}

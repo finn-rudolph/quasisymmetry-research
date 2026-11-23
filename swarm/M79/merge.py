@@ -6,7 +6,7 @@ union under complex conjugation (h = 1 is real, so conj of a fibre point is a fi
 |K_a & K_b| and the Lincoln-Petersen estimate |K_a| |K_b| / |K_a & K_b| (heuristic: assumes the two sets are
 independent uniform samples of the fibre; runs started at the same point and grown by local loops overlap more than
 that, so the estimate is biased low).  Writes the union to OUT.npy if given.
-usage: merge.py RUNDIR|POINTS.npy|prior.json [...] [--out OUT.npy] [--verify]
+usage: merge.py RUNDIR|POINTS.npy|prior.json [...] [--out OUT.npy] [--verify] [--conj]
 """
 import sys, os, json
 import numpy as np
@@ -18,7 +18,8 @@ def main():
     if '--out' in args:
         k = args.index('--out'); out = args[k + 1]; args = args[:k] + args[k + 2:]
     verify = '--verify' in args
-    args = [a for a in args if a != '--verify']
+    addconj = '--conj' in args
+    args = [a for a in args if a not in ('--verify', '--conj')]
     sets = []
     for d in args:
         if not os.path.isdir(d):
@@ -49,6 +50,9 @@ def main():
     # union by sorting on a key (g rounded) and checking neighbours exactly
     allX = np.concatenate(sets)
     owner = np.concatenate([np.full(len(K), a) for a, K in enumerate(sets)])
+    if addconj:   # h = 1 is real: the conjugate of a fibre point is a fibre point (owner -1: not counted in overlaps)
+        allX = np.concatenate([allX, np.conj(allX)])
+        owner = np.concatenate([owner, np.full(len(owner), -1)])
     sc = np.maximum(np.abs(allX), 1.0)
     key = np.round(allX[:, 9].real, 4)
     order = np.argsort(key, kind='stable')

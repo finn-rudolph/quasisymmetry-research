@@ -1,10 +1,10 @@
-Last updated 2026-11-23 10:29 by M79 (Claude Opus 5.5)
+Last updated 2026-11-23 10:37 by M79 (Claude Opus 5.5)
 
 # M79 NOTES
 
-Status (10:19): bfsB stopped at 15.5 min (|K| = 549); bfsC running from 10:19 (90 min, 3 workers, seed 4, 14
-triangles around h = 0, |p| in [0.5, 2.5], no lassos, maxsteps 2500, detour depth 1) in scratch/bfsC. Cluster ORBIT
-submitted 10:09 (30203976-79); interim copies asked for 11:15, 11:55. Probes (probe.py) on the 4th core.
+Status (10:31): bfsC running (from 10:18, 90 min, 3 workers; |K| = 864 at 11.5 min); bfsD from 10:29 (48 min, 1
+worker, seed 5, same design as C). Cluster ORBIT queued (30203976-79). Plan: 11:20 cross-run probe (probe.py --other:
+starts from B's points, landings counted in C's points), 11:50 final merge with --verify (lower bound), result.md.
 
 ## Setup
 
@@ -78,6 +78,25 @@ submitted 10:09 (30203976-79); interim copies asked for 11:15, 11:55. Probes (pr
   biased low). 148 new verified points in scratch/probe_B2.npy (for the union).
 - bfsC at 9.5 min: |K| = 679 (about 70 per minute), within-run cross-hit estimate 4500 (10 hits); overlap C & B = 5
   (with the start): Lincoln-Petersen about 4.5e4.
+- check_moves on a 10:28 snapshot of bfsC (check_moves_C.txt): reversed 16/16, half step 16/16, stays 6/6.
+- crosscheck_point.py on 8 random points (3 of B, 3 of C, 2 of probe_B2; crosscheck_2.txt, points in
+  crosscheck_2_points.txt): raw even residual <= 1.9e-14, rank C = 26 at all 8, "v in Pi" residual <= 5.4e-15
+  (controls v_u x 1.001: 9e-13 .. 1.8e-8; g + 1e-3: even residual 6e-5 .. 1e-3).
+- overlaps at 10:31 (overlap_1031.txt; sets: prior 23, t1 138, B 549, C 906, probe_B2 148): beyond the shared start,
+  t1&C 2, B&C 4, prior&C 1, all other pairs 0. Pooled Lincoln-Petersen (sum of |A||B| over pairs about 9.7e5, 7
+  shared points): D_h ~ 1.4e5 (Poisson 95 % for 7: 6.7e4 .. 3.5e5; heuristic: uniform-sampling model; runs from the
+  same start overlap more than uniform samples, so this is low if anything).
+- Verification criterion: the last Newton update of a verified point sits at about 1e-15 x cond (scaled cond up to
+  1e9 seen): the old "update < 1e-8" rejected good points (residual 5e-17..3e-16): 41 of 2198 stored points on
+  re-verification, and in the runs B 17, C 32, D 8 of the "fail" tasks were such rejections (holes, never false
+  points). bfs.verify now uses update <= min(1e-6, max(1e-8, 2e-15 cond)) (merges and probes from 10:37; running C
+  and D keep the stricter old check). merge.py --conj adds conjugates. Union at 10:34 (merge dry run): 2198
+  distinct points, smallest pairwise scaled distance 0.098; 14 real.
+- Plane-family loops (scratch/plane_test.py; H1 -> P1 -> P2 -> H1, P = H1 + 0.5 complex Gaussian): 8 loops from the
+  start: 2 moved (one endpoint failed verification), 1 failed, 5 stayed, 1-11 s each: no better than h-loops at
+  this scale; not pursued.
+- Real points (realpts.py): 13 distinct real points of the component over h = 1 among 1876 points at 10:33; 4 in
+  D_ell = {g (g - 4h + 4s) > 0}: M65's and (g, s) = (-0.19167, 0.01713), (-0.05445, -0.52509), (1.40426, 0.69295).
 - HC.jl second engine: DEAD locally. Loading HomotopyContinuation takes 0.48 GB and reading the 130727 terms 0.58
   GB, but ModelKit's symbolic construction of the 41 base polynomials (poly_from_exponents_coefficients, SymEngine)
   passed 2.5 GB within 10 s (watchdog kill; scratch/hc_test2.log, hc_watch.log); the first attempt (full kernel form)

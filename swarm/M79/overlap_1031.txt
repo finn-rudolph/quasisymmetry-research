@@ -1,0 +1,16 @@
+swarm/M79/prior/mono_run1_known.json: 23 points
+swarm/M79/scratch/bfs_t1: 138 points
+swarm/M79/scratch/bfsB: 549 points
+swarm/M79/scratch/bfsC: 940 points
+swarm/M79/scratch/probe_B2.npy: 148 points
+overlap mono_run1_known.json & bfs_t1: 1 (|A| 23, |B| 138; Lincoln-Petersen without the shared start: inf)
+overlap mono_run1_known.json & bfsB: 1 (|A| 23, |B| 549; Lincoln-Petersen without the shared start: inf)
+overlap mono_run1_known.json & bfsC: 2 (|A| 23, |B| 940; Lincoln-Petersen without the shared start: 20658)
+overlap mono_run1_known.json & probe_B2.npy: 0 (|A| 23, |B| 148; Lincoln-Petersen without the shared start: inf)
+overlap bfs_t1 & bfsB: 1 (|A| 138, |B| 549; Lincoln-Petersen without the shared start: inf)
+overlap bfs_t1 & bfsC: 3 (|A| 138, |B| 940; Lincoln-Petersen without the shared start: 64322)
+overlap bfs_t1 & probe_B2.npy: 0 (|A| 138, |B| 148; Lincoln-Petersen without the shared start: inf)
+overlap bfsB & bfsC: 5 (|A| 549, |B| 940; Lincoln-Petersen without the shared start: 128643)
+overlap bfsB & probe_B2.npy: 0 (|A| 549, |B| 148; Lincoln-Petersen without the shared start: inf)
+overlap bfsC & probe_B2.npy: 0 (|A| 940, |B| 148; Lincoln-Petersen without the shared start: inf)
+pooled over pairs: sum |A||B| = 9.98e+05, shared points (start excluded) 7: D_h ~ 1.43e+05 (exact Poisson 95%: 6.92e+04 .. 3.54e+05)

@@ -69,8 +69,10 @@ def analyse(rd):
                     cls['cross'] += 1
                     crosses.append((i, l, j))
     est = sumk / cls['cross'] if cls['cross'] else float('inf')
-    lo = sumk / (cls['cross'] + 1.96 * np.sqrt(cls['cross']) + 1) if cls['cross'] else sumk / 3.0
-    hi = sumk / max(cls['cross'] - 1.96 * np.sqrt(cls['cross']), 0.5) if cls['cross'] else float('inf')
+    from scipy.stats import chi2
+    c = cls['cross']
+    lo = sumk / (chi2.ppf(0.975, 2 * c + 2) / 2)
+    hi = sumk / (chi2.ppf(0.025, 2 * c) / 2) if c else float('inf')
     print('%s: |K| = %d; tasks %d: stay %d, moved %d (new %d, closure %d, conj %d, cross %d), fail %d' % (
         rd, len(K), len(R), stays, moved, new, cls['closure'], cls['conj'], cls['cross'], fails))
     print('  injectivity of sigma_l: %d collisions %s' % (len(collisions), collisions[:5]))
@@ -96,7 +98,7 @@ def analyse(rd):
                 break
         sq += found
     print('  cross hits explained by a commutation square sigma_a^-e sigma_l sigma_a^e: %d of %d' % (sq, len(crosses)))
-    print('  capture-recapture on cross hits: sum (k - c) = %.0f, cross hits %d: D_h ~ %s (Poisson 95%%: %.0f .. %s)' % (
+    print('  capture-recapture on cross hits: sum (k - c) = %.0f, cross hits %d: D_h ~ %s (exact Poisson 95%%: %.0f .. %s)' % (
         sumk, cls['cross'], '%.0f' % est if cls['cross'] else 'inf', lo, '%.0f' % hi if np.isfinite(hi) else 'inf'))
     return K
 

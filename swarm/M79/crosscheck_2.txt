@@ -1,0 +1,48 @@
+point 0: (g, s) = (-1.15745+1.71650j, -0.39853-1.01211j)
+  raw even conditions: max |F_i| / sum |terms| = 1.7e-14
+  C (28 x 30, columns scaled): singular values 26, 27: 2.2e-06, 6.4e-17 (ratio sv27/sv26 2.9e-11); numerical rank at 1e-10: 26
+  v from q (Q-model) [0.82676738-0.0386384j 1.37179498+0.5260224j] vs M70 form [0.82676738-0.0386384j 1.37179498+0.5260224j]
+  v in Pi: least-squares residual |C z - b| / |b| = 1.3e-15
+  controls: v_u x 1.001 -> residual 5.0e-09; g + 1e-3 -> even residual 1.1e-04
+point 1: (g, s) = (-0.33555-0.16936j, 0.22890-0.18952j)
+  raw even conditions: max |F_i| / sum |terms| = 7.3e-15
+  C (28 x 30, columns scaled): singular values 26, 27: 6.0e-06, 7.8e-17 (ratio sv27/sv26 1.3e-11); numerical rank at 1e-10: 26
+  v from q (Q-model) [-0.03045942+0.01279058j -0.07844438+0.01203487j] vs M70 form [-0.03045942+0.01279058j -0.07844438+0.01203487j]
+  v in Pi: least-squares residual |C z - b| / |b| = 3.5e-15
+  controls: v_u x 1.001 -> residual 7.1e-10; g + 1e-3 -> even residual 2.4e-04
+point 2: (g, s) = (0.54518+0.09480j, -0.40230-0.26566j)
+  raw even conditions: max |F_i| / sum |terms| = 1.9e-14
+  C (28 x 30, columns scaled): singular values 26, 27: 1.7e-05, 6.8e-17 (ratio sv27/sv26 4.1e-12); numerical rank at 1e-10: 26
+  v from q (Q-model) [-0.05786896-0.11178481j -0.1362764 -0.07118645j] vs M70 form [-0.05786896-0.11178481j -0.1362764 -0.07118645j]
+  v in Pi: least-squares residual |C z - b| / |b| = 2.1e-15
+  controls: v_u x 1.001 -> residual 1.8e-08; g + 1e-3 -> even residual 1.2e-04
+point 3: (g, s) = (-1.42537-0.04725j, 0.65705-0.11635j)
+  raw even conditions: max |F_i| / sum |terms| = 3.8e-15
+  C (28 x 30, columns scaled): singular values 26, 27: 4.4e-06, 2.0e-16 (ratio sv27/sv26 4.6e-11); numerical rank at 1e-10: 26
+  v from q (Q-model) [ 0.68807055-0.51252489j -1.63009822+0.64732747j] vs M70 form [ 0.68807055-0.51252489j -1.63009822+0.64732747j]
+  v in Pi: least-squares residual |C z - b| / |b| = 1.4e-15
+  controls: v_u x 1.001 -> residual 8.6e-10; g + 1e-3 -> even residual 1.5e-04
+point 4: (g, s) = (0.12819+0.06022j, -0.44807+0.63357j)
+  raw even conditions: max |F_i| / sum |terms| = 1.2e-15
+  C (28 x 30, columns scaled): singular values 26, 27: 2.4e-09, 1.9e-16 (ratio sv27/sv26 7.9e-08); numerical rank at 1e-10: 26
+  v from q (Q-model) [ 0.62259887-0.17473701j -0.71818969+0.22897474j] vs M70 form [ 0.62259887-0.17473701j -0.71818969+0.22897474j]
+  v in Pi: least-squares residual |C z - b| / |b| = 1.7e-15
+  controls: v_u x 1.001 -> residual 9.1e-13; g + 1e-3 -> even residual 1.1e-03
+point 5: (g, s) = (0.80671+0.25786j, -0.00910-1.01311j)
+  raw even conditions: max |F_i| / sum |terms| = 1.9e-14
+  C (28 x 30, columns scaled): singular values 26, 27: 7.0e-06, 9.3e-17 (ratio sv27/sv26 1.3e-11); numerical rank at 1e-10: 26
+  v from q (Q-model) [-1.30437455-0.89991618j  1.55827064+0.08028508j] vs M70 form [-1.30437455-0.89991618j  1.55827064+0.08028508j]
+  v in Pi: least-squares residual |C z - b| / |b| = 1.9e-15
+  controls: v_u x 1.001 -> residual 1.2e-09; g + 1e-3 -> even residual 8.7e-05
+point 6: (g, s) = (0.78568+0.49803j, -0.18127-0.61067j)
+  raw even conditions: max |F_i| / sum |terms| = 1.1e-15
+  C (28 x 30, columns scaled): singular values 26, 27: 3.3e-06, 1.2e-16 (ratio sv27/sv26 3.6e-11); numerical rank at 1e-10: 26
+  v from q (Q-model) [-0.41021642-0.40120162j  0.57192981-0.16886829j] vs M70 form [-0.41021642-0.40120162j  0.57192981-0.16886829j]
+  v in Pi: least-squares residual |C z - b| / |b| = 5.0e-15
+  controls: v_u x 1.001 -> residual 3.0e-09; g + 1e-3 -> even residual 1.2e-04
+point 7: (g, s) = (3.24084-1.28866j, -0.36624+0.29848j)
+  raw even conditions: max |F_i| / sum |terms| = 8.5e-15
+  C (28 x 30, columns scaled): singular values 26, 27: 2.0e-06, 6.4e-17 (ratio sv27/sv26 3.2e-11); numerical rank at 1e-10: 26
+  v from q (Q-model) [-0.65597591+0.35989206j -0.146289  +1.07939791j] vs M70 form [-0.65597591+0.35989206j -0.146289  +1.07939791j]
+  v in Pi: least-squares residual |C z - b| / |b| = 5.4e-15
+  controls: v_u x 1.001 -> residual 2.6e-09; g + 1e-3 -> even residual 5.9e-05
