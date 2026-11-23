@@ -1,0 +1,20 @@
+elimination perm=321 seed=0: last row is U1 = 0; 28 non-unit content factors
+leaf  1: phi deg 1, 2 terms in ['r'] (4*r - 5): 0.1s, 98412 kB: [1]
+leaf  2: phi deg 1, 2 terms in ['r'] (8*r - 11): 0.1s, 99084 kB: [1]
+leaf  3: phi deg 1, 2 terms in ['r'] (r + 4): 0.1s, 99084 kB: [1]
+leaf  4: phi deg 1, 2 terms in ['r'] (r - 1): 0.1s, 99084 kB: [1]
+leaf  5: phi deg 1, 2 terms in ['r'] (r - 3): 0.1s, 99084 kB: [1]
+leaf  6: phi deg 1, 3 terms in ['r', 'z'] (7*r + z - 24): 2.7s, 99084 kB: [1]
+leaf  7: phi deg 2, 3 terms in ['r'] (13*r^2 - 16*r + 96): 0.8s, 99084 kB: [1]
+leaf  8: phi deg 2, 3 terms in ['r', 'z'] (29*r^2 + 92*r - 28*z): 3.0s, 99084 kB: [1]
+leaf  9: phi deg 2, 3 terms in ['r'] (5*r^2 - 4*r + 4): 0.8s, 99084 kB: [1]
+leaf 10: phi deg 2, 3 terms in ['r'] (9*r^2 - 52*r + 48): 0.8s, 99084 kB: [1]
+leaf 11: phi deg 2, 4 terms in ['r', 'z'] (18*r^2 - 30*r - z + 16): 3.0s, 99084 kB: [1]
+leaf 12: phi deg 2, 5 terms in ['r', 'z'] (12*r^2 - 23*r*z - 42*r + 52*z + 42): 4.1s, 99084 kB: [1]
+leaf 13: phi deg 2, 5 terms in ['r', 'z', 'A2'] (3*r*z + 4*r - 4*z - 4*A2 - 4): 6.2s, 99084 kB: [1]
+leaf 14: phi deg 2, 5 terms in ['r', 'z', 'A2'] (r*z - 2*r + 4*z - 2*A2 + 6): 6.3s, 103196 kB: [1]
+leaf 15: phi deg 2, 6 terms in ['r', 'z', 'A2'] (12*r^2 - 59*r*z - 40*r + 36*z + 36*A2 + 12): 6.4s, 102628 kB: [1]
+leaf 16: phi deg 3, 4 terms in ['r'] (41*r^3 - 348*r^2 + 688*r - 2304): 2.2s, 99084 kB: [1]
+leaf 17: phi deg 9, 96 terms in ['r', 'z', 'A2'] (5844594*r^9 - 6830221*r^8*z + 386920*r^7*z^2 + 132): 134.0s, 771480 kB: [1]
+leaf 18: phi deg 23, 942 terms in ['r', 'z', 'A2'] (25074811881792*r^23 - 85676967222144*r^22*z + 8668): 150.1s, 536848 kB: NO ANSWER timeout after 150 s (killed)
+leaf 19: phi deg 29, 1698 terms in ['r', 'z', 'A2'] (430229824949447424*r^29 - 1030689201733749696*r^28): 150.1s, 536528 kB: NO ANSWER timeout after 150 s (killed)

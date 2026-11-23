@@ -16,7 +16,8 @@ If Bad lies in Q[r, z], the v_s0 = 0 half is injective at EVERY background over 
 curve Bad = 0. Different elimination orders give different Bad's; a kernel needs all of them to vanish.
 
 usage: macelim.py Lmax perm seed       perm: order of elimination of the U columns, e.g. 321 (U3 first); seed: 0 =
-       smallest pivot, s > 0: random choice among the 3 smallest candidate rows.
+       smallest pivot, 0 < s < 10: random choice among the 3 smallest candidate rows; s >= 10: also a random order of
+       the higher monomials and a choice among the 6 smallest candidates.
 writes runs/macelim_L<Lmax>_<perm>_s<seed>.json: the irreducible factors of Bad (strings) and T."""
 import sys, json, time, random
 sys.path.insert(0, 'swarm/M75')
@@ -46,10 +47,12 @@ def run(Lmax, perm='321', seed=0, verbose=True):
     ucols = [k for k in order if not any(k[0])]
     ucols = [ucols[int(ch) - 1] for ch in perm]
     t0 = time.time(); ech = []; pivs = []
-    for col in list(reversed(hi)) + ucols:
+    hio = list(reversed(hi))
+    if seed >= 10: rnd.shuffle(hio)                    # seed >= 10: random order of the higher monomials, random pivot rows
+    for col in hio + ucols:
         cand = sorted((len(r[col]), r[col].total_degree(), i) for i, r in enumerate(rows) if col in r)
         if not cand: continue
-        _, _, i = cand[0] if seed == 0 else rnd.choice(cand[:3])
+        _, _, i = cand[0] if seed == 0 else rnd.choice(cand[:3] if seed < 10 else cand[:6])
         prow = rows.pop(i); piv = prow[col]
         ech.append((col, prow)); pivs.append((name(col), piv))
         new = []
