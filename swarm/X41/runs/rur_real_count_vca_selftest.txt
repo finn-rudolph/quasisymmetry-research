@@ -1,0 +1,1 @@
+SELFTEST_PASS unit_interval_VCA positive_negative_Mobius four_polynomials

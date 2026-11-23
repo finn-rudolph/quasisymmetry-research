@@ -1,0 +1,4 @@
+// ** redefining bigNum (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column2.sing:2
+// ** redefining bigDen (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column2.sing:2
+// ** redefining bigCoeff (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column2.sing:2
+NORM_REVERSE_COLUMN_2_COMPLETE FAULT_REJECTED

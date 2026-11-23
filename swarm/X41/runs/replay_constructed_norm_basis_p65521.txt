@@ -1,0 +1,206 @@
+NORM_BASIS_FORWARD_AND_ALL820_PAIRS_COMPLETE
+// ** redefining bigNum (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column1.sing:2
+// ** redefining bigDen (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column1.sing:2
+// ** redefining bigCoeff (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column1.sing:2
+NORM_REVERSE_COLUMN_1_COMPLETE FAULT_REJECTED
+REPLAY_COLUMN 1 PASS SECONDS 0.30158358700282406 RSS 27392
+// ** redefining bigNum (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column2.sing:2
+// ** redefining bigDen (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column2.sing:2
+// ** redefining bigCoeff (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column2.sing:2
+NORM_REVERSE_COLUMN_2_COMPLETE FAULT_REJECTED
+REPLAY_COLUMN 2 PASS SECONDS 0.30163150500447955 RSS 27256
+// ** redefining bigNum (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column3.sing:2
+// ** redefining bigDen (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column3.sing:2
+// ** redefining bigCoeff (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column3.sing:2
+NORM_REVERSE_COLUMN_3_COMPLETE FAULT_REJECTED
+REPLAY_COLUMN 3 PASS SECONDS 0.3016294859990012 RSS 27420
+// ** redefining bigNum (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column4.sing:2
+// ** redefining bigDen (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column4.sing:2
+// ** redefining bigCoeff (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column4.sing:2
+NORM_REVERSE_COLUMN_4_COMPLETE FAULT_REJECTED
+REPLAY_COLUMN 4 PASS SECONDS 0.30175277299713343 RSS 27420
+// ** redefining bigNum (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column5.sing:2
+// ** redefining bigDen (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column5.sing:2
+// ** redefining bigCoeff (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column5.sing:2
+NORM_REVERSE_COLUMN_5_COMPLETE FAULT_REJECTED
+REPLAY_COLUMN 5 PASS SECONDS 0.30149060300027486 RSS 27400
+// ** redefining bigNum (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column6.sing:2
+// ** redefining bigDen (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column6.sing:2
+// ** redefining bigCoeff (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column6.sing:2
+NORM_REVERSE_COLUMN_6_COMPLETE FAULT_REJECTED
+REPLAY_COLUMN 6 PASS SECONDS 0.30170889700821135 RSS 27348
+// ** redefining bigNum (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column7.sing:2
+// ** redefining bigDen (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column7.sing:2
+// ** redefining bigCoeff (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column7.sing:2
+NORM_REVERSE_COLUMN_7_COMPLETE FAULT_REJECTED
+REPLAY_COLUMN 7 PASS SECONDS 0.30154631500772666 RSS 27396
+// ** redefining bigNum (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column8.sing:2
+// ** redefining bigDen (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column8.sing:2
+// ** redefining bigCoeff (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column8.sing:2
+NORM_REVERSE_COLUMN_8_COMPLETE FAULT_REJECTED
+REPLAY_COLUMN 8 PASS SECONDS 0.3040489640115993 RSS 27388
+// ** redefining bigNum (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column9.sing:2
+// ** redefining bigDen (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column9.sing:2
+// ** redefining bigCoeff (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column9.sing:2
+NORM_REVERSE_COLUMN_9_COMPLETE FAULT_REJECTED
+REPLAY_COLUMN 9 PASS SECONDS 0.3016892879968509 RSS 27268
+// ** redefining bigNum (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column10.sing:2
+// ** redefining bigDen (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column10.sing:2
+// ** redefining bigCoeff (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column10.sing:2
+NORM_REVERSE_COLUMN_10_COMPLETE FAULT_REJECTED
+REPLAY_COLUMN 10 PASS SECONDS 0.30173314100829884 RSS 27400
+// ** redefining bigNum (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column11.sing:2
+// ** redefining bigDen (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column11.sing:2
+// ** redefining bigCoeff (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column11.sing:2
+NORM_REVERSE_COLUMN_11_COMPLETE FAULT_REJECTED
+REPLAY_COLUMN 11 PASS SECONDS 0.30163443500350695 RSS 27412
+// ** redefining bigNum (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column12.sing:2
+// ** redefining bigDen (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column12.sing:2
+// ** redefining bigCoeff (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column12.sing:2
+NORM_REVERSE_COLUMN_12_COMPLETE FAULT_REJECTED
+REPLAY_COLUMN 12 PASS SECONDS 0.3016471600130899 RSS 27396
+// ** redefining bigNum (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column13.sing:2
+// ** redefining bigDen (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column13.sing:2
+// ** redefining bigCoeff (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column13.sing:2
+NORM_REVERSE_COLUMN_13_COMPLETE FAULT_REJECTED
+REPLAY_COLUMN 13 PASS SECONDS 0.3016975909995381 RSS 27420
+// ** redefining bigNum (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column14.sing:2
+// ** redefining bigDen (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column14.sing:2
+// ** redefining bigCoeff (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column14.sing:2
+NORM_REVERSE_COLUMN_14_COMPLETE FAULT_REJECTED
+REPLAY_COLUMN 14 PASS SECONDS 0.3016666100011207 RSS 27180
+// ** redefining bigNum (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column15.sing:2
+// ** redefining bigDen (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column15.sing:2
+// ** redefining bigCoeff (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column15.sing:2
+NORM_REVERSE_COLUMN_15_COMPLETE FAULT_REJECTED
+REPLAY_COLUMN 15 PASS SECONDS 0.30164335800509434 RSS 27244
+// ** redefining bigNum (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column16.sing:2
+// ** redefining bigDen (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column16.sing:2
+// ** redefining bigCoeff (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column16.sing:2
+NORM_REVERSE_COLUMN_16_COMPLETE FAULT_REJECTED
+REPLAY_COLUMN 16 PASS SECONDS 0.3016520609962754 RSS 27112
+// ** redefining bigNum (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column17.sing:2
+// ** redefining bigDen (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column17.sing:2
+// ** redefining bigCoeff (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column17.sing:2
+NORM_REVERSE_COLUMN_17_COMPLETE FAULT_REJECTED
+REPLAY_COLUMN 17 PASS SECONDS 0.3017070970090572 RSS 27440
+// ** redefining bigNum (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column18.sing:2
+// ** redefining bigDen (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column18.sing:2
+// ** redefining bigCoeff (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column18.sing:2
+NORM_REVERSE_COLUMN_18_COMPLETE FAULT_REJECTED
+REPLAY_COLUMN 18 PASS SECONDS 0.3017004800058203 RSS 27224
+// ** redefining bigNum (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column19.sing:2
+// ** redefining bigDen (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column19.sing:2
+// ** redefining bigCoeff (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column19.sing:2
+NORM_REVERSE_COLUMN_19_COMPLETE FAULT_REJECTED
+REPLAY_COLUMN 19 PASS SECONDS 0.30154375299753156 RSS 27428
+// ** redefining bigNum (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column20.sing:2
+// ** redefining bigDen (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column20.sing:2
+// ** redefining bigCoeff (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column20.sing:2
+NORM_REVERSE_COLUMN_20_COMPLETE FAULT_REJECTED
+REPLAY_COLUMN 20 PASS SECONDS 0.30169536799076013 RSS 27300
+// ** redefining bigNum (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column21.sing:2
+// ** redefining bigDen (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column21.sing:2
+// ** redefining bigCoeff (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column21.sing:2
+NORM_REVERSE_COLUMN_21_COMPLETE FAULT_REJECTED
+REPLAY_COLUMN 21 PASS SECONDS 0.30169571199803613 RSS 27336
+// ** redefining bigNum (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column22.sing:2
+// ** redefining bigDen (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column22.sing:2
+// ** redefining bigCoeff (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column22.sing:2
+NORM_REVERSE_COLUMN_22_COMPLETE FAULT_REJECTED
+REPLAY_COLUMN 22 PASS SECONDS 0.3017727120022755 RSS 27396
+// ** redefining bigNum (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column23.sing:2
+// ** redefining bigDen (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column23.sing:2
+// ** redefining bigCoeff (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column23.sing:2
+NORM_REVERSE_COLUMN_23_COMPLETE FAULT_REJECTED
+REPLAY_COLUMN 23 PASS SECONDS 0.3018818790005753 RSS 27260
+// ** redefining bigNum (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column24.sing:2
+// ** redefining bigDen (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column24.sing:2
+// ** redefining bigCoeff (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column24.sing:2
+NORM_REVERSE_COLUMN_24_COMPLETE FAULT_REJECTED
+REPLAY_COLUMN 24 PASS SECONDS 0.3015877790021477 RSS 27092
+// ** redefining bigNum (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column25.sing:2
+// ** redefining bigDen (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column25.sing:2
+// ** redefining bigCoeff (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column25.sing:2
+NORM_REVERSE_COLUMN_25_COMPLETE FAULT_REJECTED
+REPLAY_COLUMN 25 PASS SECONDS 0.30164821600192226 RSS 27260
+// ** redefining bigNum (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column26.sing:2
+// ** redefining bigDen (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column26.sing:2
+// ** redefining bigCoeff (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column26.sing:2
+NORM_REVERSE_COLUMN_26_COMPLETE FAULT_REJECTED
+REPLAY_COLUMN 26 PASS SECONDS 0.3017152230022475 RSS 27256
+// ** redefining bigNum (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column27.sing:2
+// ** redefining bigDen (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column27.sing:2
+// ** redefining bigCoeff (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column27.sing:2
+NORM_REVERSE_COLUMN_27_COMPLETE FAULT_REJECTED
+REPLAY_COLUMN 27 PASS SECONDS 0.3016350710095139 RSS 27424
+// ** redefining bigNum (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column28.sing:2
+// ** redefining bigDen (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column28.sing:2
+// ** redefining bigCoeff (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column28.sing:2
+NORM_REVERSE_COLUMN_28_COMPLETE FAULT_REJECTED
+REPLAY_COLUMN 28 PASS SECONDS 0.30162382099661045 RSS 27388
+// ** redefining bigNum (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column29.sing:2
+// ** redefining bigDen (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column29.sing:2
+// ** redefining bigCoeff (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column29.sing:2
+NORM_REVERSE_COLUMN_29_COMPLETE FAULT_REJECTED
+REPLAY_COLUMN 29 PASS SECONDS 0.3015944060025504 RSS 27240
+// ** redefining bigNum (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column30.sing:2
+// ** redefining bigDen (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column30.sing:2
+// ** redefining bigCoeff (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column30.sing:2
+NORM_REVERSE_COLUMN_30_COMPLETE FAULT_REJECTED
+REPLAY_COLUMN 30 PASS SECONDS 0.3016698410065146 RSS 27128
+// ** redefining bigNum (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column31.sing:2
+// ** redefining bigDen (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column31.sing:2
+// ** redefining bigCoeff (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column31.sing:2
+NORM_REVERSE_COLUMN_31_COMPLETE FAULT_REJECTED
+REPLAY_COLUMN 31 PASS SECONDS 0.3016339559981134 RSS 27392
+// ** redefining bigNum (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column32.sing:2
+// ** redefining bigDen (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column32.sing:2
+// ** redefining bigCoeff (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column32.sing:2
+NORM_REVERSE_COLUMN_32_COMPLETE FAULT_REJECTED
+REPLAY_COLUMN 32 PASS SECONDS 0.3017563320026966 RSS 27396
+// ** redefining bigNum (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column33.sing:2
+// ** redefining bigDen (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column33.sing:2
+// ** redefining bigCoeff (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column33.sing:2
+NORM_REVERSE_COLUMN_33_COMPLETE FAULT_REJECTED
+REPLAY_COLUMN 33 PASS SECONDS 0.3017792860046029 RSS 27316
+// ** redefining bigNum (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column34.sing:2
+// ** redefining bigDen (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column34.sing:2
+// ** redefining bigCoeff (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column34.sing:2
+NORM_REVERSE_COLUMN_34_COMPLETE FAULT_REJECTED
+REPLAY_COLUMN 34 PASS SECONDS 0.30176238500280306 RSS 27256
+// ** redefining bigNum (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column35.sing:2
+// ** redefining bigDen (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column35.sing:2
+// ** redefining bigCoeff (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column35.sing:2
+NORM_REVERSE_COLUMN_35_COMPLETE FAULT_REJECTED
+REPLAY_COLUMN 35 PASS SECONDS 0.3015355410025222 RSS 27244
+// ** redefining bigNum (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column36.sing:2
+// ** redefining bigDen (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column36.sing:2
+// ** redefining bigCoeff (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column36.sing:2
+NORM_REVERSE_COLUMN_36_COMPLETE FAULT_REJECTED
+REPLAY_COLUMN 36 PASS SECONDS 0.3015933199931169 RSS 27400
+// ** redefining bigNum (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column37.sing:2
+// ** redefining bigDen (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column37.sing:2
+// ** redefining bigCoeff (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column37.sing:2
+NORM_REVERSE_COLUMN_37_COMPLETE FAULT_REJECTED
+REPLAY_COLUMN 37 PASS SECONDS 0.30159740800445434 RSS 27268
+// ** redefining bigNum (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column38.sing:2
+// ** redefining bigDen (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column38.sing:2
+// ** redefining bigCoeff (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column38.sing:2
+NORM_REVERSE_COLUMN_38_COMPLETE FAULT_REJECTED
+REPLAY_COLUMN 38 PASS SECONDS 0.30182704600156285 RSS 27056
+// ** redefining bigNum (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column39.sing:2
+// ** redefining bigDen (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column39.sing:2
+// ** redefining bigCoeff (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column39.sing:2
+NORM_REVERSE_COLUMN_39_COMPLETE FAULT_REJECTED
+REPLAY_COLUMN 39 PASS SECONDS 0.3017372860049363 RSS 27132
+// ** redefining bigNum (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column40.sing:2
+// ** redefining bigDen (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column40.sing:2
+// ** redefining bigCoeff (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column40.sing:2
+NORM_REVERSE_COLUMN_40_COMPLETE FAULT_REJECTED
+REPLAY_COLUMN 40 PASS SECONDS 0.30161949900502805 RSS 27240
+// ** redefining bigNum (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column41.sing:2
+// ** redefining bigDen (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column41.sing:2
+// ** redefining bigCoeff (number bigNum,bigDen,bigCoeff;) swarm/X41/runs/replay_constructed_norm_basis_p65521_column41.sing:2
+NORM_REVERSE_COLUMN_41_COMPLETE FAULT_REJECTED
+REPLAY_COLUMN 41 PASS SECONDS 0.30171866599994246 RSS 27248

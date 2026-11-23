@@ -1,2 +1,31 @@
 INPUT_DEGREES [125, 129, 129, 129, 129, 128, 129, 129, 129, 129]
 PROGRESS {'elapsed': 15.002131223678589, 'rss_kb': 203136, 'peak_rss_kb': 203136}
+PROGRESS {'elapsed': 30.046695709228516, 'rss_kb': 301956, 'peak_rss_kb': 301956}
+PROGRESS {'elapsed': 45.09173583984375, 'rss_kb': 390064, 'peak_rss_kb': 390064}
+PROGRESS {'elapsed': 60.136162519454956, 'rss_kb': 464184, 'peak_rss_kb': 464184}
+PROGRESS {'elapsed': 75.18170928955078, 'rss_kb': 534492, 'peak_rss_kb': 534492}
+PROGRESS {'elapsed': 90.22667813301086, 'rss_kb': 599404, 'peak_rss_kb': 599404}
+PROGRESS {'elapsed': 105.27266478538513, 'rss_kb': 660012, 'peak_rss_kb': 660012}
+PROGRESS {'elapsed': 120.32075834274292, 'rss_kb': 724164, 'peak_rss_kb': 724164}
+PROGRESS {'elapsed': 135.3687288761139, 'rss_kb': 795200, 'peak_rss_kb': 795200}
+PROGRESS {'elapsed': 150.41577100753784, 'rss_kb': 859996, 'peak_rss_kb': 859996}
+PROGRESS {'elapsed': 165.46136212348938, 'rss_kb': 926936, 'peak_rss_kb': 926936}
+PROGRESS {'elapsed': 180.50661277770996, 'rss_kb': 990624, 'peak_rss_kb': 990624}
+PROGRESS {'elapsed': 195.55179381370544, 'rss_kb': 1043028, 'peak_rss_kb': 1043028}
+PROGRESS {'elapsed': 210.59680914878845, 'rss_kb': 1108616, 'peak_rss_kb': 1108616}
+PROGRESS {'elapsed': 225.64304447174072, 'rss_kb': 1169764, 'peak_rss_kb': 1169764}
+PROGRESS {'elapsed': 240.69062685966492, 'rss_kb': 1215896, 'peak_rss_kb': 1215896}
+PROGRESS {'elapsed': 255.73620128631592, 'rss_kb': 1286768, 'peak_rss_kb': 1286768}
+PROGRESS {'elapsed': 270.78099489212036, 'rss_kb': 1356928, 'peak_rss_kb': 1356928}
+PROGRESS {'elapsed': 285.82976627349854, 'rss_kb': 1399072, 'peak_rss_kb': 1399072}
+PROGRESS {'elapsed': 300.8796992301941, 'rss_kb': 1470228, 'peak_rss_kb': 1470228}
+PROGRESS {'elapsed': 315.9271261692047, 'rss_kb': 1520704, 'peak_rss_kb': 1520704}
+PROGRESS {'elapsed': 330.97570848464966, 'rss_kb': 1584076, 'peak_rss_kb': 1584076}
+PROGRESS {'elapsed': 346.0252389907837, 'rss_kb': 1642396, 'peak_rss_kb': 1642396}
+PROGRESS {'elapsed': 361.0724904537201, 'rss_kb': 1703116, 'peak_rss_kb': 1703116}
+PROGRESS {'elapsed': 376.11768102645874, 'rss_kb': 1767356, 'peak_rss_kb': 1767356}
+PROGRESS {'elapsed': 391.1642053127289, 'rss_kb': 1822940, 'peak_rss_kb': 1822940}
+PROGRESS {'elapsed': 406.2112355232239, 'rss_kb': 1871844, 'peak_rss_kb': 1871844}
+PROGRESS {'elapsed': 421.25739669799805, 'rss_kb': 59348, 'peak_rss_kb': 1909440}
+PROGRESS {'elapsed': 436.2935311794281, 'rss_kb': 59156, 'peak_rss_kb': 1909440}
+PASS: exact source↔basis equality, all820 S-pairs, quotient length828, planted error rejected seconds 445.119 peak 1909440

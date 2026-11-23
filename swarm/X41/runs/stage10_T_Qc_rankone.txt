@@ -1,0 +1,2 @@
+FACTOR 0 degree 19 affine True infinity False seconds 1.523
+DONE 1.525

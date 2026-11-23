@@ -7,6 +7,7 @@ are checked. The monitored200MB boundary is scheduling only, never a result.
 import argparse,json,time,subprocess,hashlib,gzip,os
 from pathlib import Path
 from qslib.msolve import parse_input,parse_answer
+from singular_log_audit import fatal_messages
 H=Path(__file__).resolve().parent;ap=argparse.ArgumentParser();ap.add_argument('--prime',type=int,default=65521);ap.add_argument('--rss-limit-kb',type=int,default=200000);args=ap.parse_args();p=args.prime;start=time.time()
 inp=H/'cluster/inputs'/f'constructed_norm_plane_p{p}.ms';answer=H/'runs'/f'constructed_norm_plane_p{p}.basis.txt'
 raw=parse_input(inp.read_text());ans=parse_answer(answer.read_text(),mode='g2');assert raw.report.ok and raw.char==p and raw.variables==('r','z') and ans.ok and ans.char==p and ans.variables==('r','z')
@@ -41,7 +42,8 @@ with log.open('w') as fh:
 out={'updated':stamp,'prime':p,'source_hashes':{q.name:hashlib.sha256(q.read_bytes()).hexdigest() for q in [inp,answer]},'seconds':time.time()-start,'peak_child_rss_kb':peak,
  'source_rows':10,'returned_basis_rows':41,'script':script.name,'log':log.name,'rss_limit_kb':args.rss_limit_kb,'status':'DEFERRED: monitored memory scheduling boundary, no mathematical conclusion' if limited else 'FINISHED'}
 if not limited:
-    txt=log.read_text();assert child.returncode==0 and 'CERTIFICATE_COMPLETE' in txt and not any(s.lstrip().startswith(('?','// **','// ?')) for s in txt.splitlines()),'Singular diagnostic; inspect retained log'
+    txt=log.read_text();assert child.returncode==0 and 'CERTIFICATE_COMPLETE' in txt and not fatal_messages(txt) and not any(s.lstrip().startswith('// **') for s in txt.splitlines()),'Singular diagnostic; inspect retained log'
+    out['fatal_log_audit']={'passed':True,'fatal_messages':[]}
     out['status']='PASS: exact source↔basis equality, all820 S-pairs, quotient length828, planted error rejected';out['certificate_columns']=[]
     for j in range(1,42):
         path=Path(str(base)+'_column'+str(j)+'.singcert');data=path.read_bytes();digest=hashlib.sha256(data).hexdigest();parts=[]

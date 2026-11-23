@@ -1,0 +1,1 @@
+FATAL_LOG_AUDIT_PASS PASS: exact source↔basis equality, all820 S-pairs, quotient length828, planted error rejected 445.11936807632446 1909440 41

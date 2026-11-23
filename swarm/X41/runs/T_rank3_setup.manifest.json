@@ -1,0 +1,15 @@
+{
+  "updated": "2026-11-22 23:34 by X41 (Codex)",
+  "format": "concatenated gzip JSON parts",
+  "parts": [
+    {
+      "file": "T_rank3_setup.part000",
+      "bytes": 612065,
+      "sha256": "4da64a791b3111e2f181dbf53b1c2b94260f3f18be2c31a3a028333cc08346a9"
+    }
+  ],
+  "raw_sha256": "4dfb2f7a61339e525a8b49aaa5acdbc78ac9f65b10d62d9c5c9a9c133572cce6",
+  "compressed_sha256": "4da64a791b3111e2f181dbf53b1c2b94260f3f18be2c31a3a028333cc08346a9",
+  "raw_bytes": 1421182,
+  "compressed_bytes": 612065
+}

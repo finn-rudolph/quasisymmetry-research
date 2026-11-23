@@ -1,0 +1,47 @@
+// Last updated 2026-11-22 23:35 by X41 (Codex)
+execute(read("swarm/X41/runs/replay_constructed_norm_basis_p65521.source.sing"));
+if(size(reduce(Source,G))!=0){ERROR("SOURCE_NOT_IN_RETURNED_BASIS");}
+int i;int j;int k;intvec ei;intvec ej;poly lm;poly sp;int count=0;
+if(lead(G[1])!=r^8*z^32){ERROR("ACTUAL_LEADING_MONOMIAL");}
+if(lead(G[2])!=r^9*z^31){ERROR("ACTUAL_LEADING_MONOMIAL");}
+if(lead(G[3])!=r^10*z^30){ERROR("ACTUAL_LEADING_MONOMIAL");}
+if(lead(G[4])!=r^11*z^29){ERROR("ACTUAL_LEADING_MONOMIAL");}
+if(lead(G[5])!=r^12*z^28){ERROR("ACTUAL_LEADING_MONOMIAL");}
+if(lead(G[6])!=r^13*z^27){ERROR("ACTUAL_LEADING_MONOMIAL");}
+if(lead(G[7])!=r^14*z^26){ERROR("ACTUAL_LEADING_MONOMIAL");}
+if(lead(G[8])!=r^15*z^25){ERROR("ACTUAL_LEADING_MONOMIAL");}
+if(lead(G[9])!=r^16*z^24){ERROR("ACTUAL_LEADING_MONOMIAL");}
+if(lead(G[10])!=r^17*z^23){ERROR("ACTUAL_LEADING_MONOMIAL");}
+if(lead(G[11])!=r^18*z^22){ERROR("ACTUAL_LEADING_MONOMIAL");}
+if(lead(G[12])!=r^19*z^21){ERROR("ACTUAL_LEADING_MONOMIAL");}
+if(lead(G[13])!=r^20*z^20){ERROR("ACTUAL_LEADING_MONOMIAL");}
+if(lead(G[14])!=r^21*z^19){ERROR("ACTUAL_LEADING_MONOMIAL");}
+if(lead(G[15])!=r^22*z^18){ERROR("ACTUAL_LEADING_MONOMIAL");}
+if(lead(G[16])!=r^23*z^17){ERROR("ACTUAL_LEADING_MONOMIAL");}
+if(lead(G[17])!=r^24*z^16){ERROR("ACTUAL_LEADING_MONOMIAL");}
+if(lead(G[18])!=r^25*z^15){ERROR("ACTUAL_LEADING_MONOMIAL");}
+if(lead(G[19])!=r^26*z^14){ERROR("ACTUAL_LEADING_MONOMIAL");}
+if(lead(G[20])!=r^27*z^13){ERROR("ACTUAL_LEADING_MONOMIAL");}
+if(lead(G[21])!=r^28*z^12){ERROR("ACTUAL_LEADING_MONOMIAL");}
+if(lead(G[22])!=r^29*z^11){ERROR("ACTUAL_LEADING_MONOMIAL");}
+if(lead(G[23])!=r^30*z^10){ERROR("ACTUAL_LEADING_MONOMIAL");}
+if(lead(G[24])!=r^31*z^9){ERROR("ACTUAL_LEADING_MONOMIAL");}
+if(lead(G[25])!=r^32*z^8){ERROR("ACTUAL_LEADING_MONOMIAL");}
+if(lead(G[26])!=r^33*z^7){ERROR("ACTUAL_LEADING_MONOMIAL");}
+if(lead(G[27])!=r^34*z^6){ERROR("ACTUAL_LEADING_MONOMIAL");}
+if(lead(G[28])!=r^35*z^5){ERROR("ACTUAL_LEADING_MONOMIAL");}
+if(lead(G[29])!=r^36*z^4){ERROR("ACTUAL_LEADING_MONOMIAL");}
+if(lead(G[30])!=r^37*z^3){ERROR("ACTUAL_LEADING_MONOMIAL");}
+if(lead(G[31])!=r^38*z^2){ERROR("ACTUAL_LEADING_MONOMIAL");}
+if(lead(G[32])!=r^39*z^1){ERROR("ACTUAL_LEADING_MONOMIAL");}
+if(lead(G[33])!=r^40*z^0){ERROR("ACTUAL_LEADING_MONOMIAL");}
+if(lead(G[34])!=r^0*z^41){ERROR("ACTUAL_LEADING_MONOMIAL");}
+if(lead(G[35])!=r^1*z^40){ERROR("ACTUAL_LEADING_MONOMIAL");}
+if(lead(G[36])!=r^2*z^39){ERROR("ACTUAL_LEADING_MONOMIAL");}
+if(lead(G[37])!=r^3*z^38){ERROR("ACTUAL_LEADING_MONOMIAL");}
+if(lead(G[38])!=r^4*z^37){ERROR("ACTUAL_LEADING_MONOMIAL");}
+if(lead(G[39])!=r^5*z^36){ERROR("ACTUAL_LEADING_MONOMIAL");}
+if(lead(G[40])!=r^6*z^35){ERROR("ACTUAL_LEADING_MONOMIAL");}
+if(lead(G[41])!=r^7*z^34){ERROR("ACTUAL_LEADING_MONOMIAL");}
+for(i=1;i<=41;i++){for(j=i+1;j<=41;j++){ei=leadexp(G[i]);ej=leadexp(G[j]);lm=1;for(k=1;k<=2;k++){if(ei[k]>ej[k]){lm=lm*var(k)^ei[k];}else{lm=lm*var(k)^ej[k];}}sp=(lm/lead(G[i]))*G[i]-(lm/lead(G[j]))*G[j];if(reduce(sp,G)!=0){ERROR("ACTUAL_BUCHBERGER_PAIR_FAILED");}count++;}}
+if(count!=820 || dim(G)!=0 || vdim(G)!=828){ERROR("WHOLE_RETURNED_DIMENSION");}print("NORM_BASIS_FORWARD_AND_ALL820_PAIRS_COMPLETE");quit;

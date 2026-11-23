@@ -1,0 +1,1 @@
+PASS three nonvertical curve models, degree-preserving z leading coefficients, and full finite/proper fibre gates; seconds 3.211

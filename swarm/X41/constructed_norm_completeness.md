@@ -1,14 +1,15 @@
-Last updated 2026-11-22 23:24 by X41 (Codex), moving-family assistant
+Last updated 2026-11-22 23:38 by X41 (Codex), moving-family assistant
 
 # Completeness mechanism for the constructed1,612 parameter pairs
 
 Evidence: all exact norm identities, Newton faces, boundary jets and the
 finite-O/count argument have passed independent replay and mathematical review
-(`constructed_norm_audit.md`, `constructed_completeness_audit.md`). Both modular
-solves return length828. The sole remaining verification gate is reverse
-membership of the modular returned basis, which is in progress. The conclusion
-is conditional on that source-equality gate, not yet an audited total-count
-theorem. It concerns the constructed family only.
+(`constructed_norm_audit.md`, `constructed_completeness_audit.md`). The complete
+modular source828 certificate also passed a fresh independent replay: all41
+reverse source identities, all820 S-pairs, native staircase count and direct
+reduction of the exact primitive input. Thus the count below is independently
+checked. It concerns the constructed family only, not all nonzero-offset
+branches of the full normalized incidence.
 
 Let P_0,...,P_9 in Z[r,z] be the explicit primitive norm equations of
 `constructed_norm_equations.md`. Put p=65521, O=Z_(p), and
@@ -102,8 +103,8 @@ It remains to include possible p-torsion. Let T be the kernel of B -> A.
 Since B is Noetherian, T is a finitely generated B-ideal; all its generators
 are killed by powers of p, so one common power p^N kills T.
 
-The ENTIRE special fibre B/pB has finite dimension828, once the modular source
-equality certificate is independently verified. Then B/p^N B is finite over O:
+The ENTIRE special fibre B/pB has independently verified dimension828.
+Then B/p^N B is finite over O:
 each quotient p^i B/p^(i+1)B is a quotient of B/pB. The finitely generated
 B/p^N B-module T is therefore finite over O. The exact sequence
 
@@ -115,10 +116,12 @@ torsion; generic finiteness alone would not have sufficed.
 The two completed exact-arithmetic modular solves are recorded in
 `runs/constructed_norm_plane_p65521.json` and
 `runs/constructed_norm_plane_p65519.json`. Both returned41 basis elements and
-length828 in about11.3seconds, with175MB child RSS. Their basis checks must
-prove BOTH ideal inclusions, rather than only that the original equations
-vanish in the returned quotient. The structural assistant is preparing that
-independent certificate.
+length828 in about11.3seconds, with175MB child RSS. The completed certificate
+proves BOTH ideal inclusions, rather than only that the original equations
+vanish in the returned quotient. Its primary manifest is
+`runs/check_constructed_norm_basis_p65521.json`, with41 compressed lift
+columns. A fresh independent replay checks those identities, every S-pair,
+the exact source reduction and the staircase dimension.
 
 ## 4. A certified lower bound22 for the generic boundary length
 
@@ -173,7 +176,6 @@ additional constructed parameter points or parameter multiplicity.
 
 For each z!=0 there are exactly two distinct choices h with h^2*z=1, followed
 by g=r*h. Consequently the constructed stage11 failure set has exactly1,612
-distinct parameter pairs over Qbar, once the verification gates stated at the
-start are complete. This does NOT assert that full normalized Gamma11 has
+distinct parameter pairs over Qbar. This does NOT assert that full normalized Gamma11 has
 exactly1,612 pairs; the nonzero-offset branches remain separate finite sets
 whose actual locations are still being investigated.

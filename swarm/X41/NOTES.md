@@ -1,6 +1,13 @@
-Last updated 2026-11-22 23:28 by X41 (Codex)
+Last updated 2026-11-22 23:39 by X41 (Codex)
 
 Status: RESUMED by explicit user/orchestrator instruction. Turn1 report archived as result_turn1.md; the active target is all-parameter Sigma10 and Gamma11.
+
+## 2026-11-22 23:39: constructed Gamma11 completely located and counted
+
+- The final828 whole-source modular certificate PASSED:41 explicit source-combination columns, both ideal inclusions, all820 S-pairs and native staircase. Main445s/1.91GB; fresh independent no-GB replay40s/27.5MB also PASS, including literal reduction of allten exact norm equations and planted errors. Together with the independently checked finite-O/valuation/boundary proofs, the constructed locus has EXACTLY806 sign-orbits/1612 distinct parameter pairs, all given by the exact irreducible degree806 RUR. No extra constructed points or parameter multiplicities remain.
+- Independent native-Python continued-fraction isolation gives34 positive and38 negative t roots, matching primary FLINT VCA; therefore EXACTLY68 real constructed pairs. Rigorous1024-bit Arb isolation of all806 roots also completed78s/46MB and classifies19 positive roots with H=h/g<1/4,15 outside:38 elliptic real pairs,30 nonelliptic, pending independent ellipticity replay. All these backgrounds are locally nonlinearly rigid for every finitea8 by the previously checked Galois/quadratic proof.
+- Main828 session8960 and rootArb session81812 are CLOSED. Heavy slot now explicitly assigned moving_family to checkpoint-resumed T forced-scalar rank3 algebra withSW_MEM_GB6/SW_TIMEOUT10800; prior auxiliary242MB interruption is only a scheduling event. Structure continues exceptional stage10 parameter classification; Qc320 affine closed fibre is empty but original-degree infinity is nonempty, so no improper lifting conclusion is drawn. q=T=0 exactnumberfield GB is nine/zerooffset, but its transformation check hit auxiliary200MB and remains pending.
+- New clusterOUT: regular constructed plane overQ completed10752s and returned56 elimination polynomials; giant answer571MBgzip is outsidegit and not needed for our smaller exact RUR/count proof. T actualnorm4 completed1053s/1.09GB,88203terms, degree(r,z)442,323, retained13boundedparts. rank_cover9 resultant completed2.7s withT^3 factor andA24 residual. Actual T plane, full module and recoveryRUR jobs now SUB23:25; assistants notified. FullGamma actual noncandidate points and all stage10 exceptional fibres remain open; noresult.md.
 
 ## 2026-11-22 23:28: exact rational1612-point orbit and nonlinear rigidity; next main slot
 

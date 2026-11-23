@@ -1,0 +1,23 @@
+// Last updated 2026-11-22 23:39 by X41 (Codex)
+<"/home/d92/Code/mhd/swarm/X41/runs/T_rank3_force_core.out";
+short=0;
+number normQ=NQ/Lambda^5;
+poly n0=MQ[2,2]*MQ[3,3]-MQ[2,3]*MQ[3,2];
+print("ADJUGATE_ENTRY0_READY");
+poly n1=MQ[2,3]*MQ[3,1]-MQ[2,1]*MQ[3,3];
+print("ADJUGATE_ENTRY1_READY");
+poly n2=MQ[2,1]*MQ[3,2]-MQ[2,2]*MQ[3,1];
+print("ADJUGATE_ENTRY2_READY");
+poly invQ=(n0+b*n1+b^2*n2)/normQ;
+if(reduce(Qpoly*invQ-1,BP)!=0){ERROR("Q_INVERSE_FAILURE");}
+print("Q_INVERSE_CHECKED");
+write("/home/d92/Code/mhd/swarm/X41/runs/T_rank3_forced.out","// Last updated 2026-11-22 23:39 by X41 (Codex)");
+write("/home/d92/Code/mhd/swarm/X41/runs/T_rank3_forced.out","poly invQ="+string(invQ)+";");
+poly delta=reduce(-reduce(LL,BP)*invQ,BP);
+if(reduce(Qpoly*delta+LL,BP)!=0){ERROR("SCALAR_FAILURE");}
+write("/home/d92/Code/mhd/swarm/X41/runs/T_rank3_forced.out","poly delta="+string(delta)+";");
+print("SCALAR_CHECKED_AND_SAVED");
+poly offsetU=reduce(delta*Pi[1],BP);write("/home/d92/Code/mhd/swarm/X41/runs/T_rank3_forced.out","poly offsetU="+string(offsetU)+";");print("OFFSET_U_SAVED");
+poly offsetV=reduce(delta*Pi[2],BP);write("/home/d92/Code/mhd/swarm/X41/runs/T_rank3_forced.out","poly offsetV="+string(offsetV)+";");print("OFFSET_V_SAVED");
+poly offsetW=reduce(delta*Pi[3],BP);write("/home/d92/Code/mhd/swarm/X41/runs/T_rank3_forced.out","poly offsetW="+string(offsetW)+";");print("OFFSET_W_SAVED");
+print("PASS exact forced scalar and allthreeoffsets");quit;

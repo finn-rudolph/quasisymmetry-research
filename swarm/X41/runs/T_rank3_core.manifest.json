@@ -1,0 +1,20 @@
+{
+  "updated": "2026-11-22 23:34 by X41 (Codex)",
+  "format": "concatenated gzip JSON parts",
+  "parts": [
+    {
+      "file": "T_rank3_core.part000",
+      "bytes": 1200000,
+      "sha256": "de615330768ee841fe424dca666e8ce295dab18ace83b86c54e0458845f82b93"
+    },
+    {
+      "file": "T_rank3_core.part001",
+      "bytes": 102360,
+      "sha256": "6317f055563ee0b87b4ed3b3e7b7d16ca2e79f8801e9b087d7601e9d079071e5"
+    }
+  ],
+  "raw_sha256": "a4958fc0346402fb907c0fec2e797fb3bc03dfd4ade086725012eea43ac2243e",
+  "compressed_sha256": "f276033f85d07eb4d1b115c7ae8cdd66c7aaa2cd024d6159e6c7792da07c9525",
+  "raw_bytes": 2930597,
+  "compressed_bytes": 1302360
+}

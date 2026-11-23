@@ -1,0 +1,1 @@
+SETUP False seconds 61.314 child_rss_kb 241572 reason light RSS scheduling scope artifacts {'T_rank3_core.singcert': 2930441, 'T_rank3_setup.sing': 1436331}
