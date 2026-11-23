@@ -1,0 +1,35 @@
+RES g_m16 0 1 degrees (9, 0, 10) common (9, 0, 10) terms 63 seconds 0.313
+RES g_m16 0 6 degrees (9, 0, 10) common (9, 0, 10) terms 63 seconds 0.313
+RES g_m16 0 2 degrees (9, 0, 10) common (9, 0, 10) terms 63 seconds 0.314
+RES g_m16 0 3 degrees (9, 0, 10) common (9, 0, 10) terms 63 seconds 0.315
+RES g_m16 0 5 degrees (9, 0, 10) common (9, 0, 10) terms 63 seconds 0.316
+RES g_m16 0 8 degrees (9, 0, 10) common (9, 0, 10) terms 63 seconds 0.316
+RES g_m16 0 4 degrees (10, 0, 12) common (0, 0, 0) terms 1 seconds 0.317
+DONE g_m16 GENERIC ZERO-OFFSET EMPTY: necessary plane gcd is a nonzero polynomial in z seconds 0.321 rss 34480
+RES g_m8 0 1 degrees (9, 0, 10) common (9, 0, 10) terms 63 seconds 0.312
+RES g_m8 0 5 degrees (9, 0, 10) common (9, 0, 10) terms 63 seconds 0.313
+RES g_m8 0 2 degrees (9, 0, 10) common (9, 0, 10) terms 63 seconds 0.313
+RES g_m8 0 3 degrees (9, 0, 10) common (9, 0, 10) terms 63 seconds 0.314
+RES g_m8 0 4 degrees (9, 0, 10) common (9, 0, 10) terms 63 seconds 0.315
+RES g_m8 0 7 degrees (9, 0, 10) common (9, 0, 10) terms 63 seconds 0.315
+RES g_m8 0 8 degrees (9, 0, 10) common (9, 0, 10) terms 63 seconds 0.316
+RES g_m8 0 6 degrees (10, 0, 12) common (0, 0, 0) terms 1 seconds 0.317
+DONE g_m8 GENERIC ZERO-OFFSET EMPTY: necessary plane gcd is a nonzero polynomial in z seconds 0.32 rss 35120
+RES g_2 0 1 degrees (8, 0, 10) common (8, 0, 10) terms 60 seconds 0.654
+RES g_2 0 7 degrees (8, 0, 10) common (8, 0, 10) terms 60 seconds 0.655
+RES g_2 0 2 degrees (8, 0, 10) common (8, 0, 10) terms 60 seconds 0.655
+RES g_2 0 3 degrees (8, 0, 10) common (8, 0, 10) terms 60 seconds 0.656
+RES g_2 0 4 degrees (8, 0, 10) common (8, 0, 10) terms 60 seconds 0.657
+RES g_2 0 6 degrees (8, 0, 10) common (8, 0, 10) terms 60 seconds 0.657
+RES g_2 0 9 degrees (8, 0, 10) common (8, 0, 10) terms 60 seconds 0.658
+RES g_2 0 5 degrees (9, 0, 12) common (0, 0, 0) terms 1 seconds 0.658
+DONE g_2 GENERIC ZERO-OFFSET EMPTY: necessary plane gcd is a nonzero polynomial in z seconds 0.662 rss 37520
+RES g_8 0 1 degrees (9, 0, 10) common (9, 0, 10) terms 63 seconds 0.348
+RES g_8 0 3 degrees (9, 0, 10) common (9, 0, 10) terms 63 seconds 0.348
+RES g_8 0 7 degrees (9, 0, 10) common (9, 0, 10) terms 63 seconds 0.349
+RES g_8 0 2 degrees (9, 0, 10) common (9, 0, 10) terms 63 seconds 0.35
+RES g_8 0 4 degrees (9, 0, 10) common (9, 0, 10) terms 63 seconds 0.35
+RES g_8 0 5 degrees (9, 0, 10) common (9, 0, 10) terms 63 seconds 0.351
+RES g_8 0 8 degrees (9, 0, 10) common (9, 0, 10) terms 63 seconds 0.352
+RES g_8 0 6 degrees (10, 0, 12) common (0, 0, 0) terms 1 seconds 0.353
+DONE g_8 GENERIC ZERO-OFFSET EMPTY: necessary plane gcd is a nonzero polynomial in z seconds 0.356 rss 37520

@@ -1,0 +1,22 @@
+{
+  "updated": "2026-11-22 20:55 by X41 (Codex)",
+  "source_sha256": "f51eddfe452ebfc69910b62faa471a53d6afe5a0fe9a286a3f6ff1bc847c8d3b",
+  "coordinate_weights": {
+    "zinv": 0,
+    "a2v": 3,
+    "a3v": 5,
+    "h0": 1,
+    "g0": 1
+  },
+  "Kummer_map": "a2=u^3,a3=v^5,h=h,g=g",
+  "finite_free_rank": 15,
+  "ordinary_degrees_after_cover": [
+    11,
+    14,
+    16,
+    16
+  ],
+  "Bezout_product": 39424,
+  "constructed_length_upper_bound": 2628,
+  "scope": "Characteristic-zero isolated affine zero scheme at g!=0, known finite for the constructed fourcore. Does not bound extra full-incidence components."
+}

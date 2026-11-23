@@ -1,0 +1,53 @@
+{
+  "updated": "2026-11-22 20:56 by X41 (Codex)",
+  "passed": true,
+  "source_sha256": "f51eddfe452ebfc69910b62faa471a53d6afe5a0fe9a286a3f6ff1bc847c8d3b",
+  "degrees": [
+    11,
+    14,
+    16,
+    16
+  ],
+  "nonzero_top_monomial_witnesses": [
+    {
+      "coefficient": "4608",
+      "original_exponents": {
+        "h0": 11
+      },
+      "covered_exponents": {
+        "h0": 11
+      }
+    },
+    {
+      "coefficient": "442368",
+      "original_exponents": {
+        "h0": 14
+      },
+      "covered_exponents": {
+        "h0": 14
+      }
+    },
+    {
+      "coefficient": "38167511040",
+      "original_exponents": {
+        "h0": 16
+      },
+      "covered_exponents": {
+        "h0": 16
+      }
+    },
+    {
+      "coefficient": "38846988288",
+      "original_exponents": {
+        "h0": 16
+      },
+      "covered_exponents": {
+        "h0": 16
+      }
+    }
+  ],
+  "cover_rank": 15,
+  "product": 39424,
+  "length_bound": 2628,
+  "scope": "Independent source degree check. The bound additionally uses established finite constructed support, finite-free cover and isolated-intersection Bezout, audited in weighted_degree_bound_audit.md."
+}

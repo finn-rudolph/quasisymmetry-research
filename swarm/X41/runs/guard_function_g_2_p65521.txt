@@ -1,0 +1,30 @@
+B1 Euclid 3,-1 seconds 1.613 rss 78768
+B2 Euclid 3,-1 seconds 1.718 rss 78928
+B3 Euclid 3,-1 seconds 1.793 rss 79088
+B4 Euclid 4,3 seconds 1.865 rss 79248
+B4 Euclid 3,-1 seconds 1.89 rss 79408
+B5 Euclid 4,3 seconds 1.991 rss 79888
+B5 Euclid 3,-1 seconds 2.015 rss 79888
+B6 Euclid 4,3 seconds 2.116 rss 80208
+B6 Euclid 3,-1 seconds 2.14 rss 80208
+SAVED Finite B cover certified seconds 2.309 rss 80880
+MATRIX RANK 1 seconds 9.382 rss 87600
+MATRIX RANK 2 seconds 10.211 rss 87760
+MATRIX RANK 3 seconds 13.887 rss 89360
+ORIGINAL ROW 0 delta degree -1 seconds 16.481 rss 89520
+ORIGINAL ROW 1 delta degree 2 seconds 21.309 rss 90960
+ORIGINAL ROW 2 delta degree 2 seconds 34.103 rss 93020
+delta2 Euclid 2,1 seconds 55.898 rss 100760
+delta2 Euclid 1,-1 seconds 56.319 rss 100760
+ORIGINAL ROW 3 delta degree -1 seconds 56.985 rss 100760
+ORIGINAL ROW 4 delta degree 2 seconds 61.833 rss 100760
+delta4 Euclid 2,1 seconds 61.949 rss 100760
+delta4 Euclid 1,-1 seconds 62.354 rss 100760
+ORIGINAL ROW 5 delta degree 2 seconds 66.96 rss 100760
+delta5 Euclid 2,1 seconds 67.074 rss 100760
+delta5 Euclid 1,-1 seconds 67.438 rss 100760
+ORIGINAL ROW 6 delta degree 3 seconds 86.307 rss 100760
+delta6 Euclid 3,1 seconds 97.575 rss 105664
+delta6 Euclid 1,0 seconds 99.065 rss 105664
+delta6 Euclid 0,-1 seconds 99.066 rss 105664
+SAVED GENERIC EMPTY: original scalar equations have unit gcd seconds 99.264 rss 105664

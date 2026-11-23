@@ -1,0 +1,1 @@
+FINITE MODEL PASSED g_2 rank 3 infinity row 1 degree 2 denominators 3367 seconds 0.113

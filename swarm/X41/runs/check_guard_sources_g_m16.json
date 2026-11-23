@@ -1,0 +1,78 @@
+{
+  "passed": true,
+  "seconds": 0.7042934789933497,
+  "peak_RSS_KB": 32588,
+  "limit_reason": null,
+  "fatal_log_messages": [],
+  "updated": "2026-11-22 20:55 by X41 (Codex)",
+  "line": "g_m16",
+  "source_rows": 43,
+  "module_counts": [
+    {
+      "degree": 2,
+      "initial": 12,
+      "operations": 17,
+      "linear_consequences": 7,
+      "normalized_linear_rows": 5
+    },
+    {
+      "degree": 3,
+      "initial": 21,
+      "operations": 53,
+      "linear_consequences": 11,
+      "normalized_linear_rows": 9
+    }
+  ],
+  "unit_checks": 134,
+  "selected_minors": 7,
+  "sources": {
+    "swarm/X41/runs/guard_offsets_g_m16.json.gz": "763e6b84c8c9b7b8b83901b91059930b3822274c3a028bbf977ba234c2cdd129",
+    "swarm/X41/runs/guard_affine_g_m16.json.gz": "26bbe02ed906e35f48e69e71669f6f55900db59a96568d13efd1b44767a0fb99",
+    "swarm/X41/runs/guard_rank_elim_g_m16.json.gz": "3aaeba97701e35f5e4e4a91b95a91645445d64fc1ae6530c15825693d258fefb",
+    "swarm/X41/runs/guard11_g_m16.json.gz": "f3944083ea06e4eb5d1883a6dfa9f115ace1a96cd9f74023c2b573c1e223e978",
+    "swarm/X41/runs/candidate_regular.json": "db701306b3ba96d3fff30e1fb0da053d9a7a8c3f856b6ffc53c6e98a38ab104d",
+    "swarm/X41/runs/guard_module_g_m16_d2.json.gz": "4318fbfcaf71dd4ebbeab2f7d7d07fa5a7172338dfce74e12620f7a86a045130",
+    "swarm/X41/runs/guard_module_g_m16_d2_rank.json.gz": "9a054e9331416fa3473b7df901f8ef7d3e629de236bfb69f6b1d110f4611c530",
+    "swarm/X41/runs/guard_module_g_m16_d3.json.gz": "34715348f1bc2cc2c5e349dd3ccec0e2ed92f4b4ea74fff362059df08d46eff7",
+    "swarm/X41/runs/guard_module_g_m16_d3_rank.json.gz": "15e346e13ddffad7ade9cfc550d86d94fdf05fff747b87aa795fc4ebda75b08e"
+  },
+  "scope": "Independent original guard-affine weighted offsets, degree2/3 module traces, normalized matrices and every selected minor/remainder feeding the checked resultants. Only rational/tau/z units removed. Upstream original-J triangular elimination is provenance-audited, not reimplemented. No finite/proper exclusion or claim about unselected minor gcds.",
+  "artifacts": [
+    {
+      "name": "check_guard_sources_g_m16.arithinput000.sing",
+      "bytes": 1285105,
+      "sha256": "67f55bddde6f17f0e79229a6d1e35b5033f17b479736d630f04d8c7f916c47b8",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_guard_sources_g_m16.arithinput000.sing",
+          "sha256": "67f55bddde6f17f0e79229a6d1e35b5033f17b479736d630f04d8c7f916c47b8"
+        }
+      ]
+    },
+    {
+      "name": "check_guard_sources_g_m16.sing",
+      "bytes": 118072,
+      "sha256": "f2610ca38b70c21d8f605c6c9ac7ae432a2b08fdb4d2367c4d69db4c3e544c75",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_guard_sources_g_m16.sing",
+          "sha256": "f2610ca38b70c21d8f605c6c9ac7ae432a2b08fdb4d2367c4d69db4c3e544c75"
+        }
+      ]
+    },
+    {
+      "name": "check_guard_sources_g_m16.solver.txt",
+      "bytes": 254,
+      "sha256": "205e42829feffc79098f2f8fdcec8e55648be4154b44db965d3bf69ac43fea61",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_guard_sources_g_m16.solver.txt",
+          "sha256": "205e42829feffc79098f2f8fdcec8e55648be4154b44db965d3bf69ac43fea61"
+        }
+      ]
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-Last updated 2026-11-22 20:40 by X41 (Codex), structural assistant
+Last updated 2026-11-22 20:57 by X41 (Codex), structural assistant
 
 # Structural reductions on the four remaining original guard lines
 
@@ -30,6 +30,6 @@ On each of the four lines the selected necessary plane equations have a common g
 
 This is not yet a finite parameter container: the curve Q_r=0 can dominate the z-line. Over Q(z), however, the plane equations generate the principal ideal (Q_r) in the PID Q(z)[A], up to a nonzero rational-function unit. Therefore any rank-drop component dominating the z-line must lie on this degree-three A cover. Additional isolated (A,z) points away from Q_r can occur; they have finite z projection and do not affect a generic-z exclusion argument.
 
-The next step is exact arithmetic over Q(z)[A]/(Q_r): reconstruct B from the necessary minors, find the remaining offset kernel, and impose the constant-bearing ORIGINAL rows. An exact generic-z unit certificate would prove only finitely many exceptional parameters on that line. If rational heights become expensive, a finite base model over the DVR Z[z]_(p), combined with projective compactification of the remaining offset scalar and exact arithmetic over F_p(z), can give a sound characteristic-zero generic exclusion by `finite_projective_lift.md`. All monic-cover and infinity checks are required; an arbitrary modular affine unit ideal would not suffice.
+The apparent cubic Q_r is now exactly factored: it is a nonzero rational multiple of a single linear A factor cubed. `guard_curve_factor.py` records the four actual support factors and their leading-coefficient fibres, independently replayed by `check_guard_curve_factor.py`. The r=2 support differs from the specialization of the old-chart universal T. For point-exclusion one may pass explicitly to the reduced linear support, which makes A rational in z; the remaining B cover is genuinely cubic.
 
-The offset-zero original constant equations also need a direct generic-z exclusion or a verified coverage argument. No completeness or parameter-finiteness theorem for these four lines is claimed yet.
+The subsequent finite-model, function-field, scalar-offset, projective-infinity, and original zero-offset checks have now completed on all four lines. Their precise parameter-finiteness statement and proof are in `guard_generic_finiteness.md`. The conclusion uses the DVR Z[z]_(p), not an inference from an arbitrary modular affine unit ideal. This structural note retains the source chain and the unsuccessful larger product-module attempt; it is not a separate stronger emptiness claim.

@@ -1,6 +1,16 @@
-Last updated 2026-11-22 20:49 by X41 (Codex)
+Last updated 2026-11-22 21:01 by X41 (Codex)
 
 Status: RESUMED by explicit user/orchestrator instruction. Turn1 report archived as result_turn1.md; the active target is all-parameter Sigma10 and Gamma11.
+
+## 2026-11-22 21:01: weighted bound and full original guard-line finiteness
+
+- New parameter_cases.md is the current scope ledger, not result.md. It distinguishes full normalized Gamma, constructed family, nonzero-offset gap, allguardlines, stage10degree9/8/7, and local/nonlinear scope.
+- Independently checked K70/Bezout bound: the finiteFREE cover a2=u³,a3=v⁵ has rank15, includingramifiedzero coordinates. Fourcore degrees11,14,16,16 give15*M<=39424, hence constructedzero-schemelength M<=2628. With1,612distinctliftedparameterpairs:1612<=#constructedpairs<=M<=2628. No upperboundforfullGamma. constructed_degree_bound.md, weighted_degree_bound_audit.md, check_weighted_degree_bound.*.
+- ALLfour ORIGINAL guard-line generic exclusions now have complete finite/proper proof: r=-16,-8,8 have3offsets/rank2; r=2 has4offsets/rank3. A-supportlinear, B-covercubic, originalscalarrowgcd1 overFp(z), finite O=Z[z]_(p) base and trueleadingdegree/infinityunit checked. Separate ORIGINAL zero-offset resultants excludegenericQ(z) points withoutcandidatecoverageassumption. Thus eachline's FULL parameterprojection isfinite (notall-zempty); finalindependentfunctionfieldreplayunderway. Source/modules/minors/support alreadyindependentlyreplayed. guard_generic_finiteness.md andguard_line_structure.md.
+- Structure is now extractingexplicit finite z-containers via exact scalarresultants/norms overQ(z), retainingallpivot/denominatorzeros. This pursueswhereonlines, ratherthanstoppingatgenericexclusion. The r2factor/leadingexceptionmetadataiscorrected andindependentlychecked (factor42Az-396A+53z²+752z-1062, leadingzero66/7hasnonzeroconstant).
+- Generic T-branch cubicnorms are small, but L/J/Uchartnorms sharea320-termparametercurve. Alternativecrossproduct givesaU-coordinate normcoprimetothiscurve, soitisafirst-chart obstruction, notproof ofaresonancecurve. Movingassistant nowusesconstant-bearingoriginalrows andmayapplysmallMacaulaydeterminantsifdirectnormeliminationgrows. Globalrankdrop=>T remainsopen.
+- RUR128reconstructionandderivative-denominatorvariant bothhavenontrivialstablecountzero; noheight/Q-definednessconclusion. Longliftjob30126901 SUB20:54 (1core16GB12h), fromk64to1024. GenericFp(h,g) certificatejobs30124347/348 SUB20:33. OtherQ/fulljobs havenonewOUT. FrozenRURdriversunchangedafterregistration; newderivativepostprocessor isseparate.
+- Main affine10_Q_local6(session76313) ACTIVE,latest6902s/2.21GB,6GB/10500s; keep polling. Nootherrootrunactive. Noresult.md.
 
 ## 2026-11-22 20:49: all-point Newton lift and intrinsic T rank-drop factor
 

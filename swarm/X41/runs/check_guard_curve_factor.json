@@ -1,0 +1,89 @@
+{
+  "passed": true,
+  "seconds": 7.330888936994597,
+  "peak_RSS_KB": 29264,
+  "limit_reason": null,
+  "fatal_log_messages": [],
+  "updated": "2026-11-22 20:51 by X41 (Codex)",
+  "sources": {
+    "swarm/X41/runs/guard_curve_factor.json": "508d68b313e564258601c94929b4c4ee8c47c5b79b878ff9a85c10651a589ad4",
+    "swarm/X41/runs/guard_rank_elim_g_m16.json.gz": "3aaeba97701e35f5e4e4a91b95a91645445d64fc1ae6530c15825693d258fefb",
+    "swarm/X41/runs/guard_rank_elim_g_m8.json.gz": "43618ce04cde6f3dcdcbca49e40b613b11fe290940695d01b9998183b081192c",
+    "swarm/X41/runs/guard_rank_elim_g_2.json.gz": "13e2ad87695f16ea2a30a5d2e907b1f51e09912116072836e813926f917c3be7",
+    "swarm/X41/runs/guard_rank_elim_g_8.json.gz": "641a8d1b8951fa49cb60ab4c202fd6b53b71be166cf1df171150a4a8413907c0"
+  },
+  "records": [
+    {
+      "line": "g_m16",
+      "actual_factor": "12*A*z + 104*A + 123*z^2 + 2372*z - 648472",
+      "cube_multiplier": "1/1728",
+      "actual_A_leading_zero_z": "-26/3",
+      "actual_factor_on_A_leading_zero": "-1979372/3",
+      "matches_universal_T": true
+    },
+    {
+      "line": "g_m8",
+      "actual_factor": "12*A*z + 40*A + 69*z^2 + 708*z - 100200",
+      "cube_multiplier": "1/1728",
+      "actual_A_leading_zero_z": "-10/3",
+      "actual_factor_on_A_leading_zero": "-305380/3",
+      "matches_universal_T": true
+    },
+    {
+      "line": "g_2",
+      "actual_factor": "42*A*z - 396*A + 53*z^2 + 752*z - 1062",
+      "cube_multiplier": "1/74088",
+      "actual_A_leading_zero_z": "66/7",
+      "actual_factor_on_A_leading_zero": "526254/49",
+      "matches_universal_T": false
+    },
+    {
+      "line": "g_8",
+      "actual_factor": "12*A*z - 88*A - 39*z^2 + 260*z + 33656",
+      "cube_multiplier": "1/1728",
+      "actual_A_leading_zero_z": "22/3",
+      "actual_factor_on_A_leading_zero": "100396/3",
+      "matches_universal_T": true
+    }
+  ],
+  "resultants": 12,
+  "scope": "Independent exact B-resultants, common gcd and actual linear-cube support. Earlier necessity of the supplied guard-module minors is a separate dependency. Ratio2 has a different linear factor; no finite/proper exclusion follows from these checks alone.",
+  "artifacts": [
+    {
+      "name": "check_guard_curve_factor.arithinput000.sing",
+      "bytes": 1002087,
+      "sha256": "d8b615a8f7405c891fb33d533a89362a1ddbf2d43d3306d32c3efe11bcb1abeb",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_guard_curve_factor.arithinput000.sing",
+          "sha256": "d8b615a8f7405c891fb33d533a89362a1ddbf2d43d3306d32c3efe11bcb1abeb"
+        }
+      ]
+    },
+    {
+      "name": "check_guard_curve_factor.sing",
+      "bytes": 5456,
+      "sha256": "6c8b23b2a342b8b6629ca3fcf9d6cdc7c38d4abc9f6c66f6886791bd7d964d22",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_guard_curve_factor.sing",
+          "sha256": "6c8b23b2a342b8b6629ca3fcf9d6cdc7c38d4abc9f6c66f6886791bd7d964d22"
+        }
+      ]
+    },
+    {
+      "name": "check_guard_curve_factor.solver.txt",
+      "bytes": 258,
+      "sha256": "ea4b0c17e58ba9f97b7558bacb0803cf3706eb0d6d163a14dc22790b98e3af52",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_guard_curve_factor.solver.txt",
+          "sha256": "ea4b0c17e58ba9f97b7558bacb0803cf3706eb0d6d163a14dc22790b98e3af52"
+        }
+      ]
+    }
+  ]
+}

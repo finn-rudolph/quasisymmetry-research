@@ -1,0 +1,3 @@
+WORKER 19 TARGET scaled_offset_T_norm_J P_terms 500 target_terms 399
+RESULTANT_COMPLETE scaled_offset_T_norm_J terms 2809 degrees (0, 78, 57) elapsed 0.259
+FINAL_STATUS {"updated":"2026-11-22 20:54 by X41 (Codex)","status":"completed","target":"J","artifact":{"file":"scaled_offset_T_norm_J.json.gz","sha256":"f9344578cff20b9dd47eeb1e9b453efb5ea0e93be662a26d8367e7a1d383eb0a","bytes":148716},"terms":2809,"degrees":[0,78,57],"seconds":0.34996507100004237,"rss_kb":34032,"monitor_peak_rss_kb":34092,"monitor_seconds":0.4058424230024684,"soft_scope_MB":200,"interruption_interpretation":"Any resource interruption is scheduling evidence only; no mathematical result."}

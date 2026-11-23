@@ -1,0 +1,8 @@
+Last updated 2026-11-22 20:50 by X41 (Codex), structural assistant
+
+Retained excerpt from the failed modular function-field prototype before replacing structural element equality by exact zero-of-difference checks. This is a diagnostic excerpt, not a mathematical result or a full traceback.
+
+INVERSE_API_CHECK ground True degrees 0 0 domains GF(65521)(z) GF(65521)(z) GF(65521)(z) product 1 one 1 difference 0
+SAVED UNRESOLVED: Extension inverse verification failed; no mathematical conclusion seconds 1.535 rss 77444
+
+The inverse and unit compared unequal as extension elements while their exact polynomial difference was zero. Earlier attempts also encountered modern FractionField/old-polynomial-ring coercion errors. The revised driver checks polynomial differences and uses an explicit gcdex identity for nonground inverses. The independent assistant independently recommended the same equality correction. No guard-line exclusion follows from any of these failed API attempts.

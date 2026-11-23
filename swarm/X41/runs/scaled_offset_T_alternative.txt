@@ -1,0 +1,3 @@
+DIRECTION terms [160, 210, 236] degrees [(2, 15, 11), (2, 16, 12), (2, 17, 12)]
+V_NORM terms 1173 degrees (0, 49, 38) GCD oldcurve 1
+DONE bytes 70209 seconds 0.157 rss 38020

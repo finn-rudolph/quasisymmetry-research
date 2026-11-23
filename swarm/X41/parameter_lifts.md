@@ -1,4 +1,4 @@
-Last updated 2026-11-22 20:34 by X41 (Codex)
+Last updated 2026-11-22 21:01 by X41 (Codex)
 
 # A modular presentation and at least 1,612 characteristic-zero resonances
 
@@ -110,8 +110,9 @@ satisfies the elliptic inequality.
 the exact K from `scaled_offset_necessity.md` in each degree806 algebra. Both
 are units at both primes, with full polynomial Bezout witnesses in
 `runs/modular_parameter_chart_p<prime>.json`. Thus all1,612 lifts stay on the
-original guard and on K!=0. These extra chart evaluations await independent
-replay; the lower-bound theorem above does not depend on them.
+original guard and on K!=0. These extra chart evaluations passed independent
+Singular replay at both primes (`modular_chart_audit.md`); the lower-bound
+theorem above does not depend on them.
 
 The three exact linear-offset identities in that necessity theorem force the
 low-normal formulas on this open set, including the former C=0 chart. All

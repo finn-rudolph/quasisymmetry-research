@@ -1,0 +1,4 @@
+COEFFICIENT 0 terms 0 degrees (-1, -1, -1)
+COEFFICIENT 1 terms 498 degrees (3, 23, 16)
+COEFFICIENT 2 terms 1679 degrees (5, 37, 27)
+DONE bytes 36227 seconds 0.128 rss 41972

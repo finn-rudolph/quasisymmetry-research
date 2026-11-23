@@ -1,4 +1,4 @@
-Last updated 2026-11-22 20:49 by X41 (Codex)
+Last updated 2026-11-22 21:01 by X41 (Codex)
 
 # Simultaneous lifting of the 806 parameter sign orbits
 
@@ -74,6 +74,14 @@ at successive precisions. At k32/k64, only the trivial monic leading coefficient
 of P is stable; no coordinate coefficient is stable. This is only a bounded
 height observation. It does not disprove a rational representation: coefficient
 heights may be much larger, or the chosen p-adic subset may not be Q-defined.
+
+Comparison at k64/k128 likewise has only the trivial monic coefficient stable.
+The new postprocessor `rur_derivative_reconstruct.py` also tests numerators
+P'*X,P'*Y,P'*H modulo P, using denominator P'. This can avoid the much larger
+heights of polynomial graph coordinates; it gives no nontrivial stable
+reconstruction at k64/k128 either. Both are bounded observations, not exclusions.
+The postprocessor is separate from the frozen cluster driver and can read its
+returned checkpoints.
 
 The cluster request sigma11_rur_newton continues from the committed k64
 checkpoint to k1024 with1core,16GB,12hours, retaining every completed doubling.

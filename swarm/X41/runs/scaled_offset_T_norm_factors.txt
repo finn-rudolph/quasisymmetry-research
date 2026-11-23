@@ -1,0 +1,7 @@
+FACTORS L [(3, 1, [0, 1, 1]), (320, 1, [0, 25, 19]), (1533, 1, [0, 58, 40])]
+FACTORS J [(320, 1, [0, 25, 19]), (1299, 1, [0, 53, 38])]
+FACTORS V [(3, 1, [0, 1, 1]), (275, 1, [0, 23, 18]), (320, 1, [0, 25, 19])]
+GCD L J [(320, 1, [0, 25, 19])]
+GCD L V [(3, 1, [0, 1, 1]), (320, 1, [0, 25, 19])]
+GCD J V [(320, 1, [0, 25, 19])]
+FINAL_STATUS {"updated":"2026-11-22 20:55 by X41 (Codex)","status":"completed","target":"factors","artifact":{"file":"scaled_offset_T_norm_factors.json.gz","sha256":"4f670a93cf8a2909f7976ebe71b1dd7f7b87b6bded5b03dc772d4d74657b123f","bytes":381728},"seconds":2.7387347420008155,"rss_kb":40840,"monitor_peak_rss_kb":40272,"monitor_seconds":2.7728740360034863,"soft_scope_MB":200,"interruption_interpretation":"Any resource interruption is scheduling evidence only; no mathematical result."}

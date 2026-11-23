@@ -1,0 +1,4 @@
+REDUCED delta 0 remainder_terms 0 degrees (-1, -1, -1) multiplier_terms 1 steps 0 elapsed 0.011
+REDUCED delta 1 remainder_terms 766 degrees (2, 28, 20) multiplier_terms 19 steps 1 elapsed 0.028
+REDUCED delta 2 remainder_terms 3001 degrees (2, 52, 39) multiplier_terms 124 steps 3 elapsed 0.196
+DONE bytes 133676 seconds 0.276 rss 37088
