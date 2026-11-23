@@ -1,0 +1,542 @@
+CHARACTERISTIC_ZERO_FINITE_COVER_IDENTITY_OK
+   ? `number` ^ `number` failed
+   ? expected `number` ^ `int`
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 19: `^5/3456 + 1051*z^4/864 - 1181*z^3/1152 + 3029*z^2/10368 + 41*z/27 + 2135/6912;`
+   ? expected poly-expression. type 'help poly;'
+   ? `U1` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 41: `poly RunningB=reduce(BPoly0*UI0,ModA);`
+   ? wrong type declaration. type 'help poly;'
+   ? `T0I0` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 44: `poly T0R0=T0I0;poly T0R1=T0I1;poly T0Next;`
+   ? wrong type declaration. type 'help poly;'
+   ? `T0I1` is undefined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 44: `poly T0R0=T0I0;poly T0R1=T0I1;poly T0Next;`
+   ? expected poly-expression. type 'help poly;'
+   ? `T0Q0` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 45: `T0Next=reduce(T0R0-T0Q0*T0R1,ModA);T0R0=T0R1;T0R1=reduce(T0S0*T0Next,ModA);`
+   ? `T0R0` is undefined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 45: `T0Next=reduce(T0R0-T0Q0*T0R1,ModA);T0R0=T0R1;T0R1=reduce(T0S0*T0Next,ModA);`
+   ? `T0R1` is undefined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 45: `T0Next=reduce(T0R0-T0Q0*T0R1,ModA);T0R0=T0R1;T0R1=reduce(T0S0*T0Next,ModA);`
+   ? `T0R1` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 48: `RunningB=T0Gcd;`
+   ? `T1I0` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 51: `poly T1R0=T1I0;poly T1R1=T1I1;poly T1Next;`
+   ? wrong type declaration. type 'help poly;'
+   ? `T1I1` is undefined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 51: `poly T1R0=T1I0;poly T1R1=T1I1;poly T1Next;`
+   ? expected poly-expression. type 'help poly;'
+   ? `T1Q0` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 52: `T1Next=reduce(T1R0-T1Q0*T1R1,ModA);T1R0=T1R1;T1R1=reduce(T1S0*T1Next,ModA);`
+   ? `T1R0` is undefined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 52: `T1Next=reduce(T1R0-T1Q0*T1R1,ModA);T1R0=T1R1;T1R1=reduce(T1S0*T1Next,ModA);`
+   ? `T1R1` is undefined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 52: `T1Next=reduce(T1R0-T1Q0*T1R1,ModA);T1R0=T1R1;T1R1=reduce(T1S0*T1Next,ModA);`
+   ? `T1R1` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 55: `RunningB=T1Gcd;`
+   ? `T2I0` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 58: `poly T2R0=T2I0;poly T2R1=T2I1;poly T2Next;`
+   ? wrong type declaration. type 'help poly;'
+   ? `T2I1` is undefined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 58: `poly T2R0=T2I0;poly T2R1=T2I1;poly T2Next;`
+   ? expected poly-expression. type 'help poly;'
+   ? `T2Q0` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 59: `T2Next=reduce(T2R0-T2Q0*T2R1,ModA);T2R0=T2R1;T2R1=reduce(T2S0*T2Next,ModA);`
+   ? `T2R0` is undefined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 59: `T2Next=reduce(T2R0-T2Q0*T2R1,ModA);T2R0=T2R1;T2R1=reduce(T2S0*T2Next,ModA);`
+   ? `T2R1` is undefined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 59: `T2Next=reduce(T2R0-T2Q0*T2R1,ModA);T2R0=T2R1;T2R1=reduce(T2S0*T2Next,ModA);`
+   ? `T2R1` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 62: `RunningB=T2Gcd;`
+   ? `T3I0` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 65: `poly T3R0=T3I0;poly T3R1=T3I1;poly T3Next;`
+   ? wrong type declaration. type 'help poly;'
+   ? `T3I1` is undefined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 65: `poly T3R0=T3I0;poly T3R1=T3I1;poly T3Next;`
+   ? expected poly-expression. type 'help poly;'
+   ? `T3Q0` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 66: `T3Next=reduce(T3R0-T3Q0*T3R1,ModA);T3R0=T3R1;T3R1=reduce(T3S0*T3Next,ModA);`
+   ? `T3R0` is undefined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 66: `T3Next=reduce(T3R0-T3Q0*T3R1,ModA);T3R0=T3R1;T3R1=reduce(T3S0*T3Next,ModA);`
+   ? `T3R1` is undefined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 66: `T3Next=reduce(T3R0-T3Q0*T3R1,ModA);T3R0=T3R1;T3R1=reduce(T3S0*T3Next,ModA);`
+   ? `T3R1` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 69: `RunningB=T3Gcd;`
+   ? `T4I0` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 72: `poly T4R0=T4I0;poly T4R1=T4I1;poly T4Next;`
+   ? wrong type declaration. type 'help poly;'
+   ? `T4I1` is undefined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 72: `poly T4R0=T4I0;poly T4R1=T4I1;poly T4Next;`
+   ? expected poly-expression. type 'help poly;'
+   ? `T4Q0` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 73: `T4Next=reduce(T4R0-T4Q0*T4R1,ModA);T4R0=T4R1;T4R1=reduce(T4S0*T4Next,ModA);`
+   ? `T4R0` is undefined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 73: `T4Next=reduce(T4R0-T4Q0*T4R1,ModA);T4R0=T4R1;T4R1=reduce(T4S0*T4Next,ModA);`
+   ? `T4R1` is undefined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 73: `T4Next=reduce(T4R0-T4Q0*T4R1,ModA);T4R0=T4R1;T4R1=reduce(T4S0*T4Next,ModA);`
+   ? `T4Q1` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 74: `T4Next=reduce(T4R0-T4Q1*T4R1,ModA);T4R0=T4R1;T4R1=reduce(T4S1*T4Next,ModA);`
+   ? `T4R0` is undefined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 74: `T4Next=reduce(T4R0-T4Q1*T4R1,ModA);T4R0=T4R1;T4R1=reduce(T4S1*T4Next,ModA);`
+   ? `T4R1` is undefined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 74: `T4Next=reduce(T4R0-T4Q1*T4R1,ModA);T4R0=T4R1;T4R1=reduce(T4S1*T4Next,ModA);`
+   ? `T4R1` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 77: `RunningB=T4Gcd;`
+   ? `T5I0` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 80: `poly T5R0=T5I0;poly T5R1=T5I1;poly T5Next;`
+   ? wrong type declaration. type 'help poly;'
+   ? `T5I1` is undefined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 80: `poly T5R0=T5I0;poly T5R1=T5I1;poly T5Next;`
+   ? expected poly-expression. type 'help poly;'
+   ? `T5Q0` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 81: `T5Next=reduce(T5R0-T5Q0*T5R1,ModA);T5R0=T5R1;T5R1=reduce(T5S0*T5Next,ModA);`
+   ? `T5R0` is undefined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 81: `T5Next=reduce(T5R0-T5Q0*T5R1,ModA);T5R0=T5R1;T5R1=reduce(T5S0*T5Next,ModA);`
+   ? `T5R1` is undefined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 81: `T5Next=reduce(T5R0-T5Q0*T5R1,ModA);T5R0=T5R1;T5R1=reduce(T5S0*T5Next,ModA);`
+   ? `T5Q1` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 82: `T5Next=reduce(T5R0-T5Q1*T5R1,ModA);T5R0=T5R1;T5R1=reduce(T5S1*T5Next,ModA);`
+   ? `T5R0` is undefined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 82: `T5Next=reduce(T5R0-T5Q1*T5R1,ModA);T5R0=T5R1;T5R1=reduce(T5S1*T5Next,ModA);`
+   ? `T5R1` is undefined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 82: `T5Next=reduce(T5R0-T5Q1*T5R1,ModA);T5R0=T5R1;T5R1=reduce(T5S1*T5Next,ModA);`
+   ? `T5R1` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 85: `RunningB=T5Gcd;`
+   ? `RunningB` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 91: `print("FINITE_A_B_COVER_AND_ALL_COEFFICIENT_UNITS_AND_B_EUCLID_OK");`
+   ? `MC0_0` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 94: `OriginalMatrix[1,1]=reduce(MC0_0,ModB);`
+   ? `MC0_1` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 96: `OriginalMatrix[1,2]=reduce(MC0_1,ModB);`
+   ? `MC0_2` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 98: `OriginalMatrix[1,3]=reduce(MC0_2,ModB);`
+   ? `MC1_0` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 100: `OriginalMatrix[2,1]=reduce(MC1_0,ModB);`
+   ? `MC1_1` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 102: `OriginalMatrix[2,2]=reduce(MC1_1,ModB);`
+   ? `MC1_2` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 104: `OriginalMatrix[2,3]=reduce(MC1_2,ModB);`
+   ? `MC2_0` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 106: `OriginalMatrix[3,1]=reduce(MC2_0,ModB);`
+   ? `MC2_1` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 108: `OriginalMatrix[3,2]=reduce(MC2_1,ModB);`
+   ? `MC2_2` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 110: `OriginalMatrix[3,3]=reduce(MC2_2,ModB);`
+   ? `MC3_0` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 112: `OriginalMatrix[4,1]=reduce(MC3_0,ModB);`
+   ? `MC3_1` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 114: `OriginalMatrix[4,2]=reduce(MC3_1,ModB);`
+   ? `MC3_2` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 116: `OriginalMatrix[4,3]=reduce(MC3_2,ModB);`
+   ? `MC4_0` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 118: `OriginalMatrix[5,1]=reduce(MC4_0,ModB);`
+   ? `MC4_1` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 120: `OriginalMatrix[5,2]=reduce(MC4_1,ModB);`
+   ? `MC4_2` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 122: `OriginalMatrix[5,3]=reduce(MC4_2,ModB);`
+   ? `MC5_0` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 124: `OriginalMatrix[6,1]=reduce(MC5_0,ModB);`
+   ? `MC5_1` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 126: `OriginalMatrix[6,2]=reduce(MC5_1,ModB);`
+   ? `MC5_2` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 128: `OriginalMatrix[6,3]=reduce(MC5_2,ModB);`
+   ? `MC6_0` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 130: `OriginalMatrix[7,1]=reduce(MC6_0,ModB);`
+   ? `MC6_1` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 132: `OriginalMatrix[7,2]=reduce(MC6_1,ModB);`
+   ? `MC6_2` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 134: `OriginalMatrix[7,3]=reduce(MC6_2,ModB);`
+   ? `MC7_0` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 136: `OriginalMatrix[8,1]=reduce(MC7_0,ModB);`
+   ? `MC7_1` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 138: `OriginalMatrix[8,2]=reduce(MC7_1,ModB);`
+   ? `MC7_2` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 140: `OriginalMatrix[8,3]=reduce(MC7_2,ModB);`
+   ? `MC8_0` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 142: `OriginalMatrix[9,1]=reduce(MC8_0,ModB);`
+   ? `MC8_1` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 144: `OriginalMatrix[9,2]=reduce(MC8_1,ModB);`
+   ? `MC8_2` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 146: `OriginalMatrix[9,3]=reduce(MC8_2,ModB);`
+   ? `RowScale0` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 226: `print("ACTUAL_MATRIX_UNIT_PIVOTS_AND_KERNEL_LINE_OK");`
+   ? `OC0_0` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 228: `OTerm0=reduce(OC0_0,ModB);`
+   ? `Dir0` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 229: `OTerm0=reduce(OTerm0*Dir0,ModB);`
+   ? `Dir1` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 230: `OTerm0=reduce(OTerm0*Dir1,ModB);`
+   ? `OC0_1` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 232: `OTerm0=reduce(OC0_1,ModB);`
+   ? `Dir0` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 233: `OTerm0=reduce(OTerm0*Dir0,ModB);`
+   ? `OC0_2` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 235: `OTerm0=reduce(OC0_2,ModB);`
+   ? `Dir1` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 236: `OTerm0=reduce(OTerm0*Dir1,ModB);`
+   ? `Dir1` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 237: `OTerm0=reduce(OTerm0*Dir1,ModB);`
+   ? `OC0_3` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 239: `OTerm0=reduce(OC0_3,ModB);`
+   ? `Dir1` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 240: `OTerm0=reduce(OTerm0*Dir1,ModB);`
+   ? `Dir2` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 241: `OTerm0=reduce(OTerm0*Dir2,ModB);`
+   ? `OC0_4` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 243: `OTerm0=reduce(OC0_4,ModB);`
+   ? `Dir1` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 244: `OTerm0=reduce(OTerm0*Dir1,ModB);`
+   ? `OC0_5` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 246: `OTerm0=reduce(OC0_5,ModB);`
+   ? `Dir2` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 247: `OTerm0=reduce(OTerm0*Dir2,ModB);`
+   ? `StoredO0` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 250: `poly Original1=0;poly OTerm1;`
+   ? wrong type declaration. type 'help poly;'
+   ? `OC1_0` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 251: `OTerm1=reduce(OC1_0,ModB);`
+   ? `Dir0` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 252: `OTerm1=reduce(OTerm1*Dir0,ModB);`
+   ? `Dir0` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 253: `OTerm1=reduce(OTerm1*Dir0,ModB);`
+   ? `Original1` is undefined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 254: `Original1=reduce(Original1+OTerm1*d^2,ModB);`
+   ? `OC1_1` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 255: `OTerm1=reduce(OC1_1,ModB);`
+   ? `Dir0` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 256: `OTerm1=reduce(OTerm1*Dir0,ModB);`
+   ? `Dir1` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 257: `OTerm1=reduce(OTerm1*Dir1,ModB);`
+   ? `Original1` is undefined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 258: `Original1=reduce(Original1+OTerm1*d^2,ModB);`
+   ? `OC1_2` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 259: `OTerm1=reduce(OC1_2,ModB);`
+   ? `Dir0` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 260: `OTerm1=reduce(OTerm1*Dir0,ModB);`
+   ? `Dir2` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 261: `OTerm1=reduce(OTerm1*Dir2,ModB);`
+   ? `Original1` is undefined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 262: `Original1=reduce(Original1+OTerm1*d^2,ModB);`
+   ? `OC1_3` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 263: `OTerm1=reduce(OC1_3,ModB);`
+   ? `Dir0` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 264: `OTerm1=reduce(OTerm1*Dir0,ModB);`
+   ? `Original1` is undefined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 265: `Original1=reduce(Original1+OTerm1*d^1,ModB);`
+   ? `OC1_4` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 266: `OTerm1=reduce(OC1_4,ModB);`
+   ? `Dir1` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 267: `OTerm1=reduce(OTerm1*Dir1,ModB);`
+   ? `Dir1` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 268: `OTerm1=reduce(OTerm1*Dir1,ModB);`
+   ? `Original1` is undefined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 269: `Original1=reduce(Original1+OTerm1*d^2,ModB);`
+   ? `OC1_5` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 270: `OTerm1=reduce(OC1_5,ModB);`
+   ? `Dir1` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 271: `OTerm1=reduce(OTerm1*Dir1,ModB);`
+   ? `Dir2` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 272: `OTerm1=reduce(OTerm1*Dir2,ModB);`
+   ? `Original1` is undefined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 273: `Original1=reduce(Original1+OTerm1*d^2,ModB);`
+   ? `OC1_6` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 274: `OTerm1=reduce(OC1_6,ModB);`
+   ? `Dir1` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 275: `OTerm1=reduce(OTerm1*Dir1,ModB);`
+   ? `Original1` is undefined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 276: `Original1=reduce(Original1+OTerm1*d^1,ModB);`
+   ? `OC1_7` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 277: `OTerm1=reduce(OC1_7,ModB);`
+   ? `Dir2` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 278: `OTerm1=reduce(OTerm1*Dir2,ModB);`
+   ? `Dir2` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 279: `OTerm1=reduce(OTerm1*Dir2,ModB);`
+   ? `Original1` is undefined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 280: `Original1=reduce(Original1+OTerm1*d^2,ModB);`
+   ? `OC1_8` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 281: `OTerm1=reduce(OC1_8,ModB);`
+   ? `Dir2` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 282: `OTerm1=reduce(OTerm1*Dir2,ModB);`
+   ? `Original1` is undefined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 283: `Original1=reduce(Original1+OTerm1*d^1,ModB);`
+   ? `Original1` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 285: `poly Original2=0;poly OTerm2;`
+   ? wrong type declaration. type 'help poly;'
+   ? `OC2_0` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 286: `OTerm2=reduce(OC2_0,ModB);`
+   ? `Dir0` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 287: `OTerm2=reduce(OTerm2*Dir0,ModB);`
+   ? `Original2` is undefined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 288: `Original2=reduce(Original2+OTerm2*d^1,ModB);`
+   ? `OC2_1` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 289: `OTerm2=reduce(OC2_1,ModB);`
+   ? `Dir1` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 290: `OTerm2=reduce(OTerm2*Dir1,ModB);`
+   ? `Original2` is undefined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 291: `Original2=reduce(Original2+OTerm2*d^1,ModB);`
+   ? `OC2_2` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 292: `OTerm2=reduce(OC2_2,ModB);`
+   ? `Dir2` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 293: `OTerm2=reduce(OTerm2*Dir2,ModB);`
+   ? `Original2` is undefined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 294: `Original2=reduce(Original2+OTerm2*d^1,ModB);`
+   ? `Original2` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 296: `poly Original3=0;poly OTerm3;`
+   ? wrong type declaration. type 'help poly;'
+   ? `OC3_0` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 297: `OTerm3=reduce(OC3_0,ModB);`
+   ? `Dir0` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 298: `OTerm3=reduce(OTerm3*Dir0,ModB);`
+   ? `Dir1` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 299: `OTerm3=reduce(OTerm3*Dir1,ModB);`
+   ? `Original3` is undefined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 300: `Original3=reduce(Original3+OTerm3*d^2,ModB);`
+   ? `OC3_1` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 301: `OTerm3=reduce(OC3_1,ModB);`
+   ? `Dir0` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 302: `OTerm3=reduce(OTerm3*Dir0,ModB);`
+   ? `Original3` is undefined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 303: `Original3=reduce(Original3+OTerm3*d^1,ModB);`
+   ? `OC3_2` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 304: `OTerm3=reduce(OC3_2,ModB);`
+   ? `Dir1` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 305: `OTerm3=reduce(OTerm3*Dir1,ModB);`
+   ? `Dir1` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 306: `OTerm3=reduce(OTerm3*Dir1,ModB);`
+   ? `Original3` is undefined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 307: `Original3=reduce(Original3+OTerm3*d^2,ModB);`
+   ? `OC3_3` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 308: `OTerm3=reduce(OC3_3,ModB);`
+   ? `Dir1` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 309: `OTerm3=reduce(OTerm3*Dir1,ModB);`
+   ? `Dir2` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 310: `OTerm3=reduce(OTerm3*Dir2,ModB);`
+   ? `Original3` is undefined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 311: `Original3=reduce(Original3+OTerm3*d^2,ModB);`
+   ? `OC3_4` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 312: `OTerm3=reduce(OC3_4,ModB);`
+   ? `Dir1` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 313: `OTerm3=reduce(OTerm3*Dir1,ModB);`
+   ? `Original3` is undefined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 314: `Original3=reduce(Original3+OTerm3*d^1,ModB);`
+   ? `OC3_5` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 315: `OTerm3=reduce(OC3_5,ModB);`
+   ? `Dir2` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 316: `OTerm3=reduce(OTerm3*Dir2,ModB);`
+   ? `Original3` is undefined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 317: `Original3=reduce(Original3+OTerm3*d^1,ModB);`
+   ? `Original3` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 319: `poly Original4=0;poly OTerm4;`
+   ? wrong type declaration. type 'help poly;'
+   ? `OC4_0` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 320: `OTerm4=reduce(OC4_0,ModB);`
+   ? `Dir0` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 321: `OTerm4=reduce(OTerm4*Dir0,ModB);`
+   ? `Dir0` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 322: `OTerm4=reduce(OTerm4*Dir0,ModB);`
+   ? `Dir0` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 323: `OTerm4=reduce(OTerm4*Dir0,ModB);`
+   ? `Original4` is undefined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 324: `Original4=reduce(Original4+OTerm4*d^3,ModB);`
+   ? `OC4_1` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 325: `OTerm4=reduce(OC4_1,ModB);`
+   ? `Dir0` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 326: `OTerm4=reduce(OTerm4*Dir0,ModB);`
+   ? `Dir0` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 327: `OTerm4=reduce(OTerm4*Dir0,ModB);`
+   ? `Dir1` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 328: `OTerm4=reduce(OTerm4*Dir1,ModB);`
+   ? `Original4` is undefined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 329: `Original4=reduce(Original4+OTerm4*d^3,ModB);`
+   ? `OC4_2` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 330: `OTerm4=reduce(OC4_2,ModB);`
+   ? `Dir0` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 331: `OTerm4=reduce(OTerm4*Dir0,ModB);`
+   ? `Dir0` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 332: `OTerm4=reduce(OTerm4*Dir0,ModB);`
+   ? `Dir2` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 333: `OTerm4=reduce(OTerm4*Dir2,ModB);`
+   ? `Original4` is undefined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 334: `Original4=reduce(Original4+OTerm4*d^3,ModB);`
+   ? `OC4_3` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 335: `OTerm4=reduce(OC4_3,ModB);`
+   ? `Dir0` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 336: `OTerm4=reduce(OTerm4*Dir0,ModB);`
+   ? `Dir0` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 337: `OTerm4=reduce(OTerm4*Dir0,ModB);`
+   ? `Original4` is undefined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 338: `Original4=reduce(Original4+OTerm4*d^2,ModB);`
+   ? `OC4_4` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 339: `OTerm4=reduce(OC4_4,ModB);`
+   ? `Dir0` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 340: `OTerm4=reduce(OTerm4*Dir0,ModB);`
+   ? `Dir1` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 341: `OTerm4=reduce(OTerm4*Dir1,ModB);`
+   ? `Dir1` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 342: `OTerm4=reduce(OTerm4*Dir1,ModB);`
+   ? `Original4` is undefined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 343: `Original4=reduce(Original4+OTerm4*d^3,ModB);`
+   ? `OC4_5` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 344: `OTerm4=reduce(OC4_5,ModB);`
+   ? `Dir0` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 345: `OTerm4=reduce(OTerm4*Dir0,ModB);`
+   ? `Dir1` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 346: `OTerm4=reduce(OTerm4*Dir1,ModB);`
+   ? `Dir2` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 347: `OTerm4=reduce(OTerm4*Dir2,ModB);`
+   ? `Original4` is undefined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 348: `Original4=reduce(Original4+OTerm4*d^3,ModB);`
+   ? `OC4_6` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 349: `OTerm4=reduce(OC4_6,ModB);`
+   ? `Dir0` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 350: `OTerm4=reduce(OTerm4*Dir0,ModB);`
+   ? `Dir1` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 351: `OTerm4=reduce(OTerm4*Dir1,ModB);`
+   ? `Original4` is undefined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 352: `Original4=reduce(Original4+OTerm4*d^2,ModB);`
+   ? `OC4_7` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 353: `OTerm4=reduce(OC4_7,ModB);`
+   ? `Dir0` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 354: `OTerm4=reduce(OTerm4*Dir0,ModB);`
+   ? `Dir2` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 355: `OTerm4=reduce(OTerm4*Dir2,ModB);`
+   ? `Original4` is undefined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 356: `Original4=reduce(Original4+OTerm4*d^2,ModB);`
+   ? `OC4_8` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 357: `OTerm4=reduce(OC4_8,ModB);`
+   ? `Dir0` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 358: `OTerm4=reduce(OTerm4*Dir0,ModB);`
+   ? `Original4` is undefined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 359: `Original4=reduce(Original4+OTerm4*d^1,ModB);`
+   ? `OC4_9` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 360: `OTerm4=reduce(OC4_9,ModB);`
+   ? `Dir1` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 361: `OTerm4=reduce(OTerm4*Dir1,ModB);`
+   ? `Dir1` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 362: `OTerm4=reduce(OTerm4*Dir1,ModB);`
+   ? `Dir1` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 363: `OTerm4=reduce(OTerm4*Dir1,ModB);`
+   ? `Original4` is undefined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 364: `Original4=reduce(Original4+OTerm4*d^3,ModB);`
+   ? `OC4_10` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 365: `OTerm4=reduce(OC4_10,ModB);`
+   ? `Dir1` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 366: `OTerm4=reduce(OTerm4*Dir1,ModB);`
+   ? `Dir1` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 367: `OTerm4=reduce(OTerm4*Dir1,ModB);`
+   ? `Dir2` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 368: `OTerm4=reduce(OTerm4*Dir2,ModB);`
+   ? `Original4` is undefined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 369: `Original4=reduce(Original4+OTerm4*d^3,ModB);`
+   ? `OC4_11` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 370: `OTerm4=reduce(OC4_11,ModB);`
+   ? `Dir1` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 371: `OTerm4=reduce(OTerm4*Dir1,ModB);`
+   ? `Dir1` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 372: `OTerm4=reduce(OTerm4*Dir1,ModB);`
+   ? `Original4` is undefined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 373: `Original4=reduce(Original4+OTerm4*d^2,ModB);`
+   ? `OC4_12` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 374: `OTerm4=reduce(OC4_12,ModB);`
+   ? `Dir1` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 375: `OTerm4=reduce(OTerm4*Dir1,ModB);`
+   ? `Dir2` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 376: `OTerm4=reduce(OTerm4*Dir2,ModB);`
+   ? `Original4` is undefined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 377: `Original4=reduce(Original4+OTerm4*d^2,ModB);`
+   ? `OC4_13` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 378: `OTerm4=reduce(OC4_13,ModB);`
+   ? `Dir1` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 379: `OTerm4=reduce(OTerm4*Dir1,ModB);`
+   ? `Original4` is undefined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 380: `Original4=reduce(Original4+OTerm4*d^1,ModB);`
+   ? `OC4_14` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 381: `OTerm4=reduce(OC4_14,ModB);`
+   ? `Dir2` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 382: `OTerm4=reduce(OTerm4*Dir2,ModB);`
+   ? `Dir2` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 383: `OTerm4=reduce(OTerm4*Dir2,ModB);`
+   ? `Original4` is undefined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 384: `Original4=reduce(Original4+OTerm4*d^2,ModB);`
+   ? `OC4_15` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 385: `OTerm4=reduce(OC4_15,ModB);`
+   ? `Dir2` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 386: `OTerm4=reduce(OTerm4*Dir2,ModB);`
+   ? `Original4` is undefined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 387: `Original4=reduce(Original4+OTerm4*d^1,ModB);`
+   ? `OC4_16` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 388: `OTerm4=reduce(OC4_16,ModB);`
+   ? `Original4` is undefined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 389: `Original4=reduce(Original4+OTerm4*d^0,ModB);`
+   ? `Original4` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 391: `poly RunningD=reduce(Original0*UI10,ModB);`
+   ? wrong type declaration. type 'help poly;'
+   ? `T6I0` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 394: `poly T6R0=T6I0;poly T6R1=T6I1;poly T6Next;`
+   ? wrong type declaration. type 'help poly;'
+   ? `T6I1` is undefined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 394: `poly T6R0=T6I0;poly T6R1=T6I1;poly T6Next;`
+   ? expected poly-expression. type 'help poly;'
+   ? `T6Q0` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 395: `T6Next=reduce(T6R0-T6Q0*T6R1,ModB);T6R0=T6R1;T6R1=reduce(T6S0*T6Next,ModB);`
+   ? `T6R0` is undefined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 395: `T6Next=reduce(T6R0-T6Q0*T6R1,ModB);T6R0=T6R1;T6R1=reduce(T6S0*T6Next,ModB);`
+   ? `T6R1` is undefined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 395: `T6Next=reduce(T6R0-T6Q0*T6R1,ModB);T6R0=T6R1;T6R1=reduce(T6S0*T6Next,ModB);`
+   ? `T6Q1` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 396: `T6Next=reduce(T6R0-T6Q1*T6R1,ModB);T6R0=T6R1;T6R1=reduce(T6S1*T6Next,ModB);`
+   ? `T6R0` is undefined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 396: `T6Next=reduce(T6R0-T6Q1*T6R1,ModB);T6R0=T6R1;T6R1=reduce(T6S1*T6Next,ModB);`
+   ? `T6R1` is undefined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 396: `T6Next=reduce(T6R0-T6Q1*T6R1,ModB);T6R0=T6R1;T6R1=reduce(T6S1*T6Next,ModB);`
+   ? `T6R1` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 399: `RunningD=T6Gcd;`
+   ? `T7I0` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 402: `poly T7R0=T7I0;poly T7R1=T7I1;poly T7Next;`
+   ? wrong type declaration. type 'help poly;'
+   ? `T7I1` is undefined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 402: `poly T7R0=T7I0;poly T7R1=T7I1;poly T7Next;`
+   ? expected poly-expression. type 'help poly;'
+   ? `T7Q0` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 403: `T7Next=reduce(T7R0-T7Q0*T7R1,ModB);T7R0=T7R1;T7R1=reduce(T7S0*T7Next,ModB);`
+   ? `T7R0` is undefined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 403: `T7Next=reduce(T7R0-T7Q0*T7R1,ModB);T7R0=T7R1;T7R1=reduce(T7S0*T7Next,ModB);`
+   ? `T7R1` is undefined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 403: `T7Next=reduce(T7R0-T7Q0*T7R1,ModB);T7R0=T7R1;T7R1=reduce(T7S0*T7Next,ModB);`
+   ? `T7Q1` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 404: `T7Next=reduce(T7R0-T7Q1*T7R1,ModB);T7R0=T7R1;T7R1=reduce(T7S1*T7Next,ModB);`
+   ? `T7R0` is undefined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 404: `T7Next=reduce(T7R0-T7Q1*T7R1,ModB);T7R0=T7R1;T7R1=reduce(T7S1*T7Next,ModB);`
+   ? `T7R1` is undefined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 404: `T7Next=reduce(T7R0-T7Q1*T7R1,ModB);T7R0=T7R1;T7R1=reduce(T7S1*T7Next,ModB);`
+   ? `T7R1` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 407: `RunningD=T7Gcd;`
+   ? `T8I0` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 410: `poly T8R0=T8I0;poly T8R1=T8I1;poly T8Next;`
+   ? wrong type declaration. type 'help poly;'
+   ? `T8I1` is undefined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 410: `poly T8R0=T8I0;poly T8R1=T8I1;poly T8Next;`
+   ? expected poly-expression. type 'help poly;'
+   ? `T8Q0` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 411: `T8Next=reduce(T8R0-T8Q0*T8R1,ModB);T8R0=T8R1;T8R1=reduce(T8S0*T8Next,ModB);`
+   ? `T8R0` is undefined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 411: `T8Next=reduce(T8R0-T8Q0*T8R1,ModB);T8R0=T8R1;T8R1=reduce(T8S0*T8Next,ModB);`
+   ? `T8R1` is undefined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 411: `T8Next=reduce(T8R0-T8Q0*T8R1,ModB);T8R0=T8R1;T8R1=reduce(T8S0*T8Next,ModB);`
+   ? `T8Q1` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 412: `T8Next=reduce(T8R0-T8Q1*T8R1,ModB);T8R0=T8R1;T8R1=reduce(T8S1*T8Next,ModB);`
+   ? `T8R0` is undefined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 412: `T8Next=reduce(T8R0-T8Q1*T8R1,ModB);T8R0=T8R1;T8R1=reduce(T8S1*T8Next,ModB);`
+   ? `T8R1` is undefined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 412: `T8Next=reduce(T8R0-T8Q1*T8R1,ModB);T8R0=T8R1;T8R1=reduce(T8S1*T8Next,ModB);`
+   ? `T8Q2` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 413: `T8Next=reduce(T8R0-T8Q2*T8R1,ModB);T8R0=T8R1;T8R1=reduce(T8S2*T8Next,ModB);`
+   ? `T8R0` is undefined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 413: `T8Next=reduce(T8R0-T8Q2*T8R1,ModB);T8R0=T8R1;T8R1=reduce(T8S2*T8Next,ModB);`
+   ? `T8R1` is undefined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 413: `T8Next=reduce(T8R0-T8Q2*T8R1,ModB);T8R0=T8R1;T8R1=reduce(T8S2*T8Next,ModB);`
+   ? `T8R1` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 416: `RunningD=T8Gcd;`
+   ? `RunningD` is not defined
+   ? error occurred in or before swarm/X41/runs/check_guard_function_g_m16.sing line 421: `OK FAULT_REJECTED");print("GENERIC_GUARD_FUNCTION_CERTIFICATE_COMPLETE");quit;`
+GENERIC_GUARD_FUNCTION_CERTIFICATE_COMPLETE

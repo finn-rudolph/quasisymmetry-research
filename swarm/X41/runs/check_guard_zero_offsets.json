@@ -1,0 +1,79 @@
+{
+  "passed": true,
+  "seconds": 0.10179519499070011,
+  "peak_RSS_KB": 488,
+  "limit_reason": null,
+  "fatal_log_messages": [],
+  "updated": "2026-11-22 21:05 by X41 (Codex)",
+  "sources": {
+    "swarm/X41/runs/guard_zero_offsets_g_m16.json.gz": "8c99f2faaf0813e297a4596257189fed932af8cbe040793c969252df77fb3cf0",
+    "swarm/X41/runs/guard_offsets_g_m16.json.gz": "763e6b84c8c9b7b8b83901b91059930b3822274c3a028bbf977ba234c2cdd129",
+    "swarm/X41/runs/guard_zero_offsets_g_m8.json.gz": "9a17ac15ec7124775bd6fd632dab79a2f7e2e4602adb56c694ee6a5fa2b4253d",
+    "swarm/X41/runs/guard_offsets_g_m8.json.gz": "9e32b2ae0457c3cbc59f249fd6287ba1d04a60a9cc772a8ea2c969e2bd538f04",
+    "swarm/X41/runs/guard_zero_offsets_g_2.json.gz": "34ff1e58fa74e065c20abae13c642dcaf95d98fb05a6991fc2b14466354f9a94",
+    "swarm/X41/runs/guard_offsets_g_2.json.gz": "cc5e12682c657aedfa6864f0473542ae11bd5467f2a41678302f5c7703fb9865",
+    "swarm/X41/runs/guard_zero_offsets_g_8.json.gz": "87d7b28e77214f96cfcd581bec5f5043c86e6d74e6c1a1b67cca397c6b81bd7d",
+    "swarm/X41/runs/guard_offsets_g_8.json.gz": "0504629e32a31dd86a14bba4820ebeccca46a1f659b89e8cc2bcdee681411ea5"
+  },
+  "records": [
+    {
+      "line": "g_m16",
+      "source_constant_rows": 9,
+      "resultants": 2
+    },
+    {
+      "line": "g_m8",
+      "source_constant_rows": 10,
+      "resultants": 2
+    },
+    {
+      "line": "g_2",
+      "source_constant_rows": 10,
+      "resultants": 2
+    },
+    {
+      "line": "g_8",
+      "source_constant_rows": 12,
+      "resultants": 2
+    }
+  ],
+  "scope": "Exact independent original constant-row and resultant gcd replay. Constant gcd in Q[A,z] implies a finite common plane locus and generic emptiness over Q(z); not a multivariate unit-ideal claim.",
+  "artifacts": [
+    {
+      "name": "check_guard_zero_offsets.arithinput000.sing",
+      "bytes": 76040,
+      "sha256": "f68e51abb3f12ae2bddfe2ef3ba3c1f727a29295aa616623afa43916b83374ee",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_guard_zero_offsets.arithinput000.sing",
+          "sha256": "f68e51abb3f12ae2bddfe2ef3ba3c1f727a29295aa616623afa43916b83374ee"
+        }
+      ]
+    },
+    {
+      "name": "check_guard_zero_offsets.sing",
+      "bytes": 8722,
+      "sha256": "3093ef99d78173d9794a926429bba61a453e4e2710af355c4fbb0f93ee461bf6",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_guard_zero_offsets.sing",
+          "sha256": "3093ef99d78173d9794a926429bba61a453e4e2710af355c4fbb0f93ee461bf6"
+        }
+      ]
+    },
+    {
+      "name": "check_guard_zero_offsets.solver.txt",
+      "bytes": 311,
+      "sha256": "df457933f07840b5efbf6068c68f779f01444c1ef2c2c17740e3a2f830f2c2ed",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_guard_zero_offsets.solver.txt",
+          "sha256": "df457933f07840b5efbf6068c68f779f01444c1ef2c2c17740e3a2f830f2c2ed"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "passed": true,
+  "seconds": 0.7053758219990414,
+  "peak_RSS_KB": 24688,
+  "limit_reason": null,
+  "fatal_log_messages": [],
+  "updated": "2026-11-22 21:06 by X41 (Codex)",
+  "line": "g_8",
+  "prime": 65521,
+  "coefficient_unit_witnesses": 16,
+  "euclidean_traces": 9,
+  "rational_denominator_checks": 3591,
+  "finite_cover_rank": 3,
+  "sources": {
+    "swarm/X41/runs/guard_function_g_8_p65521.json.gz": "779175c35ae0580b5a883ca309e55e72809ab79c102905e2131c81030f7425f9",
+    "swarm/X41/runs/guard_function_cover_g_8.json.gz": "c415b175ca78e9c977b01a9e8942607585c23de19416e5a04aa7c0895dc2c06d",
+    "swarm/X41/runs/guard_rank_elim_g_8.json.gz": "641a8d1b8951fa49cb60ab4c202fd6b53b71be166cf1df171150a4a8413907c0",
+    "swarm/X41/runs/guard_offsets_g_8.json.gz": "0504629e32a31dd86a14bba4820ebeccca46a1f659b89e8cc2bcdee681411ea5",
+    "swarm/X41/runs/guard_module_g_8_d3_rank.json.gz": "7e116ee0184ab03f387c0c4372c69992b074ca9b59f7ac035f66cfdaba61daf8"
+  },
+  "scope": "Independent Q(z) finite-cover identity and complete Fp(z) coefficient/Euclid/matrix/source/projective replay. With the audited properness proof this excludes geometric generic-z nonzero-offset solutions; zero-offset proof and earlier source trace are separate checked dependencies.",
+  "artifacts": [
+    {
+      "name": "check_guard_function_g_8.input000.sing",
+      "bytes": 563820,
+      "sha256": "1dd8294b5bbeb90a78bd8e08fecb209053913cb07152a69c1d7e97759e1c8b49",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_guard_function_g_8.input000.sing",
+          "sha256": "1dd8294b5bbeb90a78bd8e08fecb209053913cb07152a69c1d7e97759e1c8b49"
+        }
+      ]
+    },
+    {
+      "name": "check_guard_function_g_8.sing",
+      "bytes": 31330,
+      "sha256": "a19dfaf804110bbf8f602f1624fdea544ca279e62e95e6aecfdd8bb9f410f078",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_guard_function_g_8.sing",
+          "sha256": "a19dfaf804110bbf8f602f1624fdea544ca279e62e95e6aecfdd8bb9f410f078"
+        }
+      ]
+    },
+    {
+      "name": "check_guard_function_g_8.solver.txt",
+      "bytes": 260,
+      "sha256": "5680f7261ea163e6fc98b4ad576675c5fe661f02ba95b3f265d189ec10e01c46",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_guard_function_g_8.solver.txt",
+          "sha256": "5680f7261ea163e6fc98b4ad576675c5fe661f02ba95b3f265d189ec10e01c46"
+        }
+      ]
+    }
+  ]
+}

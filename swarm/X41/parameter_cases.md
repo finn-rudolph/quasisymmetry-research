@@ -1,4 +1,4 @@
-Last updated 2026-11-22 21:01 by X41 (Codex)
+Last updated 2026-11-22 21:07 by X41 (Codex)
 
 # Current all-parameter case table
 
@@ -19,8 +19,8 @@ from `scaled_offset_necessity.md`, not an additional parameter-only guard.
 | D!=0 and K!=0 | Full incidence equals the constructed four-core family, times freea8 | Three explicit linear-offset identities and parameter-unit reconstruction; `scaled_offset_short_audit.md` |
 | D!=0 and K=0, with zero offsets | Constructed family; its parameter projection is finite | Global g-only forward maps and finite-container proof; `regular_reconstruction.md`, `conditional_container.md` |
 | D!=0 and K=0, with nonzero offsets | OPEN: global projection finiteness and actual points unresolved | Fourteen exact cubic-module linear consequences constrain the rank-drop backgrounds; constants remain essential |
-| h!=0,g/h=-16,-8,8 | Full parameter projection finite by written proof; exact locations OPEN | Source/support replays passed; final function-field/properness arithmetic replay pending; `guard_generic_finiteness.md` |
-| h!=0,g=2h | Full parameter projection finite by written proof; exact locations OPEN | Separate original four-offset model with its own linear-A support; final function-field/properness replay pending |
+| h!=0,g/h=-16,-8,8 | Full parameter projection finite; exact locations OPEN | Entire source/support/function-field/properness chain independently checked; `guard_line_generic_audit.md` |
+| h!=0,g=2h | Full parameter projection finite; exact locations OPEN | Separate original four-offset model and its linear-A support, independently checked; `guard_line_generic_audit.md` |
 
 The constructed family itself has finite parameter projection for every g!=0.
 Its exceptional lines h=0, g=2h and g=-6h are empty at stage11 by separate exact

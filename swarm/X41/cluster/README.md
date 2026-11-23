@@ -1,4 +1,4 @@
-Last updated 2026-11-22 20:48 by X41 (Codex)
+Last updated 2026-11-22 21:06 by X41 (Codex)
 
 # Proposed X41 parameter jobs (not registered here)
 
@@ -558,3 +558,74 @@ point(1,19) control are generated and linted. No full plane solver is launched
 locally by this request. The known control has (a2,a3)=(13,33) modulo37.
 Resource stops are scheduling interruptions and require continuation or
 rescheduling, not a mathematical "no answer" result.
+
+## sigma11_T_actualnorm4
+
+**Priority:** continue the exact T-branch scalar elimination after the
+local light-work scheduling limit; this is complementary to the active
+generic necessity and constructed-plane jobs.
+
+**One job:**1 core,16 GB,12 hours. From repository root, with the pinned
+project Python environment:
+
+    timeout 43000s env MALLOC_ARENA_MAX=2 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python -B swarm/X41/scaled_offset_T_actualnorm.py --row 4 --resume-target --rss-mb 15000 --seconds 42800 > swarm/X41/runs/sigma11_T_actualnorm4_cluster.txt 2>&1
+
+The exact target is already concrete and must be resumed, not recomposed.
+`runs/scaled_offset_T_actualnorm4_target.manifest.json` names two binary
+parts, of1500000 and635102 bytes. Concatenate them in manifest order,
+verify each part and the assembled SHA256, then gzip-decompress and parse
+JSON. The assembled hash is
+
+    87635ca5b46e78c8719482b39d95b25a29aba473d4ff289e6fd5bbb7e2bd71ef
+
+The driver performs this verification itself and verifies every source
+coefficient-file hash retained in the target. Source files are
+`runs/scaled_offset_T_compact.json.gz`,
+`runs/scaled_offset_T_compact_row0.json.gz`, and
+`runs/scaled_offset_T_compact_row4.json.gz`. Required Python helpers are
+`scaled_offset_T_norms.py` (bounded output serialization) and
+`affine_reduce.py` (exact polynomial parsing). All are under swarm/X41.
+
+The target contains the500-term cubic P(beta,r,z), the scalar equation
+L+delta*Q=0 obtained from original row0 after removing delta!=0, and the
+exact identity
+
+    Q^3*G4(delta=-L/Q)=parameter_unit*S4.
+
+S4 has46805 terms and degrees17,119,85 in beta,r,z. Only already inverted
+parameter factors were removed, and the exact parameter_unit is retained.
+The requested result is the FULL unstripped resultant
+
+    N4(r,z)=Res_beta(P,S4).
+
+Its vanishing is a necessary parameter condition for this scalar chart.
+The original parameter guard is
+z*r*(r+8)*(r+16)*(r-2)*(r-8), with the additional chart factor
+q=2r-3z+6. The scalar coordinate guard Q!=0 and the nonzero kernel-direction
+condition remain separate. The cubic-leading coefficient Lambda(r,z) is
+written to the result but is not inverted by this direct resultant.
+Its vanishing, q=0, Q=0, U=0 and matrix rank-one cases must remain in the
+subsequent case table. The alternative kernel chart is documented in
+`scaled_offset_T_family.md`; no chart factor is silently saturated here.
+
+**Requested outputs:** full log, `.status.json`, norm JSON or its manifest
+and ALL chunks, source/driver hashes, coefficient and leading-factor
+metadata. Every compressed chunk is at most1.5 MB. A nonzero N4 gives one
+necessary curve condition, not finite Gamma11 by itself; it must be combined
+with another independent original-row condition and chart analysis. A zero
+resultant is a substantive exact dependence to preserve and diagnose.
+A resource interruption remains scheduling evidence only and requires
+rescheduling or a different certificate; the driver exits nonzero unless
+its requested norm completes.
+
+**Local validation:** the composed target was saved exactly before the
+resultant crossed the200 MB light scheduling scope at13.8 seconds. This
+was not a mathematical result. The resumed-target smoke control verifies
+the actual chunk/source hashes and independently computes
+Res_beta(beta^3-2,beta+1)=3 in0.12 seconds. A deliberately corrupted
+assembled hash is rejected by the same loader. Evidence:
+`runs/scaled_offset_T_actualnorm4_smoke.txt`,
+`runs/scaled_offset_T_actualnorm4_smoke.json.gz`, and
+`runs/scaled_offset_T_resume_check.txt`. No competing heavy local norm is
+running. Norm7 is not part of this request because its concrete eliminated
+target has not yet been prepared.

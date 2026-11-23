@@ -1,0 +1,1 @@
+zero-offset plane resultant degree 116 seconds 0.136 rss 34632

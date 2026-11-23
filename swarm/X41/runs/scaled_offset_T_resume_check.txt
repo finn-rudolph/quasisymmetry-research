@@ -1,0 +1,2 @@
+CHECKED valid target/source hashes; deliberately bad assembled hash REJECTED
+VALID assembled_sha256 87635ca5b46e78c8719482b39d95b25a29aba473d4ff289e6fd5bbb7e2bd71ef

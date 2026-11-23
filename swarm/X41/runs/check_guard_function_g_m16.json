@@ -1,0 +1,60 @@
+{
+  "passed": true,
+  "seconds": 0.8052056619926589,
+  "peak_RSS_KB": 24756,
+  "limit_reason": null,
+  "fatal_log_messages": [],
+  "updated": "2026-11-22 21:06 by X41 (Codex)",
+  "line": "g_m16",
+  "prime": 65521,
+  "coefficient_unit_witnesses": 16,
+  "euclidean_traces": 9,
+  "rational_denominator_checks": 3608,
+  "finite_cover_rank": 3,
+  "sources": {
+    "swarm/X41/runs/guard_function_g_m16_p65521.json.gz": "962a8b886906c744e88c6e720a6b21166728e3745a7b99b5c802457447702d63",
+    "swarm/X41/runs/guard_function_cover_g_m16.json.gz": "66dab81f83aad1c4d2934605cc8a82b6502bf5e621a2dc1b7762833f79aa5605",
+    "swarm/X41/runs/guard_rank_elim_g_m16.json.gz": "3aaeba97701e35f5e4e4a91b95a91645445d64fc1ae6530c15825693d258fefb",
+    "swarm/X41/runs/guard_offsets_g_m16.json.gz": "763e6b84c8c9b7b8b83901b91059930b3822274c3a028bbf977ba234c2cdd129",
+    "swarm/X41/runs/guard_module_g_m16_d3_rank.json.gz": "15e346e13ddffad7ade9cfc550d86d94fdf05fff747b87aa795fc4ebda75b08e"
+  },
+  "scope": "Independent Q(z) finite-cover identity and complete Fp(z) coefficient/Euclid/matrix/source/projective replay. With the audited properness proof this excludes geometric generic-z nonzero-offset solutions; zero-offset proof and earlier source trace are separate checked dependencies.",
+  "artifacts": [
+    {
+      "name": "check_guard_function_g_m16.input000.sing",
+      "bytes": 587950,
+      "sha256": "290987428130e34833a0549a4903a76e55e458310e3d8733c2bfda23fb959f22",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_guard_function_g_m16.input000.sing",
+          "sha256": "290987428130e34833a0549a4903a76e55e458310e3d8733c2bfda23fb959f22"
+        }
+      ]
+    },
+    {
+      "name": "check_guard_function_g_m16.sing",
+      "bytes": 31873,
+      "sha256": "d8832e5f5f7d41475f127fa09b450c343868ce1150dbfd88acbd0286f155d00e",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_guard_function_g_m16.sing",
+          "sha256": "d8832e5f5f7d41475f127fa09b450c343868ce1150dbfd88acbd0286f155d00e"
+        }
+      ]
+    },
+    {
+      "name": "check_guard_function_g_m16.solver.txt",
+      "bytes": 260,
+      "sha256": "5680f7261ea163e6fc98b4ad576675c5fe661f02ba95b3f265d189ec10e01c46",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_guard_function_g_m16.solver.txt",
+          "sha256": "5680f7261ea163e6fc98b4ad576675c5fe661f02ba95b3f265d189ec10e01c46"
+        }
+      ]
+    }
+  ]
+}

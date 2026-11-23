@@ -1,0 +1,5 @@
+COMPOSE row 4 step 2 terms 14139 degrees (10, 80, 58) elapsed 0.666
+COMPOSE row 4 step 1 terms 29683 degrees (14, 103, 74) elapsed 1.901
+COMPOSE row 4 step 0 terms 53285 degrees (17, 126, 90) elapsed 5.672
+TARGET_SAVED {'manifest': 'scaled_offset_T_actualnorm4_target.manifest.json', 'assembled_sha256': '87635ca5b46e78c8719482b39d95b25a29aba473d4ff289e6fd5bbb7e2bd71ef', 'bytes': 2135102} terms 46805 degrees (17, 119, 85)
+FINAL_STATUS {"status":"resource_interruption","reason":"light RSS scheduling bound crossed","exitcode":-15,"monitor_peak_rss_kb":239664,"monitor_seconds":13.77091773400025,"scope":"Resource interruption is scheduling evidence only; no mathematical conclusion.","updated":"2026-11-22 21:02 by X41 (Codex)"}
