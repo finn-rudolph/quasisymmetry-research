@@ -1,0 +1,7 @@
+# M76 2026-11-23 09:05: SW_TIMEOUT=600 swarm/sw run M76 swarm/M76/replay.py (independent replay of X41's five line reductions from qexp's raw J, sha256 2c1d48c5...)
+g_m16: 18 pivots replayed (all units), pivot rows equal to X41's: 18/18; residual rows: mine 49 distinct, X41 49, equal sets: True (2.3s)
+g_m8: 18 pivots replayed (all units), pivot rows equal to X41's: 18/18; residual rows: mine 51 distinct, X41 51, equal sets: True (2.5s)
+g_2: 17 pivots replayed (all units), pivot rows equal to X41's: 17/17; residual rows: mine 55 distinct, X41 55, equal sets: True (2.5s)
+g_8: 18 pivots replayed (all units), pivot rows equal to X41's: 18/18; residual rows: mine 51 distinct, X41 51, equal sets: True (2.5s)
+hzero: 18 pivots replayed (all units), pivot rows equal to X41's: 18/18; residual rows: mine 46 distinct, X41 46, equal sets: True (1.9s)
+ALL EQUAL: True {'g_m16': True, 'g_m8': True, 'g_2': True, 'g_8': True, 'hzero': True}

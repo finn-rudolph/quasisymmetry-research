@@ -1,12 +1,12 @@
-Last updated 2026-11-23 08:56 by M76 (Claude Opus 5.5)
+Last updated 2026-11-23 09:07 by M76 (Claude Opus 5.5)
 
 # M76: the v_s0 = 0 half of J11 on the five removed lines, for every tau != 0 (exact)
 
 Status: written proof with exact computer steps (python-flint over Z[tau] and Q: fraction-free elimination, exact
 division, factorisation, exact ranks; no Groebner basis in the proof). Internally checked, not refereed.
-Footing: qexp's J (`swarm/X41/prior/runs/J_L11.json.gz`) and X41's line reductions
-`swarm/X41/runs/guard11_<line>.json.gz` (`swarm/X41/guard_reductions.md`: exact, read by X41's referee in logic
-only). Section 4 replays the statement on qexp's raw J without X41's reductions (in progress; see there).
+Footing: qexp's J (`swarm/X41/prior/runs/J_L11.json.gz`, sha256 2c1d48c5...) only: X41's five line reductions
+`swarm/X41/runs/guard11_<line>.json.gz` (`swarm/X41/guard_reductions.md`) are replayed exactly from qexp's J by this
+lane's own code (Sec. 4).
 Scope: first order along the symmetric jets L, stage <= 11, the edge s0 = 0 of fact 5dcb6653, on the lines
 g0 = c h0 (c = -16, -8, 2, 8) and h0 = 0, where X41's chart reduction does not apply.
 
@@ -118,10 +118,23 @@ recorded on s2v in row T[2,1,0] (`guard_reductions.md`).
   primes); over Q the same Singular computation stopped at its 600 s cap (1 GB; unfinished, `sing_quot.py g_m16 2
   600`), so the exact statement rests on Sec. 2.
 
-## 4. Footing on qexp's raw J (in progress)
+## 4. Footing: X41's line reductions replayed from qexp's J (exact)
 
-`m76lib.load_raw` reads qexp's J on the line (all 21 normals but s0 as unknowns; on h0 = 0 the tail identity
--8 col(mu, s7v) + col(mu, ni8) = 0 is checked exactly for every monomial mu and ni8 is merged into s7v). The same
-criterion in two stages: first the normals whose e_(0, j) lie in Mac_K (15 of 21 at K = 5 on c = -16, -8, 8; 15 at
-K = 9 on c = 2; 13 of 20 at K = 4 on h0 = 0), then, with their columns deleted (Y_(mu, j) = mu(a) v_j = 0), the
-remaining six or seven normals at K = 1 (mod p measurements, `scratch/rawsplit.py`). Exact status: see NOTES.md.
+`replay.py` (own loader and elimination; only the pivot sequence, normal and row label, is read from X41's files):
+qexp's raw J on the line, all 22 normal columns (s0 kept), polynomials in (tau, a2..a8) over Q. At each of the
+17-18 steps the recorded pivot row has a single monomial c tau^k in the pivot column (asserted: a unit on the
+punctured line), and every other row R becomes c tau^k R - d P. Result (`runs/replay.txt`, 2 s per line): on all
+five lines every pivot is a unit, every pivot row and the set of residual rows equal X41's after canonical
+normalisation (49, 51, 55, 51, 46 rows). With the equivalence argument of `guard_reductions.md` (unit multipliers,
+pivot rows kept; reverse reconstruction) this gives (0) of Sec. 0 from qexp's J alone; on h0 = 0 ni8 occurs in no
+residual row, and the tail identity is re-checked on every row and monomial by `m76lib.load_raw`.
+
+A third derivation, unfinished and not used: K77 directly on the raw J (`uelim2.py raw:<line>`, all 21 normals as
+unknowns, two stages: the normals with e_(0,j) in Mac_K first (15 of 21 at K = 5 on c = -16, -8, 8; 13 of 20 at
+K = 4 on h0 = 0), then the remaining 6-7 at K = 1 with the first-stage columns deleted, since Y_(mu, j) = mu(a) v_j
+= 0). Stage 2 ends in e_u for every target with NO factor common to all seeds on c = -16, -8, 8 and h0 = 0. Stage 1
+ends in e_u for every target and seed, but leaves common factors: quadratics and quartics in tau and, for some
+targets on c = -16, -8, 8, one factor of degree 130 present in every pivot order at K = 5 and in 22 of 30 runs at
+K = 6 (h0 = 0: a quadratic, a quartic, and for s3v a degree-60 factor). Singular mod p shows the intrinsic quotient
+generator at K = 5 has degree 138-139 and at K = 6 is t^8-t^9, so these are artefacts of the bookkeeping; deciding
+them was not pursued once the replay was exact. Logs: `scratch/raw_*.log` (regenerable, `raw_all.sh`).

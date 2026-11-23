@@ -1,10 +1,9 @@
-Last updated 2026-11-23 08:59 by M76 (Claude Opus 5.5)
+Last updated 2026-11-23 09:07 by M76 (Claude Opus 5.5)
 
 # M76 notes
 
-Status (08:51): Part A answered for all five lines, EXACT relative to X41's line reductions (internally checked, not
-refereed). Running: footing (K77 directly on qexp's raw J restricted to the lines). Next: second engine (Singular
-quotient over Q[tau]), theorem.md, then Part B if time.
+Status (09:07): Part A DONE: all five lines exact relative to qexp's J alone (theorem.md; X41's line reductions
+replayed exactly by own code, runs/replay.txt; Singular mod p agrees). Internally checked, not refereed. Now: Part B.
 
 ## Route taken (and why)
 
@@ -34,6 +33,13 @@ g_m16 run (regenerable; see `runs/` once copied).
 So on each of the five punctured lines, at every tau0 != 0 and every A2, every u_m is in the row space of N:
 Prop. 1 (M75) gives no kernel with v_s0 = 0 at any background (on h0 = 0: kernel = span of the tail).
 mod p cross-check (internal, different method): g_m16, gcd of three 95x95 minors' dets trivial off tau = 0.
+
+## Footing (done 09:07)
+
+`replay.py`: X41's five line reductions replayed from qexp's raw J with own code (pivot sequence from X41's files):
+every pivot a unit c tau^k, every pivot row and the residual row sets equal X41's (`runs/replay.txt`, 2 s/line).
+The raw-J K77 runs (`uelim2.py raw:<line>`, `raw_all.sh`) are a third derivation left UNFINISHED: stage 2 clean,
+stage 1 keeps a structural degree-130 common factor for some targets (K = 5, 6); not needed after the replay.
 
 ## Dead ends
 
