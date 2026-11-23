@@ -1,0 +1,15 @@
+{
+  "updated": "2026-11-22 23:06 by X41 (Codex)",
+  "format": "concatenated gzip JSON parts",
+  "parts": [
+    {
+      "file": "constructed_norm_integer_l7.part000",
+      "bytes": 1057298,
+      "sha256": "1a5b48827a88d8ff568729072adf1717836d9f7d473ce834b82d89af03f3b465"
+    }
+  ],
+  "raw_sha256": "49acec4c8304377d1f82e8fe92cc5079b984ea90f5a7ac830b4e14c80cd60873",
+  "compressed_sha256": "1a5b48827a88d8ff568729072adf1717836d9f7d473ce834b82d89af03f3b465",
+  "raw_bytes": 2628673,
+  "compressed_bytes": 1057298
+}

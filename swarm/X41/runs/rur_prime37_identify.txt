@@ -1,0 +1,1 @@
+PRIME37_IDENTIFICATION True P 0 derivative 2 coordinates [{'name': 'NX', 'numerator': 27, 'denominator': 11, 'expected': 26, 'actual': 26, 'matches': True}, {'name': 'NY', 'numerator': 25, 'denominator': 20, 'expected': 29, 'actual': 29, 'matches': True}, {'name': 'NH', 'numerator': 30, 'denominator': 15, 'expected': 2, 'actual': 2, 'matches': True}]

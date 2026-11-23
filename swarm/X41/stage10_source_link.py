@@ -38,6 +38,7 @@ for inds in itertools.combinations(range(len(rows)),3):
     a,b,cc=[rows[i] for i in inds]
     d0=a[0]*(b[1]*cc[2]-b[2]*cc[1])-a[1]*(b[0]*cc[2]-b[2]*cc[0])+a[2]*(b[0]*cc[1]-b[1]*cc[0])
     qq,rr=divmod(d0,E);assert not rr
+    _,rr=divmod(qq,T);assert not rr
     all_minor_quotients.append({'rows':list(inds),'quotient_by_E':str(qq)})
 scalar_records=[]
 for filename in ['scaled_offset_scalar.json.gz','scaled_offset_scalar09.json.gz']:

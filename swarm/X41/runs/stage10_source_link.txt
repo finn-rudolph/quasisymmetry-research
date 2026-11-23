@@ -1,1 +1,1 @@
-PASS: original17 rows -> six linear consequences -> exact single minor TE; original cofactor scalars and JR/JS identities; all relevant row units invertible at good local base seconds 3.409
+PASS: original17 rows -> six linear consequences -> exact single minor TE; original cofactor scalars and JR/JS identities; all relevant row units invertible at good local base seconds 2.088

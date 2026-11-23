@@ -1,0 +1,65 @@
+{
+  "passed": true,
+  "seconds": 0.5020667009957833,
+  "peak_RSS_KB": 35132,
+  "limit_reason": null,
+  "fatal_log_messages": [],
+  "updated": "2026-11-22 23:10 by X41 (Codex)",
+  "sources": {
+    "swarm/X41/runs/stage10_background_probe.json.gz": "300156eac72f14cfb4121fed05def703a2bef840745baecc802dc85c4f00114e",
+    "swarm/X41/runs/stage10_leading_corank.json.gz": "e114e7eb2cc2dd30b723eecff180e172b9e225fba9423dae85f11666643f3e16",
+    "swarm/X41/runs/stage10_tbranch_probe.json.gz": "3801448bd1d48fe3df568a7183e552ac99c786b41443b9de04077cf8aa7bcb73",
+    "swarm/X41/runs/stage10_jbranch_probe.json.gz": "4a2d20c42645e8f1739613cab3482d83065597cbbed4f723e6eadf172a142c11",
+    "swarm/X41/runs/stage10_jbranch_fibre.json.gz": "eba221bc1c43cfae5018e82a89e111e97d290efe4768709c3d37cdf7ad12be23",
+    "swarm/X41/runs/stage10_ers_fibre.json.gz": "2d8245565d092b8381a16aceeedb5354ce966875e8a16983ae4ca08c9bd47f26",
+    "swarm/X41/runs/stage10_candidate_rank.json.gz": "3d225cc51e21cdd190c6faee08aa8aa0aa412025cc40c29207329712aea851eb",
+    "swarm/X41/runs/scaled_offsets_full10.json.gz": "fa7b470fe2c8cc64c0d535a120df81bed2a39925163ecf763dc251bc0920f20f",
+    "swarm/X41/runs/scaled_offset_module_stage10_cubic.json.gz": "e279532bc4afb711f66b0b7aa2caeb6b9b364b2bc8a6e4d45340ad1de30e2e77",
+    "swarm/X41/runs/scaled_offset_scalar.json.gz": "9934b719ecce9daa0f4a3e7492c0e43750c40a0ac01b51bbd4f907eaaa36a76d",
+    "swarm/X41/runs/scaled_offset_scalar09.json.gz": "5c1016555417e46869bf4846ed197feb2c337b36808a66715a5c8123c1a37214",
+    "swarm/X41/runs/check_stage10_sources.json": "40561ddc51f4cf740771123b60fb1870056600d1d0bda77285560f2fc778dcfb",
+    "swarm/X41/runs/stage10_remaining_models.json": "5087a83c00c908b3d6614315a0a9998032c7b80b2dac9d99bb34a141a60c27ff",
+    "swarm/X41/runs/stage10_jbranch_model.json": "c40f9f35763568eb76b9836123e43dd73eb137a4af069abbee68328524f6ef4c"
+  },
+  "p_integral_coefficients": 43638,
+  "unreduced_coefficient_unit_witnesses": 33,
+  "artifacts": [
+    {
+      "name": "check_stage10_models.arithinput000.sing",
+      "bytes": 1118209,
+      "sha256": "c9cfb7c31d2d9c813f6f593a4228df6c321d652d70fbed9dc8fa2e739d0621a7",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_stage10_models.arithinput000.sing",
+          "sha256": "c9cfb7c31d2d9c813f6f593a4228df6c321d652d70fbed9dc8fa2e739d0621a7"
+        }
+      ]
+    },
+    {
+      "name": "check_stage10_models.sing",
+      "bytes": 65403,
+      "sha256": "c9b0b9c781931b479bc83184c38335456fa357e4f0011e459eb707b8a2d221d5",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_stage10_models.sing",
+          "sha256": "c9b0b9c781931b479bc83184c38335456fa357e4f0011e459eb707b8a2d221d5"
+        }
+      ]
+    },
+    {
+      "name": "check_stage10_models.solver.txt",
+      "bytes": 195,
+      "sha256": "e7534ca460a91742c1a38d836ff0c67b1c124579ef0ab3c16b90c225ba90ab10",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_stage10_models.solver.txt",
+          "sha256": "e7534ca460a91742c1a38d836ff0c67b1c124579ef0ab3c16b90c225ba90ab10"
+        }
+      ]
+    }
+  ],
+  "scope": "Exact source resultants/global degree bounds; all finite cover leading units; independent whole residue-algebra GCD/kernel/original scalar/infinity recomputation; complete candidate free-nine closed fibre and TE units. No arbitrary modular-unit lifting."
+}

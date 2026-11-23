@@ -1,0 +1,81 @@
+{
+  "updated": "2026-11-22 23:10 by X41 (Codex)",
+  "prime": 65521,
+  "guarded": true,
+  "variables": [
+    "guard_inv",
+    "r",
+    "z"
+  ],
+  "rows": 11,
+  "input_sha256": "fdfead96db8e1969111a74132f661db3020f55a675c620ab7cbc22534c6705f4",
+  "input_bytes": 643437,
+  "lint": "OK",
+  "source_manifests": {
+    "constructed_norm_integer_l0.manifest.json": "a50aad1239896df089e18306ba219ff35e4052f99f616f8f9b828cdf290dae0e",
+    "constructed_norm_integer_l1.manifest.json": "99bc90f07c12e7d4c969e319ae89fad92c8f938f25e1490549e29abf81a25e24",
+    "constructed_norm_integer_l2.manifest.json": "80e629383f2a4678c3fefb5ef580735c42ba7487f3771c956bc2d0ae81c9a9a8",
+    "constructed_norm_integer_l3.manifest.json": "f750f877d90f01541c2df597f26fd55d2ebeaca1936ff8ef2dccfea6108c48d4",
+    "constructed_norm_integer_l4.manifest.json": "856a4e5f697e1dc023ad82bdb611bfa788bab34074fed616a07893a9e109ec79",
+    "constructed_norm_integer_l5.manifest.json": "1c6b9428135f4ac3ee337dca7636269eb832795aac245d38bf3815fc4e2e8227",
+    "constructed_norm_integer_l6.manifest.json": "d983c1fc3a2f6eda89f0f0543c92c02351c9526ccccd6195a093e7337a8b6a41",
+    "constructed_norm_integer_l7.manifest.json": "1ad712d1dff730e8cd0f9c774da4584944bd2d97a0202017a78bba5a6a190275",
+    "constructed_norm_integer_l8.manifest.json": "d53bf89bd83d0af79637d8342cd94c85398a4767d0ed0ded97f26ac01ee8e15a",
+    "constructed_norm_integer_l9.manifest.json": "b053121ded3bb20932889ebdee538685648d97eb56ba3f50830c7827abd72f0d"
+  },
+  "guard": "r^3*z + 4*r^2*z - 12*r*z",
+  "constant_unit_audit": [
+    {
+      "lambda": 0,
+      "content_mod65521": 36988,
+      "content_mod65519": 12955
+    },
+    {
+      "lambda": 1,
+      "content_mod65521": 5848,
+      "content_mod65519": 47542
+    },
+    {
+      "lambda": 2,
+      "content_mod65521": 20521,
+      "content_mod65519": 44392
+    },
+    {
+      "lambda": 3,
+      "content_mod65521": 25739,
+      "content_mod65519": 9855
+    },
+    {
+      "lambda": 4,
+      "content_mod65521": 20521,
+      "content_mod65519": 44392
+    },
+    {
+      "lambda": 5,
+      "content_mod65521": 50856,
+      "content_mod65519": 60795
+    },
+    {
+      "lambda": 6,
+      "content_mod65521": 50521,
+      "content_mod65519": 36637
+    },
+    {
+      "lambda": 7,
+      "content_mod65521": 46784,
+      "content_mod65519": 52741
+    },
+    {
+      "lambda": 8,
+      "content_mod65521": 20521,
+      "content_mod65519": 44392
+    },
+    {
+      "lambda": 9,
+      "content_mod65521": 45630,
+      "content_mod65519": 37687
+    }
+  ],
+  "compressed_input_parts": [],
+  "scope": "Exact shared-background parameter criterion on z*r*(r+6)*(r-2)!=0. Unguarded model also retains boundary points. No modular-to-Q count inference."
+}

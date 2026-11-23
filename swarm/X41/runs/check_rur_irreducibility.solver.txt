@@ -1,0 +1,45 @@
+INDEPENDENT_FACTORIZATION_101_OK
+// ** redefining count0 (ED_FACTOR_REDUCIBLE");}}}if(count0!=1){ERROR("BAD_NONCONSTANT_FACTOR_COUNT");}) swarm/X41/runs/check_rur_irreducibility.sing:30
+// ** redefining j0 (ED_FACTOR_REDUCIBLE");}}}if(count0!=1){ERROR("BAD_NONCONSTANT_FACTOR_COUNT");}) swarm/X41/runs/check_rur_irreducibility.sing:30
+// ** redefining count1 (ED_FACTOR_REDUCIBLE");}}}if(count1!=1){ERROR("BAD_NONCONSTANT_FACTOR_COUNT");}) swarm/X41/runs/check_rur_irreducibility.sing:32
+// ** redefining j1 (ED_FACTOR_REDUCIBLE");}}}if(count1!=1){ERROR("BAD_NONCONSTANT_FACTOR_COUNT");}) swarm/X41/runs/check_rur_irreducibility.sing:32
+// ** redefining count2 (ED_FACTOR_REDUCIBLE");}}}if(count2!=1){ERROR("BAD_NONCONSTANT_FACTOR_COUNT");}) swarm/X41/runs/check_rur_irreducibility.sing:34
+// ** redefining j2 (ED_FACTOR_REDUCIBLE");}}}if(count2!=1){ERROR("BAD_NONCONSTANT_FACTOR_COUNT");}) swarm/X41/runs/check_rur_irreducibility.sing:34
+// ** redefining count3 (ED_FACTOR_REDUCIBLE");}}}if(count3!=1){ERROR("BAD_NONCONSTANT_FACTOR_COUNT");}) swarm/X41/runs/check_rur_irreducibility.sing:36
+// ** redefining j3 (ED_FACTOR_REDUCIBLE");}}}if(count3!=1){ERROR("BAD_NONCONSTANT_FACTOR_COUNT");}) swarm/X41/runs/check_rur_irreducibility.sing:36
+INDEPENDENT_FACTORIZATION_103_OK
+// ** redefining count0 (ED_FACTOR_REDUCIBLE");}}}if(count0!=1){ERROR("BAD_NONCONSTANT_FACTOR_COUNT");}) swarm/X41/runs/check_rur_irreducibility.sing:41
+// ** redefining j0 (ED_FACTOR_REDUCIBLE");}}}if(count0!=1){ERROR("BAD_NONCONSTANT_FACTOR_COUNT");}) swarm/X41/runs/check_rur_irreducibility.sing:41
+// ** redefining count1 (ED_FACTOR_REDUCIBLE");}}}if(count1!=1){ERROR("BAD_NONCONSTANT_FACTOR_COUNT");}) swarm/X41/runs/check_rur_irreducibility.sing:43
+// ** redefining j1 (ED_FACTOR_REDUCIBLE");}}}if(count1!=1){ERROR("BAD_NONCONSTANT_FACTOR_COUNT");}) swarm/X41/runs/check_rur_irreducibility.sing:43
+// ** redefining count2 (ED_FACTOR_REDUCIBLE");}}}if(count2!=1){ERROR("BAD_NONCONSTANT_FACTOR_COUNT");}) swarm/X41/runs/check_rur_irreducibility.sing:45
+// ** redefining j2 (ED_FACTOR_REDUCIBLE");}}}if(count2!=1){ERROR("BAD_NONCONSTANT_FACTOR_COUNT");}) swarm/X41/runs/check_rur_irreducibility.sing:45
+// ** redefining count3 (ED_FACTOR_REDUCIBLE");}}}if(count3!=1){ERROR("BAD_NONCONSTANT_FACTOR_COUNT");}) swarm/X41/runs/check_rur_irreducibility.sing:47
+// ** redefining j3 (ED_FACTOR_REDUCIBLE");}}}if(count3!=1){ERROR("BAD_NONCONSTANT_FACTOR_COUNT");}) swarm/X41/runs/check_rur_irreducibility.sing:47
+// ** redefining count4 (ED_FACTOR_REDUCIBLE");}}}if(count4!=1){ERROR("BAD_NONCONSTANT_FACTOR_COUNT");}) swarm/X41/runs/check_rur_irreducibility.sing:49
+// ** redefining j4 (ED_FACTOR_REDUCIBLE");}}}if(count4!=1){ERROR("BAD_NONCONSTANT_FACTOR_COUNT");}) swarm/X41/runs/check_rur_irreducibility.sing:49
+// ** redefining count5 (ED_FACTOR_REDUCIBLE");}}}if(count5!=1){ERROR("BAD_NONCONSTANT_FACTOR_COUNT");}) swarm/X41/runs/check_rur_irreducibility.sing:51
+// ** redefining j5 (ED_FACTOR_REDUCIBLE");}}}if(count5!=1){ERROR("BAD_NONCONSTANT_FACTOR_COUNT");}) swarm/X41/runs/check_rur_irreducibility.sing:51
+// ** redefining count6 (ED_FACTOR_REDUCIBLE");}}}if(count6!=1){ERROR("BAD_NONCONSTANT_FACTOR_COUNT");}) swarm/X41/runs/check_rur_irreducibility.sing:53
+// ** redefining j6 (ED_FACTOR_REDUCIBLE");}}}if(count6!=1){ERROR("BAD_NONCONSTANT_FACTOR_COUNT");}) swarm/X41/runs/check_rur_irreducibility.sing:53
+INDEPENDENT_FACTORIZATION_107_OK
+// ** redefining count0 (ED_FACTOR_REDUCIBLE");}}}if(count0!=1){ERROR("BAD_NONCONSTANT_FACTOR_COUNT");}) swarm/X41/runs/check_rur_irreducibility.sing:58
+// ** redefining j0 (ED_FACTOR_REDUCIBLE");}}}if(count0!=1){ERROR("BAD_NONCONSTANT_FACTOR_COUNT");}) swarm/X41/runs/check_rur_irreducibility.sing:58
+// ** redefining count1 (ED_FACTOR_REDUCIBLE");}}}if(count1!=1){ERROR("BAD_NONCONSTANT_FACTOR_COUNT");}) swarm/X41/runs/check_rur_irreducibility.sing:60
+// ** redefining j1 (ED_FACTOR_REDUCIBLE");}}}if(count1!=1){ERROR("BAD_NONCONSTANT_FACTOR_COUNT");}) swarm/X41/runs/check_rur_irreducibility.sing:60
+// ** redefining count2 (ED_FACTOR_REDUCIBLE");}}}if(count2!=1){ERROR("BAD_NONCONSTANT_FACTOR_COUNT");}) swarm/X41/runs/check_rur_irreducibility.sing:62
+// ** redefining j2 (ED_FACTOR_REDUCIBLE");}}}if(count2!=1){ERROR("BAD_NONCONSTANT_FACTOR_COUNT");}) swarm/X41/runs/check_rur_irreducibility.sing:62
+// ** redefining count3 (ED_FACTOR_REDUCIBLE");}}}if(count3!=1){ERROR("BAD_NONCONSTANT_FACTOR_COUNT");}) swarm/X41/runs/check_rur_irreducibility.sing:64
+// ** redefining j3 (ED_FACTOR_REDUCIBLE");}}}if(count3!=1){ERROR("BAD_NONCONSTANT_FACTOR_COUNT");}) swarm/X41/runs/check_rur_irreducibility.sing:64
+// ** redefining count4 (ED_FACTOR_REDUCIBLE");}}}if(count4!=1){ERROR("BAD_NONCONSTANT_FACTOR_COUNT");}) swarm/X41/runs/check_rur_irreducibility.sing:66
+// ** redefining j4 (ED_FACTOR_REDUCIBLE");}}}if(count4!=1){ERROR("BAD_NONCONSTANT_FACTOR_COUNT");}) swarm/X41/runs/check_rur_irreducibility.sing:66
+// ** redefining count5 (ED_FACTOR_REDUCIBLE");}}}if(count5!=1){ERROR("BAD_NONCONSTANT_FACTOR_COUNT");}) swarm/X41/runs/check_rur_irreducibility.sing:68
+// ** redefining j5 (ED_FACTOR_REDUCIBLE");}}}if(count5!=1){ERROR("BAD_NONCONSTANT_FACTOR_COUNT");}) swarm/X41/runs/check_rur_irreducibility.sing:68
+// ** redefining count6 (ED_FACTOR_REDUCIBLE");}}}if(count6!=1){ERROR("BAD_NONCONSTANT_FACTOR_COUNT");}) swarm/X41/runs/check_rur_irreducibility.sing:70
+// ** redefining j6 (ED_FACTOR_REDUCIBLE");}}}if(count6!=1){ERROR("BAD_NONCONSTANT_FACTOR_COUNT");}) swarm/X41/runs/check_rur_irreducibility.sing:70
+// ** redefining count7 (ED_FACTOR_REDUCIBLE");}}}if(count7!=1){ERROR("BAD_NONCONSTANT_FACTOR_COUNT");}) swarm/X41/runs/check_rur_irreducibility.sing:72
+// ** redefining j7 (ED_FACTOR_REDUCIBLE");}}}if(count7!=1){ERROR("BAD_NONCONSTANT_FACTOR_COUNT");}) swarm/X41/runs/check_rur_irreducibility.sing:72
+// ** redefining count8 (ED_FACTOR_REDUCIBLE");}}}if(count8!=1){ERROR("BAD_NONCONSTANT_FACTOR_COUNT");}) swarm/X41/runs/check_rur_irreducibility.sing:74
+// ** redefining j8 (ED_FACTOR_REDUCIBLE");}}}if(count8!=1){ERROR("BAD_NONCONSTANT_FACTOR_COUNT");}) swarm/X41/runs/check_rur_irreducibility.sing:74
+INDEPENDENT_FACTORIZATION_109_OK
+RUR_P_IRREDUCIBILITY_COMPLETE FAULT_REJECTED

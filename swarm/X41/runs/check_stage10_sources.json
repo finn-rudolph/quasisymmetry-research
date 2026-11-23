@@ -1,0 +1,99 @@
+{
+  "passed": true,
+  "seconds": 2.5081956130015897,
+  "peak_RSS_KB": 67676,
+  "limit_reason": null,
+  "fatal_log_messages": [],
+  "updated": "2026-11-22 23:07 by X41 (Codex)",
+  "sources": {
+    "swarm/X41/runs/scaled_offsets_full10.json.gz": "fa7b470fe2c8cc64c0d535a120df81bed2a39925163ecf763dc251bc0920f20f",
+    "swarm/X41/runs/scaled_offsets_stage10_filtered.json.gz": "c0944de54f955edef5035d96a7ed37dc520a689856e283d826e38104dc8e6d7a",
+    "swarm/X41/runs/scaled_affine10.json.gz": "50eab62f5bf8aeb5c8ff80e1db00a4f8623b4ea3d49bd732e0f6a8ad0a498989",
+    "swarm/X41/runs/affine10.json.gz": "2e5c61975ebe692529481edb9ba51185ab42947dc7cd1eb401fa9f61208ffcdc",
+    "swarm/X41/runs/scaled_offset_module_stage10_cubic.json.gz": "e279532bc4afb711f66b0b7aa2caeb6b9b364b2bc8a6e4d45340ad1de30e2e77",
+    "swarm/X41/runs/stage10_linear_minors.json.gz": "27a21ff264029c0f7ce553aff9289341d1f1360ceb8a7cf3ec5b8b954ce2079f",
+    "swarm/X41/runs/stage10_source_link.json.gz": "fe3d7cfccef2d44d734c781b2c2b0ff48cdbb1bbb7467cda3555d3c92b27385f",
+    "swarm/X41/runs/scaled_offset_scalar.json.gz": "9934b719ecce9daa0f4a3e7492c0e43750c40a0ac01b51bbd4f907eaaa36a76d",
+    "swarm/X41/runs/scaled_offset_scalar09.json.gz": "5c1016555417e46869bf4846ed197feb2c337b36808a66715a5c8123c1a37214",
+    "swarm/X41/runs/stage10_background_probe.json.gz": "300156eac72f14cfb4121fed05def703a2bef840745baecc802dc85c4f00114e"
+  },
+  "original_rows": 17,
+  "module_operations": 20,
+  "linear_rows": 6,
+  "minor_identities": 20,
+  "p_integral_coefficients": 202564,
+  "artifacts": [
+    {
+      "name": "check_stage10_sources.arithinput000.sing",
+      "bytes": 1698645,
+      "sha256": "082ad4617e15ff1a0cec373f1d96db403b91f6d410c121f48d960db34f60d4cd",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_stage10_sources.arithinput000.sing",
+          "sha256": "082ad4617e15ff1a0cec373f1d96db403b91f6d410c121f48d960db34f60d4cd"
+        }
+      ]
+    },
+    {
+      "name": "check_stage10_sources.arithinput001.sing",
+      "bytes": 1687932,
+      "sha256": "dfa995a437514dd0583b3b959bbfd7f1af3c27bae1bdc475ac1aa7ea60d36da5",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_stage10_sources.arithinput001.sing",
+          "sha256": "dfa995a437514dd0583b3b959bbfd7f1af3c27bae1bdc475ac1aa7ea60d36da5"
+        }
+      ]
+    },
+    {
+      "name": "check_stage10_sources.arithinput002.sing",
+      "bytes": 1689544,
+      "sha256": "32fc04d72f2c8cb52871291099c3a01e1ceaa44dc547f837d1419e830fc3950d",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_stage10_sources.arithinput002.sing",
+          "sha256": "32fc04d72f2c8cb52871291099c3a01e1ceaa44dc547f837d1419e830fc3950d"
+        }
+      ]
+    },
+    {
+      "name": "check_stage10_sources.arithinput003.sing",
+      "bytes": 424392,
+      "sha256": "972fb2f684a5026b71045372353cdfebc7e87e6756623196d65b6276f11b7456",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_stage10_sources.arithinput003.sing",
+          "sha256": "972fb2f684a5026b71045372353cdfebc7e87e6756623196d65b6276f11b7456"
+        }
+      ]
+    },
+    {
+      "name": "check_stage10_sources.sing",
+      "bytes": 49029,
+      "sha256": "29705d3b9e13af562449d37f505f6d97e6166b11615afb3627797b3e5f97db87",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_stage10_sources.sing",
+          "sha256": "29705d3b9e13af562449d37f505f6d97e6166b11615afb3627797b3e5f97db87"
+        }
+      ]
+    },
+    {
+      "name": "check_stage10_sources.solver.txt",
+      "bytes": 140,
+      "sha256": "b70b0c6722c1f22b1505584457b87b3903a1bb8e6d967a4353dd9799e10c35c4",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_stage10_sources.solver.txt",
+          "sha256": "b70b0c6722c1f22b1505584457b87b3903a1bb8e6d967a4353dd9799e10c35c4"
+        }
+      ]
+    }
+  ]
+}

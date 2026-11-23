@@ -1,0 +1,1 @@
+SIGN_EXTENSION {'prime': 101, 'factor_degree': 626, 'norm_of_t': 27, 'legendre_power': 100, 'irreducible_factor_checked': True} degree 1612

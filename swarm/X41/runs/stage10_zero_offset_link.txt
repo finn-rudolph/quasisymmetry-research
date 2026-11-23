@@ -1,0 +1,2 @@
+PASS: all original constant equations generate exactly (F_scaled,G_scaled) after old parameter guards; explicit triangular identity seconds 0.24
+[sw] 10 min since your last sync: update swarm/X41/NOTES.md, then run  swarm/sw sync X41 <TAG> "..."

@@ -1,0 +1,36 @@
+{
+  "updated": "2026-11-22 23:10 by X41 (Codex)",
+  "input_sha256": "f9dba47b8422e0aa6b34d945fb76494b047cc99596b68d9dafa2366dbabb5ccf",
+  "prime": 65521,
+  "guarded": false,
+  "command": [
+    "msolve",
+    "-f",
+    "/home/d92/Code/mhd/swarm/X41/cluster/inputs/constructed_norm_plane_p65521.ms",
+    "-o",
+    "/home/d92/Code/mhd/swarm/X41/runs/constructed_norm_plane_p65521.basis.txt",
+    "-t",
+    "1",
+    "-g",
+    "2",
+    "-m",
+    "64",
+    "-l",
+    "2"
+  ],
+  "returncode": 0,
+  "seconds": 11.347167153988266,
+  "max_child_rss_kb": 174516,
+  "scope_monitor": {
+    "interrupted": false,
+    "peak_total_rss_kb": 199556,
+    "peak_child_rss_kb": 174748
+  },
+  "solver_status": "basis",
+  "reason": "",
+  "completed": true,
+  "vdim": 828,
+  "basis_size": 41,
+  "basis_sha256": "d005bcd2f711fc87979add578884c460e9b63fd4d93ecbc40ee1cd9c0c7d00ed",
+  "evidence": "CLAIM modular solver output; independent source equality and Groebner replay still required. Resource interruption is not a mathematical result."
+}

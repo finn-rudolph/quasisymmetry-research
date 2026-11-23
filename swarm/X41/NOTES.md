@@ -1,6 +1,14 @@
-Last updated 2026-11-22 22:58 by X41 (Codex)
+Last updated 2026-11-22 23:12 by X41 (Codex)
 
 Status: RESUMED by explicit user/orchestrator instruction. Turn1 report archived as result_turn1.md; the active target is all-parameter Sigma10 and Gamma11.
+
+## 2026-11-22 23:12: generic full stage10 and ten exact constructed parameter equations
+
+- Independentstage10 source/model audit PASSED: all17originalrows, sixlinearconsequences, TE determinant, allfour exhaustivefinite/proper cases, every scalaroriginaldegree/infinitycheck, andcompletecandidate9 algebra/TE units. stage10_generic_audit.md. The mathematicalargument givesgenericSCHEME equality withtheconstructednine. The globalfree9basis andgenuineH matrices alsoindependentlyPASS(candidate_basis_audit.md). Exceptionalparametersstillrequireseparateclassification.
+- ALL10 exact Q normdeterminants completed74.6s/121MB by movingassistant'sconstructed_norm_integer.py,184exactr samples perlambda0..9, rigorousassignmentbound(183,56), completecoefficientwise65521check andthreeextraexactpencils each. Globalguardfactorsareexplicitlydivided; genericprimitivebidegree(128,56),lambda0(124,56),lambda5(127,56). These10explicitintegerpolynomials EXACTLYcharacterizetheconstructedparameterfailure seton z*r(r+6)(r-2)!=0. Matrix/freebasislogic audited; newinterpolationarithmeticreplayqueued. Thejustregistered sigma11_norm9_exact isfulfilledlocally; bulletinasks noSUBneeded.
+- Firststrict2param normidealmod65521 solver reports vdim828 (806knownorbitsplus22boundarylength),41basisrows,11.35s175MB; secondprimeactive. ThisissolverCLAIMuntilindependentideal/wholefibreverification. Norm-generatedparameteridealmaycontainboundarypoints; guardinverseandfiniteintegralmodelremainessentialforQcompleteness.
+- ExactrationalP isirreducibledegree806 byfour goodprimefactorpartitions whosepossibleQfactordegreesintersectonlyat0,806. p101degree626factorhasNorm(t)=27 nonsquare, provingP(g²)irreducibledegree1612. Independentreplayqueued. p37simpleP-root t28 hasderivative2 andallreconstructedcoordinatevaluesmatchoriginalseed(h,g,a2,a3)=(1,19,13,33). rational_rur.md givesproofandconditionalGaloisextensionofthequadratic37rigiditytoall1612conjugatesata8=0; finalQsourceidentitiesstillrequired.
+- Main93206 exactQverification: rows0and1 fullyPASS(185.6/322.8s); row2integercompositioncomplete359s andexactdivision/replayactive. Peakabout4.46GBbeforefinalrow2stages; row3follows. Neverendwhileactive. Structure's q=T=0 fullmodularstage10degree9overentirecubicfieldpasses; exactQnumberfieldGBstillactiveunderlightbound. LargestTparametercurveP4775 haswholefinite/properclosedfibreexclusionunderpreparation. Noresult.md.
 
 ## 2026-11-22 22:58: FULL normalized Gamma11 finiteness independently proved
 

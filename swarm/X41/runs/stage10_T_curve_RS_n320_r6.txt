@@ -1,0 +1,2 @@
+OPEN MATRIX RANK<=1 z-degree 19 Bcovers 2
+DONE 0.617 rss 40676 bytes 3847

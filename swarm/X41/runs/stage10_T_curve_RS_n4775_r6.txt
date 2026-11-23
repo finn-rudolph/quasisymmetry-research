@@ -1,0 +1,2 @@
+SCALAR_EMPTY_AND_INFINITY z-degree 76 Bcovers 2
+DONE 1.524 rss 42288 bytes 22942
