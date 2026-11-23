@@ -476,9 +476,14 @@ Map of the carried entries:
   (ii)-failure curve ([[a2ecf21b|The v_s0 = 0 half fails at stage 9 (M75)]]).
 - First test: the quadratic part of qexp's stage-11 conditions along L (`swarm/X41/prior/second.py` gives Q(v, v)) on
   one cone over a generic (h0, g0), mod p; about 150 min (M75's estimate).
-- State: open; structural formulation (Fable/Astra) with an Opus assistant for the computation.
-
-## Unexplained regularities (ledger)
+- State: answered negatively at leading order by M78's prior-art check (no lane; CLAIM, unrefereed): every nonlinear
+  monomial of qexp's stage-11 conditions (116358, (h0, g0) symbolic over Q) has a linear partner in the same condition
+  with the same background monomial and a shared normal factor, so along any arc with s0 -> 0 and the normals -> 0 the
+  quadratic terms are dominated ("Lemma D") and the weight-cone leading systems ARE the face leading systems (the
+  cone (1,0,1,1,0) and U24's conic included); the matching fails on about 2920 explicit curves (g0 = 4h0, h0 = 0,
+  g0 = 8h0 among them). Proposed: K78 rewritten with Lemma D after the short referee of checks without a lane; two
+  smaller follow-ups if the edge matters (the matching on X41's reduced rows, about 1 h; the corner g0 = 4h0).
+  `swarm/M78/PRIOR_ART.md`.
 
 ### U2. Stage 9 fails on exceptional sets (points, curves), stage 10 repairs it, again and again (source: `rounds/R9/IDEAS.md` U2; `knowledge/` K7; `swarm/M52/result.md` O3; R10 I8)
 

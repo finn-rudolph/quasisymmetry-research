@@ -1,0 +1,24 @@
+# M78 prior-art test 1, all (h0, g0): summary of `dominance_sym.py 11` (first version; full log git-ignored:
+# swarm/M78/scratch/dominance_sym_L11.txt, sha256 ecafbd2203e51acb6d78718348a815c40e1f5070745cd0962f69707aa31b11c4, 2926 lines;
+# 557 s, maxrss 2.05 GB; aborted (signal 6, flint allocation under ulimit -v 2.5 GB) in the optional points
+# section after printing the curve list; the buffered tail of that list (curves met by one monomial) may be cut).
+L=11 built 155.3s; 87 conditions
+nonlinear monomials 116358; with no exact dominator at generic (h0, g0): 0
+curves where every exact dominator of some monomial vanishes (irreducible factors of the gcds), with counts:
+distinct irreducible curves parsed besides g0 (g0 = 0 is excluded by g0 != 0; 27717 monomials): 2918 (monomial-curve incidences 7493)
+histogram (monomials per curve: number of curves): [(1, 1187), (2, 696), (3, 321), (4, 271), (5, 161), (6, 127), (7, 50), (8, 41), (9, 29), (10, 26), (11, 8), (13, 1)]
+linear curves (107), with counts:
+  2*h0 - g0: 13; h0: 9; 4*h0 - g0: 8; 8*h0 - g0: 7; 6*h0 - g0: 4; 4*h0 + 5*g0: 4; 12*h0 - 5*g0: 3; 20*h0 - 3*g0: 2; 8*h0 + g0: 2; 16*h0 + 29*g0: 2; 4*h0 - 11*g0: 2; 3*h0 - g0: 2; 27*h0 - 29*g0: 2; 254*h0 + 7*g0: 2; 22*h0 - 31*g0: 2; 63*h0 - 19*g0: 2; 32*h0 - 3*g0: 2; 8*h0 + 3*g0: 2; 4*h0 - 13*g0: 2; 16*h0 + 9*g0: 2; 1780*h0 - 1151*g0: 2; 251*h0 - 34*g0: 2; 13*h0 - 31*g0: 2; 32*h0 + 135*g0: 2; h0 - 6*g0: 1; 4*h0 - 9*g0: 1; 16*h0 + 13*g0: 1; 24*h0 - 17*g0: 1; 24*h0 - 7*g0: 1; 4*h0 + 9*g0: 1; ...
+special loci: number of monomials whose exact dominators all vanish there (None = not a failure curve):
+  r = 4 (corner of the elliptic face)                                    [8]
+  conic U24: 18 g0^2 - 30 g0 h0 + 16 h0^2 = 1                            [None]
+  M75 cubic (h0^3 times 57 r^3 - 78 r z + 18 r^2 + 80 z + 4 r - 96)      [None]
+  h0 = 0                                                                 [9]
+  g0 = 8 h0                                                              [7]
+  g0 = -8 h0                                                             [2]
+  g0 = -16 h0                                                            [None]
+  g0 = 2 h0                                                              [13]
+  g0 = -6 h0                                                             [1]
+  g0 = 6 h0                                                              [4]
+  g0 = 3 h0                                                              [2]
+  H: 7 r + z = 24                                                        [None]

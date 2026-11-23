@@ -1,0 +1,9 @@
+# M78 prior-art test 2: the face system's Nullstellensatz certificate at one point (2026-11-23 07:52-08:03, cores 12-15)
+## certificate.py 65521 1 600   (Singular std + lift over F_65521, (r, z) = (8806, 37304), 44 rows in S, R2, R3, A, B)
+p=65521 (r, z) = (8806, 37304) mod p; 44 rows; 600.1s
+NO ANSWER (timeout 600 s)      [Singular's dp std did not return in 600 s at 13 MB: a Singular strategy problem, not size]
+## face_unit.py 65521 1   (same point, msolve -g 2, 2 threads)
+(r,z)=(8806,37304) mod 65521: UNIT, 0.0s, maxrss 76964 kB
+## msolve -v 2 -g 2 -t 2 on scratch/face_p65521_s1.ms: F4 pair degrees 4,4,5,4,3,2,3,4,5,6,5,5,5,7,4,3; largest matrix
+## 509 x 512; final basis [1]. So at a fixed generic (r, z) the face ideal reaches 1 by degree 7: a certificate
+## c = sum lambda_i f_i of moderate degree exists pointwise (its cofactors were not extracted).

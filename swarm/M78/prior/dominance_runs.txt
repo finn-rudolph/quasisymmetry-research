@@ -1,0 +1,113 @@
+# M78 prior-art test 1: dominance of the nonlinear terms (generator: swarm/M78/prior/dominance.py, dominance_sym.py)
+# 2026-11-23 08:03, cores 12-15, ulimit -v 2.0-2.5 GB; qexp at nominal stage L, s0 an unknown
+
+## dominance.py 9 3 5 lp
+L=9 (h0, g0) = (3, 5): built 0.4s; 35 conditions; normals ['s0', 's1v', 's2v', 's3v', 's4v', 's5v', 'nr2', 'nr3', 'nr4', 'nr5', 'nr6', 'ni2', 'ni3', 'ni4', 'ni5', 'ni6']; backgrounds ['a2v', 'a3v', 'a4v', 'a5v', 'a6v']; other []
+rows 35; rows with zero face part: 0; nonlinear monomials 11320; undominated (alpha >= 0): 0; without an exact-background dominator (needed for alpha of any sign): 0
+per stage: rows, face monomials, nonlinear monomials, undominated, no exact dominator, max normal degree
+  stage  5:  1 rows,       5 face,        7 nonlinear,      0 undominated,       0 no exact dominator, max k 3
+  stage  6:  1 rows,      13 face,       46 nonlinear,      0 undominated,       0 no exact dominator, max k 5
+  stage  7:  7 rows,     119 face,      539 nonlinear,      0 undominated,       0 no exact dominator, max k 6
+  stage  8:  8 rows,     259 face,     1830 nonlinear,      0 undominated,       0 no exact dominator, max k 7
+  stage  9: 18 rows,     893 face,     8898 nonlinear,      0 undominated,       0 no exact dominator, max k 9
+time 0.8s
+
+## dominance.py 10 3 5 lp
+L=10 (h0, g0) = (3, 5): built 1.3s; 53 conditions; normals ['s0', 's1v', 's2v', 's3v', 's4v', 's5v', 's6v', 'nr2', 'nr3', 'nr4', 'nr5', 'nr6', 'nr7', 'ni2', 'ni3', 'ni4', 'ni5', 'ni6', 'ni7']; backgrounds ['a2v', 'a3v', 'a4v', 'a5v', 'a6v', 'a7v']; other []
+rows 53; rows with zero face part: 0; nonlinear monomials 33958; undominated (alpha >= 0): 0; without an exact-background dominator (needed for alpha of any sign): 0
+per stage: rows, face monomials, nonlinear monomials, undominated, no exact dominator, max normal degree
+  stage  5:  1 rows,       5 face,        7 nonlinear,      0 undominated,       0 no exact dominator, max k 3
+  stage  6:  1 rows,      13 face,       46 nonlinear,      0 undominated,       0 no exact dominator, max k 5
+  stage  7:  7 rows,     119 face,      539 nonlinear,      0 undominated,       0 no exact dominator, max k 6
+  stage  8:  8 rows,     259 face,     1830 nonlinear,      0 undominated,       0 no exact dominator, max k 7
+  stage  9: 18 rows,     893 face,     8898 nonlinear,      0 undominated,       0 no exact dominator, max k 9
+  stage 10: 18 rows,    1567 face,    22638 nonlinear,      0 undominated,       0 no exact dominator, max k 10
+time 2.6s
+
+## dominance.py 11 3 5 lp
+L=11 (h0, g0) = (3, 5): built 4.8s; 85 conditions; normals ['s0', 's1v', 's2v', 's3v', 's4v', 's5v', 's6v', 's7v', 'nr2', 'nr3', 'nr4', 'nr5', 'nr6', 'nr7', 'nr8', 'ni2', 'ni3', 'ni4', 'ni5', 'ni6', 'ni7', 'ni8']; backgrounds ['a2v', 'a3v', 'a4v', 'a5v', 'a6v', 'a7v', 'a8v']; other []
+rows 85; rows with zero face part: 0; nonlinear monomials 116339; undominated (alpha >= 0): 0; without an exact-background dominator (needed for alpha of any sign): 0
+per stage: rows, face monomials, nonlinear monomials, undominated, no exact dominator, max normal degree
+  stage  5:  1 rows,       5 face,        7 nonlinear,      0 undominated,       0 no exact dominator, max k 3
+  stage  6:  1 rows,      13 face,       46 nonlinear,      0 undominated,       0 no exact dominator, max k 5
+  stage  7:  7 rows,     119 face,      539 nonlinear,      0 undominated,       0 no exact dominator, max k 6
+  stage  8:  8 rows,     259 face,     1830 nonlinear,      0 undominated,       0 no exact dominator, max k 7
+  stage  9: 18 rows,     893 face,     8898 nonlinear,      0 undominated,       0 no exact dominator, max k 9
+  stage 10: 18 rows,    1567 face,    22638 nonlinear,      0 undominated,       0 no exact dominator, max k 10
+  stage 11: 32 rows,    4027 face,    82381 nonlinear,      0 undominated,       0 no exact dominator, max k 12
+time 9.5s
+
+## special points, dominance.py 11 h0 g0 lp (scratch/dominance_points_L11.txt)
+L=11 (h0, g0) = (1, 4): built 4.8s; 85 conditions; .. backgrounds ['a2v', 'a3v', 'a4v', 'a5v', 'a6v', 'a7v', 'a8v']; other []
+rows 85; rows with zero face part: 0; nonlinear monomials 116224; undominated (alpha >= 0): 8; without an exact-background dominator (needed for alpha of any sign): 8
+first undominated monomials (k, normals, background exponents on ['a2v', 'a3v', 'a4v', 'a5v', 'a6v', 'a7v', 'a8v']):
+    (2, ('s0', 's0'), (0, 0, 0, 0, 0, 1, 0))
+    (2, ('s0', 's0'), (0, 0, 0, 0, 1, 0, 0))
+    (2, ('s0', 's0'), (0, 0, 0, 1, 0, 0, 0))
+    (2, ('s0', 's0'), (0, 0, 1, 0, 0, 0, 0))
+    (2, ('s0', 's0'), (0, 1, 0, 0, 0, 0, 0))
+time 9.6s
+LP: 8 undominated monomials tested, 8 can lead their row at some admissible weight (alpha >= 0)
+    ('T[0,0,3]', 2, ['s0', 's0'], (0, 1, 0, 0, 0, 0, 0), [np.float64(-50.0), np.float64(-50.0), np.float64(0.999), np.float64(0.999), np.float64(0.999), np.float64(0.999), np.float64(0.999), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(0.999), np.float64(0.999), np.float64(0.999), np.float64(0.999), np.float64(-50.0), np.float64(-50.0), np.float64(0.999), np.float64(0.999), np.float64(0.999), np.float64(0.999), np.float64(0.999), np.float64(0.0), np.float64(1.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0)])
+    ('T[1,0,3]', 2, ['s0', 's0'], (0, 0, 1, 0, 0, 0, 0), [np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(0.999), np.float64(0.999), np.float64(0.999), np.float64(0.999), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(0.999), np.float64(0.999), np.float64(0.999), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(0.999), np.float64(0.999), np.float64(0.999), np.float64(0.999), np.float64(0.0), np.float64(0.0), np.float64(1.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0)])
+    ('D[1,1,2]', 2, ['s0', 's0'], (0, 0, 1, 0, 0, 0, 0), [np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(0.999), np.float64(0.999), np.float64(0.999), np.float64(0.999), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(0.999), np.float64(0.999), np.float64(0.999), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(0.999), np.float64(0.999), np.float64(0.999), np.float64(0.999), np.float64(0.0), np.float64(0.0), np.float64(1.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0)])
+    ('T[2,0,3]', 2, ['s0', 's0'], (0, 0, 0, 1, 0, 0, 0), [np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(0.999), np.float64(0.999), np.float64(0.999), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(0.999), np.float64(0.999), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(0.999), np.float64(0.999), np.float64(0.999), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(1.0), np.float64(0.0), np.float64(0.0), np.float64(0.0)])
+    ('D[0,1,4]', 2, ['s0', 's0'], (0, 0, 0, 1, 0, 0, 0), [np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(0.999), np.float64(0.999), np.float64(0.999), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(0.999), np.float64(0.999), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(0.999), np.float64(0.999), np.float64(0.999), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(1.0), np.float64(0.0), np.float64(0.0), np.float64(0.0)])
+    ('T[3,0,3]', 2, ['s0', 's0'], (0, 0, 0, 0, 1, 0, 0), [np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(0.999), np.float64(0.999), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(0.999), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(0.999), np.float64(0.999), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(1.0), np.float64(0.0), np.float64(0.0)])
+    ('T[4,0,3]', 2, ['s0', 's0'], (0, 0, 0, 0, 0, 1, 0), [np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(0.999), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(0.999), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(1.0), np.float64(0.0)])
+    ('T[4,2,1]', 2, ['s0', 's0'], (0, 0, 0, 0, 1, 0, 0), [np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(0.999), np.float64(0.999), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(0.999), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(0.999), np.float64(0.999), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(1.0), np.float64(0.0), np.float64(0.0)])
+time 10.2s
+L=11 (h0, g0) = (1/2, 1/2): built 4.9s; 85 conditions; .. backgrounds ['a2v', 'a3v', 'a4v', 'a5v', 'a6v', 'a7v', 'a8v']; other []
+rows 85; rows with zero face part: 0; nonlinear monomials 116307; undominated (alpha >= 0): 1; without an exact-background dominator (needed for alpha of any sign): 1
+first undominated monomials (k, normals, background exponents on ['a2v', 'a3v', 'a4v', 'a5v', 'a6v', 'a7v', 'a8v']):
+    (2, ('nr2', 'nr2'), (0, 0, 0, 0, 0, 0, 0))
+time 9.6s
+LP: 1 undominated monomials tested, 1 can lead their row at some admissible weight (alpha >= 0)
+    ('D[0,0,1]', 2, ['nr2', 'nr2'], (0, 0, 0, 0, 0, 0, 0), [np.float64(-50.0), np.float64(0.999), np.float64(0.999), np.float64(0.999), np.float64(0.999), np.float64(0.999), np.float64(0.999), np.float64(0.999), np.float64(0.999), np.float64(0.999), np.float64(0.999), np.float64(0.999), np.float64(0.999), np.float64(0.999), np.float64(0.998), np.float64(0.999), np.float64(0.999), np.float64(0.999), np.float64(0.999), np.float64(0.999), np.float64(0.999), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0)])
+time 9.9s
+L=11 (h0, g0) = (0, 5): built 4.5s; 85 conditions; .. backgrounds ['a2v', 'a3v', 'a4v', 'a5v', 'a6v', 'a7v', 'a8v']; other []
+rows 85; rows with zero face part: 0; nonlinear monomials 113239; undominated (alpha >= 0): 1; without an exact-background dominator (needed for alpha of any sign): 2
+first undominated monomials (k, normals, background exponents on ['a2v', 'a3v', 'a4v', 'a5v', 'a6v', 'a7v', 'a8v']):
+    (2, ('s0', 's0'), (2, 0, 0, 0, 0, 0, 0))
+time 9.1s
+LP: 1 undominated monomials tested, 1 can lead their row at some admissible weight (alpha >= 0)
+    ('D[0,0,3]', 2, ['s0', 's0'], (2, 0, 0, 0, 0, 0, 0), [np.float64(-50.0), np.float64(-50.0), np.float64(0.999), np.float64(0.999), np.float64(0.999), np.float64(0.999), np.float64(0.999), np.float64(-50.0), np.float64(0.999), np.float64(0.999), np.float64(0.999), np.float64(0.999), np.float64(0.999), np.float64(0.999), np.float64(-50.0), np.float64(0.999), np.float64(0.999), np.float64(0.999), np.float64(0.999), np.float64(0.999), np.float64(0.999), np.float64(50.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0)])
+time 9.4s
+L=11 (h0, g0) = (1, 8): built 4.8s; 85 conditions; .. backgrounds ['a2v', 'a3v', 'a4v', 'a5v', 'a6v', 'a7v', 'a8v']; other []
+rows 85; rows with zero face part: 0; nonlinear monomials 116298; undominated (alpha >= 0): 2; without an exact-background dominator (needed for alpha of any sign): 2
+first undominated monomials (k, normals, background exponents on ['a2v', 'a3v', 'a4v', 'a5v', 'a6v', 'a7v', 'a8v']):
+    (2, ('s0', 's0'), (1, 0, 1, 0, 0, 0, 0))
+    (3, ('s0', 's0', 's0'), (1, 0, 1, 0, 0, 0, 0))
+time 9.6s
+LP: 2 undominated monomials tested, 2 can lead their row at some admissible weight (alpha >= 0)
+    ('D[4,0,1]', 3, ['s0', 's0', 's0'], (1, 0, 1, 0, 0, 0, 0), [np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(0.999), np.float64(0.999), np.float64(0.999), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(0.999), np.float64(0.999), np.float64(0.999), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(0.999), np.float64(0.999), np.float64(0.999), np.float64(2.0), np.float64(0.0), np.float64(50.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0)])
+    ('D[4,0,1]', 2, ['s0', 's0'], (1, 0, 1, 0, 0, 0, 0), [np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(0.999), np.float64(0.999), np.float64(0.999), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(0.999), np.float64(0.999), np.float64(0.999), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(0.999), np.float64(0.999), np.float64(0.999), np.float64(1.0), np.float64(0.0), np.float64(50.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0)])
+time 9.9s
+L=11 (h0, g0) = (1, 6): built 4.7s; 85 conditions; .. backgrounds ['a2v', 'a3v', 'a4v', 'a5v', 'a6v', 'a7v', 'a8v']; other []
+rows 85; rows with zero face part: 0; nonlinear monomials 116304; undominated (alpha >= 0): 4; without an exact-background dominator (needed for alpha of any sign): 4
+first undominated monomials (k, normals, background exponents on ['a2v', 'a3v', 'a4v', 'a5v', 'a6v', 'a7v', 'a8v']):
+    (2, ('s0', 's0'), (0, 0, 0, 1, 0, 0, 0))
+    (2, ('s0', 's0'), (0, 1, 0, 0, 0, 0, 0))
+    (2, ('s0', 's0'), (1, 0, 0, 1, 0, 0, 0))
+    (2, ('s0', 's0'), (1, 0, 1, 0, 0, 0, 0))
+time 9.5s
+LP: 4 undominated monomials tested, 4 can lead their row at some admissible weight (alpha >= 0)
+    ('D[0,1,2]', 2, ['s0', 's0'], (0, 1, 0, 0, 0, 0, 0), [np.float64(-50.0), np.float64(-50.0), np.float64(0.999), np.float64(0.999), np.float64(0.999), np.float64(0.999), np.float64(0.999), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(0.999), np.float64(0.999), np.float64(0.999), np.float64(0.999), np.float64(-50.0), np.float64(-50.0), np.float64(0.999), np.float64(0.999), np.float64(0.999), np.float64(0.999), np.float64(0.999), np.float64(0.0), np.float64(1.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0)])
+    ('T[3,0,3]', 2, ['s0', 's0'], (1, 0, 0, 1, 0, 0, 0), [np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(0.999), np.float64(0.999), np.float64(0.999), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(0.999), np.float64(0.999), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(0.999), np.float64(0.999), np.float64(0.999), np.float64(1.0), np.float64(0.0), np.float64(0.0), np.float64(50.0), np.float64(0.0), np.float64(0.0), np.float64(0.0)])
+    ('D[1,3,2]', 2, ['s0', 's0'], (1, 0, 1, 0, 0, 0, 0), [np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(0.999), np.float64(0.999), np.float64(0.999), np.float64(0.999), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(0.999), np.float64(0.999), np.float64(0.999), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(0.999), np.float64(0.999), np.float64(0.999), np.float64(0.999), np.float64(1.0), np.float64(0.0), np.float64(50.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0)])
+    ('D[1,3,2]', 2, ['s0', 's0'], (0, 0, 0, 1, 0, 0, 0), [np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(0.999), np.float64(0.999), np.float64(0.999), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(0.999), np.float64(0.999), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(0.999), np.float64(0.999), np.float64(0.999), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(1.0), np.float64(0.0), np.float64(0.0), np.float64(0.0)])
+time 9.8s
+L=11 (h0, g0) = (1, -6): built 4.7s; 85 conditions; .. backgrounds ['a2v', 'a3v', 'a4v', 'a5v', 'a6v', 'a7v', 'a8v']; other []
+rows 85; rows with zero face part: 0; nonlinear monomials 116307; undominated (alpha >= 0): 1; without an exact-background dominator (needed for alpha of any sign): 1
+first undominated monomials (k, normals, background exponents on ['a2v', 'a3v', 'a4v', 'a5v', 'a6v', 'a7v', 'a8v']):
+    (2, ('s0', 's0'), (0, 1, 0, 1, 0, 0, 0))
+time 9.5s
+LP: 1 undominated monomials tested, 1 can lead their row at some admissible weight (alpha >= 0)
+    ('T[2,0,5]', 2, ['s0', 's0'], (0, 1, 0, 1, 0, 0, 0), [np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(0.999), np.float64(0.999), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(0.999), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(-50.0), np.float64(0.999), np.float64(0.999), np.float64(0.0), np.float64(1.0), np.float64(0.0), np.float64(50.0), np.float64(0.0), np.float64(0.0), np.float64(0.0)])
+time 9.8s
+L=11 (h0, g0) = (3, 5): built 4.8s; 85 conditions; .. backgrounds ['a2v', 'a3v', 'a4v', 'a5v', 'a6v', 'a7v', 'a8v']; other []
+rows 85; rows with zero face part: 0; nonlinear monomials 116339; undominated (alpha >= 0): 0; without an exact-background dominator (needed for alpha of any sign): 0
+time 9.5s
+
+## dominance_control.py 11 3 5
+11 3 5 {'nl': 116339, 'nl_with_s0': 84106, 'dom_via_s0_exact': 84106, 'dom_via_xprime_exact': 112514, 'ctrl_strict_a2_fail': 766}
