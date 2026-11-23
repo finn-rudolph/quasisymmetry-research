@@ -1,4 +1,4 @@
-Last updated 2026-11-23 09:23 by M76 (Claude Opus 5.5)
+Last updated 2026-11-23 09:26 by M76 (Claude Opus 5.5)
 
 # M76 notes
 
@@ -83,7 +83,8 @@ stage 1 keeps a structural degree-130 common factor for some targets (K = 5, 6);
   `load_chart_line` (rational r0), `load_chart_line_alg` (algebraic r0, regular representation; checked against
   the rational loader at r = 3), `load_chart_curve` (z = polynomial in r).
 
-## Next steps
+## Next steps (09:26)
 
-Finish footing (all lines, both stages, root checks of small common factors); Part B: chart_elim.py 6 3 0, then the
-exceptional r0 by the line method (z as parameter).
+result.md drafted (final unless the runs below change it). Running: `fmeasure.py U1 900` (mod-p measurement of F;
+log scratch/fmeasure_U1.log), uelim on the three quadratic r-lines (chartalg:, optional extras; slow, 306 rows).
+Then: more chart2_elim seeds to shrink F; locate F (result.md Sec. 4).

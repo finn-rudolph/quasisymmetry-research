@@ -12,6 +12,7 @@ import m76lib
 from math import lcm
 def LOAD(line, lmax=11):
     if line.startswith('raw:'): return m76lib.load_raw(line[4:], lmax)
+    if line.startswith('chart:'): return m76lib.load_chart_line(line[6:])
     return m76lib.load_line(line, lmax)
 line = sys.argv[1]; K = int(sys.argv[2]); TO = int(sys.argv[3]) if len(sys.argv) > 3 else 600; CH = int(sys.argv[4]) if len(sys.argv) > 4 else 0
 d, ucols, N = LOAD(line)
@@ -36,7 +37,7 @@ for kk in range(K + 1):
             p = '+'.join('(%d)*t^%d' % (v, i) for i, v in sorted(pol.items()) if v)
             if p: terms.append('(%s)*gen(%d)' % (p, col))
         gens.append('+'.join(terms))
-fn = 'swarm/M76/scratch/sq_%s_K%d_c%d_z%d.sing' % (line.replace(':', '_'), K, CH, len(ZERO))
+fn = 'swarm/M76/scratch/sq_%s_K%d_c%d_z%d.sing' % (line.replace(':', '_').replace('/', 'o'), K, CH, len(ZERO))
 with open(fn, 'w') as fh:
     fh.write('ring R = %d, (t), (c, dp);' % CH + '\noption(redSB);\nmodule M = ' + ',\n'.join(gens) + ';\n')
     fh.write('int tt = timer;\nmodule S = std(M);\nprint("std done, size " + string(size(S)));\n')

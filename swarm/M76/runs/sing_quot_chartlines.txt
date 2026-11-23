@@ -1,0 +1,31 @@
+# M76 2026-11-23 09:24: Singular quotient mod 65521 on chart lines r = r0 (z the parameter, K = 2): sing_quot.py chart:<r0> 2 300 65521; generator degree 0 = unit ideal = no exceptional z on the line mod p
+## r0 = 5/7
+std done, size 96 
+target U1: quotient generators 1, deg 0 [1]: _[1]=1 [2]: 1 
+target U2: quotient generators 1, deg 0 [1]: _[1]=1 [2]: 1 
+target U3: quotient generators 1, deg 0 [1]: _[1]=1 [2]: 1 time 1 chart:5/7 K=2: 0.6s 
+
+## r0 = -11/3
+std done, size 96 
+target U1: quotient generators 1, deg 0 [1]: _[1]=1 [2]: 1 
+target U2: quotient generators 1, deg 0 [1]: _[1]=1 [2]: 1 
+target U3: quotient generators 1, deg 0 [1]: _[1]=1 [2]: 1 time 1 chart:-11/3 K=2: 0.6s 
+
+## r0 = 13
+std done, size 96 
+target U1: quotient generators 1, deg 0 [1]: _[1]=1 [2]: 1 
+target U2: quotient generators 1, deg 0 [1]: _[1]=1 [2]: 1 
+target U3: quotient generators 1, deg 0 [1]: _[1]=1 [2]: 1 time 1 chart:13 K=2: 0.6s 
+
+## r0 = 1/9
+std done, size 96 
+target U1: quotient generators 1, deg 0 [1]: _[1]=1 [2]: 1 
+target U2: quotient generators 1, deg 0 [1]: _[1]=1 [2]: 1 
+target U3: quotient generators 1, deg 0 [1]: _[1]=1 [2]: 1 time 1 chart:1/9 K=2: 0.6s 
+
+## r0 = -29/5
+std done, size 96 
+target U1: quotient generators 1, deg 0 [1]: _[1]=1 [2]: 1 
+target U2: quotient generators 1, deg 0 [1]: _[1]=1 [2]: 1 
+target U3: quotient generators 1, deg 0 [1]: _[1]=1 [2]: 1 time 1 chart:-29/5 K=2: 0.6s 
+
