@@ -1,4 +1,4 @@
-Last updated 2026-11-23 11:58 by M80 (Claude Opus 5.5)
+Last updated 2026-11-23 11:35 by M80 (Claude Opus 5.5)
 
 # M80: every point of the finite set F of M76's Theorem B passes (exact, computer-assisted)
 
@@ -51,8 +51,9 @@ t = ac(x_p)^d1 ac(y_p)^d2 is a nonzero root of the edge polynomial E_(g,w)(t) = 
 first lattice point of the edge; ac = the unit part with respect to a uniformiser, reduced mod P).
 Proof: the terms of minimal valuation must cancel modulo higher valuation; divide by the common power of the
 uniformiser and reduce. QED
-Axis complement: if y_p = 0 (resp. x_p = 0) and g(x, 0) is not identically 0, then g(x, 0) has unit coefficients, its
-Newton polygon is flat, and it has no nonzero root of positive valuation.
+Axis complement: if y_p = 0, x_p != 0, v(x_p) > 0 and g(x, 0) is not identically 0, then g(x, 0) has unit
+coefficients, a flat Newton polygon and hence no nonzero root of positive valuation; so such a point lies only on
+factors divisible by y (and symmetrically for x_p = 0).
 
 ## 2. Proof of Theorem C (l = 2^61 - 1; also run at 2^62 - 57)
 
@@ -79,10 +80,10 @@ every order. By Lemma V no point of F'_m reduces there. Hence every point of F'_
 Step 3 (enumeration and ranks, `floc.py`). Base order b (fewest undecided factors). For p in F'_m take phi in S_(b,m)
 through p. For every order s with phi not in S_(s,m), P_s(r) = prod_(psi in S_(s,m)) Res_z(phi, psi) lies in the
 ideal of (phi, f_s), so P_s(r_p) = 0, and its reduction (the z-leading coefficients are nonzero mod l, asserted, so
-Res commutes with reduction) vanishes at the reduction of r_p (integral by Step 2). So rbar_p is a root of
-G = gcd_s P_s mod l (orders with P_s = 0 mod l skipped). For each irreducible factor e of G (F_q = F_l[r]/(e)), zbar_p
-is a root of H = gcd of phi(rbar, z) and of prod_psi psi(rbar, z) over the orders (zero ones skipped; H = 0 never
-occurs, checked). For each irreducible factor h of H over F_q the rank of A_2 at the point is computed over
+Res commutes with reduction) vanishes at the reduction of r_p (r_p, z_p are integral by Step 2). So rbar_p is a root
+of G = gcd_s P_s mod l (orders with P_s = 0 mod l skipped). For each irreducible factor e of G (F_q = F_l[r]/(e)),
+zbar_p is a root of H = gcd of phi(rbar, z) (if phi involves z) and of prod_psi psi(rbar, z) over the orders (zero
+ones skipped; H = 0 never occurs, checked by the empty flag list). For each irreducible factor h of H over F_q the rank of A_2 at the point is computed over
 E = F_q[z]/(h) (regular representation: F_l-rank = [E : F_l] rank_E; checked against plain elimination,
 `test_rank.py`). By Lemma P, rank A_2(p) >= the rank at the orbit of its reduction.
 
@@ -97,15 +98,22 @@ So no point of F'_m reduces to a low-rank orbit.
 Conclusion: every p in F'_m reduces to an orbit of rank 96, so rank A_2(p) >= 96 (Lemma P), hence = 96 = rho, and
 Lemma R applies. QED
 
+Runs: `runs/certify_2305843009213693951.txt` (floc logs `runs/floc_U{1,2,3}_2305843009213693951.txt`: 44, 42, 44
+(factor, orbit) incidences), verdict `runs/check_certify_2305843009213693951.txt`: "certificate complete for all
+three targets: True". About 4 minutes per target.
+
 ## 3. Internal checks (not independent: own code)
 
-- Second prime l = 2^62 - 57: the whole of Sec. 2 again, the same obstructions and the same five low-rank points.
+- Second prime l = 2^62 - 57: the whole of Sec. 2 again (`runs/certify_4611686018427387847.txt`, verdict True), the
+  same obstructions and the same five low-rank points (42, 40, 42 incidences).
+- rho = 96 again with another pivot order (`rho.py 2 1`, `runs/rho_K2.txt`).
 - `test_rank.py`: rank_at (regular representation) equals plain Gaussian elimination over E at random points of
   degrees [E : F_l] = 1, 2, 2, 6, and nmod_mat ranks at the low-rank points (`runs/test_rank.txt`).
 - `tropcheck.py`: Newton polygon edges, normals and edge polynomials recomputed with qhull (scipy) for all 254
   distinct undecided factors: identical (`runs/tropcheck.txt`).
-- Enumeration against brute force (`brute.py`, all of F_p^2 at p = 1009) and against M76's `fmeasure.py` at 65521
-  (its seven F_p-points of F off the decided curves are among floc's orbits).
+- Enumeration against brute force (`brute.py`, all of F_p^2 at p = 1009, U1: the same 17 F_p-points as floc's
+  F_p-rational orbits, `runs/brute_p1009.txt`) and against M76's `fmeasure.py` at 65521 (its seven F_p-points of F off
+  the decided curves are among floc's orbits).
 
 ## 4. Remarks
 

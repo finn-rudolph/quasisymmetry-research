@@ -89,3 +89,8 @@ base order: #0 (26 undecided factors)
     orbit r = 4611686018427387839, z = 40 ([E:F_l] = 1, mult 3/1): rank A_2 = 39  ** BELOW rho [lc_z(phi) != 0 in F_q]
     (25.1s)
   phi 124626192533652638936476087883446072427718144*r^65 + 1014670... (deg_r 65, deg_z 35): orders used 7, tight order None, zero-resultant orders []; G degree 0 [r-integrality from tropint.py/infpar.py]; no point (49.4s)
+  phi 441044259228840614421166156842253813018469292289730112179404... (deg_r 89, deg_z 48): orders used 7, tight order None, zero-resultant orders []; G degree 30 [r-integrality from tropint.py/infpar.py]
+    orbit r = 2, z = 0 ([E:F_l] = 1, mult 1/1): rank A_2 = 94  ** BELOW rho [lc_z(phi) != 0 in F_q]
+    orbit r = 0, z = 4611686018427387846 ([E:F_l] = 1, mult 29/4): rank A_2 = 22  ** BELOW rho [z-integrality from tropint.py/infpar.py]
+    (67.3s)
+U2 mod 4611686018427387847: 40 point orbits of F' (mod l), rank below rho at 13; flags: [('LOWRANK', 39, 'x + 8', 'x + 4611686018427387807'), ('LOWRANK', 39, 'x + 8', 'x + 4611686018427387807'), ('LOWRANK', 39, 'x + 8', 'x + 4611686018427387807'), ('LOWRANK', 39, 'x + 8', 'x + 4611686018427387807'), ('LOWRANK', 22, 'x', 'x + 4611686018427387823'), ('LOWRANK', 22, 'x', 'x + 4611686018427387831'), ('LOWRANK', 39, 'x + 8', 'x + 4611686018427387807'), ('LOWRANK', 39, 'x + 8', 'x + 4611686018427387807'), ('LOWRANK', 39, 'x + 8', 'x + 4611686018427387807'), ('LOWRANK', 39, 'x + 8', 'x + 4611686018427387807'), ('LOWRANK', 39, 'x + 8', 'x + 4611686018427387807'), ('LOWRANK', 94, 'x + 4611686018427387845', 'x'), ('LOWRANK', 22, 'x', 'x + 1')]; 199s

@@ -82,3 +82,24 @@ base order: #0 (26 undecided factors)
     e = x + 2305843009213693949 (deg 1, mult 1): no z (H constant) [z-integrality from tropint.py/infpar.py]
     orbit r = 2305843009213693943, z = 40 ([E:F_l] = 1, mult 4/1): rank A_2 = 39  ** BELOW rho [lc_z(phi) != 0 in F_q]
     (10.2s)
+  phi 2623577050057544001721666376*r^39 + 162326821778921406645500... (deg_r 39, deg_z 22): orders used 7, tight order 3, zero-resultant orders []; G degree 0; no point (6.2s)
+  phi 1075282102425520069974189408*r^41 + 736645260801413545963214... (deg_r 41, deg_z 23): orders used 7, tight order None, zero-resultant orders []; G degree 6 [r-integrality from tropint.py/infpar.py]
+    e = x + 461168601842738789 (deg 1, mult 1): no z (H constant) [z-integrality from tropint.py/infpar.py]
+    e = x + 2305843009213693949 (deg 1, mult 1): no z (H constant) [z-integrality from tropint.py/infpar.py]
+    orbit r = 2305843009213693943, z = 40 ([E:F_l] = 1, mult 4/1): rank A_2 = 39  ** BELOW rho [lc_z(phi) != 0 in F_q]
+    (17.1s)
+  phi 540257846629299734802329350150592*r^45 + 3285061987498298701... (deg_r 45, deg_z 25): orders used 6, tight order None, zero-resultant orders []; G degree 0 [r-integrality from tropint.py/infpar.py]; no point (19.4s)
+  phi 4989643807642063612974249849216*r^48 + 521500733810118767665... (deg_r 48, deg_z 26): orders used 7, tight order None, zero-resultant orders []; G degree 6 [r-integrality from tropint.py/infpar.py]
+    e = x + 461168601842738789 (deg 1, mult 1): no z (H constant) [z-integrality from tropint.py/infpar.py]
+    e = x + 2305843009213693949 (deg 1, mult 1): no z (H constant) [z-integrality from tropint.py/infpar.py]
+    orbit r = 2305843009213693943, z = 40 ([E:F_l] = 1, mult 4/1): rank A_2 = 39  ** BELOW rho [lc_z(phi) != 0 in F_q]
+    (25.7s)
+  phi 133374651796147287605357114235487005124644864*r^68 + 8296817... (deg_r 68, deg_z 36): orders used 7, tight order None, zero-resultant orders []; G degree 5 [r-integrality from tropint.py/infpar.py]
+    orbit r = 2, z = 0 ([E:F_l] = 1, mult 1/1): rank A_2 = 94  ** BELOW rho [lc_z(phi) != 0 in F_q]
+    orbit r = 2305843009213693943, z = 40 ([E:F_l] = 1, mult 4/1): rank A_2 = 39  ** BELOW rho [lc_z(phi) != 0 in F_q]
+    (44.9s)
+  phi 441044259228840614421166156842253813018469292289730112179404... (deg_r 89, deg_z 48): orders used 7, tight order None, zero-resultant orders []; G degree 30 [r-integrality from tropint.py/infpar.py]
+    orbit r = 2, z = 0 ([E:F_l] = 1, mult 1/1): rank A_2 = 94  ** BELOW rho [lc_z(phi) != 0 in F_q]
+    orbit r = 0, z = 2305843009213693950 ([E:F_l] = 1, mult 29/4): rank A_2 = 22  ** BELOW rho [z-integrality from tropint.py/infpar.py]
+    (65.5s)
+U3 mod 2305843009213693951: 44 point orbits of F' (mod l), rank below rho at 15; flags: [('LOWRANK', 39, 'x + 8', 'x + 2305843009213693911'), ('LOWRANK', 39, 'x + 8', 'x + 2305843009213693911'), ('LOWRANK', 39, 'x + 8', 'x + 2305843009213693911'), ('LOWRANK', 39, 'x + 8', 'x + 2305843009213693911'), ('LOWRANK', 22, 'x', 'x + 2305843009213693927'), ('LOWRANK', 22, 'x', 'x + 2305843009213693935'), ('LOWRANK', 39, 'x + 8', 'x + 2305843009213693911'), ('LOWRANK', 39, 'x + 8', 'x + 2305843009213693911'), ('LOWRANK', 39, 'x + 8', 'x + 2305843009213693911'), ('LOWRANK', 39, 'x + 8', 'x + 2305843009213693911'), ('LOWRANK', 39, 'x + 8', 'x + 2305843009213693911'), ('LOWRANK', 94, 'x + 2305843009213693949', 'x'), ('LOWRANK', 39, 'x + 8', 'x + 2305843009213693911'), ('LOWRANK', 94, 'x + 2305843009213693949', 'x'), ('LOWRANK', 22, 'x', 'x + 1')]; 199s

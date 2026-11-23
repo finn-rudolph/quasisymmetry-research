@@ -1,4 +1,4 @@
-# Last updated 2026-11-23 11:24 by M80 (Claude Opus 5.5)
+# Last updated 2026-11-23 11:35 by M80 (Claude Opus 5.5)
 """Local test at the points at infinity of direction w = (-1, -2) (v(r) = -k, v(z) = -2k: h0 -> 0 with g0^2 = r^2/z
 finite), the second direction left by tropint.py's integrality test.
 Toric chart (u, T) = (1/r, r^2/z) (a torus automorphism; v(u) > 0, v(T) = 0 there). A factor f = sum c_ab r^a z^b

@@ -1,0 +1,10 @@
+# M80 2026-11-23 11:34:10: floc.py U1 65521 96 decided_M76.txt <M76 eight orders> (log scratch/floc_U1_p65521.log): F_p-rational orbits, against swarm/M76/runs/fmeasure_U1_s0-7.txt (M76's fmeasure.py, independent code) points off the decided lines r = 1, -4, 4/5 (13105), 20/3 (21847)
+floc: (0,16) (0,24) (0,65520) (13105,57662) (19438,9483) (2,0) (22670,37897) (26143,48102) (39830,11056) (51669,62483) (58271,50774) (59188,35074) (65513,40) 
+fmeasure: (51669,62483) (26143,48102) (39830,11056) (58271,50774) (22670,37897) (59188,35074) (19438,9483) U1:13F_p-rationalr0inthecandidateset,30F_p-pointsofFfound,Prop.1failsat0ofthem 
+U1 mod 65521: 44 point orbits of F' (mod l), rank below rho at 15;
+  low-rank orbit (r, z) = (-8, 40): rank 39 (10 phi)
+  low-rank orbit (r, z) = (0, -1): rank 22 (1 phi)
+  low-rank orbit (r, z) = (0, 16): rank 22 (1 phi)
+  low-rank orbit (r, z) = (0, 24): rank 22 (1 phi)
+  low-rank orbit (r, z) = (2, 0): rank 94 (2 phi)
+  other flags: []

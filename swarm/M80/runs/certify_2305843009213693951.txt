@@ -129,3 +129,33 @@ U3 mod 2305843009213693951, local test at (r, z) = (6/5, oo) in (x, y) = (r - r0
   axis factors (divisible by x / by y) per order: 0 / 0; axis flags: none
 U3: 0 directions with a common edge root -> certificate holds
 === U3: step 3, enumeration and ranks
+orbit lines: 45
+U3 mod 2305843009213693951: 44 point orbits of F' (mod l), rank below rho at 15;
+  low-rank orbit (r, z) = (-8, 40): rank 39 (10 phi)
+  low-rank orbit (r, z) = (0, -1): rank 22 (1 phi)
+  low-rank orbit (r, z) = (0, 16): rank 22 (1 phi)
+  low-rank orbit (r, z) = (0, 24): rank 22 (1 phi)
+  low-rank orbit (r, z) = (2, 0): rank 94 (2 phi)
+  other flags: []
+=== U3: step 4, local tests at the low-rank orbits
+U3 mod 2305843009213693951, local test at (r, z) = (-8, 40) (directions with w > 0): 8 orders; directions present in every order: 1
+  axis factors (divisible by x / by y) per order: 0 / 0; axis flags: none
+U3: 0 directions with a common edge root -> certificate holds
+U3 mod 2305843009213693951, local test at (r, z) = (0, -1) (directions with w > 0): 8 orders; directions present in every order: 2
+  w = (1, 1): common edge roots, gcd degree 1: x + 2147316302330252495
+     roots t (rational reconstruction of the linear factors, with multiplicity): [('-501/160', 1)]; non-linear factors: 0
+  axis factors (divisible by x / by y) per order: 0 / 0; axis flags: none
+U3: 1 directions with a common edge root
+U3 mod 2305843009213693951, local test at (r, z) = (0, 16) (directions with w > 0): 8 orders; directions present in every order: 1
+  axis factors (divisible by x / by y) per order: 0 / 0; axis flags: none
+U3: 0 directions with a common edge root -> certificate holds
+U3 mod 2305843009213693951, local test at (r, z) = (0, 24) (directions with w > 0): 8 orders; directions present in every order: 1
+  axis factors (divisible by x / by y) per order: 0 / 0; axis flags: none
+U3: 0 directions with a common edge root -> certificate holds
+U3 mod 2305843009213693951, local test at (r, z) = (2, 0) (directions with w > 0): 8 orders; directions present in every order: 1
+  axis factors (divisible by x / by y) per order: 0 / 0; axis flags: none
+U3: 0 directions with a common edge root -> certificate holds
+U3 mod 2305843009213693951, blow-up test at (r, z) = (0, -1), tangent (z - z0)/(r - r0) = -501/160: 8 orders; directions present in every order: 1
+  axis factors (divisible by x / by y) per order: 0 / 0; axis flags: none
+U3: 0 directions with a common edge root -> certificate holds
+### done 2026-11-23 11:33:20

@@ -1,0 +1,4 @@
+U1: 42 orbits; 10 local tests; low-rank orbits [('-8', '40'), ('0', '-1'), ('0', '16'), ('0', '24'), ('2', '0')]; OK
+U2: 40 orbits; 10 local tests; low-rank orbits [('-8', '40'), ('0', '-1'), ('0', '16'), ('0', '24'), ('2', '0')]; OK
+U3: 42 orbits; 10 local tests; low-rank orbits [('-8', '40'), ('0', '-1'), ('0', '16'), ('0', '24'), ('2', '0')]; OK
+certificate complete for all three targets: True

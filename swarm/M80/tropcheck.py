@@ -1,4 +1,4 @@
-# Last updated 2026-11-23 11:52 by M80 (Claude Opus 5.5)
+# Last updated 2026-11-23 11:35 by M80 (Claude Opus 5.5)
 """Second implementation of tropint.py's Newton-polygon step (internal check): for every undecided factor of every
 order (and every target), the edges of the Newton polygon computed with scipy.spatial.ConvexHull (qhull) instead of
 the monotone chain, inner normals by a different rule (normal pointing to the centroid), edge polynomials rebuilt from

@@ -1,4 +1,4 @@
-# Last updated 2026-11-23 11:23 by M80 (Claude Opus 5.5)
+# Last updated 2026-11-23 11:35 by M80 (Claude Opus 5.5)
 """Summary of a floc.py log: the orbits with rank below rho, as (r, z) small rationals by rational reconstruction
 (degree-1 orbits only; others printed raw), and the flags other than LOWRANK.  usage: lowrank.py log l"""
 import sys, ast

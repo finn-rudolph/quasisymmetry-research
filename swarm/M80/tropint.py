@@ -1,4 +1,4 @@
-# Last updated 2026-11-23 11:29 by M80 (Claude Opus 5.5)
+# Last updated 2026-11-23 11:35 by M80 (Claude Opus 5.5)
 """Integrality certificate (exact, mod l) for the points of F' (Theorem B's F minus the decided curves), and the
 analogous local test at a given point (r0, z0).
 

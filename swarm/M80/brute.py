@@ -1,4 +1,4 @@
-# Last updated 2026-11-23 11:44 by M80 (Claude Opus 5.5)
+# Last updated 2026-11-23 11:35 by M80 (Claude Opus 5.5)
 """Independent check of floc.py's enumeration (F_p-rational part) by brute force: all (r, z) in F_p^2 at which, for
 every order s, some undecided factor of S_(s,m) vanishes (numpy, each factor evaluated on the whole grid as
 R C Z^T mod p).  usage: brute.py U1|U2|U3 p decided_file json_files...   (prints the points, sorted)"""

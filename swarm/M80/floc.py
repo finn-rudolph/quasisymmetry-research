@@ -1,4 +1,4 @@
-# Last updated 2026-11-23 11:20 by M80 (Claude Opus 5.5)
+# Last updated 2026-11-23 11:35 by M80 (Claude Opus 5.5)
 # 11:18: integrality is now certified globally (tropint.py, infpar.py); the per-phi checks are reported only.
 """Locate Theorem B's finite set F (swarm/M76/theorem.md Sec. 5) modulo a prime l, COMPLETELY for the points that F's
 points can reduce to, and check the rank of the A2-Macaulay matrix A_2 there.

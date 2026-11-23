@@ -1,4 +1,4 @@
-# Last updated 2026-11-23 11:06 by M80 (Claude Opus 5.5)
+# Last updated 2026-11-23 11:35 by M80 (Claude Opus 5.5)
 """Exact generic rank rho of A_K (A2-Macaulay rows A2^k row_i, k <= K, of M75's scaled N, swarm/M75/mac.py) over
 Q(r, z): fraction-free elimination over Z[r, z] of ALL columns (row := a*row - b*pivot, a = piv/g != 0, rows divided by
 the gcd of their entries; every division exact in fmpz_mpoly). Pivot rows are in echelon form (independent over

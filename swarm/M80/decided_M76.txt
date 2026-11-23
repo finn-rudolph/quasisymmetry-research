@@ -1,4 +1,4 @@
-# Last updated 2026-11-23 11:24 by M80 (Claude Opus 5.5)
+# Last updated 2026-11-23 11:35 by M80 (Claude Opus 5.5)
 # Factors on whose zero set every chart point passes (Prop. 1 at every A2), exact, ACCEPTED (swarm/M76/REVIEW.md verdicts 4-5)
 r - 3
 7*r + z - 24

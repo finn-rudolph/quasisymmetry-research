@@ -1,1 +1,4 @@
+# M80 2026-11-23 10:57: SW_TIMEOUT=900 swarm/sw run M80 swarm/M80/rho.py 2 0
 K=2 seed=0: 153 Macaulay rows, 137 columns; pivots: 96 (of them 93 in non-target columns, 3 in the 3 target columns (0,U_m)); pool empty; rho = 96; 174.3s
+# M80 2026-11-23 11:33:48: rho.py 2 1 (another pivot order, internal check)
+K=2 seed=1: 153 Macaulay rows, 137 columns; pivots: 96 (of them 93 in non-target columns, 3 in the 3 target columns (0,U_m)); pool empty; rho = 96; 88.5s

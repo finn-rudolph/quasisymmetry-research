@@ -1,4 +1,4 @@
-# Last updated 2026-11-23 11:31 by M80 (Claude Opus 5.5)
+# Last updated 2026-11-23 11:35 by M80 (Claude Opus 5.5)
 """Internal test of floc.py's rank_at (regular representation over F_l): against plain Gaussian elimination over the
 residue field F_q[z]/(h) written with fq_default arithmetic (field of degree k*d built as one fq_default field), at
 random points of degrees (k, d) = (1, 1), (2, 1), (1, 2), (3, 2); and at an F_l-point against nmod_mat directly.

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Last updated 2026-11-23 11:26 by M80 (Claude Opus 5.5)
+# Last updated 2026-11-23 11:35 by M80 (Claude Opus 5.5)
 # Theorem C (theorem.md) for one prime l: every step for U1, U2, U3 over M76's eight chart orders.
 # usage (from the repository root): swarm/M80/certify.sh <l>      (writes to stdout)
 set -u

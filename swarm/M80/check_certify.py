@@ -1,4 +1,4 @@
-# Last updated 2026-11-23 11:39 by M80 (Claude Opus 5.5)
+# Last updated 2026-11-23 11:35 by M80 (Claude Opus 5.5)
 """Reads a certify.sh log and checks that the fixed lists of local tests in certify.sh cover what the global steps
 found: per target, the global directions with a common edge root are only (-1, -2) (roots T in {1/2, 3/8}) and
 (0, -1) (roots r in {2, 6/5}), no non-linear factor; every local test holds (no common ray with a common edge root,
