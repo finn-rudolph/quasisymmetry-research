@@ -1,8 +1,8 @@
-Last updated 2026-11-22 21:23 by X41 (Codex), structural assistant
+Last updated 2026-11-22 21:35 by X41 (Codex), structural assistant
 
 # All-parameter zero-offset exclusion on the four original guard lines
 
-Evidence: exact rational necessary resultants, exact finite-algebra arithmetic at p=65521, and the finite-model proof below. The new finite-algebra certificates await independent replay. Their isolated modular output is labelled modular; the characteristic-zero conclusion uses every finiteness and unit hypothesis below.
+Evidence: exact rational necessary resultants, exact finite-algebra arithmetic at p=65521, and the finite-model proof below. Independent Singular replay has passed all four complete certificates, including source resultants, p-integrality, every cover/unit/Euclidean witness and the final original-source unit identity; see `guard_zero_finite_audit.md`. Formal referee grading remains separate. Their isolated modular output is labelled modular; the characteristic-zero conclusion uses every finiteness and unit hypothesis below.
 
 For each r=-16,-8,2,8, no FULL original normalized stage-11 solution with all line-specific offsets zero exists at any h!=0,g=r*h. This does not exclude nonzero-offset solutions. The offsets are those of `guard_offsets.py`, and the ORIGINAL constant source rows and their exact necessary resultants are in `guard_zero_offsets_<line>.json.gz`. No generic-chart candidate coverage is substituted for these original rows.
 
@@ -45,4 +45,4 @@ That quotient is finite over the local ring O. Nakayama therefore makes it zero 
 
 Run `swarm/sw run X41 swarm/X41/guard_zero_finite.py --line <line> --prime 65521`. Files `runs/guard_zero_finite_<line>_p65521.json.gz` retain W over Q and mod p, every coefficient-unit Bezout witness, all Euclidean divisions with remainder normalizations, A0,B0, and every final parameter-gcd Bezout identity. Logs are the matching `.txt` files. Each run takes about0.1 seconds and36MB.
 
-The first m16 diagnostic stopped correctly at a nonunit constant remainder of degree56. This was a required quotient of the parameter algebra, not a failed theorem. The completed driver retains that relation and intersects the remaining source residues instead of dividing the nonunit. Independent replay and formal referee grading remain separate.
+The first m16 diagnostic stopped correctly at a nonunit constant remainder of degree56. This was a required quotient of the parameter algebra, not a failed theorem. The completed driver retains that relation and intersects the remaining source residues instead of dividing the nonunit.

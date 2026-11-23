@@ -1,3 +1,3 @@
 COPRIME_QUOTIENT_PENCILS r 6 [(4, 168), (7, 173)]
 COPRIME_QUOTIENT_PENCILS z 1 [(4, 236), (7, 241)]
-OUTPUT {'file': 'scaled_offset_T_pencil_finish.json.gz', 'sha256': '3a2bd904d2552760e941610abd948f001f5eed7a9026f97162743de1aa73ed3a', 'bytes': 158958} seconds 1.1814789170020958 rss_kb 48224
+OUTPUT {'file': 'scaled_offset_T_pencil_finish.json.gz', 'sha256': '63517abe3effa869a4c474b4b7805f72654baaf5ef1e02072129f07682489601', 'bytes': 158958} seconds 1.1825048269965919 rss_kb 48516

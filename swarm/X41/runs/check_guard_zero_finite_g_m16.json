@@ -1,0 +1,72 @@
+{
+  "passed": true,
+  "seconds": 0.40275325599941425,
+  "peak_RSS_KB": 24948,
+  "limit_reason": null,
+  "fatal_log_messages": [],
+  "updated": "2026-11-22 21:33 by X41 (Codex)",
+  "line": "g_m16",
+  "prime": 65521,
+  "parameter_cover_degree": 116,
+  "A_cover_degree": 9,
+  "B_cover_degree": 2,
+  "unit_witnesses": 14,
+  "euclidean_traces": 2,
+  "rational_coefficient_denominator_checks": 893,
+  "final_original_rows": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "sources": {
+    "swarm/X41/runs/guard_zero_finite_g_m16_p65521.json.gz": "f6e2b79e6f9903411e272057d6f393c8afa105cfd814886e8af9e10f9b1f3ca2",
+    "swarm/X41/runs/guard_explicit_g_m16_zero.json.gz": "80e94817b2a928d63fb0ecd816049351c5d86fa671c3907439a026dfe9e80d90",
+    "swarm/X41/runs/guard_zero_offsets_g_m16.json.gz": "8c99f2faaf0813e297a4596257189fed932af8cbe040793c969252df77fb3cf0",
+    "swarm/X41/runs/guard_offsets_g_m16.json.gz": "763e6b84c8c9b7b8b83901b91059930b3822274c3a028bbf977ba234c2cdd129",
+    "swarm/X41/runs/check_guard_zero_offsets.json": "bee12b5ac8ccfb99cc4fa6912ea67b016995936201b92452ae6feb48e79dcc32"
+  },
+  "scope": "Independent exact rational parameter-resultant and squarefree-cover replay, p-integrality, all modular units/Euclidean chains, original finite A/B covers, and final source unit identity. Together with the finite-model Nakayama proof excludes every original zero-offset solution on this line; nonzero offsets are separate.",
+  "artifacts": [
+    {
+      "name": "check_guard_zero_finite_g_m16.arithinput000.sing",
+      "bytes": 159266,
+      "sha256": "7ddcbfa10044736a5c8fd537ba9f5aca20286afda1f6e14f088d223d6ad528e2",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_guard_zero_finite_g_m16.arithinput000.sing",
+          "sha256": "7ddcbfa10044736a5c8fd537ba9f5aca20286afda1f6e14f088d223d6ad528e2"
+        }
+      ]
+    },
+    {
+      "name": "check_guard_zero_finite_g_m16.sing",
+      "bytes": 117455,
+      "sha256": "e6ceb19b0710806821b55eea0eaa6d9d35ca6766cc2e169ccc19085d2cdbab67",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_guard_zero_finite_g_m16.sing",
+          "sha256": "e6ceb19b0710806821b55eea0eaa6d9d35ca6766cc2e169ccc19085d2cdbab67"
+        }
+      ]
+    },
+    {
+      "name": "check_guard_zero_finite_g_m16.solver.txt",
+      "bytes": 274,
+      "sha256": "e865ff66fa597bae25eefc34246756d1ae1e15d406460b3a9d495fc8b37b1d95",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_guard_zero_finite_g_m16.solver.txt",
+          "sha256": "e865ff66fa597bae25eefc34246756d1ae1e15d406460b3a9d495fc8b37b1d95"
+        }
+      ]
+    }
+  ]
+}

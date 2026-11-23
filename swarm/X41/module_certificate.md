@@ -1,4 +1,4 @@
-Last updated 2026-11-22 21:29 by X41 (Codex), independent assistant
+Last updated 2026-11-22 21:33 by X41 (Codex), independent assistant
 
 # Necessary cubic module certificate
 
@@ -60,13 +60,14 @@ syntax error and an unavailable `unitmat` helper; their logs are retained and
 were rejected by the fail-closed runner.
 
 The first exact fixed `(r,z)=(6,1)` calibration reached four basis vectors but
-was interrupted at its 120-second limit during Singular `lift(G,M)`, at
+was interrupted at its 120-second limit after `liftstd` returned, at
 158448 KB peak child RSS. Its manifest is explicitly incomplete; no dimension,
 length, or source equality is claimed. The improved driver uses checked direct
 module division for the reverse map and preserves the basis earlier. The second
 120-second calibration under `module_fixed_6_1_v2` was interrupted at 164492 KB
-while normalizing the returned transform, before reverse division or complete
-artifact export. The final driver skips redundant division by 1 of already
+between the lift return and the first transformation export. The logs do not
+identify the exact expensive statement; redundant transform normalization is
+one plausible source. The final driver skips division by 1 of already
 monic columns; its toy certificate and replay pass. No further fixed-slice run
 has been launched locally. The optional longer cluster calibration is recorded
 in the request, and neither local interruption supplies a mathematical result.
@@ -74,5 +75,8 @@ in the request, and neither local interruption supplies a mathematical result.
 The final generic input `runs/module_Q_generic_v2.manifest.json` is generated
 only. The earlier `module_Q_generic` generation is superseded and is not the
 requested input.
-The long resource request is in `cluster/module_request.md`. No generic solver
+The registered long resource request is `sigma11_module_Q` in
+`cluster/README.md`; the parent merged and removed the separate proposal to
+avoid duplicate request text. The submitted driver and final input are frozen.
+No generic solver
 has been run by this assistant.

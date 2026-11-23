@@ -1,6 +1,14 @@
-Last updated 2026-11-22 21:30 by X41 (Codex)
+Last updated 2026-11-22 21:38 by X41 (Codex)
 
 Status: RESUMED by explicit user/orchestrator instruction. Turn1 report archived as result_turn1.md; the active target is all-parameter Sigma10 and Gamma11.
+
+## 2026-11-22 21:38: real located failures and stronger boundary exclusions
+
+- Five real stage11 sign orbits located by exact rational contraction boxes, pending independent replay. Two are elliptic: positiveh representatives approximately(0.293058478023475729,1.491789592472409259) and(1.829186194747056612,-0.257147439003049881). The otherthree are nonelliptic. This constructs ten distinct real parameterpairs, four elliptic, without asserting completeness or identification with the806p-adicorbits. real_gamma_points.md andreal_gamma_interval.py/json/txt. Discovery used70seeds fromexistingstage10fibres only(5.34s/123MB); exactintervalrun about12s/38MB. K-nonvanishing addition isbeingreplayednow.
+- ALLfour full original guard-line zero-offset exclusions are now independently replayed, including55unit witnesses,8Euclidean chains, completefinitecovers andallsource residues. guard_zero_finite_audit.md. Full nonzero-offsetcases remain separate. Structure has a newr=-16off-linear-support finite-model exclusion and is continuingtheotherlines.
+- Restrictedgeneric T-chart finitecontainer proof is written in scaled_offset_T_pencil_proof.md: exact globaldeterminantquotients E4,E7 havecoprimeattaineddegreepencils. Root-specificJdivision removes the apparentRcguard; Qc andLambda/lower-rankcasesremain. Qc has an exact linearbeta graph and alternativekernelchart, with finite/proper closed-fibre exclusionbeingprepared. Independentpencilaudit requested.
+- New sigma11_module_Q request REQ21:31 for exact14-columnmoduleoverQ(r,z)[A,B],1core16GB48h, frozenv2inputs andtoycontrols. RURcheckpointrequest/recoverywrapper notified; noOUTyet.
+- Main affine10_Q_local6(session76313) active,latest9002s/2.21GB;6GB/10500s. Noresult.md.
 
 ## 2026-11-22 21:30: RUR serialization control and recovery wrapper
 

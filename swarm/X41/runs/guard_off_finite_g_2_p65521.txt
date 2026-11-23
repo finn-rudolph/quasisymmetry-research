@@ -1,0 +1,7 @@
+split 258 -> 4+254 seconds 1.237 rss 53760
+EMPTY rank-drop base 4 seconds 1.903 rss 54560
+leaf Wdegree 254 EMPTY A seconds 2.416 rss 56800
+split 258 -> 4+254 seconds 3.504 rss 60320
+EMPTY rank-drop base 4 seconds 4.165 rss 61280
+leaf Wdegree 254 EMPTY A seconds 5.032 rss 66880
+DONE seconds 6.931 rss 68480

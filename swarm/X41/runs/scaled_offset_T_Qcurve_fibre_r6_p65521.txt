@@ -1,0 +1,4 @@
+ORIGINAL_ROW 0 degree 1 running_gcd_degree 1 seconds 0.207
+ORIGINAL_ROW 4 degree 3 running_gcd_degree 0 seconds 0.34
+ORIGINAL_ROW 7 degree 3 running_gcd_degree 0 seconds 0.525
+OUTPUT {'file': 'scaled_offset_T_Qcurve_fibre_r6_p65521.json.gz', 'sha256': '101e2fc9c983b2cfcfff1819227220ec697e6e5b6e5fd8baf0cc9463ce37dff0', 'bytes': 9232} seconds 0.5324808459990891 rss_kb 43220

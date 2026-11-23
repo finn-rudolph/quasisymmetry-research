@@ -1,0 +1,5 @@
+LINEAR_GRAPH terms 198 326 degrees (0, 19, 16) (0, 25, 20)
+GRAPH_SUBSTITUTION P Qc_quotient_terms 1496 seconds 0.319
+GRAPH_SUBSTITUTION oldU Qc_quotient_terms 353 seconds 0.347
+ALT_CROSS_COMMON_NORM_GCD 1
+OUTPUT {'file': 'scaled_offset_T_Qcurve.json.gz', 'sha256': '6825cafbb3e258091297f31bde7af7d8b8dfd1ebfe52704f2f552f21f9c82720', 'bytes': 107189} seconds 0.4201169799925992 rss_kb 38528

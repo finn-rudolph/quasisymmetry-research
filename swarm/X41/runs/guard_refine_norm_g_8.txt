@@ -1,0 +1,8 @@
+START branch 0 factor 0 Adegrees 7 8
+NORM degree 199 seconds 0.576 rss 40712
+START branch 0 factor 1 Adegrees 7 17
+NORM degree 264 seconds 1.776 rss 41032
+REFINED BRANCH 0 degree 268
+START branch 1 factor 0 Adegrees 17 7
+NORM degree 264 seconds 3.532 rss 49608
+START branch 1 factor 1 Adegrees 17 22

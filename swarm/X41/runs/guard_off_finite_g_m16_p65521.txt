@@ -1,3 +1,11 @@
-OPEN A leading-cover degeneracy seconds 0.452 rss 60860
-OPEN A leading-cover degeneracy seconds 0.592 rss 60860
-DONE seconds 0.701 rss 60860
+rational leading split 264 -> 263+1 seconds 0.733 rss 61328
+split 263 -> 95+168 seconds 1.104 rss 61328
+EMPTY rank-drop base 95 seconds 1.463 rss 61328
+leaf Wdegree 168 EMPTY A seconds 2.226 rss 66068
+leaf Wdegree 1 EMPTY A seconds 2.834 rss 66708
+rational leading split 428 -> 427+1 seconds 3.7 rss 70868
+split 427 -> 95+332 seconds 4.326 rss 74548
+EMPTY rank-drop base 95 seconds 4.699 rss 76148
+leaf Wdegree 332 EMPTY A seconds 8.06 rss 92468
+leaf Wdegree 1 EMPTY A seconds 11.336 rss 94228
+DONE seconds 18.363 rss 96628

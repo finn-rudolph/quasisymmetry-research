@@ -14,7 +14,7 @@ def main():
     paths=[HERE/'runs'/name for name in source_names];model,row0,row4,row7,cert=[json.loads(gzip.decompress(p.read_bytes())) for p in paths]
     P=parse(model['P'],c,names);lam=parse(model['P_leading_coefficient'],c,names);q=2*r-3*z+6
     Qcurve=parse(cert['Qcurve'],c,names);Rcurve=parse(cert['Rcurve'],c,names)
-    guard=r*q*lam;assert Qcurve.gcd(Rcurve).total_degree()==0
+    guard=z*r*(r+8)*(r+16)*(r-2)*(r-8)*q*lam;assert Qcurve.gcd(Rcurve).total_degree()==0
     assert Qcurve.gcd(guard).total_degree()==0 and Rcurve.gcd(guard).total_degree()==0
     norm_old=parse(cert['norm_old_U'],c,names);assert (norm_old/Qcurve).gcd(Qcurve).total_degree()==0
     def trunc(f):return c.from_dict({m:v for m,v in f.to_dict().items() if m[1]<2})
