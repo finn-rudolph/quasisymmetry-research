@@ -43,7 +43,7 @@ As in `rounds/R9/LANES.md` D; current list: `swarm/sw facts render --index --ope
 
 ## Lanes
 
-Next free IDs: M79 (Claude), X42 (Codex). M77: check done, lane waits for M77/Q2PLANE; M78: check, no lane.
+Next free IDs: M80 (Claude), X42 (Codex); M79 prior-art check running. M77: check done, lane waits for M77/Q2PLANE; M78: check, no lane.
 
 | ID | Question | Model, cores | Started | State |
 |---|---|---|---|---|
