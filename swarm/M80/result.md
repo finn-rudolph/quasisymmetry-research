@@ -1,4 +1,4 @@
-Last updated 2026-11-23 12:04 by M80 (Claude Opus 5.5)
+Last updated 2026-11-23 12:24 by M80 (Claude Opus 5.5)
 
 # M80 result: every point of the finite set F of M76's Theorem B passes; the v_s0 = 0 half of J11 is injective on all of X41's chart (exact, not refereed)
 
@@ -33,6 +33,7 @@ reductions modulo one prime of ALL points of F at once (Sec. 2). For the record:
 | Theorem C for U1, U2, U3 | exact (one prime suffices): l = 2^61 - 1, verdict "certificate complete for all three targets: True"; repeated at l = 2^62 - 57 (same verdict, same obstructions, same five points) | `certify.sh`, `check_certify.py`, `runs/check_certify_<l>.txt` |
 | Automatic driver (obstructions found by the program, general toric charts, recursive local tests) | same verdict, U1-U3 | `autocert.py`, `runs/autocert_m76_2305843009213693951.txt` |
 | Cross-check on ANOTHER elimination: the referee's three chart orders (`swarm/M76/review/indep_chart.py`, own code, another pivot rule; F_ref much larger) through autocert.py | see Sec. 3 (running at the time of writing) | `runs/indep_chart_s0-10-11.txt`, `runs/autocert_indep_2305843009213693951.txt` |
+| Lines r = -36/13, -4/3, 10/7, 18/7 (the rational r-lines of the referee's orders): every chart point passes at every A2 | exact (M76's line method, copied: `uelim_m76.py chart:r0 2 0,1,2,3`, every elimination ends in e_U; `rootcheck_m76.py` at the 7 common factors, all rank 96 and pass) | `runs/uelim_reflines.txt`, `runs/rootcheck_reflines.txt`, `decided_ref.txt` |
 | Internal checks of the engine | rank_at = plain elimination over F_(l^k) (degrees 1-6) and nmod ranks at low-rank points; Newton polygons recomputed with qhull for all 254 undecided factors (identical); floc's F_p-points = brute force over F_1009^2 (17 points, U1); contain M76's seven fmeasure F_p-points at 65521 | `test_rank.py`, `tropcheck.py`, `brute.py`, `runs/test_rank.txt`, `runs/tropcheck.txt`, `runs/brute_p1009.txt`, `runs/fmeasure_compare_p65521.txt` |
 
 Footing: M76's Theorem B with its factor sets (`swarm/M76/scratch/chart2_K2_{0,1-2-3,4-5-6-7}.json`, sha256 equal to

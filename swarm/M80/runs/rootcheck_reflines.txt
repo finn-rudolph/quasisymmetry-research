@@ -1,0 +1,14 @@
+line chart:-36/13 K=2 f=3354*x + (-18169) (degree 1): A over Q(tau0) is 153 x 261, rank 96 (rank_Q 96); 0.1s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 0.2s
+line chart:-36/13 K=2 f=169*x + (-40072) (degree 1): A over Q(tau0) is 153 x 261, rank 96 (rank_Q 96); 0.1s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 0.2s
+line chart:-4/3 K=2 f=x + (-88) (degree 1): A over Q(tau0) is 153 x 261, rank 96 (rank_Q 96); 0.0s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 0.2s
+line chart:10/7 K=2 f=315*x + (-1438) (degree 1): A over Q(tau0) is 153 x 261, rank 96 (rank_Q 96); 0.1s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 0.2s
+line chart:10/7 K=2 f=49*x + (-484) (degree 1): A over Q(tau0) is 153 x 261, rank 96 (rank_Q 96); 0.1s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 0.2s
+line chart:18/7 K=2 f=49*x + (-2836) (degree 1): A over Q(tau0) is 153 x 261, rank 96 (rank_Q 96); 0.1s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 0.2s
+line chart:18/7 K=2 f=5817*x + (-110210) (degree 1): A over Q(tau0) is 153 x 261, rank 96 (rank_Q 96); 0.1s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 0.2s
