@@ -1,0 +1,14 @@
+# ref_cert_many swarm/M79/scratch/union_final.npy: 1130 random points (seed -1) of 183952, 0 already done; 3 workers, PREC 400, RHO 120; 2026-11-23 14:17
+  200 done (172 s)
+  400 done (327 s)
+  600 done (501 s)
+  800 done (670 s)
+  1000 done (830 s)
+certified: 1127 of 1130 (Krawczyk PASS, g s != 0 on the box, within 1e-6 of M79); rank C = 26 certified at 1128; largest margin 4.7e-20; largest distance to M79 8.5e-08; float64 overflow (started in acb) 2; 940 s
+  not certified: index 53941 {'krawczyk': None, 'margin': None, 'g_excl0': None, 's_excl0': None, 'dist_to_M79': None, 'error': "ValueError('array must not contain infs or NaNs')"}
+  not certified: index 54234 {'krawczyk': False, 'margin': 3.1812673373419264e+37, 'g_excl0': True, 's_excl0': True, 'dist_to_M79': 5092.42311161191, 'error': None}
+  not certified: index 56900 {'krawczyk': None, 'margin': None, 'g_excl0': None, 's_excl0': None, 'dist_to_M79': None, 'error': "ValueError('array must not contain infs or NaNs')"}
+distinctness: 2758 pairs of certified points within 1e-2 in (g, s); smallest scaled distance in (core, g, s) 4.01e-03 (box radii 2^-120 relative)
+distinct certified points of E_T over h = 1: 1127
+with conjugates: 1127 real + 2 x 0 non-real = 1127, of which 0 coincide (pairs both sampled): 1127 distinct certified points of E_T over h = 1
+real certified points: 1127; D_ell sign of g (g - 4 + 4 s) on the box: {'+': 434, '-': 693}

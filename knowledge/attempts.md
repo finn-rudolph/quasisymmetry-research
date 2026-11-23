@@ -1,4 +1,4 @@
-Last updated 2026-11-23 13:27 by the referee of M80 (Claude Opus 5.5)
+Last updated 2026-11-23 14:37 by the referee of M79 (Claude Opus 5.5)
 
 # Knowledge base: ledger of attempts per open statement
 
@@ -236,7 +236,7 @@ D_ell = {g0 s0 != 0, g0 (g0 - 4h0 + 4s0) > 0} ([[6394de0d|Scope of (AX) in Theor
 - M79 (round 10, Opus; measurement; I44, U20): the size of E_T's fibre over h = 1 by numerical monodromy from M65's
   real jet (M70's kernel form in float64; local runs and 4 x 62 cluster cores, 100 min). Outcome: 183952 points, at
   least 183889 verified ([[edc3b52d|E_T's component through M65's jet meets h = 1 in >= 183889 points (M79)]],
-  numerical); the referee certified 5264 of them in M56's raw model, so E_T has more than 10^4 points over h = 1
+  numerical); the referee certified 6341 of them in M56's raw model, so E_T has more than 10^4 points over h = 1
   ([[902f1626|E_T has more than 10^4 points over h = 1 (M79)]], exact); size a few 1e5 (heuristic; the estimates
   still rose with the sample); 1130 real points, 434 in D_ell (I56). Stopped: measurement done; route 1 (one section
   lifted along h) and every route that needs a complete plane section of E_T are priced out (2e4-9e4 core-h), and

@@ -1,0 +1,3 @@
+final s13: 211892 rows, 0 with an exactly zero coordinate
+11:55 copy: of its 144654 non-zero rows, 144654 equal the final row at the same index; its 746 zero rows are filled in the final file: True
+final s13 with conjugates: 423784 rows; not in union_final: 101710 rows, 50855 distinct new points; union would be 234807

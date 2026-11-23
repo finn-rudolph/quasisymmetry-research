@@ -1,0 +1,33 @@
+# ref_track_diag swarm/M79/scratch/review/edges_detoured.jsonl: 8 edges, 8 not "same"; 2026-11-23 14:21
+cl/bfs_s13 parent 7426 -(loop 3: [(1+0j), (0.432+0.232j), (-2.204+2.069j), (1+0j)])-> child 92466; mine: other
+  (1) M79 tracker, straight polygon: distance to the child 1.7e+00, to my endpoint 9.2e-11; nearest union point at 5.6e-01 (2s)
+  (2) M79's tracker reaches the child by "edge 2 detour +1" (42s)
+  (3) my tracker on that variant: distance to the child 9.3e-12 (4259 steps, 47s): EXPLAINED
+cl/bfs_s13 parent 8734 -(loop 5: [(1+0j), (5.095+3.719j), (0.173-0.27j), (1+0j)])-> child 104383; mine: other
+  (1) M79 tracker, straight polygon: fails (3s)
+  (2) M79's tracker reaches the child by "edge 0 detour +1" (3s)
+  (3) my tracker on that variant: fails (54s)
+cl/bfs_s13 parent 5448 -(loop 3: [(1+0j), (0.432+0.232j), (-2.204+2.069j), (1+0j)])-> child 72199; mine: other
+  (1) M79 tracker, straight polygon: fails (3s)
+  (2) M79's tracker reaches the child by "edge 1 detour +1" (35s)
+  (3) my tracker on that variant: distance to the child 4.1e-11 (7152 steps, 161s): EXPLAINED
+bfsC parent 94 -(loop 8: [(1+0j), (-0.173-0.534j), (-0.328-1.12j), (1+0j)])-> child 1909; mine: other
+  (1) M79 tracker, straight polygon: fails (1s)
+  (2) M79's tracker reaches the child by "edge 0 detour +1" (3s)
+  (3) my tracker on that variant: distance to the child 1.4e-11 (1436 steps, 28s): EXPLAINED
+bfsC parent 219 -(loop 11: [(1+0j), (0.352+0.462j), (-0.673+1.371j), (1+0j)])-> child 4394; mine: other
+  (1) M79 tracker, straight polygon: fails (2s)
+  (2) M79's tracker reaches the child by "edge 0 detour +1" (2s)
+  (3) my tracker on that variant: distance to the child 3.3e-11 (3922 steps, 75s): EXPLAINED
+cl/bfs_s13 parent 7047 -(loop 7: [(1+0j), (-0.349+2.834j), (1.581-0.155j), (1+0j)])-> child 88848; mine: other
+  (1) M79 tracker, straight polygon: fails (2s)
+  (2) M79's tracker reaches the child by "edge 0 detour +1" (3s)
+  (3) my tracker on that variant: distance to the child 6.4e-13 (2327 steps, 22s): EXPLAINED
+cl/bfs_s13 parent 11298 -(loop 6: [(1+0j), (-1.846-0.979j), (2.849+0.62j), (1+0j)])-> child 126679; mine: other
+  (1) M79 tracker, straight polygon: fails (4s)
+  (2) M79's tracker reaches the child by "edge 1 detour +1" (40s)
+  (3) my tracker on that variant: fails (53s)
+cl/bfs_s13 parent 4695 -(loop 6: [(1+0j), (-1.846-0.979j), (2.849+0.62j), (1+0j)])-> child 63959; mine: other
+  (1) M79 tracker, straight polygon: fails (7s)
+  (2) M79's tracker reaches the child by "edge 0 detour +1, sub-edge 0 detour +1" (6s)
+  (3) my tracker on that variant: fails (94s)

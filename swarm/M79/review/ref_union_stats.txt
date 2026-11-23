@@ -1,0 +1,6 @@
+pairs of union points whose (g, s) agree to 1e-08 (scaled max-norm): 0
+pairs of union points whose (g, s) agree to 1e-06 (scaled max-norm): 0
+pairs of union points whose (g, s) agree to 1e-04 (scaled max-norm): 0
+conjugate of every point in the union (scaled max-norm < 1e-6): 183952 of 183952
+real points (|Im| / scale < 1e-8): 1130; in D_ell: 434; nearly real (1e-8 .. 1e-4): 0
+smallest |g| 2.14e-04, smallest |s| 1.70e-06, largest |X| 9.45e+07, largest |g| 54.3

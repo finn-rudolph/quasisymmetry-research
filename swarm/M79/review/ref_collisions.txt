@@ -1,0 +1,2 @@
+swarm/M79/scratch/cl/final/bfs_s13: tasks {'stay': 153232, 'new': 106604, 'known': 138059, 'fail': 28568, 'detoured': 41041}
+straight (undetoured) successful tasks checked: 356854; collisions (two starts, one end, same loop): 0

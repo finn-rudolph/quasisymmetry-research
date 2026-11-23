@@ -1,0 +1,49 @@
+cl/bfs_s11     294 -l0 ->   2702  mine: same   unrecorded
+cl/bfs_s14     679 -l15->   5629  mine: same   unrecorded
+cl/bfs_s13    2842 -l3 ->  40190  mine: same   M79 straight
+cl/bfs_s13    7426 -l3 ->  92466  mine: other  M79 detoured
+cl/bfs_s13    7363 -l12->  91925  mine: fail   M79 detoured
+cl/bfs_s13    2140 -l7 ->  31427  mine: other  M79 straight
+cl/bfs_s11    1802 -l14->  17228  mine: other  unrecorded
+cl/bfs_s13    3287 -l5 ->  46165  mine: fail   M79 straight
+cl/bfs_s11    2296 -l5 ->  21489  mine: same   unrecorded
+cl/bfs_s13    6568 -l5 ->  83952  mine: fail   M79 straight
+cl/bfs_s13   13163 -l15-> 140369  mine: same   M79 straight
+cl/bfs_s13    8734 -l5 -> 104383  mine: other  M79 detoured
+cl/bfs_s14    1419 -l3 ->  12049  mine: same   unrecorded
+cl/bfs_s13   12418 -l5 -> 135248  mine: fail   M79 straight
+cl/bfs_s12    1248 -l14->  10698  mine: same   unrecorded
+cl/bfs_s13    4983 -l10->  66925  mine: stay   M79 straight
+cl/bfs_s13   11639 -l15-> 129327  mine: same   M79 straight
+cl/bfs_s13    5448 -l3 ->  72199  mine: other  M79 detoured
+cl/bfs_s13    9713 -l11-> 113085  mine: same   M79 straight
+cl/bfs_s11    3331 -l4 ->  30917  mine: same   unrecorded
+bfsC            94 -l8 ->   1909  mine: other  M79 detoured
+cl/bfs_s13     415 -l15->   6603  mine: same   M79 straight
+cl/bfs_s12    2986 -l3 ->  24624  mine: same   unrecorded
+cl/bfs_s13   11705 -l11-> 129902  mine: fail   M79 straight
+cl/bfs_s11    1291 -l15->  12376  mine: same   unrecorded
+cl/bfs_s13    5531 -l12->  73024  mine: other  M79 straight
+cl/bfs_s11     564 -l14->   5493  mine: same   unrecorded
+cl/bfs_s13    4066 -l5 ->  55883  mine: fail   M79 straight
+cl/bfs_s12    2264 -l14->  19010  mine: same   unrecorded
+cl/bfs_s13   11182 -l14-> 125672  mine: other  M79 straight
+cl/bfs_s13     701 -l11->  11083  mine: same   M79 straight
+bfsC           219 -l11->   4394  mine: other  M79 detoured
+cl/bfs_s13    7047 -l7 ->  88848  mine: other  M79 detoured
+cl/bfs_s14     512 -l14->   4186  mine: same   unrecorded
+cl/bfs_s13    9131 -l6 -> 108042  mine: other  M79 straight
+cl/bfs_s13    7343 -l12->  91687  mine: fail   M79 straight
+cl/bfs_s13   11298 -l6 -> 126679  mine: other  M79 detoured
+cl/bfs_s13    4695 -l6 ->  63959  mine: other  M79 detoured
+cl/bfs_s11    3612 -l2 ->  33398  mine: same   unrecorded
+cl/bfs_s13   11404 -l3 -> 127389  mine: fail   M79 straight
+summary (my class, what M79 did):
+  fail   M79 detoured                   1
+  fail   M79 straight                   7
+  other  M79 detoured                   8
+  other  M79 straight                   4
+  other  unrecorded                     1
+  same   M79 straight                   6
+  same   unrecorded                     12
+  stay   M79 straight                   1

@@ -1,4 +1,4 @@
-Last updated 2026-11-23 13:41 by the referee of M80 (Claude Opus 5.5)
+Last updated 2026-11-23 14:37 by the referee of M79 (Claude Opus 5.5)
 
 # Knowledge reviews
 
@@ -447,7 +447,7 @@ By the referee of M79 (`swarm/M79/REVIEW.md`, Knowledge changes). One row per en
 
 | Entry | File | Action | Reason |
 |---|---|---|---|
-| K79 | T | new (index line) | M79 (verdicts 1-5): numerical monodromy sized E_T's fibre over h = 1 where F4 (P43) and censuses could not; the referee's complex Krawczyk made 5264 of its points exact; within-run capture-recapture failed; unrecorded detours made cluster edges irreproducible |
+| K79 | T | new (index line) | M79 (verdicts 1-5): numerical monodromy sized E_T's fibre over h = 1 where F4 (P43) and censuses could not; the referee's complex Krawczyk made 6341 of its points exact; within-run capture-recapture failed; unrecorded detours made cluster edges irreproducible |
 | K63 | M | rewritten (index line) | M79 (verdicts 1-2): E_T has more than 10^4 points over h = 1 (exact), its component through M65's jet at least 183889 (numerical): no plane section of E_T is in reach; P43's death and P31's prospects recorded |
 | K54 | T | rewritten (scope) | M79 (verdict 1): the censuses' O(1) E_T points per plane against more than 1e5 over C: a census cannot size a plane section |
 | K73 | T | rewritten (scope, reopen) | M79 (verdict 1): E_T's degree over h is at least 183889, far past the relation finder; the Hermite-Pade extension is moot for E_T |

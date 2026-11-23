@@ -18,3 +18,13 @@
   3400 done (4273 s)
   3600 done (4517 s)
   3800 done (4771 s)
+  4000 done (5024 s)
+  4200 done (5279 s)
+  4400 done (5529 s)
+  4600 done (5782 s)
+  4800 done (6028 s)
+  5000 done (6286 s)
+  5200 done (6534 s)
+certified: 5200 of 5200 (Krawczyk PASS, g s != 0 on the box, within 1e-6 of M79); rank C = 26 certified at 5200; largest margin 2.1e-22; largest distance to M79 2.5e-07; float64 overflow (started in acb) 0; 6538 s
+distinctness: 17 pairs of certified points within 1e-2 in (g, s); smallest scaled distance in (core, g, s) 6.49e-01 (box radii 2^-120 relative)
+distinct certified points of E_T over h = 1: 5200

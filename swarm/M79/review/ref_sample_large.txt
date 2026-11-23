@@ -1,0 +1,6 @@
+# ref_sample swarm/M79/scratch/union_final.npy: 183952 points; random 0 (seed 7919); PREC 700, RHO 200; 2026-11-23 14:25
+ 62149 listed                   PASS  Krawczyk True margin 5.8e-47 | g, s excl. 0 True True | rank C = 26 True | dist to M79 1.9e-09 | float64 res nan cond nan | |g| 8.37e-02 |s| 1.07e+01 max|y| 8.2e+18 | g = 0.044733-0.070702i s = 3.299539-10.152057i | 19.6s
+ 62150 listed                   PASS  Krawczyk True margin 5.8e-47 | g, s excl. 0 True True | rank C = 26 True | dist to M79 1.9e-09 | float64 res nan cond nan | |g| 8.37e-02 |s| 1.07e+01 max|y| 8.2e+18 | g = 0.044733+0.070702i s = 3.299539+10.152057i | 19.6s
+ 42282 listed                   PASS  Krawczyk True margin 9.5e-48 | g, s excl. 0 True True | rank C = 26 True | dist to M79 3.5e-09 | float64 res nan cond nan | |g| 1.72e-01 |s| 6.10e+00 max|y| 1.3e+20 | g = -0.077093+0.154175i s = 5.612708+2.400203i | 19.6s
+summary: 3 of 3 sampled points certified (Krawczyk PASS, g s != 0 on the box, within 1e-6 of M79); random: 0 of 0; rank C = 26 certified at 3; largest distance to M79 3.5e-09; largest margin 5.8e-47
+smallest scaled (g, s) distance between distinct certified points: 7.58e-01

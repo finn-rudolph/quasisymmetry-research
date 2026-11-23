@@ -1,4 +1,4 @@
-Last updated 2026-11-23 13:41 by the referee of M80 (Claude Opus 5.5)
+Last updated 2026-11-23 14:37 by the referee of M79 (Claude Opus 5.5)
 
 # Knowledge base: methods and tools
 
@@ -866,8 +866,8 @@ header. msolve usage: `rules/LANE.md`; cluster operations: `rules/CLUSTER.md`; l
 - Scope: M79 on E_T of (AX)(i) over h = 1 from M65's real jet: M70's 11 x 11 kernel form in float64 (0.7 ms an
   evaluation, 0.15-2 s a loop), local and 4 x 62 cluster cores for 100 min: 183952 points, at least 183889 verified
   (numerical; [[edc3b52d|E_T's component through M65's jet meets h = 1 in >= 183889 points (M79)]]); the size a few
-  1e5 (heuristic: pooled overlaps 2.3e5, saturation 2.5e5, both still rising). The referee certified 5264 of the
-  points (5200 a uniform sample) in M56's raw 56 x 56 system ([[902f1626|E_T has more than 10^4 points over h = 1
+  1e5 (heuristic: pooled overlaps 2.3e5, saturation 2.5e5, both still rising). The referee certified 6341 of the
+  points (5200 a uniform sample, all 1127 real ones) in M56's raw 56 x 56 system ([[902f1626|E_T has more than 10^4 points over h = 1
   (M79)]]; acb Krawczyk at 400 bits, about 2 s a point; float64 overflows where jet coordinates reach 1e20 and fails
   at |s| ~ 1e-6: start those in acb) and re-tracked edges in that system (RK4, 10-50 times the kernel form's steps).
   Not a count: no closed orbit, no trace test, no upper bound. HomotopyContinuation.jl could not be the second engine

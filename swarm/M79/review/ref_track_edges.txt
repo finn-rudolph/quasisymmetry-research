@@ -20,3 +20,23 @@ cl/bfs_s13  parent   5448 loop  3 child  72199 (M79 detours None): other d_child
 cl/bfs_s13  parent   9713 loop 11 child 113085 (M79 detours None): same  d_child 1.2e-12 steps 3354 (29s) 
 cl/bfs_s11  parent   3331 loop  4 child  30917 (M79 detours None): same  d_child 3.4e-12 steps 1699 (15s) 
 bfsC        parent     94 loop  8 child   1909 (M79 detours 1): other d_child 1.4e+01 steps 1247 (11s) 
+cl/bfs_s13  parent    415 loop 15 child   6603 (M79 detours None): same  d_child 2.1e-09 steps 11698 (103s) 
+cl/bfs_s12  parent   2986 loop  3 child  24624 (M79 detours None): same  d_child 1.7e-11 steps 2236 (20s) 
+cl/bfs_s13  parent  11705 loop 11 child 129902 (M79 detours None): fail  d_child - steps 48816 (456s) detour+1@1
+cl/bfs_s11  parent   1291 loop 15 child  12376 (M79 detours None): same  d_child 1.1e-08 steps 11968 (105s) 
+cl/bfs_s13  parent   5531 loop 12 child  73024 (M79 detours None): other d_child 1.0e+00 steps 9427 (83s) detour+1@0
+cl/bfs_s11  parent    564 loop 14 child   5493 (M79 detours None): same  d_child 3.9e-09 steps 6903 (61s) 
+cl/bfs_s13  parent   4066 loop  5 child  55883 (M79 detours None): fail  d_child - steps 20261 (177s) 
+cl/bfs_s12  parent   2264 loop 14 child  19010 (M79 detours None): same  d_child 1.6e-12 steps 3089 (27s) 
+cl/bfs_s13  parent  11182 loop 14 child 125672 (M79 detours None): other d_child 1.0e+00 steps 23951 (213s) detour+1@0
+cl/bfs_s13  parent    701 loop 11 child  11083 (M79 detours None): same  d_child 3.8e-11 steps 4339 (38s) 
+bfsC        parent    219 loop 11 child   4394 (M79 detours 1): other d_child 1.7e+00 steps 5796 (51s) 
+cl/bfs_s13  parent   7047 loop  7 child  88848 (M79 detours None): other d_child 7.4e-01 steps 2846 (25s) 
+cl/bfs_s14  parent    512 loop 14 child   4186 (M79 detours None): same  d_child 9.1e-11 steps 8317 (73s) 
+cl/bfs_s13  parent   9131 loop  6 child 108042 (M79 detours None): other d_child 1.2e+00 steps 10422 (91s) detour+1@0
+cl/bfs_s13  parent   7343 loop 12 child  91687 (M79 detours None): fail  d_child - steps 13876 (121s) 
+cl/bfs_s13  parent  11298 loop  6 child 126679 (M79 detours None): other d_child 3.1e+00 steps 23562 (204s) detour+1@0 detour+1@0
+cl/bfs_s13  parent   4695 loop  6 child  63959 (M79 detours None): other d_child 1.1e+00 steps 50424 (306s) detour+1@1 detour+1@0 detour+1@1 detour+1@0
+cl/bfs_s11  parent   3612 loop  2 child  33398 (M79 detours None): same  d_child 3.2e-11 steps 11040 (91s) 
+cl/bfs_s13  parent  11404 loop  3 child 127389 (M79 detours None): fail  d_child - steps 11404 (101s) 
+summary: {"same": 18, "other": 13, "fail": 8, "stay": 1}
