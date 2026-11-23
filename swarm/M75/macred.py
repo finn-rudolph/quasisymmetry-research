@@ -1,9 +1,12 @@
-# Last updated 2026-11-23 02:40 by M75 (Claude Fable 5.2)
-"""M75 route 1: fraction-free row echelon form of the linearised matrix N(r, z, A2) of mac.py (rows of stage <= Lmax;
+# Last updated 2026-11-23 03:13 by M75 (Claude Fable 5.2)
+"""DISPLAY ONLY, NOT EVIDENCE: this script removes polynomial contents of the rows WITHOUT recording them, so its
+rows are consequences of the system only off the removed factors. Use macelim.py (which records them) for any
+statement. Kept because it shows the shape of the echelon form (pivots, supports).
+
+M75 route 1: fraction-free row echelon form of the linearised matrix N(r, z, A2) of mac.py (rows of stage <= Lmax;
 columns = monomials in A3.. times U_m), eliminating the HIGHEST monomials first. Every resulting row is a
 Q[r, z, A2]-combination of the reduced rows, i.e. an element of the ideal of the v_s0 = 0 kernel system (bilinear form
-in the monomial unknowns). Prints, for each echelon row, its pivot (factored), its support and the sizes; saves the
-rows (json) for later use. usage: macred.py Lmax"""
+in the monomial unknowns). Prints, for each echelon row, its pivot (factored), its support and the sizes; usage: macred.py Lmax"""
 import sys, json, time
 sys.path.insert(0, 'swarm/M75')
 import mac, m75lib
@@ -44,4 +47,3 @@ for col, prow in ech:
     print('pivot %-12s = %s | support %s | terms %s' % (name(col), ' * '.join('(%s)^%d' % (str(f)[:70], m) for f, m in fac) or str(cf),
           [name(k) for k in sup], [len(prow[k]) for k in sup]))
     out.append({name(k): str(f) for k, f in prow.items()})
-json.dump({'Lmax': Lmax, 'columns': [name(k) for k in order], 'rows': out}, open('swarm/M75/runs/macred_L%d.json' % Lmax, 'w'))

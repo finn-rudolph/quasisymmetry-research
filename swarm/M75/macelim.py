@@ -17,8 +17,7 @@ curve Bad = 0. Different elimination orders give different Bad's; a kernel needs
 
 usage: macelim.py Lmax perm seed       perm: order of elimination of the U columns, e.g. 321 (U3 first); seed: 0 =
        smallest pivot, 0 < s < 10: random choice among the 3 smallest candidate rows; s >= 10: also a random order of
-       the higher monomials and a choice among the 6 smallest candidates.
-writes runs/macelim_L<Lmax>_<perm>_s<seed>.json: the irreducible factors of Bad (strings) and T."""
+       the higher monomials and a choice among the 6 smallest candidates."""
 import sys, json, time, random
 sys.path.insert(0, 'swarm/M75')
 import mac, m75lib
@@ -83,6 +82,3 @@ if __name__ == '__main__':
     print('non-unit content factors removed: %d; diagonal of T: %s' % (len(R['contents']), [(n, [s[:60] for s in fs]) for n, fs in R['diag']]))
     for s, f in sorted(R['bad'].items(), key=lambda kv: (kv[1].total_degree(), kv[0])):
         print('  bad factor: deg %d, %d terms, variables %s, in contents: %s: %s' % (f.total_degree(), len(f), vars_of(f), s in R['contents'], s[:100]))
-    json.dump({'Lmax': Lmax, 'perm': perm, 'seed': seed, 'full': R['full'], 'bad': sorted(R['bad']),
-               'T': [{R['name'](k): str(f) for k, f in prow.items()} for col, prow in R['T']]},
-              open('swarm/M75/runs/macelim_L%d_%s_s%d.json' % (Lmax, perm, seed), 'w'))

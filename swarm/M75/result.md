@@ -17,6 +17,9 @@ not excluded).
 |---|---|---|---|
 | chart, generic | there is d(r, z) != 0 with: D != 0 and d != 0 imply J11 restricted to v_s0 = 0 injective at EVERY background | **exact over Q** (linear algebra over Q[r, z, A2], gcds; written proof; unrefereed) | `theorem.md` Prop. 2; `generic_verify.py`, `runs/generic_verify.txt` |
 | chart, pointwise criterion | rank N(b) = 24 at b = (r, z, A2) implies no kernel at any (a3, .., a8) over b | exact (proof, Prop. 1); holds at 200 random b, also on the two cylinders common to my eliminations (mod 65521) | `theorem.md` Prop. 1; `rho.py` |
+| chart, five rational points | at (h0, g0) = (3,5), (1,6), (-2,7), (2,10), (5,-3): injective at every background | **exact over Q** (Singular std on the three charts of U, 0.1-0.3 s each; negative control: stage <= 8 is not unit) | `runs/iiscaled_Q_points.txt` |
+| chart, linear criterion at points | at (r, z) = (6,1), (5,4), (-3,2): Prop. 1 holds at every A2 | exact over Q (Singular std on the linearised system, second engine); on the whole line r = 6: [1] mod 65521 (msolve, 11.4 s) | `runs/maclin_Q_points.txt`, NOTES |
+| chart, kernel vectors (0, 0, v_nr3) | none, over every (r, z) of the chart | **exact over Q** (Singular std, 0.9 s) | `runs/iiscaled_Q_charts.txt` |
 | chart, kernel vectors with v_s1 = 0 | none, over every (r, z) of the chart | CLAIM: [1] with (r, z) unknown mod 65521, 65519, 251 (stage <= 10 rows) | `runs/iiscaled_charts23.txt` |
 | chart, kernel vectors with v_s1 != 0 | lie over 28 explicit surfaces phi_k(r, z, A2) = 0 (exact); on 17 of them (all of degree <= 9) none | exact split; leaves [1] mod 65521 (one prime) | `leaves.py`, `runs/leaves_p65521_L10_321_s0.txt` |
 | chart, the other 11 surfaces (degree 23-38) | not decided | UNFINISHED: msolve hit my 150 s cap per leaf (0.5 GB); needs a longer cap | same file |
@@ -104,6 +107,26 @@ exists"; one family of cones is excluded by an argument; one cone is cleared at 
    solutions": at generator level over every (h0, g0), real and elliptic ones included, in the cones of the second
    row; the special loci are r = 4, the ellipse, a quartic, a cubic and two points. None of this is an escape.
 
+5. A reduction by M64's product coordinate (argument, unrefereed; uses X41 `structural_analysis.md` Sec. 7 and the
+   fact that the newest coordinates a_n, s_(n-1), nr_n, ni_n enter the raw stage n+3 conditions linearly with
+   coefficients in (h0, g0, s0), M64). Take a family of stage-11 jets with s0 -> 0, normal coordinates -> 0,
+   (h0, g0) in a compact part of the chart, and let n be the lowest index with a_n unbounded (a2..a_(n-1) bounded).
+   Truncate to stage n+3, where a_n is the product coordinate: in the product coordinates
+   (Z_S, Z_N) = (s_(n-1) + n s0 a_n/(2 h0), ni_n - s0 a_n/(2 h0)) the truncated jets have bounded background, their top
+   normals are determined by the lower data through three columns that are independent at s0 = 0, so they converge
+   to a point of L (hence s0 a_n -> 0), and they are non-symmetric stage n+3 jets. So:
+   - n = 8: no escape at all (a8 is the product coordinate of stage 11);
+   - n = 7: needs non-symmetric stage-10 jets accumulating at a finite point of L with s0 -> 0, i.e. a stage-10
+     resonance (one of the nine) at which the stage-10 germ is not symmetric: this is I48. Over (h0, g0) = (1, 6) with
+     the parameters fixed it is excluded by X41's turn 1 (REVIEW Verdict 13, accepted in outline);
+   - n = 6: needs the same at stage 9, along the genus-one curve of stage-9 resonances (second order not known;
+     X41 saw ranks (15, 18, 19) there mod p);
+   - n <= 5: no constraint from this argument: at stages <= 8 every background is a first-order resonance (X41's
+     reduction leaves no residual row before stage 8 and one row at stage 8), so nothing excludes non-symmetric jets
+     near L there. These are the open regimes; in the face system they are the cones with A or B growing of item 4.
+   So escape along L at stage 11 is either a finite-background question one or two stages lower (I48 and its
+   stage-9 analogue) or it runs through a2, a3 (a4, a5 for the perturbed system).
+
 ## 3. What failed and why
 
 - Brute-force elimination over the whole chart (two parameters): every formulation that keeps (r, z) and a
@@ -121,9 +144,10 @@ exists"; one family of cones is excluded by an argument; one cone is cleared at 
   fails at stage 9 (on a curve of the (h0, g0)-plane, CLAIM), holds at stage 10 on every line tested, but only through
   a nonlinear elimination in the backgrounds, and becomes a row-space statement at stage 11. The nonlinear (ii-a)
   also needs stage 10 (M27 Sec. 4). (heuristic reading of exact ranks)
-- (exact) The newest background that is not M64's product coordinate (a_(L-4) at stage L) enters the v_s0 = 0 half
-  through the single linear form lambda(v): a second layer of product structure below M64's identity. (heuristic)
-  This suggests an identity for d_(a_n) F at stage n + 4 analogous to M64's at stage n + 3.
+- (exact) The newest background that is not M64's product coordinate (a_(L-4) at stage L) occurs in the raw J only in
+  the columns s0, s1, nr2, ni2 (`toplin.py`), and after X41's reduction it enters the v_s0 = 0 half through the single
+  linear form lambda(v): a second layer of product structure below M64's identity. (heuristic) This suggests an
+  identity for d_(a_n) F at stage n + 4 analogous to M64's at stage n + 3.
 - (argument) With route 1, stage-11 jets can approach L at s0 -> 0 only over Gamma11 or with a2 or a3 -> infinity;
   and escape is governed by the nonlinear terms, not by the face system (Sec. 2.2).
 - (heuristic) If the stage-11 exceptional set of (i) had a surface component in (h0, g0, s0)-space meeting s0 = 0 in
@@ -138,10 +162,11 @@ exists"; one family of cones is excluded by an argument; one cone is cleared at 
 
 ## 5. New ideas and unexplained observations
 
-- Idea A (tool reuse): the monomial linearisation over Q[r, z, A2] applied to the NORMALIZED system (keep the s0
-  column: the unknown vector gets the monomials of a3..a7 themselves). Gamma11 then lies over a determinantal set in
-  three variables; this may give explicit containers, perhaps locations, for the non-constructed points (I47)
-  without the T-branch circuits.
+- Idea A (tool reuse), tested, negative in its plain form: the monomial linearisation applied to the NORMALIZED
+  system (s0 column kept; 51 rows, 43 monomial unknowns) has rank 32 with and without the constant column at random
+  b and at a known Gamma11 point (`idea_a.py`, mod 47 and 65521): the linear system is always consistent, so it gives
+  no container for Gamma11 (I47). It would need multiples of the rows by monomials of a3..a7 (a Macaulay matrix of
+  higher degree); not tried.
 - Idea B: prove the linear criterion at every stage L >= 11 from M64's dictionary (the row space contains the low
   normals): a stage-independent first-order (ii).
 - Idea C: for escape, compute the quadratic terms N along L in the cones of Sec. 2.4 (qexp gives the full
@@ -163,7 +188,9 @@ exists"; one family of cones is excluded by an argument; one cone is cleared at 
    (24, 21); a referee replay of `generic_verify.py` (3 min).
 4. Route 2, Idea C: one lane, Fable for the formulation with an Opus assistant for the computation; first target
    the cone (1,0,1,1,0) over a generic (h0, g0) and over the ellipse; about 150 min for the leading order.
-5. Idea A for I47: an afternoon to see whether the determinantal container is small.
+5. I48 and its stage-9 analogue decide the regimes n = 7 and n = 6 of Sec. 2.5: the second-order ranks of
+   `swarm/X41/prior/second.py` along the nine-sheeted stage-10 cover and along the stage-9 resonance cubic, with
+   (h0, g0) symbolic or on lines (Opus pipeline lane; cluster for the symbolic version).
 
 ## 7. Pending
 

@@ -1,0 +1,6 @@
+stage 6, background a2v: 2 rows contain it; columns ['ni2', 'nr2', 's0', 's1v']; proportional to (3, -20 h0, 2) on (s1v, nr2, ni2): 1 of 2; degree >= 2 occurs
+stage 7, background a3v: 6 rows contain it; columns ['ni2', 'nr2', 's0', 's1v']; proportional to (3, -20 h0, 2) on (s1v, nr2, ni2): 2 of 6
+stage 8, background a4v: 6 rows contain it; columns ['ni2', 'nr2', 's0', 's1v']; proportional to (3, -20 h0, 2) on (s1v, nr2, ni2): 2 of 6
+stage 9, background a5v: 10 rows contain it; columns ['ni2', 'nr2', 's0', 's1v']; proportional to (3, -20 h0, 2) on (s1v, nr2, ni2): 3 of 10
+stage 10, background a6v: 10 rows contain it; columns ['ni2', 'nr2', 's0', 's1v']; proportional to (3, -20 h0, 2) on (s1v, nr2, ni2): 3 of 10
+stage 11, background a7v: 14 rows contain it; columns ['ni2', 'nr2', 's0', 's1v']; proportional to (3, -20 h0, 2) on (s1v, nr2, ni2): 4 of 14

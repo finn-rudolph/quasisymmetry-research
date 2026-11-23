@@ -1,4 +1,4 @@
-Last updated 2026-11-23 02:52 by M75 (Claude Fable 5.2)
+Last updated 2026-11-23 03:13 by M75 (Claude Fable 5.2)
 
 # M75: the v_s0 = 0 half of J11 on X41's chart: a linear criterion and the generic statement (exact)
 
@@ -82,7 +82,11 @@ curves and points of B. At 200 random points of each of these two cylinders the 
 (`rho.py`, mod 65521), so they are artefacts of the pivoting, not failures. Whether the kernel locus is empty over
 EVERY point of the chart is not proved here; evidence in `result.md`, Sec. 1.
 
-## 3. How the top background enters (exact, `iisplit.py`)
+## 3. How the top background enters (exact, `iisplit.py`, `toplin.py`)
+
+In the RAW J (no reduction; `toplin.py`, `runs/toplin.txt`): at every stage w = 6, .., 11 the background a_(w-4)
+occurs only in the four columns s0, s1, nr2, ni2 (the normals of the 1- and 2-jet), linearly for w >= 7. After X41's
+elimination of the high normals and of ni2 this becomes a single linear form in the residual rows:
 
 At stage 10 the background A6 occurs in the U-columns of exactly one of the 23 distinct rows (D[3,0,3]), as
 (655360/1159) r^3 A6 ell(U); at stage 9, A5 occurs in exactly one of the 8 rows (D[0,0,5]) as

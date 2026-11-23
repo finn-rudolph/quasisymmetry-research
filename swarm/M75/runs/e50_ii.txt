@@ -1,0 +1,15 @@
+# M75: swarm/sw run M75 swarm/M75/e50_ii.py 11 65521 <h0> <g0> [a_top] [seed]: second engine (e50) for the v_s0 = 0 half at points; (0, 5) is the positive control (tail) (2026-11-23 03:11)
+L=11 p=65521 (h0,g0)=(1,6) a_top=0 fixed={} unknowns ['a2v', 'a3v', 'a4v', 'a5v', 'a6v', 'a7v'] + 21 normals; 88 equations; 0.3s
+ANSWER [1]: no kernel vector with v_s0 = 0 at any background (mod p)
+L=11 p=65521 (h0,g0)=(1,6) a_top=7 fixed={} unknowns ['a2v', 'a3v', 'a4v', 'a5v', 'a6v', 'a7v'] + 21 normals; 88 equations; 0.3s
+ANSWER [1]: no kernel vector with v_s0 = 0 at any background (mod p)
+L=11 p=65521 (h0,g0)=(3,5) a_top=0 fixed={} unknowns ['a2v', 'a3v', 'a4v', 'a5v', 'a6v', 'a7v'] + 21 normals; 88 equations; 0.3s
+ANSWER [1]: no kernel vector with v_s0 = 0 at any background (mod p)
+L=11 p=65521 (h0,g0)=(-2,7) a_top=0 fixed={} unknowns ['a2v', 'a3v', 'a4v', 'a5v', 'a6v', 'a7v'] + 21 normals; 88 equations; 0.3s
+ANSWER [1]: no kernel vector with v_s0 = 0 at any background (mod p)
+L=11 p=65521 (h0,g0)=(2,10) a_top=0 fixed={} unknowns ['a2v', 'a3v', 'a4v', 'a5v', 'a6v', 'a7v'] + 21 normals; 88 equations; 0.3s
+ANSWER [1]: no kernel vector with v_s0 = 0 at any background (mod p)
+L=11 p=65521 (h0,g0)=(5,-3) a_top=0 fixed={} unknowns ['a2v', 'a3v', 'a4v', 'a5v', 'a6v', 'a7v'] + 21 normals; 88 equations; 0.2s
+ANSWER [1]: no kernel vector with v_s0 = 0 at any background (mod p)
+L=11 p=65521 (h0,g0)=(0,5) a_top=0 fixed={} unknowns ['a2v', 'a3v', 'a4v', 'a5v', 'a6v', 'a7v'] + 21 normals; 87 equations; 0.2s
+NOT UNIT: 21 basis elements, vdim None

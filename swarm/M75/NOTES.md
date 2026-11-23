@@ -1,13 +1,27 @@
-Last updated 2026-11-23 03:08 by M75 (Claude Fable 5.2)
+Last updated 2026-11-23 03:16 by M75 (Claude Fable 5.2)
 
 # M75 notes
 
-Status (02:19): route 1: the five excluded lines are [1] mod two primes (from X41's line reductions); the chart D != 0
-is [1] on lines, the whole-chart run is heavy (first attempt running, split by the top background prepared). Route 2:
-calibration reproduced; stage-11 generator-level cone scan run on a small grid; formulation in progress.
+Status (03:16): checkpoint. `result.md` (results, evidence, next steps) and `theorem.md` (proofs of the linear criterion
+and of the generic statement) are written. The lane stops at the time budget; the log below is chronological.
 
-Status, old (02:03): route 1 under way (whole-chart msolve run at stage 10 in the background); route 2 not started.
-Budget ends 04:27.
+## Summary for a successor
+
+- Route 1 (the v_s0 = 0 half of J11). Exact: generic injectivity at every background on the chart (theorem.md
+  Prop. 2); injectivity at five rational points (Singular over Q); no kernel of the form (0, 0, v_nr3) on the whole
+  chart. CLAIM (mod p): the five excluded lines (two primes); kernels with v_s1 = 0 on the whole chart (three primes);
+  17 of 28 leaves for v_s1 != 0; a two-way line census mod 251; e50 at five points. NOT done: 11 leaves (surfaces of
+  degree 23-38): the chart statement for ALL (h0, g0) is open at isolated points/curves of (r, z, A2)-space.
+- Route 2 (escape). The leading systems of the face rows at infinity are degenerate in many cones and do not decide
+  escape (result.md Sec. 2.4); the calibration cone is reproduced and is [1] at stage 11; a reduction by M64's product
+  coordinate turns the regimes "a7 lowest growing" and "a6 lowest growing" into finite-background questions at
+  stages 10 (I48) and 9 (Sec. 2.5); the regimes through a2, a3 (a4, a5) are open and need the nonlinear terms.
+- Tools: `m75lib.py` (scaled rows, Singular runner), `mac.py` (linearised matrix N), `macelim.py` (elimination with
+  recorded contents), `generic_verify.py`, `rho.py` (pointwise rank criterion), `leaves.py`, `linecensus.py`,
+  `iiscaled.py` (kernel system; msolve or Singular over Q), `maclin.py` (linearised system), `guardii2.py` (the five
+  lines), `e50_ii.py` (second engine), `cones.py` / `conesys.py` / `recon.py` / `calib.py` (route 2).
+- Scratch inputs for msolve and Singular are in the session scratchpad, not in the repository; every script
+  regenerates its input.
 
 ## Setup
 
@@ -166,3 +180,17 @@ Budget ends 04:27.
   referee's Gamma11 point (r, z, A2) = (6, 12, 40) mod 47: the constant is never in the row space, so the linear
   system is always consistent and gives no container for Gamma11. It would need multiples of the rows by monomials
   (a Macaulay matrix of higher degree).
+
+## Log 03:16
+
+- Second engine (e50, `e50_ii.py`, `runs/e50_ii.txt`; adapted from the referee's e50_fibre.py; raw 21 normals,
+  a2..a7 unknown, mod 65521): [1] at (h0, g0) = (1,6) (two normalisations, a8 = 0 and 7), (3,5), (-2,7), (2,10),
+  (5,-3); NOT unit at (0, 5) (the tail: positive control).
+- Leaves at the second prime 65519 (leaves 1-17): see `runs/leaves_p65519_L10_321_s0.txt`.
+- Raw J (`toplin.py`, `runs/toplin.txt`, exact): the background a_(w-4) occurs at stage w = 6..11 only in the columns
+  s0, s1, nr2, ni2. A guess of mine (coefficients proportional to (3, -20 h0, 2) on (s1, nr2, ni2) in every row) is
+  false; lambda(v) is a statement about the reduced rows only. Note: modulo the stage-5 row at s0 = 0,
+  lambda(v) = (g0 + 8 h0) ((3/2) v_s1 - 10 h0 v_nr2 + v_ni2) (hand computation, checked by expanding).
+- Route 2, reduction by M64's product coordinate (result.md Sec. 2.5): written as an argument.
+- Removed from the directory: regenerable outputs (macred_L*.json, macelim_*.json) and the scripts maclow.py,
+  look.py, look4.py, tryseed.py; `macred.py` is marked display-only.
