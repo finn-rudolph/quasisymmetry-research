@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/d92/Code/mhd/swarm/X41/stage10_Qc_graph.py", line 39, in <module>
+    out['checks'].append(rec);save()
+                              ^^^^^^
+  File "/home/d92/Code/mhd/swarm/X41/stage10_Qc_graph.py", line 25, in save
+    packed=gzip.compress(json.dumps(out,separators=(',',':'),default=int).encode(),mtime=0);assert len(packed)<1900000
+                                                                                                   ^^^^^^^^^^^^^^^^^^^
+AssertionError

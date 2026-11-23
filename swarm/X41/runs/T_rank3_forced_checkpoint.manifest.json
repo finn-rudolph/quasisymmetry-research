@@ -1,0 +1,25 @@
+{
+  "updated": "2026-11-23 00:02 by X41 (Codex)",
+  "format": "concatenated gzip JSON parts",
+  "parts": [
+    {
+      "file": "T_rank3_forced_checkpoint.part000",
+      "bytes": 1200000,
+      "sha256": "063e8f42e097772380b8db480f9266a109444cd1a18c6c5f21053bda97ed9964"
+    },
+    {
+      "file": "T_rank3_forced_checkpoint.part001",
+      "bytes": 1200000,
+      "sha256": "afdfe819e847d016b2cdbdc6753e50d148e82b5db02cc058cc2cec53a00f1c9c"
+    },
+    {
+      "file": "T_rank3_forced_checkpoint.part002",
+      "bytes": 700279,
+      "sha256": "3d8f80b7b9fe566a93dacda9d46836514c15b4b80c895bd64d41033f0b5df092"
+    }
+  ],
+  "raw_sha256": "45d2817f81a83ef108cd95c144e3c87bfdd138e5a34b1c2ba6f40cd3fab8af5a",
+  "compressed_sha256": "7649382a944f62f0652fda1ff4f8dcf042f9b1a45e3a94932020fba1dced90ec",
+  "raw_bytes": 6656413,
+  "compressed_bytes": 3100279
+}

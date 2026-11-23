@@ -1,6 +1,13 @@
-Last updated 2026-11-22 23:53 by X41 (Codex)
+Last updated 2026-11-23 01:00 by X41 (Codex)
 
 Status: RESUMED by explicit user/orchestrator instruction. Turn1 report archived as result_turn1.md; the active target is all-parameter Sigma10 and Gamma11.
+
+## 2026-11-23 01:00: unique constructed backgrounds and continued full-parameter charts
+
+- New exact theorem, independently audited: every one of the1612 constructed parameter pairs has exactly ONE constructed lower stage11 background, the explicit RUR one; its four-core incidence is reduced, and a8 is free. Proof: finitefree9 algebra splits into local blocks after henselian completion; two common-background blocks put all normpencil coefficients in m², contradicting the proved reduced local parameterideal=m. No etale F/G hypothesis. constructed_background_uniqueness.md and constructed_background_audit.md; native-rational seed audit givesT=28,E=13mod37, hence allconstructedbackgrounds avoidT/E byGalois.
+- This justifies removing a global NormL guard from the actualT forcedscalar route: delta0 would be a constructedbackground onT=0. Zeros ofL on unrelated cubic sheets are retained rather than excluding a fullsolution. MainT run still active6GB/full10800; exactQ inverse andforcedscalar identities plusoffsetU havepassed, V/W continue, about22min/~0.84GB.
+- ALL13 noncandidate offsetcharts on the four original stage10guardlines giveunit modulo65521. EntireQ plane sweep isactive, withcompletedcharts also unit. These remain solverCLAIM until sourceidentities. h0samebothcharts alreadyunitQ/twoprimes; rawlift1GBinterruption escalatedas sigma10_hzero_unit_certificates (two16GB12h requests). Newexactsourceaugmentation adds3linear+3rankminors with6.4KBexplicit sourcecombinations; augmentedQunitliftU active1GB/full10800, roughly626MBat340s. No shorttimeout conclusion.
+- Registered stage10_Qc_full_source, twoQ(r) RS/JL certificates16GB48h, exact17-row inputs independently checked. Structure now foundexactQcgraph withR=R_B=S=S_B=0 andJ=L0=0; this may reduce normal equations to two variables. q=T=0numberfieldsourcecertificate stillrunning~19min/~117MB after itsnine/zerooffsetbasis. Independent h0literal-J/source/zerooffsetaudit underway. FullGammaextra points andremainingstage10specializations stillopen; noresult.md.
 
 ## 2026-11-22 23:52: all real constructed points classified; original stage10 guard lines
 

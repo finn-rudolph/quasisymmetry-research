@@ -1,0 +1,1 @@
+PASS source T=28 and E=13 modulo37; exact Fraction values and all literal denominators verified.

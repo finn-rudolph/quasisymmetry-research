@@ -1,0 +1,96 @@
+{
+  "passed": true,
+  "seconds": 6.463205646999995,
+  "peak_RSS_KB": 38012,
+  "limit_reason": null,
+  "fatal_log_messages": [],
+  "updated": "2026-11-22 23:58 by X41 (Codex)",
+  "sources": {
+    "swarm/X41/runs/stage10_T_parameter.json.gz": "d10133f1aa191c9e4c5f8e019f7d9c9f88e7610a12bd0d24de16907f9516b0f1",
+    "swarm/X41/runs/stage10_T_curve_models.json.gz": "6d9a895c3cd1dfc4d95881c60bb7766493dfc31fcd5a0637d9f758f900543c41",
+    "swarm/X41/runs/stage10_T_Hline.json.gz": "a01468df6b34377385528b1de5a2d14ef37059d24a95946f923f429eb7cce98b",
+    "swarm/X41/runs/scaled_offsets_full10.json.gz": "fa7b470fe2c8cc64c0d535a120df81bed2a39925163ecf763dc251bc0920f20f",
+    "swarm/X41/runs/scaled_offset_module_stage10_cubic.json.gz": "e279532bc4afb711f66b0b7aa2caeb6b9b364b2bc8a6e4d45340ad1de30e2e77",
+    "swarm/X41/runs/scaled_offset_scalar.json.gz": "9934b719ecce9daa0f4a3e7492c0e43750c40a0ac01b51bbd4f907eaaa36a76d",
+    "swarm/X41/runs/scaled_offset_scalar09.json.gz": "5c1016555417e46869bf4846ed197feb2c337b36808a66715a5c8123c1a37214",
+    "swarm/X41/runs/check_stage10_sources.json": "0bf3e3865b5a71597a01017bfab070897a3487170f3ce1cfaeecb5e6b62dca99",
+    "swarm/X41/runs/stage10_T_curve_RS_n4775_r6.json.gz": "252fd7c756c64611a7f82349a6437fd8acce6f0dfc5f3fb12f19ee99df86e15d",
+    "swarm/X41/runs/stage10_T_parameter_R_S_factor2_0.json.gz": "c0b3aceec0bca85f944817544d1b7fd14f5c18092f2d298db4b7c3a42aed5039",
+    "swarm/X41/runs/stage10_T_parameter_R_S_factor2_1.json.gz": "f2e2ec9f38b48cdddf87718274fa792a506c0cfce7175108612ff0be19324a4e",
+    "swarm/X41/runs/stage10_T_parameter_R_S_factor2_2.json.gz": "aa765a45d343e9beef8f5cf6e06a005794aa3a366586a9dede645cce21ba7c59",
+    "swarm/X41/runs/stage10_T_curve_RS_n232_r6.json.gz": "a7acac9bdedfbe45ccefdcbee327b2a822d34ccc2d3e419485c426ca5a6f1a22",
+    "swarm/X41/runs/stage10_T_parameter_R_S_factor1_0.json.gz": "c80da0ddcd12c1adbb9a16ac2bfcfa22217042975ec29b6f9462868ea29de631",
+    "swarm/X41/runs/stage10_T_curve_JL_n1232_r6.json.gz": "6b991ba5ce7e9bd3a502301530f384aba50024a86686c147647488a9657b18a8",
+    "swarm/X41/runs/stage10_T_parameter_J_L_factor2_0.json.gz": "3f9331ac8e85813348094ceaf59091c7fcea795faa216bfd5704f8c51a84e8fb"
+  },
+  "p_integral_coefficients": 50757,
+  "unit_witnesses": 37,
+  "curve_models": [
+    [
+      "RS4775",
+      1,
+      "SCALAR EMPTY AND INFINITY"
+    ],
+    [
+      "RS232",
+      1,
+      "SCALAR EMPTY AND INFINITY"
+    ],
+    [
+      "JL1232",
+      35,
+      "EMPTY BACKGROUND"
+    ]
+  ],
+  "artifacts": [
+    {
+      "name": "check_stage10_T_models.arithinput000.sing",
+      "bytes": 1692115,
+      "sha256": "00e3e6bbf09e798a6b9b71da486729f437f56418878f3c409e285931c5a5e0b2",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_stage10_T_models.arithinput000.sing",
+          "sha256": "00e3e6bbf09e798a6b9b71da486729f437f56418878f3c409e285931c5a5e0b2"
+        }
+      ]
+    },
+    {
+      "name": "check_stage10_T_models.arithinput001.sing",
+      "bytes": 60573,
+      "sha256": "c699291b32e19b7c4941dad144a1dfbd7b6db59b572fe598559a25506656a58d",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_stage10_T_models.arithinput001.sing",
+          "sha256": "c699291b32e19b7c4941dad144a1dfbd7b6db59b572fe598559a25506656a58d"
+        }
+      ]
+    },
+    {
+      "name": "check_stage10_T_models.sing",
+      "bytes": 71545,
+      "sha256": "27b8f22fddd09d483d5105bf6c4e78a1b43d7f57a5efd29dfd169bc9df6d40e1",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_stage10_T_models.sing",
+          "sha256": "27b8f22fddd09d483d5105bf6c4e78a1b43d7f57a5efd29dfd169bc9df6d40e1"
+        }
+      ]
+    },
+    {
+      "name": "check_stage10_T_models.solver.txt",
+      "bytes": 973,
+      "sha256": "a2ac952227f8d7f660c9db8a435d52378dff34db49e509c072fe9569aa28a5e0",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_stage10_T_models.solver.txt",
+          "sha256": "a2ac952227f8d7f660c9db8a435d52378dff34db49e509c072fe9569aa28a5e0"
+        }
+      ]
+    }
+  ],
+  "scope": "Exact curve leading/source/Hline checks; fresh whole closed-algebra gcds, original six-row kernel and all seventeen source scalar/infinity rows. Global T divisibility supplied by refreshed independent source audit."
+}

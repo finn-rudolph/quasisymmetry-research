@@ -49,3 +49,31 @@ MONITOR seconds 960.9 child_rss_kb 855656
 MONITOR seconds 981.0 child_rss_kb 855656
 MONITOR seconds 1001.0 child_rss_kb 855656
 MONITOR seconds 1021.0 child_rss_kb 1142828
+MONITOR seconds 1041.0 child_rss_kb 841348
+MONITOR seconds 1061.0 child_rss_kb 791676
+MONITOR seconds 1081.1 child_rss_kb 839908
+MONITOR seconds 1101.1 child_rss_kb 839908
+MONITOR seconds 1121.1 child_rss_kb 839908
+MONITOR seconds 1141.1 child_rss_kb 839908
+MONITOR seconds 1161.2 child_rss_kb 839908
+MONITOR seconds 1181.2 child_rss_kb 791676
+MONITOR seconds 1201.2 child_rss_kb 791676
+MONITOR seconds 1221.3 child_rss_kb 799996
+MONITOR seconds 1241.3 child_rss_kb 791676
+MONITOR seconds 1261.3 child_rss_kb 791676
+MONITOR seconds 1281.3 child_rss_kb 939352
+MONITOR seconds 1301.4 child_rss_kb 840520
+MONITOR seconds 1321.4 child_rss_kb 840520
+MONITOR seconds 1341.4 child_rss_kb 840520
+MONITOR seconds 1361.4 child_rss_kb 840520
+MONITOR seconds 1381.5 child_rss_kb 791676
+MONITOR seconds 1401.5 child_rss_kb 791676
+MONITOR seconds 1421.5 child_rss_kb 799996
+MONITOR seconds 1441.5 child_rss_kb 799996
+MONITOR seconds 1461.5 child_rss_kb 791676
+MONITOR seconds 1481.6 child_rss_kb 791676
+MONITOR seconds 1501.6 child_rss_kb 841168
+MONITOR seconds 1521.6 child_rss_kb 841168
+MONITOR seconds 1541.6 child_rss_kb 791676
+FINAL {'updated': '2026-11-23 00:56 by X41 (Codex)', 'core_manifest_sha256': 'c51f164e981526b336b10645ffdbe773e6cafe671233462efd5a6898deb236f8', 'completed': True, 'seconds': 1559.487898300009, 'child_peak_rss_kb': 1451400, 'returncode': 0, 'resource_interruption': None, 'completed_stages': ['ADJUGATE_ENTRY0_READY', 'ADJUGATE_ENTRY1_READY', 'ADJUGATE_ENTRY2_READY', 'Q_INVERSE_CHECKED', 'SCALAR_CHECKED_AND_SAVED', 'OFFSET_U_SAVED', 'OFFSET_V_SAVED', 'OFFSET_W_SAVED'], 'artifacts': {'forced': {'updated': '2026-11-23 00:56 by X41 (Codex)', 'format': 'concatenated gzip JSON parts', 'parts': [{'file': 'T_rank3_forced.part000', 'bytes': 1200000, 'sha256': '7db9f8fd92380f7014767a86ae6540449d4033ed26e264926623826b5ef77a37'}, {'file': 'T_rank3_forced.part001', 'bytes': 1200000, 'sha256': '85dd097e335cfd840d8318bc701bdbe7e1f9faaf31fee8b165cc284d1f80c009'}, {'file': 'T_rank3_forced.part002', 'bytes': 1200000, 'sha256': '24abd31f6012b4d3eb64ecaf194cb76e0b7ad4f509f7eb8dd896656271328613'}, {'file': 'T_rank3_forced.part003', 'bytes': 647909, 'sha256': '6eb1eb96aba47d29a85c13e67644e113fa7f77711ec96a1c60be776b9fbc379e'}], 'raw_sha256': '4e69cfe19ecad4309a00e35f229a56c0d818d06aa55e508cadfbdfc5212fe37e', 'compressed_sha256': '68688733e7c37d98f25b497cd43099085ff6ecab5b66dfca08881c229dced083', 'raw_bytes': 9130991, 'compressed_bytes': 4247909}}, 'scope': 'Exact forcedscalar in the cubic algebra, onLambda*NormQ units. All44originalsource rows and nonzerooffset/kernel chart conditions still required; interruptions are scheduling only.'}
+[sw] 60 min since your last sync: update swarm/X41/NOTES.md, then run  swarm/sw sync X41 <TAG> "..."

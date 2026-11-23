@@ -1,0 +1,28 @@
+{
+  "updated": "2026-11-23 00:02 by X41 (Codex)",
+  "passed": true,
+  "engine": "Native Python AST and fractions.Fraction; no FLINT polynomial parsing/evaluation",
+  "source_hashes": {
+    "swarm/X41/runs/rur_seed_TE.json": "5c7a6965de0b021092abcaafd3b816813bfaee0f5e903aa9bc98513efa8fcbb4",
+    "swarm/X41/runs/stage10_background_probe.json.gz": "300156eac72f14cfb4121fed05def703a2bef840745baecc802dc85c4f00114e"
+  },
+  "seed": {
+    "A": 13,
+    "B": 33,
+    "r": 19,
+    "z": 1
+  },
+  "values": {
+    "T": {
+      "exact_value": "-2690464",
+      "mod37": 28,
+      "literal_divisions_checked": 0
+    },
+    "E": {
+      "exact_value": "45783167595061521235436561135/1043677052928",
+      "mod37": 13,
+      "literal_divisions_checked": 1099
+    }
+  },
+  "fault_rejected": true
+}

@@ -1,0 +1,1 @@
+PASS exact pi/Q identities; ALL44 integer-exponent matrix circuits; 44 rows; 140908 terms; 13.093 seconds; 93520 KB

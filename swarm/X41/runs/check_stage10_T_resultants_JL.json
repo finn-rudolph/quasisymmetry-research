@@ -1,10 +1,10 @@
 {
   "passed": true,
-  "seconds": 0.8033305550052319,
-  "peak_RSS_KB": 25848,
+  "seconds": 1.724522420001449,
+  "peak_RSS_KB": 25948,
   "limit_reason": null,
   "fatal_log_messages": [],
-  "updated": "2026-11-22 23:53 by X41 (Codex)",
+  "updated": "2026-11-22 23:56 by X41 (Codex)",
   "case": "JL",
   "nominal_B_degrees": [
     3,
@@ -30,24 +30,24 @@
     {
       "name": "check_stage10_T_resultants_JL.arithinput000.sing",
       "bytes": 797120,
-      "sha256": "7b06465d397868ced4093cf4ec14e98c4607d9a65d48ea4e5930bb1f3e1ea2eb",
+      "sha256": "5b01b8e28535ab2ced19f38d5829edf67fae51bd1babf380886b7431b1472993",
       "encoding": "raw",
       "parts": [
         {
           "name": "check_stage10_T_resultants_JL.arithinput000.sing",
-          "sha256": "7b06465d397868ced4093cf4ec14e98c4607d9a65d48ea4e5930bb1f3e1ea2eb"
+          "sha256": "5b01b8e28535ab2ced19f38d5829edf67fae51bd1babf380886b7431b1472993"
         }
       ]
     },
     {
       "name": "check_stage10_T_resultants_JL.sing",
       "bytes": 4060,
-      "sha256": "e0af75b1941a0ffa42e8984db0ce11426ab0915c1bbdba7ef835a5cea4bf4e0d",
+      "sha256": "cae6d847f003ed5a3c5667bea10cb134c4787802f1e5302584bbba9820c56129",
       "encoding": "raw",
       "parts": [
         {
           "name": "check_stage10_T_resultants_JL.sing",
-          "sha256": "e0af75b1941a0ffa42e8984db0ce11426ab0915c1bbdba7ef835a5cea4bf4e0d"
+          "sha256": "cae6d847f003ed5a3c5667bea10cb134c4787802f1e5302584bbba9820c56129"
         }
       ]
     },

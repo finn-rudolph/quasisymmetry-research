@@ -1,0 +1,9 @@
+EXACT_CURVE_LEADING_SOURCE_AND_HLINE_PASS
+// ** redefining outerCoefficient (ower){answer=answer+lead(f)/var(variable)^power;}f=f-lead(f);}return(answer);}) swarm/X41/runs/check_stage10_T_models.sing:346
+// ** redefining outerDegree ((f);if(ex[variable]>answer){answer=ex[variable];}f=f-lead(f);}return(answer);}) swarm/X41/runs/check_stage10_T_models.sing:347
+// ** redefining inverseCoefficient (g[1];if(reduce(f*iv-1,ModW)!=0){ERROR("BAD_COEFFICIENT_INVERSE");}return(iv);}) swarm/X41/runs/check_stage10_T_models.sing:348
+// ** redefining outerMonic (erseCoefficient(outerCoefficient(f,variable,outerDegree(f,variable))),ModW));}) swarm/X41/runs/check_stage10_T_models.sing:349
+// ** redefining outerGcd (s>500){ERROR("EUCLID_STEP_BOUND");}}f=g;g=rr;}return(outerMonic(f,variable));}) swarm/X41/runs/check_stage10_T_models.sing:350
+CURVE_RS4775_WHOLE_FINITE_PROPER_MODEL_PASS
+CURVE_RS232_WHOLE_FINITE_PROPER_MODEL_PASS
+STAGE10_T_ALL_CURVE_MODELS_COMPLETE FAULT_REJECTED

@@ -1,0 +1,13 @@
+{
+  "updated": "2026-11-23 00:55 by X41 (Codex)",
+  "source": "hzero10_augmented_U.ms",
+  "source_sha256": "64adec6d5fb293f59939bbab007e69311ce8ebb475080c49bf52978f72a68901",
+  "tag": "hzero10_augmented_U_unit",
+  "passed": false,
+  "status": "resource_interruption",
+  "reason": "auxiliary memory scheduling boundary",
+  "returncode": 0,
+  "seconds": 492.6747172489995,
+  "peak_rss_kb": 1003728,
+  "rows": []
+}

@@ -1,0 +1,32 @@
+{
+  "updated": "2026-11-23 00:03 by X41 (Codex)",
+  "source": "runs/guard10_extra_g_2_e3_p0.ms",
+  "source_sha256": "17b0a6dc35db4fe5dc34f05d9e0e88d712b34478d4be8be9160b2b21bbb8bc87",
+  "command": [
+    "msolve",
+    "-f",
+    "/home/d92/Code/mhd/swarm/X41/runs/guard10_extra_g_2_e3_p0.ms",
+    "-o",
+    "/home/d92/Code/mhd/swarm/X41/runs/guard10_extra_g_2_e3_p0.basis.txt",
+    "-t",
+    "1",
+    "-g",
+    "2",
+    "-m",
+    "64",
+    "-l",
+    "2"
+  ],
+  "completed": true,
+  "solver_status": "unit",
+  "reason": "",
+  "seconds": 61.932248211000115,
+  "returncode": 0,
+  "scope_monitor": {
+    "interrupted": false,
+    "peak_total_rss_kb": 122384
+  },
+  "vdim": 0,
+  "basis_size": 1,
+  "evidence": "CLAIM; a resource interruption has no mathematical implication."
+}

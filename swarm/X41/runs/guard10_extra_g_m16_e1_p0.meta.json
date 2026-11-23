@@ -1,0 +1,20 @@
+{
+  "updated": "2026-11-22 23:58 by X41 (Codex)",
+  "source": "guard10_offsets_g_m16.json.gz",
+  "source_sha256": "b7cd89929f88e892657cc359a17eb5f48a06eced86b12b05e17e5dd65f0fa0cd",
+  "prime": 0,
+  "line": "g_m16",
+  "chart": 1,
+  "input_sha256": "39a54086304569fb51a94e710fb0d008f3288fff882fd5b7c28e8cac702523ab",
+  "variables": [
+    "inv",
+    "e0",
+    "e1",
+    "e2",
+    "A",
+    "B",
+    "z"
+  ],
+  "rows": 18,
+  "scope": "FULL original normalized stage10 on a separately reduced parameter line and the indicated nonzero-offset chart. Chart union covers all noncandidate solutions; no conclusion from one chart alone."
+}

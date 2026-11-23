@@ -1,0 +1,106 @@
+// Last updated 2026-11-22 23:56 by X41 (Codex)
+ring R=0,(A,B,r,z),lp;short=0;ideal I;
+execute(read("swarm/X41/runs/check_stage10_T_resultants_RS.arithinput000.sing"));
+execute(read("swarm/X41/runs/check_stage10_T_resultants_RS.arithinput001.sing"));
+execute(read("swarm/X41/runs/check_stage10_T_resultants_RS.arithinput002.sing"));
+execute(read("swarm/X41/runs/check_stage10_T_resultants_RS.arithinput003.sing"));
+execute(read("swarm/X41/runs/check_stage10_T_resultants_RS.arithinput004.sing"));
+execute(read("swarm/X41/runs/check_stage10_T_resultants_RS.arithinput005.sing"));
+execute(read("swarm/X41/runs/check_stage10_T_resultants_RS.arithinput006.sing"));
+execute(read("swarm/X41/runs/check_stage10_T_resultants_RS.arithinput007.sing"));
+execute(read("swarm/X41/runs/check_stage10_T_resultants_RS.arithinput008.sing"));
+execute(read("swarm/X41/runs/check_stage10_T_resultants_RS.arithinput009.sing"));
+execute(read("swarm/X41/runs/check_stage10_T_resultants_RS.arithinput010.sing"));
+execute(read("swarm/X41/runs/check_stage10_T_resultants_RS.arithinput011.sing"));
+execute(read("swarm/X41/runs/check_stage10_T_resultants_RS.arithinput012.sing"));
+poly TLeading1=I[1];
+poly TConstant2=I[2];
+poly SourceT3=I[3];
+poly SourceACoefficient4=I[4];
+poly SourceACoefficient5=I[5];
+poly SourceACoefficient6=I[6];
+poly SourceACoefficient7=I[7];
+poly SourceACoefficient8=I[8];
+poly SourceACoefficient9=I[9];
+poly SourceACoefficient10=I[10];
+poly SourceACoefficient11=I[11];
+poly SourceACoefficient12=I[12];
+poly SourceACoefficient13=I[13];
+poly SourceACoefficient14=I[14];
+poly SourceACoefficient15=I[15];
+poly SourceACoefficient16=I[16];
+poly Cleared17=I[17];
+poly PrimitiveR18=I[18];
+poly IntegerBCoefficient19=I[19];
+poly IntegerBCoefficient20=I[20];
+poly IntegerBCoefficient21=I[21];
+poly IntegerBCoefficient22=I[22];
+poly IntegerBCoefficient23=I[23];
+poly IntegerBCoefficient24=I[24];
+poly IntegerBCoefficient25=I[25];
+poly SourceACoefficient26=I[26];
+poly SourceACoefficient27=I[27];
+poly SourceACoefficient28=I[28];
+poly SourceACoefficient29=I[29];
+poly SourceACoefficient30=I[30];
+poly SourceACoefficient31=I[31];
+poly SourceACoefficient32=I[32];
+poly SourceACoefficient33=I[33];
+poly SourceACoefficient34=I[34];
+poly SourceACoefficient35=I[35];
+poly SourceACoefficient36=I[36];
+poly SourceACoefficient37=I[37];
+poly Cleared38=I[38];
+poly PrimitiveS39=I[39];
+poly IntegerBCoefficient40=I[40];
+poly IntegerBCoefficient41=I[41];
+poly IntegerBCoefficient42=I[42];
+poly IntegerBCoefficient43=I[43];
+poly IntegerBCoefficient44=I[44];
+poly IntegerBCoefficient45=I[45];
+poly Resultant46=I[46];
+poly Resultant47=I[47];
+poly Resultant48=I[48];
+poly Resultant49=I[49];
+poly Resultant50=I[50];
+poly Resultant51=I[51];
+poly Resultant52=I[52];
+poly Resultant53=I[53];
+poly Resultant54=I[54];
+poly Resultant55=I[55];
+poly Resultant56=I[56];
+poly Resultant57=I[57];
+poly Resultant58=I[58];
+poly Resultant59=I[59];
+poly Resultant60=I[60];
+poly Resultant61=I[61];
+poly Resultant62=I[62];
+poly Resultant63=I[63];
+poly Resultant64=I[64];
+poly Resultant65=I[65];
+poly Factor66=I[66];
+poly Factor67=I[67];
+poly Factor68=I[68];
+poly Factor69=I[69];
+poly Factor70=I[70];
+poly Factor71=I[71];
+poly KnownQc72=I[72];
+poly Factor73=I[73];
+if((SourceT3-TLeading1*A-TConstant2)!=0){ERROR("ACTUAL_T_LINEAR_SOURCE");}
+if((TLeading1-16*(2*r-3*z+6))!=0){ERROR("ACTUAL_T_A_LEADING");}
+if((subst(TConstant2,z,(2*r+6)/3)+(1515*r^3-6408*r^2+4484*r+144)/3)!=0){ERROR("EXACT_FINITE_QZERO_CONTAINER");}
+if(((SourceACoefficient4*(-TConstant2)^12*TLeading1^0+SourceACoefficient5*(-TConstant2)^11*TLeading1^1+SourceACoefficient6*(-TConstant2)^10*TLeading1^2+SourceACoefficient7*(-TConstant2)^9*TLeading1^3+SourceACoefficient8*(-TConstant2)^8*TLeading1^4+SourceACoefficient9*(-TConstant2)^7*TLeading1^5+SourceACoefficient10*(-TConstant2)^6*TLeading1^6+SourceACoefficient11*(-TConstant2)^5*TLeading1^7+SourceACoefficient12*(-TConstant2)^4*TLeading1^8+SourceACoefficient13*(-TConstant2)^3*TLeading1^9+SourceACoefficient14*(-TConstant2)^2*TLeading1^10+SourceACoefficient15*(-TConstant2)^1*TLeading1^11+SourceACoefficient16*(-TConstant2)^0*TLeading1^12)-Cleared17)!=0){ERROR("EXACT_ORIGINAL_T_SUBSTITUTION_R");}
+if((Cleared17-PrimitiveR18)!=0){ERROR("NO_DISCARDED_BACKGROUND_CONTENT_R");}
+if(((SourceACoefficient26*(-TConstant2)^11*TLeading1^0+SourceACoefficient27*(-TConstant2)^10*TLeading1^1+SourceACoefficient28*(-TConstant2)^9*TLeading1^2+SourceACoefficient29*(-TConstant2)^8*TLeading1^3+SourceACoefficient30*(-TConstant2)^7*TLeading1^4+SourceACoefficient31*(-TConstant2)^6*TLeading1^5+SourceACoefficient32*(-TConstant2)^5*TLeading1^6+SourceACoefficient33*(-TConstant2)^4*TLeading1^7+SourceACoefficient34*(-TConstant2)^3*TLeading1^8+SourceACoefficient35*(-TConstant2)^2*TLeading1^9+SourceACoefficient36*(-TConstant2)^1*TLeading1^10+SourceACoefficient37*(-TConstant2)^0*TLeading1^11)-Cleared38)!=0){ERROR("EXACT_ORIGINAL_T_SUBSTITUTION_S");}
+if((Cleared38-PrimitiveS39)!=0){ERROR("NO_DISCARDED_BACKGROUND_CONTENT_S");}
+poly ResultantSum65=Resultant46+Resultant47+Resultant48+Resultant49+Resultant50+Resultant51+Resultant52+Resultant53+Resultant54+Resultant55+Resultant56+Resultant57+Resultant58+Resultant59+Resultant60+Resultant61+Resultant62+Resultant63+Resultant64+Resultant65;
+poly FactorSum66=Factor66;
+poly FactorSum67=Factor67;
+poly FactorSum70=Factor68+Factor69+Factor70;
+poly FactorSum71=Factor71;
+if(FactorSum71/leadcoef(FactorSum71)!=KnownQc72/leadcoef(KnownQc72)){ERROR("ACTUAL_OLD_QC_CURVE");}
+poly FactorSum73=Factor73;
+if((ResultantSum65-((-939366063876843363908341478953058884919973470101895394459360312025602018782732362631638019370834150443227100158850505788897910172247108739629518292226836746016052135465869370326011178515632834018063232794624)*FactorSum66^1*FactorSum67^1*FactorSum70^1*FactorSum71^4*FactorSum73^63))!=0){ERROR("EXACT_FULL_RESULTANT_FACTOR_PRODUCT");}
+matrix Sylvester[11][11]=IntegerBCoefficient19,IntegerBCoefficient20,IntegerBCoefficient21,IntegerBCoefficient22,IntegerBCoefficient23,IntegerBCoefficient24,IntegerBCoefficient25,0,0,0,0,0,IntegerBCoefficient19,IntegerBCoefficient20,IntegerBCoefficient21,IntegerBCoefficient22,IntegerBCoefficient23,IntegerBCoefficient24,IntegerBCoefficient25,0,0,0,0,0,IntegerBCoefficient19,IntegerBCoefficient20,IntegerBCoefficient21,IntegerBCoefficient22,IntegerBCoefficient23,IntegerBCoefficient24,IntegerBCoefficient25,0,0,0,0,0,IntegerBCoefficient19,IntegerBCoefficient20,IntegerBCoefficient21,IntegerBCoefficient22,IntegerBCoefficient23,IntegerBCoefficient24,IntegerBCoefficient25,0,0,0,0,0,IntegerBCoefficient19,IntegerBCoefficient20,IntegerBCoefficient21,IntegerBCoefficient22,IntegerBCoefficient23,IntegerBCoefficient24,IntegerBCoefficient25,IntegerBCoefficient40,IntegerBCoefficient41,IntegerBCoefficient42,IntegerBCoefficient43,IntegerBCoefficient44,IntegerBCoefficient45,0,0,0,0,0,0,IntegerBCoefficient40,IntegerBCoefficient41,IntegerBCoefficient42,IntegerBCoefficient43,IntegerBCoefficient44,IntegerBCoefficient45,0,0,0,0,0,0,IntegerBCoefficient40,IntegerBCoefficient41,IntegerBCoefficient42,IntegerBCoefficient43,IntegerBCoefficient44,IntegerBCoefficient45,0,0,0,0,0,0,IntegerBCoefficient40,IntegerBCoefficient41,IntegerBCoefficient42,IntegerBCoefficient43,IntegerBCoefficient44,IntegerBCoefficient45,0,0,0,0,0,0,IntegerBCoefficient40,IntegerBCoefficient41,IntegerBCoefficient42,IntegerBCoefficient43,IntegerBCoefficient44,IntegerBCoefficient45,0,0,0,0,0,0,IntegerBCoefficient40,IntegerBCoefficient41,IntegerBCoefficient42,IntegerBCoefficient43,IntegerBCoefficient44,IntegerBCoefficient45;matrix Specialized[11][11];poly Got;poly Expected;int sample;int Completed=0;
+for(sample=20;sample<=306;sample++){Specialized=subst(Sylvester,r,sample);Got=det(Specialized);Expected=1*subst(ResultantSum65,r,sample);if(Got!=Expected){ERROR("ACTUAL_EXACT_RESULTANT_PENCIL");}Completed++;if(Completed%16==0){print("EXACT_SOURCE_PENCILS "+string(Completed));}}
+if(Completed!=287){ERROR("INCOMPLETE_PROVED_DEGREE_GRID");}if(Got+1==Expected){ERROR("FAULT_NOT_REJECTED");}print("STAGE10_T_RS_RESULTANT_COMPLETE FAULT_REJECTED");quit;

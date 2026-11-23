@@ -1,0 +1,15 @@
+{
+  "updated": "2026-11-23 00:03 by X41 (Codex)",
+  "format": "concatenated gzip JSON parts",
+  "parts": [
+    {
+      "file": "T_rank3_circuit.part000",
+      "bytes": 1171216,
+      "sha256": "8614b2b971fcb21e66ef03b64db629742eca157ca0698f6211d88756426e5159"
+    }
+  ],
+  "raw_sha256": "8905f03bc2c88779b14863b7735e9ca7f17b67afe35bda429539113e521c22e5",
+  "compressed_sha256": "8614b2b971fcb21e66ef03b64db629742eca157ca0698f6211d88756426e5159",
+  "raw_bytes": 5503509,
+  "compressed_bytes": 1171216
+}
