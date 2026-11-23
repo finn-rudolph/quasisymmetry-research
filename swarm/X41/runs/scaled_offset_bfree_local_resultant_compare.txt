@@ -1,0 +1,1 @@
+ALL3_GCD_DEGREE 103 FACTORS [(74, 1, 'retained'), (1, 29, 'x + 18')]

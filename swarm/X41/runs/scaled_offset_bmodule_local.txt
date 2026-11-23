@@ -1,0 +1,47 @@
+B_FREE row_18_prolong_B0 terms [229, 188, 154]
+B_FREE row_27_prolong_B0 terms [349, 290, 250]
+PIVOT row_18_prolong_B2 col 2 terms [229, 188, 154, 0, 0, 0, 0, 0, 0]
+STEP row_27_prolong_B2 terms 1470 seconds 0.361
+PIVOT row_22 col 1 terms [32, 16, 0, 127, 94, 76, 290, 234, 197]
+STEP row_10 terms 557 seconds 0.367
+STEP row_27 terms 618 seconds 0.371
+STEP row_43 terms 559 seconds 0.375
+STEP row_27_prolong_B2 terms 10564 seconds 0.509
+PIVOT row_10 col 0 terms [5, 0, 0, 58, 36, 25, 178, 141, 114]
+STEP row_27 terms 780 seconds 0.512
+STEP row_43 terms 382 seconds 0.514
+STEP row_27_prolong_B2 terms 11906 seconds 0.586
+PIVOT row_2 col 4 terms [0, 0, 0, 4, 1, 0, 35, 23, 17]
+STEP row_3 terms 227 seconds 0.587
+STEP row_8 terms 227 seconds 0.589
+STEP row_13 terms 0 seconds 0.589
+STEP row_35 terms 0 seconds 0.589
+STEP row_23 terms 227 seconds 0.59
+STEP row_38 terms 0 seconds 0.59
+STEP row_16 terms 273 seconds 0.594
+STEP row_18 terms 289 seconds 0.597
+STEP row_27 terms 702 seconds 0.599
+STEP row_34 terms 289 seconds 0.602
+STEP row_43 terms 415 seconds 0.604
+STEP row_18_prolong_B1 terms 1762 seconds 0.608
+STEP row_27_prolong_B1 terms 2527 seconds 0.613
+STEP row_27_prolong_B2 terms 10877 seconds 0.66
+PIVOT row_3 col 5 terms [0, 0, 0, 20, 0, 5, 88, 63, 51]
+STEP row_8 terms 0 seconds 0.661
+STEP row_23 terms 248 seconds 0.662
+STEP row_16 terms 0 seconds 0.662
+STEP row_18 terms 344 seconds 0.663
+STEP row_27 terms 591 seconds 0.665
+STEP row_34 terms 344 seconds 0.666
+STEP row_43 terms 0 seconds 0.666
+STEP row_18_prolong_B1 terms 1844 seconds 0.671
+STEP row_27_prolong_B1 terms 2566 seconds 0.678
+STEP row_27_prolong_B2 terms 8992 seconds 0.738
+PIVOT row_23 col 3 terms [0, 0, 0, 24, 0, 0, 95, 72, 57]
+STEP row_18 terms 571 seconds 0.743
+STEP row_27 terms 889 seconds 0.748
+STEP row_34 terms 571 seconds 0.752
+STEP row_18_prolong_B1 terms 2246 seconds 0.768
+STEP row_27_prolong_B1 terms 3000 seconds 0.788
+STEP row_27_prolong_B2 terms 9070 seconds 0.909
+DONE complete linear_rows 8 pivots 6 bytes 1297256 seconds 2.223 rss 63948

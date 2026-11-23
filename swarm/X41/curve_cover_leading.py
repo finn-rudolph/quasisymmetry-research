@@ -1,4 +1,4 @@
-# Last updated 2026-11-22 21:57 by X41 (Codex)
+# Last updated 2026-11-22 22:04 by X41 (Codex)
 """Certify monic finite A-covers without expanding their bivariate resultant."""
 import argparse,gzip,hashlib,json,resource,subprocess,time
 from pathlib import Path
@@ -22,6 +22,19 @@ def main():
             key=tuple(map(int,m[:2]));dd[key]=(dd.get(key,0)+value)%p
         return nc.from_dict(dd)
     fs,gs=special(f),special(g);Rs=fs.resultant(gs,'B');assert Rs
+    normalization_units=[]
+    for v in d['necessary_polynomials']:
+        unit=parse(v['removed_unit'],c,names);value=special(unit)
+        assert value and all(all(int(e)==0 for e in ex) for ex in value.to_dict())
+        normalization_units.append({'unit':str(unit),'closed_value':str(value)})
+    shortsrc=HERE/'runs/scaled_offset_short.json.gz';sd=json.loads(gzip.decompress(shortsrc.read_bytes()))
+    oldnames=['A','B','r','z'];old=fmpq_mpoly_ctx.get(oldnames,ordering=Ordering.lex);raw=parse(sd['K'],old,oldnames)
+    A,B,t=c.gens();rr,zz=(c.constant(3),t) if a.curve=='r3' else (t,24-7*t)
+    rawK=c.constant(0)
+    for ex,co in raw.to_dict().items():rawK+=co*A**int(ex[0])*B**int(ex[1])*rr**int(ex[2])*zz**int(ex[3])
+    ku,rem=divmod(rawK,f);assert not rem
+    value=special(ku);assert value and all(all(int(e)==0 for e in ex) for ex in value.to_dict())
+    normalization_units.append({'K_normalization_unit':str(ku),'closed_value':str(value)})
     assert Rs.degrees()[1]==0
     rd={int(m[0]):int(co) for m,co in Rs.to_dict().items()};Rclosed=nmod_poly([rd.get(i,0) for i in range(max(rd)+1)],p)
     m,n=int(f.degrees()[1]),int(g.degrees()[1]);size=m+n
@@ -85,6 +98,7 @@ def main():
     out={'updated':subprocess.check_output(['date','+%Y-%m-%d %H:%M'],text=True).strip()+' by X41 (Codex)',
       'source_sha256':hashlib.sha256(src.read_bytes()).hexdigest(),'curve':a.curve,'prime':p,'closed_parameter':t0,
       'source_polynomial_indices':['K',0],'B_degrees':[m,n],'row_weights':u,'column_weights':v,
+      'normalization_units':normalization_units,'shortK_source_sha256':hashlib.sha256(shortsrc.read_bytes()).hexdigest(),
       'assignment_bound':bound,'vanishing_reversed_coefficients':drop,'resultant_A_degree':int(Rclosed.degree()),
       'resultant_leading_coefficient_in_t':list(map(str,lead.coeffs())),'closed_resultant':list(map(int,Rclosed.coeffs())),
       'B_leading_closed':list(map(int,L.coeffs())),'B_leading_gcd':list(map(int,common.coeffs())),

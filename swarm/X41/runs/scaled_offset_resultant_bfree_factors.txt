@@ -1,0 +1,4 @@
+r6 GCD_FACTORS [(37, 1, 'retained'), (74, 1, 'retained'), (154, 1, 'retained'), (1, 29, 'x + 18')]
+SECONDS 0.1666262920043664 RSS 31840
+z1 GCD_FACTORS [(1, 6, 'x'), (55, 1, 'retained'), (132, 1, 'retained'), (274, 1, 'retained'), (1, 2, 'x + (-2)')]
+SECONDS 0.7034116910072044 RSS 36000

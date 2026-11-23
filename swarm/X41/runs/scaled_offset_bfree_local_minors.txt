@@ -1,0 +1,4 @@
+LOCAL_DETERMINANT (0, 1, 2) terms 3296 degrees (13, 35, 22)
+LOCAL_DETERMINANT (0, 1, 3) terms 3989 degrees (14, 37, 23)
+LOCAL_DETERMINANT (0, 1, 4) terms 8304 degrees (18, 48, 31)
+OUTPUT {'file': 'scaled_offset_bfree_local_minors.json.gz', 'sha256': '4c2598c7200fac1850dd2bffffb9b4e26f3b9ac04b0fb4ec54afbc8c0b83eab3', 'bytes': 1094965} seconds 2.3055410189990653 rss_kb 59016

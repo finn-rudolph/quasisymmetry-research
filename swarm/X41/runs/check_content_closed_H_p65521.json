@@ -1,0 +1,124 @@
+{
+  "passed": true,
+  "seconds": 0.20326891299919225,
+  "peak_RSS_KB": 20392,
+  "limit_reason": null,
+  "fatal_log_messages": [],
+  "fresh_replay": {
+    "passed": true,
+    "seconds": 0.2020188869937556,
+    "peak_RSS_KB": 20100,
+    "limit_reason": null,
+    "fatal_log_messages": []
+  },
+  "updated": "2026-11-22 22:11 by X41 (Codex)",
+  "curve": "H",
+  "prime": 65521,
+  "nonzero_minors": 260,
+  "zero_minors": 104,
+  "sources": {
+    "swarm/X41/runs/scaled_offset_rank_r6z-18_p65521.ms": "fbb2fc103f01973a00aa7279b4c8e2f0bacf2290a8567a7d76502120bd44ab2f",
+    "swarm/X41/runs/scaled_offset_rank_r6z-18_p65521.answer.txt": "14ac6e5ba4e92b65f75ba6d78c3207b6b19590a24ea2ab4b73ad40e4269e0c1e",
+    "swarm/X41/runs/scaled_offset_rank_probe_r6z-18.json": "c3da334593b0a03acbf0ff2a3085409b9d9a0e21aff243bff1c9848bfaf5e8f4",
+    "swarm/X41/runs/scaled_offset_module_cubic.json.gz": "e99ad62549751b887499db3349e1c987d254e8b9ac590c0cb0584a35eb071680"
+  },
+  "scope": "Exact full364-source-minor provenance, both ideal inclusions, all S-pairs, length3 staircase, fault injection, and fresh replay. This is a fixed closed fibre; characteristic-zero curve conclusions require the separate finite-model proof.",
+  "artifacts": [
+    {
+      "name": "check_content_closed_H_p65521.arithinput000.sing",
+      "bytes": 238964,
+      "sha256": "a44a2b3e4c1fa65d876c28fe0b30dc7c3cc05d2799b29f16046013f555ff0fac",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_content_closed_H_p65521.arithinput000.sing",
+          "sha256": "a44a2b3e4c1fa65d876c28fe0b30dc7c3cc05d2799b29f16046013f555ff0fac"
+        }
+      ]
+    },
+    {
+      "name": "check_content_closed_H_p65521.source.sing",
+      "bytes": 62414,
+      "sha256": "12f73a9e3146ffa7eb879dc5ace32c9887b62d0f74c51794ad07dcf55fa324b0",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_content_closed_H_p65521.source.sing",
+          "sha256": "12f73a9e3146ffa7eb879dc5ace32c9887b62d0f74c51794ad07dcf55fa324b0"
+        }
+      ]
+    },
+    {
+      "name": "check_content_closed_H_p65521.sing",
+      "bytes": 1252,
+      "sha256": "d99f2e8301907b5d916a45d6d4a3a7e5d26f6fe438602562a632f3d576f9965d",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_content_closed_H_p65521.sing",
+          "sha256": "d99f2e8301907b5d916a45d6d4a3a7e5d26f6fe438602562a632f3d576f9965d"
+        }
+      ]
+    },
+    {
+      "name": "check_content_closed_H_p65521.solver.txt",
+      "bytes": 260,
+      "sha256": "3eed259a27b82154670be114bb93197ad291d15708e1ed4bf2c92da7634862e7",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_content_closed_H_p65521.solver.txt",
+          "sha256": "3eed259a27b82154670be114bb93197ad291d15708e1ed4bf2c92da7634862e7"
+        }
+      ]
+    },
+    {
+      "name": "check_content_closed_H_p65521.source_to_basis.sing",
+      "bytes": 1942,
+      "sha256": "e960a0287217b5f0e74cb023f5977cd53be97ecb4aaa8be760fbd634290e0c3a",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_content_closed_H_p65521.source_to_basis.sing",
+          "sha256": "e960a0287217b5f0e74cb023f5977cd53be97ecb4aaa8be760fbd634290e0c3a"
+        }
+      ]
+    },
+    {
+      "name": "check_content_closed_H_p65521.basis_to_source.sing",
+      "bytes": 65830,
+      "sha256": "f0d91ff4c36989253e4501332ace235e74f963072b1578b85dc645e7372e6f56",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_content_closed_H_p65521.basis_to_source.sing",
+          "sha256": "f0d91ff4c36989253e4501332ace235e74f963072b1578b85dc645e7372e6f56"
+        }
+      ]
+    },
+    {
+      "name": "check_content_closed_H_p65521.replay.sing",
+      "bytes": 391,
+      "sha256": "fa7080ecaaa0e77ff8b8854f919703a405f3d15408d5491dfabcf5bc08fca4bf",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_content_closed_H_p65521.replay.sing",
+          "sha256": "fa7080ecaaa0e77ff8b8854f919703a405f3d15408d5491dfabcf5bc08fca4bf"
+        }
+      ]
+    },
+    {
+      "name": "check_content_closed_H_p65521.replay.txt",
+      "bytes": 189,
+      "sha256": "0a28625ac9cd8bc1b409ef2fc9bbaf5dbe52881087fcc550c76acd6776b3328c",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_content_closed_H_p65521.replay.txt",
+          "sha256": "0a28625ac9cd8bc1b409ef2fc9bbaf5dbe52881087fcc550c76acd6776b3328c"
+        }
+      ]
+    }
+  ]
+}

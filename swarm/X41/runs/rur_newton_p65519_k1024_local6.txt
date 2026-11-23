@@ -1,0 +1,8 @@
+LIFT {'precision': 2, 'modulus_bits': 32, 'source_remainders_zero': True, 'newton_linear_solve_checked': True, 'new_determinant_inverse_checked': True, 'seconds': 1.8511119180038804, 'rss_kb': 37708}
+LIFT {'precision': 4, 'modulus_bits': 64, 'source_remainders_zero': True, 'newton_linear_solve_checked': True, 'new_determinant_inverse_checked': True, 'seconds': 5.574087191998842, 'rss_kb': 45124}
+LIFT {'precision': 8, 'modulus_bits': 128, 'source_remainders_zero': True, 'newton_linear_solve_checked': True, 'new_determinant_inverse_checked': True, 'seconds': 12.875383513994166, 'rss_kb': 52644}
+LIFT {'precision': 16, 'modulus_bits': 256, 'source_remainders_zero': True, 'newton_linear_solve_checked': True, 'new_determinant_inverse_checked': True, 'seconds': 28.088944727001945, 'rss_kb': 60252}
+LIFT {'precision': 32, 'modulus_bits': 512, 'source_remainders_zero': True, 'newton_linear_solve_checked': True, 'new_determinant_inverse_checked': True, 'seconds': 50.42640114600363, 'rss_kb': 85644}
+LIFT {'precision': 64, 'modulus_bits': 1024, 'source_remainders_zero': True, 'newton_linear_solve_checked': True, 'new_determinant_inverse_checked': True, 'seconds': 84.76880184600304, 'rss_kb': 117012}
+LIFT {'precision': 128, 'modulus_bits': 2048, 'source_remainders_zero': True, 'newton_linear_solve_checked': True, 'new_determinant_inverse_checked': True, 'seconds': 159.4772222669999, 'rss_kb': 165276}
+LIFT {'precision': 256, 'modulus_bits': 4096, 'source_remainders_zero': True, 'newton_linear_solve_checked': True, 'new_determinant_inverse_checked': True, 'seconds': 386.15846884899656, 'rss_kb': 290500}

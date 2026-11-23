@@ -1,9 +1,4 @@
-Traceback (most recent call last):
-  File "/home/d92/Code/mhd/swarm/X41/check_T_boundary_fibres.py", line 190, in <module>
-    if __name__=='__main__':main()
-                            ^^^^^^
-  File "/home/d92/Code/mhd/swarm/X41/check_T_boundary_fibres.py", line 181, in main
-    stamp=subprocess.check_output(['date','+%Y-%m-%d %H:%M'],text=True).strip();base=HERE/'runs'/('check_T_boundary_fibre_'+a.boundary);parts=arithmetic_parts(base,polys,stamp)
-                                                                                                                            ^^^^^^^^^^
-AttributeError: 'int' object has no attribute 'boundary'
-[sw] 10 min since your last sync: update swarm/X41/NOTES.md, then run  swarm/sw sync X41 <TAG> "..."
+FINITE_BASE_COVERS_ALL_SOURCE_UNITS_AND_ACTUAL_TWO_ROW_MINOR_OK
+ORIGINAL_SCALAR_EUCLID_AND_PROJECTIVE_INFINITY_OK FAULT_REJECTED
+T_BOUNDARY_FINITE_FIBRE_COMPLETE
+PASSED True SECONDS 1.8071655969979474 RSS 21320

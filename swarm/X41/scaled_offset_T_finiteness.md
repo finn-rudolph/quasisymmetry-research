@@ -1,4 +1,4 @@
-Last updated 2026-11-22 21:46 by X41 (Codex), moving-family assistant
+Last updated 2026-11-22 22:04 by X41 (Codex), moving-family assistant
 
 # Finiteness of the nonzero-offset T branch
 
@@ -59,7 +59,8 @@ by the complete Qc finite-model certificate.
 ## The Lambda boundary has a finite proper model
 
 Write Lambda=lc_beta(P). Its z degree is4 with constant leading
-coefficient -18, so it has no vertical component r=constant. Set
+coefficient -509607936 (=-18*28311552 in the stored normalization), so it
+has no vertical component r=constant. Set
 
     O = Z[r]_(65521,r-6),
     C0 = O[z]/(Lambda_monic).

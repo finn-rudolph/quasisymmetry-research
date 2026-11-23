@@ -1,6 +1,15 @@
-Last updated 2026-11-22 22:01 by X41 (Codex)
+Last updated 2026-11-22 22:13 by X41 (Codex)
 
 Status: RESUMED by explicit user/orchestrator instruction. Turn1 report archived as result_turn1.md; the active target is all-parameter Sigma10 and Gamma11.
+
+## 2026-11-22 22:13: audited T finiteness and complete original boundary proofs
+
+- Full T-branch finiteprojection proof PASSED independent review: T_finiteness_audit.md covers Qc rank19 andLambda rank8 finite/proper models, truechartcoverage/rankonecases, q=T=0 finitecase, repairedRcfiniteintersection, exactsource and allnorm/pencil identities. This settles the nonzero-offset T branch, not the full off-T locus or point enumeration.
+- Structure completed FULLoriginalguardline emptiness on ALLr=-16,-8,2,8, h!=0. Exactfinalfactor runs took322/215/139/172s with≤98MB; originalrow0=unit*delta onthree degree38 factors, row1=unit*delta onr2 degree37. Allcomplements andallcoefficientintegralityauditspass. guard_boundary_empty.md andboundedguard_on_exact_* manifests. Newarithmeticindependent replayqueued. Structure now pursuesfullstage10genericnecessity via T*E1099 and originalquadratic compatibilityconstraints.
+- Root content_curve_finiteness.md proves finiteness onr=3 and7r+z-24 using finiteO rank27Acover plusjoint B-leadingunits, closedfullmaxminorlength3 andrank3T quotient. Independent bothinclusion/S-pair/lengthchecks PASSED atbothprimes onbothcurves (all364minors, about0.2s/20MB each); source/monicunit modelauditcontinues. Allnormalizationunits includingKareexplicitlychecked; recoveredKfirstusedwrong7varindices, caughtbyexactdivisibilityassertionandfixedbeforecertification. FinaltwoleadingrunsPASS.
+- Moving A18 offT rankdrop finiteprojection proof iswritten with4small exactresultantquotientpencils andglobalD/Lambda factoridentities. RemainingB-free off-A18 pencils retainlargecommonfactors, so nofalsefinitenessclaim. Localizingonlyon alreadyhandledT,A18,H,r-3 allows strongerB-moduleclosure; degree3Bprolongationnowbeingexplored.
+- Actual T-branch point-location generator T_point_inputs.py nowimposesALL44originalshiftedrows,14redundantexactlinears,T andtwo inverseguards. It restricts q*Lambda*actualcross_U*actualoffsetU*originalparameter_guard!=0; nofour-coreconverseassumed. Bothprime inputs strictlintclean,61equations/9vars; raw2.68MBinput isgzipstored839KB andregeneratedoncluster. Qinputpreparationactive; concrete longclusterrequestfollows. This pursuesactualextraTpoints ratherthanonlyfinitecontainers.
+- Mainheavy session5966 is independent65519RUR liftto1024 under6GB/10800s withdigitlimitdisabled. Latestk256 checksPASS (386s/291MB), nextdoublingactive. Cluster65521checkpointrequests remainunanswered; noOUTsince20:04. Noresult.md.
 
 ## 2026-11-22 22:01: full-length generic run interrupted; second-prime RUR continuation
 

@@ -1,0 +1,57 @@
+B_FREE row_18_prolong_B0 terms [229, 188, 154]
+B_FREE row_27_prolong_B0 terms [349, 290, 250]
+PIVOT row_18_prolong_B3 col 2 terms [229, 188, 154, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+STEP row_27_prolong_B3 terms 1470 seconds 0.374
+PIVOT row_27_prolong_B3 col 1 terms [813, 657, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+PIVOT row_18_prolong_B2 col 5 terms [0, 0, 0, 229, 188, 154, 0, 0, 0, 0, 0, 0]
+STEP row_27_prolong_B2 terms 1470 seconds 0.403
+PIVOT row_22 col 4 terms [0, 0, 0, 32, 16, 0, 127, 94, 76, 290, 234, 197]
+STEP row_10 terms 557 seconds 0.409
+STEP row_27 terms 618 seconds 0.413
+STEP row_43 terms 559 seconds 0.418
+STEP row_27_prolong_B2 terms 10564 seconds 0.572
+PIVOT row_10 col 3 terms [0, 0, 0, 5, 0, 0, 58, 36, 25, 178, 141, 114]
+STEP row_27 terms 780 seconds 0.575
+STEP row_43 terms 382 seconds 0.577
+STEP row_27_prolong_B2 terms 11906 seconds 0.651
+PIVOT row_2 col 7 terms [0, 0, 0, 0, 0, 0, 4, 1, 0, 35, 23, 17]
+STEP row_3 terms 227 seconds 0.653
+STEP row_8 terms 227 seconds 0.654
+STEP row_13 terms 0 seconds 0.655
+STEP row_35 terms 0 seconds 0.655
+STEP row_23 terms 227 seconds 0.656
+STEP row_38 terms 0 seconds 0.656
+STEP row_16 terms 273 seconds 0.66
+STEP row_18 terms 289 seconds 0.663
+STEP row_27 terms 702 seconds 0.665
+STEP row_34 terms 289 seconds 0.669
+STEP row_43 terms 415 seconds 0.671
+STEP row_18_prolong_B1 terms 1762 seconds 0.675
+STEP row_27_prolong_B1 terms 2527 seconds 0.681
+STEP row_27_prolong_B2 terms 10877 seconds 0.729
+PIVOT row_3 col 8 terms [0, 0, 0, 0, 0, 0, 20, 0, 5, 88, 63, 51]
+STEP row_8 terms 0 seconds 0.73
+STEP row_23 terms 248 seconds 0.731
+STEP row_16 terms 0 seconds 0.732
+STEP row_18 terms 344 seconds 0.733
+STEP row_27 terms 591 seconds 0.734
+STEP row_34 terms 344 seconds 0.735
+STEP row_43 terms 0 seconds 0.736
+STEP row_18_prolong_B1 terms 1844 seconds 0.74
+STEP row_27_prolong_B1 terms 2566 seconds 0.747
+STEP row_27_prolong_B2 terms 8992 seconds 0.809
+PIVOT row_23 col 6 terms [0, 0, 0, 0, 0, 0, 24, 0, 0, 95, 72, 57]
+STEP row_18 terms 571 seconds 0.814
+STEP row_27 terms 889 seconds 0.819
+STEP row_34 terms 571 seconds 0.823
+STEP row_18_prolong_B1 terms 2246 seconds 0.839
+STEP row_27_prolong_B1 terms 3000 seconds 0.86
+STEP row_27_prolong_B2 terms 9070 seconds 0.978
+B_FREE row_18 terms [229, 188, 154]
+B_FREE row_27 terms [349, 290, 250]
+B_FREE row_34 terms [229, 188, 154]
+B_FREE row_18_prolong_B1 terms [843, 744, 659]
+B_FREE row_27_prolong_B1 terms [1118, 988, 894]
+B_FREE row_27_prolong_B2 terms [3254, 3019, 2797]
+DONE complete linear_rows 8 pivots 8 bytes 1334911 seconds 2.494 rss 64064
+[sw] 10 min since your last sync: update swarm/X41/NOTES.md, then run  swarm/sw sync X41 <TAG> "..."

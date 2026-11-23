@@ -1,0 +1,6 @@
+PAIR E J generic A-bound 24 special A-degree 24 Bdegrees 4 3 seconds 1.12 rss 44232
+PAIR E R generic A-bound 48 special A-degree 46 Bdegrees 4 6 seconds 1.48 rss 44584
+PAIR E S generic A-bound 44 special A-degree 43 Bdegrees 4 5 seconds 1.81 rss 44904
+PAIR E L generic A-bound 28 special A-degree 27 Bdegrees 4 3 seconds 2.01 rss 44904
+PAIR J L generic A-bound 21 special A-degree 21 Bdegrees 3 3 seconds 2.173 rss 45096
+DONE 2.304

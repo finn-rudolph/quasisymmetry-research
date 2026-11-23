@@ -1,0 +1,1 @@
+ACTUAL_T_INPUT 65521 rows 61 bytes 2678413 packed_bytes 839297 guard_terms 11 lint WARN: duplicate-polynomial x1 seconds 9.739 rss 151500

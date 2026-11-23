@@ -1,0 +1,2 @@
+ACTUAL_T_INPUT 0 rows 61 bytes 3717955 packed_bytes 1382573 guard_terms 11 lint WARN: duplicate-polynomial x1 seconds 9.652 rss 154800
+[sw] 10 min since your last sync: update swarm/X41/NOTES.md, then run  swarm/sw sync X41 <TAG> "..."

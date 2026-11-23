@@ -1,0 +1,29 @@
+// Last updated 2026-11-22 22:11 by X41 (Codex)
+execute(read("swarm/X41/runs/check_content_closed_H_p65519.source.sing"));
+
+proc saveMatrix(matrix AA,string nm,string path)
+{
+  write(path,"// Last updated 2026-11-22 22:11 by X41 (Codex)");
+  write(path,"matrix "+nm+"["+string(nrows(AA))+"]["+string(ncols(AA))+"];");
+  int i,j;
+  for(i=1;i<=nrows(AA);i++){for(j=1;j<=ncols(AA);j++){
+    if(AA[i,j]!=0){write(path,nm+"["+string(i)+","+string(j)+"]="+string(AA[i,j])+";");}
+  }}
+}
+proc saveDenominators(matrix AA,string nm,string path)
+{
+  int i,j; poly pp;number dd;
+  for(i=1;i<=nrows(AA);i++){for(j=1;j<=ncols(AA);j++){
+    pp=AA[i,j];
+    while(pp!=0){
+      dd=denominator(leadcoef(pp));
+      if(dd!=1){write(path,nm+"["+string(i)+","+string(j)+"] "+string(dd));}
+      pp=pp-lead(pp);
+    }
+  }}
+}
+
+print("EXACT_REVERSE_MEMBERSHIP_LIFT_START");matrix Fwd=lift(Source,G);print("EXACT_REVERSE_MEMBERSHIP_LIFT_DONE");
+list divs=division(Source,G);matrix Rev=divs[1];checkCertificate(Source,G,Fwd,Rev);checkLength(G);
+saveMatrix(Fwd,"Fwd","swarm/X41/runs/check_content_closed_H_p65519.source_to_basis.sing");saveMatrix(Rev,"Rev","swarm/X41/runs/check_content_closed_H_p65519.basis_to_source.sing");
+print("CONTENT_CLOSED_CERTIFICATE_COMPLETE");quit;

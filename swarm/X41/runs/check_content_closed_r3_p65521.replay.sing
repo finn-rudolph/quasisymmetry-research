@@ -1,0 +1,4 @@
+// Last updated 2026-11-22 22:09 by X41 (Codex)
+execute(read("swarm/X41/runs/check_content_closed_r3_p65521.source.sing"));
+execute(read("swarm/X41/runs/check_content_closed_r3_p65521.source_to_basis.sing"));execute(read("swarm/X41/runs/check_content_closed_r3_p65521.basis_to_source.sing"));
+checkCertificate(Source,G,Fwd,Rev);checkLength(G);print("CONTENT_CLOSED_CERTIFICATE_COMPLETE");quit;

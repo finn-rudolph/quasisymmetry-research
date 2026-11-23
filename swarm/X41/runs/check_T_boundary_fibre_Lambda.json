@@ -1,0 +1,61 @@
+{
+  "passed": true,
+  "seconds": 1.606884724998963,
+  "peak_RSS_KB": 21064,
+  "limit_reason": null,
+  "fatal_log_messages": [],
+  "updated": "2026-11-22 22:03 by X41 (Codex)",
+  "boundary": "Lambda",
+  "rank": 8,
+  "rational_denominator_checks": 7998,
+  "coefficient_unit_checks": 15,
+  "scalar_euclidean_traces": 2,
+  "sources": {
+    "swarm/X41/runs/scaled_offset_T_Lambda_fibre_r6_p65521.json.gz": "1dd5783a2e3598e3ee466342060a581dee43ae819b03b1fe43435e49f8457015",
+    "swarm/X41/runs/scaled_offset_T_compact.json.gz": "0c90ff2a7df1a004aede552f116ae7284b28c37336b5d7d3f378df100fb3cfed",
+    "swarm/X41/runs/scaled_offset_T_alternative.json.gz": "0135af840b86128485c0eebcdb2fe995b5aeca458dabf5c97c5b6f96459cb69b",
+    "swarm/X41/runs/scaled_offsets_full.json.gz": "e70e32b84ad9041fc296dba6be6ff665d9d8979bf3d1c5440e306d7a5b4339af",
+    "swarm/X41/runs/scaled_offset_T_Qcurve.json.gz": "6825cafbb3e258091297f31bde7af7d8b8dfd1ebfe52704f2f552f21f9c82720",
+    "swarm/X41/runs/check_T_source.json": "710835f5da519ffdc5319b32586d4bea0e82d694d3cb46d91bcce2a41cb723d4",
+    "swarm/X41/runs/check_T_boundaries_exact.json": "7b0cf65ba7a242c0ce59e156310393cb36eb16938486b98cbe18985779408e9b"
+  },
+  "scope": "Independent complete finite-algebra source/cover/unit/minor/scalar/infinity replay. Characteristic-zero generic-curve exclusion also uses the separately audited finite/proper model over the local ring.",
+  "artifacts": [
+    {
+      "name": "check_T_boundary_fibre_Lambda.arithinput000.sing",
+      "bytes": 187206,
+      "sha256": "f9b6ffb1b5db1292131e2e3d1b76a06851590ef52b513d306686ebad4404b4af",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_T_boundary_fibre_Lambda.arithinput000.sing",
+          "sha256": "f9b6ffb1b5db1292131e2e3d1b76a06851590ef52b513d306686ebad4404b4af"
+        }
+      ]
+    },
+    {
+      "name": "check_T_boundary_fibre_Lambda.sing",
+      "bytes": 25064,
+      "sha256": "334a2d857951f9fcd29eba6ce1ccd35e2bd76eead8f59a593eecac3b76d84b5d",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_T_boundary_fibre_Lambda.sing",
+          "sha256": "334a2d857951f9fcd29eba6ce1ccd35e2bd76eead8f59a593eecac3b76d84b5d"
+        }
+      ]
+    },
+    {
+      "name": "check_T_boundary_fibre_Lambda.solver.txt",
+      "bytes": 162,
+      "sha256": "bfc9b00a2389a8d62134c2591dff8d4fa76e7aaed61cf25027b5a1a94c6da21a",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_T_boundary_fibre_Lambda.solver.txt",
+          "sha256": "bfc9b00a2389a8d62134c2591dff8d4fa76e7aaed61cf25027b5a1a94c6da21a"
+        }
+      ]
+    }
+  ]
+}

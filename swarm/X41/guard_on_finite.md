@@ -1,4 +1,4 @@
-Last updated 2026-11-22 21:55 by X41 (Codex), structural assistant
+Last updated 2026-11-22 22:02 by X41 (Codex), structural assistant
 
 # On-support finite algebra and the remaining exact degree-drop factors
 
@@ -41,10 +41,10 @@ Substitute e=delta*w_normalized into the ORIGINAL shifted rows, preserving each 
 
 This succeeds on the exact degree19 and68 factors (degree19 and66 at r=2). The commands with `--exclude-degree 38` or `--exclude-degree 37` explicitly remove the ONE named rational factor before replay, so there is no inference from merely selecting a convenient mod-p component. Files with suffix `_sans38` or `_sans37` are the closed finite models for the complement of that exact rational factor.
 
-On the remaining degree38/37 factor, every original scalar polynomial loses one degree modulo p. The projective special fibre therefore has a point at infinity, and the properness argument does not exclude it. The original row0 becomes linear modulo p, but dropping its quadratic term only for that reason would be invalid. `guard_on_exact_exception.py` performs exact rational finite-algebra reduction to establish the cancellation before using the reduced-degree equation. It has completed successfully for r=-16; see `guard_boundary_empty.md` for the completed scope.
+On the remaining degree38/37 factor, every original scalar polynomial loses one degree modulo p. The projective special fibre therefore has a point at infinity, and the properness argument does not exclude it. An original row becomes linear modulo p, but dropping its quadratic term only for that reason would be invalid. `guard_on_exact_exception.py` performs exact rational finite-algebra reduction to establish the cancellation before using the reduced-degree equation. It has completed successfully on all four lines; see `guard_boundary_empty.md` for the full conclusion and exact forcing rows.
 
 ## 4. Current consequences and resource correction
 
-All four `_sans38`/`_sans37` computations have finished. The full original parameter projection on each line is contained in the explicit degree38/37 factor of `guard_on_factor_<line>.json.gz`. This gives at most76 nonzero h-values on each of r=-16,-8,8 and at most74 on r=2, before resolving those factors. The additional exact cancellation already excludes the factor on r=-16; the other three final factors are being checked.
+All four `_sans38`/`_sans37` computations have finished. They first confine the full original parameter projection to the explicit degree38/37 factor of `guard_on_factor_<line>.json.gz`. The additional exact cancellation now excludes each of those factors as well. Thus the earlier finite bounds of76/74 possible nonzero h-values have been sharpened to emptiness on all four lines; see `guard_boundary_empty.md`.
 
 The first complete r=2 arithmetic traversal exceeded the200MB light-work boundary while serializing the retained tree; all completed leaves were saved, and no conclusion was based on the stop. The serializer now streams JSON and bounded compressed chunks. The required complement rerun completed in38.7 seconds at122MB; the separate `--only-degree 37` diagnostic completed in9.4 seconds at63MB. This was a storage issue, not a mathematical obstruction.

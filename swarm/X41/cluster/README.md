@@ -1,4 +1,4 @@
-Last updated 2026-11-22 21:48 by X41 (Codex)
+Last updated 2026-11-22 22:13 by X41 (Codex)
 
 # Proposed X41 parameter jobs (not registered here)
 
@@ -751,3 +751,21 @@ Onecore16GB12h, structural supplement. Exact command from repository root:
 The two necessary polynomials are the audited short K and the anchored maximal minor on rows0,1,9 of the fourteen-column cubic module, with only original parameter units divided. K and the minor are cubic inB; the minor is divisible by the known linear-A factorT. Compute the FULL exact resultant inA,r,z and retain allT and other factors, leading coefficients and source hashes. Source preparation is committed in runs/generic_rank_cover_minors.json.gz; driver regenerates the same polynomial data from audited source files. The output uses bounded gzip shards with hash manifests. Return complete log, generated minors, resultant checkpoint and all parts.
 
 A nonzero resultant is a necessary finite-A cover candidate, not full rankdrop equivalence or a parameter projection theorem. A zero resultant is exact dependence to diagnose. The local auxiliary200MB scope was exceeded during GMP allocation while the main6GB generic run occupied the heavy slot; this is solely a resource interruption. The main and existing cluster jobs continue. A separate leading-coefficient-only determinant proof is being developed without expanding the entire resultant. Drivers and source inputs are frozen after registration.
+
+## sigma11_T_actual_plane
+
+Priority: actual point location on the independently proved finite nonzero-offsetT branch. Three separate jobs, characteristics0,65521,65519; EACH8cores64GB25h, solver84000s, exactlinearalgebra/paircap300. Commands fromrepositoryroot:
+
+    qslib/cluster/gen_solve.sh -g "python -B swarm/X41/T_point_inputs.py --prime 0" -t 84000 -j 8 -m 300 -G g2 -e 7 -l 2 -o swarm/X41/cluster/out/T_actual_plane_p0 -- swarm/X41/cluster/inputs/T_actual_plane_p0.ms
+
+    qslib/cluster/gen_solve.sh -g "python -B swarm/X41/T_point_inputs.py --prime 65521" -t 84000 -j 8 -m 300 -G g2 -e 7 -l 2 -o swarm/X41/cluster/out/T_actual_plane_p65521 -- swarm/X41/cluster/inputs/T_actual_plane_p65521.ms
+
+    qslib/cluster/gen_solve.sh -g "python -B swarm/X41/T_point_inputs.py --prime 65519" -t 84000 -j 8 -m 300 -G g2 -e 7 -l 2 -o swarm/X41/cluster/out/T_actual_plane_p65519 -- swarm/X41/cluster/inputs/T_actual_plane_p65519.ms
+
+Variables areparam_inv,chart_inv,U,V,W,A,B,r,z. Eliminatefirst7, retainr,z. Everyoneofthe44unconditional originalshiftedstage11 rows isimposed, plus14independentlycertified linearconsequences,T=0 andtwoRabinowitsch equations. Theguard is z*r*(r+8)*(r+16)*(r-2)*(r-8)*q*Lambda*cross_U*U !=0. Hereq=2r-3z+6, Lambda isthecompactcubic-leadingcoefficient, andcross_U isthe ACTUAL V,W minor of the firsttwo module rows. U istheactual nonzerooffset, not a freelychosen kernel normalization. No candidate low-normal equalities or four-core converse are imposed. Guard factors,sourcehashes andprecise inputtermcounts areinruns/T_actual_plane_p*.json.
+
+The uncompressedstrict input islargerthan2MB, sostoredpreparation uses--pack-input andkeeps .ms.gz under2MB. Thecluster generatorcommand deliberatelyomits--pack-input andcreates thefullinput ephemerally; linting andeveryrationaldenominatorcheckrun beforemsolve. Generatorcost isabout10seconds/152MB. Thetwo inversevariables keep theguardfactorization smaller; there isno F4SAT.
+
+Expectedanswers: aunitideal excludes ONLY thisactualT chart inthestatedcharacteristic; modularunitisCLAIM, andQunitrequires acheckedexactidentity. A nonunit eliminationbasis givesfiniteactualparameter candidates onthischart; retain coordinategraphs,RUR andfullbasis so ALLsourceequations canbeindependentlyreplayed. Ifpositive-dimensionalfibresoccur, computeparameterprojection separately andretainfibreinformation; theprovenparameterfiniteness doesnotautomaticallyassertzero-dimensionalincidence. Returnedactualpoints mustbecheckedforreal/ellipticlocation andnonlinearobstruction. A solverresourceinterruptionisnot a mathematicalresult; preserve outputs andreschedule.
+
+Returnfull logs,inputhashes,answerfiles,projectiondimension/degree, andanyRUR/coordinate data. Thecases q=0,Lambda=0,U=0,cross_U=0 andoriginalguardsremainseparate; thisrequest doesnotpurporttocoverthem. Actual44-rowinputs distinguish itfromthe necessary4-equationT model, whichhasnoestablishedconverse.

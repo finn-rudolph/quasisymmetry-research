@@ -1,4 +1,4 @@
-# Last updated 2026-11-22 22:01 by X41 (Codex), independent assistant
+# Last updated 2026-11-22 22:03 by X41 (Codex), independent assistant
 """Independent full finite-algebra replay for the Qc and Lambda boundaries.
 Checks coefficient integrality, source maps, minors, units, Euclid and infinity.
 Only arithmetic with an explicitly monic triangular modulus; no GB.
@@ -14,7 +14,7 @@ HERE=Path(__file__).resolve().parent
 
 def up(coeff):return '+'.join(str(c)+'*z^'+str(i) for i,c in enumerate(coeff) if c) or '0'
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('--boundary',choices=('Qc','Lambda'),required=True);a=ap.parse_args();qcase=a.boundary=='Qc';p=65521;rv=6
+    ap=argparse.ArgumentParser();ap.add_argument('--boundary',choices=('Qc','Lambda'),required=True);args=ap.parse_args();qcase=args.boundary=='Qc';p=65521;rv=6
     stem='scaled_offset_T_'+('Qcurve' if qcase else 'Lambda')+'_fibre_r6_p65521';data,dp=read(stem)
     model,mp=read('scaled_offset_T_compact');alt,apath=read('scaled_offset_T_alternative');source,sp=read('scaled_offsets_full');paths=[dp,mp,apath,sp]
     graph,gp=read('scaled_offset_T_Qcurve');paths.append(gp)
@@ -50,10 +50,10 @@ def main():
     for j,text in enumerate(alt['direction']):add('ActualAlt'+str(j),text,True)
     add('ActualCross',alt['cross_common'],True)
     modcoeff=data['Qc_monic_specialization'] if qcase else data['Lambda_monic_specialization'];rank=len(modcoeff)-1;assert rank==(19 if qcase else 4) and modcoeff[-1]==1
-    add('W',up(modcoeff));raw=data['Qc_raw_specialization'] if qcase else data['Lambda_specialization'];add('Wraw',up(raw));assert len(raw)==rank+1 and raw[-1]%p
+    add('BaseW',up(modcoeff));raw=data['Qc_raw_specialization'] if qcase else data['Lambda_specialization'];add('Wraw',up(raw));assert len(raw)==rank+1 and raw[-1]%p
     if qcase:
         add('ActualBase',graph['Qc'],True);add('Beta',up(data['beta']));add('GraphC',graph['C'],True);add('GraphD',graph['D'],True);add('ActualV',graph['oldU_primitive'],True)
-        checks+=['ideal Mod=b-Beta,W;attrib(Mod,"isSB",1);poly Cover=b-Beta;']
+        checks+=['ideal Mod=b-Beta,BaseW;attrib(Mod,"isSB",1);poly Cover=b-Beta;']
         check('subst(GraphC,r,6)*Beta+subst(GraphD,r,6)','ACTUAL_GRAPH_COORDINATE')
         check('subst(ActualV,r,6)','ACTUAL_ZERO_OLD_U_GRAPH')
         check('subst(ActualP,r,6)','ACTUAL_CUBIC_ON_GRAPH')
@@ -65,11 +65,11 @@ def main():
     else:
         add('ActualBase',model['P_leading_coefficient'],True)
         lc=[(Fraction(c),m) for c,m in parse_terms(model['P_leading_coefficient']) if m.get('z',0)==4]
-        assert lc==[(Fraction(-18),{'z':4})] or (len(lc)==1 and lc[0][0]==-18 and set(lc[0][1])=={'z'})
+        assert len(lc)==1 and set(lc[0][1])=={'z'} and lc[0][0].numerator%p and lc[0][0].denominator%p
         assert max(m.get('z',0) for c,m in parse_terms(model['P_leading_coefficient']))==4
         pc=data['P_quadratic_monic_cover'];assert len(pc)==3 and pc[-1]==[1]
         add('Cover',up(pc[0])+'+'+'+'.join(str(c)+'*b*z^'+str(i) for i,c in enumerate(pc[1]) if c)+'+b^2')
-        checks+=['ideal Mod=Cover,W;attrib(Mod,"isSB",1);']
+        checks+=['ideal Mod=Cover,BaseW;attrib(Mod,"isSB",1);']
         for j,coeff in enumerate(data['P_coefficients_specialized']):
             add('PC'+str(j),up(coeff));actual=[]
             for co,mon in parse_terms(model['P']):
@@ -78,21 +78,21 @@ def main():
         check('PC3','EXACT_LEADING_DROP_ON_LAMBDA');check('PC0+PC1*b+PC2*b^2','ACTUAL_CUBIC_ON_QUADRATIC_COVER')
         assert data['finite_algebra_rank']==8
     check('subst(ActualBase,r,6)-Wraw','ACTUAL_BASE_SPECIALIZATION',False)
-    check('Wraw-'+str(raw[-1])+'*W','EXACT_MONIC_BASE_NORMALIZATION',False)
-    check('z^'+str(rank)+'*Cover-b^'+str(1 if qcase else 2)+'*W','MONIC_TRIANGULAR_MODULUS_S_PAIR')
+    check('Wraw-'+str(raw[-1])+'*BaseW','EXACT_MONIC_BASE_NORMALIZATION',False)
+    check('z^'+str(rank)+'*Cover-b^'+str(1 if qcase else 2)+'*BaseW','MONIC_TRIANGULAR_MODULUS_S_PAIR')
     # The monic b and z degrees give a basis of all19 or8 components; no
     # irreducibility or sampled finite-field root is assumed.
     ground_units=[] if qcase else data['ground_unit_witnesses']
     for i,u in enumerate(ground_units):
         for suffix,key in (('E','element'),('I','inverse'),('Q','bezout_W')):add('GU'+str(i)+suffix,up(u[key]))
-        check('GU'+str(i)+'E*GU'+str(i)+'I+W*GU'+str(i)+'Q-1','UNREDUCED_GROUND_UNIT_'+str(i),False)
+        check('GU'+str(i)+'E*GU'+str(i)+'I+BaseW*GU'+str(i)+'Q-1','UNREDUCED_GROUND_UNIT_'+str(i),False)
         if u['label']=='P_quadratic_leading':
             check('GU'+str(i)+'E-PC2','ACTUAL_P_QUADRATIC_LEADING_UNIT');check('Cover-GU'+str(i)+'I*(PC0+PC1*b+PC2*b^2)','MONIC_QUADRATIC_COVER_IDENTITY')
     units=data['coefficient_inverses'] if qcase else data['coefficient_unit_witnesses'];unitmap={};ones=[1] if qcase else [[1],[]];scales={json.dumps(ones)}
     for i,u in enumerate(units):
         add_element('U'+str(i)+'E',u['element']);add_element('U'+str(i)+'I',u['inverse']);unitmap[json.dumps(u['element'])]=i;scales.add(json.dumps(u['inverse']))
         if qcase:
-            add('U'+str(i)+'Q',up(u['bezout_W']));check('U'+str(i)+'E*U'+str(i)+'I+W*U'+str(i)+'Q-1','UNREDUCED_COEFFICIENT_UNIT_'+str(i),False)
+            add('U'+str(i)+'Q',up(u['bezout_W']));check('U'+str(i)+'E*U'+str(i)+'I+BaseW*U'+str(i)+'Q-1','UNREDUCED_COEFFICIENT_UNIT_'+str(i),False)
         else:check('U'+str(i)+'E*U'+str(i)+'I-1','WHOLE_RANK8_COEFFICIENT_UNIT_'+str(i))
     labels=set()
     for i,rec in enumerate(data['parameter_unit_checks']):
@@ -178,10 +178,10 @@ def main():
     add_outer('FinalGcd',data['scalar_gcd']);check('Running-FinalGcd','FINAL_GCD_PROVENANCE');check('FinalGcd-1','ALL_ORIGINAL_SCALARS_UNIT_IDEAL')
     checks+=['if(FinalGcd-1+1==0){ERROR("FAULT_INJECTION_MISSED");}',
       'print("ORIGINAL_SCALAR_EUCLID_AND_PROJECTIVE_INFINITY_OK FAULT_REJECTED");print("T_BOUNDARY_FINITE_FIBRE_COMPLETE");quit;']
-    stamp=subprocess.check_output(['date','+%Y-%m-%d %H:%M'],text=True).strip();base=HERE/'runs'/('check_T_boundary_fibre_'+a.boundary);parts=arithmetic_parts(base,polys,stamp)
+    stamp=subprocess.check_output(['date','+%Y-%m-%d %H:%M'],text=True).strip();base=HERE/'runs'/('check_T_boundary_fibre_'+args.boundary);parts=arithmetic_parts(base,polys,stamp)
     script=Path(str(base)+'.sing');script.write_text('\n'.join(['// Last updated '+stamp+' by X41 (Codex)','short=0;ring R=65521,(U,V,W,A,B,r,d,b,z),lp;ideal I;']+['execute(read("'+files.ref(path)+'"));' for path in parts]+decl+checks)+'\n');assert script.stat().st_size<1800000
     log=Path(str(base)+'.solver.txt');report=run(script,log,'T_BOUNDARY_FINITE_FIBRE_COMPLETE',seconds=180)
-    report.update(updated=stamp+' by X41 (Codex)',boundary=a.boundary,rank=19 if qcase else 8,rational_denominator_checks=denominator_checks,
+    report.update(updated=stamp+' by X41 (Codex)',boundary=args.boundary,rank=19 if qcase else 8,rational_denominator_checks=denominator_checks,
       coefficient_unit_checks=len(units)+len(ground_units),scalar_euclidean_traces=len(traces),sources={files.ref(path):files.sha(path) for path in paths},
       scope='Independent complete finite-algebra source/cover/unit/minor/scalar/infinity replay. Characteristic-zero generic-curve exclusion also uses the separately audited finite/proper model over the local ring.',
       artifacts=[files.pack(path) for path in parts+[script,log]])

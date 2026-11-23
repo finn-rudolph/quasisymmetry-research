@@ -1,0 +1,8 @@
+ROW row_18_prolong_B0 duplicate False terms [229, 188, 154] degrees [(4, 13, 8), (4, 12, 7), (3, 11, 7)] content 1
+ROW row_27_prolong_B0 duplicate False terms [349, 290, 250] degrees [(5, 15, 10), (4, 14, 9), (4, 13, 9)] content 1
+ROW row_18 duplicate True terms [229, 188, 154] degrees [(4, 13, 8), (4, 12, 7), (3, 11, 7)] content 1
+ROW row_27 duplicate True terms [349, 290, 250] degrees [(5, 15, 10), (4, 14, 9), (4, 13, 9)] content 1
+ROW row_34 duplicate True terms [229, 188, 154] degrees [(4, 13, 8), (4, 12, 7), (3, 11, 7)] content 1
+ROW row_18_prolong_B1 duplicate False terms [843, 744, 659] degrees [(7, 21, 13), (7, 20, 12), (6, 19, 12)] content 1
+ROW row_27_prolong_B1 duplicate False terms [1118, 988, 894] degrees [(8, 23, 15), (7, 22, 14), (7, 21, 14)] content 1
+ROW row_27_prolong_B2 duplicate False terms [3254, 3019, 2797] degrees [(12, 34, 22), (12, 33, 21), (11, 32, 21)] content 1
