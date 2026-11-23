@@ -1,0 +1,55 @@
+{
+  "updated": "2026-11-22 20:46 by X41 (Codex)",
+  "prime": 65521,
+  "precisions": [
+    32,
+    64
+  ],
+  "polynomials": {
+    "P": {
+      "coefficients": 807,
+      "reconstructible_at_low": 471,
+      "reconstructible_at_high": 506,
+      "stable_count": 1,
+      "stable_high_degree_prefix": 1,
+      "stable_coefficients": {
+        "806": "1"
+      },
+      "max_stable_numerator_bits": 1,
+      "max_stable_denominator_bits": 1
+    },
+    "X": {
+      "coefficients": 806,
+      "reconstructible_at_low": 500,
+      "reconstructible_at_high": 489,
+      "stable_count": 0,
+      "stable_high_degree_prefix": 0,
+      "stable_coefficients": {},
+      "max_stable_numerator_bits": 0,
+      "max_stable_denominator_bits": 0
+    },
+    "Y": {
+      "coefficients": 806,
+      "reconstructible_at_low": 514,
+      "reconstructible_at_high": 503,
+      "stable_count": 0,
+      "stable_high_degree_prefix": 0,
+      "stable_coefficients": {},
+      "max_stable_numerator_bits": 0,
+      "max_stable_denominator_bits": 0
+    },
+    "H": {
+      "coefficients": 806,
+      "reconstructible_at_low": 499,
+      "reconstructible_at_high": 495,
+      "stable_count": 0,
+      "stable_high_degree_prefix": 0,
+      "stable_coefficients": {},
+      "max_stable_numerator_bits": 0,
+      "max_stable_denominator_bits": 0
+    }
+  },
+  "all_coefficients_stably_reconstructed": false,
+  "seconds": 0.6884171530109597,
+  "scope": "Discovery only until all exact rational source equations are verified. Missing reconstructions do not exclude Q-definedness, a higher-height representation, or larger characteristic-zero degree."
+}

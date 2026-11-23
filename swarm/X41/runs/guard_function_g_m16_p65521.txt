@@ -1,0 +1,12 @@
+B1 Euclid 3,-1 seconds 1.564 rss 77792
+B2 Euclid 3,-1 seconds 1.678 rss 78112
+B3 Euclid 3,-1 seconds 1.754 rss 78432
+B4 Euclid 3,-1 seconds 1.828 rss 78592
+B5 Euclid 4,3 seconds 1.902 rss 78752
+B5 Euclid 3,-1 seconds 1.929 rss 78912
+B6 Euclid 4,3 seconds 2.033 rss 79232
+B6 Euclid 3,-1 seconds 2.059 rss 79392
+SAVED Finite B cover certified seconds 2.226 rss 79904
+MATRIX RANK 1 seconds 5.306 rss 83264
+MATRIX RANK 2 seconds 7.556 rss 84384
+ORIGINAL ROW 0 delta degree 2 seconds 10.312 rss 85344

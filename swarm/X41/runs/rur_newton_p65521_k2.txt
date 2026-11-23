@@ -1,0 +1,2 @@
+LIFT {'precision': 2, 'modulus_bits': 32, 'source_remainders_zero': True, 'newton_linear_solve_checked': True, 'new_determinant_inverse_checked': True, 'seconds': 1.223892435999005, 'rss_kb': 37724}
+COMPLETE precision 2 seconds 1.242 rss_kb 38076

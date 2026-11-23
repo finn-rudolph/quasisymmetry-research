@@ -1,0 +1,92 @@
+{
+  "passed": true,
+  "seconds": 1.3070995599991875,
+  "peak_RSS_KB": 58576,
+  "limit_reason": null,
+  "fatal_log_messages": [],
+  "updated": "2026-11-22 20:41 by X41 (Codex)",
+  "sources": {
+    "swarm/X41/runs/scaled_offset_module_cubic.json.gz": "e99ad62549751b887499db3349e1c987d254e8b9ac590c0cb0584a35eb071680",
+    "swarm/X41/runs/scaled_offsets_full.json.gz": "e70e32b84ad9041fc296dba6be6ff665d9d8979bf3d1c5440e306d7a5b4339af",
+    "swarm/X41/runs/scaled_affine11.json.gz": "49899f562e5a5cb3d22c0538e832bd98d54cc6bd43f2cb3d5130797e1f71663e",
+    "swarm/X41/runs/affine11.json.gz": "bda4f397cef5946ea1d6e94250584f355d1711ef522c5991e177a6b497e1268b"
+  },
+  "source_rows": [
+    0,
+    1,
+    2,
+    3,
+    6,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    16,
+    18,
+    22,
+    23,
+    27,
+    33,
+    34,
+    35,
+    37,
+    38,
+    43
+  ],
+  "row_operations": 52,
+  "linear_consequences": 14,
+  "unit_checks": 74,
+  "scope": "Independent exact source weight/offset identities and all necessary polynomial row operations. Only original parameter units divided; no C or background restriction. Does not establish a rank or finite-projection theorem.",
+  "artifacts": [
+    {
+      "name": "check_scaled_offset_module_cubic.arithinput000.sing",
+      "bytes": 1699674,
+      "sha256": "9af74e96f5ff3201d6a1409777b443bba4fa44a110c61099cb73c44aff784827",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_scaled_offset_module_cubic.arithinput000.sing",
+          "sha256": "9af74e96f5ff3201d6a1409777b443bba4fa44a110c61099cb73c44aff784827"
+        }
+      ]
+    },
+    {
+      "name": "check_scaled_offset_module_cubic.arithinput001.sing",
+      "bytes": 1021561,
+      "sha256": "77605f2d99fed505792558b74916d082d89944cdde670fae02582d321acdd30d",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_scaled_offset_module_cubic.arithinput001.sing",
+          "sha256": "77605f2d99fed505792558b74916d082d89944cdde670fae02582d321acdd30d"
+        }
+      ]
+    },
+    {
+      "name": "check_scaled_offset_module_cubic.sing",
+      "bytes": 64078,
+      "sha256": "1ce2e1abc33cb4bf4c09e621e9a377c38db19d8bdef42fcc580d5758163e69de",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_scaled_offset_module_cubic.sing",
+          "sha256": "1ce2e1abc33cb4bf4c09e621e9a377c38db19d8bdef42fcc580d5758163e69de"
+        }
+      ]
+    },
+    {
+      "name": "check_scaled_offset_module_cubic.solver.txt",
+      "bytes": 450,
+      "sha256": "612639f745bad340ad286a3af269963d8bd5ed18439400584c65fd4f93c30d77",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_scaled_offset_module_cubic.solver.txt",
+          "sha256": "612639f745bad340ad286a3af269963d8bd5ed18439400584c65fd4f93c30d77"
+        }
+      ]
+    }
+  ]
+}

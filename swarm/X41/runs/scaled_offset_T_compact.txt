@@ -1,0 +1,6 @@
+COMPACT P terms 500 degrees (3, 23, 16)
+COMPACT p0 terms 160 degrees (2, 15, 11)
+COMPACT p1 terms 210 degrees (2, 16, 12)
+COMPACT p2 terms 236 degrees (2, 17, 12)
+DONE leading_terms 19 bytes 13323 seconds 0.066
+[sw] 10 min since your last sync: update swarm/X41/NOTES.md, then run  swarm/sw sync X41 <TAG> "..."

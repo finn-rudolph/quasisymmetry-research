@@ -1,0 +1,58 @@
+{
+  "updated": "2026-11-22 20:49",
+  "records": [
+    {
+      "line": "g_m16",
+      "ratio": -16,
+      "Q": "A^3*z^3 + 26*A^3*z^2 + 676/3*A^3*z + 17576/27*A^3 + 123/4*A^2*z^4 + 1126*A^2*z^3 - 448589/3*A^2*z^2 - 24889540/9*A^2*z - 109591768/9*A^2 + 5043/16*A*z^5 + 119105/8*A*z^4 - 9302539/3*A*z^3 - 826899652/9*A*z^2 + 73847667124/9*A*z + 683338394024/9*A + 68921/64*z^6 + 996833/16*z^5 - 379945319/24*z^4 - 17528559346/27*z^3 + 751170429581/9*z^2 + 15585371832932/9*z - 4260825144707032/27",
+      "T": "-48*A*z - 416*A - 492*z^2 - 9488*z + 2593888",
+      "matches_universal_T": true,
+      "linear_factor": "12*A*z + 104*A + 123*z^2 + 2372*z - 648472",
+      "Q_over_T_cubed": "-1/110592",
+      "actual_A_leading_zero_z": "-26/3",
+      "actual_factor_on_A_leading_zero": "-1979372/3",
+      "universal_A_leading_zero_z": "-26/3",
+      "universal_T_on_A_leading_zero": "7917488/3"
+    },
+    {
+      "line": "g_m8",
+      "ratio": -8,
+      "Q": "A^3*z^3 + 10*A^3*z^2 + 100/3*A^3*z + 1000/27*A^3 + 69/4*A^2*z^4 + 292*A^2*z^3 - 71035/3*A^2*z^2 - 495100/3*A^2*z - 835000/3*A^2 + 1587/16*A*z^5 + 18929/8*A*z^4 - 270847*A*z^3 - 3881340*A*z^2 + 199314500*A*z + 697225000*A + 12167/64*z^6 + 93633/16*z^5 - 6145347/8*z^4 - 16791046*z^3 + 1115514075*z^2 + 12340882500*z - 582182875000",
+      "T": "-48*A*z - 160*A - 276*z^2 - 2832*z + 400800",
+      "matches_universal_T": true,
+      "linear_factor": "12*A*z + 40*A + 69*z^2 + 708*z - 100200",
+      "Q_over_T_cubed": "-1/110592",
+      "actual_A_leading_zero_z": "-10/3",
+      "actual_factor_on_A_leading_zero": "-305380/3",
+      "universal_A_leading_zero_z": "-10/3",
+      "universal_T_on_A_leading_zero": "1221520/3"
+    },
+    {
+      "line": "g_2",
+      "ratio": 2,
+      "Q": "A^3*z^3 - 198/7*A^3*z^2 + 13068/49*A^3*z - 287496/343*A^3 + 53/14*A^2*z^4 - 866/49*A^2*z^3 - 258009/343*A^2*z^2 + 2128500/343*A^2*z - 2313036/343*A^2 + 2809/588*A*z^5 + 186295/2058*A*z^4 - 522617/1029*A*z^3 - 3422854/343*A*z^2 + 9442773/343*A*z - 6203142/343*A + 148877/74088*z^6 + 264046/3087*z^5 + 13494277/12348*z^4 + 21412072/9261*z^3 - 15021931/686*z^2 + 11779704/343*z - 5545233/343",
+      "T": "-48*A*z + 160*A - 6*z^2 + 88*z + 1240",
+      "matches_universal_T": false,
+      "linear_factor": "42*A*z - 396*A + 53*z^2 + 752*z - 1062",
+      "Q_over_T_cubed": null,
+      "actual_A_leading_zero_z": "66/7",
+      "actual_factor_on_A_leading_zero": "526254/49",
+      "universal_A_leading_zero_z": "10/3",
+      "universal_T_on_A_leading_zero": "4400/3"
+    },
+    {
+      "line": "g_8",
+      "ratio": 8,
+      "Q": "A^3*z^3 - 22*A^3*z^2 + 484/3*A^3*z - 10648/27*A^3 - 39/4*A^2*z^4 + 208*A^2*z^3 + 20809/3*A^2*z^2 - 1079188/9*A^2*z + 4072376/9*A^2 + 507/16*A*z^5 - 5239/8*A*z^4 - 150553/3*A*z^3 + 6798116/9*A*z^2 + 188322148/9*A*z - 1557498712/9*A - 2197/64*z^6 + 10985/16*z^5 + 2023099/24*z^4 - 31719610/27*z^3 - 654705961/9*z^2 + 4601700740/9*z + 595672461944/27",
+      "T": "-48*A*z + 352*A + 156*z^2 - 1040*z - 134624",
+      "matches_universal_T": true,
+      "linear_factor": "12*A*z - 88*A - 39*z^2 + 260*z + 33656",
+      "Q_over_T_cubed": "-1/110592",
+      "actual_A_leading_zero_z": "22/3",
+      "actual_factor_on_A_leading_zero": "100396/3",
+      "universal_A_leading_zero_z": "22/3",
+      "universal_T_on_A_leading_zero": "-401584/3"
+    }
+  ],
+  "scope": "Set-theoretically every dominating rank-drop component annihilates its recorded linear_factor. This agrees with universal T except at r=2. The triple resultant multiplicity is not three distinct A roots."
+}

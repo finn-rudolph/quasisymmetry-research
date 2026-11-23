@@ -1,0 +1,45 @@
+B_FREE row_18_prolong_B0 terms [488, 420, 357]
+B_FREE row_27_prolong_B0 terms [748, 639, 573]
+PIVOT row_22 col 1 terms [32, 16, 0, 127, 94, 76, 290, 234, 197]
+STEP row_10 terms 1373 seconds 0.318
+STEP row_27 terms 1480 seconds 0.322
+STEP row_43 terms 1375 seconds 0.326
+PIVOT row_10 col 0 terms [34, 0, 0, 162, 120, 94, 379, 316, 268]
+STEP row_27 terms 1707 seconds 0.334
+STEP row_43 terms 1010 seconds 0.337
+PIVOT row_2 col 4 terms [0, 0, 0, 4, 1, 0, 35, 23, 17]
+STEP row_3 terms 227 seconds 0.338
+STEP row_8 terms 227 seconds 0.339
+STEP row_13 terms 0 seconds 0.34
+STEP row_35 terms 0 seconds 0.34
+STEP row_23 terms 227 seconds 0.341
+STEP row_38 terms 0 seconds 0.341
+STEP row_16 terms 649 seconds 0.345
+STEP row_18 terms 682 seconds 0.348
+STEP row_27 terms 1517 seconds 0.356
+STEP row_34 terms 682 seconds 0.36
+STEP row_43 terms 1016 seconds 0.363
+STEP row_18_prolong_B1 terms 3410 seconds 0.382
+STEP row_27_prolong_B1 terms 4928 seconds 0.413
+PIVOT row_3 col 5 terms [0, 0, 0, 20, 0, 5, 88, 63, 51]
+STEP row_8 terms 0 seconds 0.414
+STEP row_23 terms 248 seconds 0.415
+STEP row_16 terms 0 seconds 0.416
+STEP row_18 terms 741 seconds 0.42
+STEP row_27 terms 1276 seconds 0.427
+STEP row_34 terms 741 seconds 0.432
+STEP row_43 terms 0 seconds 0.432
+STEP row_18_prolong_B1 terms 2923 seconds 0.446
+STEP row_27_prolong_B1 terms 4245 seconds 0.47
+PIVOT row_23 col 3 terms [0, 0, 0, 24, 0, 0, 95, 72, 57]
+STEP row_18 terms 1265 seconds 0.481
+STEP row_27 terms 1960 seconds 0.494
+STEP row_34 terms 1265 seconds 0.504
+STEP row_18_prolong_B1 terms 3801 seconds 0.544
+STEP row_27_prolong_B1 terms 5208 seconds 0.606
+B_FREE row_18 terms [488, 420, 357]
+B_FREE row_27 terms [748, 639, 573]
+B_FREE row_34 terms [488, 420, 357]
+B_FREE row_18_prolong_B1 terms [1403, 1264, 1134]
+B_FREE row_27_prolong_B1 terms [1914, 1713, 1581]
+DONE complete linear_rows 7 pivots 5 bytes 778608 seconds 1.538 rss 51472

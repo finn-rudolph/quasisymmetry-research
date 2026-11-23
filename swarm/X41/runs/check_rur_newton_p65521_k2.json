@@ -1,0 +1,65 @@
+{
+  "passed": true,
+  "seconds": 33.42077526499634,
+  "peak_RSS_KB": 29000,
+  "limit_reason": null,
+  "fatal_log_messages": [],
+  "updated": "2026-11-22 20:47 by X41 (Codex)",
+  "prime": 65521,
+  "precision": 2,
+  "modulus": "4293001441",
+  "degree": 806,
+  "source_parities": [
+    1,
+    0,
+    0,
+    0
+  ],
+  "coefficient_checks": 841,
+  "reduction_to_original_modular_RUR_checked": true,
+  "sources": {
+    "swarm/X41/runs/rur_newton_p65521_k2.json.gz": "ea67f239b929cd8e5c5087135c404f62a6e28158c080f96de959566e50c5a6b0",
+    "swarm/X41/cluster/inputs/regular11_p0.ms": "f51eddfe452ebfc69910b62faa471a53d6afe5a0fe9a286a3f6ff1bc847c8d3b",
+    "swarm/X41/runs/modular_parameter_rur_p65521.json": "290ebb6ef0ff3131d8ef5760f61cfebd02739ed78ac61e3095f074677e67efed",
+    "swarm/X41/runs/modular_parameter_lifts_p65521.json": "1c1600ae826e18686c030076d940538cd8d87340224d12ba8c91338573e63893"
+  },
+  "scope": "Independent Singular Z/(p^k) monic-remainder check of the saved simultaneous lift against all actual parity-normalized Q source equations, plus reduction to the original mod-p RUR. Does not reconstruct Q coefficients or certify higher checkpoints.",
+  "artifacts": [
+    {
+      "name": "check_rur_newton_p65521_k2.arithinput000.sing",
+      "bytes": 112546,
+      "sha256": "fab614b6da4f558d3d99326f0cf53198852e4aebcd51b06f303e8e6426452c14",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_rur_newton_p65521_k2.arithinput000.sing",
+          "sha256": "fab614b6da4f558d3d99326f0cf53198852e4aebcd51b06f303e8e6426452c14"
+        }
+      ]
+    },
+    {
+      "name": "check_rur_newton_p65521_k2.sing",
+      "bytes": 23100,
+      "sha256": "3e47a6d1667f7e567a384486f63d6035d0858414555a938e67dc62b9ca83df13",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_rur_newton_p65521_k2.sing",
+          "sha256": "3e47a6d1667f7e567a384486f63d6035d0858414555a938e67dc62b9ca83df13"
+        }
+      ]
+    },
+    {
+      "name": "check_rur_newton_p65521_k2.solver.txt",
+      "bytes": 240,
+      "sha256": "e18c5790ec1d9e6d85b8e3023ecfb5f7f6d28ab277002a750170be9f228bc815",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_rur_newton_p65521_k2.solver.txt",
+          "sha256": "e18c5790ec1d9e6d85b8e3023ecfb5f7f6d28ab277002a750170be9f228bc815"
+        }
+      ]
+    }
+  ]
+}

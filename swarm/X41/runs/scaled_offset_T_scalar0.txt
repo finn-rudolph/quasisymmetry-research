@@ -1,0 +1,4 @@
+COEFFICIENT delta 0 terms 0 remainder_terms 0 degrees (-1, -1, -1)
+COEFFICIENT delta 1 terms 707 remainder_terms 804 degrees (3, 25, 18)
+COEFFICIENT delta 2 terms 2389 remainder_terms 2567 degrees (5, 39, 32)
+DONE bytes 216077 seconds 0.186 rss 41292

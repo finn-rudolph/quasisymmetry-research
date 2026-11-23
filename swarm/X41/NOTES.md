@@ -1,6 +1,15 @@
-Last updated 2026-11-22 20:39 by X41 (Codex)
+Last updated 2026-11-22 20:49 by X41 (Codex)
 
 Status: RESUMED by explicit user/orchestrator instruction. Turn1 report archived as result_turn1.md; the active target is all-parameter Sigma10 and Gamma11.
+
+## 2026-11-22 20:49: all-point Newton lift and intrinsic T rank-drop factor
+
+- New moving-modulus Newton route lifts all806 sign orbits simultaneously, without GB or an806x806 characteristic polynomial. Exact source and inverse checks pass through65521^128 (2048bits). Costs: k2 1.2s/38MB; k2->64 63.7s/117MB; k64->128 68.6s/149MB. Independent Singular replay ofk2 passed atfullp²precision, rejecting a p-sized fault. rur_newton.md, moving_modulus_audit.md, rur_newton.py/check_rur_newton.py and checkpoints. Rational reconstructions at32/64 have no nontrivial stable coefficients; this is a height/local-subset limitation, not a geometric result.
+- Prepared newclusterrequest sigma11_rur_newton: continuek64->1024,1core16GB12h, then bounded reconstruction512/1024. Checkpoint sharding/hashrestore tested; allfiles<2MB. Frozenafterregistration. Concretecommand bash swarm/X41/cluster/run_rur_lift.sh; mainlocalQjob continues. Exact Q verification is required for any eventual rational reconstruction.
+- Intrinsic NEW factorT=(32r-48z+96)A-497r³-30r²z+2076r²+27rz²+112rz-1656r-60z²-16z+224. It is NOT oldC despite the same12-term count; the earlier informal identification was withdrawn. Root's stage10-only commonminor factor is exactlyT times a1099-term factor, after parameter units. Genericstage11 rankdrop fibres at(6,1) and(5,2) eachhave3pointsatbothprimes; this remains sliceevidence.
+- OnT=0, q=2r-3z+6!=0, movingassistant explicitly constructs a cubicB family in the kernel of ALL14 linearconsequences. Beta=q²B reduces it to500terms, with19-term leading coefficient; kernel maps133/177/236terms afterqfactors. Original scalarrow0 is NOT automaticallyzero, and constantbearingrows are being checked. Fullrankdrop=>T is stillunproved. IfT andq bothzero, onlyatmost3parameterpairsremain, from1515r³-6408r²+4484r+144=0 andz=(2r+6)/3.
+- Originalguardline resultantcurves are exact cubes of linearA factors. At r=-16,-8,8 they equal -T_r³/110592. At r=2 the correctline-specific factor is42Az-396A+53z²+752z-1062; its leadingexception isz=66/7, NOT10/3 fromuniversalT. Independentreview caughtoldmetadata/scope, structureisrepairingit beforeusingthefinitecover. Fullh0proofunaffected.
+- Main affine10_Q_local6 active,latest6182s/2.21GB under6GB/10500s. No result.md. Currenttiny reconstruction/check runs must be polled tocompletion; allother assistants' work islight arithmetic.
 
 ## 2026-11-22 20:39: independent 1,612-point theorem, local full charts, and cubic rank loci
 

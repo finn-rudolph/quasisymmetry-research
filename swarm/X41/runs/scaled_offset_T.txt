@@ -1,0 +1,4 @@
+K_ON_T terms 654 factorization [(654, 1, [0, 3, 23, 16])]
+FIBRE 6 1 parameter_factor 19 T_Acoefficient 240 A 4265/24
+FIBRE 5 2 parameter_factor 13 T_Acoefficient 160 A 18393/160
+DONE bytes 27621 seconds 0.084 rss 38072

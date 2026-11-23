@@ -1,4 +1,4 @@
-Last updated 2026-11-22 20:27 by X41 (Codex)
+Last updated 2026-11-22 20:48 by X41 (Codex)
 
 # Proposed X41 parameter jobs (not registered here)
 
@@ -6,6 +6,47 @@ The user has authorized sustained work and cluster requests for the all-paramete
 question. These are normalized FIRST-ORDER resonance systems, not CORE10's full
 nonlinear (AX)(i) system. A modular answer remains a CLAIM until independently
 checked. In particular a modular unit ideal is not a characteristic-zero proof.
+
+## sigma11_rur_newton
+
+Priority high: explicit characteristic-zero point coordinates for the finite
+constructed locus, using the returned modular algebra. One job,1core,16GB,
+12hours. No new Groebner computation. Exact command from repository root:
+
+    bash swarm/X41/cluster/run_rur_lift.sh
+
+This resumes the committed, source-checked degree806 sign-quotient RUR at
+65521^64 and doubles precision through65521^1024 (about16,384bits). It evaluates
+the four actual rational original-forward core equations, checks every Newton
+linear solve, transports the primitive polynomial P by the moving-modulus
+formula, and verifies all four full-precision source remainders and the NEW
+Jacobian inverse after every step. Exact checkpoints are saved at every
+doubling, before any later failure can lose them. Output is sharded with hashes
+below2MB per file. `moving_modulus_audit.md` independently checks the transport
+formula and warns why the inverse must be refreshed after changing P.
+
+The initial RUR, source vanishing, squarefreeness and Jacobian units have been
+independently replayed at65521 and65519 (`modular_lifts_audit.md`). Local
+calibration p->p^2 took1.2s/38MB; lifting all806 sign orbits from p^2 to p^64
+took63.7s/117MB, with every source remainder zero. Local p^128 calibration is
+separate and is not the checkpoint used by this command. The main exact
+Q(h,g) stage10 run continues; this request avoids a competing large local run.
+
+The driver then compares bounded rational reconstructions at precisions512
+and1024. Stable rational coefficients are discovery evidence only: a complete
+rational representation must subsequently pass exact Q source substitution
+and the independent-prime reductions before it is called a certificate.
+The p-adic subset need not a priori be defined over Q, and the rational height
+is unknown, so unsuccessful reconstruction is not a negative geometric result.
+The higher precision checkpoints remain useful even in that case.
+
+Requested files: both text logs, final two checkpoint manifests and all their
+listed shards, reconstruction manifest/shards, and job resource accounting.
+The characteristic-zero point count is not assumed to be1612; the already
+proved statement is a lower bound. A verified rational RUR would locate a
+Q-defined subfamily, while exhaustiveness still requires a reverse-inclusion
+or degree-upper-bound argument. If resources are exhausted, retain the latest
+completed checkpoint and request continuation; do not label this no solution.
 
 ## sigma10_affine_modular_certificates
 

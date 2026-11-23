@@ -1,0 +1,4 @@
+EXACT g_m16 universalTmatch True linear factor 12*A*z + 104*A + 123*z^2 + 2372*z - 648472 ; T at z= -26/3 is 7917488/3
+EXACT g_m8 universalTmatch True linear factor 12*A*z + 40*A + 69*z^2 + 708*z - 100200 ; T at z= -10/3 is 1221520/3
+EXACT g_2 universalTmatch False linear factor 42*A*z - 396*A + 53*z^2 + 752*z - 1062 ; T at z= 10/3 is 4400/3
+EXACT g_8 universalTmatch True linear factor 12*A*z - 88*A - 39*z^2 + 260*z + 33656 ; T at z= 22/3 is -401584/3

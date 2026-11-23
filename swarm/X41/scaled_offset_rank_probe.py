@@ -1,9 +1,9 @@
-# Last updated 2026-11-22 20:35 by X41 (Codex), moving-family assistant
+# Last updated 2026-11-22 20:42 by X41 (Codex), moving-family assistant
 """Authorized two-prime fixed-(r,z) all-maximal-minor calibration only.
 
 Light scheduling scope100MB; a local interruption is not a math result.
 """
-import gzip,hashlib,itertools,json,resource,subprocess,time
+import argparse,gzip,hashlib,itertools,json,resource,subprocess,time
 from pathlib import Path
 from flint import fmpq_mpoly_ctx,Ordering
 from affine_reduce import parse
@@ -11,10 +11,11 @@ from qslib import msolve
 HERE=Path(__file__).resolve().parent
 
 def main():
+    ap=argparse.ArgumentParser();ap.add_argument('--r',type=int,default=6);ap.add_argument('--z',type=int,default=1);args=ap.parse_args()
     start=time.time();source=HERE/'runs/scaled_offset_module_cubic.json.gz'
     d=json.loads(gzip.decompress(source.read_bytes()));c=fmpq_mpoly_ctx.get(d['names'],ordering=Ordering.lex)
     small=fmpq_mpoly_ctx.get(['A','B'],ordering=Ordering.degrevlex)
-    matrix=[];rvalue,zvalue=6,1
+    matrix=[];rvalue,zvalue=args.r,args.z
     for row in d['linear_consequences']:
         R=[]
         for s in row['coefficients']:
@@ -33,7 +34,7 @@ def main():
     print('INPUT all364 minors;nonzero',len(polys),'zero',len(zeros),'maxterms',max(map(len,polys)),flush=True)
     results=[]
     for p in [65521,65519]:
-        stem=HERE/'runs'/f'scaled_offset_rank_r6z1_p{p}';inp=stem.with_suffix('.ms');answer=stem.with_suffix('.answer.txt')
+        stem=HERE/'runs'/f'scaled_offset_rank_r{rvalue}z{zvalue}_p{p}';inp=stem.with_suffix('.ms');answer=stem.with_suffix('.answer.txt')
         written=msolve.write_input(inp,polys,p,['A','B']);lint=msolve.lint_file(inp);assert lint.ok,lint.summary()
         print('SOLVING',p,'rows',written.n_polys,'input_bytes',inp.stat().st_size,'lint',lint.summary(),flush=True)
         run=msolve.run_msolve(inp,answer,timeout=840,mode='g2',threads=1,linalg=2,log_path=stem.with_suffix('.solver.txt'))
@@ -50,7 +51,8 @@ def main():
          'nonzero_minor_row_triples':indices,'zero_minor_row_triples':zeros,'results':results,
          'scope':'CLAIM at this fixed parameter pair over the two listed finite fields only; no all-parameter/Q conclusion.',
          'soft_scope':'100MB; SW_TIMEOUT900; local interruption is scheduling evidence only.'}
-    (HERE/'runs/scaled_offset_rank_probe.json').write_text(json.dumps(out,separators=(',',':'))+'\n')
+    tag='scaled_offset_rank_probe' if (rvalue,zvalue)==(6,1) else f'scaled_offset_rank_probe_r{rvalue}z{zvalue}'
+    (HERE/'runs'/(tag+'.json')).write_text(json.dumps(out,separators=(',',':'))+'\n')
     print('DONE seconds',round(time.time()-start,3),'rss',resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,flush=True)
 
 if __name__=='__main__':main()

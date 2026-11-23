@@ -1,0 +1,12 @@
+// Last updated 2026-11-22 20:49 by X41 (Codex), independent assistant
+ring R=(integer,65521,2),(t),lp;
+short=0;
+number pp=65521;
+if(pp*pp!=0){ERROR("WRONG_MODULUS");}
+if(pp==0){ERROR("MODULUS_TOO_SMALL");}
+poly P=t^2+3*t+1;
+ideal M=P;attrib(M,"isSB",1);
+if(reduce(t^2+3*t+1,M)!=0){ERROR("MONIC_REDUCTION_FAILED");}
+if(reduce((pp*t+1)^2-(2*pp*t+1),M)!=0){ERROR("P_SQUARED_ARITHMETIC_FAILED");}
+print("COMPOSITE_COEFFICIENT_MONIC_REDUCTION_OK");
+quit;

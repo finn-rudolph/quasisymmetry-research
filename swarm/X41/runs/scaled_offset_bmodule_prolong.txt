@@ -1,0 +1,16 @@
+B_FREE row_18_prolong_B0 terms [488, 420, 357]
+B_FREE row_27_prolong_B0 terms [748, 639, 573]
+PIVOT row_22 col 1 terms [32, 16, 0, 127, 94, 76, 290, 234, 197]
+STEP row_10 terms 1373 seconds 0.317
+STEP row_27 terms 1480 seconds 0.322
+STEP row_43 terms 1375 seconds 0.327
+STEP row_18_prolong_B2 terms 8436 seconds 0.366
+STEP row_27_prolong_B2 terms 10794 seconds 0.416
+PIVOT row_10 col 0 terms [34, 0, 0, 162, 120, 94, 379, 316, 268]
+STEP row_27 terms 1707 seconds 0.424
+STEP row_43 terms 1010 seconds 0.427
+STEP row_18_prolong_B2 terms 9885 seconds 0.478
+STEP row_27_prolong_B2 terms 12537 seconds 0.546
+PIVOT row_18_prolong_B2 col 2 terms [0, 0, 469, 1363, 1192, 1065, 2120, 1926, 1750]
+STEP row_27_prolong_B2 terms 25652 seconds 1.096
+DONE light scheduling bound; partial exact trace only linear_rows 2 pivots 3 bytes 1315528 seconds 2.413 rss 64180
