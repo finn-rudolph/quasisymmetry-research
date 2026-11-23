@@ -53,8 +53,8 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
   a physics perspective help). Special rules (the user): no prior-art check, no bulletin posts (`swarm/sw commit`
   only), submits its own cluster jobs (names `S1-*`, outputs out/S1/, log `swarm/S1/cluster/JOBS.md`; may `git push`).
   ENDED 10:02 (result.md, commit 158f4b6; no cluster jobs). Refereed (faceb01): dictionary 2126543d ACCEPTED (mostly M32's, now
-  exact per jet), 5cedd853 in outline. The user (10:40): P1 = I53 set aside; dictionary into guide.tex: YES, an
-  agent (Opus xhigh) is editing reports/guide.tex: review its diff, then commit.
+  exact per jet), 5cedd853 in outline. The user (10:40): P1 = I53 set aside; dictionary added to guide.tex (Table
+  tab:dictionary, committed 11-23 ~10:55).
 - **Lane policy (the user, 11-23):** time budget per lane (Codex default 150 min via `CODEX_BUDGET_MIN`; Claude lanes:
   post the checkpoint request myself), checkpoint review, then I decide continue / fresh lane / end (ask the user when
   unsure); `rules/ORCH.md` "A lane's life", `rules/LANE.md` items 4, 7, K74.
