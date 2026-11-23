@@ -1,0 +1,92 @@
+SELFTEST_PASS integer_homogenization exact_division fault_rejected
+INPUTS P_degree 806 P_height 6681 D_height 12917 image_heights [12916, 12920, 12917] max_homogeneous_degree 16
+DENOMINATOR_POWER 1 degree 805 height 12917 rss_kb 67748
+DENOMINATOR_POWER 2 degree 1610 height 25835 rss_kb 73708
+DENOMINATOR_POWER 3 degree 2415 height 38755 rss_kb 134716
+DENOMINATOR_POWER 4 degree 3220 height 51674 rss_kb 155700
+DENOMINATOR_POWER 5 degree 4025 height 64593 rss_kb 188144
+DENOMINATOR_POWER 6 degree 4830 height 77512 rss_kb 430768
+DENOMINATOR_POWER 7 degree 5635 height 90431 rss_kb 496096
+DENOMINATOR_POWER 8 degree 6440 height 103351 rss_kb 580008
+DENOMINATOR_POWER 9 degree 7245 height 116270 rss_kb 685280
+DENOMINATOR_POWER 10 degree 8050 height 129189 rss_kb 814460
+DENOMINATOR_POWER 11 degree 8855 height 142109 rss_kb 1760892
+DENOMINATOR_POWER 12 degree 9660 height 155028 rss_kb 1945064
+DENOMINATOR_POWER 13 degree 10465 height 167947 rss_kb 2165280
+DENOMINATOR_POWER 14 degree 11270 height 180867 rss_kb 2424988
+DENOMINATOR_POWER 15 degree 12075 height 193786 rss_kb 2715384
+DENOMINATOR_POWER 16 degree 12880 height 206705 rss_kb 3050720
+SOURCE_BEGIN 0 terms 102
+HORNER H_exponent 11 degree 5 rss_kb 3050720
+HORNER H_exponent 10 degree 810 rss_kb 3050720
+HORNER H_exponent 9 degree 1615 rss_kb 3050720
+HORNER H_exponent 8 degree 2420 rss_kb 3050720
+HORNER H_exponent 7 degree 3225 rss_kb 3050720
+HORNER H_exponent 6 degree 4030 rss_kb 3050720
+HORNER H_exponent 5 degree 4835 rss_kb 3050720
+HORNER H_exponent 4 degree 5640 rss_kb 3050720
+HORNER H_exponent 3 degree 6445 rss_kb 3050720
+HORNER H_exponent 2 degree 7250 rss_kb 3050720
+HORNER H_exponent 1 degree 8055 rss_kb 3050720
+HORNER H_exponent 0 degree 8860 rss_kb 3697792
+SOURCE_EVALUATED 0 degree 8860 height 142130 seconds 63.902
+SOURCE_CERTIFIED 0 seconds 101.088 rss_kb 3731036
+SOURCE_BEGIN 1 terms 195
+HORNER H_exponent 14 degree 7 rss_kb 3731036
+HORNER H_exponent 13 degree 812 rss_kb 3731036
+HORNER H_exponent 12 degree 1617 rss_kb 3731036
+HORNER H_exponent 11 degree 2422 rss_kb 3731036
+HORNER H_exponent 10 degree 3227 rss_kb 3731036
+HORNER H_exponent 9 degree 4032 rss_kb 3731036
+HORNER H_exponent 8 degree 4837 rss_kb 3731036
+HORNER H_exponent 7 degree 5642 rss_kb 3731036
+HORNER H_exponent 6 degree 6447 rss_kb 3731036
+HORNER H_exponent 5 degree 7252 rss_kb 3731036
+HORNER H_exponent 4 degree 8057 rss_kb 3731036
+HORNER H_exponent 3 degree 8862 rss_kb 3922516
+HORNER H_exponent 2 degree 9667 rss_kb 4040328
+HORNER H_exponent 1 degree 10472 rss_kb 4208868
+HORNER H_exponent 0 degree 11277 rss_kb 4379208
+SOURCE_EVALUATED 1 degree 11277 height 180894 seconds 195.985
+SOURCE_CERTIFIED 1 seconds 255.173 rss_kb 4379208
+SOURCE_BEGIN 2 terms 272
+HORNER H_exponent 16 degree 8 rss_kb 4379208
+HORNER H_exponent 15 degree 813 rss_kb 4379208
+HORNER H_exponent 14 degree 1618 rss_kb 4379208
+HORNER H_exponent 13 degree 2423 rss_kb 4379208
+HORNER H_exponent 12 degree 3228 rss_kb 4379208
+HORNER H_exponent 11 degree 4033 rss_kb 4379208
+HORNER H_exponent 10 degree 4838 rss_kb 4379208
+HORNER H_exponent 9 degree 5643 rss_kb 4379208
+HORNER H_exponent 8 degree 6448 rss_kb 4379208
+HORNER H_exponent 7 degree 7253 rss_kb 4379208
+HORNER H_exponent 6 degree 8058 rss_kb 4379208
+HORNER H_exponent 5 degree 8863 rss_kb 4379332
+HORNER H_exponent 4 degree 9668 rss_kb 4379332
+HORNER H_exponent 3 degree 10473 rss_kb 4379340
+HORNER H_exponent 2 degree 11278 rss_kb 4379340
+HORNER H_exponent 1 degree 12083 rss_kb 4461728
+HORNER H_exponent 0 degree 12888 rss_kb 4621176
+SOURCE_EVALUATED 2 degree 12888 height 206753 seconds 279.917
+SOURCE_CERTIFIED 2 seconds 360.814 rss_kb 4654084
+SOURCE_BEGIN 3 terms 272
+HORNER H_exponent 16 degree 8 rss_kb 4654084
+HORNER H_exponent 15 degree 813 rss_kb 4654084
+HORNER H_exponent 14 degree 1618 rss_kb 4654084
+HORNER H_exponent 13 degree 2423 rss_kb 4654084
+HORNER H_exponent 12 degree 3228 rss_kb 4654084
+HORNER H_exponent 11 degree 4033 rss_kb 4654084
+HORNER H_exponent 10 degree 4838 rss_kb 4654084
+HORNER H_exponent 9 degree 5643 rss_kb 4654084
+HORNER H_exponent 8 degree 6448 rss_kb 4654084
+HORNER H_exponent 7 degree 7253 rss_kb 4654084
+HORNER H_exponent 6 degree 8058 rss_kb 4654084
+HORNER H_exponent 5 degree 8863 rss_kb 4654084
+HORNER H_exponent 4 degree 9668 rss_kb 4654084
+HORNER H_exponent 3 degree 10473 rss_kb 4654088
+HORNER H_exponent 2 degree 11278 rss_kb 4654088
+HORNER H_exponent 1 degree 12083 rss_kb 4654096
+HORNER H_exponent 0 degree 12888 rss_kb 4674488
+SOURCE_EVALUATED 3 degree 12888 height 206754 seconds 284.921
+SOURCE_CERTIFIED 3 seconds 365.836 rss_kb 4697800
+CERTIFICATE_COMPLETE {'updated': '2026-11-23 02:18 by X41 (Codex)', 'indices': [0, 1, 2, 3], 'source_hashes': {'rur_candidate_P.json.gz': '92687c5e832cf34022ae792013bc8fde16623e395fa441109aa4cf87d37aaf55', 'rur_smooth_NX_k1024.json.gz': '699556a280bab478b7bc858783c64383f33678015d202d7495574e4bf94f4832', 'rur_smooth_NY_k1024.json.gz': '529fa12144ec79ee578f7dc7fc84f4007884321f1763003d26e21e36ba8a61b7', 'rur_smooth_NH_k1024.json.gz': '77cdbb7a9fda739cea5e353a58ade767dfbb1027a9d7955873f9bb41a1dc6c9e', 'regular11_p0.ms': 'f51eddfe452ebfc69910b62faa471a53d6afe5a0fe9a286a3f6ff1bc847c8d3b'}, 'all_requested_source_identities_pass': True, 'seconds': 1117.829874998075, 'peak_rss_kb': 4697800, 'scope': 'Exact rational-source construction; complete four-row result requires indices0,1,2,3 certificates and independent review.'}
