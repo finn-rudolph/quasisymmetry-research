@@ -14,7 +14,7 @@ q() { local o; o=$(timeout 90 ssh -o BatchMode=yes engaging 'squeue --me -h -o "
 # ASK posted between two runs of the watcher is still reported. Delete both files after a round change.
 SQ=swarm/.state/watch_queue.txt; SA=swarm/.state/watch_nask.txt
 if [ -f "$SA" ]; then nask=$(cat "$SA"); else nask=$(grep -c '| ASK |' $B); echo "$nask" > "$SA"; fi
-if [ -f "$SQ" ]; then prev=$(cat "$SQ"); else prev=$(q) && printf '%s\n' "$prev" > "$SQ"; fi
+if [ -f "$SQ" ]; then prev=$(grep -v -E "$IGN" "$SQ"); else prev=$(q) && printf '%s\n' "$prev" > "$SQ"; fi
 first=1
 while true; do
   [ "$first" = 1 ] && first=0 || sleep 300
