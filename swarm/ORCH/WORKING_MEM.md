@@ -1,4 +1,4 @@
-Last updated 2026-11-22 23:43 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-23 00:01 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -40,7 +40,10 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
     xf - -C rounds/R10/cluster_out/X41_<request>/` (scp does not expand braces), scan for user names, commit.
   - regular_plane Q's 1.2 GB answer: gzip copy outside git (`.gitignore` line) at
     `rounds/R10/cluster_out/X41_sigma11_regular_plane/regular11_p0.ms.answer.gz`; the original stays on the cluster.
-  - When X41 ends: its referee (Opus xhigh), which also checks its cluster outcomes.
+  - Wrap-up asked 11-23 00:00 (the user; bulletin, about 1 h; stop file `swarm/.state/X41.stop` set so the launcher
+    starts no further turn). If no `result.md` by about 01:15, check its last bulletin lines and remind it once.
+  - When X41 ends: its referee (Opus xhigh), which also checks its cluster outcomes so far; outcomes arriving later
+    get the cluster-result check. Then I43 + the remaining point locations by a fresh agent (the user).
 - **Idea panel on (i)** (`rounds/R10/panel/`): dossier (64f252e); answers of Astra (073a490: certified real atlas of
   E_T with obstruction zeros; elliptic Positivstellensatz) and Opus (9a8dc75: one plane section of E_T, lifted along h
   by Newton, decides every plane mod p; certified real arcs of E_T; (R) one stage up as an identity). **Fable**: answer PARTIAL,
