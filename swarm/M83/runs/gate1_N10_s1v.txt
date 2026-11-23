@@ -1,0 +1,109 @@
+== gate1.py, stage 10, g0 = 6, p = 65521, weights 2,3,1,1,1,-1, chart s1v; Mon 23 Nov 18:45:58 EST 2026
+t0 = 12345, weights [2, 3, 1, 1, 1, -1], chart s1v; 24 rows
+I: dim 2 mult 5
+top forms (tau = 0): dim 3 mult 3
+y_a2v+21820*y_nr2-24723*y_zt+21495,
+y_zt^2-23190*y_nr2+9562*y_zt+11083,
+y_nr2*y_zt+1103,
+y_nr2^2-19459*y_nr2-21764*y_zt-12672
+-- component 1: dim 3
+y_zt-27723,
+-21781*y_zt^2+y_nr2+21337*y_zt-19459,
+y_a2v+21820*y_nr2-24723*y_zt+21495
+-- component 2: dim 3
+y_zt-513,
+-21781*y_zt^2+y_nr2+21337*y_zt-19459,
+y_a2v+21820*y_nr2-24723*y_zt+21495
+I + tau^1: dim 2 mult 3
+I + tau^2: dim 2 mult 5
+I + tau^3: dim 2 mult 5
+I + tau^4: dim 2 mult 5
+tau^k in I for k = 1..6:
+1: 0
+2: 0
+3: 1
+4: 1
+5: 1
+6: 1
+
+t0 = 777, weights [2, 3, 1, 1, 1, -1], chart s1v; 24 rows
+I: dim 2 mult 5
+top forms (tau = 0): dim 3 mult 3
+y_a2v+20671*y_nr2-14581*y_zt-27832,
+y_zt^2-29798*y_nr2-31871*y_zt+20224,
+y_nr2*y_zt+21525,
+y_nr2^2+24468*y_nr2-19083*y_zt+28371
+-- component 1: dim 3
+y_zt+16242,
+-1515*y_zt^2+y_nr2-4412*y_zt+24468,
+y_a2v+20671*y_nr2-14581*y_zt-27832
+-- component 2: dim 3
+y_zt+1166,
+-1515*y_zt^2+y_nr2-4412*y_zt+24468,
+y_a2v+20671*y_nr2-14581*y_zt-27832
+I + tau^1: dim 2 mult 3
+I + tau^2: dim 2 mult 5
+I + tau^3: dim 2 mult 5
+I + tau^4: dim 2 mult 5
+tau^k in I for k = 1..6:
+1: 0
+2: 0
+3: 1
+4: 1
+5: 1
+6: 1
+
+t0 = 31962, weights [2, 3, 1, 1, 1, -1], chart s1v; 24 rows
+I: dim 2 mult 5
+top forms (tau = 0): dim 3 mult 3
+y_a2v+29471*y_nr2-20276*y_zt+32459,
+y_zt^2+3424*y_nr2-15378*y_zt+24280,
+y_nr2*y_zt-5018,
+y_nr2^2-24946*y_nr2+19099*y_zt+26221
+-- component 1: dim 3
+y_zt-16918,
+-1550*y_zt^2+y_nr2-13744*y_zt-24946,
+y_a2v+29471*y_nr2-20276*y_zt+32459
+-- component 2: dim 3
+y_zt+18458,
+-1550*y_zt^2+y_nr2-13744*y_zt-24946,
+y_a2v+29471*y_nr2-20276*y_zt+32459
+I + tau^1: dim 2 mult 3
+I + tau^2: dim 2 mult 5
+I + tau^3: dim 2 mult 5
+I + tau^4: dim 2 mult 5
+tau^k in I for k = 1..6:
+1: 0
+2: 0
+3: 1
+4: 1
+5: 1
+6: 1
+
+t0 = 32763, weights [2, 3, 1, 1, 1, -1], chart s1v; 24 rows
+I: dim 2 mult 5
+top forms (tau = 0): dim 3 mult 3
+y_a2v+9578*y_nr2-21620*y_zt-7433,
+y_zt^2-3436*y_nr2+17228*y_zt-27434,
+y_nr2*y_zt+1008,
+y_nr2^2+29870*y_nr2+32265*y_zt-18744
+-- component 1: dim 3
+y_zt-5376,
+553*y_zt^2+y_nr2+26539*y_zt+29870,
+y_a2v+9578*y_nr2-21620*y_zt-7433
+-- component 2: dim 3
+y_zt+27980,
+553*y_zt^2+y_nr2+26539*y_zt+29870,
+y_a2v+9578*y_nr2-21620*y_zt-7433
+I + tau^1: dim 2 mult 3
+I + tau^2: dim 2 mult 5
+I + tau^3: dim 2 mult 5
+I + tau^4: dim 2 mult 5
+tau^k in I for k = 1..6:
+1: 0
+2: 0
+3: 1
+4: 1
+5: 1
+6: 1
+

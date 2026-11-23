@@ -1,0 +1,21 @@
+== j3_lm.py: the order-3 boundary ideal J_3(t0) of the stage-10 rows, g0 = 6, weights 2,3,1,1,1,-1, chart s1v, at several primes; Mon 23 Nov 18:50:04 EST 2026
+p = 65521, t0 = 12345, w = [2, 3, 1, 1, 1, -1], chart s1v, k = 3: 20 basis elements, ['dim 2 mult 5 hilb1 1, 0, -5, -8, 50, -76, 55, -20, 3, 0'], LM sha256 de74b2b109b20c4e
+p = 65521, t0 = 777, w = [2, 3, 1, 1, 1, -1], chart s1v, k = 3: 20 basis elements, ['dim 2 mult 5 hilb1 1, 0, -5, -8, 50, -76, 55, -20, 3, 0'], LM sha256 de74b2b109b20c4e
+p = 65521, t0 = 31962, w = [2, 3, 1, 1, 1, -1], chart s1v, k = 3: 20 basis elements, ['dim 2 mult 5 hilb1 1, 0, -5, -8, 50, -76, 55, -20, 3, 0'], LM sha256 de74b2b109b20c4e
+p = 65521, t0 = 7, w = [2, 3, 1, 1, 1, -1], chart s1v, k = 3: 20 basis elements, ['dim 2 mult 5 hilb1 1, 0, -5, -8, 50, -76, 55, -20, 3, 0'], LM sha256 de74b2b109b20c4e
+p = 65519, t0 = 12345, w = [2, 3, 1, 1, 1, -1], chart s1v, k = 3: 20 basis elements, ['dim 2 mult 5 hilb1 1, 0, -5, -8, 50, -76, 55, -20, 3, 0'], LM sha256 de74b2b109b20c4e
+p = 65519, t0 = 777, w = [2, 3, 1, 1, 1, -1], chart s1v, k = 3: 20 basis elements, ['dim 2 mult 5 hilb1 1, 0, -5, -8, 50, -76, 55, -20, 3, 0'], LM sha256 de74b2b109b20c4e
+p = 65519, t0 = 31962, w = [2, 3, 1, 1, 1, -1], chart s1v, k = 3: 20 basis elements, ['dim 2 mult 5 hilb1 1, 0, -5, -8, 50, -76, 55, -20, 3, 0'], LM sha256 de74b2b109b20c4e
+p = 65519, t0 = 7, w = [2, 3, 1, 1, 1, -1], chart s1v, k = 3: 20 basis elements, ['dim 2 mult 5 hilb1 1, 0, -5, -8, 50, -76, 55, -20, 3, 0'], LM sha256 de74b2b109b20c4e
+p = 32003, t0 = 12345, w = [2, 3, 1, 1, 1, -1], chart s1v, k = 3: 20 basis elements, ['dim 2 mult 5 hilb1 1, 0, -5, -8, 50, -76, 55, -20, 3, 0'], LM sha256 de74b2b109b20c4e
+p = 32003, t0 = 777, w = [2, 3, 1, 1, 1, -1], chart s1v, k = 3: 20 basis elements, ['dim 2 mult 5 hilb1 1, 0, -5, -8, 50, -76, 55, -20, 3, 0'], LM sha256 de74b2b109b20c4e
+p = 32003, t0 = 31962, w = [2, 3, 1, 1, 1, -1], chart s1v, k = 3: 20 basis elements, ['dim 2 mult 5 hilb1 1, 0, -5, -8, 50, -76, 55, -20, 3, 0'], LM sha256 de74b2b109b20c4e
+p = 32003, t0 = 7, w = [2, 3, 1, 1, 1, -1], chart s1v, k = 3: 20 basis elements, ['dim 2 mult 5 hilb1 1, 0, -5, -8, 50, -76, 55, -20, 3, 0'], LM sha256 de74b2b109b20c4e
+p = 1000003, t0 = 12345, w = [2, 3, 1, 1, 1, -1], chart s1v, k = 3: 20 basis elements, ['dim 2 mult 5 hilb1 1, 0, -5, -8, 50, -76, 55, -20, 3, 0'], LM sha256 de74b2b109b20c4e
+p = 1000003, t0 = 777, w = [2, 3, 1, 1, 1, -1], chart s1v, k = 3: 20 basis elements, ['dim 2 mult 5 hilb1 1, 0, -5, -8, 50, -76, 55, -20, 3, 0'], LM sha256 de74b2b109b20c4e
+p = 1000003, t0 = 31962, w = [2, 3, 1, 1, 1, -1], chart s1v, k = 3: 20 basis elements, ['dim 2 mult 5 hilb1 1, 0, -5, -8, 50, -76, 55, -20, 3, 0'], LM sha256 de74b2b109b20c4e
+p = 1000003, t0 = 7, w = [2, 3, 1, 1, 1, -1], chart s1v, k = 3: 20 basis elements, ['dim 2 mult 5 hilb1 1, 0, -5, -8, 50, -76, 55, -20, 3, 0'], LM sha256 de74b2b109b20c4e
+p = 2147483629, t0 = 12345, w = [2, 3, 1, 1, 1, -1], chart s1v, k = 3: 20 basis elements, ['dim 2 mult 5 hilb1 1, 0, -5, -8, 50, -76, 55, -20, 3, 0'], LM sha256 de74b2b109b20c4e
+p = 2147483629, t0 = 777, w = [2, 3, 1, 1, 1, -1], chart s1v, k = 3: 20 basis elements, ['dim 2 mult 5 hilb1 1, 0, -5, -8, 50, -76, 55, -20, 3, 0'], LM sha256 de74b2b109b20c4e
+p = 2147483629, t0 = 31962, w = [2, 3, 1, 1, 1, -1], chart s1v, k = 3: 20 basis elements, ['dim 2 mult 5 hilb1 1, 0, -5, -8, 50, -76, 55, -20, 3, 0'], LM sha256 de74b2b109b20c4e
+p = 2147483629, t0 = 7, w = [2, 3, 1, 1, 1, -1], chart s1v, k = 3: 20 basis elements, ['dim 2 mult 5 hilb1 1, 0, -5, -8, 50, -76, 55, -20, 3, 0'], LM sha256 de74b2b109b20c4e

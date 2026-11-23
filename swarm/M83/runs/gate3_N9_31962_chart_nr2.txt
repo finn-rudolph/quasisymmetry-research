@@ -1,0 +1,37 @@
+t0 = 31962, weights [2, 3, 1, 1, 1, -1], chart nr2; 10 rows
+I9: dim 2 mult 5
+finite part (I9 : tau^oo): dim 0 vdim 337
+I9 + tau^1: dim 2 mult 3  hilb 1, 2, 0
+I9 + tau^2: dim 2 mult 5  hilb 1, 3, 3, -3, 1, 0
+I9 + tau^3: dim 2 mult 5  hilb 1, 3, 6, -5, -2, 2, 0
+I9 + tau^4: dim 2 mult 5  hilb 1, 3, 6, -4, -4, 3, 0
+I9 + tau^5: dim 2 mult 5  hilb 1, 3, 6, -4, -4, 3, 0
+-- primary 1: dim 2 mult 1; prime:
+tau,
+y_zt-5018,
+y_s1v-5402,
+y_a2v-5525
+-- primary 2: dim 2 mult 4; prime:
+tau,
+y_zt-5018,
+y_s1v-21835,
+y_a2v-21835
+-- primary 3: dim 1 mult 14; prime:
+tau,
+y_zt-5018,
+y_nr3-18652,
+y_s1v-21835,
+y_a2v-21835
+-- primary 4: dim 0 mult 15; prime:
+tau,
+y_zt-5018,
+y_nr3-18652,
+y_s1v-21835,
+y_a3v-12094,
+y_a2v-21835
+
+[sw] 22 min since your last sync: update swarm/M83/NOTES.md, then run  swarm/sw sync M83 <TAG> "..."
+
+real	1m31.963s
+user	1m31.616s
+sys	0m0.061s

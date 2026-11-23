@@ -1,0 +1,13 @@
+== gate_ms.py: msolve -g 2 against Singular std, stage 10, g0 = 6, p = 65521, weights 2,3,1,1,1,-1; Mon 23 Nov 18:46:41 EST 2026
+t0 = 12345, weights [2, 3, 1, 1, 1, -1], chart s1v: msolve basis 20 elements, Singular 20; leading monomials equal: True
+  tau^k as leading monomial (msolve): ['tau^1*y_a2v^1*y_a3v^1', 'tau^1*y_a2v^1*y_nr3^1', 'tau^1*y_a2v^2', 'tau^1*y_a3v^1*y_zt^1', 'tau^1*y_nr2^1', 'tau^1*y_nr3^1*y_zt^1', 'tau^1*y_zt^2', 'tau^2*y_a2v^1', 'tau^2*y_a3v^1', 'tau^2*y_nr3^1', 'tau^2*y_zt^1', 'tau^3'] | ['dim 2 mult 5']
+  pure-tau basis elements (msolve): ['1*tau^3']
+t0 = 12345, weights [2, 3, 1, 1, 1, -1], chart nr2: msolve basis 15 elements, Singular 15; leading monomials equal: True
+  tau^k as leading monomial (msolve): ['tau^1*y_a2v^1*y_a3v^1', 'tau^1*y_a2v^1*y_nr3^1', 'tau^1*y_a2v^2', 'tau^1*y_nr3^1*y_s1v^1', 'tau^1*y_s1v^2', 'tau^2*y_a2v^1', 'tau^2*y_a3v^1', 'tau^2*y_nr3^1', 'tau^2*y_s1v^1', 'tau^3'] | ['dim 2 mult 5']
+  pure-tau basis elements (msolve): ['1*tau^3']
+t0 = 31962, weights [2, 3, 1, 1, 1, -1], chart s1v: msolve basis 20 elements, Singular 20; leading monomials equal: True
+  tau^k as leading monomial (msolve): ['tau^1*y_a2v^1*y_a3v^1', 'tau^1*y_a2v^1*y_nr3^1', 'tau^1*y_a2v^2', 'tau^1*y_a3v^1*y_zt^1', 'tau^1*y_nr2^1', 'tau^1*y_nr3^1*y_zt^1', 'tau^1*y_zt^2', 'tau^2*y_a2v^1', 'tau^2*y_a3v^1', 'tau^2*y_nr3^1', 'tau^2*y_zt^1', 'tau^3'] | ['dim 2 mult 5']
+  pure-tau basis elements (msolve): ['1*tau^3']
+t0 = 31962, weights [2, 3, 1, 1, 1, -1], chart nr2: msolve basis 15 elements, Singular 15; leading monomials equal: True
+  tau^k as leading monomial (msolve): ['tau^1*y_a2v^1*y_a3v^1', 'tau^1*y_a2v^1*y_nr3^1', 'tau^1*y_a2v^2', 'tau^1*y_nr3^1*y_s1v^1', 'tau^1*y_s1v^2', 'tau^2*y_a2v^1', 'tau^2*y_a3v^1', 'tau^2*y_nr3^1', 'tau^2*y_s1v^1', 'tau^3'] | ['dim 2 mult 5']
+  pure-tau basis elements (msolve): ['1*tau^3']

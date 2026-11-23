@@ -1,0 +1,69 @@
+t0 = 12345, weights [2, 3, 1, 1, 1, -1], chart s1v; 10 rows
+I9: dim 2 mult 5
+finite part (I9 : tau^oo): dim 0 vdim 338
+I9 + tau^1: dim 2 mult 3  hilb 1, 2, 0
+I9 + tau^2: dim 2 mult 5  hilb 1, 4, 2, -3, 1, 0
+I9 + tau^3: dim 2 mult 5  hilb 1, 4, 8, -13, 5, 0
+I9 + tau^4: dim 2 mult 5  hilb 1, 4, 8, -13, 5, 0
+I9 + tau^5: dim 2 mult 5  hilb 1, 4, 8, -13, 5, 0
+-- primary 1: dim 2 mult 1; prime:
+tau,
+y_zt-513,
+y_nr2+5111,
+y_a2v-21129
+-- primary 2: dim 2 mult 4; prime:
+tau,
+y_zt-27723,
+y_nr2-12285,
+y_a2v-12285
+-- primary 3: dim 1 mult 10; prime:
+tau,
+y_zt-27723,
+y_nr3-32500,
+y_nr2-12285,
+y_a2v-12285
+
+[sw] 13 min since your last sync: update swarm/M83/NOTES.md, then run  swarm/sw sync M83 <TAG> "..."
+
+real	3m24.211s
+user	3m23.332s
+sys	0m0.105s
+t0 = 31962, weights [2, 3, 1, 1, 1, -1], chart s1v; 10 rows
+I9: dim 2 mult 5
+finite part (I9 : tau^oo): dim 0 vdim 337
+I9 + tau^1: dim 2 mult 3  hilb 1, 2, 0
+I9 + tau^2: dim 2 mult 5  hilb 1, 4, 2, -3, 1, 0
+I9 + tau^3: dim 2 mult 5  hilb 1, 4, 8, -13, 5, 0
+I9 + tau^4: dim 2 mult 5  hilb 1, 4, 9, -15, 6, 0
+I9 + tau^5: dim 2 mult 5  hilb 1, 4, 9, -15, 6, 0
+-- primary 1: dim 2 mult 1; prime:
+tau,
+y_zt+18458,
+y_nr2-376,
+y_a2v-26559
+-- primary 2: dim 2 mult 4; prime:
+tau,
+y_zt-16918,
+y_nr2-12285,
+y_a2v-12285
+-- primary 3: dim 1 mult 14; prime:
+tau,
+y_zt-16918,
+y_nr3-12883,
+y_nr2-12285,
+y_a2v-12285
+-- primary 4: dim 0 mult 15; prime:
+tau,
+y_zt-16918,
+y_nr3-12883,
+y_nr2-12285,
+y_a3v+7598,
+y_a2v-12285
+
+[sw] 17 min since your last sync: update swarm/M83/NOTES.md, then run  swarm/sw sync M83 <TAG> "..."
+
+real	4m16.188s
+user	4m15.059s
+sys	0m0.108s
+
+[exited with code 0]

@@ -1,0 +1,67 @@
+Last updated 2026-11-23 18:54 by M83 (Claude Fable 5.2)
+
+# M83 notes
+
+Status (2026-11-23 18:54): **gate answered** (below). Next: theorem.md (the lemmas), then the finite checks. Budget ends 20:55.
+
+## Setup
+- Inputs regenerated into `scratch/` (sha256 equal to `prior/runs/inputs_sha256.txt`):
+  `M72_SCR=swarm/M83/scratch swarm/sw run M83 swarm/M72/prior/chart72.py --chart N --ratio 1 --stage 9|10 --p 65521 --line 0,1,6,0 --out g6_N9|g6_N10 --json swarm/M83/scratch/g6_N9|N10_65521.json`
+  (also stage 10 at p = 65519, 32003, 1000003, 2147483629: `g6_N10_<p>.json`).
+- Own scripts in `work/`: `chartlib.py` (weighted chart at infinity of a line system; Singular driver),
+  `topforms.py`, `topfactor.py` (w-pieces of the rows, t symbolic), `gate1.py` (boundary of the chart ideal,
+  tau^k in I), `gate2.py` (Groebner basis, primary decomposition), `gate3.py` (stage 9: finite part, I9 + tau^k,
+  embedded points = limit points of escaping sheets), `gate_ms.py` (msolve against Singular), `j3_lm.py` (the
+  order-k boundary ideal J_k and its leading monomials), `gate_sym.py` (over F_p(t)), `cb_order.py`, `cb_lin.py`
+  (orders and linear parts of the rows along the component C_b), `grading.py` (no scaling symmetry of the core).
+- Logs in `runs/`.
+
+## Gate: the place h0 = 31962 on g0 = 6 mod 65521 (pole orders (4, 6, 2, 2, 2) = 2 x (2, 3, 1, 1, 1))
+
+Chart: weights w = (2, 3, 1, 1, 1, -1) on (a2v, a3v, s1v, nr2, nr3, zt), s1v = 1/tau, x_i = y_i tau^(-w_i);
+I(t) = ideal of the total transforms of the 23 stage-10 rows and the inverse row at h0 = t. All of it is CLAIM
+level (one line; mod p; internally checked by two engines and two charts), not refereed.
+
+1. **The L0 > 0 set of this direction is the generic boundary structure, not tied to the drop locus.** The w-top
+   forms of all rows contain only a2v, s1v, nr2 (`topfactor.py`), so the boundary zero set is {finitely many points
+   (y_a2v, y_nr2)} x {the (y_a3v, y_nr3)-plane}. I(t) has the SAME leading-monomial ideal (Singular std and msolve
+   -g 2 agree, charts s1v and nr2: `runs/gate_ms_N10.txt`), dim 2, mult 5, tau^3 in I(t), tau^2 not in I(t), at
+   t = 12345, 777 (generic), at t = 31962 (the open place) and at 32763 = 5/2 (`runs/gate1_N10_s1v.txt`).
+   Primary decomposition (`runs/gate2_N10_s1v.txt`), the same shape at t = 12345 and t = 31962:
+   - C_a: (y_a2v, y_nr2) = (alpha(t), beta(t)), reduced (L0 = 0 there);
+   - C_b: (y_a2v, y_nr2) = (-3/16, -3/16) for every t, multiplicity 4, contains tau^2;
+   - an embedded component on a line y_nr3 = c(t) of C_b (c = 32500 at t = 12345, 12883 at t = 31962), with tau^3.
+   So rad(I + tau) != I on all of C_b at every t: the reduced-boundary Lemma E (L0 = 0) can never apply in this
+   direction, and "L0 > 0 on a 2-dimensional set" is what the prior-art check saw.
+   Along C_b the rows have order 1 (linear parts of rank 2 in (u, v, tau), u = y_a2v + 3/16, v = y_nr2 + 3/16;
+   `cb_order.py`, `cb_lin.py`): transversally the scheme is curvilinear of length 4 along a "ghost curve"
+   tau = c x^2 + ..., i.e. I = (two smooth equations, x^4) at generic points of C_b, (x^4 s, x^5) on the embedded line.
+2. **The escaping stage-9 sheet lands in it.** At t = 31962 the stage-9 chart ideal has finite part of length 337 and
+   exactly one 0-dimensional embedded component at the boundary, at
+   z = (y_a2v, y_a3v, y_nr2, y_nr3) = (-3/16, -7598, -3/16, 12883), on C_b and on its embedded line (at generic
+   t = 12345: length 338, no such component; `runs/gate3_N9_12345_31962_chart_s1v.txt`). The chart nr2 = 1/tau gives
+   the same point, (a2v/nr2^2, a3v/nr2^3, s1v/nr2, nr3/nr2) -> (-16/3, 12094, -16/3, 18652)
+   (`runs/gate3_N9_31962_chart_nr2.txt`). So yes: the sheet lands where L0 > 0 (in fact L0 = infinity for the
+   radical), with tau ~ eps^2 because the ghost curve is tangent to the boundary.
+3. **For the stage-10 rows the point is not special, and the obstruction is not real mod p.** At t = 31962 the
+   stage-10 ideal has no extra component at z: its leading-monomial ideal, Hilbert series and primary components
+   are those of generic t; tau^3 lies in I(t) there as everywhere (1.).
+4. **What a proof needs there (the answer to "real at the ideal level?").** With c the radical, Lemma E does not
+   apply (c/I has infinite length). It applies with the non-reduced flat family CC = II + (tau^3) ("thick boundary"):
+   then L0 = 0 holds by 1., and the hypothesis becomes: O/(II + tau^3) has no p-torsion at the boundary point, a
+   statement about the three top w-pieces of the 23 rows over Z_(p) (Lemma T, theorem.md). Mod-p data cannot give
+   it (example II = (tau^2 - p u)); it needs one characteristic-0 computation on those pieces: the leading-monomial
+   ideal of J_3 = (rows mod tau^3, tau^3) over Q equals the one mod 65521. Evidence (CLAIM): the leading-monomial
+   ideal of J_3(t) is the same at p = 65521, 65519, 32003, 1000003, 2147483629 and t = 7, 777, 12345, 31962
+   (`runs/j3_lm_primes.txt`).
+5. **Verdict.** Not a real obstruction on a component of high degree: the direction (2, 3, 1, 1, 1) is closed by
+   the thick form of Lemma E at every parameter value where J_3 has the generic leading ideal, 31962 included,
+   PROVIDED one exact characteristic-0 check on three weighted pieces (small; not done yet). What the place shows
+   instead: the census of escape places is the wrong unit of account. The boundary structure of the stage-10 rows
+   in a direction is generic in (h0, g0); the proof has to treat every boundary zero of the stage-10 top forms over
+   every parameter point (escaping stage-9 sheet or not), direction by direction, with special parameter values
+   where the leading ideal of J_k changes.
+
+## Other facts found on the way
+- M52's core has no scaling symmetry in (h0, g0, jets) (`grading.py`: the exponent-difference matrix has full rank
+  on the 10 occurring variables): the plane is a 2-parameter problem, a line does not represent it by homogeneity.

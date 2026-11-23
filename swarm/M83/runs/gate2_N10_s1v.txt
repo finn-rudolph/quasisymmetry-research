@@ -1,0 +1,145 @@
+== gate2.py, stage 10, g0 = 6, p = 65521, weights 2,3,1,1,1,-1, chart s1v; Mon 23 Nov 18:46:12 EST 2026
+t0 = 12345, weights [2, 3, 1, 1, 1, -1], chart s1v; 24 rows
+reduced dp basis of I:
+y_nr2*tau-30438*y_zt*tau-11558*tau^2-24570*tau,
+y_nr2*y_zt+1103,
+y_a2v*y_zt-30786*y_zt^2+12303*y_a2v*tau-31121*y_a3v*tau+8259*y_nr3*tau+2008*y_zt*tau+22742*tau^2-23423*y_a2v+32365*y_nr2-20116*y_zt-31182*tau-6957,
+y_nr2^2+8162*y_zt^2-11129*y_a2v*tau+2283*y_a3v*tau-18838*y_nr3*tau+27567*y_zt*tau+28982*tau^2-24285*y_a2v+29078*y_nr2+16901*y_zt+8180*tau+27526,
+y_a2v*y_nr2+18301*y_zt^2+28595*y_a2v*tau+22520*y_a3v*tau+15292*y_nr3*tau+30977*y_zt*tau+29068*tau^2-9470*y_a2v-27565*y_nr2+2120*y_zt-11473*tau+10217,
+tau^3,
+y_zt*tau^2-27723*tau^2,
+y_nr3*tau^2-32500*tau^2,
+y_a3v*tau^2-8190*y_a2v*tau+26018*y_zt*tau+11921*tau^2-2431*tau,
+y_a2v*tau^2-12285*tau^2,
+y_zt^2*tau+10075*y_zt*tau-12734*tau^2+3399*tau,
+y_nr3*y_zt*tau-9262*y_zt^2+25344*y_a2v*tau-17990*y_a3v*tau-27599*y_nr3*tau+15848*y_zt*tau+18169*tau^2-18629*y_a2v+15446*y_nr2-26715*y_zt+17063*tau-10863,
+y_a3v*y_zt*tau-29130*y_zt^2-17069*y_a2v*tau+3086*y_a3v*tau+17964*y_nr3*tau-25284*y_zt*tau-19840*tau^2-4339*y_a2v+4055*y_nr2+3931*y_zt+27997*tau+9276,
+y_a2v*y_nr3*tau+5345*y_zt^2-7284*y_a2v*tau-14590*y_a3v*tau-6867*y_nr3*tau+24278*y_zt*tau-27258*tau^2-18204*y_a2v-7796*y_nr2-3747*y_zt-16354*tau+4083,
+y_a2v*y_a3v*tau-8190*y_a2v^2-16921*y_zt^2+26102*y_a2v*tau+17427*y_a3v*tau+4283*y_nr3*tau+14122*y_zt*tau+27544*tau^2+17023*y_a2v+24314*y_nr2+26788*y_zt-3890*tau-358,
+y_a2v^2*tau-24570*y_a2v*tau+20830*tau^2+26362*tau,
+y_zt^3+12127*y_zt^2-2861*y_a2v*tau-28126*y_a3v*tau-9800*y_nr3*tau-16663*y_zt*tau-20454*tau^2-19896*y_a2v+22144*y_nr2-10101*y_zt-28912*tau+8208,
+y_a3v*y_zt^2+12886*y_nr3*y_zt^2-32610*y_a3v^2*tau-11662*y_a3v*y_nr3*tau-21928*y_nr3^2*tau-16341*y_a2v^2+12304*y_a2v*y_a3v+10553*y_a3v*y_nr2-16646*y_a2v*y_nr3-17876*y_nr2*y_nr3+31773*y_a3v*y_zt-27412*y_nr3*y_zt+21847*y_zt^2+9290*y_a2v*tau-30808*y_a3v*tau+17141*y_nr3*tau-1146*y_zt*tau-8905*tau^2+4683*y_a2v-22714*y_a3v-18045*y_nr2-15831*y_nr3-19805*y_zt-10639*tau-31693,
+y_a2v^2*y_nr3-30576*y_nr3*y_zt^2+11000*y_a3v*y_nr3*tau-1506*y_nr3^2*tau-32500*y_a2v^2-23195*y_a2v*y_nr3-11825*y_nr2*y_nr3-14210*y_nr3*y_zt+9572*y_zt^2-14623*y_a2v*tau+14729*y_a3v*tau-4525*y_nr3*tau-17379*y_zt*tau+17704*tau^2+14224*y_a2v-24041*y_nr2+26548*y_nr3-789*y_zt-10530*tau+8230,
+y_a2v^3+28666*y_a2v^2-10187*y_zt^2+17379*y_a2v*tau-18405*y_a3v*tau-11892*y_nr3*tau+29625*y_zt*tau-9980*tau^2-13306*y_a2v+17583*y_nr2-12266*y_zt-4786*tau+5484
+-- primary 1: dim 2 mult 1; prime mult 1
+tau,
+y_zt-513,
+y_nr2+5111,
+y_a2v-21129
+   prime:
+tau,
+y_zt-513,
+y_nr2+5111,
+y_a2v-21129
+-- primary 2: dim 2 mult 4; prime mult 1
+tau^2,
+y_nr2*tau-30438*y_zt*tau-24570*tau,
+y_a2v*tau+11581*y_zt*tau-19448*tau,
+y_zt^2+2233*y_a3v*tau+21553*y_nr3*tau-19236*y_zt*tau-7911*y_a2v+7827*y_nr2-12728*y_zt-23433*tau+7964,
+y_nr2*y_zt+1103,
+y_a2v*y_zt-17512*y_a3v*tau+7750*y_nr3*tau+8442*y_zt*tau-29912*y_a2v+8149*y_nr2+16777*y_zt-1737*tau-6835,
+y_nr2^2-8625*y_a3v*tau-10539*y_nr3*tau-16896*y_zt*tau+7112*y_a2v+28079*y_nr2-13469*y_zt-8402*tau+22190,
+y_a2v*y_nr2-24030*y_a3v*tau+10259*y_nr3*tau+9119*y_zt*tau-31669*y_a2v+24935*y_nr2+10093*y_zt-25773*tau-20243,
+y_a2v^2+14326*y_a3v*tau-7196*y_nr3*tau+17410*y_zt*tau-6399*y_a2v+23835*y_nr2+9202*y_zt+14511*tau-7745,
+y_nr3*y_zt*tau+24941*y_a3v*tau+19321*y_nr3*tau+28831*y_zt*tau+27688*y_a2v-22627*y_nr2+24349*y_zt+27319*tau-24941,
+y_a3v*y_zt*tau-11977*y_a3v*tau-30889*y_nr3*tau+30381*y_zt*tau-14412*y_a2v-8515*y_nr2+20630*y_zt-6041*tau-9265,
+y_a3v^2*tau-11274*y_a3v*y_nr3*tau-10126*y_nr3^2*tau-8190*y_a2v*y_a3v+6480*y_a3v*y_nr2+3442*y_a2v*y_nr3+17591*y_nr2*y_nr3+5988*y_a3v*y_zt+27788*y_nr3*y_zt-10347*y_a3v*tau+22524*y_nr3*tau+355*y_a2v-y_a3v+11856*y_nr2-11908*y_nr3+172*y_zt-10617*tau-19889
+   prime:
+tau,
+y_zt-27723,
+y_nr2-12285,
+y_a2v-12285
+-- primary 3: dim 1 mult 5; prime mult 1
+y_nr3-32500,
+y_nr2*tau-30438*y_zt*tau-11558*tau^2-24570*tau,
+y_a2v*tau+27352*y_a3v*tau+5105*y_zt*tau+6403*tau^2+3419*y_a2v+6655*y_nr2-18724*y_zt+21020*tau-27352,
+y_zt^2-27333*y_a3v*tau-14248*y_zt*tau-10219*tau^2-27987*y_a2v+3551*y_nr2-16194*y_zt-3090*tau-27991,
+y_nr2*y_zt+1103,
+y_a2v*y_zt-14456*y_a3v*tau-11522*y_zt*tau+32583*tau^2-29530*y_a2v+23687*y_nr2-29775*y_zt+22381*tau-9891,
+y_nr2^2-14934*y_a3v*tau+26806*y_zt*tau+366*tau^2-18247*y_a2v+30863*y_nr2+13856*y_zt+18009*tau+28499,
+y_a2v*y_nr2-15345*y_a3v*tau+13358*y_zt*tau+21942*tau^2-6013*y_a2v+21196*y_nr2-7801*y_zt+29963*tau-28928,
+tau^3,
+y_zt*tau^2-27723*tau^2,
+y_a3v*tau^2-3419*y_a3v*tau-31951*y_zt*tau-29830*tau^2+24143*y_a2v-9022*y_nr2-30420*y_zt+27702*tau+3419,
+y_a3v*y_zt*tau-27370*y_a3v*tau+326*y_zt*tau+31893*tau^2-8146*y_a2v-32193*y_nr2-30128*y_zt+11904*tau+6128,
+y_a3v^2*tau+31702*y_a2v^2-8190*y_a2v*y_a3v+6480*y_a3v*y_nr2+5988*y_a3v*y_zt-10720*y_a3v*tau+24125*y_zt*tau-29834*tau^2-6655*y_a2v-y_a3v-15600*y_nr2-18568*y_zt+23147*tau+3461,
+y_a2v^3+28666*y_a2v^2+9021*y_a3v*tau+9903*y_zt*tau-21143*tau^2-26258*y_a2v+11348*y_nr2+28444*y_zt+24359*tau+4112
+   prime:
+tau,
+y_zt-27723,
+y_nr3-32500,
+y_nr2-12285,
+y_a2v-12285
+
+t0 = 31962, weights [2, 3, 1, 1, 1, -1], chart s1v; 24 rows
+reduced dp basis of I:
+y_nr2*tau+22777*y_zt*tau+24225*tau^2-24570*tau,
+y_nr2*y_zt-5018,
+y_a2v*y_zt-15529*y_zt^2-18015*y_a2v*tau+31816*y_a3v*tau+13843*y_nr3*tau+28557*y_zt*tau+8854*tau^2-12941*y_a2v+18050*y_nr2+3598*y_zt+6999*tau+13514,
+y_nr2^2-10209*y_zt^2+20166*y_a2v*tau+19596*y_a3v*tau+18785*y_nr3*tau+12399*y_zt*tau-29102*tau^2-30311*y_a2v+25485*y_nr2+23641*y_zt+19487*tau+16231,
+y_a2v*y_nr2-15762*y_zt^2+22662*y_a2v*tau-22394*y_a3v*tau+24756*y_nr3*tau-30288*y_zt*tau+7451*tau^2+1296*y_a2v+20773*y_nr2-19157*y_zt+22453*tau+13911,
+tau^3,
+y_zt*tau^2-16918*tau^2,
+y_nr3*tau^2-12883*tau^2,
+y_a3v*tau^2-8190*y_a2v*tau-18705*y_zt*tau-15488*tau^2+24175*tau,
+y_a2v*tau^2-12285*tau^2,
+y_zt^2*tau+31685*y_zt*tau+32066*tau^2+22996*tau,
+y_nr3*y_zt*tau+12425*y_zt^2+32442*y_a2v*tau+29872*y_a3v*tau+13657*y_nr3*tau+27365*y_zt*tau-24826*tau^2+3734*y_a2v-10495*y_nr2+19278*y_zt-7685*tau+8372,
+y_a3v*y_zt*tau+19020*y_zt^2-22712*y_a2v*tau-27149*y_a3v*tau+6687*y_nr3*tau-3161*y_zt*tau+6439*tau^2-9469*y_a2v-10354*y_nr2+13098*y_zt+29677*tau+18332,
+y_a2v*y_nr3*tau-12417*y_zt^2+26065*y_a2v*tau+6897*y_a3v*tau+30327*y_nr3*tau+20400*y_zt*tau+12539*tau^2-7328*y_a2v+1049*y_nr2+1332*y_zt-29462*tau+24560,
+y_a2v*y_a3v*tau-8190*y_a2v^2+14883*y_zt^2-2471*y_a2v*tau-20963*y_a3v*tau-26659*y_nr3*tau+32544*y_zt*tau-30427*tau^2-4156*y_a2v+26165*y_nr2+20880*y_zt-15198*tau-19727,
+y_a2v^2*tau-24570*y_a2v*tau-6350*tau^2+26362*tau,
+y_zt^3+8904*y_zt^2+29391*y_a2v*tau+4660*y_a3v*tau-29263*y_nr3*tau-14826*y_zt*tau-18767*tau^2-32178*y_a2v+28535*y_nr2+2873*y_zt-27772*tau+28691,
+y_a3v*y_zt^2-25208*y_nr3*y_zt^2-3594*y_a3v^2*tau-21939*y_a3v*y_nr3*tau-9772*y_nr3^2*tau-3163*y_a2v^2+15931*y_a2v*y_a3v-17561*y_a3v*y_nr2-25385*y_a2v*y_nr3-23592*y_nr2*y_nr3-13804*y_a3v*y_zt-328*y_nr3*y_zt+16394*y_zt^2-22012*y_a2v*tau-12543*y_a3v*tau-20749*y_nr3*tau+7886*y_zt*tau+28297*tau^2-23843*y_a2v-28644*y_a3v+2319*y_nr2+1802*y_nr3-6031*y_zt+28654*tau-17972,
+y_a2v^2*y_nr3-31668*y_nr3*y_zt^2+21329*y_a3v*y_nr3*tau+1068*y_nr3^2*tau-12883*y_a2v^2-30094*y_a2v*y_nr3-7459*y_nr2*y_nr3-11252*y_nr3*y_zt+29313*y_zt^2-7624*y_a2v*tau+3671*y_a3v*tau+24480*y_nr3*tau-24739*y_zt*tau+9207*tau^2+12008*y_a2v+21545*y_nr2-26874*y_nr3+358*y_zt-22570*tau-10103,
+y_a2v^3+28666*y_a2v^2-17531*y_zt^2-9241*y_a2v*tau+26336*y_a3v*tau-4980*y_nr3*tau+2091*y_zt*tau+9185*tau^2+16857*y_a2v-24655*y_nr2+2857*y_zt+15327*tau-7603
+-- primary 1: dim 2 mult 1; prime mult 1
+tau,
+y_zt+18458,
+y_nr2-376,
+y_a2v-26559
+   prime:
+tau,
+y_zt+18458,
+y_nr2-376,
+y_a2v-26559
+-- primary 2: dim 2 mult 4; prime mult 1
+tau^2,
+y_nr2*tau+22777*y_zt*tau-24570*tau,
+y_a2v*tau-18598*y_zt*tau-3163*tau,
+y_zt^2+21011*y_a3v*tau+7720*y_nr3*tau-22994*y_zt*tau-21944*y_a2v+20501*y_nr2-1002*y_zt-3038*tau-4514,
+y_nr2*y_zt-5018,
+y_a2v*y_zt+17055*y_a3v*tau-5707*y_nr3*tau+10084*y_zt*tau-6596*y_a2v+11540*y_nr2-27983*y_zt+26842*tau+23078,
+y_nr2^2+5141*y_a3v*tau+10502*y_nr3*tau-32061*y_zt*tau+25213*y_a2v-19401*y_nr2+15499*y_zt+29103*tau-5932,
+y_a2v*y_nr2+9854*y_a3v*tau-30622*y_nr3*tau-28261*y_zt*tau+5327*y_a2v+7963*y_nr2-22120*y_zt-32241*tau+20049,
+y_a2v^2+31922*y_a3v*tau+19177*y_nr3*tau-24537*y_zt*tau+28561*y_a2v-29380*y_nr2-30424*y_zt+29613*tau-9404,
+y_nr3*y_zt*tau+3861*y_a3v*tau+15401*y_nr3*tau+29682*y_zt*tau+25053*y_a2v+10228*y_nr2+20138*y_zt+7529*tau+8846,
+y_a3v*y_zt*tau+21731*y_a3v*tau+4848*y_nr3*tau+6155*y_zt*tau-3359*y_a2v-23903*y_nr2+4527*y_zt-4125*tau-23419,
+y_a3v^2*tau+202*y_a3v*y_nr3*tau+28661*y_nr3^2*tau-8190*y_a2v*y_a3v+15055*y_a3v*y_nr2-19277*y_a2v*y_nr3+31180*y_nr2*y_nr3+17637*y_a3v*y_zt-12525*y_nr3*y_zt-21546*y_a3v*tau+27281*y_nr3*tau-8822*y_a2v-11130*y_a3v+17466*y_nr2+17553*y_nr3-13458*y_zt-3242*tau+14970
+   prime:
+tau,
+y_zt-16918,
+y_nr2-12285,
+y_a2v-12285
+-- primary 3: dim 1 mult 5; prime mult 1
+y_nr3-12883,
+y_nr2*tau+22777*y_zt*tau+24225*tau^2-24570*tau,
+y_a2v*tau+23617*y_a3v*tau+2827*y_zt*tau+20984*tau^2-5238*y_a2v-28532*y_nr2+16032*y_zt+7835*tau+13042,
+y_zt^2+8879*y_a3v*tau+22105*y_zt*tau-6678*tau^2+9300*y_a2v-19732*y_nr2+18500*y_zt+32166*tau-14135,
+y_nr2*y_zt-5018,
+y_a2v*y_zt+24504*y_a3v*tau-14350*y_zt*tau-3475*tau^2-13855*y_a2v-15717*y_nr2-19575*y_zt-12793*tau-227,
+y_nr2^2-4030*y_a3v*tau+22008*y_zt*tau-26169*tau^2-16884*y_a2v+29462*y_nr2-27600*y_zt+19552*tau-14420,
+y_a2v*y_nr2+8143*y_a3v*tau+27629*y_zt*tau-12449*tau^2-3077*y_a2v-1389*y_nr2+6154*y_zt+1907*tau-3132,
+tau^3,
+y_zt*tau^2-16918*tau^2,
+y_a3v*tau^2+5238*y_a3v*tau+5512*y_zt*tau-18111*tau^2+17035*y_a2v-29194*y_nr2-2004*y_zt-17755*tau+14750,
+y_a3v*y_zt*tau-23714*y_a3v*tau+4240*y_zt*tau+31155*tau^2+31911*y_a2v-28096*y_nr2+9455*y_zt-16076*tau+22832,
+y_a3v^2*tau+30368*y_a2v^2-8190*y_a2v*y_a3v+15055*y_a3v*y_nr2+17637*y_a3v*y_zt-11005*y_a3v*tau-28282*y_zt*tau+20170*tau^2-6618*y_a2v-11130*y_a3v-5167*y_nr2-15286*y_zt+31946*tau+14359,
+y_a2v^3+28666*y_a2v^2+435*y_a3v*tau+15080*y_zt*tau-5822*tau^2-10951*y_a2v-3175*y_nr2+6138*y_zt-31525*tau+20137
+   prime:
+tau,
+y_zt-16918,
+y_nr3-12883,
+y_nr2-12285,
+y_a2v-12285
+
