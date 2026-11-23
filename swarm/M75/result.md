@@ -1,4 +1,4 @@
-Last updated 2026-11-23 02:57 by M75 (Claude Fable 5.2)
+Last updated 2026-11-23 03:33 by M75 (Claude Fable 5.2)
 
 # M75 result: where stage-11 failures can reach s0 = 0 through the symmetric family (I43 after X41)
 
@@ -19,13 +19,14 @@ not excluded).
 | chart, pointwise criterion | rank N(b) = 24 at b = (r, z, A2) implies no kernel at any (a3, .., a8) over b | exact (proof, Prop. 1); holds at 200 random b, also on the two cylinders common to my eliminations (mod 65521) | `theorem.md` Prop. 1; `rho.py` |
 | chart, five rational points | at (h0, g0) = (3,5), (1,6), (-2,7), (2,10), (5,-3): injective at every background | **exact over Q** (Singular std on the three charts of U, 0.1-0.3 s each; negative control: stage <= 8 is not unit) | `runs/iiscaled_Q_points.txt` |
 | chart, linear criterion at points | at (r, z) = (6,1), (5,4), (-3,2): Prop. 1 holds at every A2 | exact over Q (Singular std on the linearised system, second engine); on the whole line r = 6: [1] mod 65521 (msolve, 11.4 s) | `runs/maclin_Q_points.txt`, NOTES |
-| chart, kernel vectors (0, 0, v_nr3) | none, over every (r, z) of the chart | **exact over Q** (Singular std, 0.9 s) | `runs/iiscaled_Q_charts.txt` |
+| chart, kernel vectors (0, 0, v_nr3) | none, over every (r, z) of the chart | **exact over Q** (Singular std, 0.9 s); the chart (0, 1, *) over Q: UNFINISHED at a 1200 s cap | `runs/iiscaled_Q_charts.txt` |
 | chart, kernel vectors with v_s1 = 0 | none, over every (r, z) of the chart | CLAIM: [1] with (r, z) unknown mod 65521, 65519, 251 (stage <= 10 rows) | `runs/iiscaled_charts23.txt` |
-| chart, kernel vectors with v_s1 != 0 | lie over 28 explicit surfaces phi_k(r, z, A2) = 0 (exact); on 17 of them (all of degree <= 9) none | exact split; leaves [1] mod 65521 (one prime) | `leaves.py`, `runs/leaves_p65521_L10_321_s0.txt` |
-| chart, the other 11 surfaces (degree 23-38) | not decided | UNFINISHED: msolve hit my 150 s cap per leaf (0.5 GB); needs a longer cap | same file |
+| chart, kernel vectors with v_s1 != 0 | lie over 28 explicit surfaces phi_k(r, z, A2) = 0 (exact); on 17 of them (all of degree <= 9) none | exact split; the 17 leaves are [1] mod 65521 and mod 65519 (CLAIM) | `leaves.py`, `runs/leaves_p65521_L10_321_s0.txt`, `runs/leaves_p65519_L10_321_s0.txt` |
+| chart, the other 11 surfaces (degree 23-38) | not decided | UNFINISHED: msolve hit my 150 s cap per leaf (0.5 GB); the first of them (degree 23) also a 1250 s cap (1.5 GB, two threads under load) | same file; `runs/leaf18_p65521_long.txt` |
 | chart, lines | no kernel over any chart point (r, z) of the closure of F_251 with r in F_251 or z in F_251 | CLAIM: all 246 lines r = r0 (z unknown) and all 250 lines z = z0 (r unknown) are [1], mod 251, with v_s1 = 1 | `linecensus.py`, `runs/linecensus_p251_r.txt`, `runs/linecensus_p251_z.txt` |
 | g0/h0 = -16, -8, 2, 8 | injective at every background over the whole punctured line | CLAIM: [1] with tau unknown, mod 65521 and 65519, two normalisations; from X41's line reductions | `guardii2.py`, `runs/guardii2_lines.txt` |
-| h0 = 0 | injective modulo the tail (-8 e_s7 + e_ni8) over the whole punctured line | CLAIM: same (the tail is the free column ni8 of X41's reduction) | same |
+| h0 = 0 | injective modulo the tail (-8 e_s7 + e_ni8) over the whole punctured line | CLAIM: same (the tail is the free column ni8 of X41's reduction). Kernel vectors with v_ni2 = 0: none, **exact over Q** (Singular std, 2.4 s); with v_ni2 != 0: Singular over Q UNFINISHED at a 1300 s cap | same; `runs/guardii2_Q.txt` |
+| five points, second engine | at (h0, g0) = (1,6), (3,5), (-2,7), (2,10), (5,-3): no kernel with v_s0 = 0 from e50's J (raw, 21 normals); the tail at (0, 5) is found | CLAIM (mod 65521; e50, independent of qexp and of X41's reduction) | `e50_ii.py`, `runs/e50_ii.txt` |
 | g0 = 0 | excluded by the standing hypothesis g0 != 0 | - | - |
 | stage 9 alone | the stage <= 9 block is NOT injective on the chart: on g0 = 6 h0 a kernel at 170 values of z (with multiplicity) | CLAIM (mod 65521, vdim) | `iiscaled.py 9 65521 1 120 r=6` (NOTES) |
 
@@ -50,28 +51,36 @@ How (the structure that makes it linear algebra; exact, `theorem.md`):
   row each, as c(r) A_top ell(U), ell(U) = (r+4) U1 - 2 (r - z + 48) U2, i.e.
   lambda(v) = (g0 + 4 h0) v_s1 - 2 (48 h0^2 + g0 h0 - 1) v_nr2 (`theorem.md` Sec. 3).
 
-Unfinished runs (local limits or my own caps; none is a result): whole-chart msolve on the 23 rows with a random
-normalisation (stopped by me at 18.7 min, 2.4 GB); the same split by lambda(v) != 0 (4.5 min, 1.06 GB); Singular
-module std for the U-linear consequences mod 65521 (100 s cap); raw-J line run on g0 = 6 h0 without X41's reduction
-(200 s cap, 2.5 GB); leaves 18-28 (150 s cap each); the linearised whole-chart system `maclin.py 11 65521 1`
-(1600 s cap; see NOTES for its outcome). An error of mine, fixed: `macred.py` divides rows by contents without
-recording them; its rows (and the `maclow.py` runs made from them) are not evidence; `macelim.py` records the
-contents.
+Unfinished runs (local limits or my own caps; none is a result), with what each would need:
+- whole-chart msolve on the 23 rows, random normalisation: stopped by me at 18.7 min, 2.4 GB; the same split by
+  lambda(v) != 0: stopped at 4.5 min, 1.06 GB; chart v_s1 = 1 at a 100 s cap. Need: unknown; the leaves replace them.
+- leaves 18-28 (degree 23-38): 150 s cap each; leaf 18 also 1250 s (1.5 GB). Need: Next steps 1.
+- the linearised whole-chart system `maclin.py 11 65521 1`: SIGSEGV at 2.7 GB after 488 s under the 3 GB limit; with
+  SW_MEM_GB=5 and a pair cap it reached 3.2 GB at my 2000 s cap (`runs/maclin_L11_p65521_m1_3GB.txt`, `_5GB.txt`).
+  Need: more time and 6 GB or the cluster.
+- Singular over Q: h0 = 0 chart v_ni2 = 1 (1300 s cap); chart U = (0, 1, *) on the whole chart (1200 s cap); lines
+  r = 6 (100 s caps). Singular module std for the U-linear consequences mod 65521 (100 s cap). Need: hours, or a
+  modular method with a certificate.
+- raw-J line run on g0 = 6 h0 without X41's reduction (`guardii.py`): 200 s cap, 2.5 GB. Not needed (the reduction
+  is refereed).
+An error of mine, fixed: `macred.py` divides rows by contents without recording them; it is marked display-only and
+the runs made from its rows were discarded; `macelim.py` records the contents.
 
 ## 2. Route 2: escape along L
 
 Outcome: a formulation, the stage-10 calibration, the stage-11 leading systems on a grid of weight vectors, and a
 negative finding: the leading systems of the face equations do not decide escape. No cone is decided as "escape
-exists"; one family of cones is excluded by an argument; one cone is cleared at leading order; the rest are open.
+exists"; the calibration cone is cleared at leading order at stage 11; two regimes are reduced to finite-background
+questions one and two stages lower (item 5); the rest are open.
 
 1. Reduction (argument, relative to route 1). Near a finite point of L where the v_s0 = 0 half is injective, every
    stage-11 solution has normal coordinates x' = s0 eta(y, s0) with eta analytic (implicit function theorem, the
    first step of X41's local lemma). So over a compact set of backgrounds xi = x'/s0 stays bounded, a limit at
    s0 -> 0 is a normalized resonance, and (h0, g0) is in Gamma11. Hence, off Gamma11 and where route 1 holds, a
-   family of stage-11 jets with s0 -> 0 and x' -> 0 must have a -> infinity: cones in which only normal coordinates
-   grow (a2, a3 bounded) carry no escape. On the chart a4..a7 and the high normals are polynomial in
-   x = (S, R2, R3, A, B) for the FACE system (X41's affine pivots), so for the face system escape means
-   x -> infinity with A or B -> infinity.
+   family of stage-11 jets with s0 -> 0 and x' -> 0 must have some background a_n -> infinity (n <= 7; a8 is the
+   product coordinate). On the chart a4..a7 and the high normals are polynomial in x = (S, R2, R3, A, B) for the FACE
+   system (X41's affine pivots), so for the face system escape means x -> infinity; in a cone where A and B stay
+   bounded some a_n with n >= 4 grows through its pivot row.
 2. What a leading system decides. Write the blown-up system G = J(y)(1, xi) + s0 N(y, xi, s0). For an arc with
    x ~ c lambda^w the leading forms in_w(f_i)(c) = 0 of the 44 face rows are necessary only while s0 N stays below
    the top terms of every f_i. Off Gamma11 the face system has no solution at all, so there is mu(y), polynomial in
@@ -91,7 +100,7 @@ exists"; one family of cones is excluded by an argument; one cone is cleared at 
 
    | classes | parameter locus of the solutions | note |
    |---|---|---|
-   | 17 with A, B bounded (weights 0 on A and B) | every (r, z) for 6 of them, curves or finite sets for 11 | excluded by item 1 |
+   | 17 with A, B bounded (weights 0 on A and B) | every (r, z) for 6 of them, curves or finite sets for 11 | a2, a3 bounded, so some a_n with n >= 4 grows (item 1): the regimes n >= 4 of item 5; open |
    | 12, among them (1,0,1,1,0), (1,0,1,1,2), (2,1,0,2,0), (2,2,0,1,2), (0,2,3,0,1) | every (r, z) | (1,0,1,1,*) is the direction of the constructed family: its leading system is R3 r = 2 (r-4) A, S + R3 = 2 A (and R2 = (r-4)/2 when B grows), the top parts of X41's relations (C); open |
    | 3: (1,0,0,1,0), (1,0,0,1,2), (1,0,0,1,3) | r = 4, i.e. g0 = 4 h0, the boundary of the elliptic face | the previous direction with R3 bounded; open |
    | 4: (2,2,0,0,1), (2,2,2,0,1), (2,2,3,0,2), (3,3,0,1,3) | 18 r^2 - 30 r - z + 16 = 0: the real ellipse 18 g0^2 - 30 g0 h0 + 16 h0^2 = 1, which meets the elliptic face | open |
@@ -123,9 +132,10 @@ exists"; one family of cones is excluded by an argument; one cone is cleared at 
      X41 saw ranks (15, 18, 19) there mod p);
    - n <= 5: no constraint from this argument: at stages <= 8 every background is a first-order resonance (X41's
      reduction leaves no residual row before stage 8 and one row at stage 8), so nothing excludes non-symmetric jets
-     near L there. These are the open regimes; in the face system they are the cones with A or B growing of item 4.
+     near L there. These are the open regimes: n = 2, 3 are the cones of item 4 with A or B growing, n = 4, 5 those
+     with A and B bounded.
    So escape along L at stage 11 is either a finite-background question one or two stages lower (I48 and its
-   stage-9 analogue) or it runs through a2, a3 (a4, a5 for the perturbed system).
+   stage-9 analogue) or its lowest growing background is one of a2, .., a5.
 
 ## 3. What failed and why
 
@@ -148,8 +158,10 @@ exists"; one family of cones is excluded by an argument; one cone is cleared at 
   the columns s0, s1, nr2, ni2 (`toplin.py`), and after X41's reduction it enters the v_s0 = 0 half through the single
   linear form lambda(v): a second layer of product structure below M64's identity. (heuristic) This suggests an
   identity for d_(a_n) F at stage n + 4 analogous to M64's at stage n + 3.
-- (argument) With route 1, stage-11 jets can approach L at s0 -> 0 only over Gamma11 or with a2 or a3 -> infinity;
-  and escape is governed by the nonlinear terms, not by the face system (Sec. 2.2).
+- (argument) With route 1, stage-11 jets can approach L at s0 -> 0 only over Gamma11 or with a background a_n -> infinity
+  (n <= 7), and then (Sec. 2.5) either through a stage-10 or stage-9 question at finite background (lowest growing
+  a7 or a6) or with a2, .., a5 lowest growing; escape is governed by the nonlinear terms, not by the face system
+  (Sec. 2.2).
 - (heuristic) If the stage-11 exceptional set of (i) had a surface component in (h0, g0, s0)-space meeting s0 = 0 in
   a curve, then over all but finitely many points of that curve the jets would have to be unbounded (bounded limits
   are symmetric by (ii) and then lie over Gamma11). So "no escape at s0 = 0" is close to "the stage-11 exceptional set
@@ -178,14 +190,15 @@ exists"; one family of cones is excluded by an argument; one cone is cleared at 
 
 ## 6. Next steps
 
-1. Finish the chart for all (h0, g0), mod p (CLAIM): the 11 remaining leaves of `leaves.py 65521 10 321 0` with a
-   cap of 1-2 h each and 2-3 GB (phi9 took 134 s; unknown for degree 23-38), or pair leaves from two eliminations
-   (curves instead of surfaces). Local, Opus pipeline lane, half a day; second prime afterwards.
+1. Finish the chart for all (h0, g0), mod p (CLAIM): the 11 remaining leaves of `leaves.py 65521 10 321 0`. Known
+   costs: phi9 134-341 s; phi23 not finished in 1250 s at 1.5 GB, so plan SW_TIMEOUT 10800 and SW_MEM_GB 6 per leaf,
+   one at a time (a day locally), or the cluster (11 jobs, 4 cores, 16 GB, 6 h each). Cheaper variant to try first:
+   pair leaves from two eliminations with disjoint large factors (the base becomes a curve). Second prime afterwards.
 2. Make it exact: (a) the five lines: the same linearisation over Q[tau, a2] from X41's line reductions, then
    resultants in one variable (an afternoon, local); (b) the chart: 24 x 24 minors of N by evaluation and
    interpolation in (r, z, A2), then gcds and resultants, or Singular std over Q on the leaves (cluster, 16 GB).
-3. A second engine for Prop. 1-2: N(b) from e50's J at sample points (as `swarm/X41/review/e50_fibre.py`), ranks
-   (24, 21); a referee replay of `generic_verify.py` (3 min).
+3. A second engine for Prop. 1-2: N(b) from e50's J at sample points, ranks (24, 21) (`e50_ii.py` checks the kernel
+   system itself at five points, not the linearised matrix); a referee replay of `generic_verify.py` (3 min).
 4. Route 2, Idea C: one lane, Fable for the formulation with an Opus assistant for the computation; first target
    the cone (1,0,1,1,0) over a generic (h0, g0) and over the ellipse; about 150 min for the leading order.
 5. I48 and its stage-9 analogue decide the regimes n = 7 and n = 6 of Sec. 2.5: the second-order ranks of
@@ -194,4 +207,4 @@ exists"; one family of cones is excluded by an argument; one cone is cleared at 
 
 ## 7. Pending
 
-No cluster requests. Background runs at this writing: see NOTES.md, last log entry.
+No cluster requests. No process of this lane is left running (NOTES.md, last log entry).

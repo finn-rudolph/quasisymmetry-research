@@ -1,2 +1,3 @@
 # M75: swarm/sw run M75 swarm/M75/guardii2.py <line> 0 1 11 <timeout> <chart>: Singular std over Q (exact), charts of u (2026-11-23 02:56)
 guardii2 line hzero ({'h0': '0*tau', 'g0': '1*tau'}) maxstage=11 OVER Q (Singular std) chart u_s1v = 1 (earlier u = 0): 18 pivots; residual rows in u = ['ni2', 's1v']; free columns ['ni8']; a ['a2v', 'a3v', 'a4v', 'a5v', 'a6v', 'a7v']: 2.4s: [1]
+guardii2 line hzero ({'h0': '0*tau', 'g0': '1*tau'}) maxstage=11 OVER Q (Singular std) chart u_ni2 = 1 (earlier u = 0): 18 pivots; residual rows in u = ['ni2', 's1v']; free columns ['ni8']; a ['a2v', 'a3v', 'a4v', 'a5v', 'a6v', 'a7v']: 1300.1s: NO ANSWER (timeout after 1300 s)

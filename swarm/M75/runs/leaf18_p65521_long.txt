@@ -1,1 +1,4 @@
 elimination perm=321 seed=0: last row is U1 = 0; 28 non-unit content factors
+leaf 18: phi deg 23, 942 terms in ['r', 'z', 'A2'] (25074811881792*r^23 - 85676967222144*r^22*z + 8668): 1250.1s, 1502624 kB: NO ANSWER timeout after 1250 s (killed)
+summary p=65521 rows of stage <= 10, perm=321 seed=0: 1 leaves, 0 [1], 0 not unit, 1 no answer
+[sw] 12 min since your last sync: update swarm/M75/NOTES.md, then run  swarm/sw sync M75 <TAG> "..."

@@ -1,4 +1,4 @@
-Last updated 2026-11-23 03:16 by M75 (Claude Fable 5.2)
+Last updated 2026-11-23 03:33 by M75 (Claude Fable 5.2)
 
 # M75 notes
 
@@ -15,7 +15,8 @@ and of the generic statement) are written. The lane stops at the time budget; th
 - Route 2 (escape). The leading systems of the face rows at infinity are degenerate in many cones and do not decide
   escape (result.md Sec. 2.4); the calibration cone is reproduced and is [1] at stage 11; a reduction by M64's product
   coordinate turns the regimes "a7 lowest growing" and "a6 lowest growing" into finite-background questions at
-  stages 10 (I48) and 9 (Sec. 2.5); the regimes through a2, a3 (a4, a5) are open and need the nonlinear terms.
+  stages 10 (I48) and 9 (Sec. 2.5); the regimes with a2, .., a5 lowest growing are open and need the nonlinear terms.
+  (Correction of an earlier draft: cones of the face system with A, B bounded are NOT excluded; there a4.. grow.)
 - Tools: `m75lib.py` (scaled rows, Singular runner), `mac.py` (linearised matrix N), `macelim.py` (elimination with
   recorded contents), `generic_verify.py`, `rho.py` (pointwise rank criterion), `leaves.py`, `linecensus.py`,
   `iiscaled.py` (kernel system; msolve or Singular over Q), `maclin.py` (linearised system), `guardii2.py` (the five
@@ -194,3 +195,16 @@ and of the generic statement) are written. The lane stops at the time budget; th
 - Route 2, reduction by M64's product coordinate (result.md Sec. 2.5): written as an argument.
 - Removed from the directory: regenerable outputs (macred_L*.json, macelim_*.json) and the scripts maclow.py,
   look.py, look4.py, tryseed.py; `macred.py` is marked display-only.
+
+## Log 03:33
+
+- Leaves at 65519: all 17 small leaves [1] (phi9: 341 s on a rerun with a 550 s cap; the first attempt hit a 300 s cap
+  under load).
+- Leaf 18 (phi23) with a 1250 s cap: unfinished at 1.5 GB (`runs/leaf18_p65521_long.txt`).
+- `maclin.py 11 65521 1` with SW_MEM_GB=5, M75_PAIRS=4000: unfinished at the 2000 s cap, 3.2 GB.
+- Singular over Q: h0 = 0 chart v_ni2 = 1 unfinished at 1300 s; chart U = (0, 1, *) whole chart unfinished at 1200 s
+  (`runs/guardii2_Q.txt`, `runs/iiscaled_Q_charts.txt`).
+- `maclin_ff.py 1` (the linearised system over the function field Q(r, z), Singular; a second engine for the generic
+  statement): 100 s cap unfinished; a 1100 s run is the last process of the lane (`runs/maclin_ff_m1.txt`).
+- Correction made in result.md Sec. 2: cones of the face system with A, B bounded are not excluded by route 1 (some
+  a_n with n >= 4 grows there); they are the regimes n = 4, 5 of the product-coordinate reduction.

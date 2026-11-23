@@ -15,3 +15,6 @@ leaf 13: phi deg 2, 5 terms in ['r', 'z', 'A2'] (3*r*z + 4*r - 4*z - 4*A2 - 4): 
 leaf 14: phi deg 2, 5 terms in ['r', 'z', 'A2'] (r*z - 2*r + 4*z - 2*A2 + 6): 15.0s, 103404 kB: [1]
 leaf 15: phi deg 2, 6 terms in ['r', 'z', 'A2'] (12*r^2 - 59*r*z - 40*r + 36*z + 36*A2 + 12): 18.6s, 102764 kB: [1]
 leaf 16: phi deg 3, 4 terms in ['r'] (41*r^3 - 348*r^2 + 688*r - 2304): 6.6s, 99824 kB: [1]
+leaf 17: phi deg 9, 96 terms in ['r', 'z', 'A2'] (5844594*r^9 - 6830221*r^8*z + 386920*r^7*z^2 + 132): 300.1s, 671480 kB: NO ANSWER timeout after 300 s (killed)
+summary p=65519 rows of stage <= 10, perm=321 seed=0: 17 leaves, 16 [1], 0 not unit, 1 no answer
+leaf 17: phi deg 9, 96 terms in ['r', 'z', 'A2'] (5844594*r^9 - 6830221*r^8*z + 386920*r^7*z^2 + 132): 341.2s, 771096 kB: [1]

@@ -1,0 +1,2 @@
+maclin Lmax=11 p=65521 U1=1 fix={}: 51 rows, 29 monomial unknowns + ['A2', 'z', 'r'] + w: 2000.3s, maxrss 3231780 kB: NO ANSWER timeout after 2000 s (killed)
+[sw] 16 min since your last sync: update swarm/M75/NOTES.md, then run  swarm/sw sync M75 <TAG> "..."
