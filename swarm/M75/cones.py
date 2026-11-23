@@ -1,5 +1,5 @@
 # Last updated 2026-11-23 02:15 by M75 (Claude Fable 5.2)
-"""M75 route 2: scan of weight vectors w in {0..K}^5 \ {0} (primitive) on (S, R2, R3, A, B) for the normalized
+"""M75 route 2: scan of weight vectors w in {0..K}^5 minus 0 (primitive) on (S, R2, R3, A, B) for the normalized
 resonance rows of stage L (X41's scaled affine model). Weight vectors with the same initial forms on every row are one
 class; for each class the leading system (initial forms = 0, positive-weight coordinates in the torus, weight-0
 coordinates free, chart guard, r and z unknown) is given to msolve mod p; a class that is not [1] is reported with its

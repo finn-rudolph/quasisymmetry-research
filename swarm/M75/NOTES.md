@@ -1,8 +1,12 @@
-Last updated 2026-11-23 02:03 by M75 (Claude Fable 5.2)
+Last updated 2026-11-23 02:19 by M75 (Claude Fable 5.2)
 
 # M75 notes
 
-Status (02:03): route 1 under way (whole-chart msolve run at stage 10 in the background); route 2 not started.
+Status (02:19): route 1: the five excluded lines are [1] mod two primes (from X41's line reductions); the chart D != 0
+is [1] on lines, the whole-chart run is heavy (first attempt running, split by the top background prepared). Route 2:
+calibration reproduced; stage-11 generator-level cone scan run on a small grid; formulation in progress.
+
+Status, old (02:03): route 1 under way (whole-chart msolve run at stage 10 in the background); route 2 not started.
 Budget ends 04:27.
 
 ## Setup
@@ -35,3 +39,30 @@ Budget ends 04:27.
 - Route 2: on the chart the eliminated variables (a4..a7 and the high normals) are polynomial in (S, R2, R3, A, B)
   with chart-unit denominators, so for the face system "escape" = (S, R2, R3, A, B) -> infinity. Calibration cone:
   B -> infinity alone (X41's a3-pole on g0 = -6 h0).
+
+## Log 02:19
+
+- Route 1, excluded lines (CLAIM, mod 65521 and 65519, tau symbolic, two normalisations): `guardii2.py` on X41's line
+  reductions `swarm/X41/runs/guard11_<line>.json.gz` with the s0 column dropped: [1] on g0 = -16 h0, -8 h0, 2 h0, 8 h0
+  (0.7-1.6 s each) and on h0 = 0 modulo the tail (0.1 s; the free column ni8 is the tail) (`runs/guardii2_lines.txt`).
+  Footing: X41's line reductions (pivots = rational multiples of powers of tau; read by the referee in logic only).
+  A direct run on the raw J (`guardii.py`, line g0 = 6 h0, stage 10, a positive control) was stopped by my own 200 s
+  timeout at 2.5 GB: unfinished, no result; the raw 87 x 21 system is too heavy for msolve without the reduction.
+- Route 1, chart, whole (r, z) at once, stage <= 10, random normalisation (`iiscaled.py 10 65521 1`): started 02:01,
+  1400 s timeout. Charts U1 = 0 (chart=2, chart=3): [1] in 6.8 s and 0.0 s. Chart U1 = 1: unfinished at my 100 s cap.
+- **Structure found (exact, checked by exact division in `iisplit.py`)**: the top background enters the U-columns of
+  the reduced system only through one linear form: at stage 10, A6 occurs in one row (D[3,0,3]) as
+  c r^3 A6 ell(U), and at stage 9, A5 occurs in one row (D[0,0,5]) as c r^2 A5 ell(U), with the same
+  ell(U) = -(r+4) U1 + 2 (r - z + 48) U2, i.e. in original variables
+  lambda(v) = -(g0 + 4 h0) v_s1 + 2 (48 h0^2 + g0 h0 - 1) v_nr2.
+  So the kernel locus splits: (a) lambda(v) != 0: the rows without the top background (which is then determined);
+  (b) lambda(v) = 0. This removes one variable (`iisplit.py`). On r = 6: case a [1] in 0.1 s.
+- Route 2 calibration (CLAIM, mod 65521): `conesys.py 10 65521 0 0 0 0 1`: the leading system of the 17 stage-10 rows
+  for B = a3/h0^5 -> infinity alone (leading B-coefficients = 0, S, R2, R3, A finite) has solutions exactly over
+  r = -6 on the chart: X41's a3-pole on g0 = -6 h0 is seen. Same cone at stage 11 (42 distinct leading forms): [1]:
+  the a3-escape does not survive the stage-11 rows at leading order.
+- Route 2 scan (`cones.py L p K`: all primitive weight vectors in {0..K}^5 on (S, R2, R3, A, B), grouped by initial
+  forms; K = 2: 211 vectors): stage 10: 74 classes, 51 [1], 22 with solutions, 1 unfinished (30 s cap); stage 11: 80
+  classes, 58 [1], 21 with solutions, 1 unfinished. At both stages several classes have solutions over EVERY (r, z)
+  (empty elimination ideal): the generator-level leading systems are degenerate (K47/K53 situation), so they do not
+  decide escape. Files `runs/cones_L10_p65521_K2.txt`, `runs/cones_L11_p65521_K2.txt`.
