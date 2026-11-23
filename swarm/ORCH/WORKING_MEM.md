@@ -1,4 +1,4 @@
-Last updated 2026-11-23 11:25 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-23 12:12 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -64,8 +64,10 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
   findings and the panel filter's Hensel checks need the short referee for checks without a lane (batch them).
 - **M79** (I44: D_h of E_T's component through M65's real jet over h = 1, numerical monodromy): check done (09:41,
   committed 422291d; >= 45 fibre points, no size yet). The user (09:45): launch with the cluster early, HC.jl as second
-  engine. LAUNCHED 09:50 (Opus max, cores 8-11, budget to 12:20; checkpoint by SendMessage if no result.md). M79/ORBIT RUNNING (30203976-79, 4 h);
-  copy interim outputs into swarm/M79/scratch/cl/bfs_s<seed>/ at 11:15 and 11:55 (its ASK). The user declined for now: the edges-of-Z lane, moving P31 to mit_normal.
+  engine. LAUNCHED 09:50 (Opus max, cores 8-11, budget to 12:20; checkpoint by SendMessage if no result.md). ENDED 12:06: D_h >= 183889 (numerical),
+  estimate 2.3e5-2.5e5; route 1 priced out. Referee RUNNING (Opus xhigh, cores 8-11, from 12:10). M79/ORBIT
+  (30203976-79) still running: when they END (not before: a copy during a write gave zero rows), copy bfs_s<seed>/ into
+  swarm/M79/scratch/cl/, run `swarm/M79/final.sh` and `verify_all.py`. Ask the user: cancel P31 (M79 recommends). The user declined for now: the edges-of-Z lane, moving P31 to mit_normal.
 - **Idea panel on (i)** (`rounds/R10/panel/`): dossier (64f252e); answers of Astra (073a490: certified real atlas of
   E_T with obstruction zeros; elliptic Positivstellensatz) and Opus (9a8dc75: one plane section of E_T, lifted along h
   by Newton, decides every plane mod p; certified real arcs of E_T; (R) one stage up as an identity). **Fable**: answer PARTIAL,
