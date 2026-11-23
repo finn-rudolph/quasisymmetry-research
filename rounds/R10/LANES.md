@@ -1,4 +1,4 @@
-Last updated 2026-11-23 01:12 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-23 01:57 by the orchestrator (Claude Opus 5.5)
 
 # Round 10: lanes
 
@@ -43,11 +43,12 @@ As in `rounds/R9/LANES.md` D; current list: `swarm/sw facts render --index --ope
 
 ## Lanes
 
-Next free IDs: M74 (Claude), X42 (Codex).
+Next free IDs: M76 (Claude), X42 (Codex).
 
 | ID | Question | Model, cores | Started | State |
 |---|---|---|---|---|
 | M61 | (round 9) B2: (ii-a) first target, chart AN on the whole (h0, g0)-plane mod p by weighted F4 (I12); g0 = 6 at two primes; one cluster request (`swarm/M61/MISSION.md`; row in `rounds/R9/LANES.md`) | Opus max, cores 0-3 | 21 Nov 09:26 | paused since 21 Nov 14:55 until M61/IIA10W answers (NOTES.md RESUME HERE) |
 | M70 | I34: E_T as the container of (i)'s failure set: the exact odd core (rank C <= 26, N), E_T on a line then a plane mod p (gate; one cluster request if the line works locally and the plane does not fit in 6 GB), what this says about Z (`swarm/M70/MISSION.md`) | Opus max, cores 4-7 | 22 Nov 12:44 | ended 14:03; refereed (`REVIEW.md`): rank C <= 26, odd core N, even core EC9, the container lemma dd5bb762 ACCEPTED (exact); E_T components of degree >= 126 mod 43, 53; cluster outcomes pending a check |
 | M71 | Trust base of Theorem 1: M25's line system read to proof level where Theorem 1 uses it (Lemma 1, the harmonic expansion, Lemma 3, the (L13) polynomials symbolically in a second engine), Fact E in full; verdict table per step and the split of 7a77245e (`swarm/M71/MISSION.md`) | Opus max, cores 8-11 | 22 Nov 13:31 | ended 14:15; refereed (`REVIEW.md`): every M25 step Theorem 1 uses proved (0daabb1d), Fact E proved in full; Theorem 1 and A0s ACCEPTED as implications |
-| X41 | I3, re-aimed: the exact first-order local theorem near the symmetric family at stage 11 (Sigma_11, Gamma_11 finite?), the nine stage-10 resonant backgrounds at higher order; exploration (`swarm/X41/MISSION.md`) | Astra ultra, cores 12-15 | 22 Nov 15:13 | resumed 16:21; wrap-up asked by the user 11-23 00:00; ended 01:07 (`result.md`): Gamma11 finite for all g != 0, constructed component 1612 pairs (68 real, 38 elliptic); referee running |
+| X41 | I3, re-aimed: the exact first-order local theorem near the symmetric family at stage 11 (Sigma_11, Gamma_11 finite?), the nine stage-10 resonant backgrounds at higher order; exploration (`swarm/X41/MISSION.md`) | Astra ultra, cores 12-15 | 22 Nov 15:13 | resumed 16:21; wrap-up asked by the user 11-23 00:00; ended 01:07; refereed (`REVIEW.md`): foundation ACCEPTED, Gamma11 finite and the 1612-pair orbit accepted in outline |
+| M75 | I43 re-aimed after X41: where stage-11 failures can reach s0 = 0 through the symmetric family: the v_s0 = 0 half of J11 exactly; escape along L as the background goes to infinity (`swarm/M75/MISSION.md`) | Fable, cores 12-15 | 23 Nov 01:57 | running; budget 150 min (checkpoint 04:27) |
