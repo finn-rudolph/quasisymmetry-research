@@ -1,0 +1,525 @@
+cluster_out.py copy of job 30203978 (request M79/ORBIT), 11-23 17:33 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30203978|M79o13|mit_preemptable|COMPLETED|0:0|03:22:36|04:00:00|2026-11-23T10:11:52|2026-11-23T13:34:28|0|node4405|64|64G||~/orcd/scratch/orch/mhd|~
+30203978.batch|batch||COMPLETED|0:0|03:22:36||2026-11-23T10:11:52|2026-11-23T13:34:28||node4405|64||2791328K||
+30203978.extern|extern||COMPLETED|0:0|03:22:36||2026-11-23T10:11:52|2026-11-23T13:34:28||node4405|64||||
+
+== Slurm log s13.30203978.log (68894 bytes, found via sacct StdOut); path ~
+host node4405 job 30203978 start 2026-11-23T10:11:54-05:00: bash swarm/M79/cluster/bfs_node.sh 13 62 200 ~ 0.5 6.0
+bfs_node: seed 13 workers 62 minutes 200 r in [0.5, 6.0]; restart count 0; Mon Nov 23 10:11:54 EST 2026
+16 primes built (41s)
+Q-model: 28 even conditions (14443 terms), 521 odd entries (34306 terms), extras ['u0_101', 'u0_110', 'u1_002', 'u1_011', 'u1_020', 'u1_200', 'u2_020', 'u2_200']; largest coefficient 6 digits; primes in denominators [2, 3, 5]; check prime 67108661 passed; 44s
+canonical sha256 of the Q-model: 88ab5152bf3c220a86180645d66bbb375395a7b6a949ec60c1809645600eafc1
+odd matrix: 28 rows x 32 columns, 34306 terms; row scales (lcm of denominators) [1, 2, 4, 8, 16, 24, 32, 48, 96, 192, 384, 1920]
+  pivot  1: row  0 col o3_1  4 * h^0 g^0 s^0; monomial contents removed (h,g,s exps): [(0, 0, 0)]; largest remaining row 3638 terms (0s)
+  pivot  2: row  1 col o4_1  -4 * h^0 g^0 s^0; monomial contents removed (h,g,s exps): [(0, 0, 0)]; largest remaining row 4797 terms (0s)
+  pivot  3: row  5 col o4_3  48 * h^1 g^0 s^0; monomial contents removed (h,g,s exps): [(0, 0, 0)]; largest remaining row 8151 terms (0s)
+  pivot  4: row  4 col o4_0  384 * h^1 g^0 s^1; monomial contents removed (h,g,s exps): [(1, 0, 0)]; largest remaining row 13778 terms (1s)
+  pivot  5: row  3 col o5_1  -96 * h^1 g^0 s^1; monomial contents removed (h,g,s exps): [(1, 0, 1)]; largest remaining row 18543 terms (1s)
+  pivot  6: row  2 col o5_2  24 * h^1 g^0 s^1; monomial contents removed (h,g,s exps): [(1, 0, 1)]; largest remaining row 18530 terms (2s)
+  pivot  7: row  9 col o5_4  384 * h^2 g^0 s^1; monomial contents removed (h,g,s exps): [(1, 0, 1)]; largest remaining row 24253 terms (2s)
+  pivot  8: row  8 col o5_0  -3072 * h^2 g^0 s^2; monomial contents removed (h,g,s exps): [(2, 0, 1), (2, 0, 2), (3, 0, 2)]; largest remaining row 35989 terms (3s)
+  pivot  9: row  6 col o6_1  1536 * h^2 g^0 s^2; monomial contents removed (h,g,s exps): [(2, 0, 2)]; largest remaining row 40328 terms (4s)
+  pivot 10: row 13 col o6_4  -61440 * h^3 g^0 s^2; monomial contents removed (h,g,s exps): [(2, 0, 2)]; largest remaining row 50890 terms (5s)
+  pivot 11: row  7 col o6_2  -1536 * h^3 g^0 s^2; monomial contents removed (h,g,s exps): [(3, 0, 2), (4, 0, 2), (4, 0, 3)]; largest remaining row 50856 terms (6s)
+  pivot 12: row 17 col o5_3  1536 * h^3 g^0 s^1; monomial contents removed (h,g,s exps): [(2, 0, 1), (3, 0, 1)]; largest remaining row 83632 terms (9s)
+  pivot 13: row 15 col o6_0  1474560 * h^4 g^0 s^3; monomial contents removed (h,g,s exps): [(4, 0, 2), (4, 0, 3), (5, 0, 3)]; largest remaining row 107812 terms (11s)
+  pivot 14: row 11 col o7_3  18432 * h^4 g^0 s^3; monomial contents removed (h,g,s exps): [(4, 0, 3)]; largest remaining row 119481 terms (13s)
+  pivot 15: row 26 col o6_3  -491520 * h^5 g^0 s^2; monomial contents removed (h,g,s exps): [(4, 0, 2)]; largest remaining row 135838 terms (16s)
+  pivot 16: row 25 col o7_5  -1966080 * h^6 g^0 s^3; monomial contents removed (h,g,s exps): [(5, 0, 3)]; largest remaining row 155038 terms (19s)
+  pivot 17: row 14 col o7_1  -2949120 * h^6 g^0 s^3; monomial contents removed (h,g,s exps): [(6, 0, 3)]; largest remaining row 155351 terms (21s)
+  pivot 18: row 10 col o7_2  245760 * h^6 g^0 s^3; monomial contents removed (h,g,s exps): [(6, 0, 3), (8, 0, 4)]; largest remaining row 155339 terms (22s)
+  pivot 19: row 24 col o7_0  -23592960 * h^6 g^0 s^4; monomial contents removed (h,g,s exps): [(6, 0, 3), (7, 0, 4)]; largest remaining row 174319 terms (25s)
+  pivot 20: row 23 col o8_3  3932160 * h^6 g^0 s^4; monomial contents removed (h,g,s exps): [(6, 0, 4)]; largest remaining row 174242 terms (25s)
+  pivot 21: row 20 col o8_2  1179648 * h^6 g^0 s^4; monomial contents removed (h,g,s exps): [(6, 0, 4)]; largest remaining row 174390 terms (26s)
+  pivot 22: row 19 col o8_1  11796480 * h^6 g^0 s^4; monomial contents removed (h,g,s exps): []; largest remaining row 74049 terms (26s)
+pivots: 22; rows without pivot (stage): [(12, 8), (16, 8), (18, 8), (21, 9), (22, 9), (27, 9)]; C columns without pivot: ['o3_0', 'o3_2', 'o3_3', 'o4_2', 'o7_4', 'o8_0', 'o8_4', 'o8_5']; of these identically zero on those rows: ['o7_4', 'o8_0', 'o8_4', 'o8_5']
+odd core N: rows [12, 16, 18, 21, 22, 27], columns ['o3_0', 'o3_2', 'o3_3', 'o4_2', 'Pp', 'q11']
+  row 12 (stage 8): 1194/12/13/27b  1648/12/14/28b  2848/13/14/30b  154/10/9/25b  4329/14/18/31b  4693/14/18/31b
+  row 16 (stage 8): 387/9/10/21b  532/9/12/22b  960/10/12/24b  41/7/5/19b  1553/11/14/25b  1603/11/17/25b
+  row 18 (stage 8): 74/6/7/13b  96/6/7/14b  226/7/12/16b  5/4/1/11b  391/8/12/17b  384/8/14/17b
+  row 21 (stage 9): 6580/17/19/41b  8644/17/20/41b  14082/18/20/44b  1562/15/14/39b  20650/19/24/45b  22531/19/24/45b
+  row 22 (stage 9): 2756/14/15/35b  3649/14/17/36b  6071/15/18/39b  537/12/12/33b  9157/16/20/40b  9850/16/23/39b
+  row 27 (stage 9): 1437/13/13/29b  1898/13/14/30b  3295/14/17/32b  196/11/9/27b  5088/15/18/33b  5463/15/20/33b
+jet variables in N: ['e3_0', 'e3_1', 'e3_2', 'e3_3', 'e4_0', 'e4_1', 'e4_2', 'e4_3', 'e4_4', 'e5_0', 'e5_1', 'e5_2', 'e5_3', 'e5_4', 'e6_0', 'e6_1', 'e6_2', 'e6_3', 'e6_4', 'e6_5', 'e7_2', 'e7_3', 'e7_4', 'e7_5']
+free coordinates (K45) in N before any even substitution: ['e7_4']
+total 30.1s
+even conditions: 28, terms 14443, max degree 8
+   1: e4_1  pivot 3 h^0 g^0 s^0 (equation 18 terms); monomial contents removed []; 27 equations left, max 1578 terms (0.2s)
+   2: e5_2  pivot -4 h^0 g^0 s^0 (equation 98 terms); monomial contents removed []; 26 equations left, max 2286 terms (0.4s)
+   3: e6_1  pivot -120 h^0 g^0 s^0 (equation 296 terms); monomial contents removed []; 25 equations left, max 2345 terms (0.7s)
+   4: e6_3  pivot 24 h^0 g^0 s^0 (equation 356 terms); monomial contents removed []; 24 equations left, max 2425 terms (0.9s)
+   5: e7_3  pivot -96 h^0 g^0 s^0 (equation 1004 terms); monomial contents removed []; 23 equations left, max 2924 terms (1.2s)
+   6: e7_2  pivot 192 h^0 g^0 s^0 (equation 1100 terms); monomial contents removed []; 22 equations left, max 2916 terms (1.3s)
+   7: e8_1  pivot -10080 h^0 g^0 s^0 (equation 2407 terms); monomial contents removed []; 21 equations left, max 2916 terms (1.3s)
+   8: e8_4  pivot 576 h^0 g^0 s^0 (equation 2781 terms); monomial contents removed []; 20 equations left, max 2902 terms (1.4s)
+   9: e8_3  pivot 1920 h^0 g^0 s^0 (equation 2902 terms); monomial contents removed []; 19 equations left, max 2233 terms (1.4s)
+  10: e3_0  pivot -24 h^0 g^0 s^1 (equation 17 terms); monomial contents removed [(0, 0, 1)]; 18 equations left, max 3634 terms (1.6s)
+  11: e4_0  pivot 96 h^0 g^0 s^2 (equation 107 terms); monomial contents removed [(0, 0, 1), (0, 0, 2), (0, 0, 3), (0, 0, 4)]; 17 equations left, max 4288 terms (1.9s)
+  12: e4_3  pivot -32 h^1 g^0 s^1 (equation 91 terms); monomial contents removed [(0, 0, 1), (0, 0, 2)]; 16 equations left, max 6233 terms (2.3s)
+  13: e5_4  pivot -6144 h^2 g^0 s^2 (equation 326 terms); monomial contents removed [(1, 0, 1), (1, 0, 2), (2, 0, 1), (2, 0, 2), (2, 0, 3), (2, 0, 4)]; 15 equations left, max 10016 terms (2.8s)
+  14: e5_0  pivot 61440 h^2 g^0 s^3 (equation 878 terms); monomial contents removed [(2, 0, 3)]; 14 equations left, max 10280 terms (3.5s)
+  15: e5_1  pivot -768 h^2 g^1 s^2 (equation 714 terms); monomial contents removed [(2, 0, 2), (2, 1, 2)]; 13 equations left, max 11498 terms (4.3s)
+  16: e5_3  pivot 24576 h^3 g^0 s^2 (equation 754 terms); monomial contents removed [(2, 0, 2), (3, 0, 2)]; 12 equations left, max 11631 terms (5.0s)
+  17: e6_5  pivot -98304 h^4 g^0 s^3 (equation 1723 terms); monomial contents removed [(3, 0, 3), (4, 0, 3), (5, 0, 3)]; 11 equations left, max 11737 terms (5.8s)
+  18: e6_0  pivot -983040 h^4 g^0 s^4 (equation 3812 terms); monomial contents removed [(4, 0, 4), (5, 0, 4)]; 10 equations left, max 11718 terms (6.5s)
+  19: e6_4  pivot -393216 h^5 g^0 s^3 (equation 3287 terms); monomial contents removed [(4, 0, 3)]; 9 equations left, max 12713 terms (7.2s)
+  20: e6_2  pivot -1966080 h^5 g^2 s^3 (equation 4594 terms); monomial contents removed [(5, 1, 3), (5, 2, 3), (5, 3, 3), (7, 3, 3)]; 8 equations left, max 13873 terms (7.6s)
+  21: e7_5  pivot 47185920 h^6 g^0 s^4 (equation 6564 terms); monomial contents removed [(5, 0, 4), (7, 0, 4)]; 7 equations left, max 15299 terms (8.2s)
+  22: e7_0  pivot -660602880 h^6 g^0 s^5 (equation 12779 terms); monomial contents removed [(6, 0, 5), (7, 0, 5)]; 6 equations left, max 14248 terms (8.5s)
+  23: e7_1  pivot 11796480 h^6 g^3 s^4 (equation 14248 terms); monomial contents removed []; 5 equations left, max 12490 terms (8.5s)
+core: 5 equations in ['e3_1', 'e3_2', 'e3_3', 'e4_2', 'e4_4']; terms [12490, 2892, 6000, 1614, 683]; total degrees [22, 16, 19, 15, 12]; jet degrees [23, 17, 21, 15, 13]
+eliminated 23: ['e4_1', 'e5_2', 'e6_1', 'e6_3', 'e7_3', 'e7_2', 'e8_1', 'e8_4', 'e8_3', 'e3_0', 'e4_0', 'e4_3', 'e5_4', 'e5_0', 'e5_1', 'e5_3', 'e6_5', 'e6_0', 'e6_4', 'e6_2', 'e7_5', 'e7_0', 'e7_1']; free (in no equation, not eliminated): ['e7_4', 'e8_0', 'e8_2', 'e8_5', 'e8_6']
+pivots: [('e4_1', 3, [0, 0, 0]), ('e5_2', -4, [0, 0, 0]), ('e6_1', -120, [0, 0, 0]), ('e6_3', 24, [0, 0, 0]), ('e7_3', -96, [0, 0, 0]), ('e7_2', 192, [0, 0, 0]), ('e8_1', -10080, [0, 0, 0]), ('e8_4', 576, [0, 0, 0]), ('e8_3', 1920, [0, 0, 0]), ('e3_0', -24, [0, 0, 1]), ('e4_0', 96, [0, 0, 2]), ('e4_3', -32, [1, 0, 1]), ('e5_4', -6144, [2, 0, 2]), ('e5_0', 61440, [2, 0, 3]), ('e5_1', -768, [2, 1, 2]), ('e5_3', 24576, [3, 0, 2]), ('e6_5', -98304, [4, 0, 3]), ('e6_0', -983040, [4, 0, 4]), ('e6_4', -393216, [5, 0, 3]), ('e6_2', -1966080, [5, 2, 3]), ('e7_5', 47185920, [6, 0, 4]), ('e7_0', -660602880, [6, 0, 5]), ('e7_1', 11796480, [6, 3, 4])]
+monomial contents removed (h, g, s exponents): [(0, 0, 1), (0, 0, 2), (0, 0, 3), (0, 0, 4), (1, 0, 1), (1, 0, 2), (2, 0, 1), (2, 0, 2), (2, 0, 3), (2, 0, 4), (2, 1, 2), (3, 0, 2), (3, 0, 3), (4, 0, 3), (4, 0, 4), (5, 0, 3), (5, 0, 4), (5, 1, 3), (5, 2, 3), (5, 3, 3), (6, 0, 5), (7, 0, 4), (7, 0, 5), (7, 3, 3)]
+   core equation: 12490 terms, degree in (h, g, s) [17, 13, 13], jet degree 9, max coefficient 44 bits
+   core equation: 2892 terms, degree in (h, g, s) [12, 9, 10], jet degree 7, max coefficient 31 bits
+   core equation: 6000 terms, degree in (h, g, s) [14, 11, 11], jet degree 8, max coefficient 38 bits
+   core equation: 1614 terms, degree in (h, g, s) [11, 8, 9], jet degree 6, max coefficient 29 bits
+   core equation: 683 terms, degree in (h, g, s) [9, 7, 7], jet degree 5, max coefficient 23 bits
+saved; 11.1s
+odd core N: rows [12, 16, 18, 21, 22, 27], columns ['o3_0', 'o3_2', 'o3_3', 'o4_2', 'Pp', 'q11']
+   N <- e4_1  (34 entries changed): largest entry 18301 terms (1.5s)
+   N <- e5_2  (29 entries changed): largest entry 17269 terms (2.8s)
+   N <- e6_1  (14 entries changed): largest entry 17239 terms (3.7s)
+   N <- e6_3  (15 entries changed): largest entry 13863 terms (4.6s)
+   N <- e7_3  (2 entries changed): largest entry 13863 terms (4.9s)
+   N <- e7_2  (3 entries changed): largest entry 11188 terms (5.2s)
+   N <- e8_1  (0 entries changed): largest entry 11188 terms (5.2s)
+   N <- e8_4  (0 entries changed): largest entry 11188 terms (5.2s)
+   N <- e8_3  (0 entries changed): largest entry 11188 terms (5.2s)
+   N <- e3_0  (35 entries changed): largest entry 10595 terms (6.2s)
+   N <- e4_0  (32 entries changed): largest entry 11315 terms (7.1s)
+   N <- e4_3  (32 entries changed): largest entry 11625 terms (8.1s)
+   N <- e5_4  (27 entries changed): largest entry 11773 terms (9.0s)
+   N <- e5_0  (22 entries changed): largest entry 11650 terms (10.1s)
+   N <- e5_1  (24 entries changed): largest entry 13002 terms (11.1s)
+   N <- e5_3  (23 entries changed): largest entry 12836 terms (12.2s)
+   N <- e6_5  (13 entries changed): largest entry 13145 terms (13.2s)
+   N <- e6_0  (7 entries changed): largest entry 13123 terms (13.9s)
+   N <- e6_4  (8 entries changed): largest entry 13100 terms (14.6s)
+   N <- e6_2  (8 entries changed): largest entry 13814 terms (15.4s)
+   N <- e7_5  (2 entries changed): largest entry 13810 terms (15.7s)
+   N <- e7_0  (0 entries changed): largest entry 13810 terms (15.7s)
+   N <- e7_1  (0 entries changed): largest entry 13810 terms (15.7s)
+variables in N after the even substitution: ['e3_1', 'e3_2', 'e3_3', 'e4_2', 'e4_4']
+free coordinates in it (K45): none
+  row 12: 1105/6/[11, 8, 11]/31b  1459/6/[11, 8, 11]/32b  2384/7/[12, 9, 12]/35b  205/4/[9, 6, 8]/28b  3480/7/[13, 10, 13]/36b  3473/7/[13, 10, 11]/36b
+  row 16: 368/5/[8, 6, 9]/24b  541/5/[9, 6, 9]/25b  948/6/[10, 7, 10]/28b  62/3/[7, 2, 6]/22b  1502/6/[10, 8, 11]/28b  1454/6/[11, 8, 9]/28b
+  row 18: 50/3/[4, 3, 7]/16b  82/3/[5, 3, 7]/17b  192/4/[6, 5, 8]/20b  5/1/[3, 1, 4]/14b  220/4/[6, 5, 9]/20b  298/4/[7, 5, 7]/20b
+  row 21: 5140/8/[16, 11, 14]/45b  6588/8/[16, 12, 14]/45b  10165/9/[17, 13, 15]/48b  1393/6/[14, 9, 11]/42b  13781/9/[18, 14, 16]/49b  13810/9/[18, 14, 14]/49b
+  row 22: 2296/7/[13, 9, 13]/39b  2934/7/[13, 9, 13]/40b  4819/8/[14, 11, 14]/43b  539/5/[11, 7, 10]/36b  6983/8/[15, 12, 15]/44b  6960/8/[15, 12, 13]/44b
+  row 27: 1259/6/[11, 8, 12]/33b  1639/6/[11, 8, 12]/34b  2710/7/[12, 9, 13]/37b  233/4/[9, 6, 9]/30b  4000/7/[13, 10, 14]/38b  3971/7/[13, 10, 12]/38b
+saved Ncore_q.pkl (22.0s)
+polished point: {'e3_1': np.float64(11.266770680747), 'e3_2': np.float64(-8.604978662479), 'e3_3': np.float64(2.194148523354), 'e4_2': np.float64(-14.368821195505), 'e4_4': np.float64(-7.418951893874), 'w0': np.float64(-16.456421455708), 'w1': np.float64(119.343015022679), 'w2': np.float64(12.239145140747), 'w3': np.float64(256.7819168405), 'g': np.float64(2.987628171628), 's': np.float64(1.153860011844)}
+max |imag| 0.0e+00
+certified g, s: 2.9876281715957274 1.1538600118508022  polished: 2.9876281716277058 1.1538600118441311
+time per F+J evaluation: 0.86 ms
+    0.0 min: tasks 1 (stay 1, known 0, new 0, fail 0, retry ok 0), |K| = 1, queue 0, mean 0.21s per task
+    0.5 min: tasks 1112 (stay 428, known 78, new 560, fail 46, retry ok 0), |K| = 1115, queue 16543, mean 1.43s per task
+    1.0 min: tasks 2025 (stay 820, known 137, new 971, fail 97, retry ok 0), |K| = 1935, queue 28750, mean 1.63s per task
+    1.5 min: tasks 2975 (stay 1220, known 200, new 1398, fail 157, retry ok 0), |K| = 2785, queue 41400, mean 1.72s per task
+    2.0 min: tasks 3807 (stay 1481, known 258, new 1835, fail 233, retry ok 0), |K| = 3655, queue 54488, mean 1.80s per task
+    2.5 min: tasks 4721 (stay 1758, known 373, new 2305, fail 285, retry ok 0), |K| = 4590, queue 68534, mean 1.82s per task
+    3.0 min: tasks 5645 (stay 2073, known 446, new 2771, fail 355, retry ok 0), |K| = 5521, queue 82506, mean 1.85s per task
+    3.5 min: tasks 7059 (stay 2554, known 579, new 3533, fail 393, retry ok 0), |K| = 7029, queue 105220, mean 1.78s per task
+    4.0 min: tasks 8551 (stay 3148, known 704, new 4256, fail 443, retry ok 0), |K| = 8470, queue 126784, mean 1.70s per task
+    4.5 min: tasks 9703 (stay 3571, known 802, new 4840, fail 490, retry ok 0), |K| = 9638, queue 144320, mean 1.70s per task
+    5.0 min: tasks 11145 (stay 4118, known 925, new 5534, fail 568, retry ok 0), |K| = 11022, queue 165022, mean 1.65s per task
+    5.5 min: tasks 12517 (stay 4568, known 1078, new 6220, fail 651, retry ok 0), |K| = 12384, queue 185442, mean 1.62s per task
+    6.0 min: tasks 13869 (stay 5081, known 1218, new 6835, fail 735, retry ok 0), |K| = 13611, queue 203722, mean 1.58s per task
+    6.5 min: tasks 15052 (stay 5427, known 1375, new 7465, fail 785, retry ok 0), |K| = 14868, queue 222651, mean 1.57s per task
+    7.0 min: tasks 16175 (stay 5839, known 1499, new 8004, fail 833, retry ok 0), |K| = 15943, queue 238728, mean 1.58s per task
+    7.6 min: tasks 17221 (stay 6300, known 1591, new 8448, fail 882, retry ok 0), |K| = 16823, queue 251762, mean 1.60s per task
+    8.1 min: tasks 18273 (stay 6653, known 1735, new 8911, fail 974, retry ok 0), |K| = 17747, queue 265494, mean 1.61s per task
+    8.6 min: tasks 19293 (stay 6928, known 1875, new 9454, fail 1036, retry ok 0), |K| = 18826, queue 281738, mean 1.62s per task
+    9.1 min: tasks 20377 (stay 7346, known 1980, new 9960, fail 1091, retry ok 0), |K| = 19828, queue 296686, mean 1.60s per task
+    9.6 min: tasks 21182 (stay 7586, known 2096, new 10366, fail 1134, retry ok 0), |K| = 20627, queue 308665, mean 1.63s per task
+   10.1 min: tasks 22202 (stay 8048, known 2196, new 10762, fail 1196, retry ok 0), |K| = 21415, queue 320253, mean 1.66s per task
+   10.6 min: tasks 23181 (stay 8511, known 2274, new 11148, fail 1248, retry ok 0), |K| = 22184, queue 331578, mean 1.66s per task
+   11.1 min: tasks 24293 (stay 8880, known 2417, new 11677, fail 1319, retry ok 0), |K| = 23239, queue 347346, mean 1.65s per task
+   11.6 min: tasks 25218 (stay 9237, known 2525, new 12062, fail 1394, retry ok 0), |K| = 24007, queue 358709, mean 1.66s per task
+   12.1 min: tasks 26123 (stay 9604, known 2608, new 12404, fail 1507, retry ok 0), |K| = 24687, queue 368684, mean 1.70s per task
+   12.6 min: tasks 27205 (stay 10022, known 2721, new 12824, fail 1638, retry ok 0), |K| = 25526, queue 381026, mean 1.70s per task
+   13.1 min: tasks 28050 (stay 10374, known 2811, new 13159, fail 1706, retry ok 0), |K| = 26193, queue 390853, mean 1.70s per task
+   13.6 min: tasks 28755 (stay 10670, known 2889, new 13422, fail 1774, retry ok 0), |K| = 26717, queue 398532, mean 1.72s per task
+   14.1 min: tasks 29740 (stay 11028, known 3032, new 13828, fail 1852, retry ok 0), |K| = 27525, queue 410475, mean 1.74s per task
+   14.6 min: tasks 30763 (stay 11349, known 3158, new 14325, fail 1931, retry ok 0), |K| = 28515, queue 425292, mean 1.73s per task
+   15.1 min: tasks 31710 (stay 11621, known 3307, new 14785, fail 1997, retry ok 0), |K| = 29432, queue 439017, mean 1.74s per task
+   15.6 min: tasks 32877 (stay 12061, known 3470, new 15290, fail 2056, retry ok 0), |K| = 30439, queue 453962, mean 1.75s per task
+   16.1 min: tasks 33623 (stay 12338, known 3579, new 15572, fail 2134, retry ok 0), |K| = 31002, queue 462224, mean 1.75s per task
+   16.6 min: tasks 34575 (stay 12711, known 3719, new 15947, fail 2198, retry ok 0), |K| = 31747, queue 473192, mean 1.76s per task
+   17.1 min: tasks 35235 (stay 12892, known 3819, new 16251, fail 2273, retry ok 0), |K| = 32355, queue 482260, mean 1.77s per task
+   17.6 min: tasks 36097 (stay 13257, known 3957, new 16535, fail 2348, retry ok 0), |K| = 32923, queue 490486, mean 1.78s per task
+   18.1 min: tasks 37055 (stay 13680, known 4058, new 16831, fail 2486, retry ok 0), |K| = 33515, queue 499000, mean 1.80s per task
+   18.6 min: tasks 38262 (stay 14171, known 4219, new 17306, fail 2566, retry ok 0), |K| = 34461, queue 512929, mean 1.79s per task
+   19.1 min: tasks 39494 (stay 14788, known 4360, new 17705, fail 2641, retry ok 0), |K| = 35253, queue 524369, mean 1.78s per task
+   19.6 min: tasks 40677 (stay 15192, known 4558, new 18228, fail 2699, retry ok 0), |K| = 36295, queue 539858, mean 1.77s per task
+   20.1 min: tasks 41861 (stay 15600, known 4772, new 18760, fail 2729, retry ok 0), |K| = 37352, queue 555586, mean 1.77s per task
+   20.6 min: tasks 43283 (stay 16159, known 5008, new 19328, fail 2788, retry ok 0), |K| = 38481, queue 572228, mean 1.75s per task
+   21.1 min: tasks 44519 (stay 16691, known 5183, new 19802, fail 2843, retry ok 0), |K| = 39426, queue 586112, mean 1.74s per task
+   21.6 min: tasks 45313 (stay 16930, known 5325, new 20125, fail 2933, retry ok 0), |K| = 40070, queue 595622, mean 1.75s per task
+   22.1 min: tasks 46158 (stay 17224, known 5472, new 20494, fail 2968, retry ok 0), |K| = 40805, queue 606537, mean 1.76s per task
+   22.6 min: tasks 47418 (stay 17707, known 5641, new 21014, fail 3056, retry ok 0), |K| = 41843, queue 621885, mean 1.76s per task
+   23.1 min: tasks 48322 (stay 18033, known 5779, new 21353, fail 3157, retry ok 0), |K| = 42519, queue 631797, mean 1.76s per task
+   23.6 min: tasks 49127 (stay 18272, known 5943, new 21695, fail 3217, retry ok 0), |K| = 43197, queue 641840, mean 1.77s per task
+   24.1 min: tasks 49936 (stay 18559, known 6083, new 22023, fail 3271, retry ok 0), |K| = 43850, queue 651479, mean 1.77s per task
+   24.6 min: tasks 50696 (stay 18764, known 6224, new 22378, fail 3330, retry ok 0), |K| = 44555, queue 661999, mean 1.79s per task
+   25.1 min: tasks 51701 (stay 19045, known 6435, new 22820, fail 3401, retry ok 0), |K| = 45433, queue 675042, mean 1.79s per task
+   25.6 min: tasks 53278 (stay 19692, known 6677, new 23429, fail 3480, retry ok 0), |K| = 46644, queue 692841, mean 1.78s per task
+   26.1 min: tasks 54402 (stay 20110, known 6882, new 23890, fail 3520, retry ok 0), |K| = 47560, queue 706373, mean 1.77s per task
+   26.6 min: tasks 55415 (stay 20441, known 7065, new 24320, fail 3589, retry ok 0), |K| = 48416, queue 719056, mean 1.77s per task
+   27.1 min: tasks 56243 (stay 20643, known 7255, new 24699, fail 3646, retry ok 0), |K| = 49162, queue 730164, mean 1.78s per task
+   27.6 min: tasks 57231 (stay 20980, known 7469, new 25077, fail 3705, retry ok 0), |K| = 49908, queue 741112, mean 1.78s per task
+   28.1 min: tasks 58236 (stay 21298, known 7686, new 25477, fail 3775, retry ok 0), |K| = 50702, queue 752811, mean 1.78s per task
+   28.6 min: tasks 58751 (stay 21422, known 7821, new 25706, fail 3802, retry ok 0), |K| = 51154, queue 759528, mean 1.79s per task
+   29.1 min: tasks 59766 (stay 21855, known 7985, new 26064, fail 3862, retry ok 0), |K| = 51870, queue 769969, mean 1.80s per task
+   29.6 min: tasks 60897 (stay 22230, known 8227, new 26504, fail 3936, retry ok 0), |K| = 52747, queue 782870, mean 1.80s per task
+   30.1 min: tasks 61911 (stay 22537, known 8432, new 26907, fail 4035, retry ok 0), |K| = 53546, queue 794640, mean 1.80s per task
+   30.6 min: tasks 62820 (stay 22778, known 8632, new 27288, fail 4122, retry ok 0), |K| = 54299, queue 805779, mean 1.80s per task
+   31.1 min: tasks 63733 (stay 23132, known 8834, new 27591, fail 4176, retry ok 0), |K| = 54904, queue 814546, mean 1.80s per task
+   31.6 min: tasks 64756 (stay 23456, known 9056, new 27978, fail 4266, retry ok 0), |K| = 55674, queue 825843, mean 1.80s per task
+   32.1 min: tasks 66083 (stay 23886, known 9317, new 28510, fail 4370, retry ok 0), |K| = 56732, queue 841444, mean 1.80s per task
+   32.6 min: tasks 67349 (stay 24285, known 9616, new 29016, fail 4432, retry ok 0), |K| = 57741, queue 856322, mean 1.79s per task
+   33.1 min: tasks 68598 (stay 24705, known 9892, new 29503, fail 4498, retry ok 0), |K| = 58708, queue 870545, mean 1.78s per task
+   33.6 min: tasks 69896 (stay 25118, known 10184, new 30020, fail 4574, retry ok 0), |K| = 59733, queue 885647, mean 1.78s per task
+   34.1 min: tasks 70920 (stay 25387, known 10460, new 30415, fail 4658, retry ok 0), |K| = 60519, queue 897199, mean 1.78s per task
+   34.6 min: tasks 72379 (stay 25897, known 10777, new 30966, fail 4739, retry ok 0), |K| = 61614, queue 913260, mean 1.77s per task
+   35.1 min: tasks 73470 (stay 26298, known 10988, new 31349, fail 4835, retry ok 0), |K| = 62377, queue 924377, mean 1.77s per task
+   35.6 min: tasks 74646 (stay 26688, known 11246, new 31810, fail 4902, retry ok 0), |K| = 63293, queue 937857, mean 1.77s per task
+   36.1 min: tasks 75742 (stay 27054, known 11542, new 32190, fail 4956, retry ok 0), |K| = 64047, queue 948825, mean 1.76s per task
+   36.6 min: tasks 76977 (stay 27456, known 11842, new 32646, fail 5033, retry ok 0), |K| = 64952, queue 962070, mean 1.76s per task
+   37.1 min: tasks 77762 (stay 27670, known 12025, new 32959, fail 5108, retry ok 0), |K| = 65575, queue 971253, mean 1.76s per task
+   37.6 min: tasks 78270 (stay 27784, known 12159, new 33120, fail 5207, retry ok 0), |K| = 65897, queue 975897, mean 1.77s per task
+   38.1 min: tasks 79010 (stay 28034, known 12310, new 33392, fail 5274, retry ok 0), |K| = 66438, queue 983813, mean 1.78s per task
+   38.6 min: tasks 80118 (stay 28465, known 12515, new 33781, fail 5357, retry ok 0), |K| = 67213, queue 995105, mean 1.78s per task
+   39.1 min: tasks 80990 (stay 28752, known 12717, new 34116, fail 5405, retry ok 0), |K| = 67881, queue 1004921, mean 1.78s per task
+   39.6 min: tasks 81930 (stay 29099, known 12896, new 34449, fail 5486, retry ok 0), |K| = 68545, queue 1014605, mean 1.79s per task
+   40.1 min: tasks 83056 (stay 29538, known 13103, new 34863, fail 5552, retry ok 0), |K| = 69372, queue 1026711, mean 1.79s per task
+   40.6 min: tasks 83781 (stay 29763, known 13261, new 35128, fail 5629, retry ok 0), |K| = 69899, queue 1034418, mean 1.79s per task
+   41.1 min: tasks 84686 (stay 30043, known 13485, new 35447, fail 5711, retry ok 0), |K| = 70533, queue 1043657, mean 1.80s per task
+   41.6 min: tasks 85952 (stay 30577, known 13738, new 35844, fail 5793, retry ok 0), |K| = 71325, queue 1055063, mean 1.79s per task
+   42.1 min: tasks 86824 (stay 30824, known 13993, new 36162, fail 5845, retry ok 0), |K| = 71955, queue 1064271, mean 1.80s per task
+   42.6 min: tasks 87869 (stay 31191, known 14273, new 36510, fail 5895, retry ok 0), |K| = 72648, queue 1074314, mean 1.79s per task
+   43.1 min: tasks 88773 (stay 31530, known 14474, new 36787, fail 5982, retry ok 0), |K| = 73197, queue 1082194, mean 1.80s per task
+   43.6 min: tasks 89759 (stay 31758, known 14796, new 37146, fail 6059, retry ok 0), |K| = 73902, queue 1092488, mean 1.80s per task
+   44.1 min: tasks 90545 (stay 32001, known 15035, new 37399, fail 6110, retry ok 0), |K| = 74402, queue 1099702, mean 1.80s per task
+   44.6 min: tasks 91372 (stay 32279, known 15251, new 37687, fail 6155, retry ok 0), |K| = 74976, queue 1108059, mean 1.80s per task
+   45.1 min: tasks 92287 (stay 32606, known 15485, new 38006, fail 6190, retry ok 0), |K| = 75604, queue 1117192, mean 1.81s per task
+   45.6 min: tasks 93355 (stay 33021, known 15754, new 38319, fail 6261, retry ok 0), |K| = 76228, queue 1126108, mean 1.81s per task
+   46.1 min: tasks 93975 (stay 33196, known 15921, new 38540, fail 6318, retry ok 0), |K| = 76662, queue 1132432, mean 1.82s per task
+   46.6 min: tasks 94887 (stay 33510, known 16148, new 38856, fail 6373, retry ok 0), |K| = 77292, queue 1141600, mean 1.82s per task
+   47.1 min: tasks 95998 (stay 33885, known 16443, new 39246, fail 6424, retry ok 0), |K| = 78065, queue 1152857, mean 1.82s per task
+   47.6 min: tasks 96930 (stay 34166, known 16740, new 39564, fail 6460, retry ok 0), |K| = 78698, queue 1162053, mean 1.82s per task
+   48.1 min: tasks 97839 (stay 34435, known 16999, new 39890, fail 6515, retry ok 0), |K| = 79343, queue 1171464, mean 1.82s per task
+   48.6 min: tasks 99313 (stay 34925, known 17440, new 40391, fail 6557, retry ok 0), |K| = 80335, queue 1185862, mean 1.81s per task
+   49.1 min: tasks 100665 (stay 35443, known 17798, new 40812, fail 6612, retry ok 0), |K| = 81173, queue 1197918, mean 1.81s per task
+   49.6 min: tasks 101886 (stay 35765, known 18257, new 41215, fail 6649, retry ok 0), |K| = 81975, queue 1209529, mean 1.80s per task
+   50.1 min: tasks 102982 (stay 36119, known 18600, new 41575, fail 6688, retry ok 0), |K| = 82690, queue 1219873, mean 1.80s per task
+   50.6 min: tasks 103868 (stay 36393, known 18883, new 41861, fail 6731, retry ok 0), |K| = 83256, queue 1228043, mean 1.81s per task
+   51.1 min: tasks 104919 (stay 36770, known 19176, new 42178, fail 6795, retry ok 0), |K| = 83886, queue 1237072, mean 1.81s per task
+   51.6 min: tasks 106084 (stay 37250, known 19494, new 42514, fail 6826, retry ok 0), |K| = 84558, queue 1246659, mean 1.80s per task
+   52.1 min: tasks 107318 (stay 37656, known 19863, new 42933, fail 6866, retry ok 0), |K| = 85391, queue 1258753, mean 1.80s per task
+   52.6 min: tasks 108333 (stay 37968, known 20166, new 43295, fail 6904, retry ok 0), |K| = 86110, queue 1269244, mean 1.80s per task
+   53.1 min: tasks 109794 (stay 38555, known 20537, new 43770, fail 6932, retry ok 0), |K| = 87054, queue 1282885, mean 1.79s per task
+   53.6 min: tasks 111170 (stay 39083, known 20871, new 44206, fail 7010, retry ok 0), |K| = 87921, queue 1295381, mean 1.79s per task
+   54.1 min: tasks 112487 (stay 39557, known 21273, new 44583, fail 7074, retry ok 0), |K| = 88669, queue 1306032, mean 1.78s per task
+   54.6 min: tasks 113659 (stay 40035, known 21531, new 44941, fail 7152, retry ok 0), |K| = 89379, queue 1316220, mean 1.78s per task
+   55.1 min: tasks 115105 (stay 40615, known 21850, new 45377, fail 7263, retry ok 0), |K| = 90248, queue 1328678, mean 1.78s per task
+   55.6 min: tasks 116316 (stay 41014, known 22193, new 45767, fail 7342, retry ok 0), |K| = 91023, queue 1339867, mean 1.77s per task
+   56.1 min: tasks 117716 (stay 41585, known 22537, new 46164, fail 7430, retry ok 0), |K| = 91814, queue 1351123, mean 1.77s per task
+   56.6 min: tasks 118814 (stay 41919, known 22883, new 46503, fail 7509, retry ok 0), |K| = 92490, queue 1360841, mean 1.77s per task
+   57.1 min: tasks 120481 (stay 42740, known 23196, new 46946, fail 7599, retry ok 0), |K| = 93372, queue 1373286, mean 1.76s per task
+   57.6 min: tasks 121668 (stay 43255, known 23482, new 47274, fail 7657, retry ok 0), |K| = 94024, queue 1382531, mean 1.76s per task
+   58.1 min: tasks 122682 (stay 43583, known 23783, new 47565, fail 7751, retry ok 0), |K| = 94606, queue 1390829, mean 1.76s per task
+   58.6 min: tasks 123709 (stay 43924, known 24079, new 47868, fail 7838, retry ok 0), |K| = 95211, queue 1399482, mean 1.76s per task
+   59.1 min: tasks 124987 (stay 44313, known 24472, new 48250, fail 7952, retry ok 0), |K| = 95969, queue 1410332, mean 1.76s per task
+   59.6 min: tasks 126519 (stay 44829, known 24975, new 48717, fail 7998, retry ok 0), |K| = 96896, queue 1423632, mean 1.75s per task
+   60.1 min: tasks 127747 (stay 45264, known 25325, new 49082, fail 8076, retry ok 0), |K| = 97618, queue 1433956, mean 1.75s per task
+   60.6 min: tasks 128918 (stay 45643, known 25754, new 49402, fail 8119, retry ok 0), |K| = 98254, queue 1442961, mean 1.74s per task
+   61.1 min: tasks 129973 (stay 45972, known 26066, new 49711, fail 8224, retry ok 0), |K| = 98870, queue 1451762, mean 1.74s per task
+   61.6 min: tasks 131401 (stay 46485, known 26499, new 50109, fail 8308, retry ok 0), |K| = 99662, queue 1463006, mean 1.74s per task
+   62.1 min: tasks 132719 (stay 46985, known 26841, new 50495, fail 8398, retry ok 0), |K| = 100431, queue 1473992, mean 1.74s per task
+   62.6 min: tasks 134079 (stay 47491, known 27225, new 50894, fail 8469, retry ok 0), |K| = 101223, queue 1485304, mean 1.73s per task
+   63.1 min: tasks 135190 (stay 47859, known 27553, new 51216, fail 8562, retry ok 0), |K| = 101856, queue 1494321, mean 1.73s per task
+   63.6 min: tasks 136127 (stay 48136, known 27907, new 51469, fail 8615, retry ok 0), |K| = 102361, queue 1501464, mean 1.73s per task
+   64.1 min: tasks 137031 (stay 48423, known 28190, new 51723, fail 8695, retry ok 0), |K| = 102864, queue 1508608, mean 1.74s per task
+   64.6 min: tasks 138295 (stay 48836, known 28626, new 52065, fail 8768, retry ok 0), |K| = 103544, queue 1518224, mean 1.73s per task
+   65.1 min: tasks 139408 (stay 49188, known 28926, new 52392, fail 8902, retry ok 0), |K| = 104194, queue 1527513, mean 1.73s per task
+   65.6 min: tasks 140548 (stay 49471, known 29341, new 52756, fail 8980, retry ok 0), |K| = 104917, queue 1537939, mean 1.73s per task
+   66.1 min: tasks 141859 (stay 49930, known 29714, new 53155, fail 9060, retry ok 0), |K| = 105713, queue 1549364, mean 1.73s per task
+   66.6 min: tasks 142691 (stay 50251, known 29900, new 53391, fail 9149, retry ok 0), |K| = 106183, queue 1556052, mean 1.73s per task
+   67.1 min: tasks 143580 (stay 50613, known 30130, new 53624, fail 9213, retry ok 0), |K| = 106647, queue 1562587, mean 1.73s per task
+   67.6 min: tasks 144382 (stay 50844, known 30423, new 53834, fail 9281, retry ok 0), |K| = 107064, queue 1568457, mean 1.74s per task
+   68.1 min: tasks 145206 (stay 51034, known 30755, new 54078, fail 9339, retry ok 0), |K| = 107543, queue 1575297, mean 1.74s per task
+   68.6 min: tasks 146651 (stay 51512, known 31248, new 54475, fail 9416, retry ok 0), |K| = 108329, queue 1586428, mean 1.74s per task
+   69.1 min: tasks 147994 (stay 51983, known 31643, new 54850, fail 9518, retry ok 0), |K| = 109077, queue 1597053, mean 1.73s per task
+   69.6 min: tasks 149257 (stay 52401, known 32090, new 55187, fail 9579, retry ok 0), |K| = 109749, queue 1606542, mean 1.73s per task
+   70.1 min: tasks 150300 (stay 52769, known 32369, new 55478, fail 9684, retry ok 0), |K| = 110327, queue 1614747, mean 1.73s per task
+   70.6 min: tasks 151286 (stay 53174, known 32620, new 55749, fail 9743, retry ok 0), |K| = 110868, queue 1622417, mean 1.73s per task
+   71.1 min: tasks 152113 (stay 53448, known 32876, new 55980, fail 9809, retry ok 0), |K| = 111325, queue 1628902, mean 1.74s per task
+   71.6 min: tasks 152897 (stay 53760, known 33072, new 56191, fail 9874, retry ok 0), |K| = 111745, queue 1634838, mean 1.74s per task
+   72.1 min: tasks 154101 (stay 54282, known 33375, new 56509, fail 9935, retry ok 0), |K| = 112380, queue 1643794, mean 1.74s per task
+   72.6 min: tasks 155599 (stay 54916, known 33745, new 56928, fail 10010, retry ok 0), |K| = 113215, queue 1655660, mean 1.73s per task
+   73.1 min: tasks 156904 (stay 55361, known 34185, new 57309, fail 10049, retry ok 0), |K| = 113975, queue 1666511, mean 1.73s per task
+   73.6 min: tasks 158125 (stay 55720, known 34605, new 57673, fail 10127, retry ok 0), |K| = 114701, queue 1676906, mean 1.73s per task
+   74.1 min: tasks 159444 (stay 56225, known 35023, new 58016, fail 10180, retry ok 0), |K| = 115383, queue 1686501, mean 1.73s per task
+   74.6 min: tasks 160593 (stay 56592, known 35394, new 58331, fail 10276, retry ok 0), |K| = 116010, queue 1695382, mean 1.72s per task
+   75.1 min: tasks 161436 (stay 56849, known 35670, new 58552, fail 10365, retry ok 0), |K| = 116450, queue 1701580, mean 1.73s per task
+   75.6 min: tasks 162587 (stay 57223, known 36057, new 58852, fail 10455, retry ok 0), |K| = 117047, queue 1709980, mean 1.73s per task
+   76.1 min: tasks 163793 (stay 57652, known 36460, new 59180, fail 10501, retry ok 0), |K| = 117694, queue 1719126, mean 1.73s per task
+   76.6 min: tasks 164855 (stay 57982, known 36810, new 59486, fail 10577, retry ok 0), |K| = 118305, queue 1727841, mean 1.72s per task
+   77.1 min: tasks 165991 (stay 58440, known 37175, new 59750, fail 10626, retry ok 0), |K| = 118831, queue 1735120, mean 1.72s per task
+   77.6 min: tasks 166760 (stay 58700, known 37389, new 59950, fail 10721, retry ok 0), |K| = 119230, queue 1740735, mean 1.73s per task
+   78.1 min: tasks 167667 (stay 59051, known 37571, new 60235, fail 10810, retry ok 0), |K| = 119798, queue 1748917, mean 1.73s per task
+   78.6 min: tasks 169155 (stay 59788, known 37862, new 60648, fail 10857, retry ok 0), |K| = 120622, queue 1760617, mean 1.72s per task
+   79.1 min: tasks 170269 (stay 60159, known 38201, new 60948, fail 10961, retry ok 0), |K| = 121221, queue 1769082, mean 1.72s per task
+   79.6 min: tasks 171552 (stay 60661, known 38527, new 61252, fail 11112, retry ok 0), |K| = 121820, queue 1777383, mean 1.72s per task
+   80.1 min: tasks 172652 (stay 61046, known 38866, new 61530, fail 11210, retry ok 0), |K| = 122372, queue 1785115, mean 1.72s per task
+   80.6 min: tasks 174011 (stay 61579, known 39229, new 61913, fail 11290, retry ok 0), |K| = 123130, queue 1795884, mean 1.72s per task
+   81.1 min: tasks 175600 (stay 62266, known 39652, new 62345, fail 11337, retry ok 0), |K| = 123989, queue 1808039, mean 1.71s per task
+   81.6 min: tasks 176898 (stay 62737, known 40088, new 62675, fail 11398, retry ok 0), |K| = 124642, queue 1817189, mean 1.71s per task
+   82.1 min: tasks 177674 (stay 62958, known 40439, new 62841, fail 11436, retry ok 0), |K| = 124973, queue 1821709, mean 1.72s per task
+   82.6 min: tasks 178874 (stay 63329, known 40853, new 63183, fail 11509, retry ok 0), |K| = 125648, queue 1831309, mean 1.72s per task
+   83.1 min: tasks 179773 (stay 63679, known 41113, new 63426, fail 11555, retry ok 0), |K| = 126126, queue 1838058, mean 1.72s per task
+   83.6 min: tasks 180724 (stay 64033, known 41416, new 63675, fail 11600, retry ok 0), |K| = 126622, queue 1845044, mean 1.72s per task
+   84.1 min: tasks 182058 (stay 64573, known 41887, new 63962, fail 11636, retry ok 0), |K| = 127186, queue 1852734, mean 1.72s per task
+   84.6 min: tasks 183142 (stay 64897, known 42314, new 64233, fail 11698, retry ok 0), |K| = 127727, queue 1860306, mean 1.72s per task
+   85.1 min: tasks 184264 (stay 65376, known 42575, new 64540, fail 11773, retry ok 0), |K| = 128341, queue 1869007, mean 1.71s per task
+   85.6 min: tasks 185588 (stay 65809, known 43027, new 64885, fail 11867, retry ok 0), |K| = 129027, queue 1878662, mean 1.71s per task
+   86.1 min: tasks 186964 (stay 66243, known 43492, new 65232, fail 11997, retry ok 0), |K| = 129716, queue 1888307, mean 1.71s per task
+   86.6 min: tasks 188338 (stay 66778, known 43859, new 65604, fail 12097, retry ok 0), |K| = 130454, queue 1898741, mean 1.71s per task
+   87.1 min: tasks 189868 (stay 67349, known 44395, new 65980, fail 12144, retry ok 0), |K| = 131204, queue 1909222, mean 1.70s per task
+   87.6 min: tasks 191071 (stay 67802, known 44804, new 66257, fail 12208, retry ok 0), |K| = 131752, queue 1916776, mean 1.70s per task
+   88.1 min: tasks 192068 (stay 68100, known 45167, new 66485, fail 12316, retry ok 0), |K| = 132203, queue 1922995, mean 1.70s per task
+   88.6 min: tasks 193162 (stay 68416, known 45640, new 66727, fail 12379, retry ok 0), |K| = 132682, queue 1929565, mean 1.70s per task
+   89.1 min: tasks 194441 (stay 68837, known 46080, new 67036, fail 12488, retry ok 0), |K| = 133296, queue 1938110, mean 1.70s per task
+   89.6 min: tasks 195451 (stay 69111, known 46416, new 67272, fail 12652, retry ok 0), |K| = 133768, queue 1944652, mean 1.70s per task
+   90.1 min: tasks 196678 (stay 69500, known 46870, new 67563, fail 12745, retry ok 0), |K| = 134345, queue 1952657, mean 1.70s per task
+   90.6 min: tasks 198000 (stay 70016, known 47302, new 67856, fail 12826, retry ok 0), |K| = 134928, queue 1960663, mean 1.70s per task
+   91.1 min: tasks 199388 (stay 70480, known 47801, new 68164, fail 12943, retry ok 0), |K| = 135539, queue 1969052, mean 1.70s per task
+   91.6 min: tasks 200767 (stay 70908, known 48369, new 68469, fail 13021, retry ok 0), |K| = 136144, queue 1977354, mean 1.70s per task
+   92.1 min: tasks 201975 (stay 71291, known 48870, new 68729, fail 13085, retry ok 0), |K| = 136659, queue 1984384, mean 1.69s per task
+   92.6 min: tasks 203055 (stay 71669, known 49276, new 68961, fail 13149, retry ok 0), |K| = 137121, queue 1990696, mean 1.69s per task
+   93.1 min: tasks 204080 (stay 71997, known 49730, new 69167, fail 13186, retry ok 0), |K| = 137529, queue 1996199, mean 1.69s per task
+   93.6 min: tasks 205403 (stay 72502, known 50118, new 69503, fail 13280, retry ok 0), |K| = 138200, queue 2005612, mean 1.69s per task
+   94.1 min: tasks 206609 (stay 72972, known 50552, new 69748, fail 13337, retry ok 0), |K| = 138690, queue 2012246, mean 1.69s per task
+   94.6 min: tasks 207639 (stay 73396, known 50884, new 69962, fail 13397, retry ok 0), |K| = 139114, queue 2018000, mean 1.69s per task
+   95.1 min: tasks 208991 (stay 73979, known 51288, new 70231, fail 13493, retry ok 0), |K| = 139651, queue 2025241, mean 1.69s per task
+   95.6 min: tasks 210181 (stay 74434, known 51691, new 70486, fail 13570, retry ok 0), |K| = 140160, queue 2032194, mean 1.69s per task
+   96.1 min: tasks 211806 (stay 75062, known 52187, new 70872, fail 13685, retry ok 0), |K| = 140929, queue 2042873, mean 1.69s per task
+   96.6 min: tasks 212671 (stay 75364, known 52478, new 71071, fail 13758, retry ok 0), |K| = 141325, queue 2048345, mean 1.69s per task
+   97.1 min: tasks 213481 (stay 75621, known 52804, new 71241, fail 13815, retry ok 0), |K| = 141664, queue 2052958, mean 1.69s per task
+   97.6 min: tasks 214275 (stay 75796, known 53155, new 71407, fail 13917, retry ok 0), |K| = 141996, queue 2057476, mean 1.69s per task
+   98.1 min: tasks 215340 (stay 76181, known 53544, new 71594, fail 14021, retry ok 0), |K| = 142368, queue 2062363, mean 1.69s per task
+   98.6 min: tasks 216873 (stay 76722, known 54179, new 71891, fail 14081, retry ok 0), |K| = 142959, queue 2070286, mean 1.69s per task
+   99.1 min: tasks 218138 (stay 77128, known 54702, new 72148, fail 14160, retry ok 0), |K| = 143469, queue 2077181, mean 1.69s per task
+   99.6 min: tasks 219426 (stay 77578, known 55192, new 72403, fail 14253, retry ok 0), |K| = 143972, queue 2083941, mean 1.69s per task
+  100.1 min: tasks 220499 (stay 77874, known 55649, new 72648, fail 14328, retry ok 0), |K| = 144461, queue 2090692, mean 1.69s per task
+  100.6 min: tasks 221586 (stay 78208, known 56088, new 72892, fail 14398, retry ok 0), |K| = 144946, queue 2097365, mean 1.69s per task
+  101.1 min: tasks 222749 (stay 78628, known 56537, new 73120, fail 14464, retry ok 0), |K| = 145400, queue 2103467, mean 1.69s per task
+  101.6 min: tasks 223604 (stay 78899, known 56887, new 73300, fail 14518, retry ok 0), |K| = 145760, queue 2108371, mean 1.69s per task
+  102.1 min: tasks 224493 (stay 79133, known 57318, new 73464, fail 14578, retry ok 0), |K| = 146087, queue 2112714, mean 1.69s per task
+  102.6 min: tasks 225745 (stay 79564, known 57823, new 73719, fail 14639, retry ok 0), |K| = 146591, queue 2119526, mean 1.69s per task
+  103.1 min: tasks 226857 (stay 79958, known 58258, new 73952, fail 14689, retry ok 0), |K| = 147054, queue 2125822, mean 1.69s per task
+  103.6 min: tasks 227981 (stay 80355, known 58685, new 74186, fail 14755, retry ok 0), |K| = 147521, queue 2132170, mean 1.69s per task
+  104.1 min: tasks 228995 (stay 80695, known 59120, new 74373, fail 14807, retry ok 0), |K| = 147892, queue 2137092, mean 1.69s per task
+  104.6 min: tasks 230127 (stay 81130, known 59540, new 74610, fail 14847, retry ok 0), |K| = 148361, queue 2143467, mean 1.69s per task
+  105.1 min: tasks 231138 (stay 81445, known 59940, new 74833, fail 14920, retry ok 0), |K| = 148804, queue 2149541, mean 1.69s per task
+  105.6 min: tasks 231854 (stay 81616, known 60278, new 74983, fail 14977, retry ok 0), |K| = 149101, queue 2153578, mean 1.69s per task
+  106.1 min: tasks 233002 (stay 82034, known 60694, new 75215, fail 15059, retry ok 0), |K| = 149561, queue 2159789, mean 1.69s per task
+  106.6 min: tasks 233917 (stay 82287, known 61089, new 75398, fail 15143, retry ok 0), |K| = 149927, queue 2164730, mean 1.69s per task
+  107.1 min: tasks 234898 (stay 82601, known 61516, new 75585, fail 15196, retry ok 0), |K| = 150301, queue 2169733, mean 1.69s per task
+  107.6 min: tasks 235773 (stay 82823, known 61957, new 75736, fail 15257, retry ok 0), |K| = 150600, queue 2173644, mean 1.70s per task
+  108.1 min: tasks 236770 (stay 83157, known 62334, new 75929, fail 15350, retry ok 0), |K| = 150985, queue 2178805, mean 1.70s per task
+  108.6 min: tasks 237559 (stay 83366, known 62692, new 76065, fail 15436, retry ok 0), |K| = 151255, queue 2182336, mean 1.70s per task
+  109.1 min: tasks 238723 (stay 83718, known 63212, new 76284, fail 15509, retry ok 0), |K| = 151689, queue 2188116, mean 1.70s per task
+  109.6 min: tasks 239985 (stay 84150, known 63596, new 76610, fail 15629, retry ok 0), |K| = 152340, queue 2197270, mean 1.70s per task
+  110.1 min: tasks 241527 (stay 84789, known 64111, new 76913, fail 15714, retry ok 0), |K| = 152944, queue 2205392, mean 1.69s per task
+  110.6 min: tasks 242472 (stay 85171, known 64385, new 77094, fail 15822, retry ok 0), |K| = 153303, queue 2210192, mean 1.69s per task
+  111.1 min: tasks 243150 (stay 85369, known 64656, new 77229, fail 15896, retry ok 0), |K| = 153573, queue 2213833, mean 1.70s per task
+  111.6 min: tasks 243941 (stay 85577, known 65002, new 77400, fail 15962, retry ok 0), |K| = 153910, queue 2218434, mean 1.70s per task
+  112.1 min: tasks 245384 (stay 86150, known 65578, new 77644, fail 16012, retry ok 0), |K| = 154393, queue 2224721, mean 1.70s per task
+  112.6 min: tasks 246807 (stay 86733, known 66069, new 77933, fail 16072, retry ok 0), |K| = 154969, queue 2232515, mean 1.70s per task
+  113.1 min: tasks 248314 (stay 87279, known 66650, new 78260, fail 16125, retry ok 0), |K| = 155616, queue 2241361, mean 1.69s per task
+  113.6 min: tasks 249286 (stay 87542, known 67111, new 78464, fail 16169, retry ok 0), |K| = 156020, queue 2246849, mean 1.69s per task
+  114.1 min: tasks 250215 (stay 87888, known 67486, new 78639, fail 16202, retry ok 0), |K| = 156368, queue 2251489, mean 1.69s per task
+  114.6 min: tasks 251586 (stay 88396, known 68022, new 78925, fail 16243, retry ok 0), |K| = 156931, queue 2259125, mean 1.69s per task
+  115.1 min: tasks 252766 (stay 88766, known 68443, new 79214, fail 16343, retry ok 0), |K| = 157500, queue 2267049, mean 1.69s per task
+  115.6 min: tasks 253975 (stay 89158, known 68960, new 79464, fail 16393, retry ok 0), |K| = 157991, queue 2273696, mean 1.69s per task
+  116.2 min: tasks 255100 (stay 89585, known 69395, new 79686, fail 16434, retry ok 0), |K| = 158431, queue 2279611, mean 1.69s per task
+  116.6 min: tasks 256243 (stay 89999, known 69873, new 79895, fail 16476, retry ok 0), |K| = 158848, queue 2285140, mean 1.69s per task
+  117.2 min: tasks 256970 (stay 90310, known 70096, new 80002, fail 16562, retry ok 0), |K| = 159062, queue 2287837, mean 1.69s per task
+  117.7 min: tasks 258519 (stay 91154, known 70498, new 80262, fail 16605, retry ok 0), |K| = 159580, queue 2294576, mean 1.69s per task
+  118.2 min: tasks 259898 (stay 91625, known 71041, new 80561, fail 16671, retry ok 0), |K| = 160176, queue 2302739, mean 1.69s per task
+  118.7 min: tasks 261439 (stay 92319, known 71577, new 80828, fail 16715, retry ok 0), |K| = 160702, queue 2309608, mean 1.69s per task
+  119.2 min: tasks 262313 (stay 92646, known 71908, new 80986, fail 16773, retry ok 0), |K| = 161017, queue 2313774, mean 1.69s per task
+  119.7 min: tasks 262843 (stay 92763, known 72162, new 81082, fail 16836, retry ok 0), |K| = 161208, queue 2316300, mean 1.69s per task
+  120.2 min: tasks 263350 (stay 92902, known 72393, new 81156, fail 16899, retry ok 0), |K| = 161355, queue 2318145, mean 1.69s per task
+  120.7 min: tasks 264345 (stay 93269, known 72753, new 81360, fail 16963, retry ok 0), |K| = 161760, queue 2323630, mean 1.69s per task
+  121.2 min: tasks 265564 (stay 93742, known 73205, new 81591, fail 17026, retry ok 0), |K| = 162221, queue 2329787, mean 1.69s per task
+  121.7 min: tasks 265872 (stay 93851, known 73315, new 81639, fail 17067, retry ok 0), |K| = 162317, queue 2331015, mean 1.70s per task
+  122.2 min: tasks 266422 (stay 94072, known 73495, new 81745, fail 17110, retry ok 0), |K| = 162525, queue 2333793, mean 1.70s per task
+  122.7 min: tasks 267328 (stay 94515, known 73738, new 81888, fail 17187, retry ok 0), |K| = 162811, queue 2337463, mean 1.70s per task
+  123.2 min: tasks 268554 (stay 95103, known 74076, new 82118, fail 17257, retry ok 0), |K| = 163271, queue 2343597, mean 1.70s per task
+  123.7 min: tasks 269493 (stay 95478, known 74417, new 82290, fail 17308, retry ok 0), |K| = 163609, queue 2348066, mean 1.70s per task
+  124.2 min: tasks 270660 (stay 95942, known 74836, new 82500, fail 17382, retry ok 0), |K| = 164028, queue 2353603, mean 1.70s per task
+  124.7 min: tasks 271757 (stay 96337, known 75192, new 82729, fail 17499, retry ok 0), |K| = 164479, queue 2359722, mean 1.70s per task
+  125.2 min: tasks 273081 (stay 96796, known 75697, new 82991, fail 17597, retry ok 0), |K| = 164999, queue 2366718, mean 1.70s per task
+  125.7 min: tasks 274474 (stay 97366, known 76176, new 83240, fail 17692, retry ok 0), |K| = 165492, queue 2373213, mean 1.70s per task
+  126.2 min: tasks 275416 (stay 97723, known 76514, new 83425, fail 17754, retry ok 0), |K| = 165860, queue 2378160, mean 1.70s per task
+  126.7 min: tasks 276055 (stay 97955, known 76685, new 83552, fail 17863, retry ok 0), |K| = 166114, queue 2381584, mean 1.70s per task
+  127.2 min: tasks 276551 (stay 98146, known 76818, new 83649, fail 17938, retry ok 0), |K| = 166307, queue 2384176, mean 1.71s per task
+  127.7 min: tasks 277268 (stay 98419, known 77002, new 83793, fail 18054, retry ok 0), |K| = 166595, queue 2388067, mean 1.71s per task
+  128.2 min: tasks 277907 (stay 98619, known 77183, new 83919, fail 18186, retry ok 0), |K| = 166845, queue 2391428, mean 1.71s per task
+  128.7 min: tasks 278520 (stay 98802, known 77405, new 84012, fail 18301, retry ok 0), |K| = 167030, queue 2393775, mean 1.72s per task
+  129.2 min: tasks 279220 (stay 98944, known 77795, new 84129, fail 18352, retry ok 0), |K| = 167261, queue 2396771, mean 1.72s per task
+  129.7 min: tasks 280020 (stay 99166, known 78180, new 84263, fail 18411, retry ok 0), |K| = 167527, queue 2400227, mean 1.72s per task
+  130.2 min: tasks 281023 (stay 99535, known 78606, new 84432, fail 18450, retry ok 0), |K| = 167861, queue 2404568, mean 1.72s per task
+  130.7 min: tasks 282179 (stay 99975, known 79040, new 84639, fail 18525, retry ok 0), |K| = 168273, queue 2410004, mean 1.72s per task
+  131.2 min: tasks 283607 (stay 100518, known 79558, new 84920, fail 18611, retry ok 0), |K| = 168826, queue 2417424, mean 1.72s per task
+  131.7 min: tasks 284400 (stay 100728, known 79970, new 85058, fail 18644, retry ok 0), |K| = 169100, queue 2421017, mean 1.72s per task
+  132.2 min: tasks 285408 (stay 101047, known 80434, new 85242, fail 18685, retry ok 0), |K| = 169466, queue 2425863, mean 1.72s per task
+  132.7 min: tasks 286650 (stay 101527, known 80900, new 85467, fail 18756, retry ok 0), |K| = 169912, queue 2431758, mean 1.72s per task
+  133.2 min: tasks 288053 (stay 102011, known 81519, new 85697, fail 18826, retry ok 0), |K| = 170369, queue 2437668, mean 1.72s per task
+  133.7 min: tasks 289027 (stay 102255, known 81958, new 85899, fail 18915, retry ok 0), |K| = 170769, queue 2443092, mean 1.72s per task
+  134.2 min: tasks 290233 (stay 102638, known 82484, new 86096, fail 19015, retry ok 0), |K| = 171160, queue 2448142, mean 1.72s per task
+  134.7 min: tasks 291360 (stay 103040, known 82995, new 86262, fail 19063, retry ok 0), |K| = 171486, queue 2452232, mean 1.72s per task
+  135.2 min: tasks 292500 (stay 103447, known 83453, new 86463, fail 19137, retry ok 0), |K| = 171884, queue 2457459, mean 1.72s per task
+  135.7 min: tasks 293464 (stay 103710, known 83922, new 86616, fail 19216, retry ok 0), |K| = 172187, queue 2461344, mean 1.72s per task
+  136.2 min: tasks 294214 (stay 103898, known 84315, new 86738, fail 19263, retry ok 0), |K| = 172429, queue 2464465, mean 1.72s per task
+  136.7 min: tasks 294883 (stay 104110, known 84605, new 86841, fail 19327, retry ok 0), |K| = 172632, queue 2467044, mean 1.72s per task
+  137.2 min: tasks 295630 (stay 104322, known 84971, new 86978, fail 19359, retry ok 0), |K| = 172902, queue 2470618, mean 1.72s per task
+  137.7 min: tasks 296281 (stay 104483, known 85306, new 87093, fail 19399, retry ok 0), |K| = 173129, queue 2473598, mean 1.73s per task
+  138.2 min: tasks 297336 (stay 104780, known 85796, new 87272, fail 19488, retry ok 0), |K| = 173484, queue 2478223, mean 1.73s per task
+  138.7 min: tasks 298675 (stay 105281, known 86329, new 87511, fail 19554, retry ok 0), |K| = 173959, queue 2484485, mean 1.73s per task
+  139.2 min: tasks 300004 (stay 105715, known 86849, new 87823, fail 19617, retry ok 0), |K| = 174580, queue 2493091, mean 1.72s per task
+  139.7 min: tasks 301242 (stay 106110, known 87341, new 88052, fail 19739, retry ok 0), |K| = 175034, queue 2499117, mean 1.72s per task
+  140.2 min: tasks 302411 (stay 106489, known 87809, new 88287, fail 19826, retry ok 0), |K| = 175501, queue 2505420, mean 1.72s per task
+  140.7 min: tasks 303720 (stay 106990, known 88307, new 88518, fail 19905, retry ok 0), |K| = 175960, queue 2511455, mean 1.72s per task
+  141.2 min: tasks 304733 (stay 107327, known 88719, new 88729, fail 19958, retry ok 0), |K| = 176382, queue 2517194, mean 1.72s per task
+  141.7 min: tasks 305755 (stay 107674, known 89123, new 88932, fail 20026, retry ok 0), |K| = 176785, queue 2522620, mean 1.72s per task
+  142.2 min: tasks 307220 (stay 108268, known 89663, new 89196, fail 20093, retry ok 0), |K| = 177311, queue 2529571, mean 1.72s per task
+  142.7 min: tasks 308392 (stay 108705, known 90111, new 89388, fail 20188, retry ok 0), |K| = 177692, queue 2534506, mean 1.72s per task
+  143.2 min: tasks 309640 (stay 109110, known 90638, new 89647, fail 20245, retry ok 0), |K| = 178206, queue 2541471, mean 1.72s per task
+  143.7 min: tasks 310368 (stay 109267, known 91039, new 89744, fail 20318, retry ok 0), |K| = 178400, queue 2543847, mean 1.72s per task
+  144.2 min: tasks 311374 (stay 109589, known 91505, new 89927, fail 20353, retry ok 0), |K| = 178762, queue 2548633, mean 1.72s per task
+  144.7 min: tasks 312350 (stay 109933, known 91923, new 90094, fail 20400, retry ok 0), |K| = 179096, queue 2553001, mean 1.72s per task
+  145.2 min: tasks 313346 (stay 110272, known 92378, new 90238, fail 20458, retry ok 0), |K| = 179384, queue 2556613, mean 1.72s per task
+  145.7 min: tasks 314169 (stay 110547, known 92766, new 90365, fail 20491, retry ok 0), |K| = 179637, queue 2559838, mean 1.72s per task
+  146.2 min: tasks 315140 (stay 110888, known 93202, new 90517, fail 20533, retry ok 0), |K| = 179939, queue 2563699, mean 1.72s per task
+  146.7 min: tasks 316248 (stay 111234, known 93743, new 90699, fail 20572, retry ok 0), |K| = 180300, queue 2568367, mean 1.72s per task
+  147.2 min: tasks 317468 (stay 111741, known 94230, new 90870, fail 20627, retry ok 0), |K| = 180640, queue 2572587, mean 1.72s per task
+  147.7 min: tasks 318486 (stay 112039, known 94749, new 91027, fail 20671, retry ok 0), |K| = 180948, queue 2576497, mean 1.72s per task
+  148.2 min: tasks 319151 (stay 112236, known 95063, new 91121, fail 20731, retry ok 0), |K| = 181132, queue 2578776, mean 1.72s per task
+  148.7 min: tasks 320143 (stay 112558, known 95563, new 91262, fail 20760, retry ok 0), |K| = 181411, queue 2582248, mean 1.72s per task
+  149.2 min: tasks 320959 (stay 112788, known 96015, new 91362, fail 20794, retry ok 0), |K| = 181607, queue 2584568, mean 1.73s per task
+  149.7 min: tasks 321803 (stay 113052, known 96451, new 91462, fail 20838, retry ok 0), |K| = 181806, queue 2586908, mean 1.73s per task
+  150.2 min: tasks 322643 (stay 113308, known 96881, new 91579, fail 20875, retry ok 0), |K| = 182037, queue 2589764, mean 1.73s per task
+  150.7 min: tasks 323380 (stay 113505, known 97267, new 91681, fail 20927, retry ok 0), |K| = 182237, queue 2592227, mean 1.73s per task
+  151.2 min: tasks 324382 (stay 113886, known 97683, new 91813, fail 21000, retry ok 0), |K| = 182497, queue 2595385, mean 1.73s per task
+  151.7 min: tasks 325393 (stay 114200, known 98185, new 91962, fail 21046, retry ok 0), |K| = 182790, queue 2599062, mean 1.73s per task
+  152.2 min: tasks 326310 (stay 114516, known 98635, new 92077, fail 21082, retry ok 0), |K| = 183017, queue 2601777, mean 1.73s per task
+  152.7 min: tasks 327402 (stay 114925, known 99074, new 92260, fail 21143, retry ok 0), |K| = 183380, queue 2606493, mean 1.73s per task
+  153.2 min: tasks 328723 (stay 115353, known 99687, new 92476, fail 21207, retry ok 0), |K| = 183810, queue 2612052, mean 1.73s per task
+  153.7 min: tasks 329938 (stay 115743, known 100311, new 92635, fail 21249, retry ok 0), |K| = 184124, queue 2615861, mean 1.73s per task
+  154.2 min: tasks 331312 (stay 116254, known 100903, new 92840, fail 21315, retry ok 0), |K| = 184532, queue 2621027, mean 1.73s per task
+  154.7 min: tasks 332619 (stay 116882, known 101351, new 93044, fail 21342, retry ok 0), |K| = 184934, queue 2626142, mean 1.73s per task
+  155.2 min: tasks 334293 (stay 117672, known 101923, new 93310, fail 21388, retry ok 0), |K| = 185459, queue 2632867, mean 1.73s per task
+  155.7 min: tasks 335256 (stay 117989, known 102388, new 93438, fail 21441, retry ok 0), |K| = 185708, queue 2635887, mean 1.73s per task
+  156.2 min: tasks 335670 (stay 118085, known 102618, new 93493, fail 21474, retry ok 0), |K| = 185813, queue 2637153, mean 1.73s per task
+  156.7 min: tasks 336660 (stay 118492, known 102966, new 93639, fail 21563, retry ok 0), |K| = 186105, queue 2640835, mean 1.73s per task
+  157.2 min: tasks 337707 (stay 118916, known 103349, new 93790, fail 21652, retry ok 0), |K| = 186406, queue 2644604, mean 1.73s per task
+  157.7 min: tasks 338269 (stay 119110, known 103589, new 93871, fail 21699, retry ok 0), |K| = 186568, queue 2646634, mean 1.73s per task
+  158.2 min: tasks 338978 (stay 119355, known 103919, new 93953, fail 21751, retry ok 0), |K| = 186732, queue 2648549, mean 1.73s per task
+  158.7 min: tasks 339733 (stay 119616, known 104265, new 94052, fail 21800, retry ok 0), |K| = 186930, queue 2650962, mean 1.74s per task
+  159.2 min: tasks 340609 (stay 119927, known 104636, new 94191, fail 21855, retry ok 0), |K| = 187204, queue 2654470, mean 1.74s per task
+  159.7 min: tasks 341515 (stay 120277, known 104978, new 94347, fail 21913, retry ok 0), |K| = 187514, queue 2658527, mean 1.74s per task
+  160.2 min: tasks 342639 (stay 120687, known 105391, new 94539, fail 22022, retry ok 0), |K| = 187897, queue 2663528, mean 1.74s per task
+  160.7 min: tasks 343736 (stay 121177, known 105790, new 94678, fail 22091, retry ok 0), |K| = 188173, queue 2666864, mean 1.74s per task
+  161.2 min: tasks 345082 (stay 121848, known 106223, new 94879, fail 22132, retry ok 0), |K| = 188574, queue 2671917, mean 1.74s per task
+  161.7 min: tasks 346276 (stay 122353, known 106677, new 95057, fail 22189, retry ok 0), |K| = 188929, queue 2676403, mean 1.73s per task
+  162.2 min: tasks 347341 (stay 122721, known 107154, new 95206, fail 22260, retry ok 0), |K| = 189227, queue 2680106, mean 1.73s per task
+  162.7 min: tasks 348572 (stay 123281, known 107599, new 95367, fail 22325, retry ok 0), |K| = 189545, queue 2683971, mean 1.73s per task
+  163.2 min: tasks 350112 (stay 123856, known 108193, new 95638, fail 22425, retry ok 0), |K| = 190084, queue 2691055, mean 1.73s per task
+  163.7 min: tasks 351759 (stay 124627, known 108773, new 95889, fail 22470, retry ok 0), |K| = 190580, queue 2697336, mean 1.73s per task
+  164.2 min: tasks 352608 (stay 124920, known 109140, new 96024, fail 22524, retry ok 0), |K| = 190850, queue 2700807, mean 1.73s per task
+  164.7 min: tasks 353412 (stay 125205, known 109453, new 96163, fail 22591, retry ok 0), |K| = 191128, queue 2704451, mean 1.73s per task
+  165.2 min: tasks 353863 (stay 125335, known 109657, new 96240, fail 22631, retry ok 0), |K| = 191282, queue 2706464, mean 1.73s per task
+  165.7 min: tasks 355018 (stay 125676, known 110202, new 96414, fail 22726, retry ok 0), |K| = 191628, queue 2710848, mean 1.73s per task
+  166.2 min: tasks 356383 (stay 126203, known 110731, new 96613, fail 22836, retry ok 0), |K| = 192023, queue 2715800, mean 1.73s per task
+  166.7 min: tasks 357048 (stay 126444, known 110987, new 96719, fail 22898, retry ok 0), |K| = 192234, queue 2718517, mean 1.73s per task
+  167.2 min: tasks 358347 (stay 126975, known 111479, new 96928, fail 22965, retry ok 0), |K| = 192650, queue 2723869, mean 1.73s per task
+  167.7 min: tasks 359530 (stay 127442, known 111953, new 97099, fail 23036, retry ok 0), |K| = 192990, queue 2728125, mean 1.73s per task
+  168.2 min: tasks 360811 (stay 127870, known 112525, new 97283, fail 23133, retry ok 0), |K| = 193357, queue 2732717, mean 1.73s per task
+  168.7 min: tasks 362099 (stay 128329, known 113007, new 97505, fail 23258, retry ok 0), |K| = 193797, queue 2738468, mean 1.73s per task
+  169.2 min: tasks 363594 (stay 128839, known 113641, new 97746, fail 23368, retry ok 0), |K| = 194275, queue 2744628, mean 1.73s per task
+  169.7 min: tasks 365050 (stay 129328, known 114336, new 97958, fail 23428, retry ok 0), |K| = 194696, queue 2749901, mean 1.73s per task
+  170.2 min: tasks 366603 (stay 129919, known 115040, new 98159, fail 23485, retry ok 0), |K| = 195095, queue 2754741, mean 1.73s per task
+  170.7 min: tasks 367951 (stay 130339, known 115715, new 98364, fail 23533, retry ok 0), |K| = 195501, queue 2759883, mean 1.72s per task
+  171.3 min: tasks 369153 (stay 130777, known 116261, new 98538, fail 23577, retry ok 0), |K| = 195846, queue 2764198, mean 1.72s per task
+  171.7 min: tasks 369805 (stay 131016, known 116501, new 98625, fail 23663, retry ok 0), |K| = 196020, queue 2766330, mean 1.72s per task
+  172.2 min: tasks 370369 (stay 131220, known 116712, new 98706, fail 23731, retry ok 0), |K| = 196182, queue 2768358, mean 1.73s per task
+  172.7 min: tasks 371369 (stay 131604, known 117085, new 98843, fail 23837, retry ok 0), |K| = 196454, queue 2771712, mean 1.73s per task
+  173.2 min: tasks 372800 (stay 132171, known 117660, new 99058, fail 23911, retry ok 0), |K| = 196882, queue 2777127, mean 1.73s per task
+  173.7 min: tasks 373896 (stay 132482, known 118173, new 99220, fail 24021, retry ok 0), |K| = 197203, queue 2781167, mean 1.73s per task
+  174.2 min: tasks 375105 (stay 132923, known 118697, new 99393, fail 24092, retry ok 0), |K| = 197544, queue 2785414, mean 1.73s per task
+  174.7 min: tasks 376276 (stay 133412, known 119097, new 99584, fail 24183, retry ok 0), |K| = 197923, queue 2790307, mean 1.73s per task
+  175.2 min: tasks 377474 (stay 133861, known 119650, new 99728, fail 24235, retry ok 0), |K| = 198209, queue 2793685, mean 1.73s per task
+  175.7 min: tasks 378905 (stay 134480, known 120192, new 99942, fail 24291, retry ok 0), |K| = 198635, queue 2799070, mean 1.72s per task
+  176.2 min: tasks 380004 (stay 134860, known 120673, new 100117, fail 24354, retry ok 0), |K| = 198984, queue 2803555, mean 1.72s per task
+  176.7 min: tasks 381173 (stay 135317, known 121168, new 100276, fail 24412, retry ok 0), |K| = 199301, queue 2807458, mean 1.72s per task
+  177.2 min: tasks 382150 (stay 135741, known 121444, new 100420, fail 24545, retry ok 0), |K| = 199589, queue 2811089, mean 1.72s per task
+  177.7 min: tasks 382831 (stay 136052, known 121640, new 100527, fail 24612, retry ok 0), |K| = 199803, queue 2813832, mean 1.72s per task
+  178.2 min: tasks 383420 (stay 136259, known 121888, new 100600, fail 24673, retry ok 0), |K| = 199949, queue 2815579, mean 1.73s per task
+  178.7 min: tasks 384042 (stay 136415, known 122247, new 100663, fail 24717, retry ok 0), |K| = 200074, queue 2816957, mean 1.73s per task
+  179.2 min: tasks 385016 (stay 136782, known 122665, new 100788, fail 24781, retry ok 0), |K| = 200322, queue 2819952, mean 1.73s per task
+  179.7 min: tasks 386383 (stay 137407, known 123158, new 100982, fail 24836, retry ok 0), |K| = 200707, queue 2824751, mean 1.73s per task
+  180.2 min: tasks 387699 (stay 137990, known 123635, new 101170, fail 24904, retry ok 0), |K| = 201082, queue 2829428, mean 1.73s per task
+  180.7 min: tasks 388462 (stay 138226, known 123990, new 101288, fail 24958, retry ok 0), |K| = 201318, queue 2832441, mean 1.73s per task
+  181.3 min: tasks 389313 (stay 138500, known 124348, new 101413, fail 25052, retry ok 0), |K| = 201565, queue 2835543, mean 1.73s per task
+  181.8 min: tasks 390308 (stay 138880, known 124737, new 101559, fail 25132, retry ok 0), |K| = 201855, queue 2839188, mean 1.73s per task
+  182.3 min: tasks 391337 (stay 139291, known 125091, new 101721, fail 25234, retry ok 0), |K| = 202178, queue 2843326, mean 1.73s per task
+  182.8 min: tasks 392416 (stay 139644, known 125538, new 101873, fail 25361, retry ok 0), |K| = 202481, queue 2847095, mean 1.73s per task
+  183.3 min: tasks 393004 (stay 139860, known 125727, new 101964, fail 25453, retry ok 0), |K| = 202663, queue 2849419, mean 1.73s per task
+  183.8 min: tasks 393542 (stay 140064, known 125909, new 102045, fail 25524, retry ok 0), |K| = 202824, queue 2851457, mean 1.73s per task
+  184.3 min: tasks 394249 (stay 140373, known 126129, new 102146, fail 25601, retry ok 0), |K| = 203023, queue 2853934, mean 1.74s per task
+  184.8 min: tasks 395121 (stay 140729, known 126457, new 102252, fail 25683, retry ok 0), |K| = 203233, queue 2856422, mean 1.74s per task
+  185.3 min: tasks 396192 (stay 141143, known 126825, new 102387, fail 25837, retry ok 0), |K| = 203501, queue 2859639, mean 1.74s per task
+  185.8 min: tasks 397490 (stay 141637, known 127341, new 102573, fail 25939, retry ok 0), |K| = 203871, queue 2864261, mean 1.74s per task
+  186.3 min: tasks 398380 (stay 142034, known 127635, new 102689, fail 26022, retry ok 0), |K| = 204103, queue 2867083, mean 1.74s per task
+  186.8 min: tasks 399130 (stay 142353, known 127892, new 102783, fail 26102, retry ok 0), |K| = 204290, queue 2869325, mean 1.74s per task
+  187.3 min: tasks 399965 (stay 142613, known 128242, new 102925, fail 26185, retry ok 0), |K| = 204571, queue 2872986, mean 1.74s per task
+  187.8 min: tasks 400849 (stay 142976, known 128553, new 103053, fail 26267, retry ok 0), |K| = 204824, queue 2876150, mean 1.74s per task
+  188.3 min: tasks 401989 (stay 143437, known 128923, new 103232, fail 26397, retry ok 0), |K| = 205181, queue 2880722, mean 1.74s per task
+  188.8 min: tasks 403247 (stay 143963, known 129363, new 103404, fail 26517, retry ok 0), |K| = 205524, queue 2884953, mean 1.74s per task
+  189.3 min: tasks 404383 (stay 144381, known 129797, new 103555, fail 26650, retry ok 0), |K| = 205823, queue 2888616, mean 1.74s per task
+  189.8 min: tasks 405318 (stay 144655, known 130156, new 103726, fail 26781, retry ok 0), |K| = 206164, queue 2893121, mean 1.74s per task
+  190.3 min: tasks 406289 (stay 145061, known 130492, new 103846, fail 26890, retry ok 0), |K| = 206403, queue 2895976, mean 1.74s per task
+  190.8 min: tasks 407285 (stay 145498, known 130808, new 103987, fail 26992, retry ok 0), |K| = 206684, queue 2899474, mean 1.74s per task
+  191.3 min: tasks 408622 (stay 146066, known 131316, new 104179, fail 27061, retry ok 0), |K| = 207066, queue 2904298, mean 1.74s per task
+  191.8 min: tasks 409915 (stay 146608, known 131807, new 104354, fail 27146, retry ok 0), |K| = 207414, queue 2908524, mean 1.74s per task
+  192.3 min: tasks 410912 (stay 147016, known 132156, new 104496, fail 27244, retry ok 0), |K| = 207696, queue 2912039, mean 1.74s per task
+  192.8 min: tasks 412118 (stay 147416, known 132698, new 104666, fail 27338, retry ok 0), |K| = 208035, queue 2916274, mean 1.74s per task
+  193.3 min: tasks 413106 (stay 147719, known 133161, new 104808, fail 27418, retry ok 0), |K| = 208317, queue 2919781, mean 1.74s per task
+  193.8 min: tasks 414059 (stay 148076, known 133532, new 104956, fail 27495, retry ok 0), |K| = 208609, queue 2923500, mean 1.74s per task
+  194.3 min: tasks 415554 (stay 148790, known 134038, new 105168, fail 27558, retry ok 0), |K| = 209030, queue 2928741, mean 1.74s per task
+  194.8 min: tasks 416440 (stay 149178, known 134312, new 105287, fail 27663, retry ok 0), |K| = 209267, queue 2931648, mean 1.74s per task
+  195.3 min: tasks 416994 (stay 149372, known 134494, new 105381, fail 27747, retry ok 0), |K| = 209455, queue 2934101, mean 1.74s per task
+  195.8 min: tasks 417642 (stay 149601, known 134720, new 105486, fail 27835, retry ok 0), |K| = 209665, queue 2936813, mean 1.74s per task
+  196.3 min: tasks 418405 (stay 149864, known 134988, new 105597, fail 27956, retry ok 0), |K| = 209886, queue 2939586, mean 1.74s per task
+  196.8 min: tasks 419455 (stay 150270, known 135376, new 105736, fail 28073, retry ok 0), |K| = 210164, queue 2943002, mean 1.74s per task
+  197.3 min: tasks 420804 (stay 150823, known 135876, new 105929, fail 28176, retry ok 0), |K| = 210550, queue 2947811, mean 1.74s per task
+  197.8 min: tasks 421933 (stay 151310, known 136311, new 106081, fail 28231, retry ok 0), |K| = 210853, queue 2951532, mean 1.74s per task
+  198.3 min: tasks 422844 (stay 151713, known 136628, new 106182, fail 28321, retry ok 0), |K| = 211051, queue 2953789, mean 1.74s per task
+  198.8 min: tasks 423738 (stay 152089, known 136981, new 106289, fail 28379, retry ok 0), |K| = 211264, queue 2956302, mean 1.74s per task
+  199.3 min: tasks 425047 (stay 152717, known 137472, new 106423, fail 28435, retry ok 0), |K| = 211531, queue 2959264, mean 1.74s per task
+  199.8 min: tasks 425968 (stay 153081, known 137844, new 106531, fail 28512, retry ok 0), |K| = 211747, queue 2961800, mean 1.74s per task
+  200.3 min: tasks 426455 (stay 153232, known 138059, new 106603, fail 28561, retry ok 0), |K| = 211890, queue 2963777, mean 1.74s per task
+  200.6 min: tasks 426463 (stay 153232, known 138059, new 106604, fail 28568, retry ok 0), |K| = 211892, queue 2963809, mean 1.75s per task
+final: {"tasks": 426463, "stay": 153232, "known": 138059, "new": 106604, "conj_new": 105287, "fail": 28568, "retry_ok": 0, "tsum": 744197.0251264572}; |K| = 211892; queue left 2963809; queue empty: False; closed: False
+bfs_node: done Mon Nov 23 13:34:27 EST 2026
+rc=0 end 2026-11-23T13:34:27-05:00
+
