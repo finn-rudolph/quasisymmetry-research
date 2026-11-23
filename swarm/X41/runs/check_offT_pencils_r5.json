@@ -1,0 +1,116 @@
+{
+  "passed": true,
+  "seconds": 67.80171156600409,
+  "peak_RSS_KB": 32648,
+  "limit_reason": null,
+  "fatal_log_messages": [],
+  "updated": "2026-11-22 22:46 by X41 (Codex)",
+  "fixed": "r",
+  "value": 5,
+  "pencils": [
+    {
+      "model": "bfree",
+      "pair": [
+        0,
+        1
+      ],
+      "size": 27,
+      "degree": 379,
+      "proved_evaluation_degree_bound": 380,
+      "distinct_exact_evaluations": 381
+    },
+    {
+      "model": "bfree",
+      "pair": [
+        0,
+        2
+      ],
+      "size": 29,
+      "degree": 436,
+      "proved_evaluation_degree_bound": 441,
+      "distinct_exact_evaluations": 442
+    },
+    {
+      "model": "bfreelocal",
+      "pair": [
+        0,
+        2
+      ],
+      "size": 31,
+      "degree": 497,
+      "proved_evaluation_degree_bound": 502,
+      "distinct_exact_evaluations": 503
+    },
+    {
+      "model": "bfreeprofile",
+      "pair": [
+        0,
+        1
+      ],
+      "size": 29,
+      "degree": 490,
+      "proved_evaluation_degree_bound": 495,
+      "distinct_exact_evaluations": 496
+    }
+  ],
+  "primitive_final_gcd": "1",
+  "sources": {
+    "swarm/X41/runs/check_offT_cofactors.json.gz": "f45fb2a9fd6c6d076447d8ff1b2787c294d439a93e6d5ee8556fbd40fe8d42e1",
+    "swarm/X41/runs/check_offT_minors.json": "9df8e694c7b1aab8bea6b96da2d079849630b76e40e1933ee2b5b6c481c9d602",
+    "swarm/X41/runs/offT_r5_gcd.json": "61f0af3e6581d0a5033e6211ac996f38a460a65c572c7683c7f618364ff1ba54",
+    "swarm/X41/runs/scaled_offset_resultant_bfree_r5.json.gz": "0663dcc72f67a5177d080551c1285c6e20ed54c7a839a222ec2852c9f7c3690e",
+    "swarm/X41/runs/scaled_offset_resultant_bfreelocal_r5.json.gz": "01a7b3d35f9e852e08b35ee4ade755ce6107e6f9ef69fc3bf28a61ac9ca1bd0a",
+    "swarm/X41/runs/scaled_offset_resultant_bfreeprofile_r5.json.gz": "819d9d1c553b96df5fa18b45f60200c6b1e06354b90a5203328ee4fb9433f241"
+  },
+  "artifacts": [
+    {
+      "name": "check_offT_pencils_r5.arithinput000.sing",
+      "bytes": 1696000,
+      "sha256": "147a0a0a27620ce288eaf3a011b7c23673d2f4e8e651202fdeadd0d9ae999a2f",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_offT_pencils_r5.arithinput000.sing",
+          "sha256": "147a0a0a27620ce288eaf3a011b7c23673d2f4e8e651202fdeadd0d9ae999a2f"
+        }
+      ]
+    },
+    {
+      "name": "check_offT_pencils_r5.arithinput001.sing",
+      "bytes": 1172589,
+      "sha256": "67efc029e70ecf2e144e85e08e64ead54f27ccedd5ccc534693d5551339d2296",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_offT_pencils_r5.arithinput001.sing",
+          "sha256": "67efc029e70ecf2e144e85e08e64ead54f27ccedd5ccc534693d5551339d2296"
+        }
+      ]
+    },
+    {
+      "name": "check_offT_pencils_r5.sing",
+      "bytes": 113574,
+      "sha256": "3739cb508f90ae1b59f71acc897ab9d1d90e962e88a73ad7daa86adc02994f1a",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_offT_pencils_r5.sing",
+          "sha256": "3739cb508f90ae1b59f71acc897ab9d1d90e962e88a73ad7daa86adc02994f1a"
+        }
+      ]
+    },
+    {
+      "name": "check_offT_pencils_r5.solver.txt",
+      "bytes": 738,
+      "sha256": "8ac0fed24c2a571d8fcce56fb0e9e33c1432fb8f9c97565934e6ca26eaa0d2e7",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_offT_pencils_r5.solver.txt",
+          "sha256": "8ac0fed24c2a571d8fcce56fb0e9e33c1432fb8f9c97565934e6ca26eaa0d2e7"
+        }
+      ]
+    }
+  ],
+  "scope": "Independent source Sylvester matrices and exact integer determinant evaluations at more than proved polynomial degree. All4 entire resultant pencils and their gcd are certified. At r5 the first degree379 attains the independently proved global bound; at z1 common vertical factors lie only on r0 orr2."
+}

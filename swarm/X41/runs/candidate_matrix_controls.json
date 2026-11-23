@@ -1,0 +1,68 @@
+{
+  "updated": "2026-11-22 22:47",
+  "controls": [
+    {
+      "prime": 37,
+      "h": 1,
+      "g": 19,
+      "lambda_values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "determinants": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "identically_zero_by_degree9": true,
+      "all_six_commutators_zero": true
+    },
+    {
+      "prime": 65521,
+      "h": 1,
+      "g": 6,
+      "lambda_values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "determinants": [
+        11982,
+        18177,
+        50214,
+        43288,
+        45224,
+        46795,
+        539,
+        2111,
+        51218,
+        1830
+      ],
+      "identically_zero_by_degree9": false,
+      "all_six_commutators_zero": true
+    }
+  ],
+  "scope": "Exact whole-matrix finite-field controls, not a substitute for the characteristic-zero source identities."
+}

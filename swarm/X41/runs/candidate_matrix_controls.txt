@@ -1,0 +1,1 @@
+PASS two known parameter controls, ten pencil evaluations each, all matrix commutators; seconds 0.572

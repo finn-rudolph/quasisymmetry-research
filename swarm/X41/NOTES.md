@@ -1,6 +1,14 @@
-Last updated 2026-11-22 22:45 by X41 (Codex)
+Last updated 2026-11-22 22:56 by X41 (Codex)
 
 Status: RESUMED by explicit user/orchestrator instruction. Turn1 report archived as result_turn1.md; the active target is all-parameter Sigma10 and Gamma11.
+
+## 2026-11-22 22:56: complete rational RUR candidates; main exact Q verification started
+
+- ALL806 coefficients of each derivative coordinate NX,NY,NH are reconstructed with structured denominator factors and agree with independentp65521^128. Together withP this is a complete explicit RUR CANDIDATE. NX,NY,NH common-denominator sizes7604,12193,7691bits; everycoefficient margin passed. rur_smooth_coordinates.py took459s/128MB. Balanced recovery missed highdenominators, but the structured recovery succeeds. No exactQsource claim until the next check completes.
+- Root main session93206 now runs rur_exact_source.py underSW_TIMEOUT10800/SW_MEM_GB6, allfourrows. It clears rational coordinate andderivative denominators, evaluates the integer homogenized source viaHorner, and requires exact integer polynomial division byprimitiveP followedbymultiplicationreplay. Toy source checks andplantedfaultPASS. Gausslemma permits integerquotients if the rationalidentity istrue, avoiding enormous fraction intermediates. Logs runs/rur_exact_source_Q_local6.txt; checkpointsaftereachrow. Keep polling; nofinalwhileactive.
+- Structure'sT R/Sparameterresultant rerun finished388s/426MB, with boundedshards saved; main slot explicitlyreleased. Its stage10specialization work now examines the atmostthree q=T=0 pairs, where the generic T support equation vanishesidenticallyinbackgroundA. Only lightmodular discovery isauthorized alongside mainQverification.
+- New exactscaled9x9 obstructionmatrices andexact row/columnchartfactor divisions are ready: constructed_scaled_matrices.* andconstructed_matrix_content.*. Afterprovedcommonr^11(r+6)^6(r-2)^21 removal, determinantassignmentbounds are(r,z)<=(183,56). Modular10-coefficient pencil interpolation givesactual(182,56), furtherapparentguardcontent andgcd1; those additionalfactor/divisibility observations aremodularCLAIMonly. ExactQnormexpansion waitsbehind mainverification orcluster.
+- IndependentoffT source/minor/leading-degree gates allPASS; full8resultantpolynomial replays remainactive. Fullguardemptiness andA18alreadyPASS. Noresult.md andno newclusterOUT.
 
 ## 2026-11-22 22:45: uniform free-nine basis and complete parameter-polynomial candidate
 

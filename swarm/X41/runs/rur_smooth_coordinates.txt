@@ -2,3 +2,36 @@ BEGIN NX base_bits 6287
 PROGRESS NX 805 accepted 1 independent_matches 1 margin 10043 seconds 4.41
 PROGRESS NX 800 accepted 6 independent_matches 6 margin 9743 seconds 5.13
 PROGRESS NX 700 accepted 106 independent_matches 106 margin 7848 seconds 21.05
+PROGRESS NX 600 accepted 206 independent_matches 206 margin 7136 seconds 38.38
+PROGRESS NX 500 accepted 306 independent_matches 306 margin 6887 seconds 56.22
+PROGRESS NX 400 accepted 406 independent_matches 406 margin 6966 seconds 74.16
+PROGRESS NX 300 accepted 506 independent_matches 506 margin 7354 seconds 91.69
+PROGRESS NX 200 accepted 606 independent_matches 606 margin 7913 seconds 108.58
+PROGRESS NX 100 accepted 706 independent_matches 706 margin 8922 seconds 124.53
+PROGRESS NX 0 accepted 806 independent_matches 806 margin 10662 seconds 138.72
+POLYNOMIAL_COMPLETE NX {'accepted_count': 806, 'independent_prime_matches': 806, 'common_denominator_bits': 7604}
+BEGIN NY base_bits 10860
+PROGRESS NY 805 accepted 1 independent_matches 1 margin 5404 seconds 139.41
+PROGRESS NY 800 accepted 6 independent_matches 6 margin 5122 seconds 140.46
+PROGRESS NY 700 accepted 106 independent_matches 106 margin 3234 seconds 162.63
+PROGRESS NY 600 accepted 206 independent_matches 206 margin 2530 seconds 185.71
+PROGRESS NY 500 accepted 306 independent_matches 306 margin 2281 seconds 209.19
+PROGRESS NY 400 accepted 406 independent_matches 406 margin 2359 seconds 232.6
+PROGRESS NY 300 accepted 506 independent_matches 506 margin 2746 seconds 255.81
+PROGRESS NY 200 accepted 606 independent_matches 606 margin 3300 seconds 278.68
+PROGRESS NY 100 accepted 706 independent_matches 706 margin 4311 seconds 300.89
+PROGRESS NY 0 accepted 806 independent_matches 806 margin 6078 seconds 321.89
+POLYNOMIAL_COMPLETE NY {'accepted_count': 806, 'independent_prime_matches': 806, 'common_denominator_bits': 12193}
+BEGIN NH base_bits 6374
+PROGRESS NH 805 accepted 1 independent_matches 1 margin 9957 seconds 323.61
+PROGRESS NH 800 accepted 6 independent_matches 6 margin 9658 seconds 324.35
+PROGRESS NH 700 accepted 106 independent_matches 106 margin 7759 seconds 340.52
+PROGRESS NH 600 accepted 206 independent_matches 206 margin 7054 seconds 358.04
+PROGRESS NH 500 accepted 306 independent_matches 306 margin 6795 seconds 376.03
+PROGRESS NH 400 accepted 406 independent_matches 406 margin 6877 seconds 394.02
+PROGRESS NH 300 accepted 506 independent_matches 506 margin 7263 seconds 411.56
+PROGRESS NH 200 accepted 606 independent_matches 606 margin 7805 seconds 428.58
+PROGRESS NH 100 accepted 706 independent_matches 706 margin 8824 seconds 444.59
+PROGRESS NH 0 accepted 806 independent_matches 806 margin 10581 seconds 458.96
+POLYNOMIAL_COMPLETE NH {'accepted_count': 806, 'independent_prime_matches': 806, 'common_denominator_bits': 7691}
+COMPLETE {'updated': '2026-11-22 22:52 by X41 (Codex)', 'summary': {'NX': {'accepted_count': 806, 'independent_prime_matches': 806, 'common_denominator_bits': 7604}, 'NY': {'accepted_count': 806, 'independent_prime_matches': 806, 'common_denominator_bits': 12193}, 'NH': {'accepted_count': 806, 'independent_prime_matches': 806, 'common_denominator_bits': 7691}}, 'all_candidates_pass': True, 'seconds': 459.4431873589929, 'peak_rss_kb': 127912, 'scope': 'Rational candidate discovery only; exact Q source verification required.'}

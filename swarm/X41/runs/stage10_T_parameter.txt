@@ -4,3 +4,6 @@ SUB S terms 2226 primitive 2226 degrees (0, 5, 36, 26) seconds 0.682
 SUB L terms 652 primitive 652 degrees (0, 3, 23, 16) seconds 0.818
 RESULTANT J L terms 4288 degrees (0, 0, 96, 72) seconds 1.221 rss 45268
 FACTORS [(1, 1, [1, 0]), (320, 1, [25, 19]), (1232, 1, [52, 35]), (3, 18, [1, 1])]
+RESULTANT R S terms 39177 degrees (0, 0, 286, 232) seconds 378.477 rss 425868
+FACTORS [(3, 1, [1, 1]), (232, 1, [21, 16]), (4775, 1, [101, 76]), (320, 4, [25, 19]), (3, 63, [1, 1])]
+DONE 387.993

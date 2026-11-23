@@ -1,4 +1,4 @@
-# Last updated 2026-11-22 22:37 by X41 (Codex), structural assistant
+# Last updated 2026-11-22 22:48 by X41 (Codex), structural assistant
 """Explicit parameter polynomials making the generic stage10 background covers finite."""
 import gzip,json,time,subprocess,resource
 from pathlib import Path
@@ -22,6 +22,10 @@ def add(k,q):
           'seconds',round(time.time()-start,3),'rss',resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,flush=True)
     save();assert resource.getrusage(resource.RUSAGE_SELF).ru_maxrss<200000,'light memory boundary'
 add('T_A_leading',c.from_dict({(0,0,m[2],m[3]):co for m,co in P['T'].to_dict().items() if m[0]==1}))
+z0=(2*r+6)/3
+t0=sum((c.constant(co)*r**m[2]*z0**m[3] for m,co in P['T'].to_dict().items() if m[0]==0),c.constant(0))
+assert t0==-(1515*r**3-6408*r**2+4484*r+144)/3
+out['identities']['T_q0']={'z':'(2*r+6)/3','T_constant':str(t0),'necessary_r_cubic':'1515*r^3-6408*r^2+4484*r+144'}
 add('E_B_leading',c.from_dict({(m[0],0,m[2],m[3]):co for m,co in P['E'].to_dict().items() if m[1]==4}))
 add('EJ_A24',T['E'].resultant(T['J'],'B'))
 l=B+c.constant(fmpq(2,3));EF,er=divmod(T['E'],l);SG,sr=divmod(T['S'],l);assert not er and not sr

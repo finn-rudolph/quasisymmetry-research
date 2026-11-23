@@ -1,0 +1,12 @@
+SELFTEST_PASS integer_homogenization exact_division fault_rejected
+INPUTS P_degree 806 P_height 6681 D_height 12917 image_heights [12916, 12920, 12917] max_homogeneous_degree 16
+DENOMINATOR_POWER 1 degree 805 height 12917 rss_kb 67440
+DENOMINATOR_POWER 2 degree 1610 height 25835 rss_kb 78136
+DENOMINATOR_POWER 3 degree 2415 height 38755 rss_kb 135372
+DENOMINATOR_POWER 4 degree 3220 height 51674 rss_kb 156492
+DENOMINATOR_POWER 5 degree 4025 height 64593 rss_kb 188784
+DENOMINATOR_POWER 6 degree 4830 height 77512 rss_kb 431728
+DENOMINATOR_POWER 7 degree 5635 height 90431 rss_kb 496692
+DENOMINATOR_POWER 8 degree 6440 height 103351 rss_kb 580668
+DENOMINATOR_POWER 9 degree 7245 height 116270 rss_kb 685916
+DENOMINATOR_POWER 10 degree 8050 height 129189 rss_kb 815144

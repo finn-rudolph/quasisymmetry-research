@@ -1,0 +1,128 @@
+{
+  "passed": true,
+  "seconds": 207.6491109130002,
+  "peak_RSS_KB": 40964,
+  "limit_reason": null,
+  "fatal_log_messages": [],
+  "updated": "2026-11-22 22:47 by X41 (Codex)",
+  "fixed": "z",
+  "value": 1,
+  "pencils": [
+    {
+      "model": "bfree",
+      "pair": [
+        0,
+        1
+      ],
+      "size": 27,
+      "degree": 601,
+      "proved_evaluation_degree_bound": 603,
+      "distinct_exact_evaluations": 604
+    },
+    {
+      "model": "bfree",
+      "pair": [
+        0,
+        2
+      ],
+      "size": 29,
+      "degree": 697,
+      "proved_evaluation_degree_bound": 699,
+      "distinct_exact_evaluations": 700
+    },
+    {
+      "model": "bfreelocal",
+      "pair": [
+        0,
+        2
+      ],
+      "size": 31,
+      "degree": 780,
+      "proved_evaluation_degree_bound": 782,
+      "distinct_exact_evaluations": 783
+    },
+    {
+      "model": "bfreeprofile",
+      "pair": [
+        0,
+        1
+      ],
+      "size": 29,
+      "degree": 814,
+      "proved_evaluation_degree_bound": 816,
+      "distinct_exact_evaluations": 817
+    }
+  ],
+  "primitive_final_gcd": "t^6*(t-2)^2",
+  "sources": {
+    "swarm/X41/runs/check_offT_cofactors.json.gz": "f45fb2a9fd6c6d076447d8ff1b2787c294d439a93e6d5ee8556fbd40fe8d42e1",
+    "swarm/X41/runs/check_offT_minors.json": "9df8e694c7b1aab8bea6b96da2d079849630b76e40e1933ee2b5b6c481c9d602",
+    "swarm/X41/runs/offT_z1_gcd.json": "2001ebdc69357107f81be83c4c3fc389b28ec338a414901e98f065118b49ddf5",
+    "swarm/X41/runs/scaled_offset_resultant_bfree_z1.json.gz": "c5f14416378b69650539c2ee0b801de4b1ab517a9b6e24fcddf6ff8161863039",
+    "swarm/X41/runs/scaled_offset_resultant_bfreelocal_z1.json.gz": "cfae2a7b41e97cee4a14e8f53e1d3a8a8407a071a21b147d210a41577ef7367d",
+    "swarm/X41/runs/scaled_offset_resultant_bfreeprofile_z1.json.gz": "d500ac3deb86504e1c3639fae498d295e844fc6153d2656849cbe39a5f3c4d23"
+  },
+  "artifacts": [
+    {
+      "name": "check_offT_pencils_z1.arithinput000.sing",
+      "bytes": 1688773,
+      "sha256": "7d51c7287a108e58611f1e843e4ca77bf61f488e293a0de2e7c4b8fc28236f12",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_offT_pencils_z1.arithinput000.sing",
+          "sha256": "7d51c7287a108e58611f1e843e4ca77bf61f488e293a0de2e7c4b8fc28236f12"
+        }
+      ]
+    },
+    {
+      "name": "check_offT_pencils_z1.arithinput001.sing",
+      "bytes": 1699160,
+      "sha256": "e35d42a357ddc840974fb9c41b59eef18f387154d2bf11ac5c8c7b27ab72fee2",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_offT_pencils_z1.arithinput001.sing",
+          "sha256": "e35d42a357ddc840974fb9c41b59eef18f387154d2bf11ac5c8c7b27ab72fee2"
+        }
+      ]
+    },
+    {
+      "name": "check_offT_pencils_z1.arithinput002.sing",
+      "bytes": 1379362,
+      "sha256": "ef0fed024348eb560346fef608fc83984ee1616d230f96c2fa278ebc0227d954",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_offT_pencils_z1.arithinput002.sing",
+          "sha256": "ef0fed024348eb560346fef608fc83984ee1616d230f96c2fa278ebc0227d954"
+        }
+      ]
+    },
+    {
+      "name": "check_offT_pencils_z1.sing",
+      "bytes": 113658,
+      "sha256": "956ae49b3b0924974b2c179b32c2ebba9f523fed932c5c29f64654f81bb75a93",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_offT_pencils_z1.sing",
+          "sha256": "956ae49b3b0924974b2c179b32c2ebba9f523fed932c5c29f64654f81bb75a93"
+        }
+      ]
+    },
+    {
+      "name": "check_offT_pencils_z1.solver.txt",
+      "bytes": 1013,
+      "sha256": "307ef0565e13d9e643706460075e3b48fc9b629cf0681e17406d59e0aca1f538",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_offT_pencils_z1.solver.txt",
+          "sha256": "307ef0565e13d9e643706460075e3b48fc9b629cf0681e17406d59e0aca1f538"
+        }
+      ]
+    }
+  ],
+  "scope": "Independent source Sylvester matrices and exact integer determinant evaluations at more than proved polynomial degree. All4 entire resultant pencils and their gcd are certified. At r5 the first degree379 attains the independently proved global bound; at z1 common vertical factors lie only on r0 orr2."
+}
