@@ -22,4 +22,21 @@ Item 2 (arcs, local, D_ell starts, stop at the D_ell boundary):
     restarts (resumable; finished arcs kept): 16:03 (faster CORE10 parameter part, tangent from the corrector's last
     Jacobian), 16:07 (continuation residual threshold 1e-11), 16:11 with M81_ROWEVERY=2 M81_ELIMGAP=10 M81_SHUFFLE=1
     (rows at every 2nd step, elimination restarts at most every 10 steps, remaining start points in a random order,
-    seed 81). The first 22 + 8 arcs in the file have rows at every step.
+    seed 81). The first 22 + 8 arcs in the file have rows at every step. 16:31: restart with M81_ELIMGAP=50 (the remaining
+    starts shuffled again, seed 81).
+
+Item 3 (refine.py; appends to scratch/refine.jsonl; table: .venv/bin/python swarm/M81/table_refine.py swarm/M81/scratch/refine.jsonl > swarm/M81/refine.txt):
+  swarm/sw run M81 swarm/M81/refine.py swarm/M81/starts.json 7900 plus 1922 1.7637989156024332 -0.2163985867762552 0.08382046517692639
+  M81_ROWEVERY=1000000 swarm/sw run M81 swarm/M81/refine.py swarm/M81/starts.json 6183 minus 698 1.4482843666945426 -0.5062462573256661 -0.9771824743092968
+  M81_ROWEVERY=1000000 swarm/sw run M81 swarm/M81/refine.py swarm/M81/starts.json 4233 plus 1823 1.226573458865425 -2.425010586154836 -1.0722664193277138
+  M81_ROWEVERY=1000000 swarm/sw run M81 swarm/M81/refine.py swarm/M81/starts.json 7900 plus 1903 1.7615502616584533 -0.2171322382886659 0.08824440585643431
+  M81_ROWEVERY=1000000 swarm/sw run M81 swarm/M81/refine.py swarm/M81/starts.json 7900 plus 1905 1.7617764558169133 -0.2170528925929126 0.08778678456494395
+  M81_ROWEVERY=1000000 swarm/sw run M81 swarm/M81/refine.py swarm/M81/starts.json 7900 plus 1943 1.7668776071988126 -0.2155649207691681 0.07815378604143425
+
+Second implementation (mpmath iv; xcheck_iv.txt, xcheck_iv_2.txt):
+  swarm/sw run M81 swarm/M81/xcheck_iv.py swarm/M81/scratch/points.jsonl 119 80 400 <45 indices, in xcheck_iv.txt>
+  swarm/sw run M81 swarm/M81/xcheck_iv.py swarm/M81/scratch/points.jsonl 119 0 400 <the 11 that needed X 2^-65>
+
+gscan.txt: .venv/bin/python swarm/M81/gscan.py swarm/M81/scratch/points.jsonl <46998|813|4233> 0.8 40
+  M81_ROWEVERY=1000000 swarm/sw run M81 swarm/M81/refine.py swarm/M81/starts.json 38868 minus 2000 1.746659104094185 -0.06044284202225816 -1.0346227565649526
+  M81_ROWEVERY=1000000 swarm/sw run M81 swarm/M81/refine.py swarm/M81/starts.json 38868 minus 1044 1.760019894263306 -0.12059042734418017 -1.0763469436318116

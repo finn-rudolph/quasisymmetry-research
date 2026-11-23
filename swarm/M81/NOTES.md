@@ -1,4 +1,4 @@
-Last updated 2026-11-23 16:30 by M81 (Claude Opus 5.5)
+Last updated 2026-11-23 16:39 by M81 (Claude Opus 5.5)
 
 # M81 notes
 
@@ -68,3 +68,12 @@ Cluster request ARCS written (`cluster/README.md`), not yet registered.
   as g -> 0 (from 1e-6.2 at g = -5 to 1e-11.2 at g = -0.09, index 813's sheet; scratch/gscan.txt): the rows vanish
   on the cover at g = 0 in CORE10's chart; the small N near g = 0 is structural.
 - The cluster job ARCS runs checkout 12a32a9 (16:00 version of arcs.py: rows every step, slower but same method).
+
+## 16:39
+- Arcs restarted 16:31 with ELIMGAP=50: about 9 arcs a minute; expected end about 17:05.
+- Closest resolved spot so far: arc 38868 minus, end of the computed arc (step 2000, maxsteps) at (h, g, s) =
+  (1.7467, -0.0604, -1.0346): refine.py certifies all five rows non-zero, log10 rho -13.50, -14.10, -15.69, -16.01,
+  -17.12 (float64 had core[17] at the noise floor). At step 1044 (1.7600, -0.1206, -1.0763): -12.62 .. -16.59,
+  certified. g^2 trend there about 1e-10.3: 3.2 decades below.
+- Summary additions: net sign changes resolved (Nother >= 1e-14) and away from g, s, h ~ 0: smallest Nother 1e-13.5
+  (arc 38868 minus); new real points over h = 1 found by crossings: 48 distinct, all in D_ell (not certified).

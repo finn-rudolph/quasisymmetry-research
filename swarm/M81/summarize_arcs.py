@@ -56,7 +56,7 @@ print('where the half-arc minimum sits: %s' % dict(Counter(where(b, a)[0].split(
 print('the 12 smallest half-arc minima:')
 for N, i, d, b, a in best[:12]:
     print('  start %6d %-5s log10 N %.2f at (h, g, s) = (%.4f, %.4f, %.4f), rows %s; %s' % (
-        i, d, math.log10(N), b['h'], b['g'], b['s'], ' '.join('%.1f' % math.log10(abs(x)) for x in b['rho']), '; '.join(where(b, a))))
+        i, d, math.log10(N), b['h'], b['g'], b['s'], ' '.join('%.1f' % math.log10(max(abs(x), 1e-300)) for x in b['rho']), '; '.join(where(b, a))))
 # interior minima: exclude g s ~ 0, h ~ 0, |X| large, arc ends
 inter = [(N, i, d, b, a) for N, i, d, b, a in best if where(b, a) == ['interior']]
 if inter:
@@ -64,7 +64,7 @@ if inter:
         len(inter), math.log10(inter[0][0]), np.median([math.log10(t[0]) for t in inter])))
     for N, i, d, b, a in inter[:6]:
         print('  start %6d %-5s log10 N %.2f at (h, g, s) = (%.4f, %.4f, %.4f), rows %s, v %s, th %.2f' % (
-            i, d, math.log10(N), b['h'], b['g'], b['s'], ' '.join('%.1f' % math.log10(abs(x)) for x in b['rho']),
+            i, d, math.log10(N), b['h'], b['g'], b['s'], ' '.join('%.1f' % math.log10(max(abs(x), 1e-300)) for x in b['rho']),
             np.round(b['v'], 3), b['th']))
 # sign changes: flips of one row within 40 steps of each other form a cluster; an odd cluster is one net sign change
 # (located at its middle), an even cluster is float64 noise (the row hovers below the resolution, about 1e-14 of f_abs)
@@ -103,6 +103,18 @@ if sc:
               'rows %s' % (i, d, names[c['row']], c['h'], c['g'], c['s'], c['nflips'], math.log10(c['Nother']),
                            ' '.join('%.1f' % math.log10(max(abs(x), 1e-300)) for x in c['rho'])))
     print('half-arcs with at least one net sign change: %d of %d' % (len(set((i, d) for _, i, d in sc)), len(halves)))
+    res = [(c, i, d) for c, i, d in sc if c['Nother'] >= 1e-14]
+    away = [(c, i, d) for c, i, d in res if min(abs(c['g']), abs(c['s'])) > 0.05 and abs(c['h']) > 0.05]
+    print('net sign changes with the other four rows resolved (Nother >= 1e-14, above the float64 floor): %d; of these '
+          'away from g, s, h ~ 0 (all > 0.05): %d; per row %s' % (len(res), len(away), dict(Counter(names[c['row']] for c, _, _ in away))))
+    if away:
+        Na = np.array([c['Nother'] for c, _, _ in away])
+        print('  there, Nother: log10 min %.2f, 5%% %.2f, median %.2f; the smallest:' % (
+            np.log10(Na.min()), np.percentile(np.log10(Na), 5), np.median(np.log10(Na))))
+        for c, i, d in sorted(away, key=lambda t: t[0]['Nother'])[:6]:
+            print('   start %6d %-5s %s at (h, g, s) = (%.4f, %.4f, %.4f): other rows log10 %.2f; rows %s' % (
+                i, d, names[c['row']], c['h'], c['g'], c['s'], math.log10(c['Nother']),
+                ' '.join('%.1f' % math.log10(max(abs(x), 1e-300)) for x in c['rho'])))
 
 
 # turning points, crossings
@@ -144,6 +156,14 @@ for i, d, a in halves:
             par.setdefault(c['index'], c['index'])
             par[find(c['index'])] = find(i)
 comps = Counter(find(r['index']) for r in R)
+if new:
+    NP = np.array([[c['g'], c['s']] for c in new])
+    keep_ = []
+    for k in range(len(NP)):
+        if all(np.max(np.abs(NP[k] - NP[j]) / np.maximum(np.abs(NP[j]), 1.0)) > 1e-6 for j in keep_):
+            keep_.append(k)
+    print('distinct new real points over h = 1 (crossings not in M79\'s union, deduplicated at 1e-6): %d (in D_ell %d)' % (
+        len(keep_), sum(1 for k in keep_ if new[k]['dell'] > 0)))
 print('start points grouped by arcs through them: %d groups; sizes %s' % (len(comps), sorted(comps.values(), reverse=True)[:15]))
 
 # h-turning points from the kept points (every 25th step): direction changes of h by more than 1e-6
@@ -170,6 +190,17 @@ if len(P):
     z = lN - A @ c
     print('\nalong the arcs (%d kept points with rows): log10 N = %.2f + %.2f log10|g| + %.2f log10|s| + %.2f log10|h| '
           '(residual std %.2f)' % (len(P), c[0], c[1], c[2], c[3], np.std(z)))
+    aw = (np.abs(P[:, 1]) > 0.05) & (np.abs(P[:, 2]) > 0.05)
+    A2 = np.column_stack([np.ones(aw.sum()), lg[aw]])
+    c2, *_ = np.linalg.lstsq(A2, lN[aw], rcond=None)
+    z2 = lN[aw] - A2 @ c2
+    print('kept points with |s|, |h| > 0.05 (%d): log10 N = %.2f + %.2f log10|g| (residual std %.2f); furthest below:' % (
+        aw.sum(), c2[0], c2[1], np.std(z2)))
+    idx2 = np.where(aw)[0]
+    for k in np.argsort(z2)[:6]:
+        g, s_, h, N, i, d, rec = pts[idx2[k]]
+        print('     start %6d %-5s (h, g, s) = (%.4f, %.4f, %.4f): log10 N %.2f, %.2f below; rows %s' % (
+            i, d, h, g, s_, math.log10(N), -z2[k], ' '.join('%.1f' % math.log10(max(abs(x), 1e-300)) for x in rec['rho'])))
     for lo, hi in ((0, 0.01), (0.01, 0.1), (0.1, 1), (1, 3), (3, 10), (10, 1e9)):
         m = (np.abs(P[:, 0]) >= lo) & (np.abs(P[:, 0]) < hi)
         if m.sum():
@@ -179,4 +210,4 @@ if len(P):
     for k in o:
         g, s, h, N, i, d, rec = pts[k]
         print('     start %6d %-5s (h, g, s) = (%.4f, %.4f, %.4f): log10 N %.2f, %.2f below the fit; rows %s' % (
-            i, d, h, g, s, math.log10(N), -z[k], ' '.join('%.1f' % math.log10(abs(x)) for x in rec['rho'])))
+            i, d, h, g, s, math.log10(N), -z[k], ' '.join('%.1f' % math.log10(max(abs(x), 1e-300)) for x in rec['rho'])))

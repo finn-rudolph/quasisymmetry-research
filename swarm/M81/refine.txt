@@ -1,0 +1,11 @@
+# M81 item 3: refine.py records (swarm/M81/scratch/refine.jsonl). Per refined arc point: start, direction, h* (dyadic), g, s (float64 of the
+# certified box midpoint), D_ell sign on the box, E_T Krawczyk, CORE10 X radius 2^-rho, match digits, certified
+# signs of core[8], core[5], core[9], core[6], core[17] on X x P, log10 |row| / f_abs; float64 arc value log10 N
+  7900 plus  h*=1.7637989156028198 g=-0.216398593935 s=+0.083820483860 + ET PASS rho 65 match  111  -+---   -12.11  -12.13  -13.11  -12.70  -12.36  excluded True
+  6183 minus h*=1.4482843666946792 g=-0.506246257589 s=-0.977182473710 + ET PASS rho 80 match  110  +-+--   -10.98  -11.73  -11.92  -13.57  -14.96  excluded True
+  4233 plus  h*=1.2265734588654595 g=-2.425010586336 s=-1.072266419093 + ET PASS rho 65 match  109  +++++   -10.98  -10.95  -11.76  -12.06  -12.23  excluded True
+  7900 plus  h*=1.7615502616581580 g=-0.217132238704 s=+0.088244406964 + ET PASS rho 65 match  112  -----   -11.87  -13.32  -14.66  -12.68  -12.36  excluded True
+  7900 plus  h*=1.7617764558171984 g=-0.217052892859 s=+0.087786785254 + ET PASS rho 65 match  111  -+---   -11.89  -13.47  -14.00  -12.68  -12.36  excluded True
+  7900 plus  h*=1.7668776071986940 g=-0.215564920394 s=+0.078153785046 + ET PASS rho 65 match  110  ++---   -13.88  -11.77  -12.77  -12.73  -12.35  excluded True
+ 38868 minus h*=1.7466591040938511 g=-0.060442841121 s=-1.034622760157 + ET PASS rho 65 match  107  -+-++   -13.50  -14.10  -15.69  -16.01  -17.12  excluded True
+ 38868 minus h*=1.7600198942636780 g=-0.120590426378 s=-1.076346936066 + ET PASS rho 65 match  109  -++-+   -12.62  -13.48  -14.57  -15.69  -16.59  excluded True
