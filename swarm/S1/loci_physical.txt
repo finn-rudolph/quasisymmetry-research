@@ -38,3 +38,4 @@ h + 2s = 0 (guard)                           (tau,h,s): h + 2*s
                                              on s = 0 in (mu, A): 2*mu**2*(A**2 - 2)*(9*A**2 - 7)/A**2
 U22: 1 + h^2 - 2hg + g^2/2                   (tau,h,s): -h**2 + 2*tau**2 + 1
                                              on s = 0 in (mu, A): (A**4*mu**2 + 6*A**2*mu**2 + 4*A**2 + mu**2)/(4*A**2)
+iota_1 check: (h1, g1, s1) - (1/A)(-h, v, -s) = [0, 0, 0]

@@ -1,4 +1,4 @@
-Last updated 2026-11-23 09:58 by S1 (Claude Opus 5.5)
+Last updated 2026-11-23 09:57 by S1 (Claude Opus 5.5)
 
 # S1 result: is there physics behind the structure of the (AX) systems?
 
@@ -28,7 +28,11 @@ the physically decisive distinction between elliptic and hyperbolic axes (it hol
 [fc3ae9bc], and in every F_p census), and none of the finer regularities of the ledger (pivots, the ratios -16, -8, -6,
 8, conics, Galois orbits, S_536 monodromy, resonance sets) has a physical reading. Physics would help most not by
 explaining the ledger but by supplying information that the reduction to one point throws away: periodicity along the
-closed axis (Section 4, proposal P1).
+closed axis (Section 4, proposal P1). One physical statement does carry the mechanism: the overdetermination is the
+compatibility of quasisymmetry with the current-free Maxwell equations (every genuine condition comes from the vacuum
+identity Lap(B^2/2) = |grad B|^2; without force balance near-axis QS is solvable to all orders, Rodriguez-Sengupta-
+Bhattacharjee 2021). The parameters, and two independent project lanes (M23's near-axis variables, M40's jet
+variables), are tied together exactly by the dictionary (D7).
 
 ## 1. The dictionary
 
@@ -140,10 +144,12 @@ Might have one (heuristic leads, untested):
   "without change" is one more sign that the structure ignores ellipticity.
 - U10 and U13/U18, M75: M23's first-order system in the Bishop frame (Lemma 1 (iii): K' = -Gamma conj(K) - i nu M,
   M' = Gamma conj(M) - i nu K, Re(K conj M) = 1, K the curvature vector, M the flux-ellipse vector x1c) has the
-  involution K <-> M, Gamma -> -Gamma. At the crossing it acts as iota_1: (h, g, s) -> (-h, v, -s) (v = g - 4h + 4s;
-  derived by hand from D4 and D7: A -> 1/A, mu fixed), an involution of the parameter space that swaps the two faces
-  g = 0 and v = 0 of D_ell, keeps D_ell, s = 0 and every plane through 0 in (h, s) alone (h = s of U10, h = 0, M31's
-  2h + s, X39's transfer plane 5h + 4s, the guard h + 2s), and on s = 0 maps g/h = c to 4 - c (eta -> -eta in D5).
+  involution K <-> M, Gamma -> -Gamma. At the crossing (by hand from D4 and D7: kappa -> 1/kappa in M23's units
+  etabar = 1, so A -> 1/A, T -> -T, nu fixed) it acts as iota_1: (h, g, s) -> (1/A) (-h, v, -s), v = g - 4h + 4s,
+  1/A = sqrt(v/g): projectively (h : g : s) -> (-h : v : -s). So it can only be compared with homogeneous loci: it
+  swaps the two faces g = 0 and v = 0 of D_ell, keeps D_ell, s = 0 and every plane through 0 in (h, s) alone (h = s
+  of U10, h = 0, M31's 2h + s, X39's transfer plane 5h + 4s, the guard h + 2s), and on s = 0 maps g/h = c to 4 - c
+  (eta -> -eta in D5).
   It is a symmetry of first-order near-axis data only (curvature enters |B| at first order and breaks it at higher
   orders). The loci that involve g mostly do not respect it: it pairs g = 8h (on the U13 cone) with g = -4h (M75's
   cylinder r + 4 = 0), but the partners of -16, -8, -6 (20, 12, 10) appear nowhere in the records I searched.
@@ -247,7 +253,15 @@ the whole axis (P1).
 
 ## 4. Would a physics perspective help? Proposals
 
-- **P1 (most promising; plan, about one day, M23's exact engine or P2's numerical one).** Near-axis form of (AX)(i) with periodicity:
+- **P1 (most promising; plan, about one day, M23's exact engine or P2's numerical one).** Near-axis form with
+  periodicity. M23 already reduced vacuum third order to an explicit flow of y = (kappa, kappa', P, P', P'', T, T') on
+  the hypersurface Xi-hat = 0, left open whether it has a periodic orbit, and noted that stellarator-symmetric points
+  reduce the state to (kappa, P', T) with 6 constants. Physically, stellarator symmetry makes this flow reversible
+  (s -> -s; kappa, P', T even; kappa', P, P'', T' odd), and a stellarator-symmetric axis is a symmetric periodic orbit:
+  it meets Fix(R) = {kappa' = P = P'' = T' = 0} twice per field period. That is the classical shooting problem of
+  reversible dynamics (from Fix(R) back to Fix(R), plus the closure of the curve in space), with an exact count of
+  unknowns against conditions to be done; in M23's variables (AX)(i) and the (ii-a) first target say sigma'(phi0) = 0
+  and kappa''(phi0) = 0 on Fix(R) (D7). Original plan text, still valid:
   vacuum, stellarator-symmetric, axis free, Garren-Boozer orders 3-5 with periodic phi-dependence; question: does the
   periodic tower force sigma'(phi0) = 0 (equivalently s = 0) at the symmetric points, and at which order? Theorem 1
   already assumes nested tori around the whole closed axis, so information along the axis is legitimate. If an order
@@ -316,17 +330,24 @@ Observations not explained:
   committed as `.txt`. A first version of `dictionary_check.py` with symbolic square roots ran > 2 min and was killed
   (my process); the committed version truncates series.
 - Cluster: none submitted, none running.
-- Not done: an independent numerical check of the identification mu = 2 pi (iota - N/M)/L on an explicit helically
-  symmetric vacuum field (field-line tracing; about 1 h); a derivation of the second-order near-axis meaning of
-  (ii-a); the literature on weakly non-symmetric QS expansions (Plunk-Helander; not in `refs/`).
+- `helical_check.py` (about a minute): the rotation-rate meaning of sqrt(g v)/2 checked by field-line tracing on
+  explicit helical vacuum fields (D6). The step from that rate to 2 pi (iota - N/M)/L on a toroidal QS field remains
+  a hand derivation (Boozer bookkeeping).
+- Not done: a geometric reading of the (ii-a) second target ni2 (a 4-jet computation in the style of M40's
+  `x1_velocity_check.py`, about 1 h); the literature on weakly non-symmetric QS expansions (Plunk-Helander; not in
+  `refs/`); the prior-art check was limited to one web search (near-axis third order), which found
+  arXiv:2110.13703 (Sec. 3.2).
 
 ## 8. Next steps
 
-1. Referee check of D1-D5 (the dictionary): rerun `dictionary_check.py`, re-derive D3's Boozer normalisation from
-   M26 Prop. 13 (about 30 min, Opus). Cheap, and it makes the physical vocabulary safe to use in the guide.
-2. P1 (near-axis (AX)(i) with periodicity): one exploration lane, about one day, local cores, P2's engine; first
-   deliverable the vacuum stellarator-symmetric cokernel at orders 3-4 and whether sigma'(phi0) is constrained.
-3. The mu <-> iota check on an explicit helical vacuum field (about 1 h, local).
+1. Referee check of D1-D7 (the dictionary): rerun `dictionary_check.py` and `helical_check.py`, re-derive D3's
+   Boozer normalisation from M26 Prop. 13 and the involution iota_1 from M23 Lemma 1 (iii) (about 30-45 min, Opus).
+   Cheap, and it makes the physical vocabulary safe to use in the guide and in briefs.
+2. P1 (vacuum near-axis third order with periodicity, as a reversible shooting problem on M23's flow): one
+   exploration lane, about one day, local cores, M23's exact engine (`swarm/M23/engine3.py`, `xi.py`) for the flow and
+   P2's numerical engine for orders 4-5; first deliverable the exact count for symmetric periodic orbits and whether
+   sigma'(phi0) is constrained on Fix(R). It is M23's open question with the symmetry made explicit.
+3. The geometric reading of ni2 (1 h, local), only if (ii-a)'s second target matters again.
 4. P3 and P4 only if P1 or the ledger work needs them (half a day each).
 5. Put the dictionary table (Section 1) into `reports/guide.tex` Sec. 6 next to Statement AX, so that the parameters
    are read physically by every lane (orchestrator's decision).

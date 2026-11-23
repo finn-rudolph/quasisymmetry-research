@@ -52,3 +52,16 @@ for name, f in loci.items():
             line = ' | on s = 0: A^2 = 1 (circle), tau = +-mu'
     print('%-44s (tau,h,s): %s' % (name, in_tau))
     print('%-44s on s = 0 in (mu, A): %s%s' % ('', f0m, line))
+
+# The first-order involution iota_1 (M23 Lemma 1 (iii): K <-> M, Gamma -> -Gamma). In M23's units (etabar = 1):
+# kappa -> 1/kappa, A -> 1/A, T -> -T, nu fixed. In the (AX) normal form (kappa = 1): h -> -h/A, mu -> mu/A, A -> 1/A.
+hh, mm, AA = sp.symbols('h mu A', positive=True)
+def hgs(h_, mu_, A_):
+    g_ = 2 * mu_ * A_
+    s_ = h_ + mu_ / 2 * (1 / A_ - A_)
+    return h_, g_, s_
+h0_, g0_, s0_ = hgs(hh, mm, AA)
+h1_, g1_, s1_ = hgs(-hh / AA, mm / AA, 1 / AA)
+v0_ = g0_ - 4 * h0_ + 4 * s0_
+print('iota_1 check: (h1, g1, s1) - (1/A)(-h, v, -s) =',
+      [sp.simplify(a - b) for a, b in zip((h1_, g1_, s1_), (-h0_ / AA, v0_ / AA, -s0_ / AA))])
