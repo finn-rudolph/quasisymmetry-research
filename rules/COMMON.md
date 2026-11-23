@@ -97,7 +97,7 @@ Tags:
   and the end of your turn ends your run: the harness then makes you hand back whatever you have (M79's referee, 11-23,
   handed back an unfinished review this way). So never "wait for a background run to report" by ending the turn or
   by a Monitor alone: wait inside the turn with a foreground blocking command that returns when the run is done or
-  after at most about 9 minutes, `timeout 540 bash -c 'until <done>; do sleep 30; done'` (Bash's own limit is 10 min),
-  and repeat it until the run ends; write NOTES.md before a long wait. Each repeat is one model request at your full
+  after at most about 9 minutes, `timeout 540 bash -c 'until <done>; do sleep 30; done'`, with the Bash tool's
+  `timeout` parameter set to 600000 (its default is 2 min, its maximum 10 min), and repeat it until the run ends; write NOTES.md before a long wait. Each repeat is one model request at your full
   context, so prefer few long waits to many short ones, and runs that fit the budget. Hand back only when the work
   is complete, or at the budget.
