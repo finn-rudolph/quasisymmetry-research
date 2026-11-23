@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-22 21:22 by X41 (Codex)",
+  "updated": "2026-11-22 21:24 by X41 (Codex)",
   "driver_sha256": "df345b6c2d062d403aaf6c31277beb8560b5cb36940c94dfd25cc086a75a67c9",
   "mode": "fixed",
   "sources": {
@@ -93,7 +93,29 @@
           "sha256": "f93f2ce4692da82f5ab6d0081a2111d2ccfd7d3fca2e217dc12cbe1acdc70a27"
         }
       ]
+    },
+    {
+      "name": "module_fixed_6_1.solver.txt",
+      "bytes": 23,
+      "sha256": "382a353df2fbc5243c43224176d633d7e1bd6fc4c33e965b7197e965ede89df5",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "module_fixed_6_1.solver.txt",
+          "sha256": "382a353df2fbc5243c43224176d633d7e1bd6fc4c33e965b7197e965ede89df5"
+        }
+      ]
     }
   ],
-  "status": "generated_not_run"
+  "status": "RESOURCE_INTERRUPTION_INCOMPLETE_CERTIFICATE",
+  "computation": {
+    "passed": false,
+    "elapsed_seconds": 120.07147365699348,
+    "peak_RSS_KB": 158448,
+    "limit_reason": "TIME_LIMIT",
+    "returncode": 0,
+    "fatal_log_messages": [],
+    "quotient_dimension": null,
+    "quotient_length": null
+  }
 }

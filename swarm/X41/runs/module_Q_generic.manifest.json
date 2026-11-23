@@ -1,0 +1,108 @@
+{
+  "updated": "2026-11-22 21:27 by X41 (Codex)",
+  "driver_sha256": "aa1279429f37cbdbcd904d77ecb3e03b6bd28d9c1ff0ab6b77703c869d0528e9",
+  "mode": "generic",
+  "sources": {
+    "swarm/X41/runs/scaled_offset_module_cubic.json.gz": "e99ad62549751b887499db3349e1c987d254e8b9ac590c0cb0584a35eb071680",
+    "swarm/X41/runs/scaled_offsets_full.json.gz": "e70e32b84ad9041fc296dba6be6ff665d9d8979bf3d1c5440e306d7a5b4339af",
+    "swarm/X41/runs/scaled_affine11.json.gz": "49899f562e5a5cb3d22c0538e832bd98d54cc6bd43f2cb3d5130797e1f71663e",
+    "swarm/X41/runs/affine11.json.gz": "bda4f397cef5946ea1d6e94250584f355d1711ef522c5991e177a6b497e1268b"
+  },
+  "source_ids": [
+    "row_2",
+    "row_3",
+    "row_8",
+    "row_13",
+    "row_35",
+    "row_23",
+    "row_38",
+    "row_10",
+    "row_16",
+    "row_18",
+    "row_22",
+    "row_27",
+    "row_34",
+    "row_43"
+  ],
+  "dropped_zero_columns": [],
+  "fixed_parameters": null,
+  "coefficient_field": "(0,r,z)",
+  "module_order": "(c,dp)",
+  "original_guard": "z*r*(r+8)*(r+16)*(r-2)*(r-8)",
+  "interpretation": "Necessary module only. Generic finite support is not yet a full resonance classification. All output coefficient denominators must be retained as additional specialization guards.",
+  "artifacts": [
+    {
+      "name": "module_Q_generic.input000.sing",
+      "bytes": 150583,
+      "sha256": "fbfb7254d736d642f51dd21af367ba4cd0f56f735374fc6989a776e31e088203",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "module_Q_generic.input000.sing",
+          "sha256": "fbfb7254d736d642f51dd21af367ba4cd0f56f735374fc6989a776e31e088203"
+        }
+      ]
+    },
+    {
+      "name": "module_Q_generic.source.sing",
+      "bytes": 1025,
+      "sha256": "df0e134a193c0208a7f0b786e4f22c6ed5b1b40723f4399d976dc2f4dcf095b1",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "module_Q_generic.source.sing",
+          "sha256": "df0e134a193c0208a7f0b786e4f22c6ed5b1b40723f4399d976dc2f4dcf095b1"
+        }
+      ]
+    },
+    {
+      "name": "module_Q_generic.checks.sing",
+      "bytes": 3302,
+      "sha256": "452bf03facd438426ba4c5ea619a67af4ccbc666ad4dd63a47d29e1aa1f61099",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "module_Q_generic.checks.sing",
+          "sha256": "452bf03facd438426ba4c5ea619a67af4ccbc666ad4dd63a47d29e1aa1f61099"
+        }
+      ]
+    },
+    {
+      "name": "module_Q_generic.compute.sing",
+      "bytes": 2911,
+      "sha256": "dc9b5d50932fecf7e1fcc1a78de1f5a988a3a703c9ef98f9fa60bf1ccc76f730",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "module_Q_generic.compute.sing",
+          "sha256": "dc9b5d50932fecf7e1fcc1a78de1f5a988a3a703c9ef98f9fa60bf1ccc76f730"
+        }
+      ]
+    },
+    {
+      "name": "module_Q_generic.resume.sing",
+      "bytes": 2736,
+      "sha256": "e1293bed2d5ddf92e82c43cd0f22ce8a0fc2fc2d204b250d8d17cf4669c95201",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "module_Q_generic.resume.sing",
+          "sha256": "e1293bed2d5ddf92e82c43cd0f22ce8a0fc2fc2d204b250d8d17cf4669c95201"
+        }
+      ]
+    },
+    {
+      "name": "module_Q_generic.verify.sing",
+      "bytes": 522,
+      "sha256": "74c066a0ecac85e49fe86268b2634d24eddbf182588a6b82dd23366ab6030743",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "module_Q_generic.verify.sing",
+          "sha256": "74c066a0ecac85e49fe86268b2634d24eddbf182588a6b82dd23366ab6030743"
+        }
+      ]
+    }
+  ],
+  "status": "generated_not_run"
+}

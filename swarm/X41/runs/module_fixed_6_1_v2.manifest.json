@@ -1,0 +1,111 @@
+{
+  "updated": "2026-11-22 21:26 by X41 (Codex)",
+  "driver_sha256": "aa1279429f37cbdbcd904d77ecb3e03b6bd28d9c1ff0ab6b77703c869d0528e9",
+  "mode": "fixed",
+  "sources": {
+    "swarm/X41/runs/scaled_offset_module_cubic.json.gz": "e99ad62549751b887499db3349e1c987d254e8b9ac590c0cb0584a35eb071680",
+    "swarm/X41/runs/scaled_offsets_full.json.gz": "e70e32b84ad9041fc296dba6be6ff665d9d8979bf3d1c5440e306d7a5b4339af",
+    "swarm/X41/runs/scaled_affine11.json.gz": "49899f562e5a5cb3d22c0538e832bd98d54cc6bd43f2cb3d5130797e1f71663e",
+    "swarm/X41/runs/affine11.json.gz": "bda4f397cef5946ea1d6e94250584f355d1711ef522c5991e177a6b497e1268b"
+  },
+  "source_ids": [
+    "row_2",
+    "row_3",
+    "row_8",
+    "row_13",
+    "row_35",
+    "row_23",
+    "row_38",
+    "row_10",
+    "row_16",
+    "row_18",
+    "row_22",
+    "row_27",
+    "row_34",
+    "row_43"
+  ],
+  "dropped_zero_columns": [],
+  "fixed_parameters": [
+    "6",
+    "1"
+  ],
+  "coefficient_field": "0",
+  "module_order": "(c,dp)",
+  "original_guard": "z*r*(r+8)*(r+16)*(r-2)*(r-8)",
+  "interpretation": "Necessary module only. Generic finite support is not yet a full resonance classification. All output coefficient denominators must be retained as additional specialization guards.",
+  "artifacts": [
+    {
+      "name": "module_fixed_6_1_v2.input000.sing",
+      "bytes": 5352,
+      "sha256": "c3bff561c3f93409ee0e427d97e3a3dcf778efad72a13c1e40a6da6ce3c5fe00",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "module_fixed_6_1_v2.input000.sing",
+          "sha256": "c3bff561c3f93409ee0e427d97e3a3dcf778efad72a13c1e40a6da6ce3c5fe00"
+        }
+      ]
+    },
+    {
+      "name": "module_fixed_6_1_v2.source.sing",
+      "bytes": 1022,
+      "sha256": "52458ee5cecd90cc4d114a6c95adbce2f3eee702ad07e6d33c0106d3e69e6519",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "module_fixed_6_1_v2.source.sing",
+          "sha256": "52458ee5cecd90cc4d114a6c95adbce2f3eee702ad07e6d33c0106d3e69e6519"
+        }
+      ]
+    },
+    {
+      "name": "module_fixed_6_1_v2.checks.sing",
+      "bytes": 3302,
+      "sha256": "9526b1509a76c05fa3f78f55627ff65a68a8cf22d4d2f2ee889d862c03a513b5",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "module_fixed_6_1_v2.checks.sing",
+          "sha256": "9526b1509a76c05fa3f78f55627ff65a68a8cf22d4d2f2ee889d862c03a513b5"
+        }
+      ]
+    },
+    {
+      "name": "module_fixed_6_1_v2.compute.sing",
+      "bytes": 2947,
+      "sha256": "c905a76b6652b09f6b393e86a6a3f1acd0b7735e3a228396283d3f649ca446df",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "module_fixed_6_1_v2.compute.sing",
+          "sha256": "c905a76b6652b09f6b393e86a6a3f1acd0b7735e3a228396283d3f649ca446df"
+        }
+      ]
+    },
+    {
+      "name": "module_fixed_6_1_v2.resume.sing",
+      "bytes": 2772,
+      "sha256": "b8bdc3b059ec61c3cf4ab62ac6196c4bd61cd25c19a8da1d3356f4889632043a",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "module_fixed_6_1_v2.resume.sing",
+          "sha256": "b8bdc3b059ec61c3cf4ab62ac6196c4bd61cd25c19a8da1d3356f4889632043a"
+        }
+      ]
+    },
+    {
+      "name": "module_fixed_6_1_v2.verify.sing",
+      "bytes": 540,
+      "sha256": "0dfa16b1bf712cc7c663933ffdd6314cbb112c22a68e185c3641180989b8d547",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "module_fixed_6_1_v2.verify.sing",
+          "sha256": "0dfa16b1bf712cc7c663933ffdd6314cbb112c22a68e185c3641180989b8d547"
+        }
+      ]
+    }
+  ],
+  "status": "generated_not_run"
+}

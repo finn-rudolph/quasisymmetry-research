@@ -1,0 +1,184 @@
+{
+  "updated": "2026-11-22 21:26 by X41 (Codex)",
+  "driver_sha256": "06c430a8cff3c0a0878b072bf14eca12737eca7c9848ffbd5a93665c2b15d5a0",
+  "mode": "toy_finite",
+  "sources": {
+    "swarm/X41/runs/scaled_offset_module_cubic.json.gz": "e99ad62549751b887499db3349e1c987d254e8b9ac590c0cb0584a35eb071680",
+    "swarm/X41/runs/scaled_offsets_full.json.gz": "e70e32b84ad9041fc296dba6be6ff665d9d8979bf3d1c5440e306d7a5b4339af",
+    "swarm/X41/runs/scaled_affine11.json.gz": "49899f562e5a5cb3d22c0538e832bd98d54cc6bd43f2cb3d5130797e1f71663e",
+    "swarm/X41/runs/affine11.json.gz": "bda4f397cef5946ea1d6e94250584f355d1711ef522c5991e177a6b497e1268b"
+  },
+  "source_ids": [
+    "toy0",
+    "toy1",
+    "toy2",
+    "toy3"
+  ],
+  "dropped_zero_columns": [],
+  "fixed_parameters": null,
+  "coefficient_field": "(0,r,z)",
+  "module_order": "(c,dp)",
+  "original_guard": "z*r*(r+8)*(r+16)*(r-2)*(r-8)",
+  "interpretation": "Necessary module only. Generic finite support is not yet a full resonance classification. All output coefficient denominators must be retained as additional specialization guards.",
+  "artifacts": [
+    {
+      "name": "module_toy_finite_v3.input000.sing",
+      "bytes": 343,
+      "sha256": "88ab4b2f67d752f1afacd0e5e3f9f2eac7d2f340c719f2b7ce0e20727ae000fe",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "module_toy_finite_v3.input000.sing",
+          "sha256": "88ab4b2f67d752f1afacd0e5e3f9f2eac7d2f340c719f2b7ce0e20727ae000fe"
+        }
+      ]
+    },
+    {
+      "name": "module_toy_finite_v3.source.sing",
+      "bytes": 443,
+      "sha256": "1d5fdfbcdb2b9c410f5bf494ad7e0e9d3f717077886847ef53dbfce6b43c587d",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "module_toy_finite_v3.source.sing",
+          "sha256": "1d5fdfbcdb2b9c410f5bf494ad7e0e9d3f717077886847ef53dbfce6b43c587d"
+        }
+      ]
+    },
+    {
+      "name": "module_toy_finite_v3.checks.sing",
+      "bytes": 3302,
+      "sha256": "9526b1509a76c05fa3f78f55627ff65a68a8cf22d4d2f2ee889d862c03a513b5",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "module_toy_finite_v3.checks.sing",
+          "sha256": "9526b1509a76c05fa3f78f55627ff65a68a8cf22d4d2f2ee889d862c03a513b5"
+        }
+      ]
+    },
+    {
+      "name": "module_toy_finite_v3.compute.sing",
+      "bytes": 2883,
+      "sha256": "5e90b2223ad13250f39700aa4d070fa0a04fe235c5b85bd5d997a0c1de945844",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "module_toy_finite_v3.compute.sing",
+          "sha256": "5e90b2223ad13250f39700aa4d070fa0a04fe235c5b85bd5d997a0c1de945844"
+        }
+      ]
+    },
+    {
+      "name": "module_toy_finite_v3.resume.sing",
+      "bytes": 2708,
+      "sha256": "237a49b4d4e4e07864d84c220ae20d241856c2f7f2c7c968c3412100b5f51d4e",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "module_toy_finite_v3.resume.sing",
+          "sha256": "237a49b4d4e4e07864d84c220ae20d241856c2f7f2c7c968c3412100b5f51d4e"
+        }
+      ]
+    },
+    {
+      "name": "module_toy_finite_v3.verify.sing",
+      "bytes": 546,
+      "sha256": "a42c8cdf1f1dbc94227a49d703f0fc66861280dc1c2451c91402a3d695cfecb1",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "module_toy_finite_v3.verify.sing",
+          "sha256": "a42c8cdf1f1dbc94227a49d703f0fc66861280dc1c2451c91402a3d695cfecb1"
+        }
+      ]
+    },
+    {
+      "name": "module_toy_finite_v3.basis.sing",
+      "bytes": 211,
+      "sha256": "39adc4b6c9073758ea6aa4bcba87ebda64440e44b36cd52a78fedd04903654b6",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "module_toy_finite_v3.basis.sing",
+          "sha256": "39adc4b6c9073758ea6aa4bcba87ebda64440e44b36cd52a78fedd04903654b6"
+        }
+      ]
+    },
+    {
+      "name": "module_toy_finite_v3.forward.sing",
+      "bytes": 222,
+      "sha256": "6bab2a05baa6d3e81fc8e64ab0b411f610de20fc979e2173832e7469e3849707",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "module_toy_finite_v3.forward.sing",
+          "sha256": "6bab2a05baa6d3e81fc8e64ab0b411f610de20fc979e2173832e7469e3849707"
+        }
+      ]
+    },
+    {
+      "name": "module_toy_finite_v3.reverse.sing",
+      "bytes": 218,
+      "sha256": "6ee428a2601f6d60ccc1687b71705482ac25b0f47e7dcb02c02a039e0fa6afb5",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "module_toy_finite_v3.reverse.sing",
+          "sha256": "6ee428a2601f6d60ccc1687b71705482ac25b0f47e7dcb02c02a039e0fa6afb5"
+        }
+      ]
+    },
+    {
+      "name": "module_toy_finite_v3.fitting.sing",
+      "bytes": 169,
+      "sha256": "2468e902110dfe415800001b68c339bf7a8ecbe7716d4ce681de2b1a48c499c7",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "module_toy_finite_v3.fitting.sing",
+          "sha256": "2468e902110dfe415800001b68c339bf7a8ecbe7716d4ce681de2b1a48c499c7"
+        }
+      ]
+    },
+    {
+      "name": "module_toy_finite_v3.denominators.txt",
+      "bytes": 132,
+      "sha256": "873efe03a0e1274bdd33eb60e7b34386f06b30d20978106e2d1bb2b9940107be",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "module_toy_finite_v3.denominators.txt",
+          "sha256": "873efe03a0e1274bdd33eb60e7b34386f06b30d20978106e2d1bb2b9940107be"
+        }
+      ]
+    },
+    {
+      "name": "module_toy_finite_v3.solver.txt",
+      "bytes": 573,
+      "sha256": "2e7596b2c6d11fc418b47b2501cc944cd40d70575002271b2e748938d4920277",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "module_toy_finite_v3.solver.txt",
+          "sha256": "2e7596b2c6d11fc418b47b2501cc944cd40d70575002271b2e748938d4920277"
+        }
+      ]
+    }
+  ],
+  "status": "FAILED_CERTIFICATE",
+  "computation": {
+    "passed": false,
+    "elapsed_seconds": 0.10246584899141453,
+    "peak_RSS_KB": 780,
+    "limit_reason": null,
+    "returncode": 0,
+    "fatal_log_messages": [
+      "? `unitmat(4)` is not defined",
+      "? error occurred in or before swarm/X41/runs/module_toy_finite_v3.compute.sing line 57: `ze(M))))!=0){ERROR(\"REVERSE_DIVISION_FAILED\");}print(\"REVERSE_DIVISION_DONE\");`",
+      "? wrong type declaration. type 'help ideal;'"
+    ],
+    "quotient_dimension": null,
+    "quotient_length": null
+  }
+}

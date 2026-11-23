@@ -1,0 +1,4 @@
+PAIR 1 2 factors [(173, (8, 0, 24), 1), (312, (16, 0, 27), 1)] gcd_degrees [(0, 0, 0), (16, 0, 27)] seconds 0.476 rss 38084
+PAIR 1 5 factors [(72, (7, 0, 12), 1), (876, (21, 0, 52), 1)] gcd_degrees [(7, 0, 12), (0, 0, 0)] seconds 1.414 rss 41036
+PAIR 2 6 factors [(72, (7, 0, 12), 1), (876, (21, 0, 52), 1)] gcd_degrees [(0, 0, 0), (0, 0, 0)] seconds 2.523 rss 42680
+DONE g_2 seconds 2.764

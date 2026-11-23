@@ -1,0 +1,3 @@
+Last updated 2026-11-22 21:26 by X41 (Codex); every coefficient denominator, repetitions retained
+Forward[1,3] (r)
+Forward[2,2] (z)

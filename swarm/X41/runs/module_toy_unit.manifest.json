@@ -1,0 +1,202 @@
+{
+  "updated": "2026-11-22 21:26 by X41 (Codex)",
+  "driver_sha256": "aa1279429f37cbdbcd904d77ecb3e03b6bd28d9c1ff0ab6b77703c869d0528e9",
+  "mode": "toy_unit",
+  "sources": {
+    "swarm/X41/runs/scaled_offset_module_cubic.json.gz": "e99ad62549751b887499db3349e1c987d254e8b9ac590c0cb0584a35eb071680",
+    "swarm/X41/runs/scaled_offsets_full.json.gz": "e70e32b84ad9041fc296dba6be6ff665d9d8979bf3d1c5440e306d7a5b4339af",
+    "swarm/X41/runs/scaled_affine11.json.gz": "49899f562e5a5cb3d22c0538e832bd98d54cc6bd43f2cb3d5130797e1f71663e",
+    "swarm/X41/runs/affine11.json.gz": "bda4f397cef5946ea1d6e94250584f355d1711ef522c5991e177a6b497e1268b"
+  },
+  "source_ids": [
+    "toy0",
+    "toy1",
+    "toy2",
+    "toy3"
+  ],
+  "dropped_zero_columns": [],
+  "fixed_parameters": null,
+  "coefficient_field": "(0,r,z)",
+  "module_order": "(c,dp)",
+  "original_guard": "z*r*(r+8)*(r+16)*(r-2)*(r-8)",
+  "interpretation": "Necessary module only. Generic finite support is not yet a full resonance classification. All output coefficient denominators must be retained as additional specialization guards.",
+  "artifacts": [
+    {
+      "name": "module_toy_unit.input000.sing",
+      "bytes": 335,
+      "sha256": "f1e6dd92eef54a4ac3cc3344b0d7b567f3d973cf466c85f6c8d64b7f24c114d5",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "module_toy_unit.input000.sing",
+          "sha256": "f1e6dd92eef54a4ac3cc3344b0d7b567f3d973cf466c85f6c8d64b7f24c114d5"
+        }
+      ]
+    },
+    {
+      "name": "module_toy_unit.source.sing",
+      "bytes": 438,
+      "sha256": "a4c6d11ab999645969f23b3bfd8588ba2fa6cfc183f4ed19dbc98847bbf42cba",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "module_toy_unit.source.sing",
+          "sha256": "a4c6d11ab999645969f23b3bfd8588ba2fa6cfc183f4ed19dbc98847bbf42cba"
+        }
+      ]
+    },
+    {
+      "name": "module_toy_unit.checks.sing",
+      "bytes": 3302,
+      "sha256": "9526b1509a76c05fa3f78f55627ff65a68a8cf22d4d2f2ee889d862c03a513b5",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "module_toy_unit.checks.sing",
+          "sha256": "9526b1509a76c05fa3f78f55627ff65a68a8cf22d4d2f2ee889d862c03a513b5"
+        }
+      ]
+    },
+    {
+      "name": "module_toy_unit.compute.sing",
+      "bytes": 2899,
+      "sha256": "6affcfc61a27dcd7d1dd9a6681b12e961cb9f64338ac51750aacb66941a2bee5",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "module_toy_unit.compute.sing",
+          "sha256": "6affcfc61a27dcd7d1dd9a6681b12e961cb9f64338ac51750aacb66941a2bee5"
+        }
+      ]
+    },
+    {
+      "name": "module_toy_unit.resume.sing",
+      "bytes": 2724,
+      "sha256": "f0be653335c8f91cfc7acdcacb6b7ab88943ccdffcd399da0f4abfead004b6da",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "module_toy_unit.resume.sing",
+          "sha256": "f0be653335c8f91cfc7acdcacb6b7ab88943ccdffcd399da0f4abfead004b6da"
+        }
+      ]
+    },
+    {
+      "name": "module_toy_unit.verify.sing",
+      "bytes": 516,
+      "sha256": "44052747e4a53698f86bcd4570d13e781ddb5fb0de8d443a52febf159795af12",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "module_toy_unit.verify.sing",
+          "sha256": "44052747e4a53698f86bcd4570d13e781ddb5fb0de8d443a52febf159795af12"
+        }
+      ]
+    },
+    {
+      "name": "module_toy_unit.basis.sing",
+      "bytes": 169,
+      "sha256": "c4ad126f954c49d3e834122544808805aa110e9ffbd610fa5f06863d7162e979",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "module_toy_unit.basis.sing",
+          "sha256": "c4ad126f954c49d3e834122544808805aa110e9ffbd610fa5f06863d7162e979"
+        }
+      ]
+    },
+    {
+      "name": "module_toy_unit.forward.sing",
+      "bytes": 191,
+      "sha256": "f443d8fce71be8b12570d936a2eb7f0ea837038190ace8db672f4b62be72584c",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "module_toy_unit.forward.sing",
+          "sha256": "f443d8fce71be8b12570d936a2eb7f0ea837038190ace8db672f4b62be72584c"
+        }
+      ]
+    },
+    {
+      "name": "module_toy_unit.reverse.sing",
+      "bytes": 223,
+      "sha256": "22107260b8bee2b62da5b2e28b7ad4cda2c6f6f9c9d41bcbb47eefd9e92b1c26",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "module_toy_unit.reverse.sing",
+          "sha256": "22107260b8bee2b62da5b2e28b7ad4cda2c6f6f9c9d41bcbb47eefd9e92b1c26"
+        }
+      ]
+    },
+    {
+      "name": "module_toy_unit.fitting.sing",
+      "bytes": 122,
+      "sha256": "cabad0261d1db41b3e147dc759179e6e60812d6ec4fa4ace921facdd1c2081c4",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "module_toy_unit.fitting.sing",
+          "sha256": "cabad0261d1db41b3e147dc759179e6e60812d6ec4fa4ace921facdd1c2081c4"
+        }
+      ]
+    },
+    {
+      "name": "module_toy_unit.denominators.txt",
+      "bytes": 132,
+      "sha256": "dfcb5b244642ed596584a6a822c773e5b97fb2fe810575c8239967dbfc36a340",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "module_toy_unit.denominators.txt",
+          "sha256": "dfcb5b244642ed596584a6a822c773e5b97fb2fe810575c8239967dbfc36a340"
+        }
+      ]
+    },
+    {
+      "name": "module_toy_unit.solver.txt",
+      "bytes": 323,
+      "sha256": "832a22a6beb485cd58076296854aa3ee5758cc0382b8c4579e92e9ad24853132",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "module_toy_unit.solver.txt",
+          "sha256": "832a22a6beb485cd58076296854aa3ee5758cc0382b8c4579e92e9ad24853132"
+        }
+      ]
+    },
+    {
+      "name": "module_toy_unit.replay.txt",
+      "bytes": 278,
+      "sha256": "ed33a9c29c98c441eb9128e9bb4e2d84ff165f4a57bae3ab7725f0e7ae681801",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "module_toy_unit.replay.txt",
+          "sha256": "ed33a9c29c98c441eb9128e9bb4e2d84ff165f4a57bae3ab7725f0e7ae681801"
+        }
+      ]
+    }
+  ],
+  "status": "exact_certificate_checked",
+  "computation": {
+    "passed": true,
+    "elapsed_seconds": 0.10239483800251037,
+    "peak_RSS_KB": 744,
+    "limit_reason": null,
+    "returncode": 0,
+    "fatal_log_messages": [],
+    "quotient_dimension": -1,
+    "quotient_length": 0
+  },
+  "replay": {
+    "passed": true,
+    "elapsed_seconds": 0.10171124599582981,
+    "peak_RSS_KB": 740,
+    "limit_reason": null,
+    "returncode": 0,
+    "fatal_log_messages": [],
+    "quotient_dimension": -1,
+    "quotient_length": 0
+  }
+}

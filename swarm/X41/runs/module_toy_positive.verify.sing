@@ -1,0 +1,8 @@
+// Last updated 2026-11-22 21:26 by X41 (Codex)
+execute(read("swarm/X41/runs/module_toy_positive.source.sing"));
+execute(read("swarm/X41/runs/module_toy_positive.checks.sing"));
+execute(read("swarm/X41/runs/module_toy_positive.basis.sing"));
+execute(read("swarm/X41/runs/module_toy_positive.forward.sing"));
+execute(read("swarm/X41/runs/module_toy_positive.reverse.sing"));
+execute(read("swarm/X41/runs/module_toy_positive.fitting.sing"));
+module G=module(Basis);checkModule(M,G,Forward,Reverse,Fitting);print("CERTIFICATE_COMPLETE");quit;

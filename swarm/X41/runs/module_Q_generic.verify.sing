@@ -1,0 +1,8 @@
+// Last updated 2026-11-22 21:27 by X41 (Codex)
+execute(read("swarm/X41/runs/module_Q_generic.source.sing"));
+execute(read("swarm/X41/runs/module_Q_generic.checks.sing"));
+execute(read("swarm/X41/runs/module_Q_generic.basis.sing"));
+execute(read("swarm/X41/runs/module_Q_generic.forward.sing"));
+execute(read("swarm/X41/runs/module_Q_generic.reverse.sing"));
+execute(read("swarm/X41/runs/module_Q_generic.fitting.sing"));
+module G=module(Basis);checkModule(M,G,Forward,Reverse,Fitting);print("CERTIFICATE_COMPLETE");quit;

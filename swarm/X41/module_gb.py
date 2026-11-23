@@ -1,4 +1,4 @@
-# Last updated 2026-11-22 21:24 by X41 (Codex), independent assistant
+# Last updated 2026-11-22 21:26 by X41 (Codex), independent assistant
 """Exact module certificates for the fourteen necessary cubic consequences.
 
 Only toy and fixed-parameter runs are authorized locally. Generic generation is
@@ -188,10 +188,12 @@ def main():
     ap.add_argument('--prime',type=int,default=0);ap.add_argument('--order',choices=('component','term'),default='component')
     ap.add_argument('--generate-only',action='store_true');ap.add_argument('--execute-generated',action='store_true')
     ap.add_argument('--verify-only',action='store_true');ap.add_argument('--replay',action='store_true')
+    ap.add_argument('--resume-lift',action='store_true',help='with execute-generated, resume from saved Basis and Forward')
     ap.add_argument('--allow-generic',action='store_true');ap.add_argument('--seconds',type=int,default=120)
     ap.add_argument('--rss-mb',type=int,default=195);a=ap.parse_args()
     assert re.fullmatch(r'[A-Za-z0-9_]+',a.tag) and 1<=a.seconds<=172800 and a.rss_mb>=20
     assert not (a.fixed and a.toy) and sum((a.execute_generated,a.verify_only,a.generate_only))<=1
+    assert not a.resume_lift or a.execute_generated
     stamp=subprocess.check_output(['date','+%Y-%m-%d %H:%M'],text=True).strip()
     base=HERE/'runs'/a.tag;manifest=Path(str(base)+'.manifest.json')
     suffixes=('.basis.sing','.forward.sing','.reverse.sing','.fitting.sing','.denominators.txt')
@@ -241,17 +243,25 @@ def main():
         source_script=Path(str(base)+'.source.sing');source_script.write_text('\n'.join(source_lines)+'\n')
         checks=Path(str(base)+'.checks.sing');checks.write_text('// Last updated '+stamp+' by X41 (Codex)\n'+CHECKS)
         load=['// Last updated '+stamp+' by X41 (Codex)','execute(read("'+files.ref(source_script)+'"));','execute(read("'+files.ref(checks)+'"));']
-        compute=load+[DUMP.replace('STAMP',stamp),'matrix Forward;print("LIFT_START");module G=liftstd(M,Forward);print("LIFT_DONE "+string(size(G)));',
+        prefix=load+[DUMP.replace('STAMP',stamp)]
+        compute=prefix+['matrix Forward;print("LIFT_START");module G=liftstd(M,Forward);print("LIFT_DONE "+string(size(G)));',
           'int i,j,k;number lc;for(j=1;j<=size(G);j++){lc=leadcoef(G[j]);if(lc==0){ERROR("ZERO_VECTOR_AFTER_LIFT");}G[j]=G[j]/lc;for(i=1;i<=nrows(Forward);i++){Forward[i,j]=Forward[i,j]/lc;}}',
-          'attrib(G,"isSB",1);matrix Reverse=lift(G,M);print("REVERSE_LIFT_DONE");matrix Basis=matrix(G);',
+          'matrix Basis=matrix(G);']
+        for nm,path in zip(('Basis','Forward'),outputs[:2]):compute+=['saveMatrix('+nm+',"'+nm+'","'+files.ref(path)+'");']
+        resume=prefix+['execute(read("'+files.ref(p)+'"));' for p in outputs[:2]]
+        resume+=['module G=module(Basis);int i,j,k;if(size(ideal(Source*Forward-Basis))!=0){ERROR("RESUME_FORWARD_IDENTITY_FAILED");}print("RESUMED_CERTIFIED_FORWARD_LIFT");']
+        finish=['attrib(G,"isSB",1);list reverseDivision=division(M,G);matrix Reverse=reverseDivision[1];matrix divIdentity[size(M)][size(M)];for(i=1;i<=size(M);i++){divIdentity[i,i]=1;}if(size(reverseDivision[2])!=0 || size(ideal(reverseDivision[3]-divIdentity))!=0){ERROR("REVERSE_DIVISION_FAILED");}print("REVERSE_DIVISION_DONE");',
+          'saveMatrix(Reverse,"Reverse","'+files.ref(outputs[2])+'");',
           'int n=size(G);if(n<3){ERROR("TOO_FEW_GENERATORS_FOR_EXPECTED_FULL_RANK_MODULE");}int total=(n*(n-1)*(n-2)) div 6;matrix Fitting[1][total];int index=0;',
           'for(i=1;i<=n;i++){for(j=i+1;j<=n;j++){for(k=j+1;k<=n;k++){index++;Fitting[1,index]=minor3(Basis,i,j,k);}}}',
           'checkModule(M,G,Forward,Reverse,Fitting);']
-        for nm,path in zip(('Basis','Forward','Reverse','Fitting'),outputs[:4]):compute+=['saveMatrix('+nm+',"'+nm+'","'+files.ref(path)+'");']
-        compute+=['write("'+files.ref(outputs[4])+'","Last updated '+stamp+' by X41 (Codex); every coefficient denominator, repetitions retained");']
-        for nm in ('Source','Basis','Forward','Reverse','Fitting'):compute+=['saveDenominators('+nm+',"'+nm+'","'+files.ref(outputs[4])+'");']
-        compute+=['print("CERTIFICATE_COMPLETE");quit;']
+        finish+=['saveMatrix(Fitting,"Fitting","'+files.ref(outputs[3])+'");',
+          'write("'+files.ref(outputs[4])+'","Last updated '+stamp+' by X41 (Codex); every coefficient denominator, repetitions retained");']
+        for nm in ('Source','Basis','Forward','Reverse','Fitting'):finish+=['saveDenominators('+nm+',"'+nm+'","'+files.ref(outputs[4])+'");']
+        finish+=['print("CERTIFICATE_COMPLETE");quit;']
+        compute+=finish;resume+=finish
         script=Path(str(base)+'.compute.sing');script.write_text('\n'.join(compute)+'\n')
+        resume_script=Path(str(base)+'.resume.sing');resume_script.write_text('\n'.join(resume)+'\n')
         verify=load+['execute(read("'+files.ref(p)+'"));' for p in outputs[:4]]
         verify+=['module G=module(Basis);checkModule(M,G,Forward,Reverse,Fitting);print("CERTIFICATE_COMPLETE");quit;']
         verifier=Path(str(base)+'.verify.sing');verifier.write_text('\n'.join(verify)+'\n')
@@ -260,17 +270,18 @@ def main():
           'source_ids':ids,'dropped_zero_columns':dropped,'fixed_parameters':[str(x) for x in fixed] if fixed else None,
           'coefficient_field':coeff,'module_order':order,'original_guard':'z*r*(r+8)*(r+16)*(r-2)*(r-8)',
           'interpretation':'Necessary module only. Generic finite support is not yet a full resonance classification. All output coefficient denominators must be retained as additional specialization guards.',
-          'artifacts':[files.pack(p) for p in parts+[source_script,checks,script,verifier]],'status':'generated_not_run'}
+          'artifacts':[files.pack(p) for p in parts+[source_script,checks,script,resume_script,verifier]],'status':'generated_not_run'}
         manifest.write_text(json.dumps(meta,indent=2)+'\n')
     if a.generate_only:
         print('GENERATED',files.ref(manifest),'MODE',meta['mode'],'SOURCE_COLUMNS',len(meta['source_ids']),flush=True);return
     if meta['mode']=='generic' and not a.verify_only:assert a.allow_generic,'generic execution requires explicit --allow-generic'
     if a.verify_only:assert all(p.exists() for p in outputs),'missing saved certificate'
     else:
-        for p in outputs:
+        if a.resume_lift:assert all(p.exists() for p in outputs[:2]),'missing saved forward lift'
+        for p in (outputs[2:] if a.resume_lift else outputs):
             if p.exists():p.unlink()
     log=Path(str(base)+('.replay.txt' if a.verify_only else '.solver.txt'))
-    script=Path(str(base)+('.verify.sing' if a.verify_only else '.compute.sing'))
+    script=Path(str(base)+('.verify.sing' if a.verify_only else ('.resume.sing' if a.resume_lift else '.compute.sing')))
     execution_started=time.monotonic()
     result=run(script,log,a.seconds,a.rss_mb*1024)
     meta['replay' if a.verify_only else 'computation']=result

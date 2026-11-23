@@ -6,3 +6,6 @@ REFINED BRANCH 0 degree 268
 START branch 1 factor 0 Adegrees 17 7
 NORM degree 264 seconds 2.784 rss 52596
 START branch 1 factor 1 Adegrees 17 22
+NORM degree 1008 seconds 300.209 rss 100484
+REFINED BRANCH 1 degree 428
+COMPLETE g_m16 degrees [268, 428] seconds 311.969

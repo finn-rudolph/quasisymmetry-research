@@ -1,0 +1,22 @@
+MODULE_CHILD_PID 20 SCRIPT swarm/X41/runs/module_toy_finite_v3.compute.sing
+LIFT_START
+LIFT_DONE 4
+   ? `unitmat(4)` is not defined
+   ? error occurred in or before swarm/X41/runs/module_toy_finite_v3.compute.sing line 57: `ze(M))))!=0){ERROR("REVERSE_DIVISION_FAILED");}print("REVERSE_DIVISION_DONE");`
+   ? wrong type declaration. type 'help ideal;'
+FORWARD_IDENTITY_OK
+REVERSE_IDENTITY_OK
+BUCHBERGER_OK 1
+FAULT_INJECTION_REJECTED
+FITTING_MINORS_OK 4
+COMPONENT_DIM 1 -1
+COMPONENT_DIM 2 -1
+COMPONENT_DIM 3 0
+MODULE_DIMENSION 0
+MODULE_LENGTH 3
+LEADING_VECTOR 1,0,3
+LEADING_VECTOR 0,3,3
+LEADING_VECTOR 0,0,2
+LEADING_VECTOR 0,0,1
+CERTIFICATE_COMPLETE
+STATUS FAILED_CERTIFICATE MANIFEST swarm/X41/runs/module_toy_finite_v3.manifest.json

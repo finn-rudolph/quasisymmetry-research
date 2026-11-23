@@ -1,0 +1,201 @@
+{
+  "updated": "2026-11-22 21:26 by X41 (Codex)",
+  "driver_sha256": "aa1279429f37cbdbcd904d77ecb3e03b6bd28d9c1ff0ab6b77703c869d0528e9",
+  "mode": "toy_positive",
+  "sources": {
+    "swarm/X41/runs/scaled_offset_module_cubic.json.gz": "e99ad62549751b887499db3349e1c987d254e8b9ac590c0cb0584a35eb071680",
+    "swarm/X41/runs/scaled_offsets_full.json.gz": "e70e32b84ad9041fc296dba6be6ff665d9d8979bf3d1c5440e306d7a5b4339af",
+    "swarm/X41/runs/scaled_affine11.json.gz": "49899f562e5a5cb3d22c0538e832bd98d54cc6bd43f2cb3d5130797e1f71663e",
+    "swarm/X41/runs/affine11.json.gz": "bda4f397cef5946ea1d6e94250584f355d1711ef522c5991e177a6b497e1268b"
+  },
+  "source_ids": [
+    "toy0",
+    "toy1",
+    "toy2"
+  ],
+  "dropped_zero_columns": [],
+  "fixed_parameters": null,
+  "coefficient_field": "(0,r,z)",
+  "module_order": "(c,dp)",
+  "original_guard": "z*r*(r+8)*(r+16)*(r-2)*(r-8)",
+  "interpretation": "Necessary module only. Generic finite support is not yet a full resonance classification. All output coefficient denominators must be retained as additional specialization guards.",
+  "artifacts": [
+    {
+      "name": "module_toy_positive.input000.sing",
+      "bytes": 257,
+      "sha256": "6b56af5fc68bc43f4816a99c881ba8934f1178c284d41dc84bec52ad2a77f13f",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "module_toy_positive.input000.sing",
+          "sha256": "6b56af5fc68bc43f4816a99c881ba8934f1178c284d41dc84bec52ad2a77f13f"
+        }
+      ]
+    },
+    {
+      "name": "module_toy_positive.source.sing",
+      "bytes": 385,
+      "sha256": "e1558e2a640185c0fe4e5527aaea2c64ddf84bbe8e7df58d1bc78e9d4ac81b26",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "module_toy_positive.source.sing",
+          "sha256": "e1558e2a640185c0fe4e5527aaea2c64ddf84bbe8e7df58d1bc78e9d4ac81b26"
+        }
+      ]
+    },
+    {
+      "name": "module_toy_positive.checks.sing",
+      "bytes": 3302,
+      "sha256": "9526b1509a76c05fa3f78f55627ff65a68a8cf22d4d2f2ee889d862c03a513b5",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "module_toy_positive.checks.sing",
+          "sha256": "9526b1509a76c05fa3f78f55627ff65a68a8cf22d4d2f2ee889d862c03a513b5"
+        }
+      ]
+    },
+    {
+      "name": "module_toy_positive.compute.sing",
+      "bytes": 2947,
+      "sha256": "b789d1eb7359c000c1e973127355f2075ed93df2df0130850deaeb34582ef5b0",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "module_toy_positive.compute.sing",
+          "sha256": "b789d1eb7359c000c1e973127355f2075ed93df2df0130850deaeb34582ef5b0"
+        }
+      ]
+    },
+    {
+      "name": "module_toy_positive.resume.sing",
+      "bytes": 2772,
+      "sha256": "bf5a260f2cf808e61400974c2312fd46d8807f319bf62348ac4c30a384570af7",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "module_toy_positive.resume.sing",
+          "sha256": "bf5a260f2cf808e61400974c2312fd46d8807f319bf62348ac4c30a384570af7"
+        }
+      ]
+    },
+    {
+      "name": "module_toy_positive.verify.sing",
+      "bytes": 540,
+      "sha256": "13256f7ac2dde8cc710712bc5c0d2db7c4a717f03fddcd590f2713f65f5c2d19",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "module_toy_positive.verify.sing",
+          "sha256": "13256f7ac2dde8cc710712bc5c0d2db7c4a717f03fddcd590f2713f65f5c2d19"
+        }
+      ]
+    },
+    {
+      "name": "module_toy_positive.basis.sing",
+      "bytes": 174,
+      "sha256": "afae23ca2cabfc984315914ab09ac437bdb61b1f4826449fd2bf728d6c8f4a6b",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "module_toy_positive.basis.sing",
+          "sha256": "afae23ca2cabfc984315914ab09ac437bdb61b1f4826449fd2bf728d6c8f4a6b"
+        }
+      ]
+    },
+    {
+      "name": "module_toy_positive.forward.sing",
+      "bytes": 191,
+      "sha256": "5a97e7829baaf3a515749caf68f7781eef2063f4e160aade9ea963662a5677df",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "module_toy_positive.forward.sing",
+          "sha256": "5a97e7829baaf3a515749caf68f7781eef2063f4e160aade9ea963662a5677df"
+        }
+      ]
+    },
+    {
+      "name": "module_toy_positive.reverse.sing",
+      "bytes": 187,
+      "sha256": "1dbd67be1e9aecf5de91038983c26e0d05660be249e21d1257320453d1d024f4",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "module_toy_positive.reverse.sing",
+          "sha256": "1dbd67be1e9aecf5de91038983c26e0d05660be249e21d1257320453d1d024f4"
+        }
+      ]
+    },
+    {
+      "name": "module_toy_positive.fitting.sing",
+      "bytes": 126,
+      "sha256": "d59f62a30fea966b0b1b08eae7950f73f93e66a120dcc4719cf0fd2a7c5c5b8b",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "module_toy_positive.fitting.sing",
+          "sha256": "d59f62a30fea966b0b1b08eae7950f73f93e66a120dcc4719cf0fd2a7c5c5b8b"
+        }
+      ]
+    },
+    {
+      "name": "module_toy_positive.denominators.txt",
+      "bytes": 132,
+      "sha256": "dfcb5b244642ed596584a6a822c773e5b97fb2fe810575c8239967dbfc36a340",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "module_toy_positive.denominators.txt",
+          "sha256": "dfcb5b244642ed596584a6a822c773e5b97fb2fe810575c8239967dbfc36a340"
+        }
+      ]
+    },
+    {
+      "name": "module_toy_positive.solver.txt",
+      "bytes": 348,
+      "sha256": "d74cd25382958af39a20c9714972d4671d8ad41545f647fd6e9b49662850f558",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "module_toy_positive.solver.txt",
+          "sha256": "d74cd25382958af39a20c9714972d4671d8ad41545f647fd6e9b49662850f558"
+        }
+      ]
+    },
+    {
+      "name": "module_toy_positive.replay.txt",
+      "bytes": 303,
+      "sha256": "c79eb1adca4f10b61b15049e23c4c407c034ec84bb5e76c68778f9ff487affdc",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "module_toy_positive.replay.txt",
+          "sha256": "c79eb1adca4f10b61b15049e23c4c407c034ec84bb5e76c68778f9ff487affdc"
+        }
+      ]
+    }
+  ],
+  "status": "exact_certificate_checked",
+  "computation": {
+    "passed": true,
+    "elapsed_seconds": 0.10224466500221752,
+    "peak_RSS_KB": 740,
+    "limit_reason": null,
+    "returncode": 0,
+    "fatal_log_messages": [],
+    "quotient_dimension": 1,
+    "quotient_length": null
+  },
+  "replay": {
+    "passed": true,
+    "elapsed_seconds": 0.10162524400220718,
+    "peak_RSS_KB": 584,
+    "limit_reason": null,
+    "returncode": 0,
+    "fatal_log_messages": [],
+    "quotient_dimension": 1,
+    "quotient_length": null
+  }
+}

@@ -1,0 +1,6 @@
+// Last updated 2026-11-22 21:24 by X41 (Codex)
+ring R=(0,r,z),(A,B),(c,dp);short=0;
+module M=[r,0,0],[0,z,0],[0,0,A-r],[0,0,B^3+z*B+1];
+module G=std(M);list L=division(M,G);print(size(L));print(typeof(L[1]));print(typeof(L[2]));print(typeof(L[3]));print(L[3]);
+print(matrix(G)*L[1]+matrix(L[2])-matrix(M)*L[3]);
+quit;
