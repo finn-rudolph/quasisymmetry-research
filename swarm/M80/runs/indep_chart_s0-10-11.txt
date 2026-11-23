@@ -1,0 +1,21 @@
+# M80 2026-11-23 11:47:33: SW_TIMEOUT=2400 swarm/sw run M80 swarm/M76/review/indep_chart.py 2 0,10,11 --json swarm/M80/scratch/indep_chart_s0-10-11.json (the referee's independent chart elimination of M76's review; regenerable, git-ignored output)
+# sha256 37b4ab76857c32365dcda8a85ff4f1904c0f76c5480dfabbca3e76593d20522f  scratch/indep_chart_s0-10-11.json; converted by conv_indep.py to scratch/indep_chart_conv.json (sha256 08f51e27eb2b6b2daccbeb9ee68373a34c3708298dad72fec21b40779e3e320c)
+chart (r, z), A2-Macaulay K=2: 153 rows, targets [0, 1, 2]
+  seed 0: phase 1 done, 11 rows left (110s)
+    target U1: final row = const * e_U; 37 factors, total degrees [1, 1, 1, 1, 2, 2, 3, 3, 3, 4, 4, 4, 4, 4, 5, 5, 6, 6, 7, 7, 7, 8, 8, 9, 10, 20, 26, 28, 29, 32, 41, 42, 44, 45, 45, 68, 90]
+    target U2: final row = const * e_U; 37 factors, total degrees [1, 1, 1, 1, 2, 2, 3, 3, 3, 4, 4, 4, 4, 4, 5, 5, 6, 6, 7, 7, 7, 8, 8, 9, 10, 20, 26, 28, 29, 32, 41, 42, 44, 45, 45, 67, 90]
+    target U3: final row = const * e_U; 37 factors, total degrees [1, 1, 1, 1, 2, 2, 3, 3, 3, 4, 4, 4, 4, 4, 5, 5, 6, 6, 7, 7, 7, 8, 8, 9, 10, 20, 26, 28, 29, 32, 41, 42, 44, 45, 45, 68, 90]
+  seed 0 done (189s)
+  seed 10: phase 1 done, 12 rows left (158s)
+    target U1: final row = const * e_U; 41 factors, total degrees [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 4, 6, 7, 8, 8, 9, 10, 14, 16, 16, 24, 26, 32, 33, 33, 38, 38, 45, 68, 91]
+    target U2: final row = const * e_U; 41 factors, total degrees [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 4, 6, 7, 8, 8, 9, 10, 14, 16, 16, 24, 26, 32, 33, 33, 38, 38, 45, 65, 91]
+    target U3: final row = const * e_U; 41 factors, total degrees [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 4, 6, 7, 8, 8, 9, 10, 14, 16, 16, 24, 26, 32, 33, 33, 38, 38, 45, 68, 91]
+  seed 10 done (254s)
+  seed 11: phase 1 done, 9 rows left (126s)
+    target U1: final row = const * e_U; 44 factors, total degrees [1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5, 6, 7, 9, 9, 9, 10, 12, 13, 22, 25, 26, 27, 29, 31, 34, 40, 41, 44, 59, 69, 92]
+    target U2: final row = const * e_U; 44 factors, total degrees [1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5, 6, 7, 9, 9, 9, 10, 12, 13, 22, 25, 26, 27, 29, 31, 34, 40, 41, 44, 59, 71, 93]
+    target U3: final row = const * e_U; 42 factors, total degrees [1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5, 6, 7, 9, 9, 9, 10, 12, 13, 22, 25, 26, 27, 29, 31, 34, 40, 41, 44, 59, 72, 85]
+  seed 11 done (203s)
+==> U1: factors of order 1 meeting a factor of every other order (gcd test), 3 orders: ['5*r - 4', 'r + 4', 'r - 3']
+==> U2: factors of order 1 meeting a factor of every other order (gcd test), 3 orders: ['5*r - 4', 'r + 4', 'r - 3']
+==> U3: factors of order 1 meeting a factor of every other order (gcd test), 3 orders: ['5*r - 4', 'r + 4', 'r - 3']

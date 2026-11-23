@@ -1,4 +1,4 @@
-# Last updated 2026-11-23 11:46 by M80 (Claude Opus 5.5)
+# Last updated 2026-11-23 11:52 by M80 (Claude Opus 5.5)
 """Automatic version of certify.sh (theorem.md Steps 1-4) for any set of chart orders: the obstruction points are
 found by the program instead of a fixed list.
  - Steps 1-2: global tropical test (tropint.rays, Lemma V); every common (ray w, rational edge root t0) is examined in
@@ -12,12 +12,14 @@ found by the program instead of a fixed list.
  dropped): rays w in the open positive quadrant present in every order with a common edge root t1 -> toric chart
  (u, y) = (x^a y^b, x^d1 y^d2 - t1), strict transforms (divide by the largest power of u), recurse (depth <= 4);
  axis cases (y = 0 exactly; x = 0 exactly unless excluded by the caller) need one order without an axis factor.
-usage: autocert.py l rho decided_file 'U1,U2,U3' json_files...   (json in chart2_elim.py's format)"""
+usage: autocert.py l rho decided_file 'U1,U2,U3' json_files... [--minor]   (json in chart2_elim.py's format;
+--minor: floc.py tests a fixed RHO x RHO minor first, for large residue fields)"""
 import sys, json, re, subprocess, time
 from math import gcd, lcm
 from fractions import Fraction
 from flint import nmod_poly, fmpq_mpoly_ctx, fmpq, Ordering
 L = int(sys.argv[1]); RHO = sys.argv[2]; DFILE = sys.argv[3]; TGS = sys.argv[4].split(','); FILES = sys.argv[5:]
+EXTRA = ['--minor'] if '--minor' in FILES else []; FILES = [f for f in FILES if f != '--minor']  # passed to floc.py
 argv0 = sys.argv
 sys.argv = ['tropint.py', 'U1', str(L), DFILE] + FILES
 src = open('swarm/M80/tropint.py').read(); src = src[:src.index('DEC = {key(parse(')]
@@ -150,7 +152,7 @@ for TG in TGS:
             ok &= local(sub, 'inf[%s,%s]' % (w, t0_), 1, xaxis=False)
     # Step 3
     tmpd = 'swarm/M80/scratch'
-    fl_out = subprocess.run(['.venv/bin/python', 'swarm/M80/floc.py', TG, str(L), RHO, DFILE] + FILES,
+    fl_out = subprocess.run(['.venv/bin/python', 'swarm/M80/floc.py', TG, str(L), RHO, DFILE] + FILES + EXTRA,
                             capture_output=True, text=True).stdout
     open('%s/autocert_floc_%s_%d.log' % (tmpd, TG, L), 'w').write(fl_out)
     last = [l for l in fl_out.split('\n') if 'point orbits of F' in l][-1]

@@ -1,4 +1,4 @@
-# Last updated 2026-11-23 11:35 by M80 (Claude Opus 5.5)
+# Last updated 2026-11-23 11:52 by M80 (Claude Opus 5.5)
 # 11:18: integrality is now certified globally (tropint.py, infpar.py); the per-phi checks are reported only.
 """Locate Theorem B's finite set F (swarm/M76/theorem.md Sec. 5) modulo a prime l, COMPLETELY for the points that F's
 points can reduce to, and check the rank of the A2-Macaulay matrix A_2 there.
@@ -33,6 +33,7 @@ import numpy as np
 from scipy.optimize import linear_sum_assignment
 
 TG = sys.argv[1]; L = int(sys.argv[2]); RHO = int(sys.argv[3]); DFILE = sys.argv[4]; FILES = sys.argv[5:]
+MINOR_OPT = '--minor' in FILES; FILES = [f for f in FILES if f != '--minor']   # option added 11:55, see rank_at
 T0 = time.time()
 
 def parse(s):
@@ -127,8 +128,37 @@ for st, lab, row in Nc:
 NCOL = (KM + dA + 1) * len(order)
 NROW = (KM + 1) * len(BASE)
 
+MINOR = None
+if MINOR_OPT:
+    # rows and columns of a RHO x RHO minor that is nonzero at a random F_l-point (so not identically zero)
+    import random as _rnd
+    _g = _rnd.Random(7); _pt = (_g.randrange(1, L), _g.randrange(1, L))
+    A0 = nmod_mat(NROW, NCOL, L)
+    for kA in range(KM + 1):
+        for bi, b in enumerate(BASE):
+            for (ea, c), poly in b.items():
+                v = sum(cc * pow(_pt[0], a_, L) * pow(_pt[1], b_, L) for (a_, b_), cc in poly.items()) % L
+                if v: A0[kA * len(BASE) + bi, (ea + kA) * len(order) + c] = v
+    def _pivots(M):
+        R, rk = M.rref(); piv = []
+        for i in range(rk):
+            for j in range(M.ncols()):
+                if int(R[i, j]): piv.append(j); break
+        return piv
+    Rsel = _pivots(A0.transpose())
+    A1 = nmod_mat(len(Rsel), NCOL, L)
+    for ii, i in enumerate(Rsel):
+        for j in range(NCOL):
+            v = int(A0[i, j])
+            if v: A1[ii, j] = v
+    Csel = _pivots(A1)
+    assert len(Rsel) == RHO and len(Csel) == RHO
+    MINOR = ({i: n for n, i in enumerate(Rsel)}, {j: n for n, j in enumerate(Csel)})
+
 def rank_at(e, h, Fq, PF):
-    """F_l-rank of the regular representation of A_2 at the point(s) r = root of e, z = root of h (over F_q)."""
+    """F_l-rank of the regular representation of A_2 at the point(s) r = root of e, z = root of h (over F_q).
+    With --minor: first the RHO x RHO minor (rows/columns MINOR); if it has full rank over E, rank A_2 >= RHO there
+    (and = RHO); otherwise the full matrix."""
     k = e.degree(); d = h.degree(); KE = k * d
     rb = Fq.gen()
     zpow = {}
@@ -160,6 +190,22 @@ def rank_at(e, h, Fq, PF):
             for a in range(k):
                 cols.append(coords(y * rpow(a) if a else y))
         return cols
+    if MINOR is not None:
+        RS, CS = MINOR
+        M = nmod_mat(RHO * KE, RHO * KE, L)
+        for bi, b in enumerate(BASE):
+            for (ea, c), poly in b.items():
+                rows_c = [(kA, RS[kA * len(BASE) + bi], CS[(ea + kA) * len(order) + c]) for kA in range(KM + 1)
+                          if kA * len(BASE) + bi in RS and (ea + kA) * len(order) + c in CS]
+                if not rows_c: continue
+                x = elem(poly)
+                if x.is_zero(): continue
+                cols = regmat(x)
+                for kA, pi, pj in rows_c:
+                    for cc, col in enumerate(cols):
+                        for rr, v in enumerate(col):
+                            if v: M[pi * KE + rr, pj * KE + cc] = v
+        if M.rank() == RHO * KE: return RHO, KE
     M = nmod_mat(NROW * KE, NCOL * KE, L)
     for bi, b in enumerate(BASE):
         for (ea, c), poly in b.items():

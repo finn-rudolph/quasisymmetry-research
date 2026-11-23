@@ -1,8 +1,8 @@
-Last updated 2026-11-23 11:46 by M80 (Claude Opus 5.5)
+Last updated 2026-11-23 11:56 by M80 (Claude Opus 5.5)
 
 # M80 notes
 
-Status (11:47): result.md written; cross-check with the referee's orders running. Theorem C (`theorem.md`): every point of M76's F off the decided curves has
+Status (11:55): result.md written; cross-check with the referee's orders running. Theorem C (`theorem.md`): every point of M76's F off the decided curves has
 rank A_2 = 96 = generic rank, so every chart point passes; 5dcb6653 follows with eae5508f. Certified at
 l = 2^61 - 1 and 2^62 - 57 for U1, U2, U3 (`runs/certify_<l>.txt`, verdicts `runs/check_certify_<l>.txt`: True).
 Not refereed.
@@ -35,20 +35,24 @@ minutes; ~1000 big pairs). Instead (all exact statements; the computations mod a
   (qhull = monotone chain for all 254 undecided factors), brute force at 1009 (17 = 17 F_p-points, U1),
   fmeasure comparison at 65521 (M76's seven points among floc's orbits).
 
+- autocert.py (automatic obstruction finding, general toric charts, recursive local tests): same verdict for
+  U1-U3 at 2^61 - 1 (`runs/autocert_m76_2305843009213693951.txt`).
+- The referee's chart elimination rerun with JSON output (`runs/indep_chart_s0-10-11.txt`: the referee's recorded
+  common factors r - 3, r + 4, 5r - 4 again), converted by `conv_indep.py`.
+
 ## Dead ends
 
 - Sylvester-assignment degree bounds as integrality certificate: not attained for the big factors (structural
   branches at infinity). Replaced by the tropical test.
 - Exact resultants of big factor pairs (the map): too slow (see above).
 
-- autocert.py (automatic obstruction finding, general toric charts, recursive local tests): same verdict for
-  U1-U3 at 2^61 - 1 (`runs/autocert_m76_2305843009213693951.txt`).
+## Running (11:55)
 
-## Running (11:47)
-
-- The referee's independent chart elimination (`swarm/M76/review/indep_chart.py 2 0,10,11 --json
-  scratch/indep_chart_s0-10-11.json`, another pivot rule, own code), then `conv_indep.py` and `autocert.py` on its
-  three orders: a second F (another elimination engine) through the same certification.
+- `autocert.py ... scratch/indep_chart_conv.json --minor` (the referee's three orders through the certification;
+  log `runs/autocert_indep_2305843009213693951.txt`). First attempt without --minor stopped at the 4 GB limit
+  (regular representation at an orbit with [E:F_l] >= 42; `scratch/autocert_indep_failed_memory.txt`).
+  floc.py --minor: a fixed 96 x 96 minor (nonzero at a random point) is tested first; full matrix only if it is
+  singular there. Cross-check only; Theorem C does not depend on it.
 
 ## Next
 

@@ -1,4 +1,4 @@
-Last updated 2026-11-23 11:35 by M80 (Claude Opus 5.5)
+Last updated 2026-11-23 11:52 by M80 (Claude Opus 5.5)
 
 # M80 result: every point of the finite set F of M76's Theorem B passes; the v_s0 = 0 half of J11 is injective on all of X41's chart (exact, not refereed)
 
@@ -31,6 +31,8 @@ reductions modulo one prime of ALL points of F at once (Sec. 2). For the record:
 | Enumeration: every reduction of a point of F' is a listed orbit; rank 96 at all orbits except 5 non-chart rational points | exact mod l (resultants, gcds and factorisations over F_l and F_(l^k); ranks by regular representation) | `floc.py`, `runs/floc_U{1,2,3}_<l>.txt` |
 | No point of F' reduces to (-8,40), (0,-1), (0,16), (0,24), (2,0) | exact mod l (Lemma V at the point; blow-up at (0,-1) along the common tangent (z+1)/r = -501/160) | `tropint.py --at/--blowup`, `runs/certify_*.txt` |
 | Theorem C for U1, U2, U3 | exact (one prime suffices): l = 2^61 - 1, verdict "certificate complete for all three targets: True"; repeated at l = 2^62 - 57 (same verdict, same obstructions, same five points) | `certify.sh`, `check_certify.py`, `runs/check_certify_<l>.txt` |
+| Automatic driver (obstructions found by the program, general toric charts, recursive local tests) | same verdict, U1-U3 | `autocert.py`, `runs/autocert_m76_2305843009213693951.txt` |
+| Cross-check on ANOTHER elimination: the referee's three chart orders (`swarm/M76/review/indep_chart.py`, own code, another pivot rule; F_ref much larger) through autocert.py | see Sec. 3 (running at the time of writing) | `runs/indep_chart_s0-10-11.txt`, `runs/autocert_indep_2305843009213693951.txt` |
 | Internal checks of the engine | rank_at = plain elimination over F_(l^k) (degrees 1-6) and nmod ranks at low-rank points; Newton polygons recomputed with qhull for all 254 undecided factors (identical); floc's F_p-points = brute force over F_1009^2 (17 points, U1); contain M76's seven fmeasure F_p-points at 65521 | `test_rank.py`, `tropcheck.py`, `brute.py`, `runs/test_rank.txt`, `runs/tropcheck.txt`, `runs/brute_p1009.txt`, `runs/fmeasure_compare_p65521.txt` |
 
 Footing: M76's Theorem B with its factor sets (`swarm/M76/scratch/chart2_K2_{0,1-2-3,4-5-6-7}.json`, sha256 equal to
@@ -62,6 +64,10 @@ large pairs minutes each, ~10^3 pairs would be needed.
   for the large factors (their resultants lose degree structurally: the common branches at infinity of Sec. 2). DEAD
   as a certificate; replaced by the tropical test (`floc.py` still prints which orders are "tight", for information).
 - No independent engine (other author) for the decisive step: all checks of Sec. 1 are internal.
+- Cross-check on the referee's three orders: the first run stopped at the 4 GB limit (FLINT could not allocate 2.3 GB
+  for the regular representation of A_2 at an orbit with [E : F_l] = 42+: with three orders F_ref has many large
+  orbits, all of rank 96 up to that point). Rerun with `--minor` (a fixed 96 x 96 minor first, (96 [E:F_l])^2
+  entries); state in `NOTES.md`.
 - No cluster requests. M76/CHARTELIM (r-only elimination) is no longer needed for 5dcb6653 (a cross-check at most;
   the orchestrator may cancel it). No unfinished runs.
 
