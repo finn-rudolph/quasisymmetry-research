@@ -1,0 +1,166 @@
+Last updated 2026-11-23 02:57 by M75 (Claude Fable 5.2)
+
+# M75 result: where stage-11 failures can reach s0 = 0 through the symmetric family (I43 after X41)
+
+Exploration lane, checkpoint at the time budget. Scope of every statement: first order along the symmetric jets L,
+the edge s0 = 0 only; nothing here decides (i) at a point of D_ell. Footing: qexp's J and X41's reductions
+(`swarm/X41/REVIEW.md` Verdict 2). Notation: r = g0/h0, z = 1/h0^2, A_n = a_n/h0^(2n-1),
+U = (v_s1/h0^2, v_nr2/h0, v_nr3/h0^3); chart: D = h0 g0 (g0+8h0)(g0+16h0)(g0-2h0)(g0-8h0) != 0.
+
+## 1. Route 1: the v_s0 = 0 half of J11
+
+Answer in one sentence: for generic (h0, g0) it is now exact (injective at every background); for all (h0, g0) it
+is a CLAIM on the five excluded lines and on most of the chart, and not finished on the chart (isolated points are
+not excluded).
+
+| Stratum | Statement | Evidence | File |
+|---|---|---|---|
+| chart, generic | there is d(r, z) != 0 with: D != 0 and d != 0 imply J11 restricted to v_s0 = 0 injective at EVERY background | **exact over Q** (linear algebra over Q[r, z, A2], gcds; written proof; unrefereed) | `theorem.md` Prop. 2; `generic_verify.py`, `runs/generic_verify.txt` |
+| chart, pointwise criterion | rank N(b) = 24 at b = (r, z, A2) implies no kernel at any (a3, .., a8) over b | exact (proof, Prop. 1); holds at 200 random b, also on the two cylinders common to my eliminations (mod 65521) | `theorem.md` Prop. 1; `rho.py` |
+| chart, kernel vectors with v_s1 = 0 | none, over every (r, z) of the chart | CLAIM: [1] with (r, z) unknown mod 65521, 65519, 251 (stage <= 10 rows) | `runs/iiscaled_charts23.txt` |
+| chart, kernel vectors with v_s1 != 0 | lie over 28 explicit surfaces phi_k(r, z, A2) = 0 (exact); on 17 of them (all of degree <= 9) none | exact split; leaves [1] mod 65521 (one prime) | `leaves.py`, `runs/leaves_p65521_L10_321_s0.txt` |
+| chart, the other 11 surfaces (degree 23-38) | not decided | UNFINISHED: msolve hit my 150 s cap per leaf (0.5 GB); needs a longer cap | same file |
+| chart, lines | no kernel over any chart point (r, z) of the closure of F_251 with r in F_251 or z in F_251 | CLAIM: all 246 lines r = r0 (z unknown) and all 250 lines z = z0 (r unknown) are [1], mod 251, with v_s1 = 1 | `linecensus.py`, `runs/linecensus_p251_r.txt`, `runs/linecensus_p251_z.txt` |
+| g0/h0 = -16, -8, 2, 8 | injective at every background over the whole punctured line | CLAIM: [1] with tau unknown, mod 65521 and 65519, two normalisations; from X41's line reductions | `guardii2.py`, `runs/guardii2_lines.txt` |
+| h0 = 0 | injective modulo the tail (-8 e_s7 + e_ni8) over the whole punctured line | CLAIM: same (the tail is the free column ni8 of X41's reduction) | same |
+| g0 = 0 | excluded by the standing hypothesis g0 != 0 | - | - |
+| stage 9 alone | the stage <= 9 block is NOT injective on the chart: on g0 = 6 h0 a kernel at 170 values of z (with multiplicity) | CLAIM (mod 65521, vdim) | `iiscaled.py 9 65521 1 120 r=6` (NOTES) |
+
+Implication directions (K33): Prop. 1 and the leaves are sufficient conditions for injectivity (necessary conditions
+for a kernel); a failure of the linear criterion at a point b would not by itself be a kernel. The census and line
+results are statements about F_p-points and lines, not about all parameters (K20). "Injective on the chart at every
+(h0, g0)" is NOT proved: what is left are the 11 large leaves, i.e. kernel vectors with v_s1 != 0 over finitely many
+curves/points of (r, z, A2)-space that the generic statement and the line census cannot see. A failure set (mod 251)
+that contained a plane curve would meet a line r = r0 or z = z0 with r0, z0 in F_251 unless its degree is large
+against 251; so the evidence points to at most isolated points, with both coordinates outside F_251.
+
+How (the structure that makes it linear algebra; exact, `theorem.md`):
+- On the chart the question is a homogeneous system M(r, z, A) U = 0, 51 distinct rows x 3 unknowns. The rows are
+  bilinear in U and the monomials {1, A3, A3^2, A3^3, A4, A3 A4, A4^2, A5, A3 A5, A6, A7} with coefficients in
+  Q[r, z, A2]: a 51 x 29 matrix N(r, z, A2) of generic rank 24 whose row space contains U1, U2, U3. Stage <= 10:
+  23 x 19, rank 14, two combinations linear in U alone. Stage <= 9: 8 x 13, rank 7; its three lowest relations read
+  c_m A3 U_m = (linear in U), with pivots (r+8)(18 r^2 - 30 r - z + 16), 29 r^2 + 92 r - 28 z, r (r+8)(7 r + z - 24):
+  a3 is an eigenvalue of a 3 x 3 matrix over Q(r, z)[A2] and U an eigenvector, which is why stage 9 fails on a curve.
+- The brief's question "is there a one-line reason": not at stage 9 or 10 (the stage-9 block does fail), and at
+  stage 11 the reason is the row-space statement above, generic so far.
+- The top background enters the v_s0 = 0 half through one linear form: A5 at stage 9 and A6 at stage 10 occur in one
+  row each, as c(r) A_top ell(U), ell(U) = (r+4) U1 - 2 (r - z + 48) U2, i.e.
+  lambda(v) = (g0 + 4 h0) v_s1 - 2 (48 h0^2 + g0 h0 - 1) v_nr2 (`theorem.md` Sec. 3).
+
+Unfinished runs (local limits or my own caps; none is a result): whole-chart msolve on the 23 rows with a random
+normalisation (stopped by me at 18.7 min, 2.4 GB); the same split by lambda(v) != 0 (4.5 min, 1.06 GB); Singular
+module std for the U-linear consequences mod 65521 (100 s cap); raw-J line run on g0 = 6 h0 without X41's reduction
+(200 s cap, 2.5 GB); leaves 18-28 (150 s cap each); the linearised whole-chart system `maclin.py 11 65521 1`
+(1600 s cap; see NOTES for its outcome). An error of mine, fixed: `macred.py` divides rows by contents without
+recording them; its rows (and the `maclow.py` runs made from them) are not evidence; `macelim.py` records the
+contents.
+
+## 2. Route 2: escape along L
+
+Outcome: a formulation, the stage-10 calibration, the stage-11 leading systems on a grid of weight vectors, and a
+negative finding: the leading systems of the face equations do not decide escape. No cone is decided as "escape
+exists"; one family of cones is excluded by an argument; one cone is cleared at leading order; the rest are open.
+
+1. Reduction (argument, relative to route 1). Near a finite point of L where the v_s0 = 0 half is injective, every
+   stage-11 solution has normal coordinates x' = s0 eta(y, s0) with eta analytic (implicit function theorem, the
+   first step of X41's local lemma). So over a compact set of backgrounds xi = x'/s0 stays bounded, a limit at
+   s0 -> 0 is a normalized resonance, and (h0, g0) is in Gamma11. Hence, off Gamma11 and where route 1 holds, a
+   family of stage-11 jets with s0 -> 0 and x' -> 0 must have a -> infinity: cones in which only normal coordinates
+   grow (a2, a3 bounded) carry no escape. On the chart a4..a7 and the high normals are polynomial in
+   x = (S, R2, R3, A, B) for the FACE system (X41's affine pivots), so for the face system escape means
+   x -> infinity with A or B -> infinity.
+2. What a leading system decides. Write the blown-up system G = J(y)(1, xi) + s0 N(y, xi, s0). For an arc with
+   x ~ c lambda^w the leading forms in_w(f_i)(c) = 0 of the 44 face rows are necessary only while s0 N stays below
+   the top terms of every f_i. Off Gamma11 the face system has no solution at all, so there is mu(y), polynomial in
+   a, with mu J' = 0, mu j0 = 1 (J = [j0 | J']), and every stage-11 solution with s0 != 0 satisfies
+   1 + s0 mu(y) N(y, xi, s0) = 0. So escape is never a statement about the face system alone: s0 cannot be small
+   against a negative power of |a|, and the nonlinear terms N decide. (Argument; mu not computed.)
+3. Calibration (CLAIM, mod 65521; `conesys.py 10 65521 0 0 0 0 1`): for the cone "B = a3/h0^5 -> infinity, the rest
+   finite" the leading system of the 17 stage-10 rows has solutions exactly over r = -6 on the chart: X41's a3-pole
+   on g0 = -6 h0 (`swarm/X41/guard_escape.md`) is reproduced. At stage 11 the same cone is [1] (42 leading forms):
+   that escape is cut off at leading order by the stage-11 rows.
+4. Scan (CLAIM, mod 65521, one prime; `cones.py L 65521 2`, `runs/cones_L10_p65521_K2.txt`,
+   `runs/cones_L11_p65521_K2.txt`; loci reconstructed by `recon.py`, candidates): all 211 primitive weight vectors in
+   {0, 1, 2}^5 on (S, R2, R3, A, B); 80 classes at stage 11: 58 [1], 21 with solutions, 1 unfinished ((1,0,1,0,0),
+   30 s cap). A grid of rays is not a proof that every cone of the fan was met. Classes with solutions at stage 11:
+
+   | weights (S, R2, R3, A, B) | parameter locus of solutions | note |
+   |---|---|---|
+   | (0,1,0,0,0), (0,1,1,0,0), (1,1,0,0,0), (1,1,1,0,0), (2,1,0,0,0), (2,1,2,0,0) | every (r, z) | A, B bounded: excluded by item 1 |
+   | (0,1,2,0,0), (1,0,2,0,0), (1,1,2,0,0), (1,0,0,0,0) | curves or finite sets in (r, z) | A, B bounded: excluded by item 1 |
+   | (1,0,1,1,0), (1,0,1,1,2) | every (r, z) | the direction of the constructed family: leading system R3 r = 2 (r-4) A, S + R3 = 2 A, the top parts of X41's relations (C); open |
+   | (2,1,0,2,0), (2,2,0,1,2) | every (r, z) | open |
+   | (1,0,0,1,0), (1,0,0,1,2) | r = 4 (g0 = 4 h0, the boundary of the elliptic face) | the previous direction with R3 bounded; open |
+   | (2,2,0,0,1), (2,2,2,0,1) | 18 r^2 - 30 r - z + 16 = 0, i.e. the real ellipse 18 g0^2 - 30 g0 h0 + 16 h0^2 = 1 (meets the elliptic face) | open |
+   | (0,2,0,1,2) | a quartic curve in (r, z) (not all coefficients reconstructed) | open |
+   | (0,2,0,0,1), (0,2,2,0,1) | the point (r, z) = (28/25, -65/8): z < 0, no real (h0, g0) | open, not real |
+
+   The same classes with the same loci occur at stage 10, except the calibration cone. Solutions over every (r, z)
+   mean that the generators are degenerate at infinity there (K47, K53): they are not escaping solutions (the
+   stage-11 face system has finitely many solutions in all, so no branch at infinity exists), and by item 2 they do
+   not exclude escape either.
+
+## 3. What failed and why
+
+- Brute-force elimination over the whole chart (two parameters): every formulation that keeps (r, z) and a
+  two-dimensional fibre unknown ran past my caps, while every line takes 0.1-0.4 s. The obstruction is the degree
+  of the intermediate curves (the stage-9 failure curve has degree 170 over the r-line).
+- Generator-level leading systems for escape (Sec. 2.4): degenerate in many cones.
+- A kill of my leaf job through a loop over all msolve processes was denied (a kill by name; forbidden by
+  `rules/COMMON.md`); nothing was killed, the job ran out by its own caps.
+
+## 4. What this says about the structure
+
+- (exact, generic) Along L the non-symmetric first-order directions inside s0 = 0 are removed by linear algebra at
+  stage 11: the row module over Q[r, z, A2] contains v_s1, v_nr2, v_nr3 once the monomials of a3..a7 are treated as
+  unknowns. Stage 10 gives two of the three, stage 9 an eigenvalue problem for a3. So the first-order (ii)-half
+  fails at stage 9 (on a curve of the (h0, g0)-plane, CLAIM), holds at stage 10 on every line tested, but only through
+  a nonlinear elimination in the backgrounds, and becomes a row-space statement at stage 11. The nonlinear (ii-a)
+  also needs stage 10 (M27 Sec. 4). (heuristic reading of exact ranks)
+- (exact) The newest background that is not M64's product coordinate (a_(L-4) at stage L) enters the v_s0 = 0 half
+  through the single linear form lambda(v): a second layer of product structure below M64's identity. (heuristic)
+  This suggests an identity for d_(a_n) F at stage n + 4 analogous to M64's at stage n + 3.
+- (argument) With route 1, stage-11 jets can approach L at s0 -> 0 only over Gamma11 or with a2 or a3 -> infinity;
+  and escape is governed by the nonlinear terms, not by the face system (Sec. 2.2).
+- (heuristic) If the stage-11 exceptional set of (i) had a surface component in (h0, g0, s0)-space meeting s0 = 0 in
+  a curve, then over all but finitely many points of that curve the jets would have to be unbounded (bounded limits
+  are symmetric by (ii) and then lie over Gamma11). So "no escape at s0 = 0" is close to "the stage-11 exceptional set
+  has no surface through the face s0 = 0": the escape question is the codimension question for (i) at stage 11, seen
+  from the edge.
+- (observation) The conic 18 r^2 - 30 r - z + 16 = 0 (the real ellipse 18 g0^2 - 30 g0 h0 + 16 h0^2 = 1) occurs three
+  times: as the pivot of the lowest a3-relation of the stage-9 block, as a content factor common to all my
+  eliminations, and as the locus of one leading system at infinity. The v_s0 = 0 half is injective on it (leaf [1],
+  rank check).
+
+## 5. New ideas and unexplained observations
+
+- Idea A (tool reuse): the monomial linearisation over Q[r, z, A2] applied to the NORMALIZED system (keep the s0
+  column: the unknown vector gets the monomials of a3..a7 themselves). Gamma11 then lies over a determinantal set in
+  three variables; this may give explicit containers, perhaps locations, for the non-constructed points (I47)
+  without the T-branch circuits.
+- Idea B: prove the linear criterion at every stage L >= 11 from M64's dictionary (the row space contains the low
+  normals): a stage-independent first-order (ii).
+- Idea C: for escape, compute the quadratic terms N along L in the cones of Sec. 2.4 (qexp gives the full
+  conditions) and solve 1 + s0 mu N = 0 at leading order.
+- Unexplained: (1) why the top background enters through lambda(v) only; (2) the triple role of the ellipse
+  18 g0^2 - 30 g0 h0 + 16 h0^2 = 1; (3) the coranks 6, 5, 5 of the linearised matrices at stages 9, 10, 11 (five free
+  monomial unknowns at stage 11: A6 U3, A3 A4 U3, A7 U1, A7 U2, A4^2 U1 in my order); (4) kernel vectors with v_s1 = 0
+  are excluded on the whole chart in seconds at stage 10, those with v_s1 != 0 are the hard part.
+
+## 6. Next steps
+
+1. Finish the chart for all (h0, g0), mod p (CLAIM): the 11 remaining leaves of `leaves.py 65521 10 321 0` with a
+   cap of 1-2 h each and 2-3 GB (phi9 took 134 s; unknown for degree 23-38), or pair leaves from two eliminations
+   (curves instead of surfaces). Local, Opus pipeline lane, half a day; second prime afterwards.
+2. Make it exact: (a) the five lines: the same linearisation over Q[tau, a2] from X41's line reductions, then
+   resultants in one variable (an afternoon, local); (b) the chart: 24 x 24 minors of N by evaluation and
+   interpolation in (r, z, A2), then gcds and resultants, or Singular std over Q on the leaves (cluster, 16 GB).
+3. A second engine for Prop. 1-2: N(b) from e50's J at sample points (as `swarm/X41/review/e50_fibre.py`), ranks
+   (24, 21); a referee replay of `generic_verify.py` (3 min).
+4. Route 2, Idea C: one lane, Fable for the formulation with an Opus assistant for the computation; first target
+   the cone (1,0,1,1,0) over a generic (h0, g0) and over the ellipse; about 150 min for the leading order.
+5. Idea A for I47: an afternoon to see whether the determinantal container is small.
+
+## 7. Pending
+
+No cluster requests. Background runs at this writing: see NOTES.md, last log entry.

@@ -1,4 +1,4 @@
-Last updated 2026-11-23 02:46 by M75 (Claude Fable 5.2)
+Last updated 2026-11-23 02:57 by M75 (Claude Fable 5.2)
 
 # M75 notes
 
@@ -121,3 +121,23 @@ Budget ends 04:27.
   rules/COMMON.md; nothing was killed).
 - Two-way line census mod 251 (`linecensus.py`): running (lines r = r0 with z unknown, lines z = z0 with r unknown,
   U1 = 1; 0.2 s and 1.4 s per line).
+
+## Log 02:57
+
+- `generic_verify.py` (gcd-based, independent of factor printing): for m = 1, 2, 3, eight eliminations each: the last
+  row is e_Um in all, and each of the 39 A2-dependent content factors of the first elimination is coprime to every
+  content factor of another one: "GENERIC STATEMENT verified by gcds: True" (`runs/generic_verify.txt`). Proofs
+  written in `theorem.md` (Prop. 1: linear criterion; Lemma; Prop. 2: generic injectivity, exact over Q).
+- Two-way line census mod 251 complete: 246 lines r = r0 and 250 lines z = z0, all [1], 0 hits, 0 no answer
+  (`runs/linecensus_p251_r.txt`, `_z.txt`). Charts U1 = 0 on the whole chart: [1] mod 65521, 65519, 251
+  (`runs/iiscaled_charts23.txt`).
+- Leaves 18-23 hit the 150 s cap (unfinished); 24-28 still to come, same expectation.
+- `maclin.py 11 65521 1` (the LINEARISED kernel system N(b) Y = 0, Y_U1 = 1, all 29 monomial unknowns + (A2, z, r),
+  whole chart): running since 02:49, cap 1600 s. On the line r = 6 it is [1] in 11.4 s: the linear criterion holds
+  at every (z, A2) of that line (mod 65521).
+- Exactness on the excluded lines: `guardii2.py <line> 0 ...` now runs Singular std over Q on coordinate charts of u.
+  h0 = 0, chart (v_ni2 = 0, v_s1 = 1): [1] over Q in 3.0 s (exact). Chart v_ni2 = 1: unfinished at 100 s; running with
+  a 1300 s cap (`runs/guardii2_Q.txt`).
+- Route 2 loci reconstructed (`recon.py`, candidates from one prime): r = 4; the conic 18 r^2 - 30 r - z + 16 = 0
+  (same polynomial as the lowest a3-pivot of route 1); the point (28/25, -65/8); a quartic.
+- `result.md` drafted (checkpoint form); to be completed with the outcomes of the runs above.

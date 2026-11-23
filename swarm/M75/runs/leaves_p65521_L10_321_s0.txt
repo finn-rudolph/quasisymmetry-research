@@ -18,3 +18,7 @@ leaf 16: phi deg 3, 4 terms in ['r'] (41*r^3 - 348*r^2 + 688*r - 2304): 2.2s, 99
 leaf 17: phi deg 9, 96 terms in ['r', 'z', 'A2'] (5844594*r^9 - 6830221*r^8*z + 386920*r^7*z^2 + 132): 134.0s, 771480 kB: [1]
 leaf 18: phi deg 23, 942 terms in ['r', 'z', 'A2'] (25074811881792*r^23 - 85676967222144*r^22*z + 8668): 150.1s, 536848 kB: NO ANSWER timeout after 150 s (killed)
 leaf 19: phi deg 29, 1698 terms in ['r', 'z', 'A2'] (430229824949447424*r^29 - 1030689201733749696*r^28): 150.1s, 536528 kB: NO ANSWER timeout after 150 s (killed)
+leaf 20: phi deg 29, 1698 terms in ['r', 'z', 'A2'] (496031151752453376*r^29 - 711252581535468096*r^28*): 150.1s, 536788 kB: NO ANSWER timeout after 150 s (killed)
+leaf 21: phi deg 30, 1810 terms in ['r', 'z', 'A2'] (2439432185235821568*r^30 - 2505800321096683008*r^2): 150.1s, 536104 kB: NO ANSWER timeout after 150 s (killed)
+leaf 22: phi deg 30, 1810 terms in ['r', 'z', 'A2'] (7642437783489854208*r^30 - 6873091377680780736*r^2): 150.1s, 533992 kB: NO ANSWER timeout after 150 s (killed)
+leaf 23: phi deg 30, 1810 terms in ['r', 'z', 'A2'] (843549461854343424*r^30 - 869112857113176768*r^29*): 150.0s, 533504 kB: NO ANSWER timeout after 150 s (killed)
