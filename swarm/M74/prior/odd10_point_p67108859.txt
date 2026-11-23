@@ -1,0 +1,7 @@
+core 15 x 6; affine in 17 level-6..9 coordinates: ['e6_0', 'e6_1', 'e6_2', 'e6_3', 'e6_4', 'e6_5', 'e7_0', 'e7_1', 'e7_2', 'e7_3', 'e7_4', 'e7_5', 'e8_1', 'e8_3', 'e8_4', 'e8_5', 'e8_6']
+core rows free of the level-6..9 coordinates (solved for w first): [18]
+fresh build at the slice (19.8s)
+trial 0: linear system rank 14 in 17 unknowns; at the point y*: rank C10 33, rank M10 34, dim Pi10 1; rank [C10 | v_P c_P + v_u c_u] = 33 -> v(y*) in Pi10(y*): True (v = (6530678, 32296038), v1 + v2 = g s != 0); (1,-1) in Pi10: False
+trial 1: linear system rank 14 in 17 unknowns; at the point y*: rank C10 33, rank M10 34, dim Pi10 1; rank [C10 | v_P c_P + v_u c_u] = 33 -> v(y*) in Pi10(y*): True (v = (27900923, 10925793), v1 + v2 = g s != 0); (1,-1) in Pi10: False
+trial 2: linear system rank 14 in 17 unknowns; at the point y*: rank C10 33, rank M10 34, dim Pi10 1; rank [C10 | v_P c_P + v_u c_u] = 33 -> v(y*) in Pi10(y*): True (v = (9474487, 29352229), v1 + v2 = g s != 0); (1,-1) in Pi10: False
+total 21.1s

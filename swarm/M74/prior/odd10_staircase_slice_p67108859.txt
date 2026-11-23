@@ -1,0 +1,58 @@
+mode slice ['1234567', '7654321', '3141592'] p=67108859: odd matrix 44 x 39 (C 37 + Pp, q11), 32951 terms; built and validated in 22.4s
+  phase1 pivot  1: row  0 (stage 4) col o3_1  = 4; largest remaining row 1763 terms (22s)
+  phase1 pivot  2: row  1 (stage 5) col o4_1  = 67108843; largest remaining row 1948 terms (22s)
+  phase1 pivot  3: row  5 (stage 6) col o4_3  = 34493720; largest remaining row 2088 terms (22s)
+  phase1 pivot  4: row  4 (stage 6) col o4_0  = 54551908; largest remaining row 3000 terms (22s)
+  phase1 pivot  5: row  3 (stage 6) col o5_1  = 38398345; largest remaining row 3413 terms (22s)
+  phase1 pivot  6: row  2 (stage 6) col o5_2  = 40732058; largest remaining row 3394 terms (22s)
+  phase1 pivot  7: row  9 (stage 7) col o5_4  = 39159934; largest remaining row 3682 terms (22s)
+  phase1 pivot  8: row  8 (stage 7) col o5_0  = 30169140; largest remaining row 4967 terms (22s)
+  phase1 pivot  9: row  7 (stage 7) col o6_2  = 30165429; largest remaining row 5360 terms (22s)
+  phase1 pivot 10: row 17 (stage 8) col o5_3  = 26416094; largest remaining row 6215 terms (22s)
+  phase1 pivot 11: row 16 (stage 8) col o6_4  = 64009031; largest remaining row 6913 terms (23s)
+  phase1 pivot 12: row  6 (stage 7) col o6_1  = 13251109; largest remaining row 6902 terms (23s)
+  phase1 pivot 13: row 15 (stage 8) col o6_0  = 57512591; largest remaining row 8726 terms (23s)
+  phase1 pivot 14: row 11 (stage 8) col o7_3  = 5066813; largest remaining row 8909 terms (23s)
+  phase1 pivot 15: row 26 (stage 9) col o6_3  = 54797170; largest remaining row 9427 terms (23s)
+  phase1 pivot 16: row 25 (stage 9) col o7_5  = 63627682; largest remaining row 10821 terms (23s)
+  phase1 pivot 17: row 14 (stage 8) col o7_1  = 43916209; largest remaining row 10817 terms (23s)
+  phase1 pivot 18: row 10 (stage 8) col o7_2  = 20009334; largest remaining row 10812 terms (23s)
+  phase1 pivot 19: row 24 (stage 9) col o7_0  = 34599547; largest remaining row 11769 terms (23s)
+  phase1 pivot 20: row 23 (stage 9) col o8_3  = 17614413; largest remaining row 11820 terms (23s)
+  phase1 pivot 21: row 20 (stage 9) col o8_2  = 13686578; largest remaining row 11818 terms (23s)
+  phase1 pivot 22: row 19 (stage 9) col o8_1  = 2495275; largest remaining row 11816 terms (23s)
+after phase 1: 22 pivots; stage<=9 rows without pivot [12, 13, 18, 21, 22, 27]; C columns without pivot ['o3_0', 'o3_2', 'o3_3', 'o4_2', 'o7_4', 'o8_0', 'o8_4', 'o8_5', 'o9_0', 'o9_1', 'o9_2', 'o9_3', 'o9_4', 'o9_5', 'o9_6']
+  phase2 pivot 23: row 40 (stage 10) col o7_4  = 5185879; largest remaining row 12817 terms (23s)
+  phase2 pivot 24: row 39 (stage 10) col o8_5  = 49267355; largest remaining row 15690 terms (23s)
+  phase2 pivot 25: row 38 (stage 10) col o8_0  = 54743109; largest remaining row 16238 terms (23s)
+  phase2 pivot 26: row 37 (stage 10) col o9_1  = 31329106; largest remaining row 16238 terms (23s)
+  phase2 pivot 27: row 32 (stage 10) col o9_4  = 59353418; largest remaining row 16238 terms (23s)
+  phase2 pivot 28: row 29 (stage 10) col o9_3  = 17903694; largest remaining row 16225 terms (23s)
+  phase2 pivot 29: row 28 (stage 10) col o9_2  = 47104512; largest remaining row 10490 terms (23s)
+
+pivots: 29 (phase 1: 22, phase 2: 7)
+rows without pivot (row, stage, monomial): [(12, 8, (2, 1, 1)), (13, 8, (2, 0, 2)), (18, 8, (0, 0, 4)), (21, 9, (3, 1, 1)), (22, 9, (3, 0, 2)), (27, 9, (1, 0, 4)), (30, 10, (4, 1, 1)), (31, 10, (4, 0, 2)), (33, 10, (2, 3, 1)), (34, 10, (2, 2, 2)), (35, 10, (2, 1, 3)), (36, 10, (2, 0, 4)), (41, 10, (0, 2, 4)), (42, 10, (0, 1, 5)), (43, 10, (0, 0, 6))]
+C columns without pivot: ['o3_0', 'o3_2', 'o3_3', 'o4_2', 'o8_4', 'o9_0', 'o9_5', 'o9_6']; identically zero on the rows without pivot: ['o8_4', 'o9_0', 'o9_5', 'o9_6']
+core C columns: ['o3_0', 'o3_2', 'o3_3', 'o4_2']
+  row 12 (stage 8, (2, 1, 1)): sees C ['o3_0', 'o3_2', 'o3_3', 'o4_2'], sees ['Pp', 'q11']; terms o3_0:86 o3_2:118 o3_3:154 o4_2:25 Pp:221 q11:278
+  row 13 (stage 8, (2, 0, 2)): sees C ['o3_0', 'o3_2', 'o3_3', 'o4_2'], sees ['Pp', 'q11']; terms o3_0:38 o3_2:41 o3_3:60 o4_2:8 Pp:91 q11:96
+  row 18 (stage 8, (0, 0, 4)): sees C ['o3_0', 'o3_2', 'o3_3', 'o4_2'], sees ['Pp', 'q11']; terms o3_0:13 o3_2:13 o3_3:32 o4_2:2 Pp:49 q11:56
+  row 21 (stage 9, (3, 1, 1)): sees C ['o3_0', 'o3_2', 'o3_3', 'o4_2'], sees ['Pp', 'q11']; terms o3_0:302 o3_2:423 o3_3:526 o4_2:118 Pp:743 q11:971
+  row 22 (stage 9, (3, 0, 2)): sees C ['o3_0', 'o3_2', 'o3_3', 'o4_2'], sees ['Pp', 'q11']; terms o3_0:141 o3_2:169 o3_3:241 o4_2:41 Pp:324 q11:397
+  row 27 (stage 9, (1, 0, 4)): sees C ['o3_0', 'o3_2', 'o3_3', 'o4_2'], sees ['Pp', 'q11']; terms o3_0:89 o3_2:118 o3_3:159 o4_2:25 Pp:227 q11:281
+  row 30 (stage 10, (4, 1, 1)): sees C ['o3_0', 'o3_2', 'o3_3', 'o4_2'], sees ['Pp', 'q11']; terms o3_0:1086 o3_2:1394 o3_3:1844 o4_2:426 Pp:2406 q11:3334
+  row 31 (stage 10, (4, 0, 2)): sees C ['o3_0', 'o3_2', 'o3_3', 'o4_2'], sees ['Pp', 'q11']; terms o3_0:480 o3_2:590 o3_3:815 o4_2:169 Pp:1047 q11:1399
+  row 33 (stage 10, (2, 3, 1)): sees C ['o3_0', 'o3_2', 'o3_3', 'o4_2'], sees ['Pp', 'q11']; terms o3_0:1081 o3_2:1389 o3_3:1839 o4_2:426 Pp:2397 q11:3331
+  row 34 (stage 10, (2, 2, 2)): sees C ['o3_0', 'o3_2', 'o3_3', 'o4_2'], sees ['Pp', 'q11']; terms o3_0:480 o3_2:590 o3_3:815 o4_2:169 Pp:1044 q11:1398
+  row 35 (stage 10, (2, 1, 3)): sees C ['o3_0', 'o3_2', 'o3_3', 'o4_2'], sees ['Pp', 'q11']; terms o3_0:313 o3_2:432 o3_3:540 o4_2:127 Pp:760 q11:987
+  row 36 (stage 10, (2, 0, 4)): sees C ['o3_0', 'o3_2', 'o3_3', 'o4_2'], sees ['Pp', 'q11']; terms o3_0:310 o3_2:424 o3_3:531 o4_2:118 Pp:752 q11:974
+  row 41 (stage 10, (0, 2, 4)): sees C ['o3_0', 'o3_2', 'o3_3', 'o4_2'], sees ['Pp', 'q11']; terms o3_0:255 o3_2:304 o3_3:437 o4_2:77 Pp:596 q11:710
+  row 42 (stage 10, (0, 1, 5)): sees C ['o3_0', 'o3_2', 'o3_3', 'o4_2'], sees ['Pp', 'q11']; terms o3_0:170 o3_2:232 o3_3:321 o4_2:45 Pp:437 q11:530
+  row 43 (stage 10, (0, 0, 6)): sees C ['o3_0', 'o3_2', 'o3_3', 'o4_2'], sees ['Pp', 'q11']; terms o3_0:302 o3_2:423 o3_3:531 o4_2:118 Pp:743 q11:972
+rows supported on (Pp, q11) alone: []
+
+constant (jet-independent) combinations lam of the 15 remaining rows with lam * core C = 0 identically: dimension 0 (coefficient matrix 15 x 4752, rank 15)
+random jet point 0: core 15 x (4 + 2): rank core C 4, rank core 6, dim Pi 0
+random jet point 1: core 15 x (4 + 2): rank core C 4, rank core 6, dim Pi 0
+random jet point 2: core 15 x (4 + 2): rank core C 4, rank core 6, dim Pi 0
+total 23.3s

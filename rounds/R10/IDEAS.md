@@ -346,7 +346,12 @@ Map of the carried entries:
   Never computed (the odd core N, e5f61417, is stages 4-9).
 - First test: `Model(p, LTOP=10)` of `swarm/M40/m40_engine.py` plus `swarm/M70/oddcore_q.py` at one large prime; about
   1 h, 3 GB. Kill: every row that sees (Pp, q11) also sees another odd column.
-- State: open; panel filter's shortlist #1. The user (22 Nov): prior-art check M74 (`swarm/M74/PRIOR_ART.md`).
+- State: tried by M74's prior-art check (no lane): did not work, both alternatives fail (CLAIM, exact mod p, M40's
+  engine only; unrefereed). The odd stage-10 block (44 rows on 37 columns plus Pp, q11) is overdetermined by 9; M70's
+  staircase plus 7 new monomial pivots leaves a 15 x 6 core on (o3_0, o3_2, o3_3, o4_2 | Pp, q11) whose every row sees
+  all six columns; Pi10 lies in Pi9, so the stage-10 analogue of E_T lies over E_T, cut there by an affine 9 x 2 system
+  (inconsistent at both known E_T jets). Details `swarm/M74/PRIOR_ART.md`, `swarm/M74/prior/`; the short referee of
+  checks without a lane is pending.
 
 ### I43. The s0 -> 0 face through X41's real Gamma11 pairs (source: `rounds/R10/panel/SHORTLIST.md` #2)
 
@@ -364,7 +369,8 @@ Map of the carried entries:
   Porteous count (heuristic).
 - First test: M70/ET_PLANES P31's answer; if it fails like P43, a numerical-monodromy count of D_T from M65's
   certified E_T jet (about a day). Kill: D_T above about 5000.
-- State: open, gated on P31 and L31 (`JOBS.md`); panel filter's shortlist #3.
+- State: open, gated on P31 and L31 (`JOBS.md`); panel filter's shortlist #3. Add-on from M74's check: at every
+  point of a section also solve M74's odd 9 x 2 system with M63's even affine system (a stage-11 back-up).
 
 ### I45. Edges of Z in D_ell: parameter infinity, v -> 0, g -> 0 (source: `rounds/R10/panel/answer_fable.md` Sec. 5; `rounds/R10/panel/SHORTLIST.md` #4)
 

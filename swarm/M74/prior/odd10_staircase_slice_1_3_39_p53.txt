@@ -1,0 +1,58 @@
+mode slice ['1', '3', '39'] p=53: odd matrix 44 x 39 (C 37 + Pp, q11), 32482 terms; built and validated in 22.5s
+  phase1 pivot  1: row  0 (stage 4) col o3_1  = 4; largest remaining row 1733 terms (23s)
+  phase1 pivot  2: row  1 (stage 5) col o4_1  = 37; largest remaining row 1925 terms (23s)
+  phase1 pivot  3: row  5 (stage 6) col o4_3  = 51; largest remaining row 2060 terms (23s)
+  phase1 pivot  4: row  4 (stage 6) col o4_0  = 41; largest remaining row 2950 terms (23s)
+  phase1 pivot  5: row  2 (stage 6) col o5_2  = 47; largest remaining row 3246 terms (23s)
+  phase1 pivot  6: row  9 (stage 7) col o5_4  = 23; largest remaining row 3564 terms (23s)
+  phase1 pivot  7: row  3 (stage 6) col o5_1  = 22; largest remaining row 3617 terms (23s)
+  phase1 pivot  8: row  8 (stage 7) col o5_0  = 13; largest remaining row 4907 terms (23s)
+  phase1 pivot  9: row 13 (stage 8) col o6_1  = 29; largest remaining row 5292 terms (23s)
+  phase1 pivot 10: row  6 (stage 7) col o6_4  = 46; largest remaining row 5961 terms (23s)
+  phase1 pivot 11: row  7 (stage 7) col o6_2  = 50; largest remaining row 5934 terms (23s)
+  phase1 pivot 12: row 17 (stage 8) col o5_3  = 12; largest remaining row 6778 terms (23s)
+  phase1 pivot 13: row 15 (stage 8) col o6_0  = 39; largest remaining row 8572 terms (23s)
+  phase1 pivot 14: row 11 (stage 8) col o7_3  = 1; largest remaining row 8734 terms (23s)
+  phase1 pivot 15: row 26 (stage 9) col o6_3  = 47; largest remaining row 9237 terms (23s)
+  phase1 pivot 16: row 25 (stage 9) col o7_5  = 52; largest remaining row 10607 terms (23s)
+  phase1 pivot 17: row 14 (stage 8) col o7_1  = 19; largest remaining row 10579 terms (23s)
+  phase1 pivot 18: row 22 (stage 9) col o7_2  = 33; largest remaining row 10584 terms (23s)
+  phase1 pivot 19: row 24 (stage 9) col o7_0  = 51; largest remaining row 11553 terms (23s)
+  phase1 pivot 20: row 23 (stage 9) col o8_3  = 40; largest remaining row 11593 terms (23s)
+  phase1 pivot 21: row 20 (stage 9) col o8_2  = 36; largest remaining row 11588 terms (23s)
+  phase1 pivot 22: row 19 (stage 9) col o8_1  = 48; largest remaining row 11613 terms (23s)
+after phase 1: 22 pivots; stage<=9 rows without pivot [10, 12, 16, 18, 21, 27]; C columns without pivot ['o3_0', 'o3_2', 'o3_3', 'o4_2', 'o7_4', 'o8_0', 'o8_4', 'o8_5', 'o9_0', 'o9_1', 'o9_2', 'o9_3', 'o9_4', 'o9_5', 'o9_6']
+  phase2 pivot 23: row 40 (stage 10) col o7_4  = 49; largest remaining row 12534 terms (23s)
+  phase2 pivot 24: row 39 (stage 10) col o8_5  = 27; largest remaining row 15423 terms (23s)
+  phase2 pivot 25: row 38 (stage 10) col o8_0  = 2; largest remaining row 15993 terms (23s)
+  phase2 pivot 26: row 37 (stage 10) col o9_1  = 51; largest remaining row 15993 terms (23s)
+  phase2 pivot 27: row 32 (stage 10) col o9_4  = 6; largest remaining row 15953 terms (23s)
+  phase2 pivot 28: row 29 (stage 10) col o9_3  = 49; largest remaining row 15968 terms (23s)
+  phase2 pivot 29: row 28 (stage 10) col o9_2  = 25; largest remaining row 10344 terms (23s)
+
+pivots: 29 (phase 1: 22, phase 2: 7)
+rows without pivot (row, stage, monomial): [(10, 8, (4, 0, 0)), (12, 8, (2, 1, 1)), (16, 8, (0, 2, 2)), (18, 8, (0, 0, 4)), (21, 9, (3, 1, 1)), (27, 9, (1, 0, 4)), (30, 10, (4, 1, 1)), (31, 10, (4, 0, 2)), (33, 10, (2, 3, 1)), (34, 10, (2, 2, 2)), (35, 10, (2, 1, 3)), (36, 10, (2, 0, 4)), (41, 10, (0, 2, 4)), (42, 10, (0, 1, 5)), (43, 10, (0, 0, 6))]
+C columns without pivot: ['o3_0', 'o3_2', 'o3_3', 'o4_2', 'o8_4', 'o9_0', 'o9_5', 'o9_6']; identically zero on the rows without pivot: ['o8_4', 'o9_0', 'o9_5', 'o9_6']
+core C columns: ['o3_0', 'o3_2', 'o3_3', 'o4_2']
+  row 10 (stage 8, (4, 0, 0)): sees C ['o3_0', 'o3_2', 'o3_3', 'o4_2'], sees ['Pp', 'q11']; terms o3_0:139 o3_2:165 o3_3:238 o4_2:40 Pp:319 q11:393
+  row 12 (stage 8, (2, 1, 1)): sees C ['o3_0', 'o3_2', 'o3_3', 'o4_2'], sees ['Pp', 'q11']; terms o3_0:83 o3_2:117 o3_3:152 o4_2:24 Pp:217 q11:273
+  row 16 (stage 8, (0, 2, 2)): sees C ['o3_0', 'o3_2', 'o3_3', 'o4_2'], sees ['Pp', 'q11']; terms o3_0:37 o3_2:40 o3_3:60 o4_2:8 Pp:90 q11:95
+  row 18 (stage 8, (0, 0, 4)): sees C ['o3_0', 'o3_2', 'o3_3', 'o4_2'], sees ['Pp', 'q11']; terms o3_0:13 o3_2:13 o3_3:32 o4_2:2 Pp:49 q11:55
+  row 21 (stage 9, (3, 1, 1)): sees C ['o3_0', 'o3_2', 'o3_3', 'o4_2'], sees ['Pp', 'q11']; terms o3_0:295 o3_2:416 o3_3:514 o4_2:116 Pp:730 q11:962
+  row 27 (stage 9, (1, 0, 4)): sees C ['o3_0', 'o3_2', 'o3_3', 'o4_2'], sees ['Pp', 'q11']; terms o3_0:88 o3_2:115 o3_3:157 o4_2:25 Pp:222 q11:275
+  row 30 (stage 10, (4, 1, 1)): sees C ['o3_0', 'o3_2', 'o3_3', 'o4_2'], sees ['Pp', 'q11']; terms o3_0:1070 o3_2:1382 o3_3:1814 o4_2:420 Pp:2367 q11:3291
+  row 31 (stage 10, (4, 0, 2)): sees C ['o3_0', 'o3_2', 'o3_3', 'o4_2'], sees ['Pp', 'q11']; terms o3_0:471 o3_2:580 o3_3:799 o4_2:165 Pp:1035 q11:1377
+  row 33 (stage 10, (2, 3, 1)): sees C ['o3_0', 'o3_2', 'o3_3', 'o4_2'], sees ['Pp', 'q11']; terms o3_0:1066 o3_2:1380 o3_3:1814 o4_2:421 Pp:2374 q11:3275
+  row 34 (stage 10, (2, 2, 2)): sees C ['o3_0', 'o3_2', 'o3_3', 'o4_2'], sees ['Pp', 'q11']; terms o3_0:471 o3_2:569 o3_3:803 o4_2:166 Pp:1028 q11:1374
+  row 35 (stage 10, (2, 1, 3)): sees C ['o3_0', 'o3_2', 'o3_3', 'o4_2'], sees ['Pp', 'q11']; terms o3_0:346 o3_2:451 o3_3:584 o4_2:130 Pp:818 q11:1043
+  row 36 (stage 10, (2, 0, 4)): sees C ['o3_0', 'o3_2', 'o3_3', 'o4_2'], sees ['Pp', 'q11']; terms o3_0:309 o3_2:418 o3_3:520 o4_2:114 Pp:740 q11:960
+  row 41 (stage 10, (0, 2, 4)): sees C ['o3_0', 'o3_2', 'o3_3', 'o4_2'], sees ['Pp', 'q11']; terms o3_0:252 o3_2:300 o3_3:428 o4_2:77 Pp:585 q11:699
+  row 42 (stage 10, (0, 1, 5)): sees C ['o3_0', 'o3_2', 'o3_3', 'o4_2'], sees ['Pp', 'q11']; terms o3_0:258 o3_2:330 o3_3:447 o4_2:73 Pp:614 q11:761
+  row 43 (stage 10, (0, 0, 6)): sees C ['o3_0', 'o3_2', 'o3_3', 'o4_2'], sees ['Pp', 'q11']; terms o3_0:302 o3_2:422 o3_3:514 o4_2:115 Pp:734 q11:953
+rows supported on (Pp, q11) alone: []
+
+constant (jet-independent) combinations lam of the 15 remaining rows with lam * core C = 0 identically: dimension 0 (coefficient matrix 15 x 4738, rank 15)
+random jet point 0: core 15 x (4 + 2): rank core C 4, rank core 6, dim Pi 0
+random jet point 1: core 15 x (4 + 2): rank core C 4, rank core 6, dim Pi 0
+random jet point 2: core 15 x (4 + 2): rank core C 4, rank core 6, dim Pi 0
+total 23.5s

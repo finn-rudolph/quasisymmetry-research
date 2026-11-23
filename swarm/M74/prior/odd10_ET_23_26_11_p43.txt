@@ -1,0 +1,9 @@
+slice (23,26,11) p=43 chart i: ok, 536 points in 5 orbits (degrees [1, 6, 6, 61, 462]); free ['e7_4', 'e8_0', 'e8_2', 'e8_5', 'e8_6'] (30.5s)
+core rows: stage<=9 [10, 12, 17, 18, 24, 27], stage 10 [30, 31, 33, 34, 36, 40, 41, 42, 43]
+E_T jet found (degree-1 orbit, nr2 = 23, ni2 = 7); v = (26, 2), v1 + v2 = g s: True
+core affine in the free coordinates and e9 (random check): True; directions that change the core: ['e7_4', 'e8_6']; stage<=9 core rows independent of them: True
+stage<=9 core at the jet: rank C' 4, rank [C' | c_v] 4 (v in Pi9: True); rank of the 6 x 6 core 5
+stage-10 core rows at (w, v), affine in the 12 free directions: residual at the base [37, 7, 10, 12, 22, 5, 40, 31, 33]; rank A 2, rank [A | -r0] 3 -> some free value puts v in Pi10: False
+random free values 0: rank core C 4, rank core 6, dim Pi10 0
+random free values 1: rank core C 4, rank core 6, dim Pi10 0
+done (31.4s)
