@@ -1,4 +1,4 @@
-Last updated 2026-11-23 14:40 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-23 15:36 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -71,7 +71,10 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
   swarm/M79/scratch/cl/, run `swarm/M79/final.sh` and `verify_all.py`. P31 CANCELLED 13:03 (the user). Refereed (final, 14:40): 902f1626 PROVED
   (> 10^4 exact), edc3b52d (numerical), b86eef18 (434 certified real points in D_ell). ORBIT s11, s12, s14 still
   running: when they end, copy bfs_s<seed>/ incl. edges.jsonl into swarm/M79/scratch/cl/final/, OUT row (optional
-  merge + re-verify: bound ~2.35e5). Next lane: the user decides (I56, I57, I47 offered 13:45). The user declined for now: the edges-of-Z lane, moving P31 to mit_normal.
+  merge + re-verify: bound ~2.35e5). The user (15:30): I56 -> **M81** LAUNCHED 15:33
+  (Opus max, cores 8-11, budget 18:05); not I47; a **strategy assessor** (Fable max, cores 4-7, ~2 h, writes
+  rounds/R10/STRATEGY_i.md, no commit) on 'what settles (i) from here'. 14:48: four jobs cancelled by another uid;
+  resubmitted (the user): 30237130-33. The user declined for now: the edges-of-Z lane, moving P31 to mit_normal.
 - **Idea panel on (i)** (`rounds/R10/panel/`): dossier (64f252e); answers of Astra (073a490: certified real atlas of
   E_T with obstruction zeros; elliptic Positivstellensatz) and Opus (9a8dc75: one plane section of E_T, lifted along h
   by Newton, decides every plane mod p; certified real arcs of E_T; (R) one stage up as an identity). **Fable**: answer PARTIAL,
