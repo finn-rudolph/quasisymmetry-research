@@ -1,0 +1,3 @@
+OPEN A leading-cover degeneracy seconds 0.452 rss 60860
+OPEN A leading-cover degeneracy seconds 0.592 rss 60860
+DONE seconds 0.701 rss 60860
