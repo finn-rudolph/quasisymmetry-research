@@ -1,4 +1,4 @@
-Last updated 2026-11-23 15:05 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-23 15:32 by the orchestrator (Claude Opus 5.5)
 
 # M81: stage 10 at the certified real points of E_T, and along their real arcs (I56)
 
@@ -6,7 +6,7 @@ You are lane M81 (Claude Opus, maximum effort). Rules: `rules/COMMON.md` (note S
 foreground, never end your turn while runs are going), `rules/LANE.md`.
 
 Cores 8-11 (`swarm/.state/M81.cores`), 3 GB per process; `SW_MEM_GB` up to 6 for one run at a time. Kind:
-**measurement lane**. **Time budget: 150 minutes, until 17:35** (`rules/LANE.md` item 7). No prior-art check (the
+**measurement lane**. **Time budget: 150 minutes, until 18:05** (`rules/LANE.md` item 7). No prior-art check (the
 user's go, 11-23): M79's referee reviewed the ground just before (`swarm/M79/REVIEW.md`); M73's prior-art check
 (`swarm/M73/PRIOR_ART.md`, `MISSION.md`) built the pointwise stage-10 test for mod-p points of E_T, and M65 the real
 one (fact 13aaadad).
