@@ -1,0 +1,32 @@
+# row 0: 1829 terms, W-degree 75, top 41 terms
+# row 1: 6698 terms, W-degree 95, top 69 terms
+# row 2: 783 terms, W-degree 60, top 32 terms
+# row 3: 3301 terms, W-degree 80, top 51 terms
+# row 4: 14032 terms, W-degree 110, top 100 terms
+RESULT W=(3, 1, 4, 2, 3, 5, 5, 5) rows=(0, 1, 2, 3, 4): vdim None (positive-dimensional zero set at infinity: inconclusive) 0.0 s
+# row 0: 1829 terms, W-degree 75, top 41 terms
+# row 1: 6698 terms, W-degree 95, top 69 terms
+# row 2: 783 terms, W-degree 60, top 32 terms
+# row 3: 3301 terms, W-degree 80, top 51 terms
+# row 4: 14032 terms, W-degree 110, top 100 terms
+# row 5: 8349 terms, W-degree 105, top 77 terms
+# row 6: 25180 terms, W-degree 125, top 116 terms
+# row 8: 4285 terms, W-degree 90, top 58 terms
+# row 9: 14207 terms, W-degree 110, top 100 terms
+RESULT W=(3, 1, 4, 2, 3, 5, 5, 5) rows=(0, 1, 2, 3, 4, 5, 6, 8, 9): vdim None (positive-dimensional zero set at infinity: inconclusive) 0.0 s
+# row 0: 1829 terms, W-degree 15, top 41 terms
+# row 1: 6698 terms, W-degree 19, top 69 terms
+# row 2: 783 terms, W-degree 12, top 32 terms
+# row 3: 3301 terms, W-degree 16, top 51 terms
+# row 4: 14032 terms, W-degree 22, top 100 terms
+RESULT W=(1, 1, 1, 1, 1, 1, 1, 1) rows=(0, 1, 2, 3, 4): vdim None (positive-dimensional zero set at infinity: inconclusive) 0.0 s
+# row 0: 1829 terms, W-degree 15, top 41 terms
+# row 1: 6698 terms, W-degree 19, top 69 terms
+# row 2: 783 terms, W-degree 12, top 32 terms
+# row 3: 3301 terms, W-degree 16, top 51 terms
+# row 4: 14032 terms, W-degree 22, top 100 terms
+# row 5: 8349 terms, W-degree 21, top 77 terms
+# row 6: 25180 terms, W-degree 25, top 116 terms
+# row 8: 4285 terms, W-degree 18, top 58 terms
+# row 9: 14207 terms, W-degree 22, top 100 terms
+RESULT W=(1, 1, 1, 1, 1, 1, 1, 1) rows=(0, 1, 2, 3, 4, 5, 6, 8, 9): vdim None (positive-dimensional zero set at infinity: inconclusive) 0.0 s

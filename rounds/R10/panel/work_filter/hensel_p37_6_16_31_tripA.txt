@@ -1,0 +1,7 @@
+# p = 37, point (6, 16, 31), tripA rows (0, 1, 2, 3, 4, 5, 8, 6), terms [1829, 6698, 783, 3301, 14032, 8349, 4285, 25180], load 0.1 s
+# msolve g2: 6 elements, vdim 1
+# zero x mod p: {'s1v': 33, 's2v': 24, 'nr2': 13, 'nr3': 7, 'ni2': 31}
+# Jacobian rank mod p: 8 of 8
+RESULT lifted to p^24 (F = 0 mod p^24 checked); p-adic valuations of plane forms at the lift: h-s 0, 2h+s 0, g-2h 0, 4h+5g 0, 5g-12h 0, 5g-12s 0, g-s 0, h+2s 0, 5h+4s 0
+RESULT stage-9 x-Jacobian det at the lift: valuation 0 (>= 24 means a multiple stage-9 point in char 0)
+# total 2.4 s

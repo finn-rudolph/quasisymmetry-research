@@ -1,4 +1,4 @@
-Last updated 2026-11-22 16:17 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-22 23:42 by the orchestrator (Claude Opus 5.5)
 
 # Round 10: ideas and unexplained regularities
 
@@ -338,6 +338,54 @@ Map of the carried entries:
   43 and 53 at two points; the reading ACCEPTED; `swarm/M73/REVIEW.md` verdicts 2-4). The rest is M70's stage-10 step
   at the ET_PLANES points: record F1..F5 per orbit, CORE10 as second engine (`swarm/M73/MISSION.md`, contingent).
 
+### I42. The odd stage-10 block: M40's (R) one stage up as an identity (source: `rounds/R10/panel/answer_opus.md` Sec. 3; `rounds/R10/panel/SHORTLIST.md` R3)
+
+- Idea: linearise the odd rows of stage 10 in M40's engine and reduce them by M70's monomial-pivot staircase; either
+  the odd sector is square again (stage-10 analogues of H and E_T, with a dimension count) or a jet-independent row
+  isolates (dP, du11), which would give (i) at stage 11 on h g s != 0 by an identity, as rank C <= 26 did at stage 9.
+  Never computed (the odd core N, e5f61417, is stages 4-9).
+- First test: `Model(p, LTOP=10)` of `swarm/M40/m40_engine.py` plus `swarm/M70/oddcore_q.py` at one large prime; about
+  1 h, 3 GB. Kill: every row that sees (Pp, q11) also sees another odd column.
+- State: open; panel filter's shortlist #1.
+
+### I43. The s0 -> 0 face through X41's real Gamma11 pairs (source: `rounds/R10/panel/SHORTLIST.md` #2)
+
+- Idea: after X41's LEMMAs are refereed, ask whether its four elliptic real Gamma11 pairs lie in the 1612-point Galois
+  orbit (so the quadratic rigidity seen mod 37 transfers) and whether the first-order kernel at each is obstructed at
+  second order: the only explicit places in the closure of D_ell where a stage-11 failure could start.
+- First test: membership of the four pairs in the orbit from X41's RUR data (minutes, once the RUR is verified).
+- State: open; a continuation of X41, not a new lane.
+
+### I44. E_T's size and one plane section, lifted along h (source: `rounds/R10/panel/answer_opus.md` Sec. 1-2, `answer_astra.md` route 1, `answer_fable.md` Sec. 0; `rounds/R10/panel/SHORTLIST.md` R1, R2)
+
+- Idea: split a plane section of E_T into Frobenius orbits, lift each along h by Newton and decide whether F1, F2 have
+  a common zero anywhere on E_T mod p; its real points seed a certified real atlas of E_T over D_ell. The size D_T of
+  a section decides the cost: Opus assumes 126-500 (126 is a lower bound, 29d8475f), Fable estimates 1e5-1e6 by a
+  Porteous count (heuristic).
+- First test: M70/ET_PLANES P31's answer; if it fails like P43, a numerical-monodromy count of D_T from M65's
+  certified E_T jet (about a day). Kill: D_T above about 5000.
+- State: open, gated on P31 and L31 (`JOBS.md`); panel filter's shortlist #3.
+
+### I45. Edges of Z in D_ell: parameter infinity, v -> 0, g -> 0 (source: `rounds/R10/panel/answer_fable.md` Sec. 5; `rounds/R10/panel/SHORTLIST.md` #4)
+
+- Idea: find where the failure set (or E_T(R)) can reach the boundary of D_ell; if only at explicit finite sets, what
+  is left of (i) is a compact real question (I29).
+- First test: the leading-order system of stage 9 + F1..F4 along rays (h0, g/eps, s/eps) in D_ell on a Kummer-weighted
+  line (K70); about 1 h. The filter's single-weight top test was inconclusive (`rounds/R10/panel/work_filter/`).
+- State: open; panel filter's shortlist #4.
+
+### I46. Panel routes set aside (source: `rounds/R10/panel/SHORTLIST.md` R4-R9)
+
+- Idea: elliptic Positivstellensatz with variable multipliers (Astra 2); integrality lemma, exactness by reduction mod
+  p (Fable 1); the pair-locus curve with proved dimension (Fable 2); Galois-orbit reading of the census (Fable 3, Opus
+  Sec. 5); drop-plane, h = s and F_(p^2) failure searches; compression of X38's certificate matrix (Astra).
+- First test: see `SHORTLIST.md`; the filter's Hensel lifts (exact mod p^24, CLAIM) show the census triple hits on
+  drop planes are simple zeros that lift off the plane, refuting the "small orbits on drop planes" reading.
+- State: set aside by the panel filter (reasons per route in `SHORTLIST.md`): the Positivstellensatz has no sign of
+  small support; the integrality lemma is a rigour upgrade at rational points (one referee hour, with X41's
+  referee); the pair locus is superseded by E_T (dd5bb762) and L31; census readings are evidence only; h = s is merged
+  into I44.
+
 ## Unexplained regularities (ledger)
 
 ### U2. Stage 9 fails on exceptional sets (points, curves), stage 10 repairs it, again and again (source: `rounds/R9/IDEAS.md` U2; `knowledge/` K7; `swarm/M52/result.md` O3; R10 I8)
@@ -544,7 +592,9 @@ Map of the carried entries:
 - Why it matters: M64's count treats the triple sets as generic isolated points; a concentration in D would mean that
   the constant-coefficient functionals degenerate along the escape locus, the place where a quadruple zero would then
   most likely sit (the census covers D's F_p-points like all others).
-- State: unexplained. M73's prior-art check: all 17 triple jets are transversally rigid (dim Pi = 0), none on H or
+- State: unexplained. The round-10 panel filter (`rounds/R10/panel/SHORTLIST.md` Sec. 2; CLAIM, exact mod p^24): the
+  ten triple hits tested are simple zeros; the three on drop planes lift off the plane, so the evidence rests on the
+  five core[8], core[5], core[6] hits in the non-planar part of D. M73's prior-art check: all 17 triple jets are transversally rigid (dim Pi = 0), none on H or
   E_T, no jet over the 17 points on H (CLAIM mod p; about 0.3 expected under independence, so no signal;
   `swarm/M73/REVIEW.md` verdict 5). Its referee adds: 2 of the 17 points have a non-reduced stage-9 fibre with one
   double F_p-point (M68's branch locus B; about 0.24 expected at 0.8/p), and at (45, 52, 8) mod 107 (tripA, also in D)
