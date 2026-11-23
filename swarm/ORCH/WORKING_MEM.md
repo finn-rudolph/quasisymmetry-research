@@ -30,8 +30,10 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
   65521 on the whole plane; 65519 running), everything over Q. The user's aim: understanding first, aimed at (i).
 - **X41 ended** 11-23 01:07 (wrap-up asked 00:00 by the user; `swarm/X41/result.md`). Its referee (Opus xhigh, cores
   12-15, started 01:11) writes `swarm/X41/REVIEW.md` and the graph changes; then review its diff, commit, tell the user.
-  Then I43 + the remaining point locations by a NEW agent with fresh context (the user), built on the referee's Open
-  ends. X41's jobs still running: `JOBS.md` (SUB rows without OUT); outcomes after the review get the cluster-result
+  Then lane M75 = I43 on **Fable** (the user, 11-23 01:20: launch without asking if it makes sense): the referee
+  also writes `swarm/M75/PRIOR_ART.md` and `MISSION.md` (asked 01:20); review them, launch (Agent tool, model fable,
+  cores 12-15, budget 150 min: SendMessage a checkpoint request at the budget). Remaining point locations: a separate
+  Opus lane only if the review recommends it. The user sleeps from 01:20: decide alone, ask only when unsure. X41's jobs still running: `JOBS.md` (SUB rows without OUT); outcomes after the review get the cluster-result
   check. Copy outputs with `ssh engaging 'cd .../swarm/X41/runs && tar cf - <files>' | tar xf - -C
   rounds/R10/cluster_out/X41_<request>/` (scp does not expand braces), scan for user names, commit. T_actual_plane
   65521 ran out of memory at 64 GB (not resubmitted; the referee or follow-up decides).
