@@ -1,4 +1,4 @@
-Last updated 2026-11-23 01:36 by the referee of X41 (Claude Opus 5.5)
+Last updated 2026-11-23 01:57 by the orchestrator (Claude Opus 5.5)
 
 # Knowledge base: index (read by every agent at start)
 
@@ -23,7 +23,7 @@ Entry format in the topic files (omit "Reopen if" when it does not apply):
     - Reopen if: <what would make the approach worth trying again>
 
 Rules: rewrite, do not append (no "Update" bullets; history is in git); change the index line with the entry; a new
-entry only when none fits (next free K76); superseded entries are deleted, with a row in `review_log.md` (reason, what
+entry only when none fits (next free K77); superseded entries are deleted, with a row in `review_log.md` (reason, what
 superseded them, the commit that still holds the text); every index line states its scope. Tags: [AX] (AX)-family incl.
 (AX0), (AX_p); [Q5] general case; [sym]; [W] closed lines; [constr]; [real]; [pressure]; [GB] Gröbner/F4; [msolve];
 [cert] over Q; [num]; [census]; [engine] second engines; [cluster]; [tool]; [brief]; [review]; [git].
@@ -251,6 +251,9 @@ superseded them, the commit that still holds the text); every index line states 
   long made X41 run 7.5 h past its answered question: a time budget per lane with a checkpoint where the orchestrator
   decides whether the session continues; a lane stops when its question is answered; local-limit stops are
   unfinished runs.
+- K76 [lane][git] A Codex lane's artifacts and escalation (X41): 615 MB committed in parts below 2 MB, its own
+  sub-agent audits called "independent", cluster requests that ran 5-26 s: briefs set an artifact budget (generator +
+  hash), call lane audits internal, ask for a full local run before a cluster request.
 - K69 [git] Evidence that git ignores is not in the record, nor are the inputs and helpers of a cited run (pitfalls
   above).
 

@@ -1,4 +1,4 @@
-Last updated 2026-11-23 01:14 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-23 01:58 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -28,15 +28,18 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
 - Round 10 runs (opened 22 Nov). Theorem 1 is ACCEPTED as an implication (M71). Open for it: (AX)(i) on Z inside
   D_ell (container E_T: dd5bb762; E_T components of degree >= 126 mod p: 29d8475f), the (ii-a) first target (CLAIM mod
   65521 on the whole plane; 65519 running), everything over Q. The user's aim: understanding first, aimed at (i).
-- **X41 ended** 11-23 01:07 (wrap-up asked 00:00 by the user; `swarm/X41/result.md`). Its referee (Opus xhigh, cores
-  12-15, started 01:11) writes `swarm/X41/REVIEW.md` and the graph changes; then review its diff, commit, tell the user.
-  Then lane M75 = I43 on **Fable** (the user, 11-23 01:20: launch without asking if it makes sense): the referee
-  also writes `swarm/M75/PRIOR_ART.md` and `MISSION.md` (asked 01:20); review them, launch (Agent tool, model fable,
-  cores 12-15, budget 150 min: SendMessage a checkpoint request at the budget). Remaining point locations: a separate
-  Opus lane only if the review recommends it. The user sleeps from 01:20: decide alone, ask only when unsure. X41's jobs still running: `JOBS.md` (SUB rows without OUT); outcomes after the review get the cluster-result
-  check. Copy outputs with `ssh engaging 'cd .../swarm/X41/runs && tar cf - <files>' | tar xf - -C
-  rounds/R10/cluster_out/X41_<request>/` (scp does not expand braces), scan for user names, commit. T_actual_plane
-  65521 ran out of memory at 64 GB (not resubmitted; the referee or follow-up decides).
+- **X41** ended 11-23 01:07, refereed (`swarm/X41/REVIEW.md`, committed f651a22): foundation ACCEPTED; Gamma11
+  finite and the 1612-pair orbit accepted in outline. Open ends there: rerun X41's four Q source identities (cluster,
+  30 min, 6 GB) for Verdict 4; replay of the T-branch and W47 models; an Opus pipeline lane for the non-constructed
+  Gamma11 points (I47) after X41/sigma11_plane_dp answers. X41's jobs still at SUB: `JOBS.md`; outcomes need the
+  cluster-result check. Copy outputs with `ssh engaging 'cd .../swarm/X41/runs && tar cf - <files>' | tar xf - -C
+  rounds/R10/cluster_out/X41_<request>/` (scp does not expand braces), scan for user names, commit.
+- **For the user (morning):** X41 committed 615 MB in 3280 files (30% of the tracked bytes; K76): shrinking needs a
+  history rewrite (the user's decision); rule proposals from K76 (artifact budget, full local run before a cluster
+  request, lane audits called internal) for LANE.md: the user's go.
+- **M75 running** (Fable, cores 12-15, launched 01:57, budget to 04:27; brief by X41's referee: the v_s0 = 0 half of
+  J11 exactly, escape along L). At 04:27 send the checkpoint request (SendMessage to the M75 agent) if no result.md;
+  then checkpoint review or referee, and decide (the user: the orchestrator decides, asks when unsure).
 - **Lane policy (the user, 11-23):** time budget per lane (Codex default 150 min via `CODEX_BUDGET_MIN`; Claude lanes:
   post the checkpoint request myself), checkpoint review, then I decide continue / fresh lane / end (ask the user when
   unsure); `rules/ORCH.md` "A lane's life", `rules/LANE.md` items 4, 7, K74.
