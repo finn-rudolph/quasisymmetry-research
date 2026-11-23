@@ -1,8 +1,8 @@
-Last updated 2026-11-23 12:24 by M80 (Claude Opus 5.5)
+Last updated 2026-11-23 12:42 by M80 (Claude Opus 5.5)
 
 # M80 notes
 
-Status (12:24): result.md written; cross-check with the referee's orders running (restarted 12:21). Theorem C (`theorem.md`): every point of M76's F off the decided curves has
+Status (12:43): STOPPED, result.md final. Theorem C certified (two primes, U1-U3); referee-order cross-check unfinished. Theorem C (`theorem.md`): every point of M76's F off the decided curves has
 rank A_2 = 96 = generic rank, so every chart point passes; 5dcb6653 follows with eae5508f. Certified at
 l = 2^61 - 1 and 2^62 - 57 for U1, U2, U3 (`runs/certify_<l>.txt`, verdicts `runs/check_certify_<l>.txt`: True).
 Not refereed.
@@ -49,19 +49,12 @@ minutes; ~1000 big pairs). Instead (all exact statements; the computations mod a
 - Lines r = -36/13, -4/3, 10/7, 18/7 decided exactly (copies of M76's uelim/rootcheck; runs/uelim_reflines.txt,
   runs/rootcheck_reflines.txt) -> decided_ref.txt (decided_M76 + these four), used for the referee-order cross-check.
 
-## Running (12:22)
+## Stopped (12:42)
 
-- autocert.py ... decided_ref.txt U1,U2,U3 indep_chart_conv.json --minor (restarted 12:21 after deciding the four
-  lines; the run with decided_M76 was stopped at 12:21 after 17 min in U1: most time on the many points of the
-  rational lines; `scratch/autocert_indep_stopped_1221.txt`).
-
-## Earlier running state (11:55)
-
-- `autocert.py ... scratch/indep_chart_conv.json --minor` (the referee's three orders through the certification;
-  log `runs/autocert_indep_2305843009213693951.txt`). First attempt without --minor stopped at the 4 GB limit
-  (regular representation at an orbit with [E:F_l] >= 42; `scratch/autocert_indep_failed_memory.txt`).
-  floc.py --minor: a fixed 96 x 96 minor (nonzero at a random point) is tested first; full matrix only if it is
-  singular there. Cross-check only; Theorem C does not depend on it.
+- Referee-order cross-check UNFINISHED: autocert.py ... decided_ref.txt ... --minor was still in U1's enumeration
+  after 21 min (F_ref with three orders is much larger); stopped at the budget. Earlier attempts: 4 GB limit
+  (before --minor), and a run with decided_M76 stopped at 12:21. Logs: scratch/autocert_indep_stopped_*.txt,
+  scratch/autocert_indep_failed_memory.txt. Next: result.md Sec. 4 item 3. Nothing running.
 
 ## Next
 

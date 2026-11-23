@@ -1,4 +1,4 @@
-Last updated 2026-11-23 12:24 by M80 (Claude Opus 5.5)
+Last updated 2026-11-23 12:42 by M80 (Claude Opus 5.5)
 
 # M80 result: every point of the finite set F of M76's Theorem B passes; the v_s0 = 0 half of J11 is injective on all of X41's chart (exact, not refereed)
 
@@ -32,7 +32,7 @@ reductions modulo one prime of ALL points of F at once (Sec. 2). For the record:
 | No point of F' reduces to (-8,40), (0,-1), (0,16), (0,24), (2,0) | exact mod l (Lemma V at the point; blow-up at (0,-1) along the common tangent (z+1)/r = -501/160) | `tropint.py --at/--blowup`, `runs/certify_*.txt` |
 | Theorem C for U1, U2, U3 | exact (one prime suffices): l = 2^61 - 1, verdict "certificate complete for all three targets: True"; repeated at l = 2^62 - 57 (same verdict, same obstructions, same five points) | `certify.sh`, `check_certify.py`, `runs/check_certify_<l>.txt` |
 | Automatic driver (obstructions found by the program, general toric charts, recursive local tests) | same verdict, U1-U3 | `autocert.py`, `runs/autocert_m76_2305843009213693951.txt` |
-| Cross-check on ANOTHER elimination: the referee's three chart orders (`swarm/M76/review/indep_chart.py`, own code, another pivot rule; F_ref much larger) through autocert.py | see Sec. 3 (running at the time of writing) | `runs/indep_chart_s0-10-11.txt`, `runs/autocert_indep_2305843009213693951.txt` |
+| Cross-check on ANOTHER elimination: the referee's three chart orders (`swarm/M76/review/indep_chart.py`, own code, another pivot rule) through autocert.py | UNFINISHED (stopped at the budget, U1 still in the enumeration after 21 min: with three orders F_ref is much larger); the elimination itself reproduced the referee's common factors | `runs/indep_chart_s0-10-11.txt`; stopped logs in `scratch/` |
 | Lines r = -36/13, -4/3, 10/7, 18/7 (the rational r-lines of the referee's orders): every chart point passes at every A2 | exact (M76's line method, copied: `uelim_m76.py chart:r0 2 0,1,2,3`, every elimination ends in e_U; `rootcheck_m76.py` at the 7 common factors, all rank 96 and pass) | `runs/uelim_reflines.txt`, `runs/rootcheck_reflines.txt`, `decided_ref.txt` |
 | Internal checks of the engine | rank_at = plain elimination over F_(l^k) (degrees 1-6) and nmod ranks at low-rank points; Newton polygons recomputed with qhull for all 254 undecided factors (identical); floc's F_p-points = brute force over F_1009^2 (17 points, U1); contain M76's seven fmeasure F_p-points at 65521 | `test_rank.py`, `tropcheck.py`, `brute.py`, `runs/test_rank.txt`, `runs/tropcheck.txt`, `runs/brute_p1009.txt`, `runs/fmeasure_compare_p65521.txt` |
 
@@ -65,14 +65,18 @@ large pairs minutes each, ~10^3 pairs would be needed.
   for the large factors (their resultants lose degree structurally: the common branches at infinity of Sec. 2). DEAD
   as a certificate; replaced by the tropical test (`floc.py` still prints which orders are "tight", for information).
 - No independent engine (other author) for the decisive step: all checks of Sec. 1 are internal.
-- Cross-check on the referee's three orders: the first run stopped at the 4 GB limit (FLINT could not allocate 2.3 GB
-  for the regular representation of A_2 at an orbit with [E : F_l] = 42+: with three orders F_ref has many large
-  orbits, all of rank 96 up to that point). Rerun with `--minor`: a fixed 96 x 96 minor (nonzero at a random point)
-  is tested first; for [E : F_l] > 12 the rank is computed over F_(l^[E:F_l]) itself (roots of e and h there,
-  fq_default Gaussian elimination; checked against the regular representation at [E:F_l] = 14, 15 and against
-  nmod_mat at the low-rank points). State in `NOTES.md`.
+- Cross-check on the referee's three orders (unfinished; Theorem C does not depend on it). With three orders the
+  set F_ref is much larger: many points on the rational r-lines of those orders and on irrational r-lines such as
+  13r^2 = 48, with residue fields of degree up to 40 and more. Attempt 1 (decided set of M76) stopped at the 4 GB limit
+  (regular representation of A_2 at an orbit with [E : F_l] >= 42; all orbits met had rank 96). floc.py `--minor`
+  (a fixed 96 x 96 minor nonzero at a random point first; for [E : F_l] > 12 the rank over F_(l^[E:F_l]) itself with
+  fq_default Gaussian elimination; checked against the regular representation at degrees 14, 15 and against nmod_mat
+  at the low-rank points) removed the memory problem. The four rational r-lines of those orders were then decided
+  exactly (table above) and added to the decided set (`decided_ref.txt`); attempt 3 was still in U1's enumeration
+  after 21 minutes and was stopped at the budget (logs `scratch/autocert_indep_stopped_*.txt`).
 - No cluster requests. M76/CHARTELIM (r-only elimination) is no longer needed for 5dcb6653 (a cross-check at most;
-  the orchestrator may cancel it). No unfinished runs.
+  the orchestrator may cancel it). Unfinished run: the referee-order cross-check above (needs `SW_TIMEOUT` of 2-3 h,
+  one core, under 1 GB with --minor; or decide the irrational r-lines of those orders first).
 
 ## 4. Next steps
 
@@ -84,7 +88,11 @@ large pairs minutes each, ~10^3 pairs would be needed.
 2. An independent second engine for the decisive step (1-2 h): e.g. the referee's own Newton-polygon test, or
    Singular mod l on the zero-dimensional ideal of three orders' products (saturated by the decided curves and the
    chart units) compared with the orbit lists.
-3. Reuse (K77): the rank criterion + reduction + tropical integrality needs no resultants of big factors and locates
+3. Finish the cross-check on the referee's orders: `swarm/sw run M80 swarm/M80/autocert.py 2305843009213693951 96
+   swarm/M80/decided_ref.txt U1,U2,U3 swarm/M80/scratch/indep_chart_conv.json --minor` with SW_TIMEOUT=10800 (2-3 h,
+   one core, < 1 GB); regenerate the input first (`indep_chart.py 2 0,10,11 --json ...` 15 min, `conv_indep.py`).
+   It would give Theorem C for a second, independently coded set of eliminations.
+4. Reuse (K77): the rank criterion + reduction + tropical integrality needs no resultants of big factors and locates
    nothing; it applies to any two-parameter K77 exceptional set (e.g. the stage-10 half on the chart, b1f6d4ba: there
    only two of three e_U are in the generic row space, so apply it to the submatrix where they are; or containers of
    Gamma11). About 1 h per setting once the eliminations exist.
