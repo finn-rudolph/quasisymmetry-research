@@ -1,4 +1,4 @@
-Last updated 2026-11-23 13:40 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-23 13:19 by the orchestrator (Claude Opus 5.5)
 
 # Rules for every agent (lanes, referees, checkers, orchestrator)
 
@@ -94,10 +94,14 @@ Tags:
   and also stop when the job's process has ended or the log is gone; never `pgrep -f` a string that occurs in the
   loop's own command line (it matches itself). Kill your own loops before you hand back.
 - Claude agents launched by the orchestrator (lanes, referees, checkers): a reply without a tool call ends your turn,
-  and the end of your turn ends your run: the harness then makes you hand back whatever you have (M79's referee, 11-23,
-  handed back an unfinished review this way). So never "wait for a background run to report" by ending the turn or
-  by a Monitor alone: wait inside the turn with a foreground blocking command that returns when the run is done or
-  after at most about 9 minutes, `timeout 540 bash -c 'until <done>; do sleep 30; done'`, with the Bash tool's
-  `timeout` parameter set to 600000 (its default is 2 min, its maximum 10 min), and repeat it until the run ends;
-  write NOTES.md before a long wait. Each repeat is one model request at your full context, so prefer few long waits
-  to many short ones, and runs that fit the budget. Hand back only when the work is complete, or at the budget.
+  and at the end of a turn the harness makes you hand back (M79's referee, 11-23, handed back an unfinished review five
+  times this way). Never end a turn to "wait for a background run to report", and do not wait with a Monitor (every
+  event and every 30-min expiry wakes you). Write NOTES.md before any long wait. Two ways to wait:
+  - Short waits (up to about 20 min): block inside the turn, `timeout 540 bash -c 'until <done>; do sleep 30; done'`
+    with the Bash tool's `timeout` parameter set to 600000 (default 2 min, maximum 10 min); repeat until done. Each
+    repeat is one model request at your full context.
+  - Long waits: start a background Bash command (`run_in_background`) that exits when the run is done, then hand
+    back ONE line, `WAITING: <what>, PID <n>, until about <time>`. The harness wakes you when that command exits
+    (tested 11-23: resumed 4 s after the job ended); idle time costs nothing. After a WAITING hand-back a second
+    SubagentHandback is refused: send your final report with SendMessage to `main`, then stop.
+  Hand back a full report only when the work is complete, or at the budget.
