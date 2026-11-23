@@ -1,4 +1,4 @@
-Last updated 2026-11-22 23:03 by the orchestrator (Claude Opus 5.5), at the hand-over to a fresh orchestrator
+Last updated 2026-11-22 23:35 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -23,34 +23,32 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
    `while kill -0 <PID>; do sleep 60; done` (never `pgrep -f`: it matches the monitor's own command line).
 4. Codex lanes are launched detached (`setsid nohup ... & disown`), because the harness kills long background tasks.
 
-## State at the hand-over (11-22 23:03 EST)
+## State (11-22 23:35 EST)
 
 - Round 10 runs (opened 22 Nov). Theorem 1 is ACCEPTED as an implication (M71). Open for it: (AX)(i) on Z inside
   D_ell (container E_T: dd5bb762; E_T components of degree >= 126 mod p: 29d8475f), the (ii-a) first target (CLAIM mod
   65521 on the whole plane; 65519 running), everything over Q. The user's aim: understanding first, aimed at (i).
 - **Running lane X41** (Astra, cores 12-15): resumed 16:21 with `swarm/.state/X41.resume_msg1.txt` (aim: Gamma11 over
-  all (h0, g0); never stop at local limits; cluster requests allowed), via `swarm/.state/X41.resume.sh` (wrapper PID
-  545915: one custom turn, then `codex_lane.sh` continue loop up to 30 turns while `swarm/X41/result.md` is absent;
-  turn 1's record is `result_turn1.md`). Productive: CLAIMs "conditional Gamma11 finite", four guard ratios empty, S9
-  monodromy. It files many cluster requests; the cluster is free (the user's rule): submit each, with a SUB row.
-  - **Pending X41 asks (21:28-21:31, not yet handled):** (a) return the latest completed RUR checkpoints (k512/k1024,
-    manifests and parts) and the log of job 30126901 (cluster checkout `swarm/X41/runs/`, out/X41/X41-rurnewton.txt);
-    (b) job 30126901 may fail at k1024 on Python's 4300-digit limit: check its log; if it failed, submit the recovery
-    wrapper `bash swarm/X41/cluster/run_rur_lift_safe.sh` (same resources: 1 core, 16G, 12 h); (c) new request
-    `X41/sigma11_module_Q` (1 core, 16G, 48 h; commands in `swarm/X41/cluster/README.md`)): submit; (d) `X41/sigma11_norm9_exact`
-    (ASK after the hand-over note; its README section): submit.
-  - X41's jobs (SUB rows in `rounds/R10/JOBS.md`): 30118761-30118777 (16 jobs; candidate and regular plane mod p
-    answered 20:04, OUT rows; the rest run), 30124347-8 (affine modular), 30126901 (RUR Newton), 30128791 (T-branch).
-    Their outputs sit in the cluster checkout's `swarm/X41/runs/` and `swarm/X41/cluster/out/`.
+  all (h0, g0)), via `swarm/.state/X41.resume.sh` (wrapper PID 545915: `codex_lane.sh` continue loop up to 30 turns
+  while `swarm/X41/result.md` is absent; turn 1's record is `result_turn1.md`). Unrefereed LEMMAs: Gamma11 finite over
+  Qbar for all g != 0; ten real Gamma11 pairs, four elliptic; generic FULL stage-10 scheme = the constructed nine.
+  It files many cluster requests; the cluster is free (the user's rule): submit each, with a SUB row. All its asks up
+  to 23:12 are handled (23:25-23:30: RUR recovery, module_Q, rank_cover9, T_actual_plane submitted; T_actualnorm4,
+  regular_plane Q, rank_cover9 outcomes returned to `rounds/R10/cluster_out/X41_*`; norm9_exact needed no job).
+  - Running X41 jobs: `rounds/R10/JOBS.md` SUB rows without OUT. The checkout's outputs sit in `swarm/X41/runs/` and
+    `swarm/X41/cluster/out/`; copy what X41 needs with `ssh engaging 'cd .../swarm/X41/runs && tar cf - <files>' | tar
+    xf - -C rounds/R10/cluster_out/X41_<request>/` (scp does not expand braces), scan for user names, commit.
+  - regular_plane Q's 1.2 GB answer: gzip copy outside git (`.gitignore` line) at
+    `rounds/R10/cluster_out/X41_sigma11_regular_plane/regular11_p0.ms.answer.gz`; the original stays on the cluster.
   - When X41 ends: its referee (Opus xhigh), which also checks its cluster outcomes.
 - **Idea panel on (i)** (`rounds/R10/panel/`): dossier (64f252e); answers of Astra (073a490: certified real atlas of
   E_T with obstruction zeros; elliptic Positivstellensatz) and Opus (9a8dc75: one plane section of E_T, lifted along h
   by Newton, decides every plane mod p; certified real arcs of E_T; (R) one stage up as an identity). **Fable**: answer PARTIAL,
   committed (`answer_fable.md`, marked so; routes: exactness by reduction mod p (integrality lemma); an explicit curve
   containing Z (pair locus, irreducibility of {F1 = 0} by cycle types; first test unfinished); Galois orbits of one
-  triple-zero scheme; its Sec. 7 lists what it still meant to do). Its agent (id a860496daba31eadc) can be resumed by
-  SendMessage to finish; otherwise go on: filter the three answers against `knowledge/attempts.md` and the dossier's
-  Sec. 4 and bring the user a shortlist of exploration lanes. Note: Opus's and Astra's first routes overlap (E_T's real arcs); Opus route 1
+  triple-zero scheme; its Sec. 7 lists what it still meant to do). Fable's agent belonged to the previous session
+  and cannot be resumed from here. A filter agent (Opus xhigh, started 23:22) writes `rounds/R10/panel/SHORTLIST.md`
+  (route table, at most four candidate lanes); then bring the user the shortlist. Note: Opus route 1
   needs M70/ET_PLANES P31's E_T points.
 - **Cluster, M70** (lane ended and refereed): ET_LINES L43, L31; ET_PLANES P31; ET_H0 65521, 65519, control run.
   P43 OUT OF MEMORY at 398 GB (21:05, OUT row). Outcomes need a cluster-result check (Opus xhigh) before the graph
