@@ -91,8 +91,10 @@ k1, h1 symbolic):
 | genuine conditions [Phi]_(n-4), Phi = Lap(u.grad F) | the vacuum identity Lap(B^2/2) = \|grad B\|^2 (B^2 is subharmonic where there is no current: the identity behind the theorem that \|B\| has no interior maximum in vacuum, Earnshaw/Wing) carried along the symmetry flow, which preserves B, \|B\| and volume but not the metric; the strain enters because the identity uses the metric | guide Sec. 4.2 (Bochner, M21 Lemma A') | proved (project); physics naming standard |
 | re-centring field xi = (d_z + rho) y [d23b8cb5] | moving the base point along the axis (B direction) with the frame rotation that keeps the normal form: the near-axis phi-derivative in the Frenet frame. "Stage L+1 = prolongation along xi" is the point form of near-axis evolution | M63; guide Sec. 4 | heuristic reading of a proved fact |
 | stages / levels | Taylor order at a point; a near-axis order-m function of phi contributes its j-th derivative at level about m + j (Sec. 3.1) | - | heuristic |
-| (ii-a): u_0''(x0) = 0 | second radial derivative of u along l: second-order near-axis data of the symmetry field (a screw field is affine along l) | guide Prop. base | definition; no closer reading derived |
-| (ii-b): s'(x0) = 0, u_0''' = 0 | second/third-order near-axis data of u along l | idem | idem |
+| strain on the axis, Frenet-diagonal part s1 = n.S n | s1 = -kappa'/kappa: the logarithmic derivative of the axis curvature (zero at x0 by symmetry) | M32 Lemma 2 (b), M40 Remark 1.2 | proved (project) |
+| (ii-a) first target: s0 = 0 => nr2 = 0 (q = d_x^2 u_par = 2 nr2) | on s = 0, q = kappa''/kappa: **the axis curvature is stationary to second order at the crossing** (as on a helix); in general q - (g - 4h) s = kappa''/kappa, and q + 4hs = P'(0), the rate at which the Frenet-aligned (elongating) quadrupole appears along the axis | M40 Lemma 1, Remark 1.2 | proved (project; "Fable's identification") |
+| (ii-a) second target: ni2 = 0 (r = d_x^2 u_b = -2 ni2) | second radial derivative of the binormal component of u along l; no geometric reading derived here (candidates: tau'' or A'' at x0, even quantities of the right order) | M40 Sec. 0 | definition |
+| (ii-b): s'(x0) = 0, u_0''' = 0 | second/third-order near-axis data of u along the radial line l | guide Prop. base | definition |
 | line functions k, h, a, g on l | \|B\| profile along the midplane radial line, turning rate of B's direction along it, a = -dpsi/dx = tan(angle(u, B)) (relative pitch of symmetry lines and field lines), g = W/(2 k b^6) | M26 Def. linefn | definitions |
 | Lemma F's singular point a = 0 | the axis, where flux coordinates are singular; indicial factors j(j-1)... are the analogue of the r^m regularity of near-axis harmonics | - | heuristic |
 | helicoid fields (R*, Lemma S) | vacuum field of a straight line current plus a uniform axial field (screw-pinch-type sheared vacuum field): two commuting Killing fields, hence a function's worth of QS witnesses, and no closed axis | guide Sec. 5.6 | exact (form) |
@@ -144,9 +146,11 @@ No physical explanation found (`loci_physical.txt` maps each locus into (tau, h,
   physical rational-surface resonances, because at one point iota is a free real number mu with no periodicity; the
   1612-point Galois orbit and the S_536 monodromy say there is no hidden algebraic structure, and (heuristically) no
   hidden conserved quantity that would split the covers;
-- E_T (the container of (i)'s failures): its definition (v in Pi, the 2-jet part of the re-centring field) is
-  "near-axis transport compatible to one more order"; nothing physical singles out its points (the certified real
-  point (1, 2.988, 1.154) has A = 0.91, mu = 1.64, tau = 0.49: unremarkable).
+- E_T (the container of (i)'s failures): by M40 Lemma 1, v(y) = (P'(0), s1'(0)) = (rate of the elongating quadrupole
+  along the axis, -kappa''/kappa); E_T is where this physical velocity along the axis is tangent to the odd part of the
+  stage-9 variety ("the crossing jet can be slid along the axis to first order"). That is a reading of the definition,
+  not an explanation; nothing physical singles out E_T's points (the certified real point (1, 2.988, 1.154) has
+  A = 0.91, mu = 1.64, tau = 0.49: unremarkable).
 
 Physical quantities: torsion, elongation, relative rotational transform and the ellipse rotation sigma' are singled out
 (Section 1). The mirror ratio is not: |B| is constant along the axis for QS, and at first order the |B| modulation on
@@ -189,6 +193,14 @@ where it needs about seven more orders because a point carries no periodicity an
   does not act on any specific ledger entry.
 - Hidden symmetry of every equilibrium (`refs/generalized_grad_shafranov.tex` l. 326): in vacuum the circle action
   exists for every nested-torus field; QS asks that it also preserve |B|; no leverage on (AX) found.
+- Where the overdetermination comes from (literature, CLAIM from the abstract only): Rodriguez, Sengupta and
+  Bhattacharjee, "Weakly quasisymmetric near-axis solutions to all orders" (arXiv:2110.13703, not in `refs/`) solve
+  the near-axis QS equations to every order when force balance is dropped. In the project's terms the genuine
+  conditions come from Bochner's identity, which uses curl B = 0 (dictionary). Both say: the overdetermination is the
+  compatibility of quasisymmetry with the current-free Maxwell equations (with pressure, with force balance). This is
+  the one place where "governed by Maxwell's equations" is literally the mechanism: drop it and the obstruction goes.
+  The same paper suggests the near-axis series diverges beyond low order (via Rodriguez 2022); that concerns
+  existence, not the necessary conditions P1 would use.
 - Grad's conjecture and near-symmetry rigidity (X15, X18): the symmetric family at axis points in D_ell is the helical
   family; X15's rigidity is the statement that helically symmetric vacuum jets admit no QS deformation with strain.
   I know no physical argument for that; Plunk-Helander's weakly non-axisymmetric expansion (not in `refs/`) is the
@@ -227,6 +239,13 @@ the whole axis (P1).
   QS has no axisymmetric seed, D5), rank of the QS cokernel restricted to stellarator-symmetric data, then add
   sigma'(0) as an extra unknown and test whether it lies in the cokernel's annihilator. Related prior work: X30, X35
   (mode-2 deformations obstructed at second order), M23, X31 (with pressure, third order passed, fifth failed).
+  Why vacuum is special here: with pressure the axisymmetric family satisfies every order, so overdetermination need
+  not mean inconsistency; in vacuum no Killing-symmetric field has a closed elliptic axis (D5: rotation jets are
+  hyperbolic, screw orbits do not close), so nothing forces the vacuum tower with a closed axis to stay consistent,
+  and it may be outright inconsistent at a low order for every closed axis (stellarator-symmetric or not). That
+  would be a near-axis nonexistence theorem for regular elliptic axes (every analytic solution with a regular axis
+  solves the tower to all orders, `swarm/P2/nae.py` header). The guide lists this as open ("in vacuum this is open",
+  Sec. 2.3).
 - **P2 (cheap, done).** Physical coordinates (tau, h, s) or, on D_ell, (mu, A, h) with g = 2 mu A, v = 2 mu / A: a
   2:1 rational parametrisation of D_ell by {mu A != 0} (`loci_physical.py`). Useful for describing loci and for
   choosing physically meaningful slices or boxes (I29), not for Groebner work (it is not a real chart in any useful
