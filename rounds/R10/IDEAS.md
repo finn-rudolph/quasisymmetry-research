@@ -354,7 +354,7 @@ Map of the carried entries:
   orbit (so the quadratic rigidity seen mod 37 transfers) and whether the first-order kernel at each is obstructed at
   second order: the only explicit places in the closure of D_ell where a stage-11 failure could start.
 - First test: membership of the four pairs in the orbit from X41's RUR data (minutes, once the RUR is verified).
-- State: open; the user (22 Nov): to X41 after its referee, not a new lane.
+- State: open; the user (22 Nov): after X41's referee, by a new agent with fresh context (not X41 resumed).
 
 ### I44. E_T's size and one plane section, lifted along h (source: `rounds/R10/panel/answer_opus.md` Sec. 1-2, `answer_astra.md` route 1, `answer_fable.md` Sec. 0; `rounds/R10/panel/SHORTLIST.md` R1, R2)
 

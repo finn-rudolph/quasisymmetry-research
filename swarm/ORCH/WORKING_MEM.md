@@ -51,8 +51,8 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
   stage-10 block (I42), #2 X41's real Gamma11 pairs at s0 -> 0 (I43), #3 E_T's plane section, gated on P31 (I44),
   #4 edges of Z (I45). The user (23:45): #1 and #2.
   #1: M74's prior-art check running (Opus xhigh, cores 4-7, started 23:46; `swarm/M74/PRIOR_ART.md`, `MISSION.md`);
-  show the user, launch on the go. #2: after X41's referee, pass I43's two questions to X41 (orbit membership of the
-  four elliptic pairs; second-order obstruction there). #3 waits for P31; #4 later.
+  show the user, launch on the go. #2: after X41's referee, a NEW agent with fresh context (the user, 23:58; not X41
+  resumed) takes I43's two questions (orbit membership of the four elliptic pairs; second-order obstruction there). #3 waits for P31; #4 later.
 - **Cluster, M70** (lane ended and refereed): ET_LINES L43, L31; ET_PLANES P31; ET_H0 65521, 65519, control run.
   P43 OUT OF MEMORY at 398 GB (21:05, OUT row). Outcomes need a cluster-result check (Opus xhigh) before the graph
   changes; ET_H0 `[1]` would give (AX)(i) on h0 = 0 via M40 Thm 2. When ET_PLANES P31 answers: launch the short lane
