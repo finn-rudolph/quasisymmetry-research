@@ -1,0 +1,18 @@
+point 0: (g, s) = (-0.98752+0.00000j, 0.92917-0.00000j)
+  raw even conditions: max |F_i| / sum |terms| = 1.2e-15
+  C (28 x 30, columns scaled): singular values 26, 27: 5.9e-07, 8.6e-17 (ratio sv27/sv26 1.5e-10); numerical rank at 1e-10: 26
+  v from q (Q-model) [ 0.23289598+0.j -1.15047214+0.j] vs M70 form [ 0.23289598+0.j -1.15047214+0.j]
+  v in Pi: least-squares residual |C z - b| / |b| = 1.4e-14
+  controls: v_u x 1.001 -> residual 1.9e-09; g + 1e-3 -> even residual 2.1e-04
+point 1: (g, s) = (-0.52849+0.00000j, -0.94005-0.00000j)
+  raw even conditions: max |F_i| / sum |terms| = 1.1e-14
+  C (28 x 30, columns scaled): singular values 26, 27: 1.5e-05, 4.2e-17 (ratio sv27/sv26 2.8e-12); numerical rank at 1e-10: 26
+  v from q (Q-model) [ 0.58605981-0.j -0.08925576+0.j] vs M70 form [ 0.58605981-0.j -0.08925576+0.j]
+  v in Pi: least-squares residual |C z - b| / |b| = 8.6e-16
+  controls: v_u x 1.001 -> residual 1.3e-10; g + 1e-3 -> even residual 1.8e-04
+point 2: (g, s) = (-0.00691+0.00000j, 0.14936-0.00000j)
+  raw even conditions: max |F_i| / sum |terms| = 1.4e-12
+  C (28 x 30, columns scaled): singular values 26, 27: 6.1e-08, 1.3e-16 (ratio sv27/sv26 2.1e-09); numerical rank at 1e-10: 26
+  v from q (Q-model) [ 0.1069823 -0.j -0.10801489+0.j] vs M70 form [ 0.1069823 -0.j -0.10801489+0.j]
+  v in Pi: least-squares residual |C z - b| / |b| = 1.5e-15
+  controls: v_u x 1.001 -> residual 4.3e-12; g + 1e-3 -> even residual 4.4e-02

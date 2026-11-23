@@ -1,4 +1,4 @@
-Last updated 2026-11-23 11:24 by M79 (Claude Opus 5.5)
+Last updated 2026-11-23 11:28 by M79 (Claude Opus 5.5)
 
 # M79 NOTES
 
@@ -115,6 +115,11 @@ Local C until 11:48, E until 11:44. Next copy at about 11:55: final merge, resul
   3.1e-4, |s| 1.7e-6 (22 points with |s| < 1e-4, 24 with |g| < 1e-3, 205 with max |X| > 1e6). D_h >= 133886
   (numerical). Pooled Lincoln-Petersen over all pairs: sum |A||B| = 8.55e9, 41033 shared: D_h ~ 2.08e5 (Poisson
   95 % 2.06e5 .. 2.10e5; bias downward: locality, unequal catchability); pairwise 1.6e5 .. 4.0e5.
+- Real points of the 11:17 union (realpts_1117.txt): 802 real, 331 in D_ell. crosscheck_point.py on 3 random real
+  D_ell points (crosscheck_real.txt, crosscheck_real_points.txt): even residual 1.2e-15, 1.1e-14, 1.4e-12; rank C =
+  26; "v in Pi" 1.4e-14, 8.6e-16, 1.5e-15 (controls 1.9e-9, 1.3e-10, 4.3e-12).
+- satfit on s13 with K cut-offs 2k..60k (satfit_s13_kmin.txt): D_h 2.19e5 .. 2.35e5: stable.
+- verify_all.py on the whole 11:17 union (133886 points, 1 worker) running -> verify_union_1117.txt.
 - HC.jl second engine: DEAD locally. Loading HomotopyContinuation takes 0.48 GB and reading the 130727 terms 0.58
   GB, but ModelKit's symbolic construction of the 41 base polynomials (poly_from_exponents_coefficients, SymEngine)
   passed 2.5 GB within 10 s (watchdog kill; scratch/hc_test2.log, hc_watch.log); the first attempt (full kernel form)
