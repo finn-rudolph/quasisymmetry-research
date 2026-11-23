@@ -1,0 +1,1 @@
+# 2026-11-23T18:15:21-05:00 julia -t 4 swarm/M84/gb_trace.jl lANr_h1_k24112_p65521.ms (893d02e9) lANr_h1_k24112_p65519.ms (bb67d967); cores 16-19 (E-cores), 3 GB cgroup cap

@@ -3,7 +3,7 @@
 #SBATCH --exclude=node1305
 #SBATCH --requeue
 #SBATCH --open-mode=append
-# Last updated 2026-11-23 18:12 by M84 (Claude Opus 5.5)
+# Last updated 2026-11-23 18:21 by M84 (Claude Opus 5.5)
 # msolve under DMTCP (external checkpointing): periodic checkpoints; after a requeue (preemption, `scontrol requeue`,
 # node failure) the job resumes from the newest checkpoint instead of from scratch.
 # Usage, from the root of a checkout of branch swarm:
@@ -38,6 +38,8 @@ export OMP_NUM_THREADS=$T
 N=${SLURM_RESTART_COUNT:-0}
 CK=$OUT/$TAG.ckpt
 mkdir -p "$OUT" "$CK"
+# the images must go to $CK: without --ckptdir at launch DMTCP writes them into the current directory (the checkout)
+export DMTCP_CHECKPOINT_DIR=$CK
 SIG="$(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2 | sed 's/^ *//') | flags $(grep -m1 '^flags' /proc/cpuinfo | md5sum | cut -c1-12)"
 echo "host $(hostname) job ${SLURM_JOB_ID:-none} segment $N start $(date -Is) cpus $T build $VER-$B"
 echo "cpu: $SIG"
@@ -55,8 +57,8 @@ TO=""; [ "$LIMIT" -gt 0 ] && TO="timeout $LIMIT"
 if [ -n "$IMG" ] && [ -f "$CK/cpu.sig" ] && [ "$(cat "$CK/cpu.sig")" = "$SIG" ]; then
   echo "restore $(basename "$IMG") ($(du -h "$IMG" | cut -f1), written $(date -Is -r "$IMG")) on $(hostname)"
   echo "== segment $N: restore on $(hostname) $(date -Is)" >> "$OUT/$TAG.log"
-  /usr/bin/time -v -o "$OUT/$TAG.time.$N" "$D/dmtcp_restart" --join-coordinator -h localhost -p "$PORT" "$IMG" \
-      >> "$OUT/$TAG.log" 2>&1
+  /usr/bin/time -v -o "$OUT/$TAG.time.$N" "$D/dmtcp_restart" --join-coordinator -h localhost -p "$PORT" \
+      --ckptdir "$CK" "$IMG" >> "$OUT/$TAG.log" 2>&1
   rc=$?
 else
   if [ -n "$IMG" ]; then echo "checkpoint present but CPU differs ($(cat "$CK/cpu.sig" 2>/dev/null)): from scratch"; fi
@@ -66,7 +68,7 @@ else
   echo "== segment $N: launch on $(hostname) $(date -Is)" >> "$OUT/$TAG.log"
   # shellcheck disable=SC2086
   /usr/bin/time -v -o "$OUT/$TAG.time.$N" $TO "$D/dmtcp_launch" --join-coordinator -h localhost -p "$PORT" --no-gzip \
-      "$MSOLVE" -f "$IN" -o "$OUT/$TAG.answer" -t "$T" -v 2 "$@" >> "$OUT/$TAG.log" 2>&1
+      --ckptdir "$CK" "$MSOLVE" -f "$IN" -o "$OUT/$TAG.answer" -t "$T" -v 2 "$@" >> "$OUT/$TAG.log" 2>&1
   rc=$?
 fi
 "$D/dmtcp_command" -h localhost -p "$PORT" --quit > /dev/null 2>&1 || true
