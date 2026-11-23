@@ -1,0 +1,8 @@
+A18_MINOR row_23 terms 1230 gcd_degree (2, 36, 22) seconds 0.408
+A18_MINOR row_10 terms 2891 gcd_degree (0, 6, 1) seconds 0.478
+A18_MINOR row_18 terms 2121 gcd_degree (0, 6, 1) seconds 0.521
+A18_MINOR row_27 terms 3009 gcd_degree (0, 6, 1) seconds 0.605
+A18_MINOR row_34 terms 2121 gcd_degree (0, 6, 1) seconds 0.636
+A18_MINOR row_43 terms 2891 gcd_degree (0, 6, 1) seconds 0.684
+GCD_FACTORS [(5, 1, [0, 2, 1]), (1, 2, [0, 1, 0]), (2, 2, [0, 1, 0])]
+OUTPUT {'file': 'scaled_offset_A18.json.gz', 'sha256': '34eb064ee0f3bb92e0d949ec391ffa55d2a93128f410f5880f761840474856ea', 'bytes': 432732} seconds 1.0631109289970482 rss_kb 48188

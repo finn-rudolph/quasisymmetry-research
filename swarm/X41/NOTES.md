@@ -1,6 +1,14 @@
-Last updated 2026-11-22 21:38 by X41 (Codex)
+Last updated 2026-11-22 21:49 by X41 (Codex)
 
 Status: RESUMED by explicit user/orchestrator instruction. Turn1 report archived as result_turn1.md; the active target is all-parameter Sigma10 and Gamma11.
+
+## 2026-11-22 21:49: T-branch finiteness and off-T support
+
+- Full nonzero-offset T-branch finite-projection proof is assembled in scaled_offset_T_finiteness.md, including actual cross-product chart norms, Qc rank19 andLambda rank8 finite/proper models, and q=T=0 finite case. Independent audit is underway. Checker corrected Rc extension: actualJ=0 contributes the FINITE intersection Rc=R1533=0, not an empty set merely because their gcd is1. The case table retains it.
+- Exact B-free prolonged module gives four primitive3x3 determinants whose gcd overQ(r,z)[A] is A18^2, up to parameter units. Hence generic off-T support lies on explicit18-term linear-A factorA18. This is generic support only; all parameter denominators and off-support special curves remain to handle. Movingassistant now substitutes A18 and investigates fullminor contradiction.
+- Root generic_rank_cover.py prepared audited anchored minors. Anchored minor9 is cubicB and divisibleT. Its full Res_B(K,minor9) exceeded the auxiliary200MB virtual-memory scope (GMP allocation failure,exit134), while the main6GB job occupied the heavy slot. This is NOT a mathematical result. Registered sigma11_rank_cover9,1core16GB12h, --light-mb0; driver nowfrozen. Root instead develops an implicit Sylvester determinant A-cover with only its leading coefficients expanded, to prove finite/proper generic support without hugefullresultant.
+- Root exact weighted initial-face probe found eleven proposed facets; three additional listed toric initial systems are plainly unit after normalization. The z=0 scaled-fourcore Macaulay pencils have gcd const*r^24*(r-2)^2*(r^2-4r+2)^3. Thus bounded weighted leading backgrounds with finite nonzeror can only have r=2 or2+/-sqrt2; this is a necessary leading-system container, not actual point location or complete compactification. initial_face_probe.* and macaulay_pencil_z0.*; new arithmetic not independently audited. The earlier mixedvolume2404 remains exploratory.
+- Allfive exact real interval boxes pass including Kunit; independent Fraction replay pending. Main affine10_Q_local6(session76313) remainsACTIVE,latest9722s/2.19GB under6GB/10500s; nootherrootrunactive. Noresult.md.
 
 ## 2026-11-22 21:38: real located failures and stronger boundary exclusions
 
