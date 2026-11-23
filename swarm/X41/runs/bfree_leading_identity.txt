@@ -1,0 +1,7 @@
+DETERMINANT_IDENTITY_BOUND 81 matrix_size 27 sylvester_degrees 13 14
+EXACT_ZERO 0 of 81 seconds 1.368
+EXACT_ZERO 25 of 81 seconds 1.38
+EXACT_ZERO 50 of 81 seconds 1.393
+EXACT_ZERO 75 of 81 seconds 1.406
+CERTIFICATE_COMPLETE global_z_degree 379 seconds 1.414 rss 44448
+[sw] 13 min since your last sync: update swarm/X41/NOTES.md, then run  swarm/sw sync X41 <TAG> "..."

@@ -1,0 +1,66 @@
+PIVOT row_2_source_B1 col 0 terms [4, 1, 0, 35, 23, 17, 0, 0, 0]
+STEP row_3_source_B1 terms 320 seconds 0.285
+STEP row_8_source_B1 terms 320 seconds 0.287
+STEP row_13_source_B1 terms 0 seconds 0.287
+STEP row_35_source_B1 terms 0 seconds 0.287
+STEP row_23_source_B1 terms 320 seconds 0.289
+STEP row_38_source_B1 terms 0 seconds 0.289
+STEP row_10 terms 766 seconds 0.294
+STEP row_16_source_B1 terms 380 seconds 0.298
+STEP row_18_source_B1 terms 391 seconds 0.303
+STEP row_22 terms 366 seconds 0.306
+STEP row_27 terms 845 seconds 0.312
+STEP row_34_source_B1 terms 391 seconds 0.317
+STEP row_43 terms 768 seconds 0.322
+PIVOT row_3_source_B1 col 1 terms [0, 20, 11, 121, 94, 74, 0, 0, 0]
+STEP row_8_source_B1 terms 0 seconds 0.323
+STEP row_23_source_B1 terms 625 seconds 0.326
+STEP row_10 terms 1661 seconds 0.33
+STEP row_16_source_B1 terms 0 seconds 0.33
+STEP row_18_source_B1 terms 804 seconds 0.334
+STEP row_27 terms 1794 seconds 0.338
+STEP row_34_source_B1 terms 804 seconds 0.342
+STEP row_43 terms 1663 seconds 0.346
+PIVOT row_23_source_B1 col 2 terms [0, 0, 41, 235, 188, 161, 0, 0, 0]
+STEP row_10 terms 3196 seconds 0.361
+STEP row_18_source_B1 terms 1477 seconds 0.374
+STEP row_27 terms 3417 seconds 0.389
+STEP row_34_source_B1 terms 1477 seconds 0.401
+STEP row_43 terms 3200 seconds 0.415
+PIVOT row_2 col 3 terms [0, 0, 0, 4, 1, 0, 35, 23, 17]
+STEP row_3 terms 320 seconds 0.416
+STEP row_8 terms 320 seconds 0.418
+STEP row_13 terms 0 seconds 0.418
+STEP row_35 terms 0 seconds 0.418
+STEP row_23 terms 320 seconds 0.419
+STEP row_38 terms 0 seconds 0.419
+STEP row_10 terms 2788 seconds 0.433
+STEP row_16 terms 380 seconds 0.437
+STEP row_18 terms 391 seconds 0.442
+STEP row_18_source_B1 terms 3575 seconds 0.459
+STEP row_22 terms 440 seconds 0.461
+STEP row_27 terms 2789 seconds 0.475
+STEP row_34 terms 391 seconds 0.481
+STEP row_34_source_B1 terms 3575 seconds 0.498
+STEP row_43 terms 2789 seconds 0.512
+PIVOT row_8 col 4 terms [0, 0, 0, 0, 20, 11, 121, 94, 74]
+STEP row_3 terms 0 seconds 0.513
+STEP row_23 terms 625 seconds 0.517
+STEP row_10 terms 2134 seconds 0.525
+STEP row_16 terms 0 seconds 0.525
+STEP row_18 terms 804 seconds 0.529
+STEP row_18_source_B1 terms 3104 seconds 0.54
+STEP row_22 terms 0 seconds 0.541
+STEP row_27 terms 2134 seconds 0.549
+STEP row_34 terms 804 seconds 0.553
+STEP row_34_source_B1 terms 3104 seconds 0.566
+STEP row_43 terms 2134 seconds 0.575
+PIVOT row_23 col 5 terms [0, 0, 0, 0, 0, 41, 235, 188, 161]
+STEP row_10 terms 3151 seconds 0.602
+STEP row_18 terms 1477 seconds 0.614
+STEP row_18_source_B1 terms 4284 seconds 0.653
+STEP row_27 terms 3151 seconds 0.679
+STEP row_34 terms 1477 seconds 0.691
+STEP row_34_source_B1 terms 4284 seconds 0.73
+STEP row_43 terms 3151 seconds 0.755
+DONE complete linear_rows 7 pivots 6 bytes 1064019 seconds 2.013 rss 58624

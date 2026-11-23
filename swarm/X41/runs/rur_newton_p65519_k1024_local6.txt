@@ -6,3 +6,4 @@ LIFT {'precision': 32, 'modulus_bits': 512, 'source_remainders_zero': True, 'new
 LIFT {'precision': 64, 'modulus_bits': 1024, 'source_remainders_zero': True, 'newton_linear_solve_checked': True, 'new_determinant_inverse_checked': True, 'seconds': 84.76880184600304, 'rss_kb': 117012}
 LIFT {'precision': 128, 'modulus_bits': 2048, 'source_remainders_zero': True, 'newton_linear_solve_checked': True, 'new_determinant_inverse_checked': True, 'seconds': 159.4772222669999, 'rss_kb': 165276}
 LIFT {'precision': 256, 'modulus_bits': 4096, 'source_remainders_zero': True, 'newton_linear_solve_checked': True, 'new_determinant_inverse_checked': True, 'seconds': 386.15846884899656, 'rss_kb': 290500}
+LIFT {'precision': 512, 'modulus_bits': 8192, 'source_remainders_zero': True, 'newton_linear_solve_checked': True, 'new_determinant_inverse_checked': True, 'seconds': 964.2311078920029, 'rss_kb': 502528}

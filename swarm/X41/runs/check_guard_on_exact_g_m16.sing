@@ -1,0 +1,195 @@
+// Last updated 2026-11-22 22:24 by X41 (Codex)
+ring R=0,(e0,e1,e2,A,B,z,delta),lp;short=0;ideal I;
+execute(read("swarm/X41/runs/check_guard_on_exact_g_m16.arithinput000.sing"));
+execute(read("swarm/X41/runs/check_guard_on_exact_g_m16.arithinput001.sing"));
+execute(read("swarm/X41/runs/check_guard_on_exact_g_m16.arithinput002.sing"));
+execute(read("swarm/X41/runs/check_guard_on_exact_g_m16.arithinput003.sing"));
+execute(read("swarm/X41/runs/check_guard_on_exact_g_m16.arithinput004.sing"));
+poly BaseW=I[1];
+poly FactorW=I[2];
+poly Unit0E=I[3];
+poly Unit0I=I[4];
+poly Unit0Q=I[5];
+poly Unit1E=I[6];
+poly Unit1I=I[7];
+poly Unit1Q=I[8];
+poly Unit2E=I[9];
+poly Unit2I=I[10];
+poly Unit2Q=I[11];
+poly Unit3E=I[12];
+poly Unit3I=I[13];
+poly Unit3Q=I[14];
+poly Unit4E=I[15];
+poly Unit4I=I[16];
+poly Unit4Q=I[17];
+poly Unit5E=I[18];
+poly Unit5I=I[19];
+poly Unit5Q=I[20];
+poly Unit6E=I[21];
+poly Unit6I=I[22];
+poly Unit6Q=I[23];
+poly Unit7E=I[24];
+poly Unit7I=I[25];
+poly Unit7Q=I[26];
+poly Unit8E=I[27];
+poly Unit8I=I[28];
+poly Unit8Q=I[29];
+poly Psource=I[30];
+poly Punit=I[31];
+poly Compatibility=I[32];
+poly ADen=I[33];
+poly AConst=I[34];
+poly Aroot=I[35];
+poly Broot=I[36];
+poly Initial0=I[37];
+poly Initial1=I[38];
+poly Quot0=I[39];
+poly Scale0=I[40];
+poly Quot1=I[41];
+poly Scale1=I[42];
+poly Quot2=I[43];
+poly Scale2=I[44];
+poly Quot3=I[45];
+poly Scale3=I[46];
+poly FinalScale=I[47];
+poly BGcd=I[48];
+poly TraceGcd=I[49];
+poly Direction0=I[50];
+poly Direction1=I[51];
+poly Direction2=I[52];
+poly SourceM0_0=I[53];
+poly SourceM0_1=I[54];
+poly SourceM0_2=I[55];
+poly SourceM1_0=I[56];
+poly SourceM1_1=I[57];
+poly SourceM1_2=I[58];
+poly SourceM2_0=I[59];
+poly SourceM2_1=I[60];
+poly SourceM2_2=I[61];
+poly SourceM3_0=I[62];
+poly SourceM3_1=I[63];
+poly SourceM3_2=I[64];
+poly SourceM4_0=I[65];
+poly SourceM4_1=I[66];
+poly SourceM4_2=I[67];
+poly SourceM5_0=I[68];
+poly SourceM5_1=I[69];
+poly SourceM5_2=I[70];
+poly SourceM6_0=I[71];
+poly SourceM6_1=I[72];
+poly SourceM6_2=I[73];
+poly SourceM7_0=I[74];
+poly SourceM7_1=I[75];
+poly SourceM7_2=I[76];
+poly SourceM8_0=I[77];
+poly SourceM8_1=I[78];
+poly SourceM8_2=I[79];
+poly Cofactor0=I[80];
+poly Cofactor1=I[81];
+poly Cofactor2=I[82];
+poly Original0=I[83];
+poly StoredOriginal0=I[84];
+poly ForcingCoefficient=I[85];
+ideal ModW=BaseW;attrib(ModW,"isSB",1);
+if((BaseW-FactorW/leadcoef(FactorW))!=0){ERROR("ACTUAL_RATIONAL_FACTOR");}
+if(deg(BaseW)!=38 || deg(gcd(BaseW,diff(BaseW,z)))!=0 || leadcoef(BaseW)!=1){ERROR("FINITE_SQUAREFREE_Q_ALGEBRA");}
+if((Unit0E*Unit0I+BaseW*Unit0Q-1)!=0){ERROR("EXACT_COEFFICIENT_UNIT_0");}
+if((Unit1E*Unit1I+BaseW*Unit1Q-1)!=0){ERROR("EXACT_COEFFICIENT_UNIT_1");}
+if((Unit2E*Unit2I+BaseW*Unit2Q-1)!=0){ERROR("EXACT_COEFFICIENT_UNIT_2");}
+if((Unit3E*Unit3I+BaseW*Unit3Q-1)!=0){ERROR("EXACT_COEFFICIENT_UNIT_3");}
+if((Unit4E*Unit4I+BaseW*Unit4Q-1)!=0){ERROR("EXACT_COEFFICIENT_UNIT_4");}
+if((Unit5E*Unit5I+BaseW*Unit5Q-1)!=0){ERROR("EXACT_COEFFICIENT_UNIT_5");}
+if((Unit6E*Unit6I+BaseW*Unit6Q-1)!=0){ERROR("EXACT_COEFFICIENT_UNIT_6");}
+if((Unit7E*Unit7I+BaseW*Unit7Q-1)!=0){ERROR("EXACT_COEFFICIENT_UNIT_7");}
+if((Unit8E*Unit8I+BaseW*Unit8Q-1)!=0){ERROR("EXACT_COEFFICIENT_UNIT_8");}
+if(deg(gcd(Punit,BaseW))!=0 || deg(gcd(ADen,BaseW))!=0){ERROR("B_CONTENT_OR_A_DENOMINATOR_NOT_UNIT");}
+if(reduce((ADen*Aroot+AConst),ModW)!=0){ERROR("EXACT_A_GRAPH");}
+if(reduce((Initial0-Psource),ModW)!=0){ERROR("ACTUAL_B_COVER_INPUT");}
+if(reduce((Initial1-Compatibility),ModW)!=0){ERROR("ACTUAL_UNIVERSAL_COMPATIBILITY_INPUT");}
+poly Left=Initial0;poly Right=Initial1;poly Remainder;
+Remainder=reduce(Left-Quot0*Right,ModW);Left=Right;Right=reduce(Scale0*Remainder,ModW);
+Remainder=reduce(Left-Quot1*Right,ModW);Left=Right;Right=reduce(Scale1*Remainder,ModW);
+Remainder=reduce(Left-Quot2*Right,ModW);Left=Right;Right=reduce(Scale2*Remainder,ModW);
+Remainder=reduce(Left-Quot3*Right,ModW);Left=Right;Right=reduce(Scale3*Remainder,ModW);
+if(reduce((Right),ModW)!=0){ERROR("EUCLIDEAN_TERMINAL_ZERO");}
+if(reduce((FinalScale*Left-TraceGcd),ModW)!=0){ERROR("EUCLIDEAN_FINAL_SCALE");}
+if(reduce((TraceGcd-BGcd),ModW)!=0){ERROR("FINAL_B_GCD_MATCH");}
+if(reduce((BGcd-B+Broot),ModW)!=0){ERROR("EXACT_LINEAR_B_GRAPH");}
+print("ALL_EXACT_UNITS_AND_Q_BACKGROUND_GRAPH_OK");
+matrix Powers[6][10];int ii;int jj;list Images=Direction0,Direction1,Direction2,Aroot,Broot,z;
+for(ii=1;ii<=size(Images);ii++){Powers[ii,1]=1;}
+Powers[1,2]=reduce(Powers[1,1]*Images[1],ModW);
+Powers[2,2]=reduce(Powers[2,1]*Images[2],ModW);
+Powers[2,3]=reduce(Powers[2,2]*Images[2],ModW);
+Powers[3,2]=reduce(Powers[3,1]*Images[3],ModW);
+Powers[4,2]=reduce(Powers[4,1]*Images[4],ModW);
+Powers[4,3]=reduce(Powers[4,2]*Images[4],ModW);
+Powers[4,4]=reduce(Powers[4,3]*Images[4],ModW);
+Powers[4,5]=reduce(Powers[4,4]*Images[4],ModW);
+Powers[4,6]=reduce(Powers[4,5]*Images[4],ModW);
+Powers[5,2]=reduce(Powers[5,1]*Images[5],ModW);
+Powers[5,3]=reduce(Powers[5,2]*Images[5],ModW);
+Powers[6,2]=reduce(Powers[6,1]*Images[6],ModW);
+Powers[6,3]=reduce(Powers[6,2]*Images[6],ModW);
+Powers[6,4]=reduce(Powers[6,3]*Images[6],ModW);
+Powers[6,5]=reduce(Powers[6,4]*Images[6],ModW);
+Powers[6,6]=reduce(Powers[6,5]*Images[6],ModW);
+Powers[6,7]=reduce(Powers[6,6]*Images[6],ModW);
+Powers[6,8]=reduce(Powers[6,7]*Images[6],ModW);
+Powers[6,9]=reduce(Powers[6,8]*Images[6],ModW);
+Powers[6,10]=reduce(Powers[6,9]*Images[6],ModW);
+proc actualValue(poly f)
+{poly answer=0;poly term;intvec ex;int j;int d;
+ while(f!=0){ex=leadexp(f);term=leadcoef(f);d=0;
+ for(j=1;j<=6;j++){term=reduce(term*Powers[j,ex[j]+1],ModW);if(j<=3){d=d+ex[j];}}
+ answer=answer+term*delta^d;f=f-lead(f);}
+ return(reduce(answer,ModW));}
+
+poly ValueM0_0=actualValue(SourceM0_0);
+poly ValueM0_1=actualValue(SourceM0_1);
+poly ValueM0_2=actualValue(SourceM0_2);
+if(reduce((ValueM0_0*Direction0+ValueM0_1*Direction1+ValueM0_2*Direction2),ModW)!=0){ERROR("ALL_ORIGINAL_MODULE_KERNEL_0");}
+poly ValueM1_0=actualValue(SourceM1_0);
+poly ValueM1_1=actualValue(SourceM1_1);
+poly ValueM1_2=actualValue(SourceM1_2);
+if(reduce((ValueM1_0*Direction0+ValueM1_1*Direction1+ValueM1_2*Direction2),ModW)!=0){ERROR("ALL_ORIGINAL_MODULE_KERNEL_1");}
+poly ValueM2_0=actualValue(SourceM2_0);
+poly ValueM2_1=actualValue(SourceM2_1);
+poly ValueM2_2=actualValue(SourceM2_2);
+if(reduce((ValueM2_0*Direction0+ValueM2_1*Direction1+ValueM2_2*Direction2),ModW)!=0){ERROR("ALL_ORIGINAL_MODULE_KERNEL_2");}
+poly ValueM3_0=actualValue(SourceM3_0);
+poly ValueM3_1=actualValue(SourceM3_1);
+poly ValueM3_2=actualValue(SourceM3_2);
+if(reduce((ValueM3_0*Direction0+ValueM3_1*Direction1+ValueM3_2*Direction2),ModW)!=0){ERROR("ALL_ORIGINAL_MODULE_KERNEL_3");}
+poly ValueM4_0=actualValue(SourceM4_0);
+poly ValueM4_1=actualValue(SourceM4_1);
+poly ValueM4_2=actualValue(SourceM4_2);
+if(reduce((ValueM4_0*Direction0+ValueM4_1*Direction1+ValueM4_2*Direction2),ModW)!=0){ERROR("ALL_ORIGINAL_MODULE_KERNEL_4");}
+poly ValueM5_0=actualValue(SourceM5_0);
+poly ValueM5_1=actualValue(SourceM5_1);
+poly ValueM5_2=actualValue(SourceM5_2);
+if(reduce((ValueM5_0*Direction0+ValueM5_1*Direction1+ValueM5_2*Direction2),ModW)!=0){ERROR("ALL_ORIGINAL_MODULE_KERNEL_5");}
+poly ValueM6_0=actualValue(SourceM6_0);
+poly ValueM6_1=actualValue(SourceM6_1);
+poly ValueM6_2=actualValue(SourceM6_2);
+if(reduce((ValueM6_0*Direction0+ValueM6_1*Direction1+ValueM6_2*Direction2),ModW)!=0){ERROR("ALL_ORIGINAL_MODULE_KERNEL_6");}
+poly ValueM7_0=actualValue(SourceM7_0);
+poly ValueM7_1=actualValue(SourceM7_1);
+poly ValueM7_2=actualValue(SourceM7_2);
+if(reduce((ValueM7_0*Direction0+ValueM7_1*Direction1+ValueM7_2*Direction2),ModW)!=0){ERROR("ALL_ORIGINAL_MODULE_KERNEL_7");}
+poly ValueM8_0=actualValue(SourceM8_0);
+poly ValueM8_1=actualValue(SourceM8_1);
+poly ValueM8_2=actualValue(SourceM8_2);
+if(reduce((ValueM8_0*Direction0+ValueM8_1*Direction1+ValueM8_2*Direction2),ModW)!=0){ERROR("ALL_ORIGINAL_MODULE_KERNEL_8");}
+if(reduce((Cofactor0-(1*(1*ValueM0_1*ValueM1_2-1*ValueM0_2*ValueM1_1))),ModW)!=0){ERROR("ACTUAL_KERNEL_COFACTOR_0");}
+if(reduce((Cofactor0-Cofactor0*Direction0),ModW)!=0){ERROR("EXACT_NORMALIZED_KERNEL_0");}
+if(reduce((Cofactor1-(-1*(1*ValueM0_0*ValueM1_2-1*ValueM0_2*ValueM1_0))),ModW)!=0){ERROR("ACTUAL_KERNEL_COFACTOR_1");}
+if(reduce((Cofactor1-Cofactor0*Direction1),ModW)!=0){ERROR("EXACT_NORMALIZED_KERNEL_1");}
+if(reduce((Cofactor2-(1*(1*ValueM0_0*ValueM1_1-1*ValueM0_1*ValueM1_0))),ModW)!=0){ERROR("ACTUAL_KERNEL_COFACTOR_2");}
+if(reduce((Cofactor2-Cofactor0*Direction2),ModW)!=0){ERROR("EXACT_NORMALIZED_KERNEL_2");}
+if(deg(gcd(Cofactor0,BaseW))!=0){ERROR("ACTUAL_N_MINUS_ONE_MINOR_NOT_UNIT");}
+print("ACTUAL_Q_MODULE_KERNEL_LINE_OK");
+if(reduce((actualValue(Original0)-StoredOriginal0),ModW)!=0){ERROR("ACTUAL_Q_SOURCE_SUBSTITUTION_0");}
+if(reduce((StoredOriginal0-ForcingCoefficient*delta),ModW)!=0){ERROR("EXACT_DEGREE_DROP_UNIT_LINEAR_ROW");}
+if(deg(gcd(ForcingCoefficient,BaseW))!=0){ERROR("FORCING_LINEAR_COEFFICIENT_NOT_UNIT");}
+print("ORIGINAL_ROW_EXACTLY_UNIT_TIMES_DELTA_OK");print("GUARD_ON_EXACT_CERTIFICATE_COMPLETE");quit;

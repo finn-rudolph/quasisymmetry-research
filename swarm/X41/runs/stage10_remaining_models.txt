@@ -1,0 +1,1 @@
+PASS: all T covers and fibre unit identities; E/S corank degree43 attained with unit leading coefficient; full ER/ES geometric projection covered seconds 0.442

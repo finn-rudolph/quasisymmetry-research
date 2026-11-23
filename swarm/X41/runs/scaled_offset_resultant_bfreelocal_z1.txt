@@ -1,0 +1,38 @@
+START bfreelocal (0, 2) size 31 bound 782
+BAREISS 0 pivot_degree 7 rss 35884
+BAREISS 1 pivot_degree 14 rss 37004
+BAREISS 2 pivot_degree 21 rss 38636
+BAREISS 3 pivot_degree 28 rss 40076
+BAREISS 4 pivot_degree 35 rss 41836
+BAREISS 5 pivot_degree 42 rss 43436
+BAREISS 6 pivot_degree 49 rss 45036
+BAREISS 7 pivot_degree 56 rss 46476
+BAREISS 8 pivot_degree 63 rss 48236
+BAREISS 9 pivot_degree 70 rss 49836
+BAREISS 10 pivot_degree 77 rss 51116
+BAREISS 11 pivot_degree 84 rss 52716
+BAREISS 12 pivot_degree 91 rss 54316
+BAREISS 13 pivot_degree 98 rss 55596
+BAREISS 14 pivot_degree 105 rss 57036
+BAREISS 15 pivot_degree 112 rss 58476
+BAREISS 16 pivot_degree 119 rss 59916
+MONITOR 15.0 rss_kb 60712
+BAREISS 17 pivot_degree 126 rss 61516
+BAREISS 18 pivot_degree 154 rss 64396
+BAREISS 19 pivot_degree 188 rss 67436
+BAREISS 20 pivot_degree 222 rss 69836
+BAREISS 21 pivot_degree 260 rss 72396
+BAREISS 22 pivot_degree 302 rss 72556
+BAREISS 23 pivot_degree 348 rss 72716
+MONITOR 30.1 rss_kb 72992
+BAREISS 24 pivot_degree 398 rss 73836
+BAREISS 25 pivot_degree 452 rss 74796
+BAREISS 26 pivot_degree 510 rss 77356
+BAREISS 27 pivot_degree 572 rss 77356
+BAREISS 28 pivot_degree 638 rss 77676
+BAREISS 29 pivot_degree 707 rss 79756
+CHECKPOINT {'file': 'scaled_offset_resultant_bfreelocal_z1_pair02.json.gz', 'sha256': '013e730f93d9b444d30d388014630097eccfa5fcc4dd5abbb7c56644800d4213', 'bytes': 383485}
+COMPLETE (0, 2) degree 780 attained False seconds 37.474
+GCD_DEGREE 780
+FINAL_STATUS {"status":"completed","artifact":{"file":"scaled_offset_resultant_bfreelocal_z1.json.gz","sha256":"cfae2a7b41e97cee4a14e8f53e1d3a8a8407a071a21b147d210a41577ef7367d","bytes":765023},"seconds":37.71232795401011,"rss_kb":81588,"gcd_degree":780,"monitor_peak_rss_kb":81860,"monitor_seconds":37.74513921099424,"scope":"Resource interruptions are scheduling only, never mathematical results.","updated":"2026-11-22 22:28 by X41 (Codex)"}
+[sw] 12 min since your last sync: update swarm/X41/NOTES.md, then run  swarm/sw sync X41 <TAG> "..."

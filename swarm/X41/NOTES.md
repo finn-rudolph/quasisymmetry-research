@@ -1,6 +1,13 @@
-Last updated 2026-11-22 22:16 by X41 (Codex)
+Last updated 2026-11-22 22:30 by X41 (Codex)
 
 Status: RESUMED by explicit user/orchestrator instruction. Turn1 report archived as result_turn1.md; the active target is all-parameter Sigma10 and Gamma11.
+
+## 2026-11-22 22:30: complementary module rows remove the last apparent curve on a test pencil
+
+- Moving assistant's exact complementary B-module pivot profile adds source consequences whose four parameter-resultant pencils at r=5 have gcd1 (successive degrees379,294,85,0). This becomes a global exclusion of positive-z common factors only after certifying the true global z-degree379 of the first resultant. Root now checks the assignment-leading27x27 determinant identity by its rigorous univariate degree bound and more than that many exact Q evaluations; no random-slice inference is being made. Missing z=1 pencils will locate any vertical factor support. All denominators remain explicitly on alreadyhandled charts.
+- Independent checker has passed all FOUR final guard-line degree38/37 rational certificates using an independently written native-integer engine, including all coefficient Bezout identities, original matrix/cofactor/kernel and unit-linear forcing row. The earlier Singular core-source/norm checks also pass. Full guard audit still awaits off-support large-resultant provenance and finite modular tree replay. A18 off-T finiteness remains primary exact pending independent audit.
+- Structure's generic stage10 proof uses four exhaustive branches with finite/proper models over Z[r,z] localized at(65521,r-6,z-1); source, true-degree and integrality audits are being finished. This would prove generic low-formula necessity; special parameter curves remain separate.
+- Main heavy RUR session5966 remains active, with p65519 precision512 completed and all source/Newton/new-Jacobian inverse checks PASS (964s,503MB), now lifting1024. Highest-precision derivative reconstruction at512 supplies only partial balanced candidates; a small exact LLL shared-denominator search also fails its held-out height test. These bounded discovery results prove nothing negative about Q-definedness or coefficient heights. Logs and exact lattice candidates are retained. Noresult.md, no new cluster OUT.
 
 ## 2026-11-22 22:16: full content-curve lemma independently checked
 

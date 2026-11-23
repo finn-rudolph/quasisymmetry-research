@@ -1,0 +1,12 @@
+LEADING_POINT r 1 rank 26 size 27
+LEADING_POINT r 2 rank 25 size 27
+LEADING_POINT r 3 rank 26 size 27
+LEADING_POINT r 5 rank 26 size 27
+LEADING_POINT r 6 rank 26 size 27
+LEADING_POINT r 7 rank 26 size 27
+KERNEL_TRIAL r {'degree': 0, 'linear_rows': 189, 'linear_columns': 27, 'linear_rank': 27, 'polynomial_kernel_vectors': 0, 'independent_at_point': 0} rss 98916
+KERNEL_TRIAL r {'degree': 1, 'linear_rows': 216, 'linear_columns': 54, 'linear_rank': 54, 'polynomial_kernel_vectors': 0, 'independent_at_point': 0} rss 98916
+KERNEL_TRIAL r {'degree': 2, 'linear_rows': 243, 'linear_columns': 81, 'linear_rank': 81, 'polynomial_kernel_vectors': 0, 'independent_at_point': 0} rss 98916
+KERNEL_TRIAL r {'degree': 3, 'linear_rows': 270, 'linear_columns': 108, 'linear_rank': 108, 'polynomial_kernel_vectors': 0, 'independent_at_point': 0} rss 99236
+KERNEL_TRIAL r {'degree': 4, 'linear_rows': 297, 'linear_columns': 135, 'linear_rank': 135, 'polynomial_kernel_vectors': 0, 'independent_at_point': 0} rss 99556
+COMPLETE r attained False seconds 2.159 rss 99556

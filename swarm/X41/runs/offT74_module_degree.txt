@@ -1,0 +1,2 @@
+MACAULAY_DEGREE 2 rows 24 rank 9 constant_rank 3 seconds 0.024
+OUTPUT {'file': 'offT74_module_degree.json.gz', 'sha256': 'e3b654b8a8e679b0d20446652b90655fb15ce1b698729e5ea384852391281ecb', 'bytes': 21007} seconds 0.03665564900438767 rss_kb 34128

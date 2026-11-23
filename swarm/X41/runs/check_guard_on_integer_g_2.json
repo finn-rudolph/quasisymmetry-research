@@ -1,0 +1,24 @@
+{
+  "updated": "2026-11-22 22:25 by X41 (Codex)",
+  "line": "g_2",
+  "passed": true,
+  "degree": 37,
+  "sources": {
+    "swarm/X41/runs/guard_on_exact_g_2_d37.json.gz": "fb95417145f3fafce9f7d35158a1fd2b6246535f553927cae87e950de845b2c4",
+    "swarm/X41/runs/guard_explicit_g_2_core.json.gz": "9882c400f95cd3de924af5a65f7777c7ca9fe10c8654bf27aa0525cadcf9adf7",
+    "swarm/X41/runs/guard_on_factor_g_2.json.gz": "673ed568f46e40d8e493d172409241788d5abfb1d0f9fdcb187719b307a08f61",
+    "swarm/X41/runs/guard_on_finite_g_2_p65521_sans37.json.gz": "84c9ba00b6cbc63552ed4ba0e99043a06ac501086b265bf4b7d251f162074ccf",
+    "swarm/X41/runs/guard_module_g_2_d3_rank_subset.json.gz": "8fd7512eb296bc3dd9fc0cb29cb9a67892ac6aa5187412a91b772ae3fd31231b",
+    "swarm/X41/runs/guard_offsets_g_2.json.gz": "cc5e12682c657aedfa6864f0473542ae11bd5467f2a41678302f5c7703fb9865",
+    "swarm/X41/runs/check_guard_core_source_g_2.json": "c248340987e532b77ae9f22003a2a4aa0c78e7f1d31d971b8b1af95289913a9c"
+  },
+  "last_completed": "GUARD_EXACT_INTEGER_CERTIFICATE_COMPLETE",
+  "seconds": 7.358073909999803,
+  "peak_RSS_KB": 128352,
+  "fault_injection_rejected": true,
+  "unit_witnesses": 9,
+  "euclidean_steps": 4,
+  "actual_matrix_rows": 20,
+  "forcing_row": 1,
+  "scope": "Independent native Python integer/common-denominator arithmetic. All Q coefficient Bezout identities, source Euclid, actual original matrix/kernel and exact unit-linear forcing row. No irreducibility, modular inference, numerical arithmetic, or source FLINT reuse."
+}

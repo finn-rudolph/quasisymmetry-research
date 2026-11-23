@@ -1,0 +1,58 @@
+{
+  "passed": true,
+  "seconds": 0.5034703650017036,
+  "peak_RSS_KB": 25924,
+  "limit_reason": null,
+  "fatal_log_messages": [],
+  "updated": "2026-11-22 22:22 by X41 (Codex)",
+  "line": "g_8",
+  "sources": {
+    "swarm/X41/runs/guard_explicit_g_8_core.json.gz": "61097b5cce202edef8a01f174d8f8c73b8d3e8013bd16e2a3bca1a22a91d2d47",
+    "swarm/X41/runs/guard_on_factor_g_8.json.gz": "a5aef3ee0ac9a8d2aae0cf8db299685f31aa97d3481450c386c6809fe76398dd",
+    "swarm/X41/runs/guard_on_finite_g_8_p65521_sans38.json.gz": "7a50ec14647e99888ac1fd702f397834486fdb37ae8c21ed71ac6ae82d9d5fda",
+    "swarm/X41/runs/guard_module_g_8_d3_rank.json.gz": "7e116ee0184ab03f387c0c4372c69992b074ca9b59f7ac035f66cfdaba61daf8",
+    "swarm/X41/runs/guard_offsets_g_8.json.gz": "0504629e32a31dd86a14bba4820ebeccca46a1f659b89e8cc2bcdee681411ea5",
+    "swarm/X41/runs/guard_rank_elim_g_8.json.gz": "641a8d1b8951fa49cb60ab4c202fd6b53b71be166cf1df171150a4a8413907c0",
+    "swarm/X41/runs/guard_function_cover_g_8.json.gz": "c415b175ca78e9c977b01a9e8942607585c23de19416e5a04aa7c0895dc2c06d",
+    "swarm/X41/runs/check_guard_sources_g_8.json": "132bcfa30c9684922fb6dbba257017fc5a1c996e876684a228efa7066e2500b7"
+  },
+  "artifacts": [
+    {
+      "name": "check_guard_core_source_g_8.arithinput000.sing",
+      "bytes": 507315,
+      "sha256": "422086484204630187368c2d68e6e8409c5131858e30583ac89432044f77f247",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_guard_core_source_g_8.arithinput000.sing",
+          "sha256": "422086484204630187368c2d68e6e8409c5131858e30583ac89432044f77f247"
+        }
+      ]
+    },
+    {
+      "name": "check_guard_core_source_g_8.sing",
+      "bytes": 16998,
+      "sha256": "bef6331313a45afd64b56b35c481e8fb7bd1d066d3b4f12a5a90e4e11c6e94bb",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_guard_core_source_g_8.sing",
+          "sha256": "bef6331313a45afd64b56b35c481e8fb7bd1d066d3b4f12a5a90e4e11c6e94bb"
+        }
+      ]
+    },
+    {
+      "name": "check_guard_core_source_g_8.solver.txt",
+      "bytes": 152,
+      "sha256": "6b59ccd41d6ceef5f1712ea4a20940c6b41d9167c8599c43bd59963b8c1da6ff",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_guard_core_source_g_8.solver.txt",
+          "sha256": "6b59ccd41d6ceef5f1712ea4a20940c6b41d9167c8599c43bd59963b8c1da6ff"
+        }
+      ]
+    }
+  ],
+  "scope": "Exact source support, all background/row substitutions, raw cofactor universal compatibility, aligned reductions, small norms, all parameter factors and complement accounting. Off-support bounds and finite arithmetic tree replay are separate."
+}

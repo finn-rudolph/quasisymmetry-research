@@ -1,0 +1,2 @@
+[(38, 1, 'retained'), (85, 1, 'retained'), (171, 1, 'retained')]
+[sw] 10 min since your last sync: update swarm/X41/NOTES.md, then run  swarm/sw sync X41 <TAG> "..."

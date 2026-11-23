@@ -10,6 +10,7 @@ def main():
     ap=argparse.ArgumentParser();ap.add_argument('--prolong',action='store_true');ap.add_argument('--tag',default='scaled_offset_bmodule_local')
     ap.add_argument('--prolong-degree',type=int,choices=[1,2,3,4],default=1)
     ap.add_argument('--source-prolong',action='store_true',help='Include all original-row B multiples through the selected B degree')
+    ap.add_argument('--pivot-plan',help='JSON list of source row labels and columns; changes choices only, never allowed units')
     args=ap.parse_args();assert args.tag.replace('_','').isalnum()
     start=time.time();source=HERE/'runs/scaled_offset_module_cubic.json.gz'
     d=json.loads(gzip.decompress(source.read_bytes()));old=fmpq_mpoly_ctx.get(d['names'],ordering=Ordering.lex)
@@ -60,6 +61,7 @@ def main():
                                 'source_sha256':hashlib.sha256(previous_path.read_bytes()).hexdigest()})
     def normalize(R):
         return strip_common(R)
+    pivot_plan=json.loads(Path(args.pivot_plan).read_text())['pivots'] if args.pivot_plan else None
     steps=[];pivots=[];linear=[];remaining=set(range(nonconstant_columns));status='complete'
     while remaining:
         keep=[]
@@ -71,8 +73,13 @@ def main():
         rows=keep
         eligible=[(sum(len(p) for p in R),len(R[col]),col,i) for i,(label,R) in enumerate(rows) for col in remaining if R[col]]
         if not eligible:break
-        degree=min(v[2]//3 for v in eligible);eligible=[v for v in eligible if v[2]//3==degree]
-        _,_,col,i=min(eligible);plab,P=rows.pop(i);remaining.remove(col)
+        if pivot_plan is None:
+            degree=min(v[2]//3 for v in eligible);eligible=[v for v in eligible if v[2]//3==degree]
+            _,_,col,i=min(eligible)
+        else:
+            desired=pivot_plan[len(pivots)];matches=[entry for entry in eligible if entry[2]==desired['column'] and rows[entry[3]][0]==desired['row']]
+            assert len(matches)==1,(desired,matches);_,_,col,i=matches[0]
+        plab,P=rows.pop(i);remaining.remove(col)
         pivots.append({'id':plab,'column':col,'coefficients':list(map(str,P))})
         print('PIVOT',plab,'col',col,'terms',[len(p) for p in P],flush=True)
         after=[]
@@ -98,6 +105,7 @@ def main():
     out.update({'additional_localization_guards':list(map(str,additional)),
        'support_sha256':hashlib.sha256(supportpath.read_bytes()).hexdigest(),
        'scope':'Exact necessary localized module consequences only where T*A18*(7r+z-24)*(r-3) and originalparameterguard are nonzero. Every removed content is recorded; resource stops are scheduling only.'})
+    if args.pivot_plan:out['pivot_plan_source_sha256']=hashlib.sha256(Path(args.pivot_plan).read_bytes()).hexdigest()
     payload=gzip.compress((json.dumps(out,separators=(',',':'),default=int)+'\n').encode(),mtime=0)
     if len(payload)<2000000:(HERE/'runs'/(args.tag+'.json.gz')).write_bytes(payload)
     else:

@@ -11,10 +11,14 @@ HERE=Path(__file__).resolve().parent
 def worker(model,fixed,value,queue):
     start=time.monotonic();tag='scaled_offset_resultant_'+model+'_'+fixed+str(value)
     try:
-        path=HERE/'runs'/({'A18':'scaled_offset_A18.json.gz','A18extra':'scaled_offset_A18_extra.json.gz','bfree':'scaled_offset_bmodule_support.json.gz','bfreecross':'scaled_offset_bmodule_support.json.gz','bfreelocal':'scaled_offset_bfree_local_minors.json.gz','bfreefull':'scaled_offset_bfree_full_minors.json.gz'}[model])
+        path=HERE/'runs'/({'A18':'scaled_offset_A18.json.gz','A18extra':'scaled_offset_A18_extra.json.gz','bfree':'scaled_offset_bmodule_support.json.gz','bfreecross':'scaled_offset_bmodule_support.json.gz','bfreelocal':'scaled_offset_bfree_local_minors.json.gz','bfreefull':'scaled_offset_bfree_full_minors.json.gz','bfreeprofile':'offT74_profile_minor.json.gz'}[model])
         d=json.loads(gzip.decompress(path.read_bytes()));names=d['names'];c=fmpq_mpoly_ctx.get(names,ordering=Ordering.lex)
-        G=parse(d['gcd'],c,names);records=d['anchored_minors'] if model.startswith('A18') else d['determinants']
-        polynomials=[parse(rec['determinant'],c,names)/G for rec in records];pc=fmpq_mpoly_ctx.get(['r','z'],ordering=Ordering.lex)
+        if model=='bfreeprofile':
+            G=c.constant(1);polynomials=[parse(d['old_cofactors'][0],c,names),parse(d['cofactor'],c,names)]
+        else:
+            G=parse(d['gcd'],c,names);records=d['anchored_minors'] if model.startswith('A18') else d['determinants']
+            polynomials=[parse(rec['determinant'],c,names)/G for rec in records]
+        pc=fmpq_mpoly_ctx.get(['r','z'],ordering=Ordering.lex)
         def coefficients(f):return [pc.from_dict({m[1:]:co for m,co in f.to_dict().items() if m[0]==j}) for j in range(int(f.degrees()[0])+1)]
         fixedindex=['r','z'].index(fixed);free=1-fixedindex
         def evaluate(f):
@@ -22,7 +26,7 @@ def worker(model,fixed,value,queue):
             for m,co in f.to_dict().items():dd[m[free]]=dd.get(m[free],fmpq(0))+co*value**m[fixedindex]
             return fmpq_poly([dd.get(j,0) for j in range(max(dd,default=-1)+1)])
         outrows=[];dets=[]
-        for pair in ([(0,2)] if model=='bfreelocal' else [(0,3)] if model=='bfreecross' else [(0,1),(0,2)]):
+        for pair in ([(0,1)] if model=='bfreeprofile' else [(0,2)] if model=='bfreelocal' else [(0,3)] if model=='bfreecross' else [(0,1),(0,2)]):
             a,b=[coefficients(polynomials[j]) for j in pair];m,n=len(a)-1,len(b)-1;size=m+n;zero=pc.constant(0)
             rows=[[zero]*i+a+[zero]*(n-1-i) for i in range(n)]+[[zero]*i+b+[zero]*(m-1-i) for i in range(m)]
             weights=[[int(f.degrees()[free]) if f else -100000 for f in row] for row in rows]
@@ -56,7 +60,7 @@ def worker(model,fixed,value,queue):
     except BaseException as exc:traceback.print_exc();queue.put({'status':'error','error':repr(exc),'seconds':time.monotonic()-start})
 
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('--model',choices=['A18','A18extra','bfree','bfreelocal','bfreecross','bfreefull'],required=True);ap.add_argument('--fixed',choices=['r','z'],required=True)
+    ap=argparse.ArgumentParser();ap.add_argument('--model',choices=['A18','A18extra','bfree','bfreelocal','bfreecross','bfreefull','bfreeprofile'],required=True);ap.add_argument('--fixed',choices=['r','z'],required=True)
     ap.add_argument('--value',type=int,required=True);ap.add_argument('--rss-mb',type=int,default=200);ap.add_argument('--seconds',type=int,default=10600);args=ap.parse_args()
     ctx=multiprocessing.get_context('fork');queue=ctx.Queue();proc=ctx.Process(target=worker,args=(args.model,args.fixed,args.value,queue));start=time.monotonic();proc.start();peak=0;reason=None;last=0
     while proc.is_alive():

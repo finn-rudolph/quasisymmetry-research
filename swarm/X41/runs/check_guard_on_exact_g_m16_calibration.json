@@ -1,0 +1,111 @@
+{
+  "passed": false,
+  "seconds": 240.07864955101104,
+  "peak_RSS_KB": 43308,
+  "limit_reason": "LIGHT_TIMEOUT",
+  "fatal_log_messages": [],
+  "updated": "2026-11-22 22:17 by X41 (Codex)",
+  "line": "g_m16",
+  "degree": 38,
+  "unit_witnesses": 9,
+  "kernel_rows": [
+    0,
+    1
+  ],
+  "forcing_row": 0,
+  "sources": {
+    "swarm/X41/runs/guard_on_exact_g_m16_d38.json.gz": "1c7f351f81fdbf28c0305ddb27040a5bd91f9e3f726d8af1ce0729b25e957346",
+    "swarm/X41/runs/guard_explicit_g_m16_core.json.gz": "6a0cddbf3becb10a2b29ed16504ca3155b044e9ae61ae78ca72d84f06d7dbb73",
+    "swarm/X41/runs/guard_on_factor_g_m16.json.gz": "15926419582ae9e367f35d6577c1248b8a392acd8f7846395d345e6906ef0b80",
+    "swarm/X41/runs/guard_on_finite_g_m16_p65521_sans38.json.gz": "deab7a69b8808c319a2689827455be3985879c5c8e7b049a4b1f9faadbf9790c",
+    "swarm/X41/runs/guard_module_g_m16_d3_rank.json.gz": "15e346e13ddffad7ade9cfc550d86d94fdf05fff747b87aa795fc4ebda75b08e",
+    "swarm/X41/runs/guard_offsets_g_m16.json.gz": "763e6b84c8c9b7b8b83901b91059930b3822274c3a028bbf977ba234c2cdd129"
+  },
+  "artifacts": [
+    {
+      "name": "check_guard_on_exact_g_m16.arithinput000.sing",
+      "bytes": 1699937,
+      "sha256": "6ad80fba4415e06c31c230ba1aca3b224fda88d510d04d5fc027f4b7f2b35aff",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_guard_on_exact_g_m16.arithinput000.sing",
+          "sha256": "6ad80fba4415e06c31c230ba1aca3b224fda88d510d04d5fc027f4b7f2b35aff"
+        }
+      ]
+    },
+    {
+      "name": "check_guard_on_exact_g_m16.arithinput001.sing",
+      "bytes": 1699860,
+      "sha256": "bda4860cb0fbc8ca967c6f0ef06712cf076efea85e100dc8996c1465d7f4745c",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_guard_on_exact_g_m16.arithinput001.sing",
+          "sha256": "bda4860cb0fbc8ca967c6f0ef06712cf076efea85e100dc8996c1465d7f4745c"
+        }
+      ]
+    },
+    {
+      "name": "check_guard_on_exact_g_m16.arithinput002.sing",
+      "bytes": 1699081,
+      "sha256": "43a9cf6499fd961d7061859c7010a261bfc45af0ffb6e97569a561b0dbfa2ee7",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_guard_on_exact_g_m16.arithinput002.sing",
+          "sha256": "43a9cf6499fd961d7061859c7010a261bfc45af0ffb6e97569a561b0dbfa2ee7"
+        }
+      ]
+    },
+    {
+      "name": "check_guard_on_exact_g_m16.arithinput003.sing",
+      "bytes": 1699602,
+      "sha256": "b1c7f5dd262fd9c7f795445465f230422a42de8ec4188e65fb33732791642ef1",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_guard_on_exact_g_m16.arithinput003.sing",
+          "sha256": "b1c7f5dd262fd9c7f795445465f230422a42de8ec4188e65fb33732791642ef1"
+        }
+      ]
+    },
+    {
+      "name": "check_guard_on_exact_g_m16.arithinput004.sing",
+      "bytes": 1628922,
+      "sha256": "ced0ad7be0496d1f3ce93ccf178afdfa326531d74deeaf610504016d898b72ea",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_guard_on_exact_g_m16.arithinput004.sing",
+          "sha256": "ced0ad7be0496d1f3ce93ccf178afdfa326531d74deeaf610504016d898b72ea"
+        }
+      ]
+    },
+    {
+      "name": "check_guard_on_exact_g_m16.sing",
+      "bytes": 8957,
+      "sha256": "7a211f4bd22f6a14a45cb324e8b81371f2561ec4b6eaf419189441245f4f8069",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_guard_on_exact_g_m16.sing",
+          "sha256": "7a211f4bd22f6a14a45cb324e8b81371f2561ec4b6eaf419189441245f4f8069"
+        }
+      ]
+    },
+    {
+      "name": "check_guard_on_exact_g_m16.solver.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_guard_on_exact_g_m16.solver.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    }
+  ],
+  "scope": "Exact Q finite-algebra units/Euclid, necessary B graph, actual original module cofactors/kernel, and exact original row unit-times-delta cancellation. Source compatibility and parameter-bound construction are separate upstream gates."
+}

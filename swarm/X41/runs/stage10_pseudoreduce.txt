@@ -1,0 +1,5 @@
+R reduce B LC degrees (0, 0, 2, 2) steps 3 remainder terms 7524 degrees (12, 3, 31, 22) A bound 48 special degree 46 seconds 0.594 rss 38204
+R reduce A LC degrees (0, 0, 1, 1) steps 5 remainder terms 7664 degrees (7, 6, 33, 21) A bound 48 special degree 46 seconds 1.522 rss 40032
+S reduce B LC degrees (0, 0, 2, 2) steps 2 remainder terms 5353 degrees (11, 3, 28, 19) A bound 44 special degree 43 seconds 2.112 rss 41144
+S reduce A LC degrees (0, 0, 1, 1) steps 4 remainder terms 5923 degrees (7, 5, 30, 20) A bound 44 special degree 43 seconds 2.954 rss 42516
+DONE 3.312

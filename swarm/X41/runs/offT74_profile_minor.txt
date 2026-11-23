@@ -1,0 +1,2 @@
+PROFILE_DETERMINANT terms 9534 degrees (16, 52, 30)
+OUTPUT {'file': 'offT74_profile_minor.json.gz', 'sha256': '429178d9b64fd16e2b178ca422741bed59e71db715c86f3e3f6649345be6d3b8', 'bytes': 873591} seconds 2.9949962550017517 rss_kb 63980

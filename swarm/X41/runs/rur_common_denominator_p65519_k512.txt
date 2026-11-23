@@ -1,0 +1,13 @@
+LLL_COMMON_DENOM 4 0 {'denominator_bits': 4862, 'fitted_numerator_max_bits': 4907, 'held_out_count': 92, 'held_out_max_numerator_bits': 8191, 'modulus_bits': 8192, 'held_out_bit_margin': 1}
+LLL_COMMON_DENOM 4 1 {'denominator_bits': 6963, 'fitted_numerator_max_bits': 6965, 'held_out_count': 92, 'held_out_max_numerator_bits': 8191, 'modulus_bits': 8192, 'held_out_bit_margin': 1}
+LLL_COMMON_DENOM 4 2 {'denominator_bits': 6965, 'fitted_numerator_max_bits': 6966, 'held_out_count': 92, 'held_out_max_numerator_bits': 8191, 'modulus_bits': 8192, 'held_out_bit_margin': 1}
+LLL_COMMON_DENOM 4 3 {'denominator_bits': 6965, 'fitted_numerator_max_bits': 6965, 'held_out_count': 92, 'held_out_max_numerator_bits': 8191, 'modulus_bits': 8192, 'held_out_bit_margin': 1}
+LLL_COMMON_DENOM 8 0 {'denominator_bits': 4937, 'fitted_numerator_max_bits': 5016, 'held_out_count': 88, 'held_out_max_numerator_bits': 8191, 'modulus_bits': 8192, 'held_out_bit_margin': 1}
+LLL_COMMON_DENOM 8 1 {'denominator_bits': 7564, 'fitted_numerator_max_bits': 7564, 'held_out_count': 88, 'held_out_max_numerator_bits': 8191, 'modulus_bits': 8192, 'held_out_bit_margin': 1}
+LLL_COMMON_DENOM 8 2 {'denominator_bits': 7562, 'fitted_numerator_max_bits': 7565, 'held_out_count': 88, 'held_out_max_numerator_bits': 8191, 'modulus_bits': 8192, 'held_out_bit_margin': 1}
+LLL_COMMON_DENOM 8 3 {'denominator_bits': 7564, 'fitted_numerator_max_bits': 7565, 'held_out_count': 88, 'held_out_max_numerator_bits': 8191, 'modulus_bits': 8192, 'held_out_bit_margin': 1}
+LLL_COMMON_DENOM 12 0 {'denominator_bits': 4987, 'fitted_numerator_max_bits': 5097, 'held_out_count': 84, 'held_out_max_numerator_bits': 8191, 'modulus_bits': 8192, 'held_out_bit_margin': 1}
+LLL_COMMON_DENOM 12 1 {'denominator_bits': 7767, 'fitted_numerator_max_bits': 7767, 'held_out_count': 84, 'held_out_max_numerator_bits': 8191, 'modulus_bits': 8192, 'held_out_bit_margin': 1}
+LLL_COMMON_DENOM 12 2 {'denominator_bits': 7761, 'fitted_numerator_max_bits': 7767, 'held_out_count': 84, 'held_out_max_numerator_bits': 8191, 'modulus_bits': 8192, 'held_out_bit_margin': 1}
+LLL_COMMON_DENOM 12 3 {'denominator_bits': 7766, 'fitted_numerator_max_bits': 7767, 'held_out_count': 84, 'held_out_max_numerator_bits': 8191, 'modulus_bits': 8192, 'held_out_bit_margin': 1}
+COMPLETE seconds 1.239 rss 69952

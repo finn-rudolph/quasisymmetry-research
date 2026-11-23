@@ -1,0 +1,2 @@
+INTERMEDIATE 140 [(1, 6, 'x'), (132, 1, 'retained'), (1, 2, 'x + (-2)')]
+[sw] 12 min since your last sync: update swarm/X41/NOTES.md, then run  swarm/sw sync X41 <TAG> "..."

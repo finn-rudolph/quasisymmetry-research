@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/home/d92/Code/mhd/swarm/X41/stage10_source_link.py", line 35, in <module>
+    assert det==c.constant(Fraction(27,5))*r**2*(r+8)**2*T*E
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "flint/types/fmpq_mpoly.pyx", line 171, in flint.types.fmpq_mpoly.fmpq_mpoly_ctx.constant
+TypeError: cannot coerce argument to fmpq
+[sw] 13 min since your last sync: update swarm/X41/NOTES.md, then run  swarm/sw sync X41 <TAG> "..."

@@ -1,0 +1,36 @@
+START bfreeprofile (0, 1) size 29 bound 816
+BAREISS 0 pivot_degree 7 rss 35828
+BAREISS 1 pivot_degree 14 rss 36948
+BAREISS 2 pivot_degree 21 rss 38772
+BAREISS 3 pivot_degree 28 rss 40052
+BAREISS 4 pivot_degree 35 rss 41332
+BAREISS 5 pivot_degree 42 rss 42772
+BAREISS 6 pivot_degree 49 rss 44052
+BAREISS 7 pivot_degree 56 rss 45492
+BAREISS 8 pivot_degree 63 rss 46932
+BAREISS 9 pivot_degree 70 rss 48212
+BAREISS 10 pivot_degree 77 rss 49492
+BAREISS 11 pivot_degree 84 rss 50932
+BAREISS 12 pivot_degree 91 rss 52212
+BAREISS 13 pivot_degree 98 rss 53332
+BAREISS 14 pivot_degree 105 rss 54772
+BAREISS 15 pivot_degree 112 rss 55892
+BAREISS 16 pivot_degree 142 rss 58932
+BAREISS 17 pivot_degree 178 rss 61972
+MONITOR 15.0 rss_kb 62536
+BAREISS 18 pivot_degree 216 rss 64692
+BAREISS 19 pivot_degree 258 rss 68052
+BAREISS 20 pivot_degree 304 rss 70292
+BAREISS 21 pivot_degree 354 rss 70452
+BAREISS 22 pivot_degree 408 rss 70612
+BAREISS 23 pivot_degree 466 rss 71092
+BAREISS 24 pivot_degree 528 rss 73492
+MONITOR 30.1 rss_kb 73848
+BAREISS 25 pivot_degree 594 rss 73812
+BAREISS 26 pivot_degree 664 rss 75732
+BAREISS 27 pivot_degree 737 rss 75732
+CHECKPOINT {'file': 'scaled_offset_resultant_bfreeprofile_z1_pair01.json.gz', 'sha256': '5ddfa78006508ccc6de7c8762033bdca174bafd7b87e628407e67f79daa77c12', 'bytes': 379830}
+COMPLETE (0, 1) degree 814 attained False seconds 31.191
+GCD_DEGREE 814
+FINAL_STATUS {"status":"completed","artifact":{"file":"scaled_offset_resultant_bfreeprofile_z1.json.gz","sha256":"d500ac3deb86504e1c3639fae498d295e844fc6153d2656849cbe39a5f3c4d23","bytes":757752},"seconds":31.428503739007283,"rss_kb":77072,"gcd_degree":814,"monitor_peak_rss_kb":77300,"monitor_seconds":31.452635488996748,"scope":"Resource interruptions are scheduling only, never mathematical results.","updated":"2026-11-22 22:30 by X41 (Codex)"}
+[sw] 13 min since your last sync: update swarm/X41/NOTES.md, then run  swarm/sw sync X41 <TAG> "..."

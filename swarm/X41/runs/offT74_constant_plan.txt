@@ -1,0 +1,4 @@
+CONSTANT_PIVOT 6 row_10
+CONSTANT_PIVOT 7 row_18
+CONSTANT_PIVOT 8 row_18_source_B1
+BFREE_LABELS ['row_10', 'row_18', 'row_18_source_B1', 'row_27', 'row_34', 'row_34_source_B1', 'row_43']

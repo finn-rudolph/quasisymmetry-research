@@ -1,0 +1,5 @@
+bfree [0, 1] gcddegree 379
+bfree [0, 2] gcddegree 294
+bfreelocal [0, 2] gcddegree 85
+bfreeprofile [0, 1] gcddegree 0
+[sw] 11 min since your last sync: update swarm/X41/NOTES.md, then run  swarm/sw sync X41 <TAG> "..."

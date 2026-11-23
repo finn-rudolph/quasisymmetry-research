@@ -1,0 +1,6 @@
+PAIR E J weights 8 6 top gcd Bdegree 0 bound 24 sharpened 24 special 24
+PAIR E R weights 8 12 top gcd Bdegree 1 bound 48 sharpened 47 special 46
+PAIR E S weights 8 11 top gcd Bdegree 1 bound 44 sharpened 43 special 43
+PAIR E L weights 8 7 top gcd Bdegree 1 bound 28 sharpened 27 special 27
+ER/ES fibre projection common degree 14
+DONE 0.305

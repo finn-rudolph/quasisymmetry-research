@@ -1,0 +1,64 @@
+START bfree (0, 1) size 27 bound 380
+BAREISS 0 pivot_degree 3 rss 37304
+BAREISS 1 pivot_degree 6 rss 37304
+BAREISS 2 pivot_degree 9 rss 37496
+BAREISS 3 pivot_degree 12 rss 37976
+BAREISS 4 pivot_degree 15 rss 38456
+BAREISS 5 pivot_degree 18 rss 38936
+BAREISS 6 pivot_degree 21 rss 39576
+BAREISS 7 pivot_degree 24 rss 40216
+BAREISS 8 pivot_degree 27 rss 40856
+BAREISS 9 pivot_degree 30 rss 41336
+BAREISS 10 pivot_degree 33 rss 41816
+BAREISS 11 pivot_degree 36 rss 42296
+BAREISS 12 pivot_degree 39 rss 42776
+BAREISS 13 pivot_degree 42 rss 43416
+BAREISS 14 pivot_degree 49 rss 44216
+BAREISS 15 pivot_degree 60 rss 45336
+BAREISS 16 pivot_degree 75 rss 46136
+BAREISS 17 pivot_degree 93 rss 47256
+BAREISS 18 pivot_degree 114 rss 48216
+BAREISS 19 pivot_degree 138 rss 49336
+BAREISS 20 pivot_degree 165 rss 49656
+BAREISS 21 pivot_degree 195 rss 49656
+BAREISS 22 pivot_degree 228 rss 49976
+BAREISS 23 pivot_degree 263 rss 50776
+BAREISS 24 pivot_degree 300 rss 50776
+BAREISS 25 pivot_degree 339 rss 50776
+CHECKPOINT {'file': 'scaled_offset_resultant_bfree_r5_pair01.json.gz', 'sha256': 'd7618a43b0b23eaad1de1592c7e57a73287a815863fa7af4fe7af628c86b113e', 'bytes': 133512}
+COMPLETE (0, 1) degree 379 attained False seconds 13.629
+MONITOR 15.0 rss_kb 52380
+START bfree (0, 2) size 29 bound 441
+BAREISS 0 pivot_degree 3 rss 51948
+BAREISS 1 pivot_degree 6 rss 51948
+BAREISS 2 pivot_degree 9 rss 51948
+BAREISS 3 pivot_degree 12 rss 51948
+BAREISS 4 pivot_degree 15 rss 51948
+BAREISS 5 pivot_degree 18 rss 51948
+BAREISS 6 pivot_degree 21 rss 51948
+BAREISS 7 pivot_degree 24 rss 51948
+BAREISS 8 pivot_degree 27 rss 51948
+BAREISS 9 pivot_degree 30 rss 51948
+BAREISS 10 pivot_degree 33 rss 51948
+BAREISS 11 pivot_degree 36 rss 51948
+BAREISS 12 pivot_degree 39 rss 51948
+BAREISS 13 pivot_degree 42 rss 51948
+BAREISS 14 pivot_degree 45 rss 51948
+BAREISS 15 pivot_degree 48 rss 51948
+BAREISS 16 pivot_degree 60 rss 52588
+BAREISS 17 pivot_degree 76 rss 53868
+BAREISS 18 pivot_degree 96 rss 55148
+BAREISS 19 pivot_degree 118 rss 56908
+BAREISS 20 pivot_degree 143 rss 57868
+BAREISS 21 pivot_degree 171 rss 58508
+BAREISS 22 pivot_degree 202 rss 58828
+MONITOR 30.0 rss_kb 59236
+BAREISS 23 pivot_degree 236 rss 59148
+BAREISS 24 pivot_degree 273 rss 60428
+BAREISS 25 pivot_degree 311 rss 60428
+BAREISS 26 pivot_degree 351 rss 60588
+BAREISS 27 pivot_degree 393 rss 60588
+CHECKPOINT {'file': 'scaled_offset_resultant_bfree_r5_pair02.json.gz', 'sha256': 'b611a90420e0c5480ae53bcf8cafe613a83afb52b81c33247d37de557f324635', 'bytes': 177658}
+COMPLETE (0, 2) degree 436 attained False seconds 33.444
+GCD_DEGREE 294
+FINAL_STATUS {"status":"completed","artifact":{"file":"scaled_offset_resultant_bfree_r5.json.gz","sha256":"0663dcc72f67a5177d080551c1285c6e20ed54c7a839a222ec2852c9f7c3690e","bytes":395290},"seconds":33.67964366200613,"rss_kb":61976,"gcd_degree":294,"monitor_peak_rss_kb":61896,"monitor_seconds":33.70886504399823,"scope":"Resource interruptions are scheduling only, never mathematical results.","updated":"2026-11-22 22:26 by X41 (Codex)"}
