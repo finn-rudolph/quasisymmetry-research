@@ -37,7 +37,8 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
     manifests and parts) and the log of job 30126901 (cluster checkout `swarm/X41/runs/`, out/X41/X41-rurnewton.txt);
     (b) job 30126901 may fail at k1024 on Python's 4300-digit limit: check its log; if it failed, submit the recovery
     wrapper `bash swarm/X41/cluster/run_rur_lift_safe.sh` (same resources: 1 core, 16G, 12 h); (c) new request
-    `X41/sigma11_module_Q` (1 core, 16G, 48 h; commands in `swarm/X41/cluster/README.md`): submit.
+    `X41/sigma11_module_Q` (1 core, 16G, 48 h; commands in `swarm/X41/cluster/README.md`)): submit; (d) `X41/sigma11_norm9_exact`
+    (ASK after the hand-over note; its README section): submit.
   - X41's jobs (SUB rows in `rounds/R10/JOBS.md`): 30118761-30118777 (16 jobs; candidate and regular plane mod p
     answered 20:04, OUT rows; the rest run), 30124347-8 (affine modular), 30126901 (RUR Newton), 30128791 (T-branch).
     Their outputs sit in the cluster checkout's `swarm/X41/runs/` and `swarm/X41/cluster/out/`.
