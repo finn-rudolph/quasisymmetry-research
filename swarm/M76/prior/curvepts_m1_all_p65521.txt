@@ -1,0 +1,9 @@
+# prior-art checker of M76, 2026-11-23: contents.py 1 1,2,3,4,15,16,17,18 (16 eliminations, 36 s), merged with M75's eight; curve_points.py 1 65521 2 1 <merged cache> (24 eliminations), 12 s; 5 F_p-points, Prop. 1 holds at all 5
+slice r0 = 8807: per factor of elimination 1 (sqf deg of the z-projection, F_p-factor degrees): [(1, [1]), (1, [1]), (1, [1]), (1, [1]), (1, [1]), (1, [1]), (54, [1, 1, 2, 3, 11, 16, 20])]
+   F_p-point b = (8807, 3896, 54732): rank N 24, rank N_hi 21, e_U1, e_U2, e_U3 in the row space: {1: True, 2: True, 3: True}
+   F_p-point b = (8807, 53400, 22690): rank N 24, rank N_hi 21, e_U1, e_U2, e_U3 in the row space: {1: True, 2: True, 3: True}
+   F_p-point b = (8807, 8095, 51115): rank N 24, rank N_hi 21, e_U1, e_U2, e_U3 in the row space: {1: True, 2: True, 3: True}
+slice r0 = 37305: per factor of elimination 1 (sqf deg of the z-projection, F_p-factor degrees): [(1, [1]), (1, [1]), (1, [1]), (1, [1]), (1, [1]), (1, [1]), (54, [1, 6, 47])]
+   F_p-point b = (37305, 38795, 48108): rank N 24, rank N_hi 21, e_U1, e_U2, e_U3 in the row space: {1: True, 2: True, 3: True}
+   F_p-point b = (37305, 973, 19299): rank N 24, rank N_hi 21, e_U1, e_U2, e_U3 in the row space: {1: True, 2: True, 3: True}
+m=1 p=65521: 2 slices in 12s

@@ -1,0 +1,6 @@
+# prior-art checker of M76, 2026-11-23: (ulimit -v 2500000; timeout 900 taskset -c 4-7 .venv/bin/python -B swarm/M76/prior/linelim.py hzero 101,102) with the version before the order de-duplication (on h0 = 0 the two U-orders coincide, so each elimination ran twice); STOPPED by the 900 s timeout during the mod-p candidate analysis for u_m = ni2 (unfinished; nothing about the exceptional set on h0 = 0)
+line hzero {'h0': '0*tau', 'g0': '1*tau'}, stage <= 11: 46 distinct rows, 28 monomial columns (26 higher), u = ['ni2', 's1v']
+  m=ni2 perm=s1v,ni2, seed=101: last row e_u: True; 40 content factors: 0 A2-free (tau-degrees []), 40 A2-dependent (max tau-deg 32, max A2-deg 16, max terms 186); 17.2s
+  m=ni2 perm=s1v,ni2, seed=102: last row e_u: True; 40 content factors: 2 A2-free (tau-degrees [2, 2]), 38 A2-dependent (max tau-deg 27, max A2-deg 16, max terms 155); 215.9s
+  m=ni2 perm=s1v,ni2, seed=101: last row e_u: True; 40 content factors: 0 A2-free (tau-degrees []), 40 A2-dependent (max tau-deg 32, max A2-deg 16, max terms 186); 17.2s
+  m=ni2 perm=s1v,ni2, seed=102: last row e_u: True; 40 content factors: 2 A2-free (tau-degrees [2, 2]), 38 A2-dependent (max tau-deg 27, max A2-deg 16, max terms 155); 215.8s

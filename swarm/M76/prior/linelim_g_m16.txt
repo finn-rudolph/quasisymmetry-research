@@ -1,0 +1,130 @@
+# prior-art checker of M76, 2026-11-23: (ulimit -v 2500000; taskset -c 4-7 .venv/bin/python -B swarm/M76/prior/linelim.py g_m16 0,11,12,13); 28 s
+line g_m16 {'h0': '1*tau', 'g0': '-16*tau'}, stage <= 11: 49 distinct rows, 29 monomial columns (26 higher), u = ['nr2', 'nr3', 's1v']
+  m=nr2 perm=nr3,s1v,nr2, seed=0: last row e_u: True; 14 content factors: 2 A2-free (tau-degrees [2, 2]), 12 A2-dependent (max tau-deg 41, max A2-deg 10, max terms 143); 0.2s
+  m=nr2 perm=nr3,s1v,nr2, seed=11: last row e_u: True; 24 content factors: 9 A2-free (tau-degrees [2, 2, 2, 2, 2, 2, 2, 4, 4]), 15 A2-dependent (max tau-deg 41, max A2-deg 10, max terms 143); 0.3s
+  m=nr2 perm=nr3,s1v,nr2, seed=12: last row e_u: True; 19 content factors: 8 A2-free (tau-degrees [2, 2, 2, 2, 2, 2, 2, 2]), 11 A2-dependent (max tau-deg 45, max A2-deg 11, max terms 173); 0.2s
+  m=nr2 perm=nr3,s1v,nr2, seed=13: last row e_u: True; 26 content factors: 9 A2-free (tau-degrees [2, 2, 2, 2, 2, 2, 2, 4, 4]), 17 A2-dependent (max tau-deg 42, max A2-deg 10, max terms 152); 0.3s
+  m=nr2 perm=s1v,nr3,nr2, seed=0: last row e_u: True; 14 content factors: 2 A2-free (tau-degrees [2, 2]), 12 A2-dependent (max tau-deg 41, max A2-deg 10, max terms 143); 0.2s
+  m=nr2 perm=s1v,nr3,nr2, seed=11: last row e_u: True; 24 content factors: 9 A2-free (tau-degrees [2, 2, 2, 2, 2, 2, 2, 4, 4]), 15 A2-dependent (max tau-deg 41, max A2-deg 10, max terms 143); 0.3s
+  m=nr2 perm=s1v,nr3,nr2, seed=12: last row e_u: True; 19 content factors: 8 A2-free (tau-degrees [2, 2, 2, 2, 2, 2, 2, 2]), 11 A2-dependent (max tau-deg 45, max A2-deg 11, max terms 173); 0.3s
+  m=nr2 perm=s1v,nr3,nr2, seed=13: last row e_u: True; 26 content factors: 9 A2-free (tau-degrees [2, 2, 2, 2, 2, 2, 2, 4, 4]), 17 A2-dependent (max tau-deg 42, max A2-deg 10, max terms 152); 0.3s
+  ==> m=nr2: common A2-free factors: []; no common A2-dependent factor: True; candidate exceptional tau mod 65521 (union over phi of gcd_k prod Res_A2(phi, psi), squarefree, tau removed; 7.6s): degree 3322, F_p-factor degrees [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 6, 6, 6, 7, 7, 8, 8, 8, 8, 8, 9, 9, 10, 10, 10, 10, 10, 10, 10, 16, 16, 19, 19, 21, 21, 23, 23, 24, 24, 26, 26, 28, 34, 36, 36, 38, 38, 38, 40, 52, 52, 59, 59, 62, 66, 70, 73, 73, 96, 97, 97, 98, 102, 108, 118, 118, 122, 124, 124, 140, 140, 150, 160, 180]
+     F_p-point (tau, A2) = (51620, 10429) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (43324, 5229) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (33726, 24361) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (31795, 41160) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (22197, 60292) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (13901, 55092) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (37334, 58833) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (37334, 27036) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (35315, 49200) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (30206, 16321) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (28187, 38485) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (28187, 6688) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (53348, 41991) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (12173, 23530) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (54086, 62811) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (54086, 59337) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (54086, 56010) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (54086, 46699) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (54086, 35337) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (54086, 35130) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (54086, 24769) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (54086, 7230) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (54086, 3445) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (11435, 62076) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (11435, 58291) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (11435, 40752) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (11435, 30391) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (11435, 30184) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (11435, 18822) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (11435, 9511) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (11435, 6184) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (11435, 2710) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+  ==> m=nr2: 20 F_p-rational tau0 in the candidate set, 32 F_p-points common to all eliminations, Prop. 1 fails at 0 of them
+  m=nr3 perm=nr2,s1v,nr3, seed=0: last row e_u: True; 14 content factors: 2 A2-free (tau-degrees [2, 2]), 12 A2-dependent (max tau-deg 41, max A2-deg 10, max terms 143); 0.2s
+  m=nr3 perm=nr2,s1v,nr3, seed=11: last row e_u: True; 24 content factors: 9 A2-free (tau-degrees [2, 2, 2, 2, 2, 2, 2, 4, 4]), 15 A2-dependent (max tau-deg 41, max A2-deg 10, max terms 143); 0.4s
+  m=nr3 perm=nr2,s1v,nr3, seed=12: last row e_u: True; 19 content factors: 8 A2-free (tau-degrees [2, 2, 2, 2, 2, 2, 2, 2]), 11 A2-dependent (max tau-deg 45, max A2-deg 11, max terms 173); 0.3s
+  m=nr3 perm=nr2,s1v,nr3, seed=13: last row e_u: True; 26 content factors: 9 A2-free (tau-degrees [2, 2, 2, 2, 2, 2, 2, 4, 4]), 17 A2-dependent (max tau-deg 42, max A2-deg 10, max terms 152); 0.3s
+  m=nr3 perm=s1v,nr2,nr3, seed=0: last row e_u: True; 14 content factors: 2 A2-free (tau-degrees [2, 2]), 12 A2-dependent (max tau-deg 41, max A2-deg 10, max terms 143); 0.2s
+  m=nr3 perm=s1v,nr2,nr3, seed=11: last row e_u: True; 24 content factors: 9 A2-free (tau-degrees [2, 2, 2, 2, 2, 2, 2, 4, 4]), 15 A2-dependent (max tau-deg 41, max A2-deg 10, max terms 143); 0.3s
+  m=nr3 perm=s1v,nr2,nr3, seed=12: last row e_u: True; 19 content factors: 8 A2-free (tau-degrees [2, 2, 2, 2, 2, 2, 2, 2]), 11 A2-dependent (max tau-deg 45, max A2-deg 11, max terms 173); 0.3s
+  m=nr3 perm=s1v,nr2,nr3, seed=13: last row e_u: True; 26 content factors: 9 A2-free (tau-degrees [2, 2, 2, 2, 2, 2, 2, 4, 4]), 17 A2-dependent (max tau-deg 42, max A2-deg 10, max terms 152); 0.3s
+  ==> m=nr3: common A2-free factors: []; no common A2-dependent factor: True; candidate exceptional tau mod 65521 (union over phi of gcd_k prod Res_A2(phi, psi), squarefree, tau removed; 6.8s): degree 3322, F_p-factor degrees [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 6, 6, 6, 7, 7, 8, 8, 8, 8, 8, 9, 9, 10, 10, 10, 10, 10, 10, 10, 16, 16, 19, 19, 21, 21, 23, 23, 24, 24, 26, 26, 28, 34, 36, 36, 38, 38, 38, 40, 52, 52, 59, 59, 62, 66, 70, 73, 73, 96, 97, 97, 98, 102, 108, 118, 118, 122, 124, 124, 140, 140, 150, 160, 180]
+     F_p-point (tau, A2) = (51620, 10429) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (43324, 5229) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (33726, 24361) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (31795, 41160) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (22197, 60292) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (13901, 55092) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (37334, 58833) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (37334, 27036) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (35315, 49200) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (30206, 16321) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (28187, 38485) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (28187, 6688) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (53348, 41991) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (12173, 23530) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (54086, 62811) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (54086, 59337) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (54086, 56010) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (54086, 46699) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (54086, 35337) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (54086, 35130) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (54086, 24769) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (54086, 7230) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (54086, 3445) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (11435, 62076) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (11435, 58291) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (11435, 40752) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (11435, 30391) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (11435, 30184) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (11435, 18822) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (11435, 9511) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (11435, 6184) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (11435, 2710) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+  ==> m=nr3: 20 F_p-rational tau0 in the candidate set, 32 F_p-points common to all eliminations, Prop. 1 fails at 0 of them
+  m=s1v perm=nr2,nr3,s1v, seed=0: last row e_u: True; 14 content factors: 2 A2-free (tau-degrees [2, 2]), 12 A2-dependent (max tau-deg 41, max A2-deg 10, max terms 143); 0.2s
+  m=s1v perm=nr2,nr3,s1v, seed=11: last row e_u: True; 24 content factors: 9 A2-free (tau-degrees [2, 2, 2, 2, 2, 2, 2, 4, 4]), 15 A2-dependent (max tau-deg 41, max A2-deg 10, max terms 143); 0.4s
+  m=s1v perm=nr2,nr3,s1v, seed=12: last row e_u: True; 19 content factors: 8 A2-free (tau-degrees [2, 2, 2, 2, 2, 2, 2, 2]), 11 A2-dependent (max tau-deg 45, max A2-deg 11, max terms 173); 0.3s
+  m=s1v perm=nr2,nr3,s1v, seed=13: last row e_u: True; 26 content factors: 9 A2-free (tau-degrees [2, 2, 2, 2, 2, 2, 2, 4, 4]), 17 A2-dependent (max tau-deg 42, max A2-deg 10, max terms 152); 0.3s
+  m=s1v perm=nr3,nr2,s1v, seed=0: last row e_u: True; 14 content factors: 2 A2-free (tau-degrees [2, 2]), 12 A2-dependent (max tau-deg 41, max A2-deg 10, max terms 143); 0.2s
+  m=s1v perm=nr3,nr2,s1v, seed=11: last row e_u: True; 24 content factors: 9 A2-free (tau-degrees [2, 2, 2, 2, 2, 2, 2, 4, 4]), 15 A2-dependent (max tau-deg 41, max A2-deg 10, max terms 143); 0.3s
+  m=s1v perm=nr3,nr2,s1v, seed=12: last row e_u: True; 19 content factors: 8 A2-free (tau-degrees [2, 2, 2, 2, 2, 2, 2, 2]), 11 A2-dependent (max tau-deg 45, max A2-deg 11, max terms 173); 0.2s
+  m=s1v perm=nr3,nr2,s1v, seed=13: last row e_u: True; 26 content factors: 9 A2-free (tau-degrees [2, 2, 2, 2, 2, 2, 2, 4, 4]), 17 A2-dependent (max tau-deg 42, max A2-deg 10, max terms 152); 0.3s
+  ==> m=s1v: common A2-free factors: []; no common A2-dependent factor: True; candidate exceptional tau mod 65521 (union over phi of gcd_k prod Res_A2(phi, psi), squarefree, tau removed; 6.8s): degree 3322, F_p-factor degrees [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 6, 6, 6, 7, 7, 8, 8, 8, 8, 8, 9, 9, 10, 10, 10, 10, 10, 10, 10, 16, 16, 19, 19, 21, 21, 23, 23, 24, 24, 26, 26, 28, 34, 36, 36, 38, 38, 38, 40, 52, 52, 59, 59, 62, 66, 70, 73, 73, 96, 97, 97, 98, 102, 108, 118, 118, 122, 124, 124, 140, 140, 150, 160, 180]
+     F_p-point (tau, A2) = (51620, 10429) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (43324, 5229) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (33726, 24361) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (31795, 41160) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (22197, 60292) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (13901, 55092) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (37334, 58833) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (37334, 27036) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (35315, 49200) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (30206, 16321) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (28187, 38485) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (28187, 6688) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (53348, 41991) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (12173, 23530) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (54086, 62811) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (54086, 59337) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (54086, 56010) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (54086, 46699) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (54086, 35337) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (54086, 35130) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (54086, 24769) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (54086, 7230) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (54086, 3445) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (11435, 62076) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (11435, 58291) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (11435, 40752) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (11435, 30391) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (11435, 30184) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (11435, 18822) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (11435, 9511) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (11435, 6184) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+     F_p-point (tau, A2) = (11435, 2710) common to all eliminations: rank N 24, rank N_hi 21, e_u in the row space: [True, True, True]
+  ==> m=s1v: 20 F_p-rational tau0 in the candidate set, 32 F_p-points common to all eliminations, Prop. 1 fails at 0 of them
+line g_m16: all last rows e_u: True; total 28.8s
+SUMMARY {"nr2": {"common_free": [], "nocommon": true, "exc_sqf_degree_modp": 3322, "exc_factor_degrees_modp": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 6, 6, 6, 7, 7, 8, 8, 8, 8, 8, 9, 9, 10, 10, 10, 10, 10, 10, 10, 16, 16, 19, 19, 21, 21, 23, 23, 24, 24, 26, 26, 28, 34, 36, 36, 38, 38, 38, 40, 52, 52, 59, 59, 62, 66, 70, 73, 73, 96, 97, 97, 98, 102, 108, 118, 118, 122, 124, 124, 140, 140, 150, 160, 180]}, "nr3": {"common_free": [], "nocommon": true, "exc_sqf_degree_modp": 3322, "exc_factor_degrees_modp": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 6, 6, 6, 7, 7, 8, 8, 8, 8, 8, 9, 9, 10, 10, 10, 10, 10, 10, 10, 16, 16, 19, 19, 21, 21, 23, 23, 24, 24, 26, 26, 28, 34, 36, 36, 38, 38, 38, 40, 52, 52, 59, 59, 62, 66, 70, 73, 73, 96, 97, 97, 98, 102, 108, 118, 118, 122, 124, 124, 140, 140, 150, 160, 180]}, "s1v": {"common_free": [], "nocommon": true, "exc_sqf_degree_modp": 3322, "exc_factor_degrees_modp": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 6, 6, 6, 7, 7, 8, 8, 8, 8, 8, 9, 9, 10, 10, 10, 10, 10, 10, 10, 16, 16, 19, 19, 21, 21, 23, 23, 24, 24, 26, 26, 28, 34, 36, 36, 38, 38, 38, 40, 52, 52, 59, 59, 62, 66, 70, 73, 73, 96, 97, 97, 98, 102, 108, 118, 118, 122, 124, 124, 140, 140, 150, 160, 180]}}

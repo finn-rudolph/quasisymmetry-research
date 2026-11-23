@@ -1,0 +1,31 @@
+# prior-art checker of M76, 2026-11-23: curve_slice.py 1 65521 1 (one random plane; crude bound: z-projection gcds with multiplicity, superseded by curve_points.py)
+m=1: 8 eliminations in 0s; factors per elimination (cylinders removed): [25, 29, 33, 27, 25, 29, 33, 27]
+   ('321', 11): (total deg, deg_A2, terms): [(1, 0, 2), (1, 0, 2), (1, 0, 2), (1, 0, 2), (1, 0, 2), (1, 0, 3), (1, 0, 3), (1, 0, 3), (2, 0, 3), (2, 0, 4), (2, 0, 5), (2, 1, 6), (3, 0, 7), (10, 2, 117), (23, 8, 942), (29, 9, 1799), (29, 9, 1799), (30, 9, 1910), (31, 9, 1964), (33, 9, 2296), (33, 9, 2296), (40, 10, 3627), (40, 10, 3627), (41, 10, 3779), (41, 10, 3779)]
+   ('321', 12): (total deg, deg_A2, terms): [(1, 0, 2), (1, 0, 2), (1, 0, 2), (1, 0, 3), (1, 0, 3), (1, 0, 3), (1, 0, 3), (2, 0, 4), (2, 1, 5), (2, 1, 5), (2, 1, 6), (3, 0, 4), (3, 0, 4), (3, 0, 7), (4, 0, 9), (4, 1, 17), (5, 1, 22), (7, 1, 22), (15, 3, 302), (29, 9, 1799), (29, 9, 1799), (32, 10, 2273), (32, 10, 2273), (32, 10, 2340), (32, 10, 2458), (32, 10, 2458), (39, 11, 3902), (40, 11, 4075), (40, 11, 4075)]
+restricted to the plane A2 = 8806 r + 37304 z + 55538 mod 65521 in 1s
+   phi of ('321', 11) (deg 1, A2-deg 0): deg gcd_s R_s = 204
+   phi of ('321', 11) (deg 1, A2-deg 0): deg gcd_s R_s = 1
+   phi of ('321', 11) (deg 1, A2-deg 0): deg gcd_s R_s = 0
+   phi of ('321', 11) (deg 3, A2-deg 0): deg gcd_s R_s = 4
+   phi of ('321', 11) (deg 1, A2-deg 0): deg gcd_s R_s = 1
+   phi of ('321', 11) (deg 1, A2-deg 0): deg gcd_s R_s = 0
+   phi of ('321', 11) (deg 2, A2-deg 0): deg gcd_s R_s = 1
+   phi of ('321', 11) (deg 2, A2-deg 0): deg gcd_s R_s = 4
+   phi of ('321', 11) (deg 1, A2-deg 0): deg gcd_s R_s = 419
+   phi of ('321', 11) (deg 2, A2-deg 0): deg gcd_s R_s = 0
+   phi of ('321', 11) (deg 1, A2-deg 0): deg gcd_s R_s = 204
+   phi of ('321', 11) (deg 1, A2-deg 0): deg gcd_s R_s = 419
+   phi of ('321', 11) (deg 2, A2-deg 1): deg gcd_s R_s = 1
+   phi of ('321', 11) (deg 10, A2-deg 2): deg gcd_s R_s = 0
+   phi of ('321', 11) (deg 31, A2-deg 9): deg gcd_s R_s = 60
+   phi of ('321', 11) (deg 29, A2-deg 9): deg gcd_s R_s = 60
+   phi of ('321', 11) (deg 40, A2-deg 10): deg gcd_s R_s = 63
+   phi of ('321', 11) (deg 33, A2-deg 9): deg gcd_s R_s = 61
+   phi of ('321', 11) (deg 23, A2-deg 8): deg gcd_s R_s = 212
+   phi of ('321', 11) (deg 41, A2-deg 10): deg gcd_s R_s = 63
+   phi of ('321', 11) (deg 30, A2-deg 9): deg gcd_s R_s = 60
+   phi of ('321', 11) (deg 33, A2-deg 9): deg gcd_s R_s = 61
+   phi of ('321', 11) (deg 29, A2-deg 9): deg gcd_s R_s = 60
+   phi of ('321', 11) (deg 40, A2-deg 10): deg gcd_s R_s = 63
+   phi of ('321', 11) (deg 41, A2-deg 10): deg gcd_s R_s = 63
+m=1 p=65521 plane seed 1: upper bound for the degree of the 1-dim part of X_m outside the cylinders: 2084 (50s)

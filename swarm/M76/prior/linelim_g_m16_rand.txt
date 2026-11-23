@@ -1,0 +1,15 @@
+# prior-art checker of M76, 2026-11-23: (ulimit -v 2500000; timeout 600 taskset -c 4-7 .venv/bin/python -B swarm/M76/prior/linelim.py g_m16 101,102,103,104); STOPPED by the 600 s timeout during u_m = nr3 (unfinished for nr3, s1v)
+line g_m16 {'h0': '1*tau', 'g0': '-16*tau'}, stage <= 11: 49 distinct rows, 29 monomial columns (26 higher), u = ['nr2', 'nr3', 's1v']
+  m=nr2 perm=nr3,s1v,nr2, seed=101: last row e_u: True; 40 content factors: 4 A2-free (tau-degrees [2, 2, 2, 2]), 36 A2-dependent (max tau-deg 60, max A2-deg 15, max terms 294); 23.7s
+  m=nr2 perm=nr3,s1v,nr2, seed=102: last row e_u: True; 38 content factors: 6 A2-free (tau-degrees [2, 2, 4, 4, 4, 6]), 32 A2-dependent (max tau-deg 63, max A2-deg 16, max terms 318); 24.1s
+  m=nr2 perm=nr3,s1v,nr2, seed=103: last row e_u: True; 45 content factors: 4 A2-free (tau-degrees [2, 2, 2, 2]), 41 A2-dependent (max tau-deg 74, max A2-deg 19, max terms 432); 69.3s
+  m=nr2 perm=nr3,s1v,nr2, seed=104: last row e_u: True; 39 content factors: 3 A2-free (tau-degrees [2, 2, 4]), 36 A2-dependent (max tau-deg 44, max A2-deg 10, max terms 163); 45.9s
+  m=nr2 perm=s1v,nr3,nr2, seed=101: last row e_u: True; 40 content factors: 4 A2-free (tau-degrees [2, 2, 2, 2]), 36 A2-dependent (max tau-deg 60, max A2-deg 15, max terms 294); 24.1s
+  m=nr2 perm=s1v,nr3,nr2, seed=102: last row e_u: True; 38 content factors: 6 A2-free (tau-degrees [2, 2, 4, 4, 4, 6]), 32 A2-dependent (max tau-deg 63, max A2-deg 16, max terms 318); 24.4s
+  m=nr2 perm=s1v,nr3,nr2, seed=103: last row e_u: True; 45 content factors: 4 A2-free (tau-degrees [2, 2, 2, 2]), 41 A2-dependent (max tau-deg 74, max A2-deg 19, max terms 432); 69.7s
+  m=nr2 perm=s1v,nr3,nr2, seed=104: last row e_u: True; 39 content factors: 3 A2-free (tau-degrees [2, 2, 4]), 36 A2-dependent (max tau-deg 44, max A2-deg 10, max terms 163); 45.9s
+  ==> m=nr2: common A2-free factors: []; no common A2-dependent factor: True; candidate exceptional tau mod 65521 (union over phi of gcd_k prod Res_A2(phi, psi), squarefree, tau removed; 137.0s): degree 8, F_p-factor degrees [1, 1, 1, 1, 1, 1, 2]
+  ==> m=nr2: 6 F_p-rational tau0 in the candidate set, 0 F_p-points common to all eliminations, Prop. 1 fails at 0 of them
+  m=nr3 perm=nr2,s1v,nr3, seed=101: last row e_u: True; 40 content factors: 4 A2-free (tau-degrees [2, 2, 2, 2]), 36 A2-dependent (max tau-deg 60, max A2-deg 15, max terms 294); 24.5s
+  m=nr3 perm=nr2,s1v,nr3, seed=102: last row e_u: True; 38 content factors: 6 A2-free (tau-degrees [2, 2, 4, 4, 4, 6]), 32 A2-dependent (max tau-deg 63, max A2-deg 16, max terms 318); 25.0s
+  m=nr3 perm=nr2,s1v,nr3, seed=103: last row e_u: True; 45 content factors: 4 A2-free (tau-degrees [2, 2, 2, 2]), 41 A2-dependent (max tau-deg 74, max A2-deg 19, max terms 432); 70.4s
