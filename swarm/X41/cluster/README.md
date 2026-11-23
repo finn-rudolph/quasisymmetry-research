@@ -1,6 +1,46 @@
-Last updated 2026-11-22 23:54 by X41 (Codex)
+Last updated 2026-11-22 23:55 by X41 (Codex)
 
 # Proposed X41 parameter jobs (not registered here)
+
+## stage10_Qc_full_source
+
+Priority high for completing exceptional stage10 fibres. Two separate jobs,
+one core,16GB,48hours each. No new local solver is launched by this request.
+Run from the repository root:
+
+    MALLOC_ARENA_MAX=2 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -B swarm/X41/stage10_Qc_generic.py --case RS --seconds 172000 --tag stage10_Qc_RS_Q_cluster --replay > swarm/X41/runs/stage10_Qc_RS_Q_cluster.txt 2>&1
+
+    MALLOC_ARENA_MAX=2 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -B swarm/X41/stage10_Qc_generic.py --case JL --seconds 172000 --tag stage10_Qc_JL_Q_cluster --replay > swarm/X41/runs/stage10_Qc_JL_Q_cluster.txt 2>&1
+
+These exact Q(r) systems retain ALL17 original normalized stage10 source
+rows, the remaining degree19 parameter curve Qc(r,z), and respectively the
+necessary background equations R=S=0 or J=L0=L1=L9=0. The substitution
+A=-Tconstant/(16q), q=2r-3z+6, is accompanied by an explicit inverse of q*z.
+No candidate low-normal equations are imposed. Six unknowns are U,V,W,B,z,
+and invqz. The RS input has21 rows/30441 terms; JL has23 rows/28345 terms.
+`check_stage10_Qc_inputs.py` independently checks every original-row and
+background substitution in Singular, without computing a Groebner basis.
+Its manifest is `runs/check_stage10_Qc_inputs.json`.
+
+The closed degree19 fibre at r=6,p=65521 has rank-one normal equations,
+leaving TWO offsets. Its full affine ideal is unit, but the original-degree
+projective equations still have an infinity point. Thus that modular affine
+result is NOT a Q proof; these jobs address precisely this unresolved case.
+
+The existing certificate engine saves the complete basis, forward and reverse
+source matrices, all S-pair checks, every coefficient denominator, an injected
+fault rejection, and a fresh-process replay. A unit answer is further cleared
+to an exact polynomial identity D(r)=sum C_i I_i. Return each final manifest
+and ALL named shards, not just the stdout or solver basis. Files are packed
+below2MB. A checked unit identity excludes any component dominating r on the
+corresponding Qc case; roots of D and possible vertical Qc components remain
+explicit exceptional fibres to analyze. The q=0 cubic and original parameter
+guards are separate, retained cases.
+
+A nonunit basis should be returned with its dimension, degree, and exact
+certificate: it may reveal a new exceptional family or a residual candidate
+component requiring a nonzero-offset chart. Resource interruption is not a
+geometric conclusion; preserve checkpoints and request continuation.
 
 The user has authorized sustained work and cluster requests for the all-parameter
 question. These are normalized FIRST-ORDER resonance systems, not CORE10's full

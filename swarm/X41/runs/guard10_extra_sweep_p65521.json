@@ -1,0 +1,263 @@
+{
+  "updated": "2026-11-22 23:55 by X41 (Codex)",
+  "prime": 65521,
+  "results": [
+    {
+      "updated": "2026-11-22 23:54 by X41 (Codex)",
+      "source": "runs/guard10_extra_g_m16_e0_p65521.ms",
+      "source_sha256": "90c3831012f172d2075f8d0cbad769a66ef64c238ff1ebab8edaac9aead36af3",
+      "command": [
+        "msolve",
+        "-f",
+        "/home/d92/Code/mhd/swarm/X41/runs/guard10_extra_g_m16_e0_p65521.ms",
+        "-o",
+        "/home/d92/Code/mhd/swarm/X41/runs/guard10_extra_g_m16_e0_p65521.basis.txt",
+        "-t",
+        "1",
+        "-g",
+        "2",
+        "-m",
+        "64",
+        "-l",
+        "2"
+      ],
+      "completed": true,
+      "solver_status": "unit",
+      "reason": "",
+      "seconds": 1.949862892011879,
+      "returncode": 0,
+      "scope_monitor": {
+        "interrupted": false,
+        "peak_total_rss_kb": 59796
+      },
+      "vdim": 0,
+      "basis_size": 1,
+      "evidence": "CLAIM; a resource interruption has no mathematical implication."
+    },
+    {
+      "updated": "2026-11-22 23:54 by X41 (Codex)",
+      "source": "runs/guard10_extra_g_m16_e1_p65521.ms",
+      "source_sha256": "c915a3d7ba811797a311dc93e24c02de29735be497a24f3bdb7e62ca908ae44f",
+      "command": [
+        "msolve",
+        "-f",
+        "/home/d92/Code/mhd/swarm/X41/runs/guard10_extra_g_m16_e1_p65521.ms",
+        "-o",
+        "/home/d92/Code/mhd/swarm/X41/runs/guard10_extra_g_m16_e1_p65521.basis.txt",
+        "-t",
+        "1",
+        "-g",
+        "2",
+        "-m",
+        "64",
+        "-l",
+        "2"
+      ],
+      "completed": true,
+      "solver_status": "unit",
+      "reason": "",
+      "seconds": 1.5199187499965774,
+      "returncode": 0,
+      "scope_monitor": {
+        "interrupted": false,
+        "peak_total_rss_kb": 57380
+      },
+      "vdim": 0,
+      "basis_size": 1,
+      "evidence": "CLAIM; a resource interruption has no mathematical implication."
+    },
+    {
+      "updated": "2026-11-22 23:54 by X41 (Codex)",
+      "source": "runs/guard10_extra_g_m16_e2_p65521.ms",
+      "source_sha256": "92ded639a83bbe303e6bdd66ee0b496a780cc43815f58b43d18752ae8f308a14",
+      "command": [
+        "msolve",
+        "-f",
+        "/home/d92/Code/mhd/swarm/X41/runs/guard10_extra_g_m16_e2_p65521.ms",
+        "-o",
+        "/home/d92/Code/mhd/swarm/X41/runs/guard10_extra_g_m16_e2_p65521.basis.txt",
+        "-t",
+        "1",
+        "-g",
+        "2",
+        "-m",
+        "64",
+        "-l",
+        "2"
+      ],
+      "completed": true,
+      "solver_status": "unit",
+      "reason": "",
+      "seconds": 0.2855359349923674,
+      "returncode": 0,
+      "scope_monitor": {
+        "interrupted": false,
+        "peak_total_rss_kb": 53416
+      },
+      "vdim": 0,
+      "basis_size": 1,
+      "evidence": "CLAIM; a resource interruption has no mathematical implication."
+    },
+    {
+      "updated": "2026-11-22 23:54 by X41 (Codex)",
+      "source": "runs/guard10_extra_g_m8_e0_p65521.ms",
+      "source_sha256": "916c4b7d11e31dbd9a02dd6b39c6d5aeae3c671be4c107b97b8940f02a4bdf96",
+      "command": [
+        "msolve",
+        "-f",
+        "/home/d92/Code/mhd/swarm/X41/runs/guard10_extra_g_m8_e0_p65521.ms",
+        "-o",
+        "/home/d92/Code/mhd/swarm/X41/runs/guard10_extra_g_m8_e0_p65521.basis.txt",
+        "-t",
+        "1",
+        "-g",
+        "2",
+        "-m",
+        "64",
+        "-l",
+        "2"
+      ],
+      "completed": true,
+      "solver_status": "unit",
+      "reason": "",
+      "seconds": 1.5111203620035667,
+      "returncode": 0,
+      "scope_monitor": {
+        "interrupted": false,
+        "peak_total_rss_kb": 59068
+      },
+      "vdim": 0,
+      "basis_size": 1,
+      "evidence": "CLAIM; a resource interruption has no mathematical implication."
+    },
+    {
+      "updated": "2026-11-22 23:54 by X41 (Codex)",
+      "source": "runs/guard10_extra_g_m8_e1_p65521.ms",
+      "source_sha256": "88b26f5c72a6ffc13e832ff9312563542ceb0c5ce5f4490c2b19fa56fbf2f582",
+      "command": [
+        "msolve",
+        "-f",
+        "/home/d92/Code/mhd/swarm/X41/runs/guard10_extra_g_m8_e1_p65521.ms",
+        "-o",
+        "/home/d92/Code/mhd/swarm/X41/runs/guard10_extra_g_m8_e1_p65521.basis.txt",
+        "-t",
+        "1",
+        "-g",
+        "2",
+        "-m",
+        "64",
+        "-l",
+        "2"
+      ],
+      "completed": true,
+      "solver_status": "unit",
+      "reason": "",
+      "seconds": 1.8284426660102326,
+      "returncode": 0,
+      "scope_monitor": {
+        "interrupted": false,
+        "peak_total_rss_kb": 59688
+      },
+      "vdim": 0,
+      "basis_size": 1,
+      "evidence": "CLAIM; a resource interruption has no mathematical implication."
+    },
+    {
+      "updated": "2026-11-22 23:54 by X41 (Codex)",
+      "source": "runs/guard10_extra_g_m8_e2_p65521.ms",
+      "source_sha256": "5239dd05228a5b9e27b29ca2ccb3257bf0bf77cd9570b0181e74d6203da3b275",
+      "command": [
+        "msolve",
+        "-f",
+        "/home/d92/Code/mhd/swarm/X41/runs/guard10_extra_g_m8_e2_p65521.ms",
+        "-o",
+        "/home/d92/Code/mhd/swarm/X41/runs/guard10_extra_g_m8_e2_p65521.basis.txt",
+        "-t",
+        "1",
+        "-g",
+        "2",
+        "-m",
+        "64",
+        "-l",
+        "2"
+      ],
+      "completed": true,
+      "solver_status": "unit",
+      "reason": "",
+      "seconds": 1.807540149995475,
+      "returncode": 0,
+      "scope_monitor": {
+        "interrupted": false,
+        "peak_total_rss_kb": 61068
+      },
+      "vdim": 0,
+      "basis_size": 1,
+      "evidence": "CLAIM; a resource interruption has no mathematical implication."
+    },
+    {
+      "updated": "2026-11-22 23:55 by X41 (Codex)",
+      "source": "runs/guard10_extra_g_2_e0_p65521.ms",
+      "source_sha256": "5d6c2b21d7a555352f35f26121212ed38f2dbb08fffa3a60f91ac40fb147afaa",
+      "command": [
+        "msolve",
+        "-f",
+        "/home/d92/Code/mhd/swarm/X41/runs/guard10_extra_g_2_e0_p65521.ms",
+        "-o",
+        "/home/d92/Code/mhd/swarm/X41/runs/guard10_extra_g_2_e0_p65521.basis.txt",
+        "-t",
+        "1",
+        "-g",
+        "2",
+        "-m",
+        "64",
+        "-l",
+        "2"
+      ],
+      "completed": true,
+      "solver_status": "unit",
+      "reason": "",
+      "seconds": 25.911938164004823,
+      "returncode": 0,
+      "scope_monitor": {
+        "interrupted": false,
+        "peak_total_rss_kb": 114912
+      },
+      "vdim": 0,
+      "basis_size": 1,
+      "evidence": "CLAIM; a resource interruption has no mathematical implication."
+    },
+    {
+      "updated": "2026-11-22 23:55 by X41 (Codex)",
+      "source": "runs/guard10_extra_g_2_e1_p65521.ms",
+      "source_sha256": "b8f02896633bfe026f20edfb5848a7490189fe960a790e9911f701ea0ebf80a6",
+      "command": [
+        "msolve",
+        "-f",
+        "/home/d92/Code/mhd/swarm/X41/runs/guard10_extra_g_2_e1_p65521.ms",
+        "-o",
+        "/home/d92/Code/mhd/swarm/X41/runs/guard10_extra_g_2_e1_p65521.basis.txt",
+        "-t",
+        "1",
+        "-g",
+        "2",
+        "-m",
+        "64",
+        "-l",
+        "2"
+      ],
+      "completed": true,
+      "solver_status": "unit",
+      "reason": "",
+      "seconds": 25.801523996997275,
+      "returncode": 0,
+      "scope_monitor": {
+        "interrupted": false,
+        "peak_total_rss_kb": 116836
+      },
+      "vdim": 0,
+      "basis_size": 1,
+      "evidence": "CLAIM; a resource interruption has no mathematical implication."
+    }
+  ],
+  "scope": "Solver CLAIMs only; exact source certificates and characteristic-zero coverage required."
+}

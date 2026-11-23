@@ -44,3 +44,8 @@ MONITOR seconds 860.8 child_rss_kb 845416
 MONITOR seconds 880.8 child_rss_kb 861800
 MONITOR seconds 900.9 child_rss_kb 861800
 MONITOR seconds 920.9 child_rss_kb 845416
+MONITOR seconds 940.9 child_rss_kb 843368
+MONITOR seconds 960.9 child_rss_kb 855656
+MONITOR seconds 981.0 child_rss_kb 855656
+MONITOR seconds 1001.0 child_rss_kb 855656
+MONITOR seconds 1021.0 child_rss_kb 1142828

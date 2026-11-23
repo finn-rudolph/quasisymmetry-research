@@ -1,0 +1,21 @@
+{
+  "updated": "2026-11-22 23:54 by X41 (Codex)",
+  "cases": [
+    {
+      "case": "RS",
+      "source_sha256": "254847376ad41a28fa84dd9d6fb7275eff441e38987873930dee9a6fb20a831a",
+      "script": "check_stage10_Qc_RS_inputs.sing",
+      "script_sha256": "46df3f6fe466e3eeacb135e5ee2280309f9bce84b50d704d409120a736d69ec4",
+      "log": "check_stage10_Qc_RS_inputs.txt",
+      "status": "PASS"
+    },
+    {
+      "case": "JL",
+      "source_sha256": "f12ec4bf24f9c1c0310a053d99a90fc8b4bfea94c0572cecca4e82b3a9a1e815",
+      "script": "check_stage10_Qc_JL_inputs.sing",
+      "script_sha256": "dd84342cb978f2c074d894eafcca0c8b2d99720361d7cd07a1bed72a4267e248",
+      "log": "check_stage10_Qc_JL_inputs.txt",
+      "status": "PASS"
+    }
+  ]
+}
