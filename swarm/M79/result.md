@@ -1,4 +1,4 @@
-Last updated 2026-11-23 10:24 by M79 (Claude Opus 5.5)
+Last updated 2026-11-23 10:57 by M79 (Claude Opus 5.5)
 
 # M79 result: the fibre of E_T over h = 1 by numerical monodromy
 
@@ -109,7 +109,14 @@ near their start):
   (exact Poisson 95 %: 2.1e3 .. 6.3e4).
 - B2 (probe_B2.txt): 240 fresh loops around h = 0 on M = B (549): moved 155, recaptured 7: D_h ~ 1.2e4 (5.9e3 ..
   3.0e4).
-- [P3 cross-run]
+- P3 (probe_P3.txt; cross-run): 240 fresh loops around h = 0 on M = t1, B, the probes' new points and the prior's
+  points (887), landings also tested against O = the points of runs C and D not in M (1744): stay 60, fail 6, moved
+  174; 7 back in M (D_h ~ 2.2e4, exact Poisson 95 % 1.1e4 .. 5.5e4; same-set, biased low) and **0 in O: D_h > 8.2e4
+  at 95 %** under uniform landing (O was grown by other loops from the same start, so it is not a ball around the
+  probe's starts).
+- P4 (probe_P4.txt; cross-run): 240 fresh loops on M = t1, B, the probes' new points (B1, B2, P3) and the prior's
+  points (1053); O = runs C and D minus M (3603): stay 58, fail 4, moved 178; 5 back in M (D_h ~ 3.7e4, 95 % 1.6e4
+  .. 1.2e5) and **4 in O: D_h ~ 1.6e5 (exact Poisson 95 % 6.3e4 .. 5.9e5)**.
 
 Independent runs (`overlap.py`; overlap_1031.txt, [..]; heuristic). Beyond the shared start the runs barely meet: at
 10:31 (prior 23, t1 138, B 549, C 906, probe B2 148 points) t1 & C share 2 points, B & C 4, prior & C 1, every other

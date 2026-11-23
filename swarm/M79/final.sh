@@ -6,8 +6,8 @@ D=swarm/M79
 S=$D/scratch
 SETS="$S/bfs_t1 $S/bfsB $S/bfsC $S/bfsD"
 for c in $S/cl/bfs_s*; do [ -f "$c/known.npy" ] && SETS="$SETS $c"; done
-PTS="$S/probe_B1.npy $S/probe_B2.npy"
-[ -f $S/probe_P3.npy ] && PTS="$PTS $S/probe_P3.npy"
+PTS=""
+for f in $S/probe_B1.npy $S/probe_B2.npy $S/probe_P3.npy $S/probe_P4.npy; do [ -f $f ] && PTS="$PTS $f"; done
 export OMP_NUM_THREADS=1
 SW_TIMEOUT=1800 swarm/sw run M79 $D/merge.py $SETS $PTS $D/prior/mono_run1_known.json --verify --conj --out $S/union.npy \
   > $D/final_merge.txt 2>&1

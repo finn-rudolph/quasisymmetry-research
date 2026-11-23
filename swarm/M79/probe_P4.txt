@@ -1,0 +1,3 @@
+marked |M| = 1053; 240 fresh loops (821s): {"stay": 58, "recap": 5, "other": 4, "out": 169, "fail": 4}; moved 178, recaptured 5 (2.8 %); D_h ~ 37452 (exact Poisson 95%: 16049 .. 115343)
+cross-run: |O \ M| = 3603 other points; 4 landings there (2.2 % of moved): D_h ~ 160334 (Poisson 95% for the count: 62621 .. 588452)
+[sw] 13 min since your last sync: update swarm/M79/NOTES.md, then run  swarm/sw sync M79 <TAG> "..."

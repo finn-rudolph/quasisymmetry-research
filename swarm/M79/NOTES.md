@@ -1,4 +1,4 @@
-Last updated 2026-11-23 10:56 by M79 (Claude Opus 5.5)
+Last updated 2026-11-23 11:10 by M79 (Claude Opus 5.5)
 
 # M79 NOTES
 
@@ -100,6 +100,10 @@ starts from B's points, landings counted in C's points), 11:50 final merge with 
 - probe P3 (probe_P3.txt; 10:38-10:55; 240 fresh loops around h = 0, seed 23; M = t1, B, probes B1, B2, prior: 887
   points; O = C and D at 10:38 minus M: 1744 points): stay 60, fail 6, moved 174: 7 back in M (D_h ~ 2.2e4, exact
   Poisson 95 % 1.1e4 .. 5.5e4; same-set, biased low), 0 in O: cross-run D_h > 8.2e4 at 95 % (uniform landing model).
+- probe P4 (probe_P4.txt; 10:56-11:10; seed 24; M = t1, B, probes B1, B2, P3, prior: 1053; O = C, D at 10:56 minus
+  M: 3603): stay 58, fail 4, moved 178: 5 back in M (D_h ~ 3.7e4, 95 % 1.6e4 .. 1.2e5), 4 in O: cross-run D_h ~ 1.6e5
+  (exact Poisson 95 % 6.3e4 .. 5.9e5).
+- Run E from 11:10 (34 min, 1 worker, seed 6, as C) for the final pooled overlaps.
 - HC.jl second engine: DEAD locally. Loading HomotopyContinuation takes 0.48 GB and reading the 130727 terms 0.58
   GB, but ModelKit's symbolic construction of the 41 base polynomials (poly_from_exponents_coefficients, SymEngine)
   passed 2.5 GB within 10 s (watchdog kill; scratch/hc_test2.log, hc_watch.log); the first attempt (full kernel form)
