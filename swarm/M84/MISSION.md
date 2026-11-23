@@ -1,4 +1,4 @@
-Last updated 2026-11-23 18:20 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-23 17:59 by the orchestrator (Claude Opus 5.5)
 
 # M84: solver infrastructure (the algorithms assessment's steps) and scoping a msolve fork
 
@@ -6,7 +6,7 @@ You are lane M84 (Claude Opus, maximum effort). Rules: `rules/COMMON.md` (Setup,
 never end your turn while runs are going), `rules/LANE.md`, with the special rules below.
 
 Cores 16-19 (`swarm/.state/M84.cores`), 3 GB per process locally. Kind: **engineering lane** (libraries, measurements).
-**Time budget: 180 minutes, until 21:20.** No prior-art check: the algorithms assessment is the prior art
+**Time budget: 180 minutes, until 21:00.** No prior-art check: the algorithms assessment is the prior art
 (`rounds/R10/algorithms/README.md`; read it first, all of it).
 
 ## Special rules (the user, 11-23)
