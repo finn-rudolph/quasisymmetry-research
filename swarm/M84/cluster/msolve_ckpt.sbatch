@@ -38,6 +38,7 @@ export OMP_NUM_THREADS=$T
 N=${SLURM_RESTART_COUNT:-0}
 CK=$OUT/$TAG.ckpt
 mkdir -p "$OUT" "$CK"
+CK=$(cd "$CK" && pwd)   # absolute: DMTCP and its daemonized coordinator need no relative paths
 # the images must go to $CK: without --ckptdir at launch DMTCP writes them into the current directory (the checkout)
 export DMTCP_CHECKPOINT_DIR=$CK
 SIG="$(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2 | sed 's/^ *//') | flags $(grep -m1 '^flags' /proc/cpuinfo | md5sum | cut -c1-12)"
