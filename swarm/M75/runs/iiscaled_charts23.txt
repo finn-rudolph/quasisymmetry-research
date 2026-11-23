@@ -5,3 +5,5 @@ iiscaled Lmax=10 p=65519 seed=1 chart=2 fix={}: 23 distinct rows, unknowns ['U1'
 iiscaled Lmax=10 p=65519 seed=1 chart=3 fix={}: 23 distinct rows, unknowns ['U1', 'U2', 'U3', 'A6', 'A5', 'A4', 'A3', 'A2', 'z', 'r', 'w']: 0.1s, maxrss 79596 kB: [1]
 iiscaled Lmax=10 p=251 seed=1 chart=2 fix={}: 23 distinct rows, unknowns ['U1', 'U2', 'U3', 'A6', 'A5', 'A4', 'A3', 'A2', 'z', 'r', 'w']: 9.9s, maxrss 94140 kB: [1]
 iiscaled Lmax=10 p=251 seed=1 chart=3 fix={}: 23 distinct rows, unknowns ['U1', 'U2', 'U3', 'A6', 'A5', 'A4', 'A3', 'A2', 'z', 'r', 'w']: 0.1s, maxrss 79268 kB: [1]
+iiscaled Lmax=10 p=241 seed=1 chart=2 fix={}: 23 distinct rows, unknowns ['U1', 'U2', 'U3', 'A6', 'A5', 'A4', 'A3', 'A2', 'z', 'r', 'w']: 7.7s, maxrss 94780 kB: [1]
+iiscaled Lmax=10 p=241 seed=1 chart=3 fix={}: 23 distinct rows, unknowns ['U1', 'U2', 'U3', 'A6', 'A5', 'A4', 'A3', 'A2', 'z', 'r', 'w']: 0.1s, maxrss 79336 kB: [1]

@@ -1,8 +1,8 @@
-Last updated 2026-11-23 03:33 by M75 (Claude Fable 5.2)
+Last updated 2026-11-23 03:46 by M75 (Claude Fable 5.2)
 
 # M75 notes
 
-Status (03:16): checkpoint. `result.md` (results, evidence, next steps) and `theorem.md` (proofs of the linear criterion
+Status (03:46): checkpoint, lane stopped; no process of the lane is running. `result.md` (results, evidence, next steps) and `theorem.md` (proofs of the linear criterion
 and of the generic statement) are written. The lane stops at the time budget; the log below is chronological.
 
 ## Summary for a successor
@@ -208,3 +208,14 @@ and of the generic statement) are written. The lane stops at the time budget; th
   statement): 100 s cap unfinished; a 1100 s run is the last process of the lane (`runs/maclin_ff_m1.txt`).
 - Correction made in result.md Sec. 2: cones of the face system with A, B bounded are not excluded by route 1 (some
   a_n with n >= 4 grows there); they are the regimes n = 4, 5 of the product-coordinate reduction.
+- 03:36: stage 11: A7 occurs in two rows, both times as c r^4 A7 ell(U) (`runs/iisplit_L11_top.txt`). Pair-leaf probe
+  (`leaves.py 65521 10 321 0 45 only=18 also=321:12 only2=3,20`): (phi23, degree-1 factor) [1] in 0.1 s; (phi23,
+  degree-7 factor) unfinished at 45 s: pair leaves are not obviously cheaper than surface leaves.
+
+## Log 03:46 (end)
+
+- Two-way line census at a second prime, 241: 236 lines r = r0 and 240 lines z = z0, all [1]; charts U1 = 0 whole
+  chart [1] mod 241 (`runs/linecensus_p241_r.txt`, `_z.txt`, `runs/iiscaled_charts23.txt`).
+- `maclin_ff.py 1` (Singular over Q(r, z)): unfinished at 1100 s (`runs/maclin_ff_m1.txt`).
+- All background runs have ended. `result.md` and `theorem.md` are final for this checkpoint. Next steps:
+  `result.md` Sec. 6.

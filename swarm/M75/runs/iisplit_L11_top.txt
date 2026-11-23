@@ -1,0 +1,3 @@
+Lmax=11: top background A7 occurs in 2 of 51 distinct rows, each time as c(r)*A7*ell(U): [('D[0,0,7]', '73400320/6817', [('r', 4)]), ('D[6,0,1]', '73400320/6817', [('r', 4)])]
+iisplit Lmax=11 p=65521 case a chart=0 fix={'r': '6', 'z': '1'}: 51 equations, unknowns ['U1', 'U2', 'U3', 'A6', 'A5', 'A4', 'A3', 'A2', 'w']: 0.0s, maxrss 73636 kB: [1]
+Lmax=10: top background A6 occurs in 1 of 23 distinct rows, each time as c(r)*A6*ell(U): [('D[3,0,3]', '655360/1159', [('r', 3)])]

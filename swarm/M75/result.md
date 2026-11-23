@@ -1,4 +1,4 @@
-Last updated 2026-11-23 03:33 by M75 (Claude Fable 5.2)
+Last updated 2026-11-23 03:46 by M75 (Claude Fable 5.2)
 
 # M75 result: where stage-11 failures can reach s0 = 0 through the symmetric family (I43 after X41)
 
@@ -10,8 +10,9 @@ U = (v_s1/h0^2, v_nr2/h0, v_nr3/h0^3); chart: D = h0 g0 (g0+8h0)(g0+16h0)(g0-2h0
 ## 1. Route 1: the v_s0 = 0 half of J11
 
 Answer in one sentence: for generic (h0, g0) it is now exact (injective at every background); for all (h0, g0) it
-is a CLAIM on the five excluded lines and on most of the chart, and not finished on the chart (isolated points are
-not excluded).
+is a CLAIM on the five excluded lines, and on the chart it is not finished: kernel vectors with v_s1 != 0 over
+finitely many curves or points of (r, z, A2)-space are not excluded (the evidence is against them). No failure was
+found anywhere at stage 11; the stage-9 block alone does fail.
 
 | Stratum | Statement | Evidence | File |
 |---|---|---|---|
@@ -20,10 +21,10 @@ not excluded).
 | chart, five rational points | at (h0, g0) = (3,5), (1,6), (-2,7), (2,10), (5,-3): injective at every background | **exact over Q** (Singular std on the three charts of U, 0.1-0.3 s each; negative control: stage <= 8 is not unit) | `runs/iiscaled_Q_points.txt` |
 | chart, linear criterion at points | at (r, z) = (6,1), (5,4), (-3,2): Prop. 1 holds at every A2 | exact over Q (Singular std on the linearised system, second engine); on the whole line r = 6: [1] mod 65521 (msolve, 11.4 s) | `runs/maclin_Q_points.txt`, NOTES |
 | chart, kernel vectors (0, 0, v_nr3) | none, over every (r, z) of the chart | **exact over Q** (Singular std, 0.9 s); the chart (0, 1, *) over Q: UNFINISHED at a 1200 s cap | `runs/iiscaled_Q_charts.txt` |
-| chart, kernel vectors with v_s1 = 0 | none, over every (r, z) of the chart | CLAIM: [1] with (r, z) unknown mod 65521, 65519, 251 (stage <= 10 rows) | `runs/iiscaled_charts23.txt` |
+| chart, kernel vectors with v_s1 = 0 | none, over every (r, z) of the chart | CLAIM: [1] with (r, z) unknown mod 65521, 65519, 251, 241 (stage <= 10 rows) | `runs/iiscaled_charts23.txt` |
 | chart, kernel vectors with v_s1 != 0 | lie over 28 explicit surfaces phi_k(r, z, A2) = 0 (exact); on 17 of them (all of degree <= 9) none | exact split; the 17 leaves are [1] mod 65521 and mod 65519 (CLAIM) | `leaves.py`, `runs/leaves_p65521_L10_321_s0.txt`, `runs/leaves_p65519_L10_321_s0.txt` |
 | chart, the other 11 surfaces (degree 23-38) | not decided | UNFINISHED: msolve hit my 150 s cap per leaf (0.5 GB); the first of them (degree 23) also a 1250 s cap (1.5 GB, two threads under load) | same file; `runs/leaf18_p65521_long.txt` |
-| chart, lines | no kernel over any chart point (r, z) of the closure of F_251 with r in F_251 or z in F_251 | CLAIM: all 246 lines r = r0 (z unknown) and all 250 lines z = z0 (r unknown) are [1], mod 251, with v_s1 = 1 | `linecensus.py`, `runs/linecensus_p251_r.txt`, `runs/linecensus_p251_z.txt` |
+| chart, lines | for p = 251 and p = 241: no kernel over any chart point (r, z) of the closure of F_p with r in F_p or z in F_p | CLAIM: all lines r = r0 (z unknown; 246 and 236) and all lines z = z0 (r unknown; 250 and 240) are [1] mod p, with v_s1 = 1 | `linecensus.py`, `runs/linecensus_p251_*.txt`, `runs/linecensus_p241_*.txt` |
 | g0/h0 = -16, -8, 2, 8 | injective at every background over the whole punctured line | CLAIM: [1] with tau unknown, mod 65521 and 65519, two normalisations; from X41's line reductions | `guardii2.py`, `runs/guardii2_lines.txt` |
 | h0 = 0 | injective modulo the tail (-8 e_s7 + e_ni8) over the whole punctured line | CLAIM: same (the tail is the free column ni8 of X41's reduction). Kernel vectors with v_ni2 = 0: none, **exact over Q** (Singular std, 2.4 s); with v_ni2 != 0: Singular over Q UNFINISHED at a 1300 s cap | same; `runs/guardii2_Q.txt` |
 | five points, second engine | at (h0, g0) = (1,6), (3,5), (-2,7), (2,10), (5,-3): no kernel with v_s0 = 0 from e50's J (raw, 21 normals); the tail at (0, 5) is found | CLAIM (mod 65521; e50, independent of qexp and of X41's reduction) | `e50_ii.py`, `runs/e50_ii.txt` |
@@ -33,10 +34,10 @@ not excluded).
 Implication directions (K33): Prop. 1 and the leaves are sufficient conditions for injectivity (necessary conditions
 for a kernel); a failure of the linear criterion at a point b would not by itself be a kernel. The census and line
 results are statements about F_p-points and lines, not about all parameters (K20). "Injective on the chart at every
-(h0, g0)" is NOT proved: what is left are the 11 large leaves, i.e. kernel vectors with v_s1 != 0 over finitely many
-curves/points of (r, z, A2)-space that the generic statement and the line census cannot see. A failure set (mod 251)
-that contained a plane curve would meet a line r = r0 or z = z0 with r0, z0 in F_251 unless its degree is large
-against 251; so the evidence points to at most isolated points, with both coordinates outside F_251.
+(h0, g0)" is NOT proved: what is left are kernel vectors with v_s1 != 0 over the 11 large surfaces; by the other
+eliminations (Prop. 2) they are confined to curves and points of (r, z, A2)-space. A failure set (mod p, p = 251 or 241)
+that contained a plane curve would meet a line r = r0 or z = z0 with r0, z0 in F_p unless its degree is large
+against p; so the evidence points to at most isolated points, with both coordinates outside F_p.
 
 How (the structure that makes it linear algebra; exact, `theorem.md`):
 - On the chart the question is a homogeneous system M(r, z, A) U = 0, 51 distinct rows x 3 unknowns. The rows are
@@ -48,7 +49,7 @@ How (the structure that makes it linear algebra; exact, `theorem.md`):
 - The brief's question "is there a one-line reason": not at stage 9 or 10 (the stage-9 block does fail), and at
   stage 11 the reason is the row-space statement above, generic so far.
 - The top background enters the v_s0 = 0 half through one linear form: A5 at stage 9 and A6 at stage 10 occur in one
-  row each, as c(r) A_top ell(U), ell(U) = (r+4) U1 - 2 (r - z + 48) U2, i.e.
+  row each, A7 at stage 11 in two rows, always as c(r) A_top ell(U), ell(U) = (r+4) U1 - 2 (r - z + 48) U2, i.e.
   lambda(v) = (g0 + 4 h0) v_s1 - 2 (48 h0^2 + g0 h0 - 1) v_nr2 (`theorem.md` Sec. 3).
 
 Unfinished runs (local limits or my own caps; none is a result), with what each would need:
@@ -59,7 +60,8 @@ Unfinished runs (local limits or my own caps; none is a result), with what each 
   SW_MEM_GB=5 and a pair cap it reached 3.2 GB at my 2000 s cap (`runs/maclin_L11_p65521_m1_3GB.txt`, `_5GB.txt`).
   Need: more time and 6 GB or the cluster.
 - Singular over Q: h0 = 0 chart v_ni2 = 1 (1300 s cap); chart U = (0, 1, *) on the whole chart (1200 s cap); lines
-  r = 6 (100 s caps). Singular module std for the U-linear consequences mod 65521 (100 s cap). Need: hours, or a
+  r = 6 (100 s caps); the linearised system over the function field Q(r, z) (`maclin_ff.py 1`, a second engine for
+  Prop. 2; 1100 s cap). Singular module std for the U-linear consequences mod 65521 (100 s cap). Need: hours, or a
   modular method with a certificate.
 - raw-J line run on g0 = 6 h0 without X41's reduction (`guardii.py`): 200 s cap, 2.5 GB. Not needed (the reduction
   is refereed).
@@ -192,8 +194,10 @@ questions one and two stages lower (item 5); the rest are open.
 
 1. Finish the chart for all (h0, g0), mod p (CLAIM): the 11 remaining leaves of `leaves.py 65521 10 321 0`. Known
    costs: phi9 134-341 s; phi23 not finished in 1250 s at 1.5 GB, so plan SW_TIMEOUT 10800 and SW_MEM_GB 6 per leaf,
-   one at a time (a day locally), or the cluster (11 jobs, 4 cores, 16 GB, 6 h each). Cheaper variant to try first:
-   pair leaves from two eliminations with disjoint large factors (the base becomes a curve). Second prime afterwards.
+   one at a time (a day locally), or the cluster (11 jobs, 4 cores, 16 GB, 6 h each). Pair leaves from two
+   eliminations (`leaves.py .. also=perm2:seed2`; the base becomes a curve) are not obviously cheaper: a probe with
+   phi23 gave [1] in 0.1 s against a factor of degree 1 and no answer in 45 s against one of degree 7. Second prime
+   afterwards.
 2. Make it exact: (a) the five lines: the same linearisation over Q[tau, a2] from X41's line reductions, then
    resultants in one variable (an afternoon, local); (b) the chart: 24 x 24 minors of N by evaluation and
    interpolation in (r, z, A2), then gcds and resultants, or Singular std over Q on the leaves (cluster, 16 GB).

@@ -1,4 +1,4 @@
-Last updated 2026-11-23 03:13 by M75 (Claude Fable 5.2)
+Last updated 2026-11-23 03:33 by M75 (Claude Fable 5.2)
 
 # M75: the v_s0 = 0 half of J11 on X41's chart: a linear criterion and the generic statement (exact)
 
@@ -89,12 +89,12 @@ occurs only in the four columns s0, s1, nr2, ni2 (the normals of the 1- and 2-je
 elimination of the high normals and of ni2 this becomes a single linear form in the residual rows:
 
 At stage 10 the background A6 occurs in the U-columns of exactly one of the 23 distinct rows (D[3,0,3]), as
-(655360/1159) r^3 A6 ell(U); at stage 9, A5 occurs in exactly one of the 8 rows (D[0,0,5]) as
+-(655360/1159) r^3 A6 ell(U); at stage 9, A5 occurs in exactly one of the 8 rows (D[0,0,5]) as
 -(20480/243) r^2 A5 ell(U) (`look3.py`), with the same linear form
 
     ell(U) = (r + 4) U1 - 2 (r - z + 48) U2,   i.e.   lambda(v) = (g0 + 4 h0) v_s1 - 2 (48 h0^2 + g0 h0 - 1) v_nr2
 
-up to sign (exact division checked for A6 in `iisplit.py`). At stage 11 the columns A7 U1, A7 U2 are among the five
-free columns of the echelon form. So kernel vectors with lambda(v) != 0 put no condition on the top background of the
-stage (it is determined), and the top background enters the v_s0 = 0 half through one linear form of
-(v_s1, v_nr2) only.
+(exact division checked in `iisplit.py` for A6, and for A7 at stage 11: A7 occurs in two of the 51 rows, D[0,0,7] and
+D[6,0,1], both times as -(73400320/6817) r^4 A7 ell(U); `runs/iisplit_L11_top.txt`). So kernel vectors with
+lambda(v) != 0 put no condition on the top background of the stage (it is determined), and the top background enters
+the v_s0 = 0 half through one linear form of (v_s1, v_nr2) only.

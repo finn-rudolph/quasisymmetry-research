@@ -7,7 +7,10 @@ non-unit content factors phi_1, ..., phi_m vanishes, every row of the eliminatio
 vector with U1 != 0 lies over one of the surfaces phi_k = 0.
 Leaves (msolve mod p, CLAIM): for each phi_k the system {scaled rows of stage <= Lrows, U1 = 1, phi_k = 0, chart guard}
 in the unknowns U2, U3, A_n, z, r, w. If every leaf is [1], there is no kernel vector with U1 != 0 over the chart.
-usage: leaves.py p Lrows perm seed [timeout] [only=k1,k2,..]"""
+Pair leaves (also=perm2:seed2 [only2=j1,..]): a kernel vector with U1 != 0 also lies over a content factor psi_j of the
+second elimination; for the selected phi_k the leaves are {.., phi_k = 0, psi_j = 0} for ALL j (the base is a curve,
+or the surface again if psi_j = phi_k); all [1] for all j clears phi_k.
+usage: leaves.py p Lrows perm seed [timeout] [only=k1,k2,..] [also=perm2:seed2] [only2=j1,..]"""
 import sys, os, time
 from fractions import Fraction
 sys.path.insert(0, 'swarm/M75'); sys.path.insert(0, '.')
@@ -18,6 +21,7 @@ timeout = float(sys.argv[5]) if len(sys.argv) > 5 and '=' not in sys.argv[5] els
 kv = dict(x.split('=') for x in sys.argv[5:] if '=' in x)
 only = [int(x) for x in kv['only'].split(',')] if 'only' in kv else None
 threads = int(kv.get('threads', 2))
+also = kv.get('also'); only2 = [int(x) for x in kv['only2'].split(',')] if 'only2' in kv else None
 SCR = '/tmp/claude-1000/-home-d92-Code-mhd/24c40a45-0d84-4761-b9b8-3c89362ac9a3/scratchpad'
 R = macelim.run(11, perm, seed, verbose=False)
 assert R['full'] and R['diag'][-1][0] == '1*U1' and R['diag'][-1][1] == [], R['diag']
@@ -57,6 +61,31 @@ for (er, ez), co in G.terms():
     ex = [0] * len(names); ex[names.index('r')] = er; ex[names.index('z')] = ez; ex[names.index('w')] = 1
     guard[tuple(ex)] = Fraction(int(co))
 P0.append(guard)
+def topoly(phi):
+    q = {}
+    for mon, co in phi.to_dict().items():
+        ex = [0] * len(names)
+        for v, e in zip(['r', 'z', 'A2'], mon):
+            if int(e): ex[names.index(v)] = int(e)
+        q[tuple(ex)] = Fraction(int(co.p), int(co.q))
+    return q
+if also:
+    R2 = macelim.run(11, also.split(':')[0], int(also.split(':')[1]), verbose=False)
+    assert R2['full'] and R2['diag'][-1][0] == '1*U1' and R2['diag'][-1][1] == []
+    psis = sorted(R2['contents'].items(), key=lambda kv: (kv[1].total_degree(), len(kv[1]), kv[0]))
+    print('second elimination %s: %d content factors' % (also, len(psis)), flush=True)
+    for k, (s, phi) in enumerate(phis, 1):
+        if only and k not in only: continue
+        for j, (s2, psi) in enumerate(psis, 1):
+            if only2 and j not in only2: continue
+            eqs = [topoly(phi)] + ([] if s2 == s else [topoly(psi)])
+            path = '%s/pairleaf_p%d_%d_%d.ms' % (SCR, p, k, j)
+            msolve.write_input(path, P0 + eqs, p, names)
+            run = msolve.run_msolve(path, timeout=timeout, mode='g2', threads=threads)
+            a = run.answer
+            out = '[1]' if a.ok and a.is_unit else ('NO ANSWER ' + str(a.reason)[:40] if not a.ok else 'NOT unit, %d basis elements, vdim %s' % (len(a.basis), a.vdim()))
+            print('pair leaf (%d, %d): phi deg %d (%d terms), psi deg %d (%d terms)%s: %.1fs, %s kB: %s' % (k, j, phi.total_degree(), len(phi), psi.total_degree(), len(psi), ' SAME' if s2 == s else '', run.seconds, run.max_rss_kb, out), flush=True)
+    sys.exit(0)
 res = []
 for k, (s, phi) in enumerate(phis, 1):
     if only and k not in only: continue

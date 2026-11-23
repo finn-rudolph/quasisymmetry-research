@@ -1,0 +1,1 @@
+linecensus p=241 rows of stage <= 10, lines z = c for c in [0, 241), U1 = 1, r unknown: 240 [1], 0 not unit [], 0 no answer [], 1 guard values skipped; 275s
