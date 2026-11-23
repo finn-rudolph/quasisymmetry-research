@@ -1,4 +1,4 @@
-Last updated 2026-11-23 07:26 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-23 13:40 by the orchestrator (Claude Opus 5.5)
 
 # Rules for every agent (lanes, referees, checkers, orchestrator)
 
@@ -93,3 +93,11 @@ Tags:
 - Wait loops ("until <log shows a result>; do sleep; done"): give every loop a timeout (`timeout 3600 bash -c '...'`)
   and also stop when the job's process has ended or the log is gone; never `pgrep -f` a string that occurs in the
   loop's own command line (it matches itself). Kill your own loops before you hand back.
+- Claude agents launched by the orchestrator (lanes, referees, checkers): a reply without a tool call ends your turn,
+  and the end of your turn ends your run: the harness then makes you hand back whatever you have (M79's referee, 11-23,
+  handed back an unfinished review this way). So never "wait for a background run to report" by ending the turn or
+  by a Monitor alone: wait inside the turn with a foreground blocking command that returns when the run is done or
+  after at most about 9 minutes, `timeout 540 bash -c 'until <done>; do sleep 30; done'` (Bash's own limit is 10 min),
+  and repeat it until the run ends; write NOTES.md before a long wait. Each repeat is one model request at your full
+  context, so prefer few long waits to many short ones, and runs that fit the budget. Hand back only when the work
+  is complete, or at the budget.
