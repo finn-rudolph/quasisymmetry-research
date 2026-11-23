@@ -137,6 +137,7 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
 "Theorem 1" = [
   "c288533e",  # Theorem 1
   "6394de0d",  # Scope of (AX) in Theorem 1: the elliptic region D_ell (M65)
+  "30948700",  # Theorem 1, container form: (AX)(i) replaced by pi(E_T(R))
   "80cae07b",  # Theorem 1 at stage 10
 ]
 "(AX)" = [
