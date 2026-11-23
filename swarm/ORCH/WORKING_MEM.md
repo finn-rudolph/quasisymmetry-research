@@ -1,4 +1,4 @@
-Last updated 2026-11-22 23:35 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-22 23:43 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -47,9 +47,9 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
   committed (`answer_fable.md`, marked so; routes: exactness by reduction mod p (integrality lemma); an explicit curve
   containing Z (pair locus, irreducibility of {F1 = 0} by cycle types; first test unfinished); Galois orbits of one
   triple-zero scheme; its Sec. 7 lists what it still meant to do). Fable's agent belonged to the previous session
-  and cannot be resumed from here. A filter agent (Opus xhigh, started 23:22) writes `rounds/R10/panel/SHORTLIST.md`
-  (route table, at most four candidate lanes); then bring the user the shortlist. Note: Opus route 1
-  needs M70/ET_PLANES P31's E_T points.
+  and cannot be resumed. The filter's shortlist is in `rounds/R10/panel/SHORTLIST.md` (ideas I42-I46): #1 the odd
+  stage-10 block (I42), #2 X41's real Gamma11 pairs at s0 -> 0 (I43), #3 E_T's plane section, gated on P31 (I44),
+  #4 edges of Z (I45). Shown to the user 23:45; waiting for the user's choice.
 - **Cluster, M70** (lane ended and refereed): ET_LINES L43, L31; ET_PLANES P31; ET_H0 65521, 65519, control run.
   P43 OUT OF MEMORY at 398 GB (21:05, OUT row). Outcomes need a cluster-result check (Opus xhigh) before the graph
   changes; ET_H0 `[1]` would give (AX)(i) on h0 = 0 via M40 Thm 2. When ET_PLANES P31 answers: launch the short lane
