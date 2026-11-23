@@ -1,6 +1,12 @@
-Last updated 2026-11-22 21:24 by X41 (Codex)
+Last updated 2026-11-22 21:30 by X41 (Codex)
 
 Status: RESUMED by explicit user/orchestrator instruction. Turn1 report archived as result_turn1.md; the active target is all-parameter Sigma10 and Gamma11.
+
+## 2026-11-22 21:30: RUR serialization control and recovery wrapper
+
+- Local Python3.12 has the default4300-digit integer-string limit; k1024 residues have up to4933 digits. The frozen cluster RUR driver did not set PYTHONINTMAXSTRDIGITS. This is a concrete serialization hazard, not an algebraic obstruction. Existing submitted files remain unchanged; new cluster/run_rur_lift_safe.sh sets PYTHONINTMAXSTRDIGITS=0 and resumes the latest completedk512 checkpoint (otherwisek64), then performs both graph and derivative-denominator reconstruction. The orchestrator is asked to check30126901 and use this wrapper if needed. Every completed earlier checkpoint remains valid.
+- New all-value original guard-line zero-offset exclusions are written in guard_zero_finite.md, using exact finite O=Z_(65521) models, unit-leading A/B covers and final source-residue gcd1; independent replay requested. Nonzero-offset boundary classification continues.
+- Main affine10_Q_local6 remains active (latest8522s/2.21GB). Noresult.md.
 
 ## 2026-11-22 21:24: explicit boundary containers and remaining infinity factors
 

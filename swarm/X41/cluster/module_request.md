@@ -1,4 +1,4 @@
-Last updated 2026-11-22 21:27 by X41 (Codex), independent assistant
+Last updated 2026-11-22 21:29 by X41 (Codex), independent assistant
 
 # sigma11_module_Q
 
@@ -13,8 +13,8 @@ From the repository root, execute the already generated, hash-locked input:
 ```sh
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
   python -B swarm/X41/module_gb.py --execute-generated \
-  --tag module_Q_generic --allow-generic --seconds 171000 --rss-mb 14000 \
-  --replay > swarm/X41/runs/module_Q_generic.cluster.txt 2>&1
+  --tag module_Q_generic_v2 --allow-generic --seconds 171000 --rss-mb 14000 \
+  --replay > swarm/X41/runs/module_Q_generic_v2.cluster.txt 2>&1
 ```
 
 The 171000-second budget includes the fresh-process replay. The RSS monitor
@@ -26,12 +26,12 @@ incomplete computation, with no mathematical interpretation.
 Input generation, if a clean checkout needs it before submission, is:
 
 ```sh
-python -B swarm/X41/module_gb.py --generate-only --tag module_Q_generic \
+python -B swarm/X41/module_gb.py --generate-only --tag module_Q_generic_v2 \
   --seconds 171000 --rss-mb 14000
 ```
 
 Do not regenerate over an existing manifest. The committed generator output is
-`swarm/X41/runs/module_Q_generic.manifest.json`, with source, checker, compute,
+`swarm/X41/runs/module_Q_generic_v2.manifest.json`, with source, checker, compute,
 resume, and replay scripts under the same prefix. All paths in scripts and
 manifests are repository-relative. Every retained artifact is below 1.8 MB;
 larger certificates are streamed into gzip chunks with exact byte hashes.
@@ -78,16 +78,29 @@ If both are present in an interrupted manifest, resume at reverse division:
 
 ```sh
 python -B swarm/X41/module_gb.py --execute-generated --resume-lift \
-  --tag module_Q_generic --allow-generic --seconds 171000 --rss-mb 14000 \
-  --replay > swarm/X41/runs/module_Q_generic.continuation.txt 2>&1
+  --tag module_Q_generic_v2 --allow-generic --seconds 171000 --rss-mb 14000 \
+  --replay > swarm/X41/runs/module_Q_generic_v2.continuation.txt 2>&1
 ```
 
 If interruption occurred before both files were completed, rerun the original
 command. Existing output hashes are verified before reuse. A completed result
-can be independently replayed with `--verify-only --tag module_Q_generic`
+can be independently replayed with `--verify-only --tag module_Q_generic_v2`
 and appropriate `--seconds/--rss-mb`. Return the manifest, all files listed in
 its `artifacts`, and the cluster stdout file; retain both initial and continuation
 stdout if applicable. Do not include account names or home-directory paths.
+
+If the fixed calibration needs completion separately, it can use the same
+resources and runner without generic-field authorization:
+
+```sh
+python -B swarm/X41/module_gb.py --fixed 6 1 --tag module_fixed_6_1_cluster \
+  --seconds 171000 --rss-mb 14000 --replay \
+  > swarm/X41/runs/module_fixed_6_1_cluster.txt 2>&1
+```
+
+This optional continuation is lower priority than the generic request. It starts
+from the same source columns at the exact rational specialization; the two
+bounded local runs were interrupted before exporting a complete forward lift.
 
 Tiny exact tests have passed and replayed for finite length 3, positive
 dimension 1, and zero quotient. The original first smoke parser failures and the

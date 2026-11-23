@@ -1,0 +1,4 @@
+// Last updated 2026-11-22 21:29 by X41 (Codex), module certificate
+matrix Fitting[1][4];
+Fitting[1,3]=Fitting[1,3]+(-A+(r));
+Fitting[1,4]=Fitting[1,4]+(-B^3+(-z)*B-1);

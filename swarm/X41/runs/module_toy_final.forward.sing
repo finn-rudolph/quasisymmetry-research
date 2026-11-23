@@ -1,0 +1,6 @@
+// Last updated 2026-11-22 21:29 by X41 (Codex), module certificate
+matrix Forward[4][4];
+Forward[1,4]=Forward[1,4]+(1/(r));
+Forward[2,3]=Forward[2,3]+(1/(z));
+Forward[3,1]=Forward[3,1]+(1);
+Forward[4,2]=Forward[4,2]+(1);

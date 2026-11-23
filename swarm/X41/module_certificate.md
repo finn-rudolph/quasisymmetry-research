@@ -1,4 +1,4 @@
-Last updated 2026-11-22 21:27 by X41 (Codex), independent assistant
+Last updated 2026-11-22 21:29 by X41 (Codex), independent assistant
 
 # Necessary cubic module certificate
 
@@ -50,7 +50,7 @@ or a failed identity prevents certificate success even when exit status is 0.
 
 ## Current exact validation and limitations
 
-`runs/module_toy_finite_v4.manifest.json` passes the complete certificate and
+`runs/module_toy_final.manifest.json` passes the complete certificate and
 fresh replay with quotient dimension 0, length 3. The toy uses parameter-unit
 first and second components and the third-component ideal
 `(A-r,B^3+z*B+1)`, so the transformation denominator stream is exercised.
@@ -63,9 +63,16 @@ The first exact fixed `(r,z)=(6,1)` calibration reached four basis vectors but
 was interrupted at its 120-second limit during Singular `lift(G,M)`, at
 158448 KB peak child RSS. Its manifest is explicitly incomplete; no dimension,
 length, or source equality is claimed. The improved driver uses checked direct
-module division for the reverse map and preserves the basis earlier. A second
-120-second calibration is in progress under `module_fixed_6_1_v2`.
+module division for the reverse map and preserves the basis earlier. The second
+120-second calibration under `module_fixed_6_1_v2` was interrupted at 164492 KB
+while normalizing the returned transform, before reverse division or complete
+artifact export. The final driver skips redundant division by 1 of already
+monic columns; its toy certificate and replay pass. No further fixed-slice run
+has been launched locally. The optional longer cluster calibration is recorded
+in the request, and neither local interruption supplies a mathematical result.
 
-The generic input `runs/module_Q_generic.manifest.json` is generated only.
+The final generic input `runs/module_Q_generic_v2.manifest.json` is generated
+only. The earlier `module_Q_generic` generation is superseded and is not the
+requested input.
 The long resource request is in `cluster/module_request.md`. No generic solver
 has been run by this assistant.

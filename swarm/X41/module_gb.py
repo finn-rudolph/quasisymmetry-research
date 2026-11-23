@@ -1,4 +1,4 @@
-# Last updated 2026-11-22 21:26 by X41 (Codex), independent assistant
+# Last updated 2026-11-22 21:29 by X41 (Codex), independent assistant
 """Exact module certificates for the fourteen necessary cubic consequences.
 
 Only toy and fixed-parameter runs are authorized locally. Generic generation is
@@ -245,7 +245,7 @@ def main():
         load=['// Last updated '+stamp+' by X41 (Codex)','execute(read("'+files.ref(source_script)+'"));','execute(read("'+files.ref(checks)+'"));']
         prefix=load+[DUMP.replace('STAMP',stamp)]
         compute=prefix+['matrix Forward;print("LIFT_START");module G=liftstd(M,Forward);print("LIFT_DONE "+string(size(G)));',
-          'int i,j,k;number lc;for(j=1;j<=size(G);j++){lc=leadcoef(G[j]);if(lc==0){ERROR("ZERO_VECTOR_AFTER_LIFT");}G[j]=G[j]/lc;for(i=1;i<=nrows(Forward);i++){Forward[i,j]=Forward[i,j]/lc;}}',
+          'int i,j,k;number lc;for(j=1;j<=size(G);j++){lc=leadcoef(G[j]);if(lc==0){ERROR("ZERO_VECTOR_AFTER_LIFT");}if(lc!=1){G[j]=G[j]/lc;for(i=1;i<=nrows(Forward);i++){Forward[i,j]=Forward[i,j]/lc;}}}',
           'matrix Basis=matrix(G);']
         for nm,path in zip(('Basis','Forward'),outputs[:2]):compute+=['saveMatrix('+nm+',"'+nm+'","'+files.ref(path)+'");']
         resume=prefix+['execute(read("'+files.ref(p)+'"));' for p in outputs[:2]]
