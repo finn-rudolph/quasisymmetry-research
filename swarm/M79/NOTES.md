@@ -1,10 +1,10 @@
-Last updated 2026-11-23 10:00 by M79 (Claude Opus 5.5)
+Last updated 2026-11-23 10:06 by M79 (Claude Opus 5.5)
 
 # M79 NOTES
 
-Status (10:00): tracker rewritten (etfast.py, trk.py): median 0.15 s per random triangle (prior 27 s). Orbit-closure
-driver bfs.py (every fixed loop applied to every known point, conjugates added). Run bfsA (45 min, 3 workers, seed 2,
-10 triangles avoiding h = 0 + 2 lassos around h = 0) started 09:59 into scratch/bfsA. Next: cluster request.
+Status (10:06): tracker 100x faster than prior (median 0.15 s per triangle loop); orbit-closure driver bfs.py with
+detours; run bfsB (40 min from 10:02, 3 workers, seed 3: 14 triangles + 2 lassos) in scratch/bfsB; cluster request
+ORBIT (cluster/README.md: 4 seeds x 62 workers, 200 min) registered 10:06.
 
 ## Setup
 
@@ -29,6 +29,14 @@ driver bfs.py (every fixed loop applied to every known point, conjugates added).
   h = 0): loops now avoid h = 0 by 0.3, lassos around 0 at radii 0.35, 0.7; first attempt capped at 4000 steps.
 - Endpoint check: Newton updates at the float64 noise floor stay at 1e-11..1e-9 (as in prior/start.txt), so the check
   is: residual <= 1e-14 relative to the term scale, last update < 1e-8, scaled cond < 1e13.
+
+- bfsA (seed 2, 10 triangles avoiding h = 0, 2 lassos): the start stayed under all 9 tracked loops and 3 failed
+  (both lassos, and a triangle reaching 0.05+0.63i): orbit {start} with holes. Diagnosis (scratch/diag2.py): on the
+  0.7-lasso the sheet runs toward s = 0 near h = 0.08+0.70i (s 0.82 -> 0.36) and fails: the chart pivots are
+  h^a g^b s^c, so the kernel form degenerates at g s h = 0; bad points in the h-plane. Fix: detours (a failing edge
+  is replaced by two edges through its midpoint displaced by 0.25 |b - a|, left then right, depth <= 2): any path in
+  the h-plane minus the bad points keeps the endpoint in the start's monodromy orbit. The tighter retry was dropped
+  (rescued 3 of 27 failures).
 
 ## Dead ends
 
