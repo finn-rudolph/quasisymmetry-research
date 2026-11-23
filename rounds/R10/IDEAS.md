@@ -1,4 +1,4 @@
-Last updated 2026-11-23 10:30 by the referee of S1 (Claude Opus 5.5)
+Last updated 2026-11-23 13:28 by the referee of M80 (Claude Opus 5.5)
 
 # Round 10: ideas and unexplained regularities
 
@@ -328,7 +328,9 @@ Map of the carried entries:
   and a dense rank bounds its degree (K73). Apply it to E_q of (ii-a), to the curve C0 of h0 = 0, to H's plane
   sections, to C_B of M52; a structured Hermite-Pade solver would push the bound past degree 125.
 - First test: C0 at one of its 26 F_31-points (the even core at h = 0 with (g, s) as unknowns; minutes).
-- State: open.
+- State: open for C0, H, E_q, C_B. For E_T itself moot: its component through M65's jet has at least 183889 points
+  over h = 1 (M79, numerical), far past any dense relation finder. Where a regular complex or real point is known,
+  numerical monodromy (K79) measures a fibre directly (`swarm/M79/REVIEW.md`).
 
 ### I41. Stage 10 along an E_T branch (source: `swarm/M70/result.md` Sec. 8 I-c)
 
@@ -388,9 +390,11 @@ Map of the carried entries:
   Porteous count (heuristic).
 - First test: M70/ET_PLANES P31's answer; if it fails like P43, a numerical-monodromy count of D_T from M65's
   certified E_T jet (about a day). Kill: D_T above about 5000.
-- State: open, gated on P31 and L31 (`JOBS.md`); panel filter's shortlist #3. Add-on from M74's check: at every
-  point of a section also solve M74's odd 9 x 2 system with M63's even affine system (a stage-11 back-up; refereed,
-  `rounds/R10/CHECKS_REVIEW.md` verdict 3).
+- State: tried by M79 (numerical monodromy from M65's jet): did not work as a route: the section is far beyond the
+  kill line. E_T has more than 10^4 points over h = 1 (exact, the referee's certificates of M79's points), its
+  component through M65's jet at least 183889 (numerical), a few 1e5 (heuristic); route 1 would cost 2e4-9e4 core-h
+  on that component alone, and P31 is not expected to finish (cancel it). Its real points (1130, 434 in D_ell) are
+  I56. `swarm/M79/result.md`, `swarm/M79/REVIEW.md` (verdicts 1-5, Open ends). M74's add-on is moot with the route.
 
 ### I45. Edges of Z in D_ell: parameter infinity, v -> 0, g -> 0 (source: `rounds/R10/panel/answer_fable.md` Sec. 5; `rounds/R10/panel/SHORTLIST.md` #4)
 
@@ -452,14 +456,13 @@ Map of the carried entries:
   set univariate (r the only parameter), and decide each point or rational r-line by the one-parameter method.
 - First test: the cluster job M76/CHARTELIM (`swarm/M76/cluster/README.md`); locally, more `chart2_elim.py` orders
   (2-3 min each) with `fmeasure.py` (mod p) to see which factor pairs carry F.
-- State: tried by M75 (generic exact; mod p on the whole chart by M75/LEAVES) and M76: partly worked. Exact off a
-  finite set F of (r, z) ([[b10530d6|The v_s0 = 0 half of J11 is injective off finitely many points of X41's chart
-  (M76)]]): A2 Macaulay-linearised, eight orders over Z[r, z] share only three curves (U25), each decided exactly
-  along the curve. F is explicit but not located (mod 65521 about 30 F_p-points per U_m, Prop. 1 at all of them).
-  Next: cluster M76/CHARTELIM (r the only parameter, 1428 x 5220 over Z[r]), or more orders of `chart2_elim.py`
-  (F mod p fell from degree 5234 to 46 between four and eight orders) and exact resultants only for the factor pairs
-  that `fmeasure.py` shows to matter, then the surviving points or rational r-lines by the line method.
-  `swarm/M76/result.md` Sec. 4, `swarm/M76/REVIEW.md` verdict 4, Open ends.
+- State: tried by M75 (generic exact; mod p on the whole chart, M75/LEAVES), M76 (partly: exact off a finite set F
+  of (r, z), [[b10530d6|The v_s0 = 0 half of J11 is injective off finitely many points of X41's chart (M76)]]) and
+  M80: worked. F was not located but decided at once (knowledge K80): rank 96 = generic rank of the A2-Macaulay matrix
+  at every reduction mod 2^61 - 1 of a point of F, every point of F integral there (l-adic Newton polygons), so
+  [[2b24f666|The v_s0 = 0 half of J11 at the finite set F of X41's chart (M80)]] and [[5dcb6653|The v_s0 = 0 half of
+  J11 along the symmetric jets is injective]] are proved. `swarm/M80/result.md`, `swarm/M80/theorem.md`,
+  `swarm/M80/REVIEW.md` verdicts 1-7.
 
 ### I50. The v_s0 = 0 half on the five lines outside the chart, exactly (source: `swarm/M75/result.md` Sec. 6 item 2a; `swarm/M75/REVIEW.md` verdict 4, Open ends)
 
@@ -537,6 +540,27 @@ Map of the carried entries:
 - State: partly tried by S1: (a) did not work: the images of D's four planes involving g have generic vdim 536
   (CLAIM, 65521, 6 points per plane; `swarm/S1/involution_planes.txt`, `swarm/S1/REVIEW.md` verdict 13); (b) untried,
   low priority.
+
+### I56. Stage 10 at the real points of E_T over h = 1 in D_ell (source: `swarm/M79/result.md` Sec. 6 item 2, 8; `swarm/M79/REVIEW.md` verdict 6)
+
+- Idea: E_T(R) meets h = 1 in at least 1130 points of the component through M65's jet, 434 of them in D_ell (M79;
+  the referee's certificates in `swarm/M79/review/`). Test stage 10 at each certified point (M65's pattern for
+  13aaadad: CORE10's five informative rows at the transported jet), then follow their real arcs in h with M79's
+  tracker (route 2's atlas). A point where stage 10 does not exclude is a candidate failure of (i) in D_ell; all
+  excluded is evidence on E_T(R), not a proof (the arcs between the points remain).
+- First test: stage 10 at the certified points, seconds each (M65's `s11_transport.py` pattern).
+- State: open.
+
+### I57. Certify other finite exceptional sets without locating them (source: `swarm/M80/result.md` Sec. 4 item 4, Sec. 6; `swarm/M80/REVIEW.md` verdicts 3-6)
+
+- Idea: K80 (generic rank, reduction mod one prime, l-adic Newton-polygon integrality, local tests at the common
+  branches, all reductions enumerated) decides a pointwise rank statement on any finite set given by multiplier
+  factor sets, with no resultant over Q. Candidates: further two-parameter K77 settings (other halves of J11 or J10
+  where a rank criterion holds), finite containers given as common zeros of factor sets.
+- First test: M80's `autocert.py` on the M76 referee's three orders (`swarm/M80/result.md` Sec. 4 item 3; 2-3 h,
+  one core, < 1 GB), which also tests the method on a second elimination; first fix `check_certify.py`
+  (`swarm/M80/REVIEW.md` Errors 1).
+- State: open.
 
 ### U2. Stage 9 fails on exceptional sets (points, curves), stage 10 repairs it, again and again (source: `rounds/R9/IDEAS.md` U2; `knowledge/` K7; `swarm/M52/result.md` O3; R10 I8)
 
@@ -766,11 +790,14 @@ Map of the carried entries:
 - Observation: E_T is two conditions on the 536-sheeted stage-9 cover, yet its components through (23, 26, 11) mod 43
   and (1, 3, 39) mod 53 have degree >= 126 (exact mod p), while censuses see O(1) E_T points per plane. At h = 0 the
   odd core keeps 9 columns and 12 rows (6 x 6 generically), a sixth free coordinate e7_5 enters it, and every one of
-  the 26 F_31-points of C0 carries exactly one invariant stage-9 jet (CLAIM, one prime).
+  the 26 F_31-points of C0 carries exactly one invariant stage-9 jet (CLAIM, one prime). Measured over C (M79): the
+  component through M65's real jet meets h = 1 in at least 183889 points (numerical), a few 1e5 (heuristic), and E_T
+  has more than 10^4 points over h = 1 (exact); its monodromy moves sheets mostly on loops around h = 0 and into
+  Re h < 0 (heuristic, U26). The censuses' O(1) per plane is K54's one point per F_p-component, not a size.
 - Why it matters: E_T's degree sets the cost of every E_T route (planes, (i) along the curve, exactness over Q); a
-  formula (536 x something?) would say whether ET_PLANES can finish. The h-pivots carrying half of the odd staircase
-  may be why h0 = 0 behaves differently from the generic chart (I23, I39).
-- State: unexplained.
+  formula (536 x something?) would say how large the other components are. The h-pivots carrying half of the odd
+  staircase may be why h0 = 0 behaves differently from the generic chart (I23, I39).
+- State: unexplained (the size of one component measured, M79; no formula).
 
 ### U21. The constructed Gamma11 is one Galois orbit of degree 1612, 38 of its 68 real pairs elliptic (source: `swarm/X41/rational_rur.md`; `swarm/X41/REVIEW.md` verdicts 4-7)
 
@@ -828,4 +855,31 @@ Map of the carried entries:
   r = 3 is the candidate, and it is special for the normalized half too (X41). Identifying the block could locate the
   finite set F of [[b10530d6|The v_s0 = 0 half of J11 is injective off finitely many points of X41's chart (M76)]]
   directly.
+- M80 (K80): at every point of the eight orders' finite set F off the decided curves the Macaulay rank is the
+  generic 96, so all of F is pivot-order artefact; which curves survive every pivot rule stays unexplained.
+- State: unexplained.
+
+### U26. The monodromy of E_T over the h-line is local (source: `swarm/M79/result.md` Sec. 1, 3.3, 7, 8)
+
+- Observation: within one fixed loop set 13-26 % of the moved landings return to known points at every orbit size,
+  and only 2 of 111 such returns are commutation squares of recorded edges; M65's start sheet stays under every loop
+  that keeps 0.3 away from h = 0 and out of Re h < 0 (run A), while loops reaching into Re h < 0 move 57-90 % of the
+  sheets and loops in Re h > 0.4 move 5-27 %; two seeds with the same loop distribution have structural shares 0.12
+  and 0.26 (numerical counts, heuristic reading).
+- Why it matters: where the branch points of E_T over the h-line lie (around h = 0, where the chart degenerates and the
+  odd staircase halves, U20) and which relations the loops satisfy decide how far capture-recapture can be trusted
+  and what closing an orbit would cost (about 3e6 tasks at the measured rates).
+- State: unexplained.
+
+### U27. Common branches of all eight chart orders at the boundary of X41's chart (source: `swarm/M80/result.md` Sec. 5-6; `swarm/M80/REVIEW.md` verdicts 3, 5)
+
+- Observation: the final-row factor sets of M76's eight A2-linearised chart orders (each of U1, U2, U3) share branches
+  toward h0 -> 0 with g0^2 = 1/2 and g0^2 = 3/8 (edge-polynomial gcd (2T - 1)(8T - 3)^5, T = r^2/z, exact over Z and
+  mod three primes), toward the origin along g0 = 2h0 (U3 also g0 = 6h0/5), and pass through the non-chart points
+  (r, z) = (-8, 40), (0, -1), (0, 16), (0, 24), (2, 0), where the A2-Macaulay matrix has rank 39, 22, 22, 22, 94
+  (generic 96); at (0, -1) all orders share the tangent (z + 1)/r = -501/160 (exact mod three primes; the ranks also
+  in the referee's own code). Away from these, the orders' branches separate at first order.
+- Why it matters: a common branch of all pivot orders marks where X41's chart reduction or M75's scaling degenerates
+  (h0 -> 0 is the guard line where the tail appears; g0 = 2h0, -8h0 are guard lines); explaining 1/2, 3/8 and the
+  rank values could predict the exceptional sets of other eliminations without running them.
 - State: unexplained.

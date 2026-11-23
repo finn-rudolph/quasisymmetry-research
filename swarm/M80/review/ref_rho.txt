@@ -1,0 +1,4 @@
+# ref_rho.py (sparsest pivot row, natural column order): no answer in 560 s (killed by timeout, 545 MB at 8.7 min), taskset -c 4-5
+# ref_rho2.py in natural column order (smallest pivot entry): no answer in 560 s (timeout), taskset -c 4-5
+# ref_rho2.py 11 (columns shuffled by seed 11, the three target columns last; smallest pivot entry), taskset -c 4-5, 119 s:
+A_2: 153 rows, 137 non-empty columns; rank over Q(r, z) = 96 (referee code: shuffled columns, targets last, smallest pivot entry row); 118.8s

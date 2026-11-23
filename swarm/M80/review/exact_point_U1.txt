@@ -1,0 +1,22 @@
+U1: phi = 5*r^2 - 4*r + 4; orders 8; phi in order(s) [0, 1, 2, 5, 7]
+l = 2305843009213693951: H degree 1, factors over F_q: [(1, 1)]
+   zbar = alpha + beta*rbar, (alpha, beta) mod l: [[83848836698679780, 1173883713781516924]]
+l = 4611686018427387847: H degree 1, factors over F_q: [(1, 1)]
+   zbar = alpha + beta*rbar, (alpha, beta) mod l: [[83848836698679779, 1173883713781516910]]
+reconstructed z0 = -2/55 + (192/55) r0
+  order 0: factors vanishing exactly at (r0, z0): ['5*r^2 - 4*r + 4']
+  order 1: factors vanishing exactly at (r0, z0): ['21*r^2 + 60*r - 22*z + 16', '5*r^2 - 4*r + 4']
+  order 2: factors vanishing exactly at (r0, z0): ['21*r^2 + 60*r - 22*z + 16', '5*r^2 - 4*r + 4']
+  order 3: factors vanishing exactly at (r0, z0): ['21*r^2 + 60*r - 22*z + 16']
+  order 4: factors vanishing exactly at (r0, z0): ['21*r^2 + 60*r - 22*z + 16']
+  order 5: factors vanishing exactly at (r0, z0): ['5*r^2 - 4*r + 4']
+  order 6: factors vanishing exactly at (r0, z0): ['21*r^2 + 60*r - 22*z + 16']
+  order 7: factors vanishing exactly at (r0, z0): ['21*r^2 + 60*r - 22*z + 16', '5*r^2 - 4*r + 4']
+exact: every order has an undecided factor through the point: True; decided factors through it: none
+chart: z0 != 0: True (r0 is irrational, so delta(r0) != 0)
+rank over Q of the regular representation of A_2(r0, z0): 192 -> rank over K = 96.0 (153 x 261 over K) [0.4s]
+  U1: rank [A_2; e_(0,U1)] over K = 96.0 (e_U in the row space: True) [0.4s]
+  U2: rank [A_2; e_(0,U2)] over K = 96.0 (e_U in the row space: True) [0.4s]
+  U3: rank [A_2; e_(0,U3)] over K = 96.0 (e_U in the row space: True) [0.4s]
+total 8.5s
+elapsed 8 s (taskset -c 4-5)

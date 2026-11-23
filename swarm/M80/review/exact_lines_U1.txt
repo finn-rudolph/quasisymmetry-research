@@ -1,0 +1,24 @@
+U1: undecided rational r-lines (z-free linear factors): 21
+  r = -10: orders used 7; no point of F' on the line
+  r = -20/3: orders used 7; no point of F' on the line
+  r = -94/15: orders used 7; no point of F' on the line
+  r = -162/29: orders used 7; no point of F' on the line
+  r = -22/5: orders used 7; no point of F' on the line
+  r = -28/9: orders used 7; no point of F' on the line
+  r = -8/5: orders used 7; no point of F' on the line
+  r = -8/7: orders used 7; no point of F' on the line
+  r = -1: orders used 7; no point of F' on the line
+  r = -2/3: orders used 7; no point of F' on the line
+  r = -12/35: orders used 7; no point of F' on the line
+  r = 12/185: orders used 7; no point of F' on the line
+  r = 4/7: orders used 7; no point of F' on the line
+  r = 24/29: orders used 4; no point of F' on the line
+  r = 16/19: orders used 5; no point of F' on the line
+  r = 5/4: orders used 7; no point of F' on the line
+  r = 9/7: orders used 6; no point of F' on the line
+  r = 18/7: orders used 7; no point of F' on the line
+  r = 16/5: orders used 7; no point of F' on the line
+  r = 11/3: orders used 7; no point of F' on the line
+  r = 9/2: orders used 6; no point of F' on the line
+total 10.1s
+elapsed 10 s (taskset -c 6-7)

@@ -1,4 +1,4 @@
-Last updated 2026-11-23 10:30 by the referee of S1 (Claude Opus 5.5)
+Last updated 2026-11-23 13:41 by the referee of M80 (Claude Opus 5.5)
 
 # Knowledge base: methods and tools
 
@@ -177,11 +177,14 @@ header. msolve usage: `rules/LANE.md`; cluster operations: `rules/CLUSTER.md`; l
   3 GB). It gives a lower bound only; a relation found would give the degree and the equation of the projection. Over
   C it needs good reduction at the prime. Not a probe of other functions at the point: a function's valuation along
   the branch is 0 iff it is non-zero at the start point, so composing it with the branch says nothing beyond its value
-  there (M73: F1..F5 along both E_T branches).
+  there (M73: F1..F5 along both E_T branches). The bound can be far from the truth: E_T's component through M65's
+  real jet meets h = 1 in at least 183889 points (M79, numerical; K79), so no dense finder reaches E_T's degree.
 - Evidence: exact mod p (M70 REVIEW verdict 6: reruns, compose check to t^8192, control at D = 125; M73 REVIEW
   verdict 4 for the limit). Source: `swarm/M70/et_newton.py`, `swarm/M70/review/ref_branch.py`; `swarm/M73/REVIEW.md`;
-  added 2026-11-22 by the referee of M70; rewritten 2026-11-22 by the batch referee of M68, M69, M73
-- Reopen if: a structured (Hermite-Pade) solver is needed past D of about 125 (`rounds/R10/IDEAS.md` I40).
+  `swarm/M79/REVIEW.md`; added 2026-11-22 by the referee of M70; rewritten 2026-11-22 by the batch referee of M68,
+  M69, M73, 2026-11-23 by the referee of M79
+- Reopen if: a structured (Hermite-Pade) solver is needed past D of about 125 for a curve of moderate degree
+  (`rounds/R10/IDEAS.md` I40); not for E_T.
 
 ### K28. Re-centring along the axis: stage L+1 is stage L prolonged along xi; M40's test is a filter
 - Lesson: A stage-(L+1) jet re-centred along the axis gives a Zariski tangent vector of the stage-L variety (M32 Lemma
@@ -543,7 +546,8 @@ header. msolve usage: `rules/LANE.md`; cluster operations: `rules/CLUSTER.md`; l
   by comparing factor sets (no resultants), and each common factor is decided by an exact rank test over Q(t0)
   (regular representation, or Singular over the number field). With two parameters left, "no factor common to all
   orders" already gives a FINITE exceptional set (not located); common curves are decided by the one-parameter method
-  along them. Per-row factor sets (only the contents in the final row's history) are sharper than the global list.
+  along them, the finite set itself without locating it by K80 (M80). Per-row factor sets (only the contents in the
+  final row's history) are sharper than the global list.
   Pivot orders matter: with M75's rule "one of the few smallest rows" the bivariate candidate sets reached degree 3322
   (all artefacts); random or other orders leave different, few common factors, and at every one met so far Prop. 1
   held. A pivot-independent measurement of the true exceptional polynomial: Singular quotient(Mac_K, gen(e_u)) over
@@ -564,10 +568,37 @@ header. msolve usage: `rules/LANE.md`; cluster operations: `rules/CLUSTER.md`; l
   no container for Gamma11 without higher Macaulay degrees (M75's Idea A, CLAIM mod p).
 - Evidence: exact, ACCEPTED ([[f835a25f|The v_s0 = 0 half of J11 is injective off a curve of X41's chart (M75)]];
   [[eae5508f|The v_s0 = 0 half of J11 on the five lines outside X41's chart (M76)]]; [[b10530d6|The v_s0 = 0 half of
-  J11 is injective off finitely many points of X41's chart (M76)]]). Source: `swarm/M75/theorem.md`, `macelim.py`,
+  J11 is injective off finitely many points of X41's chart (M76)]]; [[2b24f666|The v_s0 = 0 half of J11 at the finite
+  set F of X41's chart (M80)]]). Source: `swarm/M75/theorem.md`, `macelim.py`,
   `generic_verify.py`, `swarm/M75/REVIEW.md` (verdicts 2-3); `swarm/M76/theorem.md`, `uelim.py`, `rootcheck.py`,
   `chart2_elim.py`, `swarm/M76/REVIEW.md`; added 2026-11-23 04:21 by the referee of M75; rewritten 2026-11-23 10:12 by
   the referee of M76
+
+### K80. A finite exceptional set certified without locating it: generic rank, one prime, l-adic Newton polygons
+- Lesson: when a criterion holds wherever a polynomial matrix A(p) has its generic rank rho (K77: every e_U in the row
+  space) and the exceptional set F is finite but known only as the common zeros of several multipliers (one factor set
+  per elimination order), certify rank rho at every point of F at once:
+  - rho exactly over Q(p) (fraction-free elimination; the UPPER bound is what makes rank rho at a point enough);
+  - the rank at a point is at least the rank at its reduction modulo a prime above l (number-field points included),
+    so it suffices that every point of F is integral above l and reduces to an orbit of rank rho;
+  - integrality: if every coefficient of every factor is an l-unit, the l-adic tropical curve of a factor is the
+    normal fan of its Newton polygon; a point with l in a denominator lies on a ray common to a factor of every order,
+    with a common root of the edge polynomials MOD l (gcd in F_l[t], not over Q). The common branches that survive
+    (structural ones toward the chart's boundary) get the same test locally, in a toric chart or after one blow-up;
+  - enumerate all reductions (resultants of each base-order factor with each order's factors mod l, gcds, factors
+    over F_l and F_(l^k)) and rank each orbit; low-rank orbits must be excluded by the local test.
+  No resultant over Q and no point is located. One prime suffices (exact computations plus Lemmas P and V; an unlucky
+  prime fails an assertion or a test, it cannot pass falsely); a second prime and second code are the cross-check.
+- Scope: M80, the v_s0 = 0 half of J11 on X41's chart: M76's F (eight orders, about 250 undecided factors up to
+  degree (93, 50)); A_2 153 x 137 over Q[r, z], rho = 96; mod 2^61 - 1 about 44 orbits per target, rank 96 except at
+  five non-chart points; 4-8 min per prime for three targets on one core. Exact resultants of factor pairs (41 s to
+  minutes per pair, about 10^3 pairs) and Sylvester-degree integrality (resultant degrees drop at the common
+  branches) were the dead routes. Pitfalls: assert the unit coefficients at every prime and in every chart; a checker
+  must also verify that every expected test ran (M80 REVIEW, Errors 1). Needs a rank criterion: not at stage 10, where
+  only two of three U are in the generic row space (K77).
+- Evidence: exact, ACCEPTED ([[2b24f666|The v_s0 = 0 half of J11 at the finite set F of X41's chart (M80)]]). Source:
+  `swarm/M80/theorem.md`, `certify.sh`, `swarm/M80/REVIEW.md` (verdicts 1-6; third prime, the referee's own
+  integrality and enumeration code, an exact point of F over Q(i)); added 2026-11-23 13:24 by the referee of M80
 
 ## Local analysis at infinity, escaping solutions
 
@@ -656,8 +687,9 @@ header. msolve usage: `rules/LANE.md`; cluster operations: `rules/CLUSTER.md`; l
   leading-system solution is realised by some small perturbation of the generators). Escape is an ideal-level
   question: off Gamma11 every stage-11 solution with s0 != 0 satisfies c(h0, g0) + s0 lambda(a, xi) . N = 0. Reduce
   first with M64's product coordinate: if a_n is the lowest unbounded background, the jets translate at stage n + 3
-  into bounded non-symmetric jets converging to a finite point of L; n = 8 is excluded where the v_s0 = 0 half holds,
-  n = 7 and n = 6 become finite-background questions at stages 10 and 9 (a non-symmetric germ at a resonance: I48,
+  into bounded non-symmetric jets converging to a finite point of L; n = 8 is excluded where the v_s0 = 0 half holds
+  (for every g0 != 0: [[5dcb6653|The v_s0 = 0 half of J11 along the symmetric jets is injective]], M80), n = 7 and
+  n = 6 become finite-background questions at stages 10 and 9 (a non-symmetric germ at a resonance: I48,
   [[bb4140b9|The stage-10 second-order class has no zero on the normalized resonances (M77)]], and its stage-9
   analogue; or a failure of the v_s0 = 0 half there, which at stage 9 happens on a curve), and only n <= 5 is left,
   where no generator-level method can decide.
@@ -702,12 +734,14 @@ header. msolve usage: `rules/LANE.md`; cluster operations: `rules/CLUSTER.md`; l
   line) or a non-reduced fibre (about 0.8/p); at 65521 one point in 200 (M68). The cover's monodromy group is S_536
   ([[13abce5a|Monodromy of the stage-9 cover of (AX)(i) is S_536 (M68)]]), so an F_p-point carries an F_p-rational
   stage-9 jet with probability about 1 - 1/e. Measure the fibre degree per prime and per point before reading hits or
-  labelling fibres as generic.
+  labelling fibres as generic. A census cannot size a plane section: the censuses saw O(1) points of E_T per plane,
+  while its component through M65's real jet has at least 183889 points over h = 1 (M79, numerical; K79).
 - Evidence: CLAIM mod p (census), heuristic (reading); the monodromy exact, accepted in outline. Source: M41
   `result.md`, `census.py`, `REVIEW.md`; `rounds/R8/RESULTS_REVIEW.md` item 1; `swarm/M67/PRIOR_ART.md` (bad primes),
-  `swarm/M67/REVIEW.md` (verdicts 5-6); `swarm/M68/PRIOR_ART.md` T1-T4, `swarm/M68/REVIEW.md` (verdicts 1-5); added
-  2026-11-19 by the referee of M41; rewritten 2026-11-20 by the round-8 knowledge review, 2026-11-22 by the round-9
-  knowledge review, by the referee of M67's census and by the batch referee of M68, M69, M73
+  `swarm/M67/REVIEW.md` (verdicts 5-6); `swarm/M68/PRIOR_ART.md` T1-T4, `swarm/M68/REVIEW.md` (verdicts 1-5);
+  `swarm/M79/REVIEW.md` (verdict 1); added 2026-11-19 by the referee of M41; rewritten 2026-11-20 by the round-8
+  knowledge review, 2026-11-22 by the round-9 knowledge review, by the referee of M67's census and by the batch
+  referee of M68, M69, M73, 2026-11-23 by the referee of M79
 
 ## Numerics
 
@@ -752,12 +786,19 @@ header. msolve usage: `rules/LANE.md`; cluster operations: `rules/CLUSTER.md`; l
   - pitfalls (M65): Python max() and < on overlapping arb balls are no order (a maximum returned the first ball); a
     Jacobian missing terms gave linear Newton convergence at a fixed rate and a failing Krawczyk at a correct zero
     (print the convergence history; test J against central differences); per-coordinate relative scaling stalls a
-    tracker or reports false folds when a coordinate crosses 0 (scale by level groups).
+    tracker or reports false folds when a coordinate crosses 0 (scale by level groups);
+  - over C (M79 and its referee): float64 suffices in M70's 11 x 11 kernel form (the large jet coordinates are
+    eliminated); in M56's raw 56 x 56 system float64 Newton and tracking work with column scaling at most points but
+    fail at |s| ~ 1e-6 (scaled condition 1e21) and overflow where jet coordinates reach 1e20; complex Krawczyk (acb) at
+    400 bits certifies a point of the raw system in about 2 s (w on 26 columns of C chosen per point by pivoted QR,
+    scaled by powers of two from the ball bounds).
 - Scope: M40's `m40_float.py`, `m40_real.py`, `t13_real.py` (float64) against `t17`, `t18` (exact, 50 digits) at
-  (1,6,1) and (1,6,3/5); M56 on (h, g) = (1, 6); M65 (E_T(R) on M56's Q-model, CORE10's real cover, 1600-4400 bits).
+  (1,6,1) and (1,6,3/5); M56 on (h, g) = (1, 6); M65 (E_T(R) on M56's Q-model, CORE10's real cover, 1600-4400 bits);
+  M79 (E_T over C at h = 1, about 5000 certified points).
 - Evidence: exact against float comparison; M56 items refereed. Source: M40 `NOTES.md` (dead ends), `REVIEW.md`;
-  `swarm/M56/REVIEW.md`; `swarm/M65/result.md` Sec. 5, `REVIEW.md` (verdicts 4-5, Errors 5); added 2026-11-19 by
-  the referee of M40; rewritten 2026-11-22 by the round-9 knowledge review
+  `swarm/M56/REVIEW.md`; `swarm/M65/result.md` Sec. 5, `REVIEW.md` (verdicts 4-5, Errors 5); `swarm/M79/REVIEW.md`
+  (verdicts 1-2); added 2026-11-19 by the referee of M40; rewritten 2026-11-22 by the round-9 knowledge review,
+  2026-11-23 by the referee of M79
 - Reopen if: a weighting of the jet coordinates by level brings the real jets to size O(1).
 
 ### K24. Calibrate before reading a numerical result as evidence
@@ -814,3 +855,25 @@ header. msolve usage: `rules/LANE.md`; cluster operations: `rules/CLUSTER.md`; l
   Determine the codimension before reading "no kernel on a scan" as rigidity, or a found kernel as generic.
 - Evidence: numerical, referee-reproduced. Source: M45 `onetorus.py`, `regular.py`, `hp.py`, `theorem.md`
   Lemma 3, `REVIEW.md`; added 2026-11-19 by the referee of M45
+
+### K79. Numerical monodromy sizes a fibre where F4 and censuses cannot
+- Lesson: From one regular point, numerical monodromy over a parameter line (a fixed set of loops, every (point,
+  loop) pair tracked, conjugates added at a real parameter value) collects distinct verified fibre points fast, and
+  each can be made exact afterwards by a complex Krawczyk test in an independent model of the same variety. The size
+  comes only from overlaps of independent runs and the saturation of one large orbit: within one run the recaptures
+  are structural (relations among the loops), so single-walk capture-recapture underestimates by orders of magnitude.
+  Record every detour a task takes: an edge "point -(loop)-> point" whose path is not recorded cannot be re-tracked.
+- Scope: M79 on E_T of (AX)(i) over h = 1 from M65's real jet: M70's 11 x 11 kernel form in float64 (0.7 ms an
+  evaluation, 0.15-2 s a loop), local and 4 x 62 cluster cores for 100 min: 183952 points, at least 183889 verified
+  (numerical; [[edc3b52d|E_T's component through M65's jet meets h = 1 in >= 183889 points (M79)]]); the size a few
+  1e5 (heuristic: pooled overlaps 2.3e5, saturation 2.5e5, both still rising). The referee certified 5264 of the
+  points (5200 a uniform sample) in M56's raw 56 x 56 system ([[902f1626|E_T has more than 10^4 points over h = 1
+  (M79)]]; acb Krawczyk at 400 bits, about 2 s a point; float64 overflows where jet coordinates reach 1e20 and fails
+  at |s| ~ 1e-6: start those in acb) and re-tracked edges in that system (RK4, 10-50 times the kernel form's steps).
+  Not a count: no closed orbit, no trace test, no upper bound. HomotopyContinuation.jl could not be the second engine
+  locally (its symbolic build of the 130727-term system passed 2.5 GB in 10 s). Cluster copies of a file that the job
+  rewrites held a zero-filled block (drop rows with exact zeros; re-verify).
+- Evidence: numerical (the bound), exact (the certified points), heuristic (the size). Source: `swarm/M79/result.md`,
+  `swarm/M79/REVIEW.md` (verdicts 1-5), `swarm/M79/review/`; added 2026-11-23 by the referee of M79
+- Reopen if: an exact count is needed (close one orbit, about 3e6 tasks or 25 h on 62 cores, then a trace test), or
+  another fibre has a known regular point (E_T on h = 0, the curves of I40).

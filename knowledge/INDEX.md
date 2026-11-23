@@ -1,4 +1,4 @@
-Last updated 2026-11-23 10:30 by the referee of S1 (Claude Opus 5.5)
+Last updated 2026-11-23 13:24 by the referee of M80 (Claude Opus 5.5)
 
 # Knowledge base: index (read by every agent at start)
 
@@ -23,7 +23,7 @@ Entry format in the topic files (omit "Reopen if" when it does not apply):
     - Reopen if: <what would make the approach worth trying again>
 
 Rules: rewrite, do not append (no "Update" bullets; history is in git); change the index line with the entry; a new
-entry only when none fits (next free K79); superseded entries are deleted, with a row in `review_log.md` (reason, what
+entry only when none fits (next free K81); superseded entries are deleted, with a row in `review_log.md` (reason, what
 superseded them, the commit that still holds the text); every index line states its scope. Tags: [AX] (AX)-family incl.
 (AX0), (AX_p); [Q5] general case; [sym]; [W] closed lines; [constr]; [real]; [pressure]; [GB] Gröbner/F4; [msolve];
 [cert] over Q; [num]; [census]; [engine] second engines; [cluster]; [tool]; [brief]; [review]; [git].
@@ -131,8 +131,8 @@ superseded them, the commit that still holds the text); every index line states 
 - K50 [W] L2's (W) branch does not bifurcate by first-order bending from a B_phi = 0 cylinder whose B0 has a critical
   point (r^5, ACCEPTED); other bases, finite c_a open.
 - K63 [AX][GB] (AX)(i): no plane fits in 3 GB in any direct-F4 form tried (charts, subsets, rescaling, stage 11,
-  weighted; E_T forms die on a line already, its components having degree >= 126 mod p, M70); lines are cheap; the
-  cost is the second parameter. Do not brief a cluster run of the full system or of a
+  weighted; E_T forms die on a line already, and E_T has more than 10^4 points over h = 1, M70, M79); lines are
+  cheap; the cost is the second parameter. Do not brief a cluster run of the full system or of a
   plane calibration (M51's referee); the named calibration (M48's chart AN) timed out, so direct DRL F4 for (i) is
   closed. CORE10's split charts and the weighted order not tried on the cluster; (ii-a)'s split core closed only its
   special chart (K18). One plane (h0 = 3, stage 11) was decided mod p by certificates (K67, X38).
@@ -195,7 +195,8 @@ superseded them, the commit that still holds the text); every index line states 
   h g s != 0 (M70, exact); at h = 0 a sixth (e7_5) enters the odd core.
 - K46 [num][real] Real invariant stage-9 jets: exact Q-models at multiprecision points, Krawczyk at 2000 bits (M56);
   a second model by a parametric Krawczyk (parameters in the box, not at the midpoint) with exact invariants matched
-  (M65).
+  (M65); over C float64 in M70's kernel form (raw system: column scaling, fails near s = 0), complex Krawczyk at 400
+  bits, 2 s a point (M79).
 - K47 [num] A large root is not an escaping root: follow one root across >= 3 eps (M42, M43, M46).
 - K49 [num] Periodic linear problems: monodromy of the index-reduced ODE; find the codimension of kernels (M45).
 - K53 [AX][cert] Escape to a boundary point uniformly in p by one embedded length L(p) >= L(p0); no weights; cleared
@@ -236,12 +237,20 @@ superseded them, the commit that still holds the text); every index line states 
   row module = no kernel at any background; coprime contents of several fraction-free orders give the generic
   statement by gcds (M75, J11's v_s0 = 0 half, 2 min where msolve did not finish in 3 GB); Macaulay-linearise all
   parameters but one and the contents are univariate: exceptional sets exact by comparing factors, then number-field
-  rank tests (M76: the five lines exact in seconds; the chart off finitely many points); sufficient only; not at
-  stages 9-10.
+  rank tests (M76: the five lines exact in seconds; the chart off finitely many points; the finite set by K80);
+  sufficient only; not at stages 9-10.
+- K80 [AX][cert] A finite exceptional set certified without locating it: exact generic rank, rank at a point >=
+  rank at its reduction mod one prime, l-adic integrality by Newton polygons with unit coefficients plus local tests
+  at the common branches, all reductions enumerated mod l (M80: the v_s0 = 0 half of J11 at M76's F, 5 min per
+  prime); no resultant over Q; needs a rank criterion.
 - K78 [AX][sym] Escape along L at stage 11: generator-level leading systems only exclude, with or without the
   quadratic terms (Lemma D, M78: N is dominated off explicit curves); raw face cones without torus zeros are
   exclusions, the rest needs the ideal level; M64's product coordinate turns a7-/a6-lowest escape into stage-10/9
   finite-background questions; a2..a5 lowest: open (M75).
+- K79 [num][cert] A large fibre from one regular point: numerical monodromy (fixed loops, every (point, loop) pair,
+  conjugates) gives verified points fast, a complex Krawczyk in an independent model makes them exact (2 s each); the
+  size only from cross-run overlaps and one orbit's saturation (within-run recaptures are structural); record detours
+  (M79: E_T over h = 1, >= 183889 points, a few 1e5; HC.jl's symbolic build died at 2.5 GB).
 
 ## Process (`process.md`)
 

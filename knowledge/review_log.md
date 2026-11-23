@@ -1,4 +1,4 @@
-Last updated 2026-11-23 10:30 by the referee of S1 (Claude Opus 5.5)
+Last updated 2026-11-23 13:41 by the referee of M80 (Claude Opus 5.5)
 
 # Knowledge reviews
 
@@ -440,3 +440,27 @@ By the referee of S1 (`swarm/S1/REVIEW.md`, Knowledge changes). One row per entr
 | attempts.md | A | (AX)(i): S1 line | S1 refereed: dictionary (= M32 Sec. 2, now jet-intrinsic), no physical reading of the ledger's loci, iota_1 not a symmetry of D (CLAIM) |
 | attempts.md | A | Q8 line rewritten | X8's entry said "third-order solutions, fourth-order floor" (its brief's title); its result is no third-order solution in one stellarator-symmetric QA basin (CLAIM); X31 V2 and S1's P1 (I53) added |
 | K68 | P | kept | S1 ran without a prior-art check (the user's choice) and re-derived M32 Sec. 2 (round 3) as new: one more instance of "never skip the check for a new question"; no rewrite needed |
+
+## Review of M79 (23 Nov)
+
+By the referee of M79 (`swarm/M79/REVIEW.md`, Knowledge changes). One row per entry touched.
+
+| Entry | File | Action | Reason |
+|---|---|---|---|
+| K79 | T | new (index line) | M79 (verdicts 1-5): numerical monodromy sized E_T's fibre over h = 1 where F4 (P43) and censuses could not; the referee's complex Krawczyk made 5264 of its points exact; within-run capture-recapture failed; unrecorded detours made cluster edges irreproducible |
+| K63 | M | rewritten (index line) | M79 (verdicts 1-2): E_T has more than 10^4 points over h = 1 (exact), its component through M65's jet at least 183889 (numerical): no plane section of E_T is in reach; P43's death and P31's prospects recorded |
+| K54 | T | rewritten (scope) | M79 (verdict 1): the censuses' O(1) E_T points per plane against more than 1e5 over C: a census cannot size a plane section |
+| K73 | T | rewritten (scope, reopen) | M79 (verdict 1): E_T's degree over h is at least 183889, far past the relation finder; the Hermite-Pade extension is moot for E_T |
+| K46 | T | rewritten (a bullet over C; scope; index line) | M79 and its referee: float64 suffices in M70's kernel form; in the raw 56 x 56 system only with column scaling and not near s = 0 or at huge jets; complex Krawczyk at 400 bits in 2 s a point |
+| attempts.md | A | (AX)(i): M79 line; I44 tried; I56, U26 in the open leads | M79 refereed |
+
+## Review of M80 (23 Nov)
+
+By the referee of M80 (`swarm/M80/REVIEW.md`, Knowledge changes). One row per entry touched.
+
+| Entry | File | Action | Reason |
+|---|---|---|---|
+| K80 | T | new (index line) | M80 (verdicts 1-6): a finite exceptional set known only as common zeros of multipliers certified without locating it (generic rank, reduction mod one prime, l-adic Newton-polygon integrality, local tests, all reductions enumerated); 5dcb6653 proved |
+| K77 | T | rewritten (one sentence, evidence, index line) | the unlocated finite set of the two-parameter form is now decided by K80 |
+| K78 | T | rewritten (one pointer) | the n = 8 case of M64's product reduction: the v_s0 = 0 half now holds for every g0 != 0 (5dcb6653 proved) |
+| attempts.md | A | (AX)(i): M80 line; open leads: I49 worked | M80 refereed |

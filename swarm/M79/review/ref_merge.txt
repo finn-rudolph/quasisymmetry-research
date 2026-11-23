@@ -1,0 +1,21 @@
+bfs_t1             138 rows,    0 with an exactly zero coordinate
+bfsB               549 rows,    0 with an exactly zero coordinate
+bfsC              6465 rows,    0 with an exactly zero coordinate
+bfsD              1118 rows,    0 with an exactly zero coordinate
+bfsE               627 rows,    0 with an exactly zero coordinate
+cl/bfs_s11       36643 rows,    0 with an exactly zero coordinate
+cl/bfs_s12       27153 rows,    0 with an exactly zero coordinate
+cl/bfs_s13      145400 rows,  746 with an exactly zero coordinate
+cl/bfs_s14       35037 rows,    0 with an exactly zero coordinate
+probe_B1.npy        32 rows,    0 with an exactly zero coordinate
+probe_B2.npy       148 rows,    0 with an exactly zero coordinate
+probe_P3.npy       167 rows,    0 with an exactly zero coordinate
+probe_P4.npy       169 rows,    0 with an exactly zero coordinate
+prior               23 rows
+all rows: 252923; with conjugates: 505846
+distinct points at identification threshold 1e-09: 189346
+distinct points at identification threshold 1e-06: 183952
+distinct points at identification threshold 1e-04: 183952
+distinct points at identification threshold 1e-03: 183952
+mine in union_final: 183952 of 183952 found within 1e-6 (largest nearest distance 0.0e+00)
+union_final in mine: 183952 of 183952 found within 1e-6 (largest nearest distance 0.0e+00)

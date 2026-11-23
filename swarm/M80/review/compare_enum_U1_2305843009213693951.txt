@@ -1,0 +1,3 @@
+floc incidences 44, referee incidences 44
+identical multisets ([E:F_l], rank, rational point of degree-1 orbits): True
+low-rank (rank < 96) incidences: floc [((1, 22, ('0', '-1')), 1), ((1, 22, ('0', '16')), 1), ((1, 22, ('0', '24')), 1), ((1, 39, ('-8', '40')), 10), ((1, 94, ('2', '0')), 2)]; referee [((1, 22, ('0', '-1')), 1), ((1, 22, ('0', '16')), 1), ((1, 22, ('0', '24')), 1), ((1, 39, ('-8', '40')), 10), ((1, 94, ('2', '0')), 2)]

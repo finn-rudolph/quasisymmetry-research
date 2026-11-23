@@ -1,4 +1,4 @@
-Last updated 2026-11-23 10:30 by the referee of S1 (Claude Opus 5.5)
+Last updated 2026-11-23 13:27 by the referee of M80 (Claude Opus 5.5)
 
 # Knowledge base: ledger of attempts per open statement
 
@@ -192,6 +192,16 @@ D_ell = {g0 s0 != 0, g0 (g0 - 4h0 + 4s0) > 0} ([[6394de0d|Scope of (AX) in Theor
   finish (600 s; the referee's on h0 = 0: none in 1500 s); exact resultants to locate F not attempted (factor degrees
   up to (93, 50)). Scope: first order along L, the edge s0 = 0; decides (i) at no point of D_ell.
   `swarm/M76/result.md`, `swarm/M76/theorem.md`, `swarm/M76/REVIEW.md`.
+- M80 (round 10, Opus; I49, computational, 150 min): M76's finite set F decided without locating it (K80): the
+  A2-Macaulay matrix has generic rank 96 (exact), rank at a point >= rank at its reduction mod l = 2^61 - 1, every point
+  of F is integral above l (l-adic Newton polygons with unit coefficients; four structural branches at the chart's
+  boundary excluded by local tests), and all reductions have rank 96 except five non-chart points no point of F
+  reaches ([[2b24f666|The v_s0 = 0 half of J11 at the finite set F of X41's chart (M80)]], ACCEPTED). With the two M76
+  parts this proves [[5dcb6653|The v_s0 = 0 half of J11 along the symmetric jets is injective]] (exact, relative to
+  qexp and X41's reductions). Stopped: done (at its budget, with a cross-check on the M76 referee's three orders
+  unfinished). Dead: exact resultants of factor pairs (minutes each, ~10^3 pairs); Sylvester-degree integrality.
+  Scope: first order along L, stage 11, the edge s0 = 0. `swarm/M80/result.md`, `swarm/M80/theorem.md`,
+  `swarm/M80/REVIEW.md`.
 - M74 (round 10 prior-art check, no lane; I42): M40's rank C <= 26 identity one stage up, the odd stage-10 block of
   M40's engine reduced by M70's staircase. Stopped: answered by the first test: the block is overdetermined by nine
   (M66's nine odd functionals), its 15 x 6 core has jet-dependent entries in every row, and no jet-independent row in
@@ -223,6 +233,15 @@ D_ell = {g0 s0 != 0, g0 (g0 - 4h0 + 4s0) > 0} ([[6394de0d|Scope of (AX) in Theor
   Galois data; M23's first-order involution is not a symmetry of the stage-9 escape locus D (CLAIM, 65521, 6 points per
   plane). Stopped: question answered. Scope: readings only; decides nothing. Proposals: I53 (near-axis periodicity, a Q8
   question), I54, I55. `swarm/S1/result.md`, `swarm/S1/REVIEW.md`.
+- M79 (round 10, Opus; measurement; I44, U20): the size of E_T's fibre over h = 1 by numerical monodromy from M65's
+  real jet (M70's kernel form in float64; local runs and 4 x 62 cluster cores, 100 min). Outcome: 183952 points, at
+  least 183889 verified ([[edc3b52d|E_T's component through M65's jet meets h = 1 in >= 183889 points (M79)]],
+  numerical); the referee certified 5264 of them in M56's raw model, so E_T has more than 10^4 points over h = 1
+  ([[902f1626|E_T has more than 10^4 points over h = 1 (M79)]], exact); size a few 1e5 (heuristic; the estimates
+  still rose with the sample); 1130 real points, 434 in D_ell (I56). Stopped: measurement done; route 1 (one section
+  lifted along h) and every route that needs a complete plane section of E_T are priced out (2e4-9e4 core-h), and
+  M70/ET_PLANES P31 cannot be expected to finish. Scope: one component over C (no start point for others); no closed
+  orbit, no trace test, no upper bound. K79; `swarm/M79/result.md`, `swarm/M79/REVIEW.md`.
 - Guard locus h0 = 0: AXh0 (M27, ran in round 7, stage 10, 65521): no answer in 22 h at 70 GB; M31 H9 (stage 9 on
   h0 = 0, 65521 only): H9i timeout at 5 h 33 min, 68 GB, the (ii-a) parts OOM-killed at 128 GB; M51's h0 = 0 core (41
   equations in 12 unknowns): degree-12 wall at 3 GB; census only (M41); M64's count: functions from stage 7, stage 9
@@ -239,13 +258,15 @@ D_ell = {g0 s0 != 0, g0 (g0 - 4h0 + 4s0) > 0} ([[6394de0d|Scope of (AX) in Theor
   p), I5 (nothing lighter than the five functions), I20 (X40), I24 (M67: census, no quadruple zero); set aside: I6.
   Tried in round 10: I3 (X41, partly: the stage-11 local statement near L), I43 (answered for the constructed
   points by X41; M75, partly: the v_s0 = 0 half generic exact, escape reduced; left: I49-I52), I50 (M76: worked, the
-  lines exact), I49 (M76, partly: the chart off a finite set F, not located), I42 (M74: no identity),
-  I48 (M77: census, plane on the cluster), I52 (M78: void at generator level). Open, in
+  lines exact), I49 (M76, partly: the chart off a finite set F; M80: worked, F decided, 5dcb6653 proved), I42 (M74: no identity),
+  I48 (M77: census, plane on the cluster), I52 (M78: void at generator level), I44 (M79: E_T's sections are far too
+  large for route 1). Open, in
   `rounds/R10/IDEAS.md` (numbers kept): I17 (smaller necessary subsystems), I18 (the bigrading as elimination
   weights), I23 (h0 = 0 through its stage-7/8 functions), I25 (X38's route at stage 10 or with a second exporter on
   the conic), I26 (the prescribed contact derivative), I27 (closure at singular fibres), I28 (collinearity on H), I29
-  (certified real exclusion on boxes of D_ell), I39, I40 (M70: ET0, Newton degree probes; I41 answered by M73); ledger
-  U2, U3 (rest), U5, U10-U12, U14, U15, U17-U20, U23, U24 (M75).
+  (certified real exclusion on boxes of D_ell), I39, I40 (M70: ET0, Newton degree probes; I41 answered by M73), I56
+  (stage 10 at E_T's real points over h = 1, M79); ledger U2, U3 (rest), U5, U10-U12, U14, U15, U17-U20, U23, U24
+  (M75), U26 (M79).
 
 ## (AX)(ii-a) first target (no stage-10 jet with nr2 != 0), mod p and over Q
 

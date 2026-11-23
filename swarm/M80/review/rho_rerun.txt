@@ -1,0 +1,3 @@
+K=2 seed=0: 153 Macaulay rows, 137 columns; pivots: 96 (of them 93 in non-target columns, 3 in the 3 target columns (0,U_m)); pool empty; rho = 96; 192.5s
+K=2 seed=5: 153 Macaulay rows, 137 columns; pivots: 96 (of them 93 in non-target columns, 3 in the 3 target columns (0,U_m)); pool empty; rho = 96; 87.6s
+elapsed 281 s (rho.py 2 0 and rho.py 2 5, taskset -c 4-5)

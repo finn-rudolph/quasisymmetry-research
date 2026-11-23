@@ -230,10 +230,12 @@ Rewrite an entry when its lesson changes; do not append updates.
   formulations (DRL and weighted; weighted degree 17-19, ~30k pairs). The plane's cost is the second parameter, not the
   order (the in-plane generic line closes at the same degree in 9 s). Do not brief a cluster run of the full system or
   of a plane calibration. Reducing (i) to its container E_T does not make a plane small: the odd sector is a 6 x 6
-  core, but E_T's components through its known F_p-points have degree >= 126 (mod p), and every E_T form (kernel, chart,
-  reduce_ff) died at 3 GB on a line already (M70). One plane was decided by another route: line certificates
-  interpolated to the plane, their finite residual closed by F4 on a curve (X38: h0 = 3 at stage 11, mod two 31-bit
-  primes, about 100 core-h; K67).
+  core, but E_T is large: more than 10^4 points over h = 1 (exact), at least 183889 on the component through M65's
+  real jet (numerical) and a few 1e5 (heuristic) ([[edc3b52d|E_T's component through M65's jet meets h = 1 in >=
+  183889 points (M79)]]); its components through the known F_p-points have degree >= 126 (mod p), and every E_T form
+  (kernel, chart, reduce_ff) died at 3 GB on a line already (M70). One plane was decided by another route: line
+  certificates interpolated to the plane, their finite residual closed by F4 on a curve (X38: h0 = 3 at stage 11, mod
+  two 31-bit primes, about 100 core-h; K67).
 - Scope: msolve 0.11, 3 GB, 65521 / 65519; stage-12 export of a plane > 3 GB. On the cluster: round 7's unsplit
   symbolic runs in other formulations (M25 AX, M27 AXP1) gave no answer in 22-24 h at up to 380 GB; the free
   calibration M51's referee named instead of a plane run, M48's C10SYM chart AN (chart Q != 0 of a 3-parameter
@@ -245,13 +247,16 @@ Rewrite an entry when its lesson changes; do not append updates.
   through a known E_T point in the kernel form (EC9 + N [w; v], 11 unknowns) and the chart form (F4 degree 13-14), the
   plane h = 23 mod 43 (F4 degree 14, 123k x 542k), the prior check's reduce_ff form on a plane at 6 GB; weighted
   orders blocked (no weight vector covers every unknown) ([[29d8475f|E_T mod 43, 53: smooth points on components of
-  degree >= 126 (M70)]]); on the cluster M70/ET_LINES and M70/ET_PLANES (with controls) are the test.
+  degree >= 126 (M70)]]); on the cluster the plane h = 23 mod 43 died at 398 GB in F4 degree 36 (M70/ET_PLANES P43),
+  and the plane h = 1 mod 2^31 - 1 (P31) is not expected to finish: its ideal has degree above 10^4 (M79 REVIEW).
 - Evidence: measured. Source: M51 `result.md`, `runs/results.jsonl`, `swarm/M51/REVIEW.md` (items 3, 8, Open ends);
   M60 `result.md`, `swarm/M60/REVIEW.md`; `swarm/M48/REVIEW.md` (Addendum 2026-11-20); `swarm/X38/REVIEW.md` (verdict
-  11); `swarm/M70/REVIEW.md` (verdicts 6-7); added 2026-11-19 by the referee of M51; rewritten 2026-11-22 by the
-  round-9 knowledge review and by the referee of M70
+  11); `swarm/M70/REVIEW.md` (verdicts 6-7); `swarm/M79/REVIEW.md` (verdicts 1-4); added 2026-11-19 by the referee
+  of M51; rewritten 2026-11-22 by the round-9 knowledge review and by the referee of M70, 2026-11-23 by the referee of
+  M79
 - Reopen if: the weighted order decides a plane of a split chart at cluster scale (M61/IIA10W), a plane log
-  converges, a formulation decides a plane of the Q != 0 part locally, or M70/ET_PLANES answers with its control.
+  converges, or a formulation decides a plane of the Q != 0 part locally. Not for E_T: its sections are too large
+  (M79).
 
 ### K66. (AX)(i) over R: no real mechanism; reality enters Theorem 1 only through the scope D_ell
 - Lesson: Inside the region Theorem 1 uses (D_ell = {g s != 0, g (g - 4h + 4s) > 0}, K6), (i) over R has the
