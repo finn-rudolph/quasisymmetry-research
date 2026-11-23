@@ -1,4 +1,4 @@
-Last updated 2026-11-23 14:40 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-23 17:15 by the orchestrator (Claude Opus 5.5)
 
 # Round 10: lanes
 
@@ -43,7 +43,7 @@ As in `rounds/R9/LANES.md` D; current list: `swarm/sw facts render --index --ope
 
 ## Lanes
 
-Next free IDs: M82 (Claude), X42 (Codex), S2. M77: check done, lane waits for M77/Q2PLANE; M78: check, no lane.
+Next free IDs: M84 (Claude), X42 (Codex), S2. Prior-art checks running: M82 ((ii-a) stage-11 certificate gate), M83 ((ii-a) mod-p UNIT to a proof). Strategy assessment: `STRATEGY_i.md`. M77: check done, lane waits for M77/Q2PLANE; M78: check, no lane.
 
 | ID | Question | Model, cores | Started | State |
 |---|---|---|---|---|

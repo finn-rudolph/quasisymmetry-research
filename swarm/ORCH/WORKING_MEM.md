@@ -1,4 +1,4 @@
-Last updated 2026-11-23 15:36 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-23 17:15 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -74,7 +74,11 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
   merge + re-verify: bound ~2.35e5). The user (15:30): I56 -> **M81** LAUNCHED 15:33
   (Opus max, cores 8-11, budget 18:05); not I47; a **strategy assessor** (Fable max, cores 4-7, ~2 h, writes
   rounds/R10/STRATEGY_i.md, no commit) on 'what settles (i) from here'. 14:48: four jobs cancelled by another uid;
-  resubmitted (the user): 30237130-33. The user declined for now: the edges-of-Z lane, moving P31 to mit_normal.
+  resubmitted (the user): 30237130-33. Strategy assessment done (rounds/R10/STRATEGY_i.md, committed): no route to
+  (i) within reach; the user (17:10) chose three: prior-art check M82 ((ii-a) stage-11 certificate gate, Opus xhigh,
+  cores 4-7), prior-art check M83 ((ii-a) mod-p UNIT -> proof, structural lane on Fable, cores 12-15), and a short
+  referee for the (i) container theorem (route A; rounds/R10/container_theorem.md, cores 0-3). All three RUNNING (17:12);
+  show the checks to the user, then launch. M81/ARCS 30244094 running. ORBIT s11, s13, s14 copied; s12 pending. The user declined for now: the edges-of-Z lane, moving P31 to mit_normal.
 - **Idea panel on (i)** (`rounds/R10/panel/`): dossier (64f252e); answers of Astra (073a490: certified real atlas of
   E_T with obstruction zeros; elliptic Positivstellensatz) and Opus (9a8dc75: one plane section of E_T, lifted along h
   by Newton, decides every plane mod p; certified real arcs of E_T; (R) one stage up as an identity). **Fable**: answer PARTIAL,
