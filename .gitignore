@@ -25,6 +25,7 @@ __pycache__/
 *.vrb
 *.xdv
 *.pdf
+!reports/guide.pdf
 
 # Generated build transcript
 /reports/build_output.txt
