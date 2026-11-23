@@ -1,0 +1,5 @@
+source 0ae16f24d3c6ef2457448e39f2de33a5ac1d6b72 Mon Nov 23 10:19:31 2026 +0100 v0.11.0-206-g0ae16f2
+znver4: built in 103 s; 0.11.0; SIMD flags: -mavx512bw -mavx512cd -mavx512dq -mavx512f -mavx512ifma -mavx512vbmi -mavx512vl 
+spr: built in 113 s; 0.11.0; SIMD flags: -mavx512bw -mavx512cd -mavx512dq -mavx512f -mavx512ifma -mavx512vbmi -mavx512vl 
+v3: built in 93 s; 0.11.0; SIMD flags: 
+rc=0

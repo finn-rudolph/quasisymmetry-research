@@ -1,0 +1,6 @@
+source f8009ce7b4ad211311ca2f72a929b975e4aa1155 Fri Jun 26 19:47:06 2026 -0400 v4.2.0
+compiler /orcd/software/core/001/spack/pkg/gcc/12.2.0/yt6vabm/bin/g++ g++ (Spack GCC) 12.2.0
+built in 35 s
+dmtcp_launch (DMTCP) 4.2.0
+License LGPLv3+: GNU LGPL version 3 or later
+rc=0

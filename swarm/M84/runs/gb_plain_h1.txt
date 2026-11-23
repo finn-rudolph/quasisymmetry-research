@@ -2,3 +2,8 @@
 Groebner.jl 0.10.11, Julia 1.12.1, threads 4, mode plain
 input lANr_h1_k24112_p65521.ms: 7 variables, 24 polynomials, 31646 terms
 after warm-up: maxrss 0.71 GB
+STEP groebner lANr_h1_k24112_p65521.ms p=65521: 71.9 s, UNIT, maxrss 1.98 GB
+STEP groebner lANr_h1_k24112_p65519.ms p=65519: 72.1 s, UNIT, maxrss 2.23 GB
+rc=0
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:34.81
+	Maximum resident set size (kbytes): 2336612

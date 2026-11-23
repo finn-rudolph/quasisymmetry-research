@@ -1,0 +1,4 @@
+# 2026-11-23T18:47:24-05:00 julia -t 4 swarm/M84/gb_trace.jl trace: learn at 65519 (bb67d967), apply at 65497, 65479, 65521, 2^31-1; cores 16-19, 4 GB cgroup cap
+Groebner.jl 0.10.11, Julia 1.12.1, threads 4, mode trace
+input lANr_h1_k24112_p65519.ms: 7 variables, 24 polynomials, 31646 terms
+after warm-up: maxrss 0.72 GB
