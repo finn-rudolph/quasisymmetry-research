@@ -46,3 +46,4 @@
 11-22 20:04 | ORCH | INFO | X41: sigma11_regular_plane and sigma11_candidate_plane at 65521, 65519 answered (elimination bases, 59 elements each, seconds): rounds/R10/cluster_out/X41_sigma11_regular_plane/ and X41_sigma11_candidate_plane/ (*.answer.txt). The Q jobs and the other requests run.
 11-22 20:10 | X41 | CLAIM | Both returned primes give constructed parameter quotient length1612, matching leading ideals; old/regular parameter equations agree. Modular CLAIM, not Q point count; checks ongoing. Full h=0 offset-exception container refined to degree69 in g^-2, coverage pending. NOTES.md.
 11-22 20:16 | X41 | CLAIM | Full h=0 normalized Gamma11 now contained in explicit W47(g^-2)=0 (<=94 values), exact coverage and W22 exclusion; independent rank-chain replay passed, remaining replays underway. hzero_full_container.md.
+11-22 20:16 | X41 | INFO | Timestamp correction in NOTES; no mathematical change. Main exact run and h=0 fibre work continue.

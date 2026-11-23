@@ -1,8 +1,8 @@
-Last updated 2026-11-22 20:18 by X41 (Codex)
+Last updated 2026-11-22 20:16 by X41 (Codex)
 
 Status: RESUMED by explicit user/orchestrator instruction. Turn1 report archived as result_turn1.md; the active target is all-parameter Sigma10 and Gamma11.
 
-## 2026-11-22 20:18: full h=0 coverage and independent modular checks
+## 2026-11-22 20:16: full h=0 coverage and independent modular checks
 
 - The missing h=0 coverage implication is now written in hzero_coverage.md, with exact source identities and a finite-flat torsionfree descent covering graph-exceptional fibres. Necessary original rows force F0,G0,H1new,H2new. Hence the full original normalized h=0 Gamma11 lies in W69(g^-2)=0. Independent arithmetic replay of the complete offset/rank/resultant chain passed in8.53s/60.6MB (check_hzero_rank.*); coverage replay is next.
 - Exact finite-algebra exclusion of W22 is complete: hzero_full_container.md Sec6 and hzero_rank_fibre22 manifest/four bounded shards. Every coefficient inverse has a Bezout witness; rank-zero offsets are excluded by a unit entry, and original rows have scalar-offset gcd1. This sharpens the full h=0 necessary container to W47(g^-2)=0, at most94 nonzero g values. W22 replay is pending. The W47 exact finite-algebra calculation is active as a light polynomial-arithmetic task; rational coefficient height is growing. A monic Euclidean alternative is prepared, not launched concurrently.

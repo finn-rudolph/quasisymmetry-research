@@ -1,0 +1,16 @@
+ROW 0 offset_degree 2 terms 227 constant_terms 0
+ROW 1 offset_degree 2 terms 736 constant_terms 0
+ROW 2 offset_degree 1 terms 80 constant_terms 0
+ROW 3 offset_degree 2 terms 299 constant_terms 0
+ROW 4 offset_degree 3 terms 2048 constant_terms 165
+ROW 5 offset_degree 3 terms 2048 constant_terms 165
+ROW 6 offset_degree 3 terms 1055 constant_terms 0
+ROW 7 offset_degree 3 terms 2872 constant_terms 186
+ROW 8 offset_degree 2 terms 372 constant_terms 0
+ROW 9 offset_degree 2 terms 490 constant_terms 0
+ROW 10 offset_degree 3 terms 1365 constant_terms 0
+ROW 11 offset_degree 2 terms 867 constant_terms 0
+ROW 12 offset_degree 3 terms 1055 constant_terms 0
+ROW 13 offset_degree 2 terms 227 constant_terms 0
+ROW 14 offset_degree 4 terms 5665 constant_terms 318
+ROW 15 offset_degree 3 terms 2872 constant_terms 186
