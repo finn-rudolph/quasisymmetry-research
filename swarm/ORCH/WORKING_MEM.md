@@ -49,7 +49,10 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
   triple-zero scheme; its Sec. 7 lists what it still meant to do). Fable's agent belonged to the previous session
   and cannot be resumed. The filter's shortlist is in `rounds/R10/panel/SHORTLIST.md` (ideas I42-I46): #1 the odd
   stage-10 block (I42), #2 X41's real Gamma11 pairs at s0 -> 0 (I43), #3 E_T's plane section, gated on P31 (I44),
-  #4 edges of Z (I45). Shown to the user 23:45; waiting for the user's choice.
+  #4 edges of Z (I45). The user (23:45): #1 and #2.
+  #1: M74's prior-art check running (Opus xhigh, cores 4-7, started 23:46; `swarm/M74/PRIOR_ART.md`, `MISSION.md`);
+  show the user, launch on the go. #2: after X41's referee, pass I43's two questions to X41 (orbit membership of the
+  four elliptic pairs; second-order obstruction there). #3 waits for P31; #4 later.
 - **Cluster, M70** (lane ended and refereed): ET_LINES L43, L31; ET_PLANES P31; ET_H0 65521, 65519, control run.
   P43 OUT OF MEMORY at 398 GB (21:05, OUT row). Outcomes need a cluster-result check (Opus xhigh) before the graph
   changes; ET_H0 `[1]` would give (AX)(i) on h0 = 0 via M40 Thm 2. When ET_PLANES P31 answers: launch the short lane
@@ -61,7 +64,7 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
   no second-plane campaign; I25(c) closed; I41 dropped; rule edits (26fa508); the patience rule for lanes (5523f11;
   K74); Q2 kept as stated.
 - Housekeeping noted: `rounds/R10/IDEAS.md` I3 says "being tried by X41"; K67 could name X38's h-degree wall (optional).
-- Next free IDs: M74, X42 (`swarm/ORCH/codex_lane.sh` accepts X1..X50).
+- Next free IDs: M75, X42 (M74: prior-art check of I42) (`swarm/ORCH/codex_lane.sh` accepts X1..X50).
 - Cancelling or otherwise destroying cluster jobs: only on the user's explicit go.
 
 ## Large files outside git
