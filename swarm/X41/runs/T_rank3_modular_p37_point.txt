@@ -1,0 +1,1 @@
+DONE 37 {'total': 1, 'parameter_guard': 0, 'q_zero': 0, 'Lambda_zero': 0, 'scalar_kernel_chart_empty': 0, 'first_constant_row_empty': 1, 'second_constant_row_empty': 0, 'later_row_empty': 0, 'hits': 0} seconds 2.534 rss_kb 67636

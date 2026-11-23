@@ -1,4 +1,4 @@
-# Last updated 2026-11-22 23:07 by X41 (Codex), independent assistant
+# Last updated 2026-11-22 23:45 by X41 (Codex), independent assistant
 """Independent Singular replay of the entire stage10 source/case-split chain."""
 import json,subprocess,itertools
 from pathlib import Path
@@ -68,7 +68,10 @@ def main():
     T=add('T',minor['T_scaled']);E=add('E',minor['common_divided_by_T']);eq(add('Common',minor['common_after_parameter_units'])+'-'+T+'*'+E,'COMMON_TE')
     eq(determinant([rows[i] for i in [0,1,4]])+'-(27/5)*r^2*(r+8)^2*'+T+'*'+E,'SINGLE_ACTUAL_MINOR_TE')
     assert len(link['all_minor_quotients_by_E'])==20
-    for rec in link['all_minor_quotients_by_E']:eq(determinant([rows[i] for i in rec['rows']])+'-'+E+'*'+add('MinorQuotient',rec['quotient_by_E']),'ALL_MINORS_DIVISIBLE_E')
+    assert link['all_maximal_minors_divisible_by_TE']
+    for rec in link['all_minor_quotients_by_E']:
+        quotient=add('MinorQuotient',rec['quotient_by_E']);eq(determinant([rows[i] for i in rec['rows']])+'-'+E+'*'+quotient,'ALL_MINORS_DIVISIBLE_E')
+        eq(quotient+'-'+T+'*'+add('TEMinorQuotient',rec['quotient_by_TE']),'ALL_MINORS_DIVISIBLE_TE')
     bgp={k:add('Background'+k,s) for k,s in bg['polynomials'].items()};eq(T+'-'+bgp['T'],'T_SOURCE');eq(E+'-'+bgp['E'],'E_SOURCE')
     for si,d in enumerate([scalar,scalar09]):
         direction=[add('Direction',s) for s in d['direction']];u=unit(d['cross_removed_parameter_unit']);a,b=rows[:2]

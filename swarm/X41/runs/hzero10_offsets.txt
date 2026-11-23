@@ -1,0 +1,13 @@
+ROW 0 [[9, 'T[0,2,3]']] degree 2 terms 75 constant 0
+ROW 1 [[9, 'T[2,0,3]']] degree 2 terms 163 constant 0
+ROW 2 [[9, 'T[2,3,0]'], [10, 'D[1,5,0]']] degree 1 terms 26 constant 0
+ROW 3 [[9, 'T[4,1,0]'], [10, 'T[3,2,1]']] degree 2 terms 106 constant 0
+ROW 4 [[9, 'D[4,0,1]'], [10, 'D[3,2,1]']] degree 3 terms 397 constant 19
+ROW 5 [[10, 'T[1,2,3]']] degree 3 terms 251 constant 0
+ROW 6 [[10, 'T[3,0,3]']] degree 3 terms 496 constant 19
+ROW 7 [[10, 'T[3,3,0]']] degree 2 terms 126 constant 0
+ROW 8 [[10, 'T[5,1,0]']] degree 3 terms 345 constant 0
+ROW 9 [[10, 'D[1,3,2]']] degree 3 terms 251 constant 0
+ROW 10 [[10, 'D[3,1,2]']] degree 3 terms 496 constant 19
+ROW 11 [[10, 'D[5,0,1]']] degree 4 terms 936 constant 36
+DONE bytes 32038 seconds 0.191 rss 34700

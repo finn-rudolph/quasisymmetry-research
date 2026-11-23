@@ -1,4 +1,4 @@
-Last updated 2026-11-22 23:28 by X41 (Codex)
+Last updated 2026-11-22 23:45 by X41 (Codex)
 
 # A reconstructed rational description of the806 sign orbits
 
@@ -8,7 +8,10 @@ argument passed independent arithmetic and written-proof audits in
 `rur_irreducibility_audit.md` and `rur_galois_audit.md`. The large four-row
 integer computation was reviewed but not independently rerun in full; its
 inputs also have independent-prime and original37-seed checks. This is an
-exact explicit construction of1612 points, not yet a completeness claim.
+exact explicit construction of1612 points. The separate completed proof in
+`constructed_norm_completeness.md` establishes that these are ALL constructed
+parameter pairs. Full normalized Gamma11 may still have additional finite
+nonzero-offset components.
 
 ## Exact polynomial and coordinate data
 
@@ -57,6 +60,12 @@ Since all four source identities pass, every root t of P and either root g of
 g²=t gives an actual constructed normalized stage11 point under the g-only
 regular reconstruction. All1612 g values are distinct. This describes a
 specific component and does not establish an upper bound for the full locus.
+
+The complete real-root and interval sign audit is `rur_real_count_audit.md`:
+P has34 positive and38 negative real roots, hence exactly68 real parameter
+pairs. Of these,38 satisfy g(g-4h)>0 and30 satisfy g(g-4h)<0; none is on the
+elliptic boundary. The34 positive-g representatives and exact-certificate
+references are in `real_constructed_points.md`.
 
 ## Irreducibility and the sign extension
 

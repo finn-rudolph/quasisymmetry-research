@@ -1,0 +1,5 @@
+CENSUS 37 200 of 1369 hits 0 seconds 3.19
+CENSUS 37 400 of 1369 hits 0 seconds 4.17
+CENSUS 37 600 of 1369 hits 0 seconds 5.41
+CENSUS 37 1200 of 1369 hits 0 seconds 8.66
+DONE 37 {'total': 1369, 'parameter_guard': 217, 'q_zero': 31, 'Lambda_zero': 36, 'scalar_kernel_chart_empty': 0, 'first_constant_row_empty': 1055, 'second_constant_row_empty': 30, 'later_row_empty': 0, 'hits': 0} seconds 9.687 rss_kb 67584

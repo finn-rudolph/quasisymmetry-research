@@ -1,0 +1,37 @@
+{
+  "updated": "2026-11-22 23:43 by X41 (Codex)",
+  "input_sha256": "a3d1bbe2559a0787df1202cbc74d36dc96d39513aff614fccd7a49b2c389322f",
+  "source_model": "hzero10_extra_U_p65521.model.json.gz",
+  "prime": 65521,
+  "chart": "U",
+  "command": [
+    "msolve",
+    "-f",
+    "/home/d92/Code/mhd/swarm/X41/runs/hzero10_extra_U_p65521.ms",
+    "-o",
+    "/home/d92/Code/mhd/swarm/X41/runs/hzero10_extra_U_p65521.basis.txt",
+    "-t",
+    "1",
+    "-g",
+    "2",
+    "-m",
+    "64",
+    "-l",
+    "2"
+  ],
+  "returncode": 0,
+  "seconds": 0.5764486050029518,
+  "max_child_rss_kb": 36472,
+  "scope_monitor": {
+    "interrupted": false,
+    "peak_total_rss_kb": 57236,
+    "peak_child_rss_kb": 20780
+  },
+  "solver_status": "unit",
+  "reason": "",
+  "completed": true,
+  "vdim": 0,
+  "basis_size": 1,
+  "basis_sha256": "beb3dd256029819b4bf39c669babdb52edee83150103e8c8ae20421ad26d2c82",
+  "evidence": "CLAIM solver output. Resource interruption has no mathematical implication; larger continuation remains necessary."
+}

@@ -1,0 +1,8 @@
+#Reduced Groebner basis data
+#---
+#field characteristic: 65519
+#variable order:       inv, U, V, A, B, z
+#monomial order:       graded reverse lexicographical
+#length of basis:      1 element
+#---
+[1]:

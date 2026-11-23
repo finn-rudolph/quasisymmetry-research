@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/d92/Code/mhd/swarm/X41/check_rur_elliptic.py", line 43, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/home/d92/Code/mhd/swarm/X41/check_rur_elliptic.py", line 38, in main
+    box=enclose(a,b);D=evaluate(ds,box);C=evaluate(criterion,box);sd,sc=sign(D),sign(C);elliptic=sd==sc;assert rec['elliptic_status']==('elliptic' if elliptic else 'nonelliptic')
+                                                                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

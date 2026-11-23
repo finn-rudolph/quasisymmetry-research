@@ -1,0 +1,6 @@
+EXACT TAU-ONLY LINEAR ROWS 3
+MINOR 0 1 terms 46 factors [(1, 1, (1, 0, 0, 0, 0)), (46, 1, (9, 0, 0, 7, 3))]
+MINOR 0 2 terms 61 factors [(61, 1, (10, 0, 0, 8, 3)), (1, 2, (1, 0, 0, 0, 0))]
+MINOR 1 2 terms 97 factors [(1, 1, (1, 0, 0, 0, 0)), (97, 1, (13, 0, 0, 9, 4))]
+ALL MINOR GCD tau
+DONE seconds 0.016 bytes 5251

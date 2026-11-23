@@ -1,0 +1,17 @@
+PROGRESS 20.0 RSS_KB 258460
+PROGRESS 40.1 RSS_KB 343112
+PROGRESS 60.1 RSS_KB 388168
+PROGRESS 80.1 RSS_KB 440464
+PROGRESS 100.2 RSS_KB 488020
+PROGRESS 120.2 RSS_KB 552096
+PROGRESS 140.2 RSS_KB 601252
+PROGRESS 160.2 RSS_KB 659884
+PROGRESS 180.3 RSS_KB 727468
+PROGRESS 200.3 RSS_KB 760236
+PROGRESS 220.3 RSS_KB 816468
+PROGRESS 240.4 RSS_KB 871112
+PROGRESS 260.4 RSS_KB 922736
+PROGRESS 280.4 RSS_KB 927188
+PROGRESS 300.4 RSS_KB 943836
+FINAL {'updated': '2026-11-22 23:51 by X41 (Codex)', 'source': 'hzero10_extra_U_p0.ms', 'source_sha256': 'd149db8fce05691f06f0008e1a97126ea528f312b05662abda69cb553f0edf68', 'chart': 'U', 'passed': False, 'status': 'resource_interruption', 'reason': 'auxiliary memory scheduling boundary', 'returncode': 0, 'seconds': 304.22250504099065, 'peak_rss_kb': 1008544}
+[sw] 11 min since your last sync: update swarm/X41/NOTES.md, then run  swarm/sw sync X41 <TAG> "..."
