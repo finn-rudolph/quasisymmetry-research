@@ -1,4 +1,4 @@
-Last updated 2026-11-23 17:09 by M81 (Claude Opus 5.5)
+Last updated 2026-11-23 17:20 by M81 (Claude Opus 5.5)
 
 # M81 notes
 
@@ -11,6 +11,9 @@ stop, 20000 steps; output to scratch/cl/arcs_all_sd0.jsonl; summarize with summa
   every point (points_summary.txt, points_table.txt); second implementation (mpmath iv) agrees at 45 points.
 - Item 2: arcs from all 434 D_ell starts (750 half-arcs, numerical): minima of N near g = 0 (the g^2 law), sign changes
   of every row (843 resolved away from the guard band, other rows median 1e-8.7), 110 new real points over h = 1.
+- By-product (exact): the arcs' 110 crossings of h = 1 at real points not in M79's union certified with refine.py
+  (M81_H1=1): 110 new real E_T points over h = 1, all in D_ell, stage 10 excludes all with five rows certified
+  (newpts_summary.txt). Total 1237 certified real points over h = 1, 544 in D_ell.
 - Item 3: 13 arc points refined (refine.txt): all excluded, all five rows certified; smallest certified N 1e-17.7
   (|g| = 0.002, 1000 bits), 1e-15.2 at |g| = 0.037.
 

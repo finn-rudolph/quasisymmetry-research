@@ -1,4 +1,4 @@
-Last updated 2026-11-23 17:09 by M81 (Claude Opus 5.5)
+Last updated 2026-11-23 17:20 by M81 (Claude Opus 5.5)
 
 M81 runs (commands from the repository root; outputs in swarm/M81/scratch/, git-ignored, regenerable; sha256 below)
 
@@ -54,3 +54,14 @@ Item 3 final: 90ab614be41809ee40fa6e4c23c508251a8c6de8220d47b1438716fae754bafb  
   guard band, 1000 bits / box 2^-300:
   M81_ROWEVERY=1000000 swarm/sw run M81 swarm/M81/refine.py swarm/M81/starts.json 47336 plus 1882 0.8171494884777222 -0.0016520825257550736 -1.5865606365143599 1000 300
   M81_ROWEVERY=1000000 swarm/sw run M81 swarm/M81/refine.py swarm/M81/starts.json 51626 plus 1458 1.0778836833841587 -0.002192340287084648 -3.41998360243305e-05 1000 300
+
+New real points over h = 1 (arc crossings not in M79's union; refine.py with h* = 1):
+  args (committed): swarm/M81/newpts_args.txt (110 distinct crossings from scratch/arcs_dell.jsonl, deduplicated at 1e-6)
+  cat swarm/M81/scratch/newpts_args.txt | M81_H1=1 M81_ROWEVERY=1000000 M81_REFINE_OUT=swarm/M81/scratch/newpts.jsonl \
+    xargs -P 4 -L 1 sh -c 'swarm/sw run M81 swarm/M81/refine.py swarm/M81/starts.json "$@"' _      (17:10-17:19)
+  M81_H1=1 M81_ROWEVERY=1000000 M81_REFINE_OUT=swarm/M81/scratch/newpts_hp.jsonl swarm/sw run M81 swarm/M81/refine.py \
+    swarm/M81/starts.json 52174 minus 313 1.0 -0.005657833119811026 1.1848828322001776e-05 1000 300
+  8967e9275b42c7ae9382e37d8d55bb583754b0a88674340f1b494d19e6b017bc  scratch/newpts.jsonl
+  382e8d478124a0c3d6563308a754a5227721af4604f40aa5b33c7b32d6adcc9c  scratch/newpts_hp.jsonl
+  d9704b6286c948763c0b126d779d7c2102212522ab61e0adcef55d0461245172  scratch/newpts_merged.jsonl (newpts with the redo)
+  summary (committed): .venv/bin/python swarm/M81/summarize_newpts.py swarm/M81/scratch/newpts_merged.jsonl swarm/M81/newpts_args.txt > swarm/M81/newpts_summary.txt

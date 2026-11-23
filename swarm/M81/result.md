@@ -1,4 +1,4 @@
-Last updated 2026-11-23 17:09 by M81 (Claude Opus 5.5)
+Last updated 2026-11-23 17:20 by M81 (Claude Opus 5.5)
 
 # M81 result: stage 10 at the certified real points of E_T over h = 1, and along their real arcs (I56)
 
@@ -35,7 +35,10 @@ and restarts: `RUNS.txt`.
    the point furthest below the g^2 trend, three nearby zeros of three rows on one arc, and at 1000 bits the smallest
    minimum of all and one with g, s -> 0) re-certified at h* (dyadic): all five rows non-zero at each; certified N
    down to 1e-17.7 at |g| = 0.002, 1e-15.2 at |g| = 0.037, 1e-10.95 for |g| > 0.5.
-6. By-product: the arcs cross h = 1 at 110 real points of E_T in D_ell that are not in M79's union (numerical).
+6. **By-product, exact: 110 more certified real points of E_T over h = 1, all in D_ell**, found where the arcs cross
+   h = 1 at real points that M79's union does not hold; stage 10 excludes each of them with all five rows certified
+   (`newpts_summary.txt`). So E_T(R) meets h = 1 in at least 1237 certified points, 544 of them in D_ell, and stage 10
+   excludes all 1237.
 7. Pending: cluster request ARCS (job 30244094: the arcs through all 1127 starts, no stop at D_ell, 20000 steps).
 
 ## 1. Item 1: method
@@ -160,10 +163,17 @@ Sec. 4). Every row changes sign many times on E_T(R) ∩ D_ell; where one vanish
 where two rows vanish together at a resolved level was seen (the closest: three rows of arc 7900+ within dh = 0.005,
 with the other two at 1e-12.4, refined).
 
-**By-product: new real points over h = 1.** The arcs crossed h = 1 213 times: 88 at certified points (66 other than
-their own start), and 125 at real points of E_T that are not in M79's union (polished residual below 1e-13), 110 of
-them distinct, all in D_ell (numerical, not certified). E_T(R) ∩ {h = 1} ∩ D_ell thus has at least 434 + 110 points
-(the 110 numerically); M79's union holds only part of the real fibre.
+**By-product: new real points over h = 1, certified.** The arcs crossed h = 1 213 times: 88 at certified points (66
+other than their own start), and 125 at real points of E_T that are not in M79's union (polished residual below
+1e-13), 110 of them distinct, all in D_ell. Each was then certified with item 1's chain at h = 1 exactly (`refine.py`
+with M81_H1=1: re-track to the crossing, polish on h = 1, the referee's E_T certificate steps, CORE10, rows;
+`newpts_summary.txt`): **all 110 are certified real points of E_T over h = 1** (Krawczyk on 'ET', real, g s != 0 on the
+box, D_ell sign + certified; pairwise distinct and at scaled (g, s) distance at least 3e-4 from the 1127, so the
+boxes are disjoint), and **stage 10 excludes all 110 with all five rows certified** (109 at 400 bits, one near
+g = s = 0 at 1000 bits; log10 N from -14.9 to -3.5, median -8.0; 29 sign patterns). Exact, relative to M56's Q-model,
+M40's engine and CORE10 (CLAIM until refereed). With b86eef18: E_T(R) meets h = 1 in at least 1237 certified points,
+544 in D_ell (rank C = 26 was not certified at the 110; the referee's statement for the 1127 includes it). M79's union
+holds only part of the real fibre.
 
 ## 4. Item 3: refinement where all five rows are small together (`refine.py`, `scratch/refine.jsonl`)
 
@@ -238,9 +248,9 @@ The other band minima (N 1e-15 .. 1e-16.8 in float64) were not refined.
 1. When ARCS is in (1 min): summarize it; `refine.py` at its smallest interior minima and at sign changes with the
    smallest Nother (30 s each, `M81_ROWEVERY=1000000` so that the re-tracking skips the rows). The arcs from points
    outside D_ell that enter D_ell are new pieces of E_T(R) ∩ D_ell.
-2. New real points over h = 1: the arcs cross h = 1 at real points of E_T that are not in M79's union (Sec. 3). Store
-   the polished crossing point in `arcs.py` (one line), certify them with `points.py` (3.5 s a point): more certified
-   real points of E_T in D_ell, with stage 10 at each.
+2. More real points over h = 1: the 110 found here came from 750 truncated half-arcs; the cluster arcs (longer, and
+   from the 693 starts outside D_ell) will cross h = 1 more often: certify their new crossings the same way
+   (`refine.py` with M81_H1=1, 5 s a point; `newpts_args.txt` shows the input format).
 3. Certified arcs: interval continuation of the pair (E_T point, CORE10 point) along h with the five rows' signs on each
    box would make "stage 10 excludes every point of this arc" exact on stretches where one row keeps its sign; at a
    row's zero another row must be certified on the same box. Cost: of order 1e3 boxes per arc at 5 s each (cluster).
@@ -268,8 +278,10 @@ The other band minima (N 1e-15 .. 1e-16.8 in float64) were not refined.
   near h s -> 0 at arc ends, which is structural (the guard loci), not a closeness of E_T to a stage-10 jet. Relative to
   the g^2 trend the most anomalous points are 3-4 decades below it, and every one of them that was refined is a
   certified exclusion.
-- (numerical) E_T(R) is a large real curve: in D_ell the arcs through the sampled points are long, few of them meet a
-  second sampled point at h = 1, and they cross h = 1 at real points that M79's union does not hold.
+- (numerical; the new points exact) E_T(R) is a large real curve: in D_ell the arcs through the sampled points are long,
+  few of them meet a second sampled point at h = 1, and they cross h = 1 at 110 certified real points that M79's union
+  does not hold (one new point per 7 half-arcs of at most 2000 steps): the real fibre over h = 1 in D_ell is larger
+  than 544, by an unknown amount.
 
 ## 9. New ideas and unexplained observations
 
@@ -294,15 +306,19 @@ The other band minima (N 1e-15 .. 1e-16.8 in float64) were not refined.
   `cluster/arcs_node.sh`, `cluster/README.md`.
 - Logs and data in git: `points_summary.txt`, `points_table.txt` (per point: g, s, signs, the five log10 |rho|),
   `starts.json` (the 1127 starts with M79's kernel-form point and CORE10's point), `xcheck_iv.txt`, `xcheck_iv_2.txt`,
-  `arcs_summary.txt`, `refine.txt`, `gscan.txt`, `polish_check.txt`, `RUNS.txt` (commands, restarts, sha256 of the
-  scratch outputs).
+  `arcs_summary.txt`, `refine.txt`, `gscan.txt`, `polish_check.txt`, `newpts_args.txt`, `newpts_summary.txt` (the
+  110 new certified points, per point), `RUNS.txt` (commands, restarts, sha256 of the scratch outputs).
 - Scratch (git-ignored, regenerable): `scratch/points.jsonl`, `scratch/points_hp.jsonl`, `scratch/arcs_dell.jsonl`,
   `scratch/refine.jsonl`, run logs.
 
 ## 11. Candidate entries (for the orchestrator)
 
-- Fact (side result, next to 13aaadad and b86eef18): "Stage 10 excludes the 1127 certified real E_T jets over h = 1
-  (M81)": at each of the 1127 certified real points of E_T over h = 1 (b86eef18; 434 in D_ell), the CORE10 stage-9
+- Fact (strengthens b86eef18's count): "E_T(R) meets h = 1 in at least 1237 certified points, 544 in D_ell (M79,
+  M81)": the 110 new points of Sec. 3 (exact, Krawczyk on 'ET' at h = 1, the referee's code; rank C not certified at
+  them). CLAIM until refereed.
+- Fact (side result, next to 13aaadad and b86eef18): "Stage 10 excludes the 1237 certified real E_T jets over h = 1
+  (M81)": at each of the 1127 certified real points of E_T over h = 1 (b86eef18; 434 in D_ell) and the 110 new ones
+  (all in D_ell), the CORE10 stage-9
   point with nr2 = q/2, ni2 = -r/2 exists (parametric Krawczyk with the E_T box's parameters; match >= 106 digits) and
   all five informative rows core[8], core[5], core[9], core[6], core[17] are non-zero (certified signs). Evidence:
   exact (computer-assisted), relative to M40's engine, M56's Q-model and CORE10, the standard of 13aaadad; second

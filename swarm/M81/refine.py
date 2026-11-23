@@ -6,7 +6,8 @@ certificate steps with h = h* (M65's 56 x 56 system 'ET' over C at fixed h; exac
 the five rows' signs on X x P.
 usage: refine.py STARTS.json INDEX DIRECTION(plus|minus) STEP H G S [PREC RHO]   (appends to scratch/refine.jsonl)
 (the arc is re-tracked to STEP + 300 steps and the point closest to (H, G, S) is taken: the step count of a re-run can
-differ slightly from the recorded one)"""
+differ slightly from the recorded one).  env M81_H1=1: h* = 1 exactly (a crossing of h = 1: the point over h = 1 is
+certified); M81_REFINE_OUT: output file.)"""
 import sys, os, json, time, math
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -52,6 +53,9 @@ def main():
     Y = col[kbest][1]
     r = dict(rec=dict(h=float(Y[11]), g=float(Y[9]), s=float(Y[10]), step=col[kbest][0], dist=float(dist[kbest])))
     hstar = round(Y[11] * 2 ** 40) / 2 ** 40
+    if os.environ.get('M81_H1', '0') == '1':      # a crossing of h = 1: certify the point over h = 1 itself
+        assert abs(Y[11] - 1.0) < 0.05
+        hstar = 1.0
     Yp, res, nd = arcs.TR.polish(Y.astype(complex), arcs.plane(11, hstar))
     Yp = Yp.real
     o = dict(index=idx, direction=dn, step=K, h=hstar, g=float(Yp[9]), s=float(Yp[10]), kernel_res=res,
@@ -100,7 +104,7 @@ def main():
         o['certified_rows'] = sum(1 for rw in rows if rw['sign'] != '0?')
         o['excluded'] = bool(o['et_pass'] and o['c10_krawczyk'] and o['match_overlap'] and o['certified_rows'] >= 1)
     o['time'] = time.time() - t0
-    with open(os.path.join(HERE, 'scratch', 'refine.jsonl'), 'a') as f:
+    with open(os.environ.get('M81_REFINE_OUT', os.path.join(HERE, 'scratch', 'refine.jsonl')), 'a') as f:
         f.write(json.dumps(o) + '\n')
     print(json.dumps({k: v for k, v in o.items() if k != 'rows'}))
     if 'rows' in o:
