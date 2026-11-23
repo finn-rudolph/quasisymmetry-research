@@ -1,9 +1,10 @@
-Last updated 2026-11-23 09:40 by M76 (Claude Opus 5.5)
+Last updated 2026-11-23 09:42 by M76 (Claude Opus 5.5)
 
 # M76 notes
 
-Status (09:23): Part A DONE (five lines exact, footing qexp's J alone). Part B: chart exact OFF A FINITE SET F of
-points (theorem.md Sec. 5, Theorem B); F explicit (common zeros of 4 multipliers) but not located. Not refereed.
+Status (09:42): STOPPED after result.md. Part A DONE (five lines exact, footing qexp's J alone). Part B: chart exact
+OFF A FINITE SET F of points (theorem.md Sec. 5, Theorem B; eight pivot orders); F explicit but not located (mod p:
+~30 F_p-points per U_m, Prop. 1 at all). Not refereed. Summary and next steps: result.md.
 
 ## Route taken (and why)
 
@@ -19,11 +20,11 @@ Several K may be combined (each elimination is a valid certificate).
   `uelim2.py` (several targets, staged zero normals; for the raw J), `rootcheck.py` (exact: Macaulay membership over
   Q(tau0) via the regular representation of Q[tau]/(f), flint fmpq_mat ranks).
 
-## Done (exact, relative to X41's line reductions `swarm/X41/runs/guard11_<line>.json.gz`)
+## Done: the five lines (exact; footing qexp's J via the replay below)
 
 K needed (mod p, random tau0): 2 on g/h = -16, -8, 2, 8; 1 on h0 = 0. Eliminations: seeds 0-3 (and 101, 102 on
 g_m16), each 1-3 s (random-among-all pivots: 30-60 s, more factors). Logs: `scratch/uelim_lines.log` and the
-g_m16 run (regenerable; see `runs/` once copied).
+g_m16 run; committed copies `runs/uelim_g_m16_K2.txt`, `runs/uelim_lines_K2.txt`, `runs/rootcheck_lines.txt`.
 | line | K | common factors over all eliminations (all u) | root check (rootcheck.py, exact) |
 | g=-16h | 2 | 19 tau^2 + 3 | rank 95 = generic, all e_u in row space |
 | g=-8h | 2 | 80 tau^2 - 1, 1408 tau^2 - 1, 11 tau^2 + 3 | all pass (rank 96) |
@@ -71,7 +72,7 @@ stage 1 keeps a structural degree-130 common factor for some targets (K = 5, 6);
 
 (none)
 
-## Running / partial (2026-11-23 08:59)
+## Partial and unfinished runs (state at 09:42)
 
 - Second engine (Singular, `sing_quot.py`): quotient(Mac_K, gen(target)) mod 65521 and 65519 is a pure power of tau
   on all five lines at K = 2, every target (`runs/sing_quot_modp.txt`, 0.2-0.5 s); h0 = 0 at K = 1: degree 66 with
@@ -87,10 +88,10 @@ stage 1 keeps a structural degree-130 common factor for some targets (K = 5, 6);
   15 CPU-min / 2.15 GB, still in phase 1 (UNFINISHED; needs a C-level elimination or the cluster, >= 8 GB);
   Singular quotient of the same module mod 65521 (`sing_quot_chart.py 6 3 65521 900`): NO ANSWER at 900 s (1 GB).
 - Part B, (r, z) parameters with A2 linearised (K = 2, 153 rows): `chart2_elim.py` (fmpz_mpoly, per-row factor
-  sets), 2 min per seed; seed 0: every target ends in e_U, 32 non-unit factors (degrees 1..90). Seeds 1-3 running.
-  No common factor => the exceptional set of the chart is FINITE (exact). Loaders for exceptional curves/lines:
+  sets), 2-3 min per seed; seeds 0-7 all end in e_U (see Theorem B above). Loaders for exceptional curves/lines:
   `load_chart_line` (rational r0), `load_chart_line_alg` (algebraic r0, regular representation; checked against
-  the rational loader at r = 3), `load_chart_curve` (z = polynomial in r).
+  the rational loader at r = 3; slow: 306 rows), `load_chart_curve` (z = polynomial in r), `load_chart_curve_rat`
+  (z = P(r)/Q(r)), `load_chart_curve_quad` (c2 z^2 + c1 z + c0 = 0; points over c2 = 0 not covered).
 
 ## Next steps (09:40)
 

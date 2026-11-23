@@ -1,4 +1,4 @@
-Last updated 2026-11-23 09:40 by M76 (Claude Opus 5.5)
+Last updated 2026-11-23 09:42 by M76 (Claude Opus 5.5)
 
 # M76 result: the v_s0 = 0 half of J11 on the five removed lines, exactly (I50); the chart off finitely many points (I49)
 
@@ -31,7 +31,7 @@ Prop. 1 holds at all 30.
 | Lines, second engine: Singular quotient(Mac_2, e_u) over F_p[tau] is a pure power of tau on all five lines, every u, p = 65521, 65519 | CLAIM (two primes; independent engine) | `sing_quot.py`, `runs/sing_quot_modp.txt` |
 | Chart: injective at every background off a finite set F | exact (relative to qexp's J and X41's chart reduction, ACCEPTED) | `theorem.md` Sec. 5, `chart2_elim.py`, `runs/chart2_common.txt`, `runs/chart2_common_s0-7.txt` |
 | Chart curves r = 3, z = 24 - 7r, z = 18r^2 - 30r + 16 (M75's cylinder; the three common factors of all eight orders) and lines r = -4 (M75's other cylinder), 1, 4, 5, 40, -6, 4/5, 20/3: injective at every chart point and background | exact | `runs/uelim_chartcands.txt`, `runs/uelim_cylinders.txt`, `runs/uelim_chartlines.txt`, `runs/uelim_chartlines2.txt`, `runs/rootcheck_chart*.txt`, `runs/rootcheck_cylinders.txt` |
-| Size of F mod 65521 (U1): with four orders a candidate r-polynomial of degree 5234 (237 F_p-points, Prop. 1 at all); with eight orders degree 46 (30 F_p-points, Prop. 1 at all) | CLAIM (one prime) | `fmeasure.py`, `runs/fmeasure_U1_s0-3.txt`, `runs/fmeasure_U1_s0-7.txt` |
+| Size of F mod 65521: U1 with four orders a candidate r-polynomial of degree 5234 (237 F_p-points, Prop. 1 at all); with eight orders degree 46, 46, 47 for U1, U2, U3 (30, 32, 30 F_p-points, Prop. 1 at all) | CLAIM (one prime) | `fmeasure.py`, `runs/fmeasure_U1_s0-3.txt`, `runs/fmeasure_U{1,2,3}_s0-7.txt` |
 | Chart slices r = 5/7, -11/3, 13, 1/9, -29/5: Singular quotient is the unit ideal (no exceptional z, z = 0 included) | CLAIM (mod 65521, independent engine) | `runs/sing_quot_chartlines.txt` |
 
 ## 2. The method (new; why it worked)
