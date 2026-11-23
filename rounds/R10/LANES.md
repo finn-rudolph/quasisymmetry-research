@@ -43,7 +43,7 @@ As in `rounds/R9/LANES.md` D; current list: `swarm/sw facts render --index --ope
 
 ## Lanes
 
-Next free IDs: M80 (Claude), X42 (Codex), S2. M77: check done, lane waits for M77/Q2PLANE; M78: check, no lane.
+Next free IDs: M81 (Claude), X42 (Codex), S2. M77: check done, lane waits for M77/Q2PLANE; M78: check, no lane.
 
 | ID | Question | Model, cores | Started | State |
 |---|---|---|---|---|
@@ -55,3 +55,4 @@ Next free IDs: M80 (Claude), X42 (Codex), S2. M77: check done, lane waits for M7
 | M76 | I50, I49: the v_s0 = 0 half of J11 exactly: the five lines by random-pivot K77 then the exceptional values over Q; the chart's exceptional set only if two lines close (`swarm/M76/MISSION.md`) | Opus max, cores 4-7 | 23 Nov 08:26 | ended 09:42 inside its budget (`result.md`, `theorem.md`): Part A (the five lines) exact for every tau != 0 from qexp's J; Part B: the chart exact off a finite set F of (r, z), F not located; refereed (`REVIEW.md`): five lines ACCEPTED exact (eae5508f), chart exact off finite F (b10530d6); M76/CHARTELIM running |
 | S1 | The user's question (11-23): can the structural findings about the (AX) polynomial systems be explained by physics (Maxwell, hydrostatics), or is (AX) purely mathematical; would a physics perspective help? Exploration; special rules: no prior-art check, no bulletin posts, submits its own cluster jobs (log `swarm/S1/cluster/JOBS.md`) (`swarm/S1/MISSION.md`) | Opus xhigh, cores 12-15 | 23 Nov 09:25 | ended 10:02 (`result.md`): a physical dictionary of (AX)'s parameters (curvature, torsion g0/2 - h0, shear s0, D_ell = real iota != N/M, (i) as a local Mercier balance sigma' = 0); the special ratios, conics, resonances and Galois structure found no physical reading; no cluster jobs; refereed (`REVIEW.md`): dictionary ACCEPTED (2126543d), mostly M32's results made exact for every jet; D_ell = iota != N/M in outline (5cedd853); P1 = I53 (not as written) |
 | M79 | I44, U20: the number D_h of points over h = 1 of E_T's component through M65's real jet, by numerical monodromy (numpy tracker from its prior-art check; capture-recapture; completion and trace test if D_h < ~2000); cluster early, HomotopyContinuation.jl as second engine (the user) (`swarm/M79/MISSION.md`, `PRIOR_ART.md`) | Opus max, cores 8-11 | 23 Nov 09:50 | running; budget 150 min (checkpoint 12:20) |
+| M80 | I49: locate the finite set F of M76's Theorem B (b10530d6) exactly and decide each point; then 5dcb6653 is proved (`swarm/M80/MISSION.md`; no prior-art check, the user's decision: M76's referee searched) | Opus max, cores 4-7 | 23 Nov 10:45 | running; budget 150 min (checkpoint 13:15) |

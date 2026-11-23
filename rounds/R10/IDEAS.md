@@ -518,7 +518,7 @@ Map of the carried entries:
   only if non-helical symmetric solutions appear. Known walls: a local decision needs Taylor order 15-20 (M23);
   X8 found no third-order solution in one stellarator-symmetric QA basin (CLAIM); X31 V2 (exact) on one symmetric
   slice, which lies on sigma' = 0, gives only the helix.
-- State: open (proposal; decision of the orchestrator and the user, `swarm/S1/REVIEW.md`, Open ends).
+- State: set aside (the user, 11-23 10:40: dropped for now; physics explains the coordinates, not the obstruction, and P1 mostly repeats Q8; `swarm/S1/REVIEW.md` Open ends).
 
 ### I54. The symmetric family's backgrounds as helical amplitudes (source: `swarm/S1/result.md` Sec. 4 P3)
 
