@@ -1,0 +1,4 @@
+singular locus of {F = G = 0}, guard chart, mod 65521: sha256 c955706100b32ea3; 12.0s, maxrss 259736 kB: [1]
+singular locus of {F = G = 0}, guard chart, mod 65519: sha256 18ddf91f478120ba; 12.0s, maxrss 261056 kB: [1]
+singular locus of {F = G = 0}, guard cover, mod 65521: sha256 e5e633fe59e4e43e; 4.8s, maxrss 146944 kB: [1]
+singular locus of {F = G = 0}, guard cover, mod 65519: sha256 639141f337f078d8; 4.9s, maxrss 147068 kB: [1]

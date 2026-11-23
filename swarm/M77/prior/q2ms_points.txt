@@ -1,0 +1,7 @@
+(h0, g0) = (3, 5) mod 65521: 48 unknowns, 110 equations, sha256 963bd981d58ffab5; 13.4s, maxrss 514584 kB: [1]
+CONTROL without Q: (h0, g0) = (3, 5) mod 65521: 48 unknowns, 110 equations, sha256 1a0d869a3ad21024; 6.3s, maxrss 363764 kB: not unit, 346 elements
+(h0, g0) = (1, 6) mod 65519: 48 unknowns, 110 equations, sha256 ec8267e1595023e8; 13.7s, maxrss 515168 kB: [1]
+(h0, g0) = (1, 6) mod 101: 48 unknowns, 110 equations, sha256 c30bc76bfedb1a5f; 13.2s, maxrss 589012 kB: [1]
+(h0, g0) = (1, -6) mod 65521: 48 unknowns, 110 equations, sha256 89637bfcc25e2afc; 13.0s, maxrss 499368 kB: [1]
+(h0, g0) = (1, 2) mod 65521: 48 unknowns, 110 equations, sha256 8e1c13b665300cfc; 11.6s, maxrss 456256 kB: [1]
+(h0, g0) = (2, -16) mod 65521: 48 unknowns, 110 equations, sha256 1c46c2d085f8a602; 13.1s, maxrss 475428 kB: [1]
