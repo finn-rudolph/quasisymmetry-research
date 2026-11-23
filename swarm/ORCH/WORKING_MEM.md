@@ -1,4 +1,4 @@
-Last updated 2026-11-23 10:50 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-23 10:45 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -41,7 +41,8 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
   (two primes); new b1f6d4ba (J10's half, partial); X41 Verdict 4 ACCEPTED, 812095de ACCEPTED. The user (07:20): prior-art checks for all three
   follow-ups (Opus xhigh). **M76** (launched 08:26) ENDED 09:42 inside its budget: Part A (five lines) exact from qexp's J;
   Part B exact off a finite set F of (r, z), F not located. Refereed (faceb01): Part A ACCEPTED exact (eae5508f), chart exact off a
-  finite set F (b10530d6; 5dcb6653 open only at F). Open: locate F (referee: local Opus lane 1-3 h; ask the user).
+  finite set F (b10530d6; 5dcb6653 open only at F). **M80** (locate F; the user's go, no prior-art check) LAUNCHED 10:45, Opus max,
+  cores 4-7, budget to 13:15 (SendMessage checkpoint).
   M76/CHARTELIM submitted 09:57 (30201959, 30201960; from its next steps; `swarm/M76/cluster/README.md`). M77 (I48): census answer, no zero of
   the class on 68214 sheets (CLAIM); M77/Q2PLANE runs on the cluster; launch the lane (`swarm/M77/MISSION.md`) only if
   the plane run does not settle it. M78 (I52): not launched (Lemma D; CLAIM). Batch referee of the checks without a lane done
@@ -52,8 +53,8 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
   a physics perspective help). Special rules (the user): no prior-art check, no bulletin posts (`swarm/sw commit`
   only), submits its own cluster jobs (names `S1-*`, outputs out/S1/, log `swarm/S1/cluster/JOBS.md`; may `git push`).
   ENDED 10:02 (result.md, commit 158f4b6; no cluster jobs). Refereed (faceb01): dictionary 2126543d ACCEPTED (mostly M32's, now
-  exact per jet), 5cedd853 in outline. To the user: P1 = I53 (referee: not as written; Q8 exploration or drop), dictionary
-  into guide.tex (the user's file).
+  exact per jet), 5cedd853 in outline. The user (10:40): P1 = I53 set aside; dictionary into guide.tex: YES, an
+  agent (Opus xhigh) is editing reports/guide.tex: review its diff, then commit.
 - **Lane policy (the user, 11-23):** time budget per lane (Codex default 150 min via `CODEX_BUDGET_MIN`; Claude lanes:
   post the checkpoint request myself), checkpoint review, then I decide continue / fresh lane / end (ask the user when
   unsure); `rules/ORCH.md` "A lane's life", `rules/LANE.md` items 4, 7, K74.
