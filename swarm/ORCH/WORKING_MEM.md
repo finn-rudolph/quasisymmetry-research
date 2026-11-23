@@ -1,4 +1,4 @@
-Last updated 2026-11-23 10:00 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-23 10:50 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -40,7 +40,8 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
   3-4 min at both primes). Cluster-result check done and committed (ce9107b): 5dcb6653 CLAIM for every (h0, g0), g0 != 0
   (two primes); new b1f6d4ba (J10's half, partial); X41 Verdict 4 ACCEPTED, 812095de ACCEPTED. The user (07:20): prior-art checks for all three
   follow-ups (Opus xhigh). **M76** (launched 08:26) ENDED 09:42 inside its budget: Part A (five lines) exact from qexp's J;
-  Part B exact off a finite set F of (r, z), F not located. Referee RUNNING (Opus xhigh, cores 4-7, started ~09:58).
+  Part B exact off a finite set F of (r, z), F not located. Refereed (faceb01): Part A ACCEPTED exact (eae5508f), chart exact off a
+  finite set F (b10530d6; 5dcb6653 open only at F). Open: locate F (referee: local Opus lane 1-3 h; ask the user).
   M76/CHARTELIM submitted 09:57 (30201959, 30201960; from its next steps; `swarm/M76/cluster/README.md`). M77 (I48): census answer, no zero of
   the class on 68214 sheets (CLAIM); M77/Q2PLANE runs on the cluster; launch the lane (`swarm/M77/MISSION.md`) only if
   the plane run does not settle it. M78 (I52): not launched (Lemma D; CLAIM). Batch referee of the checks without a lane done
@@ -50,8 +51,9 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
   question (can the structural findings of the (AX) systems be explained physically; is (AX) just mathematics; would
   a physics perspective help). Special rules (the user): no prior-art check, no bulletin posts (`swarm/sw commit`
   only), submits its own cluster jobs (names `S1-*`, outputs out/S1/, log `swarm/S1/cluster/JOBS.md`; may `git push`).
-  ENDED 10:02 (result.md, commit 158f4b6; no cluster jobs). Referee RUNNING (Opus xhigh, cores 12-15, from ~10:08).
-  Its proposal P1 (vacuum near-axis third order with periodicity, ~1 lane-day) goes to the user after the review.
+  ENDED 10:02 (result.md, commit 158f4b6; no cluster jobs). Refereed (faceb01): dictionary 2126543d ACCEPTED (mostly M32's, now
+  exact per jet), 5cedd853 in outline. To the user: P1 = I53 (referee: not as written; Q8 exploration or drop), dictionary
+  into guide.tex (the user's file).
 - **Lane policy (the user, 11-23):** time budget per lane (Codex default 150 min via `CODEX_BUDGET_MIN`; Claude lanes:
   post the checkpoint request myself), checkpoint review, then I decide continue / fresh lane / end (ask the user when
   unsure); `rules/ORCH.md` "A lane's life", `rules/LANE.md` items 4, 7, K74.
@@ -59,8 +61,8 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
   findings and the panel filter's Hensel checks need the short referee for checks without a lane (batch them).
 - **M79** (I44: D_h of E_T's component through M65's real jet over h = 1, numerical monodromy): check done (09:41,
   committed 422291d; >= 45 fibre points, no size yet). The user (09:45): launch with the cluster early, HC.jl as second
-  engine. LAUNCHED 09:50 (Opus max, cores 8-11, budget to 12:20; checkpoint by SendMessage if no result.md). Its cluster
-  request comes within ~60 min: submit at once. The user declined for now: the edges-of-Z lane, moving P31 to mit_normal.
+  engine. LAUNCHED 09:50 (Opus max, cores 8-11, budget to 12:20; checkpoint by SendMessage if no result.md). M79/ORBIT RUNNING (30203976-79, 4 h);
+  copy interim outputs into swarm/M79/scratch/cl/bfs_s<seed>/ at 11:15 and 11:55 (its ASK). The user declined for now: the edges-of-Z lane, moving P31 to mit_normal.
 - **Idea panel on (i)** (`rounds/R10/panel/`): dossier (64f252e); answers of Astra (073a490: certified real atlas of
   E_T with obstruction zeros; elliptic Positivstellensatz) and Opus (9a8dc75: one plane section of E_T, lifted along h
   by Newton, decides every plane mod p; certified real arcs of E_T; (R) one stage up as an identity). **Fable**: answer PARTIAL,
