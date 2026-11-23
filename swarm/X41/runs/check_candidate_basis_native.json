@@ -1,0 +1,27 @@
+{
+  "updated": "2026-11-22 23:00 by X41 (Codex)",
+  "passed": true,
+  "sources": {
+    "swarm/X41/runs/candidate_weighted_basis.singcert": "ff951f5f74c03d0ccc58c4466105d2ee25b9d8d684f24fee5c257521fee60095",
+    "swarm/X41/runs/candidate_obstruction_matrices.singcert": "88f7ea7016ab64201ecea66ce92a98743109ab479b35dd4245e6aff7a16e16d7"
+  },
+  "records": [
+    {
+      "prime": 65521,
+      "h": 1,
+      "g": 6,
+      "exact_lift_columns": 3,
+      "multiplication_columns": 36,
+      "fault_injection_rejected": true
+    },
+    {
+      "prime": 65519,
+      "h": 1,
+      "g": 6,
+      "exact_lift_columns": 3,
+      "multiplication_columns": 36,
+      "fault_injection_rejected": true
+    }
+  ],
+  "scope": "Independent AST parser and native Python sparse multiplication/division at two good primes. Controls supplement global exact Q identity replay; no global theorem inferred from slices."
+}

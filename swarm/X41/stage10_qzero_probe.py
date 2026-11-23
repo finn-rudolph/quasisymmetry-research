@@ -8,14 +8,14 @@ from affine_reduce import parse
 H=Path(__file__).resolve().parent;start=time.time();p=65521
 source=H/'runs/scaled_offsets_full10.json.gz';d=json.loads(gzip.decompress(source.read_bytes()));names=d['names']
 c=fmpq_mpoly_ctx.get(names,ordering=Ordering.lex);small=fmpq_mpoly_ctx.get(names[:5],ordering=Ordering.lex)
-Q=nmod_poly([144,4484,-6408,1515],p);roots=Q.roots();print('ROOTS',roots,flush=True)
+Q=nmod_poly([144,4484,-6408,1515],p);roots=Q.roots();residue_roots=list(roots);print('ROOTS',roots,flush=True)
 extension=not roots
 if extension:
     unit,factors=Q.factor();assert len(factors)==1 and factors[0][0].degree()==3 and factors[0][1]==1
     Q=Q*pow(int(Q[3]),-1,p);rt=nmod_poly([0,1],p);zt=(2*rt+6)*pow(3,-1,p)
     small=fmpq_mpoly_ctx.get(names[:5]+['t'],ordering=Ordering.lex);roots=[(0,1)]
 out={'updated':subprocess.check_output(['date','+%Y-%m-%d %H:%M'],text=True).strip(),'prime':p,'source_sha256':hashlib.sha256(source.read_bytes()).hexdigest(),
- 'qzero_r_cubic':[144,4484,-6408,1515],'rational_residue_roots':[[int(a),int(b)] for a,b in roots],
+ 'qzero_r_cubic':[144,4484,-6408,1515],'rational_residue_roots':[[int(a),int(b)] for a,b in residue_roots],
  'scope':'CLAIM: full original weighted stage10 modular fibres. If the cubic is irreducible, its entire degree3 finite field is used; characteristic-zero lifting remains open.',
  'extension_degree':3 if extension else 1,'minimal_polynomial':[int(a) for a in Q.coeffs()] if extension else None,'fibres':[]}
 for rv,multiplicity in roots:
@@ -55,7 +55,7 @@ for rv,multiplicity in roots:
             if peak>200000:
                 child.terminate();child.wait();limited=True;break
             time.sleep(.1)
-    record={'r':rv,'z':zv,'root_multiplicity':int(multiplicity),'seconds':time.time()-t0,'peak_rss_kb':peak,'log':log.name,'script':path.name,
+    record={'r':'t' if extension else rv,'z':'(2*t+6)/3' if extension else zv,'root_multiplicity':int(multiplicity),'seconds':time.time()-t0,'peak_rss_kb':peak,'log':log.name,'script':path.name,
             'status':'DEFERRED: soft200MB scheduling boundary, no mathematical conclusion' if limited else 'FINISHED'}
     if not limited:
         text=log.read_text();assert child.returncode==0 and 'DONE_FULL_SOURCE' in text and not any(s.lstrip().startswith(('?','// **','// ?')) for s in text.splitlines())

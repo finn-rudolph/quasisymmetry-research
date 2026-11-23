@@ -1,0 +1,48 @@
+{
+  "passed": true,
+  "seconds": 1.7063396140001714,
+  "peak_RSS_KB": 27628,
+  "limit_reason": null,
+  "fatal_log_messages": [],
+  "updated": "2026-11-22 22:58 by X41 (Codex)",
+  "distinct_denominators": 126,
+  "source_labels": [
+    "D[0,0,7]",
+    "D[6,0,1]"
+  ],
+  "sources": {
+    "swarm/X41/runs/candidate_weighted_basis.singcert": "ff951f5f74c03d0ccc58c4466105d2ee25b9d8d684f24fee5c257521fee60095",
+    "swarm/X41/runs/candidate_obstruction_matrices.singcert": "88f7ea7016ab64201ecea66ce92a98743109ab479b35dd4245e6aff7a16e16d7",
+    "swarm/X41/runs/candidate_obstruction_matrices.json": "d505c9bbf7e4e841e03a1613b1bb608c1b090a898f94df53bc978e5667f21993",
+    "swarm/X41/runs/quadratic_elimination.json": "36382419ae84f61c8411a858699a1e587374e961ade2734bdef0f73d4c4bb23a",
+    "swarm/X41/runs/candidate_forward_reduce.json": "8f956fb7e1eff31439fb2c3e197ef93dc8ff2a9542de19b9aeae6bd33d16022b",
+    "swarm/X41/runs/candidate_weighted_basis.json": "19db226f3d52237fa0b6b0c74918e74c5ea1ec68979ebe76f6848975fd513e08"
+  },
+  "artifacts": [
+    {
+      "name": "check_candidate_basis.sing",
+      "bytes": 46406,
+      "sha256": "bbf93033ac624c36b07d165d0db74af8cd881517feb8266c610e67ff51448170",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_candidate_basis.sing",
+          "sha256": "bbf93033ac624c36b07d165d0db74af8cd881517feb8266c610e67ff51448170"
+        }
+      ]
+    },
+    {
+      "name": "check_candidate_basis.solver.txt",
+      "bytes": 150,
+      "sha256": "37e179f3142ffc9724cb7bd3d98d6a551d14c88ee27143002ceed53c32150bcc",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_candidate_basis.solver.txt",
+          "sha256": "37e179f3142ffc9724cb7bd3d98d6a551d14c88ee27143002ceed53c32150bcc"
+        }
+      ]
+    }
+  ],
+  "scope": "Exact fresh replay of genuine F/G/H sources, three relation lifts and unit leading monomials, every matrix column membership, all actual coefficient denominator factorizations and fault injection. Global free9 conclusion uses the previously proved generic dimension9 plus torsionfree kernel; no unverified GB specialization assumed."
+}

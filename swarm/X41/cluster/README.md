@@ -1,4 +1,4 @@
-Last updated 2026-11-22 22:13 by X41 (Codex)
+Last updated 2026-11-22 23:01 by X41 (Codex)
 
 # Proposed X41 parameter jobs (not registered here)
 
@@ -769,3 +769,58 @@ The uncompressedstrict input islargerthan2MB, sostoredpreparation uses--pack-inp
 Expectedanswers: aunitideal excludes ONLY thisactualT chart inthestatedcharacteristic; modularunitisCLAIM, andQunitrequires acheckedexactidentity. A nonunit eliminationbasis givesfiniteactualparameter candidates onthischart; retain coordinategraphs,RUR andfullbasis so ALLsourceequations canbeindependentlyreplayed. Ifpositive-dimensionalfibresoccur, computeparameterprojection separately andretainfibreinformation; theprovenparameterfiniteness doesnotautomaticallyassertzero-dimensionalincidence. Returnedactualpoints mustbecheckedforreal/ellipticlocation andnonlinearobstruction. A solverresourceinterruptionisnot a mathematicalresult; preserve outputs andreschedule.
 
 Returnfull logs,inputhashes,answerfiles,projectiondimension/degree, andanyRUR/coordinate data. Thecases q=0,Lambda=0,U=0,cross_U=0 andoriginalguardsremainseparate; thisrequest doesnotpurporttocoverthem. Actual44-rowinputs distinguish itfromthe necessary4-equationT model, whichhasnoestablishedconverse.
+
+## sigma11_norm9_exact
+
+Priority: exact constructed parameter location/completeness after the FULL
+normalized Gamma11 finiteness theorem has been independently checked. One
+job,1core32GB25h. This complements the local6GB exact reconstructed-coordinate
+verification; it does not duplicate the old four-variable Q Groebner job.
+From repository root, execute the ten fixed-lambda determinant jobs in order:
+
+```sh
+timeout 84000s env PYTHONINTMAXSTRDIGITS=0 MALLOC_ARENA_MAX=2 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 bash -c '
+set -e
+for value in 0 1 2 3 4 5 6 7 8 9; do
+  python -B swarm/X41/constructed_norm_exact.py --lambda-value "$value" > "swarm/X41/runs/constructed_norm_exact_lambda${value}_cluster.txt" 2>&1
+done
+'
+```
+
+The frozen exact source is `runs/constructed_matrix_content.json.gz`, derived
+from `runs/constructed_scaled_matrices.json.gz` and the independently checked
+global free-nine basis/obstruction matrices (`candidate_basis_audit.md`). The
+driver uses exact bivariate fraction-free Bareiss division, retains every
+division remainder check, and compares three fresh exact scalar determinants.
+It only divides actual parameter factors r,r+6,r-2, recording every identity.
+Every checkpoint uses bounded gzip shards with hashes. The small two-by-two
+swap/rank-drop tests pass in `runs/constructed_norm_exact_selftest.txt`.
+
+Write K1,K2 for the two integer9-by9 input matrices. They differ from genuine
+multiplication matrices only by explicitly audited row/column factors that
+are units on z*r*(r+6)*(r-2)!=0. Therefore the ten equations
+
+    det(K1+j*K2)=0, j=0,...,9
+
+characterize existence of a SHARED constructed stage11 background exactly:
+the determinant pencil has degree at most9 in j and vanishes identically if
+and only if all ten values vanish. This remains true at nonreduced background
+fibres. Each determinant can be divided separately by its proved r,r+6,r-2
+factors without changing the common zero set on this chart. Raw determinants
+are nevertheless retained so coefficient interpolation remains possible.
+
+Exact assignment bounds are r-degree<=183,z-degree<=56. Modular interpolation
+at65521 suggests actual r-degree182 and further chart content, but those are
+CLAIMs until the exact calculations prove them. The resulting ten exact
+parameter polynomials can be solved in only(r,z), with an explicit inverse
+for the retained parameter guard, and used for an exact finite-integral-model
+upper bound. They are not merely two separate norms that can vanish on
+different background sheets. The separately proved h=0,g=2h,g=-6h exclusions
+retain the complement of this constructed chart. Full noncandidate points
+remain separate from this request.
+
+Return every completed `constructed_norm_exact_lambda*.json.gz`, all named
+parts, and the ten stdout files. If one determinant reaches a resource limit,
+keep earlier completed checkpoints and resume that lambda with more memory
+or time; do not infer vanishing, emptiness, or degree from the interruption.
+Drivers and this compact source are frozen after registration.

@@ -28,3 +28,19 @@ HORNER H_exponent 4 degree 5640 rss_kb 3051312
 HORNER H_exponent 3 degree 6445 rss_kb 3051312
 HORNER H_exponent 2 degree 7250 rss_kb 3051312
 HORNER H_exponent 1 degree 8055 rss_kb 3051312
+HORNER H_exponent 0 degree 8860 rss_kb 3751924
+SOURCE_EVALUATED 0 degree 8860 height 142130 seconds 120.919
+SOURCE_CERTIFIED 0 seconds 185.623 rss_kb 3785248
+SOURCE_BEGIN 1 terms 195
+HORNER H_exponent 14 degree 7 rss_kb 3785248
+HORNER H_exponent 13 degree 812 rss_kb 3785248
+HORNER H_exponent 12 degree 1617 rss_kb 3785248
+HORNER H_exponent 11 degree 2422 rss_kb 3785248
+HORNER H_exponent 10 degree 3227 rss_kb 3785248
+HORNER H_exponent 9 degree 4032 rss_kb 3785248
+HORNER H_exponent 8 degree 4837 rss_kb 3785248
+HORNER H_exponent 7 degree 5642 rss_kb 3785248
+HORNER H_exponent 6 degree 6447 rss_kb 3785248
+HORNER H_exponent 5 degree 7252 rss_kb 3785248
+HORNER H_exponent 4 degree 8057 rss_kb 3785248
+HORNER H_exponent 3 degree 8862 rss_kb 3910920

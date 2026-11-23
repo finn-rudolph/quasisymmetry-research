@@ -1,0 +1,1 @@
+SELFTEST_PASS Bareiss_with_row_column_swaps rank_drop

@@ -1,4 +1,4 @@
-// Last updated 2026-11-22 22:57 by X41 (Codex)
+// Last updated 2026-11-22 22:59 by X41 (Codex)
 ring rr=(65521,t),(U,V,W,A,B),dp;
 minpoly=t^3 + 48131*t^2 + 16913*t + 32047;
 short=0;option(redSB);
@@ -6,6 +6,6 @@ ideal II=39231*U^2*A^2*t^2 + 41327*U^2*A^2*t + 33474*U^2*A^2 + 40195*U^2*A*t^2 +
 ideal GG=std(II);
 print("DIM "+string(dim(GG))+" VDIM "+string(vdim(GG)));
 print("RED_U "+string(reduce(U,GG)));print("RED_V "+string(reduce(V,GG)));print("RED_W "+string(reduce(W,GG)));
-write("/home/d92/Code/mhd/swarm/X41/runs/stage10_qzero_p65521_ext3.basis.sing","// Last updated 2026-11-22 22:57 by X41 (Codex)");
+write("/home/d92/Code/mhd/swarm/X41/runs/stage10_qzero_p65521_ext3.basis.sing","// Last updated 2026-11-22 22:59 by X41 (Codex)");
 write("/home/d92/Code/mhd/swarm/X41/runs/stage10_qzero_p65521_ext3.basis.sing","ideal GG="+string(GG)+";");
 print("DONE_FULL_SOURCE");quit;

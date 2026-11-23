@@ -1,3 +1,3 @@
 ROOTS []
-{'r': 0, 'z': 2, 'root_multiplicity': 1, 'seconds': 0.2005608081817627, 'peak_rss_kb': 21716, 'log': 'stage10_qzero_p65521_ext3.txt', 'script': 'stage10_qzero_p65521_ext3.sing', 'status': 'FINISHED', 'output': 'DIM 0 VDIM 9\nRED_U 0\nRED_V 0\nRED_W 0\nDONE_FULL_SOURCE\n'}
-DONE probe 1.051
+{'r': 't', 'z': '(2*t+6)/3', 'root_multiplicity': 1, 'seconds': 0.20077943801879883, 'peak_rss_kb': 21684, 'log': 'stage10_qzero_p65521_ext3.txt', 'script': 'stage10_qzero_p65521_ext3.sing', 'status': 'FINISHED', 'output': 'DIM 0 VDIM 9\nRED_U 0\nRED_V 0\nRED_W 0\nDONE_FULL_SOURCE\n'}
+DONE probe 1.04

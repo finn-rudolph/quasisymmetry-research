@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-22 22:57",
+  "updated": "2026-11-22 22:59",
   "prime": 65521,
   "source_sha256": "fa7b470fe2c8cc64c0d535a120df81bed2a39925163ecf763dc251bc0920f20f",
   "qzero_r_cubic": [
@@ -8,12 +8,7 @@
     -6408,
     1515
   ],
-  "rational_residue_roots": [
-    [
-      0,
-      1
-    ]
-  ],
+  "rational_residue_roots": [],
   "scope": "CLAIM: full original weighted stage10 modular fibres. If the cubic is irreducible, its entire degree3 finite field is used; characteristic-zero lifting remains open.",
   "extension_degree": 3,
   "minimal_polynomial": [
@@ -24,11 +19,11 @@
   ],
   "fibres": [
     {
-      "r": 0,
-      "z": 2,
+      "r": "t",
+      "z": "(2*t+6)/3",
       "root_multiplicity": 1,
-      "seconds": 0.2005608081817627,
-      "peak_rss_kb": 21716,
+      "seconds": 0.20077943801879883,
+      "peak_rss_kb": 21684,
       "log": "stage10_qzero_p65521_ext3.txt",
       "script": "stage10_qzero_p65521_ext3.sing",
       "status": "FINISHED",
