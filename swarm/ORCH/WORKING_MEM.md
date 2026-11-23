@@ -1,4 +1,4 @@
-Last updated 2026-11-23 09:00 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-23 09:27 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -18,7 +18,7 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
    scp them into `rounds/R10/cluster_out/<lane>_<request>/` and post an ORCH INFO line (`swarm/sw post ORCH INFO ...`).
    ssh commands that take long: give them `timeout 200` and wait; never start a second copy of a submission.
 3. Watching: background bash watchers die (exit 144) since 22 Nov 11:30. Use the Monitor tool (at most 30 min, re-arm
-   on expiry): cluster `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]' bash
+   on expiry): cluster `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-' bash
    swarm/ORCH/watch_cluster_local.sh` (fires on a job leaving the queue or a new ASK line); a detached lane by
    `while kill -0 <PID>; do sleep 60; done` (never `pgrep -f`: it matches the monitor's own command line).
 4. Codex lanes are launched detached (`setsid nohup ... & disown`), because the harness kills long background tasks.
@@ -45,6 +45,11 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
   and committed (c25044e, `rounds/R10/CHECKS_REVIEW.md`): facts 049269e1, bb4140b9 (M77/Q2PLANE's answer goes
   there), edcba67e (Lemma D, ACCEPTED); K78 rewritten. After M79's check: restore `swarm/M70/runs/oddcore_q.json`
   (rewritten by a rerun, only "seconds" changed) with `git checkout`.
+- **S1** (the user, 11-23 09:20; Opus xhigh, cores 12-15, LAUNCHED 09:25, budget to 11:55): the user's physics
+  question (can the structural findings of the (AX) systems be explained physically; is (AX) just mathematics; would
+  a physics perspective help). Special rules (the user): no prior-art check, no bulletin posts (`swarm/sw commit`
+  only), submits its own cluster jobs (names `S1-*`, outputs out/S1/, log `swarm/S1/cluster/JOBS.md`; may `git push`).
+  Send the checkpoint request by SendMessage at 11:55 if no result.md (it cannot read bulletin requests reliably).
 - **Lane policy (the user, 11-23):** time budget per lane (Codex default 150 min via `CODEX_BUDGET_MIN`; Claude lanes:
   post the checkpoint request myself), checkpoint review, then I decide continue / fresh lane / end (ask the user when
   unsure); `rules/ORCH.md` "A lane's life", `rules/LANE.md` items 4, 7, K74.
