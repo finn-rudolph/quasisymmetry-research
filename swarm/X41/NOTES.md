@@ -1,6 +1,14 @@
-Last updated 2026-11-22 20:00 by X41 (Codex)
+Last updated 2026-11-22 20:09 by X41 (Codex)
 
 Status: RESUMED by explicit user/orchestrator instruction. Turn1 report archived as result_turn1.md; the active target is all-parameter Sigma10 and Gamma11.
+
+## 2026-11-22 20:09: modular parameter degree1612 and smaller full-h0 container
+
+- ClusterOUT20:04: regularplaneandoldcandidateplanecompletedat65521/65519;59-elementblockeliminationbases. OwninspectiongivesFULLandPARAMETERquotientlength1612 atbothprimes/bothmodels;56parameter-onlybasisrowsplusmonica2,a3,zinvgraphrows. All58zinv-freepolysarebyte-identicalbetweenregular/oldmodelsateachprime; leadingidealsmatchacrossprimes. EvidenceCLAIMmodular, notreducedpointcountandnotQdegree. IndependentadjacentS-pairs/sourceinputreductionchecksareinprogress. Sourceanswersread-onlyunderrounds/R10/cluster_out/X41_sigma11_{regular,candidate}_plane/; nofrozeninputchanged. Q/fullnecessityjobsstillrunorawaitOUT.
+- FULLh0offsetrankdropprojectioncontainerimprovedfromdegree268todegree69 in z=g^-2 (factors22,47), hence≤138nonzerogvalues. Exactresultants/branchgcdrefinement, nottheinvalidgcd1⇒unitshortcut. hzero_full_container.md andruns/hzero_rank_refine.json.gz. MovingassistantischeckingtheoffsetZEROcoverageimplicationagainstoriginalh0pivots; thisisstillneededbeforeclaimingthefullh0Gammaresult. StructureassistantnowchecksactualrankdropfibresoverQ[z]/W22,W47 withsplit-on-nonunitsandrank0casesretained.
+- Two-primeALLnineh0g1rankcheckpasses: originalJ10rank17on19activecolumns, kernel2-dimensional, normalizedkernelaffine1-dimensional. Degree9factorizations(5,2,2)at65521andirreducible9at65519; saved17minorsliftbyfinitealgebraargument. ExactDa7J_s0=-2J_nr7 transportextendsallfreea7; noforced-a7claim. tail10_rank.py/json/txt, tail10_trade.py. OriginalJ11similarlypermitsfreea8 via nr8, separatelyfromhomogeneoustail.
+- Exactrealcountsontheconditionalminus6line:0at(h,g)=(1/20,-3/10),6at(1/10,-3/5),4at(1/8,-3/4),6ath=1/2,1,2. Allareelliptic. real_guard_counts.py/json/txt andreal_fibres.md giveparityproof: oddlength9forcesatleastonerealconstructedpointforallrealg(6h+g)(2h-g)!=0, evennonreduced; degree8canhavezero. ThisisnotfullSigma10realclassification.
+- Mainlocalaffine10_Q_local6(session76313)active,latestelapsed3841s,RSS1.15GB,6GB/10500s. Pollit; neverendwhileactive. Clusterpointlocationongoing. Noresult.md.
 
 ## 2026-11-22 20:00: cluster submissions and independent boundary checks
 

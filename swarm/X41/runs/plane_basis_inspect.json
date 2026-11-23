@@ -1,0 +1,2719 @@
+{
+  "updated": "2026-11-22 20:07 by X41 (Codex)",
+  "reports": [
+    {
+      "model": "regular",
+      "prime": 65521,
+      "source": "rounds/R10/cluster_out/X41_sigma11_regular_plane/regular11_p65521.answer.txt",
+      "source_sha256": "c9fbe05fbed64cfc9712b2de157b2267a721b76cbd354757d15158d9cb3e5c9d",
+      "variables": [
+        "zinv",
+        "a2v",
+        "a3v",
+        "h0",
+        "g0"
+      ],
+      "order": "eliminating first 3 variables, blocks: graded reverse lexicographical",
+      "eliminated": 3,
+      "basis_size": 59,
+      "elimination_basis_size": 56,
+      "full_vdim": 1612,
+      "parameter_vdim": 1612,
+      "leading_monomials": [
+        "h0^50*g0^5",
+        "h0^51*g0^4",
+        "h0^52*g0^3",
+        "h0^53*g0^2",
+        "h0^54*g0^1",
+        "h0^55",
+        "h0^22*g0^34",
+        "h0^23*g0^33",
+        "h0^24*g0^32",
+        "h0^25*g0^31",
+        "h0^26*g0^30",
+        "h0^27*g0^29",
+        "h0^28*g0^28",
+        "h0^29*g0^27",
+        "h0^30*g0^26",
+        "h0^31*g0^25",
+        "h0^32*g0^24",
+        "h0^33*g0^23",
+        "h0^34*g0^22",
+        "h0^35*g0^21",
+        "h0^36*g0^20",
+        "h0^37*g0^19",
+        "h0^38*g0^18",
+        "h0^39*g0^17",
+        "h0^40*g0^16",
+        "h0^41*g0^15",
+        "h0^42*g0^14",
+        "h0^43*g0^13",
+        "h0^44*g0^12",
+        "h0^45*g0^11",
+        "h0^46*g0^10",
+        "h0^47*g0^9",
+        "h0^48*g0^8",
+        "h0^49*g0^7",
+        "g0^57",
+        "h0^1*g0^56",
+        "h0^2*g0^55",
+        "h0^3*g0^54",
+        "h0^4*g0^53",
+        "h0^5*g0^52",
+        "h0^6*g0^51",
+        "h0^7*g0^50",
+        "h0^8*g0^49",
+        "h0^9*g0^48",
+        "h0^10*g0^47",
+        "h0^11*g0^46",
+        "h0^12*g0^45",
+        "h0^13*g0^44",
+        "h0^14*g0^43",
+        "h0^15*g0^42",
+        "h0^16*g0^41",
+        "h0^17*g0^40",
+        "h0^18*g0^39",
+        "h0^19*g0^38",
+        "h0^20*g0^37",
+        "h0^21*g0^36",
+        "a3v^1",
+        "a2v^1",
+        "zinv^1"
+      ],
+      "statistics": [
+        {
+          "index": 0,
+          "terms": 807,
+          "total_degree": 55,
+          "leading_monomial": "h0^50*g0^5",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 1,
+          "terms": 807,
+          "total_degree": 55,
+          "leading_monomial": "h0^51*g0^4",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 2,
+          "terms": 807,
+          "total_degree": 55,
+          "leading_monomial": "h0^52*g0^3",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 3,
+          "terms": 807,
+          "total_degree": 55,
+          "leading_monomial": "h0^53*g0^2",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 4,
+          "terms": 807,
+          "total_degree": 55,
+          "leading_monomial": "h0^54*g0^1",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 5,
+          "terms": 807,
+          "total_degree": 55,
+          "leading_monomial": "h0^55",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 6,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^22*g0^34",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 7,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^23*g0^33",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 8,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^24*g0^32",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 9,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^25*g0^31",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 10,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^26*g0^30",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 11,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^27*g0^29",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 12,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^28*g0^28",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 13,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^29*g0^27",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 14,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^30*g0^26",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 15,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^31*g0^25",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 16,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^32*g0^24",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 17,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^33*g0^23",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 18,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^34*g0^22",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 19,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^35*g0^21",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 20,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^36*g0^20",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 21,
+          "terms": 806,
+          "total_degree": 56,
+          "leading_monomial": "h0^37*g0^19",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 22,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^38*g0^18",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 23,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^39*g0^17",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 24,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^40*g0^16",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 25,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^41*g0^15",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 26,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^42*g0^14",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 27,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^43*g0^13",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 28,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^44*g0^12",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 29,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^45*g0^11",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 30,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^46*g0^10",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 31,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^47*g0^9",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 32,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^48*g0^8",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 33,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^49*g0^7",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 34,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "g0^57",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 35,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^1*g0^56",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 36,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^2*g0^55",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 37,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^3*g0^54",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 38,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^4*g0^53",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 39,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^5*g0^52",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 40,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^6*g0^51",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 41,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^7*g0^50",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 42,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^8*g0^49",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 43,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^9*g0^48",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 44,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^10*g0^47",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 45,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^11*g0^46",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 46,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^12*g0^45",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 47,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^13*g0^44",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 48,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^14*g0^43",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 49,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^15*g0^42",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 50,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^16*g0^41",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 51,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^17*g0^40",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 52,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^18*g0^39",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 53,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^19*g0^38",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 54,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^20*g0^37",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 55,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^21*g0^36",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 56,
+          "terms": 807,
+          "total_degree": 55,
+          "leading_monomial": "a3v^1",
+          "variables": [
+            "a3v",
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 57,
+          "terms": 807,
+          "total_degree": 55,
+          "leading_monomial": "a2v^1",
+          "variables": [
+            "a2v",
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 58,
+          "terms": 807,
+          "total_degree": 55,
+          "leading_monomial": "zinv^1",
+          "variables": [
+            "zinv",
+            "h0",
+            "g0"
+          ]
+        }
+      ]
+    },
+    {
+      "model": "regular",
+      "prime": 65519,
+      "source": "rounds/R10/cluster_out/X41_sigma11_regular_plane/regular11_p65519.answer.txt",
+      "source_sha256": "d12917e24efa37238fd3fb3fc8e2838d4914791d63dff7bf69614725c6e11cb3",
+      "variables": [
+        "zinv",
+        "a2v",
+        "a3v",
+        "h0",
+        "g0"
+      ],
+      "order": "eliminating first 3 variables, blocks: graded reverse lexicographical",
+      "eliminated": 3,
+      "basis_size": 59,
+      "elimination_basis_size": 56,
+      "full_vdim": 1612,
+      "parameter_vdim": 1612,
+      "leading_monomials": [
+        "h0^50*g0^5",
+        "h0^51*g0^4",
+        "h0^52*g0^3",
+        "h0^53*g0^2",
+        "h0^54*g0^1",
+        "h0^55",
+        "h0^22*g0^34",
+        "h0^23*g0^33",
+        "h0^24*g0^32",
+        "h0^25*g0^31",
+        "h0^26*g0^30",
+        "h0^27*g0^29",
+        "h0^28*g0^28",
+        "h0^29*g0^27",
+        "h0^30*g0^26",
+        "h0^31*g0^25",
+        "h0^32*g0^24",
+        "h0^33*g0^23",
+        "h0^34*g0^22",
+        "h0^35*g0^21",
+        "h0^36*g0^20",
+        "h0^37*g0^19",
+        "h0^38*g0^18",
+        "h0^39*g0^17",
+        "h0^40*g0^16",
+        "h0^41*g0^15",
+        "h0^42*g0^14",
+        "h0^43*g0^13",
+        "h0^44*g0^12",
+        "h0^45*g0^11",
+        "h0^46*g0^10",
+        "h0^47*g0^9",
+        "h0^48*g0^8",
+        "h0^49*g0^7",
+        "g0^57",
+        "h0^1*g0^56",
+        "h0^2*g0^55",
+        "h0^3*g0^54",
+        "h0^4*g0^53",
+        "h0^5*g0^52",
+        "h0^6*g0^51",
+        "h0^7*g0^50",
+        "h0^8*g0^49",
+        "h0^9*g0^48",
+        "h0^10*g0^47",
+        "h0^11*g0^46",
+        "h0^12*g0^45",
+        "h0^13*g0^44",
+        "h0^14*g0^43",
+        "h0^15*g0^42",
+        "h0^16*g0^41",
+        "h0^17*g0^40",
+        "h0^18*g0^39",
+        "h0^19*g0^38",
+        "h0^20*g0^37",
+        "h0^21*g0^36",
+        "a3v^1",
+        "a2v^1",
+        "zinv^1"
+      ],
+      "statistics": [
+        {
+          "index": 0,
+          "terms": 807,
+          "total_degree": 55,
+          "leading_monomial": "h0^50*g0^5",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 1,
+          "terms": 807,
+          "total_degree": 55,
+          "leading_monomial": "h0^51*g0^4",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 2,
+          "terms": 807,
+          "total_degree": 55,
+          "leading_monomial": "h0^52*g0^3",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 3,
+          "terms": 807,
+          "total_degree": 55,
+          "leading_monomial": "h0^53*g0^2",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 4,
+          "terms": 807,
+          "total_degree": 55,
+          "leading_monomial": "h0^54*g0^1",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 5,
+          "terms": 807,
+          "total_degree": 55,
+          "leading_monomial": "h0^55",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 6,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^22*g0^34",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 7,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^23*g0^33",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 8,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^24*g0^32",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 9,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^25*g0^31",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 10,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^26*g0^30",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 11,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^27*g0^29",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 12,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^28*g0^28",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 13,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^29*g0^27",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 14,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^30*g0^26",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 15,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^31*g0^25",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 16,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^32*g0^24",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 17,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^33*g0^23",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 18,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^34*g0^22",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 19,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^35*g0^21",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 20,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^36*g0^20",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 21,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^37*g0^19",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 22,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^38*g0^18",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 23,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^39*g0^17",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 24,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^40*g0^16",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 25,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^41*g0^15",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 26,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^42*g0^14",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 27,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^43*g0^13",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 28,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^44*g0^12",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 29,
+          "terms": 806,
+          "total_degree": 56,
+          "leading_monomial": "h0^45*g0^11",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 30,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^46*g0^10",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 31,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^47*g0^9",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 32,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^48*g0^8",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 33,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^49*g0^7",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 34,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "g0^57",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 35,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^1*g0^56",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 36,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^2*g0^55",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 37,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^3*g0^54",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 38,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^4*g0^53",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 39,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^5*g0^52",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 40,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^6*g0^51",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 41,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^7*g0^50",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 42,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^8*g0^49",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 43,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^9*g0^48",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 44,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^10*g0^47",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 45,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^11*g0^46",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 46,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^12*g0^45",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 47,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^13*g0^44",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 48,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^14*g0^43",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 49,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^15*g0^42",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 50,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^16*g0^41",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 51,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^17*g0^40",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 52,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^18*g0^39",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 53,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^19*g0^38",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 54,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^20*g0^37",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 55,
+          "terms": 806,
+          "total_degree": 57,
+          "leading_monomial": "h0^21*g0^36",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 56,
+          "terms": 807,
+          "total_degree": 55,
+          "leading_monomial": "a3v^1",
+          "variables": [
+            "a3v",
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 57,
+          "terms": 807,
+          "total_degree": 55,
+          "leading_monomial": "a2v^1",
+          "variables": [
+            "a2v",
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 58,
+          "terms": 806,
+          "total_degree": 55,
+          "leading_monomial": "zinv^1",
+          "variables": [
+            "zinv",
+            "h0",
+            "g0"
+          ]
+        }
+      ]
+    },
+    {
+      "model": "candidate",
+      "prime": 65521,
+      "source": "rounds/R10/cluster_out/X41_sigma11_candidate_plane/candidate11_p65521.answer.txt",
+      "source_sha256": "3410a6ac59317fb8cc6d15ea51367734aed4861dbaee6707ed8d8478a31621db",
+      "variables": [
+        "zinv",
+        "a2v",
+        "a3v",
+        "h0",
+        "g0"
+      ],
+      "order": "eliminating first 3 variables, blocks: graded reverse lexicographical",
+      "eliminated": 3,
+      "basis_size": 59,
+      "elimination_basis_size": 56,
+      "full_vdim": 1612,
+      "parameter_vdim": 1612,
+      "leading_monomials": [
+        "h0^50*g0^5",
+        "h0^51*g0^4",
+        "h0^52*g0^3",
+        "h0^53*g0^2",
+        "h0^54*g0^1",
+        "h0^55",
+        "h0^22*g0^34",
+        "h0^23*g0^33",
+        "h0^24*g0^32",
+        "h0^25*g0^31",
+        "h0^26*g0^30",
+        "h0^27*g0^29",
+        "h0^28*g0^28",
+        "h0^29*g0^27",
+        "h0^30*g0^26",
+        "h0^31*g0^25",
+        "h0^32*g0^24",
+        "h0^33*g0^23",
+        "h0^34*g0^22",
+        "h0^35*g0^21",
+        "h0^36*g0^20",
+        "h0^37*g0^19",
+        "h0^38*g0^18",
+        "h0^39*g0^17",
+        "h0^40*g0^16",
+        "h0^41*g0^15",
+        "h0^42*g0^14",
+        "h0^43*g0^13",
+        "h0^44*g0^12",
+        "h0^45*g0^11",
+        "h0^46*g0^10",
+        "h0^47*g0^9",
+        "h0^48*g0^8",
+        "h0^49*g0^7",
+        "g0^57",
+        "h0^1*g0^56",
+        "h0^2*g0^55",
+        "h0^3*g0^54",
+        "h0^4*g0^53",
+        "h0^5*g0^52",
+        "h0^6*g0^51",
+        "h0^7*g0^50",
+        "h0^8*g0^49",
+        "h0^9*g0^48",
+        "h0^10*g0^47",
+        "h0^11*g0^46",
+        "h0^12*g0^45",
+        "h0^13*g0^44",
+        "h0^14*g0^43",
+        "h0^15*g0^42",
+        "h0^16*g0^41",
+        "h0^17*g0^40",
+        "h0^18*g0^39",
+        "h0^19*g0^38",
+        "h0^20*g0^37",
+        "h0^21*g0^36",
+        "a3v^1",
+        "a2v^1",
+        "zinv^1"
+      ],
+      "statistics": [
+        {
+          "index": 0,
+          "terms": 807,
+          "total_degree": 55,
+          "leading_monomial": "h0^50*g0^5",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 1,
+          "terms": 807,
+          "total_degree": 55,
+          "leading_monomial": "h0^51*g0^4",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 2,
+          "terms": 807,
+          "total_degree": 55,
+          "leading_monomial": "h0^52*g0^3",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 3,
+          "terms": 807,
+          "total_degree": 55,
+          "leading_monomial": "h0^53*g0^2",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 4,
+          "terms": 807,
+          "total_degree": 55,
+          "leading_monomial": "h0^54*g0^1",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 5,
+          "terms": 807,
+          "total_degree": 55,
+          "leading_monomial": "h0^55",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 6,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^22*g0^34",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 7,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^23*g0^33",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 8,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^24*g0^32",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 9,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^25*g0^31",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 10,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^26*g0^30",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 11,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^27*g0^29",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 12,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^28*g0^28",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 13,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^29*g0^27",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 14,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^30*g0^26",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 15,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^31*g0^25",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 16,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^32*g0^24",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 17,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^33*g0^23",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 18,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^34*g0^22",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 19,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^35*g0^21",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 20,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^36*g0^20",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 21,
+          "terms": 806,
+          "total_degree": 56,
+          "leading_monomial": "h0^37*g0^19",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 22,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^38*g0^18",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 23,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^39*g0^17",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 24,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^40*g0^16",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 25,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^41*g0^15",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 26,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^42*g0^14",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 27,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^43*g0^13",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 28,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^44*g0^12",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 29,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^45*g0^11",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 30,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^46*g0^10",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 31,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^47*g0^9",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 32,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^48*g0^8",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 33,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^49*g0^7",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 34,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "g0^57",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 35,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^1*g0^56",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 36,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^2*g0^55",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 37,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^3*g0^54",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 38,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^4*g0^53",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 39,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^5*g0^52",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 40,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^6*g0^51",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 41,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^7*g0^50",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 42,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^8*g0^49",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 43,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^9*g0^48",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 44,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^10*g0^47",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 45,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^11*g0^46",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 46,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^12*g0^45",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 47,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^13*g0^44",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 48,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^14*g0^43",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 49,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^15*g0^42",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 50,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^16*g0^41",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 51,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^17*g0^40",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 52,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^18*g0^39",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 53,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^19*g0^38",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 54,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^20*g0^37",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 55,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^21*g0^36",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 56,
+          "terms": 807,
+          "total_degree": 55,
+          "leading_monomial": "a3v^1",
+          "variables": [
+            "a3v",
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 57,
+          "terms": 807,
+          "total_degree": 55,
+          "leading_monomial": "a2v^1",
+          "variables": [
+            "a2v",
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 58,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "zinv^1",
+          "variables": [
+            "zinv",
+            "h0",
+            "g0"
+          ]
+        }
+      ]
+    },
+    {
+      "model": "candidate",
+      "prime": 65519,
+      "source": "rounds/R10/cluster_out/X41_sigma11_candidate_plane/candidate11_p65519.answer.txt",
+      "source_sha256": "9e82b2f285f3863598eb60f65cecef22af7fbcf37035491c8a62d4b6e9b77542",
+      "variables": [
+        "zinv",
+        "a2v",
+        "a3v",
+        "h0",
+        "g0"
+      ],
+      "order": "eliminating first 3 variables, blocks: graded reverse lexicographical",
+      "eliminated": 3,
+      "basis_size": 59,
+      "elimination_basis_size": 56,
+      "full_vdim": 1612,
+      "parameter_vdim": 1612,
+      "leading_monomials": [
+        "h0^50*g0^5",
+        "h0^51*g0^4",
+        "h0^52*g0^3",
+        "h0^53*g0^2",
+        "h0^54*g0^1",
+        "h0^55",
+        "h0^22*g0^34",
+        "h0^23*g0^33",
+        "h0^24*g0^32",
+        "h0^25*g0^31",
+        "h0^26*g0^30",
+        "h0^27*g0^29",
+        "h0^28*g0^28",
+        "h0^29*g0^27",
+        "h0^30*g0^26",
+        "h0^31*g0^25",
+        "h0^32*g0^24",
+        "h0^33*g0^23",
+        "h0^34*g0^22",
+        "h0^35*g0^21",
+        "h0^36*g0^20",
+        "h0^37*g0^19",
+        "h0^38*g0^18",
+        "h0^39*g0^17",
+        "h0^40*g0^16",
+        "h0^41*g0^15",
+        "h0^42*g0^14",
+        "h0^43*g0^13",
+        "h0^44*g0^12",
+        "h0^45*g0^11",
+        "h0^46*g0^10",
+        "h0^47*g0^9",
+        "h0^48*g0^8",
+        "h0^49*g0^7",
+        "g0^57",
+        "h0^1*g0^56",
+        "h0^2*g0^55",
+        "h0^3*g0^54",
+        "h0^4*g0^53",
+        "h0^5*g0^52",
+        "h0^6*g0^51",
+        "h0^7*g0^50",
+        "h0^8*g0^49",
+        "h0^9*g0^48",
+        "h0^10*g0^47",
+        "h0^11*g0^46",
+        "h0^12*g0^45",
+        "h0^13*g0^44",
+        "h0^14*g0^43",
+        "h0^15*g0^42",
+        "h0^16*g0^41",
+        "h0^17*g0^40",
+        "h0^18*g0^39",
+        "h0^19*g0^38",
+        "h0^20*g0^37",
+        "h0^21*g0^36",
+        "a3v^1",
+        "a2v^1",
+        "zinv^1"
+      ],
+      "statistics": [
+        {
+          "index": 0,
+          "terms": 807,
+          "total_degree": 55,
+          "leading_monomial": "h0^50*g0^5",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 1,
+          "terms": 807,
+          "total_degree": 55,
+          "leading_monomial": "h0^51*g0^4",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 2,
+          "terms": 807,
+          "total_degree": 55,
+          "leading_monomial": "h0^52*g0^3",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 3,
+          "terms": 807,
+          "total_degree": 55,
+          "leading_monomial": "h0^53*g0^2",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 4,
+          "terms": 807,
+          "total_degree": 55,
+          "leading_monomial": "h0^54*g0^1",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 5,
+          "terms": 807,
+          "total_degree": 55,
+          "leading_monomial": "h0^55",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 6,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^22*g0^34",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 7,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^23*g0^33",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 8,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^24*g0^32",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 9,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^25*g0^31",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 10,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^26*g0^30",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 11,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^27*g0^29",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 12,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^28*g0^28",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 13,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^29*g0^27",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 14,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^30*g0^26",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 15,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^31*g0^25",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 16,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^32*g0^24",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 17,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^33*g0^23",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 18,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^34*g0^22",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 19,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^35*g0^21",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 20,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^36*g0^20",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 21,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^37*g0^19",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 22,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^38*g0^18",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 23,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^39*g0^17",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 24,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^40*g0^16",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 25,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^41*g0^15",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 26,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^42*g0^14",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 27,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^43*g0^13",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 28,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^44*g0^12",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 29,
+          "terms": 806,
+          "total_degree": 56,
+          "leading_monomial": "h0^45*g0^11",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 30,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^46*g0^10",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 31,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^47*g0^9",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 32,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^48*g0^8",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 33,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "h0^49*g0^7",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 34,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "g0^57",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 35,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^1*g0^56",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 36,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^2*g0^55",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 37,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^3*g0^54",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 38,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^4*g0^53",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 39,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^5*g0^52",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 40,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^6*g0^51",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 41,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^7*g0^50",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 42,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^8*g0^49",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 43,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^9*g0^48",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 44,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^10*g0^47",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 45,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^11*g0^46",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 46,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^12*g0^45",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 47,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^13*g0^44",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 48,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^14*g0^43",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 49,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^15*g0^42",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 50,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^16*g0^41",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 51,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^17*g0^40",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 52,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^18*g0^39",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 53,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^19*g0^38",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 54,
+          "terms": 807,
+          "total_degree": 57,
+          "leading_monomial": "h0^20*g0^37",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 55,
+          "terms": 806,
+          "total_degree": 57,
+          "leading_monomial": "h0^21*g0^36",
+          "variables": [
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 56,
+          "terms": 807,
+          "total_degree": 55,
+          "leading_monomial": "a3v^1",
+          "variables": [
+            "a3v",
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 57,
+          "terms": 807,
+          "total_degree": 55,
+          "leading_monomial": "a2v^1",
+          "variables": [
+            "a2v",
+            "h0",
+            "g0"
+          ]
+        },
+        {
+          "index": 58,
+          "terms": 807,
+          "total_degree": 56,
+          "leading_monomial": "zinv^1",
+          "variables": [
+            "zinv",
+            "h0",
+            "g0"
+          ]
+        }
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "prime": 65521,
+      "parameter_bases_identical": true,
+      "all_rows_without_zinv_identical": true
+    },
+    {
+      "prime": 65519,
+      "parameter_bases_identical": true,
+      "all_rows_without_zinv_identical": true
+    }
+  ],
+  "cross_prime_leading_ideals_equal": true,
+  "scope": "Exact parsing and leading-ideal combinatorics of returned finite-field bases; not yet independent GB or ideal-inclusion verification. No characteristic-zero degree claim."
+}

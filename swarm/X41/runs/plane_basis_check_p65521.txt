@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/d92/Code/mhd/swarm/X41/plane_basis_check.py", line 110, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/home/d92/Code/mhd/swarm/X41/plane_basis_check.py", line 30, in main
+    if model=='candidate':assert basis[:58]==parsed['regular'][0].basis[:58]
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

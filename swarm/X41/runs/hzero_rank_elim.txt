@@ -1,0 +1,7 @@
+RES 0 1 terms 228 degrees (33, 23, 0) factor terms [(8, 1, (5, 4, 0)), (173, 1, (28, 19, 0))] common 228 (33, 23, 0) seconds 0.013
+RES 0 2 terms 171 degrees (27, 20, 0) factor terms [(85, 1, (17, 12, 0)), (8, 2, (5, 4, 0))] common 8 (5, 4, 0) seconds 0.017
+RES 1 2 terms 228 degrees (33, 23, 0) factor terms [(8, 1, (5, 4, 0)), (173, 1, (28, 19, 0))] common 8 (5, 4, 0) seconds 0.024
+RES 0 3 terms 333 degrees (42, 29, 0) factor terms [(35, 1, (14, 10, 0)), (173, 1, (28, 19, 0))] common 1 (0, 0, 0) seconds 0.036
+RES 2 4 terms 288 degrees (36, 26, 0) factor terms [(8, 1, (5, 4, 0)), (44, 1, (14, 10, 0)), (85, 1, (17, 12, 0))] common 1 (0, 0, 0) seconds 0.05
+RES 0 5 terms 363 degrees (42, 29, 0) factor terms [(363, 1, (42, 29, 0))] common 1 (0, 0, 0) seconds 0.057
+DONE bytes 52753 rss 36160

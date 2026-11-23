@@ -1,0 +1,6 @@
+PIVOT a4v terms 11 den g0 difference_terms 0 difference_degreeXY -1
+PIVOT a5v terms 17 den g0 difference_terms 0 difference_degreeXY -1
+PIVOT a6v terms 28 den g0^2 difference_terms 19 difference_degreeXY 3
+PIVOT a7v terms 48 den g0^2 difference_terms 38 difference_degreeXY 4
+RESIDUALS 37 unique_nonzero 12 stats [(19, 3), (36, 4), (46, 5), (19, 3), (46, 5), (27, 4), (27, 4), (72, 6), (46, 5), (36, 4), (72, 6), (27, 4)]
+DONE bytes 51438 seconds 0.988 rss 35692

@@ -1,0 +1,7 @@
+PLANE 1 4 terms 363 degrees (42, 29, 0)
+ZERO EXTRA RESULTANT 1 4 Q remaining 22
+EXTRA 1 4 R degree 297 remaining 47 seconds 8.987 rss 38396
+PLANE 2 3 terms 357 degrees (42, 29, 0)
+EXTRA 2 3 Q degree 68 remaining 22 seconds 9.001 rss 38396
+EXTRA 2 3 R degree 298 remaining 47 seconds 18.667 rss 39516
+DONE degree 69 bytes 238943 seconds 18.74

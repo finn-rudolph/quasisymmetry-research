@@ -1,0 +1,5 @@
+RESULTANT Q P degree 48 terms 49 seconds 0.017 rss 33264
+RESULTANT Q S degree 18 terms 19 seconds 0.018 rss 33432
+RESULTANT P R degree 202 terms 203 seconds 1.542 rss 35192
+SQUAREFREE CONTAINER degree 268 factors [(19, 1, (18, 0, 0)), (23, 1, (22, 0, 0)), (27, 1, (26, 0, 0)), (48, 1, (47, 0, 0)), (156, 1, (155, 0, 0))]
+DONE bytes 142142 seconds 1.781

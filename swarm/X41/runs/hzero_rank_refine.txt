@@ -1,0 +1,7 @@
+EXTRA RESULTANT Q degree 68 terms 69 seconds 0.017 rss 33024
+EXTRA RESULTANT R degree 301 terms 302 seconds 9.606 rss 36884
+BRANCH ['Q', 'P'] gcd degree 22 factors [(23, 1, (22, 0, 0))]
+BRANCH ['Q', 'S'] gcd degree 0 factors []
+BRANCH ['P', 'R'] gcd degree 47 factors [(48, 1, (47, 0, 0))]
+REFINED DEGREE 69
+DONE bytes 130759 seconds 9.67

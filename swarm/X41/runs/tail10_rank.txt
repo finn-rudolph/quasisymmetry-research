@@ -1,0 +1,5 @@
+PRIME 65521 factor_degree 5 rank17 kernel2 normalizedaffineline
+PRIME 65521 factor_degree 2 rank17 kernel2 normalizedaffineline
+PRIME 65521 factor_degree 2 rank17 kernel2 normalizedaffineline
+PRIME 65519 factor_degree 9 rank17 kernel2 normalizedaffineline
+DONE seconds 0.653 rss 41660

@@ -1,0 +1,8 @@
+MINUS6 {'h': '1/20', 'g': '-3/10', 'degree': 8, 'real_count': 0, 'squarefree': True, 'graph_unit': True, 'elliptic': True}
+MINUS6 {'h': '1/10', 'g': '-3/5', 'degree': 8, 'real_count': 6, 'squarefree': True, 'graph_unit': True, 'elliptic': True}
+MINUS6 {'h': '1/8', 'g': '-3/4', 'degree': 8, 'real_count': 4, 'squarefree': True, 'graph_unit': True, 'elliptic': True}
+MINUS6 {'h': '1/2', 'g': '-3', 'degree': 8, 'real_count': 6, 'squarefree': True, 'graph_unit': True, 'elliptic': True}
+MINUS6 {'h': '1', 'g': '-6', 'degree': 8, 'real_count': 6, 'squarefree': True, 'graph_unit': True, 'elliptic': True}
+MINUS6 {'h': '2', 'g': '-12', 'degree': 8, 'real_count': 6, 'squarefree': True, 'graph_unit': True, 'elliptic': True}
+HZERO {'h': '0', 'g': '1', 'degree': 9, 'real_count': 1, 'squarefree': True, 'graph_unit': True, 'elliptic': True}
+DONE seconds 0.025
