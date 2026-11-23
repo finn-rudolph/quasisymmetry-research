@@ -7,8 +7,8 @@ Exploration lane (brief `swarm/S1/MISSION.md`, the user's question of 11-23). Ev
 script in this directory; nothing here has been refereed, so every new statement is at most CLAIM in the graph's
 sense, and the physical readings layered on top are marked heuristic where they go beyond the formulas.
 
-Files: `dictionary_check.py`, `helical_check.py`, `loci_physical.py`, `ls_qa_point.py`, `involution_planes.py`
-(each with its `.txt` output), `NOTES.md`.
+Files: `dictionary_check.py`, `helical_check.py`, `helical_line_check.py`, `loci_physical.py`, `ls_qa_point.py`,
+`involution_planes.py` (each with its `.txt` output), `NOTES.md`.
 No cluster job was submitted (none was needed); none is running.
 
 ## 0. The answer in one paragraph
@@ -106,7 +106,8 @@ k1, h1 symbolic):
 | stages / levels | Taylor order at a point; a near-axis order-m function of phi contributes its j-th derivative at level about m + j (Sec. 3.1) | - | heuristic |
 | strain on the axis, Frenet-diagonal part s1 = n.S n | s1 = -kappa'/kappa: the logarithmic derivative of the axis curvature (zero at x0 by symmetry) | M32 Lemma 2 (b), M40 Remark 1.2 | proved (project) |
 | (ii-a) first target: s0 = 0 => nr2 = 0 (q = d_x^2 u_par = 2 nr2) | on s = 0, q = kappa''/kappa: **the axis curvature is stationary to second order at the crossing** (as on a helix); in general q - (g - 4h) s = kappa''/kappa, and q + 4hs = P'(0), the rate at which the Frenet-aligned (elongating) quadrupole appears along the axis | M40 Lemma 1, Remark 1.2 | proved (project; "Fable's identification") |
-| (ii-a) second target: ni2 = 0 (r = d_x^2 u_b = -2 ni2) | second radial derivative of the binormal component of u along l; no geometric reading derived here (candidates: tau'' or A'' at x0, even quantities of the right order) | M40 Sec. 0 | definition |
+| (ii-a) second target: ni2 = 0 (r = d_x^2 u_b = -2 ni2) | second radial derivative of the binormal component of u along l; no axis-geometric reading derived here (candidates: tau'' or A'' at x0) | M40 Sec. 0 | definition |
+| (ii-a) as a whole, U(x0) = 2 n2 = 0, in line functions | from guide eq. (E0) with a' = v/2: Re U(x0) = 1 - h^2 - h v - k'(x0), Im U(x0) = -a''(x0) + v + 2h - h'(x0) (curvature units). So (ii-a) says: the radial curvature of ln\|B\| along the midplane line, k' = (ln b)'', and the third radial derivative of the flux there, a'' = -psi''', are fixed by first-order data, as on a helical field | E0; `helical_line_check.txt` | algebra exact; checked at 30 digits on five explicit helical axes (residuals 1e-30, terms of order 1) |
 | (ii-b): s'(x0) = 0, u_0''' = 0 | second/third-order near-axis data of u along the radial line l | guide Prop. base | definition |
 | line functions k, h, a, g on l | \|B\| profile along the midplane radial line, turning rate of B's direction along it, a = -dpsi/dx = tan(angle(u, B)) (relative pitch of symmetry lines and field lines), g = W/(2 k b^6) | M26 Def. linefn | definitions |
 | Lemma F's singular point a = 0 | the axis, where flux coordinates are singular; indicial factors j(j-1)... are the analogue of the r^m regularity of near-axis harmonics | - | heuristic |
@@ -337,6 +338,8 @@ Observations not explained:
   committed as `.txt`. A first version of `dictionary_check.py` with symbolic square roots ran > 2 min and was killed
   (my process); the committed version truncates series.
 - Cluster: none submitted, none running.
+- `helical_line_check.py` (seconds, mpmath 30 digits): a'(x0) = v/2 and the line-function form of U(x0) vanish on
+  the five explicit helical axes (elliptic and hyperbolic) to 1e-30; output `helical_line_check.txt`.
 - `involution_planes.py` (about a minute, msolve through M68's `m68lib`, 48 stage-9 fibres mod 65521): iota_1 is not
   a symmetry of D (Sec. 2); output `involution_planes.txt`.
 - `helical_check.py` (about a minute): the rotation-rate meaning of sqrt(g v)/2 checked by field-line tracing on
