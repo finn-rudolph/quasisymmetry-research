@@ -1,4 +1,4 @@
-Last updated 2026-11-23 02:19 by M75 (Claude Fable 5.2)
+Last updated 2026-11-23 02:37 by M75 (Claude Fable 5.2)
 
 # M75 notes
 
@@ -66,3 +66,31 @@ Budget ends 04:27.
   classes, 58 [1], 21 with solutions, 1 unfinished. At both stages several classes have solutions over EVERY (r, z)
   (empty elimination ideal): the generator-level leading systems are degenerate (K47/K53 situation), so they do not
   decide escape. Files `runs/cones_L10_p65521_K2.txt`, `runs/cones_L11_p65521_K2.txt`.
+
+## Log 02:37 (route 1 on the chart: linear structure)
+
+- Unfinished runs (stopped by me, no result): `iiscaled.py 10 65521 1` whole chart (18.7 min, 2.4 GB);
+  `iisplit.py 10 65521 a` whole chart (4.5 min, 1.06 GB); chart U1 = 1 at a 100 s cap; `maclow.py` whole chart at
+  100-110 s caps; `singU.py 11 65521` (Singular module std, 100 s cap). The two-parameter Groebner computation is the
+  bottleneck: every line r = r0 takes 0.1-0.4 s.
+- **Linearisation (`mac.py`, exact)**: the rows are bilinear in U and the monomials {1, A3, A3^2, A4, A3 A4, A5, A6, ..}
+  with coefficients in Q[r, z, A2]. As vectors over Q(r, z, A2) the 23 rows of stage <= 10 have rank 14 (19 monomial
+  unknowns), the 51 rows of stage <= 11 rank 24 (29 unknowns), the 8 rows of stage <= 9 rank 7 (13 unknowns).
+- **Echelon form (`macred.py`, `macelim.py`; exact linear algebra over Q[r, z, A2])**: eliminating the higher
+  monomials first, stage <= 9 leaves 7 rows, the lowest three being  c A3 U_m = (linear in U) + ..  with pivots
+  (r+8)(18 r^2 - 30 r - z + 16), 29 r^2 + 92 r - 28 z, r (r+8)(7 r + z - 24): A3 is an eigenvalue of an explicit 3 x 3
+  matrix over Q(r, z)[A2] and U an eigenvector; stage <= 10 adds TWO rows linear in U alone (U is determined by
+  (r, z, A2)); stage <= 11 gives THREE independent rows linear in U alone, a triangular T(r, z, A2) U = 0, the last
+  row being U1 = 0 after content removal. So the stage-11 statement is generically a statement of linear algebra:
+  a kernel vector over b = (r, z, A2) forces Bad(b) = 0, Bad = det T times the removed non-unit contents
+  (28 irreducible factors for the default pivot order, 13 of them free of A2, the largest of degree 38 with 3233 terms).
+  This is an exact proof of injectivity off an explicit hypersurface of (r, z, A2)-space. Caution (my error, fixed):
+  `macred.py` removes row contents without recording them, so its rows are consequences only off the removed
+  factors; `macelim.py` records them. The `maclow.py` runs used `macred.py` rows and are not evidence.
+- Different pivot orders give different content sets (`cmpelim.py`); common to six orders: phi9 (degree 9, 96 terms),
+  phi23 (degree 23, 942 terms), three quadrics linear in A2, and 18 r^2 - 30 r - z + 16, 7 r + z - 24, r - 1, r - 3.
+- Case split (`leaves.py`): kernel vectors with U1 = 0: whole chart [1] mod 65521 (`iiscaled.py` chart=2: 6.8 s,
+  chart=3: 0.0 s). Kernel vectors with U1 != 0 lie over one of the 28 surfaces phi_k = 0; leaves = original rows of
+  stage <= 10 + U1 = 1 + phi_k = 0 (msolve mod p). First test: the A2-free leaves are [1] in 0.1-3 s; the leaves with
+  phi of degree 9, 23, 29 did not finish in 20 s. All 28 leaves with a 150 s cap: running
+  (`runs/leaves_p65521_L10_321_s0.txt`).

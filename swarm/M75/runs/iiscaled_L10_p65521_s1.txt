@@ -1,0 +1,1 @@
+# iiscaled.py 10 65521 1 1400 (whole chart, random normalisation): stopped by M75 (kill by PID) after 18.7 min at 2.4 GB, unfinished, no result (2026-11-23 02:19)
