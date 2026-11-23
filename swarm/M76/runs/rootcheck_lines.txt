@@ -1,0 +1,29 @@
+# M76 2026-11-23 08:45: swarm/sw run M76 swarm/M76/rootcheck.py <line> <K> <f coefficients, ascending> for every common factor of runs/uelim_*.txt
+line g_m16 K=2 f=19*x^2 + 3 (degree 2): A over Q(tau0) is 147 x 261, rank 95 (rank_Q 190); 0.3s
+  e_(0,u) in the row space over Q(tau0): {'nr2': True, 'nr3': True, 's1v': True}; all: True; 1.0s
+line g_m8 K=2 f=80*x^2 + (-1) (degree 2): A over Q(tau0) is 153 x 261, rank 96 (rank_Q 192); 0.2s
+  e_(0,u) in the row space over Q(tau0): {'ni2': True, 'nr2': True, 'nr3': True}; all: True; 0.7s
+line g_m8 K=2 f=1408*x^2 + (-1) (degree 2): A over Q(tau0) is 153 x 261, rank 96 (rank_Q 192); 0.3s
+  e_(0,u) in the row space over Q(tau0): {'ni2': True, 'nr2': True, 'nr3': True}; all: True; 0.8s
+line g_m8 K=2 f=11*x^2 + 3 (degree 2): A over Q(tau0) is 153 x 261, rank 96 (rank_Q 192); 0.3s
+  e_(0,u) in the row space over Q(tau0): {'ni2': True, 'nr2': True, 'nr3': True}; all: True; 0.9s
+line g_2 K=2 f=28*x^2 + (-1) (degree 2): A over Q(tau0) is 165 x 324, rank 108 (rank_Q 216); 0.5s
+  e_(0,u) in the row space over Q(tau0): {'ni2': True, 'ni3': True, 's1v': True, 's2v': True}; all: True; 1.9s
+line g_2 K=2 f=2*x^2 + 3 (degree 2): A over Q(tau0) is 165 x 324, rank 108 (rank_Q 216); 0.4s
+  e_(0,u) in the row space over Q(tau0): {'ni2': True, 'ni3': True, 's1v': True, 's2v': True}; all: True; 1.9s
+line g_2 K=2 f=18*x^2 + 1 (degree 2): A over Q(tau0) is 165 x 324, rank 108 (rank_Q 216); 0.5s
+  e_(0,u) in the row space over Q(tau0): {'ni2': True, 'ni3': True, 's1v': True, 's2v': True}; all: True; 1.9s
+line g_2 K=2 f=x^2 + 3 (degree 2): A over Q(tau0) is 165 x 324, rank 108 (rank_Q 216); 0.4s
+  e_(0,u) in the row space over Q(tau0): {'ni2': True, 'ni3': True, 's1v': True, 's2v': True}; all: True; 1.8s
+line g_2 K=2 f=2*x^2 + 1 (degree 2): A over Q(tau0) is 165 x 324, rank 108 (rank_Q 216); 0.4s
+  e_(0,u) in the row space over Q(tau0): {'ni2': True, 'ni3': True, 's1v': True, 's2v': True}; all: True; 1.5s
+line g_2 K=2 f=10*x^2 + (-1) (degree 2): A over Q(tau0) is 165 x 324, rank 108 (rank_Q 216); 0.4s
+  e_(0,u) in the row space over Q(tau0): {'ni2': True, 'ni3': True, 's1v': True, 's2v': True}; all: True; 1.6s
+line g_8 K=2 f=928*x^2 + (-1) (degree 2): A over Q(tau0) is 153 x 261, rank 95 (rank_Q 190); 0.3s
+  e_(0,u) in the row space over Q(tau0): {'ni2': True, 'nr2': True, 'nr3': True}; all: True; 0.8s
+line hzero K=2 f=3*x + (-1) (degree 1): A over Q(tau0) is 138 x 392, rank 91 (rank_Q 91); 0.1s
+  e_(0,u) in the row space over Q(tau0): {'ni2': True, 's1v': True}; all: True; 0.2s
+line hzero K=2 f=3*x + 1 (degree 1): A over Q(tau0) is 138 x 392, rank 91 (rank_Q 91); 0.1s
+  e_(0,u) in the row space over Q(tau0): {'ni2': True, 's1v': True}; all: True; 0.2s
+line hzero K=2 f=5*x^2 + (-3) (degree 2): A over Q(tau0) is 138 x 392, rank 91 (rank_Q 182); 0.4s
+  e_(0,u) in the row space over Q(tau0): {'ni2': True, 's1v': True}; all: True; 1.0s

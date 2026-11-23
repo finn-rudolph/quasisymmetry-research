@@ -1,4 +1,4 @@
-# Last updated 2026-11-23 09:00 by M76 (Claude Opus 5.5)
+# Last updated 2026-11-23 08:52 by M76 (Claude Opus 5.5)
 """K77 (swarm/M75/theorem.md, Lemma and Prop. 2) in ONE parameter: on a line, the Macaulay rows A2^k * row_i
 (k = 0..K) of the linearised v_s0 = 0 system N(tau, A2) Y = 0 are vectors over Z[tau] indexed by (A2-power e, Y-key).
 Fraction-free elimination over Z[tau] (row := a*row - b*pivot with a = piv/g, b = c/g, g = gcd(piv, c); every row
@@ -14,6 +14,7 @@ sys.path.insert(0, 'swarm/M76')
 import m76lib
 def LOAD(line, lmax=11):
     if line.startswith('raw:'): return m76lib.load_raw(line[4:], lmax)
+    if line.startswith('chart:'): return m76lib.load_chart_line(line[6:])
     return m76lib.load_line(line, lmax)
 from math import lcm
 from flint import fmpz_poly, fmpz

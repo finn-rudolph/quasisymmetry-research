@@ -1,0 +1,121 @@
+Last updated 2026-11-23 08:47 by M76 (Claude Opus 5.5)
+
+# M76: the v_s0 = 0 half of J11 on the five removed lines, for every tau != 0 (exact)
+
+Status: written proof with exact computer steps (python-flint over Z[tau] and Q: fraction-free elimination, exact
+division, factorisation, exact ranks; no Groebner basis in the proof). Internally checked, not refereed.
+Footing: qexp's J (`swarm/X41/prior/runs/J_L11.json.gz`) and X41's line reductions
+`swarm/X41/runs/guard11_<line>.json.gz` (`swarm/X41/guard_reductions.md`: exact, read by X41's referee in logic
+only). Section 4 replays the statement on qexp's raw J without X41's reductions (in progress; see there).
+Scope: first order along the symmetric jets L, stage <= 11, the edge s0 = 0 of fact 5dcb6653, on the lines
+g0 = c h0 (c = -16, -8, 2, 8) and h0 = 0, where X41's chart reduction does not apply.
+
+## 0. Setting
+
+Line ell: (h0, g0) = (tau, c tau) for c in {-16, -8, 2, 8}, or (0, tau) on h0 = 0; tau != 0. X41's line reduction
+eliminates 17-18 normals by pivot rows C v_j + B = 0 whose pivots C are nonzero rational multiples of powers of tau
+(units on the punctured line) and whose other coefficients are polynomials in (tau, a2..a8), linear in all normal
+columns (the s0 coefficient is the constant term of the normalized version). The residual rows involve only the
+active normals u: (s1v, nr2, nr3) on c = -16; (ni2, nr2, nr3) on c = -8, 8; (ni2, ni3, s1v, s2v) on c = 2;
+(ni2, s1v) on h0 = 0, where ni8 is free (`guard_reductions.md`, table). For kernel vectors with v_s0 = 0:
+
+    J11(ell(tau), a) v = 0, v_s0 = 0   <=>   M(tau, a) u = 0 and the pivot rows,                          (0)
+
+M = the residual rows with the s0 column dropped. If u = 0, the pivot rows (reverse order) give every pivot normal
+as a combination of u and, on h0 = 0, of v_ni8: so v = 0 on the four guard lines, and on h0 = 0 the solutions with
+u = 0 form a line, which is the span of the tail t = -8 e_s7 + e_ni8 because J11|_(h0=0) t = 0 at every background
+(exact identity, `swarm/X41/guard_tail_check.py`; re-checked on all rows by `m76lib.load_raw`).
+
+Each row of M is a sum of terms c(tau, a2) mu(a3, .., a8) u_m with mu a monomial. Y = the vector of products
+mu * u_m that occur (u_m itself has mu = 1), N(tau, a2) the matrix over Q[tau, a2] with row_i = sum_k N_ik Y_k
+(`m76lib.load_line`; 46-55 distinct rows, 28-30 columns). M75's Prop. 1 holds verbatim on a line (same proof):
+
+**Prop. 1 (M75).** If at (tau0, a2_0) every e_um lies in the row space of N(tau0, a2_0), then no background with
+a2 = a2_0 carries a kernel vector of J11(ell(tau0), a) with v_s0 = 0 and u != 0.
+
+## 1. A one-parameter criterion
+
+For K >= 0 let Mac_K be the Q[tau]-module spanned by the vectors a2^k row_i (0 <= k <= K), written in the
+coordinates (e, k) = coefficient of a2^e Y_k ("Macaulay rows in a2"; A_K = the matrix of these rows).
+
+**Lemma 1.** If c(tau) e_(0, um) is in Mac_K, then for every tau0 with c(tau0) != 0 and every a2_0 in C, e_um lies
+in the row space of N(tau0, a2_0).
+Proof. c(tau) e_(0, um) = sum_(i,k) q_ik(tau) a2^k row_i holds coordinatewise, i.e. as an identity in
+Q[tau][a2]^(#Y). Evaluate at (tau0, a2_0) and divide by c(tau0). QED
+
+**Lemma 2 (K77's Lemma over Q[tau]; `swarm/M75/theorem.md` Sec. 2, same proof).** Perform on the rows of A_K steps
+(i) rho := a rho - b pi (a, b in Z[tau], pi another row) and (ii) division of a row by a common divisor g in Z[tau]
+of its entries. Let S be the set of irreducible non-constant factors of the divisors g. Every row produced satisfies
+c rho in Mac_K for some product c of elements of S times a nonzero rational. QED
+
+**Lemma 3 (common roots).** Let S_1, .., S_n be sets of irreducible primitive polynomials of Z[tau] with positive
+leading coefficient, and c_s a product of elements of S_s. If tau0 is a common root of all c_s, then tau0 is a root
+of an element of S_1 n .. n S_n.
+Proof. For each s, tau0 is a root of some f_s in S_s; the minimal polynomial of tau0 over Q divides the irreducible
+f_s, so f_s is its primitive normalisation, the same for every s. QED
+
+**Lemma 4 (a root of an irreducible f).** Let f in Z[tau] be irreducible of degree d, F = Q[tau]/(f), and
+rho: F -> M_d(Q) the regular representation (rho(tau) = companion matrix of f). Then rank_Q rho(A) = d rank_F(A)
+for every matrix A over F, and e_c lies in the F-row space of A iff rank_Q [rho(A); e_c (x) I_d] = rank_Q rho(A).
+If this holds for A = A_K(tau mod f), then e_c is in the row space of A_K(tau0) over Q(tau0) for every root tau0 of
+f (F is isomorphic to Q(tau0) by tau -> tau0), and Lemma 1's conclusion holds at (tau0, a2_0) for every a2_0.
+Proof. rho is an injective ring homomorphism; Q^(d n) with the blocks rho(.) is F^n with a Q-basis of F in each
+coordinate, so F-row spaces become Q-row spaces of d times the dimension, and the Q-span of e_c (x) I_d is the image
+of F e_c. (F is commutative, so the block convention, rho or rho^T, does not matter: both are regular
+representations in suitable bases.) QED
+
+## 2. The theorem
+
+**Theorem.** For every tau0 != 0 and every background a = (a2, .., a8):
+(i) on g0 = c h0, c in {-16, -8, 2, 8}: J11(tau0, c tau0, a) restricted to v_s0 = 0 is injective;
+(ii) on h0 = 0: the kernel of J11(0, tau0, a) on v_s0 = 0 is exactly the span of the tail -8 e_s7 + e_ni8.
+
+Proof. By (0) and Prop. 1 it suffices to show: for every line, every tau0 != 0, every a2_0 and every active u_m,
+e_um is in the row space of N(tau0, a2_0).
+(a) Eliminations (`uelim.py <line> <K> <seeds>`): for each line and each u_m, fraction-free eliminations of the
+kind of Lemma 2 on A_K (all columns except (0, u_m) first, in an order shuffled by the seed, (0, u_m) last; pivot =
+the candidate with the smallest entry, seed 0, or random among the four smallest, seeds 1-3; seeds 101, 102 random
+among all). In every one of them the last pivot row is a nonzero constant times e_(0, um) (asserted: support
+{(0, u_m)}, degree 0). By Lemmas 2 and 1, Prop. 1's hypothesis for u_m holds at (tau0, a2_0) whenever tau0 is not a
+root of the elimination's recorded factors (tau itself is a unit on the punctured line and is not recorded). By
+Lemma 3, the tau0 != 0 left out by all eliminations of u_m are roots of the factors common to all of them:
+
+| line | K | eliminations per u_m | common factors (the same for every u_m unless noted) |
+|---|---|---|---|
+| g = -16h | 2 | seeds 0, 1, 2, 3, 101, 102 | 19 tau^2 + 3 |
+| g = -8h | 2 | seeds 0-3 | 80 tau^2 - 1, 1408 tau^2 - 1, 11 tau^2 + 3 |
+| g = 2h | 2 | seeds 0-3 | 28 tau^2 - 1, 2 tau^2 + 3, 18 tau^2 + 1, tau^2 + 3, 2 tau^2 + 1, 10 tau^2 - 1 (s2v: all but 18 tau^2 + 1) |
+| g = 8h | 2 | seeds 0-3 | 928 tau^2 - 1 |
+| h = 0 | 1 and 2 | seeds 0-3 at K = 1 and at K = 2 | K = 1: one factor of degree 60; K = 2: 3 tau - 1, 3 tau + 1, 5 tau^2 - 3; common to all eight: none |
+
+Logs: `runs/uelim_g_m16_K2.txt`, `runs/uelim_lines_K2.txt` (factor lists per elimination: the JSON files in
+`scratch/`, sha256 in `runs/SHA256.txt`).
+(b) Each common factor f (all irreducible, degree 1 or 2) is decided by Lemma 4 with the same K (`rootcheck.py`,
+`runs/rootcheck_lines.txt`, 14 factors including the three K = 2 factors on h0 = 0, which (a) does not need): in
+every case A_K(tau mod f) has the generic rank (95, 96, 108, 95, 91) and every e_(0, um) lies in its row space.
+So the hypothesis of Prop. 1 holds at every tau0 != 0 and every a2_0 on all five lines. QED
+
+Remarks. (1) Sizes: K = 2 (K = 1 on h0 = 0) suffices at a random tau0 mod 65521 (`mac_test.py`); A_2 is 147-165
+rows by 261-324 columns of rank 95-108; one elimination takes 1-3 s (seeds 101, 102: 30-60 s). (2) Why the
+two-parameter route was hard: with a2 a parameter, the bivariate contents of different eliminations meet in many
+points (degree 3322 in tau with M75's pivot rule, `PRIOR_ART.md` item 1), all of them artefacts at which Prop. 1
+holds. Linearising a2 too turns every content into a polynomial in tau alone, and two irreducible univariate
+factors either coincide or have no common root (Lemma 3): the exceptional set is read off by comparing factors.
+(3) All common factors are even in tau except on h0 = 0 (3 tau -+ 1). On g = 2h, 18 tau^2 + 1 is the factor X41
+recorded on s2v in row T[2,1,0] (`guard_reductions.md`).
+
+## 3. Cross-checks (internal)
+
+- mod p, a different method (`minors_p.py g_m16 2 3`): the gcd of the determinants of three random 95 x 95 minors of
+  A_2 (as polynomials in tau mod 65521) is a power of tau: no rank drop of A_2 off tau = 0 mod p, consistent with
+  19 tau^2 + 3 being an artefact.
+- Second engine (Singular, exact over Q): `sing_quot.py g_m16 2` computes quotient(Mac_2, e_(0, u)) in Q[tau], whose
+  generator is the smallest c(tau) with c e_(0,u) in Mac_2, independent of pivoting (result: Sec. 4 / NOTES.md).
+
+## 4. Footing on qexp's raw J (in progress)
+
+`m76lib.load_raw` reads qexp's J on the line (all 21 normals but s0 as unknowns; on h0 = 0 the tail identity
+-8 col(mu, s7v) + col(mu, ni8) = 0 is checked exactly for every monomial mu and ni8 is merged into s7v). The same
+criterion in two stages: first the normals whose e_(0, j) lie in Mac_K (15 of 21 at K = 5 on c = -16, -8, 8; 15 at
+K = 9 on c = 2; 13 of 20 at K = 4 on h0 = 0), then, with their columns deleted (Y_(mu, j) = mu(a) v_j = 0), the
+remaining six or seven normals at K = 1 (mod p measurements, `scratch/rawsplit.py`). Exact status: see NOTES.md.

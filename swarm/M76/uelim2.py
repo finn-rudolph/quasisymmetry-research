@@ -1,4 +1,4 @@
-# Last updated 2026-11-23 09:30 by M76 (Claude Opus 5.5)
+# Last updated 2026-11-23 08:52 by M76 (Claude Opus 5.5)
 """uelim.py with several targets and staged zero normals (for qexp's raw J on a line, the footing check).
 Phase 1: fraction-free elimination over Z[tau] of every Macaulay column except the targets (0, u_j) (j in TARGETS);
 phase 2, per target t: eliminate the other targets, last row must be const * e_t. The recorded factors of target t:
@@ -12,6 +12,7 @@ from math import lcm
 from flint import fmpz_poly
 def LOAD(line, lmax=11):
     if line.startswith('raw:'): return m76lib.load_raw(line[4:], lmax)
+    if line.startswith('chart:'): return m76lib.load_chart_line(line[6:])
     return m76lib.load_line(line, lmax)
 line = sys.argv[1]; K = int(sys.argv[2]); SEEDS = [int(x) for x in sys.argv[3].split(',')]
 d, ucols, N = LOAD(line)
@@ -96,12 +97,13 @@ for seed in SEEDS:
         oth = [c for c in targets if c != t]; rnd.shuffle(oth)
         rr, last = elim([dict(r) for r in rows], oth + [t], rnd, seed, cl2)
         ok = last is not None and last[0] == t and set(last[1]) == {t} and last[1][t].degree() == 0
-        nm = ucols[t[1]]
+        nm = ucols[keys[t[1]][1]]
         sets[nm].append(set(C2))
         out['runs'].append({'seed': seed, 'target': nm, 'last_row_e_u': ok, 'factors': C2})
         if not ok: print('    target %s: last row is NOT e_u' % nm, flush=True)
     print('  seed %d: all targets e_u: %s; factors per target %s; %.1fs' % (seed, all(r['last_row_e_u'] for r in out['runs'] if r['seed'] == seed),
           [len(s[-1]) for s in sets.values()], time.time() - t1), flush=True)
+    json.dump(out, open('swarm/M76/scratch/uelim2_%s_K%d_%s_%s.json' % (line.replace(':', '_'), K, '-'.join(map(str, SEEDS)), 'z%d' % len(ZERO)), 'w'), indent=1)
 common = {}
 for nm, ss in sets.items():
     com = set.intersection(*ss); common[nm] = sorted(com)

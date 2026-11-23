@@ -1,4 +1,4 @@
-# Last updated 2026-11-23 09:24 by M76 (Claude Opus 5.5)
+# Last updated 2026-11-23 08:52 by M76 (Claude Opus 5.5)
 """Exact check at the roots of an irreducible f in Q[tau] (a common content factor of all eliminations of uelim.py):
 does every target e_(0, u) lie in the row space of the Macaulay matrix A_K(tau0) over the number field Q(tau0),
 f(tau0) = 0?  Exact over Q: every entry p(tau) is replaced by the d x d block p(C_f) (C_f = companion matrix of f,
@@ -14,6 +14,7 @@ from fractions import Fraction
 from flint import fmpq_mat, fmpq, fmpz_poly
 def LOAD(line, lmax=11):
     if line.startswith('raw:'): return m76lib.load_raw(line[4:], lmax)
+    if line.startswith('chart:'): return m76lib.load_chart_line(line[6:])
     return m76lib.load_line(line, lmax)
 line = sys.argv[1]; K = int(sys.argv[2]); fc = [int(x) for x in sys.argv[3].split(',')]
 f = fmpz_poly(fc); assert f.degree() >= 1 and len(f.factor()[1]) == 1 and f.factor()[1][0][1] == 1, 'f must be irreducible'

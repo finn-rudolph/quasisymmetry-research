@@ -1,4 +1,4 @@
-# Last updated 2026-11-23 08:45 by M76 (Claude Opus 5.5)
+# Last updated 2026-11-23 08:52 by M76 (Claude Opus 5.5)
 """M76 helpers: the v_s0 = 0 half of J11 on X41's line reductions swarm/X41/runs/guard11_<line>.json.gz
 ((h0, g0) = (tau, c tau), or (0, tau) on h0 = 0), linearised as in K77 (swarm/M75/theorem.md Sec. 0-1), and
 additionally linearised in A2 = a2v by Macaulay rows A2^k * row (k = 0..K): a one-parameter (tau) linear system.
@@ -108,3 +108,29 @@ def ukeys_raw(N, cols, line):
     js = range(len(cols))
     if line == 'hzero': js = [j for j in js if cols[j] != 'ni8']
     return [((0,) * nmu, j) for j in js]
+
+def load_chart_line(r0):
+    """X41's chart (M75's scaled rows, swarm/M75/mac.py, stage <= 11) on the line r = r0 (rational, delta(r0) != 0):
+    the parameter is z (= 1/h0^2, a unit on the chart), the Macaulay variable is A2. Same format as load_line:
+    rows {((A3..A7 exponents), j): {(i_z, j_A2): Fraction}}, ucols = ['U1', 'U2', 'U3']."""
+    sys.path.insert(0, 'swarm/M75')
+    import mac
+    r0 = Fraction(r0)
+    assert r0 * (r0 + 8) * (r0 + 16) * (r0 - 2) * (r0 - 8) != 0, 'guard line'
+    c3, order, Nc = mac.build(11)
+    N = []; seen = set()
+    for st, lab, row in Nc:
+        out = {}
+        for k, f in row.items():
+            dd = {}
+            for m, c in f.to_dict().items():
+                m = tuple(int(x) for x in m)
+                v = Fraction(int(c.p), int(c.q)) * r0 ** m[0]
+                dd[(m[1], m[2])] = dd.get((m[1], m[2]), 0) + v
+            dd = {mm: v for mm, v in dd.items() if v}
+            if dd: out[(tuple(k[0]), k[1])] = dd
+        if not out: continue
+        key = str(sorted((k, sorted(v.items())) for k, v in out.items()))
+        if key in seen: continue
+        seen.add(key); N.append(out)
+    return {'r0': str(r0)}, ['U1', 'U2', 'U3'], N

@@ -9,6 +9,7 @@ sys.path.insert(0, 'swarm/M76')
 import m76lib
 def LOAD(line, lmax=11):
     if line.startswith('raw:'): return m76lib.load_raw(line[4:], lmax)
+    if line.startswith('chart:'): return m76lib.load_chart_line(line[6:])
     return m76lib.load_line(line, lmax)
 from math import lcm
 from flint import nmod_mat, nmod_poly

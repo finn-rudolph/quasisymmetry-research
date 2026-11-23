@@ -1,8 +1,8 @@
-Last updated 2026-11-23 09:42 by M76 (Claude Opus 5.5)
+Last updated 2026-11-23 08:55 by M76 (Claude Opus 5.5)
 
 # M76 notes
 
-Status (09:42): Part A answered for all five lines, EXACT relative to X41's line reductions (internally checked, not
+Status (08:51): Part A answered for all five lines, EXACT relative to X41's line reductions (internally checked, not
 refereed). Running: footing (K77 directly on qexp's raw J restricted to the lines). Next: second engine (Singular
 quotient over Q[tau]), theorem.md, then Part B if time.
 
@@ -39,7 +39,18 @@ mod p cross-check (internal, different method): g_m16, gcd of three 95x95 minors
 
 (none)
 
+## Running / partial (2026-11-23 08:51)
+
+- Footing on qexp's raw J (`raw_all.sh`, `uelim2.py`, `combine.py`): stage 1 = the normals whose e_(0,j) are in
+  Mac_K (mod p: 15 of 21 at K = 5 on g/h = -16, -8, 8; K = 9 on g = 2h; 13 of 20 at K = 4 on h0 = 0), stage 2 = the
+  remaining 6-7 normals at K = 1 with the stage-1 columns deleted. raw g_m16 stage 1: seeds 0-3 all targets end in
+  e_u (10-37 s each); seeds 0, 1 share 4 quadratics, 3 quartics and one factor of degree 130 (more seeds/K running).
+- Second engine: Singular quotient(Mac_2, e_u) over Q[tau] on g_m16 (`sing_quot.py g_m16 2 600`): NO ANSWER, stopped at its 600 s cap (1 GB), unfinished; next: the same mod p (independent engine, CLAIM-level), or longer over Q.
+- Part B (chart): mod p, with r as the only parameter, Macaulay rows z^j A2^k row_i with KZ = 6, KA = 3 (or 5, 4)
+  put all e_U in the row space (1428 x 5220, rank 975; `chart_mac_test.py r`); with z as parameter not up to
+  K_r = 6, K_A2 = 4. `chart_elim.py` written (exact elimination over Z[r]), not yet run.
+
 ## Next steps
 
-Footing: raw J (K = 5 needed mod p; 15 of 21 normals in the row space at K = 5, the other six s6v, s7v, nr7, nr8,
-ni7, ni8 need a second stage with the 15 deleted). Second engine: Singular quotient(M, e_u) over Q[tau] on g_m16.
+Finish footing (all lines, both stages, root checks of small common factors); Part B: chart_elim.py 6 3 0, then the
+exceptional r0 by the line method (z as parameter).

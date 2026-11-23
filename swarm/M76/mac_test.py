@@ -1,4 +1,4 @@
-# Last updated 2026-11-23 08:45 by M76 (Claude Opus 5.5)
+# Last updated 2026-11-23 08:52 by M76 (Claude Opus 5.5)
 """Mod-p test: at a random tau0 in F_p, which Macaulay degree K (rows A2^k * row, k <= K) puts every e_(A2^0, u_m)
 into the row space of A_K(tau0)?  usage: mac_test.py line [Kmax=12] [seed=1]"""
 import sys, random, time
@@ -6,6 +6,7 @@ sys.path.insert(0, 'swarm/M76')
 import m76lib
 def LOAD(line, lmax=11):
     if line.startswith('raw:'): return m76lib.load_raw(line[4:], lmax)
+    if line.startswith('chart:'): return m76lib.load_chart_line(line[6:])
     return m76lib.load_line(line, lmax)
 from flint import nmod_mat
 P = 65521
