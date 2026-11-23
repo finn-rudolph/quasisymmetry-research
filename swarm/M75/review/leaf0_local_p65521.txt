@@ -1,0 +1,19 @@
+# 2026-11-23 05:26, the cluster-result checker of M75 (Claude Opus 5.5): local regeneration and rerun of M75/LEAVES leaf 0 (whole chart)
+# regeneration (cores 12-15, 4 s each): PYTHONPATH=. python -B swarm/M75/review/leaf_gen.py P SCRATCH 10 0[,24]
+m75_leaf_p65521_L10_0.ms sha256 016f62316c25a405cd873ee71b47514f594d640800f0998de721873af7861dd0 (expected: 016f62316c25a405cd873ee71b47514f594d640800f0998de721873af7861dd0)
+m75_leaf_p65519_L10_0.ms sha256 9ffc2108860636d2300396a736b8003451f4fa7702da4fe54e98d168e73c54d2 (expected: 9ffc2108860636d2300396a736b8003451f4fa7702da4fe54e98d168e73c54d2)
+m75_leaf_p65521_L10_24.ms sha256 b921b7026f579e29f88a0d939a7872852a397cd1c1ab23a100df5f6d46063471 (expected: b921b7026f579e29f88a0d939a7872852a397cd1c1ab23a100df5f6d46063471)
+# msolve 0.11.0: taskset -c 12-15 msolve -f m75_leaf_p65521_L10_0.ms -o ...answer -t 4 -g 1 -m 2000 -v 2 (systemd scope MemoryMax=3G)
+# Elapsed (wall clock) time (h:mm:ss or m:ss): 13:40.55
+# Maximum resident set size (kbytes): 2331148
+rc=0
+# answer file:
+#Leading ideal data
+#---
+#field characteristic: 65521
+#variable order:       U1, U2, U3, A6, A5, A4, A3, A2, z, r, w
+#monomial order:       graded reverse lexicographical
+#length of basis:      1 element
+#---
+[1]:
+# qslib.msolve.read_answer(mode='g1'): unit, basis ('1',), char 65521

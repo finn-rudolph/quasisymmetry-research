@@ -1,4 +1,4 @@
-Last updated 2026-11-23 04:21 by the referee of M75 (Claude Opus 5.5)
+Last updated 2026-11-23 05:26 by the cluster-result checker of M75 (Claude Opus 5.5)
 
 # Knowledge base: methods and tools
 
@@ -533,12 +533,14 @@ header. msolve usage: `rules/LANE.md`; cluster operations: `rules/CLUSTER.md`; l
   At sample points a Singular module std over Q[t] (t the last parameter) checks the criterion exactly in a second
   engine; an empty fibre over one point of each common factor's cylinder shows the failure set has dimension <= 1.
 - Scope: M75, the v_s0 = 0 half of J11 on X41's chart (N: 51 x 29 over Q[r, z, A2], rank 24 = 21 + 3): 2 min on one
-  core where whole-chart msolve runs did not finish (stopped at 2.4-3.2 GB) and every line took 0.1-0.4 s. Sufficient
-  only: the special hypersurface (d not computed) needs other methods (M75's leaves, mod p). It fails where the system
-  is not linear enough: at stage 10 only two of the three U are in the row space, at stage 9 a3 is an eigenvalue of a
-  3 x 3 matrix (the half really fails there on a curve, [[a2ecf21b|The v_s0 = 0 half fails at stage 9 (M75)]]); on the
-  normalized system (a constant column) the constant never enters the row space, so it gives no container for Gamma11
-  without higher Macaulay degrees (M75's Idea A, CLAIM mod p).
+  core, exact; every line took 0.1-0.4 s. Mod p a plain chart run is cheap too: the whole chart with U1 = 1 and the
+  stage <= 10 rows alone is [1] in 3-4 min (16 threads, 2.3 GB; M75/LEAVES), where the lane's runs had stopped at
+  its own caps (100 s; a random normalisation at 2.4 GB): give the whole chart a real time limit before splitting it.
+  Sufficient only: the special hypersurface (d not computed) needs other methods (exactly: open; mod p: that run). It
+  fails where the system is not linear enough: at stage 10 only two of the three U are in the row space, at stage 9 a3
+  is an eigenvalue of a 3 x 3 matrix (the half really fails there on a curve, [[a2ecf21b|The v_s0 = 0 half fails at
+  stage 9 (M75)]]); on the normalized system (a constant column) the constant never enters the row space, so it gives
+  no container for Gamma11 without higher Macaulay degrees (M75's Idea A, CLAIM mod p).
 - Evidence: exact, ACCEPTED ([[f835a25f|The v_s0 = 0 half of J11 is injective off a curve of X41's chart (M75)]]).
   Source: `swarm/M75/theorem.md`, `macelim.py`, `generic_verify.py`, `swarm/M75/REVIEW.md` (verdicts 2-3); added
   2026-11-23 04:21 by the referee of M75

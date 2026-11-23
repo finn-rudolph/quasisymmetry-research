@@ -1,4 +1,4 @@
-Last updated 2026-11-23 04:56 by the referee of M75 (Claude Opus 5.5)
+Last updated 2026-11-23 05:26 by the cluster-result checker of M75 (Claude Opus 5.5)
 
 # Referee report: M75 (Claude, Fable), I43 re-aimed after X41: where stage-11 failures can reach s0 = 0 through the symmetric family
 
@@ -321,3 +321,51 @@ No cluster request of the lane is pending (exploration lane, no cluster use). Sm
 Recommendation: submit M75/LEAVES now (18 runs of about 15 min each; or run them locally); give items 2 and 3 to one
 Opus pipeline lane ("finish the v_s0 = 0 half exactly", a few hours, local) once the leaves are in; I48 as its own Opus
 lane (with or after I47); I52 only if the edge s0 = 0 still matters after I47 and I48.
+
+## Addendum 2026-11-23: cluster-result check of M75/LEAVES
+
+By the cluster-result checker (Claude Opus 5.5), fresh context. Read: the M75/LEAVES SUB and OUT rows of
+`rounds/R10/JOBS.md`, the 20 stripped logs `rounds/R10/cluster_out/M75_LEAVES/`, Open ends 1 and Verdicts 1, 4-6
+above, `review/leaf_gen.py`, `review/leaf_gen_hashes.txt`, `m75lib.py` (`load`, `scale_row`), `theorem.md` Sec. 0,
+`runs/iiscaled_charts23.txt`, `runs/guardii2_lines.txt`, the g1 answer parser of `qslib/msolve.py`, fact 5dcb6653.
+
+Reading. 20 jobs, all COMPLETED: leaves 20-27 at 65521 and 19-28 at 65519 (4 threads, 6-10 min each) and the whole
+chart, leaf 0, at both primes (16 threads; 232 s at 65521, 170 s at 65519; peak 2.3 GB). Every log: generator rc 0
+with its assertions passed (elimination 321/0 ends in U1, 28 content factors), 11 variables, characteristic = the
+job's prime, 25 polynomials (leaf 0) or 26, lint OK, msolve rc 0, no timeout, answer "UNIT (1 elements, mode g1)"
+(qslib's parser: complete header and the basis exactly [1]). The full sha256 of all 20 inputs equals
+`review/leaf_gen_hashes.txt`. Regenerated here with the generator at HEAD (generator, `m75lib.py`, `macelim.py` and
+`qslib/msolve.py` unchanged since the cluster checkout bed9a6e): leaf 0 at 65521 and 65519 and leaf 24 at 65521,
+byte-identical (4 s each). Local msolve on the regenerated leaf 0 at 65521 (same command, 4 threads on cores
+12-15, 3 GB cap): UNIT in 13 min 41 s, 2.33 GB (`review/leaf0_local_p65521.txt`): the cluster's answer reproduces.
+
+What leaf 0 covers (the reading asked for). Its system is {the 23 distinct scaled residual rows of stage <= 10 (s0
+column dropped), U1 = 1, w z r (r+8)(r+16)(r-2)(r-8) = 1} in U1, U2, U3, A6..A2, z, r, w, with no phi. (i) U1 =
+v_s1/h0^2 and kernels are linear spaces: every kernel vector with v_s1 != 0 has a multiple with U1 = 1. (ii) z delta(r)
+= D(h0, g0)/h0^8, so the guard is exactly X41's chart D != 0, on which the removed contents and pivots are units
+(Verdict 1). (iii) A kernel vector of J11 with v_s0 = 0 satisfies all 56 residual rows (row combinations of J11
+divided by chart units), in particular those of stage <= 10; A7 does not occur in these, so it is free. Hence UNIT =
+no kernel vector of J11 with v_s0 = 0 and v_s1 != 0 anywhere on the chart, at any background (mod p). Fewer rows make
+a [1] stronger, not weaker: the reading is right, and leaf 0 alone replaces the 28 leaves (which agree: 1-28 all
+UNIT at both primes). More: by Verdict 1 (residual and pivot rows of stage <= k are the reduction of J_k, k >= 7) the
+same run concerns J10's half, and the charts v_s1 = 0 (Verdict 5 (b)) were also run with stage <= 10 rows
+(`iiscaled.py 10`), so **J10's v_s0 = 0 half is injective on the whole chart D != 0 at every background (mod 65521
+and 65519): CLAIM**. On the chart this implies J11's (the stage-11 columns are pivoted by chart units). The five line
+runs (Verdict 5 (a)) use stage <= 11 rows, so off the chart only J11 is covered. For route 2 (Verdict 11, Errors 2):
+on the chart and mod p, the a7-lowest escape regime is left with I48 alone.
+
+Meaning for 5dcb6653 and grade. Chart, v_s1 != 0: leaf 0 (two primes); chart, v_s1 = 0: Verdict 5 (b) (four primes;
+(0, 0, *) exact); u = 0 forces v = 0 (Verdict 1); off the chart, the five lines g0/h0 = -16, -8, 2, 8 and h0 = 0
+(modulo the tail): Verdict 5 (a), two primes. Together they cover every (h0, g0) with g0 != 0. **The statement of
+5dcb6653 for every (h0, g0), g0 != 0, every finite background: CLAIM (two primes)**, as Open ends 1 said; footing
+X41's chart reduction (ACCEPTED) and line reductions (read in logic only). Not more than CLAIM: the unit ideals are
+mod p. Missing for exactness: the curve d = 0 of f835a25f (Open ends 3, I49) and the five lines (Open ends 2, I50).
+Planning note: the whole chart was as cheap as one leaf (same 2.3 GB); the lane stopped its whole-chart runs at its
+own caps (`NOTES.md`: random normalisation at 18.7 min, 2.4 GB; this very chart U1 = 1 at 100 s), so the caps, not
+the system, were the obstacle, as for the leaves (Verdict 6). K77's scope sentence is rewritten accordingly.
+
+Graph and knowledge changes (`swarm/sw facts check` passes): 5dcb6653: new CLAIM entry for the whole statement, and
+`missing` rewritten (exactness only). New fact b1f6d4ba "The v_s0 = 0 half of J10 is injective on X41's chart
+(M75/LEAVES)" (finite statement, partial: exact and ACCEPTED at the five points of Verdict 4 (a), CLAIM on the whole
+chart by this addendum; layout order after a2ecf21b); a2ecf21b's body points to it. `knowledge/methods.md` K77 (scope
+sentence); `knowledge/attempts.md`, the M75 line of (AX)(i).

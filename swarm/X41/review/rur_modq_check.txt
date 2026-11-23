@@ -1,0 +1,25 @@
+# 2026-11-23 05:18, the cluster-result checker of X41 (Claude Opus 5.5): python -B swarm/X41/review/rur_modq_check.py 6 (PYTHONPATH=., cores 12-15, 28 s wall, under 3 GB)
+P degree 806, lc bits 6053; NX, NY, NH lengths [806, 806, 806]
+source: 5 polynomials; first four terms [102, 195, 272, 272]
+q = 4583388135289579381: source rows 0-3 vanish mod (q, P): [True, True, True, True]; control (X + 1) rejected: True
+q = 3105480583710508307: source rows 0-3 vanish mod (q, P): [True, True, True, True]; control (X + 1) rejected: True
+q = 4046362901670764449: source rows 0-3 vanish mod (q, P): [True, True, True, True]; control (X + 1) rejected: True
+q = 2441496592823746673: source rows 0-3 vanish mod (q, P): [True, True, True, True]; control (X + 1) rejected: True
+q = 2771202119051988863: source rows 0-3 vanish mod (q, P): [True, True, True, True]; control (X + 1) rejected: True
+q = 2550691809651601519: source rows 0-3 vanish mod (q, P): [True, True, True, True]; control (X + 1) rejected: True
+P (degree 806): possible degrees of a rational factor after 8 primes: [0, 806]
+   mod 13: [1, 2, 3, 18, 46, 102, 634]
+   mod 19: [1, 1, 3, 8, 63, 189, 232, 309]
+   mod 23: [1, 1, 2, 15, 83, 704]
+   mod 29: [1, 1, 1, 5, 5, 7, 57, 88, 214, 427]
+   mod 31: [1, 1, 24, 47, 54, 231, 448]
+   mod 37: [1, 2, 4, 6, 15, 25, 39, 714]
+   mod 41: [1, 3, 7, 20, 49, 249, 477]
+   mod 43: [3, 9, 13, 16, 16, 23, 30, 121, 135, 146, 294]
+P(g^2) (degree 1612): possible degrees of a rational factor after 5 primes: [0, 1612]
+   mod 19: [1, 1, 1, 1, 3, 3, 8, 8, 63, 63, 189, 189, 309, 309, 464]
+   mod 23: [1, 1, 2, 4, 30, 83, 83, 704, 704]
+   mod 31: [2, 2, 47, 47, 48, 54, 54, 462, 896]
+   mod 37: [1, 1, 2, 2, 8, 12, 15, 15, 25, 25, 78, 714, 714]
+   mod 43: [3, 3, 13, 13, 16, 16, 18, 23, 23, 30, 30, 32, 121, 121, 135, 135, 146, 146, 588]
+P irreducible over Q: True; P(g^2) irreducible over Q: True; 27.4 s

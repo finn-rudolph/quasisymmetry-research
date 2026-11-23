@@ -1,4 +1,4 @@
-Last updated 2026-11-23 01:55 by the referee of X41 (Claude Opus 5.5)
+Last updated 2026-11-23 05:26 by the cluster-result checker of X41 (Claude Opus 5.5)
 
 # Referee report: X41 (Codex, Astra), I3 re-aimed: normalized first-order resonances along the symmetric family
 
@@ -332,3 +332,48 @@ Smallest next steps:
    checker lane or the cluster-result checks of sigma11_hzero_q and sigma11_guard_lines_q).
 4. I47 (locate the non-constructed points of Gamma11): a pipeline lane (Opus), after sigma11_plane_dp's answer.
 5. The (ii)-half as an exact statement (part of M75).
+
+## Addendum 2026-11-23: cluster-result check of X41/rur_exact_source_rerun
+
+By the cluster-result checker (Claude Opus 5.5), fresh context. Read: the X41/rur_exact_source_rerun SUB and OUT rows
+of `rounds/R10/JOBS.md`, the stripped logs `rounds/R10/cluster_out/X41_rur_exact_source_rerun/` (sacct and the
+script's output), `rur_exact_source.py`, `rational_rur.md` (first half), X41's local log
+`runs/rur_exact_source_Q_local6.txt`, Verdicts 2, 4, 5, 8 above, facts 3806c377 and 812095de.
+
+Reading. Job 30161729 (COMPLETED, exit 0:0, 1 core, 19 min, batch peak 4.7 GB) ran `rur_exact_source.py --indices
+0,1,2,3` at the cluster checkout 05b089d (the script, `rur_newton.py` and `qslib/msolve.py` are unchanged between
+05b089d and now). The output shows SELFTEST_PASS (with the planted fault rejected), SOURCE_CERTIFIED 0-3 (each an
+asserted zero remainder of the integer division by P and the replay P * Q = V) and CERTIFICATE_COMPLETE with
+all_requested_source_identities_pass True. Its five input hashes equal those of X41's local run and of the files in
+git now (sha256 rechecked here; the split NY bundle's four parts are hash-checked through its index file); the cleared
+values have the same degrees (8860, 11277, 12888, 12888) and heights (142130, 180894, 206753, 206754 bits) as X41's
+local run.
+
+Checks done here. (1) The hashes and the unchanged code, above. (2) An independently written evaluator,
+`review/rur_modq_check.py` (no code shared with X41's scripts or qslib: own reading of the bundles and of
+`cluster/inputs/regular11_p0.ms` with sympy, own substitution a2 = X g, a3 = Y g, h0 = H g, g^2 = t,
+X = L NX / P' etc., python-flint nmod_poly in F_q[t]/(P)): the four source polynomials vanish mod (q, P) at six random
+62-bit primes, and the fault X -> X + 1 is rejected at each (`review/rur_modq_check.txt`, 28 s, cores 12-15). This
+is a modular check of the identities: it cross-checks the exact evaluator's substitution and Horner logic, it does
+not replace the exact division. (3) Irreducibility recomputed with own code (exact): the possible degrees of a
+rational factor, from the factor degrees of P mod 13, 19, 23, 29, 31, 37, 41, 43, intersect to {0, 806}, and those
+of P(g^2) mod 19, 23, 31, 37, 43 to {0, 1612}; P is primitive, so P and P(g^2) are irreducible over Q and the 1612
+pairs are one Galois orbit (X41's own partitions at 101-109 were read only by the referee).
+
+Grade. Verdict 4 named as missing for ACCEPTED "a rerun of the four Q source identities on another machine or by
+another program". Both are now there: the exact identities rerun on another machine by another agent (the
+orchestrator's cluster job, same inputs, same results) with the script the referee read and found sound, and an
+independently written (modular) evaluator that agrees, with the irreducibility recomputed. **Verdict 4 is now
+ACCEPTED (exact, relative to qexp and X41's reduction, Verdict 2)**: the 1612 pairs of the RUR exist as constructed
+normalized resonances and form one Galois orbit. An exact evaluation by a second program would be stronger still;
+the standard of `rules/COMMON.md` does not ask for it.
+
+What it changes and what it does not. (a) Fact 3806c377 states "exactly 1612": its whole-statement entry stays
+accepted in outline, because the count rests on Verdict 5 (completeness, accepted in outline; missing: an
+independent recomputation of the ten norm determinants and of the Newton-face integrality table) and the fact's
+footing a43ac028 (Verdict 3, accepted in outline). New entry, exact and ACCEPTED, covering the construction (the
+1612 pairs exist, the RUR's maps, one Galois orbit; not the completeness); the old entry's note no longer says
+"not rerun". (b) Fact 812095de: Verdict 8 says its grade "stays 'in outline' only because it rests on Verdict 4 (the
+orbit itself); the local argument is ACCEPTED". With Verdict 4 ACCEPTED, 812095de's evidence is ACCEPTED (exact); it
+uses the construction, not the completeness. Attempts ledger: the X41 line of (AX)(i) says so. `swarm/sw facts
+check` passes.

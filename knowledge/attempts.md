@@ -1,4 +1,4 @@
-Last updated 2026-11-23 04:56 by the referee of M75 (Claude Opus 5.5)
+Last updated 2026-11-23 05:26 by the cluster-result checkers of M75 and X41 (Claude Opus 5.5)
 
 # Knowledge base: ledger of attempts per open statement
 
@@ -152,31 +152,34 @@ D_ell = {g0 s0 != 0, g0 (g0 - 4h0 + 4s0) > 0} ([[6394de0d|Scope of (AX) in Theor
   after M70/ET_LINES). `swarm/M73/PRIOR_ART.md`, `swarm/M73/REVIEW.md`.
 - X41 (round 10, Codex; I3 re-aimed): normalized first-order resonances of the linearisation J_L along the symmetric
   jets L (kernel with v_s0 = 1), with guarded eliminations to a rank-9 algebra over the (h0, g0)-plane (K75). Outcome:
-  stage 10 has generically nine reduced resonant backgrounds over every (h0, g0) (a genus-one divisor, S9 monodromy),
-  so no first-order statement; at stage 11 the normalized failure set Gamma11 is finite, empty on h0 = 0 and on
-  g0/h0 = -16, -8, 2, 8; its constructed part is exactly 1612 pairs (one Galois orbit; 68 real, 38 with
-  g0 (g0 - 4h0) > 0), each with one background at which the full stage-11 germ is symmetric
-  ([[a43ac028|Normalized Gamma11 is finite (X41)]], [[3806c377|Constructed Gamma11: 1612 pairs in one Galois orbit
-  (X41)]], [[812095de|Local rigidity at the constructed Gamma11 backgrounds (X41)]], [[90646929|Generic normalized
-  stage-10 resonances: nine reduced points (X41)]]; accepted in outline). Stopped: at the user's wrap-up after one
-  7.5 h turn; the non-constructed points of Gamma11 are bounded by implicit containers, not located (the T-branch
-  point location died at 64 GB on the cluster); the v_s0 = 0 half of J only at (1, 6) (referee evidence:
-  `swarm/X41/REVIEW.md` verdict 14); escape as |a| -> infinity along L not studied. Scope: near L only: removes,
-  at stage 11, approach to s0 = 0 through finite symmetric jets except over Gamma11 and h0 = 0; decides (i) at no
-  point of D_ell. `swarm/X41/result.md`, `swarm/X41/REVIEW.md`; follow-up M75 (I43).
+  stage 10 has generically nine reduced resonant backgrounds over every (h0, g0) (a genus-one divisor, S9 monodromy), so
+  no first-order statement; at stage 11 the normalized failure set Gamma11 is finite, empty on h0 = 0 and on g0/h0 =
+  -16, -8, 2, 8; its constructed part is exactly 1612 pairs (one Galois orbit; 68 real, 38 with g0 (g0 - 4h0) > 0), each
+  with one background at which the full stage-11 germ is symmetric ([[a43ac028|Normalized Gamma11 is finite (X41)]],
+  [[3806c377|Constructed Gamma11: 1612 pairs in one Galois orbit (X41)]], [[812095de|Local rigidity at the constructed
+  Gamma11 backgrounds (X41)]], [[90646929|Generic normalized stage-10 resonances: nine reduced points (X41)]]; accepted
+  in outline; the construction of the 1612 pairs and the local rigidity ACCEPTED after the cluster rerun of the RUR's
+  source identities, `swarm/X41/REVIEW.md` Addendum 2026-11-23). Stopped: at the user's wrap-up after one 7.5 h turn;
+  the non-constructed points of Gamma11 are bounded by implicit containers, not located (the T-branch point location
+  died at 64 GB on the cluster); the v_s0 = 0 half of J only at (1, 6) (referee evidence: `swarm/X41/REVIEW.md` verdict
+  14); escape as |a| -> infinity along L not studied. Scope: near L only: removes, at stage 11, approach to s0 = 0
+  through finite symmetric jets except over Gamma11 and h0 = 0; decides (i) at no point of D_ell. `swarm/X41/result.md`,
+  `swarm/X41/REVIEW.md`; follow-up M75 (I43).
 - M75 (round 10, Fable; I43 re-aimed after X41, exploration, 150 min): where stage-11 failures can reach s0 = 0
   through L. (1) The v_s0 = 0 half of J11 by linearising X41's reduced rows in the background monomials (K77): exact
   off a curve d(r, z) = 0 of X41's chart, every background ([[f835a25f|The v_s0 = 0 half of J11 is injective off a
-  curve of X41's chart (M75)]], ACCEPTED); exact at five rational points; mod p on the five excluded lines and on the
-  chart except kernels with v_s1 != 0 over 8 surfaces of degree 29-38 (the referee cleared leaves 18, 19, 28); the
-  half fails at stage 9 on a curve ([[a2ecf21b|The v_s0 = 0 half fails at stage 9 (M75)]], CLAIM). (2) Escape along L:
+  curve of X41's chart (M75)]], ACCEPTED); exact at five rational points; mod p (two primes) everywhere, i.e. the whole
+  statement [[5dcb6653|The v_s0 = 0 half of J11 along the symmetric jets is injective]] at CLAIM level: the five
+  excluded lines, and the whole chart (cluster M75/LEAVES: the chart with U1 = 1 is [1] from the rows of stage <= 10
+  alone, 3-4 min on 16 threads, so also [[b1f6d4ba|The v_s0 = 0 half of J10 is injective on X41's chart
+  (M75/LEAVES)]], CLAIM); the half fails at stage 9 on a curve ([[a2ecf21b|The v_s0 = 0 half fails at stage 9 (M75)]],
+  CLAIM). Left for exactness: the curve d = 0 and the five lines (I49, I50). (2) Escape along L:
   the face system's weight-cone leading systems decide nothing (K78); M64's product coordinate reduces a7-/a6-lowest
   escape to stage-10/9 finite-background questions (I48, or a failure of the half there). Stopped: at the time budget;
   whole-chart msolve runs stopped unfinished at 2.4-3.2 GB; the leaves at the lane's 150-1250 s caps (locally
   feasible: 15-25 min, 2.3 GB each); Singular over Q on the lines did not finish (1300 s; the referee's module std
   over Q[tau, a2]: 600 s). Scope: first order along L and the edge s0 = 0 only; decides (i) at no point of D_ell.
-  `swarm/M75/result.md`, `swarm/M75/theorem.md`, `swarm/M75/REVIEW.md`; cluster request M75/LEAVES (REVIEW, Open
-  ends).
+  `swarm/M75/result.md`, `swarm/M75/theorem.md`, `swarm/M75/REVIEW.md` (M75/LEAVES: its Addendum 2026-11-23).
 - Guard locus h0 = 0: AXh0 (M27, ran in round 7, stage 10, 65521): no answer in 22 h at 70 GB; M31 H9 (stage 9 on
   h0 = 0, 65521 only): H9i timeout at 5 h 33 min, 68 GB, the (ii-a) parts OOM-killed at 128 GB; M51's h0 = 0 core (41
   equations in 12 unknowns): degree-12 wall at 3 GB; census only (M41); M64's count: functions from stage 7, stage 9
