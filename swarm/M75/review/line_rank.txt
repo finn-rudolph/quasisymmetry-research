@@ -1,0 +1,8 @@
+# referee of M75: review/line_rank.py <line> (mod 65521, three random (tau, a2), last one shown), 2026-11-23 04:16
+hzero u = ['ni2', 's1v'] rows 46 cols 28 rank N, N_hi: 22 20 diff 2
+g_m16 u = ['nr2', 'nr3', 's1v'] rows 49 cols 29 rank N, N_hi: 24 21 diff 3
+g_m8 u = ['ni2', 'nr2', 'nr3'] rows 51 cols 29 rank N, N_hi: 24 21 diff 3
+g_2 u = ['ni2', 'ni3', 's1v', 's2v'] rows 55 cols 36 rank N, N_hi: 29 25 diff 4
+g_8 u = ['ni2', 'nr2', 'nr3'] rows 51 cols 29 rank N, N_hi: 24 21 diff 3
+# review/line_lin.py hzero 11 600 (Singular module std over Q[tau, a2], tau^e e_u membership):
+line hzero {'h0': '0*tau', 'g0': '1*tau'}, stage <= 11: 46 residual rows, columns u = ['ni2', 's1v'], 28 monomial columns; Singular module std over Q[tau, a2] (600.1 s): ['NO ANSWER (timeout 600 s)']   [REF u e: tau^e * e_u in the module (e >= 0: e_u in the row space at every tau != 0, every a2); -1: not for e <= 80]

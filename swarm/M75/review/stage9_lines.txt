@@ -1,0 +1,11 @@
+# referee of M75: iiscaled.py 9 <p> <seed> 120 r=<r0> [chart=j] (stage <= 9 rows of X41's reduction, s0 column dropped, chart guard; msolve) (2026-11-23 04:18, taskset -c 12)
+iiscaled Lmax=9 p=65521 seed=1 chart=0 fix={'r': '6'}: 8 distinct rows, unknowns ['U1', 'U2', 'U3', 'A5', 'A4', 'A3', 'A2', 'z', 'w']: 0.8s, maxrss 68264 kB: not unit, 296 basis elements, vdim 170
+iiscaled Lmax=9 p=65519 seed=2 chart=0 fix={'r': '6'}: 8 distinct rows, unknowns ['U1', 'U2', 'U3', 'A5', 'A4', 'A3', 'A2', 'z', 'w']: 0.9s, maxrss 68076 kB: not unit, 296 basis elements, vdim 170
+iiscaled Lmax=9 p=65521 seed=1 chart=1 fix={'r': '6'}: 8 distinct rows, unknowns ['U1', 'U2', 'U3', 'A5', 'A4', 'A3', 'A2', 'z', 'w']: 0.8s, maxrss 68312 kB: not unit, 289 basis elements, vdim 170
+iiscaled Lmax=9 p=65521 seed=1 chart=2 fix={'r': '6'}: 8 distinct rows, unknowns ['U1', 'U2', 'U3', 'A5', 'A4', 'A3', 'A2', 'z', 'w']: 0.1s, maxrss 68120 kB: [1]
+iiscaled Lmax=9 p=65521 seed=1 chart=3 fix={'r': '6'}: 8 distinct rows, unknowns ['U1', 'U2', 'U3', 'A5', 'A4', 'A3', 'A2', 'z', 'w']: 0.1s, maxrss 68192 kB: [1]
+iiscaled Lmax=9 p=65521 seed=3 chart=0 fix={'r': '7/2'}: 8 distinct rows, unknowns ['U1', 'U2', 'U3', 'A5', 'A4', 'A3', 'A2', 'z', 'w']: 0.8s, maxrss 68120 kB: not unit, 296 basis elements, vdim 171
+iiscaled Lmax=9 p=65519 seed=4 chart=0 fix={'r': '7/2'}: 8 distinct rows, unknowns ['U1', 'U2', 'U3', 'A5', 'A4', 'A3', 'A2', 'z', 'w']: 0.8s, maxrss 68168 kB: not unit, 296 basis elements, vdim 171
+iiscaled Lmax=9 p=65521 seed=1 chart=0 fix={'r': '6', 'z': '1'}: 8 distinct rows, unknowns ['U1', 'U2', 'U3', 'A5', 'A4', 'A3', 'A2', 'w']: 0.0s, maxrss 67952 kB: [1]
+iiscaled Lmax=10 p=65521 seed=1 chart=0 fix={'r': '6'}: 23 distinct rows, unknowns ['U1', 'U2', 'U3', 'A6', 'A5', 'A4', 'A3', 'A2', 'z', 'w']: 0.3s, maxrss 72724 kB: [1]
+iiscaled Lmax=10 p=65519 seed=2 chart=0 fix={'r': '6'}: 23 distinct rows, unknowns ['U1', 'U2', 'U3', 'A6', 'A5', 'A4', 'A3', 'A2', 'z', 'w']: 0.3s, maxrss 72848 kB: [1]

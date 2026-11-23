@@ -1,4 +1,4 @@
-Last updated 2026-11-23 01:55 by the referee of X41 (Claude Opus 5.5)
+Last updated 2026-11-23 04:22 by the referee of M75 (Claude Opus 5.5)
 
 # Knowledge reviews
 
@@ -400,3 +400,13 @@ lane length, cluster requests and internal audits is in the REVIEW for the orche
 |---|---|---|---|
 | K75 | T | new (index line; next free K76) | a method that worked where K63/K67 had no route for a two-parameter projection: reduction to a rank-9 free algebra, norms, finite/proper models, Galois transport (X41 REVIEW verdicts 3-9); no entry fitted (K67 is certificate-based) |
 | attempts.md | A | (AX)(i): X41 line; open-leads paragraph (I3 tried, I43 answered in part) | X41 refereed |
+
+## Review of M75 (23 Nov)
+
+By the referee of M75 (`swarm/M75/REVIEW.md`, Knowledge changes). One row per entry touched.
+
+| Entry | File | Action | Reason |
+|---|---|---|---|
+| K77 | T | new (index line; next free K79) | a method that worked: linearising in (background monomial) x unknown gives injectivity at every background by linear algebra and gcds, exact and generic, where whole-chart msolve runs did not finish in 3 GB (M75 REVIEW verdicts 2-3, ACCEPTED); no entry fitted (K65/K67/K75 are certificate and norm methods) |
+| K78 | T | new (index line) | a route that decides nothing: the face system's leading systems at infinity for escape along L at stage 11, and the product-coordinate reduction that replaces them (M75 REVIEW verdicts 9-11); K47/K53 are about other escapes |
+| attempts.md | A | (AX)(i): M75 line; open leads (I43 tried by M75; I49-I52; U23, U24) | M75 refereed |

@@ -1,4 +1,4 @@
-Last updated 2026-11-23 01:36 by the referee of X41 (Claude Opus 5.5)
+Last updated 2026-11-23 04:21 by the referee of M75 (Claude Opus 5.5)
 
 # Knowledge base: methods and tools
 
@@ -523,6 +523,26 @@ header. msolve usage: `rules/LANE.md`; cluster operations: `rules/CLUSTER.md`; l
   `rational_rur.md`, `swarm/X41/REVIEW.md` (verdicts 3-9); added 2026-11-23 01:36 by the referee of X41
 - Reopen if: n/a
 
+### K77. Injectivity at every background: linearise in (background monomial) x unknown, then a row-space criterion
+- Lesson: a homogeneous system M(p, a) U = 0 whose coefficients are polynomials in free background unknowns
+  a = (a3, ..) becomes LINEAR over the remaining parameters p when every product (monomial in a) x U_m is a new
+  unknown: N(p) Y = 0. If the coordinate vectors of the U_m lie in the row space of N(p), no background carries a
+  kernel at p. Fraction-free eliminations with U_m last, recording every removed content factor, under several pivot
+  orders, end in e_Um times contents; when the content sets have no common factor in one parameter (polynomial gcds),
+  Gauss and Bezout give injectivity at every background for p off a hypersurface of the others, with no Gröbner basis.
+  At sample points a Singular module std over Q[t] (t the last parameter) checks the criterion exactly in a second
+  engine; an empty fibre over one point of each common factor's cylinder shows the failure set has dimension <= 1.
+- Scope: M75, the v_s0 = 0 half of J11 on X41's chart (N: 51 x 29 over Q[r, z, A2], rank 24 = 21 + 3): 2 min on one
+  core where whole-chart msolve runs did not finish (stopped at 2.4-3.2 GB) and every line took 0.1-0.4 s. Sufficient
+  only: the special hypersurface (d not computed) needs other methods (M75's leaves, mod p). It fails where the system
+  is not linear enough: at stage 10 only two of the three U are in the row space, at stage 9 a3 is an eigenvalue of a
+  3 x 3 matrix (the half really fails there on a curve, [[a2ecf21b|The v_s0 = 0 half fails at stage 9 (M75)]]); on the
+  normalized system (a constant column) the constant never enters the row space, so it gives no container for Gamma11
+  without higher Macaulay degrees (M75's Idea A, CLAIM mod p).
+- Evidence: exact, ACCEPTED ([[f835a25f|The v_s0 = 0 half of J11 is injective off a curve of X41's chart (M75)]]).
+  Source: `swarm/M75/theorem.md`, `macelim.py`, `generic_verify.py`, `swarm/M75/REVIEW.md` (verdicts 2-3); added
+  2026-11-23 04:21 by the referee of M75
+
 ## Local analysis at infinity, escaping solutions
 
 ### K53. Escape to a boundary point, uniformly in parameters: compare one embedded length with its generic value
@@ -593,6 +613,23 @@ header. msolve usage: `rules/LANE.md`; cluster operations: `rules/CLUSTER.md`; l
 - Evidence: proved (the lemma, ACCEPTED; the lattice lemma, ACCEPTED); CLAIM mod 65521 (the fibres, two solvers; the
   arc, one engine). Source: `swarm/X40/closure_audit.md`, `moving_analysis.md`, `actual_arc.md`, `REVIEW.md` (verdicts
   1-6); added 2026-11-22 by the referee of X40
+
+### K78. Escape along the symmetric family: leading systems of the face equations decide nothing
+- Lesson: for non-symmetric stage-11 jets that approach the symmetric jets L as s0 -> 0 with the background
+  unbounded, the face system (s0 = 0: the normalized first-order resonances) is the wrong object. Its projection
+  Gamma11 is finite, so it has no escaping branch over a curve of (h0, g0), and generator-level initial systems on
+  weight cones gave spurious solutions over every (h0, g0) (12 of 202 classes; the K47/K53 pattern). Off Gamma11 every
+  stage-11 solution with s0 != 0 satisfies c(h0, g0) + s0 lambda(y, xi) . N = 0: the O(s0) (quadratic) terms decide.
+  Reduce first with M64's product coordinate: if a_n is the lowest unbounded background, the jets translate at stage
+  n + 3 into bounded non-symmetric jets converging to a finite point of L; n = 8 is excluded where the v_s0 = 0 half
+  holds, n = 7 and n = 6 become finite-background questions at stages 10 and 9 (a non-symmetric germ at a resonance,
+  I48 and its stage-9 analogue, or a failure of the v_s0 = 0 half there, which at stage 9 happens on a curve), and only
+  n <= 5 needs a weighted analysis of the full system with its quadratic terms.
+- Scope: stage 11 along L, first order and the product reduction (argument, accepted in outline). At stage 10 the face
+  system is two-dimensional and its leading systems do see X41's a3-pole on g0 = -6 h0 (calibration, CLAIM mod p).
+  Not done: the quadratic terms on any cone (M75's Idea C), I48.
+- Evidence: argument (accepted in outline); scan and calibration CLAIM mod p. Source: `swarm/M75/result.md` Sec. 2,
+  `swarm/M75/REVIEW.md` (verdicts 8-11, Errors 1-3); added 2026-11-23 04:21 by the referee of M75
 
 ## Censuses and sampling
 

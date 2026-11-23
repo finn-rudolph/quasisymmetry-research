@@ -1,4 +1,4 @@
-Last updated 2026-11-23 01:55 by the referee of X41 (Claude Opus 5.5)
+Last updated 2026-11-23 04:56 by the referee of M75 (Claude Opus 5.5)
 
 # Knowledge base: ledger of attempts per open statement
 
@@ -164,6 +164,19 @@ D_ell = {g0 s0 != 0, g0 (g0 - 4h0 + 4s0) > 0} ([[6394de0d|Scope of (AX) in Theor
   `swarm/X41/REVIEW.md` verdict 14); escape as |a| -> infinity along L not studied. Scope: near L only: removes,
   at stage 11, approach to s0 = 0 through finite symmetric jets except over Gamma11 and h0 = 0; decides (i) at no
   point of D_ell. `swarm/X41/result.md`, `swarm/X41/REVIEW.md`; follow-up M75 (I43).
+- M75 (round 10, Fable; I43 re-aimed after X41, exploration, 150 min): where stage-11 failures can reach s0 = 0
+  through L. (1) The v_s0 = 0 half of J11 by linearising X41's reduced rows in the background monomials (K77): exact
+  off a curve d(r, z) = 0 of X41's chart, every background ([[f835a25f|The v_s0 = 0 half of J11 is injective off a
+  curve of X41's chart (M75)]], ACCEPTED); exact at five rational points; mod p on the five excluded lines and on the
+  chart except kernels with v_s1 != 0 over 8 surfaces of degree 29-38 (the referee cleared leaves 18, 19, 28); the
+  half fails at stage 9 on a curve ([[a2ecf21b|The v_s0 = 0 half fails at stage 9 (M75)]], CLAIM). (2) Escape along L:
+  the face system's weight-cone leading systems decide nothing (K78); M64's product coordinate reduces a7-/a6-lowest
+  escape to stage-10/9 finite-background questions (I48, or a failure of the half there). Stopped: at the time budget;
+  whole-chart msolve runs stopped unfinished at 2.4-3.2 GB; the leaves at the lane's 150-1250 s caps (locally
+  feasible: 15-25 min, 2.3 GB each); Singular over Q on the lines did not finish (1300 s; the referee's module std
+  over Q[tau, a2]: 600 s). Scope: first order along L and the edge s0 = 0 only; decides (i) at no point of D_ell.
+  `swarm/M75/result.md`, `swarm/M75/theorem.md`, `swarm/M75/REVIEW.md`; cluster request M75/LEAVES (REVIEW, Open
+  ends).
 - Guard locus h0 = 0: AXh0 (M27, ran in round 7, stage 10, 65521): no answer in 22 h at 70 GB; M31 H9 (stage 9 on
   h0 = 0, 65521 only): H9i timeout at 5 h 33 min, 68 GB, the (ii-a) parts OOM-killed at 128 GB; M51's h0 = 0 core (41
   equations in 12 unknowns): degree-12 wall at 3 GB; census only (M41); M64's count: functions from stage 7, stage 9
@@ -179,11 +192,12 @@ D_ell = {g0 s0 != 0, g0 (g0 - 4h0 + 4s0) > 0} ([[6394de0d|Scope of (AX) in Theor
   `rounds/R9/IDEAS.md`, tried in round 9 without a route: I1 (X39), I2 (partly), I4 (X38: one plane at stage 11 mod
   p), I5 (nothing lighter than the five functions), I20 (X40), I24 (M67: census, no quadruple zero); set aside: I6.
   Tried in round 10: I3 (X41, partly: the stage-11 local statement near L), I43 (answered for the constructed
-  points by X41; remainder: M75). Open, in `rounds/R10/IDEAS.md` (numbers kept): I17 (smaller necessary
-  subsystems), I18 (the bigrading as elimination weights), I23 (h0 = 0 through its stage-7/8 functions), I25 (X38's
-  route at stage 10 or with a second exporter on the conic), I26 (the prescribed contact derivative), I27 (closure at
-  singular fibres), I28 (collinearity on H), I29 (certified real exclusion on boxes of D_ell), I39, I40 (M70: ET0,
-  Newton degree probes; I41 answered by M73); ledger U2, U3 (rest), U5, U10-U12, U14, U15, U17-U20.
+  points by X41; M75, partly: the v_s0 = 0 half generic exact, escape reduced; left: I49-I52). Open, in
+  `rounds/R10/IDEAS.md` (numbers kept): I17 (smaller necessary subsystems), I18 (the bigrading as elimination
+  weights), I23 (h0 = 0 through its stage-7/8 functions), I25 (X38's route at stage 10 or with a second exporter on
+  the conic), I26 (the prescribed contact derivative), I27 (closure at singular fibres), I28 (collinearity on H), I29
+  (certified real exclusion on boxes of D_ell), I39, I40 (M70: ET0, Newton degree probes; I41 answered by M73); ledger
+  U2, U3 (rest), U5, U10-U12, U14, U15, U17-U20, U23, U24 (M75).
 
 ## (AX)(ii-a) first target (no stage-10 jet with nr2 != 0), mod p and over Q
 

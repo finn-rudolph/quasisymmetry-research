@@ -1,0 +1,7 @@
+Lmax=10: 27 residual rows, 23 distinct scaled rows, 19 columns (62 s)
+  columns: ['1*U1', '1*U2', '1*U3', 'A6^1*U1', 'A6^1*U2', 'A5^1*U1', 'A5^1*U2', 'A5^1*U3', 'A4^1*U1', 'A4^1*U2', 'A4^1*U3', 'A3^1*U1', 'A3^1*U2', 'A3^1*U3', 'A3^1*A4^1*U1', 'A3^1*A4^1*U2', 'A3^2*U1', 'A3^2*U2', 'A3^2*U3']
+  A8 occurs: False
+  max A2-degree of an entry: 5
+  ranks (N, N_hi) at 5 random points mod 65521: [(14, 12), (14, 12), (14, 12), (14, 12), (14, 12)]
+  (r, z) = (7/3, 5/11), A2 = t free, Singular module std over Q[t] (0.1 s): ['REF m=1 20', 'REF m=2 20', 'REF m=3 20', 'REF rank 14']   [size(reduce(e_Um)) = 0 means e_Um in the module]
+  (r, z) = (6, 1), A2 = t free, Singular module std over Q[t] (0.1 s): ['REF m=1 20', 'REF m=2 20', 'REF m=3 20', 'REF rank 14']   [size(reduce(e_Um)) = 0 means e_Um in the module]

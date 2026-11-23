@@ -1,4 +1,4 @@
-# Last updated 2026-11-23 01:55 by the referee of X41 (Claude Opus 5.5)
+# Last updated 2026-11-23 04:25 by the referee of M75 (Claude Opus 5.5)
 # Layout of the overview rendered by `swarm/sw facts render` (sections, group order, group headings, header).
 # Groups not named here are rendered at the end of the section for the kind of their facts.
 
@@ -255,6 +255,15 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "176699ef",  # Even core EC9 and K45 for Pi (M70)
   "841e645a",  # M40's model on the guard plane h = 0 (M70)
   "13abce5a",  # Monodromy of the stage-9 cover of (AX)(i) is S_536 (M68)
+]
+"Q2 symmetric family" = [
+  "a43ac028",  # Normalized Gamma11 is finite (X41)
+  "3806c377",  # Constructed Gamma11: 1612 pairs in one Galois orbit (X41)
+  "812095de",  # Local rigidity at the constructed Gamma11 backgrounds (X41)
+  "90646929",  # Generic normalized stage-10 resonances: nine reduced points (X41)
+  "5dcb6653",  # The v_s0 = 0 half of J11 along the symmetric jets is injective
+  "f835a25f",  # The v_s0 = 0 half of J11 is injective off a curve of X41's chart (M75)
+  "a2ecf21b",  # The v_s0 = 0 half fails at stage 9 (M75)
 ]
 "Q6-Q9" = [
   "f67de93b",  # Q6. Exceptional symmetric data

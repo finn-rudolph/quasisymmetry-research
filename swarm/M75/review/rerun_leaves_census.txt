@@ -1,0 +1,20 @@
+elimination perm=321 seed=0: last row is U1 = 0; 28 non-unit content factors
+leaf  1: phi deg 1, 2 terms in ['r'] (4*r - 5): 0.1s, 98840 kB: [1]
+leaf  2: phi deg 1, 2 terms in ['r'] (8*r - 11): 0.1s, 99192 kB: [1]
+leaf  3: phi deg 1, 2 terms in ['r'] (r + 4): 0.1s, 99992 kB: [1]
+leaf  4: phi deg 1, 2 terms in ['r'] (r - 1): 0.1s, 99992 kB: [1]
+leaf  5: phi deg 1, 2 terms in ['r'] (r - 3): 0.1s, 99992 kB: [1]
+leaf  6: phi deg 1, 3 terms in ['r', 'z'] (7*r + z - 24): 3.2s, 99992 kB: [1]
+leaf  7: phi deg 2, 3 terms in ['r'] (13*r^2 - 16*r + 96): 0.9s, 99992 kB: [1]
+leaf  8: phi deg 2, 3 terms in ['r', 'z'] (29*r^2 + 92*r - 28*z): 3.6s, 99992 kB: [1]
+leaf  9: phi deg 2, 3 terms in ['r'] (5*r^2 - 4*r + 4): 0.9s, 99992 kB: [1]
+leaf 10: phi deg 2, 3 terms in ['r'] (9*r^2 - 52*r + 48): 0.9s, 99992 kB: [1]
+leaf 11: phi deg 2, 4 terms in ['r', 'z'] (18*r^2 - 30*r - z + 16): 3.6s, 99992 kB: [1]
+leaf 12: phi deg 2, 5 terms in ['r', 'z'] (12*r^2 - 23*r*z - 42*r + 52*z + 42): 5.2s, 99992 kB: [1]
+leaf 13: phi deg 2, 5 terms in ['r', 'z', 'A2'] (3*r*z + 4*r - 4*z - 4*A2 - 4): 9.3s, 99992 kB: [1]
+leaf 14: phi deg 2, 5 terms in ['r', 'z', 'A2'] (r*z - 2*r + 4*z - 2*A2 + 6): 9.8s, 102892 kB: [1]
+leaf 15: phi deg 2, 6 terms in ['r', 'z', 'A2'] (12*r^2 - 59*r*z - 40*r + 36*z + 36*A2 + 12): 9.6s, 101584 kB: [1]
+leaf 16: phi deg 3, 4 terms in ['r'] (41*r^3 - 348*r^2 + 688*r - 2304): 3.2s, 99992 kB: [1]
+leaf 17: phi deg 9, 96 terms in ['r', 'z', 'A2'] (5844594*r^9 - 6830221*r^8*z + 386920*r^7*z^2 + 132): 330.9s, 772936 kB: [1]
+summary p=65519 rows of stage <= 10, perm=321 seed=0: 17 leaves, 17 [1], 0 not unit, 0 no answer
+linecensus p=251 rows of stage <= 10, lines r = c for c in [0, 251), U1 = 1, z unknown: 246 [1], 0 not unit [], 0 no answer [], 5 guard values skipped; 47s

@@ -1,0 +1,26 @@
+stage-11 elimination 321/0: last row U1 = 0, 28 content factors; rows of stage <= 10: 23 distinct; variables ['U1', 'U2', 'U3', 'A6', 'A5', 'A4', 'A3', 'A2', 'z', 'r', 'w']
+leaf  0 (whole chart, U1 = 1, no phi) -> OUT/m75_leaf_p65521_L10_0.ms sha256 016f62316c25a405cd873ee71b47514f594d640800f0998de721873af7861dd0
+leaf 18: phi deg 23, 942 terms -> OUT/m75_leaf_p65521_L10_18.ms sha256 00b8da99b20ba82670d6680c4185cf7c18c094c9cc22775c936a63fc233d4c33
+leaf 19: phi deg 29, 1698 terms -> OUT/m75_leaf_p65521_L10_19.ms sha256 4d2cd98e82eea54bfcaee8511d360b3e134f4652a6bdee76225ef5f1ba82e16a
+leaf 20: phi deg 29, 1698 terms -> OUT/m75_leaf_p65521_L10_20.ms sha256 cceec0cdeb1bbdf76f333593960e31212810bcc1b166ec13196143f1d5011a1e
+leaf 21: phi deg 30, 1810 terms -> OUT/m75_leaf_p65521_L10_21.ms sha256 e3b12582e1eebd7d2da3252e9b56eb70eaaf336eb0e91bf2f1f19a47aae964ec
+leaf 22: phi deg 30, 1810 terms -> OUT/m75_leaf_p65521_L10_22.ms sha256 29aaace217b6c85546e43851f6b43be05954efc9c28ba856211ffe776afb4bd8
+leaf 23: phi deg 30, 1810 terms -> OUT/m75_leaf_p65521_L10_23.ms sha256 162e560674a940077ebf71e4ee579ecf0f0542be3da9fa8959dff73873ec7d67
+leaf 24: phi deg 31, 2018 terms -> OUT/m75_leaf_p65521_L10_24.ms sha256 b921b7026f579e29f88a0d939a7872852a397cd1c1ab23a100df5f6d46063471
+leaf 25: phi deg 31, 2018 terms -> OUT/m75_leaf_p65521_L10_25.ms sha256 e1a1b857c86311de1b9d47cb8859a1c88ae33293e2251bc1d0546ef93f73c745
+leaf 26: phi deg 38, 3214 terms -> OUT/m75_leaf_p65521_L10_26.ms sha256 417a4815ef8e6a561dfa5b2df453e4351d472040e4f5d504c73ea8cbd3c3939e
+leaf 27: phi deg 38, 3233 terms -> OUT/m75_leaf_p65521_L10_27.ms sha256 8095a077002a7022d5e19f55a2abe54a873bf20318918f236e3120b84fb2b44e
+leaf 28: phi deg 38, 3233 terms -> OUT/m75_leaf_p65521_L10_28.ms sha256 33adf100e290aa9dcb341da8dabf73b15b863ad0bef5ca7107b75df375c8171b
+stage-11 elimination 321/0: last row U1 = 0, 28 content factors; rows of stage <= 10: 23 distinct; variables ['U1', 'U2', 'U3', 'A6', 'A5', 'A4', 'A3', 'A2', 'z', 'r', 'w']
+leaf  0 (whole chart, U1 = 1, no phi) -> OUT/m75_leaf_p65519_L10_0.ms sha256 9ffc2108860636d2300396a736b8003451f4fa7702da4fe54e98d168e73c54d2
+leaf 18: phi deg 23, 942 terms -> OUT/m75_leaf_p65519_L10_18.ms sha256 42cecc670bbf0e995e9fabae98a4fcebf97c11a66b58452538feba2b81959e85
+leaf 19: phi deg 29, 1698 terms -> OUT/m75_leaf_p65519_L10_19.ms sha256 e693b5d58077a748e7103de5b41653cc4fa8587e1ad1503a602d99a127f66e00
+leaf 20: phi deg 29, 1698 terms -> OUT/m75_leaf_p65519_L10_20.ms sha256 3f035ec180f5f763b23177cbe95188d8ab8b23b29277ab5dd1a5369877562678
+leaf 21: phi deg 30, 1810 terms -> OUT/m75_leaf_p65519_L10_21.ms sha256 e1b09ce91f4c3fa0a44d9178186c1887e7fd2c73901da74ff57583cf3bbfcb9a
+leaf 22: phi deg 30, 1810 terms -> OUT/m75_leaf_p65519_L10_22.ms sha256 7fc56729fffc5c1744038df24483d30f06087903a450a9458fd22a3274b745b1
+leaf 23: phi deg 30, 1810 terms -> OUT/m75_leaf_p65519_L10_23.ms sha256 14a7445d425f207d9fb1a8a87ee93b506abcbee45ba07762765875000e4b2c59
+leaf 24: phi deg 31, 2018 terms -> OUT/m75_leaf_p65519_L10_24.ms sha256 a5cc7df2b1360025002d9faaf9aa651e6e7c9d55a68e437df22429837da06760
+leaf 25: phi deg 31, 2018 terms -> OUT/m75_leaf_p65519_L10_25.ms sha256 d290b21d3d063354bbfd8de93efd259931651fe3fbf0740bb963711668ce13c6
+leaf 26: phi deg 38, 3214 terms -> OUT/m75_leaf_p65519_L10_26.ms sha256 cfbb0d1555a8ef3a514df6eaee163294976dd144dfbfe0f206da69fbdf5cbffb
+leaf 27: phi deg 38, 3233 terms -> OUT/m75_leaf_p65519_L10_27.ms sha256 2d287e3222ea068ce10d6c1f3dbd7b85531013f1524883aa1b439a7155e4512c
+leaf 28: phi deg 38, 3233 terms -> OUT/m75_leaf_p65519_L10_28.ms sha256 0abd53912523fde1d3e103318f357c1cffdfdd6cb5e09113061f8c74a3365c57

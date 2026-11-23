@@ -1,0 +1,15 @@
+gen_solve: host workstation job none start 2026-11-23T04:30:40-05:00 msolve 0.11.0
+gen_solve: 1 target(s), timeout 2400s each, threads 2, mode g1, pairs 2000, elim 0
+gen_solve: generator: .venv/bin/python -B swarm/M75/review/leaf_gen.py 65519 SCRATCH/gs2 10 18
+stage-11 elimination 321/0: last row U1 = 0, 28 content factors; rows of stage <= 10: 23 distinct; variables ['U1', 'U2', 'U3', 'A6', 'A5', 'A4', 'A3', 'A2', 'z', 'r', 'w']
+leaf 18: phi deg 23, 942 terms -> SCRATCH/gs2/m75_leaf_p65519_L10_18.ms sha256 42cecc670bbf0e995e9fabae98a4fcebf97c11a66b58452538feba2b81959e85
+gen_solve: generator rc=0 seconds=3
+== target SCRATCH/gs2/m75_leaf_p65519_L10_18.ms: sha256 42cecc670bbf0e99, 181654 bytes
+   input: 11 variables, characteristic 65519, 26 polynomials; lint OK
+   cmd: msolve -f SCRATCH/gs2/m75_leaf_p65519_L10_18.ms -o SCRATCH/gs2/m75_leaf_p65519_L10_18.ms.answer -t 2 -g 1 -m 2000 -v 2
+   rc=0 seconds=1465.9 maxrss_kb=2333624 timed_out=0 timeout=2400s omp_num_threads=2 rlimit_as=2969600000
+   answer: UNIT (1 elements, mode g1)
+   head: [1]:
+gen_solve: summary
+   SCRATCH/gs2/m75_leaf_p65519_L10_18.ms: UNIT (1 elements, mode g1)
+gen_solve: end 2026-11-23T04:55:09-05:00 elapsed 1469s; targets without answer: 0 of 1

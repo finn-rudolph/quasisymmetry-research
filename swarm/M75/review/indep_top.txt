@@ -1,0 +1,3 @@
+L=9: 8 distinct rows; A5 occurs in 1 of them; each = c * A5 * ell(U) with ell = (r+4) U1 - 2 (r-z+48) U2: True; c (up to the row normalisation) = ['-20480*r**2/243']
+L=10: 23 distinct rows; A6 occurs in 1 of them; each = c * A6 * ell(U) with ell = (r+4) U1 - 2 (r-z+48) U2: True; c (up to the row normalisation) = ['-655360*r**3/1159']
+L=11: 51 distinct rows; A7 occurs in 2 of them; each = c * A7 * ell(U) with ell = (r+4) U1 - 2 (r-z+48) U2: True; c (up to the row normalisation) = ['-73400320*r**4/6817', '-73400320*r**4/6817']
