@@ -1,0 +1,53 @@
+# M76 2026-11-23 09:38: uelim.py chart:<r0> 2 0,1,2,3 on r0 = 4/5, 20/3 (F_p-rational r-coordinates of F mod 65521 with eight seeds, reconstructed as small rationals); lines cut at 300 chars
+line chart:4/5 K=2: 51 base rows, Macaulay 153 rows, u=['U1', 'U2', 'U3']
+  u=U1 seed=0: last row e_u: True; 41 content factors (tau-degrees [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 5, 10, 12, 13, 20, 24, 29, 33, 34, 41, 43, 44, 46, 47, 48, 48, 48, 53, 53]); 0.9s
+  u=U1 seed=1: last row e_u: True; 46 content factors (tau-degrees [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 3, 3, 4, 4, 4, 4, 4, 4, 5, 6, 6, 11, 16, 18, 20, 26, 28, 30, 35, 36, 41, 46, 47, 48, 48, 48, 53, 53, 53]); 1.3s
+  u=U1 seed=2: last row e_u: True; 50 content factors (tau-degrees [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 4, 4, 5, 5, 6, 11, 11, 18, 23, 24, 24, 24, 25, 26, 36, 39, 41, 46, 47, 48, 48, 48, 53, 53]); 1.1s
+  u=U1 seed=3: last row e_u: True; 55 content factors (tau-degrees [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 5, 6, 7, 9, 12, 19, 23, 23, 25, 35, 41, 48, 50, 50, 50, 51, 57, 57]); 1.4s
+  ==> u=U1: irreducible content factors common to all 4 eliminations: 1, tau-degrees [1]
+      25*x + (-88)
+  u=U2 seed=0: last row e_u: True; 41 content factors (tau-degrees [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 5, 10, 12, 13, 20, 24, 28, 32, 33, 40, 42, 43, 46, 47, 48, 48, 48, 53, 53]); 1.0s
+  u=U2 seed=1: last row e_u: True; 46 content factors (tau-degrees [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 3, 3, 4, 4, 4, 4, 4, 4, 5, 6, 6, 11, 16, 18, 20, 26, 28, 30, 34, 35, 40, 46, 47, 48, 48, 48, 53, 53, 53]); 1.3s
+  u=U2 seed=2: last row e_u: True; 50 content factors (tau-degrees [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 4, 4, 5, 5, 6, 11, 11, 18, 23, 23, 24, 24, 25, 25, 35, 38, 40, 46, 47, 48, 48, 48, 53, 53]); 1.1s
+  u=U2 seed=3: last row e_u: True; 55 content factors (tau-degrees [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 5, 6, 6, 8, 11, 18, 22, 22, 24, 34, 40, 48, 50, 50, 50, 51, 57, 57]); 1.4s
+  ==> u=U2: irreducible content factors common to all 4 eliminations: 1, tau-degrees [1]
+      25*x + (-88)
+  u=U3 seed=0: last row e_u: True; 41 content factors (tau-degrees [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 5, 10, 12, 13, 21, 25, 29, 33, 34, 41, 43, 44, 46, 47, 48, 48, 48, 53, 53]); 1.0s
+  u=U3 seed=1: last row e_u: True; 46 content factors (tau-degrees [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 3, 3, 4, 4, 4, 4, 4, 4, 5, 6, 7, 11, 17, 19, 21, 27, 29, 31, 35, 36, 41, 46, 47, 48, 48, 48, 53, 53, 53]); 1.3s
+  u=U3 seed=2: last row e_u: True; 50 content factors (tau-degrees [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 4, 4, 5, 5, 6, 11, 12, 19, 24, 24, 25, 25, 26, 26, 36, 39, 41, 46, 47, 48, 48, 48, 53, 53]); 1.1s
+  u=U3 seed=3: last row e_u: True; 55 content factors (tau-degrees [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 5, 6, 6, 8, 11, 18, 22, 22, 24, 34, 41, 48, 50, 50, 50, 51, 57, 57]); 1.3s
+  ==> u=U3: irreducible content factors common to all 4 eliminations: 1, tau-degrees [1]
+      25*x + (-88)
+Traceback (most recent call last):
+  File "/home/d92/Code/mhd/swarm/M76/uelim.py", line 112, in <module>
+    json.dump(out, open('swarm/M76/scratch/uelim_%s_K%d_%s.json' % (line.replace(":", "_"), K, '-'.join(map(str, SEEDS))), 'w'), indent=1)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'swarm/M76/scratch/uelim_chart_4/5_K2_0-1-2-3.json'
+line chart:20/3 K=2: 51 base rows, Macaulay 153 rows, u=['U1', 'U2', 'U3']
+  u=U1 seed=0: last row e_u: True; 45 content factors (tau-degrees [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 4, 4, 10, 12, 13, 20, 24, 29, 33, 34, 41, 43, 44, 46, 47, 48, 48, 48, 53, 53]); 1.0s
+  u=U1 seed=1: last row e_u: True; 46 content factors (tau-degrees [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 6, 6, 11, 16, 18, 20, 26, 28, 30, 35, 36, 41, 46, 47, 48, 48, 48, 53, 53]); 1.3s
+  u=U1 seed=2: last row e_u: True; 49 content factors (tau-degrees [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 4, 4, 4, 4, 5, 5, 5, 7, 11, 18, 18, 18, 24, 27, 36, 39, 40, 46, 47, 48, 48, 48, 53, 53]); 1.0s
+  u=U1 seed=3: last row e_u: True; 61 content factors (tau-degrees [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 4, 4, 4, 4, 5, 6, 7, 12, 15, 19, 20, 23, 23, 25, 35, 39, 48, 48, 48, 48, 49, 55, 55]); 1.2s
+  ==> u=U1: irreducible content factors common to all 4 eliminations: 2, tau-degrees [1, 1]
+      x + (-616)
+      15*x + (-1861)
+  u=U2 seed=0: last row e_u: True; 45 content factors (tau-degrees [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 4, 4, 10, 12, 13, 20, 24, 28, 32, 33, 40, 42, 43, 46, 47, 48, 48, 48, 53, 53]); 1.0s
+  u=U2 seed=1: last row e_u: True; 46 content factors (tau-degrees [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 6, 6, 11, 16, 18, 20, 26, 28, 30, 34, 35, 40, 46, 47, 48, 48, 48, 53, 53]); 1.4s
+  u=U2 seed=2: last row e_u: True; 49 content factors (tau-degrees [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 4, 4, 4, 4, 5, 5, 5, 7, 11, 18, 18, 18, 23, 26, 35, 38, 39, 46, 47, 48, 48, 48, 53, 53]); 1.0s
+  u=U2 seed=3: last row e_u: True; 61 content factors (tau-degrees [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 4, 4, 4, 4, 5, 6, 6, 11, 14, 18, 19, 22, 22, 24, 34, 38, 48, 48, 48, 48, 49, 55, 55]); 1.2s
+  ==> u=U2: irreducible content factors common to all 4 eliminations: 2, tau-degrees [1, 1]
+      x + (-616)
+      15*x + (-1861)
+  u=U3 seed=0: last row e_u: True; 45 content factors (tau-degrees [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 4, 4, 10, 12, 13, 21, 25, 29, 33, 34, 41, 43, 44, 46, 47, 48, 48, 48, 53, 53]); 1.0s
+  u=U3 seed=1: last row e_u: True; 46 content factors (tau-degrees [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 6, 7, 11, 17, 19, 21, 27, 29, 31, 35, 36, 41, 46, 47, 48, 48, 48, 53, 53]); 1.4s
+  u=U3 seed=2: last row e_u: True; 49 content factors (tau-degrees [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 4, 4, 4, 4, 5, 5, 5, 7, 12, 19, 19, 19, 24, 27, 36, 39, 40, 46, 47, 48, 48, 48, 53, 53]); 1.0s
+  u=U3 seed=3: last row e_u: True; 61 content factors (tau-degrees [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 4, 4, 4, 4, 5, 6, 6, 11, 14, 18, 19, 22, 22, 24, 34, 39, 48, 48, 48, 48, 49, 55, 55]); 1.2s
+  ==> u=U3: irreducible content factors common to all 4 eliminations: 2, tau-degrees [1, 1]
+      x + (-616)
+      15*x + (-1861)
+Traceback (most recent call last):
+  File "/home/d92/Code/mhd/swarm/M76/uelim.py", line 112, in <module>
+    json.dump(out, open('swarm/M76/scratch/uelim_%s_K%d_%s.json' % (line.replace(":", "_"), K, '-'.join(map(str, SEEDS))), 'w'), indent=1)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'swarm/M76/scratch/uelim_chart_20/3_K2_0-1-2-3.json'
+# NOTE 2026-11-23 09:39: the JSON save failed for these two lines (a '/' in the file name, fixed afterwards in uelim.py); the eliminations themselves completed, all last rows e_u, common factors as printed above.

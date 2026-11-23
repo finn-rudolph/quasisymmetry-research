@@ -1,4 +1,4 @@
-Last updated 2026-11-23 09:30 by M76 (Claude Opus 5.5)
+Last updated 2026-11-23 09:40 by M76 (Claude Opus 5.5)
 
 # M76: the v_s0 = 0 half of J11 on the five removed lines (exact) and on the chart off finitely many points (exact)
 
@@ -151,13 +151,14 @@ the non-unit irreducible factors of g. Then c rho is in Mac_K for a product c of
 and a nonzero rational. Proof: if c1 rho and c2 pi are in Mac_K, so is c1 c2 (a rho - b pi); if c rho is in Mac_K
 and rho = g rho', then (c g) rho' is. QED
 
-**Theorem B.** Let C_s (s = 0, 1, 2, 3) be the factor sets of the final rows of the eliminations
-`chart2_elim.py 2 0`, `chart2_elim.py 2 1,2,3` (for each U_m; every final row is a nonzero constant times
+**Theorem B.** Let C_s (s = 0, .., 7) be the factor sets of the final rows of the eliminations
+`chart2_elim.py 2 0`, `chart2_elim.py 2 1,2,3`, `chart2_elim.py 2 4,5,6,7` (for each U_m; every final row is a nonzero constant times
 e_(0, U_m), asserted). Let F be the set of chart points (r0, z0) at which, for some m, an element of every C_s
-vanishes, minus the three curves below. Then F is finite, and for every (h0, g0) in the chart with
+vanishes, minus the three curves below. Then F is finite (already with s = 0..3), and for every (h0, g0) in the chart with
 (g0/h0, 1/h0^2) not in F and every background a, J11(h0, g0, a) restricted to v_s0 = 0 is injective.
 Proof. (a) Off the zero sets of the C_s: Lemmas 2', 1 and Prop. 1. (b) The irreducible factors common to all four
-sets, for each of U1, U2, U3 (`combine2.py`, `runs/chart2_common.txt`): r - 3, 7r + z - 24, 18r^2 - 30r - z + 16.
+sets, for each of U1, U2, U3 (`combine2.py`, `runs/chart2_common.txt` for seeds 0-3, `runs/chart2_common_s0-7.txt`
+for seeds 0-7; the same three already for seeds 0-3): r - 3, 7r + z - 24, 18r^2 - 30r - z + 16.
 On each of these curves the hypothesis of Prop. 1 holds at every chart point and every A2, by the line method of
 Secs. 1-2 with one parameter (`runs/uelim_chartcands.txt`, `runs/uelim_cylinders.txt`, root checks
 `runs/rootcheck_chartcands.txt`, `runs/rootcheck_cylinders.txt`): on r = 3 (parameter z; `m76lib.load_chart_line`)
@@ -165,7 +166,7 @@ the common factors z - 88 and 7z - 177 pass; on z = 24 - 7r (parameter r; `load_
 factors r - 1, r - 4, r - 5, r + 4, 5r - 4, 22r - 75, 16r^2 - 39r + 12, 18r^2 - 23r - 8, 20r^3 + 267r^2 - 488r - 192
 pass; on z = 18r^2 - 30r + 16 the factors r + 4, 25r - 28, r - 1, r - 4, 5r - 4, 90r^4 - 1691r^3 + 3144r^2 -
 1216r - 768 pass (units such as r + 8, r - 2, 7r - 24 (z = 0) and 9r^2 - 15r + 8 (z = 0) are not chart points).
-(c) Off the three curves a common zero of the four multipliers is a common zero of the c_s' (the multipliers with
+(c) Off the three curves a common zero of the multipliers is a common zero of the c_s' (the multipliers with
 the common factors removed); these have no common factor in Q[r, z] (a common irreducible factor would be common to
 all C_s), so their common zero set in C^2 is finite. QED
 
@@ -179,12 +180,16 @@ the Singular quotient mod 65521 gave no answer in 900 s (unfinished runs).
 (4) The size of F (mod 65521, CLAIM-level; `fmeasure.py U1`, `runs/fmeasure_U1_s0-3.txt`): the candidate
 r-polynomial (union over the factors phi of seed 0 of gcd over seeds 1-3 of prod Res_z(phi, psi)) has degree 5234;
 it has 133 F_p-rational roots, over which 237 F_p-points of F (all four multipliers vanish) were found; Prop. 1's
-hypothesis (A2-Macaulay K = 2, mod-p ranks) holds at all 237 (rank 96, twice 95). So F is large but, where visible,
-consists of artefacts of the pivot orders; locating it exactly through resultants is not practical (factor degrees
-up to (deg_r, deg_z) = (93, 50)).
+hypothesis (A2-Macaulay K = 2, mod-p ranks) holds at all 237 (rank 96, twice 95). With all eight orders
+(`runs/fmeasure_U1_s0-7.txt`) the candidate r-polynomial has degree 46 (13 F_p-rational roots) and 30 F_p-points
+of F remain, 17 on r = 1 and 3 on r = -4 (both lines decided exactly, (5)); Prop. 1 holds at all 30. So F shrinks
+quickly with more orders and, where visible, consists of artefacts; locating it exactly through resultants was not
+attempted (factor degrees up to (deg_r, deg_z) = (93, 50)).
 (5) Further chart lines decided exactly by the line method (z the parameter, K = 2, seeds 0-3; `runs/uelim_chartlines.txt`,
 `runs/rootcheck_chartlines.txt`): r = 1, 4, 5, 40 (r-coordinates of F_p-points of F) and r = -6 (M75's e50 test
-line); 16 candidate points, all rational, all pass (rank 96, twice 95). Together with r = 3 and r = -4 these lines
-contain no point of F.
+line); 16 candidate points, all rational, all pass (rank 96, twice 95). Likewise r = 4/5 and r = 20/3 (F_p-rational
+r-coordinates of F with eight orders, reconstructed as small rationals; `runs/uelim_chartlines2.txt`,
+`runs/rootcheck_chartlines2.txt`; candidates z = 88/25, resp. 616 and 1861/15, all pass). These lines and r = 3,
+r = -4 contain no point of F.
 (6) Second engine on chart slices (CLAIM, mod 65521, `runs/sing_quot_chartlines.txt`): on r = 5/7, -11/3, 13, 1/9,
 -29/5 the Singular quotient(Mac_2, gen(U_m)) over F_p[z] is the unit ideal for every m.

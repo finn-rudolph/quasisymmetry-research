@@ -1,0 +1,35 @@
+# M76 2026-11-23 09:37: sha256 of the regenerable factor lists in swarm/M76/scratch/ (git-ignored). Generators, from the repository root:
+#   uelim_<line>_K<K>_<seeds>.json: swarm/sw run M76 swarm/M76/uelim.py <line> <K> <seeds>  (line: g_m16, g_m8, g_2, g_8, hzero, chart:<r0>, curve:<z coefficients>)
+#   chart2_K2_<seeds>.json: swarm/sw run M76 swarm/M76/chart2_elim.py 2 <seeds>
+#   uelim2_raw_*.json: swarm/M76/raw_all.sh and uelim2.py raw:<line> <K> <seeds> <targets> <zero>; uelim3_*: uelim3.py (same arguments)
+#   (FLINT factorisation and the pivot choices are deterministic for given seeds)
+b6c6e1bcccc2de72ff5f7b030dc44040649a182caa5490265fdaa5df82e92ba5  chart2_K2_0.json
+920ca669024fbcdef53c54665b52ab7bb6cb1616e80932054dcce632563b664a  chart2_K2_1-2-3.json
+2acde5243874b2a45033c71ca3537401f9b12a331431ebb0fc83cee94ed7b49c  chart2_K2_4-5-6-7.json
+caf23ca02a19d90800c8c8524a11e3121135b364f8c5e33ff686ad73e16de413  uelim_chart_1_K2_0-1-2-3.json
+5423172210433d13558875cf6d4ca1401f8b6ebee499930700f6884d6b97991e  uelim_chart_3_K2_0-1-2-3.json
+8ac4dca4a81a791c702084e66a8ac58fd1b2bef7de2f849aa37018b83db9b399  uelim_chart_40_K2_0-1-2-3.json
+aafb2c3407c7cfd7e6d9b9e9a604c43bd4499938cb71cc9bb41f9496d2319692  uelim_chart_-4_K2_0-1-2-3.json
+788e320c9fa231ae03d49b22a5f36e39c09be158861e339b32b2135ceb94c156  uelim_chart_4_K2_0-1-2-3.json
+461fb3b4a5aa4688ccf247e25e0aa6b615596f0ae87dbfa8e4b774578b88c895  uelim_chart_5_K2_0-1-2-3.json
+9979ad56e597d278fa52ede504a0c201944d7ce211e3fb54de73a3ad46902dcd  uelim_chart_-6_K2_0-1-2-3.json
+f8762a3a5bcc436c8da52d202e9d5c6ce2e1d2b39375ac7b1a238762d7cf0ae0  uelim_curve_16,-30,18_K2_0-1-2-3.json
+cbc0c6a62925e036b9023e157d368cdd25aa27597666e1a0b76ec033869ff189  uelim_curve_24,-7_K2_0-1-2-3.json
+2b28e874587fa7921bd59d23cce8a86d0868682bff8790086031c4146b238090  uelim_g_2_K2_0-1-2-3.json
+b053394a0870505dfd3f43f539fe6d5aba40995d4240f41799009b721780b343  uelim_g_8_K2_0-1-2-3.json
+e2cd575c0e5c58f621b935aae8668e16723f14ec16604bcccf56292b95e29f29  uelim_g_m16_K2_0-1-2-3-101-102.json
+45f403dc5192bdd1ee82312f38c3e75c4d80b20951a2fdbcd5d383d7e8f08e2a  uelim_g_m16_K2_0.json
+30eae4d2ab27db6026439d1ee4bd1870347dc35e88855b7b6cb49cfaa673b969  uelim_g_m8_K2_0-1-2-3.json
+e648f7bb2a81bbdc1a47fdfd822fa0a6a6850e25550c6313a9e7ca533791d978  uelim_hzero_K1_0-1-2-3.json
+ed8a8a8fe0634f4a4fc7a27f25e8b600dbd94e8af5d253b8785e402be2ed96fd  uelim_hzero_K2_0-1-2-3.json
+8a51d5aefb7184817405b2edbb62b77127309ba4020d511943bef9778e1876bb  uelim2_raw_g_8_K1_0-1-2-3_z15.json
+e6aa1451607267873250a5975b605612e18bbbb37177d998401ba5d9c7101ee1  uelim2_raw_g_8_K5_0-1-2-3_z0.json
+6c40982986f9461411c5909cea826958b3c1e2e0eb85a27b216fbcd326cc887b  uelim2_raw_g_m16_K1_2-3-101_z15.json
+b4e4852f1c79bd47985aba09db05db140c7eb12bce9937de994d7712255b0db8  uelim2_raw_g_m16_K5_0-1_z0.json
+047a3e3fd120ff094577501c067cd5bd6796066da93cfd39b967248fe3d2c510  uelim2_raw_g_m16_K5_2-3_z0.json
+ccda19b6059336095ac3e3313178e408da42225b61db422031f9c29ebc27ab0a  uelim2_raw_g_m16_K6_0-1_z0.json
+b990346954a64efd44324cd2b37bdefd6cfc7e477c54cc5168446866a61d3014  uelim2_raw_g_m8_K1_0-1-2-3_z15.json
+c09455ae98cb11c23071974a9ebf8e95c4fcabf193106757f3ef6834d577f085  uelim2_raw_g_m8_K5_0-1-2-3_z0.json
+5f1c32f60c8d39b996be587da787e285978d8cc34bd2203d0c7a3aab129fa271  uelim2_raw_hzero_K1_0-1-2-3_z13.json
+50ca3b1de0ed2dbf364c8ad26e17d48cf99d6a030f2810ad72e2be6686281a3c  uelim2_raw_hzero_K4_0-1-2-3_z0.json
+5fc75d45ae1f54272a4548aed6c8f5dfe9b1310c84570bf77d88923b5683801a  uelim3_raw_g_m16_K6_0_z0.json

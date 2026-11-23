@@ -109,4 +109,4 @@ for m in (MS if MS is not None else range(len(uk))):
     common[ucols[m]] = sorted(com)
     print('  ==> u=%s: irreducible content factors common to all %d eliminations: %d, tau-degrees %s%s' % (ucols[m], len(SEEDS), len(com), sorted(DEG[f] for f in com), ''.join('\n      ' + f[:150] for f in sorted(com, key=lambda f: DEG[f]) if DEG[f] <= 8)), flush=True)
 out['common'] = common
-json.dump(out, open('swarm/M76/scratch/uelim_%s_K%d_%s.json' % (line.replace(":", "_"), K, '-'.join(map(str, SEEDS))), 'w'), indent=1)
+json.dump(out, open('swarm/M76/scratch/uelim_%s_K%d_%s.json' % (line.replace(":", "_").replace("/", "o"), K, '-'.join(map(str, SEEDS))), 'w'), indent=1)

@@ -1,4 +1,4 @@
-Last updated 2026-11-23 09:30 by M76 (Claude Opus 5.5)
+Last updated 2026-11-23 09:40 by M76 (Claude Opus 5.5)
 
 # M76 notes
 
@@ -56,7 +56,9 @@ the exceptional set F of the chart is finite. Not done: locating F (resultants o
   pass (`runs/uelim_chartlines.txt`, `runs/rootcheck_chartlines.txt`). Algebraic r-lines (chartalg:) stopped
   after 10 min on the first (unfinished, not needed).
 - Singular mod p on chart lines r = 5/7, -11/3, 13, 1/9, -29/5: unit ideal (`runs/sing_quot_chartlines.txt`).
-- Seeds 4-7 of chart2_elim running (scratch/chart2_K2_4-5-6-7.log).
+- Seeds 4-7 done: the same three common factors with all eight orders (`runs/chart2_common_s0-7.txt`). F mod p
+  with eight orders (U1): candidate r-degree 46, 30 F_p-points (17 on r = 1, 3 on r = -4), Prop. 1 at all
+  (`runs/fmeasure_U1_s0-7.txt`). Lines r = 4/5 and 20/3 decided exactly (`runs/*chartlines2.txt`).
 
 ## Footing (done 09:07)
 
@@ -90,8 +92,7 @@ stage 1 keeps a structural degree-130 common factor for some targets (K = 5, 6);
   `load_chart_line` (rational r0), `load_chart_line_alg` (algebraic r0, regular representation; checked against
   the rational loader at r = 3), `load_chart_curve` (z = polynomial in r).
 
-## Next steps (09:26)
+## Next steps (09:40)
 
-result.md drafted (final unless the runs below change it). Running: `fmeasure.py U1 900` (mod-p measurement of F;
-log scratch/fmeasure_U1.log), uelim on the three quadratic r-lines (chartalg:, optional extras; slow, 306 rows).
-Then: more chart2_elim seeds to shrink F; locate F (result.md Sec. 4).
+result.md final (Sec. 4 there: close the chart via the r-only elimination in C/cluster, or more orders + targeted
+exact resultants). Lane stops at the budget (10:56) or earlier when the docs are synced.

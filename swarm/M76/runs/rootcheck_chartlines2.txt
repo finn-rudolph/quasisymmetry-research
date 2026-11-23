@@ -1,0 +1,7 @@
+# M76 2026-11-23 09:39: rootcheck.py chart:<r0> 2 <f> on the common factors of runs/uelim_chartlines2.txt
+line chart:4/5 K=2 f=25*x + (-88) (degree 1): A over Q(tau0) is 153 x 261, rank 96 (rank_Q 96); 0.1s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 0.2s
+line chart:20/3 K=2 f=x + (-616) (degree 1): A over Q(tau0) is 153 x 261, rank 96 (rank_Q 96); 0.1s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 0.2s
+line chart:20/3 K=2 f=15*x + (-1861) (degree 1): A over Q(tau0) is 153 x 261, rank 96 (rank_Q 96); 0.1s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 0.2s

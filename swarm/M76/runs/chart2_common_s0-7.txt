@@ -1,0 +1,29 @@
+# M76 2026-11-23 09:37: swarm/sw run M76 swarm/M76/combine2.py scratch/chart2_K2_0.json scratch/chart2_K2_1-2-3.json scratch/chart2_K2_4-5-6-7.json (chart2_elim.py 2, seeds 0-7)
+U1: 8 runs, 3 common factors
+U2: 8 runs, 3 common factors
+U3: 8 runs, 3 common factors
+  r-line r - 3   (common to targets: U1,U2,U3)
+  curve  7*r + z - 24   (common to targets: U1,U2,U3)
+  curve  18*r^2 - 30*r - z + 16   (common to targets: U1,U2,U3)
+## per-seed logs, seeds 4-7
+chart (r, z), A2-Macaulay K=2: 153 rows; targets ['U1', 'U2', 'U3']
+  seed 4: phase 1 done, 9 rows left; 39.5s
+    target U1: last row e_U: True; 43 non-unit factors, total degrees [1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 4, 5, 5, 5, 5, 6, 9, 10, 10, 10, 11, 25, 25, 28, 34, 53, 54, 59, 67, 93]
+    target U2: last row e_U: True; 43 non-unit factors, total degrees [1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 4, 5, 5, 5, 5, 6, 9, 10, 10, 10, 11, 25, 25, 28, 34, 53, 54, 59, 68, 92]
+    target U3: last row e_U: True; 43 non-unit factors, total degrees [1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 4, 5, 5, 5, 5, 6, 9, 10, 10, 10, 11, 25, 25, 28, 34, 53, 54, 59, 69, 93]
+  seed 4 done; 116.2s
+  seed 5: phase 1 done, 9 rows left; 52.2s
+    target U1: last row e_U: True; 47 non-unit factors, total degrees [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 4, 5, 5, 5, 5, 5, 6, 6, 7, 8, 9, 10, 13, 14, 21, 22, 26, 31, 36, 37, 41, 57, 67, 85]
+    target U2: last row e_U: True; 48 non-unit factors, total degrees [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 4, 5, 5, 5, 5, 5, 6, 6, 6, 7, 8, 9, 10, 13, 14, 21, 22, 26, 31, 36, 37, 41, 57, 65, 91]
+    target U3: last row e_U: True; 47 non-unit factors, total degrees [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 4, 5, 5, 5, 5, 5, 6, 6, 7, 8, 9, 10, 13, 14, 21, 22, 26, 31, 36, 37, 41, 57, 68, 92]
+  seed 5 done; 125.0s
+  seed 6: phase 1 done, 10 rows left; 102.0s
+    target U1: last row e_U: True; 47 non-unit factors, total degrees [1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 4, 4, 4, 4, 5, 6, 6, 6, 6, 8, 9, 10, 10, 13, 26, 29, 35, 38, 43, 59, 62, 63, 69, 94]
+    target U2: last row e_U: True; 47 non-unit factors, total degrees [1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 4, 4, 4, 4, 5, 6, 6, 6, 6, 8, 9, 10, 10, 13, 26, 29, 35, 38, 43, 59, 62, 63, 70, 97]
+    target U3: last row e_U: True; 47 non-unit factors, total degrees [1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 4, 4, 4, 4, 5, 6, 6, 6, 6, 8, 9, 10, 10, 13, 26, 29, 35, 38, 43, 59, 62, 63, 72, 93]
+  seed 6 done; 191.9s
+  seed 7: phase 1 done, 10 rows left; 82.5s
+    target U1: last row e_U: True; 40 non-unit factors, total degrees [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 5, 5, 6, 6, 6, 6, 8, 8, 13, 14, 20, 21, 28, 31, 34, 35, 39, 60, 63, 71, 95]
+    target U2: last row e_U: True; 40 non-unit factors, total degrees [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 5, 5, 6, 6, 6, 6, 8, 8, 13, 14, 20, 21, 28, 31, 34, 35, 39, 60, 63, 68, 91]
+    target U3: last row e_U: True; 40 non-unit factors, total degrees [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 5, 5, 6, 6, 6, 6, 8, 8, 13, 14, 20, 21, 28, 31, 34, 35, 39, 60, 63, 72, 94]
+  seed 7 done; 169.3s
