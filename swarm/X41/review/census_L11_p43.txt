@@ -1,0 +1,4 @@
+# swarm/X41/review/census.py 11 43 <scratch> (referee of X41, 2026-11-23; taskset -c 14, 1.5 GB): full normalized Gamma11 (v_s0 = 1), qexp's J, msolve, every (h0, g0) in F_p^2 with g0 != 0
+L=11 p=43 h in [0,43): 1806 points (g0 != 0), 0 with Sigma non-empty, 0 no answer; 1336s
+hits: []
+no answer: []

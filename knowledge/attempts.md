@@ -1,4 +1,4 @@
-Last updated 2026-11-22 16:16 by the batch referee of M68, M69, M73 (Claude Opus 5.5)
+Last updated 2026-11-23 01:55 by the referee of X41 (Claude Opus 5.5)
 
 # Knowledge base: ledger of attempts per open statement
 
@@ -150,6 +150,20 @@ D_ell = {g0 s0 != 0, g0 (g0 - 4h0 + 4s0) > 0} ([[6394de0d|Scope of (AX) in Theor
   E_T; two of the 17 fibres have a double point, at (45, 52, 8) mod 107 the triple jet itself). Scope: two E_T points
   and 17 census points, exact mod p (CLAIM). Left: E_T ∩ {F1 = 0} as an elimination over all parameters (behind K63,
   after M70/ET_LINES). `swarm/M73/PRIOR_ART.md`, `swarm/M73/REVIEW.md`.
+- X41 (round 10, Codex; I3 re-aimed): normalized first-order resonances of the linearisation J_L along the symmetric
+  jets L (kernel with v_s0 = 1), with guarded eliminations to a rank-9 algebra over the (h0, g0)-plane (K75). Outcome:
+  stage 10 has generically nine reduced resonant backgrounds over every (h0, g0) (a genus-one divisor, S9 monodromy),
+  so no first-order statement; at stage 11 the normalized failure set Gamma11 is finite, empty on h0 = 0 and on
+  g0/h0 = -16, -8, 2, 8; its constructed part is exactly 1612 pairs (one Galois orbit; 68 real, 38 with
+  g0 (g0 - 4h0) > 0), each with one background at which the full stage-11 germ is symmetric
+  ([[a43ac028|Normalized Gamma11 is finite (X41)]], [[3806c377|Constructed Gamma11: 1612 pairs in one Galois orbit
+  (X41)]], [[812095de|Local rigidity at the constructed Gamma11 backgrounds (X41)]], [[90646929|Generic normalized
+  stage-10 resonances: nine reduced points (X41)]]; accepted in outline). Stopped: at the user's wrap-up after one
+  7.5 h turn; the non-constructed points of Gamma11 are bounded by implicit containers, not located (the T-branch
+  point location died at 64 GB on the cluster); the v_s0 = 0 half of J only at (1, 6) (referee evidence:
+  `swarm/X41/REVIEW.md` verdict 14); escape as |a| -> infinity along L not studied. Scope: near L only: removes,
+  at stage 11, approach to s0 = 0 through finite symmetric jets except over Gamma11 and h0 = 0; decides (i) at no
+  point of D_ell. `swarm/X41/result.md`, `swarm/X41/REVIEW.md`; follow-up M75 (I43).
 - Guard locus h0 = 0: AXh0 (M27, ran in round 7, stage 10, 65521): no answer in 22 h at 70 GB; M31 H9 (stage 9 on
   h0 = 0, 65521 only): H9i timeout at 5 h 33 min, 68 GB, the (ii-a) parts OOM-killed at 128 GB; M51's h0 = 0 core (41
   equations in 12 unknowns): degree-12 wall at 3 GB; census only (M41); M64's count: functions from stage 7, stage 9
@@ -164,7 +178,8 @@ D_ell = {g0 s0 != 0, g0 (g0 - 4h0 + 4s0) > 0} ([[6394de0d|Scope of (AX) in Theor
   I17). Leads in
   `rounds/R9/IDEAS.md`, tried in round 9 without a route: I1 (X39), I2 (partly), I4 (X38: one plane at stage 11 mod
   p), I5 (nothing lighter than the five functions), I20 (X40), I24 (M67: census, no quadruple zero); set aside: I6.
-  Open, in `rounds/R10/IDEAS.md` (numbers kept): I3 (tangent cone along the symmetric family), I17 (smaller necessary
+  Tried in round 10: I3 (X41, partly: the stage-11 local statement near L), I43 (answered for the constructed
+  points by X41; remainder: M75). Open, in `rounds/R10/IDEAS.md` (numbers kept): I17 (smaller necessary
   subsystems), I18 (the bigrading as elimination weights), I23 (h0 = 0 through its stage-7/8 functions), I25 (X38's
   route at stage 10 or with a second exporter on the conic), I26 (the prescribed contact derivative), I27 (closure at
   singular fibres), I28 (collinearity on H), I29 (certified real exclusion on boxes of D_ell), I39, I40 (M70: ET0,

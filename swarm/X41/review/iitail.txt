@@ -1,0 +1,8 @@
+# swarm/X41/review/iitail.py 11 65521 0 1 5 17 1234 40000; iitail.py 11 65519 0 3 777 (referee of X41, 2026-11-23; taskset -c 15, 1.5 GB)
+L=11 p=65521 (h0,g0)=(0,1) columns without s0, ni8: 20 cols, 87 eqs: [1]
+L=11 p=65521 (h0,g0)=(0,5) columns without s0, ni8: 20 cols, 87 eqs: [1]
+L=11 p=65521 (h0,g0)=(0,17) columns without s0, ni8: 20 cols, 87 eqs: [1]
+L=11 p=65521 (h0,g0)=(0,1234) columns without s0, ni8: 20 cols, 87 eqs: [1]
+L=11 p=65521 (h0,g0)=(0,40000) columns without s0, ni8: 20 cols, 87 eqs: [1]
+L=11 p=65519 (h0,g0)=(0,3) columns without s0, ni8: 20 cols, 87 eqs: [1]
+L=11 p=65519 (h0,g0)=(0,777) columns without s0, ni8: 20 cols, 87 eqs: [1]

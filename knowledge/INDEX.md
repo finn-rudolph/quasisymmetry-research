@@ -1,4 +1,4 @@
-Last updated 2026-11-23 01:13 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-23 01:36 by the referee of X41 (Claude Opus 5.5)
 
 # Knowledge base: index (read by every agent at start)
 
@@ -23,7 +23,7 @@ Entry format in the topic files (omit "Reopen if" when it does not apply):
     - Reopen if: <what would make the approach worth trying again>
 
 Rules: rewrite, do not append (no "Update" bullets; history is in git); change the index line with the entry; a new
-entry only when none fits (next free K75); superseded entries are deleted, with a row in `review_log.md` (reason, what
+entry only when none fits (next free K76); superseded entries are deleted, with a row in `review_log.md` (reason, what
 superseded them, the commit that still holds the text); every index line states its scope. Tags: [AX] (AX)-family incl.
 (AX0), (AX_p); [Q5] general case; [sym]; [W] closed lines; [constr]; [real]; [pressure]; [GB] Gröbner/F4; [msolve];
 [cert] over Q; [num]; [census]; [engine] second engines; [cluster]; [tool]; [brief]; [review]; [git].
@@ -227,6 +227,10 @@ superseded them, the commit that still holds the text); every index line states 
   lattice and Smith torsion, not output saturation (X40; stage 9, frozen (h, g, s), five fibres and one arc mod p).
 - K73 [GB] A curve's degree without F4: Newton branch mod p at a smooth point (t^8192 in seconds) and the rank of the
   monomials of degree <= D on it (D <= 125 in 3 GB), with a planted-curve control; a lower bound (M70, E_T >= 126).
+- K75 [GB][cert] Two parameters through a small finite fibre (X41, rank 9): guarded eliminations to a finite free
+  algebra, then determinant-pencil norms, finite/proper models over Z_(p) (empty closed fibre; closed length bounds the
+  generic count), Galois transport of a minor from one p-adic root: finiteness and an exact count 1612 on 4 cores where
+  a line had died at 3 GB; nonzero-offset cases only bounded; not for the 536-sheet cover of (i).
 
 ## Process (`process.md`)
 

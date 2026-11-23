@@ -1,4 +1,4 @@
-Last updated 2026-11-22 16:16 by the batch referee of M68, M69, M73 (Claude Opus 5.5)
+Last updated 2026-11-23 01:55 by the referee of X41 (Claude Opus 5.5)
 
 # Knowledge reviews
 
@@ -390,3 +390,13 @@ By the batch referee of the prior-art checks M68, M69, M73 (`swarm/M68/REVIEW.md
 | attempts.md | A | (AXG'_10) statement paragraph: the odd weight and Prop. Z point to the new implication facts a9af98f1, 313adedb and their hypotheses 58ff8e19, af717400 | task B of the batch (M66 REVIEW verdicts 12, 13 made implication facts) |
 | K73 | T | rewritten (Scope, Evidence) | a branch carries no information about another function beyond its value at the start point (M73 REVIEW verdict 4) |
 | attempts.md | A | (AX)(i): M68, M69, M73 lines; "Not tried" (other planes closed, F_p(h0) walled) and the open leads (U8, U13 explained, I41 answered; U18, U19 open) rewritten | M68, M69, M73 refereed |
+
+## Review of X41 (23 Nov)
+
+By the referee of X41 (`swarm/X41/REVIEW.md`, Knowledge changes). One row per entry touched. Proposed process text on
+lane length, cluster requests and internal audits is in the REVIEW for the orchestrator's K74 (not edited here).
+
+| Entry | File | Action | Reason |
+|---|---|---|---|
+| K75 | T | new (index line; next free K76) | a method that worked where K63/K67 had no route for a two-parameter projection: reduction to a rank-9 free algebra, norms, finite/proper models, Galois transport (X41 REVIEW verdicts 3-9); no entry fitted (K67 is certificate-based) |
+| attempts.md | A | (AX)(i): X41 line; open-leads paragraph (I3 tried, I43 answered in part) | X41 refereed |

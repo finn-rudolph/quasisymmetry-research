@@ -1,0 +1,10 @@
+swarm/X41/runs/reduced_L11.json.gz 71 guards; irreducible factors: ['g0', 'g0 + 16*h0', 'g0 + 8*h0', 'g0 - 2*h0', 'g0 - 8*h0', 'h0']
+swarm/X41/runs/affine10.json.gz 85 guards; irreducible factors: ['g0', 'g0 + 16*h0', 'g0 + 8*h0', 'g0 - 2*h0', 'g0 - 8*h0', 'h0']
+   affine pivot a4v stage 8 T[3,1,0] h0*(g0 + 8*h0)/15
+   affine pivot a5v stage 9 T[2,1,2] 5*g0*h0**3*(g0 + 8*h0)**2/6112
+   affine pivot a6v stage 10 T[3,1,2] 15*g0**2*h0**5*(g0 + 8*h0)**3/391168
+swarm/X41/runs/affine11.json.gz 92 guards; irreducible factors: ['g0', 'g0 + 16*h0', 'g0 + 8*h0', 'g0 - 2*h0', 'g0 - 8*h0', 'h0']
+   affine pivot a4v stage 8 T[3,1,0] h0*(g0 + 8*h0)/15
+   affine pivot a5v stage 9 T[2,1,2] 5*g0*h0**3*(g0 + 8*h0)**2/6112
+   affine pivot a6v stage 10 T[3,1,2] 15*g0**2*h0**5*(g0 + 8*h0)**3/391168
+   affine pivot a7v stage 11 D[2,2,3] 21*g0**3*h0**7*(g0 + 8*h0)**4/12517376

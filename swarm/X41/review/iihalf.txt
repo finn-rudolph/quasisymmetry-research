@@ -1,0 +1,4 @@
+# swarm/X41/review/iihalf.py 9 65521 <scratch> (referee of X41, 2026-11-23; taskset -c 12, ulimit -v 2.5 GB)
+Lmax=9 p=65521 rows 12 unknowns ['h0', 'g0', 'a2v', 'a3v', 'a4v', 'a5v', 'u1', 'u2', 'u3', 'w'] guard True: 1029.8s, maxrss 2339312 kB: NO ANSWER killed by signal 11 (SIGSEGV)
+
+[exited with code 0]

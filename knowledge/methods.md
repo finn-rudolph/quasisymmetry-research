@@ -1,4 +1,4 @@
-Last updated 2026-11-22 16:16 by the batch referee of M68, M69, M73 (Claude Opus 5.5)
+Last updated 2026-11-23 01:36 by the referee of X41 (Claude Opus 5.5)
 
 # Knowledge base: methods and tools
 
@@ -498,6 +498,30 @@ header. msolve usage: `rules/LANE.md`; cluster operations: `rules/CLUSTER.md`; l
   `swarm/X38/REVIEW.md` (verdicts 4-11), `swarm/X38/cluster/README.md`;
   added 2026-11-19 by the referee of M57; rewritten 2026-11-20 by the round-8 knowledge review and 2026-11-21 by the
   referee of X38
+
+### K75. Two-parameter projections through a small finite fibre: norms, lengths, proper models, Galois transport
+- Lesson: when guarded linear eliminations (pivots free of the fibre unknowns) and a weighted sign quotient reduce the
+  fibre over the parameter plane to a finite free algebra of small rank, the projection is decided without a plane
+  Gröbner basis: (1) the coefficients of det(M_1 + lambda M_2) for the multiplication matrices of the residual rows
+  vanish iff some sheet (nonreduced fibres included) is a common zero; (2) a finite model over a local ring Z_(p) or
+  Z[r, z]_(p, r - r0, z - z0) whose closed fibre is empty excludes generic points (the image of a proper map is
+  closed), and closed length >= generic length turns "known points + boundary jets = closed length" into an exact
+  count with reducedness; (3) a minor that is nonzero at one p-adic root of an irreducible parameter polynomial is
+  nonzero on the whole Galois orbit; (4) nonzero offsets from the generic formulas go into a case split whose cases
+  each give a finite implicit container (resultants, K65 degree-preserving pencils). Pitfall: an equation divided on a
+  chart and then specialised at the chart's guard can carry a hidden factor modulo the other equations
+  (X41: H_old = (h^2/960) H_new mod (F, G) made h0 = 0 look like a component); recompute guard loci from the original
+  rows.
+- Scope: X41, the normalized first-order resonances of (AX) along the symmetric jets (rank 9 over the (h0, g0)-plane):
+  finiteness of the stage-11 projection Gamma11, the exact count 1612 of its constructed part with an irreducible RUR
+  of degree 806, generic stage-10 completeness, all on 4 cores in about 7 h, where a direct elimination on one line had
+  died at 3 GB. The nonzero-offset cases were bounded, not located (their point location died at 64 GB on the
+  cluster). Not tried on (AX)(i) itself, whose fibre is the 536-sheeted stage-9 cover with S_536 monodromy (K63).
+- Evidence: accepted in outline ([[a43ac028|Normalized Gamma11 is finite (X41)]], [[3806c377|Constructed Gamma11: 1612
+  pairs in one Galois orbit (X41)]], [[90646929|Generic normalized stage-10 resonances: nine reduced points (X41)]]).
+  Source: `swarm/X41/gamma11_finite.md`, `constructed_norm_completeness.md`, `stage10_generic_completeness.md`,
+  `rational_rur.md`, `swarm/X41/REVIEW.md` (verdicts 3-9); added 2026-11-23 01:36 by the referee of X41
+- Reopen if: n/a
 
 ## Local analysis at infinity, escaping solutions
 
