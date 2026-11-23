@@ -1,4 +1,4 @@
-# Last updated 2026-11-23 11:52 by M80 (Claude Opus 5.5)
+# Last updated 2026-11-23 12:04 by M80 (Claude Opus 5.5)
 # 11:18: integrality is now certified globally (tropint.py, infpar.py); the per-phi checks are reported only.
 """Locate Theorem B's finite set F (swarm/M76/theorem.md Sec. 5) modulo a prime l, COMPLETELY for the points that F's
 points can reduce to, and check the rank of the A2-Macaulay matrix A_2 there.
@@ -155,6 +155,59 @@ if MINOR_OPT:
     assert len(Rsel) == RHO and len(Csel) == RHO
     MINOR = ({i: n for n, i in enumerate(Rsel)}, {j: n for n, j in enumerate(Csel)})
 
+def rank_big(e, h, Fq, KE):
+    """(with --minor, for large residue fields) the rank of A_2 at the orbit over the field F_(l^KE) itself:
+    rbar = a root of e there, zbar = a root of h (coefficients mapped by gen -> rbar), Gaussian elimination with
+    fq_default arithmetic, first on the RHO x RHO minor, then (if singular) on the whole matrix."""
+    Fb = fq_default_ctx(L, KE, 'w', fq_type='FQ_NMOD'); Pb = fq_default_poly_ctx(Fb)
+    rb = Pb([Fb(int(c)) for c in e.coeffs()]).roots()[0][0]
+    def emb(c):  # element of F_q -> F_(l^KE)
+        v = Fb(0); pw = Fb(1)
+        for t in c.to_list(): v = v + Fb(int(t)) * pw; pw = pw * rb
+        return v
+    zb = Pb([emb(c) for c in h.coeffs()]).roots()[0][0]
+    rp = [Fb(1)]; zpw = [Fb(1)]
+    def val(poly):
+        v = Fb(0)
+        for (i, j), c in poly.items():
+            while i >= len(rp): rp.append(rp[-1] * rb)
+            while j >= len(zpw): zpw.append(zpw[-1] * zb)
+            v = v + Fb(c) * rp[i] * zpw[j]
+        return v
+    def grank(rows, ncol):
+        rows = [r for r in rows if r]; rk = 0
+        for c in range(ncol):
+            piv = next((i for i in range(rk, len(rows)) if c in rows[i]), None)
+            if piv is None: continue
+            rows[rk], rows[piv] = rows[piv], rows[rk]
+            pr = rows[rk]; inv = pr[c].inverse()
+            for i in range(rk + 1, len(rows)):
+                if c in rows[i]:
+                    f = rows[i][c] * inv; ri = rows[i]
+                    for k2, v in pr.items():
+                        nv = ri.get(k2, Fb(0)) - f * v
+                        if nv.is_zero(): ri.pop(k2, None)
+                        else: ri[k2] = nv
+            rk += 1
+        return rk
+    def build(RS=None, CS=None):
+        rows = {}
+        for kA in range(KM + 1):
+            for bi, b in enumerate(BASE):
+                i = kA * len(BASE) + bi
+                if RS is not None and i not in RS: continue
+                row = {}
+                for (ea, c), poly in b.items():
+                    j = (ea + kA) * len(order) + c
+                    if CS is not None and j not in CS: continue
+                    x = val(poly)
+                    if not x.is_zero(): row[CS[j] if CS is not None else j] = x
+                rows[i] = row
+        return list(rows.values())
+    RS, CS = MINOR
+    if grank(build(RS, CS), RHO) == RHO: return RHO, KE
+    return grank(build(), NCOL), KE
+
 def rank_at(e, h, Fq, PF):
     """F_l-rank of the regular representation of A_2 at the point(s) r = root of e, z = root of h (over F_q).
     With --minor: first the RHO x RHO minor (rows/columns MINOR); if it has full rank over E, rank A_2 >= RHO there
@@ -190,6 +243,7 @@ def rank_at(e, h, Fq, PF):
             for a in range(k):
                 cols.append(coords(y * rpow(a) if a else y))
         return cols
+    if MINOR is not None and KE > 12: return rank_big(e, h, Fq, KE)
     if MINOR is not None:
         RS, CS = MINOR
         M = nmod_mat(RHO * KE, RHO * KE, L)

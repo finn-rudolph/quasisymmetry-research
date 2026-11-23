@@ -1,4 +1,4 @@
-Last updated 2026-11-23 11:52 by M80 (Claude Opus 5.5)
+Last updated 2026-11-23 12:04 by M80 (Claude Opus 5.5)
 
 # M80 result: every point of the finite set F of M76's Theorem B passes; the v_s0 = 0 half of J11 is injective on all of X41's chart (exact, not refereed)
 
@@ -66,8 +66,10 @@ large pairs minutes each, ~10^3 pairs would be needed.
 - No independent engine (other author) for the decisive step: all checks of Sec. 1 are internal.
 - Cross-check on the referee's three orders: the first run stopped at the 4 GB limit (FLINT could not allocate 2.3 GB
   for the regular representation of A_2 at an orbit with [E : F_l] = 42+: with three orders F_ref has many large
-  orbits, all of rank 96 up to that point). Rerun with `--minor` (a fixed 96 x 96 minor first, (96 [E:F_l])^2
-  entries); state in `NOTES.md`.
+  orbits, all of rank 96 up to that point). Rerun with `--minor`: a fixed 96 x 96 minor (nonzero at a random point)
+  is tested first; for [E : F_l] > 12 the rank is computed over F_(l^[E:F_l]) itself (roots of e and h there,
+  fq_default Gaussian elimination; checked against the regular representation at [E:F_l] = 14, 15 and against
+  nmod_mat at the low-rank points). State in `NOTES.md`.
 - No cluster requests. M76/CHARTELIM (r-only elimination) is no longer needed for 5dcb6653 (a cross-check at most;
   the orchestrator may cancel it). No unfinished runs.
 
