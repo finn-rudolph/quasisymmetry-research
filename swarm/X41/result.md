@@ -237,8 +237,8 @@ No jobs were canceled by this lane. Frozen commands and exact inputs are in
 | sigma10_affine_modular_certificates:30124347,30124348 | SUB, no OUT;16GB48h | Generic function-field basis/membership supports at two primes, possible explicit guard refinement. |
 | sigma11_module_Q:30145239 | SUB, no OUT;16GB48h | Full14-row extra-offset rank module; exact background supports/certificates. |
 | sigma11_T_actual_plane:30145241,30145242,30145243 | Q/two primes SUB, no OUT;64GB25h | Actual full44-row T solutions on the recorded guarded chart, not only necessary core equations. Highest direct point-location relevance. |
-| sigma10_hzero_unit_certificates | REQ only; two16GB12h jobs | Exact source identities for both h0 extra-offset charts; prerequisite to uniform h0 stage10 necessity. |
-| stage10_Qc_full_source | REQ only; two16GB48h jobs | Full Q(r) RS/JL source certificates on Qc320, where a naive properness argument failed. |
+| sigma10_hzero_unit_certificates:30155817(U),30155818(V) | SUB01:01, no OUT; two16GB12h jobs | Exact source identities for both h0 extra-offset charts; prerequisite to uniform h0 stage10 necessity. |
+| stage10_Qc_full_source:30155819(RS),30155820(JL) | SUB01:01, no OUT; two16GB48h jobs | Full Q(r) RS/JL source certificates on Qc320, where a naive properness argument failed. |
 
 Completed useful returns: the regular constructed Q plane30118775 (56 basis
 rows,10752s; huge untracked answer not used as our proof), both regular prime

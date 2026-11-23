@@ -412,3 +412,5 @@ Run the generic stage10 system over Q(h,g) in full degree reverse lexicographic 
 - A degree3offset calculation yields additionallinearconsequences on chartsmeetingE=0 (noEdivision). This narrows possibleextracomponents but doesnotyeteliminateallC/Ezerocharts. Exactdependencyreplay continues; noall-parameternecessityconclusion yet.
 - Testingweightedcoordinatesr=g/h,z=1/h^2,A=a2/h^3,B=a3/h^5 onh!=0. Ifallrows havefixedweightedparity, this gives a signquotient and mayletstage11 use a singlecoefficientparameterr overQ(r), withz amongunknowns; thenK65certificates couldreduceGamma11 to finitelymanyratio lines.
 - Mainlocalheavyjob generic10Q_dp stillactive, approximately30minutes into10500s, about620MiBRSS. It hasnotreachedalocalresourcecap. Othercompletedworkhasbeenlightpolynomialarithmetic/verification, withno competingheavy solver.
+
+- 2026-11-23 01:07: Final sync received ORCH01:01 submissions: h0stage10 U/V30155817/30155818 andQcRS/JL30155819/30155820. result.md table updated fromREQtoSUBwithids andwhatanswersdecide. No additional action orlocalrunneeded.
