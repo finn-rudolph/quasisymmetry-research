@@ -1,0 +1,33 @@
+# M76 2026-11-23 09:29: rootcheck.py chart:<r0> 2 <f> on the common factors of runs/uelim_chartlines.txt
+line chart:1 K=2 f=3*x + 2 (degree 1): A over Q(tau0) is 150 x 261, rank 96 (rank_Q 96); 0.0s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 0.1s
+line chart:1 K=2 f=29*x + 31 (degree 1): A over Q(tau0) is 150 x 261, rank 96 (rank_Q 96); 0.1s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 0.2s
+line chart:1 K=2 f=x + (-17) (degree 1): A over Q(tau0) is 150 x 261, rank 96 (rank_Q 96); 0.0s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 0.1s
+line chart:1 K=2 f=x + (-4) (degree 1): A over Q(tau0) is 150 x 261, rank 96 (rank_Q 96); 0.0s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 0.1s
+line chart:1 K=2 f=22*x + (-97) (degree 1): A over Q(tau0) is 150 x 261, rank 96 (rank_Q 96); 0.1s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 0.2s
+line chart:1 K=2 f=23*x + 16 (degree 1): A over Q(tau0) is 150 x 261, rank 96 (rank_Q 96); 0.1s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 0.2s
+line chart:4 K=2 f=3*x + (-130) (degree 1): A over Q(tau0) is 153 x 261, rank 95 (rank_Q 95); 0.0s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 0.1s
+line chart:4 K=2 f=x + (-184) (degree 1): A over Q(tau0) is 153 x 261, rank 95 (rank_Q 95); 0.0s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 0.1s
+line chart:5 K=2 f=3*x + (-2) (degree 1): A over Q(tau0) is 153 x 261, rank 96 (rank_Q 96); 0.1s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 0.2s
+line chart:5 K=2 f=x + (-316) (degree 1): A over Q(tau0) is 153 x 261, rank 96 (rank_Q 96); 0.1s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 0.2s
+line chart:5 K=2 f=335*x + (-22487) (degree 1): A over Q(tau0) is 153 x 261, rank 96 (rank_Q 96); 0.1s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 0.2s
+line chart:5 K=2 f=x + 11 (degree 1): A over Q(tau0) is 153 x 261, rank 96 (rank_Q 96); 0.1s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 0.2s
+line chart:40 K=2 f=x + (-27616) (degree 1): A over Q(tau0) is 153 x 261, rank 96 (rank_Q 96); 0.1s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 0.2s
+line chart:40 K=2 f=45*x + 81832 (degree 1): A over Q(tau0) is 153 x 261, rank 96 (rank_Q 96); 0.1s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 0.2s
+line chart:-6 K=2 f=61*x + (-1350) (degree 1): A over Q(tau0) is 153 x 261, rank 96 (rank_Q 96); 0.1s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 0.2s
+line chart:-6 K=2 f=x + (-844) (degree 1): A over Q(tau0) is 153 x 261, rank 96 (rank_Q 96); 0.1s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 0.2s

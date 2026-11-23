@@ -1,4 +1,4 @@
-Last updated 2026-11-23 09:26 by M76 (Claude Opus 5.5)
+Last updated 2026-11-23 09:30 by M76 (Claude Opus 5.5)
 
 # M76 notes
 
@@ -50,6 +50,13 @@ every final row e_U; factors common to all four, for every U_m: r - 3, 7r + z - 
 (`runs/chart2_common.txt`). All three decided exactly by the one-parameter method (r = 3: z - 88, 7z - 177 pass;
 z = 24 - 7r: 9 non-unit factors pass; the cylinder: see above). Off them the multipliers have no common factor, so
 the exceptional set F of the chart is finite. Not done: locating F (resultants of factor pairs of degree <= 90).
+- F mod 65521 (`fmeasure.py U1`, `runs/fmeasure_U1_s0-3.txt`, CLAIM): candidate r-polynomial degree 5234, 133
+  F_p-rational roots, 237 F_p-points of F found, Prop. 1 holds at all 237. F is large; exact location impractical.
+- Extra chart lines decided exactly (z parameter, K = 2): r = 1, 4, 5, 40, -6; 16 rational candidate points all
+  pass (`runs/uelim_chartlines.txt`, `runs/rootcheck_chartlines.txt`). Algebraic r-lines (chartalg:) stopped
+  after 10 min on the first (unfinished, not needed).
+- Singular mod p on chart lines r = 5/7, -11/3, 13, 1/9, -29/5: unit ideal (`runs/sing_quot_chartlines.txt`).
+- Seeds 4-7 of chart2_elim running (scratch/chart2_K2_4-5-6-7.log).
 
 ## Footing (done 09:07)
 

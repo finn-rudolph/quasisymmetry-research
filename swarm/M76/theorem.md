@@ -1,4 +1,4 @@
-Last updated 2026-11-23 09:23 by M76 (Claude Opus 5.5)
+Last updated 2026-11-23 09:30 by M76 (Claude Opus 5.5)
 
 # M76: the v_s0 = 0 half of J11 on the five removed lines (exact) and on the chart off finitely many points (exact)
 
@@ -176,3 +176,15 @@ line r = -4 is decided as well (common factor z - 424 passes) and is no longer c
 (3) With r the only parameter (Macaulay rows z^j A2^k row_i, KZ = 6, KA = 3: 1428 rows) every exceptional set
 would be a finite set of r-lines, but one exact elimination did not finish phase 1 in 15 CPU-min / 2.15 GB and
 the Singular quotient mod 65521 gave no answer in 900 s (unfinished runs).
+(4) The size of F (mod 65521, CLAIM-level; `fmeasure.py U1`, `runs/fmeasure_U1_s0-3.txt`): the candidate
+r-polynomial (union over the factors phi of seed 0 of gcd over seeds 1-3 of prod Res_z(phi, psi)) has degree 5234;
+it has 133 F_p-rational roots, over which 237 F_p-points of F (all four multipliers vanish) were found; Prop. 1's
+hypothesis (A2-Macaulay K = 2, mod-p ranks) holds at all 237 (rank 96, twice 95). So F is large but, where visible,
+consists of artefacts of the pivot orders; locating it exactly through resultants is not practical (factor degrees
+up to (deg_r, deg_z) = (93, 50)).
+(5) Further chart lines decided exactly by the line method (z the parameter, K = 2, seeds 0-3; `runs/uelim_chartlines.txt`,
+`runs/rootcheck_chartlines.txt`): r = 1, 4, 5, 40 (r-coordinates of F_p-points of F) and r = -6 (M75's e50 test
+line); 16 candidate points, all rational, all pass (rank 96, twice 95). Together with r = 3 and r = -4 these lines
+contain no point of F.
+(6) Second engine on chart slices (CLAIM, mod 65521, `runs/sing_quot_chartlines.txt`): on r = 5/7, -11/3, 13, 1/9,
+-29/5 the Singular quotient(Mac_2, gen(U_m)) over F_p[z] is the unit ideal for every m.

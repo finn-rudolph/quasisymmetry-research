@@ -4,7 +4,7 @@ sets of chart2_elim.py seeds 0-3 minus the three common factors, for each phi in
 G_phi(r) = gcd over s = 1..3 of prod_{psi in C_s'} Res_z(phi, psi) (mod P; a seed sharing phi gives no constraint);
 E(r) = prod_phi G_phi (squarefree, units removed) contains the r-coordinates of F (mod P). At its F_p-roots r0: the
 z0 with all c_s'(r0, z0) = 0 and Prop. 1's hypothesis at (r0, z0) for every A2 (Macaulay K = 2 in A2, mod-P ranks).
-usage: fmeasure.py target [timecap_s=900]"""
+usage: fmeasure.py target [timecap_s=900] [json files (default: seeds 0-3)]"""
 import sys, json, time
 sys.path.insert(0, 'swarm/M75'); sys.path.insert(0, 'swarm/M76')
 from flint import nmod_mpoly_ctx, fmpz_mpoly_ctx, Ordering, nmod_poly, nmod_mat
@@ -12,9 +12,10 @@ import m76lib
 P = 65521
 TG = sys.argv[1]; CAP = float(sys.argv[2]) if len(sys.argv) > 2 else 900
 COMMON = {'r - 3', '7*r + z - 24', '18*r^2 - 30*r - z + 16'}
-runs = json.load(open('swarm/M76/scratch/chart2_K2_0.json'))['runs'] + json.load(open('swarm/M76/scratch/chart2_K2_1-2-3.json'))['runs']
+FILES = sys.argv[3:] or ['swarm/M76/scratch/chart2_K2_0.json', 'swarm/M76/scratch/chart2_K2_1-2-3.json']
+runs = [r for fn in FILES for r in json.load(open(fn))['runs']]
 S = [set(r['factors']) - COMMON for r in sorted((r for r in runs if r['target'] == TG), key=lambda r: r['seed'])]
-assert len(S) == 4
+print('%s: %d eliminations from %s' % (TG, len(S), FILES), flush=True)
 Z = fmpz_mpoly_ctx.get(['r', 'z'], ordering=Ordering.lex)
 Cp = nmod_mpoly_ctx.get(['z', 'r'], modulus=P, ordering=Ordering.lex)
 def modp(s):
