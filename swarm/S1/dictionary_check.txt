@@ -1,0 +1,18 @@
+(1) Laplacian of chi up to degree 0 (exact to the order kept): 0
+    B(0) = [0, 1, 0]
+    grad F(0) = [2, 0, 0]
+    r'(0) = [0, 1, 0]  r''(0) = [1, 0, 0]  curvature = 1
+(2) torsion of the field line through 0: (g - 2*h)/2   ; tau - (g/2 - h) = 0
+    Frenet frame at 0: t = [0, 1, 0]  n = [1, 0, 0]  b = t x n = [0, 0, -1]
+    Hess_perp chi(0) (x,z) = [[0, -h], [-h, 0]]
+    strain check: s = -S_xz ? True
+(3) Hess_perp psi = diag( -g/2 + 2*h - 2*s , -g/2 )  expected (2h - 2s - g/2, -g/2): True True
+(4) M_B = [[0, g/2], [-g/2 + 2*h, 0]]
+    M_u = [[0, 0], [2*s, 0]]
+    D = M_u - M_B = [[0, -g/2], [g/2 - 2*h + 2*s, 0]]  ; Q D + D^T Q = [[0, 0], [0, 0]]
+    det D - g v/4 = 0
+    with g = 2 mu A, v = 2 mu / A:  s = -A*mu/2 + h + mu/(2*A)  ; tau = A*mu - h
+(5) tau_LS = +1 * tau_ours: sigma'_l + 2 A s = 4*A*(-A*mu + h)
+(5) tau_LS = -1 * tau_ours: sigma'_l + 2 A s = 0
+    on s = 0: h = mu*(A - 1)*(A + 1)/(2*A) , tau = mu*(A**2 + 1)/(2*A) , tau^2 - h^2 - mu^2 = 0
+    on s = 0: g (g - 4h) - 4 (tau^2 - h^2) = 0
