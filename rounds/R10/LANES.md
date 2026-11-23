@@ -43,7 +43,7 @@ As in `rounds/R9/LANES.md` D; current list: `swarm/sw facts render --index --ope
 
 ## Lanes
 
-Next free IDs: M76 (Claude), X42 (Codex).
+Next free IDs: M79 (Claude), X42 (Codex); M76-M78 prior-art checks running.
 
 | ID | Question | Model, cores | Started | State |
 |---|---|---|---|---|

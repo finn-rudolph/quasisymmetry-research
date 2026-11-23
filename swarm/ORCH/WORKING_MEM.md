@@ -1,4 +1,4 @@
-Last updated 2026-11-23 05:27 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-23 07:26 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -34,15 +34,14 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
   Gamma11 points (I47) after X41/sigma11_plane_dp answers. X41's jobs still at SUB: `JOBS.md`; outcomes need the
   cluster-result check. Copy outputs with `ssh engaging 'cd .../swarm/X41/runs && tar cf - <files>' | tar xf - -C
   rounds/R10/cluster_out/X41_<request>/` (scp does not expand braces), scan for user names, commit.
-- **For the user (morning):** X41 committed 615 MB in 3280 files (30% of the tracked bytes; K76): shrinking needs a
-  history rewrite (the user's decision); rule proposals from K76 (artifact budget, full local run before a cluster
-  request, lane audits called internal) for LANE.md: the user's go.
+- X41's 615 MB in git: the user (11-23) does not want to deal with it now. Rules from K76 approved and in (c9262a4).
 - **M75** ended at its checkpoint 03:46; refereed (`swarm/M75/REVIEW.md`, committed): Prop. 2 ACCEPTED (f835a25f),
   stage 9 alone fails (a2ecf21b, CLAIM); K77, K78; IDEAS I49-I52. M75/LEAVES: all 20 UNIT (05:10; the whole chart in
   3-4 min at both primes). Cluster-result check done and committed (ce9107b): 5dcb6653 CLAIM for every (h0, g0), g0 != 0
-  (two primes); new b1f6d4ba (J10's half, partial); X41 Verdict 4 ACCEPTED, 812095de ACCEPTED. Referee's next lanes (not launched; ask
-  the user): an Opus lane "finish the v_s0 = 0 half exactly" (five lines I50, curve d = 0 I49); I48 (Opus
-  pipeline); I52 (Fable/Astra, low). All concern the edge s0 = 0 only.
+  (two primes); new b1f6d4ba (J10's half, partial); X41 Verdict 4 ACCEPTED, 812095de ACCEPTED. The user (07:20): prior-art checks for all three
+  follow-ups, running since 07:22 (Opus xhigh): M76 the half exactly (I49, I50; cores 4-7), M77 I48 (cores 8-11),
+  M78 I52 (Fable lane, cores 12-15). Review each PRIOR_ART.md/MISSION.md; launch where it makes sense (I decide; ask
+  when unsure); at most 4 lanes.
 - **Lane policy (the user, 11-23):** time budget per lane (Codex default 150 min via `CODEX_BUDGET_MIN`; Claude lanes:
   post the checkpoint request myself), checkpoint review, then I decide continue / fresh lane / end (ask the user when
   unsure); `rules/ORCH.md` "A lane's life", `rules/LANE.md` items 4, 7, K74.
@@ -73,7 +72,7 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
   no second-plane campaign; I25(c) closed; I41 dropped; rule edits (26fa508); the patience rule for lanes (5523f11;
   K74); Q2 kept as stated.
 - Housekeeping noted: `rounds/R10/IDEAS.md` I3 says "being tried by X41"; K67 could name X38's h-degree wall (optional).
-- Next free IDs: M75, X42 (`swarm/ORCH/codex_lane.sh` accepts X1..X50).
+- Next free IDs: M79, X42 (`swarm/ORCH/codex_lane.sh` accepts X1..X50).
 - Cancelling or otherwise destroying cluster jobs: only on the user's explicit go.
 
 ## Large files outside git
