@@ -43,7 +43,7 @@ As in `rounds/R9/LANES.md` D; current list: `swarm/sw facts render --index --ope
 
 ## Lanes
 
-Next free IDs: M85 (Claude), X42 (Codex), S2. Prior-art checks running: M82 ((ii-a) stage-11 certificate gate), M83 ((ii-a) mod-p UNIT to a proof). Strategy assessment: `STRATEGY_i.md`. M77: check done, lane waits for M77/Q2PLANE; M78: check, no lane.
+Next free IDs: M85 (Claude), X42 (Codex), S2. M82's check done (stage-11 certificate degree ~1500: not launched; `swarm/M82/PRIOR_ART.md`); M83's check running ((ii-a) mod-p UNIT to a proof). Strategy assessment: `STRATEGY_i.md`. M77: check done, lane waits for M77/Q2PLANE; M78: check, no lane.
 
 | ID | Question | Model, cores | Started | State |
 |---|---|---|---|---|

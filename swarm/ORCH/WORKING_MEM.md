@@ -1,4 +1,4 @@
-Last updated 2026-11-23 18:02 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-23 18:20 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -85,7 +85,12 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
   Algorithms assessment done (rounds/R10/algorithms/README.md, committed): no own msolve; the user (17:55) chose all
   four infra steps -> **M84** LAUNCHED 18:00 (Opus max, cores 16-19, budget 21:00; own cluster jobs M84-*, may install
   Groebner.jl; also scopes a msolve fork, the user's idea). M77/Q2PLANE resubmissions died on node4802/4803 in 1 s;
-  resubmitted 30253034/35 excluding them. The user declined for now: the edges-of-Z lane, moving P31 to mit_normal.
+  resubmitted 30253034/35 excluding them.
+  M82 check done (committed): stage-11 certificate degree ~1500 (ratio 0.57-0.67), ~3e4 core-h: do not launch now;
+  launch phase 1 only if M83's route is blocked and the user wants exactness, or a weighting <= ~1200 appears.
+  `swarm/sw run` now caps RESIDENT memory by a cgroup (systemd user scope; M82: ulimit -v killed FLINT builds at
+  0.8-1.3 GB RSS). To do: have the next referee record this tool pitfall in knowledge/ (and check whether K63's
+  'no plane fits in 3 GB' and M72's 'stage-11 core over Q does not fit' were ulimit artefacts). The user declined for now: the edges-of-Z lane, moving P31 to mit_normal.
 - **Idea panel on (i)** (`rounds/R10/panel/`): dossier (64f252e); answers of Astra (073a490: certified real atlas of
   E_T with obstruction zeros; elliptic Positivstellensatz) and Opus (9a8dc75: one plane section of E_T, lifted along h
   by Newton, decides every plane mod p; certified real arcs of E_T; (R) one stage up as an identity). **Fable**: answer PARTIAL,
