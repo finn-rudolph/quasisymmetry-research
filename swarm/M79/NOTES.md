@@ -1,10 +1,11 @@
-Last updated 2026-11-23 11:10 by M79 (Claude Opus 5.5)
+Last updated 2026-11-23 11:24 by M79 (Claude Opus 5.5)
 
 # M79 NOTES
 
-Status (10:31): bfsC running (from 10:18, 90 min, 3 workers; |K| = 864 at 11.5 min); bfsD from 10:29 (48 min, 1
-worker, seed 5, same design as C). Cluster ORBIT queued (30203976-79). Plan: 11:20 cross-run probe (probe.py --other:
-starts from B's points, landings counted in C's points), 11:50 final merge with --verify (lower bound), result.md.
+Status (11:20): cluster ORBIT interim copy (orchestrator, 11:15-11:17) in scratch/cl/bfs_s11..s14: |K| = 26256,
+25368, 99662, 10253 (s13 at 61.6 min; s11, s14 preempted and resumed). Saturation fits (satfit.py, satfit_1115.txt):
+s13 D_h ~ 2.2e5; s11 1.1e5, s12 1.2e5, s14 1.35e5 (shorter K ranges). Merge of everything running (merge_1117.txt).
+Local C until 11:48, E until 11:44. Next copy at about 11:55: final merge, result.md, stop by 12:20.
 
 ## Setup
 
@@ -104,6 +105,16 @@ starts from B's points, landings counted in C's points), 11:50 final merge with 
   M: 3603): stay 58, fail 4, moved 178: 5 back in M (D_h ~ 3.7e4, 95 % 1.6e4 .. 1.2e5), 4 in O: cross-run D_h ~ 1.6e5
   (exact Poisson 95 % 6.3e4 .. 5.9e5).
 - Run E from 11:10 (34 min, 1 worker, seed 6, as C) for the final pooled overlaps.
+- Cluster ORBIT interim (11:15): s13 (|p - 1| in [0.5, 6]) grows about 1500 points per minute on 62 workers, 1.74 s
+  per task; the share of moved landings that hit known points rises 0.13 -> 0.52 as K goes 2k -> 99k. satfit.py fits
+  f = b + c K (b: structural returns; the rest uniform): s13 b = 0.128, D_h = (1 - b)/c ~ 2.19e5 (2 se: 2.09e5 ..
+  2.31e5; model error larger); s11 1.06e5, s12 1.23e5, s14 1.35e5 (K up to 26k only).
+- MERGE 11:17 (merge_1117.txt; local t1, B, C, D, E, probes, prior + cluster s11-s14 interim): union 133886
+  distinct points (from 337754 with duplicates and conjugates), closed under conjugation, 802 real; random sample of
+  1500 re-verified: all pass, largest residual 2.0e-16; smallest pairwise scaled distance 2.87e-3; smallest |g|
+  3.1e-4, |s| 1.7e-6 (22 points with |s| < 1e-4, 24 with |g| < 1e-3, 205 with max |X| > 1e6). D_h >= 133886
+  (numerical). Pooled Lincoln-Petersen over all pairs: sum |A||B| = 8.55e9, 41033 shared: D_h ~ 2.08e5 (Poisson
+  95 % 2.06e5 .. 2.10e5; bias downward: locality, unequal catchability); pairwise 1.6e5 .. 4.0e5.
 - HC.jl second engine: DEAD locally. Loading HomotopyContinuation takes 0.48 GB and reading the 130727 terms 0.58
   GB, but ModelKit's symbolic construction of the 41 base polynomials (poly_from_exponents_coefficients, SymEngine)
   passed 2.5 GB within 10 s (watchdog kill; scratch/hc_test2.log, hc_watch.log); the first attempt (full kernel form)

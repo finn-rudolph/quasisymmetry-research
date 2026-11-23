@@ -6,7 +6,7 @@ union under complex conjugation (h = 1 is real, so conj of a fibre point is a fi
 |K_a & K_b| and the Lincoln-Petersen estimate |K_a| |K_b| / |K_a & K_b| (heuristic: assumes the two sets are
 independent uniform samples of the fibre; runs started at the same point and grown by local loops overlap more than
 that, so the estimate is biased low).  Writes the union to OUT.npy if given.
-usage: merge.py RUNDIR|POINTS.npy|prior.json [...] [--out OUT.npy] [--verify] [--conj]
+usage: merge.py RUNDIR|POINTS.npy|prior.json [...] [--out OUT.npy] [--verify | --verify-sample=N] [--conj]
 """
 import sys, os, json
 import numpy as np
@@ -19,7 +19,11 @@ def main():
         k = args.index('--out'); out = args[k + 1]; args = args[:k] + args[k + 2:]
     verify = '--verify' in args
     addconj = '--conj' in args
-    args = [a for a in args if a not in ('--verify', '--conj')]
+    vsample = None
+    for a in args:
+        if a.startswith('--verify-sample='):
+            vsample = int(a.split('=')[1]); verify = True
+    args = [a for a in args if a not in ('--verify', '--conj') and not a.startswith('--verify-sample=')]
     sets = []
     for d in args:
         if not os.path.isdir(d):
@@ -58,13 +62,14 @@ def main():
     order = np.argsort(key, kind='stable')
     label = -np.ones(len(allX), dtype=np.int64)
     reps = []
+    korder = key[order]
     for idx in order:
         if label[idx] >= 0:
             continue
         lab = len(reps); reps.append(idx); label[idx] = lab
         # candidates: same or neighbouring key
-        lo = np.searchsorted(key[order], key[idx] - 2e-4, side='left')
-        hi = np.searchsorted(key[order], key[idx] + 2e-4, side='right')
+        lo = np.searchsorted(korder, key[idx] - 2e-4, side='left')
+        hi = np.searchsorted(korder, key[idx] + 2e-4, side='right')
         cand = order[lo:hi]
         cand = cand[label[cand] < 0]
         if len(cand):
@@ -76,46 +81,70 @@ def main():
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         import bfs
         bfs.init(os.environ.get('M79_TMP', 'swarm/M79/scratch/tmp'))
-        good = np.zeros(len(U), dtype=bool); worst = 0.0
-        for k, X in enumerate(U):
+        if vsample is not None and vsample < len(U):
+            idx = np.random.default_rng(0).choice(len(U), vsample, replace=False)
+        else:
+            idx = np.arange(len(U))
+        good = np.ones(len(U), dtype=bool); worst = 0.0; nbad = 0
+        for k in idx:
+            X = U[k]
             ok, Yp, info = bfs.verify(np.concatenate([X, [1.0 + 0j]]))
             good[k] = ok and np.max(np.abs(Yp[:11] - X) / np.maximum(np.abs(X), 1.0)) < 1e-6
+            nbad += not good[k]
             worst = max(worst, info['res'])
         print('re-verified at h = 1 (Newton, residual <= 1e-14 relative to the term scale, scaled cond < 1e13, '
-              'polished point within 1e-6 of the stored one): %d of %d pass; largest residual %.1e' % (
-                  good.sum(), len(U), worst))
-        U = U[good]
-    # distinctness margin: the smallest pairwise scaled distance in the union (identification threshold 1e-6)
+              'polished point within 1e-6 of the stored one): %d of %d %s pass; largest residual %.1e' % (
+                  len(idx) - nbad, len(idx), 'sampled points' if len(idx) < len(U) else 'points', worst))
+        if len(idx) == len(U):
+            U = U[good]
+    # distinctness margin: the smallest scaled distance among pairs closer than 1e-3 (identification threshold 1e-6);
+    # pairs are found by sorting on Re g with a window 1e-3 max(1, |g|)
     dmin = np.inf
-    for a in range(0, len(U), 256):
-        B = U[a:a + 256]
-        D = np.max(np.abs(B[:, None, :] - U[None, :, :]) / np.maximum(np.abs(B), 1.0)[:, None, :], axis=2)
-        for r in range(len(B)):
-            D[r, a + r] = np.inf
-        dmin = min(dmin, D.min())
-    print('union after checks: %d points; smallest pairwise scaled distance %.2e' % (len(U), dmin))
+    kg = U[:, 9].real
+    o = np.argsort(kg); ks = kg[o]
+    for r, i in enumerate(o):
+        w = 1e-3 * max(1.0, abs(U[i, 9]))
+        hi = np.searchsorted(ks, ks[r] + w, side='right')
+        if hi > r + 1:
+            cand = o[r + 1:hi]
+            d = np.max(np.abs(U[cand] - U[i][None, :]) / np.maximum(np.abs(U[i]), 1.0)[None, :], axis=1)
+            dmin = min(dmin, d.min())
+    print('union after checks: %d points; smallest pairwise scaled distance %s' % (
+        len(U), '%.2e' % dmin if np.isfinite(dmin) else '> 1e-3 (no pair within the window)'))
     print('smallest |g| %.2e, smallest |s| %.2e (E_T needs g s != 0); largest |X_i| %.2e' % (
         np.abs(U[:, 9]).min(), np.abs(U[:, 10]).min(), np.abs(U).max()))
     # conjugation closure of the union
     Uc = np.conj(U)
     key_u = np.round(U[:, 9].real, 4)
     o = np.argsort(key_u)
+    kuo = key_u[o]
     missing = 0
     for x in Uc:
-        lo = np.searchsorted(key_u[o], round(x[9].real, 4) - 2e-4, side='left')
-        hi = np.searchsorted(key_u[o], round(x[9].real, 4) + 2e-4, side='right')
+        lo = np.searchsorted(kuo, round(x[9].real, 4) - 2e-4, side='left')
+        hi = np.searchsorted(kuo, round(x[9].real, 4) + 2e-4, side='right')
         cand = o[lo:hi]
         if not len(cand) or np.min(np.max(np.abs(U[cand] - x[None, :]) / np.maximum(np.abs(x), 1.0)[None, :], axis=1)) >= 1e-6:
             missing += 1
     nreal = int(np.sum(np.max(np.abs(U.imag) / np.maximum(np.abs(U), 1.0), axis=1) < 1e-8))
     print('union closed under conjugation: %s (%d conjugates missing); real points: %d' % (missing == 0, missing, nreal))
+    # the start's label (shared by every run; removed from sizes and overlaps)
+    start = np.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'scratch', 'tmp', 'start_ET1.npy'))
+    ds = np.max(np.abs(allX - start[None, :]) / np.maximum(np.abs(start), 1.0)[None, :], axis=1)
+    slab = set(label[ds < 1e-6])
+    labsets = [set(label[owner == a]) - slab for a in range(len(sets))]
+    num = 0.0; mtot = 0
     for a in range(len(sets)):
         for b in range(a + 1, len(sets)):
-            la = set(label[owner == a]); lb = set(label[owner == b])
+            la, lb = labsets[a], labsets[b]
             m = len(la & lb)
+            num += len(la) * len(lb); mtot += m
             lp = len(la) * len(lb) / m if m else float('inf')
-            print('runs %d, %d: |K_a| %d, |K_b| %d, overlap %d, Lincoln-Petersen %s' % (
+            print('runs %d, %d: |K_a| %d, |K_b| %d (start removed), overlap %d, Lincoln-Petersen %s' % (
                 a, b, len(la), len(lb), m, '%.0f' % lp if m else 'inf'))
+    if mtot:
+        from scipy.stats import chi2
+        print('pooled over pairs: sum |A||B| = %.4g, shared %d: D_h ~ %.4g (exact Poisson 95%%: %.4g .. %.4g)' % (
+            num, mtot, num / mtot, num / (chi2.ppf(0.975, 2 * mtot + 2) / 2), num / (chi2.ppf(0.025, 2 * mtot) / 2)))
     if out:
         np.save(out, U)
         print('union written to', out)
