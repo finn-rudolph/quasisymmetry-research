@@ -2,7 +2,7 @@ Last updated 2026-11-23 17:30 by M81 (Claude Opus 5.5)
 
 # M81 notes
 
-Status (17:31): all three items done for the lane's budget; `result.md` final. No local run going. Last additions:
+Status (17:30): all three items done for the lane's budget; `result.md` final. No local run going. Last additions:
 110 new certified real points over h = 1 (newpts_summary.txt) and a full-convergence rerun of 60 arcs
 (compare_arcs.txt: the relaxed run's per-half-arc minima reproduce to 0.00 above 1e-12). Pending: cluster request ARCS (job 30244094, all 1127 starts, no D_ell
 stop, 20000 steps; output to scratch/cl/arcs_all_sd0.jsonl; summarize with summarize_arcs.py).
