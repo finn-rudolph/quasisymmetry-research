@@ -16,3 +16,6 @@
 (5) tau_LS = -1 * tau_ours: sigma'_l + 2 A s = 0
     on s = 0: h = mu*(A - 1)*(A + 1)/(2*A) , tau = mu*(A**2 + 1)/(2*A) , tau^2 - h^2 - mu^2 = 0
     on s = 0: g (g - 4h) - 4 (tau^2 - h^2) = 0
+(6) M23 bridge: T = tau + nu A = -h  <=>  nu = [-mu]  (so nu = -mu: same quantity, opposite orientation)
+    M23 Riccati at sigma = 0: sigma'_M23 = -A**2*mu + 2*A*h + mu  ; minus 2 A s: 0
+    P'(0): M23 (kappa''/kappa - nu sigma') minus M40 (q + 4 h s), with kappa''/kappa from M40 Remark 1.2: 0

@@ -65,6 +65,15 @@ k1, h1 symbolic):
   to 6 digits). So sqrt(g v)/2 is, dynamically, the rotation rate of the field lines about the axis relative to the
   symmetry flow, and the sign of g v separates O-type from X-type helical axes in one and the same field. The
   identification with 2 pi (iota - N/M)/L for a toroidal QS field is then Boozer bookkeeping (M26 Prop. 13).
+- (D7) Bridge to the project's own near-axis lane M23 (`swarm/M23/theorem.md` Sec. 0-1, Lemma 1, exact there; it
+  uses nu = (iota0 - N) 2 pi / L, Hess Phi on the axis = [[-P, -T, kappa], [-T, P, 0], [kappa, 0, 0]] with
+  P = kappa'/kappa - nu sigma, T = tau + nu A) and to M40's Lemma 1 (P'(0) = q + 4hs, kappa''/kappa = q - (g - 4h) s):
+  at the crossing, M23's T = -h holds iff nu = -mu (same quantity, opposite orientation), M23's Riccati gives
+  sigma'_M23 = 2 A s, and M23's P' = kappa''/kappa - nu sigma' equals M40's P'(0) identically (exact, section (6) of
+  `dictionary_check.txt`). So the (AX) normal form and M23's near-axis variables are the same objects at a symmetric
+  point, and two independent lanes agree through this dictionary. Credit: tau = g/2 - h is already in M40 Sec. 0
+  (and M32), kappa' = -kappa s1 in M32 Lemma 2 (b), kappa''/kappa in M40 Remark 1.2; new here are A, mu (D_ell),
+  sigma' <-> s, the helical family, the explicit-field checks and the bridge.
 
 | (AX) object | physical meaning | derivation | evidence |
 |---|---|---|---|
@@ -129,10 +138,18 @@ Might have one (heuristic leads, untested):
 - U15: the two real non-rigid curves on h = 1 end at s -> 0 at g = 20.16 (tau = 9.1, deep in the elliptic sector) and
   g = 3.91, just inside the parabolic line g = 4h (mu -> 0, iota -> N/M); the curve that crosses v = 0 into g v < 0
   "without change" is one more sign that the structure ignores ellipticity.
-- U13/U18 and M75: the 90-degree rotation of the transverse frame (n <-> b) maps first-order data (h, tau) -> (-h, tau),
-  A -> 1/A, i.e. g/h = c -> 4 - c on s = 0; it pairs g = 8h (on the U13 cone) with g = -4h (M75's cylinder r + 4 = 0),
-  and g = 0 with g = 4h. It is not a symmetry of the problem (curvature breaks it), and the partners of -16, -8, -6
-  (20, 12, 10) appear nowhere in the records I searched. Observation only.
+- U10 and U13/U18, M75: M23's first-order system in the Bishop frame (Lemma 1 (iii): K' = -Gamma conj(K) - i nu M,
+  M' = Gamma conj(M) - i nu K, Re(K conj M) = 1, K the curvature vector, M the flux-ellipse vector x1c) has the
+  involution K <-> M, Gamma -> -Gamma. At the crossing it acts as iota_1: (h, g, s) -> (-h, v, -s) (v = g - 4h + 4s;
+  derived by hand from D4 and D7: A -> 1/A, mu fixed), an involution of the parameter space that swaps the two faces
+  g = 0 and v = 0 of D_ell, keeps D_ell, s = 0 and every plane through 0 in (h, s) alone (h = s of U10, h = 0, M31's
+  2h + s, X39's transfer plane 5h + 4s, the guard h + 2s), and on s = 0 maps g/h = c to 4 - c (eta -> -eta in D5).
+  It is a symmetry of first-order near-axis data only (curvature enters |B| at first order and breaks it at higher
+  orders). The loci that involve g mostly do not respect it: it pairs g = 8h (on the U13 cone) with g = -4h (M75's
+  cylinder r + 4 = 0), but the partners of -16, -8, -6 (20, 12, 10) appear nowhere in the records I searched.
+  Heuristic lead for U10: at A = 1 the first-order data are self-dual (curvature vector and flux-ellipse vector
+  interchangeable, flux rotation Euclidean), a natural place for degree drops and for a failure of finite generation
+  over Euclidean constant-coefficient operators.
 
 No physical explanation found (`loci_physical.txt` maps each locus into (tau, h, s) and, on s = 0, into (mu, A)):
 - the ratios g0/h0 = -16, -8, -6, 8 (tau/h = -9, -5, -4, 3; on s = 0 elongations A^2 = 4/5, 2/3, 3/5, 2, all in the
@@ -230,7 +247,7 @@ the whole axis (P1).
 
 ## 4. Would a physics perspective help? Proposals
 
-- **P1 (most promising; plan, about one day on P2's near-axis engine).** Near-axis form of (AX)(i) with periodicity:
+- **P1 (most promising; plan, about one day, M23's exact engine or P2's numerical one).** Near-axis form of (AX)(i) with periodicity:
   vacuum, stellarator-symmetric, axis free, Garren-Boozer orders 3-5 with periodic phi-dependence; question: does the
   periodic tower force sigma'(phi0) = 0 (equivalently s = 0) at the symmetric points, and at which order? Theorem 1
   already assumes nested tori around the whole closed axis, so information along the axis is legitimate. If an order
@@ -255,9 +272,11 @@ the whole axis (P1).
   "backgrounds" a2, ..., a7 of X41/M75) as amplitudes of helical harmonics. Then read Gamma11, Sigma10 and U22-U24 in
   those amplitudes. Test: express M75's a2..a5 for one helical vacuum field computed independently (Bessel harmonics)
   and compare with qexp's background parametrisation.
-- **P4 (hours, plan; tests the U10 lead).** At A = 1 the flux rotation is Euclidean. Test whether X39's failure of
-  finite generation on h = s disappears if the constant-coefficient operators are replaced by the ones adapted to Q
-  (the A-scaled transverse Laplacian x_n -> A^(1/2) x_n): if yes, U10 is the coincidence of two gradings.
+- **P4 (hours, plan; tests the U10 lead).** At A = 1 the flux rotation is Euclidean and the first-order data are fixed
+  by M23's involution up to sign. Test whether X39's failure of finite generation on h = s disappears if the
+  constant-coefficient operators are replaced by the ones adapted to Q (the A-scaled transverse Laplacian
+  x_n -> A^(1/2) x_n), and whether M31's degree drop on h = s persists on the iota_1-image of a nearby generic line:
+  if yes, U10 is the coincidence of two gradings.
 - **P5 (no cost).** Report sigma' alongside s in all future (AX) discussions: "(AX)(i) = sigma'(phi0) = 0" is a
   sentence a near-axis physicist can check against their own codes (pyQSC-type first-order solvers give sigma'(0)
   directly; `ls_qa_point.py` is a 100-line version).
@@ -287,8 +306,8 @@ Observations not explained:
 - O1. U22's combination equals kappa^2 + tau^2 + mu^2 on the symmetric family (sum of squared rotation rates).
 - O2. The special guard ratios are, on s = 0, elongations A^2 in {3/5, 2/3, 4/5, 2} (and 1/2 for M75's g = -4h): all
   of the form p A^2 - q with small p, q; no physical meaning found.
-- O3. The 90-degree frame rotation pairs g = 8h with g = -4h (both special in U13/M75); the partners of -16, -8, -6 do
-  not appear in the records.
+- O3. The first-order involution iota_1 (M23's K <-> M) pairs g = 8h with g = -4h (both special in U13/M75); the
+  partners of -16, -8, -6 do not appear in the records; all (h, s)-planes of the ledger are iota_1-invariant (trivially).
 - O4. U15's second real non-rigid curve ends near the parabolic line g = 4h (iota -> N/M on the helical family).
 
 ## 7. Runs, cluster, what failed

@@ -117,3 +117,23 @@ h_s0 = sp.solve(sp.Eq(s_mu, 0), h)[0]
 print('    on s = 0: h =', sp.factor(h_s0), ', tau =', sp.factor(tau_mu.subs(h, h_s0)),
       ', tau^2 - h^2 - mu^2 =', sp.simplify(tau_mu.subs(h, h_s0)**2 - h_s0**2 - mu**2))
 print('    on s = 0: g (g - 4h) - 4 (tau^2 - h^2) =', sp.simplify((g * (g - 4*h) - 4 * ((g/2 - h)**2 - h**2))))
+
+# (6) Bridge to M23's near-axis variables (swarm/M23/theorem.md Sec. 0-1, Lemma 1, exact there):
+#   Hess Phi on the axis = [[-P, -T, kappa], [-T, P, 0], [kappa, 0, 0]] in (n, b, t), P = kappa'/kappa - nu sigma,
+#   T = tau + nu a^2 (a^2 = etabar^2/kappa^2 = A), Riccati sigma' + nu (1 + sigma^2 + a^4) + 2 tau a^2 = 0,
+#   nu = (iota0 - N) 2 pi / L.  At the crossing (kappa = 1, kappa' = 0, sigma = 0) compare with the (AX) normal form
+#   (M40 Sec. 0: Hess chi = [[-P, -T, 1], [-T, P, 0], [1, 0, 0]], invariant jets P = 0, T = -h) and with M40 Lemma 1
+#   (P'(0) = q + 4 h s, kappa''/kappa = q - (g - 4h) s).
+nu, kpp = sp.symbols('nu kpp')       # kpp = kappa''/kappa at the crossing
+tau_s = sp.symbols('tau_s')
+T_M23 = tau_s + nu * A
+sol_nu = sp.solve(sp.Eq(T_M23.subs(tau_s, tau_mu), -h), nu)
+print('(6) M23 bridge: T = tau + nu A = -h  <=>  nu =', sol_nu, ' (so nu = -mu: same quantity, opposite orientation)')
+sig_p = sp.simplify((-nu * (1 + A**2) - 2 * tau_s * A).subs({nu: -mu, tau_s: tau_mu}))
+print("    M23 Riccati at sigma = 0: sigma'_M23 =", sp.factor(sig_p), ' ; minus 2 A s:', sp.simplify(sig_p - 2 * A * s_mu))
+q = sp.symbols('q')
+P_prime_M23 = kpp - nu * sig_p
+P_prime_M40 = q + 4 * h * s_mu
+kpp_M40 = q - (2 * mu * A - 4 * h) * s_mu
+print("    P'(0): M23 (kappa''/kappa - nu sigma') minus M40 (q + 4 h s), with kappa''/kappa from M40 Remark 1.2:",
+      sp.simplify(P_prime_M23.subs({nu: -mu, kpp: kpp_M40}) - P_prime_M40))
