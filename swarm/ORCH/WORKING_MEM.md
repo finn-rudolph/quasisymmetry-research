@@ -1,4 +1,4 @@
-Last updated 2026-11-22 18:06 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-22 19:58 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -38,8 +38,8 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
   results (`rules/LANE.md` 4, the Codex launcher's messages; K74).
 - Session restarted about 18:00 (usage limit): the Fable and Opus panelists could not be resumed (no transcripts)
   and were relaunched; Astra's answer committed (073a490). X41 is productive (wrapper PID 545915) and filed five
-  cluster requests (REQ rows 16:31-17:45): submit with `swarm/ORCH/cluster/submit_X41.sh` from the cluster checkout
-  after `git pull` (9 jobs), then SUB rows. The cluster login dropped: asked the user for `! ssh engaging true`.
+  cluster requests, then two more (seven in all): all submitted 19:58 (16 jobs, 30118761-30118777; SUB rows; their
+  outputs are in the cluster checkout's swarm/X41/runs/ and cluster/out/: copy back with cluster_out.py when done).
 - M61: resume after 65519 answers (or now on the 65521 answer, if the user prefers), then its referee.
 - Round 10 so far: M68, M69, X41 prior-art only (X41's re-aimed brief kept); M70, M71 refereed; M67/CENQ checked
   (`swarm/M67/REVIEW.md`). M69's attempts line and K64's mechanism go to the next referee or the close.

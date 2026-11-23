@@ -26,3 +26,10 @@ rounds 8, 9: `rounds/R8/JOBS.md`, `rounds/R9/JOBS.md` (their outcomes are logged
 | 11-22 17:45 | X41/sigma11_hzero_q | REQ | - | Original h=0 normalized stage11: 37 equations/fourunknowns over Q(g), all g!=0 retained. Exact unit D(g) certificate or generic diagnosis,1core16GB48h. Commands/controls cluster/README.md. Full6GB generic stage10 run continues. (swarm/X41/cluster/README.md) |
 | 11-22 18:10 | X41/sigma11_guard_lines_q | REQ | - | Four original normalized stage11 guard lines g/h=-16,-8,2,8; tau-unit reductions, exact D(tau) certificates. Each1core16GB48h; lowerprioritythan hzero. Concrete commands/inputs in cluster/README.md. (swarm/X41/cluster/README.md) |
 | 11-22 18:21 | X41/sigma11_regular_plane | REQ | - | Locate finite CONSTRUCTED Gamma11 using5equations/5variables, onlyg!=0; removesoldh²artifact. Preferredoveroldcandidateplane; Q/65521/65519 each8cores64GB24h. Commands/controls cluster/README.md. Fullnecessity separate. (swarm/X41/cluster/README.md) |
+| 11-22 19:58 | X41/sigma11_plane_dp | SUB | 30118761 (65521), 30118762 (65519) | the README's commands via `swarm/ORCH/cluster/submit_X41.sh` (cluster checkout at 3f7d2a7); 16 cores, 128G, 25 h each, mit_preemptable; logs out/X41/X41-s11plane-<p>.txt; answers in the checkout's swarm/X41/cluster/out/ |
+| 11-22 19:58 | X41/sigma10_affine_Q | SUB | 30118763 | 1 core, 16G, 48 h; output swarm/X41/runs/affine10_Q_cluster.txt (checkout) |
+| 11-22 19:58 | X41/sigma11_candidate_plane | SUB | 30118764 (Q), 30118765 (65521), 30118766 (65519) | 8 cores, 64G, 25 h each (kept as the comparison for sigma11_regular_plane, as the README asks) |
+| 11-22 19:58 | X41/sigma11_ratio_Q | SUB | 30118767 (full), 30118768 (conditional) | 1 core, 32G, 48 h each |
+| 11-22 19:58 | X41/sigma11_hzero_q | SUB | 30118770 | 1 core, 16G, 48 h |
+| 11-22 19:58 | X41/sigma11_guard_lines_q | SUB | 30118771 (g/h = -16), 30118772 (-8), 30118773 (2), 30118774 (8) | 1 core, 16G, 48 h each |
+| 11-22 19:58 | X41/sigma11_regular_plane | SUB | 30118775 (Q), 30118776 (65521), 30118777 (65519) | 8 cores, 64G, 25 h each |
