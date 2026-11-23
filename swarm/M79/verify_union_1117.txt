@@ -1,0 +1,22 @@
+swarm/M79/scratch/union_1117.npy: 133886 points re-verified in 1726s: 133840 pass, 46 fail; largest residual 2.2e-12, largest scaled cond 8.9e+12, largest move 1.7e-07
+  fail: index 10 residual 3.1e-17 cond 6.1e+06 move 1.7e-08 why check
+  fail: index 11 residual 3.1e-17 cond 6.1e+06 move 1.7e-08 why check
+  fail: index 131 residual 2.2e-17 cond 4.0e+07 move 4.9e-08 why check
+  fail: index 132 residual 2.2e-17 cond 4.0e+07 move 4.9e-08 why check
+  fail: index 3249 residual 4.3e-17 cond 3.0e+06 move 5.4e-09 why check
+  fail: index 3250 residual 4.3e-17 cond 3.0e+06 move 5.4e-09 why check
+  fail: index 18382 residual 5.2e-17 cond 7.7e+06 move 8.4e-09 why check
+  fail: index 18383 residual 5.2e-17 cond 7.7e+06 move 8.4e-09 why check
+  fail: index 33712 residual 4.9e-17 cond 2.7e+07 move 6.2e-08 why check
+  fail: index 33713 residual 4.9e-17 cond 2.7e+07 move 6.2e-08 why check
+  fail: index 37488 residual 4.9e-17 cond 3.7e+06 move 3.2e-09 why check
+  fail: index 37489 residual 4.9e-17 cond 3.7e+06 move 3.2e-09 why check
+  fail: index 37841 residual 8.1e-17 cond 6.0e+06 move 1.4e-08 why check
+  fail: index 37842 residual 8.1e-17 cond 6.0e+06 move 1.4e-08 why check
+  fail: index 38362 residual 5.5e-17 cond 4.6e+06 move 7.4e-09 why check
+  fail: index 38363 residual 5.5e-17 cond 4.6e+06 move 7.4e-09 why check
+  fail: index 39112 residual 2.2e-12 cond 1.0e+09 move 1.6e-07 why check
+  fail: index 39113 residual 2.2e-12 cond 1.0e+09 move 1.6e-07 why check
+  fail: index 40172 residual 3.0e-17 cond 6.7e+06 move 3.5e-09 why check
+  fail: index 40173 residual 3.0e-17 cond 6.7e+06 move 3.5e-09 why check
+[sw] 15 min since your last sync: update swarm/M79/NOTES.md, then run  swarm/sw sync M79 <TAG> "..."

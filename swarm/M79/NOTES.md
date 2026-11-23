@@ -1,4 +1,4 @@
-Last updated 2026-11-23 11:28 by M79 (Claude Opus 5.5)
+Last updated 2026-11-23 11:53 by M79 (Claude Opus 5.5)
 
 # M79 NOTES
 
@@ -119,7 +119,9 @@ Local C until 11:48, E until 11:44. Next copy at about 11:55: final merge, resul
   D_ell points (crosscheck_real.txt, crosscheck_real_points.txt): even residual 1.2e-15, 1.1e-14, 1.4e-12; rank C =
   26; "v in Pi" 1.4e-14, 8.6e-16, 1.5e-15 (controls 1.9e-9, 1.3e-10, 4.3e-12).
 - satfit on s13 with K cut-offs 2k..60k (satfit_s13_kmin.txt): D_h 2.19e5 .. 2.35e5: stable.
-- verify_all.py on the whole 11:17 union (133886 points, 1 worker) running -> verify_union_1117.txt.
+- verify_all.py on the whole 11:17 union (verify_union_1117.txt, 1726 s): 133840 of 133886 pass; 46 fail only the
+  last-update test at the noise floor. D_h >= 133840 (numerical, every counted point re-verified).
+- Local runs ended: C 6465 points (11:48), D 1118, E 627; none closed.
 - HC.jl second engine: DEAD locally. Loading HomotopyContinuation takes 0.48 GB and reading the 130727 terms 0.58
   GB, but ModelKit's symbolic construction of the 41 base polynomials (poly_from_exponents_coefficients, SymEngine)
   passed 2.5 GB within 10 s (watchdog kill; scratch/hc_test2.log, hc_watch.log); the first attempt (full kernel form)

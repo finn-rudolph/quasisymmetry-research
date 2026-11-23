@@ -1,4 +1,4 @@
-Last updated 2026-11-23 11:26 by M79 (Claude Opus 5.5)
+Last updated 2026-11-23 11:53 by M79 (Claude Opus 5.5)
 
 # M79 result: the fibre of E_T over h = 1 by numerical monodromy
 
@@ -10,14 +10,14 @@ final merge.
 
 ## 0. Answer in brief
 
-1. **D_h >= 133886 (numerical).** 133886 distinct points of the fibre over h = 1 of E_T's component through M65's
+1. **D_h >= 133840 (numerical).** 133886 distinct points of the fibre over h = 1 of E_T's component through M65's
    jet (M70's 11 x 11 kernel form, float64), reached from the certified jet by numerical monodromy in the h-plane;
    every point verified when found (Newton at h = 1, residual <= 1e-14 relative to the sum of |terms| of each
-   equation, regular), the union re-verified (`verify_union_1117.txt`; a 1500-point sample before that: all pass,
-   largest residual 2.0e-16), closest pair at scaled distance 2.9e-3 (identification threshold 1e-6), closed under
-   complex conjugation. **Route 1 is priced out**: the panel's kill line (D_T > ~5000; D_T >= D_h) is exceeded 27
-   times; lifting the section would cost at least 133886 x 7-30 core-min = 1.6e4-6.7e4 core-h on this component
-   alone.
+   equation, regular), and the whole union re-verified afterwards: 133840 pass (`verify_union_1117.txt`; the 46
+   others fail only the last-update test at the float64 noise floor), closest pair at scaled distance 2.9e-3
+   (identification threshold 1e-6), closed under complex conjugation. **Route 1 is priced out**: the panel's kill
+   line (D_T > ~5000; D_T >= D_h) is exceeded 27 times; lifting the section would cost at least 133840 x 7-30
+   core-min = 1.6e4-6.7e4 core-h on this component alone.
 2. **Estimate: D_h ~ 2.1e5 (heuristic; likely range 2e5-3e5).** Two independent estimators agree: the overlaps of
    nine independent orbits (pooled Lincoln-Petersen 2.08e5, 41033 shared points) and the saturation of the largest
    orbit (cluster seed 13, 99662 points: the share of landings on known points rises from 0.13 to 0.52; fit 2.2e5).
@@ -74,7 +74,11 @@ Files: `etfast.py` (evaluation), `trk.py` (tracker), `test_trk.py` (checks; `tes
   (runs up to 10:40 and the cluster jobs required < 1e-8, which rejected some good points of scaled condition 1e7-1e9:
   holes, never false points; from 10:40, <= min(1e-6, max(1e-8, 2e-15 cond))). Identification at scaled distance
   1e-6; the closest distinct pair in the union is at 2.9e-3.
-- Re-verification of the merged union: `verify_union_1117.txt` [result]; sample of 1500 before: all pass.
+- Re-verification of the merged union (`verify_all.py`, `verify_union_1117.txt`, 1726 s): 133840 of 133886 pass;
+  the 46 others fail only the last-update test at the noise floor (e.g. residual 3e-17, cond 6e6, update 2e-8);
+  largest scaled condition 8.9e12, largest move of a re-polished point 1.7e-7. Sample of 1500 before: all pass.
+  The union file: `scratch/union_1117.npy`, sha256 in `union_1117.sha256` (regenerable by `merge.py` from the
+  run directories; the cluster sets are copies of the ORBIT jobs' outputs).
 - Reversed loops and half-step reruns (`check_moves.py`; `check_moves_t1.txt`, `check_moves_C.txt`): 32 moves, all
   return to their start under the reversed loop and land on the same point at half the step tolerances; 14 stays
   reproduce.
@@ -112,9 +116,9 @@ to a marked set give recapture rates (`probe.py`).
 | t1 | 8 triangles, \|p - 1\| in [0.2, 3] | 4, 4.5 min | 138 | 147 / 78 / 22 |
 | A | 10 triangles avoiding h = 0, 2 lassos | 3, 0.4 min | 1 | 9 / 0 / 3 (the start moved under none) |
 | B | 14 triangles avoiding h = 0, 2 lassos | 3, 15.5 min | 549 | 361 / 350 / 38 |
-| C | 14 triangles around h = 0, \|p\| in [0.5, 2.5] | 3, 90 min | [final] | [final] |
+| C | 14 triangles around h = 0, \|p\| in [0.5, 2.5] | 3, 90 min | 6465 | 959 / 3432 / 316 |
 | D | as C, seed 5 | 1, 48 min | 1118 | 525 / 658 / 97 |
-| E | as C, seed 6 | 1, 34 min | [final] | [final] |
+| E | as C, seed 6 | 1, 34 min | 627 | 125 / 332 / 23 |
 | probes B1, B2, P3, P4 | fresh triangles | 1 | 516 new | Sec. 3.3 |
 | prior | random triangles (prior tracker) | | 23 | prior/mono_run1_known.json |
 | cluster s11 | 14 triangles \|p - 1\| in [0.2, 3], 2 lassos | 62, 2 preemptions | 26256 (11:15) | |
@@ -152,7 +156,7 @@ No run closed; every queue held thousands to a million tasks when it stopped.
   the estimate lower. The saturation fit assumes a constant structural share b; it is linear over 2k-99k, which
   supports it, but it is a model. Intransitivity (a loop set generating a subgroup with a smaller orbit) would show as
   one seed saturating far below the others; seed 13 alone holds 99662 points and keeps growing.
-  **Reading: D_h ~ 2.1e5, likely 2e5-3e5 (heuristic); D_h >= 133886 (numerical).**
+  **Reading: D_h ~ 2.1e5, likely 2e5-3e5 (heuristic); D_h >= 133840 (numerical).**
 
 ### 3.5 Rates
 
@@ -196,7 +200,7 @@ workers at K < 1e5.
    (`swarm/M65/s9_et_cert.py` pattern) and test stage 10 at each (M65's 13aaadad pattern): many certified points of
    E_T(R) in D_ell; with the tracker, follow their real arcs in h (route 2's atlas, uncertified first). 1-2 h local
    for a sample; the whole set is a cluster job.
-3. P31 (plane h = 1 mod 2^31 - 1 by F4, all components): its vdim is at least 133886 from this component alone; P43
+3. P31 (plane h = 1 mod 2^31 - 1 by F4, all components): its vdim is at least 133840 from this component alone; P43
    died at 398 GB. I would cancel it unless an exact count mod p is wanted at any price.
 4. The tracker as a tool: any square system given as integer term lists (`etfast.py` reads the term table) gets
    0.1-2 s loops; e.g. stage-10 functions along complex loops of E_T, or E_T on other pencils (h = s, M40's lines).
@@ -205,7 +209,7 @@ workers at K < 1e5.
 
 ## 7. What this says about the structure (graded)
 
-- (numerical) E_T's component through M65's real jet meets the plane h = 1 in more than 133886 points;
+- (numerical) E_T's component through M65's real jet meets the plane h = 1 in at least 133840 points;
   (heuristic) about 2.1e5. E_T is a curve of degree about 2e5 or more in (h, g, s), three orders above M70's lower
   bound 126 and route 1's assumption, in line with Fable's Porteous count. A complete plane section is out of reach of
   F4 (P43, P31) and of routine continuation; E_T stays a pointwise filter, and (AX)(i) needs a formulation that does
