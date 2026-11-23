@@ -1398,8 +1398,9 @@ $\Hess\psi(0)=\operatorname{diag}(2h-2s-\tfrac g2,\,-\tfrac g2,\,0)$). Then {\rm
 {\rm(ii-b)} $s'(0)=0$ and $\uu_0'''(0)=0$. Here $s(x)$ and $\uu_0(x)$ are the strain function and the restriction of
 $\uu$ to the line, as far as the jet determines their Taylor coefficients.
 \end{statement}
-\noindent The parameters $(h,g,s)$ are explained after~\eqref{eq:chixxz}; in~(i), $s$ is the parameter, the strain at
-the point. For $s=0$ the axis is elliptic iff $g(g-4h)>0$; the statement is made for all $g\ne0$.
+\noindent The parameters $(h,g,s)$ are explained after~\eqref{eq:chixxz}, and read physically in
+Table~\ref{tab:dictionary} below; in~(i), $s$ is the parameter, the strain at the point. For $s=0$ the axis is
+elliptic iff $g(g-4h)>0$; the statement is made for all $g\ne0$.
 
 \emph{Size.} At stage 10 the statement has 3 parameters, 48 unknowns (the kernel coordinates of levels 3--10; the
 script of Section~\ref{sec:example} checks that their numbers at $a=0$ are those at $a\ne0$) and 40 equations (the
@@ -1411,6 +1412,77 @@ linearly is eliminated first and the $\chi$-only form of Section~\ref{sec:lemmaF
 variables including the three parameters; for part~(ii-a) 25 conditions in 8 unknowns and 2 parameters; for
 part~(ii-b) 11 conditions (at most 535 terms each) in 4 unknowns and 2 parameters (\path{swarm/M27/result.md}, Sec.~4;
 the generators are \path{swarm/M25/par_pt.py} and \path{swarm/M27/ax9_post.py}, \path{swarm/M27/ax8_lazy.py}).
+
+\emph{The parameters read physically.} At the crossing, $(h,g,s)$ are the first-order data of the near-axis expansion
+\cite{GB91,LS19}, in units of the radius of curvature of the axis (Table~\ref{tab:dictionary}). Most of this
+dictionary is in \path{swarm/M32/theorem.md}, Sec.~2 (round 3, for fields that admit the first-order expansion);
+\lane{S1} derived it from the jet alone, so that it holds for every jet that satisfies the equations of levels $\le3$
+(\path{swarm/S1/result.md}, Sec.~1). The table follows the referee's corrections of signs and scope
+(\path{swarm/S1/REVIEW.md}, verdicts 1--10 and ``Errors'' 2--5). Theorem~\ref{thm:main} uses part~(i) only where
+its axis is elliptic, i.e.\ where $Q=\Hess_\perp\psi(x_0)$ is definite: on $D_{\rm ell}=\{gs\ne0,\ gv>0\}$, $v:=g-4h+4s$
+(\path{swarm/M65/scope.md}) \PR. There the conclusion of~(i) reads ``$\sigma_{\rm LS}'=0$ at the crossing''
+(row~6). This is a renaming, not a new handle: the identity uses only the stage-3 jet, on $D_{\rm ell}$ the jets with
+$s\ne0$ and those with $\sigma_{\rm LS}'(x_0)\ne0$ are the same at every stage, and the content of~(i) remains that the
+conditions of stage~10 force this first-order quantity to vanish.
+
+{\small
+\begin{longtable}{@{}p{0.17\textwidth}p{0.78\textwidth}@{}}
+\caption{The parameters of \AX\ at an axis-type point $x_0$ (normal form: $k=1$, $|\B(x_0)|=1$), after \lane{M32}
+and \lane{S1}. $(\vec t,\vec n,\vec b)=(\epar,\ex,\eperp)$ is the Frenet frame of the axis at $x_0$; $Q=\Hess_\perp\psi$
+is taken in $(\vec n,\vec b)$ along the axis; $v=g-4h+4s$. \PR\ marks an identity for every jet of stage $\ge3$ that
+satisfies the equations of levels $\le3$. Grades from \protect\path{swarm/S1/REVIEW.md}.}\label{tab:dictionary}\\
+\toprule
+At $x_0$ & Physical reading\\
+\midrule
+\endfirsthead
+\toprule
+At $x_0$ & Physical reading\\
+\midrule
+\endhead
+$k$ & the curvature $\kappa$ of the axis ($\grad F=2F\vec\kappa$, Section~\ref{sec:witnessW}); $k=1$ makes
+ $1/\kappa(x_0)$ the unit of length \PR\\
+$\tfrac g2-h$ & the torsion $\tau$ of the axis; so $g=2(\tau+h)$ \PR\\
+$s$ & the shear of the transverse flow of $\uu$ in the Frenet frame: linearised about the axis and written in the
+ moving frame $(\vec n,\vec b)$, the flow of $\uu$ moves a transverse displacement $\xi$ by $\dot\xi_n=0$,
+ $\dot\xi_b=2s\,\xi_n$. So $s=0$ iff the flow of $\uu$
+ carries the Frenet frame rigidly, to first order \PR\\
+$g,\ v$ & $Q(x_0)=\operatorname{diag}(-\tfrac v2,-\tfrac g2)$ and $\det Q=\tfrac{gv}4$: the axis is elliptic iff
+ $gv>0$. Then $gv=4\mu^2$, where $\mu=\operatorname{sign}(g)\sqrt{gv}/2$ is the rate at which the linearised flow of
+ $\uu-\B/|\B|^2=(\grad\psi\times\B)/|\B|^2$ turns about the axis \PR\\
+$g/v$ & $=A^2$, where $A=a_n/a_b$ is the ratio of the semi-axes of the flux ellipse along $\vec n$ and $\vec b$ (its
+ elongation is $A$ or $1/A$) \PR\\
+$2As$ & $=\sigma_{\rm LS}'(x_0)$, per unit length along the axis, where $gv>0$. Here
+ $\sigma_{\rm LS}=Q_{nb}/\sqrt{\det Q}$ measures how far the flux ellipse is turned against the Frenet frame, and
+ $\sigma_{\rm LS}(x_0)=0$; for a field with a first-order near-axis expansion it is the $\sigma$ of \cite{LS19}
+ (\path{refs/near_axis_quasisymmetry.tex}, l.~247--254), not the half-turn. The sign holds for the orientation
+ $s_\psi s_G=+1$ there; the other orientation flips it \PR\\
+$gv>0$ & For a vacuum field, quasisymmetric with helicity $(M,N)$ in Boozer coordinates that are regular at a closed
+ axis of length $L$ (a hypothesis that Theorem~\ref{thm:main} does not make): $\kappa(x_0)\ne0$ forces $M=1$, and
+ $2\pi(\iota(0)-N)/L=-\mu\kappa$ in the orientation of \cite{LS19}, so $gv=4\big(2\pi(\iota(0)-N)/(\kappa L)\big)^2$
+ at every crossing. For such fields $gv>0$ means $\iota(0)\ne N/M$, and $gv=0$ only if $g=v=0$, i.e.\ $\iota(0)=N$
+ (a degenerate axis, Section~\ref{sec:degenerate}). For a bare jet this is an interpretation \PO\\
+$h=s$ & $A=1$: the flux section at $x_0$ is a circle \PR\\
+$g=2h$ & $\tau=0$ at $x_0$ \PR\\
+$g=4h$, $s=0$ & $\tau=h$, $v=0$, $\mu=0$: the boundary between elliptic and hyperbolic symmetric jets \PR\\
+$-(h,g,s)$ & the reflection in the osculating plane of the axis at $x_0$ ($y\mapsto-y$; it commutes with $\sigma$ and
+ keeps the normal form) maps the jets over $(h,g,s)$ to the jets over $-(h,g,s)$, at every stage: the sign symmetry
+ of all computations (\path{knowledge/methods.md}, K55) \PR\\
+symmetric jets & (those with a Killing witness) lie only over $s=0$, where $gv=g(g-4h)=4(\tau^2-h^2)$. With $gv>0$
+ they are jets of helically symmetric fields (the Killing field is a screw motion, $|\tau|>|h|$); the axisymmetric
+ ones have $\tau=0$, so $gv=-4h^2<0$: always hyperbolic, the jet form of the fact that an axisymmetric vacuum field
+ has no elliptic magnetic axis. That every jet over $s=0$ is symmetric is not claimed; for solutions it would follow
+ from~(ii) with Lemma~F \PR\\
+\bottomrule
+\end{longtable}
+}
+
+\noindent What physics does not explain (\path{swarm/S1/result.md}, Sec.~2 and~3.3; the outcome of one search, not a
+theorem): the finer structure that later rounds found in the systems of part~(i), namely the special ratios
+$g/h=-16,-8,-6,8$ among the guards, the conics, the stage-10 resonances, the Galois orbits and the monodromy group
+$S_{536}$ (\path{rounds/R10/IDEAS.md}), and the fact that the obstruction holds generically over~$\C$: part~(i) holds at all
+complex $(h,g,s)$ off a proper Zariski-closed set (a later result than Table~\ref{tab:evidence};
+\path{swarm/M46/theorem.md}, Sec.~8, with \path{swarm/M49/result.md}) \EX, so it does not see the difference between
+elliptic and hyperbolic axes that the table makes physical.
 
 \subsection{Real versus complex}\label{sec:complex}
 The statements are about real jets, and they are \emph{false over $\C$}. Known complex jets that violate them lie
