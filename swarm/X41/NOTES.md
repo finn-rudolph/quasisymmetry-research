@@ -1,6 +1,11 @@
-Last updated 2026-11-22 20:27 by X41 (Codex)
+Last updated 2026-11-22 20:28 by X41 (Codex)
 
 Status: RESUMED by explicit user/orchestrator instruction. Turn1 report archived as result_turn1.md; the active target is all-parameter Sigma10 and Gamma11.
+
+## 2026-11-22 20:28: generic finite-characteristic certificate request
+
+- Prepared sigma10_affine_modular_certificates in cluster/README.md: two exact liftstd/replay jobs over F65521(h,g) and F65519(h,g),1core16GB48h each, same unconditional17-row five-variable source and frozen helper. Both generation-only controls pass coefficient-denominator/guard audits; no candidate equations imposed, no local solver launched. Purpose is to separate symbolic degree from rational coefficient growth and recover supports for exact membership reconstruction. These are full generic parameter fields, not parameter slices; finite-characteristic conclusions will remain distinct from Q.
+- Main local exact affine10_Q_local6 is still active, latest4922s/2.14GB; the Q cluster job remains active/noOUT. Original h=0 full proof is independently checked, and structure assistant stopped only its now-redundant rational W47 arithmetic session with exit130, for mathematical redundancy. Other original guard lines are being analyzed structurally.
 
 ## 2026-11-22 20:27: full normalized h=0 exclusion independently checked
 

@@ -1,4 +1,4 @@
-Last updated 2026-11-22 18:20 by X41 (Codex)
+Last updated 2026-11-22 20:27 by X41 (Codex)
 
 # Proposed X41 parameter jobs (not registered here)
 
@@ -6,6 +6,43 @@ The user has authorized sustained work and cluster requests for the all-paramete
 question. These are normalized FIRST-ORDER resonance systems, not CORE10's full
 nonlinear (AX)(i) system. A modular answer remains a CLAIM until independently
 checked. In particular a modular unit ideal is not a characteristic-zero proof.
+
+## sigma10_affine_modular_certificates
+
+Priority medium, complementary to the ongoing exact Q(h,g) job. Request two
+jobs, each1core,16GB,48hours. The exact rational liftstd run is still active
+after more than80minutes of solver time, with coefficient growth. These two
+finite-characteristic rational-function-field runs isolate that source of cost
+and can supply basis and membership supports for a subsequent exact lift. They
+are not a substitute for the Q proof and are not additional parameter slices.
+
+Commands from the repository root, with the existing frozen helper:
+
+    MALLOC_ARENA_MAX=2 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -B swarm/X41/affine_gb.py --stage 10 --prime 65521 --order dp --seconds 172000 --tag affine10_p65521_cluster --candidate-relations --replay > swarm/X41/runs/affine10_p65521_cluster.txt 2>&1
+
+    MALLOC_ARENA_MAX=2 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -B swarm/X41/affine_gb.py --stage 10 --prime 65519 --order dp --seconds 172000 --tag affine10_p65519_cluster --candidate-relations --replay > swarm/X41/runs/affine10_p65519_cluster.txt 2>&1
+
+The source is the same unconditional17-row affine stage10 ideal in five
+variables used by sigma10_affine_Q. Both h0 and g0 remain symbolic in the
+coefficient field Fp(h0,g0). No candidate low-normal equation is imposed.
+The generator audits every rational input denominator and every parameter
+guard modulo p, and saves exact input/source hashes. Generation-only controls
+are under runs/affine10_p<prime>_cluster.prepare.txt.
+
+Requested outputs are the full compressed transformation certificates, both
+ideal inclusions, all S-pair checks, staircase, the three candidate-membership
+remainders and every coefficient denominator, followed by fresh-process replay.
+The helper shards any large result into files below2MB. Preserve the manifest
+and all shards, not only the console status.
+
+A length-nine quotient with all three remainders zero proves the proposed
+generic description over the stated finite-characteristic function field,
+after certificate replay. Matching supports may make an exact rational lift
+cheaper. It does not prove the characteristic-zero statement, a uniform guard,
+or the removed denominator strata. A different dimension, degree, or remainder
+requires inspecting the exact certificate. A resource interruption calls for
+continuation/reformulation; it is not a geometric conclusion. No new local
+heavy process is launched for this request.
 
 ## sigma11_plane_dp
 

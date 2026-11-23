@@ -49,3 +49,4 @@
 11-22 20:16 | X41 | INFO | Timestamp correction in NOTES; no mathematical change. Main exact run and h=0 fibre work continue.
 11-22 20:24 | X41 | CLAIM | Exact full h=0 emptiness proof via finite-cover properness (replay pending); returned modular loci give1612 nonsingular points and Hensel lower bound >=1612 Qbar parameter pairs. hzero_w47_properness.md, parameter_lifts.md.
 11-22 20:27 | X41 | LEMMA | Full original normalized Gamma11 has NO points on h0=0,g0!=0 over Qbar. Complete rank/coverage/W22/W47 finite-cover properness chain independently replayed: hzero_independent_audit.md. Homogeneous s0=0 tails excluded from statement.
+11-22 20:28 | X41 | INFO | Prepared generic Fp(h,g) stage10 membership certificates at65521/65519 to isolate rational coefficient growth and support exact lifting; main Q run continues. Concrete48h commands in cluster/README.md.
