@@ -1,0 +1,10 @@
+Last updated 2026-11-23 01:02 by X41 (Codex), moving-family assistant
+Main session95290: completed, reaped;1559.4879s;peak1451400KB;exit0.
+Exact stages: Q inverse;forced scalar;offsetU;offsetV;offsetW.
+Final bounded forced checkpoint:4parts;4247909compressed bytes.
+Core and intermediate snapshots retained;oversized .out temporaries removed after packing.
+Circuit export:44rows;140908terms;13.093s;93520KB;complete.
+Circuit attempt67204 exited serialization error;fixed attempt29572 exit0;both reaped.
+Modular sessions66214,99585,56470 completed and reaped earlier.
+All own local sessions closed. No run or new cluster request started after wrap-up.
+Unresolved: actual common zeros of ALL44 T-circuit and denominator complements.

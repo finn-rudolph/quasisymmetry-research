@@ -1,0 +1,58 @@
+{
+  "updated": "2026-11-23 01:07 by X41 (Codex)",
+  "scope": "Final filesystem/reference audit only; mathematical audits are separate. All owned process owners confirmed closure. No direct git operation used.",
+  "principal_files": [
+    {
+      "file": "result.md",
+      "bytes": 17473,
+      "sha256": "f6dbca801908a0423b4e5330024f6955c25b78b1ac4bf08febaff2bf674e7c66"
+    },
+    {
+      "file": "gamma11_finite.md",
+      "bytes": 6521,
+      "sha256": "285bda3d7daa5e97553aa057c0ac303b0c0614f01c88ab8c8353bd643f9c2b5f"
+    },
+    {
+      "file": "rational_rur.md",
+      "bytes": 7509,
+      "sha256": "9d26d8a221687be109f53a7884017fe9ace0989a69a1c5f284cc87dc846e917e"
+    },
+    {
+      "file": "constructed_norm_completeness.md",
+      "bytes": 9092,
+      "sha256": "4a5771a3ade4f6ffc97d5a3fd1989e96001380965ca5fe0a6dec5391d590c654"
+    },
+    {
+      "file": "constructed_background_uniqueness.md",
+      "bytes": 4190,
+      "sha256": "17f595a18c8f7af3037d8ccb8b9d569e3b0665aa0682e9ef4f74de00e090fe05"
+    },
+    {
+      "file": "T_rank3_status.md",
+      "bytes": 4810,
+      "sha256": "8b4b3c8e9cd6565fdb657d64aeb787645f0e94e9c8b54aadf47c5695ea5d4993"
+    },
+    {
+      "file": "stage10_T_audit.md",
+      "bytes": 3646,
+      "sha256": "aeb1518b21d79de0995d737edfd4df3c9f558b81f0154a7bf842ad7e2813ed6b"
+    },
+    {
+      "file": "structural_final_status.md",
+      "bytes": 1801,
+      "sha256": "3d26c90a7abcc35c1f14c41f67f71becdbf2ceba19fde070826a31baabc03c2c"
+    },
+    {
+      "file": "independent_audit_status.md",
+      "bytes": 3649,
+      "sha256": "e83927bed1e5cc4337c7a8bc8c8c56e12170c26a80710f5d7ccbb151b4576104"
+    },
+    {
+      "file": "real_constructed_points.md",
+      "bytes": 2595,
+      "sha256": "00376de1b7b6ed5963aade3e8a405a660d1f676748d01696315970f44673bcc1"
+    }
+  ],
+  "files_over_2000000_bytes": [],
+  "result_turn1_preserved": true
+}

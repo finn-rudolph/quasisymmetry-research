@@ -1,0 +1,1588 @@
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 177: `^4*a5v + 294912/38352502423*tau^4*a6v - 50734301184/38352502423*tau^3*a2v^8 );`
+ error at token `;`
+   ? wrong range[85] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 95: `poly NormalPivotCoefficient85=I[85];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[86] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 96: `poly RetainedNormalResidual86=I[86];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[87] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 97: `poly RetainedNormalResidual87=I[87];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[88] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 98: `poly RetainedNormalResidual88=I[88];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[89] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 99: `poly RetainedNormalResidual89=I[89];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[90] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 100: `poly RetainedNormalResidual90=I[90];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[91] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 101: `poly RetainedNormalResidual91=I[91];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[92] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 102: `poly RetainedNormalResidual92=I[92];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[93] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 103: `poly RetainedNormalResidual93=I[93];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[94] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 104: `poly RetainedNormalResidual94=I[94];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[95] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 105: `poly RetainedNormalResidual95=I[95];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[96] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 106: `poly RetainedNormalResidual96=I[96];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[97] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 107: `poly RetainedNormalResidual97=I[97];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[98] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 108: `poly RetainedNormalResidual98=I[98];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[99] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 109: `poly RetainedNormalResidual99=I[99];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[100] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 110: `poly RetainedNormalResidual100=I[100];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[101] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 111: `poly RetainedNormalResidual101=I[101];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[102] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 112: `poly RetainedNormalResidual102=I[102];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[103] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 113: `poly RetainedNormalResidual103=I[103];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[104] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 114: `poly RetainedNormalResidual104=I[104];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[105] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 115: `poly BackgroundCoefficient105=I[105];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[106] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 116: `poly BackgroundConstant106=I[106];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[107] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 117: `poly BackgroundCoefficient107=I[107];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[108] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 118: `poly BackgroundConstant108=I[108];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[109] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 119: `poly BackgroundCoefficient109=I[109];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[110] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 120: `poly BackgroundConstant110=I[110];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[111] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 121: `poly RetainedAffine111=I[111];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[112] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 122: `poly RetainedAffine112=I[112];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[113] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 123: `poly RetainedAffine113=I[113];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[114] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 124: `poly RetainedAffine114=I[114];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[115] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 125: `poly RetainedAffine115=I[115];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[116] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 126: `poly RetainedAffine116=I[116];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[117] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 127: `poly RetainedAffine117=I[117];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[118] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 128: `poly RetainedAffine118=I[118];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[119] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 129: `poly RetainedAffine119=I[119];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[120] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 130: `poly RetainedAffine120=I[120];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[121] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 131: `poly RetainedAffine121=I[121];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[122] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 132: `poly RetainedAffine122=I[122];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[123] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 133: `poly ShiftCoefficient123=I[123];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[124] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 134: `poly ShiftCoefficient124=I[124];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[125] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 135: `poly ShiftCoefficient125=I[125];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[126] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 136: `poly ShiftCoefficient126=I[126];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[127] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 137: `poly ShiftCoefficient127=I[127];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[128] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 138: `poly ShiftCoefficient128=I[128];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[129] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 139: `poly OffsetRow129=I[129];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[130] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 140: `poly OffsetUnit130=I[130];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[131] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 141: `poly ShiftCoefficient131=I[131];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[132] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 142: `poly ShiftCoefficient132=I[132];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[133] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 143: `poly ShiftCoefficient133=I[133];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[134] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 144: `poly ShiftCoefficient134=I[134];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[135] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 145: `poly ShiftCoefficient135=I[135];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[136] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 146: `poly ShiftCoefficient136=I[136];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[137] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 147: `poly OffsetRow137=I[137];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[138] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 148: `poly OffsetUnit138=I[138];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[139] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 149: `poly ShiftCoefficient139=I[139];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[140] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 150: `poly ShiftCoefficient140=I[140];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[141] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 151: `poly ShiftCoefficient141=I[141];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[142] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 152: `poly OffsetRow142=I[142];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[143] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 153: `poly OffsetUnit143=I[143];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[144] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 154: `poly ShiftCoefficient144=I[144];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[145] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 155: `poly ShiftCoefficient145=I[145];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[146] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 156: `poly ShiftCoefficient146=I[146];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[147] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 157: `poly ShiftCoefficient147=I[147];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[148] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 158: `poly ShiftCoefficient148=I[148];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[149] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 159: `poly ShiftCoefficient149=I[149];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[150] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 160: `poly OffsetRow150=I[150];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[151] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 161: `poly OffsetUnit151=I[151];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[152] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 162: `poly ShiftCoefficient152=I[152];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[153] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 163: `poly ShiftCoefficient153=I[153];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[154] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 164: `poly ShiftCoefficient154=I[154];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[155] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 165: `poly ShiftCoefficient155=I[155];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[156] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 166: `poly ShiftCoefficient156=I[156];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[157] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 167: `poly ShiftCoefficient157=I[157];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[158] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 168: `poly ShiftCoefficient158=I[158];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[159] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 169: `poly ShiftCoefficient159=I[159];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[160] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 170: `poly ShiftCoefficient160=I[160];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[161] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 171: `poly ShiftCoefficient161=I[161];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[162] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 172: `poly OffsetRow162=I[162];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[163] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 173: `poly OffsetUnit163=I[163];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[164] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 174: `poly ShiftCoefficient164=I[164];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[165] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 175: `poly ShiftCoefficient165=I[165];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[166] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 176: `poly ShiftCoefficient166=I[166];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[167] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 177: `poly ShiftCoefficient167=I[167];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[168] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 178: `poly ShiftCoefficient168=I[168];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[169] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 179: `poly ShiftCoefficient169=I[169];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[170] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 180: `poly ShiftCoefficient170=I[170];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[171] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 181: `poly ShiftCoefficient171=I[171];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[172] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 182: `poly ShiftCoefficient172=I[172];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[173] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 183: `poly ShiftCoefficient173=I[173];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[174] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 184: `poly OffsetRow174=I[174];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[175] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 185: `poly OffsetUnit175=I[175];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[176] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 186: `poly ShiftCoefficient176=I[176];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[177] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 187: `poly ShiftCoefficient177=I[177];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[178] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 188: `poly ShiftCoefficient178=I[178];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[179] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 189: `poly ShiftCoefficient179=I[179];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[180] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 190: `poly ShiftCoefficient180=I[180];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[181] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 191: `poly ShiftCoefficient181=I[181];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[182] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 192: `poly ShiftCoefficient182=I[182];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[183] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 193: `poly ShiftCoefficient183=I[183];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[184] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 194: `poly ShiftCoefficient184=I[184];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[185] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 195: `poly ShiftCoefficient185=I[185];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[186] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 196: `poly OffsetRow186=I[186];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[187] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 197: `poly OffsetUnit187=I[187];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[188] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 198: `poly ShiftCoefficient188=I[188];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[189] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 199: `poly ShiftCoefficient189=I[189];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[190] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 200: `poly ShiftCoefficient190=I[190];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[191] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 201: `poly ShiftCoefficient191=I[191];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[192] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 202: `poly ShiftCoefficient192=I[192];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[193] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 203: `poly ShiftCoefficient193=I[193];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[194] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 204: `poly OffsetRow194=I[194];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[195] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 205: `poly OffsetUnit195=I[195];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[196] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 206: `poly ShiftCoefficient196=I[196];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[197] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 207: `poly ShiftCoefficient197=I[197];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[198] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 208: `poly ShiftCoefficient198=I[198];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[199] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 209: `poly ShiftCoefficient199=I[199];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[200] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 210: `poly ShiftCoefficient200=I[200];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[201] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 211: `poly ShiftCoefficient201=I[201];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[202] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 212: `poly ShiftCoefficient202=I[202];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[203] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 213: `poly ShiftCoefficient203=I[203];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[204] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 214: `poly ShiftCoefficient204=I[204];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[205] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 215: `poly ShiftCoefficient205=I[205];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[206] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 216: `poly OffsetRow206=I[206];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[207] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 217: `poly OffsetUnit207=I[207];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[208] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 218: `poly ShiftCoefficient208=I[208];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[209] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 219: `poly ShiftCoefficient209=I[209];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[210] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 220: `poly ShiftCoefficient210=I[210];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[211] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 221: `poly ShiftCoefficient211=I[211];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[212] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 222: `poly ShiftCoefficient212=I[212];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[213] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 223: `poly ShiftCoefficient213=I[213];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[214] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 224: `poly ShiftCoefficient214=I[214];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[215] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 225: `poly ShiftCoefficient215=I[215];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[216] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 226: `poly ShiftCoefficient216=I[216];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[217] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 227: `poly ShiftCoefficient217=I[217];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[218] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 228: `poly OffsetRow218=I[218];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[219] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 229: `poly OffsetUnit219=I[219];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[220] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 230: `poly ShiftCoefficient220=I[220];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[221] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 231: `poly ShiftCoefficient221=I[221];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[222] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 232: `poly ShiftCoefficient222=I[222];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[223] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 233: `poly ShiftCoefficient223=I[223];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[224] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 234: `poly ShiftCoefficient224=I[224];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[225] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 235: `poly ShiftCoefficient225=I[225];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[226] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 236: `poly ShiftCoefficient226=I[226];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[227] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 237: `poly ShiftCoefficient227=I[227];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[228] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 238: `poly ShiftCoefficient228=I[228];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[229] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 239: `poly ShiftCoefficient229=I[229];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[230] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 240: `poly OffsetRow230=I[230];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[231] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 241: `poly OffsetUnit231=I[231];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[232] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 242: `poly ShiftCoefficient232=I[232];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[233] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 243: `poly ShiftCoefficient233=I[233];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[234] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 244: `poly ShiftCoefficient234=I[234];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[235] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 245: `poly ShiftCoefficient235=I[235];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[236] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 246: `poly ShiftCoefficient236=I[236];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[237] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 247: `poly ShiftCoefficient237=I[237];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[238] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 248: `poly ShiftCoefficient238=I[238];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[239] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 249: `poly ShiftCoefficient239=I[239];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[240] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 250: `poly ShiftCoefficient240=I[240];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[241] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 251: `poly ShiftCoefficient241=I[241];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[242] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 252: `poly ShiftCoefficient242=I[242];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[243] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 253: `poly ShiftCoefficient243=I[243];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[244] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 254: `poly ShiftCoefficient244=I[244];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[245] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 255: `poly ShiftCoefficient245=I[245];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[246] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 256: `poly ShiftCoefficient246=I[246];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[247] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 257: `poly OffsetRow247=I[247];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[248] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 258: `poly OffsetUnit248=I[248];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[249] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 259: `poly ScaledExpected249=I[249];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[250] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 260: `poly ScaledSource250=I[250];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[251] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 261: `poly ScaledExpected251=I[251];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[252] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 262: `poly ScaledSource252=I[252];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[253] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 263: `poly ScaledExpected253=I[253];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[254] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 264: `poly ScaledSource254=I[254];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[255] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 265: `poly ScaledExpected255=I[255];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[256] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 266: `poly ScaledSource256=I[256];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[257] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 267: `poly ScaledExpected257=I[257];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[258] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 268: `poly ScaledSource258=I[258];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[259] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 269: `poly ScaledExpected259=I[259];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[260] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 270: `poly ScaledSource260=I[260];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[261] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 271: `poly ScaledExpected261=I[261];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[262] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 272: `poly ScaledSource262=I[262];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[263] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 273: `poly ScaledExpected263=I[263];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[264] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 274: `poly ScaledSource264=I[264];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[265] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 275: `poly ScaledExpected265=I[265];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[266] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 276: `poly ScaledSource266=I[266];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[267] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 277: `poly ScaledExpected267=I[267];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[268] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 278: `poly ScaledSource268=I[268];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[269] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 279: `poly ScaledExpected269=I[269];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[270] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 280: `poly ScaledSource270=I[270];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[271] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 281: `poly ScaledExpected271=I[271];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[272] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 282: `poly ScaledSource272=I[272];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[273] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 283: `poly LiteralStrictInput273=I[273];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[274] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 284: `poly LiteralStrictInput274=I[274];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[275] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 285: `poly LiteralStrictInput275=I[275];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[276] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 286: `poly LiteralStrictInput276=I[276];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[277] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 287: `poly LiteralStrictInput277=I[277];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[278] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 288: `poly LiteralStrictInput278=I[278];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[279] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 289: `poly LiteralStrictInput279=I[279];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[280] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 290: `poly LiteralStrictInput280=I[280];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[281] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 291: `poly LiteralStrictInput281=I[281];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[282] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 292: `poly LiteralStrictInput282=I[282];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[283] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 293: `poly LiteralStrictInput283=I[283];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[284] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 294: `poly LiteralStrictInput284=I[284];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[285] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 295: `poly LiteralStrictInput285=I[285];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[286] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 296: `poly AugmentedMember286=I[286];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[287] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 297: `poly Multiplier287=I[287];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[288] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 298: `poly Multiplier288=I[288];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[289] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 299: `poly Multiplier289=I[289];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[290] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 300: `poly Multiplier290=I[290];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[291] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 301: `poly Multiplier291=I[291];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[292] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 302: `poly Multiplier292=I[292];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[293] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 303: `poly Multiplier293=I[293];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[294] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 304: `poly Multiplier294=I[294];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[295] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 305: `poly Multiplier295=I[295];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[296] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 306: `poly Multiplier296=I[296];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[297] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 307: `poly Multiplier297=I[297];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[298] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 308: `poly Multiplier298=I[298];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[299] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 309: `poly Multiplier299=I[299];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[300] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 310: `poly LiteralAugmentedInput300=I[300];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[301] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 311: `poly AugmentedMember301=I[301];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[302] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 312: `poly Multiplier302=I[302];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[303] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 313: `poly Multiplier303=I[303];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[304] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 314: `poly Multiplier304=I[304];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[305] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 315: `poly Multiplier305=I[305];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[306] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 316: `poly Multiplier306=I[306];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[307] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 317: `poly Multiplier307=I[307];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[308] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 318: `poly Multiplier308=I[308];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[309] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 319: `poly Multiplier309=I[309];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[310] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 320: `poly Multiplier310=I[310];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[311] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 321: `poly Multiplier311=I[311];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[312] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 322: `poly Multiplier312=I[312];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[313] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 323: `poly Multiplier313=I[313];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[314] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 324: `poly Multiplier314=I[314];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[315] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 325: `poly LiteralAugmentedInput315=I[315];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[316] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 326: `poly AugmentedMember316=I[316];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[317] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 327: `poly Multiplier317=I[317];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[318] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 328: `poly Multiplier318=I[318];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[319] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 329: `poly Multiplier319=I[319];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[320] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 330: `poly Multiplier320=I[320];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[321] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 331: `poly Multiplier321=I[321];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[322] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 332: `poly Multiplier322=I[322];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[323] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 333: `poly Multiplier323=I[323];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[324] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 334: `poly Multiplier324=I[324];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[325] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 335: `poly Multiplier325=I[325];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[326] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 336: `poly Multiplier326=I[326];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[327] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 337: `poly Multiplier327=I[327];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[328] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 338: `poly Multiplier328=I[328];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[329] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 339: `poly Multiplier329=I[329];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[330] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 340: `poly LiteralAugmentedInput330=I[330];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[331] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 341: `poly AugmentedMember331=I[331];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[332] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 342: `poly Multiplier332=I[332];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[333] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 343: `poly Multiplier333=I[333];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[334] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 344: `poly Multiplier334=I[334];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[335] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 345: `poly Multiplier335=I[335];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[336] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 346: `poly Multiplier336=I[336];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[337] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 347: `poly Multiplier337=I[337];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[338] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 348: `poly Multiplier338=I[338];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[339] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 349: `poly Multiplier339=I[339];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[340] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 350: `poly Multiplier340=I[340];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[341] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 351: `poly Multiplier341=I[341];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[342] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 352: `poly Multiplier342=I[342];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[343] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 353: `poly Multiplier343=I[343];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[344] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 354: `poly Multiplier344=I[344];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[345] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 355: `poly LiteralAugmentedInput345=I[345];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[346] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 356: `poly AugmentedMember346=I[346];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[347] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 357: `poly Multiplier347=I[347];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[348] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 358: `poly Multiplier348=I[348];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[349] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 359: `poly Multiplier349=I[349];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[350] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 360: `poly Multiplier350=I[350];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[351] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 361: `poly Multiplier351=I[351];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[352] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 362: `poly Multiplier352=I[352];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[353] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 363: `poly Multiplier353=I[353];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[354] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 364: `poly Multiplier354=I[354];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[355] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 365: `poly Multiplier355=I[355];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[356] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 366: `poly Multiplier356=I[356];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[357] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 367: `poly Multiplier357=I[357];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[358] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 368: `poly Multiplier358=I[358];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[359] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 369: `poly Multiplier359=I[359];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[360] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 370: `poly LiteralAugmentedInput360=I[360];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[361] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 371: `poly AugmentedMember361=I[361];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[362] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 372: `poly Multiplier362=I[362];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[363] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 373: `poly Multiplier363=I[363];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[364] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 374: `poly Multiplier364=I[364];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[365] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 375: `poly Multiplier365=I[365];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[366] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 376: `poly Multiplier366=I[366];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[367] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 377: `poly Multiplier367=I[367];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[368] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 378: `poly Multiplier368=I[368];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[369] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 379: `poly Multiplier369=I[369];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[370] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 380: `poly Multiplier370=I[370];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[371] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 381: `poly Multiplier371=I[371];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[372] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 382: `poly Multiplier372=I[372];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[373] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 383: `poly Multiplier373=I[373];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[374] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 384: `poly Multiplier374=I[374];`
+   ? expected poly-expression. type 'help poly;'
+   ? wrong range[375] in ideal/module _(84)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 385: `poly LiteralAugmentedInput375=I[375];`
+   ? expected poly-expression. type 'help poly;'
+   ? identifier `Top` in use
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 386: `54,LiteralSource55;int i;int j;poly coefficient;poly pivot;poly c;int matched;`
+   ? wrong type declaration. type 'help ideal;'
+   ? size(`package`) failed
+   ? expected size(`bigint`)
+   ? expected size(`number`)
+   ? expected size(`resolution`)
+   ? expected size(`string`)
+   ? expected size(`poly`)
+   ? expected size(`vector`)
+   ? expected size(`ideal`)
+   ? expected size(`module`)
+   ? expected size(`matrix`)
+   ? expected size(`intvec`)
+   ? expected size(`intmat`)
+   ? expected size(`bigintmat`)
+   ? expected size(`bigintvec`)
+   ? expected size(`list`)
+   ? expected size(`ring`)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 386: `forif (!(i<=size(Current))) break;`
+   ? `package` [ `int` failed
+   ? expected `intvec` [ `int`
+   ? expected `bigintvec` [ `int`
+   ? expected `ideal` [ `int`
+   ? expected `map` [ `int`
+   ? expected `module` [ `int`
+   ? expected `string` [ `int`
+   ? expected `list` [ `int`
+   ? expected `poly` [ `int`
+   ? expected `polyBucket` [ `int`
+   ? expected `vector` [ `int`
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 388: `alPivotCoefficient57;if(!tauUnit(coefficient)){ERROR("NONUNIT_NORMAL_PIVOT");}`
+   ? size(`package`) failed
+   ? expected size(`bigint`)
+   ? expected size(`number`)
+   ? expected size(`resolution`)
+   ? expected size(`string`)
+   ? expected size(`poly`)
+   ? expected size(`vector`)
+   ? expected size(`ideal`)
+   ? expected size(`module`)
+   ? expected size(`matrix`)
+   ? expected size(`intvec`)
+   ? expected size(`intmat`)
+   ? expected size(`bigintmat`)
+   ? expected size(`bigintvec`)
+   ? expected size(`list`)
+   ? expected size(`ring`)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 388: `forif (!(i<=size(Current))) break;`
+   ? `package` [ `int` failed
+   ? expected `intvec` [ `int`
+   ? expected `bigintvec` [ `int`
+   ? expected `ideal` [ `int`
+   ? expected `map` [ `int`
+   ? expected `module` [ `int`
+   ? expected `string` [ `int`
+   ? expected `list` [ `int`
+   ? expected `poly` [ `int`
+   ? expected `polyBucket` [ `int`
+   ? expected `vector` [ `int`
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 389: `forif (!(i<=size(Current))) break;`
+   ? `package` [ `int` failed
+   ? expected `intvec` [ `int`
+   ? expected `bigintvec` [ `int`
+   ? expected `ideal` [ `int`
+   ? expected `map` [ `int`
+   ? expected `module` [ `int`
+   ? expected `string` [ `int`
+   ? expected `list` [ `int`
+   ? expected `poly` [ `int`
+   ? expected `polyBucket` [ `int`
+   ? expected `vector` [ `int`
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 390: `alPivotCoefficient59;if(!tauUnit(coefficient)){ERROR("NONUNIT_NORMAL_PIVOT");}`
+   ? size(`package`) failed
+   ? expected size(`bigint`)
+   ? expected size(`number`)
+   ? expected size(`resolution`)
+   ? expected size(`string`)
+   ? expected size(`poly`)
+   ? expected size(`vector`)
+   ? expected size(`ideal`)
+   ? expected size(`module`)
+   ? expected size(`matrix`)
+   ? expected size(`intvec`)
+   ? expected size(`intmat`)
+   ? expected size(`bigintmat`)
+   ? expected size(`bigintvec`)
+   ? expected size(`list`)
+   ? expected size(`ring`)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 390: `forif (!(i<=size(Current))) break;`
+   ? `package` [ `int` failed
+   ? expected `intvec` [ `int`
+   ? expected `bigintvec` [ `int`
+   ? expected `ideal` [ `int`
+   ? expected `map` [ `int`
+   ? expected `module` [ `int`
+   ? expected `string` [ `int`
+   ? expected `list` [ `int`
+   ? expected `poly` [ `int`
+   ? expected `polyBucket` [ `int`
+   ? expected `vector` [ `int`
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 391: `forif (!(i<=size(Current))) break;`
+   ? `package` [ `int` failed
+   ? expected `intvec` [ `int`
+   ? expected `bigintvec` [ `int`
+   ? expected `ideal` [ `int`
+   ? expected `map` [ `int`
+   ? expected `module` [ `int`
+   ? expected `string` [ `int`
+   ? expected `list` [ `int`
+   ? expected `poly` [ `int`
+   ? expected `polyBucket` [ `int`
+   ? expected `vector` [ `int`
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 392: `alPivotCoefficient61;if(!tauUnit(coefficient)){ERROR("NONUNIT_NORMAL_PIVOT");}`
+   ? size(`package`) failed
+   ? expected size(`bigint`)
+   ? expected size(`number`)
+   ? expected size(`resolution`)
+   ? expected size(`string`)
+   ? expected size(`poly`)
+   ? expected size(`vector`)
+   ? expected size(`ideal`)
+   ? expected size(`module`)
+   ? expected size(`matrix`)
+   ? expected size(`intvec`)
+   ? expected size(`intmat`)
+   ? expected size(`bigintmat`)
+   ? expected size(`bigintvec`)
+   ? expected size(`list`)
+   ? expected size(`ring`)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 392: `forif (!(i<=size(Current))) break;`
+   ? `package` [ `int` failed
+   ? expected `intvec` [ `int`
+   ? expected `bigintvec` [ `int`
+   ? expected `ideal` [ `int`
+   ? expected `map` [ `int`
+   ? expected `module` [ `int`
+   ? expected `string` [ `int`
+   ? expected `list` [ `int`
+   ? expected `poly` [ `int`
+   ? expected `polyBucket` [ `int`
+   ? expected `vector` [ `int`
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 393: `forif (!(i<=size(Current))) break;`
+   ? `package` [ `int` failed
+   ? expected `intvec` [ `int`
+   ? expected `bigintvec` [ `int`
+   ? expected `ideal` [ `int`
+   ? expected `map` [ `int`
+   ? expected `module` [ `int`
+   ? expected `string` [ `int`
+   ? expected `list` [ `int`
+   ? expected `poly` [ `int`
+   ? expected `polyBucket` [ `int`
+   ? expected `vector` [ `int`
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 394: `alPivotCoefficient63;if(!tauUnit(coefficient)){ERROR("NONUNIT_NORMAL_PIVOT");}`
+   ? size(`package`) failed
+   ? expected size(`bigint`)
+   ? expected size(`number`)
+   ? expected size(`resolution`)
+   ? expected size(`string`)
+   ? expected size(`poly`)
+   ? expected size(`vector`)
+   ? expected size(`ideal`)
+   ? expected size(`module`)
+   ? expected size(`matrix`)
+   ? expected size(`intvec`)
+   ? expected size(`intmat`)
+   ? expected size(`bigintmat`)
+   ? expected size(`bigintvec`)
+   ? expected size(`list`)
+   ? expected size(`ring`)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 394: `forif (!(i<=size(Current))) break;`
+   ? `package` [ `int` failed
+   ? expected `intvec` [ `int`
+   ? expected `bigintvec` [ `int`
+   ? expected `ideal` [ `int`
+   ? expected `map` [ `int`
+   ? expected `module` [ `int`
+   ? expected `string` [ `int`
+   ? expected `list` [ `int`
+   ? expected `poly` [ `int`
+   ? expected `polyBucket` [ `int`
+   ? expected `vector` [ `int`
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 395: `forif (!(i<=size(Current))) break;`
+   ? `package` [ `int` failed
+   ? expected `intvec` [ `int`
+   ? expected `bigintvec` [ `int`
+   ? expected `ideal` [ `int`
+   ? expected `map` [ `int`
+   ? expected `module` [ `int`
+   ? expected `string` [ `int`
+   ? expected `list` [ `int`
+   ? expected `poly` [ `int`
+   ? expected `polyBucket` [ `int`
+   ? expected `vector` [ `int`
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 396: `alPivotCoefficient65;if(!tauUnit(coefficient)){ERROR("NONUNIT_NORMAL_PIVOT");}`
+   ? size(`package`) failed
+   ? expected size(`bigint`)
+   ? expected size(`number`)
+   ? expected size(`resolution`)
+   ? expected size(`string`)
+   ? expected size(`poly`)
+   ? expected size(`vector`)
+   ? expected size(`ideal`)
+   ? expected size(`module`)
+   ? expected size(`matrix`)
+   ? expected size(`intvec`)
+   ? expected size(`intmat`)
+   ? expected size(`bigintmat`)
+   ? expected size(`bigintvec`)
+   ? expected size(`list`)
+   ? expected size(`ring`)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 396: `forif (!(i<=size(Current))) break;`
+   ? `package` [ `int` failed
+   ? expected `intvec` [ `int`
+   ? expected `bigintvec` [ `int`
+   ? expected `ideal` [ `int`
+   ? expected `map` [ `int`
+   ? expected `module` [ `int`
+   ? expected `string` [ `int`
+   ? expected `list` [ `int`
+   ? expected `poly` [ `int`
+   ? expected `polyBucket` [ `int`
+   ? expected `vector` [ `int`
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 397: `forif (!(i<=size(Current))) break;`
+   ? `package` [ `int` failed
+   ? expected `intvec` [ `int`
+   ? expected `bigintvec` [ `int`
+   ? expected `ideal` [ `int`
+   ? expected `map` [ `int`
+   ? expected `module` [ `int`
+   ? expected `string` [ `int`
+   ? expected `list` [ `int`
+   ? expected `poly` [ `int`
+   ? expected `polyBucket` [ `int`
+   ? expected `vector` [ `int`
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 398: `alPivotCoefficient67;if(!tauUnit(coefficient)){ERROR("NONUNIT_NORMAL_PIVOT");}`
+   ? size(`package`) failed
+   ? expected size(`bigint`)
+   ? expected size(`number`)
+   ? expected size(`resolution`)
+   ? expected size(`string`)
+   ? expected size(`poly`)
+   ? expected size(`vector`)
+   ? expected size(`ideal`)
+   ? expected size(`module`)
+   ? expected size(`matrix`)
+   ? expected size(`intvec`)
+   ? expected size(`intmat`)
+   ? expected size(`bigintmat`)
+   ? expected size(`bigintvec`)
+   ? expected size(`list`)
+   ? expected size(`ring`)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 398: `forif (!(i<=size(Current))) break;`
+   ? `package` [ `int` failed
+   ? expected `intvec` [ `int`
+   ? expected `bigintvec` [ `int`
+   ? expected `ideal` [ `int`
+   ? expected `map` [ `int`
+   ? expected `module` [ `int`
+   ? expected `string` [ `int`
+   ? expected `list` [ `int`
+   ? expected `poly` [ `int`
+   ? expected `polyBucket` [ `int`
+   ? expected `vector` [ `int`
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 399: `forif (!(i<=size(Current))) break;`
+   ? `package` [ `int` failed
+   ? expected `intvec` [ `int`
+   ? expected `bigintvec` [ `int`
+   ? expected `ideal` [ `int`
+   ? expected `map` [ `int`
+   ? expected `module` [ `int`
+   ? expected `string` [ `int`
+   ? expected `list` [ `int`
+   ? expected `poly` [ `int`
+   ? expected `polyBucket` [ `int`
+   ? expected `vector` [ `int`
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 400: `alPivotCoefficient69;if(!tauUnit(coefficient)){ERROR("NONUNIT_NORMAL_PIVOT");}`
+   ? size(`package`) failed
+   ? expected size(`bigint`)
+   ? expected size(`number`)
+   ? expected size(`resolution`)
+   ? expected size(`string`)
+   ? expected size(`poly`)
+   ? expected size(`vector`)
+   ? expected size(`ideal`)
+   ? expected size(`module`)
+   ? expected size(`matrix`)
+   ? expected size(`intvec`)
+   ? expected size(`intmat`)
+   ? expected size(`bigintmat`)
+   ? expected size(`bigintvec`)
+   ? expected size(`list`)
+   ? expected size(`ring`)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 400: `forif (!(i<=size(Current))) break;`
+   ? `package` [ `int` failed
+   ? expected `intvec` [ `int`
+   ? expected `bigintvec` [ `int`
+   ? expected `ideal` [ `int`
+   ? expected `map` [ `int`
+   ? expected `module` [ `int`
+   ? expected `string` [ `int`
+   ? expected `list` [ `int`
+   ? expected `poly` [ `int`
+   ? expected `polyBucket` [ `int`
+   ? expected `vector` [ `int`
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 401: `forif (!(i<=size(Current))) break;`
+   ? `package` [ `int` failed
+   ? expected `intvec` [ `int`
+   ? expected `bigintvec` [ `int`
+   ? expected `ideal` [ `int`
+   ? expected `map` [ `int`
+   ? expected `module` [ `int`
+   ? expected `string` [ `int`
+   ? expected `list` [ `int`
+   ? expected `poly` [ `int`
+   ? expected `polyBucket` [ `int`
+   ? expected `vector` [ `int`
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 402: `alPivotCoefficient71;if(!tauUnit(coefficient)){ERROR("NONUNIT_NORMAL_PIVOT");}`
+   ? size(`package`) failed
+   ? expected size(`bigint`)
+   ? expected size(`number`)
+   ? expected size(`resolution`)
+   ? expected size(`string`)
+   ? expected size(`poly`)
+   ? expected size(`vector`)
+   ? expected size(`ideal`)
+   ? expected size(`module`)
+   ? expected size(`matrix`)
+   ? expected size(`intvec`)
+   ? expected size(`intmat`)
+   ? expected size(`bigintmat`)
+   ? expected size(`bigintvec`)
+   ? expected size(`list`)
+   ? expected size(`ring`)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 402: `forif (!(i<=size(Current))) break;`
+   ? `package` [ `int` failed
+   ? expected `intvec` [ `int`
+   ? expected `bigintvec` [ `int`
+   ? expected `ideal` [ `int`
+   ? expected `map` [ `int`
+   ? expected `module` [ `int`
+   ? expected `string` [ `int`
+   ? expected `list` [ `int`
+   ? expected `poly` [ `int`
+   ? expected `polyBucket` [ `int`
+   ? expected `vector` [ `int`
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 403: `forif (!(i<=size(Current))) break;`
+   ? `package` [ `int` failed
+   ? expected `intvec` [ `int`
+   ? expected `bigintvec` [ `int`
+   ? expected `ideal` [ `int`
+   ? expected `map` [ `int`
+   ? expected `module` [ `int`
+   ? expected `string` [ `int`
+   ? expected `list` [ `int`
+   ? expected `poly` [ `int`
+   ? expected `polyBucket` [ `int`
+   ? expected `vector` [ `int`
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 404: `alPivotCoefficient73;if(!tauUnit(coefficient)){ERROR("NONUNIT_NORMAL_PIVOT");}`
+   ? size(`package`) failed
+   ? expected size(`bigint`)
+   ? expected size(`number`)
+   ? expected size(`resolution`)
+   ? expected size(`string`)
+   ? expected size(`poly`)
+   ? expected size(`vector`)
+   ? expected size(`ideal`)
+   ? expected size(`module`)
+   ? expected size(`matrix`)
+   ? expected size(`intvec`)
+   ? expected size(`intmat`)
+   ? expected size(`bigintmat`)
+   ? expected size(`bigintvec`)
+   ? expected size(`list`)
+   ? expected size(`ring`)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 404: `forif (!(i<=size(Current))) break;`
+   ? `package` [ `int` failed
+   ? expected `intvec` [ `int`
+   ? expected `bigintvec` [ `int`
+   ? expected `ideal` [ `int`
+   ? expected `map` [ `int`
+   ? expected `module` [ `int`
+   ? expected `string` [ `int`
+   ? expected `list` [ `int`
+   ? expected `poly` [ `int`
+   ? expected `polyBucket` [ `int`
+   ? expected `vector` [ `int`
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 405: `forif (!(i<=size(Current))) break;`
+   ? `package` [ `int` failed
+   ? expected `intvec` [ `int`
+   ? expected `bigintvec` [ `int`
+   ? expected `ideal` [ `int`
+   ? expected `map` [ `int`
+   ? expected `module` [ `int`
+   ? expected `string` [ `int`
+   ? expected `list` [ `int`
+   ? expected `poly` [ `int`
+   ? expected `polyBucket` [ `int`
+   ? expected `vector` [ `int`
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 406: `alPivotCoefficient75;if(!tauUnit(coefficient)){ERROR("NONUNIT_NORMAL_PIVOT");}`
+   ? size(`package`) failed
+   ? expected size(`bigint`)
+   ? expected size(`number`)
+   ? expected size(`resolution`)
+   ? expected size(`string`)
+   ? expected size(`poly`)
+   ? expected size(`vector`)
+   ? expected size(`ideal`)
+   ? expected size(`module`)
+   ? expected size(`matrix`)
+   ? expected size(`intvec`)
+   ? expected size(`intmat`)
+   ? expected size(`bigintmat`)
+   ? expected size(`bigintvec`)
+   ? expected size(`list`)
+   ? expected size(`ring`)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 406: `forif (!(i<=size(Current))) break;`
+   ? `package` [ `int` failed
+   ? expected `intvec` [ `int`
+   ? expected `bigintvec` [ `int`
+   ? expected `ideal` [ `int`
+   ? expected `map` [ `int`
+   ? expected `module` [ `int`
+   ? expected `string` [ `int`
+   ? expected `list` [ `int`
+   ? expected `poly` [ `int`
+   ? expected `polyBucket` [ `int`
+   ? expected `vector` [ `int`
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 407: `forif (!(i<=size(Current))) break;`
+   ? `package` [ `int` failed
+   ? expected `intvec` [ `int`
+   ? expected `bigintvec` [ `int`
+   ? expected `ideal` [ `int`
+   ? expected `map` [ `int`
+   ? expected `module` [ `int`
+   ? expected `string` [ `int`
+   ? expected `list` [ `int`
+   ? expected `poly` [ `int`
+   ? expected `polyBucket` [ `int`
+   ? expected `vector` [ `int`
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 408: `alPivotCoefficient77;if(!tauUnit(coefficient)){ERROR("NONUNIT_NORMAL_PIVOT");}`
+   ? size(`package`) failed
+   ? expected size(`bigint`)
+   ? expected size(`number`)
+   ? expected size(`resolution`)
+   ? expected size(`string`)
+   ? expected size(`poly`)
+   ? expected size(`vector`)
+   ? expected size(`ideal`)
+   ? expected size(`module`)
+   ? expected size(`matrix`)
+   ? expected size(`intvec`)
+   ? expected size(`intmat`)
+   ? expected size(`bigintmat`)
+   ? expected size(`bigintvec`)
+   ? expected size(`list`)
+   ? expected size(`ring`)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 408: `forif (!(i<=size(Current))) break;`
+   ? `package` [ `int` failed
+   ? expected `intvec` [ `int`
+   ? expected `bigintvec` [ `int`
+   ? expected `ideal` [ `int`
+   ? expected `map` [ `int`
+   ? expected `module` [ `int`
+   ? expected `string` [ `int`
+   ? expected `list` [ `int`
+   ? expected `poly` [ `int`
+   ? expected `polyBucket` [ `int`
+   ? expected `vector` [ `int`
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 409: `forif (!(i<=size(Current))) break;`
+   ? `package` [ `int` failed
+   ? expected `intvec` [ `int`
+   ? expected `bigintvec` [ `int`
+   ? expected `ideal` [ `int`
+   ? expected `map` [ `int`
+   ? expected `module` [ `int`
+   ? expected `string` [ `int`
+   ? expected `list` [ `int`
+   ? expected `poly` [ `int`
+   ? expected `polyBucket` [ `int`
+   ? expected `vector` [ `int`
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 410: `alPivotCoefficient79;if(!tauUnit(coefficient)){ERROR("NONUNIT_NORMAL_PIVOT");}`
+   ? size(`package`) failed
+   ? expected size(`bigint`)
+   ? expected size(`number`)
+   ? expected size(`resolution`)
+   ? expected size(`string`)
+   ? expected size(`poly`)
+   ? expected size(`vector`)
+   ? expected size(`ideal`)
+   ? expected size(`module`)
+   ? expected size(`matrix`)
+   ? expected size(`intvec`)
+   ? expected size(`intmat`)
+   ? expected size(`bigintmat`)
+   ? expected size(`bigintvec`)
+   ? expected size(`list`)
+   ? expected size(`ring`)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 410: `forif (!(i<=size(Current))) break;`
+   ? `package` [ `int` failed
+   ? expected `intvec` [ `int`
+   ? expected `bigintvec` [ `int`
+   ? expected `ideal` [ `int`
+   ? expected `map` [ `int`
+   ? expected `module` [ `int`
+   ? expected `string` [ `int`
+   ? expected `list` [ `int`
+   ? expected `poly` [ `int`
+   ? expected `polyBucket` [ `int`
+   ? expected `vector` [ `int`
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 411: `forif (!(i<=size(Current))) break;`
+   ? `package` [ `int` failed
+   ? expected `intvec` [ `int`
+   ? expected `bigintvec` [ `int`
+   ? expected `ideal` [ `int`
+   ? expected `map` [ `int`
+   ? expected `module` [ `int`
+   ? expected `string` [ `int`
+   ? expected `list` [ `int`
+   ? expected `poly` [ `int`
+   ? expected `polyBucket` [ `int`
+   ? expected `vector` [ `int`
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 412: `alPivotCoefficient81;if(!tauUnit(coefficient)){ERROR("NONUNIT_NORMAL_PIVOT");}`
+   ? size(`package`) failed
+   ? expected size(`bigint`)
+   ? expected size(`number`)
+   ? expected size(`resolution`)
+   ? expected size(`string`)
+   ? expected size(`poly`)
+   ? expected size(`vector`)
+   ? expected size(`ideal`)
+   ? expected size(`module`)
+   ? expected size(`matrix`)
+   ? expected size(`intvec`)
+   ? expected size(`intmat`)
+   ? expected size(`bigintmat`)
+   ? expected size(`bigintvec`)
+   ? expected size(`list`)
+   ? expected size(`ring`)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 412: `forif (!(i<=size(Current))) break;`
+   ? `package` [ `int` failed
+   ? expected `intvec` [ `int`
+   ? expected `bigintvec` [ `int`
+   ? expected `ideal` [ `int`
+   ? expected `map` [ `int`
+   ? expected `module` [ `int`
+   ? expected `string` [ `int`
+   ? expected `list` [ `int`
+   ? expected `poly` [ `int`
+   ? expected `polyBucket` [ `int`
+   ? expected `vector` [ `int`
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 413: `forif (!(i<=size(Current))) break;`
+   ? `package` [ `int` failed
+   ? expected `intvec` [ `int`
+   ? expected `bigintvec` [ `int`
+   ? expected `ideal` [ `int`
+   ? expected `map` [ `int`
+   ? expected `module` [ `int`
+   ? expected `string` [ `int`
+   ? expected `list` [ `int`
+   ? expected `poly` [ `int`
+   ? expected `polyBucket` [ `int`
+   ? expected `vector` [ `int`
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 414: `alPivotCoefficient83;if(!tauUnit(coefficient)){ERROR("NONUNIT_NORMAL_PIVOT");}`
+   ? size(`package`) failed
+   ? expected size(`bigint`)
+   ? expected size(`number`)
+   ? expected size(`resolution`)
+   ? expected size(`string`)
+   ? expected size(`poly`)
+   ? expected size(`vector`)
+   ? expected size(`ideal`)
+   ? expected size(`module`)
+   ? expected size(`matrix`)
+   ? expected size(`intvec`)
+   ? expected size(`intmat`)
+   ? expected size(`bigintmat`)
+   ? expected size(`bigintvec`)
+   ? expected size(`list`)
+   ? expected size(`ring`)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 414: `forif (!(i<=size(Current))) break;`
+   ? `package` [ `int` failed
+   ? expected `intvec` [ `int`
+   ? expected `bigintvec` [ `int`
+   ? expected `ideal` [ `int`
+   ? expected `map` [ `int`
+   ? expected `module` [ `int`
+   ? expected `string` [ `int`
+   ? expected `list` [ `int`
+   ? expected `poly` [ `int`
+   ? expected `polyBucket` [ `int`
+   ? expected `vector` [ `int`
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 415: `forif (!(i<=size(Current))) break;`
+   ? `package` [ `int` failed
+   ? expected `intvec` [ `int`
+   ? expected `bigintvec` [ `int`
+   ? expected `ideal` [ `int`
+   ? expected `map` [ `int`
+   ? expected `module` [ `int`
+   ? expected `string` [ `int`
+   ? expected `list` [ `int`
+   ? expected `poly` [ `int`
+   ? expected `polyBucket` [ `int`
+   ? expected `vector` [ `int`
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 416: `alPivotCoefficient85;if(!tauUnit(coefficient)){ERROR("NONUNIT_NORMAL_PIVOT");}`
+   ? `NormalPivotCoefficient85` is undefined
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 416: `alPivotCoefficient85;if(!tauUnit(coefficient)){ERROR("NONUNIT_NORMAL_PIVOT");}`
+   ? size(`package`) failed
+   ? expected size(`bigint`)
+   ? expected size(`number`)
+   ? expected size(`resolution`)
+   ? expected size(`string`)
+   ? expected size(`poly`)
+   ? expected size(`vector`)
+   ? expected size(`ideal`)
+   ? expected size(`module`)
+   ? expected size(`matrix`)
+   ? expected size(`intvec`)
+   ? expected size(`intmat`)
+   ? expected size(`bigintmat`)
+   ? expected size(`bigintvec`)
+   ? expected size(`list`)
+   ? expected size(`ring`)
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 416: `forif (!(i<=size(Current))) break;`
+   ? `package` [ `int` failed
+   ? expected `intvec` [ `int`
+   ? expected `bigintvec` [ `int`
+   ? expected `ideal` [ `int`
+   ? expected `map` [ `int`
+   ? expected `module` [ `int`
+   ? expected `string` [ `int`
+   ? expected `list` [ `int`
+   ? expected `poly` [ `int`
+   ? expected `polyBucket` [ `int`
+   ? expected `vector` [ `int`
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 417: `forif (!(i<=size(Current))) break;`
+   ? can not convert $INVALID$(RetainedNormalResidual86) -> matrix
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 418: `Rows(Current,Saved);print("LITERAL_J10_ALL_NORMAL_PIVOTS_AND_RESIDUALS_PASS");`
+   ? expected ideal-expression. type 'help ideal;'
+   ? `ideal`(left) = `package` is not supported
+   ? expected `ideal` = `ideal`
+   ? expected `ideal` = `module`
+   ? expected `ideal` = `matrix`
+   ? error occurred in or before ::sameRows line 0: `parameter ideal left; parameter ideal right; `
+   ? wrong type declaration. type 'help ideal;'
+   ? leaving ::sameRows (0)
+   skipping text from `;` error at token `)`
+LITERAL_J10_ALL_NORMAL_PIVOTS_AND_RESIDUALS_PASS
+   ? `Saved` is not defined
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 418: `forif (!(i<=size(Saved))) break;`
+   ? `Saved` is undefined
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 420: `Current=Saved;`
+   ? `BackgroundCoefficient105` is not defined
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 421: `if(!tauUnit(BackgroundCoefficient105)){ERROR("BACKGROUND_DIVISION_NOT_UNIT");}`
+   ? `package` [ `int` failed
+   ? expected `intvec` [ `int`
+   ? expected `bigintvec` [ `int`
+   ? expected `ideal` [ `int`
+   ? expected `map` [ `int`
+   ? expected `module` [ `int`
+   ? expected `string` [ `int`
+   ? expected `list` [ `int`
+   ? expected `poly` [ `int`
+   ? expected `polyBucket` [ `int`
+   ? expected `vector` [ `int`
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 422: `Current[i],29,BackgroundCoefficient105,BackgroundConstant106));}}Current[1]=0;`
+   ? `BackgroundCoefficient107` is not defined
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 423: `if(!tauUnit(BackgroundCoefficient107)){ERROR("BACKGROUND_DIVISION_NOT_UNIT");}`
+   ? `package` [ `int` failed
+   ? expected `intvec` [ `int`
+   ? expected `bigintvec` [ `int`
+   ? expected `ideal` [ `int`
+   ? expected `map` [ `int`
+   ? expected `module` [ `int`
+   ? expected `string` [ `int`
+   ? expected `list` [ `int`
+   ? expected `poly` [ `int`
+   ? expected `polyBucket` [ `int`
+   ? expected `vector` [ `int`
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 424: `Current[i],30,BackgroundCoefficient107,BackgroundConstant108));}}Current[4]=0;`
+   ? `BackgroundCoefficient109` is not defined
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 425: `if(!tauUnit(BackgroundCoefficient109)){ERROR("BACKGROUND_DIVISION_NOT_UNIT");}`
+   ? `package` [ `int` failed
+   ? expected `intvec` [ `int`
+   ? expected `bigintvec` [ `int`
+   ? expected `ideal` [ `int`
+   ? expected `map` [ `int`
+   ? expected `module` [ `int`
+   ? expected `string` [ `int`
+   ? expected `list` [ `int`
+   ? expected `poly` [ `int`
+   ? expected `polyBucket` [ `int`
+   ? expected `vector` [ `int`
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 426: `urrent[i],31,BackgroundCoefficient109,BackgroundConstant110));}}Current[10]=0;`
+   ? `Saved` is undefined
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 427: `22;sameRows(Current,Saved);print("ALL_THREE_TAU_UNIT_BACKGROUND_PIVOTS_PASS");`
+   ? `ideal`(left) = `package` is not supported
+   ? expected `ideal` = `ideal`
+   ? expected `ideal` = `module`
+   ? expected `ideal` = `matrix`
+   ? error occurred in or before ::sameRows line 0: `parameter ideal left; parameter ideal right; `
+   ? wrong type declaration. type 'help ideal;'
+   ? leaving ::sameRows (0)
+   skipping text from `;` error at token `)`
+ALL_THREE_TAU_UNIT_BACKGROUND_PIVOTS_PASS
+   ? `Saved` is not defined
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 427: `forif (!(i<=size(Saved))) break;`
+   ? `ShiftCoefficient123` is not defined
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 442: `print("ALL_ORIGINAL_INVERTIBLE_OFFSET_ROWS_PASS");`
+   ? `ScaledExpected249` is not defined
+   ? error occurred in or before swarm/X41/runs/check_hzero10_sources.sing line 481: `print("HZERO10_LITERAL_SOURCE_EQUIVALENCE_COMPLETE FAULT_REJECTED");quit;`
+PASS False SECONDS 0.10197394299029838 RSS 432

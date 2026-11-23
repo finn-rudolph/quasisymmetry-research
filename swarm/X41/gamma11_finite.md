@@ -1,4 +1,4 @@
-Last updated 2026-11-22 22:58 by X41 (Codex)
+Last updated 2026-11-23 01:02 by X41 (Codex)
 
 # Finiteness of the full normalized stage-11 parameter failure set
 
@@ -15,8 +15,9 @@ linearized equations J11*v=0 and v_s0=1.
 
 **Theorem (independently checked exact proof).** Gamma11 is
 finite. It contains at least1612 distinct algebraic parameter pairs. There
-are at least ten distinct real pairs in Gamma11, including four in the
-elliptic region g*(g-4h)>0. The two lower bounds are not added together.
+are at least68 distinct real pairs in Gamma11, including38 in the
+elliptic region g*(g-4h)>0. These are the real points of the explicitly
+located constructed component; they are included in the1612 lower bound.
 
 The finiteness statement concerns this normalized incidence. It does not
 claim that every homogeneous kernel has a nonzero s0 coordinate, nor that
@@ -86,24 +87,31 @@ proves finiteness for every g!=0.
 
 ## Established locations and open enumeration
 
-`parameter_lifts.md`, `modular_lifts_audit.md` and `modular_chart_audit.md`
-give an exact806-orbit squarefree modular parameter algebra at each of two
-primes, exact source substitution, a unit full Jacobian and original-chart
-units. Hensel lifting constructs1612 DISTINCT characteristic-zero parameter
-pairs, with opposite signs paired. This is an algebraic lower bound, not a
-count inferred directly from the number of modular points. Complete
-rational-coordinate reconstruction is still running; equality with the
-entire constructed or full failure set is not asserted.
+The constructed component is now completely located and counted. Its exact
+rational description, irreducibility and original-source identities are in
+`rational_rur.md`. An irreducible degree806 polynomial P(t), t=g^2, and three
+explicit derivative-coordinate numerators give all1612 parameter pairs.
+`constructed_norm_completeness.md` and its independent audit prove this is
+exactly the constructed parameter set. `constructed_background_uniqueness.md`
+proves there is exactly one constructed lower background per pair, with a8
+free; its independent proof/seed audit has passed.
 
-`real_gamma_points.md` and `real_gamma_audit.md` give five disjoint rational
-contraction boxes in scaled coordinates and both real sign lifts of each.
-Two boxes give elliptic sign pairs, yielding the stated ten-real/four-elliptic
-lower bounds. Their relationship to the806 algebraic sign orbits has not
-been matched, so they are not additional to the1612 lower bound.
+There are exactly68 real constructed pairs, of which38 are elliptic and30
+nonelliptic. The independent native-integer isolation and sign proof is
+`rur_real_count_audit.md`; `real_constructed_points.md` lists34 positive-g
+representatives and explains the simultaneous sign partners. These facts
+replace the earlier weaker Hensel and contraction-box lower bounds.
 
-The constructed subfamily has independently certified total length at most
-2628 (`constructed_degree_bound.md`). This is not an upper bound for the
-full failure set: the other finite cases have not been enumerated. The
-implicit determinant containers above are explicit and finite, but their
-candidate zeros can include parameters with no original resonance.
-Resolving all actual finite points remains a separate required task.
+The entire constructed component is locally nonlinearly rigid at each of its
+backgrounds and every finitea8, including moving and ramified arcs, by the
+separate quadratic/Galois/product proof. This is a local statement at those
+identified backgrounds; it does not exclude additional backgrounds over the
+same parameters or establish full nonlinear rigidity at every other point.
+
+The full normalized Gamma11 can still have additional points on the finite
+nonzero-offset cases in the table above. Their implicit determinant
+containers are explicit and finite but can include parameters with no actual
+original resonance. No exact total count or exhaustive point list for full
+Gamma11 has been established. See `result.md` for the final scope and retained
+cluster requests, and `T_rank3_same_sheet.md` for the completed exact circuit
+that could resolve the main remaining branch.

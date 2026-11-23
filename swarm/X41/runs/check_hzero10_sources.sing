@@ -1,0 +1,481 @@
+// Last updated 2026-11-23 01:01 by X41 (Codex)
+ring R=0,(u,v,U,V,A,B,z,inv,u_s1v,u_s2v,u_s3v,u_s4v,u_s5v,u_s6v,u_nr2,u_nr3,u_nr4,u_nr5,u_nr6,u_nr7,u_ni2,u_ni3,u_ni4,u_ni5,u_ni6,u_ni7,a2v,a3v,a4v,a5v,a6v,a7v,tau),lp;short=0;ideal I;
+proc outerCoefficient(poly f,int variable,int power){poly answer=0;intvec ex;while(f!=0){ex=leadexp(f);if(ex[variable]==power){answer=answer+lead(f)/var(variable)^power;}f=f-lead(f);}return(answer);}
+proc outerDegree(poly f,int variable){int answer=-1;intvec ex;while(f!=0){ex=leadexp(f);if(ex[variable]>answer){answer=ex[variable];}f=f-lead(f);}return(answer);}
+proc tauUnit(poly f){if(f==0 || size(f)!=1){return(0);}intvec e=leadexp(f);int jj;for(jj=1;jj<nvars(basering);jj++){if(e[jj]){return(0);}}return(1);}
+proc tauClean(poly f){if(f==0){return(f);}int n=outerDegree(f,nvars(basering));poly tmp=f;intvec e;while(tmp!=0){e=leadexp(tmp);if(e[nvars(basering)]<n){n=e[nvars(basering)];}tmp=tmp-lead(tmp);}return((f/tau^n)/leadcoef(f));}
+proc sameRows(ideal left,ideal right){int a;int b;int found;for(a=1;a<=size(left);a++){if(left[a]==0){continue;}found=0;for(b=1;b<=size(right);b++){if(tauClean(left[a])==tauClean(right[b])){found=1;}}if(!found){ERROR("SOURCE_ROW_NOT_RETAINED");}}for(a=1;a<=size(right);a++){if(right[a]==0){continue;}found=0;for(b=1;b<=size(left);b++){if(tauClean(right[a])==tauClean(left[b])){found=1;}}if(!found){ERROR("RETAINED_ROW_NOT_SOURCE");}}}
+proc clearVariable(poly f,int variable,poly a,poly b){if(f==0){return(f);}int d=outerDegree(f,variable);poly answer=0;int j;for(j=0;j<=d;j++){answer=answer+outerCoefficient(f,variable,j)*(-b)^j*a^(d-j);}return(answer);}
+
+execute(read("swarm/X41/runs/check_hzero10_sources.arithinput000.sing"));
+poly LiteralSource1=I[1];
+poly LiteralSource2=I[2];
+poly LiteralSource3=I[3];
+poly LiteralSource4=I[4];
+poly LiteralSource5=I[5];
+poly LiteralSource6=I[6];
+poly LiteralSource7=I[7];
+poly LiteralSource8=I[8];
+poly LiteralSource9=I[9];
+poly LiteralSource10=I[10];
+poly LiteralSource11=I[11];
+poly LiteralSource12=I[12];
+poly LiteralSource13=I[13];
+poly LiteralSource14=I[14];
+poly LiteralSource15=I[15];
+poly LiteralSource16=I[16];
+poly LiteralSource17=I[17];
+poly LiteralSource18=I[18];
+poly LiteralSource19=I[19];
+poly LiteralSource20=I[20];
+poly LiteralSource21=I[21];
+poly LiteralSource22=I[22];
+poly LiteralSource23=I[23];
+poly LiteralSource24=I[24];
+poly LiteralSource25=I[25];
+poly LiteralSource26=I[26];
+poly LiteralSource27=I[27];
+poly LiteralSource28=I[28];
+poly LiteralSource29=I[29];
+poly LiteralSource30=I[30];
+poly LiteralSource31=I[31];
+poly LiteralSource32=I[32];
+poly LiteralSource33=I[33];
+poly LiteralSource34=I[34];
+poly LiteralSource35=I[35];
+poly LiteralSource36=I[36];
+poly LiteralSource37=I[37];
+poly LiteralSource38=I[38];
+poly LiteralSource39=I[39];
+poly LiteralSource40=I[40];
+poly LiteralSource41=I[41];
+poly LiteralSource42=I[42];
+poly LiteralSource43=I[43];
+poly LiteralSource44=I[44];
+poly LiteralSource45=I[45];
+poly LiteralSource46=I[46];
+poly LiteralSource47=I[47];
+poly LiteralSource48=I[48];
+poly LiteralSource49=I[49];
+poly LiteralSource50=I[50];
+poly LiteralSource51=I[51];
+poly LiteralSource52=I[52];
+poly LiteralSource53=I[53];
+poly LiteralSource54=I[54];
+poly LiteralSource55=I[55];
+poly SavedNormalPivot56=I[56];
+poly NormalPivotCoefficient57=I[57];
+poly SavedNormalPivot58=I[58];
+poly NormalPivotCoefficient59=I[59];
+poly SavedNormalPivot60=I[60];
+poly NormalPivotCoefficient61=I[61];
+poly SavedNormalPivot62=I[62];
+poly NormalPivotCoefficient63=I[63];
+poly SavedNormalPivot64=I[64];
+poly NormalPivotCoefficient65=I[65];
+poly SavedNormalPivot66=I[66];
+poly NormalPivotCoefficient67=I[67];
+poly SavedNormalPivot68=I[68];
+poly NormalPivotCoefficient69=I[69];
+poly SavedNormalPivot70=I[70];
+poly NormalPivotCoefficient71=I[71];
+poly SavedNormalPivot72=I[72];
+poly NormalPivotCoefficient73=I[73];
+poly SavedNormalPivot74=I[74];
+poly NormalPivotCoefficient75=I[75];
+poly SavedNormalPivot76=I[76];
+poly NormalPivotCoefficient77=I[77];
+poly SavedNormalPivot78=I[78];
+poly NormalPivotCoefficient79=I[79];
+poly SavedNormalPivot80=I[80];
+poly NormalPivotCoefficient81=I[81];
+poly SavedNormalPivot82=I[82];
+poly NormalPivotCoefficient83=I[83];
+poly SavedNormalPivot84=I[84];
+poly NormalPivotCoefficient85=I[85];
+poly RetainedNormalResidual86=I[86];
+poly RetainedNormalResidual87=I[87];
+poly RetainedNormalResidual88=I[88];
+poly RetainedNormalResidual89=I[89];
+poly RetainedNormalResidual90=I[90];
+poly RetainedNormalResidual91=I[91];
+poly RetainedNormalResidual92=I[92];
+poly RetainedNormalResidual93=I[93];
+poly RetainedNormalResidual94=I[94];
+poly RetainedNormalResidual95=I[95];
+poly RetainedNormalResidual96=I[96];
+poly RetainedNormalResidual97=I[97];
+poly RetainedNormalResidual98=I[98];
+poly RetainedNormalResidual99=I[99];
+poly RetainedNormalResidual100=I[100];
+poly RetainedNormalResidual101=I[101];
+poly RetainedNormalResidual102=I[102];
+poly RetainedNormalResidual103=I[103];
+poly RetainedNormalResidual104=I[104];
+poly BackgroundCoefficient105=I[105];
+poly BackgroundConstant106=I[106];
+poly BackgroundCoefficient107=I[107];
+poly BackgroundConstant108=I[108];
+poly BackgroundCoefficient109=I[109];
+poly BackgroundConstant110=I[110];
+poly RetainedAffine111=I[111];
+poly RetainedAffine112=I[112];
+poly RetainedAffine113=I[113];
+poly RetainedAffine114=I[114];
+poly RetainedAffine115=I[115];
+poly RetainedAffine116=I[116];
+poly RetainedAffine117=I[117];
+poly RetainedAffine118=I[118];
+poly RetainedAffine119=I[119];
+poly RetainedAffine120=I[120];
+poly RetainedAffine121=I[121];
+poly RetainedAffine122=I[122];
+poly ShiftCoefficient123=I[123];
+poly ShiftCoefficient124=I[124];
+poly ShiftCoefficient125=I[125];
+poly ShiftCoefficient126=I[126];
+poly ShiftCoefficient127=I[127];
+poly ShiftCoefficient128=I[128];
+poly OffsetRow129=I[129];
+poly OffsetUnit130=I[130];
+poly ShiftCoefficient131=I[131];
+poly ShiftCoefficient132=I[132];
+poly ShiftCoefficient133=I[133];
+poly ShiftCoefficient134=I[134];
+poly ShiftCoefficient135=I[135];
+poly ShiftCoefficient136=I[136];
+poly OffsetRow137=I[137];
+poly OffsetUnit138=I[138];
+poly ShiftCoefficient139=I[139];
+poly ShiftCoefficient140=I[140];
+poly ShiftCoefficient141=I[141];
+poly OffsetRow142=I[142];
+poly OffsetUnit143=I[143];
+poly ShiftCoefficient144=I[144];
+poly ShiftCoefficient145=I[145];
+poly ShiftCoefficient146=I[146];
+poly ShiftCoefficient147=I[147];
+poly ShiftCoefficient148=I[148];
+poly ShiftCoefficient149=I[149];
+poly OffsetRow150=I[150];
+poly OffsetUnit151=I[151];
+poly ShiftCoefficient152=I[152];
+poly ShiftCoefficient153=I[153];
+poly ShiftCoefficient154=I[154];
+poly ShiftCoefficient155=I[155];
+poly ShiftCoefficient156=I[156];
+poly ShiftCoefficient157=I[157];
+poly ShiftCoefficient158=I[158];
+poly ShiftCoefficient159=I[159];
+poly ShiftCoefficient160=I[160];
+poly ShiftCoefficient161=I[161];
+poly OffsetRow162=I[162];
+poly OffsetUnit163=I[163];
+poly ShiftCoefficient164=I[164];
+poly ShiftCoefficient165=I[165];
+poly ShiftCoefficient166=I[166];
+poly ShiftCoefficient167=I[167];
+poly ShiftCoefficient168=I[168];
+poly ShiftCoefficient169=I[169];
+poly ShiftCoefficient170=I[170];
+poly ShiftCoefficient171=I[171];
+poly ShiftCoefficient172=I[172];
+poly ShiftCoefficient173=I[173];
+poly OffsetRow174=I[174];
+poly OffsetUnit175=I[175];
+poly ShiftCoefficient176=I[176];
+poly ShiftCoefficient177=I[177];
+poly ShiftCoefficient178=I[178];
+poly ShiftCoefficient179=I[179];
+poly ShiftCoefficient180=I[180];
+poly ShiftCoefficient181=I[181];
+poly ShiftCoefficient182=I[182];
+poly ShiftCoefficient183=I[183];
+poly ShiftCoefficient184=I[184];
+poly ShiftCoefficient185=I[185];
+poly OffsetRow186=I[186];
+poly OffsetUnit187=I[187];
+poly ShiftCoefficient188=I[188];
+poly ShiftCoefficient189=I[189];
+poly ShiftCoefficient190=I[190];
+poly ShiftCoefficient191=I[191];
+poly ShiftCoefficient192=I[192];
+poly ShiftCoefficient193=I[193];
+poly OffsetRow194=I[194];
+poly OffsetUnit195=I[195];
+poly ShiftCoefficient196=I[196];
+poly ShiftCoefficient197=I[197];
+poly ShiftCoefficient198=I[198];
+poly ShiftCoefficient199=I[199];
+poly ShiftCoefficient200=I[200];
+poly ShiftCoefficient201=I[201];
+poly ShiftCoefficient202=I[202];
+poly ShiftCoefficient203=I[203];
+poly ShiftCoefficient204=I[204];
+poly ShiftCoefficient205=I[205];
+poly OffsetRow206=I[206];
+poly OffsetUnit207=I[207];
+poly ShiftCoefficient208=I[208];
+poly ShiftCoefficient209=I[209];
+poly ShiftCoefficient210=I[210];
+poly ShiftCoefficient211=I[211];
+poly ShiftCoefficient212=I[212];
+poly ShiftCoefficient213=I[213];
+poly ShiftCoefficient214=I[214];
+poly ShiftCoefficient215=I[215];
+poly ShiftCoefficient216=I[216];
+poly ShiftCoefficient217=I[217];
+poly OffsetRow218=I[218];
+poly OffsetUnit219=I[219];
+poly ShiftCoefficient220=I[220];
+poly ShiftCoefficient221=I[221];
+poly ShiftCoefficient222=I[222];
+poly ShiftCoefficient223=I[223];
+poly ShiftCoefficient224=I[224];
+poly ShiftCoefficient225=I[225];
+poly ShiftCoefficient226=I[226];
+poly ShiftCoefficient227=I[227];
+poly ShiftCoefficient228=I[228];
+poly ShiftCoefficient229=I[229];
+poly OffsetRow230=I[230];
+poly OffsetUnit231=I[231];
+poly ShiftCoefficient232=I[232];
+poly ShiftCoefficient233=I[233];
+poly ShiftCoefficient234=I[234];
+poly ShiftCoefficient235=I[235];
+poly ShiftCoefficient236=I[236];
+poly ShiftCoefficient237=I[237];
+poly ShiftCoefficient238=I[238];
+poly ShiftCoefficient239=I[239];
+poly ShiftCoefficient240=I[240];
+poly ShiftCoefficient241=I[241];
+poly ShiftCoefficient242=I[242];
+poly ShiftCoefficient243=I[243];
+poly ShiftCoefficient244=I[244];
+poly ShiftCoefficient245=I[245];
+poly ShiftCoefficient246=I[246];
+poly OffsetRow247=I[247];
+poly OffsetUnit248=I[248];
+poly ScaledExpected249=I[249];
+poly ScaledSource250=I[250];
+poly ScaledExpected251=I[251];
+poly ScaledSource252=I[252];
+poly ScaledExpected253=I[253];
+poly ScaledSource254=I[254];
+poly ScaledExpected255=I[255];
+poly ScaledSource256=I[256];
+poly ScaledExpected257=I[257];
+poly ScaledSource258=I[258];
+poly ScaledExpected259=I[259];
+poly ScaledSource260=I[260];
+poly ScaledExpected261=I[261];
+poly ScaledSource262=I[262];
+poly ScaledExpected263=I[263];
+poly ScaledSource264=I[264];
+poly ScaledExpected265=I[265];
+poly ScaledSource266=I[266];
+poly ScaledExpected267=I[267];
+poly ScaledSource268=I[268];
+poly ScaledExpected269=I[269];
+poly ScaledSource270=I[270];
+poly ScaledExpected271=I[271];
+poly ScaledSource272=I[272];
+poly LiteralStrictInput273=I[273];
+poly LiteralStrictInput274=I[274];
+poly LiteralStrictInput275=I[275];
+poly LiteralStrictInput276=I[276];
+poly LiteralStrictInput277=I[277];
+poly LiteralStrictInput278=I[278];
+poly LiteralStrictInput279=I[279];
+poly LiteralStrictInput280=I[280];
+poly LiteralStrictInput281=I[281];
+poly LiteralStrictInput282=I[282];
+poly LiteralStrictInput283=I[283];
+poly LiteralStrictInput284=I[284];
+poly LiteralStrictInput285=I[285];
+poly AugmentedMember286=I[286];
+poly Multiplier287=I[287];
+poly Multiplier288=I[288];
+poly Multiplier289=I[289];
+poly Multiplier290=I[290];
+poly Multiplier291=I[291];
+poly Multiplier292=I[292];
+poly Multiplier293=I[293];
+poly Multiplier294=I[294];
+poly Multiplier295=I[295];
+poly Multiplier296=I[296];
+poly Multiplier297=I[297];
+poly Multiplier298=I[298];
+poly Multiplier299=I[299];
+poly LiteralAugmentedInput300=I[300];
+poly AugmentedMember301=I[301];
+poly Multiplier302=I[302];
+poly Multiplier303=I[303];
+poly Multiplier304=I[304];
+poly Multiplier305=I[305];
+poly Multiplier306=I[306];
+poly Multiplier307=I[307];
+poly Multiplier308=I[308];
+poly Multiplier309=I[309];
+poly Multiplier310=I[310];
+poly Multiplier311=I[311];
+poly Multiplier312=I[312];
+poly Multiplier313=I[313];
+poly Multiplier314=I[314];
+poly LiteralAugmentedInput315=I[315];
+poly AugmentedMember316=I[316];
+poly Multiplier317=I[317];
+poly Multiplier318=I[318];
+poly Multiplier319=I[319];
+poly Multiplier320=I[320];
+poly Multiplier321=I[321];
+poly Multiplier322=I[322];
+poly Multiplier323=I[323];
+poly Multiplier324=I[324];
+poly Multiplier325=I[325];
+poly Multiplier326=I[326];
+poly Multiplier327=I[327];
+poly Multiplier328=I[328];
+poly Multiplier329=I[329];
+poly LiteralAugmentedInput330=I[330];
+poly AugmentedMember331=I[331];
+poly Multiplier332=I[332];
+poly Multiplier333=I[333];
+poly Multiplier334=I[334];
+poly Multiplier335=I[335];
+poly Multiplier336=I[336];
+poly Multiplier337=I[337];
+poly Multiplier338=I[338];
+poly Multiplier339=I[339];
+poly Multiplier340=I[340];
+poly Multiplier341=I[341];
+poly Multiplier342=I[342];
+poly Multiplier343=I[343];
+poly Multiplier344=I[344];
+poly LiteralAugmentedInput345=I[345];
+poly AugmentedMember346=I[346];
+poly Multiplier347=I[347];
+poly Multiplier348=I[348];
+poly Multiplier349=I[349];
+poly Multiplier350=I[350];
+poly Multiplier351=I[351];
+poly Multiplier352=I[352];
+poly Multiplier353=I[353];
+poly Multiplier354=I[354];
+poly Multiplier355=I[355];
+poly Multiplier356=I[356];
+poly Multiplier357=I[357];
+poly Multiplier358=I[358];
+poly Multiplier359=I[359];
+poly LiteralAugmentedInput360=I[360];
+poly AugmentedMember361=I[361];
+poly Multiplier362=I[362];
+poly Multiplier363=I[363];
+poly Multiplier364=I[364];
+poly Multiplier365=I[365];
+poly Multiplier366=I[366];
+poly Multiplier367=I[367];
+poly Multiplier368=I[368];
+poly Multiplier369=I[369];
+poly Multiplier370=I[370];
+poly Multiplier371=I[371];
+poly Multiplier372=I[372];
+poly Multiplier373=I[373];
+poly Multiplier374=I[374];
+poly LiteralAugmentedInput375=I[375];
+ideal Current=LiteralSource1,LiteralSource2,LiteralSource3,LiteralSource4,LiteralSource5,LiteralSource6,LiteralSource7,LiteralSource8,LiteralSource9,LiteralSource10,LiteralSource11,LiteralSource12,LiteralSource13,LiteralSource14,LiteralSource15,LiteralSource16,LiteralSource17,LiteralSource18,LiteralSource19,LiteralSource20,LiteralSource21,LiteralSource22,LiteralSource23,LiteralSource24,LiteralSource25,LiteralSource26,LiteralSource27,LiteralSource28,LiteralSource29,LiteralSource30,LiteralSource31,LiteralSource32,LiteralSource33,LiteralSource34,LiteralSource35,LiteralSource36,LiteralSource37,LiteralSource38,LiteralSource39,LiteralSource40,LiteralSource41,LiteralSource42,LiteralSource43,LiteralSource44,LiteralSource45,LiteralSource46,LiteralSource47,LiteralSource48,LiteralSource49,LiteralSource50,LiteralSource51,LiteralSource52,LiteralSource53,LiteralSource54,LiteralSource55;int i;int j;poly coefficient;poly pivot;poly c;int matched;
+for(i=1;i<=size(Current);i++){Current[i]=tauClean(Current[i]);}
+if(tauClean(Current[1])!=tauClean(SavedNormalPivot56)){ERROR("ACTUAL_NORMAL_PIVOT_0");}pivot=SavedNormalPivot56;coefficient=NormalPivotCoefficient57;if(!tauUnit(coefficient)){ERROR("NONUNIT_NORMAL_PIVOT");}
+for(i=1;i<=size(Current);i++){if(i!=1){c=diff(Current[i],u_nr2);Current[i]=tauClean(coefficient*Current[i]-c*pivot);}}Current[1]=0;
+if(tauClean(Current[2])!=tauClean(SavedNormalPivot58)){ERROR("ACTUAL_NORMAL_PIVOT_1");}pivot=SavedNormalPivot58;coefficient=NormalPivotCoefficient59;if(!tauUnit(coefficient)){ERROR("NONUNIT_NORMAL_PIVOT");}
+for(i=1;i<=size(Current);i++){if(i!=2){c=diff(Current[i],u_nr3);Current[i]=tauClean(coefficient*Current[i]-c*pivot);}}Current[2]=0;
+if(tauClean(Current[6])!=tauClean(SavedNormalPivot60)){ERROR("ACTUAL_NORMAL_PIVOT_2");}pivot=SavedNormalPivot60;coefficient=NormalPivotCoefficient61;if(!tauUnit(coefficient)){ERROR("NONUNIT_NORMAL_PIVOT");}
+for(i=1;i<=size(Current);i++){if(i!=6){c=diff(Current[i],u_nr4);Current[i]=tauClean(coefficient*Current[i]-c*pivot);}}Current[6]=0;
+if(tauClean(Current[5])!=tauClean(SavedNormalPivot62)){ERROR("ACTUAL_NORMAL_PIVOT_3");}pivot=SavedNormalPivot62;coefficient=NormalPivotCoefficient63;if(!tauUnit(coefficient)){ERROR("NONUNIT_NORMAL_PIVOT");}
+for(i=1;i<=size(Current);i++){if(i!=5){c=diff(Current[i],u_s2v);Current[i]=tauClean(coefficient*Current[i]-c*pivot);}}Current[5]=0;
+if(tauClean(Current[4])!=tauClean(SavedNormalPivot64)){ERROR("ACTUAL_NORMAL_PIVOT_4");}pivot=SavedNormalPivot64;coefficient=NormalPivotCoefficient65;if(!tauUnit(coefficient)){ERROR("NONUNIT_NORMAL_PIVOT");}
+for(i=1;i<=size(Current);i++){if(i!=4){c=diff(Current[i],u_ni3);Current[i]=tauClean(coefficient*Current[i]-c*pivot);}}Current[4]=0;
+if(tauClean(Current[10])!=tauClean(SavedNormalPivot66)){ERROR("ACTUAL_NORMAL_PIVOT_5");}pivot=SavedNormalPivot66;coefficient=NormalPivotCoefficient67;if(!tauUnit(coefficient)){ERROR("NONUNIT_NORMAL_PIVOT");}
+for(i=1;i<=size(Current);i++){if(i!=10){c=diff(Current[i],u_s3v);Current[i]=tauClean(coefficient*Current[i]-c*pivot);}}Current[10]=0;
+if(tauClean(Current[12])!=tauClean(SavedNormalPivot68)){ERROR("ACTUAL_NORMAL_PIVOT_6");}pivot=SavedNormalPivot68;coefficient=NormalPivotCoefficient69;if(!tauUnit(coefficient)){ERROR("NONUNIT_NORMAL_PIVOT");}
+for(i=1;i<=size(Current);i++){if(i!=12){c=diff(Current[i],u_ni4);Current[i]=tauClean(coefficient*Current[i]-c*pivot);}}Current[12]=0;
+if(tauClean(Current[18])!=tauClean(SavedNormalPivot70)){ERROR("ACTUAL_NORMAL_PIVOT_7");}pivot=SavedNormalPivot70;coefficient=NormalPivotCoefficient71;if(!tauUnit(coefficient)){ERROR("NONUNIT_NORMAL_PIVOT");}
+for(i=1;i<=size(Current);i++){if(i!=18){c=diff(Current[i],u_nr5);Current[i]=tauClean(coefficient*Current[i]-c*pivot);}}Current[18]=0;
+if(tauClean(Current[14])!=tauClean(SavedNormalPivot72)){ERROR("ACTUAL_NORMAL_PIVOT_8");}pivot=SavedNormalPivot72;coefficient=NormalPivotCoefficient73;if(!tauUnit(coefficient)){ERROR("NONUNIT_NORMAL_PIVOT");}
+for(i=1;i<=size(Current);i++){if(i!=14){c=diff(Current[i],u_s4v);Current[i]=tauClean(coefficient*Current[i]-c*pivot);}}Current[14]=0;
+if(tauClean(Current[20])!=tauClean(SavedNormalPivot74)){ERROR("ACTUAL_NORMAL_PIVOT_9");}pivot=SavedNormalPivot74;coefficient=NormalPivotCoefficient75;if(!tauUnit(coefficient)){ERROR("NONUNIT_NORMAL_PIVOT");}
+for(i=1;i<=size(Current);i++){if(i!=20){c=diff(Current[i],u_ni5);Current[i]=tauClean(coefficient*Current[i]-c*pivot);}}Current[20]=0;
+if(tauClean(Current[26])!=tauClean(SavedNormalPivot76)){ERROR("ACTUAL_NORMAL_PIVOT_10");}pivot=SavedNormalPivot76;coefficient=NormalPivotCoefficient77;if(!tauUnit(coefficient)){ERROR("NONUNIT_NORMAL_PIVOT");}
+for(i=1;i<=size(Current);i++){if(i!=26){c=diff(Current[i],u_nr6);Current[i]=tauClean(coefficient*Current[i]-c*pivot);}}Current[26]=0;
+if(tauClean(Current[32])!=tauClean(SavedNormalPivot78)){ERROR("ACTUAL_NORMAL_PIVOT_11");}pivot=SavedNormalPivot78;coefficient=NormalPivotCoefficient79;if(!tauUnit(coefficient)){ERROR("NONUNIT_NORMAL_PIVOT");}
+for(i=1;i<=size(Current);i++){if(i!=32){c=diff(Current[i],u_s5v);Current[i]=tauClean(coefficient*Current[i]-c*pivot);}}Current[32]=0;
+if(tauClean(Current[38])!=tauClean(SavedNormalPivot80)){ERROR("ACTUAL_NORMAL_PIVOT_12");}pivot=SavedNormalPivot80;coefficient=NormalPivotCoefficient81;if(!tauUnit(coefficient)){ERROR("NONUNIT_NORMAL_PIVOT");}
+for(i=1;i<=size(Current);i++){if(i!=38){c=diff(Current[i],u_ni6);Current[i]=tauClean(coefficient*Current[i]-c*pivot);}}Current[38]=0;
+if(tauClean(Current[45])!=tauClean(SavedNormalPivot82)){ERROR("ACTUAL_NORMAL_PIVOT_13");}pivot=SavedNormalPivot82;coefficient=NormalPivotCoefficient83;if(!tauUnit(coefficient)){ERROR("NONUNIT_NORMAL_PIVOT");}
+for(i=1;i<=size(Current);i++){if(i!=45){c=diff(Current[i],u_nr7);Current[i]=tauClean(coefficient*Current[i]-c*pivot);}}Current[45]=0;
+if(tauClean(Current[51])!=tauClean(SavedNormalPivot84)){ERROR("ACTUAL_NORMAL_PIVOT_14");}pivot=SavedNormalPivot84;coefficient=NormalPivotCoefficient85;if(!tauUnit(coefficient)){ERROR("NONUNIT_NORMAL_PIVOT");}
+for(i=1;i<=size(Current);i++){if(i!=51){c=diff(Current[i],u_s6v);Current[i]=tauClean(coefficient*Current[i]-c*pivot);}}Current[51]=0;
+ideal Saved=RetainedNormalResidual86,RetainedNormalResidual87,RetainedNormalResidual88,RetainedNormalResidual89,RetainedNormalResidual90,RetainedNormalResidual91,RetainedNormalResidual92,RetainedNormalResidual93,RetainedNormalResidual94,RetainedNormalResidual95,RetainedNormalResidual96,RetainedNormalResidual97,RetainedNormalResidual98,RetainedNormalResidual99,RetainedNormalResidual100,RetainedNormalResidual101,RetainedNormalResidual102,RetainedNormalResidual103,RetainedNormalResidual104;sameRows(Current,Saved);print("LITERAL_J10_ALL_NORMAL_PIVOTS_AND_RESIDUALS_PASS");
+for(i=1;i<=size(Saved);i++){if(diff(Saved[i],u_ni7)!=0){ERROR("FREE_RESIDUAL_NORMAL");}}
+Current=Saved;
+pivot=BackgroundCoefficient105*a4v+BackgroundConstant106;if(tauClean(Current[1])!=tauClean(pivot)){ERROR("ACTUAL_BACKGROUND_PIVOT_0");}if(!tauUnit(BackgroundCoefficient105)){ERROR("BACKGROUND_DIVISION_NOT_UNIT");}
+for(i=1;i<=size(Current);i++){if(i!=1){Current[i]=tauClean(clearVariable(Current[i],29,BackgroundCoefficient105,BackgroundConstant106));}}Current[1]=0;
+pivot=BackgroundCoefficient107*a5v+BackgroundConstant108;if(tauClean(Current[4])!=tauClean(pivot)){ERROR("ACTUAL_BACKGROUND_PIVOT_1");}if(!tauUnit(BackgroundCoefficient107)){ERROR("BACKGROUND_DIVISION_NOT_UNIT");}
+for(i=1;i<=size(Current);i++){if(i!=4){Current[i]=tauClean(clearVariable(Current[i],30,BackgroundCoefficient107,BackgroundConstant108));}}Current[4]=0;
+pivot=BackgroundCoefficient109*a6v+BackgroundConstant110;if(tauClean(Current[10])!=tauClean(pivot)){ERROR("ACTUAL_BACKGROUND_PIVOT_2");}if(!tauUnit(BackgroundCoefficient109)){ERROR("BACKGROUND_DIVISION_NOT_UNIT");}
+for(i=1;i<=size(Current);i++){if(i!=10){Current[i]=tauClean(clearVariable(Current[i],31,BackgroundCoefficient109,BackgroundConstant110));}}Current[10]=0;
+Saved=RetainedAffine111,RetainedAffine112,RetainedAffine113,RetainedAffine114,RetainedAffine115,RetainedAffine116,RetainedAffine117,RetainedAffine118,RetainedAffine119,RetainedAffine120,RetainedAffine121,RetainedAffine122;sameRows(Current,Saved);print("ALL_THREE_TAU_UNIT_BACKGROUND_PIVOTS_PASS");
+for(i=1;i<=size(Saved);i++){if(diff(Saved[i],a7v)!=0){ERROR("FREE_BACKGROUND_DIRECTION");}}
+poly D=2*tau;poly Snum=D*u+16*a2v+2*tau^3-12*tau;poly Nnum=D*v+14*tau-tau^3-16*a2v;
+if(((ShiftCoefficient123*D^0*Snum^2*Nnum^0+ShiftCoefficient124*D^0*Snum^1*Nnum^1+ShiftCoefficient125*D^1*Snum^1*Nnum^0+ShiftCoefficient126*D^0*Snum^0*Nnum^2+ShiftCoefficient127*D^1*Snum^0*Nnum^1+ShiftCoefficient128*D^2*Snum^0*Nnum^0)-OffsetUnit130*OffsetRow129)!=0){ERROR("EXACT_INVERTIBLE_OFFSET_0");}
+if(((ShiftCoefficient131*D^0*Snum^2*Nnum^0+ShiftCoefficient132*D^0*Snum^1*Nnum^1+ShiftCoefficient133*D^1*Snum^1*Nnum^0+ShiftCoefficient134*D^0*Snum^0*Nnum^2+ShiftCoefficient135*D^1*Snum^0*Nnum^1+ShiftCoefficient136*D^2*Snum^0*Nnum^0)-OffsetUnit138*OffsetRow137)!=0){ERROR("EXACT_INVERTIBLE_OFFSET_1");}
+if(((ShiftCoefficient139*D^0*Snum^1*Nnum^0+ShiftCoefficient140*D^0*Snum^0*Nnum^1+ShiftCoefficient141*D^1*Snum^0*Nnum^0)-OffsetUnit143*OffsetRow142)!=0){ERROR("EXACT_INVERTIBLE_OFFSET_2");}
+if(((ShiftCoefficient144*D^0*Snum^2*Nnum^0+ShiftCoefficient145*D^0*Snum^1*Nnum^1+ShiftCoefficient146*D^1*Snum^1*Nnum^0+ShiftCoefficient147*D^0*Snum^0*Nnum^2+ShiftCoefficient148*D^1*Snum^0*Nnum^1+ShiftCoefficient149*D^2*Snum^0*Nnum^0)-OffsetUnit151*OffsetRow150)!=0){ERROR("EXACT_INVERTIBLE_OFFSET_3");}
+if(((ShiftCoefficient152*D^0*Snum^3*Nnum^0+ShiftCoefficient153*D^0*Snum^2*Nnum^1+ShiftCoefficient154*D^1*Snum^2*Nnum^0+ShiftCoefficient155*D^0*Snum^1*Nnum^2+ShiftCoefficient156*D^1*Snum^1*Nnum^1+ShiftCoefficient157*D^2*Snum^1*Nnum^0+ShiftCoefficient158*D^0*Snum^0*Nnum^3+ShiftCoefficient159*D^1*Snum^0*Nnum^2+ShiftCoefficient160*D^2*Snum^0*Nnum^1+ShiftCoefficient161*D^3*Snum^0*Nnum^0)-OffsetUnit163*OffsetRow162)!=0){ERROR("EXACT_INVERTIBLE_OFFSET_4");}
+if(((ShiftCoefficient164*D^0*Snum^3*Nnum^0+ShiftCoefficient165*D^0*Snum^2*Nnum^1+ShiftCoefficient166*D^1*Snum^2*Nnum^0+ShiftCoefficient167*D^0*Snum^1*Nnum^2+ShiftCoefficient168*D^1*Snum^1*Nnum^1+ShiftCoefficient169*D^2*Snum^1*Nnum^0+ShiftCoefficient170*D^0*Snum^0*Nnum^3+ShiftCoefficient171*D^1*Snum^0*Nnum^2+ShiftCoefficient172*D^2*Snum^0*Nnum^1+ShiftCoefficient173*D^3*Snum^0*Nnum^0)-OffsetUnit175*OffsetRow174)!=0){ERROR("EXACT_INVERTIBLE_OFFSET_5");}
+if(((ShiftCoefficient176*D^0*Snum^3*Nnum^0+ShiftCoefficient177*D^0*Snum^2*Nnum^1+ShiftCoefficient178*D^1*Snum^2*Nnum^0+ShiftCoefficient179*D^0*Snum^1*Nnum^2+ShiftCoefficient180*D^1*Snum^1*Nnum^1+ShiftCoefficient181*D^2*Snum^1*Nnum^0+ShiftCoefficient182*D^0*Snum^0*Nnum^3+ShiftCoefficient183*D^1*Snum^0*Nnum^2+ShiftCoefficient184*D^2*Snum^0*Nnum^1+ShiftCoefficient185*D^3*Snum^0*Nnum^0)-OffsetUnit187*OffsetRow186)!=0){ERROR("EXACT_INVERTIBLE_OFFSET_6");}
+if(((ShiftCoefficient188*D^0*Snum^2*Nnum^0+ShiftCoefficient189*D^0*Snum^1*Nnum^1+ShiftCoefficient190*D^1*Snum^1*Nnum^0+ShiftCoefficient191*D^0*Snum^0*Nnum^2+ShiftCoefficient192*D^1*Snum^0*Nnum^1+ShiftCoefficient193*D^2*Snum^0*Nnum^0)-OffsetUnit195*OffsetRow194)!=0){ERROR("EXACT_INVERTIBLE_OFFSET_7");}
+if(((ShiftCoefficient196*D^0*Snum^3*Nnum^0+ShiftCoefficient197*D^0*Snum^2*Nnum^1+ShiftCoefficient198*D^1*Snum^2*Nnum^0+ShiftCoefficient199*D^0*Snum^1*Nnum^2+ShiftCoefficient200*D^1*Snum^1*Nnum^1+ShiftCoefficient201*D^2*Snum^1*Nnum^0+ShiftCoefficient202*D^0*Snum^0*Nnum^3+ShiftCoefficient203*D^1*Snum^0*Nnum^2+ShiftCoefficient204*D^2*Snum^0*Nnum^1+ShiftCoefficient205*D^3*Snum^0*Nnum^0)-OffsetUnit207*OffsetRow206)!=0){ERROR("EXACT_INVERTIBLE_OFFSET_8");}
+if(((ShiftCoefficient208*D^0*Snum^3*Nnum^0+ShiftCoefficient209*D^0*Snum^2*Nnum^1+ShiftCoefficient210*D^1*Snum^2*Nnum^0+ShiftCoefficient211*D^0*Snum^1*Nnum^2+ShiftCoefficient212*D^1*Snum^1*Nnum^1+ShiftCoefficient213*D^2*Snum^1*Nnum^0+ShiftCoefficient214*D^0*Snum^0*Nnum^3+ShiftCoefficient215*D^1*Snum^0*Nnum^2+ShiftCoefficient216*D^2*Snum^0*Nnum^1+ShiftCoefficient217*D^3*Snum^0*Nnum^0)-OffsetUnit219*OffsetRow218)!=0){ERROR("EXACT_INVERTIBLE_OFFSET_9");}
+if(((ShiftCoefficient220*D^0*Snum^3*Nnum^0+ShiftCoefficient221*D^0*Snum^2*Nnum^1+ShiftCoefficient222*D^1*Snum^2*Nnum^0+ShiftCoefficient223*D^0*Snum^1*Nnum^2+ShiftCoefficient224*D^1*Snum^1*Nnum^1+ShiftCoefficient225*D^2*Snum^1*Nnum^0+ShiftCoefficient226*D^0*Snum^0*Nnum^3+ShiftCoefficient227*D^1*Snum^0*Nnum^2+ShiftCoefficient228*D^2*Snum^0*Nnum^1+ShiftCoefficient229*D^3*Snum^0*Nnum^0)-OffsetUnit231*OffsetRow230)!=0){ERROR("EXACT_INVERTIBLE_OFFSET_10");}
+if(((ShiftCoefficient232*D^0*Snum^4*Nnum^0+ShiftCoefficient233*D^0*Snum^3*Nnum^1+ShiftCoefficient234*D^1*Snum^3*Nnum^0+ShiftCoefficient235*D^0*Snum^2*Nnum^2+ShiftCoefficient236*D^1*Snum^2*Nnum^1+ShiftCoefficient237*D^2*Snum^2*Nnum^0+ShiftCoefficient238*D^0*Snum^1*Nnum^3+ShiftCoefficient239*D^1*Snum^1*Nnum^2+ShiftCoefficient240*D^2*Snum^1*Nnum^1+ShiftCoefficient241*D^3*Snum^1*Nnum^0+ShiftCoefficient242*D^0*Snum^0*Nnum^4+ShiftCoefficient243*D^1*Snum^0*Nnum^3+ShiftCoefficient244*D^2*Snum^0*Nnum^2+ShiftCoefficient245*D^3*Snum^0*Nnum^1+ShiftCoefficient246*D^4*Snum^0*Nnum^0)-OffsetUnit248*OffsetRow247)!=0){ERROR("EXACT_INVERTIBLE_OFFSET_11");}
+print("ALL_ORIGINAL_INVERTIBLE_OFFSET_ROWS_PASS");
+if((ScaledExpected249-ScaledSource250)!=0){ERROR("ACTUAL_WEIGHTED_SCALING_0");}
+if((ScaledExpected251-ScaledSource252)!=0){ERROR("ACTUAL_WEIGHTED_SCALING_1");}
+if((ScaledExpected253-ScaledSource254)!=0){ERROR("ACTUAL_WEIGHTED_SCALING_2");}
+if((ScaledExpected255-ScaledSource256)!=0){ERROR("ACTUAL_WEIGHTED_SCALING_3");}
+if((ScaledExpected257-ScaledSource258)!=0){ERROR("ACTUAL_WEIGHTED_SCALING_4");}
+if((ScaledExpected259-ScaledSource260)!=0){ERROR("ACTUAL_WEIGHTED_SCALING_5");}
+if((ScaledExpected261-ScaledSource262)!=0){ERROR("ACTUAL_WEIGHTED_SCALING_6");}
+if((ScaledExpected263-ScaledSource264)!=0){ERROR("ACTUAL_WEIGHTED_SCALING_7");}
+if((ScaledExpected265-ScaledSource266)!=0){ERROR("ACTUAL_WEIGHTED_SCALING_8");}
+if((ScaledExpected267-ScaledSource268)!=0){ERROR("ACTUAL_WEIGHTED_SCALING_9");}
+if((ScaledExpected269-ScaledSource270)!=0){ERROR("ACTUAL_WEIGHTED_SCALING_10");}
+if((ScaledExpected271-ScaledSource272)!=0){ERROR("ACTUAL_WEIGHTED_SCALING_11");}
+if((LiteralStrictInput273-ScaledSource250)!=0){ERROR("STRICT_INPUT_SOURCE_0");}
+if((LiteralStrictInput274-ScaledSource252)!=0){ERROR("STRICT_INPUT_SOURCE_1");}
+if((LiteralStrictInput275-ScaledSource254)!=0){ERROR("STRICT_INPUT_SOURCE_2");}
+if((LiteralStrictInput276-ScaledSource256)!=0){ERROR("STRICT_INPUT_SOURCE_3");}
+if((LiteralStrictInput277-ScaledSource258)!=0){ERROR("STRICT_INPUT_SOURCE_4");}
+if((LiteralStrictInput278-ScaledSource260)!=0){ERROR("STRICT_INPUT_SOURCE_5");}
+if((LiteralStrictInput279-ScaledSource262)!=0){ERROR("STRICT_INPUT_SOURCE_6");}
+if((LiteralStrictInput280-ScaledSource264)!=0){ERROR("STRICT_INPUT_SOURCE_7");}
+if((LiteralStrictInput281-ScaledSource266)!=0){ERROR("STRICT_INPUT_SOURCE_8");}
+if((LiteralStrictInput282-ScaledSource268)!=0){ERROR("STRICT_INPUT_SOURCE_9");}
+if((LiteralStrictInput283-ScaledSource270)!=0){ERROR("STRICT_INPUT_SOURCE_10");}
+if((LiteralStrictInput284-ScaledSource272)!=0){ERROR("STRICT_INPUT_SOURCE_11");}
+if((LiteralStrictInput285-inv*z*U-1)!=0){ERROR("STRICT_INPUT_SOURCE_12");}
+if(((Multiplier287*LiteralStrictInput273+Multiplier288*LiteralStrictInput274+Multiplier289*LiteralStrictInput275+Multiplier290*LiteralStrictInput276+Multiplier291*LiteralStrictInput277+Multiplier292*LiteralStrictInput278+Multiplier293*LiteralStrictInput279+Multiplier294*LiteralStrictInput280+Multiplier295*LiteralStrictInput281+Multiplier296*LiteralStrictInput282+Multiplier297*LiteralStrictInput283+Multiplier298*LiteralStrictInput284+Multiplier299*LiteralStrictInput285)-AugmentedMember286)!=0){ERROR("ORIGINAL_IDEAL_AUGMENTATION_0");}
+if((AugmentedMember286-LiteralAugmentedInput300)!=0){ERROR("ACTUAL_AUGMENTED_INPUT_0");}
+if(((Multiplier302*LiteralStrictInput273+Multiplier303*LiteralStrictInput274+Multiplier304*LiteralStrictInput275+Multiplier305*LiteralStrictInput276+Multiplier306*LiteralStrictInput277+Multiplier307*LiteralStrictInput278+Multiplier308*LiteralStrictInput279+Multiplier309*LiteralStrictInput280+Multiplier310*LiteralStrictInput281+Multiplier311*LiteralStrictInput282+Multiplier312*LiteralStrictInput283+Multiplier313*LiteralStrictInput284+Multiplier314*LiteralStrictInput285)-AugmentedMember301)!=0){ERROR("ORIGINAL_IDEAL_AUGMENTATION_1");}
+if((AugmentedMember301-LiteralAugmentedInput315)!=0){ERROR("ACTUAL_AUGMENTED_INPUT_1");}
+if(((Multiplier317*LiteralStrictInput273+Multiplier318*LiteralStrictInput274+Multiplier319*LiteralStrictInput275+Multiplier320*LiteralStrictInput276+Multiplier321*LiteralStrictInput277+Multiplier322*LiteralStrictInput278+Multiplier323*LiteralStrictInput279+Multiplier324*LiteralStrictInput280+Multiplier325*LiteralStrictInput281+Multiplier326*LiteralStrictInput282+Multiplier327*LiteralStrictInput283+Multiplier328*LiteralStrictInput284+Multiplier329*LiteralStrictInput285)-AugmentedMember316)!=0){ERROR("ORIGINAL_IDEAL_AUGMENTATION_2");}
+if((AugmentedMember316-LiteralAugmentedInput330)!=0){ERROR("ACTUAL_AUGMENTED_INPUT_2");}
+if(((Multiplier332*LiteralStrictInput273+Multiplier333*LiteralStrictInput274+Multiplier334*LiteralStrictInput275+Multiplier335*LiteralStrictInput276+Multiplier336*LiteralStrictInput277+Multiplier337*LiteralStrictInput278+Multiplier338*LiteralStrictInput279+Multiplier339*LiteralStrictInput280+Multiplier340*LiteralStrictInput281+Multiplier341*LiteralStrictInput282+Multiplier342*LiteralStrictInput283+Multiplier343*LiteralStrictInput284+Multiplier344*LiteralStrictInput285)-AugmentedMember331)!=0){ERROR("ORIGINAL_IDEAL_AUGMENTATION_3");}
+if((AugmentedMember331-LiteralAugmentedInput345)!=0){ERROR("ACTUAL_AUGMENTED_INPUT_3");}
+if(((Multiplier347*LiteralStrictInput273+Multiplier348*LiteralStrictInput274+Multiplier349*LiteralStrictInput275+Multiplier350*LiteralStrictInput276+Multiplier351*LiteralStrictInput277+Multiplier352*LiteralStrictInput278+Multiplier353*LiteralStrictInput279+Multiplier354*LiteralStrictInput280+Multiplier355*LiteralStrictInput281+Multiplier356*LiteralStrictInput282+Multiplier357*LiteralStrictInput283+Multiplier358*LiteralStrictInput284+Multiplier359*LiteralStrictInput285)-AugmentedMember346)!=0){ERROR("ORIGINAL_IDEAL_AUGMENTATION_4");}
+if((AugmentedMember346-LiteralAugmentedInput360)!=0){ERROR("ACTUAL_AUGMENTED_INPUT_4");}
+if(((Multiplier362*LiteralStrictInput273+Multiplier363*LiteralStrictInput274+Multiplier364*LiteralStrictInput275+Multiplier365*LiteralStrictInput276+Multiplier366*LiteralStrictInput277+Multiplier367*LiteralStrictInput278+Multiplier368*LiteralStrictInput279+Multiplier369*LiteralStrictInput280+Multiplier370*LiteralStrictInput281+Multiplier371*LiteralStrictInput282+Multiplier372*LiteralStrictInput283+Multiplier373*LiteralStrictInput284+Multiplier374*LiteralStrictInput285)-AugmentedMember361)!=0){ERROR("ORIGINAL_IDEAL_AUGMENTATION_5");}
+if((AugmentedMember361-LiteralAugmentedInput375)!=0){ERROR("ACTUAL_AUGMENTED_INPUT_5");}
+if(LiteralStrictInput273==0){ERROR("FAULT_CONTROL_SOURCE_IS_ZERO");}
+print("HZERO10_LITERAL_SOURCE_EQUIVALENCE_COMPLETE FAULT_REJECTED");quit;

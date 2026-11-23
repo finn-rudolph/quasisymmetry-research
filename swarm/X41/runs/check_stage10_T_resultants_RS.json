@@ -1,0 +1,232 @@
+{
+  "passed": true,
+  "seconds": 828.1958617359924,
+  "peak_RSS_KB": 135244,
+  "limit_reason": null,
+  "fatal_log_messages": [],
+  "updated": "2026-11-22 23:56 by X41 (Codex)",
+  "case": "RS",
+  "nominal_B_degrees": [
+    6,
+    5
+  ],
+  "global_r_degree_bound": 286,
+  "exact_source_pencils": 287,
+  "source_integer_resultant_scale": "1",
+  "sources": {
+    "swarm/X41/runs/stage10_T_parameter.json.gz": "d10133f1aa191c9e4c5f8e019f7d9c9f88e7610a12bd0d24de16907f9516b0f1",
+    "swarm/X41/runs/stage10_background_probe.json.gz": "300156eac72f14cfb4121fed05def703a2bef840745baecc802dc85c4f00114e",
+    "swarm/X41/runs/scaled_offset_T_Qcurve.json.gz": "6825cafbb3e258091297f31bde7af7d8b8dfd1ebfe52704f2f552f21f9c82720",
+    "swarm/X41/runs/check_stage10_sources.json": "0bf3e3865b5a71597a01017bfab070897a3487170f3ce1cfaeecb5e6b62dca99",
+    "swarm/X41/runs/stage10_T_parameter_R_S_resultant_0.json.gz": "6c5281510d705bb2204e163c6f2daf732426ceaa245c97af50080298d1c5b586",
+    "swarm/X41/runs/stage10_T_parameter_R_S_resultant_1.json.gz": "f4c45ba3651c95fbffe4f53e1b9ec38fdf99660097fc69585beef01be4d07c6d",
+    "swarm/X41/runs/stage10_T_parameter_R_S_resultant_2.json.gz": "dd37e9cbe6cf4dc7cfe34fb629acb5240b493d5d4b7cae67ba444d4b21a13710",
+    "swarm/X41/runs/stage10_T_parameter_R_S_resultant_3.json.gz": "70c090c16c01fdfb457f2f9c7901b3f950c5bff271551a63061e5e38b59c94e9",
+    "swarm/X41/runs/stage10_T_parameter_R_S_resultant_4.json.gz": "69c98a4b9759490a262a9c1a1149a0b8bf11b282af6359fd9d9f09c9aa603c7c",
+    "swarm/X41/runs/stage10_T_parameter_R_S_resultant_5.json.gz": "af8aab90ab35aa437176327010d66076122206857bc5144dfbadefb0d4e834c7",
+    "swarm/X41/runs/stage10_T_parameter_R_S_resultant_6.json.gz": "a2e063a99ae5e316b21da94b5be4a4632eb618cfd2f42d28421892109ec93bbf",
+    "swarm/X41/runs/stage10_T_parameter_R_S_resultant_7.json.gz": "38b729ad676e74979204010298ccb527ade4274068813f914def8d328ee0b264",
+    "swarm/X41/runs/stage10_T_parameter_R_S_resultant_8.json.gz": "e31c654cfd9bc04cdc231fe9fb41ace29bf6235435c225f7b34a73ebf5692fe0",
+    "swarm/X41/runs/stage10_T_parameter_R_S_resultant_9.json.gz": "e67156606169b79deba1ed3ac8d1b6b15ed1262030ae7c58feed8884d61054e4",
+    "swarm/X41/runs/stage10_T_parameter_R_S_resultant_10.json.gz": "27c1e8c0f479fee2261f9d11bb7b9ed360244b4ba86f61a41cde2792cf02a899",
+    "swarm/X41/runs/stage10_T_parameter_R_S_resultant_11.json.gz": "e14f79d9d1192550cb3cbded65837adaeb61455dce4cf6c09b79bf2abf3d7532",
+    "swarm/X41/runs/stage10_T_parameter_R_S_resultant_12.json.gz": "c0d8f692ab64daaf3fb20c80151c79d213b9e150c900bbcc711b00b766fb550b",
+    "swarm/X41/runs/stage10_T_parameter_R_S_resultant_13.json.gz": "d6e978708eb8e4654880538d61040dde8a5622f41e5fd6010eaa96cc24e50d02",
+    "swarm/X41/runs/stage10_T_parameter_R_S_resultant_14.json.gz": "d0d22ef1533e0a398e8900fe3bc0ff1978bcf55359d7f51af3524195f51fec3f",
+    "swarm/X41/runs/stage10_T_parameter_R_S_resultant_15.json.gz": "4113c6c2c3c7d64e1041f1b70fecb18bef15523c833212a6818295c1768ff392",
+    "swarm/X41/runs/stage10_T_parameter_R_S_resultant_16.json.gz": "6eae7b44e96788afaeb6070972be274d5d4ec0c06098be7152c74247b5e9281b",
+    "swarm/X41/runs/stage10_T_parameter_R_S_resultant_17.json.gz": "5542221ee29bbca0c0dc365b8cd4ad8f705472e43462bb343c660d90ae94d331",
+    "swarm/X41/runs/stage10_T_parameter_R_S_resultant_18.json.gz": "471e12bcd404ee44f424ff71ccbb24f00ebb8344338c203dcc1a8836ef37b849",
+    "swarm/X41/runs/stage10_T_parameter_R_S_resultant_19.json.gz": "61db2b2b421bfe5737c4a0d2e8cc877a4c6a251733a6eaef8405eb0beea01865",
+    "swarm/X41/runs/stage10_T_parameter_R_S_factor0_0.json.gz": "772d49cf674245dce9a1c1c42e1a260f520e001d11abf4faf3c729f5e8ab267e",
+    "swarm/X41/runs/stage10_T_parameter_R_S_factor1_0.json.gz": "c80da0ddcd12c1adbb9a16ac2bfcfa22217042975ec29b6f9462868ea29de631",
+    "swarm/X41/runs/stage10_T_parameter_R_S_factor2_0.json.gz": "c0b3aceec0bca85f944817544d1b7fd14f5c18092f2d298db4b7c3a42aed5039",
+    "swarm/X41/runs/stage10_T_parameter_R_S_factor2_1.json.gz": "f2e2ec9f38b48cdddf87718274fa792a506c0cfce7175108612ff0be19324a4e",
+    "swarm/X41/runs/stage10_T_parameter_R_S_factor2_2.json.gz": "aa765a45d343e9beef8f5cf6e06a005794aa3a366586a9dede645cce21ba7c59",
+    "swarm/X41/runs/stage10_T_parameter_R_S_factor3_0.json.gz": "ae8eb625164f1a4ba0243561c25c55331f2020a77ad3f93d7c82dab9ffe5aa71",
+    "swarm/X41/runs/stage10_T_parameter_R_S_factor4_0.json.gz": "c601a90473a4763bcc5aebc50372afc7cbf34d32cb7e855d68ea66c52de3cadc"
+  },
+  "artifacts": [
+    {
+      "name": "check_stage10_T_resultants_RS.arithinput000.sing",
+      "bytes": 1686333,
+      "sha256": "9a11780499d9891cea04f68455f311d2e28fd9cb114a64cc85a89265631a0be1",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_stage10_T_resultants_RS.arithinput000.sing",
+          "sha256": "9a11780499d9891cea04f68455f311d2e28fd9cb114a64cc85a89265631a0be1"
+        }
+      ]
+    },
+    {
+      "name": "check_stage10_T_resultants_RS.arithinput001.sing",
+      "bytes": 1690361,
+      "sha256": "d26a92264a929f90a3d225ff7f2a74a88ca40971998df03f139f750347cff4f2",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_stage10_T_resultants_RS.arithinput001.sing",
+          "sha256": "d26a92264a929f90a3d225ff7f2a74a88ca40971998df03f139f750347cff4f2"
+        }
+      ]
+    },
+    {
+      "name": "check_stage10_T_resultants_RS.arithinput002.sing",
+      "bytes": 1686837,
+      "sha256": "9260459d1ca1dfba7694743cfb599193871e377c58ee5d9eb9188783c0cb8f79",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_stage10_T_resultants_RS.arithinput002.sing",
+          "sha256": "9260459d1ca1dfba7694743cfb599193871e377c58ee5d9eb9188783c0cb8f79"
+        }
+      ]
+    },
+    {
+      "name": "check_stage10_T_resultants_RS.arithinput003.sing",
+      "bytes": 1691253,
+      "sha256": "b589a3ca0c73c6e7e0b09b769d798f496cbde18cb630bddb2a433a367f057bf8",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_stage10_T_resultants_RS.arithinput003.sing",
+          "sha256": "b589a3ca0c73c6e7e0b09b769d798f496cbde18cb630bddb2a433a367f057bf8"
+        }
+      ]
+    },
+    {
+      "name": "check_stage10_T_resultants_RS.arithinput004.sing",
+      "bytes": 1690754,
+      "sha256": "82fbaec432a6765d793a6c6c90aebd8e6a8a573b8d878fd902ff530f3a6a97ca",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_stage10_T_resultants_RS.arithinput004.sing",
+          "sha256": "82fbaec432a6765d793a6c6c90aebd8e6a8a573b8d878fd902ff530f3a6a97ca"
+        }
+      ]
+    },
+    {
+      "name": "check_stage10_T_resultants_RS.arithinput005.sing",
+      "bytes": 1697226,
+      "sha256": "a62ae576b9771f2c176c78a34fee36aefbd2b050a58ef36cc1ded445c206bffc",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_stage10_T_resultants_RS.arithinput005.sing",
+          "sha256": "a62ae576b9771f2c176c78a34fee36aefbd2b050a58ef36cc1ded445c206bffc"
+        }
+      ]
+    },
+    {
+      "name": "check_stage10_T_resultants_RS.arithinput006.sing",
+      "bytes": 1696964,
+      "sha256": "0b98f46d5e0a698c7fe031b6cf54f67da794019438c828ec511f993151d0033b",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_stage10_T_resultants_RS.arithinput006.sing",
+          "sha256": "0b98f46d5e0a698c7fe031b6cf54f67da794019438c828ec511f993151d0033b"
+        }
+      ]
+    },
+    {
+      "name": "check_stage10_T_resultants_RS.arithinput007.sing",
+      "bytes": 1693370,
+      "sha256": "fe6401fc214ed725481831f034a91b71cdc4336bf56416cab541db8535505cc4",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_stage10_T_resultants_RS.arithinput007.sing",
+          "sha256": "fe6401fc214ed725481831f034a91b71cdc4336bf56416cab541db8535505cc4"
+        }
+      ]
+    },
+    {
+      "name": "check_stage10_T_resultants_RS.arithinput008.sing",
+      "bytes": 1698917,
+      "sha256": "dff8f997e1a092dc8f9ccbbf086ec7dfbf070d35db77c706f8d5404c961bb5a6",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_stage10_T_resultants_RS.arithinput008.sing",
+          "sha256": "dff8f997e1a092dc8f9ccbbf086ec7dfbf070d35db77c706f8d5404c961bb5a6"
+        }
+      ]
+    },
+    {
+      "name": "check_stage10_T_resultants_RS.arithinput009.sing",
+      "bytes": 1690889,
+      "sha256": "e77b19841902134d9d71cced8720d52c9ca0132946ce39994dcff2e6e6c52252",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_stage10_T_resultants_RS.arithinput009.sing",
+          "sha256": "e77b19841902134d9d71cced8720d52c9ca0132946ce39994dcff2e6e6c52252"
+        }
+      ]
+    },
+    {
+      "name": "check_stage10_T_resultants_RS.arithinput010.sing",
+      "bytes": 1688638,
+      "sha256": "0f6724c4163a216d4609d4f27aa91b338f850b77d654f0d6333ada4e9f94c8f7",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_stage10_T_resultants_RS.arithinput010.sing",
+          "sha256": "0f6724c4163a216d4609d4f27aa91b338f850b77d654f0d6333ada4e9f94c8f7"
+        }
+      ]
+    },
+    {
+      "name": "check_stage10_T_resultants_RS.arithinput011.sing",
+      "bytes": 1691980,
+      "sha256": "57fec38393ec8420f1d2a8ca43b3139c3f7f3243fffa9732fd4b0e245ee02f93",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_stage10_T_resultants_RS.arithinput011.sing",
+          "sha256": "57fec38393ec8420f1d2a8ca43b3139c3f7f3243fffa9732fd4b0e245ee02f93"
+        }
+      ]
+    },
+    {
+      "name": "check_stage10_T_resultants_RS.arithinput012.sing",
+      "bytes": 159856,
+      "sha256": "26079b6b2a9bede5760b37c17bf4486cdac6a3b15a9d87544fe7c69bca5b7931",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_stage10_T_resultants_RS.arithinput012.sing",
+          "sha256": "26079b6b2a9bede5760b37c17bf4486cdac6a3b15a9d87544fe7c69bca5b7931"
+        }
+      ]
+    },
+    {
+      "name": "check_stage10_T_resultants_RS.sing",
+      "bytes": 8059,
+      "sha256": "17e5763624cc8ae7155053bba600405520e256a9101cbd4bd5c5c326640ae6bb",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_stage10_T_resultants_RS.sing",
+          "sha256": "17e5763624cc8ae7155053bba600405520e256a9101cbd4bd5c5c326640ae6bb"
+        }
+      ]
+    },
+    {
+      "name": "check_stage10_T_resultants_RS.solver.txt",
+      "bytes": 466,
+      "sha256": "eb09f5b67620a94351320234cbaebd02cdaf79aa558027ee9db8d325e65ee909",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_stage10_T_resultants_RS.solver.txt",
+          "sha256": "eb09f5b67620a94351320234cbaebd02cdaf79aa558027ee9db8d325e65ee909"
+        }
+      ]
+    }
+  ],
+  "scope": "Independent original T restriction, zero discarded contents, complete exact factor product including knownQc; deterministic source Sylvester determinant identity from a global assignment degree bound plus full exact Q[z] evaluation grid."
+}
