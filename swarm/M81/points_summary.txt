@@ -1,0 +1,55 @@
+# swarm/M81/scratch/points.jsonl swarm/M81/scratch/points_hp.jsonl: 1130 records (4 replaced by the redo at higher precision: [52754, 52979, 53453, 53478])
+E_T certificate (rerun of the referee's, 400 bits, box 2^-120): PASS 1127 of 1130; errors 0 []
+   not certified: index 53941 {'et_krawczyk': False, 'et_margin': nan, 'dist_to_M79': nan, 'mid_real': False, 'g_excl0': False, 's_excl0': False, 'error': None}
+   not certified: index 54234 {'et_krawczyk': False, 'et_margin': 3.1812673373419264e+37, 'dist_to_M79': 5092.42311161191, 'mid_real': True, 'g_excl0': True, 's_excl0': True, 'error': None}
+   not certified: index 56900 {'et_krawczyk': False, 'et_margin': nan, 'dist_to_M79': nan, 'mid_real': False, 'g_excl0': False, 's_excl0': False, 'error': None}
+
+== D_ell: 434 certified E_T points; stage 10 excludes (CORE10 Krawczyk PASS, (nr2, ni2) balls overlap (q/2, -r/2), >= 1 row with certified sign): 434
+   CORE10 parametric Krawczyk PASS 434; X radius 2^-rho: {80: 290, 95: 16, 65: 126, 230: 2}; largest margin 9.96e-01
+   elimination start: best candidate residual max 3.8e-16; second candidate residual min 1.2e-15; candidates 4..42
+   match |nr2 - q/2| / |q/2| max 1.6e-108, |ni2 + r/2| / |r/2| max 8.7e-108; balls overlap at 434
+   rows with certified sign per point: {5: 434}
+   core[8]  signs {'+': 192, '-': 242}; log10 |f|/f_abs min -17.23 median -9.51 max -3.63; enclosure radius / f_abs max 9.7e-20
+   core[5]  signs {'-': 197, '+': 237}; log10 |f|/f_abs min -17.73 median -9.47 max -3.50; enclosure radius / f_abs max 1.2e-19
+   core[9]  signs {'-': 228, '+': 206}; log10 |f|/f_abs min -19.49 median -10.42 max -4.23; enclosure radius / f_abs max 1.2e-19
+   core[6]  signs {'+': 257, '-': 177}; log10 |f|/f_abs min -17.78 median -10.77 max -3.99; enclosure radius / f_abs max 1.4e-19
+   core[17] signs {'-': 222, '+': 212}; log10 |f|/f_abs min -17.88 median -11.42 max -3.95; enclosure radius / f_abs max 1.6e-19
+   N = max_i |row_i| / f_abs_i: log10 min -16.83, 1% -14.35, median -9.18, max -3.50
+   smallest single row per point: log10 min -19.49 median -11.64
+   sign patterns (core[8], [5], [9], [6], [17]): 32 distinct; most common [('-+-+-', 31), ('-+-++', 27), ('--++-', 24), ('++-++', 18)]
+   the 8 points with the smallest N:
+     index  52979  (g, s) = (-0.001021, -0.001048)  g s = 1.070e-06  g(g-4+4s) = 4.090e-03  log10 N = -16.83  rows -16.83 -17.73 -19.49 -17.78 -17.88  signs -----
+     index  52754  (g, s) = (-0.002024, 0.000109)  g s = -2.202e-07  g(g-4+4s) = 8.100e-03  log10 N = -15.60  rows -17.23 -16.25 -16.98 -17.02 -15.60  signs +-+++
+     index  52050  (g, s) = (-0.005565, -0.036292)  g s = 2.020e-04  g(g-4+4s) = 2.310e-02  log10 N = -14.71  rows -14.71 -14.87 -15.47 -15.14 -16.12  signs --+--
+     index  46998  (g, s) = (-0.036375, -1.128104)  g s = 4.104e-02  g(g-4+4s) = 3.110e-01  log10 N = -14.64  rows -14.94 -14.64 -14.77 -16.59 -17.76  signs ++-+-
+     index  52174  (g, s) = (-0.004968, 0.000050)  g s = -2.473e-07  g(g-4+4s) = 1.990e-02  log10 N = -14.35  rows -14.72 -14.44 -16.45 -15.45 -14.35  signs +---+
+     index  51626  (g, s) = (-0.007910, -0.000205)  g s = 1.622e-06  g(g-4+4s) = 3.171e-02  log10 N = -14.34  rows -14.49 -14.34 -16.68 -15.47 -14.70  signs ---+-
+     index  51151  (g, s) = (-0.010283, -0.027392)  g s = 2.817e-04  g(g-4+4s) = 4.236e-02  log10 N = -14.28  rows -15.54 -14.64 -14.28 -15.75 -15.83  signs +++-+
+     index  52102  (g, s) = (-0.005351, 0.000096)  g s = -5.132e-07  g(g-4+4s) = 2.143e-02  log10 N = -14.02  rows -14.38 -14.42 -14.99 -15.47 -14.02  signs +-+-+
+   correlation of log10 N with log10 |g s|: 0.58, with log10 |g (g - 4 + 4 s)|: 0.65, with log10 |s|: 0.18
+   time per point: median 3.5 s, max 6.1 s
+
+== outside D_ell: 693 certified E_T points; stage 10 excludes (CORE10 Krawczyk PASS, (nr2, ni2) balls overlap (q/2, -r/2), >= 1 row with certified sign): 693
+   CORE10 parametric Krawczyk PASS 693; X radius 2^-rho: {80: 474, 65: 177, 245: 1, 260: 1, 95: 40}; largest margin 9.85e-01
+   elimination start: best candidate residual max 4.6e-16; second candidate residual min 2.1e-16; candidates 4..42
+   match |nr2 - q/2| / |q/2| max 3.4e-107, |ni2 + r/2| / |r/2| max 1.8e-106; balls overlap at 693
+   rows with certified sign per point: {5: 693}
+   core[8]  signs {'-': 325, '+': 368}; log10 |f|/f_abs min -17.66 median -8.60 max -2.31; enclosure radius / f_abs max 1.1e-19
+   core[5]  signs {'+': 325, '-': 368}; log10 |f|/f_abs min -16.32 median -9.25 max -1.99; enclosure radius / f_abs max 1.3e-19
+   core[9]  signs {'-': 395, '+': 298}; log10 |f|/f_abs min -20.38 median -9.80 max -2.95; enclosure radius / f_abs max 1.3e-19
+   core[6]  signs {'+': 321, '-': 372}; log10 |f|/f_abs min -17.55 median -10.74 max -2.51; enclosure radius / f_abs max 1.4e-19
+   core[17] signs {'-': 367, '+': 326}; log10 |f|/f_abs min -18.76 median -11.28 max -2.36; enclosure radius / f_abs max 1.6e-19
+   N = max_i |row_i| / f_abs_i: log10 min -16.32, 1% -13.80, median -8.46, max -1.99
+   smallest single row per point: log10 min -20.38 median -11.56
+   sign patterns (core[8], [5], [9], [6], [17]): 32 distinct; most common [('+-+--', 33), ('-+-++', 32), ('++++-', 31), ('----+', 31)]
+   the 8 points with the smallest N:
+     index  53453  (g, s) = (0.000935, -0.000585)  g s = -5.473e-07  g(g-4+4s) = -3.743e-03  log10 N = -16.32  rows -17.66 -16.32 -20.38 -17.55 -18.76  signs ----+
+     index  53465  (g, s) = (0.000971, -0.028761)  g s = -2.793e-05  g(g-4+4s) = -3.996e-03  log10 N = -14.43  rows -15.28 -14.43 -16.28 -15.99 -16.17  signs -+---
+     index  54323  (g, s) = (0.005206, -0.020263)  g s = -1.055e-04  g(g-4+4s) = -2.122e-02  log10 N = -14.24  rows -15.25 -14.24 -15.88 -15.41 -15.12  signs +-+--
+     index  53980  (g, s) = (0.003535, -0.000083)  g s = -2.934e-07  g(g-4+4s) = -1.413e-02  log10 N = -14.16  rows -14.18 -14.18 -15.32 -15.06 -14.16  signs --+-+
+     index  56170  (g, s) = (0.013443, -0.988454)  g s = -1.329e-02  g(g-4+4s) = -1.067e-01  log10 N = -14.14  rows -14.14 -14.44 -16.43 -15.71 -17.69  signs +++--
+     index  53499  (g, s) = (0.001154, -0.002838)  g s = -3.274e-06  g(g-4+4s) = -4.626e-03  log10 N = -13.81  rows -16.47 -13.81 -16.57 -16.35 -14.54  signs --+-+
+     index  60914  (g, s) = (0.037087, -1.044632)  g s = -3.874e-02  g(g-4+4s) = -3.019e-01  log10 N = -13.81  rows -13.81 -14.35 -14.50 -15.59 -17.13  signs +-+-+
+     index  54752  (g, s) = (0.007150, -1.198209)  g s = -8.567e-03  g(g-4+4s) = -6.281e-02  log10 N = -13.80  rows -13.80 -14.40 -15.26 -15.56 -16.77  signs +---+
+   correlation of log10 N with log10 |g s|: 0.42, with log10 |g (g - 4 + 4 s)|: 0.57, with log10 |s|: -0.04
+   time per point: median 3.4 s, max 6.9 s

@@ -1,0 +1,21 @@
+Last updated 2026-11-23 15:59 by M81 (Claude Opus 5.5)
+
+M81 runs (commands from the repository root; outputs in swarm/M81/scratch/, git-ignored, regenerable; sha256 below)
+
+Item 1 (stage 10 at the certified real points of E_T over h = 1):
+  SW_TIMEOUT=3600 swarm/sw run M81 swarm/M81/points.py swarm/M79/scratch/union_final.npy swarm/M81/scratch/points.jsonl 3 400 120
+    (15:39-15:58, 1131 s on 3 workers; log scratch/points_run.log)
+  SW_TIMEOUT=1800 swarm/sw run M81 swarm/M81/points.py swarm/M79/scratch/union_final.npy swarm/M81/scratch/points_hp.jsonl 1 1000 300 - 52754,52979,53453,53478
+    (the four points whose rows were not all certified at 400 bits; 28 s)
+  input: swarm/M79/scratch/union_final.npy sha256 ef5969595e6e2845484727cb7c0c8dcc36c2d45cdedf6dfc27f10ccbf9149122 (= swarm/M79/union_final.sha256)
+  5845d76d58b2a3cd5886b97ea2362be1a01743b1293f8b7b369f7c7f8344a731  scratch/points.jsonl
+  b9434138c9e9d26e03bbe8f0b167a03f6022cfbf226b2096840ee52aafadcc79  scratch/points_hp.jsonl
+  summaries (committed): .venv/bin/python swarm/M81/summarize_points.py scratch/points.jsonl scratch/points_hp.jsonl > swarm/M81/points_summary.txt
+                         .venv/bin/python swarm/M81/table_points.py scratch/points.jsonl scratch/points_hp.jsonl > swarm/M81/points_table.txt
+  starts for the arcs (committed, input of the cluster request ARCS):
+    .venv/bin/python swarm/M81/make_starts.py swarm/M79/scratch/union_final.npy swarm/M81/scratch/points.jsonl swarm/M81/scratch/points_hp.jsonl swarm/M81/starts.json
+    c121666be9892c9d13eea1b1288dc8a3df42a49c60e111c1963854f93af07b74  swarm/M81/starts.json
+
+Item 2 (arcs, local, D_ell starts, stop at the D_ell boundary):
+  SW_TIMEOUT=10800 swarm/sw run M81 swarm/M81/arcs.py swarm/M81/starts.json swarm/M81/scratch/arcs_dell.jsonl 4 2000 dell
+    (started 15:58; log scratch/arcs_dell.log)

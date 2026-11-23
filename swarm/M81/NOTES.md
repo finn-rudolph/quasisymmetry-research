@@ -1,9 +1,20 @@
-Last updated 2026-11-23 15:47 by M81 (Claude Opus 5.5)
+Last updated 2026-11-23 16:00 by M81 (Claude Opus 5.5)
 
 # M81 notes
 
-Status: item 1 running (all 1130 real points of M79's union, D_ell first; 3 workers, ~1 s a point); arc tracker
-written and in test.
+Status (16:00): item 1 DONE: stage 10 excludes all 1127 certified real points (434 in D_ell), all five rows with
+certified signs at every point (`points_summary.txt`, `points_table.txt`; commands and hashes `RUNS.txt`). Item 2
+running: arcs from the 434 D_ell points (4 workers, MAXSTEPS 2000, stop at the D_ell boundary; scratch/arcs_dell.log).
+Cluster request ARCS written (`cluster/README.md`), not yet registered.
+
+## Item 1 result
+- E_T certificate rerun: 1127 of 1130 PASS, the same set as the referee's (cert_real.jsonl), same D_ell signs.
+- At 400 bits: 1123 points with all five row signs certified; 4 points near g = s = 0 (52754, 52979, 53453, 53478)
+  redone at 1000 bits / box 2^-300: all five certified. 53478 at 400 bits: the best elimination candidate was the
+  wrong sheet (two candidates at 2e-16 residual); fixed: candidates tried in order until Newton keeps nr2, ni2.
+- Match nr2 - q/2, ni2 + r/2: <= 1.8e-106 relative everywhere (both legs at 400 bits), balls overlap.
+- N = max_i |row_i|/f_abs_i: D_ell median 1e-9.2, min 1e-16.8; outside median 1e-8.5. The smallest N all at small
+  |g| (|g| < 0.04; g = 0 is the D_ell boundary and part of the guard g s = 0). All 32 sign patterns occur in D_ell.
 
 ## Pipeline (item 1): `points.py` (log: scratch/points_run.log; output scratch/points.jsonl)
 - E_T: the referee's certificate rerun per point (swarm/M79/review/ref_et56.py; check_point's steps; 400 bits, box

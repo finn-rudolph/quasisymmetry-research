@@ -1,11 +1,20 @@
-"""M81: summary of points.py's output (item 1).  usage: summarize_points.py POINTS.jsonl > log"""
+"""M81: summary of points.py's output (item 1).  usage: summarize_points.py POINTS.jsonl [REDO.jsonl ...] > log
+(a record of a later file replaces the record of the same index of an earlier one: the redo at higher precision)"""
 import sys, json, math
 import numpy as np
 from collections import Counter
 
-R = [json.loads(l) for l in open(sys.argv[1])]
+Rd = {}
+redo = set()
+for k, f in enumerate(sys.argv[1:]):
+    for l in open(f):
+        r = json.loads(l)
+        if k > 0:
+            redo.add(r['index'])
+        Rd[r['index']] = r
+R = [Rd[i] for i in sorted(Rd)]
 names = ['core[8]', 'core[5]', 'core[9]', 'core[6]', 'core[17]']
-print('# %s: %d records' % (sys.argv[1], len(R)))
+print('# %s: %d records (%d replaced by the redo at higher precision: %s)' % (' '.join(sys.argv[1:]), len(R), len(redo), sorted(redo)))
 err = [r for r in R if 'error' in r]
 etp = [r for r in R if r.get('et_pass')]
 print('E_T certificate (rerun of the referee\'s, 400 bits, box 2^-120): PASS %d of %d; errors %d %s' % (
