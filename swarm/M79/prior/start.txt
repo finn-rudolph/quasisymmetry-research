@@ -1,0 +1,14 @@
+system: 41 base polynomials, 130727 terms, 190 jet monomials, 1679 parameter monomials (1.7s)
+N[:, :4] singular values [1.65290278e+17 3.82076571e+11 3.02432192e+07 1.39219991e+06] lstsq residual [204.58846649]
+it 0: max |F_i|/scale_i 7.50e-12, |dX|/|X| 1.47e-07, cond(JX) 5.63e+14
+it 1: max |F_i|/scale_i 3.40e-17, |dX|/|X| 1.87e-12, cond(JX) 5.63e+14
+it 2: max |F_i|/scale_i 2.10e-17, |dX|/|X| 1.91e-10, cond(JX) 5.63e+14
+it 3: max |F_i|/scale_i 3.28e-17, |dX|/|X| 5.87e-11, cond(JX) 5.63e+14
+it 4: max |F_i|/scale_i 4.20e-17, |dX|/|X| 3.30e-10, cond(JX) 5.63e+14
+it 5: max |F_i|/scale_i 4.54e-17, |dX|/|X| 1.02e-10, cond(JX) 5.63e+14
+it 6: max |F_i|/scale_i 3.06e-17, |dX|/|X| 3.63e-11, cond(JX) 5.63e+14
+it 7: max |F_i|/scale_i 1.23e-17, |dX|/|X| 9.58e-11, cond(JX) 5.63e+14
+polished point: {'e3_1': np.float64(11.266770680731), 'e3_2': np.float64(-8.604978662455), 'e3_3': np.float64(2.19414852335), 'e4_2': np.float64(-14.368821195437), 'e4_4': np.float64(-7.4189518939), 'w0': np.float64(-16.456421454508), 'w1': np.float64(119.34301501258), 'w2': np.float64(12.239145141737), 'w3': np.float64(256.781916815251), 'g': np.float64(2.987628171625), 's': np.float64(1.153860011845)}
+max |imag| 0.0e+00
+certified g, s: 2.9876281715957274 1.1538600118508022  polished: 2.9876281716245168 1.1538600118449989
+time per F+J evaluation: 1.12 ms

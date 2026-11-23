@@ -1,0 +1,4 @@
+loop 7: 0 -> 1; reversed loop from 1: ok True, residual 1.9e-17, steps 2373, 18.5s, returns to 0: True
+loop 23: 1 -> 2; reversed loop from 2: ok True, residual 4.7e-17, steps 2952, 22.5s, returns to 1: True
+loop 24: 1 -> 3; reversed loop from 3: ok True, residual 3.9e-17, steps 2838, 20.9s, returns to 1: True
+loop 30: 2 -> 4; reversed loop from 4: ok True, residual 3.1e-17, steps 3256, 24.5s, returns to 2: True

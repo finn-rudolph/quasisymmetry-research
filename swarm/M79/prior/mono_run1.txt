@@ -1,0 +1,18 @@
+   0.9 min: tracks 8 (fail 1, stay 6, hit 0, new 1), known 2, capture-recapture D_h ~ inf (no hit)
+   1.5 min: tracks 16 (fail 1, stay 14, hit 0, new 1), known 2, capture-recapture D_h ~ inf (no hit)
+   2.5 min: tracks 24 (fail 2, stay 20, hit 0, new 2), known 3, capture-recapture D_h ~ inf (no hit)
+   3.4 min: tracks 32 (fail 3, stay 25, hit 0, new 4), known 5, capture-recapture D_h ~ inf (no hit)
+   5.7 min: tracks 40 (fail 4, stay 30, hit 0, new 6), known 7, capture-recapture D_h ~ inf (no hit)
+   6.6 min: tracks 48 (fail 4, stay 38, hit 0, new 6), known 7, capture-recapture D_h ~ inf (no hit)
+   8.4 min: tracks 56 (fail 4, stay 46, hit 0, new 6), known 7, capture-recapture D_h ~ inf (no hit)
+  10.2 min: tracks 64 (fail 5, stay 51, hit 0, new 8), known 9, capture-recapture D_h ~ inf (no hit)
+  14.6 min: tracks 72 (fail 8, stay 55, hit 0, new 9), known 10, capture-recapture D_h ~ inf (no hit)
+  16.3 min: tracks 80 (fail 8, stay 62, hit 0, new 10), known 11, capture-recapture D_h ~ inf (no hit)
+  17.9 min: tracks 88 (fail 9, stay 67, hit 1, new 11), known 12, capture-recapture D_h ~ 67
+  19.2 min: tracks 96 (fail 9, stay 74, hit 1, new 12), known 13, capture-recapture D_h ~ 78
+  20.4 min: tracks 104 (fail 9, stay 79, hit 1, new 15), known 16, capture-recapture D_h ~ 117
+  22.3 min: tracks 112 (fail 11, stay 82, hit 1, new 18), known 19, capture-recapture D_h ~ 165
+  23.9 min: tracks 120 (fail 12, stay 86, hit 1, new 21), known 22, capture-recapture D_h ~ 222
+  25.8 min: tracks 128 (fail 12, stay 93, hit 1, new 22), known 23, capture-recapture D_h ~ 243
+final {"tracks": 128, "fail": 12, "stay": 93, "hit": 1, "new": 22, "sumk": 242}
+exit 0

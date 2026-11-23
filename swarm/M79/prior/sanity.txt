@@ -1,0 +1,6 @@
+real track 1 -> 1.49926: g, s = (5.068983188007487+0j) (1.4725238701096262+0j) steps 275 3.3s (M65: 5.06899895, 1.47252629)
+small loop: ok True res 2.1e-17 steps 135 1.8s returned to start: True
+random loop [1.   +0.j    1.682-1.789j 0.781+0.958j 1.   +0.j   ] ok True True 2.2e-17 steps 3067 37.6s same
+random loop [1.   +0.j    0.748+0.227j 1.738+0.216j 1.   +0.j   ] ok True True 2.3e-17 steps 1043 13.2s same
+random loop [1.   +0.j    1.336-0.002j 1.131+1.341j 1.   +0.j   ] ok True True 2.8e-17 steps 1456 18.8s same
+random loop [1.   +0.j    1.806-0.132j 2.323-1.967j 1.   +0.j   ] ok True True 2.1e-17 steps 2039 24.8s same
