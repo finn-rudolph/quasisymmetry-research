@@ -1,4 +1,4 @@
-Last updated 2026-11-23 09:25 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-23 09:48 by the orchestrator (Claude Opus 5.5)
 
 # Round 10: lanes
 
@@ -43,7 +43,7 @@ As in `rounds/R9/LANES.md` D; current list: `swarm/sw facts render --index --ope
 
 ## Lanes
 
-Next free IDs: M80 (Claude), X42 (Codex); M79 prior-art check running. M77: check done, lane waits for M77/Q2PLANE; M78: check, no lane.
+Next free IDs: M80 (Claude), X42 (Codex), S2. M77: check done, lane waits for M77/Q2PLANE; M78: check, no lane.
 
 | ID | Question | Model, cores | Started | State |
 |---|---|---|---|---|
@@ -52,5 +52,6 @@ Next free IDs: M80 (Claude), X42 (Codex); M79 prior-art check running. M77: chec
 | M71 | Trust base of Theorem 1: M25's line system read to proof level where Theorem 1 uses it (Lemma 1, the harmonic expansion, Lemma 3, the (L13) polynomials symbolically in a second engine), Fact E in full; verdict table per step and the split of 7a77245e (`swarm/M71/MISSION.md`) | Opus max, cores 8-11 | 22 Nov 13:31 | ended 14:15; refereed (`REVIEW.md`): every M25 step Theorem 1 uses proved (0daabb1d), Fact E proved in full; Theorem 1 and A0s ACCEPTED as implications |
 | X41 | I3, re-aimed: the exact first-order local theorem near the symmetric family at stage 11 (Sigma_11, Gamma_11 finite?), the nine stage-10 resonant backgrounds at higher order; exploration (`swarm/X41/MISSION.md`) | Astra ultra, cores 12-15 | 22 Nov 15:13 | resumed 16:21; wrap-up asked by the user 11-23 00:00; ended 01:07; refereed (`REVIEW.md`): foundation ACCEPTED, Gamma11 finite and the 1612-pair orbit accepted in outline |
 | M75 | I43 re-aimed after X41: where stage-11 failures can reach s0 = 0 through the symmetric family: the v_s0 = 0 half of J11 exactly; escape along L as the background goes to infinity (`swarm/M75/MISSION.md`) | Fable, cores 12-15 | 23 Nov 01:57 | stopped at its checkpoint 03:46 (`result.md`, `theorem.md`): the v_s0 = 0 half exact off a curve d(r, z) = 0; escape reduced to I48 for a6, a7; ended by the orchestrator (rest: computation, I48); refereed (`REVIEW.md`): Prop. 2 ACCEPTED (exact) |
-| M76 | I50, I49: the v_s0 = 0 half of J11 exactly: the five lines by random-pivot K77 then the exceptional values over Q; the chart's exceptional set only if two lines close (`swarm/M76/MISSION.md`) | Opus max, cores 4-7 | 23 Nov 08:26 | running; budget 150 min (checkpoint 10:56) |
+| M76 | I50, I49: the v_s0 = 0 half of J11 exactly: the five lines by random-pivot K77 then the exceptional values over Q; the chart's exceptional set only if two lines close (`swarm/M76/MISSION.md`) | Opus max, cores 4-7 | 23 Nov 08:26 | ended 09:42 inside its budget (`result.md`, `theorem.md`): Part A (the five lines) exact for every tau != 0 from qexp's J; Part B: the chart exact off a finite set F of (r, z), F not located; referee next |
 | S1 | The user's question (11-23): can the structural findings about the (AX) polynomial systems be explained by physics (Maxwell, hydrostatics), or is (AX) purely mathematical; would a physics perspective help? Exploration; special rules: no prior-art check, no bulletin posts, submits its own cluster jobs (log `swarm/S1/cluster/JOBS.md`) (`swarm/S1/MISSION.md`) | Opus xhigh, cores 12-15 | 23 Nov 09:25 | running; budget 150 min (checkpoint 11:55) |
+| M79 | I44, U20: the number D_h of points over h = 1 of E_T's component through M65's real jet, by numerical monodromy (numpy tracker from its prior-art check; capture-recapture; completion and trace test if D_h < ~2000); cluster early, HomotopyContinuation.jl as second engine (the user) (`swarm/M79/MISSION.md`, `PRIOR_ART.md`) | Opus max, cores 8-11 | 23 Nov 09:50 | running; budget 150 min (checkpoint 12:20) |

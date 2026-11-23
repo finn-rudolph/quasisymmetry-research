@@ -1,11 +1,11 @@
-Last updated 2026-11-23 09:41 by the prior-art checker of M79 (Claude Opus 5.5)
+Last updated 2026-11-23 09:47 by the orchestrator (Claude Opus 5.5): cluster early and HC.jl as second engine (the user); earlier by the prior-art checker of M79
 
 # M79: the size of E_T by numerical monodromy over C (I44, U20)
 
 You are lane M79 (Claude, Opus, maximum effort). Rules: `rules/COMMON.md`, `rules/LANE.md`.
 
 Cores 8-11 (`swarm/.state/M79.cores`), 3 GB per process (`SW_MEM_GB` up to 6 for one run at a time). Kind:
-**measurement lane**, local; a cluster request is allowed (the orchestrator runs it). **Time budget: 150 minutes**,
+**measurement lane**, local; a cluster request is allowed (the orchestrator runs it). **Time budget: 150 minutes, until 12:20**,
 ending at a checkpoint (`rules/LANE.md` item 7): then finish the current step, start no new long run, write
 `result.md` with "Next steps" and stop; the orchestrator decides what follows.
 
@@ -82,14 +82,22 @@ verified points) and an estimate with an honest error statement; at the least, a
    along h), D_T of this component on a general plane, and the real points of the section (seeds for the real
    atlas, panel route 2). Certify a sample of points by Krawczyk in arb (python-flint; the pattern of
    `swarm/M65/s9_et_cert.py`) before any count becomes a CLAIM.
-4. **Cluster (optional).** The tracker is numpy only and every loop independent: if item 2 needs more loops than the
-   budget gives, write a request (`rules/LANE.md`, "Cluster requests"): a generator command with seeds, the output
-   (JSONL of endpoints), the merge step, resources (for example 64 cores for 2 h), what each answer means.
+4. **Cluster, early (the user, 11-23).** The cluster is free and the tracker is numpy only, every loop independent:
+   as soon as item 1 has a faster tracker (at the latest 60 minutes into the lane), write the cluster request and
+   register it (`rules/LANE.md`, "Cluster requests"); the orchestrator submits it at once. Form: a generator command
+   with seeds per task (a new seed on restart: `SLURM_RESTART_COUNT`, as `swarm/M38/search.py`), the core pickles
+   rebuilt on the node or copied, the output (JSONL of endpoints per task), the merge step (run locally), resources
+   (for example 64-128 cores for 2 h on `mit_preemptable`; the conda env there has numpy and scipy), what each answer
+   means. Keep measuring locally while it runs; merge its endpoints with yours before the final count.
 
 Out of scope: lifting the section along h, stage-10 tests along E_T (route 1 itself), other components of E_T (no
-start point over C is known for them; say so in result.md), HomotopyContinuation.jl (installed with Julia, used by M31
-in round 7, but not a pinned package: ask the orchestrator on the bulletin if you think it would decide the question
-faster; do not use it without a yes).
+start point over C is known for them; say so in result.md), everything listed under "What the brief gave up" in `PRIOR_ART.md`.
+
+**HomotopyContinuation.jl as a second engine (the user, 11-23).** Julia 1.12.1 with HomotopyContinuation.jl is
+installed (default environment; M31 used it in round 7) but not pinned. You may use its `monodromy_solve` (and its
+trace test) on the same 11 x 11 kernel form, from M65's point, as an independent cross-check of the numpy count and
+of the trace test; record the Julia and package versions in its logs. The counts you report come from the numpy
+tracker; where the two engines disagree, say so. Install nothing.
 
 ## What we learn
 
