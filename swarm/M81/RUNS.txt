@@ -1,4 +1,4 @@
-Last updated 2026-11-23 17:20 by M81 (Claude Opus 5.5)
+Last updated 2026-11-23 17:29 by M81 (Claude Opus 5.5)
 
 M81 runs (commands from the repository root; outputs in swarm/M81/scratch/, git-ignored, regenerable; sha256 below)
 
@@ -65,3 +65,9 @@ New real points over h = 1 (arc crossings not in M79's union; refine.py with h* 
   382e8d478124a0c3d6563308a754a5227721af4604f40aa5b33c7b32d6adcc9c  scratch/newpts_hp.jsonl
   d9704b6286c948763c0b126d779d7c2102212522ab61e0adcef55d0461245172  scratch/newpts_merged.jsonl (newpts with the redo)
   summary (committed): .venv/bin/python swarm/M81/summarize_newpts.py swarm/M81/scratch/newpts_merged.jsonl swarm/M81/newpts_args.txt > swarm/M81/newpts_summary.txt
+
+Check of the relaxed CORE10 continuation (60 random tracked D_ell starts of the relaxed runs, seed 4242, with
+M81_FULLCONV=1; same paths):
+  M81_FULLCONV=1 M81_ROWEVERY=2 M81_ELIMGAP=50 swarm/sw run M81 swarm/M81/arcs.py swarm/M81/scratch/st_check.json swarm/M81/scratch/arcs_check.jsonl 4 2000 dell
+  5c128477814cdb84660302c475c7ccd9275539292f292e86a20d196abd1b9472  scratch/arcs_check.jsonl
+  .venv/bin/python swarm/M81/compare_arcs.py swarm/M81/scratch/arcs_dell.jsonl swarm/M81/scratch/arcs_check.jsonl > swarm/M81/compare_arcs.txt

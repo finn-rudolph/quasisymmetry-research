@@ -1,0 +1,15 @@
+# swarm/M81/scratch/arcs_dell.jsonl vs swarm/M81/scratch/arcs_check.jsonl: 120 half-arcs with the same path (same step count)
+full-convergence min log10 N in [-99, -14):  12 half-arcs; |difference| median 0.00, max 0.54
+full-convergence min log10 N in [-14, -12):  14 half-arcs; |difference| median 0.00, max 0.06
+full-convergence min log10 N in [-12, -11):  15 half-arcs; |difference| median 0.00, max 0.00
+full-convergence min log10 N in [-11, -9):  30 half-arcs; |difference| median 0.00, max 0.00
+full-convergence min log10 N in [-9, 0):  49 half-arcs; |difference| median 0.00, max 0.00
+per half-arc minimum with full convergence: log10 min -16.48, median -9.63 (relaxed: min -16.48, median -9.63)
+  start  51151 minus relaxed -16.48 at h 0.9899, full -16.48 at h 0.9899
+  start  26266 plus  relaxed -15.45 at h 0.4069, full -15.45 at h 0.4069
+  start  52097 minus relaxed -15.42 at h 1.2251, full -15.42 at h 1.2251
+  start  61544 minus relaxed -15.34 at h 0.3257, full -15.36 at h 0.3259
+  start  45370 minus relaxed -14.85 at h 0.7269, full -15.29 at h 0.7262
+  start  50561 plus  relaxed -15.09 at h 1.1630, full -15.09 at h 1.1630
+  start  40992 plus  relaxed -14.83 at h 1.1742, full -14.77 at h 1.1742
+  start  29225 plus  relaxed -14.58 at h 1.1181, full -14.58 at h 1.1181

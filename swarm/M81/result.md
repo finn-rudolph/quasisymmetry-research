@@ -1,4 +1,4 @@
-Last updated 2026-11-23 17:20 by M81 (Claude Opus 5.5)
+Last updated 2026-11-23 17:30 by M81 (Claude Opus 5.5)
 
 # M81 result: stage 10 at the certified real points of E_T over h = 1, and along their real arcs (I56)
 
@@ -125,14 +125,16 @@ step for the first 30 arcs, then at every 2nd step; the start points after the f
 start points fall into 373 groups of points joined by a tracked arc (largest group 4): E_T(R) ∩ D_ell through these
 points consists of many long arcs. Turning points in h (read from the kept points): 694 on 339 of the 750 half-arcs.
 
-**Reliability of the arc rows.** Rows below about 1e-14 of f_abs are at the float64 floor in any case. In addition,
-from 16:07 on the CORE10 continuation accepted a relative residual of 1e-11 (to save time), and `polish_check.py`
-(`polish_check.txt`) shows that this, not the E_T point, limits the arc rows: at two refined points, float64 rows from a fully converged
-CORE10 point agree with the certified values (to 0.01-0.07 in log10 down to 1e-15.7), while the arc records were off
-by up to 2 decades for rows below 1e-13. **So arc values of N below about 1e-11 are indicative only**; the smallest
-interior ones were refined (Sec. 4). (`arcs.py` now converges to the floor by default, `M81_FULLCONV`; the cluster
-run ARCS uses the strict 16:00 version.) Rows are missing at 15 % of the sampled steps (CORE10 continuation failed;
-79112 steps).
+**Reliability of the arc rows.** Rows below about 1e-14 of f_abs are at the float64 floor in any case. In addition, from
+16:07 on the CORE10 continuation accepted a relative residual of 1e-11 (to save time), and `polish_check.py`
+(`polish_check.txt`) shows that this, not the E_T point, limits the arc rows: at two refined points, float64 rows from a
+fully converged CORE10 point agree with the certified values (to 0.01-0.07 in log10 down to 1e-15.7), while the arc
+records were off by up to 2 decades for rows below 1e-13. A rerun of 60 random arcs with full convergence
+(`compare_arcs.txt`; 120 half-arcs on identical paths) reproduces the per-half-arc minima of N exactly (0.00 in log10)
+down to 1e-12, within 0.06 in [1e-14, 1e-12) and within 0.54 below 1e-14: the summary statistics stand, but **single arc
+values below about 1e-12 are indicative only**; the smallest interior ones were refined (Sec. 4). (`arcs.py` now
+converges to the floor by default, `M81_FULLCONV`; the cluster run ARCS uses the strict 16:00 version.) Rows are missing
+at 15 % of the sampled steps (CORE10 continuation failed; 79112 steps).
 
 **The minimum of N along the arcs.** Per half-arc minimum: median 1e-9.8, 5 % quantile 1e-14.8, smallest 1e-16.8.
 Where it sits (first matching tag): near g s = 0 (min(|g|, |s|) < 0.05) 338, interior 205, |X| large 54, at the arc's
@@ -202,14 +204,14 @@ M40's engine, M56's Q-model and CORE10; CLAIM until refereed):
 All thirteen: E_T certified at h* (D_ell sign + on the box), CORE10 Krawczyk PASS, match at least 107 digits, all five
 signs certified (`refine.txt`; the last two at 1000 bits, E_T box 2^-300).
 
-So every place where the arcs came closest away from the guard band (the smallest interior minima, the point
-furthest below the g^2 trend, and the three nearby zeros of core[9], core[5], core[8] on arc 7900+) is a certified
-exclusion with all five rows non-zero. Outside the band |g| < 0.005 the smallest certified N on an arc is 1e-15.2
-(43539+, at |g| = 0.037); with |g| > 0.5 it is 1e-10.95 (4233+). Where the float64 arc values were above 1e-12 they
-equal the certified ones to 0.05; below, the certified values are the ones to use. Inside the band |g| < 0.005 (still g s != 0, still in (i)'s
-scope) the two refined minima, the smallest of all and one with s -> 0 as well, are certified exclusions with all
-rows at 1e-16 .. 1e-20.5 of their scale: there the rows are tiny because of the g^2 law, and still all non-zero.
-The other band minima (N 1e-15 .. 1e-16.8 in float64) were not refined.
+So every place where the arcs came closest away from the guard band (the smallest interior minima, the point furthest
+below the g^2 trend, and the three nearby zeros of core[9], core[5], core[8] on arc 7900+) is a certified exclusion with
+all five rows non-zero. Outside the band |g| < 0.005 the smallest certified N on an arc is 1e-15.2 (43539+, at |g| =
+0.037); with |g| > 0.5 it is 1e-10.95 (4233+). Where the float64 arc values were above 1e-12 they equal the certified
+ones to 0.05; below, the certified values are the ones to use. Inside the band |g| < 0.005 (still g s != 0, still in
+(i)'s scope) the two refined minima, the smallest of all and one with s -> 0 as well, are certified exclusions with all
+rows at 1e-16 .. 1e-20.5 of their scale: there the rows are tiny because of the g^2 law, and still all non-zero. The
+other band minima (N 1e-15 .. 1e-16.8 in float64) were not refined.
 
 ## 5. What failed, limits, not done
 
@@ -302,14 +304,15 @@ The other band minima (N 1e-15 .. 1e-16.8 in float64) were not refined.
 - Scripts: `points.py` (item 1), `c10.py` (CORE10: elimination start, Newton, parametric Krawczyk, rows; arb),
   `c10f.py` (float64 rows), `arcs.py` (item 2), `refine.py` (item 3), `xcheck_iv.py` (second implementation, mpmath
   iv), `gscan.py` (rows near g = 0 on the stage-9 cover), `polish_check.py` (what limits the arc rows),
-  `make_starts.py`, `summarize_points.py`, `table_points.py`, `summarize_arcs.py`, `table_refine.py`;
-  `cluster/arcs_node.sh`, `cluster/README.md`.
+  `compare_arcs.py`, `make_starts.py`, `summarize_points.py`, `table_points.py`, `summarize_arcs.py`,
+  `table_refine.py`, `summarize_newpts.py`; `cluster/arcs_node.sh`, `cluster/README.md`.
 - Logs and data in git: `points_summary.txt`, `points_table.txt` (per point: g, s, signs, the five log10 |rho|),
   `starts.json` (the 1127 starts with M79's kernel-form point and CORE10's point), `xcheck_iv.txt`, `xcheck_iv_2.txt`,
-  `arcs_summary.txt`, `refine.txt`, `gscan.txt`, `polish_check.txt`, `newpts_args.txt`, `newpts_summary.txt` (the
-  110 new certified points, per point), `RUNS.txt` (commands, restarts, sha256 of the scratch outputs).
+  `arcs_summary.txt`, `compare_arcs.txt`, `refine.txt`, `gscan.txt`, `polish_check.txt`, `newpts_args.txt`,
+  `newpts_summary.txt` (the 110 new certified points, per point), `RUNS.txt` (commands, restarts, sha256 of the
+  scratch outputs).
 - Scratch (git-ignored, regenerable): `scratch/points.jsonl`, `scratch/points_hp.jsonl`, `scratch/arcs_dell.jsonl`,
-  `scratch/refine.jsonl`, run logs.
+  `scratch/arcs_check.jsonl`, `scratch/refine.jsonl`, `scratch/newpts*.jsonl`, run logs.
 
 ## 11. Candidate entries (for the orchestrator)
 
