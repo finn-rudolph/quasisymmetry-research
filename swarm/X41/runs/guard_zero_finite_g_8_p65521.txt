@@ -1,0 +1,15 @@
+A 1 gcd degree 1 seconds 0.042 rss 35128
+B original 1 gcd degree 1 seconds 0.069 rss 35448
+ORIGINAL 0 surviving parameter degree 116 seconds 0.071 rss 35448
+ORIGINAL 1 surviving parameter degree 116 seconds 0.072 rss 35448
+ORIGINAL 2 surviving parameter degree 116 seconds 0.074 rss 35448
+ORIGINAL 3 surviving parameter degree 116 seconds 0.076 rss 35448
+ORIGINAL 4 surviving parameter degree 116 seconds 0.077 rss 35448
+ORIGINAL 5 surviving parameter degree 116 seconds 0.079 rss 35448
+ORIGINAL 6 surviving parameter degree 56 seconds 0.081 rss 35448
+ORIGINAL 7 surviving parameter degree 56 seconds 0.083 rss 35448
+ORIGINAL 8 surviving parameter degree 56 seconds 0.084 rss 35448
+ORIGINAL 9 surviving parameter degree 56 seconds 0.086 rss 35448
+ORIGINAL 10 surviving parameter degree 0 seconds 0.088 rss 35448
+MODULAR EMPTY: all original zero-offset rows have unit B gcd seconds 0.107 rss 35608
+[sw] 15 min since your last sync: update swarm/X41/NOTES.md, then run  swarm/sw sync X41 <TAG> "..."

@@ -1,0 +1,45 @@
+START_PENCIL row 4 global_bound 628 seconds 0.907
+BAREISS 0 pivot_degree 5 rss 42188
+BAREISS 1 pivot_degree 10 rss 42188
+BAREISS 2 pivot_degree 15 rss 42188
+BAREISS 3 pivot_degree 20 rss 42188
+BAREISS 4 pivot_degree 25 rss 42188
+BAREISS 5 pivot_degree 30 rss 42188
+BAREISS 6 pivot_degree 35 rss 42188
+BAREISS 7 pivot_degree 40 rss 42188
+BAREISS 8 pivot_degree 66 rss 42188
+BAREISS 9 pivot_degree 92 rss 42188
+BAREISS 10 pivot_degree 118 rss 42188
+BAREISS 11 pivot_degree 152 rss 42188
+BAREISS 12 pivot_degree 190 rss 42828
+BAREISS 13 pivot_degree 228 rss 44748
+BAREISS 14 pivot_degree 272 rss 46028
+BAREISS 15 pivot_degree 322 rss 47468
+BAREISS 16 pivot_degree 372 rss 47628
+BAREISS 17 pivot_degree 448 rss 47788
+BAREISS 18 pivot_degree 534 rss 49548
+PENCIL_COMPLETE 4 degree 628 bound 628 artifact {'file': 'scaled_offset_T_pencil_z1_row4.json.gz', 'sha256': 'cf2bb20349de02a35e8af684cab43ca1136b49bfa3a5558b50bc7c10b47d8482', 'bytes': 278670}
+START_PENCIL row 7 global_bound 631 seconds 5.558
+BAREISS 0 pivot_degree 5 rss 50724
+BAREISS 1 pivot_degree 10 rss 50724
+BAREISS 2 pivot_degree 15 rss 50724
+BAREISS 3 pivot_degree 20 rss 50724
+BAREISS 4 pivot_degree 25 rss 50724
+BAREISS 5 pivot_degree 30 rss 50724
+BAREISS 6 pivot_degree 35 rss 50724
+BAREISS 7 pivot_degree 40 rss 50724
+BAREISS 8 pivot_degree 66 rss 50724
+BAREISS 9 pivot_degree 92 rss 50724
+BAREISS 10 pivot_degree 118 rss 50724
+BAREISS 11 pivot_degree 153 rss 50724
+BAREISS 12 pivot_degree 191 rss 50724
+BAREISS 13 pivot_degree 229 rss 50724
+BAREISS 14 pivot_degree 273 rss 50724
+BAREISS 15 pivot_degree 323 rss 50884
+BAREISS 16 pivot_degree 373 rss 50884
+BAREISS 17 pivot_degree 450 rss 51204
+BAREISS 18 pivot_degree 536 rss 52964
+PENCIL_COMPLETE 7 degree 631 bound 631 artifact {'file': 'scaled_offset_T_pencil_z1_row7.json.gz', 'sha256': '2115add2aa2c1a9e72180f3b6b31dd0174ae6852345982b2947d320164f1e9df', 'bytes': 280899}
+GCD_REMAINING degree 203 seconds 10.59
+FINAL_STATUS {"updated":"2026-11-22 21:19 by X41 (Codex)","status":"completed","artifact":{"file":"scaled_offset_T_pencil_z1.json.gz","sha256":"0ed3584e5ece87c12476ce01812c9253737a8c1ee29bb639e652569c47ff65dc","bytes":720178},"degrees":[628,631],"remaining_gcd_degree":203,"seconds":10.589677344993106,"rss_kb":54308,"monitor_peak_rss_kb":54384,"monitor_seconds":10.623188479003147,"scope":"Any scheduling interruption is not a mathematical result."}
+[sw] 11 min since your last sync: update swarm/X41/NOTES.md, then run  swarm/sw sync X41 <TAG> "..."

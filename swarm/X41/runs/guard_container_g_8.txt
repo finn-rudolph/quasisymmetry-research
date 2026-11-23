@@ -1,0 +1,16 @@
+FACTOR A leading coefficient squarefree 1 new 1 combined 1 seconds 0.003 rss 32816
+FACTOR B-cover parameter content squarefree 0 new 0 combined 1 seconds 0.004 rss 32816
+FACTOR B-cover leading coefficient squarefree 5 new 4 combined 5 seconds 0.004 rss 33212
+FACTOR kernel vector parameter content squarefree 0 new 0 combined 5 seconds 0.004 rss 33212
+FACTOR kernel pivot norm squarefree 42 new 41 combined 46 seconds 0.006 rss 33596
+FACTOR original row 0 parameter content squarefree 1 new 0 combined 46 seconds 0.007 rss 33596
+FACTOR original row 1 parameter content squarefree 1 new 0 combined 46 seconds 0.007 rss 33596
+FACTOR nonzero-offset compatibility parameter content squarefree 5 new 0 combined 46 seconds 0.008 rss 33596
+FACTOR nonzero-offset compatibility norm squarefree 130 new 106 combined 152 seconds 0.028 rss 34428
+FACTOR zero-offset plane resultant squarefree 116 new 116 combined 268 seconds 0.036 rss 34908
+FACTOR branch 0 other 1 factor 0 squarefree 109 new 109 combined 377 seconds 0.06 rss 40508
+FACTOR branch 0 other 1 factor 1 squarefree 264 new 259 combined 636 seconds 0.082 rss 40508
+FACTOR branch 1 other 2 factor 0 squarefree 264 new 0 combined 636 seconds 0.13 rss 40508
+FACTOR branch 1 other 2 factor 1 squarefree 704 new 700 combined 1336 seconds 0.266 rss 50544
+COMPLETE W degree 1336 tau bound 2672 seconds 0.423 bytes 490373
+[sw] 11 min since your last sync: update swarm/X41/NOTES.md, then run  swarm/sw sync X41 <TAG> "..."

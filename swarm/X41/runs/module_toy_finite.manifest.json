@@ -1,0 +1,173 @@
+{
+  "updated": "2026-11-22 21:22 by X41 (Codex)",
+  "driver_sha256": "d9feadd3a4f31b72e32e4c73d130e1c3502f09190e77aa36867cf79899ddd2e2",
+  "mode": "toy_finite",
+  "sources": {
+    "swarm/X41/runs/scaled_offset_module_cubic.json.gz": "e99ad62549751b887499db3349e1c987d254e8b9ac590c0cb0584a35eb071680",
+    "swarm/X41/runs/scaled_offsets_full.json.gz": "e70e32b84ad9041fc296dba6be6ff665d9d8979bf3d1c5440e306d7a5b4339af",
+    "swarm/X41/runs/scaled_affine11.json.gz": "49899f562e5a5cb3d22c0538e832bd98d54cc6bd43f2cb3d5130797e1f71663e",
+    "swarm/X41/runs/affine11.json.gz": "bda4f397cef5946ea1d6e94250584f355d1711ef522c5991e177a6b497e1268b"
+  },
+  "source_ids": [
+    "toy0",
+    "toy1",
+    "toy2",
+    "toy3"
+  ],
+  "dropped_zero_columns": [],
+  "fixed_parameters": null,
+  "coefficient_field": "(0,r,z)",
+  "module_order": "(c,dp)",
+  "original_guard": "z*r*(r+8)*(r+16)*(r-2)*(r-8)",
+  "interpretation": "Necessary module only. Generic finite support is not yet a full resonance classification. All output coefficient denominators must be retained as additional specialization guards.",
+  "artifacts": [
+    {
+      "name": "module_toy_finite.input000.sing",
+      "bytes": 343,
+      "sha256": "a4411351bdcd7424d6721e085d286a363b787a04455075f7439940d5570dcb8e",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "module_toy_finite.input000.sing",
+          "sha256": "a4411351bdcd7424d6721e085d286a363b787a04455075f7439940d5570dcb8e"
+        }
+      ]
+    },
+    {
+      "name": "module_toy_finite.source.sing",
+      "bytes": 440,
+      "sha256": "cc70e7b3eb80cc689e3dbc4e938e998e41af7e5beb898f3dbda95e2abadf6386",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "module_toy_finite.source.sing",
+          "sha256": "cc70e7b3eb80cc689e3dbc4e938e998e41af7e5beb898f3dbda95e2abadf6386"
+        }
+      ]
+    },
+    {
+      "name": "module_toy_finite.checks.sing",
+      "bytes": 3292,
+      "sha256": "9f9f79a52f6cb1236d06d3a14041cfd0a04a6856f88a11e55d71ae899510b15f",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "module_toy_finite.checks.sing",
+          "sha256": "9f9f79a52f6cb1236d06d3a14041cfd0a04a6856f88a11e55d71ae899510b15f"
+        }
+      ]
+    },
+    {
+      "name": "module_toy_finite.compute.sing",
+      "bytes": 2671,
+      "sha256": "148546eeb8c4eb5c2d2172fcb1c54449d76db4520b6ee267f5da0a98e9589061",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "module_toy_finite.compute.sing",
+          "sha256": "148546eeb8c4eb5c2d2172fcb1c54449d76db4520b6ee267f5da0a98e9589061"
+        }
+      ]
+    },
+    {
+      "name": "module_toy_finite.verify.sing",
+      "bytes": 528,
+      "sha256": "3c4cfb91889f461d8b08c08128903d872636c5da8a9a1fb9f709997b983ad992",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "module_toy_finite.verify.sing",
+          "sha256": "3c4cfb91889f461d8b08c08128903d872636c5da8a9a1fb9f709997b983ad992"
+        }
+      ]
+    },
+    {
+      "name": "module_toy_finite.basis.sing",
+      "bytes": 211,
+      "sha256": "e02f9e48ff572ca1882851686f4ecb7c0aba51c98504f3dc052fe289cb07a76b",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "module_toy_finite.basis.sing",
+          "sha256": "e02f9e48ff572ca1882851686f4ecb7c0aba51c98504f3dc052fe289cb07a76b"
+        }
+      ]
+    },
+    {
+      "name": "module_toy_finite.forward.sing",
+      "bytes": 222,
+      "sha256": "59cc204d649ef06218a6a61e32508d7abcb01124c2ae19c865659b1ab58fa9af",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "module_toy_finite.forward.sing",
+          "sha256": "59cc204d649ef06218a6a61e32508d7abcb01124c2ae19c865659b1ab58fa9af"
+        }
+      ]
+    },
+    {
+      "name": "module_toy_finite.reverse.sing",
+      "bytes": 218,
+      "sha256": "314cd2affd364d21f128f22079210b91653aa137030e1bc507f3ce00dcfa59a8",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "module_toy_finite.reverse.sing",
+          "sha256": "314cd2affd364d21f128f22079210b91653aa137030e1bc507f3ce00dcfa59a8"
+        }
+      ]
+    },
+    {
+      "name": "module_toy_finite.fitting.sing",
+      "bytes": 169,
+      "sha256": "1f6e8ebabecfdc115c7552cc8c800e6a9743795883aa76587bf2abb13da88c7a",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "module_toy_finite.fitting.sing",
+          "sha256": "1f6e8ebabecfdc115c7552cc8c800e6a9743795883aa76587bf2abb13da88c7a"
+        }
+      ]
+    },
+    {
+      "name": "module_toy_finite.denominators.txt",
+      "bytes": 132,
+      "sha256": "6c146a8f62ca34de14c0194f394daac41d5fa6360ff823822b13f33377edb588",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "module_toy_finite.denominators.txt",
+          "sha256": "6c146a8f62ca34de14c0194f394daac41d5fa6360ff823822b13f33377edb588"
+        }
+      ]
+    },
+    {
+      "name": "module_toy_finite.solver.txt",
+      "bytes": 565,
+      "sha256": "521fe7de92371bc6c6c1ae0ea1c671a20bd57ec493cd978cdbebab6c70caf5c5",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "module_toy_finite.solver.txt",
+          "sha256": "521fe7de92371bc6c6c1ae0ea1c671a20bd57ec493cd978cdbebab6c70caf5c5"
+        }
+      ]
+    }
+  ],
+  "status": "NO_ANSWER_OR_FAILED_CERTIFICATE",
+  "computation": {
+    "passed": false,
+    "elapsed_seconds": 0.10268027101119515,
+    "peak_RSS_KB": 784,
+    "limit_reason": null,
+    "returncode": 0,
+    "fatal_log_messages": [
+      "? assign not impl.",
+      "? error occurred in or before ::checkModule line 38: `  int dd=-1,dimco,found,unit,pureA,pureB,pos,nxt,threshold;`",
+      "? expected int-expression. type 'help int;'",
+      "? leaving ::checkModule (33)"
+    ],
+    "quotient_dimension": null,
+    "quotient_length": null
+  }
+}

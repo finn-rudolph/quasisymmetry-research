@@ -1,10 +1,10 @@
-Last updated 2026-11-22 20:57 by X41 (Codex), structural assistant
+Last updated 2026-11-22 21:17 by X41 (Codex), structural assistant
 
 # Generic exclusion and parameter finiteness on original guard lines
 
-Evidence: exact rational source identities and resultants, exact function-field modular arithmetic, and the properness proof below. Independent source/certificate replay is pending except where separately recorded. This is a parameter-finiteness statement, not emptiness at every parameter.
+Evidence: exact rational source identities and resultants, exact function-field modular arithmetic, and the properness proof below. Independent Singular replay has passed all four source chains, function-field certificates, finite covers, and zero-offset resultants; see `check_guard_sources.py`, `check_guard_function.py`, `check_guard_zero_offsets.py` and their run manifests. Formal referee grading remains separate. This is a parameter-finiteness statement, not emptiness at every parameter.
 
-All four finite/proper certificate sets have completed successfully: r=-16,-8,2,8. The proof below establishes that the FULL original normalized stage-11 parameter projection is finite on each punctured line g=r*h,h!=0, subject to the listed independent source and arithmetic replay. It does not assert all-parameter emptiness on any of these four lines.
+All four finite/proper certificate sets have completed successfully: r=-16,-8,2,8. The proof below establishes that the FULL original normalized stage-11 parameter projection is finite on each punctured line g=r*h,h!=0. It does not assert all-parameter emptiness on any of these four lines. `guard_explicit_container.md` strengthens finiteness to explicit univariate necessary containers.
 
 ## 1. Reduction of any geometric generic point
 

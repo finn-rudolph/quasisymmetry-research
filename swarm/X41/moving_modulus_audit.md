@@ -1,4 +1,4 @@
-Last updated 2026-11-22 20:49 by X41 (Codex), independent assistant
+Last updated 2026-11-22 21:08 by X41 (Codex), independent assistant
 
 # Audit of simultaneous Newton lifting with a moving RUR modulus
 
@@ -99,3 +99,22 @@ hashes are retained. It does not reuse the flint Newton arithmetic or
 compute a Groebner basis. This verifies the final lifted equations and
 base reduction at k=2; it does not replay the saved linear Newton
 solve, the determinant inverse, or the later k=4,...,64 checkpoints.
+
+## Derivative parametrization for later rational reconstruction
+
+For a squarefree candidate P over Q, set N_i=rem(P'*x_i,P). Then
+x_i=N_i/P' in Q[t]/P because gcd(P,P')=1. This representation may
+have smaller coefficient heights than the polynomial coordinate maps;
+no height improvement is guaranteed. It can be computed directly from
+each p-adic checkpoint without solving a new interpolation problem.
+
+Exact Q verification need not expand the inverse of P'. For each even
+source polynomial choose D as its maximum total degree in the three
+coordinate functions. Reduce the polynomial
+
+    sum c(t)*N_X^a*N_Y^b*N_H^c*(P')^(D-a-b-c)
+
+modulo P. Vanishing is equivalent to that source equation because P'
+is a unit. Also verify squarefreeness, P(0)!=0 and every input hash.
+This certifies a reconstructed rational subset; it does not establish
+its completeness in the full constructed or original incidence locus.

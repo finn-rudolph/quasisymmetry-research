@@ -1,0 +1,15 @@
+LIFT_START
+LIFT_DONE 4
+REVERSE_LIFT_DONE
+// ** int division with `/`: use `div` instead in line >>RANK_MODULE");}int total=n*(n-1)*(n-2)/6;matrix Fitting[1][total];int index=0;<<
+FORWARD_IDENTITY_OK
+REVERSE_IDENTITY_OK
+BUCHBERGER_OK 1
+FAULT_INJECTION_REJECTED
+FITTING_MINORS_OK 4
+   ? assign not impl.
+   ? error occurred in or before ::checkModule line 38: `  int dd=-1,dimco,found,unit,pureA,pureB,pos,nxt,threshold;`
+   ? expected int-expression. type 'help int;'
+   ? leaving ::checkModule (33)
+   skipping text from `;` error at token `)`
+CERTIFICATE_COMPLETE

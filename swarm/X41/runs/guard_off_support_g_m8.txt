@@ -1,0 +1,9 @@
+START branch 0 other 1 factor 0 Adegrees 7 7 zdegrees 12 12
+RESULT branch 0 other 1 factor 0 degree 113 seconds 0.127 rss 34748
+START branch 0 other 1 factor 1 Adegrees 7 17 zdegrees 12 27
+RESULT branch 0 other 1 factor 1 degree 264 seconds 1.278 rss 37148
+START branch 1 other 2 factor 0 Adegrees 17 7 zdegrees 27 12
+RESULT branch 1 other 2 factor 0 degree 264 seconds 2.463 rss 37916
+START branch 1 other 2 factor 1 Adegrees 17 20 zdegrees 27 33
+RESULT branch 1 other 2 factor 1 degree 704 seconds 60.835 rss 61680
+DONE factors 4 sum degrees 1345 seconds 61.806

@@ -1,0 +1,15 @@
+FACTOR A leading coefficient squarefree 1 new 1 combined 1 seconds 0.006 rss 32572
+FACTOR B-cover parameter content squarefree 0 new 0 combined 1 seconds 0.006 rss 32572
+FACTOR B-cover leading coefficient squarefree 5 new 4 combined 5 seconds 0.007 rss 32968
+FACTOR kernel vector parameter content squarefree 0 new 0 combined 5 seconds 0.007 rss 32968
+FACTOR kernel pivot norm squarefree 42 new 41 combined 46 seconds 0.01 rss 33544
+FACTOR original row 0 parameter content squarefree 1 new 0 combined 46 seconds 0.011 rss 33544
+FACTOR original row 1 parameter content squarefree 1 new 0 combined 46 seconds 0.012 rss 33544
+FACTOR nonzero-offset compatibility parameter content squarefree 5 new 0 combined 46 seconds 0.013 rss 33544
+FACTOR nonzero-offset compatibility norm squarefree 130 new 106 combined 152 seconds 0.045 rss 34376
+FACTOR zero-offset plane resultant squarefree 116 new 116 combined 268 seconds 0.058 rss 34856
+FACTOR branch 0 other 1 factor 0 squarefree 109 new 109 combined 377 seconds 0.099 rss 40936
+FACTOR branch 0 other 1 factor 1 squarefree 264 new 259 combined 636 seconds 0.135 rss 40936
+FACTOR branch 1 other 2 factor 0 squarefree 264 new 0 combined 636 seconds 0.217 rss 40936
+FACTOR branch 1 other 2 factor 1 squarefree 704 new 700 combined 1336 seconds 0.443 rss 51024
+COMPLETE W degree 1336 tau bound 2672 seconds 0.718 bytes 522774

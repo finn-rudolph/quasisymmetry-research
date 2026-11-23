@@ -1,0 +1,3 @@
+NEW_BEST {'H_indices': [2, 3], 'labels': ['H1', 'H2'], 'mixed_volume': 2404} seconds 0.062
+COMPLETE choices 91 best {'H_indices': [2, 3], 'labels': ['H1', 'H2'], 'mixed_volume': 2404} seconds 1.445 rss_kb 81776 bytes 32969
+[sw] 16 min since your last sync: update swarm/X41/NOTES.md, then run  swarm/sw sync X41 <TAG> "..."

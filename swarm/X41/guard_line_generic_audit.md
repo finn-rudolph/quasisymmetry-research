@@ -1,11 +1,12 @@
-Last updated 2026-11-22 20:45 by X41 (Codex), independent assistant
+Last updated 2026-11-22 21:09 by X41 (Codex), independent assistant
 
 # Theory audit of the proposed generic guard-line properness test
 
-The route in `guard_line_structure.md` is logically valid subject to
-the finite-cover and infinity certificates that are still being prepared.
-This note does not independently replay the four guard-line arithmetic
-artifacts or assert their generic exclusion.
+The route in `guard_line_structure.md` is logically valid with the
+finite-cover and infinity requirements below. All four source and
+function-field replays have since passed; their completed proof audit
+and precise finiteness conclusion are in `guard_line_finiteness_audit.md`.
+This note retains the general requirements used in that review.
 
 If the necessary B-resultants have common gcd Q_r(A,z), then over
 Q(z)[A] they generate the principal ideal(Q_r), up to a rational-function

@@ -1,0 +1,17 @@
+MODULE_CHILD_PID 20 SCRIPT swarm/X41/runs/module_toy_finite.compute.sing
+LIFT_START
+LIFT_DONE 4
+REVERSE_LIFT_DONE
+FORWARD_IDENTITY_OK
+REVERSE_IDENTITY_OK
+BUCHBERGER_OK 1
+FAULT_INJECTION_REJECTED
+FITTING_MINORS_OK 4
+   ? assign not impl.
+   ? error occurred in or before ::checkModule line 38: `  int dd=-1,dimco,found,unit,pureA,pureB,pos,nxt,threshold;`
+   ? expected int-expression. type 'help int;'
+   ? leaving ::checkModule (33)
+   skipping text from `;` error at token `)`
+CERTIFICATE_COMPLETE
+STATUS NO_ANSWER_OR_FAILED_CERTIFICATE MANIFEST swarm/X41/runs/module_toy_finite.manifest.json
+[sw] 14 min since your last sync: update swarm/X41/NOTES.md, then run  swarm/sw sync X41 <TAG> "..."

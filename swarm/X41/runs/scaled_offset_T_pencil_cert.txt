@@ -1,0 +1,12 @@
+PROPORTIONALITY_EXACT 2
+FROZEN_TARGET_DIVISIONS [{'factor': 'J', 'power': 1}, {'factor': 'V', 'power': 0}] remaining_terms 26809 degrees (14, 98, 70)
+PARAMETER_VALUATION r [(4, 3), (7, 3)]
+PARAMETER_VALUATION z [(4, 0), (7, 0)]
+PARAMETER_VALUATION r+8 [(4, 0), (7, 0)]
+PARAMETER_VALUATION r+16 [(4, 0), (7, 0)]
+PARAMETER_VALUATION r-2 [(4, 0), (7, 0)]
+PARAMETER_VALUATION r-8 [(4, 0), (7, 0)]
+PARAMETER_VALUATION q [(4, 15), (7, 12)]
+PARAMETER_VALUATION Lambda [(4, 15), (7, 15)]
+CERTIFICATE {'file': 'scaled_offset_T_pencil_cert.json.gz', 'sha256': '78c8fa0efa12a2f95112c789bf9ec626f747ff10c046c054ff794f66d2776a0e', 'bytes': 197435} seconds 7.831163825991098 rss_kb 86644
+[sw] 16 min since your last sync: update swarm/X41/NOTES.md, then run  swarm/sw sync X41 <TAG> "..."

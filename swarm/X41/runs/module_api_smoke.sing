@@ -1,0 +1,17 @@
+// Last updated 2026-11-22 21:17 by X41 (Codex), independent assistant
+ring R=(0,r,z),(A,B),(c,dp);
+option(redSB);short=0;
+matrix MM[3][6]=r,0,0,0,A,0,0,z,0,0,0,B,0,0,A-r,B^3+z*B+1,0,0;
+module I=module(MM);
+matrix TT;
+module G=liftstd(I,TT);
+matrix UU=lift(G,I);
+if(size(ideal(matrix(I)*TT-matrix(G)))!=0){ERROR("MODULE_FORWARD");}
+if(size(ideal(matrix(G)*UU-matrix(I)))!=0){ERROR("MODULE_REVERSE");}
+print("MODULE_SIZE "+string(size(G))+" ROWS "+string(nrows(matrix(G))));
+print("MODULE_DIM "+string(dim(G))+" VDIM "+string(vdim(G)));
+int i;intvec ex;poly m;
+for(i=1;i<=size(G);i++){ex=leadexp(G[i]);m=leadmonom(G[i])[ex[3],1];print("LEAD "+string(ex)+" MONOMIAL "+string(m));}
+module KB=kbase(G);
+print("KBASE_SIZE "+string(size(KB)));
+print("MODULE_API_OK");quit;

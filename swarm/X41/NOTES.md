@@ -1,6 +1,15 @@
-Last updated 2026-11-22 21:07 by X41 (Codex)
+Last updated 2026-11-22 21:24 by X41 (Codex)
 
 Status: RESUMED by explicit user/orchestrator instruction. Turn1 report archived as result_turn1.md; the active target is all-parameter Sigma10 and Gamma11.
+
+## 2026-11-22 21:24: explicit boundary containers and remaining infinity factors
+
+- ALLfour full original guard-line parameter containers are now explicit, as squarefree products of stored nonzero rational polynomials inz=1/h²: degrees1338,1336,1313,1336 forr=-16,-8,2,8 respectively. Everyleading/pivot/denominator/off-supportcase is retained; these are necessarycontainers, notactualparameters. guard_explicit_container.md. Source/resultantgenericfinitenessproofs arealreadyindependentlychecked; full explicit-container replay androotclassificationremain. Structure nowshrinkscontainerswithadditionaloriginalminorconditions, thenfinite-algebraexclusion.
+- Generic T-branch reducedMacaulaymodel has23rows/20columns. Two20x20 determinantpencils at r=6 havezdegrees470/473, attainingglobalHungarianbounds; atz=1 rdegrees628/631 attainbounds. Pencilgcds afterknownchartunits equal Q320^6 timesR1299=Norm(J)/Q320. Thus rawdeterminantsstillhaveparametercurvefactorsfromscalarinfinity/kernelchartdegeneracy. Both originalscalar cubic-leadingcoefficients areexactlydivisiblebyJ; movingassistant iscertifyingglobaldivisibility andusingalternativekerneldirections. No fullinteriorfinitenessclaimed.
+- Directnorm4 escalation is SUB21:11, job30128791 (1core16GB12h). RURliftjob30126901 andotherQ/full/genericFp jobsremainwithoutnewOUT. Frozeninputsuntouched.
+- Newgenericmodulecertificate driver isbeingpreparedbyindependentassistant: moduleR^3/M overQ(r,z)[A,B] from14auditedlinearconsequences, withbothinclusions,S-pairs,staircase,Fittingminors,denominators/replay. Toylength3certificatepasses. Onlyfixed(6,1)lightcalibrationisactive; generic48hclusterrequestwillfollow. A localboundwouldbearesourceinterruption, notageometricresult.
+- RootNewton-polytopeprobe suggests mixedvolume2404 fromexactdeterminants ofQhull-proposedmeshes (geometrynotyetcertified). ExhaustiveconstantH1/H2vertex-cancellationbasischoices(91) didnotimprove2404. Thus unmodifiedsupportcannotgivecompletenessat1612. No newupperboundtheoremclaimed; checkedKummerbound2628remainsauthoritative. Filesnewton_polytope_probe.* andnewton_polytope_basis_probe.*.
+- Mainaffine10_Q_local6(session76313) ACTIVE,latest8282s/2.21GB,6GB/10500s. Rootpolytopeprobeandallotherrootlightworkcompleted. Noresult.md.
 
 ## 2026-11-22 21:07: all old guard lines finite, direct norm escalation
 

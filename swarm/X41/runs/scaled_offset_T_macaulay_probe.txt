@@ -1,0 +1,6 @@
+SUPPORT raw {'bounds': [8, 3], 'rows': 40, 'columns': 36, 'rank': 36, 'constant_in_span': True}
+CHOSEN raw checks [(6, 1, 65521, 36), (6, 1, 65519, 36), (5, 2, 65521, 36), (5, 2, 65519, 36)]
+SUPPORT reduced {'bounds': [3, 3], 'rows': 14, 'columns': 16, 'rank': 14, 'constant_in_span': False}
+SUPPORT reduced {'bounds': [4, 3], 'rows': 23, 'columns': 20, 'rank': 20, 'constant_in_span': True}
+CHOSEN reduced checks [(6, 1, 65521, 20), (6, 1, 65519, 20), (5, 2, 65521, 20), (5, 2, 65519, 20)]
+DONE artifact {'manifest': 'scaled_offset_T_macaulay_probe.manifest.json', 'assembled_sha256': 'a42a42af226a7fd18bc4d7969e1d4df252a5ab1cf23854fd6c5cb3ef5f3dc3d0', 'bytes': 2419152} seconds 10.051 rss 214256

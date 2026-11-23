@@ -1,0 +1,84 @@
+// Last updated 2026-11-22 21:22 by X41 (Codex)
+
+proc minor3(matrix M,int a,int b,int c)
+{
+  return(M[1,a]*(M[2,b]*M[3,c]-M[2,c]*M[3,b])
+        -M[1,b]*(M[2,a]*M[3,c]-M[2,c]*M[3,a])
+        +M[1,c]*(M[2,a]*M[3,b]-M[2,b]*M[3,a]));
+}
+proc checkModule(module MM,module GG,matrix FF,matrix BB,matrix FM)
+{
+  matrix EE=matrix(MM)*FF-matrix(GG);
+  if(size(ideal(EE))!=0){ERROR("FORWARD_IDENTITY_FAILED");}
+  print("FORWARD_IDENTITY_OK");
+  EE=matrix(GG)*BB-matrix(MM);
+  if(size(ideal(EE))!=0){ERROR("REVERSE_IDENTITY_FAILED");}
+  print("REVERSE_IDENTITY_OK");
+  if(nrows(matrix(MM))!=3 || nrows(matrix(GG))!=3){ERROR("WRONG_AMBIENT_RANK");}
+  attrib(GG,"isSB",1);
+  int i,j,k,n,ct,co;intvec ei,ej;poly lm,mi,mj;vector sp,rr;
+  for(i=1;i<=size(GG);i++){
+    if(GG[i]==0 || leadcoef(GG[i])!=1){ERROR("ZERO_OR_NONMONIC_BASIS_VECTOR");}
+    ei=leadexp(GG[i]);mi=leadmonom(GG[i])[ei[3],1];
+    for(j=i+1;j<=size(GG);j++){
+      ej=leadexp(GG[j]);
+      if(ei[3]==ej[3]){
+        mj=leadmonom(GG[j])[ej[3],1];lm=1;
+        for(k=1;k<=2;k++){n=ei[k];if(ej[k]>n){n=ej[k];}lm=lm*var(k)^n;}
+        sp=(lm/mi)*GG[i]-(lm/mj)*GG[j];rr=reduce(sp,GG);
+        if(rr!=0){ERROR("MODULE_S_PAIR_FAILED");}ct++;
+      }
+    }
+  }
+  print("BUCHBERGER_OK "+string(ct));
+  if(size(reduce(MM,GG))!=0){ERROR("MODULE_INPUT_REDUCTION_FAILED");}
+  matrix XX=FF;XX[1,1]=XX[1,1]+1;
+  EE=matrix(MM)*XX-matrix(GG);
+  if(size(ideal(EE))==0){ERROR("FAULT_INJECTION_MISSED");}
+  print("FAULT_INJECTION_REJECTED");
+  matrix GM=matrix(GG);int minorindex=0;
+  for(i=1;i<=ncols(GM);i++){for(j=i+1;j<=ncols(GM);j++){for(k=j+1;k<=ncols(GM);k++){
+    minorindex++;if(FM[1,minorindex]!=minor3(GM,i,j,k)){ERROR("FITTING_MINOR_FAILED");}
+  }}}
+  if(minorindex!=ncols(FM)){ERROR("FITTING_COUNT_FAILED");}
+  print("FITTING_MINORS_OK "+string(minorindex));
+  // Independent standard-monomial count in each of the three components.
+  // No calls to kbase/hilb/vdim are used in this count.
+  int dd,dimco,found,unit,pureA,pureB,pos,nxt,threshold;dd=-1;
+  bigint length;length=0;bigint area;
+  for(co=1;co<=3;co++){
+    found=0;unit=0;pureA=-1;pureB=-1;
+    for(i=1;i<=size(GG);i++){
+      ei=leadexp(GG[i]);
+      if(ei[3]==co){
+        found=1;if(ei[1]==0 && ei[2]==0){unit=1;}
+        if(ei[2]==0 && (pureA<0 || ei[1]<pureA)){pureA=ei[1];}
+        if(ei[1]==0 && (pureB<0 || ei[2]<pureB)){pureB=ei[2];}
+      }
+    }
+    dimco=1;if(!found){dimco=2;}
+    if(pureA>=0 && pureB>=0){dimco=0;}
+    if(unit){dimco=-1;}
+    if(dimco>dd){dd=dimco;}
+    if(dimco==0){
+      pos=0;
+      while(pos<pureA){
+        nxt=pureA;threshold=pureB;
+        for(i=1;i<=size(GG);i++){
+          ei=leadexp(GG[i]);if(ei[3]==co){
+            if(ei[1]<=pos && ei[2]<threshold){threshold=ei[2];}
+            if(ei[1]>pos && ei[1]<nxt){nxt=ei[1];}
+          }
+        }
+        area=nxt-pos;area=area*threshold;length=length+area;pos=nxt;
+      }
+    }
+    print("COMPONENT_DIM "+string(co)+" "+string(dimco));
+  }
+  if(dd!=dim(GG)){ERROR("MODULE_DIMENSION_DISAGREEMENT");}
+  if(dd<=0 && length!=vdim(GG)){ERROR("MODULE_LENGTH_DISAGREEMENT");}
+  print("MODULE_DIMENSION "+string(dd));
+  if(dd<=0){print("MODULE_LENGTH "+string(length));}
+  else{print("MODULE_POSITIVE_DIMENSION_NO_FINITE_LENGTH");}
+  for(i=1;i<=size(GG);i++){print("LEADING_VECTOR "+string(leadexp(GG[i])));}
+}

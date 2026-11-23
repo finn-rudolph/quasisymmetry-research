@@ -1,0 +1,5 @@
+PAIR 1 2 factors [(173, (8, 0, 24), 1), (320, (17, 0, 27), 1)] gcd_degrees [(0, 0, 0), (17, 0, 27)] seconds 0.327 rss 38644
+PAIR 1 5 factors [(74, (7, 0, 12), 1), (899, (22, 0, 52), 1)] gcd_degrees [(7, 0, 12), (0, 0, 0)] seconds 1.046 rss 42396
+PAIR 2 6 factors [(1431, (29, 0, 64), 1)] gcd_degrees [(0, 0, 0), (0, 0, 0)] seconds 1.35 rss 44868
+DONE g_m16 seconds 1.587
+[sw] 12 min since your last sync: update swarm/X41/NOTES.md, then run  swarm/sw sync X41 <TAG> "..."

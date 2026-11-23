@@ -1,4 +1,4 @@
-# Last updated 2026-11-22 21:04 by X41 (Codex), structural assistant
+# Last updated 2026-11-22 21:08 by X41 (Codex), structural assistant
 """Explicit rational z-containers for original guard lines, with every parameter divisor retained."""
 import argparse,gzip,json,time,subprocess,resource,itertools,hashlib
 from pathlib import Path
@@ -6,7 +6,7 @@ from flint import fmpq_mpoly_ctx,Ordering
 from affine_reduce import parse
 H=Path(__file__).resolve().parent
 ap=argparse.ArgumentParser();ap.add_argument('--line',choices=['g_m16','g_m8','g_2','g_8'],required=True)
-ap.add_argument('--stage',choices=['core','plane','all'],default='core');args=ap.parse_args();line=args.line;start=time.time()
+ap.add_argument('--stage',choices=['core','zero','plane','all'],default='core');args=ap.parse_args();line=args.line;start=time.time()
 def load(s):return json.loads(gzip.decompress((H/'runs'/s).read_bytes()))
 ctx3=fmpq_mpoly_ctx.get(['A','B','z'],ordering=Ordering.lex);A3,B3,z3=ctx3.gens()
 c=fmpq_mpoly_ctx.get(['B','z'],ordering=Ordering.lex);B,z=c.gens();zero=c.constant(0);one=c.constant(1)
@@ -121,7 +121,7 @@ try:
         out['scalar_rows']=qrecords;out['compatibility']={'raw':str(rawH),'reduction':hcert,'norm':str(norm),
             'reason':'On the nonzero-offset branch delta!=0, divide each quadratic original row by delta. Their linear delta resultant is H.'}
         monitor('CORE COMPATIBILITY norm degree '+str(norm.degrees()[1]));save('CORE COMPLETE; plane exceptions still required for an all-z container')
-    if args.stage in ['plane','all']:
+    if args.stage in ['zero','plane','all']:
         def plane_resultant(first,second,label):
             R=first.resultant(second,'A');assert R and R.degrees()[0:2]==(0,0)
             rr=c.from_dict({(0,m[2]):co for m,co in R.to_dict().items()});addfactor(label,rr)
@@ -134,6 +134,8 @@ try:
             if ZZ[0].gcd(candidate).degrees()[0]==0:zcombo=candidate;break
         assert zcombo is not None
         out['zero_offset_plane']={'source_first':0,'combination_base':k,'second':str(zcombo),'resultant':plane_resultant(ZZ[0],zcombo,'zero-offset plane resultant')}
+        if args.stage=='zero':
+            save('ZERO-OFFSET CONTAINER COMPLETE');raise SystemExit()
         plane=[parse(r['polynomial'],ctx3,['A','B','z']) for r in el['B_resultants']];common=parse(el['common_gcd'],ctx3,['A','B','z'])
         quotient=[f/common for f in plane];assert all(common*q==f for f,q in zip(plane,quotient))
         combo=None

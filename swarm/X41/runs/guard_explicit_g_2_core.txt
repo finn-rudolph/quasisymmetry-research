@@ -1,0 +1,5 @@
+KERNEL norm degree 59 seconds 0.069 rss 39316
+QUAD 1 terms [78, 111] seconds 0.115 rss 39476
+QUAD 2 terms [87, 120] seconds 0.193 rss 39476
+CORE COMPATIBILITY norm degree 233 seconds 0.273 rss 39476
+SAVED CORE COMPLETE; plane exceptions still required for an all-z container seconds 0.353 rss 40444

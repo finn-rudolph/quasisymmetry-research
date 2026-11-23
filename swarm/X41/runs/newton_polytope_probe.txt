@@ -1,0 +1,17 @@
+POLYTOPE 1 vertices 13 facets 39 normalized_volume 892
+POLYTOPE 2 vertices 17 facets 55 normalized_volume 2262
+POLYTOPE 3 vertices 22 facets 86 normalized_volume 23498
+POLYTOPE 4 vertices 13 facets 38 normalized_volume 3724
+POLYTOPE 5 vertices 15 facets 54 normalized_volume 31944
+POLYTOPE 6 vertices 22 facets 88 normalized_volume 48326
+POLYTOPE 7 vertices 24 facets 91 normalized_volume 170618
+POLYTOPE 8 vertices 13 facets 38 normalized_volume 3724
+POLYTOPE 9 vertices 15 facets 54 normalized_volume 31944
+POLYTOPE 10 vertices 22 facets 88 normalized_volume 48326
+POLYTOPE 11 vertices 24 facets 91 normalized_volume 170618
+POLYTOPE 12 vertices 13 facets 39 normalized_volume 59584
+POLYTOPE 13 vertices 15 facets 47 normalized_volume 202540
+POLYTOPE 14 vertices 22 facets 77 normalized_volume 265542
+POLYTOPE 15 vertices 24 facets 97 normalized_volume 633994
+MIXED_VOLUME 2404 seconds 0.108 rss_kb 78016 bytes 25219
+[sw] 10 min since your last sync: update swarm/X41/NOTES.md, then run  swarm/sw sync X41 <TAG> "..."
