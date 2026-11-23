@@ -346,7 +346,7 @@ Map of the carried entries:
   Never computed (the odd core N, e5f61417, is stages 4-9).
 - First test: `Model(p, LTOP=10)` of `swarm/M40/m40_engine.py` plus `swarm/M70/oddcore_q.py` at one large prime; about
   1 h, 3 GB. Kill: every row that sees (Pp, q11) also sees another odd column.
-- State: open; panel filter's shortlist #1.
+- State: open; panel filter's shortlist #1. The user (22 Nov): prior-art check M74 (`swarm/M74/PRIOR_ART.md`).
 
 ### I43. The s0 -> 0 face through X41's real Gamma11 pairs (source: `rounds/R10/panel/SHORTLIST.md` #2)
 
@@ -354,7 +354,7 @@ Map of the carried entries:
   orbit (so the quadratic rigidity seen mod 37 transfers) and whether the first-order kernel at each is obstructed at
   second order: the only explicit places in the closure of D_ell where a stage-11 failure could start.
 - First test: membership of the four pairs in the orbit from X41's RUR data (minutes, once the RUR is verified).
-- State: open; a continuation of X41, not a new lane.
+- State: open; the user (22 Nov): to X41 after its referee, not a new lane.
 
 ### I44. E_T's size and one plane section, lifted along h (source: `rounds/R10/panel/answer_opus.md` Sec. 1-2, `answer_astra.md` route 1, `answer_fable.md` Sec. 0; `rounds/R10/panel/SHORTLIST.md` R1, R2)
 
