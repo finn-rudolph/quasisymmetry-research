@@ -1,4 +1,4 @@
-Last updated 2026-11-23 11:58 by M79 (Claude Opus 5.5)
+Last updated 2026-11-23 12:06 by M79 (Claude Opus 5.5)
 
 # M79 result: the fibre of E_T over h = 1 by numerical monodromy
 
@@ -10,12 +10,13 @@ numbers marked (11:17) come from the first copy.
 
 ## 0. Answer in brief
 
-1. **D_h >= [NV] (numerical).** 183952 distinct points of the fibre over h = 1 of E_T's component through M65's
+1. **D_h >= 183889 (numerical).** 183952 distinct points of the fibre over h = 1 of E_T's component through M65's
    jet (M70's 11 x 11 kernel form, float64), reached from the certified jet by numerical monodromy in the h-plane
    (local runs and the cluster request ORBIT); every point verified when found (Newton at h = 1, residual <= 1e-14
    relative to the sum of |terms| of each equation, regular), and the whole union re-verified afterwards point by
-   point: [NV] pass (`verify_union_final.txt`; the others fail only the last-update test at the float64 noise
-   floor); closest pair at scaled distance 2.9e-3 (identification threshold 1e-6); closed under complex conjugation.
+   point: 183889 pass (`verify_union_final.txt`, 530 s on 4 cores; the 63 others fail only the last-update test at
+   the float64 noise floor); closest pair at scaled distance 2.9e-3 (identification threshold 1e-6); closed under
+   complex conjugation.
    **Route 1 is priced out**: the panel's kill line (D_T > ~5000; D_T >= D_h) is exceeded more than 30 times;
    lifting the section would cost at least 1.8e5 x 7-30 core-min = 2e4-9e4 core-h on this component alone.
 2. **Estimate: D_h ~ 2.3e5-2.5e5 (heuristic; likely range 2e5-3e5).** Two independent estimators agree: the
@@ -27,7 +28,8 @@ numbers marked (11:17) come from the first copy.
 3. **Tracker**: 100 times faster than the prior check (median 0.15 s per triangle loop against 27 s; 0.7 ms per
    evaluation against 1.4 ms, 2-3 evaluations per step against 6-7); reliable on every test made: reversed loops
    32/32 back at the start, half-step reruns 32/32 on the same point, no loop ever sent two points to one point,
-   12 points evaluated independently in M56's raw Q-model (full jet, 28 x 32 odd matrix): all on E_T with rank C = 26.
+   15 points (the start, 11 complex, 3 real) evaluated independently in M56's raw Q-model (full jet, 28 x 32 odd
+   matrix): all on E_T with rank C = 26.
 4. **By-product: 1130 real points** of the component over h = 1 (numerical), **434 of them in D_ell**
    (`final_realpts.txt`; three checked in the raw Q-model): seeds for the real atlas (panel route 2). E_T(R) meets
    the plane h = 1 in more than a thousand points of this component alone.
@@ -78,7 +80,7 @@ Files: `etfast.py` (evaluation), `trk.py` (tracker), `test_trk.py` (checks; `tes
 - Re-verification of the merged unions, point by point (`verify_all.py`): the 11:17 union (`verify_union_1117.txt`,
   1726 s): 133840 of 133886 pass, the 46 others fail only the last-update test at the noise floor (e.g. residual
   3e-17, cond 6e6, update 2e-8); largest scaled condition 8.9e12, largest move of a re-polished point 1.7e-7. The
-  final union (`verify_union_final.txt`): [NV] of 183952 pass. The union files `scratch/union_1117.npy`,
+  final union (`verify_union_final.txt`): 183889 of 183952 pass. The union files `scratch/union_1117.npy`,
   `scratch/union_final.npy` (sha256 in `union_1117.sha256`, `union_final.sha256`) are regenerable by `merge.py` from
   the run directories; the cluster sets are copies of the ORBIT jobs' outputs.
 - Reversed loops and half-step reruns (`check_moves.py`; `check_moves_t1.txt`, `check_moves_C.txt`): 32 moves, all
@@ -163,7 +165,7 @@ No run closed; every queue held thousands to a million tasks when it stopped.
   sets grew. The saturation fit assumes a constant structural share b; it fits 2k-145k well, but its value also rose
   with K. Intransitivity (a loop set generating a subgroup with a smaller orbit) would show as one seed saturating far
   below the others; seed 13 alone holds 145400 points and still grows.
-  **Reading: D_h ~ 2.3e5-2.5e5, likely 2e5-3e5 (heuristic); D_h >= [NV] (numerical).**
+  **Reading: D_h ~ 2.3e5-2.5e5, likely 2e5-3e5 (heuristic); D_h >= 183889 (numerical).**
 
 ### 3.5 Rates
 
@@ -179,7 +181,7 @@ half-zero rows: blocks of known.npy not yet written when the copy was taken mid-
 exactly zero complex coordinate). Union **183952 distinct points** (from 505846 with duplicates and conjugates; sha256
 of `scratch/union_final.npy` in `union_final.sha256`), closed under conjugation, closest pair 2.9e-3, smallest |g|
 2.1e-4, smallest |s| 1.7e-6, largest |X_i| 9.5e7; a random sample of 2000 re-verified: 1999 pass, largest residual
-4.4e-16; then every point re-verified (`verify_all.py`, `verify_union_final.txt`): [NV] pass. Pooled Lincoln-Petersen
+4.4e-16; then every point re-verified (`verify_all.py`, `verify_union_final.txt`): 183889 pass. Pooled Lincoln-Petersen
 2.31e5 (above). Real points: 1130, 434 in D_ell. (Earlier: the 11:17 union of 133886 points, re-verified one by one:
 133840 pass, `verify_union_1117.txt`.)
 
@@ -216,7 +218,7 @@ of `scratch/union_final.npy` in `union_final.sha256`), closed under conjugation,
    (`swarm/M65/s9_et_cert.py` pattern) and test stage 10 at each (M65's 13aaadad pattern): many certified points of
    E_T(R) in D_ell; with the tracker, follow their real arcs in h (route 2's atlas, uncertified first). 1-2 h local
    for a sample; the whole set is a cluster job.
-3. P31 (plane h = 1 mod 2^31 - 1 by F4, all components): its vdim is at least [NV] from this component alone; P43
+3. P31 (plane h = 1 mod 2^31 - 1 by F4, all components): its vdim is at least 183889 from this component alone; P43
    died at 398 GB. I would cancel it unless an exact count mod p is wanted at any price.
 4. The tracker as a tool: any square system given as integer term lists (`etfast.py` reads the term table) gets
    0.1-2 s loops; e.g. stage-10 functions along complex loops of E_T, or E_T on other pencils (h = s, M40's lines).
@@ -225,7 +227,7 @@ of `scratch/union_final.npy` in `union_final.sha256`), closed under conjugation,
 
 ## 7. What this says about the structure (graded)
 
-- (numerical) E_T's component through M65's real jet meets the plane h = 1 in at least [NV] points;
+- (numerical) E_T's component through M65's real jet meets the plane h = 1 in at least 183889 points;
   (heuristic) about 2.3e5-2.5e5. E_T is a curve of degree about 2e5 or more in (h, g, s), three orders above M70's lower
   bound 126 and route 1's assumption, in line with Fable's Porteous count. A complete plane section is out of reach of
   F4 (P43, P31) and of routine continuation; E_T stays a pointwise filter, and (AX)(i) needs a formulation that does

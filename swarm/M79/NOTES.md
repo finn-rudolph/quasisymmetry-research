@@ -1,10 +1,10 @@
-Last updated 2026-11-23 11:58 by M79 (Claude Opus 5.5)
+Last updated 2026-11-23 12:06 by M79 (Claude Opus 5.5)
 
 # M79 NOTES
 
-Status (11:58): CHECKPOINT. Final merge with the cluster's 11:55 copy: 183952 distinct points (746 zero-filled rows
-of the s13 copy dropped), pooled Lincoln-Petersen 2.31e5, s13 saturation fit 2.48e5; full re-verification of the
-final union running (verify_union_final.txt). result.md written (fill the verified count). ORBIT jobs keep running
+Status (12:06): STOPPED at the checkpoint. Final merge with the cluster's 11:55 copy: 183952 distinct points (746
+zero-filled rows of the s13 copy dropped), every point re-verified: 183889 pass (verify_union_final.txt): D_h >=
+183889 (numerical). Pooled Lincoln-Petersen 2.31e5, s13 saturation fit 2.48e5 (heuristic). result.md final. ORBIT jobs keep running
 (s11, s13, s14 running, s12 pending after preemption); the orchestrator copies their final outputs.
 
 ## Setup
