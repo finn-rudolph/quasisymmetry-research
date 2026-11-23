@@ -95,5 +95,5 @@ Tags:
   loop's own command line (it matches itself). Kill your own loops before you hand back.
 - Claude agents (lanes, referees, checkers): wait for a run inside your turn, in the foreground, as before: run it
   with a long Bash `timeout` (up to 600000), or wait in a foreground wait loop as above (a bare leading `sleep N` is
-  blocked by the harness). Never end your turn while your runs are going: a reply without a tool call ends it, and the harness then
-  makes you hand back what you have (M79's referee, 11-23).
+  blocked by the harness). Never end your turn while your runs are going: a reply without a tool call ends it, and
+  the harness then makes you hand back what you have (M79's referee, 11-23).
