@@ -1,6 +1,11 @@
-Last updated 2026-11-22 21:49 by X41 (Codex)
+Last updated 2026-11-22 21:50 by X41 (Codex)
 
 Status: RESUMED by explicit user/orchestrator instruction. Turn1 report archived as result_turn1.md; the active target is all-parameter Sigma10 and Gamma11.
+
+## 2026-11-22 21:50: real-point independent certificate
+
+- Separate exact Python Fraction interval replay PASSED for allfive boxes (11.51s/34.6MB): source inverseweightedmap, literalF/G, old/newH relation, contraction/self-map inequalities, C invertibility, z>0, originalguard,Kunit, elliptic signs and disjoint parameter boxes. Hence at leastTEN distinct real normalizedGamma11 pairs exist, FOUR elliptic. real_gamma_points.md; check_real_gamma.py andruns/check_real_gamma.json/txt. This is not merely numerical convergence, not a full real count, and not an addition to1612without matching the two locatedsets.
+- Movingassistant now has an exact genericQ(r,z) rankdrop=>T proof: primitiveB-free determinantgcd forcesA18 offT; afterA18 substitution the anchoredminor gcd hasBdegree0. Specialparametercurves still open. Root proposes proving off-T parameter image finite via K65 implicit resultants and handling rowcontent curves separately, rather than requiring universalTnecessity.
 
 ## 2026-11-22 21:49: T-branch finiteness and off-T support
 

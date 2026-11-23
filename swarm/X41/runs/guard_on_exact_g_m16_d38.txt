@@ -1,2 +1,8 @@
 B Euclid 9,3 seconds 0.139 rss 42872
 B Euclid 3,2 seconds 18.36 rss 50800
+B Euclid 2,1 seconds 306.706 rss 78016
+B Euclid 1,-1 seconds 306.782 rss 78016
+A/B graph seconds 312.27 rss 90336
+exact kernel seconds 315.178 rss 90528
+original row 0 degree 1 seconds 315.349 rss 90528
+EXACT EMPTY NONZERO OFFSETS: original source row equals a unit times delta seconds 322.546 rss 98208

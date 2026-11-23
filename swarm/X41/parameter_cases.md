@@ -1,4 +1,4 @@
-Last updated 2026-11-22 21:07 by X41 (Codex)
+Last updated 2026-11-22 21:50 by X41 (Codex)
 
 # Current all-parameter case table
 
@@ -46,7 +46,10 @@ The finite-field coordinate polynomials at65521/65519 are explicit. Simultaneous
 p-adic coordinates at65521 are checked through p^128. Exact rational RUR
 reconstruction and total characteristic-zero degree remain open. The1,612 lower
 bound does not imply that the full Gamma11 has exactly1,612 points, that it is
-finite, or that any point is real. A local incidence statement at one background
+finite, or that any point is real. Separate independently checked rational
+contraction boxes now locate TEN real parameter pairs, FOUR elliptic:
+`real_gamma_points.md`. No identification with the806p-adic sign orbits is
+asserted, so this is not an addition to the1,612 count. A local incidence statement at one background
 does not rule out a different background over the same parameter pair.
 
 ## Stage10 over the parameters

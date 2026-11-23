@@ -1,9 +1,10 @@
-Last updated 2026-11-22 21:38 by X41 (Codex)
+Last updated 2026-11-22 21:50 by X41 (Codex)
 
 # Real points in the normalized stage-11 failure projection
 
 Evidence: exact rational interval certificates and the proof below; independent
-replay is pending. These are five distinct sign orbits of actual constructed
+Python Fraction replay passed, including source mapping and guard/K/sign checks
+(`check_real_gamma.py`, `runs/check_real_gamma.json` and `.txt`). These are five distinct sign orbits of actual constructed
 solutions. They are not a complete real point list or a full Gamma11 count.
 
 For each listed positive h there is a real normalized stage-11 failure at the

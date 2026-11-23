@@ -1,0 +1,16 @@
+MODEL scaled_offset_bmodule_support
+CONTENTS row_18_prolong_B0 {'unit': '1/224', 'factors': [['7*r + z - 24', 1], ['32*A*r - 48*A*z + 96*A - 497*r^3 - 30*r^2*z + 2076*r^2 + 27*r*z^2 + 112*r*z - 1656*r - 60*z^2 - 16*z + 224', 1]]}
+CONTENTS row_27_prolong_B0 {'unit': '1/224', 'factors': [['r - 3', 1], ['7*r + z - 24', 1], ['32*A*r - 48*A*z + 96*A - 497*r^3 - 30*r^2*z + 2076*r^2 + 27*r*z^2 + 112*r*z - 1656*r - 60*z^2 - 16*z + 224', 1]]}
+CONTENTS row_18_prolong_B1 {'unit': '1/224', 'factors': [['7*r + z - 24', 1], ['32*A*r - 48*A*z + 96*A - 497*r^3 - 30*r^2*z + 2076*r^2 + 27*r*z^2 + 112*r*z - 1656*r - 60*z^2 - 16*z + 224', 1]]}
+CONTENTS row_27_prolong_B1 {'unit': '1/224', 'factors': [['r - 3', 1], ['7*r + z - 24', 1], ['32*A*r - 48*A*z + 96*A - 497*r^3 - 30*r^2*z + 2076*r^2 + 27*r*z^2 + 112*r*z - 1656*r - 60*z^2 - 16*z + 224', 1]]}
+COFACTOR [0, 1, 2] terms 3296 degrees (13, 35, 22)
+COFACTOR [0, 1, 3] terms 3989 degrees (14, 37, 23)
+COFACTOR [0, 2, 3] terms 5897 degrees (16, 43, 27)
+COFACTOR [1, 2, 3] terms 6941 degrees (17, 45, 29)
+MODEL scaled_offset_A18
+COFACTOR [0, 1, 5] terms 969 degrees (2, 30, 21)
+COFACTOR [0, 1, 7] terms 2372 degrees (4, 39, 29)
+COFACTOR [0, 1, 9] terms 1723 degrees (3, 36, 26)
+COFACTOR [0, 1, 11] terms 2484 degrees (4, 41, 29)
+COFACTOR [0, 1, 12] terms 1723 degrees (3, 36, 26)
+COFACTOR [0, 1, 13] terms 2372 degrees (4, 39, 29)
