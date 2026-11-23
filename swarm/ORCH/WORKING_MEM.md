@@ -1,4 +1,4 @@
-Last updated 2026-11-23 09:27 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-23 10:00 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -39,12 +39,13 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
   stage 9 alone fails (a2ecf21b, CLAIM); K77, K78; IDEAS I49-I52. M75/LEAVES: all 20 UNIT (05:10; the whole chart in
   3-4 min at both primes). Cluster-result check done and committed (ce9107b): 5dcb6653 CLAIM for every (h0, g0), g0 != 0
   (two primes); new b1f6d4ba (J10's half, partial); X41 Verdict 4 ACCEPTED, 812095de ACCEPTED. The user (07:20): prior-art checks for all three
-  follow-ups (Opus xhigh). M76 LAUNCHED 08:26 (Opus max, cores 4-7, budget to 10:56; the five lines first, the chart only if two lines close): send the checkpoint request at 10:56 if no result.md. M77 (I48): census answer, no zero of
+  follow-ups (Opus xhigh). **M76** (launched 08:26) ENDED 09:42 inside its budget: Part A (five lines) exact from qexp's J;
+  Part B exact off a finite set F of (r, z), F not located. Referee RUNNING (Opus xhigh, cores 4-7, started ~09:58).
+  M76/CHARTELIM submitted 09:57 (30201959, 30201960; from its next steps; `swarm/M76/cluster/README.md`). M77 (I48): census answer, no zero of
   the class on 68214 sheets (CLAIM); M77/Q2PLANE runs on the cluster; launch the lane (`swarm/M77/MISSION.md`) only if
   the plane run does not settle it. M78 (I52): not launched (Lemma D; CLAIM). Batch referee of the checks without a lane done
   and committed (c25044e, `rounds/R10/CHECKS_REVIEW.md`): facts 049269e1, bb4140b9 (M77/Q2PLANE's answer goes
-  there), edcba67e (Lemma D, ACCEPTED); K78 rewritten. After M79's check: restore `swarm/M70/runs/oddcore_q.json`
-  (rewritten by a rerun, only "seconds" changed) with `git checkout`.
+  there), edcba67e (Lemma D, ACCEPTED); K78 rewritten.
 - **S1** (the user, 11-23 09:20; Opus xhigh, cores 12-15, LAUNCHED 09:25, budget to 11:55): the user's physics
   question (can the structural findings of the (AX) systems be explained physically; is (AX) just mathematics; would
   a physics perspective help). Special rules (the user): no prior-art check, no bulletin posts (`swarm/sw commit`
@@ -55,9 +56,10 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
   unsure); `rules/ORCH.md` "A lane's life", `rules/LANE.md` items 4, 7, K74.
 - **M74** (prior-art check of I42, 11-23): answered negatively, no lane (`swarm/M74/PRIOR_ART.md`; CLAIM mod p). Its
   findings and the panel filter's Hensel checks need the short referee for checks without a lane (batch them).
-- **M79 prior-art check** (the user, 11-23 ~09:00: panel #3 re-aimed: the size D_T of a plane section of E_T by
-  numerical monodromy / Newton, not P31's Groebner run; Opus xhigh, cores 8-11) running. The user declined for now:
-  the edges-of-Z lane, moving P31 to mit_normal.
+- **M79** (I44: D_h of E_T's component through M65's real jet over h = 1, numerical monodromy): check done (09:41,
+  committed 422291d; >= 45 fibre points, no size yet). The user (09:45): launch with the cluster early, HC.jl as second
+  engine. LAUNCHED 09:50 (Opus max, cores 8-11, budget to 12:20; checkpoint by SendMessage if no result.md). Its cluster
+  request comes within ~60 min: submit at once. The user declined for now: the edges-of-Z lane, moving P31 to mit_normal.
 - **Idea panel on (i)** (`rounds/R10/panel/`): dossier (64f252e); answers of Astra (073a490: certified real atlas of
   E_T with obstruction zeros; elliptic Positivstellensatz) and Opus (9a8dc75: one plane section of E_T, lifted along h
   by Newton, decides every plane mod p; certified real arcs of E_T; (R) one stage up as an identity). **Fable**: answer PARTIAL,
