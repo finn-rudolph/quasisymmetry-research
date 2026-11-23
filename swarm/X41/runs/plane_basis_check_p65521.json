@@ -1,0 +1,59 @@
+{
+  "updated": "2026-11-22 20:10 by X41 (Codex)",
+  "prime": 65521,
+  "passed": true,
+  "sources": {
+    "rounds/R10/cluster_out/X41_sigma11_regular_plane/regular11_p65521.answer.txt": "c9fbe05fbed64cfc9712b2de157b2267a721b76cbd354757d15158d9cb3e5c9d",
+    "swarm/X41/cluster/inputs/regular11_p65521.ms": "037edb22cbaa2f8bfca64fa20321e65f1406b25df9520ef1c62df34bfb9ba113",
+    "rounds/R10/cluster_out/X41_sigma11_candidate_plane/candidate11_p65521.answer.txt": "3410a6ac59317fb8cc6d15ea51367734aed4861dbaee6707ed8d8478a31621db",
+    "swarm/X41/runs/candidate11_p65521.ms": "c7d920d85815a4620cd7581d80f0711422fc6683ca0c042e3e3a8d22e43139c5"
+  },
+  "seconds": 9.32753091599443,
+  "peak_RSS_KB": 34028,
+  "limit_reason": null,
+  "fatal_log_messages": [],
+  "dimension": 0,
+  "quotient_length": 1612,
+  "adjacent_Spairs_checked": 55,
+  "source_inclusion": "I_source is contained in I_returned, independently checked. Reverse membership of returned generators in source ideal is not supplied by these outputs and is not certified here.",
+  "GB_proof": "Adjacent pairs of the minimal two-variable staircase suffice by the chain criterion. Three other leading monomials are distinct coordinate variables; all additional pairs satisfy the product criterion.",
+  "scope": "Exact finite-field GB and substitution checks. Length counts multiplicity; reducedness, distinct point count, characteristic-zero degree and reverse source inclusion remain open.",
+  "artifacts": [
+    {
+      "name": "plane_basis_check_p65521.arithinput000.sing",
+      "bytes": 1671871,
+      "sha256": "8f529e5566c4316258084b962a70f1aed53a30b6900bdeeb2db0d47a78d2d868",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "plane_basis_check_p65521.arithinput000.sing",
+          "sha256": "8f529e5566c4316258084b962a70f1aed53a30b6900bdeeb2db0d47a78d2d868"
+        }
+      ]
+    },
+    {
+      "name": "plane_basis_check_p65521.sing",
+      "bytes": 11211,
+      "sha256": "a61c83065a92d34dd7bd46d7baf444bc8fbae5c855cd9df3227bb3c2147f35bb",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "plane_basis_check_p65521.sing",
+          "sha256": "a61c83065a92d34dd7bd46d7baf444bc8fbae5c855cd9df3227bb3c2147f35bb"
+        }
+      ]
+    },
+    {
+      "name": "plane_basis_check_p65521.solver.txt",
+      "bytes": 207,
+      "sha256": "ea9755806ae491e24177c6f2032b2ae1714f3a79a840f5f22fdebede342a23b4",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "plane_basis_check_p65521.solver.txt",
+          "sha256": "ea9755806ae491e24177c6f2032b2ae1714f3a79a840f5f22fdebede342a23b4"
+        }
+      ]
+    }
+  ]
+}

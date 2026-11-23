@@ -1,0 +1,3 @@
+A Euclid 12,11 seconds 0.067 rss 36208
+A Euclid 11,10 seconds 2.74 rss 46432
+A Euclid 10,9 seconds 95.718 rss 70280

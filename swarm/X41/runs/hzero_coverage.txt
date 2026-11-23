@@ -1,0 +1,4 @@
+RELATION Q7 = 1/1920*g0^2 *H1 + 0 *H2 moduloFG; graphidentity checked
+RELATION Q10 = 1/960*g0^2 *H1 + -1/1920*g0^2 *H2 moduloFG; graphidentity checked
+RESULTANT terms 31 g_degree 93 H determinant -1/3686400*g0^4
+DONE bytes 45404 seconds 0.033

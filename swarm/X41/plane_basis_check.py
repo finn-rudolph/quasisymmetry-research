@@ -1,4 +1,4 @@
-# Last updated 2026-11-22 20:08 by X41 (Codex), independent assistant
+# Last updated 2026-11-22 20:10 by X41 (Codex), independent assistant
 """Independent modular GB/property checks of returned plane bases; no new GB.
 Two-variable adjacent S-pairs suffice by the chain criterion. Coordinate
 leading monomials are pairwise coprime and coprime to every parameter LM.
@@ -27,7 +27,7 @@ def main():
         assert any(artifacts.sha(inputpath) in q.read_text() for q in clusterlogs),'local input hash absent from cluster logs'
         basis=list(answer.basis);n=len(answer.elimination_ideal());assert len(basis)==59 and n==56
         assert answer.variables==('zinv','a2v','a3v','h0','g0') and answer.eliminated==3
-        if model=='candidate':assert basis[:58]==parsed['regular'][0].basis[:58]
+        if model=='candidate':assert tuple(basis[:58])==parsed['regular'][0].basis[:58]
         sourcepolys=[]
         for f in inp.polys:
             terms=[]

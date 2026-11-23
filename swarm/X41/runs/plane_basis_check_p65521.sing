@@ -1,0 +1,139 @@
+// Last updated 2026-11-22 20:10 by X41 (Codex)
+short=0;ring R=65521,(zinv,a2v,a3v,h0,g0),(dp(3),dp(2));ideal I;
+execute(read("swarm/X41/runs/plane_basis_check_p65521.arithinput000.sing"));
+ideal G=I[1],I[2],I[3],I[4],I[5],I[6],I[7],I[8],I[9],I[10],I[11],I[12],I[13],I[14],I[15],I[16],I[17],I[18],I[19],I[20],I[21],I[22],I[23],I[24],I[25],I[26],I[27],I[28],I[29],I[30],I[31],I[32],I[33],I[34],I[35],I[36],I[37],I[38],I[39],I[40],I[41],I[42],I[43],I[44],I[45],I[46],I[47],I[48],I[49],I[50],I[51],I[52],I[53],I[54],I[55],I[56],I[57],I[58],I[59];
+ideal SrcG=I[60],I[61],I[62],I[63],I[64];
+attrib(G,"isSB",1);
+ideal C=I[65],I[66],I[67],I[68],I[69],I[70],I[71],I[72],I[73],I[74],I[75],I[76],I[77],I[78],I[79],I[80],I[81],I[82],I[83],I[84],I[85],I[86],I[87],I[88],I[89],I[90],I[91],I[92],I[93],I[94],I[95],I[96],I[97],I[98],I[99],I[100],I[101],I[102],I[103],I[104],I[105],I[106],I[107],I[108],I[109],I[110],I[111],I[112],I[113],I[114],I[115],I[116],I[117],I[118],I[119],I[120],I[121],I[122],I[123];
+ideal SrcC=I[124],I[125],I[126],I[127],I[128],I[129],I[130],I[131],I[132],I[133],I[134],I[135],I[136],I[137];
+attrib(C,"isSB",1);
+if(leadmonom(G[1])!=h0^50*g0^5 || leadcoef(G[1])!=1){ERROR("LEADING_TERM_FAILED");}
+if(leadmonom(G[2])!=h0^51*g0^4 || leadcoef(G[2])!=1){ERROR("LEADING_TERM_FAILED");}
+if(leadmonom(G[3])!=h0^52*g0^3 || leadcoef(G[3])!=1){ERROR("LEADING_TERM_FAILED");}
+if(leadmonom(G[4])!=h0^53*g0^2 || leadcoef(G[4])!=1){ERROR("LEADING_TERM_FAILED");}
+if(leadmonom(G[5])!=h0^54*g0 || leadcoef(G[5])!=1){ERROR("LEADING_TERM_FAILED");}
+if(leadmonom(G[6])!=h0^55 || leadcoef(G[6])!=1){ERROR("LEADING_TERM_FAILED");}
+if(leadmonom(G[7])!=h0^22*g0^34 || leadcoef(G[7])!=1){ERROR("LEADING_TERM_FAILED");}
+if(leadmonom(G[8])!=h0^23*g0^33 || leadcoef(G[8])!=1){ERROR("LEADING_TERM_FAILED");}
+if(leadmonom(G[9])!=h0^24*g0^32 || leadcoef(G[9])!=1){ERROR("LEADING_TERM_FAILED");}
+if(leadmonom(G[10])!=h0^25*g0^31 || leadcoef(G[10])!=1){ERROR("LEADING_TERM_FAILED");}
+if(leadmonom(G[11])!=h0^26*g0^30 || leadcoef(G[11])!=1){ERROR("LEADING_TERM_FAILED");}
+if(leadmonom(G[12])!=h0^27*g0^29 || leadcoef(G[12])!=1){ERROR("LEADING_TERM_FAILED");}
+if(leadmonom(G[13])!=h0^28*g0^28 || leadcoef(G[13])!=1){ERROR("LEADING_TERM_FAILED");}
+if(leadmonom(G[14])!=h0^29*g0^27 || leadcoef(G[14])!=1){ERROR("LEADING_TERM_FAILED");}
+if(leadmonom(G[15])!=h0^30*g0^26 || leadcoef(G[15])!=1){ERROR("LEADING_TERM_FAILED");}
+if(leadmonom(G[16])!=h0^31*g0^25 || leadcoef(G[16])!=1){ERROR("LEADING_TERM_FAILED");}
+if(leadmonom(G[17])!=h0^32*g0^24 || leadcoef(G[17])!=1){ERROR("LEADING_TERM_FAILED");}
+if(leadmonom(G[18])!=h0^33*g0^23 || leadcoef(G[18])!=1){ERROR("LEADING_TERM_FAILED");}
+if(leadmonom(G[19])!=h0^34*g0^22 || leadcoef(G[19])!=1){ERROR("LEADING_TERM_FAILED");}
+if(leadmonom(G[20])!=h0^35*g0^21 || leadcoef(G[20])!=1){ERROR("LEADING_TERM_FAILED");}
+if(leadmonom(G[21])!=h0^36*g0^20 || leadcoef(G[21])!=1){ERROR("LEADING_TERM_FAILED");}
+if(leadmonom(G[22])!=h0^37*g0^19 || leadcoef(G[22])!=1){ERROR("LEADING_TERM_FAILED");}
+if(leadmonom(G[23])!=h0^38*g0^18 || leadcoef(G[23])!=1){ERROR("LEADING_TERM_FAILED");}
+if(leadmonom(G[24])!=h0^39*g0^17 || leadcoef(G[24])!=1){ERROR("LEADING_TERM_FAILED");}
+if(leadmonom(G[25])!=h0^40*g0^16 || leadcoef(G[25])!=1){ERROR("LEADING_TERM_FAILED");}
+if(leadmonom(G[26])!=h0^41*g0^15 || leadcoef(G[26])!=1){ERROR("LEADING_TERM_FAILED");}
+if(leadmonom(G[27])!=h0^42*g0^14 || leadcoef(G[27])!=1){ERROR("LEADING_TERM_FAILED");}
+if(leadmonom(G[28])!=h0^43*g0^13 || leadcoef(G[28])!=1){ERROR("LEADING_TERM_FAILED");}
+if(leadmonom(G[29])!=h0^44*g0^12 || leadcoef(G[29])!=1){ERROR("LEADING_TERM_FAILED");}
+if(leadmonom(G[30])!=h0^45*g0^11 || leadcoef(G[30])!=1){ERROR("LEADING_TERM_FAILED");}
+if(leadmonom(G[31])!=h0^46*g0^10 || leadcoef(G[31])!=1){ERROR("LEADING_TERM_FAILED");}
+if(leadmonom(G[32])!=h0^47*g0^9 || leadcoef(G[32])!=1){ERROR("LEADING_TERM_FAILED");}
+if(leadmonom(G[33])!=h0^48*g0^8 || leadcoef(G[33])!=1){ERROR("LEADING_TERM_FAILED");}
+if(leadmonom(G[34])!=h0^49*g0^7 || leadcoef(G[34])!=1){ERROR("LEADING_TERM_FAILED");}
+if(leadmonom(G[35])!=g0^57 || leadcoef(G[35])!=1){ERROR("LEADING_TERM_FAILED");}
+if(leadmonom(G[36])!=h0*g0^56 || leadcoef(G[36])!=1){ERROR("LEADING_TERM_FAILED");}
+if(leadmonom(G[37])!=h0^2*g0^55 || leadcoef(G[37])!=1){ERROR("LEADING_TERM_FAILED");}
+if(leadmonom(G[38])!=h0^3*g0^54 || leadcoef(G[38])!=1){ERROR("LEADING_TERM_FAILED");}
+if(leadmonom(G[39])!=h0^4*g0^53 || leadcoef(G[39])!=1){ERROR("LEADING_TERM_FAILED");}
+if(leadmonom(G[40])!=h0^5*g0^52 || leadcoef(G[40])!=1){ERROR("LEADING_TERM_FAILED");}
+if(leadmonom(G[41])!=h0^6*g0^51 || leadcoef(G[41])!=1){ERROR("LEADING_TERM_FAILED");}
+if(leadmonom(G[42])!=h0^7*g0^50 || leadcoef(G[42])!=1){ERROR("LEADING_TERM_FAILED");}
+if(leadmonom(G[43])!=h0^8*g0^49 || leadcoef(G[43])!=1){ERROR("LEADING_TERM_FAILED");}
+if(leadmonom(G[44])!=h0^9*g0^48 || leadcoef(G[44])!=1){ERROR("LEADING_TERM_FAILED");}
+if(leadmonom(G[45])!=h0^10*g0^47 || leadcoef(G[45])!=1){ERROR("LEADING_TERM_FAILED");}
+if(leadmonom(G[46])!=h0^11*g0^46 || leadcoef(G[46])!=1){ERROR("LEADING_TERM_FAILED");}
+if(leadmonom(G[47])!=h0^12*g0^45 || leadcoef(G[47])!=1){ERROR("LEADING_TERM_FAILED");}
+if(leadmonom(G[48])!=h0^13*g0^44 || leadcoef(G[48])!=1){ERROR("LEADING_TERM_FAILED");}
+if(leadmonom(G[49])!=h0^14*g0^43 || leadcoef(G[49])!=1){ERROR("LEADING_TERM_FAILED");}
+if(leadmonom(G[50])!=h0^15*g0^42 || leadcoef(G[50])!=1){ERROR("LEADING_TERM_FAILED");}
+if(leadmonom(G[51])!=h0^16*g0^41 || leadcoef(G[51])!=1){ERROR("LEADING_TERM_FAILED");}
+if(leadmonom(G[52])!=h0^17*g0^40 || leadcoef(G[52])!=1){ERROR("LEADING_TERM_FAILED");}
+if(leadmonom(G[53])!=h0^18*g0^39 || leadcoef(G[53])!=1){ERROR("LEADING_TERM_FAILED");}
+if(leadmonom(G[54])!=h0^19*g0^38 || leadcoef(G[54])!=1){ERROR("LEADING_TERM_FAILED");}
+if(leadmonom(G[55])!=h0^20*g0^37 || leadcoef(G[55])!=1){ERROR("LEADING_TERM_FAILED");}
+if(leadmonom(G[56])!=h0^21*g0^36 || leadcoef(G[56])!=1){ERROR("LEADING_TERM_FAILED");}
+if(leadmonom(G[57])!=a3v || leadcoef(G[57])!=1){ERROR("LEADING_TERM_FAILED");}
+if(leadmonom(G[58])!=a2v || leadcoef(G[58])!=1){ERROR("LEADING_TERM_FAILED");}
+if(leadmonom(G[59])!=zinv || leadcoef(G[59])!=1){ERROR("LEADING_TERM_FAILED");}
+if(reduce(h0*G[35]-g0*G[36],G)!=0){ERROR("ADJACENT_SPAIR_FAILED 34 35");}
+if(reduce(h0*G[36]-g0*G[37],G)!=0){ERROR("ADJACENT_SPAIR_FAILED 35 36");}
+if(reduce(h0*G[37]-g0*G[38],G)!=0){ERROR("ADJACENT_SPAIR_FAILED 36 37");}
+if(reduce(h0*G[38]-g0*G[39],G)!=0){ERROR("ADJACENT_SPAIR_FAILED 37 38");}
+if(reduce(h0*G[39]-g0*G[40],G)!=0){ERROR("ADJACENT_SPAIR_FAILED 38 39");}
+if(reduce(h0*G[40]-g0*G[41],G)!=0){ERROR("ADJACENT_SPAIR_FAILED 39 40");}
+if(reduce(h0*G[41]-g0*G[42],G)!=0){ERROR("ADJACENT_SPAIR_FAILED 40 41");}
+if(reduce(h0*G[42]-g0*G[43],G)!=0){ERROR("ADJACENT_SPAIR_FAILED 41 42");}
+if(reduce(h0*G[43]-g0*G[44],G)!=0){ERROR("ADJACENT_SPAIR_FAILED 42 43");}
+if(reduce(h0*G[44]-g0*G[45],G)!=0){ERROR("ADJACENT_SPAIR_FAILED 43 44");}
+if(reduce(h0*G[45]-g0*G[46],G)!=0){ERROR("ADJACENT_SPAIR_FAILED 44 45");}
+if(reduce(h0*G[46]-g0*G[47],G)!=0){ERROR("ADJACENT_SPAIR_FAILED 45 46");}
+if(reduce(h0*G[47]-g0*G[48],G)!=0){ERROR("ADJACENT_SPAIR_FAILED 46 47");}
+if(reduce(h0*G[48]-g0*G[49],G)!=0){ERROR("ADJACENT_SPAIR_FAILED 47 48");}
+if(reduce(h0*G[49]-g0*G[50],G)!=0){ERROR("ADJACENT_SPAIR_FAILED 48 49");}
+if(reduce(h0*G[50]-g0*G[51],G)!=0){ERROR("ADJACENT_SPAIR_FAILED 49 50");}
+if(reduce(h0*G[51]-g0*G[52],G)!=0){ERROR("ADJACENT_SPAIR_FAILED 50 51");}
+if(reduce(h0*G[52]-g0*G[53],G)!=0){ERROR("ADJACENT_SPAIR_FAILED 51 52");}
+if(reduce(h0*G[53]-g0*G[54],G)!=0){ERROR("ADJACENT_SPAIR_FAILED 52 53");}
+if(reduce(h0*G[54]-g0*G[55],G)!=0){ERROR("ADJACENT_SPAIR_FAILED 53 54");}
+if(reduce(h0*G[55]-g0*G[56],G)!=0){ERROR("ADJACENT_SPAIR_FAILED 54 55");}
+if(reduce(h0*G[56]-g0^2*G[7],G)!=0){ERROR("ADJACENT_SPAIR_FAILED 55 6");}
+if(reduce(h0*G[7]-g0*G[8],G)!=0){ERROR("ADJACENT_SPAIR_FAILED 6 7");}
+if(reduce(h0*G[8]-g0*G[9],G)!=0){ERROR("ADJACENT_SPAIR_FAILED 7 8");}
+if(reduce(h0*G[9]-g0*G[10],G)!=0){ERROR("ADJACENT_SPAIR_FAILED 8 9");}
+if(reduce(h0*G[10]-g0*G[11],G)!=0){ERROR("ADJACENT_SPAIR_FAILED 9 10");}
+if(reduce(h0*G[11]-g0*G[12],G)!=0){ERROR("ADJACENT_SPAIR_FAILED 10 11");}
+if(reduce(h0*G[12]-g0*G[13],G)!=0){ERROR("ADJACENT_SPAIR_FAILED 11 12");}
+if(reduce(h0*G[13]-g0*G[14],G)!=0){ERROR("ADJACENT_SPAIR_FAILED 12 13");}
+if(reduce(h0*G[14]-g0*G[15],G)!=0){ERROR("ADJACENT_SPAIR_FAILED 13 14");}
+if(reduce(h0*G[15]-g0*G[16],G)!=0){ERROR("ADJACENT_SPAIR_FAILED 14 15");}
+if(reduce(h0*G[16]-g0*G[17],G)!=0){ERROR("ADJACENT_SPAIR_FAILED 15 16");}
+if(reduce(h0*G[17]-g0*G[18],G)!=0){ERROR("ADJACENT_SPAIR_FAILED 16 17");}
+if(reduce(h0*G[18]-g0*G[19],G)!=0){ERROR("ADJACENT_SPAIR_FAILED 17 18");}
+if(reduce(h0*G[19]-g0*G[20],G)!=0){ERROR("ADJACENT_SPAIR_FAILED 18 19");}
+if(reduce(h0*G[20]-g0*G[21],G)!=0){ERROR("ADJACENT_SPAIR_FAILED 19 20");}
+if(reduce(h0*G[21]-g0*G[22],G)!=0){ERROR("ADJACENT_SPAIR_FAILED 20 21");}
+if(reduce(h0*G[22]-g0*G[23],G)!=0){ERROR("ADJACENT_SPAIR_FAILED 21 22");}
+if(reduce(h0*G[23]-g0*G[24],G)!=0){ERROR("ADJACENT_SPAIR_FAILED 22 23");}
+if(reduce(h0*G[24]-g0*G[25],G)!=0){ERROR("ADJACENT_SPAIR_FAILED 23 24");}
+if(reduce(h0*G[25]-g0*G[26],G)!=0){ERROR("ADJACENT_SPAIR_FAILED 24 25");}
+if(reduce(h0*G[26]-g0*G[27],G)!=0){ERROR("ADJACENT_SPAIR_FAILED 25 26");}
+if(reduce(h0*G[27]-g0*G[28],G)!=0){ERROR("ADJACENT_SPAIR_FAILED 26 27");}
+if(reduce(h0*G[28]-g0*G[29],G)!=0){ERROR("ADJACENT_SPAIR_FAILED 27 28");}
+if(reduce(h0*G[29]-g0*G[30],G)!=0){ERROR("ADJACENT_SPAIR_FAILED 28 29");}
+if(reduce(h0*G[30]-g0*G[31],G)!=0){ERROR("ADJACENT_SPAIR_FAILED 29 30");}
+if(reduce(h0*G[31]-g0*G[32],G)!=0){ERROR("ADJACENT_SPAIR_FAILED 30 31");}
+if(reduce(h0*G[32]-g0*G[33],G)!=0){ERROR("ADJACENT_SPAIR_FAILED 31 32");}
+if(reduce(h0*G[33]-g0*G[34],G)!=0){ERROR("ADJACENT_SPAIR_FAILED 32 33");}
+if(reduce(h0*G[34]-g0^2*G[1],G)!=0){ERROR("ADJACENT_SPAIR_FAILED 33 0");}
+if(reduce(h0*G[1]-g0*G[2],G)!=0){ERROR("ADJACENT_SPAIR_FAILED 0 1");}
+if(reduce(h0*G[2]-g0*G[3],G)!=0){ERROR("ADJACENT_SPAIR_FAILED 1 2");}
+if(reduce(h0*G[3]-g0*G[4],G)!=0){ERROR("ADJACENT_SPAIR_FAILED 2 3");}
+if(reduce(h0*G[4]-g0*G[5],G)!=0){ERROR("ADJACENT_SPAIR_FAILED 3 4");}
+if(reduce(h0*G[5]-g0*G[6],G)!=0){ERROR("ADJACENT_SPAIR_FAILED 4 5");}
+print("ALL_55_ADJACENT_PARAMETER_SPAIRS_OK");
+if(dim(G)!=0 || vdim(G)!=1612 || dim(C)!=0 || vdim(C)!=1612){ERROR("QUOTIENT_LENGTH_FAILED");}
+if(size(reduce(SrcG,G))!=0){ERROR("REGULAR_INPUT_REDUCTION_FAILED");}
+print("REGULAR_INPUT_IN_RETURNED_IDEAL_OK");
+if(size(reduce(SrcC,C))!=0){ERROR("CANDIDATE_INPUT_REDUCTION_FAILED");}
+print("CANDIDATE_INPUT_IN_RETURNED_IDEAL_OK");
+poly zg=zinv-G[59];poly zc=zinv-C[59];
+if(reduce(g0*zg-1,G)!=0){ERROR("REGULAR_GUARD_INVERSE_FAILED");}
+poly DD=h0*g0*(g0+8*h0)*(g0+16*h0)*(g0-2*h0)*(g0-8*h0);
+if(reduce(DD*zc-1,G)!=0){ERROR("OLD_GUARD_INVERSE_FAILED");}
+if(reduce(SrcG[1]+1,G)==0){ERROR("FAULT_INJECTION_MISSED");}
+print("GUARD_INVERSES_AND_FAULT_REJECTION_OK");
+ideal ParamRows;int j;for(j=1;j<=56;j++){ParamRows[j]=G[j];}
+ring P=65521,(h0,g0),dp;ideal PG=imap(R,ParamRows);attrib(PG,"isSB",1);
+if(dim(PG)!=0 || vdim(PG)!=1612){ERROR("PARAMETER_LENGTH_FAILED");}
+print("PARAMETER_DIM_0_LENGTH_1612");print("PLANE_BASIS_CERTIFICATE_COMPLETE");quit;

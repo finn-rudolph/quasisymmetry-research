@@ -1,0 +1,84 @@
+{
+  "passed": true,
+  "seconds": 8.529998464990058,
+  "peak_RSS_KB": 60588,
+  "limit_reason": null,
+  "fatal_log_messages": [],
+  "updated": "2026-11-22 20:14 by X41 (Codex)",
+  "sources": {
+    "swarm/X41/runs/hzero_affine_probe.json.gz": "f3c4a6a276ddb1fae37384ec7f73dcf3edae697b0a909eeeda7b3f5725e9aa72",
+    "swarm/X41/runs/hzero_offsets.json.gz": "b8a4a7a54b75aaab1b9c17f792c17a07481c5c4b820396426f62985c879d04b8",
+    "swarm/X41/runs/hzero_offset_module.json.gz": "c0194ee0cc86ab23d886288dffa72915ec91e9d901ac61102bc0ed0979327d53",
+    "swarm/X41/runs/hzero_offset_factors.json.gz": "b1acb1d223ec580c62313e2046eaa6235d71569c15d369231d556afab601615f",
+    "swarm/X41/runs/hzero_rank_locus.json.gz": "ab69c1afc528bd5c4c1aaa16de5c2f4bd411ebf9619dee892039e08a9c9f23ff",
+    "swarm/X41/runs/hzero_rank_elim.json.gz": "48d4b84b868d6e91fef84bbc3da384608f9ff0c1d24f5c1bbba79f8408fa155e",
+    "swarm/X41/runs/hzero_rank_container.json.gz": "8330d5b311df5397ab06c40700ba3bd4c40778c270af00e8deb418498524ebe2",
+    "swarm/X41/runs/hzero_rank_refine.json.gz": "690dae3536fdffe19c2aea0cc1709b04b72a08b7dba0570bc221dd4e473fdfca",
+    "swarm/X41/runs/guard11_hzero.json.gz": "39bff49a1c9f0334f7a1c3a1a659816ce762bdb629235318ace483dc4fb47a9b",
+    "swarm/X41/prior/runs/J_L11.json.gz": "2c1d48c575cbbf9f62db468c1945f9de3961edac3b19a5a3d9beadaea1c9fb35"
+  },
+  "unconditional_source_rows": 37,
+  "checked_tau_unit_steps": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "linear_consequences": 4,
+  "container_degree": 69,
+  "scope": "Exact consequences of all37 unconditional original reduced rows; no candidate relation imposed. Upstream original-J normal/background reductions are source-hash and unit-guard audited, not freshly rederived by this checker. Offset-zero coverage is a separate certificate.",
+  "artifacts": [
+    {
+      "name": "check_hzero_rank.arithinput000.sing",
+      "bytes": 1692932,
+      "sha256": "6772b45805d19b1e9d1b2ee3507be66c2b54142cda198becf0ed64fd172757e9",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_hzero_rank.arithinput000.sing",
+          "sha256": "6772b45805d19b1e9d1b2ee3507be66c2b54142cda198becf0ed64fd172757e9"
+        }
+      ]
+    },
+    {
+      "name": "check_hzero_rank.arithinput001.sing",
+      "bytes": 209719,
+      "sha256": "7bc4aec7c832a67fa1f8c06bf159555684d2b7287aa52ef5c2ec52b2e4967d5d",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_hzero_rank.arithinput001.sing",
+          "sha256": "7bc4aec7c832a67fa1f8c06bf159555684d2b7287aa52ef5c2ec52b2e4967d5d"
+        }
+      ]
+    },
+    {
+      "name": "check_hzero_rank.sing",
+      "bytes": 18287,
+      "sha256": "a64c97ea65c8dd479e896bb9164baeff6b09ab0dfe3c64a74fbfc6b0dc602122",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_hzero_rank.sing",
+          "sha256": "a64c97ea65c8dd479e896bb9164baeff6b09ab0dfe3c64a74fbfc6b0dc602122"
+        }
+      ]
+    },
+    {
+      "name": "check_hzero_rank.solver.txt",
+      "bytes": 190,
+      "sha256": "d138647b69751427d43b3ff09108ef0684afa400558ee92253febd914727990c",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_hzero_rank.solver.txt",
+          "sha256": "d138647b69751427d43b3ff09108ef0684afa400558ee92253febd914727990c"
+        }
+      ]
+    }
+  ]
+}

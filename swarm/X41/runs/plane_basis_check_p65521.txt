@@ -1,8 +1,7 @@
-Traceback (most recent call last):
-  File "/home/d92/Code/mhd/swarm/X41/plane_basis_check.py", line 110, in <module>
-    if __name__=='__main__':main()
-                            ^^^^^^
-  File "/home/d92/Code/mhd/swarm/X41/plane_basis_check.py", line 30, in main
-    if model=='candidate':assert basis[:58]==parsed['regular'][0].basis[:58]
-                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError
+ALL_55_ADJACENT_PARAMETER_SPAIRS_OK
+REGULAR_INPUT_IN_RETURNED_IDEAL_OK
+CANDIDATE_INPUT_IN_RETURNED_IDEAL_OK
+GUARD_INVERSES_AND_FAULT_REJECTION_OK
+PARAMETER_DIM_0_LENGTH_1612
+PLANE_BASIS_CERTIFICATE_COMPLETE
+PASSED True SECONDS 9.328 PEAK_RSS_KB 34028
