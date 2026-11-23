@@ -1,0 +1,10 @@
+Mon 23 Nov 16:09:18 EST 2026
+CORE10 at (h0,g0,s0) = ('1', '6', '3/5') mod 65521; rows: 19; terms per row: [64, 135, 43, 94, 190, 135, 256, 94, 95, 190, 174, 135, 135, 64, 43, 256, 190, 344, 189]
+weights (2, 4, 1, 3, 2), stage 9 rows 0..4: w-degrees [7, 9, 6, 8, 10]; tops: dim 2  (0.0 s)
+weights (2, 4, 1, 3, 2), rows 0..4 + 5,6,8,9: w-degrees [7, 9, 6, 8, 10, 9, 11, 8, 10]; tops: dim 2  (0.0 s)
+weights (2, 4, 1, 3, 2), all 19 rows: w-degrees [7, 9, 6, 8, 10, 9, 11, 8, 8, 10, 10, 9, 9, 7, 6, 11, 10, 12, 10]; tops: dim 2  (0.1 s)
+weights (2, 4, 1, 3, 2), control, the 19 rows themselves: dim -1  (0.2 s)
+weights (1, 1, 1, 1, 1), stage 9 rows 0..4: w-degrees [6, 8, 5, 7, 9]; tops: dim 4  (0.0 s)
+weights (1, 1, 1, 1, 1), rows 0..4 + 5,6,8,9: w-degrees [6, 8, 5, 7, 9, 8, 10, 7, 9]; tops: dim 4  (0.0 s)
+weights (1, 1, 1, 1, 1), all 19 rows: w-degrees [6, 8, 5, 7, 9, 8, 10, 7, 7, 9, 9, 8, 8, 6, 5, 10, 9, 11, 9]; tops: dim 4  (0.0 s)
+weights (1, 1, 1, 1, 1), control, the 19 rows themselves: dim -1  (0.5 s)

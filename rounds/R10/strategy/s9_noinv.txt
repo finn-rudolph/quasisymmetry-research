@@ -1,0 +1,11 @@
+Mon 23 Nov 16:25:45 EST 2026
+input: swarm/M72/prior/chart72.py --chart N --ratio 1 --stage 9 --p 101 --line 3,5,7,11 --json (sha256 of the .ms ff109a8b...)
+t = 1: rows only: dim 0 vdim 338; on nr2 = 0: dim -1 vdim 0
+t = 2: rows only: dim 0 vdim 338; on nr2 = 0: dim -1 vdim 0
+t = 50: rows only: dim 0 vdim 331; on nr2 = 0: dim -1 vdim 0
+t = 100: rows only: dim 0 vdim 332; on nr2 = 0: dim -1 vdim 0
+t = 20: rows only: dim 0 vdim 334; on nr2 = 0: dim -1 vdim 0
+t = 21: rows only: dim 0 vdim 336; on nr2 = 0: dim -1 vdim 0
+t = 26: rows only: dim 0 vdim 337; on nr2 = 0: dim -1 vdim 0
+t = 33: rows only: dim 0 vdim 337; on nr2 = 0: dim -1 vdim 0
+8 s

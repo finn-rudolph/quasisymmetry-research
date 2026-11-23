@@ -1,0 +1,53 @@
+Mon 23 Nov 16:09:25 EST 2026
+M52 core, stage10, at (h0, g0) = (1, 6) mod 65521: 27 rows in ['a2v', 'a3v', 'a4v', 'a5v', 'a6v', 's1v', 'nr2', 'nr3']; terms [38, 90, 59, 133, 38, 88, 195, 59, 133, 90, 38, 91, 134, 274, 195, 91, 195, 384, 195, 133, 134, 91, 38, 274, 195, 91, 189]
+affine ideal of the rows (0.8 s):
+  dim 5 mult 1
+  size 3
+  gen nr3
+  gen nr2
+  gen s1v
+  I in L: 1
+  L in I: 1
+M52 core, stage10, at (h0, g0) = (5/7, 13/3) mod 65519: 27 rows in ['a2v', 'a3v', 'a4v', 'a5v', 'a6v', 's1v', 'nr2', 'nr3']; terms [38, 91, 59, 133, 38, 88, 195, 59, 133, 91, 38, 91, 134, 274, 195, 91, 195, 384, 195, 133, 134, 91, 38, 274, 195, 91, 190]
+affine ideal of the rows (0.7 s):
+  dim 5 mult 1
+  size 3
+  gen nr3
+  gen nr2
+  gen s1v
+  I in L: 1
+  L in I: 1
+M52 core, stage10, at (h0, g0) = (3, 5) mod 2147483647: 27 rows in ['a2v', 'a3v', 'a4v', 'a5v', 'a6v', 's1v', 'nr2', 'nr3']; terms [38, 91, 59, 133, 38, 88, 195, 59, 133, 91, 38, 91, 134, 274, 195, 91, 195, 384, 195, 133, 134, 91, 38, 274, 195, 91, 190]
+affine ideal of the rows (0.8 s):
+  dim 5 mult 1
+  size 3
+  gen nr3
+  gen nr2
+  gen s1v
+  I in L: 1
+  L in I: 1
+M52 core, stage10, at (h0, g0) = (-7, 3) mod 65521: 27 rows in ['a2v', 'a3v', 'a4v', 'a5v', 'a6v', 's1v', 'nr2', 'nr3']; terms [38, 91, 59, 133, 38, 88, 195, 59, 133, 91, 38, 91, 134, 274, 195, 91, 195, 384, 195, 133, 134, 91, 38, 274, 195, 91, 190]
+affine ideal of the rows (0.8 s):
+  dim 5 mult 1
+  size 3
+  gen nr3
+  gen nr2
+  gen s1v
+  I in L: 1
+  L in I: 1
+M52 core, stage10, at (h0, g0) = (2, 1) mod 65521: 27 rows in ['a2v', 'a3v', 'a4v', 'a5v', 'a6v', 's1v', 'nr2', 'nr3']; terms [38, 91, 59, 133, 38, 88, 195, 59, 133, 91, 38, 91, 134, 274, 195, 91, 195, 384, 194, 133, 134, 91, 38, 274, 195, 91, 190]
+affine ideal of the rows (0.8 s):
+  dim 5 mult 1
+  size 3
+  gen nr3
+  gen nr2
+  gen s1v
+  I in L: 1
+  L in I: 1
+--- control: stage 9
+M52 core, stage9, at (h0, g0) = (1, 6) mod 65521: 12 rows in ['a2v', 'a3v', 'a4v', 'a5v', 's1v', 'nr2', 'nr3']; terms [38, 90, 59, 133, 38, 88, 195, 59, 133, 90, 38, 91]
+affine ideal of the rows (14.9 s):
+  dim 4 mult 1
+  size 406
+  I in L: 1
+  L in I: 0

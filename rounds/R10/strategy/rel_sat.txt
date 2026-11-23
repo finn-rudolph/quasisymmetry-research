@@ -1,0 +1,12 @@
+Mon 23 Nov 16:10:51 EST 2026
+sat(T, L): dim 2 mult 66
+minimal primes of sat(T, L): 7
+prime 1: dim 2 mult 8 gens 14 first gens: a2v-2*s1v ; nr3^2+20497*a4v ; nr2*nr3+22539*a3v
+prime 2: dim 2 mult 8 gens 14 first gens: a2v-2*s1v ; nr3^2-1386*a4v ; nr2*nr3+22507*a3v
+prime 3: dim 2 mult 22 gens 25 first gens: nr2^2-28665*a2v+16380*s1v ; a5v^2+13103*a4v*a6v ; a4v*a5v+32759*a3v*a6v
+prime 4: dim 1 mult 10 gens 19 first gens: a2v+6551*s1v ; nr3^2-624*a4v ; nr2*nr3+2520*a3v
+prime 5: dim 2 mult 8 gens 9 first gens: nr3 ; a2v-5*s1v ; nr2^2+24571*s1v
+prime 6: dim 2 mult 10 gens 12 first gens: nr3 ; nr2^2-12285*s1v ; a2v*s1v-s1v^2+32759*a3v
+prime 7: dim 2 mult 10 gens 12 first gens: nr3 ; nr2^2+9214*a2v-21499*s1v ; a5v^2-a4v*a6v
+
+49.5 s
