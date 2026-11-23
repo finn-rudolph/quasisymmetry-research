@@ -1,0 +1,9 @@
+CONTENT scaled_offset_module10_col0 row_2 factors []
+CONTENT scaled_offset_module10_col0 row_3 factors [(39, 1, [2, 1, 6, 3])]
+CONTENT scaled_offset_module10_col0 row_1 factors [(12, 1, [1, 0, 3, 2]), (39, 1, [2, 1, 6, 3])]
+PRIMITIVE_MINOR scaled_offset_module10_col0 factors [(1553, 1, [9, 4, 19, 12]), (1, 2, [0, 0, 1, 0]), (2, 2, [0, 0, 1, 0])]
+CONTENT scaled_offset_module10_col1 row_2 factors []
+CONTENT scaled_offset_module10_col1 row_3 factors [(24, 1, [2, 1, 5, 2])]
+CONTENT scaled_offset_module10_col1 row_1 factors [(12, 1, [1, 0, 3, 2]), (24, 1, [2, 1, 5, 2]), (85, 1, [3, 1, 8, 4])]
+PRIMITIVE_MINOR scaled_offset_module10_col1 factors [(1553, 1, [9, 4, 19, 12]), (1, 2, [0, 0, 1, 0]), (2, 2, [0, 0, 1, 0])]
+DONE bytes 97497 seconds 1.62 rss 62244

@@ -1,0 +1,39 @@
+LINEAR row_2 terms [39, 24, 17]
+PIVOT row_2_times_0 column 0 terms [39, 24, 17, 0, 0, 0, 0, 0, 0]
+STEP row_0 terms 1160 unit_terms 1 seconds 0.136
+STEP row_1 terms 3045 unit_terms 1 seconds 0.143
+STEP row_3 terms 1429 unit_terms 1 seconds 0.147
+STEP row_8 terms 1648 unit_terms 1 seconds 0.151
+STEP row_9 terms 2193 unit_terms 1 seconds 0.156
+STEP row_11 terms 3424 unit_terms 1 seconds 0.163
+STEP row_13 terms 1160 unit_terms 1 seconds 0.166
+STEP row_16 terms 3045 unit_terms 1 seconds 0.172
+PIVOT row_2_times_1 column 4 terms [0, 39, 0, 24, 17, 0, 0, 0, 0]
+STEP row_1 terms 5441 unit_terms 1 seconds 0.184
+STEP row_2_times_2 terms 524 unit_terms 1 seconds 0.187
+STEP row_9 terms 3978 unit_terms 1 seconds 0.197
+STEP row_11 terms 6036 unit_terms 1 seconds 0.21
+STEP row_16 terms 5441 unit_terms 1 seconds 0.222
+PIVOT row_2_times_2 column 5 terms [0, 183, 147, 125, 0, 69, 0, 0, 0]
+STEP row_1 terms 8585 unit_terms 1 seconds 0.246
+STEP row_11 terms 9419 unit_terms 1 seconds 0.274
+STEP row_16 terms 8585 unit_terms 1 seconds 0.299
+PIVOT row_0 column 2 terms [0, 179, 139, 0, 0, 0, 373, 255, 214]
+STEP row_1 terms 7488 unit_terms 1 seconds 0.347
+STEP row_3 terms 1067 unit_terms 1 seconds 0.354
+STEP row_8 terms 1232 unit_terms 1 seconds 0.362
+STEP row_9 terms 3482 unit_terms 1 seconds 0.379
+STEP row_11 terms 8232 unit_terms 1 seconds 0.433
+STEP row_13 terms 664 unit_terms 1 seconds 0.438
+STEP row_16 terms 7488 unit_terms 1 seconds 0.488
+LINEAR row_3 terms [436, 346, 285]
+LINEAR row_8 terms [502, 399, 331]
+LINEAR row_13 terms [278, 214, 172]
+PIVOT row_9 column 3 terms [0, 496, 0, 407, 0, 0, 1023, 841, 715]
+STEP row_1 terms 5009 unit_terms 2 seconds 0.539
+STEP row_11 terms 5532 unit_terms 2 seconds 0.578
+STEP row_16 terms 5009 unit_terms 2 seconds 0.618
+LINEAR row_1 terms [1940, 1639, 1430]
+LINEAR row_11 terms [2136, 1811, 1585]
+LINEAR row_16 terms [1940, 1639, 1430]
+DONE complete linears 7 pivots 5 bytes 1192931 seconds 2.286 rss_kb 54780

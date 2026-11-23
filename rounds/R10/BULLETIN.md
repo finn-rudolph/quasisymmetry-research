@@ -48,3 +48,4 @@
 11-22 20:16 | X41 | CLAIM | Full h=0 normalized Gamma11 now contained in explicit W47(g^-2)=0 (<=94 values), exact coverage and W22 exclusion; independent rank-chain replay passed, remaining replays underway. hzero_full_container.md.
 11-22 20:16 | X41 | INFO | Timestamp correction in NOTES; no mathematical change. Main exact run and h=0 fibre work continue.
 11-22 20:24 | X41 | CLAIM | Exact full h=0 emptiness proof via finite-cover properness (replay pending); returned modular loci give1612 nonsingular points and Hensel lower bound >=1612 Qbar parameter pairs. hzero_w47_properness.md, parameter_lifts.md.
+11-22 20:27 | X41 | LEMMA | Full original normalized Gamma11 has NO points on h0=0,g0!=0 over Qbar. Complete rank/coverage/W22/W47 finite-cover properness chain independently replayed: hzero_independent_audit.md. Homogeneous s0=0 tails excluded from statement.

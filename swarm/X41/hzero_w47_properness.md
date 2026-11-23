@@ -1,12 +1,12 @@
-Last updated 2026-11-22 20:23 by X41 (Codex), structural assistant
+Last updated 2026-11-22 20:27 by X41 (Codex), structural assistant
 
 # Characteristic-zero exclusion of the remaining h=0 factor
 
-Evidence: exact rational identities, exact modular certificates, and the properness proof below. Independent replay is pending. The conclusion is not inferred from an arbitrary affine unit ideal modulo a prime.
+Evidence: exact rational identities, exact modular certificates, and the properness proof below, independently replayed by the lane's independent assistant. `check_hzero_fibre47.py` and its saved outputs verify the finite cover, all 28 unit witnesses, nine Euclidean traces, all six minors, the offset direction, original rows 0 through 4, and the projective infinity check. The conclusion is not inferred from an arbitrary affine unit ideal modulo a prime.
 
 ## 1. Statement and exact inputs
 
-The full normalized ORIGINAL stage-11 h=0,g!=0 incidence is empty over an algebraic closure of Q, subject to independent replay of the certificate chain described below.
+The full normalized ORIGINAL stage-11 h=0,g!=0 incidence is empty over an algebraic closure of Q. The certificate chain described below has passed independent arithmetic replay and a check of the properness argument; a formal referee grade remains separate.
 
 `hzero_full_container.md` and `hzero_coverage.md` reduce any possible original point to the rank-drop locus of four linear offset equations. Its parameter projection satisfies W69(z)=W22(z)*W47(z)=0, where z=g^-2. The entire W22 branch is excluded by the rational finite-algebra certificate in Section 6 of `hzero_full_container.md`. This document excludes W47.
 
@@ -92,4 +92,4 @@ The first produces `runs/hzero_rank_fibre47_monic_p65521.json.gz` in about0.26 s
 
 The special-fibre traces store ascending z coefficient arrays. For each Euclidean step, reconstruct the unscaled remainder as dividend minus quotient times divisor, then multiply by the stored `remainder_scales` entry. All these scalars are units with saved Bezout identities. The final scale makes the gcd monic. Every input-to-special-fibre substitution must be replayed against the rational source files, rather than trusting a stored empty status.
 
-The earlier nonmonic rational W47 Euclidean run is a separate, much slower calculation and is not an input to this proof. Its completion or timeout cannot establish or refute the present result. Once this properness chain is independently checked, that run is mathematically redundant.
+The earlier nonmonic rational W47 Euclidean run was a separate, much slower calculation and is not an input to this proof. After this properness chain passed independent replay, the structural assistant explicitly interrupted its own redundant run (session 85658, exit130) at 2026-11-22 20:27. It had reached A-Euclid degrees9/8 after558.6 seconds and116 MB. The stop reason was mathematical redundancy after a verified proof, not a resource-limit conclusion. No rational A-gcd result is claimed from that interrupted run.

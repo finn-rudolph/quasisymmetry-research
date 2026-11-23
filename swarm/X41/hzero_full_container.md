@@ -1,8 +1,8 @@
-Last updated 2026-11-22 20:14 by X41 (Codex), structural assistant
+Last updated 2026-11-22 20:27 by X41 (Codex), structural assistant
 
 # A finite parameter container for failure of the h=0 low formulas
 
-Evidence: exact rational polynomial identities and resultants, with the hand proof below. Independent arithmetic replay is pending. This document concerns the full normalized ORIGINAL stage-11 system on h=0,g!=0, rather than only the previously constructed family.
+Evidence: exact rational polynomial identities and resultants, with the hand proof below. The independent assistant has replayed the rank chain, coverage, W22 arithmetic, and W47 properness certificate; the consolidated audit records the checks. This document concerns the full normalized ORIGINAL stage-11 system on h=0,g!=0, rather than only the previously constructed family.
 
 ## 1. Unconditional coordinate changes
 
@@ -131,6 +131,6 @@ Substitute A0,B0 and this direction into the ORIGINAL shifted equations, with th
 
 The other rank-drop branch {P=R=0} projects into W47, which is coprime to W22. The {Q=S=0} branch was excluded in Section 3. It follows that no full original normalized h=0 solution lies over W22(g^(-2))=0.
 
-**Sharper containment.** The full original normalized h=0,g!=0 parameter projection is contained in W47(g^(-2))=0, hence has at most 94 possible nonzero algebraic g values. The degree-47 factor remains to be analyzed; this bound is not an existence assertion.
+**Sharper intermediate containment.** The full original normalized h=0,g!=0 parameter projection is contained in W47(g^(-2))=0, hence has at most 94 possible nonzero algebraic g values. The remaining factor is now excluded by the independently replayed finite-cover and properness argument in `hzero_w47_properness.md`. Consequently the full normalized original stage-11 incidence on h=0,g!=0 is empty over Qbar.
 
 Run `hzero_rank_fibres.py --branch 22` for this certificate. `runs/hzero_rank_fibre22.json.gz` is a manifest: decompress and concatenate its four listed parts, verify the serialized SHA256, and parse JSON. All finite-algebra polynomial coefficients are stored in ascending z degree. The artifact contains the initial polynomials and every quotient in each Euclidean recurrence, final unit normalizations, coefficient Bezout witnesses, the original row labels/weights, and the final delta gcd one. The completed replay took about 10.2 seconds and 60 MB. A first final-save attempt failed only because a FLINT integer required JSON conversion; the successful replay includes the complete arithmetic and saved evidence.

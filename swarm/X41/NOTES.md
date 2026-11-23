@@ -1,6 +1,13 @@
-Last updated 2026-11-22 20:24 by X41 (Codex)
+Last updated 2026-11-22 20:27 by X41 (Codex)
 
 Status: RESUMED by explicit user/orchestrator instruction. Turn1 report archived as result_turn1.md; the active target is all-parameter Sigma10 and Gamma11.
+
+## 2026-11-22 20:27: full normalized h=0 exclusion independently checked
+
+- hzero_independent_audit.md records successful independent Singular replay of the ENTIRE proof chain. Full original normalized Gamma11 intersect{h=0,g!=0} is EMPTY over Qbar. W22:21 coefficient-unit witnesses and nine Euclidean traces. W47:28 unit witnesses, nine scaled traces, all13,102 parsed coefficients p-integral, finite rank1692 base cover, genuine pre-reduction row0 offset degree2 and unit leading coefficient excluding projective infinity. Properness/Nakayama proof checked. Scope excludes homogeneous s0=0 tails, which remain.
+- Structure assistant is instructed to stop its now mathematically redundant rational W47 Euclidean run, retaining its log and recording redundancy (not a resource-limit conclusion), then inspect the other original guard lines. Cluster hzero job30118770 is likewise mathematically redundant for emptiness; orchestrator may retain it as a comparison or cancel it after reviewing the proof.
+- New weighted C-free chart theorem is in scaled_offset_necessity.md: every extra low-normal solution on the original parameter guard lies in K=0, including C=0. Stage10 E constraints still involve C and further polynomial coefficients; no finite projection of the remaining rank strata has yet been proved.
+- Independent replay of both modular RUR/source/Jacobian certificates is next. Main exact Q(h,g) run remains active; no result.md.
 
 ## 2026-11-22 20:24: full h=0 emptiness proof and 1,612 characteristic-zero lifts
 

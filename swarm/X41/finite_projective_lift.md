@@ -1,8 +1,8 @@
-Last updated 2026-11-22 20:17 by X41 (Codex), structural assistant
+Last updated 2026-11-22 20:27 by X41 (Codex), structural assistant
 
 # A properness alternative for finite-algebra modular exclusions
 
-This is a general hand lemma and a proposed application. The application checks below have not yet been performed. It does not interpret an arbitrary affine unit ideal modulo a prime as a characteristic-zero unit ideal.
+This is a general hand lemma and an application template. The h=0 application checks below were subsequently completed and independently replayed; the precise theorem and artifacts are in `hzero_w47_properness.md`. The template does not interpret an arbitrary affine unit ideal modulo a prime as a characteristic-zero unit ideal.
 
 ## Lemma
 

@@ -1,0 +1,68 @@
+{
+  "passed": true,
+  "seconds": 0.4032621219957946,
+  "peak_RSS_KB": 22252,
+  "limit_reason": null,
+  "fatal_log_messages": [],
+  "updated": "2026-11-22 20:25 by X41 (Codex)",
+  "sources": {
+    "swarm/X41/runs/hzero_rank_fibre47_monic_p65521.json.gz": "2774ac3df3d79c67a706e88982be730d9357c7e2a6051763fb0cc58064643935",
+    "swarm/X41/runs/hzero_rank_container.json.gz": "8330d5b311df5397ab06c40700ba3bd4c40778c270af00e8deb418498524ebe2",
+    "swarm/X41/runs/hzero_rank_elim.json.gz": "48d4b84b868d6e91fef84bbc3da384608f9ff0c1d24f5c1bbba79f8408fa155e",
+    "swarm/X41/runs/hzero_rank_refine.json.gz": "690dae3536fdffe19c2aea0cc1709b04b72a08b7dba0570bc221dd4e473fdfca",
+    "swarm/X41/runs/hzero_rank_locus.json.gz": "ab69c1afc528bd5c4c1aaa16de5c2f4bd411ebf9619dee892039e08a9c9f23ff",
+    "swarm/X41/runs/hzero_offsets.json.gz": "b8a4a7a54b75aaab1b9c17f792c17a07481c5c4b820396426f62985c879d04b8",
+    "swarm/X41/runs/hzero_rank_finite_cover.json.gz": "00ea1b42f937fa31e509c7fd5057113018260a35c81b207bcd866d53bbaaa6a7"
+  },
+  "unit_witnesses": 28,
+  "euclidean_traces": 9,
+  "original_row_indices": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "source_denominator_checks": 13102,
+  "prime": 65521,
+  "finite_cover_rank": 1692,
+  "scope": "Exact special-fibre and finite-cover unit replay at p=65521. With the audited properness proof this excludes the full original-offset W47 branch over Qbar; source identities originate in the independently replayed original37-row offset/rank certificate.",
+  "artifacts": [
+    {
+      "name": "check_hzero_fibre47.arithinput000.sing",
+      "bytes": 173617,
+      "sha256": "8b5beffabaf14540bc4c78123377c37673de02d7f1716896bd120843dbe57766",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_hzero_fibre47.arithinput000.sing",
+          "sha256": "8b5beffabaf14540bc4c78123377c37673de02d7f1716896bd120843dbe57766"
+        }
+      ]
+    },
+    {
+      "name": "check_hzero_fibre47.sing",
+      "bytes": 215624,
+      "sha256": "f6c8bf57bb96ae04d668abd12389bfe0fa1bdaf55e354087c5db5c3220e75769",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_hzero_fibre47.sing",
+          "sha256": "f6c8bf57bb96ae04d668abd12389bfe0fa1bdaf55e354087c5db5c3220e75769"
+        }
+      ]
+    },
+    {
+      "name": "check_hzero_fibre47.solver.txt",
+      "bytes": 257,
+      "sha256": "9911f3157294bd8145e6afc2a81967c6ff993ef39c29c3c1c1d29aa398bd94fb",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_hzero_fibre47.solver.txt",
+          "sha256": "9911f3157294bd8145e6afc2a81967c6ff993ef39c29c3c1c1d29aa398bd94fb"
+        }
+      ]
+    }
+  ]
+}
