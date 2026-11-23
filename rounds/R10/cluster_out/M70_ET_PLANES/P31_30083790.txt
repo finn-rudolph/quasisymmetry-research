@@ -1,0 +1,26 @@
+cluster_out.py copy of job 30083790 (request M70/ET_PLANES), 11-23 13:04 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30083790|M70-ETP-P31|mit_preemptable|CANCELLED by the user|0:0|03:27:39|2-00:00:00|2026-11-23T09:35:58|2026-11-23T13:03:37|5|node2435|32|380G||~/orcd/scratch/orch/mhd|~
+30083790.batch|batch||CANCELLED|0:15|03:27:46||2026-11-23T09:35:58|2026-11-23T13:03:44||node2435|32||86978480K||
+30083790.extern|extern||COMPLETED|0:0|03:27:46||2026-11-23T09:35:58|2026-11-23T13:03:44||node2435|32||||
+
+== Slurm log job.txt (1477 bytes, found via sacct StdOut); path ~
+host node2435 job 30083790 start 2026-11-23T09:35:59-05:00: qslib/cluster/gen_solve.sh -g 'bash swarm/M70/cluster/gen_targets.sh ~ P31' -t 160000 -j 32 -m 2000 -G solve -o ~ -- ~
+gen_solve: host node2435 job 30083790 start 2026-11-23T09:35:59-05:00 msolve 0.11.0
+gen_solve: 1 target(s), timeout 160000s each, threads 32, mode solve, pairs 2000, elim 0
+gen_solve: Slurm time limit / left: 2-00:00:00 / 1-23:59:59
+gen_solve: generator: bash swarm/M70/cluster/gen_targets.sh ~ P31
+plane variant ker, P0 [1, 0, 0], dirs [[0, 1, 0], [0, 0, 1]]: 12 equations in 12 unknowns ['z', 'w0', 'w1', 'w2', 'w3', 'e4_4', 'e4_2', 'e3_2', 'e3_1', 'e3_3', 'u', 't']; terms [5536, 1473, 2862, 899, 432, 5717, 2611, 565, 19685, 10419, 6468, 2]; degrees [19, 13, 16, 12, 10, 17, 14, 10, 21, 19, 18, 3]; guards: 2 factors (1.7s)
+wrote ~ (variables in this order: ['z', 'w0', 'w1', 'w2', 'w3', 'e4_4', 'e4_2', 'e3_2', 'e3_1', 'e3_3', 'u', 't'])
+5ec5e1a60443f451e23f867bc880f7c31128c9b35c647c8036699a5d7bb06e62  ~
+gen_solve: generator rc=0 seconds=3
+[2026-11-23T13:03:37.092] error: *** JOB 30083790 ON node2435 CANCELLED AT 2026-11-23T13:03:37 DUE to SIGNAL Terminated ***
+
+== answer head (first 1200 bytes) of P31.ms.answer (0 bytes); path ~
+
+
+== msolve log tail (last 60 lines) of P31.ms.log (0 bytes); path ~
+
+
