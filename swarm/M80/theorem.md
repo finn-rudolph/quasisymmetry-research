@@ -1,4 +1,4 @@
-Last updated 2026-11-23 11:35 by M80 (Claude Opus 5.5)
+Last updated 2026-11-23 11:46 by M80 (Claude Opus 5.5)
 
 # M80: every point of the finite set F of M76's Theorem B passes (exact, computer-assisted)
 
@@ -107,6 +107,9 @@ three targets: True". About 4 minutes per target.
 - Second prime l = 2^62 - 57: the whole of Sec. 2 again (`runs/certify_4611686018427387847.txt`, verdict True), the
   same obstructions and the same five low-rank points (42, 40, 42 incidences).
 - rho = 96 again with another pivot order (`rho.py 2 1`, `runs/rho_K2.txt`).
+- `autocert.py`: Steps 1-4 with the obstruction points found by the program (general toric charts
+  u = r^a z^b, T = r^d1 z^d2 with a w1 + b w2 = 1, recursive local tests, no fixed list): the same points, the same
+  verdict for U1, U2, U3 (`runs/autocert_m76_2305843009213693951.txt`).
 - `test_rank.py`: rank_at (regular representation) equals plain Gaussian elimination over E at random points of
   degrees [E : F_l] = 1, 2, 2, 6, and nmod_mat ranks at the low-rank points (`runs/test_rank.txt`).
 - `tropcheck.py`: Newton polygon edges, normals and edge polynomials recomputed with qhull (scipy) for all 254

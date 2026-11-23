@@ -1,0 +1,43 @@
+U1 mod 2305843009213693951: CERTIFIED; floc: U1 mod 2305843009213693951: 44 point orbits of F' (mod l), rank below rho at 15; low-rank points [('-8', '40'), ('0', '-1'), ('0', '16'), ('0', '24'), ('2', '0')]; 161s
+   global w = (-1, -2) common root t = 1/2 -> toric chart
+     inf[(-1, -2),1/2]: no common local ray with a common edge root -> holds
+   global w = (-1, -2) common root t = 3/8 -> toric chart
+     inf[(-1, -2),3/8]: no common local ray with a common edge root -> holds
+   global w = (0, -1) common root t = 2 -> toric chart
+     inf[(0, -1),2]: no common local ray with a common edge root -> holds
+     pt(-8,40): no common local ray with a common edge root -> holds
+     pt(0,-1): w = (1, 1) common root t = -501/160 -> toric chart
+       pt(0,-1)/[(1, 1),-501/160]: no common local ray with a common edge root -> holds
+     pt(0,16): no common local ray with a common edge root -> holds
+     pt(0,24): no common local ray with a common edge root -> holds
+     pt(2,0): no common local ray with a common edge root -> holds
+U2 mod 2305843009213693951: CERTIFIED; floc: U2 mod 2305843009213693951: 42 point orbits of F' (mod l), rank below rho at 13; low-rank points [('-8', '40'), ('0', '-1'), ('0', '16'), ('0', '24'), ('2', '0')]; 155s
+   global w = (-1, -2) common root t = 1/2 -> toric chart
+     inf[(-1, -2),1/2]: no common local ray with a common edge root -> holds
+   global w = (-1, -2) common root t = 3/8 -> toric chart
+     inf[(-1, -2),3/8]: no common local ray with a common edge root -> holds
+   global w = (0, -1) common root t = 2 -> toric chart
+     inf[(0, -1),2]: no common local ray with a common edge root -> holds
+     pt(-8,40): no common local ray with a common edge root -> holds
+     pt(0,-1): w = (1, 1) common root t = -501/160 -> toric chart
+       pt(0,-1)/[(1, 1),-501/160]: no common local ray with a common edge root -> holds
+     pt(0,16): no common local ray with a common edge root -> holds
+     pt(0,24): no common local ray with a common edge root -> holds
+     pt(2,0): no common local ray with a common edge root -> holds
+U3 mod 2305843009213693951: CERTIFIED; floc: U3 mod 2305843009213693951: 44 point orbits of F' (mod l), rank below rho at 15; low-rank points [('-8', '40'), ('0', '-1'), ('0', '16'), ('0', '24'), ('2', '0')]; 160s
+   global w = (-1, -2) common root t = 1/2 -> toric chart
+     inf[(-1, -2),1/2]: no common local ray with a common edge root -> holds
+   global w = (-1, -2) common root t = 3/8 -> toric chart
+     inf[(-1, -2),3/8]: no common local ray with a common edge root -> holds
+   global w = (0, -1) common root t = 6/5 -> toric chart
+     inf[(0, -1),6/5]: no common local ray with a common edge root -> holds
+   global w = (0, -1) common root t = 2 -> toric chart
+     inf[(0, -1),2]: no common local ray with a common edge root -> holds
+     pt(-8,40): no common local ray with a common edge root -> holds
+     pt(0,-1): w = (1, 1) common root t = -501/160 -> toric chart
+       pt(0,-1)/[(1, 1),-501/160]: no common local ray with a common edge root -> holds
+     pt(0,16): no common local ray with a common edge root -> holds
+     pt(0,24): no common local ray with a common edge root -> holds
+     pt(2,0): no common local ray with a common edge root -> holds
+autocert: certificate complete for U1,U2,U3: True
+[sw] 10 min since your last sync: update swarm/M80/NOTES.md, then run  swarm/sw sync M80 <TAG> "..."

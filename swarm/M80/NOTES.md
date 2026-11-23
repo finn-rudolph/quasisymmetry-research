@@ -1,8 +1,8 @@
-Last updated 2026-11-23 11:35 by M80 (Claude Opus 5.5)
+Last updated 2026-11-23 11:46 by M80 (Claude Opus 5.5)
 
 # M80 notes
 
-Status (11:41): DONE, result.md written. Theorem C (`theorem.md`): every point of M76's F off the decided curves has
+Status (11:47): result.md written; cross-check with the referee's orders running. Theorem C (`theorem.md`): every point of M76's F off the decided curves has
 rank A_2 = 96 = generic rank, so every chart point passes; 5dcb6653 follows with eae5508f. Certified at
 l = 2^61 - 1 and 2^62 - 57 for U1, U2, U3 (`runs/certify_<l>.txt`, verdicts `runs/check_certify_<l>.txt`: True).
 Not refereed.
@@ -41,6 +41,15 @@ minutes; ~1000 big pairs). Instead (all exact statements; the computations mod a
   branches at infinity). Replaced by the tropical test.
 - Exact resultants of big factor pairs (the map): too slow (see above).
 
+- autocert.py (automatic obstruction finding, general toric charts, recursive local tests): same verdict for
+  U1-U3 at 2^61 - 1 (`runs/autocert_m76_2305843009213693951.txt`).
+
+## Running (11:47)
+
+- The referee's independent chart elimination (`swarm/M76/review/indep_chart.py 2 0,10,11 --json
+  scratch/indep_chart_s0-10-11.json`, another pivot rule, own code), then `conv_indep.py` and `autocert.py` on its
+  three orders: a second F (another elimination engine) through the same certification.
+
 ## Next
 
-Referee; independent second engine; reuse (result.md Sec. 4). Nothing running.
+Referee; independent second engine; reuse (result.md Sec. 4).
