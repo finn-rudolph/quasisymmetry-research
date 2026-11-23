@@ -1,4 +1,4 @@
-Last updated 2026-11-22 09:21 by the graph and rules cleanup agent of round 9's close (Claude Opus 5.5)
+Last updated 2026-11-23 01:12 by the orchestrator (Claude Opus 5.5)
 
 # Rules for referees and prior-art checkers
 
@@ -42,6 +42,15 @@ An exploration lane (no required result) is refereed the same way for what it cl
 are new. Later results about the lane's statements (for example cluster outcomes) are checked by a cluster-result
 check (below) before they change the knowledge graph.
 
+## Checkpoint review (a lane stopped at its time budget)
+
+Input: the lane's `result.md` (interim, with "Next steps"), `NOTES.md`, `MISSION.md`, the files its main claim rests
+on. About 30 minutes. Check the foundation the lane's further work would rest on: its definitions and the reduction
+from the project's equations or engines to its own system, and the central step of its main claim (rerun its key
+check). Write `swarm/<ID>/CHECKPOINT_<n>.md`: what was checked and how; a verdict per item (sound / doubtful / wrong,
+with the reason); whether the proposed next steps rest on anything doubtful; a recommendation (continue the session,
+a fresh lane, or end). No graph or knowledge changes: those come with the referee when the lane ends.
+
 ## Cluster-result check (after a lane's review)
 
 Input: the job's logs and answers (on the cluster or copied into `rounds/<current>/cluster_out/`), its row in
@@ -71,7 +80,7 @@ Input: the question agreed by the orchestrator and the user (`rules/ORCH.md`, "A
   question, and why.
 `swarm/<ID>/MISSION.md`, the brief, built on what the search and the test found: the question, what is known (with
 pointers), what is wanted, what we learn if it works and if it fails, the kind of lane, required reading, standards,
-cores, model, limits. Be critical of the question itself: if the search shows it is answered, walled or mis-posed, say
-so instead of writing a brief around it.
+cores, model, time budget, limits. Be critical of the question itself: if the search shows it is answered, walled or
+mis-posed, say so instead of writing a brief around it.
 Judge by substance, not by wording: two briefs with different words can be the same attempt, and the same words can
 hide a real difference (another stage, another stratum, another formulation).

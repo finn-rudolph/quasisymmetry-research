@@ -1,4 +1,4 @@
-Last updated 2026-11-22 16:22 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-23 01:13 by the orchestrator (Claude Opus 5.5)
 
 # Knowledge base: index (read by every agent at start)
 
@@ -243,8 +243,10 @@ superseded them, the commit that still holds the text); every index line states 
 - K68 [brief] Round 8: all 18 prior-art checks changed their brief, 5 briefs repeated earlier attempts; round 9: none
   repeated, 4 of 9 carried a wrong premise: let a check measure the first test, read `attempts.md` before drafting,
   and source every premise a brief states as fact.
-- K74 [lane] Codex (Astra) lanes ended their first turn early, reading a local timeout or memory cap as "no answer":
-  the rules now forbid it; resume such a lane with a focused message.
+- K74 [lane] Lane length (Codex lanes, rounds 9-10): early stops misread local limits as results, and a push to run
+  long made X41 run 7.5 h past its answered question: a time budget per lane with a checkpoint where the orchestrator
+  decides whether the session continues; a lane stops when its question is answered; local-limit stops are
+  unfinished runs.
 - K69 [git] Evidence that git ignores is not in the record, nor are the inputs and helpers of a cited run (pitfalls
   above).
 

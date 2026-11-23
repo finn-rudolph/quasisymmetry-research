@@ -1,4 +1,4 @@
-Last updated 2026-11-22 16:22 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-23 01:13 by the orchestrator (Claude Opus 5.5)
 
 # Knowledge base: process (briefs, referees, evidence, git)
 
@@ -128,15 +128,22 @@ are in `rules/`; an entry here is the evidence behind a rule or a lesson no rule
 - Evidence: job logs. Source: `rounds/R1-R7/JOBS.md` (X32, X34, X36, AXP2b, UP rows); M26 `result.md` A5;
   `rounds/R8/JOBS.md` (M39/gen_solve-test, M27/AXm2h rows); added 2026-11-18 (extraction from rounds 1-7)
 
-### K74. Codex (Astra) lanes end early: a local limit was read as a result
-- Lesson: X38, X39, X40 and X41 each ended their first turn with `result.md` while their main question was open; X41
-  (22 Nov) killed its exact runs after 60-480 s and reported "no answer" at a fixed parameter pair. Resumed with a
-  focused message, X38 and X39 produced their main results. Rule since 22 Nov (`rules/LANE.md` item 4; the Codex
-  launcher's first and continue messages): a run stopped by a local limit is not a result; rerun longer, with more
-  memory, or ask for the cluster; never end the lane because of it.
-- Scope: Codex lanes on gpt-6-astra, rounds 9-10; Claude lanes did not show it.
+### K74. Lane length: a time budget with checkpoints, not a push to run long
+- Lesson: Codex (Astra) lanes X38-X41 first ended their turns after 24-48 min with their main question open, and X41's
+  first turn reported runs it had killed after 60-480 s as "no answer". Told then to push on and never stop, X41's
+  resumed turn ran 7.5 h unbroken (about half of the user's weekly ChatGPT allowance): it answered its question after
+  about 6.5 h and went on into counts and certificates, all unrefereed and resting on its own early reduction. Its
+  progress was cumulative (a lane restarted every 40 min would have re-read and re-decided much), so depth pays, but
+  the decision to continue belongs to checkpoints, not to the lane. The rules now: a time budget per lane (about 150
+  min for Codex) ending at a checkpoint (interim `result.md` with Next steps; a short review of the foundation; the
+  orchestrator decides whether the same session continues, a fresh lane takes over, or the lane ends); a lane stops when its
+  question is answered; a local-limit stop is reported as unfinished, not as a result; computation phases go to Opus
+  lanes (`rules/LANE.md` items 4, 7; `rules/ORCH.md`, "A lane's life"; the Codex launcher).
+- Scope: Codex lanes on gpt-6-astra at effort ultra, rounds 9-10 (the cost falls on the user's ChatGPT plan); Claude
+  lanes did not show the early stop.
 - Evidence: record. Source: `rounds/R9/LANES.md` (X38-X40 rows), `swarm/X41/result_turn1.md` (timeouts table),
-  `swarm/.state/codex_X4*.log`; added 2026-11-22 by the orchestrator (the user's instruction)
+  `swarm/.state/codex_X4*.log`, `rounds/R10/BULLETIN.md` (X41's lines 11-22 16:21 to 11-23 01:07), the user's report of
+  the cost; added 2026-11-22, rewritten 2026-11-23 by the orchestrator (the user's instruction)
 
 ### K69. Evidence that git ignores is not in the record
 - Lesson: `*.out` and `*.log` are git-ignored (a LaTeX rule; `swarm/` also ignores `*.pkl`), and `git add` of a

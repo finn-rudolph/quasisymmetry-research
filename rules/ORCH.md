@@ -1,4 +1,4 @@
-Last updated 2026-11-22 15:35 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-23 01:12 by the orchestrator (Claude Opus 5.5)
 
 # Rules for the orchestrator
 
@@ -34,7 +34,8 @@ Also binding: `rules/COMMON.md`; cluster work: `rules/CLUSTER.md`. Working state
 ## A lane's life
 
 1. Question: the orchestrator and the user agree what the lane should find out, in a few lines: what we want to learn,
-   the kind of lane, the model, limits (time, cluster). IDs: next free `M<n>` (Claude) or `X<n>` (Codex). Two kinds of
+   the kind of lane, the model, limits (a time budget: by default about 150 min of wall time for a Codex lane, the
+   same order for a Claude lane; cluster). IDs: next free `M<n>` (Claude) or `X<n>` (Codex). Two kinds of
    lane (the user chooses): a target lane has a named deliverable and a stop criterion (K34); an
    exploration lane explores ideas or a question with no required result, and its `result.md` records what it tried,
    what it observed and what it suggests, with the evidence words of `rules/COMMON.md` for any claim. Neither kind is
@@ -48,14 +49,23 @@ Also binding: `rules/COMMON.md`; cluster work: `rules/CLUSTER.md`. Working state
    `PRIOR_ART.md`); before they enter the knowledge graph or the knowledge base, a short referee (Opus xhigh; several
    checks may be batched) checks them.
 3. On the user's go: write the core block into `swarm/.state/<ID>.cores`, add a row to `rounds/<current>/LANES.md`,
-   commit, launch (Claude: Agent tool, prompt "You are lane <ID> ... read rules/LANE.md"; Codex:
-   `swarm/ORCH/codex_lane.sh <ID> <cores>`).
-4. While it runs: act on its `ASK` lines (`rules/CLUSTER.md`), keep `LANES.md` current.
-5. When it ends: launch a referee (`rules/REFEREE.md`). It writes `swarm/<ID>/REVIEW.md` and makes its changes itself:
-   the facts in `knowledge/graph/` (`swarm/sw facts check` must pass), the knowledge entries with their index lines and
-   the attempts ledger, the round's `IDEAS.md`. The orchestrator reviews the diff (`git diff knowledge/
-   rounds/<current>/IDEAS.md`), sends the referee back for anything it objects to, updates `LANES.md`, commits, pushes
-   and tells the user.
+   commit, launch (Claude: Agent tool, prompt "You are lane <ID> ... read rules/LANE.md", with the budget's end time;
+   Codex: `CODEX_BUDGET_MIN=<min> swarm/ORCH/codex_lane.sh <ID> <cores>`: one turn, a checkpoint request on the
+   bulletin at the budget, a short final turn if the lane stopped without `result.md`).
+4. While it runs: act on its `ASK` lines (`rules/CLUSTER.md`), keep `LANES.md` current. For a Claude lane, post the
+   checkpoint request (`<ID>: checkpoint: ...`, as the Codex launcher words it) when its budget is reached.
+5. When it ends at a checkpoint with "Next steps" worth taking (its question open, not dead): a checkpoint review
+   (`rules/REFEREE.md`, about 30 min) checks the foundation the further work would rest on; the orchestrator decides
+   (and asks the user when unsure): continue the same session (its context kept: rename `result.md` to
+   `result_cp<n>.md`, resume with a focused message and a new budget, `CODEX_THREAD=<id> CODEX_RESUME_MSG=<file>
+   codex_lane.sh`, or SendMessage to a Claude lane's agent), a fresh lane built on the review, or the end. When the
+   question is answered and what is left is computation (counts, certificates, reconstructions, pipelines), the
+   follow-up is an Opus lane (`rules/COMMON.md`, Setup), not the same Codex session.
+   When it ends otherwise, or the user ends it: launch a referee (`rules/REFEREE.md`). It writes
+   `swarm/<ID>/REVIEW.md` and makes its changes itself: the facts in `knowledge/graph/` (`swarm/sw facts check` must
+   pass), the knowledge entries with their index lines and the attempts ledger, the round's `IDEAS.md`. The
+   orchestrator reviews the diff (`git diff knowledge/ rounds/<current>/IDEAS.md`), sends the referee back for anything
+   it objects to, updates `LANES.md`, commits, pushes and tells the user.
 6. Cluster results that arrive after the review: before a result changes the knowledge graph, a
    fresh agent (Opus xhigh, about 20 minutes; several results may be batched) reads the logs, checks the input's hash
    against the generator and the reading of the answer, writes the dated addendum in the lane's `REVIEW.md` and makes

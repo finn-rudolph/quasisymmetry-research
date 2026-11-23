@@ -1,4 +1,4 @@
-Last updated 2026-11-22 16:21 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-23 01:11 by the orchestrator (Claude Opus 5.5)
 
 # Rules for lanes
 
@@ -28,23 +28,27 @@ If `swarm/<ID>/NOTES.md` exists, continue from it; do not redo it.
 4. **Running code.** `swarm/sw run <ID> script.py [args]` (project Python, your cores, 3 GB, 15 min;
    `SW_TIMEOUT=<s>` for longer runs in the background, `SW_MEM_GB=<n>` up to 6 for one run at a time). One heavy
    process at a time. Save output as `.txt` or `.json`, nothing larger than 2 MB. A run stopped by a local limit
-   (timeout, memory) is not a result: rerun it longer (`SW_TIMEOUT` up to 10800) or with `SW_MEM_GB` up to 6, and if
-   it needs more, write a cluster request (below) and work on while it runs. Never end the lane, post `DEAD` or report
-   "no answer" because runs hit local limits; the lane's main computation deserves hours, not minutes.
+   (timeout, memory) is an unfinished run, not a result: report it as unfinished, with what it would need (a longer
+   `SW_TIMEOUT` up to 10800, `SW_MEM_GB` up to 6, or a cluster request), never as "no answer" or `DEAD`.
 5. **Economy.** Read references by line range, never whole long files; keep script output short; do not print large
    arrays or long expressions.
 6. **Pivot.** When an approach fails, post `DEAD` with the reason and its exact scope (what was shown to fail, under
    which conditions; what might still work), then move to the most promising untried variant. Do not repeat another
    lane's work without a new angle; check `knowledge/attempts.md` and `knowledge/INDEX.md` first.
-7. **End.** Stop when (a) you have a verified `FOUND` or a complete proof, (b) your context is nearly used up, or
-   (c) every variant is dead. Before stopping write `swarm/<ID>/result.md` (results with evidence levels and files,
-   what failed and why, open ends, pending cluster requests), sync, and return a short final message.
+7. **End.** Stop when (a) you have a verified `FOUND` or a complete proof, or your brief's question is answered
+   (do not move on to new questions: list them under Next steps), (b) your context is nearly used up, (c) every
+   variant is dead, or (d) your time budget (in your brief) is reached or the orchestrator posts a checkpoint request
+   for you on the bulletin: then finish the current step, start no new long runs, and stop. Before stopping write
+   `swarm/<ID>/result.md` (results with evidence levels and files, what failed and why, unfinished runs, pending
+   cluster requests, and a section "Next steps": what you would do next, how long it would take, with which
+   resources), sync, and return a short final message. The orchestrator decides whether the same session
+   continues, a fresh lane takes over, or the lane ends.
    An exploration lane (its brief says so) has no required result: it stops when its ideas are explored or (b)
    applies, and its `result.md` records what it tried, what it observed and what it suggests. For the suggestions, 
    you should think about the next promising routes to explore and other possible uses of any tools you developed.
    Every lane's `result.md` has a short section "What this says about the structure" (graded, usually heuristic) and 
    lists the new ideas and the observations it could not explain; the orchestrator carries them into the round's
-   `IDEAS.md`. A lane that has stopped is not restarted.
+   `IDEAS.md`. A lane that has stopped is resumed only by the orchestrator, after a checkpoint.
 
 ## Cluster requests
 

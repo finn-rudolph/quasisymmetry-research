@@ -1,4 +1,4 @@
-Last updated 2026-11-23 01:12 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-23 01:14 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -35,10 +35,11 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
   check. Copy outputs with `ssh engaging 'cd .../swarm/X41/runs && tar cf - <files>' | tar xf - -C
   rounds/R10/cluster_out/X41_<request>/` (scp does not expand braces), scan for user names, commit. T_actual_plane
   65521 ran out of memory at 64 GB (not resubmitted; the referee or follow-up decides).
-- **Lane policy (pending the user's go, 11-23 ~01:00):** revert 236ec58 and 5523f11 (push-longer rules); keep one
-  sentence (a local-limit stop is reported as unfinished, not as a result); a time budget per lane (2-3 h for Codex)
-  with a checkpoint (interim result.md + short referee pass on the foundation; the user decides continue in the same
-  session / fresh lane / stop); pipeline phases to Opus lanes; launcher default 1 turn; rewrite K74.
+- **Lane policy (the user, 11-23):** time budget per lane (Codex default 150 min via `CODEX_BUDGET_MIN`; Claude lanes:
+  post the checkpoint request myself), checkpoint review, then I decide continue / fresh lane / end (ask the user when
+  unsure); `rules/ORCH.md` "A lane's life", `rules/LANE.md` items 4, 7, K74.
+- **M74** (prior-art check of I42, 11-23): answered negatively, no lane (`swarm/M74/PRIOR_ART.md`; CLAIM mod p). Its
+  findings and the panel filter's Hensel checks need the short referee for checks without a lane (batch them).
 - **Idea panel on (i)** (`rounds/R10/panel/`): dossier (64f252e); answers of Astra (073a490: certified real atlas of
   E_T with obstruction zeros; elliptic Positivstellensatz) and Opus (9a8dc75: one plane section of E_T, lifted along h
   by Newton, decides every plane mod p; certified real arcs of E_T; (R) one stage up as an identity). **Fable**: answer PARTIAL,
@@ -62,7 +63,7 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
   no second-plane campaign; I25(c) closed; I41 dropped; rule edits (26fa508); the patience rule for lanes (5523f11;
   K74); Q2 kept as stated.
 - Housekeeping noted: `rounds/R10/IDEAS.md` I3 says "being tried by X41"; K67 could name X38's h-degree wall (optional).
-- Next free IDs: M75, X42 (M74: prior-art check of I42) (`swarm/ORCH/codex_lane.sh` accepts X1..X50).
+- Next free IDs: M75, X42 (`swarm/ORCH/codex_lane.sh` accepts X1..X50).
 - Cancelling or otherwise destroying cluster jobs: only on the user's explicit go.
 
 ## Large files outside git
