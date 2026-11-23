@@ -1,4 +1,4 @@
-Last updated 2026-11-23 03:47 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-23 04:58 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -37,10 +37,13 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
 - **For the user (morning):** X41 committed 615 MB in 3280 files (30% of the tracked bytes; K76): shrinking needs a
   history rewrite (the user's decision); rule proposals from K76 (artifact budget, full local run before a cluster
   request, lane audits called internal) for LANE.md: the user's go.
-- **M75** stopped at its checkpoint 03:46 (`swarm/M75/result.md`, `theorem.md`). Decision (orchestrator): end, no
-  continuation (what is left is computation: 11 surfaces of degree 23-38, the five lines exact; and a new structural
-  question, I48). Referee (Opus xhigh, cores 12-15) started 03:47; asked to give cluster commands for the 11 surfaces
-  in REVIEW's Open ends and to say what a fresh lane on I48 would ask.
+- **M75** ended at its checkpoint 03:46; refereed (`swarm/M75/REVIEW.md`, committed): Prop. 2 ACCEPTED (f835a25f),
+  stage 9 alone fails (a2ecf21b, CLAIM); K77, K78; IDEAS I49-I52. M75/LEAVES submitted 04:58 (20 jobs, `JOBS.md`;
+  watcher ignores ' m75leaf_', a separate monitor waits for leaves 19-28). When in: OUT rows (check input hashes
+  against `swarm/M75/review/leaf_gen_hashes.txt`), then a cluster-result check (adds a CLAIM entry to 5dcb6653 if
+  all UNIT). Referee's next lanes (not launched; ask the user): an Opus lane "finish the v_s0 = 0 half exactly" (the
+  five lines I50, the curve d = 0 I49); I48 as an Opus pipeline lane; I52 (Fable/Astra), low priority. All concern
+  the edge s0 = 0 only.
 - **Lane policy (the user, 11-23):** time budget per lane (Codex default 150 min via `CODEX_BUDGET_MIN`; Claude lanes:
   post the checkpoint request myself), checkpoint review, then I decide continue / fresh lane / end (ask the user when
   unsure); `rules/ORCH.md` "A lane's life", `rules/LANE.md` items 4, 7, K74.
