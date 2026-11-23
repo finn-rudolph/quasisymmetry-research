@@ -1,0 +1,39 @@
+k = 1, b1 = 0.6, b2 = 0: |Laplacian| at (0.3,0.2,0.1) = 0.0e+00; axis radii found: ['0.339398', '1.751021']
+  u.B at x0 = 1.000000000000 (should be 1)
+  rho0 = 0.339398: kappa(field) = 0.3043404360, kappa(helix) = 0.3043404360
+  (h, g, s) = (+0.43357001, +6.75993288, -2.22e-16), Q_nb = 1.1e-300, Hess psi symmetric: 8.3e-317
+  torsion: dictionary g/2 - h = +2.9463964288 ; helix tau/kappa = +2.9463964288
+  mu^2 = g v/4 = +8.4932689624 ; tau^2 - h^2 = +8.4932689624 ; A^2 = g/v = 1.345086
+  orbit closes: |end - start| = 1.4e-14; det P = 1.0000000000
+  tr P / 2 = +0.9217928379 ; predicted cos(mu kappa L) (cosh if mu^2 < 0) = +0.9217928379
+  u.B at x0 = 1.000000000000 (should be 1)
+  rho0 = 1.751021: kappa(field) = 0.4306416769, kappa(helix) = 0.4306416769
+  (h, g, s) = (+3.33977044, +7.82173184, -4.44e-16), Q_nb = 1.9e-299, Hess psi symmetric: 1.1e-16
+  torsion: dictionary g/2 - h = +0.5710954803 ; helix tau/kappa = +0.5710954803
+  mu^2 = g v/4 = -10.8279165316 ; tau^2 - h^2 = -10.8279165316 ; A^2 = g/v = -1.412541
+  orbit closes: |end - start| = 2.9e-07; det P = 0.7925121257
+  tr P / 2 = +31347198.8032121845 ; predicted cos(mu kappa L) (cosh if mu^2 < 0) = +31347227.4922179058
+k = 1, b1 = 0.6, b2 = 0.15: |Laplacian| at (0.3,0.2,0.1) = 0.0e+00; axis radii found: ['0.386173', '1.181219']
+  u.B at x0 = 1.000000000000 (should be 1)
+  rho0 = 0.386173: kappa(field) = 0.3360570623, kappa(helix) = 0.3360570623
+  (h, g, s) = (+0.78235624, +6.74373642, +0.00e+00), Q_nb = 2.2e-300, Hess psi symmetric: 5.6e-17
+  torsion: dictionary g/2 - h = +2.5895119685 ; helix tau/kappa = +2.5895119685
+  mu^2 = g v/4 = +6.0934909496 ; tau^2 - h^2 = +6.0934909496 ; A^2 = g/v = 1.865843
+  orbit closes: |end - start| = 3.7e-14; det P = 1.0000000000
+  tr P / 2 = +0.7675566854 ; predicted cos(mu kappa L) (cosh if mu^2 < 0) = +0.7675566854
+  u.B at x0 = 1.000000000000 (should be 1)
+  rho0 = 1.181219: kappa(field) = 0.4931447487, kappa(helix) = 0.4931447487
+  (h, g, s) = (+2.70485551, +7.10287653, -4.44e-16), Q_nb = 1.8e-299, Hess psi symmetric: 2.5e-316
+  torsion: dictionary g/2 - h = +0.8465827518 ; helix tau/kappa = +0.8465827518
+  mu^2 = g v/4 = -6.5995409925 ; tau^2 - h^2 = -6.5995409925 ; A^2 = g/v = -1.911150
+  orbit closes: |end - start| = 9.5e-09; det P = 0.9999970370
+  tr P / 2 = +111998.8163066379 ; predicted cos(mu kappa L) (cosh if mu^2 < 0) = +111998.8203346155
+k = 1, b1 = 0.6, b2 = -0.3: |Laplacian| at (0.3,0.2,0.1) = 1.1e-16; axis radii found: ['0.280211']
+  u.B at x0 = 1.000000000000 (should be 1)
+  rho0 = 0.280211: kappa(field) = 0.2598114347, kappa(helix) = 0.2598114347
+  (h, g, s) = (-0.30434699, +6.52877377, +1.11e-16), Q_nb = 1.6e-300, Hess psi symmetric: 5.6e-17
+  torsion: dictionary g/2 - h = +3.5687338738 ; helix tau/kappa = +3.5687338738
+  mu^2 = g v/4 = +12.6432343714 ; tau^2 - h^2 = +12.6432343714 ; A^2 = g/v = 0.842840
+  orbit closes: |end - start| = 5.6e-15; det P = 1.0000000000
+  tr P / 2 = +0.9676437474 ; predicted cos(mu kappa L) (cosh if mu^2 < 0) = +0.9676437474
+k = 2, b1 = 1.5, b2 = 0.8: |Laplacian| at (0.3,0.2,0.1) = 4.4e-16; axis radii found: []

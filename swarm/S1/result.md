@@ -7,7 +7,8 @@ Exploration lane (brief `swarm/S1/MISSION.md`, the user's question of 11-23). Ev
 script in this directory; nothing here has been refereed, so every new statement is at most CLAIM in the graph's
 sense, and the physical readings layered on top are marked heuristic where they go beyond the formulas.
 
-Files: `dictionary_check.py` (+ `.txt`), `loci_physical.py` (+ `.txt`), `ls_qa_point.py` (+ `.txt`), `NOTES.md`.
+Files: `dictionary_check.py`, `helical_check.py`, `loci_physical.py`, `ls_qa_point.py` (each with its `.txt`
+output), `NOTES.md`.
 No cluster job was submitted (none was needed); none is running.
 
 ## 0. The answer in one paragraph
@@ -54,6 +55,16 @@ k1, h1 symbolic):
 - (D5) On s = 0: h = mu sinh(eta), tau = mu cosh(eta), A = e^eta, **mu^2 = tau^2 - h^2**, and g (g - 4h) = 4 (tau^2 -
   h^2) (exact): the classical statement that the transverse linear field-line flow h K + tau J is elliptic iff torsion
   dominates the quadrupole.
+- (D6) Independent check on explicit fields (`helical_check.txt`; numerical, float64): straight-helically symmetric
+  vacuum fields chi = z + (b1/k) I1(k rho) sin(th - kz) + (b2/2k) I2(2k rho) sin(2(th - kz)) (stellarator-symmetric
+  about the x-axis, u = d_z + k d_th exactly, u.B = 1). At five helical magnetic axes (three elliptic, two hyperbolic,
+  found as the helices through (rho0, 0, 0) on which B is parallel to u): kappa from grad F = 2 F kappa equals the
+  helix curvature to 1e-10; s = 0 to 1e-16; **g/2 - h equals the helix torsion over kappa to 1e-10 (sign included)**;
+  g v / 4 = tau^2 - h^2; and the field-line Poincare map over one helical period has **tr P / 2 = cos(sqrt(g v) kappa
+  L / 2)** to 1e-10 on the elliptic axes (cosh on the hyperbolic ones, to 1e-6 where the integration keeps det P = 1
+  to 6 digits). So sqrt(g v)/2 is, dynamically, the rotation rate of the field lines about the axis relative to the
+  symmetry flow, and the sign of g v separates O-type from X-type helical axes in one and the same field. The
+  identification with 2 pi (iota - N/M)/L for a toroidal QS field is then Boozer bookkeeping (M26 Prop. 13).
 
 | (AX) object | physical meaning | derivation | evidence |
 |---|---|---|---|
@@ -61,9 +72,9 @@ k1, h1 symbolic):
 | crossing x0 | a point of the magnetic axis in a symmetric plane, where the flux ellipse is aligned with (n, b) (LS19 sigma(phi0) = 0) | M26 Lemma 7; D2 | proved / derived |
 | k0 = 1 | k = F'/(2F) = kappa at x0 (vacuum force balance on the axis: grad B^2/2 = B^2 kappa, i.e. B ~ 1 + kappa x, the 1/R effect); normal form = length unit is the axis curvature radius | guide Sec. 5.2 | proved (project) |
 | h0 | transverse vacuum quadrupole at x0, -chi_xz: a strain field at 45 deg to the Frenet axes (the only quadrupole stellarator symmetry allows there; it rotates rather than elongates the ellipse); along l, the rate at which the direction of B turns | M71 L3; D2 | exact |
-| g0 | 2 (tau + h0), tau = axis torsion at x0; also g0 = 2 mu A = -2 psi_bb, and W(x0) = 2 g0 | D1, D4 | exact |
+| g0 | 2 (tau + h0), tau = axis torsion at x0; also g0 = 2 mu A = -2 psi_bb, and W(x0) = 2 g0 | D1, D4, D6 | exact; numerical check on helical fields |
 | v = g - 4h + 4s | 2 mu / A = -2 psi_nn | D4 | exact |
-| g0 v | 4 mu^2, mu = 2 pi (iota - N/M)/(kappa L): squared relative rotational transform per curvature radius | D3 | exact algebra; identification with iota CLAIM (hand) |
+| g0 v | 4 mu^2, mu = 2 pi (iota - N/M)/(kappa L): squared relative rotational transform per curvature radius | D3, D6 | exact algebra; numerical (1e-10) on helical fields; identification with iota by Boozer bookkeeping (hand) |
 | D_ell = {g s != 0, g v > 0} | elliptic axis with real iota != N/M (O-line); g v < 0 is a hyperbolic closed field line (X-line, imaginary mu); over C the two are one algebraic object | D3 | exact / CLAIM |
 | g0 / v0 | A^2 = (a_n / a_b)^2, squared elongation of the flux ellipse at x0 (LS19: etabar^2/kappa^2, so the B-modulation etabar = kappa sqrt(A)) | D4 | exact |
 | face g = 0 of D_ell | A -> 0: ellipse degenerate along the binormal (psi_bb = 0, W(x0) = 0: Theorem A0's case), not iota = N/M | D4 | exact |
@@ -77,6 +88,7 @@ k1, h1 symbolic):
 | h0 = 0 | no quadrupole at x0; on s = 0 also A = 1 and tau = +-mu (iota from torsion alone) | D5 | exact |
 | g0 = 4h0 (M78's corner) | on s = 0: tau = h, mu = 0: the parabolic boundary iota = N/M of the helical family | D5 | exact |
 | sign symmetry (h,g,s) -> -(h,g,s) (K55) | mirror reflection z -> -z through the osculating plane: commutes with sigma, keeps the normal form, flips h, tau, s, mu (handedness); E is O(3)-invariant | by hand | derived (not script-checked) |
+| genuine conditions [Phi]_(n-4), Phi = Lap(u.grad F) | the vacuum identity Lap(B^2/2) = \|grad B\|^2 (B^2 is subharmonic where there is no current: the identity behind the theorem that \|B\| has no interior maximum in vacuum, Earnshaw/Wing) carried along the symmetry flow, which preserves B, \|B\| and volume but not the metric; the strain enters because the identity uses the metric | guide Sec. 4.2 (Bochner, M21 Lemma A') | proved (project); physics naming standard |
 | re-centring field xi = (d_z + rho) y [d23b8cb5] | moving the base point along the axis (B direction) with the frame rotation that keeps the normal form: the near-axis phi-derivative in the Frenet frame. "Stage L+1 = prolongation along xi" is the point form of near-axis evolution | M63; guide Sec. 4 | heuristic reading of a proved fact |
 | stages / levels | Taylor order at a point; a near-axis order-m function of phi contributes its j-th derivative at level about m + j (Sec. 3.1) | - | heuristic |
 | (ii-a): u_0''(x0) = 0 | second radial derivative of u along l: second-order near-axis data of the symmetry field (a screw field is affine along l) | guide Prop. base | definition; no closer reading derived |
@@ -158,7 +170,15 @@ where it needs about seven more orders because a point carries no periodicity an
 
 ### 3.2 Physics arguments and where they act
 - Ampere's law / Grad-Shafranov maximum principle: acts in Lemma K (the end of Theorem 1) and, at the jet level, on
-  the plane tau = 0 of the symmetric family (D5). It says nothing about non-symmetric jets.
+  the plane tau = 0 of the symmetric family (D5). For an elliptic axis Lemma K is even pointwise: a Killing witness
+  with a closed orbit is a rotation, so tau = 0 and s = 0 at x0, hence g v = -4 h^2 <= 0 (exact by D5), contradicting
+  g v > 0; this is Lap* psi = 0 at a critical point (psi_RR + psi_ZZ = 0, a saddle). The maximum principle is needed
+  only for degenerate (strict-extremum) axes. It says nothing about non-symmetric jets.
+- Subharmonicity of B^2 in vacuum (Lap B^2/2 = |grad B|^2, Earnshaw/Wing): this is where every genuine condition comes
+  from (dictionary). It is also the positivity that kills the complex exceptions of the degenerate statements (R*),
+  (S0) (isotropic points, guide Sec. 6.2, Example ex:complex: B.B = 1 with Hess chi != 0 over C). Physics therefore
+  supplies a positivity exactly where the counts are balanced (W = 0 strata); (AX)(i) has excess and does not seem to
+  need it (3.3).
 - Topology (a screw motion has no closed orbits): Lemma K's helical case. Not visible at a point.
 - Garren-Boozer overdetermination: the count behind U2 (3.1); no decision.
 - Quasisymmetry as a symmetry of first-order guiding-centre motion (BKM, `refs/quasisymmetry_mathematics.tex` l. 124,
