@@ -1,0 +1,131 @@
+### certify.sh l = 2305843009213693951   2026-11-23 11:24:16
+b6c6e1bcccc2de72ff5f7b030dc44040649a182caa5490265fdaa5df82e92ba5  swarm/M76/scratch/chart2_K2_0.json
+920ca669024fbcdef53c54665b52ab7bb6cb1616e80932054dcce632563b664a  swarm/M76/scratch/chart2_K2_1-2-3.json
+2acde5243874b2a45033c71ca3537401f9b12a331431ebb0fc83cee94ed7b49c  swarm/M76/scratch/chart2_K2_4-5-6-7.json
+=== U1: step 1, integrality (global tropical test)
+U1 mod 2305843009213693951, integrality (directions with min(w) < 0): 8 orders; directions present in every order: 6
+  w = (-1, -2): common edge roots, gcd degree 6: x^6 + 1441151880758558717*x^5 + 792633534417207298*x^4 + 1774418253183975422*x^3 + 835980680830648320*x^2 + 217474603881
+     roots t (rational reconstruction of the linear factors, with multiplicity): [('1/2', 1), ('3/8', 5)]; non-linear factors: 0
+  w = (0, -1): common edge roots, gcd degree 1: x + 2305843009213693949
+     roots t (rational reconstruction of the linear factors, with multiplicity): [('2', 1)]; non-linear factors: 0
+U1: 2 directions with a common edge root
+U1: Phi = gcd over 8 orders of prod E_f (exact over Z): degree 6; factors over Q: [('2*x + (-1)', 1), ('8*x + (-3)', 5)]
+U1: rational roots T of Phi (points (u, T) = (0, T) at infinity of direction (-1, -2)): 1/2 3/8
+=== U1: step 2, local tests at the points at infinity
+U1 mod 2305843009213693951, local test at the point at infinity (u, T) = (0, 1/2), u = 1/r, T = r^2/z: 8 orders; directions present in every order: 1
+  axis factors (divisible by x / by y) per order: 0 / 0; axis flags: none
+U1: 0 directions with a common edge root -> certificate holds
+U1 mod 2305843009213693951, local test at the point at infinity (u, T) = (0, 3/8), u = 1/r, T = r^2/z: 8 orders; directions present in every order: 1
+  axis factors (divisible by x / by y) per order: 0 / 0; axis flags: none
+U1: 0 directions with a common edge root -> certificate holds
+U1 mod 2305843009213693951, local test at (r, z) = (2/1, oo) in (x, y) = (r - r0, 1/z): 8 orders; directions present in every order: 1
+  axis factors (divisible by x / by y) per order: 0 / 0; axis flags: none
+U1: 0 directions with a common edge root -> certificate holds
+U1 mod 2305843009213693951, local test at (r, z) = (6/5, oo) in (x, y) = (r - r0, 1/z): 8 orders; directions present in every order: 0
+  axis factors (divisible by x / by y) per order: 0 / 0; axis flags: none
+U1: 0 directions with a common edge root -> certificate holds
+=== U1: step 3, enumeration and ranks
+orbit lines: 45
+U1 mod 2305843009213693951: 44 point orbits of F' (mod l), rank below rho at 15;
+  low-rank orbit (r, z) = (-8, 40): rank 39 (10 phi)
+  low-rank orbit (r, z) = (0, -1): rank 22 (1 phi)
+  low-rank orbit (r, z) = (0, 16): rank 22 (1 phi)
+  low-rank orbit (r, z) = (0, 24): rank 22 (1 phi)
+  low-rank orbit (r, z) = (2, 0): rank 94 (2 phi)
+  other flags: []
+=== U1: step 4, local tests at the low-rank orbits
+U1 mod 2305843009213693951, local test at (r, z) = (-8, 40) (directions with w > 0): 8 orders; directions present in every order: 1
+  axis factors (divisible by x / by y) per order: 0 / 0; axis flags: none
+U1: 0 directions with a common edge root -> certificate holds
+U1 mod 2305843009213693951, local test at (r, z) = (0, -1) (directions with w > 0): 8 orders; directions present in every order: 2
+  w = (1, 1): common edge roots, gcd degree 1: x + 2147316302330252495
+     roots t (rational reconstruction of the linear factors, with multiplicity): [('-501/160', 1)]; non-linear factors: 0
+  axis factors (divisible by x / by y) per order: 0 / 0; axis flags: none
+U1: 1 directions with a common edge root
+U1 mod 2305843009213693951, local test at (r, z) = (0, 16) (directions with w > 0): 8 orders; directions present in every order: 1
+  axis factors (divisible by x / by y) per order: 0 / 0; axis flags: none
+U1: 0 directions with a common edge root -> certificate holds
+U1 mod 2305843009213693951, local test at (r, z) = (0, 24) (directions with w > 0): 8 orders; directions present in every order: 1
+  axis factors (divisible by x / by y) per order: 0 / 0; axis flags: none
+U1: 0 directions with a common edge root -> certificate holds
+U1 mod 2305843009213693951, local test at (r, z) = (2, 0) (directions with w > 0): 8 orders; directions present in every order: 1
+  axis factors (divisible by x / by y) per order: 0 / 0; axis flags: none
+U1: 0 directions with a common edge root -> certificate holds
+U1 mod 2305843009213693951, blow-up test at (r, z) = (0, -1), tangent (z - z0)/(r - r0) = -501/160: 8 orders; directions present in every order: 1
+  axis factors (divisible by x / by y) per order: 0 / 0; axis flags: none
+U1: 0 directions with a common edge root -> certificate holds
+=== U2: step 1, integrality (global tropical test)
+U2 mod 2305843009213693951, integrality (directions with min(w) < 0): 8 orders; directions present in every order: 6
+  w = (-1, -2): common edge roots, gcd degree 6: x^6 + 1441151880758558717*x^5 + 792633534417207298*x^4 + 1774418253183975422*x^3 + 835980680830648320*x^2 + 217474603881
+     roots t (rational reconstruction of the linear factors, with multiplicity): [('1/2', 1), ('3/8', 5)]; non-linear factors: 0
+  w = (0, -1): common edge roots, gcd degree 1: x + 2305843009213693949
+     roots t (rational reconstruction of the linear factors, with multiplicity): [('2', 1)]; non-linear factors: 0
+U2: 2 directions with a common edge root
+U2: Phi = gcd over 8 orders of prod E_f (exact over Z): degree 6; factors over Q: [('2*x + (-1)', 1), ('8*x + (-3)', 5)]
+U2: rational roots T of Phi (points (u, T) = (0, T) at infinity of direction (-1, -2)): 1/2 3/8
+=== U2: step 2, local tests at the points at infinity
+U2 mod 2305843009213693951, local test at the point at infinity (u, T) = (0, 1/2), u = 1/r, T = r^2/z: 8 orders; directions present in every order: 1
+  axis factors (divisible by x / by y) per order: 0 / 0; axis flags: none
+U2: 0 directions with a common edge root -> certificate holds
+U2 mod 2305843009213693951, local test at the point at infinity (u, T) = (0, 3/8), u = 1/r, T = r^2/z: 8 orders; directions present in every order: 1
+  axis factors (divisible by x / by y) per order: 0 / 0; axis flags: none
+U2: 0 directions with a common edge root -> certificate holds
+U2 mod 2305843009213693951, local test at (r, z) = (2/1, oo) in (x, y) = (r - r0, 1/z): 8 orders; directions present in every order: 1
+  axis factors (divisible by x / by y) per order: 0 / 0; axis flags: none
+U2: 0 directions with a common edge root -> certificate holds
+U2 mod 2305843009213693951, local test at (r, z) = (6/5, oo) in (x, y) = (r - r0, 1/z): 8 orders; directions present in every order: 0
+  axis factors (divisible by x / by y) per order: 0 / 0; axis flags: none
+U2: 0 directions with a common edge root -> certificate holds
+=== U2: step 3, enumeration and ranks
+orbit lines: 43
+U2 mod 2305843009213693951: 42 point orbits of F' (mod l), rank below rho at 13;
+  low-rank orbit (r, z) = (-8, 40): rank 39 (9 phi)
+  low-rank orbit (r, z) = (0, -1): rank 22 (1 phi)
+  low-rank orbit (r, z) = (0, 16): rank 22 (1 phi)
+  low-rank orbit (r, z) = (0, 24): rank 22 (1 phi)
+  low-rank orbit (r, z) = (2, 0): rank 94 (1 phi)
+  other flags: []
+=== U2: step 4, local tests at the low-rank orbits
+U2 mod 2305843009213693951, local test at (r, z) = (-8, 40) (directions with w > 0): 8 orders; directions present in every order: 1
+  axis factors (divisible by x / by y) per order: 0 / 0; axis flags: none
+U2: 0 directions with a common edge root -> certificate holds
+U2 mod 2305843009213693951, local test at (r, z) = (0, -1) (directions with w > 0): 8 orders; directions present in every order: 2
+  w = (1, 1): common edge roots, gcd degree 1: x + 2147316302330252495
+     roots t (rational reconstruction of the linear factors, with multiplicity): [('-501/160', 1)]; non-linear factors: 0
+  axis factors (divisible by x / by y) per order: 0 / 0; axis flags: none
+U2: 1 directions with a common edge root
+U2 mod 2305843009213693951, local test at (r, z) = (0, 16) (directions with w > 0): 8 orders; directions present in every order: 1
+  axis factors (divisible by x / by y) per order: 0 / 0; axis flags: none
+U2: 0 directions with a common edge root -> certificate holds
+U2 mod 2305843009213693951, local test at (r, z) = (0, 24) (directions with w > 0): 8 orders; directions present in every order: 1
+  axis factors (divisible by x / by y) per order: 0 / 0; axis flags: none
+U2: 0 directions with a common edge root -> certificate holds
+U2 mod 2305843009213693951, local test at (r, z) = (2, 0) (directions with w > 0): 8 orders; directions present in every order: 1
+  axis factors (divisible by x / by y) per order: 0 / 0; axis flags: none
+U2: 0 directions with a common edge root -> certificate holds
+U2 mod 2305843009213693951, blow-up test at (r, z) = (0, -1), tangent (z - z0)/(r - r0) = -501/160: 8 orders; directions present in every order: 1
+  axis factors (divisible by x / by y) per order: 0 / 0; axis flags: none
+U2: 0 directions with a common edge root -> certificate holds
+=== U3: step 1, integrality (global tropical test)
+U3 mod 2305843009213693951, integrality (directions with min(w) < 0): 8 orders; directions present in every order: 6
+  w = (-1, -2): common edge roots, gcd degree 6: x^6 + 1441151880758558717*x^5 + 792633534417207298*x^4 + 1774418253183975422*x^3 + 835980680830648320*x^2 + 217474603881
+     roots t (rational reconstruction of the linear factors, with multiplicity): [('1/2', 1), ('3/8', 5)]; non-linear factors: 0
+  w = (0, -1): common edge roots, gcd degree 2: x^2 + 461168601842738787*x + 1383505805528216373
+     roots t (rational reconstruction of the linear factors, with multiplicity): [('6/5', 1), ('2', 1)]; non-linear factors: 0
+U3: 2 directions with a common edge root
+U3: Phi = gcd over 8 orders of prod E_f (exact over Z): degree 6; factors over Q: [('2*x + (-1)', 1), ('8*x + (-3)', 5)]
+U3: rational roots T of Phi (points (u, T) = (0, T) at infinity of direction (-1, -2)): 1/2 3/8
+=== U3: step 2, local tests at the points at infinity
+U3 mod 2305843009213693951, local test at the point at infinity (u, T) = (0, 1/2), u = 1/r, T = r^2/z: 8 orders; directions present in every order: 1
+  axis factors (divisible by x / by y) per order: 0 / 0; axis flags: none
+U3: 0 directions with a common edge root -> certificate holds
+U3 mod 2305843009213693951, local test at the point at infinity (u, T) = (0, 3/8), u = 1/r, T = r^2/z: 8 orders; directions present in every order: 1
+  axis factors (divisible by x / by y) per order: 0 / 0; axis flags: none
+U3: 0 directions with a common edge root -> certificate holds
+U3 mod 2305843009213693951, local test at (r, z) = (2/1, oo) in (x, y) = (r - r0, 1/z): 8 orders; directions present in every order: 1
+  axis factors (divisible by x / by y) per order: 0 / 0; axis flags: none
+U3: 0 directions with a common edge root -> certificate holds
+U3 mod 2305843009213693951, local test at (r, z) = (6/5, oo) in (x, y) = (r - r0, 1/z): 8 orders; directions present in every order: 1
+  axis factors (divisible by x / by y) per order: 0 / 0; axis flags: none
+U3: 0 directions with a common edge root -> certificate holds
+=== U3: step 3, enumeration and ranks

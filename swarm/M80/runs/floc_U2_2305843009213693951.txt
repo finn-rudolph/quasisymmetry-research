@@ -1,0 +1,99 @@
+U2 mod l = 2305843009213693951: 8 orders; undecided factors per order: [26, 48, 35, 31, 36, 41, 40, 34]; decided set: 11 factors (r - 3, 7*r + z - 24, 18*r^2 - 30*r - z + 16, r + 4, r - 1, r - 4, r - 5, r - 40, r + 6, 5*r - 4, 3*r - 20)
+base order: #0 (26 undecided factors)
+  phi 13*r^2 - 16*r + 96 (deg_r 2, deg_z 0): orders used 5, tight order 3, zero-resultant orders []; G degree 534
+    e = x + 1088114689831081288 (deg 1, mult 267): no z (H constant) [order 3: top z-coefficients nonzero on the line]
+    e = x + 1749845936893465112 (deg 1, mult 267): no z (H constant) [order 3: top z-coefficients nonzero on the line]
+    (0.1s)
+  phi 5*r^2 - 4*r + 4 (deg_r 2, deg_z 0): orders used 3, tight order 3, zero-resultant orders []; G degree 534
+    orbit r: deg-2 root, z: deg-1 over F_q ([E:F_l] = 2, mult 267/1): rank A_2 = 96 [order 3: top z-coefficients nonzero on the line]
+    (0.1s)
+  phi 9*r^2 - 52*r + 48 (deg_r 2, deg_z 0): orders used 5, tight order 3, zero-resultant orders []; G degree 534
+    e = x + 285740799235837240 (deg 1, mult 267): no z (H constant) [order 3: top z-coefficients nonzero on the line]
+    e = x + 1507692652374813605 (deg 1, mult 267): no z (H constant) [order 3: top z-coefficients nonzero on the line]
+    (0.1s)
+  phi 115*r^3 + 5*r^2*z + 304*r^2 - 92*r*z + 256*r - 768 (deg_r 3, deg_z 1): orders used 6, tight order 3, zero-resultant orders []; G degree 9
+    orbit r = 2305843009213693943, z = 40 ([E:F_l] = 1, mult 3/1): rank A_2 = 39  ** BELOW rho [lc_z(phi) != 0 in F_q]
+    e = x (deg 1, mult 6): no z (H constant) [z-integrality from tropint.py/infpar.py]
+    (0.2s)
+  phi 19*r^3 - 10*r^2*z - 42*r^2 - 10*r*z + 632*r + 312*z - 1536 (deg_r 3, deg_z 1): orders used 6, tight order 3, zero-resultant orders []; G degree 1
+    orbit r = 461168601842738791, z = 1106804644422573100 ([E:F_l] = 1, mult 1/1): rank A_2 = 96 [lc_z(phi) != 0 in F_q]
+    (0.2s)
+  phi 5*r^3 + 2*r^2*z + 568*r^2 - 9*r*z - 832*r - 6*z + 888 (deg_r 3, deg_z 1): orders used 7, tight order 3, zero-resultant orders []; G degree 0; no point (0.1s)
+  phi 80*r^3 + r^2*z + 287*r^2 - 76*r*z - 40*r - 84*z - 1248 (deg_r 3, deg_z 1): orders used 7, tight order 3, zero-resultant orders []; G degree 3
+    orbit r = 2305843009213693943, z = 40 ([E:F_l] = 1, mult 3/1): rank A_2 = 39  ** BELOW rho [lc_z(phi) != 0 in F_q]
+    (0.2s)
+  phi 18*r^4 - 1449*r^3 + 75*r^2*z + 2845*r^2 - 3*r*z - 1840*r - 2... (deg_r 4, deg_z 1): orders used 4, tight order 1, zero-resultant orders []; G degree 11
+    orbit r: deg-3 root, z: deg-1 over F_q ([E:F_l] = 3, mult 1/1): rank A_2 = 96 [lc_z(phi) != 0 in F_q]
+    orbit r: deg-3 root, z: deg-1 over F_q ([E:F_l] = 3, mult 1/1): rank A_2 = 96 [lc_z(phi) != 0 in F_q]
+    orbit r: deg-5 root, z: deg-1 over F_q ([E:F_l] = 5, mult 1/1): rank A_2 = 96 [lc_z(phi) != 0 in F_q]
+    (0.6s)
+  phi 27*r^3 + 31*r^2*z - 2*r*z^2 + 502*r^2 - 142*r*z - 2*z^2 - 12... (deg_r 3, deg_z 2): orders used 5, tight order 3, zero-resultant orders []; G degree 2
+    orbit r = 2165233660508157171, z = 984265440938757484 ([E:F_l] = 1, mult 1/1): rank A_2 = 96 [lc_z(phi) != 0 in F_q]
+    orbit r = 1149415665236527886, z = 1177462380199080626 ([E:F_l] = 1, mult 1/1): rank A_2 = 96 [lc_z(phi) != 0 in F_q]
+    (0.3s)
+  phi 1441*r^5 - 4*r^4*z - 2231*r^4 - 1298*r^3*z + 34748*r^3 + 123... (deg_r 5, deg_z 1): orders used 7, tight order 3, zero-resultant orders []; G degree 9
+    orbit r = 2305843009213693943, z = 40 ([E:F_l] = 1, mult 3/1): rank A_2 = 39  ** BELOW rho [lc_z(phi) != 0 in F_q]
+    e = x (deg 1, mult 6): no z (H constant) [z-integrality from tropint.py/infpar.py]
+    (0.3s)
+  phi 1242*r^5 - 16908*r^4 + 563*r^3*z + 56004*r^3 - 726*r^2*z + 1... (deg_r 5, deg_z 2): orders used 7, tight order 3, zero-resultant orders []; G degree 0; no point (0.1s)
+  phi 1613*r^5 - 131*r^4*z - 10*r^3*z^2 - 534*r^4 - 1996*r^3*z + 1... (deg_r 5, deg_z 2): orders used 7, tight order 3, zero-resultant orders []; G degree 8
+    orbit r = 461168601842738791, z = 1106804644422573100 ([E:F_l] = 1, mult 1/1): rank A_2 = 96 [lc_z(phi) != 0 in F_q]
+    orbit r = 3, z = 1692423712486464658 ([E:F_l] = 1, mult 2/1): rank A_2 = 96 [lc_z(phi) != 0 in F_q]
+    orbit r = 3, z = 1518019246495678482 ([E:F_l] = 1, mult 2/1): rank A_2 = 96 [lc_z(phi) != 0 in F_q]
+    orbit r = 2305843009213693943, z = 40 ([E:F_l] = 1, mult 3/1): rank A_2 = 39  ** BELOW rho [lc_z(phi) != 0 in F_q]
+    orbit r: deg-2 root, z: deg-1 over F_q ([E:F_l] = 2, mult 1/1): rank A_2 = 96 [lc_z(phi) != 0 in F_q]
+    (0.6s)
+  phi 3573*r^5 - 119*r^4*z + 10*r^3*z^2 - 17870*r^4 + 568*r^3*z + ... (deg_r 5, deg_z 2): orders used 2, tight order 3, zero-resultant orders []; G degree 45
+    orbit r = 2165233660508157171, z = 984265440938757484 ([E:F_l] = 1, mult 1/1): rank A_2 = 96 [lc_z(phi) != 0 in F_q]
+    orbit r = 1149415665236527886, z = 1177462380199080626 ([E:F_l] = 1, mult 1/1): rank A_2 = 96 [lc_z(phi) != 0 in F_q]
+    orbit r = 457731482481470827, z = 2302582591427811177 ([E:F_l] = 1, mult 1/1): rank A_2 = 96 [lc_z(phi) != 0 in F_q]
+    orbit r = 198005795546488830, z = 1561337622823382179 ([E:F_l] = 1, mult 1/1): rank A_2 = 96 [lc_z(phi) != 0 in F_q]
+    orbit r = 0, z = 24 ([E:F_l] = 1, mult 2/1): rank A_2 = 22  ** BELOW rho [lc_z(phi) != 0 in F_q]
+    orbit r = 0, z = 16 ([E:F_l] = 1, mult 2/1): rank A_2 = 22  ** BELOW rho [lc_z(phi) != 0 in F_q]
+    orbit r = 3, z = 1692423712486464658 ([E:F_l] = 1, mult 2/1): rank A_2 = 96 [lc_z(phi) != 0 in F_q]
+    orbit r = 3, z = 1518019246495678482 ([E:F_l] = 1, mult 2/1): rank A_2 = 96 [lc_z(phi) != 0 in F_q]
+    orbit r = 461168601842738791, z = 1106804644422573100 ([E:F_l] = 1, mult 3/1): rank A_2 = 96 [lc_z(phi) != 0 in F_q]
+    orbit r: deg-2 root, z: deg-1 over F_q ([E:F_l] = 2, mult 1/1): rank A_2 = 96 [lc_z(phi) != 0 in F_q]
+    orbit r: deg-2 root, z: deg-1 over F_q ([E:F_l] = 2, mult 2/1): rank A_2 = 96 [lc_z(phi) != 0 in F_q]
+    orbit r: deg-2 root, z: deg-2 over F_q ([E:F_l] = 4, mult 2/1): rank A_2 = 96 [lc_z(phi) != 0 in F_q]
+    orbit r: deg-3 root, z: deg-1 over F_q ([E:F_l] = 3, mult 1/1): rank A_2 = 96 [lc_z(phi) != 0 in F_q]
+    orbit r: deg-3 root, z: deg-1 over F_q ([E:F_l] = 3, mult 1/1): rank A_2 = 96 [lc_z(phi) != 0 in F_q]
+    orbit r: deg-4 root, z: deg-1 over F_q ([E:F_l] = 4, mult 1/1): rank A_2 = 96 [lc_z(phi) != 0 in F_q]
+    orbit r: deg-4 root, z: deg-1 over F_q ([E:F_l] = 4, mult 1/1): rank A_2 = 96 [lc_z(phi) != 0 in F_q]
+    orbit r: deg-5 root, z: deg-1 over F_q ([E:F_l] = 5, mult 1/1): rank A_2 = 96 [lc_z(phi) != 0 in F_q]
+    orbit r: deg-5 root, z: deg-1 over F_q ([E:F_l] = 5, mult 1/1): rank A_2 = 96 [lc_z(phi) != 0 in F_q]
+    (1.5s)
+  phi 3717*r^5 - 106*r^4*z - 77*r^3*z^2 + 2*r^2*z^3 - 22414*r^4 + ... (deg_r 5, deg_z 3): orders used 6, tight order 2, zero-resultant orders []; G degree 2
+    orbit r = 2165233660508157171, z = 984265440938757484 ([E:F_l] = 1, mult 1/1): rank A_2 = 96 [lc_z(phi) != 0 in F_q]
+    orbit r = 1149415665236527886, z = 1177462380199080626 ([E:F_l] = 1, mult 1/1): rank A_2 = 96 [lc_z(phi) != 0 in F_q]
+    (0.2s)
+  phi 1890*r^6 + 48*r^5*z - 5*r^4*z^2 + 158578*r^5 - 5033*r^4*z - ... (deg_r 6, deg_z 3): orders used 7, tight order 3, zero-resultant orders []; G degree 0; no point (0.1s)
+  phi 3969*r^9 + 264240*r^8 - 104349*r^7*z - 9901440*r^7 + 1285676... (deg_r 9, deg_z 4): orders used 7, tight order 3, zero-resultant orders []; G degree 4
+    e = x + 2305843009213693949 (deg 1, mult 1): no z (H constant) [z-integrality from tropint.py/infpar.py]
+    orbit r = 2305843009213693943, z = 40 ([E:F_l] = 1, mult 3/1): rank A_2 = 39  ** BELOW rho [lc_z(phi) != 0 in F_q]
+    (0.3s)
+  phi 10949622*r^10 - 261210*r^9*z - 574749412*r^9 + 273930805*r^8... (deg_r 10, deg_z 4): orders used 6, tight order 4, zero-resultant orders []; G degree 0; no point (0.2s)
+  phi 198119045600*r^19 - 75391015746*r^18*z - 13404693100*r^17*z^... (deg_r 19, deg_z 10): orders used 7, tight order None, zero-resultant orders []; G degree 0 [r-integrality from tropint.py/infpar.py]; no point (1.3s)
+  phi 629106884757736292*r^26 + 181186613680074022*r^25*z + 432748... (deg_r 26, deg_z 15): orders used 7, tight order None, zero-resultant orders []; G degree 3 [r-integrality from tropint.py/infpar.py]
+    orbit r = 2305843009213693943, z = 40 ([E:F_l] = 1, mult 3/1): rank A_2 = 39  ** BELOW rho [lc_z(phi) != 0 in F_q]
+    (2.8s)
+  phi 3942292907642077585716216*r^37 + 5391798826029352045147552*r... (deg_r 37, deg_z 21): orders used 7, tight order 3, zero-resultant orders []; G degree 4
+    e = x + 2305843009213693949 (deg 1, mult 1): no z (H constant) [z-integrality from tropint.py/infpar.py]
+    orbit r = 2305843009213693943, z = 40 ([E:F_l] = 1, mult 3/1): rank A_2 = 39  ** BELOW rho [lc_z(phi) != 0 in F_q]
+    (7.7s)
+  phi 2623577050057544001721666376*r^39 + 162326821778921406645500... (deg_r 39, deg_z 22): orders used 7, tight order 3, zero-resultant orders []; G degree 0; no point (5.7s)
+  phi 1075282102425520069974189408*r^41 + 736645260801413545963214... (deg_r 41, deg_z 23): orders used 7, tight order None, zero-resultant orders []; G degree 4 [r-integrality from tropint.py/infpar.py]
+    e = x + 2305843009213693949 (deg 1, mult 1): no z (H constant) [z-integrality from tropint.py/infpar.py]
+    orbit r = 2305843009213693943, z = 40 ([E:F_l] = 1, mult 3/1): rank A_2 = 39  ** BELOW rho [lc_z(phi) != 0 in F_q]
+    (11.8s)
+  phi 540257846629299734802329350150592*r^45 + 3285061987498298701... (deg_r 45, deg_z 25): orders used 6, tight order None, zero-resultant orders []; G degree 0 [r-integrality from tropint.py/infpar.py]; no point (10.8s)
+  phi 4989643807642063612974249849216*r^48 + 521500733810118767665... (deg_r 48, deg_z 26): orders used 7, tight order None, zero-resultant orders []; G degree 4 [r-integrality from tropint.py/infpar.py]
+    e = x + 2305843009213693949 (deg 1, mult 1): no z (H constant) [z-integrality from tropint.py/infpar.py]
+    orbit r = 2305843009213693943, z = 40 ([E:F_l] = 1, mult 3/1): rank A_2 = 39  ** BELOW rho [lc_z(phi) != 0 in F_q]
+    (14.0s)
+  phi 124626192533652638936476087883446072427718144*r^65 + 1014670... (deg_r 65, deg_z 35): orders used 7, tight order None, zero-resultant orders []; G degree 0 [r-integrality from tropint.py/infpar.py]; no point (29.9s)
+  phi 441044259228840614421166156842253813018469292289730112179404... (deg_r 89, deg_z 48): orders used 7, tight order None, zero-resultant orders []; G degree 30 [r-integrality from tropint.py/infpar.py]
+    orbit r = 2, z = 0 ([E:F_l] = 1, mult 1/1): rank A_2 = 94  ** BELOW rho [lc_z(phi) != 0 in F_q]
+    orbit r = 0, z = 2305843009213693950 ([E:F_l] = 1, mult 29/4): rank A_2 = 22  ** BELOW rho [z-integrality from tropint.py/infpar.py]
+    (66.1s)
+U2 mod 2305843009213693951: 42 point orbits of F' (mod l), rank below rho at 13; flags: [('LOWRANK', 39, 'x + 8', 'x + 2305843009213693911'), ('LOWRANK', 39, 'x + 8', 'x + 2305843009213693911'), ('LOWRANK', 39, 'x + 8', 'x + 2305843009213693911'), ('LOWRANK', 39, 'x + 8', 'x + 2305843009213693911'), ('LOWRANK', 22, 'x', 'x + 2305843009213693927'), ('LOWRANK', 22, 'x', 'x + 2305843009213693935'), ('LOWRANK', 39, 'x + 8', 'x + 2305843009213693911'), ('LOWRANK', 39, 'x + 8', 'x + 2305843009213693911'), ('LOWRANK', 39, 'x + 8', 'x + 2305843009213693911'), ('LOWRANK', 39, 'x + 8', 'x + 2305843009213693911'), ('LOWRANK', 39, 'x + 8', 'x + 2305843009213693911'), ('LOWRANK', 94, 'x + 2305843009213693949', 'x'), ('LOWRANK', 22, 'x', 'x + 1')]; 156s

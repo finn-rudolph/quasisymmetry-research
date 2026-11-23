@@ -1,0 +1,2 @@
+# M80 2026-11-23 11:28:59: tropcheck.py 2305843009213693951 decided_M76.txt <M76 eight orders>
+tropcheck mod 2305843009213693951: 254 distinct undecided factors, rays and edge polynomials agree for 254, differ for 0

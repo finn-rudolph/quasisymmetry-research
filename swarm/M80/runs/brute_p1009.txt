@@ -1,0 +1,10 @@
+# M80 2026-11-23 11:30:09: brute.py U1 1009 vs floc.py U1 1009 (F_p-rational orbits), M76's eight orders, decided_M76.txt
+U1 mod 1009: 17 F_p-points of V(undecided products of all 8 orders): (0,16) (0,24) (0,1008) (2,0) (15,928) (105,39) (207,412) (342,547) (342,930) (481,510) (555,175) (585,845) (733,139) (808,730) (836,350) (981,581) (1001,40)
+floc.py U1 1009, orbits with [E:F_l] = 1: (2,0) (0,16) (0,24) (105,39) (1001,40) (733,139) (555,175) (836,350) (207,412) (481,510) (342,547) (981,581) (808,730) (585,845) (15,928) (342,930) (0,1008) 
+U1 mod 1009: 48 point orbits of F' (mod l), rank below rho at 15;
+  low-rank orbit (r, z) = (-8, -9/25): rank 39 (10 phi)
+  low-rank orbit (r, z) = (0, -1): rank 22 (1 phi)
+  low-rank orbit (r, z) = (0, -1/42): rank 22 (1 phi)
+  low-rank orbit (r, z) = (0, 16): rank 22 (1 phi)
+  low-rank orbit (r, z) = (2, 0): rank 94 (2 phi)
+  other flags: []

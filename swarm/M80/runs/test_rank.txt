@@ -1,0 +1,7 @@
+(r, z) = (-8, 40): rank_at = 39, nmod_mat = 39
+(r, z) = (0, 24): rank_at = 22, nmod_mat = 22
+(r, z) = (2, 0): rank_at = 94, nmod_mat = 94
+(k, d) = (1, 1): rank_at = 96, Gaussian elimination over E = 96: True
+(k, d) = (2, 1): rank_at = 96, Gaussian elimination over E = 96: True
+(k, d) = (1, 2): rank_at = 96, Gaussian elimination over E = 96: True
+(k, d) = (3, 2): rank_at = 96, Gaussian elimination over E = 96: True

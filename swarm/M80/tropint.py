@@ -1,4 +1,4 @@
-# Last updated 2026-11-23 11:31 by M80 (Claude Opus 5.5)
+# Last updated 2026-11-23 11:29 by M80 (Claude Opus 5.5)
 """Integrality certificate (exact, mod l) for the points of F' (Theorem B's F minus the decided curves), and the
 analogous local test at a given point (r0, z0).
 
@@ -11,13 +11,17 @@ Hence: if p is in F' and not P-integral (min w < 0), then w is a common ray of a
 too), with a common root t. If for every direction w with min(w) < 0 the gcd over the orders s of
 prod_{psi in S_s, w ray of psi} E_{psi,w}(t) is 1 (mod l), every point of F' is integral at every prime above l.
 Local version at a point q = (r0, z0) (integers): the same with f(r0 + x, z0 + y) and w in the open positive quadrant
-(points reducing to q). With all coefficients of the translated polynomials units (asserted) the axis cases x_p = 0 or
-y_p = 0 need nothing more: a univariate polynomial with unit coefficients and a root at 0 has no other root of
-positive valuation. Factors with f(q) a unit are skipped (no point of them reduces to q).
+(points reducing to q). Axis cases (x_p = 0 or y_p = 0 exactly): a factor g with g(x, 0) not identically 0 has unit
+coefficients there, so g(x, 0) has no nonzero root of positive valuation (flat Newton polygon); hence such a point is
+excluded as soon as ONE order has no factor through q divisible by y (resp. x); this is checked (flag 'axis').
+Factors with f(q) a unit are skipped (no point of them reduces to q).
 Point at infinity (r0, z = oo), r0 = a/b rational (--infz a/b): the same with g(x, y) = b^deg y^M f(r0 + x, 1/y).
 Point at infinity of direction (-1, -2) (--infpar a/b): toric chart (u, T) = (1/r, r^2/z), the point (u, T) = (0, a/b);
 g(u, y) = b^M sum c_ab u^(N - a - 2b) (a/b + y)^(M - b), N = max(a + 2b), M = max b.
-usage: tropint.py U1|U2|U3 l decided_file json_files... [--at r0,z0 | --infz a/b | --infpar a/b]"""
+Blow-up (--blowup r0,z0,a/b): points reducing to (r0, z0) with (z - z0)/(r - r0) reducing to a/b (a common tangent
+direction left by --at): chart r = r0 + x, z = z0 + x (a/b + y), strict transform f(...)/x^m (m = the largest power
+of x dividing it), times b^deg; local test at (x, y) = (0, 0) (x_p != 0 on the chart since r0 is a chart unit root).
+usage: tropint.py U1|U2|U3 l decided_file json_files... [--at r0,z0 | --infz a/b | --infpar a/b | --blowup r0,z0,a/b]"""
 import sys, json, re
 from math import gcd
 from flint import nmod_poly, fmpz_mpoly_ctx, Ordering
@@ -27,7 +31,10 @@ AT = None; INFZ = None
 args = sys.argv[4:]
 if '--at' in args:
     i = args.index('--at'); AT = tuple(int(x) for x in args[i + 1].split(',')); args = args[:i] + args[i + 2:]
-INFP = None
+INFP = None; BLOW = None
+if '--blowup' in args:
+    i = args.index('--blowup'); r0s, z0s, ts = args[i + 1].split(','); a, b = (ts.split('/') + ['1'])[:2]
+    BLOW = (int(r0s), int(z0s), int(a), int(b)); args = args[:i] + args[i + 2:]
 if '--infpar' in args:
     i = args.index('--infpar'); a, b = (args[i + 1].split('/') + ['1'])[:2]; INFP = (int(a), int(b)); args = args[:i] + args[i + 2:]
 if '--infz' in args:
@@ -65,6 +72,18 @@ def infz(d, a, b):
             v = c * comb(er, i) * a ** (er - i) * b ** (D - er + i)
             if v: out[(i, M - ez)] = out.get((i, M - ez), 0) + v
     return {k: v for k, v in out.items() if v}
+
+def blowup(d, r0, z0, a, b):
+    from flint import fmpq_mpoly_ctx, fmpq
+    from math import lcm
+    Q = fmpq_mpoly_ctx.get(['x', 'y'], ordering=Ordering.lex)
+    x, y = Q.gens()
+    f = Q.from_dict({k: v for k, v in d.items()})
+    g = f.compose(x + r0, z0 + x * (fmpq(a, b) + y))
+    gd = {tuple(int(t) for t in m): c for m, c in g.to_dict().items()}
+    m = min(k[0] for k in gd)
+    den = lcm(*[int(c.q) for c in gd.values()])
+    return {(k[0] - m, k[1]): int(c * den) for k, c in gd.items()}
 
 def infpar(d, a0, b0):
     from math import comb
@@ -128,7 +147,10 @@ for r in runs:
         assert all(c % L for c in d.values()), 'a coefficient is divisible by l: choose another prime'
         S.append((s, d))
     SETS.append(S)
-if INFP is not None:
+if BLOW is not None:
+    want = lambda w: w[0] > 0 and w[1] > 0
+    title = 'blow-up test at (r, z) = (%d, %d), tangent (z - z0)/(r - r0) = %d/%d' % BLOW
+elif INFP is not None:
     want = lambda w: w[0] > 0 and w[1] > 0
     title = 'local test at the point at infinity (u, T) = (0, %d/%d), u = 1/r, T = r^2/z' % INFP
 elif INFZ is not None:
@@ -140,10 +162,15 @@ elif AT is None:
 else:
     want = lambda w: w[0] > 0 and w[1] > 0
     title = 'local test at (r, z) = %s (directions with w > 0)' % (AT,)
-RAYS = []
+RAYS = []; AXX = []; AXY = []
 for S in SETS:
-    Rs = {}
+    Rs = {}; axx = axy = False
     for s, d in S:
+        if BLOW is not None:
+            if shift(d, BLOW[0], BLOW[1]).get((0, 0), 0) != 0: continue   # f(q) != 0 exactly: no branch through q
+            d = blowup(d, *BLOW)
+            if (0, 0) in d and d[(0, 0)] % L: continue
+            assert all(c % L for c in d.values()), 'transformed coefficient divisible by l'
         if INFP is not None:
             d = infpar(d, *INFP)
             if (0, 0) in d and d[(0, 0)] % L: continue
@@ -156,9 +183,12 @@ for S in SETS:
             d = shift(d, *AT)
             if (0, 0) in d and d[(0, 0)] % L: continue   # f(q) != 0 mod l: f has no point reducing to q
             assert all(c % L for c in d.values()), 'translated coefficient divisible by l'
+        if AT is not None or INFZ is not None or INFP is not None or BLOW is not None:
+            if all(k[0] >= 1 for k in d): axx = True
+            if all(k[1] >= 1 for k in d): axy = True
         for w, E in rays(d).items():
             if want(w): Rs.setdefault(w, []).append((s, E))
-    RAYS.append(Rs)
+    RAYS.append(Rs); AXX.append(axx); AXY.append(axy)
 common = set(RAYS[0])
 for Rs in RAYS[1:]: common &= set(Rs)
 print('%s mod %d, %s: %d orders; directions present in every order: %d' % (TG, L, title, len(SETS), len(common)), flush=True)
@@ -173,7 +203,22 @@ for w in sorted(common):
     if G.degree() > 0:
         bad.append((w, G))
         print('  w = %s: common edge roots, gcd degree %d: %s' % (w, G.degree(), str(G)[:120]), flush=True)
+        from fractions import Fraction
+        def rr(a, m=L):
+            r0, r1 = m, a % m; s0, s1 = 0, 1
+            while r1 * r1 * 2 > m:
+                q = r0 // r1; r0, r1 = r1, r0 - q * r1; s0, s1 = s1, s0 - q * s1
+            return Fraction(r1, s1)
+        fl = G.factor()[1]
+        print('     roots t (rational reconstruction of the linear factors, with multiplicity): %s; non-linear factors: %d' % (
+            [(str(rr(-int(f[0]))), e) for f, e in fl if f.degree() == 1], sum(1 for f, e in fl if f.degree() > 1)), flush=True)
         for i, Rs in enumerate(RAYS):
             hits = [s[:70] for s, E in Rs[w] if E.gcd(G).degree() > 0]
             print('     order #%d: %s' % (i, hits[:4]), flush=True)
-print('%s: %d directions with a common edge root%s' % (TG, len(bad), '' if bad else ' -> certificate holds'), flush=True)
+axis = [n for n, A in (('x', AXX), ('y', AXY)) if A and all(A)]
+if AT is not None or INFZ is not None or INFP is not None or BLOW is not None:
+    print('  axis factors (divisible by x / by y) per order: %s / %s; axis flags: %s' % (
+        sum(AXX), sum(AXY), axis or 'none'), flush=True)
+ok = not bad and not axis
+print('%s: %d directions with a common edge root%s%s' % (TG, len(bad), '; AXIS ' + str(axis) if axis else '',
+      ' -> certificate holds' if ok else ''), flush=True)
