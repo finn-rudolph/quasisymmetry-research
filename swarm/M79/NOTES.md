@@ -1,4 +1,4 @@
-Last updated 2026-11-23 10:19 by M79 (Claude Opus 5.5)
+Last updated 2026-11-23 10:29 by M79 (Claude Opus 5.5)
 
 # M79 NOTES
 
@@ -72,5 +72,19 @@ submitted 10:09 (30203976-79); interim copies asked for 11:15, 11:55. Probes (pr
   Poisson range about 2e3..6e4 with 2 recaptures).
 
 ## Dead ends
+
+- probe B2 (probe_B2.txt; 240 fresh loops around h = 0, |p| in [0.5, 2.5], on M = bfsB's final K, |M| = 549):
+  stay 75, fail 10, moved 155, recaptured 7 (4.5 %): D_h ~ 1.2e4 (Poisson 95 % for 7: 5.9e3 .. 3.0e4; heuristic,
+  biased low). 148 new verified points in scratch/probe_B2.npy (for the union).
+- bfsC at 9.5 min: |K| = 679 (about 70 per minute), within-run cross-hit estimate 4500 (10 hits); overlap C & B = 5
+  (with the start): Lincoln-Petersen about 4.5e4.
+- HC.jl second engine: DEAD locally. Loading HomotopyContinuation takes 0.48 GB and reading the 130727 terms 0.58
+  GB, but ModelKit's symbolic construction of the 41 base polynomials (poly_from_exponents_coefficients, SymEngine)
+  passed 2.5 GB within 10 s (watchdog kill; scratch/hc_test2.log, hc_watch.log); the first attempt (full kernel form)
+  reached 9.6 GB in 3 min. The auxiliary-variable form (hc/hc_build_aux.jl: N entries as 36 extra unknowns, no
+  expansion) does not help since the base polynomials themselves are the problem. Would need a cluster node (64 GB)
+  or a custom AbstractSystem with taylor! (not attempted).
+- Real points: the runs contain 11 distinct real points of the component over h = 1 besides M65's (scratch known.npy
+  files; listed in result.md at the end).
 
 ## Next steps

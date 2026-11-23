@@ -1,0 +1,11 @@
+options {'target': 0.0001, 'd1max': 0.001, 'thmax': 0.1, 'tol0': 1e-09, 'tolcap': 1e-06, 'dt0': 0.02, 'dtmin': 1e-09, 'maxsteps': 20000, 'ymax': 1000000000.0}
+real arc to h = 1.49926: (g, s) = (5.06898+0.0e+00j, 1.47252+0.0e+00j), 20 steps, 53 evals, 0.07s
+turning-point loop: (g, s) = (1.8121+4.4466j, 2.0142+0.5476j), residual 3.5e-17, 613 steps, 1458 evals, 3.00s
+  reversed: back at start: True (distance 4.6e-11), 644 steps, 2.96s
+triangle 0: stay, residual 4.2e-17, 54 steps (141 evals), 0.40s, (g, s) = (2.988+0.000j, 1.154-0.000j)
+triangle 1: moved, residual 2.5e-17, 472 steps (1393 evals), 2.86s, (g, s) = (1.365+1.046j, -0.031-1.089j)
+triangle 2: FAIL after 3055 steps, 12.94s
+triangle 3: stay, residual 2.8e-17, 85 steps (234 evals), 0.53s, (g, s) = (2.988-0.000j, 1.154+0.000j)
+triangle 4: stay, residual 3.1e-17, 47 steps (125 evals), 0.34s, (g, s) = (2.988+0.000j, 1.154-0.000j)
+triangle 5: stay, residual 2.1e-17, 109 steps (303 evals), 0.63s, (g, s) = (2.988-0.000j, 1.154+0.000j)
+median steps 85, median time 0.53s, mean time 0.95s; rejects 1790 of 3297 steps

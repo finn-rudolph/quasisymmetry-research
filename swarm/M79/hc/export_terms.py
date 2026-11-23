@@ -22,3 +22,11 @@ with open(os.path.join(out, 'terms.txt'), 'w') as f:
 X0 = np.load(os.path.join(tmp, 'start_ET1.npy'))
 np.savetxt(os.path.join(out, 'start.txt'), np.column_stack([X0.real, X0.imag]))
 print('terms', n)
+# start point of the auxiliary-variable form (hc_build_aux.jl): X0 and the 36 entries of N at X0, h = 1
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from etfast import ETFast
+S = ETFast(tmp)
+b = S.base(X0[:5], 1.0, X0[9], X0[10])
+x47 = np.concatenate([X0, b['val'][5:]])
+np.savetxt(os.path.join(out, 'start47.txt'), np.column_stack([x47.real, x47.imag]))
+print('start47 written')

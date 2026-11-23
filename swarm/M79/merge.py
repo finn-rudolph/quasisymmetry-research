@@ -6,7 +6,7 @@ union under complex conjugation (h = 1 is real, so conj of a fibre point is a fi
 |K_a & K_b| and the Lincoln-Petersen estimate |K_a| |K_b| / |K_a & K_b| (heuristic: assumes the two sets are
 independent uniform samples of the fibre; runs started at the same point and grown by local loops overlap more than
 that, so the estimate is biased low).  Writes the union to OUT.npy if given.
-usage: merge.py RUNDIR [RUNDIR ...] [--out OUT.npy]
+usage: merge.py RUNDIR|POINTS.npy|prior.json [...] [--out OUT.npy] [--verify]
 """
 import sys, os, json
 import numpy as np
@@ -17,8 +17,18 @@ def main():
     out = None
     if '--out' in args:
         k = args.index('--out'); out = args[k + 1]; args = args[:k] + args[k + 2:]
+    verify = '--verify' in args
+    args = [a for a in args if a != '--verify']
     sets = []
     for d in args:
+        if not os.path.isdir(d):
+            if d.endswith('.json'):
+                dd = json.load(open(d)); K = np.array(dd['re']) + 1j * np.array(dd['im'])
+            else:
+                K = np.load(d)
+            print('%s: %d points (point file)' % (d, len(K)))
+            sets.append(K)
+            continue
         K = np.load(os.path.join(d, 'known.npy'))
         closed = None
         fp = os.path.join(d, 'progress.txt')
@@ -58,6 +68,28 @@ def main():
             label[cand[d < 1e-6]] = lab
     U = allX[reps]
     print('union: %d distinct points (from %d)' % (len(U), len(allX)))
+    if verify:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import bfs
+        bfs.init(os.environ.get('M79_TMP', 'swarm/M79/scratch/tmp'))
+        good = np.zeros(len(U), dtype=bool); worst = 0.0
+        for k, X in enumerate(U):
+            ok, Yp, info = bfs.verify(np.concatenate([X, [1.0 + 0j]]))
+            good[k] = ok and np.max(np.abs(Yp[:11] - X) / np.maximum(np.abs(X), 1.0)) < 1e-6
+            worst = max(worst, info['res'])
+        print('re-verified at h = 1 (Newton, residual <= 1e-14 relative to the term scale, scaled cond < 1e13, '
+              'polished point within 1e-6 of the stored one): %d of %d pass; largest residual %.1e' % (
+                  good.sum(), len(U), worst))
+        U = U[good]
+    # distinctness margin: the smallest pairwise scaled distance in the union (identification threshold 1e-6)
+    dmin = np.inf
+    for a in range(0, len(U), 256):
+        B = U[a:a + 256]
+        D = np.max(np.abs(B[:, None, :] - U[None, :, :]) / np.maximum(np.abs(B), 1.0)[:, None, :], axis=2)
+        for r in range(len(B)):
+            D[r, a + r] = np.inf
+        dmin = min(dmin, D.min())
+    print('union after checks: %d points; smallest pairwise scaled distance %.2e' % (len(U), dmin))
     # conjugation closure of the union
     Uc = np.conj(U)
     key_u = np.round(U[:, 9].real, 4)

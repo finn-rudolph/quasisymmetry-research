@@ -1,10 +1,10 @@
 """M79: recapture probe.  A marked set M of fibre points over h = 1 (a known.npy); fresh random h-loops (random
-triangles 1 -> p1 -> p2 -> 1, |p - 1| log-uniform in [rmin, rmax], edges >= 0.3 from h = 0, not in any run's loop set),
+triangles 1 -> p1 -> p2 -> 1, |p - center| log-uniform in [rmin, rmax], edges >= 0.3 from h = 0, not in any run's loop set),
 each applied to a random point of M (detours as in bfs.py).  A loop that moves its start lands in M (recapture) or
 outside.  Under uniform landing P(recapture | moved) = (|M| - 1) / (D_h - 1), so D_h - 1 ~ (|M| - 1) moved / recaptures
 (heuristic: landings concentrate on sheets near the start, and M is a ball around the run's start, so recaptures are
 more frequent than uniform and the estimate is low).  New points are written to OUT.npy (not added to M).
-usage: probe.py TMP M.npy nloops workers seed OUT.npy [rmin rmax]
+usage: probe.py TMP M.npy nloops workers seed OUT.npy [rmin rmax [center]]   (center 1 or 0, as bfs.py)
 """
 import sys, os, json, time
 import numpy as np
@@ -29,9 +29,10 @@ def main():
     tmp, mf, n, workers, seed, out = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5]), sys.argv[6]
     rmin = float(sys.argv[7]) if len(sys.argv) > 7 else 0.2
     rmax = float(sys.argv[8]) if len(sys.argv) > 8 else 3.0
+    center = float(sys.argv[9]) if len(sys.argv) > 9 else 1.0
     M = np.load(mf)
     rng = np.random.default_rng(seed)
-    loops = bfs.make_loops(seed + 1000, n, rmin, rmax, lassos=())
+    loops = bfs.make_loops(seed + 1000, n, rmin, rmax, lassos=(), center=center)
     starts = rng.integers(len(M), size=n)
     bfs.OPTS.update(maxsteps=2500, depth=1)
     bfs.init(tmp)
