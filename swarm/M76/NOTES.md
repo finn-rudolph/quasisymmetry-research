@@ -1,9 +1,9 @@
-Last updated 2026-11-23 09:10 by M76 (Claude Opus 5.5)
+Last updated 2026-11-23 09:23 by M76 (Claude Opus 5.5)
 
 # M76 notes
 
-Status (09:07): Part A DONE: all five lines exact relative to qexp's J alone (theorem.md; X41's line reductions
-replayed exactly by own code, runs/replay.txt; Singular mod p agrees). Internally checked, not refereed. Now: Part B.
+Status (09:23): Part A DONE (five lines exact, footing qexp's J alone). Part B: chart exact OFF A FINITE SET F of
+points (theorem.md Sec. 5, Theorem B); F explicit (common zeros of 4 multipliers) but not located. Not refereed.
 
 ## Route taken (and why)
 
@@ -43,6 +43,14 @@ mod p cross-check (internal, different method): g_m16, gcd of three 95x95 minors
   decided by rootcheck.py (`runs/rootcheck_cylinders.txt`): every e_U in the row space (rank 96; 95 at r = 4).
   So at every chart point of the two cylinders and every background: no kernel with v_s0 = 0.
 
+## Part B: Theorem B (09:23)
+
+`chart2_elim.py 2 <seeds>` ((r, z) parameters, A2-Macaulay K = 2, per-row factor sets), seeds 0-3 (2-3 min each):
+every final row e_U; factors common to all four, for every U_m: r - 3, 7r + z - 24, 18r^2 - 30r - z + 16 only
+(`runs/chart2_common.txt`). All three decided exactly by the one-parameter method (r = 3: z - 88, 7z - 177 pass;
+z = 24 - 7r: 9 non-unit factors pass; the cylinder: see above). Off them the multipliers have no common factor, so
+the exceptional set F of the chart is finite. Not done: locating F (resultants of factor pairs of degree <= 90).
+
 ## Footing (done 09:07)
 
 `replay.py`: X41's five line reductions replayed from qexp's raw J with own code (pivot sequence from X41's files):
@@ -66,8 +74,14 @@ stage 1 keeps a structural degree-130 common factor for some targets (K = 5, 6);
   at K = 6 it is t^8-t^9. So stage 1 is rerun at K + 1 and combined with K (as on h0 = 0 in the reduced system).
   Stage 2 (6 high normals, K = 1, stage-1 columns deleted): instant, every target e_u, NO common factor on -16, -8.
   Seed 101 (random among all rows) on raw stage 1 stopped by me after 6 CPU-min (too slow; not needed).
-- Part B (chart): `chart_elim.py 6 3 0` running (1428 Macaulay rows over Z[r]; > 4 CPU-min in phase 1, 0.6 GB).
-  `m76lib.load_chart_line(r0)` + the line tools decide any rational exceptional r0 (K = 2 suffices on r = 3 mod p).
+- Part B (chart), r the only parameter: `chart_elim.py 6 3 0` (1428 Macaulay rows over Z[r]) stopped by me at
+  15 CPU-min / 2.15 GB, still in phase 1 (UNFINISHED; needs a C-level elimination or the cluster, >= 8 GB);
+  Singular quotient of the same module mod 65521 (`sing_quot_chart.py 6 3 65521 900`): NO ANSWER at 900 s (1 GB).
+- Part B, (r, z) parameters with A2 linearised (K = 2, 153 rows): `chart2_elim.py` (fmpz_mpoly, per-row factor
+  sets), 2 min per seed; seed 0: every target ends in e_U, 32 non-unit factors (degrees 1..90). Seeds 1-3 running.
+  No common factor => the exceptional set of the chart is FINITE (exact). Loaders for exceptional curves/lines:
+  `load_chart_line` (rational r0), `load_chart_line_alg` (algebraic r0, regular representation; checked against
+  the rational loader at r = 3), `load_chart_curve` (z = polynomial in r).
 
 ## Next steps
 

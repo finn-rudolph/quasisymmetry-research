@@ -1,0 +1,23 @@
+# M76 2026-11-23 09:19: rootcheck.py (K = 2) on the common factors of runs/uelim_chartcands.txt
+line chart:3 K=2 f=7*x + (-177) (degree 1): A over Q(tau0) is 153 x 261, rank 96 (rank_Q 96); 0.1s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 0.3s
+line chart:3 K=2 f=x + (-88) (degree 1): A over Q(tau0) is 153 x 261, rank 96 (rank_Q 96); 0.1s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 0.3s
+line curve:24,-7 K=2 f=x + (-4) (degree 1): A over Q(tau0) is 153 x 261, rank 95 (rank_Q 95); 0.1s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 0.2s
+line curve:24,-7 K=2 f=x + (-1) (degree 1): A over Q(tau0) is 153 x 261, rank 96 (rank_Q 96); 0.1s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 0.3s
+line curve:24,-7 K=2 f=x + (-5) (degree 1): A over Q(tau0) is 153 x 261, rank 96 (rank_Q 96); 0.1s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 0.3s
+line curve:24,-7 K=2 f=22*x + (-75) (degree 1): A over Q(tau0) is 153 x 261, rank 96 (rank_Q 96); 0.2s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 0.4s
+line curve:24,-7 K=2 f=x + 4 (degree 1): A over Q(tau0) is 153 x 261, rank 96 (rank_Q 96); 0.1s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 0.2s
+line curve:24,-7 K=2 f=5*x + (-4) (degree 1): A over Q(tau0) is 153 x 261, rank 96 (rank_Q 96); 0.1s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 0.3s
+line curve:24,-7 K=2 f=16*x^2 + (-39)*x + 12 (degree 2): A over Q(tau0) is 153 x 261, rank 96 (rank_Q 192); 0.7s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 1.8s
+line curve:24,-7 K=2 f=18*x^2 + (-23)*x + (-8) (degree 2): A over Q(tau0) is 153 x 261, rank 96 (rank_Q 192); 0.6s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 1.8s
+line curve:24,-7 K=2 f=20*x^3 + 267*x^2 + (-488)*x + (-192) (degree 3): A over Q(tau0) is 153 x 261, rank 96 (rank_Q 288); 1.8s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 5.3s

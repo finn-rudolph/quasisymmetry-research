@@ -1,0 +1,31 @@
+# M76 2026-11-23 09:23: swarm/sw run M76 swarm/M76/combine2.py scratch/chart2_K2_0.json scratch/chart2_K2_1-2-3.json (chart2_elim.py 2 0; chart2_elim.py 2 1,2,3)
+U1: 4 runs, 3 common factors
+U2: 4 runs, 3 common factors
+U3: 4 runs, 3 common factors
+  r-line r - 3   (common to targets: U1,U2,U3)
+  curve  7*r + z - 24   (common to targets: U1,U2,U3)
+  curve  18*r^2 - 30*r - z + 16   (common to targets: U1,U2,U3)
+## per-seed logs
+chart (r, z), A2-Macaulay K=2: 153 rows; targets ['U1', 'U2', 'U3']
+  seed 0: phase 1 done, 11 rows left; 47.3s
+    target U1: last row e_U: True; 32 non-unit factors, total degrees [1, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 3, 4, 5, 5, 5, 5, 5, 6, 9, 10, 19, 26, 37, 39, 41, 45, 48, 68, 90]
+    target U2: last row e_U: True; 32 non-unit factors, total degrees [1, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 3, 4, 5, 5, 5, 5, 5, 6, 9, 10, 19, 26, 37, 39, 41, 45, 48, 65, 90]
+    target U3: last row e_U: True; 32 non-unit factors, total degrees [1, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 3, 4, 5, 5, 5, 5, 5, 6, 9, 10, 19, 26, 37, 39, 41, 45, 48, 68, 90]
+  seed 0 done; 123.3s
+chart (r, z), A2-Macaulay K=2: 153 rows; targets ['U1', 'U2', 'U3']
+  seed 1: phase 1 done, 10 rows left; 27.8s
+    target U1: last row e_U: True; 54 non-unit factors, total degrees [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 4, 4, 5, 5, 5, 5, 6, 6, 7, 7, 8, 9, 9, 9, 10, 12, 13, 14, 26, 34, 51, 54, 60, 68, 94]
+    target U2: last row e_U: True; 54 non-unit factors, total degrees [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 4, 4, 5, 5, 5, 5, 6, 6, 7, 7, 8, 9, 9, 9, 10, 12, 13, 14, 26, 34, 51, 54, 60, 68, 93]
+    target U3: last row e_U: True; 54 non-unit factors, total degrees [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 4, 4, 5, 5, 5, 5, 6, 6, 7, 7, 8, 9, 9, 9, 10, 12, 13, 14, 26, 34, 51, 54, 60, 68, 94]
+  seed 1 done; 105.8s
+  seed 2: phase 1 done, 13 rows left; 45.7s
+    target U1: last row e_U: True; 37 non-unit factors, total degrees [1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 4, 5, 5, 5, 5, 7, 7, 8, 11, 13, 22, 26, 26, 30, 50, 53, 60, 73, 92]
+    target U2: last row e_U: True; 41 non-unit factors, total degrees [1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 4, 5, 5, 5, 5, 5, 7, 7, 8, 8, 11, 13, 22, 26, 26, 30, 50, 53, 60, 70, 90]
+    target U3: last row e_U: True; 37 non-unit factors, total degrees [1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 4, 5, 5, 5, 5, 7, 7, 8, 11, 13, 22, 26, 26, 30, 50, 53, 60, 68, 90]
+  seed 2 done; 151.0s
+  seed 3: phase 1 done, 13 rows left; 73.2s
+    target U1: last row e_U: True; 38 non-unit factors, total degrees [1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 4, 4, 4, 4, 5, 6, 7, 9, 10, 11, 17, 18, 21, 25, 30, 36, 37, 43, 45, 65, 91]
+    target U2: last row e_U: True; 38 non-unit factors, total degrees [1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 4, 4, 4, 4, 5, 6, 7, 9, 10, 11, 17, 18, 21, 25, 30, 36, 37, 43, 45, 67, 90]
+    target U3: last row e_U: True; 38 non-unit factors, total degrees [1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 4, 4, 4, 4, 5, 6, 7, 9, 10, 11, 17, 18, 21, 25, 30, 36, 37, 43, 45, 69, 93]
+  seed 3 done; 179.4s
+[sw] 10 min since your last sync: update swarm/M76/NOTES.md, then run  swarm/sw sync M76 <TAG> "..."

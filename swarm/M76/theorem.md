@@ -1,6 +1,6 @@
-Last updated 2026-11-23 09:07 by M76 (Claude Opus 5.5)
+Last updated 2026-11-23 09:23 by M76 (Claude Opus 5.5)
 
-# M76: the v_s0 = 0 half of J11 on the five removed lines, for every tau != 0 (exact)
+# M76: the v_s0 = 0 half of J11 on the five removed lines (exact) and on the chart off finitely many points (exact)
 
 Status: written proof with exact computer steps (python-flint over Z[tau] and Q: fraction-free elimination, exact
 division, factorisation, exact ranks; no Groebner basis in the proof). Internally checked, not refereed.
@@ -138,3 +138,41 @@ targets on c = -16, -8, 8, one factor of degree 130 present in every pivot order
 K = 6 (h0 = 0: a quadratic, a quartic, and for s3v a degree-60 factor). Singular mod p shows the intrinsic quotient
 generator at K = 5 has degree 138-139 and at K = 6 is t^8-t^9, so these are artefacts of the bookkeeping; deciding
 them was not pursued once the replay was exact. Logs: `scratch/raw_*.log` (regenerable, `raw_all.sh`).
+
+## 5. The chart (I49): off a finite set of points (exact)
+
+Setting: M75's Sec. 0 (X41's chart D != 0, reduction ACCEPTED; scaled N(r, z, A2), 51 x 29, units r, r+8, r+16,
+r-2, r-8 and z). Now (r, z) are the parameters and only A2 is linearised (K = 2: 153 Macaulay rows, the same K as
+on every line; `chart_mac_test.py`/`mac_test.py`). Lemma 1 holds verbatim with Q[r, z] for Q[tau].
+
+**Lemma 2' (per-row factor sets).** In a fraction-free elimination over Z[r, z] give every row rho a set S(rho) of
+irreducible polynomials: S = {} for the Macaulay rows; S(a rho - b pi) = S(rho) u S(pi); dividing a row by g adds
+the non-unit irreducible factors of g. Then c rho is in Mac_K for a product c of elements of S(rho), a chart unit
+and a nonzero rational. Proof: if c1 rho and c2 pi are in Mac_K, so is c1 c2 (a rho - b pi); if c rho is in Mac_K
+and rho = g rho', then (c g) rho' is. QED
+
+**Theorem B.** Let C_s (s = 0, 1, 2, 3) be the factor sets of the final rows of the eliminations
+`chart2_elim.py 2 0`, `chart2_elim.py 2 1,2,3` (for each U_m; every final row is a nonzero constant times
+e_(0, U_m), asserted). Let F be the set of chart points (r0, z0) at which, for some m, an element of every C_s
+vanishes, minus the three curves below. Then F is finite, and for every (h0, g0) in the chart with
+(g0/h0, 1/h0^2) not in F and every background a, J11(h0, g0, a) restricted to v_s0 = 0 is injective.
+Proof. (a) Off the zero sets of the C_s: Lemmas 2', 1 and Prop. 1. (b) The irreducible factors common to all four
+sets, for each of U1, U2, U3 (`combine2.py`, `runs/chart2_common.txt`): r - 3, 7r + z - 24, 18r^2 - 30r - z + 16.
+On each of these curves the hypothesis of Prop. 1 holds at every chart point and every A2, by the line method of
+Secs. 1-2 with one parameter (`runs/uelim_chartcands.txt`, `runs/uelim_cylinders.txt`, root checks
+`runs/rootcheck_chartcands.txt`, `runs/rootcheck_cylinders.txt`): on r = 3 (parameter z; `m76lib.load_chart_line`)
+the common factors z - 88 and 7z - 177 pass; on z = 24 - 7r (parameter r; `load_chart_curve`) the non-unit common
+factors r - 1, r - 4, r - 5, r + 4, 5r - 4, 22r - 75, 16r^2 - 39r + 12, 18r^2 - 23r - 8, 20r^3 + 267r^2 - 488r - 192
+pass; on z = 18r^2 - 30r + 16 the factors r + 4, 25r - 28, r - 1, r - 4, 5r - 4, 90r^4 - 1691r^3 + 3144r^2 -
+1216r - 768 pass (units such as r + 8, r - 2, 7r - 24 (z = 0) and 9r^2 - 15r + 8 (z = 0) are not chart points).
+(c) Off the three curves a common zero of the four multipliers is a common zero of the c_s' (the multipliers with
+the common factors removed); these have no common factor in Q[r, z] (a common irreducible factor would be common to
+all C_s), so their common zero set in C^2 is finite. QED
+
+Remarks. (1) Theorem B sharpens fact f835a25f (injective off a curve d = 0 of the chart) to "off a finite set of
+points"; F is explicit as a common zero set but not located: its r-coordinates are roots of resultants of factor
+pairs of degree up to 90 (four eliminations, 32-60 factors each), not computed. (2) M75's two common cylinders: the
+line r = -4 is decided as well (common factor z - 424 passes) and is no longer common once four seeds are used.
+(3) With r the only parameter (Macaulay rows z^j A2^k row_i, KZ = 6, KA = 3: 1428 rows) every exceptional set
+would be a finite set of r-lines, but one exact elimination did not finish phase 1 in 15 CPU-min / 2.15 GB and
+the Singular quotient mod 65521 gave no answer in 900 s (unfinished runs).

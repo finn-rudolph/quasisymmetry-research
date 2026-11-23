@@ -168,3 +168,136 @@ def load_chart_curve(zc):
         if key in seen: continue
         seen.add(key); N.append(out)
     return {'z': [str(c) for c in zc]}, ['U1', 'U2', 'U3'], N
+
+def load_chart_line_alg(fc):
+    """X41's chart on the lines r = r0, f(r0) = 0, f = sum fc[i] r^i irreducible over Q of degree d (all conjugate
+    lines at once), z the parameter, A2 the Macaulay variable. Q(r0) = Q[r]/(f) is represented by coordinates in the
+    basis 1, r0, .., r0^(d-1): every row R of M75's scaled N gives the d rows r0^a R (a < d) over Q[z, A2], whose
+    entry in column (key, b) is the b-th coordinate of r0^a R_key. Keys: ((mu..., b), j); the targets (mu = 0, b = 0)
+    are the coordinates of 1 * e_Um (the other coordinates of U_m are ordinary columns). Then c(z) e_(Um, b=0) in the
+    Q[z]-span of these rows (and their A2-shifts) gives c(z) e_Um in the Q(r0)[z, A2]-row module of N(r0, z, A2)."""
+    sys.path.insert(0, 'swarm/M75')
+    import mac
+    fc = [Fraction(c) for c in fc]; d = len(fc) - 1
+    c3, order, Nc = mac.build(11)
+    rmax = max(int(m[0]) for st, lab, row in Nc for f in row.values() for m in f.to_dict())
+    # coordinates of r0^n, n <= rmax + d - 1
+    coord = []
+    v = [Fraction(1)] + [Fraction(0)] * (d - 1)
+    for n in range(rmax + d):
+        coord.append(v)
+        # multiply by r0: shift, reduce r0^d = -sum fc[i]/fc[d] r0^i
+        top = v[-1]; w = [Fraction(0)] + v[:-1]
+        w = [w[i] - top * fc[i] / fc[d] for i in range(d)]
+        v = w
+    N = []; seen = set()
+    for st, lab, row in Nc:
+        for a in range(d):
+            out = {}
+            for k, f in row.items():
+                for m, c in f.to_dict().items():
+                    m = tuple(int(x) for x in m)
+                    cv = Fraction(int(c.p), int(c.q))
+                    for b, x in enumerate(coord[m[0] + a]):
+                        if x:
+                            key = (tuple(k[0]) + (b,), k[1])
+                            dd = out.setdefault(key, {})
+                            dd[(m[1], m[2])] = dd.get((m[1], m[2]), 0) + cv * x
+            out = {k: {mm: v for mm, v in dd.items() if v} for k, dd in out.items()}
+            out = {k: v for k, v in out.items() if v}
+            if not out: continue
+            key = str(sorted((k, sorted(v.items())) for k, v in out.items()))
+            if key in seen: continue
+            seen.add(key); N.append(out)
+    return {'f': [str(c) for c in fc]}, ['U1', 'U2', 'U3'], N
+
+def load_chart_curve_rat(Pc, Qc):
+    """X41's chart on the curve z = P(r)/Q(r) (ascending rational coefficient lists), r the parameter, A2 the Macaulay
+    variable: every row (polynomial in r, z, A2) is multiplied by Q(r)^dz (dz = its z-degree) and z replaced, which
+    gives a polynomial row in (r, A2) with the same row space at every curve point with Q(r0) != 0."""
+    sys.path.insert(0, 'swarm/M75')
+    import mac
+    Pc = [Fraction(c) for c in Pc]; Qc = [Fraction(c) for c in Qc]
+    def pmul(a, b):
+        out = [Fraction(0)] * (len(a) + len(b) - 1)
+        for i, x in enumerate(a):
+            for j, y in enumerate(b): out[i + j] += x * y
+        return out
+    def ppow(a, k):
+        out = [Fraction(1)]
+        for _ in range(k): out = pmul(out, a)
+        return out
+    c3, order, Nc = mac.build(11)
+    N = []; seen = set()
+    for st, lab, row in Nc:
+        dz = max(int(m[1]) for f in row.values() for m in f.to_dict())
+        out = {}
+        for k, f in row.items():
+            dd = {}
+            for m, c in f.to_dict().items():
+                m = tuple(int(x) for x in m)
+                v = Fraction(int(c.p), int(c.q))
+                poly = pmul(ppow(Pc, m[1]), ppow(Qc, dz - m[1]))
+                for i, a in enumerate(poly):
+                    if a: dd[(m[0] + i, m[2])] = dd.get((m[0] + i, m[2]), 0) + v * a
+            dd = {mm: v for mm, v in dd.items() if v}
+            if dd: out[(tuple(k[0]), k[1])] = dd
+        if not out: continue
+        key = str(sorted((k, sorted(v.items())) for k, v in out.items()))
+        if key in seen: continue
+        seen.add(key); N.append(out)
+    return {'P': [str(c) for c in Pc], 'Q': [str(c) for c in Qc]}, ['U1', 'U2', 'U3'], N
+
+def load_chart_curve_quad(c0, c1, c2):
+    """X41's chart on the curve c2(r) z^2 + c1(r) z + c0(r) = 0 (ascending rational coefficient lists), r the parameter,
+    A2 the Macaulay variable. w = c2 z satisfies w^2 + c1 w + c0 c2 = 0, monic over Q[r]; B = Q[r][w]/(that). Every row
+    R = sum_k z^k R_k is replaced by c2^dz R = sum_k c2^(dz-k) w^k R_k and represented in the basis (1, w): the rows
+    w^a c2^dz R (a = 0, 1), entry in column (key, b) = b-th coordinate. At r0 with c2(r0) != 0, B(r0) maps onto C by
+    w -> c2(r0) z0 for every curve point (r0, z0), so membership of e_(Um, b=0) at r0 gives Prop. 1's hypothesis at
+    every curve point over r0. Curve points with c2(r0) = 0 are NOT covered (finitely many; decide them separately)."""
+    sys.path.insert(0, 'swarm/M75')
+    import mac
+    c0 = [Fraction(c) for c in c0]; c1 = [Fraction(c) for c in c1]; c2 = [Fraction(c) for c in c2]
+    def add(a, b):
+        out = [Fraction(0)] * max(len(a), len(b))
+        for i, x in enumerate(a): out[i] += x
+        for i, x in enumerate(b): out[i] += x
+        return out
+    def mul(a, b):
+        out = [Fraction(0)] * (len(a) + len(b) - 1)
+        for i, x in enumerate(a):
+            for j, y in enumerate(b): out[i + j] += x * y
+        return out
+    def neg(a): return [-x for x in a]
+    c0c2 = mul(c0, c2)
+    c3_, order, Nc = mac.build(11)
+    dzmax = max(int(m[1]) for st, lab, row in Nc for f in row.values() for m in f.to_dict())
+    W = [([Fraction(1)], [Fraction(0)])]
+    for n in range(dzmax + 2):
+        al, be = W[-1]
+        W.append((neg(mul(be, c0c2)), add(al, neg(mul(be, c1)))))
+    c2p = [[Fraction(1)]]
+    for _ in range(dzmax): c2p.append(mul(c2p[-1], c2))
+    N = []; seen = set()
+    for st, lab, row in Nc:
+        dz = max(int(m[1]) for f in row.values() for m in f.to_dict())
+        for a in range(2):
+            out = {}
+            for k, f in row.items():
+                for m, c in f.to_dict().items():
+                    m = tuple(int(x) for x in m)
+                    v = Fraction(int(c.p), int(c.q))
+                    for b in range(2):
+                        poly = mul(c2p[dz - m[1]], W[a + m[1]][b])
+                        key = (tuple(k[0]) + (b,), k[1])
+                        for i, x in enumerate(poly):
+                            if x:
+                                dd = out.setdefault(key, {})
+                                dd[(m[0] + i, m[2])] = dd.get((m[0] + i, m[2]), 0) + v * x
+            out = {k: {mm: v for mm, v in dd.items() if v} for k, dd in out.items()}
+            out = {k: v for k, v in out.items() if v}
+            if not out: continue
+            key = str(sorted((k, sorted(v.items())) for k, v in out.items()))
+            if key in seen: continue
+            seen.add(key); N.append(out)
+    return {'c0': [str(x) for x in c0], 'c1': [str(x) for x in c1], 'c2': [str(x) for x in c2]}, ['U1', 'U2', 'U3'], N

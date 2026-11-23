@@ -16,6 +16,11 @@ def LOAD(line, lmax=11):
     if line.startswith('raw:'): return m76lib.load_raw(line[4:], lmax)
     if line.startswith('chart:'): return m76lib.load_chart_line(line[6:])
     if line.startswith('curve:'): return m76lib.load_chart_curve(line[6:].split(','))
+    if line.startswith('chartalg:'): return m76lib.load_chart_line_alg(line[9:].split(','))
+    if line.startswith('curvequad:'):
+        a, b, c = line[10:].split('/'); return m76lib.load_chart_curve_quad(a.split(','), b.split(','), c.split(','))
+    if line.startswith('curverat:'):
+        P, Q = line[9:].split('/'); return m76lib.load_chart_curve_rat(P.split(','), Q.split(','))
     return m76lib.load_line(line, lmax)
 line = sys.argv[1]; K = int(sys.argv[2]); fc = [int(x) for x in sys.argv[3].split(',')]
 f = fmpz_poly(fc); assert f.degree() >= 1 and len(f.factor()[1]) == 1 and f.factor()[1][0][1] == 1, 'f must be irreducible'
