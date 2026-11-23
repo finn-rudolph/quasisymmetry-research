@@ -1,4 +1,4 @@
-Last updated 2026-11-22 20:24 by X41 (Codex), moving-family assistant
+Last updated 2026-11-22 20:31 by X41 (Codex), moving-family assistant
 
 # A C-free necessary low-normal chart for stage 11
 
@@ -44,6 +44,21 @@ three-by-three coefficient matrix L. `scaled_offset_rank.py` checks
 
     det(L)=-r^2*(r+8)^2*K(A,B,r,z)/5511315456.
 
+There is also a short certificate requiring no general module replay.
+Write f_i for shifted source row i. The three linear polynomials are
+exactly
+
+    L0=f2,
+    L1=6*(f0-f3)/r,
+    L2=33*(31*f23-11*f9-2*(r+8)*(10*r-93)*f0)/(803*(r+8)).
+
+Every nonlinear offset term cancels in these three expressions.
+`scaled_offset_short.py` checks this and the determinant identity directly.
+Its18 KB certificate `runs/scaled_offset_short.json.gz` retains the five
+source rows, their original shift normalizations, the three coefficient
+vectors, K, and source hashes. All displayed denominators are existing
+parameter units. This gives a compact arithmetic replay of the claim.
+
 Here K has691 terms, degree7 in A,3 in B,15 in r and9 in z. The script
 also checks termwise that it is, up to a nonzero rational scalar, the
 weight22 transform of the largest factor in the previously recorded
@@ -80,6 +95,36 @@ dense before the remaining original equations are applied. Constant-bearing
 rows and the residual scalar offset must be retained in any further
 analysis. The excluded parameter lines require their separately recorded
 original reductions.
+
+## Exact scalar reduction on the rank-two part
+
+The cross product of the first two coefficient rows has a common factor
+which is an existing parameter unit. Removing it gives a polynomial
+kernel direction p with146,233,286 terms. Where p!=0, every offset
+annihilating these two rows is delta*p. The third row pairs with p to
+give a parameter unit times K. Thus a nonzero-offset solution on this
+chart must have K=0.
+
+Substitution into original shifted rows0,1,9 gives
+
+    f_i(delta*p)=c_i*delta*(l_i+delta*q_i),
+
+where c0=r*(r+8) and c1=c9=r*(r+8)^2, all units on the chart.
+The exact l_i,q_i and their factorizations are in
+`runs/scaled_offset_scalar.json.gz` and `runs/scaled_offset_scalar09.json.gz`.
+All three q_i share a574-term factor J. The two delta-eliminating
+consistencies factor, up to rational and parameter units, as
+
+    l0*q1-l1*q0 = J*R3829,
+    l0*q9-l9*q0 = J*R3258,
+
+where the subscripts give term counts. No J factor is canceled. On J=0
+the original scalar equations still require l0=l1=l9=0. On J!=0,
+both R polynomials are necessary, and a nonzero q_i reconstructs delta.
+If all q_i vanish, their original linear coefficients must vanish too.
+The locus p=0 is separate. Constant-bearing original equations remain
+required in every case. These formulas organize the remaining loci;
+they do not prove their finite parameter projection.
 
 Reproduction: run `scaled_offsets_full.py`, then
 `scaled_offset_module.py --no-products --tag scaled_offset_module_noprod`,

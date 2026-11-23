@@ -1,0 +1,16 @@
+LINEAR g_m16 row2 terms [7, 11, 5]
+PIVOT g_m16 row2_m200 column 2 terms 23
+PIVOT g_m16 row2_m110 column 4 terms 23
+PIVOT g_m16 row2_m020 column 7 terms 23
+PIVOT g_m16 row2_m002 column 9 terms 23
+PIVOT g_m16 row2_m100 column 12 terms 23
+PIVOT g_m16 row2_m010 column 14 terms 23
+PIVOT g_m16 row2_m101 column 5 terms 105
+PIVOT g_m16 row2_m011 column 8 terms 105
+PIVOT g_m16 row2_m001 column 15 terms 105
+PIVOT g_m16 row0_m100 column 1 terms 105
+PIVOT g_m16 row3_m100 column 10 terms 81
+PIVOT g_m16 row0_m010 column 3 terms 105
+PIVOT g_m16 row3_m010 column 11 terms 81
+PIVOT g_m16 row8_m010 column 13 terms 466
+DONE g_m16 degree 3 products True linears 12 pivots 14 status Light-work scheduling bound; partial necessary consequences only seconds 28.71 rss 218652

@@ -1,0 +1,46 @@
+// Last updated 2026-11-22 20:37 by X41 (Codex)
+short=0;ring R=65519,(A,B,r,z,t),lp;ideal I;
+execute(read("swarm/X41/runs/check_modular_chart_p65519.arithinput000.sing"));
+poly P=I[1];
+poly X=I[2];
+poly Y=I[3];
+poly H=I[4];
+poly One=I[5];
+poly AA=I[6];
+poly BB=I[7];
+poly rr=I[8];
+poly zz=I[9];
+poly Unit0Element=I[10];
+poly Unit0Inverse=I[11];
+poly Unit0PCofactor=I[12];
+poly Unit1Element=I[13];
+poly Unit1Inverse=I[14];
+poly Unit1PCofactor=I[15];
+poly Unit2Element=I[16];
+poly Unit2Inverse=I[17];
+poly Unit2PCofactor=I[18];
+poly Unit3Element=I[19];
+poly Unit3Inverse=I[20];
+poly Unit3PCofactor=I[21];
+poly SourceK=I[22];
+ideal Modulus=P;attrib(Modulus,"isSB",1);
+if(reduce(One-1,Modulus)!=0){ERROR("G_COORDINATE");}
+if(reduce(rr*H-1,Modulus)!=0){ERROR("WEIGHTED_R");}
+if(reduce(zz*H^2*t-1,Modulus)!=0){ERROR("WEIGHTED_Z");}
+if(reduce(AA*H^3*t-X,Modulus)!=0){ERROR("WEIGHTED_A");}
+if(reduce(BB*H^5*t^2-Y,Modulus)!=0){ERROR("WEIGHTED_B");}
+if((Unit0Element*Unit0Inverse+P*Unit0PCofactor-1)!=0){ERROR("EXACT_UNIT_BEZOUT_h_over_g");}
+if(reduce(Unit0Element-(H),Modulus)!=0){ERROR("UNIT_PROVENANCE_h_over_g");}
+if((Unit1Element*Unit1Inverse+P*Unit1PCofactor-1)!=0){ERROR("EXACT_UNIT_BEZOUT_g_squared");}
+if(reduce(Unit1Element-(t),Modulus)!=0){ERROR("UNIT_PROVENANCE_g_squared");}
+if((Unit2Element*Unit2Inverse+P*Unit2PCofactor-1)!=0){ERROR("EXACT_UNIT_BEZOUT_original_scaled_guard");}
+if(reduce(Unit2Element-(zz*rr*(rr+8)*(rr+16)*(rr-2)*(rr-8)),Modulus)!=0){ERROR("UNIT_PROVENANCE_original_scaled_guard");}
+if((Unit3Element*Unit3Inverse+P*Unit3PCofactor-1)!=0){ERROR("EXACT_UNIT_BEZOUT_K");}
+matrix CP[4][16];matrix Coordinates[1][4]=AA,BB,rr,zz;int i;int j;
+for(i=1;i<=4;i++){CP[i,1]=1;for(j=2;j<=16;j++){CP[i,j]=reduce(CP[i,j-1]*Coordinates[1,i],Modulus);}}
+print("WEIGHTED_COORDINATES_AND_UNREDUCED_UNIT_WITNESSES_OK");
+poly SourceRemaining=SourceK;poly ComputedK=0;poly term;intvec ex;
+while(SourceRemaining!=0){ex=leadexp(SourceRemaining);if(ex[5]!=0){ERROR("K_SOURCE_USES_T");}term=leadcoef(SourceRemaining);for(i=1;i<=4;i++){if(ex[i]!=0){term=reduce(term*CP[i,ex[i]+1],Modulus);}}ComputedK=reduce(ComputedK+term,Modulus);SourceRemaining=SourceRemaining-lead(SourceRemaining);}
+if(reduce(ComputedK-Unit3Element,Modulus)!=0){ERROR("ACTUAL_K_SUBSTITUTION");}
+if(reduce(ComputedK-Unit3Element+1,Modulus)==0){ERROR("FAULT_INJECTION_MISSED");}
+print("ACTUAL_K_SUBSTITUTION_AND_FAULT_REJECTION_OK");print("MODULAR_FULL_INCIDENCE_CHART_COMPLETE");quit;

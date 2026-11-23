@@ -1,0 +1,2 @@
+GCD g_2 factors [(1, 6, (0, 0, 1))]
+DONE g_2 unique rows 20 normal columns 4 nonzero maximal minors 120 seconds 3.611 rss 44884

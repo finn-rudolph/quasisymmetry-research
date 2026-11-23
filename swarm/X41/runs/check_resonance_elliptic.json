@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "seconds": 0.10164772999996785,
+  "peak_RSS_KB": 496,
+  "limit_reason": null,
+  "fatal_log_messages": [],
+  "updated": "2026-11-22 20:33 by X41 (Codex)",
+  "sources": {
+    "swarm/X41/runs/resonance_elliptic.json": "69da3a29009537d732091a1324eb5a98c466060ed8f1829e7e7d88ca576d5866",
+    "swarm/X41/runs/quadratic_elimination.json": "36382419ae84f61c8411a858699a1e587374e961ade2734bdef0f73d4c4bb23a"
+  },
+  "artifacts": [
+    {
+      "name": "check_resonance_elliptic.arithinput000.sing",
+      "bytes": 43820,
+      "sha256": "6803ac4c33b87ba81924413220403e9d877a1524efa93437874ec02d0386650a",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_resonance_elliptic.arithinput000.sing",
+          "sha256": "6803ac4c33b87ba81924413220403e9d877a1524efa93437874ec02d0386650a"
+        }
+      ]
+    },
+    {
+      "name": "check_resonance_elliptic.sing",
+      "bytes": 2293,
+      "sha256": "6f2cd9751b8ba3fc0da8e4674972b1179687c8d72a6eeccff411e83ee337cbc2",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_resonance_elliptic.sing",
+          "sha256": "6f2cd9751b8ba3fc0da8e4674972b1179687c8d72a6eeccff411e83ee337cbc2"
+        }
+      ]
+    },
+    {
+      "name": "check_resonance_elliptic.solver.txt",
+      "bytes": 98,
+      "sha256": "2a3c1a48f66861882a28a28f2ff8f7a47ac3ea872d9a0f3e87c4228c0ff70979",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_resonance_elliptic.solver.txt",
+          "sha256": "2a3c1a48f66861882a28a28f2ff8f7a47ac3ea872d9a0f3e87c4228c0ff70979"
+        }
+      ]
+    }
+  ],
+  "scope": "Exact independent quartic, invariant/discriminant resultant and projective infinity checks; supports the separately audited smooth genus-one divisor proof on g*(6h+g)*(2h-g)*Delta != 0."
+}

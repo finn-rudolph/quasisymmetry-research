@@ -1,0 +1,35 @@
+PIVOT row_22 col 1 terms [32, 16, 0, 127, 94, 76, 290, 234, 197]
+STEP row_10 terms 1373 seconds 0.261
+STEP row_27 terms 1480 seconds 0.266
+STEP row_43 terms 1375 seconds 0.271
+PIVOT row_10 col 0 terms [34, 0, 0, 162, 120, 94, 379, 316, 268]
+STEP row_27 terms 1707 seconds 0.28
+STEP row_43 terms 1010 seconds 0.283
+PIVOT row_2 col 4 terms [0, 0, 0, 4, 1, 0, 35, 23, 17]
+STEP row_3 terms 227 seconds 0.284
+STEP row_8 terms 227 seconds 0.285
+STEP row_13 terms 0 seconds 0.286
+STEP row_35 terms 0 seconds 0.286
+STEP row_23 terms 227 seconds 0.287
+STEP row_38 terms 0 seconds 0.287
+STEP row_16 terms 649 seconds 0.291
+STEP row_18 terms 682 seconds 0.295
+STEP row_27 terms 1517 seconds 0.304
+STEP row_34 terms 682 seconds 0.307
+STEP row_43 terms 1016 seconds 0.311
+PIVOT row_3 col 5 terms [0, 0, 0, 20, 0, 5, 88, 63, 51]
+STEP row_8 terms 0 seconds 0.312
+STEP row_23 terms 248 seconds 0.313
+STEP row_16 terms 0 seconds 0.313
+STEP row_18 terms 741 seconds 0.318
+STEP row_27 terms 1276 seconds 0.326
+STEP row_34 terms 741 seconds 0.331
+STEP row_43 terms 0 seconds 0.331
+PIVOT row_23 col 3 terms [0, 0, 0, 24, 0, 0, 95, 72, 57]
+STEP row_18 terms 1265 seconds 0.342
+STEP row_27 terms 1960 seconds 0.358
+STEP row_34 terms 1265 seconds 0.37
+B_FREE row_18 terms [488, 420, 357]
+B_FREE row_27 terms [748, 639, 573]
+B_FREE row_34 terms [488, 420, 357]
+DONE complete linear_rows 3 pivots 5 bytes 273440 seconds 0.759 rss 41876

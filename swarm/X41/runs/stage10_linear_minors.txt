@@ -1,0 +1,9 @@
+MINOR (0, 1, 4) terms 2322 common_terms 2322 rss_kb 33488
+MINOR (0, 2, 4) terms 2552 common_terms 2322 rss_kb 34544
+MINOR (0, 4, 5) terms 3896 common_terms 2322 rss_kb 35372
+MINOR (1, 2, 4) terms 2322 common_terms 2322 rss_kb 35692
+MINOR (1, 3, 4) terms 2552 common_terms 2322 rss_kb 35692
+MINOR (2, 3, 4) terms 2782 common_terms 2322 rss_kb 36332
+MINOR (2, 4, 5) terms 3896 common_terms 2322 rss_kb 36812
+MINOR (3, 4, 5) terms 4215 common_terms 2322 rss_kb 37132
+COMPLETE minors 8 common_terms 1862 common_degrees (9, 4, 20, 13) units r^4 + 16*r^3 + 64*r^2 seconds 0.302 rss_kb 37496 bytes 292875

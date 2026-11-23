@@ -1,0 +1,4 @@
+row_18 common 20 factors [(3, 1, [0, 1, 1]), (12, 1, [1, 3, 2])] primitive [(229, [4, 13, 8]), (188, [4, 12, 7]), (154, [3, 11, 7])]
+row_27 common 27 factors [(2, 1, [0, 1, 0]), (3, 1, [0, 1, 1]), (12, 1, [1, 3, 2])] primitive [(349, [5, 15, 10]), (290, [4, 14, 9]), (250, [4, 13, 9])]
+row_34 common 20 factors [(3, 1, [0, 1, 1]), (12, 1, [1, 3, 2])] primitive [(229, [4, 13, 8]), (188, [4, 12, 7]), (154, [3, 11, 7])]
+[sw] 10 min since your last sync: update swarm/X41/NOTES.md, then run  swarm/sw sync X41 <TAG> "..."

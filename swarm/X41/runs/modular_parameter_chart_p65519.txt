@@ -1,0 +1,1 @@
+ORIGINAL_GUARD_AND_K_UNITS 65519 points 1612 seconds 0.821 rss_kb 35528 bytes 162288

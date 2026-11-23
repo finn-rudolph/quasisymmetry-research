@@ -1,0 +1,62 @@
+{
+  "passed": true,
+  "seconds": 0.20215573500900064,
+  "peak_RSS_KB": 20612,
+  "limit_reason": null,
+  "fatal_log_messages": [],
+  "updated": "2026-11-22 20:35 by X41 (Codex)",
+  "sources": {
+    "swarm/X41/runs/scaled_offset_short.json.gz": "d8d57a77be679ac152d399aaa5d1e24ba3215f2793ad86b84e8240412114a8da",
+    "swarm/X41/runs/scaled_offsets_full.json.gz": "e70e32b84ad9041fc296dba6be6ff665d9d8979bf3d1c5440e306d7a5b4339af",
+    "swarm/X41/runs/scaled_affine11.json.gz": "49899f562e5a5cb3d22c0538e832bd98d54cc6bd43f2cb3d5130797e1f71663e",
+    "swarm/X41/runs/affine11.json.gz": "bda4f397cef5946ea1d6e94250584f355d1711ef522c5991e177a6b497e1268b",
+    "swarm/X41/runs/scaled_offset_rank.json.gz": "41ff95d9021635c1adaafc691b1d94f3686a688588480d30a70112f5018ba96e",
+    "swarm/X41/runs/offset11_linear_certificate.json.gz": "197c3281589567141855ceea90a7dae2e66dcfc271ed683b3aa9500c050b62e5"
+  },
+  "source_rows": [
+    0,
+    2,
+    3,
+    9,
+    23
+  ],
+  "scope": "Exact independent selected-source scaling/offset identities, three necessary linear forms and determinant unit*K. On the original parameter chart K!=0 forces all three offsets zero, including C=0. No background is inverted; no finiteness assertion on K=0.",
+  "artifacts": [
+    {
+      "name": "check_scaled_offset_short.arithinput000.sing",
+      "bytes": 119784,
+      "sha256": "5601cb1731973c4c9e96b58229357513bb027ca7ad21bd2e446d109c93b3e240",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_scaled_offset_short.arithinput000.sing",
+          "sha256": "5601cb1731973c4c9e96b58229357513bb027ca7ad21bd2e446d109c93b3e240"
+        }
+      ]
+    },
+    {
+      "name": "check_scaled_offset_short.sing",
+      "bytes": 4360,
+      "sha256": "e64788ab292c68ed36ae30eff106ac22cd75bfe6ba69b387c78bbae1ab60568b",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_scaled_offset_short.sing",
+          "sha256": "e64788ab292c68ed36ae30eff106ac22cd75bfe6ba69b387c78bbae1ab60568b"
+        }
+      ]
+    },
+    {
+      "name": "check_scaled_offset_short.solver.txt",
+      "bytes": 96,
+      "sha256": "4f5c58f95032b0997171096bfef10b97f5459abbb2a029b6b4f532ff7b552eb6",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_scaled_offset_short.solver.txt",
+          "sha256": "4f5c58f95032b0997171096bfef10b97f5459abbb2a029b6b4f532ff7b552eb6"
+        }
+      ]
+    }
+  ]
+}

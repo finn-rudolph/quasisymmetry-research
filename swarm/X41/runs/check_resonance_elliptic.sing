@@ -1,0 +1,50 @@
+// Last updated 2026-11-22 20:33 by X41 (Codex)
+short=0;ring R=0,(a2v,a3v,Z,h0,g0),lp;ideal I;
+execute(read("swarm/X41/runs/check_resonance_elliptic.arithinput000.sing"));
+poly F=I[1];
+poly G=I[2];
+poly cc=I[3];
+poly bb=I[4];
+poly ff=I[5];
+poly D=I[6];
+poly Delta=I[7];
+poly InvI=I[8];
+poly InvJ=I[9];
+poly Ftop=I[10];
+poly Gtop=I[11];
+poly C0=I[12];
+poly C1=I[13];
+poly C2=I[14];
+poly C3=I[15];
+poly C4=I[16];
+poly AtDelta=I[17];
+poly AtInvI=I[18];
+poly AtInvJ=I[19];
+poly Fhom=I[20];
+poly FtopSource=I[21];
+poly Ghom=I[22];
+poly GtopSource=I[23];
+if((F-cc*a3v^2-bb*a3v-ff)!=0){ERROR("F_QUADRATIC_SOURCE");}
+if((cc+4608*(6*h0+g0))!=0){ERROR("F_QUADRATIC_LEADING");}
+if((D-bb^2+4*cc*ff)!=0){ERROR("DOUBLE_COVER_DISCRIMINANT");}
+if((D-C0*a2v^0-C1*a2v^1-C2*a2v^2-C3*a2v^3-C4*a2v^4)!=0){ERROR("ALL_QUARTIC_COEFFICIENTS");}
+if((C4-24576^2)!=0){ERROR("QUARTIC_LEADING_CONSTANT");}
+if((InvI-(12*C4*C0-3*C3*C1+C2^2))!=0){ERROR("BINARY_QUARTIC_I");}
+if((InvJ-(72*C4*C2*C0+9*C3*C2*C1-27*C4*C1^2-27*C3^2*C0-2*C2^3))!=0){ERROR("BINARY_QUARTIC_J");}
+if((27*Delta-4*InvI^3+InvJ^2)!=0){ERROR("INVARIANT_DISCRIMINANT");}
+if((resultant(D,diff(D,a2v),a2v)-24576^2*Delta)!=0){ERROR("DEFINING_RESULTANT");}
+if((subst(subst(Delta,h0,1),g0,6)-AtDelta)!=0){ERROR("EXACT_POINT_Delta");}
+if((subst(subst(InvI,h0,1),g0,6)-AtInvI)!=0){ERROR("EXACT_POINT_InvI");}
+if((subst(subst(InvJ,h0,1),g0,6)-AtInvJ)!=0){ERROR("EXACT_POINT_InvJ");}
+if(AtDelta==0){ERROR("DISCRIMINANT_IDENTICALLY_ZERO");}
+if((FtopSource-Ftop)!=0){ERROR("F_TOP_SOURCE");}
+if((GtopSource-Gtop)!=0){ERROR("G_TOP_SOURCE");}
+poly alpha=49152*h0^2-88576*h0*g0+30464*g0^2-16384;
+if((Ftop-a2v^2*(alpha*a2v-24576*a3v))!=0){ERROR("F_TOP_INFINITY_DIVISOR");}
+if((Gtop-614400*g0^2*a2v^4)!=0){ERROR("G_TOP");}
+if((subst(subst(subst(diff(Fhom,Z),a2v,0),a3v,1),Z,0)-cc)!=0){ERROR("SMOOTH_AT_P");}
+if((subst(subst(subst(Fhom,a2v,1),a3v,alpha/24576),Z,0))!=0){ERROR("Q_ON_CURVE");}
+if((subst(subst(subst(diff(Fhom,a3v),a2v,1),a3v,alpha/24576),Z,0)+24576)!=0){ERROR("SMOOTH_AT_Q");}
+if((subst(subst(subst(Ghom,a2v,1),a3v,alpha/24576),Z,0)-614400*g0^2)!=0){ERROR("G_NONVANISHING_AT_Q");}
+if(D-bb^2+4*cc*ff+1==0){ERROR("FAULT_INJECTION_MISSED");}
+print("QUARTIC_DISCRIMINANT_INFINITY_IDENTITIES_AND_FAULT_REJECTION_OK");print("RESONANCE_ELLIPTIC_AUDIT_COMPLETE");quit;

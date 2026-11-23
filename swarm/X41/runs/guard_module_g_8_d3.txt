@@ -1,0 +1,17 @@
+LINEAR g_8 row2 terms [11, 5, 7]
+PIVOT g_8 row0 column 11 terms 56
+LINEAR g_8 row3 terms [21, 13, 16]
+LINEAR g_8 row7 terms [21, 13, 16]
+LINEAR g_8 row13 terms [11, 5, 7]
+LINEAR g_8 row34 terms [11, 5, 7]
+PIVOT g_8 row8 column 14 terms 73
+LINEAR g_8 row23 terms [21, 13, 16]
+LINEAR g_8 row39 terms [15, 7, 11]
+PIVOT g_8 row1 column 13 terms 248
+PIVOT g_8 row6 column 4 terms 321
+LINEAR g_8 row9 terms [69, 46, 58]
+LINEAR g_8 row19 terms [45, 30, 38]
+LINEAR g_8 row33 terms [45, 30, 38]
+PIVOT g_8 row22 column 8 terms 453
+LINEAR g_8 row27 terms [69, 46, 58]
+DONE g_8 degree 3 products False linears 11 pivots 5 status complete seconds 0.288 rss 36524

@@ -1,0 +1,8 @@
+GCD g_m16 factors [(102, 1, (7, 3, 9))]
+DONE g_m16 unique rows 5 normal columns 3 nonzero maximal minors 5 seconds 0.034 rss 34340
+GCD g_m8 factors [(102, 1, (7, 3, 9))]
+DONE g_m8 unique rows 6 normal columns 3 nonzero maximal minors 8 seconds 0.054 rss 34500
+GCD g_2 factors [(101, 1, (7, 3, 9)), (1, 6, (0, 0, 1))]
+DONE g_2 unique rows 13 normal columns 4 nonzero maximal minors 75 seconds 1.786 rss 36260
+GCD g_8 factors [(102, 1, (7, 3, 9))]
+DONE g_8 unique rows 5 normal columns 3 nonzero maximal minors 5 seconds 0.03 rss 36260

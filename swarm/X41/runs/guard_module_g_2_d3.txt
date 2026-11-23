@@ -1,0 +1,28 @@
+LINEAR g_2 row0 terms [6, 2, 6, 2]
+LINEAR g_2 row3 terms [13, 5, 13, 5]
+LINEAR g_2 row8 terms [20, 9, 20, 9]
+LINEAR g_2 row9 terms [8, 3, 8, 3]
+LINEAR g_2 row10 terms [11, 5, 11, 5]
+LINEAR g_2 row13 terms [20, 9, 20, 9]
+PIVOT g_2 row1 column 21 terms 113
+LINEAR g_2 row4 terms [25, 13, 23, 13]
+LINEAR g_2 row5 terms [6, 2, 6, 2]
+LINEAR g_2 row19 terms [20, 9, 20, 9]
+LINEAR g_2 row23 terms [25, 13, 23, 13]
+LINEAR g_2 row40 terms [20, 9, 20, 9]
+LINEAR g_2 row46 terms [20, 9, 20, 9]
+PIVOT g_2 row14 column 25 terms 110
+LINEAR g_2 row29 terms [25, 13, 23, 13]
+PIVOT g_2 row22 column 24 terms 467
+PIVOT g_2 row2 column 26 terms 323
+LINEAR g_2 row7 terms [21, 12, 21, 12]
+PIVOT g_2 row12 column 1 terms 616
+LINEAR g_2 row15 terms [77, 46, 74, 46]
+LINEAR g_2 row18 terms [39, 22, 39, 22]
+LINEAR g_2 row25 terms [51, 30, 49, 30]
+LINEAR g_2 row39 terms [51, 30, 49, 30]
+LINEAR g_2 row50 terms [77, 46, 74, 46]
+PIVOT g_2 row28 column 5 terms 526
+LINEAR g_2 row33 terms [77, 46, 74, 46]
+LINEAR g_2 row45 terms [62, 34, 62, 34]
+DONE g_2 degree 3 products False linears 21 pivots 6 status complete seconds 0.797 rss 40012

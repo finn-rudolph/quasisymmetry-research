@@ -1,4 +1,4 @@
-# Last updated 2026-11-22 20:24 by X41 (Codex), moving-family assistant
+# Last updated 2026-11-22 20:33 by X41 (Codex), moving-family assistant
 """Polynomial quadratic-column elimination with NO background normalization.
 
 Every retained linear consequence is valid even at C=0. Exact gcds in
@@ -15,6 +15,7 @@ def main():
     ap=argparse.ArgumentParser();ap.add_argument('--no-products',action='store_true')
     ap.add_argument('--tag',default='scaled_offset_module');ap.add_argument('--first-column',type=int,default=-1)
     ap.add_argument('--input',default='scaled_offsets_full')
+    ap.add_argument('--degree',type=int,choices=[2,3],default=2)
     args=ap.parse_args();assert args.tag.replace('_','').isalnum()
     assert args.input.replace('_','').isalnum()
     start=time.time();source=HERE/'runs'/(args.input+'.json.gz')
@@ -23,6 +24,9 @@ def main():
     A,B,r,z=c.gens();zero,one=c.constant(0),c.constant(1)
     units=[r,z,r+8,r+16,r-2,r-8]
     monomials=[(2,0,0),(1,1,0),(1,0,1),(0,2,0),(0,1,1),(0,0,2),(1,0,0),(0,1,0),(0,0,1)]
+    if args.degree==3:
+        monomials=[(a,b,3-a-b) for a in range(3,-1,-1) for b in range(3-a,-1,-1)]+monomials
+    nonlinear_count=len(monomials)-3
     def normalize(R):
         if not any(R):return one,R
         common=None
@@ -39,7 +43,7 @@ def main():
         return factor*q,[p/q for p in R]
     rows=[];initial=[];seen=set()
     for row in d['rows']:
-        if row['constant_terms'] or row['offset_degree']>2:continue
+        if row['constant_terms'] or row['offset_degree']>args.degree:continue
         f=parse(row['polynomial'],old,d['names']);groups=[{} for _ in monomials]
         for mon,co in f.to_dict().items():groups[monomials.index(mon[:3])][mon[3:]]=co
         R=[c.from_dict(t) for t in groups]
@@ -49,22 +53,24 @@ def main():
         initial.append({'id':label,'source_index':row['index'],'labels':row['labels'],'coefficients':list(map(str,R))})
         if row['offset_degree']==1 and not args.no_products:
             for j in range(3):
-                T=[zero]*9
+                T=[zero]*len(monomials)
                 for k in range(3):
-                    ex=[0,0,0];ex[j]+=1;ex[k]+=1;T[monomials.index(tuple(ex))]=R[6+k]
+                    ex=[0,0,0];ex[j]+=1;ex[k]+=1;T[monomials.index(tuple(ex))]=R[nonlinear_count+k]
                 newlabel=label+'_times_'+str(j);rows.append((newlabel,T))
                 initial.append({'id':newlabel,'parent':label,'multiplied_offset_index':j,'coefficients':list(map(str,T))})
-    steps=[];pivots=[];linear=[];remaining=set(range(6));status='complete'
+    steps=[];pivots=[];linear=[];remaining=set(range(nonlinear_count));status='complete'
     while remaining:
         keep=[]
         for label,R in rows:
-            if any(R[:6]):keep.append((label,R))
+            if any(R[:nonlinear_count]):keep.append((label,R))
             elif any(R):
-                linear.append({'id':label,'coefficients':list(map(str,R[6:]))})
-                print('LINEAR',label,'terms',[len(p) for p in R[6:]],flush=True)
+                linear.append({'id':label,'coefficients':list(map(str,R[nonlinear_count:]))})
+                print('LINEAR',label,'terms',[len(p) for p in R[nonlinear_count:]],flush=True)
         rows=keep
         eligible=[(sum(len(p) for p in R),len(R[col]),col,i) for i,(lab,R) in enumerate(rows) for col in remaining if R[col]]
         if not eligible:break
+        active_degree=max(sum(monomials[v[2]]) for v in eligible)
+        eligible=[v for v in eligible if sum(monomials[v[2]])==active_degree]
         if not pivots and args.first_column>=0:
             preferred=[v for v in eligible if v[2]==args.first_column]
             if preferred:eligible=preferred
@@ -87,7 +93,7 @@ def main():
         rows=after
         if status!='complete':break
     for label,R in rows:
-        if not any(R[:6]) and any(R):linear.append({'id':label,'coefficients':list(map(str,R[6:]))})
+        if not any(R[:nonlinear_count]) and any(R):linear.append({'id':label,'coefficients':list(map(str,R[nonlinear_count:]))})
     out={'updated':subprocess.check_output(['date','+%Y-%m-%d %H:%M'],text=True).strip()+' by X41 (Codex)',
          'source_sha256':hashlib.sha256(source.read_bytes()).hexdigest(),'names':names,'monomials':monomials,
          'initial':initial,'steps':steps,'pivots':pivots,'linear_consequences':linear,'status':status,

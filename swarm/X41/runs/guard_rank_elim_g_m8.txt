@@ -1,0 +1,22 @@
+SELECTED g_m8 [(102, (7, 3, 9)), (189, (6, 3, 13)), (189, (6, 3, 13)), (211, (6, 3, 14)), (211, (6, 3, 14)), (256, (6, 4, 15)), (256, (6, 4, 15))]
+RES g_m8 0 1 terms 867 degrees (27, 0, 45) common 867 (27, 0, 45) seconds 2.573 rss 51036
+RES g_m8 0 2 terms 867 degrees (27, 0, 45) common 473 (20, 0, 33) seconds 2.633 rss 52668
+RES g_m8 0 3 terms 951 degrees (27, 0, 48) common 473 (20, 0, 33) seconds 2.692 rss 52668
+RES g_m8 0 4 terms 951 degrees (27, 0, 48) common 473 (20, 0, 33) seconds 2.754 rss 52828
+RES g_m8 0 5 terms 1104 degrees (30, 0, 51) common 22 (3, 0, 6) seconds 2.904 rss 53308
+RES g_m8 0 6 terms 1104 degrees (30, 0, 51) common 22 (3, 0, 6) seconds 3.006 rss 53468
+RES g_m8 1 2 terms 1195 degrees (28, 0, 57) common 22 (3, 0, 6) seconds 3.1 rss 53468
+RES g_m8 1 4 terms 1282 degrees (28, 0, 60) common 22 (3, 0, 6) seconds 3.236 rss 53468
+RES g_m8 1 5 terms 1731 degrees (32, 0, 70) common 22 (3, 0, 6) seconds 3.464 rss 56700
+RES g_m8 1 6 terms 1731 degrees (32, 0, 70) common 22 (3, 0, 6) seconds 3.708 rss 57340
+RES g_m8 2 3 terms 1282 degrees (28, 0, 60) common 22 (3, 0, 6) seconds 3.82 rss 57340
+RES g_m8 2 5 terms 1731 degrees (32, 0, 70) common 22 (3, 0, 6) seconds 4.079 rss 57660
+RES g_m8 2 6 terms 1731 degrees (32, 0, 70) common 22 (3, 0, 6) seconds 4.375 rss 58140
+RES g_m8 3 4 terms 1369 degrees (28, 0, 63) common 22 (3, 0, 6) seconds 4.508 rss 58140
+RES g_m8 3 5 terms 1863 degrees (32, 0, 74) common 22 (3, 0, 6) seconds 4.845 rss 58460
+RES g_m8 3 6 terms 1863 degrees (32, 0, 74) common 22 (3, 0, 6) seconds 5.208 rss 58780
+RES g_m8 4 5 terms 1863 degrees (32, 0, 74) common 22 (3, 0, 6) seconds 5.51 rss 58972
+RES g_m8 4 6 terms 1863 degrees (32, 0, 74) common 22 (3, 0, 6) seconds 5.771 rss 58972
+RES g_m8 5 6 terms 2125 degrees (34, 0, 80) common 22 (3, 0, 6) seconds 6.307 rss 61852
+DONE selected resultants exhausted bytes 114034
+[sw] 10 min since your last sync: update swarm/X41/NOTES.md, then run  swarm/sw sync X41 <TAG> "..."

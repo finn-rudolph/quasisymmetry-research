@@ -1,0 +1,2 @@
+GCD g_m8 factors []
+DONE g_m8 unique rows 12 normal columns 3 nonzero maximal minors 184 seconds 3.849 rss 55584

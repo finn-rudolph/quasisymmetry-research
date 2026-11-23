@@ -1,10 +1,10 @@
-Last updated 2026-11-22 20:22 by X41 (Codex)
+Last updated 2026-11-22 20:34 by X41 (Codex)
 
 # A modular presentation and at least 1,612 characteristic-zero resonances
 
 Evidence: exact finite-field calculations, coefficient-integrality checks, and
-the characteristic-zero argument below. Independent arithmetic replay is
-pending. This is a lower bound for the full normalized first-order failure set,
+the characteristic-zero argument below. Independent Singular replay at BOTH
+primes passed; see `modular_lifts_audit.md`. This is a lower bound for the full normalized first-order failure set,
 not an assertion that its total cardinality is 1,612, and not a reality claim.
 
 ## The returned parameter algebra
@@ -103,6 +103,30 @@ The total degree of the characteristic-zero constructed locus could still be
 larger, and additional components of the full normalized incidence have not
 been ruled out. This argument does not prove that any lifted point is real or
 satisfies the elliptic inequality.
+
+## The full incidence near each lift
+
+`modular_parameter_chart.py` evaluates the original scaled parameter guard and
+the exact K from `scaled_offset_necessity.md` in each degree806 algebra. Both
+are units at both primes, with full polynomial Bezout witnesses in
+`runs/modular_parameter_chart_p<prime>.json`. Thus all1,612 lifts stay on the
+original guard and on K!=0. These extra chart evaluations await independent
+replay; the lower-bound theorem above does not depend on them.
+
+The three exact linear-offset identities in that necessity theorem force the
+low-normal formulas on this open set, including the former C=0 chart. All
+remaining normal and background pivots are parameter units on the original
+guard. Consequently, in a neighborhood of each lifted background, the FULL
+normalized incidence agrees with the constructed four-core incidence, after
+restoring the free top background coordinate a8. The four-core Jacobian is
+invertible, so its parameter/background point is reduced and isolated; with
+a8 restored the local incidence is a smooth affine-line germ.
+
+This is a local statement in the full incidence. It does not rule out another
+background over the same parameter pair, and therefore does not by itself say
+that the parameter pair is isolated in the projection of every possible full
+component. Nor is it a nonlinear-jet exclusion: a separate higher-order
+obstruction is required, as at the previously checked37-adic point.
 
 ## Reproduction and cost
 

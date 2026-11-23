@@ -1,0 +1,8 @@
+SCALAR 0 common terms 2 factors [(1, 1, [0, 0, 1, 0]), (2, 1, [0, 0, 1, 0])]
+SCALAR 0 linear terms 687 factors [(687, 1, [7, 3, 15, 9])]
+SCALAR 0 quadratic terms 2864 factors [(1, 1, [0, 0, 1, 0]), (146, 1, [4, 2, 8, 6]), (574, 1, [6, 3, 14, 9])]
+SCALAR 9 common terms 3 factors [(1, 1, [0, 0, 1, 0]), (2, 2, [0, 0, 1, 0])]
+SCALAR 9 linear terms 796 factors [(796, 1, [7, 3, 16, 9])]
+SCALAR 9 quadratic terms 3188 factors [(1, 1, [0, 0, 1, 0]), (184, 1, [4, 2, 9, 6]), (574, 1, [6, 3, 14, 9])]
+CONSISTENCY primitive factors [(574, 1, [6, 3, 14, 9]), (3258, 1, [11, 5, 23, 15]), (1, 2, [0, 0, 1, 0])]
+DONE bytes 517586 seconds 1.595 rss 58328

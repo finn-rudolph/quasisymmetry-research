@@ -1,15 +1,18 @@
-# Last updated 2026-11-22 20:28 by X41 (Codex), moving-family assistant
+# Last updated 2026-11-22 20:29 by X41 (Codex), moving-family assistant
 """Exact kernel-direction and scalar-offset equations on a rank-two chart.
 
 No saturation, solving, or background division in a necessary equation.
 """
-import gzip,hashlib,json,resource,subprocess,time
+import argparse,gzip,hashlib,json,resource,subprocess,time
 from pathlib import Path
 from flint import fmpq_mpoly_ctx,Ordering
 from affine_reduce import parse
 HERE=Path(__file__).resolve().parent
 
 def main():
+    ap=argparse.ArgumentParser();ap.add_argument('--rows',default='0,1');ap.add_argument('--tag',default='scaled_offset_scalar')
+    args=ap.parse_args();indices=[int(t) for t in args.rows.split(',')];assert len(indices)==2
+    assert args.tag.replace('_','').isalnum()
     start=time.time();module=HERE/'runs/scaled_offset_module_noprod.json.gz';shift=HERE/'runs/scaled_offsets_full.json.gz'
     d=json.loads(gzip.decompress(module.read_bytes()));s=json.loads(gzip.decompress(shift.read_bytes()))
     c=fmpq_mpoly_ctx.get(d['names'],ordering=Ordering.lex);A,B,r,z=c.gens();zero,one=c.constant(0),c.constant(1)
@@ -27,7 +30,7 @@ def main():
     assert not sum((x*y for x,y in zip(b,direction)),zero)
     third=sum((x*y for x,y in zip(rows['row_23'],direction)),zero)
     equations=[]
-    for index in [0,1]:
+    for index in indices:
         row=s['rows'][index];f=parse(row['polynomial'],old,s['names']);groups={}
         for mon,co in f.to_dict().items():groups.setdefault(mon[:3],{})[mon[3:]]=co
         coeff=[zero,zero,zero]
@@ -62,7 +65,7 @@ def main():
          'consistency_factorization':{'unit':str(unit),'factors':[[str(q),int(e)] for q,e in fac]},
          'scope':'On direction!=0 and rankL=2, offset=delta*direction. Nonzero offsets satisfy common_i*(li+delta*qi)=0. Primitive consistency is necessary ONLY when both retained common_i are nonzero.'}
     payload=gzip.compress((json.dumps(out,separators=(',',':'))+'\n').encode(),mtime=0);assert len(payload)<2000000,len(payload)
-    (HERE/'runs/scaled_offset_scalar.json.gz').write_bytes(payload)
+    (HERE/'runs'/(args.tag+'.json.gz')).write_bytes(payload)
     print('DONE bytes',len(payload),'seconds',round(time.time()-start,3),'rss',resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,flush=True)
 
 if __name__=='__main__':main()

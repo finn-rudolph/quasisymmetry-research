@@ -1,0 +1,64 @@
+{
+  "passed": true,
+  "seconds": 64.36217092399602,
+  "peak_RSS_KB": 31712,
+  "limit_reason": null,
+  "fatal_log_messages": [],
+  "updated": "2026-11-22 20:31 by X41 (Codex)",
+  "prime": 65519,
+  "source_denominator_checks": 843,
+  "forward_source_scalars": [
+    "1",
+    "1",
+    "1",
+    "1"
+  ],
+  "sources": {
+    "swarm/X41/runs/modular_parameter_rur_p65519.json": "cb894503727c3b4a26d0b2bc9091b51b8ac1137e45b3543d1c0a12196c21a830",
+    "swarm/X41/runs/modular_parameter_lifts_p65519.json": "ce6b32b97b0082d37b9c28e5447681026bf6532766176b825d4df1d60aa747f6",
+    "rounds/R10/cluster_out/X41_sigma11_regular_plane/regular11_p65519.answer.txt": "d12917e24efa37238fd3fb3fc8e2838d4914791d63dff7bf69614725c6e11cb3",
+    "swarm/X41/cluster/inputs/regular11_p65519.ms": "e394b236116aa1d1d15c05e0d5e60565745af8b55189f6427430be88444464df",
+    "swarm/X41/cluster/inputs/regular11_p0.ms": "f51eddfe452ebfc69910b62faa471a53d6afe5a0fe9a286a3f6ff1bc847c8d3b",
+    "swarm/X41/runs/candidate_forward_reduce.json": "8f956fb7e1eff31439fb2c3e197ef93dc8ff2a9542de19b9aeae6bd33d16022b"
+  },
+  "geometric_parameter_points": 1612,
+  "scope": "Independent Singular RUR, source, Jacobian and unit replay. With prior exact returned-basis dimension checks, proves 1612 distinct nonsingular Q-source special points and therefore at least 1612 distinct Qbar constructed parameter points by Hensel; no upper bound or reverse source inclusion.",
+  "artifacts": [
+    {
+      "name": "check_modular_lifts_p65519.arithinput000.sing",
+      "bytes": 909530,
+      "sha256": "d75d0b2303f024ebb49bade964e2a62975d9049e40fa702233c4d80abb5a86a9",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_modular_lifts_p65519.arithinput000.sing",
+          "sha256": "d75d0b2303f024ebb49bade964e2a62975d9049e40fa702233c4d80abb5a86a9"
+        }
+      ]
+    },
+    {
+      "name": "check_modular_lifts_p65519.sing",
+      "bytes": 179861,
+      "sha256": "0264e471cc7371194ec78a5cc18ab365a914e8ba2eec00b0eed8ba6c2c351b0e",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_modular_lifts_p65519.sing",
+          "sha256": "0264e471cc7371194ec78a5cc18ab365a914e8ba2eec00b0eed8ba6c2c351b0e"
+        }
+      ]
+    },
+    {
+      "name": "check_modular_lifts_p65519.solver.txt",
+      "bytes": 196,
+      "sha256": "d87df53567152b38e1f068cc3c1d58eac20c2c1aa32e83176f4706c94d10daf2",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_modular_lifts_p65519.solver.txt",
+          "sha256": "d87df53567152b38e1f068cc3c1d58eac20c2c1aa32e83176f4706c94d10daf2"
+        }
+      ]
+    }
+  ]
+}

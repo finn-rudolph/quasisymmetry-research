@@ -1,0 +1,55 @@
+{
+  "passed": true,
+  "seconds": 43.48416473099496,
+  "peak_RSS_KB": 24992,
+  "limit_reason": null,
+  "fatal_log_messages": [],
+  "updated": "2026-11-22 20:37 by X41 (Codex)",
+  "prime": 65519,
+  "K_source_coefficient_checks": 691,
+  "sources": {
+    "swarm/X41/runs/modular_parameter_chart_p65519.json": "a8272ef04e73bbffce82e6fb30837fa15e260cda90937d2472af8823b5d7f156",
+    "swarm/X41/runs/modular_parameter_rur_p65519.json": "cb894503727c3b4a26d0b2bc9091b51b8ac1137e45b3543d1c0a12196c21a830",
+    "swarm/X41/runs/modular_parameter_lifts_p65519.json": "ce6b32b97b0082d37b9c28e5447681026bf6532766176b825d4df1d60aa747f6",
+    "swarm/X41/runs/scaled_offset_short.json.gz": "d8d57a77be679ac152d399aaa5d1e24ba3215f2793ad86b84e8240412114a8da"
+  },
+  "scope": "Independent exact weighted-coordinate and original-guard/K-unit checks on every degree806 RUR orbit. Supports full-incidence local necessity at each lifted background; does not isolate a parameter pair from other background components.",
+  "artifacts": [
+    {
+      "name": "check_modular_chart_p65519.arithinput000.sing",
+      "bytes": 184925,
+      "sha256": "21d954bdb35747e87d1bc93731d4b60821ad0d8fdc599091f985f8ab68ce5568",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_modular_chart_p65519.arithinput000.sing",
+          "sha256": "21d954bdb35747e87d1bc93731d4b60821ad0d8fdc599091f985f8ab68ce5568"
+        }
+      ]
+    },
+    {
+      "name": "check_modular_chart_p65519.sing",
+      "bytes": 2450,
+      "sha256": "6b465735974f4681ab691191ed75ebd629fd3abd99be71f9db9b528900434ede",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_modular_chart_p65519.sing",
+          "sha256": "6b465735974f4681ab691191ed75ebd629fd3abd99be71f9db9b528900434ede"
+        }
+      ]
+    },
+    {
+      "name": "check_modular_chart_p65519.solver.txt",
+      "bytes": 136,
+      "sha256": "11c027a65ddc95408c7a61d5dd3aaf6ac5b74ab29a6a29c5692344ba4d33adc2",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_modular_chart_p65519.solver.txt",
+          "sha256": "11c027a65ddc95408c7a61d5dd3aaf6ac5b74ab29a6a29c5692344ba4d33adc2"
+        }
+      ]
+    }
+  ]
+}

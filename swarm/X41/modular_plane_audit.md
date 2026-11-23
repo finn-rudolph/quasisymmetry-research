@@ -56,7 +56,9 @@ transformation matrix establishing that reverse membership, and it was
 not manufactured by rerunning a solver.
 
 Consequently equality with the entire source scheme remains a claim
-supported by the completed msolve computations at two primes. Reducedness,
-distinct geometric point counts and characteristic-zero degree also remain
-separate questions. The independently proved characteristic-zero finite
-container is unaffected by this limitation.
+supported by the completed msolve computations at two primes. Subsequent
+independent RUR and Jacobian checks in `modular_lifts_audit.md` establish
+reducedness of the returned algebra, its distinct point count, and a
+characteristic-zero lower bound without that reverse inclusion. The exact
+characteristic-zero total degree remains open. The independently established
+characteristic-zero finite container is unaffected by this limitation.

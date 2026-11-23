@@ -1,6 +1,16 @@
-Last updated 2026-11-22 20:28 by X41 (Codex)
+Last updated 2026-11-22 20:39 by X41 (Codex)
 
 Status: RESUMED by explicit user/orchestrator instruction. Turn1 report archived as result_turn1.md; the active target is all-parameter Sigma10 and Gamma11.
+
+## 2026-11-22 20:39: independent 1,612-point theorem, local full charts, and cubic rank loci
+
+- Both independent Singular RUR/Jacobian replays PASSED (about65s/32MB each). modular_lifts_audit.md verifies squarefree degree806 P, all56 parameter relations, coordinate graphs, four literal Q-forward source equations, all16 differentiated entries, determinant and unit Bezout; all843 source coefficients p-integral. Therefore at least1,612 DISTINCT Qbar parameter pairs occur in the actual normalized stage11 failure set. No reverse source inclusion or characteristic-zero total-degree claim is needed. parameter_lifts.md contains the Hensel/algebraicity proof.
+- Both independent weighted-chart replays also PASSED (36/43s,<26MB): A,B,r,z maps, original parameter guard and K are units on all806 sign orbits. Together with independently checked short C-free K identities this proves each lifted BACKGROUND has full normalized incidence germ equal to the constructed germ times freea8, hence a smooth1-dimensional germ. This does not exclude other backgrounds/components over the same parameter pair. modular_chart_audit.md, scaled_offset_short_audit.md, modular_parameter_chart.*.
+- New exact geometric interpretation independently checked: on g(6h+g)(2h-g)*Delta!=0, the constructed stage9 cubic is a smooth genus-one curve with rational infinity pointsP,Q. Its infinity divisor is2P+Q; the stage10 function has poles5P+4Q, hence nine zeros whose group-law sum is4Q withoriginP. Delta is an explicit285-term discriminant, nonzero at(1,6). resonance_curve.md; resonance_elliptic.py/json/txt; independent check_resonance_elliptic.*. This is a constructed-family interpretation, not fullnecessity.
+- Generic stage11 no-product CUBIC offset module gives14 linear consequences, and anchored maximal-minor gcd is onlyr^2(r+8)^2 (unit onguard). Fixed(r,z)=(6,1) rank-drop ideal has degree3 at BOTH primes, all364 minors retained; so minors alone are not globally a unit ideal. Moving assistant is deriving a smaller finite background cover by eliminating B powers. No gcd1=>unit inference.
+- Stage10-only filtered cubic module gives6 necessary linear rows and8 nonzero maximal minors. Their common nonunit factor has1862terms; it is not divisible by the old explicit C polynomial under the current scaling. stage10_linear_minors.* records all exact determinants, with no completeness claim. First final-save had an fmpz serialization error, repaired and successfully replayed in0.8s/37MB.
+- On EACH of the four separately reduced ORIGINAL guard lines (-16,-8,2,8), degree3 no-product offset modules remove the common K factor. Exact necessary B-resultants yield a22-term cubic Q_r(A,z), degree3 inA/6inz. Structure assistant is constructing finite-cover/properness exclusions using remaining original rows; linear consequences alone do not yet exclude these lines. All current small runs finished.
+- Main affine10_Q_local6 remains active, latest5462s/2.21GB under6GB/10500s. New generic finite-characteristic certificate request is REQ; other full/Q cluster jobs have no newOUT. No result.md.
 
 ## 2026-11-22 20:28: generic finite-characteristic certificate request
 

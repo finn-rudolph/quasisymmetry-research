@@ -1,0 +1,7 @@
+GCD K_R3829 terms 1 degrees (0, 0, 0, 0)
+GCD K_R3258 terms 1 degrees (0, 0, 0, 0)
+GCD R3829_R3258 terms 1 degrees (0, 0, 0, 0)
+DIVISION R3829_by_K quotient_terms 286 remainder_terms 4451 remainder_degrees (12, 6, 29, 17)
+DIVISION R3258_by_K quotient_terms 183 remainder_terms 3593 remainder_degrees (11, 5, 27, 16)
+DIVISION R3829_by_R3258 quotient_terms 4 remainder_terms 4091 remainder_degrees (12, 6, 25, 16)
+DONE bytes 535702 seconds 0.834 rss 45996

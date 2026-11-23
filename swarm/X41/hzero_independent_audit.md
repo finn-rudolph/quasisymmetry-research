@@ -1,4 +1,4 @@
-Last updated 2026-11-22 20:27 by X41 (Codex), independent assistant
+Last updated 2026-11-22 20:29 by X41 (Codex), independent assistant
 
 # Independent audit of the full normalized h=0 exclusion
 

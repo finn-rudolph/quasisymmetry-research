@@ -1,0 +1,6 @@
+INPUT all364 minors;nonzero 260 zero 104 maxterms 60
+SOLVING 65521 rows 260 input_bytes 102723 lint WARN: duplicate-polynomial x26
+RESULT 65521 basis basis_elements 2 vdim 3 seconds 0.038 rss_kb 40284
+SOLVING 65519 rows 260 input_bytes 102860 lint WARN: duplicate-polynomial x26
+RESULT 65519 basis basis_elements 2 vdim 3 seconds 0.038 rss_kb 54404
+DONE seconds 0.992 rss 54724

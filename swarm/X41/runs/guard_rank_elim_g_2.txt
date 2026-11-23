@@ -1,0 +1,23 @@
+SELECTED g_2 [(101, (7, 3, 9)), (188, (6, 3, 13)), (188, (6, 3, 13)), (210, (6, 3, 14)), (255, (6, 4, 15)), (255, (6, 4, 15)), (255, (6, 4, 15))]
+RES g_2 0 1 terms 848 degrees (26, 0, 45) common 848 (26, 0, 45) seconds 1.454 rss 39220
+RES g_2 0 2 terms 848 degrees (26, 0, 45) common 462 (19, 0, 33) seconds 1.505 rss 40748
+RES g_2 0 3 terms 929 degrees (26, 0, 48) common 462 (19, 0, 33) seconds 1.555 rss 40908
+RES g_2 0 4 terms 1086 degrees (29, 0, 51) common 22 (3, 0, 6) seconds 1.692 rss 41388
+RES g_2 0 5 terms 1086 degrees (29, 0, 51) common 22 (3, 0, 6) seconds 1.774 rss 41548
+RES g_2 0 6 terms 1086 degrees (29, 0, 51) common 22 (3, 0, 6) seconds 1.859 rss 41548
+RES g_2 1 2 terms 1173 degrees (27, 0, 57) common 22 (3, 0, 6) seconds 2.005 rss 41548
+RES g_2 1 4 terms 1699 degrees (31, 0, 70) common 22 (3, 0, 6) seconds 2.269 rss 43660
+RES g_2 1 5 terms 1699 degrees (31, 0, 70) common 22 (3, 0, 6) seconds 2.439 rss 44140
+RES g_2 1 6 terms 1699 degrees (31, 0, 70) common 22 (3, 0, 6) seconds 2.616 rss 44140
+RES g_2 2 3 terms 1257 degrees (27, 0, 60) common 22 (3, 0, 6) seconds 2.734 rss 44140
+RES g_2 2 4 terms 1699 degrees (31, 0, 70) common 22 (3, 0, 6) seconds 2.957 rss 44300
+RES g_2 2 5 terms 1699 degrees (31, 0, 70) common 22 (3, 0, 6) seconds 3.257 rss 44460
+RES g_2 2 6 terms 1699 degrees (31, 0, 70) common 22 (3, 0, 6) seconds 3.432 rss 44780
+RES g_2 3 4 terms 1827 degrees (31, 0, 74) common 22 (3, 0, 6) seconds 3.636 rss 44780
+RES g_2 3 5 terms 1827 degrees (31, 0, 74) common 22 (3, 0, 6) seconds 3.879 rss 45260
+RES g_2 3 6 terms 1827 degrees (31, 0, 74) common 22 (3, 0, 6) seconds 4.135 rss 45260
+RES g_2 4 5 terms 2087 degrees (33, 0, 80) common 22 (3, 0, 6) seconds 4.577 rss 46060
+RES g_2 4 6 terms 2097 degrees (33, 0, 80) common 22 (3, 0, 6) seconds 5.028 rss 46060
+RES g_2 5 6 terms 2097 degrees (33, 0, 80) common 22 (3, 0, 6) seconds 5.511 rss 46700
+DONE selected resultants exhausted bytes 83573
+[sw] 10 min since your last sync: update swarm/X41/NOTES.md, then run  swarm/sw sync X41 <TAG> "..."

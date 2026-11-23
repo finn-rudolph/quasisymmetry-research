@@ -1,0 +1,21 @@
+SELECTED g_m16 [(102, (7, 3, 9)), (189, (6, 3, 13)), (189, (6, 3, 13)), (211, (6, 3, 14)), (211, (6, 3, 14)), (256, (6, 4, 15)), (256, (6, 4, 15))]
+RES g_m16 0 1 terms 867 degrees (27, 0, 45) common 867 (27, 0, 45) seconds 0.848 rss 40092
+RES g_m16 0 2 terms 867 degrees (27, 0, 45) common 473 (20, 0, 33) seconds 0.911 rss 41884
+RES g_m16 0 3 terms 951 degrees (27, 0, 48) common 473 (20, 0, 33) seconds 0.974 rss 41884
+RES g_m16 0 4 terms 951 degrees (27, 0, 48) common 473 (20, 0, 33) seconds 1.039 rss 42044
+RES g_m16 0 5 terms 1104 degrees (30, 0, 51) common 22 (3, 0, 6) seconds 1.158 rss 42684
+RES g_m16 0 6 terms 1104 degrees (30, 0, 51) common 22 (3, 0, 6) seconds 1.26 rss 42684
+RES g_m16 1 2 terms 1195 degrees (28, 0, 57) common 22 (3, 0, 6) seconds 1.36 rss 42844
+RES g_m16 1 4 terms 1282 degrees (28, 0, 60) common 22 (3, 0, 6) seconds 1.482 rss 42844
+RES g_m16 1 5 terms 1731 degrees (32, 0, 70) common 22 (3, 0, 6) seconds 1.687 rss 47068
+RES g_m16 1 6 terms 1731 degrees (32, 0, 70) common 22 (3, 0, 6) seconds 1.889 rss 47068
+RES g_m16 2 3 terms 1282 degrees (28, 0, 60) common 22 (3, 0, 6) seconds 2.009 rss 47068
+RES g_m16 2 5 terms 1731 degrees (32, 0, 70) common 22 (3, 0, 6) seconds 2.22 rss 48188
+RES g_m16 2 6 terms 1731 degrees (32, 0, 70) common 22 (3, 0, 6) seconds 2.43 rss 48188
+RES g_m16 3 4 terms 1369 degrees (28, 0, 63) common 22 (3, 0, 6) seconds 2.572 rss 48188
+RES g_m16 3 5 terms 1863 degrees (32, 0, 74) common 22 (3, 0, 6) seconds 2.833 rss 49788
+RES g_m16 3 6 terms 1863 degrees (32, 0, 74) common 22 (3, 0, 6) seconds 3.092 rss 50428
+RES g_m16 4 5 terms 1863 degrees (32, 0, 74) common 22 (3, 0, 6) seconds 3.37 rss 50748
+RES g_m16 4 6 terms 1863 degrees (32, 0, 74) common 22 (3, 0, 6) seconds 3.652 rss 52988
+RES g_m16 5 6 terms 2125 degrees (34, 0, 80) common 22 (3, 0, 6) seconds 4.172 rss 53948
+DONE selected resultants exhausted bytes 127879

@@ -1,0 +1,10 @@
+ROWS [('row_2', [39, 24, 17]), ('row_3', [94, 64, 48]), ('row_8', [116, 80, 61]), ('row_13', [50, 31, 22]), ('row_35', [50, 31, 22]), ('row_23', [114, 76, 58]), ('row_38', [76, 51, 34]), ('row_10', [470, 363, 290]), ('row_16', [270, 205, 165]), ('row_18', [317, 239, 189]), ('row_22', [449, 344, 273]), ('row_27', [598, 455, 362]), ('row_34', [317, 239, 189]), ('row_43', [470, 363, 291])]
+DIFFERENCE10_43 [467, 361, 291]
+SMALLDIFF ['(5, 2, 14, 9)', '(5, 2, 13, 8)', '(4, 1, 12, 8)']
+MINOR row_23 terms 895 gcdterms 895 gcddegrees (7, 3, 19, 9)
+MINOR row_10 terms 2322 gcdterms 3 gcddegrees (0, 0, 4, 0)
+MINOR row_18 terms 1803 gcdterms 3 gcddegrees (0, 0, 4, 0)
+MINOR row_27 terms 2552 gcdterms 3 gcddegrees (0, 0, 4, 0)
+MINOR row_34 terms 1803 gcdterms 3 gcddegrees (0, 0, 4, 0)
+MINOR row_43 terms 2322 gcdterms 3 gcddegrees (0, 0, 4, 0)
+FINALGCD r^4 + 16*r^3 + 64*r^2

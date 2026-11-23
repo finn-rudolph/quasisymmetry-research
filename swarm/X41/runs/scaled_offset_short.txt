@@ -1,0 +1,1 @@
+CHECKED 5 source rows,3 explicit linear combinations,unit*K determinant;bytes 18414 seconds 0.127
