@@ -1,4 +1,4 @@
-Last updated 2026-11-23 16:17 by M81 (Claude Opus 5.5)
+Last updated 2026-11-23 16:30 by M81 (Claude Opus 5.5)
 
 # M81 notes
 
@@ -57,3 +57,14 @@ Cluster request ARCS written (`cluster/README.md`), not yet registered.
   steps; such steps have no rows (counted as nfail).
 - Arcs cross h = 1 at real points not in M79's union (about 20 per 30 arcs, all in D_ell): E_T(R) over h = 1 has more
   real points than the union holds (by-product; not certified).
+
+## 16:30
+- xcheck_iv.py (mpmath iv, the M65 referee's code driven by M81's records) at 45 points: Krawczyk PASS at 45
+  (X 2^-80 or 2^-65), all five signs agree (xcheck_iv.txt, xcheck_iv_2.txt).
+- Closest spot on the arcs so far: arc 7900 plus near (h, g, s) = (1.762-1.767, -0.217, 0.08): core[9], core[5],
+  core[8] change sign within dh = 0.005, core[6] and core[17] stay at 1e-12.4 .. 1e-12.7. refine.py at the arc
+  minimum and at the three sign changes: all five rows certified non-zero at each (scratch/refine.jsonl).
+- gscan.py (stage-9 cover, not E_T): continuing a stage-9 point in g at fixed h = 1, s: N falls like |g|^2 .. |g|^3
+  as g -> 0 (from 1e-6.2 at g = -5 to 1e-11.2 at g = -0.09, index 813's sheet; scratch/gscan.txt): the rows vanish
+  on the cover at g = 0 in CORE10's chart; the small N near g = 0 is structural.
+- The cluster job ARCS runs checkout 12a32a9 (16:00 version of arcs.py: rows every step, slower but same method).

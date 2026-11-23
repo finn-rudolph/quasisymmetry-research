@@ -1,0 +1,12 @@
+index  52141: mpmath iv 400 bits, P 2^-119, X 2^-65: Krawczyk PASS; signs +--+- (arb run: +--+-) AGREE; |x - x25| rel 2.5e-25; 12 s
+index  36994: mpmath iv 400 bits, P 2^-119, X 2^-65: Krawczyk PASS; signs ---+- (arb run: ---+-) AGREE; |x - x25| rel 2.0e-25; 12 s
+index  47883: mpmath iv 400 bits, P 2^-119, X 2^-65: Krawczyk PASS; signs +++++ (arb run: +++++) AGREE; |x - x25| rel 2.7e-25; 12 s
+index  45912: mpmath iv 400 bits, P 2^-119, X 2^-65: Krawczyk PASS; signs +-+-- (arb run: +-+--) AGREE; |x - x25| rel 2.9e-25; 12 s
+index  47624: mpmath iv 400 bits, P 2^-119, X 2^-65: Krawczyk PASS; signs --+-+ (arb run: --+-+) AGREE; |x - x25| rel 3.0e-25; 12 s
+index  75196: mpmath iv 400 bits, P 2^-119, X 2^-65: Krawczyk PASS; signs -++-- (arb run: -++--) AGREE; |x - x25| rel 1.8e-25; 11 s
+index  52050: mpmath iv 400 bits, P 2^-119, X 2^-65: Krawczyk PASS; signs --+-- (arb run: --+--) AGREE; |x - x25| rel 1.1e-25; 12 s
+index  46998: mpmath iv 400 bits, P 2^-119, X 2^-65: Krawczyk PASS; signs ++-+- (arb run: ++-+-) AGREE; |x - x25| rel 3.1e-25; 11 s
+index  53465: mpmath iv 400 bits, P 2^-119, X 2^-65: Krawczyk PASS; signs -+--- (arb run: -+---) AGREE; |x - x25| rel 6.9e-26; 10 s
+index  52174: mpmath iv 400 bits, P 2^-119, X 2^-65: Krawczyk PASS; signs +---+ (arb run: +---+) AGREE; |x - x25| rel 2.3e-25; 9 s
+index  51626: mpmath iv 400 bits, P 2^-119, X 2^-65: Krawczyk PASS; signs ---+- (arb run: ---+-) AGREE; |x - x25| rel 3.0e-25; 9 s
+[sw] 11 min since your last sync: update swarm/M81/NOTES.md, then run  swarm/sw sync M81 <TAG> "..."

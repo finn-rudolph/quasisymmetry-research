@@ -53,6 +53,11 @@ and log10 |rho| -7.45, -8.64, -9.44, -10.92, -10.92 (13aaadad: -7.5, -8.6, -9.4,
   At 400 bits / box 2^-120 this holds at 1123 points; the four points closest to g = s = 0 (52754, 52979 in D_ell;
   53453, 53478 outside) needed 1000 bits / box 2^-300 (rows there are 1e-15.6 .. 1e-20 of their term scale), where
   all five signs certify (`scratch/points_hp.jsonl`; match 1e-287).
+- **Second implementation (internally checked):** steps 3-4 redone in mpmath iv with the code of M65's referee
+  (`xcheck_iv.py`, from `swarm/M65/review/ref_iv_transport.py`; shares with `c10.py` only the CORE10 file, the
+  25-digit start and the 40-digit parameter midpoints) at 45 points (30 random in D_ell, 10 random outside, seed 8181,
+  and the five 400-bit points with the smallest N): Krawczyk PASS at all 45 (34 with X 2^-80, 11 with 2^-65), the five
+  signs agree at all 45 (`xcheck_iv.txt`, `xcheck_iv_2.txt`).
 - **Which rows carry the exclusion:** all five, at every point; no row is zero at any certified point.
   **No row has a constant sign** on the sample: in D_ell core[8] is + at 192 and - at 242 points, core[5] 237/197,
   core[9] 206/228, core[6] 257/177, core[17] 212/222; **all 32 sign patterns occur** among the 434 points in D_ell

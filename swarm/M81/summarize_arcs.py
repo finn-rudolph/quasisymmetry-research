@@ -145,3 +145,38 @@ for i, d, a in halves:
             par[find(c['index'])] = find(i)
 comps = Counter(find(r['index']) for r in R)
 print('start points grouped by arcs through them: %d groups; sizes %s' % (len(comps), sorted(comps.values(), reverse=True)[:15]))
+
+# h-turning points from the kept points (every 25th step): direction changes of h by more than 1e-6
+nt = 0; nth = 0
+for i, d, a in halves:
+    hs = [k['h'] for k in a.get('keep', []) if 'h' in k and 'stop' not in k]
+    dh = np.diff(hs)
+    dh = dh[np.abs(dh) > 1e-6]
+    c = int(np.sum(np.sign(dh[1:]) != np.sign(dh[:-1]))) if len(dh) > 1 else 0
+    nt += c; nth += c > 0
+print('h-turning points read from the kept points (every 25th step): %d on %d of %d half-arcs' % (nt, nth, len(halves)))
+
+# N against |g| along the arcs (kept points with rows, the half-arc minima, and the sign-change points)
+pts = []
+for i, d, a in halves:
+    for k in a.get('keep', []):
+        if 'rho' in k:
+            pts.append((k['g'], k['s'], k['h'], k['N'], i, d, k))
+P = np.array([[p[0], p[1], p[2], p[3]] for p in pts])
+if len(P):
+    lg = np.log10(np.abs(P[:, 0])); lN = np.log10(P[:, 3])
+    A = np.column_stack([np.ones(len(P)), lg, np.log10(np.abs(P[:, 1])), np.log10(np.abs(P[:, 2]))])
+    c, *_ = np.linalg.lstsq(A, lN, rcond=None)
+    z = lN - A @ c
+    print('\nalong the arcs (%d kept points with rows): log10 N = %.2f + %.2f log10|g| + %.2f log10|s| + %.2f log10|h| '
+          '(residual std %.2f)' % (len(P), c[0], c[1], c[2], c[3], np.std(z)))
+    for lo, hi in ((0, 0.01), (0.01, 0.1), (0.1, 1), (1, 3), (3, 10), (10, 1e9)):
+        m = (np.abs(P[:, 0]) >= lo) & (np.abs(P[:, 0]) < hi)
+        if m.sum():
+            print('   |g| in [%g, %g): %5d kept points, log10 N median %.2f, min %.2f' % (lo, hi, m.sum(), np.median(lN[m]), lN[m].min()))
+    o = np.argsort(z)[:8]
+    print('   furthest below the fit (anomalously small for their g, s, h):')
+    for k in o:
+        g, s, h, N, i, d, rec = pts[k]
+        print('     start %6d %-5s (h, g, s) = (%.4f, %.4f, %.4f): log10 N %.2f, %.2f below the fit; rows %s' % (
+            i, d, h, g, s, math.log10(N), -z[k], ' '.join('%.1f' % math.log10(abs(x)) for x in rec['rho'])))
