@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/home/d92/Code/mhd/swarm/X41/check_constructed_boundary_jets.py", line 66, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/home/d92/Code/mhd/swarm/X41/check_constructed_boundary_jets.py", line 62, in main
+    for v in kernels:assert sum(c*v[k] for k,c in nonzero)==0,'INDEPENDENT_INTEGER_KERNEL_PAIRING_FAILED';pairings+=1
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: INDEPENDENT_INTEGER_KERNEL_PAIRING_FAILED
+[sw] 10 min since your last sync: update swarm/X41/NOTES.md, then run  swarm/sw sync X41 <TAG> "..."

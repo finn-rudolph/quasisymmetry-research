@@ -1,0 +1,42 @@
+{
+  "updated": "2026-11-22 23:25 by X41 (Codex)",
+  "passed": true,
+  "P_of_g_squared_irreducible_degree": 1612,
+  "nonsquare_norm_witness": {
+    "prime": 101,
+    "residue_degree": 626,
+    "norm_t": 27,
+    "Euler_power": 100
+  },
+  "seed": {
+    "prime": 37,
+    "t": 28,
+    "P_value": 0,
+    "P_derivative": 2,
+    "X_Y_H": [
+      26,
+      29,
+      2
+    ],
+    "g": 19,
+    "a2_a3_h": [
+      13,
+      33,
+      1
+    ]
+  },
+  "seconds": 1.005699307002942,
+  "peak_RSS_KB": 64404,
+  "sources": {
+    "swarm/X41/runs/rur_candidate_P.json.gz": "92687c5e832cf34022ae792013bc8fde16623e395fa441109aa4cf87d37aaf55",
+    "swarm/X41/runs/rur_P_irreducibility.json.gz": "80cfac5650600d4a2749230dd73cda46c121d66c681a6307200e04d7bf030741",
+    "swarm/X41/runs/rur_P_sign_extension.json.gz": "fee0228073b1a2dea6d090c8ccf2d9484bbc379a87eca5297c14a03b9752ff57",
+    "swarm/X41/runs/rur_prime37_identify.json.gz": "b35d22d4e50e3777ca16481c9b0baa2a98d0f054e777362cf2bb63dfde2e7b4c",
+    "swarm/X41/runs/check_rur_irreducibility.json": "7d25a28b71b80e721185c96c3e766d956cca0bee5ff68912c02b2f2309949f07",
+    "swarm/X41/runs/rur_smooth_NX_k1024.json.gz": "699556a280bab478b7bc858783c64383f33678015d202d7495574e4bf94f4832",
+    "swarm/X41/runs/rur_smooth_NY_k1024.json.gz": "529fa12144ec79ee578f7dc7fc84f4007884321f1763003d26e21e36ba8a61b7",
+    "swarm/X41/runs/rur_smooth_NH_k1024.json.gz": "77cdbb7a9fda739cea5e353a58ade767dfbb1027a9d7955873f9bb41a1dc6c9e"
+  },
+  "fault_rejected": true,
+  "scope": "Native replay of the nonsquare residue norm and exact rational-coordinate cancellation/reduction at37. Galois incidence and quadratic transport additionally use all four exact source identities and prior checked local charts/minors."
+}

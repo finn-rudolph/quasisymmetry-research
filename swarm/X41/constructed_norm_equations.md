@@ -1,9 +1,9 @@
-Last updated 2026-11-22 23:09 by X41 (Codex), moving-family assistant
+Last updated 2026-11-22 23:24 by X41 (Codex), moving-family assistant
 
 # Ten explicit exact equations for the constructed stage11 parameter set
 
-Evidence: exact rational identities and interpolation certificates, pending
-independent replay. This is an exact shared-background criterion for the
+Evidence: exact rational identities and interpolation certificates, independently
+replayed in `constructed_norm_audit.md`. This is an exact shared-background criterion for the
 constructed family, not a claim that full Gamma11 has no nonzero-offset points.
 
 Put r=g/h,z=1/h^2 and restrict to

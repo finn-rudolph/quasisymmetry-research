@@ -1,0 +1,48 @@
+{
+  "updated": "2026-11-22 23:23 by X41 (Codex)",
+  "passed": true,
+  "reports": [
+    {
+      "kind": "r0_zminus1",
+      "basis_dimension": 36,
+      "all_generator_multiple_rows": 156,
+      "independent_cokernel_functionals": 10,
+      "exact_integer_pairings": 1560
+    },
+    {
+      "kind": "quadratic_z0",
+      "basis_dimension": 72,
+      "all_generator_multiple_rows": 420,
+      "independent_cokernel_functionals": 12,
+      "exact_integer_pairings": 5040
+    }
+  ],
+  "boundary_length_lower_bound": 22,
+  "seconds": 0.757518678001361,
+  "peak_RSS_KB": 55908,
+  "sources": {
+    "swarm/X41/runs/constructed_norm_boundary_jets_N8.manifest.json": "7dfc1462f5400fac43f96efe989f1d27d464ca2bca129c0fbb5f8eea00a97a94",
+    "swarm/X41/runs/constructed_norm_boundary_jets_N8.part000": "4ba593a74922dd235115eced133cf5de3ff692ca9cd1e9e3c706600996df5c90",
+    "swarm/X41/runs/constructed_norm_integer_l0.manifest.json": "a50aad1239896df089e18306ba219ff35e4052f99f616f8f9b828cdf290dae0e",
+    "swarm/X41/runs/constructed_norm_integer_l0.part000": "135394b9caf064e88c6f6d0fff368cccfe4d676898e23efe3baa735c17f8d77b",
+    "swarm/X41/runs/constructed_norm_integer_l1.manifest.json": "99bc90f07c12e7d4c969e319ae89fad92c8f938f25e1490549e29abf81a25e24",
+    "swarm/X41/runs/constructed_norm_integer_l1.part000": "6274b1ef48b6223e06ecea005a2d82e6968ef768b8aaf00c241c1db9666f3b6e",
+    "swarm/X41/runs/constructed_norm_integer_l2.manifest.json": "80e629383f2a4678c3fefb5ef580735c42ba7487f3771c956bc2d0ae81c9a9a8",
+    "swarm/X41/runs/constructed_norm_integer_l2.part000": "38774c4ed12f5e21bd7f641b3972ae093354f573264ae13220c9a29a5d8ba1bd",
+    "swarm/X41/runs/constructed_norm_integer_l3.manifest.json": "f750f877d90f01541c2df597f26fd55d2ebeaca1936ff8ef2dccfea6108c48d4",
+    "swarm/X41/runs/constructed_norm_integer_l3.part000": "cc016071a5d903a1362de2c8972010ec69f77cba676ca9f96f0c2a1b3a842047",
+    "swarm/X41/runs/constructed_norm_integer_l4.manifest.json": "856a4e5f697e1dc023ad82bdb611bfa788bab34074fed616a07893a9e109ec79",
+    "swarm/X41/runs/constructed_norm_integer_l4.part000": "d412140c861689f513f6421f6e1c058084eebfb4883b090c640f70957b92e0b3",
+    "swarm/X41/runs/constructed_norm_integer_l5.manifest.json": "1c6b9428135f4ac3ee337dca7636269eb832795aac245d38bf3815fc4e2e8227",
+    "swarm/X41/runs/constructed_norm_integer_l5.part000": "637ef411614f93f1d3917a9402c51f27600e93df1768472d8c1eb7377f6a66b6",
+    "swarm/X41/runs/constructed_norm_integer_l6.manifest.json": "d983c1fc3a2f6eda89f0f0543c92c02351c9526ccccd6195a093e7337a8b6a41",
+    "swarm/X41/runs/constructed_norm_integer_l6.part000": "7171ed3bf1a57c38a62a61c4d1be17de7bb370a9252258ce75cf3b1e164853e5",
+    "swarm/X41/runs/constructed_norm_integer_l7.manifest.json": "1ad712d1dff730e8cd0f9c774da4584944bd2d97a0202017a78bba5a6a190275",
+    "swarm/X41/runs/constructed_norm_integer_l7.part000": "1a5b48827a88d8ff568729072adf1717836d9f7d473ce834b82d89af03f3b465",
+    "swarm/X41/runs/constructed_norm_integer_l8.manifest.json": "d53bf89bd83d0af79637d8342cd94c85398a4767d0ed0ded97f26ac01ee8e15a",
+    "swarm/X41/runs/constructed_norm_integer_l8.part000": "2159c43cb718fa0f66db6a1a58036c27aaa075b609d5179a75b95f5ed1be826d",
+    "swarm/X41/runs/constructed_norm_integer_l9.manifest.json": "b053121ded3bb20932889ebdee538685648d97eb56ba3f50830c7827abd72f0d",
+    "swarm/X41/runs/constructed_norm_integer_l9.part000": "07da6d86bd2059e9851082cd87b66721326134ef7e1f938de43a235c022de3a2"
+  },
+  "scope": "Independent native integer source truncations/all ideal-generator multiples, with22 independent annihilating functionals. Proves boundary generic length lower bounds10+12, not local-length stabilization or reverse rank equality."
+}

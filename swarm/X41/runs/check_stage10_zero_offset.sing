@@ -1,0 +1,32 @@
+// Last updated 2026-11-22 23:13 by X41 (Codex)
+ring R=0,(A,B,r,z),lp;short=0;ideal I;
+execute(read("swarm/X41/runs/check_stage10_zero_offset.arithinput000.sing"));
+poly ActualF=I[1];
+poly Fscaled=I[2];
+poly ActualG=I[3];
+poly Gscaled=I[4];
+poly Constant4=I[5];
+poly Constant5=I[6];
+poly Constant7=I[7];
+poly Constant14=I[8];
+poly Constant15=I[9];
+poly Funit=I[10];
+poly Gunit=I[11];
+poly Correction=I[12];
+poly Fmultiple4=I[13];
+poly Fmultiple5=I[14];
+poly Fmultiple7=I[15];
+poly Fmultiple15=I[16];
+if((ActualF-Fscaled)!=0){ERROR("CANONICAL_WEIGHTED_F");}
+if((ActualG-Gscaled)!=0){ERROR("CANONICAL_WEIGHTED_G");}
+if((Funit-(1/38400)*r^2*(r+8)^3)!=0){ERROR("ONLY_ORIGINAL_GUARD_F_UNIT");}
+if((Gunit+(1/4454400)*r*(r+8)^4)!=0){ERROR("ONLY_ORIGINAL_GUARD_G_UNIT");}
+if((Correction)!=0){ERROR("NO_TRIANGULAR_CORRECTION");}
+if((Constant4-Funit*Fscaled)!=0){ERROR("ORIGINAL_ROW4_F_IDENTITY");}
+if((Constant14-Gunit*Gscaled)!=0){ERROR("ORIGINAL_ROW14_G_IDENTITY");}
+if((Constant4-Fmultiple4*Fscaled)!=0){ERROR("EVERY_OTHER_CONSTANT_F_MULTIPLE");}
+if((Constant5-Fmultiple5*Fscaled)!=0){ERROR("EVERY_OTHER_CONSTANT_F_MULTIPLE");}
+if((Constant7-Fmultiple7*Fscaled)!=0){ERROR("EVERY_OTHER_CONSTANT_F_MULTIPLE");}
+if((Constant15-Fmultiple15*Fscaled)!=0){ERROR("EVERY_OTHER_CONSTANT_F_MULTIPLE");}
+if(Constant4-Funit*Fscaled+1==0){ERROR("FAULT_NOT_REJECTED");}
+print("STAGE10_ZERO_OFFSET_IDEAL_EQUALITY_COMPLETE FAULT_REJECTED");quit;

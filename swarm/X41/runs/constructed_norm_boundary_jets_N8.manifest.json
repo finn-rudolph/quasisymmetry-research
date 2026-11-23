@@ -1,0 +1,15 @@
+{
+  "updated": "2026-11-22 23:16 by X41 (Codex)",
+  "format": "concatenated gzip JSON parts",
+  "parts": [
+    {
+      "file": "constructed_norm_boundary_jets_N8.part000",
+      "bytes": 62298,
+      "sha256": "4ba593a74922dd235115eced133cf5de3ff692ca9cd1e9e3c706600996df5c90"
+    }
+  ],
+  "raw_sha256": "e684d5c144c39e9fb6f7e2c38802bd0982c6577539d86a5e4071eba07613087f",
+  "compressed_sha256": "4ba593a74922dd235115eced133cf5de3ff692ca9cd1e9e3c706600996df5c90",
+  "raw_bytes": 142566,
+  "compressed_bytes": 62298
+}

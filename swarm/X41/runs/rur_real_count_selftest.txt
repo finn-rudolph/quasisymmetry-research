@@ -1,0 +1,1 @@
+SELFTEST_PASS four_exact_squarefree_polynomials output_order negative_positive

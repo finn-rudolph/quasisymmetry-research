@@ -1,0 +1,6 @@
+J B degree 2 terms 54 factors [(54, 1, [0, 2, 21, 0])]
+L B degree 3 terms 71 factors [(71, 1, [0, 3, 23, 0])]
+R B degree 5 terms 174 factors [(174, 1, [0, 5, 38, 0])]
+S B degree 4 terms 145 factors [(145, 1, [0, 4, 36, 0])]
+TRUE_AFFINE_RESULTANT r-degree 252
+DONE 0.262

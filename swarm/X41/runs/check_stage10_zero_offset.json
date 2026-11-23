@@ -1,0 +1,52 @@
+{
+  "passed": true,
+  "seconds": 0.1010484480066225,
+  "peak_RSS_KB": 576,
+  "limit_reason": null,
+  "fatal_log_messages": [],
+  "updated": "2026-11-22 23:13 by X41 (Codex)",
+  "sources": {
+    "swarm/X41/runs/stage10_zero_offset_link.json.gz": "5cb1c65143abd5ae873e747cf2cb05031559d160fec0de4aeae4e8db357a3fa9",
+    "swarm/X41/runs/scaled_offsets_full10.json.gz": "fa7b470fe2c8cc64c0d535a120df81bed2a39925163ecf763dc251bc0920f20f",
+    "swarm/X41/runs/quadratic_elimination.json": "36382419ae84f61c8411a858699a1e587374e961ade2734bdef0f73d4c4bb23a"
+  },
+  "artifacts": [
+    {
+      "name": "check_stage10_zero_offset.arithinput000.sing",
+      "bytes": 33122,
+      "sha256": "d219704c34b44f90e5f5ee9dbaa61fc30af214e07fe51bfa85a9e23d819a9044",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_stage10_zero_offset.arithinput000.sing",
+          "sha256": "d219704c34b44f90e5f5ee9dbaa61fc30af214e07fe51bfa85a9e23d819a9044"
+        }
+      ]
+    },
+    {
+      "name": "check_stage10_zero_offset.sing",
+      "bytes": 1423,
+      "sha256": "5e7403d75213a3d901ce8db4b52c5c6676356b40423048c3aae588e4ba1595b6",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_stage10_zero_offset.sing",
+          "sha256": "5e7403d75213a3d901ce8db4b52c5c6676356b40423048c3aae588e4ba1595b6"
+        }
+      ]
+    },
+    {
+      "name": "check_stage10_zero_offset.solver.txt",
+      "bytes": 59,
+      "sha256": "8aec88a093f7d9825a80df0b052d9d9700a39efaf7ca956c2f4d26194b11dd92",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_stage10_zero_offset.solver.txt",
+          "sha256": "8aec88a093f7d9825a80df0b052d9d9700a39efaf7ca956c2f4d26194b11dd92"
+        }
+      ]
+    }
+  ],
+  "scope": "Exact ideal equality of all original zero-offset constants with the weighted canonical F/G ideal, using only r and r+8 as inverted nonconstant factors."
+}

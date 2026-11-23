@@ -1,13 +1,14 @@
-Last updated 2026-11-22 23:12 by X41 (Codex)
+Last updated 2026-11-22 23:28 by X41 (Codex)
 
 # A reconstructed rational description of the806 sign orbits
 
-Status: complete rational candidates and independent-prime controls. Exact Q
-source rows0 and1 have passed; rows2 and3 remain active. The assertions below
-about actual incidence points are conditional on those final identities.
-The irreducibility statements already concern a completely explicit rational
-polynomial, independently of the incidence verification; their separate
-independent arithmetic replay is queued. This is not a final report.
+Status: ALL FOUR exact Q source identities PASS,1528.7s/4.674GB. The field
+irreducibility, sign extension,37-adic identification, and Galois/product
+argument passed independent arithmetic and written-proof audits in
+`rur_irreducibility_audit.md` and `rur_galois_audit.md`. The large four-row
+integer computation was reviewed but not independently rerun in full; its
+inputs also have independent-prime and original37-seed checks. This is an
+exact explicit construction of1612 points, not yet a completeness claim.
 
 ## Exact polynomial and coordinate data
 
@@ -52,7 +53,7 @@ coefficients. All source/input hashes, degrees, coefficient heights and
 integer-polynomial digests are retained in `rur_exact_source_row*.json.gz`.
 The implementation has planted-fault tests and was independently reviewed.
 
-If all four source identities pass, every root t of P and either root g of
+Since all four source identities pass, every root t of P and either root g of
 g²=t gives an actual constructed normalized stage11 point under the g-only
 regular reconstruction. All1612 g values are distinct. This describes a
 specific component and does not establish an upper bound for the full locus.
@@ -81,7 +82,7 @@ and belong to it; its reduction would make t square in every residue factor,
 a contradiction. Hence[Q(t,sqrt(t)):Q(t)]=2 and P(g²) is irreducible of
 degree1612. The exact witness is `runs/rur_P_sign_extension.json.gz`.
 
-Conditional on the four source identities, the1612 located parameter pairs
+The1612 located parameter pairs
 therefore form one Galois orbit, with g a primitive coordinate. This does not
 exclude another Galois orbit elsewhere in the finite full failure set.
 
@@ -92,18 +93,39 @@ coordinate rational functions have unit denominators there and values
 (X,Y,H)=(26,29,2). With g=19 these give
 (h,a2,a3)=(1,13,33), precisely the independently checked original seed.
 
-After the four Q source identities hold, the simple root of P and the unit
+The four Q source identities, the simple root of P and the unit
 source Jacobian identify this with the UNIQUE37-adic source lift used in
 `quadratic37_control.md`. Irreducibility then transports every nonzero
 rational rank minor from that algebraic point to all its conjugates.
 In particular, at the chosen section a8=0, the rank21/29/30 quadratic
-obstruction and smooth-resonance germ would hold at all1612 reconstructed
+obstruction and smooth-resonance germ hold at all1612 reconstructed
 backgrounds, allowing h,g and background coordinates to move and excluding
 ramified nonsymmetric arcs there. The exact same Galois argument applies to
 the original K and high-normal chart units.
 
-This does NOT assert the obstruction is nonzero at every possible a8.
-Its value at a8=0 would give a nonempty Zariski-open subset on each freea8
-line; exceptional a8 values need their own analysis. The final source gates
-and independent irreducibility/Galois audit must pass before this conditional
-transfer is reported as a theorem.
+There is in fact an exact transport to EVERY finite a8, using the previously
+recorded full-polynomial product identity rather than merely a normal-linear
+identity. M64's `result.md` Sections1.2–1.4 and `runs/dict_L11.txt` verify, for
+the cumulative raw stage11 equations,
+
+    8*s0*partial_s7 F = 2*h*partial_a8 F + s0*partial_ni8 F,
+
+and the newest coordinates enter linearly. Thus on h!=0 the invertible change
+
+    Z_s7=s7+4*s0*a8/h,    Z_ni8=ni8-s0*a8/(2*h)
+
+gives F(other,a8,s7,ni8)=F(other,0,Z_s7,Z_ni8), an exact product with the a8
+line. See `structural_analysis.md` Section7 and `theorem.md` Section2 for the
+coefficient proof and equivalence of raw generators. It fixes h,g,s0 and
+the lower backgrounds, preserves the symmetric and nonsymmetric loci, and
+is regular when h varies near any nonzero conjugate value. Hence the local
+rigidity conclusion at a8=0 transports to every finite a8, including arcs
+with ramified motion in that coordinate. No uniform neighborhood width as
+|a8| tends to infinity is asserted.
+
+All stated source gates and the independent irreducibility/Galois/product
+audit have passed. Thus every reconstructed background, with every finite
+a8, is locally rigid for the FULL nonlinear stage11 equations even when
+parameters and backgrounds move, including ramified arcs. This concerns the
+identified component and its germs; it does not exclude a different
+background over the same parameter pair outside the constructed component.

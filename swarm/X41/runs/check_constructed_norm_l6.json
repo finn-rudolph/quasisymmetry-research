@@ -1,0 +1,81 @@
+{
+  "passed": true,
+  "seconds": 4.4136152360006236,
+  "peak_RSS_KB": 33212,
+  "limit_reason": null,
+  "fatal_log_messages": [],
+  "updated": "2026-11-22 23:18 by X41 (Codex)",
+  "lambda_value": 6,
+  "exact_source_pencils": 184,
+  "proved_r_degree_bound": 183,
+  "proved_z_degree_bound": 56,
+  "sources": {
+    "swarm/X41/runs/constructed_norm_integer_l6.manifest.json": "d983c1fc3a2f6eda89f0f0543c92c02351c9526ccccd6195a093e7337a8b6a41",
+    "swarm/X41/runs/constructed_norm_integer_l6.part000": "7171ed3bf1a57c38a62a61c4d1be17de7bb370a9252258ce75cf3b1e164853e5",
+    "swarm/X41/runs/constructed_matrix_content.json.gz": "81325de752819f5d2766627fd5ead03a7412dbd6b257b917668965687018a767",
+    "swarm/X41/runs/check_constructed_matrices.json": "12ed7353c66d2b6885ededb2b32a09433d49f0a57b0d2d21b261fe15bbaed3cd"
+  },
+  "artifacts": [
+    {
+      "name": "check_constructed_norm_l6.arithinput000.sing",
+      "bytes": 1691218,
+      "sha256": "70b66e06e9b5ed20b940486fec36c70b14f0cd5ffa5f6961a781a0164aa90d76",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_constructed_norm_l6.arithinput000.sing",
+          "sha256": "70b66e06e9b5ed20b940486fec36c70b14f0cd5ffa5f6961a781a0164aa90d76"
+        }
+      ]
+    },
+    {
+      "name": "check_constructed_norm_l6.arithinput001.sing",
+      "bytes": 1699583,
+      "sha256": "92fa7b8973d6f0d2c8318ae61f82a9e722cd6cb5d81a459d80a8381f871e54f4",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_constructed_norm_l6.arithinput001.sing",
+          "sha256": "92fa7b8973d6f0d2c8318ae61f82a9e722cd6cb5d81a459d80a8381f871e54f4"
+        }
+      ]
+    },
+    {
+      "name": "check_constructed_norm_l6.arithinput002.sing",
+      "bytes": 56837,
+      "sha256": "828327e85dc53a590602fbcb397cb466dfaa464bc8b9fb27a45bac512e0da389",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_constructed_norm_l6.arithinput002.sing",
+          "sha256": "828327e85dc53a590602fbcb397cb466dfaa464bc8b9fb27a45bac512e0da389"
+        }
+      ]
+    },
+    {
+      "name": "check_constructed_norm_l6.sing",
+      "bytes": 6363,
+      "sha256": "67526934b824effb633718e50c74a111a3de2f083bb584084bbca847676b8126",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_constructed_norm_l6.sing",
+          "sha256": "67526934b824effb633718e50c74a111a3de2f083bb584084bbca847676b8126"
+        }
+      ]
+    },
+    {
+      "name": "check_constructed_norm_l6.solver.txt",
+      "bytes": 257,
+      "sha256": "c20b308d049a52e1ed130ca5566140c047c147ce51a85f1e11b079eb2673fec0",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_constructed_norm_l6.solver.txt",
+          "sha256": "c20b308d049a52e1ed130ca5566140c047c147ce51a85f1e11b079eb2673fec0"
+        }
+      ]
+    }
+  ],
+  "scope": "Deterministic polynomial identity: independently computed Singular det at184 distinct rational r values equals retained raw polynomial, both have proved rdegree<=183. Exact guard/content multiplication replay. No sampling inference about solution loci."
+}

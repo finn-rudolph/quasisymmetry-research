@@ -1,8 +1,8 @@
-Last updated 2026-11-22 23:11 by X41 (Codex), independent assistant
+Last updated 2026-11-22 23:13 by X41 (Codex), independent assistant
 
 # Independent audit of generic stage10 completeness
 
-The argument in `stage10_generic_completeness.md` is sound, and its new exact source, finite-cover, and whole closed-fibre arithmetic has passed an independently written Singular replay. This establishes generic point and scheme completeness over Q(r,z), subject to the previously established constructed F/G source identification and its generic dimension nine. It does not classify exceptional parameter specializations.
+The argument in `stage10_generic_completeness.md` is sound, and its exact source, finite-cover, whole closed-fibre arithmetic, and direct canonical F/G identification have passed independently written Singular replays. Together with the previously established generic dimension nine, this establishes generic point and scheme completeness over Q(r,z). It does not classify exceptional parameter specializations.
 
 ## Original source and exhaustive case split
 
@@ -21,6 +21,8 @@ The checker recomputes the complete necessary A projections, including the ERS r
 The candidate model is independently checked from all five original nonzero constant rows. The generic rows4,14 resultant has A-degree9 with local-unit leading coefficient; row4 has B-degree2 with local-unit leading coefficient. Its entire closed fibre is squarefree degree9 with a linear B graph. Every constant row vanishes, and T and E have checked inverses on the whole fibre.
 
 Result: PASS,0.50 seconds,36MB. Evidence: `runs/check_stage10_models.json` and its named artifacts. The fresh Singular Euclidean implementation does not call the producer's `FiniteResidue` code. Fault injection is rejected.
+
+The final direct source link is also independently checked by `check_stage10_zero_offset.py`: canonical F/G are reweighted monomial by monomial; original constant row4 equals `r^2(r+8)^3*F_scaled/38400`, and row14 equals `-r(r+8)^4*G_scaled/4454400`. Every other nonzero original constant row is an explicit polynomial multiple of F_scaled. Thus the zero-offset source ideal equals the canonical F/G ideal using only original parameter units. Evidence: `runs/check_stage10_zero_offset.json`; fresh Singular PASS with fault rejection.
 
 ## Mathematical implications and limits
 

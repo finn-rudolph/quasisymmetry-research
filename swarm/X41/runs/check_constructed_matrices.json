@@ -1,0 +1,69 @@
+{
+  "passed": true,
+  "seconds": 0.8032703759963624,
+  "peak_RSS_KB": 47500,
+  "limit_reason": null,
+  "fatal_log_messages": [],
+  "updated": "2026-11-22 23:17 by X41 (Codex)",
+  "sources": {
+    "swarm/X41/runs/candidate_obstruction_matrices.singcert": "88f7ea7016ab64201ecea66ce92a98743109ab479b35dd4245e6aff7a16e16d7",
+    "swarm/X41/runs/constructed_scaled_matrices.json.gz": "54516269b8e0363c856e298c441470e3c8828c1ca320a54d053e519e895c392e",
+    "swarm/X41/runs/constructed_matrix_content.json.gz": "81325de752819f5d2766627fd5ead03a7412dbd6b257b917668965687018a767",
+    "swarm/X41/runs/check_candidate_basis.json": "6f36b6290f919097e02927cc3c3ffce64a1ece36f5b18d1b5ede86bd1468ccd4"
+  },
+  "assignment_bounds": [
+    183,
+    56
+  ],
+  "artifacts": [
+    {
+      "name": "check_constructed_matrices.arithinput000.sing",
+      "bytes": 1693368,
+      "sha256": "95c3b58db1b3cea15f2eb545af9928e9580a9cb49e29710ddb8859303f85c2d3",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_constructed_matrices.arithinput000.sing",
+          "sha256": "95c3b58db1b3cea15f2eb545af9928e9580a9cb49e29710ddb8859303f85c2d3"
+        }
+      ]
+    },
+    {
+      "name": "check_constructed_matrices.arithinput001.sing",
+      "bytes": 991976,
+      "sha256": "134acb22c47a92aeed871579f4dc1b7cb556ccee83ea29d283ddcdb1f6d3bf6f",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_constructed_matrices.arithinput001.sing",
+          "sha256": "134acb22c47a92aeed871579f4dc1b7cb556ccee83ea29d283ddcdb1f6d3bf6f"
+        }
+      ]
+    },
+    {
+      "name": "check_constructed_matrices.sing",
+      "bytes": 924632,
+      "sha256": "50dd310b4a7c24aab2ba85228e5b0687c7cd58573e7dba3eb133252ae3412987",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_constructed_matrices.sing",
+          "sha256": "50dd310b4a7c24aab2ba85228e5b0687c7cd58573e7dba3eb133252ae3412987"
+        }
+      ]
+    },
+    {
+      "name": "check_constructed_matrices.solver.txt",
+      "bytes": 121,
+      "sha256": "67a5e1816bdd834884654ffa98de9a770f349a7a003fbd67802dcfdc3799191f",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_constructed_matrices.solver.txt",
+          "sha256": "67a5e1816bdd834884654ffa98de9a770f349a7a003fbd67802dcfdc3799191f"
+        }
+      ]
+    }
+  ],
+  "scope": "All162 exact original-source weighted rational identities, all integer row clearings and shared row/column content identities; only r,r+6,r-2 inverted; uniform determinant assignment bounds."
+}

@@ -1,6 +1,14 @@
-Last updated 2026-11-22 23:12 by X41 (Codex)
+Last updated 2026-11-22 23:28 by X41 (Codex)
 
 Status: RESUMED by explicit user/orchestrator instruction. Turn1 report archived as result_turn1.md; the active target is all-parameter Sigma10 and Gamma11.
+
+## 2026-11-22 23:28: exact rational1612-point orbit and nonlinear rigidity; next main slot
+
+- Root exactQ RURverification ALLFOURROWS PASS:1528.7s,peak4673964KB. Rows0/1/2/3 exactclearedintegerdivisions andmultiplicationreplays took185.6/322.8/463.4/489.9s. Session93206closed. Completecertificate runs/rur_exact_source_0123.json.gz plusfourrowcheckpoints; no rational-candidate qualification remains for this explicitcomponent.
+- IndependentP806irreducibility, quadratic signextension andp37seed identification PASS. ThusP(g²)irreducibledegree1612 describesONEGaloisorbit ofactualparameterpairs. The p37simplebranch isexactlythe priorquadraticallyobstructed sourcebranch; allrank21/29/30 andchart nonvanishingminors transferbyGalois. FullM64stage11productwithZ_s7=s7+4s0*a8/h,Z_ni8=ni8-s0*a8/(2h) transports localnonlinearrigiditytoEVERYfinitea8, includingmoving/ramifiedarcs. rational_rur.md andrur_galois_audit.md giveprecisescope; no uniformneighborhoodatinfinity orotherbackgroundexclusionclaimed.
+- ALLten exactnormequations independentlyreplayed1840completeQ[z] determinantpencils. AllNewtonsupport/negativevaluationfaces/p-units andfullaxisgcds independentlyPASS; nativeexactboundaryjetscertify10+12=22genericboundarylength. constructed_completeness_audit.md approvesfiniteO/torsion/countlogic. ONLYremaininggateforconstructedexact806orbits/1612pairs is wholemodularsource length828 withreverseidealcertificate.
+- Mainlocalslotexplicitlyreleasedtostructure23:27 for that828certificate: rerun3GB/full10800 afteritsaux200MBinterruption. RootrealSturmcountadapterprepared, fourABItoycontrolspass, butfullcountWAITSuntilmainslotfree. q0exactnumberfieldstage10degree9/zerooffsetGBreported, source-membershipliftstillactivewithin200MB; notyetcertified. Movingreactivatedfornewrank3T-backgroundnormcriterion usingALL44originalresiduals, preservingchartcomplements; actualfullnoncandidatepointlocationcontinues.
+- Noresult.md. FullGammafiniteness andgenericfullstage10areproved; fullstage10specializations andfullGammaactualpointclassificationarestillopen. No newclusterOUT; norm9clusterrequestalreadyfulfilledlocallyandorchestratornotified noSUBneeded.
 
 ## 2026-11-22 23:12: generic full stage10 and ten exact constructed parameter equations
 

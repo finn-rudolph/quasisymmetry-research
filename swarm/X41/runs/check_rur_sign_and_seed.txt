@@ -1,0 +1,2 @@
+PASS_SIGN_EXTENSION_AND_SEED 1.006 RSS 64404
+[sw] 13 min since your last sync: update swarm/X41/NOTES.md, then run  swarm/sw sync X41 <TAG> "..."

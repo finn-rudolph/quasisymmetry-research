@@ -1,0 +1,4 @@
+PASS_BOUNDARY {'kind': 'r0_zminus1', 'basis_dimension': 36, 'all_generator_multiple_rows': 156, 'independent_cokernel_functionals': 10, 'exact_integer_pairings': 1560}
+PASS_BOUNDARY {'kind': 'quadratic_z0', 'basis_dimension': 72, 'all_generator_multiple_rows': 420, 'independent_cokernel_functionals': 12, 'exact_integer_pairings': 5040}
+COMPLETE22_BOUNDARY_LOWER_BOUND 0.758 RSS 55908
+[sw] 10 min since your last sync: update swarm/X41/NOTES.md, then run  swarm/sw sync X41 <TAG> "..."

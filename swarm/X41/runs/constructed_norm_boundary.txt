@@ -1,0 +1,18 @@
+EXACT_BOUNDARY 0 normal (0, -1) gcdQ 6 gcdmod 6 smallQ x^6 + (-12)*x^5 + 54*x^4 + (-112)*x^3 + 108*x^2 + (-48)*x + 8
+EXACT_BOUNDARY 0 normal (1, 0) gcdQ 0 gcdmod 0 smallQ 1
+EXACT_BOUNDARY 0 normal (1, 2) gcdQ 0 gcdmod 0 smallQ 1
+EXACT_BOUNDARY 0 normal (0, 1) gcdQ 0 gcdmod 0 smallQ 1
+EXACT_BOUNDARY 0 normal (-3, 4) gcdQ 0 gcdmod 0 smallQ 1
+EXACT_BOUNDARY 0 normal (-1, 1) gcdQ 0 gcdmod 0 smallQ 1
+EXACT_BOUNDARY 0 normal (-1, 0) gcdQ 2 gcdmod 2 smallQ x^2 + 2*x + 1
+EXACT_BOUNDARY -6 normal (0, -1) gcdQ 6 gcdmod 6 smallQ x^6 + (-48)*x^5 + 954*x^4 + (-10048)*x^3 + 59148*x^2 + (-184512)*x + 238328
+EXACT_BOUNDARY -6 normal (1, 0) gcdQ 0 gcdmod 0 smallQ 1
+EXACT_BOUNDARY -6 normal (1, 2) gcdQ 0 gcdmod 0 smallQ 1
+EXACT_BOUNDARY -6 normal (0, 1) gcdQ 5 gcdmod 5 smallQ x^5 + (-5/6)*x^4 + 5/18*x^3 + (-5/108)*x^2 + 5/1296*x + (-1/7776)
+EXACT_BOUNDARY -6 normal (-1, 0) gcdQ 0 gcdmod 0 smallQ 1
+EXACT_BOUNDARY 2 normal (0, -1) gcdQ 6 gcdmod 6 smallQ x^6 + (-6)*x^4 + 12*x^2 + (-8)
+EXACT_BOUNDARY 2 normal (1, 0) gcdQ 0 gcdmod 0 smallQ 1
+EXACT_BOUNDARY 2 normal (1, 2) gcdQ 0 gcdmod 0 smallQ 1
+EXACT_BOUNDARY 2 normal (0, 1) gcdQ 5 gcdmod 5 smallQ x^5 + 5/2*x^4 + 5/2*x^3 + 5/4*x^2 + 5/16*x + 1/32
+EXACT_BOUNDARY 2 normal (-1, 0) gcdQ 0 gcdmod 0 smallQ 1
+DONE 415948 bytes seconds 3.423 rss_kb 66184
