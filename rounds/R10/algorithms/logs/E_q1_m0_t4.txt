@@ -1,0 +1,23 @@
+Initial seed for pseudo-random number generator is 1795473238
+
+--------------- INPUT DATA ---------------
+#variables                       7
+#equations                      24
+#invalid equations               0
+field characteristic    1073741827
+homogeneous input?               0
+signature-based computation      1
+monomial order                 DRL
+basis hash table resetting     OFF
+linear algebra option            2
+initial hash table size     131072 (2^17)
+max pair selection             ALL
+reduce gb                        1
+#threads                         4
+info level                       2
+generate pbm files               0
+------------------------------------------
+Input system must be homogeneous.
+	Percent of CPU this job got: 98%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.06
+	Maximum resident set size (kbytes): 14580

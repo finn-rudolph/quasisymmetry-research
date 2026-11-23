@@ -1,0 +1,101 @@
+Initial seed for pseudo-random number generator is 1795472623
+
+--------------- INPUT DATA ---------------
+#variables                       7
+#equations                      24
+#invalid equations               0
+field characteristic         65521
+homogeneous input?               0
+signature-based computation      0
+monomial order                 DRL
+basis hash table resetting     OFF
+linear algebra option           44
+initial hash table size     131072 (2^17)
+max pair selection             300
+reduce gb                        1
+#threads                         4
+info level                       2
+generate pbm files               0
+------------------------------------------
+
+Legend for f4 information
+--------------------------------------------------------
+deg       current degree of pairs selected in this round
+sel       number of pairs selected in this round
+pairs     total number of pairs in pair list
+mat       matrix dimensions (# rows x # columns)
+density   density of the matrix
+new data  # new elements for basis in this round
+          # zero reductions during linear algebra
+time(rd)  time of the current f4 round in seconds given
+          for real and cpu time
+--------------------------------------------------------
+
+deg     sel   pairs        mat          density            new data         time(rd) in sec (real|cpu)
+------------------------------------------------------------------------------------------------------
+------------------------------------------------------------------------------------------------------
+reduce final basis        1 x 1         100.00%        1 new       0 zero         0.00 | 0.00         
+------------------------------------------------------------------------------------------------------
+
+---------------- TIMINGS ----------------
+overall(elapsed)      184.84 sec
+overall(cpu)          314.72 sec
+select                  9.21 sec   5.0%
+symbolic prep.         96.04 sec  52.0%
+update                 26.43 sec  14.3%
+convert                 1.29 sec   0.7%
+linear algebra         51.70 sec  28.0%
+reduce gb               0.00 sec   0.0%
+-----------------------------------------
+
+---------- COMPUTATIONAL DATA -----------
+size of basis                     1
+#terms in basis                   1
+#pairs reduced                27690
+#GM criterion              69807845
+#redundant elements           11818
+#rows reduced                 56063
+#zero reductions              16236
+max. matrix data              40594 x 44007 (7.156%)
+max. symbolic hash table size  2^16
+max. basis hash table size     2^19
+-----------------------------------------
+
+Grobner basis has a single element
+No solution
+
+
+------------------------------------------------------------------------------------
+msolve overall time         184.89 sec (elapsed) / 314.77 sec (cpu)
+------------------------------------------------------------------------------------
+	Command being timed: "taskset -c 16-19 timeout 900 msolve -f /tmp/claude-1000/-home-d92-Code-mhd/24c40a45-0d84-4761-b9b8-3c89362ac9a3/scratchpad/bench/lANr_h1_k24112_p65521.ms -o /tmp/claude-1000/-home-d92-Code-mhd/24c40a45-0d84-4761-b9b8-3c89362ac9a3/scratchpad/bench/out/A_m300_l44_t4.answer -v 2 -t 4 -g 2 -l 44 -m 300"
+	User time (seconds): 313.43
+	System time (seconds): 1.40
+	Percent of CPU this job got: 170%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:04.95
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 942880
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 596111
+	Voluntary context switches: 73075
+	Involuntary context switches: 1680
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+  9     300    4771    1066 x 1760       63.58%      300 new       0 zero         1.28 | 1.42         
+  8     212    4557     803 x 1285       60.84%      212 new       0 zero         0.90 | 0.94         
+  8     300    4124     786 x 968        56.72%      300 new       0 zero         1.25 | 1.29         
+  6     136    3421     364 x 410        44.52%      136 new       0 zero         0.57 | 0.57         
+  5     232    3155     402 x 216        27.08%       46 new     186 zero         0.16 | 0.16         
+	Percent of CPU this job got: 170%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:04.95
+	Maximum resident set size (kbytes): 942880

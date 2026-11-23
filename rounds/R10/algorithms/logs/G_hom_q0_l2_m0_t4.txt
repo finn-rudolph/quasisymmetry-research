@@ -1,0 +1,46 @@
+Initial seed for pseudo-random number generator is 1795473613
+
+--------------- INPUT DATA ---------------
+#variables                       8
+#equations                      24
+#invalid equations               0
+field characteristic         65521
+homogeneous input?               1
+signature-based computation      0
+monomial order                 DRL
+basis hash table resetting     OFF
+linear algebra option            2
+initial hash table size     131072 (2^17)
+max pair selection             ALL
+reduce gb                        1
+#threads                         4
+info level                       2
+generate pbm files               0
+------------------------------------------
+
+Legend for f4 information
+--------------------------------------------------------
+deg       current degree of pairs selected in this round
+sel       number of pairs selected in this round
+pairs     total number of pairs in pair list
+mat       matrix dimensions (# rows x # columns)
+density   density of the matrix
+new data  # new elements for basis in this round
+          # zero reductions during linear algebra
+time(rd)  time of the current f4 round in seconds given
+          for real and cpu time
+--------------------------------------------------------
+
+deg     sel   pairs        mat          density            new data         time(rd) in sec (real|cpu)
+------------------------------------------------------------------------------------------------------
+ 18     197     370    5531 x 17597       3.41%      108 new      89 zero         0.20 | 0.30         
+ 19     387     719    7339 x 22409       4.09%      192 new     195 zero         0.59 | 1.24         
+ 20     739    1437   11093 x 29561       4.19%      332 new     407 zero         1.70 | 4.69         
+ 21    1378    2653   16430 x 39034       4.41%      547 new     831 zero         5.96 | 19.22        
+ 22    2301    4515   24669 x 52868       4.42%      802 new    1499 zero        19.75 | 68.48        
+ 23    3657    7170   36091 x 69493       4.20%     1196 new    2461 zero        59.52 | 214.16       
+ 24    6008   11062   52311 x 90532       3.87%     2067 new    3941 zero       202.11 | 739.17       
+ 25   10307   18113   72683 x 111815      3.75%     3187 new    7120 zerotimeout: the monitored command dumped core
+	Percent of CPU this job got: 366%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 13:22.14
+	Maximum resident set size (kbytes): 2026276

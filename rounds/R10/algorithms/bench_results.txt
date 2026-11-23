@@ -1,0 +1,10 @@
+Last updated 2026-11-23 17:54 by the algorithms assessor of round 10 (Claude Opus 5.5)
+# One line per run of bench_msolve.sh on (ii-a) chart AN, h0 = 1, weights (2,4,1,1,2), mod 65521 (input sha256 893d02e9...); G and H on its homogenisation (homogenize_ms.py). Logs in logs/.
+A_m300_l44_t4 | opts: -t 4 -g 2 -l 44 -m 300 | rc=0 | wall=3:04.95 | maxrss_kb=942880 | answer=[1]: | overall(elapsed) 184.84 sec;overall(cpu) 314.72 sec;symbolic prep. 96.04 sec 52.0%;update 26.43 sec 14.3%;linear algebra 51.70 sec 28.0%;#pairs reduced 27690;#zero reductions 16236;max. matrix data 40594 x 44007 (7.156%); (run with the first version of the script: log in logs/A_m300_l44_t4.txt)
+TOY_q1 | logs/toy_q.ms (3 homogeneous quadrics in x,y,z) with -g 2 -q 1 at 65521, 1073741827, 2147483647, 32003: segfault (rc 139) at every prime; -q 0 gives the 6-element basis | msolve 0.11.0
+B_m0_l44_t4 | opts: -t 4 -g 2 -l 44 -m 0 | rc=0 | wall=2:26.34 | maxrss_kb=1058624 | answer=[1]: | overall(elapsed) 146.19 sec;overall(cpu) 287.90 sec;symbolic prep. 50.57 sec 34.6%;update 26.17 sec 17.9%;linear algebra 57.48 sec 39.3%;#pairs reduced 34509;#zero reductions 23102;max. matrix data 39518 x 42931 (6.355%);
+C_m3000_l44_t4 | opts: -t 4 -g 2 -l 44 -m 3000 | rc=0 | wall=2:25.18 | maxrss_kb=1058748 | answer=[1]: | overall(elapsed) 145.04 sec;overall(cpu) 284.47 sec;symbolic prep. 51.54 sec 35.5%;update 25.55 sec 17.6%;linear algebra 55.89 sec 38.5%;#pairs reduced 34509;#zero reductions 23102;max. matrix data 39518 x 42931 (6.355%);
+E_q1_m0_t4 | opts: -t 4 -g 2 -q 1 | rc=1 | wall=0:00.06 | maxrss_kb=14580 | answer=none | 
+D_l2_m0_t4 | opts: -t 4 -g 2 -l 2 -m 0 | rc=0 | wall=5:42.43 | maxrss_kb=1058588 | answer=[1]: | overall(elapsed) 342.28 sec;overall(cpu) 1076.47 sec;symbolic prep. 49.45 sec 14.4%;update 27.44 sec 8.0%;linear algebra 253.33 sec 74.0%;#pairs reduced 34509;#zero reductions 23102;max. matrix data 39518 x 42931 (6.355%);
+H_hom_q1_t4 | opts: -t 4 -g 2 -q 1 | rc=139 | wall=0:00.24 | maxrss_kb=15252 | answer=none | 
+G_hom_q0_l2_m0_t4 | opts: -t 4 -g 2 -l 2 -m 0 | rc=139 | wall=13:22.14 | maxrss_kb=2026276 | answer=none | 
