@@ -1,4 +1,4 @@
-Last updated 2026-11-23 04:58 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-23 05:10 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -38,12 +38,11 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
   history rewrite (the user's decision); rule proposals from K76 (artifact budget, full local run before a cluster
   request, lane audits called internal) for LANE.md: the user's go.
 - **M75** ended at its checkpoint 03:46; refereed (`swarm/M75/REVIEW.md`, committed): Prop. 2 ACCEPTED (f835a25f),
-  stage 9 alone fails (a2ecf21b, CLAIM); K77, K78; IDEAS I49-I52. M75/LEAVES submitted 04:58 (20 jobs, `JOBS.md`;
-  watcher ignores ' m75leaf_', a separate monitor waits for leaves 19-28). When in: OUT rows (check input hashes
-  against `swarm/M75/review/leaf_gen_hashes.txt`), then a cluster-result check (adds a CLAIM entry to 5dcb6653 if
-  all UNIT). Referee's next lanes (not launched; ask the user): an Opus lane "finish the v_s0 = 0 half exactly" (the
-  five lines I50, the curve d = 0 I49); I48 as an Opus pipeline lane; I52 (Fable/Astra), low priority. All concern
-  the edge s0 = 0 only.
+  stage 9 alone fails (a2ecf21b, CLAIM); K77, K78; IDEAS I49-I52. M75/LEAVES: all 20 UNIT (05:10; the whole chart in
+  3-4 min at both primes). Cluster-result check (Opus xhigh) of M75/LEAVES and X41/rur_exact_source_rerun running
+  since 05:15: review its diff (5dcb6653, 3806c377; REVIEW addenda), commit. Referee's next lanes (not launched; ask
+  the user): an Opus lane "finish the v_s0 = 0 half exactly" (five lines I50, curve d = 0 I49); I48 (Opus
+  pipeline); I52 (Fable/Astra, low). All concern the edge s0 = 0 only.
 - **Lane policy (the user, 11-23):** time budget per lane (Codex default 150 min via `CODEX_BUDGET_MIN`; Claude lanes:
   post the checkpoint request myself), checkpoint review, then I decide continue / fresh lane / end (ask the user when
   unsure); `rules/ORCH.md` "A lane's life", `rules/LANE.md` items 4, 7, K74.
