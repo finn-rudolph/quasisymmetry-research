@@ -1,0 +1,4 @@
+base (h0, g0, s0) = (63926, 37339, 33092) | unknowns (s1v, s2v, nr2, nr3, ni2): vdim 536; 0.3 s, maxrss 52168 kB
+base (nr2, h0, g0) = (15596, 41057, 25208) | unknowns (s1v, s2v, nr3, ni2, s0): vdim 815; 2.9 s, maxrss 54800 kB
+base (nr2, g0, s0) = (43797, 40445, 2374) | unknowns (s1v, s2v, nr3, ni2, h0): vdim 1152; 6.4 s, maxrss 89432 kB
+base (nr2, h0, s0) = (4091, 41159, 25347) | unknowns (s1v, s2v, nr3, ni2, g0): vdim 871; 2.0 s, maxrss 52168 kB

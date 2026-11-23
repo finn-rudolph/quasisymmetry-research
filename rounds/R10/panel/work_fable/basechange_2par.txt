@@ -1,0 +1,16 @@
+base (s1v, h0, g0) = (63926, 37339, 33092) | unknowns (s2v, nr2, nr3, ni2, s0): vdim 1742; 14.0 s, maxrss 176940 kB
+base (s1v, h0, s0) = (15596, 41057, 25208) | unknowns (s2v, nr2, nr3, ni2, g0): vdim 1814; 9.4 s, maxrss 117516 kB
+base (s1v, g0, s0) = (43797, 40445, 2374) | unknowns (s2v, nr2, nr3, ni2, h0): vdim 2173; 25.0 s, maxrss 282752 kB
+base (s2v, h0, g0) = (4091, 41159, 25347) | unknowns (s1v, nr2, nr3, ni2, s0): vdim 3088; 25.9 s, maxrss 218760 kB
+base (s2v, h0, s0) = (52704, 1148, 11226) | unknowns (s1v, nr2, nr3, ni2, g0): vdim 3511; 18.7 s, maxrss 180052 kB
+base (s2v, g0, s0) = (28624, 32632, 47043) | unknowns (s1v, nr2, nr3, ni2, h0): vdim 4075; 66.1 s, maxrss 528116 kB
+base (nr2, h0, g0) = (32260, 14868, 41384) | unknowns (s1v, s2v, nr3, ni2, s0): vdim 815; 2.9 s, maxrss 54244 kB
+base (nr2, h0, s0) = (23743, 19608, 26122) | unknowns (s1v, s2v, nr3, ni2, g0): vdim 871; 2.0 s, maxrss 52224 kB
+base (nr2, g0, s0) = (34625, 17140, 61629) | unknowns (s1v, s2v, nr3, ni2, h0): vdim 1152; 6.3 s, maxrss 89568 kB
+base (nr3, h0, g0) = (45346, 46142, 52814) | unknowns (s1v, s2v, nr2, ni2, s0): vdim 2083; 14.4 s, maxrss 173676 kB
+base (nr3, h0, s0) = (33913, 30905, 59433) | unknowns (s1v, s2v, nr2, ni2, g0): vdim 2461; 12.6 s, maxrss 146712 kB
+base (nr3, g0, s0) = (18536, 22060, 9010) | unknowns (s1v, s2v, nr2, ni2, h0): vdim 2898; 37.1 s, maxrss 440872 kB
+base (ni2, h0, g0) = (56781, 58221, 25638) | unknowns (s1v, s2v, nr2, nr3, s0): vdim 1742; 13.8 s, maxrss 173200 kB
+base (ni2, h0, s0) = (49582, 33998, 61543) | unknowns (s1v, s2v, nr2, nr3, g0): vdim 1814; 9.8 s, maxrss 131420 kB
+base (ni2, g0, s0) = (24186, 39643, 45360) | unknowns (s1v, s2v, nr2, nr3, h0): vdim 2173; 27.1 s, maxrss 301916 kB
+base (h0, g0, s0) = (63145, 28604, 39223) | unknowns (s1v, s2v, nr2, nr3, ni2): vdim 536; 0.2 s, maxrss 52224 kB

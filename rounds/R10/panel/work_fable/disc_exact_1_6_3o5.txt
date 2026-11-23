@@ -1,0 +1,5 @@
+P = (1, 6, 3/5): g v = 132/5 > 0, in D_ell
+mod 65521 | stage 9  core[0..4] : vdim 536 (0.3 s) | stage 10 core[0..18]: unit ideal (0.1 s)
+mod 65519 | stage 9  core[0..4] : vdim 536 (0.2 s) | stage 10 core[0..18]: unit ideal (0.1 s)
+mod 2147483629 | stage 9  core[0..4] : vdim 536 (0.2 s) | stage 10 core[0..18]: unit ideal (0.1 s)
+over Q  | stage 9 core[0..4]: dimension 0, degree 536 (94.2 s, maxrss 75940 kB)

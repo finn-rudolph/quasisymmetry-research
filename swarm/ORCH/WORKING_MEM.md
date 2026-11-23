@@ -45,11 +45,12 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
   - When X41 ends: its referee (Opus xhigh), which also checks its cluster outcomes.
 - **Idea panel on (i)** (`rounds/R10/panel/`): dossier (64f252e); answers of Astra (073a490: certified real atlas of
   E_T with obstruction zeros; elliptic Positivstellensatz) and Opus (9a8dc75: one plane section of E_T, lifted along h
-  by Newton, decides every plane mod p; certified real arcs of E_T; (R) one stage up as an identity). **Fable**: its
-  agent (id a860496daba31eadc, model fable) was told at the hand-over to write its current ideas and progress into
-  `answer_fable.md` (marked partial if unfinished) and stop; the next orchestrator resumes it (SendMessage) to finish,
-  commits it, then filters the three answers against `knowledge/attempts.md` and the dossier's Sec. 4 and brings the
-  user a shortlist of exploration lanes. Note: Opus's and Astra's first routes overlap (E_T's real arcs); Opus route 1
+  by Newton, decides every plane mod p; certified real arcs of E_T; (R) one stage up as an identity). **Fable**: answer PARTIAL,
+  committed (`answer_fable.md`, marked so; routes: exactness by reduction mod p (integrality lemma); an explicit curve
+  containing Z (pair locus, irreducibility of {F1 = 0} by cycle types; first test unfinished); Galois orbits of one
+  triple-zero scheme; its Sec. 7 lists what it still meant to do). Its agent (id a860496daba31eadc) can be resumed by
+  SendMessage to finish; otherwise go on: filter the three answers against `knowledge/attempts.md` and the dossier's
+  Sec. 4 and bring the user a shortlist of exploration lanes. Note: Opus's and Astra's first routes overlap (E_T's real arcs); Opus route 1
   needs M70/ET_PLANES P31's E_T points.
 - **Cluster, M70** (lane ended and refereed): ET_LINES L43, L31; ET_PLANES P31; ET_H0 65521, 65519, control run.
   P43 OUT OF MEMORY at 398 GB (21:05, OUT row). Outcomes need a cluster-result check (Opus xhigh) before the graph

@@ -1,0 +1,2 @@
+core[0..4] + core[8] on the line (1,-2,0) + t (0,0,1) mod 65521: NO ANSWER (killed by signal 11 (SIGSEGV)); 266.5 s, maxrss 1170784 kB
+(killed at the orchestrator's stop request before msolve answered; no result)

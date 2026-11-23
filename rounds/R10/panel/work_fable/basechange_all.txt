@@ -1,0 +1,2 @@
+base (s1v, s2v, nr2) = (63926, 37339, 33092) | unknowns (nr3, ni2, h0, g0, s0): NO ANSWER (timeout after 150 s (killed)); 150.2 s, maxrss 1114596 kB
+base (s1v, s2v, nr3) = (15596, 41057, 25208) | unknowns (nr2, ni2, h0, g0, s0): NO ANSWER (killed by signal 11 (SIGSEGV)); 127.2 s, maxrss 1169188 kB
