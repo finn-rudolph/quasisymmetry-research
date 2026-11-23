@@ -15,6 +15,7 @@ from flint import fmpq_mat, fmpq, fmpz_poly
 def LOAD(line, lmax=11):
     if line.startswith('raw:'): return m76lib.load_raw(line[4:], lmax)
     if line.startswith('chart:'): return m76lib.load_chart_line(line[6:])
+    if line.startswith('curve:'): return m76lib.load_chart_curve(line[6:].split(','))
     return m76lib.load_line(line, lmax)
 line = sys.argv[1]; K = int(sys.argv[2]); fc = [int(x) for x in sys.argv[3].split(',')]
 f = fmpz_poly(fc); assert f.degree() >= 1 and len(f.factor()[1]) == 1 and f.factor()[1][0][1] == 1, 'f must be irreducible'

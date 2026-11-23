@@ -1,0 +1,15 @@
+# M76 2026-11-23 09:09: rootcheck.py on the common factors of runs/uelim_cylinders.txt (K = 2)
+line chart:-4 K=2 f=x + (-424) (degree 1): A over Q(tau0) is 153 x 252, rank 96 (rank_Q 96); 0.1s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 0.2s
+line curve:16,-30,18 K=2 f=x + 4 (degree 1): A over Q(tau0) is 153 x 261, rank 96 (rank_Q 96); 0.1s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 0.3s
+line curve:16,-30,18 K=2 f=25*x + (-28) (degree 1): A over Q(tau0) is 153 x 261, rank 96 (rank_Q 96); 0.2s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 0.4s
+line curve:16,-30,18 K=2 f=x + (-1) (degree 1): A over Q(tau0) is 153 x 261, rank 96 (rank_Q 96); 0.1s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 0.3s
+line curve:16,-30,18 K=2 f=x + (-4) (degree 1): A over Q(tau0) is 153 x 261, rank 95 (rank_Q 95); 0.1s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 0.3s
+line curve:16,-30,18 K=2 f=5*x + (-4) (degree 1): A over Q(tau0) is 153 x 261, rank 96 (rank_Q 96); 0.2s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 0.3s
+line curve:16,-30,18 K=2 f=90*x^4 + (-1691)*x^3 + 3144*x^2 + (-1216)*x + (-768) (degree 4): A over Q(tau0) is 153 x 261, rank 96 (rank_Q 384); 5.2s
+  e_(0,u) in the row space over Q(tau0): {'U1': True, 'U2': True, 'U3': True}; all: True; 15.6s

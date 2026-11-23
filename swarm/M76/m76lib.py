@@ -134,3 +134,37 @@ def load_chart_line(r0):
         if key in seen: continue
         seen.add(key); N.append(out)
     return {'r0': str(r0)}, ['U1', 'U2', 'U3'], N
+
+def load_chart_curve(zc):
+    """X41's chart (M75's scaled rows) on the curve z = zc[0] + zc[1] r + zc[2] r^2 + .. (rational coefficients), with
+    r as the parameter and A2 as the Macaulay variable. Same format as load_line (the 'tau' slot is r). On the chart
+    the units are r, r+8, r+16, r-2, r-8 and z (here the polynomial zc(r))."""
+    sys.path.insert(0, 'swarm/M75')
+    import mac
+    zc = [Fraction(c) for c in zc]
+    c3, order, Nc = mac.build(11)
+    def zpow(k):
+        p = [Fraction(1)]
+        for _ in range(k):
+            q = [Fraction(0)] * (len(p) + len(zc) - 1)
+            for i, a in enumerate(p):
+                for j, b in enumerate(zc): q[i + j] += a * b
+            p = q
+        return p
+    N = []; seen = set()
+    for st, lab, row in Nc:
+        out = {}
+        for k, f in row.items():
+            dd = {}
+            for m, c in f.to_dict().items():
+                m = tuple(int(x) for x in m)
+                v = Fraction(int(c.p), int(c.q))
+                for i, a in enumerate(zpow(m[1])):
+                    if a: dd[(m[0] + i, m[2])] = dd.get((m[0] + i, m[2]), 0) + v * a
+            dd = {mm: v for mm, v in dd.items() if v}
+            if dd: out[(tuple(k[0]), k[1])] = dd
+        if not out: continue
+        key = str(sorted((k, sorted(v.items())) for k, v in out.items()))
+        if key in seen: continue
+        seen.add(key); N.append(out)
+    return {'z': [str(c) for c in zc]}, ['U1', 'U2', 'U3'], N

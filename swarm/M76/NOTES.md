@@ -1,4 +1,4 @@
-Last updated 2026-11-23 09:07 by M76 (Claude Opus 5.5)
+Last updated 2026-11-23 09:10 by M76 (Claude Opus 5.5)
 
 # M76 notes
 
@@ -33,6 +33,15 @@ g_m16 run (regenerable; see `runs/` once copied).
 So on each of the five punctured lines, at every tau0 != 0 and every A2, every u_m is in the row space of N:
 Prop. 1 (M75) gives no kernel with v_s0 = 0 at any background (on h0 = 0: kernel = span of the tail).
 mod p cross-check (internal, different method): g_m16, gcd of three 95x95 minors' dets trivial off tau = 0.
+
+## Part B results so far (09:10)
+
+- M75's two common cylinders, EXACT (relative to qexp's J and X41's chart reduction, ACCEPTED): line r = -4 (z the
+  parameter; `m76lib.load_chart_line`) and curve z = 18 r^2 - 30 r + 16 (r the parameter; `load_chart_curve`), each
+  with A2-Macaulay K = 2, seeds 0-3 (`runs/uelim_cylinders.txt`). Common non-unit factors: line: z - 424; curve:
+  r + 4 (the point (-4, 424) again), 25r - 28, r - 1, r - 4, 5r - 4, 90r^4 - 1691r^3 + 3144r^2 - 1216r - 768. All
+  decided by rootcheck.py (`runs/rootcheck_cylinders.txt`): every e_U in the row space (rank 96; 95 at r = 4).
+  So at every chart point of the two cylinders and every background: no kernel with v_s0 = 0.
 
 ## Footing (done 09:07)
 
