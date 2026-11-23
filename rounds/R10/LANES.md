@@ -1,4 +1,4 @@
-Last updated 2026-11-22 16:18 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-22 23:25 by the orchestrator (Claude Opus 5.5)
 
 # Round 10: lanes
 
@@ -7,7 +7,7 @@ Z. Prior-art checks done, no lane launched: M68 (stage-9 cover: monodromy S_536,
 artefact), X41 (tangent cone: local only; re-aimed brief kept). Ended and refereed: M70 (E_T as the container of (i)'s
 failure set; its seven cluster jobs run), M71 (trust base: Theorem 1 now ACCEPTED as an implication). Dropped after its prior-art check: M72 (the (ii-a) first
 target exactly over Q by K67: chart AN walled, chart B would not change Theorem 1's status; the user, 22 Nov).
-X41 (stage-11 local theorem near the symmetric family; Astra) ended 16:01 after one turn; resume or referee: the user. M73 (I41: stage 10 along E_T branches) not
+X41 (stage-11 local theorem near the symmetric family; Astra) resumed 16:21 on the user's go (aim: Gamma11 over all (h0, g0)). M73 (I41: stage 10 along E_T branches) not
 launched: its check answered the question (all five functionals non-zero at both E_T points: generic); its contingent
 brief runs as a short lane when M70/ET_PLANES answers (the user). Paused, carried
 over from round 9: M61 (waiting for M61/IIA10W). Cluster jobs: `JOBS.md`. Process: `rules/`. Round 9's record:
@@ -50,4 +50,4 @@ Next free IDs: M74 (Claude), X42 (Codex).
 | M61 | (round 9) B2: (ii-a) first target, chart AN on the whole (h0, g0)-plane mod p by weighted F4 (I12); g0 = 6 at two primes; one cluster request (`swarm/M61/MISSION.md`; row in `rounds/R9/LANES.md`) | Opus max, cores 0-3 | 21 Nov 09:26 | paused since 21 Nov 14:55 until M61/IIA10W answers (NOTES.md RESUME HERE) |
 | M70 | I34: E_T as the container of (i)'s failure set: the exact odd core (rank C <= 26, N), E_T on a line then a plane mod p (gate; one cluster request if the line works locally and the plane does not fit in 6 GB), what this says about Z (`swarm/M70/MISSION.md`) | Opus max, cores 4-7 | 22 Nov 12:44 | ended 14:03; refereed (`REVIEW.md`): rank C <= 26, odd core N, even core EC9, the container lemma dd5bb762 ACCEPTED (exact); E_T components of degree >= 126 mod 43, 53; cluster outcomes pending a check |
 | M71 | Trust base of Theorem 1: M25's line system read to proof level where Theorem 1 uses it (Lemma 1, the harmonic expansion, Lemma 3, the (L13) polynomials symbolically in a second engine), Fact E in full; verdict table per step and the split of 7a77245e (`swarm/M71/MISSION.md`) | Opus max, cores 8-11 | 22 Nov 13:31 | ended 14:15; refereed (`REVIEW.md`): every M25 step Theorem 1 uses proved (0daabb1d), Fact E proved in full; Theorem 1 and A0s ACCEPTED as implications |
-| X41 | I3, re-aimed: the exact first-order local theorem near the symmetric family at stage 11 (Sigma_11, Gamma_11 finite?), the nine stage-10 resonant backgrounds at higher order; exploration (`swarm/X41/MISSION.md`) | Astra ultra, cores 12-15 | 22 Nov 15:13 | ended 16:01 (one turn, 48 min): exact local statement at (h0, g0) = (1, 6) only (nine resonances, one real); Gamma11 open; its runs stopped at 60-480 s timeouts |
+| X41 | I3, re-aimed: the exact first-order local theorem near the symmetric family at stage 11 (Sigma_11, Gamma_11 finite?), the nine stage-10 resonant backgrounds at higher order; exploration (`swarm/X41/MISSION.md`) | Astra ultra, cores 12-15 | 22 Nov 15:13 | resumed 16:21 (up to 30 turns): unrefereed LEMMAs: Gamma11 finite over Qbar for all g != 0; ten real Gamma11 pairs, four elliptic; cluster requests in `JOBS.md` |

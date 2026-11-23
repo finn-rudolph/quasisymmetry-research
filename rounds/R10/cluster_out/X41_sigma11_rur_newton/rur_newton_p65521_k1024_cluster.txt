@@ -1,0 +1,12 @@
+LIFT {'precision': 128, 'modulus_bits': 2048, 'source_remainders_zero': True, 'newton_linear_solve_checked': True, 'new_determinant_inverse_checked': True, 'seconds': 33.41526713600069, 'rss_kb': 145748}
+LIFT {'precision': 256, 'modulus_bits': 4096, 'source_remainders_zero': True, 'newton_linear_solve_checked': True, 'new_determinant_inverse_checked': True, 'seconds': 143.07930484900135, 'rss_kb': 281412}
+LIFT {'precision': 512, 'modulus_bits': 8192, 'source_remainders_zero': True, 'newton_linear_solve_checked': True, 'new_determinant_inverse_checked': True, 'seconds': 373.3708527790004, 'rss_kb': 495848}
+LIFT {'precision': 1024, 'modulus_bits': 16384, 'source_remainders_zero': True, 'newton_linear_solve_checked': True, 'new_determinant_inverse_checked': True, 'seconds': 893.717693775001, 'rss_kb': 926176}
+Traceback (most recent call last):
+  File "~/orcd/scratch/orch/mhd/swarm/X41/rur_newton.py", line 157, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "~/orcd/scratch/orch/mhd/swarm/X41/rur_newton.py", line 149, in main
+    'source_parities':parities,'P_coefficients':list(map(str,Pcoeff)),
+                                                ^^^^^^^^^^^^^^^^^^^^^
+ValueError: Exceeds the limit (4300 digits) for integer string conversion; use sys.set_int_max_str_digits() to increase the limit

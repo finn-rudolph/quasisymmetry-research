@@ -1,0 +1,10 @@
+MINOR 5 row_23 terms 691 degrees [7, 3, 15, 9] gcd_terms 691 Kmultiple True
+MINOR 7 row_10 terms 1862 degrees [9, 4, 20, 13] gcd_terms 1 Kmultiple False
+MINOR 9 row_18 terms 1448 degrees [8, 3, 19, 12] gcd_terms 1 Kmultiple False
+MINOR 11 row_27 terms 2092 degrees [9, 4, 21, 13] gcd_terms 1 Kmultiple False
+MINOR 12 row_34 terms 1448 degrees [8, 3, 19, 12] gcd_terms 1 Kmultiple False
+MINOR 13 row_43 terms 1862 degrees [9, 4, 20, 13] gcd_terms 1 Kmultiple False
+RESULTANT_STARTED 9
+RESULTANT_DONE terms 28220 degrees [27, 0, 71, 45] seconds 2.215
+T_MULTIPLICITY 3 residual_terms 18695 residual_degrees [24, 0, 62, 39]
+COMPLETE seconds 2.676 rss 116860

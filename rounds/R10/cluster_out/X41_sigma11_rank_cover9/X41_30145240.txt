@@ -1,0 +1,12 @@
+cluster_out.py copy of job 30145240 (request X41/sigma11_rank_cover9), 11-22 23:28 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30145240|X41-rankcov9|mit_preemptable|COMPLETED|0:0|00:00:05|12:00:00|2026-11-22T23:27:34|2026-11-22T23:27:39|0|node1329|1|16G||~/orcd/scratch/orch/mhd|~
+30145240.batch|batch||COMPLETED|0:0|00:00:05||2026-11-22T23:27:34|2026-11-22T23:27:39||node1329|1||132272K||
+30145240.extern|extern||COMPLETED|0:0|00:00:05||2026-11-22T23:27:34|2026-11-22T23:27:39||node1329|1||||
+
+== Slurm log X41-rankcov9.txt (356 bytes, found via sacct StdOut); path ~
+host node1329 job 30145240 start 2026-11-22T23:27:36-05:00: timeout 43000s env PYTHONINTMAXSTRDIGITS=0 MALLOC_ARENA_MAX=2 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python -B swarm/X41/generic_rank_cover.py --resultant-index 9 --light-mb 0 > swarm/X41/runs/generic_rank_cover_resultant_9_cluster.txt 2>&1
+rc=0 end 2026-11-22T23:27:39-05:00
+

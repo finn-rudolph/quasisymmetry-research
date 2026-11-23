@@ -1,0 +1,5 @@
+P {'coefficients': 807, 'stable_count': 1, 'stable_high_degree_prefix': 1, 'reconstructible_low': 506, 'reconstructible_high': 499, 'max_stable_height_bits': 1}
+NX {'coefficients': 806, 'stable_count': 0, 'stable_high_degree_prefix': 0, 'reconstructible_low': 504, 'reconstructible_high': 472, 'max_stable_height_bits': 0}
+NY {'coefficients': 806, 'stable_count': 0, 'stable_high_degree_prefix': 0, 'reconstructible_low': 484, 'reconstructible_high': 473, 'max_stable_height_bits': 0}
+NH {'coefficients': 806, 'stable_count': 0, 'stable_high_degree_prefix': 0, 'reconstructible_low': 477, 'reconstructible_high': 480, 'max_stable_height_bits': 0}
+COMPLETE_STABLE_RECONSTRUCTION False seconds 3.667
