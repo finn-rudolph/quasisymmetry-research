@@ -1,0 +1,1 @@
+K=2 seed=0: 153 Macaulay rows, 137 columns; pivots: 96 (of them 93 in non-target columns, 3 in the 3 target columns (0,U_m)); pool empty; rho = 96; 174.3s
