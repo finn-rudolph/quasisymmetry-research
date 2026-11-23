@@ -1,4 +1,4 @@
-Last updated 2026-11-23 08:07 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-23 08:26 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -39,11 +39,11 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
   stage 9 alone fails (a2ecf21b, CLAIM); K77, K78; IDEAS I49-I52. M75/LEAVES: all 20 UNIT (05:10; the whole chart in
   3-4 min at both primes). Cluster-result check done and committed (ce9107b): 5dcb6653 CLAIM for every (h0, g0), g0 != 0
   (two primes); new b1f6d4ba (J10's half, partial); X41 Verdict 4 ACCEPTED, 812095de ACCEPTED. The user (07:20): prior-art checks for all three
-  follow-ups (Opus xhigh). M76 (the half exactly, I49, I50; cores 4-7): running. M77 (I48): census answer, no zero of
+  follow-ups (Opus xhigh). M76 LAUNCHED 08:26 (Opus max, cores 4-7, budget to 10:56; the five lines first, the chart only if two lines close): send the checkpoint request at 10:56 if no result.md. M77 (I48): census answer, no zero of
   the class on 68214 sheets (CLAIM); M77/Q2PLANE runs on the cluster; launch the lane (`swarm/M77/MISSION.md`) only if
-  the plane run does not settle it. M78 (I52): not launched (Lemma D; CLAIM). Pending: one short referee for the
-  checks without a lane (M74, M77's census, M78, the panel filter's Hensel checks): their findings are unrefereed
-  CLAIMs in IDEAS until then (K78 rewrite with Lemma D waits for it).
+  the plane run does not settle it. M78 (I52): not launched (Lemma D; CLAIM). Batch referee of the checks without a lane
+  (M74, M77's census, M78, the panel filter's Hensel checks; Opus xhigh, cores 12-15) running since 08:28: writes
+  `rounds/R10/CHECKS_REVIEW.md` and its graph/K78/IDEAS changes; review the diff, commit.
 - **Lane policy (the user, 11-23):** time budget per lane (Codex default 150 min via `CODEX_BUDGET_MIN`; Claude lanes:
   post the checkpoint request myself), checkpoint review, then I decide continue / fresh lane / end (ask the user when
   unsure); `rules/ORCH.md` "A lane's life", `rules/LANE.md` items 4, 7, K74.
