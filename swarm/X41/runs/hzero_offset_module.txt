@@ -1,0 +1,21 @@
+PIVOT 0 column 0 terms [13, 13, 13, 18, 18]
+ROW 1 terms [0, 18, 18, 39, 39] content terms 1 seconds 0.035
+ROW 3 terms [0, 0, 0, 26, 26] content terms 1 seconds 0.035
+ROW 7 terms [0, 13, 13, 30, 30] content terms 1 seconds 0.036
+ROW 16 terms [0, 13, 13, 30, 30] content terms 1 seconds 0.036
+ROW 22 terms [0, 0, 0, 0, 0] content terms 0 seconds 0.036
+ROW 23 terms [0, 0, 0, 0, 0] content terms 0 seconds 0.036
+ROW 30 terms [0, 13, 13, 30, 30] content terms 1 seconds 0.037
+PIVOT 7 column 1 terms [0, 13, 13, 30, 30]
+ROW 1 terms [0, 0, 0, 39, 39] content terms 1 seconds 0.037
+ROW 16 terms [0, 0, 0, 30, 30] content terms 1 seconds 0.037
+ROW 30 terms [0, 0, 0, 13, 13] content terms 1 seconds 0.038
+PIVOT 2 column 3 terms [0, 0, 0, 13, 13]
+ROW 1 terms [0, 0, 0, 0, 1] content terms 61 seconds 0.038
+ROW 3 terms [0, 0, 0, 0, 1] content terms 46 seconds 0.039
+ROW 16 terms [0, 0, 0, 0, 1] content terms 46 seconds 0.039
+ROW 30 terms [0, 0, 0, 0, 0] content terms 0 seconds 0.039
+PIVOT 1 column 4 terms [0, 0, 0, 0, 1]
+ROW 3 terms [0, 0, 0, 0, 0] content terms 0 seconds 0.039
+ROW 16 terms [0, 0, 0, 0, 0] content terms 0 seconds 0.039
+DONE rank 4 bytes 12039 seconds 0.056 rss 35260

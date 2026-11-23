@@ -1,0 +1,44 @@
+{
+  "updated": "2026-11-22 18:25 by X41 (Codex)",
+  "source_sha256": "39bff49a1c9f0334f7a1c3a1a659816ce762bdb629235318ace483dc4fb47a9b",
+  "names": [
+    "tau",
+    "a2v",
+    "a3v",
+    "a4v",
+    "a5v",
+    "a6v",
+    "a7v",
+    "a8v"
+  ],
+  "hypotheses": "h=0,g=tau!=0; v_s0=1,S=(8a2+g^3-6g)/g,N=g^2/2+1-S; source unit-pivot equations hold.",
+  "nr2": "1/2*tau",
+  "nr3": "1/4*tau^3 - 4/3*tau + 2*a2v",
+  "checks": [
+    {
+      "variable": "nr2",
+      "source_label": "D[0,0,1]",
+      "numerator": "1/2*tau",
+      "denominator": "1"
+    },
+    {
+      "variable": "ni3",
+      "source_label": "T[0,0,3]",
+      "numerator": "-3/8*tau^6 + 7/3*tau^4 - tau^3*a2v - 46/3*tau^2 + 152/3*tau*a2v - 8*tau*a3v - 32*a2v^2",
+      "denominator": "tau^2"
+    },
+    {
+      "variable": "s2v",
+      "source_label": "T[2,1,0]",
+      "numerator": "9/8*tau^6 - 9/2*tau^4 + 4*tau^3*a2v + 17*tau^2 - 68*tau*a2v + 12*tau*a3v + 48*a2v^2",
+      "denominator": "tau^2"
+    },
+    {
+      "variable": "nr3",
+      "source_label": "D[1,0,1]",
+      "numerator": "1/4*tau^3 - 4/3*tau + 2*a2v",
+      "denominator": "1"
+    }
+  ],
+  "scope": "Exact polynomial/rational identities, requiring no FG equation, no a4..a8 specialization, and no extra guard."
+}

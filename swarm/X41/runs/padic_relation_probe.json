@@ -1,0 +1,340 @@
+{
+  "updated": "2026-11-22 18:23 by X41 (Codex)",
+  "source_sha256": "e87088cebd1946dccae34cab78d8f355c895d0cbd7e315ad4b42af3867a18be0",
+  "modulus_exponent": 64,
+  "max_degree": 12,
+  "height_filter": 1000000,
+  "reports": [
+    {
+      "coordinate": "r",
+      "search_degree": 2,
+      "smallest_LLL_vector_height": 2366542519429620496564919770347029
+    },
+    {
+      "coordinate": "r",
+      "search_degree": 3,
+      "smallest_LLL_vector_height": 9449659438939027652837138
+    },
+    {
+      "coordinate": "r",
+      "search_degree": 4,
+      "smallest_LLL_vector_height": 48100822321118326808
+    },
+    {
+      "coordinate": "r",
+      "search_degree": 5,
+      "smallest_LLL_vector_height": 20691520798088194
+    },
+    {
+      "coordinate": "r",
+      "search_degree": 6,
+      "smallest_LLL_vector_height": 91586796934603
+    },
+    {
+      "coordinate": "r",
+      "search_degree": 7,
+      "smallest_LLL_vector_height": 1549047395210
+    },
+    {
+      "coordinate": "r",
+      "search_degree": 8,
+      "smallest_LLL_vector_height": 65543431227
+    },
+    {
+      "coordinate": "r",
+      "search_degree": 9,
+      "smallest_LLL_vector_height": 4802782476
+    },
+    {
+      "coordinate": "r",
+      "search_degree": 10,
+      "smallest_LLL_vector_height": 514769285
+    },
+    {
+      "coordinate": "r",
+      "search_degree": 11,
+      "smallest_LLL_vector_height": 114710222
+    },
+    {
+      "coordinate": "r",
+      "search_degree": 12,
+      "smallest_LLL_vector_height": 27061315
+    },
+    {
+      "coordinate": "z",
+      "search_degree": 2,
+      "smallest_LLL_vector_height": 1318543937532957282812195101091500
+    },
+    {
+      "coordinate": "z",
+      "search_degree": 3,
+      "smallest_LLL_vector_height": 3924882523320214834124261
+    },
+    {
+      "coordinate": "z",
+      "search_degree": 4,
+      "smallest_LLL_vector_height": 61450396691572971665
+    },
+    {
+      "coordinate": "z",
+      "search_degree": 5,
+      "smallest_LLL_vector_height": 26693945378669897
+    },
+    {
+      "coordinate": "z",
+      "search_degree": 6,
+      "smallest_LLL_vector_height": 116154464776165
+    },
+    {
+      "coordinate": "z",
+      "search_degree": 7,
+      "smallest_LLL_vector_height": 2104135654365
+    },
+    {
+      "coordinate": "z",
+      "search_degree": 8,
+      "smallest_LLL_vector_height": 84650707096
+    },
+    {
+      "coordinate": "z",
+      "search_degree": 9,
+      "smallest_LLL_vector_height": 6828510034
+    },
+    {
+      "coordinate": "z",
+      "search_degree": 10,
+      "smallest_LLL_vector_height": 796749564
+    },
+    {
+      "coordinate": "z",
+      "search_degree": 11,
+      "smallest_LLL_vector_height": 133113070
+    },
+    {
+      "coordinate": "z",
+      "search_degree": 12,
+      "smallest_LLL_vector_height": 26035700
+    },
+    {
+      "coordinate": "A",
+      "search_degree": 2,
+      "smallest_LLL_vector_height": 1055525770050471744366151256916845
+    },
+    {
+      "coordinate": "A",
+      "search_degree": 3,
+      "smallest_LLL_vector_height": 7594774485667757062576585
+    },
+    {
+      "coordinate": "A",
+      "search_degree": 4,
+      "smallest_LLL_vector_height": 40876199284791814986
+    },
+    {
+      "coordinate": "A",
+      "search_degree": 5,
+      "smallest_LLL_vector_height": 30396469399017272
+    },
+    {
+      "coordinate": "A",
+      "search_degree": 6,
+      "smallest_LLL_vector_height": 123970554348991
+    },
+    {
+      "coordinate": "A",
+      "search_degree": 7,
+      "smallest_LLL_vector_height": 1752599990878
+    },
+    {
+      "coordinate": "A",
+      "search_degree": 8,
+      "smallest_LLL_vector_height": 73308111955
+    },
+    {
+      "coordinate": "A",
+      "search_degree": 9,
+      "smallest_LLL_vector_height": 3671281470
+    },
+    {
+      "coordinate": "A",
+      "search_degree": 10,
+      "smallest_LLL_vector_height": 848905882
+    },
+    {
+      "coordinate": "A",
+      "search_degree": 11,
+      "smallest_LLL_vector_height": 108672408
+    },
+    {
+      "coordinate": "A",
+      "search_degree": 12,
+      "smallest_LLL_vector_height": 27705664
+    },
+    {
+      "coordinate": "B",
+      "search_degree": 2,
+      "smallest_LLL_vector_height": 1746093791712404660645705295426645
+    },
+    {
+      "coordinate": "B",
+      "search_degree": 3,
+      "smallest_LLL_vector_height": 3621173814498490797298672
+    },
+    {
+      "coordinate": "B",
+      "search_degree": 4,
+      "smallest_LLL_vector_height": 63165999667508963905
+    },
+    {
+      "coordinate": "B",
+      "search_degree": 5,
+      "smallest_LLL_vector_height": 29894599534083300
+    },
+    {
+      "coordinate": "B",
+      "search_degree": 6,
+      "smallest_LLL_vector_height": 133799702042157
+    },
+    {
+      "coordinate": "B",
+      "search_degree": 7,
+      "smallest_LLL_vector_height": 2077548972628
+    },
+    {
+      "coordinate": "B",
+      "search_degree": 8,
+      "smallest_LLL_vector_height": 65599801802
+    },
+    {
+      "coordinate": "B",
+      "search_degree": 9,
+      "smallest_LLL_vector_height": 6231710097
+    },
+    {
+      "coordinate": "B",
+      "search_degree": 10,
+      "smallest_LLL_vector_height": 640569318
+    },
+    {
+      "coordinate": "B",
+      "search_degree": 11,
+      "smallest_LLL_vector_height": 102254335
+    },
+    {
+      "coordinate": "B",
+      "search_degree": 12,
+      "smallest_LLL_vector_height": 26222908
+    },
+    {
+      "coordinate": "h_squared",
+      "search_degree": 2,
+      "smallest_LLL_vector_height": 1318543937532957282812195101091500
+    },
+    {
+      "coordinate": "h_squared",
+      "search_degree": 3,
+      "smallest_LLL_vector_height": 3924882523320214834124261
+    },
+    {
+      "coordinate": "h_squared",
+      "search_degree": 4,
+      "smallest_LLL_vector_height": 61450396691572971665
+    },
+    {
+      "coordinate": "h_squared",
+      "search_degree": 5,
+      "smallest_LLL_vector_height": 26693945378669897
+    },
+    {
+      "coordinate": "h_squared",
+      "search_degree": 6,
+      "smallest_LLL_vector_height": 116154464776165
+    },
+    {
+      "coordinate": "h_squared",
+      "search_degree": 7,
+      "smallest_LLL_vector_height": 2104135654365
+    },
+    {
+      "coordinate": "h_squared",
+      "search_degree": 8,
+      "smallest_LLL_vector_height": 84650707096
+    },
+    {
+      "coordinate": "h_squared",
+      "search_degree": 9,
+      "smallest_LLL_vector_height": 6828510034
+    },
+    {
+      "coordinate": "h_squared",
+      "search_degree": 10,
+      "smallest_LLL_vector_height": 812309634
+    },
+    {
+      "coordinate": "h_squared",
+      "search_degree": 11,
+      "smallest_LLL_vector_height": 133113070
+    },
+    {
+      "coordinate": "h_squared",
+      "search_degree": 12,
+      "smallest_LLL_vector_height": 26035700
+    },
+    {
+      "coordinate": "g_squared",
+      "search_degree": 2,
+      "smallest_LLL_vector_height": 1704171868913967482488826169667524
+    },
+    {
+      "coordinate": "g_squared",
+      "search_degree": 3,
+      "smallest_LLL_vector_height": 4244992927671504133568859
+    },
+    {
+      "coordinate": "g_squared",
+      "search_degree": 4,
+      "smallest_LLL_vector_height": 81506575664124147554
+    },
+    {
+      "coordinate": "g_squared",
+      "search_degree": 5,
+      "smallest_LLL_vector_height": 34630788810482431
+    },
+    {
+      "coordinate": "g_squared",
+      "search_degree": 6,
+      "smallest_LLL_vector_height": 103738981863742
+    },
+    {
+      "coordinate": "g_squared",
+      "search_degree": 7,
+      "smallest_LLL_vector_height": 1566807408136
+    },
+    {
+      "coordinate": "g_squared",
+      "search_degree": 8,
+      "smallest_LLL_vector_height": 60902243727
+    },
+    {
+      "coordinate": "g_squared",
+      "search_degree": 9,
+      "smallest_LLL_vector_height": 5610570898
+    },
+    {
+      "coordinate": "g_squared",
+      "search_degree": 10,
+      "smallest_LLL_vector_height": 698837057
+    },
+    {
+      "coordinate": "g_squared",
+      "search_degree": 11,
+      "smallest_LLL_vector_height": 117019199
+    },
+    {
+      "coordinate": "g_squared",
+      "search_degree": 12,
+      "smallest_LLL_vector_height": 31020923
+    }
+  ],
+  "scope": "LLL discovery only. Absence of a short LLL output is not an exhaustive no-polynomial certificate or a degree bound."
+}

@@ -1,0 +1,1 @@
+EXACT nr2 1/2*tau nr3 1/4*tau^3 - 4/3*tau + 2*a2v no FG or a8 dependence

@@ -1,0 +1,103 @@
+{
+  "updated": "2026-11-22 18:21 by X41 (Codex)",
+  "ratio": 2,
+  "sources": {
+    "swarm/X41/runs/guard_ratio2.json.gz": "1ba301887945e629a6bdec78d27dcff38a480ed9db7733e8854987ec6cef6474",
+    "swarm/X41/runs/gamma_ratio2_normbezout.json.gz": "014b9078fff4c8cd8ecb6225ce0df5d06610b5c5a1de0ed40713b70d44672e8d",
+    "swarm/X41/runs/gamma_ratio2_exception.json.gz": "85b6325594625f9eba88fc2c86f1be0857c7fd55befa3a8b637ac03023185128"
+  },
+  "source_polynomials": 127,
+  "coefficient_unit_inverses": 17,
+  "scope": "Independent exact Singular arithmetic replay; no GB. Known monic one-polynomial modulus reductions, norm resultants, every recorded inverse and explicit nilpotent unit identity.",
+  "passed": true,
+  "seconds": 90.72895596201124,
+  "peak_RSS_KB": 42028,
+  "limit_reason": null,
+  "fatal_log_messages": [],
+  "artifacts": [
+    {
+      "name": "check_gamma_ratio2.arithinput000.sing",
+      "bytes": 1700020,
+      "sha256": "f3c6194f15e3b57c2c3c6db10b5cd9ae71eb61d92d3280b5b11d387ae0ba20c4",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_gamma_ratio2.arithinput000.sing",
+          "sha256": "f3c6194f15e3b57c2c3c6db10b5cd9ae71eb61d92d3280b5b11d387ae0ba20c4"
+        }
+      ]
+    },
+    {
+      "name": "check_gamma_ratio2.arithinput001.sing",
+      "bytes": 1699958,
+      "sha256": "d8111d5ab5054b2e7f742f1bf4462f8512ea7d3b67d8a8a2e54aed894c343014",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_gamma_ratio2.arithinput001.sing",
+          "sha256": "d8111d5ab5054b2e7f742f1bf4462f8512ea7d3b67d8a8a2e54aed894c343014"
+        }
+      ]
+    },
+    {
+      "name": "check_gamma_ratio2.arithinput002.sing",
+      "bytes": 1700019,
+      "sha256": "5852b8f31e6dc1e020ac85ae431af6317bb5c5e3574d3f258e9a2dc3ae18b1c9",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_gamma_ratio2.arithinput002.sing",
+          "sha256": "5852b8f31e6dc1e020ac85ae431af6317bb5c5e3574d3f258e9a2dc3ae18b1c9"
+        }
+      ]
+    },
+    {
+      "name": "check_gamma_ratio2.arithinput003.sing",
+      "bytes": 1699609,
+      "sha256": "96ca3065c765bc29e22449fe6b1a7cb1e63aa9ad27948f85f98f12441d68ef1a",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_gamma_ratio2.arithinput003.sing",
+          "sha256": "96ca3065c765bc29e22449fe6b1a7cb1e63aa9ad27948f85f98f12441d68ef1a"
+        }
+      ]
+    },
+    {
+      "name": "check_gamma_ratio2.arithinput004.sing",
+      "bytes": 145099,
+      "sha256": "ecb1da7951b05f47a0fa2c2551f3650ec75b501fec3e0037bebc88779cbf148c",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_gamma_ratio2.arithinput004.sing",
+          "sha256": "ecb1da7951b05f47a0fa2c2551f3650ec75b501fec3e0037bebc88779cbf148c"
+        }
+      ]
+    },
+    {
+      "name": "check_gamma_ratio2.sing",
+      "bytes": 7979,
+      "sha256": "6a5bafaf363dd709d03241e1bc2ee34030401bc23fce022f9ad23c9c624d2b4c",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_gamma_ratio2.sing",
+          "sha256": "6a5bafaf363dd709d03241e1bc2ee34030401bc23fce022f9ad23c9c624d2b4c"
+        }
+      ]
+    },
+    {
+      "name": "check_gamma_ratio2.solver.txt",
+      "bytes": 250,
+      "sha256": "235470bfd982bda97dc7f778ab05aa2b168144d350d35a981053c48ade8274bf",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_gamma_ratio2.solver.txt",
+          "sha256": "235470bfd982bda97dc7f778ab05aa2b168144d350d35a981053c48ade8274bf"
+        }
+      ]
+    }
+  ]
+}

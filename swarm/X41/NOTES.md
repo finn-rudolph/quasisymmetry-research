@@ -1,6 +1,16 @@
-Last updated 2026-11-22 18:20 by X41 (Codex)
+Last updated 2026-11-22 20:00 by X41 (Codex)
 
 Status: RESUMED by explicit user/orchestrator instruction. Turn1 report archived as result_turn1.md; the active target is all-parameter Sigma10 and Gamma11.
+
+## 2026-11-22 20:00: cluster submissions and independent boundary checks
+
+- OrchestratorSUBentriesat19:58nowcoverALLsevenrequests (plane,affineQ,candidateplane,ratiofull/conditional,hzero,other4guards,regularplane), jobIDs30118761..30118777with30118769unused. See swarm/sw jobs X41 fortheauthoritativecommands/status. NoOUTyet. TheseareSUBMITTED, notassumedcompleted. Localmainrunstillactive.
+- IndependentSingulararithmeticreplaysPASSED forallthreeexceptionallineproofs: minus6(111s/35MB),ratio2(90.7s/42MB),NEWhzerooriginal-forward(147.4s/45.8MB). Everyresultant,normBezout,finite-algebrainverse,reduction,verticalunit,nilpotentunitidentityandfaultcontrolchecked; hzerochunkhashesvalidated. Filesruns/check_gamma_minus6.*,check_gamma_ratio2.*,check_gamma_hzero_original.*. Source/weightedsupplementauditcontinues. Conditionalglobalfiniteprojectionnowhasindependentboundaryarithmeticchecks.
+- CounterexamplefoundtoagenericMacaulayconverse: finite-flatdegree9plusdegree/infinitypattern doesNOTmake degree6rankdeficiency equivalenttoactualsolutions. Auxiliaryexactunitidealhasdegree6matrixrank24/26. macaulay_converse.md. TheactualX41MacaulayresultisstillONLYafinitecontainer, neveranexactpointlist.
+- Henselliftadvancedto37^64withfourcoreequationscheckedat16,32,64. Boundedrationalreconstructionfindsnoneforh,g,a2,a3,r,z,A,B,h²,g²,hgwithnumerator/denominator≤10^6. SmallLLLsearch(degrees2..12,heightfilter10^6) foundnorelationcandidateforr,z,A,B,h²,g²; thisisnotanexhaustivealgebraicdegreebound. Fileshensel_rational_probe.py/json/txt,padic_relation_probe.py/json/txt. Both<0.2s/35MB.
+- Stage10h0toptradecorrected: a7remainsFREE, contrarytoapreliminaryforced-a7guess. Exactoriginalidentity Da7(J_s0)=-2J_nr7 allowsv_nr7+=2*delta_a7; separatehomogeneoustailis-7e_s6+e_ni7. Stage11similarlyDa8(J_s0)=-2J_nr8. Unit2minorsandlowS,N→nr2,nr3identitiesareintail10_trade.py,hzero_low_link.pyandJSONs. Fullrank/allninecheckscontinue.
+- Fullh0offsetnecessityprogress: fourlinearhomogeneousδS,δNconsequences obtainedwithonlytau-unitdivisions. Theirjoint2x2-minorlocusisbeingtreated; gcd=tau aloneisNOTaunitidealproof. Structureassistantkeepsthisdistinctionexplicit.
+- Mainaffine10_Q_local6(session76313)remainsactive: elapsed3301sbyitsmonotonicmonitor,~1.2GBRSS,6GBcap/10500sbudget. Wallclockadvancedsubstantiallybetweenchecks; useactualrunnerelapsedforremainingbudget. Noresult.md; continuepollinguntilprocessends.
 
 ## 2026-11-22 18:20: globally regular constructed family and point-location request
 

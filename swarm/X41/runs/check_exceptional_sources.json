@@ -1,0 +1,52 @@
+{
+  "updated": "2026-11-22 18:24 by X41 (Codex)",
+  "passed": true,
+  "seconds": 6.140225060007651,
+  "sources": {
+    "swarm/X41/runs/quadratic_elimination.json": "36382419ae84f61c8411a858699a1e587374e961ade2734bdef0f73d4c4bb23a",
+    "swarm/X41/runs/candidate_presentation.json": "092261962af4c98afd2efba5bfd60af926cc96ef7b82bc68eb72512073b7c670",
+    "swarm/X41/runs/gamma_minus6.json.gz": "8a85524a67142e9c87fd544d2eef1b4da79aec12cc81bdef3e519973ed974969",
+    "swarm/X41/runs/gamma_minus6_exception.json.gz": "26c0a3e0df886530466edba4f80d030f4a7a3df1987ad71acf4ac8919e1d9e29",
+    "swarm/X41/runs/guard_ratio2.json.gz": "1ba301887945e629a6bdec78d27dcff38a480ed9db7733e8854987ec6cef6474",
+    "swarm/X41/runs/gamma_ratio2_exception.json.gz": "85b6325594625f9eba88fc2c86f1be0857c7fd55befa3a8b637ac03023185128"
+  },
+  "artifacts": [
+    {
+      "name": "check_exceptional_sources.arithinput000.sing",
+      "bytes": 50899,
+      "sha256": "ec07d2152b42dd1a372a734fdf908d8c48976feeab07d5c726618a9753b5a37e",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_exceptional_sources.arithinput000.sing",
+          "sha256": "ec07d2152b42dd1a372a734fdf908d8c48976feeab07d5c726618a9753b5a37e"
+        }
+      ]
+    },
+    {
+      "name": "check_exceptional_sources.sing",
+      "bytes": 3179,
+      "sha256": "8ec96ecfa495585fe615f79a17923eedbdfdefdcc279ed750b83b04ac2ad5881",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_exceptional_sources.sing",
+          "sha256": "8ec96ecfa495585fe615f79a17923eedbdfdefdcc279ed750b83b04ac2ad5881"
+        }
+      ]
+    },
+    {
+      "name": "check_exceptional_sources.solver.txt",
+      "bytes": 134,
+      "sha256": "6aa271c92030b02b897c489415bad5633da0adb31237176a36408c36b74a286d",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_exceptional_sources.solver.txt",
+          "sha256": "6aa271c92030b02b897c489415bad5633da0adb31237176a36408c36b74a286d"
+        }
+      ]
+    }
+  ],
+  "fatal_log_messages": []
+}

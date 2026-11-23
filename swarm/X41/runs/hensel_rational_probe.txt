@@ -1,0 +1,5 @@
+LIFT 16 verified seconds 0.107
+LIFT 32 verified seconds 0.129
+LIFT 64 verified seconds 0.165
+BOUNDED_RATIONAL_COORDINATES {'h': None, 'g': None, 'a2': None, 'a3': None, 'r': None, 'z': None, 'A': None, 'B': None, 'h_squared': None, 'g_squared': None, 'h_times_g': None}
+DONE seconds 0.169 rss 34232

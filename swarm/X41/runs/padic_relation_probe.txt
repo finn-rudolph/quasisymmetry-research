@@ -1,0 +1,7 @@
+COORDINATE r small_relation_candidates []
+COORDINATE z small_relation_candidates []
+COORDINATE A small_relation_candidates []
+COORDINATE B small_relation_candidates []
+COORDINATE h_squared small_relation_candidates []
+COORDINATE g_squared small_relation_candidates []
+DONE seconds 0.162 rss 31164

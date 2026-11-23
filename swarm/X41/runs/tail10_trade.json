@@ -1,0 +1,543 @@
+{
+  "updated": "2026-11-22 18:24 by X41 (Codex)",
+  "source_sha256": "2ba251368c3ba6576f12f1267be93f8ad6c7f0bddcdc0b8d052e079833351045",
+  "names": [
+    "g0",
+    "a2v",
+    "a3v",
+    "a4v",
+    "a5v",
+    "a6v",
+    "a7v"
+  ],
+  "stage": 10,
+  "tail": "-7*e_s6v + e_ni7",
+  "tail_original_rows_checked": 55,
+  "top_background_appears_only_in_s0_and_linearly": true,
+  "exact_identity": "D_a7v(J_s0) = -2*J_nr7; J_ni7=7*J_s6v",
+  "transport": "a7v changes bydelta, v_nr7 changes by2*delta, othernormalcoords unchanged; v_s0=1",
+  "topblock_columns": [
+    "a7v_derivative_s0",
+    "s6v",
+    "nr7"
+  ],
+  "topblock_rows": [
+    {
+      "stage": 5,
+      "label": "D[0,0,1]",
+      "entries": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "stage": 6,
+      "label": "D[1,0,1]",
+      "entries": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "stage": 6,
+      "label": "D[1,1,0]",
+      "entries": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "stage": 7,
+      "label": "T[0,0,3]",
+      "entries": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "stage": 7,
+      "label": "T[2,1,0]",
+      "entries": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "stage": 7,
+      "label": "D[0,0,3]",
+      "entries": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "stage": 7,
+      "label": "D[0,1,2]",
+      "entries": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "stage": 7,
+      "label": "D[0,2,1]",
+      "entries": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "stage": 7,
+      "label": "D[0,3,0]",
+      "entries": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "stage": 7,
+      "label": "D[2,0,1]",
+      "entries": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "stage": 7,
+      "label": "D[2,1,0]",
+      "entries": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "stage": 8,
+      "label": "T[1,0,3]",
+      "entries": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "stage": 8,
+      "label": "T[3,1,0]",
+      "entries": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "stage": 8,
+      "label": "D[1,0,3]",
+      "entries": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "stage": 8,
+      "label": "D[1,1,2]",
+      "entries": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "stage": 8,
+      "label": "D[1,2,1]",
+      "entries": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "stage": 8,
+      "label": "D[1,3,0]",
+      "entries": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "stage": 8,
+      "label": "D[3,0,1]",
+      "entries": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "stage": 8,
+      "label": "D[3,1,0]",
+      "entries": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "stage": 9,
+      "label": "T[0,0,5]",
+      "entries": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "stage": 9,
+      "label": "T[0,2,3]",
+      "entries": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "stage": 9,
+      "label": "T[2,0,3]",
+      "entries": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "stage": 9,
+      "label": "T[2,1,2]",
+      "entries": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "stage": 9,
+      "label": "T[2,3,0]",
+      "entries": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "stage": 9,
+      "label": "T[4,1,0]",
+      "entries": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "stage": 9,
+      "label": "D[0,0,5]",
+      "entries": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "stage": 9,
+      "label": "D[0,1,4]",
+      "entries": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "stage": 9,
+      "label": "D[0,2,3]",
+      "entries": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "stage": 9,
+      "label": "D[0,3,2]",
+      "entries": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "stage": 9,
+      "label": "D[0,4,1]",
+      "entries": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "stage": 9,
+      "label": "D[0,5,0]",
+      "entries": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "stage": 9,
+      "label": "D[2,0,3]",
+      "entries": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "stage": 9,
+      "label": "D[2,1,2]",
+      "entries": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "stage": 9,
+      "label": "D[2,2,1]",
+      "entries": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "stage": 9,
+      "label": "D[2,3,0]",
+      "entries": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "stage": 9,
+      "label": "D[4,0,1]",
+      "entries": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "stage": 9,
+      "label": "D[4,1,0]",
+      "entries": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "stage": 10,
+      "label": "T[1,0,5]",
+      "entries": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "stage": 10,
+      "label": "T[1,2,3]",
+      "entries": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "stage": 10,
+      "label": "T[3,0,3]",
+      "entries": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "stage": 10,
+      "label": "T[3,1,2]",
+      "entries": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "stage": 10,
+      "label": "T[3,2,1]",
+      "entries": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "stage": 10,
+      "label": "T[3,3,0]",
+      "entries": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "stage": 10,
+      "label": "T[5,1,0]",
+      "entries": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "stage": 10,
+      "label": "D[1,0,5]",
+      "entries": [
+        "-967680*g0^2",
+        "-11520*g0^3",
+        "483840*g0^2"
+      ]
+    },
+    {
+      "stage": 10,
+      "label": "D[1,1,4]",
+      "entries": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "stage": 10,
+      "label": "D[1,2,3]",
+      "entries": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "stage": 10,
+      "label": "D[1,3,2]",
+      "entries": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "stage": 10,
+      "label": "D[1,4,1]",
+      "entries": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "stage": 10,
+      "label": "D[1,5,0]",
+      "entries": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "stage": 10,
+      "label": "D[3,0,3]",
+      "entries": [
+        "322560*g0^2",
+        "5760*g0^3",
+        "-161280*g0^2"
+      ]
+    },
+    {
+      "stage": 10,
+      "label": "D[3,1,2]",
+      "entries": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "stage": 10,
+      "label": "D[3,2,1]",
+      "entries": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "stage": 10,
+      "label": "D[5,0,1]",
+      "entries": [
+        "80640*g0^2",
+        "2880*g0^3",
+        "-40320*g0^2"
+      ]
+    },
+    {
+      "stage": 10,
+      "label": "D[5,1,0]",
+      "entries": [
+        "0",
+        "0",
+        "0"
+      ]
+    }
+  ],
+  "topblock_rank": 2,
+  "minors": [
+    {
+      "rank": 2,
+      "rows": [
+        [
+          10,
+          "D[1,0,5]"
+        ],
+        [
+          10,
+          "D[3,0,3]"
+        ]
+      ],
+      "columns": [
+        "a7v_derivative_s0",
+        "s6v"
+      ],
+      "determinant": "-1857945600*g0^5"
+    }
+  ],
+  "elapsed_seconds": 0.34767937660217285
+}

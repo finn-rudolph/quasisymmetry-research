@@ -1,0 +1,62 @@
+// Last updated 2026-11-22 18:24 by X41 (Codex)
+short=0;ring R=0,(A,B,z),lp;ideal I;
+execute(read("swarm/X41/runs/check_exceptional_sources.arithinput000.sing"));
+poly minus60old=I[1];
+poly minus60new=I[2];
+poly minus61old=I[3];
+poly minus61new=I[4];
+poly minus62old=I[5];
+poly minus62new=I[6];
+poly minus63old=I[7];
+poly minus63new=I[8];
+poly minus6Q=I[9];
+poly minus6root=I[10];
+poly minus6P=I[11];
+poly minus6pair0=I[12];
+poly minus6pair1=I[13];
+poly minus6N0=I[14];
+poly minus6N1=I[15];
+poly ratio20old=I[16];
+poly ratio20new=I[17];
+poly ratio21old=I[18];
+poly ratio21new=I[19];
+poly ratio22old=I[20];
+poly ratio22new=I[21];
+poly ratio23old=I[22];
+poly ratio23new=I[23];
+poly ratio2Q=I[24];
+poly ratio2root=I[25];
+poly ratio2P=I[26];
+poly ratio2pair0=I[27];
+poly ratio2pair1=I[28];
+poly ratio2N0=I[29];
+poly ratio2N1=I[30];
+if(minus60old!=minus60new){ERROR("WEIGHTED_SOURCE_FAILED minus60");}
+if(minus61old!=minus61new){ERROR("WEIGHTED_SOURCE_FAILED minus61");}
+if(minus62old!=minus62new){ERROR("WEIGHTED_SOURCE_FAILED minus62");}
+if(minus63old!=minus63new){ERROR("WEIGHTED_SOURCE_FAILED minus63");}
+ideal minus6mod=minus6Q;attrib(minus6mod,"isSB",1);
+if(reduce(subst(minus6pair0,A,minus6root),minus6mod)!=0){ERROR("PAIR_DIVISIBILITY_FAILED");}
+if(reduce(subst(minus6pair1,A,minus6root),minus6mod)!=0){ERROR("PAIR_DIVISIBILITY_FAILED");}
+if(reduce(subst(minus6P,A,minus6root),minus6mod)!=0){ERROR("DOUBLE_ROOT_VALUE_FAILED");}
+if(reduce(subst(diff(minus6P,A),A,minus6root),minus6mod)!=0){ERROR("DOUBLE_ROOT_DERIVATIVE_FAILED");}
+if(reduce(subst(minus6N0,A,minus6root),minus6mod)!=0){ERROR("DOUBLE_ROOT_VALUE_FAILED");}
+if(reduce(subst(diff(minus6N0,A),A,minus6root),minus6mod)!=0){ERROR("DOUBLE_ROOT_DERIVATIVE_FAILED");}
+if(reduce(subst(minus6N1,A,minus6root),minus6mod)!=0){ERROR("DOUBLE_ROOT_VALUE_FAILED");}
+if(reduce(subst(diff(minus6N1,A),A,minus6root),minus6mod)!=0){ERROR("DOUBLE_ROOT_DERIVATIVE_FAILED");}
+print("WEIGHTED_SOURCE_AND_MONIC_GCD_DIVISIBILITY_OK minus6");
+if(ratio20old!=ratio20new){ERROR("WEIGHTED_SOURCE_FAILED ratio20");}
+if(ratio21old!=ratio21new){ERROR("WEIGHTED_SOURCE_FAILED ratio21");}
+if(ratio22old!=ratio22new){ERROR("WEIGHTED_SOURCE_FAILED ratio22");}
+if(ratio23old!=ratio23new){ERROR("WEIGHTED_SOURCE_FAILED ratio23");}
+ideal ratio2mod=ratio2Q;attrib(ratio2mod,"isSB",1);
+if(reduce(subst(ratio2pair0,A,ratio2root),ratio2mod)!=0){ERROR("PAIR_DIVISIBILITY_FAILED");}
+if(reduce(subst(ratio2pair1,A,ratio2root),ratio2mod)!=0){ERROR("PAIR_DIVISIBILITY_FAILED");}
+if(reduce(subst(ratio2P,A,ratio2root),ratio2mod)!=0){ERROR("DOUBLE_ROOT_VALUE_FAILED");}
+if(reduce(subst(diff(ratio2P,A),A,ratio2root),ratio2mod)!=0){ERROR("DOUBLE_ROOT_DERIVATIVE_FAILED");}
+if(reduce(subst(ratio2N0,A,ratio2root),ratio2mod)!=0){ERROR("DOUBLE_ROOT_VALUE_FAILED");}
+if(reduce(subst(diff(ratio2N0,A),A,ratio2root),ratio2mod)!=0){ERROR("DOUBLE_ROOT_DERIVATIVE_FAILED");}
+if(reduce(subst(ratio2N1,A,ratio2root),ratio2mod)!=0){ERROR("DOUBLE_ROOT_VALUE_FAILED");}
+if(reduce(subst(diff(ratio2N1,A),A,ratio2root),ratio2mod)!=0){ERROR("DOUBLE_ROOT_DERIVATIVE_FAILED");}
+print("WEIGHTED_SOURCE_AND_MONIC_GCD_DIVISIBILITY_OK ratio2");
+print("SOURCE_CERTIFICATE_COMPLETE");quit;

@@ -1,0 +1,116 @@
+{
+  "updated": "2026-11-22 18:26 by X41 (Codex)",
+  "ratio": 0,
+  "line": "h=0, g!=0, NEW original-forward remainders",
+  "sources": {
+    "swarm/X41/runs/guard_hzero_original.json.gz": "9336af38dad3b4e8861ec29cf69687c5fb4f5b6eff081fd468f0c14be3422f4d",
+    "swarm/X41/runs/gamma_hzero_original_normbezout.json.gz": "a7fa91d481568d6f6b959451e6df47afe46893a251b65aeeaea849f118d1db65",
+    "swarm/X41/runs/gamma_hzero_original_exception.json.gz": "7db799cd892d63cee64d4452f49922169b2cf65d8f61c7f982aa58a84dc2e299"
+  },
+  "source_polynomials": 133,
+  "coefficient_unit_inverses": 19,
+  "scope": "Independent exact Singular arithmetic replay; no GB. Known monic one-polynomial modulus reductions, norm resultants, every recorded inverse and explicit nilpotent unit identity.",
+  "passed": true,
+  "seconds": 147.40099285000178,
+  "peak_RSS_KB": 45768,
+  "limit_reason": null,
+  "fatal_log_messages": [],
+  "artifacts": [
+    {
+      "name": "check_gamma_hzero_original.arithinput000.sing",
+      "bytes": 1700014,
+      "sha256": "6754af772e8260ee8f5636b8dc9a1185d973ca92593350be20b8c330f269db78",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_gamma_hzero_original.arithinput000.sing",
+          "sha256": "6754af772e8260ee8f5636b8dc9a1185d973ca92593350be20b8c330f269db78"
+        }
+      ]
+    },
+    {
+      "name": "check_gamma_hzero_original.arithinput001.sing",
+      "bytes": 1697999,
+      "sha256": "1cd499b3a3e1120c605d6b552dee0667c447160c5ba4d8492b8ac9f011b05c9f",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_gamma_hzero_original.arithinput001.sing",
+          "sha256": "1cd499b3a3e1120c605d6b552dee0667c447160c5ba4d8492b8ac9f011b05c9f"
+        }
+      ]
+    },
+    {
+      "name": "check_gamma_hzero_original.arithinput002.sing",
+      "bytes": 1700002,
+      "sha256": "fe1fb688699483d69124941b58bfa9d00cf18aee14d45d56372d35c0ac0af4ba",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_gamma_hzero_original.arithinput002.sing",
+          "sha256": "fe1fb688699483d69124941b58bfa9d00cf18aee14d45d56372d35c0ac0af4ba"
+        }
+      ]
+    },
+    {
+      "name": "check_gamma_hzero_original.arithinput003.sing",
+      "bytes": 1699627,
+      "sha256": "7a9164a616454dbef36284c5aa569d737d179d1ae3e78d55094d278e5621ae56",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_gamma_hzero_original.arithinput003.sing",
+          "sha256": "7a9164a616454dbef36284c5aa569d737d179d1ae3e78d55094d278e5621ae56"
+        }
+      ]
+    },
+    {
+      "name": "check_gamma_hzero_original.arithinput004.sing",
+      "bytes": 1699713,
+      "sha256": "07f0851f7d8d5bc226854ff7c9903e12e7ce9ea28a47dc5b5e6c0f8f82776eb6",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_gamma_hzero_original.arithinput004.sing",
+          "sha256": "07f0851f7d8d5bc226854ff7c9903e12e7ce9ea28a47dc5b5e6c0f8f82776eb6"
+        }
+      ]
+    },
+    {
+      "name": "check_gamma_hzero_original.arithinput005.sing",
+      "bytes": 534982,
+      "sha256": "eaec22cac597a92133bbdad385765f4e6e96b7c92008a9f31edc4679c7d7fcc2",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_gamma_hzero_original.arithinput005.sing",
+          "sha256": "eaec22cac597a92133bbdad385765f4e6e96b7c92008a9f31edc4679c7d7fcc2"
+        }
+      ]
+    },
+    {
+      "name": "check_gamma_hzero_original.sing",
+      "bytes": 8376,
+      "sha256": "3ff572f6ee34ce457de5ba2dac65b8a6a6ccba6be1cbfe25d03775f4d63b579b",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_gamma_hzero_original.sing",
+          "sha256": "3ff572f6ee34ce457de5ba2dac65b8a6a6ccba6be1cbfe25d03775f4d63b579b"
+        }
+      ]
+    },
+    {
+      "name": "check_gamma_hzero_original.solver.txt",
+      "bytes": 271,
+      "sha256": "bd7e3f2d567ad6f03ee5dd3996cc157e9eb6a8760bbb33cea0383d7d8f439e89",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_gamma_hzero_original.solver.txt",
+          "sha256": "bd7e3f2d567ad6f03ee5dd3996cc157e9eb6a8760bbb33cea0383d7d8f439e89"
+        }
+      ]
+    }
+  ]
+}
