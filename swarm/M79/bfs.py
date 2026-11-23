@@ -10,7 +10,7 @@ conjugation (if no task failed).  Endpoint verification: Newton at h = 1 to an u
 <= 1e-14 relative to the sum of |terms| of each equation, |Y| < 1e8, scaled condition of J < 1e13; distinct from K if
 the scaled distance to every point of K is > 1e-6.
 
-usage: bfs.py TMP OUTDIR minutes workers seed nloops [rmin rmax] [--resume]
+usage: bfs.py TMP OUTDIR minutes workers seed nloops [rmin rmax] [--resume] [--nolasso] [--center0] [--maxsteps=N] [--depth=D]
 outputs in OUTDIR: loops.json, edges.jsonl (one line per task), known.npy (K, rows X), known_meta.json (origin of
 each point), progress.txt.
 """
@@ -25,6 +25,9 @@ S = PS = T = TT = None
 H1 = hplane(1.0)
 
 
+OPTS = dict(maxsteps=4000, depth=2)
+
+
 def init(tmp):
     """build the evaluator; the parent calls it before the pool starts, so forked workers inherit it (no rebuild);
     under another start method each worker builds its own"""
@@ -32,7 +35,7 @@ def init(tmp):
     if S is not None:
         return
     S = ETFast(tmp); PS = PlaneSys(S)
-    T = Tracker(PS, maxsteps=4000)
+    T = Tracker(PS, maxsteps=OPTS['maxsteps'])
     TT = Tracker(PS, target=1e-5, d1max=1e-4, thmax=0.05, maxsteps=15000, dtmin=1e-12, tolcap=1e-5)
 
 
@@ -60,7 +63,7 @@ def track_path(tr, Y, verts, depth=0, info=None):
         Yn, st = tr.edge(Y, hplane(a), hplane(b))
         if info is not None:
             info['steps'] = info.get('steps', 0) + st
-        if Yn is None and depth < 2:
+        if Yn is None and depth < OPTS['depth']:
             m = (a + b) / 2; n = 1j * (b - a)
             for sgn in (1, -1):
                 Yn = track_path(tr, Y, [a, m + sgn * 0.25 * n, b], depth + 1, info)
@@ -102,8 +105,9 @@ def segdist0(a, b):
     return abs(a + t * d)
 
 
-def make_loops(seed, n, rmin, rmax, lassos=(0.35, 0.7), rho0=0.3):
-    """n random triangles 1 -> p1 -> p2 -> 1, |p - 1| log-uniform in [rmin, rmax], every edge at distance >= rho0 from
+def make_loops(seed, n, rmin, rmax, lassos=(0.35, 0.7), rho0=0.3, center=1.0):
+    """n random triangles 1 -> p1 -> p2 -> 1, |p - center| log-uniform in [rmin, rmax] (center 1, or 0 with --center0),
+    every edge at distance >= rho0 from
     h = 0 (the chart degenerates at h = 0); plus one lasso around h = 0 per radius r0 in lassos: 1 -> r0 e^(0.15i) ->
     the 24-gon of radius r0 around 0 (counter-clockwise) -> r0 e^(0.15i) -> 1"""
     rng = np.random.default_rng(seed)
@@ -112,10 +116,11 @@ def make_loops(seed, n, rmin, rmax, lassos=(0.35, 0.7), rho0=0.3):
         verts = [1.0 + 0j]
         for _ in range(2):
             r = np.exp(rng.uniform(np.log(rmin), np.log(rmax)))
-            verts.append(complex(1.0 + r * np.exp(2j * np.pi * rng.uniform())))
+            verts.append(complex(center + r * np.exp(2j * np.pi * rng.uniform())))
         verts.append(1.0 + 0j)
-        if min(segdist0(verts[i], verts[i + 1]) for i in range(3)) >= rho0:
-            loops.append(verts)
+        if min(segdist0(verts[i], verts[i + 1]) for i in range(3)) >= rho0 and \
+                (center == 1.0 or min(abs(verts[1].imag), abs(verts[2].imag)) >= 0.05):
+            loops.append(verts)   # (center 0: no edge along the real axis, where real branch points lie)
     for r0 in lassos:
         P = r0 * np.exp(0.15j)
         circ = [complex(r0 * np.exp(1j * (0.15 + 2 * np.pi * k / 24))) for k in range(25)]
@@ -126,6 +131,13 @@ def make_loops(seed, n, rmin, rmax, lassos=(0.35, 0.7), rho0=0.3):
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     resume = '--resume' in sys.argv
+    lassos = () if '--nolasso' in sys.argv else (0.35, 0.7)
+    center = 0.0 if '--center0' in sys.argv else 1.0
+    for k, a in enumerate(sys.argv):
+        if a.startswith('--maxsteps='):
+            OPTS['maxsteps'] = int(a.split('=')[1])
+        if a.startswith('--depth='):
+            OPTS['depth'] = int(a.split('=')[1])
     tmp, outdir, minutes, workers, seed, nloops = args[0], args[1], float(args[2]), int(args[3]), int(args[4]), int(args[5])
     rmin = float(args[6]) if len(args) > 6 else 0.2
     rmax = float(args[7]) if len(args) > 7 else 3.0
@@ -145,7 +157,7 @@ def main():
             if r['cls'] != 'fail' and r['i'] < len(K) and r.get('j', 0) < len(K):
                 done.add((r['i'], r['l']))
     else:
-        loops = make_loops(seed, nloops, rmin, rmax)
+        loops = make_loops(seed, nloops, rmin, rmax, lassos=lassos, center=center)
         json.dump(dict(seed=seed, rmin=rmin, rmax=rmax, loops=[[[v.real, v.imag] for v in L] for L in loops]),
                   open(fl, 'w'))
         X0 = np.load(os.path.join(tmp, 'start_ET1.npy'))

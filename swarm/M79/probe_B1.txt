@@ -1,0 +1,2 @@
+marked |M| = 447; 120 fresh loops (114s): {"stay": 84, "recap": 2, "out": 32, "fail": 2}; moved 34, recaptured 2 (5.9 %); D_h ~ 7583
+[sw] 12 min since your last sync: update swarm/M79/NOTES.md, then run  swarm/sw sync M79 <TAG> "..."

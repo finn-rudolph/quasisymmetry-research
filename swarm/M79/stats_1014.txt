@@ -1,0 +1,8 @@
+swarm/M79/scratch/bfs_t1: |K| = 138; tasks 247: stay 147, moved 78 (new 69, closure 1, conj 0, cross 8), fail 22
+  injectivity of sigma_l: 0 collisions []
+  cross hits explained by a commutation square sigma_a^-e sigma_l sigma_a^e: 0 of 8
+  capture-recapture on cross hits: sum (k - c) = 5187, cross hits 8: D_h ~ 648 (Poisson 95%: 357 .. 2112)
+swarm/M79/scratch/bfsB: |K| = 447; tasks 640: stay 324, moved 282 (new 227, closure 4, conj 0, cross 51), fail 34
+  injectivity of sigma_l: 0 collisions []
+  cross hits explained by a commutation square sigma_a^-e sigma_l sigma_a^e: 1 of 51
+  capture-recapture on cross hits: sum (k - c) = 64442, cross hits 51: D_h ~ 1264 (Poisson 95%: 976 .. 1742)

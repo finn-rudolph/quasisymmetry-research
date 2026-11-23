@@ -1,0 +1,10 @@
+swarm/M79/prior/mono_run1_known.json: 23 points
+swarm/M79/scratch/bfs_t1: 138 points
+swarm/M79/scratch/bfsB: 439 points
+swarm/M79/scratch/dry/bfs_s99: 13 points
+overlap mono_run1_known.json & bfs_t1: 1 (|A| 23, |B| 138; Lincoln-Petersen without the shared start: inf)
+overlap mono_run1_known.json & bfsB: 1 (|A| 23, |B| 439; Lincoln-Petersen without the shared start: inf)
+overlap mono_run1_known.json & bfs_s99: 1 (|A| 23, |B| 13; Lincoln-Petersen without the shared start: inf)
+overlap bfs_t1 & bfsB: 1 (|A| 138, |B| 439; Lincoln-Petersen without the shared start: inf)
+overlap bfs_t1 & bfs_s99: 3 (|A| 138, |B| 13; Lincoln-Petersen without the shared start: 822)
+overlap bfsB & bfs_s99: 3 (|A| 439, |B| 13; Lincoln-Petersen without the shared start: 2628)
