@@ -1,0 +1,113 @@
+swarm/M79/scratch/bfs_t1: |K| = 138, closed False, tasks {"stay": 147, "known": 9, "new": 69, "fail": 22}
+swarm/M79/scratch/bfsB: |K| = 549, closed None, tasks {"stay": 361, "known": 63, "new": 287, "fail": 38}
+swarm/M79/scratch/bfsC: |K| = 6465, closed False, tasks {"stay": 959, "known": 183, "new": 3249, "fail": 316}
+swarm/M79/scratch/bfsD: |K| = 1118, closed False, tasks {"stay": 525, "known": 98, "new": 560, "fail": 97}
+swarm/M79/scratch/bfsE: |K| = 627, closed False, tasks {"stay": 125, "known": 16, "new": 316, "fail": 23}
+swarm/M79/scratch/cl/bfs_s11: |K| = 26256, closed None, tasks {"stay": 0, "known": 0, "new": 0, "fail": 0}
+swarm/M79/scratch/cl/bfs_s12: |K| = 25671, closed None, tasks {"stay": 0, "known": 0, "new": 0, "fail": 0}
+swarm/M79/scratch/cl/bfs_s13: |K| = 99662, closed None, tasks {"stay": 0, "known": 0, "new": 0, "fail": 0}
+swarm/M79/scratch/cl/bfs_s14: |K| = 10607, closed None, tasks {"stay": 0, "known": 0, "new": 0, "fail": 0}
+swarm/M79/scratch/probe_B1.npy: 32 points (point file)
+swarm/M79/scratch/probe_B2.npy: 148 points (point file)
+swarm/M79/scratch/probe_P3.npy: 167 points (point file)
+swarm/M79/scratch/probe_P4.npy: 169 points (point file)
+swarm/M79/prior/mono_run1_known.json: 23 points (point file)
+union: 135392 distinct points (from 343264)
+re-verified at h = 1 (Newton, residual <= 1e-14 relative to the term scale, scaled cond < 1e13, polished point within 1e-6 of the stored one): 1999 of 2000 sampled points pass; largest residual 2.6e-16
+union after checks: 135392 points; smallest pairwise scaled distance 2.87e-03
+smallest |g| 3.06e-04, smallest |s| 1.70e-06 (E_T needs g s != 0); largest |X_i| 8.92e+07
+union closed under conjugation: True (0 conjugates missing); real points: 816
+runs 0, 1: |K_a| 137, |K_b| 548 (start removed), overlap 0, Lincoln-Petersen inf
+runs 0, 2: |K_a| 137, |K_b| 6464 (start removed), overlap 4, Lincoln-Petersen 221392
+runs 0, 3: |K_a| 137, |K_b| 1117 (start removed), overlap 0, Lincoln-Petersen inf
+runs 0, 4: |K_a| 137, |K_b| 626 (start removed), overlap 0, Lincoln-Petersen inf
+runs 0, 5: |K_a| 137, |K_b| 26255 (start removed), overlap 22, Lincoln-Petersen 163497
+runs 0, 6: |K_a| 137, |K_b| 25670 (start removed), overlap 8, Lincoln-Petersen 439599
+runs 0, 7: |K_a| 137, |K_b| 99661 (start removed), overlap 66, Lincoln-Petersen 206872
+runs 0, 8: |K_a| 137, |K_b| 10606 (start removed), overlap 14, Lincoln-Petersen 103787
+runs 0, 9: |K_a| 137, |K_b| 32 (start removed), overlap 0, Lincoln-Petersen inf
+runs 0, 10: |K_a| 137, |K_b| 147 (start removed), overlap 0, Lincoln-Petersen inf
+runs 0, 11: |K_a| 137, |K_b| 166 (start removed), overlap 0, Lincoln-Petersen inf
+runs 0, 12: |K_a| 137, |K_b| 169 (start removed), overlap 0, Lincoln-Petersen inf
+runs 0, 13: |K_a| 137, |K_b| 22 (start removed), overlap 0, Lincoln-Petersen inf
+runs 1, 2: |K_a| 548, |K_b| 6464 (start removed), overlap 28, Lincoln-Petersen 126510
+runs 1, 3: |K_a| 548, |K_b| 1117 (start removed), overlap 4, Lincoln-Petersen 153029
+runs 1, 4: |K_a| 548, |K_b| 626 (start removed), overlap 0, Lincoln-Petersen inf
+runs 1, 5: |K_a| 548, |K_b| 26255 (start removed), overlap 66, Lincoln-Petersen 217996
+runs 1, 6: |K_a| 548, |K_b| 25670 (start removed), overlap 76, Lincoln-Petersen 185094
+runs 1, 7: |K_a| 548, |K_b| 99661 (start removed), overlap 277, Lincoln-Petersen 197163
+runs 1, 8: |K_a| 548, |K_b| 10606 (start removed), overlap 52, Lincoln-Petersen 111771
+runs 1, 9: |K_a| 548, |K_b| 32 (start removed), overlap 0, Lincoln-Petersen inf
+runs 1, 10: |K_a| 548, |K_b| 147 (start removed), overlap 0, Lincoln-Petersen inf
+runs 1, 11: |K_a| 548, |K_b| 166 (start removed), overlap 0, Lincoln-Petersen inf
+runs 1, 12: |K_a| 548, |K_b| 169 (start removed), overlap 0, Lincoln-Petersen inf
+runs 1, 13: |K_a| 548, |K_b| 22 (start removed), overlap 0, Lincoln-Petersen inf
+runs 2, 3: |K_a| 6464, |K_b| 1117 (start removed), overlap 18, Lincoln-Petersen 401127
+runs 2, 4: |K_a| 6464, |K_b| 626 (start removed), overlap 14, Lincoln-Petersen 289033
+runs 2, 5: |K_a| 6464, |K_b| 26255 (start removed), overlap 630, Lincoln-Petersen 269385
+runs 2, 6: |K_a| 6464, |K_b| 25670 (start removed), overlap 708, Lincoln-Petersen 234366
+runs 2, 7: |K_a| 6464, |K_b| 99661 (start removed), overlap 2436, Lincoln-Petersen 264453
+runs 2, 8: |K_a| 6464, |K_b| 10606 (start removed), overlap 300, Lincoln-Petersen 228524
+runs 2, 9: |K_a| 6464, |K_b| 32 (start removed), overlap 0, Lincoln-Petersen inf
+runs 2, 10: |K_a| 6464, |K_b| 147 (start removed), overlap 4, Lincoln-Petersen 237552
+runs 2, 11: |K_a| 6464, |K_b| 166 (start removed), overlap 6, Lincoln-Petersen 178837
+runs 2, 12: |K_a| 6464, |K_b| 169 (start removed), overlap 0, Lincoln-Petersen inf
+runs 2, 13: |K_a| 6464, |K_b| 22 (start removed), overlap 1, Lincoln-Petersen 142208
+runs 3, 4: |K_a| 1117, |K_b| 626 (start removed), overlap 4, Lincoln-Petersen 174810
+runs 3, 5: |K_a| 1117, |K_b| 26255 (start removed), overlap 74, Lincoln-Petersen 396309
+runs 3, 6: |K_a| 1117, |K_b| 25670 (start removed), overlap 100, Lincoln-Petersen 286734
+runs 3, 7: |K_a| 1117, |K_b| 99661 (start removed), overlap 362, Lincoln-Petersen 307518
+runs 3, 8: |K_a| 1117, |K_b| 10606 (start removed), overlap 50, Lincoln-Petersen 236938
+runs 3, 9: |K_a| 1117, |K_b| 32 (start removed), overlap 0, Lincoln-Petersen inf
+runs 3, 10: |K_a| 1117, |K_b| 147 (start removed), overlap 0, Lincoln-Petersen inf
+runs 3, 11: |K_a| 1117, |K_b| 166 (start removed), overlap 0, Lincoln-Petersen inf
+runs 3, 12: |K_a| 1117, |K_b| 169 (start removed), overlap 0, Lincoln-Petersen inf
+runs 3, 13: |K_a| 1117, |K_b| 22 (start removed), overlap 0, Lincoln-Petersen inf
+runs 4, 5: |K_a| 626, |K_b| 26255 (start removed), overlap 111, Lincoln-Petersen 148069
+runs 4, 6: |K_a| 626, |K_b| 25670 (start removed), overlap 95, Lincoln-Petersen 169152
+runs 4, 7: |K_a| 626, |K_b| 99661 (start removed), overlap 240, Lincoln-Petersen 259949
+runs 4, 8: |K_a| 626, |K_b| 10606 (start removed), overlap 30, Lincoln-Petersen 221312
+runs 4, 9: |K_a| 626, |K_b| 32 (start removed), overlap 1, Lincoln-Petersen 20032
+runs 4, 10: |K_a| 626, |K_b| 147 (start removed), overlap 0, Lincoln-Petersen inf
+runs 4, 11: |K_a| 626, |K_b| 166 (start removed), overlap 0, Lincoln-Petersen inf
+runs 4, 12: |K_a| 626, |K_b| 169 (start removed), overlap 1, Lincoln-Petersen 105794
+runs 4, 13: |K_a| 626, |K_b| 22 (start removed), overlap 0, Lincoln-Petersen inf
+runs 5, 6: |K_a| 26255, |K_b| 25670 (start removed), overlap 4124, Lincoln-Petersen 163425
+runs 5, 7: |K_a| 26255, |K_b| 99661 (start removed), overlap 11692, Lincoln-Petersen 223794
+runs 5, 8: |K_a| 26255, |K_b| 10606 (start removed), overlap 1271, Lincoln-Petersen 219088
+runs 5, 9: |K_a| 26255, |K_b| 32 (start removed), overlap 5, Lincoln-Petersen 168032
+runs 5, 10: |K_a| 26255, |K_b| 147 (start removed), overlap 12, Lincoln-Petersen 321624
+runs 5, 11: |K_a| 26255, |K_b| 166 (start removed), overlap 20, Lincoln-Petersen 217916
+runs 5, 12: |K_a| 26255, |K_b| 169 (start removed), overlap 14, Lincoln-Petersen 316935
+runs 5, 13: |K_a| 26255, |K_b| 22 (start removed), overlap 0, Lincoln-Petersen inf
+runs 6, 7: |K_a| 25670, |K_b| 99661 (start removed), overlap 12703, Lincoln-Petersen 201393
+runs 6, 8: |K_a| 25670, |K_b| 10606 (start removed), overlap 1938, Lincoln-Petersen 140483
+runs 6, 9: |K_a| 25670, |K_b| 32 (start removed), overlap 6, Lincoln-Petersen 136907
+runs 6, 10: |K_a| 25670, |K_b| 147 (start removed), overlap 20, Lincoln-Petersen 188674
+runs 6, 11: |K_a| 25670, |K_b| 166 (start removed), overlap 21, Lincoln-Petersen 202915
+runs 6, 12: |K_a| 25670, |K_b| 169 (start removed), overlap 26, Lincoln-Petersen 166855
+runs 6, 13: |K_a| 25670, |K_b| 22 (start removed), overlap 5, Lincoln-Petersen 112948
+runs 7, 8: |K_a| 99661, |K_b| 10606 (start removed), overlap 4746, Lincoln-Petersen 222715
+runs 7, 9: |K_a| 99661, |K_b| 32 (start removed), overlap 18, Lincoln-Petersen 177175
+runs 7, 10: |K_a| 99661, |K_b| 147 (start removed), overlap 68, Lincoln-Petersen 215444
+runs 7, 11: |K_a| 99661, |K_b| 166 (start removed), overlap 67, Lincoln-Petersen 246921
+runs 7, 12: |K_a| 99661, |K_b| 169 (start removed), overlap 74, Lincoln-Petersen 227604
+runs 7, 13: |K_a| 99661, |K_b| 22 (start removed), overlap 7, Lincoln-Petersen 313220
+runs 8, 9: |K_a| 10606, |K_b| 32 (start removed), overlap 3, Lincoln-Petersen 113131
+runs 8, 10: |K_a| 10606, |K_b| 147 (start removed), overlap 4, Lincoln-Petersen 389770
+runs 8, 11: |K_a| 10606, |K_b| 166 (start removed), overlap 9, Lincoln-Petersen 195622
+runs 8, 12: |K_a| 10606, |K_b| 169 (start removed), overlap 7, Lincoln-Petersen 256059
+runs 8, 13: |K_a| 10606, |K_b| 22 (start removed), overlap 0, Lincoln-Petersen inf
+runs 9, 10: |K_a| 32, |K_b| 147 (start removed), overlap 0, Lincoln-Petersen inf
+runs 9, 11: |K_a| 32, |K_b| 166 (start removed), overlap 0, Lincoln-Petersen inf
+runs 9, 12: |K_a| 32, |K_b| 169 (start removed), overlap 0, Lincoln-Petersen inf
+runs 9, 13: |K_a| 32, |K_b| 22 (start removed), overlap 0, Lincoln-Petersen inf
+runs 10, 11: |K_a| 147, |K_b| 166 (start removed), overlap 0, Lincoln-Petersen inf
+runs 10, 12: |K_a| 147, |K_b| 169 (start removed), overlap 0, Lincoln-Petersen inf
+runs 10, 13: |K_a| 147, |K_b| 22 (start removed), overlap 0, Lincoln-Petersen inf
+runs 11, 12: |K_a| 166, |K_b| 169 (start removed), overlap 0, Lincoln-Petersen inf
+runs 11, 13: |K_a| 166, |K_b| 22 (start removed), overlap 0, Lincoln-Petersen inf
+runs 12, 13: |K_a| 169, |K_b| 22 (start removed), overlap 0, Lincoln-Petersen inf
+pooled over pairs: sum |A||B| = 9.008e+09, shared 42662: D_h ~ 2.112e+05 (exact Poisson 95%: 2.092e+05 .. 2.132e+05)
+union written to swarm/M79/scratch/union_final.npy
+4a8ac720b0f79207935e8245147070c4caf4775cd820516ff81e022b5ff0ccd6  swarm/M79/scratch/union_final.npy

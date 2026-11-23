@@ -19,17 +19,18 @@ final merge.
    line (D_T > ~5000; D_T >= D_h) is exceeded 27 times; lifting the section would cost at least 133840 x 7-30
    core-min = 1.6e4-6.7e4 core-h on this component alone.
 2. **Estimate: D_h ~ 2.1e5 (heuristic; likely range 2e5-3e5).** Two independent estimators agree: the overlaps of
-   nine independent orbits (pooled Lincoln-Petersen 2.08e5, 41033 shared points) and the saturation of the largest
-   orbit (cluster seed 13, 99662 points: the share of landings on known points rises from 0.13 to 0.52; fit 2.2e5).
+   independent orbits (pooled Lincoln-Petersen 2.11e5 over 91 pairs, 42662 shared points) and the saturation of the
+   largest orbit (cluster seed 13, 99662 points: the share of landings on known points rises from 0.13 to 0.52; fit
+   2.2e5, stable 2.19e5-2.35e5 under the fit's cut-off).
    Both are biased low if anything (Sec. 3.4). Small-sample statistics (single walks, probes) gave 650-1.6e5 and are
    not usable here (Sec. 3.3). Fable's Porteous count (1e5-1e6) has the right order; route 1's 126-500 does not.
 3. **Tracker**: 100 times faster than the prior check (median 0.15 s per triangle loop against 27 s; 0.7 ms per
    evaluation against 1.4 ms, 2-3 evaluations per step against 6-7); reliable on every test made: reversed loops
    32/32 back at the start, half-step reruns 32/32 on the same point, no loop ever sent two points to one point,
    12 points evaluated independently in M56's raw Q-model (full jet, 28 x 32 odd matrix): all on E_T with rank C = 26.
-4. **By-product: 802 real points** of the component over h = 1 (numerical), **331 of them in D_ell**
-   (`realpts_1117.txt`): seeds for the real atlas (panel route 2). E_T(R) meets the plane h = 1 in hundreds of points
-   of this component alone.
+4. **By-product: 816 real points** of the component over h = 1 (numerical), **334 of them in D_ell**
+   (`final_realpts.txt`; three checked in the raw Q-model): seeds for the real atlas (panel route 2). E_T(R) meets
+   the plane h = 1 in hundreds of points of this component alone.
 5. HomotopyContinuation.jl could not serve as second engine locally: the symbolic build of the 130727-term system
    exceeds the memory budget (2.5 GB within 10 s). The independent check is the raw Q-model evaluation.
 
@@ -166,7 +167,14 @@ workers at K < 1e5.
 
 ### 3.6 Final merge
 
-[after the cluster's 11:55 copy]
+`final.sh` at 11:53 (local runs final, cluster sets as copied at 11:15; logs `final_merge.txt`, `final_satfit.txt`,
+`final_realpts.txt`): union **135392 distinct points** (from 343264 with duplicates and conjugates; sha256 of
+`scratch/union_final.npy` in `final_merge.txt`), closed under conjugation, closest pair 2.9e-3; a random sample of
+2000 re-verified: 1999 pass (the other at the noise floor), largest residual 2.6e-16. Of these, the 133886 points of
+the 11:17 union were re-verified one by one (133840 pass): the bound D_h >= 133840 rests only on individually
+re-verified points. Pooled Lincoln-Petersen over all 91 pairs: sum |A||B| = 9.01e9, 42662 shared points: **D_h ~
+2.11e5** (Poisson 95 % 2.09e5 .. 2.13e5, statistical only); the local runs against the cluster sets: C & s11, s12,
+s13, s14: 2.69e5, 2.34e5, 2.64e5, 2.29e5. Real points: 816, 334 in D_ell. [cluster copy of 11:55: see below]
 
 ## 4. Not done, failed, out of scope
 
@@ -196,7 +204,7 @@ workers at K < 1e5.
    pin D_h within perhaps 10-20 %. If an exact count is wanted: resume seed 13 (resumable) until its queue empties;
    at 2e5 points and 16 loops that is about 3.2e6 tasks, about 25 h on 62 cores; then the trace test (`tracetest.py`,
    2e5 paths, a few core-hours). Not needed for any decision now.
-2. The real points: 331 in D_ell (`realpts_1117.txt`). Certify a sample by Krawczyk on M65's 56 x 56 system 'ET'
+2. The real points: 334 in D_ell (`final_realpts.txt`). Certify a sample by Krawczyk on M65's 56 x 56 system 'ET'
    (`swarm/M65/s9_et_cert.py` pattern) and test stage 10 at each (M65's 13aaadad pattern): many certified points of
    E_T(R) in D_ell; with the tracker, follow their real arcs in h (route 2's atlas, uncertified first). 1-2 h local
    for a sample; the whole set is a cluster job.
@@ -219,8 +227,8 @@ workers at K < 1e5.
 - (heuristic) The monodromy acts locally: within one loop set, landings on known points are frequent at any size
   (structural share 13-26 %), so single-walk capture-recapture fails on this curve; only cross-run overlaps and
   saturation measure the size.
-- (numerical) Real points are a small fraction (802 of 133886, 0.6 %) but numerous: E_T(R) crosses h = 1 hundreds of
-  times on this component, 331 of the crossings in D_ell.
+- (numerical) Real points are a small fraction (816 of 135392, 0.6 %) but numerous: E_T(R) crosses h = 1 hundreds of
+  times on this component, 334 of the crossings in D_ell.
 
 ## 8. New ideas and unexplained observations
 

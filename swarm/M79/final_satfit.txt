@@ -1,0 +1,24 @@
+swarm/M79/scratch/cl/bfs_s11/progress.txt: 69 intervals with K in [2035, 26020]; f from 0.139 to 0.383
+  fit f = b + c K: b = 0.122 +- 0.014, c = 8.261e-06 +- 8.7e-07  =>  D_h = (1 - b) / c ~ 1.06e+05 (c +- 2 se: 8.78e+04 .. 1.35e+05)
+  K 7353: f 0.230 (model 0.182)
+  K 13355: f 0.234 (model 0.232)
+  K 18668: f 0.192 (model 0.276)
+  K 26020: f 0.383 (model 0.336)
+swarm/M79/scratch/cl/bfs_s12/progress.txt: 110 intervals with K in [2048, 25252]; f from 0.316 to 0.512
+  fit f = b + c K: b = 0.262 +- 0.013, c = 6.000e-06 +- 8.2e-07  =>  D_h = (1 - b) / c ~ 1.23e+05 (c +- 2 se: 9.66e+04 .. 1.7e+05)
+  K 7790: f 0.364 (model 0.308)
+  K 12931: f 0.318 (model 0.339)
+  K 18531: f 0.372 (model 0.373)
+  K 25252: f 0.512 (model 0.413)
+swarm/M79/scratch/cl/bfs_s13/progress.txt: 121 intervals with K in [2360, 99266]; f from 0.129 to 0.521
+  fit f = b + c K: b = 0.128 +- 0.006, c = 3.975e-06 +- 9.6e-08  =>  D_h = (1 - b) / c ~ 2.19e+05 (c +- 2 se: 2.09e+05 .. 2.31e+05)
+  K 31374: f 0.272 (model 0.253)
+  K 55289: f 0.365 (model 0.348)
+  K 76977: f 0.418 (model 0.434)
+  K 99266: f 0.521 (model 0.523)
+swarm/M79/scratch/cl/bfs_s14/progress.txt: 26 intervals with K in [2298, 10006]; f from 0.167 to 0.208
+  fit f = b + c K: b = 0.184 +- 0.024, c = 6.039e-06 +- 3.7e-06  =>  D_h = (1 - b) / c ~ 1.35e+05 (c +- 2 se: 6.11e+04 .. inf)
+  K 3957: f 0.216 (model 0.208)
+  K 5299: f 0.185 (model 0.216)
+  K 7458: f 0.268 (model 0.229)
+  K 10006: f 0.208 (model 0.244)
