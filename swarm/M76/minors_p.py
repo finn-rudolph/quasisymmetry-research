@@ -7,11 +7,14 @@ usage: minors_p.py line K nminors [p=65521] [seed=1]"""
 import sys, random, time
 sys.path.insert(0, 'swarm/M76')
 import m76lib
+def LOAD(line, lmax=11):
+    if line.startswith('raw:'): return m76lib.load_raw(line[4:], lmax)
+    return m76lib.load_line(line, lmax)
 from math import lcm
 from flint import nmod_mat, nmod_poly
 line = sys.argv[1]; K = int(sys.argv[2]); NM = int(sys.argv[3])
 P = int(sys.argv[4]) if len(sys.argv) > 4 else 65521; seed = int(sys.argv[5]) if len(sys.argv) > 5 else 1
-d, ucols, N = m76lib.load_line(line)
+d, ucols, N = LOAD(line)
 hk, uk = m76lib.columns(N); keys = hk + uk; kidx = {k: i for i, k in enumerate(keys)}
 dA = m76lib.a2deg(N); ne = K + dA + 1; nc = ne * len(keys)
 # integer rows: {col: {i_tau: int}}

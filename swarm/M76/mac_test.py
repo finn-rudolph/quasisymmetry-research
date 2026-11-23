@@ -4,10 +4,13 @@ into the row space of A_K(tau0)?  usage: mac_test.py line [Kmax=12] [seed=1]"""
 import sys, random, time
 sys.path.insert(0, 'swarm/M76')
 import m76lib
+def LOAD(line, lmax=11):
+    if line.startswith('raw:'): return m76lib.load_raw(line[4:], lmax)
+    return m76lib.load_line(line, lmax)
 from flint import nmod_mat
 P = 65521
 line = sys.argv[1]; KMAX = int(sys.argv[2]) if len(sys.argv) > 2 else 12; seed = int(sys.argv[3]) if len(sys.argv) > 3 else 1
-d, ucols, N = m76lib.load_line(line)
+d, ucols, N = LOAD(line)
 hk, uk = m76lib.columns(N)
 keys = hk + uk; kidx = {k: i for i, k in enumerate(keys)}
 dA = m76lib.a2deg(N)

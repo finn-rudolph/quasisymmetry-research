@@ -12,12 +12,15 @@ seed >= 100: random among all candidates. Prints per (m, seed) the factors; writ
 import sys, random, time, json
 sys.path.insert(0, 'swarm/M76')
 import m76lib
+def LOAD(line, lmax=11):
+    if line.startswith('raw:'): return m76lib.load_raw(line[4:], lmax)
+    return m76lib.load_line(line, lmax)
 from math import lcm
 from flint import fmpz_poly, fmpz
 line = sys.argv[1]; K = int(sys.argv[2]); SEEDS = [int(x) for x in sys.argv[3].split(',')]
 MS = None if len(sys.argv) <= 4 or sys.argv[4] == 'all' else [int(x) for x in sys.argv[4].split(',')]
 LMAX = int(sys.argv[5]) if len(sys.argv) > 5 else 11
-d, ucols, N = m76lib.load_line(line, LMAX)
+d, ucols, N = LOAD(line, LMAX)
 hk, uk = m76lib.columns(N); keys = hk + uk; kidx = {k: i for i, k in enumerate(keys)}
 dA = m76lib.a2deg(N); ne = K + dA + 1
 base_rows = []
@@ -99,4 +102,4 @@ for m in (MS if MS is not None else range(len(uk))):
     common[ucols[m]] = sorted(com)
     print('  ==> u=%s: irreducible content factors common to all %d eliminations: %d, tau-degrees %s%s' % (ucols[m], len(SEEDS), len(com), sorted(DEG[f] for f in com), ''.join('\n      ' + f[:150] for f in sorted(com, key=lambda f: DEG[f]) if DEG[f] <= 8)), flush=True)
 out['common'] = common
-json.dump(out, open('swarm/M76/scratch/uelim_%s_K%d_%s.json' % (line, K, '-'.join(map(str, SEEDS))), 'w'), indent=1)
+json.dump(out, open('swarm/M76/scratch/uelim_%s_K%d_%s.json' % (line.replace(":", "_"), K, '-'.join(map(str, SEEDS))), 'w'), indent=1)
