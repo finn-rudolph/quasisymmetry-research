@@ -1,4 +1,4 @@
-Last updated 2026-11-23 17:15 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-23 17:45 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -80,7 +80,8 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
   referee for the (i) container theorem (route A; rounds/R10/container_theorem.md, cores 0-3). All three RUNNING (17:12);
   show the checks to the user, then launch. M81/ARCS 30244094 running. ORBIT s11, s13, s14 copied; s12 pending.
   Algorithms assessor (the user, 17:20; Opus xhigh, cores 16-19, ~2 h): own msolve / specialised algorithms vs the
-  state of the art; writes rounds/R10/algorithms/README.md; no commit. Five agents run at once (the user's request). The user declined for now: the edges-of-Z lane, moving P31 to mit_normal.
+  state of the art; writes rounds/R10/algorithms/README.md; no commit. Container referee done (30948700, committed). M81 ENDED
+  17:30 (stage 10 excludes all 1127 points; exact, unrefereed); its referee RUNNING (Opus xhigh, cores 8-11). The user declined for now: the edges-of-Z lane, moving P31 to mit_normal.
 - **Idea panel on (i)** (`rounds/R10/panel/`): dossier (64f252e); answers of Astra (073a490: certified real atlas of
   E_T with obstruction zeros; elliptic Positivstellensatz) and Opus (9a8dc75: one plane section of E_T, lifted along h
   by Newton, decides every plane mod p; certified real arcs of E_T; (R) one stage up as an identity). **Fable**: answer PARTIAL,
