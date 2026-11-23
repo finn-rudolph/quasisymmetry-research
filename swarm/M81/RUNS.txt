@@ -1,4 +1,4 @@
-Last updated 2026-11-23 17:08 by M81 (Claude Opus 5.5)
+Last updated 2026-11-23 17:09 by M81 (Claude Opus 5.5)
 
 M81 runs (commands from the repository root; outputs in swarm/M81/scratch/, git-ignored, regenerable; sha256 below)
 
@@ -50,4 +50,7 @@ Item 2 final (17:05): all 434 D_ell starts done (375 tracked, 59 skipped as cove
   polish_check (what limits the arc rows; log polish_check.txt):
     M81_ROWEVERY=1000000 swarm/sw run M81 swarm/M81/polish_check.py swarm/M81/starts.json 42134 minus 530 0.8444237413229823 -0.0822758797416655 -1.667302193915082
     M81_ROWEVERY=1000000 swarm/sw run M81 swarm/M81/polish_check.py swarm/M81/starts.json 28086 plus 1876 2.6620378567401897 -0.1734381680740708 -5.407875841040533
-Item 3 final: 30052415cafabc919e4d90d702e863c06f454a752edc837ca5a7d755751b61c1  scratch/refine.jsonl (11 records; table refine.txt)
+Item 3 final: 90ab614be41809ee40fa6e4c23c508251a8c6de8220d47b1438716fae754bafb  scratch/refine.jsonl (13 records; table refine.txt)
+  guard band, 1000 bits / box 2^-300:
+  M81_ROWEVERY=1000000 swarm/sw run M81 swarm/M81/refine.py swarm/M81/starts.json 47336 plus 1882 0.8171494884777222 -0.0016520825257550736 -1.5865606365143599 1000 300
+  M81_ROWEVERY=1000000 swarm/sw run M81 swarm/M81/refine.py swarm/M81/starts.json 51626 plus 1458 1.0778836833841587 -0.002192340287084648 -3.41998360243305e-05 1000 300

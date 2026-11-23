@@ -1,4 +1,4 @@
-Last updated 2026-11-23 17:07 by M81 (Claude Opus 5.5)
+Last updated 2026-11-23 17:09 by M81 (Claude Opus 5.5)
 
 # M81 notes
 
@@ -11,7 +11,8 @@ stop, 20000 steps; output to scratch/cl/arcs_all_sd0.jsonl; summarize with summa
   every point (points_summary.txt, points_table.txt); second implementation (mpmath iv) agrees at 45 points.
 - Item 2: arcs from all 434 D_ell starts (750 half-arcs, numerical): minima of N near g = 0 (the g^2 law), sign changes
   of every row (843 resolved away from the guard band, other rows median 1e-8.7), 110 new real points over h = 1.
-- Item 3: 11 arc points refined (refine.txt): all excluded, all five rows certified; smallest certified N 1e-15.2.
+- Item 3: 13 arc points refined (refine.txt): all excluded, all five rows certified; smallest certified N 1e-17.7
+  (|g| = 0.002, 1000 bits), 1e-15.2 at |g| = 0.037.
 
 ## Pitfalls met (for a continuation)
 - 400-bit E_T boxes are too wide near g = s = 0: use 1000 bits / box 2^-300 (points.py ... 1000 300 - <indices>).

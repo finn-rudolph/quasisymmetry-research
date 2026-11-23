@@ -1,4 +1,4 @@
-Last updated 2026-11-23 17:08 by M81 (Claude Opus 5.5)
+Last updated 2026-11-23 17:09 by M81 (Claude Opus 5.5)
 
 # M81 result: stage 10 at the certified real points of E_T over h = 1, and along their real arcs (I56)
 
@@ -31,9 +31,10 @@ and restarts: `RUNS.txt`.
    truncated (2000 steps, |X| large); minimum of N per half-arc: median 1e-9.8; smallest values at the float64 floor on
    the way to g = 0 (|g| < 0.006, |v| < 0.007); interior minima down to 1e-14.1 in float64 at |g| <= 0.3. No place
    where all five rows come close to zero together was seen away from g s ~ 0.
-5. **Item 3: every candidate refined is a certified exclusion.** Eleven arc points (the smallest interior minima, the
-   point furthest below the g^2 trend, three nearby zeros of three rows on one arc) re-certified at h* (dyadic): all
-   five rows non-zero at each; the smallest certified N on an arc is 1e-15.2 at |g| = 0.037, and 1e-10.95 for |g| > 0.5.
+5. **Item 3: every candidate refined is a certified exclusion.** Thirteen arc points (the smallest interior minima,
+   the point furthest below the g^2 trend, three nearby zeros of three rows on one arc, and at 1000 bits the smallest
+   minimum of all and one with g, s -> 0) re-certified at h* (dyadic): all five rows non-zero at each; certified N
+   down to 1e-17.7 at |g| = 0.002, 1e-15.2 at |g| = 0.037, 1e-10.95 for |g| > 0.5.
 6. By-product: the arcs cross h = 1 at 110 real points of E_T in D_ell that are not in M79's union (numerical).
 7. Pending: cluster request ARCS (job 30244094: the arcs through all 1127 starts, no stop at D_ell, 20000 steps).
 
@@ -185,16 +186,20 @@ M40's engine, M56's Q-model and CORE10; CLAIM until refereed):
 | 28086+, smallest interior minimum (float64 1e-14.05) | 2.66203786 | -0.1734 | -5.4079 | -13.28 -14.06 -15.70 -15.90 -17.13 | - + + - + |
 | 42134-, second interior minimum (float64 1e-13.91) | 0.84442374 | -0.0823 | -1.6673 | -12.92 -13.91 -15.05 -16.55 -17.88 | - + - + - |
 | 43539+, furthest below the g-trend (4.3 decades) | 1.61282274 | -0.0368 | -1.0814 | -15.35 -15.23 -16.02 -16.68 -17.56 | + - + - - |
+| 47336+, smallest float64 minimum of all (1e-16.77), 1000 bits | 0.81714949 | -0.00165 | -1.5866 | -16.16 -16.60 -17.57 -18.14 -19.82 | - - - + - |
+| 51626+, minimum with g, s -> 0 (s = -3.4e-5), 1000 bits | 1.07788368 | -0.00219 | -0.0000342 | -18.21 -17.74 -20.45 -18.64 -17.77 | - - + + - |
 
-All eleven: E_T certified at h* (D_ell sign + on the box), CORE10 Krawczyk PASS, match 107-112 digits, all five signs
-certified (`refine.txt`).
+All thirteen: E_T certified at h* (D_ell sign + on the box), CORE10 Krawczyk PASS, match at least 107 digits, all five
+signs certified (`refine.txt`; the last two at 1000 bits, E_T box 2^-300).
 
 So every place where the arcs came closest away from the guard band (the smallest interior minima, the point
 furthest below the g^2 trend, and the three nearby zeros of core[9], core[5], core[8] on arc 7900+) is a certified
-exclusion with all five rows non-zero. The smallest certified N on an arc is 1e-15.2 (43539+, at |g| = 0.037); with
-|g| > 0.5 it is 1e-10.95 (4233+). Where the float64 arc values were above 1e-12 they equal the certified ones to
-0.05; below, the certified values are the ones to use. Not refined: the minima inside the guard band
-(min(|g|, |s|) < 0.05, N 1e-15 .. 1e-16.8 in float64), which approach g s = 0 where (i) is not asked.
+exclusion with all five rows non-zero. Outside the band |g| < 0.005 the smallest certified N on an arc is 1e-15.2
+(43539+, at |g| = 0.037); with |g| > 0.5 it is 1e-10.95 (4233+). Where the float64 arc values were above 1e-12 they
+equal the certified ones to 0.05; below, the certified values are the ones to use. Inside the band |g| < 0.005 (still g s != 0, still in (i)'s
+scope) the two refined minima, the smallest of all and one with s -> 0 as well, are certified exclusions with all
+rows at 1e-16 .. 1e-20.5 of their scale: there the rows are tiny because of the g^2 law, and still all non-zero.
+The other band minima (N 1e-15 .. 1e-16.8 in float64) were not refined.
 
 ## 5. What failed, limits, not done
 
@@ -302,7 +307,7 @@ exclusion with all five rows non-zero. The smallest certified N on an arc is 1e-
   all five informative rows core[8], core[5], core[9], core[6], core[17] are non-zero (certified signs). Evidence:
   exact (computer-assisted), relative to M40's engine, M56's Q-model and CORE10, the standard of 13aaadad; second
   implementation (mpmath iv, the M65 referee's code) at 45 points. CLAIM until refereed. Notes: no row is
-  sign-definite on the sample (all 32 sign patterns in D_ell); N scales like g^2; the arcs (numerical) and the eleven
+  sign-definite on the sample (all 32 sign patterns in D_ell); N scales like g^2; the arcs (numerical) and the thirteen
   refined arc points (exact at the points) in `result.md` Sec. 3-4. Uses: 13aaadad's chain, b86eef18, 902f1626's
   certificate code, CORE10 [73a41666], python-flint [e6534b44].
 - Knowledge (methods): the transport from an M40/M56 jet to CORE10's point by elimination (Sec. 9, first idea): 0.2 s
