@@ -1,0 +1,1 @@
+PASS: all rational cover/source coefficients are p-integral, including unused lower coefficients of leading-cover generators polynomials 168 coefficients 51960 seconds 3.142 rss 135772

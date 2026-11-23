@@ -1,0 +1,6 @@
+PREPARED r3 selected [(102, (7, 3, 9)), (189, (6, 3, 13)), (189, (6, 3, 13)), (211, (6, 3, 14)), (211, (6, 3, 14)), (256, (6, 4, 15))]
+RESULTANT_START 0 1
+FLINT exception (General error):
+    Unable to allocate memory (72026).
+timeout: the monitored command dumped core
+swarm/sw: line 110:    17 Aborted                    taskset -c "$cores" timeout "$t" "$py" "$@"

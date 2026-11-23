@@ -1,0 +1,2 @@
+B Euclid 9,3 seconds 0.116 rss 42140
+B Euclid 3,2 seconds 9.013 rss 49548

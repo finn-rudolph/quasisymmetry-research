@@ -1,0 +1,56 @@
+{
+  "passed": true,
+  "seconds": 0.40266711699950974,
+  "peak_RSS_KB": 22496,
+  "limit_reason": null,
+  "fatal_log_messages": [],
+  "updated": "2026-11-22 21:51 by X41 (Codex)",
+  "sources": {
+    "swarm/X41/runs/scaled_offset_T_compact.json.gz": "0c90ff2a7df1a004aede552f116ae7284b28c37336b5d7d3f378df100fb3cfed",
+    "swarm/X41/runs/scaled_offset_T_matrix.json.gz": "795ccde2e05be81d7947d6f8c22f9369cc3a04460468c46f63b3b978a26a00c1",
+    "swarm/X41/runs/scaled_offset_T.json.gz": "42f0c225b718847126744832ecee49bf19d64a0b2923cf5874a6e309c11633ac",
+    "swarm/X41/runs/scaled_offset_short.json.gz": "d8d57a77be679ac152d399aaa5d1e24ba3215f2793ad86b84e8240412114a8da",
+    "swarm/X41/runs/scaled_offset_module_cubic.json.gz": "e99ad62549751b887499db3349e1c987d254e8b9ac590c0cb0584a35eb071680",
+    "swarm/X41/runs/check_scaled_offset_module_cubic.json": "d65133ff43cdf921cb53b39a0e169f2087f0717a48620fa4601458dda49032de"
+  },
+  "raw_K_to_cubic_scalar": "-8388608",
+  "scope": "Exact original necessary-module restriction to T, compact cubic/source-K identity, all14 kernel pairings, and q=0 parameter cubic. No reverse rank-drop classification or coverage of all kernel directions is inferred.",
+  "artifacts": [
+    {
+      "name": "check_T_chart.arithinput000.sing",
+      "bytes": 282753,
+      "sha256": "591068404abb9eb71c4e56af0033892891096d2b92106200079047671bcd7021",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_T_chart.arithinput000.sing",
+          "sha256": "591068404abb9eb71c4e56af0033892891096d2b92106200079047671bcd7021"
+        }
+      ]
+    },
+    {
+      "name": "check_T_chart.sing",
+      "bytes": 15852,
+      "sha256": "9fd7912a934e509d92776c3a7d58736c20f59e7dafe41767218b842eecb0b504",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_T_chart.sing",
+          "sha256": "9fd7912a934e509d92776c3a7d58736c20f59e7dafe41767218b842eecb0b504"
+        }
+      ]
+    },
+    {
+      "name": "check_T_chart.solver.txt",
+      "bytes": 115,
+      "sha256": "32587142e04c9edf25f6ea19aed7d132e5a1469f8b5464653c36c59e39372b00",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_T_chart.solver.txt",
+          "sha256": "32587142e04c9edf25f6ea19aed7d132e5a1469f8b5464653c36c59e39372b00"
+        }
+      ]
+    }
+  ]
+}

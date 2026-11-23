@@ -1,4 +1,4 @@
-# Last updated 2026-11-22 21:44 by X41 (Codex), structural assistant
+# Last updated 2026-11-22 21:56 by X41 (Codex), structural assistant
 """Exact rational finite-algebra replay on the surviving projective degree-drop factor."""
 import argparse,json,gzip,time,subprocess,resource,itertools,hashlib
 from pathlib import Path
@@ -13,7 +13,10 @@ def load(s):
     assert hashlib.sha256(raw).hexdigest()==d['serialized_sha256'];return json.loads(raw)
 factor=load('guard_on_factor_'+line+'.json.gz');row=next(r for r in factor['factors'] if r['degree']==args.degree)
 W=fmpq_poly([fmpq(q) for q in row['coefficients']]);W/=W[W.degree()];assert W.gcd(W.derivative())==1
-core=load('guard_explicit_'+line+'_core.json.gz');probe=load('guard_on_finite_'+line+'_p65521.json.gz')
+core=load('guard_explicit_'+line+'_core.json.gz')
+hint_path='guard_on_finite_'+line+'_p65521_only'+str(args.degree)+'.json.gz'
+if not (H/'runs'/hint_path).exists():hint_path='guard_on_finite_'+line+'_p65521.json.gz'
+probe=load(hint_path)
 def nodes(x):
     if isinstance(x,dict):
         yield x
@@ -26,7 +29,7 @@ def red(a):return a%W
 def ser(a):return [str(q) for q in a.coeffs()]
 def ps(a):return [ser(q) for q in a]
 out={'updated':subprocess.check_output(['date','+%Y-%m-%d %H:%M'],text=True).strip(),'line':line,'degree':args.degree,
-     'W':ser(W),'units':units,'euclidean_traces':traces,'scope':'Exact rational finite-algebra identities, with no irreducibility assumption on W.'}
+     'W':ser(W),'hint_file':hint_path,'units':units,'euclidean_traces':traces,'scope':'Exact rational finite-algebra identities, with no irreducibility assumption on W.'}
 def save(status):
     out['status']=status;raw=(json.dumps(out,separators=(',',':'),default=int)+'\n').encode();payload=gzip.compress(raw,mtime=0);tag='guard_on_exact_'+line+'_d'+str(args.degree)
     if len(payload)>=1900000:

@@ -1,0 +1,167 @@
+{
+  "updated": "2026-11-22 22:00 by X41 (Codex)",
+  "source_sha256": "0c90ff2a7df1a004aede552f116ae7284b28c37336b5d7d3f378df100fb3cfed",
+  "prime": 65521,
+  "curves": [
+    {
+      "curve": "r3",
+      "r": 3,
+      "z": 1,
+      "P": [
+        56342,
+        11386,
+        33229,
+        59246
+      ],
+      "q": 9,
+      "H": 144,
+      "C": 592,
+      "direction": [
+        [
+          3512,
+          16744,
+          60661
+        ],
+        [
+          20549,
+          15000,
+          55979
+        ],
+        [
+          30031,
+          49869,
+          17430
+        ]
+      ],
+      "unit_ideal_trace": [
+        {
+          "direction_index": 0,
+          "previous_gcd": [
+            56342,
+            11386,
+            33229,
+            59246
+          ],
+          "gcd_cofactor": [
+            56847,
+            780
+          ],
+          "direction_cofactor": [
+            23392,
+            48483,
+            63705
+          ],
+          "new_gcd": [
+            1
+          ]
+        },
+        {
+          "direction_index": 1,
+          "previous_gcd": [
+            1
+          ],
+          "gcd_cofactor": [
+            1
+          ],
+          "direction_cofactor": [],
+          "new_gcd": [
+            1
+          ]
+        },
+        {
+          "direction_index": 2,
+          "previous_gcd": [
+            1
+          ],
+          "gcd_cofactor": [
+            1
+          ],
+          "direction_cofactor": [],
+          "new_gcd": [
+            1
+          ]
+        }
+      ],
+      "P_squarefree": true
+    },
+    {
+      "curve": "H",
+      "r": 6,
+      "z": -18,
+      "P": [
+        1429,
+        23034,
+        18245,
+        3139
+      ],
+      "q": 72,
+      "H": 1152,
+      "C": 63873,
+      "direction": [
+        [
+          36370,
+          37760
+        ],
+        [
+          26435,
+          9997
+        ],
+        [
+          8247,
+          56246,
+          49958
+        ]
+      ],
+      "unit_ideal_trace": [
+        {
+          "direction_index": 0,
+          "previous_gcd": [
+            1429,
+            23034,
+            18245,
+            3139
+          ],
+          "gcd_cofactor": [
+            43398
+          ],
+          "direction_cofactor": [
+            54684,
+            30501,
+            19578
+          ],
+          "new_gcd": [
+            1
+          ]
+        },
+        {
+          "direction_index": 1,
+          "previous_gcd": [
+            1
+          ],
+          "gcd_cofactor": [
+            1
+          ],
+          "direction_cofactor": [],
+          "new_gcd": [
+            1
+          ]
+        },
+        {
+          "direction_index": 2,
+          "previous_gcd": [
+            1
+          ],
+          "gcd_cofactor": [
+            1
+          ],
+          "direction_cofactor": [],
+          "new_gcd": [
+            1
+          ]
+        }
+      ],
+      "P_squarefree": true
+    }
+  ],
+  "scope": "Closed-fibre unit controls lift to the finite monic cubic over localO. Combine with the existing exact source matrix*pi=P*Q identities to get a rank3 quotient of the full maximal-minor algebra."
+}

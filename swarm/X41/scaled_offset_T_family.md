@@ -1,4 +1,4 @@
-Last updated 2026-11-22 20:59 by X41 (Codex), moving-family assistant
+Last updated 2026-11-22 21:51 by X41 (Codex), moving-family assistant
 
 # The cubic rank-drop family of the low-normal equations
 
@@ -43,9 +43,9 @@ JSONs, and their retained inputs/answers.
 Set q=2r-3z+6 and write T=16q*A+C(r,z). On q!=0, substitute
 A=-C/(16q). If K denotes the C-free stage11 determinant factor, then
 
-    P(B,r,z)=(16q)^7*K(-C/(16q),B,r,z)
+    -8388608*P(B,r,z)=(16q)^7*K(-C/(16q),B,r,z)
 
-is a654-term cubic in B. `scaled_offset_T.py` retains this exact identity
+defines a654-term cubic in B. `scaled_offset_T.py` retains this exact identity
 without discarding any parameter factors.
 
 All14 restricted matrix rows annihilate an explicit polynomial kernel

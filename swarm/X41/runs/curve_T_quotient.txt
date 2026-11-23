@@ -1,0 +1,2 @@
+CUBIC_QUOTIENT_CONTROL r3 P_degree 3 direction_ideal_unit True
+CUBIC_QUOTIENT_CONTROL H P_degree 3 direction_ideal_unit True

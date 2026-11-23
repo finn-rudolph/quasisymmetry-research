@@ -1,0 +1,15 @@
+START A18 (0, 1) size 6 bound 166
+BAREISS 0 pivot_degree 22 rss 28140
+BAREISS 1 pivot_degree 44 rss 28332
+BAREISS 2 pivot_degree 66 rss 28332
+BAREISS 3 pivot_degree 88 rss 28332
+BAREISS 4 pivot_degree 123 rss 28332
+COMPLETE (0, 1) degree 166 attained True seconds 0.588
+START A18 (0, 2) size 5 bound 138
+BAREISS 0 pivot_degree 22 rss 29036
+BAREISS 1 pivot_degree 44 rss 29036
+BAREISS 2 pivot_degree 66 rss 29036
+BAREISS 3 pivot_degree 98 rss 29036
+COMPLETE (0, 2) degree 138 attained True seconds 0.734
+GCD_DEGREE 65
+FINAL_STATUS {"status":"completed","artifact":{"file":"scaled_offset_resultant_A18_z1.json.gz","sha256":"014ec4a503d23b9e3a28574aa12d89541eed2fa168ef47a71b294dcc4551f3e9","bytes":33003},"seconds":0.7547510559961665,"rss_kb":31044,"gcd_degree":65,"monitor_peak_rss_kb":31508,"monitor_seconds":0.8100223560031736,"scope":"Resource interruptions are scheduling only, never mathematical results.","updated":"2026-11-22 21:52 by X41 (Codex)"}

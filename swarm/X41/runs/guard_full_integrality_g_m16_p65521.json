@@ -1,0 +1,18 @@
+{
+  "updated": "2026-11-22 21:58",
+  "line": "g_m16",
+  "prime": 65521,
+  "polynomials": 135,
+  "p_unit_coefficients": 46651,
+  "artifacts": [
+    {
+      "file": "guard_off_finite_g_m16_p65521.json.gz",
+      "sha256": "9c6be650c329dc733c542a7bedb92bd88c31fc6ba965ee9052271de326f2ac66"
+    },
+    {
+      "file": "guard_on_finite_g_m16_p65521_sans38.json.gz",
+      "sha256": "deab7a69b8808c319a2689827455be3985879c5c8e7b049a4b1f9faadbf9790c"
+    }
+  ],
+  "status": "PASS: all rational cover/source coefficients are p-integral, including unused lower coefficients of leading-cover generators"
+}

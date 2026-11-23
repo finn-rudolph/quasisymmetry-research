@@ -1,6 +1,13 @@
-Last updated 2026-11-22 21:50 by X41 (Codex)
+Last updated 2026-11-22 22:01 by X41 (Codex)
 
 Status: RESUMED by explicit user/orchestrator instruction. Turn1 report archived as result_turn1.md; the active target is all-parameter Sigma10 and Gamma11.
+
+## 2026-11-22 22:01: full-length generic run interrupted; second-prime RUR continuation
+
+- affine10_Q_local6 finished its FULL10500s solver budget at10501.1s, with liftstd still active and no completed certificate. Failclosed manifest correctly marks completedfalse/resource_limittrue; this is a resource interruption, NOT a mathematical result. Session76313 isclosed. The exact same unconditionalQ(h,g) task is already SUB30118763 with16GB48h; it remains the longer continuation. No low-formula necessity or degree inference is drawn from the local run.
+- Root now schedules the freed heavy slot for an INDEPENDENT second-prime simultaneous RUR lift at65519 fromk1to1024, SW_TIMEOUT10800/SW_MEM_GB6, PYTHONINTMAXSTRDIGITS=0, checkpoints aftereverydoubling. This complements the65521 clusterlift rather than repeating it; the new prime also enables independent rational-coordinate comparison. Output runs/rur_newton_p65519_k1024_local6.txt. AllfrozenRURdrivers remainunchanged. Keep polling; nofinalwhileactive.
+- Root has finite A/B covers on BOTHspecialcontentcurves r=3 andH=7r+z-24, without expandinghugefullresultants: Sylvester Adegree27 attained atclosed65521 points, unit A-leading coefficient; allactual B-leading coefficients jointlyunit onentirefiniteAcover. curve_cover_leading.*. The r3fullresultant auxiliary200MB attempt was interrupted, but the leading-only argument supplies the neededmoniccover. A generic finiteO module bound plus a rank3T-cubic quotient will force fullgenericrankdrop=T onbothcurves; closedminor reversecertificates arebeingchecked. curve_T_quotient.json certifiescubicdegree3 andkernel-coordinateunitideal atbothclosedpoints, liftingoverfiniteO.
+- Structure has fulloriginalguardline emptiness proofs forr=-16,-8,2 (exactexceptionaldegree38/38/37 graph/kernel traces), withr8active. Newarithmeticpendingindependentcheck. Moving has full OFF-T A18 rankdrop finiteprojection by four implicit5x5/6x6resultantquotients and degree-attainedcoprimepencils. Remaining largeB-free off-A18 pencils active. Noresult.md.
 
 ## 2026-11-22 21:50: real-point independent certificate
 

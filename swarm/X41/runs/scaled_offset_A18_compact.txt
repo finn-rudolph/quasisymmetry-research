@@ -1,0 +1,9 @@
+COMPACT A18 0 terms 752 pseudo_remainder_terms 0
+COMPACT A18 1 terms 1604 pseudo_remainder_terms 5391
+COMPACT A18 2 terms 1247 pseudo_remainder_terms 3266
+COMPACT A18extra 0 terms 752 pseudo_remainder_terms 0
+COMPACT A18extra 1 terms 1674 pseudo_remainder_terms 5391
+COMPACT A18extra 2 terms 2145 pseudo_remainder_terms 6035
+ALL_QUOTIENT_GCD r 6 1 degrees [90, 75, 90, 96]
+ALL_QUOTIENT_GCD z 1 1 degrees [124, 104, 126, 134]
+OUTPUT {'file': 'scaled_offset_A18_compact.json.gz', 'sha256': '4fac569cbbd9086d972f66e2099bc217ef82292e7b341e149686635acdd50a0d', 'bytes': 1259616} seconds 4.590467109999736 rss_kb 58076

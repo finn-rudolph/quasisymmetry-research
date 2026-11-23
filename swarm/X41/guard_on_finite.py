@@ -1,4 +1,4 @@
-# Last updated 2026-11-22 21:46 by X41 (Codex), structural assistant
+# Last updated 2026-11-22 21:55 by X41 (Codex), structural assistant
 """Finite-algebra probe on the exact linear guard support; no sampled roots.
 
 Dynamic evaluation splits nonunit coefficients instead of discarding them. Retains
@@ -11,8 +11,9 @@ from flint import fmpq,nmod_poly,fmpq_poly,fmpq_mpoly_ctx,Ordering
 from affine_reduce import parse
 H=Path(__file__).resolve().parent
 ap=argparse.ArgumentParser();ap.add_argument('--line',choices=['g_m16','g_m8','g_2','g_8'],required=True)
-ap.add_argument('--prime',type=int,default=65521);ap.add_argument('--exclude-degree',type=int,default=0)
+ap.add_argument('--prime',type=int,default=65521);ap.add_argument('--exclude-degree',type=int,default=0);ap.add_argument('--only-degree',type=int,default=0)
 args=ap.parse_args();line=args.line;p=args.prime;start=time.time()
+assert not (args.exclude_degree and args.only_degree)
 def load(s):
     d=json.loads(gzip.decompress((H/'runs'/s).read_bytes()))
     if 'serialized_json_parts' not in d:return d
@@ -127,7 +128,7 @@ out={'updated':subprocess.check_output(['date','+%Y-%m-%d %H:%M'],text=True).str
      'necessary_backgrounds':necessary_records,'raw_cofactor_quadratics':quad_records,'universal_compatibility':str(Hraw),'branches':[]}
 def save(status):
     out.update({'status':status,'p_unit_input_denominators':denoms})
-    tag='guard_on_finite_'+line+'_p'+str(p)+('_sans'+str(args.exclude_degree) if args.exclude_degree else '')
+    tag='guard_on_finite_'+line+'_p'+str(p)+('_sans'+str(args.exclude_degree) if args.exclude_degree else '')+('_only'+str(args.only_degree) if args.only_degree else '')
     target=H/'runs'/(tag+'.json.gz');temp=H/'runs'/(tag+'.json.gz.tmp')
     encoder=json.JSONEncoder(separators=(',',':'),default=int)
     with gzip.GzipFile(filename=str(temp),mode='wb',mtime=0) as stream:
@@ -285,6 +286,10 @@ try:
         factors=load('guard_on_factor_'+line+'.json.gz');ff=next(q for q in factors['factors'] if q['degree']==args.exclude_degree)
         omit=fmpq_poly([fmpq(q) for q in ff['coefficients']]);quotient,rem=divmod(Wq,omit);assert not rem
         out['explicit_rational_factor_excluded']={'degree':args.exclude_degree,'coefficients':[str(q) for q in omit.coeffs()]};Wq=quotient
+    if args.only_degree:
+        factors=load('guard_on_factor_'+line+'.json.gz');ff=next(q for q in factors['factors'] if q['degree']==args.only_degree)
+        keep=fmpq_poly([fmpq(q) for q in ff['coefficients']]);quotient,rem=divmod(Wq,keep);assert not rem
+        out['explicit_rational_factor_retained']={'degree':args.only_degree,'coefficients':[str(q) for q in keep.coeffs()]};Wq=keep/keep[keep.degree()]
     checkring=Ring(poly(Wq.coeffs()));checkring.inv(poly(dd.coeffs()));out['D_unit']=checkring.units
     rec={};out['branches'].append(rec);report('ON-SUPPORT parameter degree '+str(Wq.degree())+' universal H degree '+str(Hraw.degrees()))
     rational_cover(Wq,necessary,rec);save('PARTIAL: completed finite branches retained')

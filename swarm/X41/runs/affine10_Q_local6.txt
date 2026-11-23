@@ -165,3 +165,16 @@ RUNNING 9722.7 VmPeak:	 2952952 kB VmRSS:	 2188840 kB log_bytes 27
 RUNNING 9782.7 VmPeak:	 2952952 kB VmRSS:	 2186792 kB log_bytes 27
 RUNNING 9842.7 VmPeak:	 2952952 kB VmRSS:	 2182696 kB log_bytes 27
 RUNNING 9902.7 VmPeak:	 2952952 kB VmRSS:	 2170408 kB log_bytes 27
+RUNNING 9962.8 VmPeak:	 2952952 kB VmRSS:	 2164264 kB log_bytes 27
+RUNNING 10022.8 VmPeak:	 2952952 kB VmRSS:	 2162216 kB log_bytes 27
+RUNNING 10082.8 VmPeak:	 2952952 kB VmRSS:	 2158120 kB log_bytes 27
+RUNNING 10142.8 VmPeak:	 2952952 kB VmRSS:	 2141736 kB log_bytes 27
+RUNNING 10202.8 VmPeak:	 2952952 kB VmRSS:	 2139688 kB log_bytes 27
+RUNNING 10262.8 VmPeak:	 2952952 kB VmRSS:	 2135592 kB log_bytes 27
+RUNNING 10322.8 VmPeak:	 2952952 kB VmRSS:	 2133544 kB log_bytes 27
+RUNNING 10382.8 VmPeak:	 2952952 kB VmRSS:	 2131496 kB log_bytes 27
+RUNNING 10442.8 VmPeak:	 2952952 kB VmRSS:	 2129448 kB log_bytes 27
+INPUT_ROWS 17
+LIFT_STARTED
+STATUS {'completed': False, 'resource_limit': True, 'fatal_log_messages': [], 'returncode': 0, 'elapsed_seconds': 10501.111538689991} MANIFEST swarm/X41/runs/affine10_Q_local6.manifest.json
+RESOURCE_OR_SOLVER_INTERRUPTION: preserve artifacts and escalate; not a mathematical result.

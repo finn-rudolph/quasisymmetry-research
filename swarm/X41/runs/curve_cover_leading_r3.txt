@@ -1,0 +1,9 @@
+BOUND 27 CLOSED_DEGREE 27 DROP_TO_CERTIFY 0 size 6
+DP_ROW 1 states 4 coeffs 4 rss 35528
+DP_ROW 2 states 10 coeffs 10 rss 35528
+DP_ROW 3 states 10 coeffs 10 rss 35528
+DP_ROW 4 states 10 coeffs 10 rss 35720
+DP_ROW 5 states 5 coeffs 5 rss 35720
+DP_ROW 6 states 1 coeffs 1 rss 35720
+B_LEADING_GCD_DEGREE 0 R_DEGREE 27
+COMPLETE seconds 0.022 rss 35912

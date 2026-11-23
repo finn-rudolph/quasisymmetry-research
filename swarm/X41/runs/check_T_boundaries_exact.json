@@ -1,0 +1,56 @@
+{
+  "passed": true,
+  "seconds": 1.0093425049999496,
+  "peak_RSS_KB": 29944,
+  "limit_reason": null,
+  "fatal_log_messages": [],
+  "updated": "2026-11-22 21:57 by X41 (Codex)",
+  "sources": {
+    "swarm/X41/runs/scaled_offset_T_Qcurve.json.gz": "6825cafbb3e258091297f31bde7af7d8b8dfd1ebfe52704f2f552f21f9c82720",
+    "swarm/X41/runs/scaled_offset_T_chart_cover.json.gz": "c913d9e2e6ff0385d82d11de8fa6104cac5ed0ddd4b6213ae7204bb4d16cf73e",
+    "swarm/X41/runs/scaled_offset_T_alternative.json.gz": "0135af840b86128485c0eebcdb2fe995b5aeca458dabf5c97c5b6f96459cb69b",
+    "swarm/X41/runs/scaled_offset_T_compact.json.gz": "0c90ff2a7df1a004aede552f116ae7284b28c37336b5d7d3f378df100fb3cfed",
+    "swarm/X41/runs/scaled_offset_T_matrix.json.gz": "795ccde2e05be81d7947d6f8c22f9369cc3a04460468c46f63b3b978a26a00c1",
+    "swarm/X41/runs/scaled_offset_T_pencil_cert.json.gz": "78c8fa0efa12a2f95112c789bf9ec626f747ff10c046c054ff794f66d2776a0e",
+    "swarm/X41/runs/check_T_chart.json": "6372142d3490ad9c68636e7a5741a27df24d670e2232e1cc7cbaba6d6a652dbf"
+  },
+  "scope": "Exact graph identities, primitive irreducible Qc, original compact matrix trace, alternative kernel pairings, actual cross contents and four norm gcds. Finite-fibre/properness checks are separate.",
+  "artifacts": [
+    {
+      "name": "check_T_boundaries_exact.arithinput000.sing",
+      "bytes": 1354734,
+      "sha256": "c9ebb47a8ac8ab9f1d8c8922447a0304977fe2a0a28fc1375f01cbd29b16a9da",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_T_boundaries_exact.arithinput000.sing",
+          "sha256": "c9ebb47a8ac8ab9f1d8c8922447a0304977fe2a0a28fc1375f01cbd29b16a9da"
+        }
+      ]
+    },
+    {
+      "name": "check_T_boundaries_exact.sing",
+      "bytes": 14808,
+      "sha256": "3f01adcb70e214a77950783281396b573859cde113c3c6f8b58f6344bd947bc5",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_T_boundaries_exact.sing",
+          "sha256": "3f01adcb70e214a77950783281396b573859cde113c3c6f8b58f6344bd947bc5"
+        }
+      ]
+    },
+    {
+      "name": "check_T_boundaries_exact.solver.txt",
+      "bytes": 200,
+      "sha256": "661b1afb6f07e3435553b75a8154f6bc290f5ae251504cde5d858610353c0a15",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_T_boundaries_exact.solver.txt",
+          "sha256": "661b1afb6f07e3435553b75a8154f6bc290f5ae251504cde5d858610353c0a15"
+        }
+      ]
+    }
+  ]
+}

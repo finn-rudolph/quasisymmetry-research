@@ -1,0 +1,3 @@
+ON-SUPPORT parameter degree 37 universal H degree (9, 69) seconds 0.919 rss 42252
+OPEN projective infinity degeneracy degree 37 seconds 6.724 rss 61644
+DONE seconds 9.366 rss 62444
