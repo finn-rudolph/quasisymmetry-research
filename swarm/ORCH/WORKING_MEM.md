@@ -1,4 +1,4 @@
-Last updated 2026-11-23 13:19 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-23 13:45 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -44,8 +44,8 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
   follow-ups (Opus xhigh). **M76** (launched 08:26) ENDED 09:42 inside its budget: Part A (five lines) exact from qexp's J;
   Part B exact off a finite set F of (r, z), F not located. Refereed (faceb01): Part A ACCEPTED exact (eae5508f), chart exact off a
   finite set F (b10530d6; 5dcb6653 open only at F). **M80** (locate F) ENDED 12:43: Theorem C (every point of F passes; exact, not
-  refereed; mod-l reduction + Newton-polygon integrality). Referee RUNNING (Opus xhigh, cores 4-7, from 12:46): if
-  ACCEPTED, 5dcb6653 proved; then decide on M76/CHARTELIM (cancel or keep as cross-check).
+  refereed; mod-l reduction + Newton-polygon integrality). Refereed (cf086de): Theorem C ACCEPTED, 5dcb6653 PROVED.
+  M76/CHARTELIM cancelled 13:42 (not needed).
   M76/CHARTELIM submitted 09:57 (30201959, 30201960; from its next steps; `swarm/M76/cluster/README.md`). M77 (I48): census answer, no zero of
   the class on 68214 sheets (CLAIM); M77/Q2PLANE runs on the cluster; launch the lane (`swarm/M77/MISSION.md`) only if
   the plane run does not settle it. M78 (I52): not launched (Lemma D; CLAIM). Batch referee of the checks without a lane done

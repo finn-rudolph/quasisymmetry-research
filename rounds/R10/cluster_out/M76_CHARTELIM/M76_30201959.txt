@@ -1,0 +1,13 @@
+cluster_out.py copy of job 30201959 (request M76/CHARTELIM), 11-23 13:43 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30201959|M76-chartelim1|mit_preemptable|CANCELLED by <uid>|0:0|03:56:59|2-00:00:00|2026-11-23T09:45:53|2026-11-23T13:42:52|0|node1327|1|64G||~/orcd/scratch/orch/mhd|~
+30201959.batch|batch||CANCELLED|0:15|03:57:00||2026-11-23T09:45:53|2026-11-23T13:42:53||node1327|1||4589172K||
+30201959.extern|extern||COMPLETED|0:0|03:57:01||2026-11-23T09:45:53|2026-11-23T13:42:54||node1327|1||||
+
+== Slurm log chartelim1.30201959.txt (315 bytes, found via sacct StdOut); path ~
+host node1327 job 30201959 start 2026-11-23T09:45:55-05:00: mkdir -p swarm/M76/scratch && python swarm/M76/chart_elim.py 6 3 1
+chart KZ=6 KA=3: 1428 Macaulay rows; targets ['U1', 'U2', 'U3']
+[2026-11-23T13:42:52.716] error: *** JOB 30201959 ON node1327 CANCELLED AT 2026-11-23T13:42:52 DUE to SIGNAL Terminated ***
+
