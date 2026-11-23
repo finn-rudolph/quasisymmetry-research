@@ -62,7 +62,7 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
   changes; ET_H0 `[1]` would give (AX)(i) on h0 = 0 via M40 Thm 2. When ET_PLANES P31 answers: launch the short lane
   from `swarm/M73/MISSION.md` (the user's go: stage-10 test at P31's E_T points; update the brief's inputs first).
 - **Cluster, M61**: IIA10W 65519 hit the 84000 s cap at F4 degree 30 (11-23 00:54, no answer; 65521 was UNIT in
-  22 h 59); resubmitted 02:54 as 30165641 (48 h, cap 168000 s). When it answers: OUT row, then resume M61 (fresh lane
+  22 h 59); resubmitted 02:59 as 30166170 (48 h, cap 168000 s; 30165641 failed on my quoting). When it answers: OUT row, then resume M61 (fresh lane
   from `swarm/M61/NOTES.md` RESUME HERE, with a budget; logs to `rounds/R10/cluster_out/M61_IIA10W/`), then its referee.
 - **M70/ET_PLANES P31** preempted 4 times (restart from scratch each time; current start 11-23 02:00).
 - Round 10 decisions so far (the user): M68, M69, M72, M73 not launched (their checks answered or walled the
