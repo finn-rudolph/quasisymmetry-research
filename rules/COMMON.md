@@ -1,4 +1,4 @@
-Last updated 2026-11-23 13:19 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-23 13:31 by the orchestrator (Claude Opus 5.5)
 
 # Rules for every agent (lanes, referees, checkers, orchestrator)
 
@@ -93,15 +93,7 @@ Tags:
 - Wait loops ("until <log shows a result>; do sleep; done"): give every loop a timeout (`timeout 3600 bash -c '...'`)
   and also stop when the job's process has ended or the log is gone; never `pgrep -f` a string that occurs in the
   loop's own command line (it matches itself). Kill your own loops before you hand back.
-- Claude agents launched by the orchestrator (lanes, referees, checkers): a reply without a tool call ends your turn,
-  and at the end of a turn the harness makes you hand back (M79's referee, 11-23, handed back an unfinished review five
-  times this way). Never end a turn to "wait for a background run to report", and do not wait with a Monitor (every
-  event and every 30-min expiry wakes you). Write NOTES.md before any long wait. Two ways to wait:
-  - Short waits (up to about 20 min): block inside the turn, `timeout 540 bash -c 'until <done>; do sleep 30; done'`
-    with the Bash tool's `timeout` parameter set to 600000 (default 2 min, maximum 10 min); repeat until done. Each
-    repeat is one model request at your full context.
-  - Long waits: start a background Bash command (`run_in_background`) that exits when the run is done, then hand
-    back ONE line, `WAITING: <what>, PID <n>, until about <time>`. The harness wakes you when that command exits
-    (tested 11-23: resumed 4 s after the job ended); idle time costs nothing. After a WAITING hand-back a second
-    SubagentHandback is refused: send your final report with SendMessage to `main`, then stop.
-  Hand back a full report only when the work is complete, or at the budget.
+- Claude agents (lanes, referees, checkers): wait for a run inside your turn, in the foreground, as before: run it
+  with a long Bash `timeout` (up to 600000), or check its log in a foreground `sleep 300; tail ...` or a wait loop as
+  above. Never end your turn while your runs are going: a reply without a tool call ends it, and the harness then
+  makes you hand back what you have (M79's referee, 11-23).

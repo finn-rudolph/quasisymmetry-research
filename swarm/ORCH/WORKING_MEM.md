@@ -23,8 +23,7 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
    `until [ $(date +%s) -ge $D ]; do sleep 30; done`. (The exit-144 deaths of 22 Nov came from the user's laptop
    changing networks, the user 11-23; not a reason to use the 30-min Monitor.) A detached lane: `while kill -0 <PID>;
    do sleep 60; done` (never `pgrep -f`: it matches the watcher's own command line).
-4. Claude agents wait by the rule in `rules/COMMON.md` (Setup, last item): a one-line `WAITING: ...` hand-back is not
-   a final report; their final report then arrives by SendMessage. Codex lanes are launched detached (`setsid nohup ... & disown`), because the harness kills long background tasks.
+4. Codex lanes are launched detached (`setsid nohup ... & disown`), because the harness kills long background tasks.
 
 ## State (11-22 23:35 EST)
 
