@@ -1,0 +1,142 @@
+{
+  "passed": true,
+  "seconds": 8.523953377996804,
+  "peak_RSS_KB": 82616,
+  "limit_reason": null,
+  "fatal_log_messages": [],
+  "verified_cofactor_artifact": {
+    "path": "swarm/X41/runs/check_offT_cofactors.json.gz",
+    "sha256": "f45fb2a9fd6c6d076447d8ff1b2787c294d439a93e6d5ee8556fbd40fe8d42e1"
+  },
+  "updated": "2026-11-22 22:44 by X41 (Codex)",
+  "source_row_trace_checks": 3,
+  "leading_matrix_size": 27,
+  "leading_determinant_degree_bound": 81,
+  "exact_zero_evaluations": 82,
+  "corrected_resultant_z_degree_bound": 379,
+  "sources": {
+    "swarm/X41/runs/scaled_offset_bmodule_support.json.gz": "407a308fbcf6c6af241cc0f2bc8a92f891188b47dae75771da8b80c0c1681303",
+    "swarm/X41/runs/scaled_offset_bmodule_prolong1.json.gz": "1e9e0ba5670373e2bbcd6c19a39492b3d6e6921ae8bff68a6cd83178fd7f1494",
+    "swarm/X41/runs/scaled_offset_bfree_local_minors.json.gz": "4c2598c7200fac1850dd2bffffb9b4e26f3b9ac04b0fb4ec54afbc8c0b83eab3",
+    "swarm/X41/runs/scaled_offset_bmodule_local.json.gz": "8e4204302709961fc345883fc51b7b7312be2100e94751737033c8c2fccafb1f",
+    "swarm/X41/runs/offT74_profile_minor.json.gz": "429178d9b64fd16e2b178ca422741bed59e71db715c86f3e3f6649345be6d3b8",
+    "swarm/X41/runs/scaled_offset_bmodule_profile74.json.gz": "ff652128a4b6d439097d3e74950dc59980f1b4c8aac3313a944e10748ea103da",
+    "swarm/X41/runs/bfree_leading_identity.json.gz": "48caf829decb65e8332dfd83c7273612991808fe618e1afa10f6ce0e03fddf95",
+    "swarm/X41/runs/scaled_offset_T.json.gz": "42f0c225b718847126744832ecee49bf19d64a0b2923cf5874a6e309c11633ac",
+    "swarm/X41/runs/scaled_offset_A18.json.gz": "34eb064ee0f3bb92e0d949ec391ffa55d2a93128f410f5880f761840474856ea",
+    "swarm/X41/runs/check_bfree_sources_prolong.json": "72a43f13fff0d746e031902f8dcea15afd3374c6d7e05d5a47c2052661e286b1",
+    "swarm/X41/runs/check_bfree_sources_local.json": "3895a74c6a212a15c18b590a52eeeaca7bcd91da3aec9b6029d3fdf7a2e63b8d",
+    "swarm/X41/runs/check_bfree_sources_profile.json": "7524fbe752c7202f5c47ff8b743780d9630168901b26a3dc6fcd8a2cceeb8ee6"
+  },
+  "artifacts": [
+    {
+      "name": "check_offT_minors.arithinput000.sing",
+      "bytes": 1694064,
+      "sha256": "a644a36668c5d3757493791cfa084d5178172de506f5a0a89371e9525f1fa72d",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_offT_minors.arithinput000.sing",
+          "sha256": "a644a36668c5d3757493791cfa084d5178172de506f5a0a89371e9525f1fa72d"
+        }
+      ]
+    },
+    {
+      "name": "check_offT_minors.arithinput001.sing",
+      "bytes": 1699591,
+      "sha256": "b7ed63e8600b2f5ba59e212d4847c000cd1cd4def58c03441e8f1ad7ad76f30d",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_offT_minors.arithinput001.sing",
+          "sha256": "b7ed63e8600b2f5ba59e212d4847c000cd1cd4def58c03441e8f1ad7ad76f30d"
+        }
+      ]
+    },
+    {
+      "name": "check_offT_minors.arithinput002.sing",
+      "bytes": 1696180,
+      "sha256": "179b979c4ae048cb4c24712f16fc1d78b12d9d7b8b1c173c62b30ad8f4e5df70",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_offT_minors.arithinput002.sing",
+          "sha256": "179b979c4ae048cb4c24712f16fc1d78b12d9d7b8b1c173c62b30ad8f4e5df70"
+        }
+      ]
+    },
+    {
+      "name": "check_offT_minors.arithinput003.sing",
+      "bytes": 1685878,
+      "sha256": "66e0a4cbddad672d2b88b4de3e4afd466f3a07f40c95304134df073f7dcbdd5f",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_offT_minors.arithinput003.sing",
+          "sha256": "66e0a4cbddad672d2b88b4de3e4afd466f3a07f40c95304134df073f7dcbdd5f"
+        }
+      ]
+    },
+    {
+      "name": "check_offT_minors.arithinput004.sing",
+      "bytes": 1685158,
+      "sha256": "7b01e57eae8e25e408570b9c266fc837c37b0e842f4af8be5262dbe1cace46ee",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_offT_minors.arithinput004.sing",
+          "sha256": "7b01e57eae8e25e408570b9c266fc837c37b0e842f4af8be5262dbe1cace46ee"
+        }
+      ]
+    },
+    {
+      "name": "check_offT_minors.arithinput005.sing",
+      "bytes": 1687574,
+      "sha256": "9b985fb5a4eaa93ddf969d44f22b35df9dd670454ad13921cb7634145f2f5d68",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_offT_minors.arithinput005.sing",
+          "sha256": "9b985fb5a4eaa93ddf969d44f22b35df9dd670454ad13921cb7634145f2f5d68"
+        }
+      ]
+    },
+    {
+      "name": "check_offT_minors.arithinput006.sing",
+      "bytes": 598984,
+      "sha256": "4236147024f6979ede8ecc50abf6f5997bb65d7ed7a6d8a791d1e2c036061b5e",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_offT_minors.arithinput006.sing",
+          "sha256": "4236147024f6979ede8ecc50abf6f5997bb65d7ed7a6d8a791d1e2c036061b5e"
+        }
+      ]
+    },
+    {
+      "name": "check_offT_minors.sing",
+      "bytes": 139990,
+      "sha256": "f401d79beb6806283955fdaf28811ad093ebd4612d0c9295eac8a0deb82235c3",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_offT_minors.sing",
+          "sha256": "f401d79beb6806283955fdaf28811ad093ebd4612d0c9295eac8a0deb82235c3"
+        }
+      ]
+    },
+    {
+      "name": "check_offT_minors.solver.txt",
+      "bytes": 191,
+      "sha256": "b0886be098cfe10b51ecf98014b1875b0d3c9ae32a39beda4afe4383f9d194d8",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_offT_minors.solver.txt",
+          "sha256": "b0886be098cfe10b51ecf98014b1875b0d3c9ae32a39beda4afe4383f9d194d8"
+        }
+      ]
+    }
+  ],
+  "scope": "Independent exact original B-free row/minor/unit provenance and82 degree-bounded leading-determinant evaluations. Verifies global zdegree<=379. Exact four-source resultant pencils are the remaining arithmetic gate."
+}

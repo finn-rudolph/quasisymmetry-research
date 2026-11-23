@@ -1,0 +1,5 @@
+HIGH_CANDIDATE P {'coefficient_count': 807, 'reconstructible_count': 807, 'all_reconstructible': True, 'maximum_height_bits': 6656, 'common_denominator_bits': 6053}
+HIGH_CANDIDATE NX {'coefficient_count': 806, 'reconstructible_count': 775, 'all_reconstructible': False, 'maximum_height_bits': 8192, 'common_denominator_bits': 359623}
+HIGH_CANDIDATE NY {'coefficient_count': 806, 'reconstructible_count': 513, 'all_reconstructible': False, 'maximum_height_bits': 8192, 'common_denominator_bits': 4198051}
+HIGH_CANDIDATE NH {'coefficient_count': 806, 'reconstructible_count': 732, 'all_reconstructible': False, 'maximum_height_bits': 8192, 'common_denominator_bits': 973558}
+COMPLETE all_reconstructible False seconds 99.121 rss 131692

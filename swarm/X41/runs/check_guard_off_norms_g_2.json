@@ -1,0 +1,106 @@
+{
+  "passed": true,
+  "seconds": 42.841138281000894,
+  "peak_RSS_KB": 131532,
+  "limit_reason": null,
+  "fatal_log_messages": [],
+  "updated": "2026-11-22 22:36 by X41 (Codex)",
+  "line": "g_2",
+  "large_norms": 8,
+  "additional_necessary_resultants": 3,
+  "sources": {
+    "swarm/X41/runs/guard_rank_elim_g_2.json.gz": "13e2ad87695f16ea2a30a5d2e907b1f51e09912116072836e813926f917c3be7",
+    "swarm/X41/runs/guard_plane_factors_g_2.json.gz": "b1583af7588a23fba43acee7d474b2b2b9c632c41810e8d06133a556a254e4b5",
+    "swarm/X41/runs/guard_off_support_g_2.json.gz": "57c5179b25509678cb0684cd91429e9f600a2f356dfb48501ce309486cbde87b",
+    "swarm/X41/runs/guard_refine_plane_g_2.json.gz": "5168902f1aa989e9bbd5aed3d50c971cbc04b41b0da7f128f25d1c3cec0adffa",
+    "swarm/X41/runs/guard_refine_norm_g_2.json.gz": "0f45556ac27b4a7ecbf90fe412df9617c5ec7d954ac6041482ea2fbfbafc902c",
+    "swarm/X41/runs/check_guard_curve_factor.json": "b826f3f557749724ea853bfd6b7a99356bb18a5dfa226b9238c1f3ef20bf746f"
+  },
+  "artifacts": [
+    {
+      "name": "check_guard_off_norms_g_2.arithinput000.sing",
+      "bytes": 1687804,
+      "sha256": "d64c834672b91de59e14b47605380f00708cf5291112794735c6f3caaf7247ca",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_guard_off_norms_g_2.arithinput000.sing",
+          "sha256": "d64c834672b91de59e14b47605380f00708cf5291112794735c6f3caaf7247ca"
+        }
+      ]
+    },
+    {
+      "name": "check_guard_off_norms_g_2.arithinput001.sing",
+      "bytes": 1686871,
+      "sha256": "5e372e19474244aa7c66cf48ffeca10c63169aaaf28ca583431ceeae9c7d0450",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_guard_off_norms_g_2.arithinput001.sing",
+          "sha256": "5e372e19474244aa7c66cf48ffeca10c63169aaaf28ca583431ceeae9c7d0450"
+        }
+      ]
+    },
+    {
+      "name": "check_guard_off_norms_g_2.arithinput002.sing",
+      "bytes": 1691145,
+      "sha256": "ba70e9ab9f40815af290e4c9e6ee260dd448a6105ec2b3c556ecd76a6a272205",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_guard_off_norms_g_2.arithinput002.sing",
+          "sha256": "ba70e9ab9f40815af290e4c9e6ee260dd448a6105ec2b3c556ecd76a6a272205"
+        }
+      ]
+    },
+    {
+      "name": "check_guard_off_norms_g_2.arithinput003.sing",
+      "bytes": 1697487,
+      "sha256": "3e809122ca2d3a81c4e4cdcb9c9fb29f53a7f57917317676ffd194231863aff3",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_guard_off_norms_g_2.arithinput003.sing",
+          "sha256": "3e809122ca2d3a81c4e4cdcb9c9fb29f53a7f57917317676ffd194231863aff3"
+        }
+      ]
+    },
+    {
+      "name": "check_guard_off_norms_g_2.arithinput004.sing",
+      "bytes": 835479,
+      "sha256": "1b3316a24ef91c2f24dc69fd4fb68a672f7abeabe436613fc6d8e351662e4446",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_guard_off_norms_g_2.arithinput004.sing",
+          "sha256": "1b3316a24ef91c2f24dc69fd4fb68a672f7abeabe436613fc6d8e351662e4446"
+        }
+      ]
+    },
+    {
+      "name": "check_guard_off_norms_g_2.sing",
+      "bytes": 6838,
+      "sha256": "393f5429a444912302ff5a4eb7d71fe1851e73ee796470d011f1cb407ede05f5",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_guard_off_norms_g_2.sing",
+          "sha256": "393f5429a444912302ff5a4eb7d71fe1851e73ee796470d011f1cb407ede05f5"
+        }
+      ]
+    },
+    {
+      "name": "check_guard_off_norms_g_2.solver.txt",
+      "bytes": 281,
+      "sha256": "f5e8caf4fddd43be44696676026a2612966f947c7aae68dffd5dbadcc0b9b707",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_guard_off_norms_g_2.solver.txt",
+          "sha256": "f5e8caf4fddd43be44696676026a2612966f947c7aae68dffd5dbadcc0b9b707"
+        }
+      ]
+    }
+  ],
+  "scope": "Exact independent source-resultants, factor products, exhaustive off-support branches, all old/new large norms and their rational gcd intersections. Combined with the separately checked finite trees proves the off-support rank-drop exclusion."
+}

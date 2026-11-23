@@ -1,0 +1,29 @@
+COORDINATE_LATTICE NX 4 0 {'denominator_bits': 6392, 'maximum_numerator_bits': 6438, 'fitted_independent_matches': 4, 'all_fitted_independent_match': True, 'nonsmooth_denominator_bits': 6287}
+COORDINATE_LATTICE NX 4 1 {'denominator_bits': 14771, 'maximum_numerator_bits': 14774, 'fitted_independent_matches': 0, 'all_fitted_independent_match': False, 'nonsmooth_denominator_bits': 14769}
+COORDINATE_LATTICE NX 4 2 {'denominator_bits': 14773, 'maximum_numerator_bits': 14773, 'fitted_independent_matches': 0, 'all_fitted_independent_match': False, 'nonsmooth_denominator_bits': 14772}
+COORDINATE_LATTICE NX 8 0 {'denominator_bits': 6471, 'maximum_numerator_bits': 6550, 'fitted_independent_matches': 8, 'all_fitted_independent_match': True, 'nonsmooth_denominator_bits': 6287}
+COORDINATE_LATTICE NX 8 1 {'denominator_bits': 15563, 'maximum_numerator_bits': 15564, 'fitted_independent_matches': 0, 'all_fitted_independent_match': False, 'nonsmooth_denominator_bits': 15562}
+COORDINATE_LATTICE NX 8 2 {'denominator_bits': 15562, 'maximum_numerator_bits': 15565, 'fitted_independent_matches': 0, 'all_fitted_independent_match': False, 'nonsmooth_denominator_bits': 15562}
+COORDINATE_LATTICE NX 12 0 {'denominator_bits': 6523, 'maximum_numerator_bits': 6637, 'fitted_independent_matches': 12, 'all_fitted_independent_match': True, 'nonsmooth_denominator_bits': 6287}
+COORDINATE_LATTICE NX 12 1 {'denominator_bits': 15829, 'maximum_numerator_bits': 15830, 'fitted_independent_matches': 0, 'all_fitted_independent_match': False, 'nonsmooth_denominator_bits': 15828}
+COORDINATE_LATTICE NX 12 2 {'denominator_bits': 15828, 'maximum_numerator_bits': 15830, 'fitted_independent_matches': 0, 'all_fitted_independent_match': False, 'nonsmooth_denominator_bits': 15825}
+COORDINATE_LATTICE NY 4 0 {'denominator_bits': 10987, 'maximum_numerator_bits': 11044, 'fitted_independent_matches': 4, 'all_fitted_independent_match': True, 'nonsmooth_denominator_bits': 10860}
+COORDINATE_LATTICE NY 4 1 {'denominator_bits': 13622, 'maximum_numerator_bits': 13622, 'fitted_independent_matches': 0, 'all_fitted_independent_match': False, 'nonsmooth_denominator_bits': 13617}
+COORDINATE_LATTICE NY 4 2 {'denominator_bits': 13622, 'maximum_numerator_bits': 13623, 'fitted_independent_matches': 0, 'all_fitted_independent_match': False, 'nonsmooth_denominator_bits': 13620}
+COORDINATE_LATTICE NY 8 0 {'denominator_bits': 11066, 'maximum_numerator_bits': 11156, 'fitted_independent_matches': 8, 'all_fitted_independent_match': True, 'nonsmooth_denominator_bits': 10860}
+COORDINATE_LATTICE NY 8 1 {'denominator_bits': 14988, 'maximum_numerator_bits': 14988, 'fitted_independent_matches': 0, 'all_fitted_independent_match': False, 'nonsmooth_denominator_bits': 14987}
+COORDINATE_LATTICE NY 8 2 {'denominator_bits': 14989, 'maximum_numerator_bits': 14988, 'fitted_independent_matches': 0, 'all_fitted_independent_match': False, 'nonsmooth_denominator_bits': 14983}
+COORDINATE_LATTICE NY 12 0 {'denominator_bits': 11119, 'maximum_numerator_bits': 11243, 'fitted_independent_matches': 12, 'all_fitted_independent_match': True, 'nonsmooth_denominator_bits': 10860}
+COORDINATE_LATTICE NY 12 1 {'denominator_bits': 15445, 'maximum_numerator_bits': 15446, 'fitted_independent_matches': 0, 'all_fitted_independent_match': False, 'nonsmooth_denominator_bits': 15443}
+COORDINATE_LATTICE NY 12 2 {'denominator_bits': 15445, 'maximum_numerator_bits': 15446, 'fitted_independent_matches': 0, 'all_fitted_independent_match': False, 'nonsmooth_denominator_bits': 15443}
+COORDINATE_LATTICE NH 4 0 {'denominator_bits': 6475, 'maximum_numerator_bits': 6520, 'fitted_independent_matches': 4, 'all_fitted_independent_match': True, 'nonsmooth_denominator_bits': 6374}
+COORDINATE_LATTICE NH 4 1 {'denominator_bits': 14748, 'maximum_numerator_bits': 14754, 'fitted_independent_matches': 0, 'all_fitted_independent_match': False, 'nonsmooth_denominator_bits': 14748}
+COORDINATE_LATTICE NH 4 2 {'denominator_bits': 14753, 'maximum_numerator_bits': 14754, 'fitted_independent_matches': 0, 'all_fitted_independent_match': False, 'nonsmooth_denominator_bits': 14751}
+COORDINATE_LATTICE NH 8 0 {'denominator_bits': 6553, 'maximum_numerator_bits': 6632, 'fitted_independent_matches': 8, 'all_fitted_independent_match': True, 'nonsmooth_denominator_bits': 6374}
+COORDINATE_LATTICE NH 8 1 {'denominator_bits': 15553, 'maximum_numerator_bits': 15554, 'fitted_independent_matches': 0, 'all_fitted_independent_match': False, 'nonsmooth_denominator_bits': 15551}
+COORDINATE_LATTICE NH 8 2 {'denominator_bits': 15552, 'maximum_numerator_bits': 15554, 'fitted_independent_matches': 0, 'all_fitted_independent_match': False, 'nonsmooth_denominator_bits': 15550}
+COORDINATE_LATTICE NH 12 0 {'denominator_bits': 6611, 'maximum_numerator_bits': 6722, 'fitted_independent_matches': 12, 'all_fitted_independent_match': True, 'nonsmooth_denominator_bits': 6374}
+COORDINATE_LATTICE NH 12 1 {'denominator_bits': 15824, 'maximum_numerator_bits': 15823, 'fitted_independent_matches': 0, 'all_fitted_independent_match': False, 'nonsmooth_denominator_bits': 15824}
+COORDINATE_LATTICE NH 12 2 {'denominator_bits': 15822, 'maximum_numerator_bits': 15823, 'fitted_independent_matches': 0, 'all_fitted_independent_match': False, 'nonsmooth_denominator_bits': 15816}
+COMPLETE consistent_bases {'NX': True, 'NY': True, 'NH': True} seconds 7.77 rss 127720
+[sw] 10 min since your last sync: update swarm/X41/NOTES.md, then run  swarm/sw sync X41 <TAG> "..."

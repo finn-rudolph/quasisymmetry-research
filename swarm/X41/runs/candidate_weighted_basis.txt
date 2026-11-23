@@ -1,0 +1,1 @@
+{'updated': '2026-11-22 22:40', 'source_sha256': '36382419ae84f61c8411a858699a1e587374e961ade2734bdef0f73d4c4bb23a', 'source': 'quadratic_elimination.json', 'seconds': 0.20403742790222168, 'peak_child_rss_kb': 23892, 'certificate': 'candidate_weighted_basis.singcert', 'denominators': 'candidate_weighted_basis_denominators.txt', 'status': 'PASS'}

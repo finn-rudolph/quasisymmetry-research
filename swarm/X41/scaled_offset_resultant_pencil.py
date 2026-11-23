@@ -1,4 +1,4 @@
-# Last updated 2026-11-22 22:00 by X41 (Codex), moving-family assistant
+# Last updated 2026-11-22 22:33 by X41 (Codex), moving-family assistant
 """Implicit Sylvester resultants: exact pencils and global assignment bounds."""
 import argparse,gzip,hashlib,json,math,multiprocessing,resource,subprocess,time,traceback
 from pathlib import Path

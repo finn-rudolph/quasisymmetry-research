@@ -1,0 +1,6 @@
+SUB J terms 529 primitive 529 degrees (0, 3, 21, 15) seconds 0.128
+SUB R terms 2687 primitive 2687 degrees (0, 6, 38, 28) seconds 0.41
+SUB S terms 2226 primitive 2226 degrees (0, 5, 36, 26) seconds 0.682
+SUB L terms 652 primitive 652 degrees (0, 3, 23, 16) seconds 0.818
+RESULTANT J L terms 4288 degrees (0, 0, 96, 72) seconds 1.221 rss 45268
+FACTORS [(1, 1, [1, 0]), (320, 1, [25, 19]), (1232, 1, [52, 35]), (3, 18, [1, 1])]

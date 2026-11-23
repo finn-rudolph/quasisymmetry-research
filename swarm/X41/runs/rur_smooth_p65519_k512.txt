@@ -1,0 +1,20 @@
+BASE_CANDIDATE bits 4758 precision 512
+SMOOTH_PROGRESS degree 806 accepted 1 top_prefix 1 margin 3433 seconds 0.18
+SMOOTH_PROGRESS degree 800 accepted 7 top_prefix 7 margin 3079 seconds 0.48
+SMOOTH_PROGRESS degree 750 accepted 57 top_prefix 57 margin 1957 seconds 3.15
+SMOOTH_PROGRESS degree 700 accepted 107 top_prefix 107 margin 1235 seconds 6.02
+SMOOTH_PROGRESS degree 650 accepted 157 top_prefix 157 margin 810 seconds 9.01
+SMOOTH_PROGRESS degree 600 accepted 207 top_prefix 207 margin 523 seconds 12.07
+SMOOTH_PROGRESS degree 550 accepted 257 top_prefix 257 margin 371 seconds 15.17
+SMOOTH_PROGRESS degree 500 accepted 307 top_prefix 307 margin 275 seconds 18.3
+SMOOTH_PROGRESS degree 450 accepted 357 top_prefix 357 margin 255 seconds 21.45
+SMOOTH_PROGRESS degree 400 accepted 407 top_prefix 407 margin 348 seconds 24.59
+SMOOTH_PROGRESS degree 350 accepted 457 top_prefix 457 margin 547 seconds 27.69
+SMOOTH_PROGRESS degree 300 accepted 507 top_prefix 507 margin 744 seconds 30.74
+SMOOTH_PROGRESS degree 250 accepted 557 top_prefix 557 margin 983 seconds 33.77
+SMOOTH_PROGRESS degree 200 accepted 607 top_prefix 607 margin 1291 seconds 36.73
+SMOOTH_PROGRESS degree 150 accepted 657 top_prefix 657 margin 1716 seconds 39.6
+SMOOTH_PROGRESS degree 100 accepted 707 top_prefix 707 margin 2310 seconds 42.34
+SMOOTH_PROGRESS degree 50 accepted 757 top_prefix 757 margin 2978 seconds 44.9
+SMOOTH_PROGRESS degree 0 accepted 807 top_prefix 807 margin 4054 seconds 47.24
+COMPLETE accepted 807 prefix 807 common_denominator_bits 6053 seconds 47.25 rss 70008

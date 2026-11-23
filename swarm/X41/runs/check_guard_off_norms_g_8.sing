@@ -1,0 +1,127 @@
+// Last updated 2026-11-22 22:37 by X41 (Codex)
+ring R=0,(A,B,z),lp;short=0;ideal I;
+execute(read("swarm/X41/runs/check_guard_off_norms_g_8.arithinput000.sing"));
+execute(read("swarm/X41/runs/check_guard_off_norms_g_8.arithinput001.sing"));
+execute(read("swarm/X41/runs/check_guard_off_norms_g_8.arithinput002.sing"));
+execute(read("swarm/X41/runs/check_guard_off_norms_g_8.arithinput003.sing"));
+execute(read("swarm/X41/runs/check_guard_off_norms_g_8.arithinput004.sing"));
+execute(read("swarm/X41/runs/check_guard_off_norms_g_8.arithinput005.sing"));
+execute(read("swarm/X41/runs/check_guard_off_norms_g_8.arithinput006.sing"));
+poly Common1=I[1];
+poly FactorCommon2=I[2];
+poly Necessary3=I[3];
+poly Necessary4=I[4];
+poly Necessary5=I[5];
+poly Necessary6=I[6];
+poly Necessary7=I[7];
+poly Necessary8=I[8];
+poly Necessary9=I[9];
+poly PlaneQuot10=I[10];
+poly ActualPlane11=I[11];
+poly Factor12=I[12];
+poly Factor13=I[13];
+poly PlaneQuot14=I[14];
+poly ActualPlane15=I[15];
+poly Factor16=I[16];
+poly Factor17=I[17];
+poly PlaneQuot18=I[18];
+poly ActualPlane19=I[19];
+poly Factor20=I[20];
+poly Factor21=I[21];
+poly ExtraResultant22=I[22];
+poly ExtraUnit23=I[23];
+poly ExtraQuot24=I[24];
+poly ExtraFactor25=I[25];
+poly ExtraFactor26=I[26];
+poly ExtraResultant27=I[27];
+poly ExtraUnit28=I[28];
+poly ExtraQuot29=I[29];
+poly ExtraFactor30=I[30];
+poly ExtraFactor31=I[31];
+poly ExtraResultant32=I[32];
+poly ExtraUnit33=I[33];
+poly ExtraQuot34=I[34];
+poly ExtraFactor35=I[35];
+poly OldFirst36=I[36];
+poly OldOther37=I[37];
+poly OldNorm38=I[38];
+poly OldOther39=I[39];
+poly OldNorm40=I[40];
+poly OldFirst41=I[41];
+poly OldOther42=I[42];
+poly OldNorm43=I[43];
+poly OldOther44=I[44];
+poly OldNorm45=I[45];
+poly NewFirst46=I[46];
+poly StoredOldBound47=I[47];
+poly NewOther48=I[48];
+poly NewNorm49=I[49];
+poly NewOther50=I[50];
+poly NewNorm51=I[51];
+poly StoredNewBound52=I[52];
+poly Intersection53=I[53];
+poly FinalBound54=I[54];
+poly NewFirst55=I[55];
+poly StoredOldBound56=I[56];
+poly NewOther57=I[57];
+poly NewNorm58=I[58];
+poly NewOther59=I[59];
+poly NewNorm60=I[60];
+poly StoredNewBound61=I[61];
+poly Intersection62=I[62];
+poly FinalBound63=I[63];
+if((Common1-FactorCommon2)!=0){ERROR("ACTUAL_NECESSARY_COMMON_SUPPORT");}
+if((Common1*PlaneQuot10-ActualPlane11)!=0){ERROR("ACTUAL_NECESSARY_PLANE_DIVISION_0");}
+if((PlaneQuot10-(1/607985949695016960*Factor12^1*Factor13^1))!=0){ERROR("EXACT_PLANE_FACTOR_PRODUCT_0");}
+if((Common1*PlaneQuot14-ActualPlane15)!=0){ERROR("ACTUAL_NECESSARY_PLANE_DIVISION_1");}
+if((PlaneQuot14-(1/29564608774063301591040*Factor16^1*Factor17^1))!=0){ERROR("EXACT_PLANE_FACTOR_PRODUCT_1");}
+if((Common1*PlaneQuot18-ActualPlane19)!=0){ERROR("ACTUAL_NECESSARY_PLANE_DIVISION_2");}
+if((PlaneQuot18-(1/140079962809731907584*Factor20^1*Factor21^1))!=0){ERROR("EXACT_PLANE_FACTOR_PRODUCT_2");}
+if((resultant(Necessary4,Necessary5,B)-ExtraResultant22)!=0){ERROR("ACTUAL_ADDITIONAL_NECESSARY_B_RESULTANT_0");}
+if((ExtraResultant22-ExtraUnit23*Common1*ExtraQuot24)!=0){ERROR("EXACT_OFF_SUPPORT_DIVISION_0");}
+if((ExtraQuot24-(1/17488098051430071156206469120000*ExtraFactor25^1*ExtraFactor26^1))!=0){ERROR("EXACT_ADDITIONAL_FACTOR_PRODUCT_0");}
+if((resultant(Necessary4,Necessary8,B)-ExtraResultant27)!=0){ERROR("ACTUAL_ADDITIONAL_NECESSARY_B_RESULTANT_1");}
+if((ExtraResultant27-ExtraUnit28*Common1*ExtraQuot29)!=0){ERROR("EXACT_OFF_SUPPORT_DIVISION_1");}
+if((ExtraQuot29-(1/3016179892942799107593142450153901260800*ExtraFactor30^1*ExtraFactor31^1))!=0){ERROR("EXACT_ADDITIONAL_FACTOR_PRODUCT_1");}
+if((resultant(Necessary5,Necessary9,B)-ExtraResultant32)!=0){ERROR("ACTUAL_ADDITIONAL_NECESSARY_B_RESULTANT_2");}
+if((ExtraResultant32-ExtraUnit33*Common1*ExtraQuot34)!=0){ERROR("EXACT_OFF_SUPPORT_DIVISION_2");}
+if((ExtraQuot34-(1/1224141325008596926554214221318863935724165529600*ExtraFactor35^1))!=0){ERROR("EXACT_ADDITIONAL_FACTOR_PRODUCT_2");}
+if((Factor12-OldFirst36)!=0){ERROR("OLD_BRANCH_FIRST_FACTOR_0");}
+if((Factor16-OldOther37)!=0){ERROR("OLD_BRANCH_OTHER_FACTOR_0_0");}
+if((resultant(Factor12,Factor16,A)-OldNorm38)!=0){ERROR("EXACT_OLD_BRANCH_NORM_0_0");}
+if(OldNorm38==0){ERROR("ZERO_OLD_NORM");}print("OLD_BRANCH_NORM_OK 0 0");
+if((Factor17-OldOther39)!=0){ERROR("OLD_BRANCH_OTHER_FACTOR_0_1");}
+if((resultant(Factor12,Factor17,A)-OldNorm40)!=0){ERROR("EXACT_OLD_BRANCH_NORM_0_1");}
+if(OldNorm40==0){ERROR("ZERO_OLD_NORM");}print("OLD_BRANCH_NORM_OK 0 1");
+if((Factor13-OldFirst41)!=0){ERROR("OLD_BRANCH_FIRST_FACTOR_1");}
+if((Factor20-OldOther42)!=0){ERROR("OLD_BRANCH_OTHER_FACTOR_1_0");}
+if((resultant(Factor13,Factor20,A)-OldNorm43)!=0){ERROR("EXACT_OLD_BRANCH_NORM_1_0");}
+if(OldNorm43==0){ERROR("ZERO_OLD_NORM");}print("OLD_BRANCH_NORM_OK 1 0");
+if((Factor21-OldOther44)!=0){ERROR("OLD_BRANCH_OTHER_FACTOR_1_1");}
+if((resultant(Factor13,Factor21,A)-OldNorm45)!=0){ERROR("EXACT_OLD_BRANCH_NORM_1_1");}
+if(OldNorm45==0){ERROR("ZERO_OLD_NORM");}print("OLD_BRANCH_NORM_OK 1 1");
+if((Factor12-NewFirst46)!=0){ERROR("NEW_BRANCH_FIRST_FACTOR_0");}
+if((StoredOldBound47-(OldNorm38*OldNorm40))!=0){ERROR("OLD_UNION_PARAMETER_BOUND_0");}
+if((ExtraFactor25-NewOther48)!=0){ERROR("NEW_BRANCH_OTHER_FACTOR_0_0");}
+if((resultant(Factor12,ExtraFactor25,A)-NewNorm49)!=0){ERROR("EXACT_NEW_BRANCH_NORM_0_0");}
+if(NewNorm49==0){ERROR("ZERO_NEW_NORM");}print("NEW_BRANCH_NORM_OK 0 0");
+if((ExtraFactor26-NewOther50)!=0){ERROR("NEW_BRANCH_OTHER_FACTOR_0_1");}
+if((resultant(Factor12,ExtraFactor26,A)-NewNorm51)!=0){ERROR("EXACT_NEW_BRANCH_NORM_0_1");}
+if(NewNorm51==0){ERROR("ZERO_NEW_NORM");}print("NEW_BRANCH_NORM_OK 0 1");
+if((StoredNewBound52-(NewNorm49*NewNorm51))!=0){ERROR("NEW_UNION_PARAMETER_BOUND_0");}
+poly NormGcd0=gcd(StoredOldBound47,StoredNewBound52);
+if((NormGcd0-leadcoef(NormGcd0)*Intersection53)!=0){ERROR("EXACT_INTERSECTION_OF_NECESSARY_PARAMETER_BOUNDS_0");}
+if((FinalBound54-Intersection53)!=0){ERROR("FINAL_BOUND_BOOKKEEPING_0");}
+if((Factor13-NewFirst55)!=0){ERROR("NEW_BRANCH_FIRST_FACTOR_1");}
+if((StoredOldBound56-(OldNorm43*OldNorm45))!=0){ERROR("OLD_UNION_PARAMETER_BOUND_1");}
+if((ExtraFactor30-NewOther57)!=0){ERROR("NEW_BRANCH_OTHER_FACTOR_1_0");}
+if((resultant(Factor13,ExtraFactor30,A)-NewNorm58)!=0){ERROR("EXACT_NEW_BRANCH_NORM_1_0");}
+if(NewNorm58==0){ERROR("ZERO_NEW_NORM");}print("NEW_BRANCH_NORM_OK 1 0");
+if((ExtraFactor31-NewOther59)!=0){ERROR("NEW_BRANCH_OTHER_FACTOR_1_1");}
+if((resultant(Factor13,ExtraFactor31,A)-NewNorm60)!=0){ERROR("EXACT_NEW_BRANCH_NORM_1_1");}
+if(NewNorm60==0){ERROR("ZERO_NEW_NORM");}print("NEW_BRANCH_NORM_OK 1 1");
+if((StoredNewBound61-(NewNorm58*NewNorm60))!=0){ERROR("NEW_UNION_PARAMETER_BOUND_1");}
+poly NormGcd1=gcd(StoredOldBound56,StoredNewBound61);
+if((NormGcd1-leadcoef(NormGcd1)*Intersection62)!=0){ERROR("EXACT_INTERSECTION_OF_NECESSARY_PARAMETER_BOUNDS_1");}
+if((FinalBound63-Intersection62)!=0){ERROR("FINAL_BOUND_BOOKKEEPING_1");}
+print("ALL_OFF_SUPPORT_FACTORS_NORMS_AND_PARAMETER_INTERSECTIONS_OK");print("GUARD_OFF_NORM_CERTIFICATE_COMPLETE");quit;

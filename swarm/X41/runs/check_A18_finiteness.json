@@ -1,0 +1,85 @@
+{
+  "passed": true,
+  "seconds": 1.9071526489860844,
+  "peak_RSS_KB": 44836,
+  "limit_reason": null,
+  "fatal_log_messages": [],
+  "updated": "2026-11-22 22:38 by X41 (Codex)",
+  "pencils": 8,
+  "sources": {
+    "swarm/X41/runs/scaled_offset_module_cubic.json.gz": "e99ad62549751b887499db3349e1c987d254e8b9ac590c0cb0584a35eb071680",
+    "swarm/X41/runs/scaled_offset_A18.json.gz": "34eb064ee0f3bb92e0d949ec391ffa55d2a93128f410f5880f761840474856ea",
+    "swarm/X41/runs/scaled_offset_A18_extra.json.gz": "abad11a6fd4eca935964bd2e7531db1580ccc2dfb081cc3990bac959c0c67dcb",
+    "swarm/X41/runs/scaled_offset_A18_compact.json.gz": "4fac569cbbd9086d972f66e2099bc217ef82292e7b341e149686635acdd50a0d",
+    "swarm/X41/runs/scaled_offset_T_compact.json.gz": "0c90ff2a7df1a004aede552f116ae7284b28c37336b5d7d3f378df100fb3cfed",
+    "swarm/X41/runs/scaled_offset_T.json.gz": "42f0c225b718847126744832ecee49bf19d64a0b2923cf5874a6e309c11633ac",
+    "swarm/X41/runs/scaled_offset_resultant_A18_r6.json.gz": "f3caa51681e24cbbf80a7ced03e9da9e3eae52cda4526c668672c636b5be0dbf",
+    "swarm/X41/runs/scaled_offset_resultant_A18extra_r6.json.gz": "2863b168248d6caac68f9d88cb3fd0cd6a209589352fd0fea18690f898b1f4fd",
+    "swarm/X41/runs/scaled_offset_resultant_A18_z1.json.gz": "014ec4a503d23b9e3a28574aa12d89541eed2fa168ef47a71b294dcc4551f3e9",
+    "swarm/X41/runs/scaled_offset_resultant_A18extra_z1.json.gz": "61b51d350d24e9506e5bf65c97ec98fb819d00e1e3cc89fee763065cf62a28a1",
+    "swarm/X41/runs/check_scaled_offset_module_cubic.json": "d65133ff43cdf921cb53b39a0e169f2087f0717a48620fa4601458dda49032de"
+  },
+  "artifacts": [
+    {
+      "name": "check_A18_finiteness.arithinput000.sing",
+      "bytes": 1697039,
+      "sha256": "d3186f8ca851dadb48810be15ad3b8fda512df31b6a822d9d6974867b4e09a7a",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_A18_finiteness.arithinput000.sing",
+          "sha256": "d3186f8ca851dadb48810be15ad3b8fda512df31b6a822d9d6974867b4e09a7a"
+        }
+      ]
+    },
+    {
+      "name": "check_A18_finiteness.arithinput001.sing",
+      "bytes": 1697243,
+      "sha256": "6b720551164666a534d8024f7298ea4e80bc71b6d35516b7cab8462891bf129f",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_A18_finiteness.arithinput001.sing",
+          "sha256": "6b720551164666a534d8024f7298ea4e80bc71b6d35516b7cab8462891bf129f"
+        }
+      ]
+    },
+    {
+      "name": "check_A18_finiteness.arithinput002.sing",
+      "bytes": 1150400,
+      "sha256": "811429e148875ace7e551a3cf80a809fa9db3a6547276f7dca0940f9c4f14d91",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_A18_finiteness.arithinput002.sing",
+          "sha256": "811429e148875ace7e551a3cf80a809fa9db3a6547276f7dca0940f9c4f14d91"
+        }
+      ]
+    },
+    {
+      "name": "check_A18_finiteness.sing",
+      "bytes": 24101,
+      "sha256": "bf6169b4d1137cf0623610fc827be9fac1e406ab3eec4f55e1efefc99c1ad085",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_A18_finiteness.sing",
+          "sha256": "bf6169b4d1137cf0623610fc827be9fac1e406ab3eec4f55e1efefc99c1ad085"
+        }
+      ]
+    },
+    {
+      "name": "check_A18_finiteness.solver.txt",
+      "bytes": 213,
+      "sha256": "b806c9a1d11271a613d9168b3cec3e1a494faa1edd137e3a917ee61509da07cd",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_A18_finiteness.solver.txt",
+          "sha256": "b806c9a1d11271a613d9168b3cec3e1a494faa1edd137e3a917ee61509da07cd"
+        }
+      ]
+    }
+  ],
+  "scope": "Independent original-row restriction, only allowed units, actual minors, global D and Lambda resultant divisibility identities, all8 exact source pencils, degree bounds/attainment and both gcd1. Together with the written global-factor argument proves finite off-T rank-drop projection on A18=0, retaining finite D=N=0."
+}

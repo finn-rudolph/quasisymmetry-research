@@ -1,0 +1,130 @@
+{
+  "passed": true,
+  "seconds": 59.9388364579936,
+  "peak_RSS_KB": 158704,
+  "limit_reason": null,
+  "fatal_log_messages": [],
+  "updated": "2026-11-22 22:37 by X41 (Codex)",
+  "line": "g_8",
+  "large_norms": 8,
+  "additional_necessary_resultants": 3,
+  "sources": {
+    "swarm/X41/runs/guard_rank_elim_g_8.json.gz": "641a8d1b8951fa49cb60ab4c202fd6b53b71be166cf1df171150a4a8413907c0",
+    "swarm/X41/runs/guard_plane_factors_g_8.json.gz": "814e3e791df1e4c2ab7382b36e017f30480f5e590bfe8fd6698be47b4e88be1d",
+    "swarm/X41/runs/guard_off_support_g_8.json.gz": "2a47c9b3aef00f8af557531bc7e585e32f9cfbae8d8b292a560a3ee74ae35791",
+    "swarm/X41/runs/guard_refine_plane_g_8.json.gz": "0fcb0ab2c5a3879a753b154595393589e4c0c8bc38b8a4f10be4122439c72bc2",
+    "swarm/X41/runs/guard_refine_norm_g_8.json.gz": "fe76db55f13959c0ccbe6cd0556ee643c5dd46d0382dbec012798d2b938a5bde",
+    "swarm/X41/runs/check_guard_curve_factor.json": "b826f3f557749724ea853bfd6b7a99356bb18a5dfa226b9238c1f3ef20bf746f"
+  },
+  "artifacts": [
+    {
+      "name": "check_guard_off_norms_g_8.arithinput000.sing",
+      "bytes": 1698555,
+      "sha256": "3d438890bda3a0d639e2d8c7652c5a0ab32b8162e3563c798e9b5bddab809c03",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_guard_off_norms_g_8.arithinput000.sing",
+          "sha256": "3d438890bda3a0d639e2d8c7652c5a0ab32b8162e3563c798e9b5bddab809c03"
+        }
+      ]
+    },
+    {
+      "name": "check_guard_off_norms_g_8.arithinput001.sing",
+      "bytes": 1697688,
+      "sha256": "ee3a7b6e9a0d157a5b9cc97841aac528b2ad82827afe879934baa10156522e47",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_guard_off_norms_g_8.arithinput001.sing",
+          "sha256": "ee3a7b6e9a0d157a5b9cc97841aac528b2ad82827afe879934baa10156522e47"
+        }
+      ]
+    },
+    {
+      "name": "check_guard_off_norms_g_8.arithinput002.sing",
+      "bytes": 1686800,
+      "sha256": "9aab5cbdc7e3bfbbb907e4a577fbeb3fff48dbff92f4e41b9c64e30c999ee7a1",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_guard_off_norms_g_8.arithinput002.sing",
+          "sha256": "9aab5cbdc7e3bfbbb907e4a577fbeb3fff48dbff92f4e41b9c64e30c999ee7a1"
+        }
+      ]
+    },
+    {
+      "name": "check_guard_off_norms_g_8.arithinput003.sing",
+      "bytes": 1695268,
+      "sha256": "ab2cf4ed6cfc42c556de27a3e1d7a2158592245ebcf1169f539747b81ecfd588",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_guard_off_norms_g_8.arithinput003.sing",
+          "sha256": "ab2cf4ed6cfc42c556de27a3e1d7a2158592245ebcf1169f539747b81ecfd588"
+        }
+      ]
+    },
+    {
+      "name": "check_guard_off_norms_g_8.arithinput004.sing",
+      "bytes": 1696252,
+      "sha256": "fd8e7b30653a03dbfe1535898be323f23d472ae4a273fddc9646196568e8b9d7",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_guard_off_norms_g_8.arithinput004.sing",
+          "sha256": "fd8e7b30653a03dbfe1535898be323f23d472ae4a273fddc9646196568e8b9d7"
+        }
+      ]
+    },
+    {
+      "name": "check_guard_off_norms_g_8.arithinput005.sing",
+      "bytes": 1696840,
+      "sha256": "b0a2975d9d59f12178a6262ca5211f3886ed0980b74d2ce7c8e2cb386d3dbfbe",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_guard_off_norms_g_8.arithinput005.sing",
+          "sha256": "b0a2975d9d59f12178a6262ca5211f3886ed0980b74d2ce7c8e2cb386d3dbfbe"
+        }
+      ]
+    },
+    {
+      "name": "check_guard_off_norms_g_8.arithinput006.sing",
+      "bytes": 435703,
+      "sha256": "3f0cb42d792b29827ff5f9b938b0ceb19cbf47f1877a170356d1b86cd3f2da62",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_guard_off_norms_g_8.arithinput006.sing",
+          "sha256": "3f0cb42d792b29827ff5f9b938b0ceb19cbf47f1877a170356d1b86cd3f2da62"
+        }
+      ]
+    },
+    {
+      "name": "check_guard_off_norms_g_8.sing",
+      "bytes": 6941,
+      "sha256": "5cfa722bfecd60f8f3dd3aacf29b746cfd467eb0f8bf55373188074b3cbc421c",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_guard_off_norms_g_8.sing",
+          "sha256": "5cfa722bfecd60f8f3dd3aacf29b746cfd467eb0f8bf55373188074b3cbc421c"
+        }
+      ]
+    },
+    {
+      "name": "check_guard_off_norms_g_8.solver.txt",
+      "bytes": 281,
+      "sha256": "f5e8caf4fddd43be44696676026a2612966f947c7aae68dffd5dbadcc0b9b707",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_guard_off_norms_g_8.solver.txt",
+          "sha256": "f5e8caf4fddd43be44696676026a2612966f947c7aae68dffd5dbadcc0b9b707"
+        }
+      ]
+    }
+  ],
+  "scope": "Exact independent source-resultants, factor products, exhaustive off-support branches, all old/new large norms and their rational gcd intersections. Combined with the separately checked finite trees proves the off-support rank-drop exclusion."
+}

@@ -1,0 +1,4 @@
+BEGIN NX base_bits 6287
+PROGRESS NX 805 accepted 1 independent_matches 1 margin 10043 seconds 4.41
+PROGRESS NX 800 accepted 6 independent_matches 6 margin 9743 seconds 5.13
+PROGRESS NX 700 accepted 106 independent_matches 106 margin 7848 seconds 21.05

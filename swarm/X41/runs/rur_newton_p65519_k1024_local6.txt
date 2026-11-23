@@ -7,3 +7,5 @@ LIFT {'precision': 64, 'modulus_bits': 1024, 'source_remainders_zero': True, 'ne
 LIFT {'precision': 128, 'modulus_bits': 2048, 'source_remainders_zero': True, 'newton_linear_solve_checked': True, 'new_determinant_inverse_checked': True, 'seconds': 159.4772222669999, 'rss_kb': 165276}
 LIFT {'precision': 256, 'modulus_bits': 4096, 'source_remainders_zero': True, 'newton_linear_solve_checked': True, 'new_determinant_inverse_checked': True, 'seconds': 386.15846884899656, 'rss_kb': 290500}
 LIFT {'precision': 512, 'modulus_bits': 8192, 'source_remainders_zero': True, 'newton_linear_solve_checked': True, 'new_determinant_inverse_checked': True, 'seconds': 964.2311078920029, 'rss_kb': 502528}
+LIFT {'precision': 1024, 'modulus_bits': 16384, 'source_remainders_zero': True, 'newton_linear_solve_checked': True, 'new_determinant_inverse_checked': True, 'seconds': 2136.8570863060013, 'rss_kb': 947188}
+COMPLETE precision 1024 seconds 2144.956 rss_kb 947188

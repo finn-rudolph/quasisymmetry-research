@@ -1,0 +1,22 @@
+INTERPOLATE 0 0 of 133 seconds 0.12 rss_kb 91328
+INTERPOLATE 0 16 of 133 seconds 0.39 rss_kb 91328
+INTERPOLATE 0 32 of 133 seconds 0.67 rss_kb 91328
+INTERPOLATE 0 48 of 133 seconds 0.94 rss_kb 91328
+INTERPOLATE 0 64 of 133 seconds 1.22 rss_kb 91488
+INTERPOLATE 0 80 of 133 seconds 1.5 rss_kb 91488
+INTERPOLATE 0 96 of 133 seconds 1.77 rss_kb 91488
+INTERPOLATE 0 112 of 133 seconds 2.07 rss_kb 91488
+INTERPOLATE 0 128 of 133 seconds 2.35 rss_kb 91648
+DETERMINANT 0 degrees [124, 44] content [{'factor': 'x + 65519', 'exponent': 1}, {'factor': 'x', 'exponent': 24}] primitive_degrees [99, 44]
+INTERPOLATE 1 0 of 153 seconds 2.66 rss_kb 93688
+INTERPOLATE 1 16 of 153 seconds 2.95 rss_kb 93688
+INTERPOLATE 1 32 of 153 seconds 3.25 rss_kb 93688
+INTERPOLATE 1 48 of 153 seconds 3.54 rss_kb 93688
+INTERPOLATE 1 64 of 153 seconds 3.84 rss_kb 93688
+INTERPOLATE 1 80 of 153 seconds 4.13 rss_kb 93688
+INTERPOLATE 1 96 of 153 seconds 4.42 rss_kb 93688
+INTERPOLATE 1 112 of 153 seconds 4.72 rss_kb 93688
+INTERPOLATE 1 128 of 153 seconds 5.02 rss_kb 93688
+INTERPOLATE 1 144 of 153 seconds 5.32 rss_kb 93688
+DETERMINANT 1 degrees [143, 51] content [{'factor': 'x + 65519', 'exponent': 1}, {'factor': 'x', 'exponent': 24}] primitive_degrees [118, 51]
+DONE seconds 5.697 rss_kb 94488

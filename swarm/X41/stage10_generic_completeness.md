@@ -1,10 +1,10 @@
-Last updated 2026-11-22 22:28 by X41 (Codex), structural assistant
+Last updated 2026-11-22 22:34 by X41 (Codex), structural assistant
 
 # Generic completeness of the constructed stage-10 normalized resonance family
 
 Evidence: exact rational identities, whole finite-algebra arithmetic over F_65521, and the complete finite/properness proof below. Independent source/arithmetic replay is requested; this is not yet referee-graded. No inference is made from an arbitrary modular unit ideal or a sample of background roots.
 
-Let K=Q(r,z), with r=g/h, z=h^-2, A=a2/h^3 and B=a3/h^5. On the generic parameter field, every FULL original normalized stage-10 solution has the three candidate low-normal formulas. Equivalently, its three invertible low-normal offsets U,V,W vanish. Thus the geometric support of the generic normalized stage-10 incidence is exactly the constructed nine-point family, together with its separately known free top-background coordinate. This statement does not classify exceptional parameter specializations or, by itself, assert equality of possibly nonreduced scheme structures.
+Let K=Q(r,z), with r=g/h, z=h^-2, A=a2/h^3 and B=a3/h^5. On the generic parameter field, every FULL original normalized stage-10 solution has the three candidate low-normal formulas. Equivalently, its three invertible low-normal offsets U,V,W vanish. The generic normalized stage-10 scheme is exactly the constructed reduced degree-nine family, together with its separately known free top-background coordinate. Sections 1–4 establish point completeness; Section 5 upgrades it to scheme equality. This statement does not classify exceptional parameter specializations.
 
 ## 1. Exact original source and exhaustive background cases
 
@@ -73,4 +73,18 @@ The complete finite-fibre arithmetic is in `stage10_jbranch_fibre.json.gz` and `
 
 The four cases exhaust every nonzero-offset generic point and all are excluded. Thus U=V=W=0 at every geometric generic solution. Substitution of these low formulas gives the exact constructed F,G equations already established elsewhere in this lane; their generic fibre has nine geometric points. The invertible weighted change and finite extension adjoining h from h^2=1/z transfer the conclusion to Q(h,g).
 
-This establishes generic POINT completeness with a complete finite/properness mechanism. It does not say that the same four models remain finite at every parameter specialization. Their new leading coefficients and other local units may vanish elsewhere. The full exceptional-parameter classification, and a separate scheme-reducedness or ideal-membership certificate if desired, remain distinct tasks.
+This establishes generic POINT completeness with a complete finite/properness mechanism. It does not say that the same four models remain finite at every parameter specialization. Their new leading coefficients and other local units may vanish elsewhere. The full exceptional-parameter classification remains a distinct task. Section 5 supplies the additional scheme argument.
+
+## 5. Equality of the generic schemes, including multiplicities
+
+Let I be the ideal of all17 original reduced stage10 equations in K[U,V,W,A,B], and let R=K[U,V,W,A,B]/I. Every geometric maximal point of R has zero offsets by Sections 1–4, and its background belongs to the constructed degree-nine family. We now show that T*E is nonzero at EVERY such candidate point, generically.
+
+The constant parts of original rows4 and14 generate the already identified candidate F/G algebra, up to parameter units. `stage10_candidate_rank.py` also computes their generic resultant directly: it has A-degree9, with parameter-only leading coefficient that is a unit in O. Row4 is quadratic in B, again with parameter-only leading coefficient a unit in O. Their quotient is consequently finite over O, without any graph-coordinate assumption. All five nonzero original constant rows are retained.
+
+The complete closed fibre has a squarefree degree-nine A polynomial and a linear B graph. In this entire finite algebra, both T and E have explicitly verified inverses. The multiplication cokernel of T*E in the finite O-algebra therefore has zero residue, so Nakayama makes it zero. Thus T*E is a unit in the candidate generic algebra. The retained finite-algebra witnesses are in `runs/stage10_candidate_rank.json.gz`; the computation takes less than one second. The source rows, both integral leading coefficients, the resultant, the B graph, and all unit/Euclidean witnesses are recorded.
+
+It follows that T*E belongs to no maximal ideal of R. Indeed a maximal ideal over the finitely generated K-algebra has a geometric point after a finite algebraic extension, and point completeness places it among the candidate points just checked. Hence T*E is a unit of R. The exact three selected linear consequences are equations M_0 e=0 in R, with determinant a parameter unit times T*E. Multiplying by the adjugate proves U=V=W=0 AS ELEMENTS OF R, not only in its reduced quotient.
+
+Therefore I=(U,V,W,F,G), with the previously recorded parameter-unit normalization of F and G. The candidate algebra is generically reduced: its finite integral model has a squarefree degree-nine closed-fibre polynomial and linear B graph, so its generic rank-nine algebra is etale (equivalently the discriminant is not identically zero). Thus full generic Sigma10, after quotienting the known free top-background factor, is a reduced degree-nine scheme. The field extension from Q(r,z) to Q(h,g), with r=g/h and z=h^-2, preserves this equality.
+
+The complete source replay `stage10_source_link.py` checks every polynomial row operation producing the six linear consequences, the single determinant factorization, the original scalar substitutions, both JR/JS identities, and all local parameter-unit divisions. The corresponding manifest is `runs/stage10_source_link.json.gz`. Independent replay of this new generic theorem remains pending.

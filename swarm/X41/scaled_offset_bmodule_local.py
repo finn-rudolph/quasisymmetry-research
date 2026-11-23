@@ -1,4 +1,4 @@
-# Last updated 2026-11-22 22:04 by X41 (Codex), moving-family assistant
+# Last updated 2026-11-22 22:33 by X41 (Codex), moving-family assistant
 """Exact B-module closure on explicitly retained T/A18/H/r-3 complement charts."""
 import argparse,gzip,hashlib,json,resource,subprocess,time
 from pathlib import Path

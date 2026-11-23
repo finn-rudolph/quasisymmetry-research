@@ -1,0 +1,16 @@
+SUB J terms 529 primitive 529 degrees (0, 3, 21, 15) seconds 0.154
+SUB R terms 2687 primitive 2687 degrees (0, 6, 38, 28) seconds 0.506
+SUB S terms 2226 primitive 2226 degrees (0, 5, 36, 26) seconds 0.835
+SUB L terms 652 primitive 652 degrees (0, 3, 23, 16) seconds 0.99
+RESULTANT J L terms 4288 degrees (0, 0, 96, 72) seconds 1.447 rss 45236
+FACTORS [(1, 1, [1, 0]), (320, 1, [25, 19]), (1232, 1, [52, 35]), (3, 18, [1, 1])]
+RESULTANT R S terms 39177 degrees (0, 0, 286, 232) seconds 387.813 rss 425676
+FACTORS [(3, 1, [1, 1]), (232, 1, [21, 16]), (4775, 1, [101, 76]), (320, 4, [25, 19]), (3, 63, [1, 1])]
+Traceback (most recent call last):
+  File "/home/d92/Code/mhd/swarm/X41/stage10_T_parameter.py", line 40, in <module>
+    save();checkrss()
+    ^^^^^^
+  File "/home/d92/Code/mhd/swarm/X41/stage10_T_parameter.py", line 15, in save
+    data=gzip.compress(json.dumps(out,separators=(',',':'),default=int).encode(),mtime=0);assert len(data)<1900000
+                                                                                                 ^^^^^^^^^^^^^^^^^
+AssertionError

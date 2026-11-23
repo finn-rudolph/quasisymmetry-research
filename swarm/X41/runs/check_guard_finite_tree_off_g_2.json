@@ -1,0 +1,129 @@
+{
+  "passed": true,
+  "seconds": 7.9260447599954205,
+  "peak_RSS_KB": 73924,
+  "limit_reason": null,
+  "fatal_log_messages": [],
+  "updated": "2026-11-22 22:37 by X41 (Codex)",
+  "line": "g_2",
+  "side": "off",
+  "finite_leaves": [
+    "EMPTY rank-drop base",
+    "EMPTY A",
+    "EMPTY rank-drop base",
+    "EMPTY A"
+  ],
+  "full_coefficient_integrality_checks": 212254,
+  "used_unit_witnesses": 94,
+  "used_euclidean_traces": 36,
+  "nodes": 10,
+  "sources": {
+    "swarm/X41/runs/guard_off_finite_g_2_p65521.json.gz": "01c4058e90fb17f13dc662a8dbdc3b5414d2c71ceecd3051a09fdb6aeeae264f",
+    "swarm/X41/runs/guard_rank_elim_g_2.json.gz": "13e2ad87695f16ea2a30a5d2e907b1f51e09912116072836e813926f917c3be7",
+    "swarm/X41/runs/guard_module_g_2_d3_rank_subset.json.gz": "8fd7512eb296bc3dd9fc0cb29cb9a67892ac6aa5187412a91b772ae3fd31231b",
+    "swarm/X41/runs/guard_offsets_g_2.json.gz": "cc5e12682c657aedfa6864f0473542ae11bd5467f2a41678302f5c7703fb9865",
+    "swarm/X41/runs/guard_refine_norm_g_2.json.gz": "0f45556ac27b4a7ecbf90fe412df9617c5ec7d954ac6041482ea2fbfbafc902c",
+    "swarm/X41/runs/guard_plane_factors_g_2.json.gz": "b1583af7588a23fba43acee7d474b2b2b9c632c41810e8d06133a556a254e4b5",
+    "swarm/X41/runs/guard_refine_plane_g_2.json.gz": "5168902f1aa989e9bbd5aed3d50c971cbc04b41b0da7f128f25d1c3cec0adffa",
+    "swarm/X41/runs/check_guard_sources_g_2.json": "6d3bd5f769eb791fa9f8294ee1293c752a8a05400eac7dc8db39b4407f006568"
+  },
+  "artifacts": [
+    {
+      "name": "check_guard_finite_tree_off_g_2.arithinput000.sing",
+      "bytes": 1688626,
+      "sha256": "0c59abf2d5e82dddb19097ca9bb3fe55bf8034d8f3118424b3d28317177d013e",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_guard_finite_tree_off_g_2.arithinput000.sing",
+          "sha256": "0c59abf2d5e82dddb19097ca9bb3fe55bf8034d8f3118424b3d28317177d013e"
+        }
+      ]
+    },
+    {
+      "name": "check_guard_finite_tree_off_g_2.arithinput001.sing",
+      "bytes": 1697299,
+      "sha256": "983d776ea22fe423e77f62f9d1357c7a96262190f674b1341da81f017c56c75d",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_guard_finite_tree_off_g_2.arithinput001.sing",
+          "sha256": "983d776ea22fe423e77f62f9d1357c7a96262190f674b1341da81f017c56c75d"
+        }
+      ]
+    },
+    {
+      "name": "check_guard_finite_tree_off_g_2.arithinput002.sing",
+      "bytes": 1686234,
+      "sha256": "3df5ccc954e53fa721b99375bd432502cc539d94c3a57a052931203385464082",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_guard_finite_tree_off_g_2.arithinput002.sing",
+          "sha256": "3df5ccc954e53fa721b99375bd432502cc539d94c3a57a052931203385464082"
+        }
+      ]
+    },
+    {
+      "name": "check_guard_finite_tree_off_g_2.arithinput003.sing",
+      "bytes": 387680,
+      "sha256": "d58c636deccedc8f8922f1e068f5a909847e776209a49b5f691e41e4f898ad20",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_guard_finite_tree_off_g_2.arithinput003.sing",
+          "sha256": "d58c636deccedc8f8922f1e068f5a909847e776209a49b5f691e41e4f898ad20"
+        }
+      ]
+    },
+    {
+      "name": "check_guard_finite_tree_off_g_2.code000.sing",
+      "bytes": 1598905,
+      "sha256": "4bd68d858cfb5bd3772233404ee0a8fe728d684e49179781ad50cf8dd5777e6b",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_guard_finite_tree_off_g_2.code000.sing",
+          "sha256": "4bd68d858cfb5bd3772233404ee0a8fe728d684e49179781ad50cf8dd5777e6b"
+        }
+      ]
+    },
+    {
+      "name": "check_guard_finite_tree_off_g_2.code001.sing",
+      "bytes": 734111,
+      "sha256": "31b68fe3d732d32e6b32da1bb8b86900c8b28f82829c7c2952052b55b3c9b016",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_guard_finite_tree_off_g_2.code001.sing",
+          "sha256": "31b68fe3d732d32e6b32da1bb8b86900c8b28f82829c7c2952052b55b3c9b016"
+        }
+      ]
+    },
+    {
+      "name": "check_guard_finite_tree_off_g_2.sing",
+      "bytes": 204,
+      "sha256": "c7e13f9f07e56c5ad2f90a7998755653fdc2a5593356d2ecf4e3e60e742aa542",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_guard_finite_tree_off_g_2.sing",
+          "sha256": "c7e13f9f07e56c5ad2f90a7998755653fdc2a5593356d2ecf4e3e60e742aa542"
+        }
+      ]
+    },
+    {
+      "name": "check_guard_finite_tree_off_g_2.solver.txt",
+      "bytes": 137,
+      "sha256": "0fa896538f32840fcd15a484247d202053a4695d7c9d5338de5f049db7ac2f90",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_guard_finite_tree_off_g_2.solver.txt",
+          "sha256": "0fa896538f32840fcd15a484247d202053a4695d7c9d5338de5f049db7ac2f90"
+        }
+      ]
+    }
+  ],
+  "scope": "Independent rational cover/split identities and full leading coefficients; exact modular units/source Euclid, actual matrix minors/kernel and all original scalar/infinity sources. All leaves replayed; no generic GB or root selection. Large off-support resultant provenance is a separate gate."
+}

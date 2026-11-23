@@ -1,6 +1,6 @@
 # Last updated 2026-11-22 22:28 by X41 (Codex), structural assistant
 """Exact full source replay for the generic stage10 completeness case split."""
-import gzip,json,time,subprocess,hashlib
+import gzip,json,time,subprocess,hashlib,itertools
 from pathlib import Path
 from fractions import Fraction
 from flint import fmpq_mpoly_ctx,fmpq,Ordering
@@ -33,6 +33,12 @@ for row in mod['linear_consequences']:
 common=parse(minor['common_after_parameter_units'],c,names);T=parse(minor['T_scaled'],c,names);E=parse(minor['common_divided_by_T'],c,names);assert common==T*E
 a,b,cc=[rows[i] for i in [0,1,4]];det=a[0]*(b[1]*cc[2]-b[2]*cc[1])-a[1]*(b[0]*cc[2]-b[2]*cc[0])+a[2]*(b[0]*cc[1]-b[1]*cc[0])
 assert det==c.constant(fmpq(27,5))*r**2*(r+8)**2*T*E
+all_minor_quotients=[]
+for inds in itertools.combinations(range(len(rows)),3):
+    a,b,cc=[rows[i] for i in inds]
+    d0=a[0]*(b[1]*cc[2]-b[2]*cc[1])-a[1]*(b[0]*cc[2]-b[2]*cc[0])+a[2]*(b[0]*cc[1]-b[1]*cc[0])
+    qq,rr=divmod(d0,E);assert not rr
+    all_minor_quotients.append({'rows':list(inds),'quotient_by_E':str(qq)})
 scalar_records=[]
 for filename in ['scaled_offset_scalar.json.gz','scaled_offset_scalar09.json.gz']:
     d=load(filename);direction=[parse(s,c,names) for s in d['direction']];removed=parse(d['cross_removed_parameter_unit'],c,names);unit(removed)
@@ -65,6 +71,7 @@ for filename in ['scaled_offset_scalar.json.gz','scaled_offset_scalar09.json.gz'
     scalar_records.append({'file':filename,'J':str(J),'compatibility_unit':str(uu)})
 out={'updated':subprocess.check_output(['date','+%Y-%m-%d %H:%M'],text=True).strip(),'files':files,
      'initial_rows':len(mod['initial']),'module_operations':len(mod['steps']),'linear_rows':len(rows),
+     'all_minor_quotients_by_E':all_minor_quotients,
      'checked_scalar_links':scalar_records,'extra_p_integral_coefficients':count,
      'status':'PASS: original17 rows -> six linear consequences -> exact single minor TE; original cofactor scalars and JR/JS identities; all relevant row units invertible at good local base'}
 packed=gzip.compress(json.dumps(out,separators=(',',':')).encode(),mtime=0);assert len(packed)<1900000

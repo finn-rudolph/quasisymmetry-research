@@ -1,0 +1,84 @@
+{
+  "passed": true,
+  "seconds": 1.1053290060081054,
+  "peak_RSS_KB": 49540,
+  "limit_reason": null,
+  "fatal_log_messages": [],
+  "updated": "2026-11-22 22:40 by X41 (Codex)",
+  "kind": "local",
+  "original_rows": 20,
+  "row_operations": 38,
+  "B_free_rows": 8,
+  "removed_units": 44,
+  "sources": {
+    "swarm/X41/runs/scaled_offset_bmodule_local.json.gz": "8e4204302709961fc345883fc51b7b7312be2100e94751737033c8c2fccafb1f",
+    "swarm/X41/runs/scaled_offset_module_cubic.json.gz": "e99ad62549751b887499db3349e1c987d254e8b9ac590c0cb0584a35eb071680",
+    "swarm/X41/runs/scaled_offset_T.json.gz": "42f0c225b718847126744832ecee49bf19d64a0b2923cf5874a6e309c11633ac",
+    "swarm/X41/runs/scaled_offset_A18.json.gz": "34eb064ee0f3bb92e0d949ec391ffa55d2a93128f410f5880f761840474856ea",
+    "swarm/X41/runs/scaled_offset_bmodule.json.gz": "66138102339cde7da15f0f17c13e2bac61d6a5db2daf0ef5f7ade69740d4078e",
+    "swarm/X41/runs/check_scaled_offset_module_cubic.json": "d65133ff43cdf921cb53b39a0e169f2087f0717a48620fa4601458dda49032de"
+  },
+  "artifacts": [
+    {
+      "name": "check_bfree_sources_local.arithinput000.sing",
+      "bytes": 1694515,
+      "sha256": "fa4b7e7f72602d179dabecc8c1ed7fb6a747b5ee87534318ddb2f9e867811426",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_bfree_sources_local.arithinput000.sing",
+          "sha256": "fa4b7e7f72602d179dabecc8c1ed7fb6a747b5ee87534318ddb2f9e867811426"
+        }
+      ]
+    },
+    {
+      "name": "check_bfree_sources_local.arithinput001.sing",
+      "bytes": 1693753,
+      "sha256": "a918ba126da692e679a288ee806b125a5f2ffc6a31cdb1ccb152641e39b2f0be",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_bfree_sources_local.arithinput001.sing",
+          "sha256": "a918ba126da692e679a288ee806b125a5f2ffc6a31cdb1ccb152641e39b2f0be"
+        }
+      ]
+    },
+    {
+      "name": "check_bfree_sources_local.arithinput002.sing",
+      "bytes": 865468,
+      "sha256": "bab15887ad10e78779d5da2d3a4204fba5282c8673c7b7fad892ab9d13df0b5a",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_bfree_sources_local.arithinput002.sing",
+          "sha256": "bab15887ad10e78779d5da2d3a4204fba5282c8673c7b7fad892ab9d13df0b5a"
+        }
+      ]
+    },
+    {
+      "name": "check_bfree_sources_local.sing",
+      "bytes": 91766,
+      "sha256": "caf2a7abf34519780abdcea3d73d3a686755dac14361795c5b6c05b02b9340d6",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_bfree_sources_local.sing",
+          "sha256": "caf2a7abf34519780abdcea3d73d3a686755dac14361795c5b6c05b02b9340d6"
+        }
+      ]
+    },
+    {
+      "name": "check_bfree_sources_local.solver.txt",
+      "bytes": 138,
+      "sha256": "c14484974bb67c4abd3786e49dc47ea6e40eb0898dfdb850b0e2928fe5213d35",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_bfree_sources_local.solver.txt",
+          "sha256": "c14484974bb67c4abd3786e49dc47ea6e40eb0898dfdb850b0e2928fe5213d35"
+        }
+      ]
+    }
+  ],
+  "scope": "Independent original source B-coefficient/multiple reconstruction, every polynomial row identity, pivot snapshot, all declared-unit divisions and all final B-free rows. No pivot is inverted without a checked localization unit."
+}

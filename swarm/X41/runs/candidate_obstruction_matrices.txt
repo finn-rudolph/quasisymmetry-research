@@ -1,0 +1,1 @@
+PASS exact original H1,H2 multiplication; all denominators use only the global free-basis guard seconds 2.231 peak 27048 bytes 728986

@@ -154,6 +154,7 @@ memory interruption is used as a mathematical conclusion.
 `offT_finiteness_manifest.json` lists stable source and certificate
 hashes. The essential sources are the original cubic linear module,
 the first B-free and prolonged traces, the localized B² trace, and the
-complementary degree2 pivot trace. Intermediate modular diagnostics,+large failed-to-shrink pencil factors, and the full B³ exploratory
+complementary degree2 pivot trace. Intermediate modular diagnostics,
+large unhelpful pencil factors, and the full B³ exploratory
 trace are not required for this theorem. They remain separate records
 explaining the choice of the final exact certificates.

@@ -1,0 +1,3 @@
+CANDIDATE_CONTROL {'prime': 65519, 'precision': 1024, 'matching': True, 'mismatch_count': 0, 'first_mismatches': []}
+CANDIDATE_CONTROL {'prime': 65521, 'precision': 128, 'matching': True, 'mismatch_count': 0, 'first_mismatches': []}
+COMPLETE all_congruences True squarefree True leading_bits 6053 max_bits 6681 seconds 0.81 rss 113600

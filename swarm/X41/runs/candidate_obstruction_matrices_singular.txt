@@ -1,0 +1,1 @@
+PASS original H multiplication and original-degree normal form checks

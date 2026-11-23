@@ -1,6 +1,14 @@
-Last updated 2026-11-22 22:33 by X41 (Codex)
+Last updated 2026-11-22 22:45 by X41 (Codex)
 
 Status: RESUMED by explicit user/orchestrator instruction. Turn1 report archived as result_turn1.md; the active target is all-parameter Sigma10 and Gamma11.
+
+## 2026-11-22 22:45: uniform free-nine basis and complete parameter-polynomial candidate
+
+- Constructed stage10 now has an EXPLICIT global free basis {1,X,...,X5,Y,XY,X²Y} on g(6h+g)(2h-g)!=0. Weighted relations have leading monomialsY²,X³Y,X6 and leading coefficients4608(6h+g),1179648(2h-g),120795955200g(2h-g)². Exact lifts use onlyg denominators. Genuine stage11H1/H2 multiplication matrices have only original finite-flat guards; candidate_free_basis.md and729KB exactmatrix certificate. Their pencil determinant gives an exact SAME-ROOT parameter criterion, with noE41 graph guard; expansion/point solving follows.
+- p65519 simultaneousRUR liftto1024 completed2145s/947MB, allsource/Newton/Jacobianinverse checks PASS. Structured LLL denominators at512 share a4758bit factor outside2,3,5,7. Unbalanced Euclid recoversALL807 coefficients of a degree806 Q polynomial; its primitiveinteger leading coefficient has6053bits, maximum coefficient6681bits. EVERYcoefficient agrees with p65519^1024 ANDindependentp65521^128. The candidate is exactlysquarefree overQ. This is strong fullyspecified discovery, still awaiting exactQsource identities; notyet a fullpointclassification. rur_candidate_P.json.gz, rur_candidate_P_check.txt.
+- Derivative coordinate lattice reconstructions at1024 give consistent large-denominator factors forNX,NY,NH, with allfittedcoefficients independentlymatchingp65521^128. Structured fullcoordinate reconstruction isactive aslightwork; exactQsource replay isnext ifcomplete. Balancedreconstructionalone had missed NY becauseitsdenominatorfactoralready10860bits; thiswas representationalheight, notnonexistence.
+- A18 finiteprojection audit PASSED (A18_finiteness_audit.md); ALLfouroriginalguard EMPTYproofs passed everyindependent gate (guard_boundary_audit.md). RemainingoffT source traces pass; final8pencils/leadingidentity replay ongoing. gamma11_finite.md assemblesexhaustiveproofandscopes. Noresult.md.
+- Structure occupies mainlocal slot rerunning its completed388s/426MB TbranchR/Sparameterresultant solely tosaveboundedshards afteranoversizedserializationfailure. Root'scoordinatework stayslight. All prior root sessionsclosed. No newclusterOUT.
 
 ## 2026-11-22 22:33: full Gamma11 finiteness proof assembled; new charts await independent replay
 
