@@ -1,4 +1,4 @@
-Last updated 2026-11-22 22:16 by X41 (Codex)
+Last updated 2026-11-22 22:58 by X41 (Codex)
 
 # Current all-parameter case table
 
@@ -7,6 +7,10 @@ projection of the ORIGINAL normalized incidence J11*v=0,v_s0=1. It is not the
 projection of arbitrary homogeneous kernels: at h=0 a homogeneous tail kernel
 exists universally and is irrelevant to this normalization. All statements
 below are over Qbar unless a finite field or the reals are explicitly named.
+
+The FULL normalized Gamma11 is now proved finite for EVERYg!=0 by the
+independently checked exhaustive case cover in `gamma11_finite.md`. Complete
+point location and stage10 specialization remain active work.
 
 Put D=h*g*(g+8h)*(g+16h)*(g-2h)*(g-8h). On h!=0 use
 r=g/h,z=1/h^2,A=a2/h^3,B=a3/h^5. K denotes the explicit691-term polynomial
@@ -19,11 +23,11 @@ from `scaled_offset_necessity.md`, not an additional parameter-only guard.
 | D!=0 and K!=0 | Full incidence equals the constructed four-core family, times freea8 | Three explicit linear-offset identities and parameter-unit reconstruction; `scaled_offset_short_audit.md` |
 | D!=0 and K=0, with zero offsets | Constructed family; its parameter projection is finite | Global g-only forward maps and finite-container proof; `regular_reconstruction.md`, `conditional_container.md` |
 | D!=0, nonzero offsets, T=0 | FULL parameter projection finite; exact locations OPEN | Independent full chart/curve/infinity proof, `T_finiteness_audit.md`; actual44-row point-location cluster request prepared |
-| D!=0, nonzero offsets, A18=0,T!=0 | Exact finite-projection proof, independent audit pending | Four small implicit resultant quotients with attained coprime pencils, `scaled_offset_A18_finiteness.md` |
+| D!=0, nonzero offsets, A18=0,T!=0 | FULL parameter projection finite; exact locations OPEN | Four implicit resultant quotients, independently checked in `A18_finiteness_audit.md` |
 | D!=0, r=3 or7r+z-24=0 | FULL parameter projection finite; exact locations OPEN | FiniteO background algebras, exact closed length3 and T quotient, independently checked in `content_curve_audit.md` |
-| D!=0, K=0, nonzero offsets, outside all preceding cases | OPEN: global projection finiteness and actual points unresolved | Localized B-module closure uses only already handled T,A18 and content-curve factors; no arbitrary background factor is divided |
-| h!=0,g/h=-16,-8,8 | Full parameter projection finite; exact locations OPEN | Entire source/support/function-field/properness chain independently checked; `guard_line_generic_audit.md` |
-| h!=0,g=2h | Full parameter projection finite; exact locations OPEN | Separate original four-offset model and its linear-A support, independently checked; `guard_line_generic_audit.md` |
+| D!=0, K=0, nonzero offsets, outside all preceding cases | FULL parameter projection finite; exact locations OPEN | Original row traces, globaldegree379 and8 complete resultant pencils independently checked in `offT_finiteness_audit.md` |
+| h!=0,g/h=-16,-8,8 | EMPTY | All original-source finite/proper models and finalQ forcing identities checked in `guard_boundary_audit.md` |
+| h!=0,g=2h | EMPTY | Separate original four-offset model, all branch cases and finalQ forcing identity checked in `guard_boundary_audit.md` |
 
 The constructed family itself has finite parameter projection for every g!=0.
 Its exceptional lines h=0, g=2h and g=-6h are empty at stage11 by separate exact
@@ -48,8 +52,8 @@ not bound unresolved full extra components.
 The finite-field coordinate polynomials at65521/65519 are explicit. Simultaneous
 p-adic coordinates at65521 are checked through p^128. Exact rational RUR
 reconstruction and total characteristic-zero degree remain open. The1,612 lower
-bound does not imply that the full Gamma11 has exactly1,612 points, that it is
-finite, or that any point is real. Separate independently checked rational
+bound does not imply that the full Gamma11 has exactly1,612 points, or that
+any of those points is real. Full finiteness has its separate proof. Independently checked rational
 contraction boxes now locate TEN real parameter pairs, FOUR elliptic:
 `real_gamma_points.md`. No identification with the806p-adic sign orbits is
 asserted, so this is not an addition to the1,612 count. A local incidence statement at one background

@@ -1,19 +1,19 @@
-Last updated 2026-11-22 22:39 by X41 (Codex)
+Last updated 2026-11-22 22:58 by X41 (Codex)
 
 # Finiteness of the full normalized stage-11 parameter failure set
 
-Evidence: complete primary proof assembled from the exact certificates below.
-The A18 and remaining-chart components are awaiting independent replay; the
-older components have passed their named independent audits. This file is
-not a final lane report. Point location and the stage10 specialization problem
-remain active work.
+Evidence: complete written proof, with EVERY component independently replayed
+in exact arithmetic and its mathematical argument reviewed. The final gates
+are `A18_finiteness_audit.md` and `offT_finiteness_audit.md`. This is a LEMMA
+with exact certificates, not a final lane report. Point location and the
+stage10 specialization problem remain active work.
 
 Write h=h0, g=g0. Over an algebraically closed field of characteristic zero,
 let Gamma11 be the set of parameter pairs with g!=0 for which there exists a
 symmetric background and a vector v satisfying the ORIGINAL stage11
 linearized equations J11*v=0 and v_s0=1.
 
-**Theorem (primary exact proof; new component audits pending).** Gamma11 is
+**Theorem (independently checked exact proof).** Gamma11 is
 finite. It contains at least1612 distinct algebraic parameter pairs. There
 are at least ten distinct real pairs in Gamma11, including four in the
 elliptic region g*(g-4h)>0. The two lower bounds are not added together.
@@ -29,10 +29,9 @@ infinity is inferred.
 
 The h=0,g!=0 locus is empty by the original-source rank and finite/proper
 proof in `hzero_independent_audit.md`. For h!=0, the four original parameter
-guard lines g/h=-16,-8,2,8 have finite projection by
-`guard_line_generic_audit.md`. Their stronger emptiness proofs in
-`guard_boundary_empty.md` are not needed for this theorem and have their
-own final audit gates.
+guard lines g/h=-16,-8,2,8 are empty by `guard_boundary_empty.md`, independently
+checked in `guard_boundary_audit.md`. Their earlier independently checked
+finite-projection statements would already suffice for this theorem.
 
 On the complementary original chart set
 
@@ -63,9 +62,9 @@ proofs, and H=7r+z-24.
 | Case | Finite parameter projection proof | Independent audit status |
 | --- | --- | --- |
 | T=0 | `scaled_offset_T_finiteness.md` | `T_finiteness_audit.md` passed |
-| T!=0,A18=0 | `scaled_offset_A18_finiteness.md` | Pending |
+| T!=0,A18=0 | `scaled_offset_A18_finiteness.md` | `A18_finiteness_audit.md` passed |
 | H=0 or r=3 | `content_curve_finiteness.md` | `content_curve_audit.md` passed |
-| T*A18*H*(r-3)!=0 | `offT_finiteness.md` | Pending |
+| T*A18*H*(r-3)!=0 | `offT_finiteness.md` | `offT_finiteness_audit.md` passed |
 
 The T proof retains the q=0, leading-coefficient, kernel-chart and rank-one
 cases; the A18 proof retains the vanishing A-leading coefficient; the

@@ -1,4 +1,4 @@
-Last updated 2026-11-22 22:43 by X41 (Codex), moving-family assistant
+Last updated 2026-11-22 22:57 by X41 (Codex), moving-family assistant
 
 # A precise completeness gate for the constructed finite locus
 
@@ -122,3 +122,43 @@ with `.txt`. These are finite-field diagnostics only. In particular this
 does not establish the characteristic-zero content or true r degrees.
 The resulting z-resultant would use a95x95 Sylvester matrix; no such run was
 launched. The rank9 norm-pencil construction is the preferred next route.
+
+## 5. Exact weighted norm matrices and a modular size diagnostic
+
+The structural source is now `candidate_free_basis.md`, with the exact
+matrices in `runs/candidate_obstruction_matrices.singcert`. The termwise
+conversion in `constructed_scaled_matrices.py` uses basis weights
+(0,3,6,9,12,15,5,8,11) and obstruction weight16. Every numerator term was
+inverse-weighted exactly, every denominator was checked homogeneous, and all
+162 rational matrix entries were checked at two independent parameter pairs.
+All rational coefficient denominators have prime factors only2,3,5.
+
+`runs/constructed_scaled_matrices.json.gz` stores the rational weighted
+entries and the exact row multipliers clearing their denominators. The latter
+contain only(r+6),(r-2). The resulting integer matrices are then simplified
+by `constructed_matrix_content.py`, which checks all162 identities
+
+    K_e[i,j] = row_factor[i]*column_factor[j]*K_reduced_e[i,j].
+
+Only r,r+6,r-2 factors are divided. Their total determinant factor is exactly
+
+    r^11*(r+6)^6*(r-2)^21.
+
+The preferred polynomial source is `runs/constructed_matrix_content.json.gz`:
+two9x9 integer matrices,9,899 terms each, maximum entry bidegree(37,12).
+Hungarian assignment bounds for their determinant pencil are(183,56).
+These conversion/content identities are exact, pending independent replay.
+
+`constructed_norm_probe.py` reconstructs all ten determinant-pencil
+coefficients over F_65521 under those global assignment bounds, with ten
+lambda evaluations and184 r evaluations, plus three entire extra pencil
+checks. All coefficients have bidegree(182,56). Their common r-content is
+
+    r^11*(r+6)^16*(r-2)^27,
+
+and after this MODULAR division their complete bivariate gcd is1. The quotient
+coefficients have bidegree(128,56). This second content division is not yet
+an exact characteristic-zero identity and is not used for a Q conclusion.
+The diagnostic took5.25seconds and113MB RSS, retained in
+`runs/constructed_norm_probe_p65521.json.gz` and the matching log. No large
+resultant or Groebner calculation was run.

@@ -10,3 +10,21 @@ DENOMINATOR_POWER 7 degree 5635 height 90431 rss_kb 496692
 DENOMINATOR_POWER 8 degree 6440 height 103351 rss_kb 580668
 DENOMINATOR_POWER 9 degree 7245 height 116270 rss_kb 685916
 DENOMINATOR_POWER 10 degree 8050 height 129189 rss_kb 815144
+DENOMINATOR_POWER 11 degree 8855 height 142109 rss_kb 1761580
+DENOMINATOR_POWER 12 degree 9660 height 155028 rss_kb 1945672
+DENOMINATOR_POWER 13 degree 10465 height 167947 rss_kb 2165848
+DENOMINATOR_POWER 14 degree 11270 height 180867 rss_kb 2425560
+DENOMINATOR_POWER 15 degree 12075 height 193786 rss_kb 2715848
+DENOMINATOR_POWER 16 degree 12880 height 206705 rss_kb 3051312
+SOURCE_BEGIN 0 terms 102
+HORNER H_exponent 11 degree 5 rss_kb 3051312
+HORNER H_exponent 10 degree 810 rss_kb 3051312
+HORNER H_exponent 9 degree 1615 rss_kb 3051312
+HORNER H_exponent 8 degree 2420 rss_kb 3051312
+HORNER H_exponent 7 degree 3225 rss_kb 3051312
+HORNER H_exponent 6 degree 4030 rss_kb 3051312
+HORNER H_exponent 5 degree 4835 rss_kb 3051312
+HORNER H_exponent 4 degree 5640 rss_kb 3051312
+HORNER H_exponent 3 degree 6445 rss_kb 3051312
+HORNER H_exponent 2 degree 7250 rss_kb 3051312
+HORNER H_exponent 1 degree 8055 rss_kb 3051312

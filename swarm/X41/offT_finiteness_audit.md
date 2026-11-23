@@ -1,11 +1,11 @@
-Last updated 2026-11-22 22:51 by X41 (Codex), independent assistant
+Last updated 2026-11-22 22:56 by X41 (Codex), independent assistant
 
 # Independent audit of finiteness on the remaining nonzero-offset chart
 
-Status: all original row/minor/unit identities, the corrected global degree
-bound, and all four r=5 resultant pencils are independently checked. The last
-z=1 pencil replay is running. The proof argument below is reviewed; final
-independent arithmetic completion is recorded after that check finishes.
+Status: COMPLETE independent exact/proof audit. All original row/minor/unit
+identities, the corrected global degree bound, and all eight entire resultant
+pencils passed. The remaining nonzero-offset chart has finite parameter
+projection under its stated guards. Formal referee grading remains separate.
 
 The chart is the original weighted parameter guard together with
 T*A18*(7r+z-24)*(r-3)!=0 and a nonzero low-normal offset vector. This is
@@ -57,8 +57,10 @@ after deleting zero leading coefficients.
 
 At r=5, the four exact degrees are379,436,497,490 and their common gcd is
 a nonzero constant. The replay passed in67.80s/33MB. Its source/matrix/report
-chain is `runs/check_offT_pencils_r5.json`. The z=1 replay uses the same
-method and is still running at this update.
+chain is `runs/check_offT_pencils_r5.json`. At z=1, the degrees are
+601,697,780,814 and the independently computed monic common gcd is
+r^6*(r-2)^2. That replay passed in207.65s/41MB; its report is
+`runs/check_offT_pencils_z1.json`. Both checks rejected an injected alteration.
 
 ## Global finite-projection argument
 
@@ -70,8 +72,8 @@ It would therefore give a nonconstant common divisor of the four checked
 pencils, a contradiction. A factor specializing identically to zero would
 also contradict the nonzero first pencil.
 
-Any remaining common factor is a polynomial in r alone. The claimed z=1
-gcd, once independently replayed, restricts these factors to r=0 orr=2,
+Any remaining common factor is a polynomial in r alone. The checked z=1
+gcd restricts these factors to r=0 orr=2,
 both excluded by the original guard. The common plane zero set outside
 these two lines then has dimension zero and is finite. This reasoning does
 not infer global divisors from observed slice factors and does not identify
