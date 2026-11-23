@@ -1,0 +1,2 @@
+MINOR 0 Bdegree 3 LCterms 1 normdegree 36 modular norm gcd 0
+FINITE COVER AND INFINITY PASSED; rank upper bound 1692 seconds 0.08 bytes 1699

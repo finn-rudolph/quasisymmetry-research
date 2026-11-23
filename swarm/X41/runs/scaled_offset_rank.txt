@@ -1,0 +1,2 @@
+CHECKED nonzero_minors 14 K_terms 691 K_degrees (7, 3, 15, 9) old_K_weight 22 minor_over_K_background_degrees [[0, 0], [0, 0], [1, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [1, 0], [1, 0], [1, 0], [1, 0]]
+DONE bytes 198363 seconds 0.465 rss 38940

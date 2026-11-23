@@ -1,24 +1,35 @@
-# Last updated 2026-11-22 20:16 by X41 (Codex), structural assistant
+# Last updated 2026-11-22 20:19 by X41 (Codex), structural assistant
 """Exact finite-algebra triangularization of full h=0 offset exceptions; no GB."""
 import argparse,gzip,json,time,subprocess,resource,hashlib
 from pathlib import Path
-from flint import fmpq_poly,fmpq_mpoly_ctx,Ordering
+from flint import fmpq_poly,nmod_poly,fmpq_mpoly_ctx,Ordering
+from fractions import Fraction
 from affine_reduce import parse
 H=Path(__file__).resolve().parent
 ap=argparse.ArgumentParser();ap.add_argument('--branch',type=int,choices=[22,47],required=True)
 ap.add_argument('--monic',action='store_true',help='Normalize each Euclidean remainder to control rational height')
+ap.add_argument('--prime',type=int,default=0,help='Diagnostic modular replay only; not a characteristic-zero conclusion')
 args=ap.parse_args()
 d=json.loads(gzip.decompress((H/'runs/hzero_rank_container.json.gz').read_bytes()))
 e=json.loads(gzip.decompress((H/'runs/hzero_rank_elim.json.gz').read_bytes()))
 r=json.loads(gzip.decompress((H/'runs/hzero_rank_refine.json.gz').read_bytes()))
 l=json.loads(gzip.decompress((H/'runs/hzero_rank_locus.json.gz').read_bytes()))
 names=d['names'];ctx=fmpq_mpoly_ctx.get(names,ordering=Ordering.lex);start=time.time()
-zero=fmpq_poly([]);one=fmpq_poly([1]);z=fmpq_poly([0,1]);inv_cache={};inverses=[];traces=[]
+denominator_count=0
+def scalar(q):
+    global denominator_count
+    if not args.prime:return q
+    a=Fraction(str(q));assert a.denominator%args.prime,'Nonunit input denominator'
+    denominator_count+=1
+    return a.numerator%args.prime*pow(a.denominator%args.prime,-1,args.prime)%args.prime
+def poly(values):
+    return nmod_poly([scalar(q) for q in values],args.prime) if args.prime else fmpq_poly(values)
+zero=poly([]);one=poly([1]);z=poly([0,1]);inv_cache={};inverses=[];traces=[]
 def univ(f):
     assert f.degrees()[1:]==(0,0)
     out=[0]*(f.degrees()[0]+1)
     for mon,co in f.to_dict().items():out[mon[0]]=co
-    return fmpq_poly(out)
+    return poly(out)
 W=univ(parse(r['branches'][0 if args.branch==22 else 2]['gcd'],ctx,names));assert W.degree()==args.branch
 def red(a):return a%W
 def serial(a):return [str(t) for t in a.coeffs()]
@@ -78,7 +89,7 @@ def coeff_A(f):
     for k in range(max(dd,default=-1)+1):
         cs=dd.get(k,{});arr=[0]*(max(cs,default=-1)+1)
         for j,v in cs.items():arr[j]=v
-        out.append(red(fmpq_poly(arr)))
+        out.append(red(poly(arr)))
     return trim(out)
 def powers(a,n):
     out=[one]
@@ -86,18 +97,19 @@ def powers(a,n):
     return out
 def eval_A(f,a0):
     aa=powers(a0,max(f.degrees()[1],0));dd={}
-    for m,co in f.to_dict().items():dd[m[2]]=dd.get(m[2],zero)+co*red(z**m[0]*aa[m[1]])
+    for m,co in f.to_dict().items():dd[m[2]]=dd.get(m[2],zero)+scalar(co)*red(z**m[0]*aa[m[1]])
     return trim([red(dd.get(k,zero)) for k in range(max(dd,default=-1)+1)])
 def eval_poly(pp,b0):
     out=zero
     for p in reversed(pp):out=red(out*b0+p)
     return out
 record={'updated':subprocess.check_output(['date','+%Y-%m-%d %H:%M'],text=True).strip(),
-        'branch':args.branch,'W_coefficients_low_first':serial(W),'guard':'g!=0, z=g^-2; all inverses carry Bezout certificates',
-        'scope':'Exact finite-algebra Euclidean replay; no irreducibility assumption on W.'}
-tag='hzero_rank_fibre'+str(args.branch)+('_monic' if args.monic else '')
+        'branch':args.branch,'prime':args.prime,'W_coefficients_low_first':serial(W),'guard':'g!=0, z=g^-2; all inverses carry Bezout certificates',
+        'scope':('MODULAR DIAGNOSTIC ONLY; no characteristic-zero conclusion.' if args.prime else 'Exact finite-algebra Euclidean replay; no irreducibility assumption on W.')}
+tag='hzero_rank_fibre'+str(args.branch)+('_monic' if args.monic else '')+('_p'+str(args.prime) if args.prime else '')
 def save(status):
-    record.update({'status':status,'coefficient_inverses':inverses,'euclidean_traces':traces})
+    record.update({'status':('MODULAR ONLY: ' if args.prime else '')+status,'coefficient_inverses':inverses,
+                   'euclidean_traces':traces,'checked_input_denominators':denominator_count})
     raw=(json.dumps(record,separators=(',',':'),default=int)+'\n').encode();payload=gzip.compress(raw,mtime=0)
     if len(payload)>=1900000:
         parts=[]
@@ -144,7 +156,7 @@ try:
         for m,co in f.to_dict().items():
             diff=weight-m[0]-2*m[1]-2*m[2]-3*m[3]-5*m[4];assert diff>=0 and diff%2==0
             val=red(z**(diff//2)*aa[m[3]]);val=red(val*bb[m[4]]);val=red(val*uu[m[1]]);val=red(val*vv[m[2]])
-            dd[m[1]+m[2]]=dd.get(m[1]+m[2],zero)+co*val
+            dd[m[1]+m[2]]=dd.get(m[1]+m[2],zero)+scalar(co)*val
         p=trim([red(dd.get(k,zero)) for k in range(max(dd,default=-1)+1)])
         original.append({'index':rr['index'],'weight':weight,'coefficients':pserial(p)})
         monitor('ORIGINAL ROW '+str(rr['index'])+' delta degree '+str(len(p)-1))

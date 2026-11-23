@@ -1,0 +1,11 @@
+LINEAR row_2 terms [39, 24, 17] remaining_common 1
+LINEAR row_0_row_3 terms [94, 64, 48] remaining_common 1
+LINEAR row_0_row_8 terms [116, 80, 61] remaining_common 1
+LINEAR row_0_row_13 terms [50, 31, 22] remaining_common r - 1
+LINEAR row_0_row_35 terms [50, 31, 22] remaining_common r - 9/7
+LINEAR row_3_row_13 terms [94, 64, 48] remaining_common 1
+LINEAR row_3_row_35 terms [116, 80, 61] remaining_common 1
+LINEAR row_8_row_13 terms [116, 80, 61] remaining_common 1
+LINEAR row_8_row_35 terms [138, 96, 74] remaining_common 1
+LINEAR row_13_row_35 terms [61, 38, 27] remaining_common r^2 - 23/5*r + 16/5
+DONE rows 10 nonzero_minors 0 bytes 8155 seconds 0.317 rss 41440

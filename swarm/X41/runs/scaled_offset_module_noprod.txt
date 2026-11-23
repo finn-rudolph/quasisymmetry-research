@@ -1,0 +1,29 @@
+LINEAR row_2 terms [39, 24, 17]
+PIVOT row_0 column 2 terms [39, 25, 17, 0, 0, 0, 74, 41, 31]
+STEP row_1 terms 1719 unit_terms 1 seconds 0.235
+STEP row_3 terms 206 unit_terms 1 seconds 0.236
+STEP row_8 terms 257 unit_terms 1 seconds 0.237
+STEP row_9 terms 380 unit_terms 1 seconds 0.238
+STEP row_11 terms 1979 unit_terms 1 seconds 0.248
+STEP row_13 terms 103 unit_terms 1 seconds 0.249
+STEP row_16 terms 1719 unit_terms 1 seconds 0.256
+STEP row_23 terms 380 unit_terms 1 seconds 0.258
+STEP row_35 terms 103 unit_terms 1 seconds 0.259
+STEP row_38 terms 454 unit_terms 1 seconds 0.26
+LINEAR row_3 terms [94, 64, 48]
+LINEAR row_8 terms [116, 80, 61]
+LINEAR row_13 terms [50, 31, 22]
+LINEAR row_35 terms [50, 31, 22]
+PIVOT row_9 column 4 terms [0, 39, 0, 25, 17, 0, 136, 92, 71]
+STEP row_1 terms 1764 unit_terms 1 seconds 0.268
+STEP row_11 terms 2012 unit_terms 1 seconds 0.277
+STEP row_16 terms 1764 unit_terms 1 seconds 0.283
+STEP row_23 terms 248 unit_terms 2 seconds 0.285
+STEP row_38 terms 161 unit_terms 2 seconds 0.286
+LINEAR row_23 terms [114, 76, 58]
+LINEAR row_38 terms [76, 51, 34]
+PIVOT row_1 column 5 terms [239, 188, 0, 133, 0, 69, 477, 358, 300]
+STEP row_11 terms 0 unit_terms 1 seconds 0.289
+STEP row_16 terms 640 unit_terms 2 seconds 0.294
+LINEAR row_16 terms [270, 205, 165]
+DONE complete linears 8 pivots 3 bytes 139255 seconds 0.533 rss_kb 43056

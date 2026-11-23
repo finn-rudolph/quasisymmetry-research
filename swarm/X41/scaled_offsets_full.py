@@ -1,9 +1,9 @@
-# Last updated 2026-11-22 20:16 by X41 (Codex), moving-family assistant
+# Last updated 2026-11-22 20:22 by X41 (Codex), moving-family assistant
 """Invertible weighted low-normal shift, retaining every C=0 background.
 
 Only rational and r,z powers are removed as row units. No solver is run.
 """
-import gzip, hashlib, json, resource, subprocess, time
+import argparse, gzip, hashlib, json, resource, subprocess, time
 from pathlib import Path
 from flint import fmpq_mpoly_ctx, Ordering
 from affine_reduce import parse
@@ -11,7 +11,9 @@ from affine_reduce import parse
 HERE=Path(__file__).resolve().parent
 
 def main():
-    start=time.time();source=HERE/'runs/scaled_affine11.json.gz'
+    ap=argparse.ArgumentParser();ap.add_argument('--L',type=int,choices=[10,11],default=11)
+    ap.add_argument('--tag',default='scaled_offsets_full');args=ap.parse_args();assert args.tag.replace('_','').isalnum()
+    start=time.time();source=HERE/'runs'/f'scaled_affine{args.L}.json.gz'
     d=json.loads(gzip.decompress(source.read_bytes()))
     names=['U','V','W','A','B','r','z'];c=fmpq_mpoly_ctx.get(names,ordering=Ordering.lex)
     U,V,W,A,B,r,z=c.gens();zero=c.constant(0)
@@ -23,11 +25,12 @@ def main():
     records=[]
     for index,row in enumerate(d['rows']):
         f=parse(row['polynomial'],old,d['names']);degree=max(sum(m[:3]) for m in f.to_dict())
-        raw=zero
+        clearing_degree=degree;raw=zero;grouped={}
         for m,co in f.to_dict().items():
-            term=c.constant(co)*D**(degree-sum(m[:3]))
-            for v,e in zip(images,m[:3]):term*=v**e
-            for v,e in zip([A,B,r,z],m[3:]):term*=v**e
+            grouped.setdefault(m[:3],{})[(0,0,0)+m[3:]]=co
+        for ex,terms in grouped.items():
+            term=c.from_dict(terms)*D**(degree-sum(ex))
+            for v,e in zip(images,ex):term*=v**e
             raw+=term
         monomials=raw.to_dict();rp=min(m[5] for m in monomials);zp=min(m[6] for m in monomials)
         unit=r**rp*z**zp
@@ -36,7 +39,7 @@ def main():
         degree=max(sum(m[:3]) for m in normalized.to_dict())
         constant=c.from_dict({m:co for m,co in normalized.to_dict().items() if not any(m[:3])})
         rec={'index':index,'labels':row['labels'],'source_weight':row['weight_max'],
-             'clearing_power':degree,'removed_unit':str(unit),'polynomial':str(normalized),
+             'clearing_power':clearing_degree,'removed_unit':str(unit),'polynomial':str(normalized),
              'offset_degree':degree,'constant_terms':len(constant),'terms':len(normalized)}
         records.append(rec)
         print('ROW',index,'offset_degree',degree,'terms',len(normalized),'constant_terms',len(constant),flush=True)
@@ -44,7 +47,7 @@ def main():
          'source_sha256':hashlib.sha256(source.read_bytes()).hexdigest(),'names':names,'source_names':d['names'],
          'images_numerators':[str(x) for x in images],'common_denominator':str(D),'guard':d['guard'],
          'rows':records,'scope':'Equivalent invertible offset chart on original parameter guards; no C/background division.'}
-    dest=HERE/'runs/scaled_offsets_full.json.gz';dest.write_bytes(gzip.compress((json.dumps(out,separators=(',',':'))+'\n').encode(),mtime=0))
+    dest=HERE/'runs'/(args.tag+'.json.gz');dest.write_bytes(gzip.compress((json.dumps(out,separators=(',',':'),default=int)+'\n').encode(),mtime=0))
     assert dest.stat().st_size<2000000
     print('DONE rows',len(records),'zero_constant_quadratics',sum(v['offset_degree']<=2 and not v['constant_terms'] for v in records),
           'bytes',dest.stat().st_size,'seconds',round(time.time()-start,3),'rss_kb',resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,flush=True)

@@ -1,0 +1,13 @@
+{
+  "updated": "2026-11-22 20:23 by X41 (Codex)",
+  "CRT_modulus": 4292870399,
+  "height_bound": 46329,
+  "candidates": {
+    "g_squared": null,
+    "h_over_g": null,
+    "a2_over_g": "-41298/28457",
+    "a3_over_g": "19590/7253"
+  },
+  "verified": false,
+  "scope": "Single degree-one sign orbit at each of two primes; failed rational reconstruction match excludes only these proposed four rational coordinates, not rational or quadratic points generally."
+}

@@ -1,0 +1,9 @@
+MULTIPLICATION 806 normal_forms 861 seconds 1.203 rss_kb 60788
+KRYLOV 200 seconds 1.48
+KRYLOV 400 seconds 1.772
+KRYLOV 600 seconds 2.073
+KRYLOV 800 seconds 2.353
+SOLVE_BEGIN seconds 2.81
+DIRECT_PRESENTATION_CHECK_ALL_56_PASSED degree 806 squarefree True
+FACTOR_DEGREES [(1, 1), (3, 1), (4, 1), (9, 1), (60, 1), (295, 1), (434, 1)] seconds 6.006
+COMPLETE /home/d92/Code/mhd/swarm/X41/runs/modular_parameter_rur_p65519.json bytes 27449 rss_kb 91080

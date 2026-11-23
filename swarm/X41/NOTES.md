@@ -1,6 +1,15 @@
-Last updated 2026-11-22 20:16 by X41 (Codex)
+Last updated 2026-11-22 20:24 by X41 (Codex)
 
 Status: RESUMED by explicit user/orchestrator instruction. Turn1 report archived as result_turn1.md; the active target is all-parameter Sigma10 and Gamma11.
+
+## 2026-11-22 20:24: full h=0 emptiness proof and 1,612 characteristic-zero lifts
+
+- New hzero_w47_properness.md proves W47 exclusion without reconstructing huge rational graph coefficients. The rank-drop branch has a finite base cover of degree47*12*3 over Z_(65521): unit leading A coefficient26388279066624*(4-z), unit leading B coefficient(3456/97)*z^3. The modular A/B quotient and linear-kernel direction are exact, all coefficient denominators audited. Original scalar-offset equations have affine gcd1, and row0 has degree2 with unit leading coefficient, excluding projective infinity. Properness therefore excludes characteristic-zero points. Combined with the exact W22 and offset-zero exclusions this gives FULL normalized Gamma11 intersect{h=0,g!=0}=empty. Independent W22 replay PASSED; W47 properness arithmetic replay is underway. The slow rational W47 Euclidean route is redundant if this certificate passes, not a failed mathematical attempt.
+- Root finite-algebra RUR checks at both65521/65519 give returned parameter algebra Fp[t,g]/(P806(t),g^2-t), h=H(t)*g, hg=W(t), with squarefreeP and P(0)!=0. Thus1,612 distinct points in806 sign pairs. Direct substitution of all56 parameter basis equations certifies the presentation independently of the Krylov solve. Each run6--7s/91MB. modular_parameter_rur.py/json/txt; parameter_lifts.md.
+- Both full four-core Jacobians are units on all1,612 points: exact polynomial Bezout J*B+P*C=1 for detJac=g*J(t). All source equations vanish; rational Q input coefficients are p-integral and reduce exactly to each modular input. Multivariate Hensel plus invertible-Jacobian algebraicity yields at least1,612 DISTINCT Qbar parameter pairs in the actual normalized original-J constructed family. This lower bound does not need reverse source membership and does not assert a real point or total degree1,612. Independent replay pending. modular_parameter_lifts.py/json/txt (3s/38MB each).
+- Comparing the unique degree-one sign orbit at the two primes gives no bounded rational reconstruction for g^2 or h/g at height<=sqrt(pq/2); this only rules out that particular matching/reconstruction attempt, not small-degree points generally. runs/linear_orbit_probe.json/txt.
+- Weighted full offset module now removes the C=0 localization gap: one explicit3x3 linear-consequence minor is -r^2*(r+8)^2*K/5511315456, exactly the old stage11 K after weight22 scaling. Hence every extra-offset solution on the original guard satisfies K=0, including C=0. Moving assistant is inspecting the remaining rank strata and stage10 E consequences; no global necessity claimed.
+- Main affine10_Q_local6 remains active (latest4682s/1.61GB under6GB/10500s); cluster full/Q jobs have no further OUT. No result.md; work continues.
 
 ## 2026-11-22 20:16: full h=0 coverage and independent modular checks
 

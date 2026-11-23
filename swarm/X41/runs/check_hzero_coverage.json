@@ -1,0 +1,65 @@
+{
+  "passed": true,
+  "seconds": 0.3047666860074969,
+  "peak_RSS_KB": 21208,
+  "limit_reason": null,
+  "fatal_log_messages": [],
+  "updated": "2026-11-22 20:17 by X41 (Codex)",
+  "sources": {
+    "swarm/X41/runs/hzero_coverage.json": "7bdb636a11b89975fedbf60d054c0475e0e7da07c8f1c3d12a8491070b9de150",
+    "swarm/X41/runs/hzero_affine_probe.json.gz": "f3c4a6a276ddb1fae37384ec7f73dcf3edae697b0a909eeeda7b3f5725e9aa72",
+    "swarm/X41/runs/quadratic_elimination.json": "36382419ae84f61c8411a858699a1e587374e961ade2734bdef0f73d4c4bb23a",
+    "swarm/X41/runs/candidate_forward_reduce.json": "8f956fb7e1eff31439fb2c3e197ef93dc8ff2a9542de19b9aeae6bd33d16022b"
+  },
+  "source_affine_row_indices": [
+    4,
+    6,
+    10,
+    19,
+    27,
+    29,
+    34,
+    11,
+    31,
+    35
+  ],
+  "scope": "Exact necessary equations and graph identities from unconditional original37 rows at offsetzero. Descent across the nonzero base resultant uses the independently audited finite-flat rank9 theorem; no background denominator is assumed invertible globally.",
+  "artifacts": [
+    {
+      "name": "check_hzero_coverage.arithinput000.sing",
+      "bytes": 337585,
+      "sha256": "a0d8c9bed7aeebb1ea182512f80550a0dec937664bbc4f3e959f90ece8e69f24",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_hzero_coverage.arithinput000.sing",
+          "sha256": "a0d8c9bed7aeebb1ea182512f80550a0dec937664bbc4f3e959f90ece8e69f24"
+        }
+      ]
+    },
+    {
+      "name": "check_hzero_coverage.sing",
+      "bytes": 5570,
+      "sha256": "4cc07d11b46a63413f526f1ec1b00415dc7e13d171fe07d1fb21a73192f53399",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_hzero_coverage.sing",
+          "sha256": "4cc07d11b46a63413f526f1ec1b00415dc7e13d171fe07d1fb21a73192f53399"
+        }
+      ]
+    },
+    {
+      "name": "check_hzero_coverage.solver.txt",
+      "bytes": 102,
+      "sha256": "efcd486d682440866f5d4709e7378332c7ba1f70f93d473f4c963c9ba7396ba4",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_hzero_coverage.solver.txt",
+          "sha256": "efcd486d682440866f5d4709e7378332c7ba1f70f93d473f4c963c9ba7396ba4"
+        }
+      ]
+    }
+  ]
+}

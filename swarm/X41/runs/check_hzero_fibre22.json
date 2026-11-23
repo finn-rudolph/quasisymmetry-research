@@ -1,0 +1,100 @@
+{
+  "passed": true,
+  "seconds": 204.71965597000963,
+  "peak_RSS_KB": 32884,
+  "limit_reason": null,
+  "fatal_log_messages": [],
+  "updated": "2026-11-22 20:20 by X41 (Codex)",
+  "sources": {
+    "swarm/X41/runs/hzero_rank_fibre22.json.gz": "fd8f7d8bfc12da2942e81c7e51e24488cb39ff75a58a1b3b8b352c1567a36f99",
+    "swarm/X41/runs/hzero_rank_container.json.gz": "8330d5b311df5397ab06c40700ba3bd4c40778c270af00e8deb418498524ebe2",
+    "swarm/X41/runs/hzero_rank_elim.json.gz": "48d4b84b868d6e91fef84bbc3da384608f9ff0c1d24f5c1bbba79f8408fa155e",
+    "swarm/X41/runs/hzero_rank_refine.json.gz": "690dae3536fdffe19c2aea0cc1709b04b72a08b7dba0570bc221dd4e473fdfca",
+    "swarm/X41/runs/hzero_rank_locus.json.gz": "ab69c1afc528bd5c4c1aaa16de5c2f4bd411ebf9619dee892039e08a9c9f23ff",
+    "swarm/X41/runs/hzero_offsets.json.gz": "b8a4a7a54b75aaab1b9c17f792c17a07481c5c4b820396426f62985c879d04b8"
+  },
+  "unit_witnesses": 21,
+  "euclidean_traces": 9,
+  "original_row_indices": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "scope": "Exact full original-offset W22-branch exclusion over Q[z]/W22; no candidate constraints or irreducibility assumption. Input trace originates in the independently replayed original37-row offset/rank certificate.",
+  "artifacts": [
+    {
+      "name": "check_hzero_fibre22.arithinput000.sing",
+      "bytes": 1687701,
+      "sha256": "b10952e351736abf9f45655c14451c283c6b7a92e3fb893721b742d6153c1dee",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_hzero_fibre22.arithinput000.sing",
+          "sha256": "b10952e351736abf9f45655c14451c283c6b7a92e3fb893721b742d6153c1dee"
+        }
+      ]
+    },
+    {
+      "name": "check_hzero_fibre22.arithinput001.sing",
+      "bytes": 1699686,
+      "sha256": "234a0059606cd76f838c012d0777de25ca03f6b97d930f2802e45e935882db77",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_hzero_fibre22.arithinput001.sing",
+          "sha256": "234a0059606cd76f838c012d0777de25ca03f6b97d930f2802e45e935882db77"
+        }
+      ]
+    },
+    {
+      "name": "check_hzero_fibre22.arithinput002.sing",
+      "bytes": 1699569,
+      "sha256": "7d27b46314e350655c9a0148f98482533bbd6f7e221b36851c6905b7423d4388",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_hzero_fibre22.arithinput002.sing",
+          "sha256": "7d27b46314e350655c9a0148f98482533bbd6f7e221b36851c6905b7423d4388"
+        }
+      ]
+    },
+    {
+      "name": "check_hzero_fibre22.arithinput003.sing",
+      "bytes": 1042376,
+      "sha256": "65556703a347ce090a3ebb0eeec89f638553d5bc92c0d643851b8c51ac84a2a2",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_hzero_fibre22.arithinput003.sing",
+          "sha256": "65556703a347ce090a3ebb0eeec89f638553d5bc92c0d643851b8c51ac84a2a2"
+        }
+      ]
+    },
+    {
+      "name": "check_hzero_fibre22.sing",
+      "bytes": 213109,
+      "sha256": "dc06ac3b04eae47b7c01284c21292c390ee0b56154900a6a0c904d24b18b4683",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_hzero_fibre22.sing",
+          "sha256": "dc06ac3b04eae47b7c01284c21292c390ee0b56154900a6a0c904d24b18b4683"
+        }
+      ]
+    },
+    {
+      "name": "check_hzero_fibre22.solver.txt",
+      "bytes": 250,
+      "sha256": "7a9fc256036f88b5fd3c70b6336aa329cf641e496b9126902bd88e463743dd54",
+      "encoding": "raw",
+      "parts": [
+        {
+          "name": "check_hzero_fibre22.solver.txt",
+          "sha256": "7a9fc256036f88b5fd3c70b6336aa329cf641e496b9126902bd88e463743dd54"
+        }
+      ]
+    }
+  ]
+}

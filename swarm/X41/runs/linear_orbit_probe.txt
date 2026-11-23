@@ -1,0 +1,1 @@
+CRT_CANDIDATES {'g_squared': None, 'h_over_g': None, 'a2_over_g': '-41298/28457', 'a3_over_g': '19590/7253'}
