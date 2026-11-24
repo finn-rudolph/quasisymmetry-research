@@ -1,0 +1,13 @@
+== orders_at.py: charts s1v and nr3 of the weights (0,0,1,-2,2) (the transversal weights (1;2,4,3) of the rows along the axis {y2 = y3 = yn2 = 0} of the wt-chart nr3) and of (0,0,0,-1,1): smallest k with tau^k in I(t0); Tue 24 Nov 09:39:12 EST 2026
+p = 65521, weights [0, 0, 1, -2, 2]: smallest k with tau^k in I(t0), per chart ['s1v', 'nr3']
+  t0 = 12345 (12345): 1 1
+  t0 = 31962 (31962): 1 1
+  t0 = 5/2 (32763): 1 1
+  t0 = 3 (3): 1 1
+  t0 = 2/3 (21841): 1 1
+p = 65521, weights [0, 0, 0, -1, 1]: smallest k with tau^k in I(t0), per chart ['nr3']
+  t0 = 12345 (12345): 1
+  t0 = 31962 (31962): 1
+  t0 = 5/2 (32763): 1
+  t0 = 3 (3): 1
+  t0 = 2/3 (21841): 1

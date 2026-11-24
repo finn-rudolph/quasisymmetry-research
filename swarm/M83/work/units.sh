@@ -1,4 +1,4 @@
-# Last updated 2026-11-24 07:15 by M83 (Claude Fable 5.2)
+# Last updated 2026-11-24 09:50 by M83 (Claude Fable 5.2)
 # M83 (extension): the toric chart specs used on the line g0 = 6 (source this file). Names as in NOTES.md / theorem.md Sec. 8.
 # w = (2,3,1,1,1) charts (one boundary variable tau; mu-covers for a2v, a3v)
 U_nr2w="vars=tau,y2,y3,ys,yn3;bd=tau;a2v=y2*tau^-2;a3v=y3*tau^-3;s1v=ys*tau^-1;nr2=tau^-1;nr3=yn3*tau^-1"
@@ -27,3 +27,15 @@ U_utT="vars=T,U,V,R,Q;bd=T,U;th=T;a2v=T^-2;a3v=V*T^-4;s1v=T^-1*U^-1;nr2=R*U*T^-1
 U_vtT="vars=T,W,Up,R,Q;bd=T,W;th=T;a2v=Up*T^-2;a3v=T^-4;s1v=T^-1*W^-1;nr2=R*W*T^-1;nr3=Q*T^-2*W^-1"
 U_rtT="vars=T,Z,Up,Vp,Q;bd=T,Z;th=T;a2v=Up*T^-2;a3v=Vp*T^-4;s1v=T^-1*Z^-1;nr2=Z*T^-1;nr3=Q*T^-2*Z^-1"
 U_qtT="vars=T,Y,Up,Vp,R;bd=T,Y;th=T;a2v=Up*T^-2;a3v=Vp*T^-4;s1v=T^-1*Y^-1;nr2=R*Y*T^-1;nr3=T^-2*Y^-1"
+# ---- added 2026-11-24 09:50: the order-1 cover (theorem.md Sec. 9)
+# cone (wt, w), nr2 leading (blow-up of {tau = y3 = yn3 = 0} of the wt-chart nr2, weights (1,1,1); its tau-chart is the w-chart nr2): theta = T*U
+U_P3="vars=T,U,y2,ys,Q;bd=T,U;a2v=y2*T^-2*U^-2;a3v=T^-4*U^-3;s1v=ys*T^-1*U^-1;nr2=T^-1*U^-1;nr3=Q*T^-2*U^-1"
+U_PN="vars=T,U,y2,ys,V;bd=T,U;a2v=y2*T^-2*U^-2;a3v=V*T^-4*U^-3;s1v=ys*T^-1*U^-1;nr2=T^-1*U^-1;nr3=T^-2*U^-1"
+# cone (wt, e''), e'' = (0,0,1,-2,2) (blow-up of the axis {tau = y2 = y3 = yn2 = 0} of the wt-chart nr3, weights (1;2,4,3)): theta = T
+U_X2="vars=T,U,V,R,ys;bd=T,U;th=T;a2v=T^-2;a3v=V*T^-4;s1v=ys*T^-1*U^-1;nr2=R*U^2*T^-1;nr3=T^-2*U^-2"
+U_X3="vars=T,U,W,R,ys;bd=T,U;th=T;a2v=W*T^-2;a3v=T^-4;s1v=ys*T^-1*U^-1;nr2=R*U^2*T^-1;nr3=T^-2*U^-2"
+U_XN="vars=T,U,W,V,ys;bd=T,U;th=T;a2v=W*T^-2;a3v=V*T^-4;s1v=ys*T^-1*U^-1;nr2=U^2*T^-1;nr3=T^-2*U^-2"
+# cone (wt, e'', e) (the same blow-up over the origin of the chart q~ of the vertex blow-up; ys = 1/Y): theta = T
+U_Z2="vars=T,U,Y,V,R;bd=T,U,Y;th=T;a2v=T^-2;a3v=V*T^-4;s1v=T^-1*U^-1*Y^-1;nr2=R*U^2*Y*T^-1;nr3=T^-2*U^-2*Y^-1"
+U_Z3="vars=T,U,Y,W,R;bd=T,U,Y;th=T;a2v=W*T^-2;a3v=T^-4;s1v=T^-1*U^-1*Y^-1;nr2=R*U^2*Y*T^-1;nr3=T^-2*U^-2*Y^-1"
+U_ZN="vars=T,U,Y,W,V;bd=T,U,Y;th=T;a2v=W*T^-2;a3v=V*T^-4;s1v=T^-1*U^-1*Y^-1;nr2=U^2*Y*T^-1;nr3=T^-2*U^-2*Y^-1"

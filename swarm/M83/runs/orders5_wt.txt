@@ -1,0 +1,35 @@
+== orders5.py: loci of high order in the charts nr2, nr3, a2v of wt = (2,4,1,1,2), t0 = 12345, p = 65521; Tue 24 Nov 08:21:13 EST 2026
+p = 65521, t0 = 12345, w = [2, 4, 1, 1, 2], chart nr2: E_k = points of the boundary where tau^k is not in I
+E_1: dim 0 mult 15
+   component dim 0: tau,y_nr3,y_s1v-21835,y_a3v,y_a2v-21835,t
+E_2: dim 0 mult 5
+   component dim 0: tau,y_nr3,y_s1v-21835,y_a3v,y_a2v-21835,t
+E_3: dim 0 mult 1
+   component dim 0: tau,y_nr3,y_s1v-21835,y_a3v,y_a2v-21835,t
+E_4: empty (tau^4 in I)
+E_5: empty (tau^5 in I)
+
+p = 65521, t0 = 12345, w = [2, 4, 1, 1, 2], chart nr3: E_k = points of the boundary where tau^k is not in I
+E_1: dim 1 mult 5
+   component dim 1: tau,y_nr2,y_a3v,y_a2v,t
+E_2: dim 1 mult 3
+   component dim 1: tau,y_nr2,y_a3v,y_a2v,t
+E_3: dim 1 mult 2
+   component dim 1: tau,y_nr2,y_a3v,y_a2v,t
+E_4: dim 1 mult 1
+   component dim 1: tau,y_nr2,y_a3v,y_a2v,t
+E_5: empty (tau^5 in I)
+
+p = 65521, t0 = 12345, w = [2, 4, 1, 1, 2], chart a2v: E_k = points of the boundary where tau^k is not in I
+E_1: dim 0 mult 30
+   component dim 0: tau,y_nr3,y_nr2+24717,y_s1v-782,y_a3v,t
+   component dim 0: tau,y_nr3,y_nr2-24717,y_s1v+782,y_a3v,t
+E_2: dim 0 mult 10
+   component dim 0: tau,y_nr3,y_nr2+24717,y_s1v-782,y_a3v,t
+   component dim 0: tau,y_nr3,y_nr2-24717,y_s1v+782,y_a3v,t
+E_3: dim 0 mult 2
+   component dim 0: tau,y_nr3,y_nr2+24717,y_s1v-782,y_a3v,t
+   component dim 0: tau,y_nr3,y_nr2-24717,y_s1v+782,y_a3v,t
+E_4: empty (tau^4 in I)
+E_5: empty (tau^5 in I)
+

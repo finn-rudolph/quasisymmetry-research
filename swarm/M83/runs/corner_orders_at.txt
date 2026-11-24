@@ -1,0 +1,9 @@
+== corner_orders_at.py: (T1) pointwise with theta = T in the corner charts of the wt-vertex blow-up; p = 65521; Tue 24 Nov 08:55:50 EST 2026
+chart utT: smallest a with T^a in I(t0) at every point of T = 0, per t0: 12345:4 31962:4 16089:4 5/2:4 3:4 2/3:4
+chart rtT: smallest a with T^a in I(t0) at every point of T = 0, per t0: 12345:4 31962:4 16089:4 5/2:4 3:4 2/3:4
+chart qtT: smallest a with T^a in I(t0) at every point of T = 0, per t0: 12345:6 31962:6 16089:6 5/2:6 3:5 2/3:6
+== corner_orders_at.py (second run): orders of T on T = 0 and at the corner points only; Tue 24 Nov 09:32:44 EST 2026
+chart utT: smallest a with T^a in I(t0) at every point of T = 0 / at every corner point T = U = 0 (length of the corner scheme), per t0: 12345:4/1(4 pts) 31962:4/1(4 pts) 5/2:4/1(4 pts) 3:4/1(-1 pts) 2/3:4/1(4 pts)
+chart vtT: smallest a with T^a in I(t0) at every point of T = 0 / at every corner point T = U = 0 (length of the corner scheme), per t0: 12345:1/1(8 pts) 31962:1/1(8 pts) 5/2:1/1(8 pts) 3:1/1(-1 pts) 2/3:1/1(4 pts)
+chart rtT: smallest a with T^a in I(t0) at every point of T = 0 / at every corner point T = U = 0 (length of the corner scheme), per t0: 12345:4/1(4 pts) 31962:4/1(4 pts) 5/2:4/1(4 pts) 3:4/1(4 pts) 2/3:4/1(4 pts)
+chart qtT: smallest a with T^a in I(t0) at every point of T = 0 / at every corner point T = U = 0 (length of the corner scheme), per t0: 12345:6/6(3 pts) 31962:6/6(3 pts) 5/2:6/6(3 pts) 3:5/5(-1 pts) 2/3:6/6(3 pts)

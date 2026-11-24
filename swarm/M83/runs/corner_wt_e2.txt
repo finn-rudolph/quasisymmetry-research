@@ -1,0 +1,9 @@
+== corner.py: the cone spanned by wt = (2,4,1,1,2) and e'' = (0,0,1,-2,2) (blow-up of the axis {tau = y2 = y3 = yn2 = 0} of the wt-chart nr3 with the weights (1;2,4,3)): charts with a2v, a3v, nr2 leading; corner zero sets at t0 = 12345, p = 65521; Tue 24 Nov 09:41:39 EST 2026
+chart vars=T,U,V,R,ys: 23 of 23 rows are non-zero at the corner {T = U = 0}; terms [1, 2, 2, 1, 1, 2, 2, 2, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 2, 2, 2, 2]
+corner at t0 = 12345: dim 1 mult 1
+   component dim 1: R,V-28664
+chart vars=T,U,W,R,ys: 23 of 23 rows are non-zero at the corner {T = U = 0}; terms [1, 2, 2, 1, 1, 2, 2, 2, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 2, 2, 2, 2]
+corner at t0 = 12345: dim 1 mult 2
+   component dim 1: R,W^2-14243
+chart vars=T,U,W,V,ys: 23 of 23 rows are non-zero at the corner {T = U = 0}; terms [1, 2, 2, 1, 1, 2, 2, 2, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 2, 2, 2, 2]
+corner at t0 = 12345: dim -1 mult 0

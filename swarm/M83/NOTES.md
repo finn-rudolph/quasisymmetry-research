@@ -1,4 +1,4 @@
-Last updated 2026-11-24 08:11 by M83 (Claude Fable 5.2)
+Last updated 2026-11-24 10:01 by M83 (Claude Fable 5.2)
 
 # M83 notes
 
@@ -236,3 +236,45 @@ alternative cover, not pursued.
 - Raw core (8 unknowns): every row lies in (s1v, nr2, nr3) exactly (`runs/raw8.txt`); the line computation of the
   ideal ran out of memory (unfinished); its top forms on nr2 = 0 do not cut out L alone, so the raw route is not
   simpler. Not pursued.
+
+### Extension, state at 2026-11-24 10:01 (supersedes the 08:11 list where they differ)
+
+**(T2) done for all four wt-charts** (Lemma G' over Q(t), 28 primes, verified in Singular; `runs/trecon_*`):
+nr2wt k=4 (33 leading monomials; factors 3t-2, t-3, a quartic), a2vwt k=4 (61; 4t-15, 4t-9, t-3, degrees 2, 3, 5),
+nr3wt k=5 (23; 20t+3, 20t-37, 4t-27, t-3, degrees 2, 2, 6, 11), a3vwt k=1 (29). Bs k=1: RECONSTRUCTION FAILED at 28
+primes (coefficients above 434 bits): needs about 60 primes.
+
+**(T1) at high order does not fit locally** (block-order J_5 of nr2wt: killed at 4 GB; degrevlex with t a variable:
+no answer in 500 s). New tool `work/t1cert.py`: D(t) with D(t) theta^k in I + theta^(k+1) from ONE degrevlex basis
+with t a variable plus normal forms; sharper than leading coefficients (a3vwt: D = 1, no exceptional t at all);
+localised form (M83_EXTRA) for statements at corner points.
+
+**Where the high order sits (the main finding of this morning; pointwise at 5-19 values of t0, mod 65521):**
+- wt-chart nr2 (and a2v): order 1 everywhere except ONE point Pb = (a2v/nr2^2, s1v/nr2) = (-16/3, -16/3),
+  a3v/nr2^4 = nr3/nr2^2 = 0 (the ghost C_b of the w-closure collapsed to a point); order 4 there.
+- wt-chart nr3: order 1 off its axis {y2 = y3 = yn2 = 0}; order 5 on the axis.
+- vertex blow-up: the corner points of u~, v~, r~ have T-order 1 (the "4" was Pb in the open part); the origin of q~
+  has order 6 (it is the end ys = infinity of the axis). So all high order is on Pb and on the curve
+  Lambda' = {a2v = a3v = nr2 = 0}.
+- The rows have a quasi-homogeneous structure transversally to the axis: weights (tau; y2, y3, yn2) = (1; 2, 4, 3),
+  i.e. the direction e'' = (0, 0, 1, -2, 2) (raw-finite: S = s1v nr2 -> 0, nr2 -> 0, N = nr3 nr2 finite). In the charts
+  of e'' and of (0,0,0,-1,1) the order is 1. In the charts X2, X3, XN of the cone (wt, e'') and Z2, Z3, ZN of the
+  cone (wt, e'', e) the order of T is 1 on T = 0; the corner of XN is empty.
+- At Pb: the chart y3 of the cone (wt, w) has order 3 in theta = T U (as the w-chart nr2).
+So with the right fan every unit has order 1 (3 at Pb); "no fan is needed" is true but the fan pays.
+
+**Two complete covers** (`work/cover.py`, box 4, 55924 vectors, 0 uncovered; chart formulas `work/units.sh`):
+- H' (12 units): nr2wt(4), a2vwt(4), a3vwt(1), nr3wt(5) [their (T2) is done; (T1) of nr2wt, a2vwt, nr3wt needs
+  J_5, J_5, J_6: cluster], Bs, Bn, cut, cvt, crt, Z2, Z3, ZN (order 1, needed at finitely many points each).
+- O (16 units, orders at most 3): a3vwt, a2vwt, nr2w (closed), P3, PN (order 3, theta = T U), Bs, Bn, cut, cvt, crt,
+  X2, X3, XN, Z2, Z3, ZN.
+The toric charts with two or three boundary variables are heavier than hoped: (T1) of X2 at k = 1 (degrevlex, t a
+variable) gave no answer in 300 s, localised at U = 0 none in 150 s. Order searches running.
+
+**Lemma X (extension across a divisor; to be written in theorem.md if used):** M finite over a local ring, p in the
+maximal ideal; M[1/U] p-torsion-free and U a nonzerodivisor on M/pM => M p-torsion-free (proof: the torsion T' has
+T'/pT' inside M/pM (Tor of the flat quotient vanishes) and is killed by a power of U). It reduces (T2) at a corner to
+the open chart plus a mod-p statement; not used so far because the family form of "U nonzerodivisor" is as
+expensive as the direct check.
+
+Cluster: the orchestrator opened the cluster at 10:00 for families over 4 GB; requests in `cluster/README.md`.

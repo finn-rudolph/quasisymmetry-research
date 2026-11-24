@@ -33,3 +33,23 @@ p = 65521, line g6, toric chart Bs_try, k = 2: msolve NO ANSWER (timeout after 1
 p = 65521, line g6, toric chart Bs_try, k = 2: msolve NO ANSWER (timeout after 100 s (killed)) after 100 s: unfinished
    variable order: m,sig,a2,a3,zg,n,t
 p = 65521, line g6, toric chart Bs_try, k = 2: msolve NO ANSWER (timeout after 100 s (killed)) after 100 s: unfinished
+== order search for the corner unit utT (theta = T), k = 4, limit 35 s, 1 thread; Tue 24 Nov 08:59:58 EST 2026
+order Q,V,R,U,zg,T:
+p = 65521, line g6, toric chart utT_try, k = 4: msolve NO ANSWER (timeout after 35 s (killed)) after 35 s: unfinished
+order V,Q,R,U,zg,T:
+p = 65521, line g6, toric chart utT_try, k = 4: msolve NO ANSWER (timeout after 35 s (killed)) after 35 s: unfinished
+order R,Q,V,U,zg,T:
+p = 65521, line g6, toric chart utT_try, k = 4: msolve NO ANSWER (timeout after 35 s (killed)) after 35 s: unfinished
+order V,R,Q,U,zg,T:
+p = 65521, line g6, toric chart utT_try, k = 4: msolve NO ANSWER (timeout after 35 s (killed)) after 35 s: unfinished
+== order search for the unit X2 (theta = T), k = 1 (block order, limit 50 s, 2 threads); Tue 24 Nov 09:56:52 EST 2026
+order ys,V,R,U,zg,T:
+p = 65521, line g6, toric chart X2_try, k = 1: msolve NO ANSWER (timeout after 50 s (killed)) after 50 s: unfinished
+order ys,U,V,R,zg,T:
+p = 65521, line g6, toric chart X2_try, k = 1: msolve NO ANSWER (timeout after 50 s (killed)) after 50 s: unfinished
+order V,R,ys,U,zg,T:
+p = 65521, line g6, toric chart X2_try, k = 1: msolve NO ANSWER (timeout after 50 s (killed)) after 50 s: unfinished
+order U,ys,V,R,zg,T:
+p = 65521, line g6, toric chart X2_try, k = 1: msolve NO ANSWER (timeout after 50 s (killed)) after 50 s: unfinished
+order R,V,U,ys,zg,T:
+p = 65521, line g6, toric chart X2_try, k = 1: msolve NO ANSWER (timeout after 50 s (killed)) after 50 s: unfinished

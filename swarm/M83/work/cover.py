@@ -1,4 +1,4 @@
-# Last updated 2026-11-24 07:40 by M83 (Claude Fable 5.2)
+# Last updated 2026-11-24 09:50 by M83 (Claude Fable 5.2)
 """M83 (extension): bookkeeping of the cover of stratum (a) by charts. A zero has the valuation vector
 nu = (alpha2, alpha3, sigma, n, m) = minus the valuations of (a2v, a3v, s1v, nr2, nr3); stratum (a) is max(nu) > 0.
 A unit closes the zeros of a rational polyhedral cone (given by inequalities). This script enumerates all integer
@@ -49,6 +49,16 @@ U = {
  'vpT': lambda nu: nu[a3] > 0 and 3 * nu[m] >= nu[a3] and 3 * nu[a2] <= 2 * nu[a3] and 3 * nu[n] <= 2 * nu[a3] - 3 * nu[m] and nu[s] <= nu[m],
  'upT': lambda nu: nu[a2] > 0 and 2 * nu[m] >= nu[a2] and 2 * nu[a3] <= 3 * nu[a2] and nu[n] <= nu[a2] - nu[m] and nu[s] <= nu[m],
  'rpT': lambda nu: -nu[m] <= nu[n] <= nu[m] and nu[m] > 0 and nu[a2] <= nu[m] + nu[n] and 2 * nu[a3] <= 3 * (nu[m] + nu[n]) and nu[s] <= nu[m] and nu[m] + nu[n] > 0,
+ # ---- the order-1 cover (theorem.md Sec. 9): cone (wt, w) at nr2 (charts P3, PN, theta = T U), the cone (wt, e'') with
+ # e'' = (0,0,1,-2,2) (charts X2, X3, XN, theta = T) and the cone (wt, e'', e) (charts Z2, Z3, ZN, theta = T)
+ 'P3': lambda nu: nu[n] > 0 and 3 * nu[n] <= nu[a3] <= 4 * nu[n] and nu[a2] <= 2 * nu[n] and nu[s] <= nu[n] and nu[m] <= nu[a3] - 2 * nu[n],
+ 'PN': lambda nu: nu[n] > 0 and nu[n] <= nu[m] <= 2 * nu[n] and nu[a3] <= nu[m] + 2 * nu[n] and nu[a2] <= 2 * nu[n] and nu[s] <= nu[n],
+ 'X2': lambda nu: nu[a2] > 0 and nu[m] >= nu[a2] and nu[a3] <= 2 * nu[a2] and 2 * nu[s] <= nu[m] and 2 * nu[n] <= 3 * nu[a2] - 2 * nu[m],
+ 'X3': lambda nu: nu[a3] > 0 and 2 * nu[m] >= nu[a3] and 2 * nu[a2] <= nu[a3] and 2 * nu[s] <= nu[m] and 4 * nu[n] <= 3 * nu[a3] - 4 * nu[m],
+ 'XN': lambda nu: nu[m] + nu[n] > 0 and nu[m] - 2 * nu[n] >= 0 and 3 * nu[a2] <= 2 * (nu[m] + nu[n]) and 3 * nu[a3] <= 4 * (nu[m] + nu[n]) and 2 * nu[s] <= nu[m],
+ 'Z2': lambda nu: nu[a2] > 0 and 2 * (nu[m] - nu[s]) >= nu[a2] and 2 * nu[s] >= nu[m] and nu[a3] <= 2 * nu[a2] and 2 * nu[n] <= 3 * nu[a2] - 2 * nu[m],
+ 'Z3': lambda nu: nu[a3] > 0 and 4 * (nu[m] - nu[s]) >= nu[a3] and 2 * nu[s] >= nu[m] and 2 * nu[a2] <= nu[a3] and 4 * nu[n] <= 3 * nu[a3] - 4 * nu[m],
+ 'ZN': lambda nu: nu[n] + nu[m] > 0 and 2 * nu[m] - 3 * nu[s] - nu[n] >= 0 and 2 * nu[s] >= nu[m] and 3 * nu[a2] <= 2 * (nu[n] + nu[m]) and 3 * nu[a3] <= 4 * (nu[n] + nu[m]),
 }
 un = []
 tot = 0

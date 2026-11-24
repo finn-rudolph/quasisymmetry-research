@@ -1,0 +1,7 @@
+== t1cert.py: (T1) certificates D(t) theta^k in I + theta^(k+1) (+ localisation), p = 65521, line g0 = 6; degrevlex with t a variable (msolve), normal forms (Singular); Tue 24 Nov 09:46:54 EST 2026
+p = 65521, line g6, chart a3vwt, theta = tau, k = 1, order y2,ys,yn2,yn3,zg,tau,t: degrevlex basis of J_2 with t a variable: 157 elements, 26.7 s, max rss 225920 kB
+p = 65521, line g6, chart a3vwt, theta = tau, k = 1, order y2,ys,yn2,yn3,zg,tau,t: D(t) of degree 0 with D(t) theta^1 in J_2; certificate reduce(D theta^k, G) == 0: 1; 0 s Singular
+   factors of D mod p: (constant: no exceptional value)
+   D = 1*t^0  [sha256 091aac733cb8f7ab]
+p = 65521, line g6, chart X2, theta = T, k = 1, order ys,V,R,U,zg,T,t: msolve (degrevlex, t a variable) NO ANSWER (timeout after 300 s (killed)) after 300 s: unfinished
+p = 65521, line g6, chart X2, theta = T, k = 1, localised at {U = 0}, order ys,V,R,U,zg,T,t: msolve (degrevlex, t a variable) NO ANSWER (timeout after 150 s (killed)) after 150 s: unfinished

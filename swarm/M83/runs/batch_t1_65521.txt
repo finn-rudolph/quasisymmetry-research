@@ -7,3 +7,14 @@ p = 65521, line g6, toric chart a3vwt, theta = tau, k = 2: 78 basis elements, 23
 p = 65521, line g6, toric chart vtT, theta = T, k = 1: 137 basis elements, 8.9 s; minimal leading monomials 45, sha256 5147557650bc3564; roots of the leading coefficients: ['-125/99', '-205/158', '-254/69', '-27/4', '-3/4', '-45/16', '-57/8', '-9/4', '0', '100/137', '2/3', '21/8', '245/113', '3', '3/4', '35/3', '6', '70/159', '85/134', '9/4']; non-linear factors of degrees [2, 2, 2, 2, 3, 5]
    variable order: Q,Up,R,W,zg,T,t
 p = 65521, line g6, toric chart vtT, k = 2: msolve NO ANSWER (timeout after 600 s (killed)) after 600 s: unfinished
+   variable order: y2,y3,ys,yn3,zg,tau,t
+p = 65521, line g6, toric chart nr2wt, theta = tau, k = 4: 75 basis elements, 52.8 s; minimal leading monomials 34, sha256 d9c59e22f40fb680; roots of the leading coefficients: ['-114/115', '-3/4', '-61/33', '0', '2/3', '3']; non-linear factors of degrees [2]
+   variable order: y2,y3,ys,yn3,zg,tau,t
+Terminated                 "${wrap[@]}" taskset -c "$cores" timeout "$t" "$py" "$@"
+   variable order: y2,y3,ys,yn2,zg,tau,t
+p = 65521, line g6, toric chart nr3wt, theta = tau, k = 5: 62 basis elements, 50.7 s; minimal leading monomials 24, sha256 7e1113e442f97280; roots of the leading coefficients: ['-173/76', '-217/104', '-223/77', '-3/20', '-3/4', '-65/67', '0', '196/109', '245/88', '27/4', '283/62', '3', '37/20']; non-linear factors of degrees [2, 2, 3, 7]
+   variable order: y2,y3,ys,yn2,zg,tau,t
+p = 65521, line g6, toric chart nr3wt, theta = tau, k = 6: 62 basis elements, 76.4 s; minimal leading monomials 24, sha256 7e1113e442f97280; roots of the leading coefficients: ['-173/76', '-217/104', '-223/77', '-3/20', '-3/4', '-65/67', '0', '196/109', '245/88', '27/4', '283/62', '3', '37/20']; non-linear factors of degrees [2, 2, 3, 7]
+(batch stopped by the lane at 08:22: nr2wt k = 5 gave no answer (killed at the 4 GB cap, the line was lost in the filter); nr3wt k = 6 was running (1.5 GB after 1 min); a2vwt, utT, rtT, qtT not run. Unfinished, not results.)
+   variable order: y3,ys,yn2,yn3,zg,tau,t
+Terminated                 "${wrap[@]}" taskset -c "$cores" timeout "$t" "$py" "$@"

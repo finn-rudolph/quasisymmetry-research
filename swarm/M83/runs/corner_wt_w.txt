@@ -1,0 +1,11 @@
+== corner.py: the cone spanned by wt = (2,4,1,1,2) and w = (2,3,1,1,1), nr2 leading: charts y3 (a3v = T^-4 U^-3) and yn3 (nr3 = T^-2 U^-1); T = strict transform of the wt-boundary, U = the w-boundary; corner zero sets at t0 = 12345, p = 65521; Tue 24 Nov 09:31:20 EST 2026
+chart vars=T,U,y2,ys,Q;bd=T,U;a2v=y2*T^-2*U^-2;a3v=T^-4*U^-3;s1v=ys*T^-1*U^-1;nr2=T^-1*U^-1;nr3=Q*T^-2*U^-1
+chart vars=T,U,y2,ys,Q: 23 of 23 rows are non-zero at the corner {T = U = 0}; terms [9, 14, 14, 9, 14, 20, 14, 14, 9, 14, 20, 19, 14, 20, 20, 14, 14, 14, 9, 20, 19, 14, 20]
+corner at t0 = 12345: dim 1 mult 3
+   component dim 1: ys-21835,y2-21835
+   component dim 1: ys-15563,y2-25002
+chart vars=T,U,y2,ys,V;bd=T,U;a2v=y2*T^-2*U^-2;a3v=V*T^-4*U^-3;s1v=ys*T^-1*U^-1;nr2=T^-1*U^-1;nr3=T^-2*U^-1
+chart vars=T,U,y2,ys,V: 23 of 23 rows are non-zero at the corner {T = U = 0}; terms [9, 14, 14, 9, 14, 20, 14, 14, 9, 14, 20, 19, 14, 20, 20, 14, 14, 14, 9, 20, 19, 14, 20]
+corner at t0 = 12345: dim 1 mult 3
+   component dim 1: ys-21835,y2-21835
+   component dim 1: ys-15563,y2-25002

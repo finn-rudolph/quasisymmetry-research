@@ -1,0 +1,6 @@
+== corner_orders_at.py: order of T on T = 0 (first number; second: at the points T = U = 0) in the charts of the cones (wt, e'') and (wt, e'', e), several t0; p = 65521; Tue 24 Nov 09:50:08 EST 2026
+chart X2: smallest a with T^a in I(t0) at every point of T = 0 / at every corner point T = U = 0 (length of the corner scheme), per t0: 12345:1/1(-1 pts) 31962:1/1(-1 pts) 5/2:1/1(-1 pts) 3:1/1(-1 pts) 2/3:1/1(-1 pts) 1:1/1(-1 pts)
+chart X3: smallest a with T^a in I(t0) at every point of T = 0 / at every corner point T = U = 0 (length of the corner scheme), per t0: 12345:1/1(-1 pts) 31962:1/1(-1 pts) 5/2:1/1(-1 pts) 3:1/1(-1 pts) 2/3:1/1(-1 pts) 1:1/1(-1 pts)
+chart XN: smallest a with T^a in I(t0) at every point of T = 0 / at every corner point T = U = 0 (length of the corner scheme), per t0: 12345:1/1(0 pts) 31962:1/1(0 pts) 5/2:1/1(0 pts) 3:1/1(0 pts) 2/3:1/1(0 pts) 1:1/1(0 pts)
+chart Z2: smallest a with T^a in I(t0) at every point of T = 0 / at every corner point T = U = 0 (length of the corner scheme), per t0: 12345:1/1(1 pts) 31962:1/1(1 pts) 5/2:1/1(1 pts) 3:1/1(1 pts) 2/3:1/1(1 pts) 1:1/1(1 pts)
+chart Z3: smallest a with T^a in I(t0) at every point of T = 0 / at every corner point T = U = 0 (length of the corner scheme), per t0: 12345:1/1(2 pts) 31962:1/1(2 pts) 5/2:1/1(2 pts) 3:1/1(2 pts) 2/3:1/1(2 pts) 1:1/1(2 pts)

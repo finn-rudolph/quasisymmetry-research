@@ -1,0 +1,22 @@
+== trecon.py: Lemma G' for unit nr3wt, k = 5, order y2,y3,ys,yn2,zg,tau; 28 CRT primes, validation 65521, 65519, 1000003; Tue 24 Nov 08:44:22 EST 2026
+toric chart nr3wt, theta = tau, k = 5, order y2,y3,ys,yn2,zg,tau,t: minimal leading monomials (without zg) 23; reconstructed from 28 primes (868 bits); largest numerator/denominator 267 bits (bound 434); failures 0 (must be 0)
+integer denominators of G: prime factors [2, 3, 5, 7, 43, 53, 353, 52813, 843347, 39223105078201790798392467435629992987200189392512381486742866312807079321120106762557]; divisible by 65521: False, by 65519: False
+generators of J_k over Q: 23 rows, 29747 terms; terms whose support differs from the rows modulo 2147483629: 0 (must be 0)
+G1 sizes 23 23
+G1 lead(G) in lead(std(G)): 1
+G1 lead(std(G)) in lead(G): 1
+G2 generators of J_k not reducing to 0 modulo G: 0 of 24
+DIM 2 mult 19
+irreducible factors over Q of the leading coefficients of G (numerators and denominators):
+   20*t + 3 ; root -3/20
+   20*t - 37 ; root 37/20
+   4*t + 3 ; root -3/4
+   4*t - 27 ; root 27/4
+   t ; root 0
+   t - 3 ; root 3
+   8*t**2 + 69*t - 243
+   t**2 + 7*t - 26
+   192*t**6 - 15888*t**5 + 230264*t**4 - 938400*t**3 + 1105256*t**2 - 16638*t + 159
+   41472*t**11 - 3495552*t**10 + 55996416*t**9 - 320873152*t**8 + 505546592*t**7 + 1413093112*t**6 - 5244368104*t**5 + 6261533936*t**4 - 4143468444*t**3 
+leading monomials of G: sha256 97713fc0dd4de91d
+== end Tue 24 Nov 09:04:38 EST 2026

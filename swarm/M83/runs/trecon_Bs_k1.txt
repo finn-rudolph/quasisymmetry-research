@@ -1,0 +1,4 @@
+== trecon.py: Lemma G' for unit Bs, k = 1, order a2,a3,sig,m,zg,n; 28 CRT primes, validation 65521, 65519, 1000003; Tue 24 Nov 09:25:28 EST 2026
+toric chart Bs, theta = n, k = 1, order a2,a3,sig,m,zg,n,t: minimal leading monomials (without zg) 16; reconstructed from 28 primes (868 bits); largest numerator/denominator 434 bits (bound 434); failures 8401 (must be 0)
+RECONSTRUCTION FAILED (more primes needed): no verification run
+== end Tue 24 Nov 09:32:49 EST 2026

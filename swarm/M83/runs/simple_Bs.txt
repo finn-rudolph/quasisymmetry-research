@@ -1,1 +1,5 @@
 == simple_zeros.py: are the boundary points of B_s simple zeros of the rows, over the whole line g0 = 6 mod 65521? ((T1) with k = 1); Tue 24 Nov 08:08:15 EST 2026
+x0 = 1: NO ANSWER (timeout after 350 s (killed)): unfinished
+x1 = 1: NO ANSWER (timeout after 350 s (killed)): unfinished
+Terminated                 "${wrap[@]}" taskset -c "$cores" timeout "$t" "$py" "$@"
+UNFINISHED (not a result): the first three of the five kernel-coordinate runs did not finish within 350 s each (msolve at 1.5 GB); stopped by the lane at 08:22.
