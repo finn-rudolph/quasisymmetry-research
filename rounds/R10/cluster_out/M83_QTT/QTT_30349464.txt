@@ -1,0 +1,20 @@
+cluster_out.py copy of job 30349464 (request M83/QTT), 11-24 13:14 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30349464|M83-QTT-cert|mit_preemptable|COMPLETED|0:0|02:53:46|2-00:00:00|2026-11-24T10:19:49|2026-11-24T13:13:35|0|node4417|32|256G||~/orcd/scratch/orch/mhd_m83|~/orcd/scratch/orch/mhd_m83/../out/M83/QTT/cert.out
+30349464.batch|batch||COMPLETED|0:0|02:53:46||2026-11-24T10:19:49|2026-11-24T13:13:35||node4417|32||70220240K||
+30349464.extern|extern||COMPLETED|0:0|02:53:46||2026-11-24T10:19:49|2026-11-24T13:13:35||node4417|32||||
+
+== Slurm log cert.out (1291 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd_m83/../out/M83/QTT/cert.out
+host node4417 job 30349464 restart 0 start 2026-11-24T10:19:56-05:00 checkout 765ee61c: M83_SCRATCH=../out/M83/QTT/scr_cert swarm/M83/cluster/job.sh cert 65521 qtT 6 32 160000 "Y"
+== job.sh cert 65521 qtT 6 32 160000 Y; 2026-11-24 10:19; msolve ~
+p = 65521, line g6, chart qtT, theta = T, k = 6, localised at {Y = 0}, order Up,Vp,R,Y,zg,T,t: degrevlex basis of J_7 with t a variable: 187 elements, 10411.3 s, max rss 70002520 kB
+p = 65521, line g6, chart qtT, theta = T, k = 6, localised at {Y = 0}, order Up,Vp,R,Y,zg,T,t: D(t) of degree 18 with D(t) theta^6 in J_7; certificate reduce(D theta^k, G) == 0: 1; 0 s Singular
+   factors of D mod p: root -98/129; root 149/53; root -191/60; root 270/91; root 3; irreducible of degree 2; irreducible of degree 11
+   D = 43958*t^0+36569*t^1+53030*t^2+505*t^3+61015*t^4+7487*t^5+36130*t^6+9451*t^7+65153*t^8+16439*t^9+27724*t^10+49493*t^11+17724*t^12+47315*t^13+11315*t^14+5215*t^15+51762*t^16+38765*t^17+1*t^18  [sha256 88ce0ebe40d55282]
+   factor of D (coefficients, constant term first): [64151, 56723, 1]
+   factor of D (coefficients, constant term first): [37994, 51013, 44045, 40272, 29093, 1876, 17288, 50436, 40813, 48900, 31591, 1]
+== end rc=0 2026-11-24 13:13
+rc=0 end 2026-11-24T13:13:34-05:00
+
