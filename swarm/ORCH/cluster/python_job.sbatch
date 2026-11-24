@@ -1,6 +1,6 @@
 #!/bin/bash
 #SBATCH -N 1
-#SBATCH --exclude=node1305,node4802,node4803,node4100-c1
+#SBATCH --exclude=node1305,node4802,node4803,node4100-c1,node5702-c1
 # Orchestrator: run a lane's Python command on a compute node with the conda env "qs" and the node's msolve build on
 # PATH (as `msolve`). Usage, from the root of a checkout of branch swarm:
 #   sbatch -p mit_preemptable -c 16 --mem=192G -t 06:00:00 -J <name> -o <out> swarm/ORCH/cluster/python_job.sbatch \
