@@ -1,0 +1,27 @@
+== frecon.py utT k=1 (theta = T), degrevlex with t a variable, 72 CRT primes; Tue 24 Nov 14:40:13 EST 2026
+unit utT, theta = T, k = 1, variables Q,V,R,U,zg,T,t, order dp: 75 primes; full basis 172 elements; primes with another set of leading monomials (dropped): []
+   hold-out primes with the common leading monomials: [65521, 65519, 1000003]
+   reconstructed over Q from 72 primes (2232 bits; bound 1116 bits): 26121 terms, largest numerator/denominator 634 bits; failures 0 (must be 0); validated at [65521, 65519, 1000003]
+   denominators of G: prime factors [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 43, 59, 131, 163, 181, 347, 449, 487, 1237, 1381, 4519, 11131, 25943, 882960448136105557841512098991759092434795892796905608758235318353384772878385830586708203013561008729118369036777034351142937337128440463636050865134088377948312096717763927]; divisible by 65521: False, by 65519: False
+   generators of J_k over Q: 23 rows, 6662 terms; terms whose support differs from the rows modulo 2147483629: 0 (must be 0); guard g = 8t^2 + 6t
+   G: sha256 326941b844903d2b (of the Singular string)
+Traceback (most recent call last):
+  File "/home/d92/Code/mhd/swarm/M85/work/frecon.py", line 132, in <module>
+    out = singular(code, timeout=float(os.environ.get('M85_SING_TMO', 3000)), mem_kb=int(os.environ.get('M85_SING_KB', 5000000)))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/swarm/M83/work/chartlib.py", line 37, in singular
+    r = subprocess.run('ulimit -v %d; Singular -q' % mem_kb, shell=True, input=code, capture_output=True, text=True, timeout=timeout)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/subprocess.py", line 550, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/subprocess.py", line 1209, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/subprocess.py", line 2116, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+  File "/home/d92/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/subprocess.py", line 1253, in _check_timeout
+    raise TimeoutExpired(
+subprocess.TimeoutExpired: Command 'ulimit -v 5000000; Singular -q' timed out after 3000.0 seconds
+Tue 24 Nov 15:30:30 EST 2026
+UNFINISHED (noted by the lane at 15:31): the reconstruction above is complete (0 failures, 634 bits, validated at 65521, 65519, 1000003); Singular over Q for (G'1), (G'2) ran into the script's limit of 3000 s (the local limit for a run is one hour). Not a result. Cluster request FRECON3.

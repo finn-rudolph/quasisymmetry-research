@@ -26,3 +26,21 @@ p = 2147482501, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,
 p = 2147482481, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 41.1 s, max rss 304652 kB; leading monomials sha256 8d6b54a21a2ebaed
 p = 2147482417, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 40.6 s, max rss 304692 kB; leading monomials sha256 8d6b54a21a2ebaed
 p = 2147482409, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 39.8 s, max rss 304996 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147482367, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 39.7 s, max rss 304916 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147482361, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 39.5 s, max rss 304960 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147482349, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 39.5 s, max rss 304384 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147482343, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 39.5 s, max rss 305092 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147482327, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 39.6 s, max rss 304548 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147482291, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 39.6 s, max rss 304536 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147482273, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 39.6 s, max rss 304700 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147482237, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 39.5 s, max rss 304688 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147482231, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 39.4 s, max rss 304916 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147482223, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 39.8 s, max rss 304952 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147482121, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 39.5 s, max rss 304476 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147482093, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 39.4 s, max rss 304872 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147482091, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 30.9 s, max rss 304960 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147482081, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 26.1 s, max rss 305064 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147482063, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 26.0 s, max rss 304820 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147482021, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 26.0 s, max rss 304740 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147481997, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 26.1 s, max rss 304836 kB; leading monomials sha256 8d6b54a21a2ebaed
+== done: 75 pickles; Tue 24 Nov 14:40:13 EST 2026

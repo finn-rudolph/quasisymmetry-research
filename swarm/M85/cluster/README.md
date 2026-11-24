@@ -1,4 +1,4 @@
-Last updated 2026-11-24 14:30 by M85 (Claude Fable 5.2)
+Last updated 2026-11-24 15:31 by M85 (Claude Fable 5.2)
 
 # M85 cluster requests
 
@@ -132,3 +132,17 @@ Three jobs, each with its own scratch directory:
   everywhere. "unit ideal: 0" with "over t0 = 3: ... : 1": (R1) holds at the corner points over t0 = 3 (enough for
   item 3); "over t0 = 3: ... : 0": (R1) FAILS over t0 = 3: the chart ideal is not reduced along the corner curve
   there; that is then the concrete obstruction of item 3 for this unit. "no answer": unfinished.
+
+## FRECON3 ((T2) in family form for utT, theta = T) -- priority 1
+
+    M85_PAR=4 swarm/M85/cluster/job.sh frecon utT 1 drl 72 8 20000
+
+- What: as FRECON: the degrevlex basis of J_1 = I + T of the chart utT with t a variable at 72 primes (25 s per
+  prime here), reconstruction, Singular over Q.
+- Local: the reconstruction succeeds (172 elements, 26121 terms, 634 bits, no failures); the Singular verification
+  did not finish in 3000 s (`runs/frecon_utT_k1.txt`, unfinished). The same check took 54 s for rtT (529 bits) and a
+  few minutes for vtT (391 bits).
+- Why: (T2f) of cut with theta = T (cut closed off the roots of its D), and the piece of hypothesis (R2) of Lemma R
+  that cut needs at the class t = 3 (`theorem.md` Sec. 4).
+- Resources: 32 cores, 128 GB, 24 h.
+- Answers: "FRECON utT k=1: (T2) in family form HOLDS at 65521 and 65519": done. A Singular time-out: unfinished.

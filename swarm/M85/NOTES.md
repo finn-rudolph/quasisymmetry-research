@@ -1,9 +1,10 @@
-Last updated 2026-11-24 13:52 by M85 (Claude Fable 5.2)
+Last updated 2026-11-24 15:31 by M85 (Claude Fable 5.2)
 
 # M85 notes (memory of the lane; read with MISSION.md)
 
-**Status (2026-11-24 13:52): waiting for the cluster (requests CERTP, FRECON, FRECON2); two local runs still going (see
-"Local runs"). Nothing is refereed. Read "RESUME HERE" first.**
+**Status (2026-11-24 14:57): the lane has stopped (context nearly used up; `result.md` is written). Four cluster requests are
+still answering: CERTP, RADP, FRECON (nr2wt), FRECON2, FRECON3 (utT). `result.md` Sec. 6 says how to put the answers in; CERTP and
+RADP decide item 3 for cut and cvt. Nothing is refereed.**
 
 ## The result so far, in one paragraph
 
@@ -19,47 +20,23 @@ base; it is as hard as a generic class. What is still open for it is listed unde
 
 ## RESUME HERE
 
-Pending cluster requests (job IDs: `swarm/sw jobs M85`; what each answer means: `cluster/README.md`).
-- **CERTP**: (T1f) certificates with theta = product. rtP is in: D = 1 at 65521 and 65519. Waiting for utP, vtP (two
-  primes each) and Z2P. "D of degree 0" for utP and vtP gives the (T1) half of cut and cvt at every t0, t = 3
-  included. If D has roots, 3 must not be among them (it should not be: `runs/thick_t3.txt`).
-- **FRECON**: (T2f) for rtP, utP, vtP (theta = product) and nr2wt k = 4. The success line is
-  "FRECON <unit> k=<k>: (T2) in family form HOLDS at 65521 and 65519". "RECONSTRUCTION FAILED" means more primes
-  (rerun with 150 in the same scratch). The two hprof jobs (Bn, Bs) were cancelled at my request.
-- **FRECON2**: (T2f) for nr3wt k = 5, a2vwt k = 4 (block order; the reconstruction works locally, the Singular
-  verification over Q is what is missing) and Z2 k = 1 (theta = T, degrevlex).
+Read `result.md` (Sec. 0, the table of Sec. 2, Sec. 6) and `theorem.md` (Sec. 1 family form, Sec. 3 Lemma E, Sec. 4
+Lemma R). Then, with the cluster answers (`swarm/sw jobs M85`; logs in `rounds/R10/cluster_out/M85_*/`):
+- **CERTP** (utP, vtP at two primes, Z2P): "D of degree 0" or a D without the root 3 is what item 3 needs. rtP is in
+  (D = 1 at both primes).
+- **RADP** (utP, vtP, rtP; (R1) of Lemma R): "over t0 = 3: ... : 1" for utP and vtP closes cut and cvt at t = 3
+  together with CERTP; "... : 0" is the obstruction of item 3; "no answer" is unfinished (then write the lighter
+  test named in `result.md` Sec. 6).
+- **FRECON** nr2wt, **FRECON2** nr3wt, a2vwt, Z2 and **FRECON3** utT (cut needs it for (R2) of Lemma R): the success line is "FRECON <unit> k=<k>: (T2) in family form
+  HOLDS at 65521 and 65519"; "RECONSTRUCTION FAILED" means more primes (150 in the same scratch).
+- Fill the status column of the table in `result.md` Sec. 2 and the first bullet on item 3 in its Sec. 0.
+Cancelled at my request: FRECON rtP was not rerun (heights), FRECON utP, vtP, the hprof jobs; M83's RECON400 and
+Z2U block-order jobs.
 
-When the answers are in, fill the table of `result.md` (not written yet; the table below is its draft) and decide:
-- all of them succeed: every unit is closed at t = 3 mod v, so the class is closed (CLAIM, 65521; item 3 answered
-  yes). Then write `result.md` and stop.
-- utP or vtP has D(3) = 0 or "no relation": try K = 2 (`job.sh cert 65521 utP 2 16 80000 "T;U"`).
-- a frecon job reports 65521 among the dropped primes, or a G1/G2 failure: that would be a genuine obstruction at
-  this prime for that unit; report it as the answer to item 3 for that unit.
-- Not yet requested: Z2P frecon (theta = T U Y; only the two classes of the roots of 42t^2 - 108t - 5 need it), and
-  the tests at residues of degree > 1 for Bs and Bn.
+## Local runs
 
-Units at the class t = 3 mod v (p = 65521; CLAIM everywhere):
-
-| unit | (T1f) | (T2f) | at t = 3 |
-|---|---|---|---|
-| a3vwt | D = 1 (M83) | done, `runs/frecon_a3vwt_k1.txt` | closed |
-| nr2wt | D = 1 (cluster 30349426) | FRECON pending | open: (T2f) |
-| a2vwt | D = 1, localised (M83) | FRECON2 pending (reconstruction done here) | open: (T2f) |
-| nr3wt | D = 1 (cluster 30349429) | FRECON2 pending (reconstruction done here) | open: (T2f) |
-| Bs | D = 1 (cluster 30349430) | done by Lemma E at t0 = 3, both primes, `runs/etale_ms_Bs.txt` | closed |
-| Bn | D = 1 (M83) | not needed: no boundary point with mp = 0 over t0 = 3, `runs/bn_mp0.txt` | void |
-| crt | theta = T: D(3) != 0 (M83); theta = T Z: D = 1 | theta = T: done, `runs/frecon_rtT_k1.txt` | closed |
-| cut | theta = T: D(3) = 0; theta = T U: CERTP pending | theta = T U: FRECON pending | open |
-| cvt | theta = T: D(3) = 0; theta = T W: CERTP pending | theta = T W: FRECON pending | open |
-| Z2 | theta = T: D(3) != 0 (cluster 30349452) | FRECON2 pending | open: (T2f) |
-
-## Local runs (must end before I hand back)
-
-- `work/queue_corners.sh` (background): (T2f) of vtT with theta = T (28 primes; reconstruction without failures,
-  391 bits; Singular running), then 44 more primes for utT and its verification. Logs `runs/frecon_vtT_k1.txt`,
-  `runs/fams_utT_k1_drl_more.txt`, `runs/frecon_utT_k1.txt`. These give cut and cvt with theta = T off the roots
-  of D (a fallback; they do not help at t = 3).
-- `work/satfib.py` for Bn at the rational root of e(t) (appended to `runs/bn_mp0.txt`).
+None is running. The last one, `work/queue_corners.sh`, ended at 15:30: vtT verified; utT reconstructed, its Singular
+verification ran into the 3000 s limit (unfinished; cluster request FRECON3).
 
 ## What was done (chronological; times from the logs)
 
@@ -102,6 +79,17 @@ Units at the class t = 3 mod v (p = 65521; CLAIM everywhere):
 - 13:47 Z2: its triple corner point (U, Y, R, V) = (0, 0, 0, -2/(3t)) is a zero of J_1 over Q(t) (exact,
   `runs/z2_corner.txt`), but the Jacobian there has rank 3 (2 at t0 = 3), not 4: it is not an isolated simple point
   of the boundary, so Lemma E does not apply and Z2 needs the Groebner basis (FRECON2).
+- 13:56 vtT (theta = T): (T2f) verified, 223 elements, 28 primes, 391 bits (`runs/frecon_vtT_k1.txt`). 14:43 utT:
+  172 elements, 72 primes, 634 bits, reconstruction without failures (`runs/frecon_utT_k1.txt`; its verification:
+  `result.md` Sec. 2, note).
+- 13:57 `runs/cert_65519.txt`: M83's cheap certificates at 65519: a2vwt (localised), a3vwt, Bn: D = 1; crt with
+  theta = T: D of degree 8 with the roots 6, 27/5 (double), two residues and a cubic; 3 is not a root.
+- 13:53 `runs/jump2_65521.txt`, `runs/jump2_65519.txt`: the table of `result.md` Sec. 3 (which values change the
+  boundary families, at two primes).
+- 14:20 The cluster's FRECON rtP failed at 72 primes (94 % of 552503 terms). The product-theta ideals contain the
+  e-divisor's curve; no more primes. Lemma R written (`theorem.md` Sec. 4), `work/radp.py`, request RADP (14:29).
+  Locally the radical of rtP mod p gave no answer in 165 s (unfinished).
+- 14:25 `runs/satfib2_Bs.txt`: Bs at residues of degree > 1: stopped after 21 min in Singular (unfinished).
 - M83's cluster results received in this session: RECON400 Bn failed (diagnosed above); QTT cert 30349464: D of
   degree 18 for the q~ corner with theta = T, with 3 among its roots (cqt is a fallback and is not used); RECON72 utT
   30350455 and T1HIGH 30349424 had not answered when this was written.
