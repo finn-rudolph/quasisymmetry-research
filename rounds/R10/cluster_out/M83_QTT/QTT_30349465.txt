@@ -1,0 +1,28 @@
+cluster_out.py copy of job 30349465 (request M83/QTT), 11-24 10:34 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30349465|M83-QTT-t1fam|mit_preemptable|COMPLETED|0:0|00:11:09|2-00:00:00|2026-11-24T10:19:49|2026-11-24T10:30:58|0|node4417|32|256G||~/orcd/scratch/orch/mhd_m83|~/orcd/scratch/orch/mhd_m83/../out/M83/QTT/t1fam.out
+30349465.batch|batch||COMPLETED|0:0|00:11:09||2026-11-24T10:19:49|2026-11-24T10:30:58||node4417|32||9338604K||
+30349465.extern|extern||COMPLETED|0:0|00:11:09||2026-11-24T10:19:49|2026-11-24T10:30:58||node4417|32||||
+
+== Slurm log t1fam.out (2365 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd_m83/../out/M83/QTT/t1fam.out
+host node4417 job 30349465 restart 0 start 2026-11-24T10:19:51-05:00 checkout 765ee61c: M83_SCRATCH=../out/M83/QTT/scr_t1fam swarm/M83/cluster/job.sh t1fam 65521 qtT 6 32 160000
+== job.sh t1fam 65521 qtT 6 32 160000; 2026-11-24 10:19; msolve ~
+   variable order: Up,Vp,R,Y,zg,T,t
+p = 65521, line g6, toric chart qtT, theta = T, k = 6: 61 basis elements, 238.2 s; minimal leading monomials 25, sha256 bbfcbd0548dcaf8a; roots of the leading coefficients: ['-173/76', '-191/60', '-213/40', '-3/4', '-98/129', '0', '149/53', '152/153', '3', '3/4', '9/4']; non-linear factors of degrees [2, 2, 3, 9]
+   non-linear factor of a leading coefficient (coefficients mod p, constant term first): [30393, 20514, 1]
+   non-linear factor of a leading coefficient (coefficients mod p, constant term first): [64151, 56723, 1]
+   non-linear factor of a leading coefficient (coefficients mod p, constant term first): [57876, 18152, 8713, 1]
+   non-linear factor of a leading coefficient (coefficients mod p, constant term first): [55494, 17047, 20987, 47439, 59128, 2532, 60306, 40703, 5175, 1]
+   variable order: Up,Vp,R,Y,zg,T,t
+p = 65521, line g6, toric chart qtT, theta = T, k = 7: 61 basis elements, 419.9 s; minimal leading monomials 25, sha256 bbfcbd0548dcaf8a; roots of the leading coefficients: ['-173/76', '-191/60', '-213/40', '-3/4', '-98/129', '0', '149/53', '152/153', '270/91', '3', '3/4', '9/4']; non-linear factors of degrees [2, 2, 3, 9, 11]
+   non-linear factor of a leading coefficient (coefficients mod p, constant term first): [30393, 20514, 1]
+   non-linear factor of a leading coefficient (coefficients mod p, constant term first): [64151, 56723, 1]
+   non-linear factor of a leading coefficient (coefficients mod p, constant term first): [57876, 18152, 8713, 1]
+   non-linear factor of a leading coefficient (coefficients mod p, constant term first): [55494, 17047, 20987, 47439, 59128, 2532, 60306, 40703, 5175, 1]
+   non-linear factor of a leading coefficient (coefficients mod p, constant term first): [37994, 51013, 44045, 40272, 29093, 1876, 17288, 50436, 40813, 48900, 31591, 1]
+T1FAM qtT k=6 p=65521: SAME minimal leading monomials for J_6 and J_7 (sha256 bbfcbd0548dcaf8a): (T1) holds off the roots of the leading coefficients of both families
+== end rc=0 2026-11-24 10:30
+rc=0 end 2026-11-24T10:30:57-05:00
+
