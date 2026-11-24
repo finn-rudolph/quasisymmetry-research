@@ -1,4 +1,4 @@
-Last updated 2026-11-24 15:33 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-24 15:46 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -134,6 +134,14 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
   user): a follow-up agent puts in CERTP, RADP, FRECON nr2wt, FRECON2, FRECON3 (30380457) and decides item 3 (t = 3).
   Worktrees mhd_m83, m83b, m83c, m85a-e on the cluster: remove when their jobs are done. X41/sigma11_ratio_Q full: OOM
   at 32G after 42 h, not resubmitted (for the I43 follow-up to decide). Next free IDs: M86, X42, S2.
+  **For the M85 follow-up brief (the user, 24 Nov: remember): the D_ell idea.** On g0 = 6 (t = h0, g0/h0 = 6/t) the
+  genuine special values 3, 6, 27/5 give g0/h0 = 2, 1, 10/9: OUTSIDE D_ell (g0 (g0 - 4h0) > 0, i.e. g0/h0 > 4 or < 0,
+  the only region Theorem 1 needs); only t = 2/3 (g0 = 9h0) is inside. The mod-p route still must close the class
+  t = 3 mod v (it holds rationals deep in D_ell: p-adic closeness ignores the real geometry), so t = 3 is a proof
+  artefact, not physics. Question for the follow-up: is there a characteristic-0 way (generic statement over
+  Q(h0, g0), or a real/complex specialisation argument) under which only the special loci meeting D_ell need work?
+  Then special lines with 0 < g0/h0 < 4 drop out of the plane program. Put into rounds/R10/IDEAS.md once M85's
+  referee (which edits IDEAS.md now) is done; ask the referee's view too.
 - **Idea panel on (i)** (`rounds/R10/panel/`): dossier (64f252e); answers of Astra (073a490: certified real atlas of
   E_T with obstruction zeros; elliptic Positivstellensatz) and Opus (9a8dc75: one plane section of E_T, lifted along h
   by Newton, decides every plane mod p; certified real arcs of E_T; (R) one stage up as an identity). **Fable**: answer PARTIAL,
