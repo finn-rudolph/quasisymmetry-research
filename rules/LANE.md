@@ -87,8 +87,9 @@ Reading the answer:
   (Singular `lift`), straight-line programs, two independent checkers.
 - `-l 44` (probabilistic linear algebra) is silently replaced by `-l 2` for p < 2^15; a `[1]` with `-l 44` at
   p in (2^15, 2^16) is sound, a non-unit answer is not. `-m <pairs>` caps the pairs per F4 matrix: same basis, less
-  memory. Under a virtual-memory limit (`ulimit -v`, which `swarm/sw run` sets as a hard limit) msolve WITHOUT
-  `OMP_NUM_THREADS` set segfaults or spins for ever; `run_msolve` and `swarm/sw run` set it, a plain shell does not.
+  memory. Under a virtual-memory limit (`ulimit -v`; `swarm/sw run` caps resident memory by cgroup since 23 Nov and
+  falls back to `ulimit -v` only where cgroups are unavailable) msolve WITHOUT `OMP_NUM_THREADS` set segfaults or
+  spins for ever; `run_msolve` and `swarm/sw run` set it, a plain shell does not.
 - msolve 0.11 `-S` (F4SAT) does NOT saturate: it returns the basis of the first k-1 polynomials, exit 0; it refuses
   p < 2^30 and segfaulted on large inputs. Saturate with an explicit inverse (Rabinowitsch) instead (knowledge K44).
 - Locally, two symbolic parameters at stage 10 usually exceed 3 GB within minutes: prepare a cluster request instead

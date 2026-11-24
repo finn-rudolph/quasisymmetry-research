@@ -1,4 +1,4 @@
-Last updated 2026-11-23 21:25 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-23 21:32 by the orchestrator (Claude Opus 5.5)
 
 # Cluster rules (orchestrator only)
 
@@ -60,13 +60,16 @@ Lanes request jobs as in `rules/LANE.md` (Cluster requests). This file is how th
 - Long msolve runs (over about 12 h on `mit_preemptable`): use the checkpointing driver
   `swarm/M84/cluster/msolve_ckpt.sbatch` (DMTCP in `~/opt`; usage at its top; images every 2-4 h; a requeue or a
   resubmission of the same command resumes from the newest image, also past the 48 h limit; restores only on the same
-  CPU type, so restrict the nodes if the run matters; lint the input first; delete `<tag>.ckpt/` after the run).
-  M84, 11-23 (`rounds/R10/algorithms/INFRA.md`); the user adopted it 11-23.
+  CPU type, so restrict the nodes if the run matters; one `<outdir>/<tag>` per command: the driver records input,
+  build and options in `<tag>.ckpt/cmd` and refuses another command there (exit 4); lint the input first; it does
+  not parse the answer: read it with `python -m qslib.msolve answer <tag>.answer --mode g2`; delete `<tag>.ckpt/`
+  after the run).
+  M84, 11-23 (`rounds/R10/algorithms/INFRA.md`; review `swarm/M84/REVIEW.md`); the user adopted it 11-23.
 - msolve master (`~/opt/msolve-master-<cpu>`, commit 0ae16f24; M84) is 4-6x faster than 0.11.0 on our inputs (same
-  answers and F4 statistics on known cases): use it for new long F_p runs, through `swarm/M84/cluster/with_master.sh
+  answers and pair counts on known cases; other reducer rows, so not the same F4 statistics): use it for new long F_p runs, through `swarm/M84/cluster/with_master.sh
   <command>` inside `shell_job.sbatch` or `MSOLVE_VER=master` with the checkpointing driver. It is unreleased: a `[1]`
   from master is a CLAIM like any other and is cross-checked with 0.11.0 before it changes a fact; record the binary
-  path (master's `msolve -V` still prints 0.11.0); for `-e` runs set `--elim-drl` explicitly (`--elim-drl 0` = 0.11.0's
+  path (master's `msolve -V` still prints 0.11.0; `qslib.msolve.msolve_version` reports it as 0.11.0+dev); for `-e` runs set `--elim-drl` explicitly (`--elim-drl 0` = 0.11.0's
   computation). Keep the lint: 10 silent misreadings remain in master (`swarm/M84/runs/pitfalls_master.txt`).
 - After submitting: an `SUB` row in `rounds/<current>/JOBS.md` (request, job IDs, resources) and, for a lane, a bulletin
   line with the IDs. When a job ends: read its output on the cluster, add an `OUT` row (outcome, time, peak memory),

@@ -3,7 +3,7 @@
 #SBATCH --exclude=node1305
 #SBATCH --requeue
 #SBATCH --open-mode=append
-# Last updated 2026-11-23 21:50 by the orchestrator (Claude Opus 5.5): the review of M84's Errors 2-4, 6 fixed
+# Last updated 2026-11-23 21:31 by the orchestrator (Claude Opus 5.5): the review of M84's Errors 2-4, 6 fixed
 # msolve under DMTCP (external checkpointing): periodic checkpoints; after a requeue (preemption, `scontrol requeue`,
 # node failure) the job resumes from the newest checkpoint instead of from scratch.
 # Usage, from the root of a checkout of branch swarm:
@@ -22,7 +22,7 @@
 # the new run writes its own). To keep restarts on one CPU type, restrict the job's nodes (e.g. --nodelist after a
 # requeue, or --exclude).
 # One <outdir>/<tag> per command: <tag>.ckpt/cmd records the command (input sha256, MSOLVE_VER, msolve options); a
-# restore or an "already done" for a different command is refused (exit 4). Directories started before 11-23 21:50
+# restore or an "already done" for a different command is refused (exit 4). Directories started before 11-23 21:31
 # have no cmd file: their command is not checked (a note says so). A restore needs an image newer than cpu.sig, so
 # after a fresh start on another CPU type the old type's images are never restored.
 # Exit status: msolve's (0 = answer written), or dmtcp_restart's if a restore fails; 3 = no coordinator; 4 = the
@@ -67,7 +67,7 @@ if [ -f "$CK/cmd" ]; then
     echo "  recorded: $(head -1 "$CK/cmd")"; echo "  given:    $KEY"; exit 4
   fi
 elif [ -f "$CK/done" ] || ls "$CK"/ckpt_*.dmtcp > /dev/null 2>&1; then
-  echo "note: $OUT/$TAG.ckpt has no cmd file (started before 11-23 21:50): the command is not checked"
+  echo "note: $OUT/$TAG.ckpt has no cmd file (started before 11-23 21:31): the command is not checked"
 fi
 if [ -f "$CK/done" ]; then echo "already done: $(cat "$CK/done")"; exit "$(cut -d' ' -f1 "$CK/done")"; fi
 # coordinator for this segment: random port, checkpoint interval, image directory
