@@ -1,4 +1,4 @@
-Last updated 2026-11-24 11:03 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-24 11:07 by the orchestrator (Claude Opus 5.5)
 
 # Rules for every agent (lanes, referees, checkers, orchestrator)
 
@@ -99,8 +99,7 @@ Tags:
   pytest -q qslib/tests` (about 4 min on two cores).
 - Models: Fable (Claude) and Astra (Codex lanes, `gpt-6-astra`, `swarm/ORCH/codex_lane.sh`) for structural,
   explanatory and formulation lanes; libraries, measurements, replays and pipeline lanes on Opus (also the fallback
-  when Fable is out). Referees, checkers and assessors: Opus, fresh context. Effort xhigh for every agent by default
-  (the user, 24 Nov: max and ultra cost too much; `rules/ORCH.md`, standing rules).
+  when Fable is out). Referees, checkers and assessors: Opus, fresh context.
 - Cluster (MIT Engaging): free; only the orchestrator uses it; lanes request jobs freely and pause for the answers
   instead of fitting computations into the workstation (`rules/LANE.md`, Cluster requests). Details:
   `rules/CLUSTER.md`.
