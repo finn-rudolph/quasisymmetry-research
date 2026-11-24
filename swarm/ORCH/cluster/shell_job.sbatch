@@ -15,7 +15,8 @@ elif grep -q GenuineIntel /proc/cpuinfo && grep -q avx512ifma /proc/cpuinfo && g
 else B=v3; fi
 export PATH=$PREFIX/msolve-0.11.0-$B/bin:$PATH
 export PYTHONPATH=$PWD/swarm/$LANE:$PWD PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=${SLURM_CPUS_PER_TASK:-1}
-echo "host $(hostname) job ${SLURM_JOB_ID:-none} start $(date -Is): $*"
+# a preempted job restarts with whatever the checkout holds then: log the commit at every start (M81/ARCS check, 11-24)
+echo "host $(hostname) job ${SLURM_JOB_ID:-none} restart ${SLURM_RESTART_COUNT:-0} start $(date -Is) checkout $(git rev-parse --short HEAD 2>/dev/null || echo none)$(git diff --quiet HEAD 2>/dev/null || echo +dirty): $*"
 bash -c "$*"; rc=$?
 echo "rc=$rc end $(date -Is)"
 exit $rc   # ORCH 18 Nov: propagate the exit status, so that a failed command makes the job FAILED (afternotok fires)

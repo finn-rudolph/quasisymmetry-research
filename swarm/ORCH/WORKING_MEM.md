@@ -107,8 +107,8 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
 - **11-24 07:00** (workstation slept ~22:10-06:55): M84's jobs DONE (OUT rows): master UNIT on the IIA10W plane at 65521
   (7.4 h) and at **65519** (6.1 h; CLAIM until 0.11.0's 30237132 ends, ~14 h of ~23 h at 07:00; then ONE cluster-result
   check for M84/MPLANE + PCAPCK + M61/IIA10W 65519d -> fact f55883cb); -m 0 plane UNIT 6.4 h; images deleted. Driver
-  fix tested (ORCH/ckfix: all four cases pass). M81/ARCS done, copied to swarm/M81/scratch/cl/; its cluster-result
-  check RUNNING (Opus xhigh, cores 16-19). X41: 4 certificate runs unfinished (84000 s / OOM 64G), NOT resubmitted
+  fix tested (ORCH/ckfix: all four cases pass). M81/ARCS checked 08:34 (committed): 1464 certified
+  points, all excluded (9afce359, b439afee); idea: split E_T(R) in D_ell into away-from-g=0 (uniform bound) + g->0 asymptotics. X41: 4 certificate runs unfinished (84000 s / OOM 64G), NOT resubmitted
   (need another route, not more time). Still running: M77/Q2PLANE 65521 (30273740) and 65519 (30253035), X41's
   others. M77/Q2PLANE 65521: requeue died on node4100-c1;
   resubmitted 30273740 with the checkpoint driver (out/M77/Q2PLANE_65521_r4/); 65519 30253035 running. The user declined for now: the edges-of-Z lane, moving P31 to mit_normal.

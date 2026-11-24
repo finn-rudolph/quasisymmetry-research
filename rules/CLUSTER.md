@@ -1,4 +1,4 @@
-Last updated 2026-11-23 21:32 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-24 08:34 by the orchestrator (Claude Opus 5.5)
 
 # Cluster rules (orchestrator only)
 
@@ -32,7 +32,11 @@ Lanes request jobs as in `rules/LANE.md` (Cluster requests). This file is how th
   parent failed: the child must check the parent's output (e.g. G4's "CHECK OK").
 - `mit_preemptable`: 1024 cores / 4 TB per user, at most 48 h; a preempted job is requeued and restarts from scratch,
   unless it checkpoints (below). Nodes up to about 1.5 TB. Exclude node1305; jobs died within 1 s at start on node4802,
-  node4803 and node4100-c1 (11-23, exit 0:53): exclude them too.
+  node4803 and node4100-c1 (11-23, exit 0:53): exclude them too. A restarted job runs whatever the checkout holds at
+  the restart, not the code it was submitted with (M81/ARCS ran two versions of `arcs.py` across 6 restarts):
+  `shell_job.sbatch` logs the commit at every start, and a cluster-result check compares it with the submission's;
+  a resumable job whose code may change meanwhile is submitted from a pinned worktree (`git worktree add --detach
+  ../mhd_<name> <commit>`, then submit from there: `../out` resolves the same).
 - At most 256 queued or running jobs per user, every array task counted (QOSMaxSubmitJobPerUserLimit): split large
   censuses into waves, or let one task handle several points / primes (`index_wave.sh`).
 - A user may raise the time limit of a PENDING job (`scontrol update JobId=<id> TimeLimit=2-00:00:00`), not of a
