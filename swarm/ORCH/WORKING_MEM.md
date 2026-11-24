@@ -1,4 +1,4 @@
-Last updated 2026-11-24 11:46 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-24 13:04 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -123,21 +123,12 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
   After all: remove the worktrees (`git -C mhd worktree remove ../mhd_m83`, also `../mhd_m83b`) and out/M83/*/scr_*.
   10:57 RECON72 Bn FAILED at 72 primes (1116 bits): RECON400 Bn 30353966 (m83_recon_more.sh, 400 primes, worktree
   mhd_m83b at 78d3fd1, reuses scr_Bn). If Bs/utT fail at 72 too: same wrapper on their RECON72 scratch.
-- **11:18 rules cleanup RUNNING** (Opus xhigh, the user's request): PROPOSALS ONLY (the user: discuss before any edit),
-  numbered old -> new pairs in swarm/ORCH/rules_cleanup_2026-11-24.md (groups A-E). Do not edit rules/ meanwhile.
-  The user's uncommitted deletion of CLUSTER.md "When to spend more" is in the tree (intended). Review the diff, show
-  the user, commit on the user's OK. Effort xhigh for every agent now (ORCH.md, the user 11-24).
-  10:21 the user: M83 wraps up NOW (result.md with a "Pending cluster jobs" section: what each answer changes),
-  does not wait for the jobs. Then: M83's referee (Opus xhigh); when the jobs end, a NEW agent incorporates them
-  (brief from result.md's pending section + the referee's word). Record M83's usage in LANES.md.
-  10:41 M83 HANDED BACK (b3d3468; usage in LANES). 10:43 M83's referee RUNNING (Opus xhigh, cores 12-15; REVIEW.md;
-  it also checks the 4 cluster results already in).
-  11:21 M83 referee DONE (e418b88): see LANES. Next for M83 (ASK the user): (1) when the pending jobs are in, a NEW
-  agent puts them in (brief: result.md Sec. 5 + REVIEW Open ends 1: the dropped-prime check); (2) the decisive test
-  of the route (REVIEW: clean the exceptional classes on g0 = 6, then the class t = 3 by a weighted blow-up of the
-  base; if not closed in a session, the route won't reach the plane); (3) cec55bc5 reusable for (AX)(i) Route C.
-  The user (11:3x): launch it now -> **M85** (Fable xhigh, cores 12-15; MISSION.md): send it each M83 cluster result
-  as it arrives (it puts them in); its referee when it ends. Next free: M86, X42, S2.
+- **13:04 rules cleanup DONE** (068acae; report swarm/ORCH/rules_cleanup_2026-11-24.md): the user accepted A-D and E
+  with changes (E1 one hour, E5 reading needs no approval, E7 drivers fixed instead, E8 (c) AWS only when the user asks,
+  E13 dropped). Outside rules/: codex_lane.sh honours PAUSED; sw reminds at 30 min; drivers exit with the command's
+  status and exclude all four bad nodes; rounds/template/LANES.md. Cluster checkout pulled. Effort xhigh for every
+  agent (ORCH.md). M85 jobs: CERTP 30365374-81 (rtP done, D = 1 at both primes), FRECON 30367045-50 (worktrees
+  mhd_m85a, mhd_m85b; remove after). M83's kept jobs: RECON72 utT 30350455, T1HIGH 30349424, QTT cert 30349464.
 - **Idea panel on (i)** (`rounds/R10/panel/`): dossier (64f252e); answers of Astra (073a490: certified real atlas of
   E_T with obstruction zeros; elliptic Positivstellensatz) and Opus (9a8dc75: one plane section of E_T, lifted along h
   by Newton, decides every plane mod p; certified real arcs of E_T; (R) one stage up as an identity). **Fable**: answer PARTIAL,
