@@ -1,4 +1,4 @@
-Last updated 2026-11-24 16:43 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-24 17:00 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -129,14 +129,18 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
   status and exclude all four bad nodes; rounds/template/LANES.md. Cluster checkout pulled. Effort xhigh for every
   agent (ORCH.md). M85 jobs: CERTP 30365374-81 (rtP done, D = 1 at both primes), FRECON 30367045-50 (worktrees
   mhd_m85a, mhd_m85b; remove after). M83's kept jobs: RECON72 utT 30350455, T1HIGH 30349424, QTT cert 30349464.
-- **16:43 CLOSING ROUND 10** (the user). Running (Opus xhigh): record drafter (rounds/R10/RESULTS.md), cleanup of the
-  knowledge base, of the graph + INDEX.md + templates, and a RADICAL cleanup of the IDEAS files (the user: R10 to ~300
-  lines, rounds/R11/IDEAS.md ~150 lines with strict carry-over, a proposal for the top-level IDEAS.md in
-  swarm/ORCH/IDEAS_toplevel_proposal.md and a standing rule, both for the user to decide). Then: the record's referee
-  (RESULTS_REVIEW.md, grades), STATUS.md render, closing notes (R10 LANES/JOBS/BULLETIN), process check vs R9 incl. G1
-  (checkpoints vs long thought: M83 vs X41), report to the user; open R11 (LANES.md exists: M86 planned; JOBS.md NOTE
-  rows for running jobs; CURRENT; watcher state; restart). Do not edit the agents' files meanwhile; rules/COMMON.md
-  has the user's uncommitted 'You have agency.'; reports/notes.md is the user's.
+- **CLOSING ROUND 10** (the user, 24 Nov). DONE: record draft (2865b46), knowledge + graph cleanups (2d3f12f; new part
+  fact 3bf648c8 = the line g0 = 6), radical IDEAS cleanup (9091f1b; R10 331 lines, R11/IDEAS.md 161 lines, top-level
+  proposal swarm/ORCH/IDEAS_toplevel_proposal.md for the user), ORCH.md step 5 repaired (da4157b). RUNNING since 17:00:
+  the record's referee (RESULTS_REVIEW.md; grade doubts on 30948700, 902f1626/9afce359/b439afee, 812095de). Then: apply
+  its RESULTS corrections, STATUS.md render, closing notes, process check vs R9 (incl. G1; the agents' process-lesson
+  candidates: stale 'pending' after OUT rows, prior-art checks missing from attempts.md, LEMMA before proof), open R11
+  (LANES.md: carried items = M61's end + 30237132, M77/Q2PLANE -> bb4140b9, M85's jobs for M86, X41's running jobs;
+  JOBS NOTE rows; CURRENT; watcher). After the referee: the cluster-result check of the (ii-a) chart AN plane
+  (M61/IIA10W 65521, M84/MPLANE, M84/PCAPCK; 65519 0.11.0 30237132 as an addendum). Usage of the close agents:
+  drafter 435k/103/15 min, knowledge 412k/102/14 min, graph 391k/117/15 min, IDEAS 334k/71/15 min.
+  Open for the user: top-level IDEAS proposal; standing IDEAS rule; regularities set aside by the goal filter; Route C
+  (I67); K63's weighted-order CORE10 plane for (i) on the cluster; I47 set aside; M72/M82 only in attempts.md.
 - **M85** (Fable xhigh, launched 11:46 on the user's go; follow-up of M83 on g0 = 6): STOPPED 15:31 (context; result.md
   Sec. 6 = how to put the pending answers in). Referee DONE 16:36 (883e74d; REVIEW.md Open ends 1-2). Then (ask the
   user): a follow-up agent puts in CERTP, RADP, FRECON nr2wt, FRECON2, FRECON3 (30380457) and decides item 3 (t = 3).
