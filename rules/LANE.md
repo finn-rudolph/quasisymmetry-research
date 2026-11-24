@@ -22,7 +22,7 @@ If `swarm/<ID>/NOTES.md` exists, continue from it; do not redo it.
 2. **`NOTES.md` is your memory.** Keep it current: a status line, what was done (result, evidence level, file), dead
    ends with the reason, next steps. A fresh agent must be able to continue from `MISSION.md` and `NOTES.md` alone.
    Update it before any long computation.
-3. **Work in rounds** of at most about 10 minutes. At the end of each: update `NOTES.md`, then
+3. **Work in rounds** of at most about 30 minutes. At the end of each: update `NOTES.md`, then
    `swarm/sw sync <ID> <TAG> "<one line>"` (posts the line, commits your directory, shows what others posted). Act on
    news only if it changes your work. Sync at once after any notable result, positive or negative.
 4. **Running code.** `swarm/sw run <ID> script.py [args]` (project Python, your cores, 3 GB, 15 min;
