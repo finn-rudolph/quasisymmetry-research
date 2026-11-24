@@ -6,7 +6,7 @@ group = "Q2 E_T"
 tags = ["AX", "real", "cert"]
 status = "proved"
 supersedes = ["9ce2c912|Stage 10 excludes the 1237 certified real E_T jets over h = 1 (M81)"]
-updated = "2026-11-24 16:57 by the graph cleanup agent of round 10's close (Claude Opus 5.5)"
+updated = "2026-11-24 17:49 by the second referee of the container theorem (Claude Opus 5.5)"
 statement = """
 At each of the 1464 real points of E_T over h = 1 of [[9afce359|E_T(R) meets h = 1 in at least 1464 points, 572 in
 D_ell (M79, M81)]] (572 of them in D_ell), the CORE10 stage-9 point with nr2 = q/2, ni2 = -r/2 exists and the five
@@ -31,8 +31,8 @@ Krawczyk on M65's FastPoly with the E_T box as parameter box; the five rows on X
 at 1000 bits). Second engine: the lane's refine.py (c10.py's own Krawczyk and rows) at 225 of the 227 (its E_T
 driver fails at one point near s = 0; one needs the old tangent rule), signs equal at all 225. Identification as in
 13aaadad and 9ce2c912 (the CORE10 box's (nr2, ni2) overlap the E_T box's (q/2, -r/2); one keeper among the
-candidates; dictionary nr2 = q/2 (M40), ni2 = -r/2 ([[c6e4bc52|CORE10's and M52's stage-10 rows as jet functionals
-(M63)]], CLAIM)). Ten further real E_T jets, at the smallest minima of N on the cluster arcs (dyadic h*), are
+candidates; dictionary [[e78f3c05|Identification nr2 = q/2, ni2 = -r/2 (M40's jets and the
+line coordinates)]]). Ten further real E_T jets, at the smallest minima of N on the cluster arcs (dyadic h*), are
 excluded the same way, with certified N = 1e-12.4 .. 1e-15.0, at the nine minima equal to the float64 arc values
 within 0.06 decades (`swarm/M81/review/ref81_newpts_cl.txt`); 23 arc points in all with verdict 5's thirteen."""
 files = ["swarm/M81/review/ref81_newpts_cl.py", "swarm/M81/review/ref81_newpts_cl_summary.py",
@@ -40,7 +40,8 @@ files = ["swarm/M81/review/ref81_newpts_cl.py", "swarm/M81/review/ref81_newpts_c
          "swarm/M81/review/ref81_newpts.py", "swarm/M81/review/ref81_check.py", "swarm/M81/refine.py"]
 requests = ["M81/ARCS"]
 depends_on = ["9afce359|E_T(R) meets h = 1 in at least 1464 points, 572 in D_ell (M79, M81)", "73a41666|CORE10",
-              "388e24d8|M40's engine", "e6534b44|python-flint"]
+              "388e24d8|M40's engine", "e6534b44|python-flint",
+              "e78f3c05|Identification nr2 = q/2, ni2 = -r/2 (M40's jets and the line coordinates)"]
 
 [[evidence]]
 level = "exact"
@@ -57,7 +58,8 @@ files = ["swarm/M81/result.md (Sec. 1-4)", "swarm/M81/points.py", "swarm/M81/c10
          "swarm/M81/review/ref81_all.txt", "swarm/M81/review/ref81_sample.txt", "swarm/M81/review/ref81_audit.txt",
          "swarm/M81/review/ref81_newpts.txt"]
 depends_on = ["9afce359|E_T(R) meets h = 1 in at least 1464 points, 572 in D_ell (M79, M81)", "73a41666|CORE10",
-              "388e24d8|M40's engine", "e6534b44|python-flint"]
+              "388e24d8|M40's engine", "e6534b44|python-flint",
+              "e78f3c05|Identification nr2 = q/2, ni2 = -r/2 (M40's jets and the line coordinates)"]
 +++
 - Adds the 227 points of the cluster arcs M81/ARCS to the 1237 of the superseded fact. Extends [[13aaadad|Stage 10
   excludes the real E_T jet (M65)]] (M65's jet is point 167796 of M79's 1127, signs + + - + +). For Theorem 1's

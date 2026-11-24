@@ -1,4 +1,4 @@
-Last updated 2026-11-23 17:24 by the referee of Route A (container theorem) (Claude Opus 5.5)
+Last updated 2026-11-24 17:53 by the second referee of the container theorem (Claude Opus 5.5)
 
 # The container theorem: Theorem 1 off pi(E_T(R)) (Route A of `rounds/R10/STRATEGY_i.md` Sec. 2)
 
@@ -193,3 +193,138 @@ sharper statement would use the jets of E_T(R) that extend to real invariant sta
   plus the Jacobian of EC9 at that jet; gives dim pi(E_T) <= 2 exactly, with 13abce5a.
 - q = 2 nr2 by hand: would raise C2 to ACCEPTED and give the unconditional restricted form of Theorem 1.
 - E_A: never computed; its real points in D_ell,0 are the s0 = 0 analogue of M81's work.
+
+## Second reading (2026-11-24 17:53, a second referee; Claude Opus 5.5)
+
+Asked for by the user after round 10's record review (`rounds/R10/RESULTS_REVIEW.md`, "The doubts, decided" and Open
+ends 1-3). I wrote neither the statement nor the proof above. Read: Sec. 1-4 and verdicts 1-5 of this file;
+`swarm/M24/theorem.md` Sec. 5 (hypotheses, Steps 0-4); `swarm/M27/theorem.md` Sec. 0-3 ((1.1), Lemma F, (AX), Theorem
+A with its proof l. 170-181, Remark 3); `swarm/M40/theorem.md` Sec. 0-2, `swarm/M40/PRIOR_ART.md` (check 3),
+`swarm/M40/REVIEW.md` v2, v4; `swarm/M70/REVIEW.md` v3-4; `swarm/M65/scope.md` Sec. 1-2; `swarm/M71/REVIEW.md` v9,
+v11, v12, v14, v15; `swarm/M64/REVIEW.md` v8, Errors 6, `review/ref_u2jet_sym.py`, `review/referee_log.txt`;
+`swarm/X40/REVIEW.md` v1, v13, `closure_audit.md`, `closure_review.md`; `swarm/M25/theorem.md` Sec. 2 (Prop. 2);
+`swarm/M31/qexp.py` (docstring); `swarm/M81/REVIEW.md` v1; the entries 30948700, c288533e, 6394de0d, dd5bb762,
+ae63ff29, dc3f3ff7, cefabb8d, f55883cb, fc3ae9bc, f785685f, 388e24d8, c6e4bc52, 892a2711, 0daabb1d, e3024e53,
+d3987f71, e6dbe69f, 13aaadad, b439afee, 9ce2c912. Rerun: `swarm/M64/review/ref_u2jet_sym.py` with s0 = 0 and with s0
+symbolic (`swarm/sw run M70`, under a second each), outputs identical to `ref_u2jet_sym_s0_0.txt` and
+`ref_u2jet_sym_s0_sym.txt`. Nothing else was computed.
+
+### SR1. Theorem C and Corollary C: ACCEPTED
+
+Each step of Sec. 2 against its source.
+1. **The jets of the solution** (M24 l. 291-305). Step 0: W != 0 on Gamma (Lemma N (a)), u = grad F x grad G / W
+   analytic and anti-invariant on N0 (Lemma N (b)). Step 1: x0 is on l, B(x0) and u(x0) are perpendicular to l, the
+   odd potential has chi(x0) = 0, "at every p in I its L-jet in normal form is a real invariant stage-L jet", W = 2 k g
+   != 0. As cited; so are M27 Theorem A's proof and M65 Prop. S (b), which apply (AX) to this 10-jet.
+2. **The normal forms.** M40 Sec. 0: Hess chi(0) = [[-P, -T, 1], [-T, P, 0], [1, 0, 0]], grad u(0) = [[u11, u12, 1],
+   [u21, -u11, 0], [-1, 0, 0]] with (grad u)_ij = d_j u_i (the entry d_x u_z = -1 is forced by d_x (u.B) = 0 at
+   chi_xz = 1). M27 Sec. 1: Hess chi = [[0, h, k], [h, 0, 0], [k, 0, 0]], Du = [[0, r, ah + k], [t, 0, 0],
+   [-ah - k, 0, 0]], the same convention. At a = 0, k = 1, P = u11 = 0, T = -h: u12 = r = h - g/2, u21 = t =
+   2s - h + g/2, s2 = (r + t)/2 = s, W = -4 (T + u12) = 2g = 2kg; the Frenet frame is (e_z, e_x, e_y) in both (M27:
+   e_perp = e_par x e_x = e_y); sigma is the half-turn about e_x acting by chi -> -chi o sigma, u -> -sigma_* u in
+   both. So the (h, g, s) of E_T, of D_ell and of the crossing data are the same numbers. The two reachable normal
+   forms differ by b -> -b, (h, g, s) -> -(h, g, s) (M24 Sec. 4 Remark 5, M65 Remark 3); the argument holds for each.
+3. **Re-centring.** A condition of guide Definition 4.1 of degree d sees only Taylor coefficients that the stage-10
+   jet contains, so J is in N_10 and its truncation y in N_9, invariant over (h0, g0, s0) and real. M40 Theorem 2
+   (M40 REVIEW v2, ACCEPTED; "J not necessarily invariant"; no hypothesis on h, M70 v4) gives v(y) in Pi(y). Pi(y) is
+   defined by the Zariski tangent space of N_9, not by an engine; v(y) and the Jacobian are real, so v(y) lies in the
+   real Pi(y). Right.
+4. **(a).** s0 g0 != 0 puts y in E_T(R) as dd5bb762 defines E_T. D_ell: Hess_perp psi = c diag(-v/2, -g/2), c != 0
+   (6394de0d; M65 (F1); rotations, reflections, dilations and scalings keep definiteness, M65 Prop. S (b)); definite,
+   so g v > 0. Right.
+5. **(b).** s0 = 0 gives g0 (g0 - 4h0) > 0 as in 4. "The jets of the line functions at x0 satisfy the conditions of
+   every nominal stage" uses only necessity: T = D = 0 hold identically on the solution (M25 Lemma 1), so every
+   Taylor coefficient of T, D and every generator built from them vanishes, and qexp's rows by Fact E's necessity
+   (M71 v14). Prop. 2's "iff" and its part (ii) (in outline, e3024e53) are not needed; the pointer "M25 Lemma 1, Prop.
+   2", as in c288533e's note, means this direction. With nr2 = 0, dc3f3ff7 (all complex (h0, g0), g0 != 0, stage 10,
+   k0 = 1 after a dilation, under which the conditions are weighted homogeneous) gives ni2 = 0, so n2 = 0 and U(x0) =
+   m''(x0) = 2 n2 = 0 (M27 (1.1), Remark 3); cefabb8d gives s1 = n3 = 0, i.e. s'(x0) = U'(x0) = 0. Lemma F (a(x0) =
+   0, k(x0) g(x0) != 0, (L13) on I) gives s = U = 0 near x0; S_u = O(rho^2) on I (M22 Prop. 2, read in full in M71
+   v12), M22 Cor. 3 makes u Killing, and Lemma K contradicts the definite Hessian (M24 Step 4). This is the s0 = 0
+   branch of Theorem A's proof with the first target taken out. The solution's L-jet has s0 = 0 and nr2 != 0 for
+   every L, so the first target fails at (h0, g0) at every stage. Right.
+6. **Corollary.** With the first target at real (h0, g0) in D_ell,0, at any finite stage, (b) is impossible, so s0 !=
+   0 and (a) applies; the argument is local at one crossing. Right.
+7. **The graph entry.** 30948700's statement is Theorem C and Corollary C; its `assumes` (f55883cb, dc3f3ff7,
+   cefabb8d) and `depends_on` (c288533e, 6394de0d, dd5bb762) are the inputs used, each ACCEPTED (M71 v12; M65 v1 with
+   M71 v12; M70 v4 with M40 v2). Remarks C1 and C3 are right as stated (C1: fc3ae9bc applied to the solution's line
+   data at x0, which satisfy the conditions of nominal stage 10).
+
+No error. Three precisions, none changes the grade: Step 4's pointer to Prop. 2 is its necessity direction (item 5);
+Step 4's "u is Killing (M22 Cor. 3)" passes through M22 Prop. 2, as in Theorem A; and (b) reads h0, g0, s0 off the
+line functions at x0, which equal the normal-form numbers by M25 Lemma 3 with (E0) and the single strain component on
+l (0daabb1d; M71 v11, v12 (i)), so the "no dictionary" of Sec. 2 means none beyond this accepted one of the 2-jet.
+
+**Verdict. Theorem C (a), (b) and Corollary C: ACCEPTED (proved; a composition of ACCEPTED statements, each pointer
+read against its file), as an implication from the (ii-a) first target for the case s0 = 0; (a) and the
+unconditional half of the corollary use no (AX) input.** This grade is independent: I wrote neither the statement nor
+the proof. Graph: 30948700's entry, grade none -> ACCEPTED.
+
+### SR2. Remark C2 and the identification q = 2 nr2
+
+- C2 needs q = 2 nr2 only at s0 = 0, for the jet of one field. That case has a graded verdict: M64 REVIEW verdict 8
+  ("ACCEPTED (exact)", relative to the frame map of M64 verdict 2) takes the 2-jet dictionary [x^2]u_y = -ni2, q =
+  2 nr2 (M40 frame) at s0 = 0 as input and checks it: "exact with h0, g0 symbolic (`review/ref_u2jet_sym.py`, qexp's
+  fields, u = N/W) and at rational points in e50". Verdict 3 above and the record review (Open ends 2) cite only the
+  engine comparisons of 388e24d8.
+- For a field: qexp's fields are M25's harmonic expansion with the witness u = N/W (Lemma 1; M71 v11, v14); qexp's m
+  is M27's (qexp docstring: c_1 = (1 - i a)/m, m(X) = 1 + p X + (nr2 + i ni2) X^2 + ..., k(0) = 1, a(0) = 0); the
+  c-jets qexp solves for satisfy its pivot rows on every solution (Fact E's necessity). So the dictionary, an
+  identity in qexp's free unknowns and (h0, g0) with only g0 inverted, holds at the field's line data at x0.
+- **Verdict. Remark C2: ACCEPTED (exact, computer-assisted, relative to qexp), through the dictionary at s0 = 0 (M64
+  verdict 8).** The argument is as verdict 3 says. With (a): Theorem 1 holds, with no open finite input, for every
+  field whose data at one crossing lie outside pi(E_T(R)) cup (pi(E_A(R)) x {0}). E_A was never computed (R11 IDEAS
+  I70). This form is not in 30948700's statement (Open ends).
+- The dictionary for all s0, which 13aaadad, b439afee and 9ce2c912 need (E_T jets have s != 0) and this theorem does
+  not: M64's referee also ran `ref_u2jet_sym.py` with s0 symbolic (`review/referee_log.txt` l. 37-39,
+  `ref_u2jet_sym_s0_sym.txt`): [x^2]u_z = nr2 and [x^2]u_y = -ni2 exactly; only [xy]u_x carries a term -2 s0 (Errors
+  6). No verdict grades it: it is that referee's own finding. I reran both runs (identical) and read the script (qexp
+  at stage 6 with (h0, g0, s0) symbolic, u = N/W to degree 2 through the truncated inverse of W, the frame map
+  (x, y, z)_40 = (x, -z, y)_31). I file it at the grade the verdicts give, none, as my brief asks; I do not grade it.
+- Graph: new fact e78f3c05 (the dictionary for all complex (h0, g0, s0), g0 != 0, stage >= 6): exact | none (the
+  s0-symbolic run; the note says why), exact | ACCEPTED covering s0 = 0 (M64 v8), CLAIM | ACCEPTED (M40 v4, moved
+  from 388e24d8). Status proved (README: grade none with the reason in the note), so it caps 13aaadad, b439afee,
+  9ce2c912 and c6e4bc52, which now depend on it, at exact: no level changes. Its scope is the two coordinates; that
+  the CORE10 point with given (nr2, ni2) is unique stays with its users (M81 REVIEW v1-2). What a hand proof (R11 I71
+  (a)) would need: e78f3c05's `missing`.
+
+### SR3. The footing of e6dbe69f (record review, Open ends 3)
+
+- X40 v1 grades "ACCEPTED (proved; relative to M25's line system and M64's syzygy)" and re-derives the result from
+  the stage-9 conditions as raw Taylor coefficients of T and D (total degree <= 5, odd transverse degree; 28 + 28
+  rows), the identity A'.grad(T/W^2) = B.grad(D/W^2) (d3987f71, ACCEPTED), and the implicit function theorem. It says:
+  "The harmonic elimination (M25 Prop. 2 (i): ...) is not even needed for the count." The lane's
+  `closure_audit.md` Sec. 2 does use Prop. 2 (i), which is ACCEPTED for all n (M71 v9; e3024e53's covers-entry).
+- From M25 the proof uses Lemma 1 (E <=> Delta chi = T = D = 0 on W != 0), Sec. 2.1-2.2 (the harmonic expansion and
+  the 25 + 18 coordinates of stage <= 9) and (E0) (for a1), all in 0daabb1d (ACCEPTED, M71 v11). A coefficient of
+  degree d of T or D sees only jets of stage <= d + 4 because both are of order 4 in chi (M71 v9, Lemma S): no stage
+  statement of Prop. 2 (ii) is needed. Not used: Prop. 2 (ii) and its "iff", the Count (X40 gets one D row per level
+  from the syzygy, not from M25's Count), Props. 4-5, `linesys.py`'s machinery. M25's engine enters only as a
+  cross-check (the 43 coordinates; rank 37 of the 56 raw rows at the rational sheet, `full_jet_arc.py`).
+- **Decision: the footing is ACCEPTED, and e6dbe69f's grade ACCEPTED stands**, whether or not the footing rule applies
+  to tools. Graph: e6dbe69f depends on d3987f71 and 0daabb1d; e3024e53 moved from `depends_on` to `checked_by`; a
+  note names the footing.
+- README (a proposal, not edited): in "Evidence, levels, grades, status", after the footing rule: "The rule applies to
+  tools through the part a result uses: where a tool's evidence is split by `covers`, the grade of the part used
+  limits the result's grade and the note names that part; tools still cap no level."
+
+### Graph changes of the second reading
+
+- 30948700 "Theorem 1, container form: (AX)(i) replaced by pi(E_T(R))": evidence grade none -> ACCEPTED (SR1); note
+  rewritten; the C2 note points to e78f3c05 (SR2).
+- New e78f3c05 "Identification nr2 = q/2, ni2 = -r/2 (M40's jets and the line coordinates)" (lemma, Q2 invariant
+  jets; after 892a2711 in `layout.toml`): proved, entries as in SR2.
+- 388e24d8 "M40's engine": the M40 v4 entry moved to e78f3c05; note.
+- 13aaadad, b439afee (both entries), 9ce2c912, c6e4bc52 (all three entries): `depends_on` e78f3c05; notes point to
+  it. Levels and grades unchanged.
+- e6dbe69f "Bounded stage-9 continuation at smooth crossing fibres (X40)": footing (SR3).
+- `swarm/sw facts check`: 0 errors, 1 known warning (0e3b3ff8).
+
+### Open ends
+
+- The unconditional restricted form (SR2): "no field as in Theorem 1 has, at some crossing, data outside
+  pi(E_T(R)) cup (pi(E_A(R)) x {0})" would be a new fact of group Theorem 1 with no open hypothesis; then E_A (I70)
+  is the s0 = 0 counterpart of M81's work, and the first target is needed only on pi(E_A(R)).
+- e78f3c05 for s0 != 0: one referee reading of `ref_u2jet_sym.py` (60 lines, under a second) would give it a grade;
+  R11 I71 (a) is then a hand route, no longer needed for C2. I71's premise ("now engine comparisons only") is out of
+  date.
