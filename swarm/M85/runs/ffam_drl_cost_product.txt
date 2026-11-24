@@ -1,0 +1,3 @@
+== ffam.py drl, J_1 = I + theta, theta = product, at 65521: cost; Tue 24 Nov 12:48:00 EST 2026
+p = 65521, line g6, chart rtP, theta = T*Z, k = 1, drl, variables Q,Up,Vp,Z,zg,T,t: 722 basis elements, 104.6 s, max rss 526036 kB; leading monomials sha256 ed61d45f139a5242
+p = 65521, line g6, chart utP, theta = T*U, k = 1, drl, variables Q,V,R,U,zg,T,t: msolve NO ANSWER (timeout after 140 s (killed)) after 140 s: unfinished

@@ -1,0 +1,8 @@
+== fams_local.sh Bn k=1 drl, 72 CRT primes; Tue 24 Nov 12:52:02 EST 2026
+p = 2147482943, line g6, chart Bn, theta = n, k = 1, drl, variables a2,a3,sig,mp,zg,n,t: 424 basis elements, 6.9 s, max rss 78904 kB; leading monomials sha256 a126a33542be4a46
+p = 2147482937, line g6, chart Bn, theta = n, k = 1, drl, variables a2,a3,sig,mp,zg,n,t: 424 basis elements, 7.1 s, max rss 78804 kB; leading monomials sha256 a126a33542be4a46
+p = 2147482921, line g6, chart Bn, theta = n, k = 1, drl, variables a2,a3,sig,mp,zg,n,t: 424 basis elements, 6.9 s, max rss 78728 kB; leading monomials sha256 a126a33542be4a46
+p = 2147482877, line g6, chart Bn, theta = n, k = 1, drl, variables a2,a3,sig,mp,zg,n,t: 424 basis elements, 6.8 s, max rss 79116 kB; leading monomials sha256 a126a33542be4a46
+p = 2147482873, line g6, chart Bn, theta = n, k = 1, drl, variables a2,a3,sig,mp,zg,n,t: 424 basis elements, 7.6 s, max rss 78632 kB; leading monomials sha256 a126a33542be4a46
+p = 2147482867, line g6, chart Bn, theta = n, k = 1, drl, variables a2,a3,sig,mp,zg,n,t: 424 basis elements, 8.0 s, max rss 78944 kB; leading monomials sha256 a126a33542be4a46
+p = 2147482859, line g6, chart Bn, theta = n, k = 1, drl, variables a2,a3,sig,mp,zg,n,t: 424 basis elements, 7.2 s, max rss 79104 kB; leading monomials sha256 a126a33542be4a46

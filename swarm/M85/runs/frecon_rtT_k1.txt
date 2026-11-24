@@ -1,6 +1,18 @@
-== frecon.py rtT k=1 (theta = T), degrevlex with t a variable, 28 CRT primes; Tue 24 Nov 12:36:26 EST 2026
-unit rtT, theta = T, k = 1, variables Q,Up,Vp,Z,zg,T,t, order dp: 31 primes; full basis 95 elements; primes with another set of leading monomials (dropped): []
+== frecon.py rtT k=1 (theta = T), degrevlex with t a variable, 72 CRT primes; Tue 24 Nov 12:46:42 EST 2026
+unit rtT, theta = T, k = 1, variables Q,Up,Vp,Z,zg,T,t, order dp: 75 primes; full basis 95 elements; primes with another set of leading monomials (dropped): []
    hold-out primes with the common leading monomials: [65521, 65519, 1000003]
-   reconstructed over Q from 28 primes (868 bits; bound 434 bits): 10097 terms, largest numerator/denominator 434 bits; failures 174 (must be 0); validated at [65521, 65519, 1000003]
-RECONSTRUCTION FAILED (more primes needed): no verification run; unfinished
-Tue 24 Nov 12:36:28 EST 2026
+   reconstructed over Q from 72 primes (2232 bits; bound 1116 bits): 10097 terms, largest numerator/denominator 529 bits; failures 0 (must be 0); validated at [65521, 65519, 1000003]
+   denominators of G: prime factors [2, 3, 5, 7, 11, 13, 17, 19, 23, 41, 43, 59, 67, 419, 953, 2659, 22739, 33893, 55073, 1536023, 1204788321747142378058605932969915845287038476624594940577]; divisible by 65521: False, by 65519: False
+   generators of J_k over Q: 23 rows, 6662 terms; terms whose support differs from the rows modulo 2147483629: 0 (must be 0); guard g = 8t^2 + 6t
+   G: sha256 a11252f30ef6d7de (of the Singular string)
+   Singular over Q (54 s):
+      G0 all leading coefficients 1: 1
+      G2 generators of J_k not reducing to 0 modulo G: 0 of 25
+      G1 sizes 95 95
+      G1 lead(G) in lead(std(G)): 1
+      G1 lead(std(G)) in lead(G): 1
+      DIM 2 mult 43
+      (G'3) at 65521 by Singular alone: G mod q in J_k mod q: 0 of 95 not reducing to 0; G mod q is a Groebner basis: 1 1; J_k mod q in (G mod q): 0 of 25 not reducing to 0; (4 s)
+      (G'3) at 65519 by Singular alone: G mod q in J_k mod q: 0 of 95 not reducing to 0; G mod q is a Groebner basis: 1 1; J_k mod q in (G mod q): 0 of 25 not reducing to 0; (3 s)
+FRECON rtT k=1: (T2) in family form HOLDS at 65521 and 65519: Z_(q)[t, zg, x]/J_1 has no q-torsion at any maximal ideal above q (no exceptional residue class)
+Tue 24 Nov 12:47:50 EST 2026
