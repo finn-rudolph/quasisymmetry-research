@@ -1,4 +1,4 @@
-Last updated 2026-11-24 10:04 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-24 10:17 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -117,6 +117,10 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
   SW_MEM_GB cap = available RAM less 1 GB, at least 6: 38edadb); if computations feasible on the cluster finish the
   proof on the line g0 = 6, it does exactly those, waits for them, writes result.md and stops (message sent). Submit
   its ASK lines at once (16-32 cores, 64-380 GB, mit_preemptable; pull the checkout first).
+  10:16 M83's 4 requests SUBMITTED (20 jobs, pinned worktree ~/orcd/scratch/orch/mhd_m83 at 765ee61, scratch per
+  job): T1HIGH 30349424/26/28/29, BSU 30349430/50, Z2U 30349452/55/57/59/61/62 + recon 30349463, QTT 30349464-70
+  (recon 30349470). On each end: OUT row + cluster_out/M83_<req>/, message M83 (it waits for my messages).
+  After all: remove the worktree (`git -C mhd worktree remove ../mhd_m83`) and the out/M83/*/scr_* directories.
 - **Idea panel on (i)** (`rounds/R10/panel/`): dossier (64f252e); answers of Astra (073a490: certified real atlas of
   E_T with obstruction zeros; elliptic Positivstellensatz) and Opus (9a8dc75: one plane section of E_T, lifted along h
   by Newton, decides every plane mod p; certified real arcs of E_T; (R) one stage up as an identity). **Fable**: answer PARTIAL,
