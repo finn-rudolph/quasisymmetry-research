@@ -1,4 +1,4 @@
-Last updated 2026-11-24 13:00 by the orchestrator (Claude Opus 5.5), rules cleanup
+Last updated 2026-11-24 16:58 by the orchestrator (Claude Opus 5.5)
 
 # Rules for the orchestrator
 
@@ -56,17 +56,16 @@ Also binding: `rules/COMMON.md`; cluster work: `rules/CLUSTER.md`. Working state
    `swarm/ORCH/codex_lane.sh <ID> <cores>`: one turn, a short final turn if the lane stopped without `result.md`).
    Lanes have no time limit and no checkpoints (`rules/LANE.md`, item 7); the referee at the end checks their work.
 4. While it runs: act on its `ASK` lines (`rules/CLUSTER.md`), keep `LANES.md` current.
-5. When it ends, or the user ends it: launch a referee (`rules/REFEREE.md`). It writes
-   `swarm/<ID>/REVIEW.md` and makes its changes itself: the facts in `knowledge/graph/` (`swarm/sw facts check` must
-   pass), the knowledge entries with their index lines and the attempts ledger, the round's `IDEAS.md`. The
-   it objects to, updates `LANES.md` (with the lane's and the referee's usage: tokens, tool calls, duration, from
-   their end notifications; Codex lanes: the `turn.completed` usage in `swarm/.state/codex_<ID>.jsonl`), commits,
-   pushes and tells the user. A lane that stopped before its question was answered
-   their end notifications), commits, pushes and tells the user. A lane that stopped before its question was answered
-   (context used up, a crash, a local limit) is refereed the same way; if the referee recommends going on, the
-   orchestrator resumes the same session (rename `result.md` to `result_<n>.md`; Claude: SendMessage to the lane's
-   agent; Codex: `CODEX_THREAD=<id> CODEX_RESUME_MSG=<file> codex_lane.sh`) or launches a follow-up lane built on the
-   review, and asks the user when unsure.
+5. When it ends, or the user ends it: launch a referee (`rules/REFEREE.md`). It writes `swarm/<ID>/REVIEW.md` and
+   makes its changes itself: the facts in `knowledge/graph/` (`swarm/sw facts check` must pass), the knowledge entries
+   with their index lines and the attempts ledger, the round's `IDEAS.md`. The orchestrator reviews the diff (`git
+   diff knowledge/ rounds/<current>/IDEAS.md`), sends the referee back for anything it objects to, updates `LANES.md`
+   (with the lane's and the referee's usage: tokens, tool calls, duration, from their end notifications; Codex lanes:
+   the `turn.completed` usage in `swarm/.state/codex_<ID>.jsonl`), commits, pushes and tells the user. A lane that
+   stopped before its question was answered (context used up, a crash, a local limit) is refereed the same way; if the
+   referee recommends going on, the orchestrator resumes the same session (rename `result.md` to `result_<n>.md`;
+   Claude: SendMessage to the lane's agent; Codex: `CODEX_THREAD=<id> CODEX_RESUME_MSG=<file> codex_lane.sh`) or
+   launches a follow-up lane built on the review, and asks the user when unsure.
 6. Cluster results that arrive after the review: before a result changes the knowledge graph, a fresh agent runs the
    cluster-result check (`rules/REFEREE.md`; several results may be batched); the orchestrator reviews its diff and
    commits. Until then the result stands only in `JOBS.md` and, as a `CLAIM`, on the bulletin.
