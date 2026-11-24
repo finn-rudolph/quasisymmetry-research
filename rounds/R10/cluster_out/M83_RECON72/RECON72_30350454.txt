@@ -1,0 +1,21 @@
+cluster_out.py copy of job 30350454 (request M83/RECON72), 11-24 10:57 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30350454|M83-RECON72-Bn|mit_preemptable|COMPLETED|0:0|00:13:12|12:00:00|2026-11-24T10:40:41|2026-11-24T10:53:53|1|node4509|16|64G||~/orcd/scratch/orch/mhd_m83|~/orcd/scratch/orch/mhd_m83/../out/M83/RECON72/Bn.out
+30350454.batch|batch||COMPLETED|0:0|00:13:12||2026-11-24T10:40:41|2026-11-24T10:53:53||node4509|16||2229708K||
+30350454.extern|extern||COMPLETED|0:0|00:13:14||2026-11-24T10:40:41|2026-11-24T10:53:55||node4509|16||||
+
+== Slurm log Bn.out (1171 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd_m83/../out/M83/RECON72/Bn.out
+host node3616 job 30350454 restart 0 start 2026-11-24T10:31:27-05:00 checkout 765ee61c: M83_SCRATCH=../out/M83/RECON72/scr_Bn swarm/M83/cluster/job.sh recon Bn 1 72 16 900
+== job.sh recon Bn 1 72 16 900; 2026-11-24 10:31; msolve ~
+[2026-11-24T10:33:12.056] error: *** JOB 30350454 ON node3616 CANCELLED AT 2026-11-24T10:33:12 DUE TO PREEMPTION ***
+host node4509 job 30350454 restart 1 start 2026-11-24T10:40:42-05:00 checkout 765ee61c: M83_SCRATCH=../out/M83/RECON72/scr_Bn swarm/M83/cluster/job.sh recon Bn 1 72 16 900
+== job.sh recon Bn 1 72 16 900; 2026-11-24 10:40; msolve ~
+exact rows: sha256 248c1ead32914174 (local: 248c1ead32914174)
+rows_full.py: 23 rows, 36696 terms -> ../out/M83/RECON72/scr_Bn/rows_Q_full.json
+toric chart Bn, theta = n, k = 1, order a2,a3,sig,mp,zg,n,t: minimal leading monomials (without zg) 21; reconstructed from 72 primes (2232 bits); largest numerator/denominator 1116 bits (bound 1116); failures 54449 (must be 0)
+RECONSTRUCTION FAILED (more primes needed): no verification run
+== end rc=0 2026-11-24 10:53
+rc=0 end 2026-11-24T10:53:51-05:00
+
