@@ -1,4 +1,4 @@
-Last updated 2026-11-24 15:46 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-24 16:37 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -130,7 +130,7 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
   agent (ORCH.md). M85 jobs: CERTP 30365374-81 (rtP done, D = 1 at both primes), FRECON 30367045-50 (worktrees
   mhd_m85a, mhd_m85b; remove after). M83's kept jobs: RECON72 utT 30350455, T1HIGH 30349424, QTT cert 30349464.
 - **M85** (Fable xhigh, launched 11:46 on the user's go; follow-up of M83 on g0 = 6): STOPPED 15:31 (context; result.md
-  Sec. 6 = how to put the pending answers in). Its referee RUNNING since 15:33 (Opus xhigh, cores 12-15). Then (ask the
+  Sec. 6 = how to put the pending answers in). Referee DONE 16:36 (883e74d; REVIEW.md Open ends 1-2). Then (ask the
   user): a follow-up agent puts in CERTP, RADP, FRECON nr2wt, FRECON2, FRECON3 (30380457) and decides item 3 (t = 3).
   Worktrees mhd_m83, m83b, m83c, m85a-e on the cluster: remove when their jobs are done. X41/sigma11_ratio_Q full: OOM
   at 32G after 42 h, not resubmitted (for the I43 follow-up to decide). Next free IDs: M86, X42, S2.
@@ -141,7 +141,7 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
   artefact, not physics. Question for the follow-up: is there a characteristic-0 way (generic statement over
   Q(h0, g0), or a real/complex specialisation argument) under which only the special loci meeting D_ell need work?
   Then special lines with 0 < g0/h0 < 4 drop out of the plane program. Put into rounds/R10/IDEAS.md once M85's
-  referee (which edits IDEAS.md now) is done; ask the referee's view too.
+  referee is done. DONE: I69, verdict: does not work within a one-prime method (circular); the cure is the family form.
 - **Idea panel on (i)** (`rounds/R10/panel/`): dossier (64f252e); answers of Astra (073a490: certified real atlas of
   E_T with obstruction zeros; elliptic Positivstellensatz) and Opus (9a8dc75: one plane section of E_T, lifted along h
   by Newton, decides every plane mod p; certified real arcs of E_T; (R) one stage up as an identity). **Fable**: answer PARTIAL,
