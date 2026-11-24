@@ -1,0 +1,18 @@
+cluster_out.py copy of job 30349430 (request M83/BSU), 11-24 10:29 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30349430|M83-BSU-Bs_cert|mit_preemptable|COMPLETED|0:0|00:03:49|12:00:00|2026-11-24T10:19:49|2026-11-24T10:23:38|0|node2100|16|64G||~/orcd/scratch/orch/mhd_m83|~/orcd/scratch/orch/mhd_m83/../out/M83/BSU/Bs_cert.out
+30349430.batch|batch||COMPLETED|0:0|00:03:49||2026-11-24T10:19:49|2026-11-24T10:23:38||node2100|16||4284684K||
+30349430.extern|extern||COMPLETED|0:0|00:03:49||2026-11-24T10:19:49|2026-11-24T10:23:38||node2100|16||||
+
+== Slurm log Bs_cert.out (770 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd_m83/../out/M83/BSU/Bs_cert.out
+host node2100 job 30349430 restart 0 start 2026-11-24T10:19:51-05:00 checkout 765ee61c: M83_SCRATCH=../out/M83/BSU/scr_cert swarm/M83/cluster/job.sh cert 65521 Bs 1 16 80000
+== job.sh cert 65521 Bs 1 16 80000; 2026-11-24 10:19; msolve ~
+p = 65521, line g6, chart Bs, theta = n, k = 1, order a2,a3,sig,m,zg,n,t: degrevlex basis of J_2 with t a variable: 269 elements, 218.0 s, max rss 4109196 kB
+p = 65521, line g6, chart Bs, theta = n, k = 1, order a2,a3,sig,m,zg,n,t: D(t) of degree 0 with D(t) theta^1 in J_2; certificate reduce(D theta^k, G) == 0: 1; 1 s Singular
+   factors of D mod p: (constant: no exceptional value)
+   D = 1*t^0  [sha256 091aac733cb8f7ab]
+== end rc=0 2026-11-24 10:23
+rc=0 end 2026-11-24T10:23:38-05:00
+
