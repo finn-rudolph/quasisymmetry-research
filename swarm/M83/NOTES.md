@@ -1,8 +1,8 @@
-Last updated 2026-11-23 19:52 by M83 (Claude Fable 5.2)
+Last updated 2026-11-23 20:10 by M83 (Claude Fable 5.2)
 
 # M83 notes
 
-Status (2026-11-23 19:52): STOPPING at the budget. Gate answered; theorem.md and result.md written; no runs going. Continue from result.md "Next steps".
+Status (2026-11-23 20:10): STOPPED at the budget. Gate answered; theorem.md and result.md final; no runs going, no cluster request registered. Continue from result.md "Next steps".
 
 ## Setup
 - Inputs regenerated into `scratch/` (sha256 equal to `prior/runs/inputs_sha256.txt`):
@@ -117,3 +117,19 @@ level (one line; mod p; internally checked by two engines and two charts), not r
 - `cluster/README.md`: N1PLANE and JKPLANE prepared, NOT registered.
 - Timing for a successor: `jkh_family.py` (weighted-homogeneous J_3^h over the line, block order): 357 elements,
   27 s, 14 MB of output per prime (`runs/jkh_family_k3.txt`); the affine chart nr2 needs 3 s per prime.
+
+## Final round (19:55-20:12)
+
+- Two more lines mod 65521 (`runs/jk_family_other_lines.txt`): on (5, t) and (1 + t, 2 + 3t) the special values of
+  direction (2,3,1,1,1), chart nr2, are the guards and the points with g0 = 6h0 or g0 = 9h0, as predicted. Line B
+  with k = 4 unfinished (900 s limit; its orphaned msolve was killed by PID: `swarm/sw run`'s timeout does not
+  kill msolve started through qslib.run_msolve, check with ps after a timeout).
+- Components over Q(t) (`runs/top_components.txt`): C_b = (-16/3, -16/3), C_a = (-76, 68)/(9t - 6) in chart nr2
+  coordinates (a2v/nr2^2, s1v/nr2): C_a leaves the chart at t = 2/3; t = 1 is not visible in the top forms.
+- `runs/check_gb_point.txt`: the reconstructed G against Singular std over Q at five rational t0: same ideals.
+- `runs/h0_spot.txt`: the four core polynomials over Q without a4v, a5v, a6v are rational multiples of the
+  reconstructed rows r0, r3, r8, r18, term by term (exact).
+- `runs/gate1_N10_w24112_nr2.txt`: chart nr2 of weights (2,4,1,1,2): dim 1, mult 7, tau^4 in I, tau^3 not, the same
+  at t = 12345, 16089, 31962, 32763. The natural next chart (result.md Next steps 4).
+- Mistake to avoid: a wait loop with `pgrep -f <string of its own command line>` matched itself and ran to its
+  timeout; wait on the PID (`kill -0`).

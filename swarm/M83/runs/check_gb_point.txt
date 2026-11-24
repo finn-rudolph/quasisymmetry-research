@@ -1,0 +1,6 @@
+== check_gb_point.py: recon_gb.py's G at rational points against Singular std over Q of J_3(t0), chart nr2; Mon 23 Nov 20:01:36 EST 2026
+t0 = 7: elements of G(t0) not in J_3(t0): 0; generators of J_3(t0) not in (G(t0)): 0; reduced bases of 14 and 14 elements; leading ideals equal: True
+t0 = 31962: elements of G(t0) not in J_3(t0): 0; generators of J_3(t0) not in (G(t0)): 0; reduced bases of 14 and 14 elements; leading ideals equal: True
+t0 = 5/2: elements of G(t0) not in J_3(t0): 0; generators of J_3(t0) not in (G(t0)): 0; reduced bases of 14 and 14 elements; leading ideals equal: True
+t0 = -1/3: elements of G(t0) not in J_3(t0): 0; generators of J_3(t0) not in (G(t0)): 0; reduced bases of 14 and 14 elements; leading ideals equal: True
+t0 = 123/7: elements of G(t0) not in J_3(t0): 0; generators of J_3(t0) not in (G(t0)): 0; reduced bases of 14 and 14 elements; leading ideals equal: True

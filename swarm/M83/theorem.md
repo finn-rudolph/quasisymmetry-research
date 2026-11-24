@@ -1,4 +1,4 @@
-Last updated 2026-11-23 19:49 by M83 (Claude Fable 5.2)
+Last updated 2026-11-23 20:10 by M83 (Claude Fable 5.2)
 
 # M83: lemmas for turning the mod-p UNIT of the (ii-a) first target into a proof, and the proof skeleton
 
@@ -178,6 +178,9 @@ S/J has p-torsion at the point (p, x) (the class of p x - 1, a unit there), and 
   leading monomials, Lemma G (Lambda = the local ring of Spec B' at Pbar) gives (T2) at all boundary points of the
   chart over Pbar, for all arcs through Pbar. The exceptional set is a curve of the plane mod p, known from the
   basis: the *special locus* of the direction (Sec. 6).
+- (i') (exact, cheaper) by Lemma G' the basis need not be computed over Q(h0, g0): reconstruct a monic G from
+  Groebner bases modulo several primes and verify (G'1), (G'2) over Q(h0, g0) (remainders 0). Done on the line
+  g0 = 6 over Q(t) in Sec. 7.
 - (ii) (exact, one arc) the same over Q at one rational P with Lambda = Z_(p): (T2) for that P only.
 - (iii) (CLAIM) the leading monomials of J_k at the same rational points modulo several primes: equal leading
   ideals at five primes make (G2) plausible and say nothing about (G1).
@@ -279,8 +282,8 @@ set statement; five points). Either formulation may be used; the ratio form need
    The order k is 1 where tau lies in I(Pbar) at the boundary point ("L0 = 0"); it is 3 on the component C_b of
    direction (2, 3, 1, 1, 1) (Sec. 7).
 3. *Special locus.* For a direction, a chart and an order k: the Pbar where a leading coefficient of the family
-   Groebner basis of J_k or J_{k+1} vanishes. It is a curve of the plane mod p (on the line g0 = 6, direction
-   (2, 3, 1, 1, 1), chart nr2: the two points g0 = 6h0 and g0 = 9h0, Sec. 7). Over a special Pbar the global
+   Groebner basis of J_k or J_{k+1} vanishes. It is a curve of the plane mod p (for direction (2, 3, 1, 1, 1), chart nr2, on
+   three lines: the lines g0 = 6h0 and g0 = 9h0, Sec. 7). Over a special Pbar the global
    criteria (Lemma F, Lemma G) apply only to arcs P with the Hilbert function of Pbar, i.e. arcs inside a
    characteristic-0 curve that reduces to the special curve and carries the same structure (checked over Q at the
    two rational points of Sec. 7). For an arc that leaves that curve they do not apply; (T2) is then a local
@@ -319,14 +322,24 @@ Scripts `work/`, logs `runs/` (commands in the log headers). Rows mod p from `ch
   J_3(t0), so (T1) holds with k = 3 at all boundary points of the chart (Remark 6), and J_3(t0) has the generic
   leading ideal. The open place t = 31962 is not special. At t = 1 and t = 2/3, tau^3 still lies in I(t0), but the
   structure changes (at 2/3 the component C_a leaves the chart: multiplicity 4; `runs/gate1_N10_special.txt`).
+- The components over Q(t) (Singular, top forms of the reconstructed rows; `runs/top_components.txt`), chart nr2:
+  C_b: (a2v/nr2^2, s1v/nr2) = (-16/3, -16/3); C_a: (a2v/nr2^2, s1v/nr2) = (-76, 68)/(9t - 6). C_a leaves the chart at
+  t = 2/3, which explains that special value; t = 1 is not visible in the top forms.
+- Two more lines mod 65521, chart nr2 (`runs/jk_family_other_lines.txt`): on (h0, g0) = (5, t) and on
+  (1 + t, 2 + 3t) the family bases of J_3 have the same 15 minimal leading monomials, and their leading coefficients
+  vanish only on the guards and where g0 = 6h0 or g0 = 9h0 (t = 30, 45; t = -4/3, -7/6), as predicted from the line
+  g0 = 6. So on three lines the special locus of this direction is the pair of lines g0 = 6h0, g0 = 9h0 (CLAIM).
 - Characteristic 0. The three top pieces of the 23 rows over Q[t] were reconstructed from 8 primes and validated
   at 4 (`work/recon_rows.py`; coefficients of at most 36 bits from a 248-bit modulus; denominators prime to 65521);
-  this replaces an exact run of the generator and is not exact data in the sense of the rules.
+  this replaces an exact run of the generator and is not exact data in the sense of the rules. (Exact spot check,
+  `runs/h0_spot.txt`: the four core polynomials over Q that contain none of a4v, a5v, a6v are rational multiples of
+  the reconstructed rows r0, r3, r8, r18, term by term; the other 19 rows pass through the eliminations.)
   (a) Lemma G' on the whole line (`work/recon_gb.py`, `runs/recon_gb_nr2_k3.txt`). G: for each of the 14 minimal
   leading monomials of J_3 (chart nr2, no inverse row) one element of the block-order basis, reconstructed over
   Q[t] from msolve bases at 28 primes (868 bits; coefficients of at most 125 bits; validated at 65521, 65519,
   1000003). Verified in Singular over Q(t): (G'1) std(G) has the 14 leading monomials of G; (G'2) all generators of
-  J_3 reduce to 0 modulo G. The leading coefficients of G factor over Q into t, t - 1, 3t - 2, 4t + 3 only; the
+  J_3 reduce to 0 modulo G. (Cross-check: at t0 = 7, 31962, 5/2, -1/3, 123/7 the ideal of G(t0) equals J_3(t0),
+  computed by Singular std over Q directly; `runs/check_gb_point.txt`.) The leading coefficients of G factor over Q into t, t - 1, 3t - 2, 4t + 3 only; the
   integer denominators of G have the prime factors 2, 3, 5, 7, 17, 29, 37, 61, 67, 12756917. So for p = 65521 and
   every point t0 of the line mod p, of any residue degree, other than 0, 1, 2/3, -3/4: G is monic over the local
   ring Lambda of Spec Z_(p)[t] at t0, (G'3) holds (G mod p consists of elements of J_3 mod p, and J_3 mod p lies in
@@ -348,6 +361,11 @@ Scripts `work/`, logs `runs/` (commands in the log headers). Rows mod p from `ch
   `runs/jkh_lm_primes.txt`); a scan of the whole line modulo 251 and 257 finds 10 and 17 values where the
   weighted-homogeneous J_3^h is not generic (`runs/scan_special_small.txt`), all but t = 2/3 (and t = 1 in the
   chart nr2) sitting on nr2 = 0 (`runs/gate1_N10_special251.txt`, `runs/j3_lm_special251.txt`).
+- Another chart, not carried through: nr2 = 1/tau with M72's weights (2, 4, 1, 1, 2). At t = 12345, 16089 (an escape
+  place of V9 with exactly these pole orders), 31962 and 32763 the chart ideal of the full rows has the same
+  invariants: boundary of dimension 1, multiplicity 7, tau^4 in I(t), tau^3 not (`runs/gate1_N10_w24112_nr2.txt`).
+  So k = 4 there, again independent of the escape places; this chart contains the cone treated above and the
+  measured sheet types (2,4,1,1,2), (4,6,2,2,2), (6,11,3,3,4). Its families J_4, J_5 were not computed.
 - Stratum (n) on this line: the 23 stage-10 rows restricted to nr2 = 0 (ratio form), with t an unknown and the
   guard polynomial inverted, are the unit ideal modulo 65521 (msolve -g 2 and Singular std, 1 s; `runs/n1_line.txt`,
   `work/n1_line.py`): no zero of the rows on nr2 = 0 over any point of the line, so (n) is void there. (The nine

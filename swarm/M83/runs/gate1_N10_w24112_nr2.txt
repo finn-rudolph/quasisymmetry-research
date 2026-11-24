@@ -1,0 +1,5 @@
+== gate1.py, stage 10, chart nr2 of weights (2,4,1,1,2) (M72's), g0 = 6, p = 65521: generic t and the escape places 16089 (2,4,1,1,2), 31962, 32763 = 5/2; Mon 23 Nov 20:09:48 EST 2026
+t0 = 12345, weights [2, 4, 1, 1, 2, -1], chart nr2; 24 rows I: dim 1 mult 7 top: dim 2 mult 7 I+tau^1: dim 1 mult 7 I+tau^2: dim 1 mult 7 I+tau^3: dim 1 mult 7 I+tau^4: dim 1 mult 7  1: 0 2: 0 3: 0 4: 1 5: 1 6: 1 
+t0 = 16089, weights [2, 4, 1, 1, 2, -1], chart nr2; 24 rows I: dim 1 mult 7 top: dim 2 mult 7 I+tau^1: dim 1 mult 7 I+tau^2: dim 1 mult 7 I+tau^3: dim 1 mult 7 I+tau^4: dim 1 mult 7  1: 0 2: 0 3: 0 4: 1 5: 1 6: 1 
+t0 = 31962, weights [2, 4, 1, 1, 2, -1], chart nr2; 24 rows I: dim 1 mult 7 top: dim 2 mult 7 I+tau^1: dim 1 mult 7 I+tau^2: dim 1 mult 7 I+tau^3: dim 1 mult 7 I+tau^4: dim 1 mult 7  1: 0 2: 0 3: 0 4: 1 5: 1 6: 1 
+t0 = 32763, weights [2, 4, 1, 1, 2, -1], chart nr2; 24 rows I: dim 1 mult 7 top: dim 2 mult 7 I+tau^1: dim 1 mult 7 I+tau^2: dim 1 mult 7 I+tau^3: dim 1 mult 7 I+tau^4: dim 1 mult 7  1: 0 2: 0 3: 0 4: 1 5: 1 6: 1 

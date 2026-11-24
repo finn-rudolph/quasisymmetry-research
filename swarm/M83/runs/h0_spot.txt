@@ -1,0 +1,6 @@
+== h0_spot.py: exact spot check of the reconstructed rows against M52's core over Q (core rows without a4v, a5v, a6v), g0 = 6; Mon 23 Nov 20:02:24 EST 2026
+core c0 (402 terms; 160 in the 3 top pieces): equals 1/1179648 times reconstructed row r0
+core c4 (396 terms; 155 in the 3 top pieces): equals 1/11796480 times reconstructed row r3
+core c10 (479 terms; 192 in the 3 top pieces): equals 1/23592960 times reconstructed row r8
+core c22 (480 terms; 192 in the 3 top pieces): equals 1/17694720 times reconstructed row r18
+matches: 4

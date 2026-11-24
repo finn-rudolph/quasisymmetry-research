@@ -1,4 +1,4 @@
-Last updated 2026-11-23 19:50 by M83 (Claude Fable 5.2)
+Last updated 2026-11-23 20:10 by M83 (Claude Fable 5.2)
 
 # M83 result: from the mod-p UNIT of the (ii-a) first target to a proof
 
@@ -21,8 +21,8 @@ proof?**
   chart nr2, **every parameter point (t, 6) with t algebraic, integral at a place v above 65521 and not congruent to
   0, 1, 2/3, -3/4 is closed** (CLAIM; Sec. 3, item 6). The place h0 = 31962 of the gate is among them.
 - **What blocks a proof** (in this order): (1) the list of escape directions (a fan of charts covering all
-  valuation vectors) is not computed; (2) the special loci of each direction (here g0 = 6h0 and g0 = 9h0 on the
-  line), where arcs leaving the special curve need a local analysis in mixed characteristic of the M46-M49 kind;
+  valuation vectors) is not computed; (2) the special loci of each direction (here the lines g0 = 6h0 and g0 = 9h0,
+  seen on three lines), where arcs leaving the special curve need a local analysis in mixed characteristic of the M46-M49 kind;
   (3) the same statements over Q(h0, g0) instead of Q(t) (plane-sized exact computations on top pieces); (4) the
   parameter strata (c1)-(c3), not analysed; (5) hypothesis (H0) (the rows over Z_(p)), a finite check not run.
   None of them is known to fail; (2) is the one that could be a real wall.
@@ -66,11 +66,13 @@ Chart of weights (2, 3, 1, 1, 1) (the pole orders (4, 6, 2, 2, 2) are twice thes
 | 2 | stage-9 limit point at t = 31962 | one embedded point on C_b; two charts agree | `runs/gate3_N9_*.txt` |
 | 3 | (n1): rows on nr2 = 0, t an unknown, guards inverted | unit ideal (msolve, Singular): stratum (n) void on the line | `runs/n1_line.txt` |
 | 4 | J_3, J_4 as families over the line (msolve, block order), chart nr2 | same 15 minimal leading monomials; leading coefficients vanish only at t = 0, -3/4, 1, 2/3; same at 65519. So (T1) with k = 3 and the generic leading ideal at every other t0 | `runs/jk_family_N10.txt`, `jk_family_N10_k4.txt`, `jk_family_checks.txt` |
-| 5 | rows over Q (three top pieces) | reconstructed from 8 primes, validated at 4; denominators prime to p. Not exact data (a run of the generator over Q would be) | `work/recon_rows.py`; `scratch/rows_Q_w23111_K3.json`, sha256 b97e3c46... |
-| 6 | **Lemma G' over Q(t)**: G from 28 primes; std(G) keeps the 14 leading monomials; all generators of J_3 reduce to 0 mod G (Singular over Q(t)); leading coefficients = products of t, t - 1, 3t - 2, 4t + 3; integer denominators with primes 2, 3, 5, 7, 17, 29, 37, 61, 67, 12756917 | (T2) at every t0 mod 65521 other than 0, 1, 2/3, -3/4, for arcs on the line; with 4: no zero over (t, 6) escapes at v with nr2 of maximal (2,3,1,1,1)-rate, for all such t | `work/recon_gb.py`, `runs/recon_gb_nr2_k3.txt`; `scratch/G_Q_nr2_K3.json`, sha256 1c15655a... |
+| 5 | rows over Q (three top pieces) | reconstructed from 8 primes, validated at 4; denominators prime to p. Not exact data (a run of the generator over Q would be). Exact spot check: the four core polynomials over Q without a4v, a5v, a6v (c0, c4, c10, c22) are rational multiples of the reconstructed rows r0, r3, r8, r18 in every term of the three top pieces | `work/recon_rows.py`; `scratch/rows_Q_w23111_K3.json`, sha256 b97e3c46...; `work/h0_spot.py`, `runs/h0_spot.txt` |
+| 6 | **Lemma G' over Q(t)**: G from 28 primes; std(G) keeps the 14 leading monomials; all generators of J_3 reduce to 0 mod G (Singular over Q(t)); leading coefficients = products of t, t - 1, 3t - 2, 4t + 3; integer denominators with primes 2, 3, 5, 7, 17, 29, 37, 61, 67, 12756917 | (T2) at every t0 mod 65521 other than 0, 1, 2/3, -3/4, for arcs on the line; with 4: no zero over (t, 6) escapes at v with nr2 of maximal (2,3,1,1,1)-rate, for all such t | `work/recon_gb.py`, `runs/recon_gb_nr2_k3.txt`; `scratch/G_Q_nr2_K3.json`, sha256 1c15655a...; cross-check: G(t0) and Singular's own std over Q of J_3(t0) generate the same ideal at t0 = 7, 31962, 5/2, -1/3, 123/7 (`runs/check_gb_point.txt`) |
 | 7 | Lemma G over Q at t0 = 7, 777, 12345, 31962, 5/2, -1/3, 2/3, 1 | (G1), (G2) hold at all eight; at 2/3 and 1 with the special leading ideals | `runs/exact_point_nr2_k3.txt` |
 | 8 | special values, whole line mod 251 and 257 | 10 and 17 values for the weighted-homogeneous J_3^h; in the charts on nr2 != 0 only 2/3 (and 1) | `runs/scan_special_small.txt`, `gate1_N10_special251.txt`, `j3_lm_special251.txt` |
 | 9 | leading ideals of J_3, J_3^h, J_4^h at five primes, four t | all equal (superseded by 6) | `runs/j3_lm_primes.txt`, `jkh_lm_primes.txt` |
+| 11 | J_3 (and J_4 on line A) as families over two more lines mod 65521: A (h0, g0) = (5, t), B (1 + t, 2 + 3t); chart nr2 | the same 15 minimal leading monomials; leading coefficients vanish only on the guards and where g0 = 6h0 or g0 = 9h0 (A: t = 30, 45; B: t = -4/3, -7/6), as predicted from the line g0 = 6. So on three lines the special locus of this direction is the pair of lines g0 = 6h0, g0 = 9h0 | `runs/jk_family_other_lines.txt` |
+| 12 | chart nr2 of M72's weights (2, 4, 1, 1, 2), full rows, at t = 12345, 16089 (an escape place with these weights), 31962, 32763 | the same at all four: boundary of dimension 1, multiplicity 7, tau^4 in I(t), tau^3 not: order k = 4, and 16089 is not special either. This chart contains the cone of check 6 and the measured sheet types (2,4,1,1,2), (4,6,2,2,2), (6,11,3,3,4), (2,3,1,1,1); its families J_4, J_5 were not computed (J_2 took 110 s, J_3 more than 1 GB) | `runs/gate1_N10_w24112_nr2.txt`, `runs/survey_chart_nr2.txt` |
 | 10 | core over Q: scaling symmetry in (h0, g0, jets) | none (the exponent-difference matrix has rank 10 = the number of occurring variables; exact, sympy) | `work/grading.py`, `runs/grading.txt` |
 
 ## 4. What failed, and unfinished runs
@@ -81,7 +83,7 @@ Chart of weights (2, 3, 1, 1, 1) (the pole orders (4, 6, 2, 2, 2) are twice thes
   check 6); `runs/jk_sym_N10_s1v_k3.txt` (Singular over F_p(t): killed after 13 min; superseded by check 4);
   `runs/survey_chart_nr2.txt` (other weight vectors: only w = (2, 4, 1, 1, 2), k = 1, 2 done: J_2 != J_1, so the
   order is at least 2 somewhere in that chart; stopped to free memory); `runs/n1_subset.txt` (subsets of rows are
-  harder than all 23: stopped).
+  harder than all 23: stopped); `runs/jk_family_other_lines.txt` (line B, k = 4: stopped by the 900 s limit).
 - First attempt of check 6 with 8 primes: coefficients at the reconstruction bound, verification failed as it
   must; discarded (noted in the log header).
 - Not done: (H0) (the generator over Q); the fan of directions; (c1)-(c3); the stage-10 rank along L on the five
@@ -98,11 +100,17 @@ means; the brief allows a request only as the last step of a skeleton, which thi
 - The stage-10 rows have, in direction (2, 3, 1, 1, 1), a boundary scheme that does not depend on the drop locus of
   the stage-9 cover: the escaping stage-9 sheet at 31962 runs into a thick component that is there for every
   parameter (CLAIM, Sec. 1). Escape of V9 and solvability of stage 10 near infinity are separate questions.
+- The two boundary components over Q(t) on g0 = 6, chart nr2 (`runs/top_components.txt`; Singular over Q(t),
+  reconstructed rows): C_b: (a2v/nr2^2, s1v/nr2) = (-16/3, -16/3); C_a: (a2v/nr2^2, s1v/nr2) = (-76, 68)/(9t - 6).
+  So C_a leaves the chart exactly at t = 2/3 (g0 = 9h0): this special value is a change of chart, not a degeneration
+  of the thick component. The other special value, t = 1, is invisible in the top forms: it comes from the lower
+  pieces.
 - The thick component C_b sits at the parameter-independent point a2v = s1v_raw = -(16/3) nr2^2 (leading order, raw
   s1v), for every t and at every prime tried (CLAIM): all 23 rows vanish to order 4 along a formal curve tangent to
   the boundary there. This looks like the trace at infinity of an explicit formal family, as L is at nr2 = 0.
-- The special values of the direction are rational lines through the origin on the one line tested (g0 = 6h0,
-  g0 = 9h0), although the core has no scaling symmetry (exact, check 10).
+- The special locus of the direction is, on three lines, the pair of lines g0 = 6h0, g0 = 9h0 through the origin
+  (CLAIM, check 11), although the core has no scaling symmetry (exact, check 10): the top pieces seem to depend on
+  g0/h0 only up to scaling. Neither line is a drop line of V9 (g0 = h0, 2h0, 3h0, 5g0 = 12h0).
 - The p-adic route is alive: where it was tested end to end it closes whole residue discs along a line with
   computations of seconds to minutes on top pieces, at one prime. Its cost is in the bookkeeping (directions,
   special curves), not in the size of the rows.
@@ -131,7 +139,9 @@ means; the brief allows a request only as the last step of a skeleton, which thi
 3. **The plane version of check 6 for this direction**: msolve block-order bases of J_3 over F_p[h0, g0] at about 30
    primes (JKPLANE's run, each more than 3 GB: cluster), reconstruction over Q[h0, g0], verification of (G'1), (G'2)
    in Singular over Q(h0, g0). Gives all arcs through non-special points of the plane. Half a day with the cluster.
-4. **The directions**: the tropical prevariety of the 23 rows (supports only; gfan or a custom LP enumeration over
+4. **The directions**: first the chart nr2 of weights (2, 4, 1, 1, 2) (check 12: order 4, boundary of dimension 1;
+   it covers four of the measured sheet types at once): families J_4, J_5 on the line (msolve, block order; needs
+   SW_MEM_GB=6 or the cluster), then check 6 for J_4. Then the tropical prevariety of the 23 rows (supports only; gfan or a custom LP enumeration over
    the Newton polytopes; needs a tool, ask the orchestrator), then per cone the chart, k, checks 4 and 6. The
    measured directions (2, 4, 1, 1, 2), (3, 6, 2, 1, 3), (1, 2, 0, 0, 1), (6, 11, 3, 3, 4) and those with v(nr2) >= 0
    (charts with theta = tau y_nr2) first: about 20 min each on a line with the scripts here. 1-2 days in all.

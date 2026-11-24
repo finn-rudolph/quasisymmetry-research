@@ -1,0 +1,21 @@
+== jk_family.py on two more lines, chart nr2, weights (2,3,1,1,1), k = 3 and 4, p = 65521: line A (h0, g0) = (5, t); line B (h0, g0) = (1 + t, 2 + 3t). If the special curves are g0 = 6h0 and g0 = 9h0: roots 30, 45 on A (guards 0, -40) and -4/3, -7/6 on B (guards -1, -2/3, -10/11); Mon 23 Nov 19:53:25 EST 2026
+p = 65521, w = [2, 3, 1, 1, 1, -1], chart nr2, k = 3: msolve -e 6: basis , 40 elements, 8.7 s
+elements in t alone: []
+minimal leading monomials over F_p(t): 15; sha256 of the list 37265e4922f13878
+degrees of the leading coefficients: max 5; distinct irreducible factors: 4, by degree {1: 4}
+rational roots (candidate special t): [0, 30, 45, 65481]
+   as small rationals where possible: ['0', '30', '45', '-40']
+p = 65521, w = [2, 3, 1, 1, 1, -1], chart nr2, k = 4: msolve -e 6: basis , 40 elements, 13.8 s
+elements in t alone: []
+minimal leading monomials over F_p(t): 15; sha256 of the list 37265e4922f13878
+degrees of the leading coefficients: max 5; distinct irreducible factors: 4, by degree {1: 4}
+rational roots (candidate special t): [0, 30, 45, 65481]
+   as small rationals where possible: ['0', '30', '45', '-40']
+p = 65521, w = [2, 3, 1, 1, 1, -1], chart nr2, k = 3: msolve -e 6: basis , 45 elements, 3.2 s
+elements in t alone: []
+minimal leading monomials over F_p(t): 15; sha256 of the list 37265e4922f13878
+degrees of the leading coefficients: max 5; distinct irreducible factors: 5, by degree {1: 5}
+rational roots (candidate special t): [10919, 11912, 21839, 43680, 65520]
+   as small rationals where possible: ['-7/6', '-10/11', '-4/3', '-2/3', '-1']
+[sw] stopped after 900s (prefix the command with SW_TIMEOUT=<seconds> for a longer limit)
+UNFINISHED (not a result): line B, k = 4: stopped by the 900 s limit of swarm/sw run (msolve at 2.2 GB); the orphaned msolve process was killed by the lane (PID). Lines A (k = 3, 4) and B (k = 3) are complete.
