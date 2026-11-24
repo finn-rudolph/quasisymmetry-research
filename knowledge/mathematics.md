@@ -1,4 +1,4 @@
-Last updated 2026-11-24 08:32 by the cluster-result checker of M81/ARCS (Claude Opus 5.5)
+Last updated 2026-11-24 16:48 by the round-10 close review (Claude Opus 5.5)
 
 # Knowledge base: mathematics (approaches and their limits)
 
@@ -218,7 +218,7 @@ Rewrite an entry when its lesson changes; do not append updates.
   implication (X40 REVIEW verdicts 11, 13); the D_ell scope ACCEPTED (M65 REVIEW verdict 1). With pressure in outline
   (M35's line system). Source: M25, M27, M34, M35, M71 `theorem.md`; referee_round3 M27, M34; `swarm/M35/REVIEW.md`;
   `swarm/X40/REVIEW.md`; `swarm/M65/scope.md`, `REVIEW.md`; `swarm/M71/REVIEW.md`; added 2026-11-18 (extraction from
-  rounds 1-7); rewritten 2026-11-22 by the round-9 knowledge review; Evidence rewritten 2026-11-22 by the referee of M71
+  rounds 1-7); rewritten 2026-11-22 by the referee of M71
 
 ### K63. (AX)(i) for all parameters by direct F4: planes are the wall
 - Lesson: No plane of (AX)(i) fits in 3 GB in any direct-F4 form tried, while lines are cheap. With Q the non-monomial
@@ -229,34 +229,31 @@ Rewrite an entry when its lesson changes; do not append updates.
   Newton polytopes (total degree 27 -> 21, a generic line 3x faster, the plane h0 = 3 not), eight stage-11
   formulations (DRL and weighted; weighted degree 17-19, ~30k pairs). The plane's cost is the second parameter, not the
   order (the in-plane generic line closes at the same degree in 9 s). Do not brief a cluster run of the full system or
-  of a plane calibration. Reducing (i) to its container E_T does not make a plane small: the odd sector is a 6 x 6
-  core, but E_T is large: more than 10^4 points over h = 1 (exact), at least 183889 on the component through M65's
-  real jet (numerical) and a few 1e5 (heuristic) ([[edc3b52d|E_T's component through M65's jet meets h = 1 in >=
-  183889 points (M79)]]); its components through the known F_p-points have degree >= 126 (mod p), and every E_T form
-  (kernel, chart, reduce_ff) died at 3 GB on a line already (M70). One plane was decided by another route: line
-  certificates interpolated to the plane, their finite residual closed by F4 on a curve (X38: h0 = 3 at stage 11, mod
-  two 31-bit primes, about 100 core-h; K67).
-- Scope: msolve 0.11, 3 GB, 65521 / 65519; stage-12 export of a plane > 3 GB. On the cluster: round 7's unsplit
-  symbolic runs in other formulations (M25 AX, M27 AXP1) gave no answer in 22-24 h at up to 380 GB; the free
-  calibration M51's referee named instead of a plane run, M48's C10SYM chart AN (chart Q != 0 of a 3-parameter
-  monomial-pivot core), gave no answer at msolve's 84000 s cap (46 GB, F4 degree 21; `swarm/M48/REVIEW.md` Addendum
-  2026-11-20). By that referee's rule, chart Q != 0 of a 3-parameter monomial-pivot core by F4 in DRL is dead and the
-  direct DRL route for (i) is closed. Not tried on the cluster: CORE10's split charts and the weighted order (M61's
-  request M61/IIA10W tests the weighted order on (ii-a)'s generic chart). The same plane wall: M52's (ii-a) chart AN
-  (K18), M47's (h^, g0)-plane (71 GB, no answer; K61). E_T (M70, msolve 0.11, 3 GB): the s-line (23, 26, t) mod 43
-  through a known E_T point in the kernel form (EC9 + N [w; v], 11 unknowns) and the chart form (F4 degree 13-14), the
-  plane h = 23 mod 43 (F4 degree 14, 123k x 542k), the prior check's reduce_ff form on a plane at 6 GB; weighted
-  orders blocked (no weight vector covers every unknown) ([[29d8475f|E_T mod 43, 53: smooth points on components of
-  degree >= 126 (M70)]]); on the cluster the plane h = 23 mod 43 died at 398 GB in F4 degree 36 (M70/ET_PLANES P43),
-  and the plane h = 1 mod 2^31 - 1 (P31) is not expected to finish: its ideal has degree above 10^4 (M79 REVIEW).
+  of a plane calibration in DRL. Reducing (i) to its container E_T does not help: E_T has more than 10^4 points over
+  h = 1 ([[902f1626|E_T has more than 10^4 points over h = 1 (M79)]]; K79), and its F4 forms gave no answer even on a
+  line on the cluster. One plane was decided by another route: line certificates interpolated to the plane, their
+  finite residual closed by F4 on a curve (X38: h0 = 3 at stage 11, mod two 31-bit primes, about 100 core-h; K67).
+- Scope: msolve 0.11, 3 GB, 65521 / 65519; stage-12 export of a plane > 3 GB (measured under `ulimit -v`, K31). On the
+  cluster: round 7's unsplit symbolic runs in other formulations (M25 AX, M27 AXP1) gave no answer in 22-24 h at up to
+  380 GB; the free calibration M51's referee named instead of a plane run, M48's C10SYM chart AN (chart Q != 0 of a
+  3-parameter monomial-pivot core), gave no answer at msolve's 84000 s cap (46 GB, F4 degree 21; `swarm/M48/REVIEW.md`
+  Addendum 2026-11-20), so by that referee's rule the direct DRL route for (i) is closed. Not tried on the cluster:
+  CORE10's split charts and the weighted order for (i); (ii-a)'s generic chart AN (two parameters) closed in a weighted
+  order where DRL had not (K18, K70). M47's (h^, g0)-plane: 71 GB, no answer (K61). E_T (M70): the kernel form (EC9 + N
+  [w; v], 11 unknowns) and the chart form died at 3 GB on the s-line (23, 26, t) mod 43 (F4 degree 13-14), the plane
+  h = 23 mod 43 in F4 degree 14, the prior check's reduce_ff form on a plane at 6 GB; weighted orders blocked (no weight
+  vector covers every unknown); its components through the two known F_p-points have degree >= 126 ([[29d8475f|E_T mod
+  43, 53: smooth points on components of degree >= 126 (M70)]]). On the cluster (job logs): two lines no answer at
+  80000 s in F4 degree 13 (75-92 GB), the plane h = 23 mod 43 out of memory at 398 GB in F4 degree 36, the plane h = 1
+  mod 2^31 - 1 cancelled (its ideal has degree above 10^4).
 - Evidence: measured. Source: M51 `result.md`, `runs/results.jsonl`, `swarm/M51/REVIEW.md` (items 3, 8, Open ends);
   M60 `result.md`, `swarm/M60/REVIEW.md`; `swarm/M48/REVIEW.md` (Addendum 2026-11-20); `swarm/X38/REVIEW.md` (verdict
-  11); `swarm/M70/REVIEW.md` (verdicts 6-7); `swarm/M79/REVIEW.md` (verdicts 1-4); added 2026-11-19 by the referee
-  of M51; rewritten 2026-11-22 by the round-9 knowledge review and by the referee of M70, 2026-11-23 by the referee of
-  M79
-- Reopen if: the weighted order decides a plane of a split chart at cluster scale (M61/IIA10W), a plane log
-  converges, or a formulation decides a plane of the Q != 0 part locally. Not for E_T: its sections are too large
-  (M79).
+  11); `swarm/M70/REVIEW.md` (verdicts 6-7); `swarm/M79/REVIEW.md` (verdicts 1-4); `rounds/R10/JOBS.md` (M70/ET_LINES,
+  M70/ET_PLANES, M61/IIA10W); added 2026-11-19 by the referee of M51; rewritten 2026-11-24 by the round-10 close
+  review
+- Reopen if: a CORE10 plane (or a plane of its split charts) in a weighted order on the cluster, now that (ii-a)'s
+  generic chart closed that way (msolve master is about 3x faster there, K81); a plane log converges; a formulation
+  decides a plane of the Q != 0 part locally. Not for E_T (K79).
 
 ### K66. (AX)(i) over R: no real mechanism; reality enters Theorem 1 only through the scope D_ell
 - Lesson: Inside the region Theorem 1 uses (D_ell = {g s != 0, g (g - 4h + 4s) > 0}, K6), (i) over R has the
@@ -270,26 +267,23 @@ Rewrite an entry when its lesson changes; do not append updates.
   on D_ell. Do not brief another real-mechanism lane for (i); use D_ell as the domain of real or certified-numerical
   methods (a sample of E_T(R), however large, decides nothing without completeness: Route B's wall).
 - Scope: det S: (h, g) = (1, 6), two certified zeros (M56). E_T(R): 1464 certified points over h = 1, 572 in D_ell,
-  stage 10 decided at each and at 23 arc points (M79, M81 and its cluster run, exact); numerical arcs through all
-  1127 of M79's points (cluster M81/ARCS: 2004 half-arcs of up to 20000 steps, 9.8e6 steps, h in [0.0002, 108], no
-  stop at D_ell's boundary, 63 of them entering D_ell from outside): every row changes sign, no common near-zero of the
-  five rows away from g s ~ 0 and h ~ 0 (N >= 1e-13.7 of the term scale where |g|, |s|, |h| > 0.1; the ten smallest
-  arc minima certified, N 1e-13.5 .. 1e-15.0; M81, numerical); M65's arc h in [0.405, 1.807]. Triples (core[8], core[6], core[5]) and
-  (core[8], core[17], core[6]) at one point each, pairs on h = 1, single rows (core[9] only by a parity argument,
-  CLAIM); the LP at 12 rational points: no row and no constant combination of rows has a sign on a real fibre (CLAIM:
-  msolve's real boxes). Not tested over R: other triples (those with core[9] among them), the general family
-  (`rounds/R9/IDEAS.md` I30), E_T(R)'s components that meet h = 1 in none of the 1464 points. The quadruple
-  core[5, 6, 8, 9] (= span F1..F4) has no common zero over any F_p-point with h g s != 0 at 21 primes 29-113
-  ([[09dced9c|F1..F4 have no common zero on the stage-9 cover (M67)]], census, CLAIM). Isotropy audit (no positive
-  definite form among the loci of (i) except kappa^2 + 4h^2, which has no real point and no known exception):
-  heuristic.
+  stage 10 decided at each and at 23 arc points (M79, M81, exact); numerical arcs through all 1127 of M79's points in
+  both directions (up to 20000 steps, h in [0.0002, 108], 63 entering D_ell from outside; cluster M81/ARCS): every row
+  changes sign, and the five rows have no common near-zero away from g s ~ 0 and h ~ 0 (the ten smallest arc minima
+  certified non-zero); M65's arc h in [0.405, 1.807]. Triples (core[8], core[6], core[5]) and (core[8], core[17],
+  core[6]) at one point each, pairs on h = 1, single rows (core[9] only by a parity argument, CLAIM); the LP at 12
+  rational points: no row and no constant combination of rows has a sign on a real fibre (CLAIM: msolve's real boxes).
+  Not tested over R: other triples (those with core[9] among them), the general family (`rounds/R9/IDEAS.md` I30),
+  E_T(R)'s components that meet h = 1 in none of the 1464 points. The quadruple core[5, 6, 8, 9] (= span F1..F4) has
+  no common zero over any F_p-point with h g s != 0 at 21 primes 29-113 ([[09dced9c|F1..F4 have no common zero on the
+  stage-9 cover (M67)]], census, CLAIM). Isotropy audit (no positive definite form among the loci of (i) except
+  kappa^2 + 4h^2, which has no real point and no known exception): heuristic.
 - Evidence: exact (Krawczyk on M40's model over Q and on CORE10, rerun; an independent interval engine in mpmath;
-  a parametric CORE10 transport matching the jet to 361 digits; at 1237 points a parametric Krawczyk in arb, rerun in
-  the referee's code at all of them) + second engine (JetSys, numerical). Source: `swarm/M56/result.md`, `REVIEW.md`;
+  a parametric CORE10 transport matching the jet to 361 digits; at the 1464 points a parametric Krawczyk in arb,
+  rerun in the referee's code) + second engine (JetSys, numerical). Source: `swarm/M56/result.md`, `REVIEW.md`;
   `swarm/M65/result.md`, `scope.md`, `REVIEW.md` (verdicts 1-5, 8, Errors 1); `swarm/M81/result.md`, `REVIEW.md`
-  (verdicts 1, 4, 6, cluster-result check); added 2026-11-19 by the referee of M56; rewritten 2026-11-22 by the
-  round-9 knowledge review, (the census sentence) by the referee of M67's census, 2026-11-23 by the referee of M81,
-  and (numbers, scope) 2026-11-24 by the cluster-result checker of M81/ARCS
+  (verdicts 1, 4, 6, cluster-result check); added 2026-11-19 by the referee of M56; rewritten 2026-11-24 by the
+  cluster-result checker of M81/ARCS
 - Reopen if: a jet-dependent (Positivstellensatz-type) identity is in hand, or a real structure of the general
   family appears (`rounds/R9/IDEAS.md` I30).
 
@@ -313,7 +307,7 @@ Rewrite an entry when its lesson changes; do not append updates.
     nothing; the image jump persists on an actual stage-9 arc; F5 is no single residue; the contact derivative of the
     level-5 functions is again stage 10;
   - general jets (M66): no identity among the 14 functions, and those odd under the half-turn or y -> -y change sign
-    on the symmetric real set, so only functionals invariant under both can carry a sign.
+    on the symmetric real set, so only functionals invariant under both can carry a sign;
   - one stage up (M74's prior-art check): the odd stage-10 block of M40's model is overdetermined by nine (M66's nine
     odd functionals) and has no jet-independent row in (dP, du11) ([[049269e1|Odd stage-10 block of M40's model
     (M74)]], CLAIM mod p): rank C <= 26 has no stage-10 analogue, so (i) at stage 11 by an identity is closed; what
@@ -335,8 +329,7 @@ Rewrite an entry when its lesson changes; do not append updates.
   fibres: M63 verdicts 8-11, X39 verdict 13, X40 verdicts 2, 6, 7; the odd block one stage up: CHECKS_REVIEW verdicts
   1-3). Source: `swarm/M63/REVIEW.md` (Errors 3), `swarm/X39/REVIEW.md`, `swarm/X40/REVIEW.md`, `swarm/M66/REVIEW.md`
   (verdicts 3, 4, 7), `swarm/M74/PRIOR_ART.md`, `rounds/R10/CHECKS_REVIEW.md` (verdicts 1-3); added 2026-11-21 by the
-  referee of M63; rewritten 2026-11-22 by the round-9 knowledge review, 2026-11-23 by the referee of checks without a
-  lane
+  referee of M63; rewritten 2026-11-23 by the referee of checks without a lane
 - Reopen if: a relation among the five functions on the cover; a grading from the (transversal degree, z-exponent)
   structure that lowers the elimination degree on planes (`rounds/R9/IDEAS.md` I18); a source-preserving contact
   computation that isolates F5 off the crossing (I26); a closure exclusion at a singular fibre (I27).

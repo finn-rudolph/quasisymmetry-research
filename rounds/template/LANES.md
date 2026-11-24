@@ -1,4 +1,4 @@
-Last updated 2026-11-24 13:02 by the orchestrator (Claude Opus 5.5)
+Last updated <YYYY-MM-DD HH:MM> by <agent>
 
 # Round <n>: lanes
 
@@ -10,8 +10,10 @@ Status: opened <date> after round <n-1>'s close. Agreed with the user: <the roun
 
 ## Lanes
 
-Next free IDs: M<n> (Claude), X<n> (Codex). Usage (tokens, tool calls, duration) of each lane and its referee goes into
-its State cell when it ends (`rules/ORCH.md`, "A lane's life" 5).
+Next free IDs: M<n> (Claude), X<n> (Codex). Prior-art checks that launched no lane: <ID> (<one line>;
+`swarm/<ID>/PRIOR_ART.md`). A lane's State cell holds at most about 20 words plus a pointer (`rules/ORCH.md`,
+"Keeping the files clean"); when the lane ends, the usage (tokens, tool calls, duration) of the lane and of its
+referee goes into it (`rules/ORCH.md`, "A lane's life" 5).
 
 | ID | Question | Model, cores | Started | State |
 |---|---|---|---|---|

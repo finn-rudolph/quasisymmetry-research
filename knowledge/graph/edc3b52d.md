@@ -2,10 +2,10 @@
 id = "edc3b52d"
 title = "E_T's component through M65's jet meets h = 1 in >= 183889 points (M79)"
 kind = "side result"
-group = "Q2"
+group = "Q2 E_T"
 tags = ["AX", "num"]
 status = "open"
-updated = "2026-11-23 14:40 by the referee of M79 (Claude Opus 5.5)"
+updated = "2026-11-24 16:57 by the graph cleanup agent of round 10's close (Claude Opus 5.5)"
 statement = """
 The irreducible component over C of E_T (M40's model) through M65's certified real E_T jet over (1, 2.98762817...,
 1.15386001...) (the point of 45dd7b17) meets the plane h = 1 in at least 183889 distinct points."""
@@ -19,7 +19,7 @@ component through M65's jet accepted in outline (numerical) (M79 REVIEW, verdict
 verdict_refs = ["swarm/M79/REVIEW.md#1", "swarm/M79/REVIEW.md#3"]
 note = """
 Numerical monodromy of E_T -> h-line in M70's 11 x 11 kernel form (float64), local runs and the cluster request
-M79/ORBIT (copies of 11:55): 183952 distinct points (closest pair at scaled distance 2.9e-3, closed under
+M79/ORBIT (its outputs as M79 merged them): 183952 distinct points (closest pair at scaled distance 2.9e-3, closed under
 conjugation), 183889 re-verified (residual <= 1e-14 relative to the term scale, scaled condition < 1e13); recount by
 the referee's code. Membership in E_T: 5240 uniform random points certified exactly by the referee, none failed
 ([[902f1626|E_T has more than 10^4 points over h = 1 (M79)]]). The component: every point ends a recorded chain of

@@ -1,4 +1,4 @@
-# Last updated 2026-11-23 13:23 by the referee of M80 (Claude Opus 5.5)
+# Last updated 2026-11-24 16:57 by the graph cleanup agent of round 10's close (Claude Opus 5.5)
 # Layout of the overview rendered by `swarm/sw facts render` (sections, group order, group headings, header).
 # Groups not named here are rendered at the end of the section for the kind of their facts.
 
@@ -48,11 +48,11 @@ groups = ["(AX)", "(AX)(ii-b)", "(AX)(ii-a)", "(AX)(i)", "(AX0)", "(AX0)(ii)", "
 
 [[sections]]
 name = "Side results"
-groups = ["(W)", "One-torus test", "Early constructions"]
+groups = ["(W)", "One-torus test", "Early constructions", "Physical reading"]
 
 [[sections]]
 name = "Open questions (guide Sec. 7 numbering)"
-groups = ["Q2", "Q2 invariant jets", "Q2 symmetric family", "Q3", "Q4", "Q5", "Q5 general axis jets", "Q6-Q9"]
+groups = ["Q2", "Q2 E_T", "Q2 invariant jets", "Q2 symmetric family", "Q3", "Q4", "Q5", "Q5 general axis jets", "Q6-Q9"]
 
 [[sections]]
 name = "Tools and engines (the trust base)"
@@ -85,7 +85,9 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
 "(W)" = "(W) on closed-line surfaces (side question of the user; not the Boozer form)"
 "One-torus test" = "One-torus test, linear (M28 G7; axisymmetric flux tori)"
 "Early constructions" = "Early constructions (rounds 1-3)"
+"Physical reading" = "Physical reading of the crossing data (S1, the user's question; near-axis, M32)"
 "Q2" = "Q2. Proof of (AX)"
+"Q2 E_T" = "Q2: E_T, the container of the failure set of (AX)(i) at stage 10 (M40 Theorem 2): size, real points"
 "Q2 invariant jets" = "Q2: structure of the stage-L conditions of (AX) (invariant crossing jets, M31's line rows)"
 "Q2 symmetric family" = "Q2: the conditions of (AX) near the symmetric jets L (normalized first-order resonances, X41)"
 "Q3" = "Q3. Crossing with W = 0"
@@ -129,10 +131,13 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "80ed3538",  # (AX)(ii-a) first target on h0 g0 (8h0 + g0) != 0
   "ae723db4",  # (AX)(ii-a) first target on h0 g0 (8h0 + g0) != 0, chart L = 0
   "b9112a7a",  # (AX)(ii-a) first target on h0 g0 (8h0 + g0) != 0, chart L != 0
+  "3bf648c8",  # (AX)(ii-a) first target on g0 = 6
   "621bd608",  # (AX)(ii-a) first target on h0 = 1
   "dc3541db",  # (AX)(ii-a) first target on h0 = 0
   "c4655d1a",  # (AX)(ii-a) first target on 8h0 + g0 = 0
   "b99154b5",  # (AX)(ii-a) on h0 = 0 fails at stage 9 at finitely many g0
+  "cec55bc5",  # From a mod-p UNIT to characteristic 0: thick-boundary Nakayama step (M83)
+  "2e47fe33",  # Family form of the thick-boundary Nakayama step; etale and reduced-fibre criteria (M85)
 ]
 "Theorem 1" = [
   "c288533e",  # Theorem 1
@@ -220,10 +225,13 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "796115d9",  # No tested exact non-symmetric equilibrium is QS
   "fd225ecb",  # Exact QS fields that are not answers
 ]
+"Physical reading" = [
+  "2126543d",  # Jet dictionary at an axis-type crossing: torsion, Frenet shear, flux Hessian, sigma' (S1, M32)
+  "5cedd853",  # Near-axis reading of D_ell: g0 v0 = 4 (2 pi (iota - N/M)/(kappa L))^2 (S1, M32)
+]
 "Q2" = [
   "8fed9423",  # Q2. Proof of (AX)
   "ae63ff29",  # Re-centring mechanism (M40 Theorem 2)
-  "dd5bb762",  # Support of (AX)(i) at stage 10 is E_T (M40 Theorem 2)
   "0e3b3ff8",  # M40 Theorem 3: (R) gives (AX)(i) and (AX)(ii-a)
   "accd84a5",  # (R): M40's stage-9 conditions (R_A), (R_B)
   "c9108d5f",  # (R) fails at exceptional parameters
@@ -231,19 +239,22 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "1c454826",  # No sign statement for det S gives (AX)(i) (M56)
   "b7c9bea6",  # At the non-rigid real jets v is not in Pi (M56)
   "45dd7b17",  # (R_A) over R
-  "13aaadad",  # Stage 10 excludes the real E_T jet (M65)
-  "29d8475f",  # E_T mod 43, 53: smooth points on components of degree >= 126 (M70)
-  "902f1626",  # E_T has more than 10^4 points over h = 1 (M79)
-  "edc3b52d",  # E_T's component through M65's jet meets h = 1 in >= 183889 points (M79)
-  "b86eef18",  # E_T(R) meets h = 1 in at least 1127 points, 434 in D_ell (M79)
-  "141d5b89",  # E_T(R) meets h = 1 in at least 1237 points, 544 in D_ell (M79, M81)
-  "9ce2c912",  # Stage 10 excludes the 1237 certified real E_T jets over h = 1 (M81)
-  "9afce359",  # E_T(R) meets h = 1 in at least 1464 points, 572 in D_ell (M79, M81)
-  "b439afee",  # Stage 10 excludes the 1464 certified real E_T jets over h = 1 (M81)
   "d3459ac5",  # Real common zeros of three stage-10 rows in D_ell (M65)
   "09dced9c",  # F1..F4 have no common zero on the stage-9 cover (M67)
   "322e3b60",  # The h0 = s0 escape goes to the cusp z5 (M46 Prop. 5)
   "ca81d136",  # E_10 of (AX)(i), (ii-a) has no component over Q (M41)
+]
+"Q2 E_T" = [
+  "dd5bb762",  # Support of (AX)(i) at stage 10 is E_T (M40 Theorem 2)
+  "13aaadad",  # Stage 10 excludes the real E_T jet (M65)
+  "9afce359",  # E_T(R) meets h = 1 in at least 1464 points, 572 in D_ell (M79, M81)
+  "b439afee",  # Stage 10 excludes the 1464 certified real E_T jets over h = 1 (M81)
+  "902f1626",  # E_T has more than 10^4 points over h = 1 (M79)
+  "edc3b52d",  # E_T's component through M65's jet meets h = 1 in >= 183889 points (M79)
+  "29d8475f",  # E_T mod 43, 53: smooth points on components of degree >= 126 (M70)
+  "141d5b89",  # E_T(R) meets h = 1 in at least 1237 points, 544 in D_ell (M79, M81)
+  "9ce2c912",  # Stage 10 excludes the 1237 certified real E_T jets over h = 1 (M81)
+  "b86eef18",  # E_T(R) meets h = 1 in at least 1127 points, 434 in D_ell (M79)
 ]
 "Q2 invariant jets" = [
   "d23b8cb5",  # Invariant stage 10 is the re-centring condition (M63)

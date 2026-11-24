@@ -1,4 +1,4 @@
-Last updated 2026-11-24 16:13 by the referee of M85 (Claude Opus 5.5)
+Last updated 2026-11-24 16:58 by the round-10 close review (Claude Opus 5.5)
 
 # Knowledge reviews
 
@@ -524,5 +524,57 @@ By the referee of M85 (`swarm/M85/REVIEW.md`, Knowledge changes). One row per en
 
 | Entry | File | Action | Reason |
 |---|---|---|---|
-| K84 | M | rewritten (index line too) | M85 (verdicts 1-10): (T2) in family form has no exceptional classes; Lemma E and Lemma R where bases in Q[x, t] are out of reach; only the roots of D remain, theta = product removes them at corners; reconstruction form (block order) diagnosed; one-prime proofs must close every class whatever the region of interest |
+| K84 | T | rewritten (index line too) | M85 (verdicts 1-10): (T2) in family form has no exceptional classes; Lemma E and Lemma R where bases in Q[x, t] are out of reach; only the roots of D remain, theta = product removes them at corners; reconstruction form (block order) diagnosed; one-prime proofs must close every class whatever the region of interest |
 | attempts.md | A | (ii-a) first target: M85 line | M85 refereed; item 3 pending on nine cluster answers |
+
+## Round 10 close (24 Nov): cleanup of round 10's knowledge changes
+
+By one Opus agent of the round's cleanup cycle (`rules/ORCH.md`, "A round's life" 2), 24 Nov 16:58. Scope: every entry
+that `git diff 436aac3..c666417 -- knowledge/*.md` adds or changes, and `attempts.md` for the statements round 10
+worked on. Sources read: the REVIEWs of M70, M71, X41, M75, M76, S1, M79, M80, M81, M84, M83, M85 (verdicts, errors,
+knowledge changes, open ends), `rounds/R10/CHECKS_REVIEW.md`, `swarm/M72/PRIOR_ART.md`, `swarm/M82/PRIOR_ART.md`,
+`rounds/R10/STRATEGY_i.md` Sec. 0, `rounds/R10/container_theorem.md` Sec. 1, `rounds/R10/LANES.md`, the OUT rows of
+`rounds/R10/JOBS.md` (M61/IIA10W, M70/*, M84/MPLANE, M84/PCAPCK, X41/*, ORCH/ckfix), the header of
+`swarm/M84/cluster/msolve_ckpt.sbatch`, `swarm/sw facts render --index`. The text before this review is in commit
+c666417. Counts: kept 18, rewritten 10 (and the methods header, one pitfall line), merged 1 (a duplicate of K79 into
+K46), removed 0, added 0 (ledger: three lines added, M72, M82, the strategy assessment).
+
+| Entry | File | Action | Reason |
+|---|---|---|---|
+| K6 | M | kept | checked against M71 REVIEW verdicts 11-13; update trail cut to the last rewrite |
+| K63 | M | rewritten (Lesson, Scope, Evidence, Reopen if, index line) | the E_T walls now include the cluster's (M70/ET_LINES no answer at 80000 s, 75-92 GB; ET_PLANES P43 out of memory at 398 GB; P31 cancelled); "every E_T form died at 3 GB on a line" was too broad (reduce_ff was measured on a plane, M70 REVIEW verdict 7); the Reopen condition "the weighted order decides a plane of a split chart at cluster scale (M61/IIA10W)" has fired for (ii-a) (job log), so the untried analogue for (i) is named; E_T's size pointed to K79 instead of restated |
+| K66 | M | rewritten (Scope, Evidence) | numbers checked against M81 REVIEW verdicts 1, 4, 6 and fact b439afee; the arc paragraph tightened; Evidence said "at 1237 points"; it is 1464 (cluster-result check, verdict C2) |
+| K71 | M | kept | checked against `rounds/R10/CHECKS_REVIEW.md` verdicts 1-3; bullet punctuation; trail cut |
+| methods header | T | rewritten | `qslib/README.md` named twice |
+| K18 | T | rewritten (Scope, Evidence, index line) | "the generic chart of both split cores did not decide" is out of date for (ii-a): in a weighted order M52's chart AN plane gave `[1]` at 65521 in 23 h / 111 GB (M61/IIA10W) and with master at both primes in 6-7 h (M84/MPLANE); job logs, no cluster-result check yet |
+| K42 | T | kept | checked against M70 REVIEW verdicts 2-3; trail cut |
+| K70 | T | rewritten (Lesson bullet, Scope, Evidence, index line) | "Not tried: the cluster" and "planes not" out of date: (ii-a)'s chart AN plane closed in the weighted order on the cluster (job log) |
+| K73 | T | kept | checked against M70 REVIEW verdict 6, M73 REVIEW verdict 4, M79 REVIEW verdict 1; trail cut |
+| K55 | T | kept | checked against S1 REVIEW verdict 10 |
+| K45 | T | rewritten (one phrase, Evidence) | "not known (not at the 26 F_31-rational jets)" was ambiguous: rank N0 was constant in e7_5 there (M70 REVIEW verdict 5, Errors 4) |
+| K39, K44, K83 | T | kept | checked against M84 REVIEW verdicts 3, 4, 6 |
+| K60 | T | rewritten (title, Lesson, Scope, Evidence, index line) | at plane size the pair cap cost time, not memory: 0.11.0 on the IIA10W plane 23 h / 111 GB with `-m 300`, 6 h 26 / 129 GB without (M61/IIA10W against M84/PCAPCK; one run each, job logs); M84 REVIEW verdict 5 had only the trend |
+| K81 | T | rewritten (Lesson, Scope, Evidence, index line; "Reopen if" dropped) | the plane runs ended (master 7 h 22 / 183 GB at 65521, 6 h 09 at 65519: 3.1x and +65 % memory against 0.11.0's 23 h / 111 GB; job logs), inside the expectation the Reopen line set; master without a pair cap not run; the algorithms-assessment ranking sentence tightened |
+| K82 | T | rewritten (the tag bullet, the image bullet, Scope, Evidence, index line) | the driver was fixed after M84 REVIEW Errors 2-3 and tested (ORCH/ckfix: another command refused, exit 4; only images newer than the CPU signature restored); only directories started before 11-23 21:31 keep the old pitfall; the 132 GB plane image counted in Slurm's peak (M84/PCAPCK) |
+| INDEX pitfalls, "Cluster jobs" | - | rewritten | as K82: the silent tag-reuse path now exists only for directories older than 11-23 21:31 |
+| K31 | T | kept | checked against `swarm/M82/PRIOR_ART.md` "What is new"; trail cut |
+| K38 | T | kept | checked against M71 REVIEW verdicts 5-6 |
+| K64 | T | kept | checked against M69 REVIEW verdicts 1-2, 6; trail cut |
+| K75 | T | kept | checked against X41 REVIEW verdicts 3-9; "Reopen if: n/a" removed (the format omits it) |
+| K77 | T | rewritten (format) | the M76 part, the pivot-order remark and the "sufficient only" limits stood as loose paragraphs outside Lesson/Scope; now sub-bullets of the Lesson; superseded f835a25f named as such in Evidence; CHARTELIM's cancellation noted |
+| K80, K78 | T | kept | checked against M80 REVIEW verdicts 1-6, Errors 1 and `rounds/R10/CHECKS_REVIEW.md` verdicts 7-9 |
+| K84 | T | rewritten (Lesson, Scope, Evidence, index line) | the per-unit state on g0 = 6 is a ledger matter (moved to `attempts.md`, M85 line); M83 REVIEW Errors 2 (a reconstruction validates p only if p is not among its dropped primes) added to the reconstruction bullet; M85 REVIEW Errors 1 (Lemma R's reducedness sufficient, not necessary) stated where Lemma R is; index line without results |
+| K54 | T | kept | checked against M67 REVIEW verdicts 5-6, M68 REVIEW verdicts 1-5, M79 REVIEW verdict 1; trail cut |
+| K46 | T | kept (one number) | M79's certified points: "about 5000" -> 6341 (M79 REVIEW verdicts 1-2); trail cut |
+| K79 | T | merged | its raw-system Krawczyk and float64 pitfalls repeated K46's "over C" bullet; replaced by a pointer to K46 |
+| K74, K76 | P | kept, not edited | process entries of the orchestrator (the user's decisions of 23-24 Nov); suggestions in the report to the orchestrator |
+| review_log, Review of M85 | - | corrected | K84's file is T (methods), not M |
+| attempts.md | A | rewritten ((AX)(i)) | header names `rounds/R<n>/JOBS.md` and lane-own job logs; statement paragraph: the container form 30948700; M70 line: "Pending on the cluster" replaced by the outcomes (no answer on lines, plane OOM, P31 cancelled); guard locus: ET0 no answer at both primes; M73 line: ET_LINES gave no answer; M75 line: f835a25f superseded, the remaining exactness done by M76, M80; X41 line: its later requests over Q ended without answers; new line: the strategy assessment (`rounds/R10/STRATEGY_i.md`, unrefereed) and the container form |
+| attempts.md | A | rewritten ((ii-a) first target) | M61 line: M61/IIA10W answered at 65521, no answer at 65519, rerun; M84 line: the three plane runs ended `[1]` (job logs, no check yet); new lines M72 and M82 (prior-art checks without a lane that priced K67 over Q at stages 10 and 11: walled / not launched; neither was in the ledger, M82's own search noted it); M83 line: the pending jobs and "Next" moved to M85, Errors 1 and 5 named; M85 line: "closed at every class" overstated for crt (off the roots of its D) and Bs (at t0 = 3, F_p-rational classes in outline), REVIEW verdicts 3, 5, 6; pointer to the new fact 3bf648c8; "Over Q: nothing yet. Plan: K67 on charts B and AN (measure D first)" replaced (measured by M72, M82) |
+
+Round 10's attempts are in the ledger for every statement worked on: (AX)(i) (M67's census at 21 primes, M68, M69, M70,
+M73, X41, M75, M76, M80, M74, M77, M78, S1, M79, M81, the strategy assessment), (ii-a) first target (M61's cluster
+answer, M72, M82, M84, M83, M85), the trust base (M71), Q8 (S1's proposal), (AXG'_10) (the implication facts of M66).
+
+Not changed, though checked: the facts named in the edited entries (`swarm/sw facts check`: 0 errors, 1 known
+warning on 0e3b3ff8). No evidence level was raised; job-log readings are labelled as such.

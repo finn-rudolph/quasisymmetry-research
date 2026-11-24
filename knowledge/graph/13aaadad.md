@@ -2,10 +2,10 @@
 id = "13aaadad"
 title = "Stage 10 excludes the real E_T jet (M65)"
 kind = "finite statement"
-group = "Q2"
+group = "Q2 E_T"
 tags = ["AX", "real"]
 status = "proved"
-updated = "2026-11-24 08:32 by the cluster-result checker of M81/ARCS (Claude Opus 5.5)"
+updated = "2026-11-24 16:57 by the graph cleanup agent of round 10's close (Claude Opus 5.5)"
 statement = """
 At the real invariant stage-9 jet y_T of M40's model over (h, g, s) = (1, 2.98762817159572731809...,
 1.15386001185080222168...) with v(y_T) in Pi(y_T) (the point refuting [[45dd7b17|(R_A) over R]]), the CORE10 stage-9

@@ -1,4 +1,4 @@
-Last updated 2026-11-24 16:13 by the referee of M85 (Claude Opus 5.5)
+Last updated 2026-11-24 16:48 by the round-10 close review (Claude Opus 5.5)
 
 # Knowledge base: index (read by every agent at start)
 
@@ -72,10 +72,10 @@ superseded them, the commit that still holds the text); every index line states 
 - Cluster jobs: "COMPLETED" can hold empty answers (internal timeouts, drivers that go on after an OOM, a wrapper that
   swallows the exit status); check a driver's target list against the statement; a job chained with `afterany` on a
   check also runs when the check failed (test for "CHECK OK"). Which engine computed: msolve master answers `-V` with
-  0.11.0 (record the binary path; a master answer is not a 0.11.0 cross-check); a checkpointed run resubmitted on
-  the same `<outdir>/<tag>` restores the old run whatever input, options or build it is given (one tag per command).
-  `swarm/sw run` sets a HARD memory limit that a script cannot lift (`_nolimit` fails silently). K37, K62, K31, K81,
-  K82.
+  0.11.0 (record the binary path; a master answer is not a 0.11.0 cross-check). The checkpoint driver refuses another
+  command on an existing `<outdir>/<tag>` (exit 4), but a directory started before 11-23 21:31 restores the old run
+  whatever input, options or build a resubmission gives (one tag per command). `swarm/sw run` sets a HARD memory
+  limit that a script cannot lift (`_nolimit` fails silently). K37, K62, K31, K81, K82.
 - Workstation: `from <other lane's module> import *` rebinds module-level paths; `pkill -f` / `pgrep -f` match their
   own command line (kill by PID; wait loops: `rules/COMMON.md`, Setup); msolve called directly under `ulimit -v`
   without `OMP_NUM_THREADS` crashes at start, and python-flint under `ulimit -v` fails at a third or less of the
@@ -138,11 +138,10 @@ superseded them, the commit that still holds the text); every index line states 
 - K50 [W] L2's (W) branch does not bifurcate by first-order bending from a B_phi = 0 cylinder whose B0 has a critical
   point (r^5, ACCEPTED); other bases, finite c_a open.
 - K63 [AX][GB] (AX)(i): no plane fits in 3 GB in any direct-F4 form tried (charts, subsets, rescaling, stage 11,
-  weighted; E_T forms die on a line already, and E_T has more than 10^4 points over h = 1, M70, M79); lines are
-  cheap; the cost is the second parameter. Do not brief a cluster run of the full system or of a
-  plane calibration (M51's referee); the named calibration (M48's chart AN) timed out, so direct DRL F4 for (i) is
-  closed. CORE10's split charts and the weighted order not tried on the cluster; (ii-a)'s split core closed only its
-  special chart (K18). One plane (h0 = 3, stage 11) was decided mod p by certificates (K67, X38).
+  weighted); lines are cheap; the cost is the second parameter; direct DRL F4 on the cluster is closed (M48's named
+  calibration timed out). E_T does not help (more than 10^4 points over h = 1; its lines gave no answer in 22 h at
+  92 GB; M70, M79). Not tried: a CORE10 plane in a weighted order on the cluster, as (ii-a)'s chart-AN plane closed in
+  23 h (M61/IIA10W, job log). One plane (h0 = 3, stage 11) was decided mod p by certificates (K67, X38).
 - K66 [AX][real] (AX)(i) over R: no real mechanism inside D_ell: det S changes sign, E_T(R) is not empty (1464
   certified points over h = 1, all excluded by stage 10, every row taking both signs: M81), two triples of stage-10 rows
   vanish at real points (certified); reality enters Theorem 1 only through the scope D_ell.
@@ -155,8 +154,9 @@ superseded them, the commit that still holds the text); every index line states 
 ## Methods and tools (`methods.md`)
 
 - K18 [GB][cluster] Structure first: unreduced multi-parameter runs stayed undecided at 128-380 GB for 11-48 h;
-  after a structural reduction the cluster decided (CORE10, C10SYM chart B, M52's plane chart B), but the generic chart
-  of both split cores did not (no answer at 84000 s): reformulate it, do not resubmit. Brief formulation first.
+  after a structural reduction the cluster decided (CORE10, C10SYM chart B, M52's plane chart B); the generic chart of
+  both split cores did not in DRL (no answer at 84000 s), (ii-a)'s did in a weighted order (23 h; master 6-7 h; job
+  logs): reformulate, do not resubmit. Brief formulation first.
 - K19 [GB] Formulation rules for exact parametric runs: fraction-free linear elimination with constant pivots, no dense
   cores, append proven targets, one-parameter lines first (measured, M27-M36); no row subsets chosen at points, send
   the full chart (dimension count; one measurement, M52).
@@ -212,10 +212,10 @@ superseded them, the commit that still holds the text); every index line states 
 - K49 [num] Periodic linear problems: monodromy of the index-reduced ODE; find the codimension of kernels (M45).
 - K53 [AX][cert] Escape to a boundary point uniformly in p by one embedded length L(p) >= L(p0); no weights; cleared
   infinity over p0 for (AX)(i), relative to qexp and CORE10.
-- K84 [AX][cert][GB] From a mod-p UNIT to characteristic 0 at one prime (M83, M85): non-integral zeros reduce to
-  chart boundaries; thick-boundary Nakayama, (T1) mod p by a D(t)-certificate, (T2) in family form (t a ring
-  variable: one basis over Q, or Lemma E / Lemma R), which has no exceptional classes; only the roots of D remain,
-  and theta = product removes them at corners. Line g0 = 6: a3vwt, crt closed at every class, t = 3 included.
+- K84 [AX][cert][GB] From a mod-p UNIT to characteristic 0 at one prime ((ii-a) on g0 = 6, M83, M85): non-integral
+  zeros reduce to chart boundaries, excluded by a thick-boundary Nakayama step: (T1) mod p by a D(t)-certificate, (T2)
+  in family form (t a ring variable: one basis over Q, or Lemma E / Lemma R), which leaves no exceptional class but the
+  roots of D (theta = product removes them at corners); no block-order reconstructions; every residue class counts.
 - K54 [census] F_p census of every point at 15-25 primes with a positive control locates exceptional parameters
   (a known non-empty finite set showed points at 7 of 21 primes); evidence only, blind to rarely-fixed Galois orbits;
   at p = 43, 47 a third of CORE10's stage-9 fibres degenerate (escape cone, branch locus; monodromy S_536; M68).
@@ -226,11 +226,14 @@ superseded them, the commit that still holds the text); every index line states 
 - K59 [AX][GB] Promote a guarded coordinate to a parameter, eliminate top-down, specialise the core ((AX0)(i): 17
   equations in 3 unknowns where M34's form timed out); specialise split charts too, never rebuild them at a point
   (the split factor can change).
-- K60 [msolve] Dense cores: `-m 300`; judge by CPU time; second prime in (2^15, 2^16) for `-l 44`.
-- K81 [msolve][cluster] msolve master 0ae16f24: same F4 run, 4.2-6.1x faster on two lines (preprocessing 19-25x),
-  +30-38 % memory; outranks the trace and a fork; `-V` says 0.11.0; `--elim-drl` on for `-e` (lines only; plane open).
-- K82 [msolve][cluster] DMTCP checkpoints restore msolve exactly (2 tests, 4 threads, 0.11.0), same CPU type only; the
-  driver does not tie images to the command: a new `<tag>` per input, prime, options and build.
+- K60 [msolve] Dense cores: `-m 300`; at plane size the cap cost time (IIA10W: 23 h with it, 6.4 h without, more
+  memory; job logs); judge by CPU time; second prime in (2^15, 2^16) for `-l 44`.
+- K81 [msolve][cluster] msolve master 0ae16f24: the same F4 run 4-6x faster on two lines, 3x on the IIA10W plane (job
+  log), +30-65 % memory (symbolic preprocessing 19-25x); outranks the trace and a fork; `-V` says 0.11.0;
+  `--elim-drl` on for `-e`; a master `[1]` is cross-checked on 0.11.0.
+- K82 [msolve][cluster] DMTCP checkpoints restore msolve exactly (2 tests, 4 threads, 0.11.0), same CPU type only;
+  one `<tag>` per command (refused otherwise, except in directories older than 11-23 21:31); images as large as
+  msolve's memory (132 GB at plane size, counted in Slurm's peak).
 - K83 [GB][engine] Groebner.jl trace learn/apply: no gain on the h0 = 1 line; traces from 16-bit primes replay at no
   other prime, 31-bit to 31-bit yes; its plain F4 is a second engine for lines.
 - K61 [AX][pressure] (AX_p) in h^, c0: whole (c0, p0)-planes with numeric pivots in 30 s; the h^ direction is the wall.
@@ -244,7 +247,8 @@ superseded them, the commit that still holds the text); every index line states 
   gcd mod p (3.5-6 core-h per plane); mod p only: L + a complete line identities are a plane certificate, two
   resultants + a fibre bound + F4 on the residual curve (X38, (AX)(i) on h0 = 3, ~100 core-h); three parameters: no
   method yet.
-- K70 [msolve][GB] Weighted F4 by Kummer substitution (sound): (AX)(i) lines in seconds where DRL died; planes not.
+- K70 [msolve][GB] Weighted F4 by Kummer substitution (sound): (AX)(i) lines in seconds where DRL died; planes not in
+  3 GB, but (ii-a)'s chart-AN plane in 23 h on the cluster (M61/IIA10W, job log).
 - K72 [AX][GB] Is a special-parameter jet a bounded limit of regular ones? Count local generators (syzygy: 37 in 43 at
   stage 9) and test the special fibre for smoothness, do not saturate; for limits of images use the bounded input
   lattice and Smith torsion, not output saturation (X40; stage 9, frozen (h, g, s), five fibres and one arc mod p).

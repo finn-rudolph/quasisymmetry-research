@@ -6,7 +6,7 @@ group = "Exporters and engines"
 tags = ["tool", "AX", "AX0"]
 status = "proved"
 supersedes = ["7a77245e|M25's line system"]
-updated = "2026-11-22 14:44 by the referee of M71 (Claude Opus 5.5)"
+updated = "2026-11-24 16:57 by the graph cleanup agent of round 10's close (Claude Opus 5.5)"
 statement = """
 M25's line system, the part Theorem 1 uses, for a sigma-odd harmonic chi near the symmetry line l (notation of
 `swarm/M25/theorem.md` Sec. 1-3). (Lemma 1) On {W != 0} the witness system E is equivalent to Delta chi = 0, T = 0,
@@ -45,5 +45,5 @@ files = ["swarm/M71/theorem.md (Sec. 1-4)", "swarm/M71/symb_L13.py", "swarm/M71/
 depends_on = ["e6534b44|python-flint"]
 checked_by = ["da8923c5|sympy", "d3987f71|T and D as residuals of the slaved field u = N/W, and their syzygy (M64)"]
 +++
-Split of [[7a77245e|M25's line system]] decided by the user on 22 Nov; the rest is [[e3024e53|M25's line system: the
-rest]]. Theorem 1's proof also uses M22 Prop. 2 (= M26 Prop. base), read line by line in M71 REVIEW verdict 12.
+The other half of the split of [[7a77245e|M25's line system]]: [[e3024e53|M25's line system: the rest]]. Theorem 1's
+proof also uses M22 Prop. 2 (= M26 Prop. base), read line by line in M71 REVIEW verdict 12.

@@ -2,11 +2,11 @@
 id = "b439afee"
 title = "Stage 10 excludes the 1464 certified real E_T jets over h = 1 (M81)"
 kind = "finite statement"
-group = "Q2"
+group = "Q2 E_T"
 tags = ["AX", "real", "cert"]
 status = "proved"
 supersedes = ["9ce2c912|Stage 10 excludes the 1237 certified real E_T jets over h = 1 (M81)"]
-updated = "2026-11-24 08:32 by the cluster-result checker of M81/ARCS (Claude Opus 5.5)"
+updated = "2026-11-24 16:57 by the graph cleanup agent of round 10's close (Claude Opus 5.5)"
 statement = """
 At each of the 1464 real points of E_T over h = 1 of [[9afce359|E_T(R) meets h = 1 in at least 1464 points, 572 in
 D_ell (M79, M81)]] (572 of them in D_ell), the CORE10 stage-9 point with nr2 = q/2, ni2 = -r/2 exists and the five
@@ -59,11 +59,15 @@ files = ["swarm/M81/result.md (Sec. 1-4)", "swarm/M81/points.py", "swarm/M81/c10
 depends_on = ["9afce359|E_T(R) meets h = 1 in at least 1464 points, 572 in D_ell (M79, M81)", "73a41666|CORE10",
               "388e24d8|M40's engine", "e6534b44|python-flint"]
 +++
-Restates [[9ce2c912|Stage 10 excludes the 1237 certified real E_T jets over h = 1 (M81)]] with the 227 points of the
-cluster arcs; extends [[13aaadad|Stage 10 excludes the real E_T jet (M65)]]. A sample of E_T(R), not a decision: the
-arcs between the points are numerical; along the 2004 cluster half-arcs (9.8e6 float64 steps, h in [0.0002, 108])
-every row changes sign and no common near-zero of the five rows shows away from g s ~ 0 and h ~ 0 (N >= 1e-13.7
-where |g|, |s|, |h| > 0.1; N < 1e-14 only at |g| < 0.08 or |s| or |h| < 0.05; numerical, M81 REVIEW cluster-result
-check). For Theorem 1's exceptional set ([[30948700|Theorem 1, container form: (AX)(i) replaced by pi(E_T(R))]])
-these jets are removed. The rows' size falls with |g| (slope about 2; along the cluster arcs log10 N = -8.8 + 2.0
-log10|g| - 1.0 log10|h|, scatter 1.7 decades; `rounds/R10/IDEAS.md` U28).
+- Adds the 227 points of the cluster arcs M81/ARCS to the 1237 of the superseded fact. Extends [[13aaadad|Stage 10
+  excludes the real E_T jet (M65)]] (M65's jet is point 167796 of M79's 1127, signs + + - + +). For Theorem 1's
+  exceptional set ([[30948700|Theorem 1, container form: (AX)(i) replaced by pi(E_T(R))]]) these jets are removed:
+  none of them is the stage-9 part of a field's crossing jet.
+- A sample of E_T(R), not a decision. The arcs between the points are numerical: along the 2004 cluster half-arcs
+  (9.8e6 float64 steps, h in [0.0002, 108]) every row changes sign and no common near-zero of the five rows shows away
+  from g s ~ 0 and h ~ 0 (N >= 1e-13.7 where |g|, |s|, |h| > 0.1; N < 1e-14 only at |g| < 0.08 or |s| or |h| < 0.05;
+  M81 REVIEW, cluster-result check).
+- No row and no product of a row with the signs of g, s, g - 4h + 4s, q, r is sign-definite on the sample (M81 REVIEW
+  verdict 4, on the 1237). The rows' size falls with |g| (slope about 2; along the cluster arcs log10 N = -8.8 + 2.0
+  log10|g| - 1.0 log10|h|, scatter 1.7 decades): a fit, not a structural law (M81 REVIEW verdict 7;
+  `rounds/R10/IDEAS.md` U28).

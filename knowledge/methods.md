@@ -1,10 +1,11 @@
-Last updated 2026-11-24 16:13 by the referee of M85 (Claude Opus 5.5)
+Last updated 2026-11-24 16:48 by the round-10 close review (Claude Opus 5.5)
 
 # Knowledge base: methods and tools
 
 Gröbner bases and msolve, formulations and charts, certificates over Q, numerics, censuses, the cluster. Full
 entries; the one-line index (with the tool pitfalls in full) is `knowledge/INDEX.md`. Format and rules: `INDEX.md`
-header. msolve usage: `rules/COMMON.md` (msolve) and `qslib/README.md`; cluster operations: `rules/CLUSTER.md`; library: `qslib/README.md`.
+header. msolve usage: `rules/COMMON.md` (msolve); cluster operations: `rules/CLUSTER.md`; library and msolve's answer
+formats: `qslib/README.md`.
 
 ## Strategy and formulation
 
@@ -23,10 +24,12 @@ header. msolve usage: `rules/COMMON.md` (msolve) and `qslib/README.md`; cluster 
   did not decide: M48's chart AN (three parameters) and M52's chart AN (two) gave no answer at msolve's 84000 s cap (46
   and 75 GB, F4 degree 21 and 17; M52's used about 1.3 of its 32 cores at the end). Splitting on a pivot's non-unit
   factor made the special chart cheap but left the generic fibre in the generic chart. Do not resubmit a generic chart
-  of a split core as it is; reformulate it (M52 `result.md` Sec. 6-8).
+  of a split core as it is; reformulate it (M52 `result.md` Sec. 6-8): in a weighted order (K70) M52's chart AN plane
+  gave `[1]` at 65521 in 23 h / 111 GB (M61/IIA10W), and with msolve master at both primes in 6-7 h (M84; job logs,
+  no cluster-result check yet).
 - Evidence: job logs. Source: JOBS files; referee cluster addenda; X35 `toric_equivalence.md`; M26, M27 `result.md`;
-  `swarm/M48/REVIEW.md`, `swarm/M52/REVIEW.md`; added 2026-11-18 (extraction from rounds 1-7); rewritten 2026-11-20 by
-  the round-8 knowledge review and by the referee of M52
+  `swarm/M48/REVIEW.md`, `swarm/M52/REVIEW.md`; `rounds/R10/JOBS.md` (M61/IIA10W, M84/MPLANE); added 2026-11-18
+  (extraction from rounds 1-7); rewritten 2026-11-24 by the round-10 close review
 - Reopen if: an F4 log shows convergence (degree stops growing, matrices shrink).
 
 ### K19. Formulation rules for exact parametric runs
@@ -74,8 +77,7 @@ header. msolve usage: `rules/COMMON.md` (msolve) and `qslib/README.md`; cluster 
 - Evidence: exact (stage 9 symbolic, M42; stage 10: CORE10, refereed with M43, M49, M50, M62; the explanation: M64
   REVIEW verdicts 2, 4). Source: M42 `core_sym.py`, `REVIEW.md` (`core_line`); `rounds/R8/cluster_out/M43_CORE10/`;
   `swarm/M50/REVIEW.md`; `swarm/M62/REVIEW.md`; `swarm/M64/REVIEW.md`; `swarm/M70/REVIEW.md` (verdicts 2-3); added
-  2026-11-18 by the referee of M42; rewritten 2026-11-20 by the round-8 knowledge review; rewritten 2026-11-21 by the
-  referee of M62 and by the referee of M64; scope extended 2026-11-22 by the referee of M70
+  2026-11-18 by the referee of M42; rewritten 2026-11-22 by the referee of M70
 
 ### K43. Charts on the non-zero normal coordinate: the second target of (AX)(ii-a) in minutes
 - Lesson: split a target pair by which coordinate is non-zero. On each chart, scale the non-symmetric jets by that
@@ -154,14 +156,17 @@ header. msolve usage: `rules/COMMON.md` (msolve) and `qslib/README.md`; cluster 
   weighted top form (`swarm/M60/wsearch60.py`).
   - On (AX)(i) it turned DRL failures at 3 GB into `[1]` in 5-70 s at about 0.2 GB on every line tried, at stages
     10-11, with three cores (M60's, CORE10, M50's).
-  - It did not move planes (weighted degree 17-19, ~30k pairs at 3 GB). The in-plane generic line closes at the
-    same degree in 9 s, so the plane's cost is the second parameter, not the order.
+  - It did not move planes in 3 GB (weighted degree 17-19, ~30k pairs). The in-plane generic line closes at the
+    same degree in 9 s, so the plane's cost is the second parameter, not the order. On the cluster it closed a
+    two-parameter plane that DRL had not: (ii-a)'s chart AN (K18).
   - Controls: vdim is multiplied by exactly prod w_j. A K64 control at the decided weights is out of reach; use the
     vdim identity at small weights (CORE10 on (1, -2, t): 12048 = 2 x 6024).
-- Scope: msolve 0.11, 3 GB, 65521/65519; (AX)(i) lines at stages 10-11. Not tried: Singular `std` in `wp` (slower on
-  the h-line), the cluster.
+- Scope: msolve 0.11, 3 GB, 65521/65519; (AX)(i) lines at stages 10-11. On the cluster: (ii-a)'s chart AN plane,
+  weights (4,8,2,2,4), `[1]` at 65521 in 23 h / 111 GB (M61/IIA10W, job log, unrefereed); a plane of (AX)(i) not
+  tried. Not tried: Singular `std` in `wp` (slower on the h-line).
 - Evidence: soundness exact (algebra; ACCEPTED, re-derived by the referee); runs CLAIM mod p. Source:
-  `swarm/M60/result.md`, `REVIEW.md`; added 2026-11-19 by the referee of M60
+  `swarm/M60/result.md`, `REVIEW.md`; `swarm/M61/result.md`, `rounds/R10/JOBS.md` (M61/IIA10W); added 2026-11-19 by
+  the referee of M60; rewritten 2026-11-24 by the round-10 close review
 - Reopen if: a formulation removes the second parameter's cost (e.g. a generic-fibre certificate plus finitely many
   special lines, K65/K67), or a plane log converges.
 
@@ -181,8 +186,7 @@ header. msolve usage: `rules/COMMON.md` (msolve) and `qslib/README.md`; cluster 
   real jet meets h = 1 in at least 183889 points (M79, numerical; K79), so no dense finder reaches E_T's degree.
 - Evidence: exact mod p (M70 REVIEW verdict 6: reruns, compose check to t^8192, control at D = 125; M73 REVIEW
   verdict 4 for the limit). Source: `swarm/M70/et_newton.py`, `swarm/M70/review/ref_branch.py`; `swarm/M73/REVIEW.md`;
-  `swarm/M79/REVIEW.md`; added 2026-11-22 by the referee of M70; rewritten 2026-11-22 by the batch referee of M68,
-  M69, M73, 2026-11-23 by the referee of M79
+  `swarm/M79/REVIEW.md`; added 2026-11-22 by the referee of M70; rewritten 2026-11-23 by the referee of M79
 - Reopen if: a structured (Hermite-Pade) solver is needed past D of about 125 for a curve of moderate degree
   (`rounds/R10/IDEAS.md` I40); not for E_T.
 
@@ -226,7 +230,7 @@ header. msolve usage: `rules/COMMON.md` (msolve) and `qslib/README.md`; cluster 
 - Evidence: exact (supports; referee's evaluation check). Source: M41 `sign_symmetry.py`, `even_line.py`,
   `swarm/M41/REVIEW.md` verdict 6; the mirror: [[2126543d|Jet dictionary at an axis-type crossing: torsion, Frenet
   shear, flux Hessian, sigma' (S1, M32)]] (f), `swarm/S1/REVIEW.md` verdict 10; added 2026-11-19 by the referee of
-  M41, rewritten 2026-11-23 by the referee of S1
+  M41; rewritten 2026-11-23 by the referee of S1
 
 ### K45. In a reduced jet model a solution "point" can be a family
 - Lesson: After constant-pivot elimination of the invariant stage-9 system, five even kernel coordinates of levels 7-8
@@ -242,11 +246,11 @@ header. msolve usage: `rules/COMMON.md` (msolve) and `qslib/README.md`; cluster 
   obstruction at invariant crossing jets: five functionals (M63)]]). For Pi, (R_A) and E_T the gap is closed exactly
   on h g s != 0: M40's odd core composed with the even core EC9 contains none of them ([[176699ef|Even core EC9 and
   K45 for Pi (M70)]]). At h = 0 the family has six members (e7_5 joins) and e7_5 enters the odd core N0
-  ([[841e645a|M40's model on the guard plane h = 0 (M70)]]); whether Pi depends on it is not known (not at the 26
-  F_31-rational jets of h = 0), so E_T at h = 0 keeps e7_5 as an unknown (M70's ET0).
+  ([[841e645a|M40's model on the guard plane h = 0 (M70)]]); whether Pi depends on it is not known (rank N0 was
+  constant in e7_5 at the 26 F_31-rational jets of h = 0), so E_T at h = 0 keeps e7_5 as an unknown (M70's ET0).
 - Evidence: exact (M70 on M56's Q-model: REVIEW verdicts 3, 5; M63 REVIEW verdicts 6-7); mod p at sample orbits
-  before (M40's referee). Source: `swarm/M40/REVIEW.md`, `swarm/M63/REVIEW.md`, `swarm/M70/REVIEW.md`; added
-  2026-11-19 by the referee of M40; rewritten 2026-11-21 by the referee of M63 and 2026-11-22 by the referee of M70
+  before (M40's referee). Source: `swarm/M40/REVIEW.md`, `swarm/M63/REVIEW.md`, `swarm/M70/REVIEW.md` (verdict 5,
+  Errors 4); added 2026-11-19 by the referee of M40; rewritten 2026-11-24 by the round-10 close review
 
 ## Gröbner bases, msolve, Singular
 
@@ -292,28 +296,33 @@ header. msolve usage: `rules/COMMON.md` (msolve) and `qslib/README.md`; cluster 
   `logs/E_q1_m0_t4.txt`, `logs/H_hom_q1_t4.txt`; added 2026-11-19 by the referee of X37; rewritten 2026-11-23 by the
   referee of M84
 
-### K60. msolve on dense cores: cap the pairs, do not trust a live log
+### K60. msolve's pair cap and log: cap the pairs on dense cores, measure the cap at plane size; judge by CPU time
 - Lesson: on cores with dense rows, F4 rounds that select 1000+ pairs stall for minutes and gigabytes; `-m 300` removes
-  the stall (chart Q != 0 of the line s = 1: `[1]` in 721 s, 2 GB).
+  the stall (chart Q != 0 of the line s = 1: `[1]` in 721 s, 2 GB). At plane size the same cap cost time: on the
+  IIA10W plane ((ii-a)'s chart AN, 16 threads) 0.11.0 took 23 h / 111 GB with `-m 300` and 6 h 26 / 129 GB with no
+  cap (one run each, different nodes): there the cap is a memory knob, not a speed-up.
   - msolve's log stays block-buffered even under `stdbuf -oL`. A healthy run that looked frozen for 9 min was killed.
     Judge progress by CPU time and read the log after the run.
   - For a second prime with `-l 44`, take one in (2^15, 2^16), such as 65519. Below 2^15 msolve silently uses `-l 2`,
     which was 3-4x slower here. With `-l 44` (probabilistic linear algebra) a `[1]` is sound, a non-unit answer is
     not (`qslib/README.md`, Reading the answer).
-- Scope: msolve 0.11.0; M48's cores (stage 10, 5-7 variables).
-- Evidence: measured (M48 `NOTES.md` 04:35 and 05:14-05:22). Source: M48; `swarm/M48/REVIEW.md`;
-  added 2026-11-19 by the referee of M48
+- Scope: msolve 0.11.0; M48's cores (stage 10, 5-7 variables); the IIA10W plane at 65521 (M61/IIA10W against
+  M84/PCAPCK). Not measured: master without a cap; the OOM risk of an uncapped exact run (`rules/CLUSTER.md`: exact
+  runs use `-m 2000`).
+- Evidence: measured (M48 `NOTES.md` 04:35 and 05:14-05:22); the plane: job logs, no cluster-result check yet
+  (`swarm/M84/REVIEW.md` verdict 5 had only the trend). Source: M48; `swarm/M48/REVIEW.md`; `rounds/R10/JOBS.md`
+  (M61/IIA10W, M84/PCAPCK); added 2026-11-19 by the referee of M48; rewritten 2026-11-24 by the round-10 close review
 
-### K81. msolve master: the same F4 run, 4-6x faster; the build beat the solver options ranked above it
-- Lesson: msolve master (commit 0ae16f24 of 23 Nov 2026, `~/opt/msolve-master-<cpu>` on the cluster) ran the same F4
-  computation as 0.11.0 on two known-`[1]` lines and was 4.2-6.1x faster: its symbolic preprocessing, the serial
-  51-62 % of 0.11.0's wall time there (72.6 % of the 23 h (ii-a) plane), is 19-25x faster (an index of the lead
-  monomials for the reducer search, parallel hash insertions; upstream, 3-9 Nov); linear algebra 1.0-1.2x (AVX-512
-  kernels included); memory +30-38 %. This reorders the algorithms assessment's solver options
-  (`rounds/R10/algorithms/README.md` Sec. 5): master (its rank 4) gave more than the trace (rank 3: no gain, K83) and
-  took the cheap half of a fork (rank 5: parallel preprocessing is upstream; a prime-field trace is about 2 person-days
-  minimal, `rounds/R10/algorithms/INFRA.md` Sec. 5, not worth it now); with checkpoints (K82) it is the solver for new
-  long F_p runs (`rules/CLUSTER.md`). Formulation (rank 1) stays first: a constant factor moves no wall (K18).
+### K81. msolve master: the same F4 run, 3-6x faster; the build beat the solver options ranked above it
+- Lesson: msolve master (commit 0ae16f24; builds per CPU type, `rules/CLUSTER.md`) runs the same F4 computation as
+  0.11.0 (same answers and pair counts, other reducers): 4.2-6.1x faster on two known-`[1]` lines, 3.1x on the IIA10W
+  plane (7 h 22 / 183 GB against 0.11.0's 23 h / 111 GB, both `-m 300`, different nodes). The gain is the symbolic
+  preprocessing (serial in 0.11.0: 51-62 % of its wall time on the lines, 72.6 % on the plane; 19-25x faster in
+  master); linear algebra 1.0-1.2x; memory +30-38 % on the lines, +65 % on the plane. It gave more than the algorithms
+  assessment's higher-ranked trace (K83: no gain) and took the cheap half of a fork (parallel preprocessing is
+  upstream; a prime-field trace is about 2 person-days, not worth it now; `rounds/R10/algorithms/README.md` Sec. 5,
+  `INFRA.md` Sec. 5). With checkpoints (K82) it is the solver for new long F_p runs. A constant factor moves no wall:
+  formulation stays first (K18).
   - Master's `msolve -V` prints 0.11.0: record the binary's path. `qslib.msolve.msolve_version` reports a build whose
     help lists `--elim-drl` as '0.11.0+dev', so the pitfall tests pinned to 0.11.0 skip it.
   - `-e` runs differ by default (`--elim-drl` on with at least as many equations as variables and more than one
@@ -323,13 +332,14 @@ header. msolve usage: `rules/COMMON.md` (msolve) and `qslib/README.md`; cluster 
 - Scope: two lines at 65521 (the h0 = 1 chart AN line 893d02e9; the IIA10W line l1 da614562), `-g 2 -l 44 -m 300 -t 16`,
   14 runs on two node types (EPYC 7513 with the v3 build; Xeon Platinum 8580 with the spr build); `make check` 97/97 for
   the three builds. Same answers and pairs reduced; zero reductions equal on one line, 18914 against 18913 on the other;
-  largest matrix 0.4 % larger (h0 = 1) or 2.5 % smaller (l1) in each dimension at 14-18 % lower density: the same pair
-  structure with other reducers, not a bit-identical run. Not measured: plane size (jobs 30256470, 30256472 were running
-  at the review), znver4 compute nodes, linear-algebra-bound (E_T-type) runs, `-e`, solve mode, `-q`.
+  largest matrix 0.4 % larger (h0 = 1) or 2.5 % smaller (l1) in each dimension at 14-18 % lower density: not a
+  bit-identical run. The plane: one run per prime (M84/MPLANE); 0.11.0 without a pair cap was about as fast (6 h 26,
+  K60), master without one not run. Not measured: znver4 compute nodes, linear-algebra-bound (E_T-type) runs, `-e`,
+  solve mode, `-q`.
 - Evidence: numerical (single runs on shared nodes); the answers CLAIM mod p. Source: M84
   `rounds/R10/algorithms/INFRA.md` Sec. 1, `swarm/M84/runs/cmp_seg0.txt`, `cmp_spr.txt`, `makecheck_login.txt`;
-  `swarm/M84/REVIEW.md` verdict 1; added 2026-11-23 by the referee of M84
-- Reopen if: the plane runs give a ratio far from the lines' (6-8 h expected for the 23 h plane, heuristic).
+  `swarm/M84/REVIEW.md` verdict 1; the plane: `rounds/R10/JOBS.md` (M84/MPLANE; job logs, no cluster-result check
+  yet); added 2026-11-23 by the referee of M84; rewritten 2026-11-24 by the round-10 close review
 
 ### K82. Checkpointing msolve with DMTCP: it restores exactly, on the same CPU type, from the image of that command only
 - Lesson: DMTCP 4.2.0 (built in `~/opt`; Engaging has no module, and CRIU lacks the capabilities) checkpoints a
@@ -340,25 +350,27 @@ header. msolve usage: `rules/COMMON.md` (msolve) and `qslib/README.md`; cluster 
   - Same CPU type only (model name and flag set; the driver starts from scratch on another type): the image holds code
     for the node (`-march` builds, glibc's CPU-specific routines). Not tested across types; a mismatch should fault
     (illegal instruction), not compute wrongly.
-  - The driver does not tie an image directory to its command (`swarm/M84/REVIEW.md`, Errors 2-3): a submission with the
-    same `<outdir>/<tag>` restores the old run's image, or reports "already done" with its answer, whatever input,
-    options or `MSOLVE_VER` it was given; after a fallback to a fresh start on another CPU type the old type's image
-    stays the newest until the new run writes one, and a later segment on the new type restores it. Use a new `<tag>`
-    per input, prime, option set and build; the build that computed is in segment 0's `cmd:` line, not in later
-    segments' head lines.
+  - One `<outdir>/<tag>` per command: the driver records the command (input sha256, `MSOLVE_VER`, options) and
+    refuses a restore or an "already done" for another command (exit 4), and restores only images newer than the CPU
+    signature, so a fresh start on another CPU type never restores the old type's image (`swarm/M84/REVIEW.md`, Errors
+    2-3; fixed and tested by ORCH/ckfix). Directories started before 11-23 21:31 have no command record: there a
+    resubmission restores the old run whatever input, options or build it is given. The build that computed is in
+    segment 0's `cmd:` line, not in later segments' head lines.
   - After a restore msolve's TIMINGS span the downtime (read `<tag>.time.<n>` and Slurm); the log repeats the rounds
     between the last image and the kill and has a cut line; DMTCP notes "Failed to restore area between saved_break
     and curr_break" at every restore (harmless in both tests).
-  - Images are as large as msolve's memory (1.2-4.1 GB here, written in 2-5 s; 100-160 GB expected at plane size);
-    DMTCP renames a complete temporary file over the old image, so a kill during a write keeps the previous one;
+  - Images are as large as msolve's memory (1.2-4.1 GB on the test line, written in 2-5 s; 132 GB on the IIA10W plane,
+    where Slurm's batch-step peak, 343 GB against msolve's 129 GB, included the image writing: request memory for
+    it); DMTCP renames a complete temporary file over the old image, so a kill during a write keeps the previous one;
     preemption gives no grace time.
 - Scope: msolve 0.11.0, one input (l1_k24112_p65521, 2f975d23), `-g 2 -l 2 -m 300 -t 4`, Xeon Gold 6230 nodes, two
-  restores. Not tested: plane-size images (job 30259526 writes its first at about 2 h), master under DMTCP, 16 threads,
-  a restore that fails half-way (it would end the job with a non-zero status and no done marker; a resubmission tries
-  the same image again).
+  restores; the plane run (M84/PCAPCK, 16 threads) wrote images but needed no restore. Not tested: a restore at plane
+  size, master under DMTCP, a restore that fails half-way (it would end the job with a non-zero status and no done
+  marker; a resubmission tries the same image again).
 - Evidence: numerical (job logs read by the referee on the cluster). Source: M84 `rounds/R10/algorithms/INFRA.md`
-  Sec. 2, `swarm/M84/runs/ckpt_test_slurm.txt`, `ckcont_test_slurm.txt`; `swarm/M84/REVIEW.md` verdict 2; added
-  2026-11-23 by the referee of M84
+  Sec. 2, `swarm/M84/runs/ckpt_test_slurm.txt`, `ckcont_test_slurm.txt`; `swarm/M84/REVIEW.md` verdict 2;
+  `swarm/M84/cluster/msolve_ckpt.sbatch` (header); `rounds/R10/JOBS.md` (ORCH/ckfix, M84/PCAPCK); added 2026-11-23 by
+  the referee of M84; rewritten 2026-11-24 by the round-10 close review
 
 ### K83. Trace learn/apply (Groebner.jl) does not pay on our lines; traces learned at 16-bit primes do not transfer
 - Lesson: on the h0 = 1 chart AN line, Groebner.jl 0.10.11's `groebner_learn` cost 6.6 plain runs (472-482 s);
@@ -423,9 +435,8 @@ header. msolve usage: `rules/COMMON.md` (msolve) and `qslib/README.md`; cluster 
     wall and CPU time is a suspend, not a solver anomaly (X38's "clock discrepancy").
 - Evidence: observed. Source: referee M32, M34; M27 `result.md` Sec. 4; M28, M35, M38 `NOTES.md`; M26 `result.md`;
   `swarm/M50/REVIEW.md`; `swarm/M59/REVIEW.md`; `swarm/M52/REVIEW.md` (tool note); `swarm/X38/REVIEW.md` (Errors 1);
-  added 2026-11-18 (extraction from rounds 1-7); rewritten 2026-11-20 by the round-8 knowledge review and by the referee
-  of M52, 2026-11-21 by the referee of X38, 2026-11-23 by the referee of M84 (`ulimit -v`: `swarm/M82/PRIOR_ART.md`
-  "What is new"; `swarm/sw`, `run`)
+  `ulimit -v`: `swarm/M82/PRIOR_ART.md` ("What is new"), `swarm/sw` (`run`); added 2026-11-18 (extraction from rounds
+  1-7); rewritten 2026-11-23 by the referee of M84
 
 ### K29. Exporter cross-checks that discriminate
 - Lesson: Comparing two exporters by the ideal at a point is weak when the expected ideal is linear. Compare the F_p
@@ -473,8 +484,7 @@ header. msolve usage: `rules/COMMON.md` (msolve) and `qslib/README.md`; cluster 
   15 columns the two orders leave out; degasc_rev does not share it (CLAIM mod p, M69).
 - Evidence: measured; the syzygy mechanism CLAIM (exact ranks mod p at points). Source: `swarm/M51/REVIEW.md` item 1;
   `swarm/M59/REVIEW.md`; `swarm/M69/PRIOR_ART.md`, `swarm/M69/REVIEW.md` (verdicts 1-2, 6); added 2026-11-19 by the
-  referee of M51; rewritten 2026-11-20 by the round-8 knowledge review, 2026-11-22 by the batch referee of M68, M69,
-  M73
+  referee of M51; rewritten 2026-11-22 by the batch referee of M68, M69, M73
 
 ## Certificates over Q
 
@@ -622,8 +632,7 @@ header. msolve usage: `rules/COMMON.md` (msolve) and `qslib/README.md`; cluster 
 - Evidence: accepted in outline ([[a43ac028|Normalized Gamma11 is finite (X41)]], [[3806c377|Constructed Gamma11: 1612
   pairs in one Galois orbit (X41)]], [[90646929|Generic normalized stage-10 resonances: nine reduced points (X41)]]).
   Source: `swarm/X41/gamma11_finite.md`, `constructed_norm_completeness.md`, `stage10_generic_completeness.md`,
-  `rational_rur.md`, `swarm/X41/REVIEW.md` (verdicts 3-9); added 2026-11-23 01:36 by the referee of X41
-- Reopen if: n/a
+  `rational_rur.md`, `swarm/X41/REVIEW.md` (verdicts 3-9); added 2026-11-23 by the referee of X41
 
 ### K77. Injectivity at every background: linearise in (background monomial) x unknown, then a row-space criterion
 - Lesson: a homogeneous system M(p, a) U = 0 whose coefficients are polynomials in free background unknowns
@@ -634,39 +643,41 @@ header. msolve usage: `rules/COMMON.md` (msolve) and `qslib/README.md`; cluster 
   Gauss and Bezout give injectivity at every background for p off a hypersurface of the others, with no Gröbner basis.
   At sample points a Singular module std over Q[t] (t the last parameter) checks the criterion exactly in a second
   engine; an empty fibre over one point of each common factor's cylinder shows the failure set has dimension <= 1.
-- Exact exceptional sets (M76): linearise the parameters too, all but one, by Macaulay rows (A2^k row_i, k <= K; take
-  the smallest K at which every e_U is in the row space mod p at a random point). The contents are then univariate,
-  two irreducible factors either coincide or have no common root, so the exceptional set of several orders is read off
-  by comparing factor sets (no resultants), and each common factor is decided by an exact rank test over Q(t0)
-  (regular representation, or Singular over the number field). With two parameters left, "no factor common to all
-  orders" already gives a FINITE exceptional set (not located); common curves are decided by the one-parameter method
-  along them, the finite set itself without locating it by K80 (M80). Per-row factor sets (only the contents in the
-  final row's history) are sharper than the global list.
-  Pivot orders matter: with M75's rule "one of the few smallest rows" the bivariate candidate sets reached degree 3322
-  (all artefacts); random or other orders leave different, few common factors, and at every one met so far Prop. 1
-  held. A pivot-independent measurement of the true exceptional polynomial: Singular quotient(Mac_K, gen(e_u)) over
-  F_p[t] (0.3 s; a pure power of the line parameter on all five lines).
+  - Exact exceptional sets (M76): linearise the parameters too, all but one, by Macaulay rows (A2^k row_i, k <= K;
+    take the smallest K at which every e_U is in the row space mod p at a random point). The contents are then
+    univariate, two irreducible factors either coincide or have no common root, so the exceptional set of several
+    orders is read off by comparing factor sets (no resultants), and each common factor is decided by an exact rank
+    test over Q(t0) (regular representation, or Singular over the number field). With two parameters left, "no factor
+    common to all orders" already gives a FINITE exceptional set (not located); common curves are decided by the
+    one-parameter method along them, the finite set itself by K80. Per-row factor sets (only the contents in the final
+    row's history) are sharper than the global list.
+  - Pivot orders matter: with M75's rule "one of the few smallest rows" the bivariate candidate sets reached degree
+    3322 (all artefacts); random or other orders leave different, few common factors, and at every one met so far
+    Prop. 1 held. A pivot-independent measurement
+    of the true exceptional polynomial: Singular quotient(Mac_K, gen(e_u)) over F_p[t] (0.3 s; a pure power of the line
+    parameter on all five lines).
+  - Sufficient only: a failure of the criterion at a point is not a kernel. It fails where the system is not linear
+    enough: at stage 10 only two of the three U are in the row space, at stage 9 a3 is an eigenvalue of a 3 x 3 matrix
+    (the half really fails there on a curve, [[a2ecf21b|The v_s0 = 0 half fails at stage 9 (M75)]]); on the
+    normalized system (a constant column) the constant never enters the row space, so it gives no container for
+    Gamma11 without higher Macaulay degrees (M75's Idea A, CLAIM mod p).
 - Scope: M75, the v_s0 = 0 half of J11 on X41's chart (N: 51 x 29 over Q[r, z, A2], rank 24 = 21 + 3): 2 min on one
   core, exact; every line took 0.1-0.4 s. M76: the five lines outside the chart (Macaulay K = 2, 138-165 rows, 1-3 s
   per order, common factors of degree <= 2) and the chart with (r, z) left (153 rows, 2-3 min per order, fmpz_mpoly).
   Walls: the chart with r alone (Macaulay in z and A2, K_z = 6, K_A2 = 3: 1428 x 5220) did not finish phase 1 in Python
-  in 15 min / 2.15 GB (cluster M76/CHARTELIM); Singular quotients over Q[t] on a line ran out of time or memory in
-  10-25 min (mod p: 0.3 s); exact one-parameter checks at an irrational line r = r0 (Q(r0)-coordinates, 306 rows at
-  degree 2) did not finish in 10 min. Mod p a plain chart run is cheap too: the whole chart with U1 = 1 and the
-  stage <= 10 rows alone is [1] in 3-4 min (16 threads, 2.3 GB; M75/LEAVES), where the lane's runs had stopped at
-  its own caps (100 s; a random normalisation at 2.4 GB): give the whole chart a real time limit before splitting it.
-  Sufficient only: a failure of the criterion at a point is not a kernel. It
-  fails where the system is not linear enough: at stage 10 only two of the three U are in the row space, at stage 9 a3
-  is an eigenvalue of a 3 x 3 matrix (the half really fails there on a curve, [[a2ecf21b|The v_s0 = 0 half fails at
-  stage 9 (M75)]]); on the normalized system (a constant column) the constant never enters the row space, so it gives
-  no container for Gamma11 without higher Macaulay degrees (M75's Idea A, CLAIM mod p).
-- Evidence: exact, ACCEPTED ([[f835a25f|The v_s0 = 0 half of J11 is injective off a curve of X41's chart (M75)]];
-  [[eae5508f|The v_s0 = 0 half of J11 on the five lines outside X41's chart (M76)]]; [[b10530d6|The v_s0 = 0 half of
-  J11 is injective off finitely many points of X41's chart (M76)]]; [[2b24f666|The v_s0 = 0 half of J11 at the finite
-  set F of X41's chart (M80)]]). Source: `swarm/M75/theorem.md`, `macelim.py`,
+  in 15 min / 2.15 GB (cluster M76/CHARTELIM, cancelled once M80 had decided F); Singular quotients over Q[t] on a
+  line ran out of time or memory in 10-25 min (mod p: 0.3 s); exact one-parameter checks at an irrational line
+  r = r0 (Q(r0)-coordinates, 306 rows at degree 2) did not finish in 10 min. Mod p a plain chart run is cheap too:
+  the whole chart with U1 = 1 and the stage <= 10 rows alone is [1] in 3-4 min (16 threads, 2.3 GB; M75/LEAVES),
+  where the lane's runs had stopped at its own caps (100 s; a random normalisation at 2.4 GB): give the whole chart a
+  real time limit before splitting it.
+- Evidence: exact, ACCEPTED ([[eae5508f|The v_s0 = 0 half of J11 on the five lines outside X41's chart (M76)]];
+  [[b10530d6|The v_s0 = 0 half of J11 is injective off finitely many points of X41's chart (M76)]]; [[2b24f666|The
+  v_s0 = 0 half of J11 at the finite set F of X41's chart (M80)]]; M75's form: [[f835a25f|The v_s0 = 0 half of J11 is
+  injective off a curve of X41's chart (M75)]], superseded). Source: `swarm/M75/theorem.md`, `macelim.py`,
   `generic_verify.py`, `swarm/M75/REVIEW.md` (verdicts 2-3); `swarm/M76/theorem.md`, `uelim.py`, `rootcheck.py`,
-  `chart2_elim.py`, `swarm/M76/REVIEW.md`; added 2026-11-23 04:21 by the referee of M75; rewritten 2026-11-23 10:12 by
-  the referee of M76
+  `chart2_elim.py`, `swarm/M76/REVIEW.md`; added 2026-11-23 by the referee of M75; rewritten 2026-11-24 by the
+  round-10 close review
 
 ### K80. A finite exceptional set certified without locating it: generic rank, one prime, l-adic Newton polygons
 - Lesson: when a criterion holds wherever a polynomial matrix A(p) has its generic rank rho (K77: every e_U in the row
@@ -692,7 +703,7 @@ header. msolve usage: `rules/COMMON.md` (msolve) and `qslib/README.md`; cluster 
   only two of three U are in the generic row space (K77).
 - Evidence: exact, ACCEPTED ([[2b24f666|The v_s0 = 0 half of J11 at the finite set F of X41's chart (M80)]]). Source:
   `swarm/M80/theorem.md`, `certify.sh`, `swarm/M80/REVIEW.md` (verdicts 1-6; third prime, the referee's own
-  integrality and enumeration code, an exact point of F over Q(i)); added 2026-11-23 13:24 by the referee of M80
+  integrality and enumeration code, an exact point of F over Q(i)); added 2026-11-23 by the referee of M80
 
 ## Local analysis at infinity, escaping solutions
 
@@ -795,56 +806,52 @@ header. msolve usage: `rules/COMMON.md` (msolve) and `qslib/README.md`; cluster 
 - Evidence: Lemma D proved (ACCEPTED, the computation exact relative to qexp); first order and the product reduction:
   argument, accepted in outline; scan and calibration CLAIM mod p. Source: `swarm/M75/result.md` Sec. 2,
   `swarm/M75/REVIEW.md` (verdicts 8-11, Errors 1-3), `swarm/M78/PRIOR_ART.md` items 1-2, `rounds/R10/CHECKS_REVIEW.md`
-  (verdicts 7-9, Errors 2-3); added 2026-11-23 04:21 by the referee of M75; rewritten 2026-11-23 08:59 by the referee
-  of checks without a lane
+  (verdicts 7-9, Errors 2-3); added 2026-11-23 by the referee of M75; rewritten 2026-11-23 by the referee of M80
 
 ### K84. From a mod-p UNIT to characteristic 0 at one prime: thick boundaries, adapted charts, the family form
 - Lesson: a `[1]` modulo p excludes only the jets integral at a place above p. A non-integral zero reduces to a
   boundary point q of a chart: by valuations, for one weight vector (Lemma V); where the order is high, through a
   weighted blow-up of that locus (Lemma V'). There it is excluded by the Nakayama step
   [[cec55bc5|From a mod-p UNIT to characteristic 0: thick-boundary Nakayama step (M83)]], with two halves:
-  - (T1) theta^k lies in I + theta^(k+1) at q. It is a mod-p statement on the k + 1 top pieces. A certificate
+  - (T1) theta^k lies in I + theta^(k+1) at q: a mod-p statement on the k + 1 top pieces. A certificate
     D(t) theta^k in I + theta^(k+1) (+ localisation), from one degrevlex basis with t a variable, is far cheaper and
     sharper than comparing block-order families; D = 1 is common.
-  - (T2) needs characteristic 0 (mod-p data can never give it). Take it in **family form**, with the parameter t a
-    ring variable: p is a nonzerodivisor on Z_(p)[t, 1/g][x]/(I + theta^k) at q
+  - (T2) needs characteristic 0 (mod-p data never give it). Take it in **family form**, with the parameter t a ring
+    variable: p is a nonzerodivisor on Z_(p)[t, 1/g][x]/(I + theta^k) at q
     ([[2e47fe33|Family form of the thick-boundary Nakayama step; etale and reduced-fibre criteria (M85)]]). One
     Groebner basis over Q with t a variable (reconstructed, verified in Singular, validated at p) gives it at every
-    residue class at once. A jump of the boundary at a special value of characteristic 0 is (t - a)-torsion and does
-    not matter. Asked one arc at a time (flatness over a DVR, Lemma G' over Q(t)), every root of a leading
-    coefficient becomes an exceptional residue class: that was M83's form, and its (T2) classes were artefacts.
-  - Where the basis in Q[x, t] is out of reach: Lemma E for boundary schemes finite over the parameter line (etale
-    points mod p plus a basis over Q(t), which is small), Lemma R for corners (the special fibre reduced plus
-    liftable components; reducedness is sufficient, not necessary).
-  - What remains exceptional: the roots of D, i.e. where the order of theta jumps in the family. They depend on
-    theta: at a corner, theta = the product of the boundary variables removes them where a point of another divisor
-    runs into the corner (D = 1 for the r-corner at two primes).
+    residue class at once; a jump of the boundary at a special value of characteristic 0 is (t - a)-torsion and does
+    not matter. Taken one arc at a time (flatness over a DVR, Lemma G' over Q(t)), every root of a leading
+    coefficient becomes an exceptional residue class: M83's form, whose (T2) classes were artefacts.
+  - Where that basis is out of reach: Lemma E for boundary schemes finite over the parameter line (etale points mod p
+    plus a basis over Q(t), which is small), Lemma R for corners (the special fibre reduced plus liftable
+    components). Reducedness is sufficient, not necessary: a non-reduced fibre means only that Lemma R does not apply.
+  - What remains exceptional: the roots of D, where the order of theta jumps in the family. They depend on theta: at
+    a corner, theta = the product of the boundary variables removes them where a point of another divisor runs into
+    the corner (D = 1 for the r-corner at two primes).
   - Use the thick ideal I + theta^k, never the radical: M46's reduced Lemma E (K53) is the case k = 1, and it cannot
     apply where the boundary is non-reduced.
-  - Cost is set by the order k and by what the ideal contains. Charts adapted to the Newton data bring every unit to
-    order 1 except isolated loci. Corners on which the chart ideal mod p has no zero cost nothing.
-  - Reconstruction: use degrevlex with t an ordinary variable or the reduced basis over Q(t). Block-order elements
-    with t a variable have tails reduced modulo polynomials in t of high degree (Bn: t-degree 143) and heights far
-    above 6200 bits, even when the basis over Q(t) is small (Bs: 15 elements, 6 s).
+  - Charts adapted to the Newton data bring every unit to order 1 except isolated loci; corners on which the chart
+    ideal mod p has no zero cost nothing; the cost is set by the order k and by what the ideal contains.
+  - Reconstruction: use degrevlex with t an ordinary variable, or the reduced basis over Q(t). Block-order elements
+    with t a variable have tails of high t-degree (Bn: 143) and heights far above 6200 bits even when the basis over
+    Q(t) is small (Bs: 15 elements, 6 s). A reconstruction validates p only if p is not among the primes it dropped
+    (M83 REVIEW Errors 2).
   - A class t mod v holds infinitely many t, and no finite set of primes empties it: a one-prime proof must close
     every class at that prime, whether or not the special value lies in the region of interest (D_ell).
-- Scope: (AX)(ii-a) first target, stage 10, chart N in ratio form, the line g0 = 6 at p = 65521.
-  - Ten units of orders 1-5 and two empty corners cover stratum (a) (the cover ACCEPTED).
-  - Family form (M85): a3vwt, crt closed at every class, t = 3 included; a3vwt and Bs are closed at t = 3 although
-    their boundaries jump there over Q; Bs closed at every F_p-rational class by Lemma E; Bn void off 12 residues;
-    cvt off the roots of its D. Pending at the review: the bases of nr2wt, nr3wt, a2vwt, Z2, cut; cut and cvt at
-    t = 3 (theta = product: certificate, and Lemma R's reducedness).
-  - Costs on the line: order-1 certificates 2-60 s locally, Z2 at its triple corner 1 h / 22 GB; order 4/5
-    certificates 569 s / 3.1 GB and 1547 s / 12.4 GB on 16 cluster threads. Bases over Q with t a variable: 122-634
-    bits, Singular verification 3 s to 5.5 min (utT: more than 50 min). Ideals that contain the 20-sheet e-divisor
-    curve (Bn; the corners with theta = product): 552503 terms, 94 % not reconstructed at 1116 bits.
-  - On the exact plane rows the wt-top forms are jointly homogeneous with (h0, g0) (deg h0 = deg g0), the e-top
-    forms are not. So order-1 wt-type (T2) statements on the plane reduce to one line; (T1) does not.
-  - Not shown: the plane, the strata (u), (c1)-(c3), residues of degree > 1 for Bs, Bn.
+- Scope: (AX)(ii-a) first target, stage 10, chart N in ratio form, the line g0 = 6 at p = 65521: ten units of orders
+  1-5 and two empty corners cover stratum (a) (ACCEPTED); which units are closed: `attempts.md`, (ii-a) first target
+  (M83, M85). Costs on the line: order-1 certificates 2-60 s locally, Z2 at its triple corner 1 h / 22 GB; order 4/5
+  certificates 569 s / 3.1 GB and 1547 s / 12.4 GB on 16 cluster threads; bases over Q with t a variable 122-634
+  bits, Singular verification 3 s to 5.5 min (utT: more than 50 min); ideals that contain the 20-sheet e-divisor curve
+  (Bn; the corners with theta = product): 552503 terms, 94 % not reconstructed at 1116 bits. On the exact plane rows
+  the wt-top forms are jointly homogeneous with (h0, g0) (deg h0 = deg g0), the e-top forms are not: order-1 wt-type
+  (T2) statements on the plane reduce to one line, (T1) does not. Not shown: the plane, the strata (u), (c1)-(c3),
+  residues of degree > 1 for Bs, Bn.
 - Evidence: the lemmas proved (ACCEPTED, M83 and M85); units exact mod p and over Q, one prime, CLAIM as a whole.
   Source: `swarm/M83/theorem.md` (Sec. 2-4, 6, 9), `swarm/M83/REVIEW.md` (verdicts 1-16, Errors 1-2, Open ends 3),
   `swarm/M85/theorem.md` (Sec. 1-4), `swarm/M85/REVIEW.md` (verdicts 1-10, Errors 1-3, Open ends 3-4); added
-  2026-11-24 by the referee of M83; rewritten 2026-11-24 16:13 by the referee of M85
+  2026-11-24 by the referee of M83; rewritten 2026-11-24 by the round-10 close review
 - Reopen if: a unit's family-form basis has p as a bad prime (p dropped from the reconstruction, or (G'3) fails); or
   cut, cvt at t = 3 resist both Lemma R and its length version; or on the plane the certificates D vanish on curves
   that no choice of theta removes.
@@ -884,9 +891,8 @@ header. msolve usage: `rules/COMMON.md` (msolve) and `qslib/README.md`; cluster 
 - Evidence: CLAIM mod p (census), heuristic (reading); the monodromy exact, accepted in outline. Source: M41
   `result.md`, `census.py`, `REVIEW.md`; `rounds/R8/RESULTS_REVIEW.md` item 1; `swarm/M67/PRIOR_ART.md` (bad primes),
   `swarm/M67/REVIEW.md` (verdicts 5-6); `swarm/M68/PRIOR_ART.md` T1-T4, `swarm/M68/REVIEW.md` (verdicts 1-5);
-  `swarm/M79/REVIEW.md` (verdict 1); added 2026-11-19 by the referee of M41; rewritten 2026-11-20 by the round-8
-  knowledge review, 2026-11-22 by the round-9 knowledge review, by the referee of M67's census and by the batch
-  referee of M68, M69, M73, 2026-11-23 by the referee of M79
+  `swarm/M79/REVIEW.md` (verdict 1); added 2026-11-19 by the referee of M41; rewritten 2026-11-23 by the referee of
+  M79
 
 ## Numerics
 
@@ -952,12 +958,12 @@ header. msolve usage: `rules/COMMON.md` (msolve) and `qslib/README.md`; cluster 
     and uniqueness with limits in arb (256 bits), continue fibres in arb where float64 fails.
 - Scope: M40's `m40_float.py`, `m40_real.py`, `t13_real.py` (float64) against `t17`, `t18` (exact, 50 digits) at
   (1,6,1) and (1,6,3/5); M56 on (h, g) = (1, 6); M65 (E_T(R) on M56's Q-model, CORE10's real cover, 1600-4400 bits);
-  M79 (E_T over C at h = 1, about 5000 certified points); M81 (CORE10 at 1464 real E_T points, 400-1000 bits).
+  M79 (E_T over C at h = 1, 6341 points certified by its referee); M81 (CORE10 at 1464 real E_T points, 400-1000
+  bits).
 - Evidence: exact against float comparison; M56 items refereed. Source: M40 `NOTES.md` (dead ends), `REVIEW.md`;
   `swarm/M56/REVIEW.md`; `swarm/M65/result.md` Sec. 5, `REVIEW.md` (verdicts 4-5, Errors 5); `swarm/M79/REVIEW.md`
   (verdicts 1-2); `swarm/M81/result.md` Sec. 5, `REVIEW.md` (verdicts 2, 3, 8, 9, cluster-result check); added
-  2026-11-19 by the referee of M40; rewritten 2026-11-22 by the round-9 knowledge review, 2026-11-23 by the referees
-  of M79 and M81, 2026-11-24 (re-tracking clause) by the cluster-result checker of M81/ARCS
+  2026-11-19 by the referee of M40; rewritten 2026-11-24 by the cluster-result checker of M81/ARCS
 - Reopen if: a weighting of the jet coordinates by level brings the real jets to size O(1).
 
 ### K24. Calibrate before reading a numerical result as evidence
@@ -1026,9 +1032,9 @@ header. msolve usage: `rules/COMMON.md` (msolve) and `qslib/README.md`; cluster 
   evaluation, 0.15-2 s a loop), local and 4 x 62 cluster cores for 100 min: 183952 points, at least 183889 verified
   (numerical; [[edc3b52d|E_T's component through M65's jet meets h = 1 in >= 183889 points (M79)]]); the size a few
   1e5 (heuristic: pooled overlaps 2.3e5, saturation 2.5e5, both still rising). The referee certified 6341 of the
-  points (5200 a uniform sample, all 1127 real ones) in M56's raw 56 x 56 system ([[902f1626|E_T has more than 10^4 points over h = 1
-  (M79)]]; acb Krawczyk at 400 bits, about 2 s a point; float64 overflows where jet coordinates reach 1e20 and fails
-  at |s| ~ 1e-6: start those in acb) and re-tracked edges in that system (RK4, 10-50 times the kernel form's steps).
+  points (5200 a uniform sample, all 1127 real ones) in M56's raw 56 x 56 system ([[902f1626|E_T has more than 10^4
+  points over h = 1 (M79)]]; tools and pitfalls: K46) and re-tracked edges in that system (RK4, 10-50 times the kernel
+  form's steps).
   Not a count: no closed orbit, no trace test, no upper bound. HomotopyContinuation.jl could not be the second engine
   locally (its symbolic build of the 130727-term system passed 2.5 GB in 10 s). Cluster copies of a file that the job
   rewrites held a zero-filled block (drop rows with exact zeros; re-verify).

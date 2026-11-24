@@ -6,7 +6,7 @@ group = "Theorem G"
 tags = ["general", "vacuum"]
 status = "proved"
 assumes = ["af717400|(AXG'_L) for curves (M66 Prop. Z)"]
-updated = "2026-11-22 15:50 by the batch referee of M68, M69, M73 (Claude Opus 5.5)"
+updated = "2026-11-24 16:57 by the graph cleanup agent of round 10's close (Claude Opus 5.5)"
 statement = """
 General vacuum: [[af717400|(AXG'_L) for curves (M66 Prop. Z)]] for some L; normalised C^2 witness; closed axis with
 W not identically 0 -> S_u = 0 on the axis, the axis is a round circle and Hess_perp psi is indefinite where W != 0;
@@ -22,7 +22,7 @@ verdict_refs = ["swarm/M66/REVIEW.md#13"]
 note = """
 Read line by line by M66's referee: the normal-form jets of an axis arc form a real-analytic curve (Frenet frame,
 kappa > 0), the second jet moves where S != 0 (v = 0 forces S = 0, M37 H.5), and M32's Corollary 4 handles
-P = u11 = 0 on an arc; the rest is Theorem G's proof (Corollary 3). The batch referee of M68, M69, M73 (22 Nov) read
+P = u11 = 0 on an arc; the rest is Theorem G's proof (Corollary 3). The batch referee of M68, M69, M73 read
 the verdict and Prop. Z again against M32 Sec. 3 and M37 T.2: it supports the implication as stated."""
 files = ["swarm/M66/result.md (Sec. 6.4)", "swarm/M32/theorem.md (Sec. 1 Cor. 3, 4; Sec. 3)",
          "swarm/M37/theorem.md (Sec. 1 H.5; Sec. 3 T.2)"]
