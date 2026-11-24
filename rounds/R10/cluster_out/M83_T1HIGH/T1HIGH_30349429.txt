@@ -1,0 +1,18 @@
+cluster_out.py copy of job 30349429 (request M83/T1HIGH), 11-24 10:50 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30349429|M83-T1HIGH-nr3wt_cert|mit_preemptable|COMPLETED|0:0|00:25:55|1-00:00:00|2026-11-24T10:19:49|2026-11-24T10:45:44|0|node5600-c1|16|128G||~/orcd/scratch/orch/mhd_m83|~/orcd/scratch/orch/mhd_m83/../out/M83/T1HIGH/nr3wt_cert.out
+30349429.batch|batch||COMPLETED|0:0|00:25:55||2026-11-24T10:19:49|2026-11-24T10:45:44||node5600-c1|16||12556700K||
+30349429.extern|extern||COMPLETED|0:0|00:25:55||2026-11-24T10:19:49|2026-11-24T10:45:44||node5600-c1|16||||
+
+== Slurm log nr3wt_cert.out (807 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd_m83/../out/M83/T1HIGH/nr3wt_cert.out
+host node5600-c1 job 30349429 restart 0 start 2026-11-24T10:19:51-05:00 checkout 765ee61c: M83_SCRATCH=../out/M83/T1HIGH/scr_nr3wt_cert swarm/M83/cluster/job.sh cert 65521 nr3wt 5 16 80000
+== job.sh cert 65521 nr3wt 5 16 80000; 2026-11-24 10:19; msolve ~
+p = 65521, line g6, chart nr3wt, theta = tau, k = 5, order y2,y3,ys,yn2,zg,tau,t: degrevlex basis of J_6 with t a variable: 120 elements, 1547.0 s, max rss 12391668 kB
+p = 65521, line g6, chart nr3wt, theta = tau, k = 5, order y2,y3,ys,yn2,zg,tau,t: D(t) of degree 0 with D(t) theta^5 in J_6; certificate reduce(D theta^k, G) == 0: 1; 0 s Singular
+   factors of D mod p: (constant: no exceptional value)
+   D = 1*t^0  [sha256 091aac733cb8f7ab]
+== end rc=0 2026-11-24 10:45
+rc=0 end 2026-11-24T10:45:44-05:00
+
