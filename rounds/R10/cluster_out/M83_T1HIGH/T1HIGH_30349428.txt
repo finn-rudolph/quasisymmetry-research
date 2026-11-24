@@ -1,0 +1,27 @@
+cluster_out.py copy of job 30349428 (request M83/T1HIGH), 11-24 10:23 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30349428|M83-T1HIGH-nr3wt_t1fam|mit_preemptable|COMPLETED|0:0|00:00:57|1-00:00:00|2026-11-24T10:19:49|2026-11-24T10:20:46|0|node5600-c1|16|128G||~/orcd/scratch/orch/mhd_m83|~/orcd/scratch/orch/mhd_m83/../out/M83/T1HIGH/nr3wt_t1fam.out
+30349428.batch|batch||COMPLETED|0:0|00:00:57||2026-11-24T10:19:49|2026-11-24T10:20:46||node5600-c1|16||1490556K||
+30349428.extern|extern||COMPLETED|0:0|00:00:57||2026-11-24T10:19:49|2026-11-24T10:20:46||node5600-c1|16||||
+
+== Slurm log nr3wt_t1fam.out (2221 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd_m83/../out/M83/T1HIGH/nr3wt_t1fam.out
+host node5600-c1 job 30349428 restart 0 start 2026-11-24T10:19:51-05:00 checkout 765ee61c: M83_SCRATCH=../out/M83/T1HIGH/scr_nr3wt_t1fam swarm/M83/cluster/job.sh t1fam 65521 nr3wt 5 16 80000
+== job.sh t1fam 65521 nr3wt 5 16 80000; 2026-11-24 10:19; msolve ~
+   variable order: y2,y3,ys,yn2,zg,tau,t
+p = 65521, line g6, toric chart nr3wt, theta = tau, k = 5: 62 basis elements, 20.0 s; minimal leading monomials 24, sha256 7e1113e442f97280; roots of the leading coefficients: ['-173/76', '-217/104', '-223/77', '-3/20', '-3/4', '-65/67', '0', '196/109', '245/88', '27/4', '283/62', '3', '37/20']; non-linear factors of degrees [2, 2, 3, 7]
+   non-linear factor of a leading coefficient (coefficients mod p, constant term first): [30393, 20514, 1]
+   non-linear factor of a leading coefficient (coefficients mod p, constant term first): [65495, 7, 1]
+   non-linear factor of a leading coefficient (coefficients mod p, constant term first): [57876, 18152, 8713, 1]
+   non-linear factor of a leading coefficient (coefficients mod p, constant term first): [35509, 17131, 47224, 9729, 403, 17786, 41821, 1]
+   variable order: y2,y3,ys,yn2,zg,tau,t
+p = 65521, line g6, toric chart nr3wt, theta = tau, k = 6: 62 basis elements, 27.3 s; minimal leading monomials 24, sha256 7e1113e442f97280; roots of the leading coefficients: ['-173/76', '-217/104', '-223/77', '-3/20', '-3/4', '-65/67', '0', '196/109', '245/88', '27/4', '283/62', '3', '37/20']; non-linear factors of degrees [2, 2, 3, 7]
+   non-linear factor of a leading coefficient (coefficients mod p, constant term first): [30393, 20514, 1]
+   non-linear factor of a leading coefficient (coefficients mod p, constant term first): [65495, 7, 1]
+   non-linear factor of a leading coefficient (coefficients mod p, constant term first): [57876, 18152, 8713, 1]
+   non-linear factor of a leading coefficient (coefficients mod p, constant term first): [35509, 17131, 47224, 9729, 403, 17786, 41821, 1]
+T1FAM nr3wt k=5 p=65521: SAME minimal leading monomials for J_5 and J_6 (sha256 7e1113e442f97280): (T1) holds off the roots of the leading coefficients of both families
+== end rc=0 2026-11-24 10:20
+rc=0 end 2026-11-24T10:20:45-05:00
+
