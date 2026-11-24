@@ -1,0 +1,33 @@
+== diag_recon.py Bn k=1 on 31 local block-order families (runs/ffam_Bn_k1_block.txt); Tue 24 Nov 12:20:35 EST 2026
+unit Bn, k = 1, variables a2,a3,sig,mp,zg,n,t (block order, t last), 31 primes
+1. full bases: 66 elements; primes whose FULL set of leading monomials (with the t-exponents) differs from the common one: []
+   minimal elements without zg (trecon.py): 21; primes with another structure (leading x-monomial, dl): []
+   supports of the minimal elements: number of primes whose support differs from the first prime, per element: {0: 18, 1: 3} (0 everywhere = the same terms at all primes)
+2. per minimal element (sorted by dl): terms reconstructed AND confirmed at the hold-out primes [65521, 65519, 1000003], with the first n CRT primes, n = [4, 8, 12, 16, 20, 24, 28] (31 bits each; the height bound is 15.5 n bits)
+   n                      dl   0, t-degree   0,     1 terms; reconstructed: 1 1 1 1 1 1 1; largest height among them 1 bits
+   sig*mp^3               dl   0, t-degree 143,  2866 terms; reconstructed: 1 1 1 1 1 1 1; largest height among them 1 bits
+   sig^2*mp^2             dl   0, t-degree 143,  2866 terms; reconstructed: 1 1 1 1 1 1 1; largest height among them 1 bits
+   a3*mp^3                dl   0, t-degree 143,  2867 terms; reconstructed: 2 2 2 2 2 2 2; largest height among them 55 bits
+   a2*mp^3                dl   0, t-degree 143,  2867 terms; reconstructed: 2 2 2 2 2 2 2; largest height among them 52 bits
+   a2^2*mp                dl   0, t-degree 143,  2873 terms; reconstructed: 1 1 1 1 1 6 8; largest height among them 406 bits
+   a2^2*a3                dl   0, t-degree 143,  2908 terms; reconstructed: 1 1 1 1 1 1 1; largest height among them 1 bits
+   a2^3                   dl   0, t-degree 143,  2908 terms; reconstructed: 1 1 1 1 1 1 1; largest height among them 1 bits
+   a2*sig*mp              dl   1, t-degree 143,  2867 terms; reconstructed: 2 2 2 2 2 2 2; largest height among them 3 bits
+   a2*sig^2               dl   1, t-degree 143,  2890 terms; reconstructed: 14 18 18 18 18 18 18; largest height among them 102 bits
+   a2*a3*mp               dl   1, t-degree 143,  2867 terms; reconstructed: 2 2 2 2 2 2 2; largest height among them 3 bits
+   a2*a3^2                dl   1, t-degree 143,  2925 terms; reconstructed: 1 18 18 18 18 18 18; largest height among them 109 bits
+   a2^2*sig               dl   1, t-degree 143,  2874 terms; reconstructed: 2 2 2 2 2 4 8; largest height among them 405 bits
+   a2*a3*sig              dl   2, t-degree 143,  2891 terms; reconstructed: 8 15 19 19 19 19 19; largest height among them 149 bits
+   a3^2*mp                dl   3, t-degree 143,  2870 terms; reconstructed: 4 5 5 5 5 5 5; largest height among them 74 bits
+   sig^3                  dl   6, t-degree 143,  2877 terms; reconstructed: 5 5 5 5 5 5 10; largest height among them 426 bits
+   a3*sig^2               dl  11, t-degree 143,  2884 terms; reconstructed: 8 12 12 12 12 12 12; largest height among them 83 bits
+   a3^2*sig               dl  15, t-degree 143,  2901 terms; reconstructed: 18 25 26 29 29 29 29; largest height among them 193 bits
+   a3^3                   dl  16, t-degree 143,  2925 terms; reconstructed: 18 18 18 18 18 18 18; largest height among them 38 bits
+   mp^4                   dl  66, t-degree 143,  2933 terms; reconstructed: 2 14 68 68 68 68 68; largest height among them 182 bits
+   a3*sig*mp              dl 131, t-degree 144,  2886 terms; reconstructed: 40 117 220 494 973 1767 2879; largest height among them 434 bits
+   failures in all, per n: 4:57612 8:57483 12:57321 16:57044 20:56565 24:55764 28:54641
+3. leading coefficient c(t) (monic, degree 131) of the element with the largest dl among those with failures:
+   multiplicity of fixed rational numbers as roots of c(t) mod q, over the 31 primes (multiplicity: number of primes): {}
+   degree patterns of the factorisation of c(t) mod q (pattern: number of primes), the 4 most frequent: [([1, 1, 1, 3, 125], 1), ([1, 1, 1, 1, 2, 4, 7, 11, 14, 37, 52], 1), ([1, 1, 129], 1), ([1, 1, 1, 18, 110], 1)]
+4. one failing coefficient, of the monomial mp^1*t^43 in that element: residues at the first three primes [2147483629, 2147483587, 2147483579]: [585110178, 1080485280, 2015870906]
+   split halves (14 and 14 primes): no rational below the bound in either half

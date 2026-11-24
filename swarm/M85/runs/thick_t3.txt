@@ -1,0 +1,51 @@
+== thick.py: (T1) near t0 = 3 on thickenings s^m, corner units; Tue 24 Nov 12:09:13 EST 2026
+p = 65521, chart vars=T,U,V,R,Q, t0 = 3 (3), theta = T, k = 1, localised at {U = 0}: is theta^k in Ibar(t0 + s) + theta^(k+1) + (h theta^k) + (s^m)?
+   m = 1: theta^k in J_m: YES; J_m: dim 2 mult 1; (J_m : theta^k): dim -1 mult 0 (dim -1 = the unit ideal)  (0 s)
+   m = 2: theta^k in J_m: NO; J_m: dim 2 mult 1; (J_m : theta^k): dim 0 mult 4 (dim -1 = the unit ideal)  (0 s)
+   m = 3: theta^k in J_m: NO; J_m: dim 2 mult 1; (J_m : theta^k): dim 0 mult 4 (dim -1 = the unit ideal)  (0 s)
+p = 65521, chart vars=T,U,V,R,Q, t0 = 5/2 (32763), theta = T, k = 1, localised at {U = 0}: is theta^k in Ibar(t0 + s) + theta^(k+1) + (h theta^k) + (s^m)?
+   m = 1: theta^k in J_m: YES; J_m: dim 1 mult 19; (J_m : theta^k): dim -1 mult 0 (dim -1 = the unit ideal)  (0 s)
+   m = 2: theta^k in J_m: YES; J_m: dim 1 mult 38; (J_m : theta^k): dim -1 mult 0 (dim -1 = the unit ideal)  (0 s)
+   m = 3: theta^k in J_m: YES; J_m: dim 1 mult 57; (J_m : theta^k): dim -1 mult 0 (dim -1 = the unit ideal)  (0 s)
+== thick.py: theta = T*U at the corner {T = U = 0}, t0 = 3, units utP, vtP; Tue 24 Nov 12:09:27 EST 2026
+p = 65521, chart vars=T,U,V,R,Q, t0 = 3 (3), theta = T*U, k = 1, localised at {T = U = 0}: is theta^k in Ibar(t0 + s) + theta^(k+1) + (h theta^k) + (s^m)?
+   m = 1: theta^k in J_m: YES; J_m: dim 2 mult 1; (J_m : theta^k): dim -1 mult 0 (dim -1 = the unit ideal)  (0 s)
+   m = 2: theta^k in J_m: YES; J_m: dim 2 mult 1; (J_m : theta^k): dim -1 mult 0 (dim -1 = the unit ideal)  (0 s)
+   m = 3: theta^k in J_m: YES; J_m: dim 2 mult 1; (J_m : theta^k): dim -1 mult 0 (dim -1 = the unit ideal)  (1 s)
+   m = 4: theta^k in J_m: YES; J_m: dim 2 mult 1; (J_m : theta^k): dim -1 mult 0 (dim -1 = the unit ideal)  (2 s)
+p = 65521, chart vars=T,U,V,R,Q, t0 = 3 (3), theta = T*U, k = 2, localised at {T = U = 0}: is theta^k in Ibar(t0 + s) + theta^(k+1) + (h theta^k) + (s^m)?
+   m = 1: theta^k in J_m: YES; J_m: dim 2 mult 1; (J_m : theta^k): dim -1 mult 0 (dim -1 = the unit ideal)  (0 s)
+   m = 2: theta^k in J_m: YES; J_m: dim 2 mult 1; (J_m : theta^k): dim -1 mult 0 (dim -1 = the unit ideal)  (1 s)
+   m = 3: theta^k in J_m: YES; J_m: dim 2 mult 1; (J_m : theta^k): dim -1 mult 0 (dim -1 = the unit ideal)  (6 s)
+   m = 4: theta^k in J_m: YES; J_m: dim 2 mult 1; (J_m : theta^k): dim -1 mult 0 (dim -1 = the unit ideal)  (13 s)
+p = 65521, chart vars=T,W,Up,R,Q, t0 = 3 (3), theta = T*W, k = 1, localised at {T = W = 0}: is theta^k in Ibar(t0 + s) + theta^(k+1) + (h theta^k) + (s^m)?
+   m = 1: theta^k in J_m: YES; J_m: dim 2 mult 2; (J_m : theta^k): dim -1 mult 0 (dim -1 = the unit ideal)  (0 s)
+   m = 2: theta^k in J_m: YES; J_m: dim 2 mult 2; (J_m : theta^k): dim -1 mult 0 (dim -1 = the unit ideal)  (0 s)
+   m = 3: theta^k in J_m: YES; J_m: dim 2 mult 2; (J_m : theta^k): dim -1 mult 0 (dim -1 = the unit ideal)  (1 s)
+   m = 4: theta^k in J_m: YES; J_m: dim 2 mult 2; (J_m : theta^k): dim -1 mult 0 (dim -1 = the unit ideal)  (3 s)
+p = 65521, chart vars=T,W,Up,R,Q, t0 = 3 (3), theta = T, k = 1, localised at {W = 0}: is theta^k in Ibar(t0 + s) + theta^(k+1) + (h theta^k) + (s^m)?
+   m = 1: theta^k in J_m: YES; J_m: dim 2 mult 2; (J_m : theta^k): dim -1 mult 0 (dim -1 = the unit ideal)  (0 s)
+   m = 2: theta^k in J_m: NO; J_m: dim 2 mult 2; (J_m : theta^k): dim 0 mult 8 (dim -1 = the unit ideal)  (0 s)
+   m = 3: theta^k in J_m: NO; J_m: dim 2 mult 2; (J_m : theta^k): dim 0 mult 8 (dim -1 = the unit ideal)  (0 s)
+== thick.py loc: standard basis in F_p[s]_(s)[x] (Singular, order (dp, ds(1))); Tue 24 Nov 12:10:03 EST 2026
+p = 65521, chart vars=T,U,V,R,Q, t0 = 3 (3), theta = T, k = 1, localised at {U = 0}: is theta^k in Ibar(t0 + s) + theta^(k+1) + (h theta^k) + (s^m)?
+Traceback (most recent call last):
+  File "/home/d92/Code/mhd/swarm/M85/work/thick.py", line 43, in <module>
+    out = singular(code, timeout=tmo)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/swarm/M83/work/chartlib.py", line 37, in singular
+    r = subprocess.run('ulimit -v %d; Singular -q' % mem_kb, shell=True, input=code, capture_output=True, text=True, timeout=timeout)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/subprocess.py", line 550, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/subprocess.py", line 1209, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/subprocess.py", line 2116, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+  File "/home/d92/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/subprocess.py", line 1253, in _check_timeout
+    raise TimeoutExpired(
+subprocess.TimeoutExpired: Command 'ulimit -v 3000000; Singular -q' timed out after 140.0 seconds
+p = 65521, chart vars=T,U,V,R,Q, t0 = 3 (3), theta = T*U, k = 1, localised at {T = U = 0}: is theta^k in Ibar(t0 + s) + theta^(k+1) + (h theta^k) + (s^m)?
+   localisation at s = 0 (mixed order (dp, ds(1)), standard basis): theta^k in J F_p[s]_(s)[x]: no answer:  | Singular error: no more memory | System 2362982k:2363149k Appl 2314043k/48939k Malloc 714k/0k Valloc 2362268k/48939k Pages 590567/0 Regions 1384:1384 Internal: 171320 |  | halt 14 |  (86 s)

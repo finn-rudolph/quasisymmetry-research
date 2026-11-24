@@ -1,0 +1,33 @@
+== ffam.py block, Bn k=1, 31 primes (the block-order families of M83's tfam.py, full bases kept); Tue 24 Nov 12:15:17 EST 2026
+p = 65521, line g6, chart Bn, theta = n, k = 1, block, variables a2,a3,sig,mp,zg,n,t: 66 basis elements, 9.0 s, max rss 121636 kB; leading monomials sha256 f8e1d98f2a069716
+p = 65519, line g6, chart Bn, theta = n, k = 1, block, variables a2,a3,sig,mp,zg,n,t: 66 basis elements, 8.9 s, max rss 121820 kB; leading monomials sha256 f8e1d98f2a069716
+p = 1000003, line g6, chart Bn, theta = n, k = 1, block, variables a2,a3,sig,mp,zg,n,t: 66 basis elements, 8.8 s, max rss 124204 kB; leading monomials sha256 f8e1d98f2a069716
+p = 2147483629, line g6, chart Bn, theta = n, k = 1, block, variables a2,a3,sig,mp,zg,n,t: 66 basis elements, 8.8 s, max rss 123756 kB; leading monomials sha256 f8e1d98f2a069716
+p = 2147483587, line g6, chart Bn, theta = n, k = 1, block, variables a2,a3,sig,mp,zg,n,t: 66 basis elements, 9.0 s, max rss 123944 kB; leading monomials sha256 f8e1d98f2a069716
+p = 2147483579, line g6, chart Bn, theta = n, k = 1, block, variables a2,a3,sig,mp,zg,n,t: 66 basis elements, 9.0 s, max rss 124064 kB; leading monomials sha256 f8e1d98f2a069716
+p = 2147483563, line g6, chart Bn, theta = n, k = 1, block, variables a2,a3,sig,mp,zg,n,t: 66 basis elements, 8.9 s, max rss 124456 kB; leading monomials sha256 f8e1d98f2a069716
+p = 2147483549, line g6, chart Bn, theta = n, k = 1, block, variables a2,a3,sig,mp,zg,n,t: 66 basis elements, 9.0 s, max rss 124020 kB; leading monomials sha256 f8e1d98f2a069716
+p = 2147483543, line g6, chart Bn, theta = n, k = 1, block, variables a2,a3,sig,mp,zg,n,t: 66 basis elements, 9.1 s, max rss 124268 kB; leading monomials sha256 f8e1d98f2a069716
+p = 2147483497, line g6, chart Bn, theta = n, k = 1, block, variables a2,a3,sig,mp,zg,n,t: 66 basis elements, 9.1 s, max rss 123940 kB; leading monomials sha256 f8e1d98f2a069716
+p = 2147483489, line g6, chart Bn, theta = n, k = 1, block, variables a2,a3,sig,mp,zg,n,t: 66 basis elements, 9.0 s, max rss 123984 kB; leading monomials sha256 f8e1d98f2a069716
+p = 2147483477, line g6, chart Bn, theta = n, k = 1, block, variables a2,a3,sig,mp,zg,n,t: 66 basis elements, 9.0 s, max rss 124328 kB; leading monomials sha256 f8e1d98f2a069716
+p = 2147483423, line g6, chart Bn, theta = n, k = 1, block, variables a2,a3,sig,mp,zg,n,t: 66 basis elements, 8.9 s, max rss 124092 kB; leading monomials sha256 f8e1d98f2a069716
+p = 2147483399, line g6, chart Bn, theta = n, k = 1, block, variables a2,a3,sig,mp,zg,n,t: 66 basis elements, 8.8 s, max rss 123848 kB; leading monomials sha256 f8e1d98f2a069716
+p = 2147483353, line g6, chart Bn, theta = n, k = 1, block, variables a2,a3,sig,mp,zg,n,t: 66 basis elements, 8.8 s, max rss 123796 kB; leading monomials sha256 f8e1d98f2a069716
+p = 2147483323, line g6, chart Bn, theta = n, k = 1, block, variables a2,a3,sig,mp,zg,n,t: 66 basis elements, 9.1 s, max rss 124368 kB; leading monomials sha256 f8e1d98f2a069716
+p = 2147483269, line g6, chart Bn, theta = n, k = 1, block, variables a2,a3,sig,mp,zg,n,t: 66 basis elements, 9.2 s, max rss 124228 kB; leading monomials sha256 f8e1d98f2a069716
+p = 2147483249, line g6, chart Bn, theta = n, k = 1, block, variables a2,a3,sig,mp,zg,n,t: 66 basis elements, 9.1 s, max rss 124380 kB; leading monomials sha256 f8e1d98f2a069716
+p = 2147483237, line g6, chart Bn, theta = n, k = 1, block, variables a2,a3,sig,mp,zg,n,t: 66 basis elements, 8.9 s, max rss 124236 kB; leading monomials sha256 f8e1d98f2a069716
+p = 2147483179, line g6, chart Bn, theta = n, k = 1, block, variables a2,a3,sig,mp,zg,n,t: 66 basis elements, 8.9 s, max rss 124024 kB; leading monomials sha256 f8e1d98f2a069716
+p = 2147483171, line g6, chart Bn, theta = n, k = 1, block, variables a2,a3,sig,mp,zg,n,t: 66 basis elements, 9.0 s, max rss 124292 kB; leading monomials sha256 f8e1d98f2a069716
+p = 2147483137, line g6, chart Bn, theta = n, k = 1, block, variables a2,a3,sig,mp,zg,n,t: 66 basis elements, 9.1 s, max rss 124140 kB; leading monomials sha256 f8e1d98f2a069716
+p = 2147483123, line g6, chart Bn, theta = n, k = 1, block, variables a2,a3,sig,mp,zg,n,t: 66 basis elements, 8.8 s, max rss 123960 kB; leading monomials sha256 f8e1d98f2a069716
+p = 2147483077, line g6, chart Bn, theta = n, k = 1, block, variables a2,a3,sig,mp,zg,n,t: 66 basis elements, 8.9 s, max rss 124532 kB; leading monomials sha256 f8e1d98f2a069716
+p = 2147483069, line g6, chart Bn, theta = n, k = 1, block, variables a2,a3,sig,mp,zg,n,t: 66 basis elements, 8.9 s, max rss 124140 kB; leading monomials sha256 f8e1d98f2a069716
+p = 2147483059, line g6, chart Bn, theta = n, k = 1, block, variables a2,a3,sig,mp,zg,n,t: 66 basis elements, 8.9 s, max rss 124236 kB; leading monomials sha256 f8e1d98f2a069716
+p = 2147483053, line g6, chart Bn, theta = n, k = 1, block, variables a2,a3,sig,mp,zg,n,t: 66 basis elements, 9.0 s, max rss 123788 kB; leading monomials sha256 f8e1d98f2a069716
+p = 2147483033, line g6, chart Bn, theta = n, k = 1, block, variables a2,a3,sig,mp,zg,n,t: 66 basis elements, 8.9 s, max rss 124256 kB; leading monomials sha256 f8e1d98f2a069716
+p = 2147483029, line g6, chart Bn, theta = n, k = 1, block, variables a2,a3,sig,mp,zg,n,t: 66 basis elements, 9.0 s, max rss 124284 kB; leading monomials sha256 f8e1d98f2a069716
+p = 2147482951, line g6, chart Bn, theta = n, k = 1, block, variables a2,a3,sig,mp,zg,n,t: 66 basis elements, 8.8 s, max rss 123804 kB; leading monomials sha256 f8e1d98f2a069716
+p = 2147482949, line g6, chart Bn, theta = n, k = 1, block, variables a2,a3,sig,mp,zg,n,t: 66 basis elements, 8.9 s, max rss 124256 kB; leading monomials sha256 f8e1d98f2a069716
+Tue 24 Nov 12:20:29 EST 2026

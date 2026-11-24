@@ -1,0 +1,28 @@
+== diag_recon.py Bs k=1 on M83's 31 pickles; Tue 24 Nov 12:16:40 EST 2026
+unit Bs, k = 1, variables a2,a3,sig,m,zg,n,t (block order, t last), 31 primes
+1. full bases: 85 elements; primes whose FULL set of leading monomials (with the t-exponents) differs from the common one: []
+   minimal elements without zg (trecon.py): 16; primes with another structure (leading x-monomial, dl): []
+   supports of the minimal elements: number of primes whose support differs from the first prime, per element: {0: 16} (0 everywhere = the same terms at all primes)
+2. per minimal element (sorted by dl): terms reconstructed AND confirmed at the hold-out primes [65521, 65519, 1000003], with the first n CRT primes, n = [4, 8, 12, 16, 20, 24, 28] (31 bits each; the height bound is 15.5 n bits)
+   n                      dl   0, t-degree   0,     1 terms; reconstructed: 1 1 1 1 1 1 1; largest height among them 1 bits
+   a3^2*m^2               dl   0, t-degree  46,   970 terms; reconstructed: 8 9 9 15 44 61 64; largest height among them 398 bits
+   a2*sig^2               dl   0, t-degree  41,   715 terms; reconstructed: 2 2 2 2 2 2 2; largest height among them 2 bits
+   a2*a3*sig              dl   0, t-degree  41,   747 terms; reconstructed: 34 34 34 34 34 34 34; largest height among them 60 bits
+   sig*m^2                dl   1, t-degree   8,    64 terms; reconstructed: 64 64 64 64 64 64 64; largest height among them 36 bits
+   sig^3                  dl   1, t-degree  41,   714 terms; reconstructed: 1 1 1 1 1 1 1; largest height among them 1 bits
+   a3*m^3                 dl   1, t-degree  46,   963 terms; reconstructed: 2 2 12 65 121 164 177; largest height among them 406 bits
+   a2*m^3                 dl   1, t-degree  46,   963 terms; reconstructed: 2 2 4 94 138 176 177; largest height among them 389 bits
+   a3*sig^2               dl   2, t-degree  41,   744 terms; reconstructed: 31 31 31 31 31 31 31; largest height among them 42 bits
+   a2*a3^2                dl   2, t-degree  46,   907 terms; reconstructed: 41 79 120 121 121 121 121; largest height among them 187 bits
+   a2^2                   dl   2, t-degree   9,    62 terms; reconstructed: 62 62 62 62 62 62 62; largest height among them 23 bits
+   a2*sig*m               dl   4, t-degree  11,   115 terms; reconstructed: 115 115 115 115 115 115 115; largest height among them 38 bits
+   m^4                    dl  15, t-degree  41,   828 terms; reconstructed: 35 36 38 42 42 42 42; largest height among them 228 bits
+   a3^2*sig               dl  20, t-degree  42,   806 terms; reconstructed: 73 93 93 93 93 93 93; largest height among them 89 bits
+   a3^3                   dl  20, t-degree  47,   921 terms; reconstructed: 41 80 120 135 135 135 135; largest height among them 206 bits
+   a2*a3*m                dl  30, t-degree  42,   733 terms; reconstructed: 109 527 732 733 733 733 733; largest height among them 187 bits
+   failures in all, per n: 4:9632 8:9115 12:8815 16:8645 20:8516 24:8418 28:8401
+3. leading coefficient c(t) (monic, degree 20) of the element with the largest dl among those with failures:
+   multiplicity of fixed rational numbers as roots of c(t) mod q, over the 31 primes (multiplicity: number of primes): {'3': {3: 31}, '6': {1: 31}, '27/5': {2: 31}, '-98/129': {0: 30, 1: 1}}
+   degree patterns of the factorisation of c(t) mod q (pattern: number of primes), the 4 most frequent: [([1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 3], 5), ([1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 5], 3), ([1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 3], 3), ([1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 4], 3)]
+4. one failing coefficient, of the monomial  in that element: residues at the first three primes [2147483629, 2147483587, 2147483579]: [685282406, 827604711, 1517652354]
+   split halves (14 and 14 primes): half 1: False, half 2: True, equal: False
