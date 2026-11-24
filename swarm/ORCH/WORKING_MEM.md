@@ -1,4 +1,4 @@
-Last updated 2026-11-23 20:35 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-23 20:45 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -19,7 +19,7 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
    ssh commands that take long: give them `timeout 200` and wait; never start a second copy of a submission.
 3. Watching: run the cluster watcher as a background Bash task (`run_in_background`; no time limit; it exits on an
    event, then read its output, act, restart it): `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-|
-   M67-cenq-[0-9]| m75leaf_| S1-| M84-' bash swarm/ORCH/watch_cluster_local.sh`. Lane budget timers: background Bash
+   M67-cenq-[0-9]| m75leaf_| S1-' bash swarm/ORCH/watch_cluster_local.sh`. Lane budget timers: background Bash
    `until [ $(date +%s) -ge $D ]; do sleep 30; done`. (The exit-144 deaths of 22 Nov came from the user's laptop
    changing networks, the user 11-23; not a reason to use the 30-min Monitor.) A detached lane: `while kill -0 <PID>;
    do sleep 60; done` (never `pgrep -f`: it matches the watcher's own command line).
@@ -95,7 +95,13 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
   20:55; send the checkpoint by SendMessage). Watcher ignores ' M84-' (M84 tends its own jobs).
   M83 STOPPED 20:27 (partial; (ii-a) not proved); checkpoint review RUNNING (Opus xhigh, cores 12-15); then decide
   continue / fresh lane / end with the user. sw run: scope is stopped after each run (no orphaned msolve).
-  X41 guard lines g/h = -16, 2: OOM at 16G, resubmitted with 64G (30262799, 30266837). The user declined for now: the edges-of-Z lane, moving P31 to mit_normal.
+  X41 guard lines g/h = -16, 2: OOM at 16G, resubmitted with 64G (30262799, 30266837).
+  M84 STOPPED ~20:40 (INFRA.md committed): master 4-6x faster; DMTCP works; no fork. Its jobs are now mine (watcher
+  no longer ignores M84-): 30256470 M84-mplane-65521 (master, IIA10W plane; compare 23 h/111 GB), 30256472
+  M84-mplane-65519 (master, the open 65519 plane: CLAIM from an unreleased engine; cross-check with 30237132),
+  30259526 M84-pcapck-65521 (-m 0, checkpointed). When they end: OUT rows, delete out/M84/*/*.ckpt/ckpt_*.dmtcp.
+  INFRA.md Sec. 6 proposals: ask the user (master as engine for new long runs; checkpoint driver in CLUSTER.md;
+  qslib pin fix; knowledge items via a short referee of M84). The user declined for now: the edges-of-Z lane, moving P31 to mit_normal.
 - **Idea panel on (i)** (`rounds/R10/panel/`): dossier (64f252e); answers of Astra (073a490: certified real atlas of
   E_T with obstruction zeros; elliptic Positivstellensatz) and Opus (9a8dc75: one plane section of E_T, lifted along h
   by Newton, decides every plane mod p; certified real arcs of E_T; (R) one stage up as an identity). **Fable**: answer PARTIAL,
