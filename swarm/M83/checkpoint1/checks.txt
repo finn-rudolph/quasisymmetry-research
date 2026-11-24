@@ -1,0 +1,49 @@
+== M83 checkpoint 1: reviewer's own checks (scripts in swarm/M83/checkpoint1/; inputs: swarm/M83/scratch/rows_Q_w23111_K3.json sha256 b97e3c460619d5ba, G_Q_nr2_K3.json sha256 1c15655a2d2157db, g6_N10_65521.json sha256 1ac4ce6cdf43872d); cores 12-15, 3 GB; Mon 23 Nov 20:43:01 EST 2026
+-- 1. (G'1), (G'2) over Q(t), chart nr2, J_3 (verify.py qt; Singular, own code)
+A1 size G, std(G): 14 14
+A1 lead(std G) mod lead(G) nonzero: 0
+A1 lead(G) mod lead(std G) nonzero: 0
+A2 generators of J_3 not in (G): 0 of 24
+Singular over Q(t): 1.1 s
+roots mod 65521 of the lc of G: ['-3/4', '0', '1', '2/3'] ; lcm of lc denominators divisible by p: False
+lcm of all denominators of G divisible by 65521: False
+-- 2. G(t0) against Singular's std over Q of J_3(t0) at two new rational t0 (verify.py qpt)
+t0 = 11/13: ['B G(t0) not in J3(t0): 0; J3(t0) not in G(t0): 0; |std J3| 14; lead ideals differ: 0; vdim/dim 2 mult 5'] 0.4 s
+t0 = -17/5: ['B G(t0) not in J3(t0): 0; J3(t0) not in G(t0): 0; |std J3| 14; lead ideals differ: 0; vdim/dim 2 mult 5'] 0.4 s
+-- 3. from the generator's rows mod 65521 (not the reconstruction): tau^3 in J_4(t0), J_3(t0) = (G(t0) mod p) at a random t0 (verify.py modp) and at a quadratic point (quad.py)
+p = 65521, t0 = 47731: ['C tau^3 in J4(t0): 1; J3 not in J4: 0; |S3| |S4| 14 14', 'C G(t0) not in J3(t0): 0; J3(t0) not in (G(t0)): 0; lead ideals of J3 and G differ: 0', 'C lead(G) is lead(std G): 1; dim 2 mult 5'] 0.1 s
+p = 65521, t0 = a, a^2 = 17: ['Q tau^3 in J4(a): 1; G(a) not in J3(a): 0; J3(a) not in G(a): 0; lead ideals differ: 0; dim 2 mult 5'] 0.3 s
+-- 4. (H0) on the line: reconstructed rows against the generator at two fresh primes (rows_fresh.py); generator: M72_SCR=DIR python swarm/M72/prior/chart72.py --chart N --ratio 1 --stage 10 --p q --line 0,1,6,0 --out g6_N10_q --json DIR/g6_N10_q.json (5.8 s each)
+q = 1000033: rows 23, w-degree mismatches 0, rows whose three top pieces differ from the reconstruction mod q: 0 (terms compared 14848)
+q = 2147483647: rows 23, w-degree mismatches 0, rows whose three top pieces differ from the reconstruction mod q: 0 (terms compared 14848)
+== done Mon 23 Nov 20:43:04 EST 2026
+-- 5. probe (one point t0 = 47731 mod 65521, line rows of the generator): the other charts of the same closure w = (2,3,1,1,1); Mon 23 Nov 20:45:01 EST 2026
+   (a) the line rows at t0 have no affine zero at all (affine.py):
+t0 = 47731: with inverse row (nr2*guards != 0): dim -1 unit 1 | rows + nr2: dim -1 | rows alone (affine, nr2 free): dim -1 mult 0  0.7 s
+   (b) T1 order per chart from the truncations: first k with tau^k in J_{k+1} (charts_probe.py, kmax 6):
+chart a2v (w_c = 2), k = 1: tau^k in J_{k+1}, dim J_k, mult J_k: R 0 2 8  (0.0 s)
+chart a2v (w_c = 2), k = 2: tau^k in J_{k+1}, dim J_k, mult J_k: R 0 2 12  (0.1 s)
+chart a2v (w_c = 2), k = 3: tau^k in J_{k+1}, dim J_k, mult J_k: R 1 2 12  (0.1 s)
+chart a3v (w_c = 3), k = 1: tau^k in J_{k+1}, dim J_k, mult J_k: R 0 2 12  (0.0 s)
+chart a3v (w_c = 3), k = 2: tau^k in J_{k+1}, dim J_k, mult J_k: R 0 2 18  (0.1 s)
+chart a3v (w_c = 3), k = 3: tau^k in J_{k+1}, dim J_k, mult J_k: R 0 2 18  (0.1 s)
+chart a3v (w_c = 3), k = 4: tau^k in J_{k+1}, dim J_k, mult J_k: R 1 2 18  (0.2 s)
+chart s1v (w_c = 1), k = 1: tau^k in J_{k+1}, dim J_k, mult J_k: R 0 2 7  (0.0 s)
+chart s1v (w_c = 1), k = 2: tau^k in J_{k+1}, dim J_k, mult J_k: R 0 2 11  (0.1 s)
+chart s1v (w_c = 1), k = 3: tau^k in J_{k+1}, dim J_k, mult J_k: R 0 2 11  (0.1 s)
+chart s1v (w_c = 1), k = 4: tau^k in J_{k+1}, dim J_k, mult J_k: R 0 2 11  (0.3 s)
+chart s1v (w_c = 1), k = 5: tau^k in J_{k+1}, dim J_k, mult J_k: R 0 2 11  (0.5 s)
+chart s1v (w_c = 1), k = 6: tau^k in J_{k+1}, dim J_k, mult J_k: R 0 2 11  (1.0 s)
+chart nr2 (w_c = 1), k = 1: tau^k in J_{k+1}, dim J_k, mult J_k: R 0 2 3  (0.0 s)
+chart nr2 (w_c = 1), k = 2: tau^k in J_{k+1}, dim J_k, mult J_k: R 0 2 5  (0.1 s)
+chart nr2 (w_c = 1), k = 3: tau^k in J_{k+1}, dim J_k, mult J_k: R 1 2 5  (0.1 s)
+chart nr3 (w_c = 1), k = 1: tau^k in J_{k+1}, dim J_k, mult J_k: R 0 2 12  (0.0 s)
+chart nr3 (w_c = 1), k = 2: tau^k in J_{k+1}, dim J_k, mult J_k: R 0 2 18  (0.1 s)
+chart nr3 (w_c = 1), k = 3: tau^k in J_{k+1}, dim J_k, mult J_k: R 0 2 18  (0.2 s)
+chart nr3 (w_c = 1), k = 4: tau^k in J_{k+1}, dim J_k, mult J_k: R 0 2 18  (0.4 s)
+chart nr3 (w_c = 1), k = 5: tau^k in J_{k+1}, dim J_k, mult J_k: R 0 2 18  (1.0 s)
+chart nr3 (w_c = 1), k = 6: tau^k in J_{k+1}, dim J_k, mult J_k: R 0 2 18  (1.7 s)
+   (c) charts s1v, nr3 with the full rows: first k with tau^k in I(t0), and with y_nr2 inverted (order_full.py):
+chart s1v, t0 = 47731: smallest k with tau^k in I (41 = none up to 40): ['RA 8']; with y_nr2 inverted: ['RB 3']  (3.2 s) 
+chart nr3, t0 = 47731: smallest k with tau^k in I (41 = none up to 40): ['RA 8']; with y_nr2 inverted: ['RB 3']  (5.2 s) 
+== done Mon 23 Nov 20:45:17 EST 2026
