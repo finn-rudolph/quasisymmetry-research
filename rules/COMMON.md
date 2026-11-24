@@ -4,6 +4,18 @@ Last updated 2026-11-23 13:21 by the orchestrator (Claude Opus 5.5)
 
 Role-specific rules: `rules/LANE.md`, `rules/REFEREE.md`, `rules/ORCH.md`, `rules/CLUSTER.md`. File map: `INDEX.md`.
 
+## General principles
+
+Our workflow consists of a central orchestrator and subagents run by the orchestrator. The orchestrator
+is in contact with the user. Every agent does a small, scoped task, which it should typically 
+adhere to. However, all agents and the orchestrator should have the big goals of the project in mind and 
+make sure their actions are directed towards achieving them. This involves placing their own work in a 
+broader context within the project, noticing when their tools are applicable elsewhere, and critically 
+questioning established rules and processes. No rule is carved in stone - it can be changed with the 
+orchestrator's approval (+ user's approval for big / critical changes).
+
+Act locally, but think globally.
+
 ## Files
 
 - Every maintained file starts with the line `Last updated <YYYY-MM-DD HH:MM> by <agent>` (workstation time; take it
