@@ -3,7 +3,7 @@
 #SBATCH --exclude=node1305
 #SBATCH --requeue
 #SBATCH --open-mode=append
-# Last updated 2026-11-23 19:51 by M84 (Claude Opus 5.5)
+# Last updated 2026-11-23 21:50 by the orchestrator (Claude Opus 5.5): the review of M84's Errors 2-4, 6 fixed
 # msolve under DMTCP (external checkpointing): periodic checkpoints; after a requeue (preemption, `scontrol requeue`,
 # node failure) the job resumes from the newest checkpoint instead of from scratch.
 # Usage, from the root of a checkout of branch swarm:
@@ -21,7 +21,13 @@
 # can fault on another CPU type. On a different CPU type the run starts from scratch (the old images are kept until
 # the new run writes its own). To keep restarts on one CPU type, restrict the job's nodes (e.g. --nodelist after a
 # requeue, or --exclude).
-# Exit status: msolve's (0 = answer written), or dmtcp_restart's if a restore fails; 3 = no coordinator.
+# One <outdir>/<tag> per command: <tag>.ckpt/cmd records the command (input sha256, MSOLVE_VER, msolve options); a
+# restore or an "already done" for a different command is refused (exit 4). Directories started before 11-23 21:50
+# have no cmd file: their command is not checked (a note says so). A restore needs an image newer than cpu.sig, so
+# after a fresh start on another CPU type the old type's images are never restored.
+# Exit status: msolve's (0 = answer written), or dmtcp_restart's if a restore fails; 3 = no coordinator; 4 = the
+# <outdir>/<tag> belongs to another command. The answer is not parsed here: read it with
+# `python -m qslib.msolve answer <tag>.answer --mode g2` (or the mode of the run).
 # Beyond the 48 h limit: submit the same command again (e.g. with --dependency=afternotok:<id>); a new job on the same
 # <outdir>/<tag> restores the newest image like a requeue does (same CPU signature required).
 # Tested 11-23 (M84, jobs 30256263 and reference 30255679): images every 300 s while 4 OpenMP threads ran, scontrol
@@ -45,12 +51,24 @@ export OMP_NUM_THREADS=$T
 CK=$OUT/$TAG.ckpt
 mkdir -p "$OUT" "$CK"
 CK=$(cd "$CK" && pwd)   # absolute: DMTCP and its daemonized coordinator need no relative paths
-N=$(ls "$CK"/port.* 2>/dev/null | wc -l)   # segment number: requeues and new jobs on the same <outdir>/<tag> count on
+N=0; while [ -e "$CK/coord.$N.log" ]; do N=$((N + 1)); done   # segment number: requeues and new jobs on the same
+# <outdir>/<tag> count on (coord.N.log stays; the coordinator deletes its port file at a normal exit)
 # the images must go to $CK: without --ckptdir at launch DMTCP writes them into the current directory (the checkout)
 export DMTCP_CHECKPOINT_DIR=$CK
 SIG="$(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2 | sed 's/^ *//') | flags $(grep -m1 '^flags' /proc/cpuinfo | md5sum | cut -c1-12)"
+BINH=$(sha256sum "$MSOLVE" 2>/dev/null | cut -c1-12)
 echo "host $(hostname) job ${SLURM_JOB_ID:-none} segment $N start $(date -Is) cpus $T build $VER-$B"
+echo "binary ${MSOLVE/#$HOME/\~} sha256 ${BINH:-missing}"   # ~ instead of the home path (no user names in logs)
 echo "cpu: $SIG"
+KEY="input sha256 $(sha256sum < "$IN" | cut -c1-16) | msolve $VER | options $*"
+if [ -f "$CK/cmd" ]; then
+  if [ "$(head -1 "$CK/cmd")" != "$KEY" ]; then
+    echo "refused: $OUT/$TAG belongs to another command; use a new <tag> per input, prime, options and build"
+    echo "  recorded: $(head -1 "$CK/cmd")"; echo "  given:    $KEY"; exit 4
+  fi
+elif [ -f "$CK/done" ] || ls "$CK"/ckpt_*.dmtcp > /dev/null 2>&1; then
+  echo "note: $OUT/$TAG.ckpt has no cmd file (started before 11-23 21:50): the command is not checked"
+fi
 if [ -f "$CK/done" ]; then echo "already done: $(cat "$CK/done")"; exit "$(cut -d' ' -f1 "$CK/done")"; fi
 # coordinator for this segment: random port, checkpoint interval, image directory
 PORTF=$CK/port.$N
@@ -62,17 +80,19 @@ PORT=$(cat "$PORTF" 2>/dev/null) || { echo "no coordinator port"; exit 3; }
 IMG=$(ls -t "$CK"/ckpt_*.dmtcp 2>/dev/null | head -1)
 LIMIT=${MSOLVE_TIMEOUT:-0}
 TO=""; [ "$LIMIT" -gt 0 ] && TO="timeout $LIMIT"
-if [ -n "$IMG" ] && [ -f "$CK/cpu.sig" ] && [ "$(cat "$CK/cpu.sig")" = "$SIG" ]; then
+if [ -n "$IMG" ] && [ -f "$CK/cpu.sig" ] && [ "$(cat "$CK/cpu.sig")" = "$SIG" ] && [ "$IMG" -nt "$CK/cpu.sig" ]; then
   echo "restore $(basename "$IMG") ($(du -h "$IMG" | cut -f1), written $(date -Is -r "$IMG")) on $(hostname)"
   echo "== segment $N: restore on $(hostname) $(date -Is)" >> "$OUT/$TAG.log"
   /usr/bin/time -v -o "$OUT/$TAG.time.$N" "$D/dmtcp_restart" --join-coordinator -h localhost -p "$PORT" \
       --ckptdir "$CK" "$IMG" >> "$OUT/$TAG.log" 2>&1
   rc=$?
 else
-  if [ -n "$IMG" ]; then echo "checkpoint present but CPU differs ($(cat "$CK/cpu.sig" 2>/dev/null)): from scratch"; fi
+  if [ -n "$IMG" ]; then echo "checkpoint present but from another CPU type ($(cat "$CK/cpu.sig" 2>/dev/null)): from scratch"; fi
   echo "$SIG" > "$CK/cpu.sig"
+  [ -f "$CK/cmd" ] || echo "$KEY" > "$CK/cmd"
+  echo "segment $N fresh start $(date -Is) on $(hostname): binary ${MSOLVE/#$HOME/\~} sha256 ${BINH:-missing} ($VER-$B)" >> "$CK/cmd"
   sha256sum "$IN"; head -2 "$IN" | cut -c1-300
-  echo "cmd: $MSOLVE -f $IN -o $OUT/$TAG.answer -t $T -v 2 $* (checkpoint every ${IVL}s)"
+  echo "cmd: ${MSOLVE/#$HOME/\~} -f $IN -o $OUT/$TAG.answer -t $T -v 2 $* (checkpoint every ${IVL}s)"
   echo "== segment $N: launch on $(hostname) $(date -Is)" >> "$OUT/$TAG.log"
   # shellcheck disable=SC2086
   /usr/bin/time -v -o "$OUT/$TAG.time.$N" $TO "$D/dmtcp_launch" --join-coordinator -h localhost -p "$PORT" --no-gzip \
