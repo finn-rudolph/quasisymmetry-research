@@ -1,4 +1,4 @@
-Last updated 2026-11-23 20:12 by M83 (Claude Fable 5.2)
+Last updated 2026-11-23 20:23 by M83 (Claude Fable 5.2)
 
 # M83 result: from the mod-p UNIT of the (ii-a) first target to a proof
 
@@ -84,7 +84,8 @@ Chart of weights (2, 3, 1, 1, 1) (the pole orders (4, 6, 2, 2, 2) are twice thes
   check 6); `runs/jk_sym_N10_s1v_k3.txt` (Singular over F_p(t): killed after 13 min; superseded by check 4);
   `runs/survey_chart_nr2.txt` (other weight vectors: only w = (2, 4, 1, 1, 2), k = 1, 2 done: J_2 != J_1, so the
   order is at least 2 somewhere in that chart; stopped to free memory); `runs/n1_subset.txt` (subsets of rows are
-  harder than all 23: stopped); `runs/jk_family_other_lines.txt` (line B, k = 4: stopped by the 900 s limit).
+  harder than all 23: stopped); `runs/jk_family_other_lines.txt` (line B, k = 4: stopped by the 900 s limit);
+  `runs/jk_family_orders.txt` (other orders of the chart variables: all far heavier than the default, stopped).
 - First attempt of check 6 with 8 primes: coefficients at the reconstruction bound, verification failed as it
   must; discarded (noted in the log header).
 - Not done: (H0) (the generator over Q); the fan of directions; (c1)-(c3); the stage-10 rank along L on the five
@@ -104,8 +105,14 @@ means; the brief allows a request only as the last step of a skeleton, which thi
 - The two boundary components over Q(t) on g0 = 6, chart nr2 (`runs/top_components.txt`; Singular over Q(t),
   reconstructed rows): C_b: (a2v/nr2^2, s1v/nr2) = (-16/3, -16/3); C_a: (a2v/nr2^2, s1v/nr2) = (-76, 68)/(9t - 6).
   So C_a leaves the chart exactly at t = 2/3 (g0 = 9h0): this special value is a change of chart, not a degeneration
-  of the thick component. The other special value, t = 1, is invisible in the top forms: it comes from the lower
-  pieces.
+  of the thick component.
+- The other special value, t = 1 (g0 = 6h0), is probably an artefact of the coordinates of the chart nr2 (CLAIM
+  for the mod-p half): in the chart s1v on nr2 != 0 the family mod p has no root at t = 1 and the leading ideal of
+  J_3(1) is the generic one (`runs/jk_family_N10.txt`, `runs/jk_family_checks.txt`), and at t = 1 every boundary zero
+  has s1v-coordinate != 0 (C_a = (-76, 68)/3, C_b = (-16/3, -16/3)), so lies in that chart; conversely the extra
+  roots of the chart s1v (39/16, a cubic place) are not roots in the chart nr2. If so, the only special line of this
+  direction is g0 = 9h0. The characteristic-0 half at t = 1 (check 6 in the chart s1v: about 80 s of msolve per
+  prime) was not run.
 - The thick component C_b sits at the parameter-independent point a2v = s1v_raw = -(16/3) nr2^2 (leading order, raw
   s1v), for every t and at every prime tried (CLAIM): all 23 rows vanish to order 4 along a formal curve tangent to
   the boundary there. This looks like the trace at infinity of an explicit formal family, as L is at nr2 = 0.
@@ -147,7 +154,9 @@ means; the brief allows a request only as the last step of a skeleton, which thi
    the Newton polytopes; needs a tool, ask the orchestrator), then per cone the chart, k, checks 4 and 6. The
    measured directions (2, 4, 1, 1, 2), (3, 6, 2, 1, 3), (1, 2, 0, 0, 1), (6, 11, 3, 3, 4) and those with v(nr2) >= 0
    (charts with theta = tau y_nr2) first: about 20 min each on a line with the scripts here. 1-2 days in all.
-5. **The two special points** g0 = 6h0 and g0 = 9h0 of this direction: local structure (which component leaves the
-   chart, where it goes, the order k there), then Lemma N with an explicit flat C. This is the test of whether the
+5. **The two special lines** of this direction. g0 = 6h0: run check 6 in the chart s1v (28 primes, about 40 min of
+   msolve on 2 threads, then Singular) to confirm that it is a coordinate artefact. g0 = 9h0: C_a leaves the chart
+   nr2 towards nr2-coordinate 0; treat it in the chart s1v without the inverse row (theta = tau y_nr2), find the
+   order k there, then Lemma N (with Lemma G', or an explicit flat C). This is the test of whether the
    special loci are a wall; do it before 3 and 4 are scaled up. Half a day, local.
 6. (n1) on the plane (N1PLANE), then (c1)-(c3).

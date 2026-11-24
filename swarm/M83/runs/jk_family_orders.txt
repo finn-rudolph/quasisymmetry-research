@@ -1,0 +1,6 @@
+== jk_family.py, chart nr2, J_3, line g0 = 6, p = 65521, with other orders of the chart variables (to separate coordinate artefacts from special values); Mon 23 Nov 20:12:34 EST 2026
+UNFINISHED (not results): all three alternative orders of the chart variables were far heavier than the default
+order (y_a2v, y_a3v, y_s1v, y_nr3, y_zt, tau; 3 s): order (tau, y_a2v, y_a3v, y_s1v, y_nr3, y_zt) reached 2.4 GB in
+3 min, order (y_s1v, y_a2v, y_nr3, y_a3v, y_zt, tau) ran 5.5 min at 1 GB, order (y_nr3, y_a3v, y_zt, tau, y_s1v,
+y_a2v) 1 min; all stopped by the lane (PIDs). The question (is t = 1 a coordinate artefact of the chart nr2?) is
+answered only indirectly: result.md Sec. 6.

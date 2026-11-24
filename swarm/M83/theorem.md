@@ -1,4 +1,4 @@
-Last updated 2026-11-23 20:12 by M83 (Claude Fable 5.2)
+Last updated 2026-11-23 20:23 by M83 (Claude Fable 5.2)
 
 # M83: lemmas for turning the mod-p UNIT of the (ii-a) first target into a proof, and the proof skeleton
 
@@ -325,6 +325,11 @@ Scripts `work/`, logs `runs/` (commands in the log headers). Rows mod p from `ch
 - The components over Q(t) (Singular, top forms of the reconstructed rows; `runs/top_components.txt`), chart nr2:
   C_b: (a2v/nr2^2, s1v/nr2) = (-16/3, -16/3); C_a: (a2v/nr2^2, s1v/nr2) = (-76, 68)/(9t - 6). C_a leaves the chart at
   t = 2/3, which explains that special value; t = 1 is not visible in the top forms.
+- t = 1 is probably a coordinate artefact of the chart nr2 (mod-p half, CLAIM): in the chart s1v with the inverse
+  row the family has the roots 0, -3/4, 2/3, 39/16 and a cubic place, not 1, and J_3(1) has the generic leading
+  ideal there; at t = 1 all boundary zeros have s1v-coordinate != 0, so lie in that chart; and 39/16 and the cubic
+  place are not roots in the chart nr2. The two charts together leave t = 2/3 only. Over Q this needs Lemma G' in
+  the chart s1v (not run).
 - Two more lines mod 65521, chart nr2 (`runs/jk_family_other_lines.txt`): on (h0, g0) = (5, t) and on
   (1 + t, 2 + 3t) the family bases of J_3 have the same 15 minimal leading monomials, and their leading coefficients
   vanish only on the guards and where g0 = 6h0 or g0 = 9h0 (t = 30, 45; t = -4/3, -7/6), as predicted from the line

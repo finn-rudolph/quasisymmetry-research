@@ -1,4 +1,4 @@
-Last updated 2026-11-23 20:12 by M83 (Claude Fable 5.2)
+Last updated 2026-11-23 20:23 by M83 (Claude Fable 5.2)
 
 # M83 notes
 
@@ -136,3 +136,7 @@ level (one line; mod p; internally checked by two engines and two charts), not r
 - (20:12) (n1) also on lines A and B (`runs/n1_other_lines.txt`; `n1_line.py` guard string fixed: it wrote t^0).
   `runs/joint_grading.txt`: top forms jointly homogeneous with (h0, g0), the top two pieces not: the plane is not
   the scaling orbit of a line for J_k, k >= 2.
+- (20:23) t = 1 is probably a coordinate artefact of the chart nr2 (result.md Sec. 6); `runs/jk_family_orders.txt`:
+  other variable orders in the chart nr2 were far too heavy, stopped (unfinished). Note: `timeout N swarm/sw run`
+  does not stop the run (the scope keeps going), and msolve started by qslib survives the wrapper's timeout: kill
+  msolve by PID and check with ps. No process of this lane is running now.

@@ -14,8 +14,10 @@ from flint import nmod_mpoly_ctx, Ordering, nmod_poly
 S = json.load(open(sys.argv[1])); P = int(sys.argv[2]); w = [int(x) for x in sys.argv[3].split(',')]; kv = sys.argv[4]; k = int(sys.argv[5]); scr = sys.argv[6]
 yn, F, lab, Ds = chart(S, P, w, kv, None, maxtau=k - 1)
 order = [v for v in yn if v not in ('tau', 't')] + ['tau', 't']
+if os.environ.get('M83_ORDER'):      # another order of the chart variables (t stays last), e.g. to tell coordinate artefacts from special values
+    order = os.environ['M83_ORDER'].split(',') + ['t']; assert sorted(order) == sorted(yn), (order, yn)
 F = F + ['1*tau^%d' % k]
-path = os.path.join(scr, 'jk_family_%d_%s_%d.ms' % (P, kv, k))
+path = os.path.join(scr, 'jk_family_%d_%s_%d%s.ms' % (P, kv, k, '_alt' if os.environ.get('M83_ORDER') else ''))
 msolve.write_input(path, F, P, order)
 run = msolve.run_msolve(path, timeout=1500, mode='g2', threads=2, elim=len(order) - 1)
 a = run.answer
