@@ -1,4 +1,4 @@
-Last updated 2026-11-23 20:27 by the referee of M81 (Claude Opus 5.5)
+Last updated 2026-11-23 21:25 by the referee of M84 (Claude Opus 5.5)
 
 # Knowledge base: index (read by every agent at start)
 
@@ -23,7 +23,7 @@ Entry format in the topic files (omit "Reopen if" when it does not apply):
     - Reopen if: <what would make the approach worth trying again>
 
 Rules: rewrite, do not append (no "Update" bullets; history is in git); change the index line with the entry; a new
-entry only when none fits (next free K81); superseded entries are deleted, with a row in `review_log.md` (reason, what
+entry only when none fits (next free K84); superseded entries are deleted, with a row in `review_log.md` (reason, what
 superseded them, the commit that still holds the text); every index line states its scope. Tags: [AX] (AX)-family incl.
 (AX0), (AX_p); [Q5] general case; [sym]; [W] closed lines; [constr]; [real]; [pressure]; [GB] Gröbner/F4; [msolve];
 [cert] over Q; [num]; [census]; [engine] second engines; [cluster]; [tool]; [brief]; [review]; [git].
@@ -36,8 +36,10 @@ superseded them, the commit that still holds the text); every index line states 
   term, `+-` (adds a constant 1), `2x`, `1.5*x`, `1e3*x`, `2*-x`, undeclared variables, coefficients >= 2^31 (first)
   or >= 2^63, exponents >= 65536, blank or comment lines, a non-prime characteristic, `x/2` in characteristic 0. Write
   inputs with `qslib.msolve.write_input`; lint every other input, hand-written referee legs included
-  (`python -m qslib.msolve lint`; table in `qslib/README.md`). The linter cannot see a generator bug that is valid
-  syntax (a truncated file; a missing comma before a negative term is only a warning). K39, K40.
+  (`python -m qslib.msolve lint`; table in `qslib/README.md`). msolve master 0ae16f24 refuses 20 of these forms but
+  still misreads like terms, a zero coefficient not first (also in characteristic 0, new) and coefficients >= 2^31 /
+  2^63: lint for both builds. The linter cannot see a generator bug that is valid syntax (a truncated file; a missing
+  comma before a negative term is only a warning). K39, K40.
 - msolve 0.11 `-S` (F4SAT) does not saturate: it returns the basis of the first k-1 polynomials with exit 0, so a
   non-unit `-S` answer says nothing. Saturate with an explicit inverse (Rabinowitsch). K44.
 - msolve `-l 44` is probabilistic: a `[1]` is sound, a non-unit answer is not; below 2^15 it silently becomes `-l 2`.
@@ -69,11 +71,16 @@ superseded them, the commit that still holds the text); every index line states 
   `git ls-files`. K69.
 - Cluster jobs: "COMPLETED" can hold empty answers (internal timeouts, drivers that go on after an OOM, a wrapper that
   swallows the exit status); check a driver's target list against the statement; a job chained with `afterany` on a
-  check also runs when the check failed (test for "CHECK OK"). `swarm/sw run` sets a HARD memory limit that a script
-  cannot lift (`_nolimit` fails silently). K37, K62, K31.
+  check also runs when the check failed (test for "CHECK OK"). Which engine computed: msolve master answers `-V` with
+  0.11.0 (record the binary path; a master answer is not a 0.11.0 cross-check); a checkpointed run resubmitted on
+  the same `<outdir>/<tag>` restores the old run whatever input, options or build it is given (one tag per command).
+  `swarm/sw run` sets a HARD memory limit that a script cannot lift (`_nolimit` fails silently). K37, K62, K31, K81,
+  K82.
 - Workstation: `from <other lane's module> import *` rebinds module-level paths; `pkill -f` / `pgrep -f` match their
   own command line (kill by PID; wait loops: `rules/COMMON.md`, Setup); msolve called directly under `ulimit -v`
-  without `OMP_NUM_THREADS` crashes at start, which looks like a memory wall but is not one. K31.
+  without `OMP_NUM_THREADS` crashes at start, and python-flint under `ulimit -v` fails at a third or less of the
+  limit in resident memory: both look like a memory wall but are not one (`swarm/sw run` caps resident memory by
+  cgroup since 23 Nov; older "fails at N GB" under `ulimit -v` are not memory measurements). K31.
 - Mod p: small rationals (1/1000) are arbitrary field elements; positive quantities (|B|^2) can vanish at small
   primes; an engine that divides by g0 cannot be used at g = 0; a claim about stage L needs a stage-L export. K22, K29.
 - Sampling: slices, F_p statistics and Krull counts see only dominant components, and a `[1]` decides only its slice.
@@ -176,12 +183,13 @@ superseded them, the commit that still holds the text); every index line states 
   a point (referee findings, M31, M34).
 - K30 [num] The surface-free test T is a necessary filter for fields without flux label; never minimise it (L1, L4).
 - K31 [tool] Workstation pitfalls: Singular under ulimit and its syntax traps, msolve under `ulimit -v` without
-  `OMP_NUM_THREADS` (start-up SIGSEGV), JAX / numpy caps, `pkill -f`, `import *`; the workstation suspends (wall
+  `OMP_NUM_THREADS` (start-up SIGSEGV), FLINT under `ulimit -v` (fails at 0.8-1.3 GB resident; `swarm/sw run` caps
+  resident memory by cgroup since 23 Nov), JAX / numpy caps, `pkill -f`, `import *`; the workstation suspends (wall
   clock jumps; report CPU time).
 - K38 [engine] Cheap second engine: Cartesian PDE residuals of a normal-form engine's fields (M35; M50's e50);
   symbolic when it is parametrised by the line functions ((L13) in 0.2 s, M71); per-variable fraction-free
   multipliers leave spurious complex factors.
-- K39 [msolve] Whitelist-lint every msolve input (pitfalls above; msolve 0.11.0).
+- K39 [msolve] Whitelist-lint every msolve input (pitfalls above; msolve 0.11.0; master still misreads 11 forms).
 - K40 [msolve][engine] A shared library is a common mode: keep one leg off `qslib`, and lint that leg too.
 - K42 [AX][GB] (AX)(i) eliminates with constant x monomial pivots through stage 10 (CORE10; M50's pipeline gives it
   exactly, M62): the symbolic core (113 s) and lines are cheap and exact; specialise the core for families. Why: the
@@ -190,7 +198,8 @@ superseded them, the commit that still holds the text); every index line states 
 - K43 [AX][GB] Charts on the non-zero normal coordinate remove the symmetric component without saturation ((ii-a)'s
   second target in 155 s; the first chart did not decide planes, but decided the guard line 8h0 + g0 = 0 at stage 10
   in 12 min where the native run took 7.7 h / 172 GB).
-- K44 [msolve] msolve 0.11 `-S` does not saturate (pitfalls above).
+- K44 [msolve] msolve 0.11 `-S` does not saturate; `-q 1` (signatures) refuses inhomogeneous input and segfaults on a
+  homogeneous toy (pitfalls above; master untested).
 - K45 [AX] A solution "point" of a reduced jet model can be an affine family (pitfalls above); at invariant stage 9:
   four level-8 directions of ker T_9 and one level-7 direction (M63, exact); Pi and E_T do not depend on them on
   h g s != 0 (M70, exact); at h = 0 a sixth (e7_5) enters the odd core.
@@ -214,6 +223,12 @@ superseded them, the commit that still holds the text); every index line states 
   equations in 3 unknowns where M34's form timed out); specialise split charts too, never rebuild them at a point
   (the split factor can change).
 - K60 [msolve] Dense cores: `-m 300`; judge by CPU time; second prime in (2^15, 2^16) for `-l 44`.
+- K81 [msolve][cluster] msolve master 0ae16f24: same F4 run, 4.2-6.1x faster on two lines (preprocessing 19-25x),
+  +30-38 % memory; outranks the trace and a fork; `-V` says 0.11.0; `--elim-drl` on for `-e` (lines only; plane open).
+- K82 [msolve][cluster] DMTCP checkpoints restore msolve exactly (2 tests, 4 threads, 0.11.0), same CPU type only; the
+  driver does not tie images to the command: a new `<tag>` per input, prime, options and build.
+- K83 [GB][engine] Groebner.jl trace learn/apply: no gain on the h0 = 1 line; traces from 16-bit primes replay at no
+  other prime, 31-bit to 31-bit yes; its plain F4 is a second engine for lines.
 - K61 [AX][pressure] (AX_p) in h^, c0: whole (c0, p0)-planes with numeric pivots in 30 s; the h^ direction is the wall.
 - K62 [GB][cluster] Exports by interpolation of numeric runs: measure the degree, check off the grid ((AX_p); CLAIM).
 - K64 [GB] Positive control for a `[1]` on a line: stage L-1, or it plus ONE polynomial outside I_(L-1); may not exist;

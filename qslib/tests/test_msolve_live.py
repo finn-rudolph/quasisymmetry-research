@@ -4,7 +4,9 @@ Three groups:
   1. the strict format is read correctly: writer -> msolve -g 2 == Singular std, at two primes and over Q;
      inputs the linter tolerates give the same answer as their canonical form;
   2. the pitfalls: what msolve 0.11.0 does with inputs the linter rejects (these tests PIN msolve 0.11.0; if one fails
-     after an msolve upgrade, update the pitfall list in qslib/README.md: the strict format itself stays valid);
+     after an msolve upgrade, update the pitfall list in qslib/README.md: the strict format itself stays valid).  The
+     pin is keyed on the binary, not on `msolve -V` alone: master also answers 0.11.0 (M84), and msolve_version tells
+     it apart by its help text, so with master on PATH these tests are skipped instead of failing or passing wrongly;
   3. the runner: NO_ANSWER for a crash, a spin killed by the timeout, an empty generator list, a truncated or stale
      output, and the OMP_NUM_THREADS trap under a memory limit.
 """
@@ -21,7 +23,8 @@ from msolve_cases import PITFALLS, TOLERATED
 
 VERSION = M.msolve_version()
 pytestmark = pytest.mark.skipif(VERSION is None, reason="msolve is not installed")
-only_011 = pytest.mark.skipif(VERSION != "0.11.0", reason="pins the behaviour of msolve 0.11.0")
+only_011 = pytest.mark.skipif(VERSION != "0.11.0", reason="pins the behaviour of the msolve 0.11.0 release (found %s)"
+                                                           % VERSION)
 needs_singular = pytest.mark.skipif(shutil.which("Singular") is None, reason="Singular is not installed")
 P1, P2 = 65521, 32003
 
@@ -388,6 +391,19 @@ def test_msolve_without_omp_num_threads_under_a_memory_limit(tmp_path):
     with_omp.chmod(0o755)
     fine = run_text(tmp_path, "s.ms", SMALL, executable=str(with_omp), timeout=20)
     assert fine.answer.status == M.BASIS and fine.answer.vdim() == 4
+
+
+def test_version_tells_a_development_build_from_0_11_0(tmp_path):
+    """msolve master answers `-V` with 0.11.0 (M84); the pin of the pitfall tests must not hold for it."""
+    def stub(name, help_line):
+        path = tmp_path / name
+        path.write_text('#!/bin/bash\n[ "$1" = "-V" ] && { echo 0.11.0; exit 0; }\necho "%s"\nexit 1\n' % help_line)
+        path.chmod(0o755)
+        return str(path)
+    assert M.msolve_version(stub("release", "-V, --version               Prints msolve's version")) == "0.11.0"
+    assert M.msolve_version(stub("master", "    --elim-drl           EDRL  With option -e: compute a Groebner basis")) \
+        == "0.11.0+dev"
+    assert M.msolve_version(str(tmp_path / "no_such_msolve")) is None
 
 
 def test_run_realtime_signal_is_no_answer(tmp_path):

@@ -101,7 +101,7 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
   M84-mplane-65519 (master, the open 65519 plane: CLAIM from an unreleased engine; cross-check with 30237132),
   30259526 M84-pcapck-65521 (-m 0, checkpointed). When they end: OUT rows, delete out/M84/*/*.ckpt/ckpt_*.dmtcp.
   The user (21:15) adopted all four: master for new long runs (CLAIM, cross-checked with 0.11.0) and the checkpoint
-  driver are in rules/CLUSTER.md; short referee of M84 + qslib pin fix RUNNING (Opus xhigh, cores 16-19).
+  driver are in rules/CLUSTER.md; M84 referee DONE 21:40 (REVIEW.md committed; driver Errors 2-4 + cmd binding: orchestrator fixes).
   M83 RESUMED 21:20 (same session, budget 23:20; result_cp1.md kept). M77/Q2PLANE 65521: requeue died on node4100-c1;
   resubmitted 30273740 with the checkpoint driver (out/M77/Q2PLANE_65521_r4/); 65519 30253035 running. The user declined for now: the edges-of-Z lane, moving P31 to mit_normal.
 - **Idea panel on (i)** (`rounds/R10/panel/`): dossier (64f252e); answers of Astra (073a490: certified real atlas of

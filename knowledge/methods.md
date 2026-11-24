@@ -1,4 +1,4 @@
-Last updated 2026-11-23 20:27 by the referee of M81 (Claude Opus 5.5)
+Last updated 2026-11-23 21:28 by the referee of M84 (Claude Opus 5.5)
 
 # Knowledge base: methods and tools
 
@@ -256,10 +256,15 @@ header. msolve usage: `rules/LANE.md`; cluster operations: `rules/CLUSTER.md`; l
   parenthesised guards (X13), `+-` in characteristic 0 (X36: one extra constant 1 per `+-`). Write inputs with
   `qslib.msolve.write_input`, run them with `run_msolve` / `gen_solve.sh`, lint every other input before trusting it,
   hand-written ones included (K40).
-- Scope: msolve 0.11.0. The linter is conservative; it cannot see a generator bug that is valid syntax (a truncated
-  file, a missing comma before a negative term: warnings only).
-- Evidence: exact (probes pinned by tests; referee reran 30 probes and the full lint). Source: M39 `result.md` Sec. 2,
-  `qslib/README.md`, `swarm/M39/REVIEW.md`; added 2026-11-18 by the referee of M39
+- Scope: msolve 0.11.0; master 0ae16f24 (K81) refuses 20 of the 30 silent cases of the table (exit status 1) and
+  still misreads 10 silently (like terms, a zero coefficient not first, first-written coefficients >= 2^31, any >= 2^63)
+  plus one new: `y-1+0*x` in characteristic 0 (0.11.0 spun there); the lint stays mandatory for both builds (column
+  "master" of the table in `qslib/README.md`; one run, not pinned by a test). The linter is conservative; it cannot
+  see a generator bug that is valid syntax (a truncated file, a missing comma before a negative term: warnings only).
+- Evidence: exact (probes pinned by tests; referee reran 30 probes and the full lint); master: one run of the 38 cases
+  (`swarm/M84/runs/pitfalls_master.txt`, the same table on two node types). Source: M39 `result.md` Sec. 2,
+  `qslib/README.md`, `swarm/M39/REVIEW.md`, `swarm/M84/REVIEW.md` verdict 4; added 2026-11-18 by the referee of M39;
+  rewritten 2026-11-23 by the referee of M84
 
 ### K40. A shared library is a common-mode failure
 - Lesson: when two engines both write, run and read msolve through `qslib`, a bug in the writer, runner or parser
@@ -270,14 +275,22 @@ header. msolve usage: `rules/LANE.md`; cluster operations: `rules/CLUSTER.md`; l
 - Evidence: heuristic (process) + one incident (exact). Source: `swarm/M39/REVIEW.md`; `swarm/M51/REVIEW.md`;
   added 2026-11-18 by the referee of M39; rewritten 2026-11-20 by the round-8 knowledge review
 
-### K44. msolve 0.11 `-S` (F4SAT) does not saturate
+### K44. msolve 0.11's `-S` (F4SAT) does not saturate; `-q 1` (signatures) refuses or crashes
 - Lesson: with `-S` and `-g 1` or `-g 2`, msolve 0.11 returns the reduced basis of the first k-1 polynomials,
   unsaturated, with exit 0. Examples: (xy; x) -> (xy), (x^2 - x, y; x) -> (y, x^2 - x). With `-g 0` the output is
   empty. A non-unit `-S` answer says nothing about the saturation. Use an explicit inverse (Rabinowitsch).
-- Scope: msolve 0.11.0 at 1073741827 and 2147483629, 4 toy ideals at both primes (X37) and 3 at 1073741827
-  (referee). `-S` refuses 65521 and 32003. It segfaulted on both large (AX) inputs within 6 s.
+  - `-q 1` (signature-based F4) refuses inhomogeneous input ("Input system must be homogeneous"), segfaults at start
+    on our homogenised h0 = 1 line, and segfaults on three homogeneous quadrics in three variables at 32003, 65521,
+    2^30 + 3 and 2^31 - 1, where `-q 0` gives the 6-element basis. Not usable from our builds; and homogenising our
+    inputs costs more than a signature criterion could save (plain F4 on the homogenised line reached degree 25
+    without an answer where the inhomogeneous line closes at degree 17 in 146 s).
+- Scope: `-S`: msolve 0.11.0 at 1073741827 and 2147483629, 4 toy ideals at both primes (X37) and 3 at 1073741827
+  (referee). `-S` refuses 65521 and 32003. It segfaulted on both large (AX) inputs within 6 s. `-q 1`: msolve 0.11.0
+  (algorithms assessment, 23 Nov; the toy at 65521 reproduced by the referee of M84); master's `-q` not tested.
 - Evidence: exact (reproducible). Source: X37 `check_sat.py`, `runs/toy_saturation.txt`, `REVIEW.md`; also in the msolve
-  section of `rules/LANE.md`; added 2026-11-19 by the referee of X37
+  section of `rules/LANE.md`; `rounds/R10/algorithms/README.md` Sec. 3.1 and Sec. 7, `logs/toy_q.ms`,
+  `logs/E_q1_m0_t4.txt`, `logs/H_hom_q1_t4.txt`; added 2026-11-19 by the referee of X37; rewritten 2026-11-23 by the
+  referee of M84
 
 ### K60. msolve on dense cores: cap the pairs, do not trust a live log
 - Lesson: on cores with dense rows, F4 rounds that select 1000+ pairs stall for minutes and gigabytes; `-m 300` removes
@@ -290,6 +303,80 @@ header. msolve usage: `rules/LANE.md`; cluster operations: `rules/CLUSTER.md`; l
 - Scope: msolve 0.11.0; M48's cores (stage 10, 5-7 variables).
 - Evidence: measured (M48 `NOTES.md` 04:35 and 05:14-05:22). Source: M48; `swarm/M48/REVIEW.md`;
   added 2026-11-19 by the referee of M48
+
+### K81. msolve master: the same F4 run, 4-6x faster; the build beat the solver options ranked above it
+- Lesson: msolve master (commit 0ae16f24 of 23 Nov 2026, `~/opt/msolve-master-<cpu>` on the cluster) ran the same F4
+  computation as 0.11.0 on two known-`[1]` lines and was 4.2-6.1x faster: its symbolic preprocessing, the serial
+  51-62 % of 0.11.0's wall time there (72.6 % of the 23 h (ii-a) plane), is 19-25x faster (an index of the lead
+  monomials for the reducer search, parallel hash insertions; upstream, 3-9 Nov); linear algebra 1.0-1.2x (AVX-512
+  kernels included); memory +30-38 %. This reorders the algorithms assessment's solver options
+  (`rounds/R10/algorithms/README.md` Sec. 5): master (its rank 4) gave more than the trace (rank 3: no gain, K83) and
+  took the cheap half of a fork (rank 5: parallel preprocessing is upstream; a prime-field trace is about 2 person-days
+  minimal, `rounds/R10/algorithms/INFRA.md` Sec. 5, not worth it now); with checkpoints (K82) it is the solver for new
+  long F_p runs (`rules/CLUSTER.md`). Formulation (rank 1) stays first: a constant factor moves no wall (K18).
+  - Master's `msolve -V` prints 0.11.0: record the binary's path. `qslib.msolve.msolve_version` reports a build whose
+    help lists `--elim-drl` as '0.11.0+dev', so the pitfall tests pinned to 0.11.0 skip it.
+  - `-e` runs differ by default (`--elim-drl` on with at least as many equations as variables and more than one
+    eliminated variable); `--elim-drl 0` is 0.11.0's computation.
+  - Unreleased code: a master `[1]` is a CLAIM like any; a decisive answer is cross-checked on 0.11.0
+    (`rules/CLUSTER.md`). The parser still misreads 11 forms silently (K39).
+- Scope: two lines at 65521 (the h0 = 1 chart AN line 893d02e9; the IIA10W line l1 da614562), `-g 2 -l 44 -m 300 -t 16`,
+  14 runs on two node types (EPYC 7513 with the v3 build; Xeon Platinum 8580 with the spr build); `make check` 97/97 for
+  the three builds. Same answers and pairs reduced; zero reductions equal on one line, 18914 against 18913 on the other;
+  largest matrix 0.4 % larger (h0 = 1) or 2.5 % smaller (l1) in each dimension at 14-18 % lower density: the same pair
+  structure with other reducers, not a bit-identical run. Not measured: plane size (jobs 30256470, 30256472 were running
+  at the review), znver4 compute nodes, linear-algebra-bound (E_T-type) runs, `-e`, solve mode, `-q`.
+- Evidence: numerical (single runs on shared nodes); the answers CLAIM mod p. Source: M84
+  `rounds/R10/algorithms/INFRA.md` Sec. 1, `swarm/M84/runs/cmp_seg0.txt`, `cmp_spr.txt`, `makecheck_login.txt`;
+  `swarm/M84/REVIEW.md` verdict 1; added 2026-11-23 by the referee of M84
+- Reopen if: the plane runs give a ratio far from the lines' (6-8 h expected for the 23 h plane, heuristic).
+
+### K82. Checkpointing msolve with DMTCP: it restores exactly, on the same CPU type, from the image of that command only
+- Lesson: DMTCP 4.2.0 (built in `~/opt`; Engaging has no module, and CRIU lacks the capabilities) checkpoints a
+  multi-threaded msolve run. A restore after `scontrol requeue` on another node of the same CPU model, and the
+  continuation of a run killed at its time limit by a new job on the same image directory, both ended with the
+  reference's answer and identical F4 statistics (52635 pairs, 32940 zero reductions, largest matrix 176107 x 180101
+  at 2.577 %). Driver: `swarm/M84/cluster/msolve_ckpt.sbatch` (`rules/CLUSTER.md`).
+  - Same CPU type only (model name and flag set; the driver starts from scratch on another type): the image holds code
+    for the node (`-march` builds, glibc's CPU-specific routines). Not tested across types; a mismatch should fault
+    (illegal instruction), not compute wrongly.
+  - The driver does not tie an image directory to its command (`swarm/M84/REVIEW.md`, Errors 2-3): a submission with the
+    same `<outdir>/<tag>` restores the old run's image, or reports "already done" with its answer, whatever input,
+    options or `MSOLVE_VER` it was given; after a fallback to a fresh start on another CPU type the old type's image
+    stays the newest until the new run writes one, and a later segment on the new type restores it. Use a new `<tag>`
+    per input, prime, option set and build; the build that computed is in segment 0's `cmd:` line, not in later
+    segments' head lines.
+  - After a restore msolve's TIMINGS span the downtime (read `<tag>.time.<n>` and Slurm); the log repeats the rounds
+    between the last image and the kill and has a cut line; DMTCP notes "Failed to restore area between saved_break
+    and curr_break" at every restore (harmless in both tests).
+  - Images are as large as msolve's memory (1.2-4.1 GB here, written in 2-5 s; 100-160 GB expected at plane size);
+    DMTCP renames a complete temporary file over the old image, so a kill during a write keeps the previous one;
+    preemption gives no grace time.
+- Scope: msolve 0.11.0, one input (l1_k24112_p65521, 2f975d23), `-g 2 -l 2 -m 300 -t 4`, Xeon Gold 6230 nodes, two
+  restores. Not tested: plane-size images (job 30259526 writes its first at about 2 h), master under DMTCP, 16 threads,
+  a restore that fails half-way (it would end the job with a non-zero status and no done marker; a resubmission tries
+  the same image again).
+- Evidence: numerical (job logs read by the referee on the cluster). Source: M84 `rounds/R10/algorithms/INFRA.md`
+  Sec. 2, `swarm/M84/runs/ckpt_test_slurm.txt`, `ckcont_test_slurm.txt`; `swarm/M84/REVIEW.md` verdict 2; added
+  2026-11-23 by the referee of M84
+
+### K83. Trace learn/apply (Groebner.jl) does not pay on our lines; traces learned at 16-bit primes do not transfer
+- Lesson: on the h0 = 1 chart AN line, Groebner.jl 0.10.11's `groebner_learn` cost 6.6 plain runs (472-482 s);
+  `groebner_apply!` at the learned prime took 123-127 s against 72 s for a plain run; a trace learned at 65521 or 65519
+  failed at once at every other prime tried (65519, 65497, 65479, 65521, 2^31 - 1); learned at 2^31 - 1 it replayed at
+  2147483629, in 181-187 s against 109 s plain. The trace drops the 79 % of S-pair rows that reduce to zero but
+  rebuilds every reducer row (14x as many). A failed apply returns flag false (not silent). So a trace for second
+  primes would need 31-bit primes for both runs and was slower even there. Groebner.jl's plain F4 is a usable
+  independent engine for lines (`swarm/M84/gb_trace.jl plain`; 1.8-2.6x faster than msolve 0.11.0 with twice its
+  memory; slower than master, K81).
+- Scope: one line (7 variables, 24 polynomials), 4 threads, workstation; 9 learn/apply prime pairs (2 of the 8
+  failures on a fresh trace, the others after Groebner.jl's recovery from a failed apply; the referee's rerun added a
+  third fresh-trace failure, 65521 -> 65497: `swarm/M84/REVIEW.md` verdict 3). Plane size, other lines and msolve's
+  own tracer: not tested.
+- Evidence: numerical. Source: M84 `rounds/R10/algorithms/INFRA.md` Sec. 4, `swarm/M84/runs/gb_*.txt`;
+  `swarm/M84/REVIEW.md` verdict 3; added 2026-11-23 by the referee of M84
+- Reopen if: second primes or censuses become the bottleneck on master and 31-bit primes are acceptable (a minimal
+  msolve F_p trace driver, 1.5-2.5 person-days, INFRA.md Sec. 5; upstream PR #411 builds a trace over Q).
 
 ### K58. Eliminations with parameter-monomial pivots: Singular over the parameter field
 - Lesson: When every pivot is a constant times a parameter monomial, run the elimination in Singular with the
@@ -314,7 +401,13 @@ header. msolve usage: `rules/LANE.md`; cluster operations: `rules/CLUSTER.md`; l
   - Singular reads `x^2/3` as `x^(2/3)`; `continue` inside `for` skips the increment (endless loop); output
     redirected to a file is block-buffered (log with `write(":a file", ...)`); `division` by a non-monomial
     polynomial is quadratic in the dividend.
-  - `swarm/sw run` sets a HARD memory limit (a script cannot lift it: M27's `_nolimit` fails silently).
+  - An address-space limit (`ulimit -v`) is not a memory limit: python-flint processes reserve 4-9 times their
+    resident memory as address space and failed at 0.8-1.3 GB resident under 3-6 GB `ulimit -v` (M82: M72's "stage-11
+    core fails at 3 GB" was this; the core needs 2.23 GB). Since 23 Nov `swarm/sw run` caps RESIDENT memory with a
+    cgroup (`SW_MEM_GB`, no swap; `SW_ULIMIT=1` restores `ulimit -v`); the cap is hard (M27's `_nolimit` failed
+    silently against the old one). A "fails at N GB" measured under `ulimit -v` before 23 Nov is no memory measurement
+    (unchecked: (i)'s "stage-12 plane export exceeds 3 GB"; the assessment's homogenised plain F4, SIGSEGV at 2.0 GB
+    resident under a 3 GB address-space cap).
   - msolve 0.11 under `ulimit -v` 3 GB without `OMP_NUM_THREADS` dies with SIGSEGV within 0.2 s, even with `-t 1`
     (OpenMP apparently reserves per-core thread stacks first); with `OMP_NUM_THREADS=1` the same input ran in 24 s and
     0.15 GB. `swarm/sw run` and `qslib.msolve.run_msolve` set the variable; a direct call must set it too, and a
@@ -330,8 +423,9 @@ header. msolve usage: `rules/LANE.md`; cluster operations: `rules/CLUSTER.md`; l
     wall and CPU time is a suspend, not a solver anomaly (X38's "clock discrepancy").
 - Evidence: observed. Source: referee M32, M34; M27 `result.md` Sec. 4; M28, M35, M38 `NOTES.md`; M26 `result.md`;
   `swarm/M50/REVIEW.md`; `swarm/M59/REVIEW.md`; `swarm/M52/REVIEW.md` (tool note); `swarm/X38/REVIEW.md` (Errors 1);
-  added 2026-11-18 (extraction from rounds 1-7); rewritten 2026-11-20 by the round-8 knowledge review and by the
-  referee of M52, 2026-11-21 by the referee of X38
+  added 2026-11-18 (extraction from rounds 1-7); rewritten 2026-11-20 by the round-8 knowledge review and by the referee
+  of M52, 2026-11-21 by the referee of X38, 2026-11-23 by the referee of M84 (`ulimit -v`: `swarm/M82/PRIOR_ART.md`
+  "What is new"; `swarm/sw`, `run`)
 
 ### K29. Exporter cross-checks that discriminate
 - Lesson: Comparing two exporters by the ideal at a point is weak when the expected ideal is linear. Compare the F_p

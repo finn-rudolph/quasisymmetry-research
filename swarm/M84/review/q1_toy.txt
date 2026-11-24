@@ -1,0 +1,19 @@
+# 2026-11-23T21:27:00-05:00 referee of M84: msolve 0.11.0 (/usr/bin/msolve, sha256 d46d1e03) on rounds/R10/algorithms/logs/toy_q.ms (65521), OMP_NUM_THREADS=1, core 16
+$ msolve -f toy_q.ms -o toyq.out -q 1 -g 2
+/bin/bash: line 1: 1189485 Segmentation fault         OMP_NUM_THREADS=1 timeout 20 taskset -c 16 msolve -f toy_q.ms -o toyq.out -q 1 -g 2 > /dev/null 2>&1
+rc=139 (139 = SIGSEGV)
+$ msolve -f toy_q.ms -o toyq0.out -q 0 -g 2
+rc=0
+#Reduced Groebner basis data
+#---
+#field characteristic: 65521
+#variable order:       x, y, z
+#monomial order:       graded reverse lexicographical
+#length of basis:      6 elements sorted by increasing leading monomials
+#---
+[1*y^2+1*x^1*z^1,
+1*x^1*y^1+3*z^2,
+1*x^2+1*y^1*z^1+1*z^2,
+1*y^1*z^2+49141*z^3,
+1*x^1*z^2+61426*z^3,
+1*z^4]:

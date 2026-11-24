@@ -1,4 +1,4 @@
-Last updated 2026-11-23 19:13 by the referee of M81 (Claude Opus 5.5)
+Last updated 2026-11-23 21:29 by the orchestrator (Claude Opus 5.5)
 
 # Round 10: ideas and unexplained regularities
 
@@ -578,6 +578,16 @@ Map of the carried entries:
   hour on 4 cores); check the uniqueness of the (nr2, ni2) match in multiprecision (K46).
 - State: open.
 
+### I59. Rerun the long F_p runs that stopped at a cap or a time limit, with msolve master and checkpoints (source: `swarm/M84/result.md` New ideas, Next steps; `swarm/M84/REVIEW.md` Open ends)
+
+- Idea: master is 4-6x faster on our lines (K81) and DMTCP carries a run past the 48 h limit (K82). The runs that
+  stopped at msolve's 84000-168000 s caps or at 48 h (the IIA10W plane at 65519, AX11R's plane at stage 11, others in
+  `rounds/R10/JOBS.md`) may now end. Also: master on the linear-algebra-bound E_T-type runs on znver4/spr nodes
+  (AVX-512 kernels gave only 1.1-1.2x on two lines; unexplained, M84).
+- First test: M84's plane jobs 30256470 (master, 65521, against 0.11.0's 23 h) and 30256472 (master, 65519), running
+  at the review; then one stopped run under `msolve_ckpt.sbatch` with `MSOLVE_VER=master` and a fresh `<tag>`.
+- State: partly tried (M84's plane jobs running at the review).
+
 ### U2. Stage 9 fails on exceptional sets (points, curves), stage 10 repairs it, again and again (source: `rounds/R9/IDEAS.md` U2; `knowledge/` K7; `swarm/M52/result.md` O3; R10 I8)
 
 - Observation: M40's stage-9 criterion (R_A) for (i) fails at (1, 3, 39) mod 53 and over R on the curve E_T(R) (M65);
@@ -922,3 +932,47 @@ Map of the carried entries:
   of E_T where three vanish exactly would leave two rows to decide (i) there, as at M65's certified triples on the
   cover (d3459ac5).
 - State: unexplained.
+
+### U30. Traces learned at 16-bit primes replay at no other prime; 31-bit to 31-bit they do (source: `swarm/M84/result.md` structure and unexplained; `rounds/R10/algorithms/INFRA.md` Sec. 4; `swarm/M84/REVIEW.md` verdict 3)
+
+- Observation: on the h0 = 1 chart AN line a Groebner.jl trace learned at 65521 or 65519 failed at every other prime
+  (65519, 65497, 65479, 65521, 2^31 - 1); learned at 2^31 - 1 it replayed at 2147483629. Learning at 65519 recorded
+  785375 reducer rows, at 65521 and 2^31 - 1 785376, while msolve's counts of pairs and zero reductions are equal at
+  65519 and 65521 (numerical).
+- Why it matters: M84's reading (heuristic) is accidental zeros among about 1e7 intermediate coefficients at p near
+  2^16; if so, every trace or support-based shortcut for second primes on our systems needs 31-bit primes, and the
+  F4 paths at our usual primes differ in supports while agreeing in pair counts. Not checked: which coefficient
+  vanishes, or whether Groebner.jl's own check is stricter than needed.
+- State: unexplained.
+
+## Governance ideas
+
+To be evaluated when R10 closes (the user, 23 Nov). The top-level `IDEAS.md` is the usual home of governance ideas
+(`rules/ORCH.md`); an entry still open at the close moves there.
+
+### G1. Long uninterrupted lanes or checkpointed lanes? (source: the user, 23 Nov 21:30; orchestrator's opinion below)
+
+- Idea (the user): breakthroughs need long, deep thought. X41 (Astra ultra, 22 Nov 15:13 to 23 Nov 01:07 with one
+  resume, no checkpoints) drew very heavy usage but made good progress (foundation ACCEPTED; Gamma11 finite and the
+  1612-pair orbit accepted in outline). The checkpointed workflow (time budget, stop, checkpoint review, resume with a
+  narrower brief) adds guardrails but may cut deep work short. M83 (Fable; stopped at its checkpoint 20:27, reviewed,
+  resumed in the same session 21:20 to 23:20) is the test of whether the checkpointed lane reaches as far.
+- Orchestrator's opinion (23 Nov):
+  - M83 against X41 is a confounded comparison: a different model, and a different kind of task (X41 explored; M83
+    closes a proof along listed steps). M83 can show whether checkpoints hurt a proof lane, not whether they hurt
+    exploration.
+  - "Checkpointed" bundles two knobs that should be judged apart: context continuity (M83 resumed in the same session
+    and kept its context; a fresh agent restarting from `NOTES.md` loses the tacit part) and review cadence (the stop,
+    and the brief the reviewer narrows). The second is where deep work can be cut off: a narrowed brief focuses the
+    lane, and it also closes side paths that might have led somewhere.
+  - The guardrails guard against silent drift: hours built on an unchecked lemma or a wrong reading of the brief.
+    That risk grows with a lane's length, so very long lanes without any outside read are not free either.
+  - Middle ground worth a trial: a non-blocking checkpoint (a reviewer reads `NOTES.md` while the lane keeps working
+    and interrupts only for an error or a drift from the goal); a usage budget in place of a time budget; long
+    uninterrupted lanes by default for exploration (X, S), checkpoints for proof lanes. To separate the model from
+    the governance: one long uninterrupted Fable or Opus lane on an exploration question.
+- To evaluate at the close: for each R10 lane, the model, wall time, usage (not recorded today; needed for this), the
+  number of checkpoints, what each checkpoint review changed (errors caught, briefs narrowed, side paths closed), and
+  the referee's verdict. Sources: `LANES.md`, `swarm/<ID>/CHECKPOINT_*.md`, `swarm/<ID>/REVIEW.md`. X41 and M83 in
+  particular.
+- State: open; to be evaluated when R10 closes.

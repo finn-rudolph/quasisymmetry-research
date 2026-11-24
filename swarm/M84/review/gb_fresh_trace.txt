@@ -1,0 +1,14 @@
+# 2026-11-23 21:19-21:28 referee of M84: systemd-run --user --scope -p MemoryMax=3G -p MemorySwapMax=0 taskset -c 16-19 julia -t 4 swarm/M84/gb_trace.jl trace swarm/M84/scratch/gb/lANr_h1_k24112_p65521.ms (893d02e9) lANr_h1_k24112_p65497.ms lANr_h1_k24112_p2147483647.ms; the apply at 65497 is the first on a fresh trace; pytest shared cores 16-19 for 5 of the 9 min
+Groebner.jl 0.10.11, Julia 1.12.1, threads 4, mode trace
+input lANr_h1_k24112_p65521.ms: 7 variables, 24 polynomials, 31646 terms
+after warm-up: maxrss 0.71 GB
+STEP learn p=65521: 449.3 s, UNIT, maxrss 1.94 GB
+TRACE F4 iterations 209; lower rows built in learn 57515, kept for apply 11856 (79.4 % dropped: reduced to zero); upper rows 785376; max columns 58879; trace size 0.31 GB
+apply input lANr_h1_k24112_p65497.ms: p = 65497, same support as the learn input: true
+STEP apply#1 p=65497: 0.7 s, flag false, UNIT, maxrss 1.96 GB
+STEP apply#2 p=65497: 0.1 s, flag false, UNIT, maxrss 1.96 GB
+apply input lANr_h1_k24112_p2147483647.ms: p = 2147483647, same support as the learn input: true
+STEP apply#1 p=2147483647: 1.0 s, flag false, UNIT, maxrss 1.96 GB
+STEP apply#2 p=2147483647: 0.1 s, flag false, UNIT, maxrss 1.96 GB
+[ Info: Trace might be corrupted. Recovering...
+rc=0

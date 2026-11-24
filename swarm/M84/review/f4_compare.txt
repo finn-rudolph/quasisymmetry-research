@@ -1,0 +1,26 @@
+# 2026-11-23T21:27:11-05:00 referee of M84: F4 statistics of msolve 0.11.0 against master 0ae16f24, read from the lane's job logs
+# (swarm/M84/runs/cmp_seg0.txt: node1922 EPYC 7513, v3 builds; cmp_spr.txt: node5001 Xeon Platinum 8580, spr builds)
+# run | wall s | RSS GB | symb. prep s | lin. alg. s | pairs | zero red. | max matrix | ratios master/0.11.0
+## swarm/M84/runs/cmp_seg0.txt
+lANr_h1_k24112_p65521.0.11.0.r1 | 118.8 | 0.90 | 60.57 | 14.69 | 27690 | 16236 | 40594 x 44007 (7.156%) | digest aa68c47605a5
+lANr_h1_k24112_p65521.master.r1 | 19.4 | 1.24 | 2.67 | 12.79 | 27690 | 16236 | 40740 x 44153 (6.164%) | digest aa68c47605a5
+iiaW_65521_l1.0.11.0.r1 | 286.8 | 1.88 | 169.91 | 42.81 | 37219 | 18914 | 67572 x 71566 (5.649%) | digest aa68c47605a5
+iiaW_65521_l1.master.r1 | 67.7 | 2.47 | 9.03 | 42.76 | 37219 | 18913 | 65857 x 69851 (4.651%) | digest aa68c47605a5
+lANr_h1_k24112_p65521.0.11.0.r2 | 94.4 | 0.90 | 58.15 | 10.52 | 27690 | 16236 | 40594 x 44007 (7.156%) | digest aa68c47605a5
+lANr_h1_k24112_p65521.master.r2 | 16.0 | 1.24 | 2.36 | 10.61 | 27690 | 16236 | 40740 x 44153 (6.164%) | digest aa68c47605a5
+RATIO lANr_h1_k24112_p65521.r1: wall 6.12x, symb. prep 22.7x, lin. alg. 1.15x, RSS +38 %, pairs equal, zero reductions 16236 vs 16236
+RATIO iiaW_65521_l1.r1: wall 4.24x, symb. prep 18.8x, lin. alg. 1.00x, RSS +31 %, pairs equal, zero reductions 18914 vs 18913
+RATIO lANr_h1_k24112_p65521.r2: wall 5.90x, symb. prep 24.6x, lin. alg. 0.99x, RSS +38 %, pairs equal, zero reductions 16236 vs 16236
+## swarm/M84/runs/cmp_spr.txt
+lANr_h1_k24112_p65521.0.11.0.r1 | 61.5 | 0.90 | 32.87 | 10.67 | 27690 | 16236 | 40594 x 44007 (7.156%) | digest aa68c47605a5
+lANr_h1_k24112_p65521.master.r1 | 11.7 | 1.22 | 1.47 | 8.84 | 27690 | 16236 | 40740 x 44153 (6.164%) | digest aa68c47605a5
+iiaW_65521_l1.0.11.0.r1 | 175.3 | 1.89 | 100.52 | 28.57 | 37219 | 18914 | 67572 x 71566 (5.649%) | digest aa68c47605a5
+iiaW_65521_l1.master.r1 | 33.5 | 2.46 | 4.10 | 25.97 | 37219 | 18913 | 65857 x 69851 (4.651%) | digest aa68c47605a5
+lANr_h1_k24112_p65521.0.11.0.r2 | 61.7 | 0.90 | 33.05 | 10.44 | 27690 | 16236 | 40594 x 44007 (7.156%) | digest aa68c47605a5
+lANr_h1_k24112_p65521.master.r2 | 11.7 | 1.22 | 1.43 | 8.85 | 27690 | 16236 | 40740 x 44153 (6.164%) | digest aa68c47605a5
+iiaW_65521_l1.0.11.0.r2 | 178.9 | 1.89 | 100.98 | 28.62 | 37219 | 18914 | 67572 x 71566 (5.649%) | digest aa68c47605a5
+iiaW_65521_l1.master.r2 | 39.1 | 2.46 | 4.68 | 30.72 | 37219 | 18913 | 65857 x 69851 (4.651%) | digest aa68c47605a5
+RATIO lANr_h1_k24112_p65521.r1: wall 5.28x, symb. prep 22.4x, lin. alg. 1.21x, RSS +36 %, pairs equal, zero reductions 16236 vs 16236
+RATIO iiaW_65521_l1.r1: wall 5.24x, symb. prep 24.5x, lin. alg. 1.10x, RSS +30 %, pairs equal, zero reductions 18914 vs 18913
+RATIO lANr_h1_k24112_p65521.r2: wall 5.29x, symb. prep 23.1x, lin. alg. 1.18x, RSS +36 %, pairs equal, zero reductions 16236 vs 16236
+RATIO iiaW_65521_l1.r2: wall 4.57x, symb. prep 21.6x, lin. alg. 0.93x, RSS +30 %, pairs equal, zero reductions 18914 vs 18913

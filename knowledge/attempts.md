@@ -1,4 +1,4 @@
-Last updated 2026-11-23 20:27 by the referee of M81 (Claude Opus 5.5)
+Last updated 2026-11-23 21:25 by the referee of M84 (Claude Opus 5.5)
 
 # Knowledge base: ledger of attempts per open statement
 
@@ -330,6 +330,12 @@ Pieces: the plane h0 g0 (8h0 + g0) != 0, the lines h0 = 0 and 8h0 + g0 = 0 (each
   chart and pcross as second formulations gave no answer within 6 GB) and on two generic lines (279-285 s, 1.9 GB);
   the plane locally no answer in 30 min at 6 GB, growing at about half DRL's rate. Pending: the plane on the cluster
   (M61/IIA10W). Scope: stage 10, 65521 and 65519, CLAIM (job logs and the lane's reading only). `swarm/M61/result.md`.
+- M84 (round 10, engineering; refereed): M61's IIA10W plane (chart AN, 8b94098f at 65521) with msolve master at 65521
+  (against 0.11.0's 23 h / 111 GB) and at 65519 (open: 0.11.0 hit its 84000 s cap once, was cancelled once, and runs
+  as M61-IIA10W-65519d), `-m 300`; and with 0.11.0 at `-m 0` under DMTCP checkpoints. Stopped: all three running at
+  the review (21:25, 1.6-1.7 h in; RSS 18-28 GB); a master `[1]` at 65519 needs the 0.11.0 cross-check before it
+  changes a fact (K81). Scope: stage 10, CLAIM when they end. `swarm/M84/result.md`, `swarm/M84/cluster/JOBS.md`,
+  `swarm/M84/REVIEW.md`.
 - Over Q: nothing yet. Plan (R8 RESULTS Sec. 6): K67 on M52's charts B and AN (measure D first); K65 on h0 = 0 and
   8h0 + g0 = 0. 65519 is the second prime of every decided piece (h0 = 0 also at 32003, 8h0 + g0 = 0 also at 32009).
   Follow-up: R9 `LANES.md` A1, B2.

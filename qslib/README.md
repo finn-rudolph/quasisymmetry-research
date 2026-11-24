@@ -1,4 +1,4 @@
-Last updated 2026-11-20 11:54 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-23 21:21 by the referee of M84 (Claude Opus 5.5)
 
 # qslib: the shared library of the quasisymmetry project
 
@@ -154,38 +154,44 @@ the suite: stage-11 results (generation takes more than 15 minutes), M18's stage
 module (it divides by g0; it stays the cross-check in its lane). python-flint keeps polynomial contexts for the life
 of the process (about 40 MB per slice): run many slices in separate processes, as `tests/engine_checks.py` does.
 
-## msolve format pitfalls (msolve 0.11.0)
+## msolve format pitfalls (msolve 0.11.0; master)
 
 Use `write_input`; lint anything else. The strict grammar (module docstring of `qslib/msolve.py`): one polynomial per
 line, separated by commas; a term is `[sign] integer [* var[^int]]...` with the coefficient first, every variable at
 most once, no parentheses; like terms combined; every variable declared on line 1; in characteristic p integers only.
 Each line below was observed with msolve 0.11.0 and is pinned by `tests/test_msolve_live.py` (table
-`tests/msolve_cases.py`). "Silent" = exit status 0 and a complete, plausible answer.
+`tests/msolve_cases.py`). "Silent" = exit status 0 and a complete, plausible answer. The column "master" is msolve
+master 0ae16f24 (the cluster's second build, `rules/CLUSTER.md`) on the same cases, run once by M84
+(`swarm/M84/runs/pitfalls_master.txt`, `swarm/M84/pitfalls_master.py`) and not pinned by a test: "refused" = exit
+status 1, no answer; "silent" = misread as by 0.11.0; "-" = not run on master. The linter stays mandatory for both.
 
-Silent misreadings:
+Silent misreadings (0.11.0):
 
-| Input | msolve reads | Linter code |
-|---|---|---|
-| `z*16*x` (number not first in its term) | `z*x` | coefficient-not-first |
-| `2/3*x-1` in characteristic p | `2*x-1` | rational-in-char-p |
-| a variable missing from line 1 (`x-1, z-2` over `x,y`) | drops it; here `[1]` | undeclared-variable |
-| `x**2` | `x` | power-operator |
-| `(x-1)*(y-2)`; `sat*(-12*x)-1` | no expansion; `[1]`; `sat-1` | parenthesis |
-| `x+x-2`; `2*x+3*x-5` (like terms) | keeps one: `x-2`; `3*x-5` | like-terms |
-| `x*x`, `x^2*x` (variable twice in a term) | `x` | repeated-variable |
-| `y-1+0*x` (zero coefficient, not first) | `y-1+x` | zero-coefficient |
-| `2*x+-3*y` (`+-`, `--`, `-+`) | an extra constant term 1: `2*x+1-3*y` (lost only if a constant follows) | double-sign |
-| `2x-4`; `1.5*x`; `1e3*x`; `2*-x` | `[1]`; `x`; `x`; wrong | syntax |
-| blank or comment line before the variables; `#` line in the body | `[1]` | header, syntax |
-| first-written coefficient of a polynomial >= 2^31 (char p) | truncated to 32 bits | coefficient-ge-2^31 |
-| any coefficient >= 2^63 (char p) | saturated at 2^63 - 1 | coefficient-ge-2^31 |
-| exponent >= 65536 | modulo 65536 (`x^65536` = 1) | exponent |
-| characteristic not prime | computes "modulo" it | characteristic |
-| `x/2-1` in characteristic 0 | `[1]` (`2/3*x`, `x-1/2` are read correctly there) | division |
+| Input | msolve 0.11.0 reads | Linter code | master |
+|---|---|---|---|
+| `z*16*x` (number not first in its term) | `z*x` | coefficient-not-first | refused (char p and 0) |
+| `2/3*x-1` in characteristic p | `2*x-1` | rational-in-char-p | refused |
+| a variable missing from line 1 (`x-1, z-2` over `x,y`) | drops it; here `[1]` | undeclared-variable | refused |
+| `x**2` | `x` | power-operator | refused |
+| `(x-1)*(y-2)`; `sat*(-12*x)-1` | no expansion; `[1]`; `sat-1` | parenthesis | refused |
+| `x+x-2`; `2*x+3*x-5` (like terms) | keeps one: `x-2`; `3*x-5` | like-terms | **silent** (also `x-1+1+y`, and in char 0) |
+| `x*x`, `x^2*x` (variable twice in a term) | `x` | repeated-variable | refused (char p and 0) |
+| `y-1+0*x` (zero coefficient, not first) | `y-1+x` | zero-coefficient | **silent**; in char 0 too (0.11.0 spins there) |
+| `2*x+-3*y` (`+-`, `--`, `-+`) | an extra constant term 1: `2*x+1-3*y` (lost only if a constant follows) | double-sign | refused (`+-` in char p and 0, `--`) |
+| `2x-4`; `1.5*x`; `1e3*x`; `2*-x` | `[1]`; `x`; `x`; wrong | syntax | refused |
+| blank or comment line before the variables; `#` line in the body | `[1]` | header, syntax | refused (blank first line, `#` in the body) |
+| first-written coefficient of a polynomial >= 2^31 (char p) | truncated to 32 bits | coefficient-ge-2^31 | **silent** (2^31, 2^32 + 3, constant 2^31) |
+| any coefficient >= 2^63 (char p) | saturated at 2^63 - 1 | coefficient-ge-2^31 | **silent** (2^63, 2^64 + 9) |
+| exponent >= 65536 | modulo 65536 (`x^65536` = 1) | exponent | - |
+| characteristic not prime | computes "modulo" it | characteristic | - |
+| `x/2-1` in characteristic 0 | `[1]` (`2/3*x`, `x-1/2` are read correctly there) | division | refused |
 
-Not silent, but no answer: empty list of polynomials (exit status 0, NO output); the polynomial `0`; a coefficient
-divisible by p or `0*x` written first (exit status 1); leading `+` (segmentation fault); `0*x` in characteristic 0
-(does not terminate, floods stderr at 25 MB per second); a variable declared twice; characteristic >= 2^31.
+Not silent, but no answer (0.11.0): empty list of polynomials (exit status 0, NO output); the polynomial `0`; a
+coefficient divisible by p or `0*x` written first (exit status 1); leading `+` (segmentation fault); `0*x` in
+characteristic 0 (does not terminate, floods stderr at 25 MB per second); a variable declared twice; characteristic
+>= 2^31. Master: the same, except leading `+` (exit status 1), `y-1+0*x` in characteristic 0 (silent misreading,
+row above) and a characteristic >= 2^31 (read with `-g`: 2^31 + 11 gave the right basis; the writer and the linter
+still refuse it).
 
 Read correctly (the linter accepts them; some with a warning): spaces and tabs between tokens (msolve drops ALL
 white space, so `1 0*x` is `10*x` and `x y` is `xy`: the linter rejects white space inside a number or a name);
@@ -195,9 +201,10 @@ one line, a polynomial over several lines, a trailing comma, CR LF, no final new
 polynomials (warning `layout`); unused declared variables (warning: they change the dimension msolve sees); a
 repeated polynomial; a non-zero constant generator.
 
-Environment: under a virtual-memory limit (`ulimit -v`, which `swarm/sw run` sets as a hard limit) msolve started
-WITHOUT `OMP_NUM_THREADS` segfaults (3 GiB; empty output file) or runs for ever at 100 % CPU (2 GiB); with the
-variable set it runs. `run_msolve` and `gen_solve.sh` set it; a plain shell does not. Always use a timeout.
+Environment: under a virtual-memory limit (`ulimit -v`; `swarm/sw run` set one until 23 Nov and now caps resident
+memory with a cgroup, `SW_ULIMIT=1` restores the old limit) msolve started WITHOUT `OMP_NUM_THREADS` segfaults
+(3 GiB; empty output file) or runs for ever at 100 % CPU (2 GiB); with the variable set it runs. `run_msolve` and
+`gen_solve.sh` set it; a plain shell does not. Always use a timeout.
 
 Reading the answer (carried over from `rules/LANE.md`; not re-tested here except where a test is named):
 - `[1]` (`-g 1` or `-g 2`) means the unit ideal mod p: a CLAIM; two primes are the minimum. Guards enter as
@@ -224,7 +231,9 @@ Reading the answer (carried over from `rules/LANE.md`; not re-tested here except
 JAX under a 3 GiB address-space limit aborts unless malloc arenas are
 capped; `qslib.acceptance` does this itself at its first use of JAX, the variable covers scripts that use JAX before.
 Tests that need msolve or Singular are skipped where these are not installed; the tests named "pitfall" pin msolve
-0.11.0 and are skipped for another version (then re-run the probes and update the table above).
+0.11.0 and are skipped for another version (then re-run the probes and update the table above). The pin is keyed on
+the binary: msolve master also answers `-V` with 0.11.0, and `msolve_version` reports a build whose help text lists
+`--elim-drl` as '0.11.0+dev', so with master on PATH the pitfall tests are skipped, not run against it.
 
 | File | Tests |
 |---|---|

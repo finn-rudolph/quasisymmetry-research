@@ -868,14 +868,25 @@ class Run:
 
 
 def msolve_version(executable: str = "msolve"):
-    """Version string of the msolve on PATH (e.g. '0.11.0'), or None if it cannot be run."""
-    try:
-        r = subprocess.run([executable, "-V"], capture_output=True, text=True, timeout=20,
+    """Version of the msolve binary `executable` (default: the one on PATH), e.g. '0.11.0'; None if it cannot be run.
+
+    Development builds after 0.11.0 still answer `-V` with '0.11.0' (msolve master 0ae16f24, lane M84); they are told
+    apart by their help text, which lists the option `--elim-drl` that 0.11.0 lacks, and reported as '0.11.0+dev'.
+    So '0.11.0' means the release itself (help text checked), which the pitfall tests pin.  The version alone does
+    not identify a build: where it matters which binary ran (a cross-check by a second build), record its path."""
+    def out(flag):
+        r = subprocess.run([executable, flag], capture_output=True, text=True, timeout=20,
                            env=dict(os.environ, OMP_NUM_THREADS="1"))
+        return r.stdout + r.stderr
+    try:
+        m = re.search(r"(\d+\.\d+(?:\.\d+)?)", out("-V"))
+        if not m:
+            return None
+        if m.group(1) == "0.11.0" and "--elim-drl" in out("-h"):
+            return "0.11.0+dev"
     except (OSError, subprocess.TimeoutExpired):
         return None
-    m = re.search(r"(\d+\.\d+(?:\.\d+)?)", r.stdout + r.stderr)
-    return m.group(1) if m else None
+    return m.group(1)
 
 
 def run_msolve(input_path, output_path=None, *, timeout: float, mode: str = "g2", threads: int = 1, elim: int = 0,

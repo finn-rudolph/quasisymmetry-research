@@ -1,0 +1,28 @@
+# 2026-11-23T21:27:17-05:00 referee of M84: F4 tails of the DMTCP tests and their reference, read on the cluster (out/M84/{ckref,ckpt2,ckcont}/l1x1.log, .answer, .ckpt/); stripped
+== ckref
+overall(elapsed)     1633.66 sec
+overall(cpu)         3089.05 sec
+#pairs reduced                52635
+#zero reductions              32940
+max. matrix data             176107 x 180101 (2.577%)
+answer: [1]: (8 lines)
+== ckpt2
+== segment 0: launch on node1395 2026-11-23T18:24:57-05:00
+[2026-11-23T18:51:11.058, 40000, 40002, Note] at processinfo.cpp:498 in restoreHeap; REASON='Failed to restore area between saved_break and curr_break.; (savedB
+overall(elapsed)     2015.70 sec
+overall(cpu)         1054.75 sec
+#pairs reduced                52635
+#zero reductions              32940
+max. matrix data             176107 x 180101 (2.577%)
+answer: [1]: (8 lines)
+cpu.sig: Intel(R) Xeon(R) Gold 6230 CPU @ 2.10GHz | flags 1d699f53121a; done: 0 2026-11-23T18:58:35-05:00; port files: 1; coord logs: 2
+== ckcont
+== segment 0: launch on node1375 2026-11-23T19:19:16-05:00
+[2026-11-23T19:34:14.251, 40000, 40002, Note] at processinfo.cpp:498 in restoreHeap; REASON='Failed to restore area between saved_break and curr_break.; (savedB
+overall(elapsed)     1823.50 sec
+overall(cpu)         2102.58 sec
+#pairs reduced                52635
+#zero reductions              32940
+max. matrix data             176107 x 180101 (2.577%)
+answer: [1]: (8 lines)
+cpu.sig: Intel(R) Xeon(R) Gold 6230 CPU @ 2.10GHz | flags 1d699f53121a; done: 0 2026-11-23T19:49:42-05:00; port files: 1; coord logs: 2

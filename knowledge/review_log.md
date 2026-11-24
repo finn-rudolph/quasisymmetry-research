@@ -1,4 +1,4 @@
-Last updated 2026-11-23 20:27 by the referee of M81 (Claude Opus 5.5)
+Last updated 2026-11-23 21:25 by the referee of M84 (Claude Opus 5.5)
 
 # Knowledge reviews
 
@@ -474,3 +474,19 @@ By the referee of M81 (`swarm/M81/REVIEW.md`, Knowledge changes). One row per en
 | K66 | M | rewritten (lesson, scope, evidence; index line) | M81 (verdicts 1, 4, 6): stage 10 excludes all 1237 certified real E_T points over h = 1, every row takes both signs and follows no sign of g, s, g - 4h + 4s, q, r; the arcs (numerical) |
 | K46 | T | rewritten (two bullets, scope, evidence; index line) | M81 and its referee (verdicts 2, 3, 8, 9): CORE10's point by elimination, uniqueness of the (nr2, ni2) match only in arb; float64 fails on CORE10's stage-9 core; Krawczyk PASS gives rank C_I = 26; E_T box radius relative to max(|m|, 1) |
 | attempts.md | A | (AX)(i): M81 line; I56 tried; I58, U28, U29 in the open leads | M81 refereed |
+
+## Review of M84 (23 Nov)
+
+By the referee of M84 (`swarm/M84/REVIEW.md`, Knowledge changes). One row per entry touched.
+
+| Entry | File | Action | Reason |
+|---|---|---|---|
+| K81 | T | added (index line) | M84 (verdict 1): msolve master 0ae16f24 runs the same F4 pair structure 4.2-6.1x faster on two lines (preprocessing 19-25x, +30-38 % memory); it reorders the algorithms assessment's solver options; `-V` says 0.11.0; `--elim-drl` |
+| K82 | T | added (index line) | M84 (verdict 2): DMTCP checkpoint/restore and continuation reproduce the reference's F4 statistics; same CPU type; the driver does not bind images to the command (Errors 2-3) |
+| K83 | T | added (index line) | M84 (verdict 3): Groebner.jl traces no gain; 16-bit-prime traces replay nowhere else; plain Groebner.jl as a second engine for lines |
+| K39 | T | rewritten (scope, evidence; index line) | M84 (verdict 4): master's parser status (20 of 30 refused, 10 silent, 1 new silent) |
+| K44 | T | rewritten (title, a `-q 1` bullet, scope, evidence; index line) | the algorithms assessment's `-q 1` finding (refuses inhomogeneous input, segfaults on a homogeneous toy), reproduced at 65521 by this referee |
+| K31 | T | rewritten (the `swarm/sw run` bullet; index line) | M82's check: `ulimit -v` killed FLINT builds at 0.8-1.3 GB resident; `swarm/sw run` caps resident memory by cgroup since 23 Nov |
+| INDEX tool pitfalls | - | rewritten (msolve bullet, cluster bullet, workstation bullet) | master's silent forms; engine identity (`-V`) and checkpoint-tag reuse; `ulimit -v` against FLINT |
+| attempts.md | A | (ii-a) first target: M84 line | M84 refereed; plane runs pending |
+
