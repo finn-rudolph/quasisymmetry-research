@@ -1,4 +1,4 @@
-Last updated 2026-11-23 21:30 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-24 10:04 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -112,6 +112,11 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
   (need another route, not more time). Still running: M77/Q2PLANE 65521 (30273740) and 65519 (30253035), X41's
   others. M77/Q2PLANE 65521: requeue died on node4100-c1;
   resubmitted 30273740 with the checkpoint driver (out/M77/Q2PLANE_65521_r4/); 65519 30253035 running. The user declined for now: the edges-of-Z lane, moving P31 to mit_normal.
+- **11-24 10:04** M83 (Fable) auto-compacted its context at 09:07 (968k -> 76k tokens; it re-read its files and went on).
+  The user (~10:00): M83 may submit cluster jobs freely and use the workstation RAM available (`swarm/sw`
+  SW_MEM_GB cap = available RAM less 1 GB, at least 6: 38edadb); if computations feasible on the cluster finish the
+  proof on the line g0 = 6, it does exactly those, waits for them, writes result.md and stops (message sent). Submit
+  its ASK lines at once (16-32 cores, 64-380 GB, mit_preemptable; pull the checkout first).
 - **Idea panel on (i)** (`rounds/R10/panel/`): dossier (64f252e); answers of Astra (073a490: certified real atlas of
   E_T with obstruction zeros; elliptic Positivstellensatz) and Opus (9a8dc75: one plane section of E_T, lifted along h
   by Newton, decides every plane mod p; certified real arcs of E_T; (R) one stage up as an identity). **Fable**: answer PARTIAL,
