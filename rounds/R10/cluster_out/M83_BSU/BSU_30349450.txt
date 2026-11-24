@@ -1,0 +1,33 @@
+cluster_out.py copy of job 30349450 (request M83/BSU), 11-24 10:50 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30349450|M83-BSU-Bs_t1fam|mit_preemptable|COMPLETED|0:0|00:30:00|12:00:00|2026-11-24T10:19:49|2026-11-24T10:49:49|0|node3301|16|64G||~/orcd/scratch/orch/mhd_m83|~/orcd/scratch/orch/mhd_m83/../out/M83/BSU/Bs_t1fam.out
+30349450.batch|batch||COMPLETED|0:0|00:30:00||2026-11-24T10:19:49|2026-11-24T10:49:49||node3301|16||52097160K||
+30349450.extern|extern||COMPLETED|0:0|00:30:00||2026-11-24T10:19:49|2026-11-24T10:49:49||node3301|16||||
+
+== Slurm log Bs_t1fam.out (3155 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd_m83/../out/M83/BSU/Bs_t1fam.out
+host node3301 job 30349450 restart 0 start 2026-11-24T10:19:51-05:00 checkout 765ee61c: M83_SCRATCH=../out/M83/BSU/scr_t1fam swarm/M83/cluster/job.sh t1fam 65521 Bs 1 16 80000
+== job.sh t1fam 65521 Bs 1 16 80000; 2026-11-24 10:19; msolve ~
+   variable order: a2,a3,sig,m,zg,n,t
+p = 65521, line g6, toric chart Bs, theta = n, k = 1: 85 basis elements, 8.1 s; minimal leading monomials 17, sha256 e8f2a57933599fc7; roots of the leading coefficients: ['-163/104', '-191/60', '-277/75', '-290/141', '-3/4', '-87/16', '-98/129', '0', '1', '149/53', '172/189', '27/5', '270/91', '3', '55/119', '6']; non-linear factors of degrees [2, 2, 2, 6, 6, 9, 11]
+   non-linear factor of a leading coefficient (coefficients mod p, constant term first): [10920, 32758, 1]
+   non-linear factor of a leading coefficient (coefficients mod p, constant term first): [24148, 57187, 1]
+   non-linear factor of a leading coefficient (coefficients mod p, constant term first): [64151, 56723, 1]
+   non-linear factor of a leading coefficient (coefficients mod p, constant term first): [22321, 6809, 25685, 59947, 34516, 45748, 1]
+   non-linear factor of a leading coefficient (coefficients mod p, constant term first): [31324, 39245, 50986, 2813, 4952, 52135, 1]
+   non-linear factor of a leading coefficient (coefficients mod p, constant term first): [3225, 11038, 48880, 35817, 19876, 58041, 43134, 17003, 47404, 1]
+   non-linear factor of a leading coefficient (coefficients mod p, constant term first): [37994, 51013, 44045, 40272, 29093, 1876, 17288, 50436, 40813, 48900, 31591, 1]
+   variable order: a2,a3,sig,m,zg,n,t
+p = 65521, line g6, toric chart Bs, theta = n, k = 2: 85 basis elements, 1783.1 s; minimal leading monomials 17, sha256 e8f2a57933599fc7; roots of the leading coefficients: ['-163/104', '-191/60', '-277/75', '-290/141', '-3/4', '-87/16', '-98/129', '0', '1', '149/53', '172/189', '27/5', '270/91', '3', '55/119', '6']; non-linear factors of degrees [2, 2, 2, 6, 6, 9, 11]
+   non-linear factor of a leading coefficient (coefficients mod p, constant term first): [10920, 32758, 1]
+   non-linear factor of a leading coefficient (coefficients mod p, constant term first): [24148, 57187, 1]
+   non-linear factor of a leading coefficient (coefficients mod p, constant term first): [64151, 56723, 1]
+   non-linear factor of a leading coefficient (coefficients mod p, constant term first): [22321, 6809, 25685, 59947, 34516, 45748, 1]
+   non-linear factor of a leading coefficient (coefficients mod p, constant term first): [31324, 39245, 50986, 2813, 4952, 52135, 1]
+   non-linear factor of a leading coefficient (coefficients mod p, constant term first): [3225, 11038, 48880, 35817, 19876, 58041, 43134, 17003, 47404, 1]
+   non-linear factor of a leading coefficient (coefficients mod p, constant term first): [37994, 51013, 44045, 40272, 29093, 1876, 17288, 50436, 40813, 48900, 31591, 1]
+T1FAM Bs k=1 p=65521: SAME minimal leading monomials for J_1 and J_2 (sha256 e8f2a57933599fc7): (T1) holds off the roots of the leading coefficients of both families
+== end rc=0 2026-11-24 10:49
+rc=0 end 2026-11-24T10:49:49-05:00
+
