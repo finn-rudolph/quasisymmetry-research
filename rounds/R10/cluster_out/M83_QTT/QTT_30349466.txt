@@ -1,0 +1,70 @@
+cluster_out.py copy of job 30349466 (request M83/QTT), 11-24 10:58 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30349466|M83-QTT-fams_0_8|mit_preemptable|COMPLETED|0:0|00:36:42|2-00:00:00|2026-11-24T10:19:49|2026-11-24T10:56:31|0|node4417|32|256G||~/orcd/scratch/orch/mhd_m83|~/orcd/scratch/orch/mhd_m83/../out/M83/QTT/fams_0_8.out
+30349466.batch|batch||COMPLETED|0:0|00:36:42||2026-11-24T10:19:49|2026-11-24T10:56:31||node4417|32||3494416K||
+30349466.extern|extern||COMPLETED|0:0|00:36:42||2026-11-24T10:19:49|2026-11-24T10:56:31||node4417|32||||
+
+== Slurm log fams_0_8.out (8148 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd_m83/../out/M83/QTT/fams_0_8.out
+host node4417 job 30349466 restart 0 start 2026-11-24T10:19:51-05:00 checkout 765ee61c: M83_SCRATCH=../out/M83/QTT/scr_fams swarm/M83/cluster/job.sh fams qtT 6 32 40000 0 8
+== job.sh fams qtT 6 32 40000 0 8; 2026-11-24 10:19; msolve ~
+   variable order: Up,Vp,R,Y,zg,T,t
+p = 65521, line g6, toric chart qtT, theta = T, k = 6: 61 basis elements, 225.0 s; minimal leading monomials 25, sha256 bbfcbd0548dcaf8a; roots of the leading coefficients: ['-173/76', '-191/60', '-213/40', '-3/4', '-98/129', '0', '149/53', '152/153', '3', '3/4', '9/4']; non-linear factors of degree
+   non-linear factor of a leading coefficient (coefficients mod p, constant term first): [30393, 20514, 1]
+   non-linear factor of a leading coefficient (coefficients mod p, constant term first): [64151, 56723, 1]
+   non-linear factor of a leading coefficient (coefficients mod p, constant term first): [57876, 18152, 8713, 1]
+   non-linear factor of a leading coefficient (coefficients mod p, constant term first): [55494, 17047, 20987, 47439, 59128, 2532, 60306, 40703, 5175, 1]
+   variable order: Up,Vp,R,Y,zg,T,t
+p = 65519, line g6, toric chart qtT, theta = T, k = 6: 61 basis elements, 201.4 s; minimal leading monomials 25, sha256 bbfcbd0548dcaf8a; roots of the leading coefficients: ['-194/117', '-226/55', '-3/4', '0', '3', '3/4', '35/131', '35/68', '77/37', '9/4']; non-linear factors of degrees [2, 3, 3, 3,
+   non-linear factor of a leading coefficient (coefficients mod p, constant term first): [20250, 14194, 1]
+   non-linear factor of a leading coefficient (coefficients mod p, constant term first): [29484, 30438, 28062, 1]
+   non-linear factor of a leading coefficient (coefficients mod p, constant term first): [45897, 12995, 24501, 1]
+   non-linear factor of a leading coefficient (coefficients mod p, constant term first): [64670, 47914, 38127, 1]
+   non-linear factor of a leading coefficient (coefficients mod p, constant term first): [18080, 28839, 41684, 63745, 384, 52816, 1]
+   variable order: Up,Vp,R,Y,zg,T,t
+p = 1000003, line g6, toric chart qtT, theta = T, k = 6: 61 basis elements, 349.7 s; minimal leading monomials 25, sha256 bbfcbd0548dcaf8a; roots of the leading coefficients: ['-3/4', '0', '141/176', '3', '3/4', '760556', '795955', '9/4', '95303', '965908']; non-linear factors of degrees [2, 2, 3, 4
+   non-linear factor of a leading coefficient (coefficients mod p, constant term first): [424224, 273867, 1]
+   non-linear factor of a leading coefficient (coefficients mod p, constant term first): [549127, 426082, 1]
+   non-linear factor of a leading coefficient (coefficients mod p, constant term first): [398659, 648386, 926256, 1]
+   non-linear factor of a leading coefficient (coefficients mod p, constant term first): [283246, 6569, 856419, 976054, 1]
+   non-linear factor of a leading coefficient (coefficients mod p, constant term first): [752203, 666644, 731913, 475260, 470654, 844003, 1]
+   variable order: Up,Vp,R,Y,zg,T,t
+p = 2147483629, line g6, toric chart qtT, theta = T, k = 6: 61 basis elements, 233.4 s; minimal leading monomials 25, sha256 bbfcbd0548dcaf8a; roots of the leading coefficients: ['-3/4', '0', '10504207', '1731233431', '1778405328', '3', '3/4', '62294928', '744630465', '783095023', '821898461', '8490
+   non-linear factor of a leading coefficient (coefficients mod p, constant term first): [1868142223, 1051413823, 1]
+   non-linear factor of a leading coefficient (coefficients mod p, constant term first): [1891350416, 1354606003, 1]
+   non-linear factor of a leading coefficient (coefficients mod p, constant term first): [1518364762, 1939337294, 1153027177, 1]
+   non-linear factor of a leading coefficient (coefficients mod p, constant term first): [70127463, 1013251279, 521346559, 1543735246, 1188438444, 175226456, 272087775, 1]
+   variable order: Up,Vp,R,Y,zg,T,t
+p = 2147483587, line g6, toric chart qtT, theta = T, k = 6: 61 basis elements, 274.2 s; minimal leading monomials 25, sha256 bbfcbd0548dcaf8a; roots of the leading coefficients: ['-3/4', '0', '1600398457', '1602441071', '238259149', '3', '3/4', '681083865', '9/4']; non-linear factors of degrees [2, 
+   non-linear factor of a leading coefficient (coefficients mod p, constant term first): [367174918, 1512752851, 1]
+   non-linear factor of a leading coefficient (coefficients mod p, constant term first): [1395864332, 690262600, 306783352, 1]
+   non-linear factor of a leading coefficient (coefficients mod p, constant term first): [838860777, 469761948, 1521139964, 1073736906, 984264510, 536870814, 1]
+   non-linear factor of a leading coefficient (coefficients mod p, constant term first): [958704599, 1010277638, 1310871208, 407541316, 68113881, 337760640, 1190556510, 1]
+   variable order: Up,Vp,R,Y,zg,T,t
+p = 2147483579, line g6, toric chart qtT, theta = T, k = 6: 61 basis elements, 267.1 s; minimal leading monomials 25, sha256 bbfcbd0548dcaf8a; roots of the leading coefficients: ['-3/4', '0', '1833241574', '1848506164', '3', '3/4', '555998926', '9/4']; non-linear factors of degrees [2, 2, 2, 2, 11]
+   non-linear factor of a leading coefficient (coefficients mod p, constant term first): [193218783, 1541722778, 1]
+   non-linear factor of a leading coefficient (coefficients mod p, constant term first): [628744782, 882798996, 1]
+   non-linear factor of a leading coefficient (coefficients mod p, constant term first): [1278264035, 1840700208, 1]
+   non-linear factor of a leading coefficient (coefficients mod p, constant term first): [1979948137, 2043312316, 1]
+   non-linear factor of a leading coefficient (coefficients mod p, constant term first): [1743523849, 1686293239, 1155819176, 60650233, 360241521, 2017873209, 583548536, 2142744828, 1550942127, 492133887, 115043669, 1]
+   variable order: Up,Vp,R,Y,zg,T,t
+p = 2147483563, line g6, toric chart qtT, theta = T, k = 6: 61 basis elements, 304.8 s; minimal leading monomials 25, sha256 bbfcbd0548dcaf8a; roots of the leading coefficients: ['-3/4', '0', '1282136895', '1785696769', '3', '3/4', '9/4']; non-linear factors of degrees [2, 3, 3, 3, 3, 6]
+   non-linear factor of a leading coefficient (coefficients mod p, constant term first): [1928470825, 1419551289, 1]
+   non-linear factor of a leading coefficient (coefficients mod p, constant term first): [1262965398, 1649325935, 1433964298, 1]
+   non-linear factor of a leading coefficient (coefficients mod p, constant term first): [1825361029, 76695860, 1227133447, 1]
+   non-linear factor of a leading coefficient (coefficients mod p, constant term first): [1915752904, 1713216719, 1111894317, 1]
+   non-linear factor of a leading coefficient (coefficients mod p, constant term first): [2005440412, 1152464714, 1572460054, 1]
+   non-linear factor of a leading coefficient (coefficients mod p, constant term first): [450220440, 150584518, 994263074, 116047541, 2127668503, 1249711841, 1]
+   variable order: Up,Vp,R,Y,zg,T,t
+p = 2147483549, line g6, toric chart qtT, theta = T, k = 6: 61 basis elements, 294.2 s; minimal leading monomials 25, sha256 bbfcbd0548dcaf8a; roots of the leading coefficients: ['-3/4', '0', '1346290135', '1721543509', '3', '3/4', '9/4']; non-linear factors of degrees [2, 2, 2, 3, 3, 4, 4]
+   non-linear factor of a leading coefficient (coefficients mod p, constant term first): [96078692, 1013032314, 1]
+   non-linear factor of a leading coefficient (coefficients mod p, constant term first): [792452428, 1724516342, 1]
+   non-linear factor of a leading coefficient (coefficients mod p, constant term first): [1302182025, 307396183, 1]
+   non-linear factor of a leading coefficient (coefficients mod p, constant term first): [1875926457, 828958299, 1297954368, 1]
+   non-linear factor of a leading coefficient (coefficients mod p, constant term first): [2040109372, 1150437634, 1227133439, 1]
+   non-linear factor of a leading coefficient (coefficients mod p, constant term first): [296143066, 1230228412, 339159862, 2033579786, 1]
+   non-linear factor of a leading coefficient (coefficients mod p, constant term first): [2064698471, 2039989856, 1903935642, 947973649, 1]
+== end rc=0 2026-11-24 10:56
+rc=0 end 2026-11-24T10:56:31-05:00
+
