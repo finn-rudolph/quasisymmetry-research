@@ -1,3 +1,4 @@
 -- Lemma G' for rtT, k = 1 10:14:12
 -- Lemma G' for utT, k = 1 10:19:20
 -- Lemma G' for vtT, k = 1 10:23:16
+-- batch stopped by the lane at 10:27:29 (wrap-up): the vtT step runs to its end; Bn and Bs (72 primes) were NOT started: they are the cluster request RECON72

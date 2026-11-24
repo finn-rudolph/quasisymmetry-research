@@ -1,4 +1,4 @@
-Last updated 2026-11-24 10:17 by M83 (Claude Fable 5.2)
+Last updated 2026-11-24 10:40 by M83 (Claude Fable 5.2)
 
 # M83: lemmas for turning the mod-p UNIT of the (ii-a) first target into a proof, and the proof skeleton
 
@@ -471,10 +471,9 @@ The nine cones cover every nu with max(nu) > 0 (checked on all integer vectors o
 proof is Lemma V for wt, the overlap remark, and Lemma V' at the vertex). The orders 4, 4, 5 and 5-6 of this
 table sit on one point and one curve; Sec. 9 has the cover that is being finished (orders 1 where possible).
 
-**8.4 Special values.** Each closed unit excludes the roots of its leading coefficients; a value is special for
-stratum (a) only if it is excluded by every unit that contains the boundary point in question (overlap). The union
-of the lists is finite and explicit; t = 2/3 (g0 = 9h0) is in most of them (there C_a leaves the chart nr2 and the
-corners of u and r acquire zeros).
+**8.4 Special values.** Each closed unit excludes the roots of its leading coefficients (and of D of Lemma C);
+the list for the cover that is being finished is in 9.4. t = 2/3 (g0 = 9h0) is in several of them (in the w-closure
+C_a leaves the chart nr2 there and the corners of u and r acquire zeros); t = 1 is special for the w-chart nr2 only.
 
 ## 9. The cover of stratum (a) on the line g0 = 6 that is being finished (CLAIM; p = 65521)
 
@@ -535,6 +534,44 @@ cones of {nr2wt, a2vwt, a3vwt, nr3wt, Bs, Bn, cut, cvt, crt, Z2, Z3, ZN} contain
 Alternative to step 5: the corner of q~ with theta = T, k = 6 (unit cqt of 8.3); it is the heaviest computation and
 is only a fallback (cluster request QTT).
 
-**9.3 The units: status.** See the table in `result.md` Sec. 2 (it is filled from the logs in `runs/` and from the
-cluster logs in `rounds/R10/cluster_out/M83_*/`); for each unit: (T1) by Lemma C or by the families of Remark 6,
-(T2) by Lemma G' at the same k, and the exceptional values of both.
+**9.3 The units: status at the hand-back (2026-11-24 10:40).** Copy of the table of `result.md` Sec. 2; `result.md` Sec. 5 says
+how the answers of the pending cluster jobs are put in (cells of this table, the lists of 9.4, and the sentence
+below).
+
+| unit | chart; theta; k; where it is used | (T1) modulo p | (T2): Lemma G' over Q(t) | status |
+|---|---|---|---|---|
+| a3vwt | wt-chart a3v; tau; 1; every boundary point | done: D = 1 (`runs/cert_order1_65521.txt`); also J_2 = J_1 (`runs/batch_t1_65521.txt`) | done: 29 leading monomials (`runs/trecon_a3vwt_k1.txt`) | **closed** |
+| a2vwt | wt-chart a2v; tau; 4; boundary points with yn2 = 0 (the others lie in the chart nr2) | done: order 1 there, D = 1 localised at yn2 = 0 (`runs/cert_order1_65521.txt`) | done: 61 leading monomials (`runs/trecon_a2vwt_k4.txt`) | **closed** |
+| nr3wt | wt-chart nr3; tau; 5; the axis y2 = y3 = yn2 = 0 (the others lie in the charts above) | done twice: J_6 = J_5, 24 minimal leading monomials, sha256 7e1113e442f97280: local (`runs/batch_t1_65521.txt`) and cluster job 30349428 (`rounds/R10/cluster_out/M83_T1HIGH/T1HIGH_30349428.txt`) | done: 23 leading monomials (`runs/trecon_nr3wt_k5.txt`) | **closed** |
+| nr2wt | wt-chart nr2; tau; 4; every boundary point (order 4 only at Pb) | done: D = 1, cluster job 30349426 (`rounds/R10/cluster_out/M83_T1HIGH/T1HIGH_30349426.txt`; 189 basis elements, 569 s, 3.1 GB) | done: 33 leading monomials (`runs/trecon_nr2wt_k4.txt`) | **closed** |
+| Bs | chart B_s; n; 1; every boundary point (20 over a generic t) | done: D = 1, cluster job 30349430 (`rounds/R10/cluster_out/M83_BSU/BSU_30349430.txt`; 269 basis elements, 218 s, 4.1 GB; locally it was killed at the 3 GB cap) | **pending: RECON72** job 30350453 (28 primes: reconstruction failed, `runs/trecon_Bs_k1.txt`) | (T2) pending |
+| cut | corner T = U = 0 of u~ (chart utT); T; 1 | done: D of degree 9, localised at U = 0 (`runs/cert_corners_65521.txt`) | **pending: RECON72** job 30350455 (28 primes: reconstruction failed, `runs/trecon_utT_k1.txt`) | (T2) pending |
+| cvt | corner T = W = 0 of v~ (chart vtT); T; 1 | done: D of degree 9, localised at W = 0 (same log) | **pending: RECON72** job 30350456 (local run with 28 primes: reconstruction without failures, 424-bit coefficients, 44 leading monomials, (G'1) passed, (G'2) not reached: Singular stopped at the wrap-up, `runs/trecon_vtT_k1.txt`) | (T2) pending |
+| crt | corner T = Z = 0 of r~ (chart rtT); T; 1 | done: D of degree 8, localised at Z = 0 (same log) | done: 24 leading monomials, 387-bit coefficients (`runs/trecon_rtT_k1.txt`) | **closed** |
+| Bn | chart B_n; n; 1; every boundary point | done: D = 1 (`runs/cert_order1_65521.txt`) | **pending: RECON72** job 30350454 (not run locally) | (T2) pending |
+| Z2 | chart Z2 of the cone (wt, e'', e); T; 1; its triple corner T = U = Y = 0: the one point R = 0, V = -2/(3t) | **pending: Z2U** jobs 30349452, 30349455 | **pending: Z2U** jobs 30349457/59/61/62, 30349463 | both pending |
+| (ZN) | triple corner of ZN | no zero over the whole line: UNIT with t an unknown (`runs/corner_Z_line.txt`) | not needed | **done** |
+| (Z3) | triple corner of Z3 | its zeros are R = 0, W^2 = -3t/2; with W = 0 added: UNIT (same log), so they lie in Z2 | not needed | **done** |
+| cqt (fallback for Bn + Z2) | corner of q~ (chart qtT); T; 6 | done: J_7 = J_6, 25 minimal leading monomials, sha256 bbfcbd0548dcaf8a, cluster job 30349465 (`rounds/R10/cluster_out/M83_QTT/QTT_30349465.txt`) | pending: QTT jobs 30349466-69, 30349470 | only needed if Z2U fails |
+
+When all ten units are closed (or cqt in place of Bn and Z2), the statement proved is: *for every algebraic t, integral
+at the place above p = 65521, whose reduction is not a guard (0, -3/4) and not a root of the list of 9.4, the rows of
+chart N over (t, 6) have no non-integral zero with nr2 != 0* (stratum (a) of Sec. 6 on this line; CLAIM: one prime,
+one engine per step, Lemmas N, G', V, V', C unrefereed).
+
+**9.4 Exceptional values.** For a unit with order k: the roots modulo p of (a) the leading coefficients of the basis G
+of J_k over Q(t) (Lemma G'), (b) the leading coefficients of the block-order family of J_k modulo p (equal leading
+ideals at t0), (c) D(t) of Lemma C, or the leading coefficients of the family of J_(k+1); the guards are excluded
+throughout. In all units computed so far (a) and (b) coincide. `work/lists.py` assembles them:
+`runs/lists_65521.txt` (every factor, modulo p), parts in `runs/lists_65521.json`. As the lists stand:
+- union over the nine units computed: 103 irreducible factors modulo 65521 (59 linear, i.e. 59 residues t0 in F_p; 44 of
+  degree 2 to 60, the three largest, of degree 38, 47, 60, from the family of Bn): 372 values in the algebraic closure;
+- per unit: a3vwt 12 factors, a2vwt 10, nr3wt 15, nr2wt 5, crt 13, cut 20, cvt 28, Bn 18,
+  Bs 21 (parts (a) pending where (T2) is pending; in the units computed (a) and (b) coincide, so they should add nothing);
+- exceptional among the values tested: 3 (all nine units), 6 and 27/5 (Bs, Bn and the three corners), 9/4 (a3vwt, a2vwt,
+  the corners), 2/3 (a3vwt, nr2wt, cvt), 21/8 (a3vwt, cvt), 15/4 (a2vwt, cut), 3/4 (crt, cvt), 27/4 (nr3wt), 1 (Bs only);
+- NOT exceptional: the eight escape places of the stage-9 cover on this line, 31962, 16089, 17766, 30594, 42376, 31325,
+  11923, 54288 (`PRIOR_ART.md` Sec. 3.2), and 5/2, 2.
+In the lists the corner units appear under their chart names: crt = rtT, cut = utT, cvt = vtT.
+The overlap remark could shorten the list (a value is special for stratum (a) only if every unit that contains the
+boundary point excludes it); this was not done.

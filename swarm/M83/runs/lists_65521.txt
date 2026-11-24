@@ -1,4 +1,9 @@
-== lists.py: exceptional values of the units as they stand, p = 65521; parts (a) Q(t)-basis, (b) family of J_k mod p, (c) certificate D or family of J_(k+1); Tue 24 Nov 10:23:40 EST 2026
+== lists.py: exceptional values of the units as they stand, p = 65521; parts (a) Q(t)-basis, (b) family of J_k mod p, (c) certificate D or family of J_(k+1); Tue 24 Nov 10:35:26 EST 2026
+unit nr2wt, k = 4: 5 exceptional factors besides the guards: roots ['-114/115', '-61/33', '2/3', '3']; irreducible factors of degree [2]
+     (a) roots ['-114/115', '-61/33', '2/3', '3']; irreducible factors of degree [2]
+     (b) roots ['-114/115', '-61/33', '2/3', '3']; irreducible factors of degree [2]
+     (c) roots []
+     factor of degree 2: [35247, 5774, 1]
 unit a3vwt, k = 1: 12 exceptional factors besides the guards: roots ['-160/123', '-223/77', '-227/78', '2/3', '21/8', '221/45', '283/62', '3', '9/4']; irreducible factors of degree [2, 2, 4]
      (a) roots ['-160/123', '-223/77', '-227/78', '2/3', '21/8', '221/45', '283/62', '3', '9/4']; irreducible factors of degree [2, 2, 4]
      (b) roots ['-160/123', '-223/77', '-227/78', '2/3', '21/8', '221/45', '283/62', '3', '9/4']; irreducible factors of degree [2, 2, 4]
@@ -21,10 +26,6 @@ unit nr3wt, k = 5: 15 exceptional factors besides the guards: roots ['-173/76', 
      factor of degree 2: [65495, 7, 1]
      factor of degree 3: [57876, 18152, 8713, 1]
      factor of degree 7: [35509, 17131, 47224, 9729, 403, 17786, 41821, 1]
-unit nr2wt, k = 4: 5 exceptional factors besides the guards: roots ['-114/115', '-61/33', '2/3', '3']; irreducible factors of degree [2]
-     (a) roots ['-114/115', '-61/33', '2/3', '3']; irreducible factors of degree [2]
-     (b) roots ['-114/115', '-61/33', '2/3', '3']; irreducible factors of degree [2]
-     factor of degree 2: [35247, 5774, 1]
 unit rtT, k = 1: 13 exceptional factors besides the guards: roots ['-82/59', '-98/129', '27/5', '3', '3/4', '6', '9/4']; irreducible factors of degree [2, 2, 2, 2, 3, 4]
      (a) roots ['-82/59', '3', '3/4', '6', '9/4']; irreducible factors of degree [2, 2, 3, 4]
      (b) roots ['-82/59', '3', '3/4', '6', '9/4']; irreducible factors of degree [2, 2, 3, 4]
@@ -73,6 +74,7 @@ unit Bn, k = 1: 18 exceptional factors besides the guards: roots ['-191/60', '-9
      factor of degree 60: [33911, 36510, 49835, 58463, 63413, 45241, 62395, 30231, 32796, 36341, 36330, 10898, 50731, 33744, 9473, 11569, 12391, 13153, 39276, 4694, 14007, 21043, 35437, 30485, 62158, 32964, 24364, 57759, 46350, 49280, 43844, 30953, 35481, 8312, 2831, 1618, 17140, 32876, 465, 21911, 32191, 28017, 16618, 22370, 34651, 29500, 7433, 7762, 3798, 63139, 42126, 50637, 39247, 25954, 16680, 54866, 11802, 49630, 28168, 7568, 1]
 unit Bs, k = 1: 21 exceptional factors besides the guards: roots ['-163/104', '-191/60', '-277/75', '-290/141', '-87/16', '-98/129', '1', '149/53', '172/189', '27/5', '270/91', '3', '55/119', '6']; irreducible factors of degree [2, 2, 2, 6, 6, 9, 11]
      (b) roots ['-163/104', '-191/60', '-277/75', '-290/141', '-87/16', '-98/129', '1', '149/53', '172/189', '27/5', '270/91', '3', '55/119', '6']; irreducible factors of degree [2, 2, 2, 6, 6, 9, 11]
+     (c) roots []
      factor of degree 2: [10920, 32758, 1]
      factor of degree 2: [24148, 57187, 1]
      factor of degree 2: [64151, 56723, 1]
@@ -136,12 +138,11 @@ UNION over 9 units: 103 irreducible factors modulo 65521, 372 values in the alge
    t0 = 5/2: not exceptional
    t0 = 2: not exceptional
    t0 = 6: exceptional for rtT, utT, vtT, Bn, Bs
-   t0 = 3: exceptional for a3vwt, a2vwt, nr3wt, nr2wt, rtT, utT, vtT, Bn, Bs
-   t0 = 2/3: exceptional for a3vwt, nr2wt, vtT
+   t0 = 3: exceptional for nr2wt, a3vwt, a2vwt, nr3wt, rtT, utT, vtT, Bn, Bs
+   t0 = 2/3: exceptional for nr2wt, a3vwt, vtT
    t0 = 1: exceptional for Bs
    t0 = 9/4: exceptional for a3vwt, a2vwt, rtT, utT, vtT
    t0 = 21/8: exceptional for a3vwt, vtT
-   t0 = 45/8: not exceptional
    t0 = 15/4: exceptional for a2vwt, utT
    t0 = 27/5: exceptional for rtT, utT, vtT, Bn, Bs
    t0 = 3/4: exceptional for rtT, vtT

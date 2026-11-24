@@ -1,0 +1,32 @@
+== job.sh recon vtT 1 28 3 900; 2026-11-24 10:23; msolve /usr/bin/msolve
+exact rows: sha256 248c1ead32914174 (local: 248c1ead32914174)
+rows_full.py: 23 rows, 36696 terms -> swarm/M83/scratch/rows_Q_full.json
+toric chart vtT, theta = T, k = 1, order Q,Up,R,W,zg,T,t: minimal leading monomials (without zg) 44; reconstructed from 28 primes (868 bits); largest numerator/denominator 424 bits (bound 434); failures 0 (must be 0)
+integer denominators of G: prime factors [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 47, 61, 71, 79, 83, 89, 107, 193, 293, 829, 919, 1213, 1433, 2593, 3089, 7691, 29921, 30707, 753821, 788761, 125538771444580367361514537678949451466646007452464596241194527118047025079527413]; divisible by 65521: False, by 65519: False
+generators of J_k over Q: 23 rows, 6662 terms; terms whose support differs from the rows modulo 2147483629: 0 (must be 0)
+G1 sizes 44 44
+G1 lead(G) in lead(std(G)): 1
+G1 lead(std(G)) in lead(G): 1
+irreducible factors over Q of the leading coefficients of G (numerators and denominators):
+   16*t + 45 ; root -45/16
+   3*t - 2 ; root 2/3
+   4*t + 27 ; root -27/4
+   4*t + 3 ; root -3/4
+   4*t + 9 ; root -9/4
+   4*t - 3 ; root 3/4
+   4*t - 9 ; root 9/4
+   8*t + 57 ; root -57/8
+   8*t - 21 ; root 21/8
+   t ; root 0
+   t - 3 ; root 3
+   t - 6 ; root 6
+   4*t**2 - 9*t + 9
+   32*t**3 + 288*t**2 - 1734*t + 351
+   64*t**3 + 48*t**2 - 36*t - 81
+   1355200*t**5 - 37509660*t**4 + 196225920*t**3 - 354869397*t**2 + 287062299*t - 89547444
+   3584*t**5 - 45792*t**4 + 161568*t**3 - 72198*t**2 - 288711*t - 126846
+   6720*t**6 + 67832*t**5 - 686988*t**4 + 1403334*t**3 - 150417*t**2 - 1124361*t + 765450
+leading monomials of G: sha256 743f93a26eb6d078
+== end rc=0 2026-11-24 10:40
+[sw] 15 min since your last sync: update swarm/M83/NOTES.md, then run  swarm/sw sync M83 <TAG> "..."
+(note by the lane, 10:40: the line 'G2 generators of J_k not reducing to 0 modulo G' is MISSING above: Singular was stopped by the lane (PID kill, wrap-up) after 12 min, during the reduction of the generators. So (G'1) is verified and (G'2) is NOT: unfinished. The complete check is cluster job 30350456 (RECON72, 72 primes).)

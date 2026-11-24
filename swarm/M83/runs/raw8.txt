@@ -13,3 +13,4 @@ v*nr3,a3v*a5v*nr3+10952*a6v*s1v*nr3,a4v^2*nr3+13690*a6v*s1v*nr3,a3v*a4v*nr3+2487
 top forms alone: dim 5 mult 1
 part off L (saturation): dim 7 mult 4
 part off L on nr2 = 0: dim 6
+(correction by the lane, 2026-11-24 10:38: the lines 'part off L' above are WRONG (work/raw8.py read the first generator of the saturation as the ideal); the t3 run over the line was stopped by the lane at 2.6 GB: unfinished, not a result. What stands from this log: every row of the raw core lies in (s1v, nr2, nr3) exactly (mode van).)
