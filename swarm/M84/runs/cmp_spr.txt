@@ -1,0 +1,63 @@
+host node5001 job 30255678 start 2026-11-23T18:42:55-05:00: bash swarm/M61/cluster/gen.sh 65521 ../out/M84/cmp > ../out/M84/cmp/gen.out 2>&1 && bash swarm/M84/cluster/cmp_job.sh ../out/M84/cmp ../in/M84/lANr_h1_k24112_p65521.ms ../out/M84/cmp/iiaW_65521_l1.ms
+cmp_job: host node5001 cpu INTEL(R) XEON(R) PLATINUM 8580 build type spr threads 16
+cmp_job: master source 0ae16f2 Mon Nov 23 10:19:31 2026 +0100
+2 files: 0 with errors, 0 with warnings only, 2 clean
+RUN lANr_h1_k24112_p65521.0.11.0.r1 | sha 893d02e9c73e | rc=0 | wall=1:01.60 | rss_GB=0.90 | UNIT (1 elements, mode g2, characteristic 65521) | digest aa68c47605a5 | linear algebra option 44; # zero reductions during linear algebra;overall(elapsed) 61.51 sec;overall(cpu) 347.97 sec;symbolic prep. 32.87 sec 53.4%;linear algebra 10.67 sec 17.3%;#pairs reduced 27690;#zero reductions 16236;max. matrix data 40594 x 44007 (7.156%);
+RUN lANr_h1_k24112_p65521.master.r1 | sha 893d02e9c73e | rc=0 | wall=0:11.72 | rss_GB=1.22 | UNIT (1 elements, mode g2, characteristic 65521) | digest aa68c47605a5 | linear algebra option 44; # zero reductions during linear algebra;overall(elapsed) 11.66 sec;overall(cpu) 116.37 sec;symbolic prep. 1.47 sec 12.6%;linear algebra 8.84 sec 75.8%;#pairs reduced 27690;#zero reductions 16236;max. matrix data 40740 x 44153 (6.164%);
+RUN iiaW_65521_l1.0.11.0.r1 | sha da6145620c9c | rc=0 | wall=2:55.36 | rss_GB=1.89 | UNIT (1 elements, mode g2, characteristic 65521) | digest aa68c47605a5 | linear algebra option 44; # zero reductions during linear algebra;overall(elapsed) 175.26 sec;overall(cpu) 917.16 sec;symbolic prep. 100.52 sec 57.4%;linear algebra 28.57 sec 16.3%;#pairs reduced 37219;#zero reductions 18914;max. matrix data 67572 x 71566 (5.649%);
+RUN iiaW_65521_l1.master.r1 | sha da6145620c9c | rc=0 | wall=0:33.53 | rss_GB=2.46 | UNIT (1 elements, mode g2, characteristic 65521) | digest aa68c47605a5 | linear algebra option 44; # zero reductions during linear algebra;overall(elapsed) 33.46 sec;overall(cpu) 307.00 sec;symbolic prep. 4.10 sec 12.2%;linear algebra 25.97 sec 77.6%;#pairs reduced 37219;#zero reductions 18913;max. matrix data 65857 x 69851 (4.651%);
+RUN lANr_h1_k24112_p65521.0.11.0.r2 | sha 893d02e9c73e | rc=0 | wall=1:01.73 | rss_GB=0.90 | UNIT (1 elements, mode g2, characteristic 65521) | digest aa68c47605a5 | linear algebra option 44; # zero reductions during linear algebra;overall(elapsed) 61.69 sec;overall(cpu) 353.35 sec;symbolic prep. 33.05 sec 53.6%;linear algebra 10.44 sec 16.9%;#pairs reduced 27690;#zero reductions 16236;max. matrix data 40594 x 44007 (7.156%);
+RUN lANr_h1_k24112_p65521.master.r2 | sha 893d02e9c73e | rc=0 | wall=0:11.70 | rss_GB=1.22 | UNIT (1 elements, mode g2, characteristic 65521) | digest aa68c47605a5 | linear algebra option 44; # zero reductions during linear algebra;overall(elapsed) 11.67 sec;overall(cpu) 116.66 sec;symbolic prep. 1.43 sec 12.3%;linear algebra 8.85 sec 75.8%;#pairs reduced 27690;#zero reductions 16236;max. matrix data 40740 x 44153 (6.164%);
+RUN iiaW_65521_l1.0.11.0.r2 | sha da6145620c9c | rc=0 | wall=2:59.04 | rss_GB=1.89 | UNIT (1 elements, mode g2, characteristic 65521) | digest aa68c47605a5 | linear algebra option 44; # zero reductions during linear algebra;overall(elapsed) 178.95 sec;overall(cpu) 968.27 sec;symbolic prep. 100.98 sec 56.4%;linear algebra 28.62 sec 16.0%;#pairs reduced 37219;#zero reductions 18914;max. matrix data 67572 x 71566 (5.649%);
+RUN iiaW_65521_l1.master.r2 | sha da6145620c9c | rc=0 | wall=0:39.21 | rss_GB=2.46 | UNIT (1 elements, mode g2, characteristic 65521) | digest aa68c47605a5 | linear algebra option 44; # zero reductions during linear algebra;overall(elapsed) 39.13 sec;overall(cpu) 361.08 sec;symbolic prep. 4.68 sec 12.0%;linear algebra 30.72 sec 78.5%;#pairs reduced 37219;#zero reductions 18913;max. matrix data 65857 x 69851 (4.651%);
+cmp_job: pitfall table (0.11.0 | master)
+case | 0.11.0 table | ~/opt/msolve-0.11.0-spr/bin/msolve | ~/opt/msolve-master-spr/bin/msolve
+coefficient-not-first | misread | misread (basis) | refused (rc 1)
+coefficient-not-first-char0 | misread | misread (basis) | refused (rc 1)
+rational-char-p | misread | misread (basis) | refused (rc 1)
+undeclared-variable | misread | misread (unit) | refused (rc 1)
+double-star | misread | misread (basis) | refused (rc 1)
+product | misread | misread (unit) | refused (rc 1)
+guard-with-parentheses | misread | misread (basis) | refused (rc 1)
+like-terms | misread | misread (basis) | misread (basis)
+like-terms-coefficients | misread | misread (basis) | misread (basis)
+like-terms-char0 | misread | misread (basis) | misread (basis)
+like-constants | misread | misread (basis) | misread (basis)
+x-times-x | misread | misread (basis) | refused (rc 1)
+x-times-x-char0 | misread | misread (basis) | refused (rc 1)
+x2-times-x | misread | misread (basis) | refused (rc 1)
+zero-coefficient | misread | misread (basis) | misread (basis)
+juxtaposition | misread | misread (unit) | refused (rc 1)
+decimal | misread | misread (basis) | refused (rc 1)
+scientific | misread | misread (basis) | refused (rc 1)
+double-minus | misread | misread (basis) | refused (rc 1)
+plus-minus | misread | misread (basis) | refused (rc 1)
+plus-minus-char0 | misread | misread (basis) | refused (rc 1)
+sign-after-star | misread | misread (basis) | refused (rc 1)
+blank-first-line | misread | misread (unit) | refused (rc 1)
+comment-in-body | misread | misread (unit) | refused (rc 1)
+first-coefficient-2^31 | misread | misread (basis) | misread (basis)
+first-constant-2^31 | misread | misread (basis) | misread (basis)
+first-coefficient-2^32 | misread | misread (basis) | misread (basis)
+later-coefficient-2^63 | misread | misread (basis) | misread (basis)
+later-coefficient-2^64 | misread | misread (basis) | misread (basis)
+division-by-number-char0 | misread | misread (unit) | refused (rc 1)
+leading-plus | none | refused (rc -11) | refused (rc 1)
+empty-list | none | refused (rc 0) | refused (rc 0)
+zero-polynomial | none | refused (rc 0) | refused (rc 0)
+zero-coefficient-first | none | refused (rc 1) | refused (rc 1)
+zero-coefficient-char0 | none | refused (rc -9, timeout) | misread (basis)
+coefficient-p | none | refused (rc 1) | refused (rc 1)
+duplicate-declaration | none | refused (rc 1) | refused (rc 1)
+characteristic-too-large | none | refused (rc 1) | answer basis 1*y^1+2147483657,1*x^1+2147483658
+cmp_job: make check of the master build (spr)
+make check rc=0
+# TOTAL: 97
+# PASS:  97
+# SKIP:  0
+# XFAIL: 0
+# FAIL:  0
+# XPASS: 0
+# ERROR: 0
+cmp_job: end 2026-11-23T18:53:11-05:00
+rc=0 end 2026-11-23T18:53:11-05:00

@@ -1,0 +1,2 @@
+znver4 make check rc=0 in 82 s on login007: # TOTAL: 97 # PASS: 97 # FAIL: 0 # ERROR: 0 
+v3 make check rc=0 in 81 s on login007: # TOTAL: 97 # PASS: 97 # FAIL: 0 # ERROR: 0 

@@ -1,0 +1,16 @@
+host node1395 job 30256263 segment 0 start 2026-11-23T18:24:57-05:00 cpus 4 build 0.11.0-v3
+cpu: Intel(R) Xeon(R) Gold 6230 CPU @ 2.10GHz | flags 1d699f53121a
+2f975d23db2323a6192ed45bd35690e74de230b1b4dec21c2c393ef52beed315  ../in/M84/l1_k24112_p65521.ms
+h0,a2v,a3v,s1v,nr2,nr3,zt
+65521
+cmd: ~/opt/msolve-0.11.0-v3/bin/msolve -f ../in/M84/l1_k24112_p65521.ms -o ../out/M84/ckpt2/l1x1.answer -t 4 -v 2 -g 2 -l 2 -m 300 (checkpoint every 300s)
+[2026-11-23T18:35:27.247] error: *** JOB 30256263 ON node1395 CANCELLED AT 2026-11-23T18:35:27 DUE TO JOB REQUEUE ***
+host node1375 job 30256263 segment 1 start 2026-11-23T18:51:07-05:00 cpus 4 build 0.11.0-v3
+cpu: Intel(R) Xeon(R) Gold 6230 CPU @ 2.10GHz | flags 1d699f53121a
+restore ckpt_msolve_6572847cd9c6e088-40000-1ded05ae2910ba.dmtcp (1.8G, written 2026-11-23T18:35:04-05:00) on node1375
+rc=0 end 2026-11-23T18:58:35-05:00
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 7:25.76
+	Maximum resident set size (kbytes): 4363756
+-rw------- 1 USER USER 2139085224 Nov 23 18:56 ckpt_msolve_6572847cd9c6e088-40000-1ded05ae2910ba.dmtcp
+[1]:
+
