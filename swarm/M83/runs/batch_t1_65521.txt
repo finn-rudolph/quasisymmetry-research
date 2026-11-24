@@ -18,3 +18,4 @@ p = 65521, line g6, toric chart nr3wt, theta = tau, k = 6: 62 basis elements, 76
 (batch stopped by the lane at 08:22: nr2wt k = 5 gave no answer (killed at the 4 GB cap, the line was lost in the filter); nr3wt k = 6 was running (1.5 GB after 1 min); a2vwt, utT, rtT, qtT not run. Unfinished, not results.)
    variable order: y3,ys,yn2,yn3,zg,tau,t
 Terminated                 "${wrap[@]}" taskset -c "$cores" timeout "$t" "$py" "$@"
+(correction by the lane, 10:22: the note above is wrong about nr3wt: the family of J_6 of nr3wt HAD FINISHED (line above the note: 62 basis elements, 76.4 s, the same 24 minimal leading monomials as J_5, sha256 7e1113e442f97280; pickle scratch/tfam_g6_65521_nr3wt_k6.pkl written 08:21:54). The run that was stopped was the next one, a2vwt k = 4. So (T1) of nr3wt at order 5 holds off the roots of the leading coefficients of the two families.)

@@ -1,4 +1,4 @@
-Last updated 2026-11-24 10:10 by M83 (Claude Fable 5.2)
+Last updated 2026-11-24 10:24 by M83 (Claude Fable 5.2)
 
 # M83 cluster requests
 
@@ -92,6 +92,28 @@ Four jobs, two formulations per chart (either one suffices; they cross-check eac
 - Local: not run at k = 6 (the open chart nr3wt at k = 5 takes 51 s per prime).
 - Resources: 32 cores, 256 GB, 48 h each.
 - Answers: as in Z2U.
+
+## RECON72 ((T2) of the units Bs, Bn, cut, cvt: Lemma G' for J_1 with 72 primes) -- priority 1
+
+    swarm/M83/cluster/job.sh recon Bs  1 72 16 900
+    swarm/M83/cluster/job.sh recon Bn  1 72 16 900
+    swarm/M83/cluster/job.sh recon utT 1 72 16 900
+    swarm/M83/cluster/job.sh recon vtT 1 72 16 900
+
+- What: Lemma G' over Q(t) for J_1 = I + (theta) of the charts B_s, B_n (theta = n) and u~, v~ (theta = T): the
+  block-order family at 75 primes (65521, 65519, 1000003 and 72 31-bit primes; 1 to 15 s each on the workstation),
+  Chinese remaindering and rational reconstruction, verification in Singular over Q(t). One job per unit, each with
+  its own scratch directory (each generates its 75 line systems, 6 s apiece).
+- Local: with 28 primes the reconstruction FAILED for Bs and for utT (coefficients above the 434-bit bound;
+  `runs/trecon_Bs_k1.txt`, `runs/trecon_utT_k1.txt`); rtT passed with 28 primes (387 bits; `runs/trecon_rtT_k1.txt`,
+  Singular took 3 min). The local runs with more primes were stopped at the wrap-up (the lane was told to hand back).
+- Resources: 16 cores, 64 GB, 12 h each.
+- Answers: "failures 0", "G1 lead(G) in lead(std(G)): 1", "G1 lead(std(G)) in lead(G): 1", "G2 generators of J_k
+  not reducing to 0 modulo G: 0 of 24" -> (T2) of the unit off the roots of the printed factors: with the (T1)
+  certificates already found (`runs/cert_corners_65521.txt`, `runs/cert_order1_65521.txt`) the units cut, cvt and
+  Bn are closed; Bs then needs only BSU. "RECONSTRUCTION FAILED" -> the coefficients exceed 1116 bits: unfinished
+  (the list CRT_MORE in `work/units.sh` would have to be extended). A G1 or G2 line other than the above -> J_1 of
+  the chart is not flat over Z_(p)[t] generically: report (the unit then needs a localised criterion).
 
 ## Earlier prepared requests (N1PLANE, JKPLANE): not registered, see `result_cp1.md` Sec. "Next steps"; their
 commands are in the history of this file (commit a0c9d21 and before).

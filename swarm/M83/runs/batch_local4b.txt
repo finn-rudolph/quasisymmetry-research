@@ -1,1 +1,3 @@
 -- Lemma G' for rtT, k = 1 10:14:12
+-- Lemma G' for utT, k = 1 10:19:20
+-- Lemma G' for vtT, k = 1 10:23:16

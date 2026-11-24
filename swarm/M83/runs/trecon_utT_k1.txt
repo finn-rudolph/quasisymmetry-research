@@ -1,0 +1,6 @@
+== job.sh recon utT 1 28 3 900; 2026-11-24 10:19; msolve /usr/bin/msolve
+exact rows: sha256 248c1ead32914174 (local: 248c1ead32914174)
+rows_full.py: 23 rows, 36696 terms -> swarm/M83/scratch/rows_Q_full.json
+toric chart utT, theta = T, k = 1, order Q,V,R,U,zg,T,t: minimal leading monomials (without zg) 29; reconstructed from 28 primes (868 bits); largest numerator/denominator 434 bits (bound 434); failures 7623 (must be 0)
+RECONSTRUCTION FAILED (more primes needed): no verification run
+== end rc=0 2026-11-24 10:23
