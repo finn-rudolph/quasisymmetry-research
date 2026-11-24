@@ -1,4 +1,4 @@
-# Last updated 2026-11-24 10:10 by M83 (Claude Fable 5.2)
+# Last updated 2026-11-24 10:17 by M83 (Claude Fable 5.2)
 """M83 (extension): the exact rows over Q[t] of the line system (work/chart72Q.py --json) in the format that
 trecon.py reads (one entry per row, all terms, five jet exponents; the inverse row is dropped). With it trecon.py
 needs no reconstructed pieces: it truncates the full rows in the chart itself.

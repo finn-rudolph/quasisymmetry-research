@@ -1,0 +1,4 @@
+-- corner certificates 10:11:00
+-- corner emptiness 10:12:20
+-- certificates of the order-1 charts (again, for the record) 10:12:22
+-- end 10:14:04

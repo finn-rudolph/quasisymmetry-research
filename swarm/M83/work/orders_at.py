@@ -1,4 +1,4 @@
-# Last updated 2026-11-24 08:50 by M83 (Claude Fable 5.2)
+# Last updated 2026-11-24 10:17 by M83 (Claude Fable 5.2)
 """M83 (extension): the global order of tau in the charts of a weight vector at given parameter values: the smallest
 k with tau^k in the chart ideal I(t0) of the full rows modulo p (Singular; 0 = none up to kmax). This is (T1) of
 Corollary T at t0, at every boundary point of the chart.

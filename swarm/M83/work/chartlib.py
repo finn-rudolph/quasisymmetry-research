@@ -1,4 +1,4 @@
-# Last updated 2026-11-24 10:15 by M83 (Claude Fable 5.2)
+# Last updated 2026-11-24 10:17 by M83 (Claude Fable 5.2)
 """M83: the weighted chart at infinity of a chart-N line system (JSON of swarm/M72/prior/chart72.py --json).
 chart(S, P, w, kv, t0=None): x_i = y_i tau^(-w_i), x_k = tau^(-1) (w_k = 1); every row f -> F = tau^D f (total
 transform, D = its w-degree). Returns (ring variable names, list of Singular polynomial strings, labels, D list).

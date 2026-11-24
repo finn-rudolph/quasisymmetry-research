@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Last updated 2026-11-24 08:20 by M83 (Claude Fable 5.2)
+# Last updated 2026-11-24 10:17 by M83 (Claude Fable 5.2)
 # M83 (extension): batch of (T2) runs (Lemma G' over Q(t), work/trecon.py) for the wt cover on the line g0 = 6.
 # Run from the repository root after batch_t1.sh (it waits for the PID given as $1, if any). Sequential.
 . swarm/M83/work/units.sh

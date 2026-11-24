@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Last updated 2026-11-24 10:05 by M83 (Claude Fable 5.2)
+# Last updated 2026-11-24 10:17 by M83 (Claude Fable 5.2)
 # M83 (extension): local cost probes (p = 65521, 2 threads, short limits) for the order-1 units, before cluster requests.
 # Run from the repository root; log on stdout.
 . swarm/M83/work/units.sh

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Last updated 2026-11-24 10:20 by M83 (Claude Fable 5.2)
+# Last updated 2026-11-24 10:17 by M83 (Claude Fable 5.2)
 # M83 cluster/local driver for the units of stratum (a) on the line g0 = 6 (theorem.md Sec. 8, 9). Run from the
 # repository root with python (python-flint, sympy), msolve and Singular on PATH and the repository root on PYTHONPATH
 # (swarm/ORCH/cluster/shell_job.sbatch M83 '<this command>' does that). Inputs are regenerated: the generators need
@@ -11,8 +11,9 @@
 #   job.sh fam    P UNIT K TH TMO           block-order family of J_K = I + theta^K modulo P (tfam.py)
 #   job.sh t1fam  P UNIT K TH TMO           (T1) by families: J_K and J_(K+1); prints both and whether the minimal
 #                                           leading monomials agree
-#   job.sh cert   P UNIT K TH TMO [EXTRA]   (T1) by a certificate D(t) theta^K in I + theta^(K+1) (t1cert.py);
-#                                           EXTRA "U" or "U;Y": localised at the points where these vanish
+#   job.sh cert   P UNIT K TH TMO [EXTRA [INV]]  (T1) by a certificate D(t) theta^K in I + theta^(K+1) (t1cert.py);
+#                                           EXTRA "U" or "U;Y": localised at the points where these vanish;
+#                                           INV "h": on the open set h != 0
 #   job.sh fams   UNIT K TH TMO I0 I1       the families J_K at the primes number I0..I1-1 of the list (0-based; the list:
 #                                           65521, 65519, 1000003, then the 72 31-bit primes); existing pickles are kept
 #   job.sh recon  UNIT K NCRT TH TMO        Lemma G' over Q(t) (trecon.py) with the first NCRT 31-bit primes and the
@@ -51,7 +52,7 @@ case $mode in
     else echo "T1FAM $2 k=$K p=$P: unfinished (a family gave no answer)"; exit 1; fi ;;
   cert)
     P=$1; spec "$2"; gen "$P"
-    M83_EXTRA=${6:-} M83_ORDER=$ORDER python swarm/M83/work/t1cert.py "$S/g6_N10_$P.json" "$P" "$2" "$SPEC" "$3" "$S" "$4" "$5" 400 ;;
+    M83_EXTRA=${6:-} M83_INV=${7:-} M83_ORDER=$ORDER python swarm/M83/work/t1cert.py "$S/g6_N10_$P.json" "$P" "$2" "$SPEC" "$3" "$S" "$4" "$5" 400 ;;
   fams)
     spec "$1"; K=$2; i=0
     for P in ${VAL//,/ } ${ALLCRT//,/ }; do

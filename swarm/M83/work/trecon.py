@@ -1,4 +1,4 @@
-# Last updated 2026-11-24 10:15 by M83 (Claude Fable 5.2)
+# Last updated 2026-11-24 10:17 by M83 (Claude Fable 5.2)
 """M83 (extension): Lemma G' (theorem.md Sec. 3) for J_k = I + theta^k of a toric chart on the line g0 = 6, over the
 local rings of Spec Z_(p)[t], for all non-special t0 at once.
 1. tfam.py at each prime (block-order msolve bases, guard inverse zg, variable order from M83_ORDER): the minimal

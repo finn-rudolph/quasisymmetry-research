@@ -1,0 +1,25 @@
+== corner.py, line mode, p = 65521: triple corners of Z2, Z3, ZN; Z3 with W = 0; Tue 24 Nov 10:12:20 EST 2026
+== job.sh corner 65521 Z2; 2026-11-24 10:12; msolve /usr/bin/msolve
+chart vars=T,U,Y,V,R: 23 of 23 rows are non-zero at the corner {T = U = Y = 0}; terms [4, 10, 10, 4, 5, 12, 10, 10, 5, 10, 12, 12, 8, 12, 12, 12, 10, 10, 5, 12, 12, 12, 12]
+line, t an unknown, guards inverted: not the unit ideal; reduced DRL basis (4 elements, variables V,R,zg,t); 0.0 s:
+     1*R^1
+     1*zg^1*t^1+53236*V^1+16381*zg^1
+     1*V^1*t^1+21841
+     1*V^2+4*V^1*zg^1+36397*zg^1
+== end rc=0 2026-11-24 10:12
+== job.sh corner 65521 Z3; 2026-11-24 10:12; msolve /usr/bin/msolve
+chart vars=T,U,Y,W,R: 23 of 23 rows are non-zero at the corner {T = U = Y = 0}; terms [4, 10, 10, 4, 5, 12, 10, 10, 5, 10, 12, 12, 8, 12, 12, 12, 10, 10, 5, 12, 12, 12, 12]
+line, t an unknown, guards inverted: not the unit ideal; reduced DRL basis (3 elements, variables W,R,zg,t); 0.0 s:
+     1*R^1
+     1*W^2+32762*t^1
+     1*zg^1*t^2+16381*zg^1*t^1+8190
+== end rc=0 2026-11-24 10:12
+== job.sh corner 65521 ZN; 2026-11-24 10:12; msolve /usr/bin/msolve
+chart vars=T,U,Y,W,V: 23 of 23 rows are non-zero at the corner {T = U = Y = 0}; terms [4, 10, 10, 4, 5, 12, 10, 10, 5, 10, 12, 12, 8, 12, 12, 12, 10, 10, 5, 12, 12, 12, 12]
+line, t an unknown, guards inverted: UNIT (no zero at the corner over any point of the line); 0.0 s
+== end rc=0 2026-11-24 10:12
+== job.sh corner 65521 Z3; 2026-11-24 10:12; msolve /usr/bin/msolve
+chart vars=T,U,Y,W,R: 23 of 23 rows are non-zero at the corner {T = U = Y = 0}; terms [4, 10, 10, 4, 5, 12, 10, 10, 5, 10, 12, 12, 8, 12, 12, 12, 10, 10, 5, 12, 12, 12, 12]
+   extra equation on the corner: W = 0
+line, t an unknown, guards inverted: UNIT (no zero at the corner over any point of the line); 0.0 s
+== end rc=0 2026-11-24 10:12

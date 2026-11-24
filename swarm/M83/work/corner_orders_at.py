@@ -1,4 +1,4 @@
-# Last updated 2026-11-24 08:58 by M83 (Claude Fable 5.2)
+# Last updated 2026-11-24 10:17 by M83 (Claude Fable 5.2)
 """M83 (extension): (T1) pointwise with theta = T in a two-variable toric chart: the smallest a such that T^a lies
 in the chart ideal I(t0) locally at EVERY point with T = 0, i.e. (I : T^a) + (T) = (1), and the same at every CORNER
 point, (I : T^b) + (T, U) = (1) (Singular, modulo p; 0 = none up to amax). Also the length of the corner scheme I + (T, U).

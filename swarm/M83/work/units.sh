@@ -1,4 +1,4 @@
-# Last updated 2026-11-24 09:50 by M83 (Claude Fable 5.2)
+# Last updated 2026-11-24 10:17 by M83 (Claude Fable 5.2)
 # M83 (extension): the toric chart specs used on the line g0 = 6 (source this file). Names as in NOTES.md / theorem.md Sec. 8.
 # w = (2,3,1,1,1) charts (one boundary variable tau; mu-covers for a2v, a3v)
 U_nr2w="vars=tau,y2,y3,ys,yn3;bd=tau;a2v=y2*tau^-2;a3v=y3*tau^-3;s1v=ys*tau^-1;nr2=tau^-1;nr3=yn3*tau^-1"

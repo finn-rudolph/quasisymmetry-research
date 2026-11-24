@@ -1,4 +1,4 @@
-# Last updated 2026-11-24 10:15 by M83 (Claude Fable 5.2)
+# Last updated 2026-11-24 10:17 by M83 (Claude Fable 5.2)
 """M83 (extension): (T1) of Corollary T for a toric chart over the whole line, with an explicit list, WITHOUT the
 block-order family of J_(k+1).
    J = I + theta^(k+1) (+ guard inverse zg) in F_p[chart variables, zg, t], t an ordinary variable.
@@ -14,6 +14,7 @@ LOCALISED FORM (M83_EXTRA="h1;h2;..." polynomials in the chart variables, msolve
 h_i * theta^k. Then D(t) theta^k in J gives (D(t) - sum h_i s_i) theta^k in I + theta^(k+1): for D(t0) != 0 the
 function theta^k lies in I(t0) + theta^(k+1), hence in I(t0), locally at every point of {theta = 0} where all h_i
 vanish (e.g. h = U: the corner points {T = U = 0} of a chart with theta = T; h = yn2: the points with yn2 = 0).
+OPEN SET (M83_INV="h"): a variable zi with zi h - 1 is added: the same statement on {h != 0}.
 usage: t1cert.py SYS.json P NAME SPEC k SCRATCH [threads] [timeout] [maxdeg]      (M83_ORDER as in tfam.py)"""
 import sys, json, os, hashlib, time
 sys.path.insert(0, 'swarm/M83/work')
@@ -43,6 +44,9 @@ order = aff + ['zg'] + bd + ['t']
 if os.environ.get('M83_ORDER'):
     order = os.environ['M83_ORDER'].split(',') + ['t']
     assert sorted(order) == sorted(aff + ['zg'] + bd + ['t']), order
+inv = os.environ.get('M83_INV', '')          # the open set {inv != 0}: a variable zi with zi * inv - 1
+if inv:
+    order.insert(order.index('zg'), 'zi')
 nv = len(order); pos = {v: i for i, v in enumerate(order)}
 polys = []
 for r in T:
@@ -69,11 +73,18 @@ for h in extra:
         for b in tv: ee[pos[b]] += k
         d[tuple(ee)] = int(c) % P
     polys.append(d)
-path = os.path.join(scr, 't1cert_%s_%d_%s_k%d.ms' % (tag, P, name, k))
+if inv:
+    hp = msolve.parse_polynomial(inv, order)
+    gi = {}
+    for e, c in hp.items():
+        ee = list(e); ee[pos['zi']] += 1; gi[tuple(ee)] = int(c) % P
+    gi[(0,) * nv] = P - 1; polys.append(gi)
+variant = hashlib.sha256((';'.join(extra) + '|' + inv).encode()).hexdigest()[:6] if (extra or inv) else 'glob'
+path = os.path.join(scr, 't1cert_%s_%d_%s_k%d_%s.ms' % (tag, P, name, k, variant))
 msolve.write_input(path, polys, P, order)
 run = msolve.run_msolve(path, timeout=timeout, mode='g2', threads=threads, elim=0)
 a = run.answer
-head = 'p = %d, line %s, chart %s, theta = %s, k = %d%s, order %s' % (P, tag, name, '*'.join(tv), k, (', localised at {%s = 0}' % ' = '.join(extra)) if extra else '', ','.join(order))
+head = 'p = %d, line %s, chart %s, theta = %s, k = %d%s, order %s' % (P, tag, name, '*'.join(tv), k, ((', localised at {%s = 0}' % ' = '.join(extra)) if extra else '') + ((', on the open set {%s != 0}' % inv) if inv else ''), ','.join(order))
 if not a.ok:
     print('%s: msolve (degrevlex, t a variable) NO ANSWER (%s) after %.0f s: unfinished' % (head, a.reason, run.seconds)); sys.exit(0)
 print('%s: degrevlex basis of J_%d with t a variable: %d elements, %.1f s, max rss %s kB' % (head, k + 1, len(a.basis), run.seconds, run.max_rss_kb), flush=True)
@@ -138,4 +149,4 @@ print('%s: D(t) of degree %d with D(t) theta^%d in J_%d; certificate reduce(D th
       (head, len(D) - 1, k, k + 1, cert[0].split()[1] if cert else '? ' + out[-200:], time.time() - t0, '; '.join(fac) if fac else '(constant: no exceptional value)', Ds, hashlib.sha256(Ds.encode()).hexdigest()[:16]), flush=True)
 for f_, mlt in Dp.factor()[1]:
     if f_.degree() > 1: print('   factor of D (coefficients, constant term first): %s' % [int(x) for x in f_.coeffs()])
-json.dump({'P': P, 'name': name, 'k': k, 'order': order, 'D': D}, open(os.path.join(scr, 't1cert_%s_%d_%s_k%d.json' % (tag, P, name, k)), 'w'))
+json.dump({'P': P, 'name': name, 'k': k, 'order': order, 'extra': extra, 'inv': inv, 'D': D}, open(os.path.join(scr, 't1cert_%s_%d_%s_k%d_%s.json' % (tag, P, name, k, variant)), 'w'))

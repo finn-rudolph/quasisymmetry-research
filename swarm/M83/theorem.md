@@ -1,4 +1,4 @@
-Last updated 2026-11-24 08:03 by M83 (Claude Fable 5.2)
+Last updated 2026-11-24 10:17 by M83 (Claude Fable 5.2)
 
 # M83: lemmas for turning the mod-p UNIT of the (ii-a) first target into a proof, and the proof skeleton
 
@@ -468,10 +468,73 @@ zero sets are curves and the corner zero sets are finite (`runs/probe5_w24112.tx
 | Bs | blow-up of the remaining point [0:0:1:0:0] (the s1v vertex), weights (1; 2, 4, 2, 1): chart tau = B_s | n; 1 |
 | utT, vtT, rtT, qtT | the other four charts of that blow-up (cone spanned by wt and (0,0,1,-1,1)): only their corners are new; finitely many corner zeros (4, 8, 4, 3 points) | T; 4, 1, 4, 5 or 6 |
 The nine cones cover every nu with max(nu) > 0 (checked on all integer vectors of a box by `work/cover.py`; the
-proof is Lemma V for wt, the overlap remark, and Lemma V' at the vertex). Status of the nine units: see
-`result.md` (the families and reconstructions are batch runs: `work/batch_t1.sh`, `runs/batch_t1_65521.txt`).
+proof is Lemma V for wt, the overlap remark, and Lemma V' at the vertex). The orders 4, 4, 5 and 5-6 of this
+table sit on one point and one curve; Sec. 9 has the cover that is being finished (orders 1 where possible).
 
 **8.4 Special values.** Each closed unit excludes the roots of its leading coefficients; a value is special for
 stratum (a) only if it is excluded by every unit that contains the boundary point in question (overlap). The union
 of the lists is finite and explicit; t = 2/3 (g0 = 9h0) is in most of them (there C_a leaves the chart nr2 and the
 corners of u and r acquire zeros).
+
+## 9. The cover of stratum (a) on the line g0 = 6 that is being finished (CLAIM; p = 65521)
+
+This section replaces the plan of 8.3. It uses M72's weights wt = (2, 4, 1, 1, 2), the rays e = (0, 0, 1, -1, 1) and
+e'' = (0, 0, 1, -2, 2), and nothing from the w-cover of 8.1-8.2 (those units stay valid but are not needed).
+Chart formulas: `work/units.sh`; all runs go through `cluster/job.sh` (locally: `work/jobrun.py`).
+
+**9.1 Where the order is high** (full rows modulo p at 5 to 19 values of t0, Singular; `runs/orders5_wt.txt`,
+`runs/orders_at_wt.txt`, `runs/corner_orders_at.txt`, `runs/orders_new_units.txt`, `runs/orders_at_e2.txt`).
+In the wt-closure the order of tau is 1 at every boundary zero except
+- one point Pb of the charts nr2, a2v, s1v: (a2v/nr2^2, s1v/nr2) = (-16/3, -16/3), a3v/nr2^4 = nr3/nr2^2 = 0 (the
+  component C_b of Sec. 7 collapsed to a point): order 4;
+- the curve Lambda' = {a2v = a3v = nr2 = 0} (coordinates [s1v : nr3]): order 5 on the axis of the chart nr3,
+  9 at the vertex [0:0:1:0:0].
+After the blow-up of the vertex (8.3) the corner points of u~, v~, r~ have T-order 1 (the order 4 reported in 8.3
+is Pb, which lies in their open parts); the origin of q~, the end of Lambda', has order 6.
+Transversally to the axis {tau = y2 = y3 = yn2 = 0} of the chart nr3 the rows are quasi-homogeneous for the weights
+(1; 2, 4, 3) (minimal transversal monomials of the rows: yn2, y3, y2^2, tau y2, tau^3 for four rows, and the weight-4,
+5, 6 analogues for the others). This is the direction e'': a2v, a3v finite, s1v ~ 1/tau, nr2 ~ tau^2, nr3 ~ 1/tau^2,
+i.e. S = s1v nr2 -> 0, nr2 -> 0, N = nr3 nr2 finite: raw-finite. In the charts adapted to e'' the order is 1.
+
+**Lemma C (certificate form of (T1), with localisation).** Let Sbar = F_p[t, zg][chart variables], Ibar the chart
+ideal modulo p (the rows and zg g(t) - 1, g the guard polynomial), theta the boundary function, k >= 1,
+h_1, ..., h_r in Sbar. If D(t) theta^k lies in Ibar + theta^(k+1) Sbar + (h_1, ..., h_r) theta^k Sbar for a polynomial
+D(t), then for every t0 in the algebraic closure of F_p with D(t0) g(t0) != 0, theta^k lies in Ibar(t0) locally at
+every point q of the fibre over t0 with theta(q) = h_1(q) = ... = h_r(q) = 0.
+*Proof.* Specialise D theta^k = i + theta^(k+1) s + sum h_j theta^k s_j at t0: (D(t0) - theta s - sum h_j s_j) theta^k lies
+in Ibar(t0), and the first factor is a unit at q. ∎
+This is (T1) of Corollary T at q. `work/t1cert.py` finds D: one reduced Groebner basis G of
+J = Ibar + theta^(k+1) + (h_j theta^k) for degrevlex with t an ordinary variable (msolve), then the first F_p-linear
+relation among the normal forms of t^i theta^k modulo G (Singular) gives D, and reduce(D theta^k, G) = 0 is checked.
+(Only "(G) inside J" is taken from msolve; a reduction to zero is a representation in (G).) D is the generator of
+(J : theta^k) ∩ F_p[t]; it is usually much smaller than the list of roots of leading coefficients of the two
+block-order families of Remark 6, and for several units it is 1.
+
+**9.2 The cover.** Let x be a zero of the rows over P = (t, 6), not integral, t integral with reduction t0.
+1. (Lemma V for wt.) x is an integral point of the wt-chart c for every c that maximises nu_c / wt_c, and reduces to
+   a boundary zero of that chart.
+2. If c = a3v is possible: unit **a3vwt** (every boundary point; k = 1). If c = nr2 is possible: unit **nr2wt** (every
+   boundary point; k = 4). If c = a2v is possible and neither of the two: the boundary point of the chart a2v has
+   y3 = yn2 = 0: unit **a2vwt** (k = 4, used at the boundary points with yn2 = 0, where the order is 1).
+3. Otherwise only s1v and nr3 maximise. If nr3 does: the boundary point lies on the axis of the chart nr3: unit
+   **nr3wt** (k = 5, used on the axis).
+4. Otherwise x reduces to the origin of the wt-chart s1v. Lemma V' for (tau; y2, y3, yn2, yn3) with the weights
+   (1; 2, 4, 2, 1): if tau attains the minimum, x is an integral point of B_s reducing to n = 0: unit **Bs** (k = 1,
+   every boundary point). If not, x reduces to a corner point T = U = 0 of u~, v~, r~ or q~; a corner point of q~
+   with Up, Vp or R != 0 is a corner point of u~, v~ or r~: units **cut, cvt, crt** (theta = T, k = 1, at the corner
+   points).
+5. Otherwise x reduces to the origin of q~ (T = Y = 0, Up = Vp = R = 0). Lemma V' for (T; Up, Vp, R) with the weights
+   (1; 2, 4, 3): if T attains the minimum, then a2v, a3v, N = nr3 nr2, nr2/N = T^2 Y and s1v/nr3 = T are integral: x is
+   an integral point of B_n reducing to n = 0: unit **Bn** (k = 1, every boundary point). If not, x is an integral
+   point of Z2, Z3 or ZN (Up, Vp, R leading) and reduces to its triple corner T = U = Y = 0.
+   The triple corner of ZN carries no zero of the rows modulo p; the triple corner zeros of Z3 have W != 0, so that
+   x is then an integral point of Z2 as well: unit **Z2** (theta = T, k = 1, at its triple corner).
+So ten units and two emptiness statements close stratum (a) on the line off the union of their exceptional values:
+a3vwt, nr2wt, a2vwt, nr3wt, Bs, cut, cvt, crt, Bn, Z2. (`work/cover.py` confirms on the box [-4, 4]^5 that the
+cones of {nr2wt, a2vwt, a3vwt, nr3wt, Bs, Bn, cut, cvt, crt, Z2, Z3, ZN} contain every nu with max > 0.)
+Alternative to step 5: the corner of q~ with theta = T, k = 6 (unit cqt of 8.3); it is the heaviest computation and
+is only a fallback (cluster request QTT).
+
+**9.3 The units: status.** See the table in `result.md` Sec. 2 (it is filled from the logs in `runs/` and from the
+cluster logs in `rounds/R10/cluster_out/M83_*/`); for each unit: (T1) by Lemma C or by the families of Remark 6,
+(T2) by Lemma G' at the same k, and the exceptional values of both.

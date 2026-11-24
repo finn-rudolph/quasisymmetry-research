@@ -1,9 +1,10 @@
-# Last updated 2026-11-23 22:20 by M83 (Claude Fable 5.2)
+# Last updated 2026-11-24 10:17 by M83 (Claude Fable 5.2)
 """M83 (extension): the corner of a toric chart with two (or more) boundary variables: the zero set of the chart
 ideal on {all boundary variables = 0}, i.e. the common zeros of the initial forms of the rows for the whole cone.
 Empty => no zero of the rows has its valuation vector in the interior of the cone (it would reduce to the corner).
 At one parameter value t0 (Singular: dimension, minimal primes), or with t an unknown and the guard inverted
 (msolve -g 2: unit ideal over the whole line, or the elimination ideal in t).
+M83_CORNER_EXTRA="h1;h2" (line mode): further equations h_i = 0 in the affine chart variables.
 usage: corner.py SYS.json P SPEC t0|line SCRATCH"""
 import sys, json, os
 sys.path.insert(0, 'swarm/M83/work')
@@ -46,6 +47,9 @@ else:
     order = aff + ['zg', 't']; nv = len(order)
     polys = [{k[1:] + (0, k[0]): c for k, c in d.items()} for d in C]
     gd = {(0,) * len(aff) + (1, kk): c for kk, c in G.items() if c}; gd[(0,) * nv] = P - 1; polys.append(gd)
+    for h in [h for h in os.environ.get('M83_CORNER_EXTRA', '').split(';') if h]:      # further equations on the corner, e.g. W: the corner points with W = 0
+        polys.append({e: int(c) % P for e, c in msolve.parse_polynomial(h, order).items()})
+        print('   extra equation on the corner: %s = 0' % h)
     path = os.path.join(scr, 'corner_%d.ms' % os.getpid())
     info = msolve.write_input(path, polys, P, order)
     run = msolve.run_msolve(path, timeout=600, mode='g2', threads=2)

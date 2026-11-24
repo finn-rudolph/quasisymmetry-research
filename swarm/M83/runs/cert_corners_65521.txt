@@ -1,0 +1,24 @@
+== job.sh cert 65521 utT 1 2 600 U; 2026-11-24 10:11; msolve /usr/bin/msolve
+p = 65521, line g6, chart utT, theta = T, k = 1, localised at {U = 0}, order Q,V,R,U,zg,T,t: degrevlex basis of J_2 with t a variable: 191 elements, 36.1 s, max rss 369060 kB
+p = 65521, line g6, chart utT, theta = T, k = 1, localised at {U = 0}, order Q,V,R,U,zg,T,t: D(t) of degree 9 with D(t) theta^1 in J_2; certificate reduce(D theta^k, G) == 0: 1; 0 s Singular
+   factors of D mod p: root -98/129; root 6; root 3; root 27/5 (multiplicity 2); irreducible of degree 2; irreducible of degree 2
+   D = 10768*t^0+20825*t^1+8940*t^2+33829*t^3+46660*t^4+57436*t^5+3199*t^6+30342*t^7+57046*t^8+1*t^9  [sha256 652fe284116c68bb]
+   factor of D (coefficients, constant term first): [32790, 32747, 1]
+   factor of D (coefficients, constant term first): [64151, 56723, 1]
+== end rc=0 2026-11-24 10:11
+== job.sh cert 65521 rtT 1 2 600 Z; 2026-11-24 10:11; msolve /usr/bin/msolve
+p = 65521, line g6, chart rtT, theta = T, k = 1, localised at {Z = 0}, order Q,Up,Vp,Z,zg,T,t: degrevlex basis of J_2 with t a variable: 110 elements, 2.3 s, max rss 60420 kB
+p = 65521, line g6, chart rtT, theta = T, k = 1, localised at {Z = 0}, order Q,Up,Vp,Z,zg,T,t: D(t) of degree 8 with D(t) theta^1 in J_2; certificate reduce(D theta^k, G) == 0: 1; 0 s Singular
+   factors of D mod p: root -98/129; root 6; root 27/5 (multiplicity 2); irreducible of degree 2; irreducible of degree 2
+   D = 18251*t^0+64663*t^1+62255*t^2+53156*t^3+45846*t^4+17977*t^5+4926*t^6+57049*t^7+1*t^8  [sha256 5cd33c63f4ca0ab5]
+   factor of D (coefficients, constant term first): [32790, 32747, 1]
+   factor of D (coefficients, constant term first): [64151, 56723, 1]
+== end rc=0 2026-11-24 10:11
+== job.sh cert 65521 vtT 1 2 600 W; 2026-11-24 10:11; msolve /usr/bin/msolve
+p = 65521, line g6, chart vtT, theta = T, k = 1, localised at {W = 0}, order Q,Up,R,W,zg,T,t: degrevlex basis of J_2 with t a variable: 252 elements, 39.5 s, max rss 384744 kB
+p = 65521, line g6, chart vtT, theta = T, k = 1, localised at {W = 0}, order Q,Up,R,W,zg,T,t: D(t) of degree 9 with D(t) theta^1 in J_2; certificate reduce(D theta^k, G) == 0: 1; 0 s Singular
+   factors of D mod p: root -98/129; root 6; root 3; root 27/5 (multiplicity 2); irreducible of degree 2; irreducible of degree 2
+   D = 10768*t^0+20825*t^1+8940*t^2+33829*t^3+46660*t^4+57436*t^5+3199*t^6+30342*t^7+57046*t^8+1*t^9  [sha256 652fe284116c68bb]
+   factor of D (coefficients, constant term first): [32790, 32747, 1]
+   factor of D (coefficients, constant term first): [64151, 56723, 1]
+== end rc=0 2026-11-24 10:12

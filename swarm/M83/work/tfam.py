@@ -1,4 +1,4 @@
-# Last updated 2026-11-24 10:15 by M83 (Claude Fable 5.2)
+# Last updated 2026-11-24 10:17 by M83 (Claude Fable 5.2)
 """M83 (extension): J_k = I + theta^k of a toric chart (chartlib.toric_setup) as a family over the line: t an unknown,
 guard polynomial inverted (zg), block order (chart variables, boundary variables last) >> t, msolve -g 2 -e, mod p.
 theta = the product of the boundary variables, or of the variables named by th=... in the chart spec (e.g. th=T).

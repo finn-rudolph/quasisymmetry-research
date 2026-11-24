@@ -1,4 +1,4 @@
-# Last updated 2026-11-24 09:50 by M83 (Claude Fable 5.2)
+# Last updated 2026-11-24 10:17 by M83 (Claude Fable 5.2)
 """M83 (extension): bookkeeping of the cover of stratum (a) by charts. A zero has the valuation vector
 nu = (alpha2, alpha3, sigma, n, m) = minus the valuations of (a2v, a3v, s1v, nr2, nr3); stratum (a) is max(nu) > 0.
 A unit closes the zeros of a rational polyhedral cone (given by inequalities). This script enumerates all integer

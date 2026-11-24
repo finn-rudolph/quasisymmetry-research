@@ -1,0 +1,18 @@
+== job.sh cert 65521 Bn 1 2 600; 2026-11-24 10:12; msolve /usr/bin/msolve
+p = 65521, line g6, chart Bn, theta = n, k = 1, order a2,a3,sig,mp,zg,n,t: degrevlex basis of J_2 with t a variable: 424 elements, 63.2 s, max rss 687420 kB
+p = 65521, line g6, chart Bn, theta = n, k = 1, order a2,a3,sig,mp,zg,n,t: D(t) of degree 0 with D(t) theta^1 in J_2; certificate reduce(D theta^k, G) == 0: 1; 1 s Singular
+   factors of D mod p: (constant: no exceptional value)
+   D = 1*t^0  [sha256 091aac733cb8f7ab]
+== end rc=0 2026-11-24 10:13
+== job.sh cert 65521 a2vwt 1 2 600 yn2; 2026-11-24 10:13; msolve /usr/bin/msolve
+p = 65521, line g6, chart a2vwt, theta = tau, k = 1, localised at {yn2 = 0}, order y3,ys,yn2,yn3,zg,tau,t: degrevlex basis of J_2 with t a variable: 164 elements, 9.3 s, max rss 140676 kB
+p = 65521, line g6, chart a2vwt, theta = tau, k = 1, localised at {yn2 = 0}, order y3,ys,yn2,yn3,zg,tau,t: D(t) of degree 0 with D(t) theta^1 in J_2; certificate reduce(D theta^k, G) == 0: 1; 0 s Singular
+   factors of D mod p: (constant: no exceptional value)
+   D = 1*t^0  [sha256 091aac733cb8f7ab]
+== end rc=0 2026-11-24 10:13
+== job.sh cert 65521 a3vwt 1 2 600; 2026-11-24 10:13; msolve /usr/bin/msolve
+p = 65521, line g6, chart a3vwt, theta = tau, k = 1, order y2,ys,yn2,yn3,zg,tau,t: degrevlex basis of J_2 with t a variable: 157 elements, 27.3 s, max rss 225616 kB
+p = 65521, line g6, chart a3vwt, theta = tau, k = 1, order y2,ys,yn2,yn3,zg,tau,t: D(t) of degree 0 with D(t) theta^1 in J_2; certificate reduce(D theta^k, G) == 0: 1; 0 s Singular
+   factors of D mod p: (constant: no exceptional value)
+   D = 1*t^0  [sha256 091aac733cb8f7ab]
+== end rc=0 2026-11-24 10:14
