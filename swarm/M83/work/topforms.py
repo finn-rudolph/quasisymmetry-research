@@ -1,4 +1,4 @@
-# Last updated 2026-11-23 18:45 by M83 (Claude Fable 5.2)
+# Last updated 2026-11-23 18:29 by M83 (Claude Fable 5.2)
 """M83: w-top forms of the chart-N rows on a line, with t symbolic.
 For weights w on (a2v, a3v, s1v, nr2, nr3, zt): each row f = sum_k f_k (weighted pieces, D = max weight); prints for
 every row the weighted degree D, the number of terms of the top form, of the next pieces, and the t-content.

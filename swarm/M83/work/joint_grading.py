@@ -1,4 +1,4 @@
-# Last updated 2026-11-23 20:55 by M83 (Claude Fable 5.2)
+# Last updated 2026-11-23 20:11 by M83 (Claude Fable 5.2)
 """M83: are the K top w-pieces of the stage-10 rows of chart N (plane .ms file, mod p) jointly homogeneous for a
 grading with deg h0 = deg g0 = 1, unknown degrees of the five jets and of the piece index (x0)? Exact linear algebra
 (sympy) on exponent differences: the kernel of the matrix whose rows are differences of the vectors

@@ -1,4 +1,4 @@
-# Last updated 2026-11-23 19:10 by M83 (Claude Fable 5.2)
+# Last updated 2026-11-23 19:07 by M83 (Claude Fable 5.2)
 """M83: the order-k boundary ideal J_k = (rows truncated at tau^k, tau^k) of a chart-N line system in the chart of
 weights w, over the function field F_p(t) of the line (Singular, ring (p,t)): reduced Groebner basis (dp, tau last),
 leading monomials (sha256 comparable with j3_lm.py), and the special values of t: the roots of the denominators and

@@ -1,4 +1,4 @@
-# Last updated 2026-11-23 19:02 by M83 (Claude Fable 5.2)
+# Last updated 2026-11-23 18:58 by M83 (Claude Fable 5.2)
 """M83: the weighted-homogeneous order-k boundary ideal J_k^h(t0) = (sum_{i<k} x0^i l_{j,i}(x), x0^k) of the rows of a
 chart-N line system (l_{j,i} = the piece of w-degree D_j - i of row j; the inverse row is left out): Singular std in
 the ring with weights (1, w), leading monomials, Hilbert series; optional saturation by a variable (the chart).

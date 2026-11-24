@@ -1,4 +1,4 @@
-# Last updated 2026-11-23 18:55 by M83 (Claude Fable 5.2)
+# Last updated 2026-11-23 18:43 by M83 (Claude Fable 5.2)
 """M83: linear and quadratic initial parts of the rows along C_b (from the pickle of cb_order.py).
 Prints the linear parts (coefficients of u, v, tau as polynomials in t, a3, n3) of the rows of order 1 and their rank.
 usage: cb_lin.py PKL [t a3 n3]"""

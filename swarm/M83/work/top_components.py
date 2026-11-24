@@ -1,4 +1,4 @@
-# Last updated 2026-11-23 20:45 by M83 (Claude Fable 5.2)
+# Last updated 2026-11-23 20:06 by M83 (Claude Fable 5.2)
 """M83: the boundary components of direction w over Q(t): the zero set of the top forms (J_1 without tau) of the
 stage-10 rows (reconstructed over Q[t], recon_rows.py) in the chart nr2, Singular over Q(t): reduced Groebner basis
 and minimal associated primes. Shows where the components meet the coordinate strata (special values of t).

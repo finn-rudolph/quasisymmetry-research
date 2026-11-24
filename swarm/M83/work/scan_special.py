@@ -1,4 +1,4 @@
-# Last updated 2026-11-23 19:05 by M83 (Claude Fable 5.2)
+# Last updated 2026-11-23 19:01 by M83 (Claude Fable 5.2)
 """M83: scan a whole line mod a small prime for the parameter values where the weighted-homogeneous order-k boundary
 ideal J_k^h(t) of the stage-10 rows (weights w, x0 weight 1) does NOT have the generic leading-monomial ideal
 (the special points of Lemma F'). One Singular process; prints the classes.

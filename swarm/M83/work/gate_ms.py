@@ -1,4 +1,4 @@
-# Last updated 2026-11-23 18:52 by M83 (Claude Fable 5.2)
+# Last updated 2026-11-23 18:46 by M83 (Claude Fable 5.2)
 """M83 gate, second engine: the leading-monomial ideal (DRL, tau last) of the stage-K chart ideal I(t0) from msolve
 (-g 2, qslib.msolve) against Singular's std; and whether tau^k is in I (reduced basis element tau^k).
 usage: gate_ms.py SYS.json P t0 w kv SCRATCH"""

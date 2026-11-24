@@ -1,4 +1,4 @@
-# Last updated 2026-11-23 20:15 by M83 (Claude Fable 5.2)
+# Last updated 2026-11-23 19:39 by M83 (Claude Fable 5.2)
 """M83: the weighted-homogeneous order-k boundary ideal J_k^h of a chart-N line system as a family over the line
 (t an unknown of weight 0, block order (jets, x0) >> t by msolve -e 6, DRL inside the block), mod p. Timing and
 size only: the input of a modular (Arnold-type) reconstruction of the Groebner basis over Q(t), which for a

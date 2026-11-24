@@ -1,4 +1,4 @@
-# Last updated 2026-11-23 19:50 by M83 (Claude Fable 5.2)
+# Last updated 2026-11-23 19:26 by M83 (Claude Fable 5.2)
 """M83 check (ii) of theorem.md Sec. 3: at rational parameter values t0 on the line, the reduced Groebner basis over Q
 (Singular, dp, tau last) of the order-K boundary ideal J_K(t0) in the chart c (rows reconstructed over Q[t] by
 recon_rows.py): (G1) are all its coefficients p-integral, (G2) are its leading monomials those of J_K(t0) modulo p

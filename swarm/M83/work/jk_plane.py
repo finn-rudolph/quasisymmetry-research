@@ -1,4 +1,4 @@
-# Last updated 2026-11-23 20:05 by M83 (Claude Fable 5.2)
+# Last updated 2026-11-23 19:39 by M83 (Claude Fable 5.2)
 """M83: the order-k boundary ideal J_k of the stage-10 rows of chart N (ratio form) as a family over the PLANE, in the
 chart nr2 = 1/tau of weights w: h0, g0 are unknowns, block order (chart variables) >> (h0, g0) by msolve -e, mod p.
 Rows: the plane .ms file written by swarm/M72/prior/chart72.py --chart N --ratio 1 --stage 10 --p P --out plane_N10

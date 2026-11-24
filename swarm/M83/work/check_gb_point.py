@@ -1,4 +1,4 @@
-# Last updated 2026-11-23 20:35 by M83 (Claude Fable 5.2)
+# Last updated 2026-11-23 20:01 by M83 (Claude Fable 5.2)
 """M83 cross-check of recon_gb.py's basis G (reconstructed from msolve bases modulo 28 primes) against Singular's own
 Groebner basis over Q at rational points t0: G(t0), made monic, must generate the same ideal as J_3(t0) (rows from
 recon_rows.py): mutual reduction to 0, and the same leading monomials.

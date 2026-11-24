@@ -1,4 +1,4 @@
-# Last updated 2026-11-23 18:58 by M83 (Claude Fable 5.2)
+# Last updated 2026-11-23 18:49 by M83 (Claude Fable 5.2)
 """M83: the order-k boundary ideal J_k(t0) = (rows truncated at tau^k, tau^k) of a chart-N line system in the chart
 of weights w: its leading-monomial ideal (Singular std, dp, tau last), dimension, multiplicity, Hilbert series; a
 sha256 of the sorted leading monomials for comparison across primes and parameter values.

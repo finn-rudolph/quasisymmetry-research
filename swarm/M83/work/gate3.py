@@ -1,4 +1,4 @@
-# Last updated 2026-11-23 19:14 by M83 (Claude Fable 5.2)
+# Last updated 2026-11-23 18:34 by M83 (Claude Fable 5.2)
 """M83 gate, step 3: the stage-9 chart ideal I9(t0) (weights w, chart kv): finite part (saturation by tau), boundary
 part I9 + tau^k, and the points of the boundary where its structure differs from the generic one (limit points of
 escaping sheets): the embedded components of I9 + tau^k.

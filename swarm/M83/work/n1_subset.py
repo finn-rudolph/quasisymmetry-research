@@ -1,4 +1,4 @@
-# Last updated 2026-11-23 19:58 by M83 (Claude Fable 5.2)
+# Last updated 2026-11-23 19:28 by M83 (Claude Fable 5.2)
 """M83 check (n1): which small subsets of the stage-10 rows restricted to nr2 = 0 already give the unit ideal on the
 line (t an unknown, guards inverted)? A unit ideal of a subset is a unit ideal of the whole (sound); the smallest
 subset is the cheapest plane run. msolve -g 2 through qslib.msolve.

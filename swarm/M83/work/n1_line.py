@@ -1,4 +1,4 @@
-# Last updated 2026-11-23 19:25 by M83 (Claude Fable 5.2)
+# Last updated 2026-11-23 20:11 by M83 (Claude Fable 5.2)
 """M83 check (n1) on a line: the rows of a chart-N line system restricted to nr2 = 0 (ratio coordinates), with t as
 an unknown and the guard polynomial inverted (taken from the inverse row): is the ideal the unit ideal?
 msolve -g 2 through qslib.msolve; a second run with Singular std.  Also at single values of t.

@@ -1,4 +1,4 @@
-# Last updated 2026-11-23 19:00 by M83 (Claude Fable 5.2)
+# Last updated 2026-11-23 18:30 by M83 (Claude Fable 5.2)
 """M83 gate, step 1: the boundary structure of the stage-9 / stage-10 rows in the chart of weights w at t = t0.
 Prints: the top forms' zero set in the (y) torus, the primary structure of I + tau^k, Hilbert data.
 usage: gate1.py SYS.json P t0 w kv"""

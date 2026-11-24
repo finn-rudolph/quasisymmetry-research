@@ -1,4 +1,4 @@
-# Last updated 2026-11-23 19:00 by M83 (Claude Fable 5.2)
+# Last updated 2026-11-23 18:52 by M83 (Claude Fable 5.2)
 """M83 gate: the stage-K chart ideal over the function field F_p(t) of the line (weights w, chart kv): reduced
 Groebner basis size, leading monomials (compare with fixed t), dimension, multiplicity, tau^k membership, and the
 primary decomposition (the boundary components as functions of t).

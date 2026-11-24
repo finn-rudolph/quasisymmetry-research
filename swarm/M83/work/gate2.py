@@ -1,4 +1,4 @@
-# Last updated 2026-11-23 19:08 by M83 (Claude Fable 5.2)
+# Last updated 2026-11-23 18:34 by M83 (Claude Fable 5.2)
 """M83 gate, step 2: the reduced Groebner basis (lex-like, tau last) and the primary decomposition of the stage-K
 chart ideal I(t0) (weights w, chart kv) -- the non-reduced boundary structure.
 usage: gate2.py SYS.json P t0 w kv [nopd]"""

@@ -1,4 +1,4 @@
-# Last updated 2026-11-23 18:55 by M83 (Claude Fable 5.2)
+# Last updated 2026-11-23 18:47 by M83 (Claude Fable 5.2)
 """M83: all gradings (weights on h0, g0 and the jet unknowns) for which every polynomial of M52's symbolic core is
 homogeneous: the kernel of the matrix of exponent differences (sympy, exact).
 usage: grading.py [stage]"""

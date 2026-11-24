@@ -1,4 +1,4 @@
-# Last updated 2026-11-23 20:20 by M83 (Claude Fable 5.2)
+# Last updated 2026-11-23 19:44 by M83 (Claude Fable 5.2)
 """M83: Lemma G' (theorem.md Sec. 3) for the order-K boundary ideal J_K of the stage-10 rows on a line, chart nr2 of
 weights w, over Lambda = the local ring of Spec Z_(p)[t] at (p, t - t0), for all non-special t0 at once.
 1. msolve block-order Groebner bases (jets-chart variables >> t) of J_K modulo several 31-bit primes; for every

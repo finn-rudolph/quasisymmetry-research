@@ -1,4 +1,4 @@
-# Last updated 2026-11-23 19:30 by M83 (Claude Fable 5.2)
+# Last updated 2026-11-23 19:39 by M83 (Claude Fable 5.2)
 """M83 check (n1) on the PLANE: the 23 stage-10 rows of chart N (ratio form; plane .ms file of
 swarm/M72/prior/chart72.py --chart N --ratio 1 --stage 10 --p P --out plane_N10) restricted to nr2 = 0, with h0, g0
 unknowns and the guard product h0 g0 (8h0 + g0) inverted: is the ideal the unit ideal modulo p?  msolve -g 2

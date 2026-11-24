@@ -1,4 +1,4 @@
-# Last updated 2026-11-23 20:40 by M83 (Claude Fable 5.2)
+# Last updated 2026-11-23 20:02 by M83 (Claude Fable 5.2)
 """M83 spot check of (H0) / of recon_rows.py: the core polynomials of M52's core over Q that contain none of the
 eliminated unknowns a4v, a5v, a6v are rows of chart N up to the ratio substitution (s1v -> nr2 s1v, nr3 -> nr2 nr3),
 the removal of a power of nr2 and a scalar. Exact (Fractions): on g0 = 6 their K top w-pieces must be proportional

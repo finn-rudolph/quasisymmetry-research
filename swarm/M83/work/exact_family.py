@@ -1,4 +1,4 @@
-# Last updated 2026-11-23 19:45 by M83 (Claude Fable 5.2)
+# Last updated 2026-11-23 19:17 by M83 (Claude Fable 5.2)
 """M83 check (i) of theorem.md Sec. 3 on a line, in characteristic 0: the order-K boundary ideal J_K of the stage-10
 rows (reconstructed over Q[t] by recon_rows.py) in the chart c of weights w (x_c = 1/tau), as a family over the line:
 Singular std over Q with the block order (chart variables dp) > (t). Prints the minimal leading monomials in the

@@ -1,4 +1,4 @@
-# Last updated 2026-11-23 19:35 by M83 (Claude Fable 5.2)
+# Last updated 2026-11-23 20:12 by M83 (Claude Fable 5.2)
 """M83: the order-k boundary ideal J_k of a chart-N line system as a FAMILY over the line: t is an unknown, block
 order (chart variables >> t) by msolve -e (qslib.msolve), characteristic p. For every basis element the leading
 coefficient in F_p[t] (w.r.t. the chart variables, dp) is collected: at every t0 that is not a root of one of them

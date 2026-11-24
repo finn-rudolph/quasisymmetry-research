@@ -1,4 +1,4 @@
-# Last updated 2026-11-23 18:50 by M83 (Claude Fable 5.2)
+# Last updated 2026-11-23 18:42 by M83 (Claude Fable 5.2)
 """M83: the rows of a chart-N line system along the boundary component C_b of direction w = (2, 3, 1, 1, 1):
 chart s1v = 1/tau, y_a2v = u + A0, y_nr2 = v + B0 (default A0 = B0 = -3/16), t symbolic. Prints for every row the
 order of vanishing in (u, v, tau) along C_b (the (y_a3v, y_nr3)-plane) and builds the matrix of the order-2 initial

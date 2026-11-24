@@ -1,4 +1,4 @@
-# Last updated 2026-11-23 19:40 by M83 (Claude Fable 5.2)
+# Last updated 2026-11-23 19:17 by M83 (Claude Fable 5.2)
 """M83: the K top w-pieces of the chart-N stage-10 rows on a line as polynomials over Q, t symbolic, by Chinese
 remaindering and rational reconstruction from the line systems written by chart72.py at several 31-bit primes, and
 validated at other primes (the generator normalises every row to be monic in degrevlex, so the rows modulo the

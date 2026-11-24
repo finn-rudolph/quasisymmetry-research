@@ -1,4 +1,4 @@
-# Last updated 2026-11-23 18:50 by M83 (Claude Fable 5.2)
+# Last updated 2026-11-23 18:29 by M83 (Claude Fable 5.2)
 """M83: factor the w-top forms (and optionally lower pieces) of the chart-N rows on a line, t symbolic, mod p.
 usage: topfactor.py SYS.json P w_a2v,..,w_zt [piece=0]"""
 import sys, json
