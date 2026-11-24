@@ -1,0 +1,7 @@
+== fstruct.py: full block-order bases of M83's pickles, reconstruction from 28 primes; Tue 24 Nov 12:36:28 EST 2026
+unit nr2wt, k = 4, order y2,y3,ys,yn3,zg,tau,t (block: all but t, then t): 31 primes, full basis 75 elements (leading monomials sha256 84f401e7fa64f2b7); primes with another set of leading monomials: []
+   reconstruction over Q from 28 primes (868 bits, bound 434): 17493 terms, largest numerator/denominator 434 bits, failures 258 in 1 of 75 elements; validated at [65521, 65519, 1000003]
+unit a2vwt, k = 4, order y3,ys,yn2,yn3,zg,tau,t (block: all but t, then t): 31 primes, full basis 139 elements (leading monomials sha256 ed887a3f3ab5f20c); primes with another set of leading monomials: []
+   reconstruction over Q from 28 primes (868 bits, bound 434): 36054 terms, largest numerator/denominator 321 bits, failures 0 in 0 of 139 elements; validated at [65521, 65519, 1000003]
+unit nr3wt, k = 5, order y2,y3,ys,yn2,zg,tau,t (block: all but t, then t): 31 primes, full basis 62 elements (leading monomials sha256 3bfea03df64c391b); primes with another set of leading monomials: []
+   reconstruction over Q from 28 primes (868 bits, bound 434): 8047 terms, largest numerator/denominator 355 bits, failures 0 in 0 of 62 elements; validated at [65521, 65519, 1000003]

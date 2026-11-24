@@ -1,0 +1,58 @@
+== thick.py: the other rational roots of D (theta = T at the corners): t0 = 6, 27/5, -98/129; theta = T and theta = product; Tue 24 Nov 12:24:43 EST 2026
+p = 65521, chart vars=T,U,V,R,Q, t0 = 6 (6), theta = T, k = 1, localised at {U = 0}: is theta^k in Ibar(t0 + s) + theta^(k+1) + (h theta^k) + (s^m)?
+   m = 1: theta^k in J_m: NO; J_m: dim 1 mult 19; (J_m : theta^k): dim 0 mult 1 (dim -1 = the unit ideal)  (0 s)
+   m = 2: theta^k in J_m: NO; J_m: dim 1 mult 38; (J_m : theta^k): dim 0 mult 1 (dim -1 = the unit ideal)  (0 s)
+   m = 3: theta^k in J_m: NO; J_m: dim 1 mult 57; (J_m : theta^k): dim 0 mult 1 (dim -1 = the unit ideal)  (0 s)
+p = 65521, chart vars=T,U,V,R,Q, t0 = 6 (6), theta = T*U, k = 1, localised at {T = U = 0}: is theta^k in Ibar(t0 + s) + theta^(k+1) + (h theta^k) + (s^m)?
+   m = 1: theta^k in J_m: YES; J_m: dim 1 mult 19; (J_m : theta^k): dim -1 mult 0 (dim -1 = the unit ideal)  (0 s)
+   m = 2: theta^k in J_m: YES; J_m: dim 1 mult 38; (J_m : theta^k): dim -1 mult 0 (dim -1 = the unit ideal)  (0 s)
+   m = 3: theta^k in J_m: YES; J_m: dim 1 mult 57; (J_m : theta^k): dim -1 mult 0 (dim -1 = the unit ideal)  (1 s)
+   m = 4: theta^k in J_m: YES; J_m: dim 1 mult 76; (J_m : theta^k): dim -1 mult 0 (dim -1 = the unit ideal)  (2 s)
+p = 65521, chart vars=T,W,Up,R,Q, t0 = 6 (6), theta = T*W, k = 1, localised at {T = W = 0}: is theta^k in Ibar(t0 + s) + theta^(k+1) + (h theta^k) + (s^m)?
+   m = 1: theta^k in J_m: YES; J_m: dim 1 mult 28; (J_m : theta^k): dim -1 mult 0 (dim -1 = the unit ideal)  (0 s)
+   m = 2: theta^k in J_m: YES; J_m: dim 1 mult 56; (J_m : theta^k): dim -1 mult 0 (dim -1 = the unit ideal)  (0 s)
+   m = 3: theta^k in J_m: YES; J_m: dim 1 mult 84; (J_m : theta^k): dim -1 mult 0 (dim -1 = the unit ideal)  (1 s)
+   m = 4: theta^k in J_m: YES; J_m: dim 1 mult 112; (J_m : theta^k): dim -1 mult 0 (dim -1 = the unit ideal)  (4 s)
+p = 65521, chart vars=T,Z,Up,Vp,Q, t0 = 6 (6), theta = T*Z, k = 1, localised at {T = Z = 0}: is theta^k in Ibar(t0 + s) + theta^(k+1) + (h theta^k) + (s^m)?
+   m = 1: theta^k in J_m: YES; J_m: dim 1 mult 14; (J_m : theta^k): dim -1 mult 0 (dim -1 = the unit ideal)  (0 s)
+   m = 2: theta^k in J_m: YES; J_m: dim 1 mult 28; (J_m : theta^k): dim -1 mult 0 (dim -1 = the unit ideal)  (0 s)
+   m = 3: theta^k in J_m: YES; J_m: dim 1 mult 42; (J_m : theta^k): dim -1 mult 0 (dim -1 = the unit ideal)  (1 s)
+   m = 4: theta^k in J_m: YES; J_m: dim 1 mult 56; (J_m : theta^k): dim -1 mult 0 (dim -1 = the unit ideal)  (2 s)
+p = 65521, chart vars=T,U,V,R,Q, t0 = 27/5 (39318), theta = T, k = 1, localised at {U = 0}: is theta^k in Ibar(t0 + s) + theta^(k+1) + (h theta^k) + (s^m)?
+   m = 1: theta^k in J_m: NO; J_m: dim 1 mult 19; (J_m : theta^k): dim 0 mult 2 (dim -1 = the unit ideal)  (0 s)
+   m = 2: theta^k in J_m: NO; J_m: dim 1 mult 38; (J_m : theta^k): dim 0 mult 3 (dim -1 = the unit ideal)  (0 s)
+   m = 3: theta^k in J_m: NO; J_m: dim 1 mult 57; (J_m : theta^k): dim 0 mult 3 (dim -1 = the unit ideal)  (0 s)
+p = 65521, chart vars=T,U,V,R,Q, t0 = 27/5 (39318), theta = T*U, k = 1, localised at {T = U = 0}: is theta^k in Ibar(t0 + s) + theta^(k+1) + (h theta^k) + (s^m)?
+   m = 1: theta^k in J_m: YES; J_m: dim 1 mult 19; (J_m : theta^k): dim -1 mult 0 (dim -1 = the unit ideal)  (0 s)
+   m = 2: theta^k in J_m: YES; J_m: dim 1 mult 38; (J_m : theta^k): dim -1 mult 0 (dim -1 = the unit ideal)  (0 s)
+   m = 3: theta^k in J_m: YES; J_m: dim 1 mult 57; (J_m : theta^k): dim -1 mult 0 (dim -1 = the unit ideal)  (1 s)
+   m = 4: theta^k in J_m: YES; J_m: dim 1 mult 76; (J_m : theta^k): dim -1 mult 0 (dim -1 = the unit ideal)  (2 s)
+p = 65521, chart vars=T,W,Up,R,Q, t0 = 27/5 (39318), theta = T*W, k = 1, localised at {T = W = 0}: is theta^k in Ibar(t0 + s) + theta^(k+1) + (h theta^k) + (s^m)?
+   m = 1: theta^k in J_m: YES; J_m: dim 1 mult 28; (J_m : theta^k): dim -1 mult 0 (dim -1 = the unit ideal)  (0 s)
+   m = 2: theta^k in J_m: YES; J_m: dim 1 mult 56; (J_m : theta^k): dim -1 mult 0 (dim -1 = the unit ideal)  (0 s)
+   m = 3: theta^k in J_m: YES; J_m: dim 1 mult 84; (J_m : theta^k): dim -1 mult 0 (dim -1 = the unit ideal)  (1 s)
+   m = 4: theta^k in J_m: YES; J_m: dim 1 mult 112; (J_m : theta^k): dim -1 mult 0 (dim -1 = the unit ideal)  (4 s)
+p = 65521, chart vars=T,Z,Up,Vp,Q, t0 = 27/5 (39318), theta = T*Z, k = 1, localised at {T = Z = 0}: is theta^k in Ibar(t0 + s) + theta^(k+1) + (h theta^k) + (s^m)?
+   m = 1: theta^k in J_m: YES; J_m: dim 1 mult 14; (J_m : theta^k): dim -1 mult 0 (dim -1 = the unit ideal)  (0 s)
+   m = 2: theta^k in J_m: YES; J_m: dim 1 mult 28; (J_m : theta^k): dim -1 mult 0 (dim -1 = the unit ideal)  (0 s)
+   m = 3: theta^k in J_m: YES; J_m: dim 1 mult 42; (J_m : theta^k): dim -1 mult 0 (dim -1 = the unit ideal)  (1 s)
+   m = 4: theta^k in J_m: YES; J_m: dim 1 mult 56; (J_m : theta^k): dim -1 mult 0 (dim -1 = the unit ideal)  (2 s)
+p = 65521, chart vars=T,U,V,R,Q, t0 = -98/129 (19300), theta = T, k = 1, localised at {U = 0}: is theta^k in Ibar(t0 + s) + theta^(k+1) + (h theta^k) + (s^m)?
+   m = 1: theta^k in J_m: NO; J_m: dim 1 mult 19; (J_m : theta^k): dim 0 mult 2 (dim -1 = the unit ideal)  (0 s)
+   m = 2: theta^k in J_m: NO; J_m: dim 1 mult 38; (J_m : theta^k): dim 0 mult 2 (dim -1 = the unit ideal)  (0 s)
+   m = 3: theta^k in J_m: NO; J_m: dim 1 mult 57; (J_m : theta^k): dim 0 mult 2 (dim -1 = the unit ideal)  (0 s)
+p = 65521, chart vars=T,U,V,R,Q, t0 = -98/129 (19300), theta = T*U, k = 1, localised at {T = U = 0}: is theta^k in Ibar(t0 + s) + theta^(k+1) + (h theta^k) + (s^m)?
+   m = 1: theta^k in J_m: YES; J_m: dim 1 mult 19; (J_m : theta^k): dim -1 mult 0 (dim -1 = the unit ideal)  (0 s)
+   m = 2: theta^k in J_m: YES; J_m: dim 1 mult 38; (J_m : theta^k): dim -1 mult 0 (dim -1 = the unit ideal)  (0 s)
+   m = 3: theta^k in J_m: YES; J_m: dim 1 mult 57; (J_m : theta^k): dim -1 mult 0 (dim -1 = the unit ideal)  (1 s)
+   m = 4: theta^k in J_m: YES; J_m: dim 1 mult 76; (J_m : theta^k): dim -1 mult 0 (dim -1 = the unit ideal)  (2 s)
+p = 65521, chart vars=T,W,Up,R,Q, t0 = -98/129 (19300), theta = T*W, k = 1, localised at {T = W = 0}: is theta^k in Ibar(t0 + s) + theta^(k+1) + (h theta^k) + (s^m)?
+   m = 1: theta^k in J_m: YES; J_m: dim 1 mult 28; (J_m : theta^k): dim -1 mult 0 (dim -1 = the unit ideal)  (0 s)
+   m = 2: theta^k in J_m: YES; J_m: dim 1 mult 56; (J_m : theta^k): dim -1 mult 0 (dim -1 = the unit ideal)  (0 s)
+   m = 3: theta^k in J_m: YES; J_m: dim 1 mult 84; (J_m : theta^k): dim -1 mult 0 (dim -1 = the unit ideal)  (1 s)
+   m = 4: theta^k in J_m: YES; J_m: dim 1 mult 112; (J_m : theta^k): dim -1 mult 0 (dim -1 = the unit ideal)  (4 s)
+p = 65521, chart vars=T,Z,Up,Vp,Q, t0 = -98/129 (19300), theta = T*Z, k = 1, localised at {T = Z = 0}: is theta^k in Ibar(t0 + s) + theta^(k+1) + (h theta^k) + (s^m)?
+   m = 1: theta^k in J_m: YES; J_m: dim 1 mult 14; (J_m : theta^k): dim -1 mult 0 (dim -1 = the unit ideal)  (0 s)
+   m = 2: theta^k in J_m: YES; J_m: dim 1 mult 28; (J_m : theta^k): dim -1 mult 0 (dim -1 = the unit ideal)  (0 s)
+   m = 3: theta^k in J_m: YES; J_m: dim 1 mult 42; (J_m : theta^k): dim -1 mult 0 (dim -1 = the unit ideal)  (1 s)
+   m = 4: theta^k in J_m: YES; J_m: dim 1 mult 56; (J_m : theta^k): dim -1 mult 0 (dim -1 = the unit ideal)  (1 s)

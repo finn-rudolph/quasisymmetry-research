@@ -1,0 +1,6 @@
+== frecon.py nr3wt k=5 (block order, full basis, pickles of M83); Tue 24 Nov 12:36:53 EST 2026
+unit nr3wt, theta = tau, k = 5, variables y2,y3,ys,yn2,zg,tau,t, order (dp(6), dp(1)): 31 primes; full basis 62 elements; primes with another set of leading monomials (dropped): []
+   hold-out primes with the common leading monomials: [65521, 65519, 1000003]
+   reconstructed over Q from 28 primes (868 bits; bound 434 bits): 8047 terms, largest numerator/denominator 355 bits; failures 0 (must be 0); validated at [65521, 65519, 1000003]
+   denominators of G: prime factors [2, 3, 5, 7, 13, 43, 53, 353, 1409, 52813, 843347, 782971349009328600504974846202773870600539270252006411651690690136190727758644323353415496101]; divisible by 65521: False, by 65519: False
+   generators of J_k over Q: 23 rows, 29747 terms; terms whose support differs from the rows modulo 2147483629: 0 (must be 0); guard g = 8t^2 + 6t

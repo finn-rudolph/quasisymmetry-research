@@ -1,0 +1,11 @@
+== hprofile.py Bn drl; Tue 24 Nov 12:28:48 EST 2026
+unit Bn k=1, drl, variables a2,a3,sig,mp,zg,n,t: 424 elements, 279044 terms; sample 3000; reconstructed and confirmed with the first n primes (n: count):
+   all: 2:9 4:12 8:20 12:44 16:65 20:77 24:89 28:122
+   elements with leading monomial of degree  6 (19 sampled terms): 2:0 4:2 8:2 12:2 16:2 20:2 24:2 28:2
+   elements with leading monomial of degree  7 (1962 sampled terms): 2:6 4:7 8:15 12:33 16:46 20:51 24:54 28:76
+   elements with leading monomial of degree  8 (431 sampled terms): 2:0 4:0 8:0 12:5 16:8 20:11 24:15 28:25
+   elements with leading monomial of degree  9 (251 sampled terms): 2:3 4:3 8:3 12:4 16:5 20:9 24:10 28:10
+   elements with leading monomial of degree 10 (131 sampled terms): 2:0 4:0 8:0 12:0 16:2 20:2 24:3 28:3
+   elements with leading monomial of degree 11 (98 sampled terms): 2:0 4:0 8:0 12:0 16:2 20:2 24:3 28:3
+   elements with leading monomial of degree 12 (85 sampled terms): 2:0 4:0 8:0 12:0 16:0 20:0 24:1 28:1
+   elements with leading monomial of degree 13 (23 sampled terms): 2:0 4:0 8:0 12:0 16:0 20:0 24:1 28:2

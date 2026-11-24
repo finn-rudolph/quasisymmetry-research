@@ -1,0 +1,6 @@
+== frecon.py rtT k=1 (theta = T), degrevlex with t a variable, 28 CRT primes; Tue 24 Nov 12:36:26 EST 2026
+unit rtT, theta = T, k = 1, variables Q,Up,Vp,Z,zg,T,t, order dp: 31 primes; full basis 95 elements; primes with another set of leading monomials (dropped): []
+   hold-out primes with the common leading monomials: [65521, 65519, 1000003]
+   reconstructed over Q from 28 primes (868 bits; bound 434 bits): 10097 terms, largest numerator/denominator 434 bits; failures 174 (must be 0); validated at [65521, 65519, 1000003]
+RECONSTRUCTION FAILED (more primes needed): no verification run; unfinished
+Tue 24 Nov 12:36:28 EST 2026

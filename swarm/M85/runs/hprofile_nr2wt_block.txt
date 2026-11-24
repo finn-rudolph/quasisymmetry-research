@@ -1,0 +1,10 @@
+== hprofile.py nr2wt k=4 block; Tue 24 Nov 12:36:59 EST 2026
+unit nr2wt k=4, block, variables y2,y3,ys,yn3,zg,tau,t: 75 elements, 17493 terms; sample 17493; reconstructed and confirmed with the first n primes (n: count):
+   all: 2:2385 4:4586 8:5887 12:10475 16:14715 20:16567 24:17218 28:17235
+   elements with leading monomial of degree  3 (1541 sampled terms): 2:170 4:236 8:261 12:1209 16:1532 20:1541 24:1541 28:1541
+   elements with leading monomial of degree  4 (6364 sampled terms): 2:999 4:2186 8:2515 12:4276 16:6227 20:6364 24:6364 28:6364
+   elements with leading monomial of degree  5 (5629 sampled terms): 2:563 4:1028 8:1424 12:2857 16:4647 20:5551 24:5629 28:5629
+   elements with leading monomial of degree  6 (1007 sampled terms): 2:154 4:255 8:387 12:477 16:491 20:708 24:991 28:1007
+   elements with leading monomial of degree  7 (1834 sampled terms): 2:245 4:467 8:673 12:961 16:1060 20:1585 24:1833 28:1834
+   elements with leading monomial of degree  9 (289 sampled terms): 2:185 4:259 8:289 12:289 16:289 20:289 24:289 28:289
+   elements with leading monomial of degree 10 (829 sampled terms): 2:69 4:155 8:338 12:406 16:469 20:529 24:571 28:571

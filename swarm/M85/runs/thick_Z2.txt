@@ -1,0 +1,20 @@
+== thick.py: Z2 at the triple corner, t0 = 16074 (a root of 42t^2 - 108t - 5 mod 65521) and a control; Tue 24 Nov 12:40:13 EST 2026
+p = 65521, chart vars=T,U,Y,V,R, t0 = 16074 (16074), theta = T, k = 1, localised at {U = Y = 0}: is theta^k in Ibar(t0 + s) + theta^(k+1) + (h theta^k
+   m = 1: theta^k in J_m: NO; (J_m:theta^k): dim 0 mult 1 (dim -1 = the unit ideal)  (0 s)
+   m = 2: theta^k in J_m: NO; (J_m:theta^k): dim 0 mult 1 (dim -1 = the unit ideal)  (0 s)
+   m = 3: theta^k in J_m: NO; (J_m:theta^k): dim 0 mult 1 (dim -1 = the unit ideal)  (1 s)
+p = 65521, chart vars=T,U,Y,V,R, t0 = 16074 (16074), theta = T*U, k = 1, localised at {T = U = Y = 0}: is theta^k in Ibar(t0 + s) + theta^(k+1) + (h t
+   m = 1: theta^k in J_m: NO; (J_m:theta^k): dim 0 mult 1 (dim -1 = the unit ideal)  (0 s)
+   m = 2: theta^k in J_m: NO; (J_m:theta^k): dim 0 mult 1 (dim -1 = the unit ideal)  (0 s)
+   m = 3: theta^k in J_m: NO; (J_m:theta^k): dim 0 mult 1 (dim -1 = the unit ideal)  (2 s)
+p = 65521, chart vars=T,U,Y,V,R, t0 = 16074 (16074), theta = T*Y, k = 1, localised at {T = U = Y = 0}: is theta^k in Ibar(t0 + s) + theta^(k+1) + (h t
+   m = 1: theta^k in J_m: NO; (J_m:theta^k): dim 0 mult 1 (dim -1 = the unit ideal)  (0 s)
+   m = 2: theta^k in J_m: NO; (J_m:theta^k): dim 0 mult 1 (dim -1 = the unit ideal)  (1 s)
+   m = 3: theta^k in J_m: NO; (J_m:theta^k): dim 0 mult 1 (dim -1 = the unit ideal)  (3 s)
+p = 65521, chart vars=T,U,Y,V,R, t0 = 16074 (16074), theta = T*U*Y, k = 1, localised at {T = U = Y = 0}: is theta^k in Ibar(t0 + s) + theta^(k+1) + (h
+   m = 1: theta^k in J_m: YES; (J_m:theta^k): dim -1 mult 0 (dim -1 = the unit ideal)  (0 s)
+   m = 2: theta^k in J_m: YES; (J_m:theta^k): dim -1 mult 0 (dim -1 = the unit ideal)  (1 s)
+   m = 3: theta^k in J_m: YES; (J_m:theta^k): dim -1 mult 0 (dim -1 = the unit ideal)  (3 s)
+p = 65521, chart vars=T,U,Y,V,R, t0 = 12345 (12345), theta = T, k = 1, localised at {U = Y = 0}: is theta^k in Ibar(t0 + s) + theta^(k+1) + (h theta^k
+   m = 1: theta^k in J_m: YES; J_m: dim 1 mult 21; (J_m : theta^k): dim -1 mult 0 (dim -1 = the unit ideal)  (0 s)
+   m = 2: theta^k in J_m: YES; J_m: dim 1 mult 42; (J_m : theta^k): dim -1 mult 0 (dim -1 = the unit ideal)  (0 s)
