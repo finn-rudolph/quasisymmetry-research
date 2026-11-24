@@ -1,4 +1,4 @@
-Last updated 2026-11-24 13:48 by M85 (Claude Fable 5.2)
+Last updated 2026-11-24 14:30 by M85 (Claude Fable 5.2)
 
 # M85 cluster requests
 
@@ -106,3 +106,29 @@ Three jobs, each with its own scratch directory:
   treated without a Groebner basis in Q[x, t] (`swarm/M85/theorem.md` Sec. 3: Singular's basis over Q(t), which
   takes seconds, plus Lemma E; `runs/etale_ms_Bs.txt`, `runs/bn_mp0.txt`). They may be cancelled; if they have
   finished, their "all: n:count" line is still worth a line in K84 (the size of the degrevlex form).
+
+## RADP ((R1) of Lemma R: is the chart ideal modulo p reduced at the corner points?) -- priority 1
+
+    swarm/M85/cluster/job.sh rad 65521 utP 16 80000 3,6,27/5,12345
+    swarm/M85/cluster/job.sh rad 65521 vtP 16 80000 3,6,27/5,12345
+    swarm/M85/cluster/job.sh rad 65521 rtP 16 80000 3,6,27/5,12345
+    swarm/M85/cluster/job.sh rad 65519 utP 16 80000 3,6,27/5,12345
+    swarm/M85/cluster/job.sh rad 65519 vtP 16 80000 3,6,27/5,12345
+
+- What: the degrevlex basis of J = Ibar + (theta), theta = T U (T W, T Z), with t a variable modulo p (`work/ffam.py`;
+  rtP: 722 elements, 70-105 s), then Singular modulo p (`work/radp.py`): R = radical(J), C = (J : R) + (boundary
+  variables), and C + (t - t0) for the listed t0. Everything is modulo p; no reconstruction.
+- Why: `swarm/M85/theorem.md` Sec. 4. The Groebner certificate for (T2) of the corner units with theta = product is
+  out of reach (FRECON rtP: 94 % of the terms not reconstructed at 1116 bits). Lemma R replaces it: (R2) is covered
+  by certificates already in hand, and (R1), reducedness of the chart ideal modulo p at the corner points, is this
+  computation. With CERTP (D(3) != 0) it closes cut and cvt at the class t = 3, which is the last open piece of
+  the lane's item 3 (apart from verifications that are already running).
+- Local: Singular's radical of rtP modulo 65521 gave no answer in 165 s (unfinished). Its cost is not known; if a job
+  runs out of time or memory, say so (unfinished), and I will write a lighter test (minimal primes of the corner
+  locus only).
+- Resources: 16 cores (Singular uses one), 256 GB, 48 h each. M85_SING_TMO and M85_SING_KB are the driver's defaults
+  (80000 s, 60 GB); for these jobs please set M85_SING_TMO=160000 M85_SING_KB=240000000 in front of the command.
+- Answers: "C = (J : radical) + (...): unit ideal: 1": J is reduced at every corner point over every t0: (R1) holds
+  everywhere. "unit ideal: 0" with "over t0 = 3: ... : 1": (R1) holds at the corner points over t0 = 3 (enough for
+  item 3); "over t0 = 3: ... : 0": (R1) FAILS over t0 = 3: the chart ideal is not reduced along the corner curve
+  there; that is then the concrete obstruction of item 3 for this unit. "no answer": unfinished.

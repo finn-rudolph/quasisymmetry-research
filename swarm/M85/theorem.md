@@ -1,4 +1,4 @@
-Last updated 2026-11-24 13:52 by M85 (Claude Fable 5.2)
+Last updated 2026-11-24 14:30 by M85 (Claude Fable 5.2)
 
 # M85: the family form of M83's Corollary T, and what it does to the residue classes
 
@@ -174,16 +174,24 @@ Y is closed, so it contains the closure of these points. The irreducible compone
 points of X ⊗ Q(t); a point q of Y lies on one of them, whose generic point is a prime P with J_1 ⊂ P ⊂ q and
 P ∩ A = (0). ∎
 
-**How it is used** (`work/qt_std.py`, `work/etale_unit.py`). (a) G := Singular's std of J_1 over Q(t), from the exact
-rows. (b) (G1) from the cleared leading coefficients; (G2) in Singular: the cleared elements of G reduce to 0 modulo
-a degrevlex basis of J_1 mod p with t a variable (so G mod p lies in J_1 F_p(t)[x]); G mod p is a Groebner basis
-over F_p(t); the generators of J_1 mod p reduce to 0 modulo it. (c) At a residue t0, modulo p: the fibre of J_1 has
-length L and L distinct points (E1), and the fibre at t0 of the saturation (J_1 mod p : (t - t0)^infinity) has the
-same length: every point over t0 lies in the closure of X ⊗ F_p(t), i.e. on a component that dominates the line.
-Then Lemma E gives (T2f) at every boundary point over t0, **for t0 = 3 as for a generic t0**: points of the generic
-fibre that leave the chart at t0 (the roots of M83's leading coefficients) do no harm. What the lemma does not
-cover are the residues t0 over which two boundary points collide modulo p (the fibre is not reduced): a set
-computable modulo p.
+**How it is used** (`work/qt_std.py`, `work/etale_ms.py`). (a) G := Singular's std of J_1 over Q(t), from the exact
+rows; rechecked: std(G) keeps the leading ideal, the generators of J_1 reduce to 0. Singular returns the elements
+with coefficients in Z[t]. (b) (G1): each element, divided by its content over Z[t], has a leading coefficient that
+is not 0 modulo p. (G2) in two halves. (G2a) Every leading monomial of G is divisible by the leading x-monomial of an
+element b of J_1 mod p (the elements of msolve's block-order basis, x before t, with t a variable): as an element
+of F_p(t)[x], b has that leading monomial, so LM(J_1 F_p(t)[x]) contains <LM(G)> and the generic fibre modulo p has
+at most vdim(G) points. (G2b) At one residue t0 the check (c) finds vdim(G) simple points on sheets: the family
+modulo p is etale over the line at each of them (unramified, and the henselisation of its local ring is
+F_p[s]^h/(b) with b = 0, because a point with b = (s^e) is isolated), so the generic fibre modulo p has at least
+vdim(G) points. A monomial ideal that contains <LM(G)> and has the same finite colength is equal to it: (G2).
+(c) At a residue t0, modulo p: the fibre of J_1 has length L and L distinct points (E1), and the fibre at t0 of the
+saturation (J_1 mod p : (t - t0)^infinity) (msolve: elimination of z from J_1 + (z (t - t0) - 1)) has the same
+length: every point over t0 lies in the closure of the part of the family off t0, hence on a component that
+dominates the line. Then Lemma E gives (T2f) at every boundary point over t0, **for t0 = 3 as for a generic t0**:
+points of the generic fibre that leave the chart at t0 (the roots of M83's leading coefficients) do no harm. What
+the lemma does not cover are the residues t0 over which two boundary points collide modulo p (the fibre is not
+reduced): a set computable modulo p. Where no leading coefficient of G vanishes at t0, M83's Lemma G' with this G
+applies as well. (`work/etale_unit.py` is an earlier form with Singular alone; it was too slow and is not used.)
 
 **The unit Bn through Bs.** B_s and B_n are two charts of one boundary scheme (the zeros of the top forms of the
 grading e = (0, 0, 1, -1, 1); m mp = 1 on the overlap, and the rows of the two charts differ there by powers of the
@@ -201,3 +209,40 @@ generic fibre does not depend on the chart.
 J_1 = I + T over Q(t) (exact), but the Jacobian of J_1 there has rank 3, not 4 (2 at t0 = 3): the point lies on a
 positive-dimensional part of the boundary, (E1) fails, and Z2 needs Lemma G''. The same holds for the corner units
 (their boundary T = 0 is a curve through the corner points) and for the wt-charts.
+
+## 4. The corner units at the roots of D: Lemma R (the proposed certificate; its hypothesis (R1) is not yet tested)
+
+For a corner unit with theta = T U the ideal J = I + (T U) contains the boundary scheme of the divisor U = 0, the
+family of 20 points of Sec. 3, and its Groebner basis in Q[x, t] is out of reach for the same reason as Bn's (rtP: 722
+elements, 552503 terms, 6 % reconstructed at 1116 bits; `rounds/R10/cluster_out/M85_FRECON/`). Lemma E does not
+apply either: the boundary is not finite over the base at the corner points (T = 0 is a curve through them, and at
+t0 = 3 the corner itself carries a curve). The following lemma needs no Groebner basis of J over Q.
+
+**Lemma R (reduced special fibre, liftable components).** Let S be a noetherian ring, q a maximal ideal containing
+p, J an ideal of S and M := S_q/J_q. Assume
+- (R1) M/pM is reduced;
+- (R2) every minimal prime of M/pM contains a prime of M that does not contain p (every irreducible component of
+  V(J + pS) through q lies in the closure of V(J) \ V(p)).
+
+Then p is a nonzerodivisor on M.
+
+*Proof.* Let N ⊂ M be the ideal of elements killed by a power of p. A prime P of M with p not in P contains N (if
+p^k n = 0 then n is in P). So by (R2) every minimal prime of M/pM contains (N + pM)/pM, which is therefore contained
+in the nilradical of M/pM, and that is 0 by (R1): N ⊂ pM. If n = p m is in N then m is in N. So N = pN, and N = 0 by
+Nakayama (N is finitely generated, p lies in the maximal ideal). ∎
+
+Lemma E is the case of an unramified point. For a corner unit, at a corner point q over t0 with (T1f) for
+theta = T U (so that Ibar = Ibar + (T U) at q):
+- (R2) follows from what is already certified. A component of V(Ibar) through q lies in T = 0 or in U = 0. One in
+  T = 0 is a component of V(Ibar + T), and S_q/(I + T) has no p-torsion (Lemma G'' for I + T: done for crt and cvt,
+  running for cut), so all its points are specialisations of points of characteristic 0 of V(I + T) ⊂ V(J). One in
+  U = 0 and not in T = 0 has a generic point with T != 0, which lies in the chart B_s (a2v finite) and is the generic
+  point of a sheet of its boundary family; those lie in the closure of the generic fibre (Lemma E' for Bs).
+- (R1) is a statement modulo p alone: **the chart ideal modulo p, J mod p = Ibar + (T U), is reduced at the corner
+  points over t0.** `work/radp.py` tests it (Singular: R = radical, C = (J : R) + (T, U); C + (t - t0) = (1)). On the
+  workstation the radical of rtP did not finish in 165 s (unfinished); cluster request RADP.
+
+So for cut and cvt at the class t = 3 everything is reduced to two statements modulo p: D'(3) != 0 for theta = T U
+(CERTP) and (R1) at the corner points over t0 = 3 (RADP). If (R1) fails there, the non-reduced structure at the
+corner curve over t0 = 3 is the obstruction, and the next tool is a blow-up of that curve (Lemma V' of M83 with
+T, U and t - 3 among the functions).

@@ -1,0 +1,19 @@
+== (T1) certificates of M83 repeated at the second prime 65519 (driver swarm/M85/cluster/job.sh cert); Tue 24 Nov 13:57:07 EST 2026
+p = 65519, line g6, chart rtT, theta = T, k = 1, localised at {Z = 0}, order Q,Up,Vp,Z,zg,T,t: degrevlex basis of J_2 with t a variable: 110 elements, 3.6 s, max rss 60676 kB
+p = 65519, line g6, chart rtT, theta = T, k = 1, localised at {Z = 0}, order Q,Up,Vp,Z,zg,T,t: D(t) of degree 8 with D(t) theta^1 in J_2; certificate reduce(D theta^k, G) == 0: 1; 0 s Singular
+   factors of D mod p: root -223/5; root -219/109; root 6; root 27/5 (multiplicity 2); irreducible of degree 3
+   D = 58348*t^0+955*t^1+21300*t^2+4554*t^3+19264*t^4+4030*t^5+23084*t^6+8376*t^7+1*t^8  [sha256 85282649bc271b17]
+   factor of D (coefficients, constant term first): [29484, 30438, 28062, 1]
+p = 65519, line g6, chart a2vwt, theta = tau, k = 1, localised at {yn2 = 0}, order y3,ys,yn2,yn3,zg,tau,t: degrevlex basis of J_2 with t a variable: 164 elements, 15.2 s, max rss 140676 kB
+p = 65519, line g6, chart a2vwt, theta = tau, k = 1, localised at {yn2 = 0}, order y3,ys,yn2,yn3,zg,tau,t: D(t) of degree 0 with D(t) theta^1 in J_2; certificate reduce(D theta^k, G) == 0: 1; 0 s Singular
+   factors of D mod p: (constant: no exceptional value)
+   D = 1*t^0  [sha256 091aac733cb8f7ab]
+p = 65519, line g6, chart a3vwt, theta = tau, k = 1, order y2,ys,yn2,yn3,zg,tau,t: degrevlex basis of J_2 with t a variable: 157 elements, 44.7 s, max rss 225436 kB
+p = 65519, line g6, chart a3vwt, theta = tau, k = 1, order y2,ys,yn2,yn3,zg,tau,t: D(t) of degree 0 with D(t) theta^1 in J_2; certificate reduce(D theta^k, G) == 0: 1; 0 s Singular
+   factors of D mod p: (constant: no exceptional value)
+   D = 1*t^0  [sha256 091aac733cb8f7ab]
+p = 65519, line g6, chart Bn, theta = n, k = 1, order a2,a3,sig,mp,zg,n,t: degrevlex basis of J_2 with t a variable: 424 elements, 103.8 s, max rss 687964 kB
+p = 65519, line g6, chart Bn, theta = n, k = 1, order a2,a3,sig,mp,zg,n,t: D(t) of degree 0 with D(t) theta^1 in J_2; certificate reduce(D theta^k, G) == 0: 1; 2 s Singular
+   factors of D mod p: (constant: no exceptional value)
+   D = 1*t^0  [sha256 091aac733cb8f7ab]
+Tue 24 Nov 14:00:00 EST 2026

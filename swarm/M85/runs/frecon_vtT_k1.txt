@@ -5,3 +5,14 @@ unit vtT, theta = T, k = 1, variables Q,Up,R,W,zg,T,t, order dp: 31 primes; full
    denominators of G: prime factors [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 37, 41, 43, 47, 71, 107, 149, 211, 313, 397, 421, 881, 1087, 2207, 6011, 19583, 23753, 58711, 91961, 118787, 6967759042773496053008438364163919964538900169772944720034049]; divisible by 65521: False, by 65519: False
    generators of J_k over Q: 23 rows, 6662 terms; terms whose support differs from the rows modulo 2147483629: 0 (must be 0); guard g = 8t^2 + 6t
    G: sha256 2894ff66bf7d6052 (of the Singular string)
+   Singular over Q (447 s):
+      G0 all leading coefficients 1: 1
+      G2 generators of J_k not reducing to 0 modulo G: 0 of 25
+      G1 sizes 223 223
+      G1 lead(G) in lead(std(G)): 1
+      G1 lead(std(G)) in lead(G): 1
+      DIM 2 mult 94
+      (G'3) at 65521 by Singular alone: G mod q in J_k mod q: 0 of 223 not reducing to 0; G mod q is a Groebner basis: 1 1; J_k mod q in (G mod q): 0 of 25 not reducing to 0; (12 s)
+      (G'3) at 65519 by Singular alone: G mod q in J_k mod q: 0 of 223 not reducing to 0; G mod q is a Groebner basis: 1 1; J_k mod q in (G mod q): 0 of 25 not reducing to 0; (12 s)
+FRECON vtT k=1: (T2) in family form HOLDS at 65521 and 65519: Z_(q)[t, zg, x]/J_1 has no q-torsion at any maximal ideal above q (no exceptional residue class)
+Tue 24 Nov 13:56:38 EST 2026

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Last updated 2026-11-24 13:51 by M85 (Claude Fable 5.2)
+# Last updated 2026-11-24 14:29 by M85 (Claude Fable 5.2)
 # M85 cluster/local driver (line g0 = 6; units of swarm/M83/theorem.md Sec. 9 and swarm/M85/work/units85.sh).
 # Run from the repository root with python (python-flint, sympy), msolve and Singular on PATH and the repository root
 # on PYTHONPATH (swarm/ORCH/cluster/shell_job.sbatch M85 '<this command>'). Inputs are regenerated through
@@ -16,6 +16,8 @@
 #                                             verification (work/frecon.py)
 #   job.sh hprof  UNIT K MO NTOTAL TH TMO [SAMPLE]   the families, then the height profile of a sample of terms
 #                                             (work/hprofile.py): how many primes a reconstruction would need
+#   job.sh rad    P UNIT TH TMO [t0,t0,...]  (R1) of Lemma R for a corner unit with theta = product: the degrevlex
+#                                             basis of J_1 mod P (work/ffam.py), then Singular radical (work/radp.py)
 # M85_PAR=<n>: n msolve runs at a time in frecon / hprof (each with TH threads).
 # TH = msolve threads, TMO = seconds per msolve run. M85_PKL=<dir>: a second directory with pickles (read only).
 set -u
@@ -52,6 +54,11 @@ case $mode in
       i=$((i + 1))
     done
     echo "families: $nf of $(($8 - $7)) present after this job" ;;
+  rad)
+    P=$1; spec "$2"; gen "$P"
+    echo "input: sha256 $(sha256sum "$S/g6_N10_$P.json" | cut -c1-16) (65521: 1ac4ce6cdf43872d)"
+    [ -s "$S/ffam_g6_${P}_$2_k1.pkl" ] || M83_ORDER=$ORDER python swarm/M85/work/ffam.py "$S/g6_N10_$P.json" "$P" "$2" "$SPEC" 1 "$S" drl "$3" "$4" | cut -c1-300
+    python swarm/M85/work/radp.py "$S/ffam_g6_${P}_$2_k1.pkl" "$P" "${5:-3,6,27/5,12345}" ;;
   frecon|hprof)
     spec "$1"; K=$2; MO=$3; CRT=$(primes "$4"); pre=ffam; [ "$MO" = block ] && pre=tfam
     for P in ${VAL//,/ } ${CRT//,/ }; do gen "$P"; done
@@ -69,7 +76,7 @@ case $mode in
       [ -s "$S/rows_Q_full.json" ] || python swarm/M83/work/rows_full.py "$S/g6_N10_Q.json" "$S/rows_Q_full.json"
       python swarm/M85/work/frecon.py "$S${M85_PKL:+,$M85_PKL}" "$S" "$1" "$SPEC" "$K" "$S/rows_Q_full.json" "$S" "$CRT" "$VAL" "$pre"
     fi ;;
-  *) sed -n '2,22p' "$0"; exit 64 ;;
+  *) sed -n '2,24p' "$0"; exit 64 ;;
 esac
 rc=$?
 echo "== end rc=$rc $(date '+%Y-%m-%d %H:%M')"

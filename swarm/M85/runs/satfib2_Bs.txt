@@ -1,0 +1,3 @@
+== satfib2.py Bs at 65521: the seven irreducible factors of degree > 1 of the leading coefficients (coefficients from swarm/M83/runs/lists_65521.txt, unit Bs); Tue 24 Nov 14:03:49 EST 2026
+Terminated                 "${wrap[@]}" taskset -c "$cores" timeout "$t" "$py" "$@"
+STOPPED by the lane at 14:25 after 21 min in the first Singular length computation (std of J_1 + (f) with t a variable is slow in Singular): UNFINISHED, not a result. The residues of degree > 1 remain untested for Bs.
