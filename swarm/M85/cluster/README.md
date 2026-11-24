@@ -1,4 +1,4 @@
-Last updated 2026-11-24 12:44 by M85 (Claude Fable 5.2)
+Last updated 2026-11-24 13:01 by M85 (Claude Fable 5.2)
 
 # M85 cluster requests
 
@@ -37,3 +37,44 @@ certificate D(t); (T2f) by one Groebner basis over Q with rational numbers as co
   only (T2f) (request FRECON). "D(t) of degree d > 0" with the factors listed: (T1f) holds off those roots; if 3 is
   not among them the class t = 3 is still covered. "no relation ... NOT certified": the order of theta at the corner
   is larger than 1 over the generic point; then rerun with K = 2. NO ANSWER: unfinished.
+
+## FRECON ((T2) in family form: one Groebner basis over Q per unit, t a variable) -- priority 1
+
+Six jobs, each with its own scratch directory:
+
+    M85_PAR=4 swarm/M85/cluster/job.sh frecon rtP   1 drl   72 8 20000
+    M85_PAR=4 swarm/M85/cluster/job.sh frecon utP   1 drl   72 8 40000
+    M85_PAR=4 swarm/M85/cluster/job.sh frecon vtP   1 drl   72 8 40000
+    M85_PAR=4 swarm/M85/cluster/job.sh frecon nr2wt 4 block 72 8 40000
+    M85_PAR=8 swarm/M85/cluster/job.sh hprof  Bn    1 drl  600 4 900 4000
+    M85_PAR=8 swarm/M85/cluster/job.sh hprof  Bs    1 drl  600 4 900 4000
+
+- What (`frecon`): the reduced Groebner basis of J_k = I + theta^k (+ zg g(t) - 1) with t a ring variable at 65521,
+  65519, 1000003 and 72 31-bit primes (`work/ffam.py`: msolve -g 2, degrevlex, or M83's block order for nr2wt), M85_PAR
+  runs at a time; then `work/frecon.py`: CRT + rational reconstruction of the FULL basis as rational numbers,
+  validation at the three hold-out primes, Singular over Q ((G'1) std(G) keeps the leading ideal, (G'2) the generators
+  of J_k reduce to 0), and (G'3) at 65521 and 65519 in Singular alone. rtP, utP, vtP: the corner charts with
+  theta = T Z, T U, T W (J_1 = I + theta; with D = 1 from CERTP this is the certificate ideal, so the CERTP logs give
+  the cost of one prime: rtP 722 elements, 94 s). nr2wt, k = 4: M83's block-order family (53 s per prime here); at 28
+  primes one element of 75 is not reconstructed (`runs/hprofile_nr2wt_block.txt`).
+- What (`hprof`): the degrevlex families of Bn and Bs (5 s and 11 s per prime here) at 600 primes and the height
+  profile of 4000 sampled terms (`work/hprofile.py`): how many primes a reconstruction would need. Locally, at 59
+  primes (915 bits), 7 % of Bn's sample is reconstructed (424 elements, 279044 terms).
+- Local: a3vwt and rtT (theta = T) are verified here (`runs/frecon_a3vwt_k1.txt`, `runs/frecon_rtT_k1.txt`; Singular
+  3 s and 54 s); rtP costs 105 s per prime on 2 threads; utP and vtP gave no answer in 140 s (the utP certificate was
+  killed at 3 GB).
+- Resources: frecon jobs: 32 cores, 256 GB, 48 h each (Singular over Q on 700 and more elements may take hours;
+  limits M85_SING_TMO = 80000 s, M85_SING_KB = 60 GB are the driver's defaults). hprof jobs: 32 cores, 128 GB, 12 h.
+- Answers (`frecon`): the last line "FRECON <unit> k=<k>: (T2) in family form HOLDS at 65521 and 65519" (with
+  "failures 0", "G0 ... 1", "G2 ... 0 of 25", "G1 ... 1" twice, and the two "(G'3) ... by Singular alone" lines
+  without "**"): (T2f) of that unit at EVERY t0: with (T1f) (CERTP: D = 1) the unit is closed at every residue class,
+  the class t = 3 included. "RECONSTRUCTION FAILED (more primes needed)": unfinished; rerun with 150 in place of 72
+  in the same scratch (the families are kept). "primes with another set of leading monomials (dropped)" naming
+  65521: 65521 is a bad prime of this basis: report it (that would be a genuine obstruction at this prime).
+  A G1 or G2 line other than the above, or "NOT verified": report it. A Singular time-out is unfinished.
+- Answers (`hprof`): the line "all: n:count ..." (sampled terms reconstructed with the first n primes). If the count
+  reaches the sample size at some n <= 600, a full reconstruction of Bn/Bs needs about that many primes (then the
+  question is the Singular verification of a basis of that height); if it stays far below, the degrevlex basis is
+  out of reach and the units Bs, Bn need another certificate (`swarm/M85/theorem.md` Sec. 3).
+- Not requested yet: Z2P (theta = T U Y). Its cost per prime is that of the CERTP job 30365381; requested when that
+  job has answered.

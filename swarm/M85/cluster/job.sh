@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Last updated 2026-11-24 12:13 by M85 (Claude Fable 5.2)
+# Last updated 2026-11-24 12:55 by M85 (Claude Fable 5.2)
 # M85 cluster/local driver (line g0 = 6; units of swarm/M83/theorem.md Sec. 9 and swarm/M85/work/units85.sh).
 # Run from the repository root with python (python-flint, sympy), msolve and Singular on PATH and the repository root
 # on PYTHONPATH (swarm/ORCH/cluster/shell_job.sbatch M85 '<this command>'). Inputs are regenerated through
@@ -14,12 +14,15 @@
 #                                             1000003, then NTOTAL 31-bit primes; existing pickles are kept
 #   job.sh frecon UNIT K MO NTOTAL TH TMO     (T2) in family form: missing families, reconstruction over Q, Singular
 #                                             verification (work/frecon.py)
+#   job.sh hprof  UNIT K MO NTOTAL TH TMO [SAMPLE]   the families, then the height profile of a sample of terms
+#                                             (work/hprofile.py): how many primes a reconstruction would need
+# M85_PAR=<n>: n msolve runs at a time in frecon / hprof (each with TH threads).
 # TH = msolve threads, TMO = seconds per msolve run. M85_PKL=<dir>: a second directory with pickles (read only).
 set -u
 . swarm/M85/work/units85.sh
 S=${M85_SCRATCH:-swarm/M85/scratch}; mkdir -p "$S"
 export M83_SCRATCH="$S" M83_SING_KB=${M83_SING_KB:-60000000} M83_SING_TMO=${M83_SING_TMO:-40000}
-export M85_SING_KB=${M85_SING_KB:-60000000} M85_SING_TMO=${M85_SING_TMO:-80000}
+export M85_SING_KB=${M85_SING_KB:-60000000} M85_SING_TMO=${M85_SING_TMO:-80000} M85_G3_TMO=${M85_G3_TMO:-20000}
 VAL="65521,65519,1000003"
 spec() { local v="U_$1"; SPEC=${!v:-}; [ -n "$SPEC" ] || { echo "unknown unit $1"; exit 64; }; ORDER=${ORD[$1]:-}; [ -n "$ORDER" ] || { echo "no variable order for $1"; exit 64; }; }
 gen() { [ -s "$S/g6_N10_$1.json" ] || swarm/M83/cluster/job.sh gen "$1" > "$S/gen_$1.log" 2>&1 || { echo "gen failed for p = $1"; tail -3 "$S/gen_$1.log"; exit 2; }; }
@@ -49,18 +52,24 @@ case $mode in
       i=$((i + 1))
     done
     echo "families: $nf of $(($8 - $7)) present after this job" ;;
-  frecon)
+  frecon|hprof)
     spec "$1"; K=$2; MO=$3; CRT=$(primes "$4"); pre=ffam; [ "$MO" = block ] && pre=tfam
-    for P in ${VAL//,/ } ${CRT//,/ }; do
-      gen "$P"
-      [ -s "$S/${pre}_g6_${P}_$1_k$K.pkl" ] || { [ -n "${M85_PKL:-}" ] && [ -s "$M85_PKL/${pre}_g6_${P}_$1_k$K.pkl" ]; } || \
-        M83_ORDER=$ORDER python swarm/M85/work/ffam.py "$S/g6_N10_$P.json" "$P" "$1" "$SPEC" "$K" "$S" "$MO" "$5" "$6" | cut -c1-300
-    done
-    [ -s "$S/g6_N10_Q.json" ] || M72_SCR="$S" python swarm/M83/work/chart72Q.py --chart N --ratio 1 --stage 10 --p 0 --line 0,1,6,0 --out g6_N10_Q --json "$S/g6_N10_Q.json" > "$S/genQ.log" 2>&1 || { echo "exact generator failed"; tail -3 "$S/genQ.log"; exit 2; }
-    echo "exact rows: sha256 $(sha256sum "$S/g6_N10_Q.json" | cut -c1-16) (local: 248c1ead32914174)"
-    [ -s "$S/rows_Q_full.json" ] || python swarm/M83/work/rows_full.py "$S/g6_N10_Q.json" "$S/rows_Q_full.json"
-    python swarm/M85/work/frecon.py "$S${M85_PKL:+,$M85_PKL}" "$S" "$1" "$SPEC" "$K" "$S/rows_Q_full.json" "$S" "$CRT" "$VAL" "$pre" ;;
-  *) sed -n '2,19p' "$0"; exit 64 ;;
+    for P in ${VAL//,/ } ${CRT//,/ }; do gen "$P"; done
+    echo "line systems ready: $(date '+%H:%M'); input 65521: sha256 $(sha256sum "$S/g6_N10_65521.json" | cut -c1-16) (local: 1ac4ce6cdf43872d)"
+    # families: ${M85_PAR:-1} msolve runs at a time, $5 threads each; existing pickles are kept
+    printf '%s\n' ${VAL//,/ } ${CRT//,/ } | M83_ORDER=$ORDER xargs -P "${M85_PAR:-1}" -I{} sh -c \
+      '[ -s "$0/$7_g6_{}_$1_k$3.pkl" ] || python swarm/M85/work/ffam.py "$0/g6_N10_{}.json" {} "$1" "$2" "$3" "$0" "$4" "$5" "$6" | cut -c1-300' \
+      "$S" "$1" "$SPEC" "$K" "$MO" "$5" "$6" "$pre"
+    echo "families: $(ls "$S"/${pre}_g6_*_"$1"_k"$K".pkl 2>/dev/null | wc -l) of $(( $4 + 3 )) present; $(date '+%H:%M')"
+    if [ "$mode" = hprof ]; then
+      python swarm/M85/work/hprofile.py "$S" "$1" "$K" "$CRT" "$VAL" "$pre" "${7:-3000}"
+    else
+      [ -s "$S/g6_N10_Q.json" ] || M72_SCR="$S" python swarm/M83/work/chart72Q.py --chart N --ratio 1 --stage 10 --p 0 --line 0,1,6,0 --out g6_N10_Q --json "$S/g6_N10_Q.json" > "$S/genQ.log" 2>&1 || { echo "exact generator failed"; tail -3 "$S/genQ.log"; exit 2; }
+      echo "exact rows: sha256 $(sha256sum "$S/g6_N10_Q.json" | cut -c1-16) (local: 248c1ead32914174)"
+      [ -s "$S/rows_Q_full.json" ] || python swarm/M83/work/rows_full.py "$S/g6_N10_Q.json" "$S/rows_Q_full.json"
+      python swarm/M85/work/frecon.py "$S${M85_PKL:+,$M85_PKL}" "$S" "$1" "$SPEC" "$K" "$S/rows_Q_full.json" "$S" "$CRT" "$VAL" "$pre"
+    fi ;;
+  *) sed -n '2,22p' "$0"; exit 64 ;;
 esac
 rc=$?
 echo "== end rc=$rc $(date '+%Y-%m-%d %H:%M')"
