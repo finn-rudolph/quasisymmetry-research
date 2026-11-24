@@ -1,4 +1,4 @@
-Last updated 2026-11-23 20:10 by M83 (Claude Fable 5.2)
+Last updated 2026-11-23 20:12 by M83 (Claude Fable 5.2)
 
 # M83 result: from the mod-p UNIT of the (ii-a) first target to a proof
 
@@ -64,7 +64,7 @@ Chart of weights (2, 3, 1, 1, 1) (the pole orders (4, 6, 2, 2, 2) are twice thes
 |---|---|---|---|
 | 1 | stage-10 chart ideal at t = 12345, 777, 31962, 32763 | dim 2, mult 5, tau^3 in I, same leading ideal; msolve = Singular; charts s1v, nr2 | `runs/gate1_N10_s1v.txt`, `gate_ms_N10.txt` |
 | 2 | stage-9 limit point at t = 31962 | one embedded point on C_b; two charts agree | `runs/gate3_N9_*.txt` |
-| 3 | (n1): rows on nr2 = 0, t an unknown, guards inverted | unit ideal (msolve, Singular): stratum (n) void on the line | `runs/n1_line.txt` |
+| 3 | (n1): rows on nr2 = 0, t an unknown, guards inverted | unit ideal (msolve, Singular) on the line g0 = 6 and on the lines A, B of check 11: stratum (n) void on three lines | `runs/n1_line.txt`, `runs/n1_other_lines.txt` |
 | 4 | J_3, J_4 as families over the line (msolve, block order), chart nr2 | same 15 minimal leading monomials; leading coefficients vanish only at t = 0, -3/4, 1, 2/3; same at 65519. So (T1) with k = 3 and the generic leading ideal at every other t0 | `runs/jk_family_N10.txt`, `jk_family_N10_k4.txt`, `jk_family_checks.txt` |
 | 5 | rows over Q (three top pieces) | reconstructed from 8 primes, validated at 4; denominators prime to p. Not exact data (a run of the generator over Q would be). Exact spot check: the four core polynomials over Q without a4v, a5v, a6v (c0, c4, c10, c22) are rational multiples of the reconstructed rows r0, r3, r8, r18 in every term of the three top pieces | `work/recon_rows.py`; `scratch/rows_Q_w23111_K3.json`, sha256 b97e3c46...; `work/h0_spot.py`, `runs/h0_spot.txt` |
 | 6 | **Lemma G' over Q(t)**: G from 28 primes; std(G) keeps the 14 leading monomials; all generators of J_3 reduce to 0 mod G (Singular over Q(t)); leading coefficients = products of t, t - 1, 3t - 2, 4t + 3; integer denominators with primes 2, 3, 5, 7, 17, 29, 37, 61, 67, 12756917 | (T2) at every t0 mod 65521 other than 0, 1, 2/3, -3/4, for arcs on the line; with 4: no zero over (t, 6) escapes at v with nr2 of maximal (2,3,1,1,1)-rate, for all such t | `work/recon_gb.py`, `runs/recon_gb_nr2_k3.txt`; `scratch/G_Q_nr2_K3.json`, sha256 1c15655a...; cross-check: G(t0) and Singular's own std over Q of J_3(t0) generate the same ideal at t0 = 7, 31962, 5/2, -1/3, 123/7 (`runs/check_gb_point.txt`) |
@@ -73,6 +73,7 @@ Chart of weights (2, 3, 1, 1, 1) (the pole orders (4, 6, 2, 2, 2) are twice thes
 | 9 | leading ideals of J_3, J_3^h, J_4^h at five primes, four t | all equal (superseded by 6) | `runs/j3_lm_primes.txt`, `jkh_lm_primes.txt` |
 | 11 | J_3 (and J_4 on line A) as families over two more lines mod 65521: A (h0, g0) = (5, t), B (1 + t, 2 + 3t); chart nr2 | the same 15 minimal leading monomials; leading coefficients vanish only on the guards and where g0 = 6h0 or g0 = 9h0 (A: t = 30, 45; B: t = -4/3, -7/6), as predicted from the line g0 = 6. So on three lines the special locus of this direction is the pair of lines g0 = 6h0, g0 = 9h0 | `runs/jk_family_other_lines.txt` |
 | 12 | chart nr2 of M72's weights (2, 4, 1, 1, 2), full rows, at t = 12345, 16089 (an escape place with these weights), 31962, 32763 | the same at all four: boundary of dimension 1, multiplicity 7, tau^4 in I(t), tau^3 not: order k = 4, and 16089 is not special either. This chart contains the cone of check 6 and the measured sheet types (2,4,1,1,2), (4,6,2,2,2), (6,11,3,3,4), (2,3,1,1,1); its families J_4, J_5 were not computed (J_2 took 110 s, J_3 more than 1 GB) | `runs/gate1_N10_w24112_nr2.txt`, `runs/survey_chart_nr2.txt` |
+| 13 | joint gradings of the top pieces with the parameters (plane rows, supports; exact linear algebra) | the top forms alone are jointly homogeneous with (h0, g0) (two gradings, for both weight vectors); with the first sub-top piece included, only the w-grading is left. So J_k, k >= 2, over the plane is not the scaling orbit of J_k over a line: the plane needs its own computation | `work/joint_grading.py`, `runs/joint_grading.txt` |
 | 10 | core over Q: scaling symmetry in (h0, g0, jets) | none (the exponent-difference matrix has rank 10 = the number of occurring variables; exact, sympy) | `work/grading.py`, `runs/grading.txt` |
 
 ## 4. What failed, and unfinished runs
@@ -109,8 +110,9 @@ means; the brief allows a request only as the last step of a skeleton, which thi
   s1v), for every t and at every prime tried (CLAIM): all 23 rows vanish to order 4 along a formal curve tangent to
   the boundary there. This looks like the trace at infinity of an explicit formal family, as L is at nr2 = 0.
 - The special locus of the direction is, on three lines, the pair of lines g0 = 6h0, g0 = 9h0 through the origin
-  (CLAIM, check 11), although the core has no scaling symmetry (exact, check 10): the top pieces seem to depend on
-  g0/h0 only up to scaling. Neither line is a drop line of V9 (g0 = h0, 2h0, 3h0, 5g0 = 12h0).
+  (CLAIM, check 11). g0 = 9h0 is explained by the top forms, which are jointly homogeneous with (h0, g0) (check 13).
+  g0 = 6h0 comes from lower pieces, which are not (checks 10, 13): why it is a line through the origin is not
+  explained. Neither line is a drop line of V9 (g0 = h0, 2h0, 3h0, 5g0 = 12h0).
 - The p-adic route is alive: where it was tested end to end it closes whole residue discs along a line with
   computations of seconds to minutes on top pieces, at one prime. Its cost is in the bookkeeping (directions,
   special curves), not in the size of the rows.

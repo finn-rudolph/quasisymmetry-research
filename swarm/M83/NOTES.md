@@ -1,4 +1,4 @@
-Last updated 2026-11-23 20:10 by M83 (Claude Fable 5.2)
+Last updated 2026-11-23 20:12 by M83 (Claude Fable 5.2)
 
 # M83 notes
 
@@ -133,3 +133,6 @@ level (one line; mod p; internally checked by two engines and two charts), not r
   at t = 12345, 16089, 31962, 32763. The natural next chart (result.md Next steps 4).
 - Mistake to avoid: a wait loop with `pgrep -f <string of its own command line>` matched itself and ran to its
   timeout; wait on the PID (`kill -0`).
+- (20:12) (n1) also on lines A and B (`runs/n1_other_lines.txt`; `n1_line.py` guard string fixed: it wrote t^0).
+  `runs/joint_grading.txt`: top forms jointly homogeneous with (h0, g0), the top two pieces not: the plane is not
+  the scaling orbit of a line for J_k, k >= 2.

@@ -32,7 +32,7 @@ def pstr(d, t0=None):
     for k, v in d.items():
         dd[k[1:]] = (dd.get(k[1:], 0) + v * pow(t0, k[0], P)) % P
     return '+'.join('%d%s' % (v, ''.join('*%s^%d' % (n, a) for n, a in zip(keep, k) if a)) for k, v in dd.items() if v) or '0'
-guard = '+'.join('%d*zg*t^%d' % (c, k) for k, c in G.items() if c) + '+%d' % (P - 1)
+guard = '+'.join('%d*zg%s' % (c, '*t^%d' % k if k else '') for k, c in G.items() if c) + '+%d' % (P - 1)
 polys = [pstr(d) for d in rows if d] + [guard]
 path = os.path.join(scr, 'n1_line_%d.ms' % P)
 msolve.write_input(path, polys, P, ['zg'] + keep + ['t'])

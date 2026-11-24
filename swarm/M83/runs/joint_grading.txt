@@ -1,0 +1,32 @@
+== joint_grading.py: joint homogeneity of the top w-pieces of the stage-10 rows on the plane (mod 65521 supports), w = (2,3,1,1,1) and (2,4,1,1,2); Mon 23 Nov 20:11:01 EST 2026
+K = 1 top pieces: 19 difference vectors, rank 2 of 7; kernel (deg h0 = deg g0, a2v, a3v, s1v, nr2, nr3, piece index):
+     [0, 0, 1, 0, 0, 0, 0]
+     [-1, 1, 0, 1, 0, 0, 0]
+     [1, 1, 0, 0, 1, 0, 0]
+     [0, 0, 0, 0, 0, 1, 0]
+     [0, 0, 0, 0, 0, 0, 1]
+K = 2 top pieces: 90 difference vectors, rank 6 of 7; kernel (deg h0 = deg g0, a2v, a3v, s1v, nr2, nr3, piece index):
+     [0, 2, 3, 1, 1, 1, 1]
+K = 3 top pieces: 231 difference vectors, rank 6 of 7; kernel (deg h0 = deg g0, a2v, a3v, s1v, nr2, nr3, piece index):
+     [0, 2, 3, 1, 1, 1, 1]
+K = 4 top pieces: 435 difference vectors, rank 6 of 7; kernel (deg h0 = deg g0, a2v, a3v, s1v, nr2, nr3, piece index):
+     [0, 2, 3, 1, 1, 1, 1]
+K = 5 top pieces: 562 difference vectors, rank 6 of 7; kernel (deg h0 = deg g0, a2v, a3v, s1v, nr2, nr3, piece index):
+     [0, 2, 3, 1, 1, 1, 1]
+K = 6 top pieces: 793 difference vectors, rank 6 of 7; kernel (deg h0 = deg g0, a2v, a3v, s1v, nr2, nr3, piece index):
+     [0, 2, 3, 1, 1, 1, 1]
+-- w = (2,4,1,1,2)
+K = 1 top pieces: 123 difference vectors, rank 4 of 7; kernel (deg h0 = deg g0, a2v, a3v, s1v, nr2, nr3, piece index):
+     [1, 1, 1, 0, 1, 0, 0]
+     [-1/2, 1/2, 3/2, 1/2, 0, 1, 0]
+     [0, 0, 0, 0, 0, 0, 1]
+K = 2 top pieces: 338 difference vectors, rank 6 of 7; kernel (deg h0 = deg g0, a2v, a3v, s1v, nr2, nr3, piece index):
+     [0, 2, 4, 1, 1, 2, 1]
+K = 3 top pieces: 491 difference vectors, rank 6 of 7; kernel (deg h0 = deg g0, a2v, a3v, s1v, nr2, nr3, piece index):
+     [0, 2, 4, 1, 1, 2, 1]
+K = 4 top pieces: 775 difference vectors, rank 6 of 7; kernel (deg h0 = deg g0, a2v, a3v, s1v, nr2, nr3, piece index):
+     [0, 2, 4, 1, 1, 2, 1]
+K = 5 top pieces: 935 difference vectors, rank 6 of 7; kernel (deg h0 = deg g0, a2v, a3v, s1v, nr2, nr3, piece index):
+     [0, 2, 4, 1, 1, 2, 1]
+K = 6 top pieces: 1013 difference vectors, rank 6 of 7; kernel (deg h0 = deg g0, a2v, a3v, s1v, nr2, nr3, piece index):
+     [0, 2, 4, 1, 1, 2, 1]

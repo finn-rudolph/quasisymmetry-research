@@ -1,4 +1,4 @@
-Last updated 2026-11-23 20:10 by M83 (Claude Fable 5.2)
+Last updated 2026-11-23 20:12 by M83 (Claude Fable 5.2)
 
 # M83: lemmas for turning the mod-p UNIT of the (ii-a) first target into a proof, and the proof skeleton
 
@@ -257,7 +257,7 @@ over a K-point P. Exactly one of the following holds, and a proof has to close e
 | stratum | the zero | closed by | finite checks | status |
 |---|---|---|---|---|
 | (u) | P in Spec B'(O), x integral, nr2 a unit | Lemma U and the plane UNIT at p | the UNIT at 65521 (charts B and AN together) | CLAIM (M52, M61) |
-| (n) | P in Spec B'(O), x integral, v(nr2) > 0 | Corollary T with theta = nr2 at the point xbar of {nr2 = 0}; void if the rows have no common zero on nr2 = 0 modulo p | (n1) the ideal of the 23 rows with nr2 = 0 is the unit ideal over B'/p (four unknowns); if not: (T2) for S/(I + nr2^k) at its zeros | (n1) holds on the line g0 = 6 mod 65521 (Sec. 7, CLAIM); plane: run stopped at 4.2 GB after 19 min (unfinished) |
+| (n) | P in Spec B'(O), x integral, v(nr2) > 0 | Corollary T with theta = nr2 at the point xbar of {nr2 = 0}; void if the rows have no common zero on nr2 = 0 modulo p | (n1) the ideal of the 23 rows with nr2 = 0 is the unit ideal over B'/p (four unknowns); if not: (T2) for S/(I + nr2^k) at its zeros | (n1) holds on three lines mod 65521 (Sec. 7, CLAIM); plane: run stopped at 4.2 GB after 19 min (unfinished) |
 | (a) | P in Spec B'(O), x not integral | Lemma V, then Corollary T at the boundary zero (Pbar, z) of a chart, theta = tau y_nr2 (theta = tau in the chart nr2): (T1) from J_{k+1} (Remark 6 of Sec. 2), k = k(Pbar, z); (T2) from J_k by Lemma G or F | for a finite set of weight vectors covering all valuation vectors (below): the boundary zeros of the top forms; k; the Groebner basis of J_k over Q(h0, g0) (exact), its special locus; (T1) and (G2) at the non-special Pbar; each special curve separately | one direction worked on one line (Sec. 7): chart nr2 closed for all parameter points on the line g0 = 6 whose reduction is not one of two special values (Lemma G' over Q(t), reconstructed rows; CLAIM); the same over Q(h0, g0), the two special points, the other charts and directions: open |
 | (c1) | h0 or g0 not integral | the same analysis on a chart at infinity of the parameter plane (weights of (h0, g0) to be chosen so that the rows stay integral) | not analysed | open |
 | (c2), (c3) | a guard in the maximal ideal: v(g0) > 0, v(h0) > 0 or v(8h0 + g0) > 0 | the guard lines are the boundary of the parameter chart: Corollary T with theta = guard (the plane UNIT gives (T1) off the lines only), or the line UNITs (CEN3; AXP2b, X37) in their own charts with a comparison of coordinates | not analysed here | open |
@@ -368,5 +368,9 @@ Scripts `work/`, logs `runs/` (commands in the log headers). Rows mod p from `ch
   measured sheet types (2,4,1,1,2), (4,6,2,2,2), (6,11,3,3,4). Its families J_4, J_5 were not computed.
 - Stratum (n) on this line: the 23 stage-10 rows restricted to nr2 = 0 (ratio form), with t an unknown and the
   guard polynomial inverted, are the unit ideal modulo 65521 (msolve -g 2 and Singular std, 1 s; `runs/n1_line.txt`,
-  `work/n1_line.py`): no zero of the rows on nr2 = 0 over any point of the line, so (n) is void there. (The nine
-  stage-9 rows are not the unit ideal on nr2 = 0 over the line: finitely many t.)
+  `work/n1_line.py`): no zero of the rows on nr2 = 0 over any point of the line, so (n) is void there; the same on
+  the lines (5, t) and (1 + t, 2 + 3t) (`runs/n1_other_lines.txt`). (The nine stage-9 rows are not the unit ideal
+  on nr2 = 0 over the line g0 = 6: finitely many t.)
+- Scaling. The top forms are jointly homogeneous with (h0, g0) (two gradings); the top two pieces together are
+  not: only the w-grading survives (`runs/joint_grading.txt`, exact linear algebra on the supports of the plane
+  rows). So the statements on the line g0 = 6 do not extend to the plane by scaling.

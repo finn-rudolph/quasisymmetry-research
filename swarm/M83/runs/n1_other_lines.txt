@@ -1,0 +1,9 @@
+== n1_line.py on two more lines mod 65521 (stage 10): line A (h0, g0) = (5, t), line B (1 + t, 2 + 3t); Mon 23 Nov 20:11:20 EST 2026
+-- h5
+rows on nr2 = 0: 23 of 23 nonzero; terms [59, 194, 262, 58, 119, 500, 264, 194, 69, 194, 653, 500, 184, 500, 500, 296, 264, 194, 69, 653, 500, 218, 344]
+line, t symbolic, guards inverted: msolve unit  ; basis size 1 ; 0.4 s
+Singular: dim -1, size 1, unit 1
+-- skew (rerun after a fix of the guard string: the first attempt was rejected by the strict msolve grammar, exponent 0 of t; no computation had been run); Mon 23 Nov 20:11:34 EST 2026
+rows on nr2 = 0: 23 of 23 nonzero; terms [91, 310, 430, 91, 182, 856, 430, 310, 101, 310, 1117, 908, 318, 908, 856, 462, 430, 310, 101, 1117, 908, 334, 526]
+line, t symbolic, guards inverted: msolve unit  ; basis size 1 ; 4.0 s
+Singular: dim -1, size 1, unit 1
