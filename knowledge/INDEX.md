@@ -1,4 +1,4 @@
-Last updated 2026-11-24 11:19 by the referee of M83 (Claude Opus 5.5)
+Last updated 2026-11-24 16:13 by the referee of M85 (Claude Opus 5.5)
 
 # Knowledge base: index (read by every agent at start)
 
@@ -212,10 +212,10 @@ superseded them, the commit that still holds the text); every index line states 
 - K49 [num] Periodic linear problems: monodromy of the index-reduced ODE; find the codimension of kernels (M45).
 - K53 [AX][cert] Escape to a boundary point uniformly in p by one embedded length L(p) >= L(p0); no weights; cleared
   infinity over p0 for (AX)(i), relative to qexp and CORE10.
-- K84 [AX][cert][GB] From a mod-p UNIT to characteristic 0 at one prime (M83): non-integral zeros reduce to chart
-  boundaries; thick-boundary Nakayama, (T1) mod p by a D(t)-certificate, (T2) by Lemma G' over Q(t); adapted charts
-  give order 1. Line g0 = 6: 6 of 10 units closed; e-graded units above 1116 bits; excluded are residue classes, not
-  values (genuine special values need local mixed-characteristic work).
+- K84 [AX][cert][GB] From a mod-p UNIT to characteristic 0 at one prime (M83, M85): non-integral zeros reduce to
+  chart boundaries; thick-boundary Nakayama, (T1) mod p by a D(t)-certificate, (T2) in family form (t a ring
+  variable: one basis over Q, or Lemma E / Lemma R), which has no exceptional classes; only the roots of D remain,
+  and theta = product removes them at corners. Line g0 = 6: a3vwt, crt closed at every class, t = 3 included.
 - K54 [census] F_p census of every point at 15-25 primes with a positive control locates exceptional parameters
   (a known non-empty finite set showed points at 7 of 21 primes); evidence only, blind to rarely-fixed Galois orbits;
   at p = 43, 47 a third of CORE10's stage-9 fibres degenerate (escape cone, branch locus; monodromy S_536; M68).

@@ -1,4 +1,4 @@
-Last updated 2026-11-24 11:19 by the referee of M83 (Claude Opus 5.5)
+Last updated 2026-11-24 16:13 by the referee of M85 (Claude Opus 5.5)
 
 # Knowledge base: ledger of attempts per open statement
 
@@ -351,6 +351,18 @@ Pieces: the plane h0 g0 (8h0 + g0) != 0, the lines h0 = 0 and 8h0 + g0 = 0 (each
     special values (t = 3 in all nine units), (c1) on the line, everything on the plane. K84.
   - Next: clean the exceptional classes, then one genuine class (t ≡ 3) by local mixed-characteristic analysis
     before any plane run. `swarm/M83/result.md`, `theorem.md` Sec. 6-9, `REVIEW.md` (verdicts, Errors 1, Open ends).
+- M85 (round 10, refereed 24 Nov): M83's route on g0 = 6 at 65521 in family form (t a ring variable).
+  - Lemmas (ACCEPTED): [[2e47fe33|Family form of the thick-boundary Nakayama step; etale and reduced-fibre criteria
+    (M85)]]: (T2) has no exceptional classes in family form; only the roots of the certificate D remain.
+  - Closed at every class, t = 3 mod v included: a3vwt, crt (theta = T); Bs at every F_p-rational class (Lemma E);
+    Bn void off 12 residues. t = 3, 6, 27/5, 2/3 are genuine jumps over Q, and a3vwt and Bs close at t = 3 anyway.
+  - Stopped: context, item 3 (the class t = 3 mod v) not decided: nr2wt, nr3wt, a2vwt, Z2, cut wait for bases over Q
+    (M85/FRECON, FRECON2, FRECON3); cut and cvt need theta = T U (T W): certificate (CERTP) and Lemma R's reducedness
+    mod p (RADP). Bases in Q[x, t] of ideals that contain the e-divisor curve are out of reach (rtP: 94 % of 552503
+    terms at 1116 bits).
+  - Scope: one prime, the line, stratum (a); (c1)-(c3), (u), the plane not addressed. K84.
+  - Next: put in the nine answers of `swarm/M85/REVIEW.md` Open ends 2; then one plane probe per difficulty (Open
+    ends 3). `swarm/M85/result.md`, `theorem.md`, `REVIEW.md`.
 - Over Q: nothing yet. Plan (R8 RESULTS Sec. 6): K67 on M52's charts B and AN (measure D first); K65 on h0 = 0 and
   8h0 + g0 = 0. 65519 is the second prime of every decided piece (h0 = 0 also at 32003, 8h0 + g0 = 0 also at 32009).
   Follow-up: R9 `LANES.md` A1, B2.

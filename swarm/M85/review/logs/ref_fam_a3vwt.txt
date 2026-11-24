@@ -1,0 +1,6 @@
+exact rows swarm/M83/scratch/g6_N10_Q.json sha256 248c1ead32914174
+unit a3vwt k=1: 25 generators of J_k (own transform, 6662 terms); G: 78 elements, 6419 terms, 122 bits, order y2,ys,yn2,yn3,zg,tau,t (dp(6),dp(1))
+D denominators of G divisible by 65521: False, by 65519: False
+over Q (4 s): Q0 1 | Q2 0 of 25 | Q1 1 1 | DIM 2
+q = 65521 (3 s): P a 0 | P b 1 1 | P c 0 of 25
+q = 65519 (3 s): P a 0 | P b 1 1 | P c 0 of 25

@@ -1,0 +1,50 @@
+Last updated 2026-11-24 16:36 by the referee of M85 (Claude Opus 5.5)
+
+Referee checks of M85 (REVIEW.md cites this file). All runs on cores 12-15 through `swarm/sw run M85`, from the
+repository root. The scripts in this directory are the referee's own; each builds the chart ideals from the exact
+rows over Q[t] (swarm/M83/scratch/g6_N10_Q.json, sha256 248c1ead32914174, equal to M83's and the cluster's) with its
+own chart transform (chart specs copied from swarm/M83/work/units.sh, swarm/M85/work/units85.sh), not with
+chartlib.py or rows_full.py. Engines: Singular 4.4.1; msolve 0.11 only where named. Times are wall clock.
+
+1. (T2f) by Lemma G'' (verdict 2): ref_fam.py UNIT SPEC 1 swarm/M85/scratch/GF_Q_<unit>_k1_<mo>.json
+     (the lane's reconstructed bases; my J, my reductions mod q)
+   a3vwt (block order, 78 elements, 122 bits): 10 s  -> logs/ref_fam_a3vwt.txt
+   rtT (degrevlex, 95 elements, 529 bits): 59 s      -> logs/ref_fam_rtT.txt
+   vtT (degrevlex, 223 elements, 391 bits): 5.5 min  -> logs/ref_fam_vtT.txt
+   All: leading coefficients 1; lead(std(G)) = lead(G) over Q; 0 of 25 generators of J not reducing to 0 over Q; no
+   denominator divisible by 65521, 65519; at both primes G mod q in std(J mod q) (degrevlex), G mod q a Groebner
+   basis in its order, 0 of 25 generators of J mod q not reducing to 0 modulo G mod q.
+   (A first version computed std(J mod q) in the block order directly; it ran more than 4 min for a3vwt and was
+   stopped; the three-step form above is the lane's form of (G'3).)
+2. Bs and Bn (verdicts 5, 6): ref_bs.py 65521 3 6 27/5 2163 (51 s) -> logs/ref_bs_65521.txt;
+   ref_bs.py 65519 3 61008 (34 s) -> logs/ref_bs_65519.txt.
+   Bs: Singular std over Q(t) and over F_q(t) (redSB): 15 elements, vdim 20, the same leading monomials ((G2)
+   directly); (G1) by the Gauss valuation at q of every coefficient of the monic elements (sympy): 0 of 15 fail.
+   Fibres: length / points (radical) / fibre of the saturation (J_1 mod q : (t - t0)^inf), the saturation by msolve
+   -e 1 on J_1 + (z (t - t0) - 1) (393 elements), the rest in Singular, plus equality of the two fibre ideals:
+   65521: t0 = 3: 18/18/18, equal; 6, 27/5, 2163: 19/19/19, equal. 65519: t0 = 3: 18/18/18; 61008: 19/19/19.
+   (Singular's own sat with t a variable ran 15 min at t0 = 3 without an answer and was stopped.)
+   Bn: Singular eliminate on J_1(B_n) + (mp) (guards not inverted): t^2 (t + 3/4)^4 e(t), e of degree 12
+   (65521: t - 2163 and an irreducible factor of degree 11; 65519: t - 61008 and factors of degree 2, 4, 5);
+   e(3) != 0; J_1(B_n)(t0) + (mp) is the unit ideal at t0 = 3, 6, 27/5 (65521) and 3 (65519); one simple point at
+   2163 (65521) and at 61008 (65519).
+3. Special values over Q (verdict 8): ref_jump.py UNIT SPEC t0 ... -> logs/ref_jump.txt: Singular std over Q of
+   J_1(t0) = I(t0) + theta at rational t0, dimension and multiplicity.
+   a3vwt: t0 = 7: dim 1 mult 26; 3: dim 2 mult 2; 2/3: dim 1 mult 25; 6, 27/5: dim 1 mult 26 (under 1 s each).
+   vtT: t0 = 7: dim 1 mult 28 (149 s); 3: dim 2 mult 2 (26 s); 2/3, 6, 27/5: dim 1 mult 28 (73-133 s).
+   utT: t0 = 7: dim 1 mult 19; 3: dim 2 mult 1 (53 s); 2/3, 6, 27/5: dim 1 mult 19 (1-2 s).
+   Bs (J_1 = I + n): t0 = 7: vdim 20; 3: vdim 18; 6, 27/5: vdim 19 (under 1 s).
+4. Cluster logs (addendum): read in rounds/R10/cluster_out/M85_CERTP/, M85_FRECON/, M83_QTT/, M83_Z2U/,
+   M83_RECON400/; input hashes compared with the local files (sha256sum of swarm/M85/scratch/g6_N10_65521.json,
+   g6_N10_65519.json: 1ac4ce6cdf43872d, 0f09dbe751965591). Z2's D: 42 (t^2 + 37438 t + 7800) = 42 t^2 - 108 t - 5
+   modulo 65521 (by hand: 42 * 7800 = 5 * 65521 - 5, 42 * 37438 = 24 * 65521 - 108).
+5. The 14 F_p-rational roots of the leading coefficients of Bs's Q(t)-basis at 65521 (the lane's
+   runs/etale_ms_Bs.txt) against M83's list (b) for Bs (swarm/M83/runs/lists_65521.txt line 75): the same 14
+   residues (python, seconds).
+6. (T1f) of rtP (theta = T Z, localised at T = Z = 0), second engine for CERTP 30365376: ref_cert.py rtP SPEC 1 65521
+   "T;Z" (Singular std mod 65521, degrevlex, t a ring variable, own transform; SW_MEM_GB=6): 769 elements, T Z
+   reduces to 0 (D = 1), 522 s -> logs/ref_cert_rtP_65521.txt.
+7. Attempted, unfinished: ref_direct.py a3vwt SPEC 1 (Singular std over Q of J_1 = I + tau + (zg g - 1) with t a ring
+   variable, degrevlex, no reconstruction): no answer after 20 min, stopped -> logs/ref_direct_a3vwt.txt. Not needed
+   (item 1 verifies the lane's basis against my own J); it shows that the reconstruction is the cheaper way to the
+   basis over Q even for the smallest unit.

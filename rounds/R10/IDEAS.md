@@ -1,4 +1,4 @@
-Last updated 2026-11-24 11:19 by the referee of M83 (Claude Opus 5.5)
+Last updated 2026-11-24 16:14 by the referee of M85 (Claude Opus 5.5)
 
 # Round 10: ideas and unexplained regularities
 
@@ -613,7 +613,8 @@ Map of the carried entries:
 - First test: Bs on g0 = 6. Its boundary scheme's length mod 65521 at a generic t0; points at infinity of that
   scheme mod p (the corners of u~, v~, r~, q~ restricted to n = 0); the degree over F_q(t) at a second large prime as
   a guess of the target (an hour).
-- State: open.
+- State: tried by M85, partly: Bs was closed by Lemma E (`swarm/M85/theorem.md` Sec. 3), the etale case (length 1 at
+  each point) with a basis over Q(t) for the components; a length version is I66. `swarm/M85/REVIEW.md` verdicts 4-5.
 
 ### I62. The raw-finite strata by L-rigidity, without characteristic-0 input (source: `swarm/M83/theorem.md` Sec. 6 (strata (b), (b')); `swarm/M83/REVIEW.md` Open ends 3)
 
@@ -624,7 +625,8 @@ Map of the carried entries:
   raw core with a4, a5 kept is the system to use (M83 found its line ideal heavy: `swarm/M83/runs/raw8.txt`).
 - First test: rank of the normal Jacobian along L on the raw core over the line g0 = 6 mod 65521 (b1f6d4ba's method),
   and T3 there.
-- State: open.
+- State: open. M85 (`swarm/M85/result.md` Sec. 8) adds a guess, not measured: the 20 boundary points of Bs are zeros
+  of the ratio-form rows on nr2 = 0 and probably not of the raw core, so with the raw core Bs might be void mod p.
 
 ### I63. Clean the exceptional residue classes at one prime (source: `swarm/M83/REVIEW.md` Errors 1, 4, Open ends 2)
 
@@ -637,7 +639,10 @@ Map of the carried entries:
   The genuine classes are the real price: a local mixed-characteristic analysis at the prime, e.g. a weighted
   blow-up of the base at (p, t - 3).
 - First test: the 59 linear residues of `swarm/M83/runs/lists_65521.txt`, pointwise (T1) for all units (minutes).
-- State: open.
+- State: tried by M85: worked, in another form. In family form (t a ring variable) the (T2) classes vanish; what is
+  left are the roots of the certificate D, and the genuine values 3, 6, 27/5, 2/3 are jumps over Q that the family
+  form does not mind (a3vwt and Bs close at t = 3). `swarm/M85/result.md` Sec. 2-3, `swarm/M85/REVIEW.md` verdicts
+  1-3, 8.
 
 ### I64. Lemma X: p-torsion-freeness extends across a divisor (source: `swarm/M83/NOTES.md`, 10:01; `swarm/M83/result.md` Sec. 8)
 
@@ -646,7 +651,58 @@ Map of the carried entries:
   plus a mod-p statement.
 - First test: none run; the lane judged the family form of "U is a nonzerodivisor mod p" as costly as the direct
   check.
-- State: open (not used).
+- State: open (not used by M83 or M85; M85's Lemma R did its job at the corners).
+
+### I65. The family form on the plane (source: `swarm/M85/result.md` Next steps 5-6; `swarm/M85/REVIEW.md` Open ends 3)
+
+- Idea: M83's route on the plane with (h0, g0) as ring variables. (T1f): certificates D(h0, g0) mod p, theta = the
+  product of the boundary variables at corners. (T2f): for the order-1 wt-units from the line by I60's scaling; for
+  the e-divisor units (Bs, Bn) a global mod-p form of Lemma E (the etale locus of the boundary family and "no
+  vertical component"), since the pointwise use does not scale (exceptional residues become curves); for corners
+  Lemma R or I66, also in a global form.
+- First test (after the line's item 3): the (T1f) certificate of a3vwt with (h0, g0) as variables mod 65521
+  (cluster, hours); I60's scaling for one unit (minutes); Bs over Q(h0, g0) (Singular std, one run).
+- State: open.
+
+### I66. Lemma R with lengths instead of reducedness (source: `swarm/M85/REVIEW.md` Errors 1, Ideas)
+
+- Idea: M = S_q/J_q with p in its maximal ideal. If M/pM has no embedded associated primes and, at each minimal
+  prime Q of M/pM, the length of (M/pM)_Q equals the multiplicity e(p; M_Q) (by the associativity formula a sum over
+  the characteristic-0 components P through Q of length(M_P) e(p; (S/P)_Q)), then p is a nonzerodivisor on M. Sketch:
+  length(M_Q/pM_Q) - length(0 :_{M_Q} p) = e(p; M_Q) on the one-dimensional M_Q, so the p-torsion N vanishes at every
+  associated prime of M/pM, hence N lies in pM, and N = pN = 0 as in Lemma R. This allows thick (non-reduced)
+  special fibres, which Lemma R does not, and makes I61 local. Proof to be written out.
+- First test: needed only if M85/RADP says "(R1) fails over t0 = 3" for utP or vtP: primary decomposition mod p of
+  the corner locus over t0 = 3 and the lengths at its minimal primes, against the multiplicities over Q at t = 3.
+- State: open.
+
+### I67. One principle behind Lemma E and Lemma R (source: `swarm/M85/result.md` Sec. 8)
+
+- Idea (the lane's): p-torsion-freeness at q follows from a statement modulo p (unramified, reduced, or I66's
+  lengths) plus "every component modulo p is a limit of characteristic-0 points". It lifts a mod-p UNIT where
+  Groebner bases over Q are too large; candidates: (i)'s Route C, the plane units of I65.
+- First test: none beyond I65 and I66.
+- State: open.
+
+### I68. The e-divisor as one scheme (source: `swarm/M85/result.md` Sec. 8)
+
+- Idea (the lane's): Bs, Bn and the corner pieces of u~, v~, r~, q~ are charts of one boundary family (the zeros of
+  the e-top forms; 20 sheets over the line). A cover that treats it as one scheme, with Lemma E on its etale locus,
+  would replace several units (Bn is needed only over the 12 roots of e(t); Z2 at one point per t).
+- First test: the 20-sheet family in weighted projective coordinates of the e-grading over the line mod 65521: is it
+  finite over the line, and where does it ramify?
+- State: open.
+
+### I69. Restrict the special loci to D_ell (source: the orchestrator, 24 Nov; `swarm/M85/REVIEW.md`, for the orchestrator)
+
+- Idea: Theorem 1 needs the (ii-a) first target only in D_ell (g0 (g0 - 4h0) > 0, i.e. g0/h0 > 4 or < 0). On the line
+  g0 = 6 the genuine special values 3, 6, 27/5 give g0/h0 = 2, 1, 10/9, all outside D_ell; only t = 2/3 (g0 = 9h0)
+  is inside. Could the plane program drop the special lines with 0 < g0/h0 < 4?
+- Verdict (M85's referee): not within any one-prime method. A real point of D_ell can lie in the p-adic class of
+  t = 3; closing such points by varying the prime needs the UNIT at almost every prime, i.e. the statement over Q
+  (circular). A sound version needs an explicit Delta over Q(h0, g0) with the failure set inside {Delta = 0}, which
+  is the plane problem over Q itself. The cure for t = 3 is the family form with a well-chosen theta, not D_ell.
+- State: did not work (as a shortcut for the mod-p route); stays relevant for any characteristic-0 route.
 
 ### U2. Stage 9 fails on exceptional sets (points, curves), stage 10 repairs it, again and again (source: `rounds/R9/IDEAS.md` U2; `knowledge/` K7; `swarm/M52/result.md` O3; R10 I8)
 
@@ -1008,21 +1064,27 @@ Map of the carried entries:
   vanishes, or whether Groebner.jl's own check is stricter than needed.
 - State: unexplained.
 
-### U31. Small rational exceptional values shared by M83's units (source: `swarm/M83/result.md` Sec. 3, 7, 8; `swarm/M83/REVIEW.md` Ideas)
+### U31. Small rational exceptional values shared by M83's units (source: `swarm/M83/result.md` Sec. 3, 7, 8; `swarm/M83/REVIEW.md` Ideas; `swarm/M85/result.md` Sec. 3, 8; `swarm/M85/REVIEW.md` verdict 8)
 
-- Observation (CLAIM mod 65521, line g0 = 6):
-  - t = 3 is exceptional in all nine units computed; 6 and 27/5 in Bs, Bn and the three corners; 9/4, 2/3, -98/129
-    in several units;
-  - D(t) of Lemma C is the same polynomial of degree 9 for the corners of u~ and v~, and divides it for r~ (degree
-    8, without the root 3);
-  - at t = 3 the corner zero sets of u~, v~, q~ carry curves;
-  - the point Pb (a2v/nr2^2, s1v/nr2) = (-16/3, -16/3) is independent of t;
-  - the triple-corner point of Z2 lies on a3v = -2/(3t) a2v^2, a rational curve like C_a = (-76, 68)/(9t - 6).
-- Why it matters: on the plane these values are lines through the origin (g0 = 2h0, h0, (10/9) h0, ...; I60). Two of
-  them are drop lines of the stage-9 cover in characteristic 0 (`swarm/M83/PRIOR_ART.md`); g0 = 2h0 is also a failure
-  line of M78's domination (K78). If they are genuine jumps, each is a local mixed-characteristic problem (I63); an
-  explanation could predict them on the plane.
-- State: unexplained.
+- Observation (line g0 = 6):
+  - genuine jumps over Q (exact, M85 REVIEW verdict 8): at t = 3 the boundary of a3vwt, utT, vtT has dimension 2
+    instead of 1 and Bs has 18 points instead of 20; at 6 and 27/5 Bs has 19 (a point of the e-divisor runs into a
+    corner); at 2/3 a3vwt has multiplicity 25 instead of 26;
+  - artefacts of M83's bases (CLAIM, two primes): 9/4, 21/8, 15/4, 3/4, 27/4, 1; "-98/129" is a residue name (19300
+    at 65521), not a rational value;
+  - D(t) of Lemma C is the same polynomial of degree 9 for the corners of u~ and v~ and divides it for r~ (degree 8,
+    without the root 3); its factor degrees at two primes fit (t - 6)(5t - 27)^2 times an irreducible quintic (why
+    27/5 would be a double root: not explained);
+  - at 65521 the residue 2163 is a root of e(t), of the q~ certificate and of a leading coefficient of Bs: one event
+    (a point of the e-divisor at s1v/nr3 = 0) seen in three charts;
+  - the point Pb (a2v/nr2^2, s1v/nr2) = (-16/3, -16/3) is independent of t; the triple-corner point of Z2 lies on
+    a3v = -2/(3t) a2v^2, a rational curve like C_a = (-76, 68)/(9t - 6).
+- Why it matters: on the plane these values are lines through the origin (g0 = 2h0, h0, (10/9) h0, 9h0). In M85's
+  family form they cost nothing extra in (T2); they matter only where they are roots of a certificate D. g0 = 2h0 is
+  also a failure line of M78's domination (K78) and a guard of X41's chart; why the wt-top forms degenerate exactly
+  at g0 = 2h0 is not explained.
+- State: partly explained (M85: three mechanisms, the artefacts, the residue name); the double root 27/5 and the
+  role of g0 = 2h0 unexplained.
 
 ## Governance ideas
 

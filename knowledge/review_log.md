@@ -1,4 +1,4 @@
-Last updated 2026-11-24 11:19 by the referee of M83 (Claude Opus 5.5)
+Last updated 2026-11-24 16:13 by the referee of M85 (Claude Opus 5.5)
 
 # Knowledge reviews
 
@@ -517,3 +517,12 @@ By the referee of M83 (`swarm/M83/REVIEW.md`, Knowledge changes). One row per en
 | K84 | T | new (index line) | M83 (verdicts 1-16, Errors 1): the one-prime integral-model route: thick-boundary Corollary T, (T1) by D(t)-certificates, (T2) by Lemma G' over Q(t), adapted charts to order 1; the reconstruction wall for e-graded units; residue classes, not values; joint grading of the wt-top forms on the plane |
 | INDEX | - | next free entry K85 | K84 added |
 | attempts.md | A | (ii-a) first target: M83 line | M83 refereed; RECON400, RECON72 utT, Z2U pending |
+
+## Review of M85 (24 Nov)
+
+By the referee of M85 (`swarm/M85/REVIEW.md`, Knowledge changes). One row per entry touched.
+
+| Entry | File | Action | Reason |
+|---|---|---|---|
+| K84 | M | rewritten (index line too) | M85 (verdicts 1-10): (T2) in family form has no exceptional classes; Lemma E and Lemma R where bases in Q[x, t] are out of reach; only the roots of D remain, theta = product removes them at corners; reconstruction form (block order) diagnosed; one-prime proofs must close every class whatever the region of interest |
+| attempts.md | A | (ii-a) first target: M85 line | M85 refereed; item 3 pending on nine cluster answers |

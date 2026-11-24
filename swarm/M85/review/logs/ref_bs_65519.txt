@@ -1,0 +1,7 @@
+Bs over Q(t) (6 s): ['QT 15 20']; over F_65519(t): ['QP 15 20']; leading monomials equal (G2): True (15 monomials)
+Bs (G1) at q = 65519: elements of the Q(t)-basis whose monic form is not q-integral: 0 of 15
+Bs at t0 = 3 (3) mod 65519 (10 s; saturation: msolve -e 1, 393 elements): fibre length / points / length of the saturation's fibre / fibre ideal = saturation's fibre: 18 18 18 1
+Bs at t0 = 61008 (61008) mod 65519 (9 s; saturation: msolve -e 1, 393 elements): fibre length / points / length of the saturation's fibre / fibre ideal = saturation's fibre: 19 19 19 1
+Bn mod 65519 (0 s): eliminant of J_1(B_n) + (mp) in t: DEG 18 | FAC t+4511,t2-7841t+15949,t4+14873t3+3795t2-3444t+26925,t5-12877t4-12141t3-18778t2-18323t+24363,t,t-16379,1,1,1,1,2,4 | AT 3 -13654 | AT 61008 0
+Bn at t0 = 3 mod 65519: J_1(B_n)(t0) + (mp): dim, vdim = -1 0 (dim -1: unit ideal, no point)
+Bn at t0 = 61008 mod 65519: J_1(B_n)(t0) + (mp): dim, vdim = 0 1 (dim -1: unit ideal, no point)

@@ -1,0 +1,2 @@
+exact rows swarm/M83/scratch/g6_N10_Q.json sha256 248c1ead32914174
+a3vwt k=1 direct over Q: Singular std over Q of J_1 with t a ring variable (degrevlex): no answer after 20 min; stopped by the referee at 2026-11-24 16:36 (unfinished; not needed: verdict 2 rests on the lane's basis, verified with ref_fam.py)

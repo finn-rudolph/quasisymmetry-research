@@ -5,7 +5,7 @@ kind = "lemma"
 group = "(AX)(ii-a)"
 tags = ["AX", "vacuum", "cert", "GB"]
 status = "proved"
-updated = "2026-11-24 11:17 by the referee of M83 (Claude Opus 5.5)"
+updated = "2026-11-24 16:11 by the referee of M85 (Claude Opus 5.5)"
 statement = """
 M83's thick-boundary lemmas (swarm/M83/theorem.md Sec. 2, 3, 9.1). Let O be a discrete valuation ring with p in its
 maximal ideal (uniformiser pi), S = O[x_1, ..., x_n], I an ideal of S, theta in S, k >= 1 and q a maximal ideal of S
@@ -43,3 +43,5 @@ files = ["swarm/M83/theorem.md (Sec. 2, 3, 4, 6 item 1, 9.1)", "swarm/M83/REVIEW
 - The exceptions of Lemmas G' and C are residue classes t mod v, not values of t (M83 REVIEW, Errors 1).
 - Applied: [[80ed3538|(AX)(ii-a) first target on h0 g0 (8h0 + g0) != 0]] (the line g0 = 6, stratum (a)). Related:
   M46's Lemma E over C (K53) is the case k = 1 with a reduced boundary; K84.
+- Family form (t a ring variable instead of one arc at a time), which removes the (T2) residue classes:
+  [[2e47fe33|Family form of the thick-boundary Nakayama step; etale and reduced-fibre criteria (M85)]].

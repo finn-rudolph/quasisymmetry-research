@@ -1,0 +1,1 @@
+rtP, theta = T*Z, k = 1, localised at ['T', 'Z'], mod 65521: Singular std (degrevlex, t a variable): size 769 theta^k reduces to 0: 1 (522 s) (522 s)
