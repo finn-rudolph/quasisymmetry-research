@@ -1,4 +1,4 @@
-Last updated 2026-11-23 21:47 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-24 10:49 by the orchestrator (Claude Opus 5.5)
 
 # Rules for the orchestrator
 
@@ -22,9 +22,11 @@ Also binding: `rules/COMMON.md`; cluster work: `rules/CLUSTER.md`. Working state
 - At most 4 lanes run at the same time (all kinds together).
 - Models: `rules/COMMON.md`, Setup (Fable and Astra for the "why" questions, Opus max for libraries, measurements,
   replays and pipelines, Opus xhigh for referees, checkers and assessors).
-- If a lane requests a cluster job its next steps depend on and the job cannot run soon (maintenance, outage), pause
-  the lane (message: no new runs, `NOTES.md` with RESUME HERE, sync, return) and resume it when the result is in, or
-  earlier if it can do useful work meanwhile. If the job is not crucial, let the lane continue.
+- The cluster is free and lanes should use it (24 Nov): submit a lane's requests at once. A lane whose next step
+  depends on a cluster answer pauses itself (`rules/LANE.md`, Cluster requests: no new runs, `NOTES.md` with RESUME
+  HERE, sync, "PAUSED" message); resume it when the answers are in (Claude: SendMessage; Codex: `CODEX_THREAD`), or
+  earlier if it can do useful work meanwhile. A pause is not an end: no referee. Tell a lane that spends its effort
+  fitting a computation into the workstation to send it to the cluster instead.
 - Push whenever needed. Cluster jobs and agents on the cluster: allowed. AWS ($25k credits offered): allowed in
   principle, but ask the user before the first spend (`rules/CLUSTER.md`, AWS).
 - `reports/guide.tex` belongs to the user: update it only when asked. `reports/quasisymmetry.tex` and

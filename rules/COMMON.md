@@ -1,4 +1,4 @@
-Last updated 2026-11-23 13:21 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-24 10:49 by the orchestrator (Claude Opus 5.5)
 
 # Rules for every agent (lanes, referees, checkers, orchestrator)
 
@@ -101,7 +101,8 @@ Tags:
   `swarm/ORCH/codex_lane.sh`) for structural, explanatory and formulation lanes; libraries, measurements, replays and
   pipeline lanes on Opus at maximum effort (also the fallback when Fable is out). Referees, checkers and assessors:
   Opus, effort xhigh, fresh context.
-- Cluster (MIT Engaging): only the orchestrator uses it; lanes request jobs (`rules/LANE.md`). Details:
+- Cluster (MIT Engaging): free; only the orchestrator uses it; lanes request jobs freely and pause for the answers
+  instead of fitting computations into the workstation (`rules/LANE.md`, Cluster requests). Details:
   `rules/CLUSTER.md`.
 - Wait loops ("until <log shows a result>; do sleep; done"): give every loop a timeout (`timeout 3600 bash -c '...'`)
   and also stop when the job's process has ended or the log is gone; never `pgrep -f` a string that occurs in the
