@@ -19,8 +19,7 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
    ssh commands that take long: give them `timeout 200` and wait; never start a second copy of a submission.
 3. Watching: run the cluster watcher as a background Bash task (`run_in_background`; no time limit; it exits on an
    event, then read its output, act, restart it): `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-|
-   M67-cenq-[0-9]| m75leaf_| S1-' bash swarm/ORCH/watch_cluster_local.sh`. Lane budget timers: background Bash
-   `until [ $(date +%s) -ge $D ]; do sleep 30; done`. (The exit-144 deaths of 22 Nov came from the user's laptop
+   M67-cenq-[0-9]| m75leaf_| S1-' bash swarm/ORCH/watch_cluster_local.sh`. (Lanes have no budget timers since 11-23 21:47.) (The exit-144 deaths of 22 Nov came from the user's laptop
    changing networks, the user 11-23; not a reason to use the 30-min Monitor.) A detached lane: `while kill -0 <PID>;
    do sleep 60; done` (never `pgrep -f`: it matches the watcher's own command line).
 4. Codex lanes are launched detached (`setsid nohup ... & disown`), because the harness kills long background tasks.
@@ -58,9 +57,10 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
   ENDED 10:02 (result.md, commit 158f4b6; no cluster jobs). Refereed (faceb01): dictionary 2126543d ACCEPTED (mostly M32's, now
   exact per jet), 5cedd853 in outline. The user (10:40): P1 = I53 set aside; dictionary added to guide.tex (Table
   tab:dictionary, committed 11-23 ~10:55).
-- **Lane policy (the user, 11-23):** time budget per lane (Codex default 150 min via `CODEX_BUDGET_MIN`; Claude lanes:
-  post the checkpoint request myself), checkpoint review, then I decide continue / fresh lane / end (ask the user when
-  unsure); `rules/ORCH.md` "A lane's life", `rules/LANE.md` items 4, 7, K74.
+- **Lane policy (the user, 11-23 21:45):** NO time limit and NO checkpoints; no review while a lane runs; the referee
+  at the end; an unfinished lane is resumed or followed up on the referee's word (ask the user when unsure); record
+  each lane's and referee's usage (tokens, tool calls, duration) in LANES.md; prior-art findings stay in PRIOR_ART.md,
+  not in IDEAS.md. `rules/ORCH.md` "A lane's life", `rules/LANE.md` item 7, K74; IDEAS G1.
 - **M74** (prior-art check of I42, 11-23): answered negatively, no lane (`swarm/M74/PRIOR_ART.md`; CLAIM mod p). Its
   findings and the panel filter's Hensel checks need the short referee for checks without a lane (batch them).
 - **M79** (I44: D_h of E_T's component through M65's real jet over h = 1, numerical monodromy): check done (09:41,
@@ -102,7 +102,8 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
   30259526 M84-pcapck-65521 (-m 0, checkpointed). When they end: OUT rows, delete out/M84/*/*.ckpt/ckpt_*.dmtcp.
   The user (21:15) adopted all four: master for new long runs (CLAIM, cross-checked with 0.11.0) and the checkpoint
   driver are in rules/CLUSTER.md; M84 referee DONE 21:26 (REVIEW.md committed; driver Errors 2-4 + cmd binding: orchestrator fixes).
-  M83 RESUMED 21:20 (same session, budget 23:20; result_cp1.md kept). M77/Q2PLANE 65521: requeue died on node4100-c1;
+  M83 RESUMED 21:20 (same session; result_cp1.md kept); its 23:20 stop LIFTED 21:46 (new policy): runs until closed
+  or stuck, then result.md and its referee. M77/Q2PLANE 65521: requeue died on node4100-c1;
   resubmitted 30273740 with the checkpoint driver (out/M77/Q2PLANE_65521_r4/); 65519 30253035 running. The user declined for now: the edges-of-Z lane, moving P31 to mit_normal.
 - **Idea panel on (i)** (`rounds/R10/panel/`): dossier (64f252e); answers of Astra (073a490: certified real atlas of
   E_T with obstruction zeros; elliptic Positivstellensatz) and Opus (9a8dc75: one plane section of E_T, lifted along h

@@ -3,8 +3,8 @@
 #
 #   swarm/ORCH/codex_lane.sh <ID> <cores> [max_turns]      e.g.  swarm/ORCH/codex_lane.sh X1 16-19
 #   Model and effort: CODEX_MODEL=gpt-6-astra CODEX_EFFORT=ultra swarm/ORCH/codex_lane.sh ...  (defaults: config, xhigh)
-#   Time budget: CODEX_BUDGET_MIN (default 150): when it is reached and result.md is absent, the launcher posts a
-#   checkpoint request for the lane on the bulletin (rules/LANE.md item 7; the lane writes result.md and stops).
+#   No time limit (the user, 11-23): the lane stops when its question is answered, every variant is dead or its
+#   context is used up (rules/LANE.md item 7).
 #
 # The lane's brief must already be in swarm/<ID>/MISSION.md. The first turn starts a Codex session; further turns
 # (only if max_turns > 1, default 1) resume it with "continue" until one of these holds:
@@ -15,8 +15,8 @@
 # If the last turn ended without result.md (and no stop file), one short final turn asks the lane to write it now.
 # Logs: swarm/.state/codex_<ID>.jsonl (events), swarm/.state/codex_<ID>.log (one line per turn),
 #       swarm/.state/<ID>.thread (session id), swarm/.state/<ID>.last.md (last message of the last turn).
-# To continue an existing session after a checkpoint (rename result.md to result_cp<n>.md first):
-#   CODEX_THREAD=<id> CODEX_RESUME_MSG=<file with the focused message> CODEX_BUDGET_MIN=<min> swarm/ORCH/codex_lane.sh ...
+# To continue an existing session after its referee (rename result.md to result_<n>.md first):
+#   CODEX_THREAD=<id> CODEX_RESUME_MSG=<file with the focused message> swarm/ORCH/codex_lane.sh ...
 set -u
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$ROOT" || exit 1
@@ -33,11 +33,9 @@ CFG=(-c sandbox_mode=\"workspace-write\" -c "sandbox_workspace_write.writable_ro
      -c model_reasoning_effort=\"$EFFORT\")
 [ -n "$MODEL" ] && CFG+=(-c model=\"$MODEL\")
 log() { printf '%s %s\n' "$(date '+%m-%d %H:%M:%S')" "$*" >> "$S/codex_$id.log"; }
-BUDGET=${CODEX_BUDGET_MIN:-150}
-BUDGET_LINE="Your time budget ends at $(date -d "+$BUDGET min" '+%m-%d %H:%M') ($BUDGET minutes after this launch): when it \
-is reached, or the orchestrator posts a checkpoint request for you on the bulletin, finish the current step, start no new \
-long runs, write swarm/$id/result.md (rules/LANE.md item 7, with 'Next steps') and stop. If your question is answered \
-earlier, stop then; list new questions under Next steps instead of starting them."
+STOP_LINE="There is no time limit: stop when your question is answered, every variant is dead, your context is \
+nearly used up, or the orchestrator asks you to stop on the bulletin; then write swarm/$id/result.md (rules/LANE.md \
+item 7, with 'Next steps'). Do not move on to new questions: list them under Next steps instead of starting them."
 
 FIRST="You are agent $id of a research swarm working in this repository (git branch swarm). You are a Codex agent \
 running non-interactively: nobody will answer questions, so decide for yourself and record your reasoning.
@@ -53,20 +51,19 @@ checkout, reset, stash, push or pull yourself. Never install packages. Stay insi
 - Run Python only through swarm/sw run $id ... (it pins your cores $cores and sets thread counts). Long runs: set \
 SW_TIMEOUT (at most 10800) and write their output to a file in swarm/$id/runs/; keep polling it, and do not end your \
 turn while one of your runs is still going.
-- Keep swarm/$id/NOTES.md current; sync at least every 10-15 minutes of work and after every notable result.
+- Keep swarm/$id/NOTES.md current; sync about every 30 minutes of work and after every notable result.
 - Evidence standards are in rules/COMMON.md: a LEMMA needs a written proof in your directory, numerics are CLAIMs, report \
 negative results plainly, and state hypotheses exactly.
 - Regenerable outputs go into swarm/$id/scratch/ (git-ignored); commit the generator, the command and the sha256. \
 Checks you or your sub-agents run on your own work are internal, never 'independent': the referee checks your work.
 - A run stopped by a timeout or the local memory cap is an unfinished run, not a result: report it as unfinished, \
 with what it would need (longer SW_TIMEOUT, more SW_MEM_GB, or a cluster request), never as 'no answer' or DEAD.
-- $BUDGET_LINE
-- When the lane is finished (its question answered, every variant dead, or the budget or a checkpoint request \
-reached), write swarm/$id/result.md as rules/LANE.md item 7 says (with its section 'Next steps'), sync it, and stop."
+- $STOP_LINE
+- When the lane is finished (its question answered, every variant dead, or your context nearly used up), write swarm/$id/result.md as rules/LANE.md item 7 says (with its section 'Next steps'), sync it, and stop."
 
 NEXT="Continue your lane $id where you left off. First check git status -- swarm/$id and your run outputs, sync \
 anything uncommitted, re-read swarm/$id/NOTES.md, skim new bulletin lines (swarm/sw read $id), then carry on. Same \
-rules as before. $BUDGET_LINE If the lane is finished, write swarm/$id/result.md, sync, and stop."
+rules as before. $STOP_LINE If the lane is finished, write swarm/$id/result.md, sync, and stop."
 WRAP="Your turn ended without swarm/$id/result.md. Write it now with what you have, as rules/LANE.md item 7 says \
 (results with evidence levels and files, unfinished runs, pending cluster requests, Next steps), sync it, and stop. \
 Start no new computations."
@@ -74,16 +71,8 @@ Start no new computations."
 thread=${CODEX_THREAD:-}
 if [ -n "${CODEX_RESUME_MSG:-}" ]; then   # first turn of a resumed session: the orchestrator's focused message
   [ -n "$thread" ] && [ -f "$CODEX_RESUME_MSG" ] || { echo "CODEX_RESUME_MSG needs CODEX_THREAD and a file" >&2; exit 2; }
-  NEXT="$(cat "$CODEX_RESUME_MSG") $BUDGET_LINE"
+  NEXT="$(cat "$CODEX_RESUME_MSG") $STOP_LINE"
 fi
-# The budget timer: at the budget, if result.md is absent, post the checkpoint request the lane reads at its next sync.
-( sleep $((BUDGET * 60))
-  if [ ! -f "swarm/$id/result.md" ]; then
-    swarm/sw post ORCH INFO "$id: checkpoint: your time budget ($BUDGET min) is reached. Finish the current step, start no new long runs, write swarm/$id/result.md with 'Next steps' (rules/LANE.md item 7), sync, and stop." >/dev/null 2>&1
-    log "budget of $BUDGET min reached: checkpoint request posted"
-  fi ) &
-timer=$!
-trap 'pkill -P "$timer" 2>/dev/null; kill "$timer" 2>/dev/null' EXIT
 quick=0; turn=0
 while [ "$turn" -lt "$max" ]; do
   [ -f "swarm/$id/result.md" ] && { log "result.md present: lane finished"; break; }

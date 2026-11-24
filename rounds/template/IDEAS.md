@@ -3,7 +3,7 @@ Last updated <YYYY-MM-DD HH:MM> by <agent>
 # Round <n>: ideas and unexplained regularities
 
 So that no idea is lost (`rules/ORCH.md`, "A round's life"). Every idea raised in or carried into the round gets an
-entry: from panels, lanes (`result.md` open ends), referees' leads, prior-art checks, the user, the orchestrator. The
+entry: from panels, lanes (`result.md` open ends), referees' leads, the user, the orchestrator. The
 ledger lists observations that hold in the data but that nobody can explain yet; they are candidate questions for
 exploration lanes. Rewrite an entry when its state changes; do not append. A tried idea gets a brief verdict and a
 pointer to the lane's and the referee's files, not the details. Numbers are kept when an entry is carried over; what

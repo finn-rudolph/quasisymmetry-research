@@ -1,4 +1,4 @@
-Last updated 2026-11-23 21:25 by the referee of M84 (Claude Opus 5.5)
+Last updated 2026-11-23 21:47 by the orchestrator (Claude Opus 5.5)
 
 # Knowledge base: index (read by every agent at start)
 
@@ -285,9 +285,8 @@ superseded them, the commit that still holds the text); every index line states 
   repeated, 4 of 9 carried a wrong premise: let a check measure the first test, read `attempts.md` before drafting,
   and source every premise a brief states as fact.
 - K74 [lane] Lane length (Codex lanes, rounds 9-10): early stops misread local limits as results, and a push to run
-  long made X41 run 7.5 h past its answered question: a time budget per lane with a checkpoint where the orchestrator
-  decides whether the session continues; a lane stops when its question is answered; local-limit stops are
-  unfinished runs.
+  long made X41 run 7.5 h past its answered question; depth pays: no time limit and no checkpoints (the user, 23 Nov),
+  a lane stops when its question is answered, local-limit stops are unfinished runs, the referee at the end.
 - K76 [lane][git] A Codex lane's artifacts and escalation (X41): 615 MB committed in parts below 2 MB, its own
   sub-agent audits called "independent", cluster requests that ran 5-26 s: regenerable outputs into the git-ignored
   `scratch/` (generator + hash committed); a lane's own checks are internal and never replace the referee's.

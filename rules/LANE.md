@@ -1,4 +1,4 @@
-Last updated 2026-11-23 07:26 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-23 21:47 by the orchestrator (Claude Opus 5.5)
 
 # Rules for lanes
 
@@ -40,18 +40,18 @@ If `swarm/<ID>/NOTES.md` exists, continue from it; do not redo it.
    lane's work without a new angle; check `knowledge/attempts.md` and `knowledge/INDEX.md` first.
 7. **End.** Stop when (a) you have a verified `FOUND` or a complete proof, or your brief's question is answered
    (do not move on to new questions: list them under Next steps), (b) your context is nearly used up, (c) every
-   variant is dead, or (d) your time budget (in your brief) is reached or the orchestrator posts a checkpoint request
-   for you on the bulletin: then finish the current step, start no new long runs, and stop. Before stopping write
+   variant is dead, or (d) the orchestrator or the user asks you to stop (on the bulletin or by message): then finish
+   the current step, start no new long runs, and stop. There is no time limit. Before stopping write
    `swarm/<ID>/result.md` (results with evidence levels and files, what failed and why, unfinished runs, pending
    cluster requests, and a section "Next steps": what you would do next, how long it would take, with which
-   resources), sync, and return a short final message. The orchestrator decides whether the same session
-   continues, a fresh lane takes over, or the lane ends.
+   resources), sync, and return a short final message. A referee then reviews your work; with its review the
+   orchestrator decides whether the same session continues, a fresh lane takes over, or the lane ends.
    An exploration lane (its brief says so) has no required result: it stops when its ideas are explored or (b)
    applies, and its `result.md` records what it tried, what it observed and what it suggests. For the suggestions, 
    you should think about the next promising routes to explore and other possible uses of any tools you developed.
    Every lane's `result.md` has a short section "What this says about the structure" (graded, usually heuristic) and 
    lists the new ideas and the observations it could not explain; the orchestrator carries them into the round's
-   `IDEAS.md`. A lane that has stopped is resumed only by the orchestrator, after a checkpoint.
+   `IDEAS.md`. A lane that has stopped is resumed only by the orchestrator, after the referee's review.
 
 ## Cluster requests
 

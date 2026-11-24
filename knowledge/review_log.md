@@ -490,3 +490,10 @@ By the referee of M84 (`swarm/M84/REVIEW.md`, Knowledge changes). One row per en
 | INDEX tool pitfalls | - | rewritten (msolve bullet, cluster bullet, workstation bullet) | master's silent forms; engine identity (`-V`) and checkpoint-tag reuse; `ulimit -v` against FLINT |
 | attempts.md | A | (ii-a) first target: M84 line | M84 refereed; plane runs pending |
 
+## Orchestrator, lane policy (23 Nov)
+
+By the orchestrator on the user's instruction (no time limit and no checkpoints for lanes). One row per entry touched.
+
+| Entry | File | Action | Reason |
+|---|---|---|---|
+| K74 | P | rewritten (title, lesson's rules sentence, evidence line; index line) | the user dropped time budgets and checkpoint reviews; the referee at the end stays; usage recorded per lane |
