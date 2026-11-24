@@ -1,4 +1,4 @@
-Last updated 2026-11-23 21:47 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-24 10:03 by the orchestrator (Claude Opus 5.5)
 
 # Rules for lanes
 
@@ -26,13 +26,13 @@ If `swarm/<ID>/NOTES.md` exists, continue from it; do not redo it.
    `swarm/sw sync <ID> <TAG> "<one line>"` (posts the line, commits your directory, shows what others posted). Act on
    news only if it changes your work. Sync at once after any notable result, positive or negative.
 4. **Running code.** `swarm/sw run <ID> script.py [args]` (project Python, your cores, 3 GB, 15 min;
-   `SW_TIMEOUT=<s>` for longer runs in the background, `SW_MEM_GB=<n>` up to 6 for one run at a time). One heavy
-   process at a time. Save output as `.txt` or `.json`, nothing larger than 2 MB. Regenerable outputs (what a
+   `SW_TIMEOUT=<s>` for longer runs in the background, `SW_MEM_GB=<n>` for one run at a time, up to the RAM
+   available at its start less 1 GB, at least 6: check `free -g`; the user, 11-24). One heavy process at a time. Save output as `.txt` or `.json`, nothing larger than 2 MB. Regenerable outputs (what a
    committed script reproduces: intermediate data, checkpoints, solver answers) go into `swarm/<ID>/scratch/`, which
    git ignores; commit the generator, the command and the output's sha256 in a small `.txt`. Logs, small answers and
    proofs that your claims cite stay committed (knowledge K69). A run stopped by a local limit (timeout, memory) is
    an unfinished run, not a result: report it as unfinished, with what it would need (a longer `SW_TIMEOUT` up to
-   10800, `SW_MEM_GB` up to 6, or a cluster request), never as "no answer" or `DEAD`.
+   10800, a larger `SW_MEM_GB`, or a cluster request), never as "no answer" or `DEAD`.
 5. **Economy.** Read references by line range, never whole long files; keep script output short; do not print large
    arrays or long expressions.
 6. **Pivot.** When an approach fails, post `DEAD` with the reason and its exact scope (what was shown to fail, under
