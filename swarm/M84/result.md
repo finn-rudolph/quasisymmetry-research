@@ -40,11 +40,13 @@ numerical facts about single runs on shared nodes; `[1]` answers are CLAIM about
 - Groebner.jl traces do not transfer between our 16-bit primes (above); its first long run was killed by me because
   its output was buffered (no result lost; rerun with flushing).
 
-## Cluster jobs still queued or running at the end (all mit_preemptable, outputs under `out/M84/`)
+## Cluster jobs still running at the end (all mit_preemptable, outputs under `out/M84/`)
 
-- 30259526 M84-pcapck-65521: 0.11.0, IIA10W plane, `-m 0`, DMTCP image every 2 h; 16 cores, 380G, 48 h. Pending.
-- 30256470 M84-mplane-65521, 30256472 M84-mplane-65519: master, IIA10W plane, `-m 300`; 16 cores, 250G, 24 h.
-  Pending.
+- 30256470 M84-mplane-65521: master, IIA10W plane at 65521, `-m 300`; node5203 since 19:43 (plane since 19:44:52);
+  16 cores, 250G, 24 h. [STATE]
+- 30256472 M84-mplane-65519: master, the same plane at 65519; node4504 since 19:46. [STATE]
+- 30259526 M84-pcapck-65521: 0.11.0, the plane at 65521, `-m 0`, DMTCP image every 2 h; node3600 since 19:48:54;
+  16 cores, 380G, 48 h. [STATE]
 - Delete after they end: `out/M84/*/*.ckpt/ckpt_*.dmtcp` (as large as msolve's memory).
 
 ## Next steps

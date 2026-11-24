@@ -1,0 +1,8 @@
+# 2026-11-23T20:04:09-05:00 julia -t 4 swarm/M84/gb_trace.jl plain iiaW_65521_l1.ms (da614562); cores 16-19, 5 GB cgroup cap
+Groebner.jl 0.10.11, Julia 1.12.1, threads 4, mode plain
+input iiaW_65521_l1.ms: 7 variables, 24 polynomials, 44531 terms
+after warm-up: maxrss 0.73 GB
+STEP groebner iiaW_65521_l1.ms p=65521: 231.1 s, UNIT, maxrss 4.35 GB
+rc=0
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 4:02.36
+	Maximum resident set size (kbytes): 4563964
