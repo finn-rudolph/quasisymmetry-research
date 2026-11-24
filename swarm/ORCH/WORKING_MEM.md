@@ -104,7 +104,7 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
   driver are in rules/CLUSTER.md; M84 referee DONE 21:26 (REVIEW.md committed; driver Errors 2-4 + cmd binding: orchestrator fixes).
   M83 RESUMED 21:20 (same session; result_cp1.md kept); its 23:20 stop LIFTED 21:46 (new policy): runs until closed
   or stuck, then result.md and its referee.
-- **11-24 07:10** (workstation slept ~22:10-06:55): M84's jobs DONE (OUT rows): master UNIT on the IIA10W plane at 65521
+- **11-24 07:00** (workstation slept ~22:10-06:55): M84's jobs DONE (OUT rows): master UNIT on the IIA10W plane at 65521
   (7.4 h) and at **65519** (6.1 h; CLAIM until 0.11.0's 30237132 ends, ~14 h of ~23 h at 07:00; then ONE cluster-result
   check for M84/MPLANE + PCAPCK + M61/IIA10W 65519d -> fact f55883cb); -m 0 plane UNIT 6.4 h; images deleted. Driver
   fix tested (ORCH/ckfix: all four cases pass). M81/ARCS done, copied to swarm/M81/scratch/cl/; its cluster-result
