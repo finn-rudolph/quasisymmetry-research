@@ -1,0 +1,20 @@
+cluster_out.py copy of job 30353966 (request M83/RECON400), 11-24 12:14 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30353966|M83-RECON400-Bn|mit_preemptable|COMPLETED|0:0|01:01:05|1-00:00:00|2026-11-24T11:11:45|2026-11-24T12:12:50|1|node3406|16|64G||~/orcd/scratch/orch/mhd_m83b|~/orcd/scratch/orch/mhd_m83b/../out/M83/RECON400/Bn.out
+30353966.batch|batch||COMPLETED|0:0|01:01:05||2026-11-24T11:11:45|2026-11-24T12:12:50||node3406|16||10335136K||
+30353966.extern|extern||COMPLETED|0:0|01:01:05||2026-11-24T11:11:45|2026-11-24T12:12:50||node3406|16||||
+
+== Slurm log Bn.out (1053 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd_m83b/../out/M83/RECON400/Bn.out
+host node2427 job 30353966 restart 0 start 2026-11-24T11:05:09-05:00 checkout 78d3fd11: M83_SCRATCH=../out/M83/RECON72/scr_Bn swarm/ORCH/cluster/m83_recon_more.sh Bn 1 400 16 900
+== m83_recon_more Bn k=1: 400 CRT primes (smallest 2147475277); 2026-11-24 11:05
+[2026-11-24T11:06:07.186] error: *** JOB 30353966 ON node2427 CANCELLED AT 2026-11-24T11:06:07 DUE TO PREEMPTION ***
+host node3406 job 30353966 restart 1 start 2026-11-24T11:11:47-05:00 checkout 78d3fd11: M83_SCRATCH=../out/M83/RECON72/scr_Bn swarm/ORCH/cluster/m83_recon_more.sh Bn 1 400 16 900
+== m83_recon_more Bn k=1: 400 CRT primes (smallest 2147475277); 2026-11-24 11:11
+line systems ready: 11:32
+exact rows: sha256 248c1ead32914174 (local: 248c1ead32914174)
+toric chart Bn, theta = n, k = 1, order a2,a3,sig,mp,zg,n,t: minimal leading monomials (without zg) 21; reconstructed from 400 primes (12400 bits); largest numerator/denominator 6200 bits (bound 6200); failures 54435 (must be 0)
+RECONSTRUCTION FAILED (more primes needed): no verification run
+rc=0 end 2026-11-24T12:12:50-05:00
+
