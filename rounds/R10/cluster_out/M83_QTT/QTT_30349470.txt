@@ -1,0 +1,18 @@
+cluster_out.py copy of job 30349470 (request M83/QTT), 11-24 11:05 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30349470|M83-QTT-recon|mit_preemptable|COMPLETED|0:0|00:00:10|2-00:00:00|2026-11-24T11:01:47|2026-11-24T11:01:57|0|node1455|32|256G||~/orcd/scratch/orch/mhd_m83|~/orcd/scratch/orch/mhd_m83/../out/M83/QTT/recon.out
+30349470.batch|batch||COMPLETED|0:0|00:00:10||2026-11-24T11:01:47|2026-11-24T11:01:57||node1455|32||248720K||
+30349470.extern|extern||COMPLETED|0:0|00:00:10||2026-11-24T11:01:47|2026-11-24T11:01:57||node1455|32||||
+
+== Slurm log recon.out (768 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd_m83/../out/M83/QTT/recon.out
+host node1455 job 30349470 restart 0 start 2026-11-24T11:01:49-05:00 checkout 765ee61c: M83_SCRATCH=../out/M83/QTT/scr_fams swarm/M83/cluster/job.sh recon qtT 6 28 32 40000
+== job.sh recon qtT 6 28 32 40000; 2026-11-24 11:01; msolve ~
+exact rows: sha256 248c1ead32914174 (local: 248c1ead32914174)
+rows_full.py: 23 rows, 36696 terms -> ../out/M83/QTT/scr_fams/rows_Q_full.json
+toric chart qtT, theta = T, k = 6, order Up,Vp,R,Y,zg,T,t: minimal leading monomials (without zg) 24; reconstructed from 28 primes (868 bits); largest numerator/denominator 434 bits (bound 434); failures 1474 (must be 0)
+RECONSTRUCTION FAILED (more primes needed): no verification run
+== end rc=0 2026-11-24 11:01
+rc=0 end 2026-11-24T11:01:57-05:00
+

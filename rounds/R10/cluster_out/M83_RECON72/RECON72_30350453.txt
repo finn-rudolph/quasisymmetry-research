@@ -1,0 +1,26 @@
+cluster_out.py copy of job 30350453 (request M83/RECON72), 11-24 11:05 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30350453|M83-RECON72-Bs|mit_preemptable|COMPLETED|0:0|00:11:15|12:00:00|2026-11-24T10:51:02|2026-11-24T11:02:17|2|node2809|16|64G||~/orcd/scratch/orch/mhd_m83|~/orcd/scratch/orch/mhd_m83/../out/M83/RECON72/Bs.out
+30350453.batch|batch||COMPLETED|0:0|00:11:15||2026-11-24T10:51:02|2026-11-24T11:02:17||node2809|16||1258256K||
+30350453.extern|extern||COMPLETED|0:0|00:11:15||2026-11-24T10:51:02|2026-11-24T11:02:17||node2809|16||||
+
+== Slurm log Bs.out (1703 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd_m83/../out/M83/RECON72/Bs.out
+host node3616 job 30350453 restart 0 start 2026-11-24T10:31:27-05:00 checkout 765ee61c: M83_SCRATCH=../out/M83/RECON72/scr_Bs swarm/M83/cluster/job.sh recon Bs 1 72 16 900
+== job.sh recon Bs 1 72 16 900; 2026-11-24 10:31; msolve ~
+[2026-11-24T10:33:09.052] error: *** JOB 30350453 ON node3616 CANCELLED AT 2026-11-24T10:33:09 DUE TO PREEMPTION ***
+host node4417 job 30350453 restart 1 start 2026-11-24T10:40:43-05:00 checkout 765ee61c: M83_SCRATCH=../out/M83/RECON72/scr_Bs swarm/M83/cluster/job.sh recon Bs 1 72 16 900
+== job.sh recon Bs 1 72 16 900; 2026-11-24 10:40; msolve ~
+exact rows: sha256 248c1ead32914174 (local: 248c1ead32914174)
+rows_full.py: 23 rows, 36696 terms -> ../out/M83/RECON72/scr_Bs/rows_Q_full.json
+[2026-11-24T10:46:48.089] error: *** JOB 30350453 ON node4417 CANCELLED AT 2026-11-24T10:46:48 DUE TO PREEMPTION ***
+host node2809 job 30350453 restart 2 start 2026-11-24T10:51:04-05:00 checkout 765ee61c: M83_SCRATCH=../out/M83/RECON72/scr_Bs swarm/M83/cluster/job.sh recon Bs 1 72 16 900
+== job.sh recon Bs 1 72 16 900; 2026-11-24 10:51; msolve ~
+exact rows: sha256 248c1ead32914174 (local: 248c1ead32914174)
+rows_full.py: 23 rows, 36696 terms -> ../out/M83/RECON72/scr_Bs/rows_Q_full.json
+toric chart Bs, theta = n, k = 1, order a2,a3,sig,m,zg,n,t: minimal leading monomials (without zg) 16; reconstructed from 72 primes (2232 bits); largest numerator/denominator 1116 bits (bound 1116); failures 6480 (must be 0)
+RECONSTRUCTION FAILED (more primes needed): no verification run
+== end rc=0 2026-11-24 11:02
+rc=0 end 2026-11-24T11:02:17-05:00
+
