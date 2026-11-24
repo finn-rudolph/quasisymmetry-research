@@ -1,4 +1,4 @@
-Last updated 2026-11-23 21:47 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-24 08:32 by the cluster-result checker of M81/ARCS (Claude Opus 5.5)
 
 # Knowledge base: index (read by every agent at start)
 
@@ -143,7 +143,7 @@ superseded them, the commit that still holds the text); every index line states 
   plane calibration (M51's referee); the named calibration (M48's chart AN) timed out, so direct DRL F4 for (i) is
   closed. CORE10's split charts and the weighted order not tried on the cluster; (ii-a)'s split core closed only its
   special chart (K18). One plane (h0 = 3, stage 11) was decided mod p by certificates (K67, X38).
-- K66 [AX][real] (AX)(i) over R: no real mechanism inside D_ell: det S changes sign, E_T(R) is not empty (1237
+- K66 [AX][real] (AX)(i) over R: no real mechanism inside D_ell: det S changes sign, E_T(R) is not empty (1464
   certified points over h = 1, all excluded by stage 10, every row taking both signs: M81), two triples of stage-10 rows
   vanish at real points (certified); reality enters Theorem 1 only through the scope D_ell.
 - K71 [AX] Stage 10 of (AX)(i) is five explicit functions on the stage-9 cover (M63), explicit at every stage (X39) and

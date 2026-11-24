@@ -1,4 +1,4 @@
-Last updated 2026-11-23 21:25 by the referee of M84 (Claude Opus 5.5)
+Last updated 2026-11-24 08:32 by the cluster-result checker of M81/ARCS (Claude Opus 5.5)
 
 # Knowledge reviews
 
@@ -497,3 +497,13 @@ By the orchestrator on the user's instruction (no time limit and no checkpoints 
 | Entry | File | Action | Reason |
 |---|---|---|---|
 | K74 | P | rewritten (title, lesson's rules sentence, evidence line; index line) | the user dropped time budgets and checkpoint reviews; the referee at the end stays; usage recorded per lane |
+
+## Cluster-result check of M81/ARCS (24 Nov)
+
+By the cluster-result checker of M81/ARCS (`swarm/M81/REVIEW.md`, cluster-result check). One row per entry touched.
+
+| Entry | File | Action | Reason |
+|---|---|---|---|
+| K66 | M | numbers and scope rewritten (1464 points, 23 arc points, the cluster arcs; "not tested" list; index line) | cluster M81/ARCS: 227 more certified real E_T points over h = 1, all excluded by stage 10; arcs through all 1127 |
+| K46 | T | one clause added to the tracker bullet (re-tracked arcs leave the recorded path; certify and compare); scope, evidence | 4 of 195 re-tracked cluster half-arcs diverged (code version, machine) |
+| attempts.md | A | (AX)(i): M81 line, the cluster outcome | M81/ARCS checked |

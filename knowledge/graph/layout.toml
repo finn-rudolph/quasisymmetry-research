@@ -238,6 +238,8 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "b86eef18",  # E_T(R) meets h = 1 in at least 1127 points, 434 in D_ell (M79)
   "141d5b89",  # E_T(R) meets h = 1 in at least 1237 points, 544 in D_ell (M79, M81)
   "9ce2c912",  # Stage 10 excludes the 1237 certified real E_T jets over h = 1 (M81)
+  "9afce359",  # E_T(R) meets h = 1 in at least 1464 points, 572 in D_ell (M79, M81)
+  "b439afee",  # Stage 10 excludes the 1464 certified real E_T jets over h = 1 (M81)
   "d3459ac5",  # Real common zeros of three stage-10 rows in D_ell (M65)
   "09dced9c",  # F1..F4 have no common zero on the stage-9 cover (M67)
   "322e3b60",  # The h0 = s0 escape goes to the cusp z5 (M46 Prop. 5)

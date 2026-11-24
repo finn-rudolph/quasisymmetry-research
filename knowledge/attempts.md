@@ -1,4 +1,4 @@
-Last updated 2026-11-23 21:25 by the referee of M84 (Claude Opus 5.5)
+Last updated 2026-11-24 08:32 by the cluster-result checker of M81/ARCS (Claude Opus 5.5)
 
 # Knowledge base: ledger of attempts per open statement
 
@@ -249,9 +249,12 @@ D_ell = {g0 s0 != 0, g0 (g0 - 4h0 + 4s0) > 0} ([[6394de0d|Scope of (AX) in Theor
   ([[9ce2c912|Stage 10 excludes the 1237 certified real E_T jets over h = 1 (M81)]], exact; the referee reran all
   1237 in own code and M65's msolve construction at a sample); no row sign-definite; along the arcs every row changes
   sign and no common near-zero away from g s ~ 0 (numerical); the rows' size falls with |g| (a fit, not a law).
-  Stopped: budget; cluster M81/ARCS (all 1127 starts, no stop at D_ell's boundary) pending. Scope: points and
-  truncated arc pieces, not components; no completeness (Route B's wall). `swarm/M81/result.md`,
-  `swarm/M81/REVIEW.md`.
+  Stopped: budget. Cluster M81/ARCS (all 1127 starts, both directions, up to 20000 steps, no stop at D_ell's
+  boundary; 2004 half-arcs, 9.8e6 steps): 227 more certified points over h = 1 (28 in D_ell), all excluded with five
+  rows ([[b439afee|Stage 10 excludes the 1464 certified real E_T jets over h = 1 (M81)]], exact, referee's code and
+  the lane's refine.py); no common near-zero away from g s ~ 0, h ~ 0 (numerical; the ten smallest arc minima
+  certified non-zero). Scope: points and truncated arc pieces, not components; no completeness (Route B's wall).
+  `swarm/M81/result.md`, `swarm/M81/REVIEW.md` (cluster-result check).
 - Guard locus h0 = 0: AXh0 (M27, ran in round 7, stage 10, 65521): no answer in 22 h at 70 GB; M31 H9 (stage 9 on
   h0 = 0, 65521 only): H9i timeout at 5 h 33 min, 68 GB, the (ii-a) parts OOM-killed at 128 GB; M51's h0 = 0 core (41
   equations in 12 unknowns): degree-12 wall at 3 GB; census only (M41); M64's count: functions from stage 7, stage 9

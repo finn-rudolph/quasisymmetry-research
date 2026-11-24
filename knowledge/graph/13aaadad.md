@@ -5,7 +5,7 @@ kind = "finite statement"
 group = "Q2"
 tags = ["AX", "real"]
 status = "proved"
-updated = "2026-11-23 20:27 by the referee of M81 (Claude Opus 5.5)"
+updated = "2026-11-24 08:32 by the cluster-result checker of M81/ARCS (Claude Opus 5.5)"
 statement = """
 At the real invariant stage-9 jet y_T of M40's model over (h, g, s) = (1, 2.98762817159572731809...,
 1.15386001185080222168...) with v(y_T) in Pi(y_T) (the point refuting [[45dd7b17|(R_A) over R]]), the CORE10 stage-9
@@ -39,4 +39,4 @@ Over R at a certified point of D_ell: M40's stage-9 mechanism fails ((R_A), [[45
 still excludes the jet, the pattern of K7 and of [[c9108d5f|(R) fails at exceptional parameters]]. M65's numerical walk
 along E_T(R) (h in [0.405, 1.807], all in D_ell) keeps the five signs except core[6], which changes sign near
 h = 0.45 (numerical, M65 REVIEW verdict 7). Extended to every certified real point of E_T over h = 1 (this jet is
-one of them): [[9ce2c912|Stage 10 excludes the 1237 certified real E_T jets over h = 1 (M81)]].
+one of them): [[b439afee|Stage 10 excludes the 1464 certified real E_T jets over h = 1 (M81)]].

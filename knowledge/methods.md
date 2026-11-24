@@ -1,4 +1,4 @@
-Last updated 2026-11-23 21:28 by the referee of M84 (Claude Opus 5.5)
+Last updated 2026-11-24 08:32 by the cluster-result checker of M81/ARCS (Claude Opus 5.5)
 
 # Knowledge base: methods and tools
 
@@ -876,7 +876,10 @@ header. msolve usage: `rules/LANE.md`; cluster operations: `rules/CLUSTER.md`; l
     in a box that contains the first certificate's, and match exact invariants (nr2 = q/2 to 361 digits). A point
     certified at the midpoint parameters only says nothing for the rest of the parameter ball (M65's transport; M65
     REVIEW verdict 5, Errors 5);
-  - a pseudo-arclength tracker jumped sheets near folds: only certificates count;
+  - a pseudo-arclength tracker jumped sheets near folds: only certificates count; a float64 arc re-tracked on
+    another machine or with another code version leaves the recorded path at such spots (4 of 195 half-arcs of M81's
+    cluster run, two of them recovered with the old tangent rule): certify after re-tracking, compare the certified
+    point with the recorded one, reach a lost point through another arc that passes it;
   - pitfalls (M65): Python max() and < on overlapping arb balls are no order (a maximum returned the first ball); a
     Jacobian missing terms gave linear Newton convergence at a fixed rate and a failing Krawczyk at a correct zero
     (print the convergence history; test J against central differences); per-coordinate relative scaling stalls a
@@ -898,11 +901,12 @@ header. msolve usage: `rules/LANE.md`; cluster operations: `rules/CLUSTER.md`; l
     and uniqueness with limits in arb (256 bits), continue fibres in arb where float64 fails.
 - Scope: M40's `m40_float.py`, `m40_real.py`, `t13_real.py` (float64) against `t17`, `t18` (exact, 50 digits) at
   (1,6,1) and (1,6,3/5); M56 on (h, g) = (1, 6); M65 (E_T(R) on M56's Q-model, CORE10's real cover, 1600-4400 bits);
-  M79 (E_T over C at h = 1, about 5000 certified points); M81 (CORE10 at 1237 real E_T points, 400-1000 bits).
+  M79 (E_T over C at h = 1, about 5000 certified points); M81 (CORE10 at 1464 real E_T points, 400-1000 bits).
 - Evidence: exact against float comparison; M56 items refereed. Source: M40 `NOTES.md` (dead ends), `REVIEW.md`;
   `swarm/M56/REVIEW.md`; `swarm/M65/result.md` Sec. 5, `REVIEW.md` (verdicts 4-5, Errors 5); `swarm/M79/REVIEW.md`
-  (verdicts 1-2); `swarm/M81/result.md` Sec. 5, `REVIEW.md` (verdicts 2, 3, 8, 9); added 2026-11-19 by the referee of
-  M40; rewritten 2026-11-22 by the round-9 knowledge review, 2026-11-23 by the referees of M79 and M81
+  (verdicts 1-2); `swarm/M81/result.md` Sec. 5, `REVIEW.md` (verdicts 2, 3, 8, 9, cluster-result check); added
+  2026-11-19 by the referee of M40; rewritten 2026-11-22 by the round-9 knowledge review, 2026-11-23 by the referees
+  of M79 and M81, 2026-11-24 (re-tracking clause) by the cluster-result checker of M81/ARCS
 - Reopen if: a weighting of the jet coordinates by level brings the real jets to size O(1).
 
 ### K24. Calibrate before reading a numerical result as evidence

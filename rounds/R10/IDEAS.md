@@ -1,4 +1,4 @@
-Last updated 2026-11-23 21:47 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-24 08:32 by the cluster-result checker of M81/ARCS (Claude Opus 5.5)
 
 # Round 10: ideas and unexplained regularities
 
@@ -550,12 +550,14 @@ Map of the carried entries:
   excluded is evidence on E_T(R), not a proof (the arcs between the points remain).
 - First test: stage 10 at the certified points, seconds each (M65's `s11_transport.py` pattern).
 - State: tried by M81: worked as far as a sample can: stage 10 excludes every certified real point of E_T over h = 1,
-  1127 and 110 new ones (544 in D_ell), all five rows non-zero, exact ([[9ce2c912|Stage 10 excludes the 1237 certified
-  real E_T jets over h = 1 (M81)]], rerun by the referee in own code); along 750 truncated half-arcs through the 434
-  every row changes sign and no common near-zero shows away from g s ~ 0 (numerical). No completeness (Route B's
-  wall). Next: the cluster arcs M81/ARCS (pending); certified arcs (interval continuation of the pair (E_T point,
-  CORE10 point), one row's sign per box; M81 `result.md` Sec. 7 item 3); a second engine over R through M63's
-  F1..F5 (Sec. 7 item 6). `swarm/M81/result.md`, `swarm/M81/REVIEW.md` (verdicts 1-7).
+  1127, 110 new ones from the lane's arcs and 227 from the cluster arcs M81/ARCS (572 of the 1464 in D_ell), all five
+  rows non-zero, exact ([[b439afee|Stage 10 excludes the 1464 certified real E_T jets over h = 1 (M81)]], rerun by
+  the referee in own code); along the cluster's 2004 half-arcs through all 1127 (up to 20000 steps, no stop at D_ell's
+  boundary) every row changes sign and no common near-zero shows away from g s ~ 0 and h ~ 0 (numerical; the ten
+  smallest arc minima certified non-zero). No completeness (Route B's wall). Next: certified arcs (interval
+  continuation of the pair (E_T point, CORE10 point), one row's sign per box; M81 `result.md` Sec. 7 item 3); a
+  second engine over R through M63's F1..F5 (Sec. 7 item 6); the rows near g = 0 (U28). `swarm/M81/result.md`,
+  `swarm/M81/REVIEW.md` (verdicts 1-7, cluster-result check).
 
 ### I57. Certify other finite exceptional sets without locating them (source: `swarm/M80/result.md` Sec. 4 item 4, Sec. 6; `swarm/M80/REVIEW.md` verdicts 3-6)
 
@@ -914,7 +916,10 @@ Map of the carried entries:
 
 - Observation: at the 1127 certified real points of E_T over h = 1, log10 N = -7.8 + 1.9 log10 |g| (D_ell; 2.2
   outside; residual 1.6 decades), N = max over the five rows of |row| / (sum of |terms|); along M81's arcs the same
-  slope; every N < 1e-14 sits at |g| < 0.04 (numerical fit). On CORE10's stage-9 cover off E_T, at fixed (h, s) = (1,
+  slope; every N < 1e-14 sits at |g| < 0.04 (numerical fit). Along the cluster arcs (2004 half-arcs, 3.9e5 sampled
+  points with rows): log10 N = -8.8 + 2.0 log10|g| - 0.2 log10|s| - 1.0 log10|h| (scatter 1.7 decades); N < 1e-14
+  only where |g| < 0.08 or |s| or |h| < 0.05, N >= 1e-13.7 where |g|, |s|, |h| > 0.1 (numerical; at the smallest
+  minima certified, `swarm/M81/review/ref81_newpts_cl.txt`). On CORE10's stage-9 cover off E_T, at fixed (h, s) = (1,
   s0), the branches that reach g = 0 have core[8], core[5], core[9], core[6] proportional to g and core[17] tending to
   a non-zero value (1e-9.7 .. 1e-11.2 of its scale; three branches, s0 = -0.157, -1.388, 0.217), while other branches
   fall with slope 1.5-3.5 until they fold (numerical; `swarm/M81/review/ref81_gscan.txt`).

@@ -1,4 +1,4 @@
-Last updated 2026-11-23 20:27 by the referee of M81 (Claude Opus 5.5)
+Last updated 2026-11-24 08:32 by the cluster-result checker of M81/ARCS (Claude Opus 5.5)
 
 # M81 review (round 10): stage 10 at the certified real points of E_T over h = 1, and along their real arcs (I56)
 
@@ -252,12 +252,114 @@ item 6; the referee's FastPoly rerun is a second evaluator of CORE10, not of the
 
 ## Open ends
 
-- Cluster M81/ARCS (30244094, running; the arcs through all 1127 starts, no stop at D_ell's boundary, 20000 steps):
-  a cluster-result check when the output is copied (`swarm/M81/cluster/README.md`; summary by `summarize_arcs.py`).
-  Its crossings of h = 1 can be certified with `refine.py` (M81_H1=1) or my `review/ref81_newpts.py` (which also
-  audits the candidates) and would extend 141d5b89 and 9ce2c912 by a restatement.
+- Cluster M81/ARCS (30244094; the arcs through all 1127 starts, no stop at D_ell's boundary, 20000 steps): done;
+  checked in the cluster-result check at the end of this file (crossings certified with `review/ref81_newpts.py`
+  and `refine.py`; 141d5b89 and 9ce2c912 restated as 9afce359 and b439afee).
 - `rounds/R10/STRATEGY_i.md` Route B (line 105: "M81 has done the 1127 points over h = 1 (CLAIM, unrefereed)") and
   lines 54-55 are now stale (verdict 1); I did not edit the assessor's file.
 - Smallest next steps: certified arcs (interval continuation of the pair (E_T point, CORE10 point) with one row's sign
   per box; the lane's estimate 1e3 boxes per arc at 5 s); the vanishing order of the rows at g = 0 branch by branch
   (U28); I58 over C.
+
+## Cluster-result check of M81/ARCS (job 30244094), 2026-11-24
+
+By a fresh checker (Claude Opus 5.5; cores 16-19; about 2 h). Grades below are for the cluster job's output only.
+
+**Read:** `cluster/README.md`, `cluster/arcs_node.sh`, the JOBS rows of M81/ARCS (`rounds/R10/JOBS.md`), the stripped
+Slurm log `rounds/R10/cluster_out/M81_ARCS/ARCS_30244094.txt`, the node log `scratch/cl/arcs.30244094.log`, `arcs.py`
+at the submitted checkout 12a32a9 and now (`git diff 12a32a9 HEAD`), `summarize_arcs.py`, `make_starts.py`,
+`RUNS.txt`, verdicts 3, 5, 6 above, `review/ref81_newpts.py`, `review/ref81_check.py`, `refine.py`; the output
+`scratch/cl/arcs_all_sd0.jsonl` (785024011 bytes, sha256 d663e03987211cbd82a4958245071105b0669b9453aea90db7ba9c038cff333e,
+git-ignored).
+
+**Tools** (in `review/`): `ref81_arcs_cl.py` streams the file with `summarize_arcs.py`'s definitions (on the lane's
+local file it reproduces `arcs_summary.txt` line for line) and adds integrity, D_ell and crossing checks
+(`ref81_arcs_cl.txt`, 11 s); `ref81_newpts_cl.py` runs `ref81_newpts.work` unchanged, with M81_STOPDELL=0 (else the
+re-tracked arc stops at D_ell's boundary) and one re-track per half-arc, and compares the certified (g, s) with the
+cluster's crossing (`cl_dist`); `ref81_newpts_cl_summary.py review/runs/cl` writes `ref81_newpts_cl.txt` and
+`refine_cl.txt` from the run records in `review/runs/cl/` (0.6 MB). Args: `newpts_cl_args.txt` (230 crossings),
+`arcpts_cl_args.txt` (9 arc points), `refine_cl_args.txt`; reruns: `newpts_cl_hp_args.txt` (1000 bits, box 2^-300),
+`newpts_cl_oldtan_args.txt` (REF81_OLDTAN=1), `newpts_cl_alt_args.txt`. Wall time of the certification: 21 min on 4
+cores for the 230, about 30 min for the lane's refine.py at 226.
+
+C0. **The run is sound.** The node log has the README's command (`arcs_node.sh 62 20000 <out> all 0`: 62 workers,
+   20000 steps, all starts, M81_STOPDELL=0), rc 0, restart count 6; the last segment found 778 starts done and wrote
+   the other 349 (314 tracked, 35 skipped). `starts.json` at 12a32a9 has RUNS.txt's sha256 (c121666b...), unchanged
+   since. Output: 1127 lines, all parse, 1127 distinct start indices = `starts.json`, no duplicated or cut line after
+   the restarts; 1002 tracked, 125 skipped as covered, each skip consistent (an earlier line's arc crosses h = 1 at that
+   start within 1e-6); 2004 half-arcs, none ended in an error. The node rebuilt M70's cores (not hashed); re-tracked
+   on the workstation's cores the arcs reproduce the cluster's crossings (certified (g, s) within 6.4e-8 of the
+   cluster's float64 point, median 5.8e-12), so the curve is the same.
+   A finding about the job, harmless here: the Slurm log keeps only the last segment, and a requeued segment runs the
+   cluster checkout as it is when it starts, and rules/CLUSTER.md pulls the checkout before every submission (there
+   were submissions at 17:38-21:32, between this job's submission at 16:03 and its last start at 00:06). The output
+   carries two code versions: six half-arcs (file lines 28-194) end with a `last` record without rows, which only
+   12a32a9's `arcs.py` writes, and two arcs (21507 plus, 36271 minus) re-track to the cluster's points only with
+   12a32a9's tangent rule. So the first segments ran 12a32a9's `arcs.py`, later ones (probably) the current one. They
+   differ in the tangent (re-evaluated at the accepted point, or the corrector's last Jacobian) and in CORE10's
+   continuation thresholds (rows only); stops, crossing detection and polish are the same. The JOBS OUT row's "each
+   restart from scratch" is Slurm's view: `arcs.py` resumed from its output file.
+C1. **227 new real points of E_T over h = 1, 28 of them in D_ell; E_T(R) meets h = 1 in at least 1464 certified
+   points, 572 in D_ell. ACCEPTED (exact, computer-assisted, on M56's Q-model)**, the standard of verdict 3.
+   The arcs cross h = 1 2418 times: 1586 at the 1127, 832 elsewhere, i.e. 340 distinct points: all of M81's 110 (each
+   reached again) and 230 beyond the 1237 (28 in D_ell; 203 on half-arcs from starts outside D_ell; 57 after step
+   2000). `ref81_newpts.work` (re-track; Krawczyk on 'ET' at h = 1 in the M79 referee's engine, 400 bits, box 2^-120;
+   real midpoint; g s != 0 and the D_ell sign on the box; det C_{J,I} != 0) certifies 227 of the 230 at the cluster's
+   crossing: 222 directly; 21507 plus 10205 with the old tangent rule; the crossings of 3666 plus at steps 4729 and
+   5449 through 3666 minus (steps 2848, 3568), which passes the same points (re-tracked, 3666 plus ends in a step
+   failure near step 940);
+   53453 minus 3311 and 62276 plus 2974 (|g| or |s| < 2e-3) with CORE10 at 1000 bits (C2). Distinct: certified (g, s)
+   pairwise >= 2.5e-3, >= 3.5e-4 from the 1127, >= 5.8e-3 from the 110. **Not certified (numerical):** 82514 minus
+   2984, 169088 minus 8416 and 8701, all outside D_ell: with either tangent rule the re-tracked arc leaves the
+   cluster's path, no other half-arc reaches these points, and the points certified instead are known ones.
+C2. **Stage 10 excludes all 1464 certified real points of E_T over h = 1 (the 1237 of verdict 1 and the 227 of C1).
+   ACCEPTED (exact, computer-assisted), relative to M40's engine through M56's Q-model, CORE10 and the identification of
+   the CORE10 point by (nr2, ni2) = (q/2, -r/2): the standard of 13aaadad and 9ce2c912.** At each of the 227: exactly
+   one keeper of (nr2, ni2) among the elimination candidates (continued in arb), parametric Krawczyk PASS on M65's
+   FastPoly with the E_T box as parameter box, (nr2, ni2) balls overlapping (q/2, -r/2), all five rows certified (400
+   bits; 1000 bits at 53453 minus 3311, 62276 plus 2974, where 400 bits left CORE10's Krawczyk or core[17] open).
+   Second engine: the lane's `refine.py` (c10.py's elimination, Krawczyk and rows; M81_H1=1, M81_STOPDELL=0), run at
+   226 of the 227 (not 21507 plus 10205, which needs the old tangent rule): at 225 E_T PASS, all five rows certified,
+   (nr2, ni2) matched to >= 106 digits, **signs equal to mine at all 225** (`refine_cl.txt`); at 153789 plus 573
+   (s = -1.0e-3) refine.py's own E_T driver returns a NaN box at 400 and at 1000 bits (a driver failure there, no
+   disagreement; my driver certifies the point at 400 bits). Sign patterns:
+   all 32 among the 227, 16 among the 28 in D_ell; certified N = max |row| / f_abs from 1e-19.2 (near g s = 0) up,
+   in D_ell >= 1e-14.2 (46991 plus 4936, g = -0.0046). Footing as 9ce2c912: uniqueness of the match is checked among
+   the candidates, not over the whole real fibre (verdict 2).
+C3. **Ten arc points at the smallest minima of N: excluded, exact at the points.** The interior half-arc minima with
+   N <= 1e-13.5 and the two smallest sampled points in D_ell away from g, s, h ~ 0 (`arcpts_cl_args.txt`), certified
+   at refine.py's dyadic h* by the same chain: E_T PASS, one keeper, Krawczyk, all five rows certified (61309 plus
+   at 1000 bits; 36271 minus re-tracked with the old tangent rule; its default re-track gave a point 2.3e-2 away, N
+   1e-12.4, also certified). The certified N equals the float64 N of the arc within 0.06 decades: 60914 plus (h, g,
+   s) = (1.829, 0.055, -1.642), outside D_ell, 1e-14.70; 43539 plus and 46998 plus (2.07-2.11, -0.050..-0.052,
+   -1.48..-1.51), D_ell, 1e-14.97 and 1e-14.94; 61309 plus 1e-13.97; 36271 minus (4.769, -0.061, -0.563), D_ell,
+   1e-13.90; 72503 plus 1e-13.71; 35891 plus and 34841 minus (8.4-8.5, -0.38, 3.24-3.27), D_ell, 1e-13.64; 48283 minus
+   (10.27, -0.141, 4.64), D_ell, 1e-13.55. With verdict 5's thirteen, 23 certified arc points.
+C4. **The arcs: accepted as numerical (float64, uncertified continuation), with verdict 6's limits** (`ref81_arcs_cl.txt`).
+   Ends: |X| large 1148, step failure 627, MAXSTEPS 139, g, s or h = 0 89, closed 1; 9.78e6 steps (9 times the local
+   run), h in [0.0002, 108], 14894 h-turning points passed; the starts fall into 915 groups joined by arcs (at most 4
+   each). D_ell: 167 boundary crossings on 135 half-arcs; 63 half-arcs from starts outside D_ell enter it (4364 sampled
+   points in D_ell that the local run did not see, N median 1e-9.9). Rows: every row changes sign (7119 net sign
+   changes); at the 4782 net changes away from g, s, h ~ 0 with the other four rows resolved (1375 in D_ell) the
+   other four are >= 1e-13.9. Half-arc minima of N below 1e-15 only at g s ~ 0 (minimum 1e-17.5); interior minima
+   >= 1e-14.76 (60914 plus, |g| = 0.055), in D_ell >= 1e-13.90. On the 3.9e5 sampled points with rows: N >= 1e-13.7
+   wherever |g|, |s|, |h| > 0.1, N < 1e-14 only at |g| < 0.08 or |s| or |h| < 0.05; fit log10 N = -8.81 + 1.98
+   log10|g| - 0.23 log10|s| - 0.98 log10|h| (scatter 1.73 decades). So the README's first expected answer holds in
+   this form: no candidate common zero of the five rows away from the guard loci g s = 0, h = 0 on these pieces; the
+   smallest values sit near g = 0 (U28) and are certified non-zero where checked (C3). Pieces, not components; no
+   completeness (Route B's wall).
+
+**Graph changes:** new 9afce359 "E_T(R) meets h = 1 in at least 1464 points, 572 in D_ell (M79, M81)" (supersedes
+141d5b89; evidence C1, with verdict 3 covering the 1237 and M79 verdict 6 the 1127) and b439afee "Stage 10 excludes
+the 1464 certified real E_T jets over h = 1 (M81)" (supersedes 9ce2c912; evidence C2-C3, with verdict 1 covering the
+1237); 141d5b89 and 9ce2c912: status superseded, notes (9ce2c912 now depends on 9afce359); notes pointing to the new
+facts in 30948700 (also the arcs), 45dd7b17, 13aaadad, dd5bb762, b86eef18; `layout.toml`. `swarm/sw facts check`:
+0 errors, 1 known warning (0e3b3ff8).
+
+**Knowledge changes:** K66 (numbers, scope, the "not tested" list; index line), K46 (re-tracking clause, scope),
+`attempts.md` (the M81 line), `review_log.md` (a section); `rounds/R10/IDEAS.md`: I56 state, U28 observation.
+
+**Open ends:** the three uncertified crossings (outside D_ell; a re-track that follows the cluster's path, e.g. with
+smaller steps near the divergence, would reach them); certified arcs (verdict 6's next step) remain the way from
+points to a statement on E_T(R) ∩ D_ell. For the orchestrator: a resumable job should pin its code (a checkout per
+job, or the commit logged at each segment start); here the version change did not touch the crossings.
