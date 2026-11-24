@@ -1,4 +1,4 @@
-Last updated 2026-11-24 17:31 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-24 17:36 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -50,6 +50,8 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
 - RUNNING since 17:31 (the user's go): one referee (Opus xhigh, cores 8-11) for the container theorem's second
   reading (30948700's grade), the identification (nr2, ni2) = (q/2, -r/2) as a fact of its own capping b439afee,
   13aaadad, 9ce2c912 (option B), and e6dbe69f's footing. Planned: M89 proves the identification (R11 I71 (a)).
+- RUNNING since 17:36 (the user): a qslib assessment (Opus xhigh, cores 4-7; rounds/R11/qslib_check/PROPOSALS.md,
+  INVENTORY.md): proposals only; present them to the user BEFORE executing anything.
 - The user (24 Nov): WAIT with M86, M87, M88. The X41 ratio run (OOM at 32G) only if stage-11 work is taken up again.
 - Next free IDs: M90, X42, S2.
 
