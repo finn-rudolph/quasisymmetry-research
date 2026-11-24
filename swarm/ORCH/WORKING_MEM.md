@@ -1,4 +1,4 @@
-Last updated 2026-11-24 10:21 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-24 10:43 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -124,6 +124,8 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
   10:21 the user: M83 wraps up NOW (result.md with a "Pending cluster jobs" section: what each answer changes),
   does not wait for the jobs. Then: M83's referee (Opus xhigh); when the jobs end, a NEW agent incorporates them
   (brief from result.md's pending section + the referee's word). Record M83's usage in LANES.md.
+  10:41 M83 HANDED BACK (b3d3468; usage in LANES). 10:43 M83's referee RUNNING (Opus xhigh, cores 12-15; REVIEW.md;
+  it also checks the 4 cluster results already in).
 - **Idea panel on (i)** (`rounds/R10/panel/`): dossier (64f252e); answers of Astra (073a490: certified real atlas of
   E_T with obstruction zeros; elliptic Positivstellensatz) and Opus (9a8dc75: one plane section of E_T, lifted along h
   by Newton, decides every plane mod p; certified real arcs of E_T; (R) one stage up as an identity). **Fable**: answer PARTIAL,
