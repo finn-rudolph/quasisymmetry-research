@@ -28,20 +28,20 @@ round 10 added I34-I69 and U18-U31. Format of an open round: `rounds/template/ID
 - Tested by M65 in round 9: first half answered (R9 U4); the second half is U5. `swarm/M65/REVIEW.md`.
 
 ### I12. Weighted F4 on (ii-a)'s chart AN (source: R9 I12; `swarm/M52/result.md` Sec. 8)
-- Tested: the plane chart AN is UNIT at 65521 (M61/IIA10W) and, with msolve master, at 65521 and 65519
-  (M84/MPLANE); CLAIM: the 0.11.0 run at 65519, a cluster-result check and M61's end are orchestrator items.
-  `rounds/R10/JOBS.md`, `swarm/M61/result.md`, `rounds/R10/algorithms/INFRA.md`.
+- Tested: the cluster answered `[1]` for the plane chart AN at 65521 (M61/IIA10W) and, with msolve master, at 65521
+  and 65519 (M84/MPLANE): unchecked cluster outcomes; the 0.11.0 run at 65519, a cluster-result check and M61's end
+  are orchestrator items. `rounds/R10/JOBS.md`, `swarm/M61/result.md`, `rounds/R10/algorithms/INFRA.md`.
 
 ### I13. X37's first chart on more lines at stage 10, with time (source: R9 I13; `swarm/M52/REVIEW.md` verdict 13)
-- Tested by M61 locally: no answer at 6 GB. Set aside: the plane is UNIT at two primes (I12); a further engine on
-  one line is for M61's referee, not a lane. `swarm/M61/result.md` Sec. 3.
+- Tested by M61 locally: no answer at 6 GB. Set aside: the plane answered `[1]` at two primes (I12, unchecked); a
+  further engine on one line is for M61's referee, not a lane. `swarm/M61/result.md` Sec. 3.
 
 ### I14. Harmonised exact identity for the (AX0) pipelines (source: R9 I14; `swarm/M62/result.md` Sec. 11)
 - Set aside: trust base of Theorem A0, outside the goals; the gap is recorded in dbdb7d35 and `knowledge/attempts.md`.
 
 ### I17. (ii-a) without the row c17; (i) without core[17] (source: R9 I17, I24; `swarm/M63/result.md` Sec. 7, 10)
-- Set aside: (ii-a)'s plane is UNIT without it (I12); for (i) a smaller system matters only if a plane then fits
-  (K63), and row subsets are a closed route (`rounds/R10/STRATEGY_i.md` Sec. 5).
+- Set aside: (ii-a)'s plane answered `[1]` without it (I12, unchecked); for (i) a smaller system matters only if a
+  plane then fits (K63), and row subsets are a closed route (`rounds/R10/STRATEGY_i.md` Sec. 5).
 
 ### I18. The (transversal degree, z-exponent) bigrading as elimination weights (source: R9 I18)
 - Set aside: elimination weights for (i) are a closed route (`rounds/R10/STRATEGY_i.md` Sec. 5; K70).
@@ -173,8 +173,9 @@ round 10 added I34-I69 and U18-U31. Format of an open round: `rounds/template/ID
   failure set (M73's reading); further points of the sampled component add nothing, and Theorem 1 needs only R.
 
 ### I59. Rerun the long F_p runs with msolve master and checkpoints (source: `swarm/M84/REVIEW.md` Open ends)
-- Tested on the IIA10W plane: worked (UNIT at both primes in 6-7 h, M84/MPLANE, CLAIM). The rerun a goal needs,
-  ET0, is carried over in I39; other stopped runs (planes of (i), X41's certificates) set aside with their routes.
+- Tested on the IIA10W plane: worked (`[1]` at both primes in 6-7 h, M84/MPLANE; unchecked cluster outcome). The rerun
+  a goal needs, ET0, is carried over in I39; other stopped runs (planes of (i), X41's certificates) set aside with
+  their routes.
 
 ### I60. (T2) on the plane from the line by the joint grading of the wt-top forms (source: M83 REVIEW verdict 16)
 - Carried over to round 11 (`rounds/R11/IDEAS.md`), merged into I65.

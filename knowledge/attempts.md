@@ -1,4 +1,4 @@
-Last updated 2026-11-24 16:48 by the round-10 close review (Claude Opus 5.5)
+Last updated 2026-11-24 17:13 by the referee of round 10's record (Claude Opus 5.5)
 
 # Knowledge base: ledger of attempts per open statement
 
@@ -284,12 +284,12 @@ by that explicit set ([[30948700|Theorem 1, container form: (AX)(i) replaced by 
   partly: the v_s0 = 0 half generic exact, escape reduced; left: I49-I52), I50 (M76: worked, the lines exact), I49 (M76,
   partly: the chart off a finite set F; M80: worked, F decided, 5dcb6653 proved), I42 (M74: no identity), I48 (M77:
   census, plane on the cluster), I52 (M78: void at generator level), I44 (M79: E_T's sections are far too large for
-  route 1), I56 (M81: stage 10 excludes every certified real point of E_T over h = 1). Open, in `rounds/R10/IDEAS.md`
-  (numbers kept when carried over): I17 (smaller necessary subsystems), I18 (the bigrading as elimination weights), I23
-  (h0 = 0 through its stage-7/8 functions), I25 (X38's route at stage 10 or with a second exporter on the conic), I26
-  (the prescribed contact derivative), I27 (closure at singular fibres), I28 (collinearity on H), I29 (certified real
-  exclusion on boxes of D_ell), I39, I40 (M70: ET0, Newton degree probes; I41 answered by M73), I58 (stage 10 at E_T's
-  complex points, M81); ledger U2, U3 (rest), U5, U10-U12, U14, U15, U17-U20, U23, U24 (M75), U26 (M79), U28, U29 (M81).
+  route 1), I56 (M81: stage 10 excludes every certified real point of E_T over h = 1). Open, carried to
+  `rounds/R11/IDEAS.md` with their numbers: I27 (closure at singular fibres), I39 (ET0; I23 merged into it), I56
+  (E_T(R) in D_ell: a uniform bound, the edges; I45, U15 merged), I67 (one principle behind Lemmas E and R), I71 (b)
+  (a lifted rigid point bounds the container); ledger U2 (U12 merged), U5, U28 (U14, U29 merged). Set aside or
+  closed, each with its reason, in `rounds/R10/IDEAS.md`: I17, I18, I25, I26, I28, I29, I40, I58; U3, U10, U11,
+  U17-U20, U23, U24, U26 (I41 answered by M73).
 
 ## (AX)(ii-a) first target (no stage-10 jet with nr2 != 0), mod p and over Q
 
