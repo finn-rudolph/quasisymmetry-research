@@ -971,7 +971,9 @@ To be evaluated when R10 closes (the user, 23 Nov). The top-level `IDEAS.md` is 
     and interrupts only for an error or a drift from the goal); a usage budget in place of a time budget; long
     uninterrupted lanes by default for exploration (X, S), checkpoints for proof lanes. To separate the model from
     the governance: one long uninterrupted Fable or Opus lane on an exploration question.
-- To evaluate at the close: for each R10 lane, the model, wall time, usage (not recorded today; needed for this), the
+- To evaluate at the close: for each R10 lane, the model, wall time, usage (each lane's end notification gives its
+  tokens, tool calls and duration, e.g. the M84 referee 264k tokens, 91 tool calls, 15 min; the orchestrator records
+  them in `LANES.md` from 23 Nov 21:33; earlier lanes' numbers are in the orchestrator's session transcripts), the
   number of checkpoints, what each checkpoint review changed (errors caught, briefs narrowed, side paths closed), and
   the referee's verdict. Sources: `LANES.md`, `swarm/<ID>/CHECKPOINT_*.md`, `swarm/<ID>/REVIEW.md`. X41 and M83 in
   particular.
