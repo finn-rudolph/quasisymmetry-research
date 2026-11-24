@@ -1,0 +1,19 @@
+cluster_out.py copy of job 30365381 (request M85/CERTP), 11-24 16:55 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30365381|M85-CERTP-Z2P_65521|mit_preemptable|COMPLETED|0:0|03:38:32|2-00:00:00|2026-11-24T13:15:34|2026-11-24T16:54:06|0|node4417|32|380G||~/orcd/scratch/orch/mhd_m85a|~/orcd/scratch/orch/mhd_m85a/../out/M85/CERTP/Z2P_65521.out
+30365381.batch|batch||COMPLETED|0:0|03:38:32||2026-11-24T13:15:34|2026-11-24T16:54:06||node4417|32||54657964K||
+30365381.extern|extern||COMPLETED|0:0|03:38:32||2026-11-24T13:15:34|2026-11-24T16:54:06||node4417|32||||
+
+== Slurm log Z2P_65521.out (920 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd_m85a/../out/M85/CERTP/Z2P_65521.out
+host node4417 job 30365381 restart 0 start 2026-11-24T13:15:36-05:00 checkout 44f643de: M85_SCRATCH=../out/M85/CERTP/scr_Z2P_65521 swarm/M85/cluster/job.sh cert 65521 Z2P 1 32 80000 "T;U;Y"
+== M85 job.sh cert 65521 Z2P 1 32 80000 T;U;Y; 2026-11-24 13:15; msolve ~
+input: sha256 1ac4ce6cdf43872d (65521: 1ac4ce6cdf43872d)
+p = 65521, line g6, chart Z2P, theta = T*U*Y, k = 1, localised at {T = U = Y = 0}, order V,R,Y,U,zg,T,t: degrevlex basis of J_2 with t a variable: 1295 elements, 13094.8 s, max rss 54443072 kB
+p = 65521, line g6, chart Z2P, theta = T*U*Y, k = 1, localised at {T = U = Y = 0}, order V,R,Y,U,zg,T,t: D(t) of degree 0 with D(t) theta^1 in J_2; certificate reduce(D theta^k, G) == 0: 1; 6 s Singular
+   factors of D mod p: (constant: no exceptional value)
+   D = 1*t^0  [sha256 091aac733cb8f7ab]
+== end rc=0 2026-11-24 16:54
+rc=0 end 2026-11-24T16:54:04-05:00
+
