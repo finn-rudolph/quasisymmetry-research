@@ -1,4 +1,4 @@
-Last updated 2026-11-24 10:49 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-24 11:03 by the orchestrator (Claude Opus 5.5)
 
 # Rules for every agent (lanes, referees, checkers, orchestrator)
 
@@ -97,10 +97,10 @@ Tags:
 - Shared code: `qslib/` (small, essential, tested; `qslib/README.md`): msolve input/output, exact helpers, the
   acceptance tests, a generic cluster driver, reference jet engines. Tests: `MALLOC_ARENA_MAX=2 swarm/sw run <ID> -m
   pytest -q qslib/tests` (about 4 min on two cores).
-- Models: Fable (Claude, maximum effort) and Astra (Codex lanes, `gpt-6-astra` at effort `ultra`,
-  `swarm/ORCH/codex_lane.sh`) for structural, explanatory and formulation lanes; libraries, measurements, replays and
-  pipeline lanes on Opus at maximum effort (also the fallback when Fable is out). Referees, checkers and assessors:
-  Opus, effort xhigh, fresh context.
+- Models: Fable (Claude) and Astra (Codex lanes, `gpt-6-astra`, `swarm/ORCH/codex_lane.sh`) for structural,
+  explanatory and formulation lanes; libraries, measurements, replays and pipeline lanes on Opus (also the fallback
+  when Fable is out). Referees, checkers and assessors: Opus, fresh context. Effort xhigh for every agent by default
+  (the user, 24 Nov: max and ultra cost too much; `rules/ORCH.md`, standing rules).
 - Cluster (MIT Engaging): free; only the orchestrator uses it; lanes request jobs freely and pause for the answers
   instead of fitting computations into the workstation (`rules/LANE.md`, Cluster requests). Details:
   `rules/CLUSTER.md`.

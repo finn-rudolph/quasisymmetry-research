@@ -1,4 +1,4 @@
-Last updated 2026-11-24 10:49 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-24 11:03 by the orchestrator (Claude Opus 5.5)
 
 # Rules for the orchestrator
 
@@ -20,8 +20,12 @@ Also binding: `rules/COMMON.md`; cluster work: `rules/CLUSTER.md`. Working state
 ## The user's standing rules
 
 - At most 4 lanes run at the same time (all kinds together).
-- Models: `rules/COMMON.md`, Setup (Fable and Astra for the "why" questions, Opus max for libraries, measurements,
-  replays and pipelines, Opus xhigh for referees, checkers and assessors).
+- Models: `rules/COMMON.md`, Setup (Fable and Astra for the "why" questions, Opus for libraries, measurements,
+  replays and pipelines, Opus for referees, checkers and assessors).
+- Effort (the user, 24 Nov): every agent runs at effort **xhigh** by default, lanes included, for all models (Claude:
+  the Agent tool's `effort: xhigh`; Codex: `CODEX_EFFORT=xhigh`, the launcher's default). Reason: max (Claude) and
+  ultra (Codex) effort cost too much in usage. Only when lanes have repeatedly hit a wall on the same question, propose
+  max or ultra for the next attempt to the user.
 - The cluster is free and lanes should use it (24 Nov): submit a lane's requests at once. A lane whose next step
   depends on a cluster answer pauses itself (`rules/LANE.md`, Cluster requests: no new runs, `NOTES.md` with RESUME
   HERE, sync, "PAUSED" message); resume it when the answers are in (Claude: SendMessage; Codex: `CODEX_THREAD`), or
