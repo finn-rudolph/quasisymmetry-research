@@ -14,3 +14,22 @@ p = 65521, line g6, toric chart upT_try, k = 3: msolve NO ANSWER (timeout after 
 p = 65521, line g6, toric chart upT_try, k = 3: msolve NO ANSWER (timeout after 60 s (killed)) after 60 s: unfinished
    variable order: V,R,mp,U,zg,T,t
 p = 65521, line g6, toric chart upT_try, k = 3: msolve NO ANSWER (timeout after 60 s (killed)) after 60 s: unfinished
+   variable order: mp,Vp,Up,Z,zg,T,t
+p = 65521, line g6, toric chart rpT_try, k = 4: msolve NO ANSWER (timeout after 60 s (killed)) after 60 s: unfinished
+   variable order: Vp,mp,Up,Z,zg,T,t
+p = 65521, line g6, toric chart rpT_try, k = 4: msolve NO ANSWER (timeout after 60 s (killed)) after 60 s: unfinished
+   variable order: Vp,Up,mp,Z,zg,T,t
+p = 65521, line g6, toric chart rpT_try, k = 4: msolve NO ANSWER (timeout after 60 s (killed)) after 60 s: unfinished
+   variable order: mp,Up,R,W,zg,T,t
+p = 65521, line g6, toric chart vpT_try, k = 3: msolve NO ANSWER (timeout after 60 s (killed)) after 60 s: unfinished
+   variable order: Up,R,mp,W,zg,T,t
+p = 65521, line g6, toric chart vpT_try, k = 3: msolve NO ANSWER (timeout after 60 s (killed)) after 60 s: unfinished
+== order search for the unit Bs (chart B_s, theta = n), k = 2 (limit 100 s, 1 thread; the batch runs in parallel); Tue 24 Nov 08:04:25 EST 2026
+   variable order: m,a3,a2,sig,zg,n,t
+p = 65521, line g6, toric chart Bs_try, k = 2: msolve NO ANSWER (timeout after 100 s (killed)) after 100 s: unfinished
+   variable order: a3,m,a2,sig,zg,n,t
+p = 65521, line g6, toric chart Bs_try, k = 2: msolve NO ANSWER (timeout after 100 s (killed)) after 100 s: unfinished
+   variable order: sig,a2,a3,m,zg,n,t
+p = 65521, line g6, toric chart Bs_try, k = 2: msolve NO ANSWER (timeout after 100 s (killed)) after 100 s: unfinished
+   variable order: m,sig,a2,a3,zg,n,t
+p = 65521, line g6, toric chart Bs_try, k = 2: msolve NO ANSWER (timeout after 100 s (killed)) after 100 s: unfinished

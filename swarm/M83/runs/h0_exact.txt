@@ -1,0 +1,10 @@
+== h0_exact.py: (H0) on the line g0 = 6: the exact generator over Q (work/chart72Q.py; CHART line: dropped a6v/c17, eliminated a4v/c2 and a5v/c12, 23 rows, as modulo p) against the generator modulo p and against the reconstructed pieces; exact JSON sha256 248c1ead32914174; Tue 24 Nov 08:02:23 EST 2026
+exact rows: 24 (with the inverse row), 36699 terms; prime factors of the denominators: [2, 3, 5, 7, 13, 17, 19, 29, 61, 113, 397]
+  modulo 65521: generator rows 36698 terms; differences from the exact rows reduced modulo p: 0; p divides a denominator: False
+  modulo 65519: generator rows 36699 terms; differences from the exact rows reduced modulo p: 0; p divides a denominator: False
+  modulo 2147483629: generator rows 36699 terms; differences from the exact rows reduced modulo p: 0; p divides a denominator: False
+  modulo 1000003: generator rows 36699 terms; differences from the exact rows reduced modulo p: 0; p divides a denominator: False
+  rows_Q_w23111_K3.json (weights [2, 3, 1, 1, 1], K = 3): 14848 terms; differences from the exact rows: 0
+  rows_Q_w23111_K4.json (weights [2, 3, 1, 1, 1], K = 4): 21561 terms; differences from the exact rows: 0
+  rows_Q_wB_K3.json (weights [0, 0, 1, -1, 1], K = 3): 17749 terms; differences from the exact rows: 0
+  rows_Q_wt_K6.json (weights [2, 4, 1, 1, 2], K = 6): 32768 terms; differences from the exact rows: 0

@@ -1,4 +1,4 @@
-Last updated 2026-11-24 07:24 by M83 (Claude Fable 5.2)
+Last updated 2026-11-24 08:11 by M83 (Claude Fable 5.2)
 
 # M83 notes
 
@@ -212,3 +212,27 @@ no zero at all at t0 = 12345 (`runs/vertex_a3v.txt`), but the two-variable chart
 on which all rows vanish (the cone (w, e_a3v) is not adapted to the Newton polytopes): use the w-chart a3v, order 4.
 Other weight vectors (M72's (2,4,1,1,2): orders nr2 4, a2v 4, a3v 1, nr3 5, s1v 9; `runs/probe5_w24112.txt`) are an
 alternative cover, not pursued.
+
+### Extension, state at 2026-11-24 08:11 (this supersedes the unit table above where they differ)
+
+- **(H0) is exact on the line** (`work/chart72Q.py` = the generator with fmpq arithmetic, 4 s; `runs/h0_exact.txt`): the
+  exact rows reduce to the generator's rows mod 65521, 65519, 1000003, 2147483629 term by term, and all
+  reconstructed piece files (`scratch/rows_Q_*.json`) equal the exact rows. The "reconstructed rows" caveat is gone.
+- **Lemma S** (UNIT(B), UNIT(AN) => UNIT(N)) is written in theorem.md Sec. 0; corrections (i)-(iii) of the checkpoint
+  are in Sec. 6; the extension is Sec. 8.
+- **Change of cover.** w = (2,3,1,1,1) is special (top forms without a3v, nr3): 2-dimensional boundary zero sets,
+  vertex problems on the nr3 side. M72's wt = (2,4,1,1,2) is adapted: curves on the boundary, finitely many corner
+  zeros. The cover to finish (complete by `work/cover.py` on a box, and by Lemma V + overlap + Lemma V' at the one
+  remaining vertex): nine units
+    nr2wt (k=4), a2vwt (k=4), a3vwt (k=1), nr3wt (k=5): the wt-charts;
+    Bs (k=1): blow-up chart of the vertex [0:0:1:0:0], weights (1;2,4,2,1);
+    utT (4), vtT (1), rtT (4), qtT (5 or 6): the other charts of that blow-up, theta = T (corner points only matter).
+  Done: a3vwt ((T1) J_2 = J_1; Lemma G' verified, `runs/trecon_a3vwt_k1.txt`: special t = 2/3, 9/4, 21/8, 3 and
+  factors of degree 2, 2, 4, 5). Running: `work/batch_t1.sh` -> `runs/batch_t1_65521.txt` ((T1) families of all
+  units, sequential, 3 threads); `runs/simple_Bs.txt` ((T1) for Bs by the simple-zero test, `work/simple_zeros.py`).
+  After the batch: `trecon.py` for each unit with the order used in the batch (28 primes; add primes if it reports
+  RECONSTRUCTION FAILED; rows file `scratch/rows_Q_wt_K6.json`, for Bs `scratch/rows_Q_wB_K3.json`).
+- The units closed under w (nr2w, a2vw, vT, corners u, r) stay valid statements; they are not needed by the wt cover.
+- Raw core (8 unknowns): every row lies in (s1v, nr2, nr3) exactly (`runs/raw8.txt`); the line computation of the
+  ideal ran out of memory (unfinished); its top forms on nr2 = 0 do not cut out L alone, so the raw route is not
+  simpler. Not pursued.

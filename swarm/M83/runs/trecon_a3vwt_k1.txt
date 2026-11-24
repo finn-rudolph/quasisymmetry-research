@@ -1,0 +1,26 @@
+== trecon.py: Lemma G' for J_1 (the top forms) in the chart a3v of the closure of wt = (2,4,1,1,2), line g0 = 6; 28 CRT primes, validation 65521, 65519, 1000003; Tue 24 Nov 08:03:32 EST 2026
+toric chart a3vwt, theta = tau, k = 1, order y2,ys,yn2,yn3,zg,tau,t: minimal leading monomials (without zg) 29; reconstructed from 28 primes (868 bits); largest numerator/denominator 67 bits (bound 434); failures 0 (must be 0)
+integer denominators of G: prime factors [2, 3, 5, 7, 13, 17, 19, 29, 43, 131, 223, 491]; divisible by 65521: False, by 65519: False
+generators of J_k over Q: 23 rows, 6662 terms; terms whose support differs from the rows modulo 2147483629: 0 (must be 0)
+G1 sizes 29 29
+G1 lead(G) in lead(std(G)): 1
+G1 lead(std(G)) in lead(G): 1
+G2 generators of J_k not reducing to 0 modulo G: 0 of 24
+DIM 2 mult 26
+irreducible factors over Q of the leading coefficients of G (numerators and denominators):
+   3*t - 2 ; root 2/3
+   4*t + 3 ; root -3/4
+   4*t - 9 ; root 9/4
+   8*t - 21 ; root 21/8
+   t ; root 0
+   t - 3 ; root 3
+   131*t**2 - 615*t + 702
+   8*t**2 + 69*t - 243
+   64*t**4 - 528*t**3 + 240*t**2 - 1620*t + 2187
+   1088*t**5 - 13904*t**4 + 53184*t**3 - 64854*t**2 + 3051*t - 567
+leading monomials of G: sha256 f17a47b0fe91f091
+[sw] 39 min since your last sync: update swarm/M83/NOTES.md, then run  swarm/sw sync M83 <TAG> "..."
+
+real	0m44.967s
+user	0m43.382s
+sys	0m1.291s

@@ -1,0 +1,24 @@
+== the vertex V_n = [0:0:0:0:1] (nr3 strictly dominant): weighted blow-up of the POINT in the chart nr3 of w, weights (tau, y_a2v, y_a3v, y_nr2, y_s1v) = (1,2,3,2,1); t0 = 12345 and the line; Tue 24 Nov 07:27:51 EST 2026
+--- chart tau'' = B_n with s1v affine: a2v, a3v, s1v affine, nr3 = 1/n, nr2 = sig n
+p = 65521, t0 = 12345, chart vars=a2,a3,sig,n,s;bd=n;a2v=a2;a3v=a3;nr3=n^-1;nr2=sig*n;s1v=s; theta = n
+I: dim -1 mult 0
+boundary I + theta: dim -1 mult 0
+E_1: empty: theta^1 in I
+
+--- corners of the four two-variable charts (u'': a2v leads, v'': a3v, r'': nr2, s'': s1v):
+chart vars=T,U,V,R,S: 0 of 23 rows are non-zero at the corner {T = U = 0}; terms []
+ALL rows vanish at the corner: the whole corner lies in the zero set
+chart vars=T,U,V,R,S: 0 of 23 rows are non-zero at the corner {T = U = 0}; terms []
+ALL rows vanish at the corner: the whole corner lies in the zero set
+chart vars=T,W,Up,R,S: 0 of 23 rows are non-zero at the corner {T = W = 0}; terms []
+ALL rows vanish at the corner: the whole corner lies in the zero set
+chart vars=T,W,Up,R,S: 0 of 23 rows are non-zero at the corner {T = W = 0}; terms []
+ALL rows vanish at the corner: the whole corner lies in the zero set
+chart vars=T,Z,Up,Vp,S: 0 of 23 rows are non-zero at the corner {T = Z = 0}; terms []
+ALL rows vanish at the corner: the whole corner lies in the zero set
+chart vars=T,Z,Up,Vp,S: 0 of 23 rows are non-zero at the corner {T = Z = 0}; terms []
+ALL rows vanish at the corner: the whole corner lies in the zero set
+chart vars=T,Y,Up,Vp,R: 0 of 23 rows are non-zero at the corner {T = Y = 0}; terms []
+ALL rows vanish at the corner: the whole corner lies in the zero set
+chart vars=T,Y,Up,Vp,R: 0 of 23 rows are non-zero at the corner {T = Y = 0}; terms []
+ALL rows vanish at the corner: the whole corner lies in the zero set

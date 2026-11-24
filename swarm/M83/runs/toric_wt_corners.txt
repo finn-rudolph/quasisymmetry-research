@@ -1,0 +1,49 @@
+== the four two-variable charts of the blow-up of the wt-vertex, theta = T: E_a = V(I : T^a) (dim-0 components not printed); t0 = 12345; Tue 24 Nov 07:37:30 EST 2026
+--- chart u~ (a2v leads)
+p = 65521, t0 = 12345, chart vars=T,U,V,R,Q;bd=T,U;th=T;a2v=T^-2;a3v=V*T^-4;s1v=T^-1*U^-1;nr2=R*U*T^-1;nr3=Q*T^-2*U^-1; theta = T
+I: dim 1 mult 19
+boundary I + theta: dim 1 mult 19
+E_1: dim 0 mult 70
+E_2: dim 0 mult 50
+E_3: dim 0 mult 42
+E_4: dim 0 mult 40
+E_5: dim 0 mult 40
+E_6: dim 0 mult 40
+
+--- chart v~ (a3v leads)
+p = 65521, t0 = 12345, chart vars=T,W,Up,R,Q;bd=T,W;th=T;a2v=Up*T^-2;a3v=T^-4;s1v=T^-1*W^-1;nr2=R*W*T^-1;nr3=Q*T^-2*W^-1; theta = T
+I: dim 1 mult 28
+boundary I + theta: dim 1 mult 28
+E_1: dim 0 mult 80
+E_2: dim 0 mult 80
+E_3: dim 0 mult 80
+E_4: dim 0 mult 80
+E_5: dim 0 mult 80
+E_6: dim 0 mult 80
+
+--- chart r~ (nr2 leads)
+p = 65521, t0 = 12345, chart vars=T,Z,Up,Vp,Q;bd=T,Z;th=T;a2v=Up*T^-2;a3v=Vp*T^-4;s1v=T^-1*Z^-1;nr2=Z*T^-1;nr3=Q*T^-2*Z^-1; theta = T
+I: dim 1 mult 14
+boundary I + theta: dim 1 mult 14
+E_1: dim 0 mult 70
+E_2: dim 0 mult 50
+E_3: dim 0 mult 42
+E_4: dim 0 mult 40
+E_5: dim 0 mult 40
+E_6: dim 0 mult 40
+
+--- chart q~ (nr3 leads)
+p = 65521, t0 = 12345, chart vars=T,Y,Up,Vp,R;bd=T,Y;th=T;a2v=Up*T^-2;a3v=Vp*T^-4;s1v=T^-1*Y^-1;nr2=R*Y*T^-1;nr3=T^-2*Y^-1; theta = T
+I: dim 1 mult 21
+boundary I + theta: dim 1 mult 16
+E_1: dim 1 mult 5
+   component dim 1: R,Vp,Up,T
+E_2: dim 1 mult 3
+   component dim 1: R,Vp,Up,T
+E_3: dim 1 mult 2
+   component dim 1: R,Vp,Up,T
+E_4: dim 1 mult 1
+   component dim 1: R,Vp,Up,T
+E_5: dim 0 mult 21
+E_6: dim 0 mult 20
+

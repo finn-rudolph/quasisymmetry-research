@@ -17,3 +17,13 @@ U_rpT="vars=T,Z,Up,Vp,mp;bd=T,Z;th=T;a2v=Up*T^-2;a3v=Vp*T^-3;nr3=T^-1*Z^-1;nr2=Z
 # the same without th=T (theta = product of the two boundary variables)
 U_u="${U_uT/th=T;/}"; U_v="${U_vT/th=T;/}"; U_r="${U_rT/th=T;/}"; U_up="${U_upT/th=T;/}"; U_vp="${U_vpT/th=T;/}"; U_rp="${U_rpT/th=T;/}"
 CRT28="2147483629,2147483587,2147483579,2147483563,2147483549,2147483543,2147483497,2147483489,2147483477,2147483423,2147483399,2147483353,2147483323,2147483269,2147483249,2147483237,2147483179,2147483171,2147483137,2147483123,2147483077,2147483069,2147483059,2147483053,2147483033,2147483029,2147482951,2147482949"
+# M72's weights wt = (2,4,1,1,2): the four charts needed (s1v is replaced by the blow-up of its vertex)
+U_nr2wt="vars=tau,y2,y3,ys,yn3;bd=tau;a2v=y2*tau^-2;a3v=y3*tau^-4;s1v=ys*tau^-1;nr2=tau^-1;nr3=yn3*tau^-2"
+U_a2vwt="vars=tau,y3,ys,yn2,yn3;bd=tau;a2v=tau^-2;a3v=y3*tau^-4;s1v=ys*tau^-1;nr2=yn2*tau^-1;nr3=yn3*tau^-2"
+U_a3vwt="vars=tau,y2,ys,yn2,yn3;bd=tau;a2v=y2*tau^-2;a3v=tau^-4;s1v=ys*tau^-1;nr2=yn2*tau^-1;nr3=yn3*tau^-2"
+U_nr3wt="vars=tau,y2,y3,ys,yn2;bd=tau;a2v=y2*tau^-2;a3v=y3*tau^-4;s1v=ys*tau^-1;nr2=yn2*tau^-1;nr3=tau^-2"
+# blow-up of the vertex [0:0:1:0:0] of the wt-closure, weights (tau, y2, y3, yn2, yn3) = (1,2,4,2,1): chart tau = B_s; the other four, theta = T
+U_utT="vars=T,U,V,R,Q;bd=T,U;th=T;a2v=T^-2;a3v=V*T^-4;s1v=T^-1*U^-1;nr2=R*U*T^-1;nr3=Q*T^-2*U^-1"
+U_vtT="vars=T,W,Up,R,Q;bd=T,W;th=T;a2v=Up*T^-2;a3v=T^-4;s1v=T^-1*W^-1;nr2=R*W*T^-1;nr3=Q*T^-2*W^-1"
+U_rtT="vars=T,Z,Up,Vp,Q;bd=T,Z;th=T;a2v=Up*T^-2;a3v=Vp*T^-4;s1v=T^-1*Z^-1;nr2=Z*T^-1;nr3=Q*T^-2*Z^-1"
+U_qtT="vars=T,Y,Up,Vp,R;bd=T,Y;th=T;a2v=Up*T^-2;a3v=Vp*T^-4;s1v=T^-1*Y^-1;nr2=R*Y*T^-1;nr3=T^-2*Y^-1"

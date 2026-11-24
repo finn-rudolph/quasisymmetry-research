@@ -1,0 +1,9 @@
+== batch_t1.sh, p = 65521, Tue 24 Nov 07:38:27 EST 2026
+   variable order: y2,ys,yn2,yn3,zg,tau,t
+p = 65521, line g6, toric chart a3vwt, theta = tau, k = 1: 78 basis elements, 0.7 s; minimal leading monomials 30, sha256 b9c610a458f65a75; roots of the leading coefficients: ['-160/123', '-223/77', '-227/78', '-3/4', '0', '2/3', '21/8', '221/45', '283/62', '3', '9/4']; non-linear factors of degrees [2, 2, 4]
+   variable order: y2,ys,yn2,yn3,zg,tau,t
+p = 65521, line g6, toric chart a3vwt, theta = tau, k = 2: 78 basis elements, 23.5 s; minimal leading monomials 30, sha256 b9c610a458f65a75; roots of the leading coefficients: ['-160/123', '-223/77', '-227/78', '-3/4', '0', '2/3', '21/8', '221/45', '283/62', '3', '9/4']; non-linear factors of degrees [2, 2, 4]
+   variable order: Q,Up,R,W,zg,T,t
+p = 65521, line g6, toric chart vtT, theta = T, k = 1: 137 basis elements, 8.9 s; minimal leading monomials 45, sha256 5147557650bc3564; roots of the leading coefficients: ['-125/99', '-205/158', '-254/69', '-27/4', '-3/4', '-45/16', '-57/8', '-9/4', '0', '100/137', '2/3', '21/8', '245/113', '3', '3/4', '35/3', '6', '70/159', '85/134', '9/4']; non-linear factors of degrees [2, 2, 2, 2, 3, 5]
+   variable order: Q,Up,R,W,zg,T,t
+p = 65521, line g6, toric chart vtT, k = 2: msolve NO ANSWER (timeout after 600 s (killed)) after 600 s: unfinished

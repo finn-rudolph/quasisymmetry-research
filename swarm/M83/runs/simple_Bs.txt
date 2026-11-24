@@ -1,0 +1,1 @@
+== simple_zeros.py: are the boundary points of B_s simple zeros of the rows, over the whole line g0 = 6 mod 65521? ((T1) with k = 1); Tue 24 Nov 08:08:15 EST 2026
