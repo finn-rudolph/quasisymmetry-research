@@ -129,6 +129,11 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
   status and exclude all four bad nodes; rounds/template/LANES.md. Cluster checkout pulled. Effort xhigh for every
   agent (ORCH.md). M85 jobs: CERTP 30365374-81 (rtP done, D = 1 at both primes), FRECON 30367045-50 (worktrees
   mhd_m85a, mhd_m85b; remove after). M83's kept jobs: RECON72 utT 30350455, T1HIGH 30349424, QTT cert 30349464.
+- **M85** (Fable xhigh, launched 11:46 on the user's go; follow-up of M83 on g0 = 6): STOPPED 15:31 (context; result.md
+  Sec. 6 = how to put the pending answers in). Its referee RUNNING since 15:33 (Opus xhigh, cores 12-15). Then (ask the
+  user): a follow-up agent puts in CERTP, RADP, FRECON nr2wt, FRECON2, FRECON3 (30380457) and decides item 3 (t = 3).
+  Worktrees mhd_m83, m83b, m83c, m85a-e on the cluster: remove when their jobs are done. X41/sigma11_ratio_Q full: OOM
+  at 32G after 42 h, not resubmitted (for the I43 follow-up to decide). Next free IDs: M86, X42, S2.
 - **Idea panel on (i)** (`rounds/R10/panel/`): dossier (64f252e); answers of Astra (073a490: certified real atlas of
   E_T with obstruction zeros; elliptic Positivstellensatz) and Opus (9a8dc75: one plane section of E_T, lifted along h
   by Newton, decides every plane mod p; certified real arcs of E_T; (R) one stage up as an identity). **Fable**: answer PARTIAL,
