@@ -1,4 +1,4 @@
-Last updated 2026-11-23 18:52 by M84 (Claude Opus 5.5)
+Last updated 2026-11-23 19:26 by M84 (Claude Opus 5.5)
 
 # M84 notes
 
@@ -13,13 +13,16 @@ Jobs: `cluster/JOBS.md`.
   `msolve -V` of master prints 0.11.0. `--elim-drl` is ON by default for -e runs with >= as many equations as
   variables and > 1 eliminated variable.
 - Task 2: DMTCP v4.2.0 in ~/opt; driver `cluster/msolve_ckpt.sbatch`; images every 300 s (1.2-1.9 GB, 2-5 s);
-  scontrol requeue 18:35:27; restore on node1375 (same CPU model) at 18:51:07 running. Lesson: --ckptdir must be
-  given to dmtcp_launch (else images land in the checkout).
-- Task 3: three plane jobs pending on priority (pcap -m 0 with 0.11.0; master -m 300 at 65521 and 65519).
+  scontrol requeue 18:35:27; restored on node1375 (same CPU model) 18:51:07, finished 18:58:35 with [1] and the
+  reference's exact F4 statistics. Lesson: --ckptdir must be given to dmtcp_launch (else images land in the
+  checkout). Continuation past a time limit (A killed at 7 min, B resubmitted with afternotok): running.
+- Task 3: plane jobs pending on priority: 30259526 (0.11.0, -m 0, DMTCP every 2 h; replaced 30255295) and master
+  -m 300 at 65521 / 65519 (30256470 / 30256472, lowered to 250G / 24 h).
 - Task 4: Groebner.jl 0.10.11: plain 72 s / 2.0-2.2 GB (msolve 0.11.0 146-185 s); learn 472-482 s; apply at the
   learn prime 123-127 s (slower than plain); apply at 65519, 65497, 65479, 2^31-1 fails at once (flag false);
   65449 has a different support. Trace drops 79 % of the S-pair rows (zero reductions) but rebuilds all 785k
-  reducer rows. Reverse test (learn at 65519) running.
+  reducer rows. Learn at 65519: same failures. Learn at 2^31-1, apply at 2147483629: replays, [1], 181-187 s, but
+  a plain run there takes 109 s. msolve 0.11.0 here: 170 / 175 s at 65521 / 65519, same F4 statistics.
 - Task 5: scoping done (sub-agent, key claims re-checked): F_p tracer off by construction (f4.c 375-387); (b) is
   already in master.
 
