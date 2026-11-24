@@ -1,4 +1,4 @@
-Last updated 2026-11-24 11:21 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-24 11:46 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -136,6 +136,8 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
   agent puts them in (brief: result.md Sec. 5 + REVIEW Open ends 1: the dropped-prime check); (2) the decisive test
   of the route (REVIEW: clean the exceptional classes on g0 = 6, then the class t = 3 by a weighted blow-up of the
   base; if not closed in a session, the route won't reach the plane); (3) cec55bc5 reusable for (AX)(i) Route C.
+  The user (11:3x): launch it now -> **M85** (Fable xhigh, cores 12-15; MISSION.md): send it each M83 cluster result
+  as it arrives (it puts them in); its referee when it ends. Next free: M86, X42, S2.
 - **Idea panel on (i)** (`rounds/R10/panel/`): dossier (64f252e); answers of Astra (073a490: certified real atlas of
   E_T with obstruction zeros; elliptic Positivstellensatz) and Opus (9a8dc75: one plane section of E_T, lifted along h
   by Newton, decides every plane mod p; certified real arcs of E_T; (R) one stage up as an identity). **Fable**: answer PARTIAL,
