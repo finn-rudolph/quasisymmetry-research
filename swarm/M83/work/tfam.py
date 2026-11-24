@@ -1,4 +1,4 @@
-# Last updated 2026-11-23 23:10 by M83 (Claude Fable 5.2)
+# Last updated 2026-11-24 10:15 by M83 (Claude Fable 5.2)
 """M83 (extension): J_k = I + theta^k of a toric chart (chartlib.toric_setup) as a family over the line: t an unknown,
 guard polynomial inverted (zg), block order (chart variables, boundary variables last) >> t, msolve -g 2 -e, mod p.
 theta = the product of the boundary variables, or of the variables named by th=... in the chart spec (e.g. th=T).
@@ -90,5 +90,7 @@ def small(v):
 print('p = %d, line %s, toric chart %s, theta = %s, k = %d: %d basis elements, %.1f s; minimal leading monomials %d, sha256 %s; roots of the leading coefficients: %s%s' %
       (P, tag, name, '*'.join(tv), k, len(a.basis), run.seconds, len(mins), hashlib.sha256('\n'.join(s).encode()).hexdigest()[:16], sorted(small(v) for v in roots),
        ('; non-linear factors of degrees %s' % sorted(len(f) - 1 for f in nonlin)) if nonlin else ''), flush=True)
+for f_ in sorted(nonlin, key=lambda c: (len(c), c)):
+    print('   non-linear factor of a leading coefficient (coefficients mod p, constant term first): %s' % list(f_))
 pickle.dump({'order': order, 'mins': {m: best[m] for m in mins}, 'P': P, 'spec': spec, 'k': k, 'roots': sorted(roots), 'nonlin': sorted(nonlin), 'basis': list(a.basis)},
             open(os.path.join(scr, 'tfam_%s_%d_%s_k%d.pkl' % (tag, P, name, k)), 'wb'))

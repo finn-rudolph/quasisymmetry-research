@@ -1,0 +1,23 @@
+== batch_probe3.sh: cost probes of the order-1 units, p = 65521; Tue 24 Nov 10:02:07 EST 2026
+-- families J'_1 (block order):
+p = 65521, line g6, toric chart utT, theta = T, k = 1: 102 basis elements, 7.2 s; minimal leading monomials 30, sha256 91516027344f22e6; roots of the leading coefficients: ['-1/131', '-167/186', '-29/48', '-3/4', '-57/92', '0', '108/95', '12/155', '15/4', '196/125', '3', '6', '9/4']; non-linear factors of degrees [2, 3, 3, 5, 9]
+p = 65521, line g6, toric chart rtT, theta = T, k = 1: 60 basis elements, 1.0 s; minimal leading monomials 25, sha256 17eb20e4d2371ed4; roots of the leading coefficients: ['-3/4', '-82/59', '0', '3', '3/4', '6', '9/4']; non-linear factors of degrees [2, 2, 3, 4]
+Terminated                 "${wrap[@]}" taskset -c "$cores" timeout "$t" "$py" "$@"
+p = 65521, line g6, toric chart Bn, theta = n, k = 1: 66 basis elements, 9.4 s; minimal leading monomials 22, sha256 fa21f50fc213fdcb; roots of the leading coefficients: ['-191/60', '-3/4', '-98/129', '0', '149/53', '27/5', '3', '6']; non-linear factors of degrees [2, 2, 2, 2, 3, 3, 10, 14, 14, 38, 47, 60]
+-- (T1) certificates (degrevlex, t a variable):
+Terminated                 "${wrap[@]}" taskset -c "$cores" timeout "$t" "$py" "$@"
+p = 65521, line g6, chart Bn, theta = n, k = 1, order a2,a3,sig,mp,zg,n,t: degrevlex basis of J_2 with t a variable: 424 elements, 62.1 s, max rss 687448 kB
+p = 65521, line g6, chart Bn, theta = n, k = 1, order a2,a3,sig,mp,zg,n,t: D(t) of degree 0 with D(t) theta^1 in J_2; certificate reduce(D theta^k, G) == 0: 1; 1 s Singular
+   factors of D mod p: (constant: no exceptional value)
+   D = 1*t^0  [sha256 091aac733cb8f7ab]
+p = 65521, line g6, chart a2vwt, theta = tau, k = 1, localised at {yn2 = 0}, order y3,ys,yn2,yn3,zg,tau,t: degrevlex basis of J_2 with t a variable: 164 elements, 9.8 s, max rss 140544 kB
+p = 65521, line g6, chart a2vwt, theta = tau, k = 1, localised at {yn2 = 0}, order y3,ys,yn2,yn3,zg,tau,t: D(t) of degree 0 with D(t) theta^1 in J_2; certificate reduce(D theta^k, G) == 0: 1; 0 s Singular
+   factors of D mod p: (constant: no exceptional value)
+   D = 1*t^0  [sha256 091aac733cb8f7ab]
+p = 65521, line g6, chart vtT, theta = T, k = 1, localised at {W = 0}, order Q,Up,R,W,zg,T,t: degrevlex basis of J_2 with t a variable: 252 elements, 41.2 s, max rss 384824 kB
+p = 65521, line g6, chart vtT, theta = T, k = 1, localised at {W = 0}, order Q,Up,R,W,zg,T,t: D(t) of degree 9 with D(t) theta^1 in J_2; certificate reduce(D theta^k, G) == 0: 1; 0 s Singular
+   factors of D mod p: root -98/129; root 6; root 3; root 27/5 (multiplicity 2); irreducible of degree 2; irreducible of degree 2
+   D = 10768*t^0+20825*t^1+8940*t^2+33829*t^3+46660*t^4+57436*t^5+3199*t^6+30342*t^7+57046*t^8+1*t^9  [sha256 652fe284116c68bb]
+   factor of D (coefficients, constant term first): [32790, 32747, 1]
+   factor of D (coefficients, constant term first): [64151, 56723, 1]
+== end Tue 24 Nov 10:09:09 EST 2026

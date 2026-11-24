@@ -1,4 +1,4 @@
-# Last updated 2026-11-24 09:52 by M83 (Claude Fable 5.2)
+# Last updated 2026-11-24 10:15 by M83 (Claude Fable 5.2)
 """M83 (extension): (T1) of Corollary T for a toric chart over the whole line, with an explicit list, WITHOUT the
 block-order family of J_(k+1).
    J = I + theta^(k+1) (+ guard inverse zg) in F_p[chart variables, zg, t], t an ordinary variable.
@@ -135,5 +135,7 @@ for f, mlt in Dp.factor()[1]:
     cf = [int(x) for x in f.coeffs()]
     fac.append(('root %s' % small((-cf[0] * pow(cf[1], -1, P)) % P) if len(cf) == 2 else 'irreducible of degree %d' % (len(cf) - 1)) + (' (multiplicity %d)' % mlt if mlt > 1 else ''))
 print('%s: D(t) of degree %d with D(t) theta^%d in J_%d; certificate reduce(D theta^k, G) == 0: %s; %.0f s Singular\n   factors of D mod p: %s\n   D = %s  [sha256 %s]' %
-      (head, len(D) - 1, k, k + 1, cert[0].split()[1] if cert else '? ' + out[-200:], time.time() - t0, '; '.join(fac) if fac else '(constant: no exceptional value)', Ds if len(Ds) < 400 else Ds[:400] + '...', hashlib.sha256(Ds.encode()).hexdigest()[:16]), flush=True)
+      (head, len(D) - 1, k, k + 1, cert[0].split()[1] if cert else '? ' + out[-200:], time.time() - t0, '; '.join(fac) if fac else '(constant: no exceptional value)', Ds, hashlib.sha256(Ds.encode()).hexdigest()[:16]), flush=True)
+for f_, mlt in Dp.factor()[1]:
+    if f_.degree() > 1: print('   factor of D (coefficients, constant term first): %s' % [int(x) for x in f_.coeffs()])
 json.dump({'P': P, 'name': name, 'k': k, 'order': order, 'D': D}, open(os.path.join(scr, 't1cert_%s_%d_%s_k%d.json' % (tag, P, name, k)), 'w'))

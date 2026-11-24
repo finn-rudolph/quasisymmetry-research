@@ -39,3 +39,10 @@ U_XN="vars=T,U,W,V,ys;bd=T,U;th=T;a2v=W*T^-2;a3v=V*T^-4;s1v=ys*T^-1*U^-1;nr2=U^2
 U_Z2="vars=T,U,Y,V,R;bd=T,U,Y;th=T;a2v=T^-2;a3v=V*T^-4;s1v=T^-1*U^-1*Y^-1;nr2=R*U^2*Y*T^-1;nr3=T^-2*U^-2*Y^-1"
 U_Z3="vars=T,U,Y,W,R;bd=T,U,Y;th=T;a2v=W*T^-2;a3v=T^-4;s1v=T^-1*U^-1*Y^-1;nr2=R*U^2*Y*T^-1;nr3=T^-2*U^-2*Y^-1"
 U_ZN="vars=T,U,Y,W,V;bd=T,U,Y;th=T;a2v=W*T^-2;a3v=V*T^-4;s1v=T^-1*U^-1*Y^-1;nr2=U^2*Y*T^-1;nr3=T^-2*U^-2*Y^-1"
+# 44 further 31-bit primes (the next ones below 2147482949), for reconstructions that need more than 28 primes
+CRT_MORE="2147482943,2147482937,2147482921,2147482877,2147482873,2147482867,2147482859,2147482819,2147482817,2147482811,2147482801,2147482763,2147482739,2147482697,2147482693,2147482681,2147482663,2147482661,2147482621,2147482591,2147482583,2147482577,2147482507,2147482501,2147482481,2147482417,2147482409,2147482367,2147482361,2147482349,2147482343,2147482327,2147482291,2147482273,2147482237,2147482231,2147482223,2147482121,2147482093,2147482091,2147482081,2147482063,2147482021,2147481997"
+# variable orders (M83_ORDER) per unit: free coordinates first, the guard inverse zg just before theta, theta last
+declare -A ORD=( [nr2wt]="y2,y3,ys,yn3,zg,tau" [a2vwt]="y3,ys,yn2,yn3,zg,tau" [a3vwt]="y2,ys,yn2,yn3,zg,tau" [nr3wt]="y2,y3,ys,yn2,zg,tau"
+  [Bs]="a2,a3,sig,m,zg,n" [Bn]="a2,a3,sig,mp,zg,n" [utT]="Q,V,R,U,zg,T" [vtT]="Q,Up,R,W,zg,T" [rtT]="Q,Up,Vp,Z,zg,T" [qtT]="Up,Vp,R,Y,zg,T"
+  [X2]="ys,V,R,U,zg,T" [X3]="ys,W,R,U,zg,T" [XN]="ys,W,V,U,zg,T" [Z2]="V,R,Y,U,zg,T" [Z3]="W,R,Y,U,zg,T" [ZN]="W,V,Y,U,zg,T"
+  [P3]="Q,y2,ys,zg,T,U" [PN]="V,y2,ys,zg,T,U" )

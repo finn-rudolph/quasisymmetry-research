@@ -1,4 +1,4 @@
-# Last updated 2026-11-23 18:30 by M83 (Claude Fable 5.2)
+# Last updated 2026-11-24 10:15 by M83 (Claude Fable 5.2)
 """M83: the weighted chart at infinity of a chart-N line system (JSON of swarm/M72/prior/chart72.py --json).
 chart(S, P, w, kv, t0=None): x_i = y_i tau^(-w_i), x_k = tau^(-1) (w_k = 1); every row f -> F = tau^D f (total
 transform, D = its w-degree). Returns (ring variable names, list of Singular polynomial strings, labels, D list).
@@ -32,6 +32,8 @@ def chart(S, P, w, kv, t0=None, maxtau=None):
         out.append('+'.join(terms)); labels.append(p_['label']); Ds.append(D)
     return ynames, out, labels, Ds
 def singular(code, timeout=900, mem_kb=3000000):
+    # M83_SING_KB / M83_SING_TMO (environment) raise the limits, e.g. for cluster jobs
+    mem_kb = max(mem_kb, int(os.environ.get('M83_SING_KB', 0))); timeout = max(timeout, float(os.environ.get('M83_SING_TMO', 0)))
     r = subprocess.run('ulimit -v %d; Singular -q' % mem_kb, shell=True, input=code, capture_output=True, text=True, timeout=timeout)
     return '\n'.join(l for l in r.stdout.split('\n') if not l.startswith('// **')) + r.stderr[-800:]
 

@@ -1,4 +1,4 @@
-# Last updated 2026-11-24 07:15 by M83 (Claude Fable 5.2)
+# Last updated 2026-11-24 10:15 by M83 (Claude Fable 5.2)
 """M83 (extension): Lemma G' (theorem.md Sec. 3) for J_k = I + theta^k of a toric chart on the line g0 = 6, over the
 local rings of Spec Z_(p)[t], for all non-special t0 at once.
 1. tfam.py at each prime (block-order msolve bases, guard inverse zg, variable order from M83_ORDER): the minimal
@@ -23,13 +23,22 @@ B = {}
 for q in crt + val:
     pk = os.path.join(scr, 'tfam_g6_%d_%s_k%d.pkl' % (q, name, k))
     if not os.path.exists(pk):
-        subprocess.run([sys.executable, 'swarm/M83/work/tfam.py', os.path.join(scr, 'g6_N10_%d.json' % q), str(q), name, spec, str(k), scr, os.environ.get('M83_THREADS', '2'), '900'], capture_output=True, text=True)
+        subprocess.run([sys.executable, 'swarm/M83/work/tfam.py', os.path.join(scr, 'g6_N10_%d.json' % q), str(q), name, spec, str(k), scr, os.environ.get('M83_THREADS', '2'), os.environ.get('M83_FAM_TMO', '900')], capture_output=True, text=True)
+    if not os.path.exists(pk):
+        print('prime %d: no family basis (unfinished): dropped' % q, flush=True); continue
     B[q] = pickle.load(open(pk, 'rb'))
+crt = [q for q in crt if q in B]; val = [q for q in val if q in B]
 order = B[crt[0]]['order']; izg = order.index('zg'); nv = len(order)
 assert all(B[q]['order'] == order for q in crt + val)
 def sel(q): return {m: v for m, v in B[q]['mins'].items() if m[izg] == 0}
+import collections
+def struct(q): return tuple(sorted((m, v[0]) for m, v in sel(q).items()))
+cnt = collections.Counter(struct(q) for q in crt + val); common = cnt.most_common(1)[0][0]
+dev = [q for q in crt + val if struct(q) != common]
+if dev: print('primes with another structure of the minimal elements (dropped; they are bad primes or the roots collide): %s' % dev, flush=True)
+crt = [q for q in crt if q not in dev]; val = [q for q in val if q not in dev]
+assert crt and val, 'no primes left'
 keys = sorted(sel(crt[0]))
-assert all(sorted(sel(q)) == keys and all(sel(q)[m][0] == sel(crt[0])[m][0] for m in keys) for q in crt + val), 'structure differs between primes'
 M = 1
 for q in crt: M *= q
 Bd = isqrt(M // 2)
@@ -118,7 +127,7 @@ for l in out.split('\n'):
 print('irreducible factors over Q of the leading coefficients of G (numerators and denominators):')
 for f in sorted(facs, key=lambda f: (f.degree(), str(f.as_expr()))):
     co = [int(x) for x in f.all_coeffs()]
-    print('   %s%s' % (str(f.as_expr())[:150], (' ; root %s' % (-sympify(co[1]) / co[0])) if f.degree() == 1 else ''))
+    print('   %s%s' % (str(f.as_expr()), (' ; root %s' % (-sympify(co[1]) / co[0])) if f.degree() == 1 else ''))
 s = sorted('*'.join('%s^%d' % (n, e) if e > 1 else n for n, e in zip(order, m) if e) for m in keys)
 print('leading monomials of G: sha256 %s' % hashlib.sha256('\n'.join(s).encode()).hexdigest()[:16])
 json.dump({'spec': spec, 'k': k, 'order': order, 'guard': gstr, 'G': [[list(m), [[list(e), num, den] for e, num, den in terms]] for m, terms in G]}, open(os.path.join(scr, 'GT_Q_%s_k%d.json' % (name, k)), 'w'))
