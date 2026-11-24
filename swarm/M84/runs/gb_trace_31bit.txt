@@ -2,3 +2,15 @@
 Groebner.jl 0.10.11, Julia 1.12.1, threads 4, mode trace
 input lANr_h1_k24112_p2147483647.ms: 7 variables, 24 polynomials, 31646 terms
 after warm-up: maxrss 0.69 GB
+STEP learn p=2147483647: 695.5 s, UNIT, maxrss 2.01 GB
+TRACE F4 iterations 209; lower rows built in learn 57515, kept for apply 11856 (79.4 % dropped: reduced to zero); upper rows 785376; max columns 58879; trace size 0.41 GB
+apply input lANr_h1_k24112_p2147483629.ms: p = 2147483629, same support as the learn input: true
+STEP apply#1 p=2147483629: 180.6 s, flag true, UNIT, maxrss 2.01 GB
+STEP apply#2 p=2147483629: 187.4 s, flag true, UNIT, maxrss 2.01 GB
+apply input lANr_h1_k24112_p65521.ms: p = 65521, same support as the learn input: true
+STEP apply#1 p=65521: 4.0 s, flag false, UNIT, maxrss 2.01 GB
+STEP apply#2 p=65521: 0.2 s, flag false, UNIT, maxrss 2.01 GB
+[ Info: Trace might be corrupted. Recovering...
+rc=0
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 17:56.76
+	Maximum resident set size (kbytes): 2108116
