@@ -1,4 +1,4 @@
-Last updated 2026-11-24 11:18 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-24 11:21 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -132,6 +132,10 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
   (brief from result.md's pending section + the referee's word). Record M83's usage in LANES.md.
   10:41 M83 HANDED BACK (b3d3468; usage in LANES). 10:43 M83's referee RUNNING (Opus xhigh, cores 12-15; REVIEW.md;
   it also checks the 4 cluster results already in).
+  11:21 M83 referee DONE (e418b88): see LANES. Next for M83 (ASK the user): (1) when the pending jobs are in, a NEW
+  agent puts them in (brief: result.md Sec. 5 + REVIEW Open ends 1: the dropped-prime check); (2) the decisive test
+  of the route (REVIEW: clean the exceptional classes on g0 = 6, then the class t = 3 by a weighted blow-up of the
+  base; if not closed in a session, the route won't reach the plane); (3) cec55bc5 reusable for (AX)(i) Route C.
 - **Idea panel on (i)** (`rounds/R10/panel/`): dossier (64f252e); answers of Astra (073a490: certified real atlas of
   E_T with obstruction zeros; elliptic Positivstellensatz) and Opus (9a8dc75: one plane section of E_T, lifted along h
   by Newton, decides every plane mod p; certified real arcs of E_T; (R) one stage up as an identity). **Fable**: answer PARTIAL,
