@@ -11,8 +11,8 @@ regenerable data `scratch/` (ignored by git).
 
 **Is the escape at infinity closable by mod-p checks at one prime, uniformly over the plane, and what else blocks a
 proof?**
-- **Not by mod-p checks alone, at any point** (proved, elementary: `theorem.md` Sec. 2 Remark 2; the ideals
-  (tau^2 - p) and (tau^2) agree mod p). Every use of a local length test needs one input from characteristic 0.
+- **Not by mod-p checks alone, at any point** (an elementary example, written, not refereed: `theorem.md` Sec. 2
+  Remark 2; the ideals (tau^2 - p) and (tau^2) agree mod p). Every use of a local length test needs one input from characteristic 0.
 - **But the input is small and of a fixed kind**: flatness over Z_(p) of the order-k boundary ideal J_k, which
   depends on the k top weighted pieces of the rows only (k = 1 where "L0 = 0", k = 3 at the place of the gate). It is
   checked by Groebner data on those pieces (`theorem.md` Lemmas F, G, G'), and (T1), the mod-p half, is also a
@@ -22,17 +22,20 @@ proof?**
   0, 1, 2/3, -3/4 is closed** (CLAIM; Sec. 3, item 6; the same at 65519). The place h0 = 31962 of the gate is among
   them.
 - **What blocks a proof** (in this order): (1) the list of escape directions (a fan of charts covering all
-  valuation vectors) is not computed; (2) the special loci of each direction (here the lines g0 = 6h0 and g0 = 9h0,
-  seen on three lines), where arcs leaving the special curve need a local analysis in mixed characteristic of the M46-M49 kind;
+  valuation vectors) is not computed; (2) the special loci of each direction, where arcs leaving the
+  special curve need their own local analysis in mixed characteristic (here the lines g0 = 6h0 and g0 = 9h0, seen on
+  three lines; the first is probably a coordinate artefact, the second a change of chart: Sec. 6);
   (3) the same statements over Q(h0, g0) instead of Q(t) (plane-sized exact computations on top pieces); (4) the
   parameter strata (c1)-(c3), not analysed; (5) hypothesis (H0) (the rows over Z_(p)), a finite check not run.
-  None of them is known to fail; (2) is the one that could be a real wall.
+  None of them is known to fail. (2) is where a real wall could be (a degenerating thick component, as M46's O*
+  was); the two special lines found so far do not look like one.
 
 ## 1. The gate (h0 = 31962 on g0 = 6 mod 65521): answered, CLAIM
 
 Chart of weights (2, 3, 1, 1, 1) (the pole orders (4, 6, 2, 2, 2) are twice these). Files: `runs/gate1_N10_s1v.txt`,
 `gate2_N10_s1v.txt`, `gate_ms_N10.txt`, `gate3_N9_*.txt`.
-- The L0 > 0 set is the generic boundary structure of the stage-10 rows in this direction, at every t: the top forms
+- The L0 > 0 set is the generic boundary structure of the stage-10 rows in this direction (at every t tried, and by
+  check 4 at every t but the special values): the top forms
   contain only a2v, s1v, nr2; components C_a (reduced), C_b at (a2v/s1v^2, nr2/s1v) = (-3/16, -3/16) for every t
   (multiplicity 4, curvilinear along a "ghost curve" tangent to the boundary) with an embedded line; multiplicity 5,
   tau^3 in I(t), tau^2 not in I(t). Same leading ideal at t = 31962 as at generic t (Singular and msolve, charts s1v
