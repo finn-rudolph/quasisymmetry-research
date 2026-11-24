@@ -1,4 +1,4 @@
-Last updated 2026-11-22 13:37 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-23 21:25 by the orchestrator (Claude Opus 5.5)
 
 # Cluster rules (orchestrator only)
 
@@ -30,8 +30,9 @@ Lanes request jobs as in `rules/LANE.md` (Cluster requests). This file is how th
   (c) a running job's node-local /tmp can be reached with `srun --jobid=<id> --overlap -n1 -c1 --mem=200M bash -c '...'`
   (used to salvage outputs from a job whose code had a known bug); (d) an `afterany` dependency also fires when the
   parent failed: the child must check the parent's output (e.g. G4's "CHECK OK").
-- `mit_preemptable`: 1024 cores / 4 TB per user, at most 48 h; a preempted job is requeued and restarts FROM SCRATCH
-  (msolve cannot checkpoint). Nodes up to about 1.5 TB. Exclude node1305.
+- `mit_preemptable`: 1024 cores / 4 TB per user, at most 48 h; a preempted job is requeued and restarts from scratch,
+  unless it checkpoints (below). Nodes up to about 1.5 TB. Exclude node1305; jobs died within 1 s at start on node4802,
+  node4803 and node4100-c1 (11-23, exit 0:53): exclude them too.
 - At most 256 queued or running jobs per user, every array task counted (QOSMaxSubmitJobPerUserLimit): split large
   censuses into waves, or let one task handle several points / primes (`index_wave.sh`).
 - A user may raise the time limit of a PENDING job (`scontrol update JobId=<id> TimeLimit=2-00:00:00`), not of a
@@ -56,6 +57,17 @@ Lanes request jobs as in `rules/LANE.md` (Cluster requests). This file is how th
   safe, but in-place edits are not): add a mode or copy to a new name.
 - Exact Gröbner runs: `msolve -g 2 -m 2000` (pair cap; without it exact runs were OOM-killed at 380 GB in the symbolic
   preprocessing of a new degree). Heavy (AX)-type runs: 32 cores, 380 GB, 24-48 h on `mit_preemptable`.
+- Long msolve runs (over about 12 h on `mit_preemptable`): use the checkpointing driver
+  `swarm/M84/cluster/msolve_ckpt.sbatch` (DMTCP in `~/opt`; usage at its top; images every 2-4 h; a requeue or a
+  resubmission of the same command resumes from the newest image, also past the 48 h limit; restores only on the same
+  CPU type, so restrict the nodes if the run matters; lint the input first; delete `<tag>.ckpt/` after the run).
+  M84, 11-23 (`rounds/R10/algorithms/INFRA.md`); the user adopted it 11-23.
+- msolve master (`~/opt/msolve-master-<cpu>`, commit 0ae16f24; M84) is 4-6x faster than 0.11.0 on our inputs (same
+  answers and F4 statistics on known cases): use it for new long F_p runs, through `swarm/M84/cluster/with_master.sh
+  <command>` inside `shell_job.sbatch` or `MSOLVE_VER=master` with the checkpointing driver. It is unreleased: a `[1]`
+  from master is a CLAIM like any other and is cross-checked with 0.11.0 before it changes a fact; record the binary
+  path (master's `msolve -V` still prints 0.11.0); for `-e` runs set `--elim-drl` explicitly (`--elim-drl 0` = 0.11.0's
+  computation). Keep the lint: 10 silent misreadings remain in master (`swarm/M84/runs/pitfalls_master.txt`).
 - After submitting: an `SUB` row in `rounds/<current>/JOBS.md` (request, job IDs, resources) and, for a lane, a bulletin
   line with the IDs. When a job ends: read its output on the cluster, add an `OUT` row (outcome, time, peak memory),
   copy its small logs into `rounds/<current>/cluster_out/<lane>_<request>/` (stripped), resume a paused lane. A decisive
