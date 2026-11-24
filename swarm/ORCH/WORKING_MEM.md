@@ -1,4 +1,4 @@
-Last updated 2026-11-24 10:58 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-24 11:18 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -123,6 +123,10 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
   After all: remove the worktrees (`git -C mhd worktree remove ../mhd_m83`, also `../mhd_m83b`) and out/M83/*/scr_*.
   10:57 RECON72 Bn FAILED at 72 primes (1116 bits): RECON400 Bn 30353966 (m83_recon_more.sh, 400 primes, worktree
   mhd_m83b at 78d3fd1, reuses scr_Bn). If Bs/utT fail at 72 too: same wrapper on their RECON72 scratch.
+- **11:18 rules cleanup RUNNING** (Opus xhigh, the user's request): edits rules/ in the working tree (no commit),
+  report swarm/ORCH/rules_cleanup_2026-11-24.md (applied / suggestions / contradictions). Do not edit rules/ meanwhile.
+  The user's uncommitted deletion of CLUSTER.md "When to spend more" is in the tree (intended). Review the diff, show
+  the user, commit on the user's OK. Effort xhigh for every agent now (ORCH.md, the user 11-24).
   10:21 the user: M83 wraps up NOW (result.md with a "Pending cluster jobs" section: what each answer changes),
   does not wait for the jobs. Then: M83's referee (Opus xhigh); when the jobs end, a NEW agent incorporates them
   (brief from result.md's pending section + the referee's word). Record M83's usage in LANES.md.
