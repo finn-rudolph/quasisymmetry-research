@@ -1,8 +1,8 @@
-Last updated 2026-11-23 21:47 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-24 11:07 by the orchestrator (Claude Opus 5.5)
 
 # Rules for referees and prior-art checkers
 
-Also binding: `rules/COMMON.md`. All roles below run as Opus at effort xhigh with fresh context, launched by the
+Also binding: `rules/COMMON.md`. All roles below run as Opus with fresh context, launched by the
 orchestrator. They write only the files named below (and scratch files outside the repository) and do not commit:
 the orchestrator reviews their diff and commits.
 
