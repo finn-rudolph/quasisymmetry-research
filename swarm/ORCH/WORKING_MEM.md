@@ -1,4 +1,4 @@
-Last updated 2026-11-23 20:45 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-23 21:30 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -100,8 +100,10 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
   no longer ignores M84-): 30256470 M84-mplane-65521 (master, IIA10W plane; compare 23 h/111 GB), 30256472
   M84-mplane-65519 (master, the open 65519 plane: CLAIM from an unreleased engine; cross-check with 30237132),
   30259526 M84-pcapck-65521 (-m 0, checkpointed). When they end: OUT rows, delete out/M84/*/*.ckpt/ckpt_*.dmtcp.
-  INFRA.md Sec. 6 proposals: ask the user (master as engine for new long runs; checkpoint driver in CLUSTER.md;
-  qslib pin fix; knowledge items via a short referee of M84). The user declined for now: the edges-of-Z lane, moving P31 to mit_normal.
+  The user (21:15) adopted all four: master for new long runs (CLAIM, cross-checked with 0.11.0) and the checkpoint
+  driver are in rules/CLUSTER.md; short referee of M84 + qslib pin fix RUNNING (Opus xhigh, cores 16-19).
+  M83 RESUMED 21:20 (same session, budget 23:20; result_cp1.md kept). M77/Q2PLANE 65521: requeue died on node4100-c1;
+  resubmitted 30273740 with the checkpoint driver (out/M77/Q2PLANE_65521_r4/); 65519 30253035 running. The user declined for now: the edges-of-Z lane, moving P31 to mit_normal.
 - **Idea panel on (i)** (`rounds/R10/panel/`): dossier (64f252e); answers of Astra (073a490: certified real atlas of
   E_T with obstruction zeros; elliptic Positivstellensatz) and Opus (9a8dc75: one plane section of E_T, lifted along h
   by Newton, decides every plane mod p; certified real arcs of E_T; (R) one stage up as an identity). **Fable**: answer PARTIAL,
