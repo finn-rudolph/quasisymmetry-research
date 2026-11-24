@@ -1,4 +1,4 @@
-Last updated 2026-11-24 17:13 by the referee of round 10's record (Claude Opus 5.5)
+Last updated 2026-11-24 17:39 by the cluster-result checker of M61/IIA10W, M84/MPLANE, M84/PCAPCK (Claude Opus 5.5)
 
 # Knowledge base: ledger of attempts per open statement
 
@@ -342,9 +342,10 @@ Pieces: the plane h0 g0 (8h0 + g0) != 0, the lines h0 = 0 and 8h0 + g0 = 0 (each
   629-796 s / 8.6 GB on 32 cores), on g0 = 6 (with chart B: the first target on g0 = 6 at both primes, one engine; X37's
   chart and pcross as second formulations gave no answer within 6 GB) and on two generic lines (279-285 s, 1.9 GB);
   the plane locally no answer in 30 min at 6 GB, growing at about half DRL's rate. On the cluster (M61/IIA10W, msolve
-  0.11.0, `-m 300`; job logs): the plane `[1]` at 65521 (22 h 59, 111 GB); at 65519 no answer at the 84000 s cap (F4
-  degree 30, 92 GB), rerun as M61/IIA10W 65519d (the 0.11.0 cross-check of M84's master answer). Scope: stage 10,
-  CLAIM (job logs and the lane's reading only; no cluster-result check yet). `swarm/M61/result.md`.
+  0.11.0, `-m 300`): the plane `[1]` at 65521 (22 h 59, 111 GB; cluster-result checked, `swarm/M84/REVIEW.md` Addendum
+  2026-11-24); at 65519 no answer at the 84000 s cap (F4 degree 30, 92 GB), rerun as M61/IIA10W 65519d (the 0.11.0
+  cross-check of M84's master answer; running). Scope: stage 10, CLAIM (the job checked; the lane unrefereed).
+  `swarm/M61/result.md`.
 - M72 (round 10 prior-art check, no lane; dropped by the user, 22 Nov): the first target exact over Q by K67 at stage
   10; certificate degrees measured on a generic line mod 2^31 - 1 (sizes, one engine, unrefereed). Stopped: chart AN
   (and chart N, no split) walled: deg D = 2648-2795 in every presentation tried (weights, inverse row in or out, no
@@ -361,12 +362,12 @@ Pieces: the plane h0 g0 (8h0 + g0) != 0, the lines h0 = 0 and 8h0 + g0 = 0 (each
   price) is for the case that the integral-model route (M83, M85) is blocked. Scope: sizes, one prime, one engine,
   unrefereed. `swarm/M82/PRIOR_ART.md`, `MISSION.md`.
 - M84 (round 10, engineering; refereed): M61's IIA10W plane (chart AN) with msolve master (`-m 300`) at 65521 and
-  65519, and with 0.11.0 without a pair cap under DMTCP checkpoints at 65521. Outcome (job logs; no cluster-result
-  check yet): master `[1]` at 65521 in 7 h 22 (183 GB) and at 65519 in 6 h 09 (185 GB); 0.11.0 `-m 0` `[1]` at 65521
-  in 6 h 26 (msolve's peak 129 GB). With M52's chart B this covers the first target on h0 g0 (8h0 + g0) != 0 mod
-  65521 and 65519 (CLAIM); the 65519 answer is from master and changes a fact only after the 0.11.0 cross-check
-  (M61/IIA10W 65519d) and a cluster-result check (K81). K60, K81, K82; `swarm/M84/result.md`,
-  `swarm/M84/REVIEW.md`, `rounds/R10/JOBS.md` (M84/MPLANE, M84/PCAPCK).
+  65519, and with 0.11.0 without a pair cap under DMTCP checkpoints at 65521. Outcome (cluster-result checked,
+  `swarm/M84/REVIEW.md` Addendum 2026-11-24): master `[1]` at 65521 in 7 h 22 (183 GB) and at 65519 in 6 h 09
+  (185 GB); 0.11.0 `-m 0` `[1]` at 65521 in 6 h 26 (msolve's peak 129 GB). With M52's chart B the first target on
+  h0 g0 (8h0 + g0) != 0 holds mod 65521 (CLAIM: 0.11.0 twice, master agreeing; b9112a7a); at 65519 the plane chart AN
+  rests on master alone until the 0.11.0 run (M61/IIA10W 65519d) agrees (K81). K60, K81, K82;
+  `swarm/M84/result.md`, `swarm/M84/REVIEW.md`, `rounds/R10/JOBS.md` (M84/MPLANE, M84/PCAPCK).
 - M83 (round 10, Fable; refereed): from the mod-p UNIT to a proof at one prime (65521), the integral-model route
   (K84; `rounds/R10/STRATEGY_i.md` Part II).
   - Lemmas N, T, G', V, V', C, S ACCEPTED ([[cec55bc5|From a mod-p UNIT to characteristic 0: thick-boundary Nakayama
@@ -375,7 +376,8 @@ Pieces: the plane h0 g0 (8h0 + g0) != 0, the lines h0 = 0 and 8h0 + g0 = 0 (each
     by ten units and two empty corners (the cover ACCEPTED); six units closed off finitely many residue classes.
   - Stopped: wrapped up with cluster jobs pending, taken over by M85. Its (T2) step, taken one arc at a time, left
     exceptional residue classes t mod v (each holding infinitely many t, REVIEW Errors 1); M85's family form removed
-    them. The (u) input (the plane chart AN mod p) rests on M61's and M84's unrefereed runs (REVIEW Errors 5).
+    them. The (u) input (the plane chart AN mod p) rested on M61's and M84's then unchecked runs (REVIEW Errors 5);
+    at 65521 they are checked since (`swarm/M84/REVIEW.md` Addendum 2026-11-24).
   - Scope: one prime, the line g0 = 6, stratum (a). `swarm/M83/result.md`, `theorem.md` Sec. 6-9, `REVIEW.md`.
 - M85 (round 10, Fable; refereed): M83's route on g0 = 6 at 65521 in family form (t a ring variable);
   [[3bf648c8|(AX)(ii-a) first target on g0 = 6]].

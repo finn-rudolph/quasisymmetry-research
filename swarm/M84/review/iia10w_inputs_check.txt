@@ -1,0 +1,31 @@
+Output of: swarm/sw run M84 swarm/M84/review/iia10w_inputs_check.py <scratch dir> (2026-11-24 17:35-17:36, workstation, 68 s; cluster-result check of M61/IIA10W, M84/MPLANE, M84/PCAPCK, swarm/M84/REVIEW.md Addendum 2026-11-24)
+
+gen.sh 65521: rc 0, 37 s
+  raw conditions: 55, 6.9s, RSS 139
+  guards ['g0', '8*h0 + g0', 'h0']
+  done 28.7s RSS 477
+  core sha256 f45b0a4addfcc69e47d261dca819be583bfeb567cdff5633518649a6302a5ce6
+  da6145620c9cff99bfd30db2917146901767ff87d2d04f40bff623571ea78b07  <dir>/gen/iiaW_65521_l1.ms
+  8b94098febad31757b74c1fcae30f852bd4a932d7b76c53264f2d7fb5b4ad2a2  <dir>/gen/iiaW_65521_AN.ms
+  chart61 --singular 65521: its .ms equals gen.sh's byte for byte: True
+gen.sh 65519: rc 0, 9 s
+  core sha256 f45b0a4addfcc69e47d261dca819be583bfeb567cdff5633518649a6302a5ce6
+  66ed1eb585ada1438ec1b8f82d9842454737c9b48d65b41874b1b1ecc95eb6a4  <dir>/gen/iiaW_65519_l1.ms
+  276258d69dae8776babbf2c879719549fb498aa30fc2d603270d2b63f9826923  <dir>/gen/iiaW_65519_AN.ms
+  chart61 --singular 65519: its .ms equals gen.sh's byte for byte: True
+lint (qslib) of the four inputs: rc 0: 4 files: 0 with errors, 0 with warnings only, 4 clean
+65521: variables h0,g0,a2v,a3v,s1v,nr2,nr3,zt, 24 polynomials (header characteristic 65521)
+65521: 23 rows equal flint's text, same order and coefficients: True
+65521: last polynomial = zt*T - 1 with T = flint's target: True (11 terms)
+65521: T = c * nr2^2 h0 g0 (8h0 + g0) L'(h0, g0, s1v^2, nr2^2) with b9112a7a's L': True
+65519: variables h0,g0,a2v,a3v,s1v,nr2,nr3,zt, 24 polynomials (header characteristic 65519)
+65519: 23 rows equal flint's text, same order and coefficients: True
+65519: last polynomial = zt*T - 1 with T = flint's target: True (11 terms)
+65519: T = c * nr2^2 h0 g0 (8h0 + g0) L'(h0, g0, s1v^2, nr2^2) with b9112a7a's L': True
+65521 vs 65519: same variable order True; same number of polynomials True; rows whose support differs: [(10, [(7, 7, 0, 0, 6, 6, 0, 0)])]
+Q: a4v eliminated via c2, pivot 6/5*h0^6*g0^2 + 9/20*h0^5*g0^3 + 9/160*h0^4*g0^4 + 3/1280*h0^3*g0^5 (a unit on the chart)
+Q: a5v eliminated via c12, pivot -15/476*h0^9*g0^3 - 15/952*h0^8*g0^4 - 45/15232*h0^7*g0^5 - 15/60928*h0^6*g0^6 - 15/1949696*h0^5*g0^7 (a unit on the chart)
+Q: chart AN over Q, 23 rows c0,c1,c3,c4,c5,c6,c8,c9,c10,c11,c13,c14,c15,c16,c18,c19,c20,c21,c22,c23,c24,c25,c26, 4.3 s
+65521: row 10 (c13): equal to the Q row mod p up to a scalar: True; Q coefficients that vanish mod p: ['(7, 7, 0, 0, 6, 6, 0, 0): -101360987/182452224']
+65521: every row of the input = (row of the Q chart) mod 65521, up to a non-zero scalar: True
+65519: every row of the input = (row of the Q chart) mod 65519, up to a non-zero scalar: True

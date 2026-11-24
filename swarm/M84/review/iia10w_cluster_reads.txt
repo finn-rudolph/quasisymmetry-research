@@ -1,0 +1,146 @@
+Read-only reads on the cluster for the cluster-result check of M61/IIA10W, M84/MPLANE, M84/PCAPCK (swarm/M84/REVIEW.md, Addendum 2026-11-24); paths under the orchestrator's out/ directory; home paths replaced by ~, owner columns left out
+
+== read-only reads on the cluster, 2026-11-24 17:36 EST
+== orchestrator checkout: reflog entries 11-21 to 11-23 20:00 (HEAD moves only by pull --ff-only)
+ba90151a HEAD@{2026-11-23 19:51:18 -0500}: pull -q --ff-only origin swarm: Fast-forward
+42b7e335 HEAD@{2026-11-23 19:16:54 -0500}: pull -q --ff-only origin swarm: Fast-forward
+0e0d8190 HEAD@{2026-11-23 19:07:05 -0500}: pull -q --ff-only origin swarm: Fast-forward
+9a3c8db6 HEAD@{2026-11-23 18:22:56 -0500}: pull -q --ff-only origin swarm: Fast-forward
+b39cbeea HEAD@{2026-11-23 18:20:44 -0500}: pull -q --ff-only origin swarm: Fast-forward
+0bdf5bde HEAD@{2026-11-23 18:12:37 -0500}: pull -q --ff-only origin swarm: Fast-forward
+0464dcb4 HEAD@{2026-11-23 18:06:12 -0500}: pull -q --ff-only origin swarm: Fast-forward
+7a00c517 HEAD@{2026-11-22 13:48:38 -0500}: pull -q --ff-only origin swarm: Fast-forward
+bc1ee939 HEAD@{2026-11-22 13:42:34 -0500}: pull -q --ff-only origin swarm: Fast-forward
+c5bff6c9 HEAD@{2026-11-21 13:15:46 -0500}: pull -q --ff-only origin swarm: Fast-forward
+bb838861 HEAD@{2026-11-21 10:34:14 -0500}: pull -q --ff-only origin swarm: Fast-forward
+004b03fa HEAD@{2026-11-21 10:17:34 -0500}: pull -q --ff-only origin swarm: Fast-forward
+a378925e HEAD@{2026-11-21 08:23:48 -0500}: pull -q --ff-only origin swarm: Fast-forward
+== input sha256 (files now on the cluster)
+8b94098febad31757b74c1fcae30f852bd4a932d7b76c53264f2d7fb5b4ad2a2  M61/IIA10W_65521/iiaW_65521_AN.ms
+8b94098febad31757b74c1fcae30f852bd4a932d7b76c53264f2d7fb5b4ad2a2  M84/cmp/iiaW_65521_AN.ms
+8b94098febad31757b74c1fcae30f852bd4a932d7b76c53264f2d7fb5b4ad2a2  M84/mplane_65521/iiaW_65521_AN.ms
+276258d69dae8776babbf2c879719549fb498aa30fc2d603270d2b63f9826923  M84/mplane_65519/iiaW_65519_AN.ms
+276258d69dae8776babbf2c879719549fb498aa30fc2d603270d2b63f9826923  M61/IIA10W_65519d/iiaW_65519_AN.ms
+== answer files: size, mtime, full text
+-- M61/IIA10W_65521/iiaW_65521_AN.ms.answer 219 bytes, 2026-11-22 13:42:43.974650023 -0500
+#Reduced Groebner basis data
+#---
+#field characteristic: 65521
+#variable order:       h0, g0, a2v, a3v, s1v, nr2, nr3, zt
+#monomial order:       graded reverse lexicographical
+#length of basis:      1 element
+#---
+[1]:
+-- M84/mplane_65521/m300/iiaW_65521_AN.ms.answer 219 bytes, 2026-11-24 03:06:44.602944937 -0500
+#Reduced Groebner basis data
+#---
+#field characteristic: 65521
+#variable order:       h0, g0, a2v, a3v, s1v, nr2, nr3, zt
+#monomial order:       graded reverse lexicographical
+#length of basis:      1 element
+#---
+[1]:
+-- M84/mplane_65519/m300/iiaW_65519_AN.ms.answer 219 bytes, 2026-11-24 01:56:59.513358929 -0500
+#Reduced Groebner basis data
+#---
+#field characteristic: 65519
+#variable order:       h0, g0, a2v, a3v, s1v, nr2, nr3, zt
+#monomial order:       graded reverse lexicographical
+#length of basis:      1 element
+#---
+[1]:
+-- M84/pcapck_65521/AN_m0.answer 219 bytes, 2026-11-24 02:15:13.089985491 -0500
+#Reduced Groebner basis data
+#---
+#field characteristic: 65521
+#variable order:       h0, g0, a2v, a3v, s1v, nr2, nr3, zt
+#monomial order:       graded reverse lexicographical
+#length of basis:      1 element
+#---
+[1]:
+== msolve INPUT DATA of each plane run
+-- M61/IIA10W_65521/iiaW_65521_AN.ms.log
+#variables                       8
+#equations                      24
+#invalid equations               0
+field characteristic         65521
+monomial order                 DRL
+linear algebra option           44
+max pair selection             300
+#threads                        16
+#pairs reduced               392186
+#zero reductions             174235
+Grobner basis has a single element
+No solution
+msolve overall time       82733.71 sec (elapsed) / 173400.37 sec (cpu)
+-- M84/mplane_65521/m300/iiaW_65521_AN.ms.log
+#variables                       8
+#equations                      24
+#invalid equations               0
+field characteristic         65521
+monomial order                 DRL
+linear algebra option           44
+max pair selection             300
+#threads                        16
+#pairs reduced               392186
+#zero reductions             174233
+Grobner basis has a single element
+No solution
+msolve computation time   26511.93 sec (elapsed) / 174419.92 sec (cpu)
+msolve overall time       26511.93 sec (elapsed) / 174419.92 sec (cpu)
+-- M84/mplane_65519/m300/iiaW_65519_AN.ms.log
+#variables                       8
+#equations                      24
+#invalid equations               0
+field characteristic         65519
+monomial order                 DRL
+linear algebra option           44
+max pair selection             300
+#threads                        16
+#pairs reduced               391889
+#zero reductions             174175
+Grobner basis has a single element
+No solution
+msolve computation time   22123.77 sec (elapsed) / 142112.43 sec (cpu)
+msolve overall time       22123.77 sec (elapsed) / 142112.43 sec (cpu)
+-- M84/pcapck_65521/AN_m0.log
+#variables                       8
+#equations                      24
+#invalid equations               0
+field characteristic         65521
+monomial order                 DRL
+linear algebra option           44
+max pair selection             ALL
+#threads                        16
+#pairs reduced               435549
+#zero reductions             273103
+Grobner basis has a single element
+No solution
+msolve overall time       23178.19 sec (elapsed) / 111565.07 sec (cpu)
+== PCAPCK checkpoint directory and driver log
+coord.0.log
+cpu.sig
+dmtcp_restart_script.sh
+dmtcp_restart_script_6572847cd56f325f-40000-347b5c8afae.sh
+done
+M84/pcapck_65521/AN_m0.ckpt/coord.0.log 2026-11-23 19:48:54.821086352 -0500
+M84/pcapck_65521/AN_m0.ckpt/cpu.sig 2026-11-23 19:48:54.828086347 -0500
+M84/pcapck_65521/AN_m0.ckpt/done 2026-11-24 02:15:16.853984224 -0500
+M84/cmp/iiaW_65521_AN.ms 2026-11-23 18:43:01.854515500 -0500
+0 2026-11-24T02:15:16-05:00
+host node3600 job 30259526 segment 0 start 2026-11-23T19:48:54-05:00 cpus 16 build 0.11.0-spr
+cpu: INTEL(R) XEON(R) PLATINUM 8562Y+ | flags cf38e168d88b
+cmd: ~ -f ../out/M84/cmp/iiaW_65521_AN.ms -o ../out/M84/pcapck_65521/AN_m0.answer -t 16 -v 2 -g 2 -l 44 (checkpoint every 7200s)
+== binaries
+msolve-master-spr/bin/msolve 2026-11-23 18:08:18.592639000 -0500 1992744 bytes
+1280345411137a9ed6bca26f5a43052d70e8c21b000590f5661920bfd39bf585
+msolve-0.11.0-spr/bin/msolve 2026-11-15 10:36:34.416034000 -0500 1232624 bytes
+592a8e0a515fe7a4bbb6223937f1d6067319ae3261d4b6e0042ab601bb893e56
+master source: 0ae16f24d3c6ef2457448e39f2de33a5ac1d6b72 2026-11-23 10:19:31 +0100 v0.11.0-206-g0ae16f2 dirty-files: 0
+master -V: 0.11.0; help lines with --elim-drl: master 1, 0.11.0 0
+0.11.0 -h on -m:
+-m                    MPR   Maximal number of pairs used per matrix.
+                            0 - unlimited (default).
+== the 0.11.0 run at 65519 (M61/IIA10W 65519d)
+30237132 M61-IIA10W-65519d RUNNING 1-00:51:15 2-00:00:00 2026-11-23T16:45:44
+30237132|RUNNING|0|2026-11-23T16:45:44

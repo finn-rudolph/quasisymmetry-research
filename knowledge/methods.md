@@ -25,8 +25,8 @@ formats: `qslib/README.md`.
   and 75 GB, F4 degree 21 and 17; M52's used about 1.3 of its 32 cores at the end). Splitting on a pivot's non-unit
   factor made the special chart cheap but left the generic fibre in the generic chart. Do not resubmit a generic chart
   of a split core as it is; reformulate it (M52 `result.md` Sec. 6-8): in a weighted order (K70) M52's chart AN plane
-  gave `[1]` at 65521 in 23 h / 111 GB (M61/IIA10W), and with msolve master at both primes in 6-7 h (M84; job logs,
-  no cluster-result check yet).
+  gave `[1]` at 65521 in 23 h / 111 GB (M61/IIA10W), and with msolve master at both primes in 6-7 h (M84); checked
+  at 65521 (`swarm/M84/REVIEW.md`, addendum 24 Nov), master-only at 65519.
 - Evidence: job logs. Source: JOBS files; referee cluster addenda; X35 `toric_equivalence.md`; M26, M27 `result.md`;
   `swarm/M48/REVIEW.md`, `swarm/M52/REVIEW.md`; `rounds/R10/JOBS.md` (M61/IIA10W, M84/MPLANE); added 2026-11-18
   (extraction from rounds 1-7); rewritten 2026-11-24 by the round-10 close review
@@ -162,8 +162,8 @@ formats: `qslib/README.md`.
   - Controls: vdim is multiplied by exactly prod w_j. A K64 control at the decided weights is out of reach; use the
     vdim identity at small weights (CORE10 on (1, -2, t): 12048 = 2 x 6024).
 - Scope: msolve 0.11, 3 GB, 65521/65519; (AX)(i) lines at stages 10-11. On the cluster: (ii-a)'s chart AN plane,
-  weights (4,8,2,2,4), `[1]` at 65521 in 23 h / 111 GB (M61/IIA10W, job log, unrefereed); a plane of (AX)(i) not
-  tried. Not tried: Singular `std` in `wp` (slower on the h-line).
+  weights (4,8,2,2,4), `[1]` at 65521 in 23 h / 111 GB (M61/IIA10W; cluster-result check 24 Nov, lane unrefereed); a
+  plane of (AX)(i) not tried. Not tried: Singular `std` in `wp` (slower on the h-line).
 - Evidence: soundness exact (algebra; ACCEPTED, re-derived by the referee); runs CLAIM mod p. Source:
   `swarm/M60/result.md`, `REVIEW.md`; `swarm/M61/result.md`, `rounds/R10/JOBS.md` (M61/IIA10W); added 2026-11-19 by
   the referee of M60; rewritten 2026-11-24 by the round-10 close review

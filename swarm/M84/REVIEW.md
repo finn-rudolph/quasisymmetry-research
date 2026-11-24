@@ -1,4 +1,4 @@
-Last updated 2026-11-23 21:28 by the referee of M84 (Claude Opus 5.5)
+Last updated 2026-11-24 17:40 by the cluster-result checker (Claude Opus 5.5), addendum 2026-11-24
 
 # Review of M84: solver infrastructure (msolve master, DMTCP checkpoints, pair cap, Groebner.jl traces, a fork)
 
@@ -204,3 +204,93 @@ No IDEAS entry was tried by the lane (the assessment's options are not IDEAS ent
   Errors 6.
 - Master's solve-mode and `-e` outputs through `qslib.msolve.parse_answer` (a few toy runs on the cluster) before
   master runs such jobs; master under DMTCP (one short test like 30256263).
+
+## Addendum 2026-11-24: cluster-result check of M61/IIA10W (65521), M84/MPLANE, M84/PCAPCK
+
+By the cluster-result checker (Claude Opus 5.5), fresh context, 17:10-17:40. Read: the rows of the three requests
+(`rounds/R9/JOBS.md` 11-21, `rounds/R10/JOBS.md` 11-22 13:49 and 11-24 06:58, `cluster/JOBS.md`), the stripped logs
+`rounds/R10/cluster_out/{M61_IIA10W,M84_MPLANE,M84_PCAPCK}/`, `swarm/M61/cluster/README.md` (IIA10W) with `gen.sh`,
+`chart61.py`, `cluster/pcap_job.sh`, `cluster/with_master.sh`, `qslib/README.md` (pitfalls, reading the answer), K39,
+K40, K81, K82, facts b9112a7a, 80ed3538, f55883cb, 80e146af, 7ec0b7a5. On the cluster (read-only ssh): the answer
+files, the msolve logs, the input hashes, the checkout's reflog, PCAPCK's checkpoint directory, both spr binaries
+(`review/iia10w_cluster_reads.txt`). Lane M61 is paused and **unrefereed**: this checks the job M61/IIA10W, not the
+lane's claims.
+
+| Job | Engine | Prime | Input sha256 | Answer |
+|---|---|---|---|---|
+| 29972585 M61/IIA10W | 0.11.0, `-m 300` | 65521 | 8b94098f | `[1]`, 22 h 59, 111 GB; one restart |
+| 30256470 M84/MPLANE | master 0ae16f24, `-m 300` | 65521 | 8b94098f | `[1]`, 7 h 22, 183 GB |
+| 30256472 M84/MPLANE | master 0ae16f24, `-m 300` | 65519 | 276258d6 | `[1]`, 6 h 09, 185 GB |
+| 30259526 M84/PCAPCK | 0.11.0, no pair cap, DMTCP | 65521 | 8b94098f | `[1]`, 6 h 26, 129 GB |
+
+1. **Input identity.** Regenerated with `gen.sh` at HEAD (generator, core and chart code unchanged since the cluster
+   checkouts c5bff6c9 and 42b7e335): byte-identical at both primes (core f45b0a4a; plane 8b94098f, 276258d6; line
+   da614562, 66ed1eb5); the job logs print the same hashes, and so do the input files on the cluster now. PCAPCK's
+   input (`out/M84/cmp/iiaW_65521_AN.ms`, written 18:43 by the cmp job's `gen.sh`) printed 8b94098f at its start. Lint:
+   OK in every gen_solve log; the four regenerated inputs clean; PCAPCK's driver does not lint, its input is
+   byte-identical to the linted one. msolve's own header in all four plane logs: 8 variables, 24 equations, 0 invalid,
+   characteristic = the job's prime, DRL, `-l 44`, 16 threads. **Same system, prime aside:** chart61's steps redone
+   over Q (fmpq, with the logged choices: c17 dropped, a4v via c2, a5v via c12, unit pivots) reduce mod 65521 and mod
+   65519 to the 23 rows of the two inputs (each up to a scalar), in the same variable order h0, g0, a2v, a3v, s1v,
+   nr2, nr3, zt and the same row order (c0, c1, c3, ..., c26). The one support difference (row c13: h0^7 g0^7 s1v^6
+   nr2^6 absent at 65521) is the Q coefficient -101360987/182452224, and 101360987 = 65521 x 1547. Off qslib (K40): a
+   parser written for this check finds the rows of the `.ms` files equal to flint's own text (`chart61.py --singular`)
+   term by term. `review/iia10w_inputs_check.py`, output `review/iia10w_inputs_check.txt` (68 s).
+2. **Answers, guards, prime.** Each answer file is 219 bytes: characteristic = the job's prime, the input's variable
+   order, "length of basis: 1 element", body `[1]:`; msolve says "Grobner basis has a single element / No solution",
+   exit 0. A reduced basis `[1]`: the unit ideal mod p. One Rabinowitsch inverse, the last polynomial zt T - 1 with
+   T = c nr2^2 h0 g0 (8h0 + g0) L'(h0, g0, s1v^2, nr2^2), where
+   L' = 64h0^3 - 36h0^2 g0 - 3h0 g0^2 - h0 g0 s1v - 96h0 nr2 - 8g0 nr2 - 4h0 (b9112a7a's L = nr2 L' under
+   s1 = nr2 s1v), as the README says; checked against this formula at both primes. `-l 44` at a prime in
+   (2^15, 2^16): a `[1]` is sound. The Kummer substitution (7ec0b7a5, ACCEPTED) and the chart (80e146af: c17
+   dropped, unit pivots; sound for a `[1]`) keep a `[1]` sound. No row of the pitfall table applies (writer output,
+   lint clean, no `-S`, no `-e`, characteristic p).
+   **Engines.** 29972585: shell_job's 0.11.0 (gen_solve "msolve 0.11.0", 0.11.0's log footer). PCAPCK: its `cmd:`
+   line names the 0.11.0 spr build; no `-m` is msolve's default 0, unlimited (`-h`; log "max pair selection ALL").
+   MPLANE: `with_master.sh` printed "msolve-master-spr (commit 0ae16f2)"; gen_solve's "msolve 0.11.0" is master's `-V`
+   string (K81). The jobs logged no binary hash (Errors 6). On the cluster now: `msolve-master-spr/bin/msolve` sha256
+   1280345411137a9e..., written 11-23 18:08 (before the starts at 19:42 and 19:46), source 0ae16f24
+   (v0.11.0-206-g0ae16f2, clean tree), its help lists `--elim-drl` (0.11.0's does not); the logs carry master's own
+   footer lines ("computation time", "output time") and master's l1 statistics (75621 rows, 18913 zero reductions
+   against 0.11.0's 75623 and 18914, verdict 1). Master ran; the binary's identity rests on path, date and source
+   commit, not on a logged hash.
+3. **Restarts and code.** 29972585 was preempted once and restarted from scratch at 11-21 14:40; shell_job.sbatch
+   logged no commit then (that line exists since d03879d, 11-24). The checkout's reflog: c5bff6c9 from 11-21 13:15:46
+   (before the submission at 13:16) until 11-22 13:42:34, so the first start and the restart ran c5bff6c9. That pull
+   came 9 s before msolve wrote the answer (13:42:43) and changed only `swarm/M61/cluster/README.md` among the code
+   the job reads, so gen_solve's final reading ran the same qslib. MPLANE and PCAPCK: no restart; started at
+   42b7e335 (19:16:54 to 19:51:18); `pcap_job.sh`, `with_master.sh`, `gen.sh`, `chart61.py`, `core61.py`,
+   `gen_solve.sh` unchanged from the submission checkout 9a3c8db to HEAD. PCAPCK ran sbatch's copy of 9a3c8db's
+   `msolve_ckpt.sbatch` (before the fixes of Errors 2-4) in one segment from a fresh start (`coord.0.log` and
+   `cpu.sig` at 19:48:54, no earlier image); images were written from 21:49, never restored; `done` at 02:15, rc 0.
+   The stale-image paths of Errors 2-3 did not occur.
+4. **Meaning and grade.**
+   - 65521: three `[1]` on one input: 0.11.0 with `-m 300` (M61/IIA10W), 0.11.0 without a cap (PCAPCK; another F4
+     run: 435549 pairs reduced against 392186), master (392186 pairs, 0.11.0's pair structure, K81). The 0.11.0
+     answer stands without master's, and master agrees. Reading: no stage-10 jet with s0 = 0, nr2 != 0 and L != 0
+     over any (h0, g0) with h0 g0 (8h0 + g0) != 0, over the algebraic closure of F_65521. **b9112a7a mod 65521:
+     CLAIM (one prime), checked.**
+   - 65519: master's `[1]` only. **CLAIM from an unreleased engine**: it changes no status until the 0.11.0 run
+     agrees (M61/IIA10W 65519d, job 30237132: RUNNING since 11-23 16:45:44, no restart, input 276258d6 by its log,
+     168000 s cap; answer at the latest about 15:30 EST on 11-25, Slurm limit 16:45).
+   - With chart B (ae723db4, both primes) and the guard lines (dc3541db: 65521, 32003, 65519; c4655d1a: 65521,
+     32009, 65519), every piece of the first target f55883cb is decided mod 65521 (CLAIM); mod 65519 every piece
+     except b9112a7a, which has master's `[1]` only. Not more than CLAIM: unit ideals mod p; over Q nothing changes.
+   - **For 30237132's addendum:** gen_solve's "answer: UNIT" for `iiaW_65519_AN.ms` and job state COMPLETED; the
+     input hash 276258d6 printed at its start (and, after any restart, again, with the commit that
+     shell_job.sbatch now logs); the answer file 219 bytes, characteristic 65519, `[1]:`; the msolve header as above.
+     Then b9112a7a's 65519 entry becomes a 0.11.0 entry (CLAIM, two primes) and f55883cb's `missing` loses "mod p".
+
+**Graph changes** (`swarm/sw facts check`: 0 errors, the one known warning on 0e3b3ff8):
+- b9112a7a "(AX)(ii-a) first target on h0 g0 (8h0 + g0) != 0, chart L != 0": two new evidence entries, CLAIM / grade
+  CLAIM: (a) the plane mod 65521 (0.11.0 twice, master agreeing); (b) the plane mod 65519 by master only (unreleased
+  engine, to be replaced by 0.11.0's answer). `missing` rewritten (65519 by 0.11.0; over Q). Status open.
+- 80ed3538 "(AX)(ii-a) first target on h0 g0 (8h0 + g0) != 0": `missing` rewritten. Status open.
+- f55883cb "(AX)(ii-a) first target": `missing` and the coverage note rewritten. Status open.
+Attempts ledger, "(AX)(ii-a) first target": the M61 and M84 lines rewritten (checked; 65519 open at 0.11.0), and
+M83's pointer to the then unchecked plane input. Knowledge: no new lesson (K60, K81, K82 hold).
+Not changed here, for the orchestrator: 3bf648c8 (`missing`) and M83's REVIEW Errors 3, 5 say that stratum (u) on
+g0 = 6 rests on M61's unrefereed local runs of chart AN. The plane chart AN `[1]` at 65521, checked here, specialises
+to g0 = 6 (a unit ideal stays the unit ideal), so at 65521, the route's prime, (u) can rest on checked cluster runs
+for both charts (chart B: ae723db4). `knowledge/methods.md` K18 ("job logs, no cluster-result check yet") and K70
+("job log, unrefereed") still describe the runs as unchecked.
