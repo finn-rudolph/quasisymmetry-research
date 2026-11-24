@@ -1,4 +1,4 @@
-Last updated 2026-11-24 16:56 by the IDEAS cleanup agent of round 10's close (Claude Opus 5.5)
+Last updated 2026-11-24 18:34 by the orchestrator (Claude Opus 5.5)
 
 # Round 11: ideas and unexplained regularities
 
@@ -109,13 +109,16 @@ I71 are open ends of a round-10 referee that had no entry. New ideas start at I7
 ### I71. Two small open ends of the container theorem (source: `rounds/R10/container_theorem.md` verdicts 3-4)
 
 - Source: the container theorem's referee (24 Nov, Open ends). New.
-- Idea: (a) derive q = 2 nr2 by hand from M40 Sec. 0 and M27 Sec. 1 (now engine comparisons only, 388e24d8);
-  (b) one Hensel-lifted rigid point of the cover gives dim pi(E_T) <= 2 exactly (with 13abce5a).
-- Why still promising: (a) raises Remark C2 to ACCEPTED: Theorem 1 holds off pi(E_T(R)) and pi(E_A(R)) x {0}
-  without the first target; with I70 that is a finite set at s0 = 0. (b) bounds the container for (i).
+- Idea: (a) done otherwise: the identification is exact in qexp (M64's referee; fact e78f3c05), and the second
+  reading of 24 Nov ACCEPTED Remark C2 (`rounds/R10/container_theorem.md`, SR2). What is left of (a): a referee
+  reading of the 60-line `ref_u2jet_sym.py` grades e78f3c05's s0 != 0 case. (b) one Hensel-lifted rigid point of the
+  cover gives dim pi(E_T) <= 2 exactly (with 13abce5a).
+- Why still promising: with C2 ACCEPTED, no field as in Theorem 1 has data at a crossing outside
+  pi(E_T(R)) u (pi(E_A(R)) x {0}) (a candidate fact, SR1-SR2): the first target is needed only on pi(E_A(R)) (I70).
+  (b) bounds the container for (i).
 - First test: (a) a referee hour; (b) M40's slice test at one rational point mod a large prime and the Jacobian of
   EC9 there (minutes).
-- State: open.
+- State: (a) partly done (24 Nov); (b) open.
 
 ## Tools and infrastructure
 

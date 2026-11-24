@@ -1,4 +1,4 @@
-Last updated 2026-11-24 17:41 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-24 18:34 by the orchestrator (Claude Opus 5.5)
 
 # Round 11: lanes
 
@@ -14,8 +14,8 @@ yet.
 - From the record's referee (`rounds/R10/RESULTS_REVIEW.md`, Open ends), for the user: a second referee for
   `rounds/R10/container_theorem.md` Sec. 2 (30948700 has grade none until then); how to grade facts that rest on the
   identification (nr2, ni2) = (q/2, -r/2) between M40's engine and CORE10 (R11 I71 (a) would prove it by hand);
-  e6dbe69f's footing. The user (24 Nov): a second referee for the container theorem, the identification as a fact of
-  its own (option B) and e6dbe69f's footing: all three running in one referee; M89 below proves the identification.
+  e6dbe69f's footing. Done 24 Nov (9a19377): 30948700 ACCEPTED, identification e78f3c05 exact, e6dbe69f footing
+  ACCEPTED.
 - Cleanup: the cluster worktrees mhd_m83, mhd_m83b, mhd_m83c, mhd_m85a-e and the out/M83, out/M85 scratch directories,
   when their jobs are done.
 
@@ -45,10 +45,12 @@ yet.
   and the DMTCP checkpointing driver, both primes, cross-checked with 0.11.0. Feeds M87 (a second decided plane) and
   prices Route D. Mostly cluster work: a pipeline lane. Prior-art check first (K63, K70, M70's ET runs, X38's plane h0
   = 3). Model: Opus, effort xhigh.
-- **M89 (planned task; the user, 24 Nov): prove the identification (nr2, ni2) = (q/2, -r/2) between M40's engine and
-  CORE10 by hand** (R11 I71 (a); `rounds/R10/RESULTS_REVIEW.md`, Open ends). Facts b439afee, 13aaadad (and 9ce2c912)
-  are capped at the identification's grade until it is proved (the user chose option B); a proof restores their exact
-  grade and raises the container theorem's Remark C2. Short; Opus, effort xhigh.
+- **M89 (planned task, rescoped 24 Nov): a referee reading of `swarm/M64/review/ref_u2jet_sym.py`** (60 lines; its
+  s0-symbolic output gives nr2 = q/2, ni2 = -r/2 exactly). The identification turned out to be exact already (fact
+  e78f3c05, second reading of the container theorem): nothing is capped, and Remark C2 is ACCEPTED. The reading would
+  grade e78f3c05's s0 != 0 case and put b439afee and 13aaadad on an ACCEPTED dictionary. One referee hour; Opus,
+  effort xhigh. Also from that reading: a candidate fact 'no field as in Theorem 1 has data at a crossing outside
+  pi(E_T(R)) u (pi(E_A(R)) x {0})' (R11 I71, I70).
 
 ## Lanes
 
