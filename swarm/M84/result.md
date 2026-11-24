@@ -17,8 +17,9 @@ numerical facts about single runs on shared nodes; `[1]` answers are CLAIM about
    one new (`0*x` not first in characteristic 0). `-V` prints 0.11.0; `--elim-drl` defaults to on for `-e` runs.
 2. **DMTCP** v4.2.0 in `~/opt/dmtcp-v4.2.0`; driver `cluster/msolve_ckpt.sbatch`. Checkpoint every 300 s,
    `scontrol requeue`, restore on another node of the same CPU model: same answer and F4 statistics as the reference
-   (`runs/ckpt_test_slurm.txt`; jobs 30256263, 30255679). Continuation past a time limit by resubmission: job A
-   killed at its 7 min limit (TIMEOUT) with images on disk; job B (same command, afternotok) queued at the end.
+   (`runs/ckpt_test_slurm.txt`; jobs 30256263, 30255679). Continuation past a time limit: job A killed at its
+   7 min limit, job B (the same command, afternotok) restored A's image and ended with the same answer and
+   statistics (`runs/ckcont_test_slurm.txt`; jobs 30260678, 30260679).
 3. **Pair cap at plane size: not measured.** No plane job started before 21:00 (priority about 31k against 370k-416k;
    the scheduler's own estimate for a 16-core 250G job was 28 Nov).
 4. **Groebner.jl** 0.10.11 (default Julia env): plain F4 72 s / 2.0-2.2 GB on the h0 = 1 line (msolve 0.11.0:
@@ -44,7 +45,6 @@ numerical facts about single runs on shared nodes; `[1]` answers are CLAIM about
 - 30259526 M84-pcapck-65521: 0.11.0, IIA10W plane, `-m 0`, DMTCP image every 2 h; 16 cores, 380G, 48 h. Pending.
 - 30256470 M84-mplane-65521, 30256472 M84-mplane-65519: master, IIA10W plane, `-m 300`; 16 cores, 250G, 24 h.
   Pending.
-- 30260679 M84-ckcontB: the continuation test (restores job A's images); 4 cores, 16G, 45 min.
 - Delete after they end: `out/M84/*/*.ckpt/ckpt_*.dmtcp` (as large as msolve's memory).
 
 ## Next steps
@@ -55,8 +55,6 @@ numerical facts about single runs on shared nodes; `[1]` answers are CLAIM about
   (M61-IIA10W-65519d) before it changes a fact.
 - 30259526 (0.11.0, plane, `-m 0`, checkpointed): the pair-cap answer (time and peak against `-m 300`) and the image
   write time at 100+ GB; `sstat -j 30259526.batch -o MaxRSS` while it runs.
-- 30260679: if it restored and ended with `[1]` and 52635 / 32940 pairs, the continuation is tested; then the
-  `rules/CLUSTER.md` line on preemption can change (INFRA.md Sec. 6).
 - Master on znver4 nodes and on the linear-algebra-bound E_T line runs (AVX-512 kernels): one 16-core job per run,
   hours each; untested here.
 - Before master enters `qslib`'s test runs: key the 0.11.0 pin on the binary, not on `-V` (INFRA.md Sec. 6).

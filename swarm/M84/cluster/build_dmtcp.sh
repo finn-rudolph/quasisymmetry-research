@@ -1,8 +1,8 @@
 #!/bin/bash
-# Last updated 2026-11-23 18:12 by M84 (Claude Opus 5.5)
+# Last updated 2026-11-23 19:34 by M84 (Claude Opus 5.5)
 # Build DMTCP (Distributed MultiThreaded CheckPointing, github.com/dmtcp/dmtcp) in ~/opt on the Engaging login node;
-# Engaging has no dmtcp module (checked 11-23: `module spider dmtcp` finds nothing; /usr/sbin/criu 3.18 exists but
-# needs root privileges).
+# Engaging has no dmtcp module (checked 11-23: `module spider dmtcp` finds nothing; /usr/sbin/criu 3.18 exists, but
+# `criu check` refuses to run without CAP_SYS_ADMIN or CAP_CHECKPOINT_RESTORE, which the binary does not carry).
 # Usage (from a workstation checkout):  timeout 1800 ssh -o BatchMode=yes engaging 'bash -s' -- <tag> \
 #                                          < swarm/M84/cluster/build_dmtcp.sh
 # Source ~/opt/dmtcp-src (git clone), install ~/opt/dmtcp-<tag>. Compiler: the gcc/g++ on the login node's PATH

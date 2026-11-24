@@ -3,7 +3,7 @@
 #SBATCH --exclude=node1305
 #SBATCH --requeue
 #SBATCH --open-mode=append
-# Last updated 2026-11-23 19:07 by M84 (Claude Opus 5.5)
+# Last updated 2026-11-23 19:51 by M84 (Claude Opus 5.5)
 # msolve under DMTCP (external checkpointing): periodic checkpoints; after a requeue (preemption, `scontrol requeue`,
 # node failure) the job resumes from the newest checkpoint instead of from scratch.
 # Usage, from the root of a checkout of branch swarm:
@@ -21,12 +21,13 @@
 # can fault on another CPU type. On a different CPU type the run starts from scratch (the old images are kept until
 # the new run writes its own). To keep restarts on one CPU type, restrict the job's nodes (e.g. --nodelist after a
 # requeue, or --exclude).
-# Exit status: msolve's (0 = answer written); 3 = a restore failed.
+# Exit status: msolve's (0 = answer written), or dmtcp_restart's if a restore fails; 3 = no coordinator.
 # Beyond the 48 h limit: submit the same command again (e.g. with --dependency=afternotok:<id>); a new job on the same
 # <outdir>/<tag> restores the newest image like a requeue does (same CPU signature required).
 # Tested 11-23 (M84, jobs 30256263 and reference 30255679): images every 300 s while 4 OpenMP threads ran, scontrol
-# requeue, restore on another node of the same CPU model, same answer and F4 statistics as the reference. msolve's own
-# TIMINGS block spans the downtime after a restore: read <tag>.time.<n> and Slurm instead.
+# requeue, restore on another node of the same CPU model, same answer and F4 statistics as the reference; and (jobs
+# 30260678, 30260679) a run killed at its time limit continued by resubmitting the same command, same result. msolve's
+# own TIMINGS block spans the downtime after a restore: read <tag>.time.<n> and Slurm instead.
 set -u
 IN=$1; OUT=$2; TAG=$3; IVL=$4; shift 4
 source /etc/profile.d/modules.sh 2>/dev/null || true
@@ -81,7 +82,7 @@ fi
 "$D/dmtcp_command" -h localhost -p "$PORT" --quit > /dev/null 2>&1 || true
 echo "rc=$rc end $(date -Is)"
 grep -E 'Maximum resident|Elapsed' "$OUT/$TAG.time.$N" || true
-ls -la "$CK" | grep -E 'ckpt_' || true
+ls -l --time-style=+%FT%T "$CK" | awk '/ckpt_/ {print "image", $5, $6, $7}'   # no owner column (user names)
 if [ "$rc" -eq 0 ] && [ -s "$OUT/$TAG.answer" ]; then
   echo "$rc $(date -Is)" > "$CK/done"
   grep -v '^#' "$OUT/$TAG.answer" | head -c 600; echo
