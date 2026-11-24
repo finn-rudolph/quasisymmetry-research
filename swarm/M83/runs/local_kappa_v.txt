@@ -1,1 +1,2 @@
 == local_v.py: local structure of the chart v ideal at points of kappa_v = {T = W = Up = R = 0}, t0 = 12345, p = 65521; Mon 23 Nov 21:49:08 EST 2026
+UNFINISHED (not a result): Singular's standard basis in the local ordering ds did not finish in 10 min (0.9 GB); stopped by the lane. The local question is answered by quotient ideals instead (toric.py with th=T).

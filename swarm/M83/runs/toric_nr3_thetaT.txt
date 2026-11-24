@@ -1,0 +1,37 @@
+== nr3 side, theta = T only (the strict transform of the w-boundary): E_a = V(I : T^a) (dim-0 components, the ghost points with T != 0, are not printed); t0 = 12345; Tue 24 Nov 07:01:09 EST 2026
+--- chart u', theta = T
+p = 65521, t0 = 12345, chart vars=T,U,V,R,mp;bd=T,U;th=T;a2v=T^-2;a3v=V*T^-3;nr3=T^-1*U^-1;nr2=R*U*T^-1;s1v=mp*T^-1*U^-1; theta = T
+I: dim 2 mult 27
+boundary I + theta: dim 2 mult 18
+E_1: dim 2 mult 9
+   component dim 2: mp,U,T
+   component dim 2: U-24717*mp,T,R*mp-1
+   component dim 2: U+24717*mp,T,R*mp-1
+E_2: dim 1 mult 4
+   component dim 1: mp-6288,R-32500,U-4684,T
+   component dim 1: mp-6288,R-32500,U+4684,T
+   component dim 1: mp,R+22732,U,T
+   component dim 1: mp,R-10216,U,T
+E_3: dim 0 mult 40
+E_4: dim 0 mult 40
+E_5: dim 0 mult 40
+
+--- chart v', theta = T
+--- chart r', theta = T
+p = 65521, t0 = 12345, chart vars=T,Z,Up,Vp,mp;bd=T,Z;th=T;a2v=Up*T^-2;a3v=Vp*T^-3;nr3=T^-1*Z^-1;nr2=Z*T^-1;s1v=mp*T^-1*Z^-1; theta = T
+I: dim 2 mult 15
+boundary I + theta: dim 2 mult 10
+E_1: dim 2 mult 5
+   component dim 2: Up-mp,T,Z^2-12285*mp
+   component dim 2: mp,Z,T
+E_2: dim 1 mult 31
+   component dim 1: mp-6288,Up-6288,Z-3386,T
+   component dim 1: mp-6288,Up-6288,Z+3386,T
+   component dim 1: mp,Up+2931,Z,T
+   component dim 1: mp,Up-5952,Z,T
+   component dim 1: mp,Up,Z,T
+E_3: dim 1 mult 5
+   component dim 1: mp,Up,Z,T
+E_4: dim 0 mult 51
+E_5: dim 0 mult 41
+

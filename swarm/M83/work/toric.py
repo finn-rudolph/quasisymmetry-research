@@ -44,7 +44,7 @@ for p_ in S['polys']:
     rows.append({a: v for a, v in dd.items() if v})
 T = transform(rows)
 def ps(r): return '+'.join('%d%s' % (c, ''.join('*%s^%d' % (n, a) for n, a in zip(V, u) if a)) for u, c in r.items())
-theta = '*'.join(bd)
+theta = d.get('th', '*'.join(bd))      # th=... in the chart spec overrides the product of the boundary variables
 code = ('LIB "primdec.lib";\nring r = %d, (%s), dp;\noption(redSB);\nideal I = %s;\nideal Is = std(I);\nprint("I: dim " + string(dim(Is)) + " mult " + string(mult(Is)));\n' % (P, ','.join(V), ',\n'.join(ps(r) for r in T)) +
         'poly th = %s;\nint k; int i; int kk = 0; ideal Q; list L;\nideal Bd = std(Is + ideal(th));\nprint("boundary I + theta: dim " + string(dim(Bd)) + " mult " + string(mult(Bd)));\n' % theta +
         'for (k = 1; k <= %d; k++) {\n  if (kk == 0) {\n  Q = std(quotient(Is, ideal(th^k)));\n  if (reduce(1, Q) == 0) { kk = k; print("E_" + string(k) + ": empty: theta^" + string(k) + " in I"); } else {\n' % kmax +

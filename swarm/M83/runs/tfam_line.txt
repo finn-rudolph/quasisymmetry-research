@@ -1,2 +1,18 @@
-== tfam.py: toric charts of the weighted blow-up of l_0, J_k = I + theta^k as families over the line g0 = 6 mod 65521; Mon 23 Nov 21:43:55 EST 2026
-Terminated                 "${wrap[@]}" taskset -c "$cores" timeout "$t" "$py" "$@"
+== tfam.py: the chart v of the weighted blow-up of l_0 with theta = T (kappa_v): J'_k = I_v + T^k as families over the line g0 = 6 mod 65521; Mon 23 Nov 22:00:56 EST 2026
+p = 65521, line g6, toric chart vT, theta = T, k = 2: 44 basis elements, 1.7 s; minimal leading monomials 19, sha256 d578853eebd85199; roots of the leading coefficients: ['-16/37', '-27/160', '-273/23', '-3/4', '-83/186', '0', '134/143', '146/67', '206/145', '3', '6']; non-linear factors of degrees [2, 2]
+-- (two runs with an extra inverse variable for 16 W^2 R + 3 were too slow: k = 2 no answer in 160 s, k = 3 stopped by the lane; unfinished, replaced by the membership test below)
+-- J'_3 in the chart v (theta = T), family: msolve had no answer after 280 s (1.4 GB; the machine was suspended for 9 h in between): unfinished
+-- chart v, theta = T, k = 3: timing with other orders of the chart variables (limit 100 s each); Tue 24 Nov 07:06:11 EST 2026
+   variable order: Up,R,m,W,zg,T,t
+p = 65521, line g6, toric chart vT_UpRmWzgT, k = 3: msolve NO ANSWER (timeout after 100 s (killed)) after 100 s: unfinished
+   variable order: m,Up,R,W,zg,T,t
+p = 65521, line g6, toric chart vT_mUpRWzgT, theta = T, k = 3: 55 basis elements, 6.3 s; minimal leading monomials 23, sha256 62c3274f4280fdf7; roots of the leading coefficients: ['-273/23', '-3/4', '-83/186', '0', '3', '45/8', '6']
+   variable order: W,Up,R,m,zg,T,t
+p = 65521, line g6, toric chart vT_WUpRmzgT, theta = T, k = 3: 55 basis elements, 83.1 s; minimal leading monomials 23, sha256 4ef4719cab2465fd; roots of the leading coefficients: ['-273/23', '-3/4', '-83/186', '0', '3', '45/8', '6']
+-- chart v, theta = T, order m,Up,R,W,zg,T: k = 3 and k = 4 (T1'); Tue 24 Nov 07:10:22 EST 2026
+   variable order: m,Up,R,W,zg,T,t
+p = 65521, line g6, toric chart vT, theta = T, k = 3: 55 basis elements, 8.2 s; minimal leading monomials 23, sha256 62c3274f4280fdf7; roots of the leading coefficients: ['-273/23', '-3/4', '-83/186', '0', '3', '45/8', '6']
+   variable order: Up,R,W,m,zg,T,t
+p = 65521, line g6, toric chart vT_UpRWmzgT, k = 3: msolve NO ANSWER (timeout after 100 s (killed)) after 100 s: unfinished
+   variable order: m,Up,R,W,zg,T,t
+p = 65521, line g6, toric chart vT, theta = T, k = 4: 62 basis elements, 78.8 s; minimal leading monomials 23, sha256 62c3274f4280fdf7; roots of the leading coefficients: ['-273/23', '-3/4', '-83/186', '0', '3', '45/8', '6']

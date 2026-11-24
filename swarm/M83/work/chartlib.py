@@ -90,31 +90,36 @@ def toric_setup(spec):
     return V, bd, [mono(d[n]) for n in ('a2v', 'a3v', 's1v', 'nr2', 'nr3')]
 
 
-def toric_transform(rows, V, bd, A, k=None):
+def toric_transform(rows, V, bd, A, k=None, tv=None, mins=None, ret_mins=False):
     """rows: list of dicts {(t-exponent, e5 tuple): coefficient}. Each term goes to the Laurent monomial of the chart;
-    per row the boundary variables are shifted so that the row is a polynomial without a monomial factor in them
-    (the minima are attained in the top pieces, so truncated rows that contain their top pieces give the same shift);
-    with k, the terms divisible by theta^k (all boundary exponents >= k) are dropped: the generators of
-    J_k = I + theta^k. Returns list of dicts {(t-exponent,) + exponents in V: coefficient}."""
+    per row the boundary variables are shifted so that the row is a polynomial without a monomial factor in them.
+    The shifts are the minima over the FULL row; for truncated rows pass them as mins (list, one vector per row,
+    from a full-row call with ret_mins=True; they depend on the supports only). With k, the terms divisible by
+    theta^k are dropped (theta = the product of the variables tv, default all boundary variables): the generators
+    of J_k = I + theta^k. Returns list of dicts {(t-exponent,) + exponents in V: coefficient} (and the minima)."""
     bi = [V.index(b) for b in bd]
-    out = []
-    for r in rows:
+    ti = [V.index(b) for b in (tv or bd)]
+    out, allm = [], []
+    for n, r in enumerate(rows):
         tr = {}
         for (kt, e), c in r.items():
             u = tuple(sum(A[i][j] * e[i] for i in range(5)) for j in range(len(V)))
             tr[(kt, u)] = c
-        if not tr:
-            continue
-        mn = [min(u[j] for _, u in tr) for j in range(len(V))]
-        for j in range(len(V)):
-            if j not in bi:
-                assert mn[j] >= 0, 'negative exponent of the affine variable %s' % V[j]
-                mn[j] = 0
+        if mins is not None:
+            mn = list(mins[n])
+        else:
+            mn = [min(u[j] for _, u in tr) for j in range(len(V))]
+            for j in range(len(V)):
+                if j not in bi:
+                    assert mn[j] >= 0, 'negative exponent of the affine variable %s' % V[j]
+                    mn[j] = 0
+        allm.append(mn)
         res = {}
         for (kt, u), c in tr.items():
             uu = tuple(u[j] - mn[j] for j in range(len(V)))
-            if k is not None and all(uu[j] >= k for j in bi):
+            assert min(uu) >= 0
+            if k is not None and all(uu[j] >= k for j in ti):
                 continue
             res[(kt,) + uu] = c
         out.append(res)
-    return out
+    return (out, allm) if ret_mins else out

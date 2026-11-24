@@ -1,0 +1,2 @@
+== toric_pd.py: primary decomposition of the chart v ideal (= J_3) at t0 = 12345, p = 65521; Mon 23 Nov 21:53:54 EST 2026
+UNFINISHED (not a result): primdecGTZ of the chart v ideal did not finish in 10 min; stopped by the lane. The components were read from the quotient ideals instead (runs/toric_probes.txt, runs/toric_v_thetaT.txt).

@@ -1,0 +1,16 @@
+== tfam.py: w-chart a3v (toric spec), k = 4: timing with several variable orders (limit 80 s); Tue 24 Nov 07:15:22 EST 2026
+   variable order: yn3,y2,ys,yn2,zg,tau,t
+p = 65521, line g6, toric chart a3vw_try, k = 4: msolve NO ANSWER (timeout after 80 s (killed)) after 80 s: unfinished
+   variable order: yn3,ys,y2,yn2,zg,tau,t
+p = 65521, line g6, toric chart a3vw_try, theta = tau, k = 4: 152 basis elements, 35.2 s; minimal leading monomials 73, sha256 a687c62c6e9c898f; roots of the leading coefficients: ['-139/53', '-163/96', '-271/125', '-295/119', '-3/4', '0', '149/61', '161/22', '196/37', '2/3', '205/17', '229/84', '3', '31/20', '61/142', '86/41', '9/4', '9/5']; non-linear fact
+   variable order: yn3,yn2,y2,ys,zg,tau,t
+p = 65521, line g6, toric chart a3vw_try, theta = tau, k = 4: 157 basis elements, 61.0 s; minimal leading monomials 76, sha256 eb3cbbc8e5afa5fa; roots of the leading coefficients: ['-139/53', '-163/96', '-17/5', '-19/10', '-194/79', '-228/137', '-295/119', '-3/2', '-3/4', '-47/64', '-61/20', '0', '145/148', '147/76', '149/61', '161/22', '196/37', '2/3', '205
+   variable order: ys,yn3,y2,yn2,zg,tau,t
+p = 65521, line g6, toric chart a3vw_try, theta = tau, k = 4: 152 basis elements, 24.4 s; minimal leading monomials 73, sha256 a9d24aad5078579f; roots of the leading coefficients: ['-139/53', '-163/96', '-271/125', '-295/119', '-3/4', '0', '149/61', '161/22', '196/37', '2/3', '205/17', '229/84', '3', '31/20', '61/142', '86/41', '9/4', '9/5']; non-linear fact
+== order search (one thread, limit 60 s): upT k=3, rpT k=4, vpT k=3, Bs k=1, Bs k=2; Tue 24 Nov 07:21:09 EST 2026
+   variable order: mp,V,R,U,zg,T,t
+p = 65521, line g6, toric chart upT_try, k = 3: msolve NO ANSWER (timeout after 60 s (killed)) after 60 s: unfinished
+   variable order: V,mp,R,U,zg,T,t
+p = 65521, line g6, toric chart upT_try, k = 3: msolve NO ANSWER (timeout after 60 s (killed)) after 60 s: unfinished
+   variable order: V,R,mp,U,zg,T,t
+p = 65521, line g6, toric chart upT_try, k = 3: msolve NO ANSWER (timeout after 60 s (killed)) after 60 s: unfinished

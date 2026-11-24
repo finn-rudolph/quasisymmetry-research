@@ -35,6 +35,8 @@ for r in T:
     d = {a: v for a, v in d.items() if v}
     if d: C.append(d)
 print('chart %s: %d of %d rows are non-zero at the corner {%s = 0}; terms %s' % (spec.split(';')[0], len(C), len(T), ' = '.join(bd), [len(d) for d in C]))
+if not C:
+    print('ALL rows vanish at the corner: the whole corner lies in the zero set'); sys.exit(0)
 if mode != 'line':
     ps = lambda d: '+'.join('%d%s' % (c, ''.join('*%s^%d' % (n, a) for n, a in zip(aff, k[1:]) if a)) for k, c in d.items())
     code = ('LIB "primdec.lib";\nring r = %d, (%s), dp;\noption(redSB);\nideal I = %s;\nideal Is = std(I);\nprint("corner at t0 = %s: dim " + string(dim(Is)) + " mult " + string(mult(Is)));\n' % (P, ','.join(aff), ',\n'.join(ps(d) for d in C), mode) +

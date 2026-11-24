@@ -1,0 +1,79 @@
+== probe5.py: the five charts of M72's weights (2,4,1,1,2), five jet unknowns, t0 = 12345, p = 65521: global order of tau; Tue 24 Nov 07:00:19 EST 2026
+p = 65521, t0 = 12345, w = [2, 4, 1, 1, 2], chart nr2 (no inverse row): 23 rows
+I: dim 1 mult 7
+smallest k with tau^k in I: 4
+boundary I + tau: dim 1 mult 7
+-- boundary component 1: dim 1 mult 1
+   local order of tau at its generic point: 1
+-- boundary component 2: dim 1 mult 4
+   local order of tau at its generic point: 1
+-- boundary component 3: dim 1 mult 2
+   local order of tau at its generic point: 1
+-- boundary component 4: dim 0 mult 1
+   local order of tau at its generic point: 1
+p = 65521, t0 = 12345, w = [2, 4, 1, 1, 2], chart s1v (no inverse row): 23 rows
+I: dim 1 mult 20
+smallest k with tau^k in I: 9
+boundary I + tau: dim 1 mult 15
+-- boundary component 1: dim 1 mult 1
+   local order of tau at its generic point: 1
+-- boundary component 2: dim 1 mult 8
+   local order of tau at its generic point: 1
+-- boundary component 3: dim 1 mult 4
+   local order of tau at its generic point: 1
+-- boundary component 4: dim 0 mult 1
+   local order of tau at its generic point: 1
+-- boundary component 5: dim 1 mult 1
+   local order of tau at its generic point: 5
+p = 65521, t0 = 12345, w = [2, 4, 1, 1, 2], chart a2v (no inverse row): 23 rows
+I: dim 1 mult 18
+smallest k with tau^k in I: 4
+boundary I + tau: dim 1 mult 18
+-- boundary component 1: dim 1 mult 1
+   local order of tau at its generic point: 1
+-- boundary component 2: dim 1 mult 3
+   local order of tau at its generic point: 1
+-- boundary component 3: dim 1 mult 3
+   local order of tau at its generic point: 1
+-- boundary component 4: dim 1 mult 2
+   local order of tau at its generic point: 1
+-- boundary component 5: dim 0 mult 2
+   local order of tau at its generic point: 1
+-- boundary component 6: dim 1 mult 5
+   local order of tau at its generic point: 1
+-- boundary component 7: dim 1 mult 4
+   local order of tau at its generic point: 1
+p = 65521, t0 = 12345, w = [2, 4, 1, 1, 2], chart nr3 (no inverse row): 23 rows
+I: dim 1 mult 19
+smallest k with tau^k in I: 5
+boundary I + tau: dim 1 mult 14
+-- boundary component 1: dim 1 mult 2
+   local order of tau at its generic point: 1
+-- boundary component 2: dim 1 mult 1
+   local order of tau at its generic point: 1
+-- boundary component 3: dim 1 mult 1
+   local order of tau at its generic point: 5
+-- boundary component 4: dim 1 mult 9
+   local order of tau at its generic point: 1
+-- boundary component 5: dim 0 mult 1
+   local order of tau at its generic point: 1
+-- boundary component 6: dim 0 mult 1
+   local order of tau at its generic point: 1
+p = 65521, t0 = 12345, w = [2, 4, 1, 1, 2], chart a3v (no inverse row): 23 rows
+I: dim 1 mult 26
+smallest k with tau^k in I: 1
+boundary I + tau: dim 1 mult 26
+-- boundary component 1: dim 1 mult 6
+   local order of tau at its generic point: 1
+-- boundary component 2: dim 1 mult 4
+   local order of tau at its generic point: 1
+-- boundary component 3: dim 1 mult 6
+   local order of tau at its generic point: 1
+-- boundary component 4: dim 1 mult 6
+   local order of tau at its generic point: 1
+-- boundary component 5: dim 1 mult 2
+   local order of tau at its generic point: 1
+-- boundary component 6: dim 1 mult 2
+   local order of tau at its generic point: 1
+-- boundary component 7: dim 0 mult 4
+   local order of tau at its generic point: 1

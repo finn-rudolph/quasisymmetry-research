@@ -1,1 +1,8 @@
 == recon5.py: Lemma G' for J_4 on the line g0 = 6, chart a3v (mu_3-cover) of w = (2,3,1,1,1); 28 CRT primes, validation 65521, 65519, 1000003; Mon 23 Nov 21:35:14 EST 2026
+chart a3v, k = 4: minimal leading monomials (without zg) 69; reconstructed from 28 primes (868 bits); largest numerator/denominator 434 bits (bound 434); failures 18813 (must be 0)
+[sw] stopped after 3300s (prefix the command with SW_TIMEOUT=<seconds> for a longer limit)
+[sw] 564 min since your last sync: update swarm/M83/NOTES.md, then run  swarm/sw sync M83 <TAG> "..."
+
+real	581m41.075s
+user	59m8.494s
+sys	0m11.102s

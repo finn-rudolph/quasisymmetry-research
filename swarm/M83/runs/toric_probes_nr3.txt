@@ -1,0 +1,54 @@
+== nr3 side: the weighted blow-up of l_0' = {y_a2v = y_a3v = y_nr2 = 0} of the chart nr3 (weights 1,2,3,2): B_n and the charts u', v', r' (s1v and nr3 exchanged; mp = s1v/nr3); t0 = 12345; Tue 24 Nov 06:58:17 EST 2026
+--- B_n: a2v, a3v, nr3_raw = sig affine; n = 1/nr3_ratio -> 0; mp = s1v/nr3
+p = 65521, t0 = 12345, chart vars=a2,a3,sig,n,mp;bd=n;a2v=a2;a3v=a3;nr3=n^-1;nr2=sig*n;s1v=mp*n^-1; theta = n
+I: dim 0 mult 20
+boundary I + theta: dim 0 mult 20
+E_1: empty: theta^1 in I
+
+--- chart u'
+p = 65521, t0 = 12345, chart vars=T,U,V,R,mp;bd=T,U;a2v=T^-2;a3v=V*T^-3;nr3=T^-1*U^-1;nr2=R*U*T^-1;s1v=mp*T^-1*U^-1; theta = T*U
+I: dim 2 mult 27
+boundary I + theta: dim 2 mult 19
+E_1: dim 2 mult 8
+   component dim 2: U-24717*mp,T,R*mp-1
+   component dim 2: U+24717*mp,T,R*mp-1
+   component dim 1: mp,R-10216,U,T
+   component dim 1: mp,R+22732,U,T
+E_2: dim 1 mult 2
+   component dim 1: mp-6288,R-32500,U-4684,T
+   component dim 1: mp-6288,R-32500,U+4684,T
+E_3: empty: theta^3 in I
+
+--- chart v'
+p = 65521, t0 = 12345, chart vars=T,W,Up,R,mp;bd=T,W;a2v=Up*T^-2;a3v=T^-3;nr3=T^-1*W^-1;nr2=R*W*T^-1;s1v=mp*T^-1*W^-1; theta = T*W
+I: dim 2 mult 38
+boundary I + theta: dim 2 mult 26
+E_1: dim 2 mult 12
+   component dim 1: mp,Up+2931*R,W,T
+   component dim 1: mp,Up-5952*R,W,T
+   component dim 2: R,Up,T
+   component dim 2: T,R*mp-Up,W^2*R-12285*mp,W^2*Up-12285*mp^2
+E_2: dim 1 mult 37
+   component dim 1: mp,R,Up,T
+   component dim 1: mp,Up,W,T
+   component dim 1: mp-6288,Up-6288*R,T,W^2*R+1179
+E_3: dim 1 mult 3
+   component dim 1: mp,R,Up,T
+E_4: empty: theta^4 in I
+
+--- chart r'
+p = 65521, t0 = 12345, chart vars=T,Z,Up,Vp,mp;bd=T,Z;a2v=Up*T^-2;a3v=Vp*T^-3;nr3=T^-1*Z^-1;nr2=Z*T^-1;s1v=mp*T^-1*Z^-1; theta = T*Z
+I: dim 2 mult 15
+boundary I + theta: dim 2 mult 11
+E_1: dim 2 mult 4
+   component dim 2: Up-mp,T,Z^2-12285*mp
+   component dim 1: mp,Up-5952,Z,T
+   component dim 1: mp,Up+2931,Z,T
+E_2: dim 1 mult 17
+   component dim 1: mp,Up,Z,T
+   component dim 1: mp-6288,Up-6288,Z-3386,T
+   component dim 1: mp-6288,Up-6288,Z+3386,T
+E_3: dim 0 mult 11
+   component dim 0: mp,Vp,Up,Z,T
+E_4: empty: theta^4 in I
+

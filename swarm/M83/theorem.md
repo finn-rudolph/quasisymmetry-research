@@ -1,4 +1,4 @@
-Last updated 2026-11-23 20:23 by M83 (Claude Fable 5.2)
+Last updated 2026-11-23 21:57 by M83 (Claude Fable 5.2)
 
 # M83: lemmas for turning the mod-p UNIT of the (ii-a) first target into a proof, and the proof skeleton
 
@@ -17,12 +17,29 @@ with the finite checks it needs; Section 7 records what was measured for one esc
 - B' := Z_(p)[h0, g0, 1/(h0 g0 (8h0 + g0))], the parameter ring with the three guards inverted. x = (a2v, a3v, s1v,
   nr2, nr3) are the unknowns of M52's chart N in ratio form (s1v and nr3 divided by nr2); f_1, ..., f_m in B'[x]
   are its stage-10 rows (m = 23; `swarm/M72/prior/chart72.py --chart N --ratio 1 --stage 10`).
-- **Hypothesis (H0), not checked in this lane.** The rows exist over B' (the generator's eliminations use pivots that
-  are p-units times monomials in the guards and nr2, so the same steps run over Z_(p)), every stage-10 jet with
-  s0 = 0, nr2 != 0 over a point of Spec B' tensor Q gives a common zero of the f_j with nr2 != 0, and the f_j mod p
-  are the rows for which the UNIT was computed. (A finite check: run the generator over Q and compare mod p.)
-- UNIT mod p (the input, CLAIM: M52's chart B at two primes, M61's chart AN at 65521): for every point Pbar of
-  Spec B'/p, with values in a field, the rows at Pbar have no common zero with nr2 != 0.
+- **Hypothesis (H0).** The rows exist over B' (the generator's eliminations use pivots that are p-units times
+  monomials in the guards and nr2, so the same steps run over Z_(p)), and every stage-10 jet with s0 = 0, nr2 != 0
+  over a point of Spec B' tensor Q gives a common zero of the f_j with nr2 != 0 (the eliminations are fraction-free
+  and only unit factors are stripped, in any characteristic). Status: on the line g0 = 6 the three or four top
+  pieces of the rows over Q are reconstructed from 8 primes and confirmed at 6 more (two by the checkpoint), and
+  four rows are compared exactly with M52's core (`runs/h0_spot.txt`); an exact run of the generator over Q is
+  still to be done. The plane rows are not addressed.
+- UNIT mod p (the input, CLAIM): M52's chart B at two primes and M61's chart AN at 65521 are the unit ideal over
+  B'/p. The rows of chart N are not the rows of these two runs; Lemma S below gives: for every point Pbar of
+  Spec B'/p, with values in a field, the rows f_j at Pbar have no common zero with nr2 != 0 ("UNIT(N)").
+
+**Lemma S (UNIT(B) and UNIT(AN) give UNIT(N)).** Let A be a ring and L in A. If A/LA = 0 and A[1/L] = 0, then A = 0.
+*Proof.* A/LA = 0 says that L is a unit of A; A[1/L] = 0 says that L is nilpotent; a nilpotent unit exists only in
+the zero ring. QED
+Use: A = (B'/p)[x, zt]/(f_1, ..., f_m, zt nr2 - 1), the ring of chart N modulo p, and L the linear form of the
+generator's step 4 (E0 = u L a3v + r0, L linear in s1v with a unit coefficient c). Chart AN has the rows of chart N
+and the inverse of nr2 L: its ring is A[1/L]. Chart B adds the row L and eliminates s1v through it: the
+substitution s1v -> -(L - c s1v)/c is the isomorphism of A/LA with the ring of chart B (the generator performs it
+fraction-free and strips units, which changes no ideal over B'[1/nr2]). So UNIT(B) is A/LA = 0, UNIT(AN) is
+A[1/L] = 0, and A = 0 is UNIT(N). (This rests on the generator doing what its docstring says in steps 3 and 4:
+`swarm/M72/prior/chart72.py`, read, not re-derived; a [1] obtained from a subset of rows or after a Kummer
+substitution is a [1] of the full ideal.)
+
 - Weighted charts. For w in Z_{>0}^5 write every row as f_j = sum_{i >= 0} l_{j,i}, l_{j,i} the part of w-degree
   D_j - i (D_j the w-degree of f_j, over B'; at a parameter point where a coefficient of l_{j,0} vanishes the true
   degree drops: such points are special, Sec. 6). For an index c with w_c = 1 the chart c is x_c = 1/tau,
@@ -249,6 +266,11 @@ drop locus). Lemma I is a shortcut for single points P (the panel's use), not a 
 
 ## 6. The proof skeleton for f55883cb (no stage-10 jet with s0 = 0, nr2 != 0, g0 != 0, in characteristic 0)
 
+**Scope (checkpoint 1, correction (i)).** B' inverts the three guards, so this skeleton is about part 80ed3538 of
+f55883cb: h0 g0 (8h0 + g0) != 0. The parts on h0 = 0 and on 8h0 + g0 = 0 (dc3541db, c4655d1a) are other facts with
+their own line UNITs. Strata (c2), (c3) below are about parameter points whose guards are non-zero but not units
+at the place, not about guards equal to 0.
+
 Suppose a jet exists over a point of the plane with algebraic coordinates (if one exists over C, one exists over
 Qbar: the set of failing points is a constructible set over Q). Choose a place above p, O the valuation ring of
 the completion of a number field containing all coordinates. By (H0) it gives a zero x of the rows with nr2 != 0
@@ -269,13 +291,26 @@ along L modulo p: b1f6d4ba on X41's chart, CLAIM; five lines open) and by V(rows
 set statement; five points). Either formulation may be used; the ratio form needs (n1) instead.
 
 **Stratum (a) in detail: what "closed" means, and what is open.**
-1. *Directions.* By Lemma V a zero with valuation vector -mu w' (w' in Q_{>0}^5 up to the coordinates that stay
-   integral) lands in the torus of the chart of weights w only if w' is proportional to w. The valuation vectors of
-   zeros lie in the tropical prevariety of the rows at P (all w' for which no initial form in_{w'}(f_j) is a
-   monomial), a finite polyhedral fan that depends on the supports and on which coefficients vanish at Pbar. A
-   complete proof needs one chart per cone of a fan refining it (for a cone of dimension > 1, a toric chart with
-   several boundary variables; Corollary T with theta = their product). **This fan has not been computed.** The
-   directions seen so far are those of `PRIOR_ART.md` Sec. 3.2 and the non-torus strata of their charts.
+1. *Charts (corrected at checkpoint 1: no fan is needed, but it pays).* By Lemma V every non-integral zero reduces
+   to a boundary point of one of the five charts of ONE weight vector w, and Corollary T may be used at that point
+   with whatever order k it has, in the torus or not. Two remarks organise the work.
+   (i) *Overlap.* A boundary point of the w-closure whose x_c-coordinate is non-zero lies in the chart c, and a
+   zero reducing to it is an integral point of the chart c (its coordinates there are y_i / y_c^(w_i/w_c), with y_c
+   a unit; a root of y_c is taken on the cover). So a boundary point is closed as soon as it is closed in one
+   chart that contains it, and after the charts c_1, ..., c_r only the points with x_(c_1) = ... = x_(c_r) = 0 are
+   left.
+   (ii) *Where the order is high, blow up (Lemma V', local).* Let q be a boundary point of a chart and u_1, ..., u_s
+   chart functions vanishing at q, with weights omega_i > 0 (tau among them). A zero reducing to q with u_1 != 0
+   has rho := min_i v(u_i)/omega_i > 0; if the minimum is attained at i = c, then over an extension with
+   U^(omega_c) = u_c the functions U and u_i / U^(omega_i) are integral: the zero is an integral point of the chart c
+   of the weighted blow-up of {u_1 = ... = u_s = 0}, and it reduces to its exceptional divisor {U = 0}. If the
+   minimum is attained ONLY at c, and c is not tau, it reduces to the corner {U = 0, tau / U^(omega_tau) = 0}.
+   (Proof: valuations, as in Lemma V.) The charts of the blow-up are monomial in the ratio coordinates, with two
+   boundary variables (the old tau, rescaled, and U); Corollary T is used with theta = their product, and
+   theta^k in I(Pbar)_q iff theta^k in (I + theta^(k+1))(Pbar)_q as in Remark 6.
+   (iii) *Empty corners cost nothing.* If the chart ideal modulo p has no zero on a locus of the boundary, no zero
+   of the rows reduces there (the reduction of a zero is a zero). This needs no input from characteristic 0.
+   On the line g0 = 6 this is carried out in Sec. 8.
 2. *Generic points of the plane.* For a direction, the boundary zeros of the stage-10 top forms exist over every
    Pbar (they do not know the drop locus of V9), and their scheme structure is constant on the complement of the
    special locus. There, (T1) is one computation modulo p at a generic point and (T2) is check (i) of Sec. 3.
@@ -297,7 +332,7 @@ set statement; five points). Either formulation may be used; the ratio form need
 4. So: stratum (a) is closable off the special loci by finitely many exact computations on top pieces (small ones:
    the bases of J_k over Q(h0, g0)) plus mod-p checks on top pieces; it is not closable by mod-p checks alone at any
    point (Remark 2 of Sec. 2); the special loci are few for the one direction measured (two points of a line) but
-   each is an open local problem; and the list of directions is open.
+   each is an open local problem. (The list of directions is not an obstacle: item 1 and Sec. 8.)
 
 ## 7. The direction w = (2, 3, 1, 1, 1): measurements (CLAIM; g0 = 6, h0 = t; Singular, msolve; two charts)
 

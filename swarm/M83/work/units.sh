@@ -1,0 +1,19 @@
+# Last updated 2026-11-24 07:15 by M83 (Claude Fable 5.2)
+# M83 (extension): the toric chart specs used on the line g0 = 6 (source this file). Names as in NOTES.md / theorem.md Sec. 8.
+# w = (2,3,1,1,1) charts (one boundary variable tau; mu-covers for a2v, a3v)
+U_nr2w="vars=tau,y2,y3,ys,yn3;bd=tau;a2v=y2*tau^-2;a3v=y3*tau^-3;s1v=ys*tau^-1;nr2=tau^-1;nr3=yn3*tau^-1"
+U_a2vw="vars=tau,y3,ys,yn2,yn3;bd=tau;a2v=tau^-2;a3v=y3*tau^-3;s1v=ys*tau^-1;nr2=yn2*tau^-1;nr3=yn3*tau^-1"
+U_a3vw="vars=tau,y2,ys,yn2,yn3;bd=tau;a2v=y2*tau^-2;a3v=tau^-3;s1v=ys*tau^-1;nr2=yn2*tau^-1;nr3=yn3*tau^-1"
+# blow-up charts of L (weights (0,0,1,-1,1)): B_s (s1v_raw = sig finite, n = 1/s1v_ratio), B_n (nr3_raw = sig finite)
+U_Bs="vars=a2,a3,sig,n,m;bd=n;a2v=a2;a3v=a3;s1v=n^-1;nr2=sig*n;nr3=m*n^-1"
+U_Bn="vars=a2,a3,sig,n,mp;bd=n;a2v=a2;a3v=a3;nr3=n^-1;nr2=sig*n;s1v=mp*n^-1"
+# two-variable charts of the weighted blow-up of l_0 (s1v side) and of l_0' (nr3 side), with theta = T
+U_uT="vars=T,U,V,R,m;bd=T,U;th=T;a2v=T^-2;a3v=V*T^-3;s1v=T^-1*U^-1;nr2=R*U*T^-1;nr3=m*T^-1*U^-1"
+U_vT="vars=T,W,Up,R,m;bd=T,W;th=T;a2v=Up*T^-2;a3v=T^-3;s1v=T^-1*W^-1;nr2=R*W*T^-1;nr3=m*T^-1*W^-1"
+U_rT="vars=T,Z,Up,Vp,m;bd=T,Z;th=T;a2v=Up*T^-2;a3v=Vp*T^-3;s1v=T^-1*Z^-1;nr2=Z*T^-1;nr3=m*T^-1*Z^-1"
+U_upT="vars=T,U,V,R,mp;bd=T,U;th=T;a2v=T^-2;a3v=V*T^-3;nr3=T^-1*U^-1;nr2=R*U*T^-1;s1v=mp*T^-1*U^-1"
+U_vpT="vars=T,W,Up,R,mp;bd=T,W;th=T;a2v=Up*T^-2;a3v=T^-3;nr3=T^-1*W^-1;nr2=R*W*T^-1;s1v=mp*T^-1*W^-1"
+U_rpT="vars=T,Z,Up,Vp,mp;bd=T,Z;th=T;a2v=Up*T^-2;a3v=Vp*T^-3;nr3=T^-1*Z^-1;nr2=Z*T^-1;s1v=mp*T^-1*Z^-1"
+# the same without th=T (theta = product of the two boundary variables)
+U_u="${U_uT/th=T;/}"; U_v="${U_vT/th=T;/}"; U_r="${U_rT/th=T;/}"; U_up="${U_upT/th=T;/}"; U_vp="${U_vpT/th=T;/}"; U_rp="${U_rpT/th=T;/}"
+CRT28="2147483629,2147483587,2147483579,2147483563,2147483549,2147483543,2147483497,2147483489,2147483477,2147483423,2147483399,2147483353,2147483323,2147483269,2147483249,2147483237,2147483179,2147483171,2147483137,2147483123,2147483077,2147483069,2147483059,2147483053,2147483033,2147483029,2147482951,2147482949"

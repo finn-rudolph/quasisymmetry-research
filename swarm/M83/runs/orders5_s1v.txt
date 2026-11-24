@@ -1,0 +1,21 @@
+== orders5.py: chart s1v (for the record), t0 = 12345; Tue 24 Nov 07:00:02 EST 2026
+p = 65521, t0 = 12345, w = [2, 3, 1, 1, 1], chart s1v: E_k = points of the boundary where tau^k is not in I
+E_1: dim 2 mult 4
+   component dim 2: tau,y_nr2,y_a2v,t
+   component dim 2: tau,y_nr2-12285,y_a2v-12285,t
+E_2: dim 1 mult 13
+   component dim 1: tau,y_nr2,y_a3v,y_a2v,t
+   component dim 1: tau,y_nr3-32500,y_nr2-12285,y_a2v-12285,t
+E_3: dim 1 mult 8
+   component dim 1: tau,y_nr2,y_a3v,y_a2v,t
+E_4: dim 1 mult 5
+   component dim 1: tau,y_nr2,y_a3v,y_a2v,t
+E_5: dim 1 mult 2
+   component dim 1: tau,y_nr2,y_a3v,y_a2v,t
+E_6: dim 1 mult 1
+   component dim 1: tau,y_nr2,y_a3v,y_a2v,t
+E_7: dim 0 mult 12
+   component dim 0: tau,y_nr2,y_a3v,y_a2v,t,y_nr3^6+8744*y_nr3^5+1174*y_nr3^4-25451*y_nr3^3-25955*y_nr3^2-11733*y_nr3-24990
+   component dim 0: tau,y_nr2,y_a3v,y_a2v,t,y_nr3^6-6606*y_nr3^5-24870*y_nr3^4+20171*y_nr3^3+23982*y_nr3^2-2147*y_nr3-20887
+E_8: empty (tau^8 in I)
+

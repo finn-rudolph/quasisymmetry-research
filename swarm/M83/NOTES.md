@@ -1,8 +1,8 @@
-Last updated 2026-11-23 21:52 by M83 (Claude Fable 5.2)
+Last updated 2026-11-24 07:24 by M83 (Claude Fable 5.2)
 
 # M83 notes
 
-Status (2026-11-23 21:52): EXTENSION after checkpoint 1 (CHECKPOINT_1.md; no time limit any more). Brief: close stratum (a) on the line g0 = 6 off a finite list of t. See "Extension" at the end. result_cp1.md is the first result.
+Status (2026-11-24 07:24): EXTENSION after checkpoint 1, no time limit (orchestrator, 11-23 late). The machine was suspended 22:05-06:54. Brief: close stratum (a) on the line g0 = 6 off a finite list of t. See "Extension" at the end; the unit list there is the plan.
 
 ## Setup
 - Inputs regenerated into `scratch/` (sha256 equal to `prior/runs/inputs_sha256.txt`):
@@ -179,3 +179,36 @@ Plan and findings so far (all CLAIM, g0 = 6, p = 65521):
 Open in the extension: kappa_v; the nr3 side (B_n, corners u', v', r'); (T1) for B_s (J_2 or simple zeros);
 t = 2/3; (H0) exactly; the written step UNIT(B, AN) => UNIT(N); theorem.md corrections.
 Mistakes to avoid: pattern kills (pkill/pgrep -f) are forbidden and one of them killed my own shell; kill by PID.
+
+### Extension, state at 2026-11-24 07:24
+
+Method now (all units are toric specs in `work/units.sh`; tools `tfam.py` (family mod p), `trecon.py` (Lemma G' over
+Q(t)), `corner.py`, `toric.py`, `nf_check.py`):
+- **The variable order decides the cost** (factor 100 and more): free coordinates first (m, y_nr3), then the others,
+  then zg, then the boundary variable(s) with the theta-variable LAST; pass it as M83_ORDER. Try 3-4 orders with a
+  60 s limit before any long run.
+- **theta = T trick.** At a corner of a two-variable chart (T = strict transform of the w-boundary, U = exceptional
+  divisor) all components of the zero set through the corner lie in T = 0, so T alone is locally nilpotent.
+  Corollary T with theta = T needs only J'_k = I + T^k = the top k w-pieces in the chart's coordinates: as cheap as
+  a w-chart. (theta = T U needs the top pieces of both gradings and ran out of 3 GB.)
+- Do not wrap `swarm/sw run` in an outer `timeout`: the scope survives and the processes run on. Use SW_TIMEOUT.
+
+Units (CLAIM; mod p = 65521 for (T1), Singular over Q(t) for (G'1), (G'2); rows over Q reconstructed):
+| unit | chart, theta, k | (T1) | (T2) Lemma G' | special t (besides the guards 0, -3/4) |
+|---|---|---|---|---|
+| nr2w | w-chart nr2, tau, 3 | done | done (checkpoint 1) | 1, 2/3 |
+| a2vw | w-chart a2v, tau, 3 | done `runs/fam5_line.txt` | done `runs/recon5_a2v_k3.txt` | 2/3, 9/4, 173/244 |
+| a3vw | w-chart a3v, tau, 4 | done (J_5 = J_4) | FAILED at 28 primes (coefficients > 434 bits): more primes needed | 18 rational, 15 non-linear factors |
+| vT | chart v of the blow-up of l_0, T, 3 | done (J'_4 = J'_3; `runs/tfam_line.txt`) | done `runs/trecon_vT_k3.txt` | 3, 6, 45/8, 11t^2 - 33t + 288 |
+| corners u, r | - | empty off t = 2/3 (`runs/corners.txt`) | not needed | 2/3 |
+| Bs | blow-up chart of L, n, 1 | open (J_2 slow) | open | many (J_1: 16 rational, degrees up to 11) |
+| nr3 side | B_n at mp = 0; charts u', v', r' with theta = T (orders 3, ?, 4 at t0 = 12345) | open | open | |
+Covering argument: after nr2w, a2vw, a3vw the boundary points left are Lambda_0 = {a2v = a3v = nr2 = 0}. A zero
+reducing to l_0 (chart s1v) is B_s-integral or reduces to a corner of u, v, r (Lemma V'); corners of u, r are empty,
+the corner zeros of v are kappa_v, inside the range of unit vT. A zero reducing to the last point V_n of Lambda_0
+(nr3 strictly dominant) is B_n-integral at mp = 0 or reduces to a corner of u', v', r' at mp = 0.
+The vertex V_a (a3v strictly dominant) is only in the w-chart a3v; the chart "a3v = tau^-3, the others affine" has
+no zero at all at t0 = 12345 (`runs/vertex_a3v.txt`), but the two-variable charts between it and w have corners
+on which all rows vanish (the cone (w, e_a3v) is not adapted to the Newton polytopes): use the w-chart a3v, order 4.
+Other weight vectors (M72's (2,4,1,1,2): orders nr2 4, a2v 4, a3v 1, nr3 5, s1v 9; `runs/probe5_w24112.txt`) are an
+alternative cover, not pursued.

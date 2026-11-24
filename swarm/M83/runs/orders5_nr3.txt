@@ -1,0 +1,24 @@
+== orders5.py: loci of high order in the chart nr3 of w = (2,3,1,1,1), t0 = 12345, p = 65521; Tue 24 Nov 07:00:00 EST 2026
+p = 65521, t0 = 12345, w = [2, 3, 1, 1, 1], chart nr3: E_k = points of the boundary where tau^k is not in I
+E_1: dim 2 mult 6
+   component dim 2: tau,y_nr2,y_a2v,t
+   component dim 2: tau,y_s1v-21835*y_nr2,t,y_nr2^2-12285*y_a2v
+E_2: dim 1 mult 32
+   component dim 1: tau,y_nr2,y_s1v,y_a2v,t
+   component dim 1: tau,y_nr2,y_a3v,y_a2v,t
+   component dim 1: tau,y_nr2+1179,y_s1v-6288,y_a2v+9679,t
+E_3: dim 1 mult 11
+   component dim 1: tau,y_nr2,y_a3v,y_a2v,t
+   component dim 1: tau,y_nr2,y_s1v,y_a2v,t
+E_4: dim 1 mult 5
+   component dim 1: tau,y_nr2,y_a3v,y_a2v,t
+E_5: dim 1 mult 2
+   component dim 1: tau,y_nr2,y_a3v,y_a2v,t
+E_6: dim 1 mult 1
+   component dim 1: tau,y_nr2,y_a3v,y_a2v,t
+E_7: dim 0 mult 14
+   component dim 0: tau,y_nr2,y_a3v,y_a2v,t,y_s1v^6+9982*y_s1v^5-16294*y_s1v^4+19715*y_s1v^3+11337*y_s1v^2-2402*y_s1v-29179
+   component dim 0: tau,y_nr2,y_a3v,y_a2v,t,y_s1v^6+10559*y_s1v^5-4236*y_s1v^4+13469*y_s1v^3-24081*y_s1v^2-22504*y_s1v-29851
+   component dim 0: tau,y_nr2,y_s1v,y_a3v,y_a2v,t
+E_8: empty (tau^8 in I)
+
