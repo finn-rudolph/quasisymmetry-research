@@ -1,4 +1,4 @@
-Last updated 2026-11-24 17:36 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-24 17:41 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -40,10 +40,9 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
   opened: no lane running. Planned (`rounds/R11/LANES.md`): **M86** (M85's follow-up: the nine answers that decide
   t = 3 on g0 = 6, I66 fallback), **M87** (Route C for (i): is Z finite?), **M88** ((i) on planes by weighted F4 on
   the cluster; with I39's ET0). Launch on the user's go; M87 and M88 need prior-art checks first.
-- RUNNING: the cluster-result check of the (ii-a) chart AN plane (Opus xhigh, cores 12-15, since 17:26): M61/IIA10W
-  29972585 (65521, 0.11.0), M84/MPLANE 30256470/72 (master), M84/PCAPCK 30259526; addendum in swarm/M84/REVIEW.md;
-  graph b9112a7a. The 0.11.0 run at 65519 (30237132, ~25 h of 48 h) gets its own addendum when it ends; then M61's
-  end and its referee.
+- The (ii-a) chart AN plane: cluster-result check DONE (461c64b): b9112a7a CLAIM at 65521 (checked), master-only at
+  65519. The 0.11.0 run at 65519 (30237132; latest answer ~11-25 15:30, Slurm limit 16:45) gets its own short check
+  when it ends; then f55883cb loses "mod p" from missing; then M61's end and its referee.
 - Cluster jobs of round 10 still running: `rounds/R11/JOBS.md` NOTE rows (M61, M77/Q2PLANE -> bb4140b9, M85's for M86,
   X41's). Worktrees mhd_m83, mhd_m83b, mhd_m83c, mhd_m85a-e: remove (`git -C mhd worktree remove ../<name>`) with the
   out/M83, out/M85 scratch directories when their jobs are done.
