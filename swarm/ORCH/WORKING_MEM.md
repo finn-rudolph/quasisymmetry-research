@@ -1,4 +1,4 @@
-Last updated 2026-11-24 16:37 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-24 16:43 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -129,6 +129,14 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
   status and exclude all four bad nodes; rounds/template/LANES.md. Cluster checkout pulled. Effort xhigh for every
   agent (ORCH.md). M85 jobs: CERTP 30365374-81 (rtP done, D = 1 at both primes), FRECON 30367045-50 (worktrees
   mhd_m85a, mhd_m85b; remove after). M83's kept jobs: RECON72 utT 30350455, T1HIGH 30349424, QTT cert 30349464.
+- **16:43 CLOSING ROUND 10** (the user). Running (Opus xhigh): record drafter (rounds/R10/RESULTS.md), cleanup of the
+  knowledge base, of the graph + INDEX.md + templates, and a RADICAL cleanup of the IDEAS files (the user: R10 to ~300
+  lines, rounds/R11/IDEAS.md ~150 lines with strict carry-over, a proposal for the top-level IDEAS.md in
+  swarm/ORCH/IDEAS_toplevel_proposal.md and a standing rule, both for the user to decide). Then: the record's referee
+  (RESULTS_REVIEW.md, grades), STATUS.md render, closing notes (R10 LANES/JOBS/BULLETIN), process check vs R9 incl. G1
+  (checkpoints vs long thought: M83 vs X41), report to the user; open R11 (LANES.md exists: M86 planned; JOBS.md NOTE
+  rows for running jobs; CURRENT; watcher state; restart). Do not edit the agents' files meanwhile; rules/COMMON.md
+  has the user's uncommitted 'You have agency.'; reports/notes.md is the user's.
 - **M85** (Fable xhigh, launched 11:46 on the user's go; follow-up of M83 on g0 = 6): STOPPED 15:31 (context; result.md
   Sec. 6 = how to put the pending answers in). Referee DONE 16:36 (883e74d; REVIEW.md Open ends 1-2). Then (ask the
   user): a follow-up agent puts in CERTP, RADP, FRECON nr2wt, FRECON2, FRECON3 (30380457) and decides item 3 (t = 3).
