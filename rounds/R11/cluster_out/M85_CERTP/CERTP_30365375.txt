@@ -1,0 +1,17 @@
+cluster_out.py copy of job 30365375 (request M85/CERTP), 11-24 18:33 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30365375|M85-CERTP-vtP_65521|mit_preemptable|OUT_OF_MEMORY|0:125|05:32:13|1-00:00:00|2026-11-24T12:52:19|2026-11-24T18:24:32|0|node5002|16|128G||~/orcd/scratch/orch/mhd_m85a|~/orcd/scratch/orch/mhd_m85a/../out/M85/CERTP/vtP_65521.out
+30365375.batch|batch||OUT_OF_MEMORY|0:125|05:32:13||2026-11-24T12:52:19|2026-11-24T18:24:32||node5002|16||134219844K||
+30365375.extern|extern||COMPLETED|0:0|05:32:13||2026-11-24T12:52:19|2026-11-24T18:24:32||node5002|16||||
+
+== Slurm log vtP_65521.out (755 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd_m85a/../out/M85/CERTP/vtP_65521.out
+host node5002 job 30365375 restart 0 start 2026-11-24T12:52:21-05:00 checkout 44f643de: M85_SCRATCH=../out/M85/CERTP/scr_vtP_65521 swarm/M85/cluster/job.sh cert 65521 vtP 1 16 80000 "T;W"
+== M85 job.sh cert 65521 vtP 1 16 80000 T;W; 2026-11-24 12:52; msolve ~
+input: sha256 1ac4ce6cdf43872d (65521: 1ac4ce6cdf43872d)
+p = 65521, line g6, chart vtP, theta = T*W, k = 1, localised at {T = W = 0}, order Q,Up,R,W,zg,T,t: msolve (degrevlex, t a variable) NO ANSWER (killed by signal 9 (SIGKILL)) after 19926 s: unfinished
+== end rc=0 2026-11-24 18:24
+rc=0 end 2026-11-24T18:24:32-05:00
+[2026-11-24T18:24:32.035] error: Detected 1 oom_kill event in StepId=30365375.batch. Some of the step tasks have been OOM Killed.
+

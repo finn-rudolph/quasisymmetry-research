@@ -1,0 +1,13 @@
+cluster_out.py copy of job 30118774 (request X41/sigma11_guard_lines_q), 11-24 18:33 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30118774|X41-guard-g_8|mit_preemptable|OUT_OF_MEMORY|0:125|1-16:25:59|2-00:00:00|2026-11-23T01:38:12|2026-11-24T18:04:11|2|node1326|1|16G||~/orcd/scratch/orch/mhd|~
+30118774.batch|batch||OUT_OF_MEMORY|0:125|1-16:25:59||2026-11-23T01:38:12|2026-11-24T18:04:11||node1326|1||16776116K||
+30118774.extern|extern||COMPLETED|0:0|1-16:25:59||2026-11-23T01:38:12|2026-11-24T18:04:11||node1326|1||||
+
+== Slurm log X41-guard-g_8.txt (433 bytes, found via sacct StdOut); path ~
+host node1326 job 30118774 start 2026-11-23T01:38:14-05:00: MALLOC_ARENA_MAX=2 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -B swarm/X41/guard_affine_gb.py --line g_8 --order dp --seconds 172000 --tag sigma11_g_8_Q --replay > swarm/X41/runs/sigma11_g_8_Q.txt 2>&1
+rc=75 end 2026-11-24T18:04:10-05:00
+[2026-11-24T18:04:10.635] error: Detected 1 oom_kill event in StepId=30118774.batch. Some of the step tasks have been OOM Killed.
+

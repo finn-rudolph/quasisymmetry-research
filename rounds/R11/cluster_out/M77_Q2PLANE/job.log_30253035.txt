@@ -1,0 +1,93 @@
+cluster_out.py copy of job 30253035 (request M77/Q2PLANE), 11-24 18:33 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30253035|M77-q2plane-65519|mit_preemptable|FAILED|1:0|22:14:03|1-01:00:00|2026-11-23T20:09:18|2026-11-24T18:23:21|0|node5004|32|380G||~/orcd/scratch/orch/mhd|~
+30253035.batch|batch||FAILED|1:0|22:14:03||2026-11-23T20:09:18|2026-11-24T18:23:21||node5004|32||359938308K||
+30253035.extern|extern||COMPLETED|0:0|22:14:03||2026-11-23T20:09:18|2026-11-24T18:23:21||node5004|32||||
+
+== Slurm log job.log (2887 bytes, found via sacct StdOut); path ~
+host node5004 job 30253035 start 2026-11-23T20:09:24-05:00: qslib/cluster/gen_solve.sh -g 'python -B swarm/M77/prior/q2build.py 10 ~ && NORUN=1 MSPATH=~ python -B swarm/M77/prior/q2ms.py ~ 65519 sym sym' -G g1 -j 32 -t 80000 -o ~ -- ~
+gen_solve: host node5004 job 30253035 start 2026-11-23T20:09:24-05:00 msolve 0.11.0
+gen_solve: 1 target(s), timeout 80000s each, threads 32, mode g1, pairs 0, elim 0
+gen_solve: Slurm time limit / left: 1-01:00:00 / 1-00:59:53
+gen_solve: generator: python -B swarm/M77/prior/q2build.py 10 ~ && NORUN=1 MSPATH=~ python -B swarm/M77/prior/q2ms.py ~ 65519 sym sym
+L=10 built 14.7s; 55 conditions; x (19) ['s0', 's1v', 's2v', 's3v', 's4v', 's5v', 's6v', 'nr2', 'nr3', 'nr4', 'nr5', 'nr6', 'nr7', 'ni2', 'ni3', 'ni4', 'ni5', 'ni6', 'ni7']; y ['h0', 'g0', 'a2v', 'a3v', 'a4v', 'a5v', 'a6v', 'a7v']
+terms 171993; J terms 22987; Q terms 39454; wrote ~ (4996090 bytes, sha256 657a9cf118ac30daed3de29627a13e9f48d155e5b649f824f6cb9b8bf77ffba6) in 16.2s
+wrote ~ 51 unknowns, 111 equations, 3060371 bytes, sha256 a487d11d7a5fab7eead780719c923d0a46d191d3b8bbee73291973767ea1ffb9
+gen_solve: generator rc=0 seconds=20
+== target ~ sha256 a487d11d7a5fab7e, 3060371 bytes
+   input: 51 variables, characteristic 65519, 111 polynomials; lint OK
+   cmd: msolve -f ~ -o ~ -t 32 -g 1 -v 2
+   rc=-9 seconds=80015.3 maxrss_kb=359087296 timed_out=1 timeout=80000s omp_num_threads=32 rlimit_as=unlimited
+   answer: NO ANSWER (timeout after 80000 s (killed))
+   last messages:   8    2312  201920   79562 x 724056      2.46%     1843 new     473 zero       446.31 | 2192.05       |   8     464  223276   75748 x 731766      2.70%      404 new      60 zero       340.62 | 760.70        |   9  225354  228579 1334726 x 6892252     0.48%
+gen_solve: summary
+   ~ NO ANSWER (timeout after 80000 s (killed))
+gen_solve: end 2026-11-24T18:23:21-05:00 elapsed 80037s; targets without answer: 1 of 1
+rc=1 end 2026-11-24T18:23:21-05:00
+
+== answer head (first 1200 bytes) of m77_q2_p65519.ms.answer (0 bytes); path ~
+
+
+== msolve log tail (last 60 lines) of m77_q2_p65519.ms.log (3864 bytes); path ~
+Initial seed for pseudo-random number generator is 1795482585
+
+--------------- INPUT DATA ---------------
+#variables                      51
+#equations                     111
+#invalid equations               0
+field characteristic         65519
+homogeneous input?               0
+signature-based computation      0
+monomial order                 DRL
+basis hash table resetting     OFF
+linear algebra option            2
+initial hash table size     131072 (2^17)
+max pair selection             ALL
+reduce gb                        1
+#threads                        32
+info level                       2
+generate pbm files               0
+------------------------------------------
+
+Legend for f4 information
+--------------------------------------------------------
+deg       current degree of pairs selected in this round
+sel       number of pairs selected in this round
+pairs     total number of pairs in pair list
+mat       matrix dimensions (# rows x # columns)
+density   density of the matrix
+new data  # new elements for basis in this round
+          # zero reductions during linear algebra
+time(rd)  time of the current f4 round in seconds given
+          for real and cpu time
+--------------------------------------------------------
+
+deg     sel   pairs        mat          density            new data         time(rd) in sec (real|cpu)
+------------------------------------------------------------------------------------------------------
+  4       5     113      11 x 77         28.81%        1 new       4 zero         0.00 | 0.00         
+  5       3     112      24 x 225        11.70%        3 new       0 zero         0.00 | 0.03         
+  6      11     110     116 x 935         4.10%        8 new       3 zero         0.00 | 0.03         
+  6       5     134      62 x 994         3.75%        5 new       0 zero         0.00 | 0.03         
+  7      56     145     652 x 5825        1.22%       39 new      17 zero         0.01 | 0.32         
+  7      31     278     511 x 4696        2.57%       27 new       4 zero         0.01 | 0.22         
+  8     308     386    3667 x 23163       0.95%      150 new     158 zero         0.11 | 0.95         
+  7      32     786    1092 x 8993        2.27%       32 new       0 zero         0.03 | 0.41         
+  8     481     884    7230 x 48518       0.86%      347 new     134 zero         0.55 | 3.72         
+  8     530    2515    8793 x 65068       1.09%      408 new     122 zero         1.22 | 8.64         
+  8     864    4954   14481 x 107533      0.99%      762 new     102 zero         3.57 | 26.94        
+  8    1362   10560   19582 x 164740      1.13%     1270 new      93 zero        10.41 | 81.67        
+  8    1203   20748   25701 x 239057      1.23%     1134 new      69 zero        18.28 | 124.50       
+  8     424   30515   21288 x 218003      2.24%      423 new       1 zero        17.10 | 70.98        
+  8      19   34742   17941 x 212754      2.77%       19 new       0 zero        16.14 | 19.16        
+  9   34810   34957  283748 x 1667236     0.52%    14537 new   20307 zero      2624.01 | 30296.24     
+  8      96  134252    4092 x 72099       6.04%       96 new       0 zero         7.80 | 20.95        
+  8    1223  129711   36286 x 367091      3.78%      789 new     434 zero       103.68 | 264.85       
+  8    2879  124805   41329 x 363770      3.98%     1959 new     929 zero       153.37 | 639.52       
+  8    4844  129774   55379 x 478476      3.14%     3397 new    1466 zero       293.64 | 1721.74      
+  8    4739  159130   76070 x 636646      2.42%     3924 new     823 zero       476.71 | 3007.02      
+  8    2312  201920   79562 x 724056      2.46%     1843 new     473 zero       446.31 | 2192.05      
+  8     464  223276   75748 x 731766      2.70%      404 new      60 zero       340.62 | 760.70       
+  9  225354  228579 1334726 x 6892252     0.48%
+
