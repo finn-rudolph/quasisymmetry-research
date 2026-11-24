@@ -12,9 +12,10 @@ Status: in preparation while round 10 closes (the user, 24 Nov). Opens when roun
   1"), FRECON3 utT, FRECON nr2wt, FRECON2 nr3wt, a2vwt and Z2 (all at 65521; job IDs: `grep 'M85/'
   rounds/R10/JOBS.md`). While they run: Lemma R with lengths instead of reducedness (R10 IDEAS I66), the fallback if
   RADP answers 0 (that means "Lemma R does not apply", not an obstruction). Brief from `swarm/M85/result.md` Sec. 6
-  plus `swarm/M85/REVIEW.md` Open ends 1-2; facts 2e47fe33, cec55bc5, 80ed3538. Kind: target lane (deliverable: item 3
-  decided, CLAIM at one prime, the decisive mod-p step also at 65519). Model: Fable or Opus (orchestrator's choice),
-  effort xhigh. The D_ell shortcut (I69) does not work within a one-prime method.
+  plus `swarm/M85/REVIEW.md` Open ends 1-2; facts 2e47fe33, cec55bc5, 3bf648c8 (the line g0 = 6; part of 80ed3538).
+  Kind: target lane (deliverable: item 3 decided, CLAIM at one prime, the decisive mod-p step also at 65519). Model:
+  Fable or Opus (orchestrator's choice), effort xhigh. The D_ell shortcut (I69) does not work within a one-prime
+  method.
 
 ## Lanes
 
