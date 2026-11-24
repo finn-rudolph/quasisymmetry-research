@@ -1,0 +1,4 @@
+== survey: J_k as a family over the line g0 = 6 in the chart nr2 for several weight vectors (a2v,a3v,s1v,nr2,nr3,zt), p = 65521; stabilisation J_{k+1} = J_k (same minimal leading monomials) means tau^k in I(t0) off the listed roots; Mon 23 Nov 19:22:33 EST 2026
+p = 65521, w = [2, 4, 1, 1, 2, -1], chart nr2, k = 1: msolve -e 6: basis , 37 elements, 3.0 s minLM: 17; sha256 of the list 9da373390cdf3e48 lc deg: max 5; factors: 6, by degree {1: 4, 2: 2} roots: [0, 3, 21841, 49140] 
+p = 65521, w = [2, 4, 1, 1, 2, -1], chart nr2, k = 2: msolve -e 6: basis , 63 elements, 109.5 s minLM: 26; sha256 of the list c050b6fb28056e49 lc deg: max 5; factors: 7, by degree {1: 6, 2: 1} roots: [0, 3, 2278, 19853, 21841, 49140] 
+(survey stopped by the lane at 19:26 to free cores and memory for the plane run; the k = 3 run for w = (2,4,1,1,2) was unfinished, not a result)

@@ -1,0 +1,294 @@
+Last updated 2026-11-23 19:11 by M83 (Claude Fable 5.2)
+
+# M83: lemmas for turning the mod-p UNIT of the (ii-a) first target into a proof, and the proof skeleton
+
+Evidence words as in `rules/COMMON.md`. **Nothing here has been refereed.** Sections 1-5 are lemmas with complete
+written proofs (commutative algebra; no computation enters them). Section 6 is the proof skeleton for fact f55883cb
+with the finite checks it needs; Section 7 records what was measured for one escape direction (CLAIM level).
+(ii-a) is NOT proved here.
+
+## 0. Notation
+
+- p is a prime (65521 in the application). Rings are commutative and noetherian. A *DVR above p* is a discrete
+  valuation ring (O, pi) with p in pi O, fraction field K of characteristic 0 and residue field k; in the application
+  O is the ring of integers of a finite extension of Q_p, and v is the valuation extended to an algebraic closure.
+- For an ideal I of a ring S and a prime q of S, I_q := I S_q. For a ring map S -> k' to a field, the image of I
+  generates the *fibre ideal*.
+- B' := Z_(p)[h0, g0, 1/(h0 g0 (8h0 + g0))], the parameter ring with the three guards inverted. x = (a2v, a3v, s1v,
+  nr2, nr3) are the unknowns of M52's chart N in ratio form (s1v and nr3 divided by nr2); f_1, ..., f_m in B'[x]
+  are its stage-10 rows (m = 23; `swarm/M72/prior/chart72.py --chart N --ratio 1 --stage 10`).
+- **Hypothesis (H0), not checked in this lane.** The rows exist over B' (the generator's eliminations use pivots that
+  are p-units times monomials in the guards and nr2, so the same steps run over Z_(p)), every stage-10 jet with
+  s0 = 0, nr2 != 0 over a point of Spec B' tensor Q gives a common zero of the f_j with nr2 != 0, and the f_j mod p
+  are the rows for which the UNIT was computed. (A finite check: run the generator over Q and compare mod p.)
+- UNIT mod p (the input, CLAIM: M52's chart B at two primes, M61's chart AN at 65521): for every point Pbar of
+  Spec B'/p, with values in a field, the rows at Pbar have no common zero with nr2 != 0.
+- Weighted charts. For w in Z_{>0}^5 write every row as f_j = sum_{i >= 0} l_{j,i}, l_{j,i} the part of w-degree
+  D_j - i (D_j the w-degree of f_j, over B'; at a parameter point where a coefficient of l_{j,0} vanishes the true
+  degree drops: such points are special, Sec. 6). For an index c with w_c = 1 the chart c is x_c = 1/tau,
+  x_i = y_i tau^(-w_i) (i != c), and Phi_j(tau, y) := tau^(D_j) f_j = sum_i tau^i l_{j,i}(y, x_c = 1). For w_c > 1 the
+  same formulas with x_c = tau^(-w_c) give a mu_{w_c}-cover of the chart (as in M46 Sec. 0); statements below are
+  checked on the cover. The *order-k boundary ideal* is J_k := (Phi_j^{<k}, tau^k), Phi_j^{<k} := sum_{i<k} tau^i l_{j,i}:
+  it depends only on the k top w-pieces of the rows. J_1 = (top forms, tau).
+
+## 1. Lemma U (what a UNIT mod p excludes)
+
+**Lemma U.** Let S be a ring and I an ideal with I + pS = S. If V is a local ring with p in its maximal ideal m_V,
+there is no ring homomorphism phi: S -> V with phi(I) = 0.
+
+*Proof.* 1 = i + p s with i in I gives 1 = p phi(s) in m_V. QED
+
+With S = B'[x, z]/(z nr2 - 1): a common zero of the rows in characteristic 0 all of whose coordinates, the
+parameters, 1/guards and 1/nr2 included, lie in the valuation ring of a place above p, does not exist. Every other
+zero has, at that place, a non-integral parameter or guard inverse (Sec. 6, strata (c)), a non-integral jet
+coordinate (strata (a)), or nr2 in the maximal ideal (stratum (n)).
+
+## 2. Lemma N (the Nakayama step) and its three uses
+
+**Lemma N.** Let S be a noetherian ring, q a prime of S with p in q, and I ⊂ C ideals of S. Assume
+- (N1) C_q ⊂ I_q + p S_q (modulo p the two ideals agree at q);
+- (N2) p is a nonzerodivisor on S_q / C_q.
+
+Then C_q = I_q. Hence there is f in S \ q with f C ⊂ I, and for every homomorphism phi: S -> V to a local ring
+(V, m_V) with phi(I) = 0 and phi^{-1}(m_V) ⊂ q we have phi(C) = 0.
+
+*Proof.* Let c in C_q. By (N1) c = i + p s with i in I_q, s in S_q. Then p s = c - i lies in C_q, so s lies in C_q by
+(N2). Hence C_q = I_q + p C_q. The S_q-module M = C_q / I_q is finitely generated and M = pM with p in the maximal
+ideal of S_q, so M = 0 (Nakayama). C is finitely generated, so some f outside q multiplies its generators into I.
+If phi^{-1}(m_V) ⊂ q then f is not in phi^{-1}(m_V), so phi(f) is a unit of V and phi(c) = phi(f)^{-1} phi(f c) = 0.
+QED
+
+**Corollary T (thick boundary).** Let theta in S, k >= 1, and assume
+- (T1) theta^k lies in I_q + p S_q;
+- (T2) p is a nonzerodivisor on S_q / (I + theta^k S)_q.
+
+Then theta^k lies in I_q; if V is reduced, every phi as in Lemma N has phi(theta) = 0.
+(Lemma N with C = I + theta^k S.)
+
+**Corollary E (M46's Lemma E with L0 = 0, over Z_(p)).** Let C ⊃ I be an ideal with theta in C such that S_q / C_q
+has no p-torsion and C_q ⊂ I_q + p S_q. Then theta lies in I_q. (Lemma N.) In M46's words: C is the ideal of a flat
+family of boundary schemes that contains the zero scheme of I, and "L0 = 0" is (N1), the equality of the two ideals
+modulo p at the point.
+
+**Corollary R (rigidity along a family cut out by r equations).** Let C = (n_1, ..., n_r) ⊃ I and f_1, ..., f_r in I
+with f_i = sum_j a_ij n_j. If det(a_ij) is not in q, then C_q = I_q. (The matrix is invertible over S_q; no
+hypothesis on p.) For L = {s1v = nr2 = nr3 = 0} in raw coordinates this is the rigidity statement: where the
+Jacobian of the stage-10 rows in the three normal directions has rank 3 at a point of L modulo p, every zero of the
+rows through that point (values in a local ring dominated as in Lemma N) lies in L.
+
+Remarks.
+1. **Which hypothesis is which.** (N1) and (T1) are statements modulo p at one point: a Groebner or linear-algebra
+   computation in characteristic p. For C = I + theta^k S with theta vanishing exactly off the set that the UNIT
+   empties, (T1) holds for some k by the Nullstellensatz. (N2) and (T2) are statements about characteristic 0 and
+   characteristic p together. I ⊂ C is trivial in Corollary T and is the characteristic-0 content in Corollary E
+   (the rows vanish on the family C: polynomial identities over Q).
+2. **Mod-p data cannot give (T2).** S = Z_(p)[tau], I = (tau^2 - p), theta = tau, k = 2: (T1) holds, S/(I + tau^2)
+   = S/(tau^2, p) has p-torsion, and I has the zero tau = sqrt(p), which reduces to the boundary tau = 0. Modulo p
+   this I is (tau^2), the same as for I = (tau^2). So every use of Lemma N needs one input from characteristic 0;
+   what the lemma buys is that the input concerns only I modulo theta^k (Sec. 0: the k top pieces of the rows),
+   not the rows.
+3. **Arc form.** In the application S is taken over a DVR O above p, not over B': for an O-point P of Spec B' with
+   reduction Pbar, S = O[tau, y], I = I(P) the ideal of the Phi_j at P, q a closed point (pi, tau, y - ybar) of the
+   special fibre. Then (T1) is a statement about the fibre ideal at Pbar alone (theta^k in I(Pbar) at the boundary
+   point), and (T2) is the O-flatness of O[tau, y]/J_k(P) at that point. Lemma N is used with pi in place of p (same
+   proof).
+4. **Against M46's Lemma E.** M46 works over a complex parameter base N, asks O/CC flat over N, and for L0 >= 1 a
+   lower bound of a length on a dense set. Here the parameters are either coordinates of S (plane form) or fixed by
+   the arc (Remark 3); only flatness over the DVR is asked. The case L0 >= 1 of M46 is replaced by a non-reduced C
+   (Corollary T): no generic lower bound of a length, but a flatness statement for a thick boundary scheme.
+5. **L0 = 0 needs no radical.** If tau lies in I(Pbar)_q, Corollary T with k = 1 applies: C = J_1 = (top forms, tau),
+   whatever its nilpotents. "Flatness of the boundary family" is (T2) for J_1: a statement about the top forms
+   alone. Computing rad(I + tau) (as `prior/lengthE.py` does) is not needed and can hide a jump.
+
+## 3. Flatness over the DVR from Groebner data (how (T2) is checked)
+
+**Lemma F (Hilbert functions).** Let T = O[X_0, ..., X_n], graded by positive integer weights, J a homogeneous
+ideal, HF_K(d) = dim_K (T_K / J T_K)_d and HF_k(d) = dim_k (T_k / J T_k)_d. Then HF_k >= HF_K, and T/J is O-flat if and
+only if HF_k(d) = HF_K(d) for all d. If so, (T/J)_(f), the degree-0 part of the localisation at a homogeneous f of
+positive degree (the chart f != 0), is O-flat.
+
+*Proof.* N_d = (T/J)_d is a finitely generated O-module, N_d ⊗ K and N_d ⊗ k are the two graded pieces (tensor
+products are right exact), and a finitely generated module over a DVR is free plus torsion: dim_k N_d ⊗ k = rank +
+number of torsion summands. T/J is flat iff every N_d is torsion-free. A localisation of a torsion-free module is
+torsion-free, and so is its submodule of degree 0. QED
+
+**Lemma F' (families).** Let J be a homogeneous ideal of B'[X]. For a point s of Spec B' let HF_s be the Hilbert
+function of the fibre ideal. If s' lies in the closure of s then HF_{s'} >= HF_s (upper semicontinuity of the fibre
+dimension of the finitely generated B'-modules (B'[X]/J)_d). Hence, if a closed point Pbar of the special fibre has
+HF_Pbar = HF_eta, eta the generic point (characteristic 0), then for every DVR O above p and every O-point P with
+reduction Pbar, HF_P = HF_Pbar and O[X]/J(P) is O-flat.
+
+**Lemma G (Groebner criterion, affine, local base).** Let Lambda be a local domain with maximal ideal m, residue
+field k and fraction field F, S = Lambda[x_1, ..., x_n], J an ideal of S, < a monomial order. Assume
+- (G1) the reduced Groebner basis G of J S_F has all its coefficients in Lambda;
+- (G2) LM(Jbar) = LM(J S_F), where Jbar is the image of J in k[x] (the same leading monomials modulo m).
+
+Then J S_n = (J S_F ∩ S) S_n for every maximal ideal n of S containing m, and S/(J S_F ∩ S) is a free
+Lambda-module. So S/J is Lambda-flat at every point over the closed point of Spec Lambda, and for every local
+homomorphism Lambda -> O to a DVR the O-algebra O[x]/J O[x] is flat at every point of its special fibre.
+
+*Proof.* The elements g_i of G are monic with coefficients in Lambda, so division by G works over Lambda: every a
+in S is a = sum q_i g_i + r with q_i, r in S and no monomial of r in <LM(g_i)>. The remainder r is unique (two
+remainders differ by an element of J S_F without a monomial in LM(J S_F), which is 0), so S = (G)S ⊕ Std, with Std
+the free Lambda-module on the standard monomials, and NF: a -> r is Lambda-linear with kernel (G)S. If a lies in
+Jsat := J S_F ∩ S then r lies in J S_F, so r = 0: Jsat = (G)S, and S/Jsat = Std is free. Reducing modulo m,
+k[x] = Jsatbar ⊕ Std_k, so LM(Jsatbar) = <LM(g_i)>. Now Jbar ⊂ Jsatbar and by (G2) both have the leading ideal
+<LM(g_i)>, so Jbar = Jsatbar, i.e. Jsat ⊂ J + m S. Let a in Jsat, a = j + sum m_nu s_nu with j in J, m_nu in m. Then
+0 = NF(a - j) = sum m_nu NF(s_nu), so a - j = sum m_nu (s_nu - NF(s_nu)) lies in m Jsat. So Jsat = J + m Jsat, and
+the finitely generated S-module Jsat/J vanishes at every maximal ideal n containing m (Nakayama). Flatness is
+stable under base change. QED
+
+**The hypothesis (G1) cannot be dropped, and the comparison of leading ideals alone proves nothing.** Lambda =
+Z_(p), J = (x (p x - 1), p (p x - 1)) in Lambda[x]: J S_F = (x - 1/p), Jbar = (x), both with leading ideal (x); but
+S/J has p-torsion at the point (p, x) (the class of p x - 1, a unit there), and the zero x = 1/p is not integral.
+(G1) fails: the reduced basis {x - 1/p} is not integral. The same example shows that equal fibre lengths
+(1 and 1) do not give integrality for a system that is not a complete intersection (`PRIOR_ART.md` Sec. 3.4).
+
+**What has to be computed for (T2) at a boundary point (Pbar, z) of the chart c, order k.** One of:
+- (i) (exact, plane) the reduced Groebner basis over F = Q(h0, g0) of the chart ideal J_k (with the inverse row
+  zt nr2 G - 1 in chart form if only the part nr2 != 0 of the chart is wanted); then for every Pbar at which no
+  denominator of that basis vanishes modulo p and at which the Groebner basis of J_k(Pbar) modulo p has the same
+  leading monomials, Lemma G (Lambda = the local ring of Spec B' at Pbar) gives (T2) at all boundary points of the
+  chart over Pbar, for all arcs through Pbar. The exceptional set is a curve of the plane mod p, known from the
+  basis: the *special locus* of the direction (Sec. 6).
+- (ii) (exact, one arc) the same over Q at one rational P with Lambda = Z_(p): (T2) for that P only.
+- (iii) (CLAIM) the leading monomials of J_k at the same rational points modulo several primes: equal leading
+  ideals at five primes make (G2) plausible and say nothing about (G1).
+J_k involves the pieces l_{j,i}, i < k, only: for k = 1 the top forms alone.
+
+## 4. Lemma V (a non-integral zero reduces to a boundary zero of a chart)
+
+**Lemma V.** Let O be a DVR above p, P an O-point of Spec B', x in K^5 a common zero of the rows at P with a
+non-integral coordinate, and w in Z_{>0}^5. Put mu := max_i (-v(x_i)/w_i) > 0 and let c be an index where the maximum
+is attained. Over K' = K(lambda), lambda^{w_c} = 1/x_c, the point tau := lambda, y_i := x_i lambda^{w_i} of the chart c
+has v(tau) = mu > 0, v(y_i) = v(x_i) + mu w_i >= 0, y_c = 1, and Phi_j(P; tau, y) = tau^{D_j} f_j(P; x) = 0. So it is a
+point of the chart with values in the valuation ring of K', and its reduction (0, ybar) is a common zero of the top
+forms at Pbar: l_{j,0}(Pbar; ybar) = 0 for all j. The reduction lies in the torus of the boundary (all ybar_i != 0)
+iff v(x_i) = -mu w_i for all i.
+
+*Proof.* The valuations are computed in the statement; Phi_j(tau, y) = sum_i tau^i l_{j,i}(y) with y_c = 1 equals
+tau^{D_j} f_j(x) by homogeneity of the pieces; reducing Phi_j(tau, y) = 0 modulo the maximal ideal gives
+l_{j,0}(Pbar; ybar) = 0. QED
+
+So for ONE weight vector w every escaping zero is seen in some chart of the weighted projective closure, but only
+the zeros whose valuation vector is proportional to w land in the torus; the others land on coordinate strata of
+the boundary, where the w-top forms are not their initial forms (Sec. 6, "directions").
+
+## 5. Lemma I (integrality; complete-intersection form)
+
+**Lemma I.** Let g_1, ..., g_n in B'[x_1, ..., x_n] (n equations, n unknowns), X' = Spec B'[x]/(g), and U ⊂ X' the
+open set where X' -> Spec B' is quasi-finite. For a point s of Spec B' let N(s) := dim_{kappa(s)} O(U_s), the length
+of the quasi-finite part of the fibre.
+1. U -> Spec B' is flat.
+2. If s' lies in the closure of s then N(s') <= N(s).
+3. Let O be a DVR above p and P an O-point of Spec B' with reduction Pbar such that the fibres of X' over P and over
+   Pbar are finite. Then N(Pbar) <= N(P), with equality if and only if every Kbar-point of the fibre over P has all
+   coordinates integral over O.
+4. If moreover N(Pbar) = N(eta), eta the generic point of Spec B', then every Kbar-point of the fibre over P is
+   integral over O and reduces to a point of the fibre over Pbar.
+
+*Proof.* 1. Let u in U over s; u is closed in its fibre, so the local ring of B'[x] at u is regular of dimension
+dim B'_s + n. Its quotient by the n elements g has dimension >= dim B'_s, and <= dim B'_s + 0 because the fibre is
+artinian at u. So g is part of a system of parameters, the quotient is Cohen-Macaulay of dimension dim B'_s, and it
+is flat over the regular ring B'_s (Matsumura, Commutative Ring Theory, Thm 23.1).
+3. Replace O by its completion (fibre lengths do not change; a Kbar-point is integral over O for all extensions of
+   v iff it is so over the completion, the set of Kbar-points being Galois-stable). A = O[x]/(g(P)) is a finitely
+   generated O-algebra, quasi-finite over O at the points of its special fibre; O being henselian, A = A_1 x A_2
+   with A_1 finite over O and A_2 ⊗ k = 0 (EGA IV 18.5.11). A_1 is flat by 1., hence free, of rank dim_k A_1 ⊗ k =
+   N(Pbar). So N(P) = N(Pbar) + dim_K A_2 ⊗ K. A Kbar-point of A_1 has a finite O-algebra as image: it is integral. A
+   Kbar-point of A_2 with all coordinates integral would extend to the valuation ring and reduce to a point of
+   A_2 ⊗ k = 0: so the points of A_2 are exactly the non-integral ones.
+2. The same decomposition over the henselisation of B'_{s'} gives a part of U finite and flat of rank N(s') over
+   it; its fibre over (a point above) s is contained in U_s. (This is the lower semicontinuity of the degree of a
+   flat, quasi-finite, separated morphism: Deligne-Rapoport, Les schemas de modules de courbes elliptiques, II 1.19.)
+4. N(Pbar) <= N(P) <= N(eta) by 3. and 2. QED
+
+**Use for chart N, and its price.** The stage-9 system of chart N (9 rows and the inverse row, 6 unknowns x, zt) is
+not a complete intersection, and for it the conclusion of 3. is false in general (the example of Sec. 3). Take
+g = (five Z-linear combinations of the nine rows, zt nr2 h0 g0 (8h0 + g0) - 1): six equations in six unknowns; its
+zero set X' contains the stage-9 cover V9. If N'(Pbar) = N'(eta) for this subsystem, every point of V9 over every P
+reducing to Pbar is integral, and the UNIT (Lemma U) excludes a stage-10 jet over P. The hypotheses are: (a) the
+fibre of the SUBSYSTEM over Pbar is finite, of length N'(Pbar) (mod p, one Groebner basis per point; N' can be far
+larger than 338); (b) N'(eta), the generic degree of the subsystem in characteristic 0 (one exact computation over
+Q(h0, g0), or a proof that no sheet of X' is non-integral for the Gauss valuation). (b) is again a
+characteristic-0 input; N'(eta) >= N'(eta_p) always, with equality iff no generic sheet escapes p-adically.
+**The lemma is not needed for the skeleton of Sec. 6**: a zero that is not integral reduces to a boundary point
+(Lemma V) whether or not Pbar lies on the drop locus of V9, and Sec. 6 has to treat every boundary zero of the
+stage-10 top forms over every Pbar anyway (Sec. 7: the boundary structure of the stage-10 rows does not see the
+drop locus). Lemma I is a shortcut for single points P (the panel's use), not a stratum of the proof.
+
+## 6. The proof skeleton for f55883cb (no stage-10 jet with s0 = 0, nr2 != 0, g0 != 0, in characteristic 0)
+
+Suppose a jet exists over a point of the plane with algebraic coordinates (if one exists over C, one exists over
+Qbar: the set of failing points is a constructible set over Q). Choose a place above p, O the valuation ring of
+the completion of a number field containing all coordinates. By (H0) it gives a zero x of the rows with nr2 != 0
+over a K-point P. Exactly one of the following holds, and a proof has to close each.
+
+| stratum | the zero | closed by | finite checks | status |
+|---|---|---|---|---|
+| (u) | P in Spec B'(O), x integral, nr2 a unit | Lemma U and the plane UNIT at p | the UNIT at 65521 (charts B and AN together) | CLAIM (M52, M61) |
+| (n) | P in Spec B'(O), x integral, v(nr2) > 0 | Corollary T with theta = nr2 at the point xbar of {nr2 = 0}; void if the rows have no common zero on nr2 = 0 modulo p | (n1) the ideal of the 23 rows with nr2 = 0 is the unit ideal over B'/p (four unknowns); if not: (T2) for S/(I + nr2^k) at its zeros | (n1) holds on the line g0 = 6 mod 65521 (Sec. 7, CLAIM); plane: not run |
+| (a) | P in Spec B'(O), x not integral | Lemma V, then Corollary T at the boundary zero (Pbar, z) of a chart, theta = tau y_nr2 (theta = tau in the chart nr2): (T1) by the UNIT, k = k(Pbar, z); (T2) by Lemma G or F | for a finite set of weight vectors covering all valuation vectors (below): the boundary zeros of the top forms; k; the Groebner basis of J_k over Q(h0, g0) (exact), its special locus; (T1) and (G2) at the non-special Pbar; each special curve separately | one direction worked (Sec. 7): generic points closed up to the exact check (i) of Sec. 3 (CLAIM at five primes); special locus and other directions open |
+| (c1) | h0 or g0 not integral | the same analysis on a chart at infinity of the parameter plane (weights of (h0, g0) to be chosen so that the rows stay integral) | not analysed | open |
+| (c2), (c3) | a guard in the maximal ideal: v(g0) > 0, v(h0) > 0 or v(8h0 + g0) > 0 | the guard lines are the boundary of the parameter chart: Corollary T with theta = guard (the plane UNIT gives (T1) off the lines only), or the line UNITs (CEN3; AXP2b, X37) in their own charts with a comparison of coordinates | not analysed here | open |
+
+Strata (b) and (b') of `PRIOR_ART.md` (reduction into L, or onto nr2 = 0 off L, in raw coordinates) are, in the
+ratio chart, parts of (n) and (a): a raw-integral zero with nr2 -> 0 has integral ratios (stratum (n)) or a ratio
+tending to infinity (stratum (a)). In raw coordinates they are closed by Corollary R (rank 3 of the normal Jacobian
+along L modulo p: b1f6d4ba on X41's chart, CLAIM; five lines open) and by V(rows) ∩ {nr2 = 0} ⊂ L modulo p (T3 as a
+set statement; five points). Either formulation may be used; the ratio form needs (n1) instead.
+
+**Stratum (a) in detail: what "closed" means, and what is open.**
+1. *Directions.* By Lemma V a zero with valuation vector -mu w' (w' in Q_{>0}^5 up to the coordinates that stay
+   integral) lands in the torus of the chart of weights w only if w' is proportional to w. The valuation vectors of
+   zeros lie in the tropical prevariety of the rows at P (all w' for which no initial form in_{w'}(f_j) is a
+   monomial), a finite polyhedral fan that depends on the supports and on which coefficients vanish at Pbar. A
+   complete proof needs one chart per cone of a fan refining it (for a cone of dimension > 1, a toric chart with
+   several boundary variables; Corollary T with theta = their product). **This fan has not been computed.** The
+   directions seen so far are those of `PRIOR_ART.md` Sec. 3.2 and the non-torus strata of their charts.
+2. *Generic points of the plane.* For a direction, the boundary zeros of the stage-10 top forms exist over every
+   Pbar (they do not know the drop locus of V9), and their scheme structure is constant on the complement of the
+   special locus. There, (T1) is one computation modulo p at a generic point and (T2) is check (i) of Sec. 3.
+   The order k is 1 where tau lies in I(Pbar) at the boundary point ("L0 = 0"); it is 3 on the component C_b of
+   direction (2, 3, 1, 1, 1) (Sec. 7).
+3. *Special locus.* For a direction and an order k: the Pbar where a denominator of the generic Groebner basis of
+   J_k vanishes or the leading ideal changes. It is a curve of the plane mod p. Over a special Pbar, (T2) for an arc P
+   is HF_P = HF_Pbar (Lemma F; or Lemma G on a curve). It holds for arcs on a characteristic-0 curve along which J_k
+   has the Hilbert function of Pbar, if the jump modulo p is the reduction of such a curve. It fails for every arc
+   that leaves that curve, and for every arc if the jump modulo p has no characteristic-0 lift; and then a zero can
+   reduce to the boundary over Pbar without any trace modulo p (model: I = (tau^2 - a tau, b tau), a = p,
+   b = h0 - hbar, has the zero tau = p over h0 = hbar; modulo p it is (tau^2, (h0 - hbar) tau), a jump at hbar and no
+   solution off tau = 0). There Lemma N needs a flat C other than I + theta^k, built from characteristic-0 knowledge
+   of the family near the curve: the M46-M49 kind of work, per special curve. **This is the part of (a) that the
+   mod-p data and the generic checks do not reach.**
+4. So: stratum (a) is closable at the generic point of the plane by finitely many exact computations on top pieces
+   (small ones), plus mod-p checks; it is not closable by mod-p checks alone at any point (Remark 2 of Sec. 2); and
+   its special loci (about ten rational points of a line for one direction and one order, before the junk of the
+   closure is removed; one or two after, Sec. 7) are open local problems, each of the size of M46's point O*.
+
+## 7. The direction w = (2, 3, 1, 1, 1): measurements (CLAIM; g0 = 6, h0 = t; Singular, msolve; two charts)
+
+Scripts `work/`, logs `runs/` (commands in the log headers). Rows mod p from `chart72.py` on the line (0,1,6,0).
+- The w-top forms of all 23 rows contain only a2v, s1v, nr2. In the chart s1v with the inverse row (the part
+  nr2 != 0), for t = 12345, 777, 31962 (the open place of `PRIOR_ART.md`), 32763 mod 65521: the chart ideal I(t) has
+  dimension 2, multiplicity 5, tau^3 in I(t), tau^2 not in I(t); components C_a (reduced, (y_a2v, y_nr2) depending
+  on t), C_b ((y_a2v, y_nr2) = (-3/16, -3/16), multiplicity 4, tau^2 in the primary ideal) and an embedded line
+  y_nr3 = c(t) of C_b. Singular std and msolve -g 2 give the same leading ideal, in the charts s1v and nr2
+  (`runs/gate1_N10_s1v.txt`, `gate2_N10_s1v.txt`, `gate_ms_N10.txt`).
+  So k = 1 on C_a ("L0 = 0") and k = 3 on C_b: Corollary T applies with J_3, never Corollary E with the radical.
+- The stage-9 sheet escaping at t = 31962 lands on C_b, on the embedded line, at (y_a2v, y_a3v, y_nr2, y_nr3) =
+  (-3/16, -7598, -3/16, 12883) (a 0-dimensional embedded component of the stage-9 chart ideal there, absent at
+  generic t; the chart nr2 gives the same point; `runs/gate3_*.txt`). The stage-10 ideal has no extra component at
+  that point: its leading ideal at t = 31962 is the generic one.
+- (G2)-type evidence for (T2), k = 3: the leading ideal of J_3(t) (chart s1v with the inverse row) and of the
+  weighted-homogeneous J_3^h, J_4^h is the same at p = 65521, 65519, 32003, 1000003, 2147483629 for t = 7, 777,
+  12345, 31962 (`runs/j3_lm_primes.txt`, `runs/jkh_lm_primes.txt`). (G1) and the Groebner basis over Q(h0, g0)
+  (check (i)): not done; it needs the rows over Q (H0).
+- Special values of t for J_3: a scan of the whole line modulo 251 and 257 finds 10 and 17 values where the
+  leading ideal of the weighted-homogeneous J_3^h is not the generic one (`runs/scan_special_small.txt`); in the
+  charts s1v (with the inverse row) and nr2 all but one or two of the ten values mod 251 have the generic leading
+  ideal (`runs/gate1_N10_special251.txt`, `runs/j3_lm_special251.txt`): most jumps of J_3^h sit on nr2 = 0.
+- Stratum (n) on this line: the 23 stage-10 rows restricted to nr2 = 0 (ratio form), with t an unknown and the
+  guard polynomial inverted, are the unit ideal modulo 65521 (msolve -g 2 and Singular std, 1 s; `runs/n1_line.txt`,
+  `work/n1_line.py`): no zero of the rows on nr2 = 0 over any point of the line, so (n) is void there. (The nine
+  stage-9 rows are not the unit ideal on nr2 = 0 over the line: finitely many t.)

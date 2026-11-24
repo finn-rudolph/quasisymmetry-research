@@ -1,0 +1,1 @@
+== exact_family.py: J_3 over Q as a family over the line g0 = 6, chart nr2, weights (2,3,1,1,1); rows reconstructed by recon_rows.py (8 primes, validated at 4); Mon 23 Nov 19:17:35 EST 2026

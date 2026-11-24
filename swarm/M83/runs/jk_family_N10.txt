@@ -1,0 +1,13 @@
+== jk_family.py: J_3 as a family over the line g0 = 6 (chart s1v with the inverse row; chart nr2), p = 65521; Mon 23 Nov 19:14:56 EST 2026
+p = 65521, w = [2, 3, 1, 1, 1, -1], chart s1v, k = 3: msolve -e 6: basis , 39 elements, 81.8 s
+elements in t alone: []
+minimal leading monomials over F_p(t): 20; sha256 of the list de74b2b109b20c4e
+degrees of the leading coefficients: max 7; distinct irreducible factors: 5, by degree {1: 4, 3: 1}
+rational roots (candidate special t): [0, 21841, 36858, 49140]
+   as small rationals where possible: ['0', '2/3', '39/16', '-3/4']
+p = 65521, w = [2, 3, 1, 1, 1, -1], chart nr2, k = 3: msolve -e 6: basis , 25 elements, 3.1 s
+elements in t alone: []
+minimal leading monomials over F_p(t): 15; sha256 of the list 37265e4922f13878
+degrees of the leading coefficients: max 2; distinct irreducible factors: 4, by degree {1: 4}
+rational roots (candidate special t): [0, 1, 21841, 49140]
+   as small rationals where possible: ['0', '1', '2/3', '-3/4']

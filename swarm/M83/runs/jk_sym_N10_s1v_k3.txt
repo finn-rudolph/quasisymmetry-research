@@ -1,0 +1,1 @@
+unfinished: jk_sym.py (Singular over F_p(t), J_3, chart s1v) was killed by the lane after 13 min (no result); superseded by jk_family.py (msolve, block order with t last), runs/jk_family_N10.txt

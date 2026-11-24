@@ -1,0 +1,18 @@
+== n1_line.py: rows of chart N (ratio form, stage 10 and stage 9) on nr2 = 0, line g0 = 6, p = 65521; Mon 23 Nov 19:11:14 EST 2026
+-- stage 10
+rows on nr2 = 0: 23 of 23 nonzero; terms [67, 236, 327, 67, 153, 621, 329, 236, 78, 236, 812, 621, 226, 622, 619, 360, 328, 236, 78, 812, 621, 260, 408]
+line, t symbolic, guards inverted: msolve unit  ; basis size 1 ; 1.0 s
+Singular: dim -1, size 1, unit 1
+t = 12345: dim -1 vdim 0
+t = 31962: dim -1 vdim 0
+t = 3: dim -1 vdim 0
+t = 2: dim -1 vdim 0
+-- stage 9
+rows on nr2 = 0: 9 of 9 nonzero; terms [67, 236, 327, 67, 153, 329, 236, 78, 236]
+line, t symbolic, guards inverted: msolve basis  ; basis size 263 ; 5.5 s
+   leading monomials: ['zg^1*t^2', 's1v^1*t^4', 'zg^2*a2v^1*s1v^1*t^1', 'zg^2*a2v^2*t^1', 's1v^5', 'a3v^1*s1v^4', 'a2v^1*s1v^4', 'zg^1*s1v^4', 'a3v^2*s1v^3', 'a2v^1*a3v^1*s1v^3', 'zg^1*a3v^1*s1v^3', 'a2v^2*s1v^3']
+Singular: dim 0, size 263, unit 0
+t = 12345: dim -1 vdim 0
+t = 31962: dim -1 vdim 0
+t = 3: dim -1 vdim 0
+t = 2: dim -1 vdim 0

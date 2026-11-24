@@ -1,8 +1,8 @@
-Last updated 2026-11-23 18:54 by M83 (Claude Fable 5.2)
+Last updated 2026-11-23 19:26 by M83 (Claude Fable 5.2)
 
 # M83 notes
 
-Status (2026-11-23 18:54): **gate answered** (below). Next: theorem.md (the lemmas), then the finite checks. Budget ends 20:55.
+Status (2026-11-23 19:26): gate answered; theorem.md written (lemmas U, N with corollaries T/E/R, F, G, V, I; skeleton; direction (2,3,1,1,1)). Running: `runs/n1_plane.txt` (msolve, plane check (n1)), `runs/exact_family_nr2_k3.txt` (Singular over Q). Budget ends 20:55.
 
 ## Setup
 - Inputs regenerated into `scratch/` (sha256 equal to `prior/runs/inputs_sha256.txt`):
@@ -65,3 +65,38 @@ level (one line; mod p; internally checked by two engines and two charts), not r
 ## Other facts found on the way
 - M52's core has no scaling symmetry in (h0, g0, jets) (`grading.py`: the exponent-difference matrix has full rank
   on the 10 occurring variables): the plane is a 2-parameter problem, a line does not represent it by homogeneity.
+
+## After the gate (step 2 and 3)
+
+- `theorem.md` (not refereed): Lemma N (Nakayama step; one lemma, three uses: thick boundary T, reduced boundary E =
+  M46's L0 = 0, rigidity R), Lemma F / F' (Hilbert functions), Lemma G (Groebner criterion with the integrality
+  hypothesis (G1); counterexample without it), Lemma V (a non-integral zero reduces to a boundary zero of a chart),
+  Lemma I (integrality, complete-intersection form; not needed by the skeleton), Sec. 6 skeleton, Sec. 7 measurements.
+- Key simplifications found while writing:
+  1. (T1) "theta^k in I(Pbar) at the boundary point" is equivalent to theta^k in J_{k+1}(Pbar) there (Nakayama), a
+     statement about the k+1 top pieces: the boundary analysis does not use the UNIT at all; (T2) is about J_k.
+  2. L0 = 0 is k = 1 and needs no radical: C = J_1 = (top forms, tau).
+  3. The integrality lemma is a shortcut for single points, not a stratum: the boundary structure of the stage-10
+     rows does not see the drop locus of V9.
+- Finite checks run (all CLAIM unless said; p = 65521, line g0 = 6):
+  - (n1) rows on nr2 = 0 are the unit ideal over the whole line, t an unknown, guards inverted: msolve and Singular
+    (`runs/n1_line.txt`). Plane version running (`work/n1_plane.py`, `runs/n1_plane.txt`).
+  - J_3 and J_4 as families over the line (msolve, block order, `work/jk_family.py`; `runs/jk_family_N10.txt`,
+    `runs/jk_family_N10_k4.txt`): chart nr2: the same 15 minimal leading monomials for J_3 and J_4, leading
+    coefficients with roots t = 0, -3/4 (guards), 1 (g0 = 6h0), 2/3 (g0 = 9h0) only. So for every other t0 of the
+    line (any residue degree): J_4(t0) = J_3(t0), i.e. tau^3 in I(t0) at all boundary points with nr2 != 0 of the
+    closure of weights (2,3,1,1,1), and J_3(t0) has the generic leading ideal. Chart s1v: roots 0, -3/4, 2/3, 39/16
+    and one cubic place (a superset of its special values; mod 251 only 2/3 is special there).
+  - Rows over Q: `work/recon_rows.py` reconstructs the three top pieces of the 23 rows over Q[t] from 8 primes
+    (248 bits; coefficients at most 36 bits; validated at 4 more primes; denominators prime to 65521);
+    `scratch/rows_Q_w23111_K3.json` (regenerable). Not exact in the sense of the rules (a run of the generator over
+    Q would be).
+  - Lemma G at rational points (`work/exact_point.py`, `runs/exact_point_nr2_k3.txt`): for t0 = 7, 777, 12345,
+    31962, 5/2, -1/3 the reduced Groebner basis over Q of J_3(t0) (chart nr2) has p-integral coefficients (G1) and
+    the leading monomials of J_3(t0) mod 65521 (G2). With (T1): Corollary T holds at these rational points P = (t0, 6):
+    no zero of the stage-10 rows over P escapes 65521-adically with nr2 of maximal (2,3,1,1,1)-rate.
+  - Special values: whole line mod 251 and 257 (`runs/scan_special_small.txt`): 10 and 17 values where the
+    weighted-homogeneous J_3^h is not generic; in the charts on nr2 != 0 only t = 2/3 (and t = 1 in chart nr2).
+- Unfinished / stopped by the lane: `jk_sym.py` (Singular over F_p(t), killed after 13 min, superseded);
+  survey of other weight vectors in chart nr2 (`runs/survey_chart_nr2.txt`: w = (2,4,1,1,2): k = 1 and 2 done,
+  J_2 != J_1 so k >= 2 somewhere in that chart; k = 3 stopped to free memory).

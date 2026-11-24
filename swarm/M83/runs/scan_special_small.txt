@@ -1,0 +1,28 @@
+== scan_special.py: whole line g0 = 6 mod small primes, stage 10, weights (2,3,1,1,1), order k; Mon 23 Nov 19:03:37 EST 2026
+p = 251, w = [2, 3, 1, 1, 1], k = 3: 249 parameter values (guards excluded), 10 classes of leading-monomial ideals
+  dim 3, LM sha 653e215c6fb4, 44 basis elements: 239 values
+  dim 3, LM sha c1b0f190a3b4, 43 basis elements: 2 values [215, 226]
+  dim 3, LM sha ac623200cb0b, 44 basis elements: 1 values [1]
+  dim 3, LM sha 084b13b75249, 39 basis elements: 1 values [3]
+  dim 3, LM sha f596397105a7, 45 basis elements: 1 values [47]
+  dim 3, LM sha 315a13d48016, 47 basis elements: 1 values [130]
+  dim 3, LM sha 5ff9bd1a2a9b, 44 basis elements: 1 values [151]
+  dim 3, LM sha 0cbd4afe87b9, 46 basis elements: 1 values [168]
+  dim 3, LM sha 4500b165cdd1, 42 basis elements: 1 values [173]
+  dim 3, LM sha 21b478406452, 45 basis elements: 1 values [235]
+p = 257, w = [2, 3, 1, 1, 1], k = 3: 255 parameter values (guards excluded), 15 classes of leading-monomial ideals
+  dim 3, LM sha 653e215c6fb4, 44 basis elements: 238 values
+  dim 3, LM sha adc359761ab7, 43 basis elements: 3 values [152, 197, 206]
+  dim 3, LM sha be2d2aad3b4a, 43 basis elements: 2 values [91, 124]
+  dim 3, LM sha ac623200cb0b, 44 basis elements: 1 values [1]
+  dim 3, LM sha 084b13b75249, 39 basis elements: 1 values [3]
+  dim 3, LM sha 6f8edeb23317, 46 basis elements: 1 values [13]
+  dim 3, LM sha f596397105a7, 45 basis elements: 1 values [46]
+  dim 3, LM sha e757a03783e9, 45 basis elements: 1 values [61]
+  dim 3, LM sha 918a02b8cdb2, 44 basis elements: 1 values [66]
+  dim 3, LM sha 21b478406452, 45 basis elements: 1 values [75]
+  dim 3, LM sha 315a13d48016, 47 basis elements: 1 values [116]
+  dim 3, LM sha c1b0f190a3b4, 43 basis elements: 1 values [136]
+  dim 3, LM sha 0cbd4afe87b9, 46 basis elements: 1 values [172]
+  dim 3, LM sha 882cb52912e6, 44 basis elements: 1 values [241]
+  dim 3, LM sha 6079fbf0d2e8, 45 basis elements: 1 values [249]

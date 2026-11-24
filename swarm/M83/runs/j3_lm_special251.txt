@@ -1,0 +1,26 @@
+== j3_lm.py (chart s1v with the inverse row, affine LM ideal of J_3) at the special values of the line mod 251 and two generic ones; Mon 23 Nov 19:04:59 EST 2026
+p = 251, t0 = 5, w = [2, 3, 1, 1, 1, -1], chart s1v, k = 3: 20 basis elements, ['dim 2 mult 5 hilb1 1, 0, -5, -8, 50, -76, 55, -20, 3, 0'], LM sha256 de74b2b109b20c4e
+p = 251, t0 = 100, w = [2, 3, 1, 1, 1, -1], chart s1v, k = 3: 20 basis elements, ['dim 2 mult 5 hilb1 1, 0, -5, -8, 50, -76, 55, -20, 3, 0'], LM sha256 de74b2b109b20c4e
+p = 251, t0 = 1, w = [2, 3, 1, 1, 1, -1], chart s1v, k = 3: 20 basis elements, ['dim 2 mult 5 hilb1 1, 0, -5, -8, 50, -76, 55, -20, 3, 0'], LM sha256 de74b2b109b20c4e
+p = 251, t0 = 3, w = [2, 3, 1, 1, 1, -1], chart s1v, k = 3: 20 basis elements, ['dim 2 mult 5 hilb1 1, 0, -5, -8, 50, -76, 55, -20, 3, 0'], LM sha256 de74b2b109b20c4e
+p = 251, t0 = 47, w = [2, 3, 1, 1, 1, -1], chart s1v, k = 3: 20 basis elements, ['dim 2 mult 5 hilb1 1, 0, -5, -8, 50, -76, 55, -20, 3, 0'], LM sha256 de74b2b109b20c4e
+p = 251, t0 = 130, w = [2, 3, 1, 1, 1, -1], chart s1v, k = 3: 20 basis elements, ['dim 2 mult 5 hilb1 1, 0, -5, -8, 50, -76, 55, -20, 3, 0'], LM sha256 de74b2b109b20c4e
+p = 251, t0 = 151, w = [2, 3, 1, 1, 1, -1], chart s1v, k = 3: 20 basis elements, ['dim 2 mult 5 hilb1 1, 0, -5, -8, 50, -76, 55, -20, 3, 0'], LM sha256 de74b2b109b20c4e
+p = 251, t0 = 168, w = [2, 3, 1, 1, 1, -1], chart s1v, k = 3: 19 basis elements, ['dim 2 mult 4 hilb1 1, 0, -6, -4, 44, -72, 54, -20, 3, 0'], LM sha256 bd62d852e007de45
+p = 251, t0 = 173, w = [2, 3, 1, 1, 1, -1], chart s1v, k = 3: 20 basis elements, ['dim 2 mult 5 hilb1 1, 0, -5, -8, 50, -76, 55, -20, 3, 0'], LM sha256 de74b2b109b20c4e
+p = 251, t0 = 215, w = [2, 3, 1, 1, 1, -1], chart s1v, k = 3: 20 basis elements, ['dim 2 mult 5 hilb1 1, 0, -5, -8, 50, -76, 55, -20, 3, 0'], LM sha256 de74b2b109b20c4e
+p = 251, t0 = 226, w = [2, 3, 1, 1, 1, -1], chart s1v, k = 3: 20 basis elements, ['dim 2 mult 5 hilb1 1, 0, -5, -8, 50, -76, 55, -20, 3, 0'], LM sha256 de74b2b109b20c4e
+p = 251, t0 = 235, w = [2, 3, 1, 1, 1, -1], chart s1v, k = 3: 20 basis elements, ['dim 2 mult 5 hilb1 1, 0, -5, -8, 50, -76, 55, -20, 3, 0'], LM sha256 de74b2b109b20c4e
+== same, chart nr2
+p = 251, t0 = 5, w = [2, 3, 1, 1, 1, -1], chart nr2, k = 3: 15 basis elements, ['dim 2 mult 5 hilb1 1, -1, -1, -12, 45, -61, 41, -14, 2, 0'], LM sha256 37265e4922f13878
+p = 251, t0 = 100, w = [2, 3, 1, 1, 1, -1], chart nr2, k = 3: 15 basis elements, ['dim 2 mult 5 hilb1 1, -1, -1, -12, 45, -61, 41, -14, 2, 0'], LM sha256 37265e4922f13878
+p = 251, t0 = 1, w = [2, 3, 1, 1, 1, -1], chart nr2, k = 3: 15 basis elements, ['dim 2 mult 5 hilb1 1, -1, -1, -12, 45, -61, 41, -14, 2, 0'], LM sha256 caa108aa687bccd5
+p = 251, t0 = 3, w = [2, 3, 1, 1, 1, -1], chart nr2, k = 3: 15 basis elements, ['dim 2 mult 5 hilb1 1, -1, -1, -12, 45, -61, 41, -14, 2, 0'], LM sha256 37265e4922f13878
+p = 251, t0 = 47, w = [2, 3, 1, 1, 1, -1], chart nr2, k = 3: 15 basis elements, ['dim 2 mult 5 hilb1 1, -1, -1, -12, 45, -61, 41, -14, 2, 0'], LM sha256 37265e4922f13878
+p = 251, t0 = 130, w = [2, 3, 1, 1, 1, -1], chart nr2, k = 3: 15 basis elements, ['dim 2 mult 5 hilb1 1, -1, -1, -12, 45, -61, 41, -14, 2, 0'], LM sha256 37265e4922f13878
+p = 251, t0 = 151, w = [2, 3, 1, 1, 1, -1], chart nr2, k = 3: 15 basis elements, ['dim 2 mult 5 hilb1 1, -1, -1, -12, 45, -61, 41, -14, 2, 0'], LM sha256 37265e4922f13878
+p = 251, t0 = 168, w = [2, 3, 1, 1, 1, -1], chart nr2, k = 3: 17 basis elements, ['dim 2 mult 4 hilb1 1, -1, -1, -14, 54, -77, 55, -20, 3, 0'], LM sha256 529c02f3cb16c17c
+p = 251, t0 = 173, w = [2, 3, 1, 1, 1, -1], chart nr2, k = 3: 15 basis elements, ['dim 2 mult 5 hilb1 1, -1, -1, -12, 45, -61, 41, -14, 2, 0'], LM sha256 37265e4922f13878
+p = 251, t0 = 215, w = [2, 3, 1, 1, 1, -1], chart nr2, k = 3: 15 basis elements, ['dim 2 mult 5 hilb1 1, -1, -1, -12, 45, -61, 41, -14, 2, 0'], LM sha256 37265e4922f13878
+p = 251, t0 = 226, w = [2, 3, 1, 1, 1, -1], chart nr2, k = 3: 15 basis elements, ['dim 2 mult 5 hilb1 1, -1, -1, -12, 45, -61, 41, -14, 2, 0'], LM sha256 37265e4922f13878
+p = 251, t0 = 235, w = [2, 3, 1, 1, 1, -1], chart nr2, k = 3: 15 basis elements, ['dim 2 mult 5 hilb1 1, -1, -1, -12, 45, -61, 41, -14, 2, 0'], LM sha256 37265e4922f13878

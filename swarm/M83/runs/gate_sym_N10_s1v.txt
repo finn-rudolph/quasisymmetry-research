@@ -1,0 +1,6 @@
+[sw] stopped after 900s (prefix the command with SW_TIMEOUT=<seconds> for a longer limit)
+[sw] 12 min since your last sync: update swarm/M83/NOTES.md, then run  swarm/sw sync M83 <TAG> "..."
+
+real	15m0.045s
+user	0m0.210s
+sys	0m0.024s
