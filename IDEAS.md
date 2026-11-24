@@ -1,4 +1,4 @@
-Last updated 2026-11-24 17:14 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-24 17:25 by the orchestrator (Claude Opus 5.5)
 
 # Ideas for later
 
@@ -24,8 +24,9 @@ assessment of round 8 and the decisions on it).
   not memory, are the main limit); local runs may now use the free RAM (`rules/COMMON.md`, Setup). Reopen if lanes
   hit memory walls again.
 - G1, long uninterrupted lanes against checkpointed lanes: decided 23 Nov (no time limits, no checkpoints; K74,
-  `rules/ORCH.md`); the evaluation at round 10's close: <one line from the process check>
-  (`rounds/R10/IDEAS.md` G1).
+  `rules/ORCH.md`); evaluated at round 10's close: M83's one checkpoint corrected its scope three times and caught no
+  wrong lemma; M85 (no checkpoint, effort xhigh, 3 h 45) found the family form; the policy stands, with effort xhigh
+  by default (24 Nov) and the orchestrator's mid-lane nudges limited to resources (`rounds/R10/IDEAS.md` G1).
 
 ## 3. Decided and implemented (one line each)
 
@@ -39,12 +40,12 @@ assessment of round 8 and the decisions on it).
 
 ## 4. Baselines of the process check (`rules/ORCH.md`, "A round's life", item 4)
 
-| Measure | Round 8 | Round 9 |
-|---|---|---|
-| lanes at a memory wall | 8 of 22 | not recorded |
-| lane-slot use | 54 % (18 Nov 21:26 to 19 Nov 20:52) | not recorded |
-| briefs that repeated earlier work | 5 of 18 | not recorded |
-| grade drifts found by the record's review | 4 | 1, plus 1 scope omission (`rounds/R9/RESULTS_REVIEW.md`) |
-| cluster results in the graph without a check | 5 | 0 (`rounds/R9/RESULTS_REVIEW.md`) |
-| strongest model on non-structural lanes | about half of its lanes (M39, M46, M48, M49) | not recorded |
+| Measure | Round 8 | Round 9 | Round 10 |
+|---|---|---|---|
+| lanes at a memory wall | 8 of 22 | not recorded | 3 of 12 locally (M83, M85, X41); rule changed 24 Nov |
+| lane-slot use | 54 % (18 Nov 21:26 to 19 Nov 20:52) | not recorded | not recorded |
+| briefs that repeated earlier work | 5 of 18 | not recorded | 0 known; 8 checks launched no lane |
+| grade drifts found by the record's review | 4 | 1, plus 1 scope omission (`rounds/R9/RESULTS_REVIEW.md`) | 2 (3 facts; `rounds/R10/RESULTS_REVIEW.md`) |
+| cluster results in the graph without a check | 5 | 0 (`rounds/R9/RESULTS_REVIEW.md`) | 0; but 3 decisive outcomes left unchecked 1.5 days |
+| strongest model on non-structural lanes | about half of its lanes (M39, M46, M48, M49) | not recorded | 0 (Fable, Astra only on X41, M75, M83, M85) |
 Each close adds its column.
