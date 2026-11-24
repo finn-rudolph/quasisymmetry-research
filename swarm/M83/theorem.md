@@ -354,7 +354,9 @@ Scripts `work/`, logs `runs/` (commands in the log headers). Rows mod p from `ch
   -3/4, no zero of the 23 stage-10 rows over (h0, g0) = (t, 6) is non-integral at v with nr2 of maximal
   (2, 3, 1, 1, 1)-rate.** (CLAIM: the rows over Q are reconstructed, (H0), one engine for the verification, lemmas
   unrefereed. It covers every escape place of V9 on the line in this cone, t = 31962 and the non-rational places
-  included, for parameter points ON the line; arcs that leave the line need the same over Q(h0, g0).)
+  included, for parameter points ON the line; arcs that leave the line need the same over Q(h0, g0). The same
+  statement holds at the places above 65519: G is validated there, 65519 divides no denominator, and the families
+  J_3, J_4 mod 65519 have the same leading monomials and roots, `runs/jk_family_checks.txt`.)
   (b) Lemma G at single rational points (`work/exact_point.py`, `runs/exact_point_nr2_k3.txt`): at t0 = 7, 777,
   12345, 31962, 5/2, -1/3 and at the special values 2/3 and 1 the reduced Groebner basis over Q of J_3(t0) has no
   denominator divisible by 65521 (G1) and the leading monomials of J_3(t0) mod 65521 (G2): the jumps at 2/3 and 1

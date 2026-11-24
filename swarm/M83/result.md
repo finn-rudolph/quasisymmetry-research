@@ -19,7 +19,8 @@ proof?**
   statement about top pieces (k + 1 of them); the boundary analysis does not use the UNIT.
 - **Uniformly**: off a special locus, yes, per direction. Done for one direction on one line: for w = (2, 3, 1, 1, 1),
   chart nr2, **every parameter point (t, 6) with t algebraic, integral at a place v above 65521 and not congruent to
-  0, 1, 2/3, -3/4 is closed** (CLAIM; Sec. 3, item 6). The place h0 = 31962 of the gate is among them.
+  0, 1, 2/3, -3/4 is closed** (CLAIM; Sec. 3, item 6; the same at 65519). The place h0 = 31962 of the gate is among
+  them.
 - **What blocks a proof** (in this order): (1) the list of escape directions (a fan of charts covering all
   valuation vectors) is not computed; (2) the special loci of each direction (here the lines g0 = 6h0 and g0 = 9h0,
   seen on three lines), where arcs leaving the special curve need a local analysis in mixed characteristic of the M46-M49 kind;
