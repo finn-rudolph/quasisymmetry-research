@@ -67,7 +67,8 @@ and size them generously: up to 32 cores, 380 GB (nodes up to 1.5 TB) and 48 h p
 - **Never spend thinking time fitting a computation into the workstation's memory or time limits**: no searching for
   variable orders, splitting runs or shrinking inputs to save memory, no runs of hours here. When a run needs more than
   the limits of Protocol item 4 (or is likely to), write the request. If you do not know which variant will finish,
-  request them all.
+  request them all. (M83, 24 Nov: Gröbner families it had tried for hours to fit into 4 GB with order searches took
+  20 s to 11 min each on the cluster.)
 
 1. Write the request into `swarm/<ID>/cluster/README.md`, one section per request, named `<request>`: exact commands
    (from the repository root), resources (cores, memory, time), expected answer and what each possible answer means,
