@@ -1,4 +1,4 @@
-Last updated 2026-11-24 17:26 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-24 17:31 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -47,11 +47,11 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
 - Cluster jobs of round 10 still running: `rounds/R11/JOBS.md` NOTE rows (M61, M77/Q2PLANE -> bb4140b9, M85's for M86,
   X41's). Worktrees mhd_m83, mhd_m83b, mhd_m83c, mhd_m85a-e: remove (`git -C mhd worktree remove ../<name>`) with the
   out/M83, out/M85 scratch directories when their jobs are done.
-- Open for the user: a second referee for `rounds/R10/container_theorem.md` (30948700 has grade none); the
-  identification (nr2, ni2) = (q/2, -r/2) between M40's engine and CORE10 (README sentence or a fact of its own;
-  R11 I71 (a) would prove it); e6dbe69f's footing; launching M86, M87, M88; the X41 ratio run (OOM at 32G) only if
-  the stage-11 work is taken up again.
-- Next free IDs: M89, X42, S2.
+- RUNNING since 17:31 (the user's go): one referee (Opus xhigh, cores 8-11) for the container theorem's second
+  reading (30948700's grade), the identification (nr2, ni2) = (q/2, -r/2) as a fact of its own capping b439afee,
+  13aaadad, 9ce2c912 (option B), and e6dbe69f's footing. Planned: M89 proves the identification (R11 I71 (a)).
+- The user (24 Nov): WAIT with M86, M87, M88. The X41 ratio run (OOM at 32G) only if stage-11 work is taken up again.
+- Next free IDs: M90, X42, S2.
 
 ## Large files outside git
 
