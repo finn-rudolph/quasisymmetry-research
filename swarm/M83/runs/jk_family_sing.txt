@@ -1,0 +1,3 @@
+== jk_family_sing.py: second engine (Singular, block order) for check 4: J_3 and J_4 over the line g0 = 6, chart nr2, p = 65521 (msolve: 15 minimal leading monomials, sha 37265e4922f13878, roots 0, 1, 21841 = 2/3, 49140 = -3/4); Mon 23 Nov 20:24:18 EST 2026
+p = 65521, chart nr2, k = 3: Singular: NO ANSWER within 70 s (unfinished)
+p = 65521, chart nr2, k = 4: Singular: NO ANSWER within 70 s (unfinished)

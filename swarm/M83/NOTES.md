@@ -1,4 +1,4 @@
-Last updated 2026-11-23 20:23 by M83 (Claude Fable 5.2)
+Last updated 2026-11-23 20:26 by M83 (Claude Fable 5.2)
 
 # M83 notes
 
@@ -140,3 +140,6 @@ level (one line; mod p; internally checked by two engines and two charts), not r
   other variable orders in the chart nr2 were far too heavy, stopped (unfinished). Note: `timeout N swarm/sw run`
   does not stop the run (the scope keeps going), and msolve started by qslib survives the wrapper's timeout: kill
   msolve by PID and check with ps. No process of this lane is running now.
+- (20:27) `work/jk_family_sing.py` (Singular, block order, as second engine for the families): no answer in 70 s
+  for k = 3, 4 (unfinished; give it 15-30 min). Check 4 rests on msolve at two primes plus pointwise Singular.
+  Everything is committed; nothing of the lane is running.

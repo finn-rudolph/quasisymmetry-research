@@ -1,4 +1,4 @@
-Last updated 2026-11-23 20:23 by M83 (Claude Fable 5.2)
+Last updated 2026-11-23 20:26 by M83 (Claude Fable 5.2)
 
 # M83 result: from the mod-p UNIT of the (ii-a) first target to a proof
 
@@ -69,7 +69,7 @@ Chart of weights (2, 3, 1, 1, 1) (the pole orders (4, 6, 2, 2, 2) are twice thes
 | 1 | stage-10 chart ideal at t = 12345, 777, 31962, 32763 | dim 2, mult 5, tau^3 in I, same leading ideal; msolve = Singular; charts s1v, nr2 | `runs/gate1_N10_s1v.txt`, `gate_ms_N10.txt` |
 | 2 | stage-9 limit point at t = 31962 | one embedded point on C_b; two charts agree | `runs/gate3_N9_*.txt` |
 | 3 | (n1): rows on nr2 = 0, t an unknown, guards inverted | unit ideal (msolve, Singular) on the line g0 = 6 and on the lines A, B of check 11: stratum (n) void on three lines | `runs/n1_line.txt`, `runs/n1_other_lines.txt` |
-| 4 | J_3, J_4 as families over the line (msolve, block order), chart nr2 | same 15 minimal leading monomials; leading coefficients vanish only at t = 0, -3/4, 1, 2/3; same at 65519. So (T1) with k = 3 and the generic leading ideal at every other t0 | `runs/jk_family_N10.txt`, `jk_family_N10_k4.txt`, `jk_family_checks.txt` |
+| 4 | J_3, J_4 as families over the line (msolve, block order), chart nr2 | same 15 minimal leading monomials; leading coefficients vanish only at t = 0, -3/4, 1, 2/3; same at 65519. So (T1) with k = 3 and the generic leading ideal at every other t0. One engine for the families (msolve); Singular agrees pointwise at the values tried, special ones included; Singular's own family run did not finish in 70 s | `runs/jk_family_N10.txt`, `jk_family_N10_k4.txt`, `jk_family_checks.txt`, `jk_family_sing.txt` |
 | 5 | rows over Q (three top pieces) | reconstructed from 8 primes, validated at 4; denominators prime to p. Not exact data (a run of the generator over Q would be). Exact spot check: the four core polynomials over Q without a4v, a5v, a6v (c0, c4, c10, c22) are rational multiples of the reconstructed rows r0, r3, r8, r18 in every term of the three top pieces | `work/recon_rows.py`; `scratch/rows_Q_w23111_K3.json`, sha256 b97e3c46...; `work/h0_spot.py`, `runs/h0_spot.txt` |
 | 6 | **Lemma G' over Q(t)**: G from 28 primes; std(G) keeps the 14 leading monomials; all generators of J_3 reduce to 0 mod G (Singular over Q(t)); leading coefficients = products of t, t - 1, 3t - 2, 4t + 3; integer denominators with primes 2, 3, 5, 7, 17, 29, 37, 61, 67, 12756917 | (T2) at every t0 mod 65521 other than 0, 1, 2/3, -3/4, for arcs on the line; with 4: no zero over (t, 6) escapes at v with nr2 of maximal (2,3,1,1,1)-rate, for all such t | `work/recon_gb.py`, `runs/recon_gb_nr2_k3.txt`; `scratch/G_Q_nr2_K3.json`, sha256 1c15655a...; cross-check: G(t0) and Singular's own std over Q of J_3(t0) generate the same ideal at t0 = 7, 31962, 5/2, -1/3, 123/7 (`runs/check_gb_point.txt`) |
 | 7 | Lemma G over Q at t0 = 7, 777, 12345, 31962, 5/2, -1/3, 2/3, 1 | (G1), (G2) hold at all eight; at 2/3 and 1 with the special leading ideals | `runs/exact_point_nr2_k3.txt` |
@@ -89,7 +89,8 @@ Chart of weights (2, 3, 1, 1, 1) (the pole orders (4, 6, 2, 2, 2) are twice thes
   `runs/survey_chart_nr2.txt` (other weight vectors: only w = (2, 4, 1, 1, 2), k = 1, 2 done: J_2 != J_1, so the
   order is at least 2 somewhere in that chart; stopped to free memory); `runs/n1_subset.txt` (subsets of rows are
   harder than all 23: stopped); `runs/jk_family_other_lines.txt` (line B, k = 4: stopped by the 900 s limit);
-  `runs/jk_family_orders.txt` (other orders of the chart variables: all far heavier than the default, stopped).
+  `runs/jk_family_orders.txt` (other orders of the chart variables: all far heavier than the default, stopped);
+  `runs/jk_family_sing.txt` (Singular as second engine for check 4: no answer in 70 s for k = 3 and k = 4).
 - First attempt of check 6 with 8 primes: coefficients at the reconstruction bound, verification failed as it
   must; discarded (noted in the log header).
 - Not done: (H0) (the generator over Q); the fan of directions; (c1)-(c3); the stage-10 rank along L on the five
