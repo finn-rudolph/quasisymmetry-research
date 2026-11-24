@@ -1,0 +1,32 @@
+Last updated 2026-11-24 11:15 by the referee of M83 (Claude Opus 5.5)
+
+Referee checks of M83 (REVIEW.md cites this file). All runs on cores 12-15 through `swarm/sw run M83`, from the
+repository root, into a scratch directory outside the repository ($SCRATCH in the logs). Scripts in this directory
+are the referee's own, except where a lane script (swarm/M83/work/...) is named. Times are wall clock.
+
+1. Inputs regenerated (2 min 39 s for 31 primes, 5.5 s each; exact line rows 4.1 s):
+     M72_SCR=$SCRATCH swarm/sw run M83 swarm/M72/prior/chart72.py --chart N --ratio 1 --stage 10 --p P --line 0,1,6,0 --json $SCRATCH/g6_N10_P.json
+     M72_SCR=$SCRATCH swarm/sw run M83 swarm/M83/work/chart72Q.py --chart N --ratio 1 --stage 10 --p 0 --line 0,1,6,0 --json $SCRATCH/g6_N10_Q.json
+     (gen_all.sh does the 31 primes). sha256 prefixes equal to the lane's: g6_N10_Q.json 248c1ead32914174,
+     g6_N10_65521.json 1ac4ce6cdf43872d.
+2. (H0) on the line: h0cmp.py (own code) -> logs/h0cmp.txt (seconds). vanish.py: the one exact coefficient divisible
+   by 65521 (row r15, t^8 s1v nr2^3 nr3, -8583251/304 = -131*65521/304); the jet support of r15 is unchanged mod p.
+   (H0) on the plane: chart72Q.py and chart72.py without --line (5.5 s each), h0plane.py -> logs/h0plane.txt.
+3. (T1) of a3vwt: swarm/M83/work/t1cert.py at 65521 and 65519 (27 s each) -> logs/cert_a3vwt.txt; second engine
+   indep_cert.py (own chart transform from the exact rows, Singular std over F_p with t a ring variable, 40 s)
+   -> logs/indep_cert_a3vwt.txt.
+4. (T1) of crt: indep_cert.py with h = Z and the lane's D(t) of degree 8 (1.9 s) -> logs/indep_cert_rtT.txt.
+5. (T1) of Bs: swarm/M83/work/t1cert.py locally with SW_MEM_GB=6 (283 s, 4.1 GB, 269 basis elements, D = 1)
+   -> logs/cert_Bs_local.txt (reproduces cluster job 30349430).
+6. (T1) pointwise, second engine: indep_t1pt.py for nr2wt (k = 4), Bs (k = 1), nr3wt (k = 5) at
+   t0 = 3, 2/3, 9/4, 6, 27/5, 1, 31962, 40824 mod 65521 (0.1-0.3 s each) -> logs/t1pt.txt.
+7. Empty corners: indep_corner.py at 65521 and 65519 (0.1 s each) -> logs/indep_corners.txt.
+8. (T2) of crt: swarm/M83/work/trecon.py rtT, k = 1, 28 CRT primes, validation 65521, 65519, 1000003 (about 5 min)
+   -> logs/trecon_rtT_k1.txt (identical to swarm/M83/runs/trecon_rtT_k1.txt); indep_gcheck.py: G(t0) against
+   J_1(t0) from the exact rows, over Q at t0 = 7, -5/3, 31962 and mod 65521 at t0 = 40824 and at t0 = a with
+   a^2 = 17 (residue degree 2) (under 1 s each) -> logs/gcheck_rtT.txt.
+9. (n1) on the line: swarm/M83/work/n1_line.py at 65521 and 65519 (1 s) -> logs/n1_line.txt.
+10. Cover: cover_ref.py (the case analysis of theorem.md Sec. 9.2 against the chart formulas of work/units.sh; box 5
+    plus 200000 random rational vectors) and its positive control with two corrupted charts; the lane's cover.py
+    -> logs/cover.txt (about 2 min).
+11. Joint gradings of the top pieces on the exact plane rows: jgrade.py -> logs/jgrade.txt (seconds).

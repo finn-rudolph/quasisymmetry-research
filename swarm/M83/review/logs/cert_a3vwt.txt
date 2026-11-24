@@ -1,0 +1,10 @@
+== a3vwt cert p=65521 10:53:45
+p = 65521, line g6, chart a3vwt, theta = tau, k = 1, order y2,ys,yn2,yn3,zg,tau,t: degrevlex basis of J_2 with t a variable: 157 elements, 26.6 s, max rss 226196 kB
+p = 65521, line g6, chart a3vwt, theta = tau, k = 1, order y2,ys,yn2,yn3,zg,tau,t: D(t) of degree 0 with D(t) theta^1 in J_2; certificate reduce(D theta^k, G) == 0: 1; 0 s Singular
+   factors of D mod p: (constant: no exceptional value)
+   D = 1*t^0  [sha256 091aac733cb8f7ab]
+== a3vwt cert p=65519 10:54:12
+p = 65519, line g6, chart a3vwt, theta = tau, k = 1, order y2,ys,yn2,yn3,zg,tau,t: degrevlex basis of J_2 with t a variable: 157 elements, 26.8 s, max rss 226156 kB
+p = 65519, line g6, chart a3vwt, theta = tau, k = 1, order y2,ys,yn2,yn3,zg,tau,t: D(t) of degree 0 with D(t) theta^1 in J_2; certificate reduce(D theta^k, G) == 0: 1; 0 s Singular
+   factors of D mod p: (constant: no exceptional value)
+   D = 1*t^0  [sha256 091aac733cb8f7ab]

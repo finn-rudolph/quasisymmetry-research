@@ -1,0 +1,6 @@
+p = 65521, line g6, chart Bs, theta = n, k = 1, order a2,a3,sig,m,zg,n,t: degrevlex basis of J_2 with t a variable: 269 elements, 282.7 s, max rss 4100644 kB
+p = 65521, line g6, chart Bs, theta = n, k = 1, order a2,a3,sig,m,zg,n,t: D(t) of degree 0 with D(t) theta^1 in J_2; certificate reduce(D theta^k, G) == 0: 1; 1 s Singular
+   factors of D mod p: (constant: no exceptional value)
+   D = 1*t^0  [sha256 091aac733cb8f7ab]
+
+[exited with code 0]

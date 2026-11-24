@@ -1,4 +1,4 @@
-Last updated 2026-11-24 08:32 by the cluster-result checker of M81/ARCS (Claude Opus 5.5)
+Last updated 2026-11-24 11:19 by the referee of M83 (Claude Opus 5.5)
 
 # Knowledge reviews
 
@@ -507,3 +507,13 @@ By the cluster-result checker of M81/ARCS (`swarm/M81/REVIEW.md`, cluster-result
 | K66 | M | numbers and scope rewritten (1464 points, 23 arc points, the cluster arcs; "not tested" list; index line) | cluster M81/ARCS: 227 more certified real E_T points over h = 1, all excluded by stage 10; arcs through all 1127 |
 | K46 | T | one clause added to the tracker bullet (re-tracked arcs leave the recorded path; certify and compare); scope, evidence | 4 of 195 re-tracked cluster half-arcs diverged (code version, machine) |
 | attempts.md | A | (AX)(i): M81 line, the cluster outcome | M81/ARCS checked |
+
+## Review of M83 (24 Nov)
+
+By the referee of M83 (`swarm/M83/REVIEW.md`, Knowledge changes). One row per entry touched.
+
+| Entry | File | Action | Reason |
+|---|---|---|---|
+| K84 | T | new (index line) | M83 (verdicts 1-16, Errors 1): the one-prime integral-model route: thick-boundary Corollary T, (T1) by D(t)-certificates, (T2) by Lemma G' over Q(t), adapted charts to order 1; the reconstruction wall for e-graded units; residue classes, not values; joint grading of the wt-top forms on the plane |
+| INDEX | - | next free entry K85 | K84 added |
+| attempts.md | A | (ii-a) first target: M83 line | M83 refereed; RECON400, RECON72 utT, Z2U pending |

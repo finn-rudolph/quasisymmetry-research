@@ -1,0 +1,1 @@
+indep_cert p=65521 chart V=tau,y2,ys,yn2,yn3 theta=tau k=1 h=[] order y2,ys,yn2,yn3,zg,tau,t: SIZE 157 THETAK_IN_J 1 D_THETAK_IN_J 1 UNIT 0 (39.6 s)

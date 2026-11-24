@@ -1,0 +1,4 @@
+line, t symbolic, guards inverted: msolve unit  ; basis size 1 ; 0.7 s
+Singular: dim -1, size 1, unit 1
+line, t symbolic, guards inverted: msolve unit  ; basis size 1 ; 0.8 s
+Singular: dim -1, size 1, unit 1

@@ -1,0 +1,8 @@
+indep_corner p=65521 chart V=T,U,Y,W,V2 extra []: SIZE 1 | UNIT 1 (0.1 s)
+indep_corner p=65521 chart V=T,U,Y,W,R extra ['W']: SIZE 1 | UNIT 1 (0.1 s)
+indep_corner p=65521 chart V=T,U,Y,W,R extra []: SIZE 3 | UNIT 0 | R, | W^2-32759*t, | zg*t^2+16381*zg*t+8190 (0.0 s)
+indep_corner p=65521 chart V=T,U,Y,V2,R extra []: SIZE 4 | UNIT 0 | R, | zg*t-12285*V2+16381*zg, | V2*t+21841, | V2^2+4*V2*zg-29124*zg (0.0 s)
+indep_corner p=65519 chart V=T,U,Y,W,V2 extra []: SIZE 1 | UNIT 1 (0.0 s)
+indep_corner p=65519 chart V=T,U,Y,W,R extra ['W']: SIZE 1 | UNIT 1 (0.0 s)
+indep_corner p=65519 chart V=T,U,Y,W,R extra []: SIZE 3 | UNIT 0 | R, | W^2-32758*t, | zg*t^2-16379*zg*t-8190 (0.1 s)
+indep_corner p=65519 chart V=T,U,Y,V2,R extra []: SIZE 4 | UNIT 0 | R, | zg*t+12285*V2-16379*zg, | V2*t-21839, | V2^2+4*V2*zg+29116*zg (0.0 s)

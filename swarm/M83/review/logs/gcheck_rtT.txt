@@ -1,0 +1,5 @@
+over Q at t0 = 7: JinG 1 GinJ 1 LEADEQ 1 DIM 3 MULT 14 (0.3 s)
+over Q at t0 = -5/3: JinG 1 GinJ 1 LEADEQ 1 DIM 3 MULT 14 (0.3 s)
+over Q at t0 = 31962: JinG 1 GinJ 1 LEADEQ 1 DIM 3 MULT 14 (0.7 s)
+mod 65521 at random t0 = 40824: JinG 1 GinJ 1 LEADEQ 1 DIM 3 MULT 14 (0.1 s)
+mod 65521 at t0 = a, a^2 = 17 (residue degree 2): JinG 1 GinJ 1 LEADEQ 1 DIM 3 MULT 14 (0.1 s)

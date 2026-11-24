@@ -1,0 +1,4 @@
+P = 65521: generator terms 36698, differences from the reduced exact rows 0; x-supports differing 0
+P = 65519: generator terms 36699, differences from the reduced exact rows 0; x-supports differing 0
+P = 1000003: generator terms 36699, differences from the reduced exact rows 0; x-supports differing 0
+P = 2147483629: generator terms 36699, differences from the reduced exact rows 0; x-supports differing 0

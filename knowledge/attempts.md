@@ -1,4 +1,4 @@
-Last updated 2026-11-24 08:32 by the cluster-result checker of M81/ARCS (Claude Opus 5.5)
+Last updated 2026-11-24 11:19 by the referee of M83 (Claude Opus 5.5)
 
 # Knowledge base: ledger of attempts per open statement
 
@@ -339,6 +339,18 @@ Pieces: the plane h0 g0 (8h0 + g0) != 0, the lines h0 = 0 and 8h0 + g0 = 0 (each
   the review (21:25, 1.6-1.7 h in; RSS 18-28 GB); a master `[1]` at 65519 needs the 0.11.0 cross-check before it
   changes a fact (K81). Scope: stage 10, CLAIM when they end. `swarm/M84/result.md`, `swarm/M84/cluster/JOBS.md`,
   `swarm/M84/REVIEW.md`.
+- M83 (round 10, refereed 24 Nov): from the mod-p UNIT to a proof at one prime (65521), the integral-model route.
+  - Lemmas (ACCEPTED): [[cec55bc5|From a mod-p UNIT to characteristic 0: thick-boundary Nakayama step (M83)]];
+    Lemma S (UNIT(B), UNIT(AN) => UNIT(N)); (H0) exact on g0 = 6, and exact on the plane by the referee.
+  - The skeleton has the strata (u), (n), (a), (c1)-(c3). On g0 = 6, (n) is empty mod 65521. Stratum (a) is covered
+    by ten units and two empty corners (the cover ACCEPTED).
+  - Six units closed (a3vwt, crt ACCEPTED; nr2wt, nr3wt, a2vwt, cvt accepted in outline). Pending: Bs, Bn (T2)
+    (reconstructions above 1116 bits, RECON400), cut (T2) (RECON72), Z2 (Z2U).
+  - Stopped: lane ended with jobs pending.
+  - Scope: what is excluded are residue classes at v | 65521, not finitely many t. Open: the classes of the genuine
+    special values (t = 3 in all nine units), (c1) on the line, everything on the plane. K84.
+  - Next: clean the exceptional classes, then one genuine class (t ≡ 3) by local mixed-characteristic analysis
+    before any plane run. `swarm/M83/result.md`, `theorem.md` Sec. 6-9, `REVIEW.md` (verdicts, Errors 1, Open ends).
 - Over Q: nothing yet. Plan (R8 RESULTS Sec. 6): K67 on M52's charts B and AN (measure D first); K65 on h0 = 0 and
   8h0 + g0 = 0. 65519 is the second prime of every decided piece (h0 = 0 also at 32003, 8h0 + g0 = 0 also at 32009).
   Follow-up: R9 `LANES.md` A1, B2.

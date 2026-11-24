@@ -1,4 +1,4 @@
-Last updated 2026-11-24 08:32 by the cluster-result checker of M81/ARCS (Claude Opus 5.5)
+Last updated 2026-11-24 11:19 by the referee of M83 (Claude Opus 5.5)
 
 # Knowledge base: index (read by every agent at start)
 
@@ -23,7 +23,7 @@ Entry format in the topic files (omit "Reopen if" when it does not apply):
     - Reopen if: <what would make the approach worth trying again>
 
 Rules: rewrite, do not append (no "Update" bullets; history is in git); change the index line with the entry; a new
-entry only when none fits (next free K84); superseded entries are deleted, with a row in `review_log.md` (reason, what
+entry only when none fits (next free K85); superseded entries are deleted, with a row in `review_log.md` (reason, what
 superseded them, the commit that still holds the text); every index line states its scope. Tags: [AX] (AX)-family incl.
 (AX0), (AX_p); [Q5] general case; [sym]; [W] closed lines; [constr]; [real]; [pressure]; [GB] Gröbner/F4; [msolve];
 [cert] over Q; [num]; [census]; [engine] second engines; [cluster]; [tool]; [brief]; [review]; [git].
@@ -212,6 +212,10 @@ superseded them, the commit that still holds the text); every index line states 
 - K49 [num] Periodic linear problems: monodromy of the index-reduced ODE; find the codimension of kernels (M45).
 - K53 [AX][cert] Escape to a boundary point uniformly in p by one embedded length L(p) >= L(p0); no weights; cleared
   infinity over p0 for (AX)(i), relative to qexp and CORE10.
+- K84 [AX][cert][GB] From a mod-p UNIT to characteristic 0 at one prime (M83): non-integral zeros reduce to chart
+  boundaries; thick-boundary Nakayama, (T1) mod p by a D(t)-certificate, (T2) by Lemma G' over Q(t); adapted charts
+  give order 1. Line g0 = 6: 6 of 10 units closed; e-graded units above 1116 bits; excluded are residue classes, not
+  values (genuine special values need local mixed-characteristic work).
 - K54 [census] F_p census of every point at 15-25 primes with a positive control locates exceptional parameters
   (a known non-empty finite set showed points at 7 of 21 primes); evidence only, blind to rarely-fixed Galois orbits;
   at p = 43, 47 a third of CORE10's stage-9 fibres degenerate (escape cone, branch locus; monodromy S_536; M68).

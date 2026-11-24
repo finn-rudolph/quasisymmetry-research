@@ -1,4 +1,4 @@
-Last updated 2026-11-24 08:32 by the cluster-result checker of M81/ARCS (Claude Opus 5.5)
+Last updated 2026-11-24 11:19 by the referee of M83 (Claude Opus 5.5)
 
 # Round 10: ideas and unexplained regularities
 
@@ -590,6 +590,64 @@ Map of the carried entries:
   at the review; then one stopped run under `msolve_ckpt.sbatch` with `MSOLVE_VER=master` and a fresh `<tag>`.
 - State: partly tried (M84's plane jobs running at the review).
 
+### I60. (T2) on the plane from the line by the joint grading of the wt-top forms (source: `swarm/M83/REVIEW.md` verdict 16, Open ends 3)
+
+- Idea: on the exact plane rows of chart N the top pieces for M72's weights wt = (2, 4, 1, 1, 2) are homogeneous for
+  degrees (h0, g0, a2v, a3v, s1v, nr2, nr3) = (1, 1, 1, 1, 0, 1, 0) (exact, `swarm/M83/review/logs/jgrade.txt`).
+  Every order-1 unit whose J_1 consists of wt-top forms has its T- or tau-exponent equal to the wt-piece index:
+  a3vwt, a2vwt at order 1, the corners cut, cvt, crt, Z2, the e''-charts X2, X3, XN, and nr2wt and nr3wt off Pb and
+  the axis. For all of them, J_1 over (h0, g0) with g0 a unit at v is the scaled image of J_1 over (6 h0/g0, 6). So
+  their characteristic-0 half (T2) on the plane follows from M83's Lemma G' on the line g0 = 6. (T1) at order 1 uses
+  the second piece and does not scale (mod p only). The e-graded Bs, Bn and the order-4 point Pb do not reduce.
+- First test: write the scaling as a chart automorphism for one unit (crt) and check J_1(h0, g0) against the scaled
+  J_1(6 h0/g0, 6) at two random plane points mod p (minutes).
+- State: open.
+
+### I61. Flatness by constant length for finite boundary schemes (source: `swarm/M83/result.md` Sec. 8; `swarm/M83/REVIEW.md` Ideas)
+
+- Idea (the lane's, made precise by the referee): suppose J_k(t0) is 0-dimensional (Bs: 20 points) and its closure
+  has no points at infinity mod p (a corner check). Then the family is finite over Z_(p)[t] near (p, t0), and (T2)
+  holds iff the generic characteristic-0 degree is at least the length mod p at t0. That is a lower bound of K56's
+  kind (a rational dual basis, or an eliminant over Q(t)), and needs no Groebner basis over Q(t). It is aimed at the
+  units whose Lemma G' reconstruction exceeded 1116 bits (Bs, Bn).
+- First test: Bs on g0 = 6. Its boundary scheme's length mod 65521 at a generic t0; points at infinity of that
+  scheme mod p (the corners of u~, v~, r~, q~ restricted to n = 0); the degree over F_q(t) at a second large prime as
+  a guess of the target (an hour).
+- State: open.
+
+### I62. The raw-finite strata by L-rigidity, without characteristic-0 input (source: `swarm/M83/theorem.md` Sec. 6 (strata (b), (b')); `swarm/M83/REVIEW.md` Open ends 3)
+
+- Idea: the zeros closed by M83's units Bs and Bn tend to nr2 = 0 with S = s1v nr2 (resp. nr3 nr2) finite. In raw
+  coordinates they reduce to {nr2 = 0}. If V(rows mod p) ∩ {nr2 = 0} lies in L (T3) and the normal Jacobian along L
+  has rank 3 mod p there, Corollary R excludes them with no flatness hypothesis at all. This would replace the two
+  units whose (T2) does not reconstruct. The pivots of chart N (powers of nr2) are not units near nr2 = 0, so the
+  raw core with a4, a5 kept is the system to use (M83 found its line ideal heavy: `swarm/M83/runs/raw8.txt`).
+- First test: rank of the normal Jacobian along L on the raw core over the line g0 = 6 mod 65521 (b1f6d4ba's method),
+  and T3 there.
+- State: open.
+
+### I63. Clean the exceptional residue classes at one prime (source: `swarm/M83/REVIEW.md` Errors 1, 4, Open ends 2)
+
+- Idea: Lemmas G' and C exclude residue classes t mod v, each holding infinitely many t, and further primes never
+  empty them. Clean them at 65521:
+  - (T1) pointwise at each root of D(t) or of a family leading coefficient, over F_(p^d) for factors of degree d;
+  - (T2) with a second variable order where only one basis's leading coefficient vanishes;
+  - drop the redundant part (b) of the lists.
+  Then classify what is left as genuine characteristic-0 jumps (t = 3: the corner zero sets carry curves) or not.
+  The genuine classes are the real price: a local mixed-characteristic analysis at the prime, e.g. a weighted
+  blow-up of the base at (p, t - 3).
+- First test: the 59 linear residues of `swarm/M83/runs/lists_65521.txt`, pointwise (T1) for all units (minutes).
+- State: open.
+
+### I64. Lemma X: p-torsion-freeness extends across a divisor (source: `swarm/M83/NOTES.md`, 10:01; `swarm/M83/result.md` Sec. 8)
+
+- Idea: M finite over a local ring with p in its maximal ideal. If M[1/U] is p-torsion-free and U is a
+  nonzerodivisor on M/pM, then M is p-torsion-free. This would reduce (T2) at a corner {T = U = 0} to the open chart
+  plus a mod-p statement.
+- First test: none run; the lane judged the family form of "U is a nonzerodivisor mod p" as costly as the direct
+  check.
+- State: open (not used).
+
 ### U2. Stage 9 fails on exceptional sets (points, curves), stage 10 repairs it, again and again (source: `rounds/R9/IDEAS.md` U2; `knowledge/` K7; `swarm/M52/result.md` O3; R10 I8)
 
 - Observation: M40's stage-9 criterion (R_A) for (i) fails at (1, 3, 39) mod 53 and over R on the curve E_T(R) (M65);
@@ -948,6 +1006,22 @@ Map of the carried entries:
   2^16; if so, every trace or support-based shortcut for second primes on our systems needs 31-bit primes, and the
   F4 paths at our usual primes differ in supports while agreeing in pair counts. Not checked: which coefficient
   vanishes, or whether Groebner.jl's own check is stricter than needed.
+- State: unexplained.
+
+### U31. Small rational exceptional values shared by M83's units (source: `swarm/M83/result.md` Sec. 3, 7, 8; `swarm/M83/REVIEW.md` Ideas)
+
+- Observation (CLAIM mod 65521, line g0 = 6):
+  - t = 3 is exceptional in all nine units computed; 6 and 27/5 in Bs, Bn and the three corners; 9/4, 2/3, -98/129
+    in several units;
+  - D(t) of Lemma C is the same polynomial of degree 9 for the corners of u~ and v~, and divides it for r~ (degree
+    8, without the root 3);
+  - at t = 3 the corner zero sets of u~, v~, q~ carry curves;
+  - the point Pb (a2v/nr2^2, s1v/nr2) = (-16/3, -16/3) is independent of t;
+  - the triple-corner point of Z2 lies on a3v = -2/(3t) a2v^2, a rational curve like C_a = (-76, 68)/(9t - 6).
+- Why it matters: on the plane these values are lines through the origin (g0 = 2h0, h0, (10/9) h0, ...; I60). Two of
+  them are drop lines of the stage-9 cover in characteristic 0 (`swarm/M83/PRIOR_ART.md`); g0 = 2h0 is also a failure
+  line of M78's domination (K78). If they are genuine jumps, each is a local mixed-characteristic problem (I63); an
+  explanation could predict them on the plane.
 - State: unexplained.
 
 ## Governance ideas

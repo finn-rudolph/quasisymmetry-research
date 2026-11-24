@@ -1,0 +1,1 @@
+indep_cert p=65521 chart V=T,Z,Up,Vp,Q theta=T k=1 h=['Z'] order Q,Up,Vp,Z,zg,T,t: SIZE 110 THETAK_IN_J 0 D_THETAK_IN_J 1 UNIT 0 (1.9 s)
