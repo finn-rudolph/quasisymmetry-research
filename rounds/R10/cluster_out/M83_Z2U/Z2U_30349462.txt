@@ -1,0 +1,29 @@
+cluster_out.py copy of job 30349462 (request M83/Z2U), 11-24 12:35 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30349462|M83-Z2U-fams_24_31|mit_preemptable|OUT_OF_MEMORY|0:125|01:59:03|1-00:00:00|2026-11-24T10:31:25|2026-11-24T12:30:28|0|node3611|16|64G||~/orcd/scratch/orch/mhd_m83|~/orcd/scratch/orch/mhd_m83/../out/M83/Z2U/fams_24_31.out
+30349462.batch|batch||OUT_OF_MEMORY|0:125|01:59:03||2026-11-24T10:31:25|2026-11-24T12:30:28||node3611|16||67107632K||
+30349462.extern|extern||COMPLETED|0:0|01:59:03||2026-11-24T10:31:25|2026-11-24T12:30:28||node3611|16||||
+
+== Slurm log fams_24_31.out (1563 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd_m83/../out/M83/Z2U/fams_24_31.out
+host node3611 job 30349462 restart 0 start 2026-11-24T10:31:27-05:00 checkout 765ee61c: M83_SCRATCH=../out/M83/Z2U/scr_fams swarm/M83/cluster/job.sh fams Z2 1 16 20000 24 31
+== job.sh fams Z2 1 16 20000 24 31; 2026-11-24 10:31; msolve ~
+   variable order: V,R,Y,U,zg,T,t
+p = 2147483069, line g6, toric chart Z2, k = 1: msolve NO ANSWER (killed by signal 9 (SIGKILL)) after 1038 s: unfinished
+   variable order: V,R,Y,U,zg,T,t
+p = 2147483059, line g6, toric chart Z2, k = 1: msolve NO ANSWER (killed by signal 9 (SIGKILL)) after 1038 s: unfinished
+   variable order: V,R,Y,U,zg,T,t
+p = 2147483053, line g6, toric chart Z2, k = 1: msolve NO ANSWER (killed by signal 9 (SIGKILL)) after 1018 s: unfinished
+   variable order: V,R,Y,U,zg,T,t
+p = 2147483033, line g6, toric chart Z2, k = 1: msolve NO ANSWER (killed by signal 9 (SIGKILL)) after 1003 s: unfinished
+   variable order: V,R,Y,U,zg,T,t
+p = 2147483029, line g6, toric chart Z2, k = 1: msolve NO ANSWER (killed by signal 9 (SIGKILL)) after 1005 s: unfinished
+   variable order: V,R,Y,U,zg,T,t
+p = 2147482951, line g6, toric chart Z2, k = 1: msolve NO ANSWER (killed by signal 9 (SIGKILL)) after 1018 s: unfinished
+   variable order: V,R,Y,U,zg,T,t
+p = 2147482949, line g6, toric chart Z2, k = 1: msolve NO ANSWER (killed by signal 9 (SIGKILL)) after 987 s: unfinished
+== end rc=0 2026-11-24 12:30
+rc=0 end 2026-11-24T12:30:28-05:00
+[2026-11-24T12:30:28.676] error: Detected 7 oom_kill events in StepId=30349462.batch. Some of the step tasks have been OOM Killed.
+
