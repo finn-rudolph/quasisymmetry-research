@@ -1,4 +1,4 @@
-Last updated 2026-11-24 16:58 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-24 17:14 by the orchestrator (Claude Opus 5.5)
 
 # Rules for the orchestrator
 
@@ -109,7 +109,7 @@ A round is a set of lanes the user starts together; the user decides when it end
      closed in the same way: ideas and regularities move to the next round's `IDEAS.md` with their numbers as "Keeping
      the files clean" says; the others stay with their verdict.
   4. Process check: compare the round with the previous one on the baselines in the top-level
-     `IDEAS.md` Sec. 2 (memory walls, lane-slot use, briefs that repeated earlier work, grade drifts found by the
+     `IDEAS.md` Sec. 4 (memory walls, lane-slot use, briefs that repeated earlier work, grade drifts found by the
      record's review, cluster results that changed the graph without a referee, strongest-model hours on
      non-structural lanes); report to the user.
 - Opening round `R<n+1>`: create `rounds/R<n+1>/` from `rounds/template/`: `LANES.md` (the round's plan and lanes,
@@ -147,13 +147,15 @@ A round is a set of lanes the user starts together; the user decides when it end
   - `knowledge/review_log.md`: one table per review; a removed entry keeps a row there (reason, recovering commit).
   Lessons and attempts only, never results (those are in the knowledge graph). When an entry changes, rewrite it; do
   not append updates. Reviewed at every round's close ("A round's life").
-- The round's `IDEAS.md`: when an idea has been tried, its entry says so in its own section, with a brief verdict
-  (worked / did not work / partly, in a sentence) and a pointer to the lane's and the referee's files that hold the
-  details of the attempt; the entry does not restate those details. At a round's close, unexplored ideas and
-  unexplained regularities are carried over to the next round's `IDEAS.md`; an explored idea is carried over only if
-  it is still promising and what a future lane needs from it is not already recorded elsewhere (the knowledge graph,
-  the knowledge base, `attempts.md`, the lanes' files). Deciding this takes careful judgement: what is not carried
-  over stays in the closed round's file with its verdict.
+- The round's `IDEAS.md` holds ideas and unexplained regularities, never results or assessments (those live in the
+  graph, the knowledge base, `attempts.md` and the lanes' files; a prior-art check may contribute ideas, not its
+  findings). Entries are short; once an idea has been tried, its entry shrinks to a verdict (worked / did not work /
+  partly, in a sentence) and a pointer to the lane's and the referee's files. At a round's close, ideas and
+  regularities that bear on the project's goals are carried over to the next round's `IDEAS.md`, with their numbers;
+  each carried idea gets a concrete first test (if it has none, the closing agent writes a cheap one). An explored
+  idea is carried over only if it is still promising and what a future lane needs from it is not already recorded
+  elsewhere. What is not carried over stays in the closed round's file with its verdict or reason; an entry set aside
+  as not bearing on the goals gets a clear reason, since that is often hard to tell.
 - `WORKING_MEM.md`: short, rewritten (not appended) at every change of state. `INDEX.md`: when a file or
   directory is added or removed.
 - The orchestrator's memory files outside the repository hold only pointers (to `INDEX.md`, `WORKING_MEM.md` and the
