@@ -1,0 +1,21 @@
+cluster_out.py copy of job 30349424 (request M83/T1HIGH), 11-24 15:35 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30349424|M83-T1HIGH-nr2wt_t1fam|mit_preemptable|COMPLETED|0:0|05:13:23|1-00:00:00|2026-11-24T10:19:49|2026-11-24T15:33:12|0|node4213|16|128G||~/orcd/scratch/orch/mhd_m83|~/orcd/scratch/orch/mhd_m83/../out/M83/T1HIGH/nr2wt_t1fam.out
+30349424.batch|batch||COMPLETED|0:0|05:13:23||2026-11-24T10:19:49|2026-11-24T15:33:12||node4213|16||69593940K||
+30349424.extern|extern||COMPLETED|0:0|05:13:23||2026-11-24T10:19:49|2026-11-24T15:33:12||node4213|16||||
+
+== Slurm log nr2wt_t1fam.out (1346 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd_m83/../out/M83/T1HIGH/nr2wt_t1fam.out
+host node4213 job 30349424 restart 0 start 2026-11-24T10:19:52-05:00 checkout 765ee61c: M83_SCRATCH=../out/M83/T1HIGH/scr_nr2wt_t1fam swarm/M83/cluster/job.sh t1fam 65521 nr2wt 4 16 80000
+== job.sh t1fam 65521 nr2wt 4 16 80000; 2026-11-24 10:19; msolve ~
+   variable order: y2,y3,ys,yn3,zg,tau,t
+p = 65521, line g6, toric chart nr2wt, theta = tau, k = 4: 75 basis elements, 33.8 s; minimal leading monomials 34, sha256 d9c59e22f40fb680; roots of the leading coefficients: ['-114/115', '-3/4', '-61/33', '0', '2/3', '3']; non-linear factors of degrees [2]
+   non-linear factor of a leading coefficient (coefficients mod p, constant term first): [35247, 5774, 1]
+   variable order: y2,y3,ys,yn3,zg,tau,t
+p = 65521, line g6, toric chart nr2wt, theta = tau, k = 5: 75 basis elements, 18758.9 s; minimal leading monomials 34, sha256 d9c59e22f40fb680; roots of the leading coefficients: ['-114/115', '-3/4', '-61/33', '0', '2/3', '3']; non-linear factors of degrees [2]
+   non-linear factor of a leading coefficient (coefficients mod p, constant term first): [35247, 5774, 1]
+T1FAM nr2wt k=4 p=65521: SAME minimal leading monomials for J_4 and J_5 (sha256 d9c59e22f40fb680): (T1) holds off the roots of the leading coefficients of both families
+== end rc=0 2026-11-24 15:33
+rc=0 end 2026-11-24T15:33:12-05:00
+
