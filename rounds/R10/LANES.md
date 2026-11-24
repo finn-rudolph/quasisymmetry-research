@@ -1,6 +1,10 @@
-Last updated 2026-11-24 16:37 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-24 17:24 by the orchestrator (Claude Opus 5.5)
 
 # Round 10: lanes
+
+**Closed 24 Nov 17:24 (the user).** Record: `RESULTS.md` (refereed, `RESULTS_REVIEW.md`); snapshot `STATUS.md`; ideas
+carried over in `rounds/R11/IDEAS.md`; lanes planned next and the open items: `rounds/R11/LANES.md`. This file is
+frozen.
 
 Status: opened 22 Nov after round 9's close. Agreed with the user (22 Nov 10:25): understanding first, aimed at (i) on
 Z. Prior-art checks done, no lane launched: M68 (stage-9 cover: monodromy S_536, does not carry Z), M69 (X38's conic: an

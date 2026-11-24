@@ -1,9 +1,22 @@
-Last updated 2026-11-24 17:14 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-24 17:24 by the orchestrator (Claude Opus 5.5)
 
 # Round 11: lanes
 
-Status: in preparation while round 10 closes (the user, 24 Nov). Opens when round 10's close is done
-(`rules/ORCH.md`, "A round's life"); the open items carried over from round 10 are added then.
+Status: opened 24 Nov after round 10's close (record `rounds/R10/RESULTS.md`). Ideas: `IDEAS.md`. No lane is running
+yet.
+
+## Open items carried over from round 10
+
+- The (ii-a) chart AN plane: the 0.11.0 run at 65519 (30237132), then ONE cluster-result check of M61/IIA10W,
+  M84/MPLANE, M84/PCAPCK and that run (may change b9112a7a, f55883cb); then M61's end and its referee.
+- M77/Q2PLANE (both primes): a cluster-result check, then fact bb4140b9.
+- M85's pending jobs: for M86 (below). X41's running requests: OUT rows and checks as they end.
+- From the record's referee (`rounds/R10/RESULTS_REVIEW.md`, Open ends), for the user: a second referee for
+  `rounds/R10/container_theorem.md` Sec. 2 (30948700 has grade none until then); how to grade facts that rest on the
+  identification (nr2, ni2) = (q/2, -r/2) between M40's engine and CORE10 (R11 I71 (a) would prove it by hand);
+  e6dbe69f's footing.
+- Cleanup: the cluster worktrees mhd_m83, mhd_m83b, mhd_m83c, mhd_m85a-e and the out/M83, out/M85 scratch directories,
+  when their jobs are done.
 
 ## Planned lanes
 

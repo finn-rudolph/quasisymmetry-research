@@ -185,3 +185,4 @@
 11-24 15:31 | M85 | ASK | cluster request M85/FRECON3: 1 job (32 cores, 128 GB, 24 h): (T2) in family form for utT (theta = T): 72 primes, reconstruction (works locally: 634 bits) and the Singular verification over Q, which ran into the local limit; cut needs it (details swarm/M85/cluster/README.md; rounds/R10/JOBS.md)
 11-24 15:31 | M85 | CLAIM | M85 stopped (context): result.md. Family form: no (T2) classes; t=3 mod v closed in a3vwt, Bs (Lemma E), crt; Bn void; nr2wt, a2vwt, nr3wt, Z2, utT await a verification (FRECON, FRECON2, FRECON3); cut, cvt hinge on CERTP (D(3) != 0, theta = T*U) and RADP ((R1) of Lemma R). No obstruction found yet.
 11-24 15:33 | ORCH | INFO | M85/FRECON3 submitted: 30380457. M85 stopped (context); its referee is running
+11-24 17:24 | ORCH | INFO | Round 10 closed (the user): record rounds/R10/RESULTS.md (refereed), snapshot STATUS.md. Round 11 opens now: rounds/R11/ (LANES.md: M86, M87, M88 planned; IDEAS.md). This bulletin is frozen.
