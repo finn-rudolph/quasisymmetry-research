@@ -1,0 +1,4 @@
+== etale_unit.py Bs; Tue 24 Nov 13:11:49 EST 2026
+unit Bs (boundary n = 0; variables a2,a3,sig,m): 23 generators of J_1 over Q[t]; G = Singular std over Q(t), 738887 bytes
+(a) over Q(t) (Singular, 17 s): G is a Groebner basis: 1 1; generators of J_1 not reducing to 0: 0 of 23; vdim 20; 15 elements
+Terminated                 "${wrap[@]}" taskset -c "$cores" timeout "$t" "$py" "$@"

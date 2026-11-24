@@ -1,4 +1,4 @@
-Last updated 2026-11-24 12:26 by M85 (Claude Fable 5.2)
+Last updated 2026-11-24 13:17 by M85 (Claude Fable 5.2)
 
 # M85: the family form of M83's Corollary T, and what it does to the residue classes
 
@@ -131,3 +131,54 @@ D is not in q. Lemma C' gives (T1f) at q, Lemma G'' gives (T2f) at q, Propositio
    only through leading coefficients, i.e. through the arc form. With Proposition P the class t = 3 mod v needs
    nothing special: no blow-up of the base at (p, t - 3). The base direction is a coordinate of S, and Nakayama's
    lemma in S_q covers all arcs through (p, t - 3) at once.
+
+## 3. Units with finitely many boundary points (Bs, Bn): (T2f) without a Groebner basis in Q[x, t]
+
+For Bs and Bn the boundary scheme X := Spec S/J_1 (theta = n, k = 1) is quasi-finite over Spec A: 20 points over a
+generic t. Its Groebner bases with t a ring variable are large (Bn, degrevlex: 424 elements, 279044 terms, heights of
+the order of 10^4 bits, `runs/hprofile_Bn_drl.txt`), but its reduced basis over the FIELD Q(t) is small and Singular
+computes it from the exact rows in seconds (Bs: 15 elements, `runs/qt_std_Bs.txt`). The following lemma turns that
+basis, used only at the GENERIC point of the special fibre, into (T2f) at every boundary point where the family
+modulo p is etale. No leading coefficient is asked to be a unit at t0.
+
+**Lemma E (etale boundary points).** Let q be a maximal ideal of S containing p and J_1, and m := q ∩ A. Assume
+- (E1) X -> Spec A is unramified at q (the fibre of J_1 over the residue field of m is a reduced point at q);
+- (E2) there is a prime P of S with J_1 ⊂ P ⊂ q and P ∩ A = (0) (a zero of J_1 over an extension field of Q(t) that
+  specialises to q).
+
+Then (S/J_1)_q is flat (indeed etale) over A. In particular p is a nonzerodivisor on it: (T2f) holds at q.
+
+*Proof.* A_m is a regular local ring of dimension 2; let A^sh be its strict henselisation, a regular local domain,
+faithfully flat over A_m, whose fibre over the generic point of A_m is zero-dimensional (a filtered colimit of
+etale algebras over the field Frac(A)). An unramified morphism is, locally for the etale topology, a closed
+immersion (EGA IV 18.4.7; Stacks 04HJ), so the strict henselisation of O_{X,q} is A^sh/a for an ideal a. By (E2)
+O_{X,q} has a prime lying over (0) of A; since O_{X,q} -> A^sh/a is faithfully flat, there is a prime P' of A^sh
+with a ⊂ P' and P' ∩ A_m = (0). By the dimension formula for the flat local homomorphism A_m -> A^sh,
+ht P' = ht(P' ∩ A_m) + (dimension of the fibre at P') = 0, so P' = (0) and a = 0. Thus the strict henselisation of
+O_{X,q} is A^sh, which is flat over A_m, and flatness descends along the faithfully flat map from O_{X,q}. ∎
+
+**Lemma E' ((E2) from the basis over Q(t)).** Let G be the reduced Groebner basis of J_1 Q(t)[x] and Lambda := A_(p),
+the local ring of A at the generic point of its special fibre (a DVR with residue field F_p(t)). Assume
+- (G1) the coefficients of G lie in Lambda (cleared of denominators and made primitive over Z[t], each element has
+  a leading coefficient that is not 0 modulo p);
+- (G2) J_1 F_p(t)[x] has the leading ideal <LM(G)>.
+
+Then every irreducible component of X ⊗ F_p that dominates the t-line lies in the closure Y of the generic fibre
+X ⊗ Q(t), and (E2) holds at every point q of such a component.
+
+*Proof.* M83's Lemma G with Lambda = A_(p): J_1 and J_1^sat := J_1 Q(t)[x] ∩ Lambda[x] agree at every maximal ideal
+of Lambda[x] above p, so their images in F_p(t)[x] agree: every point of X ⊗ F_p(t) is a point of Y = V(J_1^sat ∩ S).
+Y is closed, so it contains the closure of these points. The irreducible components of Y are the closures of the
+points of X ⊗ Q(t); a point q of Y lies on one of them, whose generic point is a prime P with J_1 ⊂ P ⊂ q and
+P ∩ A = (0). ∎
+
+**How it is used** (`work/qt_std.py`, `work/etale_unit.py`). (a) G := Singular's std of J_1 over Q(t), from the exact
+rows. (b) (G1) from the cleared leading coefficients; (G2) in Singular: the cleared elements of G reduce to 0 modulo
+a degrevlex basis of J_1 mod p with t a variable (so G mod p lies in J_1 F_p(t)[x]); G mod p is a Groebner basis
+over F_p(t); the generators of J_1 mod p reduce to 0 modulo it. (c) At a residue t0, modulo p: the fibre of J_1 has
+length L and L distinct points (E1), and the fibre at t0 of the saturation (J_1 mod p : (t - t0)^infinity) has the
+same length: every point over t0 lies in the closure of X ⊗ F_p(t), i.e. on a component that dominates the line.
+Then Lemma E gives (T2f) at every boundary point over t0, **for t0 = 3 as for a generic t0**: points of the generic
+fibre that leave the chart at t0 (the roots of M83's leading coefficients) do no harm. What the lemma does not
+cover are the residues t0 over which two boundary points collide modulo p (the fibre is not reduced): a set
+computable modulo p.

@@ -1,0 +1,5 @@
+== qt_std.py: Singular std over Q(t) of J_1 of Bs (exact rows); Tue 24 Nov 13:02:46 EST 2026
+unit Bs: Singular std over Q(t) of J_1 (23 generators in a2,a3,sig,m), 6 s:
+   SIZE 15 DIM 0 VDIM 20
+   LM (1536*t^2+2304*t+864)*a2^2,(221184*t^4+497664*t^3+373248*t^2+93312*t)*sig*m^2,(73728*t^6-184320*t^5-179712*t^4+165888*t^3+124416*t^2)*a2*sig*m,(1037923186607930946355200*t^36-30897309356189072574382080*t^35-208859522275992795548221440*t^34+22920815033088326539526799360*t^33-482614240300289385041246552064*t^32+5587885614775
+   basis saved: swarm/M85/scratch/QT_Bs.txt, 738888 bytes, sha256 4e4ccdfc4aed0244

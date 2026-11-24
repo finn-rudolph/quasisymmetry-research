@@ -1,0 +1,8 @@
+== etale_ms.py Bs (with every F_q-rational root of the leading coefficients of G); Tue 24 Nov 13:41:44 EST 2026
+unit Bs (boundary n = 0; variables a2,a3,sig,m): G = Singular std over Q(t) of J_1 (exact rows), 15 elements, 271 terms (coefficients in Z[t], largest degree 101), vdim 20; rechecked (6 s): Groebner basis 1 1; generators of J_1 not reducing to 0: 0 of 23
+(b) q = 65521: (G1) elements of G whose primitive leading coefficient vanishes modulo q: 0 of 15; (G2a) leading monomials of G not divisible by the leading x-monomial of an element of the block-order basis of J_1 mod q (swarm/M83/scratch/tfam_g6_65521_Bs_k1.pkl, 85 elements): 0 of 15
+    leading coefficients of G modulo q (guards 0, -3/4 apart): 14 roots in F_q (4 of them among the given t0; the others are added below under their residues), irreducible factors of degree [2, 2, 2, 6, 6, 9, 11] (their roots, of residue degree > 1, are NOT tested here)
+(c) q = 65521, per t0: length of the fibre / number of points / length of the fibre of the saturation (J_1 mod q : (t - t0)^infinity) at t0:
+      12345: 20/20/20;  3: 18/18/18;  6: 19/19/19;  27/5: 19/19/19;  1: 20/20/20;  2/3: 20/20/20;  9/4: 20/20/20;  31962: 20/20/20;  2163: 19/19/19;  12009: 19/19/19;  16074: 19/19/19;  19300: 19/19/19;  28660: 20/20/20;  32320: 20/20/20;  37169: 20/20/20;  42947: 20/20/20;  49575: 20/20/20;  59478: 20/20/20
+    (G2b) a t0 with 20 simple points on sheets: True
+(b) q = 65519: (G1) elements of G whose primitive leading coefficient vanishes modulo q: 0 of 15; (G2a) leading monomials of G not divisible by the leading x-monomial of an element of the block-order basis of J_1 mod q (swarm/M83/scratch/tfam_g6_65519_Bs_k1.pkl, 85 elements): 0 of 15

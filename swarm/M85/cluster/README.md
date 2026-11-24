@@ -1,4 +1,4 @@
-Last updated 2026-11-24 13:01 by M85 (Claude Fable 5.2)
+Last updated 2026-11-24 13:48 by M85 (Claude Fable 5.2)
 
 # M85 cluster requests
 
@@ -78,3 +78,31 @@ Six jobs, each with its own scratch directory:
   out of reach and the units Bs, Bn need another certificate (`swarm/M85/theorem.md` Sec. 3).
 - Not requested yet: Z2P (theta = T U Y). Its cost per prime is that of the CERTP job 30365381; requested when that
   job has answered.
+
+## FRECON2 ((T2) in family form for nr3wt, a2vwt, Z2) -- priority 1
+
+Three jobs, each with its own scratch directory:
+
+    M85_PAR=4 swarm/M85/cluster/job.sh frecon nr3wt 5 block 28 8 40000
+    M85_PAR=4 swarm/M85/cluster/job.sh frecon a2vwt 4 block 28 8 40000
+    M85_PAR=4 swarm/M85/cluster/job.sh frecon Z2    1 drl   72 8 80000
+
+- What: as FRECON. nr3wt (k = 5) and a2vwt (k = 4): M83's block-order families at 65521, 65519, 1000003 and the 28
+  primes of CRT28, full basis. Locally both reconstruct from these 28 primes without failures (62 elements, 355 bits;
+  139 elements, 321 bits; `runs/fstruct_block.txt`); what is missing is the Singular verification over Q: for nr3wt
+  it did not finish in the local hour (`runs/frecon_nr3wt_k5.txt`, unfinished), a2vwt was not started.
+  Z2, k = 1, theta = T: the degrevlex basis of J_1 = I + T with t a variable at 72 primes; one prime gave no answer in
+  150 s here on 2 threads (unfinished).
+- Why: the (T2f) halves of nr3wt, a2vwt and Z2. With (T1f) (D = 1 for nr3wt, a2vwt; Z2: D = 42t^2 - 108t - 5 for
+  theta = T, job 30349452) the units are closed at every t0 (Z2: off the two roots of D), the class t = 3 included.
+- Resources: 32 cores, 256 GB, 48 h each (Z2: 380 GB; the certificate basis of Z2 took 22 GB on 16 threads).
+- Answers: as FRECON ("FRECON <unit> k=<k>: (T2) in family form HOLDS at 65521 and 65519" is the success line;
+  "RECONSTRUCTION FAILED" and Singular time-outs are unfinished; a dropped 65521 or a G1/G2 line other than
+  1/1/0 is to be reported).
+
+## Jobs no longer needed
+
+- FRECON hprof Bn and hprof Bs (height profiles of the degrevlex bases of Bn, Bs): the units Bs and Bn are now
+  treated without a Groebner basis in Q[x, t] (`swarm/M85/theorem.md` Sec. 3: Singular's basis over Q(t), which
+  takes seconds, plus Lemma E; `runs/etale_ms_Bs.txt`, `runs/bn_mp0.txt`). They may be cancelled; if they have
+  finished, their "all: n:count" line is still worth a line in K84 (the size of the degrevlex form).

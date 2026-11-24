@@ -1,0 +1,2 @@
+== qt_std.py: Singular std over Q(t) of J_1 of Bn (exact rows); Tue 24 Nov 13:13:36 EST 2026
+unit Bn: Singular std over Q(t) of J_1 (23 generators in a2,a3,sig,mp): no answer in 600 s (TimeoutExpired): unfinished

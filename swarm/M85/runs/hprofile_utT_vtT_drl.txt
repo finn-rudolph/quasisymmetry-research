@@ -1,0 +1,6 @@
+== frecon.py utT k=1 (theta = T), degrevlex with t a variable, 28 CRT primes; Tue 24 Nov 13:47:38 EST 2026
+unit utT k=1, drl, variables Q,V,R,U,zg,T,t: 172 elements, 26121 terms; sample 26121; reconstructed and confirmed with the first n primes (n: count):
+   all: 2:2307 4:3887 8:5006 12:9156 16:11115 20:17361 24:22828 28:24028
+== frecon.py vtT k=1 (theta = T), degrevlex with t a variable, 28 CRT primes; Tue 24 Nov 13:48:01 EST 2026
+unit vtT k=1, drl, variables Q,Up,R,W,zg,T,t: 223 elements, 24672 terms; sample 24672; reconstructed and confirmed with the first n primes (n: count):
+   all: 2:6900 4:11740 8:16539 12:21902 16:23762 20:24431 24:24604 28:24672

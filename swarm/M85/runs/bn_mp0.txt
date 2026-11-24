@@ -1,0 +1,10 @@
+== bn_mp0.py: the boundary points of B_n with mp = 0 (the only ones not in B_s), over the line, mod 65521 and 65519; Tue 24 Nov 13:41:44 EST 2026
+p = 65521, chart vars=a2,a3,sig,n,mp, boundary n = 0, extra equation mp = 0: block-order basis 6 elements, 0.0 s; elements in t alone: 1
+   e(t) of degree 12: root 270/91 (2163); degree 11
+p = 65519, chart vars=a2,a3,sig,n,mp, boundary n = 0, extra equation mp = 0: block-order basis 6 elements, 0.0 s; elements in t alone: 1
+   e(t) of degree 12: root 219/29 (61008); degree 2; degree 4; degree 5
+== ffam.py drl, J_1 = I + T of Z2 at 65521: cost; Tue 24 Nov 13:42:18 EST 2026
+p = 65521, line g6, chart Z2, theta = T, k = 1, drl, variables V,R,Y,U,zg,T,t: msolve NO ANSWER (timeout after 150 s (killed)) after 150 s: unfinished
+-- second engine for 'no boundary point of B_n with mp = 0 over t0 = 3': Singular, fibre ideal J_1(Bn)(t0) + (mp)
+p = 65521: J_1(Bn)(t0) + (mp): 3: UNIT (no point);  6: UNIT (no point);  27/5: UNIT (no point);  12345: UNIT (no point);  2163: 0 1 (dim, length)
+p = 65519: J_1(Bn)(t0) + (mp): 3: UNIT (no point);  6: UNIT (no point);  27/5: UNIT (no point);  12345: UNIT (no point);  61008: 0 1 (dim, length)

@@ -1,0 +1,5 @@
+== frecon.py a2vwt k=4 (block order, full basis, pickles of M83); Tue 24 Nov 13:39:39 EST 2026
+unit a2vwt, theta = tau, k = 4, variables y3,ys,yn2,yn3,zg,tau,t, order (dp(6), dp(1)): 31 primes; full basis 139 elements; primes with another set of leading monomials (dropped): []
+Terminated                 "${wrap[@]}" taskset -c "$cores" timeout "$t" "$py" "$@"
+Tue 24 Nov 13:39:49 EST 2026
+STOPPED by the lane at 13:39 right after its start (the nr3wt verification before it did not finish in an hour; local runs are capped at one hour): UNFINISHED, not a result; goes to the cluster (request FRECON2).

@@ -1,0 +1,4 @@
+== z2_corner.py; Tue 24 Nov 13:47:25 EST 2026
+chart Z2, rows restricted to T = 0 (23 rows over Q[t]): rows NOT vanishing identically in t at (U, Y, R, V) = (0, 0, 0, -2/(3t)): 0 of 23 (terms contributing: 198)   [exact; 0 = the triple corner point is a zero of J_1 = I + T over Q(t)]
+   q = 65521, per t0: rows not vanishing at the point / rank of the Jacobian in (U, Y, V, R) (4 = reduced isolated point of the fibre of J_1): 3: 0/2;  12345: 0/3;  6: 0/3;  27/5: 0/3;  1: 0/3;  2/3: 0/3;  9/4: 0/3;  16074: 0/3;  12009: 0/3
+   q = 65519, per t0: rows not vanishing at the point / rank of the Jacobian in (U, Y, V, R) (4 = reduced isolated point of the fibre of J_1): 3: 0/2;  12345: 0/3;  6: 0/3;  27/5: 0/3;  1: 0/3;  2/3: 0/3;  9/4: 0/3;  16074: 0/3;  12009: 0/3

@@ -28,3 +28,5 @@ p = 2147483053, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,
 p = 2147483033, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 27.5 s, max rss 304820 kB; leading monomials sha256 8d6b54a21a2ebaed
 p = 2147483029, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 27.3 s, max rss 304900 kB; leading monomials sha256 8d6b54a21a2ebaed
 p = 2147482951, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 27.5 s, max rss 304772 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147482949, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 28.3 s, max rss 305220 kB; leading monomials sha256 8d6b54a21a2ebaed
+== done: 31 pickles; Tue 24 Nov 13:01:25 EST 2026
