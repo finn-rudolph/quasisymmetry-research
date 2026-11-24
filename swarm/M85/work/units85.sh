@@ -1,4 +1,4 @@
-# Last updated 2026-11-24 12:01 by M85 (Claude Fable 5.2)
+# Last updated 2026-11-24 13:51 by M85 (Claude Fable 5.2)
 # M85: chart specs added to M83's (source this file; it sources swarm/M83/work/units.sh).
 # The corner charts of the vertex blow-up with theta = the PRODUCT of the boundary variables (no th= entry):
 . swarm/M83/work/units.sh

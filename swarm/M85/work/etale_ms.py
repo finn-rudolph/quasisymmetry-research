@@ -1,4 +1,4 @@
-# Last updated 2026-11-24 13:41 by M85 (Claude Fable 5.2)
+# Last updated 2026-11-24 13:51 by M85 (Claude Fable 5.2)
 """M85: the checks of work/etale_unit.py (Lemma E, Lemma E'; theorem.md Sec. 3) with msolve for the two Groebner
 bases modulo q that Singular computes slowly:
  (b) (G1) every element of G (Singular std over Q(t), file SCRATCH/QT_<NAME>.txt; coefficients in Z[t]), divided by

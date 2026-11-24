@@ -1,4 +1,4 @@
-# Last updated 2026-11-24 12:55 by M85 (Claude Fable 5.2)
+# Last updated 2026-11-24 13:51 by M85 (Claude Fable 5.2)
 """M85: height profile of a full Groebner basis known at several primes (pickles of ffam.py / tfam.py): for a
 random sample of terms, how many are reconstructed (and confirmed at the hold-out primes) with the first n CRT
 primes; per degree class of the leading monomial. Tells size (steady growth) from form (flat).

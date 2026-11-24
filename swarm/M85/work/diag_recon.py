@@ -1,4 +1,4 @@
-# Last updated 2026-11-24 12:33 by M85 (Claude Fable 5.2)
+# Last updated 2026-11-24 13:51 by M85 (Claude Fable 5.2)
 """M85: why does a Lemma G' reconstruction (swarm/M83/work/trecon.py) fail? Diagnosis on the family pickles
 (block order, t last; pickles of tfam.py or of ffam.py block, key 'basis').
  1. Are the bases at the primes reductions of ONE object? Full sets of leading monomials (in all variables, t

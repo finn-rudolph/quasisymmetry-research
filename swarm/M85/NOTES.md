@@ -1,98 +1,117 @@
-Last updated 2026-11-24 12:53 by M85 (Claude Fable 5.2)
+Last updated 2026-11-24 13:52 by M85 (Claude Fable 5.2)
 
 # M85 notes (memory of the lane; read with MISSION.md)
 
-**Status (2026-11-24 12:53): working.** Family form of Corollary T written (`theorem.md`); (T2f) verified for a3vwt and rtT;
-product theta gives D = 1 for the r-corner (local); cluster request CERTP submitted (jobs 30365374-76, 78-81).
-Nothing is refereed.
+**Status (2026-11-24 13:52): waiting for the cluster (requests CERTP, FRECON, FRECON2); two local runs still going (see
+"Local runs"). Nothing is refereed. Read "RESUME HERE" first.**
 
-## The idea (to be written as theorem.md Sec. 1)
+## The result so far, in one paragraph
 
-M83 used Corollary T in the *arc form*: S = O[x], I = I(P) for one arc P, (T2) = O-flatness of O[x]/J_k(P). That
-asks more than is needed: flatness on every arc fails where J_k(t) jumps over Q (t = 3, ...), and with Lemma G' over
-Q(t) every root of a leading coefficient becomes an exceptional residue class.
-Family form: S = Z_(p)[t, zg, x] (t a ring VARIABLE), I = the chart ideal with zg g(t) - 1, q a maximal ideal above p
-(a boundary point over t0). Lemma N of M83 is stated for any noetherian S, so Corollary T applies verbatim:
-- (T1f) theta^k in I_q + p S_q: Lemma C at t0 with D(t0) != 0 gives exactly this (the proof of Lemma C is in the
-  family ring);
-- (T2f) p a nonzerodivisor on S_q/(I + theta^k)_q: Lemma G' with Lambda = Z_(p), fraction field Q, t a variable: the
-  FULL Groebner basis of J_k in Q[x, zg, t] (rational NUMBERS as coefficients), reconstructed from msolve bases at
-  several primes, verified in Singular over Q. One computation gives (T2f) at EVERY t0: no exceptional class.
-- conclusion: theta^k in I_q, so every zero over every arc through the residue disc of t0 that reduces to q has
-  theta = 0. Flatness of the single arcs is not needed (it can fail and does at t = 3).
-So the only residue classes left are the roots of D(t) of Lemma C ((T1f) fails there: the family order of theta
-jumps). D = 1 for a3vwt, a2vwt (localised), nr2wt, nr3wt, Bs, Bn. D != 1 only for the corner units with theta = T:
-cut, cvt (degree 9: roots 3, 6, 27/5 double, -98/129, two quadratics), crt (degree 8: the same without 3), Z2
-(degree 2: 149/53, -191/60).
-Plan for the corner units: theta = the product of the boundary variables (T U; T U Y), localised at the corner:
-the roots of D are where boundary zeros of the other divisor (U = 0: the 20 points of Bs, ...) run into the corner;
-with theta = T they are an obstruction, with theta = T U they are part of the boundary. Test whether D = 1 then.
+M83 used Corollary T one arc at a time and paid with exceptional residue classes. Taken with t as a ring variable
+(the *family form*, `theorem.md` Sec. 1), (T2) becomes: p is a nonzerodivisor on Z_(p)[t][x]/J_k. One Groebner
+basis over Q with rational numbers as coefficients proves it at every t0 at once, so the (T2) classes disappear.
+The only classes left come from (T1): the roots of the certificate polynomial D(t), and those go away when the
+corner units take theta = the product of their boundary variables (D = 1 for the r-corner at two primes; the u- and
+v-corner and Z2 are on the cluster). For the two units with finitely many boundary points (Bs, Bn) no basis in
+Q[x, t] is needed: Singular's basis over Q(t) takes seconds, and Lemma E (`theorem.md` Sec. 3) turns it into
+(T2) at every boundary point where the family is etale modulo p. The class t = 3 mod v needs no blow-up of the
+base; it is as hard as a generic class. What is still open for it is listed under RESUME HERE.
 
-## Done
+## RESUME HERE
 
-- 11:57 a3vwt, k = 1, family form (T2f): full block-order basis (78 elements, t a variable) reconstructed from M83's
-  28 pickles (122-bit coefficients), validated at 65521, 65519, 1000003, same leading monomials at all 31 primes;
-  Singular over Q: G1 1/1, G2 0 of 25 (4 s). `runs/frecon_a3vwt_k1.txt`. With D = 1: **a3vwt closed at every t0
-  mod 65521 except the guards (CLAIM)**. Tool: `work/frecon.py`; structure probe `work/fstruct.py`.
-- fstruct on M83's pickles: rtT and vtT need a few more primes than 28 (5 elements fail at the 434-bit bound), utT
-  many more (93 of 102 elements fail).
+Pending cluster requests (job IDs: `swarm/sw jobs M85`; what each answer means: `cluster/README.md`).
+- **CERTP**: (T1f) certificates with theta = product. rtP is in: D = 1 at 65521 and 65519. Waiting for utP, vtP (two
+  primes each) and Z2P. "D of degree 0" for utP and vtP gives the (T1) half of cut and cvt at every t0, t = 3
+  included. If D has roots, 3 must not be among them (it should not be: `runs/thick_t3.txt`).
+- **FRECON**: (T2f) for rtP, utP, vtP (theta = product) and nr2wt k = 4. The success line is
+  "FRECON <unit> k=<k>: (T2) in family form HOLDS at 65521 and 65519". "RECONSTRUCTION FAILED" means more primes
+  (rerun with 150 in the same scratch). The two hprof jobs (Bn, Bs) were cancelled at my request.
+- **FRECON2**: (T2f) for nr3wt k = 5, a2vwt k = 4 (block order; the reconstruction works locally, the Singular
+  verification over Q is what is missing) and Z2 k = 1 (theta = T, degrevlex).
 
-- 12:15 a3vwt rerun with the second engine for (G'3): Singular alone at 65521 and 65519 (degrevlex std of J_1 mod q,
-  G mod q in it, G mod q a Groebner basis for the block order, J_1 mod q in (G mod q)): all pass, 3 s each. (The first
-  form of this check, Singular std with the block order mod q, gave no answer in 20 min and was dropped.)
-- 12:09 `runs/thick_t3.txt` (`work/thick.py`, thickenings t = 3 + s, s^m = 0, p = 65521): with theta = T the corner
-  units utT, vtT have T in J at m = 1 and NOT at m >= 2 (4 resp. 8 corner points with multiplicity): the family order
-  jumps at t0 = 3, as D(3) = 0 says. With theta = T*U (T*W), localised at the corner: theta in J_m for m = 1..4, k = 1
-  and 2. So theta = product looks right at t0 = 3 (to order s^4; the certificate is a cluster job: local msolve run
-  for utP killed at 3 GB after 5.5 min, unfinished; the local-order standard basis in Singular ran out of memory).
-  At t0 = 3 the T = 0 zero set of utT/vtT has dimension 2 (generic t0: 1): the wt-top forms degenerate at t = 3.
-- 12:21 **Diagnosis of the failed reconstructions (orchestrator's question, RECON400 Bn 30353966: 54435 failures at
-  6200 bits against 54449 at 1116 bits).** `work/diag_recon.py`, `runs/diag_recon_Bn.txt`, `runs/diag_recon_Bs.txt`
-  (31 local primes each). The families ARE one object: identical full sets of leading monomials and identical
-  minimal-element structure at all 31 primes. The cause is the FORM of the elements trecon.py reconstructs: of Bn's
-  21 minimal elements, one (a3*sig*mp, leading coefficient of degree 131 in t) has ordinary heights (2879 of 2886
-  terms reconstructed at 28 primes, growing steadily with the number of primes); the other 20 have leading
-  coefficients of degree 0-66 but tails of t-degree 143 with about 2870 terms each, of which 1-30 are reconstructed
-  at every n from 4 to 28 primes (flat). These are block-order elements with t a VARIABLE: their tails are
-  polynomial representatives modulo the degree-131/143 polynomials in t (Bezout-type cofactors), with heights of the
-  order of degree x height (10^4-10^5 bits or more), not rational functions of small height. More primes will not
-  help in any practical range. Bs: the same picture (t-degree 41-47; 8401 of about 12000 terms fail, flat in n).
-  Fixes: (a) reconstruct the Q(t)-REDUCED basis (divide by the leading coefficient, inter-reduce over F_p(t),
-  rational-function reconstruction in t, then CRT), or (b) drop the Q(t) form: the family form needs a Groebner
-  basis in Q[x, t] for ANY order, and degrevlex with t a variable is cheap (J_1 at 65521: Bn 4.9 s, 424 elements;
-  Bs 10.8 s, 269; rtT 1.2 s; utT, vtT 25 s; `runs/ffam_drl_cost.txt`). (b) is what this lane does next.
+When the answers are in, fill the table of `result.md` (not written yet; the table below is its draft) and decide:
+- all of them succeed: every unit is closed at t = 3 mod v, so the class is closed (CLAIM, 65521; item 3 answered
+  yes). Then write `result.md` and stop.
+- utP or vtP has D(3) = 0 or "no relation": try K = 2 (`job.sh cert 65521 utP 2 16 80000 "T;U"`).
+- a frecon job reports 65521 among the dropped primes, or a G1/G2 failure: that would be a genuine obstruction at
+  this prime for that unit; report it as the answer to item 3 for that unit.
+- Not yet requested: Z2P frecon (theta = T U Y; only the two classes of the roots of 42t^2 - 108t - 5 need it), and
+  the tests at residues of degree > 1 for Bs and Bn.
 
-- 12:36 Old-style jobs: told the orchestrator to cancel RECON400 Bs and qtT, Z2U fams/recon/t1fam (block order; Z2
-  families OOM at 64 GB) and to keep RECON72 utT 30350455, T1HIGH 30349424, QTT cert 30349464 (bulletin 12:36).
-- 12:32 `runs/jump_65521.txt` (`work/jump.py`; NOTE in the log: its "dim" is the fibre dimension minus 1): where
-  J_k jumps in the family mod p (thickenings s^m, m <= 3). t0 = 3 is a genuine jump (fibre dimension 2 instead of 1)
-  for a3vwt, utT, vtT (theta = T) and utP, vtP; NOT for rtT, Bs, Bn (Bs, Bn: 18 points instead of 20, flat: two
-  points leave the chart). (T2f) of a3vwt holds all the same: the jump is (t - 3)-torsion over Q, not p-torsion.
-- 12:40 `runs/thick_roots.txt`, `runs/thick_Z2.txt`: at t0 = 6, 27/5, -98/129 (roots of D for theta = T) the
-  product theta = T U (T W, T Z) lies in J_m for m <= 4, T alone does not (not even in the fibre). Z2 at a root of
-  42t^2 - 108t - 5: T, T U and T Y fail, **T U Y** passes: Z2 needs the product of all three boundary variables.
-- 12:44 **crt with theta = T Z: D = 1** (`runs/cert_rtP_k1_65521.txt`, driver `cluster/job.sh cert 65521 rtP 1 2 600
-  "T;Z"`; 722 basis elements, 194 s, 1.7 GB): (T1f) of the r-corner at EVERY t0 mod 65521 (with theta = T: D of
-  degree 8). Since D = 1 the certificate ideal equals J_1 = I + T Z (same 722 elements; one prime costs 105 s here).
-- 12:47 **rtT (theta = T, k = 1): (T2f) verified** (`runs/frecon_rtT_k1.txt`): degrevlex basis with t a variable, 95
-  elements, 72 CRT primes (529-bit coefficients; 28 primes were not enough), Singular over Q 54 s, (G'3) by Singular
-  at 65521 and 65519. So crt with theta = T is closed at every t0 off the roots of its D (degree 8), guards excepted.
-- 12:37 full block bases of M83's pickles (`runs/fstruct_block.txt`): a2vwt k=4 (139 elements, 321 bits) and nr3wt
-  k=5 (62 elements, 355 bits) reconstruct from 28 primes: verification running (`runs/frecon_a2vwt_k4.txt`,
-  `runs/frecon_nr3wt_k5.txt`). nr2wt k=4: one element of 75 (829 terms) is not reconstructed at 28 primes
-  (`runs/hprofile_nr2wt_block.txt`): more primes or degrevlex.
-- 12:28 Bn in degrevlex with t a variable: 424 elements, 279044 terms; at 28 primes 4 % of a sample is reconstructed,
-  growing slowly with the number of primes (`runs/hprofile_Bn_drl.txt`, `runs/frecon_Bn_k1.txt`): heights of the
-  order of 10^4 bits. Unfinished; 72 primes running locally for a better estimate.
-- CERTP submitted 12:45 from a worktree pinned at 44f643d: utP 30365374, vtP 30365375, rtP 30365376 (65521);
-  utP 30365378, vtP 30365379, rtP 30365380 (65519); Z2P 30365381 (65521).
+Units at the class t = 3 mod v (p = 65521; CLAIM everywhere):
 
-## Next steps
+| unit | (T1f) | (T2f) | at t = 3 |
+|---|---|---|---|
+| a3vwt | D = 1 (M83) | done, `runs/frecon_a3vwt_k1.txt` | closed |
+| nr2wt | D = 1 (cluster 30349426) | FRECON pending | open: (T2f) |
+| a2vwt | D = 1, localised (M83) | FRECON2 pending (reconstruction done here) | open: (T2f) |
+| nr3wt | D = 1 (cluster 30349429) | FRECON2 pending (reconstruction done here) | open: (T2f) |
+| Bs | D = 1 (cluster 30349430) | done by Lemma E at t0 = 3, both primes, `runs/etale_ms_Bs.txt` | closed |
+| Bn | D = 1 (M83) | not needed: no boundary point with mp = 0 over t0 = 3, `runs/bn_mp0.txt` | void |
+| crt | theta = T: D(3) != 0 (M83); theta = T Z: D = 1 | theta = T: done, `runs/frecon_rtT_k1.txt` | closed |
+| cut | theta = T: D(3) = 0; theta = T U: CERTP pending | theta = T U: FRECON pending | open |
+| cvt | theta = T: D(3) = 0; theta = T W: CERTP pending | theta = T W: FRECON pending | open |
+| Z2 | theta = T: D(3) != 0 (cluster 30349452) | FRECON2 pending | open: (T2f) |
 
-1. Put in CERTP results as the orchestrator sends them (what each answer means: `cluster/README.md`).
-2. Request FRECON: (T2f) for the product-theta corner units (rtP, utP, vtP, Z2P), nr2wt k=4, and a height
-   measurement for Bs, Bn.
-3. utT, vtT (theta = T) degrevlex families are running locally (`runs/fams_utT_k1_drl.txt`, `fams_vtT_k1_drl.txt`),
-   then `frecon.py`.
-4. Bs, Bn: if the heights are out of reach, the alternative is I62 (raw coordinates: no zero of the raw core on
-   nr2 = 0 off L modulo p, L-rigidity; no characteristic-0 input).
+## Local runs (must end before I hand back)
+
+- `work/queue_corners.sh` (background): (T2f) of vtT with theta = T (28 primes; reconstruction without failures,
+  391 bits; Singular running), then 44 more primes for utT and its verification. Logs `runs/frecon_vtT_k1.txt`,
+  `runs/fams_utT_k1_drl_more.txt`, `runs/frecon_utT_k1.txt`. These give cut and cvt with theta = T off the roots
+  of D (a fallback; they do not help at t = 3).
+- `work/satfib.py` for Bn at the rational root of e(t) (appended to `runs/bn_mp0.txt`).
+
+## What was done (chronological; times from the logs)
+
+- 11:57 a3vwt, k = 1: full block-order basis (78 elements, t a variable) from M83's 28 pickles, 122-bit
+  coefficients, validated at 65521, 65519, 1000003; Singular over Q: G1 1/1, G2 0 of 25 (3 s); (G'3) by Singular
+  alone at both primes. `runs/frecon_a3vwt_k1.txt`. Tool `work/frecon.py`.
+- 12:09 `runs/thick_t3.txt`, `runs/thick_roots.txt`, `runs/thick_Z2.txt` (`work/thick.py`: thickenings t = t0 + s,
+  s^m = 0): with theta = T the corners of u~ and v~ have T in the ideal in the fibre over 3 and not for m >= 2; with
+  theta = T U (T W, T Z) the product lies in it for m <= 4 at 3, 6, 27/5 and at 19300. Z2 at a root of
+  42t^2 - 108t - 5: T, T U, T Y fail; T U Y passes.
+- 12:21 Diagnosis of the failed Q(t) reconstructions of Bn, Bs (orchestrator's question): `runs/diag_recon_Bn.txt`,
+  `runs/diag_recon_Bs.txt`. The families are one object at all 31 primes. Twenty of Bn's 21 minimal elements are
+  block-order elements with t a variable whose tails have t-degree 143 (polynomial representatives modulo the big
+  polynomials in t); their reconstructed terms stay flat at 1-30 of about 2870 from 4 to 28 primes. One element
+  (leading coefficient of degree 131) has ordinary heights. More primes do not help. The right object over Q(t) is
+  the reduced basis, which Singular computes directly from the exact rows: Bs in 6 s (`runs/qt_std_Bs.txt`, 15
+  elements, vdim 20, coefficients of degree <= 101 in t); Bn gave no answer in 600 s (unfinished; not needed).
+- 12:28 Bn in degrevlex with t a variable: 424 elements, 279044 terms, 7 % of a sample reconstructed at 59 primes
+  (`runs/hprofile_Bn_drl.txt`): out of reach as a basis in Q[x, t]; replaced by Lemma E.
+- 12:32 `runs/jump_65521.txt` (`work/jump.py`; the log's "dim" is the fibre dimension minus 1, see its note):
+  t0 = 3 is a jump of J_1 in the family mod p for a3vwt, utT, vtT, utP, vtP (fibre dimension 2 instead of 1), not for
+  rtT, Bs, Bn. (T2f) of a3vwt holds all the same.
+- 12:36 Told the orchestrator which old-style jobs to cancel (RECON400 Bs, qtT; Z2U fams, recon, t1fam) and to keep
+  (RECON72 utT, T1HIGH nr2wt t1fam, QTT cert).
+- 12:44 crt with theta = T Z: D = 1 locally (`runs/cert_rtP_k1_65521.txt`); the cluster repeated it at 65521
+  (30365376) and 65519 (30365380).
+- 12:47 rtT (theta = T): (T2f) verified with 72 primes, 529 bits, Singular 54 s (`runs/frecon_rtT_k1.txt`).
+- 12:37 a2vwt k = 4 and nr3wt k = 5: full block bases reconstruct from 28 primes (`runs/fstruct_block.txt`). The
+  Singular verification of nr3wt did not finish in an hour and was stopped at 13:39 (unfinished; the limit for local
+  runs became one hour at 13:10); a2vwt was stopped right after its start. Both are in FRECON2.
+- 13:20 Lemma E written (`theorem.md` Sec. 3). 13:41 Bs: `runs/etale_ms_Bs.txt` (`work/etale_ms.py`): G over Q(t)
+  is a Groebner basis and contains J_1 (Singular, 6 s); (G1), (G2a) at both primes; at t0 = 3 the fibre has 18
+  simple points, all on sheets (18/18/18); the same at 6, 27/5 (19/19/19) and at every F_p-rational root of the
+  leading coefficients of G (14 at 65521). Not tested: the roots of the seven factors of degree 2, 2, 2, 6, 6, 9, 11.
+  The residue called -98/129 is special at 65521 (19 points) and not at 65519 (20): it is not a rational number of
+  characteristic 0, only the name of a residue.
+- 13:42 Bn: its boundary points with mp != 0 lie in Bs; those with mp = 0 exist only over the roots of a polynomial
+  e(t) of degree 12 (65521: the residue 2163 = "270/91" and a factor of degree 11; `runs/bn_mp0.txt`, msolve, and
+  Singular at t0 = 3, 6, 27/5, 12345: unit ideal). So Bn is void over t0 = 3.
+- 13:47 Z2: its triple corner point (U, Y, R, V) = (0, 0, 0, -2/(3t)) is a zero of J_1 over Q(t) (exact,
+  `runs/z2_corner.txt`), but the Jacobian there has rank 3 (2 at t0 = 3), not 4: it is not an isolated simple point
+  of the boundary, so Lemma E does not apply and Z2 needs the Groebner basis (FRECON2).
+- M83's cluster results received in this session: RECON400 Bn failed (diagnosed above); QTT cert 30349464: D of
+  degree 18 for the q~ corner with theta = T, with 3 among its roots (cqt is a fallback and is not used); RECON72 utT
+  30350455 and T1HIGH 30349424 had not answered when this was written.
+
+## Mistakes of mine, corrected
+
+- Script headers carried times I had typed; all headers in `work/` and `cluster/job.sh` were reset from `date` at
+  13:51.
+- The first form of the second-engine check for (G'3) (Singular std with the block order mod p) ran 20 min without
+  an answer; replaced by three cheap Singular checks (`work/frecon.py`).
+- `work/etale_unit.py` (Singular alone, with cleardenom and a standard basis over F_p(t)) was too slow and is
+  superseded by `work/etale_ms.py`; it is kept, its log `runs/etale_Bs.txt` is an unfinished run.
+- One wait loop used `pgrep -f` on a string of its own command line and ran into its timeout (no harm).

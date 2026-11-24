@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Last updated 2026-11-24 12:55 by M85 (Claude Fable 5.2)
+# Last updated 2026-11-24 13:51 by M85 (Claude Fable 5.2)
 # M85 cluster/local driver (line g0 = 6; units of swarm/M83/theorem.md Sec. 9 and swarm/M85/work/units85.sh).
 # Run from the repository root with python (python-flint, sympy), msolve and Singular on PATH and the repository root
 # on PYTHONPATH (swarm/ORCH/cluster/shell_job.sbatch M85 '<this command>'). Inputs are regenerated through

@@ -1,4 +1,4 @@
-# Last updated 2026-11-24 13:50 by M85 (Claude Fable 5.2)
+# Last updated 2026-11-24 13:51 by M85 (Claude Fable 5.2)
 """M85: where is the unit Bn needed? A boundary point of B_n with mp != 0 lies in B_s (overlap). The boundary points
 with mp = 0: the ideal J_1(Bn) + (mp) modulo p with t a variable; its elimination ideal in F_p[t] (msolve -e).
 A non-zero generator e(t) means: no sheet of the boundary family lies in mp = 0, and Bn is needed only over the

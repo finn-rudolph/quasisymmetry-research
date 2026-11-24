@@ -1,4 +1,4 @@
-# Last updated 2026-11-24 12:44 by M85 (Claude Fable 5.2)
+# Last updated 2026-11-24 13:51 by M85 (Claude Fable 5.2)
 """M85: does the boundary scheme J_k = I + theta^k of a unit JUMP at a residue t0 in the family modulo p?
 For t = t0 + s: dimension and multiplicity of J_k(t0 + s) + (s^m) for m = 1, 2, 3 (Singular, degrevlex). No jump
 (the family flat over F_p[s]/(s^m)) needs the same dimension as at a generic t0 and multiplicity m * mult(m = 1);

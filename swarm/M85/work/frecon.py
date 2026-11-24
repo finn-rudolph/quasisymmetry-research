@@ -1,4 +1,4 @@
-# Last updated 2026-11-24 12:21 by M85 (Claude Fable 5.2)
+# Last updated 2026-11-24 13:51 by M85 (Claude Fable 5.2)
 """M85: (T2) of Corollary T in FAMILY FORM (theorem.md Sec. 1): p is a nonzerodivisor on Z_(p)[t, zg, x]/J_k at every
 maximal ideal above p, by Lemma G' of M83 with Lambda = Z_(p) (fraction field Q) and t a ring VARIABLE.
    G := the FULL reduced Groebner basis of J_k = I + theta^k (+ zg g(t) - 1) in Q[x, zg, t] for the monomial order of

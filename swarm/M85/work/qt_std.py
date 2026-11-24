@@ -1,4 +1,4 @@
-# Last updated 2026-11-24 13:08 by M85 (Claude Fable 5.2)
+# Last updated 2026-11-24 13:51 by M85 (Claude Fable 5.2)
 """M85: the reduced Groebner basis of J_1 = (rows restricted to theta = 0) of a unit with finitely many boundary
 points, over Q(t) directly in Singular (t a transcendental parameter, exact rows over Q[t]); degrevlex.
 Prints the leading monomials, vdim, the irreducible factors of the denominators and of the leading coefficients

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Last updated 2026-11-24 13:50 by M85 (Claude Fable 5.2)
+# Last updated 2026-11-24 13:51 by M85 (Claude Fable 5.2)
 # M85: local queue: (T2f) of the corner units with theta = T: vtT (28 primes), then 44 more primes for utT and its
 # verification with 72 primes. Each step is one `swarm/sw run` of at most 3400 s. Logs in swarm/M85/runs/.
 set -u

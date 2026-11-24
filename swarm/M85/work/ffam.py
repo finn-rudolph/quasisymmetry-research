@@ -1,4 +1,4 @@
-# Last updated 2026-11-24 12:14 by M85 (Claude Fable 5.2)
+# Last updated 2026-11-24 13:51 by M85 (Claude Fable 5.2)
 """M85: the reduced Groebner basis of J_k = I + theta^k (+ zg g(t) - 1) of a toric chart modulo p with t a ring
 VARIABLE, for (a) degrevlex in all variables, t last ('drl'; msolve -g 2), or (b) M83's block order (chart variables,
 then t; 'block'; msolve -g 2 -e). Saves the full basis as a pickle for frecon.py:

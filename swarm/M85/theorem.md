@@ -1,4 +1,4 @@
-Last updated 2026-11-24 13:17 by M85 (Claude Fable 5.2)
+Last updated 2026-11-24 13:52 by M85 (Claude Fable 5.2)
 
 # M85: the family form of M83's Corollary T, and what it does to the residue classes
 
@@ -116,9 +116,11 @@ D is not in q. Lemma C' gives (T1f) at q, Lemma G'' gives (T2f) at q, Propositio
    Lemma G'' they are not needed at all.
 2. **The classes that remain are the roots of D**, i.e. where the order of theta jumps in the family modulo p. In
    M83's cover D = 1 for a3vwt, a2vwt (localised at yn2 = 0), nr2wt, nr3wt, Bs, Bn. D != 1 only for the corner units
-   with theta = T: cut and cvt (D of degree 9; over Q, as reconstructed from one prime, the candidate is
-   (t - 3)(t - 6)(5t - 27)^2 (129t + 98)(2t^2 - 27t + 59)(97t^2 - 1633t - 1848)), crt (degree 8: the same without
-   t - 3), Z2 (42t^2 - 108t - 5, whose two roots modulo 65521 are M83's "149/53" and "-191/60").
+   with theta = T: cut and cvt (D of degree 9 modulo 65521: the roots 3, 6, 27/5 (double), the residue 19300 that M83 calls
+   "-98/129", and two quadratic factors), crt (degree 8: the same without 3), Z2 (42t^2 - 108t - 5 modulo 65521, whose
+   two roots there are M83's "149/53" and "-191/60"). Only 3, 6 and 27/5 are known to be rational numbers of
+   characteristic 0: the residue 19300 is special for Bs at 65521 and not at 65519 (`runs/etale_ms_Bs.txt`), so
+   "-98/129" is the name of a residue, not a special value over Q.
 3. **What the roots of D are.** In a corner chart the boundary is {T = 0} ∪ {U = 0}; T = 0 is the strict transform
    of the wt-boundary and U = 0 is the exceptional divisor of the vertex blow-up (its points with T != 0 are the
    boundary points of the chart B_s). A root of D is a value t0 at which a zero of the rows on one divisor runs into
@@ -182,3 +184,20 @@ Then Lemma E gives (T2f) at every boundary point over t0, **for t0 = 3 as for a 
 fibre that leave the chart at t0 (the roots of M83's leading coefficients) do no harm. What the lemma does not
 cover are the residues t0 over which two boundary points collide modulo p (the fibre is not reduced): a set
 computable modulo p.
+
+**The unit Bn through Bs.** B_s and B_n are two charts of one boundary scheme (the zeros of the top forms of the
+grading e = (0, 0, 1, -1, 1); m mp = 1 on the overlap, and the rows of the two charts differ there by powers of the
+unit mp). (i) A zero that reduces to a boundary point of B_n with mp != 0 is an integral point of B_s and reduces to
+its boundary (M83's overlap remark): it is excluded by the unit Bs. The zeros that step 5 of M83's cover sends to
+B_n have mp = s1v/nr3 = T of positive valuation, so they reduce to boundary points with mp = 0. (ii) J_1(B_n) + (mp)
+contains a non-zero polynomial e(t) modulo p (degree 12; `runs/bn_mp0.txt`): boundary points with mp = 0 exist only
+over the roots of e, and no sheet of the family lies in mp = 0. Over every other t0, t0 = 3 included, the unit Bn is
+void: nothing reduces there, and no input from characteristic 0 is needed. (iii) Over a root t0 of e, Lemma E applies
+at the point with mp = 0 in the chart B_n: (E1) and "on a sheet" are checked modulo p in B_n, and (E2) follows from
+Lemma E' for B_s, because the generic point of that sheet has mp != 0 and so lies in B_s, and the closure Y of the
+generic fibre does not depend on the chart.
+
+**What Lemma E does not reach.** Z2: its triple corner point (U, Y, R, V) = (0, 0, 0, -2/(3t)) is a zero of
+J_1 = I + T over Q(t) (exact), but the Jacobian of J_1 there has rank 3, not 4 (2 at t0 = 3): the point lies on a
+positive-dimensional part of the boundary, (E1) fails, and Z2 needs Lemma G''. The same holds for the corner units
+(their boundary T = 0 is a curve through the corner points) and for the wt-charts.

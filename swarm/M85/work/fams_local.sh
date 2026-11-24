@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Last updated 2026-11-24 12:38 by M85 (Claude Fable 5.2)
+# Last updated 2026-11-24 13:51 by M85 (Claude Fable 5.2)
 # M85: local loop over primes for work/ffam.py (full Groebner bases of J_K with t a variable), inside swarm/sw run.
 # Systems g6_N10_<P>.json are taken from swarm/M83/scratch or generated into swarm/M85/scratch (5 s each).
 # usage: fams_local.sh UNIT K drl|block N [threads] [timeout]     primes: 65521, 65519, 1000003, then the first N

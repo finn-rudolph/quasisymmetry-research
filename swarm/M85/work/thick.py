@@ -1,4 +1,4 @@
-# Last updated 2026-11-24 12:22 by M85 (Claude Fable 5.2)
+# Last updated 2026-11-24 13:51 by M85 (Claude Fable 5.2)
 """M85: (T1) in family form near ONE residue t0, tested on the thickenings t = t0 + s, s^m = 0 (m = 1 is the fibre):
    is theta^k in J_m := Ibar(t0 + s) + theta^(k+1) + (h_j theta^k) + (s^m)   in F_p[chart variables, s] ?
 (Singular, degrevlex.) Necessary for (T1f) at t0 for every m; (T1f) at the points {theta = h_j = 0} over t0 is the

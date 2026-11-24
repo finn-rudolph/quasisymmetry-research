@@ -1,4 +1,4 @@
-# Last updated 2026-11-24 14:02 by M85 (Claude Fable 5.2)
+# Last updated 2026-11-24 13:51 by M85 (Claude Fable 5.2)
 """M85: the triple corner point q_t = (T, U, Y, R, V) = (0, 0, 0, 0, -2/(3t)) of the chart Z2.
  (E2, exact) over Q[t]: every row of the chart, restricted to T = 0, vanishes at q_t identically in t (exact rows;
      the value is a Laurent polynomial in t after V = -2/(3t)); so q_t is a point of V(J_1) over Q(t).

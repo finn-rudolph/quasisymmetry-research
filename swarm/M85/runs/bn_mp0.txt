@@ -8,3 +8,8 @@ p = 65521, line g6, chart Z2, theta = T, k = 1, drl, variables V,R,Y,U,zg,T,t: m
 -- second engine for 'no boundary point of B_n with mp = 0 over t0 = 3': Singular, fibre ideal J_1(Bn)(t0) + (mp)
 p = 65521: J_1(Bn)(t0) + (mp): 3: UNIT (no point);  6: UNIT (no point);  27/5: UNIT (no point);  12345: UNIT (no point);  2163: 0 1 (dim, length)
 p = 65519: J_1(Bn)(t0) + (mp): 3: UNIT (no point);  6: UNIT (no point);  27/5: UNIT (no point);  12345: UNIT (no point);  61008: 0 1 (dim, length)
+== satfib.py Bn: every boundary point simple and on a sheet? points with mp = 0; Tue 24 Nov 13:49:42 EST 2026
+q = 65521, chart vars=a2,a3,sig,n,mp, boundary n = 0, per t0: length of the fibre / number of points / length of the fibre of the saturation at t0 (with the extra equation: length of the fibre / of the saturation):
+   2163: 20/20/20 (with mp = 0: 1/1);  12345: 20/20/20 (with mp = 0: 0/0);  3: 18/18/18 (with mp = 0: 0/0)
+q = 65519, chart vars=a2,a3,sig,n,mp, boundary n = 0, per t0: length of the fibre / number of points / length of the fibre of the saturation at t0 (with the extra equation: length of the fibre / of the saturation):
+   61008: 20/20/20 (with mp = 0: 1/1);  12345: 20/20/20 (with mp = 0: 0/0);  3: 18/18/18 (with mp = 0: 0/0)

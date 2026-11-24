@@ -1,4 +1,4 @@
-# Last updated 2026-11-24 13:11 by M85 (Claude Fable 5.2)
+# Last updated 2026-11-24 13:51 by M85 (Claude Fable 5.2)
 """M85: (T2) in family form for a unit with FINITELY many boundary points (Bs, Bn), by Lemma E and Lemma G at the
 generic point of the special fibre (theorem.md Sec. 3). Input: the reduced Groebner basis G of J_1 over Q(t) computed
 by Singular itself from the exact rows (work/qt_std.py: SCRATCH/QT_<NAME>.txt).

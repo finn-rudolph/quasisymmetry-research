@@ -1,4 +1,4 @@
-# Last updated 2026-11-24 12:13 by M85 (Claude Fable 5.2)
+# Last updated 2026-11-24 13:51 by M85 (Claude Fable 5.2)
 """M85: run swarm/M85/cluster/job.sh locally inside `swarm/sw run` (core block, memory cap, timeout).
 usage: swarm/sw run M85 swarm/M85/work/jobrun.py <job.sh arguments>"""
 import os, subprocess, sys

@@ -1,4 +1,4 @@
-# Last updated 2026-11-24 11:55 by M85 (Claude Fable 5.2)
+# Last updated 2026-11-24 13:51 by M85 (Claude Fable 5.2)
 """M85: the FULL block-order family bases of J_k (pickles of swarm/M83/work/tfam.py: key 'basis') as Groebner bases
 with t a ring VARIABLE: leading-monomial structure per prime, and a first reconstruction over Q (rational numbers,
 not Q(t)) by CRT + rational reconstruction with hold-out validation. No verification here (see frecon.py).
