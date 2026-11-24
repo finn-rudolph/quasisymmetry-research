@@ -1,4 +1,4 @@
-Last updated 2026-11-24 10:17 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-24 10:21 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -121,6 +121,9 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
   job): T1HIGH 30349424/26/28/29, BSU 30349430/50, Z2U 30349452/55/57/59/61/62 + recon 30349463, QTT 30349464-70
   (recon 30349470). On each end: OUT row + cluster_out/M83_<req>/, message M83 (it waits for my messages).
   After all: remove the worktree (`git -C mhd worktree remove ../mhd_m83`) and the out/M83/*/scr_* directories.
+  10:21 the user: M83 wraps up NOW (result.md with a "Pending cluster jobs" section: what each answer changes),
+  does not wait for the jobs. Then: M83's referee (Opus xhigh); when the jobs end, a NEW agent incorporates them
+  (brief from result.md's pending section + the referee's word). Record M83's usage in LANES.md.
 - **Idea panel on (i)** (`rounds/R10/panel/`): dossier (64f252e); answers of Astra (073a490: certified real atlas of
   E_T with obstruction zeros; elliptic Positivstellensatz) and Opus (9a8dc75: one plane section of E_T, lifted along h
   by Newton, decides every plane mod p; certified real arcs of E_T; (R) one stage up as an identity). **Fable**: answer PARTIAL,
