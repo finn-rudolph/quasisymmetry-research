@@ -1,1090 +1,297 @@
-Last updated 2026-11-24 16:14 by the referee of M85 (Claude Opus 5.5)
+Last updated 2026-11-24 16:54 by the IDEAS cleanup agent of round 10's close (Claude Opus 5.5)
 
-# Round 10: ideas and unexplained regularities
+# Round 10: ideas and unexplained regularities (closed)
 
-So that no idea is lost (`rules/ORCH.md`, "A round's life"). Every idea raised in or carried into the round gets an
-entry: from panels, lanes (`result.md` open ends), referees' leads, the user, the orchestrator. The
-ledger lists observations that hold in the data but that nobody can explain yet; they are candidate questions for
-exploration lanes. Rewrite an entry when its state changes; do not append. A tried idea gets a brief verdict and a
-pointer to the lane's and the referee's files, not the details. Numbers are kept when an entry is carried over. At the
-round's close, unexplored ideas and unexplained entries move to the next round's IDEAS.md; an explored idea moves only
-if it is still promising and its information is not already recorded elsewhere (`rules/ORCH.md`, "Keeping the files
-clean"); the others stay here with their verdict. Format: `rounds/template/IDEAS.md`.
-
-Carried over from round 9 (`rounds/R9/IDEAS.md`, closed 22 Nov) with their numbers: the ideas not yet tried or still
-being tried, and the regularities not yet explained; each source names its round-9 entry, where the tested ideas keep
-their verdicts. I7-I10 were written here before round 9 numbered its own ideas from I11 (explanation lanes for Fable or
-Astra, the user's note of 20 Nov); round 9 took them up, and they are closed or merged below. New ideas start at I34,
-new ledger entries at U18.
-
-Map of the carried entries:
-- deciding (AX) pieces, formulations: I12, I13 ((ii-a), lane M61), I17, I18, I21, I22, I23, I25, I28; trust base: I14;
-- structure of the obstruction at the crossing: I3, I26, I27; U2, U3, U5, U8, U10-U13, U17;
-- reals and certified numerics in D_ell: I29; U14, U15;
-- general axis jets (Theorems G, G*): I31, I32, I33; U16.
+Closed at round 10's close (24 Nov). Every entry ends tested (verdict and pointer), set aside (reason) or carried over
+to `rounds/R11/IDEAS.md` with its number. The details of an attempt live in the lane's and the referee's files, the
+fact graph and the knowledge base, not here. Carry-over was judged against the goals the user set at this close:
+(AX)(i) with its container (30948700, E_T), the (ii-a) first target (f55883cb) and Theorem 1's scope (D_ell); ideas
+about other settings were set aside. Entries I3-I33 and U2-U17 came from round 9 (`rounds/R9/IDEAS.md`, same numbers);
+round 10 added I34-I69 and U18-U31. Format of an open round: `rounds/template/IDEAS.md`.
 
 ## Ideas
 
-### I3. Tangent cone along the symmetric family (source: `rounds/R9/IDEAS.md` I3; `rounds/R8/panel/answer_opus.md` Sec. 5)
-
-- Idea: in the adapted variables the symmetric jets form a linear space L (s_j = n_j = 0, a_n free); with s0 an
-  unknown, (i) and (ii) are one system. The linear part J of the stage-10 conditions in (s0, s_j, nr_j, ni_j) along L
-  is a matrix over Q[h0, g0, a_n]; where J has full column rank, no non-symmetric stage-10 jet is near L. J completes
-  Lemma F's indicial table at j = 0, 1 (where its level-3 factors vanish) with level 5, and may show why stage 10
-  decides first (U2).
-- First test: under an hour (panel answer): `qexp.py --L 10 --s0 sym`, the eps-linear part along L, fraction-free
-  elimination over Q[h0, g0, a]; the maximal minors give the degeneracy set Sigma. Expected limit: it is local (the
-  536 / 338 stage-9 points away from L are untouched). Related: U15 (real curves of H that reach s = 0).
-- State: tried by X41: partly worked. Stage 9 and 10 have resonant backgrounds over every (h0, g0) (generically
-  nine reduced ones at stage 10: [[90646929|Generic normalized stage-10 resonances: nine reduced points (X41)]]), so
-  first order decides near L only from stage 11, where the normalized failure set Gamma11 is finite
-  ([[a43ac028|Normalized Gamma11 is finite (X41)]]) and the full germ is symmetric at its 1612 constructed points
-  ([[812095de|Local rigidity at the constructed Gamma11 backgrounds (X41)]]); U2 is not explained this way (stage 9
-  has full generic rank); local only (no point of D_ell decided). Left: the non-constructed points of Gamma11 (I47);
-  the v_s0 = 0 half, exact on the five lines outside X41's chart and off finitely many chart points (M75, M76:
-  [[eae5508f|The v_s0 = 0 half of J11 on the five lines outside X41's chart (M76)]], [[b10530d6|The v_s0 = 0 half of
-  J11 is injective off finitely many points of X41's chart (M76)]]), the finite set I49; escape as |a| -> infinity
-  (reduced by M75: I48, I52). `swarm/X41/result.md`, `swarm/X41/REVIEW.md`, `swarm/M75/REVIEW.md`,
-  `swarm/M76/REVIEW.md`.
+### I3. Tangent cone along the symmetric family (source: R9 I3; `rounds/R8/panel/answer_opus.md` Sec. 5)
+- Tested by X41: partly worked (first order decides near L from stage 11 on; local, no point of D_ell); the rest
+  went to I43, I47-I52. `swarm/X41/result.md`, `swarm/X41/REVIEW.md` verdicts 1, 3, 8-9.
 
 ### I7. Why is stage 10 generated by so few functions over the stage-9 ideal? (source: R9 U1)
-
-- Idea: explain the rank-5 structure of the stage-10 polynomials modulo I_9 (M51's identities) and ask whether the
-  five independent functions decide (AX)(i) by structure.
-- State: tested by M63 in round 9: worked as an explanation, not as a route: the count is the cokernel 5 of the
-  triangular invariant stage-10 system, with five explicit functionals (exact), and none of CORE10's five informative
-  rows is a unit on the stage-9 cover (census mod 43, 47, CLAIM), so there is no structural route to (i) (K71).
-  Details `swarm/M63/REVIEW.md` verdicts 1-7, 11 and Errors 3; `rounds/R9/IDEAS.md` U1.
+- Tested by M63 in round 9: worked as an explanation, not as a route (K71). `swarm/M63/REVIEW.md`.
 
 ### I8. Why is stage 10 the deciding stage? (source: R9 U2)
-
-- Idea: find a common mechanism for the stage-9 failures on exceptional sets (points and curves; over R, M40's (R_A)
-  and (R) fail on a real curve in D_ell, M65) that stage 10 removes.
-- State: tried by M64 in round 9: partly: an expected-dimension count says why stage 10 is the first stage with excess
-  (heuristic; `swarm/M64/REVIEW.md` verdict 11); the open part, why stage 10 is empty, is merged into U2 below.
+- Tested by M64 in round 9: partly (an expected-dimension count); the rest is U2. `swarm/M64/REVIEW.md` verdict 11.
 
 ### I9. Where do the monomial pivots come from? (source: R9 U3)
-
-- Idea: find the grading or group action behind the monomial pivots; if it removed one parameter, (AX)(i) would
-  become a two-parameter statement (K67).
-- State: tried by M64 in round 9: answered for CORE10, with no parameter reduction: each pivot is a single 2-jet entry
-  of a triangular per-stage block reached through a parameter-free dictionary, not a grading or group action (exact;
-  `swarm/M64/REVIEW.md` verdicts 2-4, 10). The unexplained rest is U3 below.
+- Tested by M64 in round 9: answered for CORE10 (cf78fbd6), no parameter reduction. `swarm/M64/REVIEW.md`.
 
 ### I10. What does (R_A) mean, and why are there no rational exceptional points? (source: R9 U4, U5)
+- Tested by M65 in round 9: first half answered (R9 U4); the second half is U5. `swarm/M65/REVIEW.md`.
 
-- Idea: explain why stage 10 excludes the real stage-9 jets where det S = 0, and whether the exceptional sets E_10 are
-  empty or merely without F_p-points.
-- State: first half answered by M65 in round 9 (`rounds/R9/IDEAS.md` U4: (R_A) fails over R on a real curve where
-  stage 10 still excludes the jet; its reading as collinearity on H is I28); the second half is merged into U5 below.
+### I12. Weighted F4 on (ii-a)'s chart AN (source: R9 I12; `swarm/M52/result.md` Sec. 8)
+- Tested: the plane chart AN is UNIT at 65521 (M61/IIA10W) and, with msolve master, at 65521 and 65519
+  (M84/MPLANE); CLAIM: the 0.11.0 run at 65519, a cluster-result check and M61's end are orchestrator items.
+  `rounds/R10/JOBS.md`, `swarm/M61/result.md`, `rounds/R10/algorithms/INFRA.md`.
 
-### I12. Weighted F4 on (ii-a)'s chart AN (source: `rounds/R9/IDEAS.md` I12; `swarm/M52/result.md` Sec. 8, N2)
+### I13. X37's first chart on more lines at stage 10, with time (source: R9 I13; `swarm/M52/REVIEW.md` verdict 13)
+- Tested by M61 locally: no answer at 6 GB. Set aside: the plane is UNIT at two primes (I12); a further engine on
+  one line is for M61's referee, not a lane. `swarm/M61/result.md` Sec. 3.
 
-- Idea: decide M52's generic chart AN (L != 0) of the (ii-a) first target on the whole (h0, g0)-plane mod p in a
-  Kummer-weighted degree order (K70), where DRL gave no answer at the cluster's cap; it is the last open piece of the
-  first target mod p.
-- First test: done by M61's prior-art check (chart AN on h0 = 1 and on g0 = 6 in minutes; `swarm/M61/PRIOR_ART.md`).
-- State: being tried by M61 (round-9 lane, paused until the cluster request M61/IIA10W answers; generic lines and
-  g0 = 6 decided locally, CLAIM, not yet refereed; `swarm/M61/result.md`, `NOTES.md`).
+### I14. Harmonised exact identity for the (AX0) pipelines (source: R9 I14; `swarm/M62/result.md` Sec. 11)
+- Set aside: trust base of Theorem A0, outside the goals; the gap is recorded in dbdb7d35 and `knowledge/attempts.md`.
 
-### I13. X37's first chart on more lines at stage 10, with time (source: `rounds/R9/IDEAS.md` I13; `swarm/M52/REVIEW.md` verdict 13)
+### I17. (ii-a) without the row c17; (i) without core[17] (source: R9 I17, I24; `swarm/M63/result.md` Sec. 7, 10)
+- Set aside: (ii-a)'s plane is UNIT without it (I12); for (i) a smaller system matters only if a plane then fits
+  (K63), and row subsets are a closed route (`rounds/R10/STRATEGY_i.md` Sec. 5).
 
-- Idea: X37's first chart (r2 != 0; M31's exporter) decides lines of the (ii-a) first target when given time (8h0 +
-  g0 = 0 at stage 10 in 662-771 s, 3.2 GB); on g0 = 6 it would be the second engine for M61's decision of that line.
-- First test: the chart on g0 = 6 at stage 10 with 8-16 GB on the cluster, minutes to an hour (`swarm/M61/result.md`,
-  Open ends 3).
-- State: tried by M61 locally: no answer at 6 GB (DRL out of memory after 624 s; with every unknown weighted 2 the pair
-  list exploded; `swarm/M61/result.md` Sec. 3); the cluster leg is M61's open end, to be decided with M61's referee.
+### I18. The (transversal degree, z-exponent) bigrading as elimination weights (source: R9 I18)
+- Set aside: elimination weights for (i) are a closed route (`rounds/R10/STRATEGY_i.md` Sec. 5; K70).
 
-### I14. Harmonised exact identity for the (AX0) pipelines (source: `rounds/R9/IDEAS.md` I14; `swarm/M62/result.md` Sec. 11; `swarm/M62/REVIEW.md`)
+### I21. The potential E as an exporter (source: R9 I21; `swarm/M64/result.md` Sec. 9, J4)
+- Set aside: the cost of (i) is set by the stage-9 cover, not by the exporter (`rounds/R10/STRATEGY_i.md` Sec. 4).
 
-- Idea: give M35's adapted-variable engine the pivot choices (labels) of X29's exporter with M34's driver (or the
-  reverse) and compare the two (AX0) exports polynomial by polynomial, as M62 did for qexp and e50; that would make
-  the exporter link of every exact (AX0) result exact ([[dbdb7d35|X29's exporter with M34's driver]] is cross-checked
-  only on slices mod p).
-- First test: about an hour: do both pipelines expose their pivot rows, and do their raw rows carry comparable
-  labels? Then one (AX0)(ii) export at a rational h, checked in the manner of `swarm/M62/chk_sing.py a1`.
-- State: open.
+### I22. Two charts instead of the guard line 8h0 + g0 = 0 for (ii-a) (source: R9 I22; `swarm/M64/result.md` J1)
+- Set aside: (ii-a) is now worked on in the family form on lines (M83, M85; I65), not by new F4 charts.
 
-### I17. (ii-a) without the row c17 and without nr2-pivots; (i) without core[17] (source: `rounds/R9/IDEAS.md` I17, I24; `swarm/M63/result.md` Sec. 7, 10, I-c; `swarm/M67/PRIOR_ART.md`, "Recommendation")
+### I23. (AX)(i) on h0 = 0 through its low-stage functions (source: R9 I23; `swarm/M64/result.md` Sec. 9, J2)
+- Carried over to round 11 (`rounds/R11/IDEAS.md`), merged into I39 (the same fact, 344bb284).
 
-- Idea: the stage-10 functionals with jet-independent coefficients are necessary at every jet and need neither the
-  largest rows nor jet-dependent pivots, so they give smaller necessary subsystems. (ii-a): at s0 = 0 the five
-  coefficient functionals [x z^5], [x y z^4], [x^3 z^3], [x y^2 z^3], [x^3 y z^2] + [x y^3 z^2] of Phi_6
-  ([[f306189d|Stage-10 obstruction at invariant crossing jets: five functionals (M63)]]): export V9 plus these five
-  from M40's model, without M52's row c17 (N17) and nr2-dependent pivots. (i): CORE10's core[0..4] + core[5, 6, 8, 9]
-  (span F1..F4; 9 of 19 rows, without core[17]'s 40 435 terms), which had no common zero at any F_p-point of M67's
-  census (R9 I24).
-- First test: the F4 cost on one line against the full chart: (ii-a) on M52's line h0 = 1 (chart AN: 629-796 s,
-  8.6 GB on the cluster in DRL; 110 s locally in M61's weighted order), locally in 3 GB; (i) on a coordinate line in
-  K70's weighted order against the full CORE10 (seconds each). A smaller system matters only if a plane then fits
-  (K63).
-- State: open.
+### I25. X38's plane route on further planes, at stage 10, or over F_p(h0) (source: R9 I25; `swarm/X38/REVIEW.md`)
+- (a) tested by M69's prior-art check: the residual is U13's cone, an artefact; (c) walled (degree about 1600 in h);
+  (b), (d) set aside: no further single planes (the user, 22 Nov). `swarm/M69/REVIEW.md` verdicts 1-2, 5.
 
-### I18. The (transversal degree, z-exponent) bigrading as elimination weights (source: `rounds/R9/IDEAS.md` I18; `swarm/M63/result.md` Sec. 10, I-d)
+### I26. The prescribed contact derivative on the smooth stage-9 family (source: R9 I26; `swarm/X40/result.md` Sec. 7)
+- Set aside: it would place F5 but decides nothing: smooth fibres add no condition (e6dbe69f), and the census
+  suggests (i) does not need F5 (09dced9c). `swarm/X40/REVIEW.md`.
 
-- Idea: CORE10's rows core[8], core[5], core[9], core[6], core[17] have z-exponents 5, 4, 3, 2, 1 and degrees 7-11;
-  the bigrading is a candidate for the Kummer weights of K70 on CORE10.
-- First test: weights from the bigrading on one (AX)(i) line against M60's weights (K70), seconds; what matters is the
-  growth on a plane (K63). Related, not yet refereed: on (ii-a)'s lines M61 found K70's weights scaled by 2 against
-  the parameters faster (`swarm/M61/result.md` Sec. 4 item 1, Sec. 5 N1).
-- State: open.
+### I27. Full-jet closure at singular crossing fibres (source: R9 I27; `swarm/X40/REVIEW.md` verdict 2)
+- Carried over to round 11 (`rounds/R11/IDEAS.md`).
 
-### I21. The potential E as an exporter (source: `rounds/R9/IDEAS.md` I21; `swarm/M64/result.md` Sec. 9, J4)
-
-- Idea: export stage L as one unknown polynomial E (Delta E = d_z Phi, the rows are W0 d_z E and 2 W0 d_y E;
-  [[892a2711|Dictionary between M31's line rows and the jet-side fibre columns, stages 5-11 (M64)]]): the factor-2
-  redundancy of the raw rows and the c-jet elimination disappear by construction.
-- First test: build the stage-9 system of (AX)(i) this way and compare its size and terms with qexp's (hours).
-- State: open.
-
-### I22. Two charts instead of the guard line 8h0 + g0 = 0 for (ii-a) (source: `rounds/R9/IDEAS.md` I22; `swarm/M64/result.md` Sec. 9, J1)
-
-- Idea: at s0 = 0 the stage-5 row is 2(8h0 + g0) ni2 + (16h0 + g0) s1 + ...; pivot ni2 (needs 8h0 + g0 != 0) or s1
-  (needs 16h0 + g0 != 0), and from stage 7 on take (ni_n, s_(n-1)) together with a monomial minor. Two cores then
-  cover the plane off h0 g0 = 0 without a separate guard line (`swarm/M64/REVIEW.md` verdicts 4, 7).
-- First test: `swarm/M64/strata.py`-style elimination with s1, s2 forced as the stage-5/6 pivots; compare the core
-  size with M52's (minutes).
-- State: open.
-
-### I23. (AX)(i) on h0 = 0 through its low-stage functions (source: `rounds/R9/IDEAS.md` I23; `swarm/M64/result.md` Sec. 9, J2)
-
-- Idea: on h0 = 0 (inside D_ell where g0 (g0 + 4s0) > 0, so Theorem 1 needs it) the line system has functions from
-  stage 7 on (2 at stage 7 with 40 and 106 terms, 2 more at stage 8; `swarm/M64/runs/strata_h0_L9.txt`); eliminate
-  these small ones first for [[344bb284|(AX)(i) on the guard locus h0 = 0]], where M51's h0 = 0 core hit a degree-12
-  wall.
-- First test: Krull dimension and degree of the stage-8 system over the (g0, s0)-plane, then lines of the plane at
-  stage 10 with the stage-7/8 functions first.
-- State: open.
-
-### I25. X38's plane route on further planes, at stage 10, or over F_p(h0) (source: `rounds/R9/IDEAS.md` I25; `swarm/X38/REVIEW.md`, Open ends)
-
-- Idea: the X38 pipeline (line certificates -> plane certificate -> resultants -> F4 on the residual curve) decided
-  h0 = 3 at stage 11 mod p for about 100 core-h. Variants: (a) another plane, to see whether the residual is again a
-  conic (U13); (b) stage 10 on h0 = 3 with CORE10's weighted support (2888 columns, d 3376 on a line: about twice the
-  degrees); (c) certificates over F_p(h0) for the family of planes (special planes then finitely many); (d) a second
-  exporter (e50) on the conic.
-- First test: (a) on h0 = 1 or 5, degasc and degasc_r7 line certificates on one in-plane line (minutes): do their
-  denominators share the two roots predicted by either extension in U13? (b) one vertical-line sample of CORE10 at
-  stage 10 on h0 = 3 for the cost law; (d) e50 or CORE10 at stage 10 on the parametrised conic with heavier Kummer
-  weights, one run of at most 30 min.
-- State: (a) done by M69's prior-art check, refereed (`swarm/M69/REVIEW.md`): the residual on every plane h0 = c is
-  the section of U13's quadric cone (CLAIM, verdicts 1-2; the referee's prediction on h0 = 7 held). (c) walled by
-  size: the certificates have degree 1595-1603 in h on a line where only h moves (CLAIM, verdict 5), so certificates
-  over F_p(h0) need about 1600 planes' worth of samples (heuristic estimate); one more plane costs about 100 core-h
-  and decides one value of h0 mod p. (c) and further single planes closed (the user, 22 Nov: no second-plane
-  campaign; Z is not known to lie in finitely many planes). (b), (d) open.
-
-### I26. The prescribed contact derivative on the smooth stage-9 family (source: `rounds/R9/IDEAS.md` I26; `swarm/X40/result.md` Sec. 7 item 4; `swarm/X40/REVIEW.md`)
-
-- Idea: X40 computed the stage-10 image and the affine source along a frozen-(h, g, s) arc in two different fibre
-  cuts (fixed Cartesian low 4-jet; fixed five line coordinates) but not along the re-centring direction. Identify the
-  two cuts with their affine sources through M64's dictionary (with its a-derivative and the eliminated
-  reconstruction terms), then impose the contact tangent D_tau f_j = f_(j+1) - (w + j) k1 f_j (h, g, s moving) on the
-  smooth family of [[e6dbe69f|Bounded stage-9 continuation at smooth crossing fibres (X40)]], and read off which
-  a-order carries M63's F5 (with Omega).
-- First test: at X40's rational sheet ((3, 5, 7) mod 65521), finite-series blocks with `swarm/X40/arc_linear.py`
-  through a^3 (lower pivots 1, 3 and output orders 1, 2 fix the precision needed), minutes.
-- State: open.
-
-### I27. Full-jet closure at singular crossing fibres (source: `rounds/R9/IDEAS.md` I27; `swarm/X40/result.md` Sec. 7 item 5; `swarm/X40/REVIEW.md` verdict 2)
-
-- Idea: X40's closure lemma makes every sheet of a smooth crossing fibre a bounded limit of regular stage-9 jets; only
-  at singular fibres (s0 = 0 with its symmetric excess component, h0 = 0, nonreduced fibres such as the degenerate
-  fibres of U8) can the closure of the regular locus (with h, g, s varying) cut out a proper subset and give a new
-  necessary condition. A failed Jacobian test there is no exclusion: it needs a local deformation analysis.
-- First test: the Jacobian rank of the 56 raw rows (`swarm/X40/full_jet_arc.py` adapted to the point, seconds) at a
-  rational point of M52's 338 non-symmetric stage-9 jets on s0 = 0 and at a sheet of a nonreduced fibre of the M63
-  census; rank 37 there means the point continues and the route is empty at it.
-- State: open.
-
-### I28. (i) on the non-rigid surface H as four collinearity conditions (source: `rounds/R9/IDEAS.md` I28; `swarm/M65/result.md` Sec. 4.4, 7 N1; `swarm/M65/REVIEW.md` verdict 6)
-
-- Idea: on H = {det S = 0} one combination of F1..F5 (the left null vector of the stage-9 matrix M_0) vanishes
-  identically, and y extends iff the re-centring class [xi_0] is proportional to the kernel vector [n] in X_0 / X_f:
-  four conditions on a surface. A plane elimination could add det S (or the bordered null-vector system) and drop one
-  function; on the curve E_T only three scalar conditions are left. (A heuristic reading: the counts below are
-  unchecked.)
-- First test: check the counts (dim X_0 = 9, dim M_0(X_f) = 4) and the vanishing combination at one F_p-point of H
-  with M40's engine (minutes); then compare the F4 degree of {stage 9, det S, four functions} with CORE10 on a line.
-- State: open. M68's prior-art check (22 Nov) reads M40 Theorem 2 (ae63ff29, proved) as a container: every stage-10
-  jet's truncation lies in E_T, so the parameters where (i) fails lie in pi(E_T), expected to be a curve (M40 Sec. 5;
-  locally M65's square system at h0 = 1): (i) is a statement along a curve. Computing E_T was walled in round 8 at
-  3 GB (det M with 5e4 terms at a slice; the kernel form crashed msolve at 2.1 GB; `swarm/M60/PRIOR_ART.md`).
+### I28. (i) on the non-rigid surface H as four collinearity conditions (source: R9 I28; `swarm/M65/REVIEW.md` v6)
+- Set aside: superseded by the container (dd5bb762, 30948700; I34); computing E_T is walled (I44).
   `swarm/M68/PRIOR_ART.md`.
 
-### I29. Certified real exclusion of stage-10 jets on compact boxes of D_ell (source: `rounds/R9/IDEAS.md` I29; `swarm/M65/result.md` Sec. 7 N2)
+### I29. Certified real exclusion of stage-10 jets on compact boxes of D_ell (source: R9 I29)
+- Set aside: boxes miss the edges and need completeness; the real route is E_T(R) (I56; `rounds/R10/STRATEGY_i.md`
+  Sec. 5).
 
-- Idea: CORE10's real cover is cheap to certify on (0.2 s per 8 x 8 evaluation, Krawczyk in seconds; parametric
-  Krawczyk in mpmath, `swarm/M65/review/ref_iv_transport.py`): exclude real stage-10 jets over a compact box of the
-  wedge g > 0, v > 0 sheet by sheet, with parameter intervals. Evidence only: it cannot reach the boundary planes or
-  infinity, and sheet completeness needs a certified real root count at the box's points.
-- First test: one box of relative width 1e-3 around (1, 6, 3/5) (66 real sheets): time the parametric certificate per
-  sheet and per row.
-- State: open.
+### I31. Y' from H, exactly: certify the pitchfork (source: R9 I31; `swarm/M66/REVIEW.md` verdicts 9-10)
+- Set aside: general axis jets (Theorems G, G*), outside the goals; leads in `knowledge/attempts.md`, (AXG'_10).
 
-### I31. Y' from H, exactly: certify the pitchfork (source: `rounds/R9/IDEAS.md` I31; `swarm/M66/result.md` Sec. 5.2-5.3, 9 J7; `swarm/M66/REVIEW.md` verdicts 9-10)
+### I32. Certified exclusion on boxes of Y' with the odd weight (source: R9 I32; `swarm/M66/REVIEW.md` v6, v12)
+- Set aside: as I31.
 
-- Idea: if the real non-invariant stage-9 components are the symmetry-breaking branch of the invariant family along
-  H = {det M = 0}, their germ along H is computable in the exact invariant model (the kernel field n(e) from M(e),
-  then the second-order coefficients of the Lyapunov-Schmidt equation), and (AXG'_10) near H becomes a statement on
-  H. Round 9 (M66, numerical): Y'-type branches leave the invariant family at three real points of H; 2 of M36's 21
-  samples of Y' connect to H, 15 stop at folds.
-- First test: Krawczyk on the bordered system at one of M66's three real points of H (or M56's certified ones), then
-  a Newton-Kantorovich ball for a branch jet at small t; multiprecision continuation from M36's two certified jets to
-  H (float64 stalls at folds, `swarm/M66/b4_curve.py`). Hours.
-- State: open.
+### I33. The odd constant-coefficient towers as a filter (source: R9 I33; `swarm/M66/result.md` Sec. 2.5)
+- Set aside: as I31.
 
-### I32. Certified exclusion on boxes of Y' with the odd weight (source: `rounds/R9/IDEAS.md` I32; `swarm/M66/result.md` Sec. 4.2, 6.3, 9 J2, J5; `swarm/M66/REVIEW.md` verdicts 6, 12)
+### I34. E_T as the container of (i)'s failure set (source: `swarm/M68/PRIOR_ART.md`; `swarm/M70/PRIOR_ART.md`)
+- Tested by M70: partly worked: the container is exact (dd5bb762, then 30948700), E_T is not small (29d8475f).
+  `swarm/M70/REVIEW.md`, `rounds/R10/container_theorem.md`.
 
-- Idea: `swarm/M66/c2_cert10.py`'s method (rank of the fibre block on a box plus a fibre-constant coefficient of
-  Phi_6) excludes stage-10 extension on boxes of real stage-9 jets; with the odd weight exp(a x~) of Theorem G* the set
-  to exclude is the 2-fold {A_a = 0} of Y', with a free parameter a, and no invariant jet is in scope. Evidence only:
-  boxes never reach the boundary or infinity, and completeness of the real components is open (I31).
-- First test: a box around one of M36's certified jets (parametric Krawczyk over a small range of the frozen
-  coordinates, then the six z^>=4 coefficients over the box); time per box. An hour.
-- State: open.
+### I35. (L13)-type symbolic identity for M35's line system with pressure (source: `swarm/M71/result.md` Sec. 8 I-a)
+- Set aside: trust base of Theorem A_p (pressure), outside the goals; the gap is recorded in 992e4afc.
 
-### I33. The odd constant-coefficient towers as a filter (source: `rounds/R9/IDEAS.md` I33; `swarm/M66/result.md` Sec. 2.5, 9 J3)
+### I36. The Count of M25 Prop. 2 from M64's syzygy, at all stages (source: `swarm/M71/REVIEW.md` verdict 15)
+- Set aside: Theorem 1 uses only the part M71 proved (0daabb1d); this would upgrade e3024e53, which it does not use.
 
-- Idea: the coefficients [z^c] Phi_c (the axis derivatives of the stage-4 condition) and the other z^>=4 coefficients
-  of Phi_6 annihilate the fibre at general axis jets without any pivot: six polynomial functions of the jet that every
-  non-invariant stage-10 jet satisfies (three at stage 9, one at stage 8). A cheap necessary subsystem for unreduced
-  certified numerics or a filter after a solve; an F4 formulation is the analogue of I17.
-- First test: evaluate them on M36's samples and on the branch jets of I31 (done for [z^6] at 25 jets, M66 Sec. 4.1);
-  then one F4 run of these six with stage 9 on a 2-parameter slice meeting Y', locally first (K70).
-- State: open.
+### I37. M71's Cartesian engine as a second engine for M27's engine at level 5 (source: `swarm/M71/result.md` I-c)
+- Set aside: a second engine for CLAIM-level line evidence (c708dfbd); it moves no boundary of Theorem 1
+  (`rounds/R10/STRATEGY_i.md` Sec. 5).
 
-### I34. E_T as the container of (i)'s failure set (source: `swarm/M68/PRIOR_ART.md` (3), Recommendation; `swarm/M70/PRIOR_ART.md`)
+### I38. Fact E in full for exporters at general (non-axis) points (source: `swarm/M71/REVIEW.md` verdict 9)
+- Set aside: general-point exporters (Theorems G, G*), outside the goals.
 
-- Idea: by M40's reduction of the support (Theorem 2, ACCEPTED), every stage-10 counterexample to (i) lies over
-  pi(E_T), the parameters of the stage-9 jets where M40's test fails; if pi(E_T) is a computable curve, (i) becomes a
-  one-parameter problem (K65) and the failure set an explicit curve.
-- First test: done by M70's prior-art check (CLAIM, unrefereed): the reading holds for the failure set F (not for
-  generic validity's Z); the odd sector has a small core (22 of C's 26 pivots monomial, rank C <= 26 identically, a
-  6 x 6 matrix N; E_T = two rank conditions); E_T is a curve by plane censuses mod 37, 43 and M40's mod 53; a new E_T
-  point (23, 26, 11) mod 43, excluded by stage 10; E_T itself not computed (msolve crashed at 3-6 GB on the plane
-  h = 1 and on lines).
-- State: tried by M70: partly. The container is exact (a corollary of Theorem 2, h0 = 0 included; lemma dd5bb762) and
-  E_T's structure is exact on M56's Q-model (rank C <= 26 everywhere, the 6 x 6 odd core N, the 5-unknown even core,
-  K45 closed on h g s != 0; the h = 0 chart), but E_T is not small: its components through the two known F_p-points
-  have degree >= 126 (mod p), and no local F4 form computes it on a line. The cluster tests (M70/ET_LINES, ET_PLANES,
-  ET_H0) are pending. `swarm/M70/result.md`, `swarm/M70/REVIEW.md`.
+### I39. (AX)(i) on h0 = 0 by Theorem 2 alone: E_T at h = 0 (ET0) (source: `swarm/M70/REVIEW.md` verdict 5)
+- Tried as M70/ET_H0: no answer (80000 s limit, F4 degree 10-11; `rounds/R10/JOBS.md`). Carried over to round 11
+  (`rounds/R11/IDEAS.md`), with I23 and I59's rerun.
 
-### I35. (L13)-type symbolic Cartesian identity for M35's line system with pressure (source: `swarm/M71/result.md` Sec. 8 I-a; `swarm/M71/REVIEW.md`)
-
-- Idea: do for [[992e4afc|M35's line system with pressure]] what M71 did for M25: a Cartesian engine for M35's
-  system (S) parametrised by its line functions (vacuum's plus the two profiles), recomputing the geometric line data,
-  and the level-1 and level-3 output of M35 as exact symbolic identities at a general point. This is the standard M35's
-  referee named (M35 REVIEW v2) and would lift Theorem A_p's footing from "in outline" as M71 lifted Theorem 1's.
-- First test: about an hour: extend `swarm/M71/m71eng.py` (B = grad chi replaced by M35's fields) and check M35's
-  level-1 polynomial at one general point symbolically, as `symb_L13.py` does for R1 (0.2 s there).
-- State: open (the user put it out of M71's scope, 22 Nov).
-
-### I36. The Count of M25 Prop. 2 from M64's syzygy, at all stages (source: `swarm/M71/result.md` Sec. 8 I-b; `swarm/M71/REVIEW.md` verdict 15)
-
-- Idea: prove M25's "Count" (at normal level n: n - 1 conditions from T, one from D) for all n from M64's syzygy
-  A'.grad(T/W^2) = B.grad(D/W^2), as M71 proved Prop. 2 (i) for all n from the principal symbol; its degree-0 part on l
-  is Re E1 = 0 (exact, M71). It would move the rest of Prop. 2 out of
-  [[e3024e53|M25's line system: the rest]] (in outline) and explain why one D-condition per level survives.
-- First test: the degree-1 part of the syzygy on l against M25's level-3 statement Prop. 5 (c) ("no second
-  condition"), symbolically with `m71eng.py` (minutes).
-- State: open.
-
-### I37. M71's Cartesian engine as a second engine for M27's engine at level 5 (source: `swarm/M71/result.md` Sec. 8 I-c)
-
-- Idea: [[c708dfbd|M27's engine]] (M25's pjet2 on `linesys.py`) is open, cross-checked only at samples mod p. A
-  Cartesian engine parametrised by the line functions computes T, D to normal degree 3 with all jets symbolic in
-  0.2 s; normal degree 5 (level 5, nominal stage 9), symbolically or at exact rational points, would check pjet2's
-  level-5 conditions on a second engine and put M27's CLAIM-level facts on two engines.
-- First test: `m71eng.py` at total degree 9 at one rational point; size and time; compare one level-5 row.
-- State: open.
-
-### I38. Fact E in full for exporters at general (non-axis) points (source: `swarm/M71/result.md` Sec. 8 I-d; `swarm/M71/REVIEW.md` verdict 9)
-
-- Idea: M71's Lemmas S, R hold at every point with B, k, W != 0: the stage-w block is 2 W0 times a matrix triangular in
-  m with diagonal (1/2)(1 - i a0) m(m-1)(m-2)(m-3). An exporter at general points (Theorems G, G*; (P_G)-type
-  statements) therefore has Fact E in full, but a real exporter pivoting on real rows meets the 2 x 2 blocks of
-  1 - i a0, i.e. the non-monomial guard 1 + a0^2 (no real zero), unless it pivots on complex combinations.
-- First test: run a general-point export (M66's or X39's) with its pivot log and check that its pivots are
-  W0 (1 - i a0)-type blocks and nothing else (minutes).
-- State: open.
-
-### I39. (AX)(i) on h0 = 0 by Theorem 2 alone: E_T at h = 0 (ET0) (source: `swarm/M70/result.md` Sec. 4, 8 I-a; `swarm/M70/REVIEW.md` verdict 5)
-
-- Idea: at h = 0 M70's exact chart leaves the even system overdetermined by one (jets only over a curve C0) and a
-  12 x 11 odd core N0; E_T at h = 0 (ET0: the even core, N0 [w; v] = 0 with e7_5 and nine w as unknowns, g s z = 1) is
-  24 equations in 23 unknowns. If it is inconsistent, (i) holds on the open guard locus h0 = 0 (fact 344bb284) by
-  Theorem 2, without stage 10.
-- First test: running as the cluster request M70/ET_H0 (ET0 at 65521, 65519; the even core as control). Add
-  `h0_chartA_p65521.ms` (Pi != 0 at all, expected finite and non-empty) as the control of the N0 part (K64), and a
-  second engine (JetSys, or M40's full M) at chartA's points before the fact changes. If ET0 is not [1], its finitely
-  many points need pointwise stage-10 tests.
-- State: being tried (request M70/ET_H0).
-
-### I40. Newton branches as a degree probe for other exceptional loci (source: `swarm/M70/result.md` Sec. 8 I-b; `swarm/M70/REVIEW.md` verdict 6)
-
-- Idea: at a smooth F_p-point of a square system along a curve, Newton lifting gives the branch to t^8192 in seconds
-  and a dense rank bounds its degree (K73). Apply it to E_q of (ii-a), to the curve C0 of h0 = 0, to H's plane
-  sections, to C_B of M52; a structured Hermite-Pade solver would push the bound past degree 125.
-- First test: C0 at one of its 26 F_31-points (the even core at h = 0 with (g, s) as unknowns; minutes).
-- State: open for C0, H, E_q, C_B. For E_T itself moot: its component through M65's jet has at least 183889 points
-  over h = 1 (M79, numerical), far past any dense relation finder. Where a regular complex or real point is known,
-  numerical monodromy (K79) measures a fibre directly (`swarm/M79/REVIEW.md`).
+### I40. Newton branches as a degree probe for other exceptional loci (source: `swarm/M70/REVIEW.md` verdict 6)
+- Set aside (M70's referee's idea): moot for E_T (I44); C0, H, E_q, C_B lie on no planned route; the method is K73,
+  over C K79.
 
 ### I41. Stage 10 along an E_T branch (source: `swarm/M70/result.md` Sec. 8 I-c)
+- Tested by M73's prior-art check: answered: all five F_i are non-zero at both E_T jets (CLAIM).
+  `swarm/M73/REVIEW.md` verdicts 2-4.
 
-- Idea: compose CORE10's five informative stage-10 functionals F1..F5 (M63) with M70's Newton branch of E_T; their
-  t-adic valuations at the two known F_p-points measure how close E_T comes to a stage-10 jet, and a common zero of
-  all five along a branch would be a counterexample candidate.
-- First test: seconds per branch (the branches are pickled by `et_newton.py`; F1..F5 in M40's engine,
-  `swarm/M63/e4_functions.py`). Tests a neighbourhood of two points only, not the curve.
-- State: tried by M73's prior-art check (no lane): answered. At both E_T jets every F_i is non-zero (M40's engine;
-  F1..F4 also from CORE10's rows through M63's identification, verified at all 536 jets of each slice), so all
-  valuations are 0: no F_i vanishes identically on either component, which the values alone decide (CLAIM, exact mod
-  43 and 53 at two points; the reading ACCEPTED; `swarm/M73/REVIEW.md` verdicts 2-4). The rest is M70's stage-10 step
-  at the ET_PLANES points: record F1..F5 per orbit, CORE10 as second engine (`swarm/M73/MISSION.md`, contingent).
-
-### I42. The odd stage-10 block: M40's (R) one stage up as an identity (source: `rounds/R10/panel/answer_opus.md` Sec. 3; `rounds/R10/panel/SHORTLIST.md` R3)
-
-- Idea: linearise the odd rows of stage 10 in M40's engine and reduce them by M70's monomial-pivot staircase; either
-  the odd sector is square again (stage-10 analogues of H and E_T, with a dimension count) or a jet-independent row
-  isolates (dP, du11), which would give (i) at stage 11 on h g s != 0 by an identity, as rank C <= 26 did at stage 9.
-  Never computed (the odd core N, e5f61417, is stages 4-9).
-- First test: `Model(p, LTOP=10)` of `swarm/M40/m40_engine.py` plus `swarm/M70/oddcore_q.py` at one large prime; about
-  1 h, 3 GB. Kill: every row that sees (Pp, q11) also sees another odd column.
-- State: tried by M74's prior-art check (no lane): did not work, both alternatives fail; refereed (CLAIM, exact mod p,
-  M40's engine only; reproduced). The odd stage-10 block is overdetermined by 9, every row of its 15 x 6 core sees all
-  six columns, and no jet-independent row in (dP, du11) exists (the referee's step: three coordinate-space points with
-  independent Pi10 = span(v)); Pi10 lies in Pi9, and over E_T "v in Pi10" is an affine 9 x 2 system, inconsistent at
-  both known E_T jets ([[049269e1|Odd stage-10 block of M40's model (M74)]]; K71). `swarm/M74/PRIOR_ART.md`,
-  `rounds/R10/CHECKS_REVIEW.md` verdicts 1-3.
+### I42. The odd stage-10 block: M40's (R) one stage up as an identity (source: `rounds/R10/panel/SHORTLIST.md` R3)
+- Tested by M74's prior-art check: did not work (049269e1). `rounds/R10/CHECKS_REVIEW.md` verdicts 1-3.
 
 ### I43. The s0 -> 0 face through X41's real Gamma11 pairs (source: `rounds/R10/panel/SHORTLIST.md` #2)
+- Tested by X41 (answered at the constructed points) and M75 (partly); the rest went to I47-I52.
+  `swarm/X41/REVIEW.md` verdicts 7, 8, 14; `swarm/M75/REVIEW.md`.
 
-- Idea: after X41's LEMMAs are refereed, ask whether its elliptic real Gamma11 pairs lie in the 1612-point Galois
-  orbit (so the quadratic rigidity seen mod 37 transfers) and whether the first-order kernel at each is obstructed at
-  second order: the only explicit places in the closure of D_ell where a stage-11 failure could start.
-- First test: membership of the pairs in the orbit from X41's RUR data; the second-order ranks at a second reduction.
-- State: answered for the constructed points by X41 and its referee: all 68 real constructed pairs (38 elliptic,
-  among them the four of `swarm/X41/real_gamma_points.md`) are in the orbit, and the full stage-11 germ is symmetric
-  at each with (h0, g0) and a8 moving ([[3806c377|Constructed Gamma11: 1612 pairs in one Galois orbit (X41)]],
-  [[812095de|Local rigidity at the constructed Gamma11 backgrounds (X41)]]; `swarm/X41/REVIEW.md` verdicts 7, 8, 14).
-  Remainder (where else Z_11 can reach s0 = 0 through the symmetric family) tried by M75 (Fable, 23 Nov): partly
-  worked. (1) The v_s0 = 0 half of J11: exact off a curve d(r, z) = 0 of X41's chart at every background
-  ([[f835a25f|The v_s0 = 0 half of J11 is injective off a curve of X41's chart (M75)]], ACCEPTED), exact at five
-  rational points, mod p on the five excluded lines (h0 = 0 modulo the tail) and on the whole chart (M75/LEAVES);
-  then exact on the five lines and off finitely many chart points by M76 ([[eae5508f|The v_s0 = 0 half of J11 on
-  the five lines outside X41's chart (M76)]], [[b10530d6|The v_s0 = 0 half of J11 is injective off finitely many
-  points of X41's chart (M76)]]; left: the finite set, I49); the half fails at stage 9 ([[a2ecf21b|The v_s0 = 0
-  half fails at stage 9 (M75)]]).
-  (2) Escape: the face system's leading systems decide nothing (K78); with a7 or a6 the lowest growing background it
-  reduces to I48 or its stage-9 analogue (or a failure of the v_s0 = 0 half at stage 10 or 9); a2..a5 lowest: I52.
-  `swarm/M75/result.md`, `swarm/M75/REVIEW.md`. The non-constructed points of Gamma11: I47.
+### I44. E_T's size and one plane section, lifted along h (source: `rounds/R10/panel/SHORTLIST.md` R1, R2)
+- Tested by M79: did not work as a route (902f1626, edc3b52d); its real points led to I56. `swarm/M79/REVIEW.md`
+  verdicts 1-6.
 
-### I44. E_T's size and one plane section, lifted along h (source: `rounds/R10/panel/answer_opus.md` Sec. 1-2, `answer_astra.md` route 1, `answer_fable.md` Sec. 0; `rounds/R10/panel/SHORTLIST.md` R1, R2)
-
-- Idea: split a plane section of E_T into Frobenius orbits, lift each along h by Newton and decide whether F1, F2 have
-  a common zero anywhere on E_T mod p; its real points seed a certified real atlas of E_T over D_ell. The size D_T of
-  a section decides the cost: Opus assumes 126-500 (126 is a lower bound, 29d8475f), Fable estimates 1e5-1e6 by a
-  Porteous count (heuristic).
-- First test: M70/ET_PLANES P31's answer; if it fails like P43, a numerical-monodromy count of D_T from M65's
-  certified E_T jet (about a day). Kill: D_T above about 5000.
-- State: tried by M79 (numerical monodromy from M65's jet): did not work as a route: the section is far beyond the
-  kill line. E_T has more than 10^4 points over h = 1 (exact, the referee's certificates of M79's points), its
-  component through M65's jet at least 183889 (numerical), a few 1e5 (heuristic); route 1 would cost 2e4-9e4 core-h
-  on that component alone, and P31 is not expected to finish (cancel it). Its real points (1130, 434 in D_ell) are
-  I56. `swarm/M79/result.md`, `swarm/M79/REVIEW.md` (verdicts 1-5, Open ends). M74's add-on is moot with the route.
-
-### I45. Edges of Z in D_ell: parameter infinity, v -> 0, g -> 0 (source: `rounds/R10/panel/answer_fable.md` Sec. 5; `rounds/R10/panel/SHORTLIST.md` #4)
-
-- Idea: find where the failure set (or E_T(R)) can reach the boundary of D_ell; if only at explicit finite sets, what
-  is left of (i) is a compact real question (I29).
-- First test: the leading-order system of stage 9 + F1..F4 along rays (h0, g/eps, s/eps) in D_ell on a Kummer-weighted
-  line (K70); about 1 h. The filter's single-weight top test was inconclusive (`rounds/R10/panel/work_filter/`).
-- State: open; panel filter's shortlist #4.
+### I45. Edges of Z in D_ell: parameter infinity, v -> 0, g -> 0 (source: `rounds/R10/panel/SHORTLIST.md` #4)
+- Carried over to round 11 (`rounds/R11/IDEAS.md`), merged into I56 (the edges of E_T(R) in D_ell).
 
 ### I46. Panel routes set aside (source: `rounds/R10/panel/SHORTLIST.md` R4-R9)
+- Set aside by the panel filter; the reason for each route is in `rounds/R10/panel/SHORTLIST.md`.
 
-- Idea: elliptic Positivstellensatz with variable multipliers (Astra 2); integrality lemma, exactness by reduction mod
-  p (Fable 1); the pair-locus curve with proved dimension (Fable 2); Galois-orbit reading of the census (Fable 3, Opus
-  Sec. 5); drop-plane, h = s and F_(p^2) failure searches; compression of X38's certificate matrix (Astra).
-- First test: see `SHORTLIST.md`; the filter's Hensel lifts (exact mod p^24, CLAIM) show the census triple hits on
-  drop planes are simple zeros that lift off the plane, refuting the "small orbits on drop planes" reading.
-- State: set aside by the panel filter (reasons per route in `SHORTLIST.md`): the Positivstellensatz has no sign of
-  small support; the integrality lemma is a rigour upgrade at rational points (one referee hour, with X41's
-  referee); the pair locus is superseded by E_T (dd5bb762) and L31; census readings are evidence only; h = s is merged
-  into I44.
+### I47. Locate the non-constructed points of Gamma11 (source: `swarm/X41/REVIEW.md` verdict 3)
+- Set aside (X41's referee's idea): it decides no point of D_ell (X41 REVIEW verdict 1); the user chose M81 over it
+  (23 Nov); X41's runs for it did not finish. Reopen only as Route C's input at s0 = 0 (`rounds/R10/STRATEGY_i.md`).
 
-### I47. Locate the non-constructed points of Gamma11 (source: `swarm/X41/result.md` Sec. 4, 5; `swarm/X41/REVIEW.md` verdict 3)
+### I48. Where the stage-10 quadratic obstruction vanishes on the nine-sheeted cover (source: X41 REVIEW verdict 13)
+- Tested by M77's prior-art check: no zero at census level (bb4140b9, CLAIM); local near L, no lane carried; the
+  plane run M77/Q2PLANE goes to bb4140b9 (an orchestrator item). `rounds/R10/CHECKS_REVIEW.md` verdicts 4-6.
 
-- Idea: X41's finiteness proof leaves explicit finite implicit containers for normalized stage-11 resonances with
-  nonzero low-normal offsets (T = 0, A18 = 0, 7r + z - 24 = 0 or r = 3, the off-T resultants); decide whether any
-  actual point lies in them, and if so whether it is real, elliptic and rigid. Without it, Gamma11 is finite but not
-  known: these are the only places near L (besides h0 = 0) where a stage-11 failure could still reach s0 = 0.
-- First test: X41's rank-3 common-root circuit on the T branch (`swarm/X41/T_rank3_same_sheet.md`: a norm of
-  degree <= 129 whose 130 values were never expanded), then the A18 and off-T containers fibre by fibre; the direct
-  44-row plane died at 64 GB (`sigma11_T_actual_plane`). A pipeline lane (Opus), cluster for the norm expansion.
-  Tried and negative (M75's Idea A, CLAIM mod 47 and 65521): the monomial linearisation of the normalized system (K77)
-  gives no container, the constant column never enters the row space (rank 32 with and without it); it would need
-  rows multiplied by background monomials (a higher Macaulay degree).
-- State: open; candidate lane after M75.
+### I49. The v_s0 = 0 half on all of X41's chart (source: `swarm/M75/REVIEW.md` verdicts 3, 6)
+- Tested by M75, M76 and M80: worked (5dcb6653 proved). `swarm/M80/REVIEW.md` verdicts 1-7.
 
-### I48. Where the stage-10 quadratic obstruction vanishes on the nine-sheeted resonance cover (source: `swarm/X41/MISSION.md` item 3; `swarm/X41/REVIEW.md` verdict 13)
+### I50. The v_s0 = 0 half on the five lines outside the chart, exactly (source: `swarm/M75/REVIEW.md` verdict 4)
+- Tested by M76: worked (eae5508f). `swarm/M76/REVIEW.md` verdicts 1-3.
 
-- Idea: at each of the nine generic stage-10 resonant backgrounds the second-order class Q(v, v) mod
-  [J | D_a J v | D_hg J v] is a function on the nine-sheeted cover over the (h0, g0)-plane; it is nonzero at the nine
-  over (1, 6) (exact, X41 turn 1), hence off a proper curve. Its zero curve is where a stage-10 branch could leave
-  L (a curve or finitely many points); with the cover's S9 monodromy one norm over the cover describes it. A stage-10 local statement near L
-  off an explicit curve would follow. Also decides the regime "a7 the lowest growing background" of stage-11 escape
-  along L (M75's product-coordinate reduction, `swarm/M75/REVIEW.md` verdict 11), together with the v_s0 = 0 half of
-  J10 (not proved generically; exact at five points, CLAIM on lines).
-- First test: the class at random rational (h0, g0) mod p on all nine sheets (prior/second.py at L = 10), then a norm
-  over the rank-9 basis of `swarm/X41/candidate_free_basis.md`; minutes per point.
-- State: M77's prior-art check, refereed (CLAIM, census; reproduced at p = 101, cross-checked by X41's second.py at a
-  new sheet): the second-order class vanishes at none of 68214 F_p-sheets of the nine-sheeted cover (p = 101-127, 668
-  branch points), with (h0, g0) fixed or moving; the full fibre is [1] at points mod 65521, 65519, 101; special lines
-  obstructed at 40 points each. I48's premise (a zero curve) is wrong at census level; the statement is now
-  [[bb4140b9|The stage-10 second-order class has no zero on the normalized resonances (M77)]] (open). "Not a multiple
-  of one scalar" is overstated (`rounds/R10/CHECKS_REVIEW.md` verdicts 4-6, Errors 4). The plane version (h0, g0
-  symbolic, two primes) runs on the cluster (M77/Q2PLANE, `JOBS.md`); the lane (`swarm/M77/MISSION.md`) waits for it.
+### I51. A stage-independent linear criterion for the v_s0 = 0 half (source: `swarm/M75/result.md` Sec. 5, Idea B)
+- Set aside (M75's referee's entry): first-order structure at s0 = 0 for every stage, where Theorem 1 needs one
+  stage (5dcb6653 at stage 11); decides no point of D_ell (`rounds/R10/STRATEGY_i.md` Sec. 5).
 
-### I49. The v_s0 = 0 half on all of X41's chart (source: `swarm/M75/result.md` Sec. 1, 6 item 1-2; `swarm/M75/REVIEW.md` verdicts 3, 6)
+### I52. Escape along L with a2..a5 the lowest growing background: the quadratic terms (source: M75 REVIEW v9-11)
+- Tested by M78's prior-art check: answered negatively at generator level (edcba67e). `rounds/R10/CHECKS_REVIEW.md`
+  verdicts 7-9; its follow-ups only if the edge s0 = 0 matters (Open ends there).
 
-- Idea: the half on X41's chart exactly, everywhere. Mod p it is done (M75/LEAVES: the whole chart [1] at two primes);
-  exactly it holds off a curve (M75), now off a finite set F of (r, z) (M76); left: locate F, or make every exceptional
-  set univariate (r the only parameter), and decide each point or rational r-line by the one-parameter method.
-- First test: the cluster job M76/CHARTELIM (`swarm/M76/cluster/README.md`); locally, more `chart2_elim.py` orders
-  (2-3 min each) with `fmeasure.py` (mod p) to see which factor pairs carry F.
-- State: tried by M75 (generic exact; mod p on the whole chart, M75/LEAVES), M76 (partly: exact off a finite set F
-  of (r, z), [[b10530d6|The v_s0 = 0 half of J11 is injective off finitely many points of X41's chart (M76)]]) and
-  M80: worked. F was not located but decided at once (knowledge K80): rank 96 = generic rank of the A2-Macaulay matrix
-  at every reduction mod 2^61 - 1 of a point of F, every point of F integral there (l-adic Newton polygons), so
-  [[2b24f666|The v_s0 = 0 half of J11 at the finite set F of X41's chart (M80)]] and [[5dcb6653|The v_s0 = 0 half of
-  J11 along the symmetric jets is injective]] are proved. `swarm/M80/result.md`, `swarm/M80/theorem.md`,
-  `swarm/M80/REVIEW.md` verdicts 1-7.
-
-### I50. The v_s0 = 0 half on the five lines outside the chart, exactly (source: `swarm/M75/result.md` Sec. 6 item 2a; `swarm/M75/REVIEW.md` verdict 4, Open ends)
-
-- Idea: on g0/h0 = -16, -8, 2, 8 and h0 = 0 (modulo the tail) the linear criterion of K77 holds generically (referee:
-  rank difference = number of low unknowns at random (tau, a2) mod p on all five lines); repeat M75's Prop. 2 on X41's
-  line reductions over Q[tau, a2] (fraction-free eliminations with recorded contents, several orders, gcds), then the
-  finitely many exceptional tau by Singular over Q (with the minimal polynomial of tau if irrational).
-- First test: `swarm/M75/macelim.py` adapted to `swarm/X41/runs/guard11_<line>.json.gz` (an hour); a direct Singular
-  module std over Q[tau, a2] on h0 = 0 gave no answer in 600 s (`swarm/M75/review/line_lin.py`).
-- State: tried by M76: worked. Exact at every tau != 0 and every background ([[eae5508f|The v_s0 = 0 half of J11 on
-  the five lines outside X41's chart (M76)]], ACCEPTED), footing qexp's J (an exact replay of X41's line reductions).
-  Route: a2 linearised too (Macaulay rows, K = 2), so contents are univariate and the common factors of a few orders
-  (degree <= 2) are decided by exact rank tests over Q(tau0) (K77); the brief's bivariate resultants were not needed.
-  `swarm/M76/theorem.md` Secs. 0-4, `swarm/M76/REVIEW.md` verdicts 1-3.
-
-### I51. A stage-independent linear criterion for the v_s0 = 0 half (source: `swarm/M75/result.md` Sec. 5, Idea B, unexplained (3))
-
-- Idea: explain from M64's dictionary why the row space of the linearised stage-11 matrix contains the three low
-  unknowns (rank differences 0, 2, 3 at stages 9, 10, 11; coranks 6, 5, 5; five free monomial unknowns at stage 11)
-  and prove it for every stage L >= 11: a generic first-order (ii) at all stages.
-- First test: the ranks of `swarm/M75/mac.py` at stage 12 (needs a stage-12 reduction of J), and the five free
-  monomials in M64's coordinates.
-- State: open; structural (Fable or Astra).
-
-### I52. Escape along L with a2..a5 the lowest growing background: the quadratic terms (source: `swarm/M75/result.md` Sec. 2.2, 2.5, 5 Idea C; `swarm/M75/REVIEW.md` verdicts 9-11)
-
-- Idea: in the blown-up system G = J(y)(1, xi) + s0 N(y, xi, s0) solve the leading order on weight cones of
-  (s0, xi, a) WITH the quadratic terms N (qexp gives them), first on the cone (1,0,1,1,0) (the direction of the
-  constructed family) and over the conic 18 g0^2 - 30 g0 h0 + 16 h0^2 = 1; decide whether a family of stage-11 jets
-  can reach s0 = 0 with a background running off. The regime n = 6 (a6 lowest) adds the stage-9 germs over the stage-9
-  (ii)-failure curve ([[a2ecf21b|The v_s0 = 0 half fails at stage 9 (M75)]]).
-- First test: the quadratic part of qexp's stage-11 conditions along L (`swarm/X41/prior/second.py` gives Q(v, v)) on
-  one cone over a generic (h0, g0), mod p; about 150 min (M75's estimate).
-- State: answered negatively at generator level by M78's prior-art check (no lane), refereed: every nonlinear
-  monomial of qexp's raw stage <= 11 conditions (116358, (h0, g0) symbolic over Q) has an exact dominator (same
-  condition, same background monomial, a shared normal), so along any arc with s0 -> 0 and the normals -> 0 the
-  quadratic terms are dominated and, in raw coordinates, the leading systems with N ARE the face leading systems
-  ([[edcba67e|Exact-background domination along L at stage 11 (M78 Lemma D)]], ACCEPTED), off 2964 explicit curves
-  (g0 = 4h0, h0 = 0, g0 = 2h0, 8h0 among them; not "about 2920": the stored list was cut) and finitely many points.
-  Corrections: M75's cone (1,0,1,1,0) and U24's conic are classes of X41's reduced face system, which Lemma D does not
-  cover; raw face cones without torus zeros are exclusions. K78 rewritten. Follow-ups if the edge matters (I45):
-  domination for X41's reduced rows (about 1 h), the corner g0 = 4h0. `swarm/M78/PRIOR_ART.md`,
-  `rounds/R10/CHECKS_REVIEW.md` verdicts 7-9, Errors 1-3.
-
-### I53. Near-axis periodicity at stellarator-symmetric points: does it force sigma'(phi0) = 0? (source: `swarm/S1/result.md` Sec. 4 P1; `swarm/S1/REVIEW.md` verdict 16, Open ends)
-
-- Idea: vacuum near-axis third order (and 4-5) on a stellarator-symmetric closed axis as a symmetric periodic orbit of
-  M23's flow (reversible under s -> -s; kappa, P', T even; kappa', P, P'', T' odd), meeting Fix(R) = {kappa' = P =
-  P'' = T' = 0} twice per field period; ask whether the periodic tower forces sigma'(phi0) = 0 at the symmetric
-  points, which on D_ell is s0 = 0 ([[2126543d|Jet dictionary at an axis-type crossing: torsion, Frenet shear, flux
-  Hessian, sigma' (S1, M32)]]). If it did, Theorem 1 for Boozer-quasisymmetric fields would need only (AX)(ii) and
-  Lemma F. It is Q8 [[4b1dee36|Q8. Near-axis closed non-planar curves at third order]] with stellarator symmetry; at a
-  symmetric point sigma'(phi0) is the function -nu + nu/kappa^4 - 2T/kappa^2 (eta = 1), not a free unknown.
-- First test: exact Taylor series of M23's flow from rational points of Fix(R), the even xi_k by series composition,
-  and the rank of their Jacobian in (kappa, P', T, nu, constants) as k grows (half a day, local); the sigma' question
-  only if non-helical symmetric solutions appear. Known walls: a local decision needs Taylor order 15-20 (M23);
-  X8 found no third-order solution in one stellarator-symmetric QA basin (CLAIM); X31 V2 (exact) on one symmetric
-  slice, which lies on sigma' = 0, gives only the helix.
-- State: set aside (the user, 11-23 10:40: dropped for now; physics explains the coordinates, not the obstruction, and P1 mostly repeats Q8; `swarm/S1/REVIEW.md` Open ends).
+### I53. Near-axis periodicity at stellarator-symmetric points (source: `swarm/S1/result.md` Sec. 4 P1)
+- Set aside by the user (23 Nov): physics explains the coordinates, not the obstruction; mostly Q8. S1 REVIEW.
 
 ### I54. The symmetric family's backgrounds as helical amplitudes (source: `swarm/S1/result.md` Sec. 4 P3)
-
-- Idea: over D_ell the symmetric jets are jets of straight-helically symmetric vacuum fields; write X41/M75's
-  backgrounds a2..a7 as the amplitudes of helical (Bessel) harmonics and read Gamma11, Sigma10 and U22-U24 in them.
-- First test: compute a2..a5 for one explicit helical field (`swarm/S1/helical_check.py` builds such fields) and
-  compare with qexp's background parametrisation (half a day).
-- State: open, low priority (S1).
+- Set aside: a reading near L, low priority; S1 found no physical reading of these loci (`swarm/S1/REVIEW.md` v15).
 
 ### I55. U10 as a coincidence of gradings at A = 1 (source: `swarm/S1/result.md` Sec. 2, 4 P4)
+- Tested by S1: (a) did not work (`swarm/S1/REVIEW.md` verdict 13); (b) set aside with U10.
 
-- Idea: at h0 = s0 the flux ellipse is a circle (A = 1) and the first-order data are self-dual under M23's
-  involution K <-> M; this could explain the degree drop and X39's failure of finite generation on h = s.
-- First test: (a) is iota_1: (h : g : s) -> (-h : g - 4h + 4s : -s) a symmetry of the stage-9 escape locus D?
-  (b) does X39's finite generation return with A-scaled transverse operators?
-- State: partly tried by S1: (a) did not work: the images of D's four planes involving g have generic vdim 536
-  (CLAIM, 65521, 6 points per plane; `swarm/S1/involution_planes.txt`, `swarm/S1/REVIEW.md` verdict 13); (b) untried,
-  low priority.
+### I56. Stage 10 at the real points of E_T over h = 1 in D_ell (source: `swarm/M79/REVIEW.md` verdict 6)
+- Tested by M81: worked as far as a sample can (b439afee). Carried over to round 11 (`rounds/R11/IDEAS.md`) in its
+  latest form, with I45 and U15. `swarm/M81/REVIEW.md`.
 
-### I56. Stage 10 at the real points of E_T over h = 1 in D_ell (source: `swarm/M79/result.md` Sec. 6 item 2, 8; `swarm/M79/REVIEW.md` verdict 6)
+### I57. Certify other finite exceptional sets without locating them (source: `swarm/M80/REVIEW.md` verdicts 3-6)
+- Set aside (M80's referee's entry): no target among the goals; (ii-a)'s container is no explicit finite set over Q
+  and the plain rank criterion fails there (`rounds/R10/STRATEGY_i.md` Sec. 7); the method is K80.
 
-- Idea: E_T(R) meets h = 1 in at least 1130 points of the component through M65's jet, 434 of them in D_ell (M79;
-  the referee's certificates in `swarm/M79/review/`). Test stage 10 at each certified point (M65's pattern for
-  13aaadad: CORE10's five informative rows at the transported jet), then follow their real arcs in h with M79's
-  tracker (route 2's atlas). A point where stage 10 does not exclude is a candidate failure of (i) in D_ell; all
-  excluded is evidence on E_T(R), not a proof (the arcs between the points remain).
-- First test: stage 10 at the certified points, seconds each (M65's `s11_transport.py` pattern).
-- State: tried by M81: worked as far as a sample can: stage 10 excludes every certified real point of E_T over h = 1,
-  1127, 110 new ones from the lane's arcs and 227 from the cluster arcs M81/ARCS (572 of the 1464 in D_ell), all five
-  rows non-zero, exact ([[b439afee|Stage 10 excludes the 1464 certified real E_T jets over h = 1 (M81)]], rerun by
-  the referee in own code); along the cluster's 2004 half-arcs through all 1127 (up to 20000 steps, no stop at D_ell's
-  boundary) every row changes sign and no common near-zero shows away from g s ~ 0 and h ~ 0 (numerical; the ten
-  smallest arc minima certified non-zero). No completeness (Route B's wall). Next: certified arcs (interval
-  continuation of the pair (E_T point, CORE10 point), one row's sign per box; M81 `result.md` Sec. 7 item 3); a
-  second engine over R through M63's F1..F5 (Sec. 7 item 6); the rows near g = 0 (U28). `swarm/M81/result.md`,
-  `swarm/M81/REVIEW.md` (verdicts 1-7, cluster-result check).
+### I58. Stage 10 at E_T's complex points (source: `swarm/M81/result.md` Sec. 7 item 4; REVIEW verdict 2)
+- Set aside (M81's referee's entry): one excluded point already shows that its component of E_T is not in the
+  failure set (M73's reading); further points of the sampled component add nothing, and Theorem 1 needs only R.
 
-### I57. Certify other finite exceptional sets without locating them (source: `swarm/M80/result.md` Sec. 4 item 4, Sec. 6; `swarm/M80/REVIEW.md` verdicts 3-6)
+### I59. Rerun the long F_p runs with msolve master and checkpoints (source: `swarm/M84/REVIEW.md` Open ends)
+- Tested on the IIA10W plane: worked (UNIT at both primes in 6-7 h, M84/MPLANE, CLAIM). The rerun a goal needs,
+  ET0, is carried over in I39; other stopped runs (planes of (i), X41's certificates) set aside with their routes.
 
-- Idea: K80 (generic rank, reduction mod one prime, l-adic Newton-polygon integrality, local tests at the common
-  branches, all reductions enumerated) decides a pointwise rank statement on any finite set given by multiplier
-  factor sets, with no resultant over Q. Candidates: further two-parameter K77 settings (other halves of J11 or J10
-  where a rank criterion holds), finite containers given as common zeros of factor sets.
-- First test: M80's `autocert.py` on the M76 referee's three orders (`swarm/M80/result.md` Sec. 4 item 3; 2-3 h,
-  one core, < 1 GB), which also tests the method on a second elimination; first fix `check_certify.py`
-  (`swarm/M80/REVIEW.md` Errors 1).
-- State: open.
+### I60. (T2) on the plane from the line by the joint grading of the wt-top forms (source: M83 REVIEW verdict 16)
+- Carried over to round 11 (`rounds/R11/IDEAS.md`), merged into I65.
 
-### I58. Stage 10 at E_T's complex points (source: `swarm/M81/result.md` Sec. 7 item 4; `swarm/M81/REVIEW.md` verdict 2)
+### I61. Flatness by constant length for finite boundary schemes (source: `swarm/M83/result.md` Sec. 8)
+- Tested by M85: partly (Lemma E is its etale case; Bs closed); the length version is I66. `swarm/M85/REVIEW.md` v4-5.
 
-- Idea: E_T is the container over C as over R ([[dd5bb762|Support of (AX)(i) at stage 10 is E_T (M40 Theorem 2)]]):
-  stage 10 at a complex point of E_T tests (i) itself, beyond the real sample. M81's elimination start works over C
-  (keep the complex roots); a complex parametric Krawczyk (acb) gives the five rows at the 6341 certified complex
-  points of [[902f1626|E_T has more than 10^4 points over h = 1 (M79)]], numerically at M79's whole union (183889).
-- First test: the 5200 random certified points of `swarm/M79/review/ref_cert5200.txt`, a few seconds each (about an
-  hour on 4 cores); check the uniqueness of the (nr2, ni2) match in multiprecision (K46).
-- State: open.
+### I62. The raw-finite strata by L-rigidity (source: `swarm/M83/theorem.md` Sec. 6; M83 REVIEW Open ends 3)
+- Carried over to round 11 (`rounds/R11/IDEAS.md`), merged into I65.
 
-### I59. Rerun the long F_p runs that stopped at a cap or a time limit, with msolve master and checkpoints (source: `swarm/M84/result.md` New ideas, Next steps; `swarm/M84/REVIEW.md` Open ends)
+### I63. Clean the exceptional residue classes at one prime (source: `swarm/M83/REVIEW.md` Errors 1, 4)
+- Tested by M85: worked in another form (2e47fe33: no (T2) classes in family form). `swarm/M85/REVIEW.md` v1-3, 8.
 
-- Idea: master is 4-6x faster on our lines (K81) and DMTCP carries a run past the 48 h limit (K82). The runs that
-  stopped at msolve's 84000-168000 s caps or at 48 h (the IIA10W plane at 65519, AX11R's plane at stage 11, others in
-  `rounds/R10/JOBS.md`) may now end. Also: master on the linear-algebra-bound E_T-type runs on znver4/spr nodes
-  (AVX-512 kernels gave only 1.1-1.2x on two lines; unexplained, M84).
-- First test: M84's plane jobs 30256470 (master, 65521, against 0.11.0's 23 h) and 30256472 (master, 65519), running
-  at the review; then one stopped run under `msolve_ckpt.sbatch` with `MSOLVE_VER=master` and a fresh `<tag>`.
-- State: partly tried (M84's plane jobs running at the review).
+### I64. Lemma X: p-torsion-freeness extends across a divisor (source: `swarm/M83/NOTES.md`, 10:01)
+- Set aside: not used; Lemma R does this job at the corners (`swarm/M85/REVIEW.md`, Ideas).
 
-### I60. (T2) on the plane from the line by the joint grading of the wt-top forms (source: `swarm/M83/REVIEW.md` verdict 16, Open ends 3)
-
-- Idea: on the exact plane rows of chart N the top pieces for M72's weights wt = (2, 4, 1, 1, 2) are homogeneous for
-  degrees (h0, g0, a2v, a3v, s1v, nr2, nr3) = (1, 1, 1, 1, 0, 1, 0) (exact, `swarm/M83/review/logs/jgrade.txt`).
-  Every order-1 unit whose J_1 consists of wt-top forms has its T- or tau-exponent equal to the wt-piece index:
-  a3vwt, a2vwt at order 1, the corners cut, cvt, crt, Z2, the e''-charts X2, X3, XN, and nr2wt and nr3wt off Pb and
-  the axis. For all of them, J_1 over (h0, g0) with g0 a unit at v is the scaled image of J_1 over (6 h0/g0, 6). So
-  their characteristic-0 half (T2) on the plane follows from M83's Lemma G' on the line g0 = 6. (T1) at order 1 uses
-  the second piece and does not scale (mod p only). The e-graded Bs, Bn and the order-4 point Pb do not reduce.
-- First test: write the scaling as a chart automorphism for one unit (crt) and check J_1(h0, g0) against the scaled
-  J_1(6 h0/g0, 6) at two random plane points mod p (minutes).
-- State: open.
-
-### I61. Flatness by constant length for finite boundary schemes (source: `swarm/M83/result.md` Sec. 8; `swarm/M83/REVIEW.md` Ideas)
-
-- Idea (the lane's, made precise by the referee): suppose J_k(t0) is 0-dimensional (Bs: 20 points) and its closure
-  has no points at infinity mod p (a corner check). Then the family is finite over Z_(p)[t] near (p, t0), and (T2)
-  holds iff the generic characteristic-0 degree is at least the length mod p at t0. That is a lower bound of K56's
-  kind (a rational dual basis, or an eliminant over Q(t)), and needs no Groebner basis over Q(t). It is aimed at the
-  units whose Lemma G' reconstruction exceeded 1116 bits (Bs, Bn).
-- First test: Bs on g0 = 6. Its boundary scheme's length mod 65521 at a generic t0; points at infinity of that
-  scheme mod p (the corners of u~, v~, r~, q~ restricted to n = 0); the degree over F_q(t) at a second large prime as
-  a guess of the target (an hour).
-- State: tried by M85, partly: Bs was closed by Lemma E (`swarm/M85/theorem.md` Sec. 3), the etale case (length 1 at
-  each point) with a basis over Q(t) for the components; a length version is I66. `swarm/M85/REVIEW.md` verdicts 4-5.
-
-### I62. The raw-finite strata by L-rigidity, without characteristic-0 input (source: `swarm/M83/theorem.md` Sec. 6 (strata (b), (b')); `swarm/M83/REVIEW.md` Open ends 3)
-
-- Idea: the zeros closed by M83's units Bs and Bn tend to nr2 = 0 with S = s1v nr2 (resp. nr3 nr2) finite. In raw
-  coordinates they reduce to {nr2 = 0}. If V(rows mod p) ∩ {nr2 = 0} lies in L (T3) and the normal Jacobian along L
-  has rank 3 mod p there, Corollary R excludes them with no flatness hypothesis at all. This would replace the two
-  units whose (T2) does not reconstruct. The pivots of chart N (powers of nr2) are not units near nr2 = 0, so the
-  raw core with a4, a5 kept is the system to use (M83 found its line ideal heavy: `swarm/M83/runs/raw8.txt`).
-- First test: rank of the normal Jacobian along L on the raw core over the line g0 = 6 mod 65521 (b1f6d4ba's method),
-  and T3 there.
-- State: open. M85 (`swarm/M85/result.md` Sec. 8) adds a guess, not measured: the 20 boundary points of Bs are zeros
-  of the ratio-form rows on nr2 = 0 and probably not of the raw core, so with the raw core Bs might be void mod p.
-
-### I63. Clean the exceptional residue classes at one prime (source: `swarm/M83/REVIEW.md` Errors 1, 4, Open ends 2)
-
-- Idea: Lemmas G' and C exclude residue classes t mod v, each holding infinitely many t, and further primes never
-  empty them. Clean them at 65521:
-  - (T1) pointwise at each root of D(t) or of a family leading coefficient, over F_(p^d) for factors of degree d;
-  - (T2) with a second variable order where only one basis's leading coefficient vanishes;
-  - drop the redundant part (b) of the lists.
-  Then classify what is left as genuine characteristic-0 jumps (t = 3: the corner zero sets carry curves) or not.
-  The genuine classes are the real price: a local mixed-characteristic analysis at the prime, e.g. a weighted
-  blow-up of the base at (p, t - 3).
-- First test: the 59 linear residues of `swarm/M83/runs/lists_65521.txt`, pointwise (T1) for all units (minutes).
-- State: tried by M85: worked, in another form. In family form (t a ring variable) the (T2) classes vanish; what is
-  left are the roots of the certificate D, and the genuine values 3, 6, 27/5, 2/3 are jumps over Q that the family
-  form does not mind (a3vwt and Bs close at t = 3). `swarm/M85/result.md` Sec. 2-3, `swarm/M85/REVIEW.md` verdicts
-  1-3, 8.
-
-### I64. Lemma X: p-torsion-freeness extends across a divisor (source: `swarm/M83/NOTES.md`, 10:01; `swarm/M83/result.md` Sec. 8)
-
-- Idea: M finite over a local ring with p in its maximal ideal. If M[1/U] is p-torsion-free and U is a
-  nonzerodivisor on M/pM, then M is p-torsion-free. This would reduce (T2) at a corner {T = U = 0} to the open chart
-  plus a mod-p statement.
-- First test: none run; the lane judged the family form of "U is a nonzerodivisor mod p" as costly as the direct
-  check.
-- State: open (not used by M83 or M85; M85's Lemma R did its job at the corners).
-
-### I65. The family form on the plane (source: `swarm/M85/result.md` Next steps 5-6; `swarm/M85/REVIEW.md` Open ends 3)
-
-- Idea: M83's route on the plane with (h0, g0) as ring variables. (T1f): certificates D(h0, g0) mod p, theta = the
-  product of the boundary variables at corners. (T2f): for the order-1 wt-units from the line by I60's scaling; for
-  the e-divisor units (Bs, Bn) a global mod-p form of Lemma E (the etale locus of the boundary family and "no
-  vertical component"), since the pointwise use does not scale (exceptional residues become curves); for corners
-  Lemma R or I66, also in a global form.
-- First test (after the line's item 3): the (T1f) certificate of a3vwt with (h0, g0) as variables mod 65521
-  (cluster, hours); I60's scaling for one unit (minutes); Bs over Q(h0, g0) (Singular std, one run).
-- State: open.
+### I65. The family form on the plane (source: `swarm/M85/result.md` Next steps 5-6; M85 REVIEW Open ends 3)
+- Carried over to round 11 (`rounds/R11/IDEAS.md`), with I60 and I62.
 
 ### I66. Lemma R with lengths instead of reducedness (source: `swarm/M85/REVIEW.md` Errors 1, Ideas)
-
-- Idea: M = S_q/J_q with p in its maximal ideal. If M/pM has no embedded associated primes and, at each minimal
-  prime Q of M/pM, the length of (M/pM)_Q equals the multiplicity e(p; M_Q) (by the associativity formula a sum over
-  the characteristic-0 components P through Q of length(M_P) e(p; (S/P)_Q)), then p is a nonzerodivisor on M. Sketch:
-  length(M_Q/pM_Q) - length(0 :_{M_Q} p) = e(p; M_Q) on the one-dimensional M_Q, so the p-torsion N vanishes at every
-  associated prime of M/pM, hence N lies in pM, and N = pN = 0 as in Lemma R. This allows thick (non-reduced)
-  special fibres, which Lemma R does not, and makes I61 local. Proof to be written out.
-- First test: needed only if M85/RADP says "(R1) fails over t0 = 3" for utP or vtP: primary decomposition mod p of
-  the corner locus over t0 = 3 and the lengths at its minimal primes, against the multiplicities over Q at t = 3.
-- State: open.
+- Carried over to round 11 (`rounds/R11/IDEAS.md`).
 
 ### I67. One principle behind Lemma E and Lemma R (source: `swarm/M85/result.md` Sec. 8)
-
-- Idea (the lane's): p-torsion-freeness at q follows from a statement modulo p (unramified, reduced, or I66's
-  lengths) plus "every component modulo p is a limit of characteristic-0 points". It lifts a mod-p UNIT where
-  Groebner bases over Q are too large; candidates: (i)'s Route C, the plane units of I65.
-- First test: none beyond I65 and I66.
-- State: open.
+- Carried over to round 11 (`rounds/R11/IDEAS.md`), for (i).
 
 ### I68. The e-divisor as one scheme (source: `swarm/M85/result.md` Sec. 8)
+- Carried over to round 11 (`rounds/R11/IDEAS.md`).
 
-- Idea (the lane's): Bs, Bn and the corner pieces of u~, v~, r~, q~ are charts of one boundary family (the zeros of
-  the e-top forms; 20 sheets over the line). A cover that treats it as one scheme, with Lemma E on its etale locus,
-  would replace several units (Bn is needed only over the 12 roots of e(t); Z2 at one point per t).
-- First test: the 20-sheet family in weighted projective coordinates of the e-grading over the line mod 65521: is it
-  finite over the line, and where does it ramify?
-- State: open.
+### I69. Restrict the special loci to D_ell (source: the orchestrator, 24 Nov; `swarm/M85/REVIEW.md`)
+- Tested by M85's referee: did not work within a one-prime method. `swarm/M85/REVIEW.md` Open ends 4.
 
-### I69. Restrict the special loci to D_ell (source: the orchestrator, 24 Nov; `swarm/M85/REVIEW.md`, for the orchestrator)
+## Unexplained regularities (ledger)
 
-- Idea: Theorem 1 needs the (ii-a) first target only in D_ell (g0 (g0 - 4h0) > 0, i.e. g0/h0 > 4 or < 0). On the line
-  g0 = 6 the genuine special values 3, 6, 27/5 give g0/h0 = 2, 1, 10/9, all outside D_ell; only t = 2/3 (g0 = 9h0)
-  is inside. Could the plane program drop the special lines with 0 < g0/h0 < 4?
-- Verdict (M85's referee): not within any one-prime method. A real point of D_ell can lie in the p-adic class of
-  t = 3; closing such points by varying the prime needs the UNIT at almost every prime, i.e. the statement over Q
-  (circular). A sound version needs an explicit Delta over Q(h0, g0) with the failure set inside {Delta = 0}, which
-  is the plane problem over Q itself. The cure for t = 3 is the family form with a well-chosen theta, not D_ell.
-- State: did not work (as a shortcut for the mod-p route); stays relevant for any characteristic-0 route.
+### U2. Stage 9 fails on exceptional sets, stage 10 repairs it, again and again (source: R9 U2; K7; R10 I8)
+- Carried over to round 11 (`rounds/R11/IDEAS.md`), with U12.
 
-### U2. Stage 9 fails on exceptional sets (points, curves), stage 10 repairs it, again and again (source: `rounds/R9/IDEAS.md` U2; `knowledge/` K7; `swarm/M52/result.md` O3; R10 I8)
+### U3. M52's split factor L and the other non-monomial factors at s0 = 0 (source: R9 U3; M64 REVIEW verdict 6)
+- Set aside: the split it would motivate is not needed (I12); (ii-a) now goes through the family form (I65).
 
-- Observation: M40's stage-9 criterion (R_A) for (i) fails at (1, 3, 39) mod 53 and over R on the curve E_T(R) (M65);
-  (ii-a) chart nr2 = 0 is non-empty at stage 9 on a curve E_q (degree 336 on g0 = 6); (AX0)(ii) fails at stage 9 at
-  1554 values of h mod 32003; (AX0)(i) on a curve (M48); the (ii-a) first target over a curve C_B of degree >= 1124
-  (M52) and at finitely many g0 on h0 = 0 (degree 2632 over the closure, CEN3). Stage 10 holds in every such case
-  decided so far (CLAIM mod p; exact for (AX0)(ii) and the (ii-a) second target). Off these sets the (ii-a) first
-  target fails at stage 9 everywhere (338 jets with nr2 != 0 over each point). Along the symmetric jets: the v_s0 = 0
-  half of the linearisation fails at stage 9 on a curve of (h0, g0) and holds at stage 10 on every line tested
-  ([[a2ecf21b|The v_s0 = 0 half fails at stage 9 (M75)]], CLAIM).
-- Why it matters: a common mechanism would explain why stage 10 is the deciding stage and might give the
-  all-parameter statements without computing them.
-- State: partly explained (heuristic) by M64: an expected-dimension count (z-type rows after the T-D syzygy, unit
-  pivots recounted on each stratum) says that stages 5-8 impose nothing on the low jets, stage 9 is square (U12) and
-  stage 10 is the first stage with excess; every stage-9 set tested has the counted dimension (K7, K9;
-  `swarm/M64/REVIEW.md` verdict 11; this was I8). X39: a generator count of the obstruction tower bounds no deciding
-  stage (`swarm/X39/REVIEW.md` verdicts 5, 9). Unexplained: why stage 10 is empty (K63, K71); M67's census suggests
-  that four of its five functions already suffice for (i) (R9 I24). S1 (heuristic): M64's count has the slope of the
-  Garren-Boozer near-axis count (one more net equation per order, level n against near-axis order n - 3); this
-  explains why the deciding stage is high, not why it is empty (`swarm/S1/result.md` Sec. 3.1, REVIEW verdict 12).
+### U5. No exceptional F_p-point at any prime tested (source: R9 U5; `swarm/M41/REVIEW.md`; R10 I10)
+- Carried over to round 11 (`rounds/R11/IDEAS.md`).
 
-### U3. M52's split factor L and the other non-monomial factors at s0 = 0 (source: `rounds/R9/IDEAS.md` U3; `swarm/M52/result.md` O2; `swarm/M64/REVIEW.md` verdict 6)
+### U8. Many degenerate stage-9 fibres at small primes (source: R9 U8; `swarm/M63/result.md` Sec. 8)
+- Explained at census level by M68's prior-art check (escape locus D plus branch locus B); the residue (a seventh
+  line mod 43, 47; bad primes 29, 41) set aside as small-prime matters (K54). `swarm/M68/REVIEW.md` verdicts 1-6.
 
-- Observation: CORE10's monomial pivots are explained (R9 U3, M64), and M52's N17 is Omega_0 ([[c6e4bc52|CORE10's and
-  M52's stage-10 rows as jet functionals (M63)]]). Not explained: in M52's (ii-a) core every row linear in a3v has an
-  a3v-coefficient h0 g0 (8h0 + g0)^2 times a factor affine in s1v (L in E0's, with s1v-coefficient -h0 g0, on which
-  M52 splits its charts B and AN; c0 and c10 share another), so there is no global a3v pivot; L is not the
-  a3v-coefficient of the stage-8 function on s0 = 0 (from T[3,1,0]), whose meaning is also unknown (M64). Also the
-  parameter-only pivot 188 h0^2 - 1 on the (ii-b) line 16h0 + g0 = 0 at stage 7 (`swarm/M64/runs/strata_iib16_L9.txt`).
-  A candidate source (round 8): X37's chart variable b1 = s1 + y2, with (16h + g) b1 = -g y2 at stage 5.
-- Why it matters: L splits the open chart AN of the (ii-a) first target (I12); knowing it would say whether another
-  split (I22, or a second split if M61's plane gives no answer) is natural.
-- State: unexplained.
+### U10. h = s three times (source: R9 U10; `swarm/X39/REVIEW.md` verdicts 6, 14)
+- Set aside: no route of the goals depends on it; S1's lead did not work (I55).
 
-### U5. No exceptional F_p-point at any prime tested (source: `rounds/R9/IDEAS.md` U5; `swarm/M41/REVIEW.md`, `result.md`; R10 I10)
+### U11. Off the crossing the obstruction quotient tends to the zero-strain one (source: R9 U11; X39 REVIEW v13)
+- Set aside: it bears on line-ODE or transport arguments, none planned; smooth fibres add no condition (e6dbe69f).
+  `swarm/X40/REVIEW.md` verdicts 4-7.
 
-- Observation: the stage-10 exceptional sets of (i) and (ii-a) have no F_p-point at any prime tested (F_p^2 at 25
-  primes for (ii-a), F_p^3 at 11 primes for (i)), while positive controls were hit (CLAIM, M41). For (i) the same
-  holds for the four constant-coefficient functions alone (core[5, 6, 8, 9] on the stage-9 cover, h0 g0 s0 != 0) at
-  the 21 primes 29-113 (5.2 M points of the half; pair hits about p/2 per prime and isolated triple hits as controls;
-  CLAIM, [[09dced9c|F1..F4 have no common zero on the stage-9 cover (M67)]], R9 I24). Heuristic reading: no component
-  defined over Q ([[ca81d136|E_10 of (AX)(i), (ii-a) has no component over Q (M41)]]).
-- Why it matters: either the sets are empty (what (AX) needs) or they have no rational structure; an explanation of
-  which would say what kind of argument can close (i) (I10's second half).
-- State: unexplained. M65: no sign or definite form forces E_10(R) to be empty (`swarm/M65/result.md` Sec. 6 item 5,
-  heuristic). M67's census extended to 21 primes on the cluster (M67/CENQ, 22 Nov): no quadruple hit, and the triples,
-  one of which has a certified real zero, are seen at 7 of 21 primes each, as one generic Galois orbit would be; so
-  a non-empty finite quadruple set of that kind would have shown with probability about 1 - (2/3)^21 (heuristic;
-  `swarm/M67/REVIEW.md` verdicts 5-6).
+### U12. Five free low unknowns against five level-5 equations (source: R9 U12; `swarm/M64/REVIEW.md` verdict 11)
+- Carried over to round 11 (`rounds/R11/IDEAS.md`), merged into U2.
 
-### U8. Many degenerate stage-9 fibres at small primes (source: `rounds/R9/IDEAS.md` U8; `swarm/M63/result.md` Sec. 8; `swarm/M63/runs/e6_census_p43.txt`)
+### U13. Two certificate orders share a conic on h0 = 3 (source: R9 U13; `swarm/X38/REVIEW.md` verdicts 7, 13)
+- Explained by M69's prior-art check: an artefact of the two orders; closed (the user, 22 Nov). `swarm/M69/REVIEW.md`.
 
-- Observation: 40 of 110 random F_43-points with h0 g0 s0 != 0 had a stage-9 fibre of vdim 535/534 or a non-reduced
-  one (mod 47: 23 of 70), about a third, more than the four known drop planes give (about 4/p). M67: CORE10's stage-9
-  fibre has vdim 536 at only 58-71 % of sampled points mod 31, 37, 43, 47, and vdim <= 535 at every sampled point mod
-  29 and 41 (bad primes; `swarm/M67/PRIOR_ART.md`, `swarm/M67/prior/s9_vdim_sample_p*.txt`).
-- Why it matters: censuses at small primes (K54) lose a third of their points, and the drop locus may be larger than
-  the four known planes.
-- State: explained at census level by M68's prior-art check, refereed (`swarm/M68/REVIEW.md`): the degenerate fibres
-  are the escape locus D (vdim < 536; about 14/p of the points; a cone, checked on 17 rays mod 65521 and 1009; six
-  rational planes: M31's four, 5g0 = 12h0, 5g0 = 12s0; degree about 184 on a line: CLAIM, verdicts 2, 3, 5) plus the
-  branch locus B (non-reduced fibres, about 0.8/p, not a cone; degree unmeasured; CLAIM). The cover's monodromy is
-  S_536 (exact, accepted in outline, verdict 1; [[13abce5a|Monodromy of the stage-9 cover of (AX)(i) is S_536
-  (M68)]]): no splitting. The B-top forms carry a hidden grading (exact, verdict 4); that it makes D a cone is
-  heuristic (U18). H is not in the ramification locus (17 of 18 H-points reduced mod 53; CLAIM, verdict 6); that
-  neither D nor B carries Z is heuristic. Not explained: a seventh line of the h0 = 1 maps (g0 = 40 h0 mod 43,
-  39 h0 mod 47), the bad primes 29 and 41. Lesson in K54.
+### U14. Small stage-10 rows and sensitive sheets at non-rigid real jets (source: R9 U14; `swarm/M65/result.md`)
+- Carried over to round 11 (`rounds/R11/IDEAS.md`), merged into U28 (the row sizes measured on E_T(R)).
 
-### U10. h = s three times (source: `rounds/R9/IDEAS.md` U10; `swarm/X39/plane_audit.md`; `swarm/X39/REVIEW.md` verdicts 6, 14)
+### U15. The real non-rigid curves on h = 1 reach s = 0 (source: R9 U15; `swarm/M65/result.md` Sec. 7 O1-O3)
+- Carried over to round 11 (`rounds/R11/IDEAS.md`), merged into I56 (the edge s -> 0 of E_T(R)).
 
-- Observation: h0 = s0 is one of M31's stage-9 degree-drop planes, with an escape to the cusp z5 ([[322e3b60|The
-  h0 = s0 escape goes to the cusp z5 (M46 Prop. 5)]]); at the crossing it is where the transverse flux Hessian is
-  scalar (circular quadratic section), and where the frozen obstruction tower stops being finitely generated over
-  constant-coefficient operators ([[97381efd|Finite generation of the frozen obstruction tower, and its failure on
-  h = s (X39)]]). X40: on h = s the crossing is transverse (a'(0) = g/2), the level-1/3 block has no resonance, and at
-  (3, 5, 3) mod 65521 all 535 finite sheets are reduced and in the bounded a-closure (CLAIM): the escape is a
-  degeneration at infinity, not in a (`swarm/X40/REVIEW.md` verdicts 2, 8, 10).
-- Why it matters: a causal link would explain the escape geometrically and might predict the other drop planes
-  (4h0 + 5g0 = 0, g0 = 2h0, 2h0 + s0 = 0) from the structure of the tower.
-- State: unexplained. S1: h = s is A = 1, the circular flux section (exact, [[2126543d|Jet dictionary at an axis-type
-  crossing: torsion, Frenet shear, flux Hessian, sigma' (S1, M32)]]); the lead through M23's first-order involution
-  did not work (I55; `swarm/S1/REVIEW.md` verdict 13).
+### U16. On eta = 0 two new directions restore the filtration (source: R9 U16; `swarm/M66/result.md` Sec. 3)
+- Set aside: general axis jets, outside the goals.
 
-### U11. Off the crossing the obstruction quotient tends to the zero-strain one (source: `rounds/R9/IDEAS.md` U11; `swarm/X39/moving_audit.md` Sec. 9; `swarm/X39/REVIEW.md` verdict 13)
+### U17. The shear vector lambda = eta + 2 sigma and the factor 5 eta + 4 sigma (source: R9 U17, U7, U9)
+- Set aside: the factors are computed (eed8cb38, eaaacfba), M64 found no derivation by hand, and no decision on the
+  goals depends on one.
 
-- Observation: on rational families of compatible invariant line 4-jets through the crossing (u0 = (0, a, 1)), the
-  limit as a -> 0 of the stage-9 and stage-10 obstruction images (rank 7) has the zero-strain z-type part
-  span(z R_(m+2), z x^(m+2), z r R_m, z^2 S_(m+1)) also for s != 0, while the crossing image is X39's CF (union rank
-  8); at s = 0 the two agree (exact over Q(a) at (2,3,5), L = 9, 10, and (4,3,-5), L = 10; CLAIM). X40: the same jump
-  on an actual stage-9 arc with all stage-9 equations imposed ((3, 5, 7) mod 65521, one sheet; CLAIM). The
-  output-saturated limit is not what bounded inputs reach: the bounded-input image has rank 5, the map has Smith
-  orders 1, 2 (also on X39's (2,3,5) family), and the lower block has pivots of orders 1, 3; their relation to the
-  regular chart's a, a^2 pivots is not explained. The affine source is not strain-blind (nonzero in the common
-  quotient). `swarm/X40/REVIEW.md` verdicts 4-7.
-- Why it matters: in the limit from the regular line chart the strain-dependent fifth functional (with Omega) is
-  invisible, so any line-ODE or transport argument must treat the jump at a = 0 explicitly (I26); M67's census
-  suggests that (i) may not need that functional (R9 I24).
-- State: unexplained (why the saturated limit is the zero-strain image and what the Smith orders mean are open;
-  general parameters and L = 11 not computed).
+### U18. Homogeneous loci of an inhomogeneous core (source: `swarm/M69/PRIOR_ART.md`)
+- Partly explained by M68's prior-art check (the B-top grading, exact; D a cone, CLAIM); the rest concerns
+  certificate orders: set aside. `swarm/M68/REVIEW.md` verdicts 3-4.
 
-### U12. Five free low unknowns against five level-5 equations (source: `rounds/R9/IDEAS.md` U12; `swarm/M64/result.md` Sec. 6.3, 9; `swarm/M64/REVIEW.md` verdict 11)
+### U19. The triple (8, 5, 6) vanishes mostly over the escape locus (source: `swarm/M67/REVIEW.md` verdict 8)
+- Set aside: a post-hoc statistic on five hits; census evidence is saturated (`rounds/R10/STRATEGY_i.md` Sec. 5).
+  `swarm/M73/REVIEW.md` verdicts 5-6, `rounds/R10/CHECKS_REVIEW.md` verdicts 10-11.
 
-- Observation: in M64's count for (AX)(i) the transverse levels 1 and 3 determine the four line functions and leave
-  exactly five free low unknowns (CORE10's s1, s2, nr2, nr3, ni2), and stage 9 adds exactly five level-5 equations:
-  the stage-9 fibre is finite and non-empty (536 points; heuristic count, exact pivot counts). The odd sector is
-  square as well (3 + 3 odd functions against four odd unknowns and (P, u11); M32's square matrix M(e), M36's Y').
-- Why it matters: a reason for the equality would explain why stage 9 never decides and stage 10 always has margin
-  (U2), and might extend to pressure and general jets.
-- State: unexplained. M66: the consequence of the square odd sector is seen numerically: non-invariant branches of
-  the type of Y' leave the invariant family at real points of H (pitchfork, odd part proportional to t; I31); the
-  general count holds (R9 I16).
+### U20. E_T is large where it is cut by two conditions; at h = 0 the staircase halves (source: M70 REVIEW v5-6)
+- Recorded in 29d8475f, 902f1626, edc3b52d; a formula for the degree would change no decision (I44); the h = 0
+  halving is noted in I39 (`rounds/R11/IDEAS.md`).
 
-### U13. Two certificate orders share the conic 48 g0 s0 = (g0 - 24)(g0 + 42) on h0 = 3 (source: `rounds/R9/IDEAS.md` U13; `swarm/X38/result.md`, `quadric_records.md`; `swarm/X38/REVIEW.md` verdicts 7, 13)
+### U21. The constructed Gamma11 is one Galois orbit of degree 1612 (source: `swarm/X41/REVIEW.md` verdicts 4-7)
+- Set aside: the neighbourhood of L, with I47.
 
-- Observation: the stage-11 certificate denominators of the column orders degasc and degasc_r7 on h0 = 3 both contain
-  F = 48 g0 s0 - (g0 - 24)(g0 + 42), at 2147483647 and 2147483629 (exact mod p; CLAIM); degasc_rev does not and cuts
-  F in 2317 points, the base points of the cover. At the hole found at 2147483647 the full 1206-column support still
-  expresses 1. On s0 = 0, F meets g0 = 24, -42 = 8h0, -14h0; the candidate extensions 16 h g s = (g - 8h)(g + 14h)
-  (cubic) and 48 g s = (g - 8h)(g + 14h) (quadric) agree on h0 = 3. No recorded locus (M31, M46, X39, M64) contains
-  it.
-- Why it matters: intrinsic (a stratum of the stage-9 cover or of the support module) or an artefact of two orders;
-  an explanation would predict the residual on other planes and so the cost of I25 (whose test (a) is the cheapest
-  check of this entry).
-- State: explained by M69's prior-art check, refereed (`swarm/M69/REVIEW.md`): an artefact of the two orders, but a
-  predictable one: they share the homogeneous quadric cone 48 g s = (g - 8h)(g + 14h) on every plane and line tested
-  (eight lines mod 2147483647, two of them new predictions by the referee, one in the plane h0 = 7; two mod
-  2147483629), where one of the eight degree-5 syzygies of the support avoids every column both orders omit
-  (CLAIM, verdicts 1-2); the support keeps its rank there and degasc_rev does not share it (the artefact reading
-  accepted, verdict 6); the stage-9 fibres on it are reduced with 536 points (CLAIM, two engines, verdict 4). Not a
-  piece of Z. The homogeneity is U18. Closed (the user, 22 Nov). Lesson in K64.
+### U22. The low-normal relations of normalized resonances (source: `swarm/X41/REVIEW.md` verdict 15)
+- Set aside: the neighbourhood of L; S1's reading is in `swarm/S1/result.md` Sec. 2.
 
-### U14. Small stage-10 rows and sensitive sheets at non-rigid real jets (source: `rounds/R9/IDEAS.md` U14; `swarm/M65/result.md` Sec. 7 O4, O5)
+### U23. The top background enters the v_s0 = 0 half through one linear form (source: M75 REVIEW verdict 7)
+- Set aside with I51.
 
-- Observation: at the certified E_T(R) jet the five informative rows have relative sizes 1e-7.5 to 1e-11 (median on
-  the real cover 1e-5 to 1e-7) and stay so along the numerical arc; both non-rigid real jets examined closely sit near
-  folds or on very sensitive sheets (M56: 0.003 in s from a fold; M65: the CORE10 sheet moves 10 % for 5e-4 in h).
-  Numerical (uncertified trackers), two examples. M66 (float64, three real points of H with strain): [x z^5] (M63's
-  l1) is 8e-7 of |Phi_6| at one and 6e-4, 2e-3 at the others; the full stage-10 residual is 1.5e-2, 0.15, 0.07
-  (`swarm/M66/runs/b1_graded_K5_d1.txt`, `b3_graded_ends.txt`): small rows on H are not uniform.
-- Why it matters: if stage-10 rows are systematically small on H (one combination vanishes there identically, I28),
-  H is where (i) is closest to failing; a relation between H (odd Jacobian) and folds (even Jacobian) would be a new
-  structure.
-- State: unexplained.
+### U24. The conic 18 g0^2 - 30 g0 h0 + 16 h0^2 = 1 in three roles (source: `swarm/M75/result.md` Sec. 4, 5)
+- Set aside: the half is injective over it (M76 REVIEW verdict 5); no physical meaning (S1); the neighbourhood of L.
 
-### U15. The real non-rigid curves on h = 1 reach s = 0 (source: `rounds/R9/IDEAS.md` U15; `swarm/M65/result.md` Sec. 7 O1-O3)
-
-- Observation: both curves of H_R on h = 1 followed by M65 (through M56's two zeros) end at s -> 0 with g != 0
-  (g = 20.16 and 3.91); one crosses v = 0 into g v < 0 without change; sigma stays in [-1, -0.21] on it, with an
-  unexplained tracker artefact at (3.76, 2.05). Numerical (pseudo-arclength, 400 bits, uncertified).
-- Why it matters: the limit jets on s = 0 would be points of the (ii-a) picture (E_q? Omega_0 = 0?) attached to H; a
-  real link between (i)'s non-rigid surface and (ii-a)'s exceptional curve (see also I3, I27).
-- State: unexplained.
-
-### U16. On eta = 0 two new directions restore the filtration (source: `rounds/R9/IDEAS.md` U16; `swarm/M66/result.md` Sec. 3, 9 O3; `swarm/M66/runs/d1_strata.txt`, `d2_eta0.txt`)
-
-- Observation: on Hess_perp chi = 0 (P = h = 0, real codimension 2; S != 0, W0 != 0) K and X lose their pivots, the
-  fibre grows to 11, and the z-filtration of the stage-10 image is still 7, 4, 2 with cokernel 14; the level-3 kk
-  coordinates are not the new pivots (exact ranks at one rational point each; CLAIM).
-- Why it matters: eta = 0 identically on an arc is M23's zero-quadrupole class; case IV of M66's table for (AXG'_10)
-  needs the functionals there, which have the denominator sigma eta in the general form.
-- State: unexplained.
-
-### U17. The shear vector lambda = eta + 2 sigma and the factor 5 eta + 4 sigma (with U7's factors and U9's plane) (source: `rounds/R9/IDEAS.md` U17, U7, U9; `swarm/M66/result.md` Sec. 2.4, 9 O1, O2, J6)
-
-- Observation: at general axis jets (stages 9-11, exact) the stage-L fibre image is, to its two top orders in z,
-  harmonic in (x, y) in the sheared axial variable Z' = Z - 2 Re(conj(lambda) zeta), lambda = eta + 2 sigma
-  (2 (2 S_perp + Hess_perp chi) n); its third-order term is linear in Hess_perp psi = Q with the common factor
-  5 eta + 4 sigma (r^2 coefficient with (eta - sigma)(5 eta + 4 sigma) = i Q_tf (5 eta + 4 sigma), the (m-3) constant
-  -12 tr Q (5 eta + 4 sigma)) ([[eed8cb38|Stage-10 obstruction at general axis-type jets: nine directions, complex
-  pivots, 14 functionals (M66)]]; `swarm/M66/REVIEW.md` verdicts 3, 5). On invariant jets (lambda = i (h + 2s)) these
-  are the factors 2(h+2s), 12(h+2s) and the constant (8/3) h s of M63's fibre columns at every stage L >= 9 (R9 U7;
-  [[eaaacfba|Fibre image at invariant crossing jets, every stage L >= 9 (X39)]]), and the transfer plane 5h + 4s = 0,
-  on which every d_x, d_xx, d_yy lift of the frozen tower transfers (R9 U9; [[7ba570a5|Line and axis lifts of the
-  frozen obstruction tower (X39)]]; not special for the stage-9 cover at the one point X40 tested). The invisible
-  direction F8 is the invariant member of the pair G(nu c) - SH(sigma c), not a symmetry (M64, M66).
-- Why it matters: a derivation would complete the structure by hand (the factors are computed by engines, not
-  derived) and might give the plane and F8 a meaning; M66's reading J6: the image is killed by
-  (d_x + 2 lam_r d_Z)^2 + (d_y + 2 lam_i d_Z)^2 to two orders, and E_C, A0 would be curvature terms of a leafwise
-  harmonicity.
-- State: unexplained (M64 tried a hand derivation of the invariant factors and found none: `swarm/M64/REVIEW.md`
-  verdicts 3, 10).
-
-### U18. Homogeneous loci of an inhomogeneous core (source: `swarm/M69/PRIOR_ART.md`, ledger candidate)
-
-- Observation: the quadric cone shared by X38's two certificate orders, 48 g s = (g - 8h)(g + 14h), and the stripped
-  special lines g = 2h, g = -4h are homogeneous in (h, g, s), although the core has no scaling symmetry (M46
-  `theorem.md` Sec. 3; M64: the block entries are inhomogeneous in every weighting, v10). A reading through jointly
-  homogeneous top parts of the rows (M46's B-tops) is suggested, not checked.
-- Why it matters: a hidden grading of the top parts would say which loci of the certificates (and possibly of Z) are
-  cones, and give a weighting in which they are visible.
-- State: partly explained by M68's prior-art check (`swarm/M68/REVIEW.md` verdicts 3-4): the B-top forms of the
-  stage-9 core are homogeneous for the weights (3, 1, 4, 2, 3) on (s1v, s2v, nr2, nr3, ni2) and 5 on h0, g0, s0
-  (exact, ACCEPTED), and the escape locus D is a cone (CLAIM, 17 rays); that the grading is why D is a cone is
-  heuristic: the B-top system has weighted Bezout number 630 > 536, so escapes are jumps of the multiplicity at
-  infinity, which lower layers can change, and at (188, 436, 917) mod 1009 a second sheet escapes at +-P only, not
-  along the ray. g0 = 2h0 is a plane of D; g0 = -4h0 and the quadric cone are not in D. Why one syzygy's Pluecker
-  coordinate on the 15 omitted columns vanishes exactly on a quadric cone (M69 REVIEW verdict 2) is unexplained; a
-  reading through leading weighted forms of the certificate orders is untested.
-
-### U19. The triple (8, 5, 6) vanishes mostly over the escape locus (source: `swarm/M67/REVIEW.md` verdict 8; `swarm/M67/review/ref_census_logs.txt`)
-
-- Observation: in M67's census (21 primes 29-113), 5 of the 6 hits of the triple core[8], core[5], core[6] at the 19
-  good primes lie over parameter points whose stage-9 fibre has vdim < 536, i.e. in M68's escape locus D (vdims 535,
-  535, 535, 535, 534 at p = 37, 67, 71, 103, 107; 536 at p = 113), against 139 of 693 pair hits (20 %): binomial tail
-  0.002 (post hoc, small numbers). None of the five lies on M31's four planes or on 5g0 = 12h0, 5g0 = 12s0. The other
-  triple, core[8], core[5], core[9]: 4 of 10 (tail 0.12), two of them on 2h0 + s0 = 0 (p = 37, 67). Each triple hit
-  has triple vdim 1 (CLAIM mod p; Singular agrees at every one).
-- Why it matters: M64's count treats the triple sets as generic isolated points; a concentration in D would mean that
-  the constant-coefficient functionals degenerate along the escape locus, the place where a quadruple zero would then
-  most likely sit (the census covers D's F_p-points like all others).
-- State: unexplained. The round-10 panel filter (`rounds/R10/panel/SHORTLIST.md` Sec. 2; refereed: ACCEPTED, exact
-  mod p^24 per point, `rounds/R10/CHECKS_REVIEW.md` verdicts 10-11): the ten triple hits tested are simple zeros, and
-  the hits on drop planes (and tripA (24, 64, 73) on 5h + 4s = 0 mod 103) lift off their planes, so the evidence rests
-  on the five core[8], core[5], core[6] hits in the non-planar part of D. M73's prior-art check: all 17 triple jets are
-  transversally rigid (dim Pi = 0), none on H or E_T, no jet over the 17 points on H (CLAIM mod p; about 0.3 expected
-  under independence, so no signal; `swarm/M73/REVIEW.md` verdict 5). Its referee adds: 2 of the 17 points have a
-  non-reduced stage-9 fibre with one double F_p-point (M68's branch locus B; about 0.24 expected at 0.8/p), and at
-  (45, 52, 8) mod 107 (tripA, also in D) the double point is the triple jet itself (verdict 6; exact mod p, post hoc,
-  small numbers); the panel filter's lift shows that this is a reduction mod 107 only (the stage-9 x-Jacobian
-  determinant has valuation 1 at the 107-adic triple point). Tests: more census primes; at each triple hit, the
-  fibre's reducedness at the triple jet (`swarm/M73/review/ref_double_point.py`, seconds) and, at a tripA hit in D,
-  the triple's zero jet against the stage-9 sheet that escapes there.
-
-### U20. E_T is large where it is cut by two conditions; at h = 0 the staircase halves (source: `swarm/M70/result.md` Sec. 8 O-1, O-2; `swarm/M70/REVIEW.md` verdicts 5-6)
-
-- Observation: E_T is two conditions on the 536-sheeted stage-9 cover, yet its components through (23, 26, 11) mod 43
-  and (1, 3, 39) mod 53 have degree >= 126 (exact mod p), while censuses see O(1) E_T points per plane. At h = 0 the
-  odd core keeps 9 columns and 12 rows (6 x 6 generically), a sixth free coordinate e7_5 enters it, and every one of
-  the 26 F_31-points of C0 carries exactly one invariant stage-9 jet (CLAIM, one prime). Measured over C (M79): the
-  component through M65's real jet meets h = 1 in at least 183889 points (numerical), a few 1e5 (heuristic), and E_T
-  has more than 10^4 points over h = 1 (exact); its monodromy moves sheets mostly on loops around h = 0 and into
-  Re h < 0 (heuristic, U26). The censuses' O(1) per plane is K54's one point per F_p-component, not a size.
-- Why it matters: E_T's degree sets the cost of every E_T route (planes, (i) along the curve, exactness over Q); a
-  formula (536 x something?) would say how large the other components are. The h-pivots carrying half of the odd
-  staircase may be why h0 = 0 behaves differently from the generic chart (I23, I39).
-- State: unexplained (the size of one component measured, M79; no formula).
-
-### U21. The constructed Gamma11 is one Galois orbit of degree 1612, 38 of its 68 real pairs elliptic (source: `swarm/X41/rational_rur.md`; `swarm/X41/REVIEW.md` verdicts 4-7)
-
-- Observation: the 1612 constructed stage-11 failure pairs form a single orbit (P(g0^2) irreducible of degree 1612,
-  exact); 1612 = 2 x 806 is far below X41's Bezout bound 2628; 68 pairs are real and 38 of them lie in
-  g0 (g0 - 4h0) > 0 (exact). The prior census saw the orbit only at p = 37 among 31, 37 (and the referee's at 47).
-- Why it matters: a reason for the degree (a divisor count on the genus-one stage-9 curve, as nine was explained at
-  stage 10) would predict the stage-12 pattern and say whether non-constructed components can exist.
-- State: unexplained.
-
-### U22. The low-normal relations of normalized resonances (source: `swarm/X41/parameter_structure.md` Sec. 1; `swarm/X41/REVIEW.md` verdict 15)
-
-- Observation: on every generic normalized stage-10 resonance, v_nr2 = (g0 - 4h0)/2, v_s1 + v_ni2 = 1 + h0^2 -
-  2 h0 g0 + g0^2/2 and an affine formula for v_nr3 hold (exact over Q(h0, g0), X41); at stage 11 they hold off K = 0.
-  v_nr2 = a1 on L; the second coefficient is 1 - h0^2 + 2 tau^2 with the axis torsion tau = g0/2 - h0 (M40's frame).
-- Why it matters: a geometric derivation (the odd projection Pi at a symmetric background lying in du11 = 0, per X41)
-  would replace the offset case split behind Gamma11's finiteness and might apply at every stage.
-- State: unexplained. S1 (algebra checked by its referee): on s0 = 0 the second coefficient is kappa^2 + tau^2 + mu^2
-  (mu^2 = tau^2 - h^2 = g v/4, the squared relative rotation rate) and v_nr2 = tau - h; a suggestive sum of squared
-  rotation rates, not a derivation (`swarm/S1/result.md` Sec. 2).
-
-### U23. The top background enters the v_s0 = 0 half through one linear form (source: `swarm/M75/theorem.md` Sec. 3; `swarm/M75/REVIEW.md` verdict 7)
-
-- Observation: in X41's reduced rows the newest non-product background a_(L-4) enters the v_s0 = 0 half at stage
-  L = 9, 10, 11 only as c(r) A_(L-4) ell(U), always with the same ell(U) = (r + 4) U1 - 2 (r - z + 48) U2, i.e.
-  lambda(v) = (g0 + 4 h0) v_s1 - 2 (48 h0^2 + g0 h0 - 1) v_nr2 (exact; c = -20480 r^2/243, -655360 r^3/1159,
-  -73400320 r^4/6817 up to row normalisation). In the raw J, a_(w-4) occurs at stage w only in the columns s0, s1,
-  nr2, ni2.
-- Why it matters: a second layer of product structure below M64's identity (an identity for d_(a_n) F at stage n + 4)
-  would explain the linear criterion (I51) and simplify every elimination along L.
-- State: unexplained.
-
-### U24. The conic 18 g0^2 - 30 g0 h0 + 16 h0^2 = 1 in three roles (source: `swarm/M75/result.md` Sec. 4, 5 unexplained (2))
-
-- Observation: 18 r^2 - 30 r - z + 16 = 0 (r = g0/h0, z = 1/h0^2), a real ellipse meeting the elliptic face
-  g0 (g0 - 4h0) > 0, is the pivot of the lowest a3-relation of the stage-9 v_s0 = 0 block, a content factor common to
-  all eight stage-11 eliminations of M75 (with r + 4), and the locus of four weight-cone classes of the face system's
-  leading systems at infinity (CLAIM mod p). The v_s0 = 0 half is injective over it: at every point, at every
-  background (exact, M76; `swarm/M76/REVIEW.md` verdict 5). A fourth role: one of the three factors common to M76's
-  eight A2-linearised chart orders (not to the referee's three; U25).
-- Why it matters: a locus singled out three times may be where the symmetric family is least rigid at first order.
-- State: unexplained. S1: in torsion and quadrupole it reads 72 tau^2 + 84 tau h + 28 h^2 = kappa^2, on s0 = 0
-  mu^2 (46 A^4 + 22 A^2 + 4) = A^2; no physical meaning found (`swarm/S1/result.md` Sec. 2, REVIEW verdict 10).
-
-### U25. Which chart curves survive every pivot order of the A2-linearised eliminations (source: `swarm/M76/result.md` Sec. 6; `swarm/M76/REVIEW.md` verdicts 4-5)
-
-- Observation: on X41's chart with (r, z) as parameters and A2 Macaulay-linearised (K = 2), the final-row factor sets
-  of M76's eight pivot orders share, for each of U1, U2, U3, exactly r - 3, 7r + z - 24 and 18r^2 - 30r - z + 16
-  (exact); the referee's three orders with another pivot rule share exactly r - 3, r + 4 and 5r - 4 (exact, gcd test).
-  So only r = 3 survives all eleven orders. r - 3 and 7r + z - 24 together are X41's content curve "H = 7r + z - 24 = 0
-  or r = 3" of the normalized Gamma11 case cover (`swarm/X41/gamma11_finite.md`, case table); the conic is U24's,
-  r + 4 M75's other common cylinder. The v_s0 = 0 half is injective at every point of all six curves (exact), and
-  the Macaulay rank drops from 96 to 95 only at isolated points, without failure ((4, -4), (4, 184), (4, 130/3)).
-- Why it matters: a factor that survives every pivot order is structural (a block of N whose pivot vanishes there);
-  r = 3 is the candidate, and it is special for the normalized half too (X41). Identifying the block could locate the
-  finite set F of [[b10530d6|The v_s0 = 0 half of J11 is injective off finitely many points of X41's chart (M76)]]
-  directly.
-- M80 (K80): at every point of the eight orders' finite set F off the decided curves the Macaulay rank is the
-  generic 96, so all of F is pivot-order artefact; which curves survive every pivot rule stays unexplained.
-- State: unexplained.
+### U25. Which chart curves survive every pivot order of the A2-linearised eliminations (source: M76 REVIEW v4-5)
+- Set aside: pivot-order structure; F is an artefact (M80, K80); nothing depends on it.
 
 ### U26. The monodromy of E_T over the h-line is local (source: `swarm/M79/result.md` Sec. 1, 3.3, 7, 8)
+- Set aside: the E_T section routes are priced out (I44).
 
-- Observation: within one fixed loop set 13-26 % of the moved landings return to known points at every orbit size,
-  and only 2 of 111 such returns are commutation squares of recorded edges; M65's start sheet stays under every loop
-  that keeps 0.3 away from h = 0 and out of Re h < 0 (run A), while loops reaching into Re h < 0 move 57-90 % of the
-  sheets and loops in Re h > 0.4 move 5-27 %; two seeds with the same loop distribution have structural shares 0.12
-  and 0.26 (numerical counts, heuristic reading).
-- Why it matters: where the branch points of E_T over the h-line lie (around h = 0, where the chart degenerates and the
-  odd staircase halves, U20) and which relations the loops satisfy decide how far capture-recapture can be trusted
-  and what closing an orbit would cost (about 3e6 tasks at the measured rates).
-- State: unexplained.
+### U27. Common branches of all eight chart orders at the boundary of X41's chart (source: M80 REVIEW v3, v5)
+- Set aside: pivot-order structure of one elimination; nothing depends on it.
 
-### U27. Common branches of all eight chart orders at the boundary of X41's chart (source: `swarm/M80/result.md` Sec. 5-6; `swarm/M80/REVIEW.md` verdicts 3, 5)
+### U28. The size of the stage-10 rows on E_T(R) falls with |g| (source: `swarm/M81/REVIEW.md` verdict 7)
+- Carried over to round 11 (`rounds/R11/IDEAS.md`), with U14 and U29.
 
-- Observation: the final-row factor sets of M76's eight A2-linearised chart orders (each of U1, U2, U3) share branches
-  toward h0 -> 0 with g0^2 = 1/2 and g0^2 = 3/8 (edge-polynomial gcd (2T - 1)(8T - 3)^5, T = r^2/z, exact over Z and
-  mod three primes), toward the origin along g0 = 2h0 (U3 also g0 = 6h0/5), and pass through the non-chart points
-  (r, z) = (-8, 40), (0, -1), (0, 16), (0, 24), (2, 0), where the A2-Macaulay matrix has rank 39, 22, 22, 22, 94
-  (generic 96); at (0, -1) all orders share the tangent (z + 1)/r = -501/160 (exact mod three primes; the ranks also
-  in the referee's own code). Away from these, the orders' branches separate at first order.
-- Why it matters: a common branch of all pivot orders marks where X41's chart reduction or M75's scaling degenerates
-  (h0 -> 0 is the guard line where the tail appears; g0 = 2h0, -8h0 are guard lines); explaining 1/2, 3/8 and the
-  rank values could predict the exceptional sets of other eliminations without running them.
-- State: unexplained.
+### U29. Three stage-10 rows change sign close together on one real arc of E_T (source: `swarm/M81/result.md` Sec. 4)
+- Carried over to round 11 (`rounds/R11/IDEAS.md`), merged into U28.
 
-### U28. The size of the stage-10 rows on E_T(R) falls with |g|, but not on the whole cover (source: `swarm/M81/result.md` Sec. 2-3, 9; `swarm/M81/REVIEW.md` verdict 7)
+### U30. Traces learned at 16-bit primes replay at no other prime (source: `swarm/M84/REVIEW.md` verdict 3)
+- Set aside: Groebner.jl traces gave no gain and are not used (K83; `rounds/R10/algorithms/INFRA.md` Sec. 4).
 
-- Observation: at the 1127 certified real points of E_T over h = 1, log10 N = -7.8 + 1.9 log10 |g| (D_ell; 2.2
-  outside; residual 1.6 decades), N = max over the five rows of |row| / (sum of |terms|); along M81's arcs the same
-  slope; every N < 1e-14 sits at |g| < 0.04 (numerical fit). Along the cluster arcs (2004 half-arcs, 3.9e5 sampled
-  points with rows): log10 N = -8.8 + 2.0 log10|g| - 0.2 log10|s| - 1.0 log10|h| (scatter 1.7 decades); N < 1e-14
-  only where |g| < 0.08 or |s| or |h| < 0.05, N >= 1e-13.7 where |g|, |s|, |h| > 0.1 (numerical; at the smallest
-  minima certified, `swarm/M81/review/ref81_newpts_cl.txt`). On CORE10's stage-9 cover off E_T, at fixed (h, s) = (1,
-  s0), the branches that reach g = 0 have core[8], core[5], core[9], core[6] proportional to g and core[17] tending to
-  a non-zero value (1e-9.7 .. 1e-11.2 of its scale; three branches, s0 = -0.157, -1.388, 0.217), while other branches
-  fall with slope 1.5-3.5 until they fold (numerical; `swarm/M81/review/ref81_gscan.txt`).
-- Why it matters: a scale-free measure of how close E_T(R) comes to a stage-10 jet needs the vanishing order of each
-  row at g = 0 branch by branch; E_T's points near g = 0 have N 1e-15 .. 1e-17, far below the g -> 0 limit of the
-  branches that reach it. Candidate source: the pivot g s in M63's rank-7 minor of the stage-10 block (f306189d).
-- State: unexplained.
-
-### U29. Three stage-10 rows change sign close together on one real arc of E_T (source: `swarm/M81/result.md` Sec. 4, 9)
-
-- Observation: on the arc through M79's real point 7900 (direction +) near (h, g, s) = (1.762-1.767, -0.217, 0.08),
-  in D_ell, core[9], core[5], core[8] change sign within dh = 0.005 while core[6], core[17] stay near 1e-12.4 of
-  their scale (numerical); at four certified points there all five rows are non-zero (exact, `swarm/M81/refine.txt`).
-- Why it matters: three of five functions vanishing nearly together on a curve is not generic; a nearby real point
-  of E_T where three vanish exactly would leave two rows to decide (i) there, as at M65's certified triples on the
-  cover (d3459ac5).
-- State: unexplained.
-
-### U30. Traces learned at 16-bit primes replay at no other prime; 31-bit to 31-bit they do (source: `swarm/M84/result.md` structure and unexplained; `rounds/R10/algorithms/INFRA.md` Sec. 4; `swarm/M84/REVIEW.md` verdict 3)
-
-- Observation: on the h0 = 1 chart AN line a Groebner.jl trace learned at 65521 or 65519 failed at every other prime
-  (65519, 65497, 65479, 65521, 2^31 - 1); learned at 2^31 - 1 it replayed at 2147483629. Learning at 65519 recorded
-  785375 reducer rows, at 65521 and 2^31 - 1 785376, while msolve's counts of pairs and zero reductions are equal at
-  65519 and 65521 (numerical).
-- Why it matters: M84's reading (heuristic) is accidental zeros among about 1e7 intermediate coefficients at p near
-  2^16; if so, every trace or support-based shortcut for second primes on our systems needs 31-bit primes, and the
-  F4 paths at our usual primes differ in supports while agreeing in pair counts. Not checked: which coefficient
-  vanishes, or whether Groebner.jl's own check is stricter than needed.
-- State: unexplained.
-
-### U31. Small rational exceptional values shared by M83's units (source: `swarm/M83/result.md` Sec. 3, 7, 8; `swarm/M83/REVIEW.md` Ideas; `swarm/M85/result.md` Sec. 3, 8; `swarm/M85/REVIEW.md` verdict 8)
-
-- Observation (line g0 = 6):
-  - genuine jumps over Q (exact, M85 REVIEW verdict 8): at t = 3 the boundary of a3vwt, utT, vtT has dimension 2
-    instead of 1 and Bs has 18 points instead of 20; at 6 and 27/5 Bs has 19 (a point of the e-divisor runs into a
-    corner); at 2/3 a3vwt has multiplicity 25 instead of 26;
-  - artefacts of M83's bases (CLAIM, two primes): 9/4, 21/8, 15/4, 3/4, 27/4, 1; "-98/129" is a residue name (19300
-    at 65521), not a rational value;
-  - D(t) of Lemma C is the same polynomial of degree 9 for the corners of u~ and v~ and divides it for r~ (degree 8,
-    without the root 3); its factor degrees at two primes fit (t - 6)(5t - 27)^2 times an irreducible quintic (why
-    27/5 would be a double root: not explained);
-  - at 65521 the residue 2163 is a root of e(t), of the q~ certificate and of a leading coefficient of Bs: one event
-    (a point of the e-divisor at s1v/nr3 = 0) seen in three charts;
-  - the point Pb (a2v/nr2^2, s1v/nr2) = (-16/3, -16/3) is independent of t; the triple-corner point of Z2 lies on
-    a3v = -2/(3t) a2v^2, a rational curve like C_a = (-76, 68)/(9t - 6).
-- Why it matters: on the plane these values are lines through the origin (g0 = 2h0, h0, (10/9) h0, 9h0). In M85's
-  family form they cost nothing extra in (T2); they matter only where they are roots of a certificate D. g0 = 2h0 is
-  also a failure line of M78's domination (K78) and a guard of X41's chart; why the wt-top forms degenerate exactly
-  at g0 = 2h0 is not explained.
-- State: partly explained (M85: three mechanisms, the artefacts, the residue name); the double root 27/5 and the
-  role of g0 = 2h0 unexplained.
+### U31. Small rational exceptional values shared by M83's units (source: M83 REVIEW Ideas; M85 REVIEW verdict 8)
+- Partly explained by M85 (genuine jumps over Q cost nothing in family form); carried over to round 11
+  (`rounds/R11/IDEAS.md`), narrowed to the role of g0 = 2h0.
 
 ## Governance ideas
 

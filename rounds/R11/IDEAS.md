@@ -1,0 +1,161 @@
+Last updated 2026-11-24 16:56 by the IDEAS cleanup agent of round 10's close (Claude Opus 5.5)
+
+# Round 11: ideas and unexplained regularities
+
+So that no idea is lost (`rules/ORCH.md`, "A round's life"). Every idea raised in or carried into the round gets an
+entry: from panels, lanes (`result.md` open ends), referees' leads, the user, the orchestrator (a prior-art check
+keeps its findings in its `PRIOR_ART.md`). The ledger lists observations that hold in the data but that nobody can
+explain yet; they are candidate questions for exploration lanes. Rewrite an entry when its state changes; do not
+append. A tried idea gets a brief verdict and a pointer to the lane's and the referee's files, not the details.
+Numbers are kept when an entry is carried over; what moves to the next round at the close: `rules/ORCH.md`, "Keeping
+the files clean".
+
+Carried over from round 10 (`rounds/R10/IDEAS.md`, closed 24 Nov) with their numbers, strictly: an idea only with a
+concrete first test, still promising after round 10, and bearing on the goals the user set (24 Nov): (AX)(i) with
+its container (30948700, E_T), the (ii-a) first target (f55883cb), Theorem 1's scope (D_ell). Where a later idea
+refines earlier ones only the latest is carried; the merged numbers keep their verdicts in round 10's file. I70 and
+I71 are open ends of a round-10 referee that had no entry. New ideas start at I72, new ledger entries at U32.
+
+## Ideas for (AX)(i)
+
+### I56. E_T(R) in D_ell: a uniform bound away from the edges, asymptotics at the edges (source: R10 I56)
+
+- Source: R10 I56 (M79's referee), with I45 (panel) and U15; the split by M81/ARCS's cluster-result checker (24 Nov).
+- Idea: by the container (30948700), (i) in D_ell is a statement on the real curve E_T(R). Bound the five stage-10
+  rows from below along certified arcs away from g s h = 0; treat the edges (g -> 0 first; s, h, v -> 0 and
+  parameter infinity as in I45, U15) by the branches of E_T(R) there and the orders of the rows.
+- Why still promising: on 1464 certified points and the arcs the rows are small only near g = 0 or s, h = 0, roughly
+  like g^2/|h| (U28): the hard part may be an explicit edge analysis, not the whole curve.
+- First test: re-track in arb the M81/ARCS half-arcs that end at g = 0 (`swarm/M81/review/ref81_newpts.py`); each
+  row's order in g and the limits of the rescaled rows (a common zero is a candidate; none bounds the end). Hours.
+- State: open. Completeness of the arcs (Route B's wall) stays open. `swarm/M81/REVIEW.md` verdicts 6-7, C3-C4.
+
+### I39. (AX)(i) on h0 = 0 by Theorem 2 alone: E_T at h = 0 (ET0) (source: R10 I39)
+
+- Source: R10 I39 (M70 and its referee), with I23 (M64, round 9) and the rerun of I59 (M84's referee).
+- Idea: at h = 0 E_T is 24 equations in 23 unknowns (M70's exact chart; the odd staircase halves there, R10 U20); if
+  they are inconsistent, (i) holds on the guard plane h0 = 0 (344bb284, inside D_ell) by dd5bb762, without stage 10.
+- Why still promising: M70/ET_H0 stopped at the 80000 s limit (F4 degree 10-11, 74-130 GB of 380), not at memory;
+  msolve master is 4-6x faster on our systems and DMTCP passes the 48 h limit (K81, K82).
+- First test: ET0 at 65521, 65519 and the control, msolve master under `swarm/M84/cluster/msolve_ckpt.sbatch`
+  (cluster, a day or two); a `[1]` then needs 0.11.0 or a second engine. No answer again: I23's stage-7/8 functions.
+- State: open. `swarm/M70/REVIEW.md` verdict 5, `swarm/M70/cluster/README.md`, `rounds/R10/JOBS.md` (M70/ET_H0).
+
+### I27. Full-jet closure at singular crossing fibres (source: R10 I27 = R9 I27)
+
+- Source: X40 (round 9) and its referee (`swarm/X40/REVIEW.md` verdict 2); round 10's shortlist B1, never run.
+- Idea: smooth crossing fibres add no condition (X40's closure lemma, e6dbe69f); at singular fibres (h0 = 0, the
+  non-reduced fibres of M68's branch locus B; s0 = 0 for (ii-a)) the closure of the regular locus may be smaller and
+  give a necessary condition that the stages at the crossing do not see.
+- Why still promising: the only entry that could add such a condition (`rounds/R10/STRATEGY_i.md` Sec. 3).
+- First test: the rank of the 56 raw rows (`swarm/X40/full_jet_arc.py` at the point) at a sheet of a non-reduced
+  fibre of B and at one of M52's 338 jets on s0 = 0; rank 37 means the point continues (seconds).
+- State: open. A lower rank is no exclusion: it needs a local deformation analysis. `swarm/X40/result.md` Sec. 7.
+
+### I67. Lift (i)'s mod-p UNITs by one principle behind Lemmas E and R (source: R10 I67)
+
+- Source: M85 (`result.md` Sec. 8), entered by M85's referee; M83's referee: cec55bc5 is reusable for (i)'s Route C.
+- Idea: p-torsion-freeness from a mod-p statement (unramified, reduced, or I66's lengths) plus "every mod-p component
+  is a limit of characteristic-0 points" lifts a mod-p UNIT where bases over Q are too large (2e47fe33, cec55bc5).
+- Why still promising: (i) has mod-p UNITs (lines 1de2d8ff, 7773d0ac; the plane h0 = 3 at stage 11, 97c10cc1) and no
+  route to exactness (`rounds/R10/STRATEGY_i.md` Sec. 4); Route C (Z finite) needs exactly this step.
+- First test (proposed at this close): M83's gate on one (i) line with a UNIT: the boundary at infinity of the line's
+  chart mod p and how many Corollary-T units cover it (hours, local). Worth it only if Route C is taken up.
+- State: open. `swarm/M85/REVIEW.md` (Ideas), `swarm/M83/REVIEW.md` Open ends 3, K84.
+
+## Ideas for the (ii-a) first target and Theorem 1's scope at s0 = 0
+
+### I65. The family form on the plane (source: R10 I65)
+
+- Source: M85 (Next steps 5-6) and its referee; with I60 (M83's referee) and I62 (M83 and its referee).
+- Idea: M83's route with (h0, g0) as ring variables: (T1f) certificates D(h0, g0) mod p; (T2f) of the order-1
+  wt-units from the line by the joint grading (I60); Bs, Bn by a global mod-p Lemma E (I68) or by I62's raw-core
+  rigidity along L (no characteristic-0 input); corners by Lemma R or I66; strata (c1)-(c3) not started.
+- Why still promising: the family form removed the residue classes on the line (2e47fe33); M85's referee puts the
+  route to the plane at about 15-20 % if M86 closes the class t = 3.
+- First test (after M86): the three plane probes of `swarm/M85/REVIEW.md` Open ends 3: (T1f) of a3vwt mod 65521
+  (cluster), I60's scaling for one unit (minutes), Bs over Q(h0, g0) with a global etale test.
+- State: open.
+
+### I66. Lemma R with lengths instead of reducedness (source: R10 I66)
+
+- Source: M85's referee; with I61 (M83 and its referee; Lemma E is its etale case).
+- Idea: p is a nonzerodivisor on M = S_q/J_q if M/pM has no embedded primes and, at each minimal prime, its length
+  equals the characteristic-0 multiplicity; this allows thick special fibres. Proof sketched only.
+- First test: write the proof for a referee; then the lengths at the minimal primes of the corner locus over t0 = 3
+  mod p against the multiplicities over Q. Needed only if RADP answers "0" at t0 = 3 (M86's fallback).
+- State: open. `swarm/M85/REVIEW.md` Errors 1, Ideas; `rounds/R11/LANES.md` (M86).
+
+### I68. The e-divisor as one scheme (source: R10 I68)
+
+- Source: M85 (`result.md` Sec. 8), entered by its referee.
+- Idea: Bs, Bn and the corner pieces of u~, v~, r~, q~ are charts of one boundary family (20 sheets over the line);
+  as one scheme, with Lemma E on its etale locus, it replaces several units and is the plane's form of Lemma E (I65).
+- First test: the 20-sheet family over g0 = 6 mod 65521 in the e-grading's weighted coordinates: is it finite over
+  the line, where does it ramify (M85 Next step 5, endorsed by its referee; about a day)?
+- State: open.
+
+### I70. The (ii-a) container E_A, never computed (source: `rounds/R10/container_theorem.md` Remark C2)
+
+- Source: the container theorem's referee (24 Nov, Open ends); first in `rounds/R10/STRATEGY_i.md` Sec. 7. New.
+- Idea: by M40 Cor. 2.1 (b) (ae63ff29) the first target can fail only over pi(E_A), E_A = {invariant stage-9 y over
+  (h, g, 0), q(y) != 0, (1, -1) in Pi(y)}: two conditions on a 2-fold, so expected finite.
+- Why still promising: a finite container would turn the first target into finitely many points, each tested by
+  stage 10 as M81 did on E_T(R); M40's census of F_53^2 found no point (CLAIM). It rests on q = 2 nr2 (I71).
+- First test: E_A at s = 0 on one line h = const mod a large prime with M40's engine (M70's cores hold only on
+  h g s != 0), then the plane mod p on the cluster; count its points.
+- State: open.
+
+### I71. Two small open ends of the container theorem (source: `rounds/R10/container_theorem.md` verdicts 3-4)
+
+- Source: the container theorem's referee (24 Nov, Open ends). New.
+- Idea: (a) derive q = 2 nr2 by hand from M40 Sec. 0 and M27 Sec. 1 (now engine comparisons only, 388e24d8);
+  (b) one Hensel-lifted rigid point of the cover gives dim pi(E_T) <= 2 exactly (with 13abce5a).
+- Why still promising: (a) raises Remark C2 to ACCEPTED: Theorem 1 holds off pi(E_T(R)) and pi(E_A(R)) x {0}
+  without the first target; with I70 that is a finite set at s0 = 0. (b) bounds the container for (i).
+- First test: (a) a referee hour; (b) M40's slice test at one rational point mod a large prime and the Jacobian of
+  EC9 there (minutes).
+- State: open.
+
+## Tools and infrastructure
+
+None carried. The rerun with msolve master and DMTCP that a goal needs (R10 I59) is I39's first test.
+
+## Unexplained regularities (ledger)
+
+### U2. Stage 9 fails on exceptional sets and stage 10 repairs it: why, and why is stage 10 empty? (source: R10 U2)
+
+- Source: R10 U2 (round-9 ledger from M51, M52, M64; S1's reading) and U12 (M64's referee).
+- Observation: in every part tested stage 9 fails on exceptional points or curves and stage 10 holds (K7, CLAIM mod
+  p mostly); in M64's count stage 9 is square (five free low unknowns, five level-5 equations; the odd sector too)
+  and stage 10 is the first stage with excess (heuristic; `swarm/M64/REVIEW.md` verdict 11).
+- Why it matters: why the stage-10 set is empty, not only small, is the one ledger question whose answer could be an
+  identity-type proof of (i) (`rounds/R10/STRATEGY_i.md` Sec. 3).
+- State: unexplained.
+
+### U5. No exceptional F_p-point at any prime tested (source: R10 U5)
+
+- Source: M41 (round 8); M67's census and its referee (`swarm/M67/REVIEW.md` verdicts 5-6).
+- Observation: the stage-10 exceptional sets of (i) and (ii-a) have no F_p-point at any prime tested, nor have
+  F1..F4 alone for (i) at 21 primes (09dced9c, CLAIM), while positive controls are hit.
+- Why it matters: empty, or without rational structure (ca81d136, heuristic)? The answer says what kind of argument
+  can close (i).
+- State: unexplained.
+
+### U28. The stage-10 rows on E_T(R) scale like g^2/|h| (source: R10 U28)
+
+- Source: M81's referee (verdict 7) and the M81/ARCS check (C4); with U14 (M65, round 9) and U29 (M81).
+- Observation: on the certified points and 3.9e5 arc points, log10 N = -8.8 + 2.0 log10|g| - 0.2 log10|s| - 1.0
+  log10|h| (numerical, scatter 1.7 decades); on the stage-9 cover off E_T the branches to g = 0 differ (core[17]
+  stays non-zero there).
+- Why it matters: the order of each row at g = 0 along E_T(R) is what I56's edge analysis needs.
+- State: unexplained.
+
+### U31. Zero torsion, g0 = 2h0, in several roles (source: R10 U31, narrowed)
+
+- Source: M83's referee (U31), M85 and its referee; the reading tau = g0/2 - h0 by S1 (2126543d).
+- Observation: g0 = 2h0, zero axis torsion at the crossing, is a plane of (i)'s escape cone D (M68), the genuine
+  jump value t = 3 of M83's units on g0 = 6 (exact over Q; M85 REVIEW verdict 8), a failure line of M78's domination
+  (edcba67e) and a guard line of X41's chart.
+- Why it matters: a reason would say which special lines the plane programs of (i) and (ii-a) must expect.
+- State: unexplained.
