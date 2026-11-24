@@ -1,0 +1,90 @@
+== toric.py: toric charts around the line Lambda_0 (s1v dominant), g0 = 6, t0 = 12345, p = 65521; Mon 23 Nov 21:35:58 EST 2026
+--- B_s: a2v, a3v, s1v_raw = sig affine; n = 1/s1v_ratio -> 0
+p = 65521, t0 = 12345, chart vars=a2,a3,sig,n,m;bd=n;a2v=a2;a3v=a3;s1v=n^-1;nr2=sig*n;nr3=m*n^-1; theta = n
+I: dim 0 mult 20
+boundary I + theta: dim 0 mult 20
+E_1: empty: theta^1 in I
+
+--- T2: B_s with a2v, a3v at infinity (weights 2, 3 against s1v_ratio = 1/n): cone sigma >= 0, alpha2 <= 2 sigma, alpha3 <= 3 sigma, nu <= -sigma
+p = 65521, t0 = 12345, chart vars=y2,y3,sig,n,m;bd=n;a2v=y2*n^-2;a3v=y3*n^-3;s1v=n^-1;nr2=sig*n;nr3=m*n^-1; theta = n
+I: dim 3 mult 2
+boundary I + theta: dim 3 mult 2
+E_1: dim 2 mult 7
+   component dim 2: n,y3,y2
+E_2: dim 2 mult 5
+   component dim 2: n,y3,y2
+E_3: dim 2 mult 3
+   component dim 2: n,y3,y2
+E_4: dim 2 mult 2
+   component dim 2: n,y3,y2
+E_5: dim 2 mult 1
+   component dim 2: n,y3,y2
+E_6: empty: theta^6 in I
+
+--- T3a: cone -sigma <= nu <= 0 (nr2 = t2 -> 0 slower than 1/s1v): s1v = 1/(t1 t2), nr2 = t2; a2v, a3v, nr3 with weights (2,3,1) against s1v
+p = 65521, t0 = 12345, chart vars=y2,y3,t1,t2,m;bd=t1,t2;a2v=y2*t1^-2*t2^-2;a3v=y3*t1^-3*t2^-3;s1v=t1^-1*t2^-1;nr2=t2;nr3=m*t1^-1*t2^-1; theta = t1*t2
+I: dim 3 mult 4
+boundary I + theta: dim 3 mult 4
+E_1: dim 2 mult 10
+   component dim 2: t2,y3,y2
+   component dim 2: t1,y3,y2
+E_2: dim 2 mult 6
+   component dim 2: t2,y3,y2
+   component dim 2: t1,y3,y2
+E_3: dim 2 mult 3
+   component dim 2: t2,y3,y2
+E_4: dim 2 mult 2
+   component dim 2: t2,y3,y2
+E_5: dim 2 mult 1
+   component dim 2: t2,y3,y2
+E_6: empty: theta^6 in I
+
+--- T3b: cone 0 <= nu <= sigma: s1v = 1/(t1 t2), nr2 = 1/t2
+p = 65521, t0 = 12345, chart vars=y2,y3,t1,t2,m;bd=t1,t2;a2v=y2*t1^-2*t2^-2;a3v=y3*t1^-3*t2^-3;s1v=t1^-1*t2^-1;nr2=t2^-1;nr3=m*t1^-1*t2^-1; theta = t1*t2
+I: dim 3 mult 2
+boundary I + theta: dim 3 mult 2
+E_1: dim 2 mult 7
+   component dim 2: t1,y3,y2
+   component dim 2: t2,t1,y2
+   component dim 2: t2,t1-12285,y2-12285
+E_2: dim 2 mult 1
+   component dim 1: m-32500,t2,t1-12285,y2-12285
+   component dim 2: t1,y3,y2
+E_3: empty: theta^3 in I
+
+== weighted blow-up of the line l_0 = {y_a2v = y_a3v = y_nr2 = 0} of the chart s1v with weights (tau, y_a2v, y_a3v, y_nr2) = (1, 2, 3, 2): its four charts (tau-chart = B_s above); t0 = 12345; Mon 23 Nov 21:39:30 EST 2026
+--- chart u (a2v leads on the exceptional divisor): a2v = T^-2, a3v = V T^-3, s1v = 1/(T U), nr2 = R U/T, nr3 = m/(T U)
+p = 65521, t0 = 12345, chart vars=T,U,V,R,m;bd=T,U;a2v=T^-2;a3v=V*T^-3;s1v=T^-1*U^-1;nr2=R*U*T^-1;nr3=m*T^-1*U^-1; theta = T*U
+I: dim 2 mult 10
+boundary I + theta: dim 2 mult 6
+E_1: dim 2 mult 4
+   component dim 2: R-1,U-24717,T
+   component dim 2: R-1,U+24717,T
+E_2: dim 1 mult 2
+   component dim 1: m-32500,R-1,U-24717,T
+   component dim 1: m-32500,R-1,U+24717,T
+E_3: empty: theta^3 in I
+
+--- chart v (a3v leads): a2v = Up T^-2, a3v = T^-3, s1v = 1/(T W), nr2 = R W/T, nr3 = m/(T W)
+p = 65521, t0 = 12345, chart vars=T,W,Up,R,m;bd=T,W;a2v=Up*T^-2;a3v=T^-3;s1v=T^-1*W^-1;nr2=R*W*T^-1;nr3=m*T^-1*W^-1; theta = T*W
+I: dim 2 mult 21
+boundary I + theta: dim 2 mult 13
+E_1: dim 2 mult 8
+   component dim 2: Up-R,T,W^2*R-12285
+   component dim 2: R,Up,T
+E_2: dim 1 mult 3
+   component dim 1: m-32500,Up-R,T,W^2*R-12285
+E_3: empty: theta^3 in I
+
+--- chart r (nr2 leads): a2v = Up T^-2, a3v = Vp T^-3, s1v = 1/(T Z), nr2 = Z/T, nr3 = m/(T Z)
+p = 65521, t0 = 12345, chart vars=T,Z,Up,Vp,m;bd=T,Z;a2v=Up*T^-2;a3v=Vp*T^-3;s1v=T^-1*Z^-1;nr2=Z*T^-1;nr3=m*T^-1*Z^-1; theta = T*Z
+I: dim 2 mult 10
+boundary I + theta: dim 2 mult 6
+E_1: dim 2 mult 4
+   component dim 2: Up-1,Z-24717,T
+   component dim 2: Up-1,Z+24717,T
+E_2: dim 1 mult 2
+   component dim 1: m-32500,Up-1,Z-24717,T
+   component dim 1: m-32500,Up-1,Z+24717,T
+E_3: empty: theta^3 in I
+

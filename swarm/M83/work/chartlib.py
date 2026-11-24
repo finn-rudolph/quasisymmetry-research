@@ -34,3 +34,87 @@ def chart(S, P, w, kv, t0=None, maxtau=None):
 def singular(code, timeout=900, mem_kb=3000000):
     r = subprocess.run('ulimit -v %d; Singular -q' % mem_kb, shell=True, input=code, capture_output=True, text=True, timeout=timeout)
     return '\n'.join(l for l in r.stdout.split('\n') if not l.startswith('// **')) + r.stderr[-800:]
+
+
+def chart5(S, P, w, cv, t0=None, maxtau=None, mintau=0):
+    """The chart cv of the w-closure for the five jet unknowns (the inverse row is dropped): x_c = tau^(-w_c),
+    x_i = y_i tau^(-w_i) (i != c); for w_c > 1 this is the mu_{w_c}-cover of the chart. Rows as dicts
+    {(t-exponent, tau-exponent, e_1..e_4 for the y in the order of names without c): coefficient mod P}; with t0
+    the t-exponent is 0. Returns (y names, list of dicts, labels, degrees)."""
+    names = S['vars'][:5]; c = names.index(cv)
+    yn = ['y_' + n for i, n in enumerate(names) if i != c]
+    out, labels, Ds = [], [], []
+    for p_ in S['polys']:
+        if p_['label'] == 'inv':
+            continue
+        d = {}
+        for kk, e, co in p_['terms']:
+            kk = int(kk); e = tuple(e[:5])
+            if t0 is None:
+                key = (kk, e); v = int(co) % P
+            else:
+                key = (0, e); v = int(co) % P * pow(t0, kk, P) % P
+            d[key] = (d.get(key, 0) + v) % P
+        d = {a: v for a, v in d.items() if v}
+        if not d:
+            continue
+        D = max(sum(wi * ei for wi, ei in zip(w, e)) for _, e in d)
+        r = {}
+        for (kk, e), v in d.items():
+            te = D - sum(wi * ei for wi, ei in zip(w, e))
+            if (maxtau is not None and te > maxtau) or te < mintau:
+                continue
+            r[(kk, te) + tuple(x for i, x in enumerate(e) if i != c)] = v
+        out.append(r); labels.append(p_['label']); Ds.append(D)
+    return yn, out, labels, Ds
+
+
+def pstr5(r, yn, with_t=True):
+    """Singular / msolve string of a chart5 row; variables t, tau, yn."""
+    vs = ['t', 'tau'] + list(yn)
+    return '+'.join('%d%s' % (v, ''.join('*%s^%d' % (n, a) for n, a in zip(vs, key) if a)) for key, v in r.items()) or '0'
+
+
+def toric_setup(spec):
+    """spec: 'vars=T,U,V,R,m;bd=T,U;a2v=T^-2;a3v=V*T^-3;...' -> (V, bd, A) with A[i] the exponent vector of the image
+    of the i-th jet unknown (a2v, a3v, s1v, nr2, nr3)."""
+    d = dict(item.split('=', 1) for item in spec.split(';'))
+    V = d['vars'].split(','); bd = d['bd'].split(',')
+    def mono(s):
+        e = [0] * len(V)
+        if s.strip() in ('1', ''):
+            return e
+        for f in s.split('*'):
+            n, _, a = f.partition('^'); e[V.index(n)] += int(a) if a else 1
+        return e
+    return V, bd, [mono(d[n]) for n in ('a2v', 'a3v', 's1v', 'nr2', 'nr3')]
+
+
+def toric_transform(rows, V, bd, A, k=None):
+    """rows: list of dicts {(t-exponent, e5 tuple): coefficient}. Each term goes to the Laurent monomial of the chart;
+    per row the boundary variables are shifted so that the row is a polynomial without a monomial factor in them
+    (the minima are attained in the top pieces, so truncated rows that contain their top pieces give the same shift);
+    with k, the terms divisible by theta^k (all boundary exponents >= k) are dropped: the generators of
+    J_k = I + theta^k. Returns list of dicts {(t-exponent,) + exponents in V: coefficient}."""
+    bi = [V.index(b) for b in bd]
+    out = []
+    for r in rows:
+        tr = {}
+        for (kt, e), c in r.items():
+            u = tuple(sum(A[i][j] * e[i] for i in range(5)) for j in range(len(V)))
+            tr[(kt, u)] = c
+        if not tr:
+            continue
+        mn = [min(u[j] for _, u in tr) for j in range(len(V))]
+        for j in range(len(V)):
+            if j not in bi:
+                assert mn[j] >= 0, 'negative exponent of the affine variable %s' % V[j]
+                mn[j] = 0
+        res = {}
+        for (kt, u), c in tr.items():
+            uu = tuple(u[j] - mn[j] for j in range(len(V)))
+            if k is not None and all(uu[j] >= k for j in bi):
+                continue
+            res[(kt,) + uu] = c
+        out.append(res)
+    return out

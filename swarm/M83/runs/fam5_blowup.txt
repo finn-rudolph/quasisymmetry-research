@@ -1,0 +1,5 @@
+== fam5.py: blow-up charts of L: B_s = chart s1v of the weights (0,0,1,-1,1), B_n = chart nr3 of the same weights; J_1, J_2 as families over the line g0 = 6 mod 65521; Mon 23 Nov 21:40:12 EST 2026
+p = 65521, line g6, w = [0, 0, 1, -1, 1], chart s1v, k = 1: 85 basis elements, 14.7 s; minimal leading monomials 17, sha256 7ff6a5adb3c8063d; roots of the leading coefficients: ['-3/4', '-87/16', '0', '1', '12009', '16074', '19300', '2163', '27/5', '3', '32320', '37169', '42947', '49575', '59478', '6']; non-linear factors of degrees [2, 2, 2, 6, 6, 9, 11]
+p = 65521, line g6, w = [0, 0, 1, -1, 1], chart s1v, k = 2: msolve NO ANSWER (timeout after 140 s (killed)) after 140 s: unfinished
+p = 65521, line g6, w = [0, 0, 1, -1, 1], chart nr3, k = 1: 48 basis elements, 13.3 s; minimal leading monomials 22, sha256 715023e351b4ef00; roots of the leading coefficients: ['-3/4', '0', '12009', '16074', '19300', '27/5', '3', '6']; non-linear factors of degrees [2, 2, 2, 8, 8, 10, 12, 14, 38, 108]
+p = 65521, line g6, w = [0, 0, 1, -1, 1], chart nr3, k = 2: msolve NO ANSWER (timeout after 140 s (killed)) after 140 s: unfinished

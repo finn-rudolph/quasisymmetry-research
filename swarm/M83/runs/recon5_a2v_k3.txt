@@ -1,0 +1,19 @@
+== recon5.py: Lemma G' for J_3 on the line g0 = 6, chart a2v (mu_2-cover) of w = (2,3,1,1,1); 28 CRT primes, validation 65521, 65519, 1000003; Mon 23 Nov 21:30:06 EST 2026
+chart a2v, k = 3: minimal leading monomials (without zg) 11; reconstructed from 28 primes (868 bits); largest numerator/denominator 61 bits (bound 434); failures 0 (must be 0)
+integer denominators of G: prime factors [2, 3, 19, 61]; divisible by 65521: False, by 65519: False
+G1 sizes 11 11
+G1 lead(G) in lead(std(G)): 1
+G1 lead(std(G)) in lead(G): 1
+G2 generators of J_k not reducing to 0 modulo G: 0 of 24
+DIM 3 mult 12
+irreducible factors over Q of the leading coefficients of G (numerators and denominators):
+   244*t - 173 ; root 173/244
+   3*t - 2 ; root 2/3
+   4*t - 9 ; root 9/4
+   t ; root 0
+leading monomials of G: sha256 11fb698a672f9d27
+[sw] 65 min since your last sync: update swarm/M83/NOTES.md, then run  swarm/sw sync M83 <TAG> "..."
+
+real	2m36.009s
+user	2m44.045s
+sys	0m2.697s

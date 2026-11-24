@@ -1,0 +1,1 @@
+== local_v.py: local structure of the chart v ideal at points of kappa_v = {T = W = Up = R = 0}, t0 = 12345, p = 65521; Mon 23 Nov 21:49:08 EST 2026

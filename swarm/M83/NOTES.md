@@ -1,8 +1,8 @@
-Last updated 2026-11-23 20:26 by M83 (Claude Fable 5.2)
+Last updated 2026-11-23 21:52 by M83 (Claude Fable 5.2)
 
 # M83 notes
 
-Status (2026-11-23 20:10): STOPPED at the budget. Gate answered; theorem.md and result.md final; no runs going, no cluster request registered. Continue from result.md "Next steps".
+Status (2026-11-23 21:52): EXTENSION after checkpoint 1 (CHECKPOINT_1.md; no time limit any more). Brief: close stratum (a) on the line g0 = 6 off a finite list of t. See "Extension" at the end. result_cp1.md is the first result.
 
 ## Setup
 - Inputs regenerated into `scratch/` (sha256 equal to `prior/runs/inputs_sha256.txt`):
@@ -143,3 +143,39 @@ level (one line; mod p; internally checked by two engines and two charts), not r
 - (20:27) `work/jk_family_sing.py` (Singular, block order, as second engine for the families): no answer in 70 s
   for k = 3, 4 (unfinished; give it 15-30 min). Check 4 rests on msolve at two primes plus pointwise Singular.
   Everything is committed; nothing of the lane is running.
+
+## Extension (from 21:15; brief in the orchestrator's message and CHECKPOINT_1.md)
+
+Tools added in `work/`: `chartlib.chart5` (any chart of a weight vector, five jet unknowns, mu-covers, no inverse
+row), `toric_setup` / `toric_transform` (monomial charts with several boundary variables), `probe5.py`, `orders5.py`
+(loci E_k where tau^k is not in I), `fam5.py` (families mod p with the guard inverse zg; zg must sit just before tau
+in the variable order, otherwise msolve is 100 times slower), `recon5.py` (Lemma G' for any chart5), `toric.py`
+(pointwise probe of a toric chart), `corner.py` (zeros at the corner of a two-variable chart), `tfam.py` (toric
+families; heavy), `local_v.py`.
+
+Plan and findings so far (all CLAIM, g0 = 6, p = 65521):
+1. Reduction (no computation): a boundary point of the w-closure with nr2-coordinate != 0 lies in chart nr2 (done
+   at checkpoint 1); with a2v-coordinate != 0 in chart a2v; with a3v-coordinate != 0 in chart a3v. So after the
+   charts nr2, a2v, a3v the only boundary points left are the line Lambda_0 = {a2v = a3v = nr2 = 0} = P^1 with
+   coordinates [s1v : nr3] (in chart s1v: l_0 = {y_a2v = y_a3v = y_nr2 = 0}). "s1v and nr3 with y_nr2 inverted"
+   needs no computation of its own.
+2. Chart a2v (mu_2-cover), k = 3: (T1) J_4 = J_3 off t = 0, -3/4, 2/3, 9/4, 173/244 (`runs/fam5_line.txt`); Lemma G'
+   over Q(t) verified (`runs/recon5_a2v_k3.txt`: 11 leading monomials, 28 primes, bad primes 2, 3, 19, 61).
+3. Chart a3v (mu_3-cover), k = 4: J_5 = J_4 off 18 rational values and 15 non-linear factors (degrees up to 8);
+   Lemma G' running (`runs/recon5_a3v_k4.txt`).
+4. On l_0 the order of tau is 7 (8 at 12 points) (`orders5.py` at t0 = 12345: E_2..E_6 = l_0). l_0 is the locus of the
+   raw-finite zeros with nr2 -> 0. ONE weighted blow-up of l_0, weights (tau, y_a2v, y_a3v, y_nr2) = (1, 2, 3, 2),
+   resolves it (`runs/toric_probes.txt`, t0 = 12345): chart tau = B_s (the chart s1v of the weights (0,0,1,-1,1): a2v,
+   a3v, s1v_raw affine, n = 1/s1v_ratio): 20 boundary points, order 1; charts u, v, r (two boundary variables T, U;
+   the cone spanned by w and (0,0,1,-1,1)): order 3.
+5. In the two-variable charts only the corner {T = U = 0} is new (T = 0, U != 0 lies in the w-charts; U = 0, T != 0 in
+   B_s). `runs/corners.txt`: over the whole line the corner of chart u and of chart r has no zero of the rows mod p
+   except at t = 2/3; the corner of chart v has the curve kappa_v = {Up = R = 0} (the strict transform of the
+   component C_0 = {y_a2v = y_nr2 = 0} meeting the exceptional divisor), order 2 there.
+   So on the s1v side what is left is: B_s (k = 1) and kappa_v (k = 2 in a two-variable chart).
+6. Families for B_s, B_n (`runs/fam5_blowup.txt`): J_1 has 17 resp. 22 leading monomials and many special values
+   (B_s: 16 rational and factors of degree up to 11; B_n: up to degree 108); J_2 for B_s did not finish in 140 s.
+   `tfam.py` for chart u, k = 3: OOM at 3 GB (unfinished).
+Open in the extension: kappa_v; the nr3 side (B_n, corners u', v', r'); (T1) for B_s (J_2 or simple zeros);
+t = 2/3; (H0) exactly; the written step UNIT(B, AN) => UNIT(N); theorem.md corrections.
+Mistakes to avoid: pattern kills (pkill/pgrep -f) are forbidden and one of them killed my own shell; kill by PID.

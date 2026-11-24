@@ -1,0 +1,2 @@
+== tfam.py: toric charts of the weighted blow-up of l_0, J_k = I + theta^k as families over the line g0 = 6 mod 65521; Mon 23 Nov 21:43:55 EST 2026
+Terminated                 "${wrap[@]}" taskset -c "$cores" timeout "$t" "$py" "$@"

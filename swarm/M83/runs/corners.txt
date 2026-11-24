@@ -1,0 +1,33 @@
+== corner.py: the corners {T = U = 0} of the three two-variable charts of the weighted blow-up of l_0 (s1v side), p = 65521, g0 = 6; Mon 23 Nov 21:47:26 EST 2026
+chart vars=T,U,V,R,m: 5 of 23 rows are non-zero at the corner {T = U = 0}; terms [3, 3, 4, 3, 3]
+corner at t0 = 12345: dim -1 mult 0
+chart vars=T,W,Up,R,m: 5 of 23 rows are non-zero at the corner {T = W = 0}; terms [3, 3, 4, 3, 3]
+corner at t0 = 12345: dim 1 mult 4
+   component dim 1: R,Up
+chart vars=T,Z,Up,Vp,m: 5 of 23 rows are non-zero at the corner {T = Z = 0}; terms [3, 3, 4, 3, 3]
+corner at t0 = 12345: dim -1 mult 0
+-- the same corners over the whole line (t an unknown, guards inverted; msolve -g 2, DRL); Mon 23 Nov 21:48:38 EST 2026
+chart vars=T,U,V,R,m: 5 of 23 rows are non-zero at the corner {T = U = 0}; terms [12, 10, 18, 16, 16]
+line, t an unknown, guards inverted: not the unit ideal; reduced DRL basis (3 elements, variables R,zg,t); 0.0 s:
+     1*t^1+43680
+     1*zg^1+35651
+     1*R^1+51728
+chart vars=T,W,Up,R,m: 5 of 23 rows are non-zero at the corner {T = W = 0}; terms [12, 10, 18, 16, 16]
+line, t an unknown, guards inverted: not the unit ideal; reduced DRL basis (12 elements, variables Up,R,zg,t); 0.0 s:
+     1*zg^1*t^2+16381*zg^1*t^1+8190
+     1*Up^1*R^2+19272*R^3
+     1*Up^2*R^1+28565*R^3
+     1*Up^3+2762*R^3
+     1*Up^1*R^1*t^2+65520*R^2*t^2+1836*Up^1*R^1*zg^1+5508*R^2*zg^1+35513*Up^2*t^1+9812*Up^1*R^1*t^1+36577*R^2*t^1+41929*Up^2+30805*Up^1*R^1+41129*R^2
+     1*Up^2*t^2+65520*R^2*t^2+47511*Up^1*R^1*zg^1+11491*R^2*zg^1+750*Up^2*t^1+806*Up^1*R^1*t^1+31206*R^2*t^1+40148*Up^2+48653*Up^1*R^1+39879*R^2
+     1*R^2*zg^1*t^1+39906*Up^1*R^1*zg^1+54197*R^2*zg^1+24197*Up^2*t^1+61005*Up^1*R^1*t^1+45840*R^2*t^1+22486*Up^2+1452*Up^1*R^1+41731*R^2
+     1*Up^1*R^1*zg^1*t^1+33520*Up^1*R^1*zg^1+35039*R^2*zg^1+25570*Up^2*t^1+46165*Up^1*R^1*t^1+59307*R^2*t^1+7755*Up^2+47563*Up^1*R^1+34041*R^2
+     1*Up^2*zg^1*t^1+16381*Up^2*zg^1+56773*Up^1*R^1*zg^1+22890*R^2*zg^1+62706*Up^2*t^1+57182*Up^1*R^1*t^1+11154*R^2*t^1+20086*Up^2+13207*Up^1*R^1+5371*R^2
+     1*R^3*t^1+43680*R^3
+     1*Up^1*R^1*zg^2+3*R^2*zg^2+54172*Up^2*zg^1+23810*Up^1*R^1*zg^1+31608*R^2*zg^1+58558*Up^2*t^1+13644*Up^1*R^1*t^1+58840*R^2*t^1+37941*Up^2+30210*Up^1*R^1+29919*R^
+     1*R^3*zg^1+35651*R^3
+chart vars=T,Z,Up,Vp,m: 5 of 23 rows are non-zero at the corner {T = Z = 0}; terms [12, 10, 18, 16, 16]
+line, t an unknown, guards inverted: not the unit ideal; reduced DRL basis (3 elements, variables Up,zg,t); 0.0 s:
+     1*t^1+43680
+     1*zg^1+35651
+     1*Up^1+19272
