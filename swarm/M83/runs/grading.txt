@@ -1,0 +1,5 @@
+== grading.py: gradings of M52's core (exact, sympy); Mon 23 Nov 19:50:44 EST 2026
+names ['h0', 'g0', 's0', 'a2v', 'a3v', 'a4v', 'a5v', 'a6v', 'a7v', 'a8v', 'a9v', 's1v', 's2v', 's3v', 's4v', 's5v', 's6v', 's7v', 'nr2', 'nr3', 'nr4', 'nr5', 'nr6', 'nr7', 'nr8', 'nr9', 'ni2', 'ni3', 'ni4', 'ni5', 'ni6', 'ni7', 'ni8', 'ni9', 'cr5_0', 'ci5_0', 
+stage 10 : 27 polys, 91134 difference rows; rank 10 of 59
+term counts [402, 1716, 811, 2678, 396, 1513, 5260, 811, 2684, 1716, 479, 1718, 2978, 8075, 5342, 1695, 5344, 14173, 5260, 3037, 2981, 1717, 480, 8075, 5343, 1943, 4534]
+(the null space consists of the coordinate vectors of the 49 variables that do not occur; rank 10 = the number of occurring variables h0, g0, a2v..a6v, s1v, nr2, nr3)

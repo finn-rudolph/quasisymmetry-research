@@ -34,6 +34,6 @@ info = msolve.write_input(out, [r for r in rows if r] + [guard], P, ['zg', 'a2v'
 t0 = time.time()
 run = msolve.run_msolve(out, timeout=timeout, mode='g2', threads=threads, log_path=os.path.join(scr, 'n1_plane_%d.log' % P), verbose=1)
 a = run.answer
-print('plane, h0 and g0 unknowns, guards inverted: msolve %s %s; %.1f s; max RSS %s' % (a.status, ('(%s)' % a.reason) if not a.ok else '', time.time() - t0, run.rss), flush=True)
+print('plane, h0 and g0 unknowns, guards inverted: msolve %s %s; %.1f s; max RSS %s kB' % (a.status, ('(%s)' % a.reason) if not a.ok else '', time.time() - t0, run.max_rss_kb), flush=True)
 if a.ok and not a.is_unit:
     print('   basis size %d; leading monomials: %s' % (len(a.basis), list(a.leading_monomials())[:20]))

@@ -1,0 +1,8 @@
+== jk_plane.py: J_k over the plane, chart nr2, weights (2,3,1,1,1), p = 65521; Mon 23 Nov 19:32:10 EST 2026
+p = 65521, w = [2, 3, 1, 1, 1], k = 3: 24 generators, terms [231, 702, 847, 223, 516, 1513, 849, 702, 280, 703, 1746, 1548, 683, 1550, 1521, 981, 849, 702, 280, 1746, 1548, 808, 1301, 1]
+Terminated                 "${wrap[@]}" taskset -c "$cores" timeout "$t" "$py" "$@"
+
+real	2m30.130s
+user	0m0.963s
+sys	0m0.110s
+UNFINISHED (not a result): the kernel OOM killer stopped msolve at the 3 GB cgroup cap after 2 min 30 s (journal: 'run-...scope: Failed with result oom-kill', 3G memory peak). Needs more memory: cluster request JKPLANE (cluster/README.md).

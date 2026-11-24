@@ -1,0 +1,23 @@
+== jk_family.py at a second prime (65519), chart nr2, k = 3 and 4; and pointwise Singular (j3_lm.py, chart nr2 with inverse row) at the roots mod 65521; Mon 23 Nov 19:27:20 EST 2026
+p = 65519, w = [2, 3, 1, 1, 1, -1], chart nr2, k = 3: msolve -e 6: basis , 25 elements, 2.9 s
+elements in t alone: []
+minimal leading monomials over F_p(t): 15; sha256 of the list 37265e4922f13878
+degrees of the leading coefficients: max 2; distinct irreducible factors: 4, by degree {1: 4}
+rational roots (candidate special t): [0, 1, 16379, 43680]
+   as small rationals where possible: ['0', '1', '-3/4', '2/3']
+p = 65519, w = [2, 3, 1, 1, 1, -1], chart nr2, k = 4: msolve -e 6: basis , 25 elements, 18.3 s
+elements in t alone: []
+minimal leading monomials over F_p(t): 15; sha256 of the list 37265e4922f13878
+degrees of the leading coefficients: max 2; distinct irreducible factors: 4, by degree {1: 4}
+rational roots (candidate special t): [0, 1, 16379, 43680]
+   as small rationals where possible: ['0', '1', '-3/4', '2/3']
+p = 65521, t0 = 1, w = [2, 3, 1, 1, 1, -1], chart nr2, k = 3: 15 basis elements, ['dim 2 mult 5 hilb1 1, -1, -1, -12, 45, -61, 41, -14, 2, 0'], LM sha256 caa108aa687bccd5
+p = 65521, t0 = 1, w = [2, 3, 1, 1, 1, -1], chart s1v, k = 3: 20 basis elements, ['dim 2 mult 5 hilb1 1, 0, -5, -8, 50, -76, 55, -20, 3, 0'], LM sha256 de74b2b109b20c4e
+p = 65521, t0 = 21841, w = [2, 3, 1, 1, 1, -1], chart nr2, k = 3: 17 basis elements, ['dim 2 mult 4 hilb1 1, -1, -1, -14, 54, -77, 55, -20, 3, 0'], LM sha256 529c02f3cb16c17c
+p = 65521, t0 = 21841, w = [2, 3, 1, 1, 1, -1], chart s1v, k = 3: 19 basis elements, ['dim 2 mult 4 hilb1 1, 0, -6, -4, 44, -72, 54, -20, 3, 0'], LM sha256 bd62d852e007de45
+p = 65521, t0 = 36858, w = [2, 3, 1, 1, 1, -1], chart nr2, k = 3: 15 basis elements, ['dim 2 mult 5 hilb1 1, -1, -1, -12, 45, -61, 41, -14, 2, 0'], LM sha256 37265e4922f13878
+p = 65521, t0 = 36858, w = [2, 3, 1, 1, 1, -1], chart s1v, k = 3: 20 basis elements, ['dim 2 mult 5 hilb1 1, 0, -5, -8, 50, -76, 55, -20, 3, 0'], LM sha256 7f3b8f483c1d9c7f
+p = 65521, t0 = 5, w = [2, 3, 1, 1, 1, -1], chart nr2, k = 3: 15 basis elements, ['dim 2 mult 5 hilb1 1, -1, -1, -12, 45, -61, 41, -14, 2, 0'], LM sha256 37265e4922f13878
+p = 65521, t0 = 5, w = [2, 3, 1, 1, 1, -1], chart s1v, k = 3: 20 basis elements, ['dim 2 mult 5 hilb1 1, 0, -5, -8, 50, -76, 55, -20, 3, 0'], LM sha256 de74b2b109b20c4e
+p = 65521, t0 = 31962, w = [2, 3, 1, 1, 1, -1], chart nr2, k = 3: 15 basis elements, ['dim 2 mult 5 hilb1 1, -1, -1, -12, 45, -61, 41, -14, 2, 0'], LM sha256 37265e4922f13878
+p = 65521, t0 = 31962, w = [2, 3, 1, 1, 1, -1], chart s1v, k = 3: 20 basis elements, ['dim 2 mult 5 hilb1 1, 0, -5, -8, 50, -76, 55, -20, 3, 0'], LM sha256 de74b2b109b20c4e

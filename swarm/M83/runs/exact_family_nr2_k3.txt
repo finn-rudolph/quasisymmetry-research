@@ -1,1 +1,25 @@
 == exact_family.py: J_3 over Q as a family over the line g0 = 6, chart nr2, weights (2,3,1,1,1); rows reconstructed by recon_rows.py (8 primes, validated at 4); Mon 23 Nov 19:17:35 EST 2026
+Traceback (most recent call last):
+  File "/home/d92/Code/mhd/swarm/M83/work/exact_family.py", line 28, in <module>
+    out = singular(code, timeout=timeout, mem_kb=5000000)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/swarm/M83/work/chartlib.py", line 35, in singular
+    r = subprocess.run('ulimit -v %d; Singular -q' % mem_kb, shell=True, input=code, capture_output=True, text=True, timeout=timeout)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/subprocess.py", line 550, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/subprocess.py", line 1209, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/subprocess.py", line 2116, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+  File "/home/d92/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/subprocess.py", line 1253, in _check_timeout
+    raise TimeoutExpired(
+subprocess.TimeoutExpired: Command 'ulimit -v 5000000; Singular -q' timed out after 1400 seconds
+[sw] 13 min since your last sync: update swarm/M83/NOTES.md, then run  swarm/sw sync M83 <TAG> "..."
+
+real	23m20.245s
+user	22m5.578s
+sys	0m0.885s
+UNFINISHED (not a result): Singular std over Q with t an unknown (block order) did not finish within the script's 1400 s limit; no output. Superseded by recon_gb.py (modular reconstruction and exact verification).

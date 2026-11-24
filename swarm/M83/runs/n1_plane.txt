@@ -1,2 +1,8 @@
 == n1_plane.py: stage-10 rows of chart N (ratio form) on nr2 = 0 over the plane, p = 65521; input sha256 ea0af13d576a0cef7b3d45c76e592291fc5cec2cf07b23466c08ef03d0d45fbf; Mon 23 Nov 19:12:46 EST 2026
 p = 65521; rows on nr2 = 0: 23 of 23 nonzero; terms [127, 532, 766, 126, 359, 1607, 772, 532, 150, 533, 2195, 1607, 511, 1607, 1605, 871, 771, 532, 150, 2195, 1607, 603, 994]
+Terminated                 "${wrap[@]}" taskset -c "$cores" timeout "$t" "$py" "$@"
+
+real	19m1.929s
+user	0m1.506s
+sys	0m0.354s
+UNFINISHED (not a result): stopped by the lane at 19:31 after 19 min on 3 threads, resident memory 4.2 GB and growing (cap 5 GB; the workstation had 3 GB left). A cluster request: cluster/README.md, N1PLANE.

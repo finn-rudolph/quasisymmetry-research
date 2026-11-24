@@ -1,8 +1,8 @@
-Last updated 2026-11-23 19:26 by M83 (Claude Fable 5.2)
+Last updated 2026-11-23 19:52 by M83 (Claude Fable 5.2)
 
 # M83 notes
 
-Status (2026-11-23 19:26): gate answered; theorem.md written (lemmas U, N with corollaries T/E/R, F, G, V, I; skeleton; direction (2,3,1,1,1)). Running: `runs/n1_plane.txt` (msolve, plane check (n1)), `runs/exact_family_nr2_k3.txt` (Singular over Q). Budget ends 20:55.
+Status (2026-11-23 19:52): STOPPING at the budget. Gate answered; theorem.md and result.md written; no runs going. Continue from result.md "Next steps".
 
 ## Setup
 - Inputs regenerated into `scratch/` (sha256 equal to `prior/runs/inputs_sha256.txt`):
@@ -100,3 +100,20 @@ level (one line; mod p; internally checked by two engines and two charts), not r
 - Unfinished / stopped by the lane: `jk_sym.py` (Singular over F_p(t), killed after 13 min, superseded);
   survey of other weight vectors in chart nr2 (`runs/survey_chart_nr2.txt`: w = (2,4,1,1,2): k = 1 and 2 done,
   J_2 != J_1 so k >= 2 somewhere in that chart; k = 3 stopped to free memory).
+
+## Last round (19:30-19:55)
+
+- **Lemma G' on the whole line** (`work/recon_gb.py`, `runs/recon_gb_nr2_k3.txt`): a 14-element basis G of J_3
+  (chart nr2, no inverse row) reconstructed over Q[t] from msolve block-order bases at 28 primes (the first attempt
+  with 8 primes was at the bound and failed, as it must), validated at 3 more; Singular over Q(t): std(G) keeps the
+  leading monomials, all generators of J_3 reduce to 0. Leading coefficients: products of t, t - 1, 3t - 2, 4t + 3.
+  Bad primes of G: 2, 3, 5, 7, 17, 29, 37, 61, 67, 12756917. Result (CLAIM): every (t, 6), t algebraic, integral
+  at v | 65521 and not congruent to 0, 1, 2/3, -3/4, is closed for the cone "nr2 of maximal (2,3,1,1,1)-rate".
+  theorem.md Sec. 3 has Lemma G' (weaker hypotheses than G; local conclusion), Sec. 7 the statement.
+- Lemma G at the two special rational values 2/3 and 1 as well (`runs/exact_point_nr2_k3.txt`): the jumps mod p are
+  reductions of jumps over Q.
+- Unfinished and stopped runs: see result.md Sec. 4. Bug fixed on the way: `run.rss` -> `run.max_rss_kb` in
+  `n1_plane.py`, `jk_plane.py`, `jkh_family.py` (they crashed only at the final print; no result was affected).
+- `cluster/README.md`: N1PLANE and JKPLANE prepared, NOT registered.
+- Timing for a successor: `jkh_family.py` (weighted-homogeneous J_3^h over the line, block order): 357 elements,
+  27 s, 14 MB of output per prime (`runs/jkh_family_k3.txt`); the affine chart nr2 needs 3 s per prime.

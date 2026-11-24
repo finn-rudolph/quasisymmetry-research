@@ -5,3 +5,6 @@ t0 = 12345, chart nr2, K = 3: over Q 14 basis elements, ['dim 2 mult 5']; (G2) l
 t0 = 31962, chart nr2, K = 3: over Q 14 basis elements, ['dim 2 mult 5']; (G2) leading monomials equal to those modulo 65521: True (sha 3e95f5e963c691e0); (G1) denominators divisible by 65521: 0 of 100 (largest denominator has 27 digits)
 t0 = 5/2, chart nr2, K = 3: over Q 14 basis elements, ['dim 2 mult 5']; (G2) leading monomials equal to those modulo 65521: True (sha 3e95f5e963c691e0); (G1) denominators divisible by 65521: 0 of 99 (largest denominator has 11 digits)
 t0 = -1/3, chart nr2, K = 3: over Q 14 basis elements, ['dim 2 mult 5']; (G2) leading monomials equal to those modulo 65521: True (sha 3e95f5e963c691e0); (G1) denominators divisible by 65521: 0 of 97 (largest denominator has 14 digits)
+-- the two special values of the line (same script, Mon 23 Nov 19:35:53 EST 2026)
+t0 = 2/3, chart nr2, K = 3: over Q 16 basis elements, ['dim 2 mult 4']; (G2) leading monomials equal to those modulo 65521: True (sha 5f19814820e8146b); (G1) denominators divisible by 65521: 0 of 112 (largest denominator has 12 digits)
+t0 = 1, chart nr2, K = 3: over Q 14 basis elements, ['dim 2 mult 5']; (G2) leading monomials equal to those modulo 65521: True (sha 670b0990cc022daa); (G1) denominators divisible by 65521: 0 of 101 (largest denominator has 11 digits)

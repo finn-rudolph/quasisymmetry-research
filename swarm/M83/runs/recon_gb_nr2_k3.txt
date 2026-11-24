@@ -1,0 +1,18 @@
+== recon_gb.py: Lemma G' for J_3 on the line g0 = 6, chart nr2, weights (2,3,1,1,1); 28 CRT primes (first attempt with 8 primes: coefficients at the 124-bit bound, reconstruction invalid, discarded); Mon 23 Nov 19:45:03 EST 2026
+minimal leading monomials 14; elements reconstructed from 28 primes (868 bits); largest numerator/denominator 125 bits; failures 0 (must be 0)
+lcm of the integer denominators of G: 230886068006701531815859877197824000 (divisible by 65521: False)
+G1 sizes 14 14
+G1 lead(G) in lead(std(G)): 1
+G1 lead(std(G)) in lead(G): 1
+G2 generators of J_K not reducing to 0 modulo G: 0 of 23
+irreducible factors over Q of the leading coefficients lc_g(t):
+   3*t - 2 ; root 2/3
+   4*t + 3 ; root -3/4
+   t ; root 0
+   t - 1 ; root 1
+leading monomials of G: sha256 3e95f5e963c691e0
+[sw] 21 min since your last sync: update swarm/M83/NOTES.md, then run  swarm/sw sync M83 <TAG> "..."
+
+real	3m21.060s
+user	3m29.766s
+sys	0m1.653s

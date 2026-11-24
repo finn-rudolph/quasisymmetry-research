@@ -1,0 +1,99 @@
+== the two special values of the line for direction (2,3,1,1,1): t = 2/3 = 21841 and t = 1 mod 65521; gate1.py (full stage-10 rows with the inverse row), charts s1v and nr2; Mon 23 Nov 19:35:29 EST 2026
+t0 = 21841, weights [2, 3, 1, 1, 1, -1], chart s1v; 24 rows
+I: dim 2 mult 4
+top forms (tau = 0): dim 3 mult 2
+y_nr2+31737*y_zt-24570,
+y_a2v+6143*y_zt+30593,
+y_zt^2-30832*y_zt+8389
+-- component 1: dim 3
+y_zt-15416,
+y_nr2+31737*y_zt-24570,
+y_a2v+6143*y_zt+30593
+I + tau^1: dim 2 mult 2
+I + tau^2: dim 2 mult 4
+I + tau^3: dim 2 mult 4
+I + tau^4: dim 2 mult 4
+tau^k in I for k = 1..6:
+1: 0
+2: 0
+3: 1
+4: 1
+5: 1
+6: 1
+
+t0 = 21841, weights [2, 3, 1, 1, 1, -1], chart nr2; 24 rows
+I: dim 2 mult 4
+top forms (tau = 0): dim 3 mult 2
+y_zt-29870,
+y_a2v-11563*y_s1v+3857,
+y_s1v^2+21851*y_s1v-29092
+-- component 1: dim 3
+y_zt-29870,
+y_s1v-21835,
+y_a2v-11563*y_s1v+3857
+I + tau^1: dim 2 mult 2
+I + tau^2: dim 2 mult 4
+I + tau^3: dim 2 mult 4
+I + tau^4: dim 2 mult 4
+tau^k in I for k = 1..6:
+1: 0
+2: 0
+3: 1
+4: 1
+5: 1
+6: 1
+
+t0 = 1, weights [2, 3, 1, 1, 1, -1], chart s1v; 24 rows
+I: dim 2 mult 5
+top forms (tau = 0): dim 3 mult 3
+y_a2v-2125*y_nr2+19942*y_zt+26699,
+y_zt^2-21596*y_nr2-9361*y_zt-12927,
+y_nr2*y_zt+4680,
+y_nr2^2+9154*y_nr2+14551*y_zt+6248
+-- component 1: dim 3
+y_zt-24960,
+7151*y_zt^2+y_nr2+21951*y_zt+9154,
+y_a2v-2125*y_nr2+19942*y_zt+26699
+-- component 2: dim 3
+y_zt-24962,
+7151*y_zt^2+y_nr2+21951*y_zt+9154,
+y_a2v-2125*y_nr2+19942*y_zt+26699
+I + tau^1: dim 2 mult 3
+I + tau^2: dim 2 mult 5
+I + tau^3: dim 2 mult 5
+I + tau^4: dim 2 mult 5
+tau^k in I for k = 1..6:
+1: 0
+2: 0
+3: 1
+4: 1
+5: 1
+6: 1
+
+t0 = 1, weights [2, 3, 1, 1, 1, -1], chart nr2; 24 rows
+I: dim 2 mult 5
+top forms (tau = 0): dim 3 mult 3
+y_zt+4680,
+y_s1v^2+14582*y_a2v-14562*y_s1v-14482,
+y_a2v*y_s1v+14550*y_a2v-14546*y_s1v+7273,
+y_a2v^2+14582*y_a2v+22874*y_s1v+10454
+-- component 1: dim 3
+y_zt+4680,
+y_s1v-21835,
+-31089*y_s1v^2+y_a2v-32092*y_s1v-29414
+-- component 2: dim 3
+y_zt+4680,
+y_s1v-21863,
+-31089*y_s1v^2+y_a2v-32092*y_s1v-29414
+I + tau^1: dim 2 mult 3
+I + tau^2: dim 2 mult 5
+I + tau^3: dim 2 mult 5
+I + tau^4: dim 2 mult 5
+tau^k in I for k = 1..6:
+1: 0
+2: 0
+3: 1
+4: 1
+5: 1
+6: 1
+

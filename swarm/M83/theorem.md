@@ -1,4 +1,4 @@
-Last updated 2026-11-23 19:11 by M83 (Claude Fable 5.2)
+Last updated 2026-11-23 19:49 by M83 (Claude Fable 5.2)
 
 # M83: lemmas for turning the mod-p UNIT of the (ii-a) first target into a proof, and the proof skeleton
 
@@ -100,6 +100,13 @@ Remarks.
    whatever its nilpotents. "Flatness of the boundary family" is (T2) for J_1: a statement about the top forms
    alone. Computing rad(I + tau) (as `prior/lengthE.py` does) is not needed and can hide a jump.
 
+6. **(T1) is also a statement about top pieces.** In a chart, with theta = tau and q a boundary point:
+   tau^k lies in I(Pbar)_q if and only if tau^k lies in J_{k+1}(Pbar)_q. (If tau^k = i + tau^{k+1} a with i in I, then
+   (1 - tau a) tau^k = i and 1 - tau a is a unit at q; the converse is trivial.) On a parameter set where J_k and
+   J_{k+1} have the same leading ideal they are equal, so (T1) holds at all boundary points of the chart. So the
+   whole boundary analysis, (T1) and (T2), uses the k + 1 top pieces of the rows only, and not the UNIT; the UNIT is
+   used for stratum (u) and guarantees that some k exists at every boundary point.
+
 ## 3. Flatness over the DVR from Groebner data (how (T2) is checked)
 
 **Lemma F (Hilbert functions).** Let T = O[X_0, ..., X_n], graded by positive integer weights, J a homogeneous
@@ -137,6 +144,26 @@ k[x] = Jsatbar ⊕ Std_k, so LM(Jsatbar) = <LM(g_i)>. Now Jbar ⊂ Jsatbar and b
 0 = NF(a - j) = sum m_nu NF(s_nu), so a - j = sum m_nu (s_nu - NF(s_nu)) lies in m Jsat. So Jsat = J + m Jsat, and
 the finitely generated S-module Jsat/J vanishes at every maximal ideal n containing m (Nakayama). Flatness is
 stable under base change. QED
+
+**Lemma G' (local form; G need not be the basis of J).** Let Lambda be a local domain with maximal ideal m,
+residue field k and fraction field F, S = Lambda[x], J an ideal of S, and G = {g_1, ..., g_r} ⊂ S monic for a
+monomial order. Assume
+- (G'1) G is a Groebner basis of the ideal (G) S_F it generates;
+- (G'2) J ⊂ (G) S (every generator of J has remainder 0 on division by G);
+- (G'3) the image Jbar of J in k[x] has the leading ideal <LM(g_i)>.
+
+Then J S_n = (G) S_n for every maximal ideal n of S containing m, and S_n / J S_n is Lambda-flat.
+
+*Proof.* As in Lemma G: division by the monic G over Lambda gives S = (G)S ⊕ Std (an element of (G)S has a
+remainder in (G)S_F without a monomial in LM((G)S_F), which is 0, by (G'1)), so S/(G)S is free and, modulo m,
+LM((Gbar)) = <LM(g_i)>. By (G'2) Jbar ⊂ (Gbar), and by (G'3) the leading ideals agree, so Jbar = (Gbar): (G)S ⊂ J + mS.
+The normal-form argument gives (G)S = J + m (G)S, and Nakayama gives J S_n = (G) S_n. A localisation of a free
+module is flat. QED
+
+Lemma G is the case G = the reduced basis of J S_F. Lemma G' asks less: J S_F may have further components (they do
+not meet the closed fibre), and G may come from anywhere, for instance from Groebner bases modulo several primes
+by rational reconstruction; (G'1) and (G'2) are then exact verifications (remainders 0), cheap compared with
+computing a basis over Q. This is the form used in Sec. 7.
 
 **The hypothesis (G1) cannot be dropped, and the comparison of leading ideals alone proves nothing.** Lambda =
 Z_(p), J = (x (p x - 1), p (p x - 1)) in Lambda[x]: J S_F = (x - 1/p), Jbar = (x), both with leading ideal (x); but
@@ -227,8 +254,8 @@ over a K-point P. Exactly one of the following holds, and a proof has to close e
 | stratum | the zero | closed by | finite checks | status |
 |---|---|---|---|---|
 | (u) | P in Spec B'(O), x integral, nr2 a unit | Lemma U and the plane UNIT at p | the UNIT at 65521 (charts B and AN together) | CLAIM (M52, M61) |
-| (n) | P in Spec B'(O), x integral, v(nr2) > 0 | Corollary T with theta = nr2 at the point xbar of {nr2 = 0}; void if the rows have no common zero on nr2 = 0 modulo p | (n1) the ideal of the 23 rows with nr2 = 0 is the unit ideal over B'/p (four unknowns); if not: (T2) for S/(I + nr2^k) at its zeros | (n1) holds on the line g0 = 6 mod 65521 (Sec. 7, CLAIM); plane: not run |
-| (a) | P in Spec B'(O), x not integral | Lemma V, then Corollary T at the boundary zero (Pbar, z) of a chart, theta = tau y_nr2 (theta = tau in the chart nr2): (T1) by the UNIT, k = k(Pbar, z); (T2) by Lemma G or F | for a finite set of weight vectors covering all valuation vectors (below): the boundary zeros of the top forms; k; the Groebner basis of J_k over Q(h0, g0) (exact), its special locus; (T1) and (G2) at the non-special Pbar; each special curve separately | one direction worked (Sec. 7): generic points closed up to the exact check (i) of Sec. 3 (CLAIM at five primes); special locus and other directions open |
+| (n) | P in Spec B'(O), x integral, v(nr2) > 0 | Corollary T with theta = nr2 at the point xbar of {nr2 = 0}; void if the rows have no common zero on nr2 = 0 modulo p | (n1) the ideal of the 23 rows with nr2 = 0 is the unit ideal over B'/p (four unknowns); if not: (T2) for S/(I + nr2^k) at its zeros | (n1) holds on the line g0 = 6 mod 65521 (Sec. 7, CLAIM); plane: run stopped at 4.2 GB after 19 min (unfinished) |
+| (a) | P in Spec B'(O), x not integral | Lemma V, then Corollary T at the boundary zero (Pbar, z) of a chart, theta = tau y_nr2 (theta = tau in the chart nr2): (T1) from J_{k+1} (Remark 6 of Sec. 2), k = k(Pbar, z); (T2) from J_k by Lemma G or F | for a finite set of weight vectors covering all valuation vectors (below): the boundary zeros of the top forms; k; the Groebner basis of J_k over Q(h0, g0) (exact), its special locus; (T1) and (G2) at the non-special Pbar; each special curve separately | one direction worked on one line (Sec. 7): chart nr2 closed for all parameter points on the line g0 = 6 whose reduction is not one of two special values (Lemma G' over Q(t), reconstructed rows; CLAIM); the same over Q(h0, g0), the two special points, the other charts and directions: open |
 | (c1) | h0 or g0 not integral | the same analysis on a chart at infinity of the parameter plane (weights of (h0, g0) to be chosen so that the rows stay integral) | not analysed | open |
 | (c2), (c3) | a guard in the maximal ideal: v(g0) > 0, v(h0) > 0 or v(8h0 + g0) > 0 | the guard lines are the boundary of the parameter chart: Corollary T with theta = guard (the plane UNIT gives (T1) off the lines only), or the line UNITs (CEN3; AXP2b, X37) in their own charts with a comparison of coordinates | not analysed here | open |
 
@@ -251,20 +278,23 @@ set statement; five points). Either formulation may be used; the ratio form need
    special locus. There, (T1) is one computation modulo p at a generic point and (T2) is check (i) of Sec. 3.
    The order k is 1 where tau lies in I(Pbar) at the boundary point ("L0 = 0"); it is 3 on the component C_b of
    direction (2, 3, 1, 1, 1) (Sec. 7).
-3. *Special locus.* For a direction and an order k: the Pbar where a denominator of the generic Groebner basis of
-   J_k vanishes or the leading ideal changes. It is a curve of the plane mod p. Over a special Pbar, (T2) for an arc P
-   is HF_P = HF_Pbar (Lemma F; or Lemma G on a curve). It holds for arcs on a characteristic-0 curve along which J_k
-   has the Hilbert function of Pbar, if the jump modulo p is the reduction of such a curve. It fails for every arc
-   that leaves that curve, and for every arc if the jump modulo p has no characteristic-0 lift; and then a zero can
-   reduce to the boundary over Pbar without any trace modulo p (model: I = (tau^2 - a tau, b tau), a = p,
-   b = h0 - hbar, has the zero tau = p over h0 = hbar; modulo p it is (tau^2, (h0 - hbar) tau), a jump at hbar and no
-   solution off tau = 0). There Lemma N needs a flat C other than I + theta^k, built from characteristic-0 knowledge
-   of the family near the curve: the M46-M49 kind of work, per special curve. **This is the part of (a) that the
-   mod-p data and the generic checks do not reach.**
-4. So: stratum (a) is closable at the generic point of the plane by finitely many exact computations on top pieces
-   (small ones), plus mod-p checks; it is not closable by mod-p checks alone at any point (Remark 2 of Sec. 2); and
-   its special loci (about ten rational points of a line for one direction and one order, before the junk of the
-   closure is removed; one or two after, Sec. 7) are open local problems, each of the size of M46's point O*.
+3. *Special locus.* For a direction, a chart and an order k: the Pbar where a leading coefficient of the family
+   Groebner basis of J_k or J_{k+1} vanishes. It is a curve of the plane mod p (on the line g0 = 6, direction
+   (2, 3, 1, 1, 1), chart nr2: the two points g0 = 6h0 and g0 = 9h0, Sec. 7). Over a special Pbar the global
+   criteria (Lemma F, Lemma G) apply only to arcs P with the Hilbert function of Pbar, i.e. arcs inside a
+   characteristic-0 curve that reduces to the special curve and carries the same structure (checked over Q at the
+   two rational points of Sec. 7). For an arc that leaves that curve they do not apply; (T2) is then a local
+   question at each boundary point over Pbar, and it can fail with a real zero behind it that leaves no trace
+   modulo p (model: I = (tau^2 - a tau, b tau) with a = p, b = h0 - hbar has the zero tau = p over h0 = hbar; modulo
+   p it is (tau^2, (h0 - hbar) tau): a jump at hbar and no solution off tau = 0). Typically a boundary component
+   leaves the chart there (C_a at g0 = 9h0) and the question moves to another chart. Closing a special curve needs
+   Lemma N with a flat C built from characteristic-0 knowledge of the family near the curve (the M46-M49 kind of
+   work), in mixed characteristic over a 2-dimensional parameter germ. **This is the part of (a) that the mod-p
+   data and the generic checks do not reach.**
+4. So: stratum (a) is closable off the special loci by finitely many exact computations on top pieces (small ones:
+   the bases of J_k over Q(h0, g0)) plus mod-p checks on top pieces; it is not closable by mod-p checks alone at any
+   point (Remark 2 of Sec. 2); the special loci are few for the one direction measured (two points of a line) but
+   each is an open local problem; and the list of directions is open.
 
 ## 7. The direction w = (2, 3, 1, 1, 1): measurements (CLAIM; g0 = 6, h0 = t; Singular, msolve; two charts)
 
@@ -280,14 +310,44 @@ Scripts `work/`, logs `runs/` (commands in the log headers). Rows mod p from `ch
   (-3/16, -7598, -3/16, 12883) (a 0-dimensional embedded component of the stage-9 chart ideal there, absent at
   generic t; the chart nr2 gives the same point; `runs/gate3_*.txt`). The stage-10 ideal has no extra component at
   that point: its leading ideal at t = 31962 is the generic one.
-- (G2)-type evidence for (T2), k = 3: the leading ideal of J_3(t) (chart s1v with the inverse row) and of the
-  weighted-homogeneous J_3^h, J_4^h is the same at p = 65521, 65519, 32003, 1000003, 2147483629 for t = 7, 777,
-  12345, 31962 (`runs/j3_lm_primes.txt`, `runs/jkh_lm_primes.txt`). (G1) and the Groebner basis over Q(h0, g0)
-  (check (i)): not done; it needs the rows over Q (H0).
-- Special values of t for J_3: a scan of the whole line modulo 251 and 257 finds 10 and 17 values where the
-  leading ideal of the weighted-homogeneous J_3^h is not the generic one (`runs/scan_special_small.txt`); in the
-  charts s1v (with the inverse row) and nr2 all but one or two of the ten values mod 251 have the generic leading
-  ideal (`runs/gate1_N10_special251.txt`, `runs/j3_lm_special251.txt`): most jumps of J_3^h sit on nr2 = 0.
+- Families over the line (msolve, block order with t last; Gianni-Kalkbrener: off the roots of the leading
+  coefficients the specialised basis is a Groebner basis with the same leading monomials). Chart nr2 (all boundary
+  points with nr2-coordinate != 0 of the closure of weights w): J_3 and J_4 have the same 15 minimal leading
+  monomials, and their leading coefficients vanish only at t = 0, -3/4 (guards), t = 1 (g0 = 6h0), t = 2/3
+  (g0 = 9h0); the same at p = 65519 (`runs/jk_family_N10.txt`, `runs/jk_family_N10_k4.txt`,
+  `runs/jk_family_checks.txt`). Hence for EVERY t0 of the line other than these (any residue degree): J_4(t0) =
+  J_3(t0), so (T1) holds with k = 3 at all boundary points of the chart (Remark 6), and J_3(t0) has the generic
+  leading ideal. The open place t = 31962 is not special. At t = 1 and t = 2/3, tau^3 still lies in I(t0), but the
+  structure changes (at 2/3 the component C_a leaves the chart: multiplicity 4; `runs/gate1_N10_special.txt`).
+- Characteristic 0. The three top pieces of the 23 rows over Q[t] were reconstructed from 8 primes and validated
+  at 4 (`work/recon_rows.py`; coefficients of at most 36 bits from a 248-bit modulus; denominators prime to 65521);
+  this replaces an exact run of the generator and is not exact data in the sense of the rules.
+  (a) Lemma G' on the whole line (`work/recon_gb.py`, `runs/recon_gb_nr2_k3.txt`). G: for each of the 14 minimal
+  leading monomials of J_3 (chart nr2, no inverse row) one element of the block-order basis, reconstructed over
+  Q[t] from msolve bases at 28 primes (868 bits; coefficients of at most 125 bits; validated at 65521, 65519,
+  1000003). Verified in Singular over Q(t): (G'1) std(G) has the 14 leading monomials of G; (G'2) all generators of
+  J_3 reduce to 0 modulo G. The leading coefficients of G factor over Q into t, t - 1, 3t - 2, 4t + 3 only; the
+  integer denominators of G have the prime factors 2, 3, 5, 7, 17, 29, 37, 61, 67, 12756917. So for p = 65521 and
+  every point t0 of the line mod p, of any residue degree, other than 0, 1, 2/3, -3/4: G is monic over the local
+  ring Lambda of Spec Z_(p)[t] at t0, (G'3) holds (G mod p consists of elements of J_3 mod p, and J_3 mod p lies in
+  (G mod p), so the leading ideals agree at t0), and J_3 is Lambda-flat at every boundary point over t0. With (T1)
+  from the previous item, Corollary T gives:
+  **for every algebraic t and every place v above 65521 at which t is integral and not congruent to 0, 1, 2/3 or
+  -3/4, no zero of the 23 stage-10 rows over (h0, g0) = (t, 6) is non-integral at v with nr2 of maximal
+  (2, 3, 1, 1, 1)-rate.** (CLAIM: the rows over Q are reconstructed, (H0), one engine for the verification, lemmas
+  unrefereed. It covers every escape place of V9 on the line in this cone, t = 31962 and the non-rational places
+  included, for parameter points ON the line; arcs that leave the line need the same over Q(h0, g0).)
+  (b) Lemma G at single rational points (`work/exact_point.py`, `runs/exact_point_nr2_k3.txt`): at t0 = 7, 777,
+  12345, 31962, 5/2, -1/3 and at the special values 2/3 and 1 the reduced Groebner basis over Q of J_3(t0) has no
+  denominator divisible by 65521 (G1) and the leading monomials of J_3(t0) mod 65521 (G2): the jumps at 2/3 and 1
+  modulo p are the reductions of the jumps in characteristic 0.
+  Unfinished: Singular std over Q with t an unknown (23 min, no answer; `runs/exact_family_nr2_k3.txt`); the plane
+  family mod p (3 GB exceeded; `runs/jk_plane_k3.txt`).
+- Weaker evidence, superseded by the two items above: the leading ideal of J_3(t), J_3^h(t), J_4^h(t) is the same at
+  p = 65521, 65519, 32003, 1000003, 2147483629 for t = 7, 777, 12345, 31962 (`runs/j3_lm_primes.txt`,
+  `runs/jkh_lm_primes.txt`); a scan of the whole line modulo 251 and 257 finds 10 and 17 values where the
+  weighted-homogeneous J_3^h is not generic (`runs/scan_special_small.txt`), all but t = 2/3 (and t = 1 in the
+  chart nr2) sitting on nr2 = 0 (`runs/gate1_N10_special251.txt`, `runs/j3_lm_special251.txt`).
 - Stratum (n) on this line: the 23 stage-10 rows restricted to nr2 = 0 (ratio form), with t an unknown and the
   guard polynomial inverted, are the unit ideal modulo 65521 (msolve -g 2 and Singular std, 1 s; `runs/n1_line.txt`,
   `work/n1_line.py`): no zero of the rows on nr2 = 0 over any point of the line, so (n) is void there. (The nine

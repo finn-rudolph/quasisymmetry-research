@@ -1,0 +1,4 @@
+== n1_subset.py: subsets of the stage-10 rows on nr2 = 0, line g0 = 6, p = 65521; Mon 23 Nov 19:28:32 EST 2026
+rows 0,3,8,18 (['r0', 'r3', 'r8', 'r18']; terms [67, 67, 78, 78]): basis, 0.1 s
+rows 0,3,8,18,4 (['r0', 'r3', 'r8', 'r18', 'r4']; terms [67, 67, 78, 78, 153]): basis, 0.6 s
+(stopped by the lane at 19:31: the 5-row subset 0,3,8,18,4 ran 3 min at 1.2 GB without an answer -- unfinished, not a result; subsets are harder than the full set of 23 rows, which takes 1 s on the line)
