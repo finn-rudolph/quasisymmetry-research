@@ -1,4 +1,4 @@
-Last updated 2026-11-23 18:28 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-23 20:35 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -92,7 +92,10 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
   0.8-1.3 GB RSS). To do: have the next referee record this tool pitfall in knowledge/ (and check whether K63's
   'no plane fits in 3 GB' and M72's 'stage-11 core over Q does not fit' were ulimit artefacts).
   M83 check done (committed); the user (18:24): LAUNCH -> **M83** LAUNCHED 18:25 (Fable max, cores 12-15, budget
-  20:55; send the checkpoint by SendMessage). Watcher ignores ' M84-' (M84 tends its own jobs). The user declined for now: the edges-of-Z lane, moving P31 to mit_normal.
+  20:55; send the checkpoint by SendMessage). Watcher ignores ' M84-' (M84 tends its own jobs).
+  M83 STOPPED 20:27 (partial; (ii-a) not proved); checkpoint review RUNNING (Opus xhigh, cores 12-15); then decide
+  continue / fresh lane / end with the user. sw run: scope is stopped after each run (no orphaned msolve).
+  X41 guard lines g/h = -16, 2: OOM at 16G, resubmitted with 64G (30262799, 30266837). The user declined for now: the edges-of-Z lane, moving P31 to mit_normal.
 - **Idea panel on (i)** (`rounds/R10/panel/`): dossier (64f252e); answers of Astra (073a490: certified real atlas of
   E_T with obstruction zeros; elliptic Positivstellensatz) and Opus (9a8dc75: one plane section of E_T, lifted along h
   by Newton, decides every plane mod p; certified real arcs of E_T; (R) one stage up as an identity). **Fable**: answer PARTIAL,
