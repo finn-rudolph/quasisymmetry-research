@@ -1,0 +1,12 @@
+cluster_out.py copy of job 30186334 (request X41/sigma10_hzero_unit_certificates), 11-24 06:59 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30186334|X41-h0unit-V64|mit_preemptable|FAILED|75:0|23:20:07|1-00:00:00|2026-11-23T06:08:31|2026-11-24T05:28:38|0|node1296|1|64G||~/orcd/scratch/orch/mhd|~
+30186334.batch|batch||FAILED|75:0|23:20:07||2026-11-23T06:08:31|2026-11-24T05:28:38||node1296|1||42433500K||
+30186334.extern|extern||COMPLETED|0:0|23:20:07||2026-11-23T06:08:31|2026-11-24T05:28:38||node1296|1||||
+
+== Slurm log X41-h0unit-V64.txt (341 bytes, found via sacct StdOut); path ~
+host node1296 job 30186334 start 2026-11-23T06:08:33-05:00: PYTHONINTMAXSTRDIGITS=0 MALLOC_ARENA_MAX=2 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python -B swarm/X41/hzero10_unit_certificate.py --chart V --rss-kb 62000000 --seconds 84000 > swarm/X41/runs/hzero10_unit_V_cluster64.txt 2>&1
+rc=75 end 2026-11-24T05:28:36-05:00
+

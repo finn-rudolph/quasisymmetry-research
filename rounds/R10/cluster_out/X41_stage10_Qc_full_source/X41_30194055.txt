@@ -1,0 +1,13 @@
+cluster_out.py copy of job 30194055 (request X41/stage10_Qc_full_source), 11-24 06:59 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30194055|X41-Qc-JL64|mit_preemptable|OUT_OF_MEMORY|0:125|17:09:41|2-00:00:00|2026-11-23T08:23:19|2026-11-24T01:33:00|1|node1302|1|64G||~/orcd/scratch/orch/mhd|~
+30194055.batch|batch||OUT_OF_MEMORY|0:125|17:09:41||2026-11-23T08:23:19|2026-11-24T01:33:00||node1302|1||67107776K||
+30194055.extern|extern||COMPLETED|0:0|17:09:42||2026-11-23T08:23:19|2026-11-24T01:33:01||node1302|1||||
+
+== Slurm log X41-Qc-JL64.txt (448 bytes, found via sacct StdOut); path ~
+host node1302 job 30194055 start 2026-11-23T08:23:20-05:00: MALLOC_ARENA_MAX=2 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -B swarm/X41/stage10_Qc_generic.py --case JL --seconds 172000 --tag stage10_Qc_JL_Q_cluster64 --replay > swarm/X41/runs/stage10_Qc_JL_Q_cluster64.txt 2>&1
+rc=75 end 2026-11-24T01:32:59-05:00
+[2026-11-24T01:32:59.100] error: Detected 1 oom_kill event in StepId=30194055.batch. Some of the step tasks have been OOM Killed.
+

@@ -1,0 +1,27 @@
+cluster_out.py copy of job 30276765 (request ORCH/ckfix), 11-24 06:59 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30276765|ORCH-ckfixA|mit_preemptable|TIMEOUT|0:0|00:07:09|00:07:00|2026-11-23T21:39:39|2026-11-23T21:46:48|0|node1375|4|16G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/ORCH/ckfix/l1v2.slurm.out
+30276765.batch|batch||CANCELLED|0:15|00:07:10||2026-11-23T21:39:39|2026-11-23T21:46:49||node1375|4||3276508K||
+30276765.extern|extern||COMPLETED|0:0|00:07:11||2026-11-23T21:39:39|2026-11-23T21:46:50||node1375|4||||
+
+== Slurm log l1v2.slurm.out (1193 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/ORCH/ckfix/l1v2.slurm.out
+host node1375 job 30276765 segment 0 start 2026-11-23T21:39:44-05:00 cpus 4 build 0.11.0-v3
+binary ~/opt/msolve-0.11.0-v3/bin/msolve sha256 b4a7beea402e
+cpu: Intel(R) Xeon(R) Gold 6230 CPU @ 2.10GHz | flags 1d699f53121a
+2f975d23db2323a6192ed45bd35690e74de230b1b4dec21c2c393ef52beed315  ../in/M84/l1_k24112_p65521.ms
+h0,a2v,a3v,s1v,nr2,nr3,zt
+65521
+cmd: ~/opt/msolve-0.11.0-v3/bin/msolve -f ../in/M84/l1_k24112_p65521.ms -o ../out/ORCH/ckfix/l1v2.answer -t 4 -v 2 -g 2 -l 2 -m 300 (checkpoint every 120s)
+[2026-11-23T21:46:48.018] error: *** JOB 30276765 ON node1375 CANCELLED AT 2026-11-23T21:46:48 DUE TO TIME LIMIT ***
+host node1375 job 30276766 segment 1 start 2026-11-23T21:49:09-05:00 cpus 4 build 0.11.0-v3
+binary ~/opt/msolve-0.11.0-v3/bin/msolve sha256 b4a7beea402e
+cpu: Intel(R) Xeon(R) Gold 6230 CPU @ 2.10GHz | flags 1d699f53121a
+restore ckpt_msolve_6572847cd9c6e31e-40000-1df7a0e8a2734e.dmtcp (1.2G, written 2026-11-23T21:45:52-05:00) on node1375
+rc=0 end 2026-11-23T22:02:46-05:00
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 13:35.15
+	Maximum resident set size (kbytes): 4361720
+image 3174259112 2026-11-23T22:01:47 ckpt_msolve_6572847cd9c6e31e-40000-1df7a0e8a2734e.dmtcp
+[1]:
+

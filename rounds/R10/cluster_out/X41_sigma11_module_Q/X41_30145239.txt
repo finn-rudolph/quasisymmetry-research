@@ -1,0 +1,12 @@
+cluster_out.py copy of job 30145239 (request X41/sigma11_module_Q), 11-24 06:59 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30145239|X41-moduleQ|mit_preemptable|FAILED|75:0|23:12:09|2-00:00:00|2026-11-22T23:27:34|2026-11-23T22:39:43|0|node1320|1|16G||~/orcd/scratch/orch/mhd|~
+30145239.batch|batch||FAILED|75:0|23:12:09||2026-11-22T23:27:34|2026-11-23T22:39:43||node1320|1||14425840K||
+30145239.extern|extern||COMPLETED|0:0|23:12:09||2026-11-22T23:27:34|2026-11-23T22:39:43||node1320|1||||
+
+== Slurm log X41-moduleQ.txt (345 bytes, found via sacct StdOut); path ~
+host node1320 job 30145239 start 2026-11-22T23:27:36-05:00: OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python -B swarm/X41/module_gb.py --execute-generated --tag module_Q_generic_v2 --allow-generic --seconds 171000 --rss-mb 14000 --replay > swarm/X41/runs/module_Q_generic_v2.cluster.txt 2>&1
+rc=75 end 2026-11-23T22:39:43-05:00
+

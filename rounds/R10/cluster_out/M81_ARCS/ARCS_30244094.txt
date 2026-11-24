@@ -1,0 +1,31 @@
+cluster_out.py copy of job 30244094 (request M81/ARCS), 11-24 07:00 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30244094|M81arcs|mit_preemptable|COMPLETED|0:0|02:10:09|03:00:00|2026-11-24T00:06:01|2026-11-24T02:16:10|6|node5001|64|64G||~/orcd/scratch/orch/mhd|~
+30244094.batch|batch||COMPLETED|0:0|02:10:09||2026-11-24T00:06:01|2026-11-24T02:16:10||node5001|64||33422464K||
+30244094.extern|extern||COMPLETED|0:0|02:10:09||2026-11-24T00:06:01|2026-11-24T02:16:10||node5001|64||||
+
+== Slurm log arcs.30244094.log (1168 bytes, found via sacct StdOut); path ~
+host node5001 job 30244094 start 2026-11-24T00:06:03-05:00: bash swarm/M81/cluster/arcs_node.sh 62 20000 ~ all 0
+arcs_node: workers 62 maxsteps 20000 which all stopdell 0; restart count 6; Tue Nov 24 00:06:03 EST 2026
+# arcs.py swarm/M81/starts.json: 1127 start points (all), 778 done, 349 to do; 62 workers, MAXSTEPS 20000; 2026-11-24 00:06
+  20 tracked, 7 skipped as covered (286 s)
+  40 tracked, 11 skipped as covered (414 s)
+  60 tracked, 16 skipped as covered (532 s)
+  80 tracked, 20 skipped as covered (623 s)
+  100 tracked, 23 skipped as covered (735 s)
+  120 tracked, 24 skipped as covered (883 s)
+  140 tracked, 26 skipped as covered (1021 s)
+  160 tracked, 29 skipped as covered (1097 s)
+  180 tracked, 32 skipped as covered (1150 s)
+  200 tracked, 34 skipped as covered (1229 s)
+  220 tracked, 35 skipped as covered (1292 s)
+  240 tracked, 35 skipped as covered (1339 s)
+  260 tracked, 35 skipped as covered (1409 s)
+  280 tracked, 35 skipped as covered (1602 s)
+  300 tracked, 35 skipped as covered (4301 s)
+# finished 314 in 7794 s
+arcs_node: done Tue Nov 24 02:16:09 EST 2026
+rc=0 end 2026-11-24T02:16:09-05:00
+

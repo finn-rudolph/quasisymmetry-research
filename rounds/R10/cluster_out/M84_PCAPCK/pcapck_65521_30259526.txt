@@ -1,0 +1,21 @@
+cluster_out.py copy of job 30259526 (request M84/PCAPCK), 11-24 06:58 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30259526|M84-pcapck-65521|mit_preemptable|COMPLETED|0:0|06:26:24|2-00:00:00|2026-11-23T19:48:52|2026-11-24T02:15:16|0|node3600|16|380G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/M84/pcapck_65521/AN_m0.slurm.out
+30259526.batch|batch||COMPLETED|0:0|06:26:24||2026-11-23T19:48:52|2026-11-24T02:15:16||node3600|16||342967988K||
+30259526.extern|extern||COMPLETED|0:0|06:26:24||2026-11-23T19:48:52|2026-11-24T02:15:16||node3600|16||||
+
+== Slurm log AN_m0.slurm.out (707 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/M84/pcapck_65521/AN_m0.slurm.out
+host node3600 job 30259526 segment 0 start 2026-11-23T19:48:54-05:00 cpus 16 build 0.11.0-spr
+cpu: INTEL(R) XEON(R) PLATINUM 8562Y+ | flags cf38e168d88b
+8b94098febad31757b74c1fcae30f852bd4a932d7b76c53264f2d7fb5b4ad2a2  ../out/M84/cmp/iiaW_65521_AN.ms
+h0,g0,a2v,a3v,s1v,nr2,nr3,zt
+65521
+cmd: ~ -f ../out/M84/cmp/iiaW_65521_AN.ms -o ../out/M84/pcapck_65521/AN_m0.answer -t 16 -v 2 -g 2 -l 44 (checkpoint every 7200s)
+rc=0 end 2026-11-24T02:15:16-05:00
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 6:26:19
+	Maximum resident set size (kbytes): 129139708
+-rw------- 1 <user> <user> 132329425016 Nov 24 01:55 ckpt_msolve_6572847cd56f325f-40000-347b99c1d7a.dmtcp
+[1]:
+

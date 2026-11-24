@@ -1,0 +1,14 @@
+cluster_out.py copy of job 30276767 (request ORCH/ckfix), 11-24 06:59 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30276767|ORCH-ckfixC|mit_preemptable|COMPLETED|0:0|00:00:07|00:05:00|2026-11-23T22:06:36|2026-11-23T22:06:43|0|node1375|4|16G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/ORCH/ckfix/l1v2_again.slurm.out
+30276767.batch|batch||COMPLETED|0:0|00:00:07||2026-11-23T22:06:36|2026-11-23T22:06:43||node1375|4||34428K||
+30276767.extern|extern||COMPLETED|0:0|00:00:07||2026-11-23T22:06:36|2026-11-23T22:06:43||node1375|4||||
+
+== Slurm log l1v2_again.slurm.out (262 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/ORCH/ckfix/l1v2_again.slurm.out
+host node1375 job 30276767 segment 2 start 2026-11-23T22:06:42-05:00 cpus 4 build 0.11.0-v3
+binary ~/opt/msolve-0.11.0-v3/bin/msolve sha256 b4a7beea402e
+cpu: Intel(R) Xeon(R) Gold 6230 CPU @ 2.10GHz | flags 1d699f53121a
+already done: 0 2026-11-23T22:02:46-05:00
+
