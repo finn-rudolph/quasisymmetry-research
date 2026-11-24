@@ -1,4 +1,4 @@
-Last updated 2026-11-24 11:07 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-24 13:00 by the orchestrator (Claude Opus 5.5), rules cleanup
 
 # Rules for every agent (lanes, referees, checkers, orchestrator)
 
@@ -24,25 +24,24 @@ Act locally, but think globally.
   the line whenever you change the file. Exceptions: bulletins and job logs (every line carries its own time); fact
   files in `knowledge/graph/` (the `updated` field of their front matter).
 - Each fact lives in one place. When you move text, delete it where it was; refer to it by file and section.
+- No file has a hard size limit: judge whether what you write is sensible and relevant for its reader, say each
+  thing once, point to sources instead of restating them, and leave out what no future decision needs.
 - Exactly one round is active; its name is in `rounds/CURRENT` (e.g. `R8`). Its directory holds `LANES.md` (the lanes
   of the round), `IDEAS.md` (ideas and unexplained regularities), `BULLETIN.md` and `JOBS.md` (cluster requests and
   jobs). Older rounds are archives.
 - Lanes live in `swarm/<ID>/` for good, whatever round they belong to.
 - Read before you start: `PROBLEM_STATEMENT.md`, the output of `swarm/sw facts render --index` (what is proved,
   claimed and open, one line per fact of the knowledge graph `knowledge/graph/`; `swarm/sw facts render --topic <tag>`
-  and `swarm/sw facts show <id>` for the full entries), `knowledge/INDEX.md` (the knowledge
-  base's index; open the topic files, `attempts.md` and the entries your brief lists as required reading on demand).
+  and `swarm/sw facts show <id>` for the full entries), `knowledge/INDEX.md` (the knowledge base's index; open the
+  topic files and `attempts.md` on demand), and the entries your brief lists as required reading.
 
 ## Git
 
-- Lanes never run git themselves; `swarm/sw` commits for them. Referees and checkers do not commit; the orchestrator
-  does.
 - Never commit cluster user names, cluster home paths or e-mail addresses (strip them from logs first).
-- Commit trailer: `Co-Authored-By: <model> <noreply@anthropic.com>` (Codex lanes: `Co-Authored-By: Codex
-  <noreply@openai.com>`; `swarm/sw` adds it).
-- Nothing larger than 2 MB in git (`swarm/sw` refuses it); `*.log` and `*.out` are ignored (except under
-  `rounds/*/cluster_out/`). A file cited as evidence in `result.md`, `theorem.md`, `REVIEW.md`, a fact file or `JOBS.md`
-  must be in git: write such output to `.txt` (or `git add -f` it), and check with `git ls-files` before citing it.
+- Nothing larger than 2 MB in git (`swarm/sw` refuses it). Git ignores `*.log` and `*.out` (except under
+  `rounds/*/cluster_out/`) and, under `swarm/`, `*.pkl`, `*.npy`, `*.npz`, `*.h5`, `*.hdf5` and `scratch/`. A file
+  cited as evidence in `result.md`, `theorem.md`, `REVIEW.md`, a fact file or `JOBS.md` must be in git: write it as
+  `.txt` (lanes cannot force-add); referees and the orchestrator check cited files with `git ls-files`.
 
 ## Evidence levels (use these words)
 
@@ -65,7 +64,8 @@ Tags:
 - `FOUND`: a candidate that passes every acceptance test of `PROBLEM_STATEMENT.md`;
 - `CLAIM`: a result not yet checked independently;
 - `LEMMA`: a proved statement others can use, hypotheses included;
-- `DEAD`: an approach that failed, with the reason and its scope (a candidate entry for the knowledge base, `knowledge/`);
+- `DEAD`: an approach that failed, with the reason and its scope (a candidate entry for the knowledge base,
+  `knowledge/`);
 - `ASK`: a request (to the orchestrator: cluster jobs, see `rules/LANE.md`);
 - `INFO`: plan, pivot, literature; `TOOL`: a script others can reuse.
 
@@ -74,19 +74,39 @@ Tags:
 - A `FOUND` needs all four conditions of `PROBLEM_STATEMENT.md` and a script that reproduces the check: residuals at
   round-off on several surfaces, plus a symbolic identity or an `mpmath` check at 40 digits.
 - A `LEMMA` needs a complete written proof in the lane's directory.
-- A decisive claim (one that would change a fact of the knowledge graph: a `[1]` that settles part of a finite statement, an
-  exact certificate, a `FOUND`, a numerical "no solution" used as evidence) is cross-checked before the status changes:
-  by a second, independently written engine (at least on one slice or sample) or by the referee's re-derivation. A bug
-  in one engine must not decide a statement alone.
+- A decisive claim (one that would change a fact of the knowledge graph: a `[1]` that settles part of a finite
+  statement, an exact certificate, a `FOUND`, a numerical "no solution" used as evidence) is cross-checked before the
+  status changes: by a second, independently written engine (at least on one slice or sample) or by the referee's
+  re-derivation. A bug in one engine must not decide a statement alone.
 - Checks a lane runs on its own work, by itself or by sub-agents it starts, are internal: call them "internally
   checked", never "independent". A lane auditing itself does not replace the referee's check.
 - Report failures as plainly as successes. If a construction meets the letter of the conditions but is degenerate,
   say which condition is strained.
 
+## msolve
+
+- Write inputs with `qslib.msolve.write_input`; lint every other input (`python -m qslib.msolve lint <files>`) before
+  you rely on its answer; run msolve through `run_msolve`, `qslib/cluster/gen_solve.sh` or `swarm/sw run`, which set a
+  timeout and `OMP_NUM_THREADS`. msolve misreads many input forms silently, and files that broke the format exist in
+  the repository (K39). Reading an answer (guards, `-l 44`, `-m`, characteristic 0) and the pitfall table:
+  `qslib/README.md`, "Reading the answer" and "msolve format pitfalls".
+- A result with free parameters holds off the guard loci only; each guard locus is a separate statement. A statement
+  for all parameters needs the parameters symbolic (or an argument): when the symbolic run is not `[1]`, eliminate to
+  the parameters (`-e`) and test the exceptional values one stage higher.
+- Exact certificates over Q: parameter lifts (Singular `lift`), straight-line programs, two independent checkers;
+  characteristic 0 (`-P 0`) is evidence, not a certificate. msolve 0.11 `-S` does not saturate (K44): saturate with
+  an explicit inverse (Rabinowitsch).
+- Locally, two symbolic parameters at stage 10 usually exceed 3 GB within minutes: such runs go to the cluster.
+
 ## Setup (workstation)
 
-- 20 cores, about 15 GB RAM in total, of which about 7 GB are free for lanes. Lanes get core blocks (written by the
-  orchestrator into `swarm/.state/<ID>.cores`) and 2-3 GB each; the orchestrator's own runs use `taskset -c 16-19`.
+- 20 cores, about 15 GB RAM in total. Lanes get core blocks (written by the orchestrator into
+  `swarm/.state/<ID>.cores`).
+- Running code: `swarm/sw run <ID> script.py [args]` (referees and checkers: the lane's ID): the project Python on the
+  agent's cores, 3 GB and 15 min by default; `SW_TIMEOUT=<s>` for longer runs in the background, up to an hour;
+  `SW_MEM_GB=<n>` for more memory, one run at a time, up to the RAM available at its start less 1 GB, or 6 GB if that
+  is more (check `free -g`). One heavy process at a time. A run stopped by a local limit (timeout, memory) is an
+  unfinished run, not a result: report it as unfinished, with what it would need, never as "no answer" or `DEAD`.
 - Processes: every agent (lane, referee, checker) kills only its own processes, by PID; never `pkill -f` or a pattern
   kill (it matches other agents' commands).
 - Python: `.venv`, built by `uv sync` from `pyproject.toml` and `uv.lock` (pinned: numpy, scipy, sympy, mpmath,
@@ -97,16 +117,14 @@ Tags:
 - Shared code: `qslib/` (small, essential, tested; `qslib/README.md`): msolve input/output, exact helpers, the
   acceptance tests, a generic cluster driver, reference jet engines. Tests: `MALLOC_ARENA_MAX=2 swarm/sw run <ID> -m
   pytest -q qslib/tests` (about 4 min on two cores).
-- Models: Fable (Claude) and Astra (Codex lanes, `gpt-6-astra`, `swarm/ORCH/codex_lane.sh`) for structural,
-  explanatory and formulation lanes; libraries, measurements, replays and pipeline lanes on Opus (also the fallback
-  when Fable is out). Referees, checkers and assessors: Opus, fresh context.
-- Cluster (MIT Engaging): free; only the orchestrator uses it; lanes request jobs freely and pause for the answers
-  instead of fitting computations into the workstation (`rules/LANE.md`, Cluster requests). Details:
-  `rules/CLUSTER.md`.
+- Cluster (MIT Engaging): free; only the orchestrator submits jobs; lanes request them (`rules/LANE.md`, Cluster
+  requests). Referees and checkers may read job outputs there (read-only:
+  `timeout 60 ssh -o BatchMode=yes engaging '...'`). Details: `rules/CLUSTER.md`.
 - Wait loops ("until <log shows a result>; do sleep; done"): give every loop a timeout (`timeout 3600 bash -c '...'`)
   and also stop when the job's process has ended or the log is gone; never `pgrep -f` a string that occurs in the
   loop's own command line (it matches itself). Kill your own loops before you hand back.
-- Claude agents (lanes, referees, checkers): wait for a run inside your turn, in the foreground, as before: run it
-  with a long Bash `timeout` (up to 600000), or wait in a foreground wait loop as above (a bare leading `sleep N` is
-  blocked by the harness). Never end your turn while your runs are going: a reply without a tool call ends it, and
-  the harness then makes you hand back what you have (M79's referee, 11-23).
+- Claude agents (lanes, referees, checkers): wait for a run inside your turn, in the foreground: run it with a long
+  Bash `timeout` (up to 600000), or wait in a foreground wait loop as above (a bare leading `sleep N` is blocked by
+  the harness). Never end your turn while your runs are going: a reply without a tool call ends it, and the harness
+  then makes you hand back what you have. A Bash call ends after at most 600 s: keep a wait loop's own timeout below
+  the call's (`timeout 590 bash -c '...'` with Bash `timeout` 600000) and repeat the call.

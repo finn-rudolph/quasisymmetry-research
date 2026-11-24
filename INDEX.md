@@ -1,4 +1,4 @@
-Last updated 2026-11-22 09:23 by the graph and rules cleanup agent of round 9's close (Claude Opus 5.5)
+Last updated 2026-11-24 13:01 by the orchestrator (Claude Opus 5.5)
 
 # Index
 
@@ -10,11 +10,11 @@ Research project: an exact quasisymmetric MHD equilibrium, or a proof that none 
 | File | What | Who reads it |
 |---|---|---|
 | `PROBLEM_STATEMENT.md` | goal, equations, acceptance tests for a candidate, references in `refs/` | everyone |
-| `rules/COMMON.md` | rules for every agent: files, git, evidence levels, bulletin tags, standards, setup | everyone |
-| `rules/LANE.md` | lane protocol, cluster requests, msolve pitfalls | lanes |
+| `rules/COMMON.md` | rules for every agent: files, git, evidence levels, bulletin tags, standards, msolve, setup and running code | everyone |
+| `rules/LANE.md` | lane protocol, cluster requests and pauses | lanes |
 | `rules/REFEREE.md` | referee after a lane, prior-art check before a lane | referees, checkers |
 | `rules/ORCH.md` | orchestrator: role, the user's standing rules, life of a lane and of a round | orchestrator |
-| `rules/CLUSTER.md` | MIT Engaging: access, partitions, drivers, job log, watcher, when to spend more | orchestrator |
+| `rules/CLUSTER.md` | MIT Engaging: access, partitions, drivers, job log, watcher | orchestrator |
 | `rounds/CURRENT` | name of the active round (one at a time) | everyone |
 | `swarm/sw facts render --index` | what is proved, claimed and open: generated from the knowledge graph `knowledge/graph/` (one file per fact; `README.md` there); `--topic <tag>`, `show <id>` for detail; a snapshot `rounds/R<n>/STATUS.md` is generated at a round's close | everyone |
 | `rounds/<round>/IDEAS.md` | the round's ideas (none lost: each tried, set aside or carried over) and the ledger of unexplained regularities (from R9) | orchestrator, the user, lanes |

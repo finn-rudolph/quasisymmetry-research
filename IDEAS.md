@@ -223,7 +223,7 @@ found CEN3's root-extraction bug); the RESULTS draft + review (28 corrections, 4
 7. **Clerk work off the orchestrator.** A script drafts the OUT row (sacct state, elapsed, MaxRSS, gen_solve's UNIT /
    BASIS / NO ANSWER) and copies and strips logs; a finisher agent, not the orchestrator, debugs a stopped lane's code.
    Submit both primes at once when an answer gates a lane; send single runs over 12 h to a non-preemptible machine
-   (AWS, after the F4-log test of `rules/CLUSTER.md`). Cost: an afternoon of scripting. Test: ORCH commits per cluster
+   (AWS: only when the user asks for it, `rules/ORCH.md`). Cost: an afternoon of scripting. Test: ORCH commits per cluster
    outcome (R8: 1.2); hours between the first prime's answer and the second's.
 8. **Re-scope the `knowledge/` plan** (policies 2, 4, 5): at most three topic files; a ledger of attempts per open
    statement; scope in every index line; delta reviews with archiving; REFEREE.md asks for replacement entries. Gain:

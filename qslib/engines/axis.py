@@ -16,7 +16,7 @@ Modes (theorem.md of M35, Sec. 5; s0 = strain at the crossing):
     all  s0 = 0: are s1, nr2, ni2, nr3, ni3 in the radical?
 Targets are tested one at a time by Rabinowitsch (one file per target).  Parameters h0, g0, s0, p0, l0 are numbers,
 or "sym" (symbolic: a variable of the ring), or, for g0, "line" (the exceptional line 16 hh + g0 = 0 of (ii-b)).
-A statement at numbers is a statement on a slice only (rules/LANE.md); modulo p it is a CLAIM.
+A statement at numbers is a statement on a slice only (rules/COMMON.md, Evidence levels); modulo p it is a CLAIM.
 
 As a generator for qslib/cluster/gen_solve.sh:
     python -m qslib.engines.axis --L 9 --vac 1 --mode i --h0=4 --g0=-9/4 --s0=-3/2 --tag a --out DIR

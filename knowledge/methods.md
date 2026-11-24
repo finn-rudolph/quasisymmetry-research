@@ -1,10 +1,10 @@
-Last updated 2026-11-24 11:19 by the referee of M83 (Claude Opus 5.5)
+Last updated 2026-11-24 13:01 by the orchestrator (Claude Opus 5.5)
 
 # Knowledge base: methods and tools
 
 Gröbner bases and msolve, formulations and charts, certificates over Q, numerics, censuses, the cluster. Full
 entries; the one-line index (with the tool pitfalls in full) is `knowledge/INDEX.md`. Format and rules: `INDEX.md`
-header. msolve usage: `rules/LANE.md`; cluster operations: `rules/CLUSTER.md`; library: `qslib/README.md`.
+header. msolve usage: `rules/COMMON.md` (msolve) and `qslib/README.md`; cluster operations: `rules/CLUSTER.md`; library: `qslib/README.md`.
 
 ## Strategy and formulation
 
@@ -288,7 +288,7 @@ header. msolve usage: `rules/LANE.md`; cluster operations: `rules/CLUSTER.md`; l
   (referee). `-S` refuses 65521 and 32003. It segfaulted on both large (AX) inputs within 6 s. `-q 1`: msolve 0.11.0
   (algorithms assessment, 23 Nov; the toy at 65521 reproduced by the referee of M84); master's `-q` not tested.
 - Evidence: exact (reproducible). Source: X37 `check_sat.py`, `runs/toy_saturation.txt`, `REVIEW.md`; also in the msolve
-  section of `rules/LANE.md`; `rounds/R10/algorithms/README.md` Sec. 3.1 and Sec. 7, `logs/toy_q.ms`,
+  section of `rules/COMMON.md`; `rounds/R10/algorithms/README.md` Sec. 3.1 and Sec. 7, `logs/toy_q.ms`,
   `logs/E_q1_m0_t4.txt`, `logs/H_hom_q1_t4.txt`; added 2026-11-19 by the referee of X37; rewritten 2026-11-23 by the
   referee of M84
 
@@ -299,7 +299,7 @@ header. msolve usage: `rules/LANE.md`; cluster operations: `rules/CLUSTER.md`; l
     Judge progress by CPU time and read the log after the run.
   - For a second prime with `-l 44`, take one in (2^15, 2^16), such as 65519. Below 2^15 msolve silently uses `-l 2`,
     which was 3-4x slower here. With `-l 44` (probabilistic linear algebra) a `[1]` is sound, a non-unit answer is
-    not (`rules/LANE.md`).
+    not (`qslib/README.md`, Reading the answer).
 - Scope: msolve 0.11.0; M48's cores (stage 10, 5-7 variables).
 - Evidence: measured (M48 `NOTES.md` 04:35 and 05:14-05:22). Source: M48; `swarm/M48/REVIEW.md`;
   added 2026-11-19 by the referee of M48

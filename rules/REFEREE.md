@@ -1,10 +1,9 @@
-Last updated 2026-11-24 11:07 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-24 13:00 by the orchestrator (Claude Opus 5.5), rules cleanup
 
-# Rules for referees and prior-art checkers
+# Rules for referees and checkers
 
-Also binding: `rules/COMMON.md`. All roles below run as Opus with fresh context, launched by the
-orchestrator. They write only the files named below (and scratch files outside the repository) and do not commit:
-the orchestrator reviews their diff and commits.
+Also binding: `rules/COMMON.md`. The orchestrator launches each role below. You write only the files named below
+(and scratch files outside the repository) and do not commit: the orchestrator reviews your diff and commits.
 
 ## Referee (when a lane has ended)
 
@@ -32,22 +31,23 @@ Input: the lane's `swarm/<ID>/MISSION.md`, `result.md`, `NOTES.md`, its proofs a
    - **Ideas and unexplained observations**: what the lane raised or found and did not follow or explain; add them to
      the round's `IDEAS.md` yourself (template `rounds/template/IDEAS.md`) and list them here. For every idea or
      regularity of `IDEAS.md` the lane tried, set its state: a brief verdict (worked / did not work / partly) and a
-     pointer to the lane's files and this review (`rules/ORCH.md`, "Keeping the files clean").
+     pointer to the lane's files and this review.
    - **Open ends**: pending cluster requests, the smallest next steps.
-   No hard length limit: write what the orchestrator and the next agents need, each thing once,
-   with pointers instead of restated detail.
 5. Your own scripts and logs that the review or the graph cites go into `swarm/<ID>/review/` (committed with the
    review; nothing over 2 MB); other scratch files stay outside the repository.
 An exploration lane (no required result) is refereed the same way for what it claims; say which of its observations
 are new. Later results about the lane's statements (for example cluster outcomes) are checked by a cluster-result
-check (below) before they change the knowledge graph.
+check (below) before they change the knowledge graph. A prior-art check that launched no lane is refereed the same way
+on its `PRIOR_ART.md` and the files of its first test, before its findings enter the graph or the knowledge base.
 
 ## Cluster-result check (after a lane's review)
 
 Input: the job's logs and answers (on the cluster or copied into `rounds/<current>/cluster_out/`), its row in
 `rounds/<current>/JOBS.md`, the lane's `cluster/README.md` (what the job means), the generator. Check that the input
-the job solved is the one the generator writes (hash), that the answer is read correctly (unit, basis, no answer;
-lint, guards, prime), and what it means for the statement. Write a dated addendum at the end of the lane's
+the job solved is the one the generator writes (hash); that the code that ran is the submitted one (a restarted job
+runs the checkout of its restart: compare the commit that `shell_job.sbatch` logs at every start); that the answer
+is read correctly (unit, basis, no answer; lint, guards, prime; a `[1]` from msolve master changes a fact only after
+a 0.11.0 run agrees); and what it means for the statement. Write a dated addendum at the end of the lane's
 `REVIEW.md` (a few lines: reading, checks done, grade, the facts changed) and make the graph changes and the
 attempts-ledger line yourself (`swarm/sw facts check` must pass). About 20 minutes; several results may be checked
 together.
@@ -59,7 +59,7 @@ Input: the question agreed by the orchestrator and the user (`rules/ORCH.md`, "A
 `IDEAS.md`, and search the repository (`swarm/*/result.md`, `swarm/*/REVIEW.md`, `swarm/ORCH/referee_round*.md`,
 `reports/`, the bulletins) for earlier attempts at the same question or method. Run the cheapest decisive first test
 (at most about an hour, on the cores the orchestrator names). Then write two files.
-`swarm/<ID>/PRIOR_ART.md` (as short as the matter allows; no hard limit):
+`swarm/<ID>/PRIOR_ART.md` (as short as the matter allows):
 - **Closest earlier attempts**: lane, what it did, what came out, file pointers.
 - **What is new** in the proposal compared with them (or: nothing).
 - **Expected failure mode**: where, from what is known, the approach is most likely to stop, and why.
@@ -71,7 +71,7 @@ Input: the question agreed by the orchestrator and the user (`rules/ORCH.md`, "A
   question, and why.
 `swarm/<ID>/MISSION.md`, the brief, built on what the search and the test found: the question, what is known (with
 pointers), what is wanted, what we learn if it works and if it fails, the kind of lane, required reading, standards,
-cores, model, limits (lanes have no time limit). Be critical of the question itself: if the search shows it is answered, walled or
-mis-posed, say so instead of writing a brief around it.
+cores, model, limits (lanes have no time limit; a brief does not ration cluster requests). Be critical of the question
+itself: if the search shows it is answered, walled or mis-posed, say so instead of writing a brief around it.
 Judge by substance, not by wording: two briefs with different words can be the same attempt, and the same words can
 hide a real difference (another stage, another stratum, another formulation).

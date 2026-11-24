@@ -1,4 +1,4 @@
-Last updated 2026-11-23 21:21 by the referee of M84 (Claude Opus 5.5)
+Last updated 2026-11-24 13:01 by the orchestrator (Claude Opus 5.5)
 
 # qslib: the shared library of the quasisymmetry project
 
@@ -206,7 +206,7 @@ memory with a cgroup, `SW_ULIMIT=1` restores the old limit) msolve started WITHO
 (3 GiB; empty output file) or runs for ever at 100 % CPU (2 GiB); with the variable set it runs. `run_msolve` and
 `gen_solve.sh` set it; a plain shell does not. Always use a timeout.
 
-Reading the answer (carried over from `rules/LANE.md`; not re-tested here except where a test is named):
+Reading the answer (the details behind `rules/COMMON.md`, msolve; not re-tested here except where a test is named):
 - `[1]` (`-g 1` or `-g 2`) means the unit ideal mod p: a CLAIM; two primes are the minimum. Guards enter as
   `guard*t - 1`, targets as `target*t - 1` (Rabinowitsch); `write_input` does both.
 - A result with free parameters holds off the guard loci only; each guard locus is a separate statement.

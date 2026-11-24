@@ -372,7 +372,7 @@ def test_run_verbose_log_and_cores(tmp_path):
 
 @only_011
 def test_msolve_without_omp_num_threads_under_a_memory_limit(tmp_path):
-    """The trap (rules/LANE.md): under `ulimit -v`, msolve 0.11.0 started WITHOUT OMP_NUM_THREADS segfaults (3 GiB)
+    """The trap (qslib/README.md, Environment): under `ulimit -v`, msolve 0.11.0 started WITHOUT OMP_NUM_THREADS segfaults (3 GiB)
     or spins (2 GiB); the runner must report NO_ANSWER.  With the variable set (as run_msolve always does) the same
     run under 2 GiB gives the answer."""
     limit2 = "ulimit -v 2097152\n"

@@ -1,4 +1,4 @@
-Last updated 2026-11-23 21:47 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-24 13:01 by the orchestrator (Claude Opus 5.5)
 
 # Knowledge base: process (briefs, referees, evidence, git)
 
@@ -155,10 +155,15 @@ are in `rules/`; an entry here is the evidence behind a rule or a lesson no rule
   cluster (one was then done locally in 75 s), while three point-location runs died at 64 GB. The rules now:
   regenerable outputs go into the lane's git-ignored `scratch/`, with generator, command and sha256 committed
   (`rules/LANE.md` item 4); a lane's own checks are internal and never replace the referee's (`rules/COMMON.md`,
-  Standards); NOTES.md in plain prose (item 2). Cluster requests stay free; early escalation costs only a round trip.
-- Scope: Codex lanes (gpt-6-astra) in round 10; the size check counts files, not a lane's total.
+  Standards); NOTES.md in plain prose (item 2). Cluster requests stay free; early escalation costs only a round
+  trip. M83 (24 Nov) repeated the pattern: Groebner families it had tried for hours to fit into 4 GB with
+  variable-order searches took 20 s to 11 min each on the cluster. Since then lanes never fit a computation into the
+  workstation and pause for cluster answers (`rules/LANE.md`, Cluster requests).
+- Scope: Codex lanes (gpt-6-astra) in round 10, and M83 (Claude Fable); the size check counts files, not a lane's
+  total.
 - Evidence: record. Source: `swarm/X41/REVIEW.md` (Errors and overstatements, Knowledge changes), `rounds/R10/JOBS.md`
-  (X41 rows), `git ls-files swarm/X41`; added 2026-11-23 by the orchestrator
+  (X41 rows), `git ls-files swarm/X41`; added 2026-11-23 by the orchestrator; M83 added 2026-11-24
+  (`rounds/R10/JOBS.md`, M83 rows)
 
 ### K69. Evidence that git ignores is not in the record
 - Lesson: `*.out` and `*.log` are git-ignored (a LaTeX rule; `swarm/` also ignores `*.pkl`), and `git add` of a

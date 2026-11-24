@@ -1,6 +1,6 @@
 #!/bin/bash
 #SBATCH -N 1
-#SBATCH --exclude=node1305
+#SBATCH --exclude=node1305,node4802,node4803,node4100-c1
 #SBATCH --requeue
 # Orchestrator: run one msolve input on MIT Engaging (exact linear algebra, -l 2 default).
 # Usage, from the root of a checkout of branch swarm:
@@ -32,3 +32,4 @@ echo "rc=$rc end $(date -Is)"
 grep -E 'Maximum resident|Elapsed' "$OUT/$TAG.time" || true
 tail -3 "$OUT/$TAG.log"
 if [ -s "$OUT/$TAG.answer" ]; then grep -v '^#' "$OUT/$TAG.answer" | head -c 600; echo; else echo "no answer file"; fi
+exit $rc   # the command's status, so that afternotok fires on a failure (rules cleanup 11-24)

@@ -12,8 +12,10 @@
 #   - swarm/<ID>/result.md exists (the lane says it is finished),
 #   - swarm/.state/<ID>.stop exists (pause: touch it; delete it and rerun this script with the thread id to go on),
 #   - max_turns turns have run,
-#   - two turns in a row ended within 2 minutes (error, usage limit).
-# If the last turn ended without result.md (and no stop file), one short final turn asks the lane to write it now.
+#   - two turns in a row ended within 2 minutes (error, usage limit),
+#   - the lane paused for cluster answers (its last message starts with PAUSED; rules/LANE.md, Cluster requests):
+#     resume it with CODEX_THREAD and CODEX_RESUME_MSG (below) when the answers are in.
+# If the last turn ended without result.md (no stop file, no pause), one short final turn asks the lane to write it.
 # Logs: swarm/.state/codex_<ID>.jsonl (events), swarm/.state/codex_<ID>.log (one line per turn),
 #       swarm/.state/<ID>.thread (session id), swarm/.state/<ID>.last.md (last message of the last turn).
 # To continue an existing session after its referee (rename result.md to result_<n>.md first):
@@ -33,6 +35,7 @@ MODEL=${CODEX_MODEL:-}        # e.g. CODEX_MODEL=gpt-6-astra; empty = the config
 CFG=(-c sandbox_mode=\"workspace-write\" -c "sandbox_workspace_write.writable_roots=[\"$ROOT/.git\"]"
      -c model_reasoning_effort=\"$EFFORT\")
 [ -n "$MODEL" ] && CFG+=(-c model=\"$MODEL\")
+paused() { [ -f "$S/$id.last.md" ] && grep -m1 -v '^[[:space:]]*$' "$S/$id.last.md" | grep -qiE '^[^[:alnum:]]*PAUSED'; }
 log() { printf '%s %s\n' "$(date '+%m-%d %H:%M:%S')" "$*" >> "$S/codex_$id.log"; }
 STOP_LINE="There is no time limit: stop when your question is answered, every variant is dead, your context is \
 nearly used up, or the orchestrator asks you to stop on the bulletin; then write swarm/$id/result.md (rules/LANE.md \
@@ -45,24 +48,15 @@ Read, in this order: rules/COMMON.md and rules/LANE.md (the rules; they apply to
 with your ID $id), swarm/$id/MISSION.md (your brief), PROBLEM_STATEMENT.md, the output of 'swarm/sw facts render --index' and knowledge/INDEX.md \
 (rounds/CURRENT names the round directory), and the files your brief points to. Then work your lane.
 
-Rules that matter most:
-- Write only inside swarm/$id/. Never edit rules/, rounds/, reports/, qslib/, src/ or another agent's directory.
-- Use swarm/sw for all git and bulletin operations (swarm/sw sync $id <TAG> \"<one line>\"). Never run git add, commit, \
-checkout, reset, stash, push or pull yourself. Never install packages. Stay inside the repository; no network.
-- Run Python only through swarm/sw run $id ... (it pins your cores $cores and sets thread counts). Long runs: set \
-SW_TIMEOUT (at most 10800) and write their output to a file in swarm/$id/runs/; keep polling it, and do not end your \
-turn while one of your runs is still going.
-- Keep swarm/$id/NOTES.md current; sync about every 30 minutes of work and after every notable result.
-- Evidence standards are in rules/COMMON.md: a LEMMA needs a written proof in your directory, numerics are CLAIMs, report \
-negative results plainly, and state hypotheses exactly.
-- Regenerable outputs go into swarm/$id/scratch/ (git-ignored); commit the generator, the command and the sha256. \
-Checks you or your sub-agents run on your own work are internal, never 'independent': the referee checks your work.
-- A run stopped by a timeout or the local memory cap is an unfinished run, not a result: report it as unfinished, \
-with what it would need (longer SW_TIMEOUT, more SW_MEM_GB, or a cluster request), never as 'no answer' or DEAD.
-- $STOP_LINE
-- When the lane is finished (its question answered, every variant dead, or your context nearly used up), write swarm/$id/result.md as rules/LANE.md item 7 says (with its section 'Next steps'), sync it, and stop."
+How your turns work (Codex only; everything else is in the rules):
+- Your cores are $cores; swarm/sw run $id ... pins them and sets the thread counts.
+- A turn ends when you send a final message. Do not end it while one of your runs is still going: poll its output \
+file.
+- If your next step depends on a cluster answer, pause as rules/LANE.md (Cluster requests, item 4) says: your final \
+message then starts with PAUSED, and the orchestrator resumes this session with the answers.
+- $STOP_LINE"
 
-NEXT="Continue your lane $id where you left off. First check git status -- swarm/$id and your run outputs, sync \
+NEXT="Continue your lane $id where you left off. First check swarm/sw changed $id and your run outputs, sync \
 anything uncommitted, re-read swarm/$id/NOTES.md, skim new bulletin lines (swarm/sw read $id), then carry on. Same \
 rules as before. $STOP_LINE If the lane is finished, write swarm/$id/result.md, sync, and stop."
 WRAP="Your turn ended without swarm/$id/result.md. Write it now with what you have, as rules/LANE.md item 7 says \
@@ -93,10 +87,11 @@ while [ "$turn" -lt "$max" ]; do
   dt=$(( $(date +%s) - t0 ))
   log "turn $turn ended: rc $rc after $((dt / 60)) min"
   [ -z "$thread" ] && { log "no session id; giving up"; break; }
+  if paused; then log "turn $turn: the lane paused (PAUSED); resume: CODEX_THREAD=$thread CODEX_RESUME_MSG=<file>"; break; fi
   if [ "$dt" -lt 120 ]; then quick=$((quick + 1)); else quick=0; fi
   [ "$quick" -ge 2 ] && { log "two quick turns in a row; giving up (see codex_$id.err)"; break; }
 done
-if [ -n "$thread" ] && [ ! -f "swarm/$id/result.md" ] && [ ! -f "$S/$id.stop" ] && [ "$quick" -lt 2 ]; then
+if [ -n "$thread" ] && [ ! -f "swarm/$id/result.md" ] && [ ! -f "$S/$id.stop" ] && [ "$quick" -lt 2 ] && ! paused; then
   log "final turn: asking for result.md"
   codex exec resume "$thread" "${CFG[@]}" --json -o "$S/$id.last.md" "$WRAP" </dev/null >> "$S/codex_$id.jsonl" 2>> "$S/codex_$id.err"
   log "final turn ended: rc $?"

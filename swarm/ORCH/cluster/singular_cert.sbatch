@@ -1,6 +1,6 @@
 #!/bin/bash
 #SBATCH -N 1
-#SBATCH --exclude=node1305
+#SBATCH --exclude=node1305,node4802,node4803,node4100-c1
 # Orchestrator: run a lane's Singular certificate script (exact over Q) and then the lane's own verifier.
 # Usage, from the root of a checkout of branch swarm:
 #   sbatch -p mit_preemptable -c 2 --mem=200G -t 20:00:00 -J <name> -o <out> swarm/ORCH/cluster/singular_cert.sbatch \
@@ -16,4 +16,5 @@ OUTF=${SING%.sing}.out
 echo "host $(hostname) start $(date -Is) job ${SLURM_JOB_ID:-none}: Singular $SING (timeout $LIM s)"
 /usr/bin/time -v -o "$OUTF.time" timeout "$LIM" Singular -q "$SING" > "$OUTF" 2>&1
 rc=$?; echo "singular rc=$rc end $(date -Is) size $(stat -c %s "$OUTF")"; grep -E 'Maximum resident|Elapsed' "$OUTF.time"
-if [ $rc -eq 0 ]; then python "$@"; echo "verifier rc=$?"; fi
+if [ $rc -eq 0 ]; then python "$@"; rc=$?; echo "verifier rc=$rc"; fi
+exit $rc   # Singular's status, else the verifier's: afternotok fires on a failure (rules cleanup 11-24)
