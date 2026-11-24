@@ -1,0 +1,4 @@
+# ref81_audit.py: the elimination candidates (residual < 1e-6) continued by Newton with all five unknowns free;
+# in arb at 256 bits; distinct fibre points that keep (nr2, ni2) to 1e-12, and whether M81's point is the keeper (1e-12).
+points 131; exactly one distinct keeper 131; M81's point is the keeper 131; float64 Newton needed before the arb polish at 0
+candidates with residual < 1e-6 per point: {1: 16, 2: 12, 3: 9, 4: 6, 5: 8, 6: 16, 7: 7, 8: 8, 9: 3, 10: 6, 11: 3, 12: 4, 13: 11, 14: 3, 15: 5, 17: 3, 18: 3, 19: 2, 20: 1, 22: 2, 24: 1, 26: 1, 27: 1}

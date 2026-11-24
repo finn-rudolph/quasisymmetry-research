@@ -1,4 +1,4 @@
-Last updated 2026-11-23 14:37 by the referee of M79 (Claude Opus 5.5)
+Last updated 2026-11-23 20:27 by the referee of M81 (Claude Opus 5.5)
 
 # Knowledge base: index (read by every agent at start)
 
@@ -136,8 +136,9 @@ superseded them, the commit that still holds the text); every index line states 
   plane calibration (M51's referee); the named calibration (M48's chart AN) timed out, so direct DRL F4 for (i) is
   closed. CORE10's split charts and the weighted order not tried on the cluster; (ii-a)'s split core closed only its
   special chart (K18). One plane (h0 = 3, stage 11) was decided mod p by certificates (K67, X38).
-- K66 [AX][real] (AX)(i) over R: no real mechanism inside D_ell: det S changes sign, E_T(R) is not empty, two triples
-  of stage-10 rows vanish at real points (certified); reality enters Theorem 1 only through the scope D_ell.
+- K66 [AX][real] (AX)(i) over R: no real mechanism inside D_ell: det S changes sign, E_T(R) is not empty (1237
+  certified points over h = 1, all excluded by stage 10, every row taking both signs: M81), two triples of stage-10 rows
+  vanish at real points (certified); reality enters Theorem 1 only through the scope D_ell.
 - K71 [AX] Stage 10 of (AX)(i) is five explicit functions on the stage-9 cover (M63), explicit at every stage (X39) and
   at general axis jets with complex constants (M66; exact); no single row is a unit, frozen lifts and generator
   counts bound no deciding stage (X39), closure off the crossing excludes nothing (X40), odd functionals carry no sign
@@ -196,7 +197,8 @@ superseded them, the commit that still holds the text); every index line states 
 - K46 [num][real] Real invariant stage-9 jets: exact Q-models at multiprecision points, Krawczyk at 2000 bits (M56);
   a second model by a parametric Krawczyk (parameters in the box, not at the midpoint) with exact invariants matched
   (M65); over C float64 in M70's kernel form (raw system: column scaling, fails near s = 0), complex Krawczyk at 400
-  bits, 2 s a point (M79).
+  bits, 2 s a point (M79); CORE10's point by elimination in 1 s, uniqueness of the (nr2, ni2) match checked in arb,
+  never in float64 (M81).
 - K47 [num] A large root is not an escaping root: follow one root across >= 3 eps (M42, M43, M46).
 - K49 [num] Periodic linear problems: monodromy of the index-reduced ODE; find the codimension of kernels (M45).
 - K53 [AX][cert] Escape to a boundary point uniformly in p by one embedded length L(p) >= L(p0); no weights; cleared

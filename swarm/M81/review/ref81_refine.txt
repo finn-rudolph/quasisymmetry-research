@@ -1,0 +1,9 @@
+# ref81_newpts.py: four refined arc points (refine_args.txt), at refine.py's dyadic h*; start re-tracked with M81's arcs.track, then my E_T certificate (Krawczyk on 'ET', 400 bits,
+# 2^-120; real; g s != 0; D_ell sign; det C_{J,I}), the elimination candidates (M81's c10.start) continued by my
+# Newton (float64, else arb), the distinct keepers of (nr2, ni2), my parametric Krawczyk and the rows.
+n7900p1922   h 1.7637989156028 g -0.2163985939 s +0.0838204836 + det True K True ov True -+--- (M81 -+---) five True elim {'ncand': 34, 'nlims': 2, 'nkeep': 1, 'nball': 3} 
+n28086p1876  h 2.6620378567404 g -0.1734381737 s -5.4078758024 + det True K True ov True -++-+ (M81 -++-+) five True elim {'ncand': 24, 'nlims': 4, 'nkeep': 1, 'nball': 3} 
+n42134m530   h 0.8444237413232 g -0.0822758802 s -1.6673021921 + det True K True ov True -+-+- (M81 -+-+-) five True elim {'ncand': 24, 'nlims': 3, 'nkeep': 1, 'nball': 2} 
+n43539p1850  h 1.6128227382142 g -0.0368292961 s -1.0813501159 + det True K True ov True +-+-- (M81 +-+--) five True elim {'ncand': 32, 'nlims': 3, 'nkeep': 1, 'nball': 3} 
+points 4; E_T certified 4 (D_ell + 4); det C_{J,I} != 0 4; one distinct keeper of (nr2, ni2) among the candidates 4; CORE10 Krawczyk 4; overlap 4; excluded 4; five rows 4; signs equal to M81's 4
+my certified (g, s) against the (g, s) in M81's records (its float64 kernel-form polish, not the box): max scaled difference 3.4e-09

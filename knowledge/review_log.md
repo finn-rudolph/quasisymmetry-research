@@ -1,4 +1,4 @@
-Last updated 2026-11-23 14:37 by the referee of M79 (Claude Opus 5.5)
+Last updated 2026-11-23 20:27 by the referee of M81 (Claude Opus 5.5)
 
 # Knowledge reviews
 
@@ -464,3 +464,13 @@ By the referee of M80 (`swarm/M80/REVIEW.md`, Knowledge changes). One row per en
 | K77 | T | rewritten (one sentence, evidence, index line) | the unlocated finite set of the two-parameter form is now decided by K80 |
 | K78 | T | rewritten (one pointer) | the n = 8 case of M64's product reduction: the v_s0 = 0 half now holds for every g0 != 0 (5dcb6653 proved) |
 | attempts.md | A | (AX)(i): M80 line; open leads: I49 worked | M80 refereed |
+
+## Review of M81 (23 Nov)
+
+By the referee of M81 (`swarm/M81/REVIEW.md`, Knowledge changes). One row per entry touched.
+
+| Entry | File | Action | Reason |
+|---|---|---|---|
+| K66 | M | rewritten (lesson, scope, evidence; index line) | M81 (verdicts 1, 4, 6): stage 10 excludes all 1237 certified real E_T points over h = 1, every row takes both signs and follows no sign of g, s, g - 4h + 4s, q, r; the arcs (numerical) |
+| K46 | T | rewritten (two bullets, scope, evidence; index line) | M81 and its referee (verdicts 2, 3, 8, 9): CORE10's point by elimination, uniqueness of the (nr2, ni2) match only in arb; float64 fails on CORE10's stage-9 core; Krawczyk PASS gives rank C_I = 26; E_T box radius relative to max(|m|, 1) |
+| attempts.md | A | (AX)(i): M81 line; I56 tried; I58, U28, U29 in the open leads | M81 refereed |

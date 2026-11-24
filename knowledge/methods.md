@@ -1,4 +1,4 @@
-Last updated 2026-11-23 14:37 by the referee of M79 (Claude Opus 5.5)
+Last updated 2026-11-23 20:27 by the referee of M81 (Claude Opus 5.5)
 
 # Knowledge base: methods and tools
 
@@ -791,14 +791,24 @@ header. msolve usage: `rules/LANE.md`; cluster operations: `rules/CLUSTER.md`; l
     eliminated); in M56's raw 56 x 56 system float64 Newton and tracking work with column scaling at most points but
     fail at |s| ~ 1e-6 (scaled condition 1e21) and overflow where jet coordinates reach 1e20; complex Krawczyk (acb) at
     400 bits certifies a point of the raw system in about 2 s (w on 26 columns of C chosen per point by pivoted QR,
-    scaled by powers of two from the ball bounds).
+    scaled by powers of two from the ball bounds). A Krawczyk PASS there already gives rank C_I = 26 (the w-columns
+    of the Jacobian are [0; C_I]); the box radius is 2^-rho max(|m|, 1), so a parameter box taken relative to |m|
+    misses it when |m| < 1 (M81's internal check);
+  - CORE10 at a real E_T jet (M81 and its referee): the stage-9 point with (nr2, ni2) fixed by elimination (core[0],
+    core[2], core[3] are linear in s2v; one resultant in s1v; 0.2-1 s against 160-980 s for msolve's fibre), kept only
+    if Newton with all five unknowns free keeps (nr2, ni2); then a parametric Krawczyk in arb with the E_T box as the
+    parameter box. Follow every small-residual candidate and check that exactly one keeps (nr2, ni2): the residual
+    ranking is weak (non-solutions reach 1e-7..1e-10 of the term scale). Float64 resolves CORE10's rows to about 1e-14
+    of their term scale, but float64 Newton on the stage-9 core stalls at 1e-8..1e-7 on ill-conditioned fibre points
+    and fails at coordinates up to 1e35 (30 of 72 real fibre points lost on one continuation of 1e-4): decide identity
+    and uniqueness with limits in arb (256 bits), continue fibres in arb where float64 fails.
 - Scope: M40's `m40_float.py`, `m40_real.py`, `t13_real.py` (float64) against `t17`, `t18` (exact, 50 digits) at
   (1,6,1) and (1,6,3/5); M56 on (h, g) = (1, 6); M65 (E_T(R) on M56's Q-model, CORE10's real cover, 1600-4400 bits);
-  M79 (E_T over C at h = 1, about 5000 certified points).
+  M79 (E_T over C at h = 1, about 5000 certified points); M81 (CORE10 at 1237 real E_T points, 400-1000 bits).
 - Evidence: exact against float comparison; M56 items refereed. Source: M40 `NOTES.md` (dead ends), `REVIEW.md`;
   `swarm/M56/REVIEW.md`; `swarm/M65/result.md` Sec. 5, `REVIEW.md` (verdicts 4-5, Errors 5); `swarm/M79/REVIEW.md`
-  (verdicts 1-2); added 2026-11-19 by the referee of M40; rewritten 2026-11-22 by the round-9 knowledge review,
-  2026-11-23 by the referee of M79
+  (verdicts 1-2); `swarm/M81/result.md` Sec. 5, `REVIEW.md` (verdicts 2, 3, 8, 9); added 2026-11-19 by the referee of
+  M40; rewritten 2026-11-22 by the round-9 knowledge review, 2026-11-23 by the referees of M79 and M81
 - Reopen if: a weighting of the jet coordinates by level brings the real jets to size O(1).
 
 ### K24. Calibrate before reading a numerical result as evidence

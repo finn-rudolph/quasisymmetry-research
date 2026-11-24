@@ -1,0 +1,126 @@
+# ref81_gscan.py on three of the sample's msolve fibres (h = 1): real fibre points continued at fixed s along g -> 0 (arb, 256 bits);
+# log10 |row| / f_abs for core[8], core[5], core[9], core[6], core[17] and N = their max.  Numerical.
+
+# m65_fib_1_m583o250_m1571o10000.ms.out: 72 real fibre points at (1, -583/250, -1571/10000); the 6 with the smallest coordinates continued along g -> 0, s fixed
+start max|x| 1.7e+00
+   g -1.2e+00: N -7.14 rows -7.1 -8.2 -8.5 -9.4 -9.0
+   g -2.3e-01: path lost
+start max|x| 2.5e+00
+   g -1.2e+00: N -7.06 rows -7.1 -8.4 -9.4 -9.7 -9.6
+   g -2.3e-01: path lost
+start max|x| 3.9e+00
+   g -1.2e+00: N -7.40 rows -7.4 -8.1 -8.3 -8.8 -9.5
+   g -2.3e-01: N -9.05 rows -9.0 -9.2 -10.9 -10.1 -10.8
+   g -1.2e-01: N -9.76 rows -10.0 -9.8 -11.3 -10.6 -11.7
+   g -2.3e-02: N -9.64 rows -10.3 -9.6 -10.6 -11.0 -11.5
+   g -1.2e-02: N -9.91 rows -10.5 -9.9 -10.9 -11.2 -11.2
+   g -2.3e-03: N -10.61 rows -11.2 -10.6 -11.7 -11.9 -11.2
+   g -1.2e-03: N -10.91 rows -11.5 -10.9 -12.0 -12.2 -11.2
+   g -2.3e-04: N -11.20 rows -12.2 -11.6 -12.7 -12.9 -11.2
+   g -1.2e-04: N -11.20 rows -12.5 -11.9 -13.0 -13.2 -11.2
+   g -2.3e-05: N -11.20 rows -13.2 -12.6 -13.7 -13.9 -11.2
+   g -1.2e-05: N -11.20 rows -13.5 -12.9 -14.0 -14.2 -11.2
+   g -2.3e-06: N -11.20 rows -14.2 -13.6 -14.7 -14.9 -11.2
+   g -1.2e-06: N -11.20 rows -14.5 -13.9 -15.0 -15.2 -11.2
+start max|x| 4.3e+00
+   g -1.2e+00: path lost
+start max|x| 4.3e+00
+   g -1.2e+00: N -7.47 rows -7.6 -7.5 -8.6 -8.4 -9.1
+   g -2.3e-01: path lost
+start max|x| 6.7e+00
+   g -1.2e+00: path lost
+
+# m65_fib_1_m1463o2500_m347o250.ms.out: 68 real fibre points at (1, -1463/2500, -347/250); the 12 with the smallest coordinates continued along g -> 0, s fixed
+start max|x| 1.9e+01
+   g -2.9e-01: path lost
+start max|x| 2.5e+01
+   g -2.9e-01: N -9.38 rows -9.4 -10.5 -11.4 -12.5 -14.2
+   g -5.9e-02: path lost
+start max|x| 2.8e+01
+   g -2.9e-01: path lost
+start max|x| 3.0e+01
+   g -2.9e-01: path lost
+start max|x| 3.1e+01
+   g -2.9e-01: N -9.69 rows -9.7 -10.4 -11.6 -12.4 -13.6
+   g -5.9e-02: path lost
+start max|x| 9.7e+01
+   g -2.9e-01: N -9.32 rows -9.3 -11.6 -11.8 -12.9 -14.2
+   g -5.9e-02: path lost
+start max|x| 1.1e+02
+   g -2.9e-01: N -10.78 rows -10.8 -11.1 -11.4 -12.4 -13.5
+   g -5.9e-02: path lost
+start max|x| 1.2e+02
+   g -2.9e-01: N -10.09 rows -10.1 -11.4 -11.3 -12.9 -13.9
+   g -5.9e-02: N -12.05 rows -12.1 -13.4 -13.0 -14.9 -16.3
+   g -2.9e-02: N -12.79 rows -12.8 -14.1 -13.7 -15.2 -16.9
+   g -5.9e-03: path lost
+start max|x| 1.6e+02
+   g -2.9e-01: N -9.62 rows -9.6 -11.2 -11.9 -13.3 -14.6
+   g -5.9e-02: path lost
+start max|x| 1.7e+02
+   g -2.9e-01: N -11.49 rows -11.5 -12.7 -12.7 -14.4 -15.9
+   g -5.9e-02: N -13.57 rows -13.6 -14.5 -14.7 -16.1 -18.2
+   g -2.9e-02: N -14.56 rows -14.6 -15.4 -15.6 -16.9 -18.6
+   g -5.9e-03: path lost
+start max|x| 2.0e+02
+   g -2.9e-01: N -6.79 rows -7.4 -6.8 -7.7 -9.2 -9.4
+   g -5.9e-02: N -7.37 rows -8.2 -7.4 -8.5 -9.6 -9.6
+   g -2.9e-02: N -7.66 rows -8.4 -7.7 -8.8 -9.9 -9.7
+   g -5.9e-03: N -8.34 rows -9.0 -8.3 -9.6 -10.6 -9.7
+   g -2.9e-03: N -8.64 rows -9.2 -8.6 -9.9 -10.9 -9.7
+   g -5.9e-04: N -9.34 rows -9.9 -9.3 -10.6 -11.6 -9.7
+   g -2.9e-04: N -9.64 rows -10.2 -9.6 -10.9 -11.9 -9.7
+   g -5.9e-05: N -9.72 rows -10.9 -10.3 -11.6 -12.6 -9.7
+   g -2.9e-05: N -9.72 rows -11.2 -10.6 -11.9 -12.9 -9.7
+   g -5.9e-06: N -9.72 rows -11.9 -11.3 -12.6 -13.6 -9.7
+   g -2.9e-06: N -9.72 rows -12.2 -11.6 -12.9 -13.9 -9.7
+   g -5.9e-07: N -9.72 rows -12.9 -12.3 -13.6 -14.6 -9.7
+   g -2.9e-07: N -9.72 rows -13.2 -12.6 -13.9 -14.9 -9.7
+start max|x| 3.3e+02
+   g -2.9e-01: N -10.58 rows -10.6 -11.5 -11.6 -12.8 -13.6
+   g -5.9e-02: N -12.66 rows -12.7 -13.5 -14.1 -15.5 -16.9
+   g -2.9e-02: N -14.07 rows -14.1 -14.6 -15.4 -17.3 -19.5
+   g -5.9e-03: path lost
+
+# m65_fib_1_m2303o5000_2169o10000.ms.out: 82 real fibre points at (1, -2303/5000, 2169/10000); the 12 with the smallest coordinates continued along g -> 0, s fixed
+start max|x| 2.1e+00
+   g -2.3e-01: N -9.89 rows -10.1 -10.4 -9.9 -10.6 -11.4
+   g -4.6e-02: path lost
+start max|x| 3.2e+00
+   g -2.3e-01: path lost
+start max|x| 4.1e+00
+   g -2.3e-01: N -9.26 rows -9.3 -11.4 -10.9 -12.5 -12.3
+   g -4.6e-02: N -10.71 rows -10.7 -11.0 -11.1 -12.2 -13.3
+   g -2.3e-02: N -10.39 rows -11.1 -10.4 -10.5 -11.3 -12.8
+   g -4.6e-03: N -10.31 rows -10.5 -10.8 -10.3 -10.5 -11.0
+   g -2.3e-03: N -10.45 rows -10.6 -10.8 -10.5 -10.6 -10.9
+   g -4.6e-04: N -10.73 rows -11.2 -11.4 -11.0 -11.2 -10.7
+   g -2.3e-04: N -10.71 rows -11.5 -11.6 -11.3 -11.4 -10.7
+   g -4.6e-05: N -10.69 rows -12.2 -12.3 -12.0 -12.1 -10.7
+   g -2.3e-05: N -10.69 rows -12.5 -12.6 -12.3 -12.4 -10.7
+   g -4.6e-06: N -10.69 rows -13.2 -13.3 -13.0 -13.1 -10.7
+   g -2.3e-06: N -10.69 rows -13.5 -13.6 -13.3 -13.4 -10.7
+   g -4.6e-07: N -10.69 rows -14.2 -14.3 -14.0 -14.1 -10.7
+   g -2.3e-07: N -10.69 rows -14.5 -14.6 -14.3 -14.4 -10.7
+start max|x| 5.5e+00
+   g -2.3e-01: N -6.87 rows -7.1 -7.0 -6.9 -8.2 -8.0
+   g -4.6e-02: path lost
+start max|x| 8.9e+00
+   g -2.3e-01: path lost
+start max|x| 1.0e+01
+   g -2.3e-01: path lost
+start max|x| 1.1e+01
+   g -2.3e-01: path lost
+start max|x| 1.1e+01
+   g -2.3e-01: path lost
+start max|x| 2.7e+01
+   g -2.3e-01: N -6.45 rows -6.4 -6.9 -7.7 -8.2 -7.8
+   g -4.6e-02: N -10.28 rows -10.3 -10.7 -10.7 -13.2 -11.7
+   g -2.3e-02: path lost
+start max|x| 2.7e+01
+   g -2.3e-01: path lost
+start max|x| 2.8e+01
+   g -2.3e-01: N -8.58 rows -8.6 -10.2 -10.3 -10.9 -12.1
+   g -4.6e-02: path lost
+start max|x| 3.2e+01
+   g -2.3e-01: path lost

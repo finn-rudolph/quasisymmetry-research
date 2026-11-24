@@ -1,0 +1,45 @@
+# M65's construction at the sample of ref81_jobs.py, seed 8123 (22 random D_ell, 8 random outside, edge cases 53478,
+# 52979): ref81_check.py (E_T certificate; msolve real fibre at a nearby rational point) and ref81_fibre2.py (every
+# real fibre point continued to the target: float64 with an arb polish, else arb on a fixed grid when the start is
+# within 10 of (q/2, -r/2) in (nr2, ni2); "far": float64 failed and the start is further; where ref81_fibre.py, the
+# first pass (arb track_ball on every path float64 lost), already found one match equal to M81's point, its numbers
+# are shown, marked p1; "lost" lists the (nr2, ni2) distances of the starts of lost paths within 10).  Columns: point, D_ell
+# sign, msolve real points, real limits / distinct, paths lost near / far, real limits matching (q/2, -r/2) to
+# 1e-10, the next one's scaled distance in (nr2, ni2), the limit nearest M81's x25 (distance; is it the match);
+# CORE10 point certified (my Krawczyk; rho* = from ref81_all.py, my rerun from M81's point, where ref81_check.py's
+# float64 continuation found no match), overlap, signs mine / M81, rows certified; elimination audit in arb
+# (distinct keepers / M81's point is the keeper).
+u3666    + p1 nreal  72   68/ 68  lost [] far 4  match 1 next 4.75e-01  nearest-to-M81 1e-16 match  K PASS(90) ov True  -++-+/-++-+ 5  audit 1/True
+u14604   + p1 nreal  94   60/ 60  lost ['0.72', '1.5', '2.8', '5.2', '8.3', '8.4', '9'] far 27  match 1 next 1.16e-02  nearest-to-M81 6e-17 match  K PASS(80) ov True  --++-/--++- 5  audit 1/True
+u17441   + p1 nreal  78   75/ 75  lost [] far 3  match 1 next 2.24e-01  nearest-to-M81 6e-16 match  K PASS(80*) ov True  +++--/+++-- 5  audit 1/True
+u17735   + p1 nreal  68   62/ 62  lost [] far 6  match 1 next 9.05e-01  nearest-to-M81 4e-16 match  K PASS(80) ov True  ----+/----+ 5  audit 1/True
+u21278   + p1 nreal  82   79/ 79  lost [] far 3  match 1 next 2.11e-01  nearest-to-M81 3e-16 match  K PASS(90) ov True  ++--+/++--+ 5  audit 1/True
+u22989   + p1 nreal  80   75/ 75  lost [] far 5  match 1 next 2.58e-01  nearest-to-M81 0e+00 match  K PASS(90) ov True  -+-++/-+-++ 5  audit 1/True
+u28133   + p1 nreal  98   93/ 93  lost [] far 5  match 1 next 9.71e-02  nearest-to-M81 2e-16 match  K PASS(80*) ov True  ---++/---++ 5  audit 1/True
+u32000   + p1 nreal 136   60/ 60  lost ['0.59', '0.6', '0.79', '1.1', '1.1', '1.4', '1.8', '2', '2.2', '2.9', '3.4', '3.4', '3.9', '4', '6.2', '6.6', '6.7', '7.3', '8.2', '9.6', '9.7'] far 55  match 1 next 6.50e-02  nearest-to-M81 3e-17 match  K PASS(90) ov True  +-+--/+-+-- 5  audit 1/True
+u37525   + p1 nreal  96   86/ 86  lost [] far 10  match 1 next 2.54e-01  nearest-to-M81 0e+00 match  K PASS(80*) ov True  -+-++/-+-++ 5  audit 1/True
+u39851   + p1 nreal  96   84/ 84  lost [] far 12  match 1 next 2.30e-01  nearest-to-M81 9e-16 match  K PASS(70*) ov True  +-+++/+-+++ 5  audit 1/True
+u42921   + p1 nreal  90   77/ 77  lost [] far 13  match 1 next 1.18e-01  nearest-to-M81 3e-16 match  K PASS(70*) ov True  --++-/--++- 5  audit 1/True
+u46165   + p1 nreal 108   85/ 85  lost [] far 23  match 1 next 2.56e-01  nearest-to-M81 1e-16 match  K PASS(80) ov True  -+-++/-+-++ 5  audit 1/True
+u47502   + p1 nreal  94   67/ 67  lost [] far 27  match 1 next 2.44e-01  nearest-to-M81 1e-16 match  K PASS(70*) ov True  -+-+-/-+-+- 5  audit 1/True
+u47613   + p1 nreal  84   51/ 51  lost ['0.11', '0.33', '0.4', '1', '1.4', '1.4', '1.8', '1.9', '1.9', '3.2'] far 23  match 1 next 8.72e-02  nearest-to-M81 3e-16 match  K PASS(70*) ov True  +--+-/+--+- 5  audit 1/True
+u47693   + p2 nreal 112   48/ 48  lost [] far 64  match 1 next 4.61e-02  nearest-to-M81 9e-16 match  K PASS(70*) ov True  -+-+-/-+-+- 5  audit 1/True
+u48045   + p2 nreal 108   36/ 36  lost [] far 72  match 1 next 5.81e-02  nearest-to-M81 2e-16 match  K PASS(80*) ov True  -+++-/-+++- 5  audit 1/True
+u50266   + p2 nreal 102   41/ 41  lost [] far 61  match 1 next 1.49e-01  nearest-to-M81 4e-16 match  K PASS(80*) ov True  -++-+/-++-+ 5  audit 1/True
+u51781   + p2 nreal 110   40/ 40  lost ['7.5'] far 69  match 1 next 2.02e-01  nearest-to-M81 3e-17 match  K PASS(70*) ov True  -++-+/-++-+ 5  audit 1/True
+u51797   + p2 nreal 110   42/ 42  lost [] far 68  match 1 next 5.35e-02  nearest-to-M81 3e-18 match  K PASS(90) ov True  ++-+-/++-+- 5  audit 1/True
+u143705  + p2 nreal  70   51/ 51  lost [] far 19  match 1 next 4.50e-02  nearest-to-M81 9e-16 match  K PASS(80*) ov True  -+-++/-+-++ 5  audit 1/True
+u152381  + p2 nreal  70   51/ 51  lost [] far 19  match 1 next 4.48e-01  nearest-to-M81 2e-15 match  K PASS(90) ov True  ++-++/++-++ 5  audit 1/True
+u183585  + p2 nreal  86   73/ 73  lost [] far 13  match 1 next 1.98e-02  nearest-to-M81 3e-15 match  K PASS(90) ov True  ++--+/++--+ 5  audit 1/True
+u35028   - p2 nreal  84   46/ 46  lost [] far 38  match 1 next 2.32e-01  nearest-to-M81 3e-16 match  K PASS(70*) ov True  --+++/--+++ 5  audit 1/True
+u54409   - p2 nreal  80   30/ 30  lost ['1.3', '3.1'] far 48  match 1 next 2.50e-01  nearest-to-M81 0e+00 match  K PASS(70*) ov True  ----+/----+ 5  audit 1/True
+u60929   - p2 nreal  76   44/ 44  lost [] far 32  match 1 next 1.90e-01  nearest-to-M81 6e-16 match  K PASS(70*) ov True  ----+/----+ 5  audit 1/True
+u62966   - p2 nreal  82   36/ 36  lost [] far 46  match 1 next 4.02e-01  nearest-to-M81 3e-16 match  K PASS(80*) ov True  +++++/+++++ 5  audit 1/True
+u63849   - p2 nreal 100   47/ 47  lost ['6.9', '8.2'] far 51  match 1 next 1.48e-02  nearest-to-M81 3e-16 match  K PASS(70*) ov True  +---+/+---+ 5  audit 1/True
+u66104   - p2 nreal  84   52/ 52  lost [] far 32  match 1 next 4.81e-01  nearest-to-M81 4e-16 match  K PASS(80*) ov True  +-+--/+-+-- 5  audit 1/True
+u67921   - p2 nreal  88   49/ 49  lost [] far 39  match 1 next 7.31e-02  nearest-to-M81 2e-16 match  K PASS(80*) ov True  ---+-/---+- 5  audit 1/True
+u74029   - p2 nreal  74   40/ 40  lost [] far 34  match 1 next 2.24e-01  nearest-to-M81 3e-15 match  K PASS(70*) ov True  --++-/--++- 5  audit 1/True
+u53478   - p1 nreal 110   45/ 45  lost ['0.13', '0.71', '0.87', '1', '1.5', '1.8', '2.4', '6.9', '8.7'] far 56  match 1 next 4.20e-01  nearest-to-M81 2e-16 match  K PASS(80*) ov True  ++++-/++++- 5  audit 1/True
+u52979   + p2 nreal 148   44/ 43  lost ['0.00058', '0.003', '0.052', '0.1', '0.12', '0.27', '0.28', '0.37', '0.4', '0.55', '0.66', '0.7', '0.76', '0.87', '0.92', '1.3', '1.4', '1.7', '1.7', '1.8', '1.9', '3', '4', '5.5', '6.2', '6.7', '7.1', '7.8'] far 76  match 0 next 9.08e-02  nearest-to-M81 2e-01 OTHER  K PASS(240*) ov True  -----/----- 5  audit 1/True
+summary: msolve fibre at 32 points, continued at 32: exactly one real match 31, the match is M81's point 31; CORE10 point certified with five rows 32, excluded 32, signs equal to M81's 32; audit: one keeper = M81's point 32
+next real fibre point in (nr2, ni2): scaled distance 1.16e-02 .. 9.05e-01 (median 2.11e-01)

@@ -1,0 +1,18 @@
+== D_ell sign +: 434 points
+core[8]: + at 192, - at 242; best agreement with a product of factor signs: s*q 0.14, g*s*g-4+4s*q 0.14, s*g-4+4s*q -0.14
+core[5]: + at 237, - at 197; best agreement with a product of factor signs: s*g-4+4s 0.18, g*s 0.18, s*r -0.13
+core[9]: + at 206, - at 228; best agreement with a product of factor signs: s*g-4+4s -0.17, g*s -0.17, g-4+4s*q 0.12
+core[6]: + at 257, - at 177; best agreement with a product of factor signs: g*g-4+4s 0.18, 1 0.18, s*q -0.17
+core[17]: + at 212, - at 222; best agreement with a product of factor signs: s*q*r 0.10, g*s*g-4+4s*q*r 0.10, s*r -0.09
+pairs of rows, mean sign product: 8-5 -0.12, 8-9 0.04, 8-6 -0.06, 8-17 -0.01, 5-9 -0.21, 5-6 0.02, 5-17 0.03, 9-6 -0.06, 9-17 0.03, 6-17 -0.09
+sign patterns: 32 distinct
+log10 N = -7.77 + 1.91 log10 |g| (residual std 1.57); per row slopes 2.05 1.84 1.87 1.72 1.67
+== D_ell sign -: 693 points
+core[8]: + at 368, - at 325; best agreement with a product of factor signs: q 0.16, g*g-4+4s*q -0.16, g*q 0.15
+core[5]: + at 325, - at 368; best agreement with a product of factor signs: g*s*q*r 0.09, s*g-4+4s*q*r -0.09, g*g-4+4s 0.06
+core[9]: + at 298, - at 395; best agreement with a product of factor signs: g*g-4+4s 0.14, 1 -0.14, g-4+4s 0.14
+core[6]: + at 321, - at 372; best agreement with a product of factor signs: g-4+4s 0.09, g*s*q 0.09, s*g-4+4s*q -0.09
+core[17]: + at 326, - at 367; best agreement with a product of factor signs: s 0.16, g*s*g-4+4s -0.16, g*s 0.16
+pairs of rows, mean sign product: 8-5 -0.00, 8-9 0.02, 8-6 0.02, 8-17 -0.07, 5-9 -0.09, 5-6 0.06, 5-17 -0.01, 9-6 0.02, 9-17 -0.02, 6-17 -0.04
+sign patterns: 32 distinct
+log10 N = -7.49 + 2.16 log10 |g| (residual std 1.60); per row slopes 2.34 2.07 2.19 1.92 1.73

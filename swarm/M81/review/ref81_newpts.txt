@@ -1,0 +1,116 @@
+# ref81_newpts.py: the 110 new real points over h = 1 (newpts_args.txt); start re-tracked with M81's arcs.track, then my E_T certificate (Krawczyk on 'ET', 400 bits,
+# 2^-120; real; g s != 0; D_ell sign; det C_{J,I}), the elimination candidates (M81's c10.start) continued by my
+# Newton (float64, else arb), the distinct keepers of (nr2, ni2), my parametric Krawczyk and the rows.
+n958m679     h 1.0000000000000 g -6.3891228354 s +0.7883177139 + det True K True ov True ++++- (M81 ++++-) five True elim {'ncand': 12, 'nlims': 2, 'nkeep': 1} 
+n1421m551    h 1.0000000000000 g -1.9599070296 s -0.2438139126 + det True K True ov True ++++- (M81 ++++-) five True elim {'ncand': 24, 'nlims': 1, 'nkeep': 1} 
+n2551m868    h 1.0000000000000 g -2.3581082415 s -0.3412812654 + det True K True ov True ++-++ (M81 ++-++) five True elim {'ncand': 12, 'nlims': 3, 'nkeep': 1} 
+n2551m1181   h 1.0000000000000 g -2.3059697665 s -0.3539877345 + det True K True ov True ++-++ (M81 ++-++) five True elim {'ncand': 12, 'nlims': 1, 'nkeep': 1} 
+n3666m229    h 1.0000000000000 g -3.2257828527 s -0.1233065382 + det True K True ov True -++-+ (M81 -++-+) five True elim {'ncand': 10, 'nlims': 1, 'nkeep': 1} 
+n3666m616    h 1.0000000000000 g -4.3761584517 s -0.0591125852 + det True K True ov True --++- (M81 --++-) five True elim {'ncand': 20, 'nlims': 1, 'nkeep': 1} 
+n3477p480    h 1.0000000000000 g -2.5903131866 s +0.1421078987 + det True K True ov True --+-- (M81 --+--) five True elim {'ncand': 24, 'nlims': 2, 'nkeep': 1} 
+n4728p341    h 1.0000000000000 g -1.6680302006 s +0.6382423730 + det True K True ov True ++-+- (M81 ++-+-) five True elim {'ncand': 8, 'nlims': 2, 'nkeep': 1} 
+n4929m476    h 1.0000000000000 g -1.8094513578 s -1.4237248659 + det True K True ov True +++++ (M81 +++++) five True elim {'ncand': 26, 'nlims': 2, 'nkeep': 1} 
+n5070p897    h 1.0000000000000 g -17.7594295949 s -0.2830024863 + det True K True ov True +---+ (M81 +---+) five True elim {'ncand': 24, 'nlims': 1, 'nkeep': 1} 
+n7210p397    h 1.0000000000000 g -0.4048658098 s +0.0666025747 + det True K True ov True ----+ (M81 ----+) five True elim {'ncand': 32, 'nlims': 1, 'nkeep': 1} 
+n6183p1854   h 1.0000000000000 g -1.5409992317 s -1.1324298789 + det True K True ov True ++-+- (M81 ++-+-) five True elim {'ncand': 24, 'nlims': 1, 'nkeep': 1} 
+n9791m258    h 1.0000000000000 g -2.3875384479 s -0.0721446796 + det True K True ov True --+++ (M81 --+++) five True elim {'ncand': 28, 'nlims': 1, 'nkeep': 1} 
+n7900p278    h 1.0000000000000 g -0.4824866358 s +0.3244096662 + det True K True ov True +---+ (M81 +---+) five True elim {'ncand': 32, 'nlims': 1, 'nkeep': 1} 
+n48149m304   h 1.0000000000000 g -0.2988558392 s -0.2590896019 + det True K True ov True ---++ (M81 ---++) five True elim {'ncand': 24, 'nlims': 1, 'nkeep': 1} 
+n178004m68   h 1.0000000000000 g +4.2472933557 s +0.0820542859 + det True K True ov True ++-+- (M81 ++-+-) five True elim {'ncand': 20, 'nlims': 1, 'nkeep': 1} 
+n16284p129   h 1.0000000000000 g -0.6543010069 s +0.1960556194 + det True K True ov True -+--- (M81 -+---) five True elim {'ncand': 36, 'nlims': 1, 'nkeep': 1} 
+n38791m300   h 1.0000000000000 g -0.0643555799 s -0.0519300366 + det True K True ov True -++++ (M81 -++++) five True elim {'ncand': 24, 'nlims': 1, 'nkeep': 1} 
+n16779m510   h 1.0000000000000 g -0.6750664582 s +0.4647921215 + det True K True ov True -+--+ (M81 -+--+) five True elim {'ncand': 30, 'nlims': 1, 'nkeep': 1} 
+n16779m617   h 1.0000000000000 g -0.6661110058 s +0.4779787468 + det True K True ov True ++--+ (M81 ++--+) five True elim {'ncand': 30, 'nlims': 2, 'nkeep': 1} 
+n27350p535   h 1.0000000000000 g -0.3971858127 s -0.0888507277 + det True K True ov True ---++ (M81 ---++) five True elim {'ncand': 28, 'nlims': 1, 'nkeep': 1} 
+n180557m449  h 1.0000000000000 g +5.7489763601 s -0.0463697116 + det True K True ov True +-+++ (M81 +-+++) five True elim {'ncand': 18, 'nlims': 1, 'nkeep': 1} 
+n182328m1676 h 1.0000000000000 g +8.3143241514 s -0.5113343656 + det True K True ov True --++- (M81 --++-) five True elim {'ncand': 24, 'nlims': 1, 'nkeep': 1} 
+n36340p483   h 1.0000000000000 g -0.3615710375 s -0.3228022407 + det True K True ov True -+++- (M81 -+++-) five True elim {'ncand': 30, 'nlims': 2, 'nkeep': 1} 
+n18920m265   h 1.0000000000000 g -0.4974628491 s +0.1688157768 + det True K True ov True ++--- (M81 ++---) five True elim {'ncand': 30, 'nlims': 1, 'nkeep': 1} 
+n27184m1085  h 1.0000000000000 g -0.4176822190 s -0.6322639150 + det True K True ov True +++-+ (M81 +++-+) five True elim {'ncand': 22, 'nlims': 1, 'nkeep': 1} 
+n42398m418   h 1.0000000000000 g -0.0500904473 s -0.1425094283 + det True K True ov True +---- (M81 +----) five True elim {'ncand': 22, 'nlims': 1, 'nkeep': 1} 
+n175598m169  h 1.0000000000000 g +3.7939727996 s +0.1275403722 + det True K True ov True ----- (M81 -----) five True elim {'ncand': 22, 'nlims': 2, 'nkeep': 1} 
+n167941m736  h 1.0000000000000 g +2.8449190097 s +0.5363936746 + det True K True ov True -++-+ (M81 -++-+) five True elim {'ncand': 14, 'nlims': 3, 'nkeep': 1} 
+n15408p494   h 1.0000000000000 g -0.8630487225 s -0.2157699366 + det True K True ov True ++--+ (M81 ++--+) five True elim {'ncand': 18, 'nlims': 1, 'nkeep': 1} 
+n154782p881  h 1.0000000000000 g +2.1020946385 s +0.9009030786 + det True K True ov True -+--+ (M81 -+--+) five True elim {'ncand': 28, 'nlims': 4, 'nkeep': 1} 
+n162497m194  h 1.0000000000000 g +2.9654788526 s +0.3400733323 + det True K True ov True -++++ (M81 -++++) five True elim {'ncand': 16, 'nlims': 1, 'nkeep': 1} 
+n26541m1973  h 1.0000000000000 g -0.6717409228 s +0.3599250087 + det True K True ov True -+--+ (M81 -+--+) five True elim {'ncand': 30, 'nlims': 1, 'nkeep': 1} 
+n17735m795   h 1.0000000000000 g -0.6273825230 s -0.9208542327 + det True K True ov True --+-+ (M81 --+-+) five True elim {'ncand': 48, 'nlims': 1, 'nkeep': 1} 
+n48946m624   h 1.0000000000000 g -0.0548968796 s +0.0339244433 + det True K True ov True ----+ (M81 ----+) five True elim {'ncand': 32, 'nlims': 1, 'nkeep': 1} 
+n11195p674   h 1.0000000000000 g -1.6722789457 s -0.3140710373 + det True K True ov True ++-+- (M81 ++-+-) five True elim {'ncand': 36, 'nlims': 3, 'nkeep': 1} 
+n41053p95    h 1.0000000000000 g -0.1396780511 s +0.5456711090 + det True K True ov True --+-- (M81 --+--) five True elim {'ncand': 26, 'nlims': 1, 'nkeep': 1} 
+n41053p132   h 1.0000000000000 g -0.1812959676 s +0.5672685079 + det True K True ov True --+-+ (M81 --+-+) five True elim {'ncand': 26, 'nlims': 1, 'nkeep': 1} 
+n178499m412  h 1.0000000000000 g +5.2191954400 s -0.0084958941 + det True K True ov True ++--- (M81 ++---) five True elim {'ncand': 32, 'nlims': 1, 'nkeep': 1} 
+n8769m522    h 1.0000000000000 g -0.8000709815 s -1.3818737789 + det True K True ov True -+++- (M81 -+++-) five True elim {'ncand': 34, 'nlims': 14, 'nkeep': 1, 'nball': 30} 
+n40281p553   h 1.0000000000000 g -0.1633962737 s -0.7337646899 + det True K True ov True --++- (M81 --++-) five True elim {'ncand': 20, 'nlims': 12, 'nkeep': 1, 'nball': 17} 
+n16284p361   h 1.0000000000000 g -0.6856978478 s +0.1413564068 + det True K True ov True -+--- (M81 -+---) five True elim {'ncand': 24, 'nlims': 6, 'nkeep': 1, 'nball': 22} 
+n41575m172   h 1.0000000000000 g -0.0950796882 s +0.6145427544 + det True K True ov True +---- (M81 +----) five True elim {'ncand': 32, 'nlims': 12, 'nkeep': 1, 'nball': 22} 
+n39373m270   h 1.0000000000000 g -0.2086099479 s -0.6112933769 + det True K True ov True --+-+ (M81 --+-+) five True elim {'ncand': 16, 'nlims': 10, 'nkeep': 1, 'nball': 15} 
+n51637p489   h 1.0000000000000 g -0.0157748506 s +0.6185050622 + det True K True ov True -++-+ (M81 -++-+) five True elim {'ncand': 26, 'nlims': 10, 'nkeep': 1, 'nball': 19} 
+n41104p542   h 1.0000000000000 g -0.1405723486 s +0.2697336826 + det True K True ov True +---+ (M81 +---+) five True elim {'ncand': 32, 'nlims': 2, 'nkeep': 1, 'nball': 3} 
+n20529m457   h 1.0000000000000 g -0.3236449304 s -0.5211708942 + det True K True ov True ----+ (M81 ----+) five True elim {'ncand': 30, 'nlims': 4, 'nkeep': 1, 'nball': 4} 
+n42292m1172  h 1.0000000000000 g -0.2892343434 s +0.8718369318 + det True K True ov True --++- (M81 --++-) five True elim {'ncand': 28, 'nlims': 5, 'nkeep': 1, 'nball': 5} 
+n20112m757   h 1.0000000000000 g -4.1735359922 s -0.9124434956 + det True K True ov True ---++ (M81 ---++) five True elim {'ncand': 30, 'nlims': 2, 'nkeep': 1, 'nball': 2} 
+n34234m1226  h 1.0000000000000 g -0.1096405572 s -0.0543650582 + det True K True ov True ++++- (M81 ++++-) five True elim {'ncand': 26, 'nlims': 7, 'nkeep': 1, 'nball': 7} 
+n19697p1089  h 1.0000000000000 g -0.5674496947 s -0.0005426825 + det True K True ov True -+-+- (M81 -+-+-) five True elim {'ncand': 30, 'nlims': 2, 'nkeep': 1, 'nball': 2} 
+n28133p192   h 1.0000000000000 g -0.2569806833 s -0.2184095155 + det True K True ov True ---+- (M81 ---+-) five True elim {'ncand': 30, 'nlims': 6, 'nkeep': 1, 'nball': 6} 
+n52174m313   h 1.0000000000000 g -0.0056578331 s +0.0000118488 + det True K True ov True +---+ (M81 +---+) five True elim {'ncand': 42, 'nlims': 5, 'nkeep': 1, 'nball': 0} 
+n26541m564   h 1.0000000000000 g -0.2823905037 s +0.6545530563 + det True K True ov True --+++ (M81 --+++) five True elim {'ncand': 34, 'nlims': 3, 'nkeep': 1, 'nball': 3} 
+n33941p163   h 1.0000000000000 g -0.2029120701 s -0.1349493869 + det True K True ov True ++--- (M81 ++---) five True elim {'ncand': 28, 'nlims': 3, 'nkeep': 1, 'nball': 5} 
+n39289m43    h 1.0000000000000 g -0.0731201929 s -0.5402469092 + det True K True ov True +-++- (M81 +-++-) five True elim {'ncand': 30, 'nlims': 3, 'nkeep': 1, 'nball': 4} 
+n39289m396   h 1.0000000000000 g -0.0100650890 s -0.6996741307 + det True K True ov True +-++- (M81 +-++-) five True elim {'ncand': 36, 'nlims': 6, 'nkeep': 1, 'nball': 7} 
+n62535m1884  h 1.0000000000000 g +0.0257925974 s +1.0104137602 + det True K True ov True --++- (M81 --++-) five True elim {'ncand': 18, 'nlims': 3, 'nkeep': 1, 'nball': 4} 
+n30831m50    h 1.0000000000000 g -0.2242967052 s -0.2170367761 + det True K True ov True -+++- (M81 -+++-) five True elim {'ncand': 22, 'nlims': 2, 'nkeep': 1, 'nball': 1} 
+n46630p334   h 1.0000000000000 g -0.0577098401 s +0.6621639237 + det True K True ov True ----- (M81 -----) five True elim {'ncand': 28, 'nlims': 3, 'nkeep': 1, 'nball': 3} 
+n183299m416  h 1.0000000000000 g +6.1660857859 s +0.3015250046 + det True K True ov True -+--+ (M81 -+--+) five True elim {'ncand': 20, 'nlims': 2, 'nkeep': 1, 'nball': 0} 
+n31738p779   h 1.0000000000000 g -0.0479242830 s -0.4616261932 + det True K True ov True --+-+ (M81 --+-+) five True elim {'ncand': 30, 'nlims': 3, 'nkeep': 1, 'nball': 2} 
+n20105m105   h 1.0000000000000 g -0.4693168835 s -0.8958898485 + det True K True ov True -+-+- (M81 -+-+-) five True elim {'ncand': 18, 'nlims': 4, 'nkeep': 1, 'nball': 2} 
+n28086m701   h 1.0000000000000 g -0.9270614848 s -1.6573040982 + det True K True ov True -++-+ (M81 -++-+) five True elim {'ncand': 12, 'nlims': 3, 'nkeep': 1, 'nball': 2} 
+n174418m379  h 1.0000000000000 g +3.7519506739 s +0.4573441051 + det True K True ov True +-+-- (M81 +-+--) five True elim {'ncand': 14, 'nlims': 1, 'nkeep': 1, 'nball': 0} 
+n44528m1093  h 1.0000000000000 g -0.1471088493 s +0.0008884633 + det True K True ov True ++-++ (M81 ++-++) five True elim {'ncand': 34, 'nlims': 7, 'nkeep': 1, 'nball': 6} 
+n40208m1461  h 1.0000000000000 g -0.0688653342 s -0.7602793218 + det True K True ov True +-+-- (M81 +-+--) five True elim {'ncand': 18, 'nlims': 4, 'nkeep': 1, 'nball': 4} 
+n47502m1150  h 1.0000000000000 g -0.0157424291 s +0.2243281410 + det True K True ov True +++++ (M81 +++++) five True elim {'ncand': 18, 'nlims': 2, 'nkeep': 1, 'nball': 4} 
+n39131p1066  h 1.0000000000000 g -0.0878431536 s -0.4286285935 + det True K True ov True ++++- (M81 ++++-) five True elim {'ncand': 24, 'nlims': 2, 'nkeep': 1, 'nball': 2} 
+n15892p396   h 1.0000000000000 g -1.0081092627 s -0.2642727102 + det True K True ov True -++++ (M81 -++++) five True elim {'ncand': 36, 'nlims': 5, 'nkeep': 1, 'nball': 6} 
+n183585m959  h 1.0000000000000 g +14.1046383426 s +1.7175064827 + det True K True ov True ++--- (M81 ++---) five True elim {'ncand': 12, 'nlims': 1, 'nkeep': 1, 'nball': 0} 
+n43510m467   h 1.0000000000000 g -0.2026276875 s +0.0841333837 + det True K True ov True +--+- (M81 +--+-) five True elim {'ncand': 30, 'nlims': 2, 'nkeep': 1, 'nball': 2} 
+n32000m1687  h 1.0000000000000 g -0.0834635068 s +0.0000703514 + det True K True ov True +-+-- (M81 +-+--) five True elim {'ncand': 22, 'nlims': 1, 'nkeep': 1, 'nball': 0} 
+n42018m427   h 1.0000000000000 g -0.0837615676 s -1.7386375675 + det True K True ov True -+-+- (M81 -+-+-) five True elim {'ncand': 20, 'nlims': 5, 'nkeep': 1, 'nball': 5} 
+n183091p839  h 1.0000000000000 g +5.6388207165 s +0.2167908041 + det True K True ov True -+--- (M81 -+---) five True elim {'ncand': 20, 'nlims': 2, 'nkeep': 1, 'nball': 0} 
+n183091m1386 h 1.0000000000000 g +6.2673579247 s +0.1455055089 + det True K True ov True -+--+ (M81 -+--+) five True elim {'ncand': 36, 'nlims': 2, 'nkeep': 1, 'nball': 0} 
+n92072p133   h 1.0000000000000 g +0.3647171745 s +1.3226623995 + det True K True ov True ++--+ (M81 ++--+) five True elim {'ncand': 34, 'nlims': 1, 'nkeep': 1, 'nball': 0} 
+n92072p499   h 1.0000000000000 g +0.4074980320 s +1.3021073137 + det True K True ov True ++--+ (M81 ++--+) five True elim {'ncand': 34, 'nlims': 2, 'nkeep': 1, 'nball': 1} 
+n36353p587   h 1.0000000000000 g -0.0225478230 s +0.0857690639 + det True K True ov True ++--- (M81 ++---) five True elim {'ncand': 30, 'nlims': 2, 'nkeep': 1, 'nball': 0} 
+n11938m432   h 1.0000000000000 g -0.8068437530 s -0.2192959644 + det True K True ov True ++-++ (M81 ++-++) five True elim {'ncand': 6, 'nlims': 1, 'nkeep': 1, 'nball': 0} 
+n26351p246   h 1.0000000000000 g -0.4497001567 s -0.1976663724 + det True K True ov True +--+- (M81 +--+-) five True elim {'ncand': 32, 'nlims': 4, 'nkeep': 1, 'nball': 6} 
+n52551m53    h 1.0000000000000 g -0.0047019972 s -0.4106520024 + det True K True ov True ----+ (M81 ----+) five True elim {'ncand': 28, 'nlims': 7, 'nkeep': 1, 'nball': 7} 
+n18287m113   h 1.0000000000000 g -0.5456388263 s +0.0316632301 + det True K True ov True ++--+ (M81 ++--+) five True elim {'ncand': 30, 'nlims': 3, 'nkeep': 1, 'nball': 1} 
+n136484p1233 h 1.0000000000000 g +1.1795752731 s +2.6804989142 + det True K True ov True -+-++ (M81 -+-++) five True elim {'ncand': 30, 'nlims': 3, 'nkeep': 1, 'nball': 5} 
+n136484m1680 h 1.0000000000000 g +1.2085465450 s +2.2656913774 + det True K True ov True ++-++ (M81 ++-++) five True elim {'ncand': 30, 'nlims': 2, 'nkeep': 1, 'nball': 3} 
+n69764m675   h 1.0000000000000 g +0.0460633015 s +1.1401525377 + det True K True ov True +-++- (M81 +-++-) five True elim {'ncand': 10, 'nlims': 3, 'nkeep': 1, 'nball': 3} 
+n28150m258   h 1.0000000000000 g -0.2648703408 s -0.2055892882 + det True K True ov True -+-+- (M81 -+-+-) five True elim {'ncand': 34, 'nlims': 7, 'nkeep': 1, 'nball': 9} 
+n19253m161   h 1.0000000000000 g -0.3830764635 s -1.0805371043 + det True K True ov True --+-+ (M81 --+-+) five True elim {'ncand': 26, 'nlims': 5, 'nkeep': 1, 'nball': 11} 
+n156813p53   h 1.0000000000000 g +2.2374010187 s +0.5395039119 + det True K True ov True -+-+- (M81 -+-+-) five True elim {'ncand': 18, 'nlims': 3, 'nkeep': 1, 'nball': 0} 
+n156813p392  h 1.0000000000000 g +1.6168586121 s +0.7014224801 + det True K True ov True --+-- (M81 --+--) five True elim {'ncand': 14, 'nlims': 1, 'nkeep': 1, 'nball': 0} 
+n14184m250   h 1.0000000000000 g -0.7467388179 s +0.0110131203 + det True K True ov True ++--+ (M81 ++--+) five True elim {'ncand': 22, 'nlims': 2, 'nkeep': 1, 'nball': 0} 
+n47336p49    h 1.0000000000000 g -0.0495532504 s -0.8838132956 + det True K True ov True ---++ (M81 ---++) five True elim {'ncand': 22, 'nlims': 4, 'nkeep': 1, 'nball': 8} 
+n45637m1471  h 1.0000000000000 g -0.2271507804 s -0.0013566527 + det True K True ov True +---- (M81 +----) five True elim {'ncand': 36, 'nlims': 6, 'nkeep': 1, 'nball': 7} 
+n24964m263   h 1.0000000000000 g -0.4795939579 s +0.9469160761 + det True K True ov True ++--- (M81 ++---) five True elim {'ncand': 8, 'nlims': 1, 'nkeep': 1, 'nball': 0} 
+n49071p272   h 1.0000000000000 g -0.0186782224 s +0.4641740807 + det True K True ov True --++- (M81 --++-) five True elim {'ncand': 32, 'nlims': 4, 'nkeep': 1, 'nball': 4} 
+n182807m631  h 1.0000000000000 g +6.3116205374 s -0.3278010196 + det True K True ov True +-++- (M81 +-++-) five True elim {'ncand': 10, 'nlims': 1, 'nkeep': 1, 'nball': 0} 
+n18965p958   h 1.0000000000000 g -2.4299321182 s +1.4189079230 + det True K True ov True ----+ (M81 ----+) five True elim {'ncand': 14, 'nlims': 2, 'nkeep': 1, 'nball': 1} 
+n61555p648   h 1.0000000000000 g +0.0872603303 s +1.5294030937 + det True K True ov True -+--- (M81 -+---) five True elim {'ncand': 28, 'nlims': 6, 'nkeep': 1, 'nball': 0} 
+n174327p1818 h 1.0000000000000 g +2.0538931794 s +0.5027492195 + det True K True ov True +-+-+ (M81 +-+-+) five True elim {'ncand': 16, 'nlims': 2, 'nkeep': 1, 'nball': 1} 
+n18223m548   h 1.0000000000000 g -0.4730430081 s -0.0799756280 + det True K True ov True --+-+ (M81 --+-+) five True elim {'ncand': 22, 'nlims': 6, 'nkeep': 1, 'nball': 5} 
+n48107p565   h 1.0000000000000 g -0.0751503607 s -0.6815940796 + det True K True ov True -+++- (M81 -+++-) five True elim {'ncand': 30, 'nlims': 5, 'nkeep': 1, 'nball': 7} 
+n20082m140   h 1.0000000000000 g -0.3276932082 s +0.0137482817 + det True K True ov True +--+- (M81 +--+-) five True elim {'ncand': 30, 'nlims': 4, 'nkeep': 1, 'nball': 8} 
+n26610m431   h 1.0000000000000 g -0.1860486376 s +0.0206738148 + det True K True ov True ---++ (M81 ---++) five True elim {'ncand': 34, 'nlims': 3, 'nkeep': 1, 'nball': 3} 
+n36994p111   h 1.0000000000000 g -0.1690210546 s -0.8203622556 + det True K True ov True ---+- (M81 ---+-) five True elim {'ncand': 18, 'nlims': 3, 'nkeep': 1, 'nball': 5} 
+n12011m177   h 1.0000000000000 g -0.7462422373 s +0.2051027557 + det True K True ov True +++-+ (M81 +++-+) five True elim {'ncand': 36, 'nlims': 2, 'nkeep': 1, 'nball': 2} 
+n39538m714   h 1.0000000000000 g -0.1346069343 s +0.0531863050 + det True K True ov True +-++- (M81 +-++-) five True elim {'ncand': 16, 'nlims': 3, 'nkeep': 1, 'nball': 4} 
+n15173m625   h 1.0000000000000 g -0.9018062432 s -0.0386776601 + det True K True ov True ++++- (M81 ++++-) five True elim {'ncand': 30, 'nlims': 5, 'nkeep': 1, 'nball': 7} 
+n25376m1082  h 1.0000000000000 g -1.3046972480 s -1.6521603901 + det True K True ov True -+-+- (M81 -+-+-) five True elim {'ncand': 22, 'nlims': 2, 'nkeep': 1, 'nball': 1} 
+n31167p628   h 1.0000000000000 g -0.4455324346 s +0.9161016195 + det True K True ov True --+++ (M81 --+++) five True elim {'ncand': 12, 'nlims': 2, 'nkeep': 1, 'nball': 2} 
+n27115m1047  h 1.0000000000000 g -1.4103473814 s +0.7818653936 + det True K True ov True ++-+- (M81 ++-+-) five True elim {'ncand': 14, 'nlims': 4, 'nkeep': 1, 'nball': 4} 
+points 110; E_T certified 110 (D_ell + 110); det C_{J,I} != 0 110; one distinct keeper of (nr2, ni2) among the candidates 110; CORE10 Krawczyk 110; overlap 110; excluded 110; five rows 110; signs equal to M81's 110
+my certified (g, s) against the (g, s) in M81's records (its float64 kernel-form polish, not the box): max scaled difference 2.4e-09
+distinctness of my certified (g, s): to the 1127 min scaled distance 3.06e-04; pairwise 1.28e-02 (box radii 2^-120 relative)

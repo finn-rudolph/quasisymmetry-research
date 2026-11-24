@@ -1,4 +1,4 @@
-Last updated 2026-11-23 14:37 by the referee of M79 (Claude Opus 5.5)
+Last updated 2026-11-23 20:27 by the referee of M81 (Claude Opus 5.5)
 
 # Knowledge base: mathematics (approaches and their limits)
 
@@ -261,25 +261,32 @@ Rewrite an entry when its lesson changes; do not append updates.
 ### K66. (AX)(i) over R: no real mechanism; reality enters Theorem 1 only through the scope D_ell
 - Lesson: Inside the region Theorem 1 uses (D_ell = {g s != 0, g (g - 4h + 4s) > 0}, K6), (i) over R has the
   incidence structure it has over C: det S takes both signs on real invariant stage-9 jets; E_T(R) (real jets with v in
-  Pi, where M40's re-centring test is silent) is a non-empty real curve ([[45dd7b17|(R_A) over R]] refuted; stage 10
-  excludes its certified point); two triples of the informative stage-10 rows have certified real common zeros
-  ([[d3459ac5|Real common zeros of three stage-10 rows in D_ell (M65)]]). So no sign, rigidity or (R_A) statement,
-  and no criterion from those two triples, gives (i) over R on D_ell. Do not brief another real-mechanism lane for
-  (i); use D_ell as the domain of real or certified-numerical methods.
-- Scope: det S: (h, g) = (1, 6), two certified zeros (M56). E_T(R): one certified point over (1, 2.988, 1.154) and a
-  numerical arc for h in [0.405, 1.807], all in D_ell (M65). Triples (core[8], core[6], core[5]) and (core[8],
-  core[17], core[6]) at one point each, pairs on h = 1, single rows (core[9] only by a parity argument, CLAIM); the
-  LP at 12 rational points: no row and no constant combination of rows has a sign on a real fibre (CLAIM: msolve's
-  real boxes). Not tested over R: other triples (those with core[9] among them), the general family
-  (`rounds/R9/IDEAS.md` I30). The quadruple core[5, 6, 8, 9] (= span F1..F4) has no common zero over any F_p-point
-  with h g s != 0 at 21 primes 29-113 ([[09dced9c|F1..F4 have no common zero on the stage-9 cover (M67)]], census,
-  CLAIM). Isotropy audit (no positive definite form among
-  the loci of (i) except kappa^2 + 4h^2, which has no real point and no known exception): heuristic.
+  Pi, where M40's re-centring test is silent) is a non-empty real curve ([[45dd7b17|(R_A) over R]] refuted) with
+  at least 1237 certified points over h = 1, and stage 10 excludes every one of them with all five informative rows
+  non-zero ([[9ce2c912|Stage 10 excludes the 1237 certified real E_T jets over h = 1 (M81)]]); on them each row takes
+  both signs, all 32 sign patterns occur, and no row's sign follows the signs of g, s, g - 4h + 4s, q, r; two triples
+  of the informative rows have certified real common zeros ([[d3459ac5|Real common zeros of three stage-10 rows in
+  D_ell (M65)]]). So no sign, rigidity or (R_A) statement, and no criterion from those two triples, gives (i) over R
+  on D_ell. Do not brief another real-mechanism lane for (i); use D_ell as the domain of real or certified-numerical
+  methods (a sample of E_T(R), however large, decides nothing without completeness: Route B's wall).
+- Scope: det S: (h, g) = (1, 6), two certified zeros (M56). E_T(R): 1237 certified points over h = 1, 544 in D_ell,
+  stage 10 decided at each and at 13 arc points (M79, M81, exact); numerical arcs through the 434 D_ell points of
+  M79 (750 truncated half-arcs, h in [0.002, 29.4]): every row changes sign, no common near-zero of the five rows was
+  seen away from g s ~ 0 (M81, numerical); M65's arc h in [0.405, 1.807]. Triples (core[8], core[6], core[5]) and
+  (core[8], core[17], core[6]) at one point each, pairs on h = 1, single rows (core[9] only by a parity argument,
+  CLAIM); the LP at 12 rational points: no row and no constant combination of rows has a sign on a real fibre (CLAIM:
+  msolve's real boxes). Not tested over R: other triples (those with core[9] among them), the general family
+  (`rounds/R9/IDEAS.md` I30), the arcs from the 693 points outside D_ell (cluster M81/ARCS). The quadruple
+  core[5, 6, 8, 9] (= span F1..F4) has no common zero over any F_p-point with h g s != 0 at 21 primes 29-113
+  ([[09dced9c|F1..F4 have no common zero on the stage-9 cover (M67)]], census, CLAIM). Isotropy audit (no positive
+  definite form among the loci of (i) except kappa^2 + 4h^2, which has no real point and no known exception):
+  heuristic.
 - Evidence: exact (Krawczyk on M40's model over Q and on CORE10, rerun; an independent interval engine in mpmath;
-  a parametric CORE10 transport matching the jet to 361 digits) + second engine (JetSys, numerical). Source:
-  `swarm/M56/result.md`, `REVIEW.md`; `swarm/M65/result.md`, `scope.md`, `REVIEW.md` (verdicts 1-5, 8, Errors 1);
-  added 2026-11-19 by the referee of M56; rewritten 2026-11-22 by the round-9 knowledge review and (the census
-  sentence) by the referee of M67's census
+  a parametric CORE10 transport matching the jet to 361 digits; at 1237 points a parametric Krawczyk in arb, rerun in
+  the referee's code at all of them) + second engine (JetSys, numerical). Source: `swarm/M56/result.md`, `REVIEW.md`;
+  `swarm/M65/result.md`, `scope.md`, `REVIEW.md` (verdicts 1-5, 8, Errors 1); `swarm/M81/result.md`, `REVIEW.md`
+  (verdicts 1, 4, 6); added 2026-11-19 by the referee of M56; rewritten 2026-11-22 by the round-9 knowledge review,
+  (the census sentence) by the referee of M67's census, and 2026-11-23 by the referee of M81
 - Reopen if: a jet-dependent (Positivstellensatz-type) identity is in hand, or a real structure of the general
   family appears (`rounds/R9/IDEAS.md` I30).
 

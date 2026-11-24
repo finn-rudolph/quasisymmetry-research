@@ -1,0 +1,6 @@
+# ref81_all.py: all certified real points over h = 1 of M81 points.jsonl (+ points_hp.jsonl), my code from M81's x25:
+# E_T certificate (400 bits, 2^-120) with det C_{J,I}; Newton at 400 bits; my parametric Krawczyk; overlap; rows.
+# Redone (all_redo.jsonl): 51626 (1000/2^-300), 52050 (1000/2^-300), 52754 (1000/2^-300), 52979 (1000/2^-300), 53453 (1000/2^-300), 54315 (1000/2^-300), 56170 (1000/2^-300)
+points 1127; E_T certified 1127 (D_ell + 434); det C_{J,I} != 0 on the box 1127; CORE10 Krawczyk PASS 1127; (nr2, ni2) balls overlap (q/2, -r/2) 1127; excluded 1127; all five rows certified 1127; signs equal to M81's 1127
+match |nr2 - q/2| / |q/2|, |ni2 + r/2| / |r/2| at the Newton point: max 1.7e-106
+X radius 2^-rho: {90: 301, 80: 564, 70: 243, 100: 8, 240: 5, 250: 2, 60: 4}
