@@ -1,4 +1,4 @@
-Last updated 2026-11-23 19:30 by M84 (Claude Opus 5.5)
+Last updated 2026-11-23 20:42 by M84 (Claude Opus 5.5)
 
 # M84 result: solver infrastructure and a msolve fork (engineering lane)
 
@@ -20,13 +20,16 @@ numerical facts about single runs on shared nodes; `[1]` answers are CLAIM about
    (`runs/ckpt_test_slurm.txt`; jobs 30256263, 30255679). Continuation past a time limit: job A killed at its
    7 min limit, job B (the same command, afternotok) restored A's image and ended with the same answer and
    statistics (`runs/ckcont_test_slurm.txt`; jobs 30260678, 30260679).
-3. **Pair cap at plane size: not measured.** No plane job started before 21:00 (priority about 31k against 370k-416k;
-   the scheduler's own estimate for a 16-core 250G job was 28 Nov).
+3. **Pair cap at plane size: a trend, no result yet.** The checkpointed `-m 0` plane run (0.11.0, 30259526) started
+   19:49 after 1.5 h in the queue; after 50 min it had processed 2.25x the pairs of the `-m 300` reference at the same
+   time (52577 against 23335 selected), 4.6 against 1.7 cores busy, 12.1 GB (`f4trend.py`; INFRA.md Sec. 3). On
+   lines, `-m 0` gained 1.27x (h0 = 1) and 1.06x (l1, `runs/msolve_l1_pcap_bench.txt`).
 4. **Groebner.jl** 0.10.11 (default Julia env): plain F4 72 s / 2.0-2.2 GB on the h0 = 1 line (msolve 0.11.0:
    170-175 s / 0.94 GB on the same cores); learn 472-482 s; apply at the learned prime 123-127 s; a trace learned at
    65521 or 65519 fails at once at every other prime (8 of 8 pairs); learned at 2^31 - 1 it replays at 2147483629
    (181-187 s, against 109 s for a plain run there). Trace drops the 79 % of S-pair rows that reduced to zero,
-   rebuilds all 785k reducer rows. (`gb_trace.jl`, `runs/gb_*.txt`, `runs/msolve_h1_bench.txt`)
+   rebuilds all 785k reducer rows. On the l1 line, Groebner.jl plain took 231 s / 4.35 GB against msolve 0.11.0's
+   416-440 s / 2.0 GB. (`gb_trace.jl`, `runs/gb_*.txt`, `runs/msolve_h1_bench.txt`)
 5. **Fork scoping:** (b) is in master already; (a) about 2 person-days minimal (in-process learn/apply on msolve's
    tracer, which is off for F_p input by construction, `f4.c` 375-387), 2-3 weeks with a trace dump; recommendation:
    no fork now (INFRA.md Sec. 5).
@@ -39,14 +42,17 @@ numerical facts about single runs on shared nodes; `[1]` answers are CLAIM about
   was saved and is used).
 - Groebner.jl traces do not transfer between our 16-bit primes (above); its first long run was killed by me because
   its output was buffered (no result lost; rerun with flushing).
+- Task 3 has no plane-size result within the budget: the plane jobs waited 1.5 h in the queue.
 
 ## Cluster jobs still running at the end (all mit_preemptable, outputs under `out/M84/`)
 
 - 30256470 M84-mplane-65521: master, IIA10W plane at 65521, `-m 300`; node5203 since 19:43 (plane since 19:44:52);
-  16 cores, 250G, 24 h. [STATE]
-- 30256472 M84-mplane-65519: master, the same plane at 65519; node4504 since 19:46. [STATE]
+  16 cores, 250G, 24 h. Running at hand-back: calibration l1 37.5-38.2 s `[1]`; RSS 18.2 GB at 56 min of the plane;
+  its msolve log appears only when the target ends.
+- 30256472 M84-mplane-65519: master, the same plane at 65519; node4504 since 19:46; 16 cores, 250G, 24 h. Running
+  at hand-back: RSS 21.0 GB at 53 min of the plane.
 - 30259526 M84-pcapck-65521: 0.11.0, the plane at 65521, `-m 0`, DMTCP image every 2 h; node3600 since 19:48:54;
-  16 cores, 380G, 48 h. [STATE]
+  16 cores, 380G, 48 h. Running at hand-back (53 min, 12.1 GB); first DMTCP image at about 21:49.
 - Delete after they end: `out/M84/*/*.ckpt/ckpt_*.dmtcp` (as large as msolve's memory).
 
 ## Next steps
