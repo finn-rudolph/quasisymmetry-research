@@ -1,4 +1,4 @@
-Last updated 2026-11-25 08:30 by the orchestrator (Claude Opus 5.5); written by the prior-art checker of M87 and M88
+Last updated 2026-11-25 11:40 by the orchestrator (Claude Opus 5.5); written by the prior-art checker of M87 and M88
 
 # M88: (AX)(i) on planes by weighted F4 on the cluster (re-scoped: the price of a plane, a check of 97c10cc1, ET0)
 
@@ -17,6 +17,24 @@ primes are requested at once; T3 removed.
 2. **T2. Can ET0, E_T on the guard plane h0 = 0, be decided?** It needs a formulation found locally first, then master
    and checkpoints on the cluster (R11 I39). A `[1]` gives (AX)(i) at stage 10 on h0 = 0 (344bb284), by M40 Theorem 2
    (dd5bb762).
+
+## Scope added 25 Nov (the user): the three-parameter run (Route D at stage 11)
+
+T1 closed the plane h0 = 3 at both primes in 3-6 min and under 5 GB (OUT rows 11-25 11:38); the line-to-plane factor
+of (i) is about 50-85, not (ii-a)'s 290-470. So:
+3. **T3. (AX)(i) at stage 11 on all (h0, g0, s0) with h0 g0 s0 != 0, mod p.**
+   - Step 1: a second plane in another direction, s0 = 2 (M60 prepared it), both primes, as T1: does the plane cost
+     hold away from h0 = 3?
+   - Step 2: M60's core with h0, g0, s0 all symbolic (guards h0 g0 s0), weighted, msolve master under the
+     checkpointing driver with OMP_WAIT_POLICY=PASSIVE, both primes at once; a calibration (a line and a plane of
+     the same formulation) beside it. Submit step 1 and step 2 together: step 1 prices, it does not gate.
+   - Resources: as large as the run needs (380 GB nodes, larger nodes up to about 1.5 TB on request); several 48 h
+     segments on one CPU type are allowed.
+   - Stop: step 2 decided at both primes (with guards stated), or no answer after three segments per prime with the
+     profile recorded; then the price and what a fourth parameter direction or stage 12 would cost.
+   - What it gives: (AX)(i) at stage 11 mod p wherever the core holds (CLAIM, two primes); with T2 (h0 = 0) the whole
+     of what Theorem 1 needs from (i) mod p, except s0 = 0 (outside (i)) and g0 = 0. Not exactness (Route D has no
+     route to Q).
 
 ## What is known (pointers)
 
