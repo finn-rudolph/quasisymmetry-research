@@ -71,7 +71,8 @@ Lanes request jobs as in `rules/LANE.md` (Cluster requests). This file is how th
   answer <tag>.answer --mode g2`. Delete `<tag>.ckpt/` after the run, also after a cancel. Each checkpoint write needs
   room for a second image (about the run's memory peak) and a failed write stops msolve (K90): before submitting, add
   the running runs' images (`find ~/orcd/scratch -name '*.dmtcp*' -size +1G`) and twice the new one's; put a run that
-  does not fit in an `<outdir>` on pool. The interval cannot be changed once the run has started.
+  does not fit in an `<outdir>` on pool, or submit it with `CKPT_ONE=1` (room for one image; no image while a write
+  runs). The interval cannot be changed once the run has started.
 - **msolve master (commit 0ae16f24) is the build for every run**, trusted like a release: 4-6x faster than 0.11.0
   on our inputs and the same F4 computation (K81), so its answers need no 0.11.0 run. The tooling uses a master
   binary only after it has passed the master suite (lane M91: master against 0.11.0 on systems with known answers;

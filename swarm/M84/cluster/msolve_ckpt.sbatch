@@ -3,8 +3,9 @@
 #SBATCH --exclude=node1305,node4802,node4803,node4100-c1,node5702-c1,node5800-c1
 #SBATCH --requeue
 #SBATCH --open-mode=append
-# Last updated 2026-11-25 13:36 by the referee of M91 (Claude Opus 5.5): master by default, only an admitted build
-# (exit 5; an explicit MSOLVE_VER too); OMP_WAIT_POLICY=PASSIVE; a directory without a cmd file needs MSOLVE_VER (exit 4)
+# Last updated 2026-11-25 16:00 by the orchestrator: CKPT_ONE=1 (room for one image, ckpt_one.sh; K90). Before:
+# 13:36, referee of M91: master by default, only an admitted build (exit 5; an explicit MSOLVE_VER too);
+# OMP_WAIT_POLICY=PASSIVE; a directory without a cmd file needs MSOLVE_VER (exit 4)
 # msolve under DMTCP (external checkpointing): periodic checkpoints; after a requeue (preemption, `scontrol requeue`,
 # node failure) the job resumes from the newest checkpoint instead of from scratch.
 # Usage, from the root of a checkout of branch swarm:
@@ -17,7 +18,9 @@
 #      A continuation of a directory without a cmd file (started before 11-23 21:31, then with 0.11.0 unless
 #      MSOLVE_VER=master was given) needs MSOLVE_VER set explicitly (exit 4 otherwise); DMTCP (default
 #      ~/opt/dmtcp-v4.2.0); MSOLVE_TIMEOUT=<s> (a timeout for a segment that launches msolve, not for restored
-#      segments; 0 = none, the default).
+#      segments; 0 = none, the default); CKPT_ONE=1: room for one image instead of two (a new image is written next
+#      to the old one; swarm/M84/cluster/ckpt_one.sh removes the old one when a new write begins, so during a write
+#      there is no complete image and a kill then restarts from scratch; K90). <interval_s> must exceed 300 s.
 # Files in <outdir>: <tag>.log (msolve -v 2, appended across segments), <tag>.answer, <tag>.time.<n> (GNU time per
 # segment n = 0, 1, ... over requeues and resubmissions), <tag>.ckpt/ (DMTCP images, cpu signature, done marker).
 # Delete <tag>.ckpt/ after the job has ended: the images are as large as msolve's memory.
@@ -99,6 +102,15 @@ PORT=$(cat "$PORTF" 2>/dev/null) || { echo "no coordinator port"; exit 3; }
 IMG=$(ls -t "$CK"/ckpt_*.dmtcp 2>/dev/null | head -1)
 LIMIT=${MSOLVE_TIMEOUT:-0}
 TO=""; [ "$LIMIT" -gt 0 ] && TO="timeout $LIMIT"
+ONEPID=""
+if [ "${CKPT_ONE:-0}" = 1 ]; then
+  # a .temp left by a killed write is a partial image, never restored; left here, ckpt_one.sh would take it for a
+  # running write and remove the image restored below
+  rm -f "$CK"/ckpt_*.dmtcp.temp
+  echo "CKPT_ONE: the previous image is removed when a new write begins (ckpt_one.sh)"
+  bash swarm/M84/cluster/ckpt_one.sh "$CK" 20 300 &
+  ONEPID=$!
+fi
 if [ -n "$IMG" ] && [ -f "$CK/cpu.sig" ] && [ "$(cat "$CK/cpu.sig")" = "$SIG" ] && [ "$IMG" -nt "$CK/cpu.sig" ]; then
   echo "restore $(basename "$IMG") ($(du -h "$IMG" | cut -f1), written $(date -Is -r "$IMG")) on $(hostname)"
   echo "== segment $N: restore on $(hostname) $(date -Is)" >> "$OUT/$TAG.log"
@@ -108,6 +120,8 @@ if [ -n "$IMG" ] && [ -f "$CK/cpu.sig" ] && [ "$(cat "$CK/cpu.sig")" = "$SIG" ] 
 else
   if [ -n "$IMG" ]; then echo "checkpoint present but from another CPU type ($(cat "$CK/cpu.sig" 2>/dev/null)): from scratch"; fi
   echo "$SIG" > "$CK/cpu.sig"
+  # CKPT_ONE: images older than the new cpu.sig are never restored again (a restore needs an image newer than it)
+  if [ -n "$ONEPID" ] && [ -n "$IMG" ]; then rm -f "$CK"/ckpt_*.dmtcp; echo "CKPT_ONE: removed the other CPU type's images"; fi
   [ -f "$CK/cmd" ] || echo "$KEY" > "$CK/cmd"
   echo "segment $N fresh start $(date -Is) on $(hostname): binary ${MSOLVE/#$HOME/\~} sha256 ${BINH:-missing} ($VER-$B)" >> "$CK/cmd"
   sha256sum "$IN"; head -2 "$IN" | cut -c1-300
@@ -119,6 +133,7 @@ else
   rc=$?
 fi
 "$D/dmtcp_command" -h localhost -p "$PORT" --quit > /dev/null 2>&1 || true
+[ -n "$ONEPID" ] && kill "$ONEPID" 2>/dev/null
 echo "rc=$rc end $(date -Is)"
 grep -E 'Maximum resident|Elapsed' "$OUT/$TAG.time.$N" || true
 ls -l --time-style=+%FT%T "$CK" | awk '/ckpt_/ {print "image", $5, $6, $7}'   # no owner column (user names)

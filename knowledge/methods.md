@@ -470,7 +470,12 @@ formats: `qslib/README.md`.
     every 5 s after setting 3600 (login-node test with `sleep`, 25 Nov), and `--status` keeps the old value. The
     interval is fixed at submission (the driver's `<interval_s>`).
   - Pool (`~/orcd/pool`, a separate 1 TB per-user quota) takes images and run directories that scratch cannot hold;
-    a run's `<outdir>` can be there.
+    a run's `<outdir>` can be there, or its `<tag>.ckpt` a symlink to a directory on pool (msolve's own paths, which
+    a restored image keeps, then stay valid).
+  - `CKPT_ONE=1` (driver mode, `swarm/M84/cluster/ckpt_one.sh`, 25 Nov) needs room for one image: the old one is
+    removed when a new write begins, so a kill during a write restarts the run from scratch. Tested on the login node
+    (800 MB process, images every 6 s: the old image went when each write began, the written image was never touched,
+    the last one restored and continued); not yet on a production run.
   - Before submitting a checkpointed run, add up the images of the running ones (`find ~/orcd/scratch -name
     '*.dmtcp*' -size +1G`) and twice the new one's expected size (about the run's memory peak); delete `<tag>.ckpt/`
     when a run ends (K82), including cancelled runs.
