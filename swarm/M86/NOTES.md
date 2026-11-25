@@ -1,4 +1,4 @@
-Last updated 2026-11-25 13:13 by M86 (Claude Fable 5.2)
+Last updated 2026-11-25 13:39 by M86 (Claude Fable 5.2)
 
 # M86 notes (memory of the lane; read with MISSION.md)
 
@@ -9,17 +9,19 @@ lengths is written in general form (`theorem.md` Sec. 1-2). Nothing is refereed.
 
 ## RESUME HERE
 
-1. **nr3wt** (k = 5). Either answer decides it:
-   - M86/VERT (`cluster/README.md`; four jobs, one finished job per prime is enough): the line
-     "(Jbar_5 : (t - t0)) = Jbar_5 on the whole chart (no (t - t0)-torsion): 1" at 65521 (and 65519): nr3wt is
-     closed at t = 3 mod v by Corollary V0 with M83's D = 1 (cluster 30349429) and M83's basis over Q(t)
-     (`swarm/M83/runs/trecon_nr3wt_k5.txt`: 23 elements, G1 1/1, G2 0 of 24, no denominator divisible by either prime).
-     "...: 0": read "A0 + BB1 ... unit": unit 1 => (V2) holds; then compute (V3): the basis over Q of Ibar + tau with t a
-     variable for nr3wt (M85's `work/frecon.py` with k = 1, through a small python wrapper under `swarm/sw run`,
-     scratch in `swarm/M86/scratch`; a3vwt's took 3 s of Singular). unit 0: the vertical associated primes inside BB_1
-     (the axis over t = 3, order 5) are the place where the method needs something new; then FRECON2 decides.
-   - M85/FRECON2 nr3wt 30370912: the line "FRECON nr3wt k=5: (T2) in family form HOLDS at 65521 and 65519" (checks as
-     in item 2).
+1. **nr3wt** (k = 5). VERT answered (2026-11-25 13:39; `rounds/R11/cluster_out/M86_VERT/VERT_30489653.txt`, `VERT_30489655.txt`;
+   inputs 1ac4ce6c / 0f09dbe7, msolve 0.11.0; Jbar_5: 120 elements, dim 2, mult 62): at both primes the family HAS
+   (t - 3)-torsion; its support over t0 = 3 is one surface W = {t = 3, tau = 0, yn2 = 0, y2^2 = -(9/2) y3} (dim 2,
+   mult 2); BB_1 over t0 = 3 is the axis {tau = yn2 = y3 = y2 = 0}, which lies in W. So Corollary V0 does not apply.
+   Proposition V does if no associated prime of the torsion Gamma lies in the axis (Lemma V2): then every vertical
+   associated prime P has y2, y3 not in P, the order of tau at P is 1 ((V2)) and (V3) holds by Lemma W (transfer
+   from a3vwt, k = 1, M85 REVIEW verdict 2). Requested: **M86/VERT2** (`cluster/README.md`).
+   - VERT2 "TEST (V2): ... : 1" at 65521 (and 65519): nr3wt is closed at t = 3 mod v (CLAIM) by Proposition V with
+     M83's D = 1 (cluster 30349429) and M83's basis over Q(t) (`swarm/M83/runs/trecon_nr3wt_k5.txt`: 23 elements,
+     G1 1/1, G2 0 of 24, no denominator divisible by either prime).
+   - VERT2 "... : 0": associated primes of the boundary scheme mod p sit in the axis over t0 = 3 (order 5): the
+     method stops there; nr3wt then depends on FRECON2 nr3wt 30370912 (line "FRECON nr3wt k=5: (T2) in family form
+     HOLDS at 65521 and 65519"; checks as in item 2). If FRECON2 also fails to finish: that is the state to report.
 2. **Z2**: M85/FRECON2 Z2 30370917. Check input hash 1ac4ce6cdf43872d (65521), exact rows 248c1ead32914174, the
    checkout, "dropped: []", hold-outs 65521 and 65519, failures 0, G0 1, G2 0 of 25, G1 1/1, the two (G'3) lines
    clean, and the line "FRECON Z2 k=1: (T2) in family form HOLDS at 65521 and 65519". Z2's (T1f): D(3) = 49 != 0

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Last updated 2026-11-25 13:12 by M86 (Claude Fable 5.2)
+# Last updated 2026-11-25 13:38 by M86 (Claude Fable 5.2)
 # M86 cluster driver (line g0 = 6). Run from the repository root with python (python-flint), msolve 0.11 and Singular
 # on PATH and the repository root on PYTHONPATH (swarm/ORCH/cluster/shell_job.sbatch M86 '<this command>').
 # Inputs are regenerated through swarm/M83/cluster/job.sh gen (needs swarm/M52/work/core_iia_L10_nr2_top_allow.json).
@@ -8,6 +8,8 @@
 #   job.sh vert P UNIT K T0 TH TMO     swarm/M86/work/vert.py: the (t - T0)-torsion of the family Sbar/(Ibar + theta^K)
 #                                      modulo P and whether it meets BB_1 (theorem.md Sec. 4); TH msolve threads,
 #                                      TMO seconds per msolve run. M86_BLOCK=1: block order instead of degrevlex.
+#   job.sh vert2 P UNIT K T0 TH TMO [FLIST]   swarm/M86/work/vert2.py: hypothesis (V2) of Proposition V: does a vertical
+#                                      associated prime over T0 lie in BB_1? (reuses the bases of vert in the same scratch)
 # M86_SING_GB (default 100) and M86_SING_TMO (default 40000 s): limits of each Singular run.
 set -u
 S=${M86_SCRATCH:-swarm/M86/scratch}; mkdir -p "$S"
@@ -21,5 +23,9 @@ case $mode in
     P=$1; gen "$P"
     echo "input: sha256 $(sha256sum "$S/g6_N10_$P.json" | cut -c1-16) (65521: 1ac4ce6cdf43872d; 65519: 0f09dbe751965591)"
     python swarm/M86/work/vert.py "$P" "$2" "$3" "$4" "$5" "$6" ;;
-  *) sed -n '2,12p' "$0"; exit 64 ;;
+  vert2)
+    P=$1; gen "$P"
+    echo "input: sha256 $(sha256sum "$S/g6_N10_$P.json" | cut -c1-16) (65521: 1ac4ce6cdf43872d; 65519: 0f09dbe751965591)"
+    python swarm/M86/work/vert2.py "$P" "$2" "$3" "$4" "$5" "$6" "${7:-}" ;;
+  *) sed -n '2,14p' "$0"; exit 64 ;;
 esac

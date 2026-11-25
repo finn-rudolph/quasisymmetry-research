@@ -1,4 +1,4 @@
-Last updated 2026-11-25 12:24 by M86 (Claude Fable 5.2)
+Last updated 2026-11-25 13:38 by M86 (Claude Fable 5.2)
 
 # M86: Lemma L (Lemma R with lengths) in general form, and the corner units at the class t = 3
 
@@ -342,6 +342,30 @@ then J_P = I_P = (I + theta)_P and M_P = S_P/(I + theta)_P, on which p is regula
 particular if (Jbar : pi0) = Jbar in Sbar, then (V1) alone gives (T2f) at q: the family form at the residue t0 follows
 from the basis over Q(t) and ONE ideal quotient modulo p.
 *Proof.* No associated prime of Sbar_q/Jbar_q contains pi0, so (V2) and (V3) are empty. ∎
+
+**Lemma V2 (how (V2) is tested for all points over t0 at once).** Let s := pi0, Sat := (Jbar : s^infinity) in Sbar
+and Gamma := Sat/Jbar, the s-power torsion of Sbar/Jbar. Then the associated primes of Sbar/Jbar that contain s are
+exactly the associated primes of Gamma. Let BB := ((Ibar + theta^2) : theta) (so theta lies in Ibar Sbar_P iff P does
+not contain BB: Lemma B of Sec. 3 with one boundary variable) and B0 := BB + (s). Then
+
+   (Jbar : B0) ∩ Sat = Jbar   <=>   no associated prime of Gamma contains B0   <=>   (V2) holds at every q over t0.
+
+*Proof.* A prime is associated to a submodule or to the quotient; Sbar/Sat has no s-torsion, so its associated
+primes do not contain s, and every associated prime of Gamma contains s (each element is killed by a power of s).
+((Jbar : B0) ∩ Sat)/Jbar = Hom(Sbar/B0, Gamma), which is non-zero iff some associated prime of Gamma contains B0
+(if P = Ann(x) contains B0 then x is killed by B0; conversely an associated prime of the non-zero submodule of
+elements killed by B0 contains B0). ∎
+
+**Lemma W ((V3) by transfer between wt-charts).** In the chart nr3wt (coordinates tau, y2, y3, ys, yn2) let P be a
+prime with p in P and y3 not in P. Then p is regular on S_P/(I + tau)_P if (T2f) holds for the unit a3vwt with k = 1
+at every prime above p (M85: Lemma G'' for a3vwt, `swarm/M85/REVIEW.md` verdict 2).
+*Proof.* Let S' := S(nr3wt)[1/y3][rho]/(rho^4 - y3), free of rank 4 over S(nr3wt)[1/y3]. The substitution
+tau_3 = tau/rho, y2' = y2/rho^2, ys' = ys/rho, yn2' = yn2/rho, yn3' = rho^-2 (the coordinates of a3vwt: a3v = tau_3^-4,
+nr3 = yn3' tau_3^-2) makes S' the double cover rho^2 = 1/yn3' of S(a3vwt)[1/yn3'], free of rank 2. Every monomial of
+the jet unknowns has the same image in both charts, so the rows in chart form differ by powers of the unit rho, and
+tau = rho tau_3: (I + tau) S' = (I_3 + tau_3) S'. p is regular on S(a3vwt)/(I_3 + tau_3) localised at any prime above
+p, hence on the free extension S'/(I_3 + tau_3) S' = (S(nr3wt)[1/y3]/(I + tau)) ⊗ S', hence on
+S(nr3wt)[1/y3]/(I + tau) localised at P (S' is faithfully flat over S(nr3wt)[1/y3]). ∎
 
 Remarks.
 1. *What the test is.* (Jbar : (t - t0)) = Jbar says that the family of boundary schemes modulo p is flat over the
