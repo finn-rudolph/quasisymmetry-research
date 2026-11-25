@@ -1,0 +1,31 @@
+cluster_out.py copy of job 30376056 (request M85/RADP), 11-25 11:32 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30376056|M85-RADP-rtP_65521|mit_preemptable|CANCELLED by <uid>|0:0|15:52:19|2-00:00:00|2026-11-24T19:38:16|2026-11-25T11:30:35|4|node4210|16|256G||~/orcd/scratch/orch/mhd_m85d|~/orcd/scratch/orch/mhd_m85d/../out/M85/RADP/rtP_65521.out
+30376056.batch|batch||CANCELLED|0:15|15:52:21||2026-11-24T19:38:16|2026-11-25T11:30:37||node4210|16||2837776K||
+30376056.extern|extern||COMPLETED|0:0|15:52:22||2026-11-24T19:38:16|2026-11-25T11:30:38||node4210|16||||
+
+== Slurm log rtP_65521.out (2842 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd_m85d/../out/M85/RADP/rtP_65521.out
+host node1451 job 30376056 restart 0 start 2026-11-24T16:04:26-05:00 checkout 8f9a3fb4: M85_SCRATCH=../out/M85/RADP/scr_rtP_65521 M85_SING_TMO=160000 M85_SING_KB=240000000 swarm/M85/cluster/job.sh rad 65521 rtP 16 80000 3,6,27/5,12345
+== M85 job.sh rad 65521 rtP 16 80000 3,6,27/5,12345; 2026-11-24 16:04; msolve ~
+input: sha256 1ac4ce6cdf43872d (65521: 1ac4ce6cdf43872d)
+p = 65521, line g6, chart rtP, theta = T*Z, k = 1, drl, variables Q,Up,Vp,Z,zg,T,t: 722 basis elements, 65.8 s, max rss 574024 kB; leading monomials sha256 ed61d45f139a5242
+[2026-11-24T16:11:57.934] error: *** JOB 30376056 ON node1451 CANCELLED AT 2026-11-24T16:11:57 DUE TO PREEMPTION ***
+host node1458 job 30376056 restart 1 start 2026-11-24T17:51:33-05:00 checkout 8f9a3fb4: M85_SCRATCH=../out/M85/RADP/scr_rtP_65521 M85_SING_TMO=160000 M85_SING_KB=240000000 swarm/M85/cluster/job.sh rad 65521 rtP 16 80000 3,6,27/5,12345
+== M85 job.sh rad 65521 rtP 16 80000 3,6,27/5,12345; 2026-11-24 17:51; msolve ~
+input: sha256 1ac4ce6cdf43872d (65521: 1ac4ce6cdf43872d)
+[2026-11-24T18:14:10.167] error: *** JOB 30376056 ON node1458 CANCELLED AT 2026-11-24T18:14:10 DUE TO PREEMPTION ***
+host node1448 job 30376056 restart 2 start 2026-11-24T18:28:15-05:00 checkout 8f9a3fb4: M85_SCRATCH=../out/M85/RADP/scr_rtP_65521 M85_SING_TMO=160000 M85_SING_KB=240000000 swarm/M85/cluster/job.sh rad 65521 rtP 16 80000 3,6,27/5,12345
+== M85 job.sh rad 65521 rtP 16 80000 3,6,27/5,12345; 2026-11-24 18:28; msolve ~
+input: sha256 1ac4ce6cdf43872d (65521: 1ac4ce6cdf43872d)
+[2026-11-24T18:39:11.295] error: *** JOB 30376056 ON node1448 CANCELLED AT 2026-11-24T18:39:11 DUE TO PREEMPTION ***
+host node4900 job 30376056 restart 3 start 2026-11-24T19:09:21-05:00 checkout 8f9a3fb4: M85_SCRATCH=../out/M85/RADP/scr_rtP_65521 M85_SING_TMO=160000 M85_SING_KB=240000000 swarm/M85/cluster/job.sh rad 65521 rtP 16 80000 3,6,27/5,12345
+== M85 job.sh rad 65521 rtP 16 80000 3,6,27/5,12345; 2026-11-24 19:09; msolve ~
+input: sha256 1ac4ce6cdf43872d (65521: 1ac4ce6cdf43872d)
+[2026-11-24T19:23:14.828] error: *** JOB 30376056 ON node4900 CANCELLED AT 2026-11-24T19:23:14 DUE TO PREEMPTION ***
+host node4210 job 30376056 restart 4 start 2026-11-24T19:38:18-05:00 checkout 8f9a3fb4: M85_SCRATCH=../out/M85/RADP/scr_rtP_65521 M85_SING_TMO=160000 M85_SING_KB=240000000 swarm/M85/cluster/job.sh rad 65521 rtP 16 80000 3,6,27/5,12345
+== M85 job.sh rad 65521 rtP 16 80000 3,6,27/5,12345; 2026-11-24 19:38; msolve ~
+input: sha256 1ac4ce6cdf43872d (65521: 1ac4ce6cdf43872d)
+[2026-11-25T11:30:35.438] error: *** JOB 30376056 ON node4210 CANCELLED AT 2026-11-25T11:30:35 DUE to SIGNAL Terminated ***
+

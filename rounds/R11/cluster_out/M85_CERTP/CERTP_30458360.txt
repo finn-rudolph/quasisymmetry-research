@@ -1,0 +1,14 @@
+cluster_out.py copy of job 30458360 (request M85/CERTP), 11-25 11:32 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30458360|M85-CERTP-utP_65519c|mit_preemptable|CANCELLED by <uid>|0:0|02:21:11|2-00:00:00|2026-11-25T09:09:24|2026-11-25T11:30:35|0|node4603|32|380G||~/orcd/scratch/orch/mhd_m85a|~/orcd/scratch/orch/mhd_m85a/../out/M85/CERTP/utP_65519c.out
+30458360.batch|batch||CANCELLED|0:15|02:21:14||2026-11-25T09:09:24|2026-11-25T11:30:38||node4603|32||101299488K||
+30458360.extern|extern||COMPLETED|0:0|02:21:15||2026-11-25T09:09:24|2026-11-25T11:30:39||node4603|32||||
+
+== Slurm log utP_65519c.out (488 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd_m85a/../out/M85/CERTP/utP_65519c.out
+host node4603 job 30458360 restart 0 start 2026-11-25T09:09:25-05:00 checkout 44f643de: M85_SCRATCH=../out/M85/CERTP/scr_utP_65519b swarm/M85/cluster/job.sh cert 65519 utP 1 32 160000 "T;U"
+== M85 job.sh cert 65519 utP 1 32 160000 T;U; 2026-11-25 09:09; msolve ~
+input: sha256 0f09dbe751965591 (65521: 1ac4ce6cdf43872d)
+[2026-11-25T11:30:35.438] error: *** JOB 30458360 ON node4603 CANCELLED AT 2026-11-25T11:30:35 DUE to SIGNAL Terminated ***
+

@@ -1,0 +1,14 @@
+cluster_out.py copy of job 30376063 (request M85/RADP), 11-25 11:32 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30376063|M85-RADP-vtP_65519|mit_preemptable|CANCELLED by <uid>|0:0|18:34:04|2-00:00:00|2026-11-24T16:56:31|2026-11-25T11:30:35|0|node4417|16|256G||~/orcd/scratch/orch/mhd_m85d|~/orcd/scratch/orch/mhd_m85d/../out/M85/RADP/vtP_65519.out
+30376063.batch|batch||CANCELLED|0:15|18:34:35||2026-11-24T16:56:31|2026-11-25T11:31:06||node4417|16||268021880K||
+30376063.extern|extern||COMPLETED|0:0|18:34:35||2026-11-24T16:56:31|2026-11-25T11:31:06||node4417|16||||
+
+== Slurm log vtP_65519.out (539 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd_m85d/../out/M85/RADP/vtP_65519.out
+host node4417 job 30376063 restart 0 start 2026-11-24T16:56:34-05:00 checkout 8f9a3fb4: M85_SCRATCH=../out/M85/RADP/scr_vtP_65519 M85_SING_TMO=160000 M85_SING_KB=240000000 swarm/M85/cluster/job.sh rad 65519 vtP 16 80000 3,6,27/5,12345
+== M85 job.sh rad 65519 vtP 16 80000 3,6,27/5,12345; 2026-11-24 16:56; msolve ~
+input: sha256 0f09dbe751965591 (65521: 1ac4ce6cdf43872d)
+[2026-11-25T11:30:35.437] error: *** JOB 30376063 ON node4417 CANCELLED AT 2026-11-25T11:30:35 DUE to SIGNAL Terminated ***
+

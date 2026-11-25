@@ -55,11 +55,10 @@ on QOSMaxMemoryPerUser; X41's six jobs cancelled on the user's go at 09:09, OUT 
 
 1. **M86** PAUSED (Fable; resume by SendMessage): item 3 open only at FRECON nr2wt 30367048, FRECON2 nr3wt 30370912,
    Z2 30370917 (read as `swarm/M86/NOTES.md` RESUME HERE says); cut, cvt closed at t = 3 by its Proposition K, so
-   CERTP and RADP are cross-checks only. **Asked the user** to cancel five of them (CERTP 65519 30416216, 30458360;
-   RADP 65519 30376063, 30376059; RADP rtP 30376056; 1528 GB): the classifier needs the user's explicit go. Keep CERTP
-   and RADP at 65521 (30458358/59, 30376050/53) as the check of Proposition K.
+   CERTP and RADP are cross-checks only: five cancelled on the user's go (11:2x; OUT rows 11:32); CERTP and RADP at
+   65521 (30458358/59, 30376050/53) keep running as the independent check of Proposition K.
 2. **M88** PAUSED (Opus): T1 W11H3 30468143/45, W11H3U 30468146 (PASSIVE); T2 ET0GEN 30476302/03, ET0P 30476305-08,
-   ET0L 30476309-14, ET0P2 30478080-82. Most wait on the per-user memory limit (4 TB, QOSMaxMemoryPerUser).
+   ET0L 30476309-14, ET0P2 30478080-82. Running since 11:3x: W11H3 x2, W11H3U, ET0GEN x2, ET0P2 2B; the rest wait (dependency or memory limit).
 3. **M92** DONE (no lane, the user): a real E_A jet in D_ell,0 certified (fact 5b284e96), E_A = E_T's trace on s = 0
    (K88); the first target stays needed at real points. Committed 1febe84.
 4. **M91** PAUSED (Opus): SUITE PASS on the workstation, spr (30468449) and znver4 (30468450); v3 30472968 on node2312

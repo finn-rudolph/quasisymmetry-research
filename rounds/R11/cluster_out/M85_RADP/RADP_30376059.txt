@@ -1,0 +1,15 @@
+cluster_out.py copy of job 30376059 (request M85/RADP), 11-25 11:32 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30376059|M85-RADP-utP_65519|mit_preemptable|CANCELLED by <uid>|0:0|19:18:23|2-00:00:00|2026-11-24T16:12:12|2026-11-25T11:30:35|0|node3502|16|256G||~/orcd/scratch/orch/mhd_m85d|~/orcd/scratch/orch/mhd_m85d/../out/M85/RADP/utP_65519.out
+30376059.batch|batch||CANCELLED|0:15|19:18:26||2026-11-24T16:12:12|2026-11-25T11:30:38||node3502|16||57595268K||
+30376059.extern|extern||COMPLETED|0:0|19:18:27||2026-11-24T16:12:12|2026-11-25T11:30:39||node3502|16||||
+
+== Slurm log utP_65519.out (715 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd_m85d/../out/M85/RADP/utP_65519.out
+host node3502 job 30376059 restart 0 start 2026-11-24T16:12:14-05:00 checkout 8f9a3fb4: M85_SCRATCH=../out/M85/RADP/scr_utP_65519 M85_SING_TMO=160000 M85_SING_KB=240000000 swarm/M85/cluster/job.sh rad 65519 utP 16 80000 3,6,27/5,12345
+== M85 job.sh rad 65519 utP 16 80000 3,6,27/5,12345; 2026-11-24 16:12; msolve ~
+input: sha256 0f09dbe751965591 (65521: 1ac4ce6cdf43872d)
+p = 65519, line g6, chart utP, theta = T*U, k = 1, drl, variables Q,V,R,U,zg,T,t: 862 basis elements, 4347.8 s, max rss 57353664 kB; leading monomials sha256 8a8306b710a74174
+[2026-11-25T11:30:35.439] error: *** JOB 30376059 ON node3502 CANCELLED AT 2026-11-25T11:30:35 DUE to SIGNAL Terminated ***
+
