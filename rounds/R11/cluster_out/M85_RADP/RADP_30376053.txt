@@ -1,0 +1,34 @@
+cluster_out.py copy of job 30376053 (request M85/RADP), 11-25 11:39 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30376053|M85-RADP-vtP_65521|mit_preemptable|OUT_OF_MEMORY|0:125|12:17:57|2-00:00:00|2026-11-24T23:20:43|2026-11-25T11:38:40|3|node3102|16|256G||~/orcd/scratch/orch/mhd_m85d|~/orcd/scratch/orch/mhd_m85d/../out/M85/RADP/vtP_65521.out
+30376053.batch|batch||OUT_OF_MEMORY|0:125|12:17:57||2026-11-24T23:20:43|2026-11-25T11:38:40||node3102|16||268436400K||
+30376053.extern|extern||COMPLETED|0:0|12:17:57||2026-11-24T23:20:43|2026-11-25T11:38:40||node3102|16||||
+
+== Slurm log vtP_65521.out (2794 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd_m85d/../out/M85/RADP/vtP_65521.out
+host node1453 job 30376053 restart 0 start 2026-11-24T16:02:25-05:00 checkout 8f9a3fb4: M85_SCRATCH=../out/M85/RADP/scr_vtP_65521 M85_SING_TMO=160000 M85_SING_KB=240000000 swarm/M85/cluster/job.sh rad 65521 vtP 16 80000 3,6,27/5,12345
+== M85 job.sh rad 65521 vtP 16 80000 3,6,27/5,12345; 2026-11-24 16:02; msolve ~
+input: sha256 1ac4ce6cdf43872d (65521: 1ac4ce6cdf43872d)
+[2026-11-24T18:14:29.989] error: *** JOB 30376053 ON node1453 CANCELLED AT 2026-11-24T18:14:29 DUE TO PREEMPTION ***
+host node1455 job 30376053 restart 1 start 2026-11-24T18:28:15-05:00 checkout 8f9a3fb4: M85_SCRATCH=../out/M85/RADP/scr_vtP_65521 M85_SING_TMO=160000 M85_SING_KB=240000000 swarm/M85/cluster/job.sh rad 65521 vtP 16 80000 3,6,27/5,12345
+== M85 job.sh rad 65521 vtP 16 80000 3,6,27/5,12345; 2026-11-24 18:28; msolve ~
+input: sha256 1ac4ce6cdf43872d (65521: 1ac4ce6cdf43872d)
+[2026-11-24T18:38:10.974] error: *** JOB 30376053 ON node1455 CANCELLED AT 2026-11-24T18:38:10 DUE TO PREEMPTION ***
+host node3902 job 30376053 restart 2 start 2026-11-24T19:01:12-05:00 checkout 8f9a3fb4: M85_SCRATCH=../out/M85/RADP/scr_vtP_65521 M85_SING_TMO=160000 M85_SING_KB=240000000 swarm/M85/cluster/job.sh rad 65521 vtP 16 80000 3,6,27/5,12345
+== M85 job.sh rad 65521 vtP 16 80000 3,6,27/5,12345; 2026-11-24 19:01; msolve ~
+input: sha256 1ac4ce6cdf43872d (65521: 1ac4ce6cdf43872d)
+[2026-11-24T23:11:00.071] error: *** JOB 30376053 ON node3902 CANCELLED AT 2026-11-24T23:11:00 DUE TO PREEMPTION ***
+host node3102 job 30376053 restart 3 start 2026-11-24T23:20:44-05:00 checkout 8f9a3fb4: M85_SCRATCH=../out/M85/RADP/scr_vtP_65521 M85_SING_TMO=160000 M85_SING_KB=240000000 swarm/M85/cluster/job.sh rad 65521 vtP 16 80000 3,6,27/5,12345
+== M85 job.sh rad 65521 vtP 16 80000 3,6,27/5,12345; 2026-11-24 23:20; msolve ~
+input: sha256 1ac4ce6cdf43872d (65521: 1ac4ce6cdf43872d)
+p = 65521, line g6, chart vtP, theta = T*W, k = 1, drl, variables Q,Up,R,W,zg,T,t: msolve NO ANSWER (killed by signal 9 (SIGKILL)) after 44275 s: unfinished
+Traceback (most recent call last):
+  File "~/orcd/scratch/orch/mhd_m85d/swarm/M85/work/radp.py", line 11, in <module>
+    d = pickle.load(open(pk, 'rb')); order = d['order']; spec = dict(item.split('=', 1) for item in d['spec'].split(';')); bd = spec['bd'].split(',')
+                    ^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '../out/M85/RADP/scr_vtP_65521/ffam_g6_65521_vtP_k1.pkl'
+== end rc=1 2026-11-25 11:38
+rc=1 end 2026-11-25T11:38:40-05:00
+[2026-11-25T11:38:40.725] error: Detected 1 oom_kill event in StepId=30376053.batch. Some of the step tasks have been OOM Killed.
+
