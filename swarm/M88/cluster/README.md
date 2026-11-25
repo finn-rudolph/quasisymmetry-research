@@ -1,4 +1,4 @@
-Last updated 2026-11-25 11:10 by M88 (Claude Opus 5.5)
+Last updated 2026-11-25 11:51 by M88 (Claude Opus 5.5)
 
 # M88 cluster requests
 
@@ -266,3 +266,91 @@ hence the cluster. An alternative to ET0P's main chart, run in parallel; whichev
 a function of (g, s) there, as in e24 / e32; 380 GB is generous for it, 128 GB would do). Answers as in ET0P: both
 `[1]` (with e24, e32) = ET0 `[1]` at 65521; then the same at 65519. **Priority.** Medium-high: after ET0P's four
 jobs if the memory quota binds.
+
+## T3 (scope added 25 Nov): W11GEN3, W11S2, W11ALL (submit together; step 1 prices, it does not gate)
+
+**What.** (AX)(i) at nominal stage 11 on all (h0, g0, s0) with h0 g0 s0 != 0, mod p (Route D at stage 11), beside a
+second plane in another direction. T1 closed the plane h0 = 3 in 3-6 min under 5 GB (line-to-plane factor ~90 in
+time, ~20 in memory). `swarm/M88/cluster/gen3.sh P OUT` exports the stage-11 conditions with h0, g0, s0 all
+symbolic (qexp via exp60.py, 72 s locally), builds:
+- M60's three-parameter core mod P (core60.py --order lin, (h0, g0, s0) = (t, u, v); all 22 pivots are monomials in
+  h0, g0, s0, so the guards are h0 g0 s0; 52 polys, max degree 34) and from it, by substitution (spec60.py), the
+  calibration plane (3, a, b) and line (3, 2a - 7, 2 + 11a) of the same formulation; inputs in the weights
+  (s1v, nr2, nr3, ni2, ni3) = (3, 2, 4, 3, 5) (M60's covering vector of this core; on the calibration line it beats
+  x2 (6,4,8,6,10) and the plane vector (2,1,3,2,5): 1.8 s against 3.6 s and 2.2 s, master, 4 threads, 65521):
+  `w11all_P.ms` (1.23 M terms, 36.8 MB), `w11allp_P.ms` (472 k terms), `w11alll_P.ms` (122 k terms);
+- step 1 as T1 (core60 directly on the plane from the same export): the plane (t, u, 2) and its in-plane line
+  (3 + 5t, 2t - 7, 2), weights (2,1,3,2,4) (M60's vector for s0 = 2): `w11s2_P.ms`, `w11s2l_P.ms`.
+It lints the five inputs and checks their sha256 against the workstation's (table; exit 1 on a difference). The
+raw export hashes to 5ea8f2d269ec9035...; lint warns on one exact duplicate row per input (harmless).
+
+| P | w11all | w11allp | w11alll | w11s2 | w11s2l |
+|---|---|---|---|---|---|
+| 65521 | 2e0d72b8faac39f0... | 842fc11e60b1b2e3... | 0897fd379453df31... | aa262267b16aac1b... | 43b9711c7266d4e3... |
+| 65519 | 99d7d4b05a89baf7... | 17352d7766476bda... | e95d82b627efd366... | 83ffb0cd97e8f94c... | 48fd88d4bf94280d... |
+
+### W11GEN3 (first, per prime): generator and the two calibration lines
+
+    for P in 65521 65519; do
+      OUT=../out/M88/T3_$P; mkdir -p $OUT
+      OMP_WAIT_POLICY=PASSIVE sbatch -p mit_preemptable -c 16 --mem=32G -t 01:00:00 -J M88-gen3-$P -o $OUT/gen.slurm.out \
+        swarm/ORCH/cluster/shell_job.sbatch M88 "bash swarm/M84/cluster/with_master.sh qslib/cluster/gen_solve.sh \
+          -g 'bash swarm/M88/cluster/gen3.sh $P $OUT' -G g2 -l 44 -m 300 -t 1200 -j 16 -o $OUT/lines -- \
+          $OUT/w11alll_$P.ms $OUT/w11s2l_$P.ms"
+    done
+
+Expected: generator about 5 min (export, the 3-parameter core about 2 min, under 3 GB); both lines `[1]` in seconds
+(locally, master, 4 threads: w11alll 1.8 s / 0.09 GB at both primes; w11s2l 4.4 s / 0.27 GB at 65521).
+
+### W11S2 (step 1, per prime, afterok W11GEN3 of P): the plane s0 = 2, as T1
+
+    for P in 65521 65519; do
+      OUT=../out/M88/T3_$P
+      OMP_WAIT_POLICY=PASSIVE MSOLVE_VER=master sbatch -p mit_preemptable -c 16 --mem=128G -t 2-00:00:00 \
+        -J M88-w11s2-$P --dependency=afterok:<W11GEN3 job of P> -o $OUT/w11s2.slurm.out \
+        swarm/M84/cluster/msolve_ckpt.sbatch $OUT/w11s2_$P.ms $OUT w11s2 3600 -g 2 -l 44 -m 300
+    done
+
+Expected (heuristic): like T1's plane (minutes, about 5 GB); 128 GB is generous. Answer `[1]` at P: no invariant
+stage-11 jet over s0 = 2 and any (h0, g0) with h0 g0 != 0, mod P (CLAIM). Its time against T1's says whether the
+plane cost holds away from h0 = 3.
+
+### W11ALL (step 2, both primes at once, afterok W11GEN3 of P): the three-parameter run and its calibration plane
+
+    for P in 65521 65519; do
+      OUT=../out/M88/T3_$P
+      OMP_WAIT_POLICY=PASSIVE MSOLVE_VER=master sbatch -p mit_preemptable -c 32 --mem=380G -t 2-00:00:00 \
+        -J M88-w11all-$P --dependency=afterok:<W11GEN3 job of P> -o $OUT/w11all.slurm.out \
+        swarm/M84/cluster/msolve_ckpt.sbatch $OUT/w11all_$P.ms $OUT w11all 3600 -g 2 -l 44 -m 300
+      OMP_WAIT_POLICY=PASSIVE MSOLVE_VER=master sbatch -p mit_preemptable -c 16 --mem=128G -t 2-00:00:00 \
+        -J M88-w11allp-$P --dependency=afterok:<W11GEN3 job of P> -o $OUT/w11allp.slurm.out \
+        swarm/M84/cluster/msolve_ckpt.sbatch $OUT/w11allp_$P.ms $OUT w11allp 3600 -g 2 -l 44 -m 300
+    done
+
+- Up to three 48 h segments per prime for `w11all` (resubmit the same command with afternotok; restores need the
+  same CPU type: pin the nodes of the first segment's type). Images every hour, as large as msolve's memory.
+- **Size.** Heuristic: the third parameter costing like the second (x90 time, x20 memory) gives about 8 h and 100 GB
+  at -m 300; costing like (ii-a)'s second (x600-700, x70) gives 55-65 h and about 340 GB. So 380 GB may be tight: if
+  a segment is OOM-killed (or its peak passes about 300 GB), restart it from scratch on a 1-1.5 TB node with
+  `--mem` near the node's size (an image restore is fine on the same CPU type). 32 cores: the linear algebra
+  dominated T1's plane-size runs; PASSIVE keeps the update step cheap at high thread counts (W11H3T).
+- `w11allp` (the plane h0 = 3 cut out of the three-parameter core, same weights): the calibration of this
+  formulation against T1's plane (334 s, 4.8 GB); expected minutes and under 20 GB.
+
+**Answers and meaning.**
+- `w11all` `[1]` at P: no invariant stage-11 jet (qexp's L = 11 conditions, M60's core) over any (h0, g0, s0) with
+  h0 g0 s0 != 0, over the closure of F_P (CLAIM; -l 44 at a prime in (2^15, 2^16): a unit is sound; the Kummer
+  substitution keeps a `[1]`, 7ec0b7a5). At both primes: (AX)(i) at stage 11 mod p off h0 g0 s0 = 0. With T2 (ET0,
+  h0 = 0 at stage 10) all of (i) mod p except g0 = 0 (and s0 = 0, outside (i)). The guard loci are separate
+  statements. Not exact (Route D has no route to Q).
+- A non-unit basis: not sound under -l 44; rerun with -l 2. A true non-unit = exceptional parameters mod P: eliminate
+  to (h0, g0, s0) (-e 6, `--elim-drl` set explicitly) and test the exceptional set one stage higher (COMMON.md).
+- No answer after three segments: the profile (f4prof.py) is the price; then what a fourth direction or stage 12
+  would cost (brief).
+- The calibration plane and W11S2: `[1]` expected; their times calibrate the formulation and the direction.
+
+**Please return** per job: the driver's segment lines (host, CPU, binary sha256, Elapsed, Maximum resident, images),
+the answer head, the last 100 lines of `<tag>.log`, and `python3 swarm/M88/cluster/f4prof.py <tag>.log` (small);
+for W11GEN3 the gen_solve log (raw sha256, input hashes "OK", the two lines' answers and times).
+
+**Priority.** High (the user's go, 25 Nov): W11GEN3, then W11S2, W11ALL (both primes) and w11allp at once.

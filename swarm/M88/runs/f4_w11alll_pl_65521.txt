@@ -1,0 +1,41 @@
+UNIT (g2, 1 elements); input sha256 0450c1647d6c2fe0; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 2.2 s; peak 0.17 GB
+F4 profile of w11alll_pl_65521.log (bins of 60 s of F4 real time; a new bin at each new maximal degree)
+   t_real  rounds  deg           sel     pairs  pairs_mx      largest matrix      new     zero
+        0       5    9-11          8        53        55      168 x 827             4        4
+        0       1   12-12          3        54        54      328 x 1111            0        3
+        0       6   11-13         36        61        61      685 x 2235           17       19
+        0       7   12-14         43        94        95      895 x 3232           26       17
+        0      13   11-15        322       407       407     2352 x 5678          150      172
+        0       4   16-16        236       664       664     3900 x 8656          112      124
+        2      70    8-17       6613      3449      5166     6707 x 12639        4978     1646
+totals: 106 rounds, 7261 pairs selected, 5287 new, 1985 zero reductions, F4 real 2 s, cpu 6 s, max degree 17
+largest matrix: 6707 x 12639 at degree 17, F4 real time 0 s
+reduce final basis        1 x 1         100.00%        1 new       0 zero         0.00 | 0.00
+---------------- TIMINGS ----------------
+overall(elapsed)        2.11 sec
+overall(cpu)            6.11 sec
+select                  0.15 sec   7.3%
+symbolic prep.          0.34 sec  16.1%
+update                  0.26 sec  12.1%
+convert                 0.08 sec   3.9%
+linear algebra          1.27 sec  59.9%
+reduce gb               0.00 sec   0.0%
+-----------------------------------------
+---------- COMPUTATIONAL DATA -----------
+size of basis                     1
+#terms in basis                   1
+#pairs reduced                 7261
+#GM criterion              14244670
+#redundant elements            5339
+#rows reduced                 14545
+#zero reductions               1985
+max. matrix data               6707 x 12639 (4.517%)
+max. symbolic hash table size  2^16
+max. basis hash table size     2^16
+-----------------------------------------
+Grobner basis has a single element
+No solution
+------------------------------------------------------------------------------------
+msolve computation time       2.16 sec (elapsed) /  6.16 sec (cpu)
+msolve output time            0.00 sec (elapsed) /  0.00 sec (cpu)
+msolve overall time           2.16 sec (elapsed) /  6.16 sec (cpu)

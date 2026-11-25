@@ -1,0 +1,31 @@
+EXPORTED L=11 (sym,sym,sym): 87 conditions, 31 variables, 72.2s -> raw_L11_sss.json.tmp
+raw sha256 5ea8f2d269ec90353d9b3726877c761a57c23e9af439735e82b4bd7e69771f31
+core: 52 polys in ['s1v', 'nr2', 'nr3', 'ni2', 'ni3'] + ['t', 'u', 'v']; tdeg [15, 15, 15, 20, 16, 12, 17, 16, 22, 20, 16, 21, 25, 22, 16, 18, 23, 22, 21, 16, 13, 28, 25, 22, 28, 21, 31, 28, 26, 23, 18, 31, 28, 26, 23, 25, 24, 23, 22, 21, 16, 13, 31, 26, 23, 19, 34, 31, 28, 26, 34, 28]; terms [1830, 1830, 1830, 8020, 3305, 782, 3093, 2399, 14012, 8020, 3305, 8344, 25216, 14197, 3305, 4284, 17864, 
+specialised: 52 polys in ['s1v', 'nr2', 'nr3', 'ni2', 'ni3', 't', 'u']; tdeg [10, 11, 12, 13, 14, 15, 17, 19, 20, 21, 23, 25, 28]
+specialised: 52 polys in ['s1v', 'nr2', 'nr3', 'ni2', 'ni3', 't']; tdeg [10, 11, 12, 13, 14, 15, 17, 19, 20, 21, 23, 25, 28]
+input w11all_65521.ms: 52 polys, tdeg max 34, 1229379 terms, 36.8 MB (12.1s)
+input w11allp_65521.ms: 52 polys, tdeg max 34, 471585 terms, 12.7 MB (4.0s)
+input w11alll_65521.ms: 52 polys, tdeg max 34, 121553 terms, 2.9 MB (1.1s)
+core: 51 polys in ['s1v', 'nr2', 'nr3', 'ni2', 'ni3'] + ['t', 'u']; tdeg [12, 11, 14, 12, 9, 17, 11, 14, 15, 12, 17, 16, 19, 17, 13, 14, 15, 16, 11, 10, 21, 19, 17, 22, 20, 16, 24, 21, 20, 18, 14, 24, 21, 20, 18, 19, 18, 16, 16, 12, 10, 27, 24, 20, 18, 15, 24, 22, 20, 27, 22]; terms [1932, 1166, 371
+core: 50 polys in ['s1v', 'nr2', 'nr3', 'ni2', 'ni3'] + ['t']; tdeg [16, 11, 16, 9, 12, 16, 11, 17, 16, 12, 20, 13, 14, 17, 19, 18, 17, 16, 11, 10, 20, 16, 22, 25, 16, 25, 21, 18, 14, 22, 22, 21, 18, 22, 25, 18, 17, 16, 12, 10, 25, 21, 21, 18, 15, 27, 22, 21, 27, 22]; terms [1289, 405, 1289, 214, 58
+input w11s2_65521.ms: 51 polys, tdeg max 27, 566259 terms, 14.8 MB (4.8s)
+input w11s2l_65521.ms: 50 polys, tdeg max 27, 131094 terms, 3.1 MB (1.0s)
+w11all_65521.ms: WARN: duplicate-polynomial x1
+    warning duplicate-polynomial (polynomial 2): polynomial 2 repeats an earlier one
+w11allp_65521.ms: WARN: duplicate-polynomial x1
+    warning duplicate-polynomial (polynomial 2): polynomial 2 repeats an earlier one
+w11alll_65521.ms: WARN: duplicate-polynomial x1
+    warning duplicate-polynomial (polynomial 2): polynomial 2 repeats an earlier one
+w11s2_65521.ms: WARN: duplicate-polynomial x1
+    warning duplicate-polynomial (polynomial 7): polynomial 7 repeats an earlier one
+w11s2l_65521.ms: WARN: duplicate-polynomial x1
+    warning duplicate-polynomial (polynomial 7): polynomial 7 repeats an earlier one
+5 files: 0 with errors, 5 with warnings only, 0 clean
+    warning  duplicate-polynomial     5 files
+2e0d72b8faac39f0ce8ccdd61994ef8e05cce13733116130e06aab567b9a9717  w11all_65521.ms
+842fc11e60b1b2e35b12b4fe71f47fb062f7e8093f21510afb730fb9fc7a73a8  w11allp_65521.ms
+0897fd379453df314057716cde6cba16f90cd50635d4c51db9da4392aa52cb68  w11alll_65521.ms
+aa262267b16aac1be68e8b4810f9b45ffeb67f8db6896dda76fd6d3429f598e2  w11s2_65521.ms
+43b9711c7266d4e3517a1e90f990f5b8a7911129c05211ff10c0375d23809697  w11s2l_65521.ms
+input hashes as tested on the workstation (all, allp, alll, s2, s2l): OK
+rc=0
