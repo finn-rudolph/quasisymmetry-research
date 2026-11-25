@@ -66,11 +66,10 @@ on QOSMaxMemoryPerUser; X41's six jobs cancelled on the user's go at 09:09, OUT 
 5. Policies of 25 Nov: master trusted (CLUSTER.md); cancel/requeue/nice for a good reason without asking
    (`swarm/ORCH/cancel.sh`); every computation through `swarm/sw run` (COMMON.md; 9 GB shared cap).
 6. **Scratch quota full 25 Nov 15:30** (1 TB per user, K90): Q2PLANE 65519 (30458361, master) died at its first
-   checkpoint write (it had reached the degree-9 round in 40 min); I cancelled Q2PLANE 65521 (30273740, 0.11.0, 41.6 h,
+   checkpoint write (it had reached the degree-9 round in under 44 min; 0.11.0: 3 h 39); I cancelled Q2PLANE 65521 (30273740, 0.11.0, 41.6 h,
    in the degree-9 round since 11-24 01:41) and its continuation 30494145 before their 366 GB checkpoint write.
    Its 13:57 image is kept; copy job 30507035 copies the directory to pool (`~/orcd/pool/orch/out/M77/`). WAITING
-   on the user: delete the scratch original after the copy (366 GB) and the cancelled et0m images (54 GB; the
-   classifier refused the delete). Q2PLANE plan to decide: continue 65521 from the image on pool (0.11.0, node5500-c1
+   on the user: delete the scratch original after the copy (366 GB). The et0m images are deleted (user's go). Q2PLANE plan to decide: continue 65521 from the image on pool (0.11.0, node5500-c1
    CPU type, images every 2 h need 2 x 366 GB = most of pool), and/or fresh master runs; only one Q2-size
    checkpointed run fits per 1 TB quota.
 
