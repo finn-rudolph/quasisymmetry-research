@@ -1,0 +1,16 @@
+cluster_out.py copy of job 30507035 (request ORCH/STORAGE), 11-25 16:19 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30507035|ORCH-q2copy|mit_preemptable|COMPLETED|0:0|00:29:09|06:00:00|2026-11-25T15:44:15|2026-11-25T16:13:24|0|node1376|2|8G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/M77/q2copy_%j.out
+30507035.batch|batch||COMPLETED|0:0|00:29:09||2026-11-25T15:44:15|2026-11-25T16:13:24||node1376|2||8388312K||
+30507035.extern|extern||COMPLETED|0:0|00:29:09||2026-11-25T15:44:15|2026-11-25T16:13:24||node1376|2||||
+
+== Slurm log q2copy_30507035.out (686 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/M77/q2copy_30507035.out
+host node1376 job 30507035 restart 0 start 2026-11-25T15:44:21-05:00 checkout fdfca11e+dirty: mkdir -p ~/orcd/pool/orch/out/M77 && rsync -a --partial ../out/M77/Q2PLANE_65521_r4 ~/orcd/pool/orch/out/M77/ && echo RSYNC OK && cd ../out/M77/Q2PLANE_65521_r4/q2.ckpt && ls -lgG --time-style=+%FT%T . ~/orcd/pool/orch/out/M77/Q2PLANE_65521_r4/q2.ckpt | grep ckpt_msolve
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+RSYNC OK
+-rw------- 1 365790738608 2026-11-25T13:57:55 ckpt_msolve_4018a1db883142c1-40000-5d7a9405f30.dmtcp
+-rw------- 1 365790738608 2026-11-25T13:57:55 ckpt_msolve_4018a1db883142c1-40000-5d7a9405f30.dmtcp
+rc=0 end 2026-11-25T16:13:24-05:00
+
