@@ -1,0 +1,15 @@
+cluster_out.py copy of job 30508811 (request ORCH/STORAGE), 11-25 16:47 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30508811|M77-q2plane-65521-s2|mit_preemptable|CANCELLED|0:0|00:00:00|2-00:00:00|None|2026-11-25T16:42:00|0|None assigned|0|380G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/M77/Q2PLANE_65521_r4/q2.slurm.out
+
+== Slurm log q2.slurm.out (948 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/M77/Q2PLANE_65521_r4/q2.slurm.out
+host node5500-c1 job 30273740 segment 0 start 2026-11-23T22:02:22-05:00 cpus 32 build 0.11.0-spr
+cpu: INTEL(R) XEON(R) PLATINUM 8570 | flags 2a7457f0efcb
+591c2339b6f77ba2d079290686057ceffd23cddc141d0995b30859bf8ba35aa2  ~
+a2v,a3v,a4v,a5v,a6v,v_s1v,v_s2v,v_s3v,v_s4v,v_s5v,v_s6v,v_nr2,v_nr3,v_nr4,v_nr5,v_nr6,v_nr7,v_ni2,v_ni3,v_ni4,v_ni5,v_ni6,v_ni7,w_s1v,w_s2v,w_s3v,w_s4v,w_s5v,w_s6v,w_nr2,w_nr3,w_nr4,w_nr5,w_nr6,w_nr7,w_ni2,w_ni3,w_ni4,w_ni5,w_ni6,w_ni7,b_h0,b_g0,b_a2v,b_a3v,b_a4v,b_a5v,b_a6v,h0,g0,tg
+65521
+cmd: ~ -f ~ -o ~ -t 32 -v 2 -g 1 (checkpoint every 7200s)
+[2026-11-25T15:39:43.016] error: *** JOB 30273740 ON node5500-c1 CANCELLED AT 2026-11-25T15:39:43 DUE to SIGNAL Terminated ***
+

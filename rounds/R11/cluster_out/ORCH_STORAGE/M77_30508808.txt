@@ -1,0 +1,13 @@
+cluster_out.py copy of job 30508808 (request ORCH/STORAGE), 11-25 16:47 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30508808|ORCH-q2swap|mit_preemptable|TIMEOUT|0:0|00:20:05|00:20:00|2026-11-25T16:21:35|2026-11-25T16:41:40|1|node1291|1|2G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/M77/q2swap_%j.out
+30508808.batch|batch||CANCELLED|0:15|00:20:06||2026-11-25T16:21:35|2026-11-25T16:41:41||node1291|1||120M||
+30508808.extern|extern||COMPLETED|0:0|00:20:07||2026-11-25T16:21:35|2026-11-25T16:41:42||node1291|1||||
+
+== Slurm log q2swap_30508808.out (647 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/M77/q2swap_30508808.out
+host node1291 job 30508808 restart 1 start 2026-11-25T16:21:38-05:00 checkout 3ec63835+dirty: set -e; cd ../out/M77/Q2PLANE_65521_r4; P=$HOME/orcd/pool/orch/out/M77/Q2PLANE_65521_r4/q2.ckpt; a=$(stat -c %s q2.ckpt/ckpt_msolve_*.dmtcp); b=$(stat -c %s $P/ckpt_msolve_*.dmtcp); echo sizes $a $b; [ "$a" = "$b" ]; [ ! -L q2.ckpt ]; mv q2.ckpt q2.ckpt.scratch; ln -s $P q2.ckpt; ls -lgG --time-style=+%FT%T q2.ckpt/ | grep -v restart_script; echo SWAP OK
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+[2026-11-25T16:41:40.421] error: *** JOB 30508808 ON node1291 CANCELLED AT 2026-11-25T16:41:40 DUE TO TIME LIMIT ***
+
