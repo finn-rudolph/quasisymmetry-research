@@ -1,0 +1,12 @@
+cluster_out.py copy of job 30397122 (request X41/sigma11_guard_lines_q), 11-25 09:09 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30397122|X41-guard-g_8-64|mit_preemptable|CANCELLED by <uid>|0:0|14:32:34|2-00:00:00|2026-11-24T18:35:58|2026-11-25T09:08:32|0|node1302|1|64G||~/orcd/scratch/orch/mhd|~
+30397122.batch|batch||CANCELLED|0:15|14:32:35||2026-11-24T18:35:58|2026-11-25T09:08:33||node1302|1||11216660K||
+30397122.extern|extern||COMPLETED|0:0|14:32:36||2026-11-24T18:35:58|2026-11-25T09:08:34||node1302|1||||
+
+== Slurm log X41-guard-g_8-64.txt (429 bytes, found via sacct StdOut); path ~
+host node1302 job 30397122 restart 0 start 2026-11-24T18:36:00-05:00 checkout d0df1220+dirty: MALLOC_ARENA_MAX=2 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -B swarm/X41/guard_affine_gb.py --line g_8 --order dp --seconds 172000 --tag sigma11_g_8_Q64 --replay > swarm/X41/runs/sigma11_g_8_Q64.txt 2>&1
+[2026-11-25T09:08:32.605] error: *** JOB 30397122 ON node1302 CANCELLED AT 2026-11-25T09:08:32 DUE to SIGNAL Terminated ***
+

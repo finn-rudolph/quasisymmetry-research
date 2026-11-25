@@ -51,7 +51,7 @@ two primes (checked 25 Nov), missing only over Q. New fact 4fdfb117 (M89): Theor
 **Running (25 Nov):** (at 08:55 a global OOM on the workstation, 15 GB, stopped the session and all agents; all
 five resumed by SendMessage at 09:10; fix d38977e: sw runs share swarm.slice, 9 GB in total; COMMON.md: every
 computation through `swarm/sw run`. The cluster is at its per-user memory limit (about 4 TB running): 380G jobs wait
-on QOSMaxMemoryPerUser; X41's six jobs hold 288 GB and nothing waits on them: cancelling needs the user's go.)
+on QOSMaxMemoryPerUser; X41's six jobs cancelled on the user's go at 09:09, OUT rows written.)
 
 1. **M86** (Fable xhigh, cores 0-3; `swarm/M86/MISSION.md`): the class t = 3 on g0 = 6 at 65521 from M85's nine
    cluster answers (2 of 9 in: FRECON3 utT, FRECON2 a2vwt HOLD), meanwhile Lemma R with lengths (I66) in general form.
@@ -81,9 +81,7 @@ on QOSMaxMemoryPerUser; X41's six jobs hold 288 GB and nothing waits on them: ca
 - **M85's jobs for M86**: above. Resubmission recipe: `rounds/R11/JOBS.md` SUB row 11-25 (shell_job.sbatch from
   worktree mhd_m85a, `M85_SCRATCH=../out/M85/CERTP/<scr> swarm/M85/cluster/job.sh cert <p> <unit> 1 32 160000
   "<theta>"`, 380G, --requeue, --exclude with node5800-c1).
-- **X41** (closed lane; nothing in round 11 waits on them): aff10Q 30118763, guard lines 30118772, 30262799,
-  30266837, 30397122, Qc-RS64 30192149. OUT rows as they end; no resubmissions (the user: stage-11 work only if
-  taken up again). Both s11plane runs ended unfinished (timeout at F4 degree 12).
+- **X41**: no jobs left (the last six cancelled on the user's go, 25 Nov 09:09).
 - Cluster clean-up: mhd_m85a-d when their jobs are done. out/M83 (7.4 GB) and out/M85 (2.3 GB) kept until M86 says
   whether it reuses the families and bases there. Locally: `swarm/M90/scratch/` (git-ignored) can go.
 

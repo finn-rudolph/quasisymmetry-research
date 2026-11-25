@@ -1,0 +1,12 @@
+cluster_out.py copy of job 30118763 (request X41/sigma10_affine_Q), 11-25 09:09 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30118763|X41-aff10Q|mit_preemptable|CANCELLED by <uid>|0:0|1-01:46:08|2-00:00:00|2026-11-24T07:22:24|2026-11-25T09:08:32|1|node1291|1|16G||~/orcd/scratch/orch/mhd|~
+30118763.batch|batch||CANCELLED|0:15|1-01:46:09||2026-11-24T07:22:24|2026-11-25T09:08:33||node1291|1||10554036K||
+30118763.extern|extern||COMPLETED|0:0|1-01:46:10||2026-11-24T07:22:24|2026-11-25T09:08:34||node1291|1||||
+
+== Slurm log X41-aff10Q.txt (427 bytes, found via sacct StdOut); path ~
+host node1291 job 30118763 start 2026-11-24T07:22:26-05:00: MALLOC_ARENA_MAX=2 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -B swarm/X41/affine_gb.py --stage 10 --prime 0 --order dp --seconds 172000 --tag affine10_Q_cluster --candidate-relations --replay > swarm/X41/runs/affine10_Q_cluster.txt 2>&1
+[2026-11-25T09:08:32.632] error: *** JOB 30118763 ON node1291 CANCELLED AT 2026-11-25T09:08:32 DUE to SIGNAL Terminated ***
+

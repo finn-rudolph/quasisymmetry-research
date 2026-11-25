@@ -1,0 +1,12 @@
+cluster_out.py copy of job 30192149 (request X41/stage10_Qc_full_source), 11-25 09:09 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30192149|X41-Qc-RS64|mit_preemptable|CANCELLED by <uid>|0:0|21:27:58|2-00:00:00|2026-11-24T11:40:34|2026-11-25T09:08:32|5|node1804|1|64G||~/orcd/scratch/orch/mhd|~
+30192149.batch|batch||CANCELLED|0:15|21:27:59||2026-11-24T11:40:34|2026-11-25T09:08:33||node1804|1||61212516K||
+30192149.extern|extern||COMPLETED|0:0|21:28:00||2026-11-24T11:40:34|2026-11-25T09:08:34||node1804|1||||
+
+== Slurm log X41-Qc-RS64.txt (406 bytes, found via sacct StdOut); path ~
+host node1804 job 30192149 start 2026-11-24T11:40:36-05:00: MALLOC_ARENA_MAX=2 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -B swarm/X41/stage10_Qc_generic.py --case RS --seconds 172000 --tag stage10_Qc_RS_Q_cluster64 --replay > swarm/X41/runs/stage10_Qc_RS_Q_cluster64.txt 2>&1
+[2026-11-25T09:08:32.576] error: *** JOB 30192149 ON node1804 CANCELLED AT 2026-11-25T09:08:32 DUE to SIGNAL Terminated ***
+
