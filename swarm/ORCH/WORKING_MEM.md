@@ -58,6 +58,10 @@ two primes (checked 25 Nov), missing only over Q. **Running (the user's go, 25 N
    swarm/M87 and swarm/M88. Read them critically, show the user (kind of lane, models: M87 Fable, M88 Opus), commit.
 3. **M89** (Opus xhigh, cores 8-11): referee reading of ref_u2jet_sym.py, grades e78f3c05's s0 != 0 case; the I71
    candidate fact. Review the diff, commit.
+5. **M91** (Opus xhigh, cores 16-19, launched 08:17; `swarm/M91/MISSION.md`): the msolve master suite (the user's
+   policy: master trusted like 0.11.0 per build that passed it). Needs the user's dnf install of gmp-devel,
+   mpfr-devel, flint-devel, autoconf, automake, libtool for the local build; then its per-CPU cluster request. The
+   orchestrator's own runs use cores free of lanes meanwhile (8-11 after M89).
 4. **M61's referee** (Opus xhigh, cores 12-15): M61 ended 25 Nov (plane `[1]` at both primes, checked); decides
    3bf648c8's stratum (u) dependency. Review the diff, LANES.md usage, commit.
 
