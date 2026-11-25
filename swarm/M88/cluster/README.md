@@ -1,4 +1,4 @@
-Last updated 2026-11-25 10:39 by M88 (Claude Opus 5.5)
+Last updated 2026-11-25 11:10 by M88 (Claude Opus 5.5)
 
 # M88 cluster requests
 
@@ -156,9 +156,9 @@ Theorem 2 (dd5bb762). M70/ET_H0 (DRL, 0.11.0) gave no answer in 22 h. New here (
 
 The generator `swarm/M88/cluster/gen_et0.sh P OUT` builds M70's Q-model (checks its canonical sha256 88ab5152...) and
 h = 0 chart into OUT/m70 (about 2 min, 4 processes, under 2 GB), writes every input of `swarm/M88/gate_inputs.sh`
-into OUT and checks the sha256 of the ten ET0 targets and three controls per prime against the workstation's (exit 1 on a
+into OUT and checks the sha256 of the twelve ET0 targets and three controls per prime against the workstation's (exit 1 on a
 difference).
-Pipeline tests from an empty directory: `swarm/M88/runs/gen_et0_test_65521.txt`, `..._65519.txt` (rc 0, "13 targets
+Pipeline tests from an empty directory: `swarm/M88/runs/gen_et0_test_65521.txt`, `..._65519.txt` (rc 0, "15 targets
 OK"); hashes in `swarm/M88/runs/gate_inputs_<P>.txt`. All commands with OMP_WAIT_POLICY=PASSIVE (W11H3T).
 
 ### ET0GEN (first; per prime): the generator and the two small charts on the plane
@@ -241,3 +241,28 @@ resident), the answer head, and `python3 swarm/M88/cluster/f4prof.py <log> > <lo
 line log.
 
 **Priority.** ET0GEN and ET0P high (T2's decision), at once with both primes; ET0L and the controls medium.
+
+### ET0P2 (a smaller formulation of the main chart; 65521; afterok its own generator run)
+
+`et0.py --chart main2` is the main chart with the pivot factors (e3_3 - 1/24), (e3_3 - 1/32) divided out of every
+row (non-zero in that chart): 98.9k terms against 144k, degrees 27 / 23 / 20 against 29 / 26 / 21. Row 0 is untouched
+and its w0 coefficient is c s P0, P0 = g s + 4 s^2 + 4 e3_3 (up to a constant), so main2 splits once more:
+**main2A** (P0 != 0: w0 eliminated with row 0, guard times P0; 18 equations in 17 unknowns) and **main2B** (P0 = 0:
+e3_3 = -(g s + 4 s^2)/4 substituted; 19 equations in 17 unknowns). main = main2A u main2B as solution sets; with
+e24 and e32, ET0 = e24 u e32 u main2A u main2B. Locally: main2B on the generic line `[1]` in 0.5 s; main2B on the
+plane and main2A on the generic line passed 3 GB in 2.7-4.4 min (weighted degree 17-23, 47-71k pairs): unfinished,
+hence the cluster. An alternative to ET0P's main chart, run in parallel; whichever closes first decides it.
+
+    P=65521; OUT=../out/M88/ET0b_$P; mkdir -p $OUT
+    OMP_WAIT_POLICY=PASSIVE sbatch -p mit_preemptable -c 4 --mem=8G -t 00:30:00 -J M88-et0gen2-$P -o $OUT/gen.slurm.out \
+      swarm/ORCH/cluster/shell_job.sbatch M88 "bash swarm/M88/cluster/gen_et0.sh $P $OUT"
+    for T in et0m2A_plane_w et0m2B_plane_w; do
+      OMP_WAIT_POLICY=PASSIVE MSOLVE_VER=master sbatch -p mit_preemptable -c 16 --mem=380G -t 2-00:00:00 \
+        -J M88-$T-$P --dependency=afterok:<the generator job> -o $OUT/$T.slurm.out \
+        swarm/M84/cluster/msolve_ckpt.sbatch $OUT/${T}_$P.ms $OUT $T 3600 -g 2 -l 44 -m 300
+    done
+
+(A new OUT directory, so that ET0GEN's files stay as they were.) main2B is expected to be the lighter one (e3_3 is
+a function of (g, s) there, as in e24 / e32; 380 GB is generous for it, 128 GB would do). Answers as in ET0P: both
+`[1]` (with e24, e32) = ET0 `[1]` at 65521; then the same at 65519. **Priority.** Medium-high: after ET0P's four
+jobs if the memory quota binds.

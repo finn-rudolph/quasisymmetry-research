@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # M88 generator for the cluster requests ET0L and ET0P (swarm/M88/cluster/README.md): ET0 (E_T on h0 = 0, M70's
 # exact h = 0 chart) and its charts, as msolve inputs.
-# Last updated 2026-11-25 10:50 by M88 (Claude Opus 5.5)
+# Last updated 2026-11-25 11:09 by M88 (Claude Opus 5.5)
 # usage (from the repository root): bash swarm/M88/cluster/gen_et0.sh <prime> <OUT dir>
 # 1. builds M70's Q-model (swarm/M70/qmodel.py 15 4: CRT over 16 primes, 4 processes, about 70 s; canonical sha256
 #    88ab5152... checked) and the exact h = 0 chart (swarm/M70/h0_chart.py, 5 s) into <OUT>/m70 (once);
@@ -36,6 +36,10 @@ expect() {
     et0e32_plane_w_65521.ms) echo 108851e4ae72d5186e992c92b2b1ffa4eab8b0ef6e88fcdb96f87dad07b7e236 ;;
     et0_gl_drl_65521.ms) echo 40ebb621223b5b97f823b587ea3a5b15d0aa4933c0ab1293626a1df4ba708f23 ;;
     et0_gl_w_65521.ms) echo 04445ffc50f9ccffb831df3a3d46fc3ecb639c952be5b2b23e392dacb9a1c321 ;;
+    et0m2A_gl_w_65521.ms) echo dbc83023496b7fe18de7b7ec7174a052d55bc039fc56f2f8f8a0d299f2571bc9 ;;
+    et0m2A_plane_w_65521.ms) echo 642fef3361a8da4d60e727d671092330e50e31aeb6889edf0be982ddf904d750 ;;
+    et0m2B_gl_w_65521.ms) echo e38cb0e7a2d8e2483c43046ceabd92eb766de4176c1763114be2b4d592fb1b83 ;;
+    et0m2B_plane_w_65521.ms) echo e1a5ad8a85897b0230f30b310fa10abecee9df16d75e69f60740b1447967a101 ;;
     et0m_gl_w_65521.ms) echo a70b76e9851acca6343568719b15c8bfde18e3ac642387c10f89a31231e8b187 ;;
     et0m_plane_w_65521.ms) echo 4498cdc2f56c6d997c2416f8180527856c1ec5123a6f46eec4fab631921f41f1 ;;
     et0_plane_drl_65521.ms) echo 13ec0f87a24119d0ae06d5c2c370574f5e33596ddf4939bf42dfef1c9531c581 ;;
@@ -49,6 +53,8 @@ expect() {
     et0e32_plane_w_65519.ms) echo 180a0d6234be661cec846029a1dd842ecc1d86a538ba55f67d6eb9f3a0818434 ;;
     et0_gl_drl_65519.ms) echo 55120cb78f0c9bc4b78acf8902ab0c7d5b63d7d33d8125365aceed1eddea6090 ;;
     et0_gl_w_65519.ms) echo 1268ac318a275c973744cc31cb7df80f0d4d062af957ddf00ad06b0758021499 ;;
+    et0m2A_plane_w_65519.ms) echo 598cf7cf2e333e7996f8aca2ac274bed20d7eb0b39e23c9c816e6f109e4be047 ;;
+    et0m2B_plane_w_65519.ms) echo 020db3fb49cc74c51bab7587c0953ed59b87c3d1b5ca8dc2cb50912a3a19cce0 ;;
     et0m_gl_w_65519.ms) echo df305a2148eab1542db27d73d433b5b9c1fd5c5417a182d29b912021b244f9ee ;;
     et0m_plane_w_65519.ms) echo 6113e5ab58d24ca02c02b843151862e3789708f95e1973b0df8370d584b29152 ;;
     et0_plane_drl_65519.ms) echo 32e6c2d82d91154f784b2124724b6d09bf25cfed5b158f723edb9f9d2b3d8554 ;;

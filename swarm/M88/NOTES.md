@@ -1,4 +1,4 @@
-Last updated 2026-11-25 10:53 by M88 (Claude Opus 5.5)
+Last updated 2026-11-25 11:11 by M88 (Claude Opus 5.5)
 
 # M88 notes
 
@@ -94,6 +94,30 @@ M61 cluster README/gen.sh, M84 REVIEW addenda, M70 cluster README and Sec. 4, ru
   matrix 717k x 722k); with e3_3 = 1/32 (OOM). -> cluster (ET0L controls).
 - `cluster/gen_et0.sh P OUT` (Q-model sha check, h0 chart, gate_inputs.sh, 13 hash checks; pipeline tests
   `runs/gen_et0_test_{65521,65519}.txt` rc 0). README sections ET0GEN, ET0P, ET0L written.
+
+- 10:56 ET0GEN 30476302/03, ET0P 30476305-08 (main chart and full ET0, both primes), ET0L 30476309-14 submitted
+  (orchestrator; checkout 155cf9d).
+- 11:00-11:10 `et0.py --chart main2|main2A|main2B`: main with the pivot factors divided out of the rows (98.9k terms,
+  degrees <= 27); row 0's w0 coefficient is c s P0, P0 = g s + 4 s^2 + 4 e3_3 (const): main2A (P0 != 0, w0
+  eliminated, 18 eq / 17 unknowns), main2B (e3_3 = -(g s + 4 s^2)/4, 19 / 17). Local: main2B generic line `[1]` 0.5 s;
+  main2B plane OOM 3 GB at 4.4 min (degree 21-23, 71k pairs); main2A generic line OOM at about 2.7 min. Requested as
+  ET0P2 (65521; new OUT ET0b_65521). gate_inputs.sh writes them; gen_et0.sh checks 15 hashes (tests rc 0).
+
+## RESUME HERE (11:11)
+
+Pending cluster requests (`swarm/sw jobs M88`):
+- W11H3 30468143 (65521), 30468145 (65519); W11H3U 30468146 (uncapped, 65521): T1, the plane h0 = 3. On the answer:
+  read the driver output (segments, Elapsed, Maximum resident), the F4 profile (f4prof.py), the answer head; then the
+  price in result.md: plane time and memory against the line (local master 3.9 s / 0.21 GB on 4 threads; cluster
+  4.3 s with PASSIVE at 16 threads v3, 2.2-3.8 s spr) = the line-to-plane factor of (i); compare with (ii-a)'s
+  (master: line 38 s / 2.6 GB on 16 threads spr, plane 6-7 h / 183-185 GB); Route D extrapolation (heuristic).
+- ET0GEN 30476302/03 (e24, e32 planes on the cluster builds), ET0P 30476305-08 (main chart et0m_plane_w and full ET0
+  et0_plane_w, both primes), ET0L 30476309-14 (generic line x3 formulations, controls ctl_s2_w, ctle24, ctle32 with
+  -l 2), ET0P2 (main2A, main2B planes at 65521; requested 11:11).
+  - Main chart (or main2A + main2B) `[1]` at both primes + e24, e32 `[1]` (local, both primes) => ET0 empty mod p =>
+    (AX)(i) on h0 = 0 at stage 10 mod p (CLAIM, 344bb284). Full ET0 `[1]` gives the same in one run.
+  - Controls: non-unit expected; a `[1]` of ctle24/ctle32 means that chart was trivially empty (still valid).
+- Then: result.md (T1 price, T2 answer, structure, next steps), sync, final message.
 
 ## Dead ends
 

@@ -2,7 +2,7 @@ Q-model: 28 even conditions (14443 terms), 521 odd entries (34306 terms), extras
 canonical sha256 of the Q-model: 88ab5152bf3c220a86180645d66bbb375395a7b6a949ec60c1809645600eafc1
 even reduction at h = 0: 11 equations in 10 unknowns ['e3_1', 'e3_2', 'e3_3', 'e4_2', 'e4_3', 'e4_4', 'e5_3', 'e5_4', 'e6_4', 'e6_5']; terms [93, 34, 283, 170, 
 odd elimination at h = 0: 16 monomial pivots [('o3_1', 4, [0, 0]), ('o4_1', -4, [0, 0]), ('o4_0', 192, [0, 1]), ('o5_1', -24, [0, 1]), ('o5_2', 12, [0, 1]), ('o
-saved (2.6s)
+saved (2.7s)
 et0_s2_drl_65521.ms ET0 p=65521 line=0,2,1,0 wsub=-: 24 equations in 22 unknowns ['z', 'w0', 'w1', 'w2', 'w3', 'w4', 'w5', 'w6', 'w7', 'w8', 'e3_1', 'e3_2', 'e3_3', 'e4_2', 'e4_3', 'e4_4', 'e5_3', 'e5_4', 'e6_4', 'e6_5',
 et0_s2_w_65521.ms ET0 p=65521 line=0,2,1,0 wsub=w0=3,w1=2,w2=2,w3=4,w4=3,w5=6,w6=5,w7=8,w8=7,e4_2=3,e4_3=3,e4_4=2,e5_3=5,e5_4=4,e6_4=7,e6_5=6,e7_5=9: 24 equations in 22 unknowns ['z', 'w0', 'w1', 'w2', 'w3', 'w4', 'w5', 
 et0_s2_wp_65521.ms ET0 p=65521 line=0,2,1,0 wsub=w0=3,w1=3,w2=2,w3=5,w4=4,w5=7,w6=6,w7=9,w8=8,e3_1=2,e3_2=2,e4_2=4,e4_3=4,e4_4=3,e5_3=6,e5_4=5,e6_4=8,e6_5=7,e7_5=9: 24 equations in 22 unknowns ['z', 'w0', 'w1', 'w2', 'w3
@@ -20,10 +20,12 @@ et0_plane_w_65521.ms ET0 p=65521 line=plane wsub=w0=3,w1=3,w2=2,w3=5,w4=4,w5=7,w
 et0m_plane_w_65521.ms ET0 p=65521 line=plane wsub=w0=3,w1=3,w2=2,w4=5,e3_1=2,e3_2=2,e4_2=4,e4_3=4,e4_4=3,e5_3=6,e5_4=5,e6_4=8,e6_5=7,e7_5=10: 19 equations in 18 unknowns ['z', 'w0', 'w1', 'w2', 'w4', 'e3_1', 'e3_2', 'e3_
 et0e24_plane_w_65521.ms ET0 p=65521 line=plane wsub=w0=2,w1=2,w3=4,w4=3,w5=6,w6=5,w7=8,w8=7,e4_2=3,e4_3=3,e4_4=2,e5_3=5,e5_4=4,e6_4=7,e6_5=6,e7_5=8: 24 equations in 22 unknowns ['z', 'w0', 'w1', 'w2', 'w3', 'w4', 'w5', '
 et0e32_plane_w_65521.ms ET0 p=65521 line=plane wsub=w0=2,w1=2,w3=4,w4=3,w5=6,w6=5,w7=8,w8=7,e4_2=3,e4_3=3,e4_4=2,e5_3=5,e5_4=4,e6_4=7,e6_5=6,e7_5=8: 24 equations in 22 unknowns ['z', 'w0', 'w1', 'w2', 'w3', 'w4', 'w5', '
+et0m2A_plane_w_65521.ms ET0 p=65521 line=plane wsub=w1=3,w2=2,w4=4,e3_1=2,e3_2=2,e4_2=4,e4_3=4,e4_4=3,e5_3=6,e5_4=5,e6_4=8,e6_5=7,e7_5=10: 18 equations in 17 unknowns ['z', 'w1', 'w2', 'w4', 'e3_1', 'e3_2', 'e3_3', 'e4_2
+et0m2B_plane_w_65521.ms ET0 p=65521 line=plane wsub=w0=4,w1=4,w2=3,w4=5,e3_1=3,e3_2=3,e4_2=5,e4_3=5,e4_4=4,e5_3=7,e5_4=6,e6_4=9,e6_5=8,e7_5=10: 19 equations in 17 unknowns ['z', 'w0', 'w1', 'w2', 'w4', 'e3_1', 'e3_2', 'e
 ctl_plane_drl_65521.ms control p=65521 line=plane wsub=-: 12 equations in 13 unknowns ['z', 'e3_1', 'e3_2', 'e3_3', 'e4_2', 'e4_3', 'e4_4', 'e5_3', 'e5_4', 'e6_4', 'e6_5', 's', 'g']; degrees [8, 6, 10, 9, 15, 13, 11, 13,
 ctle24_plane_w_65521.ms control p=65521 line=plane wsub=e4_2=3,e4_3=3,e4_4=2,e5_3=5,e5_4=4,e6_4=7,e6_5=6: 12 equations in 12 unknowns ['z', 'e3_1', 'e3_2', 'e4_2', 'e4_3', 'e4_4', 'e5_3', 'e5_4', 'e6_4', 'e6_5', 's', 'g'
 ctle32_plane_w_65521.ms control p=65521 line=plane wsub=e4_2=3,e4_3=3,e4_4=2,e5_3=5,e5_4=4,e6_4=7,e6_5=6: 12 equations in 12 unknowns ['z', 'e3_1', 'e3_2', 'e4_2', 'e4_3', 'e4_4', 'e5_3', 'e5_4', 'e6_4', 'e6_5', 's', 'g'
-20 files: 0 with errors, 0 with warnings only, 20 clean
+22 files: 0 with errors, 0 with warnings only, 22 clean
 dedb6c7f354335af8057551c6a26490bd74496dbb05df69d61e9247a09f78812  ctle24_plane_w_65521.ms
 1bf3bdbd52a10991d94d8caaa429b29b3535428b6a5953451bff52690d4fb27f  ctle32_plane_w_65521.ms
 7f0b271660f3bbc121d368dd551a082b939a5a37d73f0c0112b78f874eaf7a5a  ctl_gl_drl_65521.ms
@@ -37,6 +39,8 @@ b68daa5eab2f40faa065a2124f9e304f330abc5734cbd4f99e2a42ba7257cce6  et0e24_gl_w_65
 108851e4ae72d5186e992c92b2b1ffa4eab8b0ef6e88fcdb96f87dad07b7e236  et0e32_plane_w_65521.ms
 40ebb621223b5b97f823b587ea3a5b15d0aa4933c0ab1293626a1df4ba708f23  et0_gl_drl_65521.ms
 04445ffc50f9ccffb831df3a3d46fc3ecb639c952be5b2b23e392dacb9a1c321  et0_gl_w_65521.ms
+642fef3361a8da4d60e727d671092330e50e31aeb6889edf0be982ddf904d750  et0m2A_plane_w_65521.ms
+e1a5ad8a85897b0230f30b310fa10abecee9df16d75e69f60740b1447967a101  et0m2B_plane_w_65521.ms
 a70b76e9851acca6343568719b15c8bfde18e3ac642387c10f89a31231e8b187  et0m_gl_w_65521.ms
 4498cdc2f56c6d997c2416f8180527856c1ec5123a6f46eec4fab631921f41f1  et0m_plane_w_65521.ms
 13ec0f87a24119d0ae06d5c2c370574f5e33596ddf4939bf42dfef1c9531c581  et0_plane_drl_65521.ms
@@ -44,4 +48,4 @@ a70b76e9851acca6343568719b15c8bfde18e3ac642387c10f89a31231e8b187  et0m_gl_w_6552
 7b0d1eb3057e36327728cf3afe2c0e08768fc186c7d19c14fe885870e2dc8f8d  et0_s2_drl_65521.ms
 5444d8960bb9b6a2e1229c21af92b8a8861474485b183f4771ccbeb8227cebc7  et0_s2_w_65521.ms
 a7a8fb150fe5b31dcb36cea4a4865bbf3892d9828609cc6b860d7d9ed44b409f  et0_s2_wp_65521.ms
-input hashes as tested on the workstation: 13 targets OK
+input hashes as tested on the workstation: 15 targets OK
