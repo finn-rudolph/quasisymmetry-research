@@ -1,4 +1,4 @@
-Last updated 2026-11-25 09:06 by the orchestrator (Claude Opus 5.5), session of 25 Nov
+Last updated 2026-11-25 11:11 by the orchestrator (Claude Opus 5.5), session of 25 Nov
 
 # Orchestrator working memory
 
@@ -53,17 +53,19 @@ five resumed by SendMessage at 09:10; fix d38977e: sw runs share swarm.slice, 9 
 computation through `swarm/sw run`. The cluster is at its per-user memory limit (about 4 TB running): 380G jobs wait
 on QOSMaxMemoryPerUser; X41's six jobs cancelled on the user's go at 09:09, OUT rows written.)
 
-1. **M86** (Fable xhigh, cores 0-3; `swarm/M86/MISSION.md`): the class t = 3 on g0 = 6 at 65521 from M85's nine
-   cluster answers (2 of 9 in: FRECON3 utT, FRECON2 a2vwt HOLD), meanwhile Lemma R with lengths (I66) in general form.
-   **Send it each M85/* answer as it arrives (SendMessage); resume it when it pauses.** Waiting: CERTP utP, vtP 65521
-   (30458359, 30458358) and 65519 (30458360, 30416216); RADP utP, vtP 65521 (30376050, 30376053) and 65519 (30376059,
-   30376063); FRECON nr2wt (30367048); FRECON2 nr3wt, Z2 (30370912, 30370917).
-2. **M88** (Opus xhigh, cores 4-7; `swarm/M88/MISSION.md`, re-scoped by its check): T1 the plane h0 = 3 at stage 11
-   (price; second solver for 97c10cc1), T2 ET0 on h0 = 0 (344bb284). Master only, both primes at once.
+1. **M86** PAUSED (Fable; resume by SendMessage): item 3 open only at FRECON nr2wt 30367048, FRECON2 nr3wt 30370912,
+   Z2 30370917 (read as `swarm/M86/NOTES.md` RESUME HERE says); cut, cvt closed at t = 3 by its Proposition K, so
+   CERTP and RADP are cross-checks only. **Asked the user** to cancel five of them (CERTP 65519 30416216, 30458360;
+   RADP 65519 30376063, 30376059; RADP rtP 30376056; 1528 GB): the classifier needs the user's explicit go. Keep CERTP
+   and RADP at 65521 (30458358/59, 30376050/53) as the check of Proposition K.
+2. **M88** PAUSED (Opus): T1 W11H3 30468143/45, W11H3U 30468146 (PASSIVE); T2 ET0GEN 30476302/03, ET0P 30476305-08,
+   ET0L 30476309-14, ET0P2 30478080-82. Most wait on the per-user memory limit (4 TB, QOSMaxMemoryPerUser).
 3. **M92** DONE (no lane, the user): a real E_A jet in D_ell,0 certified (fact 5b284e96), E_A = E_T's trace on s = 0
    (K88); the first target stays needed at real points. Committed 1febe84.
-4. **M91** (Opus xhigh, cores 16-19; `swarm/M91/MISSION.md`): the msolve master suite and master as the tooling's
-   default, fail-closed on the suite; then its per-CPU cluster request. My own runs: free cores only.
+4. **M91** PAUSED (Opus): SUITE PASS on the workstation, spr (30468449) and znver4 (30468450); v3 30472968 on node2312
+   queued. Then resume it with the three registry lines (`out/M91/passes_<T>.jsonl`), it ends; referee; the orchestrator
+   merges its diff (now uncommitted in the working tree; side branch m91-suite = d6a08dc for the cluster runs, without
+   the later PASSIVE change) and pulls it on the cluster between jobs.
 5. M61's referee and M89: DONE and committed (e131d7d). M61's referee told M86 that g0 = 2h0 (t = 3) has stage-9
    count 332, not 338 (U31).
 6. **M87 dropped** (the user): its short referee runs (Opus xhigh, cores 12-15, launched 08:38): `swarm/M87/REVIEW.md`,
