@@ -1,0 +1,38 @@
+cluster_out.py copy of job 30468450 (request M91/SUITE), 11-25 10:25 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30468450|M91-suite-znver4|mit_preemptable|COMPLETED|0:0|00:00:39|01:00:00|2026-11-25T10:05:45|2026-11-25T10:06:24|0|node1626|4|16G||~/orcd/scratch/orch/mhd_m91|~/orcd/scratch/orch/mhd_m91/../out/M91/suite_znver4.slurm.out
+30468450.batch|batch||COMPLETED|0:0|00:00:39||2026-11-25T10:05:45|2026-11-25T10:06:24||node1626|4||478144K||
+30468450.extern|extern||COMPLETED|0:0|00:00:40||2026-11-25T10:05:45|2026-11-25T10:06:25||node1626|4||||
+
+== Slurm log suite_znver4.slurm.out (4224 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd_m91/../out/M91/suite_znver4.slurm.out
+host node1626 job 30468450 restart 0 start 2026-11-25T10:05:47-05:00 checkout d6a08dcf: bash swarm/M91/cluster/suite_job.sh znver4 ../out/M91
+msolve: none admitted on this node, not on PATH (NOT ADMITTED: msolve ~/opt/msolve-master-znver4/bin/msolve (sha256 079957cf7dd91e59, libraries libflint.so.23, libgmp.so.10, libmpfr.so.6, libneogb.so.4) has no pass of the master suite. Run the master suite on this machine first: python -m qslib.msolve suite --test ~/opt/msolve-master-znver4/bin/ms)
+suite_job: host node1626 cpu AMD EPYC 9474F 48-Core Processor type znver4 (expected znver4) cores 4 start 2026-11-25T10:05:48-05:00
+suite_job: ~/opt/msolve-0.11.0-znver4/bin/msolve sha256 586fd59069a056b8
+suite_job: ~/opt/msolve-master-znver4/bin/msolve sha256 079957cf7dd91e59
+msolve master suite (M91); manifest sha256 36d8fe8b0645fb82; 46 cases; host node1626; cpu AMD EPYC 9474F 48-Core Processor (build type znver4); 2026-11-25 10:06
+ref : 0.11.0     ~/opt/msolve-0.11.0-znver4/bin/msolve  sha256 586fd59069a056b8  fingerprint 1f48c5b678b3c9df  libs libflint,libgmp,libmpfr,libneogb
+test: 0.11.0+dev ~/opt/msolve-master-znver4/bin/msolve  sha256 079957cf7dd91e59  fingerprint 28cff4ae4ba693d1  libs libflint,libgmp,libmpfr,libneogb
+family                  cases  checks  failures
+Bezout                      6      80         0
+fat point                   3      52         0
+over Q                      3      31         0
+parser pins                41      82         0
+pipeline (M52)              2      16         0
+pipeline (M61)              5      44         0
+pipeline (pcross)           4      43         0
+planted point               8     175         0
+planted points              6     134         0
+positive dim.               3      43         0
+unit                        6      79         0
+msolve runs: ref 224 (25 s), test 219 (12 s); wall 35 s
+RESULT: PASS (779 checks, 0 failures)
+PASS-RECORD {"build":"msolve-master-znver4","cases":46,"checks":779,"commit":"0ae16f24d3c6ef2457448e39f2de33a5ac1d6b72","cpu":"AMD EPYC 9474F 48-Core Processor","cpu_type":"znver4","date":"2026-11-25 10:06","fingerprint":"28cff4ae4ba693d1f098368c202fdee764df139d6e3566d98505deb96744b335","host":"node1626","libs":{"libflint.so.23":"d182b299664c677f17dcfa439b6217272859f89422c73ea90404f8cecb61c1d2","libgmp.so.10":"71a072c91addce36c8abd431c35a0662f942bd373b04305f06d4878066323f87","libmpfr.so.6":"3c17d6de615c27377c6a2fb2dd273f7ce2271a8a08e8c0cf0688f428c36d258f","libneogb.so.4":"2c7cdf8222e529c618ee8ddff840d8eaf6affa1b8f972805d991d1cda138d7e6"},"path":"~/opt/msolve-master-znver4/bin/msolve","ref":{"fingerprint":"1f48c5b678b3c9dffc8b3e6b7988cd7094d45fbee420653132cc980a5ba66f3e","path":"~/opt/msolve-0.11.0-znver4/bin/msolve","sha256":"586fd59069a056b8ca02419b05dad8f78bfebc6decacc8c92206efe9bf4b049f"},"result":"PASS","runs":219,"seconds":35.3,"sha256":"079957cf7dd91e59d8eb04fbaf69e22f9c2c4cb0d831b11c35a21ba151b9b444","suite":"36d8fe8b0645fb82","version":"0.11.0+dev"}
+recorded in ~/orcd/scratch/orch/out/M91/passes_znver4.jsonl
+suite_job: suite rc=0 end 2026-11-25T10:06:24-05:00
+suite_job: registry line:
+{"build":"msolve-master-znver4","cases":46,"checks":779,"commit":"0ae16f24d3c6ef2457448e39f2de33a5ac1d6b72","cpu":"AMD EPYC 9474F 48-Core Processor","cpu_type":"znver4","date":"2026-11-25 10:06","fingerprint":"28cff4ae4ba693d1f098368c202fdee764df139d6e3566d98505deb96744b335","host":"node1626","libs":{"libflint.so.23":"d182b299664c677f17dcfa439b6217272859f89422c73ea90404f8cecb61c1d2","libgmp.so.10":"71a072c91addce36c8abd431c35a0662f942bd373b04305f06d4878066323f87","libmpfr.so.6":"3c17d6de615c27377c6a2fb2dd273f7ce2271a8a08e8c0cf0688f428c36d258f","libneogb.so.4":"2c7cdf8222e529c618ee8ddff840d8eaf6affa1b8f972805d991d1cda138d7e6"},"path":"~/opt/msolve-master-znver4/bin/msolve","ref":{"fingerprint":"1f48c5b678b3c9dffc8b3e6b7988cd7094d45fbee420653132cc980a5ba66f3e","path":"~/opt/msolve-0.11.0-znver4/bin/msolve","sha256":"586fd59069a056b8ca02419b05dad8f78bfebc6decacc8c92206efe9bf4b049f"},"result":"PASS","runs":219,"seconds":35.3,"sha256":"079957cf7dd91e59d8eb04fbaf69e22f9c2c4cb0d831b11c35a21ba151b9b444","suite":"36d8fe8b0645fb82","version":"0.11.0+dev"}
+rc=0 end 2026-11-25T10:06:24-05:00
+
