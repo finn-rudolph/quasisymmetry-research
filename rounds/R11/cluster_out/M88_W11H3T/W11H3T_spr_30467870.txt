@@ -1,0 +1,50 @@
+cluster_out.py copy of job 30467870 (request M88/W11H3T), 11-25 09:22 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30467870|M88-w11h3t-spr|mit_preemptable|COMPLETED|0:0|00:00:25|01:00:00|2026-11-25T09:21:13|2026-11-25T09:21:38|0|node4504|16|16G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/M88/W11H3T_spr/slurm.out
+30467870.batch|batch||COMPLETED|0:0|00:00:25||2026-11-25T09:21:13|2026-11-25T09:21:38||node4504|16||311428K||
+30467870.extern|extern||COMPLETED|0:0|00:00:25||2026-11-25T09:21:13|2026-11-25T09:21:38||node4504|16||||
+
+== Slurm log slurm.out (2202 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/M88/W11H3T_spr/slurm.out
+host node4504 job 30467870 restart 0 start 2026-11-25T09:21:14-05:00 checkout d7692b10+dirty: bash swarm/M84/cluster/with_master.sh bash swarm/M88/cluster/threads.sh ../out/M88/W11H3_65521/w11h3l_65521.ms ../out/M88/W11H3T_spr 1 2 4 8 16
+with_master: msolve = msolve-master-spr (commit 0ae16f2), cpu INTEL(R) XEON(R) PLATINUM 8562Y+
+threads.sh: host node4504 cpu INTEL(R) XEON(R) PLATINUM 8562Y+ nproc 16 allowed 17,19,21,23,40,42,44,46,48,50,52,54,56,58,60,62,81,83,85,87,104,106,108,110,112,114,116,118,120,122,124,126
+threads 1 policy default: 5.2 s; answer: UNIT (1 elements, mode g2)
+    overall(elapsed)        5.15 sec
+    overall(cpu)            5.13 sec
+    symbolic prep.          0.95 sec  18.4%
+    update                  0.49 sec   9.4%
+    linear algebra          3.33 sec  64.8%
+threads 2 policy default: 3.1 s; answer: UNIT (1 elements, mode g2)
+    overall(elapsed)        3.04 sec
+    overall(cpu)            5.89 sec
+    symbolic prep.          0.43 sec  14.2%
+    update                  0.32 sec  10.4%
+    linear algebra          2.04 sec  67.1%
+threads 4 policy default: 2.2 s; answer: UNIT (1 elements, mode g2)
+    overall(elapsed)        2.13 sec
+    overall(cpu)            7.91 sec
+    symbolic prep.          0.25 sec  11.7%
+    update                  0.26 sec  12.4%
+    linear algebra          1.43 sec  67.1%
+threads 8 policy default: 2.3 s; answer: UNIT (1 elements, mode g2)
+    overall(elapsed)        2.23 sec
+    overall(cpu)           14.65 sec
+    symbolic prep.          0.21 sec   9.6%
+    update                  0.35 sec  15.8%
+    linear algebra          1.44 sec  64.5%
+threads 16 policy default: 3.3 s; answer: UNIT (1 elements, mode g2)
+    overall(elapsed)        3.28 sec
+    overall(cpu)           32.84 sec
+    symbolic prep.          0.18 sec   5.5%
+    update                  0.42 sec  12.8%
+    linear algebra          2.48 sec  75.4%
+threads 16 policy PASSIVE: 3.8 s; answer: UNIT (1 elements, mode g2)
+    overall(elapsed)        3.71 sec
+    overall(cpu)           16.57 sec
+    symbolic prep.          0.22 sec   6.0%
+    update                  0.81 sec  21.9%
+    linear algebra          2.42 sec  65.1%
+rc=0 end 2026-11-25T09:21:38-05:00
+
