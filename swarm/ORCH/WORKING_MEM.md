@@ -60,8 +60,8 @@ on QOSMaxMemoryPerUser; X41's six jobs cancelled on the user's go at 09:09, OUT 
    30376063); FRECON nr2wt (30367048); FRECON2 nr3wt, Z2 (30370912, 30370917).
 2. **M88** (Opus xhigh, cores 4-7; `swarm/M88/MISSION.md`, re-scoped by its check): T1 the plane h0 = 3 at stage 11
    (price; second solver for 97c10cc1), T2 ET0 on h0 = 0 (344bb284). Master only, both primes at once.
-3. **M92 prior-art check** (Opus xhigh, cores 8-11): compute E_A (I70). Read PRIOR_ART/MISSION critically, show the
-   user (kind, model), commit.
+3. **M92**: the check found E_A(R) cap D_ell,0 not empty (numerical) and E_A the s = 0 trace of E_T; no lane (the
+   user); its short referee runs (Opus xhigh, cores 8-11): review its diff, commit.
 4. **M91** (Opus xhigh, cores 16-19; `swarm/M91/MISSION.md`): the msolve master suite and master as the tooling's
    default, fail-closed on the suite; then its per-CPU cluster request. My own runs: free cores only.
 5. M61's referee and M89: DONE and committed (e131d7d). M61's referee told M86 that g0 = 2h0 (t = 3) has stage-9
