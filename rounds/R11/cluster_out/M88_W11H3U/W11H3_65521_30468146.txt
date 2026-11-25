@@ -1,0 +1,21 @@
+cluster_out.py copy of job 30468146 (request M88/W11H3U), 11-25 11:38 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30468146|M88-w11h3u-65521|mit_preemptable|COMPLETED|0:0|00:02:42|2-00:00:00|2026-11-25T11:31:21|2026-11-25T11:34:03|0|node5100|16|380G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/M88/W11H3_65521/w11h3u.slurm.out
+30468146.batch|batch||COMPLETED|0:0|00:02:42||2026-11-25T11:31:21|2026-11-25T11:34:03||node5100|16||17348632K||
+30468146.extern|extern||COMPLETED|0:0|00:02:42||2026-11-25T11:31:21|2026-11-25T11:34:03||node5100|16||||
+
+== Slurm log w11h3u.slurm.out (660 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/M88/W11H3_65521/w11h3u.slurm.out
+host node5100 job 30468146 segment 0 start 2026-11-25T11:31:23-05:00 cpus 16 build master-spr
+binary ~/opt/msolve-master-spr/bin/msolve sha256 128034541113
+cpu: INTEL(R) XEON(R) PLATINUM 8580 | flags 92c0a15b4016
+83fe83654e8671c817177894e71217107a3f48cc08b377ce59001c3c19f66e4e  ../out/M88/W11H3_65521/w11h3_65521.ms
+zg0,s1v,nr2,nr3,ni2,ni3,t,u
+65521
+cmd: ~/opt/msolve-master-spr/bin/msolve -f ../out/M88/W11H3_65521/w11h3_65521.ms -o ../out/M88/W11H3_65521/w11h3u.answer -t 16 -v 2 -g 2 -l 44 (checkpoint every 3600s)
+rc=0 end 2026-11-25T11:34:02-05:00
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:37.00
+	Maximum resident set size (kbytes): 17273140
+[1]:
+
