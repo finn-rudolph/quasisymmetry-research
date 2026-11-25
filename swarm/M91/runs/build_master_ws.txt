@@ -1,0 +1,7 @@
+tarball sha256 8403ca3cfa0063c88e02872b9efffdf1053cb3f741a8abd454a0ef58a34065ae
+source 0ae16f24d3c6ef2457448e39f2de33a5ac1d6b72 (AC_INIT([msolve], [0.11.0], [ederc@rptu.de,mohab.safey@lip6.fr]))
+ws: built in 83 s; -V: 0.11.0
+binary sha256 fec8226fa97713dd88236adaf208a404ba18e154aff1a9b5efba665c087a0ce3
+cpu 13th Gen Intel(R) Core(TM) i9-13900H; gcc 16.2.1; flint 3.4
+SIMD flags in make.log: -mavx -mavx2 
+rc=0
