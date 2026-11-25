@@ -1,0 +1,22 @@
+cluster_out.py copy of job 30483299 (request M85/FRECON), 11-25 13:15 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30483299|M85-FRECON-nr2wt-b|mit_preemptable|CANCELLED by <uid>|0:0|01:07:31|2-00:00:00|2026-11-25T12:06:50|2026-11-25T13:14:21|0|node3408|32|160G||~/orcd/scratch/orch/mhd_m85b|~/orcd/scratch/orch/mhd_m85b/../out/M85/FRECON/nr2wt_b.out
+30483299.batch|batch||CANCELLED|0:15|01:07:32||2026-11-25T12:06:50|2026-11-25T13:14:22||node3408|32||2330048K||
+30483299.extern|extern||COMPLETED|0:0|01:07:33||2026-11-25T12:06:50|2026-11-25T13:14:23||node3408|32||||
+
+== Slurm log nr2wt_b.out (1503 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd_m85b/../out/M85/FRECON/nr2wt_b.out
+host node3408 job 30483299 restart 0 start 2026-11-25T12:06:52-05:00 checkout 068acae1: M85_SCRATCH=../out/M85/FRECON/scr_nr2wt M85_PAR=4 M85_SING_TMO=165000 M85_SING_KB=150000000 swarm/M85/cluster/job.sh frecon nr2wt 4 block 72 8 40000
+== M85 job.sh frecon nr2wt 4 block 72 8 40000; 2026-11-25 12:06; msolve ~
+line systems ready: 12:06; input 65521: sha256 1ac4ce6cdf43872d (local: 1ac4ce6cdf43872d)
+families: 75 of 75 present; 12:06
+exact rows: sha256 248c1ead32914174 (local: 248c1ead32914174)
+unit nr2wt, theta = tau, k = 4, variables y2,y3,ys,yn3,zg,tau,t, order (dp(6), dp(1)): 75 primes; full basis 75 elements; primes with another set of leading monomials (dropped): []
+   hold-out primes with the common leading monomials: [65521, 65519, 1000003]
+   reconstructed over Q from 72 primes (2232 bits; bound 1116 bits): 17493 terms, largest numerator/denominator 546 bits; failures 0 (must be 0); validated at [65521, 65519, 1000003]
+   denominators of G: prime factors [2, 3, 5, 7, 11, 13, 17, 19, 29, 67, 79, 101, 179, 191, 499, 751, 953, 12011, 67943, 306361031850637921529208283]; divisible by 65521: False, by 65519: False
+   generators of J_k over Q: 23 rows, 25621 terms; terms whose support differs from the rows modulo 2147483629: 0 (must be 0); guard g = 8t^2 + 6t
+   G: sha256 bd0c24c2fd134e7f (of the Singular string)
+[2026-11-25T13:14:21.407] error: *** JOB 30483299 ON node3408 CANCELLED AT 2026-11-25T13:14:21 DUE to SIGNAL Terminated ***
+
