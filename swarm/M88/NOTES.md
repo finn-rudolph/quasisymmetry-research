@@ -1,8 +1,10 @@
-Last updated 2026-11-25 08:55 by M88 (Claude Opus 5.5)
+Last updated 2026-11-25 09:12 by M88 (Claude Opus 5.5)
 
 # M88 notes
 
-Status: started 08:15; reading done (LANE, COMMON, MISSION, PRIOR_ART, line_calibration, M60 result/NOTES/tools,
+Status (09:12): T1 plane jobs pending on the cluster (memory quota); T2 line gate waits for the local master suite
+pass (M91). 08:55 the workstation ran out of memory (not my run: mine were all refused by the tooling); session restarted.
+New rule: EVERY computation via `swarm/sw run` (shared 9 GB cap). Started 08:15; reading done (LANE, COMMON, MISSION, PRIOR_ART, line_calibration, M60 result/NOTES/tools,
 M61 cluster README/gen.sh, M84 REVIEW addenda, M70 cluster README and Sec. 4, rules/CLUSTER.md, K entries, facts
 97c10cc1 344bb284 841e645a dd5bb762 fc3ae9bc, R11 I39 I75 U32, bulletin). Cores 4-7.
 
@@ -44,6 +46,18 @@ M61 cluster README/gen.sh, M84 REVIEW addenda, M70 cluster README and Sec. 4, ru
     w=(3,3,2,5,4,7,6,9,8) e3=(2,2,1) e4=(4,4,3) e5=(6,5) e6=(8,7) e7_5=9 (about 2k-5 by level k); s = 2 line:
     see `scratch` command lines in the next run log. Inputs written in scratch/et0 (DRL and weighted, lines s = 2
     (0,2,1,0) and generic (5,2,3,7), controls).
+
+- 09:06 W11H3L OUT (`rounds/R11/cluster_out/M88_W11H3L/`): input hashes OK at both primes (generator 187 s);
+  line UNIT at 65521 in 92 s, 0.22 GB, and at 65519 in 147 s, 0.27 GB; master v3 build, 16 threads, AMD EPYC 7352
+  (node1294, node1339). F4: 8147 / 8561 pairs reduced, max matrix 5693 x 10733; TIMINGS: update 90-93 % of the time
+  (22 M GM-criterion checks), cpu/elapsed 13x. Against the workstation's 0.11.0 on 4 threads (15.8 s) that is 5.8x
+  slower: CPU speed explains at most ~2x; the rest is master's pair update on 16 threads (or update in general:
+  M60's local plane log p3_11_w21325 shows ~10 s rounds of 300 pairs at matrices ~17k x 45k, i.e. per-round cost
+  far above the matrix size). Matters for the pending plane jobs (16 threads). To measure locally once master
+  passes: the line with master at 1, 2, 4 threads.
+- 08:56 `et0.py --chart main|e24|e32` (the split by (24 e3_3 - 1)(32 e3_3 - 1)): main = 19 equations in 18
+  unknowns (w0, w1, w2, w4 left), degrees up to 29, 144k terms, guard z g s (e3_3 - 1/24)(e3_3 - 1/32) - 1; e24, e32
+  = 24 equations in 22 unknowns, degrees <= 16, 14.6k terms. The pivot factors are asserted in the code.
 
 ## Dead ends
 

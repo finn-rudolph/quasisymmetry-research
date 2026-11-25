@@ -1,6 +1,6 @@
 """M88 T2: ET0 (E_T on the guard plane h = 0, M70's exact h = 0 chart) on the plane or on a line of it, mod p,
 DRL or weighted (Kummer substitution, K70), as msolve inputs written by qslib.msolve.write_input.
-Last updated 2026-11-25 10:10 by M88 (Claude Opus 5.5)
+Last updated 2026-11-25 10:25 by M88 (Claude Opus 5.5)
 
 The system is M70's (swarm/M70/h0_rigid.py, function composed_N0 and its 'ET0' / 'control' systems, reused here):
   even core at h = 0 (11 equations in the 10 jets e3_1 .. e6_5, (g, s) symbolic; M70 h0_chart.py, exact over Z),
@@ -12,6 +12,9 @@ ET0 inconsistent (with g s != 0) => no invariant stage-9 jet over h = 0 has v in
 On a line (g, s) = (g0 + dg t, s0 + ds t) the parameters are replaced by t (guard z g(t) s(t) - 1).
 
 usage: et0.py p {ET0|control} OUT.ms [--line g0,s0,dg,ds] [--wsub v=w,...] [--strip 0|1] [--wscale 0|1] [--order ORDER]
+  --chart main|e24|e32: ET0 split by (24 e3_3 - 1)(32 e3_3 - 1): 'main' eliminates w3, w5, w6, w7, w8 (pivots
+              c g^a s^b (24 e3_3 - 1) or (32 e3_3 - 1)), guard z g s (e3_3 - 1/24)(e3_3 - 1/32) - 1; 'e24', 'e32'
+              substitute e3_3 = 1/24, 1/32. ET0 is empty iff all three are.
   --wscale 1  w_j -> w_j / s^a_j, s^a_j the monomial content of N0's column j (a = 1,1,0,2,2,3,3,4,4; s != 0)
   --strip 1   divide each equation by its monomial content in (g, s) (g s != 0), before a line restriction
   --order     comma-separated variable order (default: z, w0..w8, jets, e7_5, then s, g or t)
@@ -25,7 +28,7 @@ from qslib import msolve
 import h0_rigid
 
 
-def build(p, system, line=None, strip=False, wscale=False):
+def build(p, system, line=None, strip=False, wscale=False, chart=''):
     """the system on the plane (g, s), optionally each equation divided by its (g, s)-monomial content (g s != 0), then
     restricted to the line (g, s) = (g0 + dg t, s0 + ds t) if one is given; the guard z g s - 1 is appended last"""
     H, names, ctx, Nc, allv = h0_rigid.composed_N0()
@@ -66,10 +69,40 @@ def build(p, system, line=None, strip=False, wscale=False):
     vP = -2 * G['e3_3']
     vu = 2 * G['e3_3'] + G['g'] * G['s']
     et0 = [sum((r[j] * G[W[j]] for j in range(nc)), R.from_dict({})) + vP * r[nc] + vu * r[nc + 1] for r in N]
+    gfac = G['g'] * G['s']
+    if chart == 'main':
+        # eliminate w8, w7, w6, w5, w3 with rows 10, 8, 5, 3, 1, whose coefficients are c g^a s^b (24 e3_3 - 1) or
+        # c g^a s^b (32 e3_3 - 1) (checked below); valid where g s (24 e3_3 - 1)(32 e3_3 - 1) != 0
+        allowed = {str(G['g']), str(G['s']), str(24 * G['e3_3'] - 1), str(G['e3_3'] - pow(24, -1, p)),
+                   str(G['e3_3'] - pow(32, -1, p))}
+        rows = list(et0)
+        live = list(range(len(rows)))
+        for r, j in ((10, 8), (8, 7), (5, 6), (3, 5), (1, 3)):
+            iw = pos[W[j]]
+            c = rows[r].derivative(iw)
+            fac = c.factor()[1]
+            bad = [str(q) for q, _e in fac if str(q) not in allowed]
+            assert not bad, ('pivot', r, W[j], bad)
+            for k in live:
+                if k == r:
+                    continue
+                d = rows[k].derivative(iw)
+                if not d.is_zero():
+                    rows[k] = strip_gs(c * rows[k] - d * rows[r], R, pos)
+                    assert rows[k].degrees()[iw] == 0
+            live.remove(r)
+        et0 = [rows[k] for k in live]
+        gfac = gfac * (G['e3_3'] - pow(24, -1, p)) * (G['e3_3'] - pow(32, -1, p))
     polys = core + (et0 if system == 'ET0' else [])
     if strip:
         polys = [strip_gs(f, R, pos) for f in polys]
-    polys = [f for f in polys if not f.is_zero()] + [G['z'] * G['g'] * G['s'] - 1]
+    polys = [f for f in polys if not f.is_zero()] + [G['z'] * gfac - 1]
+    if chart in ('e24', 'e32'):
+        # the chart e3_3 = 1/24 or 1/32 (the complement of 'main' in g s != 0)
+        c = pow(24 if chart == 'e24' else 32, -1, p)
+        img = [G[n] if n != 'e3_3' else c * R.constant(1) for n in vs]
+        polys = [f.compose(*img, ctx=R) for f in polys]
+        polys = [f for f in polys if not f.is_zero()]
     if line is not None:
         g0, s0, dg, ds = line
         vl = [n for n in vs if n not in ('s', 'g')] + ['t']
@@ -102,11 +135,11 @@ def main():
     ap.add_argument('p', type=int); ap.add_argument('system'); ap.add_argument('out')
     ap.add_argument('--line', default=''); ap.add_argument('--wsub', default='')
     ap.add_argument('--strip', type=int, default=0); ap.add_argument('--order', default='')
-    ap.add_argument('--wscale', type=int, default=0)
+    ap.add_argument('--wscale', type=int, default=0); ap.add_argument('--chart', default='')
     a = ap.parse_args()
     t0 = time.time()
     line = tuple(int(x) for x in a.line.split(',')) if a.line else None
-    R, vs, polys, used = build(a.p, a.system, line, bool(a.strip), bool(a.wscale))
+    R, vs, polys, used = build(a.p, a.system, line, bool(a.strip), bool(a.wscale), a.chart)
     G = dict(zip(vs, R.gens()))
     if a.wsub:
         img = list(R.gens())
