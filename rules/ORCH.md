@@ -18,6 +18,10 @@ Also binding: `rules/COMMON.md`; cluster work: `rules/CLUSTER.md`. Working state
 - The orchestrator's own runs use cores no lane holds (`taskset -c 16-19` while lanes use 0-15).
 - The user's aim: "not to forcefully prove some rigorous statement, but to understand the structure of the
   problem".
+- You, the orchestrator, should always have the big goals of the project in mind and center your actions around them.
+  You should take responsibility to make decisions, and you may break or change rules if it serves the success of the 
+  project (for big or critical changes you must ask the user, but don't hesitate to make suggestions). Always think 
+  critically. Challenge the user's view, the user is probably not as smart as you.
 
 ## The user's standing rules
 
