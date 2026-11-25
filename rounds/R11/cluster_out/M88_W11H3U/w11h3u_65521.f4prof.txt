@@ -1,0 +1,43 @@
+F4 profile of w11h3u.log (bins of 1800 s of F4 real time; a new bin at each new maximal degree)
+   t_real  rounds  deg           sel     pairs  pairs_mx      largest matrix      new     zero
+# == segment 0: launch on node5100 2026-11-25T11:31:23-05:00
+        0       1   11-11          3        53        53      142 x 1259            1        2
+        0       3   12-12          5        50        51       89 x 1589            3        2
+        0       2   13-13          8        54        54      449 x 3189            4        4
+        0       3   14-14         13        74        74      790 x 5746           10        3
+        0      11   14-15         93       183       183     1734 x 9963           61       32
+        0       8   15-16        166       391       391     3931 x 18337          87       79
+        1      15   15-17        481      1064      1064     6767 x 30303         262      219
+        8      30   15-18       3313      5478      5478    18971 x 60355        1707     1610
+      156      52   11-19      57836     36895     39663    34959 x 88551       34805    23579
+totals: 125 rounds, 61918 pairs selected, 36940 new, 25530 zero reductions, F4 real 156 s, cpu 1753 s, max degree 19
+largest matrix: 34959 x 88551 at degree 19, F4 real time 14 s
+reduce final basis        1 x 1         100.00%        1 new       0 zero         0.03 | 0.03
+---------------- TIMINGS ----------------
+overall(elapsed)      156.19 sec
+overall(cpu)         1753.06 sec
+select                  2.66 sec   1.7%
+symbolic prep.          4.18 sec   2.7%
+update                 11.99 sec   7.7%
+convert                 0.88 sec   0.6%
+linear algebra        136.26 sec  87.2%
+reduce gb               0.00 sec   0.0%
+-----------------------------------------
+---------- COMPUTATIONAL DATA -----------
+size of basis                     1
+#terms in basis                   1
+#pairs reduced                61918
+#GM criterion             684050511
+#redundant elements           36990
+#rows reduced                124941
+#zero reductions              25530
+max. matrix data              34959 x 88551 (6.717%)
+max. symbolic hash table size  2^21
+max. basis hash table size     2^18
+-----------------------------------------
+Grobner basis has a single element
+No solution
+------------------------------------------------------------------------------------
+msolve computation time     156.70 sec (elapsed) / 1753.56 sec (cpu)
+msolve output time            0.00 sec (elapsed) /  0.00 sec (cpu)
+msolve overall time         156.70 sec (elapsed) / 1753.57 sec (cpu)
