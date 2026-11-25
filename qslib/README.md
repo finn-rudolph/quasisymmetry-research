@@ -1,17 +1,19 @@
-Last updated 2026-11-24 13:01 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-24 20:14 by the referee of M90 (Claude Opus 5.5)
 
 # qslib: the shared library of the quasisymmetry project
 
-Code that lanes import instead of rewriting it: msolve input and output, exact-arithmetic helpers, the acceptance
-tests for a candidate, a generic cluster driver, and reference copies of two jet engines with a regression suite. No
+Code that lanes import instead of rewriting it: msolve input and output (with provenance and `-P 1`
+parametrisations), a fail-closed Singular runner and Groebner-basis check, exact-arithmetic helpers (multi-modular
+reconstruction with hold-out primes), the acceptance tests for a candidate, a generic cluster driver, reference copies
+of two jet engines with a regression suite, and hash pins for the engines lanes import from lane directories. No
 mathematics of its own.
 
 ## Policy
 
 - Small and essential: only what at least two future lanes will plainly need, or what prevents a known class of
   silent error. When unsure, leave it out.
-- Every public function has a docstring and at least one test. The whole suite runs in two to three minutes on four
-  cores under 3 GB (command below).
+- Every public function has a docstring and at least one test. The whole suite runs in about three minutes under
+  3 GB (command below; measured times there).
 - Dependencies: only those pinned in `pyproject.toml` / `uv.lock` (numpy, scipy, sympy, mpmath, python-flint, jax,
   matplotlib; pytest for the tests). A new one needs the orchestrator. Heavy ones (jax, sympy) are imported inside
   the function that needs them: `import qslib.msolve` costs only the standard library.
@@ -25,8 +27,10 @@ mathematics of its own.
 
 | Module | What | Needs |
 |---|---|---|
-| `qslib.msolve` | strict msolve input format: writer, linter; runner; answer parser; `vdim` | standard library (numpy in `vdim`) |
-| `qslib.exact` | rationals, residues mod p, rational reconstruction, primality, sympy <-> flint | sympy / python-flint only in the converters |
+| `qslib.msolve` | strict msolve input format: writer, linter; runner (with provenance); answer parser; `vdim`; `-P 1` parametrisations and Galois orbits | standard library (numpy in `vdim`, python-flint in `galois_orbits`) |
+| `qslib.singular` | Singular: fail-closed runner, polynomials as Singular text, `check_basis` ((G'1)-(G'3)) | standard library, Singular |
+| `qslib.exact` | rationals, residues mod p, rational reconstruction, primality, sympy <-> flint; prime lists, CRT, multi-modular reconstruction with hold-out primes, Pade mod p | sympy / python-flint only in the converters and in `rational_function` |
+| `qslib.lanes` | import an engine from a lane directory by path, pinned by sha256 | standard library |
 | `qslib.acceptance` | acceptance tests of `PROBLEM_STATEMENT.md` for a closed-form candidate | jax, numpy |
 | `qslib/cluster/gen_solve.sh` | generic cluster driver: generator, then msolve on each target, honest exit status | bash, python3, msolve |
 | `qslib.engines` | reference jet engines: `pline`, `pcross`, `axis` (M35: symmetry line and axis-type point, vacuum and pressure), `jetsys` (M36: generic points of U) | python-flint (`jetsys`: numpy) |
@@ -58,18 +62,91 @@ else:
 msolve.extend_input("base.ms", "next.ms", equations=["nr2"], target="ni2")   # append a proved target as an equation
 msolve.lint_file("old.ms").summary()            # 'OK' | 'WARN: ...' | 'ERROR: coefficient-not-first x3, ...'
 msolve.read_answer("cluster/x.answer", mode="g1")       # the same Answer for a file from the cluster
+
+# provenance: print this line, not your own, so that every log names the input and the build
+run.summary()      # 'BASIS (g2, 7 elements); input sha256 1f0c3a..; msolve 0.11.0 /usr/bin/msolve; 1.2 s; peak 0.05 GB'
+run.input_sha256, run.executable_path, run.version     # version: '0.11.0', or '0.11.0+dev' for master (-V says 0.11.0)
+msolve.run_msolve(path, timeout=600, elim=2, elim_drl=0,
+                  executable=os.path.expanduser("~/opt/msolve-master-v3/bin/msolve"))   # no ~ expansion inside
+#   --elim-drl k: development builds only (ValueError for 0.11.0); master's default changes -e runs; 0 = 0.11.0's
 ```
 
 Command line (exit status in brackets):
 
     python -m qslib.msolve lint FILE...                    [1 if a file is outside the strict format]
     python -m qslib.msolve answer FILE [--mode g1|g2|solve]  [3 for NO ANSWER]
-    python -m qslib.msolve run FILE --timeout S [--mode ..] [--threads N] [--pairs M] [--elim K]   [3 for NO ANSWER]
+    python -m qslib.msolve run FILE --timeout S [--mode ..] [--threads N] [--pairs M] [--elim K] [--elim-drl K]
+                                                           [3 for NO ANSWER, also for an option the binary lacks]
+    python -m qslib.msolve version [--msolve EXE]          prints e.g. '0.11.0+dev ~/opt/msolve-master-v3/bin/msolve'
+                                                           ($HOME as ~)  [3 if msolve cannot be run]
+
+`run` prints per target the input's sha256, the lint verdict, the command, a line `msolve: <build> <binary>`, exit
+status, time, peak memory and the head of the answer.
 
 `ans.is_unit` raises `NoAnswerError` when there is no answer, and `bool(ans)` is an error: a failed run cannot be read
 as "not the unit ideal". `run_msolve` lints the input first (an input with errors is not run), removes a stale output
 file, sets `OMP_NUM_THREADS` for the child, kills the process group at the timeout, and accepts the output only if
 msolve exited with status 0 and the output is complete (as many elements as its header announces, closed by `]:`).
+
+### Reading `-P 1` answers: parametrisations and Galois orbits
+
+```python
+ans = msolve.run_msolve(path, timeout=600, mode="solve", param=1).answer
+par = ans.parametrization()      # None: no solution, infinitely many, or char 0 without -P;  NoAnswerError: no answer
+                                 # or a malformed (truncated) parametrisation;  ValueError: a Groebner-basis mode
+par.variables, par.linear_form, par.degree, par.eliminant, par.denominator, par.numerators   # as msolve printed them
+par.coordinates()                # {x: (num, den)}: x = num(theta) / den(theta) on w(theta) = 0, coefficient lists
+for o in msolve.galois_orbits(par, check=polys, variables=names):   # mod p only (python-flint)
+    o.degree, o.factor, o.coordinates    # coordinates in F_p[theta]/phi; verified by substitution into `polys`
+```
+
+msolve's convention (pinned by `tests/test_msolve_live.py`, msolve 0.11.0): x_i = -v_i(theta) / (c_i den(theta)) for
+the printed variables but the last, which is theta itself (the minus sign: on x^2 + y - 3, y^2 - 2x - 1 mod 65521 it
+prints 1/2 - y^2/2 for x = (y^2 - 1)/2). msolve may REORDER the variables (x^2, y - 1 gives ['y', 'x']); when no
+variable separates the solutions it ADDS a last variable `A` (linear form non-zero before the last; theta = A =
+-(lf_1 x_1 + ...)/lf_n, observed; an input variable named A then appears twice). It parametrises the radical:
+`par.degree` counts with multiplicity, `par.n_points` = deg w does not (x^2, y - 1: 2 and 1). In characteristic p,
+solve mode prints the parametrisation even without `-P`. `galois_orbits(..., check=...)` raises ValueError if a
+coordinate does not satisfy the equations, so a misread convention cannot pass silently. Replaces M40's
+`m40_point.parse_param` / `solve_points` and M68's `m68lib.parse_rur` (both tried both signs).
+
+## Usage: `qslib.singular`
+
+```python
+from qslib import singular
+
+script = "\n".join([singular.ring(0, ["x", "y"], params=["t"]),       # 'ring r = (0,t), (x,y), dp; short = 0;'
+                    singular.ideal(polys, ["x", "y", "t"], name="I"),   # flint / sympy / dicts / strict strings
+                    "ideal G = std(I);",
+                    singular.emit("G", "G"), singular.emit("n", "size(G)")])
+run = singular.run(script, timeout=600, max_rss_gb=5, cores="12-15", log_path="x.log")
+if run.ok:                         # else run.reason; run.values raises SingularError
+    run.values["G"]                # string(G), polynomials with * and ^ (qslib.msolve.parse_polynomial reads them)
+run.summary()                      # 'OK; script sha256 ..; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.02 GB'
+ring_text, ideal_text = singular.from_msolve_input("swarm/<lane>/runs/a.ms")    # replaces the lanes' ms2sing.py
+chk = singular.check_basis(G, F, char=0, variables=names, order="dp", params=(), both_ways=True)
+chk.is_gb, chk.F_in_G, chk.G_in_F, chk.holds   # (G'1), (G'2), (G) in (F); holds raises if Singular did not finish
+```
+
+The runner is fail-closed: Singular carries on after an error (`   ? ...` lines, exit status 0) and after an
+allocation failure ("trying to restart": X41's generic10Q_dp went on with an empty basis and printed its success
+markers). `run.ok` needs exit status 0, no kill (timeout, the RSS watchdog `max_rss_gb`, the output limit), the end
+marker the runner appends as the last line, no `?` line and no fatal text (`singular.FATAL`) in standard output or
+error, and every `emit` block complete and printed once. No `ulimit -v` is set (K31); standard input is closed (a
+script without `quit;` would wait on it). `short = 0` is per ring: `ring()` and `emit()` set it. (G'3) of M85's
+`frecon.py` is `check_basis(G mod q, F mod q, char=q)` at a hold-out prime. With `params`, `check_basis` decides
+over the field Q(params): true for all but finitely many parameter values, silent at the others ((t*x) = (x) over
+Q(t)); put the parameters among the variables for a statement over Q[params]. Pitfalls the runner does not catch:
+`--no-warn` hides two warnings that change the meaning of a hand-written script: an invalid characteristic
+(`ring r = 65520, ...` silently computes mod 32003; `ring()` refuses non-primes) and `reduce` modulo an ideal
+without the standard-basis attribute (not a normal form; a zero remainder still proves membership). An ideal
+named like a ring variable (`ideal I = I - 1;`) shadows that variable while its generators are read, silently:
+`ideal()`, `ring()` and `from_msolve_input` refuse such names, `check_basis` uses `QSLIB_` names of its own.
+Referees may use the runner for running and parsing (the user's decision of 24 Nov); the mathematics of their checks
+stays in their own code (K57).
+Command line: `python -m qslib.singular run SCRIPT --timeout S [--max-rss-gb G] [--log FILE]` (exit status 3 if not
+ok). Replaces the lanes' `singrun.py` copies, M83's `chartlib.singular` (which used `ulimit -v`), X41's
+`singular_log_audit.py`, the `pstr`/`qstr`/`sing_poly` converters and the G'1-G'3 code of M85's `frecon.py`.
 
 ## Usage: `qslib.exact`
 
@@ -82,7 +159,26 @@ exact.is_prime(2**31 - 1)                  # deterministic below 3.3e24
 names, terms, modulus = exact.poly_terms(f)   # f: flint mpoly, sympy expression / Poly, or dict with variables
 exact.sympy_to_flint(expr, ["x", "y"])     # fmpq_mpoly; with modulus=p an nmod_mpoly
 exact.flint_to_sympy(f)
+
+# multi-modular reconstruction
+exact.primes_below(2**31, 20)              # the 20 largest primes below 2^31, descending (exclude=... skips some)
+exact.crt([2, 3], [5, 7])                  # (17, 35)
+rec = exact.reconstruct(data, crt_primes, holdout_primes, required=(65521,), structure=None)
+#   data {p: {key: residue}} (a missing key is 0); structure {p: hashable} or p -> hashable (e.g. leading monomials):
+#   primes off the strict majority are DROPPED and listed (rec.dropped)
+rec.ok             # False if a key fails, a hold-out prime disagrees or divides a denominator, a key is non-zero at a
+                   # hold-out prime only, a required prime is dropped or missing, or no hold-out prime is left
+rec.values, rec.failures, rec.problems, rec.dropped, rec.missing, rec.modulus_bits, rec.max_bits, rec.summary()
+rec.height_profile()       # {n: keys confirmed with the first n CRT primes}: growth = size, flat = form (M85)
+exact.rational_function(ts, vals, p, holdout=8)   # Pade mod p: (num, den) coefficient lists, or None; every sample
+                                                  # (the hold-out ones included) must be reproduced
 ```
+
+A reconstruction is a candidate over Q validated at the hold-out primes: a CLAIM; it becomes exact only after a check
+over Q (`singular.check_basis`, or an identity). `required=(65521,)` is the default because M83's referee (Errors 2)
+found the validation prime 65521 among the "harmless" dropped primes; pass `required=()` when no prime is required.
+Replaces the `ratrec`/`crt` copies of M83 (`trecon.py` and three siblings), M85 (`frecon.py`, `hprofile.py`, ...),
+M56, M80's referee, the prime lists of M72, M83, M85 and M40, and the Pade of M68 and of X38's `padedeg.py` copies.
 
 ## Usage: `qslib.acceptance`
 
@@ -115,7 +211,10 @@ Runs the generator, then msolve on each target (linted first) with the timeout, 
 prints per target sha256, the linter's verdict, the command, exit status, seconds, peak memory and the head of the
 answer. Exit status 0 only if every target has an answer; 1 if any target has none (timeout, crash, kill, empty or
 truncated output, missing, stale or rejected input); 2 if the generator failed. So `afternotok` fires and a
-"COMPLETED" job holds every answer. It finds `qslib` from its own location (no `PYTHONPATH` needed).
+"COMPLETED" job holds every answer. It finds `qslib` from its own location (no `PYTHONPATH` needed). Each target's
+block names the msolve build and binary (`msolve: 0.11.0+dev ~/opt/...`). The header line names them too once
+`swarm/M90/gen_solve.patch` is applied (`python -m qslib.msolve version`); before that it shows `msolve -V`, which
+says 0.11.0 for master as well. For `--elim-drl` with master pass `-x "--elim-drl 0"`.
 
 ## Usage: `qslib.engines`
 
@@ -153,6 +252,26 @@ All of these are statements modulo one prime, on slices, or numerical: regressio
 the suite: stage-11 results (generation takes more than 15 minutes), M18's stage-10 jets, M31's engine as a library
 module (it divides by g0; it stays the cross-check in its lane). python-flint keeps polynomial contexts for the life
 of the process (about 40 MB per slice): run many slices in separate processes, as `tests/engine_checks.py` does.
+
+## Engines outside the library
+
+Engines that lanes import from lane directories. They stay where they are (the user's decision of 24 Nov: pin, not
+copy): their lanes are finished, they serve as each other's second engine, and a copy would make two versions.
+`tests/test_lane_engines.py` pins the sha256 of each file (skipped where it is missing), so an edit fails the suite:
+re-run the engine's cross-checks before updating a pin. Import them with `qslib.lanes.load(path, sha256=<prefix>)`
+(a unique module name, the hash checked) instead of `sys.path.insert`: `m46lib.py` exists twice (M49 has an older,
+unpinned copy) and `import *` rebinds module-level paths (K31). Importer counts: files under `swarm/` and `rounds/`
+that import the module, all rounds, 24 Nov.
+
+| File (sha256 prefix) | What it computes | Importers | Caveats | Second engine |
+|---|---|---|---|---|
+| `swarm/M31/qexp.py` (8c026667df2f2b01) | M31's exporter of the line system of (AX) over Q, (h0, g0, s0) numeric or symbolic | 71 files, 21 lanes | divides by g0 (pivots rational x g0: Fact E, an equivalence for g0 != 0; fact [8da8c3b8]) | `e50.py` |
+| `swarm/M50/e50.py` (9fbc32a2e5618afb) | an independently written exporter of the raw (AX)(i) conditions (K38 style), F_p or Q, points or lines | 17 files, 7 lanes | method and formulas shared with qexp by design (fact [4031ca90], partial) | `qexp.py` |
+| `swarm/M40/m40_engine.py` (fe4278818798cece) | M40's invariant stage-L jets at an axis-type point and the linearised odd system, mod p | 47 files, 7 lanes | first order in the odd directions only; imports `swarm/M21/gen21.py`, which imports `lib21.py` and `swarm/M16/vj.py` (pinned too); fact [388e24d8] is a CLAIM | CORE10 (`m46lib.py`), through nr2 = q/2, ni2 = -r/2 (fact [e78f3c05], M89) |
+| `swarm/M40/m40_point.py` (2464a35fd2947d69) | msolve parametrisations and Galois orbits of M40's systems | 31 files, 5 places | tries both signs: use `msolve.galois_orbits` for new code | - |
+| `swarm/M40/m40_red.py` (a6e2f0ab3a46cc94) | constant-pivot elimination of even kernel coordinates; the odd matrix | 27 files, 5 lanes | F_p; constant pivots only, parameters never eliminated | - |
+| `swarm/M46/m46lib.py` (63706a49b4d4c6c1) | the symbolic stage-10 core CORE10 of (AX)(i), its B-layers, charts, Singular text | 73 files, 15 places | reads `rounds/R8/cluster_out/M43_CORE10/coresym_L10.json.gz` and checks its sha256 (pinned too); put `swarm/M46` first or use `lanes.load` | M40's engine; M50's own core (same ideal, [ec89daa4]) |
+| `swarm/M56/m56_qmodel.py` (0d728409bf28b743) | M40's stage-9 model with (h, g, s) symbolic, lifted to Q by CRT | 1 file (M70) | one check prime in its CRT; imports `m40_engine` and `swarm/M40/m40_crt.py` (pinned) | - |
 
 ## msolve format pitfalls (msolve 0.11.0; master)
 
@@ -219,14 +338,20 @@ Reading the answer (the details behind `rules/COMMON.md`, msolve; not re-tested 
   in (2^15, 2^16) is sound, a non-unit answer is not (`Run.probabilistic`). `-m <pairs>` caps the pairs per F4 matrix:
   same basis, less memory.
 - Locally, two symbolic parameters at stage 10 usually exceed 3 GB within minutes: prepare a cluster request.
-- Singular as the second engine: it reads `x^2/3` as `x^(2/3)` and carries on after an error; give it
-  `(2/3)*x^2`, and require that its output holds no `?` line (`tests/test_msolve_live.py`, `singular_basis`).
+- Master (`0.11.0+dev`): record the binary (`Run.summary()`, `python -m qslib.msolve version`); for `-e` runs set
+  `--elim-drl` explicitly (`run_msolve(elim_drl=0)` is 0.11.0's computation; master's default 2 is another one).
+- `-P 1` answers: "Reading `-P 1` answers" above (sign, reordered and added variables, multiplicities).
+- Singular as the second engine: it reads `x^2/3` as `x^(2/3)` and carries on after an error; use `qslib.singular`
+  (`poly` writes `(2/3)*x^2`; `run` fails closed on `?` lines and fatal texts).
 
 ## Tests
 
-    MALLOC_ARENA_MAX=2 swarm/sw run <ID> -m pytest -q qslib/tests            # whole suite, 2.5 minutes
-    MALLOC_ARENA_MAX=2 swarm/sw run <ID> -m pytest -q qslib/tests --deselect qslib/tests/test_engines.py   # 35 s
+    MALLOC_ARENA_MAX=2 swarm/sw run <ID> -m pytest -q qslib/tests            # whole suite, about 3 minutes
+    MALLOC_ARENA_MAX=2 swarm/sw run <ID> -m pytest -q qslib/tests --deselect qslib/tests/test_engines.py   # 45 s
     python -m pytest -q qslib/tests/test_msolve_format.py                    # no msolve, no jax: under a second
+
+Measured: 240 tests in 172 s on two cores (11-24, before M90); 322 tests in 168 s on four cores (11-24, M90); most of
+the time is `test_engines.py`.
 
 JAX under a 3 GiB address-space limit aborts unless malloc arenas are
 capped; `qslib.acceptance` does this itself at its first use of JAX, the variable covers scripts that use JAX before.
@@ -237,12 +362,22 @@ the binary: msolve master also answers `-V` with 0.11.0, and `msolve_version` re
 
 | File | Tests |
 |---|---|
-| `tests/test_exact.py` | `qslib.exact`; primality against flint, conversions round trip |
-| `tests/test_msolve_format.py` | parser, linter (every code), writer (round trips, fault injection of the self-check), answer parser (every NO ANSWER case), `vdim`, command line |
-| `tests/test_msolve_live.py` | writer -> msolve = Singular `std` at two primes and over Q; tolerated inputs; the pitfall table; runner (crash, spin, timeout, stale and truncated output, the `OMP_NUM_THREADS` trap) |
+| `tests/test_exact.py` | `qslib.exact`; primality against flint, conversions round trip; CRT, `reconstruct` (random rationals back exactly; too few primes; a wrong hold-out residue, an unlucky or missing 65521, a key only at a hold-out prime: not ok), Pade (a known function back, a planted wrong sample refused) |
+| `tests/test_msolve_format.py` | parser, linter (every code), writer (round trips, fault injection of the self-check), answer parser (every NO ANSWER case), `vdim`, command line; `-P 1` outputs (char p, char 0, added `A`, zero numerator, malformed ones) |
+| `tests/test_msolve_live.py` | writer -> msolve = Singular `std` at two primes and over Q; tolerated inputs; the pitfall table; runner (crash, spin, timeout, stale and truncated output, the `OMP_NUM_THREADS` trap); provenance (hash, binary, a stub master build, `--elim-drl` refused for 0.11.0, bounded probes); parametrisations (the sign, rational points and a quadratic orbit, a double root, an added variable, reordering, empty, positive-dimensional, over Q, truncated) |
+| `tests/test_singular.py` | `qslib.singular`: errors, fatal texts (X41's log), early stop, spin, memory hog, exit status, signal, output limit; `poly` round trips through Singular (rationals, coefficients above 2^64); `check_basis` against msolve's bases (two primes and Q), a non-basis, a missing generator, over Q(t) |
+| `tests/test_lane_engines.py` | the sha256 pins of "Engines outside the library"; `qslib.lanes.load` |
 | `tests/test_acceptance.py` | helical, Solov'ev, Landreman fields; coordinate map against the Cartesian form; Killing defect on synthetic samples |
 | `tests/test_cluster_driver.py` | `gen_solve.sh` on tiny inputs: exit status 0 / 1 / 2, stale and rejected targets |
-| `tests/test_engines.py` (+ `engine_checks.py`, `data/`) | the regression table of "Usage: `qslib.engines`"; flint-heavy checks in subprocesses; needs the lane directories `swarm/M31`, `swarm/M35/review_checks`, `swarm/M16` for the second engines (skipped without them) |
+| `tests/test_engines.py` (+ `engine_checks.py`, `data/`) | the regression table of "Usage: `qslib.engines`"; flint-heavy checks in subprocesses; needs the lane directories `swarm/M31`, `swarm/M35/review_checks`, `swarm/M16` for the second engines (skipped without them); the `axis` command line exits 3 when it writes nothing |
+
+## Exit status of the command lines
+
+0: an answer (or, for a generator, its files written); 3: NO ANSWER (`qslib.msolve run|answer|version`,
+`qslib.singular run`, `qslib.engines.axis` with no condition left); 1: `qslib.msolve lint` found an error,
+`gen_solve.sh` had a target without answer; 2: `gen_solve.sh`'s generator failed (argparse: a usage error);
+64: `gen_solve.sh` usage. A script that ends without an answer should exit non-zero likewise, so that a cluster job
+does not end COMPLETED (K37).
 
 ## Adding to the library
 

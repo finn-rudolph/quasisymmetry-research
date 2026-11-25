@@ -1,4 +1,4 @@
-Last updated 2026-11-24 16:48 by the round-10 close review (Claude Opus 5.5)
+Last updated 2026-11-24 20:25 by the referee of M90 (Claude Opus 5.5)
 
 # Knowledge base: index (read by every agent at start)
 
@@ -23,7 +23,7 @@ Entry format in the topic files (omit "Reopen if" when it does not apply):
     - Reopen if: <what would make the approach worth trying again>
 
 Rules: rewrite, do not append (no "Update" bullets; history is in git); change the index line with the entry; a new
-entry only when none fits (next free K85); superseded entries are deleted, with a row in `review_log.md` (reason, what
+entry only when none fits (next free K86); superseded entries are deleted, with a row in `review_log.md` (reason, what
 superseded them, the commit that still holds the text); every index line states its scope. Tags: [AX] (AX)-family incl.
 (AX0), (AX_p); [Q5] general case; [sym]; [W] closed lines; [constr]; [real]; [pressure]; [GB] Gröbner/F4; [msolve];
 [cert] over Q; [num]; [census]; [engine] second engines; [cluster]; [tool]; [brief]; [review]; [git].
@@ -53,10 +53,12 @@ superseded them, the commit that still holds the text); every index line states 
   first's pivot labels, polynomial by polynomial (exact, M62), else at the ideal level (equal vdim is no test: a
   one-coefficient fault kept vdim 536); a matcher that compares polynomials as a set passes a swap across stages.
   K57, K23, K40.
-- Checkers that pass faulty input: Singular reading stdin continues after an error and still prints VERIFIED (read
-  the full output; fault-inject every checker); Singular reads `x^2/3` as `x^(2/3)`; `cleardenom` removes
-  non-monomial content silently (each one is a guard unless the quotient is already a row). Faults a test cannot see:
-  +1 on a monomial that lies in the ideal, SLP steps off the claims' dependency path, x_i * (free monomial) under a
+- Checkers that pass faulty input: Singular reading stdin continues after an error and still prints VERIFIED (read the
+  full output; fault-inject every checker); Singular reads `x^2/3` as `x^(2/3)`, reads a ring variable G in `ideal G =
+  ...` as the new empty ideal (`ideal I = I - 1` is (-1)) and replaces a non-prime characteristic by 32003 with a
+  warning only (`qslib.singular`'s `ring` / `ideal` refuse both; hand-written script text is not checked); `cleardenom`
+  removes non-monomial content silently (each one is a guard unless the quotient is already a row). Faults a test cannot
+  see: +1 on a monomial that lies in the ideal, SLP steps off the claims' dependency path, x_i * (free monomial) under a
   closedness test. Every checker prints the content hash of the file it read. K23, K31, K58, K57, K56, K65.
 - Controls and guards: a stage-L polynomial added to a stage-(L-1) control must lie outside I_(L-1) (CORE10's
   core[14] = (2h0 - g0) core[2] made a curve); a planted point checks only the writer, the guard and the parser; a
@@ -72,10 +74,12 @@ superseded them, the commit that still holds the text); every index line states 
 - Cluster jobs: "COMPLETED" can hold empty answers (internal timeouts, drivers that go on after an OOM, a wrapper that
   swallows the exit status); check a driver's target list against the statement; a job chained with `afterany` on a
   check also runs when the check failed (test for "CHECK OK"). Which engine computed: msolve master answers `-V` with
-  0.11.0 (record the binary path; a master answer is not a 0.11.0 cross-check). The checkpoint driver refuses another
-  command on an existing `<outdir>/<tag>` (exit 4), but a directory started before 11-23 21:31 restores the old run
-  whatever input, options or build a resubmission gives (one tag per command). `swarm/sw run` sets a HARD memory
-  limit that a script cannot lift (`_nolimit` fails silently). K37, K62, K31, K81, K82.
+  0.11.0 (record build and binary: `Run.summary()`; a master answer is not a 0.11.0 cross-check). msolve's `-P 1`
+  output has a minus sign, reordered and added variables, and the radical's eliminant: `Answer.parametrization()`
+  (K85). The checkpoint driver refuses another command on an existing `<outdir>/<tag>` (exit 4), but a directory
+  started before 11-23 21:31 restores the old run whatever input, options or build a resubmission gives (one tag per
+  command). `swarm/sw run` sets a HARD memory limit that a script cannot lift (`_nolimit` fails silently). K37, K62,
+  K31, K81, K82, K85.
 - Workstation: `from <other lane's module> import *` rebinds module-level paths; `pkill -f` / `pgrep -f` match their
   own command line (kill by PID; wait loops: `rules/COMMON.md`, Setup); msolve called directly under `ulimit -v`
   without `OMP_NUM_THREADS` crashes at start, and python-flint under `ulimit -v` fails at a third or less of the
@@ -182,15 +186,20 @@ superseded them, the commit that still holds the text); every index line states 
 - K29 [engine] Cross-check exporters by F_p spans per stage at random parameters, not by an expected linear ideal at
   a point (referee findings, M31, M34).
 - K30 [num] The surface-free test T is a necessary filter for fields without flux label; never minimise it (L1, L4).
-- K31 [tool] Workstation pitfalls: Singular under ulimit and its syntax traps, msolve under `ulimit -v` without
-  `OMP_NUM_THREADS` (start-up SIGSEGV), FLINT under `ulimit -v` (fails at 0.8-1.3 GB resident; `swarm/sw run` caps
-  resident memory by cgroup since 23 Nov), JAX / numpy caps, `pkill -f`, `import *`; the workstation suspends (wall
-  clock jumps; report CPU time).
+- K31 [tool] Workstation pitfalls: Singular under ulimit and its syntax traps (silent: an identifier that shadows a
+  ring variable, an invalid characteristic replaced by 32003; run it through `qslib.singular.run`), msolve under
+  `ulimit -v` without `OMP_NUM_THREADS` (start-up SIGSEGV), FLINT under `ulimit -v` (fails at 0.8-1.3 GB resident;
+  `swarm/sw run` caps resident memory by cgroup since 23 Nov), JAX / numpy caps, `pkill -f`, `import *`; the
+  workstation suspends (wall clock jumps; report CPU time).
 - K38 [engine] Cheap second engine: Cartesian PDE residuals of a normal-form engine's fields (M35; M50's e50);
   symbolic when it is parametrised by the line functions ((L13) in 0.2 s, M71); per-variable fraction-free
   multipliers leave spurious complex factors.
 - K39 [msolve] Whitelist-lint every msolve input (pitfalls above; msolve 0.11.0; master still misreads 11 forms).
-- K40 [msolve][engine] A shared library is a common mode: keep one leg off `qslib`, and lint that leg too.
+- K40 [msolve][engine] A shared library is a common mode: keep one leg off `qslib` (msolve, and Singular's converters
+  and `check_basis` since M90; the runner alone is allowed), and lint that leg too.
+- K85 [msolve] msolve `-P 1`: x_i = -v_i(theta)/(c_i den(theta)), reordered variables, an added variable `A`, w of
+  the radical (deg w = distinct points): read with `Answer.parametrization()`, check with `galois_orbits(check=)`
+  (0.11.0, 2-3 variables; exact, pinned by tests).
 - K42 [AX][GB] (AX)(i) eliminates with constant x monomial pivots through stage 10 (CORE10; M50's pipeline gives it
   exactly, M62): the symbolic core (113 s) and lines are cheap and exact; specialise the core for families. Why: the
   per-stage blocks have single 2-jet leading entries (M64); other pivot rows meet g0 + 8m(h0+s0)-type guards. M40's
@@ -230,7 +239,8 @@ superseded them, the commit that still holds the text); every index line states 
   memory; job logs); judge by CPU time; second prime in (2^15, 2^16) for `-l 44`.
 - K81 [msolve][cluster] msolve master 0ae16f24: the same F4 run 4-6x faster on two lines, 3x on the IIA10W plane (job
   log), +30-65 % memory (symbolic preprocessing 19-25x); outranks the trace and a fork; `-V` says 0.11.0;
-  `--elim-drl` on for `-e`; a master `[1]` is cross-checked on 0.11.0.
+  `--elim-drl` on for `-e` (`run_msolve(elim_drl=0)`); record the build with `Run.summary()`; a master `[1]` is
+  cross-checked on 0.11.0.
 - K82 [msolve][cluster] DMTCP checkpoints restore msolve exactly (2 tests, 4 threads, 0.11.0), same CPU type only;
   one `<tag>` per command (refused otherwise, except in directories older than 11-23 21:31); images as large as
   msolve's memory (132 GB at plane size, counted in Slurm's peak).

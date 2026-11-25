@@ -1,7 +1,7 @@
 """msolve: a strict input format (writer and linter), a runner and an answer parser.
 
 msolve 0.11 misreads many inputs SILENTLY (exit code 0 and a plausible answer, often a wrong `[1]`); the list is in
-qslib/README.md ("msolve format pitfalls") and every item is pinned by a test in tests/test_msolve_pitfalls.py.
+qslib/README.md ("msolve format pitfalls") and every item is pinned by a test in tests/test_msolve_live.py.
 This module therefore works with a whitelist: one grammar that msolve is known to read correctly.
 
     file      :=  variables '\\n' characteristic '\\n' polynomial (',\\n' polynomial)* '\\n'
@@ -18,10 +18,14 @@ Public functions:
     extend_input(src, dst, equations=(), guards=(), target=None)   append equations to an existing strict file
     parse_input(text), lint_text(text), lint_file(path)            strict parser / linter (LintReport)
     parse_polynomial(text, variables)                              one polynomial -> {exponents: coefficient}
-    run_msolve(path, mode='g2', timeout=..., threads=1, ...)       runs msolve; returns a Run with a parsed Answer
+    run_msolve(path, mode='g2', timeout=..., threads=1, ...)       runs msolve; returns a Run with a parsed Answer,
+                                                                   the input's sha256 and the binary (Run.summary())
     parse_answer(text, mode=None), read_answer(path, mode=None)    Answer: UNIT, BASIS, SOLUTIONS or NO_ANSWER
+    Answer.parametrization(), galois_orbits(par, check=...)        msolve -P 1: x_i = -v_i(theta)/(c_i den(theta))
     vdim(leading_monomials, variables)                             dimension of the quotient from a leading ideal
+    msolve_version(executable), display_path(path)                 '0.11.0' / '0.11.0+dev'; a path with ~ for $HOME
 Command line:  python -m qslib.msolve lint FILE... | answer FILE [--mode g1|g2|solve] | run FILE --timeout S [...]
+               | version [--msolve EXE]
 
 Evidence level of what msolve says: a `[1]` modulo one prime is a CLAIM (rules/COMMON.md); two primes are the minimum.
 Only the standard library is needed for parsing, linting, running; polynomial objects (python-flint, sympy) are
@@ -35,6 +39,7 @@ import os
 import re
 import resource
 import select
+import shutil
 import signal
 import subprocess
 import sys
@@ -46,7 +51,8 @@ from . import exact
 
 __all__ = ["UNIT", "BASIS", "SOLUTIONS", "NO_ANSWER", "Issue", "LintReport", "ParsedInput", "WrittenInput", "Answer",
            "Run", "NoAnswerError", "parse_input", "parse_polynomial", "lint_text", "lint_file", "format_input", "write_input",
-           "extend_input", "run_msolve", "parse_answer", "read_answer", "vdim", "msolve_version"]
+           "extend_input", "run_msolve", "parse_answer", "read_answer", "vdim", "msolve_version", "display_path",
+           "Parametrization", "Orbit", "galois_orbits"]
 
 INT32_LIMIT = 2**31          # msolve: characteristic < 2^31; a first-written coefficient >= 2^31 is truncated
 MAX_EXPONENT = 32767         # msolve stores exponents in 16 bits (x^65536 is read as x^0); we stay below 2^15
@@ -625,7 +631,8 @@ class Answer:
     char, variables, order: from msolve's header (GB modes); `eliminated` = number of eliminated variables (`-e`).
     basis    : GB modes: the elements as msolve printed them (leading monomials for 'g1').
     dimension: solve mode: -1 no solution, 0 finitely many, 1 infinitely many (msolve does not say more).
-    degree   : solve mode with a printed parametrisation: number of solutions with multiplicity."""
+    degree   : solve mode with a printed parametrisation: number of solutions with multiplicity.
+    raw      : solve mode with a parametrisation: the output text (read by parametrization()); not compared."""
     status: str
     mode: str | None = None
     reason: str = ""
@@ -636,6 +643,7 @@ class Answer:
     basis: tuple = ()
     dimension: int | None = None
     degree: int | None = None
+    raw: str = dataclasses.field(default="", repr=False, compare=False)
 
     @property
     def ok(self) -> bool:
@@ -679,6 +687,19 @@ class Answer:
             raise ValueError("elimination needs a Groebner-basis mode")
         gone = set(self.variables[:self.eliminated])
         return tuple(g for g in self.basis if not gone.intersection(re.findall(_NAME, g)))
+
+    def parametrization(self):
+        """The rational parametrisation of the solutions printed in solve mode (msolve -P 1; in characteristic p
+        msolve prints it in solve mode anyway): a Parametrization, or None when there is none (no solution,
+        infinitely many, or characteristic 0 without -P).  NoAnswerError if there is no answer or the printed
+        parametrisation is malformed (a truncated output); ValueError for a Groebner-basis mode."""
+        if self.status == NO_ANSWER:
+            raise NoAnswerError("msolve gave no answer (%s)" % self.reason)
+        if self.mode != "solve":
+            raise ValueError("a parametrisation needs solve mode (msolve without -g), not %r" % self.mode)
+        if self.status != SOLUTIONS or self.dimension != 0 or not self.raw:
+            return None
+        return _parametrization(self.raw)
 
 
 def _no(reason, mode=None):
@@ -771,7 +792,7 @@ def parse_answer(text: str, mode: str | None = None) -> Answer:
         if m:
             vs = tuple(v.strip().strip("'\"") for v in m.group(4).split(","))
             return Answer(SOLUTIONS, mode="solve", dimension=0, char=int(m.group(1)), degree=int(m.group(3)),
-                          variables=vs)
+                          variables=vs, raw=body)
         return Answer(SOLUTIONS, mode="solve", dimension=0)
     return _no("unrecognised output %r" % body[:40], "solve")
 
@@ -835,6 +856,272 @@ def vdim(leading_monomials, variables):
 
 
 # ---------------------------------------------------------------------------------------------------------------------
+# parametrisations (msolve -P 1) and Galois orbits (P4 of rounds/R11/qslib_check/PROPOSALS.md)
+# ---------------------------------------------------------------------------------------------------------------------
+
+_TOKEN = re.compile(r"\s*(?:(\[)|(\])|(,)|'([^']*)'|\"([^\"]*)\"|(-?\d+)(?:\s*/\s*(\d+)(?:\s*\^\s*(\d+))?)?)")
+
+
+def _read_nested(text):
+    """msolve's solve-mode output (closed by ':') as nested lists of int, Fraction (`a / 2^k`, `a/b`) and str;
+    ValueError if it is not exactly one such list."""
+    body = text.strip()
+    if not body.endswith(":"):
+        raise ValueError("not closed by ':'")
+    body = body[:-1]
+    pos, stack, top = 0, [], None
+    n = len(body)
+    after = "start"                  # what came last: start, open ('['), comma, item (a value or a closed list)
+    while True:
+        m = _TOKEN.match(body, pos)
+        if m is None or m.end() == pos:
+            if body[pos:].strip():
+                raise ValueError("unexpected text at %d: %r" % (pos, body[pos:pos + 20]))
+            break
+        pos = m.end()
+        lb, rb, comma, s1, s2, num, den, exp = m.groups()
+        if lb:
+            if after == "item" or (after == "start" and top is not None):
+                raise ValueError("a list where a separator is expected, at %d" % pos)
+            new = []
+            if stack:
+                stack[-1].append(new)
+            else:
+                top = new
+            stack.append(new)
+            after = "open"
+        elif rb:
+            if not stack or after == "comma":
+                raise ValueError("unbalanced ']' or ',]' at %d" % pos)
+            stack.pop()
+            after = "item"
+        elif comma:
+            if not stack or after != "item":
+                raise ValueError("misplaced ',' at %d" % pos)
+            after = "comma"
+        else:
+            if not stack or after == "item":
+                raise ValueError("a value where a separator is expected, at %d" % pos)
+            after = "item"
+            if s1 is not None or s2 is not None:
+                val = s1 if s1 is not None else s2
+            elif den is None:
+                val = int(num)
+            else:
+                d = int(den) ** int(exp) if exp is not None else int(den)
+                val = Fraction(int(num), d)
+            stack[-1].append(val)
+        if pos >= n:
+            break
+    if stack or top is None:
+        raise ValueError("unbalanced brackets")
+    return top
+
+
+@dataclasses.dataclass(frozen=True)
+class Parametrization:
+    """A rational parametrisation printed by msolve in solve mode (`-P 1`): the solutions are the points
+
+        w(theta) = 0,   x_i = -v_i(theta) / (c_i * den(theta))   for the first len(variables) - 1 variables,
+
+    and theta is the value of the LAST printed variable (pinned by tests/test_msolve_live.py on msolve 0.11.0).
+
+    char        : the characteristic
+    variables   : as msolve PRINTED them: msolve may reorder the input variables (e.g. ['y', 'x']) and, when no
+                  variable separates the solutions, adds a last variable 'A' (then the linear form has non-zero
+                  coefficients before the last; A is not an input variable, and theta = A = -(lf_1 x_1 + ... +
+                  lf_{n-1} x_{n-1}) / lf_n, as observed).  An input variable named A then appears twice.
+    linear_form : the printed linear form (coefficients over `variables`)
+    degree      : number of solutions counted with multiplicity (msolve's count)
+    eliminant   : w, coefficient list, low degree first; deg w = number of distinct solutions over the algebraic
+                  closure: msolve parametrises the radical (x^2, y - 1: degree 2, w = theta)
+    denominator : den (1 in characteristic p; w' in characteristic 0)
+    numerators  : v_i, one coefficient list per variable of variables[:-1];  scales: c_i (1 in characteristic p)
+    Coefficients are Python ints as printed (residues in [0, p) in characteristic p)."""
+    char: int
+    variables: tuple
+    linear_form: tuple
+    degree: int
+    eliminant: tuple
+    denominator: tuple
+    numerators: tuple
+    scales: tuple
+
+    @property
+    def added_variable(self) -> bool:
+        """True if msolve added the last variable (a linear form other than the last variable alone)."""
+        return any(self.linear_form[:-1])
+
+    @property
+    def input_variables(self) -> tuple:
+        """The variables of the input that the parametrisation gives (in msolve's printed order)."""
+        return self.variables[:-1] if self.added_variable else self.variables
+
+    @property
+    def n_points(self) -> int:
+        """deg w: the number of distinct solutions over the algebraic closure."""
+        return len(self.eliminant) - 1
+
+    def coordinates(self) -> dict:
+        """{variable: (numerator, denominator)} with x = numerator(theta) / denominator(theta) on w(theta) = 0,
+        coefficient lists low degree first (reduced mod p in characteristic p; integers in characteristic 0), for
+        every input variable: x_i = -v_i / (c_i den) (msolve's sign), the last printed variable = theta (unless it
+        is msolve's added variable, which is left out).  ValueError for a linear form msolve is not known to print
+        (last coefficient other than 1 without an added variable)."""
+        p = self.char
+        red = (lambda c: [a % p for a in c]) if p else (lambda c: list(c))
+        out = {}
+        for name, v, c in zip(self.variables[:-1], self.numerators, self.scales):
+            den = [c * a for a in self.denominator]
+            out[name] = (_trim(red([-a for a in v])), _trim(red(den)))
+        if not self.added_variable:
+            if self.linear_form[-1] != 1:
+                raise ValueError("linear form %r: the last variable is not theta itself" % (self.linear_form,))
+            out[self.variables[-1]] = ([0, 1], [1])
+        return out
+
+
+def _trim(c):
+    c = list(c)
+    while len(c) > 1 and c[-1] == 0:
+        c.pop()
+    return c or [0]
+
+
+def _coeff_list(item, what):
+    """[deg, [c_0, ..., c_deg]] -> the list (the zero polynomial is printed [-1, [0]] in characteristic p)."""
+    if not (isinstance(item, list) and len(item) == 2 and isinstance(item[0], int) and isinstance(item[1], list)
+            and all(isinstance(a, int) for a in item[1])):
+        raise ValueError("%s is not [degree, [coefficients]]" % what)
+    deg, co = item
+    if (deg >= 0 and len(co) != deg + 1) or (deg < 0 and any(co)):
+        raise ValueError("%s: degree %d with %d coefficients" % (what, deg, len(co)))
+    return tuple(co) if deg >= 0 else (0,)
+
+
+def _parametrization(text):
+    """Parametrization from the text of msolve's solve-mode output; NoAnswerError if it is malformed."""
+    try:
+        top = _read_nested(text)
+        if not (isinstance(top, list) and len(top) >= 2 and top[0] == 0 and isinstance(top[1], list)):
+            raise ValueError("not [0, [...]]")
+        head = top[1]
+        if len(head) != 6:
+            raise ValueError("the parametrisation has %d parts, not 6" % len(head))
+        char, nv, deg, variables, lf, rest = head
+        if not (isinstance(char, int) and isinstance(nv, int) and isinstance(deg, int)
+                and isinstance(variables, list) and len(variables) == nv and all(isinstance(v, str) for v in variables)
+                and isinstance(lf, list) and len(lf) == nv and all(isinstance(a, int) for a in lf)):
+            raise ValueError("malformed header")
+        if not (isinstance(rest, list) and len(rest) == 2 and rest[0] == 1 and isinstance(rest[1], list)
+                and len(rest[1]) == 3):
+            raise ValueError("malformed body")
+        w, den, pars = rest[1]
+        w, den = _coeff_list(w, "the eliminant"), _coeff_list(den, "the denominator")
+        if not isinstance(pars, list) or len(pars) != nv - 1:
+            raise ValueError("%s numerators for %d variables" % (len(pars) if isinstance(pars, list) else "no", nv))
+        nums, scales = [], []
+        for i, item in enumerate(pars):
+            if not isinstance(item, list) or len(item) not in (1, 2):
+                raise ValueError("numerator %d is malformed" % (i + 1))
+            nums.append(_coeff_list(item[0], "numerator %d" % (i + 1)))
+            c = item[1] if len(item) == 2 else 1
+            if not isinstance(c, int) or c == 0:
+                raise ValueError("numerator %d has a bad scale %r" % (i + 1, c))
+            scales.append(c)
+        if char and (len(top) != 2):
+            raise ValueError("unexpected parts after the parametrisation")
+        if len(w) < 2 or w[-1] == 0:
+            raise ValueError("the eliminant has no positive degree")
+    except ValueError as e:
+        raise NoAnswerError("malformed parametrisation in msolve's output (%s)" % e) from None
+    return Parametrization(char, tuple(variables), tuple(lf), deg, w, den, tuple(nums), tuple(scales))
+
+
+@dataclasses.dataclass(frozen=True)
+class Orbit:
+    """One Galois orbit of solutions over F_p: the irreducible factor phi of w (monic, low degree first), its
+    degree, its multiplicity in w (msolve prints w squarefree in characteristic p, so this is 1 there; multiple
+    solutions show only as Parametrization.degree > n_points), and the coordinates of the orbit's generic point
+    in K = F_p[theta]/phi: {variable: coefficient list of length deg phi}, or None if den vanishes on the orbit.
+    verified: True / False after substitution into the `check` polynomials, None without them."""
+    factor: tuple
+    degree: int
+    multiplicity: int
+    coordinates: dict | None
+    verified: bool | None
+
+
+def galois_orbits(par, check=None, variables=None) -> list:
+    """The solutions of a parametrisation over F_p grouped into Galois orbits: one Orbit per irreducible factor of
+    w (python-flint's factorisation), with the coordinates in F_p[theta]/phi.  With `check` (the input polynomials:
+    flint mpolys, sympy expressions, or dicts / strict strings over `variables`) every orbit is substituted into
+    every polynomial; ValueError if one does not vanish (a wrong system, or a parametrisation not read as msolve
+    meant it).  A degree-1 orbit is a rational point: its coordinates are lists of length 1.
+    Evidence: exact in F_p for the given parametrisation; a statement about the system mod p only."""
+    import flint
+    p = par.char
+    if not p:
+        raise ValueError("galois_orbits works over F_p; this parametrisation is in characteristic 0")
+    coords = par.coordinates()
+    P = lambda c: flint.nmod_poly([a % p for a in c], p)
+    w = P(par.eliminant)
+    polys = []
+    for f in check or ():
+        names, terms, modulus = _terms_of(f, variables)
+        if modulus is not None and modulus != p:
+            raise ValueError("a polynomial over Z/%d cannot be checked in characteristic %d" % (modulus, p))
+        missing = [nm for nm, used in zip(names, zip(*terms)) if any(used) and nm not in coords] if terms else []
+        if missing:
+            raise ValueError("the parametrisation does not give the variables %s" % ", ".join(missing))
+        polys.append((names, {m: exact.mod_p(c, p) for m, c in terms.items()}))
+    lead, factors = w.factor()
+    orbits = []
+    for phi, mult in sorted(factors, key=lambda fe: (fe[0].degree(), [int(a) for a in fe[0].coeffs()])):
+        dval = P(par.denominator) % phi
+        if dval.is_zero():
+            orbits.append(Orbit(tuple(int(a) for a in phi.coeffs()), phi.degree(), int(mult), None, None))
+            continue
+        point = {}
+        for name, (num, den) in coords.items():
+            val = (P(num) % phi) * _inverse_mod(P(den) % phi, phi) % phi
+            point[name] = val
+        verified = None
+        if polys:                         # an empty `check` verifies nothing: verified stays None
+            verified = all(_eval_mod(names, terms, point, phi, p).is_zero() for names, terms in polys)
+            if not verified:
+                raise ValueError("the parametrisation does not satisfy the equations on the orbit of degree %d "
+                                 "(wrong system, or msolve's convention read wrongly)" % phi.degree())
+        k = phi.degree()
+        out = {name: (lambda c: c + [0] * (k - len(c)))([int(a) for a in v.coeffs()]) for name, v in point.items()}
+        orbits.append(Orbit(tuple(int(a) for a in phi.coeffs()), k, int(mult), out, verified))
+    return orbits
+
+
+def _inverse_mod(a, phi):
+    g, s, _ = a.xgcd(phi)
+    if g.degree() != 0:
+        raise ZeroDivisionError("not invertible modulo the factor")
+    return s * pow(int(g.coeffs()[0]), -1, a.modulus())
+
+
+def _eval_mod(names, terms, point, phi, p):
+    import flint
+    total = flint.nmod_poly([0], p)
+    cache = {}
+    for mon, c in terms.items():
+        t = flint.nmod_poly([c], p)
+        for nm, e in zip(names, mon):
+            if e:
+                key = (nm, e)
+                if key not in cache:
+                    cache[key] = point[nm].pow_mod(e, phi)
+                t = t * cache[key] % phi
+        total = total + t
+    return total % phi
+
+
+# ---------------------------------------------------------------------------------------------------------------------
 # runner
 # ---------------------------------------------------------------------------------------------------------------------
 
@@ -852,7 +1139,12 @@ class Run:
     output_path   : where msolve wrote;   stderr_tail: the last lines msolve printed to stderr / stdout
     lint          : LintReport of the input (None if lint=False)
     probabilistic : True if probabilistic linear algebra (-l 42 / 44) was requested: then only a UNIT answer at a
-                    prime above 2^15 is sound (rules: a non-unit answer with -l 44 is not)"""
+                    prime above 2^15 is sound (rules: a non-unit answer with -l 44 is not)
+    input_sha256  : sha256 of the input file as msolve was given it (None if it could not be read)
+    executable_path: the msolve binary, resolved (PATH lookup, symbolic links); None if it was not found
+    version       : (property) msolve_version of that binary: '0.11.0', '0.11.0+dev' (a development build such as
+                    master), None if unknown.  Probed on first use, once per binary file per process.
+    summary()     : one line with status, input hash, build, binary, seconds and peak memory (for logs)"""
     answer: Answer
     command: tuple
     returncode: int | None
@@ -865,6 +1157,100 @@ class Run:
     stderr_tail: str
     lint: LintReport | None
     probabilistic: bool = False
+    input_sha256: str | None = None
+    executable_path: str | None = None
+    executable_id: tuple = dataclasses.field(default=(), repr=False, compare=False)   # (inode, size, mtime_ns)
+
+    @property
+    def version(self):
+        """msolve_version of the binary that ran ('0.11.0', '0.11.0+dev'); None if unknown, or if the file at
+        executable_path has been replaced since the run (then the build that ran cannot be told any more)."""
+        if not self.executable_path:
+            return None
+        ident = _file_id(self.executable_path)
+        if ident is None or (self.executable_id and ident != self.executable_id):
+            return None
+        return _version_of(self.executable_path, ident)
+
+    def summary(self) -> str:
+        """One line for a log: status (with the reason for NO ANSWER), the input's sha256 (16 hex digits), the msolve
+        build and binary ($HOME written as ~), wall time and peak memory, e.g.
+        'UNIT (g2); input sha256 1f0c...; msolve 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve; 12.3 s; peak 0.15 GB'."""
+        a = self.answer
+        if not a.ok:
+            status = "NO ANSWER (%s)" % a.reason
+        elif a.mode in ("g1", "g2"):
+            status = "%s (%s, %d elements%s)" % (a.status.upper(), a.mode, len(a.basis),
+                                                 ", eliminating %d" % a.eliminated if a.eliminated else "")
+        else:
+            status = "%s (solve, dimension %s%s)" % (a.status.upper(), a.dimension,
+                                                     ", degree %s" % a.degree if a.degree is not None else "")
+        if self.probabilistic and a.ok and a.status != UNIT:
+            status += " [probabilistic linear algebra: not sound]"
+        return "%s; input sha256 %s; msolve %s %s; %.1f s; peak %s" % (
+            status, (self.input_sha256 or "?")[:16], self.version or "unknown",
+            display_path(self.executable_path) if self.executable_path else "(not found)", self.seconds,
+            "%.2f GB" % (self.max_rss_kb / 2**20) if self.max_rss_kb else "?")
+
+
+def display_path(path) -> str:
+    """A path for logs that go into git: the home directory written as `~` (rules/COMMON.md, Git: no home paths), also
+    when the path is resolved and $HOME is a symbolic link (the resolved home is tried too)."""
+    path = os.fspath(path)
+    home = os.path.expanduser("~")
+    for h in dict.fromkeys((home, os.path.realpath(home) if home else "")):
+        h = h.rstrip(os.sep)
+        if h and (path == h or path.startswith(h + os.sep)):
+            return "~" + path[len(h):]
+    return path
+
+
+def _file_id(path):
+    """(inode, size, mtime_ns) of a file, or None."""
+    try:
+        st = os.stat(path)
+    except OSError:
+        return None
+    return (st.st_ino, st.st_size, st.st_mtime_ns)
+
+
+def _resolve(executable):
+    """Absolute real path of an executable (as subprocess would find it on PATH), or None."""
+    found = shutil.which(executable)
+    return os.path.realpath(found) if found else None
+
+
+def _capture(cmd, timeout=20.0, limit=1 << 20, env=None):
+    """Output (stdout and stderr, at most `limit` bytes) of a short command; None if it cannot be started or does
+    not end within `timeout` (its process group is killed).  Bounded in time and memory, so that a probe of a
+    binary that spins or floods (msolve -V under `ulimit -v` without OMP_NUM_THREADS spins) cannot hang a run."""
+    try:
+        proc = subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                                env=env, start_new_session=True)
+    except OSError:
+        return None
+    fd = proc.stdout.fileno()
+    buf, deadline, ok = b"", time.monotonic() + timeout, True
+    try:
+        while True:
+            left = deadline - time.monotonic()
+            if left <= 0 or len(buf) >= limit:
+                ok = len(buf) >= limit           # a flood: keep what was read, stop the process
+                break
+            if select.select([fd], [], [], min(left, 0.1))[0]:
+                chunk = os.read(fd, 1 << 16)
+                if not chunk:
+                    break
+                buf += chunk
+    finally:
+        if proc.poll() is None:
+            try:
+                os.killpg(proc.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+        proc.wait()
+        proc.stdout.close()
+    return buf[:limit].decode("utf-8", "replace") if ok else None
 
 
 def msolve_version(executable: str = "msolve"):
@@ -873,25 +1259,48 @@ def msolve_version(executable: str = "msolve"):
     Development builds after 0.11.0 still answer `-V` with '0.11.0' (msolve master 0ae16f24, lane M84); they are told
     apart by their help text, which lists the option `--elim-drl` that 0.11.0 lacks, and reported as '0.11.0+dev'.
     So '0.11.0' means the release itself (help text checked), which the pitfall tests pin.  The version alone does
-    not identify a build: where it matters which binary ran (a cross-check by a second build), record its path."""
-    def out(flag):
-        r = subprocess.run([executable, flag], capture_output=True, text=True, timeout=20,
-                           env=dict(os.environ, OMP_NUM_THREADS="1"))
-        return r.stdout + r.stderr
-    try:
-        m = re.search(r"(\d+\.\d+(?:\.\d+)?)", out("-V"))
-        if not m:
-            return None
-        if m.group(1) == "0.11.0" and "--elim-drl" in out("-h"):
-            return "0.11.0+dev"
-    except (OSError, subprocess.TimeoutExpired):
+    not identify a build: where it matters which binary ran (a cross-check by a second build), record its path
+    (Run.executable_path; Run.summary() prints both).  Each probe is bounded: 20 s and 1 MB of output."""
+    env = dict(os.environ, OMP_NUM_THREADS="1")
+    out = _capture([executable, "-V"], env=env)
+    m = re.search(r"(\d+\.\d+(?:\.\d+)?)", out or "")
+    if not m:
         return None
+    if m.group(1) == "0.11.0":
+        help_text = _capture([executable, "-h"], env=env)
+        if help_text is None:
+            return None
+        if "--elim-drl" in help_text:
+            return "0.11.0+dev"
     return m.group(1)
+
+
+_VERSIONS = {}           # (real path, file identity) -> msolve_version: one probe per binary file per process
+
+
+def _version_of(path, ident):
+    key = (path, ident)
+    if key not in _VERSIONS:
+        _VERSIONS[key] = msolve_version(path)
+    return _VERSIONS[key]
+
+
+def _hash_file(path):
+    """sha256 of a file (hex), read in blocks; None if it cannot be read."""
+    h = hashlib.sha256()
+    try:
+        with open(path, "rb") as fh:
+            for block in iter(lambda: fh.read(1 << 20), b""):
+                h.update(block)
+    except OSError:
+        return None
+    return h.hexdigest()
 
 
 def run_msolve(input_path, output_path=None, *, timeout: float, mode: str = "g2", threads: int = 1, elim: int = 0,
                param: int = 0, max_pairs: int = 0, linalg: int | None = None, verbose: int = 0, lint: bool = True,
-               cores: str | None = None, log_path=None, executable: str = "msolve", extra_args=()) -> Run:
+               cores: str | None = None, log_path=None, executable: str = "msolve", extra_args=(),
+               elim_drl: int | None = None) -> Run:
     """Run msolve on an input file and parse its output.  Returns a Run; never raises for a failed run.
 
     timeout   : seconds, REQUIRED (msolve can spin for ever, e.g. under a memory limit).  On expiry the process group
@@ -901,11 +1310,19 @@ def run_msolve(input_path, output_path=None, *, timeout: float, mode: str = "g2"
                 under `ulimit -v`).
     elim      : `-e k` (eliminate the first k variables); param: `-P` (solve mode); max_pairs: `-m` (same basis,
                 less memory); linalg: `-l` (2 exact sparse, the default; 44 probabilistic); verbose: `-v`.
+    elim_drl  : `--elim-drl k` (0, 1 or 2), development builds only (msolve master; ValueError for 0.11.0, which
+                lacks the option, and without `elim`).  Master's DEFAULT is 2 (a DRL basis first, then the
+                elimination order through a tracer) whenever there are at least as many equations as variables and
+                more than one eliminated variable, so a master `-e` run is not the same computation as a 0.11.0 one;
+                `elim_drl=0` reproduces 0.11.0's (rounds/R10/algorithms/INFRA.md Sec. 1).  Set it explicitly for
+                every `-e` run with master.
     lint      : lint the input first (default); an input with errors is NOT run and gives NO_ANSWER.
     cores     : CPU list for `taskset -c` (e.g. '0-3'); None: inherit the caller's affinity.
     output_path: default `<input>.out`; an existing file is removed first, so that a stale answer cannot be read.
     log_path  : file for msolve's messages (stdout and stderr; at most 50 MB are written).  The tail of the messages
                 is kept in the Run in every case.
+    executable: the msolve binary (name on PATH or path); the Run records it resolved (executable_path) and the
+                input's sha256 (input_sha256); Run.version and Run.summary() name the build.
     The answer is NO_ANSWER unless msolve exits with status 0 before the timeout and the output is complete."""
     if mode not in ("g1", "g2", "solve"):
         raise ValueError("mode must be 'g1', 'g2' or 'solve'")
@@ -917,17 +1334,41 @@ def run_msolve(input_path, output_path=None, *, timeout: float, mode: str = "g2"
     rl = resource.getrlimit(resource.RLIMIT_AS)
     rlimit = tuple(-1 if v == resource.RLIM_INFINITY else int(v) for v in rl)
     prob = linalg in (42, 44)
+    exe_path = _resolve(executable)
+    exe_id = _file_id(exe_path) if exe_path else None
+    if elim_drl is not None:
+        if elim_drl not in (0, 1, 2) or isinstance(elim_drl, bool):
+            raise ValueError("elim_drl must be 0, 1 or 2")
+        if not elim:
+            raise ValueError("elim_drl acts on -e runs only: give elim=k as well")
+        build = _version_of(exe_path, exe_id) if exe_path and exe_id else None
+        if build != "0.11.0+dev":
+            raise ValueError("--elim-drl exists only in development builds of msolve (master); %s is %s"
+                             % (executable, build or "not a runnable msolve"))
+    sha = None
 
     def record(answer, cmd=(), rc=None, timed_out=False, seconds=0.0, rss=None, tail="", rep=None):
-        return Run(answer, tuple(cmd), rc, timed_out, seconds, rss, rlimit, threads, output_path, tail, rep, prob)
+        return Run(answer, tuple(cmd), rc, timed_out, seconds, rss, rlimit, threads, output_path, tail, rep, prob,
+                   sha, exe_path, exe_id or ())
 
     if os.path.exists(output_path):
         os.remove(output_path)
     rep = None
     if lint:
-        rep = lint_file(input_path)
+        try:
+            with open(input_path, "rb") as fh:
+                data = fh.read()
+        except OSError as e:          # as lint_file: a file that cannot be read is a 'header' error
+            rep = LintReport(path=input_path)
+            rep.add("header", None, "cannot read the file: %s" % e.strerror)
+        else:
+            sha = hashlib.sha256(data).hexdigest()
+            rep = lint_text(data.decode("utf-8", "replace"), input_path)
+            del data
         if not rep.ok:
             return record(_no("input rejected by the linter: " + rep.summary(), mode), rep=rep)
+    else:
+        sha = _hash_file(input_path)
     cmd = []
     if cores:
         cmd += ["taskset", "-c", str(cores)]
@@ -936,6 +1377,8 @@ def run_msolve(input_path, output_path=None, *, timeout: float, mode: str = "g2"
         cmd += ["-g", "1" if mode == "g1" else "2"]
     if elim:
         cmd += ["-e", str(int(elim))]
+    if elim_drl is not None:
+        cmd += ["--elim-drl", str(int(elim_drl))]
     if param:
         cmd += ["-P", str(int(param))]
     if max_pairs:
@@ -1038,9 +1481,16 @@ def _run_report(args) -> int:
         ident = "sha256 %s, %d bytes" % (hashlib.sha256(data).hexdigest()[:16], len(data))
     except OSError as e:
         ident = "unreadable (%s)" % e.strerror
-    run = run_msolve(path, out, timeout=args.timeout, mode=args.mode, threads=args.threads, elim=args.elim,
-                     param=args.param, max_pairs=args.pairs, linalg=args.linalg, verbose=args.verbose,
-                     lint=not args.no_lint, log_path=args.log, executable=args.msolve, extra_args=args.extra.split())
+    try:
+        run = run_msolve(path, out, timeout=args.timeout, mode=args.mode, threads=args.threads, elim=args.elim,
+                         param=args.param, max_pairs=args.pairs, linalg=args.linalg, verbose=args.verbose,
+                         lint=not args.no_lint, log_path=args.log, executable=args.msolve,
+                         extra_args=args.extra.split(), elim_drl=args.elim_drl)
+    except ValueError as e:           # an option the binary cannot take (--elim-drl with 0.11.0): not run
+        print("== target %s: %s" % (path, ident))
+        print("   cmd: (not run)")
+        print("   answer: NO ANSWER (refused: %s)" % e)
+        return 3
     rep, a = run.lint, run.answer
     print("== target %s: %s" % (path, ident))
     if rep is not None:
@@ -1050,6 +1500,8 @@ def _run_report(args) -> int:
             if i.level == ERROR:
                 print("      %s%s: %s" % (i.code, "" if i.poly is None else " (polynomial %d)" % i.poly, i.message[:160]))
     print("   cmd: %s" % (" ".join(run.command) or "(not run)"))
+    print("   msolve: %s %s" % (run.version or "unknown",
+                                display_path(run.executable_path) if run.executable_path else "(not found)"))
     print("   rc=%s seconds=%.1f maxrss_kb=%s timed_out=%d timeout=%gs omp_num_threads=%d rlimit_as=%s" % (
         run.returncode, run.seconds, run.max_rss_kb, run.timed_out, args.timeout, run.omp_num_threads,
         "unlimited" if run.rlimit_as[0] < 0 else run.rlimit_as[0]))
@@ -1078,12 +1530,16 @@ def _main(argv=None) -> int:
     """lint FILE... : one line per file that is not clean, then a summary; exit status 1 if any file has an error.
     answer FILE [--mode M] : print the status of an msolve output; exit status 0 (unit or basis / solutions) or 3
     (NO ANSWER).
-    run FILE --timeout S [...] : lint, run msolve, print identity, command, exit status, time, peak memory and the
-    head of the answer; exit status 0 (answer) or 3 (NO ANSWER)."""
+    run FILE --timeout S [...] : lint, run msolve, print identity, command, build and binary, exit status, time, peak
+    memory and the head of the answer; exit status 0 (answer) or 3 (NO ANSWER).
+    version [--msolve EXE] : print the build ('0.11.0', '0.11.0+dev') and the resolved binary ($HOME as ~), as the
+    header of qslib/cluster/gen_solve.sh shows it; exit status 0, or 3 if msolve cannot be run."""
     import argparse
     ap = argparse.ArgumentParser(prog="python -m qslib.msolve", description=_main.__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
+    pv = sub.add_parser("version", help="print the msolve build and binary")
+    pv.add_argument("--msolve", default="msolve", help="msolve executable")
     pl = sub.add_parser("lint", help="check msolve input files against the strict grammar")
     pl.add_argument("files", nargs="+")
     pl.add_argument("-q", "--quiet", action="store_true", help="print only files with errors and the summary")
@@ -1106,7 +1562,14 @@ def _main(argv=None) -> int:
     pr.add_argument("--head", type=int, default=600, help="characters of the answer to print")
     pr.add_argument("--msolve", default="msolve", help="msolve executable")
     pr.add_argument("--extra", default="", help="further msolve flags, as one string")
+    pr.add_argument("--elim-drl", type=int, default=None, choices=[0, 1, 2],
+                    help="msolve --elim-drl (development builds only; refused for 0.11.0)")
     args = ap.parse_args(argv)
+    if args.cmd == "version":
+        exe = _resolve(args.msolve)
+        build = _version_of(exe, _file_id(exe)) if exe else None
+        print("%s %s" % (build or "unknown", display_path(exe) if exe else "(%s not found)" % args.msolve))
+        return 0 if build else 3
     if args.cmd == "run":
         return _run_report(args)
     if args.cmd == "answer":

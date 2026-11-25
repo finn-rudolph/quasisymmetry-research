@@ -1,4 +1,4 @@
-Last updated 2026-11-24 18:34 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-24 20:26 by the referee of M90 (Claude Opus 5.5)
 
 # Round 11: ideas and unexplained regularities
 
@@ -123,6 +123,32 @@ I71 are open ends of a round-10 referee that had no entry. New ideas start at I7
 ## Tools and infrastructure
 
 None carried. The rerun with msolve master and DMTCP that a goal needs (R10 I59) is I39's first test.
+
+### I72. Every OUT row names the msolve build (source: `swarm/M90/result.md` Sec. 7)
+
+- Idea: `swarm/ORCH/cluster_out.py` reads the per-target line `msolve: <build> <binary>` of `python -m qslib.msolve
+  run` (gen_solve's blocks, from the M90 qslib commit on) into the OUT row of `JOBS.md`, so that a master answer can
+  never be taken for a 0.11.0 one (M84's referee, Error 3).
+- First test: parse a gen_solve log of the patched driver (`swarm/M90/review/ref_patch.py` writes one); about 20 min
+  with a test in `swarm/ORCH/test_cluster_out.py`.
+- State: open (orchestrator).
+
+### I73. Move the (G'1)-(G'3) and CRT copies to the library (source: `swarm/M90/result.md` Sec. 5, 7)
+
+- Idea: M86 and later lanes replace their copies of M85's `frecon.py` / M83's `trecon.py` (Singular checks, `ratrec`
+  and CRT loops, prime lists, height profile) by `qslib.singular.check_basis` and `qslib.exact.reconstruct`; P7 of
+  `rounds/R11/qslib_check/PROPOSALS.md` then shrinks to the chart transforms.
+- First test: rerun one of M85's (G'1)-(G'3) checks through `check_basis` and compare the verdicts (about 1 h).
+- State: open.
+
+### I74. `singular.run` fails on the warnings that change a script's meaning (source: `swarm/M90/REVIEW.md` Errors 3)
+
+- Idea: run Singular without `--no-warn` and add "is invalid as characteristic" and "is no standard basis" to
+  `singular.FATAL`, so that a hand-written `ring r = 65520, ...` (silently mod 32003) or a `reduce` modulo an ideal
+  without the standard-basis attribute is not `ok`.
+- First test: the two probes of `swarm/M90/review/ref_run.py` as tests, plus the suite (whether other warnings
+  appear in normal runs); 15 min.
+- State: open (orchestrator or the next qslib change).
 
 ## Unexplained regularities (ledger)
 

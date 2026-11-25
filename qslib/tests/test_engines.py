@@ -6,7 +6,7 @@ the library copy and, where a second engine exists, through that engine as well.
 | (AX)(i), vacuum, stage 9, mod 65521: degree 536 at (h0, g0, s0) = (4, -9/4, -3/2), 535 at (1, 6, 1) (M31 theorem.md Sec. 5); stage 10 at (1, 6, 1): unit ideal | axis / pcross / pline (M35) | swarm/M31/qexp.py + slices.passes, imported from the lane |
 | (AX_p)(ii-b), pressure, stage 9: s1, nr3, ni3 in the radical at (h0, g0, p0, l0) = (1, 6, 1/2, -1/3); none on the line 16 hh + g0 = 0 at (1, -16, 0, 0) (M35 result.md) | axis | - |
 | (AX)(ii-b), vacuum, g0 = 6, h0 SYMBOLIC, stage 9: the three targets in the radical off h0 (16 h0 + g0) = 0 (M27 / M31) | axis with parameter pivots | numeric slices of the same engine (stage 8) |
-| the engine's conditions are the Cartesian residuals of the one-system (KNOWLEDGE.md K38) | pline, pcross | the referee's swarm/M35/review_checks/cart8.py, run unchanged against the copy |
+| the engine's conditions are the Cartesian residuals of the one-system (knowledge/methods.md K38) | pline, pcross | the referee's swarm/M35/review_checks/cart8.py, run unchanged against the copy |
 | M36's certified real stage-9 jet solves the 765 jet equations (M36 cert9.py) | jetsys | - |
 | X3's and X12's certified centres solve the stage-9 equations; q10 maxima 2244.73059 and 3.3557e-6 (X13, M38) | jetsys | swarm/M16/vj.py, imported from the lane |
 
@@ -128,7 +128,7 @@ def test_axis_small_stages_in_process(tmp_path):
 
 @needs_msolve
 def test_symbolic_parameter_export_specialises_to_the_numeric_slices(tmp_path):
-    """KNOWLEDGE.md K29: a symbolic export, specialised, must agree with the numeric export.  Stage 8, vacuum, (ii-b),
+    """knowledge/methods.md K29: a symbolic export, specialised, must agree with the numeric export.  Stage 8, vacuum, (ii-b),
     g0 = 6, h0 symbolic with parameter pivots (guards saturated): after adding h0 - value and eliminating h0, the
     guard variables and any unknown the numeric slice has eliminated, the reduced Groebner basis is that of the
     numeric slice at h0 = value."""
@@ -308,3 +308,11 @@ def test_known_jets_of_X3_and_X12_through_vj_and_jetsys():
         Xp[len(Xp) // 2] += 1e-4 * scale
         rv, rj = np.abs(st.residual(Xp)).max(), np.abs(S.residual(to_jetsys(Xp)[2])).max()
         assert rv > 1e-7 and rj > 1e-7 and 1e-2 < rv / rj < 1e2
+
+
+def test_axis_command_line_without_conditions_exits_3(tmp_path):
+    """A generator that writes nothing must not end with exit status 0 (no answer is not success)."""
+    r = subprocess.run([sys.executable, "-m", "qslib.engines.axis", "--L", "5", "--vac", "1", "--mode", "iib",
+                        "--h0=1", "--g0=6", "--maxlevel", "0", "--tag", "t", "--out", str(tmp_path)],
+                       capture_output=True, text=True, timeout=120)
+    assert r.returncode == 3 and "no condition left" in r.stdout and not list(tmp_path.iterdir())

@@ -411,3 +411,203 @@ def test_run_realtime_signal_is_no_answer(tmp_path):
     exe = fake(tmp_path, "fake_rt", "kill -40 $$\n")
     run = run_text(tmp_path, "s.ms", SMALL, executable=exe)
     assert run.returncode == -40 and run.answer.status == M.NO_ANSWER and "signal 40" in run.answer.reason
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# 4. provenance: which input, which binary, which build (P3 of rounds/R11/qslib_check/PROPOSALS.md)
+# ---------------------------------------------------------------------------------------------------------------------
+
+def master_stub(tmp_path, name="msolve_master", help_line="    --elim-drl           EDRL  With option -e: ..."):
+    """A stand-in for a development build: answers -V with 0.11.0 (as master does), lists `help_line` in its help
+    text, records its arguments and runs the real msolve for everything else."""
+    real = shutil.which("msolve")
+    path = tmp_path / name
+    path.write_text('#!/bin/bash\n[ "$1" = "-V" ] && { echo 0.11.0; exit 0; }\n'
+                    '[ "$1" = "-h" ] && { echo "%s"; exit 0; }\necho "$@" > "%s.args"\n'
+                    'args=(); while [ $# -gt 0 ]; do [ "$1" = "--elim-drl" ] && { shift 2; continue; }; '
+                    'args+=("$1"); shift; done\nexec %s "${args[@]}"\n' % (help_line, path, real))
+    path.chmod(0o755)
+    return str(path)
+
+
+def test_run_records_input_hash_binary_and_build(tmp_path):
+    import hashlib
+    run = run_text(tmp_path, "s.ms", SMALL, lint=True)
+    assert run.input_sha256 == hashlib.sha256(SMALL.encode()).hexdigest()
+    assert run.executable_path == os.path.realpath(shutil.which("msolve")) and run.version == VERSION
+    line = run.summary()
+    assert line.startswith("BASIS (g2, 3 elements); input sha256 %s; msolve %s " % (run.input_sha256[:16], VERSION))
+    assert "\n" not in line and " s; peak " in line
+    # without the linter the input is hashed all the same; a rejected input carries its hash too
+    assert run_text(tmp_path, "s.ms", SMALL, lint=False).input_sha256 == run.input_sha256
+    bad = run_text(tmp_path, "b.ms", "x,z\n65521\nz*16*x-1,\nx-3\n", lint=True)
+    assert bad.input_sha256 and bad.command == () and bad.summary().startswith("NO ANSWER (input rejected")
+    missing = M.run_msolve(tmp_path / "missing.ms", timeout=5)
+    assert missing.input_sha256 is None and "input sha256 ?" in missing.summary()
+    nobin = M.run_msolve(tmp_path / "s.ms", timeout=5, executable=str(tmp_path / "no_such_msolve"))
+    assert nobin.executable_path is None and nobin.version is None and "msolve unknown (not found)" in nobin.summary()
+
+
+def test_run_names_a_development_build_and_passes_elim_drl_only_to_it(tmp_path):
+    exe = master_stub(tmp_path)
+    run = run_text(tmp_path, "s.ms", SMALL, executable=exe, elim=2, elim_drl=0)
+    assert run.answer.ok and run.version == "0.11.0+dev" and run.executable_path == os.path.realpath(exe)
+    i = run.command.index("--elim-drl")
+    assert run.command[i + 1] == "0" and "--elim-drl 0" in (tmp_path / "msolve_master.args").read_text()
+    assert "msolve 0.11.0+dev " in run.summary()
+    release = master_stub(tmp_path, "msolve_release", "-V, --version   Prints msolve's version")
+    with pytest.raises(ValueError, match="development builds"):
+        run_text(tmp_path, "s.ms", SMALL, executable=release, elim=2, elim_drl=0)
+    with pytest.raises(ValueError, match="development builds"):
+        run_text(tmp_path, "s.ms", SMALL, elim=2, elim_drl=0)          # the msolve on PATH (0.11.0 here)
+    with pytest.raises(ValueError, match="elim"):
+        run_text(tmp_path, "s.ms", SMALL, executable=exe, elim_drl=0)  # --elim-drl acts on -e runs only
+    with pytest.raises(ValueError):
+        run_text(tmp_path, "s.ms", SMALL, executable=exe, elim=2, elim_drl=3)
+    # a binary replaced after the run: the build that ran can no longer be told
+    replaced = master_stub(tmp_path, "msolve_replaced")
+    run = run_text(tmp_path, "s.ms", SMALL, executable=replaced)
+    os.utime(replaced, ns=(0, 0))
+    assert run.version is None
+
+
+def test_cli_prints_the_build(tmp_path):
+    import sys
+    exe = master_stub(tmp_path)
+    env = dict(os.environ, HOME=str(tmp_path))
+    r = subprocess.run([sys.executable, "-m", "qslib.msolve", "version", "--msolve", exe], capture_output=True,
+                       text=True, env=env, timeout=60)
+    assert r.returncode == 0 and r.stdout.strip() == "0.11.0+dev ~/msolve_master"    # $HOME written as ~
+    r = subprocess.run([sys.executable, "-m", "qslib.msolve", "version", "--msolve", str(tmp_path / "nothing")],
+                       capture_output=True, text=True, timeout=60)
+    assert r.returncode == 3 and r.stdout.startswith("unknown")
+    (tmp_path / "s.ms").write_text(SMALL)
+    r = subprocess.run([sys.executable, "-m", "qslib.msolve", "run", str(tmp_path / "s.ms"), "--timeout", "20",
+                        "--msolve", exe, "--elim", "2", "--elim-drl", "0"], capture_output=True, text=True,
+                       env=env, timeout=60)
+    assert r.returncode == 0 and "   msolve: 0.11.0+dev ~/msolve_master\n" in r.stdout and "--elim-drl 0" in r.stdout
+    r = subprocess.run([sys.executable, "-m", "qslib.msolve", "run", str(tmp_path / "s.ms"), "--timeout", "20",
+                        "--elim", "2", "--elim-drl", "0"], capture_output=True, text=True, timeout=60)
+    assert r.returncode == 3 and "NO ANSWER (refused: --elim-drl exists only in development builds" in r.stdout
+
+
+def test_probe_of_a_binary_is_bounded(tmp_path):
+    """msolve -V under `ulimit -v` without OMP_NUM_THREADS spins (seen with 0.11.0 at 2 GiB): a probe must end."""
+    spin = tmp_path / "spin"
+    spin.write_text("#!/bin/bash\nsleep 300 &\nwhile :; do :; done\n")
+    spin.chmod(0o755)
+    t0 = time.time()
+    assert M._capture([str(spin)], timeout=0.5) is None and time.time() - t0 < 5
+    flood = tmp_path / "flood"
+    flood.write_text("#!/bin/bash\nyes 0.11.0\n")
+    flood.chmod(0o755)
+    out = M._capture([str(flood)], timeout=10, limit=10000)
+    assert out is not None and len(out) == 10000 and out.startswith("0.11.0\n")
+    assert M._capture([str(tmp_path / "nothing")]) is None
+
+
+def test_display_path_hides_the_home_directory(tmp_path, monkeypatch):
+    home = os.path.expanduser("~")
+    assert M.display_path(os.path.join(home, "opt", "msolve")) == "~/opt/msolve"
+    assert M.display_path(home + "x/msolve") == home + "x/msolve" and M.display_path("/usr/bin/msolve") == "/usr/bin/msolve"
+    # $HOME a symbolic link (referee of M90): executable_path is resolved, so the real home must be hidden as well
+    (tmp_path / "real").mkdir()
+    (tmp_path / "link").symlink_to(tmp_path / "real")
+    monkeypatch.setenv("HOME", str(tmp_path / "link"))
+    real = os.path.realpath(tmp_path / "real")
+    assert M.display_path(os.path.join(real, "opt", "msolve")) == "~/opt/msolve"
+    assert M.display_path(str(tmp_path / "link" / "bin" / "msolve")) == "~/bin/msolve"
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# 5. parametrisations and Galois orbits (msolve -P 1; P4 of rounds/R11/qslib_check/PROPOSALS.md)
+# ---------------------------------------------------------------------------------------------------------------------
+
+def solve(tmp_path, polys, variables, p=P1, name="sol.ms"):
+    import sympy
+    info = M.write_input(tmp_path / name, [sympy.sympify(f) for f in polys], p, variables)
+    run = M.run_msolve(info.path, timeout=20, mode="solve", param=1)
+    assert run.answer.ok, run.answer.reason
+    return run.answer
+
+
+def test_sign_of_msolves_parametrization_is_pinned(tmp_path):
+    """x^2 + y - 3, y^2 - 2x - 1 mod 65521: msolve prints the numerator 1/2 - y^2/2 for x = (y^2 - 1)/2: x = -v(y)."""
+    polys = ["x^2 + y - 3", "y^2 - 2*x - 1"]
+    par = solve(tmp_path, polys, ["x", "y"]).parametrization()
+    assert par.variables == ("x", "y") and par.numerators == ((32761, 0, 32760),)
+    assert par.coordinates()["x"] == ([32760, 0, 32761], [1])
+    orbits = M.galois_orbits(par, check=polys, variables=["x", "y"])
+    assert all(o.verified for o in orbits) and sum(o.degree for o in orbits) == 4
+    flipped = M.Parametrization(**{**par.__dict__, "numerators": ((P1 - 32761, 0, P1 - 32760),)})
+    with pytest.raises(ValueError, match="does not satisfy"):
+        M.galois_orbits(flipped, check=polys, variables=["x", "y"])                 # the other sign fails
+
+
+def test_rational_points_and_a_quadratic_orbit(tmp_path):
+    import flint
+    n = next(a for a in range(2, P1) if pow(a, (P1 - 1) // 2, P1) == P1 - 1)        # a non-square mod p
+    polys = ["(x - 1)*(x - 2)*(x^2 - %d)" % n, "y - x - 3"]
+    par = solve(tmp_path, polys, ["x", "y"]).parametrization()
+    ctx = flint.nmod_mpoly_ctx.get(["x", "y"], P1, flint.Ordering.degrevlex)
+    x, y = ctx.gens()
+    check = [(x - 1) * (x - 2) * (x**2 - n), y - x - 3]                               # flint polynomials
+    orbits = M.galois_orbits(par, check=check)
+    assert [o.degree for o in orbits] == [1, 1, 2] and all(o.verified and o.multiplicity == 1 for o in orbits)
+    pts = sorted((o.coordinates["x"][0], o.coordinates["y"][0]) for o in orbits if o.degree == 1)
+    assert pts == [(1, 4), (2, 5)]
+    quad = orbits[2]
+    assert len(quad.coordinates["x"]) == 2 and quad.factor[-1] == 1                  # monic phi of degree 2
+    assert M.galois_orbits(par)[2].verified is None                                    # no check asked for
+    assert M.galois_orbits(par, check=[])[2].verified is None                          # nothing to check: not True
+
+
+def test_double_root_and_added_variable(tmp_path):
+    # a double root: msolve counts it twice (degree 3) and parametrises the radical (w of degree 2)
+    par = solve(tmp_path, ["x^3 - x^2", "y - x - 3"], ["x", "y"]).parametrization()
+    assert par.degree == 3 and par.n_points == 2
+    orbits = M.galois_orbits(par, check=["x^3 - x^2", "y - x - 3"], variables=["x", "y"])
+    assert sorted(o.coordinates["x"][0] for o in orbits) == [0, 1] and all(o.multiplicity == 1 for o in orbits)
+    # no variable separates the 4 points of x^2 - 2, y^2 - 3: msolve adds A, and theta = -(x + y) (pinned)
+    par = solve(tmp_path, ["x^2 - 2", "y^2 - 3"], ["x", "y"]).parametrization()
+    assert par.added_variable and par.variables[-1] == "A" and par.input_variables == ("x", "y")
+    orbits = M.galois_orbits(par, check=["x^2 - 2", "y^2 - 3"], variables=["x", "y"])
+    assert len(orbits) == 4 and all(o.degree == 1 for o in orbits)                   # 2 and 3 are squares mod 65521
+    lf = par.linear_form
+    for o in orbits:
+        theta = -o.factor[0] % P1
+        rest = (lf[0] * o.coordinates["x"][0] + lf[1] * o.coordinates["y"][0]) % P1
+        assert theta == -rest * pow(lf[2], -1, P1) % P1
+
+
+def test_reordered_variables_empty_and_positive_dimensional(tmp_path):
+    par = solve(tmp_path, ["x^2", "y - 1"], ["x", "y"]).parametrization()
+    assert par.variables == ("y", "x")                                               # msolve reorders them
+    (o,) = M.galois_orbits(par, check=[{(2, 0): 1}, {(0, 1): 1, (0, 0): -1}], variables=["x", "y"])
+    assert o.coordinates == {"x": [0], "y": [1]} and par.degree == 2 and par.n_points == 1
+    assert solve(tmp_path, ["x - 1", "x - 2", "y"], ["x", "y"]).parametrization() is None
+    assert solve(tmp_path, ["x*y - 1"], ["x", "y"]).parametrization() is None
+    with pytest.raises(ValueError, match="does not give"):
+        M.galois_orbits(par, check=["z - 1"], variables=["z"])
+
+
+def test_parametrization_over_Q(tmp_path):
+    import sympy
+    a = solve(tmp_path, ["x^2 + y - 3", "y^2 - 2*x - 1"], ["x", "y"], p=0)
+    par = a.parametrization()
+    num, den = par.coordinates()["x"]
+    t = sympy.Symbol("t")
+    P = lambda c: sum(sympy.Integer(ci) * t**i for i, ci in enumerate(c))
+    w = P(par.eliminant)
+    assert sympy.rem(sympy.expand(P(num) - P(den) * (t**2 - 1) / 2), w, t) == 0       # x = (y^2 - 1)/2 on w = 0
+    with pytest.raises(ValueError):
+        M.galois_orbits(par)
+
+
+def test_truncated_parametrization_is_no_answer(tmp_path):
+    full = "[0, [65521, 2, 4, ['x', 'y'],[0, 1],[1,[[4,[65510, 4, 65519, 0, 1]],[0,[1]],[[[2,[32761, 0, 32760]]]]]]]]:"
+    exe = fake(tmp_path, "fake_trunc", "printf '%%s' \"%s\" > \"$out\"\n" % full[:70])
+    run = run_text(tmp_path, "s.ms", SMALL, executable=exe, mode="solve")
+    assert run.returncode == 0 and run.answer.status == M.NO_ANSWER
+    with pytest.raises(M.NoAnswerError):
+        run.answer.parametrization()

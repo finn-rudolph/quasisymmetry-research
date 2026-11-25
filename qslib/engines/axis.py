@@ -4,7 +4,8 @@ Ported from the script swarm/M35/ax1.py (lane M35, sha256 973d9a01faef81c0, 2026
 is `pcross.crossing` (pressure and vacuum; no division by g0, so g0 = 0 is allowed).  What changed against the
 script: no module-level argument parsing; the conditions are returned (AxisSystem) instead of printed; the msolve
 files are written by qslib.msolve.write_input (guard variables zg0, zg1, ..., target variable zt, first in the
-variable list); the diagnostic option --symcheck is not ported.
+variable list); the diagnostic option --symcheck is not ported; the command line exits with status 3 when no
+condition is left (nothing written; M90, 24 Nov).
 
     system = axis_system(L=9, par=dict(h0=4, g0="-9/4", s0="-3/2"), vac=True, mode="i")
     files = write_axis_inputs(system, "swarm/M41/runs", tag="ax_a")       # {'base': WrittenInput, 'nr2': ..., ...}
@@ -78,8 +79,8 @@ def _dedupe(polys):
 
 
 def lin_elim(polys, names, p, protect=(), params=(), parameter_pivots=False):
-    """Fraction-free linear elimination (KNOWLEDGE.md K19): repeatedly take a polynomial c*v + g with g free of v
-    and c a non-zero NUMBER (or, with parameter_pivots, a non-zero polynomial in the symbolic parameters only),
+    """Fraction-free linear elimination (knowledge/methods.md K19): repeatedly take a polynomial c*v + g with g free
+    of v and c a non-zero NUMBER (or, with parameter_pivots, a non-zero polynomial in the symbolic parameters only),
     and substitute v = -g/c everywhere: h -> sum_k h_k (-g)^k c^(d-k).  Parameter pivots are recorded as guards
     (their irreducible factors), and powers of the guards are divided out of the substituted polynomials.
 
@@ -225,7 +226,9 @@ def write_axis_inputs(system: AxisSystem, directory, tag: str = "ax", user_guard
 
 
 def _main(argv=None) -> int:
-    """Command line with the flags of swarm/M35/ax1.py (plus --out): generate and write the inputs."""
+    """Command line with the flags of swarm/M35/ax1.py (plus --out): generate and write the inputs.  Exit status 0
+    when the inputs are written, 3 when there is no condition left (nothing written: a driver must not read that as
+    success), 2 for a usage error (argparse)."""
     import argparse
     import time
     ap = argparse.ArgumentParser(prog="python -m qslib.engines.axis", description=__doc__,
@@ -256,8 +259,8 @@ def _main(argv=None) -> int:
     for t in s.absent_targets:
         print("   target %s: does not occur in the conditions" % t)
     if not s.polys:
-        print("   no condition left")
-        return 0
+        print("   no condition left: no input written (exit status 3, as for NO ANSWER)")
+        return 3
     files = write_axis_inputs(s, a.out, a.tag, [g_ for g_ in a.guards.split(",") if g_], bool(a.plast))
     for label, info in files.items():
         print("   written %s: %d variables, %d polynomials, sha256 %s" % (

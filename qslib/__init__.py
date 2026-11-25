@@ -1,11 +1,14 @@
 """qslib: the shared library of the quasisymmetry project (small, essential, tested).
 
 Modules (import the one you need; nothing heavy is imported here):
-    qslib.exact       rational parsing, reduction mod p, rational reconstruction, sympy <-> flint
-    qslib.msolve      msolve input writer, linter, runner, answer parser
+    qslib.exact       rational parsing, reduction mod p, rational reconstruction, sympy <-> flint; CRT and
+                      multi-modular reconstruction with hold-out primes; Pade mod p
+    qslib.msolve      msolve input writer, linter, runner (with provenance), answer parser, -P 1 parametrisations
+    qslib.singular    Singular: fail-closed runner, polynomials as Singular text, check_basis
     qslib.acceptance  the acceptance tests of PROBLEM_STATEMENT.md for a closed-form candidate (JAX, imported lazily)
     qslib.engines     reference jet engines (M35: symmetry line and axis-type point; M36: generic points) with a
                       regression suite
+    qslib.lanes       import an engine from a lane directory by path, pinned by sha256
 
 Policy and usage: qslib/README.md.
 """

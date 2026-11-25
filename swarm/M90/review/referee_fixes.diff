@@ -1,0 +1,221 @@
+Last updated 2026-11-24 20:27 by the referee of M90 (Claude Opus 5.5)
+The referee's changes to M90's qslib working tree (lane version -> working tree now); REVIEW.md, "Fixes made by the referee".
+
+diff -ru a/qslib/msolve.py b/qslib/msolve.py
+--- qslib/msolve.py
++++ qslib/msolve.py
+@@ -1087,7 +1087,7 @@
+             val = (P(num) % phi) * _inverse_mod(P(den) % phi, phi) % phi
+             point[name] = val
+         verified = None
+-        if check is not None:
++        if polys:                         # an empty `check` verifies nothing: verified stays None
+             verified = all(_eval_mod(names, terms, point, phi, p).is_zero() for names, terms in polys)
+             if not verified:
+                 raise ValueError("the parametrisation does not satisfy the equations on the orbit of degree %d "
+@@ -1194,11 +1194,14 @@
+ 
+ 
+ def display_path(path) -> str:
+-    """A path for logs that go into git: the home directory written as `~` (rules/COMMON.md, Git: no home paths)."""
++    """A path for logs that go into git: the home directory written as `~` (rules/COMMON.md, Git: no home paths), also
++    when the path is resolved and $HOME is a symbolic link (the resolved home is tried too)."""
+     path = os.fspath(path)
+     home = os.path.expanduser("~")
+-    if home and home != "/" and (path == home or path.startswith(home.rstrip(os.sep) + os.sep)):
+-        return "~" + path[len(home.rstrip(os.sep)):]
++    for h in dict.fromkeys((home, os.path.realpath(home) if home else "")):
++        h = h.rstrip(os.sep)
++        if h and (path == h or path.startswith(h + os.sep)):
++            return "~" + path[len(h):]
+     return path
+ 
+ 
+diff -ru a/qslib/README.md b/qslib/README.md
+--- qslib/README.md
++++ qslib/README.md
+@@ -1,4 +1,4 @@
+-Last updated 2026-11-24 19:47 by M90 (Claude Opus 5.5)
++Last updated 2026-11-24 20:14 by the referee of M90 (Claude Opus 5.5)
+ 
+ # qslib: the shared library of the quasisymmetry project
+ 
+@@ -66,7 +66,8 @@
+ # provenance: print this line, not your own, so that every log names the input and the build
+ run.summary()      # 'BASIS (g2, 7 elements); input sha256 1f0c3a..; msolve 0.11.0 /usr/bin/msolve; 1.2 s; peak 0.05 GB'
+ run.input_sha256, run.executable_path, run.version     # version: '0.11.0', or '0.11.0+dev' for master (-V says 0.11.0)
+-msolve.run_msolve(path, timeout=600, elim=2, elim_drl=0, executable="~/opt/msolve-master-v3/bin/msolve")
++msolve.run_msolve(path, timeout=600, elim=2, elim_drl=0,
++                  executable=os.path.expanduser("~/opt/msolve-master-v3/bin/msolve"))   # no ~ expansion inside
+ #   --elim-drl k: development builds only (ValueError for 0.11.0); master's default changes -e runs; 0 = 0.11.0's
+ ```
+ 
+@@ -133,8 +134,16 @@
+ marker the runner appends as the last line, no `?` line and no fatal text (`singular.FATAL`) in standard output or
+ error, and every `emit` block complete and printed once. No `ulimit -v` is set (K31); standard input is closed (a
+ script without `quit;` would wait on it). `short = 0` is per ring: `ring()` and `emit()` set it. (G'3) of M85's
+-`frecon.py` is `check_basis(G mod q, F mod q, char=q)` at a hold-out prime. Referees may use the runner for running
+-and parsing (the user's decision of 24 Nov); the mathematics of their checks stays in their own code (K57).
++`frecon.py` is `check_basis(G mod q, F mod q, char=q)` at a hold-out prime. With `params`, `check_basis` decides
++over the field Q(params): true for all but finitely many parameter values, silent at the others ((t*x) = (x) over
++Q(t)); put the parameters among the variables for a statement over Q[params]. Pitfalls the runner does not catch:
++`--no-warn` hides two warnings that change the meaning of a hand-written script: an invalid characteristic
++(`ring r = 65520, ...` silently computes mod 32003; `ring()` refuses non-primes) and `reduce` modulo an ideal
++without the standard-basis attribute (not a normal form; a zero remainder still proves membership). An ideal
++named like a ring variable (`ideal I = I - 1;`) shadows that variable while its generators are read, silently:
++`ideal()`, `ring()` and `from_msolve_input` refuse such names, `check_basis` uses `QSLIB_` names of its own.
++Referees may use the runner for running and parsing (the user's decision of 24 Nov); the mathematics of their checks
++stays in their own code (K57).
+ Command line: `python -m qslib.singular run SCRIPT --timeout S [--max-rss-gb G] [--log FILE]` (exit status 3 if not
+ ok). Replaces the lanes' `singrun.py` copies, M83's `chartlib.singular` (which used `ulimit -v`), X41's
+ `singular_log_audit.py`, the `pstr`/`qstr`/`sing_poly` converters and the G'1-G'3 code of M85's `frecon.py`.
+@@ -259,7 +268,7 @@
+ | `swarm/M31/qexp.py` (8c026667df2f2b01) | M31's exporter of the line system of (AX) over Q, (h0, g0, s0) numeric or symbolic | 71 files, 21 lanes | divides by g0 (pivots rational x g0: Fact E, an equivalence for g0 != 0; fact [8da8c3b8]) | `e50.py` |
+ | `swarm/M50/e50.py` (9fbc32a2e5618afb) | an independently written exporter of the raw (AX)(i) conditions (K38 style), F_p or Q, points or lines | 17 files, 7 lanes | method and formulas shared with qexp by design (fact [4031ca90], partial) | `qexp.py` |
+ | `swarm/M40/m40_engine.py` (fe4278818798cece) | M40's invariant stage-L jets at an axis-type point and the linearised odd system, mod p | 47 files, 7 lanes | first order in the odd directions only; imports `swarm/M21/gen21.py`, which imports `lib21.py` and `swarm/M16/vj.py` (pinned too); fact [388e24d8] is a CLAIM | CORE10 (`m46lib.py`), through nr2 = q/2, ni2 = -r/2 (fact [e78f3c05], M89) |
+-| `swarm/M40/m40_point.py` (2464a35fd2947d69) | msolve parametrisations and Galois orbits of M40's systems | 13 files, 4 places | tries both signs: use `msolve.galois_orbits` for new code | - |
++| `swarm/M40/m40_point.py` (2464a35fd2947d69) | msolve parametrisations and Galois orbits of M40's systems | 31 files, 5 places | tries both signs: use `msolve.galois_orbits` for new code | - |
+ | `swarm/M40/m40_red.py` (a6e2f0ab3a46cc94) | constant-pivot elimination of even kernel coordinates; the odd matrix | 27 files, 5 lanes | F_p; constant pivots only, parameters never eliminated | - |
+ | `swarm/M46/m46lib.py` (63706a49b4d4c6c1) | the symbolic stage-10 core CORE10 of (AX)(i), its B-layers, charts, Singular text | 73 files, 15 places | reads `rounds/R8/cluster_out/M43_CORE10/coresym_L10.json.gz` and checks its sha256 (pinned too); put `swarm/M46` first or use `lanes.load` | M40's engine; M50's own core (same ideal, [ec89daa4]) |
+ | `swarm/M56/m56_qmodel.py` (0d728409bf28b743) | M40's stage-9 model with (h, g, s) symbolic, lifted to Q by CRT | 1 file (M70) | one check prime in its CRT; imports `m40_engine` and `swarm/M40/m40_crt.py` (pinned) | - |
+diff -ru a/qslib/singular.py b/qslib/singular.py
+--- qslib/singular.py
++++ qslib/singular.py
+@@ -354,6 +354,8 @@
+     if not variables or set(variables) & set(params):
+         raise ValueError("a ring needs variables, distinct from its parameters")
+     _check_names([name], "the ring name")
++    if name in variables or name in params:
++        raise ValueError("the ring name %r is also a variable or parameter" % name)
+     if not re.fullmatch(r"[A-Za-z0-9_(), ]+", order):
+         raise ValueError("not a Singular ordering: %r" % (order,))
+     field = "(%s)" % ",".join((str(char),) + params) if params else str(char)
+@@ -393,9 +395,14 @@
+ 
+ 
+ def ideal(polys, variables=None, char: int | None = None, name: str = "I") -> str:
+-    """'ideal I = f1,\\nf2,...;' with each polynomial written by poly()."""
++    """'ideal I = f1,\\nf2,...;' with each polynomial written by poly().  ValueError if `name` is a variable of the
++    generators: Singular would read that variable as the new, still empty ideal (`ideal I = I - 1;` is the ideal
++    (-1)), silently."""
+     _check_names([name], "the ideal name")
+     gens = [poly(f, variables, char) for f in polys]
++    word = re.compile(r"(?<![A-Za-z0-9_])%s(?![A-Za-z0-9_])" % re.escape(name))
++    if any(word.search(g) for g in gens):
++        raise ValueError("the ideal name %r is a variable of its generators: choose another name" % name)
+     return "ideal %s = %s;" % (name, ",\n".join(gens) if gens else "0")
+ 
+ 
+@@ -409,6 +416,8 @@
+         parsed = parse_input(fh.read(), path)
+     if not parsed.report.ok:
+         raise ValueError("%s is not a strict msolve input: %s" % (path, parsed.report.summary()))
++    if ideal_name in parsed.variables:
++        raise ValueError("%s has a variable %r: pass another ideal_name" % (path, ideal_name))
+     return (ring(parsed.char, parsed.variables, order, name=ring_name),
+             ideal(parsed.polys, parsed.variables, None, ideal_name))
+ 
+@@ -454,21 +463,29 @@
+     G, F: lists of polynomials in any form poly() accepts (dicts and strings over variables + params); a
+     coefficient in the parameters is written as a polynomial in them (clear denominators in Q[params] first).
+     Returns a BasisCheck; `holds` raises SingularError when Singular did not finish (timeout, memory, error).
++    With params the statement is over the FIELD Q(params) (F_p(params)): every non-zero polynomial in the parameters
++    is a unit, so it holds for all but finitely many parameter values and says nothing at the others ((t*x) = (x)
++    over Q(t), not at t = 0); for a statement over Q[params] put the parameters among the variables.
+     Evidence: exact (one engine, Singular) when the run is ok; for a decisive claim the referee checks in its own
+     code (K57).  Not checked: that G is reduced or monic."""
+     names = _check_names(tuple(variables) + tuple(params), "variables and parameters")
++    if any(n.startswith("QSLIB_") for n in names):
++        raise ValueError("names starting with QSLIB_ are reserved for check_basis's own identifiers")
+     char_poly = char if (char and not params) else None
++    # the script's identifiers carry the prefix QSLIB_: an ideal named like a ring variable (G, F, ...) would shadow
++    # it while later generators are read (referee of M90: variables x, G gave holds True for (x) = (x, G))
+     script = "\n".join([
+-        ring(char, variables, order, params),
+-        ideal(G, names, char_poly, "G"),
+-        ideal(F, names, char_poly, "F"),
+-        "ideal LG = lead(G); ideal S = std(G); ideal LS = lead(S);",
+-        'attrib(LS, "isSB", 1); ideal LGs = std(LG);',
+-        emit("lead_G_outside_lead_stdG", "size(reduce(LG, LS))"),
+-        emit("lead_stdG_outside_lead_G", "size(reduce(LS, LGs))"),
+-        emit("F_outside_G", "size(reduce(F, S))"),
+-        emit("n_F", "ncols(F)"), emit("n_G", "ncols(G)"),
+-    ] + (["ideal SF = std(F);", emit("G_outside_F", "size(reduce(G, SF))")] if both_ways else []))
++        ring(char, variables, order, params, name="QSLIB_r"),
++        ideal(G, names, char_poly, "QSLIB_G"),
++        ideal(F, names, char_poly, "QSLIB_F"),
++        "ideal QSLIB_LG = lead(QSLIB_G); ideal QSLIB_S = std(QSLIB_G); ideal QSLIB_LS = lead(QSLIB_S);",
++        'attrib(QSLIB_LS, "isSB", 1); ideal QSLIB_LGs = std(QSLIB_LG);',
++        emit("lead_G_outside_lead_stdG", "size(reduce(QSLIB_LG, QSLIB_LS))"),
++        emit("lead_stdG_outside_lead_G", "size(reduce(QSLIB_LS, QSLIB_LGs))"),
++        emit("F_outside_G", "size(reduce(QSLIB_F, QSLIB_S))"),
++        emit("n_F", "ncols(QSLIB_F)"), emit("n_G", "ncols(QSLIB_G)"),
++    ] + (["ideal QSLIB_SF = std(QSLIB_F);", emit("G_outside_F", "size(reduce(QSLIB_G, QSLIB_SF))")]
++         if both_ways else []))
+     r = run(script, timeout=timeout, max_rss_gb=max_rss_gb, cores=cores, log_path=log_path)
+     if not r.ok:
+         return BasisCheck(None, None, None, {}, r)
+diff -ru a/qslib/tests/test_msolve_live.py b/qslib/tests/test_msolve_live.py
+--- qslib/tests/test_msolve_live.py
++++ qslib/tests/test_msolve_live.py
+@@ -506,10 +506,17 @@
+     assert M._capture([str(tmp_path / "nothing")]) is None
+ 
+ 
+-def test_display_path_hides_the_home_directory():
++def test_display_path_hides_the_home_directory(tmp_path, monkeypatch):
+     home = os.path.expanduser("~")
+     assert M.display_path(os.path.join(home, "opt", "msolve")) == "~/opt/msolve"
+     assert M.display_path(home + "x/msolve") == home + "x/msolve" and M.display_path("/usr/bin/msolve") == "/usr/bin/msolve"
++    # $HOME a symbolic link (referee of M90): executable_path is resolved, so the real home must be hidden as well
++    (tmp_path / "real").mkdir()
++    (tmp_path / "link").symlink_to(tmp_path / "real")
++    monkeypatch.setenv("HOME", str(tmp_path / "link"))
++    real = os.path.realpath(tmp_path / "real")
++    assert M.display_path(os.path.join(real, "opt", "msolve")) == "~/opt/msolve"
++    assert M.display_path(str(tmp_path / "link" / "bin" / "msolve")) == "~/bin/msolve"
+ 
+ 
+ # ---------------------------------------------------------------------------------------------------------------------
+@@ -552,6 +559,7 @@
+     quad = orbits[2]
+     assert len(quad.coordinates["x"]) == 2 and quad.factor[-1] == 1                  # monic phi of degree 2
+     assert M.galois_orbits(par)[2].verified is None                                    # no check asked for
++    assert M.galois_orbits(par, check=[])[2].verified is None                          # nothing to check: not True
+ 
+ 
+ def test_double_root_and_added_variable(tmp_path):
+diff -ru a/qslib/tests/test_singular.py b/qslib/tests/test_singular.py
+--- qslib/tests/test_singular.py
++++ qslib/tests/test_singular.py
+@@ -276,6 +276,30 @@
+     assert S.check_basis(G, F, char=32003, variables=["x", "y"], params=["t"]).holds
+ 
+ 
++def test_variables_named_like_the_scripts_identifiers(tmp_path):
++    """Referee of M90: `ideal G = ...` shadows a ring variable G while later generators are read, silently (variables
++    x, G gave holds True for (x) = (x, G); `ideal I = I - 1` is the ideal (-1)).  check_basis uses QSLIB_ names;
++    ideal(), ring() and from_msolve_input refuse a name that is a variable."""
++    for v in ["G", "F", "S", "r", "LG", "LS", "SF"]:
++        chk = S.check_basis(["x"], ["x", v], char=0, variables=["x", v])
++        assert chk.ok and chk.F_in_G is False and chk.G_in_F and not chk.holds, (v, chk.run.reason)
++        assert S.check_basis(["x", v], ["x", v], char=0, variables=["x", v]).holds
++    with pytest.raises(ValueError):
++        S.check_basis(["x"], ["x"], char=0, variables=["x", "QSLIB_G"])
++    with pytest.raises(ValueError, match="ideal name"):
++        S.ideal(["I-1", "x-2"], ["I", "x"], name="I")
++    assert S.ideal(["I2-1"], ["I2"], name="I") == "ideal I = I2-1;"
++    with pytest.raises(ValueError, match="ring name"):
++        S.ring(0, ["r", "x"])
++    ms = tmp_path / "i.ms"
++    ms.write_text("I,x\n0\n1*I-1,\n1*x-2\n")
++    with pytest.raises(ValueError, match="ideal_name"):
++        S.from_msolve_input(ms)
++    ring_text, ideal_text = S.from_msolve_input(ms, ideal_name="J")
++    r = S.run(ring_text + "\n" + ideal_text + "\n" + S.emit("J", "J"))
++    assert r.ok and r.values["J"] == "I-1,x-2"
++
++
+ def test_check_basis_without_an_answer_raises():
+     chk = S.check_basis(["x"], ["x"], char=0, variables=["x"], timeout=0.001)
+     assert not chk.ok and chk.is_gb is None

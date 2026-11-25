@@ -1,0 +1,146 @@
+Last updated 2026-11-24 20:20 by the referee of M90 (Claude Opus 5.5)
+Output of the referee's scripts (swarm/sw run M90 swarm/M90/review/<script>), on the working tree WITH the referee's fixes; msolve 0.11.0, Singular 4.4.1.
+
+=== ref_recon.py
+ok   primes_below
+ok   primes_below(65522, 3)
+ok   primes_below exclude
+ok   crt
+ok   crt refuses non-coprime moduli
+ok   reconstruct: 300 random 120-bit rationals back exactly (OK: 300 values from 8 CRT primes (248 bits; largest 60 bits))
+ok   too few primes: not ok (300 failures)
+ok   20000 keys too large, one 16-bit hold-out: not ok overall; wrong values that passed 65521: 0
+ok   numpy int64 residues are refused loudly: OverflowError: Python int too large to convert to C long
+ok   a wrong residue at a hold-out prime: not ok
+ok   a wrong residue at one CRT prime: not ok
+ok   65521 not among the primes: not ok
+ok   65521 without data: not ok
+ok   65521 with a deviating structure: dropped and not ok
+ok   an unlucky CRT prime is dropped, the rest still exact
+ok   no strict majority: not ok
+ok   a key non-zero only at a hold-out prime: not ok
+ok   a hold-out prime dividing a denominator: not ok ({('den',): 'hold-out prime 65519 divides the denominator of 1/196557'})
+ok   65521 among the CRT primes: ok
+ok   no hold-out prime: not ok
+ok   height profile monotone and full: {1: 0, 2: 0, 4: 300, 8: 300}
+ok   Pade: x^3+5x^2+3 / x^2+2x+7 back: ([3, 0, 5, 1], [7, 2, 1])
+ok   Pade: a wrong hold-out sample: None
+ok   Pade: a wrong fit sample: not the planted function (None)
+ok   Pade: too few samples: None
+FAILURES: []
+(rc=0, .4335 s)
+
+=== ref_param.py
+ok   char p, added A (x^2-2, y^2-3, z-x*y): vars ('x', 'y', 'z', 'A') lf (1, 1, 1, 1), 4 rational roots of w, all satisfy the system
+ok   char 0, added A (x^2-2, y^2-3, z-x*y): vars ('x', 'y', 'z', 'A'), 4 roots, worst residual 6.41e-50
+ok   char p, reordered? (x^3-x, y-x^2): vars ('y', 'x') lf (0, 1), 3 rational roots of w, all satisfy the system
+ok   char 0, reordered? (x^3-x, y-x^2): vars ('y', 'x'), 3 roots, worst residual 0.0
+ok   char p, generic 3 vars: vars ('x', 'y', 'z') lf (0, 0, 1), 1 rational roots of w, all satisfy the system
+ok   char 0, generic 3 vars: vars ('x', 'y', 'z'), 8 roots, worst residual 1.82e-49
+ok   char p, input var named A: vars ('x', 'A', 'A') lf (1, 1, 1), 4 rational roots of w, all satisfy the system
+ok   char 0, input var named A: vars ('x', 'A', 'A'), 4 roots, worst residual 5.35e-51
+ok   char p, first var only separates (x^2-1, y^2-1, y-1): vars ('x', 'y', 'z', 'A') lf (1, 1, 1, 1), 4 rational roots of w, all satisfy the system
+ok   char 0, first var only separates (x^2-1, y^2-1, y-1): vars ('x', 'y', 'z', 'A'), 4 roots, worst residual 0.0
+FAILURES: []
+(rc=0, .5457 s)
+
+=== ref_prov.py
+ok   three runs, four .version reads: ['0.11.0+dev', '0.11.0+dev', '0.11.0+dev', '0.11.0+dev'], probes 2 (one -V, one -h)
+ok   old run after mv-replacement: version None
+ok   new run after replacement: 0.11.0
+ok   run before an in-place rewrite: version None
+ok   symlink resolved: True
+   'version' with HOME a symlink: 0.11.0 ~/opt/bin/msolve
+ok   display_path hides a symlinked $HOME
+FAILURES: []
+(rc=0, .2048 s)
+
+=== ref_qt.py
+(t*x) vs (x) over Q(t): holds True {'lead_G_outside_lead_stdG': 0, 'lead_stdG_outside_lead_G': 0, 'F_outside_G': 0, 'n_F': 1, 'n_G': 1, 'G_outside_F': 0}
+(t*x) vs (x) over Q[x,t]: holds False {'lead_G_outside_lead_stdG': 0, 'lead_stdG_outside_lead_G': 0, 'F_outside_G': 1, 'n_F': 1, 'n_G': 1, 'G_outside_F': 0}
+leading coefficient t-1 over Q(t): holds True
+x^2-t, x*y-1 over Q(t): is_gb False {'lead_G_outside_lead_stdG': 0, 'lead_stdG_outside_lead_G': 2, 'F_outside_G': 0, 'n_F': 2, 'n_G': 2, 'G_outside_F': 0}
+(rc=0, .4049 s)
+
+=== ref_lanes.py
+ok   README lists 7 engines: ['swarm/M31/qexp.py', 'swarm/M50/e50.py', 'swarm/M40/m40_engine.py', 'swarm/M40/m40_point.py', 'swarm/M40/m40_red.py', 'swarm/M46/m46lib.py', 'swarm/M56/m56_qmodel.py']
+ok   swarm/M31/qexp.py: README prefix = file hash = test pin
+ok   swarm/M31/qexp.py loads through lanes.load from /tmp (qslib_lane_swarm_M31_qexp)
+ok   swarm/M31/qexp.py: a wrong prefix is refused
+ok   swarm/M50/e50.py: README prefix = file hash = test pin
+ok   swarm/M50/e50.py loads through lanes.load from /tmp (qslib_lane_swarm_M50_e50)
+ok   swarm/M50/e50.py: a wrong prefix is refused
+ok   swarm/M40/m40_engine.py: README prefix = file hash = test pin
+ok   swarm/M40/m40_engine.py loads through lanes.load from /tmp (qslib_lane_swarm_M40_m40_engine)
+ok   swarm/M40/m40_engine.py: a wrong prefix is refused
+ok   swarm/M40/m40_point.py: README prefix = file hash = test pin
+ok   swarm/M40/m40_point.py loads through lanes.load from /tmp (qslib_lane_swarm_M40_m40_point)
+ok   swarm/M40/m40_point.py: a wrong prefix is refused
+ok   swarm/M40/m40_red.py: README prefix = file hash = test pin
+ok   swarm/M40/m40_red.py loads through lanes.load from /tmp (qslib_lane_swarm_M40_m40_red)
+ok   swarm/M40/m40_red.py: a wrong prefix is refused
+ok   swarm/M46/m46lib.py: README prefix = file hash = test pin
+ok   swarm/M46/m46lib.py loads through lanes.load from /tmp (qslib_lane_swarm_M46_m46lib)
+ok   swarm/M46/m46lib.py: a wrong prefix is refused
+ok   swarm/M56/m56_qmodel.py: README prefix = file hash = test pin
+ok   swarm/M56/m56_qmodel.py loads through lanes.load from /tmp (qslib_lane_swarm_M56_m56_qmodel)
+ok   swarm/M56/m56_qmodel.py: a wrong prefix is refused
+   m40_engine instances after loading m40_engine and m56_qmodel: TWO False
+FAILURES: []
+(rc=0, .8686 s)
+
+=== ref_names.py
+check_basis (x) vs (x, G): ok True is_gb True F_in_G False G_in_F True holds False 
+check_basis (x) vs (x, F): ok True is_gb True F_in_G False G_in_F True holds False 
+check_basis (x) vs (x, S): ok True is_gb True F_in_G False G_in_F True holds False 
+check_basis (x) vs (x, r): ok True is_gb True F_in_G False G_in_F True holds False 
+check_basis (x) vs (x, y (control)): ok True is_gb True F_in_G False G_in_F True holds False 
+from_msolve_input, variables ['r', 'x']: ValueError (the ring name 'r' is also a variable or parameter)
+from_msolve_input, variables ['I', 'x']: ValueError (<tmp>/a.ms has a variable 'I': pass another ideal_name)
+from_msolve_input, variables ['x', 'y']: ok True, ideal read as 'x-1,y-2'
+variable size    : ok False F_in_G None holds False
+variable lead    : ok False F_in_G None holds False
+variable std     : ok False F_in_G None holds False
+variable reduce  : ok False F_in_G None holds False
+variable short   : ok False F_in_G None holds False
+variable basering: ok False F_in_G None holds False
+variable LG      : ok True F_in_G False holds False
+variable LS      : ok True F_in_G False holds False
+variable LGs     : ok True F_in_G False holds False
+variable SF      : ok True F_in_G False holds False
+(rc=0, 1.131 s)
+
+=== ref_run.py
+error inside a proc                                     ok=False  values={}  reason=3 error line(s) starting with '?', first: ? `undefined_x` is not defined
+unclosed brace at the end                               ok=False  values={}  reason=3 error line(s) starting with '?', first: ? premature end of file while reading {...}; the
+unclosed comment at the end                             ok=False  values={}  reason=2 error line(s) starting with '?', first: ? premature end of file while reading /*...*/; t
+unclosed string at the end                              ok=False  values={}  reason=4 error line(s) starting with '?', first: ? error occurred in or before /tmp/qslib_singula
+exit early via quit in a branch                         ok=False  values={}  reason=the end marker is missing or not the last line (the script stopped early?)
+invalid char 65520 (warning hidden by --no-warn)        ok=True  values={'c': '32003'}  reason=
+reduce modulo a non-standard basis (warning hidden)     ok=True  values={'nf': 'y^2'}  reason=
+a ? printed by the script itself (false alarm, fails closed) ok=False  values={}  reason=1 error line(s) starting with '?', first: ? not an error
+(rc=0, .6366 s)
+
+=== ref_patch.py
+git apply in <tmp>/new: rc 0
+git apply in <tmp>/old: rc 0
+1. patched tests, copy's qslib: ['8 passed in 3.44s', 'driver tested: True'] rc 0
+2. the trap (repository's qslib first): 1 failed, 7 passed in 2.66s rc 1
+3a. working-tree qslib + patch: rc 0; header 'msolve 0.11.0 /usr/bin/msolve'; cluster_out: host True, ended True, targets ['BASIS'], notes []
+   block line: ['   msolve: 0.11.0 /usr/bin/msolve']
+3b. HEAD's qslib + patch: rc 0; header 'msolve usage: python -m qslib.msolve [-h] {lint,answer,run} ...'; cluster_out: host True, ended True, targets ['BASIS'], notes []
+   block line: []
+4. usage() ends with: swarm/ORCH/cluster/shell_job.sbatch.
+(rc=0, 6.840 s)
+
+=== before the fix: the lane's singular.py (review/referee_fixes.diff reversed) on the same tree, the cases of ref_names.py
+LANE VERSION check_basis (x) vs (x, G): ok True F_in_G True holds True
+LANE VERSION check_basis (x) vs (x, F): ok True F_in_G True holds True
+LANE VERSION check_basis (x) vs (x, S): ok True F_in_G False holds False
+LANE VERSION check_basis (x) vs (x, r): ok False F_in_G None holds False
+LANE VERSION check_basis (x) vs (x, y): ok True F_in_G False holds False
+LANE VERSION from_msolve_input, variables I, x: ok True, ideal read as '-1,x-2'
+
+=== full suite, final tree (MALLOC_ARENA_MAX=2 swarm/sw run M90 -m pytest -q qslib/tests), 2026-11-24 20:24
+323 passed in 168.03s (0:02:48)
+(lane's tree before the referee's fixes: 322 passed in 167.76s; after the first two fixes: 323 passed in 169.32s)

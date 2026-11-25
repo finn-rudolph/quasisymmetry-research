@@ -157,3 +157,133 @@ def test_poly_terms_refuses_sympy_poly_over_finite_field():
     x = sympy.Symbol("x")
     with pytest.raises(ValueError):
         exact.poly_terms(sympy.Poly(3 * x + 5, x, modulus=7))
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# multi-modular reconstruction
+# ---------------------------------------------------------------------------------------------------------------------
+
+def test_primes_below():
+    import flint
+    assert exact.primes_below(65522, 3) == [65521, 65519, 65497]
+    assert exact.primes_below(65522, 2, exclude=[65519]) == [65521, 65497]
+    big = exact.primes_below(2**31, 20)
+    assert big[0] == 2**31 - 1 and big == sorted(big, reverse=True) and all(flint.fmpz(q).is_prime() for q in big)
+    gaps = range(big[-1], 2**31)
+    assert sum(1 for q in gaps if flint.fmpz(q).is_prime()) == 20          # none skipped
+    with pytest.raises(ValueError):
+        exact.primes_below(10, 5)                                         # 7, 5, 3, 2 only
+
+
+def test_crt():
+    rng = random.Random(3)
+    ms = exact.primes_below(2**31, 6)
+    x = rng.randrange(1, 2**180)
+    a, M = exact.crt([x % m for m in ms], ms)
+    assert a == x and M == ms[0] * ms[1] * ms[2] * ms[3] * ms[4] * ms[5]
+    assert exact.crt([2, 3], [5, 7]) == (17, 35)
+    with pytest.raises(ValueError):
+        exact.crt([1, 1], [6, 9])
+
+
+def rational_data(seed=1, n=60, bits=60):
+    """A random dictionary of rationals (exponent tuples as keys) and its residues at 31-bit primes."""
+    rng = random.Random(seed)
+    vals = {}
+    while len(vals) < n:
+        key = tuple(rng.randrange(4) for _ in range(3))
+        den = 1
+        for q in rng.sample([2, 3, 5, 7, 11, 13, 101], 3):
+            den *= q ** rng.randrange(1, 4)
+        vals[key] = Fraction(rng.randrange(-2**bits, 2**bits), den) or Fraction(1)
+    return vals
+
+
+def residues(vals, primes):
+    return {q: {k: exact.mod_p(v, q) for k, v in vals.items()} for q in primes}
+
+
+def test_reconstruct_recovers_rationals_and_validates():
+    vals = rational_data()
+    crtp = exact.primes_below(2**31, 6)
+    hold = [65521, 65519]
+    rec = exact.reconstruct(residues(vals, crtp + hold), crtp, hold)
+    assert rec.ok and rec.values == vals and not rec.failures and not rec.problems, rec.summary()
+    assert rec.modulus_bits > 180 and rec.max_bits <= 61 and all(v.denominator for v in vals.values())
+    assert rec.denominator_lcm % max(v.denominator for v in vals.values()) == 0
+    assert rec.summary().startswith("OK: 60 values from 6 CRT primes")
+    # the height profile: nothing with one prime, everything with all of them
+    prof = rec.height_profile()
+    assert prof[1] < 60 and prof[6] == 60 and sorted(prof) == list(prof) and rec.heights(6) == 60
+
+
+def test_reconstruct_with_too_few_primes_lists_the_failures():
+    vals = rational_data()
+    crtp = exact.primes_below(2**31, 2)
+    rec = exact.reconstruct(residues(vals, crtp + [65521]), crtp, [65521])
+    assert not rec.ok and len(rec.failures) > 50 and not rec.problems
+    assert any("more primes needed" in r for r in rec.failures.values()) and rec.summary().startswith("FAILED")
+
+
+def test_reconstruct_fails_closed():
+    vals = rational_data(n=20)
+    crtp = exact.primes_below(2**31, 6)
+    good = residues(vals, crtp + [65521, 65519])
+    key = next(iter(vals))
+    # a planted wrong residue at a hold-out prime
+    bad = {q: dict(d) for q, d in good.items()}
+    bad[65519][key] = (bad[65519][key] + 1) % 65519
+    rec = exact.reconstruct(bad, crtp, [65521, 65519])
+    assert not rec.ok and "disagrees" in rec.failures[key]
+    # a key non-zero at a hold-out prime but at no CRT prime
+    bad = {q: dict(d) for q, d in good.items()}
+    bad[65521][(9, 9, 9)] = 5
+    rec = exact.reconstruct(bad, crtp, [65521, 65519])
+    assert not rec.ok and "at no CRT prime" in rec.failures[(9, 9, 9)]
+    # a hold-out prime that divides a denominator
+    rec = exact.reconstruct({q: {(0,): exact.mod_p(Fraction(1, 3), q)} for q in crtp}
+                            | {3: {(0,): 0}}, crtp, [3], required=())
+    assert not rec.ok and "divides the denominator" in rec.failures[(0,)]
+    # 65521 with another structure (an unlucky prime): dropped, and as it is required the result fails
+    struct = {q: "A" for q in good} | {65521: "B"}
+    rec = exact.reconstruct(good, crtp, [65521, 65519], structure=struct)
+    assert not rec.ok and rec.dropped == [65521] and "required prime 65521 was dropped" in rec.problems[0]
+    assert rec.holdout_primes == [65519] and rec.values == vals          # the values themselves are fine
+    # an unlucky CRT prime is dropped and listed; the result stands
+    struct = {q: "A" for q in good} | {crtp[0]: "B"}
+    rec = exact.reconstruct(good, crtp, [65521, 65519], structure=lambda q: struct[q])
+    assert rec.ok and rec.dropped == [crtp[0]] and rec.crt_primes == crtp[1:] and rec.values == vals
+    # 65521 missing, not given, or no hold-out prime at all
+    rec = exact.reconstruct({q: d for q, d in good.items() if q != 65521}, crtp, [65521, 65519])
+    assert not rec.ok and rec.missing == [65521] and "required prime 65521 has no data" in rec.problems
+    rec = exact.reconstruct(good, crtp, [65519])
+    assert not rec.ok and "not among the primes given" in rec.problems[0]
+    assert exact.reconstruct(good, crtp, [65519], required=()).ok
+    rec = exact.reconstruct(good, crtp + [65521], [], required=())
+    assert not rec.ok and "no hold-out prime left" in rec.problems[0]
+    # no strict majority of structures
+    rec = exact.reconstruct(good, crtp[:1], [65521], structure={crtp[0]: "A", 65521: "B"})
+    assert not rec.ok and "no strict majority" in rec.problems[0]
+    with pytest.raises(ValueError):
+        exact.reconstruct(good, crtp, [crtp[0]])
+
+
+def test_rational_function_recovers_and_refuses():
+    p = 65521
+    num, den = [5, 0, 3], [7, 2, 0, 1]                      # (3 t^2 + 5) / (t^3 + 2 t + 7)
+    ev = lambda c, t: sum(a * pow(t, i, p) for i, a in enumerate(c)) % p
+    f = lambda t: ev(num, t) * pow(ev(den, t), -1, p) % p
+    rng = random.Random(5)
+    ts = [t for t in rng.sample(range(1, p), 40) if ev(den, t)][:20]
+    assert exact.rational_function(ts, [f(t) for t in ts], p) == (num, den)
+    # a planted wrong sample, among the fitting ones or among the hold-out ones
+    for i in (3, 17):
+        vs = [f(t) for t in ts]
+        vs[i] = (vs[i] + 1) % p
+        assert exact.rational_function(ts, vs, p) is None
+    # a polynomial, the zero function; too few samples for the degree
+    assert exact.rational_function(ts, [ev([1, 2, 3], t) for t in ts], p) == ([1, 2, 3], [1])
+    assert exact.rational_function(ts, [0] * len(ts), p) == ([0], [1])
+    assert exact.rational_function(ts[:12], [f(t) for t in ts[:12]], p) is None
+    with pytest.raises(ValueError):
+        exact.rational_function([1, 1, 2], [0, 0, 0], p, holdout=1)

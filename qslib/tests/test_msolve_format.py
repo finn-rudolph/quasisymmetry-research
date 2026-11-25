@@ -474,3 +474,61 @@ def test_characteristic_line_ascii_digits_only():
     for cs in ("６５５２１", "65521²"):
         rep = M.lint_text("x,y\n%s\n1*x+1*y\n" % cs)
         assert not rep.ok and "header" in rep.errors
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# parametrisations (msolve -P 1): outputs of msolve 0.11.0, copied
+# ---------------------------------------------------------------------------------------------------------------------
+
+# x^2 + y - 3, y^2 - 2x - 1 mod 65521: x = (y^2 - 1)/2, printed as the numerator 1/2 - y^2/2 (the minus sign)
+PAR_P = ("[0, [65521, \n2, \n4, \n['x', 'y'],\n[0, 1],\n[1,\n[[4,\n[65510, 4, 65519, 0, 1]],\n[0,\n[1]],\n[\n"
+         "[[2,\n[32761, 0, 32760]]]\n]]]]]:\n")
+# the same over Q (with real root boxes)
+PAR_0 = ("[0, [0, 2, 4, ['x', 'y'],[0, 1],[1,[[4, [-11, 4, -2, 0, 1]],[3, [4, -4, 0, 4]],[[[3, [2, -24, 6, 0]],1]]]]],"
+         "[1,[[[788847355573742808474626804867995229695 / 2^128, 1540717491354966422802005478257803183 / 2^119], "
+         "[-3231479611138473933623200084447926746567 / 2^130, -51703673778215582937971201351166827945071 / 2^134]]]]]:")
+# x^2 - 2, y^2 - 3 mod 65521: y does not separate, msolve adds A; and with an input variable named A
+PAR_A = ("[0, [65521, 3, 4, ['x', 'y', 'A'],[1,1,1],[1,[[4,[1, 0, 65511, 0, 1]],[0,[1]],[[[3,[0, 32756, 0, 32761]]],"
+         "[[3,[0, 32766, 0, 32760]]]]]]]]:")
+PAR_AA = PAR_A.replace("['x', 'y', 'A']", "['x', 'A', 'A']")
+# x, y^2 - 2 mod 65521: a zero numerator is printed [-1, [0]]
+PAR_ZERO = "[0, [65521, 2, 2, ['x', 'y'],[0, 1],[1,[[2,[65519, 0, 1]],[0,[1]],[[[-1,[0]]]]]]]]:"
+
+
+def test_parametrization_from_msolve_output():
+    par = M.parse_answer(PAR_P, "solve").parametrization()
+    assert (par.char, par.variables, par.linear_form, par.degree, par.n_points) == (65521, ("x", "y"), (0, 1), 4, 4)
+    assert par.eliminant == (65510, 4, 65519, 0, 1) and par.denominator == (1,) and par.scales == (1,)
+    assert par.numerators == ((32761, 0, 32760),) and not par.added_variable
+    assert par.coordinates() == {"x": ([32760, 0, 32761], [1]), "y": ([0, 1], [1])}      # x = (y^2 - 1)/2
+    q = M.parse_answer(PAR_0, "solve").parametrization()
+    assert q.char == 0 and q.denominator == (4, -4, 0, 4) and q.numerators == ((2, -24, 6, 0),) and q.scales == (1,)
+    assert q.coordinates()["x"] == ([-2, 24, -6], [4, -4, 0, 4])
+    a = M.parse_answer(PAR_A, "solve").parametrization()
+    assert a.added_variable and a.input_variables == ("x", "y") and set(a.coordinates()) == {"x", "y"}
+    aa = M.parse_answer(PAR_AA, "solve").parametrization()
+    assert aa.input_variables == ("x", "A") and set(aa.coordinates()) == {"x", "A"}
+    z = M.parse_answer(PAR_ZERO, "solve").parametrization()
+    assert z.numerators == ((0,),) and z.coordinates()["x"] == ([0], [1])
+
+
+def test_parametrization_absent_or_malformed():
+    assert M.parse_answer("[-1]:", "solve").parametrization() is None                 # no solution
+    assert M.parse_answer("[1, 2, -1, []]:", "solve").parametrization() is None       # infinitely many
+    assert M.parse_answer("[0, [1,[]]]:", "solve").parametrization() is None          # char 0 without -P
+    with pytest.raises(ValueError):
+        M.parse_answer("#Leading ideal data\n#---\n#field characteristic: 7\n#variable order:       x\n"
+                       "#monomial order:       graded reverse lexicographical\n#length of basis:      1 element\n"
+                       "#---\n[x^1]:\n", "g1").parametrization()
+    with pytest.raises(M.NoAnswerError):
+        M.parse_answer(PAR_P[:-30], "solve").parametrization()                        # truncated: no answer at all
+    broken = [PAR_P.replace("[32761, 0, 32760]", "[32761, 0]"),                        # degree 2 with 2 coefficients
+              PAR_P.replace("[0, 1],\n[1,", "[0, 1, 1],\n[1,"),                         # linear form too long
+              PAR_P.replace("[[2,\n[32761, 0, 32760]]]", "[[2,\n[32761, 0, 32760]]], [[0, [1]]]"),   # one numerator too many
+              PAR_P.replace("'x', 'y'", "'x', 7"), PAR_P.replace("[1,\n[[4", "[2,\n[[4"),
+              PAR_P.replace("65510, 4", "65510 4"), PAR_P.replace("]]]]]:", "]]]]] x]:")]
+    for text in broken:
+        a = M.parse_answer(text, "solve")
+        if a.ok:
+            with pytest.raises(M.NoAnswerError):
+                a.parametrization()

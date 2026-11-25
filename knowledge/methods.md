@@ -1,4 +1,4 @@
-Last updated 2026-11-24 16:48 by the round-10 close review (Claude Opus 5.5)
+Last updated 2026-11-24 20:25 by the referee of M90 (Claude Opus 5.5)
 
 # Knowledge base: methods and tools
 
@@ -275,9 +275,28 @@ formats: `qslib/README.md`.
   confirms itself. For a decisive claim keep one leg off the library: solve at least one slice with Singular
   (`std` / `vdim`) from text written by other code. That leg still needs the lint (K39): the referee of M51 wrote
   `zg*(guard)-1` by hand, msolve 0.11 read `zg*(x+y)-1` (x = 2, y = 3) as zg = 1, and that gave one wrong `[1]` and one
-  wrong non-unit before the lint caught it.
+  wrong non-unit before the lint caught it. The same holds for Singular since `qslib.singular` (M90): its converters
+  (`poly`, `ideal`, `from_msolve_input`) and `check_basis`, used by a lane and its referee, are one engine. Referees
+  may run Singular through `qslib.singular.run` (running and parsing; the user, 24 Nov) but write the polynomial text
+  and the check in their own code.
 - Evidence: heuristic (process) + one incident (exact). Source: `swarm/M39/REVIEW.md`; `swarm/M51/REVIEW.md`;
-  added 2026-11-18 by the referee of M39; rewritten 2026-11-20 by the round-8 knowledge review
+  `swarm/M90/REVIEW.md` (verdict 1); added 2026-11-18 by the referee of M39; rewritten 2026-11-24 by the referee of
+  M90
+
+### K85. msolve's `-P 1` parametrisations: a minus sign, reordered and added variables, the radical
+- Lesson: msolve's solve-mode parametrisation means x_i = -v_i(theta) / (c_i den(theta)) for the printed variables
+  but the last, which is theta (characteristic p: den = 1, c_i = 1; characteristic 0: den = w'). msolve may reorder
+  the variables (x^2, y - 1 prints ['y', 'x']) and, when no variable separates the points, adds a last variable `A`
+  whose printed linear form lf is the added equation lf . (x, A) = 0, so theta = -(lf_1 x_1 + ...)/lf_n; an input
+  variable named A then prints twice. In characteristic p w is squarefree (the radical): deg w counts distinct
+  points, the printed degree counts with multiplicity (x^2, y - 1: 1 and 2). Read it with
+  `Answer.parametrization()` and check it with `msolve.galois_orbits(par, check=polys)`, which substitutes every
+  orbit; M40's and M68's readers tried both signs.
+- Scope: msolve 0.11.0, characteristic 65521 and 0, systems of 2-3 variables (`qslib/tests/test_msolve_live.py`
+  section 5; the referee's substitution of five systems, every rational root mod 65521 and every complex root at 50
+  digits). Not tested: master's `-P` output; per-orbit multiplicities (not printed in characteristic p).
+- Evidence: exact (substitution, pinned by tests). Source: `swarm/M90/result.md` Sec. 6, `swarm/M90/REVIEW.md`
+  verdict 4, `swarm/M90/review/ref_param.py`; added 2026-11-24 by the referee of M90
 
 ### K44. msolve 0.11's `-S` (F4SAT) does not saturate; `-q 1` (signatures) refuses or crashes
 - Lesson: with `-S` and `-g 1` or `-g 2`, msolve 0.11 returns the reduced basis of the first k-1 polynomials,
@@ -323,10 +342,14 @@ formats: `qslib/README.md`.
   upstream; a prime-field trace is about 2 person-days, not worth it now; `rounds/R10/algorithms/README.md` Sec. 5,
   `INFRA.md` Sec. 5). With checkpoints (K82) it is the solver for new long F_p runs. A constant factor moves no wall:
   formulation stays first (K18).
-  - Master's `msolve -V` prints 0.11.0: record the binary's path. `qslib.msolve.msolve_version` reports a build whose
-    help lists `--elim-drl` as '0.11.0+dev', so the pitfall tests pinned to 0.11.0 skip it.
+  - Master's `msolve -V` prints 0.11.0: record the build and the binary. `qslib.msolve.msolve_version` reports a
+    build whose help lists `--elim-drl` as '0.11.0+dev' (so the pitfall tests pinned to 0.11.0 skip it); since M90
+    every Run carries it (`Run.version`, `Run.executable_path`, `Run.summary()`), `python -m qslib.msolve run` prints
+    `msolve: <build> <binary>` per target and `python -m qslib.msolve version` both (gen_solve's header once
+    `swarm/M90/gen_solve.patch` is applied).
   - `-e` runs differ by default (`--elim-drl` on with at least as many equations as variables and more than one
-    eliminated variable); `--elim-drl 0` is 0.11.0's computation.
+    eliminated variable); `--elim-drl 0` is 0.11.0's computation (`run_msolve(elim_drl=0)`, refused for 0.11.0;
+    gen_solve: `-x "--elim-drl 0"`).
   - Unreleased code: a master `[1]` is a CLAIM like any; a decisive answer is cross-checked on 0.11.0
     (`rules/CLUSTER.md`). The parser still misreads 11 forms silently (K39).
 - Scope: two lines at 65521 (the h0 = 1 chart AN line 893d02e9; the IIA10W line l1 da614562), `-g 2 -l 44 -m 300 -t 16`,
@@ -339,7 +362,8 @@ formats: `qslib/README.md`.
 - Evidence: numerical (single runs on shared nodes); the answers CLAIM mod p. Source: M84
   `rounds/R10/algorithms/INFRA.md` Sec. 1, `swarm/M84/runs/cmp_seg0.txt`, `cmp_spr.txt`, `makecheck_login.txt`;
   `swarm/M84/REVIEW.md` verdict 1; the plane: `rounds/R10/JOBS.md` (M84/MPLANE; job logs, no cluster-result check
-  yet); added 2026-11-23 by the referee of M84; rewritten 2026-11-24 by the round-10 close review
+  yet); recording the build: `swarm/M90/REVIEW.md` (verdict 3); added 2026-11-23 by the referee of M84; rewritten
+  2026-11-24 by the referee of M90
 
 ### K82. Checkpointing msolve with DMTCP: it restores exactly, on the same CPU type, from the image of that command only
 - Lesson: DMTCP 4.2.0 (built in `~/opt`; Engaging has no module, and CRIU lacks the capabilities) checkpoints a
@@ -407,12 +431,18 @@ formats: `qslib/README.md`.
 
 ### K31. Local tool pitfalls (beyond msolve)
 - Lesson:
-  - Singular hangs under `ulimit -v` <= 2 GB (run it, like msolve, from the plain shell with an RSS watchdog, e.g.
-    `msrun.sh` in M27/M35); Singular identity checkers on 0.4-0.6 GB scripts abort under 3 GB ("no more memory" at
-    0.3-0.4 GB RSS): run them with SW_MEM_GB=5.
+  - Singular hangs under `ulimit -v` <= 2 GB; Singular identity checkers on 0.4-0.6 GB scripts abort under 3 GB ("no
+    more memory" at 0.3-0.4 GB RSS): run them with SW_MEM_GB=5. Run Singular through `qslib.singular.run` (M90: no
+    `ulimit -v`, an RSS watchdog and a process-group kill; `ok` only with exit status 0, its end marker last, no `?`
+    line and no fatal text such as "trying to restart"; `qslib/README.md`), not through a lane's own runner.
   - Singular reads `x^2/3` as `x^(2/3)`; `continue` inside `for` skips the increment (endless loop); output
     redirected to a file is block-buffered (log with `write(":a file", ...)`); `division` by a non-monomial
-    polynomial is quadratic in the dividend.
+    polynomial is quadratic in the dividend. Silent (referee of M90): `ideal G = ...;` declares G before its
+    right-hand side is read, so a ring variable named G there or in a later definition is read as the new, empty
+    ideal (`ideal I = I - 1;` is the ideal (-1)); a non-prime characteristic (`ring r = 65520, ...`) is replaced by
+    32003 with a warning only, which `--no-warn` (used by `qslib.singular.run`) hides. Name identifiers apart from
+    the variables (`qslib.singular` refuses clashes) and write ring lines with `singular.ring` (it refuses
+    non-primes).
   - An address-space limit (`ulimit -v`) is not a memory limit: python-flint processes reserve 4-9 times their
     resident memory as address space and failed at 0.8-1.3 GB resident under 3-6 GB `ulimit -v` (M82: M72's "stage-11
     core fails at 3 GB" was this; the core needs 2.23 GB). Since 23 Nov `swarm/sw run` caps RESIDENT memory with a
@@ -435,8 +465,9 @@ formats: `qslib/README.md`.
     wall and CPU time is a suspend, not a solver anomaly (X38's "clock discrepancy").
 - Evidence: observed. Source: referee M32, M34; M27 `result.md` Sec. 4; M28, M35, M38 `NOTES.md`; M26 `result.md`;
   `swarm/M50/REVIEW.md`; `swarm/M59/REVIEW.md`; `swarm/M52/REVIEW.md` (tool note); `swarm/X38/REVIEW.md` (Errors 1);
-  `ulimit -v`: `swarm/M82/PRIOR_ART.md` ("What is new"), `swarm/sw` (`run`); added 2026-11-18 (extraction from rounds
-  1-7); rewritten 2026-11-23 by the referee of M84
+  `ulimit -v`: `swarm/M82/PRIOR_ART.md` ("What is new"), `swarm/sw` (`run`); the silent Singular traps and the
+  runner: `swarm/M90/REVIEW.md` (verdict 1, Errors 1 and 3), `swarm/M90/review/ref_log.txt`; added 2026-11-18
+  (extraction from rounds 1-7); rewritten 2026-11-24 by the referee of M90
 
 ### K29. Exporter cross-checks that discriminate
 - Lesson: Comparing two exporters by the ideal at a point is weak when the expected ideal is linear. Compare the F_p

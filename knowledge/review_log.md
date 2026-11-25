@@ -1,4 +1,4 @@
-Last updated 2026-11-24 16:58 by the round-10 close review (Claude Opus 5.5)
+Last updated 2026-11-24 20:26 by the referee of M90 (Claude Opus 5.5)
 
 # Knowledge reviews
 
@@ -578,3 +578,15 @@ answer, M72, M82, M84, M83, M85), the trust base (M71), Q8 (S1's proposal), (AXG
 
 Not changed, though checked: the facts named in the edited entries (`swarm/sw facts check`: 0 errors, 1 known
 warning on 0e3b3ff8). No evidence level was raised; job-log readings are labelled as such.
+
+## Review of M90 (24 Nov)
+
+By the referee of M90 (`swarm/M90/REVIEW.md`, Knowledge changes). One row per entry touched.
+
+| Entry | File | Action | Reason |
+|---|---|---|---|
+| K31 | T | rewritten (the two Singular bullets, evidence; index line) | `qslib.singular.run` replaces the lanes' runners (verdict 1); two silent Singular traps found by the referee: an identifier that shadows a ring variable, a non-prime characteristic replaced by 32003 under `--no-warn` (Errors 1, 3) |
+| K40 | T | rewritten (lesson, evidence; index line) | `qslib.singular`'s converters and `check_basis` are part of the library's common mode; the user's decision on referees' use of the runner (verdict 1) |
+| K81 | T | rewritten (the `-V` and `-e` bullets, evidence; index line) | the build is now recorded by `Run.summary()`, the CLI and gen_solve's header; `run_msolve(elim_drl=)` (verdict 3) |
+| K85 | T | added (index line) | msolve's `-P 1` conventions: the sign, reordered variables, the added variable `A`, the radical (verdict 4; the referee's substitution checks) |
+| INDEX tool pitfalls | - | rewritten (Singular checkers bullet, cluster bullet) | Errors 1 and 3; K85 |
