@@ -1,0 +1,37 @@
+cluster_out.py copy of job 30350455 (request M83/RECON72), 11-24 22:26 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30350455|M83-RECON72-utT|mit_preemptable|FAILED|1:0|11:18:34|12:00:00|2026-11-24T10:31:25|2026-11-24T21:49:59|0|node4306|16|64G||~/orcd/scratch/orch/mhd_m83|~/orcd/scratch/orch/mhd_m83/../out/M83/RECON72/utT.out
+30350455.batch|batch||FAILED|1:0|11:18:34||2026-11-24T10:31:25|2026-11-24T21:49:59||node4306|16||2999780K||
+30350455.extern|extern||COMPLETED|0:0|11:18:34||2026-11-24T10:31:25|2026-11-24T21:49:59||node4306|16||||
+
+== Slurm log utT.out (2809 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd_m83/../out/M83/RECON72/utT.out
+host node4306 job 30350455 restart 0 start 2026-11-24T10:31:27-05:00 checkout 765ee61c: M83_SCRATCH=../out/M83/RECON72/scr_utT swarm/M83/cluster/job.sh recon utT 1 72 16 900
+== job.sh recon utT 1 72 16 900; 2026-11-24 10:31; msolve ~
+exact rows: sha256 248c1ead32914174 (local: 248c1ead32914174)
+rows_full.py: 23 rows, 36696 terms -> ../out/M83/RECON72/scr_utT/rows_Q_full.json
+toric chart utT, theta = T, k = 1, order Q,V,R,U,zg,T,t: minimal leading monomials (without zg) 29; reconstructed from 72 primes (2232 bits); largest numerator/denominator 981 bits (bound 1116); failures 0 (must be 0)
+integer denominators of G: prime factors [2, 3, 5, 7, 11, 13, 17, 19, 29, 41, 43, 67, 73, 83, 131, 139, 163, 487, 727, 887, 1381, 3617, 12269, 555251, 447649862000601264461579031156897144675677078348821005904944805259262637152820959272577260879005275344072665343479018831803424142244288221220003434952369546628514283910216773324732726722865267157888210823694977065501037649900525632092062291399587045662874506375612061497099832715899484346986336762299702413389927473781664349533769288968804245487250977879579]; divisible by 65521: False, by 65519: False
+generators of J_k over Q: 23 rows, 6662 terms; terms whose support differs from the rows modulo 2147483629: 0 (must be 0)
+Traceback (most recent call last):
+  File "~/orcd/scratch/orch/mhd_m83/swarm/M83/work/trecon.py", line 115, in <module>
+    out = singular(code, timeout=3000, mem_kb=5000000)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/orcd/scratch/orch/mhd_m83/swarm/M83/work/chartlib.py", line 37, in singular
+    r = subprocess.run('ulimit -v %d; Singular -q' % mem_kb, shell=True, input=code, capture_output=True, text=True, timeout=timeout)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~ line 550, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~ line 1209, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~ line 2116, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+  File "~ line 1253, in _check_timeout
+    raise TimeoutExpired(
+subprocess.TimeoutExpired: Command 'ulimit -v 60000000; Singular -q' timed out after 40000.0 seconds
+== end rc=1 2026-11-24 21:49
+rc=1 end 2026-11-24T21:49:57-05:00
+

@@ -1,4 +1,4 @@
-Last updated 2026-11-24 20:28 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-24 22:31 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -34,7 +34,7 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
 - The user values decisions taken and explained afterwards (memory: orchestrator-agency); still ask for big rule
   changes, money, destructive actions.
 
-## State (11-24 17:26)
+## State (11-24 22:31)
 
 - Round 10 closed 24 Nov 17:24 (record refereed, STATUS.md, process check in `IDEAS.md` Sec. 4 and G1). Round 11
   opened: no lane running. Planned (`rounds/R11/LANES.md`): **M86** (M85's follow-up: the nine answers that decide
@@ -44,13 +44,18 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
   65519. The 0.11.0 run at 65519 (30237132; latest answer ~11-25 15:30, Slurm limit 16:45) gets its own short check
   when it ends; then f55883cb loses "mod p" from missing; then M61's end and its referee.
 - Cluster jobs of round 10 still running: `rounds/R11/JOBS.md` NOTE rows (M61, M77/Q2PLANE -> bb4140b9, M85's for M86,
-  X41's). Worktrees mhd_m83, mhd_m83b, mhd_m83c, mhd_m85a-e: remove (`git -C mhd worktree remove ../<name>`) with the
-  out/M83, out/M85 scratch directories when their jobs are done.
+  X41's). M85's answers so far (OUT rows 22:26): FRECON3 utT HOLDS at both primes (cut's (T2f) of I + T; one of the
+  five verifications); CERTP utP 65521 OOM at 128G, rerun at 380G (30416214) with 380G twins at 65519 (30416215,
+  30416216) beside the 128G runs 30365378 (at its limit) and 30365379. X41's aff10 (both primes) and ratio-conditional
+  runs stopped at their own 172000 s limit: unfinished, not resubmitted (X41 closed).
+- Cluster clean-up: worktrees mhd_m83, mhd_m83b, mhd_m83c, mhd_m85e REMOVED 24 Nov 22:30 (clean, no jobs). Left:
+  mhd_m85a-d (running jobs). out/M83 (7.4 GB) and out/M85 (2.3 GB) kept until M86 says whether it reuses the families
+  and bases there; remove them after M86.
 - DONE 24 Nov: second reading of the container theorem (9a19377): 30948700 ACCEPTED, identification e78f3c05 exact
   (nothing capped), e6dbe69f footing ACCEPTED; M89 rescoped to a referee reading of ref_u2jet_sym.py. qslib
   assessment (316cbb9, rounds/R11/qslib_check/PROPOSALS.md): proposals presented to the user, NOT executed.
 - The user (24 Nov): WAIT with M86, M87, M88. The X41 ratio run (OOM at 32G) only if stage-11 work is taken up again.
-- Next free IDs: M91, X42, S2. M90 (qslib lane) DONE and refereed; qslib committed (bd4beeb) and gen_solve.sh patched (97a2522); PULL them on the cluster (ssh needed a new login 24 Nov 20:3x).
+- Next free IDs: M91, X42, S2. M90 (qslib lane) DONE and refereed; qslib committed (bd4beeb) and gen_solve.sh patched (97a2522); pulled on the cluster 24 Nov 22:24 (checkout at 662c664).
 
 ## Large files outside git
 

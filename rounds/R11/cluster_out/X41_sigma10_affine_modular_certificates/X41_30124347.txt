@@ -1,0 +1,12 @@
+cluster_out.py copy of job 30124347 (request X41/sigma10_affine_modular_certificates), 11-24 22:26 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30124347|X41-aff10-65521|mit_preemptable|FAILED|75:0|1-23:46:44|2-00:00:00|2026-11-22T20:33:40|2026-11-24T20:20:24|0|node1304|1|16G||~/orcd/scratch/orch/mhd|~
+30124347.batch|batch||FAILED|75:0|1-23:46:44||2026-11-22T20:33:40|2026-11-24T20:20:24||node1304|1||14286596K||
+30124347.extern|extern||COMPLETED|0:0|1-23:46:44||2026-11-22T20:33:40|2026-11-24T20:20:24||node1304|1||||
+
+== Slurm log X41-aff10-65521.txt (353 bytes, found via sacct StdOut); path ~
+host node1304 job 30124347 start 2026-11-22T20:33:42-05:00: MALLOC_ARENA_MAX=2 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -B swarm/X41/affine_gb.py --stage 10 --prime 65521 --order dp --seconds 172000 --tag affine10_p65521_cluster --candidate-relations --replay > swarm/X41/runs/affine10_p65521_cluster.txt 2>&1
+rc=75 end 2026-11-24T20:20:24-05:00
+

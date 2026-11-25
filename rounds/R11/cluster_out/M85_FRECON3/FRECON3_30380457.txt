@@ -1,0 +1,109 @@
+cluster_out.py copy of job 30380457 (request M85/FRECON3), 11-24 22:26 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30380457|M85-FRECON3-utT|mit_preemptable|COMPLETED|0:0|06:36:13|1-00:00:00|2026-11-24T15:42:34|2026-11-24T22:18:47|0|node3803|32|128G||~/orcd/scratch/orch/mhd_m85e|~/orcd/scratch/orch/mhd_m85e/../out/M85/FRECON3/utT.out
+30380457.batch|batch||COMPLETED|0:0|06:36:13||2026-11-24T15:42:34|2026-11-24T22:18:47||node3803|32||1449628K||
+30380457.extern|extern||COMPLETED|0:0|06:36:13||2026-11-24T15:42:34|2026-11-24T22:18:47||node3803|32||||
+
+== Slurm log utT.out (15430 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd_m85e/../out/M85/FRECON3/utT.out
+host node3803 job 30380457 restart 0 start 2026-11-24T15:42:38-05:00 checkout 7e66195a: M85_SCRATCH=../out/M85/FRECON3/scr_utT M85_PAR=4 swarm/M85/cluster/job.sh frecon utT 1 drl 72 8 20000
+== M85 job.sh frecon utT 1 drl 72 8 20000; 2026-11-24 15:42; msolve ~
+line systems ready: 15:50; input 65521: sha256 1ac4ce6cdf43872d (local: 1ac4ce6cdf43872d)
+p = 65521, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 29.0 s, max rss 281976 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 65519, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 29.3 s, max rss 282788 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 1000003, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 29.8 s, max rss 288632 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147483629, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 34.3 s, max rss 286040 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147483587, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 28.5 s, max rss 285920 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147483563, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 30.7 s, max rss 298364 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147483579, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 34.6 s, max rss 285672 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147483549, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 31.9 s, max rss 285632 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147483497, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 36.1 s, max rss 286164 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147483477, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 32.0 s, max rss 285248 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147483489, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 36.1 s, max rss 288712 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147483543, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 49.3 s, max rss 285868 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147483423, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 30.7 s, max rss 285828 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147483399, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 29.0 s, max rss 286068 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147483323, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 30.3 s, max rss 285532 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147483353, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 45.3 s, max rss 285992 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147483249, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 30.6 s, max rss 285856 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147483269, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 30.2 s, max rss 285708 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147483237, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 31.3 s, max rss 285900 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147483179, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 27.6 s, max rss 285772 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147483137, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 29.9 s, max rss 288852 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147483171, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 31.3 s, max rss 285764 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147483123, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 34.7 s, max rss 285856 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147483077, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 42.2 s, max rss 285864 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147483069, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 27.6 s, max rss 288464 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147483059, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 27.3 s, max rss 285640 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147483053, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 28.3 s, max rss 285520 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147482951, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 27.6 s, max rss 285588 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147483033, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 30.7 s, max rss 285700 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147483029, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 33.6 s, max rss 286056 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147482949, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 28.2 s, max rss 285784 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147482943, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 29.9 s, max rss 285964 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147482937, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 31.3 s, max rss 285900 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147482921, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 28.8 s, max rss 286776 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147482877, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 27.3 s, max rss 285484 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147482867, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 26.0 s, max rss 285772 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147482873, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 29.2 s, max rss 284860 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147482859, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 28.6 s, max rss 285660 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147482819, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 34.3 s, max rss 286044 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147482811, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 26.7 s, max rss 285900 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147482817, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 28.4 s, max rss 285876 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147482801, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 27.1 s, max rss 285584 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147482763, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 26.8 s, max rss 285936 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147482739, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 26.6 s, max rss 285680 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147482693, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 26.4 s, max rss 298316 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147482697, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 29.0 s, max rss 285696 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147482681, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 34.9 s, max rss 285808 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147482661, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 25.3 s, max rss 298328 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147482621, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 27.4 s, max rss 285712 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147482663, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 34.1 s, max rss 285872 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147482583, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 25.6 s, max rss 286036 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147482591, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 30.1 s, max rss 286156 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147482507, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 25.5 s, max rss 285632 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147482577, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 39.1 s, max rss 285968 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147482501, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 28.5 s, max rss 285852 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147482481, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 28.9 s, max rss 285628 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147482417, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 26.5 s, max rss 286112 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147482409, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 29.1 s, max rss 286844 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147482367, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 26.2 s, max rss 289076 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147482361, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 28.8 s, max rss 285824 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147482349, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 27.9 s, max rss 300300 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147482327, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 27.8 s, max rss 285496 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147482273, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 26.1 s, max rss 285936 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147482291, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 30.8 s, max rss 285764 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147482343, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 45.8 s, max rss 285672 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147482237, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 28.7 s, max rss 285804 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147482231, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 29.9 s, max rss 298452 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147482223, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 26.4 s, max rss 285556 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147482121, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 29.0 s, max rss 285532 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147482081, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 24.7 s, max rss 285836 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147482091, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 26.4 s, max rss 287792 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147482063, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 27.8 s, max rss 285564 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147482093, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 45.5 s, max rss 287792 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147482021, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 24.7 s, max rss 286952 kB; leading monomials sha256 8d6b54a21a2ebaed
+p = 2147481997, line g6, chart utT, theta = T, k = 1, drl, variables Q,V,R,U,zg,T,t: 172 basis elements, 25.9 s, max rss 285460 kB; leading monomials sha256 8d6b54a21a2ebaed
+families: 75 of 75 present; 16:00
+exact rows: sha256 248c1ead32914174 (local: 248c1ead32914174)
+rows_full.py: 23 rows, 36696 terms -> ../out/M85/FRECON3/scr_utT/rows_Q_full.json
+unit utT, theta = T, k = 1, variables Q,V,R,U,zg,T,t, order dp: 75 primes; full basis 172 elements; primes with another set of leading monomials (dropped): []
+   hold-out primes with the common leading monomials: [65521, 65519, 1000003]
+   reconstructed over Q from 72 primes (2232 bits; bound 1116 bits): 26121 terms, largest numerator/denominator 634 bits; failures 0 (must be 0); validated at [65521, 65519, 1000003]
+   denominators of G: prime factors [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 43, 59, 131, 163, 181, 347, 449, 487, 1237, 1381, 4519, 11131, 25943, 882960448136105557841512098991759092434795892796905608758235318353384772878385830586708203013561008729118369036777034351142937337128440463636050865134088377948312096717763927]; divisible by 65521: False, by 65519: False
+   generators of J_k over Q: 23 rows, 6662 terms; terms whose support differs from the rows modulo 2147483629: 0 (must be 0); guard g = 8t^2 + 6t
+   G: sha256 326941b844903d2b (of the Singular string)
+   Singular over Q (22610 s):
+      G0 all leading coefficients 1: 1
+      G2 generators of J_k not reducing to 0 modulo G: 0 of 25
+      G1 sizes 172 172
+      G1 lead(G) in lead(std(G)): 1
+      G1 lead(std(G)) in lead(G): 1
+      DIM 2 mult 70
+      (G'3) at 65521 by Singular alone: G mod q in J_k mod q: 0 of 172 not reducing to 0; G mod q is a Groebner basis: 1 1; J_k mod q in (G mod q): 0 of 25 not reducing to 0; (25 s)
+      (G'3) at 65519 by Singular alone: G mod q in J_k mod q: 0 of 172 not reducing to 0; G mod q is a Groebner basis: 1 1; J_k mod q in (G mod q): 0 of 25 not reducing to 0; (31 s)
+FRECON utT k=1: (T2) in family form HOLDS at 65521 and 65519: Z_(q)[t, zg, x]/J_1 has no q-torsion at any maximal ideal above q (no exceptional residue class)
+== end rc=0 2026-11-24 22:18
+rc=0 end 2026-11-24T22:18:47-05:00
+
