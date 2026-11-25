@@ -1,4 +1,4 @@
-Last updated 2026-11-25 08:42 by M88 (Claude Opus 5.5)
+Last updated 2026-11-25 08:55 by M88 (Claude Opus 5.5)
 
 # M88 notes
 
@@ -27,7 +27,23 @@ M61 cluster README/gen.sh, M84 REVIEW addenda, M70 cluster README and Sec. 4, ru
 - `cluster/f4prof.py`: compresses an msolve -v 2 log (DMTCP segments included) into a small F4 profile (tested on
   M60's hl11 log).
 - Requests written: W11H3L (gen + line, both primes), W11H3 (plane, both primes, master, DMTCP), W11H3U (uncapped
-  variant at 65521, pricing).
+  variant at 65521, pricing). SUBMITTED 08:46: W11H3L 30464471 (65521) / 30464472 (65519); W11H3 30464473 /
+  30464474 (afterok); W11H3U 30464475 (afterok 30464471). Outputs on the cluster ../out/M88/W11H3_<P>/.
+- T2 tooling (no msolve run yet; waiting for the local master suite pass):
+  - M70's cores rebuilt into scratch/m70 (qmodel.py 15 4: canonical sha256 88ab5152..., equal to M56's; h0_chart.py).
+  - `et0.py p {ET0|control} OUT.ms [--line g0,s0,dg,ds] [--wsub ...] [--strip] [--wscale]`: M70's ET0 / control,
+    plane or line; the plane output is byte-identical to M70's h0_rigid.py --write (ET0 13ec0f87..., control
+    3475a514...). `run88.py` (runner: master via qslib default, F4 profile into runs/f4_<tag>.txt, results88.jsonl).
+  - Structure (exact, from the composed N0): no grading makes ET0 quasi-homogeneous; e7_5 occurs only linearly, in
+    the Pp entries of the stage-9 rows 7, 8, 9; the C' columns have s-power contents (1,1,0,2,2,3,3,4,4; Pp s^1);
+    five C' entries are c g^a s^b (24 e3_3 - 1) or (32 e3_3 - 1) (rows 1, 3, 5, 8, 10 for o4_2, o5_3, o5_4, o6_3,
+    o6_4): w3, w5, w6, w7, w8 can be eliminated in the chart (24 e3_3 - 1)(32 e3_3 - 1) != 0, leaving 7 rows in 4 w's;
+    charts e3_3 = 1/24, 1/32 separate (smaller). Not built yet.
+  - `wsearch88.py`: hill-climb weight search (M60's criterion). ET0 in DRL: 17 (line) / 19 (plane) of the unknowns
+    in no top form. Covering vectors at the SAME max degree (plane 18, line 12): plane/generic line
+    w=(3,3,2,5,4,7,6,9,8) e3=(2,2,1) e4=(4,4,3) e5=(6,5) e6=(8,7) e7_5=9 (about 2k-5 by level k); s = 2 line:
+    see `scratch` command lines in the next run log. Inputs written in scratch/et0 (DRL and weighted, lines s = 2
+    (0,2,1,0) and generic (5,2,3,7), controls).
 
 ## Dead ends
 

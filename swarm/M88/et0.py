@@ -1,0 +1,127 @@
+"""M88 T2: ET0 (E_T on the guard plane h = 0, M70's exact h = 0 chart) on the plane or on a line of it, mod p,
+DRL or weighted (Kummer substitution, K70), as msolve inputs written by qslib.msolve.write_input.
+Last updated 2026-11-25 10:10 by M88 (Claude Opus 5.5)
+
+The system is M70's (swarm/M70/h0_rigid.py, function composed_N0 and its 'ET0' / 'control' systems, reused here):
+  even core at h = 0 (11 equations in the 10 jets e3_1 .. e6_5, (g, s) symbolic; M70 h0_chart.py, exact over Z),
+  N0 [w; v] = 0 with the 12 x 11 odd core N0 composed with the h = 0 substitution (the free coordinate e7_5 enters),
+  the 9 kernel coordinates w0..w8 and v = (-2 e3_3, 2 e3_3 + g s),
+  guard z g s - 1.
+ET0 inconsistent (with g s != 0) => no invariant stage-9 jet over h = 0 has v in Pi => (AX)(i) on h0 = 0 at stage 10
+(M40 Theorem 2, dd5bb762; 841e645a). 'control' is the even core alone with the guard (consistent: the curve C0).
+On a line (g, s) = (g0 + dg t, s0 + ds t) the parameters are replaced by t (guard z g(t) s(t) - 1).
+
+usage: et0.py p {ET0|control} OUT.ms [--line g0,s0,dg,ds] [--wsub v=w,...] [--strip 0|1] [--wscale 0|1] [--order ORDER]
+  --wscale 1  w_j -> w_j / s^a_j, s^a_j the monomial content of N0's column j (a = 1,1,0,2,2,3,3,4,4; s != 0)
+  --strip 1   divide each equation by its monomial content in (g, s) (g s != 0), before a line restriction
+  --order     comma-separated variable order (default: z, w0..w8, jets, e7_5, then s, g or t)
+Needs $M70_TMP/h0_chart.pkl (swarm/M70/qmodel.py 15 4, then swarm/M70/h0_chart.py, with M70_TMP set).
+"""
+import sys, os, time, argparse
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+sys.path.insert(0, os.path.join(ROOT, 'swarm', 'M70')); sys.path.insert(0, ROOT)
+from flint import nmod_mpoly_ctx, Ordering
+from qslib import msolve
+import h0_rigid
+
+
+def build(p, system, line=None, strip=False, wscale=False):
+    """the system on the plane (g, s), optionally each equation divided by its (g, s)-monomial content (g s != 0), then
+    restricted to the line (g, s) = (g0 + dg t, s0 + ds t) if one is given; the guard z g s - 1 is appended last"""
+    H, names, ctx, Nc, allv = h0_rigid.composed_N0()
+    J = sorted(set(H['core_vars']) | (set(allv) - {'ph', 'pg', 'ps'}))
+    nc = len(Nc[0]) - 2
+    W = ['w%d' % i for i in range(nc)]
+    vs = ['z'] + W + J + ['s', 'g']
+    R = nmod_mpoly_ctx.get(tuple(vs), p, Ordering.degrevlex)
+    G = dict(zip(vs, R.gens()))
+    pos = {n: vs.index(n) for n in vs}
+    nm = {'pg': 'g', 'ps': 's'}
+    ih = names.index('ph')
+
+    def red(f):
+        d = {}
+        for m, c in f.to_dict().items():
+            if m[ih]:
+                continue
+            key = [0] * len(vs)
+            for i, e in enumerate(m):
+                if e:
+                    key[pos[nm.get(names[i], names[i])]] = e
+            key = tuple(key)
+            d[key] = (d.get(key, 0) + int(c)) % p
+        return R.from_dict({k: v for k, v in d.items() if v})
+    core = [red(ctx.from_dict(dd)) for dd in H['core']]
+    N = [[red(f) for f in r] for r in Nc]
+    if wscale:
+        # w_j = w_j' / s^a_j with s^a_j the monomial content of column j (a power of s; s != 0): divide the column
+        for j in range(nc):
+            a_j = min(m[pos['s']] for r in N if not r[j].is_zero() for m in r[j].monoms())
+            if a_j:
+                for r in N:
+                    if not r[j].is_zero():
+                        q, rem = divmod(r[j], G['s'] ** a_j)
+                        assert rem.is_zero()
+                        r[j] = q
+    vP = -2 * G['e3_3']
+    vu = 2 * G['e3_3'] + G['g'] * G['s']
+    et0 = [sum((r[j] * G[W[j]] for j in range(nc)), R.from_dict({})) + vP * r[nc] + vu * r[nc + 1] for r in N]
+    polys = core + (et0 if system == 'ET0' else [])
+    if strip:
+        polys = [strip_gs(f, R, pos) for f in polys]
+    polys = [f for f in polys if not f.is_zero()] + [G['z'] * G['g'] * G['s'] - 1]
+    if line is not None:
+        g0, s0, dg, ds = line
+        vl = [n for n in vs if n not in ('s', 'g')] + ['t']
+        RL = nmod_mpoly_ctx.get(tuple(vl), p, Ordering.degrevlex)
+        GL = dict(zip(vl, RL.gens()))
+        img = [GL[n] for n in vs if n not in ('s', 'g')] + [(s0 % p) * RL.constant(1) + (ds % p) * GL['t'],
+                                                            (g0 % p) * RL.constant(1) + (dg % p) * GL['t']]
+        polys = [f.compose(*img, ctx=RL) for f in polys]
+        R, vs = RL, vl
+        pos = {n: vs.index(n) for n in vs}
+    used = [n for n in vs if any(f.degrees()[pos[n]] for f in polys)]
+    return R, vs, polys, used
+
+
+def strip_gs(f, R, pos):
+    e = None
+    for m in f.monoms():
+        mm = (m[pos['g']], m[pos['s']])
+        e = mm if e is None else (min(e[0], mm[0]), min(e[1], mm[1]))
+    if not e or e == (0, 0):
+        return f
+    G = dict(zip(R.names(), R.gens()))
+    q, r = divmod(f, G['g'] ** e[0] * G['s'] ** e[1])
+    assert r.is_zero()
+    return q
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('p', type=int); ap.add_argument('system'); ap.add_argument('out')
+    ap.add_argument('--line', default=''); ap.add_argument('--wsub', default='')
+    ap.add_argument('--strip', type=int, default=0); ap.add_argument('--order', default='')
+    ap.add_argument('--wscale', type=int, default=0)
+    a = ap.parse_args()
+    t0 = time.time()
+    line = tuple(int(x) for x in a.line.split(',')) if a.line else None
+    R, vs, polys, used = build(a.p, a.system, line, bool(a.strip), bool(a.wscale))
+    G = dict(zip(vs, R.gens()))
+    if a.wsub:
+        img = list(R.gens())
+        for item in a.wsub.split(','):
+            v, w = item.split('=')
+            img[vs.index(v)] = G[v] ** int(w)
+        polys = [f.compose(*img, ctx=R) for f in polys]
+    order = a.order.split(',') if a.order else used
+    assert sorted(order) == sorted(used), (order, used)
+    info = msolve.write_input(a.out, polys, a.p, variables=order)
+    print('%s %s p=%d line=%s wsub=%s: %d equations in %d unknowns %s; degrees %s; terms %d; %.1f MB (%.1fs)' % (
+        os.path.basename(a.out), a.system, a.p, a.line or 'plane', a.wsub or '-', len(polys), len(order), order,
+        [int(f.total_degree()) for f in polys], sum(len(f) for f in polys), os.path.getsize(a.out) / 1e6,
+        time.time() - t0), flush=True)
+
+
+if __name__ == '__main__':
+    main()
