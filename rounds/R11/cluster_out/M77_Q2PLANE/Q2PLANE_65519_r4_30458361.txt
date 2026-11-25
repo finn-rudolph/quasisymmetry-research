@@ -1,0 +1,29 @@
+cluster_out.py copy of job 30458361 (request M77/Q2PLANE), 11-25 15:41 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30458361|M77-q2plane-65519n|mit_preemptable|FAILED|99:0|02:05:54|2-00:00:00|2026-11-25T13:24:47|2026-11-25T15:30:41|1|node5002|32|380G||~/orcd/scratch/orch/mhd|~
+30458361.batch|batch||FAILED|99:0|02:05:54||2026-11-25T13:24:47|2026-11-25T15:30:41||node5002|32||398455504K||
+30458361.extern|extern||COMPLETED|0:0|02:05:54||2026-11-25T13:24:47|2026-11-25T15:30:41||node5002|32||||
+
+== Slurm log q2.slurm.out (2090 bytes, found via sacct StdOut); path ~
+host node2107 job 30458361 segment 0 start 2026-11-25T11:38:15-05:00 cpus 32 build master-v3
+binary ~/opt/msolve-master-v3/bin/msolve sha256 2cdbb960cef0
+cpu: AMD EPYC 7543 32-Core Processor | flags b3aed6a537d7
+a487d11d7a5fab7eead780719c923d0a46d191d3b8bbee73291973767ea1ffb9  ~
+a2v,a3v,a4v,a5v,a6v,v_s1v,v_s2v,v_s3v,v_s4v,v_s5v,v_s6v,v_nr2,v_nr3,v_nr4,v_nr5,v_nr6,v_nr7,v_ni2,v_ni3,v_ni4,v_ni5,v_ni6,v_ni7,w_s1v,w_s2v,w_s3v,w_s4v,w_s5v,w_s6v,w_nr2,w_nr3,w_nr4,w_nr5,w_nr6,w_nr7,w_ni2,w_ni3,w_ni4,w_ni5,w_ni6,w_ni7,b_h0,b_g0,b_a2v,b_a3v,b_a4v,b_a5v,b_a6v,h0,g0,tg
+65519
+cmd: ~/opt/msolve-master-v3/bin/msolve -f ~ -o ~ -t 32 -v 2 -g 1 (checkpoint every 7200s)
+[2026-11-25T12:22:30.732] error: *** JOB 30458361 ON node2107 CANCELLED AT 2026-11-25T12:22:30 DUE TO PREEMPTION ***
+host node5002 job 30458361 segment 1 start 2026-11-25T13:24:49-05:00 cpus 32 build master-spr
+binary ~/opt/msolve-master-spr/bin/msolve sha256 128034541113
+cpu: INTEL(R) XEON(R) PLATINUM 8562Y+ | flags cf38e168d88b
+a487d11d7a5fab7eead780719c923d0a46d191d3b8bbee73291973767ea1ffb9  ~
+a2v,a3v,a4v,a5v,a6v,v_s1v,v_s2v,v_s3v,v_s4v,v_s5v,v_s6v,v_nr2,v_nr3,v_nr4,v_nr5,v_nr6,v_nr7,v_ni2,v_ni3,v_ni4,v_ni5,v_ni6,v_ni7,w_s1v,w_s2v,w_s3v,w_s4v,w_s5v,w_s6v,w_nr2,w_nr3,w_nr4,w_nr5,w_nr6,w_nr7,w_ni2,w_ni3,w_ni4,w_ni5,w_ni6,w_ni7,b_h0,b_g0,b_a2v,b_a3v,b_a4v,b_a5v,b_a6v,h0,g0,tg
+65519
+cmd: ~/opt/msolve-master-spr/bin/msolve -f ~ -o ~ -t 32 -v 2 -g 1 (checkpoint every 7200s)
+rc=99 end 2026-11-25T15:30:41-05:00
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:05:50
+	Maximum resident set size (kbytes): 355725772
+image 279764500480 2026-11-25T15:30:38 ckpt_msolve_6572847cd126844d-40000-8b7f65fa781b.dmtcp.temp
+

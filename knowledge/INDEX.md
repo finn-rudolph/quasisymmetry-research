@@ -264,6 +264,10 @@ superseded them, the commit that still holds the text); every index line states 
 - K89 [msolve][cluster] OpenMP spin-wait: msolve master at 16 threads on AMD EPYC 7352 nodes 12-22x slower (pair
   update 84-93 % of the run) without `OMP_WAIT_POLICY=PASSIVE`, which qslib and the drivers set since 25 Nov (one line
   input, two nodes; spr nodes unaffected; 0.11.0, 32 threads and other AMD types not measured).
+- K90 [cluster] Scratch has a 1 TB per-user quota that `df` does not show; a DMTCP checkpoint needs room for a second
+  image, and a failed write stops msolve (Q2PLANE 65519, 25 Nov); `dmtcp_command --interval` does not change a
+  running computation's interval (4.2); pool (`~/orcd/pool`, 1 TB more) takes images; delete `<tag>.ckpt/` when a run
+  ends.
 - K83 [GB][engine] Groebner.jl trace learn/apply: no gain on the h0 = 1 line; traces from 16-bit primes replay at no
   other prime, 31-bit to 31-bit yes; its plain F4 is a second engine for lines.
 - K61 [AX][pressure] (AX_p) in h^, c0: whole (c0, p0)-planes with numeric pivots in 30 s; the h^ direction is the wall.

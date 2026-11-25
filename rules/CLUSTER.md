@@ -15,6 +15,8 @@ Lanes request jobs as in `rules/LANE.md` (Cluster requests). This file is how th
   then `git pull -q --ff-only origin swarm` there: a job runs the scripts the checkout holds at its start. Inputs
   `~/orcd/scratch/orch/in/`, outputs `~/orcd/scratch/orch/out/<lane>/`. Conda env `qs` (python-flint, sympy, numpy,
   scipy, Singular); msolve builds in `~/opt`, one per CPU type (picked by the drivers): master and 0.11.0.
+- Storage: scratch and pool (`~/orcd/pool`) have 1 TB per user each, which `df` does not show (a full quota shows only
+  as "Disk quota exceeded" on a write, and every job writing there fails). Checkpoint images fill it (K90).
 - Strip user names and home paths from anything copied into the repository:
   `sed -E 's#/home/[^ ]*#~#g; s#/orcd/scratch/orcd/[0-9]+/[a-z0-9]+#~/orcd/scratch#g'`.
 
@@ -66,7 +68,10 @@ Lanes request jobs as in `rules/LANE.md` (Cluster requests). This file is how th
   resubmission of the same command resumes from the newest image, also past the 48 h limit, but only on the same CPU
   type: restrict the nodes if the run matters. One `<outdir>/<tag>` per command (the driver refuses another command
   there, exit 4). Lint the input first; the driver does not parse the answer: read it with `python -m qslib.msolve
-  answer <tag>.answer --mode g2`. Delete `<tag>.ckpt/` after the run.
+  answer <tag>.answer --mode g2`. Delete `<tag>.ckpt/` after the run, also after a cancel. Each checkpoint write needs
+  room for a second image (about the run's memory peak) and a failed write stops msolve (K90): before submitting, add
+  the running runs' images (`find ~/orcd/scratch -name '*.dmtcp*' -size +1G`) and twice the new one's; put a run that
+  does not fit in an `<outdir>` on pool. The interval cannot be changed once the run has started.
 - **msolve master (commit 0ae16f24) is the build for every run**, trusted like a release: 4-6x faster than 0.11.0
   on our inputs and the same F4 computation (K81), so its answers need no 0.11.0 run. The tooling uses a master
   binary only after it has passed the master suite (lane M91: master against 0.11.0 on systems with known answers;

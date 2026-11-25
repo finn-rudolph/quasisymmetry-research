@@ -65,8 +65,14 @@ on QOSMaxMemoryPerUser; X41's six jobs cancelled on the user's go at 09:09, OUT 
    flint/gmp/mpfr needs a suite rerun (`python -m qslib.msolve suite`, about a minute per build).
 5. Policies of 25 Nov: master trusted (CLUSTER.md); cancel/requeue/nice for a good reason without asking
    (`swarm/ORCH/cancel.sh`); every computation through `swarm/sw run` (COMMON.md; 9 GB shared cap).
-6. M77/Q2PLANE 65521 (0.11.0, DMTCP) hits 48 h at 22:02: continuation 30494145 queued (afternotok, node5500-c1,
-   MSOLVE_VER=0.11.0). 65519 (30458361, master) waits on the memory limit.
+6. **Scratch quota full 25 Nov 15:30** (1 TB per user, K90): Q2PLANE 65519 (30458361, master) died at its first
+   checkpoint write (it had reached the degree-9 round in 40 min); I cancelled Q2PLANE 65521 (30273740, 0.11.0, 41.6 h,
+   in the degree-9 round since 11-24 01:41) and its continuation 30494145 before their 366 GB checkpoint write.
+   Its 13:57 image is kept; copy job 30507035 copies the directory to pool (`~/orcd/pool/orch/out/M77/`). WAITING
+   on the user: delete the scratch original after the copy (366 GB) and the cancelled et0m images (54 GB; the
+   classifier refused the delete). Q2PLANE plan to decide: continue 65521 from the image on pool (0.11.0, node5500-c1
+   CPU type, images every 2 h need 2 x 366 GB = most of pool), and/or fresh master runs; only one Q2-size
+   checkpointed run fits per 1 TB quota.
 
 ## Cluster jobs still running (20 jobs at 07:30 on 25 Nov; rows in `rounds/R11/JOBS.md`)
 
@@ -75,8 +81,8 @@ on QOSMaxMemoryPerUser; X41's six jobs cancelled on the user's go at 09:09, OUT 
   65519 entry -> 0.11.0, f55883cb's `missing`. Review its diff, commit; then M61's end and its referee.
 - node5800-c1 kills jobs within 1 s (exit 0:53, no log): four 380G jobs died there on 24 Nov; excluded in the
   drivers and rules/CLUSTER.md (e711bee), the four resubmitted (b73f00e).
-- **M77/Q2PLANE** 30273740 (65521, checkpointed, 33 h on 25 Nov 07:30) and 30458361 (65519, master under DMTCP,
-  resubmitted 25 Nov): cluster-result check, then fact bb4140b9; delete the checkpoint images after.
+- **M77/Q2PLANE**: no run (item 6). When a run answers: cluster-result check, then fact bb4140b9; delete the
+  checkpoint images after.
 - **M85's jobs for M86**: above. Resubmission recipe: `rounds/R11/JOBS.md` SUB row 11-25 (shell_job.sbatch from
   worktree mhd_m85a, `M85_SCRATCH=../out/M85/CERTP/<scr> swarm/M85/cluster/job.sh cert <p> <unit> 1 32 160000
   "<theta>"`, 380G, --requeue, --exclude with node5800-c1).

@@ -459,6 +459,26 @@ formats: `qslib/README.md`.
   `rounds/R11/JOBS.md` (M88/W11H3L, M88/W11H3T); the defaults: `swarm/M91/result.md` Sec. 3, `qslib/README.md` ("Which
   msolve runs"); added 2026-11-25 by the referee of M91
 
+### K90. The 1 TB scratch quota bounds checkpointed runs: a checkpoint write needs a second image, and a failed write stops msolve
+- Lesson: scratch (`~/orcd/scratch`) has a 1 TB per-user quota that `df` does not show (it reports the whole file
+  system; only a write sees the limit: "Disk quota exceeded"). DMTCP writes each new image next to the old one
+  (`.dmtcp.temp`, renamed over it when complete), so a run with an image of size S needs 2S free at every checkpoint.
+  A failed write ("writeAll failed during ckpt") stops msolve, and the run is lost back to its last image. On 25 Nov
+  scratch held 1024 GB, 993 GB of it images: Q2PLANE 65521 (366 GB), M88's nine (23-92 GB), and the 65519 run's write
+  stopped at 280 GB (job 30458361, exit 99). Two Q2-size runs (about 360 GB each) cannot both checkpoint on scratch.
+  - `dmtcp_command --interval <s>` does not change a running computation's interval in DMTCP 4.2: images kept coming
+    every 5 s after setting 3600 (login-node test with `sleep`, 25 Nov), and `--status` keeps the old value. The
+    interval is fixed at submission (the driver's `<interval_s>`).
+  - Pool (`~/orcd/pool`, a separate 1 TB per-user quota) takes images and run directories that scratch cannot hold;
+    a run's `<outdir>` can be there.
+  - Before submitting a checkpointed run, add up the images of the running ones (`find ~/orcd/scratch -name
+    '*.dmtcp*' -size +1G`) and twice the new one's expected size (about the run's memory peak); delete `<tag>.ckpt/`
+    when a run ends (K82), including cancelled runs.
+- Scope: Engaging, DMTCP 4.2.0, msolve 0.11.0 and master; quota seen by test writes on 25 Nov (the limit's exact
+  value from the 1024 GB at which writes failed); pool's quota from `df` on its mount.
+- Evidence: record. Source: `rounds/R11/JOBS.md` (M77/Q2PLANE OUT rows of 25 Nov 15:41, ORCH/STORAGE NOTE);
+  `rounds/R11/cluster_out/M77_Q2PLANE/Q2PLANE_65519_r4_30458361.txt`; added 2026-11-25 by the orchestrator
+
 ### K83. Trace learn/apply (Groebner.jl) does not pay on our lines; traces learned at 16-bit primes do not transfer
 - Lesson: on the h0 = 1 chart AN line, Groebner.jl 0.10.11's `groebner_learn` cost 6.6 plain runs (472-482 s);
   `groebner_apply!` at the learned prime took 123-127 s against 72 s for a plain run; a trace learned at 65521 or 65519
