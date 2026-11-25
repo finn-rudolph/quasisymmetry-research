@@ -1,4 +1,4 @@
-Last updated 2026-11-25 10:40 by M86 (Claude Fable 5.2)
+Last updated 2026-11-25 12:27 by M86 (Claude Fable 5.2)
 
 # M86 notes (memory of the lane; read with MISSION.md)
 
@@ -25,6 +25,33 @@ general form (`theorem.md` Sec. 1-2). Nothing is refereed. No local run is going
    the three plane probes of M85 REVIEW Open ends 3 and their cost; the observation on t0 = 27/5.
 3. CERTP utP/vtP and RADP: not needed (`cluster/README.md`). If one arrives: CERTP "D(3) != 0" is a second method
    for (K1); RADP "1" is consistent, "0" contradicts nothing.
+
+## News 2026-11-25 12:09 (orchestrator; resumed)
+
+- FRECON nr2wt 30367048: UNFINISHED: reconstruction over Q done (72 primes, 75 elements, 17493 terms, 546 bits,
+  failures 0, validated at the three hold-outs, G sha256 bd0c24c2), the Singular verification over Q hit the 80000 s
+  limit. Resubmitted as 30483299 (165000 s, 150 GB for Singular, 48 h, preemptable).
+- FRECON2 nr3wt 30370912 and Z2 30370917: still running.
+- Cancelled with the user's go: CERTP 65519 x2, RADP 65519 x2, RADP rtP. RADP vtP 65521 (30376053) ended OOM at 256G
+  (not resubmitted; not needed). CERTP utP, vtP and RADP utP at 65521 keep running as a check of Proposition K.
+- Asked of me: is there a lighter route to (T2f) for nr2wt if the Singular check over Q does not finish?
+  Working on it: see "Lighter route for nr2wt" below.
+
+## Lighter route for nr2wt (and nr3wt): Proposition V, Corollary V0 (`theorem.md` Sec. 4; 2026-11-25 12:27)
+
+- Idea: M83's bases over Q(t) (verified, `swarm/M83/runs/trecon_<unit>_k<k>.txt`) give p-regularity of S/(I + theta^k)
+  at every DOMINATING prime of the special fibre (Lemma G' over the DVR A_(p); no condition at any t0). By Lemma L1
+  only the associated primes of the boundary scheme mod p matter; if t - t0 is a nonzerodivisor on Sbar/Jbar_k
+  (one ideal quotient with the mod-p family basis), all of them over t0 are dominating: (T2f) at t0 follows.
+- **nr2wt, k = 4: (Jbar_4 : (t - 3)) = Jbar_4 on the whole chart, at 65521 and 65519** (`work/vert.py`,
+  `runs/vert_nr2wt_65521.txt`, `runs/vert_nr2wt_65519.txt`; msolve degrevlex basis 189 elements, 132 s, 1.35 GB;
+  Singular 29 s). So nr2wt is closed at t = 3 mod v (CLAIM) by M83's D = 1 (T1f, cluster 30349426), M83's basis
+  over Q(t) (33 elements, G1/G2 verified, no denominator divisible by either prime) and this test. **The FRECON nr2wt
+  rerun (30483299) is no longer needed for item 3** (it stays a second method).
+- The point Pb (order 4) is not an isolated boundary point (`work/pbloc.py`: the boundary fibre has dimension 1 at Pb
+  at every t0 tested), so a constant-length argument does not apply there; Corollary V0 does not need it. BB_1 over
+  t0 = 3 is Pb alone (fibre multiplicity 10).
+- nr3wt, k = 5: `vert.py 65521 nr3wt 5 3` running (the degrevlex basis of Jbar_5 is heavier: > 3 min, > 1.8 GB).
 
 ## Answers (the nine of M85 REVIEW Open ends 2)
 

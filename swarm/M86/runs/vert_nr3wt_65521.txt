@@ -1,0 +1,1 @@
+== vert.py: p = 65521, chart nr3wt, Jbar_2 = Ibar + (tau^2) + guard, order y2,y3,ys,yn2,zg,tau,t: msolve BASIS (g2, 96 elements); input sha256 daeb5bd28a033bf8; msolve 0.11.0 /usr/bin/msolve; 12.4 s; peak 0.22 GB

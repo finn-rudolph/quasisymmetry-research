@@ -1,0 +1,8 @@
+== vert.py: p = 65519, chart nr2wt, Jbar_2 = Ibar + (tau^2) + guard, order y2,y3,ys,yn3,zg,tau,t: msolve BASIS (g2, 132 elements); input sha256 eeffc2f0276b0e91; msolve 0.11.0 /usr/bin/msolve; 4.5 s; peak 0.08 GB
+== vert.py: p = 65519, chart nr2wt, Jbar_4 = Ibar + (tau^4) + guard, order y2,y3,ys,yn3,zg,tau,t: msolve BASIS (g2, 189 elements); input sha256 737db567cc6f7a3f; msolve 0.11.0 /usr/bin/msolve; 131.7 s; peak 1.29 GB
+   Singular 4.4.1, 29 s. Jbar_4: elements, dim, mult = 189 2 26;  (Jbar_4 : (t - t0)) = Jbar_4 on the whole chart (no (t - t0)-torsion): 1
+   torsion locus over t0 = 3: A0 = (Jbar_4 : (Jbar_4 : (t - t0))) + (t - t0): dim, mult = -1 0; minimal primes:
+   BB_1 = V((Ibar + tau^2) : tau): dim, mult = 1 30; over t0: dim, mult = 0 10; minimal primes:
+         [dim, mult] [0,1] t-3,tau,zg-728,yn3,ys+21845,y3,y2+21845
+   A0 + BB1: dim, mult, unit = -1 0 1   [unit 1: no associated prime of Sbar/Jbar_4 over t0 lies in BB_1]
+[sw] 104 min since your last sync: update swarm/M86/NOTES.md, then run  swarm/sw sync M86 <TAG> "..."
