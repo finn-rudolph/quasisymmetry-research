@@ -1,0 +1,17 @@
+M88 prior-art check (25 Nov 2026, 08:20): the in-plane generic line of the plane h0 = 3, stage 11, mod 65521, weighted F4
+(Kummer substitution, K70), msolve 0.11.0 (/usr/bin/msolve), 4 threads (cores 4-7), -g 2 -l 44 -m 300, via
+qslib.msolve.run_msolve; inputs lint-clean. CLAIM (one prime). Scratch files not kept; the commands rebuild them.
+
+Build (scratch directory S, PYTHONPATH = swarm/M60 and the repository root, M60_SCR=S):
+  swarm/M60/exp60.py 11 3 sym sym S/raw_L11_3ss.json                                    (45.7 s; 86 conditions)
+  swarm/M60/core60.py S/raw_L11_3ss.json 65521 - '2*t-7' '2+11*t' S/line_h3_gen.pkl --order lin   (48 polys)
+  swarm/M60/ms60.py S/line_h3_gen.pkl inline_<x> --wsub <weights> --write-only 1        (48 polys, 111659 terms)
+Line: (h0, g0, s0) = (3, 2t - 7, 2 + 11t); guards t-polynomials as ms60 writes them (h0 g0 s0 guarded).
+
+  x1  s1v=2,nr2=1,nr3=3,ni2=2,ni3=5   (M60's plane vector)   UNIT  15.8 s  0.16 GB  input sha256 b46b622785a2240d
+  x2  s1v=4,nr2=2,nr3=6,ni2=4,ni3=10  (x1 doubled, R11 I75)  UNIT  17.2 s  0.15 GB  input sha256 a9a7ee54c64c0c7a
+  x3  s1v=6,nr2=3,nr3=9,ni2=6,ni3=15  (x1 tripled)           UNIT  22.7 s  0.19 GB  input sha256 1b646d4422a13eb5
+
+Reading: scaling the unknown weights against the parameter does not help here (unlike (ii-a)'s chart AN, U32);
+x1 stays. For comparison (ii-a)'s chart-AN generic line: 285 s / 1.9 GB at x2 (M61), its plane 23-37 h / 111 GB
+(0.11.0) and 6-7 h / 183-185 GB (master) on 16 threads: line-to-plane factors 290-470 in time, 58 in memory.

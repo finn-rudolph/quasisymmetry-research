@@ -1,0 +1,48 @@
+M87/M88 prior-art check, first test (25 Nov 2026): generator-level leading systems of the stage-11 plane core h0 = 3
+mod 65521 at the plane's boundary. CLAIM level (one prime, one engine, unrefereed). Script: swarm/M87/prior/trop_scan.py.
+Core: swarm/M60/exp60.py 11 3 sym sym RAW (45.7 s); swarm/M60/core60.py RAW 65521 - t u CORE --order lin (28 s):
+50 polys in s1v nr2 nr3 ni2 ni3 + t = g0, u = s0; guards t, u (= M60's plane core, 50 polys, as in swarm/M60/NOTES.md).
+Commands (cores 4-7, 5 GB): trop_scan.py CORE OUT 2 1 with PER_REGION=2 + named RAYS (run 1), PER_REGION=120 (run 2,
+stopped by hand inside the region interior/jets->0), ONLY_REGION='s0->0' PER_REGION=120 (run 3). Weight order: (s1v, nr2, nr3, ni2, ni3, t, u).
+A torus test: the initial forms of all 50 generators for w, one variable of non-zero weight set to 1, Rabinowitsch
+variable zt on the product of the others, msolve 0.11.0 -g 2 (qslib.msolve), timeout 20-45 s. 'basis' = the initial
+system has a zero with every coordinate non-zero over the algebraic closure of F_p (leading order does not exclude w);
+'unit' = excluded at generator level.
+
+Grid |w_x| <= 2, |w_t|, |w_u| <= 1, primitive (27882 vectors): weights scanned / survivors of the monomial test
+  corner g0->0,s0->0                    3125    1129
+  corner inf x 0 (g0->0,s0->inf)        3125    1925
+  corner inf x 0 (g0->inf,s0->0)        3125    1740
+  g0->0                                 3125    2669
+  infinity (both)                       3125    3125
+  infinity (g0)                         3125    1825
+  infinity (s0)                         3125    3125
+  interior/jet-escape                   2671    2320
+  interior/jets->0                       211     211
+  s0->0                                 3125    2864
+
+Torus tests on random survivors (seed 87), per region: tested / torus zeros / excluded / no answer
+  corner g0->0,s0->0                  120   58   62   0
+  corner inf x 0 (g0->0,s0->inf)      120  120    0   0
+  corner inf x 0 (g0->inf,s0->0)      120  120    0   0
+  g0->0                               120    9  111   0
+  infinity (both)                     120  120    0   0
+  infinity (g0)                       120  120    0   0
+  infinity (s0)                       120   76   44   0
+  interior/jet-escape                 120    3  117   0
+  interior/jets->0                     73    0   61  12
+  s0->0                               120   80   40   0
+
+Named rays (run 1):
+  dil_inf        w={'s1v': -2, 'nr2': -2, 'nr3': -3, 'ni2': -2, 'ni3': -3, 't': -1, 'u': -1} -> basis (0.0 s)
+  inf_bounded    w={'s1v': 0, 'nr2': 0, 'nr3': 0, 'ni2': 0, 'ni3': 0, 't': -1, 'u': -1} -> basis (0.0 s)
+  g0to0_bounded  w={'s1v': 0, 'nr2': 0, 'nr3': 0, 'ni2': 0, 'ni3': 0, 't': 1, 'u': 0} -> no answer (45.0 s)
+  s0to0_bounded  w={'s1v': 0, 'nr2': 0, 'nr3': 0, 'ni2': 0, 'ni3': 0, 't': 0, 'u': 1} -> basis (0.1 s)
+
+Reading of two initial systems (files in the scratch run, not kept):
+  inf_bounded (w_x = 0, w_t = w_u = -1, t set to 1): every initial form is a polynomial in u alone (the direction
+  g0 : s0), x-free: the parameter-top parts that the pivots' cleared denominators carry (fraction-free inflation, as the
+  R10 panel's joint-infinity top test); they share roots, so special directions at infinity are not excluded.
+  dil_inf (dilation weights w_x = -(2,2,3,2,3)): the initial forms involve nr2 and u only (M60 Sec. 4: the top forms
+  involve only nr2 and the parameters); a curve of torus zeros in (nr2, u), the other four unknowns free at leading order.
+  g0to0_bounded: initial system = the lowest g0-order parts (hundreds of terms per row): no answer in 45 s.
