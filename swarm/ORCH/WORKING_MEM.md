@@ -1,4 +1,4 @@
-Last updated 2026-11-25 07:30 by the orchestrator (Claude Opus 5.5), session of 25 Nov
+Last updated 2026-11-25 07:37 by the orchestrator (Claude Opus 5.5), session of 25 Nov
 
 # Orchestrator working memory
 
@@ -45,26 +45,21 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
 
 ## Round 11: what we want to do now
 
-Round 11 opened 24 Nov 17:24; **no lane is running**. Round 10's close, the IDEAS clean-up, the rules clean-up and the
-qslib review (M90, refereed; qslib bd4beeb, gen_solve.sh 97a2522, pulled on the cluster) are DONE. The aim stays
-(AX)(i), the open core (container theorem 30948700 ACCEPTED; E_T open); (ii-a)'s first target f55883cb is the other
-open front. The user said on 24 Nov: **WAIT with M86, M87, M88** (launch only on the user's go). Proposal for 25 Nov,
-to put to the user:
+Round 11 opened 24 Nov 17:24. Round 10's close, the clean-ups and M90 are DONE. The aim stays (AX)(i), the open core
+(container theorem 30948700 ACCEPTED; E_T open); (ii-a)'s first target f55883cb is now decided mod p in every piece at
+two primes (checked 25 Nov), missing only over Q. **Running (the user's go, 25 Nov 07:37):**
 
-1. **M86** (follow-up of M85, target lane; brief from `swarm/M85/result.md` Sec. 6 and `swarm/M85/REVIEW.md` Open
-   ends 1-2; no separate prior-art check needed, as for M85). It decides the class t = 3 on the line g0 = 6 at 65521
-   from nine cluster answers; **2 of 9 are in** (FRECON3 utT and FRECON2 a2vwt HOLD at both primes; OUT rows 11-24
-   22:26, 11-25 07:27). Waiting: CERTP utP, vtP at 65521 (380G reruns 30458359, 30458358, queued 25 Nov after the
-   bad node); RADP utP, vtP (30376050, 30376053); FRECON nr2wt (30367048); FRECON2 nr3wt, Z2 (30370912, 30370917).
-   65519 twins: CERTP utP 30458360, vtP 30416216 (380G); RADP 30376059, 30376063. M86 can start before all are in:
-   meanwhile Lemma R with lengths (R11 I66), the fallback if RADP answers 0. The D_ell shortcut (I69) does not work
-   within a one-prime method (recorded in LANES.md). Model: my proposal Fable.
-2. **Prior-art checks for M87 and M88** (both need one before a brief; my proposal: ONE combined check, since M88's
-   planes only matter as Route C's input): M87 = Route C for (i), is the failure set Z
-   finite (`rounds/R10/STRATEGY_i.md`); M88 = (i) on planes by weighted F4 on the cluster (K63, R11 I39). Details in
-   LANES.md. They can run in parallel with M86 (limit 4 lanes).
-3. **M89**: a one-hour referee reading of `swarm/M64/review/ref_u2jet_sym.py` (grades e78f3c05's s0 != 0 case). Cheap;
-   can go any time on the user's go.
+1. **M86** (Fable xhigh, cores 0-3; ): the class t = 3 on g0 = 6 at 65521 from M85's nine
+   cluster answers (2 of 9 in: FRECON3 utT, FRECON2 a2vwt HOLD), meanwhile Lemma R with lengths (I66) in general form
+   (for I67 / Route C too). **Send it each M85/* answer as it arrives (SendMessage); resume it when it pauses.**
+   Waiting: CERTP utP, vtP 65521 (30458359, 30458358) and 65519 (30458360, 30416216); RADP utP, vtP 65521 (30376050,
+   30376053) and 65519 (30376059, 30376063); FRECON nr2wt (30367048); FRECON2 nr3wt, Z2 (30370912, 30370917).
+2. **Combined prior-art check for M87 and M88** (Opus xhigh, cores 4-7): writes PRIOR_ART.md and MISSION.md in
+   swarm/M87 and swarm/M88. Read them critically, show the user (kind of lane, models: M87 Fable, M88 Opus), commit.
+3. **M89** (Opus xhigh, cores 8-11): referee reading of ref_u2jet_sym.py, grades e78f3c05's s0 != 0 case; the I71
+   candidate fact. Review the diff, commit.
+4. **M61's referee** (Opus xhigh, cores 12-15): M61 ended 25 Nov (plane  at both primes, checked); decides
+   3bf648c8's stratum (u) dependency. Review the diff, LANES.md usage, commit.
 
 ## Cluster jobs still running (20 jobs at 07:30 on 25 Nov; rows in `rounds/R11/JOBS.md`)
 

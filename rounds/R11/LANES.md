@@ -1,4 +1,4 @@
-Last updated 2026-11-24 22:40 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-25 07:37 by the orchestrator (Claude Opus 5.5)
 
 # Round 11: lanes
 
@@ -60,6 +60,6 @@ launched M86 (Fable), the combined prior-art check for M87 and M88, and M89 (Opu
 |---|---|---|---|---|
 | M90 | qslib after round 10: P1-P5 and F1-F3 of `rounds/R11/qslib_check/PROPOSALS.md` (Singular runner, multi-modular reconstruction, msolve provenance, -P parametrisations, pinned lane engines); the user's go (`swarm/M90/MISSION.md`) | Opus xhigh, cores 12-15 | 24 Nov 19:15 | ended after its last sync at 19:58 (`result.md`): P1-P5, F1-F3 in qslib (singular.py, lanes.py, msolve provenance and -P parametrisations, exact.reconstruct), 322 tests pass in 168 s; qslib diff uncommitted for review; gen_solve.patch pending (after 30237132). Usage 378k tokens, 136 tool calls, 44 min. Referee DONE (`REVIEW.md`; 404k tokens, 164 tool calls, 29 min): all ACCEPTED after its fixes (Error 1: variables named like Singular identifiers misread, a silent wrong result); qslib committed (bd4beeb), gen_solve patch applied (97a2522); new tool fact 2a76debd, K85 |
 | M61 | (from round 9) (ii-a) first target, chart AN on the (h0, g0)-plane mod p by weighted F4 (`swarm/M61/MISSION.md`; earlier rows `rounds/R10/LANES.md`) | Opus max, cores 0-3 | 21 Nov 09:26 | ended 25 Nov: its request IIA10W answered `[1]` at 65521 and 65519 (0.11.0, master agreeing), both cluster-result checked (`swarm/M84/REVIEW.md` addenda 24, 25 Nov); its session not resumable, `result.md` predates the answers. Referee running (Opus xhigh, cores 12-15) |
-| M86 | follow-up of M85: the class t = 3 mod v on the line g0 = 6 at 65521 from the nine cluster answers; meanwhile Lemma R with lengths (I66) in general form (`swarm/M86/MISSION.md`) | Fable xhigh, cores 0-3 | 25 Nov 07:40 | running |
-| M87+M88 (check) | combined prior-art check and briefs: M87 Route C for (i) (is Z finite?) and M88 (i) on planes by weighted F4, the planes chosen by Route C's needs; the user's go 25 Nov | Opus xhigh, cores 4-7 | 25 Nov 07:40 | running |
-| M89 | referee reading of `swarm/M64/review/ref_u2jet_sym.py`: grade e78f3c05's s0 != 0 case (R11 I71 (a)) | Opus xhigh, cores 8-11 | 25 Nov 07:40 | running |
+| M86 | follow-up of M85: the class t = 3 mod v on the line g0 = 6 at 65521 from the nine cluster answers; meanwhile Lemma R with lengths (I66) in general form (`swarm/M86/MISSION.md`) | Fable xhigh, cores 0-3 | 25 Nov 07:37 | running |
+| M87+M88 (check) | combined prior-art check and briefs: M87 Route C for (i) (is Z finite?) and M88 (i) on planes by weighted F4, the planes chosen by Route C's needs; the user's go 25 Nov | Opus xhigh, cores 4-7 | 25 Nov 07:37 | running |
+| M89 | referee reading of `swarm/M64/review/ref_u2jet_sym.py`: grade e78f3c05's s0 != 0 case (R11 I71 (a)) | Opus xhigh, cores 8-11 | 25 Nov 07:37 | running |
