@@ -1,4 +1,4 @@
-Last updated 2026-11-24 19:19 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-24 20:28 by the orchestrator (Claude Opus 5.5)
 
 # Rules for every agent (lanes, referees, checkers, orchestrator)
 
@@ -110,6 +110,8 @@ Tags:
   A script that ends without its answer (a solver's NO ANSWER, a time-out, a failed reconstruction or verification)
   prints why and exits with a non-zero status (3), so that a cluster job running it ends FAILED, `afternotok` fires
   and nobody reads it as done.
+- Singular: run it through `qslib.singular.run` (fail-closed: a run with an error line, a fatal text, a time-out or
+  no end marker is not ok; no `ulimit -v`, K31), or `python -m qslib.singular run`.
 - Processes: every agent (lane, referee, checker) kills only its own processes, by PID; never `pkill -f` or a pattern
   kill (it matches other agents' commands).
 - Python: `.venv`, built by `uv sync` from `pyproject.toml` and `uv.lock` (pinned: numpy, scipy, sympy, mpmath,
@@ -119,7 +121,7 @@ Tags:
   `swarm/sw run`).
 - Shared code: `qslib/` (small, essential, tested; `qslib/README.md`): msolve input/output, exact helpers, the
   acceptance tests, a generic cluster driver, reference jet engines. Tests: `MALLOC_ARENA_MAX=2 swarm/sw run <ID> -m
-  pytest -q qslib/tests` (about 4 min on two cores).
+  pytest -q qslib/tests` (about 3 min on two cores).
 - Cluster (MIT Engaging): free; only the orchestrator submits jobs; lanes request them (`rules/LANE.md`, Cluster
   requests). Referees and checkers may read job outputs there (read-only:
   `timeout 60 ssh -o BatchMode=yes engaging '...'`). Details: `rules/CLUSTER.md`.

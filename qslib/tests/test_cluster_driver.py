@@ -3,6 +3,7 @@
 The driver is run as on the cluster: from another working directory, WITHOUT PYTHONPATH (it must find qslib from its
 own location).  A wrapper named `msolve` placed first on PATH makes chosen targets spin or crash."""
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -19,11 +20,13 @@ BASIS = "x,y\n65521\n1*x^2+65517,\n1*y+65519\n"          # x^2 = 4, y = 2
 UNIT = "x,y\n65521\n1*x+65520,\n1*x+65519,\n1*y\n"       # x = 1 and x = 2
 
 
-def drive(tmp_path, *args, path_prefix=None):
+def drive(tmp_path, *args, path_prefix=None, home=None):
     env = {k: v for k, v in os.environ.items() if k not in ("PYTHONPATH", "SLURM_JOB_ID", "SLURM_CPUS_PER_TASK")}
     env["PYTHON"] = sys.executable
     if path_prefix:
         env["PATH"] = str(path_prefix) + os.pathsep + env["PATH"]
+    if home:
+        env["HOME"] = str(home)
     r = subprocess.run(["bash", DRIVER, *args], cwd=tmp_path, env=env, capture_output=True, text=True, timeout=120)
     return r.returncode, r.stdout + r.stderr
 
@@ -107,3 +110,28 @@ def test_usage_errors(tmp_path):
     assert drive(tmp_path, "-t", "soon", "--", "a.ms")[0] == 64
     rc, out = drive(tmp_path, "-h")
     assert rc == 64 and "gen_solve.sh [options] -- TARGET.ms" in out
+
+
+# the header pattern of swarm/ORCH/cluster_out.py (RE_GS_HOST): the header must keep matching it
+RE_GS_HOST = re.compile(r"^gen_solve: host (\S+) job (\S+) start (\S+) msolve (.*)$")
+
+
+def test_header_names_the_build_and_the_binary(tmp_path):
+    """msolve master answers -V with 0.11.0 (M84): the header names the build as msolve_version does, and the binary
+    with $HOME written as ~ (no home paths in logs that go into git)."""
+    write(tmp_path, a=BASIS)
+    rc, out = drive(tmp_path, "-t", "20", "--", "a.ms")
+    m = RE_GS_HOST.match(out.split("\n")[0])
+    assert rc == 0 and m and m.group(4) == "%s %s" % (M.msolve_version(), M.display_path(
+        os.path.realpath(shutil.which("msolve"))))
+    bindir = tmp_path / "bin"
+    bindir.mkdir()
+    (bindir / "msolve").write_text(
+        '#!/bin/bash\n[ "$1" = "-V" ] && { echo 0.11.0; exit 0; }\n'
+        '[ "$1" = "-h" ] && { echo "    --elim-drl   EDRL  With option -e: ..."; exit 0; }\nexec %s "$@"\n'
+        % shutil.which("msolve"))
+    (bindir / "msolve").chmod(0o755)
+    rc, out = drive(tmp_path, "-t", "20", "--", "a.ms", path_prefix=bindir, home=tmp_path)
+    m = RE_GS_HOST.match(out.split("\n")[0])
+    assert rc == 0 and m and m.group(4) == "0.11.0+dev ~/bin/msolve", out[:300]
+    assert "   msolve: 0.11.0+dev ~/bin/msolve" in out and "a.ms: BASIS" in out

@@ -18,10 +18,12 @@
 #   -n           do not lint the targets (default: a target outside the strict format is NOT run: NO ANSWER)
 #   -S           accept targets that the generator did not write
 #
-# Per target it prints sha256 and size, the linter's verdict, the command, exit status, wall time, peak memory and the
-# head of the answer.  Exit status: 0 if every target has an answer (unit or not); 1 if at least one target has NO
-# ANSWER (crash, kill, timeout, empty or truncated output, missing or rejected input); 2 if the generator failed;
-# 64 for a usage error.  So Slurm marks the job FAILED unless every answer is there (afternotok fires).
+# The header names the msolve build as qslib.msolve.msolve_version does (0.11.0, or 0.11.0+dev for a development
+# build such as master, whose -V also says 0.11.0) and the binary, with $HOME written as ~.
+# Per target it prints sha256 and size, the linter's verdict, the command, the build and binary, exit status, wall
+# time, peak memory and the head of the answer.  Exit status: 0 if every target has an answer (unit or not); 1 if at
+# least one target has NO ANSWER (crash, kill, timeout, empty or truncated output, missing or rejected input); 2 if
+# the generator failed; 64 for a usage error.  So Slurm marks the job FAILED unless every answer is there.
 # Needs: bash, python3 (standard library only), msolve on PATH.  No lane-specific code; the classification of answers
 # is qslib.msolve's (qslib/README.md).  The directory that holds qslib is put first on PYTHONPATH, also for the
 # generator (e.g. -g "python -m qslib.engines.axis ... --out DIR").  Under Slurm run it through
@@ -30,7 +32,7 @@ set -u
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 ROOT=$(cd "$HERE/../.." && pwd)                 # the directory that contains the package qslib
 GEN=""; TMO=30000; THR=${SLURM_CPUS_PER_TASK:-1}; PAIRS=0; MODE=g1; ELIM=0; LIN=""; OUT=""; EXTRA=""; LINT=1; STALE=0
-usage() { sed -n '2,27p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 64; }
+usage() { sed -n '2,30p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 64; }
 while getopts "g:t:j:m:G:e:l:o:x:nSh" opt; do
   case $opt in
     g) GEN=$OPTARG ;; t) TMO=$OPTARG ;; j) THR=$OPTARG ;; m) PAIRS=$OPTARG ;; G) MODE=$OPTARG ;; e) ELIM=$OPTARG ;;
@@ -48,7 +50,7 @@ export OMP_NUM_THREADS=$THR PYTHONDONTWRITEBYTECODE=1
 export PYTHONPATH="$ROOT${PYTHONPATH:+:$PYTHONPATH}"      # qslib importable by the generator too
 [ -z "$OUT" ] || mkdir -p "$OUT" || exit 64
 T0=$(date +%s)
-echo "gen_solve: host $(hostname) job ${SLURM_JOB_ID:-none} start $(date -Is) msolve $(msolve -V 2>&1 | head -1)"
+echo "gen_solve: host $(hostname) job ${SLURM_JOB_ID:-none} start $(date -Is) msolve $("$PY" -m qslib.msolve version 2>&1 | head -1)"
 echo "gen_solve: $# target(s), timeout ${TMO}s each, threads $THR, mode $MODE, pairs $PAIRS, elim $ELIM${LIN:+, linalg $LIN}${EXTRA:+, extra '$EXTRA'}"
 if [ -n "${SLURM_JOB_ID:-}" ] && command -v squeue >/dev/null 2>&1; then
   echo "gen_solve: Slurm time limit / left: $(squeue -h -j "$SLURM_JOB_ID" -o '%l / %L' 2>/dev/null)"
