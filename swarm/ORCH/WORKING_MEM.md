@@ -49,7 +49,7 @@ Round 11 opened 24 Nov 17:24. Round 10's close, the clean-ups and M90 are DONE. 
 (container theorem 30948700 ACCEPTED; E_T open); (ii-a)'s first target f55883cb is now decided mod p in every piece at
 two primes (checked 25 Nov), missing only over Q. **Running (the user's go, 25 Nov 07:37):**
 
-1. **M86** (Fable xhigh, cores 0-3; ): the class t = 3 on g0 = 6 at 65521 from M85's nine
+1. **M86** (Fable xhigh, cores 0-3; `swarm/M86/MISSION.md`): the class t = 3 on g0 = 6 at 65521 from M85's nine
    cluster answers (2 of 9 in: FRECON3 utT, FRECON2 a2vwt HOLD), meanwhile Lemma R with lengths (I66) in general form
    (for I67 / Route C too). **Send it each M85/* answer as it arrives (SendMessage); resume it when it pauses.**
    Waiting: CERTP utP, vtP 65521 (30458359, 30458358) and 65519 (30458360, 30416216); RADP utP, vtP 65521 (30376050,
@@ -58,7 +58,7 @@ two primes (checked 25 Nov), missing only over Q. **Running (the user's go, 25 N
    swarm/M87 and swarm/M88. Read them critically, show the user (kind of lane, models: M87 Fable, M88 Opus), commit.
 3. **M89** (Opus xhigh, cores 8-11): referee reading of ref_u2jet_sym.py, grades e78f3c05's s0 != 0 case; the I71
    candidate fact. Review the diff, commit.
-4. **M61's referee** (Opus xhigh, cores 12-15): M61 ended 25 Nov (plane  at both primes, checked); decides
+4. **M61's referee** (Opus xhigh, cores 12-15): M61 ended 25 Nov (plane `[1]` at both primes, checked); decides
    3bf648c8's stratum (u) dependency. Review the diff, LANES.md usage, commit.
 
 ## Cluster jobs still running (20 jobs at 07:30 on 25 Nov; rows in `rounds/R11/JOBS.md`)
