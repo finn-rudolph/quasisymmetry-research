@@ -1,4 +1,4 @@
-Last updated 2026-11-25 09:12 by M88 (Claude Opus 5.5)
+Last updated 2026-11-25 09:27 by M88 (Claude Opus 5.5)
 
 # M88 notes
 
@@ -58,6 +58,20 @@ M61 cluster README/gen.sh, M84 REVIEW addenda, M70 cluster README and Sec. 4, ru
 - 08:56 `et0.py --chart main|e24|e32` (the split by (24 e3_3 - 1)(32 e3_3 - 1)): main = 19 equations in 18
   unknowns (w0, w1, w2, w4 left), degrees up to 29, 144k terms, guard z g s (e3_3 - 1/24)(e3_3 - 1/32) - 1; e24, e32
   = 24 equations in 22 unknowns, degrees <= 16, 14.6k terms. The pivot factors are asserted in the code.
+
+- 09:14 the workstation master passed M91's suite (qslib/msolve_passes.jsonl). T1 line locally with master:
+  3.9 s (4 thr), 5.5 s (2), 6.3 s (1), update 0.5 s, same F4 counts as the cluster (`runs/f4_w11h3l_65521_t*.txt`).
+- 09:22 W11H3T OUT (`rounds/R11/cluster_out/M88_W11H3T/`): v3 (EPYC 7352, node1339): 1-8 threads 3.6-9.4 s,
+  16 threads 51.2 s (update 43 s, 84 %), 16 threads OMP_WAIT_POLICY=PASSIVE 4.3 s; spr (Xeon 8562Y+, node4504):
+  2.2-5.2 s at every setting. All UNIT. LESSON (candidate K entry): master at 16 threads on v3 nodes with the
+  default (spinning) OpenMP wait policy can lose 10-20x in the pair update; PASSIVE removes it. The orchestrator
+  cancelled the pending plane jobs and resubmitted them with OMP_WAIT_POLICY=PASSIVE: W11H3 30468143 (65521),
+  30468145 (65519); W11H3U 30468146 (pending on the per-user memory limit); asked M91 to make PASSIVE the default.
+- 09:17 T2 gate, ET0 on the line s = 2 (g, s) = (t, 2), 65521, master 4 thr: weighted (WL, gate_inputs.sh) `[1]`
+  in 93.7 s, 1.0 GB, max weighted degree 13, max pair list 75.8k, largest matrix 55006 x 77078
+  (`runs/f4_et0_s2_w_65521.txt`). DRL: still at degree 8 with 47k pairs at 153 s of F4 (log ends at 09:20; the
+  first attempt ended without a result line); rerun 09:25 with captured output.
+- Gate inputs: `gate_inputs.sh P OUT` (all line/plane/chart/control inputs; hashes in `runs/gate_inputs_65521.txt`).
 
 ## Dead ends
 
