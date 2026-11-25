@@ -1,4 +1,4 @@
-Last updated 2026-11-24 20:28 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-25 09:05 by the orchestrator (Claude Opus 5.5)
 
 # Rules for every agent (lanes, referees, checkers, orchestrator)
 
@@ -105,7 +105,9 @@ Tags:
 - Running code: `swarm/sw run <ID> script.py [args]` (referees and checkers: the lane's ID): the project Python on the
   agent's cores, 3 GB and 15 min by default; `SW_TIMEOUT=<s>` for longer runs in the background, up to an hour;
   `SW_MEM_GB=<n>` for more memory, one run at a time, up to the RAM available at its start less 1 GB, or 6 GB if that
-  is more (check `free -g`). One heavy process at a time. A run stopped by a local limit (timeout, memory) is an
+  is more (check `free -g`). One heavy process at a time. **Every computation runs through `swarm/sw run`** (msolve,
+  Singular, any script that computes), never directly in your shell: all agents' runs share one cap (the RAM less
+  6 GB; the workstation has 15 GB), and a process killed for memory outside it stops the session of every agent. A run stopped by a local limit (timeout, memory) is an
   unfinished run, not a result: report it as unfinished, with what it would need, never as "no answer" or `DEAD`.
   A script that ends without its answer (a solver's NO ANSWER, a time-out, a failed reconstruction or verification)
   prints why and exits with a non-zero status (3), so that a cluster job running it ends FAILED, `afternotok` fires
