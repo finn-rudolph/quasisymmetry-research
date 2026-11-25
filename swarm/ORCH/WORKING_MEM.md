@@ -1,4 +1,4 @@
-Last updated 2026-11-25 08:23 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-25 08:30 by the orchestrator (Claude Opus 5.5), session of 25 Nov
 
 # Orchestrator working memory
 
@@ -46,23 +46,27 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
 
 Round 11 opened 24 Nov 17:24. Round 10's close, the clean-ups and M90 are DONE. The aim stays (AX)(i), the open core
 (container theorem 30948700 ACCEPTED; E_T open); (ii-a)'s first target f55883cb is now decided mod p in every piece at
-two primes (checked 25 Nov), missing only over Q. **Running (the user's go, 25 Nov 07:37):**
+two primes (checked 25 Nov), missing only over Q. New fact 4fdfb117 (M89): Theorem 1 holds off pi(E_T(R)) u
+(pi(E_A(R)) x {0}) with no open input, so the first target matters only over pi(E_A(R)) (E_A never computed: M92).
+**Running (25 Nov):**
 
 1. **M86** (Fable xhigh, cores 0-3; `swarm/M86/MISSION.md`): the class t = 3 on g0 = 6 at 65521 from M85's nine
-   cluster answers (2 of 9 in: FRECON3 utT, FRECON2 a2vwt HOLD), meanwhile Lemma R with lengths (I66) in general form
-   (for I67 / Route C too). **Send it each M85/* answer as it arrives (SendMessage); resume it when it pauses.**
-   Waiting: CERTP utP, vtP 65521 (30458359, 30458358) and 65519 (30458360, 30416216); RADP utP, vtP 65521 (30376050,
-   30376053) and 65519 (30376059, 30376063); FRECON nr2wt (30367048); FRECON2 nr3wt, Z2 (30370912, 30370917).
-2. **Combined prior-art check for M87 and M88** (Opus xhigh, cores 4-7): writes PRIOR_ART.md and MISSION.md in
-   swarm/M87 and swarm/M88. Read them critically, show the user (kind of lane, models: M87 Fable, M88 Opus), commit.
-3. **M89** (Opus xhigh, cores 8-11): referee reading of ref_u2jet_sym.py, grades e78f3c05's s0 != 0 case; the I71
-   candidate fact. Review the diff, commit.
-5. **M91** (Opus xhigh, cores 16-19, launched 08:17; `swarm/M91/MISSION.md`): the msolve master suite, and
-   master as the tooling's default build, used only after the suite passed (scope added 25 Nov; toolchain installed
-   by the user); then its per-CPU cluster request. The
-   orchestrator's own runs use cores free of lanes meanwhile (8-11 after M89).
-4. **M61's referee** (Opus xhigh, cores 12-15): M61 ended 25 Nov (plane `[1]` at both primes, checked); decides
-   3bf648c8's stratum (u) dependency. Review the diff, LANES.md usage, commit.
+   cluster answers (2 of 9 in: FRECON3 utT, FRECON2 a2vwt HOLD), meanwhile Lemma R with lengths (I66) in general form.
+   **Send it each M85/* answer as it arrives (SendMessage); resume it when it pauses.** Waiting: CERTP utP, vtP 65521
+   (30458359, 30458358) and 65519 (30458360, 30416216); RADP utP, vtP 65521 (30376050, 30376053) and 65519 (30376059,
+   30376063); FRECON nr2wt (30367048); FRECON2 nr3wt, Z2 (30370912, 30370917).
+2. **M88** (Opus xhigh, cores 4-7; `swarm/M88/MISSION.md`, re-scoped by its check): T1 the plane h0 = 3 at stage 11
+   (price; second solver for 97c10cc1), T2 ET0 on h0 = 0 (344bb284). Master only, both primes at once.
+3. **M92 prior-art check** (Opus xhigh, cores 8-11): compute E_A (I70). Read PRIOR_ART/MISSION critically, show the
+   user (kind, model), commit.
+4. **M91** (Opus xhigh, cores 16-19; `swarm/M91/MISSION.md`): the msolve master suite and master as the tooling's
+   default, fail-closed on the suite; then its per-CPU cluster request. My own runs: free cores only.
+5. **M61's referee** (Opus xhigh, cores 12-15). **Then commit its diff together with M89's** (M89 DONE: e78f3c05
+   ACCEPTED for all s0, new fact 4fdfb117; its files are uncommitted, interleaved with the referee's in INDEX.md,
+   attempts.md, review_log.md, IDEAS.md; LANES.md row written). `swarm/sw facts check` before the commit.
+6. **M87 dropped** (the user): a short referee of `swarm/M87/PRIOR_ART.md` (Route C walled at the edges) before the
+   attempts ledger takes it; the exploration of the infinity edge (B3) and g0 -> 0 (B2) as an IDEAS entry. Launch it
+   when M61's referee frees cores 12-15.
 
 ## Cluster jobs still running (20 jobs at 07:30 on 25 Nov; rows in `rounds/R11/JOBS.md`)
 
