@@ -1,4 +1,4 @@
-Last updated 2026-11-25 11:11 by M88 (Claude Opus 5.5)
+Last updated 2026-11-25 11:45 by M88 (Claude Opus 5.5)
 
 # M88 notes
 
@@ -102,6 +102,27 @@ M61 cluster README/gen.sh, M84 REVIEW addenda, M70 cluster README and Sec. 4, ru
   eliminated, 18 eq / 17 unknowns), main2B (e3_3 = -(g s + 4 s^2)/4, 19 / 17). Local: main2B generic line `[1]` 0.5 s;
   main2B plane OOM 3 GB at 4.4 min (degree 21-23, 71k pairs); main2A generic line OOM at about 2.7 min. Requested as
   ET0P2 (65521; new OUT ET0b_65521). gate_inputs.sh writes them; gen_et0.sh checks 15 hashes (tests rc 0).
+
+- 11:38 **T1 ANSWERED: the plane h0 = 3 at stage 11 is UNIT at both primes** (OUT rows 11-25 11:38;
+  `rounds/R11/cluster_out/M88_W11H3/`, `M88_W11H3U/`):
+  - W11H3 65521 (30468143): master-spr (sha 12803454...; suite-passed build), Xeon Platinum 8562Y+, 16 threads,
+    PASSIVE, -m 300: 334 s wall (5:34), peak 4.79 GB; input 83fe8365 (the checked one); answer `[1]:`.
+  - W11H3 65519 (30468145): master-v3 (sha 2cdbb960...) on a Xeon Gold 6338, 16 threads, PASSIVE, -m 300: 190 s,
+    4.88 GB; input f85dbd2e. Counts once M91's v3 suite run passes.
+  - W11H3U 65521 (30468146): no pair cap, master-spr, Xeon Platinum 8580: 157 s, 17.3 GB.
+  - F4 logs on the cluster (`../out/M88/W11H3_<P>/w11h3m.log`, `w11h3u.log`): f4prof.py outputs requested.
+- Price (heuristic where said):
+  - line-to-plane factor of (i), same CPU model (8562Y+, 16 thr, PASSIVE): line 3.8 s (W11H3T) -> plane 334 s:
+    ~90x in time; memory 0.22-0.27 GB (W11H3L) -> 4.8 GB: ~20x. Locally the line is 3.9 s / 0.21 GB (4 thr).
+  - (ii-a)'s chart-AN plane, master, spr, 16 thr: line 38 s / 2.6 GB -> plane 6.2-7.4 h / 183-185 GB: 580-700x,
+    ~70x; 0.11.0: 290-470x, 58x. So (i)'s plane h0 = 3 is ~80x cheaper in time and ~38x in memory than (ii-a)'s.
+  - pair cap: -m 0 is 2.1x faster for 3.6x the memory (K60's direction, smaller gap than (ii-a)'s 0.11.0 3.6x).
+  - Route D (all three parameters), heuristic: third parameter like the second (x90, x20): ~8 h, ~100 GB (-m 300,
+    16 thr); like (ii-a)'s second (x600-700, x70): 55-65 h, ~340 GB. Order of magnitude: 10-60 h, 100-400 GB.
+    STRATEGY_i's earlier guess (200 days, 600 GB) was from DRL/0.11.0 profiles. Caveat: the 3-parameter core has
+    max degree 34 / sum 1163 against the plane's 27 / 909 (M60), and its DRL top forms contain no unknown.
+  - The orchestrator asks the user about extending the scope to a 3-parameter run: PREPARE ONLY (gen3, calibration
+    line and plane from the 3-parameter core, resources), do not submit.
 
 ## RESUME HERE (11:11)
 
