@@ -67,13 +67,16 @@ on QOSMaxMemoryPerUser; X41's six jobs cancelled on the user's go at 09:09, OUT 
    (`swarm/ORCH/cancel.sh`); every computation through `swarm/sw run` (COMMON.md; 9 GB shared cap).
 6. **Scratch quota full 25 Nov 15:30** (1 TB per user, K90). Q2PLANE 65519 (30458361) died at its first checkpoint
    write; 65521 (30273740, 0.11.0, 41.6 h, in the degree-9 round since 11-24 01:41) cancelled before its write.
-   User's go (15:45): continue 65521 from its 13:57 image on pool, start 65519 on master. Chain: copy 30507035
-   (scratch -> ~/orcd/pool/orch/out/M77/) -> swap 30508808 (q2.ckpt -> symlink to pool; the scratch copy renamed
-   q2.ckpt.scratch) -> continuation 30508811 (0.11.0, node5500-c1, images every 2 h on pool). 65519: 30508702
-   (master, CKPT_ONE=1, images every 4 h). **DEADLINE**: 30508702's first image (~380 GB) about 4 h after its start
-   needs scratch room: once 30508811 has restored from pool, `swarm/ORCH/cluster_rm.sh --inside-job-dir
-   out/M77/Q2PLANE_65521_r4/q2.ckpt.scratch` (341 GB; the user approved 16:0x), and a NOTE row. The rest of the
-   approved list is deleted (scratch 656 GB). Deletions: rules/CLUSTER.md (what needs no asking).
+   User's go (15:45): continue 65521 from its 13:57 image on pool, start 65519 on master. Done: copy 30507035
+   (scratch -> ~/orcd/pool/orch/out/M77/, verified); swap by hand on the login node (q2.ckpt -> symlink to pool; the
+   scratch copy renamed q2.ckpt.scratch; the swap job 30508808 hung on node1291, and continuation 30508811 was
+   cancelled); probe 30514005 on node5500-c1 OK; pool mtimes fixed (K90). Continuation **30514006** (0.11.0,
+   node5500-c1, images every 2 h on pool) PENDING (Priority) at 18:16; check "restore ckpt_msolve_" in its
+   q2.slurm.out (a "cmd:" line instead means a fresh start: cancel it at once). 65519: 30508702 (master,
+   CKPT_ONE=1, images every 4 h) RUNNING on node4701 since 16:11. **DEADLINE**: its first image (~380 GB, ~20:11)
+   needs scratch room: once 30514006 has restored, or at 19:00 at the latest, `swarm/ORCH/cluster_rm.sh
+   --inside-job-dir out/M77/Q2PLANE_65521_r4/q2.ckpt.scratch` (341 GB; user-approved), and a NOTE row. The rest of
+   the approved list is deleted (scratch 656 GB). Deletions: rules/CLUSTER.md (what needs no asking).
 
 ## Cluster jobs still running (20 jobs at 07:30 on 25 Nov; rows in `rounds/R11/JOBS.md`)
 
