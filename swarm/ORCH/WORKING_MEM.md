@@ -35,8 +35,7 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
 - IDEAS: ideas only, never results or assessments; carried entries bear on the goals and have a concrete first test;
   an entry set aside gets a clear reason. Next free numbers in R11: I75, U32.
 - The user values decisions taken and explained afterwards (memory: orchestrator-agency); still ask for big rule
-  changes, money (AWS only when asked), destructive actions. Cancelling cluster jobs: only on the user's go or a lane's
-  request for its own jobs.
+  changes, money (AWS only when asked), destructive actions. Cancelling cluster jobs: rules/CLUSTER.md (a good reason suffices).
 - Privacy: never commit cluster user names, cluster home paths or e-mail addresses; strip every copied log with
   `sed -E 's#/home/[^ ]*#~#g; s#/orcd/scratch/orcd/[0-9]+/[a-z0-9]+#~/orcd/scratch#g; s#[a-z0-9]+@orcd-login#USER@orcd-login#g'`;
   `ls -l` on the cluster prints the user name as owner: use `ls -lgG`. `reports/notes.md` is the user's: never commit it.

@@ -1,4 +1,4 @@
-Last updated 2026-11-25 11:42 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-25 12:01 by the orchestrator (Claude Opus 5.5)
 
 # Cluster rules (orchestrator only)
 
@@ -91,9 +91,11 @@ Lanes request jobs as in `rules/LANE.md` (Cluster requests). This file is how th
   `SUB`, `OUT`, `NOTE`. Append only; never edit earlier rows. Times from `date '+%m-%d %H:%M'` or `cluster_out.py`.
   Jobs of earlier rounds are logged in the current round's `JOBS.md` when they report.
 
-- Cancel with `swarm/ORCH/cancel.sh <job IDs>` (prints the jobs before and after, logs to `swarm/.state/cancel.log`;
-  the user allowed it without a prompt), only on the user's go or a lane's request for its own jobs (`rules/ORCH.md`);
-  then the OUT rows with `cluster_out.py`.
+- Cancel a job whenever there is a good reason, without asking: it is no longer needed (its question answered or
+  dropped, its lane asks), superseded, wrong (input, code, node), or it holds resources that more important work
+  waits for (the per-user memory limit). Use `swarm/ORCH/cancel.sh <job IDs>` (the jobs' state before and after,
+  a line per job in `swarm/.state/cancel.log`); then the OUT rows with `cluster_out.py --meaning`, stating the
+  reason, and a line to the lane whose job it was.
 
 ## Watcher
 

@@ -1,12 +1,11 @@
 #!/bin/bash
-# Last updated 2026-11-25 11:41 by the orchestrator (Claude Opus 5.5)
+# Last updated 2026-11-25 12:01 by the orchestrator (Claude Opus 5.5)
 # Cancel cluster jobs (orchestrator only; rules/CLUSTER.md). Usage, from anywhere in the checkout:
 #   swarm/ORCH/cancel.sh <job ID> [<job ID> ...]
 # Job IDs are numeric (an array task: 123_4). Prints the jobs still queued or running (name, state, time), cancels
 # them, prints their final state (sacct) and appends one line per job to swarm/.state/cancel.log (git-ignored).
 # scancel only reaches the user's own jobs. It writes no JOBS.md row: draft the OUT rows with cluster_out.py.
-# Cancel only on the user's go or a lane's request for its own jobs (rules/ORCH.md); the user allowed this script
-# in .claude/settings.local.json so that such a cancel needs no prompt.
+# When to cancel: rules/CLUSTER.md (Submitting). The user allowed this script in .claude/settings.local.json.
 # Exit: 0 done, 64 bad arguments, 75 ssh failed (a new login needs Duo: ask the user for `! ssh engaging true`).
 set -eu
 [ $# -ge 1 ] || { echo "usage: swarm/ORCH/cancel.sh <job ID> [<job ID> ...]" >&2; exit 64; }
