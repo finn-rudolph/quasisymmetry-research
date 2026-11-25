@@ -1,0 +1,13 @@
+normal form solved: a1 = (g0 - 4*h0 + 4*s0)/2 ; p = -1 + i ( -(g0 - 2*h0 + 4*s0)/2 )
+  equal to the qexp docstring values (a1 = g0/2 - 2 h0 + 2 s0, p = -1 + i (h0 - g0/2 - 2 s0)): True
+(0) Delta chi = 0 to degree 3: True  (0.1 s)
+W(0) = 2*g0  (0.1 s)
+(1) u_y + i u_z = m on l to order X^2 (M31 frame): False
+    u_x = 0 on l to order 2: True
+frame good: B(0) = [0, 0, 1] ; Hess chi(0) = [[0, h0, 1], [h0, 0, 0], [1, 0, 0]]
+  grad u(0) = [[0, -(g0 - 2*h0)/2, 1], [-(g0 - 6*h0 + 4*s0)/2, 0, 0], [-1, 0, 0]]
+(2) M40 normal form over (h0, g0, s0), W(0) = 2 g0: False
+  q = 2*(g0*h0 - 4*h0**2 + 4*h0*s0 + nr2) ; r = 2*(-2*a2 + g0 - 4*h0 - ni2 + 4*s0) ; [x y] u_x = g0**2*h0 - 5*g0*h0**2 + 8*g0*h0*s0 + 2*g0*nr2 + 4*h0**3 - 20*h0**2*s0 - 8*h0*nr2 + 16*h0*s0**2 + 2*ni2 + 8*nr2*s0 - 2*s0 + 2*s1
+(3) q = 2 nr2 and r = -2 ni2 (nr2 = q/2, ni2 = -r/2), (h0, g0, s0) and all line unknowns symbolic: False
+(4) [x y] u_x = 2 s1 + 2 ni2 - 2 s0: False
+ALL (frame good, NEG=1): False   (0.1 s)

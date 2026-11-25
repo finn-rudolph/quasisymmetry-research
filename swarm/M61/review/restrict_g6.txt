@@ -1,0 +1,51 @@
+# swarm/M61/review/restrict_g6.py, run by the referee of M61 on 2026-11-25 08:23; inputs regenerated with swarm/M61/chart61.py
+# from M52's core (sha256 f45b0a4a): plane = --spec plane, line = --spec g0=6, both --ratio 1, the given chart and weights
+
+== chart AN unweighted, 65521
+plane fbc9658e2de35788: 23 rows + inverse, variables h0,g0,a2v,a3v,s1v,nr2,nr3,zt
+line  6f804394d6332bfa: 23 rows + inverse, variables h0,a2v,a3v,s1v,nr2,nr3,zt
+rows equal in order (after g0 = 6, unit stripping, monic): True
+rows equal as sets: True | only in plane|g0=6: 0 | only in line: 0
+inverse: T(plane|g0=6) = const x T(line): True | terms 9 9
+RESTRICT OK
+
+== chart AN (4,8,2,2,4), 65521 (plane = M61/IIA10W's input)
+plane 8b94098febad3175: 23 rows + inverse, variables h0,g0,a2v,a3v,s1v,nr2,nr3,zt
+line  33c231e2790f062d: 23 rows + inverse, variables h0,a2v,a3v,s1v,nr2,nr3,zt
+rows equal in order (after g0 = 6, unit stripping, monic): True
+rows equal as sets: True | only in plane|g0=6: 0 | only in line: 0
+inverse: T(plane|g0=6) = const x T(line): True | terms 9 9
+RESTRICT OK
+
+== chart AN (4,8,2,2,4), 65519 (plane = M61/IIA10W's input)
+plane 276258d69dae8776: 23 rows + inverse, variables h0,g0,a2v,a3v,s1v,nr2,nr3,zt
+line  e716bc03aaf153ce: 23 rows + inverse, variables h0,a2v,a3v,s1v,nr2,nr3,zt
+rows equal in order (after g0 = 6, unit stripping, monic): True
+rows equal as sets: True | only in plane|g0=6: 0 | only in line: 0
+inverse: T(plane|g0=6) = const x T(line): True | terms 9 9
+RESTRICT OK
+
+== chart B, 65521 (line = M52's input)
+plane 2de6f2d2c236abf8: 23 rows + inverse, variables h0,g0,a2v,a3v,nr2,nr3,zt
+line  1d757b93a7f62d92: 23 rows + inverse, variables h0,a2v,a3v,nr2,nr3,zt
+rows equal in order (after g0 = 6, unit stripping, monic): True
+rows equal as sets: True | only in plane|g0=6: 0 | only in line: 0
+inverse: T(plane|g0=6) = const x T(line): True | terms 2 2
+RESTRICT OK
+
+== chart B, 65519 (line = M52's input)
+plane 2a7cb10061a79eee: 23 rows + inverse, variables h0,g0,a2v,a3v,nr2,nr3,zt
+line  7757d34babcf02f6: 23 rows + inverse, variables h0,a2v,a3v,nr2,nr3,zt
+rows equal in order (after g0 = 6, unit stripping, monic): True
+rows equal as sets: True | only in plane|g0=6: 0 | only in line: 0
+inverse: T(plane|g0=6) = const x T(line): True | terms 2 2
+RESTRICT OK
+
+== FAULT INJECTION: the 65521 weighted line input with one coefficient changed (10920 -> 10921 in row 0)
+plane 8b94098febad3175: 23 rows + inverse, variables h0,g0,a2v,a3v,s1v,nr2,nr3,zt
+line  5a73e1dbcb125f4a: 23 rows + inverse, variables h0,a2v,a3v,s1v,nr2,nr3,zt
+rows equal in order (after g0 = 6, unit stripping, monic): False
+rows equal as sets: False | only in plane|g0=6: 1 | only in line: 1
+  row 0 differs: 237 vs 237 terms
+inverse: T(plane|g0=6) = const x T(line): True | terms 9 9
+RESTRICT FAIL

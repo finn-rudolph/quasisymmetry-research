@@ -1,4 +1,4 @@
-Last updated 2026-11-24 20:26 by the referee of M90 (Claude Opus 5.5)
+Last updated 2026-11-25 08:35 by the referee of M61 (Claude Opus 5.5)
 
 # Round 11: ideas and unexplained regularities
 
@@ -63,6 +63,17 @@ I71 are open ends of a round-10 referee that had no entry. New ideas start at I7
   chart mod p and how many Corollary-T units cover it (hours, local). Worth it only if Route C is taken up.
 - State: open. `swarm/M85/REVIEW.md` (Ideas), `swarm/M83/REVIEW.md` Open ends 3, K84.
 
+### I75. Scale the weight vector against the parameters before an (AX)(i) plane (source: M61 `result.md` Sec. 5)
+
+- Source: M61 (`result.md` Sec. 1 item 8, Sec. 5 N1) and its referee (`swarm/M61/REVIEW.md` verdict 9); for M88.
+- Idea: K70's weight search (least maximal weighted degree, parameters weight 1) returns the smallest vector, x1. On
+  (ii-a)'s chart AN, doubling every unknown weight against the parameter (x2) halved a generic line's time and memory
+  (616 s / 4.2 GB -> 285 s / 1.9 GB; x3 318 s, x4 507 s; one line, 65521); the plane that closed on the cluster ran
+  with x2. K70's (AX)(i) planes were tried at x1 only.
+- First test: CORE10 (or M60's vector on its core) on one generic line at x1, x2, x3, 65521, 4 threads, 3 GB
+  (minutes each); then the plane in M88 with the faster vector.
+- State: open (M88's calibration).
+
 ## Ideas for the (ii-a) first target and Theorem 1's scope at s0 = 0
 
 ### I65. The family form on the plane (source: R10 I65)
@@ -101,7 +112,8 @@ I71 are open ends of a round-10 referee that had no entry. New ideas start at I7
 - Idea: by M40 Cor. 2.1 (b) (ae63ff29) the first target can fail only over pi(E_A), E_A = {invariant stage-9 y over
   (h, g, 0), q(y) != 0, (1, -1) in Pi(y)}: two conditions on a 2-fold, so expected finite.
 - Why still promising: a finite container would turn the first target into finitely many points, each tested by
-  stage 10 as M81 did on E_T(R); M40's census of F_53^2 found no point (CLAIM). It rests on q = 2 nr2 (I71).
+  stage 10 as M81 did on E_T(R); M40's census of F_53^2 found no point (CLAIM). The container step is a fact (M89):
+  Theorem 1 needs the first target only over pi(E_A(R)) cap D_ell,0 (4fdfb117, exact | ACCEPTED, no open input).
 - First test: E_A at s = 0 on one line h = const mod a large prime with M40's engine (M70's cores hold only on
   h g s != 0), then the plane mod p on the cluster; count its points.
 - State: open.
@@ -109,16 +121,14 @@ I71 are open ends of a round-10 referee that had no entry. New ideas start at I7
 ### I71. Two small open ends of the container theorem (source: `rounds/R10/container_theorem.md` verdicts 3-4)
 
 - Source: the container theorem's referee (24 Nov, Open ends). New.
-- Idea: (a) done otherwise: the identification is exact in qexp (M64's referee; fact e78f3c05), and the second
-  reading of 24 Nov ACCEPTED Remark C2 (`rounds/R10/container_theorem.md`, SR2). What is left of (a): a referee
-  reading of the 60-line `ref_u2jet_sym.py` grades e78f3c05's s0 != 0 case. (b) one Hensel-lifted rigid point of the
-  cover gives dim pi(E_T) <= 2 exactly (with 13abce5a).
-- Why still promising: with C2 ACCEPTED, no field as in Theorem 1 has data at a crossing outside
-  pi(E_T(R)) u (pi(E_A(R)) x {0}) (a candidate fact, SR1-SR2): the first target is needed only on pi(E_A(R)) (I70).
-  (b) bounds the container for (i).
-- First test: (a) a referee hour; (b) M40's slice test at one rational point mod a large prime and the Jacobian of
-  EC9 there (minutes).
-- State: (a) partly done (24 Nov); (b) open.
+- Idea: (a) the identification nr2 = q/2, ni2 = -r/2 for all s0 and the restricted container form; (b) one
+  Hensel-lifted rigid point of the cover gives dim pi(E_T) <= 2 exactly (with 13abce5a).
+- Why still promising: (b) bounds the container for (i).
+- First test: (b) M40's slice test at one rational point mod a large prime and the Jacobian of EC9 there (minutes).
+- State: (a) worked (M89, 25 Nov; `swarm/M89/REVIEW.md` verdicts 1-2): e78f3c05 ACCEPTED (exact) for all s0 (the
+  script read and rerun, an independent sympy engine, e50 at five points; a hand derivation, ungraded), and the
+  candidate is fact 4fdfb117 (no field has data at a crossing outside pi(E_T(R)) cup (pi(E_A(R)) x {0}); exact |
+  ACCEPTED). (b) open.
 
 ## Tools and infrastructure
 
@@ -182,9 +192,22 @@ None carried. The rerun with msolve master and DMTCP that a goal needs (R10 I59)
 
 ### U31. Zero torsion, g0 = 2h0, in several roles (source: R10 U31, narrowed)
 
-- Source: M83's referee (U31), M85 and its referee; the reading tau = g0/2 - h0 by S1 (2126543d).
+- Source: M83's referee (U31), M85 and its referee, M61's referee; the reading tau = g0/2 - h0 by S1 (2126543d).
 - Observation: g0 = 2h0, zero axis torsion at the crossing, is a plane of (i)'s escape cone D (M68), the genuine
   jump value t = 3 of M83's units on g0 = 6 (exact over Q; M85 REVIEW verdict 8), a failure line of M78's domination
-  (edcba67e) and a guard line of X41's chart.
+  (edcba67e), a guard line of X41's chart, and the line where (ii-a)'s stage-9 jets with nr2 != 0 drop from 338 to
+  332 (pcross, exact vdim at four points of g0 = 2h0 mod 65521 and two mod 65519, 338 next to it; CLAIM at points;
+  `swarm/M61/review/ref_runs.txt` Sec. 3-4).
 - Why it matters: a reason would say which special lines the plane programs of (i) and (ii-a) must expect.
+- State: unexplained.
+
+### U32. Heavier unknown weights against the parameters are faster, up to about x2 (source: M61 `result.md` Sec. 5)
+
+- Source: M61 and its referee (`swarm/M61/REVIEW.md` verdicts 4, 9; reproduced in part).
+- Observation: (ii-a)'s chart AN on a generic line (65521): x1 616 s / 4.2 GB, x2 285 s / 1.9 GB, x3 318 s, x4 507 s;
+  on g0 = 6 x2 is 1.4x faster than (2,5,1,1,2), on h0 = 1 no change; the planted finite set of M52's control (chart B
+  of the stage-9 rows on g0 = 6, exact linear algebra) gets faster as the weights grow (33 -> 19 -> 13 -> 7 s for
+  prod w = 1, 2, 4, 8) although its point count grows with prod w. Measured, one run each.
+- Why it matters: a reason (e.g. the Newton profile of the rows: pure parameter monomials in 22 of 23 DRL top forms,
+  M61 REVIEW verdict 14) would predict a plane's vector instead of measuring it on lines (I75).
 - State: unexplained.

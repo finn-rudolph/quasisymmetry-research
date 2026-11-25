@@ -1,4 +1,4 @@
-Last updated 2026-11-25 07:30 by the cluster-result checker of M61/IIA10W 65519d (Claude Opus 5.5)
+Last updated 2026-11-25 08:24 by the referee of M61 (Claude Opus 5.5)
 
 # Knowledge base: ledger of attempts per open statement
 
@@ -294,7 +294,9 @@ by that explicit set ([[30948700|Theorem 1, container form: (AX)(i) replaced by 
 ## (AX)(ii-a) first target (no stage-10 jet with nr2 != 0), mod p and over Q
 
 Statement: [[f55883cb|(AX)(ii-a) first target]]. The second target (nr2 = 0 => ni2 = 0) is exact over Q (M57).
-Pieces: the plane h0 g0 (8h0 + g0) != 0, the lines h0 = 0 and 8h0 + g0 = 0 (each with g0 != 0).
+Pieces: the plane h0 g0 (8h0 + g0) != 0, the lines h0 = 0 and 8h0 + g0 = 0 (each with g0 != 0). Theorem 1 needs it
+only over pi(E_A(R)) cap D_ell,0 ([[4fdfb117|Theorem 1, restricted container form: pi(E_T(R)) cup (pi(E_A(R)) x
+{0})]], no open input; M89); E_A is not computed (R11 IDEAS I70).
 
 - M31 (round 7): 79 rational slices at stage 10 (mod 65521 and characteristic 0; CLAIM); 21 further points (M27).
 - M27 AXP2 (round 5, ran in round 7): unsplit, (h0, g0) symbolic, stage 10. Stopped: OOM at 96G (100 GB RSS, 65521),
@@ -337,16 +339,16 @@ Pieces: the plane h0 g0 (8h0 + g0) != 0, the lines h0 = 0 and 8h0 + g0 = 0 (each
   9-10, CLAIM two primes); M52's N17 is Omega_0 modulo the stage-5 condition, exactly, for all (h0, g0) off
   8h0 + g0 = 0 ([[c6e4bc52|CORE10's and M52's stage-10 rows as jet functionals (M63)]]). M52's L is not explained.
   Stopped: exploration lane, no decision. `swarm/M64/REVIEW.md` verdicts 6-8.
-- M61 (round 9; paused, unrefereed): I12, weighted F4 (K70; unknown weights (2,4,1,1,2) and twice that, which was
-  2x faster on generic lines) on M52's chart AN. Local: chart AN `[1]` on h0 = 1 (110 s / 0.9 GB, where DRL took
-  629-796 s / 8.6 GB on 32 cores), on g0 = 6 (with chart B: the first target on g0 = 6 at both primes, one engine; X37's
-  chart and pcross as second formulations gave no answer within 6 GB) and on two generic lines (279-285 s, 1.9 GB);
-  the plane locally no answer in 30 min at 6 GB, growing at about half DRL's rate. On the cluster (M61/IIA10W, msolve
-  0.11.0, `-m 300`): the plane `[1]` at 65521 (22 h 59, 111 GB) and at 65519 (no answer at the 84000 s cap, F4
-  degree 30, 92 GB; `[1]` in the rerun M61/IIA10W 65519d with a 168000 s cap, 37 h 16, 111 GB); both cluster-result
-  checked (`swarm/M84/REVIEW.md` Addenda 2026-11-24, 2026-11-25). Scope: stage 10, CLAIM at two primes (the jobs
-  checked; the lane unrefereed).
-  `swarm/M61/result.md`.
+- M61 (round 9; refereed 25 Nov): I12, weighted F4 (K70) on M52's chart AN; unknown weights (4,8,2,2,4), twice
+  wsearch's vector, which halved a generic line's time and memory. Local: chart AN `[1]` on h0 = 1 (110 s / 0.9 GB,
+  where DRL took 629-796 s / 8.6 GB on 32 cores), on g0 = 6 (with chart B: the first target on g0 = 6 at both primes,
+  reproduced by the referee; [[3bf648c8|(AX)(ii-a) first target on g0 = 6]]) and on two generic lines (279-285 s,
+  1.9 GB); X37's chart and pcross on the whole line g0 = 6 not decided at 6 GB (unfinished); the plane locally no
+  answer in 30 min at 6 GB. On the cluster (M61/IIA10W, msolve 0.11.0, `-m 300`): the plane `[1]` at 65521 (22 h 59,
+  111 GB) and at 65519 (no answer at the 84000 s cap, F4 degree 30, 92 GB; `[1]` in the rerun M61/IIA10W 65519d with
+  a 168000 s cap, 37 h 16, 111 GB); both cluster-result checked (`swarm/M84/REVIEW.md` Addenda 2026-11-24,
+  2026-11-25). The line inputs are the plane inputs restricted (referee). Scope: stage 10, CLAIM at two primes.
+  `swarm/M61/result.md`, `REVIEW.md`.
 - M72 (round 10 prior-art check, no lane; dropped by the user, 22 Nov): the first target exact over Q by K67 at stage
   10; certificate degrees measured on a generic line mod 2^31 - 1 (sizes, one engine, unrefereed). Stopped: chart AN
   (and chart N, no split) walled: deg D = 2648-2795 in every presentation tried (weights, inverse row in or out, no
@@ -377,8 +379,9 @@ Pieces: the plane h0 g0 (8h0 + g0) != 0, the lines h0 = 0 and 8h0 + g0 = 0 (each
     by ten units and two empty corners (the cover ACCEPTED); six units closed off finitely many residue classes.
   - Stopped: wrapped up with cluster jobs pending, taken over by M85. Its (T2) step, taken one arc at a time, left
     exceptional residue classes t mod v (each holding infinitely many t, REVIEW Errors 1); M85's family form removed
-    them. The (u) input (the plane chart AN mod p) rested on M61's and M84's then unchecked runs (REVIEW Errors 5);
-    at 65521 they are checked since (`swarm/M84/REVIEW.md` Addendum 2026-11-24).
+    them. The (u) input (charts B and AN mod p) rested on then unchecked runs (REVIEW Errors 3, 5); on g0 = 6 it
+    is checked at 65521 and 65519 since: M61's line runs and the plane runs restricted to the line
+    (`swarm/M61/REVIEW.md` verdicts 5, 7).
   - Scope: one prime, the line g0 = 6, stratum (a). `swarm/M83/result.md`, `theorem.md` Sec. 6-9, `REVIEW.md`.
 - M85 (round 10, Fable; refereed): M83's route on g0 = 6 at 65521 in family form (t a ring variable);
   [[3bf648c8|(AX)(ii-a) first target on g0 = 6]].

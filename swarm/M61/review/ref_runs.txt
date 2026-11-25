@@ -1,0 +1,79 @@
+# Referee of M61 (2026-11-25 08:32): reruns of the lane's key runs on the workstation, cores 12-15, 4-6 GB cgroup cap.
+# msolve 0.11.0 through swarm/M61/run61.py (= qslib.msolve.run_msolve), -g 2; seconds are monotonic (the machine was
+# suspended 07:47-08:04 during g6AN_k25112_65519; its F4 trace equals the lane's round by round). Other agents loaded
+# the machine: times are 1.1-1.9x the lane's.
+# Inputs regenerated with swarm/M61/chart61.py from M52's core swarm/M52/work/core_iia_L10_nr2_top_allow.json (sha256
+# f45b0a4a...), --ratio 1. Tags: planeX = --spec plane, g6X = --spec g0=6, h1X = --spec h0=1, l2X = --line
+# 31415,9265,35897,9323; ctrlB9_g6 = --stage 9 --spec g0=6 --chart B; ctrl35 = --stage 9 --spec plane --chart AN --at
+# h0=3,g0=5. Kummer: k25112 = a2v=2,a3v=5,nr3=2; k48224 = a2v=4,a3v=8,s1v=2,nr2=2,nr3=4; a2v2a3v2nr32 = a2v=2,a3v=2,nr3=2;
+# 223532 = a2v=2,a3v=5,nr3=2; s2n2 = s1v=2,nr2=2; u = unweighted. Last field of the tag: the prime (65521 if absent).
+
+## 1. Input sha256 (equal to the lane's logs, M52's inputs and the IIA10W inputs wherever those exist)
+planeAN_u_65521          fbc9658e2de3578862b2f7b45c8f43163066fc171c0c6337488c7ac8bb39f14c
+planeB_u_65521           2de6f2d2c236abf8367fe8a7b6c83a9025e2a85c68501f74a410340ce25bdc0e
+planeB_u_65519           2a7cb10061a79eee6013fd407de2046719da3e87899a546d98f6871b1a662276
+h1AN_u_65521             4bf14a952ed566f276fdd0b02debd12b8c2779d9082b0ba5089183f75b6fdb55
+planeAN_k48224_65521     8b94098febad31757b74c1fcae30f852bd4a932d7b76c53264f2d7fb5b4ad2a2
+planeAN_k48224_65519     276258d69dae8776babbf2c879719549fb498aa30fc2d603270d2b63f9826923
+g6AN_u_65521             6f804394d6332bfabb3c0f28b83de265912d34a008ea9cf91108b1ca8d867f72
+g6AN_k25112_65521        042cb63e1642da2d510d9cd8950ccfd8d77cc32b5e4146a9a3b49e5a94ef7635
+g6AN_k25112_65519        2557eb613dbaeff1f4b6745115a810b9805d23ce3dd7aea1bd13956a37b7717d
+g6AN_k48224_65521        33c231e2790f062da1a1a71f727af0049d08e90baeb625e153fc930d109fac22
+g6AN_k48224_65519        e716bc03aaf153cea8f9bc3144c8cce01af1e7ac429b2b8f0db97d1199888c43
+g6B_u_65521              1d757b93a7f62d9267c93e71acbc77a06cfbc5044d1cdb6127559d645b6e399f
+g6B_u_65519              7757d34babcf02f6c80bd9a37588955359cc0a906f1cdb03f39e65c3a402cc0a
+l2AN_k48224_65521        cf3d95c9ca5b8df8ef7583b132651f8138ffefb94f9d1f328af0966c7f29d816
+ctrlB9_g6_none           bb946849b1c5e69781c3f2debc1d1775c824303605bf38e886a9103f5b0444fc
+ctrlB9_g6_a2v2a3v2nr32   13ab990ec9a8729a4f74269e364679d163f3cd2decdf93589e815045ec5b3755
+ctrl35_s9AN_             2b2093f92d823e5c320e442103b141d3648d894837fa4a9539d4575c4265703a
+ctrl35_s9AN_223532       023c599eb45145615702c291c96ff4a7c2bc4dc6fb3411fd1770befdc8efc6f9
+ctrl35_s9AN_s2n2         6791a2fbc48c135f62ea59ca57ae6c8474bf42f39eb2a3e0768ead69ccb8ab63
+  lane / earlier hashes: planeAN_u fbc9658e, planeB_u 2de6f2d2 (65521) and 2a7cb100 (65519) and h1AN_u 4bf14a95 (M52's
+  IIA10); plane k48224 8b94098f / 276258d6 (IIA10W); g6AN_k25112 042cb63e / 2557eb61, g6AN_k48224_65521 33c231e2,
+  g6B_u 1d757b93 / 7757d34b, l2AN cf3d95c9, ctrlB9 bb946849 / 13ab990e, ctrl35 2b2093f9 / 023c599e / 6791a2fb (lane's
+  runs/log_*.txt first lines). g6AN_u_65521 and g6AN_k48224_65519 were not run by the lane.
+
+## 2. msolve reruns (RUN lines of run61.py, shortened)
+RUN {"file": "g6AN_k25112_65521.ms", "sha256": "042cb63e1642da2d", "linalg": 44, "threads": 4, "seconds": 359.9, "maxrss_mb": 2492, "answer": "UNIT [1]", "f4_maxdeg": 21, "f4_maxmat": "115004x118983 (deg 21)", "pairs_reduced": 40148, "f4_cpu_s": 614.1}
+RUN {"file": "g6AN_k25112_65519.ms", "sha256": "2557eb613dbaeff1", "linalg": 44, "threads": 4, "seconds": 438.3, "maxrss_mb": 2492, "answer": "UNIT [1]", "f4_maxdeg": 21, "f4_maxmat": "115004x118983 (deg 21)", "pairs_reduced": 40148, "f4_cpu_s": 752.3}
+RUN {"file": "g6AN_k48224_65519.ms", "sha256": "e716bc03aaf153ce", "linalg": 44, "threads": 4, "seconds": 337.4, "maxrss_mb": 1491, "answer": "UNIT [1]", "f4_maxdeg": 28, "f4_maxmat": "46943x50832 (deg 28)", "pairs_reduced": 33934, "f4_cpu_s": 577.2}
+RUN {"file": "g6B_u_65521.ms", "sha256": "1d757b93a7f62d92", "linalg": 44, "threads": 4, "seconds": 27.3, "maxrss_mb": 596, "answer": "UNIT [1]", "f4_maxdeg": 19, "f4_maxmat": "149105x149998 (deg 19)", "pairs_reduced": 14187, "f4_cpu_s": 33.4}
+RUN {"file": "g6B_u_65519.ms", "sha256": "7757d34babcf02f6", "linalg": 44, "threads": 4, "seconds": 29.7, "maxrss_mb": 596, "answer": "UNIT [1]", "f4_maxdeg": 19, "f4_maxmat": "149105x149998 (deg 19)", "pairs_reduced": 14187, "f4_cpu_s": 36.1}
+RUN {"file": "ctrlB9_g6_none.ms", "sha256": "bb946849b1c5e697", "linalg": 2, "threads": 4, "seconds": 64.5, "maxrss_mb": 538, "answer": "NON-UNIT", "vdim": 1124, "f4_maxdeg": 19, "f4_maxmat": "90639x100235 (deg 19)", "pairs_reduced": 16402, "f4_cpu_s": 133.8}
+RUN {"file": "ctrlB9_g6_a2v2a3v2nr32.ms", "sha256": "13ab990ec9a8729a", "linalg": 2, "threads": 4, "seconds": 12.8, "maxrss_mb": 119, "answer": "NON-UNIT", "vdim": 8992, "f4_maxdeg": 19, "f4_maxmat": "21971x23089 (deg 18)", "pairs_reduced": 9632, "f4_cpu_s": 25.8}
+RUN {"file": "ctrl35_s9AN_.ms", "sha256": "2b2093f92d823e5c", "linalg": 2, "threads": 1, "seconds": 0.3, "maxrss_mb": 19, "answer": "NON-UNIT", "vdim": 338, "f4_maxdeg": 8, "f4_maxmat": "1908x2231 (deg 8)", "pairs_reduced": 2508, "f4_cpu_s": 0.3}
+RUN {"file": "ctrl35_s9AN_223532.ms", "sha256": "023c599eb4514561", "linalg": 2, "threads": 1, "seconds": 0.3, "maxrss_mb": 19, "answer": "NON-UNIT", "vdim": 6760, "f4_maxdeg": 15, "f4_maxmat": "4906x5241 (deg 15)", "pairs_reduced": 1310, "f4_cpu_s": 0.2}
+RUN {"file": "ctrl35_s9AN_s2n2.ms", "sha256": "6791a2fbc48c135f", "linalg": 2, "threads": 1, "seconds": 1.8, "maxrss_mb": 32, "answer": "NON-UNIT", "vdim": 1352, "f4_maxdeg": 16, "f4_maxmat": "8269x10308 (deg 16)", "pairs_reduced": 4688, "f4_cpu_s": 1.8}
+RUN {"file": "l2AN_k48224_65521.ms", "sha256": "cf3d95c9ca5b8df8", "linalg": 44, "threads": 4, "seconds": 423.6, "maxrss_mb": 1934, "answer": "UNIT [1]", "f4_maxdeg": 31, "f4_maxmat": "67572x71566 (deg 31)", "pairs_reduced": 37219, "f4_cpu_s": 722.1}
+
+## 3. Point cross-checks on g0 = 6 (swarm/M61/pts61.py --pts '3,6;12345,6;40000,6' --p P): pcross stage 9 / 10 with the
+##    nr2 target (exact -l 2), the plane charts AN and B at the point (--at), unweighted (u) and (4,8,2,2,4) (k)
+PTS {"pt": [3, 6], "p": 65521, "pcross_L9_nr2": "NON-UNIT vdim 332", "pcross_L9_sha": "f6739f136a1e816d", "pcross_L10_nr2": "unit", "pcross_L10_sha": "29e40b82aa49d0a0", "M52_AN_u": "unit (E0 c4)", "M52_AN_k": "unit (E0 c4)", "M52_B_u": "unit (E0 c4)", "M52_B_k": "unit (E0 c4)", "seconds": 62.5}
+PTS {"pt": [12345, 6], "p": 65521, "pcross_L9_nr2": "NON-UNIT vdim 338", "pcross_L9_sha": "87ceed487d23b48b", "pcross_L10_nr2": "unit", "pcross_L10_sha": "8f666a38ee10cd6f", "M52_AN_u": "unit (E0 c4)", "M52_AN_k": "unit (E0 c4)", "M52_B_u": "unit (E0 c4)", "M52_B_k": "unit (E0 c4)", "seconds": 65.9}
+PTS {"pt": [40000, 6], "p": 65521, "pcross_L9_nr2": "NON-UNIT vdim 338", "pcross_L9_sha": "83868968c5271e06", "pcross_L10_nr2": "unit", "pcross_L10_sha": "b59a4c901e6c8486", "M52_AN_u": "unit (E0 c4)", "M52_AN_k": "unit (E0 c4)", "M52_B_u": "unit (E0 c4)", "M52_B_k": "unit (E0 c4)", "seconds": 74.2}
+PTS {"pt": [3, 6], "p": 65519, "pcross_L9_nr2": "NON-UNIT vdim 332", "pcross_L9_sha": "546fa29b48d55bc1", "pcross_L10_nr2": "unit", "pcross_L10_sha": "51febfa912a997c2", "M52_AN_u": "unit (E0 c4)", "M52_AN_k": "unit (E0 c4)", "M52_B_u": "unit (E0 c4)", "M52_B_k": "unit (E0 c4)", "seconds": 69.4}
+PTS {"pt": [12345, 6], "p": 65519, "pcross_L9_nr2": "NON-UNIT vdim 338", "pcross_L9_sha": "dd859cf5175d12f9", "pcross_L10_nr2": "unit", "pcross_L10_sha": "a9205e7be9e8bb11", "M52_AN_u": "unit (E0 c4)", "M52_AN_k": "unit (E0 c4)", "M52_B_u": "unit (E0 c4)", "M52_B_k": "unit (E0 c4)", "seconds": 72.8}
+PTS {"pt": [40000, 6], "p": 65519, "pcross_L9_nr2": "NON-UNIT vdim 338", "pcross_L9_sha": "2e0f5d90eee2288d", "pcross_L10_nr2": "unit", "pcross_L10_sha": "819ea34633401549", "M52_AN_u": "unit (E0 c4)", "M52_AN_k": "unit (E0 c4)", "M52_B_u": "unit (E0 c4)", "M52_B_k": "unit (E0 c4)", "seconds": 69.5}
+
+## 4. pcross stage-9 count with the nr2 target (exact vdim) on g0 = 2h0 and next to it (scratch script s9count.py:
+##    qslib.engines.axis.axis_system(L=9, par={h0, g0}, p, vac=True, mode='iia'), write_axis_inputs, target nr2, -l 2)
+S9 {"p": 65519, "pt": "5,10", "sha": "f2c830550c7a74e2", "stage9_nr2": "vdim 332", "s": 1.3}
+S9 {"p": 65519, "pt": "5,11", "sha": "0107dff9b15c3b45", "stage9_nr2": "vdim 338", "s": 1.5}
+S9 {"p": 65521, "pt": "5,10", "sha": "57b9c8bc032d3aad", "stage9_nr2": "vdim 332", "s": 1.5}
+S9 {"p": 65521, "pt": "1234,2468", "sha": "bdaf73b5110a483a", "stage9_nr2": "vdim 332", "s": 1.5}
+S9 {"p": 65521, "pt": "7,14", "sha": "92cf357bd5764182", "stage9_nr2": "vdim 332", "s": 1.6}
+S9 {"p": 65521, "pt": "5,11", "sha": "236e68a9b4543aa7", "stage9_nr2": "vdim 338", "s": 1.4}
+S9 {"p": 65521, "pt": "1234,2469", "sha": "7d39100670351929", "stage9_nr2": "vdim 338", "s": 1.4}
+  (g0 = 2h0: (5,10), (1234,2468), (7,14), (3,6) in section 3: vdim 332; next to it (5,11), (1234,2469) and the other points: 338)
+
+## 5. Split check (swarm/M61/lcheck.py on the regenerated stage-10 CHART lines) and lint of the deliverable-1 inputs
+LCHECK p=65521 spec=h0=1 line=- chart=AN E0=c4 (plane E0=c4): L'(line chart) == plane L' restricted -> SAME SPLIT
+LCHECK p=65521 spec=g0=6 line=- chart=AN E0=c4 (plane E0=c4): L'(line chart) == plane L' restricted -> SAME SPLIT
+LCHECK p=65519 spec=g0=6 line=- chart=AN E0=c4 (plane E0=c4): L'(line chart) == plane L' restricted -> SAME SPLIT
+LCHECK p=65521 spec=g0=6 line=- chart=AN E0=c4 (plane E0=c4): L'(line chart) == plane L' restricted -> SAME SPLIT
+LCHECK p=65519 spec=g0=6 line=- chart=AN E0=c4 (plane E0=c4): L'(line chart) == plane L' restricted -> SAME SPLIT
+LCHECK p=65521 spec=g0=6 line=- chart=B E0=c4 (plane E0=c4): L'(line chart) == plane L' restricted -> SAME SPLIT
+LCHECK p=65519 spec=g0=6 line=- chart=B E0=c4 (plane E0=c4): L'(line chart) == plane L' restricted -> SAME SPLIT
+LCHECK p=65521 spec=plane line=31415,9265,35897,9323 chart=AN E0=c4 (plane E0=c4): L'(line chart) == plane L' restricted -> SAME SPLIT
+LCHECK ALL OK
+7 files: 0 with errors, 0 with warnings only, 7 clean

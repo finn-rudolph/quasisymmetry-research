@@ -1,4 +1,4 @@
-Last updated 2026-11-25 07:30 by the cluster-result checker of M61/IIA10W 65519d (Claude Opus 5.5)
+Last updated 2026-11-25 08:24 by the referee of M61 (Claude Opus 5.5)
 
 # Knowledge base: methods and tools
 
@@ -160,15 +160,21 @@ formats: `qslib/README.md`.
   - It did not move planes in 3 GB (weighted degree 17-19, ~30k pairs). The in-plane generic line closes at the
     same degree in 9 s, so the plane's cost is the second parameter, not the order. On the cluster it closed a
     two-parameter plane that DRL had not: (ii-a)'s chart AN (K18).
-  - Controls: vdim is multiplied by exactly prod w_j. A K64 control at the decided weights is out of reach; use the
-    vdim identity at small weights (CORE10 on (1, -2, t): 12048 = 2 x 6024).
-- Scope: msolve 0.11, 3 GB, 65521/65519; (AX)(i) lines at stages 10-11. On the cluster: (ii-a)'s chart AN plane,
-  weights (4,8,2,2,4), `[1]` at 65521 in 23 h and at 65519 in 37 h, 111 GB each (M61/IIA10W; cluster-result checked
-  24-25 Nov, lane unrefereed); a plane of (AX)(i) not tried. Not tried: Singular `std` in `wp` (slower on the h-line).
+  - The scale against the parameters (weight 1) is a second knob. wsearch's criterion (least maximal weighted degree)
+    returns the smallest vector, x1. On (ii-a)'s chart AN a generic line took 616 s / 4.2 GB at x1 = (2,4,1,1,2),
+    285 s / 1.9 GB at x2 = (4,8,2,2,4), 318 s at x3, 507 s at x4; g0 = 6 was 1.4x faster at x2, h0 = 1 unchanged.
+    The plane closed at x2. Measure x1 against x2 on a generic line before choosing a plane's vector (R11 I75, U32).
+  - Controls: vdim is multiplied by exactly prod w_j. Use the vdim identity at a point (CORE10 on (1, -2, t):
+    12048 = 2 x 6024; (ii-a)'s chart AN at (3, 5): 338 x 16, x 20), and a planted finite set on a line where one
+    exists: M52's chart B of the stage-9 rows on g0 = 6 gave 1124 x prod w exactly for prod w = 1-8, in 7-64 s.
+- Scope: msolve 0.11, 3 GB, 65521/65519; (AX)(i) lines at stages 10-11; (ii-a)'s chart AN lines up to 6 GB (the scale
+  series: one line, one prime, one run each). On the cluster: (ii-a)'s chart AN plane, weights (4,8,2,2,4), `[1]` at
+  65521 in 23 h and at 65519 in 37 h, 111 GB each (M61/IIA10W; cluster-result checked 24-25 Nov; the lane refereed
+  25 Nov); a plane of (AX)(i) not tried. Not tried: Singular `std` in `wp` (slower on the h-line).
 - Evidence: soundness exact (algebra; ACCEPTED, re-derived by the referee); runs CLAIM mod p. Source:
-  `swarm/M60/result.md`, `REVIEW.md`; `swarm/M61/result.md`, `rounds/R10/JOBS.md`, `rounds/R11/JOBS.md` (M61/IIA10W),
-  `swarm/M84/REVIEW.md` (addenda 24-25 Nov); added 2026-11-19 by the referee of M60; rewritten 2026-11-25 by the
-  cluster-result checker of M61/IIA10W 65519d
+  `swarm/M60/result.md`, `REVIEW.md`; `swarm/M61/result.md`, `REVIEW.md` (verdicts 3, 4, 9), `rounds/R10/JOBS.md`,
+  `rounds/R11/JOBS.md` (M61/IIA10W), `swarm/M84/REVIEW.md` (addenda 24-25 Nov); added 2026-11-19 by the referee of
+  M60; rewritten 2026-11-25 by the referee of M61
 - Reopen if: a formulation removes the second parameter's cost (e.g. a generic-fibre certificate plus finitely many
   special lines, K65/K67), or a plane log converges.
 
