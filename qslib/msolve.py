@@ -24,8 +24,11 @@ Public functions:
     Answer.parametrization(), galois_orbits(par, check=...)        msolve -P 1: x_i = -v_i(theta)/(c_i den(theta))
     vdim(leading_monomials, variables)                             dimension of the quotient from a leading ideal
     msolve_version(executable), display_path(path)                 '0.11.0' / '0.11.0+dev'; a path with ~ for $HOME
+    default_executable(), admit(exe), build_identity(exe)          which msolve runs: by default this machine's master
+                                                                   build, only with a pass of the master suite
+                                                                   (registry msolve_passes.jsonl; BuildError if none)
 Command line:  python -m qslib.msolve lint FILE... | answer FILE [--mode g1|g2|solve] | run FILE --timeout S [...]
-               | version [--msolve EXE]
+               | version [--msolve EXE] | which [--msolve EXE] | suite [--ref EXE] [--test EXE] [--record] ...
 
 Evidence level of what msolve says: a `[1]` modulo one prime is a CLAIM (rules/COMMON.md); two primes are the minimum.
 Only the standard library is needed for parsing, linting, running; polynomial objects (python-flint, sympy) are
@@ -34,6 +37,7 @@ converted by qslib.exact.
 from __future__ import annotations
 
 import dataclasses
+import functools
 import hashlib
 import os
 import re
@@ -52,7 +56,8 @@ from . import exact
 __all__ = ["UNIT", "BASIS", "SOLUTIONS", "NO_ANSWER", "Issue", "LintReport", "ParsedInput", "WrittenInput", "Answer",
            "Run", "NoAnswerError", "parse_input", "parse_polynomial", "lint_text", "lint_file", "format_input", "write_input",
            "extend_input", "run_msolve", "parse_answer", "read_answer", "vdim", "msolve_version", "display_path",
-           "Parametrization", "Orbit", "galois_orbits"]
+           "Parametrization", "Orbit", "galois_orbits", "BuildError", "default_executable", "admit", "build_identity",
+           "suite_pass", "suite_passes", "master_candidates", "cpu_type", "cpu_model"]
 
 INT32_LIMIT = 2**31          # msolve: characteristic < 2^31; a first-written coefficient >= 2^31 is truncated
 MAX_EXPONENT = 32767         # msolve stores exponents in 16 bits (x^65536 is read as x^0); we stay below 2^15
@@ -1136,6 +1141,7 @@ class Run:
     seconds       : wall time;   max_rss_kb: peak resident memory of the child (kB)
     rlimit_as     : (soft, hard) address-space limit inherited by the child, in bytes; -1 = unlimited
     omp_num_threads: value of OMP_NUM_THREADS set for the child
+    omp_wait_policy: value of OMP_WAIT_POLICY the child ran with (PASSIVE unless the caller's environment set it)
     output_path   : where msolve wrote;   stderr_tail: the last lines msolve printed to stderr / stdout
     lint          : LintReport of the input (None if lint=False)
     probabilistic : True if probabilistic linear algebra (-l 42 / 44) was requested: then only a UNIT answer at a
@@ -1160,6 +1166,7 @@ class Run:
     input_sha256: str | None = None
     executable_path: str | None = None
     executable_id: tuple = dataclasses.field(default=(), repr=False, compare=False)   # (inode, size, mtime_ns)
+    omp_wait_policy: str = ""
 
     @property
     def version(self):
@@ -1285,6 +1292,18 @@ def _version_of(path, ident):
     return _VERSIONS[key]
 
 
+def _rss_kb(pid):
+    """Resident memory of a process in kB (VmRSS), None if it cannot be read (ended, or not Linux)."""
+    try:
+        with open("/proc/%d/status" % pid) as fh:
+            for ln in fh:
+                if ln.startswith("VmRSS:"):
+                    return int(ln.split()[1])
+    except (OSError, ValueError, IndexError):
+        return None
+    return None
+
+
 def _hash_file(path):
     """sha256 of a file (hex), read in blocks; None if it cannot be read."""
     h = hashlib.sha256()
@@ -1297,17 +1316,214 @@ def _hash_file(path):
     return h.hexdigest()
 
 
+# ---------------------------------------------------------------------------------------------------------------------
+# which msolve: the machine's master build, admitted by the master suite (the user, 25 Nov: master for every run)
+# ---------------------------------------------------------------------------------------------------------------------
+
+REGISTRY = os.path.join(os.path.dirname(os.path.abspath(__file__)), "msolve_passes.jsonl")
+REGISTRY_ENV = "QSLIB_MSOLVE_REGISTRY"   # one more registry file, read besides REGISTRY (tests; a pass not yet committed)
+PREFIX_ENV = "MSOLVE_PREFIX"             # where the builds are installed (default ~/opt), as in the cluster drivers
+FINGERPRINT_LIBS = ("libneogb", "libmsolve", "libflint", "libgmp", "libmpfr")   # the libraries that compute
+SUITE_COMMAND = "python -m qslib.msolve suite --test %s"
+
+
+class BuildError(ValueError):
+    """No msolve build may be used: none is installed for this machine, or the build has no pass of the master suite
+    for its current binary and libraries (qslib/msolve_passes.jsonl)."""
+
+
+@functools.lru_cache(maxsize=None)
+def cpu_type() -> str:
+    """'znver4', 'spr' or 'v3': the build type of this CPU, decided as swarm/ORCH/cluster/shell_job.sbatch decides
+    it (AMD with avx512f; Intel with avx512ifma and amx_tile; anything else v3).  Read once per process (a read of
+    /proc/cpuinfo took 9 ms on a 448-thread node, and every default run_msolve() asks)."""
+    try:
+        with open("/proc/cpuinfo", encoding="utf-8", errors="replace") as fh:
+            info = fh.read()
+    except OSError:
+        return "v3"
+    flags = set()
+    for ln in info.split("\n"):
+        if ln.startswith("flags"):
+            flags = set(ln.partition(":")[2].split())
+            break
+    if "AuthenticAMD" in info and "avx512f" in flags:
+        return "znver4"
+    if "GenuineIntel" in info and {"avx512ifma", "amx_tile"} <= flags:
+        return "spr"
+    return "v3"
+
+
+@functools.lru_cache(maxsize=None)
+def cpu_model() -> str:
+    """The first 'model name' of /proc/cpuinfo ('' if unknown); read once per process."""
+    try:
+        with open("/proc/cpuinfo", encoding="utf-8", errors="replace") as fh:
+            for ln in fh:
+                if ln.startswith("model name"):
+                    return ln.partition(":")[2].strip()
+    except OSError:
+        pass
+    return ""
+
+
+def master_candidates() -> list:
+    """Where this machine's msolve master build is looked for, in this order: <prefix>/msolve-master-<cpu_type>
+    (the cluster builds, swarm/M84/cluster/build_master.sh) and <prefix>/msolve-master-ws (the workstation build,
+    swarm/M91/build_master_ws.sh); prefix = $MSOLVE_PREFIX or ~/opt."""
+    prefix = os.environ.get(PREFIX_ENV) or os.path.join(os.path.expanduser("~"), "opt")
+    return [os.path.join(prefix, "msolve-master-%s" % b, "bin", "msolve") for b in (cpu_type(), "ws")]
+
+
+_IDENTITIES = {}         # (real path, file identity, LD_LIBRARY_PATH) -> (library stats, identity)
+
+
+def _ldd(path):
+    """{soname: resolved path} of the shared libraries the loader picks for `path` now; {} for a static binary or a
+    script; None if ldd cannot tell."""
+    out = _capture(["ldd", path], env=dict(os.environ, OMP_NUM_THREADS="1"))
+    if out is None:
+        return None
+    if "not a dynamic executable" in out:
+        return {}
+    libs = {}
+    for ln in out.split("\n"):
+        name, arrow, rest = ln.strip().partition(" => ")
+        if arrow:
+            target = rest.split(" (")[0].strip()
+            if target == "not found":
+                return None
+            libs[name] = target
+    return libs
+
+
+def build_identity(executable):
+    """Identity of an msolve binary as it would run now: {'path', 'sha256', 'libs': {soname: sha256},
+    'fingerprint'}.  'libs' are the shared libraries that carry the computation (FINGERPRINT_LIBS: msolve's own
+    libneogb / libmsolve, flint, gmp, mpfr) as the dynamic loader resolves them in this environment (ldd; an
+    LD_LIBRARY_PATH can swap them under an unchanged binary: the 0.11.0 package and master both ship
+    libneogb.so.4).  fingerprint = sha256 of the binary's and these libraries' hashes (not of their paths).
+    None if the binary or a library cannot be read, or ldd fails.  Cached per process (binary file, LD_LIBRARY_PATH;
+    recomputed when one of the libraries changes on disk)."""
+    path = _resolve(executable) if executable else None
+    ident = _file_id(path) if path else None
+    if ident is None:
+        return None
+    key = (path, ident, os.environ.get("LD_LIBRARY_PATH", ""))
+    hit = _IDENTITIES.get(key)
+    if hit is not None and all(_file_id(p) == s for p, s in hit[0]):
+        return hit[1]
+    libs = _ldd(path)
+    if libs is None:
+        return None
+    chosen, stats = {}, []
+    for soname, lib in sorted(libs.items()):
+        if soname.split(".so")[0] in FINGERPRINT_LIBS:
+            real = os.path.realpath(lib)
+            sha = _hash_file(real)
+            if sha is None:
+                return None
+            chosen[soname] = sha
+            stats.append((real, _file_id(real)))
+    sha = _hash_file(path)
+    if sha is None:
+        return None
+    fp = hashlib.sha256(json_dumps({"sha256": sha, "libs": chosen}).encode()).hexdigest()
+    identity = {"path": path, "sha256": sha, "libs": chosen, "fingerprint": fp}
+    _IDENTITIES[key] = (tuple(stats), identity)
+    return identity
+
+
+def json_dumps(obj) -> str:
+    """Canonical JSON (sorted keys, no spaces): what fingerprints and registry lines are made of."""
+    import json
+    return json.dumps(obj, sort_keys=True, separators=(",", ":"))
+
+
+def suite_passes() -> list:
+    """The passes of the master suite: the JSON lines of REGISTRY (qslib/msolve_passes.jsonl) and of the file named by
+    $QSLIB_MSOLVE_REGISTRY, if set.  Lines that are not JSON objects are skipped."""
+    import json
+    out = []
+    for f in (REGISTRY, os.environ.get(REGISTRY_ENV)):
+        if not f:
+            continue
+        try:
+            with open(f, encoding="utf-8") as fh:
+                lines = fh.read().split("\n")
+        except OSError:
+            continue
+        for ln in lines:
+            try:
+                rec = json.loads(ln)
+            except ValueError:
+                continue
+            if isinstance(rec, dict):
+                out.append(rec)
+    return out
+
+
+def suite_pass(executable):
+    """The registry entry of the master suite that admits this binary with its current libraries (same
+    fingerprint, result PASS), or None."""
+    ident = build_identity(executable)
+    if ident is None:
+        return None
+    for rec in suite_passes():
+        if rec.get("result") == "PASS" and rec.get("fingerprint") == ident["fingerprint"]:
+            return rec
+    return None
+
+
+def _not_admitted(path, why):
+    ident = build_identity(path)
+    what = ("sha256 %s, libraries %s" % (ident["sha256"][:16], ", ".join(sorted(ident["libs"])) or "none")
+            if ident else "its identity cannot be read (ldd)")
+    return BuildError("msolve %s (%s) %s. Run the master suite on this machine first: %s (a few minutes; on PASS "
+                      "it records the binary in qslib/msolve_passes.jsonl). msolve 0.11.0 is run only when named "
+                      "explicitly (executable=...)." % (display_path(path), what, why, SUITE_COMMAND % display_path(path)))
+
+
+def default_executable() -> str:
+    """The msolve this machine runs by default: its master build (master_candidates()) with a pass of the master
+    suite.  BuildError if there is none, or if the build has no pass for its current binary and libraries."""
+    found = [c for c in master_candidates() if os.path.isfile(c) and os.access(c, os.X_OK)]
+    if not found:
+        raise BuildError("no msolve master build for this machine (looked for %s). Build it (cluster: "
+                         "swarm/M84/cluster/build_master.sh; workstation: swarm/M91/build_master_ws.sh), then run the "
+                         "master suite (%s)." % (", ".join(display_path(c) for c in master_candidates()),
+                                                 SUITE_COMMAND % "<binary>"))
+    for c in found:
+        if suite_pass(c):
+            return os.path.realpath(c)
+    raise _not_admitted(os.path.realpath(found[0]), "has no pass of the master suite")
+
+
+def admit(executable) -> str:
+    """The real path of an explicitly named msolve if it may be run: a build with a pass of the master suite, or the
+    0.11.0 release (the suite's reference; its help text has no --elim-drl).  BuildError otherwise."""
+    path = _resolve(executable)
+    if path is None:
+        raise BuildError("msolve executable %r not found" % (executable,))
+    if suite_pass(path):
+        return path
+    if _version_of(path, _file_id(path)) == "0.11.0":
+        return path
+    raise _not_admitted(path, "is not the 0.11.0 release and has no pass of the master suite")
+
+
 def run_msolve(input_path, output_path=None, *, timeout: float, mode: str = "g2", threads: int = 1, elim: int = 0,
                param: int = 0, max_pairs: int = 0, linalg: int | None = None, verbose: int = 0, lint: bool = True,
-               cores: str | None = None, log_path=None, executable: str = "msolve", extra_args=(),
-               elim_drl: int | None = None) -> Run:
+               cores: str | None = None, log_path=None, executable: str | None = None, extra_args=(),
+               elim_drl: int | None = None, require_pass: bool = True, max_rss_gb: float | None = None) -> Run:
     """Run msolve on an input file and parse its output.  Returns a Run; never raises for a failed run.
 
     timeout   : seconds, REQUIRED (msolve can spin for ever, e.g. under a memory limit).  On expiry the process group
                 is killed and the answer is NO_ANSWER.
     mode      : 'g2' reduced Groebner basis (`-g 2`), 'g1' leading ideal (`-g 1`), 'solve' (no `-g`).
     threads   : `-t`; OMP_NUM_THREADS is set to it for the child in every case (without it msolve segfaults or spins
-                under `ulimit -v`).
+                under `ulimit -v`).  OMP_WAIT_POLICY is PASSIVE for the child unless the caller's environment sets
+                it (idle OpenMP threads of master spin otherwise: 12x slower at 16 threads on AMD, M88/W11H3T).
     elim      : `-e k` (eliminate the first k variables); param: `-P` (solve mode); max_pairs: `-m` (same basis,
                 less memory); linalg: `-l` (2 exact sparse, the default; 44 probabilistic); verbose: `-v`.
     elim_drl  : `--elim-drl k` (0, 1 or 2), development builds only (msolve master; ValueError for 0.11.0, which
@@ -1321,20 +1537,34 @@ def run_msolve(input_path, output_path=None, *, timeout: float, mode: str = "g2"
     output_path: default `<input>.out`; an existing file is removed first, so that a stale answer cannot be read.
     log_path  : file for msolve's messages (stdout and stderr; at most 50 MB are written).  The tail of the messages
                 is kept in the Run in every case.
-    executable: the msolve binary (name on PATH or path); the Run records it resolved (executable_path) and the
-                input's sha256 (input_sha256); Run.version and Run.summary() name the build.
+    executable: None (default): this machine's msolve master build with a pass of the master suite
+                (default_executable(); BuildError, a ValueError, if there is none).  Or a name on PATH or a path:
+                run only if it has a pass of the suite or is the 0.11.0 release (admit()); BuildError otherwise.
+                The Run records the binary resolved (executable_path) and the input's sha256 (input_sha256);
+                Run.version and Run.summary() name the build.
+    require_pass: False skips that check for an explicit executable (the master suite itself, tests with stubs).
+    max_rss_gb: a cap on msolve's resident memory (read from /proc every 50 ms at most): above it the process group
+                is killed and the answer is NO_ANSWER ('memory cap').  A guard for runs that share a machine (the
+                master suite keeps the sum of its caps within its budget); not a substitute for `swarm/sw run`.
     The answer is NO_ANSWER unless msolve exits with status 0 before the timeout and the output is complete."""
     if mode not in ("g1", "g2", "solve"):
         raise ValueError("mode must be 'g1', 'g2' or 'solve'")
     if not timeout or timeout <= 0:
         raise ValueError("a positive timeout is required")
+    if max_rss_gb is not None and not max_rss_gb > 0:
+        raise ValueError("max_rss_gb must be positive")
     input_path = os.fspath(input_path)
     output_path = input_path + ".out" if output_path is None else os.fspath(output_path)
     threads = int(threads)
     rl = resource.getrlimit(resource.RLIMIT_AS)
     rlimit = tuple(-1 if v == resource.RLIM_INFINITY else int(v) for v in rl)
     prob = linalg in (42, 44)
-    exe_path = _resolve(executable)
+    if executable is None:
+        exe_path = executable = default_executable()
+    elif require_pass:
+        exe_path = admit(executable)
+    else:
+        exe_path = _resolve(executable)
     exe_id = _file_id(exe_path) if exe_path else None
     if elim_drl is not None:
         if elim_drl not in (0, 1, 2) or isinstance(elim_drl, bool):
@@ -1347,9 +1577,11 @@ def run_msolve(input_path, output_path=None, *, timeout: float, mode: str = "g2"
                              % (executable, build or "not a runnable msolve"))
     sha = None
 
+    wait_policy = os.environ.get("OMP_WAIT_POLICY") or "PASSIVE"
+
     def record(answer, cmd=(), rc=None, timed_out=False, seconds=0.0, rss=None, tail="", rep=None):
         return Run(answer, tuple(cmd), rc, timed_out, seconds, rss, rlimit, threads, output_path, tail, rep, prob,
-                   sha, exe_path, exe_id or ())
+                   sha, exe_path, exe_id or (), wait_policy)
 
     if os.path.exists(output_path):
         os.remove(output_path)
@@ -1388,7 +1620,10 @@ def run_msolve(input_path, output_path=None, *, timeout: float, mode: str = "g2"
     if verbose:
         cmd += ["-v", str(int(verbose))]
     cmd += [str(a) for a in extra_args]
-    env = dict(os.environ, OMP_NUM_THREADS=str(threads))
+    # OMP_WAIT_POLICY=PASSIVE unless the caller set a policy: with the default (active) policy master's OpenMP threads
+    # spin, and at 16 threads on an AMD v3 node the pair update took 84 % of a 51 s run that took 4.3 s with PASSIVE
+    # (M88/W11H3T, rounds/R11/JOBS.md); 0.11.0 and the answers are unaffected
+    env = dict(os.environ, OMP_NUM_THREADS=str(threads), OMP_WAIT_POLICY=wait_policy)
     logf = open(os.fspath(log_path), "wb") if log_path is not None else None
     t0 = time.monotonic()
     tail, nlog = b"", 0
@@ -1404,6 +1639,7 @@ def run_msolve(input_path, output_path=None, *, timeout: float, mode: str = "g2"
         os.set_blocking(fd, False)
         deadline = t0 + timeout
         timed_out, open_, nap = False, True, 0.002
+        cap_kb, mem_killed, peak_seen = (max_rss_gb * 2**20 if max_rss_gb else None), False, 0
 
         def drain():
             nonlocal tail, nlog, open_
@@ -1430,8 +1666,13 @@ def run_msolve(input_path, output_path=None, *, timeout: float, mode: str = "g2"
             pid, status, ru = os.wait4(proc.pid, os.WNOHANG)
             if pid:
                 break
-            if time.monotonic() >= deadline:
-                timed_out = True
+            if cap_kb is not None:
+                rss = _rss_kb(proc.pid)
+                peak_seen = max(peak_seen, rss or 0)
+                if rss is not None and rss > cap_kb:
+                    mem_killed = True
+            if mem_killed or time.monotonic() >= deadline:
+                timed_out = not mem_killed
                 try:
                     os.killpg(proc.pid, signal.SIGKILL)
                 except ProcessLookupError:
@@ -1450,7 +1691,9 @@ def run_msolve(input_path, output_path=None, *, timeout: float, mode: str = "g2"
     finally:
         if logf is not None:
             logf.close()
-    if timed_out:
+    if mem_killed:
+        ans = _no("memory cap: resident %.2f GB above max_rss_gb %.2f (killed)" % (peak_seen / 2**20, max_rss_gb), mode)
+    elif timed_out:
         ans = _no("timeout after %.0f s (killed)" % timeout, mode)
     elif rc != 0:
         if rc < 0:
@@ -1502,9 +1745,10 @@ def _run_report(args) -> int:
     print("   cmd: %s" % (" ".join(run.command) or "(not run)"))
     print("   msolve: %s %s" % (run.version or "unknown",
                                 display_path(run.executable_path) if run.executable_path else "(not found)"))
-    print("   rc=%s seconds=%.1f maxrss_kb=%s timed_out=%d timeout=%gs omp_num_threads=%d rlimit_as=%s" % (
-        run.returncode, run.seconds, run.max_rss_kb, run.timed_out, args.timeout, run.omp_num_threads,
-        "unlimited" if run.rlimit_as[0] < 0 else run.rlimit_as[0]))
+    print("   rc=%s seconds=%.1f maxrss_kb=%s timed_out=%d timeout=%gs omp_num_threads=%d rlimit_as=%s "
+          "omp_wait_policy=%s" % (run.returncode, run.seconds, run.max_rss_kb, run.timed_out, args.timeout,
+                                  run.omp_num_threads, "unlimited" if run.rlimit_as[0] < 0 else run.rlimit_as[0],
+                                  run.omp_wait_policy))
     if not a.ok:
         print("   answer: NO ANSWER (%s)" % a.reason)
         if run.stderr_tail.strip():
@@ -1533,13 +1777,21 @@ def _main(argv=None) -> int:
     run FILE --timeout S [...] : lint, run msolve, print identity, command, build and binary, exit status, time, peak
     memory and the head of the answer; exit status 0 (answer) or 3 (NO ANSWER).
     version [--msolve EXE] : print the build ('0.11.0', '0.11.0+dev') and the resolved binary ($HOME as ~), as the
-    header of qslib/cluster/gen_solve.sh shows it; exit status 0, or 3 if msolve cannot be run."""
+    header of qslib/cluster/gen_solve.sh shows it (default: this machine's master build); exit status 0, or 3 if
+    msolve cannot be run or may not run (a second line says why).
+    which [--msolve EXE] : print the absolute path of the msolve that runs: the machine's master build with a pass of
+    the master suite (or EXE if it has a pass or is the 0.11.0 release); exit status 3 and the reason otherwise.
+    suite [...] : the master suite, msolve master against 0.11.0 (qslib/msolve_suite.py; `suite -h`)."""
     import argparse
     ap = argparse.ArgumentParser(prog="python -m qslib.msolve", description=_main.__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     pv = sub.add_parser("version", help="print the msolve build and binary")
-    pv.add_argument("--msolve", default="msolve", help="msolve executable")
+    pv.add_argument("--msolve", default=None, help="msolve executable (default: this machine's master build)")
+    pw = sub.add_parser("which", help="print the path of the msolve that runs (exit status 3 if none may run)")
+    pw.add_argument("--msolve", default=None, help="msolve executable (default: this machine's master build)")
+    sub.add_parser("suite", help="the master suite: master against 0.11.0 (python -m qslib.msolve suite -h)",
+                   add_help=False)
     pl = sub.add_parser("lint", help="check msolve input files against the strict grammar")
     pl.add_argument("files", nargs="+")
     pl.add_argument("-q", "--quiet", action="store_true", help="print only files with errors and the summary")
@@ -1560,16 +1812,36 @@ def _main(argv=None) -> int:
     pr.add_argument("--log", default=None, help="file for msolve's messages")
     pr.add_argument("--no-lint", action="store_true")
     pr.add_argument("--head", type=int, default=600, help="characters of the answer to print")
-    pr.add_argument("--msolve", default="msolve", help="msolve executable")
+    pr.add_argument("--msolve", default=None, help="msolve executable (default: this machine's master build with a "
+                    "pass of the master suite; otherwise a suite-passed build or the 0.11.0 release)")
     pr.add_argument("--extra", default="", help="further msolve flags, as one string")
     pr.add_argument("--elim-drl", type=int, default=None, choices=[0, 1, 2],
                     help="msolve --elim-drl (development builds only; refused for 0.11.0)")
+    argv = sys.argv[1:] if argv is None else list(argv)
+    if argv[:1] == ["suite"]:
+        from . import msolve_suite
+        return msolve_suite.main(argv[1:])
     args = ap.parse_args(argv)
-    if args.cmd == "version":
-        exe = _resolve(args.msolve)
+    if args.cmd in ("version", "which"):
+        refused = None
+        try:
+            exe = admit(args.msolve) if args.msolve else default_executable()
+        except BuildError as e:
+            refused = e
+            exe = _resolve(args.msolve) if args.msolve else next(
+                (os.path.realpath(c) for c in master_candidates() if os.path.isfile(c)), None)
+        if args.cmd == "which":
+            if refused is not None:
+                print("NOT ADMITTED: %s" % refused, file=sys.stderr)
+                return 3
+            print(exe)
+            return 0
         build = _version_of(exe, _file_id(exe)) if exe else None
-        print("%s %s" % (build or "unknown", display_path(exe) if exe else "(%s not found)" % args.msolve))
-        return 0 if build else 3
+        print("%s %s" % (build or "unknown", display_path(exe) if exe else "(%s not found)" % (args.msolve or "no "
+                                                                                           "master build")))
+        if refused is not None:
+            print("NOT ADMITTED: %s" % refused)
+        return 0 if build and refused is None else 3
     if args.cmd == "run":
         return _run_report(args)
     if args.cmd == "answer":

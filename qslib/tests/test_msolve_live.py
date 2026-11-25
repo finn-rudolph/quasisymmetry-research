@@ -3,12 +3,15 @@
 Three groups:
   1. the strict format is read correctly: writer -> msolve -g 2 == Singular std, at two primes and over Q;
      inputs the linter tolerates give the same answer as their canonical form;
-  2. the pitfalls: what msolve 0.11.0 does with inputs the linter rejects (these tests PIN msolve 0.11.0; if one fails
-     after an msolve upgrade, update the pitfall list in qslib/README.md: the strict format itself stays valid).  The
-     pin is keyed on the binary, not on `msolve -V` alone: master also answers 0.11.0 (M84), and msolve_version tells
-     it apart by its help text, so with master on PATH these tests are skipped instead of failing or passing wrongly;
+  2. the pitfalls: what msolve 0.11.0 does with inputs the linter rejects (these tests PIN msolve 0.11.0, run
+     explicitly on this machine's 0.11.0 release, msolve_suite.reference_executable(); master's behaviour on the same
+     inputs is pinned by the master suite, qslib/msolve_suite.py).  The pin is keyed on the binary, not on `msolve -V`
+     alone: master also answers 0.11.0 (M84), and msolve_version tells it apart by its help text;
   3. the runner: NO_ANSWER for a crash, a spin killed by the timeout, an empty generator list, a truncated or stale
      output, and the OMP_NUM_THREADS trap under a memory limit.
+Everything else runs the library's default, this machine's msolve master build (it must have a pass of the master
+suite: otherwise these tests fail with BuildError, which says how to run the suite).  Stand-ins (shell scripts) are
+run with require_pass=False.
 """
 import os
 import resource
@@ -19,12 +22,15 @@ import time
 import pytest
 
 from qslib import msolve as M
+from qslib import msolve_suite
 from msolve_cases import PITFALLS, TOLERATED
 
-VERSION = M.msolve_version()
-pytestmark = pytest.mark.skipif(VERSION is None, reason="msolve is not installed")
-only_011 = pytest.mark.skipif(VERSION != "0.11.0", reason="pins the behaviour of the msolve 0.11.0 release (found %s)"
-                                                           % VERSION)
+REF = msolve_suite.reference_executable()            # the 0.11.0 release on this machine (or None)
+MASTER = any(os.path.isfile(c) for c in M.master_candidates())
+VERSION = "0.11.0+dev"                               # the build of the library's default (a master build)
+pytestmark = pytest.mark.skipif(not MASTER, reason="no msolve master build for this machine (%s)"
+                                % ", ".join(M.master_candidates()))
+only_011 = pytest.mark.skipif(REF is None, reason="pins the behaviour of the msolve 0.11.0 release (not installed)")
 needs_singular = pytest.mark.skipif(shutil.which("Singular") is None, reason="Singular is not installed")
 P1, P2 = 65521, 32003
 
@@ -54,6 +60,8 @@ def run_text(tmp_path, name, text, **kw):
     path.write_text(text)
     kw.setdefault("timeout", 20)
     kw.setdefault("lint", False)
+    if kw.get("executable") is not None:
+        kw.setdefault("require_pass", False)        # stand-ins and the 0.11.0 reference, named explicitly
     return M.run_msolve(path, **kw)
 
 
@@ -164,7 +172,7 @@ def test_long_terms_and_many_variables(tmp_path):
 def test_pitfall(tmp_path, name, text, variables, intended, behaviour):
     import sympy
     assert not M.lint_text(text).ok                           # the linter rejects the input ...
-    bad = run_text(tmp_path, "bad.ms", text, timeout=3)       # ... and this is what msolve does with it
+    bad = run_text(tmp_path, "bad.ms", text, timeout=3, executable=REF)    # ... and this is what 0.11.0 does
     if behaviour == "none":
         assert not bad.answer.ok
         return
@@ -172,22 +180,22 @@ def test_pitfall(tmp_path, name, text, variables, intended, behaviour):
     char = int(next(ln for ln in text.split("\n") if ln.strip().isdigit()))
     info = M.write_input(tmp_path / "good.ms", [sympy.sympify(s) for s in intended], char, variables.split(","),
                          keep_unused=True)
-    good = M.run_msolve(info.path, timeout=20)
+    good = M.run_msolve(info.path, timeout=20, executable=REF)
     assert good.answer.ok
     assert answer_key(bad.answer) != answer_key(good.answer)  # ... which is not the answer for the system meant
 
 
 @only_011
 def test_pitfall_exponent_is_16_bit(tmp_path):
-    bad = run_text(tmp_path, "bad.ms", "x,y\n65521\nx^65536-y,\ny-1\n")
+    bad = run_text(tmp_path, "bad.ms", "x,y\n65521\nx^65536-y,\ny-1\n", executable=REF)
     assert bad.answer.basis == ("1*y^1+65520",)               # x^65536 was read as x^0
-    ok = run_text(tmp_path, "ok.ms", "x,y\n65521\nx^32767-y,\ny-1\n", lint=True)
+    ok = run_text(tmp_path, "ok.ms", "x,y\n65521\nx^32767-y,\ny-1\n", lint=True, executable=REF)
     assert ok.answer.basis == ("1*y^1+65520", "1*x^32767+65520")
 
 
 @only_011
 def test_pitfall_composite_characteristic_is_not_refused(tmp_path):
-    run = run_text(tmp_path, "bad.ms", "x,y\n65520\nx-1,\ny-2\n")
+    run = run_text(tmp_path, "bad.ms", "x,y\n65520\nx-1,\ny-2\n", executable=REF)
     assert run.returncode == 0 and run.answer.ok              # msolve computes "modulo 65520" without a warning
     assert not M.lint_text("x,y\n65520\nx-1,\ny-2\n").ok
 
@@ -197,9 +205,9 @@ def test_pitfall_non_first_coefficient_between_2_31_and_2_63_is_read(tmp_path):
     """Why the linter's limit is 2^31 although only the first-written coefficient is truncated there: the strict
     format does not depend on the position.  This pins the positional behaviour."""
     c = 2**32 + 3
-    later = run_text(tmp_path, "later.ms", "x,y\n65521\ny-1+%d*x,\ny-2\n" % c)
-    good = run_text(tmp_path, "good.ms", "x,y\n65521\ny-1+%d*x,\ny-2\n" % (c % P1), lint=True)
-    first = run_text(tmp_path, "first.ms", "x,y\n65521\n%d*x+y-1,\ny-2\n" % c)
+    later = run_text(tmp_path, "later.ms", "x,y\n65521\ny-1+%d*x,\ny-2\n" % c, executable=REF)
+    good = run_text(tmp_path, "good.ms", "x,y\n65521\ny-1+%d*x,\ny-2\n" % (c % P1), lint=True, executable=REF)
+    first = run_text(tmp_path, "first.ms", "x,y\n65521\n%d*x+y-1,\ny-2\n" % c, executable=REF)
     assert answer_key(later.answer) == answer_key(good.answer) != answer_key(first.answer)
 
 
@@ -242,7 +250,8 @@ def gone(pid, wait=2.0):
 def test_run_modes_agree(tmp_path):
     g2 = run_text(tmp_path, "s.ms", SMALL, lint=True, threads=2)
     assert g2.answer.status == M.BASIS and g2.returncode == 0 and not g2.timed_out and g2.answer.mode == "g2"
-    assert g2.command[0] == "msolve" and "-t" in g2.command and g2.command[g2.command.index("-g") + 1] == "2"
+    assert g2.command[0] == M.default_executable() and g2.command[g2.command.index("-g") + 1] == "2"
+    assert "-t" in g2.command and g2.version == "0.11.0+dev"
     assert g2.omp_num_threads == 2 and g2.max_rss_kb > 1000 and 0 < g2.seconds < 20
     assert g2.lint is not None and g2.lint.ok and g2.output_path.endswith("s.ms.out") and not g2.probabilistic
     g1 = run_text(tmp_path, "s.ms", SMALL, mode="g1", max_pairs=100)
@@ -269,11 +278,17 @@ def test_run_unit_and_positive_dimension(tmp_path):
     assert pg.answer.status == M.BASIS and pg.answer.vdim() is None
 
 
-def test_run_sets_omp_num_threads_and_records_the_memory_limit(tmp_path):
-    exe = fake(tmp_path, "fake_env", 'echo "$OMP_NUM_THREADS" > "$out.env"\ncat > "$out" <<EOF\n%sEOF\n' % UNIT_OUT)
+def test_run_sets_omp_num_threads_and_records_the_memory_limit(tmp_path, monkeypatch):
+    exe = fake(tmp_path, "fake_env", 'echo "$OMP_NUM_THREADS $OMP_WAIT_POLICY" > "$out.env"\ncat > "$out" <<EOF\n%sEOF\n'
+               % UNIT_OUT)
+    monkeypatch.delenv("OMP_WAIT_POLICY", raising=False)
     run = run_text(tmp_path, "s.ms", SMALL, executable=exe, threads=3)
-    assert (tmp_path / "s.ms.out.env").read_text().strip() == "3" and run.omp_num_threads == 3
-    assert run.answer.is_unit
+    # OMP_WAIT_POLICY=PASSIVE by default (M88/W11H3T: master's idle threads spin otherwise), the caller's value wins
+    assert (tmp_path / "s.ms.out.env").read_text().strip() == "3 PASSIVE" and run.omp_num_threads == 3
+    assert run.omp_wait_policy == "PASSIVE" and run.answer.is_unit
+    monkeypatch.setenv("OMP_WAIT_POLICY", "ACTIVE")
+    run = run_text(tmp_path, "s.ms", SMALL, executable=exe, threads=2)
+    assert (tmp_path / "s.ms.out.env").read_text().strip() == "2 ACTIVE" and run.omp_wait_policy == "ACTIVE"
     soft, hard = resource.getrlimit(resource.RLIMIT_AS)
     inf = resource.RLIM_INFINITY
     assert run.rlimit_as == (-1 if soft == inf else soft, -1 if hard == inf else hard)
@@ -301,6 +316,20 @@ def test_run_spin_is_killed_by_the_timeout(tmp_path):
     assert run.timed_out and run.answer.status == M.NO_ANSWER and "timeout" in run.answer.reason
     assert run.returncode == -9 and 0.9 < time.time() - t0 < 5
     assert gone(int((tmp_path / "s.ms.out.pid").read_text()))
+
+
+def test_run_memory_cap_kills_the_run(tmp_path):
+    """max_rss_gb: a run above the cap is killed (NO ANSWER 'memory cap', not a timeout); below it nothing happens."""
+    import sys
+    exe = fake(tmp_path, "fake_hog", 'exec %s -c "x = bytearray(400 * 2**20); import time; time.sleep(30)"\n'
+               % sys.executable)
+    t0 = time.time()
+    run = run_text(tmp_path, "s.ms", SMALL, executable=exe, timeout=20, max_rss_gb=0.2)
+    assert not run.answer.ok and "memory cap" in run.answer.reason and not run.timed_out and time.time() - t0 < 10
+    ok = run_text(tmp_path, "s.ms", SMALL, lint=True, max_rss_gb=1.0)
+    assert ok.answer.status == M.BASIS
+    with pytest.raises(ValueError):
+        run_text(tmp_path, "s.ms", SMALL, max_rss_gb=0)
 
 
 def test_run_timeout_kills_the_whole_process_group(tmp_path):
@@ -356,8 +385,10 @@ def test_run_argument_checks(tmp_path):
         M.run_msolve(tmp_path / "s.ms", timeout=0)
     with pytest.raises(ValueError):
         M.run_msolve(tmp_path / "s.ms", timeout=5, mode="g3")
-    run = M.run_msolve(tmp_path / "s.ms", timeout=5, executable=str(tmp_path / "no_such_msolve"))
+    run = M.run_msolve(tmp_path / "s.ms", timeout=5, executable=str(tmp_path / "no_such_msolve"), require_pass=False)
     assert not run.answer.ok and "cannot start" in run.answer.reason and run.returncode is None
+    with pytest.raises(M.BuildError, match="not found"):           # named explicitly and checked: refused
+        M.run_msolve(tmp_path / "s.ms", timeout=5, executable=str(tmp_path / "no_such_msolve"))
     missing = M.run_msolve(tmp_path / "missing.ms", timeout=5)
     assert not missing.answer.ok and "rejected by the linter" in missing.answer.reason
 
@@ -377,17 +408,17 @@ def test_msolve_without_omp_num_threads_under_a_memory_limit(tmp_path):
     run under 2 GiB gives the answer."""
     limit2 = "ulimit -v 2097152\n"
     without = tmp_path / "msolve_no_omp"
-    without.write_text("#!/bin/bash\n" + limit2 + 'unset OMP_NUM_THREADS\nexec msolve "$@"\n')
+    without.write_text("#!/bin/bash\n" + limit2 + 'unset OMP_NUM_THREADS\nexec %s "$@"\n' % REF)
     without.chmod(0o755)
     spin = run_text(tmp_path, "s.ms", SMALL, executable=str(without), timeout=2)
     assert spin.answer.status == M.NO_ANSWER and (spin.timed_out or spin.returncode != 0)
     with3 = tmp_path / "msolve_no_omp_3g"
-    with3.write_text('#!/bin/bash\nulimit -v 3145728 2>/dev/null\nunset OMP_NUM_THREADS\nexec msolve "$@"\n')
+    with3.write_text('#!/bin/bash\nulimit -v 3145728 2>/dev/null\nunset OMP_NUM_THREADS\nexec %s "$@"\n' % REF)
     with3.chmod(0o755)
     crash = run_text(tmp_path, "s.ms", SMALL, executable=str(with3), timeout=2)
     assert crash.answer.status == M.NO_ANSWER
     with_omp = tmp_path / "msolve_omp"
-    with_omp.write_text("#!/bin/bash\n" + limit2 + 'exec msolve "$@"\n')
+    with_omp.write_text("#!/bin/bash\n" + limit2 + 'exec %s "$@"\n' % REF)
     with_omp.chmod(0o755)
     fine = run_text(tmp_path, "s.ms", SMALL, executable=str(with_omp), timeout=20)
     assert fine.answer.status == M.BASIS and fine.answer.vdim() == 4
@@ -419,8 +450,8 @@ def test_run_realtime_signal_is_no_answer(tmp_path):
 
 def master_stub(tmp_path, name="msolve_master", help_line="    --elim-drl           EDRL  With option -e: ..."):
     """A stand-in for a development build: answers -V with 0.11.0 (as master does), lists `help_line` in its help
-    text, records its arguments and runs the real msolve for everything else."""
-    real = shutil.which("msolve")
+    text, records its arguments and runs the real msolve (the default build) for everything else."""
+    real = M.default_executable()
     path = tmp_path / name
     path.write_text('#!/bin/bash\n[ "$1" = "-V" ] && { echo 0.11.0; exit 0; }\n'
                     '[ "$1" = "-h" ] && { echo "%s"; exit 0; }\necho "$@" > "%s.args"\n'
@@ -434,7 +465,7 @@ def test_run_records_input_hash_binary_and_build(tmp_path):
     import hashlib
     run = run_text(tmp_path, "s.ms", SMALL, lint=True)
     assert run.input_sha256 == hashlib.sha256(SMALL.encode()).hexdigest()
-    assert run.executable_path == os.path.realpath(shutil.which("msolve")) and run.version == VERSION
+    assert run.executable_path == M.default_executable() and run.version == VERSION
     line = run.summary()
     assert line.startswith("BASIS (g2, 3 elements); input sha256 %s; msolve %s " % (run.input_sha256[:16], VERSION))
     assert "\n" not in line and " s; peak " in line
@@ -444,7 +475,8 @@ def test_run_records_input_hash_binary_and_build(tmp_path):
     assert bad.input_sha256 and bad.command == () and bad.summary().startswith("NO ANSWER (input rejected")
     missing = M.run_msolve(tmp_path / "missing.ms", timeout=5)
     assert missing.input_sha256 is None and "input sha256 ?" in missing.summary()
-    nobin = M.run_msolve(tmp_path / "s.ms", timeout=5, executable=str(tmp_path / "no_such_msolve"))
+    nobin = M.run_msolve(tmp_path / "s.ms", timeout=5, executable=str(tmp_path / "no_such_msolve"),
+                         require_pass=False)
     assert nobin.executable_path is None and nobin.version is None and "msolve unknown (not found)" in nobin.summary()
 
 
@@ -458,8 +490,9 @@ def test_run_names_a_development_build_and_passes_elim_drl_only_to_it(tmp_path):
     release = master_stub(tmp_path, "msolve_release", "-V, --version   Prints msolve's version")
     with pytest.raises(ValueError, match="development builds"):
         run_text(tmp_path, "s.ms", SMALL, executable=release, elim=2, elim_drl=0)
-    with pytest.raises(ValueError, match="development builds"):
-        run_text(tmp_path, "s.ms", SMALL, elim=2, elim_drl=0)          # the msolve on PATH (0.11.0 here)
+    if REF:
+        with pytest.raises(ValueError, match="development builds"):
+            run_text(tmp_path, "s.ms", SMALL, elim=2, elim_drl=0, executable=REF)   # the 0.11.0 release
     with pytest.raises(ValueError, match="elim"):
         run_text(tmp_path, "s.ms", SMALL, executable=exe, elim_drl=0)  # --elim-drl acts on -e runs only
     with pytest.raises(ValueError):
@@ -477,7 +510,18 @@ def test_cli_prints_the_build(tmp_path):
     env = dict(os.environ, HOME=str(tmp_path))
     r = subprocess.run([sys.executable, "-m", "qslib.msolve", "version", "--msolve", exe], capture_output=True,
                        text=True, env=env, timeout=60)
-    assert r.returncode == 0 and r.stdout.strip() == "0.11.0+dev ~/msolve_master"    # $HOME written as ~
+    lines = r.stdout.strip().split("\n")                                  # a build without a pass: named, refused
+    assert r.returncode == 3 and lines[0] == "0.11.0+dev ~/msolve_master"   # $HOME written as ~
+    assert lines[1].startswith("NOT ADMITTED: msolve ~/msolve_master") and "qslib.msolve suite" in lines[1]
+    registry = tmp_path / "passes.jsonl"                                   # registered: admitted
+    registry.write_text(M.json_dumps({"result": "PASS", "fingerprint": M.build_identity(exe)["fingerprint"]}) + "\n")
+    env[M.REGISTRY_ENV] = str(registry)
+    r = subprocess.run([sys.executable, "-m", "qslib.msolve", "version", "--msolve", exe], capture_output=True,
+                       text=True, env=env, timeout=60)
+    assert r.returncode == 0 and r.stdout.strip() == "0.11.0+dev ~/msolve_master"
+    r = subprocess.run([sys.executable, "-m", "qslib.msolve", "which", "--msolve", exe], capture_output=True,
+                       text=True, env=env, timeout=60)
+    assert r.returncode == 0 and r.stdout.strip() == os.path.realpath(exe)
     r = subprocess.run([sys.executable, "-m", "qslib.msolve", "version", "--msolve", str(tmp_path / "nothing")],
                        capture_output=True, text=True, timeout=60)
     assert r.returncode == 3 and r.stdout.startswith("unknown")
@@ -486,9 +530,15 @@ def test_cli_prints_the_build(tmp_path):
                         "--msolve", exe, "--elim", "2", "--elim-drl", "0"], capture_output=True, text=True,
                        env=env, timeout=60)
     assert r.returncode == 0 and "   msolve: 0.11.0+dev ~/msolve_master\n" in r.stdout and "--elim-drl 0" in r.stdout
+    if REF:
+        r = subprocess.run([sys.executable, "-m", "qslib.msolve", "run", str(tmp_path / "s.ms"), "--timeout", "20",
+                            "--elim", "2", "--elim-drl", "0", "--msolve", REF], capture_output=True, text=True,
+                           timeout=60)
+        assert r.returncode == 3 and "NO ANSWER (refused: --elim-drl exists only in development builds" in r.stdout
+    del env[M.REGISTRY_ENV]                                                # not registered: refused, not run
     r = subprocess.run([sys.executable, "-m", "qslib.msolve", "run", str(tmp_path / "s.ms"), "--timeout", "20",
-                        "--elim", "2", "--elim-drl", "0"], capture_output=True, text=True, timeout=60)
-    assert r.returncode == 3 and "NO ANSWER (refused: --elim-drl exists only in development builds" in r.stdout
+                        "--msolve", exe], capture_output=True, text=True, env=env, timeout=60)
+    assert r.returncode == 3 and "NO ANSWER (refused: msolve ~/msolve_master" in r.stdout and "cmd: (not run)" in r.stdout
 
 
 def test_probe_of_a_binary_is_bounded(tmp_path):

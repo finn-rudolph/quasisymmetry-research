@@ -1,0 +1,2223 @@
+{
+ "suite": "msolve master suite (M91)",
+ "master_commit": "0ae16f24d3c6ef2457448e39f2de33a5ac1d6b72",
+ "generator": "swarm/M91/make_suite.py",
+ "memory": "mem_mb per case: twice the peak measured in swarm/M91/runs/measure_ws.txt",
+ "cases": [
+  {
+   "name": "pt1_n4d3_65521",
+   "file": "pt1_n4d3_65521.ms",
+   "sha256": "ad748b7d4a0e5efe86a41c60c7c4196dde16aa2b2f46e9caa37d504f32f058c2",
+   "family": "planted point",
+   "char": 65521,
+   "variables": [
+    "x0",
+    "x1",
+    "x2",
+    "x3"
+   ],
+   "profiles": [
+    "g2",
+    "g1",
+    "g2-l44",
+    "g2-m3",
+    "solve",
+    "P1"
+   ],
+   "known": {
+    "status": "basis",
+    "g2": "6135abe891bfb1e7c174cca4b16fd8d08d2f398dd9a771ab998a3268ba2bf060",
+    "g1": "cc50cd9a9f879934f3e690d79a6126c5daa3d3e3afb9e8d10905ceebdaae597b",
+    "vdim": 1,
+    "dim": 0,
+    "points": [
+     [
+      63311,
+      48480,
+      1323,
+      63903
+     ]
+    ],
+    "points_complete": true,
+    "n_points": 1,
+    "orbits": [
+     1
+    ],
+    "source": "Singular std (dp; block orders for -e) + construction"
+   },
+   "note": "6 random polynomials of degree 3 through one point: the maximal ideal",
+   "mem_mb": 150
+  },
+  {
+   "name": "pt1_n5d2_65519",
+   "file": "pt1_n5d2_65519.ms",
+   "sha256": "e57b965117975051240739dda3b3085545753c75a4491edc3748dfe30d78e674",
+   "family": "planted point",
+   "char": 65519,
+   "variables": [
+    "x0",
+    "x1",
+    "x2",
+    "x3",
+    "x4"
+   ],
+   "profiles": [
+    "g2",
+    "g2-l44",
+    "g2-m300",
+    "P1"
+   ],
+   "known": {
+    "status": "basis",
+    "g2": "1058ef035bc14491a263b0c42c58e0648dee6db8e27b46910b78b02b662bac78",
+    "g1": "75821936f19228362b21b69de15b3afa1e7f46fe9e1486abc97df7fad2121455",
+    "vdim": 1,
+    "dim": 0,
+    "points": [
+     [
+      36935,
+      36848,
+      44106,
+      40456,
+      26633
+     ]
+    ],
+    "points_complete": true,
+    "n_points": 1,
+    "orbits": [
+     1
+    ],
+    "source": "Singular std (dp; block orders for -e) + construction"
+   },
+   "note": "8 random polynomials of degree 2 through one point: the maximal ideal",
+   "mem_mb": 150
+  },
+  {
+   "name": "pt1_n6d2_32003",
+   "file": "pt1_n6d2_32003.ms",
+   "sha256": "2b2496adca8763ae2ffa9269efbd36ebdb2dfa8a9bd05ae08d12b85285e83718",
+   "family": "planted point",
+   "char": 32003,
+   "variables": [
+    "x0",
+    "x1",
+    "x2",
+    "x3",
+    "x4",
+    "x5"
+   ],
+   "profiles": [
+    "g2",
+    "g2-l44",
+    "solve"
+   ],
+   "known": {
+    "status": "basis",
+    "g2": "b704b0dc18e3329d7c8f5801d7b2c337503c9870744b107b4753858fddee51a6",
+    "g1": "8d4159a2a8c1654d2ca5ced5c4ed9ad96396d019bf5565bb6f3b03384199fe14",
+    "vdim": 1,
+    "dim": 0,
+    "points": [
+     [
+      19157,
+      6983,
+      3057,
+      7356,
+      4629,
+      22403
+     ]
+    ],
+    "points_complete": true,
+    "n_points": 1,
+    "orbits": [
+     1
+    ],
+    "source": "Singular std (dp; block orders for -e) + construction"
+   },
+   "note": "9 random polynomials of degree 2 through one point: the maximal ideal",
+   "mem_mb": 150
+  },
+  {
+   "name": "pt1_n4d3_251",
+   "file": "pt1_n4d3_251.ms",
+   "sha256": "1b81ea3a44e9ccbb37eed2efea2d7f7412ad8583c07deaea9e04019739faaa40",
+   "family": "planted point",
+   "char": 251,
+   "variables": [
+    "x0",
+    "x1",
+    "x2",
+    "x3"
+   ],
+   "profiles": [
+    "g2",
+    "g1",
+    "solve"
+   ],
+   "known": {
+    "status": "basis",
+    "g2": "cef0fae78099e86b35851b6f7d060950f2bd4d0e5f46ddb9616a1bfb68469fcc",
+    "g1": "56f018476ff8b75c0232e54c86e5b3d28d4bcf9e03ada60f45659cda10f12553",
+    "vdim": 1,
+    "dim": 0,
+    "points": [
+     [
+      174,
+      18,
+      224,
+      77
+     ]
+    ],
+    "points_complete": true,
+    "n_points": 1,
+    "orbits": [
+     1
+    ],
+    "source": "Singular std (dp; block orders for -e) + construction"
+   },
+   "note": "6 random polynomials of degree 3 through one point: the maximal ideal",
+   "mem_mb": 150
+  },
+  {
+   "name": "pt1_n4d3_2147483629",
+   "file": "pt1_n4d3_2147483629.ms",
+   "sha256": "7225d28f14c0de049833397ec262af84dd9b6d163857308c30beca6fb401ad04",
+   "family": "planted point",
+   "char": 2147483629,
+   "variables": [
+    "x0",
+    "x1",
+    "x2",
+    "x3"
+   ],
+   "profiles": [
+    "g2",
+    "g2-l44",
+    "g1"
+   ],
+   "known": {
+    "status": "basis",
+    "g2": "bb3a3f32ed2d1004dd81f32bfbd9da47556273b565bb2d5df75adc620cd33102",
+    "g1": "7ca22eec1023e3da52201cdd105fb4f4f987bd224a96743b787bedbb78f628db",
+    "vdim": 1,
+    "dim": 0,
+    "points": [
+     [
+      1807375915,
+      1708116214,
+      1388591181,
+      1986273760
+     ]
+    ],
+    "points_complete": true,
+    "n_points": 1,
+    "orbits": [
+     1
+    ],
+    "source": "Singular std (dp; block orders for -e) + construction"
+   },
+   "note": "6 random polynomials of degree 3 through one point: the maximal ideal",
+   "mem_mb": 150
+  },
+  {
+   "name": "pt1t_n4d3_65521",
+   "file": "pt1t_n4d3_65521.ms",
+   "sha256": "6a43d1af37312c718ab3ba13e019b0bd0d049b9801c6f6604f7ca387f0d5790a",
+   "family": "planted point",
+   "char": 65521,
+   "variables": [
+    "zt",
+    "a2",
+    "a3",
+    "nr2",
+    "nr3"
+   ],
+   "profiles": [
+    "g2",
+    "g2-l44",
+    "g1-m300-l44",
+    "g2-m3",
+    "P1"
+   ],
+   "known": {
+    "status": "basis",
+    "g2": "88614e598077fec5a9f831676eba489c87117b3c4127b430c50c6923ac26d77b",
+    "g1": "b811c76fecafbfa52f8f646548e829e833bd776d07e086f8bc69fdec014a3622",
+    "vdim": 1,
+    "dim": 0,
+    "points": [
+     [
+      50180,
+      50294,
+      39921,
+      26933,
+      49123
+     ]
+    ],
+    "points_complete": true,
+    "n_points": 1,
+    "orbits": [
+     1
+    ],
+    "source": "Singular std (dp; block orders for -e) + construction"
+   },
+   "note": "target non-zero at the only zero: not a unit (vdim 1)",
+   "mem_mb": 150
+  },
+  {
+   "name": "pt1u_n4d3_65521",
+   "file": "pt1u_n4d3_65521.ms",
+   "sha256": "e6dea47237ed7d2d8368308627bea0dc87eca90cab33cb873a8484dd5afe1f8f",
+   "family": "unit",
+   "char": 65521,
+   "variables": [
+    "zt",
+    "a2",
+    "a3",
+    "nr2",
+    "nr3"
+   ],
+   "profiles": [
+    "g2",
+    "g2-l44",
+    "g1-m300-l44",
+    "g2-m3"
+   ],
+   "known": {
+    "status": "unit",
+    "g2": "unit",
+    "g1": "unit",
+    "vdim": 0,
+    "dim": -1,
+    "source": "Singular std (dp; block orders for -e) + construction"
+   },
+   "note": "target vanishing at the only zero: the unit ideal",
+   "mem_mb": 150
+  },
+  {
+   "name": "pt1g_n4d3_65519",
+   "file": "pt1g_n4d3_65519.ms",
+   "sha256": "09a9f02d00ccc01212ccdec2c829bc0394150aee8f3272b69497830f8de0c925",
+   "family": "planted point",
+   "char": 65519,
+   "variables": [
+    "zg0",
+    "zg1",
+    "zt",
+    "a2",
+    "a3",
+    "nr2",
+    "nr3"
+   ],
+   "profiles": [
+    "g2",
+    "g1-m300-l44",
+    "e3",
+    "P1"
+   ],
+   "known": {
+    "status": "basis",
+    "g2": "5e436582bcac27528a883d6b2350b14d39487251a45c2043925d22cafd40c11b",
+    "g1": "6c369c7dcbcc9f8c5373b2f5bc0705b31cfc381aa1db50cba53dd6a0408a88fb",
+    "vdim": 1,
+    "dim": 0,
+    "e": {
+     "3": {
+      "full": "5e436582bcac27528a883d6b2350b14d39487251a45c2043925d22cafd40c11b",
+      "elim": "025f47f4a958ffcb7c41f852ffa528b50971994fde7f215a6916e1c480860b40"
+     }
+    },
+    "points": [
+     [
+      27767,
+      29217,
+      17158,
+      34110,
+      24411,
+      44909,
+      58433
+     ]
+    ],
+    "points_complete": true,
+    "n_points": 1,
+    "orbits": [
+     1
+    ],
+    "source": "Singular std (dp; block orders for -e) + construction"
+   },
+   "note": "",
+   "mem_mb": 150
+  },
+  {
+   "name": "ptk_n3k12_65521",
+   "file": "ptk_n3k12_65521.ms",
+   "sha256": "087515f686cf6d4575374cf624c3e3cc374af3b4096c12bd1b431faea6998b45",
+   "family": "planted points",
+   "char": 65521,
+   "variables": [
+    "x0",
+    "x1",
+    "x2"
+   ],
+   "profiles": [
+    "g2",
+    "g1",
+    "g2-m3",
+    "e2",
+    "P1",
+    "solve"
+   ],
+   "known": {
+    "status": "basis",
+    "g2": "980d0a2a6bab4c25b71e7b29e71e9475df0a59df86cdb13a2d03f0da1621fccb",
+    "g1": "f70ebaf3056cc8d55ea7c173b5ba555dcd032e7dd82dc3546b8ebad826198d3f",
+    "vdim": 12,
+    "dim": 0,
+    "e": {
+     "2": {
+      "full": "3768da4721c11a8f7f525f75b946f08c1c79dc68eb83a078df54079a2ffb5a97",
+      "elim": "db50866b9acb4d7b10f3542ee20e6c6eae806a45da97742ecc2090a9b4113d99"
+     }
+    },
+    "points": [
+     [
+      63290,
+      16851,
+      11515
+     ],
+     [
+      13899,
+      38953,
+      12447
+     ],
+     [
+      6260,
+      36222,
+      43304
+     ],
+     [
+      44105,
+      17386,
+      6857
+     ],
+     [
+      12801,
+      5471,
+      62239
+     ],
+     [
+      42017,
+      62632,
+      40924
+     ],
+     [
+      39796,
+      12288,
+      7206
+     ],
+     [
+      51094,
+      57232,
+      44728
+     ],
+     [
+      59347,
+      60700,
+      21796
+     ],
+     [
+      29133,
+      12296,
+      12932
+     ],
+     [
+      54771,
+      17442,
+      43310
+     ],
+     [
+      42982,
+      56810,
+      10650
+     ]
+    ],
+    "points_complete": true,
+    "n_points": 12,
+    "orbits": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "source": "Singular std (dp; block orders for -e) + construction"
+   },
+   "note": "",
+   "mem_mb": 150
+  },
+  {
+   "name": "ptk_n4k20_65519",
+   "file": "ptk_n4k20_65519.ms",
+   "sha256": "318e623a4ce0941724c92017d24fd4d6f8b9e978889972dc6a67e66b0975f9f7",
+   "family": "planted points",
+   "char": 65519,
+   "variables": [
+    "x0",
+    "x1",
+    "x2",
+    "x3"
+   ],
+   "profiles": [
+    "g2",
+    "g2-l44",
+    "e3",
+    "e1",
+    "P1"
+   ],
+   "known": {
+    "status": "basis",
+    "g2": "196b393b6a069df2d65a9804da784d00787245c04002ac5107c4a6a8ecca755a",
+    "g1": "fd17509ed79c31564a77be20eb8c8719502950b2a16d69c7e7241824b07b832a",
+    "vdim": 20,
+    "dim": 0,
+    "e": {
+     "3": {
+      "full": "c22e1ee114d70e9a1da3c2c68fc78f3af3b7506841a5932479aab54c12999483",
+      "elim": "6546353d1d16142ebb1f68950784ffa6aaca95ca434935c86605f62371078786"
+     },
+     "1": {
+      "full": "4c00f30ae24f3d60cb2e11854d80783d2ed61463430fbefc11cab20e28517564",
+      "elim": "188a0cc2b3058ccce31448af9667aa86010cf4437796b1634f8232868b354a4d"
+     }
+    },
+    "points": [
+     [
+      8955,
+      32022,
+      40657,
+      53062
+     ],
+     [
+      21686,
+      61738,
+      27502,
+      46799
+     ],
+     [
+      44568,
+      30473,
+      6857,
+      7275
+     ],
+     [
+      19537,
+      651,
+      37077,
+      31731
+     ],
+     [
+      33070,
+      34887,
+      59317,
+      39518
+     ],
+     [
+      3568,
+      63164,
+      37501,
+      27612
+     ],
+     [
+      27430,
+      53025,
+      26862,
+      46883
+     ],
+     [
+      29708,
+      15342,
+      33596,
+      48941
+     ],
+     [
+      5985,
+      33751,
+      2959,
+      36920
+     ],
+     [
+      33959,
+      29184,
+      15809,
+      56947
+     ],
+     [
+      62140,
+      3816,
+      14841,
+      60109
+     ],
+     [
+      3229,
+      48541,
+      43148,
+      51413
+     ],
+     [
+      18744,
+      29596,
+      51665,
+      17463
+     ],
+     [
+      15052,
+      27910,
+      8956,
+      39805
+     ],
+     [
+      54020,
+      32692,
+      43606,
+      16024
+     ],
+     [
+      30662,
+      64940,
+      52025,
+      17711
+     ],
+     [
+      13456,
+      58238,
+      43762,
+      46022
+     ],
+     [
+      63786,
+      29663,
+      9261,
+      63580
+     ],
+     [
+      10331,
+      9680,
+      58008,
+      20120
+     ],
+     [
+      34195,
+      24193,
+      5819,
+      23725
+     ]
+    ],
+    "points_complete": true,
+    "n_points": 20,
+    "orbits": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "source": "Singular std (dp; block orders for -e) + construction"
+   },
+   "note": "",
+   "mem_mb": 150
+  },
+  {
+   "name": "ptk_n3k30_32003",
+   "file": "ptk_n3k30_32003.ms",
+   "sha256": "99a166db709e9063fe3cfa380eb9d10d04f7d8952ea24d73845819f1a5af962f",
+   "family": "planted points",
+   "char": 32003,
+   "variables": [
+    "x0",
+    "x1",
+    "x2"
+   ],
+   "profiles": [
+    "g2",
+    "g1",
+    "e2",
+    "P1"
+   ],
+   "known": {
+    "status": "basis",
+    "g2": "765ce1a08aa33170480e4e01b86a1fe16524c61d674b551803c3dec873e6bf8c",
+    "g1": "5f095ff8e1c74d9b2ff1435835b96a12fc2852fbd873b449e09b69a31bcadb8a",
+    "vdim": 30,
+    "dim": 0,
+    "e": {
+     "2": {
+      "full": "07c8e50c77344bcbac46cf5a2c27372a7df64688a582ddb74e97505c9fba94c9",
+      "elim": "0f2dc0cedf93a974ad431fa4c6f5c3b17c367be1113740c0bf76241e894e7e74"
+     }
+    },
+    "points": [
+     [
+      24135,
+      12441,
+      28148
+     ],
+     [
+      22684,
+      25335,
+      19872
+     ],
+     [
+      1106,
+      23310,
+      14132
+     ],
+     [
+      16967,
+      18902,
+      9793
+     ],
+     [
+      16523,
+      5333,
+      13884
+     ],
+     [
+      28034,
+      24218,
+      17417
+     ],
+     [
+      1476,
+      14566,
+      23488
+     ],
+     [
+      5949,
+      19671,
+      8282
+     ],
+     [
+      21835,
+      30470,
+      21058
+     ],
+     [
+      29129,
+      30639,
+      8124
+     ],
+     [
+      4126,
+      14527,
+      29160
+     ],
+     [
+      6093,
+      13991,
+      17190
+     ],
+     [
+      1098,
+      17332,
+      2945
+     ],
+     [
+      17473,
+      22587,
+      28918
+     ],
+     [
+      17815,
+      26964,
+      20539
+     ],
+     [
+      377,
+      14138,
+      27624
+     ],
+     [
+      7171,
+      8022,
+      29709
+     ],
+     [
+      3314,
+      19996,
+      14876
+     ],
+     [
+      7380,
+      2293,
+      16085
+     ],
+     [
+      2542,
+      20679,
+      850
+     ],
+     [
+      11666,
+      28983,
+      24280
+     ],
+     [
+      9070,
+      4276,
+      22180
+     ],
+     [
+      24787,
+      13760,
+      26669
+     ],
+     [
+      1393,
+      29430,
+      6035
+     ],
+     [
+      112,
+      6648,
+      1935
+     ],
+     [
+      5320,
+      28094,
+      382
+     ],
+     [
+      16557,
+      22217,
+      29296
+     ],
+     [
+      30722,
+      2794,
+      5596
+     ],
+     [
+      3688,
+      679,
+      25147
+     ],
+     [
+      29356,
+      17857,
+      17032
+     ]
+    ],
+    "points_complete": true,
+    "n_points": 30,
+    "orbits": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "source": "Singular std (dp; block orders for -e) + construction"
+   },
+   "note": "",
+   "mem_mb": 150
+  },
+  {
+   "name": "ptk_n3k10_251",
+   "file": "ptk_n3k10_251.ms",
+   "sha256": "aa304a6e95a14bba18a80c3a6d1eac93b2656b5b2ce4784e68236594cd781420",
+   "family": "planted points",
+   "char": 251,
+   "variables": [
+    "x0",
+    "x1",
+    "x2"
+   ],
+   "profiles": [
+    "g2",
+    "e2",
+    "solve"
+   ],
+   "known": {
+    "status": "basis",
+    "g2": "fd0988565fbf65e706290de52f1c477c73eaba3b635966d8a552b973cc4417ec",
+    "g1": "fa900be7139bcd6ec2ea99135483118bf8470545bfe7cb305b8eea2433b02c10",
+    "vdim": 10,
+    "dim": 0,
+    "e": {
+     "2": {
+      "full": "3860e907b8004a7b9f3ae6c811b6f6932bfb9aebb45f5a130ad7bfa736e70793",
+      "elim": "e4fc9b0ec7c3d517be4cd03316b62a304558a229c6751d1eece3dd5821db07b5"
+     }
+    },
+    "points": [
+     [
+      226,
+      192,
+      33
+     ],
+     [
+      113,
+      37,
+      223
+     ],
+     [
+      72,
+      158,
+      82
+     ],
+     [
+      129,
+      149,
+      76
+     ],
+     [
+      209,
+      40,
+      181
+     ],
+     [
+      160,
+      96,
+      208
+     ],
+     [
+      25,
+      46,
+      11
+     ],
+     [
+      155,
+      39,
+      159
+     ],
+     [
+      173,
+      250,
+      46
+     ],
+     [
+      39,
+      248,
+      142
+     ]
+    ],
+    "points_complete": true,
+    "n_points": 10,
+    "orbits": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "source": "Singular std (dp; block orders for -e) + construction"
+   },
+   "note": "",
+   "mem_mb": 150
+  },
+  {
+   "name": "ptk_n3k10_2147483629",
+   "file": "ptk_n3k10_2147483629.ms",
+   "sha256": "17a380b10c1e9a36497590a20dbc25d7353ea2b9620ce05527acff4f37fdfad8",
+   "family": "planted points",
+   "char": 2147483629,
+   "variables": [
+    "x0",
+    "x1",
+    "x2"
+   ],
+   "profiles": [
+    "g2",
+    "g2-l44",
+    "e2"
+   ],
+   "known": {
+    "status": "basis",
+    "g2": "1dbb1bdf929b43ac3924e0161d58da037fcc6e30c86b609de0c2cf3785afc776",
+    "g1": "e3cdf358e7263d89b40a22145ac07afff2814877aa3fdeec8d7caaecf98d1887",
+    "vdim": 10,
+    "dim": 0,
+    "e": {
+     "2": {
+      "full": "2bd7340ec2ab0b7bfeacf99bd5d1bcd06206cc18f0d9e7275ec437c60fa73771",
+      "elim": "f8a38f4b9a20142be05a583b0df359c6f7d048d84c3108c8d8c8ec25ed7979be"
+     }
+    },
+    "points": [
+     [
+      1886083912,
+      1138920297,
+      203486937
+     ],
+     [
+      2062888489,
+      949828082,
+      1911136453
+     ],
+     [
+      1373482660,
+      232469879,
+      1814693101
+     ],
+     [
+      1348880048,
+      2111065600,
+      1486623105
+     ],
+     [
+      1071440794,
+      508212696,
+      791493306
+     ],
+     [
+      2100809178,
+      1435548431,
+      694404072
+     ],
+     [
+      1640496358,
+      1701048314,
+      1361172022
+     ],
+     [
+      125439312,
+      640238316,
+      1290167400
+     ],
+     [
+      427720781,
+      181392566,
+      497127326
+     ],
+     [
+      480103420,
+      293273120,
+      309638319
+     ]
+    ],
+    "points_complete": true,
+    "n_points": 10,
+    "orbits": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "source": "Singular std (dp; block orders for -e) + construction"
+   },
+   "note": "",
+   "mem_mb": 150
+  },
+  {
+   "name": "ptkg_n3k12_65521",
+   "file": "ptkg_n3k12_65521.ms",
+   "sha256": "aab9ed3684f3c3aa7d84d3d803335150e43084b3f260146a0985a4f221048a20",
+   "family": "planted points",
+   "char": 65521,
+   "variables": [
+    "zg0",
+    "x0",
+    "x1",
+    "x2"
+   ],
+   "profiles": [
+    "g2",
+    "e1",
+    "P1",
+    "g1-m300-l44"
+   ],
+   "known": {
+    "status": "basis",
+    "g2": "f756e6026127ff1ff1b295fe49b53b62d48ea107484d6fa69a499447b7214824",
+    "g1": "d60d7b48064915a6ba45da025633b04b602ad5d58cc7cfa03a8a7eb6bbe1aaf2",
+    "vdim": 9,
+    "dim": 0,
+    "e": {
+     "1": {
+      "full": "d972afc0d089e34d32c667417c662396368f4326e6f7b6e41ab7f6de5eee02ad",
+      "elim": "913e058d07c131f3ab1bbfc308cd35b63cef2afec64960f03fd1f4c50c8c94bf"
+     }
+    },
+    "points": [
+     [
+      55322,
+      38560,
+      20465,
+      45668
+     ],
+     [
+      26854,
+      35535,
+      60919,
+      16668
+     ],
+     [
+      19688,
+      49206,
+      26765,
+      45818
+     ],
+     [
+      53054,
+      58978,
+      8596,
+      61793
+     ],
+     [
+      16628,
+      44196,
+      56047,
+      10992
+     ],
+     [
+      9191,
+      43526,
+      47404,
+      62715
+     ],
+     [
+      27285,
+      19996,
+      41473,
+      42285
+     ],
+     [
+      45921,
+      21596,
+      5653,
+      34854
+     ],
+     [
+      26897,
+      39084,
+      23436,
+      56942
+     ]
+    ],
+    "points_complete": true,
+    "n_points": 9,
+    "orbits": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "source": "Singular std (dp; block orders for -e) + construction"
+   },
+   "note": "a guard vanishing at 3 of the 12 planted points removes them",
+   "mem_mb": 150
+  },
+  {
+   "name": "ptku_n3k12_65521",
+   "file": "ptku_n3k12_65521.ms",
+   "sha256": "06fd986a133a8abe8b108e62660839d0afb64d1219de36a8d612cb9054b8826a",
+   "family": "unit",
+   "char": 65521,
+   "variables": [
+    "zt",
+    "x0",
+    "x1",
+    "x2"
+   ],
+   "profiles": [
+    "g2",
+    "g2-l44",
+    "g1-m300-l44",
+    "g2-m3"
+   ],
+   "known": {
+    "status": "unit",
+    "g2": "unit",
+    "g1": "unit",
+    "vdim": 0,
+    "dim": -1,
+    "source": "Singular std (dp; block orders for -e) + construction"
+   },
+   "note": "a target vanishing at all 12 zeros: in the radical, the unit ideal",
+   "mem_mb": 150
+  },
+  {
+   "name": "ptk1_n3k12_65521",
+   "file": "ptk1_n3k12_65521.ms",
+   "sha256": "256d432dc339d3066b1cd10512013fa711560b2273f21ae2df91aeffa77b5b26",
+   "family": "planted point",
+   "char": 65521,
+   "variables": [
+    "zt",
+    "x0",
+    "x1",
+    "x2"
+   ],
+   "profiles": [
+    "g2",
+    "g2-l44",
+    "g1-m300-l44",
+    "g2-m3",
+    "P1"
+   ],
+   "known": {
+    "status": "basis",
+    "g2": "ed9ef9abbb9e27225e3c7759c8fbaab63a7117952824798e3b483f1254eca164",
+    "g1": "6b9cbd2e77e96ce2d39266279a5f4d6455b51a9e0fb8ef193dfd4cd0eaf4e8bc",
+    "vdim": 1,
+    "dim": 0,
+    "points": [
+     [
+      18428,
+      62066,
+      48604,
+      51015
+     ]
+    ],
+    "points_complete": true,
+    "n_points": 1,
+    "orbits": [
+     1
+    ],
+    "source": "Singular std (dp; block orders for -e) + construction"
+   },
+   "note": "a target vanishing at 11 of the 12 zeros: one zero left (a near-unit)",
+   "mem_mb": 150
+  },
+  {
+   "name": "fat_m2_n3_65521",
+   "file": "fat_m2_n3_65521.ms",
+   "sha256": "a7917e2be0888d305a1a3d3263b7403eb8b50958ca4007f5835d93f3083d9249",
+   "family": "fat point",
+   "char": 65521,
+   "variables": [
+    "x0",
+    "x1",
+    "x2"
+   ],
+   "profiles": [
+    "g2",
+    "g1",
+    "P1",
+    "e1"
+   ],
+   "known": {
+    "status": "basis",
+    "g2": "f15ea14da7d67b10c29b5ec8e6997ef0edeb1e8fd1ce1bdcb957cef2c6b7a38c",
+    "g1": "f9dcacfdab8f37d2080e7f7a64d0200522205d716272a2c5d328e2f93168e708",
+    "vdim": 3,
+    "dim": 0,
+    "e": {
+     "1": {
+      "full": "f15ea14da7d67b10c29b5ec8e6997ef0edeb1e8fd1ce1bdcb957cef2c6b7a38c",
+      "elim": "4bf2afe3a2d042168f5d6a525e07fac4bb997fe762fb5be2d8ab9011fe3e4cfe"
+     }
+    },
+    "points": [
+     [
+      55300,
+      42759,
+      58657
+     ]
+    ],
+    "points_complete": false,
+    "source": "Singular std (dp; block orders for -e) + construction",
+    "n_points": 1,
+    "orbits": [
+     1
+    ]
+   },
+   "note": "one zero of multiplicity 3 (distinct solutions 1, degree 3)",
+   "mem_mb": 150
+  },
+  {
+   "name": "fat_curv3_n4_65519",
+   "file": "fat_curv3_n4_65519.ms",
+   "sha256": "64c15fa71ca72c073aafd6ca3ce48045ac1bbcc2b074539b85971fb77335b89d",
+   "family": "fat point",
+   "char": 65519,
+   "variables": [
+    "x0",
+    "x1",
+    "x2",
+    "x3"
+   ],
+   "profiles": [
+    "g2",
+    "g2-l44",
+    "P1",
+    "g2-m3"
+   ],
+   "known": {
+    "status": "basis",
+    "g2": "f42ce0bad3b3fb57db2a12c931d83383b723789b9f3986059ab6b494b5384d15",
+    "g1": "5fe0057cc5bcc260733365675e0d3109891c5593605faeaebf55cfb2298b57d4",
+    "vdim": 3,
+    "dim": 0,
+    "points": [
+     [
+      10921,
+      61857,
+      17806,
+      29890
+     ]
+    ],
+    "points_complete": false,
+    "source": "Singular std (dp; block orders for -e) + construction",
+    "n_points": 1,
+    "orbits": [
+     1
+    ]
+   },
+   "note": "one zero of multiplicity 3 (distinct solutions 1, degree 3)",
+   "mem_mb": 150
+  },
+  {
+   "name": "fat_m2_n3_32003",
+   "file": "fat_m2_n3_32003.ms",
+   "sha256": "59e1d621468bf0d77ffcb02c2f5674999c0ae0f02e4e705407449b461c9f55a8",
+   "family": "fat point",
+   "char": 32003,
+   "variables": [
+    "x0",
+    "x1",
+    "x2"
+   ],
+   "profiles": [
+    "g2",
+    "solve"
+   ],
+   "known": {
+    "status": "basis",
+    "g2": "3163412c479a31163c88f91d071e1bbd292ac04e501bfa1efaec1083bab75eeb",
+    "g1": "66046ef61cbec8b34980d30810d3ae25782cdc9d291c978654704fd38b2fb7eb",
+    "vdim": 3,
+    "dim": 0,
+    "points": [
+     [
+      27494,
+      22552,
+      18520
+     ]
+    ],
+    "points_complete": false,
+    "source": "Singular std (dp; block orders for -e) + construction",
+    "n_points": 1,
+    "orbits": [
+     1
+    ]
+   },
+   "note": "one zero of multiplicity 3 (distinct solutions 1, degree 3)",
+   "mem_mb": 150
+  },
+  {
+   "name": "bez_223_65521",
+   "file": "bez_223_65521.ms",
+   "sha256": "bb23d589e9a0ceb1d9a172c9c7b3cb165b0d88e75fb683be83123d72e8844e1f",
+   "family": "Bezout",
+   "char": 65521,
+   "variables": [
+    "x0",
+    "x1",
+    "x2"
+   ],
+   "profiles": [
+    "g2",
+    "g1",
+    "P1",
+    "e2",
+    "solve"
+   ],
+   "known": {
+    "status": "basis",
+    "g2": "7d89db22819d7ae9eaac34f72809a399b42ea77c3edc58bb430a4c74d270e3dc",
+    "g1": "e58b6a78b98ac79da0ee944de7467546b57daa0a8eb10c9611456e3592455333",
+    "vdim": 12,
+    "dim": 0,
+    "e": {
+     "2": {
+      "full": "d081c33ef7131ea4b7b1ecbcdb53563ca9531cef1a8854bbb15451010668b958",
+      "elim": "d0104a90ca8a575df3b512eccc21f5ca8ab2edcbc1f0e1aaa70396774f8723f0"
+     }
+    },
+    "source": "Singular std (dp; block orders for -e) + construction"
+   },
+   "note": "square dense random system: Bezout number 12",
+   "mem_mb": 150
+  },
+  {
+   "name": "bez_333_65519",
+   "file": "bez_333_65519.ms",
+   "sha256": "2b73f25661e8ab9b0a39c6458812d24a7711171ca0b28f33f8d1960b9e5fd87c",
+   "family": "Bezout",
+   "char": 65519,
+   "variables": [
+    "x0",
+    "x1",
+    "x2"
+   ],
+   "profiles": [
+    "g2",
+    "g2-l44",
+    "g2-m3",
+    "P1"
+   ],
+   "known": {
+    "status": "basis",
+    "g2": "231e9f78e9035d6fa19c0dec8cfdd8a17f125e7b67a545409fc58c5b1f3950fd",
+    "g1": "b6db277f8124ad29ed4f90c5246aad91d671c50a4937c5857d5bc29ac57647a2",
+    "vdim": 27,
+    "dim": 0,
+    "source": "Singular std (dp; block orders for -e) + construction"
+   },
+   "note": "square dense random system: Bezout number 27",
+   "mem_mb": 150
+  },
+  {
+   "name": "bez_2222_32003",
+   "file": "bez_2222_32003.ms",
+   "sha256": "a133e35b823d5918a50182a4dd5c3ecd8489ca2be95dc7151de0ef5128214a74",
+   "family": "Bezout",
+   "char": 32003,
+   "variables": [
+    "x0",
+    "x1",
+    "x2",
+    "x3"
+   ],
+   "profiles": [
+    "g2",
+    "P1",
+    "e3"
+   ],
+   "known": {
+    "status": "basis",
+    "g2": "c5fb49d655cd1a16ec44eb480c786e25655290df0e338acdc093433b78b9f86a",
+    "g1": "0727964d86aa32c979afb20564435b04ed58d626720784e5968002281781ea3b",
+    "vdim": 16,
+    "dim": 0,
+    "e": {
+     "3": {
+      "full": "def88236c649e73458f47cd0fc802e44f3bc636319b5c8e88bbeb458dddf0af0",
+      "elim": "2750ad65e37cd14724903f04e3a569d031f512590a33a513f767a6b4c7c9f7b1"
+     }
+    },
+    "source": "Singular std (dp; block orders for -e) + construction"
+   },
+   "note": "square dense random system: Bezout number 16",
+   "mem_mb": 150
+  },
+  {
+   "name": "bez_2223_65521",
+   "file": "bez_2223_65521.ms",
+   "sha256": "394b799af6cac509d89e49219361702d49efa445e0cf9aa4a14345dde7077046",
+   "family": "Bezout",
+   "char": 65521,
+   "variables": [
+    "x0",
+    "x1",
+    "x2",
+    "x3"
+   ],
+   "profiles": [
+    "g2",
+    "g1",
+    "g2-t4-x2",
+    "g2-m300-l44"
+   ],
+   "known": {
+    "status": "basis",
+    "g2": "4e537bbbcfd0e5a943cde7a593f3989d035d0e51dea9437c7cb5386397baa8bb",
+    "g1": "6784a52e80f39f135e229b00f7e57237c3db72fbe411472e637a669325df2b0c",
+    "vdim": 24,
+    "dim": 0,
+    "source": "Singular std (dp; block orders for -e) + construction"
+   },
+   "note": "square dense random system: Bezout number 24",
+   "mem_mb": 150
+  },
+  {
+   "name": "bez_234_2147483629",
+   "file": "bez_234_2147483629.ms",
+   "sha256": "ddda539d381bb3e2c97b9089f5e75a1a433f62a416475974d5f404084f25b3ab",
+   "family": "Bezout",
+   "char": 2147483629,
+   "variables": [
+    "x0",
+    "x1",
+    "x2"
+   ],
+   "profiles": [
+    "g2",
+    "g1"
+   ],
+   "known": {
+    "status": "basis",
+    "g2": "0b6516b00261a1e22ab1074e37b68c42126ea7c85b7b7ef03f8d6a04cb99ceed",
+    "g1": "71ecff499e48acddf1e7a02fb09c30a3a69b015b3387ae47c071a166aa06e08a",
+    "vdim": 24,
+    "dim": 0,
+    "source": "Singular std (dp; block orders for -e) + construction"
+   },
+   "note": "square dense random system: Bezout number 24",
+   "mem_mb": 150
+  },
+  {
+   "name": "bez_233_251",
+   "file": "bez_233_251.ms",
+   "sha256": "ee1183e065f80bd166e5213d23d70d22d0abe4f0de81b5fdd4ca7719873c2339",
+   "family": "Bezout",
+   "char": 251,
+   "variables": [
+    "x0",
+    "x1",
+    "x2"
+   ],
+   "profiles": [
+    "g2",
+    "solve"
+   ],
+   "known": {
+    "status": "basis",
+    "g2": "d8e933b8e142f8dfa8696f57275646db1f902a5d103ce314678b250470ac48ec",
+    "g1": "4c08436240357f84b023978c32050f809d73b48dd349e13edc0006869ea3e91c",
+    "vdim": 18,
+    "dim": 0,
+    "source": "Singular std (dp; block orders for -e) + construction"
+   },
+   "note": "square dense random system: Bezout number 18",
+   "mem_mb": 150
+  },
+  {
+   "name": "pd_ci_n4_65521",
+   "file": "pd_ci_n4_65521.ms",
+   "sha256": "9a8bd1ed931df2b78f2d30ef7bbebff6a4798ed30df6db9e858c8dcb9bc26ebc",
+   "family": "positive dim.",
+   "char": 65521,
+   "variables": [
+    "x0",
+    "x1",
+    "x2",
+    "x3"
+   ],
+   "profiles": [
+    "g2",
+    "g1",
+    "solve",
+    "g2-m3"
+   ],
+   "known": {
+    "status": "basis",
+    "g2": "6af7f581b30ae161d19045862c0ecd46b3af464354718087d8fb75cbec06176d",
+    "g1": "d41be8ff664bd88685bc2cdb8c0c11338ff2b8414dc62f7a7ce3f004144391ef",
+    "vdim": null,
+    "dim": 2,
+    "source": "Singular std (dp; block orders for -e) + construction"
+   },
+   "note": "",
+   "mem_mb": 150
+  },
+  {
+   "name": "pd_curve_n3_65519",
+   "file": "pd_curve_n3_65519.ms",
+   "sha256": "aeef4564891e25af2acff10ca6c292d2771b877130a1ee54857f121f9b60c32e",
+   "family": "positive dim.",
+   "char": 65519,
+   "variables": [
+    "x0",
+    "x1",
+    "x2"
+   ],
+   "profiles": [
+    "g2",
+    "g1-m300-l44",
+    "solve"
+   ],
+   "known": {
+    "status": "basis",
+    "g2": "32d681fff0864156b85e8833b342d09bbd1b3d53066642ec8deae8a68a89846b",
+    "g1": "e2d9f6055341ed1296896466455fb5b89040c566fb87740e4b5b8a58f497c1d8",
+    "vdim": null,
+    "dim": 1,
+    "source": "Singular std (dp; block orders for -e) + construction"
+   },
+   "note": "",
+   "mem_mb": 150
+  },
+  {
+   "name": "pd_linept_n3_65521",
+   "file": "pd_linept_n3_65521.ms",
+   "sha256": "90a8f1e21da2de0263d2c87bcd12d474adb2b898fd2178de50697657ea3ce5e4",
+   "family": "positive dim.",
+   "char": 65521,
+   "variables": [
+    "x0",
+    "x1",
+    "x2"
+   ],
+   "profiles": [
+    "g2",
+    "g1",
+    "solve",
+    "e1"
+   ],
+   "known": {
+    "status": "basis",
+    "g2": "02b377a0dc57d1c7b3a6e235f071d3622d8632fd56fc06e9ee459a14c56bd8b4",
+    "g1": "4d37501cc17958ce148b8d8effd57e5a45f53df79d917f767740df9001c9d4f6",
+    "vdim": null,
+    "dim": 1,
+    "e": {
+     "1": {
+      "full": "02b377a0dc57d1c7b3a6e235f071d3622d8632fd56fc06e9ee459a14c56bd8b4",
+      "elim": "d0ccccbd77f9fe7c6f9fdd521b5bcce6a7f6554febb9fdd2cdedc45c2fc6e854"
+     }
+    },
+    "points": [
+     [
+      40855,
+      46731,
+      60730
+     ],
+     [
+      3,
+      62276,
+      59818
+     ],
+     [
+      17,
+      53559,
+      61157
+     ],
+     [
+      1234,
+      39934,
+      23112
+     ]
+    ],
+    "points_complete": false,
+    "source": "Singular std (dp; block orders for -e) + construction"
+   },
+   "note": "a line and a point off it (an isolated zero next to a curve)",
+   "mem_mb": 150
+  },
+  {
+   "name": "unit_over_n4_65521",
+   "file": "unit_over_n4_65521.ms",
+   "sha256": "2e715b7e417d8ac615fa0bfa9500ecd02527cd47b270337afb54955df643fab1",
+   "family": "unit",
+   "char": 65521,
+   "variables": [
+    "x0",
+    "x1",
+    "x2",
+    "x3"
+   ],
+   "profiles": [
+    "g2",
+    "g1",
+    "solve",
+    "g2-m3"
+   ],
+   "known": {
+    "status": "unit",
+    "g2": "unit",
+    "g1": "unit",
+    "vdim": 0,
+    "dim": -1,
+    "source": "Singular std (dp; block orders for -e) + construction"
+   },
+   "note": "n+1 random dense polynomials in n variables",
+   "mem_mb": 150
+  },
+  {
+   "name": "unit_over_n5_65519",
+   "file": "unit_over_n5_65519.ms",
+   "sha256": "35df393483521a62a893e21139f9e2fdeaf18f9a12e655aa499ec19a566920da",
+   "family": "unit",
+   "char": 65519,
+   "variables": [
+    "x0",
+    "x1",
+    "x2",
+    "x3",
+    "x4"
+   ],
+   "profiles": [
+    "g2",
+    "g2-l44"
+   ],
+   "known": {
+    "status": "unit",
+    "g2": "unit",
+    "g1": "unit",
+    "vdim": 0,
+    "dim": -1,
+    "source": "Singular std (dp; block orders for -e) + construction"
+   },
+   "note": "n+1 random dense polynomials in n variables",
+   "mem_mb": 150
+  },
+  {
+   "name": "unit_radical_65521",
+   "file": "unit_radical_65521.ms",
+   "sha256": "0de3895093a6fc34eaa54dfc191e8b86f1546fa8f5a1406e4140c389638162ba",
+   "family": "unit",
+   "char": 65521,
+   "variables": [
+    "zg0",
+    "zt",
+    "h",
+    "s"
+   ],
+   "profiles": [
+    "g2",
+    "g1",
+    "g2-l44"
+   ],
+   "known": {
+    "status": "unit",
+    "g2": "unit",
+    "g1": "unit",
+    "vdim": 0,
+    "dim": -1,
+    "source": "Singular std (dp; block orders for -e) + construction"
+   },
+   "note": "(s^3, h - 1), target s^2: in the radical, not in the ideal",
+   "mem_mb": 150
+  },
+  {
+   "name": "unit_radical_32003",
+   "file": "unit_radical_32003.ms",
+   "sha256": "3fecb28721a7b0dfbc46577a1e5d206dadf382f5f3bc7a3802ccd6768bef41e4",
+   "family": "unit",
+   "char": 32003,
+   "variables": [
+    "zg0",
+    "zt",
+    "h",
+    "s"
+   ],
+   "profiles": [
+    "g2",
+    "g1",
+    "g2-l44"
+   ],
+   "known": {
+    "status": "unit",
+    "g2": "unit",
+    "g1": "unit",
+    "vdim": 0,
+    "dim": -1,
+    "source": "Singular std (dp; block orders for -e) + construction"
+   },
+   "note": "(s^3, h - 1), target s^2: in the radical, not in the ideal",
+   "mem_mb": 150
+  },
+  {
+   "name": "q_ptk_n3k6",
+   "file": "q_ptk_n3k6.ms",
+   "sha256": "65f74ece995ca869d029fedeb45f182cace4589267a781f729a5ab1d24d9e67a",
+   "family": "over Q",
+   "char": 0,
+   "variables": [
+    "x",
+    "y",
+    "z"
+   ],
+   "profiles": [
+    "g2",
+    "g1",
+    "P1"
+   ],
+   "known": {
+    "status": "basis",
+    "g2": "04ab91fd360f1a6cb1836079a6073260335fdf9fb097e6273f9304fd5ae3e598",
+    "g1": "5b18c780cd363bc80f986bfff3df4db7e5709281da678d1b81ee49ed2bbe1664",
+    "vdim": 6,
+    "dim": 0,
+    "points": [
+     [
+      "-1",
+      "-3",
+      "-7"
+     ],
+     [
+      "1",
+      "-5",
+      "-9"
+     ],
+     [
+      "4",
+      "-1",
+      "4"
+     ],
+     [
+      "-4",
+      "4",
+      "-2"
+     ],
+     [
+      "4",
+      "-4",
+      "-3"
+     ],
+     [
+      "5",
+      "-5",
+      "0"
+     ]
+    ],
+    "points_complete": true,
+    "n_points": 6,
+    "source": "Singular std (dp; block orders for -e) + construction"
+   },
+   "note": "6 rational points over Q",
+   "mem_mb": 150
+  },
+  {
+   "name": "q_bez_222",
+   "file": "q_bez_222.ms",
+   "sha256": "43622ba1f4d6b1281e6b643dbce606f57a73233fe0cd37b4e609c815989031dc",
+   "family": "over Q",
+   "char": 0,
+   "variables": [
+    "x",
+    "y",
+    "z"
+   ],
+   "profiles": [
+    "g2",
+    "g1"
+   ],
+   "known": {
+    "status": "basis",
+    "g2": "aba2e358d15c67d9b5f72cab0e6783c83e36acfe9b6c335f7f4f541a7dd1a45b",
+    "g1": "e9f4b39ae8160023483457274e588d2a51348196805d8fe47f5629ee7a2d1d4d",
+    "vdim": 8,
+    "dim": 0,
+    "source": "Singular std (dp; block orders for -e) + construction"
+   },
+   "note": "",
+   "mem_mb": 150
+  },
+  {
+   "name": "q_unit_n3",
+   "file": "q_unit_n3.ms",
+   "sha256": "b9e1777f26217666103adecb04f0232a1d6ae065e1088e70f06808beb159face",
+   "family": "over Q",
+   "char": 0,
+   "variables": [
+    "x",
+    "y",
+    "z"
+   ],
+   "profiles": [
+    "g2",
+    "g1"
+   ],
+   "known": {
+    "status": "unit",
+    "g2": "unit",
+    "g1": "unit",
+    "vdim": 0,
+    "dim": -1,
+    "source": "Singular std (dp; block orders for -e) + construction"
+   },
+   "note": "",
+   "mem_mb": 150
+  },
+  {
+   "name": "m61_an9_35",
+   "file": "m61_an9_35.ms",
+   "sha256": "2b2093f92d823e5c320e442103b141d3648d894837fa4a9539d4575c4265703a",
+   "family": "pipeline (M61)",
+   "char": 65521,
+   "variables": [
+    "a2v",
+    "a3v",
+    "s1v",
+    "nr2",
+    "nr3",
+    "zt"
+   ],
+   "profiles": [
+    "g2",
+    "g1",
+    "g2-l44",
+    "g2-m300",
+    "P1"
+   ],
+   "known": {
+    "status": "basis",
+    "g2": "4b4b199763170b1b4fd71ebf50772f57ac6495042a1a8d6204e228f0ee2ed090",
+    "g1": "4c8f707f877974fc81781e68c79c07790853a6cc5ef94e7d805e9b809027d7a4",
+    "vdim": 338,
+    "dim": 0,
+    "orbits": [
+     1,
+     6,
+     18,
+     86,
+     227
+    ],
+    "source": "Singular std; vdim: M61 result.md items 2-3 (= 1 x 338 or 8 x 1124, the Kummer degree; swarm/M61/runs/log_ctrl*); orbits: M52 NOTES (the degree-338 eliminant of zt at (3,5) factors as [1,6,18,86,227])"
+   },
+   "note": "swarm/M61/chart61.py --spec plane --chart AN --ratio 1 --stage 9 --at h0=3,g0=5 (sha256 2b2093f92d82.. = M61's log)",
+   "mem_mb": 150
+  },
+  {
+   "name": "m61_an9_35_k24112",
+   "file": "m61_an9_35_k24112.ms",
+   "sha256": "fdff3e25879af203ebfd334decd0b9f4d3078c2fb7c970f3f77b8f87f23206f0",
+   "family": "pipeline (M61)",
+   "char": 65521,
+   "variables": [
+    "a2v",
+    "a3v",
+    "s1v",
+    "nr2",
+    "nr3",
+    "zt"
+   ],
+   "profiles": [
+    "g2",
+    "g2-l44"
+   ],
+   "known": {
+    "status": "basis",
+    "g2": "e8cb8da7cb403301cbc02b52d0be6ed450b027ce49f6f364dff88e21d449d774",
+    "g1": "7a46df053a22ebad47603a4f375f062abcda4130264b088313769b06d78baee3",
+    "vdim": 5408,
+    "dim": 0,
+    "source": "Singular std; vdim: M61 result.md items 2-3 (= 16 x 338 or 8 x 1124, the Kummer degree; swarm/M61/runs/log_ctrl*)"
+   },
+   "note": "swarm/M61/chart61.py --spec plane --chart AN --ratio 1 --stage 9 --at h0=3,g0=5 --kummer a2v=2,a3v=4,s1v=1,nr2=1,nr3=2 (sha256 fdff3e25879a.. = M61's log)",
+   "mem_mb": 150
+  },
+  {
+   "name": "m61_an9_35_k25112",
+   "file": "m61_an9_35_k25112.ms",
+   "sha256": "023c599eb45145615702c291c96ff4a7c2bc4dc6fb3411fd1770befdc8efc6f9",
+   "family": "pipeline (M61)",
+   "char": 65521,
+   "variables": [
+    "a2v",
+    "a3v",
+    "s1v",
+    "nr2",
+    "nr3",
+    "zt"
+   ],
+   "profiles": [
+    "g2"
+   ],
+   "known": {
+    "status": "basis",
+    "g2": "1febed768874230475bc26df1cc34bd6087c39f7e226973aa89033ccddf8d376",
+    "g1": "cb2a456c2c9ee1983e103db611b97c5a40902bf5fdbbc0de978d57dd9611cfb6",
+    "vdim": 6760,
+    "dim": 0,
+    "source": "Singular std; vdim: M61 result.md items 2-3 (= 20 x 338 or 8 x 1124, the Kummer degree; swarm/M61/runs/log_ctrl*)"
+   },
+   "note": "swarm/M61/chart61.py --spec plane --chart AN --ratio 1 --stage 9 --at h0=3,g0=5 --kummer a2v=2,a3v=5,s1v=1,nr2=1,nr3=2 (sha256 023c599eb451.. = M61's log)",
+   "mem_mb": 150
+  },
+  {
+   "name": "m61_an9_35_s2n2",
+   "file": "m61_an9_35_s2n2.ms",
+   "sha256": "6791a2fbc48c135f62ea59ca57ae6c8474bf42f39eb2a3e0768ead69ccb8ab63",
+   "family": "pipeline (M61)",
+   "char": 65521,
+   "variables": [
+    "a2v",
+    "a3v",
+    "s1v",
+    "nr2",
+    "nr3",
+    "zt"
+   ],
+   "profiles": [
+    "g2",
+    "g1-m300-l44"
+   ],
+   "known": {
+    "status": "basis",
+    "g2": "01877943d154ebddfe737890cbf38fcb6dd43ab0611abb2924d29ef3faadf7c7",
+    "g1": "f1d298bda935f0afa3897c7cab0e6e214a3439f843c43e96f9d894729f508e2c",
+    "vdim": 1352,
+    "dim": 0,
+    "source": "Singular std; vdim: M61 result.md items 2-3 (= 4 x 338 or 8 x 1124, the Kummer degree; swarm/M61/runs/log_ctrl*)"
+   },
+   "note": "swarm/M61/chart61.py --spec plane --chart AN --ratio 1 --stage 9 --at h0=3,g0=5 --kummer s1v=2,nr2=2 (sha256 6791a2fbc48c.. = M61's log)",
+   "mem_mb": 150
+  },
+  {
+   "name": "m61_b9g6_k222",
+   "file": "m61_b9g6_k222.ms",
+   "sha256": "13ab990ec9a8729a4f74269e364679d163f3cd2decdf93589e815045ec5b3755",
+   "family": "pipeline (M61)",
+   "char": 65521,
+   "variables": [
+    "h0",
+    "a2v",
+    "a3v",
+    "nr2",
+    "nr3",
+    "zt"
+   ],
+   "profiles": [
+    "g2-m300-t4-x2"
+   ],
+   "known": {
+    "vdim": 8992,
+    "dim": 0,
+    "source": "vdim: M61 result.md items 2-3 (=  x 338 or 8 x 1124, the Kummer degree; swarm/M61/runs/log_ctrl*)"
+   },
+   "note": "swarm/M61/chart61.py --spec g0=6 --chart B --ratio 1 --stage 9 --kummer a2v=2,a3v=2,nr3=2 (sha256 13ab990ec9a8.. = M61's log)",
+   "mem_mb": 400
+  },
+  {
+   "name": "pcross_L9_base_65521",
+   "file": "pcross_L9_base_65521.ms",
+   "sha256": "c0ebd95150b8187d0d91cd94b7d6fe84f36e01536bbde3996d553ae302837d5b",
+   "family": "pipeline (pcross)",
+   "char": 65521,
+   "variables": [
+    "a2",
+    "a3",
+    "a4",
+    "a5",
+    "nr2",
+    "nr3",
+    "ni2"
+   ],
+   "profiles": [
+    "g2",
+    "g1"
+   ],
+   "known": {
+    "status": "basis",
+    "g2": "b27342dbc3b672aa1a5a1fef973ef4d77e6ec0558afb9377c37e86c3afd58546",
+    "g1": "839533fb100b9ccc636152bf87c4c76d49525f396a6d4d5969fe188dfb52a626",
+    "vdim": null,
+    "dim": 4,
+    "source": "Singular std; M61 runs/pts61_65521.txt (nr2: L9 vdim 338, L10 unit)"
+   },
+   "note": "qslib.engines.axis L=9 iia at (h0,g0)=(5203,17306) mod 65521 (sha256 c0ebd95150b8..)",
+   "mem_mb": 200
+  },
+  {
+   "name": "pcross_L9_nr2_65521",
+   "file": "pcross_L9_nr2_65521.ms",
+   "sha256": "b9a264e08bba0672e59e43fabc51957ff67ad908e212618abbe241caa6987e50",
+   "family": "pipeline (pcross)",
+   "char": 65521,
+   "variables": [
+    "zt",
+    "a2",
+    "a3",
+    "a4",
+    "a5",
+    "nr2",
+    "nr3",
+    "ni2"
+   ],
+   "profiles": [
+    "g2",
+    "g2-l44",
+    "g1-m300-l44",
+    "P1"
+   ],
+   "known": {
+    "status": "basis",
+    "g2": "58a888fd738c3f9a4af0277285303010f2057c143250160ef355e8690fda7d6d",
+    "g1": "877761269d5ed256f716de53b934f9ee6d7f8617532b78f05fcfbb7c1f52b7d1",
+    "vdim": 338,
+    "dim": 0,
+    "source": "Singular std; M61 runs/pts61_65521.txt (nr2: L9 vdim 338, L10 unit)"
+   },
+   "note": "qslib.engines.axis L=9 iia at (h0,g0)=(5203,17306) mod 65521 (sha256 b9a264e08bba..)",
+   "mem_mb": 200
+  },
+  {
+   "name": "pcross_L10_base_65521",
+   "file": "pcross_L10_base_65521.ms",
+   "sha256": "2b8d8fb503c093b788dbf4d47cf0299de07e495c13caa7e0daf0c2e04a441111",
+   "family": "pipeline (pcross)",
+   "char": 65521,
+   "variables": [
+    "a2",
+    "a3",
+    "a4",
+    "a5",
+    "a6",
+    "nr2",
+    "nr3",
+    "ni2"
+   ],
+   "profiles": [
+    "g2",
+    "solve"
+   ],
+   "known": {
+    "status": "basis",
+    "g2": "d2db9f89fbb0e57dff48d82954fdfeb4fac2a3c228ff5376303922e2c82564c4",
+    "g1": "beac932faaba349044ba0d72b5d421d7c9dd7c3e8a655714a8e89034cfa7644a",
+    "vdim": null,
+    "dim": 5,
+    "source": "Singular std; M61 runs/pts61_65521.txt (nr2: L9 vdim 338, L10 unit)"
+   },
+   "note": "qslib.engines.axis L=10 iia at (h0,g0)=(5203,17306) mod 65521 (sha256 2b8d8fb503c0..)",
+   "mem_mb": 200
+  },
+  {
+   "name": "pcross_L10_nr2_65521",
+   "file": "pcross_L10_nr2_65521.ms",
+   "sha256": "215c2fb8267ae178f1bc1701c5d14a1cf5eb07d8f676944d5b50e9ffec3c4d75",
+   "family": "pipeline (pcross)",
+   "char": 65521,
+   "variables": [
+    "zt",
+    "a2",
+    "a3",
+    "a4",
+    "a5",
+    "a6",
+    "nr2",
+    "nr3",
+    "ni2"
+   ],
+   "profiles": [
+    "g2",
+    "g2-l44",
+    "g1-m300-l44"
+   ],
+   "known": {
+    "status": "unit",
+    "g2": "unit",
+    "g1": "unit",
+    "vdim": 0,
+    "dim": -1,
+    "source": "Singular std; M61 runs/pts61_65521.txt (nr2: L9 vdim 338, L10 unit)"
+   },
+   "note": "qslib.engines.axis L=10 iia at (h0,g0)=(5203,17306) mod 65521 (sha256 215c2fb8267a..)",
+   "mem_mb": 200
+  },
+  {
+   "name": "m52_ptANr_h0_3_g0_5",
+   "file": "m52_ptANr_h0_3_g0_5.ms",
+   "sha256": "bb8b7be1e5b40937f1a0f8e93894a70504113dab981ec9dbdc0dbd717ae3742f",
+   "family": "pipeline (M52)",
+   "char": 65521,
+   "variables": [
+    "a2v",
+    "a3v",
+    "s1v",
+    "nr2",
+    "nr3",
+    "zt"
+   ],
+   "profiles": [
+    "g2",
+    "g1-m300-l44"
+   ],
+   "known": {
+    "status": "unit",
+    "g2": "unit",
+    "g1": "unit",
+    "vdim": 0,
+    "dim": -1,
+    "source": "Singular std; M52 NOTES: chart units at points"
+   },
+   "note": "swarm/M52/work/ptANr_h0_3_g0_5.ms (M52's chart.py at (3,5))",
+   "mem_mb": 200
+  },
+  {
+   "name": "m52_ptBr_h0_3_g0_5",
+   "file": "m52_ptBr_h0_3_g0_5.ms",
+   "sha256": "8eba70f905b831f72acc6466e04b56a6e2d8cbf8f93d179a5a2c643c6b166d49",
+   "family": "pipeline (M52)",
+   "char": 65521,
+   "variables": [
+    "a2v",
+    "a3v",
+    "nr2",
+    "nr3",
+    "zt"
+   ],
+   "profiles": [
+    "g2",
+    "g1-m300-l44"
+   ],
+   "known": {
+    "status": "unit",
+    "g2": "unit",
+    "g1": "unit",
+    "vdim": 0,
+    "dim": -1,
+    "source": "Singular std; M52 NOTES: chart units at points"
+   },
+   "note": "swarm/M52/work/ptBr_h0_3_g0_5.ms (M52's chart.py at (3,5))",
+   "mem_mb": 200
+  }
+ ]
+}

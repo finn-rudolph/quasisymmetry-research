@@ -1,0 +1,44 @@
+Referee of M91, 11-25 13:51: SW_MEM_GB=2 swarm/sw run M91 -m qslib.msolve suite --test swarm/M91/review/fault_msolve.py (cores 12-15)
+msolve master suite (M91); manifest sha256 36d8fe8b0645fb82; 46 cases; host workstation; cpu 13th Gen Intel(R) Core(TM) i9-13900H (build type v3); 2026-11-25 13:52
+ref : 0.11.0     /usr/bin/msolve  sha256 d46d1e03f9dd7f7b  fingerprint f244ddba813f4f5a  libs libflint,libgmp,libmpfr,libneogb
+test: 0.11.0+dev ~/Code/mhd/swarm/M91/review/fault_msolve.py  sha256 50df0df5c6447b30  fingerprint 5f5f4888d0052857  libs 
+family                  cases  checks  failures
+Bezout                      6      80         2
+fat point                   3      52         0
+over Q                      3      31         2
+parser pins                41      82         1
+pipeline (M52)              2      16         0
+pipeline (M61)              5      44         2
+pipeline (pcross)           4      43         2
+planted point               8     175         7
+planted points              6     134         9
+positive dim.               3      43         0
+unit                        6      79         0
+msolve runs: ref 224 (48 s), test 218 (40 s); wall 74 s
+FAIL pt1_n4d3_2147483629 [g1] basis = known (sha256 7ca22eec1023): differs: test
+FAIL pt1_n4d3_2147483629 [g1] test = reference: differs: test
+FAIL pt1_n4d3_2147483629 [g1] vdim = 1: test 0
+FAIL ptk_n4k20_65519 [e3] basis = known (sha256 c22e1ee114d7): differs: test
+FAIL ptk_n4k20_65519 [e3] test = reference: differs: test
+FAIL ptk_n4k20_65519 [e3] elimination ideal = known: differs: test
+FAIL ptkg_n3k12_65521 [P1] test = reference (dimension, degree, points, orbits): differs: test; ref (0, 9, 9, (1, 1, 1, 1, 1, 1, 1, 1, 1))
+FAIL ptkg_n3k12_65521 [P1] dimension = 0: test
+FAIL ptkg_n3k12_65521 [P1] degree = vdim 9: test
+FAIL ptkg_n3k12_65521 [P1] distinct solutions = 9: test
+FAIL ptkg_n3k12_65521 [P1] orbit degrees = known: test
+FAIL ptkg_n3k12_65521 [P1] rational solutions = the 9 planted points: test
+FAIL ptk1_n3k12_65521 [g2-l44] basis = known (sha256 ed9ef9abbb9e): differs: test
+FAIL ptk1_n3k12_65521 [g2-l44] test = reference: differs: test
+FAIL ptk1_n3k12_65521 [g2-l44] vdim = 1: test 0
+FAIL ptk1_n3k12_65521 [g2-l44] the 1 known zeros are zeros of the basis: fails: test says UNIT
+FAIL bez_2223_65521 [g2-t4-x2] basis = known (sha256 4e537bbbcfd0): differs: test (repeat)
+FAIL bez_2223_65521 [g2-t4-x2] test = reference: differs: test (repeat)
+FAIL q_bez_222 [g2] basis = known (sha256 aba2e358d15c): differs: test
+FAIL q_bez_222 [g2] test = reference: differs: test
+FAIL m61_an9_35 [g2] basis = known (sha256 4b4b19976317): differs: test
+FAIL m61_an9_35 [g2] test = reference: differs: test
+FAIL pcross_L9_base_65521 [g1] basis = known (sha256 839533fb100b): differs: test
+FAIL pcross_L9_base_65521 [g1] test = reference: differs: test
+FAIL pitfall like-terms [test] test: misread: got refused
+RESULT: FAIL (779 checks, 25 failures)
+suite rc=1

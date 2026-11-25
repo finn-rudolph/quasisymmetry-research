@@ -1,4 +1,4 @@
-Last updated 2026-11-25 10:54 by the short referee of M92's prior-art check (Claude Opus 5.5)
+Last updated 2026-11-25 13:52 by the referee of M91 (Claude Opus 5.5)
 
 # Round 11: ideas and unexplained regularities
 
@@ -184,6 +184,33 @@ None carried. The rerun with msolve master and DMTCP that a goal needs (R10 I59)
   appear in normal runs); 15 min.
 - State: open (orchestrator or the next qslib change).
 
+### I77. The master suite at production thread counts and on every node model of a build (source: `swarm/M91/result.md` Sec. 6-7, `REVIEW.md`)
+
+- Idea: add a `-t 16` (and `-t 32`) determinism profile on the preprocessing-heavy inputs (M61's 8992 control, pcross)
+  and run the suite once on an Intel v3 node (Xeon Gold 6230) and an AMD EPYC 7352 node: the suite ran at most 4
+  threads, while production runs use 16-32 and master's parallel symbolic preprocessing is its newest code; the v3
+  build's pass was on an EPYC 7543 only.
+- First test: one 16-core job per node model with `--cases 'm61|pcross'` and a `t16` profile (minutes each).
+- State: open.
+
+### I78. Admit 0.11.0 by a reference fingerprint, not by its version text (source: `swarm/M91/REVIEW.md` Errors 2)
+
+- Idea: `msolve.admit` accepts a binary as "the 0.11.0 release" when its `-V` and help text look like 0.11.0; the pass
+  records already hold each machine's reference fingerprint (`ref.fingerprint`), so 0.11.0 could be admitted only
+  with a recorded fingerprint, closing the `LD_LIBRARY_PATH` swap on the workstation. Cost: a library update refuses
+  0.11.0 too until the suite is rerun; jobs that name `msolve` on PATH (M86's `job.sh`) must then run in the recorded
+  environment.
+- First test: the change plus the stub tests of `test_msolve_suite.py` (30 min); check every running driver's
+  environment first.
+- State: open (orchestrator; not urgent: the cluster's builds load their libraries by RPATH).
+
+### I79. A fingerprint registry for Singular (source: `swarm/M91/result.md`, ideas)
+
+- Idea: the same pattern for `qslib.singular`, whose runs also decide statements: record Singular's binary and
+  libraries (factory, flint, gmp) with a pass of a small suite, refuse others.
+- First test: none run; `build_identity` works on any dynamic binary (minutes to try on the workstation's Singular).
+- State: open.
+
 ## Unexplained regularities (ledger)
 
 ### U2. Stage 9 fails on exceptional sets and stage 10 repairs it: why, and why is stage 10 empty? (source: R10 U2)
@@ -234,4 +261,13 @@ None carried. The rerun with msolve master and DMTCP that a goal needs (R10 I59)
   prod w = 1, 2, 4, 8) although its point count grows with prod w. Measured, one run each.
 - Why it matters: a reason (e.g. the Newton profile of the rows: pure parameter monomials in 22 of 23 DRL top forms,
   M61 REVIEW verdict 14) would predict a plane's vector instead of measuring it on lines (I75).
+- State: unexplained.
+
+### U33. msolve's `-P 1` at p = 2147483629 takes more than 1.2 GB on tiny systems (source: `swarm/M91/result.md`, observations)
+
+- Observation: `-P 1` on systems with 1, 10 and 24 solutions at 2147483629 grew past the 1.17 GB cap within 1-2 s on
+  both builds, while `-g 2` at the same prime needs 24 MB (`swarm/M91/runs/measure_ws.txt` lines 38-39, 115-116,
+  201-202; workstation, one run each).
+- Why it matters: solve mode at a 31-bit prime cannot run in the shared workstation budget and is not in the suite;
+  probably a table sized by the prime (not checked).
 - State: unexplained.

@@ -1,4 +1,4 @@
-Last updated 2026-11-25 10:55 by the short referee of M92's prior-art check (Claude Opus 5.5)
+Last updated 2026-11-25 13:52 by the referee of M91 (Claude Opus 5.5)
 
 # Knowledge reviews
 
@@ -646,3 +646,18 @@ One row per entry touched.
 | K88 | M | new (index line) | E_A is E_T's trace on s = 0 (outline), with a certified real point in D_ell,0 and of the order of 5e4 complex points (heuristic): no small finite job (verdicts 1-3) |
 | INDEX | - | next free entry K89 | K88 added |
 | attempts.md | A | header sentence of the (ii-a) first target rewritten; new line (M92) | I70 tried by the prior-art check; premise refuted |
+
+## Referee of M91 (25 Nov)
+
+By the referee of M91 (`swarm/M91/REVIEW.md`; the msolve master suite, master as the fail-closed default). One row per
+entry touched.
+
+| Entry | File | Action | Reason |
+|---|---|---|---|
+| K81 | T | rewritten (the suite-and-tooling bullet, Scope's "not measured", Evidence; index line) | master is the default of qslib and the drivers, run only with a fingerprint pass of M91's suite (PASS on ws, v3, spr, znver4; reproduced, nine injected faults caught: REVIEW verdicts 1-3); gen_solve's header has the build since M90 |
+| K44 | T | rewritten (title, Lesson, Scope, Evidence; index line; pitfall bullet) | master's `-S` = 0.11.0's on three toys at two primes, and both saturate one of them ((xy - x, xz - 2x; x) -> (y - 1, z - 2)): "returns the first k-1 polynomials" was too strong (REVIEW verdict 7, reproduced) |
+| K39 | T | rewritten (Scope, Evidence; index line; pitfall bullet) | master also misreads exponents >= 65536 and a non-prime characteristic (13 forms), and its column is pinned by the suite since M91 (REVIEW verdict 1) |
+| K82 | T | one sentence (Lesson bullet), index line, pitfall bullet | the driver now refuses to continue a directory without a cmd file unless `MSOLVE_VER` is given (this review's fix; REVIEW Errors 3) |
+| K89 | T | new (index line; pitfall bullet "Cluster jobs") | OpenMP spin-wait of master at 16 threads on AMD EPYC 7352 nodes, 12-22x, removed by `OMP_WAIT_POLICY=PASSIVE` (M88/W11H3T, W11H3L logs; REVIEW verdict 5) |
+| INDEX | - | next free entry K90 | K89 added |
+

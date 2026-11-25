@@ -1,4 +1,4 @@
-Last updated 2026-11-24 20:14 by the referee of M90 (Claude Opus 5.5)
+Last updated 2026-11-25 13:52 by the referee of M91 (Claude Opus 5.5)
 
 # qslib: the shared library of the quasisymmetry project
 
@@ -27,12 +27,13 @@ mathematics of its own.
 
 | Module | What | Needs |
 |---|---|---|
-| `qslib.msolve` | strict msolve input format: writer, linter; runner (with provenance); answer parser; `vdim`; `-P 1` parametrisations and Galois orbits | standard library (numpy in `vdim`, python-flint in `galois_orbits`) |
+| `qslib.msolve` | strict msolve input format: writer, linter; runner (with provenance; by default this machine's msolve master build, run only with a pass of the master suite); answer parser; `vdim`; `-P 1` parametrisations and Galois orbits | standard library (numpy in `vdim`, python-flint in `galois_orbits`) |
+| `qslib.msolve_suite` | the master suite: a master build against 0.11.0 on systems with known answers (`data/msolve_suite/`), parser pins; records passes in `msolve_passes.jsonl` | standard library, sympy (parser pins), numpy, python-flint |
 | `qslib.singular` | Singular: fail-closed runner, polynomials as Singular text, `check_basis` ((G'1)-(G'3)) | standard library, Singular |
 | `qslib.exact` | rationals, residues mod p, rational reconstruction, primality, sympy <-> flint; prime lists, CRT, multi-modular reconstruction with hold-out primes, Pade mod p | sympy / python-flint only in the converters and in `rational_function` |
 | `qslib.lanes` | import an engine from a lane directory by path, pinned by sha256 | standard library |
 | `qslib.acceptance` | acceptance tests of `PROBLEM_STATEMENT.md` for a closed-form candidate | jax, numpy |
-| `qslib/cluster/gen_solve.sh` | generic cluster driver: generator, then msolve on each target, honest exit status | bash, python3, msolve |
+| `qslib/cluster/gen_solve.sh` | generic cluster driver: generator, then msolve on each target, honest exit status | bash, python3, an admitted msolve build |
 | `qslib.engines` | reference jet engines: `pline`, `pcross`, `axis` (M35: symmetry line and axis-type point, vacuum and pressure), `jetsys` (M36: generic points of U) | python-flint (`jetsys`: numpy) |
 
 Scripts run from the repository root (`swarm/sw run` puts it on `PYTHONPATH`): `from qslib import msolve`.
@@ -51,6 +52,8 @@ info = msolve.write_input("swarm/M41/runs/ax_p65521_nr2.ms", polys, 65521,
 # info.variables, info.n_polys, info.dropped_variables (unused ones are not declared), info.sha256
 
 run = msolve.run_msolve(info.path, timeout=600, mode="g2", threads=4, max_pairs=2000)   # timeout is required
+# runs this machine's msolve master build; BuildError (a ValueError) if it has no pass of the master suite
+# ("Which msolve runs" below); executable="/usr/bin/msolve" names the 0.11.0 release explicitly
 ans = run.answer                    # run.returncode, run.seconds, run.max_rss_kb, run.rlimit_as, run.timed_out
 if not ans.ok:                      # crash, kill, timeout, empty / truncated output, rejected input
     ...                             # NO ANSWER: not a result.  ans.reason says why
@@ -66,8 +69,7 @@ msolve.read_answer("cluster/x.answer", mode="g1")       # the same Answer for a 
 # provenance: print this line, not your own, so that every log names the input and the build
 run.summary()      # 'BASIS (g2, 7 elements); input sha256 1f0c3a..; msolve 0.11.0 /usr/bin/msolve; 1.2 s; peak 0.05 GB'
 run.input_sha256, run.executable_path, run.version     # version: '0.11.0', or '0.11.0+dev' for master (-V says 0.11.0)
-msolve.run_msolve(path, timeout=600, elim=2, elim_drl=0,
-                  executable=os.path.expanduser("~/opt/msolve-master-v3/bin/msolve"))   # no ~ expansion inside
+msolve.run_msolve(path, timeout=600, elim=2, elim_drl=0)   # master's default --elim-drl 2 is another computation
 #   --elim-drl k: development builds only (ValueError for 0.11.0); master's default changes -e runs; 0 = 0.11.0's
 ```
 
@@ -78,7 +80,11 @@ Command line (exit status in brackets):
     python -m qslib.msolve run FILE --timeout S [--mode ..] [--threads N] [--pairs M] [--elim K] [--elim-drl K]
                                                            [3 for NO ANSWER, also for an option the binary lacks]
     python -m qslib.msolve version [--msolve EXE]          prints e.g. '0.11.0+dev ~/opt/msolve-master-v3/bin/msolve'
-                                                           ($HOME as ~)  [3 if msolve cannot be run]
+                                                           ($HOME as ~)  [3 if msolve cannot or may not run]
+    python -m qslib.msolve which [--msolve EXE]            the absolute path of the msolve that runs (drivers)
+                                                           [3 and the reason if none may run]
+    python -m qslib.msolve suite [--ref EXE] [--test EXE] [--record [FILE]] [--log FILE] [--workers N]
+                                                           the master suite  [0 PASS, 1 FAIL, 3 a binary cannot run]
 
 `run` prints per target the input's sha256, the lint verdict, the command, a line `msolve: <build> <binary>`, exit
 status, time, peak memory and the head of the answer.
@@ -87,6 +93,62 @@ status, time, peak memory and the head of the answer.
 as "not the unit ideal". `run_msolve` lints the input first (an input with errors is not run), removes a stale output
 file, sets `OMP_NUM_THREADS` for the child, kills the process group at the timeout, and accepts the output only if
 msolve exited with status 0 and the output is complete (as many elements as its header announces, closed by `]:`).
+
+### Which msolve runs: the machine's master build, admitted by the master suite
+
+The user's decision (25 Nov, `rules/CLUSTER.md`): msolve master (commit 0ae16f24) is the build for every run, trusted
+like 0.11.0 for each build that has passed the master suite; the tooling enforces it, nobody needs to remember it.
+- Default (`run_msolve(executable=None)`, the command lines, `gen_solve.sh`, the drivers in `swarm/ORCH/cluster/` and
+  `swarm/M84/cluster/`): this machine's master build, `$MSOLVE_PREFIX` (default `~/opt`)`/msolve-master-<cpu>` on the
+  cluster (`cpu_type()`: znver4, spr or v3, as the drivers pick it) or `~/opt/msolve-master-ws` on the workstation
+  (`swarm/M91/build_master_ws.sh`). PATH plays no part.
+- It runs only if its **fingerprint** has a PASS line in `qslib/msolve_passes.jsonl` (written by `suite --record`):
+  sha256 of the binary and of the shared libraries that compute (`libneogb`, `libmsolve`, flint, gmp, mpfr) as the
+  loader resolves them now (`build_identity`). The binary alone would not do: both builds load a `libneogb.so.4`
+  (0.11.0's package from `/lib64`, master's from its prefix), so an `LD_LIBRARY_PATH` or a library update changes
+  the computation under an unchanged binary. Otherwise `BuildError` (a ValueError; `run` prints NO ANSWER (refused),
+  exit status 3; drivers exit 1 or 5 before running anything), with the command that runs the suite.
+- Named explicitly (`executable=`, `--msolve`, `gen_solve.sh -M`, `MSOLVE_VER=<ver>` in `msolve_job.sbatch` and
+  `msolve_ckpt.sbatch`): a build with a pass, or the 0.11.0 release (the suite's reference; its help text has no
+  `--elim-drl`). Anything else is refused; `require_pass=False` (the suite, tests with stand-ins) skips the check.
+  0.11.0 is recognised by its version and help text, not by a fingerprint: an `LD_LIBRARY_PATH` that puts master's
+  `libneogb.so.4` under `/usr/bin/msolve` is not detected (the cluster's builds load their libraries by RPATH, which
+  `LD_LIBRARY_PATH` does not override). `msolve` on PATH is whatever the job put there: master in jobs of the current
+  `shell_job.sbatch`, 0.11.0 in jobs submitted before 25 Nov.
+- `$QSLIB_MSOLVE_REGISTRY` names one more registry file (tests; a pass not yet committed).
+- `run_msolve(max_rss_gb=...)` kills a run above that resident memory (NO ANSWER, 'memory cap'); the suite uses it.
+- `OMP_WAIT_POLICY=PASSIVE` for every msolve run (`run_msolve`, `gen_solve.sh` and the cluster drivers) unless the
+  caller set a policy: with OpenMP's default (active) policy master's idle threads spin, and at 16 threads on an AMD v3
+  node the pair update took 84 % of a 51 s run that took 4.3 s with PASSIVE (M88/W11H3T, `rounds/R11/JOBS.md`); spr
+  nodes 2.2-3.8 s either way. It changes speed, not answers. `Run.omp_wait_policy` and the `run` line record it.
+
+The suite (`qslib/msolve_suite.py`, data `qslib/data/msolve_suite/`, built by `swarm/M91/make_suite.py`):
+
+    SW_MEM_GB=2 swarm/sw run <ID> -m qslib.msolve suite            # this machine's master build against its 0.11.0
+    SW_MEM_GB=2 swarm/sw run <ID> -m qslib.msolve suite --record   # the same; on PASS append its registry line
+    ... suite --test EXE --ref EXE --cases REGEX --no-pitfalls     # a partial run (never recorded)
+
+Measured on the workstation (25 Nov): 46 inputs (36 not the unit ideal), 318 msolve runs on them and 125 for the
+parser pins, 779 checks, 65-72 s wall on 4 cores; every run is capped at its case's `mem_mb` (twice the peak measured with `swarm/M91/measure_suite.py`; the
+largest 400 MB) and the scheduler keeps the sum of the running caps under `--mem-mb` (default 1500), so the suite
+never holds more than that (largest peak seen 183 MB). Solve mode at the 31-bit prime 2147483629 took more than
+1.2 GB within a second on both builds, even for 10 points: it is not in the suite (do not run it on the workstation).
+
+It runs these inputs with known answers under 15 option profiles on both builds and compares the reduced
+Groebner bases exactly (made monic and sorted, sha256), the leading ideals, vdim, the known zeros, and in solve mode
+dimension, degree, distinct solutions, Galois orbit degrees and rational points; plus the parser pins (what each build
+does with the inputs the linter rejects). Known answers come from Singular (an independent engine), the construction
+(planted points, Bezout numbers, eliminants of planted points) and the lanes' counts (M61's vdim 338 / 5408 / 6760 /
+1352 / 8992, M52's orbit degrees), never from 0.11.0. Families: a single planted point in an overdetermined system
+(the dangerous case: a false `[1]` would exclude jets), Rabinowitsch targets vanishing at all zeros (unit) or at all
+but one (a near-unit, vdim 1), guards removing zeros, planted point sets in shape position with their eliminants, fat
+points, Bezout systems, positive-dimensional ideals, units, systems over Q, and our pipeline's inputs (M61's chart
+controls with Kummer weights and `zt`, pcross at a point, M52's charts at a point). Options: `-g 2`, `-g 1`, `-l 44`,
+`-m 300` and `-m 3`, `-t 4` twice (determinism), `-e k` (master with `--elim-drl 0` and its default), solve mode and
+`-P 1`; primes 65521, 65519, 32003, 251, 2147483629 and characteristic 0. Exit status 0 only if every check passes;
+the table names each failure. What it cannot see: scale (the code paths of runs of 100+ GB and hours of F4; the
+policy keeps a second prime for decisive steps), options and input shapes it does not run. Evidence of a PASS: the
+two builds agree with each other and with the known answers on these inputs.
 
 ### Reading `-P 1` answers: parametrisations and Galois orbits
 
@@ -209,7 +271,8 @@ identity or a 40-digit check in addition (`rules/COMMON.md`).
 
 Runs the generator, then msolve on each target (linted first) with the timeout, `-t $SLURM_CPUS_PER_TASK` and `-m`;
 prints per target sha256, the linter's verdict, the command, exit status, seconds, peak memory and the head of the
-answer. Exit status 0 only if every target has an answer; 1 if any target has none (timeout, crash, kill, empty or
+answer. It runs the machine's admitted master build ("Which msolve runs"; `-M EXE` names another admitted build or the
+0.11.0 release) and exits 1 before the generator if none may run. Exit status 0 only if every target has an answer; 1 if any target has none (timeout, crash, kill, empty or
 truncated output, missing, stale or rejected input); 2 if the generator failed. So `afternotok` fires and a
 "COMPLETED" job holds every answer. It finds `qslib` from its own location (no `PYTHONPATH` needed). Each target's
 block names the msolve build and binary (`msolve: 0.11.0+dev ~/opt/...`). The header line names them too once
@@ -280,9 +343,10 @@ line, separated by commas; a term is `[sign] integer [* var[^int]]...` with the 
 most once, no parentheses; like terms combined; every variable declared on line 1; in characteristic p integers only.
 Each line below was observed with msolve 0.11.0 and is pinned by `tests/test_msolve_live.py` (table
 `tests/msolve_cases.py`). "Silent" = exit status 0 and a complete, plausible answer. The column "master" is msolve
-master 0ae16f24 (the cluster's second build, `rules/CLUSTER.md`) on the same cases, run once by M84
-(`swarm/M84/runs/pitfalls_master.txt`, `swarm/M84/pitfalls_master.py`) and not pinned by a test: "refused" = exit
-status 1, no answer; "silent" = misread as by 0.11.0; "-" = not run on master. The linter stays mandatory for both.
+master 0ae16f24 (the default build since 25 Nov, `rules/CLUSTER.md`) on the same cases: M84's run
+(`swarm/M84/runs/pitfalls_master.txt`), pinned since M91 for every master build by the master suite (both columns,
+`MASTER_PITFALLS` and `EXTRA_PITFALLS` in `tests/msolve_cases.py`): "refused" = exit status 1, no answer; "silent" =
+misread as by 0.11.0. The linter stays mandatory for both.
 
 Silent misreadings (0.11.0):
 
@@ -301,8 +365,8 @@ Silent misreadings (0.11.0):
 | blank or comment line before the variables; `#` line in the body | `[1]` | header, syntax | refused (blank first line, `#` in the body) |
 | first-written coefficient of a polynomial >= 2^31 (char p) | truncated to 32 bits | coefficient-ge-2^31 | **silent** (2^31, 2^32 + 3, constant 2^31) |
 | any coefficient >= 2^63 (char p) | saturated at 2^63 - 1 | coefficient-ge-2^31 | **silent** (2^63, 2^64 + 9) |
-| exponent >= 65536 | modulo 65536 (`x^65536` = 1) | exponent | - |
-| characteristic not prime | computes "modulo" it | characteristic | - |
+| exponent >= 65536 | modulo 65536 (`x^65536` = 1) | exponent | **silent** (M91) |
+| characteristic not prime | computes "modulo" it | characteristic | **silent** (M91) |
 | `x/2-1` in characteristic 0 | `[1]` (`2/3*x`, `x-1/2` are read correctly there) | division | refused |
 
 Not silent, but no answer (0.11.0): empty list of polynomials (exit status 0, NO output); the polynomial `0`; a
@@ -338,8 +402,10 @@ Reading the answer (the details behind `rules/COMMON.md`, msolve; not re-tested 
   in (2^15, 2^16) is sound, a non-unit answer is not (`Run.probabilistic`). `-m <pairs>` caps the pairs per F4 matrix:
   same basis, less memory.
 - Locally, two symbolic parameters at stage 10 usually exceed 3 GB within minutes: prepare a cluster request.
-- Master (`0.11.0+dev`): record the binary (`Run.summary()`, `python -m qslib.msolve version`); for `-e` runs set
-  `--elim-drl` explicitly (`run_msolve(elim_drl=0)` is 0.11.0's computation; master's default 2 is another one).
+- Master (`0.11.0+dev`, the default build): record the binary (`Run.summary()`, `python -m qslib.msolve version`); for
+  `-e` runs set `--elim-drl` explicitly (`run_msolve(elim_drl=0)` is 0.11.0's computation; master's default 2 is
+  another one). `-S` (F4SAT) behaves as in 0.11.0 (K44; M91): refused below 2^16 ("prime field of too low
+  characteristic"), at 31-bit primes sometimes unsaturated ((xy; x) -> (xy), exit 0), sometimes right: never use it.
 - `-P 1` answers: "Reading `-P 1` answers" above (sign, reordered and added variables, multiplicities).
 - Singular as the second engine: it reads `x^2/3` as `x^(2/3)` and carries on after an error; use `qslib.singular`
   (`poly` writes `(2/3)*x^2`; `run` fails closed on `?` lines and fatal texts).
@@ -350,25 +416,29 @@ Reading the answer (the details behind `rules/COMMON.md`, msolve; not re-tested 
     MALLOC_ARENA_MAX=2 swarm/sw run <ID> -m pytest -q qslib/tests --deselect qslib/tests/test_engines.py   # 45 s
     python -m pytest -q qslib/tests/test_msolve_format.py                    # no msolve, no jax: under a second
 
-Measured: 240 tests in 172 s on two cores (11-24, before M90); 322 tests in 168 s on four cores (11-24, M90); most of
+Measured: 240 tests in 172 s on two cores (11-24, before M90); 322 tests in 168 s on four cores (11-24, M90); 335
+in 303 s, 337 in 307 s on four cores (11-25, M91: the master suite inside takes about 70 s); most of
 the time is `test_engines.py`.
 
 JAX under a 3 GiB address-space limit aborts unless malloc arenas are
 capped; `qslib.acceptance` does this itself at its first use of JAX, the variable covers scripts that use JAX before.
-Tests that need msolve or Singular are skipped where these are not installed; the tests named "pitfall" pin msolve
-0.11.0 and are skipped for another version (then re-run the probes and update the table above). The pin is keyed on
-the binary: msolve master also answers `-V` with 0.11.0, and `msolve_version` reports a build whose help text lists
-`--elim-drl` as '0.11.0+dev', so with master on PATH the pitfall tests are skipped, not run against it.
+Tests that need msolve or Singular are skipped where these are not installed. The live tests run the library's
+default, this machine's master build; without a pass of the master suite they fail with BuildError (run the suite,
+"Which msolve runs"). The tests named "pitfall" pin msolve 0.11.0 and run on this machine's 0.11.0 release, named
+explicitly (`msolve_suite.reference_executable()`); master's column of the table is pinned by the suite. The pin is
+keyed on the binary: master also answers `-V` with 0.11.0, and `msolve_version` reports a build whose help text lists
+`--elim-drl` as '0.11.0+dev'.
 
 | File | Tests |
 |---|---|
 | `tests/test_exact.py` | `qslib.exact`; primality against flint, conversions round trip; CRT, `reconstruct` (random rationals back exactly; too few primes; a wrong hold-out residue, an unlucky or missing 65521, a key only at a hold-out prime: not ok), Pade (a known function back, a planted wrong sample refused) |
 | `tests/test_msolve_format.py` | parser, linter (every code), writer (round trips, fault injection of the self-check), answer parser (every NO ANSWER case), `vdim`, command line; `-P 1` outputs (char p, char 0, added `A`, zero numerator, malformed ones) |
+| `tests/test_msolve_suite.py` | canonical forms and profiles; the build policy with stand-ins (no master build, no pass, a FAIL line, a changed binary, an explicit 0.11.0 / dev / other version, `require_pass=False`); a swapped `libneogb` changes the fingerprint (workstation); the whole suite on this machine's builds; fault injection (a build that answers `[1]` on one planted point fails, no record); the registry's lines |
 | `tests/test_msolve_live.py` | writer -> msolve = Singular `std` at two primes and over Q; tolerated inputs; the pitfall table; runner (crash, spin, timeout, stale and truncated output, the `OMP_NUM_THREADS` trap); provenance (hash, binary, a stub master build, `--elim-drl` refused for 0.11.0, bounded probes); parametrisations (the sign, rational points and a quadratic orbit, a double root, an added variable, reordering, empty, positive-dimensional, over Q, truncated) |
 | `tests/test_singular.py` | `qslib.singular`: errors, fatal texts (X41's log), early stop, spin, memory hog, exit status, signal, output limit; `poly` round trips through Singular (rationals, coefficients above 2^64); `check_basis` against msolve's bases (two primes and Q), a non-basis, a missing generator, over Q(t) |
 | `tests/test_lane_engines.py` | the sha256 pins of "Engines outside the library"; `qslib.lanes.load` |
 | `tests/test_acceptance.py` | helical, Solov'ev, Landreman fields; coordinate map against the Cartesian form; Killing defect on synthetic samples |
-| `tests/test_cluster_driver.py` | `gen_solve.sh` on tiny inputs: exit status 0 / 1 / 2, stale and rejected targets |
+| `tests/test_cluster_driver.py` | `gen_solve.sh` on tiny inputs: exit status 0 / 1 / 2, stale and rejected targets, the build in the header, no admitted build (exit 1 before the generator), `-M` with a registered stand-in |
 | `tests/test_engines.py` (+ `engine_checks.py`, `data/`) | the regression table of "Usage: `qslib.engines`"; flint-heavy checks in subprocesses; needs the lane directories `swarm/M31`, `swarm/M35/review_checks`, `swarm/M16` for the second engines (skipped without them); the `axis` command line exits 3 when it writes nothing |
 
 ## Exit status of the command lines

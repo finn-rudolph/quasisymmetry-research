@@ -1,4 +1,4 @@
-Last updated 2026-11-25 10:48 by the short referee of M92's prior-art check (Claude Opus 5.5)
+Last updated 2026-11-25 13:52 by the referee of M91 (Claude Opus 5.5)
 
 # Knowledge base: methods and tools
 
@@ -281,13 +281,15 @@ formats: `qslib/README.md`.
   hand-written ones included (K40).
 - Scope: msolve 0.11.0; master 0ae16f24 (K81) refuses 20 of the 30 silent cases of the table (exit status 1) and
   still misreads 10 silently (like terms, a zero coefficient not first, first-written coefficients >= 2^31, any >= 2^63)
-  plus one new: `y-1+0*x` in characteristic 0 (0.11.0 spun there); the lint stays mandatory for both builds (column
-  "master" of the table in `qslib/README.md`; one run, not pinned by a test). The linter is conservative; it cannot
-  see a generator bug that is valid syntax (a truncated file, a missing comma before a negative term: warnings only).
-- Evidence: exact (probes pinned by tests; referee reran 30 probes and the full lint); master: one run of the 38 cases
-  (`swarm/M84/runs/pitfalls_master.txt`, the same table on two node types). Source: M39 `result.md` Sec. 2,
-  `qslib/README.md`, `swarm/M39/REVIEW.md`, `swarm/M84/REVIEW.md` verdict 4; added 2026-11-18 by the referee of M39;
-  rewritten 2026-11-23 by the referee of M84
+  plus one new: `y-1+0*x` in characteristic 0 (0.11.0 spun there), and, as 0.11.0 does, exponents >= 65536 and a
+  non-prime characteristic (M91); the lint stays mandatory for both builds (column "master" of the table in
+  `qslib/README.md`). The linter is conservative; it cannot see a generator bug that is valid syntax (a truncated
+  file, a missing comma before a negative term: warnings only).
+- Evidence: exact (probes pinned by tests; referee reran 30 probes and the full lint); master: M84's run of the 38
+  cases (`swarm/M84/runs/pitfalls_master.txt`), pinned since M91 for every master build by the master suite (41 rows,
+  both builds; PASS on four builds). Source: M39 `result.md` Sec. 2, `qslib/README.md`, `swarm/M39/REVIEW.md`,
+  `swarm/M84/REVIEW.md` verdict 4, `swarm/M91/REVIEW.md`; added 2026-11-18 by the referee of M39; rewritten 2026-11-25
+  by the referee of M91
 
 ### K40. A shared library is a common-mode failure
 - Lesson: when two engines both write, run and read msolve through `qslib`, a bug in the writer, runner or parser
@@ -317,22 +319,25 @@ formats: `qslib/README.md`.
 - Evidence: exact (substitution, pinned by tests). Source: `swarm/M90/result.md` Sec. 6, `swarm/M90/REVIEW.md`
   verdict 4, `swarm/M90/review/ref_param.py`; added 2026-11-24 by the referee of M90
 
-### K44. msolve 0.11's `-S` (F4SAT) does not saturate; `-q 1` (signatures) refuses or crashes
-- Lesson: with `-S` and `-g 1` or `-g 2`, msolve 0.11 returns the reduced basis of the first k-1 polynomials,
-  unsaturated, with exit 0. Examples: (xy; x) -> (xy), (x^2 - x, y; x) -> (y, x^2 - x). With `-g 0` the output is
-  empty. A non-unit `-S` answer says nothing about the saturation. Use an explicit inverse (Rabinowitsch).
+### K44. msolve's `-S` (F4SAT) does not reliably saturate (0.11 and master); `-q 1` (signatures) refuses or crashes
+- Lesson: with `-S` and `-g 1` or `-g 2`, msolve 0.11.0 and master 0ae16f24 return, with exit 0, sometimes the reduced
+  basis of the first k-1 polynomials, unsaturated: (xy; x) -> (xy), (x^2 - x, y; x) -> (y, x^2 - x); sometimes the
+  saturation: (xy - x, xz - 2x; x) -> (y - 1, z - 2). With `-g 0` the output is empty. A non-unit `-S` answer says
+  nothing about the saturation. Use an explicit inverse (Rabinowitsch).
   - `-q 1` (signature-based F4) refuses inhomogeneous input ("Input system must be homogeneous"), segfaults at start
     on our homogenised h0 = 1 line, and segfaults on three homogeneous quadrics in three variables at 32003, 65521,
     2^30 + 3 and 2^31 - 1, where `-q 0` gives the 6-element basis. Not usable from our builds; and homogenising our
     inputs costs more than a signature criterion could save (plain F4 on the homogenised line reached degree 25
     without an answer where the inhomogeneous line closes at degree 17 in 146 s).
 - Scope: `-S`: msolve 0.11.0 at 1073741827 and 2147483629, 4 toy ideals at both primes (X37) and 3 at 1073741827
-  (referee). `-S` refuses 65521 and 32003. It segfaulted on both large (AX) inputs within 6 s. `-q 1`: msolve 0.11.0
-  (algorithms assessment, 23 Nov; the toy at 65521 reproduced by the referee of M84); master's `-q` not tested.
+  (referee of X37); master (workstation build) and 0.11.0 on the three examples above at both primes, identical (M91,
+  reproduced by its referee). `-S` refuses 65521 and 32003 (both builds). It segfaulted on both large (AX) inputs
+  within 6 s (0.11.0). `-q 1`: msolve 0.11.0 (algorithms assessment, 23 Nov; the toy at 65521 reproduced by the
+  referee of M84); master's `-q` not tested.
 - Evidence: exact (reproducible). Source: X37 `check_sat.py`, `runs/toy_saturation.txt`, `REVIEW.md`; also in the msolve
   section of `rules/COMMON.md`; `rounds/R10/algorithms/README.md` Sec. 3.1 and Sec. 7, `logs/toy_q.ms`,
-  `logs/E_q1_m0_t4.txt`, `logs/H_hom_q1_t4.txt`; added 2026-11-19 by the referee of X37; rewritten 2026-11-23 by the
-  referee of M84
+  `logs/E_q1_m0_t4.txt`, `logs/H_hom_q1_t4.txt`; master: `swarm/M91/result.md` Sec. 3, `swarm/M91/REVIEW.md`; added
+  2026-11-19 by the referee of X37; rewritten 2026-11-25 by the referee of M91
 
 ### K60. msolve's pair cap and log: cap the pairs on dense cores, measure the cap at plane size; judge by CPU time
 - Lesson: on cores with dense rows, F4 rounds that select 1000+ pairs stall for minutes and gigabytes; `-m 300` removes
@@ -367,27 +372,38 @@ formats: `qslib/README.md`.
   - Master's `msolve -V` prints 0.11.0: record the build and the binary. `qslib.msolve.msolve_version` reports a
     build whose help lists `--elim-drl` as '0.11.0+dev' (so the pitfall tests pinned to 0.11.0 skip it); since M90
     every Run carries it (`Run.version`, `Run.executable_path`, `Run.summary()`), `python -m qslib.msolve run` prints
-    `msolve: <build> <binary>` per target and `python -m qslib.msolve version` both (gen_solve's header once
-    `swarm/M90/gen_solve.patch` is applied).
+    `msolve: <build> <binary>` per target and `python -m qslib.msolve version` both (so does gen_solve's header).
   - `-e` runs differ by default (`--elim-drl` on with at least as many equations as variables and more than one
     eliminated variable); `--elim-drl 0` is 0.11.0's computation (`run_msolve(elim_drl=0)`, refused for 0.11.0;
     gen_solve: `-x "--elim-drl 0"`).
-  - Unreleased code, trusted like 0.11.0 for builds that pass the master suite (M91; `rules/CLUSTER.md`): no 0.11.0
-    cross-check. The parser still misreads 11 forms silently (K39).
+  - Unreleased code, trusted like 0.11.0 for builds that passed the master suite (M91; `rules/CLUSTER.md`): no 0.11.0
+    cross-check. The suite (`python -m qslib.msolve suite`, about a minute) runs 46 inputs with known answers (36 not
+    the unit ideal: single planted points, near-units with one zero left, our pipeline's vdim controls) under 15
+    option profiles on both builds and compares whole reduced bases, leading ideals, vdim, known zeros and solve-mode
+    summaries, plus 41 parser pins; a referee's injected faults (a false `[1]` on a near-unit, one coefficient off,
+    a nondeterministic `-t 4` rerun, a dropped element) were all caught. PASS on the workstation build and on v3, spr,
+    znver4 (779 checks each). The tooling enforces the policy: qslib, `gen_solve.sh` and the drivers run the machine's
+    master build by default, and only if the fingerprint of the binary with its libneogb, flint, gmp and mpfr has a
+    PASS line in `qslib/msolve_passes.jsonl` (`python -m qslib.msolve which`); 0.11.0 only when named. A rebuild or
+    a changed library (a dnf or conda update) means rerunning the suite. The parser still misreads 13 of the forms
+    tested silently (K39).
 - Scope: two lines at 65521 (the h0 = 1 chart AN line 893d02e9; the IIA10W line l1 da614562), `-g 2 -l 44 -m 300 -t 16`,
   14 runs on two node types (EPYC 7513 with the v3 build; Xeon Platinum 8580 with the spr build); `make check` 97/97 for
   the three builds. Same answers and pairs reduced; zero reductions equal on one line, 18914 against 18913 on the other;
   largest matrix 0.4 % larger (h0 = 1) or 2.5 % smaller (l1) in each dimension at 14-18 % lower density: not a
   bit-identical run. The plane: one run per prime and engine (M84/MPLANE, M61/IIA10W; 3.1x against 6.1x, most likely
   node variance, K60); pairs reduced equal at 65521, 391889 (master) against 392186 at 65519; 0.11.0 without a pair
-  cap was about as fast (6 h 26, K60), master without one not run. Not measured: znver4 compute nodes,
-  linear-algebra-bound (E_T-type) runs, `-e`, solve mode, `-q`.
+  cap was about as fast (6 h 26, K60), master without one not run. Not measured at scale: znver4 nodes,
+  linear-algebra-bound (E_T-type) runs, `-e`, solve mode; `-q` nowhere. The suite covers `-e`, solve mode, `-P 1` and
+  a znver4 node (EPYC 9474F) on small inputs only (largest run 15 s, 183 MB; at most 4 threads), and a pass is per
+  binary, tested on one CPU model (the v3 build on an EPYC 7543, not on the Xeon Gold 6230 nodes it also runs on).
 - Evidence: numerical (single runs on shared nodes); the answers CLAIM mod p. Source: M84
   `rounds/R10/algorithms/INFRA.md` Sec. 1, `swarm/M84/runs/cmp_seg0.txt`, `cmp_spr.txt`, `makecheck_login.txt`;
   `swarm/M84/REVIEW.md` verdict 1; the plane: `rounds/R10/JOBS.md`, `rounds/R11/JOBS.md` (M84/MPLANE, M61/IIA10W;
   job logs, cluster-result checked: `swarm/M84/REVIEW.md` addenda 24-25 Nov); recording the build:
-  `swarm/M90/REVIEW.md` (verdict 3); added 2026-11-23 by the referee of M84; rewritten 2026-11-25 by the
-  cluster-result checker of M61/IIA10W 65519d
+  `swarm/M90/REVIEW.md` (verdict 3); the suite and the fail-closed default: `swarm/M91/result.md` Sec. 1-3,
+  `swarm/M91/REVIEW.md`, `rounds/R11/cluster_out/M91_SUITE/`; added 2026-11-23 by the referee of M84; rewritten
+  2026-11-25 by the referee of M91
 
 ### K82. Checkpointing msolve with DMTCP: it restores exactly, on the same CPU type, from the image of that command only
 - Lesson: DMTCP 4.2.0 (built in `~/opt`; Engaging has no module, and CRIU lacks the capabilities) checkpoints a
@@ -402,7 +418,9 @@ formats: `qslib/README.md`.
     refuses a restore or an "already done" for another command (exit 4), and restores only images newer than the CPU
     signature, so a fresh start on another CPU type never restores the old type's image (`swarm/M84/REVIEW.md`, Errors
     2-3; fixed and tested by ORCH/ckfix). Directories started before 11-23 21:31 have no command record: there a
-    resubmission restores the old run whatever input, options or build it is given. The build that computed is in
+    resubmission restores the old run whatever input, options or build it is given; since the default build became
+    master (25 Nov) the driver refuses to continue such a directory unless `MSOLVE_VER` is given (exit 4): they ran
+    0.11.0 unless `MSOLVE_VER=master` was set. The build that computed is in
     segment 0's `cmd:` line, not in later segments' head lines.
   - After a restore msolve's TIMINGS span the downtime (read `<tag>.time.<n>` and Slurm); the log repeats the rounds
     between the last image and the kill and has a cut line; DMTCP notes "Failed to restore area between saved_break
@@ -418,7 +436,28 @@ formats: `qslib/README.md`.
 - Evidence: numerical (job logs read by the referee on the cluster). Source: M84 `rounds/R10/algorithms/INFRA.md`
   Sec. 2, `swarm/M84/runs/ckpt_test_slurm.txt`, `ckcont_test_slurm.txt`; `swarm/M84/REVIEW.md` verdict 2;
   `swarm/M84/cluster/msolve_ckpt.sbatch` (header); `rounds/R10/JOBS.md` (ORCH/ckfix, M84/PCAPCK); added 2026-11-23 by
-  the referee of M84; rewritten 2026-11-24 by the round-10 close review
+  the referee of M84; rewritten 2026-11-24 by the round-10 close review (the `MSOLVE_VER` sentence: the referee of
+  M91, 2026-11-25)
+
+### K89. OpenMP spin-wait: msolve master at 16 threads ran 12-22x slower on AMD EPYC 7352 nodes; PASSIVE removes it
+- Lesson: with OpenMP's default wait policy, msolve master (v3 build) at 16 threads on AMD EPYC 7352 nodes spent
+  84-93 % of its wall time in the pair update at a CPU/elapsed ratio of 13: W11H3L's line at 65521 took 51 s, and
+  92 s on another node, against 3.6-9.4 s at 1-8 threads and 4.3 s at 16 threads with `OMP_WAIT_POLICY=PASSIVE` on
+  the same node (idle threads sleep instead of spinning); at 65519 it took 147 s (no PASSIVE run). On a spr node
+  (Xeon Platinum 8562Y+) every setting took 2.2-3.8 s. Such a run looks healthy (all cores busy) and can silently
+  run into its time limit.
+  - Since M91, `run_msolve`, `gen_solve.sh` and the cluster drivers set `OMP_WAIT_POLICY=PASSIVE` unless the caller
+    set a policy, and log it (`omp_wait_policy=` per target; the drivers' header lines). Jobs submitted with older
+    drivers keep their environment (Slurm stores the script): export it at submission. A DMTCP restore keeps the
+    policy the process was launched with.
+- Scope: one input (the in-plane line of h0 = 3 at stage 11, 65521 and 65519, `-g 2 -l 44 -m 300`), master v3 build,
+  three default-policy runs on two EPYC 7352 nodes (node1294, node1339; Slurm gave non-contiguous cores) and one
+  PASSIVE run there; one spr node. Answers unchanged (UNIT in every run; M91's suite passes under PASSIVE). Not
+  measured: 0.11.0 at 16 threads, 32 threads, EPYC 7513 / 7543 and 9474F nodes, plane-size runs (whether the loss
+  scales with the run), the cost of PASSIVE on long runs.
+- Evidence: numerical (job logs, single runs). Source: `rounds/R11/cluster_out/M88_W11H3T/`, `M88_W11H3L/`;
+  `rounds/R11/JOBS.md` (M88/W11H3L, M88/W11H3T); the defaults: `swarm/M91/result.md` Sec. 3, `qslib/README.md` ("Which
+  msolve runs"); added 2026-11-25 by the referee of M91
 
 ### K83. Trace learn/apply (Groebner.jl) does not pay on our lines; traces learned at 16-bit primes do not transfer
 - Lesson: on the h0 = 1 chart AN line, Groebner.jl 0.10.11's `groebner_learn` cost 6.6 plain runs (472-482 s);

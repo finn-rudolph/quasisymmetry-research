@@ -3,14 +3,19 @@
 #SBATCH --exclude=node1305,node4802,node4803,node4100-c1,node5702-c1,node5800-c1
 #SBATCH --requeue
 #SBATCH --open-mode=append
-# Last updated 2026-11-23 21:31 by the orchestrator (Claude Opus 5.5): the review of M84's Errors 2-4, 6 fixed
+# Last updated 2026-11-25 13:36 by the referee of M91 (Claude Opus 5.5): master by default, only an admitted build
+# (exit 5; an explicit MSOLVE_VER too); OMP_WAIT_POLICY=PASSIVE; a directory without a cmd file needs MSOLVE_VER (exit 4)
 # msolve under DMTCP (external checkpointing): periodic checkpoints; after a requeue (preemption, `scontrol requeue`,
 # node failure) the job resumes from the newest checkpoint instead of from scratch.
 # Usage, from the root of a checkout of branch swarm:
 #   sbatch -p mit_preemptable -c 16 --mem=380G -t 2-00:00:00 -J <name> -o <outdir>/<tag>.slurm.out \
 #       swarm/M84/cluster/msolve_ckpt.sbatch <input.ms> <outdir> <tag> <interval_s> [msolve options ...]
 #   e.g. ... msolve_ckpt.sbatch in.ms out/M84/x x 3600 -g 2 -l 44 -m 300      (-f, -o, -t, -v 2 are added here)
-# Env: MSOLVE_VER=0.11.0 (default) or master (the builds in ~/opt/msolve-<ver>-<cpu>); DMTCP (default
+# Env: MSOLVE_VER=master (default since M91, 11-25: the node's build ~/opt/msolve-master-<cpu>, run only if it has
+#      passed the master suite, `python -m qslib.msolve which`; exit 5 otherwise) or 0.11.0 (the release, named
+#      explicitly: ~/opt/msolve-0.11.0-<cpu>; any other <ver> runs only with a pass of the suite, exit 5 otherwise).
+#      A continuation of a directory without a cmd file (started before 11-23 21:31, then with 0.11.0 unless
+#      MSOLVE_VER=master was given) needs MSOLVE_VER set explicitly (exit 4 otherwise); DMTCP (default
 #      ~/opt/dmtcp-v4.2.0); MSOLVE_TIMEOUT=<s> (a timeout for a segment that launches msolve, not for restored
 #      segments; 0 = none, the default).
 # Files in <outdir>: <tag>.log (msolve -v 2, appended across segments), <tag>.answer, <tag>.time.<n> (GNU time per
@@ -26,7 +31,8 @@
 # have no cmd file: their command is not checked (a note says so). A restore needs an image newer than cpu.sig, so
 # after a fresh start on another CPU type the old type's images are never restored.
 # Exit status: msolve's (0 = answer written), or dmtcp_restart's if a restore fails; 3 = no coordinator; 4 = the
-# <outdir>/<tag> belongs to another command. The answer is not parsed here: read it with
+# <outdir>/<tag> belongs to another command, or a directory without a cmd file is continued without MSOLVE_VER; 5 = no
+# admitted build on this node (the master build, or the MSOLVE_VER named). The answer is not parsed here: read it with
 # `python -m qslib.msolve answer <tag>.answer --mode g2` (or the mode of the run).
 # Beyond the 48 h limit: submit the same command again (e.g. with --dependency=afternotok:<id>); a new job on the same
 # <outdir>/<tag> restores the newest image like a requeue does (same CPU signature required).
@@ -43,11 +49,18 @@ PREFIX=${MSOLVE_PREFIX:-$HOME/opt}
 if grep -q AuthenticAMD /proc/cpuinfo && grep -q avx512f /proc/cpuinfo; then B=znver4
 elif grep -q GenuineIntel /proc/cpuinfo && grep -q avx512ifma /proc/cpuinfo && grep -q amx_tile /proc/cpuinfo; then B=spr
 else B=v3; fi
-VER=${MSOLVE_VER:-0.11.0}
-MSOLVE=$PREFIX/msolve-$VER-$B/bin/msolve
+VER=${MSOLVE_VER:-master}
+if [ "$VER" = master ]; then   # the node's master build, only with a pass of the master suite (qslib.msolve)
+  MSOLVE=$(PYTHONPATH=$PWD python -B -m qslib.msolve which 2>/dev/null) || {
+    echo "refused: no msolve master build admitted on $(hostname): $(PYTHONPATH=$PWD python -B -m qslib.msolve which 2>&1 | tail -1 | cut -c1-400)"; exit 5; }
+else   # named explicitly: only the 0.11.0 release or a build with a pass (qslib.msolve admit; referee of M91)
+  MSOLVE=$(PYTHONPATH=$PWD python -B -m qslib.msolve which --msolve "$PREFIX/msolve-$VER-$B/bin/msolve" 2>/dev/null) || {
+    echo "refused: msolve-$VER-$B on $(hostname): $(PYTHONPATH=$PWD python -B -m qslib.msolve which --msolve "$PREFIX/msolve-$VER-$B/bin/msolve" 2>&1 | tail -1 | cut -c1-400)"; exit 5; }
+fi
 D=${DMTCP:-$HOME/opt/dmtcp-v4.2.0}/bin
 T=${SLURM_CPUS_PER_TASK:-8}
 export OMP_NUM_THREADS=$T
+export OMP_WAIT_POLICY=${OMP_WAIT_POLICY:-PASSIVE}   # idle OpenMP threads sleep (master spins otherwise: M88/W11H3T)
 CK=$OUT/$TAG.ckpt
 mkdir -p "$OUT" "$CK"
 CK=$(cd "$CK" && pwd)   # absolute: DMTCP and its daemonized coordinator need no relative paths
@@ -57,7 +70,7 @@ N=0; while [ -e "$CK/coord.$N.log" ]; do N=$((N + 1)); done   # segment number: 
 export DMTCP_CHECKPOINT_DIR=$CK
 SIG="$(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2 | sed 's/^ *//') | flags $(grep -m1 '^flags' /proc/cpuinfo | md5sum | cut -c1-12)"
 BINH=$(sha256sum "$MSOLVE" 2>/dev/null | cut -c1-12)
-echo "host $(hostname) job ${SLURM_JOB_ID:-none} segment $N start $(date -Is) cpus $T build $VER-$B"
+echo "host $(hostname) job ${SLURM_JOB_ID:-none} segment $N start $(date -Is) cpus $T build $VER-$B OMP_WAIT_POLICY=$OMP_WAIT_POLICY"
 echo "binary ${MSOLVE/#$HOME/\~} sha256 ${BINH:-missing}"   # ~ instead of the home path (no user names in logs)
 echo "cpu: $SIG"
 KEY="input sha256 $(sha256sum < "$IN" | cut -c1-16) | msolve $VER | options $*"
@@ -68,6 +81,12 @@ if [ -f "$CK/cmd" ]; then
   fi
 elif [ -f "$CK/done" ] || ls "$CK"/ckpt_*.dmtcp > /dev/null 2>&1; then
   echo "note: $OUT/$TAG.ckpt has no cmd file (started before 11-23 21:31): the command is not checked"
+  # the default build changed to master (M91, 11-25): such a run started as 0.11.0 unless MSOLVE_VER=master was
+  # given, and its images do not say which; without an explicit MSOLVE_VER the header lines above could name the
+  # wrong build for a restored image (referee of M91)
+  if [ ! -f "$CK/done" ] && [ -z "${MSOLVE_VER:-}" ]; then
+    echo "refused: its images record no build: give MSOLVE_VER explicitly (0.11.0, the default before 11-25, or master)"; exit 4
+  fi
 fi
 if [ -f "$CK/done" ]; then echo "already done: $(cat "$CK/done")"; exit "$(cut -d' ' -f1 "$CK/done")"; fi
 # coordinator for this segment: random port, checkpoint interval, image directory

@@ -14,7 +14,9 @@
 #   -e K         msolve -e K (eliminate the first K variables)
 #   -l L         msolve -l L (2 exact, 44 probabilistic: then only a unit answer at a prime above 2^15 is sound)
 #   -o DIR       directory for the answers (<name>.answer) and msolve logs (<name>.log); default: next to each target
-#   -x "FLAGS"   further msolve flags
+#   -x "FLAGS"   further msolve flags (with master give --elim-drl explicitly for -e: "--elim-drl 0" is 0.11.0's)
+#   -M EXE       the msolve to run (default: this machine's master build, run only if it has passed the master suite,
+#                qslib.msolve; EXE must have a pass too, or be the 0.11.0 release named explicitly)
 #   -n           do not lint the targets (default: a target outside the strict format is NOT run: NO ANSWER)
 #   -S           accept targets that the generator did not write
 #
@@ -24,7 +26,9 @@
 # time, peak memory and the head of the answer.  Exit status: 0 if every target has an answer (unit or not); 1 if at
 # least one target has NO ANSWER (crash, kill, timeout, empty or truncated output, missing or rejected input); 2 if
 # the generator failed; 64 for a usage error.  So Slurm marks the job FAILED unless every answer is there.
-# Needs: bash, python3 (standard library only), msolve on PATH.  No lane-specific code; the classification of answers
+# Needs: bash, python3 (standard library only), an msolve build that qslib.msolve admits (not PATH: by default the
+# machine's master build with a pass of the master suite, `python -m qslib.msolve which`; exit 1 before the generator
+# if there is none).  No lane-specific code; the classification of answers
 # is qslib.msolve's (qslib/README.md).  The directory that holds qslib is put first on PYTHONPATH, also for the
 # generator (e.g. -g "python -m qslib.engines.axis ... --out DIR").  Under Slurm run it through
 # swarm/ORCH/cluster/shell_job.sbatch.
@@ -32,11 +36,12 @@ set -u
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 ROOT=$(cd "$HERE/../.." && pwd)                 # the directory that contains the package qslib
 GEN=""; TMO=30000; THR=${SLURM_CPUS_PER_TASK:-1}; PAIRS=0; MODE=g1; ELIM=0; LIN=""; OUT=""; EXTRA=""; LINT=1; STALE=0
-usage() { sed -n '2,30p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 64; }
-while getopts "g:t:j:m:G:e:l:o:x:nSh" opt; do
+MS=""
+usage() { sed -n '2,34p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 64; }
+while getopts "g:t:j:m:G:e:l:o:x:M:nSh" opt; do
   case $opt in
     g) GEN=$OPTARG ;; t) TMO=$OPTARG ;; j) THR=$OPTARG ;; m) PAIRS=$OPTARG ;; G) MODE=$OPTARG ;; e) ELIM=$OPTARG ;;
-    l) LIN=$OPTARG ;; o) OUT=$OPTARG ;; x) EXTRA=$OPTARG ;; n) LINT=0 ;; S) STALE=1 ;; *) usage ;;
+    l) LIN=$OPTARG ;; o) OUT=$OPTARG ;; x) EXTRA=$OPTARG ;; M) MS=$OPTARG ;; n) LINT=0 ;; S) STALE=1 ;; *) usage ;;
   esac
 done
 shift $((OPTIND - 1))
@@ -45,13 +50,19 @@ case $MODE in g1|g2|solve) ;; *) echo "gen_solve: -G must be g1, g2 or solve" >&
 case "$TMO$THR$PAIRS$ELIM" in *[!0-9]*) echo "gen_solve: -t, -j, -m, -e take non-negative integers" >&2; exit 64 ;; esac
 PY=${PYTHON:-python3}; command -v "$PY" >/dev/null 2>&1 || PY=python
 command -v "$PY" >/dev/null 2>&1 || { echo "gen_solve: no python on PATH" >&2; exit 64; }
-command -v msolve >/dev/null 2>&1 || { echo "gen_solve: no msolve on PATH" >&2; exit 64; }
 export OMP_NUM_THREADS=$THR PYTHONDONTWRITEBYTECODE=1
+export OMP_WAIT_POLICY=${OMP_WAIT_POLICY:-PASSIVE}   # idle OpenMP threads sleep (master spins otherwise: M88/W11H3T)
 export PYTHONPATH="$ROOT${PYTHONPATH:+:$PYTHONPATH}"      # qslib importable by the generator too
 [ -z "$OUT" ] || mkdir -p "$OUT" || exit 64
+MSARG=(); [ -z "$MS" ] || MSARG=(--msolve "$MS")
 T0=$(date +%s)
-echo "gen_solve: host $(hostname) job ${SLURM_JOB_ID:-none} start $(date -Is) msolve $("$PY" -m qslib.msolve version 2>&1 | head -1)"
-echo "gen_solve: $# target(s), timeout ${TMO}s each, threads $THR, mode $MODE, pairs $PAIRS, elim $ELIM${LIN:+, linalg $LIN}${EXTRA:+, extra '$EXTRA'}"
+echo "gen_solve: host $(hostname) job ${SLURM_JOB_ID:-none} start $(date -Is) msolve $("$PY" -m qslib.msolve version ${MSARG[@]+"${MSARG[@]}"} 2>&1 | head -1)"
+if ! "$PY" -m qslib.msolve which ${MSARG[@]+"${MSARG[@]}"} >/dev/null 2>&1; then
+  echo "gen_solve: NO MSOLVE MAY RUN: $("$PY" -m qslib.msolve which ${MSARG[@]+"${MSARG[@]}"} 2>&1 | tail -1 | sed 's/^NOT ADMITTED: //' | cut -c1-500)"
+  echo "gen_solve: end $(date -Is) elapsed 0s; targets without answer: $# of $#"
+  exit 1
+fi
+echo "gen_solve: $# target(s), timeout ${TMO}s each, threads $THR (OMP_WAIT_POLICY $OMP_WAIT_POLICY), mode $MODE, pairs $PAIRS, elim $ELIM${LIN:+, linalg $LIN}${EXTRA:+, extra '$EXTRA'}"
 if [ -n "${SLURM_JOB_ID:-}" ] && command -v squeue >/dev/null 2>&1; then
   echo "gen_solve: Slurm time limit / left: $(squeue -h -j "$SLURM_JOB_ID" -o '%l / %L' 2>/dev/null)"
 fi
@@ -82,7 +93,7 @@ for f in "$@"; do
     nbad=$((nbad + 1)); summary="$summary$f: NO ANSWER (stale)"$'\n'; continue
   fi
   args=(run "$f" --out "$dir/$name.answer" --log "$dir/$name.log" --timeout "$TMO" --threads "$THR" --mode "$MODE"
-        --pairs "$PAIRS" --elim "$ELIM" --verbose 2 --extra "$EXTRA")
+        --pairs "$PAIRS" --elim "$ELIM" --verbose 2 --extra "$EXTRA" ${MSARG[@]+"${MSARG[@]}"})
   [ -z "$LIN" ] || args+=(--linalg "$LIN")
   [ "$LINT" -eq 1 ] || args+=(--no-lint)
   block=$("$PY" -m qslib.msolve "${args[@]}" 2>&1); rc=$?

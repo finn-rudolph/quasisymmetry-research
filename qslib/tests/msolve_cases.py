@@ -129,3 +129,38 @@ PITFALLS = [
     ("duplicate-declaration", "x,x\n65521\nx-1\n", "x", ["x-1"], "none"),                             # rc 1
     ("characteristic-too-large", "x,y\n2147483659\nx-1,\ny-2\n", "x,y", ["x-1", "y-2"], "none"),      # rc 1
 ]
+
+
+# What msolve master 0ae16f24 does with the same inputs ("refused" = no answer; "misread" = a complete answer that
+# differs from the answer for the system meant; "correct"): swarm/M84/runs/pitfalls_master.txt (M84, one run on the
+# cluster's znver4 build), pinned by the master suite (qslib/msolve_suite.py) on every master build since M91.
+MASTER_PITFALLS = {
+    "coefficient-not-first": "refused", "coefficient-not-first-char0": "refused", "rational-char-p": "refused",
+    "undeclared-variable": "refused", "double-star": "refused", "product": "refused",
+    "guard-with-parentheses": "refused", "like-terms": "misread", "like-terms-coefficients": "misread",
+    "like-terms-char0": "misread", "like-constants": "misread", "x-times-x": "refused", "x-times-x-char0": "refused",
+    "x2-times-x": "refused", "zero-coefficient": "misread", "juxtaposition": "refused", "decimal": "refused",
+    "scientific": "refused", "double-minus": "refused", "plus-minus": "refused", "plus-minus-char0": "refused",
+    "sign-after-star": "refused", "blank-first-line": "refused", "comment-in-body": "refused",
+    "first-coefficient-2^31": "misread", "first-constant-2^31": "misread", "first-coefficient-2^32": "misread",
+    "later-coefficient-2^63": "misread", "later-coefficient-2^64": "misread", "division-by-number-char0": "refused",
+    "leading-plus": "refused", "empty-list": "refused", "zero-polynomial": "refused",
+    "zero-coefficient-first": "refused", "zero-coefficient-char0": "misread", "coefficient-p": "refused",
+    "duplicate-declaration": "refused", "characteristic-too-large": "correct",
+}
+
+# The answer meant, where the writer cannot write the system (a characteristic >= 2^31): msolve's printed basis.
+PINNED_ANSWERS = {"characteristic-too-large": "1*y^1+2147483657,1*x^1+2147483658"}
+
+# Rows of the table in qslib/README.md that tests pin for 0.11.0 outside PITFALLS, with both builds' behaviour:
+#   (name, file text, variables, intended polynomials, msolve 0.11.0, master 0ae16f24)
+# "answer <basis>": a complete answer for a system the writer cannot write (exponent >= 2^15, composite modulus).
+# Master observed by M91 on the workstation build (11-25): as 0.11.0 on all three (x^65536 read as 1, "mod 65520"
+# computed, a later coefficient in [2^31, 2^63) read correctly).
+EXTRA_PITFALLS = [
+    ("exponent-16-bit", "x,y\n65521\nx^65536-y,\ny-1\n", "x,y", [], "answer 1*y^1+65520", "answer 1*y^1+65520"),
+    ("composite-characteristic", "x,y\n65520\nx-1,\ny-2\n", "x,y", [], "answer 1*y^1+65518,1*x^1+65519",
+     "answer 1*y^1+65518,1*x^1+65519"),
+    ("later-coefficient-2^32", "x,y\n65521\ny-1+4294967299*x,\ny-2\n", "x,y", ["y-1+4294967299*x", "y-2"],
+     "correct", "correct"),
+]

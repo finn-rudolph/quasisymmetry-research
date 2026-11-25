@@ -1,4 +1,4 @@
-Last updated 2026-11-25 10:51 by the short referee of M92's prior-art check (Claude Opus 5.5)
+Last updated 2026-11-25 13:52 by the referee of M91 (Claude Opus 5.5)
 
 # Knowledge base: index (read by every agent at start)
 
@@ -23,7 +23,7 @@ Entry format in the topic files (omit "Reopen if" when it does not apply):
     - Reopen if: <what would make the approach worth trying again>
 
 Rules: rewrite, do not append (no "Update" bullets; history is in git); change the index line with the entry; a new
-entry only when none fits (next free K89); superseded entries are deleted, with a row in `review_log.md` (reason, what
+entry only when none fits (next free K90); superseded entries are deleted, with a row in `review_log.md` (reason, what
 superseded them, the commit that still holds the text); every index line states its scope. Tags: [AX] (AX)-family incl.
 (AX0), (AX_p); [Q5] general case; [sym]; [W] closed lines; [constr]; [real]; [pressure]; [GB] Gröbner/F4; [msolve];
 [cert] over Q; [num]; [census]; [engine] second engines; [cluster]; [tool]; [brief]; [review]; [git].
@@ -37,11 +37,13 @@ superseded them, the commit that still holds the text); every index line states 
   or >= 2^63, exponents >= 65536, blank or comment lines, a non-prime characteristic, `x/2` in characteristic 0. Write
   inputs with `qslib.msolve.write_input`; lint every other input, hand-written referee legs included
   (`python -m qslib.msolve lint`; table in `qslib/README.md`). msolve master 0ae16f24 refuses 20 of these forms but
-  still misreads like terms, a zero coefficient not first (also in characteristic 0, new) and coefficients >= 2^31 /
-  2^63: lint for both builds. The linter cannot see a generator bug that is valid syntax (a truncated file; a missing
-  comma before a negative term is only a warning). K39, K40.
-- msolve 0.11 `-S` (F4SAT) does not saturate: it returns the basis of the first k-1 polynomials with exit 0, so a
-  non-unit `-S` answer says nothing. Saturate with an explicit inverse (Rabinowitsch). K44.
+  still misreads like terms, a zero coefficient not first (also in characteristic 0, new), coefficients >= 2^31 /
+  2^63, exponents >= 65536 and a non-prime characteristic (pinned by the master suite, M91): lint for both builds.
+  The linter cannot see a generator bug that is valid syntax (a truncated file; a missing comma before a negative
+  term is only a warning). K39, K40.
+- msolve `-S` (F4SAT; 0.11.0 and master) does not reliably saturate: with exit 0 it returns the basis of the first
+  k-1 polynomials on some inputs, the saturation on others, so a non-unit `-S` answer says nothing. Saturate with an
+  explicit inverse (Rabinowitsch). K44.
 - msolve `-l 44` is probabilistic: a `[1]` is sound, a non-unit answer is not; below 2^15 it silently becomes `-l 2`.
   Its log is block-buffered even under `stdbuf -oL`: a healthy run looks frozen (judge by CPU time). K60.
 - A rerun of the same exporter and elimination is not a second engine; a row check "through the generator path" that
@@ -78,8 +80,11 @@ superseded them, the commit that still holds the text); every index line states 
   output has a minus sign, reordered and added variables, and the radical's eliminant: `Answer.parametrization()`
   (K85). The checkpoint driver refuses another command on an existing `<outdir>/<tag>` (exit 4), but a directory
   started before 11-23 21:31 restores the old run whatever input, options or build a resubmission gives (one tag per
-  command). `swarm/sw run` sets a HARD memory limit that a script cannot lift (`_nolimit` fails silently). K37, K62,
-  K31, K81, K82, K85.
+  command; since 25 Nov it refuses such a directory unless `MSOLVE_VER` is given). A run with every core busy can
+  still be 12-22x slower than it should be: msolve master at 16 threads spin-waits on AMD EPYC 7352 nodes unless
+  `OMP_WAIT_POLICY=PASSIVE` (qslib and the drivers set it since 25 Nov; jobs submitted before keep their
+  environment), and runs into its time limit. `swarm/sw run` sets a HARD memory limit that a script cannot lift
+  (`_nolimit` fails silently). K37, K62, K31, K81, K82, K85, K89.
 - Workstation: `from <other lane's module> import *` rebinds module-level paths; `pkill -f` / `pgrep -f` match their
   own command line (kill by PID; wait loops: `rules/COMMON.md`, Setup); msolve called directly under `ulimit -v`
   without `OMP_NUM_THREADS` crashes at start, and python-flint under `ulimit -v` fails at a third or less of the
@@ -199,7 +204,8 @@ superseded them, the commit that still holds the text); every index line states 
 - K38 [engine] Cheap second engine: Cartesian PDE residuals of a normal-form engine's fields (M35; M50's e50);
   symbolic when it is parametrised by the line functions ((L13) in 0.2 s, M71); per-variable fraction-free
   multipliers leave spurious complex factors.
-- K39 [msolve] Whitelist-lint every msolve input (pitfalls above; msolve 0.11.0; master still misreads 11 forms).
+- K39 [msolve] Whitelist-lint every msolve input (pitfalls above; msolve 0.11.0; master still misreads 13 forms,
+  pinned by the master suite).
 - K40 [msolve][engine] A shared library is a common mode: keep one leg off `qslib` (msolve, and Singular's converters
   and `check_basis` since M90; the runner alone is allowed), and lint that leg too.
 - K85 [msolve] msolve `-P 1`: x_i = -v_i(theta)/(c_i den(theta)), reordered variables, an added variable `A`, w of
@@ -212,8 +218,9 @@ superseded them, the commit that still holds the text); every index line states 
 - K43 [AX][GB] Charts on the non-zero normal coordinate remove the symmetric component without saturation ((ii-a)'s
   second target in 155 s; the first chart did not decide planes, but decided the guard line 8h0 + g0 = 0 at stage 10
   in 12 min where the native run took 7.7 h / 172 GB).
-- K44 [msolve] msolve 0.11 `-S` does not saturate; `-q 1` (signatures) refuses inhomogeneous input and segfaults on a
-  homogeneous toy (pitfalls above; master untested).
+- K44 [msolve] msolve `-S` does not reliably saturate (0.11.0 and master 0ae16f24 alike: unsaturated on some toys,
+  saturated on another, exit 0); `-q 1` (signatures) refuses inhomogeneous input and segfaults on a homogeneous toy
+  (0.11.0; pitfalls above; master's `-q` untested).
 - K45 [AX] A solution "point" of a reduced jet model can be an affine family (pitfalls above); at invariant stage 9:
   four level-8 directions of ker T_9 and one level-7 direction (M63, exact); Pi and E_T do not depend on them on
   h g s != 0 (M70, exact); at h = 0 a sixth (e7_5) enters the odd core; on s = 0 e7_0 replaces e7_4, and models that
@@ -246,10 +253,17 @@ superseded them, the commit that still holds the text); every index line states 
   memory; node timings vary 1.6x; checked job logs); judge by CPU time; second prime in (2^15, 2^16) for `-l 44`.
 - K81 [msolve][cluster] msolve master 0ae16f24: the same F4 run 4-6x faster on two lines, 3-6x on the IIA10W plane (two
   primes, checked), +30-65 % memory (symbolic preprocessing 19-25x); outranks the trace and a fork; `-V` says 0.11.0;
-  `--elim-drl` on for `-e` (`run_msolve(elim_drl=0)`); record the build with `Run.summary()`.
+  `--elim-drl` on for `-e` (`run_msolve(elim_drl=0)`); record the build with `Run.summary()`. The default build of
+  qslib and the drivers, fail-closed: a binary runs only if its fingerprint (with libneogb, flint, gmp, mpfr) passed
+  M91's master suite (small inputs, whole bases; 4 builds; `python -m qslib.msolve which`); rerun it after a rebuild
+  or library update.
 - K82 [msolve][cluster] DMTCP checkpoints restore msolve exactly (2 tests, 4 threads, 0.11.0), same CPU type only;
-  one `<tag>` per command (refused otherwise, except in directories older than 11-23 21:31); images as large as
-  msolve's memory (132 GB at plane size, counted in Slurm's peak).
+  one `<tag>` per command (refused otherwise, except in directories older than 11-23 21:31, which need `MSOLVE_VER`
+  since master became the default); images as large as msolve's memory (132 GB at plane size, counted in Slurm's
+  peak).
+- K89 [msolve][cluster] OpenMP spin-wait: msolve master at 16 threads on AMD EPYC 7352 nodes 12-22x slower (pair
+  update 84-93 % of the run) without `OMP_WAIT_POLICY=PASSIVE`, which qslib and the drivers set since 25 Nov (one line
+  input, two nodes; spr nodes unaffected; 0.11.0, 32 threads and other AMD types not measured).
 - K83 [GB][engine] Groebner.jl trace learn/apply: no gain on the h0 = 1 line; traces from 16-bit primes replay at no
   other prime, 31-bit to 31-bit yes; its plain F4 is a second engine for lines.
 - K61 [AX][pressure] (AX_p) in h^, c0: whole (c0, p0)-planes with numeric pivots in 30 s; the h^ direction is the wall.
