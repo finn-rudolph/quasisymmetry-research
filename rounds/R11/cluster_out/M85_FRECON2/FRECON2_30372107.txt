@@ -1,0 +1,89 @@
+cluster_out.py copy of job 30372107 (request M85/FRECON2), 11-25 07:27 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30372107|M85-FRECON2-a2vwt|mit_preemptable|COMPLETED|0:0|05:36:24|2-00:00:00|2026-11-24T21:41:56|2026-11-25T03:18:20|2|node5502-c1|32|256G||~/orcd/scratch/orch/mhd_m85c|~/orcd/scratch/orch/mhd_m85c/../out/M85/FRECON2/a2vwt.out
+30372107.batch|batch||COMPLETED|0:0|05:36:24||2026-11-24T21:41:56|2026-11-25T03:18:20||node5502-c1|32||1818988K||
+30372107.extern|extern||COMPLETED|0:0|05:36:24||2026-11-24T21:41:56|2026-11-25T03:18:20||node5502-c1|32||||
+
+== Slurm log a2vwt.out (11038 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd_m85c/../out/M85/FRECON2/a2vwt.out
+host node1454 job 30372107 restart 0 start 2026-11-24T14:36:27-05:00 checkout 1d479b1f: M85_SCRATCH=../out/M85/FRECON2/scr_a2vwt M85_PAR=4 swarm/M85/cluster/job.sh frecon a2vwt 4 block 28 8 40000
+== M85 job.sh frecon a2vwt 4 block 28 8 40000; 2026-11-24 14:36; msolve ~
+line systems ready: 14:40; input 65521: sha256 1ac4ce6cdf43872d (local: 1ac4ce6cdf43872d)
+p = 65519, line g6, chart a2vwt, theta = tau, k = 4, block, variables y3,ys,yn2,yn3,zg,tau,t: 139 basis elements, 39.6 s, max rss 565172 kB; leading monomials sha256 ed887a3f3ab5f20c
+p = 65521, line g6, chart a2vwt, theta = tau, k = 4, block, variables y3,ys,yn2,yn3,zg,tau,t: 139 basis elements, 40.0 s, max rss 564700 kB; leading monomials sha256 ed887a3f3ab5f20c
+p = 1000003, line g6, chart a2vwt, theta = tau, k = 4, block, variables y3,ys,yn2,yn3,zg,tau,t: 139 basis elements, 41.4 s, max rss 583312 kB; leading monomials sha256 ed887a3f3ab5f20c
+p = 2147483629, line g6, chart a2vwt, theta = tau, k = 4, block, variables y3,ys,yn2,yn3,zg,tau,t: 139 basis elements, 61.4 s, max rss 582364 kB; leading monomials sha256 ed887a3f3ab5f20c
+p = 2147483579, line g6, chart a2vwt, theta = tau, k = 4, block, variables y3,ys,yn2,yn3,zg,tau,t: 139 basis elements, 35.7 s, max rss 582260 kB; leading monomials sha256 ed887a3f3ab5f20c
+p = 2147483563, line g6, chart a2vwt, theta = tau, k = 4, block, variables y3,ys,yn2,yn3,zg,tau,t: 139 basis elements, 36.1 s, max rss 581900 kB; leading monomials sha256 ed887a3f3ab5f20c
+p = 2147483587, line g6, chart a2vwt, theta = tau, k = 4, block, variables y3,ys,yn2,yn3,zg,tau,t: 139 basis elements, 53.0 s, max rss 582068 kB; leading monomials sha256 ed887a3f3ab5f20c
+p = 2147483549, line g6, chart a2vwt, theta = tau, k = 4, block, variables y3,ys,yn2,yn3,zg,tau,t: 139 basis elements, 53.7 s, max rss 582016 kB; leading monomials sha256 ed887a3f3ab5f20c
+p = 2147483497, line g6, chart a2vwt, theta = tau, k = 4, block, variables y3,ys,yn2,yn3,zg,tau,t: 139 basis elements, 48.3 s, max rss 583680 kB; leading monomials sha256 ed887a3f3ab5f20c
+p = 2147483543, line g6, chart a2vwt, theta = tau, k = 4, block, variables y3,ys,yn2,yn3,zg,tau,t: 139 basis elements, 50.3 s, max rss 582488 kB; leading monomials sha256 ed887a3f3ab5f20c
+p = 2147483489, line g6, chart a2vwt, theta = tau, k = 4, block, variables y3,ys,yn2,yn3,zg,tau,t: 139 basis elements, 45.5 s, max rss 582776 kB; leading monomials sha256 ed887a3f3ab5f20c
+p = 2147483423, line g6, chart a2vwt, theta = tau, k = 4, block, variables y3,ys,yn2,yn3,zg,tau,t: 139 basis elements, 33.9 s, max rss 582540 kB; leading monomials sha256 ed887a3f3ab5f20c
+p = 2147483477, line g6, chart a2vwt, theta = tau, k = 4, block, variables y3,ys,yn2,yn3,zg,tau,t: 139 basis elements, 51.8 s, max rss 582632 kB; leading monomials sha256 ed887a3f3ab5f20c
+p = 2147483399, line g6, chart a2vwt, theta = tau, k = 4, block, variables y3,ys,yn2,yn3,zg,tau,t: 139 basis elements, 52.4 s, max rss 582240 kB; leading monomials sha256 ed887a3f3ab5f20c
+p = 2147483353, line g6, chart a2vwt, theta = tau, k = 4, block, variables y3,ys,yn2,yn3,zg,tau,t: 139 basis elements, 51.9 s, max rss 582104 kB; leading monomials sha256 ed887a3f3ab5f20c
+p = 2147483323, line g6, chart a2vwt, theta = tau, k = 4, block, variables y3,ys,yn2,yn3,zg,tau,t: 139 basis elements, 35.0 s, max rss 582552 kB; leading monomials sha256 ed887a3f3ab5f20c
+p = 2147483269, line g6, chart a2vwt, theta = tau, k = 4, block, variables y3,ys,yn2,yn3,zg,tau,t: 139 basis elements, 35.1 s, max rss 582680 kB; leading monomials sha256 ed887a3f3ab5f20c
+p = 2147483249, line g6, chart a2vwt, theta = tau, k = 4, block, variables y3,ys,yn2,yn3,zg,tau,t: 139 basis elements, 34.5 s, max rss 584660 kB; leading monomials sha256 ed887a3f3ab5f20c
+p = 2147483179, line g6, chart a2vwt, theta = tau, k = 4, block, variables y3,ys,yn2,yn3,zg,tau,t: 139 basis elements, 35.5 s, max rss 582980 kB; leading monomials sha256 ed887a3f3ab5f20c
+p = 2147483171, line g6, chart a2vwt, theta = tau, k = 4, block, variables y3,ys,yn2,yn3,zg,tau,t: 139 basis elements, 34.8 s, max rss 582188 kB; leading monomials sha256 ed887a3f3ab5f20c
+p = 2147483237, line g6, chart a2vwt, theta = tau, k = 4, block, variables y3,ys,yn2,yn3,zg,tau,t: 139 basis elements, 53.9 s, max rss 582464 kB; leading monomials sha256 ed887a3f3ab5f20c
+p = 2147483123, line g6, chart a2vwt, theta = tau, k = 4, block, variables y3,ys,yn2,yn3,zg,tau,t: 139 basis elements, 34.2 s, max rss 582596 kB; leading monomials sha256 ed887a3f3ab5f20c
+p = 2147483137, line g6, chart a2vwt, theta = tau, k = 4, block, variables y3,ys,yn2,yn3,zg,tau,t: 139 basis elements, 52.9 s, max rss 582608 kB; leading monomials sha256 ed887a3f3ab5f20c
+p = 2147483077, line g6, chart a2vwt, theta = tau, k = 4, block, variables y3,ys,yn2,yn3,zg,tau,t: 139 basis elements, 34.8 s, max rss 582164 kB; leading monomials sha256 ed887a3f3ab5f20c
+p = 2147483069, line g6, chart a2vwt, theta = tau, k = 4, block, variables y3,ys,yn2,yn3,zg,tau,t: 139 basis elements, 50.5 s, max rss 582844 kB; leading monomials sha256 ed887a3f3ab5f20c
+p = 2147483059, line g6, chart a2vwt, theta = tau, k = 4, block, variables y3,ys,yn2,yn3,zg,tau,t: 139 basis elements, 34.9 s, max rss 582264 kB; leading monomials sha256 ed887a3f3ab5f20c
+p = 2147483053, line g6, chart a2vwt, theta = tau, k = 4, block, variables y3,ys,yn2,yn3,zg,tau,t: 139 basis elements, 51.1 s, max rss 581748 kB; leading monomials sha256 ed887a3f3ab5f20c
+p = 2147483033, line g6, chart a2vwt, theta = tau, k = 4, block, variables y3,ys,yn2,yn3,zg,tau,t: 139 basis elements, 51.5 s, max rss 581916 kB; leading monomials sha256 ed887a3f3ab5f20c
+p = 2147483029, line g6, chart a2vwt, theta = tau, k = 4, block, variables y3,ys,yn2,yn3,zg,tau,t: 139 basis elements, 51.3 s, max rss 582076 kB; leading monomials sha256 ed887a3f3ab5f20c
+p = 2147482949, line g6, chart a2vwt, theta = tau, k = 4, block, variables y3,ys,yn2,yn3,zg,tau,t: 139 basis elements, 32.0 s, max rss 582800 kB; leading monomials sha256 ed887a3f3ab5f20c
+p = 2147482951, line g6, chart a2vwt, theta = tau, k = 4, block, variables y3,ys,yn2,yn3,zg,tau,t: 139 basis elements, 53.8 s, max rss 582468 kB; leading monomials sha256 ed887a3f3ab5f20c
+families: 31 of 31 present; 14:46
+exact rows: sha256 248c1ead32914174 (local: 248c1ead32914174)
+rows_full.py: 23 rows, 36696 terms -> ../out/M85/FRECON2/scr_a2vwt/rows_Q_full.json
+unit a2vwt, theta = tau, k = 4, variables y3,ys,yn2,yn3,zg,tau,t, order (dp(6), dp(1)): 31 primes; full basis 139 elements; primes with another set of leading monomials (dropped): []
+   hold-out primes with the common leading monomials: [65521, 65519, 1000003]
+   reconstructed over Q from 28 primes (868 bits; bound 434 bits): 36054 terms, largest numerator/denominator 321 bits; failures 0 (must be 0); validated at [65521, 65519, 1000003]
+   denominators of G: prime factors [2, 3, 5, 7, 13, 17, 19, 23, 29, 43, 59, 89, 97, 103, 109, 127, 167, 229, 239, 313, 397, 491, 4877, 35027, 235441, 95070924159577]; divisible by 65521: False, by 65519: False
+   generators of J_k over Q: 23 rows, 25621 terms; terms whose support differs from the rows modulo 2147483629: 0 (must be 0); guard g = 8t^2 + 6t
+   G: sha256 b1de82a316b47de1 (of the Singular string)
+[2026-11-24T15:42:26.651] error: *** JOB 30372107 ON node1454 CANCELLED AT 2026-11-24T15:42:26 DUE TO PREEMPTION ***
+host node1451 job 30372107 restart 1 start 2026-11-24T18:28:15-05:00 checkout 1d479b1f: M85_SCRATCH=../out/M85/FRECON2/scr_a2vwt M85_PAR=4 swarm/M85/cluster/job.sh frecon a2vwt 4 block 28 8 40000
+== M85 job.sh frecon a2vwt 4 block 28 8 40000; 2026-11-24 18:28; msolve ~
+line systems ready: 18:28; input 65521: sha256 1ac4ce6cdf43872d (local: 1ac4ce6cdf43872d)
+families: 31 of 31 present; 18:28
+exact rows: sha256 248c1ead32914174 (local: 248c1ead32914174)
+unit a2vwt, theta = tau, k = 4, variables y3,ys,yn2,yn3,zg,tau,t, order (dp(6), dp(1)): 31 primes; full basis 139 elements; primes with another set of leading monomials (dropped): []
+   hold-out primes with the common leading monomials: [65521, 65519, 1000003]
+   reconstructed over Q from 28 primes (868 bits; bound 434 bits): 36054 terms, largest numerator/denominator 321 bits; failures 0 (must be 0); validated at [65521, 65519, 1000003]
+   denominators of G: prime factors [2, 3, 5, 7, 13, 17, 19, 23, 29, 43, 59, 89, 97, 103, 109, 127, 167, 229, 239, 313, 397, 491, 4877, 35027, 235441, 95070924159577]; divisible by 65521: False, by 65519: False
+   generators of J_k over Q: 23 rows, 25621 terms; terms whose support differs from the rows modulo 2147483629: 0 (must be 0); guard g = 8t^2 + 6t
+   G: sha256 b1de82a316b47de1 (of the Singular string)
+[2026-11-24T18:37:10.806] error: *** JOB 30372107 ON node1451 CANCELLED AT 2026-11-24T18:37:10 DUE TO PREEMPTION ***
+host node5502-c1 job 30372107 restart 2 start 2026-11-24T21:41:57-05:00 checkout 1d479b1f: M85_SCRATCH=../out/M85/FRECON2/scr_a2vwt M85_PAR=4 swarm/M85/cluster/job.sh frecon a2vwt 4 block 28 8 40000
+== M85 job.sh frecon a2vwt 4 block 28 8 40000; 2026-11-24 21:41; msolve ~
+line systems ready: 21:42; input 65521: sha256 1ac4ce6cdf43872d (local: 1ac4ce6cdf43872d)
+families: 31 of 31 present; 21:42
+exact rows: sha256 248c1ead32914174 (local: 248c1ead32914174)
+unit a2vwt, theta = tau, k = 4, variables y3,ys,yn2,yn3,zg,tau,t, order (dp(6), dp(1)): 31 primes; full basis 139 elements; primes with another set of leading monomials (dropped): []
+   hold-out primes with the common leading monomials: [65521, 65519, 1000003]
+   reconstructed over Q from 28 primes (868 bits; bound 434 bits): 36054 terms, largest numerator/denominator 321 bits; failures 0 (must be 0); validated at [65521, 65519, 1000003]
+   denominators of G: prime factors [2, 3, 5, 7, 13, 17, 19, 23, 29, 43, 59, 89, 97, 103, 109, 127, 167, 229, 239, 313, 397, 491, 4877, 35027, 235441, 95070924159577]; divisible by 65521: False, by 65519: False
+   generators of J_k over Q: 23 rows, 25621 terms; terms whose support differs from the rows modulo 2147483629: 0 (must be 0); guard g = 8t^2 + 6t
+   G: sha256 b1de82a316b47de1 (of the Singular string)
+   Singular over Q (7808 s):
+      G0 all leading coefficients 1: 1
+      G2 generators of J_k not reducing to 0 modulo G: 0 of 25
+      G1 sizes 139 139
+      G1 lead(G) in lead(std(G)): 1
+      G1 lead(std(G)) in lead(G): 1
+      DIM 2 mult 59
+      (G'3) at 65521 by Singular alone: G mod q in J_k mod q: 0 of 139 not reducing to 0; G mod q is a Groebner basis: 1 1; J_k mod q in (G mod q): 0 of 25 not reducing to 0; (5344 s)
+      (G'3) at 65519 by Singular alone: G mod q in J_k mod q: 0 of 139 not reducing to 0; G mod q is a Groebner basis: 1 1; J_k mod q in (G mod q): 0 of 25 not reducing to 0; (7020 s)
+FRECON a2vwt k=4: (T2) in family form HOLDS at 65521 and 65519: Z_(q)[t, zg, x]/J_4 has no q-torsion at any maximal ideal above q (no exceptional residue class)
+== end rc=0 2026-11-25 03:18
+rc=0 end 2026-11-25T03:18:19-05:00
+

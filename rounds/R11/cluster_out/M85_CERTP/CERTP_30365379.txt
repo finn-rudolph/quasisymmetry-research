@@ -1,0 +1,25 @@
+cluster_out.py copy of job 30365379 (request M85/CERTP), 11-25 07:27 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30365379|M85-CERTP-vtP_65519|mit_preemptable|OUT_OF_MEMORY|0:125|12:47:58|1-00:00:00|2026-11-24T14:58:44|2026-11-25T03:46:42|2|node2900|16|128G||~/orcd/scratch/orch/mhd_m85a|~/orcd/scratch/orch/mhd_m85a/../out/M85/CERTP/vtP_65519.out
+30365379.batch|batch||OUT_OF_MEMORY|0:125|12:47:58||2026-11-24T14:58:44|2026-11-25T03:46:42||node2900|16||134218696K||
+30365379.extern|extern||COMPLETED|0:0|12:47:58||2026-11-24T14:58:44|2026-11-25T03:46:42||node2900|16||||
+
+== Slurm log vtP_65519.out (1710 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd_m85a/../out/M85/CERTP/vtP_65519.out
+host node2637 job 30365379 restart 0 start 2026-11-24T12:54:13-05:00 checkout 44f643de: M85_SCRATCH=../out/M85/CERTP/scr_vtP_65519 swarm/M85/cluster/job.sh cert 65519 vtP 1 16 80000 "T;W"
+== M85 job.sh cert 65519 vtP 1 16 80000 T;W; 2026-11-24 12:54; msolve ~
+input: sha256 0f09dbe751965591 (65521: 1ac4ce6cdf43872d)
+[2026-11-24T13:25:30.019] error: *** JOB 30365379 ON node2637 CANCELLED AT 2026-11-24T13:25:30 DUE TO PREEMPTION ***
+host node4206 job 30365379 restart 1 start 2026-11-24T13:30:59-05:00 checkout 44f643de: M85_SCRATCH=../out/M85/CERTP/scr_vtP_65519 swarm/M85/cluster/job.sh cert 65519 vtP 1 16 80000 "T;W"
+== M85 job.sh cert 65519 vtP 1 16 80000 T;W; 2026-11-24 13:31; msolve ~
+input: sha256 0f09dbe751965591 (65521: 1ac4ce6cdf43872d)
+[2026-11-24T14:50:04.852] error: *** JOB 30365379 ON node4206 CANCELLED AT 2026-11-24T14:50:04 DUE TO PREEMPTION ***
+host node2900 job 30365379 restart 2 start 2026-11-24T14:58:46-05:00 checkout 44f643de: M85_SCRATCH=../out/M85/CERTP/scr_vtP_65519 swarm/M85/cluster/job.sh cert 65519 vtP 1 16 80000 "T;W"
+== M85 job.sh cert 65519 vtP 1 16 80000 T;W; 2026-11-24 14:58; msolve ~
+input: sha256 0f09dbe751965591 (65521: 1ac4ce6cdf43872d)
+p = 65519, line g6, chart vtP, theta = T*W, k = 1, localised at {T = W = 0}, order Q,Up,R,W,zg,T,t: msolve (degrevlex, t a variable) NO ANSWER (killed by signal 9 (SIGKILL)) after 46073 s: unfinished
+== end rc=0 2026-11-25 03:46
+rc=0 end 2026-11-25T03:46:42-05:00
+[2026-11-25T03:46:42.122] error: Detected 1 oom_kill event in StepId=30365379.batch. Some of the step tasks have been OOM Killed.
+

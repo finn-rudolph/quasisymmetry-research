@@ -1,6 +1,6 @@
 #!/bin/bash
 #SBATCH -N 1
-#SBATCH --exclude=node1305,node4802,node4803,node4100-c1,node5702-c1
+#SBATCH --exclude=node1305,node4802,node4803,node4100-c1,node5702-c1,node5800-c1
 #SBATCH --requeue
 #SBATCH --open-mode=append
 # Last updated 2026-11-23 21:31 by the orchestrator (Claude Opus 5.5): the review of M84's Errors 2-4, 6 fixed

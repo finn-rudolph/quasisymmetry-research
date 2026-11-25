@@ -1,0 +1,185 @@
+cluster_out.py copy of job 30237132 (request M61/IIA10W), 11-25 07:26 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30237132|M61-IIA10W-65519d|mit_preemptable|COMPLETED|0:0|1-13:21:06|2-00:00:00|2026-11-23T16:45:44|2026-11-25T06:06:50|0|node3900|16|380G||~/orcd/scratch/orch/mhd|~
+30237132.batch|batch||COMPLETED|0:0|1-13:21:06||2026-11-23T16:45:44|2026-11-25T06:06:50||node3900|16||111412372K||
+30237132.extern|extern||COMPLETED|0:0|1-13:21:06||2026-11-23T16:45:44|2026-11-25T06:06:50||node3900|16||||
+
+== Slurm log job.log (5269 bytes, found via sacct StdOut); path ~
+host node3900 job 30237132 start 2026-11-23T16:45:48-05:00: qslib/cluster/gen_solve.sh -g 'bash swarm/M61/cluster/gen.sh 65519 ~ -G g2 -l 44 -m 300 -t 168000 -o ~ -- ~ ~
+gen_solve: host node3900 job 30237132 start 2026-11-23T16:45:48-05:00 msolve 0.11.0
+gen_solve: 2 target(s), timeout 168000s each, threads 16, mode g2, pairs 300, elim 0, linalg 44
+gen_solve: Slurm time limit / left: 2-00:00:00 / 1-23:59:55
+gen_solve: generator: bash swarm/M61/cluster/gen.sh 65519 ~
+raw conditions: 55, 6.2s, RSS 137
+guards ['g0', '8*h0 + g0', 'h0']
+done 33.0s RSS 563
+core sha256 f45b0a4addfcc69e47d261dca819be583bfeb567cdff5633518649a6302a5ce6
+CHART {"spec": "plane", "chart": "AN", "p": 65519, "stage": 10, "dropped": [["a6v", "c17"]], "eliminated": [["a4v", "c2"], ["a5v", "c12"]], "n17": "drop", "N17": null, "E0": "c4", "E0_terms": 276, "a3v_coeff_terms": 21, "L": "h0^3 + 64624*h0^2*s1v + 51522*h0^2 + 23265*h0*s1v + 30231*h0*nr2 + 21001*h0 + 58692*s1v + 26788*nr2 + 61483", "n_all": 23, "kept": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22], "kept_labels": ["c0", "c1", "c3", "c4", "c5", "c6", "c8", "c9", "c10", "c11", "c13", "c14", "c15", "c16", "c18", "c19", "c20", "c21", "c22", "c23", "c24", "c25", "c26"], "all": null, "kummer": "a2v=4,a3v=8,s1v=2,nr2=2,nr3=4", "path": "~ "line": "1234,567,891,2345", "wlin": "", "variables": ["h0", "a2v", "a3v", "s1v", "nr2", "nr3", "zt"], "n": 23, "max_terms": 4665, "degrees": [16, 16, 17, 17, 21, 24, 24, 24, 24, 24, 25, 26, 26, 26, 27, 29, 31, 31, 32, 32, 32, 34, 34], "target": "28270*h0^5*s1v^2*nr2^2 + 7655*h0^6*nr2^2 + 1119*h0^4*s1v^2*nr2^2 + 5197*h0^4*nr2^4 + 55166*h0^5*nr2^2 + 17845*h0^3*s1v^2*nr2^2 + 6709*h0^3*nr2^4 + 24996*h0^4*nr2^2 + 58199*h0^2*s1v^2*nr2^2 + 58815*h0^", "bytes": 1116335, "sha256": "66ed1eb585ada1438ec1b8f82d9842454737c9b48d65b41874b1b1ecc95eb6a4", "seconds": 3.8}
+CHART {"spec": "plane", "chart": "AN", "p": 65519, "stage": 10, "dropped": [["a6v", "c17"]], "eliminated": [["a4v", "c2"], ["a5v", "c12"]], "n17": "drop", "N17": null, "E0": "c4", "E0_terms": 396, "a3v_coeff_terms": 15, "L": "h0^3 + 28664*h0^2*g0 + 46068*h0*g0^2 + 15356*h0*g0*s1v + 32758*h0*nr2 + 57329*g0*nr2 + 61424*h0", "n_all": 23, "kept": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22], "kept_labels": ["c0", "c1", "c3", "c4", "c5", "c6", "c8", "c9", "c10", "c11", "c13", "c14", "c15", "c16", "c18", "c19", "c20", "c21", "c22", "c23", "c24", "c25", "c26"], "all": null, "kummer": "a2v=4,a3v=8,s1v=2,nr2=2,nr3=4", "path": "~ "line": "", "wlin": "", "variables": ["h0", "g0", "a2v", "a3v", "s1v", "nr2", "nr3", "zt"], "n": 23, "max_terms": 9374, "degrees": [16, 16, 17, 17, 21, 24, 24, 24, 24, 24, 25, 26, 26, 26, 27, 29, 31, 31, 32, 32, 32, 34, 34], "target": "57329*h0^3*g0^2*s1v^2*nr2^2 + 15356*h0^2*g0^3*s1v^2*nr2^2 + 8*h0^5*g0*nr2^2 + 32756*h0^4*g0^2*nr2^2 + 4094*h0^3*g0^3*nr2^2 + 46068*h0^2*g0^4*nr2^2 + 65507*h0^3*g0*nr2^4 + 32757*h0^2*g0^2*nr2^4 + 57329", "bytes": 2359995, "sha256": "276258d69dae8776babbf2c879719549fb498aa30fc2d603270d2b63f9826923", "seconds": 5.5}
+66ed1eb585ada1438ec1b8f82d9842454737c9b48d65b41874b1b1ecc95eb6a4  ~
+276258d69dae8776babbf2c879719549fb498aa30fc2d603270d2b63f9826923  ~
+gen_solve: generator rc=0 seconds=43
+== target ~ sha256 66ed1eb585ada143, 1116335 bytes
+   input: 7 variables, characteristic 65519, 24 polynomials; lint OK
+   cmd: msolve -f ~ -o ~ -t 16 -g 2 -m 300 -l 44 -v 2
+   rc=0 seconds=256.2 maxrss_kb=1977240 timed_out=0 timeout=168000s omp_num_threads=16 rlimit_as=unlimited
+   answer: UNIT (1 elements, mode g2)
+   head: [1]:
+== target ~ sha256 276258d69dae8776, 2359995 bytes
+   input: 8 variables, characteristic 65519, 24 polynomials; lint OK
+   cmd: msolve -f ~ -o ~ -t 16 -g 2 -m 300 -l 44 -v 2
+   rc=0 seconds=134160.6 maxrss_kb=111018916 timed_out=0 timeout=168000s omp_num_threads=16 rlimit_as=unlimited
+   answer: UNIT (1 elements, mode g2)
+   head: [1]:
+gen_solve: summary
+   ~ UNIT (1 elements, mode g2)
+   ~ UNIT (1 elements, mode g2)
+gen_solve: end 2026-11-25T06:06:50-05:00 elapsed 134462s; targets without answer: 0 of 2
+rc=0 end 2026-11-25T06:06:50-05:00
+
+== answer head (first 1200 bytes) of iiaW_65519_l1.ms.answer (215 bytes); path ~
+#Reduced Groebner basis data
+#---
+#field characteristic: 65519
+#variable order:       h0, a2v, a3v, s1v, nr2, nr3, zt
+#monomial order:       graded reverse lexicographical
+#length of basis:      1 element
+#---
+[1]:
+
+== msolve log tail (last 60 lines) of iiaW_65519_l1.ms.log (59034 bytes); path ~
+ 15     132    3020     882 x 2535       75.00%       67 new      65 zero         0.40 | 5.68         
+ 15     134    3016     849 x 2433       75.36%       68 new      66 zero         0.39 | 5.70         
+ 15     136    3018     840 x 2354       75.47%       69 new      67 zero         0.40 | 5.76         
+ 15     138    3020     832 x 2275       75.52%       70 new      68 zero         0.39 | 5.75         
+ 15     140    3022     795 x 2166       76.60%       71 new      69 zero         0.39 | 5.73         
+ 14      16    2973     558 x 1982       79.86%       16 new       0 zero         0.11 | 1.44         
+ 14      32    2919     582 x 1974       79.25%       32 new       0 zero         0.20 | 2.85         
+ 14      64    2857     630 x 1958       78.00%       64 new       0 zero         0.37 | 5.42         
+ 14     128    2782     700 x 1900       75.94%      128 new       0 zero         0.72 | 10.76        
+ 14     256    2906     879 x 1823       72.22%       99 new     157 zero         0.54 | 8.19         
+ 14     198    2830     748 x 1651       73.76%       87 new     111 zero         0.47 | 7.14         
+ 13      84    2447     532 x 1462       77.22%       84 new       0 zero         0.47 | 7.03         
+ 13     168    2103     655 x 1417       73.17%       87 new      81 zero         0.48 | 7.24         
+ 13     174    2107     629 x 1298       71.91%       87 new      87 zero         0.48 | 7.30         
+ 13     174    2069     606 x 1188       71.81%       81 new      93 zero         0.45 | 6.71         
+ 12     148    1842     523 x 1050       73.18%       82 new      66 zero         0.45 | 6.77         
+ 12     164    1857     517 x 946        69.96%       83 new      81 zero         0.44 | 6.77         
+ 11      34    1726     276 x 752        76.40%       34 new       0 zero         0.19 | 2.82         
+ 11      68    1497     322 x 730        73.60%       68 new       0 zero         0.37 | 5.62         
+ 11     136    1529     424 x 696        66.70%      135 new       1 zero         0.73 | 11.04        
+ 10     168    1463     418 x 523        60.93%      103 new      65 zero         0.54 | 8.39         
+  9     138    1125     325 x 357        55.36%       90 new      48 zero         0.47 | 7.25         
+  7      32     931      96 x 144        56.25%       32 new       0 zero         0.17 | 2.59         
+  6      16     917      56 x 88         60.88%       16 new       0 zero         0.08 | 1.28         
+  6      32     917      80 x 80         49.25%       32 new       0 zero         0.15 | 2.42         
+------------------------------------------------------------------------------------------------------
+reduce final basis        1 x 1         100.00%        1 new       0 zero         0.01 | 0.09         
+------------------------------------------------------------------------------------------------------
+
+---------------- TIMINGS ----------------
+overall(elapsed)      256.05 sec
+overall(cpu)         1338.34 sec
+select                 11.74 sec   4.6%
+symbolic prep.        147.89 sec  57.8%
+update                 53.89 sec  21.0%
+convert                 1.45 sec   0.6%
+linear algebra         40.79 sec  15.9%
+reduce gb               0.00 sec   0.0%
+-----------------------------------------
+
+---------- COMPUTATIONAL DATA -----------
+size of basis                     1
+#terms in basis                   1
+#pairs reduced                37219
+#GM criterion             178954591
+#redundant elements           18920
+#rows reduced                 75623
+#zero reductions              18914
+max. matrix data              67572 x 71566 (5.649%)
+max. symbolic hash table size  2^17
+max. basis hash table size     2^20
+-----------------------------------------
+
+Grobner basis has a single element
+No solution
+
+
+------------------------------------------------------------------------------------
+msolve overall time         256.12 sec (elapsed) / 1338.47 sec (cpu)
+------------------------------------------------------------------------------------
+
+== answer head (first 1200 bytes) of iiaW_65519_AN.ms.answer (219 bytes); path ~
+#Reduced Groebner basis data
+#---
+#field characteristic: 65519
+#variable order:       h0, g0, a2v, a3v, s1v, nr2, nr3, zt
+#monomial order:       graded reverse lexicographical
+#length of basis:      1 element
+#---
+[1]:
+
+== msolve log tail (last 60 lines) of iiaW_65519_AN.ms.log (249794 bytes); path ~
+ 16     300   37054    3170 x 9593       39.39%      300 new       0 zero        48.26 | 76.13        
+ 15     300   35216    2760 x 8883       40.07%      300 new       0 zero        48.08 | 75.40        
+ 15     300   33495    2600 x 8423       40.91%      300 new       0 zero        48.47 | 75.70        
+ 15     300   33590    2600 x 8123       40.71%      300 new       0 zero        45.61 | 72.75        
+ 15     300   33596    2600 x 7823       39.97%      300 new       0 zero        46.02 | 73.30        
+ 15     301   33686    2563 x 7485       39.71%      301 new       0 zero        40.16 | 66.37        
+ 15     300   33802    2511 x 7133       39.24%      300 new       0 zero        42.88 | 69.46        
+ 14     300   33011    2402 x 6724       39.05%      300 new       0 zero        48.68 | 75.55        
+ 14     300   31111    2064 x 6086       39.94%      300 new       0 zero        47.89 | 74.65        
+ 14     300   30993    2076 x 5798       39.47%      300 new       0 zero        45.64 | 71.48        
+ 14     301   31049    2022 x 5443       38.95%      301 new       0 zero        42.73 | 68.48        
+ 14     301   31175    1949 x 5069       38.70%      301 new       0 zero        45.45 | 71.06        
+ 13     300   29812    1819 x 4639       38.39%      300 new       0 zero        48.84 | 74.53        
+ 13     300   28352    1651 x 4171       38.47%      300 new       0 zero        46.66 | 72.43        
+ 13     300   28408    1581 x 3801       38.00%      300 new       0 zero        43.91 | 69.52        
+ 12      87   28318     992 x 3125       39.79%       87 new       0 zero        13.31 | 20.70        
+ 12     222   27855    1347 x 3258       37.64%      222 new       0 zero        35.41 | 54.01        
+ 12     300   27109    1276 x 2887       37.63%      300 new       0 zero        45.85 | 70.71        
+ 12     301   27192    1225 x 2535       36.52%      301 new       0 zero        45.01 | 69.77        
+ 11     300   26030    1085 x 2095       35.44%      300 new       0 zero        46.04 | 71.05        
+ 11     302   25968     982 x 1690       34.03%      302 new       0 zero        46.69 | 71.83        
+ 10     301   25252     824 x 1231       32.08%      301 new       0 zero        44.72 | 69.59        
+  9     301   24438     691 x 797        27.94%      301 new       0 zero        43.21 | 67.74        
+  6      30   23946     128 x 204        26.42%       30 new       0 zero         4.04 | 6.51         
+  6      90   23945     211 x 192        23.65%       76 new      19 zero         9.41 | 15.66        
+------------------------------------------------------------------------------------------------------
+reduce final basis        1 x 1         100.00%        1 new       0 zero         0.21 | 0.36         
+------------------------------------------------------------------------------------------------------
+
+---------------- TIMINGS ----------------
+overall(elapsed)   134155.81 sec
+overall(cpu)       294523.26 sec
+select               1249.36 sec   0.9%
+symbolic prep.       93289.20 sec  69.5%
+update              14117.67 sec  10.5%
+convert               483.65 sec   0.4%
+linear algebra      24936.90 sec  18.6%
+reduce gb               0.00 sec   0.0%
+-----------------------------------------
+
+---------- COMPUTATIONAL DATA -----------
+size of basis                     1
+#terms in basis                   1
+#pairs reduced               392186
+#GM criterion           25975512437
+#redundant elements          227929
+#rows reduced                804281
+#zero reductions             174234
+max. matrix data             543070 x 594454 (3.930%)
+max. symbolic hash table size  2^20
+max. basis hash table size     2^25
+-----------------------------------------
+
+Grobner basis has a single element
+No solution
+
+
+------------------------------------------------------------------------------------
+msolve overall time      134155.96 sec (elapsed) / 294523.49 sec (cpu)
+------------------------------------------------------------------------------------
+

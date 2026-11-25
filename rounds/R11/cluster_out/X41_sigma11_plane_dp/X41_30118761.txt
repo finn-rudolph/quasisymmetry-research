@@ -1,0 +1,96 @@
+cluster_out.py copy of job 30118761 (request X41/sigma11_plane_dp), 11-25 07:27 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30118761|X41-s11plane-65521|mit_preemptable|FAILED|1:0|23:20:07|1-01:00:00|2026-11-23T23:18:22|2026-11-24T22:38:29|5|node5500-c1|16|128G||~/orcd/scratch/orch/mhd|~
+30118761.batch|batch||FAILED|1:0|23:20:07||2026-11-23T23:18:22|2026-11-24T22:38:29||node5500-c1|16||25435852K||
+30118761.extern|extern||COMPLETED|0:0|23:20:07||2026-11-23T23:18:22|2026-11-24T22:38:29||node5500-c1|16||||
+
+== Slurm log X41-s11plane-65521.txt (2306 bytes, found via sacct StdOut); path ~
+host node5500-c1 job 30118761 start 2026-11-23T23:18:24-05:00: qslib/cluster/gen_solve.sh -g 'python -B swarm/X41/parameter_inputs.py --stage 11 --prime 65521 --family plane --tag sigma11_plane_p65521' -t 84000 -j 16 -m 300 -G g2 -l 2 -o swarm/X41/cluster/out/sigma11_plane_p65521 -- swarm/X41/cluster/inputs/sigma11_plane_p65521.ms
+gen_solve: host node5500-c1 job 30118761 start 2026-11-23T23:18:24-05:00 msolve 0.11.0
+gen_solve: 1 target(s), timeout 84000s each, threads 16, mode g2, pairs 300, elim 0, linalg 2
+gen_solve: Slurm time limit / left: 1-01:00:00 / 1-00:59:58
+gen_solve: generator: python -B swarm/X41/parameter_inputs.py --stage 11 --prime 65521 --family plane --tag sigma11_plane_p65521
+GENERATED ~/orcd/scratch/orch/mhd/swarm/X41/cluster/inputs/sigma11_plane_p65521.ms rows 52 variables 12 sha256 6da75e6ce82e84672e68056b97043ee3329e30f752ea7a38cda008c48c84a270
+PARAMETERS ['h0', 'g0'] ELIMINATE_FIRST 10 GUARD 2048*h0^5*g0 - 896*h0^4*g0^2 - 96*h0^3*g0^3 + 14*h0^2*g0^4 + h0*g0^5
+DROPPED_VARIABLES [] UNCONSTRAINED_NORMAL_DIRECTIONS []
+KUMMER_DEGREE 1 WEIGHTED_MAX_DEGREE 29 MISSING_TOP ['u_s1v', 'u_nr3', 'a2v', 'a3v', 'a4v', 'a5v', 'a6v', 'a7v']
+METADATA ~/orcd/scratch/orch/mhd/swarm/X41/cluster/inputs/sigma11_plane_p65521.json
+gen_solve: generator rc=0 seconds=3
+== target swarm/X41/cluster/inputs/sigma11_plane_p65521.ms: sha256 6da75e6ce82e8467, 1451492 bytes
+   input: 12 variables, characteristic 65521, 52 polynomials; lint OK
+   cmd: msolve -f swarm/X41/cluster/inputs/sigma11_plane_p65521.ms -o swarm/X41/cluster/out/sigma11_plane_p65521/sigma11_plane_p65521.ms.answer -t 16 -g 2 -m 300 -l 2 -v 2
+   rc=-9 seconds=84001.1 maxrss_kb=25320100 timed_out=1 timeout=84000s omp_num_threads=16 rlimit_as=unlimited
+   answer: NO ANSWER (timeout after 84000 s (killed))
+   last messages:  12     300   99234  124488 x 276534      8.14%        0 new     303 zero       357.13 | 1181.93       |  12     301   98934  124632 x 276681      8.13%        0 new     301 zero       354.03 | 1126.48       |  12     300   98633
+gen_solve: summary
+   swarm/X41/cluster/inputs/sigma11_plane_p65521.ms: NO ANSWER (timeout after 84000 s (killed))
+gen_solve: end 2026-11-24T22:38:29-05:00 elapsed 84005s; targets without answer: 1 of 1
+rc=1 end 2026-11-24T22:38:29-05:00
+
+== answer head (first 1200 bytes) of sigma11_plane_p65521.ms.answer (0 bytes); path ~/orcd/scratch/orch/mhd/swarm/X41/cluster/out/sigma11_plane_p65521/sigma11_plane_p65521.ms.answer
+
+
+== msolve log tail (last 60 lines) of sigma11_plane_p65521.ms.log (92313 bytes); path ~/orcd/scratch/orch/mhd/swarm/X41/cluster/out/sigma11_plane_p65521/sigma11_plane_p65521.ms.log
+ 12     302  100742  110263 x 249770      8.75%        0 new     302 zero       278.01 | 926.47       
+ 12     302  100440  111222 x 254543      8.67%       53 new     249 zero       252.75 | 872.30       
+ 12     301  100565  111156 x 256001      8.64%       48 new     253 zero       273.93 | 926.99       
+ 12     301  100651  111365 x 254741      8.69%        5 new     296 zero       264.14 | 892.68       
+ 12     301  100383  111451 x 254653      8.68%        0 new     301 zero       283.67 | 911.05       
+ 12     301  100082  111916 x 255150      8.67%        1 new     300 zero       296.50 | 974.15       
+ 12     300   99790  112467 x 255948      8.65%       22 new     278 zero       299.86 | 941.75       
+ 12     303   99674  112058 x 255478      8.67%        2 new     301 zero       265.59 | 960.54       
+ 12     300   99384  112267 x 251850      8.78%        0 new     300 zero       290.04 | 968.26       
+ 12     304   99084  112186 x 255360      8.65%        1 new     303 zero       258.35 | 966.70       
+ 12     301   98788  112569 x 255851      8.64%       16 new     285 zero       304.64 | 1042.77      
+ 12     300   98631  113490 x 258227      8.60%       28 new     272 zero       301.19 | 1033.93      
+ 12     300   98567  113957 x 255094      8.72%       74 new     226 zero       282.77 | 903.41       
+ 12     301   98831  114949 x 258481      8.62%       33 new     268 zero       303.51 | 1007.51      
+ 12     301   98783  115576 x 260323      8.59%       81 new     220 zero       307.70 | 1014.75      
+ 12     302   99105  114820 x 259523      8.62%       15 new     287 zero       328.09 | 1049.96      
+ 12     301   98910  114945 x 259852      8.61%       31 new     270 zero       314.54 | 1043.40      
+ 12     301   98833  116080 x 272919      8.19%       97 new     216 zero       301.34 | 1040.84      
+ 12     301   99314  113108 x 254070      8.76%       21 new     280 zero       278.85 | 983.15       
+ 12     300   99182  115054 x 256080      8.71%        6 new     296 zero       150.13 | 582.09       
+ 12     300   98929  116814 x 261545      8.56%       29 new     275 zero       145.42 | 596.14       
+ 12     301   98866  117012 x 261769      8.56%       21 new     283 zero       149.44 | 621.82       
+ 12     301   98732  117312 x 273684      8.21%       72 new     243 zero       159.99 | 669.08       
+ 12     302   98997  117002 x 261584      8.56%       14 new     297 zero       152.75 | 648.49       
+ 12     301   98804  117306 x 273538      8.21%       15 new     294 zero       158.53 | 657.46       
+ 12     301   98620  118352 x 281920      8.02%       82 new     227 zero       201.89 | 930.91       
+ 12     300   98945  118033 x 281541      8.03%       59 new     241 zero       301.65 | 1134.27      
+ 12     301   99117  118004 x 282226      8.01%       58 new     243 zero       347.84 | 1110.23      
+ 12     300   99318  118656 x 282838      8.02%       83 new     217 zero       341.22 | 1107.28      
+ 12     302   99742  118153 x 259249      8.69%       18 new     284 zero       297.67 | 1043.15      
+ 12     300   99571  118980 x 283063      8.04%       55 new     245 zero       311.79 | 1067.58      
+ 12     300   99711  117598 x 258499      8.70%        0 new     300 zero       301.42 | 1052.88      
+ 12     302   99411  118407 x 259449      8.69%       25 new     277 zero       316.13 | 1081.18      
+ 12     301   99305  119178 x 283180      8.04%       78 new     223 zero       330.83 | 1122.46      
+ 12     301   99638  119531 x 283456      8.06%       69 new     235 zero       357.46 | 1182.97      
+ 12     300   99909  118451 x 259349      8.69%        0 new     300 zero       328.22 | 1086.30      
+ 12     301   99609  119237 x 283072      8.05%       59 new     244 zero       342.52 | 1142.21      
+ 12     300   99828  119448 x 283215      8.06%       53 new     259 zero       324.39 | 1141.51      
+ 12     300   99996  121232 x 285112      8.06%       48 new     252 zero       353.39 | 1134.06      
+ 12     300  100113  121305 x 274700      8.25%        7 new     293 zero       305.56 | 1031.71      
+ 12     300   99864  122662 x 288147      7.94%       18 new     282 zero       327.39 | 1088.45      
+ 12     300   99706  122450 x 286521      8.00%       20 new     286 zero       328.58 | 1159.88      
+ 12     300   99570  123939 x 290415      7.88%       19 new     294 zero       337.59 | 1158.93      
+ 12     302   99423  123719 x 289119      7.90%        6 new     299 zero       343.21 | 1106.26      
+ 12     301   99172  124703 x 291223      7.85%       23 new     279 zero       368.66 | 1155.49      
+ 12     300   99055  123982 x 277484      8.17%        2 new     298 zero       339.60 | 1153.44      
+ 12     303   98769  125023 x 291581      7.85%       78 new     225 zero       357.01 | 1182.77      
+ 12     301   99080  124967 x 290302      7.90%      132 new     169 zero       240.86 | 782.95       
+ 12     301   99888  125066 x 288957      7.93%       30 new     274 zero       171.85 | 744.77       
+ 12     301   99827  125474 x 289343      7.94%       95 new     207 zero       172.96 | 716.48       
+ 12     301  100281  125239 x 288957      7.95%       24 new     277 zero       173.22 | 709.07       
+ 12     300  100171  125946 x 289531      7.92%        9 new     291 zero       169.06 | 708.25       
+ 12     300   99944  128194 x 294452      7.81%       84 new     218 zero       176.38 | 716.89       
+ 12     300  100373  126851 x 290510      7.90%        4 new     296 zero       177.18 | 722.46       
+ 12     304  100109  125659 x 279021      8.13%        4 new     301 zero       167.81 | 653.47       
+ 12     302   99839  123520 x 275572      8.20%        0 new     302 zero       260.25 | 1074.14      
+ 12     303   99537  126295 x 279551      8.09%        0 new     303 zero       353.55 | 1173.43      
+ 12     300   99234  124488 x 276534      8.14%        0 new     303 zero       357.13 | 1181.93      
+ 12     301   98934  124632 x 276681      8.13%        0 new     301 zero       354.03 | 1126.48      
+ 12     300   98633
+
