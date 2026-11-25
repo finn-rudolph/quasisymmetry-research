@@ -3,3 +3,16 @@
    Singular 4.4.1, 322 s. J1: elements, dim, mult = 170 2 70;  (J1 : U) = J1 on the whole chart: 0;  An = (J1 : (J1 : U)): dim, mult = 1 5
    An + (U, t - t0), t0 = 3: unit ideal: 0 (dim, mult = 0 1)   [1: U is a nonzerodivisor on Sbar_q/(Ibar + T)_q at every corner point q over t0]
       where it fails over t0 [dim, mult]: [0,1] t-3,T,zg+728,U,Q,R-5,V-14554
+== alpha.py: p = 65521, chart vtT, J1 = Ibar + (T) + guard, order Up,R,Q,W,zg,T,t: msolve BASIS (g2, 223 elements); input sha256 a1c119647ebe7a0a; msolve 0.11.0 /usr/bin/msolve; 28.3 s; peak 0.27 GB
+   Singular 4.4.1, 2836 s. J1: elements, dim, mult = 223 2 94;  (J1 : W) = J1 on the whole chart: 0;  An = (J1 : (J1 : W)): dim, mult = 1 7
+   An + (W, t - t0), t0 = 3: unit ideal: 0 (dim, mult = 0 2)   [1: W is a nonzerodivisor on Sbar_q/(Ibar + T)_q at every corner point q over t0]
+      where it fails over t0 [dim, mult]: [0,1] t-3,T,zg+728,W,Q,R+5809,Up+14266
+      where it fails over t0 [dim, mult]: [0,1] t-3,T,zg+728,W,Q,R-5809,Up-14266
+== alpha.py: p = 65519, chart utT, J1 = Ibar + (T) + guard, order V,R,Q,U,zg,T,t: msolve BASIS (g2, 170 elements); input sha256 bb4f9c10687f4db5; msolve 0.11.0 /usr/bin/msolve; 27.2 s; peak 0.29 GB
+   Singular 4.4.1, 279 s. J1: elements, dim, mult = 170 2 70;  (J1 : U) = J1 on the whole chart: 0;  An = (J1 : (J1 : U)): dim, mult = 1 5
+   An + (U, t - t0), t0 = 3: unit ideal: 0 (dim, mult = 0 1)   [1: U is a nonzerodivisor on Sbar_q/(Ibar + T)_q at every corner point q over t0]
+      where it fails over t0 [dim, mult]: [0,1] t-3,T,zg-728,U,Q,R-5,V+14566
+== alpha.py: p = 65519, chart vtT, J1 = Ibar + (T) + guard, order Up,R,Q,W,zg,T,t: msolve BASIS (g2, 223 elements); input sha256 0f9be1773a66ecaf; msolve 0.11.0 /usr/bin/msolve; 35.2 s; peak 0.27 GB
+   Singular 4.4.1, 223 s. J1: elements, dim, mult = 223 2 94;  (J1 : W) = J1 on the whole chart: 0;  An = (J1 : (J1 : W)): dim, mult = 1 7
+   An + (W, t - t0), t0 = 3: unit ideal: 0 (dim, mult = 0 2)   [1: W is a nonzerodivisor on Sbar_q/(Ibar + T)_q at every corner point q over t0]
+      where it fails over t0 [dim, mult]: [0,2] t-3,T,zg-728,W,Q,Up-13104*R,R^2+1174

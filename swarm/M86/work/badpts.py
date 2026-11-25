@@ -47,4 +47,6 @@ for a_ in t0s:
         if q.strip():
             print('      bad point [dim, mult]: ' + q[:300]); tot += int(q.split(']')[0].split(',')[1])
     if tot:
-        print('      sum of the degrees of the points: %d (= mult: the fibre of (J2 : %s) over t0 is reduced);  ((J2 : %s) : (t - t0)) + (J2 : %s) + (t - t0) is the unit ideal: %s   [1 with a reduced fibre: (J2 : %s) = m_q at every bad point over t0, hypothesis (B1)]' % (tot, T, T, T, v['B1_' + k], T))
+        mlt = int(v['B_' + k].split()[1]); red = (tot == mlt)
+        print('      sum of the degrees of the points: %d, mult %d: the fibre of (J2 : %s) over t0 is %s;  ((J2 : %s) : (t - t0)) + (J2 : %s) + (t - t0) is the unit ideal: %s   => hypothesis (B1) ((J2 : %s) = m_q at every bad point over t0): %s'
+              % (tot, mlt, T, 'reduced' if red else 'NOT reduced', T, T, v['B1_' + k], T, 'HOLDS' if red and v['B1_' + k] == '1' else 'FAILS'))

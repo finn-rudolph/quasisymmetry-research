@@ -1,4 +1,4 @@
-Last updated 2026-11-25 09:25 by M86 (Claude Fable 5.2)
+Last updated 2026-11-25 10:25 by M86 (Claude Fable 5.2)
 
 # M86: Lemma L (Lemma R with lengths) in general form, and the corner units at the class t = 3
 
@@ -207,6 +207,19 @@ In the words of Sec. 1: by Lemma D (4), Ass(O/Jbar) ⊂ {c} ∪ Ass(O/(Ibar + T)
 generic point of the sheet from the chart B_s (K3) and to the rest from the unit with theta = T (K2), as in
 Corollary T. No reducedness of the special fibre is asked, and nothing is asked of the corner locus itself: the
 proof does not need Lemma R's (R1), nor that q is not an embedded point of Ibar + T.
+
+**Remark (Theorem L at these points; the first test of Sec. 1 on this line).** At a point q of BB with (B1), (B2),
+Lemma D (4) gives Ass(O/Jbar) ⊂ {c} ∪ Ass(O/(Ibar + T)). At c the special fibre has length 1 (O/c is a domain and
+(Jbar : T) = c), and its characteristic-0 multiplicity is 1 as well: one sheet of the e-divisor, simple in B_s; this
+is (L2) at c, obtained by transfer (K3). At the minimal primes of Ibar + T, (L2) holds with equality by the converse
+part of Theorem L, because (K2) is known. If moreover
+- (alpha) U is a nonzerodivisor on O/(Ibar + T),
+
+then no associated prime of O/Jbar contains both T and U (the primes of Ass(O/(Ibar + T)) do not contain U), every
+associated prime is of one of the two kinds above, and Corollary T gives the conclusion of Proposition K directly.
+(alpha) is a computation modulo p (`work/alpha.py`). Without (alpha), Proposition K still holds: its proof passes
+through Lemma N and does not need to know the embedded primes of Ibar + T. What Theorem L's hypothesis (L1) would
+add, that Ibar + T has no embedded primes at q at all, is not known and not needed.
 
 **Lemma M ((K1) at finitely many points is one ideal membership).** Let Z be a finite set of maximal ideals of Sbar
 and pZ an ideal of Sbar with V(pZ) = Z. Then T U lies in Ibar Sbar_q for every q in Z if and only if

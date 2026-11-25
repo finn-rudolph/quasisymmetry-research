@@ -3,9 +3,12 @@
 eliminates in Singular and is slow for some functions).
 Modulo P, chart B_s (a2, a3, sig, m; n = 0), over K = F_P(t):
   1. Singular: G = std of J_1(B_s) over K; Gw = std(G + (w*INV - 1)) (INV = a2 for utT, a3 for vtT); the monomial
-     basis kb of AA = K[a2, a3, sig, m, w]/Gw (20 elements); for each function f the matrix M_f of the multiplication
-     by f on AA in that basis (normal forms of f*kb[j]); entries printed as numerator/denominator in F_P[t].
-  2. Python (python-flint, exact arithmetic in F_P[t]): M_f = N/d with d the common denominator; the characteristic
+     basis kb of AA = K[a2, a3, sig, m, w]/Gw (20 elements); the matrices of the multiplication by the five
+     coordinates a2, a3, sig, m, w on AA in that basis (normal forms of x*kb[j]); entries printed as
+     numerator/denominator in F_P[t]. (An earlier form took the matrix of each function f from Singular; it gave
+     the same characteristic polynomials for utT and was too slow for vtT.)
+  2. Python (python-flint, exact arithmetic in F_P[t]): M_f = the product of the coordinate matrices (they commute;
+     M_w M_INV = 1 is checked) = N/d with d a common denominator; the characteristic
      polynomial of N by Faddeev-LeVerrier: det(Y - N) = sum c_k(t) Y^k; then chi_f(X) = det(X - M_f) = sum c_k d^(k-n) X^k.
      f is integral at every place over t0 iff every coefficient c_k/d^(n-k) is regular at t0 (it is checked that the
      order of c_k at t0 is at least (n - k) * the order of d). Then chi_f(X) at t0, factored.
@@ -32,22 +35,23 @@ def rstr(r, tfix=None):
         d[k2] = (d.get(k2, 0) + v) % P
     return '+'.join('%d%s' % (c, mono(['t'] + aff, k)) for k, c in d.items() if c) or '0'
 if unit == 'utT':
-    inv = 'a2'; F = [('T^2', 'w'), ('V', 'a3*w^2'), ('R', 'sig*w'), ('Q^2', 'm^2*w')]
+    inv = 'a2'; F = [('T^2', 'w'), ('V', 'a3*w*w'), ('R', 'sig*w'), ('Q^2', 'm*m*w')]
 elif unit == 'vtT':
-    inv = 'a3'; F = [('T^4', 'w'), ('Up^2', 'a2^2*w'), ('R^2', 'sig^2*w'), ('Q^4', 'm^4*w'), ('Up*Q^2', 'a2*m^2*w')]
+    inv = 'a3'; F = [('T^4', 'w'), ('Up^2', 'a2*a2*w'), ('R^2', 'sig*sig*w'), ('Q^4', 'm*m*m*m*w'), ('Up*Q^2', 'a2*m*m*w')]
 elif unit == 'rtT':
-    inv = 'sig'; F = [('T^2', 'w'), ('Up', 'a2*w'), ('Vp', 'a3*w^2'), ('Q^2', 'm^2*w')]
+    inv = 'sig'; F = [('T^2', 'w'), ('Up', 'a2*w'), ('Vp', 'a3*w*w'), ('Q^2', 'm*m*w')]
 else:
     raise SystemExit('UNIT = utT, vtT or rtT')
 gens = ',\n'.join(rstr(r) for r in rows if r)
 code = 'ring r0 = (%d, t), (a2, a3, sig, m), dp;\noption(redSB);\nideal J = %s;\nideal G = std(J);\n' % (P, gens) + emit('G', 'string(size(G)) + " " + string(dim(G)) + " " + string(vdim(G))')
 code += ('ring r1 = (%d, t), (a2, a3, sig, m, w), dp;\noption(redSB);\nideal G = imap(r0, G);\nideal Gw = std(G + ideal(w*%s - 1));\nideal kb = kbase(Gw);\nint N = size(kb);\n' % (P, inv)
          + emit('N', 'N') + emit('Gw', 'string(dim(Gw)) + " " + string(vdim(Gw))') + 'int i; int j; ideal F; matrix C; string s; number c; poly f;\n')
-for k, (nm, f) in enumerate(F):
+COORD = ['a2', 'a3', 'sig', 'm', 'w']
+for k, f in enumerate(COORD):
     code += ('f = %s;\nF = 0;\nfor (i = 1; i <= N; i++) { F[i] = reduce(f*kb[i], Gw); }\nC = coeffs(F, kb, a2*a3*sig*m*w);\ns = "";\n'
              'for (i = 1; i <= N; i++) { for (j = 1; j <= N; j++) { c = leadcoef(C[i, j]); s = s + string(numerator(c)) + "|" + string(denominator(c)) + ";"; } }\n' % f + emit('M%d' % k, 's'))
 import json, hashlib
-cache = 'swarm/M86/scratch/MUL_%s_%d.json' % (unit, P); key = hashlib.sha256(code.encode()).hexdigest()
+cache = 'swarm/M86/scratch/MULC_%s_%d.json' % (inv, P); key = hashlib.sha256(code.encode()).hexdigest()
 if os.path.exists(cache) and json.load(open(cache)).get('key') == key:
     v = json.load(open(cache))['values']; note = 'cached (same Singular script)'
 else:
@@ -80,9 +84,8 @@ def order_at(p, t0):
     while not p.is_zero() and int(p(t0)) == 0:
         p = p // lin; k += 1
     return k, p
-CH = []
-for k, (nm, f) in enumerate(F):
-    t2 = time.time()
+def pmat(k):
+    """the multiplication matrix of the coordinate COORD[k] as (polynomial matrix, common denominator)"""
     ent = [e for e in v['M%d' % k].split(';') if e]; assert len(ent) == n * n
     num = [[None] * n for _ in range(n)]; den = [[None] * n for _ in range(n)]
     d = one
@@ -90,7 +93,25 @@ for k, (nm, f) in enumerate(F):
         nu, de = e.split('|'); i, j = divmod(idx, n)
         num[i][j] = ppoly(nu); den[i][j] = ppoly(de)
         g = d.gcd(den[i][j]); d = d * (den[i][j] // g)
-    Nm = [[num[i][j] * (d // den[i][j]) for j in range(n)] for i in range(n)]
+    return [[num[i][j] * (d // den[i][j]) for j in range(n)] for i in range(n)], d
+def mmul(A_, B_):
+    return [[sum((A_[i][l] * B_[l][j] for l in range(n)), zero) for j in range(n)] for i in range(n)]
+CM = {x: pmat(k) for k, x in enumerate(COORD)}
+# the matrices commute and w is the inverse of INV: checked
+Nw, dw = CM['w']; Ni, di = CM[inv]; Pr = mmul(Nw, Ni)
+assert all((Pr[i][j] == (dw * di if i == j else zero)) for i in range(n) for j in range(n)), 'M_w is not the inverse of M_' + inv
+CH = []
+for k, (nm, f) in enumerate(F):
+    t2 = time.time()
+    fs_ = f.split('*'); Nm, d = CM[fs_[0]]
+    for x in fs_[1:]:
+        Nm = mmul(Nm, CM[x][0]); d = d * CM[x][1]
+    g = d                                             # remove the common factor of d and the entries
+    for row in Nm:
+        for x in row:
+            if not x.is_zero(): g = g.gcd(x)
+    if g.degree() > 0:
+        Nm = [[x // g for x in row] for row in Nm]; d = d // g
     degN = max(x.degree() for row in Nm for x in row)
     # Faddeev-LeVerrier: M_1 = I, c_(n-1) = -tr(N); M_k = N M_(k-1) + c_(n-k+1) I, c_(n-k) = -tr(N M_k)/k
     c = [None] * (n + 1); c[n] = one

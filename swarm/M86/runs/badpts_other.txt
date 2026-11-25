@@ -1,0 +1,14 @@
+== badpts.py at the other F_p-rational roots of D (beyond item 3), Wed 25 Nov 10:37:24 EST 2026
+== badpts.py: p = 65521, chart utT, J2 = Ibar + (T^2, U*T) + guard, order V,R,Q,U,zg,T,t: msolve cached answer of an earlier run on the identical input (189 elements; swarm/M86/scratch/J2_utT_65521.ms.out)
+   Singular 4.4.1, 0 s. J2: elements, dim, mult = 189 2 70.  Q = (J2 : T): elements, dim, mult = 21 0 16
+   Q ∩ F_p[t] (with the guard inverse; = the certificate polynomial D): t^9-8475*t^8+30342*t^7+3199*t^6-8085*t^5-18861*t^4-31692*t^3+8940*t^2+20825*t+10768
+   over t0 = 6 (6): Q + (t - t0): dim, mult = 0 1  [dim -1: (T1f) with theta = T holds at every corner point over t0]
+      bad point [dim, mult]: [0,1] t-6,T,zg-14358,U,Q,R-16381,V-16987
+      sum of the degrees of the points: 1, mult 1: the fibre of (J2 : T) over t0 is reduced;  ((J2 : T) : (t - t0)) + (J2 : T) + (t - t0) is the unit ideal: 1   => hypothesis (B1) ((J2 : T) = m_q at every bad point over t0): HOLDS
+   over t0 = 27/5 (39318): Q + (t - t0): dim, mult = 0 2  [dim -1: (T1f) with theta = T holds at every corner point over t0]
+      bad point [dim, mult]: [0,1] t+26203,T,zg+20844,U,Q,R-3122,V-11522
+      sum of the degrees of the points: 1, mult 2: the fibre of (J2 : T) over t0 is NOT reduced;  ((J2 : T) : (t - t0)) + (J2 : T) + (t - t0) is the unit ideal: 0   => hypothesis (B1) ((J2 : T) = m_q at every bad point over t0): FAILS
+   over t0 = 19300 (19300): Q + (t - t0): dim, mult = 0 2  [dim -1: (T1f) with theta = T holds at every corner point over t0]
+      bad point [dim, mult]: [0,1] t-19300,T,zg+17433,U,Q+29582,R+19556,V-9581
+      bad point [dim, mult]: [0,1] t-19300,T,zg+17433,U,Q-29582,R+19556,V-9581
+      sum of the degrees of the points: 2, mult 2: the fibre of (J2 : T) over t0 is reduced;  ((J2 : T) : (t - t0)) + (J2 : T) + (t - t0) is the unit ideal: 1   => hypothesis (B1) ((J2 : T) = m_q at every bad point over t0): HOLDS

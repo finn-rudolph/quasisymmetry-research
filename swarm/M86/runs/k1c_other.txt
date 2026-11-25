@@ -1,0 +1,9 @@
+== k1c.py at the other F_p-rational roots of D with (B1) (beyond item 3), Wed 25 Nov 10:37:32 EST 2026
+== k1c.py: p = 65521, chart utT, t0 = 6 (6): pZ = (J2 : T) + (t - t0): dim, mult = 0 1; generators: t-6, T, zg-14358, U, Q, R-13469*zg+19050, V+28419*R+23003*zg-7634
+   K'' = Ibar + (T^2) + T*U*pZ + guard, order V,R,Q,U,zg,T,t: msolve BASIS (g2, 189 elements); input sha256 fced5a8ae5d6e0af; msolve 0.11.0 /usr/bin/msolve; 39.4 s; peak 0.35 GB
+   basis of K'': elements, dim, mult = 189 2 70 (J2: dim, mult = 2 70);  K'' inside J2: 1;  J2 inside K'': 1
+   T*U in K'': 1   [1: (K1) holds at every bad point over t0 (given (B1), (B2)); 0: it fails at one of them]   (T alone in K'': 0, must be 0)
+== k1c.py: p = 65521, chart utT, t0 = 19300 (19300): pZ = (J2 : T) + (t - t0): dim, mult = 0 2; generators: t-19300, T, zg+17433, U, R+6241*zg-11472, V-19072*R+3843*zg-3524, Q^2+3752
+   K'' = Ibar + (T^2) + T*U*pZ + guard, order V,R,Q,U,zg,T,t: msolve BASIS (g2, 189 elements); input sha256 02a84f2e9f1f3525; msolve 0.11.0 /usr/bin/msolve; 43.7 s; peak 0.37 GB
+   basis of K'': elements, dim, mult = 189 2 70 (J2: dim, mult = 2 70);  K'' inside J2: 1;  J2 inside K'': 1
+   T*U in K'': 1   [1: (K1) holds at every bad point over t0 (given (B1), (B2)); 0: it fails at one of them]   (T alone in K'': 0, must be 0)

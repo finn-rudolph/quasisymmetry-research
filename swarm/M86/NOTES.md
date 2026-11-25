@@ -1,116 +1,117 @@
-Last updated 2026-11-25 10:24 by M86 (Claude Fable 5.2)
+Last updated 2026-11-25 10:40 by M86 (Claude Fable 5.2)
 
 # M86 notes (memory of the lane; read with MISSION.md)
 
-**Status (2026-11-25 07:41): started. Reading done (rules, M85 result/theorem/REVIEW/NOTES/cluster README, M83 theorem Sec. 0-3 and
-9, facts, K84, IDEAS I65-I68). 2 of the 9 cluster answers are in (FRECON3 utT, FRECON2 a2vwt: HOLDS); 7 pending.**
+**Status (2026-11-25 10:40): PAUSED for three of M85's cluster answers (FRECON nr2wt, FRECON2 nr3wt, FRECON2 Z2). Everything else
+that item 3 needs is in hand: cut and cvt are closed at the class t = 3 mod v by a new route (`theorem.md` Sec. 3)
+that needs neither CERTP nor RADP; its mod-p hypotheses hold at 65521 and 65519. Lemma R with lengths is written in
+general form (`theorem.md` Sec. 1-2). Nothing is refereed. No local run is going.**
 
-## Plan
+## RESUME HERE
 
-1. Cluster-result checks of the answers as they come (input hash, checkout, dropped primes): table in Sec. "Answers".
-2. Lemma R with lengths (I66) in general form: `theorem.md`. Then its first test at the corner points over t0 = 3
-   for cut and cvt.
-3. Decide item 3.
+1. For each of the three answers (rows `grep -n 'M85/' rounds/R11/JOBS.md`; logs `rounds/R11/cluster_out/M85_*/`):
+   check input hash 1ac4ce6cdf43872d (65521), exact rows 248c1ead32914174, the checkout, "dropped: []", hold-outs
+   65521 and 65519, failures 0, G0 1, G2 0 of 25, G1 1/1, the two (G'3) lines clean, the line
+   "FRECON <unit> k=<k>: (T2) in family form HOLDS at 65521 and 65519". Enter it in the table "Answers".
+   - HOLDS for all three: item 3 is answered YES (table "Item 3 per unit"); write `result.md`, sync, stop.
+   - "RECONSTRUCTION FAILED" or a Singular time-out: unfinished; ask for the rerun with 150 primes in the same
+     scratch (M85 result Sec. 6) and pause again. For Z2 a fallback without a basis over Q: Corollary T of
+     `theorem.md` Sec. 1 at the triple corner (transfer of p-regularity from the neighbouring units along the
+     associated primes of Ibar + T there); not started.
+   - 65521 among the dropped primes or a (G'3) failure: p is a bad prime of that unit's basis: that would be the
+     concrete obstruction of item 3 (K84, "Reopen if"); report it.
+2. `result.md` must contain: the per-unit table below; Lemma L and Sec. 3 of `theorem.md` as the lemmas for the
+   referee; what failed (list "Dead ends"); the costs (below); "What this says about the structure"; Next steps with
+   the three plane probes of M85 REVIEW Open ends 3 and their cost; the observation on t0 = 27/5.
+3. CERTP utP/vtP and RADP: not needed (`cluster/README.md`). If one arrives: CERTP "D(3) != 0" is a second method
+   for (K1); RADP "1" is consistent, "0" contradicts nothing.
 
-## Answers (the nine that decide item 3; rows `grep -n 'M85/' rounds/R11/JOBS.md`)
+## Answers (the nine of M85 REVIEW Open ends 2)
 
 | answer | job | state | check |
 |---|---|---|---|
-| FRECON3 utT | 30380457 | HOLDS at 65521 and 65519 (OUT row 11-24 22:26) | checked 2026-11-25 08:12: input 1ac4ce6cdf43872d, exact rows 248c1ead32914174, checkout 7e66195a, 75 primes, dropped [], hold-outs 65521, 65519, 1000003, failures 0, G0 1, G2 0 of 25, G1 1/1, (G'3) clean at both primes, no denominator divisible by either prime |
-| FRECON2 a2vwt | 30372107 | HOLDS at both (OUT row 11-25 07:27) | checked 2026-11-25 08:12: same hashes, checkout 1d479b1f, 31 primes, dropped [], hold-outs as above, failures 0, G0 1, G2 0 of 25, G1 1/1, (G'3) clean at both primes |
-| FRECON2 nr3wt | 30370912 or 30370917 | pending | |
-| FRECON2 Z2 | 30370912 or 30370917 | pending | |
+| FRECON3 utT | 30380457 | HOLDS at 65521 and 65519 | checked 11-25: input 1ac4ce6cdf43872d, exact rows 248c1ead32914174, checkout 7e66195a, 75 primes, dropped [], hold-outs 65521, 65519, 1000003, failures 0, G0 1, G2 0 of 25, G1 1/1, (G'3) clean at both primes, no denominator divisible by either prime |
+| FRECON2 a2vwt | 30372107 | HOLDS at both | checked 11-25: same hashes, checkout 1d479b1f, 31 primes, dropped [], failures 0, G0 1, G2 0 of 25, G1 1/1, (G'3) clean at both primes |
+| FRECON2 nr3wt | 30370912 | pending | |
+| FRECON2 Z2 | 30370917 | pending | |
 | FRECON nr2wt | 30367048 | pending | |
-| CERTP utP 65521 | 30458359 (380G rerun) | pending | |
-| CERTP vtP 65521 | 30458358 (380G rerun) | pending | |
-| RADP utP 65521 | 30376050 | pending | |
-| RADP vtP 65521 | 30376053 | pending | |
+| CERTP utP, vtP 65521 | 30458359, 30458358 | pending; **not needed any more** | |
+| RADP utP, vtP 65521 | 30376050, 30376053 | pending; **not needed any more** | |
 
-65519 twins: CERTP utP 30458360, vtP 30416216; RADP utP 30376059, vtP 30376063.
+## Item 3 per unit (class t = 3 mod v, p = 65521)
 
-## From the orchestrator
-
-- 2026-11-25 08:38: M61's referee finished (`swarm/M61/REVIEW.md`). (1) Stratum (u) on g0 = 6 now rests on checked runs at both
-  primes (fact 3bf648c8, new CLAIM entry; M61 REVIEW verdict 7); not part of item 3. (2) On g0 = 2h0 (t = 3 here) the
-  stage-9 count of (ii-a)'s jets with nr2 != 0 drops from 338 to 332 (pcross, exact vdim at points, CLAIM;
-  `swarm/M61/review/ref_runs.txt` Sec. 3-4; IDEAS U31): another sign that t = 3 is a genuine special value. No new
-  cluster answers for M85's requests yet.
-
-- 2026-11-25 09:06: the workstation ran out of memory at 08:55 (an msolve of another agent outside `swarm/sw run`); the session of
-  every agent stopped and was resumed. New rule (`rules/COMMON.md`): EVERY computation runs through `swarm/sw run`;
-  all agents' runs share one memory cap; keep local runs small, send anything heavier to the cluster. My background run
-  `work/sheet.py 65521 utT 3 3300` survived (it ends by 09:37; output `runs/sheet_utT_65521.txt`).
-- qslib.msolve changed during the session: its default executable is now a master build with a suite pass; my scripts
-  name the 0.11.0 release explicitly (`lib86.MSOLVE = /usr/bin/msolve`), as all runs before the change used it.
+| unit | state | on what |
+|---|---|---|
+| a3vwt, crt, Bs; Bn void | closed | M85 REVIEW verdicts 3, 5, 6 (ACCEPTED) |
+| a2vwt | closed (CLAIM) | (T1f) D = 1 localised (M83); (T2f) FRECON2 30372107 |
+| nr2wt | (T1f) D = 1; (T2f) pending | FRECON 30367048 |
+| nr3wt | (T1f) D = 1; (T2f) pending | FRECON2 30370912 |
+| Z2 | (T1f) D(3) != 0 (one prime); (T2f) pending | FRECON2 30370917 |
+| cut | **closed (CLAIM)** | corner points over 3 outside BB: theta = T (Lemma B; (T2f) FRECON3). The 4 points of BB: Proposition K: (B1) `runs/badpts.txt`, (B2) `runs/sheet_summary.txt`, (K1) `runs/k1c.txt`, (K2) FRECON3, (K3) M85 REVIEW verdict 5; all mod-p steps also at 65519 |
+| cvt | **closed (CLAIM)** | the same with 8 points of BB; (K2) M85's vtT basis (M85 REVIEW verdict 2) |
 
 ## What was done
 
-- 2026-11-25 08:12 Checked the two answers that are in (table above; logs `rounds/R11/cluster_out/M85_FRECON3/`, `M85_FRECON2/`).
-- `theorem.md` Sec. 0-2: Lemma L1 (p-torsion of M is seen at Ass(M/pM)), Lemma L2 (length count at a minimal prime:
-  l(M_P/pM_P) = e_P + l(M_P[p])), Theorem L (I66: no embedded primes + lengths = characteristic-0 multiplicities gives
-  p regular), Corollaries R (M85's Lemma R), T (transfer), S (smooth points), examples, how to check. Unrefereed.
-- **The exact bad set of theta = T** (`work/badpts.py`, `runs/badpts.txt`; msolve basis of M83's certificate ideal
-  J2 = Ibar + (T^2, U T) with t a variable, then Singular (J2 : T)): (T1f) with theta = T fails at a corner point q
-  iff q lies in V(J2 : T), which is zero-dimensional: degree 16 (cut) and 32 (cvt) over the whole line, at both primes.
-  Over t0 = 3: 4 points for cut (R = 0, V = -2/9, Q a root of a quartic: Q^2 = -4278 or -20080 at 65521), 8 for cvt
-  (R = 0, Up^2 = -9/2, two values of Q^2 each). They lie on the corner curve over t = 3 (in the fibre over 3 the corner
-  locus of utT is the line {R = 0, V = -2/9} and three isolated points, `work/fib3.py`). At every other corner point
-  over t0 = 3, cut and cvt are closed with theta = T ((T2f) of I + T: FRECON3 utT, M85's vtT). CLAIM (exact mod p,
-  two primes, msolve + Singular).
-- **The route at the bad points** (`theorem.md` Sec. 3; 2026-11-25 08:49): Lemma B (exact bad set BB = V(J2 : T)), Lemma D (at a
-  reduced point q of BB: (Jbar : T) = c + (T^n), O/c a DVR with uniformiser T; n = infinity iff a component of the
-  boundary mod p through q is not in T = 0; then Jbar = (Ibar + T) ∩ c), Proposition K ((B1) BB reduced at q, (B2)
-  n = infinity, (K2) (T2f) of I + T, (K3) the B_s family p-regular at the generic point of the sheet => (T2f) for
-  theta = T U at q; with (K1) T U in Ibar_q => closed at q), Lemma M ((K1) at the bad points is ONE global membership
-  T U in Ibar + T U pZ), Lemma S ((B2) from the minimal polynomials over F_p(t) of T^2, V, R, Q^2 on the B_s boundary
-  family: integral at t0, and the bad values of Q^2 are roots at t0 that do not occur on the fibre of B_s).
-  Neither RADP nor (R1) is needed on this route; CERTP would give (K1) (a second way).
-- Lemma M' / Corollary M'' (theorem.md Sec. 3): under (B1), (B2), T U in Ibar_q <=> T U in (Ibar + T^2)_q: (K1) needs
-  only the rows modulo T^2, and at the finite set Z of bad points it is the ONE membership T U in
-  K'' = Ibar + (T^2) + T U pZ (K'' = J2). A minute per case (`work/k1c.py`). This replaces CERTP.
-- Scripts: `work/badpts.py` (BB, (B1)), `work/sheet2.py` (Lemma S by characteristic polynomials: Singular gives the
-  multiplication matrices over F_p(t) (5-6 min), python-flint the characteristic polynomials; `work/sheet.py` is the
-  same by Singular's eliminate, more than 30 min for V and Q^2), `work/k1c.py` (Corollary M''), `work/k1b.py` (its
-  second form: ((Ibar + T^2) : T U) + pZ = (1); 6 min, 1.6 GB), `work/k1.py` (Lemma M with the full rows: not run,
-  superseded), `work/thickn.py` (sanity check on thickenings), `work/fib3.py` (the fibre over t0).
-- `work/locpi.py` (the chart ideal in the semi-local ring along {t = 3, T = U = R = 0}, mixed order): unfinished
-  after 10 min (no answer); not needed if k1.py or CERTP answers.
+- **Lemma L** (`theorem.md` Sec. 1-2; I66): L1: the p-power torsion of M is seen at Ass(M/pM); L2: at a minimal prime
+  P of M/pM, l(M_P/pM_P) = e_P + l(M_P[p]) with e_P the characteristic-0 multiplicity; Theorem L: no embedded primes
+  + lengths <= multiplicities => p regular; Corollaries R (M85's Lemma R), T (transfer), S (smooth points); examples;
+  how to check. General form (any noetherian R, any element pi, any finitely generated module).
+- **Corner units at t0 = 3** (`theorem.md` Sec. 3). Lemma B: the set BB where (T1f) fails for theta = T is
+  V(J2 : T), J2 = Ibar + (T^2, T U): exact, zero-dimensional (degree 16 for cut, 32 for cvt over the whole line; over
+  t0 = 3: 4 and 8 points, R = 0, V = -2/9 resp. Up^2 = -9/2). Lemma D: at a reduced point q of BB, (Jbar : T) =
+  c + (T^n) with O/c a DVR; n = infinity iff a sheet of the e-divisor passes through q; then
+  Jbar = (Ibar + T) ∩ c. Proposition K: (B1), (B2), (K2), (K3) => (T2f) for theta = T U at q (through Lemma N; no
+  reducedness). Lemma M', Corollary M'': (K1) T U in Ibar_q <=> T U in Ibar + (T^2) + T U pZ (rows modulo T^2 only;
+  one basis that costs a minute). Lemma S: (B2) from the characteristic polynomials over F_p(t) of the corner chart's
+  invariant coordinates on the 20-point boundary family of B_s.
+- **Computations** (all at 65521 and 65519; msolve 0.11.0 + Singular 4.4.1 + python-flint; scripts `work/`):
+  `badpts.py` -> `runs/badpts.txt` (BB, (B1) holds); `k1c.py` -> `runs/k1c.txt` ((K1) holds in all four cases;
+  second form `k1b.py` -> `runs/k1b.txt` for utT at 65521); `sheet2.py` -> `runs/sheet2c_*.txt`, summary
+  `runs/sheet_summary.txt` ((B2) holds in all four cases; cross-checks: `runs/sheet_utT_65521.txt` by elimination
+  for three of the four functions, and two earlier forms of the script); `alpha.py` -> `runs/alpha.txt` (U is a
+  nonzerodivisor modulo Ibar + T at every corner point over 3 except isolated corner points with Q = 0, R != 0,
+  which are not bad points: no associated prime of the boundary mod p at a bad point contains T and U);
+  `thickn.py` -> `runs/thickn.txt` (sanity check: the local length at the bad points on thickenings grows like
+  4 (m - 1)); `fib3.py` (the fibre: the corner locus of utT over 3 is the line {R = 0, V = -2/9} and three points).
+- **Beyond item 3 (cut at 65521, the other F_p-rational roots of D)**: t0 = 6 and 19300: (B1) holds
+  (`runs/badpts_other.txt`), Lemma S holds (`runs/sheet2b_utT_65521.txt`: one sheet lands at Q^2 = 0 resp. -3752, the
+  bad points), (K1) holds (`runs/k1c_other.txt`): cut is closed there too. t0 = 27/5: the fibre of (J2 : T) is a
+  double point, (B1) FAILS: Lemma D does not apply as written (D has a double root there; probably the sheet is
+  tangent to T = 0, T of order 2 on it). Not pursued.
+- Costs per corner unit and prime: J2 basis 35 s / 0.35 GB; K'' basis 60-90 s / 0.4 GB; Lemma S: Singular 1 min for
+  the coordinate matrices over F_p(t), python-flint 2-4 min; alpha 5 min. The basis of Ibar + (T^2) (k1b) 6 min,
+  1.6 GB. Against CERTP: out of memory at 128 GB after 4-5 h.
 
-## State of the computations (update this table; 2026-11-25 09:26)
+## From the orchestrator
 
-| step | cut (utT) 65521 | cut 65519 | cvt (vtT) 65521 | cvt 65519 |
-|---|---|---|---|---|
-| BB over t0 = 3 (`runs/badpts.txt`) | 4 points | 4 | 8 | 8 |
-| (B1) (`runs/badpts.txt`) | holds | holds | holds | holds |
-| (B2) Lemma S | **holds**: `runs/sheet2_utT_65521.txt` (T^2, V, R, Q^2 integral over t0 = 3; chi_{Q^2}(3) has the roots -4278, -20080, which are not values on the fibre of B_s); w, V, R agree with `runs/sheet_utT_65521.txt` (elimination) | **holds** (`runs/sheet2_utT_65519.txt`: the factor X^2 + 24730 X + 42938 of chi_{Q^2}(3) is the quartic of the bad points in Q^2) | running (`runs/sheet2_vtT_65521.txt`) | running (`runs/sheet2_vtT_65519.txt`) |
-| (K1) Corollary M'' (`runs/k1c.txt`) | holds (also in the form of k1b.py: `runs/k1b.txt`) | holds | holds | holds |
-| (K2) | FRECON3 utT (checked) | same job | M85 `runs/frecon_vtT_k1.txt` (referee: ACCEPTED, verdict 2) | same |
-| (K3) | M85 REVIEW verdict 5 ((G1), (G2) of B_s at both primes; fibre over 3 finite: 18 points) | | | |
+- 11-25 08:55: the workstation ran out of memory (another agent's msolve outside `swarm/sw run`); every session was
+  resumed. Rule: EVERY computation through `swarm/sw run`; shared memory cap; heavy work to the cluster.
+- qslib.msolve's default executable became a master build during the session; my scripts name the 0.11.0 release
+  (`lib86.MSOLVE`), which all runs here used.
+- M61's referee finished: stratum (u) on g0 = 6 rests on checked runs at both primes (3bf648c8); on g0 = 2h0 the
+  stage-9 count of (ii-a)'s jets with nr2 != 0 is 332, not 338 (U31): t = 3 is genuinely special.
 
-Sanity check (evidence only): `runs/thickn.txt`: on the thickenings s^m = 0 the local length of
-O/((Jbar + s^m) : T) at the four bad points of cut is 4 (m - 1) for m = 1..7: linear growth, as a sheet through each
-point gives (n >= 6).
+## Dead ends / unfinished (none is a result)
 
-Running at 2026-11-25 10:24 (all through `swarm/sw run`, in the background, each a single Singular process under 1 GB):
-`sheet2.py 65521 vtT 3` and `sheet2.py 65519 vtT 3` (the multiplication matrices of the five functions of v~ take
-more than 20 min each); `sheet2.py 65521 utT 3,6,27/5,19300` (-> `runs/sheet2b_utT_65521.txt`: the restructured script,
-several t0, matrices cached in scratch); `alpha.py` for vtT 65521, utT 65519, vtT 65519 (-> `runs/alpha.txt`).
-The machine seems to have been suspended between 09:40 and 10:24 (process ages jumped by 45 min).
+- `work/locpi.py` (the chart ideal in the semi-local ring along {t = 3, T = U = R = 0}, mixed order, full rows):
+  no answer in 600 s (unfinished). Not needed.
+- msolve basis of Ibar + (U) for utT with t a variable: no answer in 12 min, 2.6 GB (unfinished); with T inverted:
+  no answer in 100 s; elimination in B_s coordinates with t a variable: no answer in 170 s, 2 GB (unfinished).
+  Replaced by Lemma S over F_p(t).
+- `work/sheet.py` (minimal polynomials by Singular's eliminate over F_p(t)): 2-40 min per function; Q^2 unfinished
+  after 3300 s. Replaced by `work/sheet2.py`. The first form of sheet2.py (matrix of each function from Singular)
+  took more than 25 min of CPU for vtT (stopped by me); the final form takes the five coordinate matrices (1 min).
+- `work/k1.py` (Lemma M with the full rows): never run; superseded by Corollary M''.
 
-`runs/alpha.txt` (utT, 65521): U is a nonzerodivisor on Sbar_q/(Ibar + T)_q at every corner point over t0 = 3 except
-the isolated corner point (Q, R, V) = (0, 5, 14554), which is not a bad point. So at the bad points no associated
-prime of the boundary scheme mod p contains both T and U (the (L1)-type information; not needed for Proposition K).
+## Mistakes of mine, corrected
 
-What remains for item 3 after these: the three cluster answers FRECON nr2wt, FRECON2 nr3wt, Z2 (`cluster/README.md`).
-Then `result.md`.
-
-## Dead ends / unfinished
-
-- locpi.py utT 65521 with the full rows: no answer in 600 s (unfinished).
-- msolve degrevlex basis of Ibar + (U) for utT with t a variable (to saturate by T): no answer in 12 min, 2.6 GB
-  (unfinished); with T inverted (z T - 1, rows at U = 0): no answer in 100 s (unfinished). Replaced by Lemma S in the
-  chart B_s, where the family is small.
+- A wait loop used `pgrep -f` on a string of its own command line (ran into its timeout, no harm).
+- `badpts.py` printed "reduced" without comparing the degree sum with the multiplicity (wrong line for t0 = 27/5 in
+  a first log); fixed, logs regenerated.
+- `thickn.py`: `sat(...)[1]` inside `std(...)` took a generator, not the ideal; fixed.
+- I printed long factorisations into my context several times; logs are now read through grep/cut only.
 
 ## Next steps
 
-Items 1-3 of the plan.
+See RESUME HERE. After item 3: the list for `result.md` (t0 = 27/5 and the non-rational roots of D for cut, cvt;
+crt at the roots of its D with theta = T Z by the same route, chart rtT is already in `sheet2.py`; the plane probes).

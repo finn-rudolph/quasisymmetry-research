@@ -1,0 +1,27 @@
+Last updated 2026-11-25 10:35 by M86 (Claude Fable 5.2)
+
+Lemma S (swarm/M86/theorem.md Sec. 3) at t0 = 3: what the logs say, in short. "integral" = every coefficient of the
+characteristic polynomial chi_f over F_p(t) is regular at t0 (hypothesis (S1)); "escaping" = the roots of chi_f(t0, X)
+that are not values of f on the fibre of B_s over t0 (the fibre has 18 points at both primes, all with a2 a3 != 0;
+chi has degree 20); "bad" = the value of f at the points of BB over t0 (runs/badpts.txt).
+
+cut (u~, utT), functions T^2 = 1/a2, V = a3/a2^2, R = sig/a2, Q^2 = m^2/a2:
+  65521: all four integral. escaping: T^2: 0, 0;  V: 14560, 14560 (= -2/9);  R: 0, 0;  Q^2: -4278, -20080.
+         bad: T = 0, V = 14560, R = 0, Q^2 = -4278 or -20080.  => a sheet through each of the 4 bad points.
+         logs: runs/sheet2c_utT_65521.txt (final script); runs/sheet2_utT_65521.txt and runs/sheet2b_utT_65521.txt
+         (the script's earlier form, matrices of f from Singular; the second also at t0 = 6, 27/5, 19300);
+         runs/sheet_utT_65521.txt (work/sheet.py: minimal polynomials by Singular's eliminate; T^2, V, R agree,
+         Q^2 unfinished after 3300 s).
+  65519: all four integral. escaping: T^2: 0, 0;  V: -14560, -14560 (= -2/9);  R: 0, 0;  Q^2: the two roots of
+         X^2 + 24730 X + 42938.  bad: Q^4 + 24730 Q^2 - 22581 = 0 (the same quadratic in Q^2; irreducible quartic).
+         logs: runs/sheet2c_utT_65519.txt (final script); runs/sheet2_utT_65519.txt (earlier form).
+cvt (v~, vtT), functions T^4 = 1/a3, Up^2 = a2^2/a3, R^2 = sig^2/a3, Q^4 = m^4/a3, Up Q^2 = a2 m^2/a3:
+  65521: all five integral. escaping: T^4: 0, 0;  Up^2: -32765, -32765 (= -9/2);  R^2: 0, 0;  Q^4: -21268, -61402
+         (= 18943^2, 24398^2);  Up Q^2: -40682, 19251.  bad: Up = +-23550 (Up^2 = -9/2), R = 0, and
+         (Up, Q^2) = (23550, -18943), (-23550, 18943): Up Q^2 = -40682;  (-23550, -24398), (23550, 24398): Up Q^2 = 19251.
+         => a sheet through each of the 8 bad points (two orbits of the deck group of order 4).
+         log: runs/sheet2c_vtT_65521.txt.
+  65519: all five integral. escaping: T^4: 0, 0;  Up^2: -32764, -32764 (= -9/2);  R^2: 0, 0;  Q^4: the roots of
+         X^2 + 24646 X + 56185;  Up Q^2: the roots of X^2 + 19753 X + 50507, which are kappa +- 29954 u with
+         kappa = -12365 * 32755, u^2 = 32755 = -9/2: the values of Up Q^2 at the bad points
+         (Up^2 = 32755, Q^2 = -12365 Up + 29954 or -12365 Up - 29954).  log: runs/sheet2c_vtT_65519.txt.
