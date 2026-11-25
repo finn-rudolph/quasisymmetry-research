@@ -7,8 +7,8 @@ yet.
 
 ## Open items carried over from round 10
 
-- The (ii-a) chart AN plane: the 0.11.0 run at 65519 (30237132), then ONE cluster-result check of M61/IIA10W,
-  M84/MPLANE, M84/PCAPCK and that run (may change b9112a7a, f55883cb); then M61's end and its referee.
+- The (ii-a) chart AN plane: DONE 25 Nov (30237132 `[1]` at 65519 by 0.11.0, checked: `swarm/M84/REVIEW.md`
+  Addendum 2026-11-25; b9112a7a CLAIM at two primes, f55883cb decided mod p in every piece); M61's referee running.
 - M77/Q2PLANE (both primes): a cluster-result check, then fact bb4140b9.
 - M85's pending jobs: for M86 (below); 1 of the nine answers is in (FRECON3 utT HOLDS at both primes, JOBS.md OUT
   row 24 Nov 22:26); CERTP utP and vtP at 65521 rerun at 380G after OOM at 128G. X41's running requests: OUT rows as
@@ -59,3 +59,4 @@ yet.
 | ID | Question | Model, cores | Started | State |
 |---|---|---|---|---|
 | M90 | qslib after round 10: P1-P5 and F1-F3 of `rounds/R11/qslib_check/PROPOSALS.md` (Singular runner, multi-modular reconstruction, msolve provenance, -P parametrisations, pinned lane engines); the user's go (`swarm/M90/MISSION.md`) | Opus xhigh, cores 12-15 | 24 Nov 19:15 | ended after its last sync at 19:58 (`result.md`): P1-P5, F1-F3 in qslib (singular.py, lanes.py, msolve provenance and -P parametrisations, exact.reconstruct), 322 tests pass in 168 s; qslib diff uncommitted for review; gen_solve.patch pending (after 30237132). Usage 378k tokens, 136 tool calls, 44 min. Referee DONE (`REVIEW.md`; 404k tokens, 164 tool calls, 29 min): all ACCEPTED after its fixes (Error 1: variables named like Singular identifiers misread, a silent wrong result); qslib committed (bd4beeb), gen_solve patch applied (97a2522); new tool fact 2a76debd, K85 |
+| M61 | (from round 9) (ii-a) first target, chart AN on the (h0, g0)-plane mod p by weighted F4 (`swarm/M61/MISSION.md`; earlier rows `rounds/R10/LANES.md`) | Opus max, cores 0-3 | 21 Nov 09:26 | ended 25 Nov: its request IIA10W answered `[1]` at 65521 and 65519 (0.11.0, master agreeing), both cluster-result checked (`swarm/M84/REVIEW.md` addenda 24, 25 Nov); its session not resumable, `result.md` predates the answers. Referee running (Opus xhigh, cores 12-15) |
