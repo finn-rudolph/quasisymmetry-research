@@ -28,8 +28,8 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
   after repeated walls); a prior-art check and brief before a new lane (ORCH.md, A lane's life, 2); the referee at the
   end; an unfinished lane is resumed or followed up on the referee's word. Usage of every lane and referee into LANES.md.
 - Cluster: free; lanes request freely and pause for the answers; submit their ASK lines at once (16-32 cores, up to
-  380 GB, 48 h; master + DMTCP for long runs; a master `[1]` is a CLAIM until 0.11.0 agrees: the user chose to keep
-  this rule). Exclude node1305, node4802, node4803, node4100-c1, node5702-c1, node5800-c1 (the drivers do). A decisive OUT row
+  380 GB, 48 h; master + DMTCP for long runs; master is trusted like 0.11.0 for builds that passed
+  M91's suite (rules/CLUSTER.md), no 0.11.0 cross-check). Exclude node1305, node4802, node4803, node4100-c1, node5702-c1, node5800-c1 (the drivers do). A decisive OUT row
   gets its cluster-result check promptly (round 10's lesson: the chart AN plane waited 1.5 days). A script that ends
   without its answer exits 3 (COMMON.md); older pinned worktrees (e.g. mhd_m85a at 44f643d) still exit 0 on NO
   ANSWER: read the log, not the Slurm state.

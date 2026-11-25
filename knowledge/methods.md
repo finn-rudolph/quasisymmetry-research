@@ -355,8 +355,8 @@ formats: `qslib/README.md`.
   - `-e` runs differ by default (`--elim-drl` on with at least as many equations as variables and more than one
     eliminated variable); `--elim-drl 0` is 0.11.0's computation (`run_msolve(elim_drl=0)`, refused for 0.11.0;
     gen_solve: `-x "--elim-drl 0"`).
-  - Unreleased code: a master `[1]` is a CLAIM like any; a decisive answer is cross-checked on 0.11.0
-    (`rules/CLUSTER.md`). The parser still misreads 11 forms silently (K39).
+  - Unreleased code, trusted like 0.11.0 for builds that pass the master suite (M91; `rules/CLUSTER.md`): no 0.11.0
+    cross-check. The parser still misreads 11 forms silently (K39).
 - Scope: two lines at 65521 (the h0 = 1 chart AN line 893d02e9; the IIA10W line l1 da614562), `-g 2 -l 44 -m 300 -t 16`,
   14 runs on two node types (EPYC 7513 with the v3 build; Xeon Platinum 8580 with the spr build); `make check` 97/97 for
   the three builds. Same answers and pairs reduced; zero reductions equal on one line, 18914 against 18913 on the other;

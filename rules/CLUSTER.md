@@ -1,4 +1,4 @@
-Last updated 2026-11-24 14:06 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-25 08:16 by the orchestrator (Claude Opus 5.5)
 
 # Cluster rules (orchestrator only)
 
@@ -69,10 +69,17 @@ Lanes request jobs as in `rules/LANE.md` (Cluster requests). This file is how th
   answer <tag>.answer --mode g2`. Delete `<tag>.ckpt/` after the run.
 - msolve master (`~/opt/msolve-master-<cpu>`, commit 0ae16f24) is 4-6x faster than 0.11.0 on our inputs (K81): use
   it for new long F_p runs, through `swarm/M84/cluster/with_master.sh <command>` inside `shell_job.sbatch` or
-  `MSOLVE_VER=master` with the checkpointing driver. It is unreleased: a `[1]` from master is a CLAIM like any other
-  and is cross-checked with 0.11.0 before it changes a fact. Record the binary path (master's `msolve -V` prints
-  0.11.0); for `-e` runs set `--elim-drl` explicitly (`--elim-drl 0` is 0.11.0's computation). Lint as for 0.11.0:
-  master still misreads some forms silently (`qslib/README.md`, "msolve format pitfalls").
+  `MSOLVE_VER=master` with the checkpointing driver.
+- **Master is trusted like 0.11.0** (the user's decision): its answers change facts without a 0.11.0 run, for a build
+  of commit 0ae16f24 that has passed the master suite (lane M91: master against 0.11.0 on our own systems with known
+  answers, units and non-units, whole reduced bases compared; pass table in K81). The suite runs per build: each CPU
+  type has its own binary (`~/opt/msolve-master-{v3,spr,znver4}`, and the workstation's). A rebuild or another
+  commit reruns the suite before its first use. Until a build has passed, its answers wait for the suite (not for a
+  0.11.0 run). Reason: master ran the same F4 computation in every comparison (K81), while the 0.11.0 cross-check cost
+  about 6x the master run and held results back for days. What the suite cannot see is scale (runs of 100+ GB): a
+  decisive mod-p step still gets its second prime (on master is fine). Record the binary path (master's `msolve -V`
+  prints 0.11.0); for `-e` runs set `--elim-drl` explicitly (`--elim-drl 0` is 0.11.0's computation). Lint as for
+  0.11.0: master still misreads some forms silently (`qslib/README.md`, "msolve format pitfalls").
 - After submitting: a `SUB` row in `rounds/<current>/JOBS.md` (request, job IDs, resources) and, for a lane, a
   bulletin line with the IDs. When a job ends: read its output on the cluster; `swarm/ORCH/cluster_out.py
   <lane>/<request> <job IDs> [-o <dir under out/>]` drafts the `OUT` row (sacct state, times, restarts, batch peak
