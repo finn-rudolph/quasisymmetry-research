@@ -1,4 +1,4 @@
-Last updated 2026-11-25 08:24 by the referee of M61 (Claude Opus 5.5)
+Last updated 2026-11-25 09:24 by the short referee of M87's prior-art check (Claude Opus 5.5)
 
 # Knowledge base: ledger of attempts per open statement
 
@@ -267,6 +267,18 @@ by that explicit set ([[30948700|Theorem 1, container form: (AX)(i) replaced by 
   atlas). Its Route A became Theorem 1's container form (30948700, ACCEPTED by its referee). Scope: (i) on D_ell and
   the (ii-a) first target (Part II: M72, M82, M83 below). `rounds/R10/STRATEGY_i.md` Sec. 0-4,
   `rounds/R10/container_theorem.md`.
+- M87 (round 11 prior-art check; no lane): Route C of the strategy assessment, "Z is finite". The decided plane
+  h0 = 3 (97c10cc1) is specialised at the place h0 = 3, and two transverse planes are added (M88). A failing jet of a
+  component that dominates h0 is non-integral there (K84's Lemma V with uniformiser h0 - 3). That gives the edges B1
+  s0 -> 0, B2 g0 -> 0, B3 infinity (Fable's field at h = k = 0 lies on every plane's line at infinity) and B4 jet
+  escape. The transverse planes add B5, h0 -> 0, which the strategy had missed. The frame is accepted in outline.
+  Stopped: not launched (the user, 25 Nov), on cost and payoff. The cost is two planes, B5, and about ten ideal-level
+  edge analyses, each a (T2) with h0 symbolic near the boundary ((T1) is automatic in equal characteristic, K86). The
+  payoff is a CLAIM that decides no point of D_ell. The first test (generator-level leading systems of M60's plane
+  core at its boundary, mod 65521) cannot measure an edge: the plane's ideal is (1) in the torus (K86). Only its
+  exclusions hold, for the family: g0 -> 0 on 111 of 120 sampled rays, jet escape on 117 of 120, and bounded jets
+  with only g0 or only s0 -> infinity. Scope: the plane form of Route C; no edge was analysed at the ideal level.
+  Open: R11 I76. `swarm/M87/PRIOR_ART.md`, `swarm/M87/REVIEW.md`.
 - Guard locus h0 = 0: AXh0 (M27, ran in round 7, stage 10, 65521): no answer in 22 h at 70 GB; M31 H9 (stage 9 on
   h0 = 0, 65521 only): H9i timeout at 5 h 33 min, 68 GB, the (ii-a) parts OOM-killed at 128 GB; M51's h0 = 0 core (41
   equations in 12 unknowns): degree-12 wall at 3 GB; census only (M41); M64's count: functions from stage 7, stage 9
@@ -289,7 +301,8 @@ by that explicit set ([[30948700|Theorem 1, container form: (AX)(i) replaced by 
   (E_T(R) in D_ell: a uniform bound, the edges; I45, U15 merged), I67 (one principle behind Lemmas E and R), I71 (b)
   (a lifted rigid point bounds the container); ledger U2 (U12 merged), U5, U28 (U14, U29 merged). Set aside or
   closed, each with its reason, in `rounds/R10/IDEAS.md`: I17, I18, I25, I26, I28, I29, I40, I58; U3, U10, U11,
-  U17-U20, U23, U24, U26 (I41 answered by M73).
+  U17-U20, U23, U24, U26 (I41 answered by M73). New in round 11: I76 (Route C's edges B3 and B2 on the family over
+  h0 = 3, M87's proposal).
 
 ## (AX)(ii-a) first target (no stage-10 jet with nr2 != 0), mod p and over Q
 

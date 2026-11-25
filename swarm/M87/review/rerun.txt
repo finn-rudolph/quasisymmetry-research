@@ -1,0 +1,74 @@
+M87 review (referee of M87's prior-art check), 25 Nov 2026: reruns of the first test, CLAIM mod 65521 (one prime,
+one engine for the scan; the cores are rebuilt with the lane's own commands, so this is a reproduction, not a second
+engine). Cores 12-15.
+
+1. Plane cores rebuilt (same commands as swarm/M87/prior/trop_scan_results.txt):
+   swarm/M60/exp60.py 11 3 sym sym RAW3 (98 s); swarm/M60/core60.py RAW3 65521 - t u CORE3 --order lin (62 s):
+   50 polys, the same term counts as the checker's core. The same at h0 = 5 (104 s, 62 s): same pivots.
+2. Scan (scratch copy of trop_scan.py, only change: msolve cores 12-15 and executable /usr/bin/msolve = 0.11.0, the
+   build the checker used; the tooling's default master build had no suite pass on this machine at the time):
+   trop_scan_r.py CORE3 OUT 2 1 with PER_REGION=3, MS_TIMEOUT=45 and five named rays; 75 s in all.
+   The monomial pre-scan (27882 weights) reproduces the checker's survivor counts in every region exactly.
+   Torus tests (basis = initial system of the 50 generators has a torus zero; unit = excluded at generator level):
+     grid           corner g0->0,s0->0               unit   w(s1v,nr2,nr3,ni2,ni3,g0,s0)=[2, 0, 2, 1, -2, 1, 1]
+     grid           corner g0->0,s0->0               unit   w(s1v,nr2,nr3,ni2,ni3,g0,s0)=[1, 1, 1, 2, -1, 1, 1]
+     grid           corner g0->0,s0->0               unit   w(s1v,nr2,nr3,ni2,ni3,g0,s0)=[-2, -2, -2, -1, 0, 1, 1]
+     grid           corner inf x 0 (g0->0,s0->inf)   basis  w(s1v,nr2,nr3,ni2,ni3,g0,s0)=[0, -2, 1, -2, 2, 1, -1]
+     grid           corner inf x 0 (g0->0,s0->inf)   basis  w(s1v,nr2,nr3,ni2,ni3,g0,s0)=[2, 0, -1, -2, -1, 1, -1]
+     grid           corner inf x 0 (g0->0,s0->inf)   basis  w(s1v,nr2,nr3,ni2,ni3,g0,s0)=[2, -1, 1, 2, 2, 1, -1]
+     grid           corner inf x 0 (g0->inf,s0->0)   basis  w(s1v,nr2,nr3,ni2,ni3,g0,s0)=[1, 1, -2, 0, 1, -1, 1]
+     grid           corner inf x 0 (g0->inf,s0->0)   basis  w(s1v,nr2,nr3,ni2,ni3,g0,s0)=[2, 0, 2, 0, 1, -1, 1]
+     grid           corner inf x 0 (g0->inf,s0->0)   basis  w(s1v,nr2,nr3,ni2,ni3,g0,s0)=[-1, -1, 0, 1, 2, -1, 1]
+     grid           g0->0                            basis  w(s1v,nr2,nr3,ni2,ni3,g0,s0)=[-2, 2, 2, -2, 0, 1, 0]
+     grid           g0->0                            unit   w(s1v,nr2,nr3,ni2,ni3,g0,s0)=[2, 1, 0, 0, 2, 1, 0]
+     grid           g0->0                            unit   w(s1v,nr2,nr3,ni2,ni3,g0,s0)=[-2, -2, 2, 0, -2, 1, 0]
+     grid           infinity (both)                  basis  w(s1v,nr2,nr3,ni2,ni3,g0,s0)=[1, -1, 0, 2, -1, -1, -1]
+     grid           infinity (both)                  basis  w(s1v,nr2,nr3,ni2,ni3,g0,s0)=[-2, -1, 2, 2, 0, -1, -1]
+     grid           infinity (both)                  basis  w(s1v,nr2,nr3,ni2,ni3,g0,s0)=[-1, 0, 0, -1, -2, -1, -1]
+     grid           infinity (g0)                    basis  w(s1v,nr2,nr3,ni2,ni3,g0,s0)=[-2, -1, -1, 0, -2, -1, 0]
+     grid           infinity (g0)                    basis  w(s1v,nr2,nr3,ni2,ni3,g0,s0)=[-1, -1, -1, 2, -2, -1, 0]
+     grid           infinity (g0)                    basis  w(s1v,nr2,nr3,ni2,ni3,g0,s0)=[-1, 0, 2, 0, -2, -1, 0]
+     grid           infinity (s0)                    unit   w(s1v,nr2,nr3,ni2,ni3,g0,s0)=[2, 2, 2, -1, 2, 0, -1]
+     grid           infinity (s0)                    basis  w(s1v,nr2,nr3,ni2,ni3,g0,s0)=[2, -2, -2, 1, 1, 0, -1]
+     grid           infinity (s0)                    unit   w(s1v,nr2,nr3,ni2,ni3,g0,s0)=[-1, 2, 0, 1, 1, 0, -1]
+     grid           interior/jet-escape              unit   w(s1v,nr2,nr3,ni2,ni3,g0,s0)=[1, -1, 2, -2, 1, 0, 0]
+     grid           interior/jet-escape              unit   w(s1v,nr2,nr3,ni2,ni3,g0,s0)=[1, -2, -1, 1, 0, 0, 0]
+     grid           interior/jet-escape              unit   w(s1v,nr2,nr3,ni2,ni3,g0,s0)=[1, -2, 0, 1, 0, 0, 0]
+     grid           interior/jets->0                 unit   w(s1v,nr2,nr3,ni2,ni3,g0,s0)=[0, 1, 1, 2, 2, 0, 0]
+     grid           interior/jets->0                 unit   w(s1v,nr2,nr3,ni2,ni3,g0,s0)=[1, 0, 1, 1, 2, 0, 0]
+     grid           interior/jets->0                 unit   w(s1v,nr2,nr3,ni2,ni3,g0,s0)=[0, 2, 1, 2, 0, 0, 0]
+     grid           s0->0                            unit   w(s1v,nr2,nr3,ni2,ni3,g0,s0)=[1, -2, 0, -1, -2, 0, 1]
+     grid           s0->0                            unit   w(s1v,nr2,nr3,ni2,ni3,g0,s0)=[1, 1, 1, 2, 2, 0, 1]
+     grid           s0->0                            unit   w(s1v,nr2,nr3,ni2,ni3,g0,s0)=[2, -1, 1, 1, -1, 0, 1]
+     dil_inf        infinity (both)                  basis  w(s1v,nr2,nr3,ni2,ni3,g0,s0)=[-2, -2, -3, -2, -3, -1, -1]
+     inf_bounded    infinity (both)                  basis  w(s1v,nr2,nr3,ni2,ni3,g0,s0)=[0, 0, 0, 0, 0, -1, -1]
+     s0to0_bounded  s0->0                            basis  w(s1v,nr2,nr3,ni2,ni3,g0,s0)=[0, 0, 0, 0, 0, 0, 1]
+     inf_g0_bounded infinity (g0)                    unit   w(s1v,nr2,nr3,ni2,ni3,g0,s0)=[0, 0, 0, 0, 0, -1, 0]
+     inf_s0_bounded infinity (s0)                    unit   w(s1v,nr2,nr3,ni2,ni3,g0,s0)=[0, 0, 0, 0, 0, 0, -1]
+   Named rays dil_inf, inf_bounded, s0to0_bounded: basis, as the checker found. New: with bounded core unknowns,
+   g0 -> infinity alone (0,0,0,0,0,-1,0) and s0 -> infinity alone (0,0,0,0,0,0,-1) are excluded at generator level.
+3. swarm/M87/review/inf_initial.py CORE3 (through swarm/sw run M87, seconds):
+   inf_bounded unknowns in initial forms: [] terms: [7, 6, 7, 7, 5, 6, 7, 7, 7, 7, 8, 7] ...
+     (u-adic order, u-degree) per row, first 12: [(4, 10), (4, 9), (5, 11), (4, 10), (3, 7), (4, 9), (5, 11), (6, 12), (4, 10), (5, 11), (7, 14), (6, 12)]
+     gcd of all 50 top forms (t = 1), as polynomial in u: x^6 + 49142*x^5 + 32761*x^4 + 61426*x^3
+     its factors: (1, [(x + 49141, 1), (x + 32761, 2), (x, 3)])
+   dil_inf unknowns in initial forms: ['nr2'] terms: [21, 14, 21, 21, 14, 14, 21, 21, 21, 14, 21, 21] ...
+   Reading: on inf_bounded every initial form is an x-free binary form in (g0, s0); with g0 = 1 their gcd is
+   u^3 (u + 1/4)(u + 1/2)^2 mod 65521 (49141 = 1/4, 32761 = 1/2): the only directions at infinity not excluded
+   there are s0/g0 = -1/4 and -1/2 (the directions of g0 + 4 s0 and g0 + 2 s0; heuristic match: D_ell's boundary
+   v0 = g0 - 4h0 + 4s0 and M46's minor 2h0 - g0 - 2s0 have these directions). On dil_inf only nr2 occurs.
+4. swarm/M87/review/support_3_vs_5.py CORE3 CORE5 (through swarm/sw run M87, seconds):
+   names ['s1v', 'nr2', 'nr3', 'ni2', 'ni3', 't', 'u'] pivots equal: True
+   row 19: 14611 terms at h0=3, 14612 at h0=5; only at 3: 0, only at 5: 1
+   row 25: 25373 terms at h0=3, 25374 at h0=5; only at 3: 0, only at 5: 1
+   row 26: 14906 terms at h0=3, 14907 at h0=5; only at 3: 0, only at 5: 1
+   row 30: 25567 terms at h0=3, 25568 at h0=5; only at 3: 0, only at 5: 1
+   row 34: 4810 terms at h0=3, 4809 at h0=5; only at 3: 1, only at 5: 0
+   row 40: 25372 terms at h0=3, 25373 at h0=5; only at 3: 0, only at 5: 1
+   row 44: 36416 terms at h0=3, 36418 at h0=5; only at 3: 0, only at 5: 2
+   row 45: 25567 terms at h0=3, 25568 at h0=5; only at 3: 0, only at 5: 1
+   row 48: 36421 terms at h0=3, 36421 at h0=5; only at 3: 1, only at 5: 1
+   total monomials 435081; only at h0=3: 2; only at h0=5: 9
+   Reading: the row supports at h0 = 3 and h0 = 5 agree up to 11 of 435081 monomials (about 435081/p coefficient
+   polynomials in h0 vanish at a given value mod p). So the generator-level initial forms of the plane core are
+   those of the family over the place h0 = 3 except where one of these few monomials is w-minimal.

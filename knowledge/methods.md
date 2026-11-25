@@ -1,4 +1,4 @@
-Last updated 2026-11-25 08:24 by the referee of M61 (Claude Opus 5.5)
+Last updated 2026-11-25 09:24 by the short referee of M87's prior-art check (Claude Opus 5.5)
 
 # Knowledge base: methods and tools
 
@@ -851,6 +851,24 @@ formats: `qslib/README.md`.
   argument, accepted in outline; scan and calibration CLAIM mod p. Source: `swarm/M75/result.md` Sec. 2,
   `swarm/M75/REVIEW.md` (verdicts 8-11, Errors 1-3), `swarm/M78/PRIOR_ART.md` items 1-2, `rounds/R10/CHECKS_REVIEW.md`
   (verdicts 7-9, Errors 2-3); added 2026-11-23 by the referee of M75; rewritten 2026-11-23 by the referee of M80
+
+### K86. A decided plane's own leading-order systems say nothing about its edges
+- Lesson: when a plane h0 = c is decided (a unit ideal off its guards), its ideal is (1) in the torus, so every
+  w-initial ideal contains 1. Every torus zero of the generators' initial systems on that plane is therefore a
+  generator-level artefact, at every edge and in any coordinates (core or raw). Whether failing jets of the family
+  meet the plane at its boundary (Route C) is a question about the family over the place h0 = c. Keep t = h0 - c as
+  a ring variable with weight comparable to the coordinates', and work at the ideal level. Generator level gives only
+  exclusions there, as in K78. The generators' supports at h0 = c are the family's (11 of 435081 monomials differ
+  between h0 = 3 and 5 mod 65521), so the plane scan's exclusions do hold for the family.
+- Equal characteristic (heuristic): with the uniformiser t, K84's (T1) holds on the plane automatically at some
+  order, because theta^N lies in I_c near a boundary point. An edge's content is that order and (T2): t is a
+  nonzerodivisor on I + theta^k there, which needs h0 symbolic near the boundary.
+- Scope: M60's stage-11 plane core at h0 = 3 (97c10cc1), sampled weight rays, generator level, mod 65521. The
+  argument holds for any decided plane or line. Not shown: anything about the edges themselves.
+- Evidence: the argument (unit ideal, so the initial ideal is (1)) is elementary; scan and supports CLAIM mod p,
+  reproduced. Source: `swarm/M87/PRIOR_ART.md`, `swarm/M87/REVIEW.md` (verdicts 1, 3; Errors 3-5),
+  `swarm/M87/review/rerun.txt`; added 2026-11-25 by the short referee of M87's prior-art check
+- Reopen if: a plane is decided only off extra guard curves (then those curves are edges too)
 
 ### K84. From a mod-p UNIT to characteristic 0 at one prime: thick boundaries, adapted charts, the family form
 - Lesson: a `[1]` modulo p excludes only the jets integral at a place above p. A non-integral zero reduces to a

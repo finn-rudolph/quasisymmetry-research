@@ -1,4 +1,4 @@
-Last updated 2026-11-25 08:24 by the referee of M61 (Claude Opus 5.5)
+Last updated 2026-11-25 09:24 by the short referee of M87's prior-art check (Claude Opus 5.5)
 
 # Knowledge base: index (read by every agent at start)
 
@@ -23,7 +23,7 @@ Entry format in the topic files (omit "Reopen if" when it does not apply):
     - Reopen if: <what would make the approach worth trying again>
 
 Rules: rewrite, do not append (no "Update" bullets; history is in git); change the index line with the entry; a new
-entry only when none fits (next free K86); superseded entries are deleted, with a row in `review_log.md` (reason, what
+entry only when none fits (next free K87); superseded entries are deleted, with a row in `review_log.md` (reason, what
 superseded them, the commit that still holds the text); every index line states its scope. Tags: [AX] (AX)-family incl.
 (AX0), (AX_p); [Q5] general case; [sym]; [W] closed lines; [constr]; [real]; [pressure]; [GB] Gröbner/F4; [msolve];
 [cert] over Q; [num]; [census]; [engine] second engines; [cluster]; [tool]; [brief]; [review]; [git].
@@ -282,6 +282,9 @@ superseded them, the commit that still holds the text); every index line states 
   quadratic terms (Lemma D, M78: N is dominated off explicit curves); raw face cones without torus zeros are
   exclusions, the rest needs the ideal level; M64's product coordinate turns a7-/a6-lowest escape into stage-10/9
   finite-background questions; a2..a5 lowest: open (M75).
+- K86 [AX][GB] A decided plane's own leading-order systems say nothing at its edges (its ideal is (1) in the torus):
+  test Route C's edges on the family with h0 - c a variable, at the ideal level; in equal characteristic (T1) is
+  automatic, the content is (T2) with h0 symbolic (heuristic; M87's plane scan, stage 11, h0 = 3, mod 65521).
 - K79 [num][cert] A large fibre from one regular point: numerical monodromy (fixed loops, every (point, loop) pair,
   conjugates) gives verified points fast, a complex Krawczyk in an independent model makes them exact (2 s each); the
   size only from cross-run overlaps and one orbit's saturation (within-run recaptures are structural); record detours

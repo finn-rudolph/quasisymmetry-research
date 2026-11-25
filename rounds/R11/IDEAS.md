@@ -1,4 +1,4 @@
-Last updated 2026-11-25 08:35 by the referee of M61 (Claude Opus 5.5)
+Last updated 2026-11-25 09:24 by the short referee of M87's prior-art check (Claude Opus 5.5)
 
 # Round 11: ideas and unexplained regularities
 
@@ -60,7 +60,8 @@ I71 are open ends of a round-10 referee that had no entry. New ideas start at I7
 - Why still promising: (i) has mod-p UNITs (lines 1de2d8ff, 7773d0ac; the plane h0 = 3 at stage 11, 97c10cc1) and no
   route to exactness (`rounds/R10/STRATEGY_i.md` Sec. 4); Route C (Z finite) needs exactly this step.
 - First test (proposed at this close): M83's gate on one (i) line with a UNIT: the boundary at infinity of the line's
-  chart mod p and how many Corollary-T units cover it (hours, local). Worth it only if Route C is taken up.
+  chart mod p and how many Corollary-T units cover it (hours, local). Worth it only if Route C is taken up
+  (dropped 25 Nov; it needs no lifting for a mod-p CLAIM: `swarm/M87/REVIEW.md` verdicts 1, 4).
 - State: open. `swarm/M85/REVIEW.md` (Ideas), `swarm/M83/REVIEW.md` Open ends 3, K84.
 
 ### I75. Scale the weight vector against the parameters before an (AX)(i) plane (source: M61 `result.md` Sec. 5)
@@ -73,6 +74,25 @@ I71 are open ends of a round-10 referee that had no entry. New ideas start at I7
 - First test: CORE10 (or M60's vector on its core) on one generic line at x1, x2, x3, 65521, 4 threads, 3 GB
   (minutes each); then the plane in M88 with the faster vector.
 - State: open (M88's calibration).
+
+### I76. Route C's edges on the family over h0 = 3: infinity (Fable's field), then g0 -> 0 (source: M87 PRIOR_ART)
+
+- Source: M87's prior-art check (`swarm/M87/PRIOR_ART.md`, Recommendation; the unlaunched brief `swarm/M87/MISSION.md`)
+  and its short referee (`swarm/M87/REVIEW.md`, verdicts 2-4).
+- Idea: (B3) Is Fable's exact field at h = k = 0 (`rounds/R10/panel/answer_fable.md` Sec. 5, unrefereed) a limit of
+  stage-11 jets with k != 0 at h/k = 3? Answer it in raw coordinates, on the family through the plane h0 = 3, not on
+  the plane alone (K86). (B2) Then the edge g0 -> 0, which matters for real fields (U28, I56).
+- Why: B3 is the one edge that every plane h0 = c shares. A converging family would be the first concrete region of
+  near-failures of (i) at large (g0, s0). Closing B3 at first order would price Route C, which was dropped on 25 Nov
+  for cost and payoff and is not reopened by this idea.
+- First test (hours, local, every run through `swarm/sw run`):
+  - (a) Check Fable's field in qexp's coordinates up to stage 11, exactly.
+  - (b) Take the raw conditions (`swarm/M60/exp60.py`) in M60's chart s0 = 1 (`swarm/M60/chart60.py`, adapted to the
+    raw conditions) at k0 = h0' = 0. Find their solution set over a few values of g0' mod two primes, and say whether
+    it is Fable's family or more.
+  - (c) At one such limit point, on h0' = (3 + e) k0, find the order k with k0^k in I + k0^(k+1) at e = 0, and
+    whether e is a nonzerodivisor on I + k0^k (K84's (T1) and (T2) in equal characteristic).
+- State: open.
 
 ## Ideas for the (ii-a) first target and Theorem 1's scope at s0 = 0
 

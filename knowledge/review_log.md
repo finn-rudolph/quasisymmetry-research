@@ -1,4 +1,4 @@
-Last updated 2026-11-25 08:36 by the referee of M61 (Claude Opus 5.5)
+Last updated 2026-11-25 09:24 by the short referee of M87's prior-art check (Claude Opus 5.5)
 
 # Knowledge reviews
 
@@ -623,3 +623,13 @@ By the referee of M61 (`swarm/M61/REVIEW.md`). One row per entry touched.
 | K70 | T | rewritten (new bullet on the weight scale, Controls bullet, Scope, Evidence, index line) | x2 = (4,8,2,2,4) against x1 = wsearch's vector: a generic line of (ii-a)'s chart AN 2.2x faster at half the memory, and the plane closed at x2 (verdict 9); a planted finite set is a cheap control in the weighted path (verdict 4), so "a K64 control at the decided weights is out of reach" was too strong; "lane unrefereed" out of date |
 | K63 | M | index line only ("job log" -> "checked") | M61/IIA10W is cluster-result checked (`swarm/M84/REVIEW.md` addenda 24-25 Nov) |
 | attempts.md | A | rewritten ((ii-a) first target: the M61 line, the M83 line's sentence on the (u) input) | M61 refereed; deliverable 1 reproduced (3bf648c8); stratum (u) on g0 = 6 rests on checked runs at both primes |
+
+## Short referee of M87's prior-art check (25 Nov)
+
+By the short referee of M87's prior-art check (`swarm/M87/REVIEW.md`; Route C, no lane). One row per entry touched.
+
+| Entry | File | Action | Reason |
+|---|---|---|---|
+| K86 | T | new (index line) | a decided plane's own leading-order systems are generator-level artefacts at every edge (its ideal is (1) in the torus); Route C's edges need the family with h0 - c a variable; in equal characteristic (T1) is automatic, (T2) carries the content (verdicts 1, 3; Errors 3-5) |
+| INDEX | - | next free entry K87 | K86 added |
+| attempts.md | A | new line ((AX)(i): M87) and one sentence in "Not tried" (I76) | Route C not launched (the user, 25 Nov): its frame accepted in outline, B5 added, the first test's exclusions only; R11 I76 open |
