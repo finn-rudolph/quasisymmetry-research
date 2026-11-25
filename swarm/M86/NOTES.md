@@ -2,7 +2,7 @@ Last updated 2026-11-25 13:39 by M86 (Claude Fable 5.2)
 
 # M86 notes (memory of the lane; read with MISSION.md)
 
-**Status (2026-11-25 13:13): PAUSED for cluster answers: M86/VERT (nr3wt; or M85/FRECON2 nr3wt 30370912 instead) and
+**Status (2026-11-25 13:39): PAUSED for cluster answers: M86/VERT2 (nr3wt; or M85/FRECON2 nr3wt 30370912 instead) and
 M85/FRECON2 Z2 (30370917). Closed at t = 3 mod v so far (CLAIM): a3vwt, crt, Bs, Bn void (M85), a2vwt (FRECON2), cut and
 cvt (Proposition K, `theorem.md` Sec. 3), nr2wt (Corollary V0, `theorem.md` Sec. 4). Open: nr3wt, Z2. Lemma R with
 lengths is written in general form (`theorem.md` Sec. 1-2). Nothing is refereed. No local run is going.**
@@ -66,7 +66,9 @@ lengths is written in general form (`theorem.md` Sec. 1-2). Nothing is refereed.
 - The point Pb (order 4) is not an isolated boundary point (`work/pbloc.py`: the boundary fibre has dimension 1 at Pb
   at every t0 tested), so a constant-length argument does not apply there; Corollary V0 does not need it. BB_1 over
   t0 = 3 is Pb alone (fibre multiplicity 10).
-- nr3wt, k = 5: locally unfinished both ways (degrevlex: msolve passed 3.5 GB after 10 min, stopped by me; block
+- nr3wt, k = 5: VERT answered: torsion over t0 = 3, supported on the surface W, which contains the axis (RESUME HERE
+  item 1); `work/vert2.py` (Lemma V2: is an associated prime of the torsion inside the axis?) is request VERT2; Lemma W
+  (theorem.md Sec. 4) gives (V3) off the axis by transfer from a3vwt. Before that: locally unfinished both ways (degrevlex: msolve passed 3.5 GB after 10 min, stopped by me; block
   order: basis in 21 s, Singular's quotient not done in 900 s): cluster request M86/VERT (driver `cluster/job.sh`).
 
 ## Answers (the nine of M85 REVIEW Open ends 2)
