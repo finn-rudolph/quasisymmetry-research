@@ -1,4 +1,4 @@
-Last updated 2026-11-24 18:34 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-24 20:28 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -50,7 +50,7 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
   (nothing capped), e6dbe69f footing ACCEPTED; M89 rescoped to a referee reading of ref_u2jet_sym.py. qslib
   assessment (316cbb9, rounds/R11/qslib_check/PROPOSALS.md): proposals presented to the user, NOT executed.
 - The user (24 Nov): WAIT with M86, M87, M88. The X41 ratio run (OOM at 32G) only if stage-11 work is taken up again.
-- Next free IDs: M91, X42, S2. M90 (qslib lane) RUNNING (the user's go), its referee when it ends; then commit qslib/ and apply swarm/M90/gen_solve.patch when no job runs gen_solve.sh.
+- Next free IDs: M91, X42, S2. M90 (qslib lane) DONE and refereed; qslib committed (bd4beeb) and gen_solve.sh patched (97a2522); PULL them on the cluster (ssh needed a new login 24 Nov 20:3x).
 
 ## Large files outside git
 

@@ -1,4 +1,4 @@
-Last updated 2026-11-24 19:59 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-24 20:28 by the orchestrator (Claude Opus 5.5)
 
 # Round 11: lanes
 
@@ -56,4 +56,4 @@ yet.
 
 | ID | Question | Model, cores | Started | State |
 |---|---|---|---|---|
-| M90 | qslib after round 10: P1-P5 and F1-F3 of `rounds/R11/qslib_check/PROPOSALS.md` (Singular runner, multi-modular reconstruction, msolve provenance, -P parametrisations, pinned lane engines); the user's go (`swarm/M90/MISSION.md`) | Opus xhigh, cores 12-15 | 24 Nov 19:15 | ended after its last sync at 19:58 (`result.md`): P1-P5, F1-F3 in qslib (singular.py, lanes.py, msolve provenance and -P parametrisations, exact.reconstruct), 322 tests pass in 168 s; qslib diff uncommitted for review; gen_solve.patch pending (after 30237132). Usage 378k tokens, 136 tool calls, 44 min. Referee RUNNING since 19:59 (Opus xhigh, cores 12-15) |
+| M90 | qslib after round 10: P1-P5 and F1-F3 of `rounds/R11/qslib_check/PROPOSALS.md` (Singular runner, multi-modular reconstruction, msolve provenance, -P parametrisations, pinned lane engines); the user's go (`swarm/M90/MISSION.md`) | Opus xhigh, cores 12-15 | 24 Nov 19:15 | ended after its last sync at 19:58 (`result.md`): P1-P5, F1-F3 in qslib (singular.py, lanes.py, msolve provenance and -P parametrisations, exact.reconstruct), 322 tests pass in 168 s; qslib diff uncommitted for review; gen_solve.patch pending (after 30237132). Usage 378k tokens, 136 tool calls, 44 min. Referee DONE (`REVIEW.md`; 404k tokens, 164 tool calls, 29 min): all ACCEPTED after its fixes (Error 1: variables named like Singular identifiers misread, a silent wrong result); qslib committed (bd4beeb), gen_solve patch applied (97a2522); new tool fact 2a76debd, K85 |
