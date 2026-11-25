@@ -1,4 +1,4 @@
-Last updated 2026-11-24 20:26 by the referee of M90 (Claude Opus 5.5)
+Last updated 2026-11-25 07:30 by the cluster-result checker of M61/IIA10W 65519d (Claude Opus 5.5)
 
 # Knowledge reviews
 
@@ -590,3 +590,16 @@ By the referee of M90 (`swarm/M90/REVIEW.md`, Knowledge changes). One row per en
 | K81 | T | rewritten (the `-V` and `-e` bullets, evidence; index line) | the build is now recorded by `Run.summary()`, the CLI and gen_solve's header; `run_msolve(elim_drl=)` (verdict 3) |
 | K85 | T | added (index line) | msolve's `-P 1` conventions: the sign, reordered variables, the added variable `A`, the radical (verdict 4; the referee's substitution checks) |
 | INDEX tool pitfalls | - | rewritten (Singular checkers bullet, cluster bullet) | Errors 1 and 3; K85 |
+
+## Cluster-result check of M61/IIA10W 65519d (25 Nov)
+
+By the cluster-result checker of M61/IIA10W 65519d (`swarm/M84/REVIEW.md`, Addendum 2026-11-25). One row per entry
+touched.
+
+| Entry | File | Action | Reason |
+|---|---|---|---|
+| K18 | T | rewritten (Scope, Evidence, index line) | the chart AN plane is `[1]` by 0.11.0 at 65519 too (37 h), checked; "master-only at 65519" was out of date |
+| K70 | T | rewritten (Scope, Evidence, index line) | the plane at 65519 (37 h, 111 GB); both plane runs cluster-result checked |
+| K60 | T | rewritten (one sentence in the Lesson, Evidence, index line) | the same capped 0.11.0 run took 23 h at 65521 and 37 h at 65519 with equal pair counts (node variance at least 1.6x); "no cluster-result check yet" was out of date (addendum 24 Nov) |
+| K81 | T | rewritten (Lesson parenthesis, Scope, Evidence, index line) | plane at 65519: master 6.1x faster than 0.11.0; pairs reduced differ there (391889 against 392186), so "same pair counts" was too strong; "no cluster-result check yet" was out of date |
+| attempts.md | A | rewritten ((ii-a) first target: the M61 and M84 lines) | M61/IIA10W 65519d `[1]`, checked; b9112a7a CLAIM at two primes |

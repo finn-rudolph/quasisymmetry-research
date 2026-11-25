@@ -1,4 +1,4 @@
-Last updated 2026-11-24 17:39 by the cluster-result checker of M61/IIA10W, M84/MPLANE, M84/PCAPCK (Claude Opus 5.5)
+Last updated 2026-11-25 07:30 by the cluster-result checker of M61/IIA10W 65519d (Claude Opus 5.5)
 
 # Knowledge base: ledger of attempts per open statement
 
@@ -342,9 +342,10 @@ Pieces: the plane h0 g0 (8h0 + g0) != 0, the lines h0 = 0 and 8h0 + g0 = 0 (each
   629-796 s / 8.6 GB on 32 cores), on g0 = 6 (with chart B: the first target on g0 = 6 at both primes, one engine; X37's
   chart and pcross as second formulations gave no answer within 6 GB) and on two generic lines (279-285 s, 1.9 GB);
   the plane locally no answer in 30 min at 6 GB, growing at about half DRL's rate. On the cluster (M61/IIA10W, msolve
-  0.11.0, `-m 300`): the plane `[1]` at 65521 (22 h 59, 111 GB; cluster-result checked, `swarm/M84/REVIEW.md` Addendum
-  2026-11-24); at 65519 no answer at the 84000 s cap (F4 degree 30, 92 GB), rerun as M61/IIA10W 65519d (the 0.11.0
-  cross-check of M84's master answer; running). Scope: stage 10, CLAIM (the job checked; the lane unrefereed).
+  0.11.0, `-m 300`): the plane `[1]` at 65521 (22 h 59, 111 GB) and at 65519 (no answer at the 84000 s cap, F4
+  degree 30, 92 GB; `[1]` in the rerun M61/IIA10W 65519d with a 168000 s cap, 37 h 16, 111 GB); both cluster-result
+  checked (`swarm/M84/REVIEW.md` Addenda 2026-11-24, 2026-11-25). Scope: stage 10, CLAIM at two primes (the jobs
+  checked; the lane unrefereed).
   `swarm/M61/result.md`.
 - M72 (round 10 prior-art check, no lane; dropped by the user, 22 Nov): the first target exact over Q by K67 at stage
   10; certificate degrees measured on a generic line mod 2^31 - 1 (sizes, one engine, unrefereed). Stopped: chart AN
@@ -365,8 +366,8 @@ Pieces: the plane h0 g0 (8h0 + g0) != 0, the lines h0 = 0 and 8h0 + g0 = 0 (each
   65519, and with 0.11.0 without a pair cap under DMTCP checkpoints at 65521. Outcome (cluster-result checked,
   `swarm/M84/REVIEW.md` Addendum 2026-11-24): master `[1]` at 65521 in 7 h 22 (183 GB) and at 65519 in 6 h 09
   (185 GB); 0.11.0 `-m 0` `[1]` at 65521 in 6 h 26 (msolve's peak 129 GB). With M52's chart B the first target on
-  h0 g0 (8h0 + g0) != 0 holds mod 65521 (CLAIM: 0.11.0 twice, master agreeing; b9112a7a); at 65519 the plane chart AN
-  rests on master alone until the 0.11.0 run (M61/IIA10W 65519d) agrees (K81). K60, K81, K82;
+  h0 g0 (8h0 + g0) != 0 holds mod 65521 and mod 65519 (CLAIM: 0.11.0 twice at 65521 and once at 65519 (M61/IIA10W),
+  master agreeing at both; b9112a7a). K60, K81, K82;
   `swarm/M84/result.md`, `swarm/M84/REVIEW.md`, `rounds/R10/JOBS.md` (M84/MPLANE, M84/PCAPCK).
 - M83 (round 10, Fable; refereed): from the mod-p UNIT to a proof at one prime (65521), the integral-model route
   (K84; `rounds/R10/STRATEGY_i.md` Part II).

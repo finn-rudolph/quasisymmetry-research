@@ -1,4 +1,4 @@
-Last updated 2026-11-24 20:25 by the referee of M90 (Claude Opus 5.5)
+Last updated 2026-11-25 07:30 by the cluster-result checker of M61/IIA10W 65519d (Claude Opus 5.5)
 
 # Knowledge base: methods and tools
 
@@ -25,11 +25,12 @@ formats: `qslib/README.md`.
   and 75 GB, F4 degree 21 and 17; M52's used about 1.3 of its 32 cores at the end). Splitting on a pivot's non-unit
   factor made the special chart cheap but left the generic fibre in the generic chart. Do not resubmit a generic chart
   of a split core as it is; reformulate it (M52 `result.md` Sec. 6-8): in a weighted order (K70) M52's chart AN plane
-  gave `[1]` at 65521 in 23 h / 111 GB (M61/IIA10W), and with msolve master at both primes in 6-7 h (M84); checked
-  at 65521 (`swarm/M84/REVIEW.md`, addendum 24 Nov), master-only at 65519.
+  gave `[1]` with msolve 0.11.0 at 65521 in 23 h and at 65519 in 37 h (111 GB; M61/IIA10W), and with msolve master
+  at both primes in 6-7 h (M84); cluster-result checked (`swarm/M84/REVIEW.md`, addenda 24-25 Nov).
 - Evidence: job logs. Source: JOBS files; referee cluster addenda; X35 `toric_equivalence.md`; M26, M27 `result.md`;
-  `swarm/M48/REVIEW.md`, `swarm/M52/REVIEW.md`; `rounds/R10/JOBS.md` (M61/IIA10W, M84/MPLANE); added 2026-11-18
-  (extraction from rounds 1-7); rewritten 2026-11-24 by the round-10 close review
+  `swarm/M48/REVIEW.md`, `swarm/M52/REVIEW.md`; `rounds/R10/JOBS.md`, `rounds/R11/JOBS.md` (M61/IIA10W, M84/MPLANE);
+  added 2026-11-18 (extraction from rounds 1-7); rewritten 2026-11-25 by the cluster-result checker of M61/IIA10W
+  65519d
 - Reopen if: an F4 log shows convergence (degree stops growing, matrices shrink).
 
 ### K19. Formulation rules for exact parametric runs
@@ -162,11 +163,12 @@ formats: `qslib/README.md`.
   - Controls: vdim is multiplied by exactly prod w_j. A K64 control at the decided weights is out of reach; use the
     vdim identity at small weights (CORE10 on (1, -2, t): 12048 = 2 x 6024).
 - Scope: msolve 0.11, 3 GB, 65521/65519; (AX)(i) lines at stages 10-11. On the cluster: (ii-a)'s chart AN plane,
-  weights (4,8,2,2,4), `[1]` at 65521 in 23 h / 111 GB (M61/IIA10W; cluster-result check 24 Nov, lane unrefereed); a
-  plane of (AX)(i) not tried. Not tried: Singular `std` in `wp` (slower on the h-line).
+  weights (4,8,2,2,4), `[1]` at 65521 in 23 h and at 65519 in 37 h, 111 GB each (M61/IIA10W; cluster-result checked
+  24-25 Nov, lane unrefereed); a plane of (AX)(i) not tried. Not tried: Singular `std` in `wp` (slower on the h-line).
 - Evidence: soundness exact (algebra; ACCEPTED, re-derived by the referee); runs CLAIM mod p. Source:
-  `swarm/M60/result.md`, `REVIEW.md`; `swarm/M61/result.md`, `rounds/R10/JOBS.md` (M61/IIA10W); added 2026-11-19 by
-  the referee of M60; rewritten 2026-11-24 by the round-10 close review
+  `swarm/M60/result.md`, `REVIEW.md`; `swarm/M61/result.md`, `rounds/R10/JOBS.md`, `rounds/R11/JOBS.md` (M61/IIA10W),
+  `swarm/M84/REVIEW.md` (addenda 24-25 Nov); added 2026-11-19 by the referee of M60; rewritten 2026-11-25 by the
+  cluster-result checker of M61/IIA10W 65519d
 - Reopen if: a formulation removes the second parameter's cost (e.g. a generic-fibre certificate plus finitely many
   special lines, K65/K67), or a plane log converges.
 
@@ -319,7 +321,8 @@ formats: `qslib/README.md`.
 - Lesson: on cores with dense rows, F4 rounds that select 1000+ pairs stall for minutes and gigabytes; `-m 300` removes
   the stall (chart Q != 0 of the line s = 1: `[1]` in 721 s, 2 GB). At plane size the same cap cost time: on the
   IIA10W plane ((ii-a)'s chart AN, 16 threads) 0.11.0 took 23 h / 111 GB with `-m 300` and 6 h 26 / 129 GB with no
-  cap (one run each, different nodes): there the cap is a memory knob, not a speed-up.
+  cap (one run each, different nodes): there the cap is a memory knob, not a speed-up. The same capped run took
+  37 h 16 at 65519 on a third node with the same pair count: single timings vary at least 1.6x between nodes.
   - msolve's log stays block-buffered even under `stdbuf -oL`. A healthy run that looked frozen for 9 min was killed.
     Judge progress by CPU time and read the log after the run.
   - For a second prime with `-l 44`, take one in (2^15, 2^16), such as 65519. Below 2^15 msolve silently uses `-l 2`,
@@ -328,14 +331,16 @@ formats: `qslib/README.md`.
 - Scope: msolve 0.11.0; M48's cores (stage 10, 5-7 variables); the IIA10W plane at 65521 (M61/IIA10W against
   M84/PCAPCK). Not measured: master without a cap; the OOM risk of an uncapped exact run (`rules/CLUSTER.md`: exact
   runs use `-m 2000`).
-- Evidence: measured (M48 `NOTES.md` 04:35 and 05:14-05:22); the plane: job logs, no cluster-result check yet
-  (`swarm/M84/REVIEW.md` verdict 5 had only the trend). Source: M48; `swarm/M48/REVIEW.md`; `rounds/R10/JOBS.md`
-  (M61/IIA10W, M84/PCAPCK); added 2026-11-19 by the referee of M48; rewritten 2026-11-24 by the round-10 close review
+- Evidence: measured (M48 `NOTES.md` 04:35 and 05:14-05:22); the plane: job logs, cluster-result checked
+  (`swarm/M84/REVIEW.md` addenda 24-25 Nov; verdict 5 had only the trend). Source: M48; `swarm/M48/REVIEW.md`;
+  `rounds/R10/JOBS.md`, `rounds/R11/JOBS.md` (M61/IIA10W, M84/PCAPCK); added 2026-11-19 by the referee of M48;
+  rewritten 2026-11-25 by the cluster-result checker of M61/IIA10W 65519d
 
 ### K81. msolve master: the same F4 run, 3-6x faster; the build beat the solver options ranked above it
 - Lesson: msolve master (commit 0ae16f24; builds per CPU type, `rules/CLUSTER.md`) runs the same F4 computation as
-  0.11.0 (same answers and pair counts, other reducers): 4.2-6.1x faster on two known-`[1]` lines, 3.1x on the IIA10W
-  plane (7 h 22 / 183 GB against 0.11.0's 23 h / 111 GB, both `-m 300`, different nodes). The gain is the symbolic
+  0.11.0 (same answers, pair counts equal or within 0.1 %, other reducers): 4.2-6.1x faster on two known-`[1]` lines,
+  3.1x and 6.1x on the IIA10W plane at 65521 and 65519 (7 h 22 and 6 h 09 / 183-185 GB against 0.11.0's 23 h and
+  37 h / 111 GB, all `-m 300`, four nodes). The gain is the symbolic
   preprocessing (serial in 0.11.0: 51-62 % of its wall time on the lines, 72.6 % on the plane; 19-25x faster in
   master); linear algebra 1.0-1.2x; memory +30-38 % on the lines, +65 % on the plane. It gave more than the algorithms
   assessment's higher-ranked trace (K83: no gain) and took the cheap half of a fork (parallel preprocessing is
@@ -356,14 +361,16 @@ formats: `qslib/README.md`.
   14 runs on two node types (EPYC 7513 with the v3 build; Xeon Platinum 8580 with the spr build); `make check` 97/97 for
   the three builds. Same answers and pairs reduced; zero reductions equal on one line, 18914 against 18913 on the other;
   largest matrix 0.4 % larger (h0 = 1) or 2.5 % smaller (l1) in each dimension at 14-18 % lower density: not a
-  bit-identical run. The plane: one run per prime (M84/MPLANE); 0.11.0 without a pair cap was about as fast (6 h 26,
-  K60), master without one not run. Not measured: znver4 compute nodes, linear-algebra-bound (E_T-type) runs, `-e`,
-  solve mode, `-q`.
+  bit-identical run. The plane: one run per prime and engine (M84/MPLANE, M61/IIA10W; 3.1x against 6.1x, most likely
+  node variance, K60); pairs reduced equal at 65521, 391889 (master) against 392186 at 65519; 0.11.0 without a pair
+  cap was about as fast (6 h 26, K60), master without one not run. Not measured: znver4 compute nodes,
+  linear-algebra-bound (E_T-type) runs, `-e`, solve mode, `-q`.
 - Evidence: numerical (single runs on shared nodes); the answers CLAIM mod p. Source: M84
   `rounds/R10/algorithms/INFRA.md` Sec. 1, `swarm/M84/runs/cmp_seg0.txt`, `cmp_spr.txt`, `makecheck_login.txt`;
-  `swarm/M84/REVIEW.md` verdict 1; the plane: `rounds/R10/JOBS.md` (M84/MPLANE; job logs, no cluster-result check
-  yet); recording the build: `swarm/M90/REVIEW.md` (verdict 3); added 2026-11-23 by the referee of M84; rewritten
-  2026-11-24 by the referee of M90
+  `swarm/M84/REVIEW.md` verdict 1; the plane: `rounds/R10/JOBS.md`, `rounds/R11/JOBS.md` (M84/MPLANE, M61/IIA10W;
+  job logs, cluster-result checked: `swarm/M84/REVIEW.md` addenda 24-25 Nov); recording the build:
+  `swarm/M90/REVIEW.md` (verdict 3); added 2026-11-23 by the referee of M84; rewritten 2026-11-25 by the
+  cluster-result checker of M61/IIA10W 65519d
 
 ### K82. Checkpointing msolve with DMTCP: it restores exactly, on the same CPU type, from the image of that command only
 - Lesson: DMTCP 4.2.0 (built in `~/opt`; Engaging has no module, and CRIU lacks the capabilities) checkpoints a
