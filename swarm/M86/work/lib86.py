@@ -11,9 +11,10 @@ sys.path.insert(0, 'swarm/M83/work')
 from chartlib import toric_setup, toric_transform
 from qslib import singular as qsing
 
-CORES = '0-3'
-MSOLVE = '/usr/bin/msolve'      # the 0.11.0 release, named explicitly (qslib's default is a master build with a suite pass)
-SCR = 'swarm/M86/scratch'
+CORES = os.environ.get('M86_CORES', '0-3') or None       # '' on the cluster: no taskset
+MSOLVE = os.environ.get('M86_MSOLVE', '/usr/bin/msolve')      # the 0.11.0 release, named explicitly (qslib's default is a master build with a suite pass)
+SCR = os.environ.get('M86_SCRATCH', 'swarm/M86/scratch')
+SYSDIR = os.environ.get('M86_SYS', 'swarm/M85/scratch')      # where the line systems g6_N10_<P>.json are (swarm/M83/cluster/job.sh gen)
 
 def spec(unit):
     """the chart spec string of a unit (U_<unit> of swarm/M85/work/units85.sh)"""
@@ -23,7 +24,7 @@ def spec(unit):
 
 def load_rows(P, sysjson=None):
     """rows of the line system modulo P as dicts {(t-exponent, (e_a2v, e_a3v, e_s1v, e_nr2, e_nr3)): c}"""
-    S = json.load(open(sysjson or 'swarm/M85/scratch/g6_N10_%d.json' % P))
+    S = json.load(open(sysjson or os.path.join(SYSDIR, 'g6_N10_%d.json' % P)))
     rows = []
     for p_ in S['polys']:
         if p_['label'] == 'inv': continue
@@ -62,6 +63,7 @@ def res(a, P):
     return int(num) * pow(int(den) if den else 1, -1, P) % P
 
 def sing(code, timeout=600, max_rss_gb=3, log=None):
+    max_rss_gb = float(os.environ.get('M86_SING_GB', max_rss_gb)); timeout = float(os.environ.get('M86_SING_TMO', timeout))
     """run Singular fail-closed on the lane's cores; returns the Run (check .ok; .values raises unless ok)"""
     return qsing.run(code, timeout=timeout, max_rss_gb=max_rss_gb, cores=CORES, log_path=log)
 

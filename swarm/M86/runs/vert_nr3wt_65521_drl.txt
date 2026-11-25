@@ -1,0 +1,4 @@
+== vert.py: p = 65521, chart nr3wt, Jbar_2 = Ibar + (tau^2) + guard, order y2,y3,ys,yn2,zg,tau,t (degrevlex): msolve cached answer of an earlier run on the identical input (96 elements; swarm/M86/scratch/Jk_nr3wt_k2_65521.ms.out)
+== vert.py: p = 65521, chart nr3wt, Jbar_5 = Ibar + (tau^5) + guard, order y2,y3,ys,yn2,zg,tau,t (degrevlex): msolve NO ANSWER (killed by signal 15 (SIGTERM)); input sha256 d4086d8e674961d6; msolve 0.11.0 /usr/bin/msolve; 610.1 s; peak 3.34 GB
+   msolve NO ANSWER (killed by signal 15 (SIGTERM)): unfinished
+[sw] 44 min since your last sync: update swarm/M86/NOTES.md, then run  swarm/sw sync M86 <TAG> "..."

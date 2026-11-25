@@ -1,1 +1,4 @@
-== vert.py: p = 65521, chart nr3wt, Jbar_2 = Ibar + (tau^2) + guard, order y2,y3,ys,yn2,zg,tau,t: msolve BASIS (g2, 96 elements); input sha256 daeb5bd28a033bf8; msolve 0.11.0 /usr/bin/msolve; 12.4 s; peak 0.22 GB
+== vert.py: p = 65521, chart nr3wt, Jbar_2 = Ibar + (tau^2) + guard, order y2,y3,ys,yn2,zg,tau,t (block order, t last): msolve BASIS (g2, 58 elements, eliminating 6); input sha256 daeb5bd28a033bf8; msolve 0.11.0 /usr/bin/msolve; 1.7 s; peak 0.08 GB
+== vert.py: p = 65521, chart nr3wt, Jbar_5 = Ibar + (tau^5) + guard, order y2,y3,ys,yn2,zg,tau,t (block order, t last): msolve BASIS (g2, 62 elements, eliminating 6); input sha256 d4086d8e674961d6; msolve 0.11.0 /usr/bin/msolve; 21.2 s; peak 0.62 GB
+   Singular: no answer (timeout after 900 s (killed)): unfinished; values so far: {'G': '62 2 59'}
+[sw] 32 min since your last sync: update swarm/M86/NOTES.md, then run  swarm/sw sync M86 <TAG> "..."
