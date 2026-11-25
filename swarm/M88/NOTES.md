@@ -1,4 +1,4 @@
-Last updated 2026-11-25 12:00 by M88 (Claude Opus 5.5)
+Last updated 2026-11-25 11:57 by M88 (Claude Opus 5.5)
 
 # M88 notes
 
@@ -123,14 +123,14 @@ M61 cluster README/gen.sh, M84 REVIEW addenda, M70 cluster README and Sec. 4, ru
     max degree 34 / sum 1163 against the plane's 27 / 909 (M60), and its DRL top forms contain no unknown.
   - 11:4x the user said go: brief section "Scope added 25 Nov" (T3: step 1 plane s0 = 2, step 2 all three
     parameters, both primes, master + DMTCP + PASSIVE, calibration beside it).
-- 11:40-12:00 T3 generator `cluster/gen3.sh P OUT` (raw all-symbolic export 72 s, 3-parameter core 52 polys max
+- 11:40-11:58 T3 generator `cluster/gen3.sh P OUT` (raw all-symbolic export 72 s, 3-parameter core 52 polys max
   degree 34, spec60 plane (3, a, b) and line (3, 2a - 7, 2 + 11a), weights W3 = (3,2,4,3,5); step 1 plane (t, u, 2)
   and line (3 + 5t, 2t - 7, 2) by core60, weights (2,1,3,2,4); lint; 5 hashes per prime checked, fail-closed).
   Pipeline test from an empty directory `runs/gen3_test_65521.txt` rc 0; 65519 hashes from a reused directory.
   Local lines (master, 4 thr): w11alll 1.8 s / 0.09 GB at both primes (x2 weights 3.6 s, plane vector 2.2 s: W3
   stays); w11s2l 4.4 s / 0.27 GB. w11all is 1.23 M terms (36.8 MB). Requests W11GEN3, W11S2, W11ALL (README).
 
-## RESUME HERE (12:00)
+## RESUME HERE (11:58)
 
 Pending cluster requests (`swarm/sw jobs M88`):
 - W11H3 30468143 (65521), 30468145 (65519); W11H3U 30468146 (uncapped, 65521): T1, the plane h0 = 3. On the answer:
@@ -144,7 +144,7 @@ Pending cluster requests (`swarm/sw jobs M88`):
   - Main chart (or main2A + main2B) `[1]` at both primes + e24, e32 `[1]` (local, both primes) => ET0 empty mod p =>
     (AX)(i) on h0 = 0 at stage 10 mod p (CLAIM, 344bb284). Full ET0 `[1]` gives the same in one run.
   - Controls: non-unit expected; a `[1]` of ctle24/ctle32 means that chart was trivially empty (still valid).
-- T3 (requested 12:00): W11GEN3 (per prime: gen3.sh + the two calibration lines), W11S2 (plane s0 = 2, both
+- T3 (requested 11:58): W11GEN3 (per prime: gen3.sh + the two calibration lines), W11S2 (plane s0 = 2, both
   primes), W11ALL (the three-parameter run w11all at both primes, 32 cores 380 GB, up to three segments; and the
   calibration plane w11allp). On answers: price table (T1 plane, s0 = 2 plane, allp, all), what a fourth
   direction / stage 12 would cost; a non-unit -> -l 2, then elimination to the parameters.
