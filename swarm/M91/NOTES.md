@@ -1,4 +1,4 @@
-Last updated 2026-11-25 09:21 by M91 (Claude Opus 5.5)
+Last updated 2026-11-25 09:24 by M91 (Claude Opus 5.5)
 
 # M91 notes: the msolve master suite
 
@@ -118,3 +118,13 @@ Pending request SUITE (`cluster/README.md`; `swarm/sw jobs M91`): one job per CP
   workstation with both builds; if it passes here, it is build/CPU specific) and stop there (do not fix msolve).
 - WRONG NODE TYPE / exit 3: ask for a resubmission on the right node.
 Then: final sync, result.md complete, hand back.
+
+## Notes for the orchestrator (09:24)
+
+- The qslib diff is live in the shared working tree: since about 08:35 every agent's `run_msolve()` without
+  `executable=` resolves the workstation's master build; until the registry line was written at 09:13 such calls
+  raised BuildError ("no pass of the master suite"). Since 09:13 they run master (ws build, admitted). Lanes that
+  call msolve through qslib on the workstation (M86, M88) are affected; M88 wanted exactly this.
+- The cluster request needs the diff committed (or copied into a pinned worktree) before the jobs run.
+- M88's observation (bulletin 09:07): master at 16 threads spent 90 % in pair update, 5.8x slower than 0.11.0 on 4
+  threads; the suite tests answers, not speed or thread scaling.
