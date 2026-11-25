@@ -1,0 +1,14 @@
+cluster_out.py copy of job 30489656 (request M86/VERT), 11-25 13:40 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30489656|M86-VERT-blk-65519|mit_preemptable|CANCELLED by <uid>|0:0|00:00:00|1-00:00:00|None|2026-11-25T13:40:05|1|None assigned|0|64G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/M86/VERT/blk_65519.out
+
+== Slurm log blk_65519.out (1098 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/M86/VERT/blk_65519.out
+host node1620 job 30489656 restart 0 start 2026-11-25T13:20:45-05:00 checkout 9fe1779a+dirty: M86_SCRATCH=../out/M86/VERT/scr_blk_65519 M86_BLOCK=1 M86_SING_GB=60 M86_SING_TMO=80000 swarm/M86/cluster/job.sh vert 65519 nr3wt 5 3 16 40000
+== M86 job.sh vert 65519 nr3wt 5 3 16 40000; 2026-11-25 13:20; msolve ~
+input: sha256 0f09dbe751965591 (65521: 1ac4ce6cdf43872d; 65519: 0f09dbe751965591)
+== vert.py: p = 65519, chart nr3wt, Jbar_2 = Ibar + (tau^2) + guard, order y2,y3,ys,yn2,zg,tau,t (block order, t last): msolve BASIS (g2, 58 elements, eliminating 6); input sha256 8bab56d1b35a570b; msolve 0.11.0 ~/opt/msolve-0.11.0-znver4/bin/msolve; 2.7 s; peak 0.07 GB
+== vert.py: p = 65519, chart nr3wt, Jbar_5 = Ibar + (tau^5) + guard, order y2,y3,ys,yn2,zg,tau,t (block order, t last): msolve BASIS (g2, 62 elements, eliminating 6); input sha256 eef77d6ccadd298d; msolve 0.11.0 ~/opt/msolve-0.11.0-znver4/bin/msolve; 29.2 s; peak 0.61 GB
+[2026-11-25T13:35:42.244] error: *** JOB 30489656 ON node1620 CANCELLED AT 2026-11-25T13:35:42 DUE TO PREEMPTION ***
+
