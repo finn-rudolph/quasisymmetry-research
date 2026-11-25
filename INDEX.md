@@ -40,7 +40,7 @@ Research project: an exact quasisymmetric MHD equilibrium, or a proof that none 
   post, read, commit, run, ask, jobs, status, changed; `facts` for the fact graph).
 - `swarm/ORCH/`: orchestrator files. `cluster/` (job drivers, `rules/CLUSTER.md`; `index_wave.sh` runs several
   indices in one array task; `submit_<lane>.sh`: the orchestrator's submissions of a lane's requests, M70, M75, M77,
-  X41; `m83_recon_more.sh`: M83's Lemma G' reconstruction with more primes), `watch_cluster_local.sh` (watcher), `cancel.sh` (cancels cluster jobs, logs to `.state/cancel.log`),
+  X41; `m83_recon_more.sh`: M83's Lemma G' reconstruction with more primes), `watch_cluster_local.sh` (watcher), `cancel.sh` (cancels, requeues or deprioritises cluster jobs; logs to `.state/cancel.log`),
   `cluster_out.py` (drafts JOBS.md OUT rows, copies stripped logs; tests `test_cluster_out.py`, fixtures
   `test_data/`), `codex_lane.sh` (Codex lane launcher), `rules_cleanup_2026-11-24.md` (the rules cleanup of 24 Nov:
   proposals, the user's decisions, where removed text lives); archives: `referee_round2.md`, `referee_round3.md`

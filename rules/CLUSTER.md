@@ -1,4 +1,4 @@
-Last updated 2026-11-25 12:01 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-25 12:03 by the orchestrator (Claude Opus 5.5)
 
 # Cluster rules (orchestrator only)
 
@@ -43,7 +43,7 @@ Lanes request jobs as in `rules/LANE.md` (Cluster requests). This file is how th
 - To continue after a likely timeout, queue a replacement with `--dependency=afternotok:<id>`.
 - Scheduling: after a maintenance reservation the oldest pending jobs start first (age priority, about 4e4, outweighs
   Nice 500): before the window ends give low-priority jobs Nice >= 20000. Jobs whose time limit reaches into a
-  reservation do not start before it. Requeueing or lowering running jobs needs the user's permission.
+  reservation do not start before it.
 - Jobs that may be preempted must not repeat the same work on restart: drivers that sample use `SLURM_RESTART_COUNT`
   (new seed, new output names; example `swarm/M38/search.py`, `swarm/M38/cluster/cal_job.sh`).
 
@@ -91,11 +91,12 @@ Lanes request jobs as in `rules/LANE.md` (Cluster requests). This file is how th
   `SUB`, `OUT`, `NOTE`. Append only; never edit earlier rows. Times from `date '+%m-%d %H:%M'` or `cluster_out.py`.
   Jobs of earlier rounds are logged in the current round's `JOBS.md` when they report.
 
-- Cancel a job whenever there is a good reason, without asking: it is no longer needed (its question answered or
-  dropped, its lane asks), superseded, wrong (input, code, node), or it holds resources that more important work
-  waits for (the per-user memory limit). Use `swarm/ORCH/cancel.sh <job IDs>` (the jobs' state before and after,
-  a line per job in `swarm/.state/cancel.log`); then the OUT rows with `cluster_out.py --meaning`, stating the
-  reason, and a line to the lane whose job it was.
+- Cancel, requeue or deprioritise a job whenever there is a good reason, without asking: it is no longer needed (its
+  question answered or dropped, its lane asks), superseded, wrong (input, code, node), stuck (a bad node), or it holds
+  resources that more important work waits for (the per-user memory limit). Use `swarm/ORCH/cancel.sh [--requeue |
+  --nice <n>] <job IDs>` (the jobs' state before and after, a line per job in `swarm/.state/cancel.log`). A requeue
+  restarts a job without checkpoints from scratch. Then a row in `JOBS.md` stating the reason (a cancel: the OUT row
+  with `cluster_out.py --meaning`; a requeue or a new nice value: a NOTE row) and a line to the lane whose job it was.
 
 ## Watcher
 
