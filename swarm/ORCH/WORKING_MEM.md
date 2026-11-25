@@ -1,4 +1,4 @@
-Last updated 2026-11-25 11:11 by the orchestrator (Claude Opus 5.5), session of 25 Nov
+Last updated 2026-11-25 13:54 by the orchestrator (Claude Opus 5.5), session of 25 Nov
 
 # Orchestrator working memory
 
@@ -52,24 +52,21 @@ five resumed by SendMessage at 09:10; fix d38977e: sw runs share swarm.slice, 9 
 computation through `swarm/sw run`. The cluster is at its per-user memory limit (about 4 TB running): 380G jobs wait
 on QOSMaxMemoryPerUser; X41's six jobs cancelled on the user's go at 09:09, OUT rows written.)
 
-1. **M86** PAUSED (Fable; resume by SendMessage): item 3 open only at FRECON nr2wt 30367048, FRECON2 nr3wt 30370912,
-   Z2 30370917 (read as `swarm/M86/NOTES.md` RESUME HERE says); cut, cvt closed at t = 3 by its Proposition K, so
-   CERTP and RADP are cross-checks only: five cancelled on the user's go (11:2x; OUT rows 11:32); CERTP and RADP at
-   65521 (30458358/59, 30376050/53) keep running as the independent check of Proposition K.
-2. **M88** running (Opus): T1 DONE: the plane h0 = 3 UNIT at both primes in 3-6 min (OUT 11:38; cluster-result check
-   due; 65519's v3 build counts after the v3 suite pass). T2: ET0GEN done (e24, e32 UNIT both primes), ET0P 30476305-08
-   and ET0L 30476309-14 released, ET0P2 2B 30478082 running, 2A 30478081 queued. **T3 added (the user): the
-   three-parameter run** (plane s0 = 2, then all (h0, g0, s0), both primes); M88 writes the generator and requests.
-3. **M92** DONE (no lane, the user): a real E_A jet in D_ell,0 certified (fact 5b284e96), E_A = E_T's trace on s = 0
-   (K88); the first target stays needed at real points. Committed 1febe84.
-4. **M91** PAUSED (Opus): SUITE PASS on the workstation, spr (30468449) and znver4 (30468450); v3 30472968 on node2312
-   queued. Then resume it with the three registry lines (`out/M91/passes_<T>.jsonl`), it ends; referee; the orchestrator
-   merges its diff (now uncommitted in the working tree; side branch m91-suite = d6a08dc for the cluster runs, without
-   the later PASSIVE change) and pulls it on the cluster between jobs.
-5. M61's referee and M89: DONE and committed (e131d7d). M61's referee told M86 that g0 = 2h0 (t = 3) has stage-9
-   count 332, not 338 (U31).
-6. **M87 dropped** (the user): its short referee runs (Opus xhigh, cores 12-15, launched 08:38): `swarm/M87/REVIEW.md`,
-   the attempts-ledger line (Route C walled at the edges), the B3/B2 exploration as an IDEAS entry. Review, commit.
+1. **M86** PAUSED (Fable): item 3 (t = 3 on g0 = 6 at 65521) waits only on **FRECON2 Z2 30370917**. Closed: a3vwt, crt,
+   Bs, Bn (refereed), a2vwt (checked), cut, cvt (Prop. K), nr2wt (Cor. V0), nr3wt (Prop. V; VERT2 = 1 at both primes)
+   (CLAIMs). FRECON2 nr3wt 30370912 runs as the cross-check of Prop. V. Resume M86 with Z2's answer.
+2. **M88** PAUSED (Opus): T1 plane h0 = 3 UNIT at both primes (both builds now suite-passed; cluster-result check
+   due). T2: ET0 charts e24, e32 UNIT both primes; main2B UNIT 65521; running: full ET0 30476306/08, main2A 30478081
+   (et0m cancelled 13:23, slowest). T3: W11ALL 30482556/62 RUNNING (the three-parameter run); w11allp UNIT both
+   primes; w11s2 65519 UNIT, 65521 30482555 running. Resume M88 when T3 or T2 answers.
+3. M92 DONE (no lane): certified real E_A jet (5b284e96), K88.
+4. **M91** DONE and merged (fdfca11): master the default of qslib and the drivers, fail-closed on the suite registry;
+   OMP_WAIT_POLICY=PASSIVE; K89. Cluster checkout pulled. A rebuild of master or an update of the conda env qs's
+   flint/gmp/mpfr needs a suite rerun (`python -m qslib.msolve suite`, about a minute per build).
+5. Policies of 25 Nov: master trusted (CLUSTER.md); cancel/requeue/nice for a good reason without asking
+   (`swarm/ORCH/cancel.sh`); every computation through `swarm/sw run` (COMMON.md; 9 GB shared cap).
+6. M77/Q2PLANE 65521 (0.11.0, DMTCP) hits 48 h at 22:02: continuation 30494145 queued (afternotok, node5500-c1,
+   MSOLVE_VER=0.11.0). 65519 (30458361, master) waits on the memory limit.
 
 ## Cluster jobs still running (20 jobs at 07:30 on 25 Nov; rows in `rounds/R11/JOBS.md`)
 
