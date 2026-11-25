@@ -1,0 +1,17 @@
+== k1c.py (swarm/M86/work/k1c.py), Wed 25 Nov 09:15:40 EST 2026
+== k1c.py: p = 65521, chart utT, t0 = 3 (3): pZ = (J2 : T) + (t - t0): dim, mult = 0 4; generators: t-3, T, zg+728, U, R+1497*zg-24041, V+23492*R+1118*zg+13092, Q^4+24358*Q^2+4209
+   K'' = Ibar + (T^2) + T*U*pZ + guard, order V,R,Q,U,zg,T,t: msolve cached answer of an earlier run on the identical input (189 elements; swarm/M86/scratch/K1c_utT_65521.ms.out)
+   basis of K'': elements, dim, mult = 189 2 70 (J2: dim, mult = 2 70);  K'' inside J2: 1;  J2 inside K'': 1
+   T*U in K'': 1   [1: (K1) holds at every bad point over t0 (given (B1), (B2)); 0: it fails at one of them]   (T alone in K'': 0, must be 0)
+== k1c.py: p = 65521, chart vtT, t0 = 3 (3): pZ = (J2 : T) + (t - t0): dim, mult = 0 8; generators: t-3, T, zg+728, W, R, Up^2+9381*Up*R+16603*R^2-15884*zg^2-16808*zg-19819, Q^4+24358*Up*Q^2+13820
+   K'' = Ibar + (T^2) + T*W*pZ + guard, order Up,R,Q,W,zg,T,t: msolve BASIS (g2, 252 elements); input sha256 addb7e47e96f27fb; msolve 0.11.0 /usr/bin/msolve; 56.1 s; peak 0.38 GB
+   basis of K'': elements, dim, mult = 252 2 94 (J2: dim, mult = 2 94);  K'' inside J2: 1;  J2 inside K'': 1
+   T*W in K'': 1   [1: (K1) holds at every bad point over t0 (given (B1), (B2)); 0: it fails at one of them]   (T alone in K'': 0, must be 0)
+== k1c.py: p = 65519, chart utT, t0 = 3 (3): pZ = (J2 : T) + (t - t0): dim, mult = 0 4; generators: t-3, T, zg-728, U, R+5285*zg+18141, V+532*R-17868*zg-15817, Q^4+24730*Q^2-22581
+   K'' = Ibar + (T^2) + T*U*pZ + guard, order V,R,Q,U,zg,T,t: msolve BASIS (g2, 189 elements); input sha256 363d8f360bc18795; msolve 0.11.0 /usr/bin/msolve; 86.5 s; peak 0.37 GB
+   basis of K'': elements, dim, mult = 189 2 70 (J2: dim, mult = 2 70);  K'' inside J2: 1;  J2 inside K'': 1
+   T*U in K'': 1   [1: (K1) holds at every bad point over t0 (given (B1), (B2)); 0: it fails at one of them]   (T alone in K'': 0, must be 0)
+== k1c.py: p = 65519, chart vtT, t0 = 3 (3): pZ = (J2 : T) + (t - t0): dim, mult = 0 8; generators: t-3, T, zg-728, W, R, Up^2-17810*Up*R+10622*R^2-32627*zg^2-22131*zg-25573, Q^4+24730*Up*Q^2+3336
+   K'' = Ibar + (T^2) + T*W*pZ + guard, order Up,R,Q,W,zg,T,t: msolve BASIS (g2, 252 elements); input sha256 fa6b080be4f3c296; msolve 0.11.0 /usr/bin/msolve; 64.0 s; peak 0.38 GB
+   basis of K'': elements, dim, mult = 252 2 94 (J2: dim, mult = 2 94);  K'' inside J2: 1;  J2 inside K'': 1
+   T*W in K'': 1   [1: (K1) holds at every bad point over t0 (given (B1), (B2)); 0: it fails at one of them]   (T alone in K'': 0, must be 0)

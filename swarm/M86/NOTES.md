@@ -1,4 +1,4 @@
-Last updated 2026-11-25 08:49 by M86 (Claude Fable 5.2)
+Last updated 2026-11-25 09:26 by M86 (Claude Fable 5.2)
 
 # M86 notes (memory of the lane; read with MISSION.md)
 
@@ -36,6 +36,13 @@ Last updated 2026-11-25 08:49 by M86 (Claude Fable 5.2)
   `swarm/M61/review/ref_runs.txt` Sec. 3-4; IDEAS U31): another sign that t = 3 is a genuine special value. No new
   cluster answers for M85's requests yet.
 
+- 2026-11-25 09:06: the workstation ran out of memory at 08:55 (an msolve of another agent outside `swarm/sw run`); the session of
+  every agent stopped and was resumed. New rule (`rules/COMMON.md`): EVERY computation runs through `swarm/sw run`;
+  all agents' runs share one memory cap; keep local runs small, send anything heavier to the cluster. My background run
+  `work/sheet.py 65521 utT 3 3300` survived (it ends by 09:37; output `runs/sheet_utT_65521.txt`).
+- qslib.msolve changed during the session: its default executable is now a master build with a suite pass; my scripts
+  name the 0.11.0 release explicitly (`lib86.MSOLVE = /usr/bin/msolve`), as all runs before the change used it.
+
 ## What was done
 
 - 2026-11-25 08:12 Checked the two answers that are in (table above; logs `rounds/R11/cluster_out/M85_FRECON3/`, `M85_FRECON2/`).
@@ -58,21 +65,31 @@ Last updated 2026-11-25 08:49 by M86 (Claude Fable 5.2)
   T U in Ibar + T U pZ), Lemma S ((B2) from the minimal polynomials over F_p(t) of T^2, V, R, Q^2 on the B_s boundary
   family: integral at t0, and the bad values of Q^2 are roots at t0 that do not occur on the fibre of B_s).
   Neither RADP nor (R1) is needed on this route; CERTP would give (K1) (a second way).
-- Scripts: `work/badpts.py` (BB, (B1)), `work/sheet.py` (Lemma S; Singular over F_p(t), one run per function, 2-10 min
-  each), `work/k1.py` (Lemma M; msolve basis of K with t a variable, then Singular membership).
+- Lemma M' / Corollary M'' (theorem.md Sec. 3): under (B1), (B2), T U in Ibar_q <=> T U in (Ibar + T^2)_q: (K1) needs
+  only the rows modulo T^2, and at the finite set Z of bad points it is the ONE membership T U in
+  K'' = Ibar + (T^2) + T U pZ (K'' = J2). A minute per case (`work/k1c.py`). This replaces CERTP.
+- Scripts: `work/badpts.py` (BB, (B1)), `work/sheet2.py` (Lemma S by characteristic polynomials: Singular gives the
+  multiplication matrices over F_p(t) (5-6 min), python-flint the characteristic polynomials; `work/sheet.py` is the
+  same by Singular's eliminate, more than 30 min for V and Q^2), `work/k1c.py` (Corollary M''), `work/k1b.py` (its
+  second form: ((Ibar + T^2) : T U) + pZ = (1); 6 min, 1.6 GB), `work/k1.py` (Lemma M with the full rows: not run,
+  superseded), `work/thickn.py` (sanity check on thickenings), `work/fib3.py` (the fibre over t0).
 - `work/locpi.py` (the chart ideal in the semi-local ring along {t = 3, T = U = R = 0}, mixed order): unfinished
   after 10 min (no answer); not needed if k1.py or CERTP answers.
 
-## State of the computations (update this table)
+## State of the computations (update this table; 2026-11-25 09:26)
 
 | step | cut (utT) 65521 | cut 65519 | cvt (vtT) 65521 | cvt 65519 |
 |---|---|---|---|---|
-| BB over t0 = 3 | 4 points (`runs/badpts.txt`) | 4 | 8 | 8 |
-| (B1) | to do (badpts.py now prints it) | to do | to do | to do |
-| (B2) Lemma S | running (`runs/sheet_utT_65521.txt`) | to do | to do | to do |
-| (K1) Lemma M | to do (k1.py) | to do | to do | to do |
-| (K2) | FRECON3 utT (checked) | same job | M85 `runs/frecon_vtT_k1.txt` (referee: accepted) | same |
+| BB over t0 = 3 (`runs/badpts.txt`) | 4 points | 4 | 8 | 8 |
+| (B1) (`runs/badpts.txt`) | holds | holds | holds | holds |
+| (B2) Lemma S | **holds**: `runs/sheet2_utT_65521.txt` (T^2, V, R, Q^2 integral over t0 = 3; chi_{Q^2}(3) has the roots -4278, -20080, which are not values on the fibre of B_s); w, V, R agree with `runs/sheet_utT_65521.txt` (elimination) | running (`runs/sheet2_utT_65519.txt`) | running (`runs/sheet2_vtT_65521.txt`) | to do |
+| (K1) Corollary M'' (`runs/k1c.txt`) | holds (also in the form of k1b.py: `runs/k1b.txt`) | holds | holds | holds |
+| (K2) | FRECON3 utT (checked) | same job | M85 `runs/frecon_vtT_k1.txt` (referee: ACCEPTED, verdict 2) | same |
 | (K3) | M85 REVIEW verdict 5 ((G1), (G2) of B_s at both primes; fibre over 3 finite: 18 points) | | | |
+
+Sanity check (evidence only): `runs/thickn.txt`: on the thickenings s^m = 0 the local length of
+O/((Jbar + s^m) : T) at the four bad points of cut is 4 (m - 1) for m = 1..7: linear growth, as a sheet through each
+point gives (n >= 6).
 
 ## Dead ends / unfinished
 

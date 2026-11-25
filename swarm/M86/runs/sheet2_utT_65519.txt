@@ -1,0 +1,2 @@
+== sheet2.py: p = 65519, chart B_s over F_p(t), functions of the corner chart utT, t0 = 3 (3); Singular 4.4.1 (multiplication matrices), 324 s, ok True 
+   J_1(B_s) over F_p(t): elements, dim, vdim = 15 0 20;  with the inverse w of a2: dim, vdim = 0 20; basis of 20 monomials

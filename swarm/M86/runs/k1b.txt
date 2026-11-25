@@ -1,0 +1,6 @@
+== k1b.py (swarm/M86/work/k1b.py 65521 utT 3 2 600), Wed 25 Nov 09:26:14 EST 2026
+== k1b.py: p = 65521, chart utT, J' = Ibar + (T^2) + guard, order V,R,Q,U,zg,T,t: msolve BASIS (g2, 242 elements); input sha256 2ed8cf0cbc7b9b03; msolve 0.11.0 /usr/bin/msolve; 345.9 s; peak 1.63 GB
+   Singular 4.4.1, 1 s. J': elements, dim, mult = 242 2 70;  Qk = (J' : T*U): elements, dim, mult = 28 1 60
+   bad points over t0 = 3: B = (J2 : T) + (t - t0): dim, mult = 0 4
+   Qk + B is the unit ideal: 1  (dim, mult = -1 0)   [1: T*U lies in (Ibar + T^2)_q at every bad point over t0, i.e. (K1) there by Lemma M'; 0: (K1) fails at the points of V(Qk + B)]
+   control: (J' : T) + B: dim, mult = 0 4   [= that of B: T is not in (Ibar + T^2)_q at any bad point, as it must]

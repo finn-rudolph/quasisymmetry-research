@@ -1,0 +1,9 @@
+== thickn.py, Wed 25 Nov 09:23:04 EST 2026
+== thickn.py: p = 65521, chart utT, t = 3 + s, J_m = Ibar + (T*U) + (s^m); bad points: R,V-14560,(Q^2+4278)*(Q^2+20080)
+   m = 1: (J_m : T): dim 0 mult 36; off the bad points: mult 36; local length at the 4 bad points: 0
+   m = 2: (J_m : T): dim 0 mult 76; off the bad points: mult 72; local length at the 4 bad points: 4
+   m = 3: (J_m : T): dim 0 mult 116; off the bad points: mult 108; local length at the 4 bad points: 8
+   m = 4: (J_m : T): dim 0 mult 156; off the bad points: mult 144; local length at the 4 bad points: 12
+   m = 5: (J_m : T): dim 0 mult 196; off the bad points: mult 180; local length at the 4 bad points: 16
+   m = 6: (J_m : T): dim 0 mult 236; off the bad points: mult 216; local length at the 4 bad points: 20
+   m = 7: (J_m : T): dim 0 mult 276; off the bad points: mult 252; local length at the 4 bad points: 24

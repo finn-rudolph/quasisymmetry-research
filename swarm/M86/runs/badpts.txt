@@ -1,13 +1,15 @@
-== badpts.py (swarm/M86/work/badpts.py), Wed 25 Nov 08:06:51 EST 2026
+== badpts.py (swarm/M86/work/badpts.py), Wed 25 Nov 09:14:10 EST 2026
 == badpts.py: p = 65521, chart utT, J2 = Ibar + (T^2, U*T) + guard, order V,R,Q,U,zg,T,t: msolve cached answer of an earlier run on the identical input (189 elements; swarm/M86/scratch/J2_utT_65521.ms.out)
    Singular 4.4.1, 0 s. J2: elements, dim, mult = 189 2 70.  Q = (J2 : T): elements, dim, mult = 21 0 16
    Q ∩ F_p[t] (with the guard inverse; = the certificate polynomial D): t^9-8475*t^8+30342*t^7+3199*t^6-8085*t^5-18861*t^4-31692*t^3+8940*t^2+20825*t+10768
    over t0 = 3 (3): Q + (t - t0): dim, mult = 0 4  [dim -1: (T1f) with theta = T holds at every corner point over t0]
       bad point [dim, mult]: [0,2] t-3,T,zg+728,U,R,V-14560,Q^2+4278
       bad point [dim, mult]: [0,2] t-3,T,zg+728,U,R,V-14560,Q^2+20080
-   over t0 = 12345 (12345): Q + (t - t0): dim, mult = -1 0  [dim -1: (T1f) with theta = T holds at every corner point over t0]
+      sum of the degrees of the points: 4 (= mult: the fibre of (J2 : T) over t0 is reduced);  ((J2 : T) : (t - t0)) + (J2 : T) + (t - t0) is the unit ideal: 1   [1 with a reduced fibre: (J2 : T) = m_q at every bad point over t0, hypothesis (B1)]
    over t0 = 6 (6): Q + (t - t0): dim, mult = 0 1  [dim -1: (T1f) with theta = T holds at every corner point over t0]
       bad point [dim, mult]: [0,1] t-6,T,zg-14358,U,Q,R-16381,V-16987
+      sum of the degrees of the points: 1 (= mult: the fibre of (J2 : T) over t0 is reduced);  ((J2 : T) : (t - t0)) + (J2 : T) + (t - t0) is the unit ideal: 1   [1 with a reduced fibre: (J2 : T) = m_q at every bad point over t0, hypothesis (B1)]
+   over t0 = 12345 (12345): Q + (t - t0): dim, mult = -1 0  [dim -1: (T1f) with theta = T holds at every corner point over t0]
 == badpts.py: p = 65521, chart vtT, J2 = Ibar + (T^2, W*T) + guard, order Up,R,Q,W,zg,T,t: msolve cached answer of an earlier run on the identical input (252 elements; swarm/M86/scratch/J2_vtT_65521.ms.out)
    Singular 4.4.1, 0 s. J2: elements, dim, mult = 252 2 94.  Q = (J2 : T): elements, dim, mult = 31 0 32
    Q ∩ F_p[t] (with the guard inverse; = the certificate polynomial D): t^9-8475*t^8+30342*t^7+3199*t^6-8085*t^5-18861*t^4-31692*t^3+8940*t^2+20825*t+10768
@@ -16,25 +18,31 @@
       bad point [dim, mult]: [0,2] t-3,T,zg+728,W,R,Up+23550,Q^2+24398
       bad point [dim, mult]: [0,2] t-3,T,zg+728,W,R,Up-23550,Q^2-24398
       bad point [dim, mult]: [0,2] t-3,T,zg+728,W,R,Up+23550,Q^2-18943
-   over t0 = 12345 (12345): Q + (t - t0): dim, mult = -1 0  [dim -1: (T1f) with theta = T holds at every corner point over t0]
+      sum of the degrees of the points: 8 (= mult: the fibre of (J2 : T) over t0 is reduced);  ((J2 : T) : (t - t0)) + (J2 : T) + (t - t0) is the unit ideal: 1   [1 with a reduced fibre: (J2 : T) = m_q at every bad point over t0, hypothesis (B1)]
    over t0 = 6 (6): Q + (t - t0): dim, mult = 0 2  [dim -1: (T1f) with theta = T holds at every corner point over t0]
       bad point [dim, mult]: [0,1] t-6,T,zg-14358,W,Q,R+9642,Up+12856
       bad point [dim, mult]: [0,1] t-6,T,zg-14358,W,Q,R-9642,Up-12856
+      sum of the degrees of the points: 2 (= mult: the fibre of (J2 : T) over t0 is reduced);  ((J2 : T) : (t - t0)) + (J2 : T) + (t - t0) is the unit ideal: 1   [1 with a reduced fibre: (J2 : T) = m_q at every bad point over t0, hypothesis (B1)]
+   over t0 = 12345 (12345): Q + (t - t0): dim, mult = -1 0  [dim -1: (T1f) with theta = T holds at every corner point over t0]
 == badpts.py: p = 65519, chart utT, J2 = Ibar + (T^2, U*T) + guard, order V,R,Q,U,zg,T,t: msolve cached answer of an earlier run on the identical input (189 elements; swarm/M86/scratch/J2_utT_65519.ms.out)
    Singular 4.4.1, 0 s. J2: elements, dim, mult = 189 2 70.  Q = (J2 : T): elements, dim, mult = 21 0 16
    Q ∩ F_p[t] (with the guard inverse; = the certificate polynomial D): t^9+8373*t^8-2044*t^7+297*t^6+7174*t^5+12281*t^4+7638*t^3+2574*t^2-10036*t+21513
    over t0 = 3 (3): Q + (t - t0): dim, mult = 0 4  [dim -1: (T1f) with theta = T holds at every corner point over t0]
       bad point [dim, mult]: [0,4] t-3,T,zg-728,U,R,V+14560,Q^4+24730*Q^2-22581
-   over t0 = 12345 (12345): Q + (t - t0): dim, mult = -1 0  [dim -1: (T1f) with theta = T holds at every corner point over t0]
+      sum of the degrees of the points: 4 (= mult: the fibre of (J2 : T) over t0 is reduced);  ((J2 : T) : (t - t0)) + (J2 : T) + (t - t0) is the unit ideal: 1   [1 with a reduced fibre: (J2 : T) = m_q at every bad point over t0, hypothesis (B1)]
    over t0 = 6 (6): Q + (t - t0): dim, mult = 0 1  [dim -1: (T1f) with theta = T holds at every corner point over t0]
       bad point [dim, mult]: [0,1] t-6,T,zg-14762,U,Q,R+16379,V-26693
+      sum of the degrees of the points: 1 (= mult: the fibre of (J2 : T) over t0 is reduced);  ((J2 : T) : (t - t0)) + (J2 : T) + (t - t0) is the unit ideal: 1   [1 with a reduced fibre: (J2 : T) = m_q at every bad point over t0, hypothesis (B1)]
+   over t0 = 12345 (12345): Q + (t - t0): dim, mult = -1 0  [dim -1: (T1f) with theta = T holds at every corner point over t0]
 == badpts.py: p = 65519, chart vtT, J2 = Ibar + (T^2, W*T) + guard, order Up,R,Q,W,zg,T,t: msolve cached answer of an earlier run on the identical input (252 elements; swarm/M86/scratch/J2_vtT_65519.ms.out)
    Singular 4.4.1, 0 s. J2: elements, dim, mult = 252 2 94.  Q = (J2 : T): elements, dim, mult = 31 0 32
    Q ∩ F_p[t] (with the guard inverse; = the certificate polynomial D): t^9+8373*t^8-2044*t^7+297*t^6+7174*t^5+12281*t^4+7638*t^3+2574*t^2-10036*t+21513
    over t0 = 3 (3): Q + (t - t0): dim, mult = 0 8  [dim -1: (T1f) with theta = T holds at every corner point over t0]
       bad point [dim, mult]: [0,4] t-3,T,zg-728,W,R,Q^2+12365*Up-29954,Up^2-32755
       bad point [dim, mult]: [0,4] t-3,T,zg-728,W,R,Q^2+12365*Up+29954,Up^2-32755
-   over t0 = 12345 (12345): Q + (t - t0): dim, mult = -1 0  [dim -1: (T1f) with theta = T holds at every corner point over t0]
+      sum of the degrees of the points: 8 (= mult: the fibre of (J2 : T) over t0 is reduced);  ((J2 : T) : (t - t0)) + (J2 : T) + (t - t0) is the unit ideal: 1   [1 with a reduced fibre: (J2 : T) = m_q at every bad point over t0, hypothesis (B1)]
    over t0 = 6 (6): Q + (t - t0): dim, mult = 0 2  [dim -1: (T1f) with theta = T holds at every corner point over t0]
       bad point [dim, mult]: [0,1] t-6,T,zg-14762,W,Q,R+16787,Up+543
       bad point [dim, mult]: [0,1] t-6,T,zg-14762,W,Q,R-16787,Up-543
+      sum of the degrees of the points: 2 (= mult: the fibre of (J2 : T) over t0 is reduced);  ((J2 : T) : (t - t0)) + (J2 : T) + (t - t0) is the unit ideal: 1   [1 with a reduced fibre: (J2 : T) = m_q at every bad point over t0, hypothesis (B1)]
+   over t0 = 12345 (12345): Q + (t - t0): dim, mult = -1 0  [dim -1: (T1f) with theta = T holds at every corner point over t0]
