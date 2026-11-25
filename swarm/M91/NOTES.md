@@ -1,4 +1,4 @@
-Last updated 2026-11-25 09:34 by M91 (Claude Opus 5.5)
+Last updated 2026-11-25 13:23 by M91 (Claude Opus 5.5)
 
 # M91 notes: the msolve master suite
 
@@ -140,3 +140,12 @@ Then: final sync, result.md complete, hand back.
 - result_draft.md: the live-diff paragraph and the incident (orchestrator's two items), job IDs in the table.
 - 09:29 suite under PASSIVE: PASS, 779 checks, 70 s (`runs/suite_ws_passive.txt`); 09:34 full qslib tests: 337 passed
   in 307 s (`runs/pytest_full.txt`). PAUSED again for SUITE (RESUME HERE above).
+
+## 13:16-13:23 (resumed with the SUITE answers)
+
+- All three cluster builds PASS, 779 checks each (v3 node2312 EPYC 7543 43 s; spr node4504 8562Y+ 34 s; znver4
+  node1626 EPYC 9474F 35 s), from d6a08dc (before PASSIVE). Records `rounds/R11/cluster_out/M91_SUITE/passes_cluster.jsonl`:
+  fingerprints recompute from their sha256 and libs; identical to the logs' PASS-RECORD lines (the suite already wrote
+  ~ paths; stripping changed nothing the tooling compares: it compares result and fingerprint only); suite manifest
+  36d8fe8b = current. Appended to `qslib/msolve_passes.jsonl` (4 lines now).
+- Full qslib tests: 337 passed in 324 s. result.md final (result_draft.md removed). Lane stops.
