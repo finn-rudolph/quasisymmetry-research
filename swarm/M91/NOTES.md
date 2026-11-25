@@ -1,4 +1,4 @@
-Last updated 2026-11-25 09:24 by M91 (Claude Opus 5.5)
+Last updated 2026-11-25 09:35 by M91 (Claude Opus 5.5)
 
 # M91 notes: the msolve master suite
 
@@ -128,3 +128,15 @@ Then: final sync, result.md complete, hand back.
 - The cluster request needs the diff committed (or copied into a pinned worktree) before the jobs run.
 - M88's observation (bulletin 09:07): master at 16 threads spent 90 % in pair update, 5.8x slower than 0.11.0 on 4
   threads; the suite tests answers, not speed or thread scaling.
+
+## 09:24-09:29 (resumed by the orchestrator while SUITE runs)
+
+- SUITE submitted from a pinned worktree of side branch `m91-suite` (commit d6a08dc = my diff as of 09:24):
+  30468448 (v3, node2607, EPYC 7513), 30468449 (spr, node4504), 30468450 (znver4, node1626, EPYC 9474F).
+- Added OMP_WAIT_POLICY=PASSIVE as the default (caller's value wins) in run_msolve (Run.omp_wait_policy, `run`
+  line), gen_solve.sh (header), shell_job / python_job / msolve_job.sbatch, msolve_ckpt.sbatch; README line; tests
+  (runner fake records it; gen_solve with a registered stub, PASSIVE and ACTIVE). 216 tests of the three msolve test
+  files pass. Suite rerun under PASSIVE + full qslib tests running (`scratch/final_runs.txt`).
+- result_draft.md: the live-diff paragraph and the incident (orchestrator's two items), job IDs in the table.
+- 09:29 suite under PASSIVE: PASS, 779 checks, 70 s (`runs/suite_ws_passive.txt`); 09:34 full qslib tests: 337 passed
+  in 307 s (`runs/pytest_full.txt`). PAUSED again for SUITE (RESUME HERE above).
