@@ -12,6 +12,7 @@ from chartlib import toric_setup, toric_transform
 from qslib import singular as qsing
 
 CORES = '0-3'
+MSOLVE = '/usr/bin/msolve'      # the 0.11.0 release, named explicitly (qslib's default is a master build with a suite pass)
 SCR = 'swarm/M86/scratch'
 
 def spec(unit):
@@ -113,4 +114,4 @@ def ms_basis(P, polys, order, name, threads=4, timeout=800, elim=0):
         if a.ok:
             os.remove(tmp); return _Cached(a, path)
     os.replace(tmp, path)
-    return msolve.run_msolve(path, timeout=timeout, mode='g2', threads=threads, elim=elim, cores=CORES)
+    return msolve.run_msolve(path, timeout=timeout, mode='g2', threads=threads, elim=elim, cores=CORES, executable=MSOLVE)

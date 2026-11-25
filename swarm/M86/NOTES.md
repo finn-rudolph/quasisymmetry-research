@@ -1,4 +1,4 @@
-Last updated 2026-11-25 08:12 by M86 (Claude Fable 5.2)
+Last updated 2026-11-25 08:49 by M86 (Claude Fable 5.2)
 
 # M86 notes (memory of the lane; read with MISSION.md)
 
@@ -28,6 +28,14 @@ Last updated 2026-11-25 08:12 by M86 (Claude Fable 5.2)
 
 65519 twins: CERTP utP 30458360, vtP 30416216; RADP utP 30376059, vtP 30376063.
 
+## From the orchestrator
+
+- 2026-11-25 08:38: M61's referee finished (`swarm/M61/REVIEW.md`). (1) Stratum (u) on g0 = 6 now rests on checked runs at both
+  primes (fact 3bf648c8, new CLAIM entry; M61 REVIEW verdict 7); not part of item 3. (2) On g0 = 2h0 (t = 3 here) the
+  stage-9 count of (ii-a)'s jets with nr2 != 0 drops from 338 to 332 (pcross, exact vdim at points, CLAIM;
+  `swarm/M61/review/ref_runs.txt` Sec. 3-4; IDEAS U31): another sign that t = 3 is a genuine special value. No new
+  cluster answers for M85's requests yet.
+
 ## What was done
 
 - 2026-11-25 08:12 Checked the two answers that are in (table above; logs `rounds/R11/cluster_out/M85_FRECON3/`, `M85_FRECON2/`).
@@ -42,18 +50,36 @@ Last updated 2026-11-25 08:12 by M86 (Claude Fable 5.2)
   locus of utT is the line {R = 0, V = -2/9} and three isolated points, `work/fib3.py`). At every other corner point
   over t0 = 3, cut and cvt are closed with theta = T ((T2f) of I + T: FRECON3 utT, M85's vtT). CLAIM (exact mod p,
   two primes, msolve + Singular).
-- So theta = product is needed only at these 4 + 8 points. Plan (theorem.md Sec. 3, Proposition K, to be written): at
-  such a point q, p is regular on S_q/(I + T U)_q if (K1) T U in Ibar_q, (K2) (T2f) of I + T, (K3) the chart Bs
-  boundary family is p-regular at the generic points of its sheets (M83's Lemma G over A_(p); done by M85 and its
-  referee), (K4) no associated prime of Sbar_q/(Ibar + T U)_q contains T and U (equivalently T - U is a
-  nonzerodivisor). (K1) and (K4) are statements about the local ring of the rows modulo p at q.
-- `work/locpi.py`: (K1) and (K4) in the semi-local ring along the plane {t = 3, T = U = R = 0} (Singular, mixed
-  order (dp(Q, V), ds(s, T, U, R))): **unfinished** after 10 min at 3 GB limit (no answer). Next: a cheaper form or
-  the cluster.
+- **The route at the bad points** (`theorem.md` Sec. 3; 2026-11-25 08:49): Lemma B (exact bad set BB = V(J2 : T)), Lemma D (at a
+  reduced point q of BB: (Jbar : T) = c + (T^n), O/c a DVR with uniformiser T; n = infinity iff a component of the
+  boundary mod p through q is not in T = 0; then Jbar = (Ibar + T) ∩ c), Proposition K ((B1) BB reduced at q, (B2)
+  n = infinity, (K2) (T2f) of I + T, (K3) the B_s family p-regular at the generic point of the sheet => (T2f) for
+  theta = T U at q; with (K1) T U in Ibar_q => closed at q), Lemma M ((K1) at the bad points is ONE global membership
+  T U in Ibar + T U pZ), Lemma S ((B2) from the minimal polynomials over F_p(t) of T^2, V, R, Q^2 on the B_s boundary
+  family: integral at t0, and the bad values of Q^2 are roots at t0 that do not occur on the fibre of B_s).
+  Neither RADP nor (R1) is needed on this route; CERTP would give (K1) (a second way).
+- Scripts: `work/badpts.py` (BB, (B1)), `work/sheet.py` (Lemma S; Singular over F_p(t), one run per function, 2-10 min
+  each), `work/k1.py` (Lemma M; msolve basis of K with t a variable, then Singular membership).
+- `work/locpi.py` (the chart ideal in the semi-local ring along {t = 3, T = U = R = 0}, mixed order): unfinished
+  after 10 min (no answer); not needed if k1.py or CERTP answers.
+
+## State of the computations (update this table)
+
+| step | cut (utT) 65521 | cut 65519 | cvt (vtT) 65521 | cvt 65519 |
+|---|---|---|---|---|
+| BB over t0 = 3 | 4 points (`runs/badpts.txt`) | 4 | 8 | 8 |
+| (B1) | to do (badpts.py now prints it) | to do | to do | to do |
+| (B2) Lemma S | running (`runs/sheet_utT_65521.txt`) | to do | to do | to do |
+| (K1) Lemma M | to do (k1.py) | to do | to do | to do |
+| (K2) | FRECON3 utT (checked) | same job | M85 `runs/frecon_vtT_k1.txt` (referee: accepted) | same |
+| (K3) | M85 REVIEW verdict 5 ((G1), (G2) of B_s at both primes; fibre over 3 finite: 18 points) | | | |
 
 ## Dead ends / unfinished
 
 - locpi.py utT 65521 with the full rows: no answer in 600 s (unfinished).
+- msolve degrevlex basis of Ibar + (U) for utT with t a variable (to saturate by T): no answer in 12 min, 2.6 GB
+  (unfinished); with T inverted (z T - 1, rows at U = 0): no answer in 100 s (unfinished). Replaced by Lemma S in the
+  chart B_s, where the family is small.
 
 ## Next steps
 

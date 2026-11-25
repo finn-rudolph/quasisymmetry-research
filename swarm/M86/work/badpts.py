@@ -1,11 +1,12 @@
-# Last updated 2026-11-25 07:46 by M86 (Claude Fable 5.2)
+# Last updated 2026-11-25 08:41 by M86 (Claude Fable 5.2)
 """M86: WHERE does (T1f) with theta = T fail at the corner points of a corner chart, exactly (family modulo P)?
 J2 := Ibar + (T^2, U*T) + (zg g - 1) in F_P[chart variables, zg, t] (the ideal of M83's certificate, localised at the
 corner U = 0). For a maximal ideal q containing T and U:  T in Ibar_q  <=>  T in (J2)_q  <=>  q not in V(J2 : T)
 (if T = i + T^2 a + U T b then (1 - T a - U b) T = i, and 1 - T a - U b is a unit at q; conversely Ibar is in J2).
 So B := V(J2 : T) is the exact set of points at which (T1f) fails for theta = T. This script computes the degrevlex
 basis of J2 (msolve), then in Singular Q := (J2 : T), its dimension, Q ∩ F_P[t] (= M83's D), and the points of B
-over given residues t0 (minimal primes of Q + (t - t0)).
+over given residues t0 (minimal primes of Q + (t - t0)), and hypothesis (B1) of theorem.md Sec. 3 there: the fibre
+Q + (t - t0) is reduced and t - t0 lies in Q locally at each of its points, so Q = m_q.
 usage: badpts.py P UNIT t0[,t0...] [threads]     (UNIT = utT, vtT, rtT)"""
 import sys, time
 sys.path.insert(0, 'swarm/M86/work')
@@ -29,6 +30,7 @@ code += 'int i; string s; list L; ideal B; ideal q;\n'
 for a_ in t0s:
     k = a_.replace('/', '_').replace('-', 'm')
     code += 'B = std(Jq + ideal(t - %d));\n' % res(a_, P) + emit('B_' + k, 'string(dim(B)) + " " + string(mult(B))')
+    code += 'ideal B1_%s = std(quotient(Jq, ideal(t - %d)) + B);\n' % (k, res(a_, P)) + emit('B1_' + k, 'size(reduce(1, B1_%s)) == 0' % k)
     code += ('s = "";\nif (dim(B) >= 0) { L = minAssGTZ(B);\nfor (i = 1; i <= size(L); i++) { q = std(L[i]); s = s + "[" + string(dim(q)) + "," + string(mult(q)) + "] " + string(q) + " ;; "; } }\n'
              + emit('pts_' + k, 's'))
 t1 = time.time(); r = sing(code, timeout=800)
@@ -40,5 +42,9 @@ print('   Q ∩ F_p[t] (with the guard inverse; = the certificate polynomial D):
 for a_ in t0s:
     k = a_.replace('/', '_').replace('-', 'm')
     print('   over t0 = %s (%d): Q + (t - t0): dim, mult = %s  [dim -1: (T1f) with theta = %s holds at every corner point over t0]' % (a_, res(a_, P), v['B_' + k], T))
+    tot = 0
     for q in v.get('pts_' + k, '').split(' ;; '):
-        if q.strip(): print('      bad point [dim, mult]: ' + q[:300])
+        if q.strip():
+            print('      bad point [dim, mult]: ' + q[:300]); tot += int(q.split(']')[0].split(',')[1])
+    if tot:
+        print('      sum of the degrees of the points: %d (= mult: the fibre of (J2 : %s) over t0 is reduced);  ((J2 : %s) : (t - t0)) + (J2 : %s) + (t - t0) is the unit ideal: %s   [1 with a reduced fibre: (J2 : %s) = m_q at every bad point over t0, hypothesis (B1)]' % (tot, T, T, T, v['B1_' + k], T))

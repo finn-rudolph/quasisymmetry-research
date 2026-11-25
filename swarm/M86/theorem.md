@@ -140,3 +140,130 @@ p, q a maximal ideal containing p and J, M = S/J. Jbar is the image of J in Sbar
    pi = p regular on M = S_q/(I + theta^k)_q. Theorem L reduces this to (L1), a mod-p decomposition of the boundary
    scheme at q, and to (L2) at the generic points of its components: one Groebner basis over Q or Q(t) per component
    that passes through q, of the component and not of the whole boundary ideal, or a smooth point on it.
+
+## 3. The corner units at the points where theta = T fails (cut, cvt at the class t = 3)
+
+Notation of `swarm/M85/theorem.md` Sec. 0: A = Z_(p)[t, 1/g], S = A[x] the ring of a corner chart with boundary
+variables T and U (u~: chart utT, variables T, U, V, R, Q; v~: chart vtT, with W in place of U), I the chart ideal
+(the 23 rows in chart form), Sbar = S/pS, Ibar the image of I. For a maximal ideal q of S containing p, T, U (a
+*corner point*; t0 := t mod q) let O := Sbar_q, a regular local ring of dimension 6 with maximal ideal m. In O:
+
+   J2 := Ibar + (T^2, T U),     b := (J2 : T),     Jbar := Ibar + (T U).
+
+All ideals below are ideals of O unless said otherwise. What has to be shown at q is Proposition F of M85 for
+theta = T or for theta = T U: (T1f) theta in Ibar, and (T2f) p regular on S_q/(I + theta)_q.
+
+**Lemma B (the exact set where theta = T fails).** T lies in Ibar if and only if b = O. So the corner points at which
+(T1f) fails for theta = T are exactly the points of the closed set BB := V((Ibar + (T^2, T U)) : T) of Spec Sbar (the
+quotient taken in Sbar, with zg g - 1 in the ideal).
+*Proof.* If T = i + T^2 a + T U c with i in Ibar then (1 - T a - U c) T = i and 1 - T a - U c is a unit of O. The
+converse is clear, and the ideal quotient commutes with localisation. ∎
+
+BB is computed from M83's certificate basis (`work/badpts.py`); M83's D(t) generates its ideal intersected with
+F_p[t, 1/g]. A root t0 of D says only that BB meets the fibre over t0; the points are what matters.
+
+**Lemma D (the dichotomy at a reduced point of BB).** Assume (B1): b = m (q is a reduced point of the scheme BB). Then
+there are elements a_y in O, one for each y of a regular system of parameters (T, U, y_1, ..., y_4) of O, such that
+z_i := y_i - T a_{y_i} lies in (Jbar : T), and with c := (U, z_1, ..., z_4):
+1. O/c is a discrete valuation ring with uniformiser T; c is a prime, U in c, T not in c;
+2. (Jbar : T) = c + (T^n) for exactly one n in {1, 2, ..., infinity} (n = infinity: (Jbar : T) = c);
+3. n = infinity  <=>  T is not nilpotent modulo Jbar  <=>  there is a prime P of O with Ibar + (U) ⊂ P and T not in
+   P (a component of the boundary modulo p through q that does not lie in T = 0);
+4. if n = infinity then Jbar = (Ibar + T) ∩ c;
+5. if n is finite then O/Jbar has the submodule T O/Jbar = O/(c + T^n) of finite length: q is an embedded point of
+   the boundary scheme modulo p.
+
+*Proof.* For h in b: h T = i + T^2 a + T U e with i in Ibar, so T (h - T a - U e) lies in Ibar and h - T a - U e in
+(Ibar : T) ⊂ (Jbar : T). U lies in (Jbar : T), so h - T a lies in (Jbar : T). By (B1) this applies to h = y_i.
+(1) T, U, z_1, ..., z_4 generate m (z_i = y_i modulo T), so they are a regular system of parameters, and O/c is regular
+of dimension 1 with parameter T. (2) c ⊂ (Jbar : T), and the ideals of a discrete valuation ring are 0 and the powers
+of its maximal ideal; n = 0 is excluded: 1 in (Jbar : T) means T in Jbar ⊂ J2, i.e. b = O. (3) If n is finite, T^(n+1)
+lies in Jbar. If T^k lies in Jbar with k >= 1 then T^(k-1) lies in (Jbar : T) and not in c (O/c is a domain in which
+T != 0), so n is finite. A prime P ⊃ Jbar with T not in P contains U (T U is in Jbar); and T is nilpotent modulo Jbar
+iff it lies in every prime containing Jbar. (4) Jbar ⊂ (Jbar : T) = c and Jbar ⊂ Ibar + T. Conversely let x = i + T a
+lie in c, i in Ibar ⊂ c. Then T a lies in c, so a lies in c = (Jbar : T), T a in Jbar and x in Jbar. (5) Multiplication
+by T is an isomorphism of O/(Jbar : T) onto T O/Jbar. ∎
+
+**Proposition K (theta = T U at a reduced point of BB with a sheet through it).** Let q be a corner point. Assume
+- (B1) b = m, and (B2) n = infinity in Lemma D; let c be the prime of Lemma D and c~ its preimage in S;
+- (K2) p is regular on S_q/(I + T)_q                                   ((T2f) for theta = T);
+- (K3) p is regular on (S/(I + U))_{c~}                                 (the family of the e-divisor at its sheet c).
+
+Then p is regular on S_q/(I + T U)_q: (T2f) holds for theta = T U at q. If moreover
+- (K1) T U lies in Ibar                                                 ((T1f) for theta = T U),
+
+then T U lies in I_q, and no zero that comes from a jet reduces to q (Proposition F of M85).
+
+*Proof.* Put E := {x in S_q : p^k x in (I + U)_q for some k}. Then S_q/E has no p-torsion and (I + T U)_q ⊂ (I + U)_q ⊂ E.
+The image of E in O lies in c: if p^k x lies in (I + U)_q, then x is p-power torsion in (S/(I + U))_{c~}, hence 0 there
+by (K3), so h x lies in (I + U)_q for some h in S_q outside c~; modulo p, the image of h x lies in Ibar + (U) ⊂ c and
+that of h does not lie in c, so the image of x lies in c.
+Let C := (I + T)_q ∩ E. Then (I + T U)_q ⊂ C, and S_q/C embeds into S_q/(I + T)_q ⊕ S_q/E, which has no p-torsion by
+(K2). The image of C in O lies in (Ibar + T) ∩ c = Jbar (Lemma D (4)), i.e. C ⊂ (I + T U)_q + p S_q. Lemma N of M83
+(with I + T U ⊂ C) gives C = (I + T U)_q. So S_q/(I + T U)_q = S_q/C has no p-torsion. The last sentence is
+Proposition F. ∎
+
+In the words of Sec. 1: by Lemma D (4), Ass(O/Jbar) ⊂ {c} ∪ Ass(O/(Ibar + T)); p-regularity is transferred to the
+generic point of the sheet from the chart B_s (K3) and to the rest from the unit with theta = T (K2), as in
+Corollary T. No reducedness of the special fibre is asked, and nothing is asked of the corner locus itself: the
+proof does not need Lemma R's (R1), nor that q is not an embedded point of Ibar + T.
+
+**Lemma M ((K1) at finitely many points is one ideal membership).** Let Z be a finite set of maximal ideals of Sbar
+and pZ an ideal of Sbar with V(pZ) = Z. Then T U lies in Ibar Sbar_q for every q in Z if and only if
+T U lies in K := Ibar + T U pZ (an ideal of Sbar; a Groebner computation with t a variable).
+*Proof.* Membership is local. At a maximal ideal outside Z, pZ is the unit ideal and K contains T U. At q in Z:
+"=>" is clear; "<=": T U in Ibar_q + m_q T U gives (Ibar + T U)_q/Ibar_q = m_q times itself, which is 0 by Nakayama. ∎
+
+**Lemma S ((B2): a sheet of the e-divisor reaches the corner point).** Chart u~. Let K := F_p(t), let
+AA := K[a2, a3, sig, m, 1/a2]/J_1(B_s) (the boundary family of the chart B_s modulo p on a2 != 0; a finite K-algebra)
+and f_1 := 1/a2, f_2 := a3/a2^2, f_3 := sig/a2, f_4 := m^2/a2 in AA; on the divisor U = 0 of u~ these are T^2, V, R,
+Q^2. Let Phi_j in F_p[t][X] be the primitive minimal polynomial of f_j over K, and t0 in F_p not a guard residue. Assume
+- (S1) the leading coefficient of each Phi_j (as a polynomial in X) does not vanish at t0.
+
+Then for every root c of Phi_4(t0, X) in the algebraic closure of F_p, one of the following holds:
+- (i) there is a point of the fibre of the boundary of B_s over t0 with a2 != 0 and m^2/a2 = c; or
+- (ii) there are a corner point q* of u~ over t0 with Q(q*)^2 = c and a prime P ⊂ q* of Sbar with Ibar + (U) ⊂ P and
+  T not in P. Then q* lies in BB, and if (B1) holds at q*, so does (B2).
+
+Both (i) and (ii) are invariant under the deck transformation (T, U, V, R, Q) -> (-T, -U, V, R, -Q) of u~, which maps
+Ibar to itself; so in case (ii) both corner points with Q^2 = c that lie in BB carry a sheet when they are conjugate
+under it. The same holds for v~ with 1/a3, a2^2/a3, sig^2/a3, m^4/a3 and f_4 := a2 m^2/a3 (on W = 0: T^4, Up^2, R^2,
+Q^4 and Up Q^2) and the deck transformation (T, W, Up, R, Q) -> (i T, -i W, -Up, -R, i Q), i^2 = -1.
+
+*Proof.* Fix an extension v of the (t - t0)-adic valuation of K to an algebraic closure Kbar. The roots of Phi_j in Kbar
+are the values of f_j at the Kbar-points of Spec AA, and by (S1) they are integral at v. Phi_4(t0, X) is, up to the unit
+Phi_4's leading coefficient at t0, the product of the X minus the residues of these roots, so c is the residue of
+f_4(x) for a Kbar-point x. Write w := f_1(x) = 1/a2(x), integral at v.
+If v(w) = 0, then a2(x) = 1/w, a3(x) = f_2(x)/w^2, sig(x) = f_3(x)/w are integral and m(x)^2 = f_4(x)/w is, so m(x) is:
+x is a v-integral point of the boundary of B_s and reduces to a point of its fibre over t0 with a2 != 0 and
+m^2/a2 = c: case (i).
+If v(w) > 0: choose a square root T_x of w in Kbar and put V_x := f_2(x), R_x := f_3(x), Q_x := m(x) T_x (so
+Q_x^2 = f_4(x)). On T != 0 the chart u~ is the double cover T^2 = 1/a2 of the part a2 != 0 of B_s (a2 = T^-2,
+a3 = V T^-4, n = T U, sig = R T^-2, m = Q T^-1), and there the rows of the two charts differ by powers of T (the
+exponents of U in u~ and of n in B_s agree on every monomial of the jet unknowns). So (t, T_x, U = 0, V_x, R_x, Q_x)
+is a zero of Ibar + (U) with T != 0, all of whose coordinates are integral at v, with v(T_x) > 0. It defines a
+homomorphism psi from Sbar to the valuation ring of a finite extension of K at v, with psi(Ibar + U) = 0,
+psi(T) != 0 and psi(T), psi(t - t0) in the maximal ideal. P := ker psi and q* := the preimage of the maximal ideal
+(a maximal ideal of Sbar: its residue ring is a domain algebraic over F_p) are as claimed, and Q(q*)^2 is the residue
+of f_4(x), which is c. q* lies in BB: otherwise T lies in Ibar Sbar_q* ⊂ P Sbar_q*. (B2) is (3) of Lemma D.
+The deck transformation multiplies every monomial of the jet unknowns by +1 and the monomial shifts of the rows by
+a sign (u~), resp. a fourth root of unity (v~), so it maps Ibar to itself. ∎
+
+**(K3) from the chart B_s.** Let P be a prime of Sbar (chart u~ or v~) with p, U in P, T not in P, contained in a
+corner point q over t0, and assume that the fibre over t0 of the boundary of B_s modulo p is finite. Then
+P ∩ F_p[t] = 0: otherwise t - t0 lies in P, and the image of V(P) \ V(T) in B_s (under the finite covering above) is
+a subset of positive dimension of that fibre (V(P) has positive dimension, since P != q). So P lies over the generic
+point of the special fibre of A, and its image P' in B_s is a point of the special fibre of Lambda[x]/J_1(B_s),
+Lambda = A_(p). If the reduced Groebner basis of J_1(B_s) over Q(t) has its coefficients in Lambda and J_1(B_s) has
+the same leading monomials over F_p(t) ((G1), (G2) of M83's Lemma G; `swarm/M85/REVIEW.md` verdict 5: checked at
+65521 and 65519 by the lane and by the referee), Lambda[x]/J_1(B_s) is Lambda-flat at P', so p is regular on
+(S(B_s)/J_1(B_s))_{P'}. S(u~)[1/T] is free of rank 2 over S(B_s)[1/a2] (rank 4 for v~ over S(B_s)[1/a3]) and
+(I + U) S(u~)[1/T] = J_1(B_s) S(u~)[1/T], so (S/(I + U))_P is a localisation of a free module over
+(S(B_s)/J_1(B_s))_{P'}, and p is regular on it. This is (K3) for c~ := P.
+
+**Summary: what closes cut (cvt) at the class t = t0, here t0 = 3.**
+1. BB over t0 is computed (Lemma B). At a corner point over t0 outside BB: theta = T, with (T2f) of I + T.
+2. At a point of BB over t0: (B1) from the same basis; (B2) by Lemma S; (K2) = (T2f) of I + T; (K3) from B_s;
+   (K1) by Lemma M, or by M85's certificate D(t) T U in Ibar + (T^2 U, T U^2) with D(t0) != 0 (request CERTP).
+Everything except (K2) and (K3) is a computation modulo p; (K2) and (K3) are the two inputs from characteristic 0
+(a Groebner basis over Q with t a variable for I + T; the basis over Q(t) of the e-divisor in B_s).
