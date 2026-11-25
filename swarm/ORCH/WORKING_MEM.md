@@ -57,8 +57,10 @@ on QOSMaxMemoryPerUser; X41's six jobs cancelled on the user's go at 09:09, OUT 
    Z2 30370917 (read as `swarm/M86/NOTES.md` RESUME HERE says); cut, cvt closed at t = 3 by its Proposition K, so
    CERTP and RADP are cross-checks only: five cancelled on the user's go (11:2x; OUT rows 11:32); CERTP and RADP at
    65521 (30458358/59, 30376050/53) keep running as the independent check of Proposition K.
-2. **M88** PAUSED (Opus): T1 W11H3 30468143/45, W11H3U 30468146 (PASSIVE); T2 ET0GEN 30476302/03, ET0P 30476305-08,
-   ET0L 30476309-14, ET0P2 30478080-82. Running since 11:3x: W11H3 x2, W11H3U, ET0GEN x2, ET0P2 2B; the rest wait (dependency or memory limit).
+2. **M88** running (Opus): T1 DONE: the plane h0 = 3 UNIT at both primes in 3-6 min (OUT 11:38; cluster-result check
+   due; 65519's v3 build counts after the v3 suite pass). T2: ET0GEN done (e24, e32 UNIT both primes), ET0P 30476305-08
+   and ET0L 30476309-14 released, ET0P2 2B 30478082 running, 2A 30478081 queued. **T3 added (the user): the
+   three-parameter run** (plane s0 = 2, then all (h0, g0, s0), both primes); M88 writes the generator and requests.
 3. **M92** DONE (no lane, the user): a real E_A jet in D_ell,0 certified (fact 5b284e96), E_A = E_T's trace on s = 0
    (K88); the first target stays needed at real points. Committed 1febe84.
 4. **M91** PAUSED (Opus): SUITE PASS on the workstation, spr (30468449) and znver4 (30468450); v3 30472968 on node2312
