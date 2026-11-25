@@ -1,0 +1,116 @@
+cluster_out.py copy of job 30464471 (request M88/W11H3L), 11-25 09:06 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30464471|M88-w11h3l-65521|mit_preemptable|COMPLETED|0:0|00:04:41|01:00:00|2026-11-25T08:47:45|2026-11-25T08:52:26|0|node1294|16|16G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/M88/W11H3_65521/genline.slurm.out
+30464471.batch|batch||COMPLETED|0:0|00:04:41||2026-11-25T08:47:45|2026-11-25T08:52:26||node1294|16||1026480K||
+30464471.extern|extern||COMPLETED|0:0|00:04:41||2026-11-25T08:47:45|2026-11-25T08:52:26||node1294|16||||
+
+== Slurm log genline.slurm.out (3738 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/M88/W11H3_65521/genline.slurm.out
+host node1294 job 30464471 restart 0 start 2026-11-25T08:47:46-05:00 checkout ceb3d40e+dirty: bash swarm/M84/cluster/with_master.sh qslib/cluster/gen_solve.sh -g 'bash swarm/M88/cluster/gen.sh 65521 ../out/M88/W11H3_65521' -G g2 -l 44 -m 300 -t 1800 -j 16 -o ../out/M88/W11H3_65521/line -- ../out/M88/W11H3_65521/w11h3l_65521.ms
+with_master: msolve = msolve-master-v3 (commit 0ae16f2), cpu AMD EPYC 7352 24-Core Processor
+gen_solve: host node1294 job 30464471 start 2026-11-25T08:47:47-05:00 msolve 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve
+gen_solve: 1 target(s), timeout 1800s each, threads 16, mode g2, pairs 300, elim 0, linalg 44
+gen_solve: Slurm time limit / left: 1:00:00 / 59:58
+gen_solve: generator: bash swarm/M88/cluster/gen.sh 65521 ../out/M88/W11H3_65521
+EXPORTED L=11 (3,sym,sym): 86 conditions, 30 variables, 89.1s -> raw_L11_3ss.json.tmp
+raw sha256 e29f59d1594f70407e76a1cb4dfbd6dffcebf1e8968945f503d4077ebde5685c
+core: 50 polys in ['s1v', 'nr2', 'nr3', 'ni2', 'ni3'] + ['t', 'u']; tdeg [13, 12, 16, 13, 10, 12, 16, 19, 13, 17, 21, 19, 14, 14, 17, 17, 17, 12, 11, 22, 21, 19, 22, 19, 17, 25, 22, 21, 19, 14, 25, 22, 21, 19, 17, 19, 17, 17, 13, 11, 25, 21, 19, 15, 27, 25, 22, 21, 27, 22]; terms [1644, 991, 3157, 1644, 484, 991, 3157, 6202, 1644, 3783, 10123, 6066, 2075, 2063, 4810, 3884, 3791, 991, 638, 14611, 10122, 6202, 15132, 6200, 3791, 25373, 14906, 10262, 6159, 2063, 25567, 15024, 10143, 6169, 4810, 7530, 3958, 3791, 1269, 638, 25372, 10262, 6243, 2510, 36416, 25567, 15123, 10143, 36421, 15157]; guard
+core: 48 polys in ['s1v', 'nr2', 'nr3', 'ni2', 'ni3'] + ['t']; tdeg [12, 16, 10, 13, 12, 16, 19, 17, 21, 14, 14, 19, 17, 17, 17, 12, 11, 22, 21, 19, 22, 19, 17, 25, 22, 21, 19, 14, 25, 21, 19, 22, 17, 19, 17, 17, 13, 11, 25, 21, 19, 15, 27, 25, 22, 21, 27, 22]; terms [410, 1058, 215, 604, 410, 1058, 1765, 1215, 2719, 698, 726, 1765, 1441, 1193, 1215, 410, 258, 3747, 2719, 1765, 3754, 1765, 1215, 5964, 3747, 2741, 1788, 726, 5964, 2741, 1788, 3747, 1441, 2340, 1215, 1215, 474, 258, 5964, 2741, 1788, 821, 7929, 5964, 3754, 2741, 7929, 3754]; guards ['t + 23826', 't + 32757']; pivots [('s2v', 7),
+input w11h3_65521.ms: 50 polys, tdeg max 27, 435072 terms, 11.4 MB (8.6s)
+input w11h3l_65521.ms: 48 polys, tdeg max 27, 111659 terms, 2.6 MB (2.4s)
+w11h3_65521.ms: WARN: duplicate-polynomial x2
+    warning duplicate-polynomial (polynomial 6): polynomial 6 repeats an earlier one
+    warning duplicate-polynomial (polynomial 9): polynomial 9 repeats an earlier one
+w11h3l_65521.ms: WARN: duplicate-polynomial x1
+    warning duplicate-polynomial (polynomial 5): polynomial 5 repeats an earlier one
+2 files: 0 with errors, 2 with warnings only, 0 clean
+    warning  duplicate-polynomial     2 files
+83fe83654e8671c817177894e71217107a3f48cc08b377ce59001c3c19f66e4e  w11h3_65521.ms
+b46b622785a2240d9c501ba27b337051372602c10f9fba3b878e07a1d36cc0b4  w11h3l_65521.ms
+input hashes as tested on the workstation (plane, line): OK
+gen_solve: generator rc=0 seconds=187
+== target ../out/M88/W11H3_65521/w11h3l_65521.ms: sha256 b46b622785a2240d, 2597780 bytes
+   input: 7 variables, characteristic 65521, 49 polynomials; lint WARN: duplicate-polynomial x1
+   cmd: msolve -f ../out/M88/W11H3_65521/w11h3l_65521.ms -o ../out/M88/W11H3_65521/line/w11h3l_65521.ms.answer -t 16 -g 2 -m 300 -l 44 -v 2
+   msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve
+   rc=0 seconds=91.9 maxrss_kb=224704 timed_out=0 timeout=1800s omp_num_threads=16 rlimit_as=unlimited
+   answer: UNIT (1 elements, mode g2)
+   head: [1]:
+gen_solve: summary
+   ../out/M88/W11H3_65521/w11h3l_65521.ms: UNIT (1 elements, mode g2)
+gen_solve: end 2026-11-25T08:52:26-05:00 elapsed 279s; targets without answer: 0 of 1
+rc=0 end 2026-11-25T08:52:26-05:00
+
+== answer head (first 1200 bytes) of w11h3l_65521.ms.answer (215 bytes); path ~/orcd/scratch/orch/out/M88/W11H3_65521/line/w11h3l_65521.ms.answer
+#Reduced Groebner basis data
+#---
+#field characteristic: 65521
+#variable order:       zg0, s1v, nr2, nr3, ni2, ni3, t
+#monomial order:       graded reverse lexicographical
+#length of basis:      1 element
+#---
+[1]:
+
+== msolve log tail (last 60 lines) of w11h3l_65521.ms.log (13954 bytes); path ~/orcd/scratch/orch/out/M88/W11H3_65521/line/w11h3l_65521.ms.log
+ 16     301    3122    5693 x 10733      16.08%      212 new      91 zero         6.08 | 87.40        
+ 15     147    3911    3387 x 7925       22.86%      134 new      13 zero         1.41 | 18.83        
+ 15     207    4392    3448 x 7757       23.88%      207 new       0 zero         0.21 | 2.10         
+ 15     300    4884    3367 x 7344       24.90%      299 new       1 zero         0.13 | 1.70         
+ 15     300    5472    3008 x 6675       27.99%      300 new       0 zero         0.17 | 2.30         
+ 14     300    5907    2619 x 5983       35.78%      300 new       0 zero         0.13 | 1.70         
+ 14     300    6119    2530 x 5763       33.77%      300 new       0 zero         0.10 | 1.42         
+ 14     301    6339    2429 x 5326       34.33%      301 new       0 zero         0.10 | 1.47         
+ 13      90    6403    1717 x 4521       42.96%       90 new       0 zero         0.06 | 0.61         
+ 13     180    6254    1860 x 4484       44.02%      180 new       0 zero         0.12 | 1.17         
+ 13     300    5591    1966 x 4351       43.59%      300 new       0 zero         7.98 | 107.08       
+ 13     301    6070    1854 x 3918       42.85%      301 new       0 zero         9.28 | 110.95       
+ 12      51    6200    1226 x 3253       51.28%       51 new       0 zero         1.65 | 22.95        
+ 12     126    6010    1335 x 3236       51.89%      126 new       0 zero         3.71 | 49.27        
+ 12     301    5489    1562 x 3185       52.06%      301 new       0 zero         8.25 | 109.29       
+ 12     300    5539    1404 x 2718       50.15%      300 new       0 zero         8.05 | 111.07       
+ 11     300    5014    1221 x 2234       56.72%      300 new       0 zero         8.63 | 109.68       
+ 11     301    4934    1080 x 1794       52.29%      301 new       0 zero         7.90 | 116.73       
+ 10     301    4363     882 x 1294       54.03%      301 new       0 zero         8.04 | 108.99       
+  9     301    3998     723 x 834        49.72%      301 new       0 zero         8.16 | 108.28       
+  6      27    3584     132 x 216        50.36%       27 new       0 zero         0.86 | 11.92        
+  6      81    3526     208 x 206        46.57%       81 new       5 zero         2.23 | 30.99        
+  2       3    3453      10 x 10         40.00%        3 new       0 zero         0.18 | 2.52         
+------------------------------------------------------------------------------------------------------
+reduce final basis        1 x 1         100.00%        1 new       0 zero         0.05 | 0.69         
+------------------------------------------------------------------------------------------------------
+
+---------------- TIMINGS ----------------
+overall(elapsed)       91.73 sec
+overall(cpu)         1222.24 sec
+select                  1.88 sec   2.0%
+symbolic prep.          2.52 sec   2.7%
+update                 82.80 sec  90.3%
+convert                 1.38 sec   1.5%
+linear algebra          3.11 sec   3.4%
+reduce gb               0.00 sec   0.0%
+-----------------------------------------
+
+---------- COMPUTATIONAL DATA -----------
+size of basis                     1
+#terms in basis                   1
+#pairs reduced                 8147
+#GM criterion              22129585
+#redundant elements            6654
+#rows reduced                 16331
+#zero reductions               1559
+max. matrix data               5693 x 10733 (16.077%)
+max. symbolic hash table size  2^16
+max. basis hash table size     2^16
+-----------------------------------------
+
+Grobner basis has a single element
+No solution
+
+
+------------------------------------------------------------------------------------
+msolve computation time      91.82 sec (elapsed) / 1222.33 sec (cpu)
+msolve output time            0.00 sec (elapsed) /  0.01 sec (cpu)
+msolve overall time          91.82 sec (elapsed) / 1222.34 sec (cpu)
+------------------------------------------------------------------------------------
+
