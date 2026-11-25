@@ -1,4 +1,4 @@
-Last updated 2026-11-24 18:34 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-24 19:15 by the orchestrator (Claude Opus 5.5)
 
 # Round 11: lanes
 
@@ -56,3 +56,4 @@ yet.
 
 | ID | Question | Model, cores | Started | State |
 |---|---|---|---|---|
+| M90 | qslib after round 10: P1-P5 and F1-F3 of `rounds/R11/qslib_check/PROPOSALS.md` (Singular runner, multi-modular reconstruction, msolve provenance, -P parametrisations, pinned lane engines); the user's go (`swarm/M90/MISSION.md`) | Opus xhigh, cores 12-15 | 24 Nov 19:15 | running |
