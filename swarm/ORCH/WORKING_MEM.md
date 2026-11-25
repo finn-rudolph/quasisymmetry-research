@@ -1,4 +1,4 @@
-Last updated 2026-11-25 08:30 by the orchestrator (Claude Opus 5.5), session of 25 Nov
+Last updated 2026-11-25 08:38 by the orchestrator (Claude Opus 5.5), session of 25 Nov
 
 # Orchestrator working memory
 
@@ -61,12 +61,10 @@ two primes (checked 25 Nov), missing only over Q. New fact 4fdfb117 (M89): Theor
    user (kind, model), commit.
 4. **M91** (Opus xhigh, cores 16-19; `swarm/M91/MISSION.md`): the msolve master suite and master as the tooling's
    default, fail-closed on the suite; then its per-CPU cluster request. My own runs: free cores only.
-5. **M61's referee** (Opus xhigh, cores 12-15). **Then commit its diff together with M89's** (M89 DONE: e78f3c05
-   ACCEPTED for all s0, new fact 4fdfb117; its files are uncommitted, interleaved with the referee's in INDEX.md,
-   attempts.md, review_log.md, IDEAS.md; LANES.md row written). `swarm/sw facts check` before the commit.
-6. **M87 dropped** (the user): a short referee of `swarm/M87/PRIOR_ART.md` (Route C walled at the edges) before the
-   attempts ledger takes it; the exploration of the infinity edge (B3) and g0 -> 0 (B2) as an IDEAS entry. Launch it
-   when M61's referee frees cores 12-15.
+5. M61's referee and M89: DONE and committed (e131d7d). M61's referee told M86 that g0 = 2h0 (t = 3) has stage-9
+   count 332, not 338 (U31).
+6. **M87 dropped** (the user): its short referee runs (Opus xhigh, cores 12-15, launched 08:38): `swarm/M87/REVIEW.md`,
+   the attempts-ledger line (Route C walled at the edges), the B3/B2 exploration as an IDEAS entry. Review, commit.
 
 ## Cluster jobs still running (20 jobs at 07:30 on 25 Nov; rows in `rounds/R11/JOBS.md`)
 
