@@ -42,3 +42,6 @@ __pycache__/
 /swarm/M31/runs/i3_L10_elimA.txt
 /swarm/M31/runs/i_h0_L9_elimA_nr2.txt
 /rounds/R10/cluster_out/X41_sigma11_regular_plane/regular11_p0.ms.answer.gz
+
+# Claude Code: personal permission settings, never committed
+.claude/settings.local.json

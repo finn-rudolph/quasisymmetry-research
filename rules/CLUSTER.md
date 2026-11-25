@@ -1,4 +1,4 @@
-Last updated 2026-11-25 08:23 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-25 11:42 by the orchestrator (Claude Opus 5.5)
 
 # Cluster rules (orchestrator only)
 
@@ -90,6 +90,10 @@ Lanes request jobs as in `rules/LANE.md` (Cluster requests). This file is how th
 - Rows of `JOBS.md`: `| time | request | event | job IDs | details |`, events `REQ` (lane, via `swarm/sw ask`),
   `SUB`, `OUT`, `NOTE`. Append only; never edit earlier rows. Times from `date '+%m-%d %H:%M'` or `cluster_out.py`.
   Jobs of earlier rounds are logged in the current round's `JOBS.md` when they report.
+
+- Cancel with `swarm/ORCH/cancel.sh <job IDs>` (prints the jobs before and after, logs to `swarm/.state/cancel.log`;
+  the user allowed it without a prompt), only on the user's go or a lane's request for its own jobs (`rules/ORCH.md`);
+  then the OUT rows with `cluster_out.py`.
 
 ## Watcher
 
