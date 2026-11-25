@@ -1,0 +1,14 @@
+== sheet.py: p = 65521, chart B_s over F_p(t), functions of the corner chart utT, t0 = 3 (3); Singular 4.4.1, 3300 s (4 runs in parallel), all ok: False
+   J_1(B_s) over F_p(t): elements, dim, vdim = 15 0 20;  with the inverse w of a2: dim, vdim = 0 20
+   T^2     = w         : minimal polynomial Phi(t, X): degree 20 in X, 99 in t, 1372 terms (elimination ideal: 1 generator); top coefficient at t0: 7508  [non-zero: integral at every place over t0]; 145 s
+             Phi(t0, X) factors (factors, then multiplicities): 7508,X+28414,X-248,X^3-28940*X^2-26964*X-1153,X^13-7582*X^12+15012*X^11-18983*X^10-9646*X^9-30630*X^8+21976*X^7-4487*X^6-5794*X^5+19204*X^4+10694*X^3+22617*X^2-23020*X-1864,X,1,1,1,1,1,2
+   V       = a3*w^2    : minimal polynomial Phi(t, X): degree 20 in X, 203 in t, 4159 terms (elimination ideal: 1 generator); top coefficient at t0: -25750  [non-zero: integral at every place over t0]; 2378 s
+             Phi(t0, X) factors (factors, then multiplicities): -25750,X+758,X+27303,X^3+17338*X^2-5126*X+20314,X^13-21951*X^12-25202*X^11-18705*X^10-6071*X^9-9597*X^8+14542*X^7+4628*X^6-21588*X^5+8296*X^4-30638*X^3+28949*X^2-11353*X-4350,X-14560,1,1,1,1,1,2
+   R       = sig*w     : minimal polynomial Phi(t, X): degree 20 in X, 88 in t, 2094 terms (elimination ideal: 1 generator); top coefficient at t0: 7508  [non-zero: integral at every place over t0]; 379 s
+             Phi(t0, X) factors (factors, then multiplicities): 7508,X+25575,X-22915,X^3+10260*X^2-19658*X-10762,X^13-2394*X^12+25243*X^11-25089*X^10+22777*X^9+3526*X^8-31592*X^7+12712*X^6-1923*X^5+29176*X^4+4827*X^3-4293*X^2-1958*X-24094,X,1,1,1,1,1,2
+   Q^2     = m^2*w     : no answer (unfinished): timeout after 3300 s (killed); values so far {'G': '15 0 20', 'Gw': '0 20'}
+   fibre over t0: J_1(B_s)(t0): dim, vdim = 0 18; its points with a2 != 0: dim, vdim = 0 18; with a2 = 0: dim, vdim = -1 0 (-1 0: none)
+      T^2     on the points of the fibre with a2 != 0: minimal polynomial factors: 1,X+28414,X-248,X^3-28940*X^2-26964*X-1153,X^13-7582*X^12+15012*X^11-18983*X^10-9646*X^9-30630*X^8+21976*X^7-4487*X^6-5794*X^5+19204*X^4+10694*X^3+22617*X^2-23020*X-1864,1,1,1,1,1
+      V       on the points of the fibre with a2 != 0: minimal polynomial factors: 1,X+758,X+27303,X^3+17338*X^2-5126*X+20314,X^13-21951*X^12-25202*X^11-18705*X^10-6071*X^9-9597*X^8+14542*X^7+4628*X^6-21588*X^5+8296*X^4-30638*X^3+28949*X^2-11353*X-4350,1,1,1,1,1
+      R       on the points of the fibre with a2 != 0: minimal polynomial factors: 1,X+25575,X-22915,X^3+10260*X^2-19658*X-10762,X^13-2394*X^12+25243*X^11-25089*X^10+22777*X^9+3526*X^8-31592*X^7+12712*X^6-1923*X^5+29176*X^4+4827*X^3-4293*X^2-1958*X-24094,1,1,1,1,1
+      Q^2     on the points of the fibre with a2 != 0: minimal polynomial factors: 1,X+25086,X-2557,X^3+14357*X^2-27312*X-5517,X^13+21415*X^12+3037*X^11-24002*X^10+20410*X^9-11746*X^8-3015*X^7+4585*X^6+3166*X^5-10205*X^4-26651*X^3+23746*X^2-3541*X-13082,1,1,1,1,1

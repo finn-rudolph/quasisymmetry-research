@@ -1,4 +1,4 @@
-# Last updated 2026-11-25 09:13 by M86 (Claude Fable 5.2)
+# Last updated 2026-11-25 09:38 by M86 (Claude Fable 5.2)
 """M86: Lemma S of theorem.md Sec. 3 by characteristic polynomials (second method; the first is work/sheet.py, which
 eliminates in Singular and is slow for some functions).
 Modulo P, chart B_s (a2, a3, sig, m; n = 0), over K = F_P(t):
@@ -12,13 +12,14 @@ Modulo P, chart B_s (a2, a3, sig, m; n = 0), over K = F_P(t):
   3. Singular, fibre over t0: the values of every f on the points of the fibre of B_s with INV != 0.
 The roots of chi_f in an algebraic closure of K are the values of f at the Kbar-points of the family (with
 multiplicities); the minimal polynomial of Lemma S divides chi_f and has the same roots, so (S1) for chi_f is (S1).
-usage: sheet2.py P UNIT t0 [timeout]      (UNIT = utT, vtT)"""
+usage: sheet2.py P UNIT t0[,t0...] [timeout]      (UNIT = utT, vtT, rtT; rtT: INV = sig, T^2 = 1/sig, Up = a2/sig,
+Vp = a3/sig^2, Q^2 = m^2/sig). The multiplication matrices are cached in scratch (they do not depend on t0)."""
 import sys, time, os, re
 sys.path.insert(0, 'swarm/M86/work')
 from lib86 import spec, load_rows, res, sing, emit, mono
 from chartlib import toric_setup, toric_transform
 from flint import nmod_poly
-P = int(sys.argv[1]); unit = sys.argv[2]; a = sys.argv[3]; t0 = res(a, P); tmo = float(sys.argv[4]) if len(sys.argv) > 4 else 800
+P = int(sys.argv[1]); unit = sys.argv[2]; t0s = sys.argv[3].split(','); tmo = float(sys.argv[4]) if len(sys.argv) > 4 else 800
 V, bd, A = toric_setup(spec('Bs')); assert V == ['a2', 'a3', 'sig', 'n', 'm'] and bd == ['n']
 rows = toric_transform(load_rows(P), V, bd, A, 1, bd)        # the rows at n = 0
 aff = ['a2', 'a3', 'sig', 'm']; ia = [V.index(x) for x in aff]
@@ -34,8 +35,10 @@ if unit == 'utT':
     inv = 'a2'; F = [('T^2', 'w'), ('V', 'a3*w^2'), ('R', 'sig*w'), ('Q^2', 'm^2*w')]
 elif unit == 'vtT':
     inv = 'a3'; F = [('T^4', 'w'), ('Up^2', 'a2^2*w'), ('R^2', 'sig^2*w'), ('Q^4', 'm^4*w'), ('Up*Q^2', 'a2*m^2*w')]
+elif unit == 'rtT':
+    inv = 'sig'; F = [('T^2', 'w'), ('Up', 'a2*w'), ('Vp', 'a3*w^2'), ('Q^2', 'm^2*w')]
 else:
-    raise SystemExit('UNIT = utT or vtT')
+    raise SystemExit('UNIT = utT, vtT or rtT')
 gens = ',\n'.join(rstr(r) for r in rows if r)
 code = 'ring r0 = (%d, t), (a2, a3, sig, m), dp;\noption(redSB);\nideal J = %s;\nideal G = std(J);\n' % (P, gens) + emit('G', 'string(size(G)) + " " + string(dim(G)) + " " + string(vdim(G))')
 code += ('ring r1 = (%d, t), (a2, a3, sig, m, w), dp;\noption(redSB);\nideal G = imap(r0, G);\nideal Gw = std(G + ideal(w*%s - 1));\nideal kb = kbase(Gw);\nint N = size(kb);\n' % (P, inv)
@@ -43,11 +46,17 @@ code += ('ring r1 = (%d, t), (a2, a3, sig, m, w), dp;\noption(redSB);\nideal G =
 for k, (nm, f) in enumerate(F):
     code += ('f = %s;\nF = 0;\nfor (i = 1; i <= N; i++) { F[i] = reduce(f*kb[i], Gw); }\nC = coeffs(F, kb, a2*a3*sig*m*w);\ns = "";\n'
              'for (i = 1; i <= N; i++) { for (j = 1; j <= N; j++) { c = leadcoef(C[i, j]); s = s + string(numerator(c)) + "|" + string(denominator(c)) + ";"; } }\n' % f + emit('M%d' % k, 's'))
-t1 = time.time(); r = sing(code, timeout=tmo, max_rss_gb=1.5)
-print('== sheet2.py: p = %d, chart B_s over F_p(t), functions of the corner chart %s, t0 = %s (%d); Singular %s (multiplication matrices), %.0f s, ok %s %s' % (P, unit, a, t0, r.version, time.time() - t1, r.ok, '' if r.ok else r.reason), flush=True)
-if not r.ok:
-    print('   no answer (unfinished)'); sys.exit(3)
-v = r.values; n = int(v['N'])
+import json, hashlib
+cache = 'swarm/M86/scratch/MUL_%s_%d.json' % (unit, P); key = hashlib.sha256(code.encode()).hexdigest()
+if os.path.exists(cache) and json.load(open(cache)).get('key') == key:
+    v = json.load(open(cache))['values']; note = 'cached (same Singular script)'
+else:
+    t1 = time.time(); r = sing(code, timeout=tmo, max_rss_gb=1.5)
+    if not r.ok:
+        print('== sheet2.py: p = %d, %s: Singular (multiplication matrices): no answer (%s): unfinished' % (P, unit, r.reason)); sys.exit(3)
+    v = dict(r.values); json.dump({'key': key, 'values': v}, open(cache, 'w')); note = 'Singular %s, %.0f s' % (r.version, time.time() - t1)
+n = int(v['N'])
+print('== sheet2.py: p = %d, chart B_s over F_p(t), functions of the corner chart %s; multiplication matrices: %s' % (P, unit, note))
 print('   J_1(B_s) over F_p(t): elements, dim, vdim = %s;  with the inverse w of %s: dim, vdim = %s; basis of %d monomials' % (v['G'], inv, v['Gw'], n), flush=True)
 term = re.compile(r'^([+-]?\d*)\*?(t?)(?:\^(\d+))?$')
 def ppoly(s):
@@ -64,14 +73,14 @@ def ppoly(s):
     L = [0] * (max(co) + 1 if co else 1)
     for e, cv in co.items(): L[e] = cv
     return nmod_poly(L, P)
-one = nmod_poly([1], P); zero = nmod_poly([0], P); lin = nmod_poly([(-t0) % P, 1], P)
-def order_at(p):
+one = nmod_poly([1], P); zero = nmod_poly([0], P)
+def order_at(p, t0):
     """the order of p at t0 and the quotient"""
-    k = 0
+    lin = nmod_poly([(-t0) % P, 1], P); k = 0
     while not p.is_zero() and int(p(t0)) == 0:
         p = p // lin; k += 1
     return k, p
-bad = False
+CH = []
 for k, (nm, f) in enumerate(F):
     t2 = time.time()
     ent = [e for e in v['M%d' % k].split(';') if e]; assert len(ent) == n * n
@@ -92,35 +101,42 @@ for k, (nm, f) in enumerate(F):
         c[n - kk] = tr * nmod_poly([(-pow(kk, -1, P)) % P], P)
         Mk = [[NM[i][j] + (c[n - kk] if i == j else zero) for j in range(n)] for i in range(n)]
     assert all(x.is_zero() for row in Mk for x in row), 'Cayley-Hamilton check failed'
-    ed, d1 = order_at(d)
+    CH.append((d, c, degN))
+    print('   %-7s = %-10s: N = d*M: degree of d %d, entries of degree <= %d; characteristic polynomial of N computed, Cayley-Hamilton holds  (%.0f s)' % (nm, f, d.degree(), degN, time.time() - t2), flush=True)
+bad = False
+for a in t0s:
+  t0 = res(a, P)
+  print('-- t0 = %s (%d)' % (a, t0))
+  for k, (nm, f) in enumerate(F):
+    d, c, degN = CH[k]
+    ed, d1 = order_at(d, t0)
     ok = True; coef = []
     for kk in range(n + 1):
-        ek, ck = order_at(c[kk])
+        ek, ck = order_at(c[kk], t0)
         if c[kk].is_zero(): coef.append(0); continue
         if ek < (n - kk) * ed: ok = False; break
         val = int(ck(t0))
         if ek > (n - kk) * ed: val = 0
         coef.append(val * pow(int(d1(t0)), -(n - kk), P) % P)
-    head = '   %-7s = %-10s: N = d*M: degree of d %d (order %d at t0), entries of degree <= %d; Cayley-Hamilton holds; ' % (nm, f, d.degree(), ed, degN)
+    head = '   %-7s: order of d at t0: %d; ' % (nm, ed)
     if not ok:
-        print(head + 'chi has a coefficient with a pole at t0: NOT integral at some place over t0  (%.0f s)' % (time.time() - t2), flush=True); bad = True; continue
+        print(head + 'chi has a coefficient with a pole at t0: NOT integral at some place over t0', flush=True); bad = True; continue
     chi0 = nmod_poly(coef, P)
     fac = chi0.factor()
     fs = ' * '.join('(%s)%s' % (str(g), '^%d' % e if e > 1 else '') for g, e in fac[1])
-    print(head + 'every coefficient of chi is regular at t0: integral at every place over t0  (%.0f s)' % (time.time() - t2))
-    print('             chi(X) at t0 = %s' % fs[:900], flush=True)
-gens0 = ',\n'.join(rstr(r, t0) for r in rows if r)
-code = ('ring r3 = %d, (a2, a3, sig, m, w, X), dp;\nideal J0 = %s;\nideal K0 = std(J0 + ideal(w*%s - 1, X));\n' % (P, gens0, inv) + emit('K0', 'string(dim(K0)) + " " + string(vdim(K0))')
-        + 'ideal K00 = std(J0 + ideal(%s, w, X));\n' % inv + emit('K00', 'string(dim(K00)) + " " + string(vdim(K00))')
-        + 'ideal Kall = std(J0 + ideal(w, X));\n' + emit('Kall', 'string(dim(Kall)) + " " + string(vdim(Kall))'))
-for i, (nm, f) in enumerate(F):
-    code += 'ideal I%d = J0 + ideal(w*%s - 1, X - (%s));\nideal E%d = eliminate(I%d, a2*a3*sig*m*w);\n' % (i, inv, f, i, i) + emit('ord%d' % i, 'factorize(E%d[1])' % i)
-rf = sing(code, timeout=600, max_rss_gb=1.5)
-if not rf.ok:
-    print('   fibre run: no answer (unfinished): %s' % rf.reason); bad = True
-else:
-    v = rf.values
-    print('   fibre over t0: J_1(B_s)(t0): dim, vdim = %s; its points with %s != 0: dim, vdim = %s; with %s = 0: dim, vdim = %s (-1 0: none)' % (v['Kall'], inv, v['K0'], inv, v['K00']))
-    for i, (nm, f) in enumerate(F):
-        print('      %-7s on the points of the fibre with %s != 0: minimal polynomial, factors then multiplicities: %s' % (nm, inv, v['ord%d' % i].replace('\n', ' ')[:900]))
+    print(head + 'every coefficient of chi is regular at t0: integral at every place over t0;  chi(X) at t0 = %s' % fs[:900], flush=True)
+  gens0 = ',\n'.join(rstr(r, t0) for r in rows if r)
+  code = ('ring r3 = %d, (a2, a3, sig, m, w, X), dp;\nideal J0 = %s;\nideal K0 = std(J0 + ideal(w*%s - 1, X));\n' % (P, gens0, inv) + emit('K0', 'string(dim(K0)) + " " + string(vdim(K0))')
+          + 'ideal K00 = std(J0 + ideal(%s, w, X));\n' % inv + emit('K00', 'string(dim(K00)) + " " + string(vdim(K00))')
+          + 'ideal Kall = std(J0 + ideal(w, X));\n' + emit('Kall', 'string(dim(Kall)) + " " + string(vdim(Kall))'))
+  for i, (nm, f) in enumerate(F):
+      code += 'ideal I%d = J0 + ideal(w*%s - 1, X - (%s));\nideal E%d = eliminate(I%d, a2*a3*sig*m*w);\n' % (i, inv, f, i, i) + emit('ord%d' % i, 'factorize(E%d[1])' % i)
+  rf = sing(code, timeout=600, max_rss_gb=1.5)
+  if not rf.ok:
+      print('   fibre run: no answer (unfinished): %s' % rf.reason); bad = True
+  else:
+      vf = rf.values
+      print('   fibre over t0: J_1(B_s)(t0): dim, vdim = %s; its points with %s != 0: dim, vdim = %s; with %s = 0: dim, vdim = %s (-1 0: none)' % (vf['Kall'], inv, vf['K0'], inv, vf['K00']))
+      for i, (nm, f) in enumerate(F):
+          print('      %-7s on the points of the fibre with %s != 0: minimal polynomial, factors then multiplicities: %s' % (nm, inv, vf['ord%d' % i].replace('\n', ' ')[:900]))
 sys.exit(3 if bad else 0)

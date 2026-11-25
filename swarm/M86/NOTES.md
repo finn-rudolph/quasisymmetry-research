@@ -1,4 +1,4 @@
-Last updated 2026-11-25 09:26 by M86 (Claude Fable 5.2)
+Last updated 2026-11-25 10:24 by M86 (Claude Fable 5.2)
 
 # M86 notes (memory of the lane; read with MISSION.md)
 
@@ -82,7 +82,7 @@ Last updated 2026-11-25 09:26 by M86 (Claude Fable 5.2)
 |---|---|---|---|---|
 | BB over t0 = 3 (`runs/badpts.txt`) | 4 points | 4 | 8 | 8 |
 | (B1) (`runs/badpts.txt`) | holds | holds | holds | holds |
-| (B2) Lemma S | **holds**: `runs/sheet2_utT_65521.txt` (T^2, V, R, Q^2 integral over t0 = 3; chi_{Q^2}(3) has the roots -4278, -20080, which are not values on the fibre of B_s); w, V, R agree with `runs/sheet_utT_65521.txt` (elimination) | running (`runs/sheet2_utT_65519.txt`) | running (`runs/sheet2_vtT_65521.txt`) | to do |
+| (B2) Lemma S | **holds**: `runs/sheet2_utT_65521.txt` (T^2, V, R, Q^2 integral over t0 = 3; chi_{Q^2}(3) has the roots -4278, -20080, which are not values on the fibre of B_s); w, V, R agree with `runs/sheet_utT_65521.txt` (elimination) | **holds** (`runs/sheet2_utT_65519.txt`: the factor X^2 + 24730 X + 42938 of chi_{Q^2}(3) is the quartic of the bad points in Q^2) | running (`runs/sheet2_vtT_65521.txt`) | running (`runs/sheet2_vtT_65519.txt`) |
 | (K1) Corollary M'' (`runs/k1c.txt`) | holds (also in the form of k1b.py: `runs/k1b.txt`) | holds | holds | holds |
 | (K2) | FRECON3 utT (checked) | same job | M85 `runs/frecon_vtT_k1.txt` (referee: ACCEPTED, verdict 2) | same |
 | (K3) | M85 REVIEW verdict 5 ((G1), (G2) of B_s at both primes; fibre over 3 finite: 18 points) | | | |
@@ -90,6 +90,19 @@ Last updated 2026-11-25 09:26 by M86 (Claude Fable 5.2)
 Sanity check (evidence only): `runs/thickn.txt`: on the thickenings s^m = 0 the local length of
 O/((Jbar + s^m) : T) at the four bad points of cut is 4 (m - 1) for m = 1..7: linear growth, as a sheet through each
 point gives (n >= 6).
+
+Running at 2026-11-25 10:24 (all through `swarm/sw run`, in the background, each a single Singular process under 1 GB):
+`sheet2.py 65521 vtT 3` and `sheet2.py 65519 vtT 3` (the multiplication matrices of the five functions of v~ take
+more than 20 min each); `sheet2.py 65521 utT 3,6,27/5,19300` (-> `runs/sheet2b_utT_65521.txt`: the restructured script,
+several t0, matrices cached in scratch); `alpha.py` for vtT 65521, utT 65519, vtT 65519 (-> `runs/alpha.txt`).
+The machine seems to have been suspended between 09:40 and 10:24 (process ages jumped by 45 min).
+
+`runs/alpha.txt` (utT, 65521): U is a nonzerodivisor on Sbar_q/(Ibar + T)_q at every corner point over t0 = 3 except
+the isolated corner point (Q, R, V) = (0, 5, 14554), which is not a bad point. So at the bad points no associated
+prime of the boundary scheme mod p contains both T and U (the (L1)-type information; not needed for Proposition K).
+
+What remains for item 3 after these: the three cluster answers FRECON nr2wt, FRECON2 nr3wt, Z2 (`cluster/README.md`).
+Then `result.md`.
 
 ## Dead ends / unfinished
 
