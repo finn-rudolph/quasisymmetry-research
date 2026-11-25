@@ -71,9 +71,9 @@ on QOSMaxMemoryPerUser; X41's six jobs cancelled on the user's go at 09:09, OUT 
    (scratch -> ~/orcd/pool/orch/out/M77/) -> swap 30508808 (q2.ckpt -> symlink to pool; the scratch copy renamed
    q2.ckpt.scratch) -> continuation 30508811 (0.11.0, node5500-c1, images every 2 h on pool). 65519: 30508702
    (master, CKPT_ONE=1, images every 4 h). **DEADLINE**: 30508702's first image (~380 GB) about 4 h after its start
-   needs scratch room: delete out/M77/Q2PLANE_65521_r4/q2.ckpt.scratch (341 GB, the user's go needed) before then,
-   or cancel 30508702 before its first write. Deletion list proposed to the user 15:57 (X38 work 30 GB, X34 m22 terms
-   25 GB, M83 RECON72 scr 7 GB, worktrees mhd_m85b/d, mhd_m91).
+   needs scratch room: once 30508811 has restored from pool, `swarm/ORCH/cluster_rm.sh --inside-job-dir
+   out/M77/Q2PLANE_65521_r4/q2.ckpt.scratch` (341 GB; the user approved 16:0x), and a NOTE row. The rest of the
+   approved list is deleted (scratch 656 GB). Deletions: rules/CLUSTER.md (what needs no asking).
 
 ## Cluster jobs still running (20 jobs at 07:30 on 25 Nov; rows in `rounds/R11/JOBS.md`)
 

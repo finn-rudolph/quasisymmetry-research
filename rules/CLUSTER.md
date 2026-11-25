@@ -17,6 +17,14 @@ Lanes request jobs as in `rules/LANE.md` (Cluster requests). This file is how th
   scipy, Singular); msolve builds in `~/opt`, one per CPU type (picked by the drivers): master and 0.11.0.
 - Storage: scratch and pool (`~/orcd/pool`) have 1 TB per user each, which `df` does not show (a full quota shows only
   as "Disk quota exceeded" on a write, and every job writing there fails). Checkpoint images fill it (K90).
+- Deleting on the cluster (orchestrator only): `swarm/ORCH/cluster_rm.sh [--dry-run] <path> ...` (paths under
+  `~/orcd/scratch/orch`, or `pool/<path>`; worktrees with `--worktree mhd_<name>`). It refuses top levels, checkouts,
+  files git tracks, and whatever a queued or running job names (inside a job's directory only with
+  `--inside-job-dir`, never in a live `<tag>.ckpt`). Delete without asking: images of runs that ended and will not be
+  continued (also cancelled ones), partial `.temp` images, a copy made redundant by a verified copy, regenerable
+  scratch of ended lanes (generator in git), worktrees no job uses. Ask the user first for anything else, above all
+  results or certificates outside git that a fact or a README cites (e.g. `out/M55/L1CERT`). A NOTE row in `JOBS.md`
+  for each deletion (what, size, why); the script logs to `swarm/.state/cluster_rm.log`.
 - Strip user names and home paths from anything copied into the repository:
   `sed -E 's#/home/[^ ]*#~#g; s#/orcd/scratch/orcd/[0-9]+/[a-z0-9]+#~/orcd/scratch#g'`.
 
