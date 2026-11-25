@@ -1,0 +1,19 @@
+Model p=65521 L=9: 594 unknowns, 33 even + 30 odd kernel coordinates (8.0s)
+(3, 7, 0) mod 65521: free ['e7_0', 'e8_0', 'e8_2', 'e8_5', 'e8_6']; chart A ok, 6 orbits, 338 points
+  orbit deg 92: M independent of the free coordinates: False; (rC, rM, dimPi, (1,-1) in Pi) = [(26, 28, 0, None), (26, 28, 0, None), (26, 28, 0, None)]
+  orbit deg 3: M independent of the free coordinates: False; (rC, rM, dimPi, (1,-1) in Pi) = [(26, 28, 0, None), (26, 28, 0, None), (26, 28, 0, None)]
+  orbit deg 42: M independent of the free coordinates: False; (rC, rM, dimPi, (1,-1) in Pi) = [(26, 28, 0, None), (26, 28, 0, None), (26, 28, 0, None)]
+  orbit deg 47: M independent of the free coordinates: False; (rC, rM, dimPi, (1,-1) in Pi) = [(26, 28, 0, None), (26, 28, 0, None), (26, 28, 0, None)]
+  orbit deg 76: M independent of the free coordinates: False; (rC, rM, dimPi, (1,-1) in Pi) = [(26, 28, 0, None), (26, 28, 0, None), (26, 28, 0, None)]
+  orbit deg 78: M independent of the free coordinates: False; (rC, rM, dimPi, (1,-1) in Pi) = [(26, 28, 0, None), (26, 28, 0, None), (26, 28, 0, None)]
+  orbits with M independent of the free coordinates: 0, dependent: 6
+(-5, 11, 0) mod 65521: free ['e7_0', 'e8_0', 'e8_2', 'e8_5', 'e8_6']; chart A ok, 8 orbits, 338 points
+  orbit deg 151: M independent of the free coordinates: False; (rC, rM, dimPi, (1,-1) in Pi) = [(26, 28, 0, None), (26, 28, 0, None), (26, 28, 0, None)]
+  orbit deg 1: M independent of the free coordinates: False; (rC, rM, dimPi, (1,-1) in Pi) = [(26, 28, 0, None), (26, 28, 0, None), (26, 28, 0, None)]
+  orbit deg 1: M independent of the free coordinates: False; (rC, rM, dimPi, (1,-1) in Pi) = [(26, 28, 0, None), (26, 28, 0, None), (26, 28, 0, None)]
+  orbit deg 3: M independent of the free coordinates: False; (rC, rM, dimPi, (1,-1) in Pi) = [(26, 28, 0, None), (26, 28, 0, None), (26, 28, 0, None)]
+  orbit deg 4: M independent of the free coordinates: False; (rC, rM, dimPi, (1,-1) in Pi) = [(26, 28, 0, None), (26, 28, 0, None), (26, 28, 0, None)]
+  orbit deg 9: M independent of the free coordinates: False; (rC, rM, dimPi, (1,-1) in Pi) = [(26, 28, 0, None), (26, 28, 0, None), (26, 28, 0, None)]
+  orbit deg 33: M independent of the free coordinates: False; (rC, rM, dimPi, (1,-1) in Pi) = [(26, 28, 0, None), (26, 28, 0, None), (26, 28, 0, None)]
+  orbit deg 136: M independent of the free coordinates: False; (rC, rM, dimPi, (1,-1) in Pi) = [(26, 28, 0, None), (26, 28, 0, None), (26, 28, 0, None)]
+  orbits with M independent of the free coordinates: 0, dependent: 8

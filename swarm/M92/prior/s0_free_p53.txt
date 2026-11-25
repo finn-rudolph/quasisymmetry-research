@@ -1,0 +1,27 @@
+Model p=53 L=9: 594 unknowns, 33 even + 30 odd kernel coordinates (17.9s)
+(1, 22, 0) mod 53: free ['e7_0', 'e8_0', 'e8_2', 'e8_5', 'e8_6']; chart A ok, 9 orbits, 338 points
+  orbit deg 242: M independent of the free coordinates: False; (rC, rM, dimPi, (1,-1) in Pi) = [(26, 28, 0, None), (26, 28, 0, None), (26, 28, 0, None), (26, 28, 0, None)]
+  orbit deg 1: M independent of the free coordinates: False; (rC, rM, dimPi, (1,-1) in Pi) = [(26, 27, 1, (False, '44')), (26, 27, 1, (False, '44')), (26, 27, 1, (False, '44')), (26, 27, 1, (False, '44'))]
+  orbit deg 1: M independent of the free coordinates: False; (rC, rM, dimPi, (1,-1) in Pi) = [(26, 28, 0, None), (26, 28, 0, None), (26, 28, 0, None), (26, 28, 0, None)]
+  orbit deg 1: M independent of the free coordinates: False; (rC, rM, dimPi, (1,-1) in Pi) = [(26, 28, 0, None), (26, 28, 0, None), (26, 28, 0, None), (26, 28, 0, None)]
+  orbit deg 1: M independent of the free coordinates: False; (rC, rM, dimPi, (1,-1) in Pi) = [(26, 28, 0, None), (26, 28, 0, None), (26, 28, 0, None), (26, 28, 0, None)]
+  orbit deg 1: M independent of the free coordinates: False; (rC, rM, dimPi, (1,-1) in Pi) = [(26, 28, 0, None), (26, 28, 0, None), (26, 28, 0, None), (26, 28, 0, None)]
+  orbit deg 2: M independent of the free coordinates: False; (rC, rM, dimPi, (1,-1) in Pi) = [(26, 28, 0, None), (26, 28, 0, None), (26, 28, 0, None), (26, 28, 0, None)]
+  orbit deg 3: M independent of the free coordinates: False; (rC, rM, dimPi, (1,-1) in Pi) = [(26, 28, 0, None), (26, 28, 0, None), (26, 28, 0, None), (26, 28, 0, None)]
+  orbit deg 86: M independent of the free coordinates: False; (rC, rM, dimPi, (1,-1) in Pi) = [(26, 28, 0, None), (26, 28, 0, None), (26, 28, 0, None), (26, 28, 0, None)]
+  orbits with M independent of the free coordinates: 0, dependent: 9
+(2, 34, 0) mod 53: free ['e7_0', 'e8_0', 'e8_2', 'e8_5', 'e8_6']; chart A ok, 7 orbits, 338 points
+  orbit deg 310: M independent of the free coordinates: False; (rC, rM, dimPi, (1,-1) in Pi) = [(26, 28, 0, None), (26, 28, 0, None), (26, 28, 0, None), (26, 28, 0, None)]
+  orbit deg 1: M independent of the free coordinates: False; (rC, rM, dimPi, (1,-1) in Pi) = [(26, 27, 1, (False, '35')), (26, 27, 1, (False, '35')), (26, 27, 1, (False, '35')), (26, 27, 1, (False, '35'))]
+  orbit deg 1: M independent of the free coordinates: False; (rC, rM, dimPi, (1,-1) in Pi) = [(26, 28, 0, None), (26, 28, 0, None), (26, 28, 0, None), (26, 28, 0, None)]
+  orbit deg 2: M independent of the free coordinates: False; (rC, rM, dimPi, (1,-1) in Pi) = [(26, 28, 0, None), (26, 28, 0, None), (26, 28, 0, None), (26, 28, 0, None)]
+  orbit deg 6: M independent of the free coordinates: False; (rC, rM, dimPi, (1,-1) in Pi) = [(26, 28, 0, None), (26, 28, 0, None), (26, 28, 0, None), (26, 28, 0, None)]
+  orbit deg 8: M independent of the free coordinates: False; (rC, rM, dimPi, (1,-1) in Pi) = [(26, 28, 0, None), (26, 28, 0, None), (26, 28, 0, None), (26, 28, 0, None)]
+  orbit deg 10: M independent of the free coordinates: False; (rC, rM, dimPi, (1,-1) in Pi) = [(26, 28, 0, None), (26, 28, 0, None), (26, 28, 0, None), (26, 28, 0, None)]
+  orbits with M independent of the free coordinates: 0, dependent: 7
+(13, 8, 0) mod 53: free ['e7_0', 'e8_0', 'e8_2', 'e8_5', 'e8_6']; chart A ok, 4 orbits, 337 points
+  orbit deg 334: M independent of the free coordinates: False; (rC, rM, dimPi, (1,-1) in Pi) = [(26, 28, 0, None), (26, 28, 0, None), (26, 28, 0, None), (26, 28, 0, None)]
+  orbit deg 1: M independent of the free coordinates: False; (rC, rM, dimPi, (1,-1) in Pi) = [(26, 28, 0, None), (26, 28, 0, None), (26, 28, 0, None), (26, 28, 0, None)]
+  orbit deg 1: M independent of the free coordinates: False; (rC, rM, dimPi, (1,-1) in Pi) = [(26, 28, 0, None), (26, 28, 0, None), (26, 28, 0, None), (26, 28, 0, None)]
+  orbit deg 1: M independent of the free coordinates: False; (rC, rM, dimPi, (1,-1) in Pi) = [(26, 27, 1, (False, '31')), (26, 27, 1, (False, '31')), (26, 27, 1, (False, '31')), (26, 27, 1, (False, '31'))]
+  orbits with M independent of the free coordinates: 0, dependent: 4
