@@ -1,4 +1,4 @@
-Last updated 2026-11-24 20:28 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-24 22:40 by the orchestrator (Claude Opus 5.5)
 
 # Round 11: lanes
 
@@ -10,21 +10,23 @@ yet.
 - The (ii-a) chart AN plane: the 0.11.0 run at 65519 (30237132), then ONE cluster-result check of M61/IIA10W,
   M84/MPLANE, M84/PCAPCK and that run (may change b9112a7a, f55883cb); then M61's end and its referee.
 - M77/Q2PLANE (both primes): a cluster-result check, then fact bb4140b9.
-- M85's pending jobs: for M86 (below). X41's running requests: OUT rows and checks as they end.
+- M85's pending jobs: for M86 (below); 1 of the nine answers is in (FRECON3 utT HOLDS at both primes, JOBS.md OUT
+  row 24 Nov 22:26); CERTP utP and vtP at 65521 rerun at 380G after OOM at 128G. X41's running requests: OUT rows as
+  they end (aff10 at both primes and the ratio run stopped unfinished at their own limit; not resubmitted).
 - From the record's referee (`rounds/R10/RESULTS_REVIEW.md`, Open ends), for the user: a second referee for
   `rounds/R10/container_theorem.md` Sec. 2 (30948700 has grade none until then); how to grade facts that rest on the
   identification (nr2, ni2) = (q/2, -r/2) between M40's engine and CORE10 (R11 I71 (a) would prove it by hand);
   e6dbe69f's footing. Done 24 Nov (9a19377): 30948700 ACCEPTED, identification e78f3c05 exact, e6dbe69f footing
   ACCEPTED.
-- Cleanup: the cluster worktrees mhd_m83, mhd_m83b, mhd_m83c, mhd_m85a-e and the out/M83, out/M85 scratch directories,
-  when their jobs are done.
+- Cleanup: the cluster worktrees mhd_m83, mhd_m83b, mhd_m83c, mhd_m85e removed (24 Nov 22:30); mhd_m85a-d when their
+  jobs are done; the out/M83, out/M85 scratch directories after M86 (it may reuse the families and bases there).
 
 ## Planned lanes
 
 - **M86 (planned; the user, 24 Nov): follow-up of M85 on the line g0 = 6 at 65521.** Put in the nine cluster answers
   that decide the class t = 3 mod v: CERTP utP and vtP (3 must not be a root of D), RADP utP and vtP ("over t0 = 3:
   1"), FRECON3 utT, FRECON nr2wt, FRECON2 nr3wt, a2vwt and Z2 (all at 65521; job IDs: `grep 'M85/'
-  rounds/R10/JOBS.md`). While they run: Lemma R with lengths instead of reducedness (R10 IDEAS I66), the fallback if
+  rounds/R10/JOBS.md rounds/R11/JOBS.md`, the NOTE row of 24 Nov 17:24 and later SUB rows). While they run: Lemma R with lengths instead of reducedness (R10 IDEAS I66), the fallback if
   RADP answers 0 (that means "Lemma R does not apply", not an obstruction). Brief from `swarm/M85/result.md` Sec. 6
   plus `swarm/M85/REVIEW.md` Open ends 1-2; facts 2e47fe33, cec55bc5, 3bf648c8 (the line g0 = 6; part of 80ed3538).
   Kind: target lane (deliverable: item 3 decided, CLAIM at one prime, the decisive mod-p step also at 65519). Model:
