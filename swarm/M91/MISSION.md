@@ -1,4 +1,4 @@
-Last updated 2026-11-25 08:16 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-25 08:23 by the orchestrator (Claude Opus 5.5)
 
 # M91: the msolve master suite (master against 0.11.0 on systems with known answers)
 
@@ -42,9 +42,7 @@ primes; `make check` 97/97 on the three cluster builds). The suite is what stand
    - Workstation: master is not built here (only 0.11.0, `/usr/bin/msolve`). Build commit 0ae16f24 from
      github.com/algebraic-solving/msolve into `~/opt/msolve-master-ws` (the cluster recipe and its flags:
      `swarm/M84/cluster/build_master.sh`; here `-march=native`; record the CPU model). The system has no gmp / mpfr /
-     flint headers and no autotools: the orchestrator has asked the user to install them. If they are not there when
-     you need them, do everything else first and post an `INFO` line on the bulletin; do not install toolchains in
-     user space without asking.
+     flint headers were missing; the user has installed them and autotools.
    - Cluster: the three master builds `~/opt/msolve-master-{v3,spr,znver4}` next to `~/opt/msolve-0.11.0-*`. Write one
      cluster request that runs the suite once on each CPU type (node type pinned so that each build is exercised;
      the driver picks the build per CPU, see `swarm/ORCH/cluster/shell_job.sbatch` and `swarm/M84/cluster/with_master.sh`),
@@ -52,14 +50,25 @@ primes; `make check` 97/97 on the three cluster builds). The suite is what stand
 7. **The pass table** for the workstation build and the three cluster builds, in `result.md`, with what the suite
    cannot detect (scale: the code paths of 100+ GB runs; the policy keeps a second prime for decisive steps).
 
+8. **Master as the tooling's default, fail-closed on the suite** (scope added after launch; the user: master is the
+   build for every run, and the tooling, not a rule, enforces it; `rules/CLUSTER.md`):
+   - the suite records a pass per binary (sha256, build, CPU model, commit, date) in a small registry in qslib;
+   - `qslib.msolve` resolves the master build of the machine by default and refuses a master binary without a pass,
+     with an error that says how to run the suite; 0.11.0 stays available explicitly as the reference;
+   - the drivers that pick a build (`qslib/cluster/gen_solve.sh`, `swarm/ORCH/cluster/*` that call msolve,
+     `swarm/M84/cluster/msolve_ckpt.sbatch`, `with_master.sh`) default to master the same way, provenance lines
+     intact. Edit them in the working tree only (uncommitted); queued jobs run some of them on the cluster;
+   - one line on whether 0.11's `-S` behaviour (K44, `rules/COMMON.md`) holds for master.
+   The toolchain for the local build is installed.
+
 **Stop** when the suite exists, passes or fails on every build with a clear table, and the referee can rerun it in
 minutes. If any build disagrees with 0.11.0 on any case, that is the main finding: isolate the smallest failing input
 and stop there (do not try to fix msolve).
 
 ## Special rules for this lane
 
-- You may write in `qslib/` (a module or CLI subcommand for the suite, tests, small data files, README section)
-  besides `swarm/M91/`. `swarm/sw sync` commits only `swarm/M91/`: leave the `qslib/` changes uncommitted; the
+- You may write in `qslib/` (a module or CLI subcommand for the suite, tests, small data files, README section),
+  `swarm/ORCH/cluster/` and `swarm/M84/cluster/` (item 8) besides `swarm/M91/`. `swarm/sw sync` commits only `swarm/M91/`: leave the `qslib/` changes uncommitted; the
   referee reviews the diff and the orchestrator commits. Do not touch other lanes' directories, `rules/`, `rounds/`,
   `knowledge/`. Data files small (well under 2 MB in total).
 - The full qslib test suite must still pass at the end: `MALLOC_ARENA_MAX=2 swarm/sw run M91 -m pytest -q qslib/tests`
