@@ -1,0 +1,7 @@
+# 2026-11-24 19:54 M90: MALLOC_ARENA_MAX=2 swarm/sw run M90 -m pytest -q -rs qslib/tests (cores 12-15; msolve 0.11.0, Singular 4.4.1)
+........................................................................ [ 67%]
+........................................................................ [ 89%]
+..................................                                       [100%]
+322 passed in 167.97s (0:02:47)
+# ORCH parser: 21 passed in 0.35s
+# patch: patched qslib/cluster/gen_solve.sh patched qslib/tests/test_cluster_driver.py 8 passed in 3.51s gen_solve: host <host> job none start 2026-11-24T19:57:11-05:00 msolve 0.11.0 /usr/bin/msolve PATCH_OK 

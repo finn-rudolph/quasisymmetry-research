@@ -1,8 +1,9 @@
-Last updated 2026-11-24 19:34 by M90 (Claude Opus 5.5)
+Last updated 2026-11-24 19:58 by M90 (Claude Opus 5.5)
 
 # M90 notes
 
-Status: P3 and P1 done (uncommitted in qslib/; tests pass); next P2.
+Status: DONE (2026-11-24 19:58). P1-P5, F1-F3 and item 7 implemented in qslib/ (uncommitted, for the referee); full suite 322
+passed in 168 s; result.md written. Waiting for the referee's review.
 
 ## Done
 - P3: qslib/msolve.py: Run.input_sha256, executable_path, executable_id, version (lazy property, memoised per
@@ -13,12 +14,20 @@ Status: P3 and P1 done (uncommitted in qslib/; tests pass); next P2.
   header test in test_cluster_driver.py); verified: swarm/M90/apply_check.py applies it to the live files and gets the
   tested copies (swarm/M90/scratch/gs/b, 8 driver tests pass there; cluster_out parses its header; ORCH tests 21 pass).
 - P1: qslib/singular.py (run, emit, ring, poly, ideal, from_msolve_input, check_basis, singular_version, CLI);
-  qslib/tests/test_singular.py (47 tests, 6 s).
+  qslib/tests/test_singular.py (47 tests, 6 s); the log is written as output arrives.
+- P2: qslib/exact.py primes_below, crt, reconstruct (Reconstruction, height_profile), rational_function; tests in
+  test_exact.py.
+- P4: msolve.py Answer.raw, Answer.parametrization(), Parametrization, Orbit, galois_orbits; strict nested-output
+  reader; tests in test_msolve_format.py (canned) and test_msolve_live.py section 5.
+- P5: qslib/lanes.py (load with sha256 pin), tests/test_lane_engines.py (12 pins incl. transitive lane imports and
+  the CORE10 data file); README "Engines outside the library".
+- F1 pointers -> knowledge/methods.md; F2/F3 README; item 7: axis CLI exits 3 when nothing is written.
+- Patch check: swarm/M90/check_patch.py (PATCH_OK). Trap: pyproject's pytest pythonpath=["."] imports the repo's
+  qslib unless the copy is imported first.
+- Details, design choices, migration hints: result.md.
 
-## Plan
-P3 (msolve provenance) -> P1 (qslib.singular) -> P2 (exact: CRT, reconstruct, Pade) -> P4 (-P 1 parametrisations)
--> P5 (lane engine pins) -> F1-F3 -> item 7 (exit status of qslib entry points) -> full suite -> result.md.
-qslib/ changes stay uncommitted; gen_solve.sh only as swarm/M90/gen_solve.patch.
+## Next steps
+Referee review of the qslib diff; then the orchestrator commits it and applies gen_solve.patch (result.md Sec. 3, 8).
 
 ## Facts found while probing (workstation, msolve 0.11.0, Singular 4.4.1)
 - msolve -P 1 (char p): `[0, [p, nv, deg, vars, lf, [1, [w, den, [[v_1], ...]]]]]:`; char 0 adds `[[v_i], c_i]` and a
