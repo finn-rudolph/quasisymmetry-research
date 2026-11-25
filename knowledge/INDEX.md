@@ -23,7 +23,7 @@ Entry format in the topic files (omit "Reopen if" when it does not apply):
     - Reopen if: <what would make the approach worth trying again>
 
 Rules: rewrite, do not append (no "Update" bullets; history is in git); change the index line with the entry; a new
-entry only when none fits (next free K87); superseded entries are deleted, with a row in `review_log.md` (reason, what
+entry only when none fits (next free K88); superseded entries are deleted, with a row in `review_log.md` (reason, what
 superseded them, the commit that still holds the text); every index line states its scope. Tags: [AX] (AX)-family incl.
 (AX0), (AX_p); [Q5] general case; [sym]; [W] closed lines; [constr]; [real]; [pressure]; [GB] Gröbner/F4; [msolve];
 [cert] over Q; [num]; [census]; [engine] second engines; [cluster]; [tool]; [brief]; [review]; [git].
@@ -313,6 +313,8 @@ superseded them, the commit that still holds the text); every index line states 
   `scratch/` (generator + hash committed); a lane's own checks are internal and never replace the referee's.
 - K69 [git] Evidence that git ignores is not in the record, nor are the inputs and helpers of a cited run (pitfalls
   above).
+- K87 [lane][git] A lane that edits shared code (qslib, drivers, `swarm/sw`) works in its own git worktree: in the
+  shared working tree its uncommitted changes go live for every agent before review (M91, 25 Nov).
 
 ## Archived and merged numbers
 

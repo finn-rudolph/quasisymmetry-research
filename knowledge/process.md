@@ -184,3 +184,15 @@ are in `rules/`; an entry here is the evidence behind a rule or a lesson no rule
   finishing agent; ORCH commit d6de1c9; `swarm/M52/REVIEW.md` (Addendum 2026-11-21, A3, A7); `swarm/X40/REVIEW.md`
   (Errors 4); `swarm/M62/REVIEW.md` (Reruns); added 2026-11-19 by the orchestrator; rewritten 2026-11-22 by the
   round-9 knowledge review
+
+### K87. A library lane works in its own git worktree
+- Lesson: a lane that edits shared code (qslib, the cluster drivers) in the shared working tree changes what every
+  other agent runs at once, before any review: uncommitted is not unpublished. M91's diff made msolve master the
+  default for every `run_msolve()` call from about 08:35 on 25 Nov and refused it (BuildError) until its suite pass
+  at 09:13, while M86 and M88 were running. Launch such a lane with its own worktree (Agent tool `isolation:
+  "worktree"`, or `git worktree add` for a Codex lane); its referee reviews the branch; the orchestrator merges.
+  Cluster runs before the review go from a pinned worktree of that branch (M91's SUITE: branch m91-suite).
+- Scope: lanes that change code other agents import or run (qslib, `swarm/ORCH/cluster/`, `swarm/sw`). A lane's
+  own `swarm/<ID>/` needs no worktree.
+- Evidence: record. Source: `swarm/M91/NOTES.md`, its report of 25 Nov; `rounds/R11/JOBS.md` (M91/SUITE); added 2026-11-25 by
+  the orchestrator
