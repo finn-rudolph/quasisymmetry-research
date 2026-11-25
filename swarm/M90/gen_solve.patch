@@ -1,0 +1,97 @@
+Last updated 2026-11-24 19:28 by M90 (Claude Opus 5.5)
+gen_solve.sh: the header names the msolve build (0.11.0 / 0.11.0+dev) and the binary ($HOME as ~), through
+'python -m qslib.msolve version' (needs M90's qslib/msolve.py); usage() now prints the whole comment block;
+a test of the header in tests/test_cluster_driver.py. Apply from the repository root: git apply swarm/M90/gen_solve.patch
+(only when no queued or running cluster job executes gen_solve.sh: rules/CLUSTER.md).
+
+--- a/qslib/cluster/gen_solve.sh
++++ b/qslib/cluster/gen_solve.sh
+@@ -18,10 +18,12 @@
+ #   -n           do not lint the targets (default: a target outside the strict format is NOT run: NO ANSWER)
+ #   -S           accept targets that the generator did not write
+ #
+-# Per target it prints sha256 and size, the linter's verdict, the command, exit status, wall time, peak memory and the
+-# head of the answer.  Exit status: 0 if every target has an answer (unit or not); 1 if at least one target has NO
+-# ANSWER (crash, kill, timeout, empty or truncated output, missing or rejected input); 2 if the generator failed;
+-# 64 for a usage error.  So Slurm marks the job FAILED unless every answer is there (afternotok fires).
++# The header names the msolve build as qslib.msolve.msolve_version does (0.11.0, or 0.11.0+dev for a development
++# build such as master, whose -V also says 0.11.0) and the binary, with $HOME written as ~.
++# Per target it prints sha256 and size, the linter's verdict, the command, the build and binary, exit status, wall
++# time, peak memory and the head of the answer.  Exit status: 0 if every target has an answer (unit or not); 1 if at
++# least one target has NO ANSWER (crash, kill, timeout, empty or truncated output, missing or rejected input); 2 if
++# the generator failed; 64 for a usage error.  So Slurm marks the job FAILED unless every answer is there.
+ # Needs: bash, python3 (standard library only), msolve on PATH.  No lane-specific code; the classification of answers
+ # is qslib.msolve's (qslib/README.md).  The directory that holds qslib is put first on PYTHONPATH, also for the
+ # generator (e.g. -g "python -m qslib.engines.axis ... --out DIR").  Under Slurm run it through
+@@ -30,7 +32,7 @@
+ HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+ ROOT=$(cd "$HERE/../.." && pwd)                 # the directory that contains the package qslib
+ GEN=""; TMO=30000; THR=${SLURM_CPUS_PER_TASK:-1}; PAIRS=0; MODE=g1; ELIM=0; LIN=""; OUT=""; EXTRA=""; LINT=1; STALE=0
+-usage() { sed -n '2,27p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 64; }
++usage() { sed -n '2,30p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 64; }
+ while getopts "g:t:j:m:G:e:l:o:x:nSh" opt; do
+   case $opt in
+     g) GEN=$OPTARG ;; t) TMO=$OPTARG ;; j) THR=$OPTARG ;; m) PAIRS=$OPTARG ;; G) MODE=$OPTARG ;; e) ELIM=$OPTARG ;;
+@@ -48,7 +50,7 @@
+ export PYTHONPATH="$ROOT${PYTHONPATH:+:$PYTHONPATH}"      # qslib importable by the generator too
+ [ -z "$OUT" ] || mkdir -p "$OUT" || exit 64
+ T0=$(date +%s)
+-echo "gen_solve: host $(hostname) job ${SLURM_JOB_ID:-none} start $(date -Is) msolve $(msolve -V 2>&1 | head -1)"
++echo "gen_solve: host $(hostname) job ${SLURM_JOB_ID:-none} start $(date -Is) msolve $("$PY" -m qslib.msolve version 2>&1 | head -1)"
+ echo "gen_solve: $# target(s), timeout ${TMO}s each, threads $THR, mode $MODE, pairs $PAIRS, elim $ELIM${LIN:+, linalg $LIN}${EXTRA:+, extra '$EXTRA'}"
+ if [ -n "${SLURM_JOB_ID:-}" ] && command -v squeue >/dev/null 2>&1; then
+   echo "gen_solve: Slurm time limit / left: $(squeue -h -j "$SLURM_JOB_ID" -o '%l / %L' 2>/dev/null)"
+--- a/qslib/tests/test_cluster_driver.py
++++ b/qslib/tests/test_cluster_driver.py
+@@ -3,6 +3,7 @@
+ The driver is run as on the cluster: from another working directory, WITHOUT PYTHONPATH (it must find qslib from its
+ own location).  A wrapper named `msolve` placed first on PATH makes chosen targets spin or crash."""
+ import os
++import re
+ import shutil
+ import subprocess
+ import sys
+@@ -19,11 +20,13 @@
+ UNIT = "x,y\n65521\n1*x+65520,\n1*x+65519,\n1*y\n"       # x = 1 and x = 2
+ 
+ 
+-def drive(tmp_path, *args, path_prefix=None):
++def drive(tmp_path, *args, path_prefix=None, home=None):
+     env = {k: v for k, v in os.environ.items() if k not in ("PYTHONPATH", "SLURM_JOB_ID", "SLURM_CPUS_PER_TASK")}
+     env["PYTHON"] = sys.executable
+     if path_prefix:
+         env["PATH"] = str(path_prefix) + os.pathsep + env["PATH"]
++    if home:
++        env["HOME"] = str(home)
+     r = subprocess.run(["bash", DRIVER, *args], cwd=tmp_path, env=env, capture_output=True, text=True, timeout=120)
+     return r.returncode, r.stdout + r.stderr
+ 
+@@ -107,3 +110,28 @@
+     assert drive(tmp_path, "-t", "soon", "--", "a.ms")[0] == 64
+     rc, out = drive(tmp_path, "-h")
+     assert rc == 64 and "gen_solve.sh [options] -- TARGET.ms" in out
++
++
++# the header pattern of swarm/ORCH/cluster_out.py (RE_GS_HOST): the header must keep matching it
++RE_GS_HOST = re.compile(r"^gen_solve: host (\S+) job (\S+) start (\S+) msolve (.*)$")
++
++
++def test_header_names_the_build_and_the_binary(tmp_path):
++    """msolve master answers -V with 0.11.0 (M84): the header names the build as msolve_version does, and the binary
++    with $HOME written as ~ (no home paths in logs that go into git)."""
++    write(tmp_path, a=BASIS)
++    rc, out = drive(tmp_path, "-t", "20", "--", "a.ms")
++    m = RE_GS_HOST.match(out.split("\n")[0])
++    assert rc == 0 and m and m.group(4) == "%s %s" % (M.msolve_version(), M.display_path(
++        os.path.realpath(shutil.which("msolve"))))
++    bindir = tmp_path / "bin"
++    bindir.mkdir()
++    (bindir / "msolve").write_text(
++        '#!/bin/bash\n[ "$1" = "-V" ] && { echo 0.11.0; exit 0; }\n'
++        '[ "$1" = "-h" ] && { echo "    --elim-drl   EDRL  With option -e: ..."; exit 0; }\nexec %s "$@"\n'
++        % shutil.which("msolve"))
++    (bindir / "msolve").chmod(0o755)
++    rc, out = drive(tmp_path, "-t", "20", "--", "a.ms", path_prefix=bindir, home=tmp_path)
++    m = RE_GS_HOST.match(out.split("\n")[0])
++    assert rc == 0 and m and m.group(4) == "0.11.0+dev ~/bin/msolve", out[:300]
++    assert "   msolve: 0.11.0+dev ~/bin/msolve" in out and "a.ms: BASIS" in out

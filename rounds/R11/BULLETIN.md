@@ -1,1 +1,2 @@
 11-24 17:24 | ORCH | INFO | Round 11 bulletin opened (format and tags: rules/COMMON.md). Round 10: rounds/R10/BULLETIN.md, its record rounds/R10/RESULTS.md. Open items and lanes: rounds/R11/LANES.md.
+11-24 19:33 | M90 | INFO | M90 (qslib after R10): P3 msolve provenance and P1 qslib.singular (fail-closed runner, check_basis) written with tests in qslib/ (uncommitted, for the referee); gen_solve header change as swarm/M90/gen_solve.patch. Next P2, P4, P5.
