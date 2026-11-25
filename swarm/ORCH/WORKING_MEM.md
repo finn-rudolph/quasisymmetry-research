@@ -1,4 +1,4 @@
-Last updated 2026-11-24 22:40 by the orchestrator (Claude Opus 5.5), at the end of a session; the next starts 25 Nov
+Last updated 2026-11-25 07:30 by the orchestrator (Claude Opus 5.5), session of 25 Nov
 
 # Orchestrator working memory
 
@@ -29,7 +29,7 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
   end; an unfinished lane is resumed or followed up on the referee's word. Usage of every lane and referee into LANES.md.
 - Cluster: free; lanes request freely and pause for the answers; submit their ASK lines at once (16-32 cores, up to
   380 GB, 48 h; master + DMTCP for long runs; a master `[1]` is a CLAIM until 0.11.0 agrees: the user chose to keep
-  this rule). Exclude node1305, node4802, node4803, node4100-c1, node5702-c1 (the drivers do). A decisive OUT row
+  this rule). Exclude node1305, node4802, node4803, node4100-c1, node5702-c1, node5800-c1 (the drivers do). A decisive OUT row
   gets its cluster-result check promptly (round 10's lesson: the chart AN plane waited 1.5 days). A script that ends
   without its answer exits 3 (COMMON.md); older pinned worktrees (e.g. mhd_m85a at 44f643d) still exit 0 on NO
   ANSWER: read the log, not the Slurm state.
@@ -53,37 +53,36 @@ to put to the user:
 
 1. **M86** (follow-up of M85, target lane; brief from `swarm/M85/result.md` Sec. 6 and `swarm/M85/REVIEW.md` Open
    ends 1-2; no separate prior-art check needed, as for M85). It decides the class t = 3 on the line g0 = 6 at 65521
-   from nine cluster answers; **1 of 9 is in** (FRECON3 utT HOLDS at both primes, OUT row 22:26). Waiting: CERTP utP,
-   vtP at 65521 (380G reruns 30416214, 30397118, both PENDING in the 380G queue since 18:33/22:26); RADP utP, vtP
-   (30376050, 30376053); FRECON nr2wt (30367048); FRECON2 nr3wt, Z2, a2vwt (30370912, 30370917, 30372107). 65519 twins:
-   CERTP 30365378 (128G, at its limit, will likely OOM), 30365379, and the 380G twins 30416215, 30416216; RADP
-   30376059, 30376063. M86 can start before all are in: meanwhile Lemma R with lengths (R10 IDEAS I66), the fallback
-   if RADP answers 0. The D_ell shortcut (I69) does not work within a one-prime method (the user asked to remember it;
-   it is recorded in LANES.md). Model Fable or Opus, my choice.
-2. **Prior-art checks for M87 and M88** (both need one before a brief): M87 = Route C for (i), is the failure set Z
+   from nine cluster answers; **2 of 9 are in** (FRECON3 utT and FRECON2 a2vwt HOLD at both primes; OUT rows 11-24
+   22:26, 11-25 07:27). Waiting: CERTP utP, vtP at 65521 (380G reruns 30458359, 30458358, queued 25 Nov after the
+   bad node); RADP utP, vtP (30376050, 30376053); FRECON nr2wt (30367048); FRECON2 nr3wt, Z2 (30370912, 30370917).
+   65519 twins: CERTP utP 30458360, vtP 30416216 (380G); RADP 30376059, 30376063. M86 can start before all are in:
+   meanwhile Lemma R with lengths (R11 I66), the fallback if RADP answers 0. The D_ell shortcut (I69) does not work
+   within a one-prime method (recorded in LANES.md). Model: my proposal Fable.
+2. **Prior-art checks for M87 and M88** (both need one before a brief; my proposal: ONE combined check, since M88's
+   planes only matter as Route C's input): M87 = Route C for (i), is the failure set Z
    finite (`rounds/R10/STRATEGY_i.md`); M88 = (i) on planes by weighted F4 on the cluster (K63, R11 I39). Details in
    LANES.md. They can run in parallel with M86 (limit 4 lanes).
 3. **M89**: a one-hour referee reading of `swarm/M64/review/ref_u2jet_sym.py` (grades e78f3c05's s0 != 0 case). Cheap;
    can go any time on the user's go.
 
-## Cluster jobs still running (25 jobs at 22:30; rows in `rounds/R11/JOBS.md`)
+## Cluster jobs still running (20 jobs at 07:30 on 25 Nov; rows in `rounds/R11/JOBS.md`)
 
-- **M61/IIA10W 30237132** ((ii-a) chart AN plane at 65519, msolve 0.11.0; answer expected ~11-25 15:30, Slurm limit
-  16:45). When it ends: OUT row, then its own short cluster-result check (needs COMPLETED, answer UNIT, input hash
-  276258d6, a 219-byte answer at 65519; the M84/REVIEW.md addendum of 24 Nov covers the rest). Then b9112a7a's 65519
-  entry becomes 0.11.0, f55883cb loses "mod p" from `missing`, then M61's end and its referee. This is the most
-  important result due tomorrow: check it promptly.
-- **M77/Q2PLANE** 30273740 (65521, checkpointed) and 30397121 (65519, master under DMTCP, PENDING at 380G; the first
-  master run under DMTCP): cluster-result check, then fact bb4140b9; delete the checkpoint images after.
-- **M85's jobs for M86**: above. Resubmission recipe (if another CERTP OOMs): `rounds/R11/JOBS.md` SUB row 22:26
-  (shell_job.sbatch from worktree mhd_m85a, `M85_SCRATCH=../out/M85/CERTP/<scr> swarm/M85/cluster/job.sh cert <p>
-  <unit> 1 32 160000 "<theta>"`, 380G, --requeue).
-- **X41** (closed lane; nothing in round 11 waits on them): s11plane-65521 30118761, aff10Q 30118763, guard lines
-  30118772, 30262799, 30266837, 30397122, Qc-RS64 30192149. OUT rows as they end; no resubmissions (the user: stage-11
-  work only if taken up again).
-- Cluster clean-up: worktrees mhd_m83, mhd_m83b, mhd_m83c, mhd_m85e removed 24 Nov 22:30. Left: mhd_m85a-d (running
-  jobs). out/M83 (7.4 GB) and out/M85 (2.3 GB) kept until M86 says whether it reuses the families and bases there.
-  Locally: `swarm/M90/scratch/` (git-ignored) can go.
+- **M61/IIA10W 30237132 COMPLETED 25 Nov 06:06: UNIT at 65519 with 0.11.0** (input 276258d6, 219-byte answer; OUT
+  row 07:26). Its cluster-result check (Opus xhigh) is running (launched right after the OUT row): addendum to `swarm/M84/REVIEW.md`, b9112a7a's
+  65519 entry -> 0.11.0, f55883cb's `missing`. Review its diff, commit; then M61's end and its referee.
+- node5800-c1 kills jobs within 1 s (exit 0:53, no log): four 380G jobs died there on 24 Nov; excluded in the
+  drivers and rules/CLUSTER.md (e711bee), the four resubmitted (b73f00e).
+- **M77/Q2PLANE** 30273740 (65521, checkpointed, 33 h on 25 Nov 07:30) and 30458361 (65519, master under DMTCP,
+  resubmitted 25 Nov): cluster-result check, then fact bb4140b9; delete the checkpoint images after.
+- **M85's jobs for M86**: above. Resubmission recipe: `rounds/R11/JOBS.md` SUB row 11-25 (shell_job.sbatch from
+  worktree mhd_m85a, `M85_SCRATCH=../out/M85/CERTP/<scr> swarm/M85/cluster/job.sh cert <p> <unit> 1 32 160000
+  "<theta>"`, 380G, --requeue, --exclude with node5800-c1).
+- **X41** (closed lane; nothing in round 11 waits on them): aff10Q 30118763, guard lines 30118772, 30262799,
+  30266837, 30397122, Qc-RS64 30192149. OUT rows as they end; no resubmissions (the user: stage-11 work only if
+  taken up again). Both s11plane runs ended unfinished (timeout at F4 degree 12).
+- Cluster clean-up: mhd_m85a-d when their jobs are done. out/M83 (7.4 GB) and out/M85 (2.3 GB) kept until M86 says
+  whether it reuses the families and bases there. Locally: `swarm/M90/scratch/` (git-ignored) can go.
 
 ## Next free IDs
 
