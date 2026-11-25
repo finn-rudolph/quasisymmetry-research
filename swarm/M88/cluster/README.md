@@ -1,4 +1,4 @@
-Last updated 2026-11-25 08:40 by M88 (Claude Opus 5.5)
+Last updated 2026-11-25 09:17 by M88 (Claude Opus 5.5)
 
 # M88 cluster requests
 
@@ -103,3 +103,38 @@ check of 97c10cc1.
 **Resources.** As W11H3 (more memory than the capped run is expected; nodes with more than 380 GB are fine).
 **Answers.** As W11H3; its time and memory against W11H3's at 65521 say which setting a Route D run should use.
 **Please return** as W11H3 (tag `w11h3u`). **Priority.** Medium (with W11H3 if the queue allows; it is a variant).
+
+## W11H3T
+
+**Why.** W11H3L's line took 92 s (65521) and 147 s (65519) with master on 16 threads (v3 build, AMD EPYC 7352),
+and msolve's TIMINGS put 90-93 % of it in the pair update (82.8 s; cpu 1222 s, 13x the elapsed time). On the
+workstation the same input with the same master commit (suite-passed build) takes 3.9 s on 4 threads and 6.3 s on
+1 thread, with the update at 0.5 s: the identical F4 computation (8147 pairs reduced, 22129585 GM-criterion checks,
+max matrix 5693 x 10733; `swarm/M88/runs/f4_w11h3l_65521_t{1,2,4}.txt`). So the update step is about 170x slower on
+the node at 16 threads; CPU speed explains at most ~2x. Suspects: OpenMP barrier/spin cost of master's parallel
+update loops at 16 threads (thousands of small parallel regions), a shared or oversubscribed node, NUMA. The plane
+jobs W11H3 / W11H3U (pending) run 16 threads; M60's local log of this plane shows rounds whose cost is far above
+their matrix size, so the plane may pay the same. This test chooses their thread count before they start.
+
+    for C in v3 spr; do    # one job on a v3 node (AMD EPYC, as W11H3L) and one on an spr node (Xeon, as M84/MPLANE)
+      OUT=../out/M88/W11H3T_$C; mkdir -p $OUT
+      sbatch -p mit_preemptable -c 16 --mem=16G -t 01:00:00 -J M88-w11h3t-$C -o $OUT/slurm.out <node choice for $C> \
+        swarm/ORCH/cluster/shell_job.sbatch M88 "bash swarm/M84/cluster/with_master.sh bash swarm/M88/cluster/threads.sh \
+          ../out/M88/W11H3_65521/w11h3l_65521.ms $OUT 1 2 4 8 16"
+    done
+
+(The input is W11H3L's, sha256 b46b6227...; it exists on the cluster.) `threads.sh` runs gen_solve once per thread
+count and once more with OMP_WAIT_POLICY=PASSIVE at 16 threads, and prints seconds and msolve's update / symbolic
+prep. / linear algebra / overall lines per run; tested locally (1 and 4 threads, master: 6.3 s and 4.0 s).
+
+**Resources.** 16 cores, 16 GB, 1 h per job, mit_preemptable (about 10 min: seven runs of 4-150 s).
+
+**Answers and meaning.**
+- Time grows with the threads (update dominating at 8-16): the plane should run with fewer threads (the fastest
+  count of this table), or with OMP_WAIT_POLICY=PASSIVE if that removes the update cost. Then resubmit W11H3 /
+  W11H3U with that setting before they start (the checkpointing driver takes the thread count from `-c`; the
+  policy passes through the environment). If one CPU type is clean, restrict the plane to it.
+- 16 threads as fast as 4 or faster on both types: the 92 s were the node (load); the plane jobs stay as they are.
+- Each run: UNIT (the line is decided; nothing new).
+
+**Please return** the slurm.out of both jobs (it is the table). **Priority.** High: before W11H3 / W11H3U start.

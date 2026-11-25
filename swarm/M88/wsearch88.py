@@ -1,9 +1,9 @@
 """M88: weight search for weighted F4 (K70) on ET0 or the control, plane or line: integer weights on the unknowns
 (the parameters g, s or t weight 1), such that every unknown occurs in some weighted top form (M60's criterion),
 with a small maximal weighted degree (then a small sum of the top degrees).
-Last updated 2026-11-25 09:40 by M88 (Claude Opus 5.5)
+Last updated 2026-11-25 09:20 by M88 (Claude Opus 5.5)
 
-usage: wsearch88.py p {ET0|control} [--line g0,s0,dg,ds] [--B 8] [--iters 20000] [--seed 1] [--eval v=w,...]
+usage: wsearch88.py p {ET0|control} [--line g0,s0,dg,ds] [--chart main|e24|e32] [--wscale 1] [--B 8] [--iters 20000] [--seed 1] [--eval v=w,...]
   --eval: only evaluate the given vector (others weight 1)
 Search: hill climbing from the all-ones vector and from random starts, one coordinate +-1 per step, objective
 (number of uncovered unknowns, max weighted degree, sum of top degrees), lexicographic. Heuristic only: the runs
@@ -15,8 +15,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import et0
 
 
-def load(p, system, line):
-    R, vs, polys, used = et0.build(p, system, line)
+def load(p, system, line, chart='', wscale=False):
+    R, vs, polys, used = et0.build(p, system, line, False, wscale, chart)
     ix = [vs.index(n) for n in used]
     E = [np.array([[m[i] for i in ix] for m in f.monoms()], dtype=np.int64) for f in polys]
     return used, E
@@ -39,10 +39,11 @@ def main():
     ap.add_argument('p', type=int); ap.add_argument('system'); ap.add_argument('--line', default='')
     ap.add_argument('--B', type=int, default=8); ap.add_argument('--iters', type=int, default=20000)
     ap.add_argument('--seed', type=int, default=1); ap.add_argument('--eval', default='')
-    ap.add_argument('--restarts', type=int, default=8)
+    ap.add_argument('--restarts', type=int, default=8); ap.add_argument('--chart', default='')
+    ap.add_argument('--wscale', type=int, default=0)
     a = ap.parse_args()
     line = tuple(int(x) for x in a.line.split(',')) if a.line else None
-    names, E = load(a.p, a.system, line)
+    names, E = load(a.p, a.system, line, a.chart, bool(a.wscale))
     par = [i for i, n in enumerate(names) if n in ('g', 's', 't')]
     unk = [i for i, n in enumerate(names) if i not in par]
     w1 = np.ones(len(names), dtype=np.int64)
