@@ -1,11 +1,13 @@
 #!/usr/bin/env bash
 # M88 T2 gate: the msolve inputs of ET0 and its control on lines of h = 0 (and the plane), DRL and weighted.
-# Last updated 2026-11-25 09:25 by M88 (Claude Opus 5.5)
+# Last updated 2026-11-25 10:48 by M88 (Claude Opus 5.5)
 # usage (from the repository root, M70_TMP set to a directory with M70's h0_chart.pkl):
 #   bash swarm/M88/gate_inputs.sh <prime> <OUT dir>
 # Lines (g, s) = (g0 + dg t, s0 + ds t): s2 = (0, 2, 1, 0) (the line s = 2), gl = (5, 2, 3, 7) (generic).
 # Weights (wsearch88.py: every unknown in some weighted top form, max degree unchanged):
-#   WP: plane and generic line; WL: the line s = 2; WC: the control on s = 2; WM: chart main; WE: chart e24/e32.
+#   WP: plane and generic line; WL: the line s = 2; WC: the controls (even core alone); WM: chart main; WE: charts
+#   e24/e32 of ET0. Controls (K64 type, expected consistent: finitely many points on a line or with e3_3 fixed):
+#   ctl_* (even core alone), ctle24/ctle32 (even core with e3_3 = 1/24, 1/32 on the plane).
 set -euo pipefail
 P=$1; OUT=$2
 mkdir -p "$OUT"
@@ -35,5 +37,7 @@ $E ET0     "$OUT/et0m_plane_w_$P.ms" --chart main --wsub $WM
 $E ET0     "$OUT/et0e24_plane_w_$P.ms" --chart e24 --wsub $WE
 $E ET0     "$OUT/et0e32_plane_w_$P.ms" --chart e32 --wsub $WE
 $E control "$OUT/ctl_plane_drl_$P.ms"
+$E control "$OUT/ctle24_plane_w_$P.ms" --chart e24 --wsub $WC
+$E control "$OUT/ctle32_plane_w_$P.ms" --chart e32 --wsub $WC
 "$PY" -m qslib.msolve lint "$OUT"/*_$P.ms | tail -3
 (cd "$OUT" && sha256sum *_$P.ms)

@@ -1,4 +1,4 @@
-Last updated 2026-11-25 09:17 by M88 (Claude Opus 5.5)
+Last updated 2026-11-25 10:39 by M88 (Claude Opus 5.5)
 
 # M88 cluster requests
 
@@ -138,3 +138,106 @@ prep. / linear algebra / overall lines per run; tested locally (1 and 4 threads,
 - Each run: UNIT (the line is decided; nothing new).
 
 **Please return** the slurm.out of both jobs (it is the table). **Priority.** High: before W11H3 / W11H3U start.
+
+## ET0 (T2): ET0GEN, ET0L, ET0P
+
+**What.** ET0 = E_T on the guard plane h0 = 0 in M70's exact h = 0 chart (24 equations in 23 unknowns; fact
+841e645a; `swarm/M70/cluster/README.md` ET_H0). Inconsistent => (AX)(i) at stage 10 on h0 = 0 (344bb284) by M40
+Theorem 2 (dd5bb762). M70/ET_H0 (DRL, 0.11.0) gave no answer in 22 h. New here (`swarm/M88/et0.py`, `NOTES.md`):
+- a weighted order (Kummer substitution, K70) with a covering weight vector (`wsearch88.py`): the line s = 2 closes
+  in 94 s / 1.0 GB (DRL: killed at 3 GB);
+- **a split by e3_3** (exact structure of the composed odd core N0: five kernel coordinates have pivots
+  c g^a s^b (24 e3_3 - 1) or (32 e3_3 - 1)): ET0 = chart e24 (e3_3 = 1/24) u chart e32 (e3_3 = 1/32) u chart main
+  ((24 e3_3 - 1)(32 e3_3 - 1) != 0, w3, w5, w6, w7, w8 eliminated: 19 equations in 18 unknowns, guard
+  z g s (e3_3 - 1/24)(e3_3 - 1/32) - 1). Each chart `[1]` excludes its part; all three `[1]` = ET0 `[1]`.
+  **Locally (master, 4 threads, both primes): e24 `[1]` on the whole plane in 87-94 s / 0.93 GB, e32 `[1]` in
+  187-198 s / 1.56 GB.** The main chart and the full ET0 exceed 3 GB already on the generic line (5 + 3t, 2 + 7t)
+  (weighted degree 17-19, about 88k pairs after 6 min): hence the cluster.
+
+The generator `swarm/M88/cluster/gen_et0.sh P OUT` builds M70's Q-model (checks its canonical sha256 88ab5152...) and
+h = 0 chart into OUT/m70 (about 2 min, 4 processes, under 2 GB), writes every input of `swarm/M88/gate_inputs.sh`
+into OUT and checks the sha256 of the ten ET0 targets and three controls per prime against the workstation's (exit 1 on a
+difference).
+Pipeline tests from an empty directory: `swarm/M88/runs/gen_et0_test_65521.txt`, `..._65519.txt` (rc 0, "13 targets
+OK"); hashes in `swarm/M88/runs/gate_inputs_<P>.txt`. All commands with OMP_WAIT_POLICY=PASSIVE (W11H3T).
+
+### ET0GEN (first; per prime): the generator and the two small charts on the plane
+
+    for P in 65521 65519; do
+      OUT=../out/M88/ET0_$P; mkdir -p $OUT
+      OMP_WAIT_POLICY=PASSIVE sbatch -p mit_preemptable -c 16 --mem=32G -t 02:00:00 -J M88-et0gen-$P -o $OUT/gen.slurm.out \
+        swarm/ORCH/cluster/shell_job.sbatch M88 "bash swarm/M84/cluster/with_master.sh qslib/cluster/gen_solve.sh \
+          -g 'bash swarm/M88/cluster/gen_et0.sh $P $OUT' -G g2 -l 44 -m 300 -t 3000 -j 16 -o $OUT/small -- \
+          $OUT/et0e24_plane_w_$P.ms $OUT/et0e32_plane_w_$P.ms"
+    done
+
+Expected: both `[1]` in minutes (the workstation's answers on the cluster builds; a rerun, not a second engine).
+
+### ET0P (the main question; afterok ET0GEN of the same prime): the main chart and the full ET0 on the plane
+
+    for P in 65521 65519; do
+      OUT=../out/M88/ET0_$P
+      for T in et0m_plane_w et0_plane_w; do
+        OMP_WAIT_POLICY=PASSIVE MSOLVE_VER=master sbatch -p mit_preemptable -c 16 --mem=380G -t 2-00:00:00 \
+          -J M88-$T-$P --dependency=afterok:<ET0GEN job of P> -o $OUT/$T.slurm.out \
+          swarm/M84/cluster/msolve_ckpt.sbatch $OUT/${T}_$P.ms $OUT $T 3600 -g 2 -l 44 -m 300
+      done
+    done
+
+`et0m_plane_w` (the main chart; 19 equations, 18 unknowns, degree <= 29, 144k terms; weights w0 3, w1 3, w2 2,
+w4 5, e3_1 2, e3_2 2, e4 (4,4,3), e5 (6,5), e6 (8,7), e7_5 10) is the piece that completes the split;
+`et0_plane_w` (the whole ET0, 24 in 23, weights WP of `gate_inputs.sh`) is the other formulation of the same
+question (its `[1]` alone decides ET0, and agreeing with the split cross-checks the split's code). Up to three 48 h
+segments each (resubmit the same command, afternotok; same CPU type for restores). Delete `<tag>.ckpt/` after.
+
+**Resources.** ET0GEN: 16 cores, 32 GB, 2 h. ET0P: four jobs of 16 cores, 380 GB, 48 h segments. Expected
+(heuristic): unknown; the line s = 2 is 25x the T1 line, and the generic line already passes 3 GB in minutes.
+If memory becomes the limit, nodes with more than 380 GB are welcome.
+
+### ET0L (pricing and the gate on the cluster; afterok ET0GEN 65521; lower priority)
+
+    OUT=../out/M88/ET0_65521
+    for T in et0m_gl_w et0_gl_w et0_gl_drl; do
+      OMP_WAIT_POLICY=PASSIVE sbatch -p mit_preemptable -c 16 --mem=190G -t 12:00:00 -J M88-$T \
+        --dependency=afterok:<ET0GEN job of 65521> -o $OUT/$T.slurm.out swarm/ORCH/cluster/shell_job.sbatch M88 \
+        "bash swarm/M84/cluster/with_master.sh qslib/cluster/gen_solve.sh -G g2 -l 44 -m 300 -t 41000 -j 16 \
+          -o $OUT/lines -- $OUT/${T}_65521.ms"
+    done
+
+The generic line (5 + 3t, 2 + 7t) in three formulations: main chart weighted, full ET0 weighted, full ET0 DRL.
+Their times give the line-to-plane factor of ET0 and the order's effect (DRL against weighted) at cluster scale.
+
+Positive controls (K64 type; same job shape, `-l 2` so that a non-unit basis is exact):
+
+    for T in ctl_s2_w ctle24_plane_w ctle32_plane_w; do
+      OMP_WAIT_POLICY=PASSIVE sbatch -p mit_preemptable -c 16 --mem=190G -t 12:00:00 -J M88-$T \
+        --dependency=afterok:<ET0GEN job of 65521> -o $OUT/$T.slurm.out swarm/ORCH/cluster/shell_job.sbatch M88 \
+        "bash swarm/M84/cluster/with_master.sh qslib/cluster/gen_solve.sh -G g2 -l 2 -m 300 -t 41000 -j 16 \
+          -o $OUT/controls -- $OUT/${T}_65521.ms"
+    done
+
+`ctl_s2_w`: the even core alone on the line s = 2 in the order that decided ET0 there (finitely many points of C0
+on the line, expected non-unit, vdim = points x Kummer degree); `ctle24_plane_w`, `ctle32_plane_w`: the even core
+with e3_3 = 1/24 resp. 1/32 on the plane (12 equations in 12 unknowns: finitely many points expected). Locally all
+three passed 2-3 GB within 3-5 min without an answer (degree 21-23, matrices to 717k x 722k), i.e. the systems are
+far from trivially inconsistent. A non-unit answer shows the formulation (writer, guard, weights, chart) can see
+points; a `[1]` would mean C0 misses e3_3 = 1/24 (or 1/32) and makes that chart's ET0 `[1]` trivially true (still
+valid). These controls do not gate ET0P.
+
+**Answers and meaning.**
+- ET0P main chart `[1]` at P (with e24, e32 `[1]`, local and ET0GEN): ET0 is empty over the closure of F_P, i.e.
+  no invariant stage-9 jet over (0, g, s) with g s != 0 has v in Pi, so (AX)(i) holds on h0 = 0 at stage 10 mod P
+  (CLAIM; by dd5bb762 and 841e645a). At both primes: the decisive claim for 344bb284 (CLAIM, two primes), which
+  then needs the cluster-result check and a second engine (K57: the exporter of M70's Q-model is M40's engine;
+  the split code is mine). Full ET0 `[1]`: the same statement in one run, without the split.
+- A non-unit basis: not sound under `-l 44`; rerun that target with `-l 2`. A true non-unit = points of E_T over
+  h = 0 (the jets must then be tested at stage 10; M40's pointwise test).
+- No answer after three segments: the price of the h = 0 plane (profile from f4prof.py); the split then says which
+  chart is the wall.
+- ET0L: times; a line `[1]` decides nothing new (the plane does).
+
+**Please return** per job: the slurm output (gen_solve log, or the driver's segment lines with Elapsed and Maximum
+resident), the answer head, and `python3 swarm/M88/cluster/f4prof.py <log> > <log>.f4prof.txt` for each plane and
+line log.
+
+**Priority.** ET0GEN and ET0P high (T2's decision), at once with both primes; ET0L and the controls medium.

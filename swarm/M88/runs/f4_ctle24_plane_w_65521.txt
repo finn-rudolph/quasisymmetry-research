@@ -1,0 +1,45 @@
+NO ANSWER (timeout after 300 s (killed)); input sha256 dedb6c7f354335af; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 300.1 s; peak 2.23 GB
+F4 profile of ctle24_plane_w_65521.log (bins of 60 s of F4 real time; a new bin at each new maximal degree)
+   t_real  rounds  deg           sel     pairs  pairs_mx      largest matrix      new     zero
+        0       3    5-6           3        27        27       11 x 31              2        1
+        0      12    7-8          73       110       110      411 x 1223           42       31
+        0       2    9-9          62       143       143      977 x 2457           17       45
+        0      19    8-10        353       503       503     2716 x 5430          152      201
+        0      17    8-11        693      1256      1256     6088 x 10562         256      439
+        1      33    9-12       2617      5805      5805    14926 x 20980        1037     1585
+        8      60   12-13       7450     10097     13827    31752 x 37011        1735     5732
+       15      27   10-14       2995      8652      9920    53677 x 58910          68     2930
+       28      14   14-15       2983      6173      8433    83021 x 88209          40     2944
+       47      12   14-16       2208      4835      5909   129417 x 135724        115     2093
+       91      40   12-17       5561      3134      6742   194361 x 199513       1102     4543
+      129      11   15-18       2210      1130      3055   283509 x 288885         46     2164
+      153       4   19-19       1008       154      1054   403156 x 408500          0     1008
+      156       1   20-20         26        46        46   553773 x 559199          0       26
+      158       1   21-21         17        20        20   716852 x 722287          0       17
+      160       1   22-22          2         3         3   522519 x 525243          0        2
+      161       1   23-23          1         1         1   612459 x 615184          0        1
+totals: 258 rounds, 28262 pairs selected, 4612 new, 23762 zero reductions, F4 real 161 s, cpu 586 s, max degree 23
+largest matrix: 716852 x 722287 at degree 21, F4 real time 158 s
+reduce final basis    22211 x 27663       2.14%     1859 new       0 zero         0.24 | 0.78
+---------------- TIMINGS ----------------
+overall(elapsed)      161.38 sec
+overall(cpu)          586.77 sec
+select                  1.08 sec   0.7%
+symbolic prep.         24.96 sec  15.5%
+update                  0.39 sec   0.2%
+convert                 2.72 sec   1.7%
+linear algebra        131.18 sec  81.3%
+reduce gb               0.00 sec   0.0%
+-----------------------------------------
+---------- COMPUTATIONAL DATA -----------
+size of basis                  1859
+#terms in basis             4336911
+#pairs reduced                28262
+#GM criterion              10660114
+#redundant elements            2765
+#rows reduced                 58607
+#zero reductions              23762
+max. matrix data             716852 x 722287 (0.046%)
+max. symbolic hash table size  2^23
+max. basis hash table size     2^16
+-----------------------------------------

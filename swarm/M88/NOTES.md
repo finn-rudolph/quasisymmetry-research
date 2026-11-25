@@ -1,4 +1,4 @@
-Last updated 2026-11-25 10:27 by M88 (Claude Opus 5.5)
+Last updated 2026-11-25 10:53 by M88 (Claude Opus 5.5)
 
 # M88 notes
 
@@ -84,6 +84,15 @@ M61 cluster README/gen.sh, M84 REVIEW addenda, M70 cluster README and Sec. 4, ru
     suspended 09:39-10:20 in between), weighted degree 15-19, 88k pairs, matrices to 100k x 158k. Unfinished
     locally -> cluster.
 - Gate inputs: `gate_inputs.sh P OUT` (all line/plane/chart/control inputs; hashes in `runs/gate_inputs_65521.txt`).
+
+- 10:28-10:33 the charts at 65519: e24 `[1]` 87.3 s / 0.93 GB, e32 `[1]` 197.7 s / 1.56 GB, F4 counts identical to
+  65521's (`runs/f4_et0e2{4,32}_plane_w_65519.txt`). So e24 and e32 on the whole plane h = 0: CLAIM, two primes,
+  one engine (master ws, suite-passed), one writer (et0.py on M70's chart).
+- 10:35-10:47 positive controls locally, all unfinished at 3 GB (OOM; not results): even core alone on s = 2
+  weighted, -l 2 (3.4 min); even core with e3_3 = 1/24 on the plane, -l 2 (300 s timeout, 2.2 GB, degree 23,
+  matrix 717k x 722k); with e3_3 = 1/32 (OOM). -> cluster (ET0L controls).
+- `cluster/gen_et0.sh P OUT` (Q-model sha check, h0 chart, gate_inputs.sh, 13 hash checks; pipeline tests
+  `runs/gen_et0_test_{65521,65519}.txt` rc 0). README sections ET0GEN, ET0P, ET0L written.
 
 ## Dead ends
 
