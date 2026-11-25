@@ -472,6 +472,12 @@ formats: `qslib/README.md`.
   - Pool (`~/orcd/pool`, a separate 1 TB per-user quota) takes images and run directories that scratch cannot hold;
     a run's `<outdir>` can be there, or its `<tag>.ckpt` a symlink to a directory on pool (msolve's own paths, which
     a restored image keeps, then stay valid).
+  - Files copied to pool by one node had their mtime reset to "now" whenever another node queried their attributes
+    (image and `cpu.sig` of Q2PLANE 65521: 16:49:36 at a probe's `stat`/`cat` on node5500-c1, 17:17:18 at a `stat`
+    from the login node; data unchanged, sizes equal), until a read from another node made the writer return its
+    NFS delegation (likely mechanism; one client alone never showed it). The driver restores only an image newer than
+    `cpu.sig`, so such bumps can turn a restore into a fresh start. After copying a run directory: open every file
+    once for reading from another node (`head -c1`), reset the mtimes (`touch -d`), check `image -nt cpu.sig`.
   - `CKPT_ONE=1` (driver mode, `swarm/M84/cluster/ckpt_one.sh`, 25 Nov) needs room for one image: the old one is
     removed when a new write begins, so a kill during a write restarts the run from scratch. Tested on the login node
     (800 MB process, images every 6 s: the old image went when each write began, the written image was never touched,
