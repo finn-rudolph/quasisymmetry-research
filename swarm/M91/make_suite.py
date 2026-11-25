@@ -325,7 +325,7 @@ def gen_planted_single(rng):
             (5, 2, 8, 65519, ["g2", "g2-l44", "g2-m300", "P1"]),
             (6, 2, 9, 32003, ["g2", "g2-l44", "solve"]),
             (4, 3, 6, 251, ["g2", "g1", "solve"]),
-            (4, 3, 6, BIGP, ["g2", "g2-l44", "P1"])]:
+            (4, 3, 6, BIGP, ["g2", "g2-l44", "g1"])]:
         names = ["x%d" % i for i in range(n)]
         a = point(rng, n, p)
         polys = vanishing(rng, [a], n, d, p, m)
@@ -360,7 +360,7 @@ def gen_planted_k(rng):
             (4, 20, 3, 7, 65519, ["g2", "g2-l44", "e3", "e1", "P1"], (3, 1)),
             (3, 30, 5, 6, 32003, ["g2", "g1", "e2", "P1"], (2,)),
             (3, 10, 3, 6, 251, ["g2", "e2", "solve"], (2,)),
-            (3, 10, 3, 6, BIGP, ["g2", "g2-l44", "e2", "P1"], (2,))]:
+            (3, 10, 3, 6, BIGP, ["g2", "g2-l44", "e2"], (2,))]:
         names = ["x%d" % i for i in range(n)]
         pts = [point(rng, n, p) for _ in range(k)]
         assert len({pt[-1] for pt in pts}) == k
@@ -423,7 +423,7 @@ def gen_bezout(rng):
                                 ((3, 3, 3), 65519, ["g2", "g2-l44", "g2-m3", "P1"], ()),
                                 ((2, 2, 2, 2), 32003, ["g2", "P1", "e3"], (3,)),
                                 ((2, 2, 2, 3), 65521, ["g2", "g1", "g2-t4-x2", "g2-m300-l44"], ()),
-                                ((2, 3, 4), BIGP, ["g2", "P1"], ()),
+                                ((2, 3, 4), BIGP, ["g2", "g1"], ()),
                                 ((2, 3, 3), 251, ["g2", "solve"], ())]:
         n = len(degs)
         names = ["x%d" % i for i in range(n)]
@@ -584,6 +584,27 @@ def gen_pipeline():
                  "swarm/M52/work/%s.ms (M52's chart.py at (3,5))" % tag)
 
 
+MEASURED = os.path.join(ROOT, "swarm", "M91", "runs", "measure_ws.txt")
+
+
+def memory_caps(cases):
+    """mem_mb per case: twice the largest peak measured on the workstation (swarm/M91/measure_suite.py, both builds,
+    each run alone; runs of profiles the case no longer has are ignored), at least 150 MB, in steps of 50 MB; cases
+    not measured keep the suite's default.  NOTE: solve mode at the 31-bit prime 2147483629 took more than 1.2 GB
+    within a second on both builds even for 10 points (measure_ws.txt): it is not in the suite."""
+    peaks = {}
+    if os.path.exists(MEASURED):
+        for ln in open(MEASURED):
+            f = ln.split()
+            if f and f[0] == "RUN":
+                mb = float(f[f.index("MB") - 1])
+                peaks.setdefault((f[1], f[2]), []).append(mb)
+    for c in cases:
+        got = [mb for prof in c["profiles"] for mb in peaks.get((c["name"], prof), [])]
+        if got:
+            c["mem_mb"] = int(max(150, -(-2 * max(got) // 50) * 50))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", default=None)
@@ -597,8 +618,9 @@ def main():
         if A.only and not re.search(A.only, name):
             continue
         fn(random.Random(9100 + seed))
+    memory_caps(CASES)
     man = {"suite": Q.SUITE, "master_commit": Q.MASTER_COMMIT, "generator": "swarm/M91/make_suite.py",
-           "cases": CASES}
+           "memory": "mem_mb per case: twice the peak measured in swarm/M91/runs/measure_ws.txt", "cases": CASES}
     if not A.only:
         with open(os.path.join(OUT, "manifest.json"), "w", encoding="utf-8") as fh:
             json.dump(man, fh, indent=1)
