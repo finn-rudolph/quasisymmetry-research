@@ -1,0 +1,16 @@
+EXPORTED L=11 (3,sym,sym): 86 conditions, 30 variables, 48.8s -> raw_L11_3ss.json.tmp
+raw sha256 e29f59d1594f70407e76a1cb4dfbd6dffcebf1e8968945f503d4077ebde5685c
+core: 50 polys in ['s1v', 'nr2', 'nr3', 'ni2', 'ni3'] + ['t', 'u']; tdeg [13, 12, 16, 13, 10, 12, 16, 19, 13, 17, 21, 19, 14, 14, 17, 17, 17, 12, 11, 22, 21, 19, 22, 19, 17, 25, 22, 21, 19, 14, 25, 22, 21, 19, 17, 19, 17, 17, 13, 11, 25, 21, 19, 15, 27, 25, 22, 21, 27, 22]; terms [1644, 991, 3157, 1644, 484, 991, 3157, 6202, 1644, 3783, 10123, 6066, 2075, 2063, 4810, 3884, 3791, 991, 638, 14611, 10122, 6202, 15132, 6200, 3791, 25373, 14906, 10262, 6159, 2063, 25567, 15024, 10143, 6169, 4810, 7530, 3958, 3791, 1269, 638, 25372, 10262, 6243, 2510, 36416, 25567, 15123, 10143, 36421, 15157]; guard
+core: 48 polys in ['s1v', 'nr2', 'nr3', 'ni2', 'ni3'] + ['t']; tdeg [12, 16, 10, 13, 12, 16, 19, 17, 21, 14, 14, 19, 17, 17, 17, 12, 11, 22, 21, 19, 22, 19, 17, 25, 22, 21, 19, 14, 25, 21, 19, 22, 17, 19, 17, 17, 13, 11, 25, 21, 19, 15, 27, 25, 22, 21, 27, 22]; terms [410, 1058, 215, 604, 410, 1058, 1765, 1215, 2719, 698, 726, 1765, 1441, 1193, 1215, 410, 258, 3747, 2719, 1765, 3754, 1765, 1215, 5964, 3747, 2741, 1788, 726, 5964, 2741, 1788, 3747, 1441, 2340, 1215, 1215, 474, 258, 5964, 2741, 1788, 821, 7929, 5964, 3754, 2741, 7929, 3754]; guards ['t + 23826', 't + 32757']; pivots [('s2v', 7),
+input w11h3_65521.ms: 50 polys, tdeg max 27, 435072 terms, 11.4 MB (4.6s)
+input w11h3l_65521.ms: 48 polys, tdeg max 27, 111659 terms, 2.6 MB (1.2s)
+w11h3_65521.ms: WARN: duplicate-polynomial x2
+    warning duplicate-polynomial (polynomial 6): polynomial 6 repeats an earlier one
+    warning duplicate-polynomial (polynomial 9): polynomial 9 repeats an earlier one
+w11h3l_65521.ms: WARN: duplicate-polynomial x1
+    warning duplicate-polynomial (polynomial 5): polynomial 5 repeats an earlier one
+2 files: 0 with errors, 2 with warnings only, 0 clean
+    warning  duplicate-polynomial     2 files
+83fe83654e8671c817177894e71217107a3f48cc08b377ce59001c3c19f66e4e  w11h3_65521.ms
+b46b622785a2240d9c501ba27b337051372602c10f9fba3b878e07a1d36cc0b4  w11h3l_65521.ms
+input hashes as tested on the workstation (plane, line): OK
