@@ -2,9 +2,10 @@ Last updated 2026-11-25 10:53 by M88 (Claude Opus 5.5)
 
 # M88 notes
 
-Status (09:12): T1 plane jobs pending on the cluster (memory quota); T2 line gate waits for the local master suite
-pass (M91). 08:55 the workstation ran out of memory (not my run: mine were all refused by the tooling); session restarted.
-New rule: EVERY computation via `swarm/sw run` (shared 9 GB cap). Started 08:15; reading done (LANE, COMMON, MISSION, PRIOR_ART, line_calibration, M60 result/NOTES/tools,
+Status (10:53): T1 plane jobs W11H3 30468143/30468145, W11H3U 30468146 pending (memory quota). T2: charts e24,
+e32 `[1]` on the plane at both primes locally; the main chart and the full ET0 plane requested (ET0GEN, ET0P, ET0L).
+The laptop was suspended 09:39-10:20. 08:55 workstation OOM (not my run). Every computation via `swarm/sw run`
+(shared 9 GB cap). Started 08:15; reading done (LANE, COMMON, MISSION, PRIOR_ART, line_calibration, M60 result/NOTES/tools,
 M61 cluster README/gen.sh, M84 REVIEW addenda, M70 cluster README and Sec. 4, rules/CLUSTER.md, K entries, facts
 97c10cc1 344bb284 841e645a dd5bb762 fc3ae9bc, R11 I39 I75 U32, bulletin). Cores 4-7.
 
