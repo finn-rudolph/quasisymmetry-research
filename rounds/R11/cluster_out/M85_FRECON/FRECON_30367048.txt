@@ -1,0 +1,117 @@
+cluster_out.py copy of job 30367048 (request M85/FRECON), 11-25 12:05 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30367048|M85-FRECON-nr2wt|mit_preemptable|FAILED|1:0|22:27:26|2-00:00:00|2026-11-24T13:36:48|2026-11-25T12:04:14|0|node5102|32|256G||~/orcd/scratch/orch/mhd_m85b|~/orcd/scratch/orch/mhd_m85b/../out/M85/FRECON/nr2wt.out
+30367048.batch|batch||FAILED|1:0|22:27:26||2026-11-24T13:36:48|2026-11-25T12:04:14||node5102|32||22955140K||
+30367048.extern|extern||COMPLETED|0:0|22:27:26||2026-11-24T13:36:48|2026-11-25T12:04:14||node5102|32||||
+
+== Slurm log nr2wt.out (17002 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd_m85b/../out/M85/FRECON/nr2wt.out
+host node5102 job 30367048 restart 0 start 2026-11-24T13:36:52-05:00 checkout 068acae1: M85_SCRATCH=../out/M85/FRECON/scr_nr2wt M85_PAR=4 swarm/M85/cluster/job.sh frecon nr2wt 4 block 72 8 40000
+== M85 job.sh frecon nr2wt 4 block 72 8 40000; 2026-11-24 13:36; msolve ~
+line systems ready: 13:42; input 65521: sha256 1ac4ce6cdf43872d (local: 1ac4ce6cdf43872d)
+p = 65519, line g6, chart nr2wt, theta = tau, k = 4, block, variables y2,y3,ys,yn3,zg,tau,t: 75 basis elements, 23.7 s, max rss 681884 kB; leading monomials sha256 84f401e7fa64f2b7
+p = 65521, line g6, chart nr2wt, theta = tau, k = 4, block, variables y2,y3,ys,yn3,zg,tau,t: 75 basis elements, 24.1 s, max rss 682288 kB; leading monomials sha256 84f401e7fa64f2b7
+p = 2147483629, line g6, chart nr2wt, theta = tau, k = 4, block, variables y2,y3,ys,yn3,zg,tau,t: 75 basis elements, 28.5 s, max rss 698436 kB; leading monomials sha256 84f401e7fa64f2b7
+p = 1000003, line g6, chart nr2wt, theta = tau, k = 4, block, variables y2,y3,ys,yn3,zg,tau,t: 75 basis elements, 37.3 s, max rss 697788 kB; leading monomials sha256 84f401e7fa64f2b7
+p = 2147483587, line g6, chart nr2wt, theta = tau, k = 4, block, variables y2,y3,ys,yn3,zg,tau,t: 75 basis elements, 26.9 s, max rss 699712 kB; leading monomials sha256 84f401e7fa64f2b7
+p = 2147483563, line g6, chart nr2wt, theta = tau, k = 4, block, variables y2,y3,ys,yn3,zg,tau,t: 75 basis elements, 27.7 s, max rss 698528 kB; leading monomials sha256 84f401e7fa64f2b7
+p = 2147483549, line g6, chart nr2wt, theta = tau, k = 4, block, variables y2,y3,ys,yn3,zg,tau,t: 75 basis elements, 21.8 s, max rss 699696 kB; leading monomials sha256 84f401e7fa64f2b7
+p = 2147483579, line g6, chart nr2wt, theta = tau, k = 4, block, variables y2,y3,ys,yn3,zg,tau,t: 75 basis elements, 37.7 s, max rss 698216 kB; leading monomials sha256 84f401e7fa64f2b7
+p = 2147483543, line g6, chart nr2wt, theta = tau, k = 4, block, variables y2,y3,ys,yn3,zg,tau,t: 75 basis elements, 24.2 s, max rss 698752 kB; leading monomials sha256 84f401e7fa64f2b7
+p = 2147483497, line g6, chart nr2wt, theta = tau, k = 4, block, variables y2,y3,ys,yn3,zg,tau,t: 75 basis elements, 26.3 s, max rss 698964 kB; leading monomials sha256 84f401e7fa64f2b7
+p = 2147483489, line g6, chart nr2wt, theta = tau, k = 4, block, variables y2,y3,ys,yn3,zg,tau,t: 75 basis elements, 27.7 s, max rss 699328 kB; leading monomials sha256 84f401e7fa64f2b7
+p = 2147483477, line g6, chart nr2wt, theta = tau, k = 4, block, variables y2,y3,ys,yn3,zg,tau,t: 75 basis elements, 28.6 s, max rss 698992 kB; leading monomials sha256 84f401e7fa64f2b7
+p = 2147483423, line g6, chart nr2wt, theta = tau, k = 4, block, variables y2,y3,ys,yn3,zg,tau,t: 75 basis elements, 26.8 s, max rss 697888 kB; leading monomials sha256 84f401e7fa64f2b7
+p = 2147483399, line g6, chart nr2wt, theta = tau, k = 4, block, variables y2,y3,ys,yn3,zg,tau,t: 75 basis elements, 22.5 s, max rss 699556 kB; leading monomials sha256 84f401e7fa64f2b7
+p = 2147483353, line g6, chart nr2wt, theta = tau, k = 4, block, variables y2,y3,ys,yn3,zg,tau,t: 75 basis elements, 25.7 s, max rss 699988 kB; leading monomials sha256 84f401e7fa64f2b7
+p = 2147483323, line g6, chart nr2wt, theta = tau, k = 4, block, variables y2,y3,ys,yn3,zg,tau,t: 75 basis elements, 30.0 s, max rss 699168 kB; leading monomials sha256 84f401e7fa64f2b7
+p = 2147483249, line g6, chart nr2wt, theta = tau, k = 4, block, variables y2,y3,ys,yn3,zg,tau,t: 75 basis elements, 21.2 s, max rss 699444 kB; leading monomials sha256 84f401e7fa64f2b7
+p = 2147483269, line g6, chart nr2wt, theta = tau, k = 4, block, variables y2,y3,ys,yn3,zg,tau,t: 75 basis elements, 25.7 s, max rss 698492 kB; leading monomials sha256 84f401e7fa64f2b7
+p = 2147483237, line g6, chart nr2wt, theta = tau, k = 4, block, variables y2,y3,ys,yn3,zg,tau,t: 75 basis elements, 22.5 s, max rss 699548 kB; leading monomials sha256 84f401e7fa64f2b7
+p = 2147483179, line g6, chart nr2wt, theta = tau, k = 4, block, variables y2,y3,ys,yn3,zg,tau,t: 75 basis elements, 22.1 s, max rss 698548 kB; leading monomials sha256 84f401e7fa64f2b7
+p = 2147483171, line g6, chart nr2wt, theta = tau, k = 4, block, variables y2,y3,ys,yn3,zg,tau,t: 75 basis elements, 22.8 s, max rss 698584 kB; leading monomials sha256 84f401e7fa64f2b7
+p = 2147483137, line g6, chart nr2wt, theta = tau, k = 4, block, variables y2,y3,ys,yn3,zg,tau,t: 75 basis elements, 24.3 s, max rss 699336 kB; leading monomials sha256 84f401e7fa64f2b7
+p = 2147483123, line g6, chart nr2wt, theta = tau, k = 4, block, variables y2,y3,ys,yn3,zg,tau,t: 75 basis elements, 22.1 s, max rss 698020 kB; leading monomials sha256 84f401e7fa64f2b7
+p = 2147483077, line g6, chart nr2wt, theta = tau, k = 4, block, variables y2,y3,ys,yn3,zg,tau,t: 75 basis elements, 25.2 s, max rss 699416 kB; leading monomials sha256 84f401e7fa64f2b7
+p = 2147483069, line g6, chart nr2wt, theta = tau, k = 4, block, variables y2,y3,ys,yn3,zg,tau,t: 75 basis elements, 27.1 s, max rss 698176 kB; leading monomials sha256 84f401e7fa64f2b7
+p = 2147483059, line g6, chart nr2wt, theta = tau, k = 4, block, variables y2,y3,ys,yn3,zg,tau,t: 75 basis elements, 28.8 s, max rss 699288 kB; leading monomials sha256 84f401e7fa64f2b7
+p = 2147483053, line g6, chart nr2wt, theta = tau, k = 4, block, variables y2,y3,ys,yn3,zg,tau,t: 75 basis elements, 26.2 s, max rss 698552 kB; leading monomials sha256 84f401e7fa64f2b7
+p = 2147483033, line g6, chart nr2wt, theta = tau, k = 4, block, variables y2,y3,ys,yn3,zg,tau,t: 75 basis elements, 25.7 s, max rss 699496 kB; leading monomials sha256 84f401e7fa64f2b7
+p = 2147483029, line g6, chart nr2wt, theta = tau, k = 4, block, variables y2,y3,ys,yn3,zg,tau,t: 75 basis elements, 24.4 s, max rss 697988 kB; leading monomials sha256 84f401e7fa64f2b7
+p = 2147482949, line g6, chart nr2wt, theta = tau, k = 4, block, variables y2,y3,ys,yn3,zg,tau,t: 75 basis elements, 21.7 s, max rss 699028 kB; leading monomials sha256 84f401e7fa64f2b7
+p = 2147482951, line g6, chart nr2wt, theta = tau, k = 4, block, variables y2,y3,ys,yn3,zg,tau,t: 75 basis elements, 25.5 s, max rss 698788 kB; leading monomials sha256 84f401e7fa64f2b7
+p = 2147482937, line g6, chart nr2wt, theta = tau, k = 4, block, variables y2,y3,ys,yn3,zg,tau,t: 75 basis elements, 25.3 s, max rss 699808 kB; leading monomials sha256 84f401e7fa64f2b7
+p = 2147482877, line g6, chart nr2wt, theta = tau, k = 4, block, variables y2,y3,ys,yn3,zg,tau,t: 75 basis elements, 24.9 s, max rss 699680 kB; leading monomials sha256 84f401e7fa64f2b7
+p = 2147482921, line g6, chart nr2wt, theta = tau, k = 4, block, variables y2,y3,ys,yn3,zg,tau,t: 75 basis elements, 28.4 s, max rss 698692 kB; leading monomials sha256 84f401e7fa64f2b7
+p = 2147482943, line g6, chart nr2wt, theta = tau, k = 4, block, variables y2,y3,ys,yn3,zg,tau,t: 75 basis elements, 41.8 s, max rss 698064 kB; leading monomials sha256 84f401e7fa64f2b7
+p = 2147482873, line g6, chart nr2wt, theta = tau, k = 4, block, variables y2,y3,ys,yn3,zg,tau,t: 75 basis elements, 23.0 s, max rss 699216 kB; leading monomials sha256 84f401e7fa64f2b7
+p = 2147482867, line g6, chart nr2wt, theta = tau, k = 4, block, variables y2,y3,ys,yn3,zg,tau,t: 75 basis elements, 25.1 s, max rss 698772 kB; leading monomials sha256 84f401e7fa64f2b7
+p = 2147482819, line g6, chart nr2wt, theta = tau, k = 4, block, variables y2,y3,ys,yn3,zg,tau,t: 75 basis elements, 23.1 s, max rss 698432 kB; leading monomials sha256 84f401e7fa64f2b7
+p = 2147482859, line g6, chart nr2wt, theta = tau, k = 4, block, variables y2,y3,ys,yn3,zg,tau,t: 75 basis elements, 25.2 s, max rss 699156 kB; leading monomials sha256 84f401e7fa64f2b7
+p = 2147482817, line g6, chart nr2wt, theta = tau, k = 4, block, variables y2,y3,ys,yn3,zg,tau,t: 75 basis elements, 24.6 s, max rss 699156 kB; leading monomials sha256 84f401e7fa64f2b7
+p = 2147482801, line g6, chart nr2wt, theta = tau, k = 4, block, variables y2,y3,ys,yn3,zg,tau,t: 75 basis elements, 23.9 s, max rss 698220 kB; leading monomials sha256 84f401e7fa64f2b7
+p = 2147482811, line g6, chart nr2wt, theta = tau, k = 4, block, variables y2,y3,ys,yn3,zg,tau,t: 75 basis elements, 29.5 s, max rss 697860 kB; leading monomials sha256 84f401e7fa64f2b7
+p = 2147482763, line g6, chart nr2wt, theta = tau, k = 4, block, variables y2,y3,ys,yn3,zg,tau,t: 75 basis elements, 26.8 s, max rss 699820 kB; leading monomials sha256 84f401e7fa64f2b7
+p = 2147482739, line g6, chart nr2wt, theta = tau, k = 4, block, variables y2,y3,ys,yn3,zg,tau,t: 75 basis elements, 27.3 s, max rss 699264 kB; leading monomials sha256 84f401e7fa64f2b7
+p = 2147482697, line g6, chart nr2wt, theta = tau, k = 4, block, variables y2,y3,ys,yn3,zg,tau,t: 75 basis elements, 24.7 s, max rss 699108 kB; leading monomials sha256 84f401e7fa64f2b7
+p = 2147482681, line g6, chart nr2wt, theta = tau, k = 4, block, variables y2,y3,ys,yn3,zg,tau,t: 75 basis elements, 23.1 s, max rss 698052 kB; leading monomials sha256 84f401e7fa64f2b7
+p = 2147482693, line g6, chart nr2wt, theta = tau, k = 4, block, variables y2,y3,ys,yn3,zg,tau,t: 75 basis elements, 24.3 s, max rss 698440 kB; leading monomials sha256 84f401e7fa64f2b7
+p = 2147482663, line g6, chart nr2wt, theta = tau, k = 4, block, variables y2,y3,ys,yn3,zg,tau,t: 75 basis elements, 23.0 s, max rss 699272 kB; leading monomials sha256 84f401e7fa64f2b7
+p = 2147482661, line g6, chart nr2wt, theta = tau, k = 4, block, variables y2,y3,ys,yn3,zg,tau,t: 75 basis elements, 24.5 s, max rss 699300 kB; leading monomials sha256 84f401e7fa64f2b7
+p = 2147482591, line g6, chart nr2wt, theta = tau, k = 4, block, variables y2,y3,ys,yn3,zg,tau,t: 75 basis elements, 23.0 s, max rss 698692 kB; leading monomials sha256 84f401e7fa64f2b7
+p = 2147482621, line g6, chart nr2wt, theta = tau, k = 4, block, variables y2,y3,ys,yn3,zg,tau,t: 75 basis elements, 27.1 s, max rss 699112 kB; leading monomials sha256 84f401e7fa64f2b7
+p = 2147482583, line g6, chart nr2wt, theta = tau, k = 4, block, variables y2,y3,ys,yn3,zg,tau,t: 75 basis elements, 25.5 s, max rss 698724 kB; leading monomials sha256 84f401e7fa64f2b7
+p = 2147482577, line g6, chart nr2wt, theta = tau, k = 4, block, variables y2,y3,ys,yn3,zg,tau,t: 75 basis elements, 24.8 s, max rss 698640 kB; leading monomials sha256 84f401e7fa64f2b7
+p = 2147482507, line g6, chart nr2wt, theta = tau, k = 4, block, variables y2,y3,ys,yn3,zg,tau,t: 75 basis elements, 25.7 s, max rss 698576 kB; leading monomials sha256 84f401e7fa64f2b7
+p = 2147482501, line g6, chart nr2wt, theta = tau, k = 4, block, variables y2,y3,ys,yn3,zg,tau,t: 75 basis elements, 24.1 s, max rss 699200 kB; leading monomials sha256 84f401e7fa64f2b7
+p = 2147482481, line g6, chart nr2wt, theta = tau, k = 4, block, variables y2,y3,ys,yn3,zg,tau,t: 75 basis elements, 22.9 s, max rss 698232 kB; leading monomials sha256 84f401e7fa64f2b7
+p = 2147482417, line g6, chart nr2wt, theta = tau, k = 4, block, variables y2,y3,ys,yn3,zg,tau,t: 75 basis elements, 23.8 s, max rss 698368 kB; leading monomials sha256 84f401e7fa64f2b7
+p = 2147482409, line g6, chart nr2wt, theta = tau, k = 4, block, variables y2,y3,ys,yn3,zg,tau,t: 75 basis elements, 25.5 s, max rss 698148 kB; leading monomials sha256 84f401e7fa64f2b7
+p = 2147482361, line g6, chart nr2wt, theta = tau, k = 4, block, variables y2,y3,ys,yn3,zg,tau,t: 75 basis elements, 27.7 s, max rss 698452 kB; leading monomials sha256 84f401e7fa64f2b7
+p = 2147482367, line g6, chart nr2wt, theta = tau, k = 4, block, variables y2,y3,ys,yn3,zg,tau,t: 75 basis elements, 43.7 s, max rss 698836 kB; leading monomials sha256 84f401e7fa64f2b7
+p = 2147482349, line g6, chart nr2wt, theta = tau, k = 4, block, variables y2,y3,ys,yn3,zg,tau,t: 75 basis elements, 24.0 s, max rss 699428 kB; leading monomials sha256 84f401e7fa64f2b7
+p = 2147482343, line g6, chart nr2wt, theta = tau, k = 4, block, variables y2,y3,ys,yn3,zg,tau,t: 75 basis elements, 26.2 s, max rss 699544 kB; leading monomials sha256 84f401e7fa64f2b7
+p = 2147482327, line g6, chart nr2wt, theta = tau, k = 4, block, variables y2,y3,ys,yn3,zg,tau,t: 75 basis elements, 22.9 s, max rss 700096 kB; leading monomials sha256 84f401e7fa64f2b7
+p = 2147482291, line g6, chart nr2wt, theta = tau, k = 4, block, variables y2,y3,ys,yn3,zg,tau,t: 75 basis elements, 22.1 s, max rss 698088 kB; leading monomials sha256 84f401e7fa64f2b7
+p = 2147482273, line g6, chart nr2wt, theta = tau, k = 4, block, variables y2,y3,ys,yn3,zg,tau,t: 75 basis elements, 24.3 s, max rss 699196 kB; leading monomials sha256 84f401e7fa64f2b7
+p = 2147482237, line g6, chart nr2wt, theta = tau, k = 4, block, variables y2,y3,ys,yn3,zg,tau,t: 75 basis elements, 28.5 s, max rss 698240 kB; leading monomials sha256 84f401e7fa64f2b7
+p = 2147482223, line g6, chart nr2wt, theta = tau, k = 4, block, variables y2,y3,ys,yn3,zg,tau,t: 75 basis elements, 20.7 s, max rss 698696 kB; leading monomials sha256 84f401e7fa64f2b7
+p = 2147482231, line g6, chart nr2wt, theta = tau, k = 4, block, variables y2,y3,ys,yn3,zg,tau,t: 75 basis elements, 24.0 s, max rss 698088 kB; leading monomials sha256 84f401e7fa64f2b7
+p = 2147482121, line g6, chart nr2wt, theta = tau, k = 4, block, variables y2,y3,ys,yn3,zg,tau,t: 75 basis elements, 24.0 s, max rss 697864 kB; leading monomials sha256 84f401e7fa64f2b7
+p = 2147482093, line g6, chart nr2wt, theta = tau, k = 4, block, variables y2,y3,ys,yn3,zg,tau,t: 75 basis elements, 26.2 s, max rss 701700 kB; leading monomials sha256 84f401e7fa64f2b7
+p = 2147482081, line g6, chart nr2wt, theta = tau, k = 4, block, variables y2,y3,ys,yn3,zg,tau,t: 75 basis elements, 21.9 s, max rss 698720 kB; leading monomials sha256 84f401e7fa64f2b7
+p = 2147482091, line g6, chart nr2wt, theta = tau, k = 4, block, variables y2,y3,ys,yn3,zg,tau,t: 75 basis elements, 24.4 s, max rss 698624 kB; leading monomials sha256 84f401e7fa64f2b7
+p = 2147482063, line g6, chart nr2wt, theta = tau, k = 4, block, variables y2,y3,ys,yn3,zg,tau,t: 75 basis elements, 28.0 s, max rss 698240 kB; leading monomials sha256 84f401e7fa64f2b7
+p = 2147482021, line g6, chart nr2wt, theta = tau, k = 4, block, variables y2,y3,ys,yn3,zg,tau,t: 75 basis elements, 26.4 s, max rss 698760 kB; leading monomials sha256 84f401e7fa64f2b7
+p = 2147481997, line g6, chart nr2wt, theta = tau, k = 4, block, variables y2,y3,ys,yn3,zg,tau,t: 75 basis elements, 27.4 s, max rss 699588 kB; leading monomials sha256 84f401e7fa64f2b7
+families: 75 of 75 present; 13:50
+exact rows: sha256 248c1ead32914174 (local: 248c1ead32914174)
+rows_full.py: 23 rows, 36696 terms -> ../out/M85/FRECON/scr_nr2wt/rows_Q_full.json
+unit nr2wt, theta = tau, k = 4, variables y2,y3,ys,yn3,zg,tau,t, order (dp(6), dp(1)): 75 primes; full basis 75 elements; primes with another set of leading monomials (dropped): []
+   hold-out primes with the common leading monomials: [65521, 65519, 1000003]
+   reconstructed over Q from 72 primes (2232 bits; bound 1116 bits): 17493 terms, largest numerator/denominator 546 bits; failures 0 (must be 0); validated at [65521, 65519, 1000003]
+   denominators of G: prime factors [2, 3, 5, 7, 11, 13, 17, 19, 29, 67, 79, 101, 179, 191, 499, 751, 953, 12011, 67943, 306361031850637921529208283]; divisible by 65521: False, by 65519: False
+   generators of J_k over Q: 23 rows, 25621 terms; terms whose support differs from the rows modulo 2147483629: 0 (must be 0); guard g = 8t^2 + 6t
+   G: sha256 bd0c24c2fd134e7f (of the Singular string)
+Traceback (most recent call last):
+  File "~/orcd/scratch/orch/mhd_m85b/swarm/M85/work/frecon.py", line 132, in <module>
+    out = singular(code, timeout=float(os.environ.get('M85_SING_TMO', 3000)), mem_kb=int(os.environ.get('M85_SING_KB', 5000000)))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/orcd/scratch/orch/mhd_m85b/swarm/M83/work/chartlib.py", line 37, in singular
+    r = subprocess.run('ulimit -v %d; Singular -q' % mem_kb, shell=True, input=code, capture_output=True, text=True, timeout=timeout)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~ line 550, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~ line 1209, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~ line 2116, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+  File "~ line 1253, in _check_timeout
+    raise TimeoutExpired(
+subprocess.TimeoutExpired: Command 'ulimit -v 60000000; Singular -q' timed out after 80000.0 seconds
+== end rc=1 2026-11-25 12:04
+rc=1 end 2026-11-25T12:04:13-05:00
+
