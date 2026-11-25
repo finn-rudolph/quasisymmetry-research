@@ -1,4 +1,4 @@
-Last updated 2026-11-25 09:27 by M88 (Claude Opus 5.5)
+Last updated 2026-11-25 10:27 by M88 (Claude Opus 5.5)
 
 # M88 notes
 
@@ -69,8 +69,20 @@ M61 cluster README/gen.sh, M84 REVIEW addenda, M70 cluster README and Sec. 4, ru
   30468145 (65519); W11H3U 30468146 (pending on the per-user memory limit); asked M91 to make PASSIVE the default.
 - 09:17 T2 gate, ET0 on the line s = 2 (g, s) = (t, 2), 65521, master 4 thr: weighted (WL, gate_inputs.sh) `[1]`
   in 93.7 s, 1.0 GB, max weighted degree 13, max pair list 75.8k, largest matrix 55006 x 77078
-  (`runs/f4_et0_s2_w_65521.txt`). DRL: still at degree 8 with 47k pairs at 153 s of F4 (log ends at 09:20; the
-  first attempt ended without a result line); rerun 09:25 with captured output.
+  (`runs/f4_et0_s2_w_65521.txt`). DRL: OOM-killed at the 3 GB cap after 164 s (journal: oom-kill), F4 at degree 8
+  with 47k pairs (twice). Unfinished, not a result. (msolve's log is block-buffered: a killed run leaves 8 KB.)
+- 09:31 ET0 on the generic line (5 + 3t, 2 + 7t), weighted WP: OOM at 3 GB after 6 min 40 s, at weighted degree
+  17-18 with 88.7k pairs, matrices ~130k x 170k. Unfinished locally -> cluster (rule: lines that do not close in a
+  few GB go to the cluster).
+- 09:33-09:38 THE SPLIT (et0.py --chart, sound for a `[1]`: ET0 = chart e24 (e3_3 = 1/24) u chart e32 (e3_3 = 1/32)
+  u chart main ((24 e3_3 - 1)(32 e3_3 - 1) != 0, five kernel coordinates eliminated; every pivot's factors asserted
+  in {g, s, e3_3 - 1/24, e3_3 - 1/32}); g s != 0 throughout):
+  - generic line: e24 `[1]` 3.1 s / 0.15 GB; e32 `[1]` 9.6 s / 0.26 GB (weights WE);
+  - THE PLANE h = 0: **e24 `[1]` 94.4 s / 0.93 GB; e32 `[1]` 186.8 s / 1.56 GB** (65521, master ws, 4 thr, WE;
+    CLAIM, one prime; `runs/f4_et0e24_plane_w_65521.txt`, `runs/f4_et0e32_plane_w_65521.txt`).
+  - main chart on the generic line (weights WM): OOM at 3 GB after about 6 min of computing (the laptop was
+    suspended 09:39-10:20 in between), weighted degree 15-19, 88k pairs, matrices to 100k x 158k. Unfinished
+    locally -> cluster.
 - Gate inputs: `gate_inputs.sh P OUT` (all line/plane/chart/control inputs; hashes in `runs/gate_inputs_65521.txt`).
 
 ## Dead ends

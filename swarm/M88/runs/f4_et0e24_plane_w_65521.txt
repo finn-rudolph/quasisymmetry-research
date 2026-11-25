@@ -1,0 +1,43 @@
+UNIT (g2, 1 elements); input sha256 82f9b4f53571db9f; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 94.4 s; peak 0.93 GB
+F4 profile of et0e24_plane_w_65521.log (bins of 60 s of F4 real time; a new bin at each new maximal degree)
+   t_real  rounds  deg           sel     pairs  pairs_mx      largest matrix      new     zero
+        0       3    5-6           3       100       100       11 x 31              2        1
+        0       6    6-7          11       106       106       87 x 257             7        4
+        0      12    7-8         136       319       319      785 x 2639           68       68
+        0      22    6-9         406      1089      1089     3706 x 10818         154      252
+        0      22    7-10       1383      3863      3863    11412 x 26089         498      887
+        2      24    8-11       2716      9080      9080    29224 x 56086         764     1958
+       61      93    8-12      14515     55770     55770    77130 x 116912       6025     8510
+       79      83    2-12      19136     11458     58838    97104 x 103730       7646    11528
+       94     112    6-13      12144      6473     19984    87553 x 92708        7059     5096
+totals: 377 rounds, 50450 pairs selected, 22223 new, 28304 zero reductions, F4 real 94 s, cpu 313 s, max degree 13
+largest matrix: 97104 x 103730 at degree 12, F4 real time 79 s
+reduce final basis        1 x 1         100.00%        1 new       0 zero         0.00 | 0.00
+---------------- TIMINGS ----------------
+overall(elapsed)       94.30 sec
+overall(cpu)          312.69 sec
+select                  2.75 sec   2.9%
+symbolic prep.         27.57 sec  29.2%
+update                  7.16 sec   7.6%
+convert                 2.25 sec   2.4%
+linear algebra         53.52 sec  56.7%
+reduce gb               0.00 sec   0.0%
+-----------------------------------------
+---------- COMPUTATIONAL DATA -----------
+size of basis                     1
+#terms in basis                   1
+#pairs reduced                50450
+#GM criterion             247398469
+#redundant elements           22246
+#rows reduced                101055
+#zero reductions              28304
+max. matrix data              97104 x 103730 (0.093%)
+max. symbolic hash table size  2^21
+max. basis hash table size     2^18
+-----------------------------------------
+Grobner basis has a single element
+No solution
+------------------------------------------------------------------------------------
+msolve computation time      94.33 sec (elapsed) / 312.71 sec (cpu)
+msolve output time            0.00 sec (elapsed) /  0.00 sec (cpu)
+msolve overall time          94.33 sec (elapsed) / 312.71 sec (cpu)
