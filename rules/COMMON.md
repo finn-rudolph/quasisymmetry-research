@@ -1,4 +1,4 @@
-Last updated 2026-11-24 13:00 by the orchestrator (Claude Opus 5.5), rules cleanup
+Last updated 2026-11-24 19:19 by the orchestrator (Claude Opus 5.5)
 
 # Rules for every agent (lanes, referees, checkers, orchestrator)
 
@@ -107,6 +107,9 @@ Tags:
   `SW_MEM_GB=<n>` for more memory, one run at a time, up to the RAM available at its start less 1 GB, or 6 GB if that
   is more (check `free -g`). One heavy process at a time. A run stopped by a local limit (timeout, memory) is an
   unfinished run, not a result: report it as unfinished, with what it would need, never as "no answer" or `DEAD`.
+  A script that ends without its answer (a solver's NO ANSWER, a time-out, a failed reconstruction or verification)
+  prints why and exits with a non-zero status (3), so that a cluster job running it ends FAILED, `afternotok` fires
+  and nobody reads it as done.
 - Processes: every agent (lane, referee, checker) kills only its own processes, by PID; never `pkill -f` or a pattern
   kill (it matches other agents' commands).
 - Python: `.venv`, built by `uv sync` from `pyproject.toml` and `uv.lock` (pinned: numpy, scipy, sympy, mpmath,
