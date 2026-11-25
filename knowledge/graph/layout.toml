@@ -1,4 +1,4 @@
-# Last updated 2026-11-24 17:49 by the second referee of the container theorem (Claude Opus 5.5)
+# Last updated 2026-11-25 10:46 by the short referee of M92's prior-art check (Claude Opus 5.5)
 # Layout of the overview rendered by `swarm/sw facts render` (sections, group order, group headings, header).
 # Groups not named here are rendered at the end of the section for the kind of their facts.
 
@@ -136,6 +136,7 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "dc3541db",  # (AX)(ii-a) first target on h0 = 0
   "c4655d1a",  # (AX)(ii-a) first target on 8h0 + g0 = 0
   "b99154b5",  # (AX)(ii-a) on h0 = 0 fails at stage 9 at finitely many g0
+  "5b284e96",  # E_A(R) meets D_ell,0: a certified real E_A jet, end of a real arc of E_T(R) (M92)
   "cec55bc5",  # From a mod-p UNIT to characteristic 0: thick-boundary Nakayama step (M83)
   "2e47fe33",  # Family form of the thick-boundary Nakayama step; etale and reduced-fibre criteria (M85)
 ]

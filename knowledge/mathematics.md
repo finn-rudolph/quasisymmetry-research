@@ -1,4 +1,4 @@
-Last updated 2026-11-24 16:48 by the round-10 close review (Claude Opus 5.5)
+Last updated 2026-11-25 10:50 by the short referee of M92's prior-art check (Claude Opus 5.5)
 
 # Knowledge base: mathematics (approaches and their limits)
 
@@ -333,6 +333,26 @@ Rewrite an entry when its lesson changes; do not append updates.
 - Reopen if: a relation among the five functions on the cover; a grading from the (transversal degree, z-exponent)
   structure that lowers the elimination degree on planes (`rounds/R9/IDEAS.md` I18); a source-preserving contact
   computation that isolates F5 off the crossing (I26); a closure exclusion at a singular fibre (I27).
+
+### K88. The (ii-a) restricted container E_A is E_T's trace on s = 0, not a small set
+- Lesson: Theorem 1 needs the (ii-a) first target only over pi(E_A(R)) cap D_ell,0, but this does not reduce it to a
+  few pointwise tests. Where the stage-9 cover is smooth, rank C = 26 and E_A is finite modulo the free directions, E_A
+  is exactly the closure of E_T on {s = 0, g q != 0}; at a regular real point of E_A two real half-arcs of E_T(R) end.
+  So E_A is about as large as E_T's plane sections, with real points in D_ell,0, and a complete list of pi(E_A(R)) is
+  the same wall as E_T on a plane (K63, K79). Do not brief "compute E_A" (or a census of it) as a small finite job;
+  stage 10 at sample points of E_A(R) decides nothing for Theorem 1 without completeness (as for E_T, K66).
+- Scope: M40's model (M56's Q-model), invariant stage 9, s = 0 in the chart that holds e7_0 (K45). One real point in
+  D_ell,0 certified, and the s -> 0 end of a real arc of E_T(R) ([[5b284e96|E_A(R) meets D_ell,0: a certified real E_A
+  jet, end of a real arc of E_T(R) (M92)]]); the trace statement accepted in outline (its hypotheses checked at that
+  point only). Size: of 120 witness points of E_T over h = 1 tracked to s = 0, 41 ended in E_A (35 converged there,
+  all non-real), 44 on Gamma = {s = 0, q = 0}, 2 at g = 0, 33 unclassified; extrapolated to 183889 points, about 5e4
+  points of E_A on M65's component (heuristic). Not shown: a count, an upper bound, how many real points lie in
+  D_ell,0 (25 candidate arc ends, heuristic), stage 10 at any E_A jet.
+- Evidence: exact (the point and its arc), accepted in outline (the trace), heuristic (the size). Source:
+  `swarm/M92/PRIOR_ART.md`, `swarm/M92/prior/`, `swarm/M92/REVIEW.md` (verdicts 1-3); added 2026-11-25 by the short
+  referee of M92's prior-art check
+- Reopen if: a completeness argument for E_T's plane sections appears (an upper bound or a trace test, K79), or a
+  structure confines pi(E_A(R)) cap D_ell,0 to an enumerable set.
 
 ## Constructions, closed lines, near-axis
 

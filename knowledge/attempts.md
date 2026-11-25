@@ -1,4 +1,4 @@
-Last updated 2026-11-25 09:24 by the short referee of M87's prior-art check (Claude Opus 5.5)
+Last updated 2026-11-25 10:53 by the short referee of M92's prior-art check (Claude Opus 5.5)
 
 # Knowledge base: ledger of attempts per open statement
 
@@ -309,7 +309,7 @@ by that explicit set ([[30948700|Theorem 1, container form: (AX)(i) replaced by 
 Statement: [[f55883cb|(AX)(ii-a) first target]]. The second target (nr2 = 0 => ni2 = 0) is exact over Q (M57).
 Pieces: the plane h0 g0 (8h0 + g0) != 0, the lines h0 = 0 and 8h0 + g0 = 0 (each with g0 != 0). Theorem 1 needs it
 only over pi(E_A(R)) cap D_ell,0 ([[4fdfb117|Theorem 1, restricted container form: pi(E_T(R)) cup (pi(E_A(R)) x
-{0})]], no open input; M89); E_A is not computed (R11 IDEAS I70).
+{0})]], no open input; M89); that set is not empty and E_A is not small (M92 below, K88).
 
 - M31 (round 7): 79 rational slices at stage 10 (mod 65521 and characteristic 0; CLAIM); 21 further points (M27).
 - M27 AXP2 (round 5, ran in round 7): unsplit, (h0, g0) symbolic, stage 10. Stopped: OOM at 96G (100 GB RSS, 65521),
@@ -410,6 +410,13 @@ only over pi(E_A(R)) cap D_ell,0 ([[4fdfb117|Theorem 1, restricted container for
   - Scope: one prime, the line, stratum (a); (c1)-(c3), (u), the plane not addressed. K84.
   - Next: put in the nine answers of `swarm/M85/REVIEW.md` Open ends 2; then one plane probe per difficulty (Open
     ends 3). `swarm/M85/result.md`, `theorem.md`, `REVIEW.md`.
+- M92 (round 11 prior-art check, no lane; the user, 25 Nov): I70, the restricted container E_A at s = 0 (hope: empty
+  or a few points, each tested by stage 10). E_T's branches followed to s = 0 (M81's real arcs, 120 complex witness
+  points from h = 1) and E_A's square system solved at s = 0 in a chart holding e7_0 (K45). Stopped: premise refuted.
+  A real E_A jet in D_ell,0 certified, the end of a real arc of E_T(R) ([[5b284e96|E_A(R) meets D_ell,0: a certified
+  real E_A jet, end of a real arc of E_T(R) (M92)]]); E_A is E_T's trace on s = 0 (outline), about 5e4 complex points
+  (heuristic); a complete list is E_T's plane-section wall (K63, K79). Scope: stage 9, M56's Q-model; stage 10 not
+  tested at any E_A jet. `swarm/M92/PRIOR_ART.md`, `REVIEW.md`; K88.
 - Over Q: no piece. K67 is priced out on chart AN (M72, M82 above); the route under work is M83's and M85's (one
   prime, then the plane; `swarm/M85/REVIEW.md` Open ends 3 for the plane's open strata). 65519 is the second prime of
   every decided piece mod p (h0 = 0 also at 32003, 8h0 + g0 = 0 also at 32009).

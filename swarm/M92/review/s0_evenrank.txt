@@ -1,0 +1,6 @@
+M56 free set {e7_4, e8_*}, point 0 mod 2147483647: s 0: rank 27;  s != 0: rank 28
+M56 free set {e7_4, e8_*}, point 1 mod 2147483647: s 0: rank 27;  s != 0: rank 28
+M56 free set {e7_4, e8_*}, point 2 mod 2147483647: s 0: rank 27;  s != 0: rank 28
+s = 0 free set {e7_0, e8_*}, point 0 mod 2147483647: s 0: rank 28;  s != 0: rank 28
+s = 0 free set {e7_0, e8_*}, point 1 mod 2147483647: s 0: rank 28;  s != 0: rank 28
+s = 0 free set {e7_0, e8_*}, point 2 mod 2147483647: s 0: rank 28;  s != 0: rank 28

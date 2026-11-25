@@ -1,0 +1,7 @@
+Model p=53 L=9: 594 unknowns, 33 even + 30 odd kernel coordinates (8.5s)
+(13, 8, 0) mod 53: free ['e7_0', 'e8_0', 'e8_2', 'e8_5', 'e8_6']; chart A ok, 4 orbits, 337 points
+  orbit deg 334: M independent of the free coordinates: False; (rC, rM, dimPi, (1,-1) in Pi) = [(26, 28, 0, None), (26, 28, 0, None), (26, 28, 0, None), (26, 28, 0, None)]
+  orbit deg 1: M independent of the free coordinates: False; (rC, rM, dimPi, (1,-1) in Pi) = [(26, 28, 0, None), (26, 28, 0, None), (26, 28, 0, None), (26, 28, 0, None)]
+  orbit deg 1: M independent of the free coordinates: False; (rC, rM, dimPi, (1,-1) in Pi) = [(26, 28, 0, None), (26, 28, 0, None), (26, 28, 0, None), (26, 28, 0, None)]
+  orbit deg 1: M independent of the free coordinates: False; (rC, rM, dimPi, (1,-1) in Pi) = [(26, 27, 1, (False, '31')), (26, 27, 1, (False, '31')), (26, 27, 1, (False, '31')), (26, 27, 1, (False, '31'))]
+  orbits with M independent of the free coordinates: 0, dependent: 4

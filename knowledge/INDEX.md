@@ -1,4 +1,4 @@
-Last updated 2026-11-25 09:24 by the short referee of M87's prior-art check (Claude Opus 5.5)
+Last updated 2026-11-25 10:51 by the short referee of M92's prior-art check (Claude Opus 5.5)
 
 # Knowledge base: index (read by every agent at start)
 
@@ -23,7 +23,7 @@ Entry format in the topic files (omit "Reopen if" when it does not apply):
     - Reopen if: <what would make the approach worth trying again>
 
 Rules: rewrite, do not append (no "Update" bullets; history is in git); change the index line with the entry; a new
-entry only when none fits (next free K88); superseded entries are deleted, with a row in `review_log.md` (reason, what
+entry only when none fits (next free K89); superseded entries are deleted, with a row in `review_log.md` (reason, what
 superseded them, the commit that still holds the text); every index line states its scope. Tags: [AX] (AX)-family incl.
 (AX0), (AX_p); [Q5] general case; [sym]; [W] closed lines; [constr]; [real]; [pressure]; [GB] Gröbner/F4; [msolve];
 [cert] over Q; [num]; [census]; [engine] second engines; [cluster]; [tool]; [brief]; [review]; [git].
@@ -91,7 +91,9 @@ superseded them, the commit that still holds the text); every index line states 
   A census is evidence, never proof. K20, K54.
 - Reading jets: a truncated jet looks non-symmetric (free top coefficients; test degrees <= n-2); a solution "point"
   of a reduced jet model can be an affine family (repeat tests at random free coordinates; on a guard locus the family
-  can grow: h = 0 of M40's engine); "the largest root" at one
+  can grow: h = 0 of M40's engine, or change: on s = 0 e7_0 replaces e7_4, so every model that holds e7_4 = 0, i.e.
+  M56's Q-model as in M65's 'ET' and M79's evaluators, and M70's cores, is singular on s = 0 without an error: solve
+  or track to s = 0 only in a chart that holds e7_0, M92); "the largest root" at one
   eps can be a static root, not an escaping one. K26, K45, K47. Closure lemmas: tangent cones compared after
   dehomogenising miss a common tangent along an axis; use Newton polygons. K67.
 - Numerics: float64 at real invariant stage-9 jets gives wrong ranks and spurious sign changes (coefficients up to
@@ -154,6 +156,9 @@ superseded them, the commit that still holds the text); every index line states 
   counts bound no deciding stage (X39), closure off the crossing excludes nothing (X40), odd functionals carry no sign
   (M66), the odd block one stage up has no identity (M74): use it for meaning, subsystems and counts, not as a route
   to (i).
+- K88 [AX][real] The (ii-a) restricted container E_A is E_T's trace on s = 0 (outline): real points in D_ell,0 (one
+  certified, the end of a real arc of E_T(R)), about 5e4 complex points on M65's component (heuristic); listing
+  pi(E_A(R)) is E_T's plane-section wall: not a small finite job (M92).
 
 ## Methods and tools (`methods.md`)
 
@@ -211,7 +216,8 @@ superseded them, the commit that still holds the text); every index line states 
   homogeneous toy (pitfalls above; master untested).
 - K45 [AX] A solution "point" of a reduced jet model can be an affine family (pitfalls above); at invariant stage 9:
   four level-8 directions of ker T_9 and one level-7 direction (M63, exact); Pi and E_T do not depend on them on
-  h g s != 0 (M70, exact); at h = 0 a sixth (e7_5) enters the odd core.
+  h g s != 0 (M70, exact); at h = 0 a sixth (e7_5) enters the odd core; on s = 0 e7_0 replaces e7_4, and models that
+  hold e7_4 = 0 are singular there (M92, CLAIM).
 - K46 [num][real] Real invariant stage-9 jets: exact Q-models at multiprecision points, Krawczyk at 2000 bits (M56);
   a second model by a parametric Krawczyk (parameters in the box, not at the midpoint) with exact invariants matched
   (M65); over C float64 in M70's kernel form (raw system: column scaling, fails near s = 0), complex Krawczyk at 400
@@ -226,7 +232,8 @@ superseded them, the commit that still holds the text); every index line states 
   in family form (t a ring variable: one basis over Q, or Lemma E / Lemma R), which leaves no exceptional class but the
   roots of D (theta = product removes them at corners); no block-order reconstructions; every residue class counts.
 - K54 [census] F_p census of every point at 15-25 primes with a positive control locates exceptional parameters
-  (a known non-empty finite set showed points at 7 of 21 primes); evidence only, blind to rarely-fixed Galois orbits;
+  (a known non-empty finite set showed points at 7 of 21 primes); evidence only, blind to rarely-fixed Galois orbits,
+  counts about one point per Q-component whatever the degree (never a size);
   at p = 43, 47 a third of CORE10's stage-9 fibres degenerate (escape cone, branch locus; monodromy S_536; M68).
 - K55 [AX] (AX) is odd-even symmetric in (h0, g0, s0) (exact): the mirror z -> -z; +- pairs, even line eliminants.
 - K56 [cert] Generic lower bound of a local length: a rational dual basis verified as identities (M49).

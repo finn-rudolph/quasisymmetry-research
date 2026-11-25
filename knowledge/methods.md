@@ -1,4 +1,4 @@
-Last updated 2026-11-25 09:24 by the short referee of M87's prior-art check (Claude Opus 5.5)
+Last updated 2026-11-25 10:48 by the short referee of M92's prior-art check (Claude Opus 5.5)
 
 # Knowledge base: methods and tools
 
@@ -240,13 +240,14 @@ formats: `qslib/README.md`.
   shear, flux Hessian, sigma' (S1, M32)]] (f), `swarm/S1/REVIEW.md` verdict 10; added 2026-11-19 by the referee of
   M41; rewritten 2026-11-23 by the referee of S1
 
-### K45. In a reduced jet model a solution "point" can be a family
+### K45. In a reduced jet model a solution "point" can be a family, and on guard loci the family changes
 - Lesson: After constant-pivot elimination of the invariant stage-9 system, five even kernel coordinates of levels 7-8
   occur in no condition. Each solution "point" is therefore a 5-dimensional affine family of jets, and two of these
   coordinates enter the linearised odd matrix M. A pointwise test that sets them to 0 speaks for the family only after
   a check that the tested quantity does not depend on them: prove it on the parameters' chart, or keep the free
   coordinates as unknowns or repeat the test at random values of them. Re-check on every guard locus: there the family
-  can grow and a coordinate can enter the test.
+  can grow, a coordinate can enter the test, or the free set itself changes, and then a model that holds the generic
+  free coordinates at 0 is singular on the locus (no error message: Newton stalls or a tracker dies near it).
 - Scope: M40 `m40_point.full_point` (default 0), and likewise M32's det M. e7_4 and e8_6 enter the columns Pp, q11,
   o3_3 of M. What the five are (M63, exact, every jet with h g != 0): the four even level-8 directions of ker T_9 and
   one level-7 direction ([[584ee5f0|Fibre directions are triangular in the z-exponent, stages 9-11 (M63)]]); the
@@ -256,9 +257,19 @@ formats: `qslib/README.md`.
   K45 for Pi (M70)]]). At h = 0 the family has six members (e7_5 joins) and e7_5 enters the odd core N0
   ([[841e645a|M40's model on the guard plane h = 0 (M70)]]); whether Pi depends on it is not known (rank N0 was
   constant in e7_5 at the 26 F_31-rational jets of h = 0), so E_T at h = 0 keeps e7_5 as an unknown (M70's ET0).
+  On s = 0 the free set is {e7_0, e8_0, e8_2, e8_5, e8_6} (M40's reduction at s = 0), not {e7_4, ...}: the 28 x 28
+  even Jacobian in M56's non-free coordinates has rank 27 on s = 0 and 28 off it, and rank 28 in the s = 0 coordinates
+  (exact mod 2^31 - 1 at random points and float SVD, M92). So M56's Q-model with e7_4 = 0 (M65's 'ET', M79's
+  evaluators, M56's tracker) is singular on s = 0 and ill-conditioned near it (M70's kernel form: condition ~ s^-4
+  where q != 0), and M70's cores hold on h g s != 0 only; at s = 0 hold e7_0 instead (`swarm/M92/prior/ea_newton0.py`,
+  `swarm/M92/review/ea_cert.py`: regular, Krawczyk-certified at a real E_A jet). Whether Pi depends on the free
+  coordinates at s = 0 is open (rank C and rank M unchanged at every orbit of five slices mod 53 and 65521, the
+  direction of Pi at three F_53-rational jets only). M40's own engine reduces at s = 0 and is not affected.
 - Evidence: exact (M70 on M56's Q-model: REVIEW verdicts 3, 5; M63 REVIEW verdicts 6-7); mod p at sample orbits
-  before (M40's referee). Source: `swarm/M40/REVIEW.md`, `swarm/M63/REVIEW.md`, `swarm/M70/REVIEW.md` (verdict 5,
-  Errors 4); added 2026-11-19 by the referee of M40; rewritten 2026-11-24 by the round-10 close review
+  before (M40's referee); s = 0: CLAIM (mod p at random points and slices) and numerical. Source: `swarm/M40/REVIEW.md`,
+  `swarm/M63/REVIEW.md`, `swarm/M70/REVIEW.md` (verdict 5, Errors 4), `swarm/M92/PRIOR_ART.md` (T5),
+  `swarm/M92/REVIEW.md` (verdict 4); added 2026-11-19 by the referee of M40; rewritten 2026-11-25 by the short referee
+  of M92's prior-art check
 
 ## Gröbner bases, msolve, Singular
 
@@ -948,13 +959,17 @@ formats: `qslib/README.md`.
   line) or a non-reduced fibre (about 0.8/p); at 65521 one point in 200 (M68). The cover's monodromy group is S_536
   ([[13abce5a|Monodromy of the stage-9 cover of (AX)(i) is S_536 (M68)]]), so an F_p-point carries an F_p-rational
   stage-9 jet with probability about 1 - 1/e. Measure the fibre degree per prime and per point before reading hits or
-  labelling fibres as generic. A census cannot size a plane section: the censuses saw O(1) points of E_T per plane,
-  while its component through M65's real jet has at least 183889 points over h = 1 (M79, numerical; K79).
+  labelling fibres as generic. A census counts F_p-rational points: on average about one per Q-irreducible component
+  of a finite set (Chebotarev, Burnside), whatever its degree. So it cannot size a set or a plane section (the
+  censuses saw O(1) points of E_T per plane, while its component through M65's real jet has at least 183889 points
+  over h = 1, M79, numerical; K79), and a partial census at one prime says little about emptiness (M40's census of
+  913 of the 2756 points of s = 0 mod 53 saw no point of E_A, which has a certified real point and of the order of
+  1e4-1e5 complex ones; M92, K88).
 - Evidence: CLAIM mod p (census), heuristic (reading); the monodromy exact, accepted in outline. Source: M41
   `result.md`, `census.py`, `REVIEW.md`; `rounds/R8/RESULTS_REVIEW.md` item 1; `swarm/M67/PRIOR_ART.md` (bad primes),
   `swarm/M67/REVIEW.md` (verdicts 5-6); `swarm/M68/PRIOR_ART.md` T1-T4, `swarm/M68/REVIEW.md` (verdicts 1-5);
-  `swarm/M79/REVIEW.md` (verdict 1); added 2026-11-19 by the referee of M41; rewritten 2026-11-23 by the referee of
-  M79
+  `swarm/M79/REVIEW.md` (verdict 1), `swarm/M92/REVIEW.md` (verdict 5); added 2026-11-19 by the referee of M41;
+  rewritten 2026-11-25 by the short referee of M92's prior-art check
 
 ## Numerics
 

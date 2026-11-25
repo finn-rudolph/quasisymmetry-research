@@ -1,4 +1,4 @@
-Last updated 2026-11-25 09:24 by the short referee of M87's prior-art check (Claude Opus 5.5)
+Last updated 2026-11-25 10:54 by the short referee of M92's prior-art check (Claude Opus 5.5)
 
 # Round 11: ideas and unexplained regularities
 
@@ -132,11 +132,15 @@ I71 are open ends of a round-10 referee that had no entry. New ideas start at I7
 - Idea: by M40 Cor. 2.1 (b) (ae63ff29) the first target can fail only over pi(E_A), E_A = {invariant stage-9 y over
   (h, g, 0), q(y) != 0, (1, -1) in Pi(y)}: two conditions on a 2-fold, so expected finite.
 - Why still promising: a finite container would turn the first target into finitely many points, each tested by
-  stage 10 as M81 did on E_T(R); M40's census of F_53^2 found no point (CLAIM). The container step is a fact (M89):
-  Theorem 1 needs the first target only over pi(E_A(R)) cap D_ell,0 (4fdfb117, exact | ACCEPTED, no open input).
+  stage 10 as M81 did on E_T(R); M40's census of 913 of the 2756 points of s = 0 mod 53 found none (CLAIM). The
+  container step is a fact (M89): Theorem 1 needs the first target only over pi(E_A(R)) cap D_ell,0 (4fdfb117, exact |
+  ACCEPTED, no open input).
 - First test: E_A at s = 0 on one line h = const mod a large prime with M40's engine (M70's cores hold only on
   h g s != 0), then the plane mod p on the cluster; count its points.
-- State: open.
+- State: did not work (M92's prior-art check, 25 Nov; no lane, the user's decision; `swarm/M92/PRIOR_ART.md`,
+  `swarm/M92/REVIEW.md`): pi(E_A(R)) cap D_ell,0 is not empty (a certified real E_A jet, 5b284e96), and E_A is E_T's
+  trace on s = 0, of the order of 1e4-1e5 points (outline and heuristic; K88), so a complete list is E_T's
+  plane-section wall. Not done: stage 10 at the certified jet (M63's five functionals; about an hour).
 
 ### I71. Two small open ends of the container theorem (source: `rounds/R10/container_theorem.md` verdicts 3-4)
 

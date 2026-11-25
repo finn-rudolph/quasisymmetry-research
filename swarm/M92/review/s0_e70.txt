@@ -1,0 +1,2 @@
+e7_0: even conditions: 14 terms contain it, 3 of them without ps (and e8_* = 0) in 3 conditions; odd matrix: 17 terms, 11 without ps
+e7_4: even conditions: 19 terms contain it, 13 of them without ps (and e8_* = 0) in 7 conditions; odd matrix: 14 terms, 11 without ps
