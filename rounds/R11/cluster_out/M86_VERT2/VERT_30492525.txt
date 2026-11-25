@@ -1,0 +1,22 @@
+cluster_out.py copy of job 30492525 (request M86/VERT2), 11-25 13:46 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30492525|M86-VERT2-65521|mit_preemptable|COMPLETED|0:0|00:00:28|06:00:00|2026-11-25T13:43:42|2026-11-25T13:44:10|0|node1319|4|64G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/M86/VERT/vert2_65521.out
+30492525.batch|batch||COMPLETED|0:0|00:00:28||2026-11-25T13:43:42|2026-11-25T13:44:10||node1319|4||140352K||
+30492525.extern|extern||COMPLETED|0:0|00:00:28||2026-11-25T13:43:42|2026-11-25T13:44:10||node1319|4||||
+
+== Slurm log vert2_65521.out (1507 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/M86/VERT/vert2_65521.out
+host node1319 job 30492525 restart 0 start 2026-11-25T13:43:44-05:00 checkout bb7d8684+dirty: M86_SCRATCH=../out/M86/VERT/scr_deg_65521 swarm/M86/cluster/job.sh vert2 65521 nr3wt 5 3 16 40000 y2
+== M86 job.sh vert2 65521 nr3wt 5 3 16 40000 y2; 2026-11-25 13:43; msolve ~
+input: sha256 1ac4ce6cdf43872d (65521: 1ac4ce6cdf43872d; 65519: 0f09dbe751965591)
+== vert2.py: p = 65521, chart nr3wt, Jbar_2 = Ibar + (tau^2) + guard, order y2,y3,ys,yn2,zg,tau,t (degrevlex): msolve cached answer of an earlier run on the identical input (96 elements; ../out/M86/VERT/scr_deg_65521/Jk_nr3wt_k2_65521.ms.out)
+== vert2.py: p = 65521, chart nr3wt, Jbar_5 = Ibar + (tau^5) + guard, order y2,y3,ys,yn2,zg,tau,t (degrevlex): msolve cached answer of an earlier run on the identical input (120 elements; ../out/M86/VERT/scr_deg_65521/Jk_nr3wt_k5_65521.ms.out)
+   Singular 4.4.1, 25 s. Jbar_5: elements, dim, mult = 120 2 62;  Sat = (Jbar_5 : (t - t0)^e), e = 1: elements, dim, mult = 112 2 60
+   support of the (t - t0)-torsion Gamma = Sat/Jbar_5, t0 = 3: An = (Jbar_5 : Sat): dim, mult = 2 2; minimal primes:
+         [dim, mult] [2,2] t-3,tau,zg+728,yn2,y2^2-32756*y3
+   B0 = ((Ibar + tau^2) : tau) + (t - t0): dim, mult = 1 2
+   TEST (V2): (Jbar_5 : B0) ∩ Sat = Jbar_5: 1   [1: no vertical associated prime over t0 lies in BB_1; 0: some do, inside V(A2): dim, mult = -1 0]
+   y2 is a nonzerodivisor on Gamma ((Jbar_5 : y2) ∩ Sat = Jbar_5): 1
+rc=0 end 2026-11-25T13:44:10-05:00
+
