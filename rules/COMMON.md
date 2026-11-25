@@ -1,4 +1,4 @@
-Last updated 2026-11-25 09:05 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-25 13:54 by the orchestrator (Claude Opus 5.5)
 
 # Rules for every agent (lanes, referees, checkers, orchestrator)
 
@@ -94,7 +94,7 @@ Tags:
   for all parameters needs the parameters symbolic (or an argument): when the symbolic run is not `[1]`, eliminate to
   the parameters (`-e`) and test the exceptional values one stage higher.
 - Exact certificates over Q: parameter lifts (Singular `lift`), straight-line programs, two independent checkers;
-  characteristic 0 (`-P 0`) is evidence, not a certificate. msolve 0.11 `-S` does not saturate (K44): saturate with
+  characteristic 0 (`-P 0`) is evidence, not a certificate. msolve `-S` does not reliably saturate (K44; 0.11.0 and master): saturate with
   an explicit inverse (Rabinowitsch).
 - Locally, two symbolic parameters at stage 10 usually exceed 3 GB within minutes: such runs go to the cluster.
 

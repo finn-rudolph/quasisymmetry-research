@@ -1,4 +1,4 @@
-Last updated 2026-11-25 12:03 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-25 13:54 by the orchestrator (Claude Opus 5.5)
 
 # Cluster rules (orchestrator only)
 
@@ -72,9 +72,10 @@ Lanes request jobs as in `rules/LANE.md` (Cluster requests). This file is how th
   binary only after it has passed the master suite (lane M91: master against 0.11.0 on systems with known answers;
   K81), per binary (each CPU type has its own build, `~/opt/msolve-master-{v3,spr,znver4}` and the workstation's)
   and again after any rebuild; 0.11.0 stays installed as the suite's reference. The suite cannot see scale (runs of
-  100+ GB): a decisive mod-p step gets a second prime. Until the drivers default to master (M91), select it with
-  `swarm/M84/cluster/with_master.sh <command>` inside `shell_job.sbatch` or `MSOLVE_VER=master` with the
-  checkpointing driver. Record the binary path (master's `msolve -V` prints 0.11.0); for `-e` runs set `--elim-drl`
+  100+ GB): a decisive mod-p step gets a second prime. `qslib.msolve` and the drivers use the node's admitted master
+  build by default (`python -m qslib.msolve which`; registry `qslib/msolve_passes.jsonl`) and refuse an unadmitted one
+  (exit 5); name 0.11.0 explicitly where it is wanted (`MSOLVE_VER=0.11.0`, `executable=`). A checkpoint directory
+  started before 25 Nov is continued only with `MSOLVE_VER` given (exit 4). Record the binary path (master's `msolve -V` prints 0.11.0); for `-e` runs set `--elim-drl`
   explicitly (`--elim-drl 0` is 0.11.0's computation). Lint every input: master still misreads some forms silently
   (`qslib/README.md`, "msolve format pitfalls").
 - After submitting: a `SUB` row in `rounds/<current>/JOBS.md` (request, job IDs, resources) and, for a lane, a
