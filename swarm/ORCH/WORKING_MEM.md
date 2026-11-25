@@ -1,4 +1,4 @@
-Last updated 2026-11-25 07:37 by the orchestrator (Claude Opus 5.5), session of 25 Nov
+Last updated 2026-11-25 08:23 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -28,8 +28,7 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
   after repeated walls); a prior-art check and brief before a new lane (ORCH.md, A lane's life, 2); the referee at the
   end; an unfinished lane is resumed or followed up on the referee's word. Usage of every lane and referee into LANES.md.
 - Cluster: free; lanes request freely and pause for the answers; submit their ASK lines at once (16-32 cores, up to
-  380 GB, 48 h; master + DMTCP for long runs; master is trusted like 0.11.0 for builds that passed
-  M91's suite (rules/CLUSTER.md), no 0.11.0 cross-check). Exclude node1305, node4802, node4803, node4100-c1, node5702-c1, node5800-c1 (the drivers do). A decisive OUT row
+  380 GB, 48 h; msolve: rules/CLUSTER.md; DMTCP for long runs). Exclude node1305, node4802, node4803, node4100-c1, node5702-c1, node5800-c1 (the drivers do). A decisive OUT row
   gets its cluster-result check promptly (round 10's lesson: the chart AN plane waited 1.5 days). A script that ends
   without its answer exits 3 (COMMON.md); older pinned worktrees (e.g. mhd_m85a at 44f643d) still exit 0 on NO
   ANSWER: read the log, not the Slurm state.
@@ -58,9 +57,9 @@ two primes (checked 25 Nov), missing only over Q. **Running (the user's go, 25 N
    swarm/M87 and swarm/M88. Read them critically, show the user (kind of lane, models: M87 Fable, M88 Opus), commit.
 3. **M89** (Opus xhigh, cores 8-11): referee reading of ref_u2jet_sym.py, grades e78f3c05's s0 != 0 case; the I71
    candidate fact. Review the diff, commit.
-5. **M91** (Opus xhigh, cores 16-19, launched 08:17; `swarm/M91/MISSION.md`): the msolve master suite (the user's
-   policy: master trusted like 0.11.0 per build that passed it). Needs the user's dnf install of gmp-devel,
-   mpfr-devel, flint-devel, autoconf, automake, libtool for the local build; then its per-CPU cluster request. The
+5. **M91** (Opus xhigh, cores 16-19, launched 08:17; `swarm/M91/MISSION.md`): the msolve master suite, and
+   master as the tooling's default build, used only after the suite passed (scope added 25 Nov; toolchain installed
+   by the user); then its per-CPU cluster request. The
    orchestrator's own runs use cores free of lanes meanwhile (8-11 after M89).
 4. **M61's referee** (Opus xhigh, cores 12-15): M61 ended 25 Nov (plane `[1]` at both primes, checked); decides
    3bf648c8's stratum (u) dependency. Review the diff, LANES.md usage, commit.

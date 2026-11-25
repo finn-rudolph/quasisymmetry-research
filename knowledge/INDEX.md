@@ -74,7 +74,7 @@ superseded them, the commit that still holds the text); every index line states 
 - Cluster jobs: "COMPLETED" can hold empty answers (internal timeouts, drivers that go on after an OOM, a wrapper that
   swallows the exit status); check a driver's target list against the statement; a job chained with `afterany` on a
   check also runs when the check failed (test for "CHECK OK"). Which engine computed: msolve master answers `-V` with
-  0.11.0 (record build and binary: `Run.summary()`; master is trusted only for builds that passed M91's suite). msolve's `-P 1`
+  0.11.0 (record build and binary: `Run.summary()`). msolve's `-P 1`
   output has a minus sign, reordered and added variables, and the radical's eliminant: `Answer.parametrization()`
   (K85). The checkpoint driver refuses another command on an existing `<outdir>/<tag>` (exit 4), but a directory
   started before 11-23 21:31 restores the old run whatever input, options or build a resubmission gives (one tag per
@@ -239,8 +239,7 @@ superseded them, the commit that still holds the text); every index line states 
   memory; node timings vary 1.6x; checked job logs); judge by CPU time; second prime in (2^15, 2^16) for `-l 44`.
 - K81 [msolve][cluster] msolve master 0ae16f24: the same F4 run 4-6x faster on two lines, 3-6x on the IIA10W plane (two
   primes, checked), +30-65 % memory (symbolic preprocessing 19-25x); outranks the trace and a fork; `-V` says 0.11.0;
-  `--elim-drl` on for `-e` (`run_msolve(elim_drl=0)`); record the build with `Run.summary()`; trusted like 0.11.0 for
-  builds that pass the master suite (M91, `rules/CLUSTER.md`).
+  `--elim-drl` on for `-e` (`run_msolve(elim_drl=0)`); record the build with `Run.summary()`.
 - K82 [msolve][cluster] DMTCP checkpoints restore msolve exactly (2 tests, 4 threads, 0.11.0), same CPU type only;
   one `<tag>` per command (refused otherwise, except in directories older than 11-23 21:31); images as large as
   msolve's memory (132 GB at plane size, counted in Slurm's peak).

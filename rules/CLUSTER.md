@@ -1,4 +1,4 @@
-Last updated 2026-11-25 08:16 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-25 08:23 by the orchestrator (Claude Opus 5.5)
 
 # Cluster rules (orchestrator only)
 
@@ -14,7 +14,7 @@ Lanes request jobs as in `rules/LANE.md` (Cluster requests). This file is how th
 - Orchestrator checkout: `~/orcd/scratch/orch/mhd` (branch `swarm`). Before every submission push the lanes' commits,
   then `git pull -q --ff-only origin swarm` there: a job runs the scripts the checkout holds at its start. Inputs
   `~/orcd/scratch/orch/in/`, outputs `~/orcd/scratch/orch/out/<lane>/`. Conda env `qs` (python-flint, sympy, numpy,
-  scipy, Singular); msolve 0.11 builds in `~/opt` (picked per CPU by the drivers).
+  scipy, Singular); msolve builds in `~/opt`, one per CPU type (picked by the drivers): master and 0.11.0.
 - Strip user names and home paths from anything copied into the repository:
   `sed -E 's#/home/[^ ]*#~#g; s#/orcd/scratch/orcd/[0-9]+/[a-z0-9]+#~/orcd/scratch#g'`.
 
@@ -67,19 +67,16 @@ Lanes request jobs as in `rules/LANE.md` (Cluster requests). This file is how th
   type: restrict the nodes if the run matters. One `<outdir>/<tag>` per command (the driver refuses another command
   there, exit 4). Lint the input first; the driver does not parse the answer: read it with `python -m qslib.msolve
   answer <tag>.answer --mode g2`. Delete `<tag>.ckpt/` after the run.
-- msolve master (`~/opt/msolve-master-<cpu>`, commit 0ae16f24) is 4-6x faster than 0.11.0 on our inputs (K81): use
-  it for new long F_p runs, through `swarm/M84/cluster/with_master.sh <command>` inside `shell_job.sbatch` or
-  `MSOLVE_VER=master` with the checkpointing driver.
-- **Master is trusted like 0.11.0** (the user's decision): its answers change facts without a 0.11.0 run, for a build
-  of commit 0ae16f24 that has passed the master suite (lane M91: master against 0.11.0 on our own systems with known
-  answers, units and non-units, whole reduced bases compared; pass table in K81). The suite runs per build: each CPU
-  type has its own binary (`~/opt/msolve-master-{v3,spr,znver4}`, and the workstation's). A rebuild or another
-  commit reruns the suite before its first use. Until a build has passed, its answers wait for the suite (not for a
-  0.11.0 run). Reason: master ran the same F4 computation in every comparison (K81), while the 0.11.0 cross-check cost
-  about 6x the master run and held results back for days. What the suite cannot see is scale (runs of 100+ GB): a
-  decisive mod-p step still gets its second prime (on master is fine). Record the binary path (master's `msolve -V`
-  prints 0.11.0); for `-e` runs set `--elim-drl` explicitly (`--elim-drl 0` is 0.11.0's computation). Lint as for
-  0.11.0: master still misreads some forms silently (`qslib/README.md`, "msolve format pitfalls").
+- **msolve master (commit 0ae16f24) is the build for every run**, trusted like a release: 4-6x faster than 0.11.0
+  on our inputs and the same F4 computation (K81), so its answers need no 0.11.0 run. The tooling uses a master
+  binary only after it has passed the master suite (lane M91: master against 0.11.0 on systems with known answers;
+  K81), per binary (each CPU type has its own build, `~/opt/msolve-master-{v3,spr,znver4}` and the workstation's)
+  and again after any rebuild; 0.11.0 stays installed as the suite's reference. The suite cannot see scale (runs of
+  100+ GB): a decisive mod-p step gets a second prime. Until the drivers default to master (M91), select it with
+  `swarm/M84/cluster/with_master.sh <command>` inside `shell_job.sbatch` or `MSOLVE_VER=master` with the
+  checkpointing driver. Record the binary path (master's `msolve -V` prints 0.11.0); for `-e` runs set `--elim-drl`
+  explicitly (`--elim-drl 0` is 0.11.0's computation). Lint every input: master still misreads some forms silently
+  (`qslib/README.md`, "msolve format pitfalls").
 - After submitting: a `SUB` row in `rounds/<current>/JOBS.md` (request, job IDs, resources) and, for a lane, a
   bulletin line with the IDs. When a job ends: read its output on the cluster; `swarm/ORCH/cluster_out.py
   <lane>/<request> <job IDs> [-o <dir under out/>]` drafts the `OUT` row (sacct state, times, restarts, batch peak

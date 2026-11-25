@@ -345,7 +345,7 @@ formats: `qslib/README.md`.
   master); linear algebra 1.0-1.2x; memory +30-38 % on the lines, +65 % on the plane. It gave more than the algorithms
   assessment's higher-ranked trace (K83: no gain) and took the cheap half of a fork (parallel preprocessing is
   upstream; a prime-field trace is about 2 person-days, not worth it now; `rounds/R10/algorithms/README.md` Sec. 5,
-  `INFRA.md` Sec. 5). With checkpoints (K82) it is the solver for new long F_p runs. A constant factor moves no wall:
+  `INFRA.md` Sec. 5). It is the build for every run (`rules/CLUSTER.md`), with checkpoints (K82) for long ones. A constant factor moves no wall:
   formulation stays first (K18).
   - Master's `msolve -V` prints 0.11.0: record the build and the binary. `qslib.msolve.msolve_version` reports a
     build whose help lists `--elim-drl` as '0.11.0+dev' (so the pitfall tests pinned to 0.11.0 skip it); since M90

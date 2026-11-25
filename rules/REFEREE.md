@@ -1,4 +1,4 @@
-Last updated 2026-11-25 08:16 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-25 08:23 by the orchestrator (Claude Opus 5.5)
 
 # Rules for referees and checkers
 
@@ -46,8 +46,7 @@ Input: the job's logs and answers (on the cluster or copied into `rounds/<curren
 `rounds/<current>/JOBS.md`, the lane's `cluster/README.md` (what the job means), the generator. Check that the input
 the job solved is the one the generator writes (hash); that the code that ran is the submitted one (a restarted job
 runs the checkout of its restart: compare the commit that `shell_job.sbatch` logs at every start); that the answer
-is read correctly (unit, basis, no answer; lint, guards, prime; an answer from msolve master counts like 0.11.0's if
-its build has passed the master suite, `rules/CLUSTER.md`); and what it means for the statement. Write a dated addendum at the end of the lane's
+is read correctly (unit, basis, no answer; lint, guards, prime); and what it means for the statement. Write a dated addendum at the end of the lane's
 `REVIEW.md` (a few lines: reading, checks done, grade, the facts changed) and make the graph changes and the
 attempts-ledger line yourself (`swarm/sw facts check` must pass). About 20 minutes; several results may be checked
 together.
