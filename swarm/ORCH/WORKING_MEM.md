@@ -1,4 +1,4 @@
-Last updated 2026-11-25 08:38 by the orchestrator (Claude Opus 5.5), session of 25 Nov
+Last updated 2026-11-25 09:06 by the orchestrator (Claude Opus 5.5), session of 25 Nov
 
 # Orchestrator working memory
 
@@ -48,7 +48,10 @@ Round 11 opened 24 Nov 17:24. Round 10's close, the clean-ups and M90 are DONE. 
 (container theorem 30948700 ACCEPTED; E_T open); (ii-a)'s first target f55883cb is now decided mod p in every piece at
 two primes (checked 25 Nov), missing only over Q. New fact 4fdfb117 (M89): Theorem 1 holds off pi(E_T(R)) u
 (pi(E_A(R)) x {0}) with no open input, so the first target matters only over pi(E_A(R)) (E_A never computed: M92).
-**Running (25 Nov):**
+**Running (25 Nov):** (at 08:55 a global OOM on the workstation, 15 GB, stopped the session and all agents; all
+five resumed by SendMessage at 09:10; fix d38977e: sw runs share swarm.slice, 9 GB in total; COMMON.md: every
+computation through `swarm/sw run`. The cluster is at its per-user memory limit (about 4 TB running): 380G jobs wait
+on QOSMaxMemoryPerUser; X41's six jobs hold 288 GB and nothing waits on them: cancelling needs the user's go.)
 
 1. **M86** (Fable xhigh, cores 0-3; `swarm/M86/MISSION.md`): the class t = 3 on g0 = 6 at 65521 from M85's nine
    cluster answers (2 of 9 in: FRECON3 utT, FRECON2 a2vwt HOLD), meanwhile Lemma R with lengths (I66) in general form.
