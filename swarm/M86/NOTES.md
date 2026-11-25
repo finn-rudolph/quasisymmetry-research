@@ -1,30 +1,43 @@
-Last updated 2026-11-25 12:27 by M86 (Claude Fable 5.2)
+Last updated 2026-11-25 13:13 by M86 (Claude Fable 5.2)
 
 # M86 notes (memory of the lane; read with MISSION.md)
 
-**Status (2026-11-25 10:40): PAUSED for three of M85's cluster answers (FRECON nr2wt, FRECON2 nr3wt, FRECON2 Z2). Everything else
-that item 3 needs is in hand: cut and cvt are closed at the class t = 3 mod v by a new route (`theorem.md` Sec. 3)
-that needs neither CERTP nor RADP; its mod-p hypotheses hold at 65521 and 65519. Lemma R with lengths is written in
-general form (`theorem.md` Sec. 1-2). Nothing is refereed. No local run is going.**
+**Status (2026-11-25 13:13): PAUSED for cluster answers: M86/VERT (nr3wt; or M85/FRECON2 nr3wt 30370912 instead) and
+M85/FRECON2 Z2 (30370917). Closed at t = 3 mod v so far (CLAIM): a3vwt, crt, Bs, Bn void (M85), a2vwt (FRECON2), cut and
+cvt (Proposition K, `theorem.md` Sec. 3), nr2wt (Corollary V0, `theorem.md` Sec. 4). Open: nr3wt, Z2. Lemma R with
+lengths is written in general form (`theorem.md` Sec. 1-2). Nothing is refereed. No local run is going.**
 
 ## RESUME HERE
 
-1. For each of the three answers (rows `grep -n 'M85/' rounds/R11/JOBS.md`; logs `rounds/R11/cluster_out/M85_*/`):
-   check input hash 1ac4ce6cdf43872d (65521), exact rows 248c1ead32914174, the checkout, "dropped: []", hold-outs
-   65521 and 65519, failures 0, G0 1, G2 0 of 25, G1 1/1, the two (G'3) lines clean, the line
-   "FRECON <unit> k=<k>: (T2) in family form HOLDS at 65521 and 65519". Enter it in the table "Answers".
-   - HOLDS for all three: item 3 is answered YES (table "Item 3 per unit"); write `result.md`, sync, stop.
-   - "RECONSTRUCTION FAILED" or a Singular time-out: unfinished; ask for the rerun with 150 primes in the same
-     scratch (M85 result Sec. 6) and pause again. For Z2 a fallback without a basis over Q: Corollary T of
-     `theorem.md` Sec. 1 at the triple corner (transfer of p-regularity from the neighbouring units along the
-     associated primes of Ibar + T there); not started.
-   - 65521 among the dropped primes or a (G'3) failure: p is a bad prime of that unit's basis: that would be the
-     concrete obstruction of item 3 (K84, "Reopen if"); report it.
-2. `result.md` must contain: the per-unit table below; Lemma L and Sec. 3 of `theorem.md` as the lemmas for the
-   referee; what failed (list "Dead ends"); the costs (below); "What this says about the structure"; Next steps with
-   the three plane probes of M85 REVIEW Open ends 3 and their cost; the observation on t0 = 27/5.
-3. CERTP utP/vtP and RADP: not needed (`cluster/README.md`). If one arrives: CERTP "D(3) != 0" is a second method
-   for (K1); RADP "1" is consistent, "0" contradicts nothing.
+1. **nr3wt** (k = 5). Either answer decides it:
+   - M86/VERT (`cluster/README.md`; four jobs, one finished job per prime is enough): the line
+     "(Jbar_5 : (t - t0)) = Jbar_5 on the whole chart (no (t - t0)-torsion): 1" at 65521 (and 65519): nr3wt is
+     closed at t = 3 mod v by Corollary V0 with M83's D = 1 (cluster 30349429) and M83's basis over Q(t)
+     (`swarm/M83/runs/trecon_nr3wt_k5.txt`: 23 elements, G1 1/1, G2 0 of 24, no denominator divisible by either prime).
+     "...: 0": read "A0 + BB1 ... unit": unit 1 => (V2) holds; then compute (V3): the basis over Q of Ibar + tau with t a
+     variable for nr3wt (M85's `work/frecon.py` with k = 1, through a small python wrapper under `swarm/sw run`,
+     scratch in `swarm/M86/scratch`; a3vwt's took 3 s of Singular). unit 0: the vertical associated primes inside BB_1
+     (the axis over t = 3, order 5) are the place where the method needs something new; then FRECON2 decides.
+   - M85/FRECON2 nr3wt 30370912: the line "FRECON nr3wt k=5: (T2) in family form HOLDS at 65521 and 65519" (checks as
+     in item 2).
+2. **Z2**: M85/FRECON2 Z2 30370917. Check input hash 1ac4ce6cdf43872d (65521), exact rows 248c1ead32914174, the
+   checkout, "dropped: []", hold-outs 65521 and 65519, failures 0, G0 1, G2 0 of 25, G1 1/1, the two (G'3) lines
+   clean, and the line "FRECON Z2 k=1: (T2) in family form HOLDS at 65521 and 65519". Z2's (T1f): D(3) = 49 != 0
+   (cluster 30349452, 65521 only).
+   - "RECONSTRUCTION FAILED" or a Singular time-out: unfinished: ask for the rerun (150 primes; longer Singular limit).
+     No lighter route is known for Z2: Corollary V0 would need a basis over Q(t) of Ibar + T in the chart Z2 (never
+     computed: M83's block-order families ran out of 64 GB) and the torsion test (the Jacobian rank at the triple
+     corner drops at t0 = 3, so torsion is likely); the local standard bases at the triple corner did not finish here
+     (200 s each, unfinished).
+   - 65521 among the dropped primes or a (G'3) failure: p is a bad prime of that basis: that would be the concrete
+     obstruction of item 3 (K84, "Reopen if"); report it.
+3. When nr3wt and Z2 are decided: item 3 is answered; write `result.md` (contents: the per-unit table below; Lemma L,
+   Sec. 3 and Sec. 4 of `theorem.md` as the lemmas for the referee; what failed (list "Dead ends"); the costs; "What
+   this says about the structure"; Next steps with the three plane probes of M85 REVIEW Open ends 3 and their cost;
+   the observation on t0 = 27/5), sync, stop.
+4. Not needed any more for item 3: CERTP utP/vtP, RADP (a check of Proposition K if they answer: CERTP "D(3) != 0" is
+   a second method for (K1); RADP "1" is consistent, "0" contradicts nothing); the FRECON nr2wt rerun 30483299 (a
+   second method for nr2wt).
 
 ## News 2026-11-25 12:09 (orchestrator; resumed)
 
@@ -51,7 +64,8 @@ general form (`theorem.md` Sec. 1-2). Nothing is refereed. No local run is going
 - The point Pb (order 4) is not an isolated boundary point (`work/pbloc.py`: the boundary fibre has dimension 1 at Pb
   at every t0 tested), so a constant-length argument does not apply there; Corollary V0 does not need it. BB_1 over
   t0 = 3 is Pb alone (fibre multiplicity 10).
-- nr3wt, k = 5: `vert.py 65521 nr3wt 5 3` running (the degrevlex basis of Jbar_5 is heavier: > 3 min, > 1.8 GB).
+- nr3wt, k = 5: locally unfinished both ways (degrevlex: msolve passed 3.5 GB after 10 min, stopped by me; block
+  order: basis in 21 s, Singular's quotient not done in 900 s): cluster request M86/VERT (driver `cluster/job.sh`).
 
 ## Answers (the nine of M85 REVIEW Open ends 2)
 
@@ -71,8 +85,8 @@ general form (`theorem.md` Sec. 1-2). Nothing is refereed. No local run is going
 |---|---|---|
 | a3vwt, crt, Bs; Bn void | closed | M85 REVIEW verdicts 3, 5, 6 (ACCEPTED) |
 | a2vwt | closed (CLAIM) | (T1f) D = 1 localised (M83); (T2f) FRECON2 30372107 |
-| nr2wt | (T1f) D = 1; (T2f) pending | FRECON 30367048 |
-| nr3wt | (T1f) D = 1; (T2f) pending | FRECON2 30370912 |
+| nr2wt | **closed (CLAIM)** | (T1f) D = 1 (M83, cluster 30349426); (T2f) by Corollary V0: no (t - 3)-torsion mod 65521 and 65519 (`runs/vert_nr2wt_*.txt`) + M83's basis over Q(t) (`swarm/M83/runs/trecon_nr2wt_k4.txt`) |
+| nr3wt | (T1f) D = 1; (T2f) pending | M86/VERT (Corollary V0) or FRECON2 30370912 |
 | Z2 | (T1f) D(3) != 0 (one prime); (T2f) pending | FRECON2 30370917 |
 | cut | **closed (CLAIM)** | corner points over 3 outside BB: theta = T (Lemma B; (T2f) FRECON3). The 4 points of BB: Proposition K: (B1) `runs/badpts.txt`, (B2) `runs/sheet_summary.txt`, (K1) `runs/k1c.txt`, (K2) FRECON3, (K3) M85 REVIEW verdict 5; all mod-p steps also at 65519 |
 | cvt | **closed (CLAIM)** | the same with 8 points of BB; (K2) M85's vtT basis (M85 REVIEW verdict 2) |
