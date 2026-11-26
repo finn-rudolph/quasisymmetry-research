@@ -1,0 +1,21 @@
+Thu 26 Nov 08:51:26 EST 2026
+slice (3,5,7) p=65521 chart i: ok, 536 points in 7 orbits (degrees [1, 4, 10, 13, 81, 197, 230]); free ['e7_4', 'e8_0', 'e8_2', 'e8_5', 'e8_6'] (31.1s)
+orbit deg 1:
+   rows k with Theta e_k = 0 at the base point: 9:500, 9:320, 9:140
+   pairs of rows with equal non-zero Theta: [('9:311', '9:131')]
+   free e7_4: M changes in rows ['9:131', '9:140', '9:311', '9:320', '9:500'], columns ['Pp', 'o3_3', 'q11']; Theta changes on rows []; (1,1).Theta changes on rows []
+   free e8_0: M changes in rows [], columns []; Theta changes on rows []; (1,1).Theta changes on rows []
+   free e8_2: M changes in rows [], columns []; Theta changes on rows []; (1,1).Theta changes on rows []
+   free e8_5: M changes in rows [], columns []; Theta changes on rows []; (1,1).Theta changes on rows []
+   free e8_6: M changes in rows ['9:140', '9:320', '9:500'], columns ['Pp', 'q11']; Theta changes on rows []; (1,1).Theta changes on rows []
+   random fibre point: Theta changes on rows []
+orbit deg 4:
+   rows k with Theta e_k = 0 at the base point: 9:500, 9:320, 9:140
+   pairs of rows with equal non-zero Theta: [('9:311', '9:131')]
+   free e7_4: M changes in rows ['9:131', '9:140', '9:311', '9:320', '9:500'], columns ['Pp', 'o3_3', 'q11']; Theta changes on rows []; (1,1).Theta changes on rows []
+   free e8_0: M changes in rows [], columns []; Theta changes on rows []; (1,1).Theta changes on rows []
+   free e8_2: M changes in rows [], columns []; Theta changes on rows []; (1,1).Theta changes on rows []
+   free e8_5: M changes in rows [], columns []; Theta changes on rows []; (1,1).Theta changes on rows []
+   free e8_6: M changes in rows ['9:140', '9:320', '9:500'], columns ['Pp', 'q11']; Theta changes on rows []; (1,1).Theta changes on rows []
+   random fibre point: Theta changes on rows []
+done (32.6s)
