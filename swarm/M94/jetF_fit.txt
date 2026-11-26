@@ -1,0 +1,6 @@
+# 30 points from 5 arcs
+core[8]/F1   log10|ratio| = 4.4883 + 4.001 log10 h + 0.999 log10|g| + 3.003 log10|s|   (max deviation 0.006; 10^const = 30780)
+core[5]/F2   log10|ratio| = 4.3904 + 4.999 log10 h + 1.000 log10|g| + 3.998 log10|s|   (max deviation 0.006; 10^const = 24568)
+core[9]/F3   log10|ratio| = 4.0234 + 5.034 log10 h + 1.005 log10|g| + 3.878 log10|s|   (max deviation 0.043; 10^const = 10554.4)
+core[6]/F4   log10|ratio| = 4.8273 + 7.034 log10 h + 0.981 log10|g| + 4.950 log10|s|   (max deviation 0.237; 10^const = 67183.4)
+core[17]/F5  log10|ratio| = 2.1289 + 6.395 log10 h + 0.999 log10|g| + 3.982 log10|s|   (max deviation 0.216; 10^const = 134.569)

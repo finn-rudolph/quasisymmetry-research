@@ -1,0 +1,97 @@
+# HI coordinates: e6_0 e6_1 e6_2 e6_3 e6_4 e6_5 e7_0 e7_1 e7_2 e7_3 e7_4 e7_5 e8_0 e8_1 e8_2 e8_3 e8_4 e8_5 e8_6
+point 0, g = 0: rank A = 13 of 19 columns (kernel dimension 6)
+   e7_1 column in span(level-8 columns): True ; compensation e8_3: -75/4
+   e6_2 column, off row (9,(4,0,1)), in span(level-7/8 columns): True
+      compensation: e7_0: -125/952, e7_1: -44989/2720, e7_2: -14125/544, e7_3: 5625/544, e7_4: -375/544, e8_1: -32375/544
+      Lq = -25/4; e7_2 / Lq = 565/136
+      remaining entry on row (9,(4,0,1)): kappa_6 = 5985
+   (control) e6_2 off row R9 in span(level-8 columns only): False
+point 0, g = 7/3: rank A = 14 of 19 columns (kernel dimension 5)
+point 1, g = 0: rank A = 13 of 19 columns (kernel dimension 6)
+   e7_1 column in span(level-8 columns): True ; compensation e8_3: -522/25
+   e6_2 column, off row (9,(4,0,1)), in span(level-7/8 columns): True
+      compensation: e7_0: 83259/1173550, e7_1: 1927230959/87513300, e7_2: -246297/16765, e7_3: -45414/16765, e7_4: 15138/83825, e8_1: 136242/83825
+      Lq = -174/25; e7_2 / Lq = 14155/6706
+      remaining entry on row (9,(4,0,1)): kappa_6 = -4824/25
+   (control) e6_2 off row R9 in span(level-8 columns only): False
+point 1, g = 7/3: rank A = 14 of 19 columns (kernel dimension 5)
+point 2, g = 0: rank A = 13 of 19 columns (kernel dimension 6)
+   e7_1 column in span(level-8 columns): True ; compensation e8_3: -117
+   e6_2 column, off row (9,(4,0,1)), in span(level-7/8 columns): True
+      compensation: e7_0: 169/56, e7_1: 1166693/6552, e7_2: -4615/56, e7_3: -845/56, e7_4: 169/168, e8_1: 1859/14
+      Lq = -39; e7_2 / Lq = 355/168
+      remaining entry on row (9,(4,0,1)): kappa_6 = -24180
+   (control) e6_2 off row R9 in span(level-8 columns only): False
+point 2, g = 7/3: rank A = 14 of 19 columns (kernel dimension 5)
+point 3, g = 0: rank A = 13 of 19 columns (kernel dimension 6)
+   e7_1 column in span(level-8 columns): True ; compensation e8_3: -12
+   e6_2 column, off row (9,(4,0,1)), in span(level-7/8 columns): True
+      compensation: e7_0: 11/448, e7_1: 1391/192, e7_2: -535/64, e7_3: -105/64, e7_4: 7/64, e8_1: 45/28
+      Lq = -4; e7_2 / Lq = 535/256
+      remaining entry on row (9,(4,0,1)): kappa_6 = 720
+   (control) e6_2 off row R9 in span(level-8 columns only): False
+point 3, g = 7/3: rank A = 14 of 19 columns (kernel dimension 5)
+point 4, g = 0: rank A = 13 of 19 columns (kernel dimension 6)
+   e7_1 column in span(level-8 columns): True ; compensation e8_3: -75
+   e6_2 column, off row (9,(4,0,1)), in span(level-7/8 columns): True
+      compensation: e7_0: -1625/448, e7_1: 44069/1600, e7_2: -5875/64, e7_3: 1875/64, e7_4: -125/64, e8_1: -875/4
+      Lq = -25; e7_2 / Lq = 235/64
+      remaining entry on row (9,(4,0,1)): kappa_6 = -9180
+   (control) e6_2 off row R9 in span(level-8 columns only): False
+point 4, g = 7/3: rank A = 14 of 19 columns (kernel dimension 5)
+point 5, g = 0: rank A = 13 of 19 columns (kernel dimension 6)
+   e7_1 column in span(level-8 columns): True ; compensation e8_3: -417/25
+   e6_2 column, off row (9,(4,0,1)), in span(level-7/8 columns): True
+      compensation: e7_0: 908087/28003500, e7_1: 713809429/37071300, e7_2: -227821/17780, e7_3: -19321/17780, e7_4: 19321/266700, e8_1: 6588461/23336250
+      Lq = -139/25; e7_2 / Lq = 8195/3556
+      remaining entry on row (9,(4,0,1)): kappa_6 = 21582/25
+   (control) e6_2 off row R9 in span(level-8 columns only): False
+point 5, g = 7/3: rank A = 14 of 19 columns (kernel dimension 5)
+point 6, g = 0: rank A = 13 of 19 columns (kernel dimension 6)
+   e7_1 column in span(level-8 columns): True ; compensation e8_3: 117/16
+   e6_2 column, off row (9,(4,0,1)), in span(level-7/8 columns): True
+      compensation: e7_0: 28899/7395584, e7_1: 5202625183/618059520, e7_2: 6643455/1056512, e7_3: -205335/1056512, e7_4: 13689/1056512, e8_1: -153621/2113024
+      Lq = 39/16; e7_2 / Lq = 170345/66032
+      remaining entry on row (9,(4,0,1)): kappa_6 = -1821/2
+   (control) e6_2 off row R9 in span(level-8 columns only): False
+point 6, g = 7/3: rank A = 14 of 19 columns (kernel dimension 5)
+point 7, g = 0: rank A = 13 of 19 columns (kernel dimension 6)
+   e7_1 column in span(level-8 columns): True ; compensation e8_3: -219/50
+   e6_2 column, off row (9,(4,0,1)), in span(level-7/8 columns): True
+      compensation: e7_0: 154541/122864000, e7_1: 18919182943/768777600, e7_2: -2514631/702080, e7_3: -47961/702080, e7_4: 15987/3510400, e8_1: 644809/38395000
+      Lq = -73/50; e7_2 / Lq = 172235/70208
+      remaining entry on row (9,(4,0,1)): kappa_6 = 25758/25
+   (control) e6_2 off row R9 in span(level-8 columns only): False
+point 7, g = 7/3: rank A = 14 of 19 columns (kernel dimension 5)
+point 8, g = 0: rank A = 13 of 19 columns (kernel dimension 6)
+   e7_1 column in span(level-8 columns): True ; compensation e8_3: -9
+   e6_2 column, off row (9,(4,0,1)), in span(level-7/8 columns): True
+      compensation: e7_0: 9/1952, e7_1: 921193/29280, e7_2: -14505/1952, e7_3: -135/1952, e7_4: 9/1952, e8_1: -171/854
+      Lq = -3; e7_2 / Lq = 4835/1952
+      remaining entry on row (9,(4,0,1)): kappa_6 = -864
+   (control) e6_2 off row R9 in span(level-8 columns only): False
+point 8, g = 7/3: rank A = 14 of 19 columns (kernel dimension 5)
+point 9, g = 0: rank A = 13 of 19 columns (kernel dimension 6)
+   e7_1 column in span(level-8 columns): True ; compensation e8_3: 1002/25
+   e6_2 column, off row (9,(4,0,1)), in span(level-7/8 columns): True
+      compensation: e7_0: 251001/2527000, e7_1: -1118661541/36172200, e7_2: 565963/14440, e7_3: -83667/14440, e7_4: 27889/72200, e8_1: -1729118/225625
+      Lq = 334/25; e7_2 / Lq = 16945/5776
+      remaining entry on row (9,(4,0,1)): kappa_6 = -28096/25
+   (control) e6_2 off row R9 in span(level-8 columns only): False
+point 9, g = 7/3: rank A = 14 of 19 columns (kernel dimension 5)
+point 10, g = 0: rank A = 13 of 19 columns (kernel dimension 6)
+   e7_1 column in span(level-8 columns): True ; compensation e8_3: -51/4
+   e6_2 column, off row (9,(4,0,1)), in span(level-7/8 columns): True
+      compensation: e7_0: -289/6104, e7_1: 17535533/889440, e7_2: -50065/3488, e7_3: 13005/3488, e7_4: -867/3488, e8_1: -12427/3488
+      Lq = -17/4; e7_2 / Lq = 2945/872
+      remaining entry on row (9,(4,0,1)): kappa_6 = 2115
+   (control) e6_2 off row R9 in span(level-8 columns only): False
+point 10, g = 7/3: rank A = 14 of 19 columns (kernel dimension 5)
+point 11, g = 0: rank A = 13 of 19 columns (kernel dimension 6)
+   e7_1 column in span(level-8 columns): True ; compensation e8_3: -43/3
+   e6_2 column, off row (9,(4,0,1)), in span(level-7/8 columns): True
+      compensation: e7_0: 2727275/46893168, e7_1: 824629067/53344080, e7_2: -2732435/248112, e7_3: -231125/248112, e7_4: 46225/744336, e8_1: 1351619/5861646
+      Lq = -43/9; e7_2 / Lq = 63545/27568
+      remaining entry on row (9,(4,0,1)): kappa_6 = -7304/9
+   (control) e6_2 off row R9 in span(level-8 columns only): False
+point 11, g = 7/3: rank A = 14 of 19 columns (kernel dimension 5)

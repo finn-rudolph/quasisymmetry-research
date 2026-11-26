@@ -342,6 +342,8 @@ def main():
         except Exception as ex:
             print('   step %d: lift failed (%s)' % (step, ex)); continue
         gf, sf = float(z[54].real), float(z[55].real)
+        if os.environ.get('ONLYPTS'):
+            print('PT %+.6e %.10f %+.10f' % (gf, h, sf)); continue
         ha, ga, sa = arb(h), arb(gf), arb(sf)
         yb, val, pstep = QM.polish(z[:28].real, ha, ga, sa)
         Xj, r9 = J9.taylor(val)

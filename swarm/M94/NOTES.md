@@ -1,14 +1,13 @@
-Last updated 2026-11-26 09:16 by M94 (Claude Fable 5.2)
+Last updated 2026-11-26 09:30 by M94 (Claude Fable 5.2)
 
 # M94 notes (exploration lane: the edge g -> 0 of E_T(R))
 
-Status: main structure found (the SB chain; class 1 = (AX0) stage-9 jets), numerical on six arcs; classification of
-all 70 half-arcs running (`classify.py` -> `classify_70.txt`). Stage-10 rows on the jet side: not yet done.
+Status: ENDED (exploration; ideas explored as far as the tools here go). `result.md` and `theorem.md` are
+written; all runs finished; no cluster request. A successor starts from `result.md` Sec. 8 (Next steps).
 
 ## Done (evidence level, file)
 
-1. **Which coordinates escape** (numerical, float64, six arcs; `jetorders.py`, output in this file's history only so
-   far, rerun for the record). In M40's stage-9 model (28 non-free even coordinates):
+1. **Which coordinates escape** (numerical, float64, seven arcs; `jetorders.py`, `jetorders_7.txt`). In M40's stage-9 model (28 non-free even coordinates):
    - class "pole 2" (75293-, 63876-, 38791+): e6_2 ~ 1/g, e7_2 ~ 1/g, e8_4 ~ 1/g, e7_1 ~ 1/g^2, e8_3 ~ 1/g^2; all
      others bounded (slopes |.| < 0.05), in particular all of levels 3-5;
    - class "pole 1" (61748+, 29225+, 52560-): only e7_1 ~ 1/g and e8_3 ~ 1/g; e6_2 bounded.
@@ -51,14 +50,25 @@ all 70 half-arcs running (`classify.py` -> `classify_70.txt`). Stage-10 rows on 
    (36387-) has (1/g, 1/g^2, 1/g^3) with levels 3-4 bounded: a class 3. `classify.py`/`classify_70.txt` (Newton
    version) is superseded: its Newton fails from far starts.
 
-## Working hypotheses (not tested)
+8. **Classification finished** (`classify2_70.txt`): 23 class 1 (delta slope 0.99-1.04), 27 class 2 (delta slope
+   -0.04..0.10), 1 clean class 3 (36387-: slopes -1, -2, -3), 5 with e5_1 escaping but not clean, 5 unresolved, 8
+   without polished points in the window.
+9. **CORE10 rows = g x monomial(h, s) x jet functional** (`fitmono.py`, `jetF_fit.txt`, 30 arb points on five arcs):
+   core[8] = c h^4 g s^3 F1 (c ~ 30780), core[5] = c' h^5 g s^4 F2 (c' ~ 24568); exponent of g 0.98-1.005 for all.
+10. **Odd data at the (AX0) jets** (`ax0_odd.py`, `ax0_odd.txt`): on the arcs S (M56's Schur complement) has rank 1
+    and S v = 0; at the (AX0) jet at the end, for e7_1 = 0 .. 1e6, S has rank 2 and v is not in Pi. So the limit of
+    the odd data depends on c' = lim g e7_1: the boundary piece of class 1 is {(AX0) jet} x {c'} (dimension 2), which
+    is why class 1 is common.
+11. **F1..F4 at 17 class-1 ends** (`jetF_class1.txt`): all non-zero, log10|F_i| in [-3.4, 8.3].
+12. Hand derivation of the shear rows (`theorem.md` Sec. 1): d(u.grad F) = x^n (2 Lq y + g z) for the shear x^n e_y
+    with its compensation; Lq = F_yy(0)/2.
 
-- F5's limit on the bounded limits S0 of the cover is a unit times the 15th (AX0) condition (the residue of e6_2):
-  that would be why F5 survives exactly on class 2.
-- F1 (z-exponent 5) and F2 (z-exponent 4) as jet functionals do not see the escaping coordinates: they are regular
-  at the edge and CORE10's factor g is its normalisation (T = W0 d_z E, M64). F3, F4: to compute.
-- Why E_T ends on (AX0) jets so often (16 of 47): the non-rigid surface H's closure should contain the curve of
-  (AX0) stage-9 jets. Not tested.
+## Hypotheses left open
+
+- F5's residue on class 2 is a unit times the 15th (AX0) condition (only its zero set was checked: 50 arcs).
+- kappa_6 is a multiple of g'(x0).
+- Z_0 = empty: F1..F4 have no common zero on the (AX0) stage-9 jets with s != 0 (17 sample points only).
+- Why l2 (class 2), l3, l4 are blind to the shear chain.
 
 ## Dead ends
 
@@ -67,8 +77,11 @@ all 70 half-arcs running (`classify.py` -> `classify_70.txt`). Stage-10 rows on 
 
 ## Next steps
 
-1. Read `classify_70.txt` when the run ends; table for result.md.
-2. Certify one class-1 end as a real (AX0) stage-9 jet in arb (Krawczyk, 28 x 28, dyadic h).
-3. Jet-side F1..F5 along arcs (X0 map `swarm/M65/work/x0_Q.pkl`, level 9 by least squares, Phi_6 by polynomial
-   arithmetic, mpmath): the g-content of CORE10's rows, the orders per class, F5's leading coefficient.
-4. result.md, theorem.md (the SB chain as an exact statement), near-axis reading.
+See `result.md` Sec. 8. Commands used (all through `swarm/sw run M94`):
+- `sbrows.py`; `elimpivots.py`; `sbchain.py 12 2026`
+- `jetorders.py 75293:minus:400 63876:minus:400 38791:plus:300 61748:plus:400 29225:plus:600 52560:minus:400 36387:minus:400`
+- `classify2.py swarm/M94/prior/gedge_classify_cl.txt` (SW_TIMEOUT=3000; about 15 min)
+- `ax0test.py <arcs>`; `ax0_odd.py 52560:minus:400 29225:plus:600`
+- `AX0=1 GLIST="-2,-2.5,-3,-3.5,-4,-4.5,-5" jetF.py <arc> 300` (five arcs); `GLIST="-4,-4.5" jetF.py <arc> 300` for the
+  23 class-1 arcs (-> `jetF_class1.txt`); `ONLYPTS=1` lists (g, h, s) of the points; `fitmono.py`
+- `ax0cert.py 52560:minus:400 600 150`

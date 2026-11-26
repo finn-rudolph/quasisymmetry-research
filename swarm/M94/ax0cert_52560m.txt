@@ -10,3 +10,4 @@ JetSys(9) residuals per level (numerical, 765 equations): 1: 0e+00 2: 0e+00 3: 1
    second jet: chi_xx 0.000e+00 chi_xy 0.5268061471 chi_xz 1.0000000000 chi_yy 0.000e+00; u_x,x 0.000e+00 u_x,y 0.5268061471 u_y,x -0.7528851296;  expected (0, h, 1, 0; 0, h - g/2 = h, 2s - h + g/2 = 2s - h) = (0.5268061471, -0.7528851296)
 M63 functionals at the jet (numerical): F1..F5 = +3.58370712e-04 -4.22061761e-03 -6.15543875e-02 +1.79645965e-01 -1.64673744e+02
    W(0) = 2 g = 0; q = 0.2499319237, v(y) = (q + 4hs, -q - 4hs) = (0.0117323282, -0.0117323282)
+W along the symmetry line (from the Taylor jet, numerical): W(0) = 1.928e-180, d_x W(0) = 0.4146469212, so g'(x0) = 0.2073234606 (a simple zero of g iff != 0); N(0) = (0.0e+00, -1.9e-180, 1.9e-180)

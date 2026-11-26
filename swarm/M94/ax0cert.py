@@ -142,6 +142,48 @@ def main():
     print('   W(0) = 2 g = 0; q = %.10f, v(y) = (q + 4hs, -q - 4hs) = (%.10f, %.10f)' %
           (float(info['q'].mid()), float(info['q'].mid()) + 4 * h * float(sa.mid()), -float(info['q'].mid()) - 4 * h * float(sa.mid())))
 
+    # g'(x0): W = (grad F x grad G).B along the symmetry line, g = W / (2 k b^6), so g'(x0) = d_x W(0) / 2 when W(0) = 0
+    chi_p, u_p = J9.polys(Xj)
+    def P(deg_list):            # merge homogeneous parts into one dict, degrees <= 5
+        out = {}
+        for d in deg_list:
+            out.update(d)
+        return out
+    def trunc(A, n):
+        return {m: v for m, v in A.items() if sum(m) <= n}
+    def pmul(A, B, n):
+        out = {}
+        for ma, va in A.items():
+            for mb, vb in B.items():
+                k = (ma[0] + mb[0], ma[1] + mb[1], ma[2] + mb[2])
+                if sum(k) <= n:
+                    out[k] = out[k] + va * vb if k in out else va * vb
+        return out
+    def padd(A, B, sgn=1):
+        out = dict(A)
+        for m, v in B.items():
+            out[m] = out[m] + sgn * v if m in out else sgn * v
+        return out
+    chi5 = P(chi_p[1:6])
+    Bv = [trunc(J9.d(chi5, i), 4) for i in range(3)]
+    Fp = {}
+    for i in range(3):
+        Fp = padd(Fp, pmul(Bv[i], Bv[i], 4))
+    dF = [trunc(J9.d(Fp, i), 3) for i in range(3)]
+    Gp = {}
+    for i in range(3):
+        Gp = padd(Gp, pmul(Bv[i], dF[i], 3))
+    dG = [trunc(J9.d(Gp, i), 2) for i in range(3)]
+    Np = [padd(pmul(dF[(i + 1) % 3], dG[(i + 2) % 3], 2), pmul(dF[(i + 2) % 3], dG[(i + 1) % 3], 2), -1) for i in range(3)]
+    Wp = {}
+    for i in range(3):
+        Wp = padd(Wp, pmul(Np[i], Bv[i], 2))
+    W0 = float(Wp.get((0, 0, 0), arb(0)).mid()); W1 = float(Wp.get((1, 0, 0), arb(0)).mid())
+    print("W along the symmetry line (from the Taylor jet, numerical): W(0) = %.3e, d_x W(0) = %.10f, so g'(x0) = %.10f "
+          "(a simple zero of g iff != 0); N(0) = (%.1e, %.1e, %.1e)" %
+          (W0, W1, W1 / 2, float(Np[0].get((0, 0, 0), arb(0)).mid()), float(Np[1].get((0, 0, 0), arb(0)).mid()),
+           float(Np[2].get((0, 0, 0), arb(0)).mid())))
+
 
 if __name__ == '__main__':
     main()
