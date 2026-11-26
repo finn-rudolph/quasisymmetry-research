@@ -1,0 +1,17 @@
+cluster_out.py copy of job 30622234 (request M104/P2), 11-26 15:16 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30622234|M104-p2gen|mit_preemptable|COMPLETED|0:0|00:00:05|00:30:00|2026-11-26T15:13:03|2026-11-26T15:13:08|0|node1300|2|8G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/M104/in/p2gen.slurm.out
+30622234.batch|batch||COMPLETED|0:0|00:00:05||2026-11-26T15:13:03|2026-11-26T15:13:08||node1300|2||169292K||
+30622234.extern|extern||COMPLETED|0:0|00:00:05||2026-11-26T15:13:03|2026-11-26T15:13:08||node1300|2||||
+
+== Slurm log p2gen.slurm.out (581 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/M104/in/p2gen.slurm.out
+host node1300 job 30622234 restart 0 start 2026-11-26T15:13:07-05:00 checkout 8921b1ff+dirty: bash swarm/M104/cluster/p2_gen.sh ../out/M97/in ../out/M104/in
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+source z0_65521_Z0_w2.ms sha256 2644417c9c946469fc2a725770c10688ec11ca381e03eae5c7b288a1056463d9 OK
+rekummer: wrote z0_65521_Z0_w2g2.ms (12 polys, 754877 bytes)
+1 files: 0 with errors, 0 with warnings only, 1 clean
+z0_65521_Z0_w2g2.ms sha256 366b7bb9cd7a0e6b8669432414f9b96c6767ad68c31894aac563051f3f5dac8d OK
+rc=0 end 2026-11-26T15:13:08-05:00
+
