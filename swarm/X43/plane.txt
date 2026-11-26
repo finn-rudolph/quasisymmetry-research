@@ -1,0 +1,58 @@
+Last updated 2026-11-26 18:35 by X43
+
+Commands from repository root, each through swarm/sw run X43
+work/ paths in this file refer to swarm/X43/work/.
+work/scaling.py swarm/X43/scratch/phase1/planeQ.ms swarm/M83/scratch/g6_N10_Q.ms
+Native line rows agree up to scalar p-units fbb15c3a168f7669467a1c89eb8b88c9d7436a4ba9f10b0508628d96994ad89b
+Source 20b38cd52c4192e9f18bea89915ab2ca2d19f976166b947d66c8d1eb56b11b1f rows 23
+a3vwt weights for b [('tau', -3), ('y2', 6), ('ys', -3), ('yn2', 9), ('yn3', -6)] exact identities 23
+nr2wt weights for b [('tau', -12), ('y2', -12), ('y3', -36), ('ys', -12), ('yn3', -24)] exact identities 23
+a2vwt weights for b [('tau', -6), ('y3', -12), ('ys', -6), ('yn2', 6), ('yn3', -12)] exact identities 23
+nr3wt weights for b [('tau', 0), ('y2', 12), ('y3', 12), ('ys', 0), ('yn2', 12)] exact identities 23
+utT weights for b [('T', -6), ('U', 6), ('V', -12), ('R', 0), ('Q', -6)] exact identities 23
+vtT weights for b [('T', -3), ('W', 3), ('Up', 6), ('R', 6), ('Q', -3)] exact identities 23
+rtT weights for b [('T', -6), ('Z', 6), ('Up', 0), ('Vp', -12), ('Q', -6)] exact identities 23
+Z2 weights for b [('T', -6), ('U', 6), ('Y', 0), ('V', -12), ('R', -6)] exact identities 23
+Z3 weights for b [('T', -3), ('U', 3), ('Y', 0), ('W', 6), ('R', 3)] exact identities 23
+ZN weights for b [('T', -4), ('U', 4), ('Y', 0), ('W', 4), ('V', -4)] exact identities 23
+X2 weights for b [('T', -6), ('U', 6), ('V', -12), ('R', -6), ('ys', 0)] exact identities 23
+X3 weights for b [('T', -3), ('U', 3), ('W', 6), ('R', 3), ('ys', 0)] exact identities 23
+XN weights for b [('T', -4), ('U', 4), ('W', 4), ('V', -4), ('ys', 0)] exact identities 23
+work/jumps.py swarm/X43/scratch/plane_N10_65521.ms swarm/X43/scratch/phase1/jumps
+CUT 5 0 3c3554b9029ff1571c7c12c1c5a185e03e2dc662b5c1b0bfb8e5fa89f20eb13f degree 24 factor degrees [(1, 1), (1, 1), (1, 1), (1, 1), (2, 1), (2, 1), (16, 1)] sec 0.03
+CUT 5 1 e1c6b5a91880803c3bac43091a544424d5ae44cc25104924934bf44fc0fda8b7 degree 0 factor degrees [] sec 0.01
+CUT 5 2 c5ab78fcd7288ad6b8617c5c7e3966a4910b1621257f073de502d3f19699326c degree 2 factor degrees [(1, 1), (1, 1)] sec 0.01
+joint candidates excluding guards and slope 3: 26
+CUT 11 0 503fa5183b75e2a6a0e22c352b43f17d8e6287db2e37f1eaa2c61fbc36c03426 degree 0 factor degrees [] sec 0.03
+CUT 11 1 1190c49e6e861d951fa8d14eb66b737e68e336d1f08b0a5abc1b55d65cb8b7a0 degree 0 factor degrees [] sec 0.01
+CUT 11 2 698bc8afe23e8f25aa3123ae85f3d1e114613be221795d8149ae45533280c397 degree 0 factor degrees [] sec 0.01
+joint candidates excluding guards and slope 3: 0
+work/covercheck.py swarm/X43/scratch/plane_N10_65521.ms
+SOURCE ea0af13d576a0cef7b3d45c76e592291fc5cec2cf07b23466c08ef03d0d45fbf
+a2-only True  ['DIM 1', 'NGB 5']
+slope3 True  ['DIM 3', 'NGB 60']
+work/basefaces.py swarm/X43/scratch/plane_N10_65521.ms
+SOURCE ea0af13d576a0cef7b3d45c76e592291fc5cec2cf07b23466c08ef03d0d45fbf
+inf residue 5 shifts [-12, -18, -19, -12, -16, -23, -19, -18, -13, -18, -25, -24, -18, -24, -23, -20, -19, -18, -13, -25, -24, -19, -20] rows nonzero at zero jet 23 basis size, affine dimension, vdim ['FACE 1 -1 0'] seconds 0.04 ok True 
+g residue 5 shifts [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] rows nonzero at zero jet 0 basis size, affine dimension, vdim ['FACE 4 4 -1'] seconds 0.04 ok True 
+h residue 6 shifts [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] rows nonzero at zero jet 9 basis size, affine dimension, vdim ['FACE 2 4 -1'] seconds 0.02 ok True 
+l residue 5 shifts [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] rows nonzero at zero jet 0 basis size, affine dimension, vdim ['FACE 1 4 -1'] seconds 0.04 ok True 
+cluster/job.py UNIT 1 swarm/X43/scratch/phase1/control --threads 2 --time 600 --post-time 220 --memory 2.5
+rtT J 2 theta T localize ['Z'] rtT_cert_g1.ms ce70ef81a4d0b630a3d493e1bab629a8116f91b753f9d946568931ce353a61dc
+BASIS (g2, 309 elements); input sha256 ce70ef81a4d0b630; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 1.9 s; peak 0.12 GB
+CONTRACT rtT_cert_g1.ms ce70ef81a4d0b630a3d493e1bab629a8116f91b753f9d946568931ce353a61dc theta^k (T)^1 time 0.2 rss_KiB 65644 ok True 
+GEN h0^8-1412*h0^7*g0+10966*h0^6*g0^2+4380*h0^5*g0^3+6942*h0^4*g0^4-25487*h0^3*g0^5+3211*h0^2*g0^6+1399*h0*g0^7+3276*h0^6+30959*h0^5*g0-19315*h0^4*g0^2-27423*h0^3*g0^3+20398*h0^2*g0^4-6734*h0*g0^5-1161*g0^6
+MEM 1
+FAC 1399 MULT 1
+FAC -h0+g0 MULT 1
+FAC 12217*h0^2-11108*h0*g0+g0^2 MULT 1
+FAC 3642*h0^3-20026*h0^2*g0+h0*g0^2+6370*h0-9555*g0 MULT 1
+FAC 7279*h0+g0 MULT 2
+COUNT 1
+a2thin J 2 theta tau localize ['yn2'] a2thin_cert_g1.ms 68bc8c704e6f00d2475a77f06df11dc5b285dae43d0202d80bdd451729639f94
+BASIS (g2, 462 elements); input sha256 68bc8c704e6f00d2; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 7.1 s; peak 0.28 GB
+CONTRACT a2thin_cert_g1.ms 68bc8c704e6f00d2475a77f06df11dc5b285dae43d0202d80bdd451729639f94 theta^k (tau)^1 time 0.1 rss_KiB 69892 ok True 
+GEN 1
+MEM 1
+FAC 1 MULT 1
+COUNT 1
