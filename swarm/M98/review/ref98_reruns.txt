@@ -1,0 +1,37 @@
+# Last updated 2026-11-26 11:40 by the referee of M98 and M99 (Claude Opus 5.5)
+# Reruns of M98's own scripts (prior/), outputs written to the referee's scratch directory (M98_SCR), not to prior/.
+# 1. swarm/sw run M98 swarm/M98/prior/top_anal.py 10   (26 Nov 11:27, 13.7 s, 0.18 GB)
+#    diff against prior/top_anal_10.txt, ignoring the timing, CHART and comment lines: identical (54 coefficient polynomials;
+#    41 of 54 zero at c = -2/(3h0), the other 13 with the factor 2h0 - g0; minimal primes h0, g0, 8h0 + g0, (2h0 - g0, 3 c g0 + 4)).
+# 2. swarm/sw run M98 swarm/M98/prior/core10_top_dim.py 3,6,1 3,7,1 1,2,7   (26 Nov 11:28, 22.4 s), output below:
+Thu 26 Nov 11:28:02 EST 2026
+== core10_top_dim.py: 5 stage-9 rows, x = ['s1v', 's2v', 'nr2', 'nr3', 'ni2'], B = (2, 4, 1, 3, 2)
+   (h0, g0, s0) = (3,6,1)  [g0 = 2h0]: dim of the affine B-top cone 2 (projective 1); with nr2 = nr3 = 0: 2 [3 s]
+      minimal prime: [2] nr3,16*nr2^2-3*s1v-6*ni2,50*s1v^2+118*s1v*ni2+68*ni2^2-3*s2v
+      minimal prime: [2] nr3,s1v+ni2,16*nr2^2*ni2-3*ni2^2+4*s2v
+      minimal prime: [2] nr3,nr2,s1v+ni2
+      minimal prime: [2] 16*nr2^2-27*s1v-30*ni2,22*s1v^2-72*nr2*nr3+44*s1v*ni2+22*ni2^2+3*s2v,144*s1v*nr2*nr3+128*nr2*nr3*ni2+5*s1v*s2v-792*nr3^2+2*s2v*ni2,110*s1v*s2v*nr2+72*nr2*nr3^2+44*s2v*nr2*ni2-66*nr3*ni2^2-729*s2v*nr3,352*nr2*nr3*ni2^
+      minimal prime: [1] s1v+2*ni2,2*ni2^2-s2v,2*nr2*ni2+3*nr3,9*nr3^2+s2v*ni2,6*nr2*nr3-s2v,2*nr2^2+ni2,s2v*nr2+3*nr3*ni2
+   (h0, g0, s0) = (3,7,1): dim of the affine B-top cone 2 (projective 1); with nr2 = nr3 = 0: 2 [14 s]
+      minimal prime: [2] nr3,nr2,s1v+ni2
+      minimal prime: [2] 32*nr2^2-55*s1v-62*ni2,46*s1v^2-152*nr2*nr3+92*s1v*ni2+46*ni2^2+7*s2v,1760*s1v*nr2*nr3+1536*nr2*nr3*ni2+63*s1v*s2v-9936*nr3^2+14*s2v*ni2,414*s1v*s2v*nr2+392*nr2*nr3^2+92*s2v*nr2*ni2-322*nr3*ni2^2-3025*s2v*nr3,1472*nr
+      minimal prime: [1] s1v+2*ni2,2*ni2^2-s2v,2*nr2*ni2+3*nr3,9*nr3^2+s2v*ni2,531*nr2*nr3+31*ni2^2-104*s2v,32*nr2^2-17*s1v-18*ni2,s2v*nr2+3*nr3*ni2
+      minimal prime: [1] 25*s1v+26*ni2,188*ni2^2-625*s2v,4*nr2*ni2-75*nr3,10575*nr3^2-s2v*ni2,531*nr2*nr3+31*ni2^2-104*s2v,32*nr2^2-17*s1v-18*ni2,25*s2v*nr2-141*nr3*ni2
+      minimal prime: [2] nr3,s1v+ni2,96*nr2^2*ni2-21*ni2^2+28*s2v
+      minimal prime: [2] nr3,32*nr2^2-7*s1v-14*ni2,100*s1v^2+236*s1v*ni2+136*ni2^2-7*s2v
+   (h0, g0, s0) = (1,2,7)  [g0 = 2h0]: dim of the affine B-top cone 2 (projective 1); with nr2 = nr3 = 0: 2 [5 s]
+      minimal prime: [2] nr3,16*nr2^2+159*s1v+158*ni2,50*s1v^2+118*s1v*ni2+68*ni2^2-s2v
+      minimal prime: [2] nr3,s1v+ni2,48*nr2^2*ni2-3*ni2^2+28*s2v
+      minimal prime: [2] nr3,nr2,s1v+ni2
+      minimal prime: [2] 16*nr2^2-9*s1v-10*ni2,22*s1v^2-72*nr2*nr3+44*s1v*ni2+22*ni2^2+s2v,432*s1v*nr2*nr3+384*nr2*nr3*ni2+5*s1v*s2v-792*nr3^2+2*s2v*ni2,110*s1v*s2v*nr2+72*nr2*nr3^2+44*s2v*nr2*ni2-66*nr3*ni2^2-243*s2v*nr3,1056*nr2*nr3*ni2^2+
+      minimal prime: [1] s1v+2*ni2,2*ni2^2-7*s2v,2*nr2*ni2+21*nr3,9*nr3^2+s2v*ni2,6*nr2*nr3-7*s2v,2*nr2^2+7*ni2,s2v*nr2+3*nr3*ni2
+22.42 s 54088 KB
+# 3. swarm/sw run M98 swarm/M98/prior/lin_tau.py 9   (26 Nov 11:28, 6 s): the same coefficient list as prior/lin_tau_9.txt; the diff below differs only in the timings
+1c1
+< == lin_tau.py L=9 built 6.0s; 37 conditions
+---
+> == lin_tau.py L=9 built 5.9s; 37 conditions
+39c39
+< time 6.5s
+---
+> time 6.4s

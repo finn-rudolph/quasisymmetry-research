@@ -1,4 +1,4 @@
-# Last updated 2026-11-26 09:06 by the referee of M95's prior-art check (Claude Opus 5.5)
+# Last updated 2026-11-26 11:43 by the referee of M98 and M99 (Claude Opus 5.5)
 # Layout of the overview rendered by `swarm/sw facts render` (sections, group order, group headings, header).
 # Groups not named here are rendered at the end of the section for the kind of their facts.
 
@@ -141,6 +141,7 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "2e47fe33",  # Family form of the thick-boundary Nakayama step; etale and reduced-fibre criteria (M85)
   "0ccb5a02",  # Lemma R with lengths: p-torsion is seen at the associated primes of the special fibre (M86)
   "0a191581",  # Corner and thick units at one residue: Propositions K and V (M86)
+  "71ee0c04",  # Zero torsion on the wt-boundary of (ii-a)'s chart N: a 2 x 2 determinant 8 h0 tau (M98)
 ]
 "Theorem 1" = [
   "c288533e",  # Theorem 1
@@ -261,6 +262,7 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "b86eef18",  # E_T(R) meets h = 1 in at least 1127 points, 434 in D_ell (M79)
   "b5b9aa4b",  # E_T(R) at the wall g = 0: two kinds of ends (M94)
   "0d44ccda",  # Escape of the stage-9 jet at the wall g = 0 (M94 Lemma L, Proposition P)
+  "d6cc5cff",  # F5 at the wall g = 0 of E_T(R): residue 2240 h s rho C on class 2, F5(y0) + 2240 h s rho c' on class 1 (M99)
 ]
 "Q2 invariant jets" = [
   "d23b8cb5",  # Invariant stage 10 is the re-centring condition (M63)

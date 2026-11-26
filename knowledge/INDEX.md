@@ -1,4 +1,4 @@
-Last updated 2026-11-26 10:49 by the referee of M96 (Claude Opus 5.5)
+Last updated 2026-11-26 11:45 by the referee of M98 and M99 (Claude Opus 5.5)
 
 # Knowledge base: index (read by every agent at start)
 
@@ -168,7 +168,9 @@ superseded them, the commit that still holds the text); every index line states 
 - K91 [AX][real][num] At the wall g0 -> 0 of E_T(R) CORE10's rows are small by their factor g h^a s^b (CLAIM mod p):
   divide it out (or use M63's F_i) before any bound or statistic; the stage-9 jet escapes only along the shear chain
   (exact; pole <= 2 proved in outline), and the ends are real (AX0) stage-9 jets or 14-of-15 points (numerical, 49
-  half-arcs): plan the edge through (AX0) (Z_0), not more arcs (M94).
+  half-arcs); stage 10 sees the wall only through F5, Res F5 = 2240 h s rho C (numerical): plan the edge through
+  (AX0) (Z_0) where rho != 0, not more arcs; compare arc limits with the end's (AX0) jet, not the last point's (M94,
+  M99).
 
 ## Methods and tools (`methods.md`)
 

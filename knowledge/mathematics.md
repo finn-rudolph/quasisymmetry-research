@@ -1,4 +1,4 @@
-Last updated 2026-11-26 10:50 by the referee of M96 (Claude Opus 5.5)
+Last updated 2026-11-26 11:45 by the referee of M98 and M99 (Claude Opus 5.5)
 
 # Knowledge base: mathematics (approaches and their limits)
 
@@ -367,7 +367,7 @@ Rewrite an entry when its lesson changes; do not append updates.
 - Reopen if: a completeness argument for E_T's plane sections appears (an upper bound or a trace test, K79), or a
   structure confines pi(E_A(R)) cap D_ell,0 to an enumerable set.
 
-### K91. The wall g0 -> 0 of E_T(R): CORE10's rows carry g h^a s^b, and the jet escapes along the shear chain
+### K91. The wall g0 -> 0 of E_T(R): CORE10's rows carry g h^a s^b, the jet escapes along the shear chain, F5 sees it
 - Lesson: CORE10's stage-10 rows are g h^a s^b times M63's jet functionals F_i (core[8] = -30720 g h^4 s^3 F1,
   core[5] = -24576 g h^5 s^4 F2, core[9], core[6] with F1, F2 admixtures:
   [[9c93afb9|CORE10's rows carry the factor g h^a s^b (M94)]]). So small rows near g, h, s = 0 (M81's N = |row|/f_abs,
@@ -378,17 +378,30 @@ Rewrite an entry when its lesson changes; do not append updates.
   (M94)]]); with bounded low jet and g'(x0) != 0 the pole has order <= 2 under a non-degeneracy assumption
   ([[0d44ccda|Escape of the stage-9 jet at the wall g = 0 (M94 Lemma L, Proposition P)]]). The ends are of two kinds:
   real (AX0) stage-9 jets (pole 1; F1..F5 finite) or points satisfying 14 of the 15 (AX0) conditions (pole 2; F1..F4
-  finite, F5 simple pole) ([[b5b9aa4b|E_T(R) at the wall g = 0: two kinds of ends (M94)]]). A near-failure at this
-  wall would need a common zero of F1..F4 on (AX0)'s stage-9 jets (Z_0; heuristic reduction, `rounds/R11/IDEAS.md`
-  I82): plan the edge through (AX0), not through more arcs.
+  finite, F5 simple pole) ([[b5b9aa4b|E_T(R) at the wall g = 0: two kinds of ends (M94)]]). Stage 10 sees the wall at
+  leading order only through F5 and one row of Phi_6: k0 is invisible to all l_i at g = 0, the chain's first-order
+  footprint on the read rows is x^3 y^2 z alone, and Res F5 = 2240 h s rho C on class 2, F5 -> F5(y0) + 2240 h s rho c'
+  on class 1 ([[d6cc5cff|F5 at the wall g = 0 of E_T(R): residue 2240 h s rho C on class 2, F5(y0) + 2240 h s rho c'
+  on class 1 (M99)]]). So a near-failure at this wall needs a common zero of F1..F4 on (AX0)'s stage-9 jets (Z_0,
+  `rounds/R11/IDEAS.md` I82) where rho != 0; {rho = 0} and the pole-3 ends are that reduction's exceptional sets. Plan
+  the edge through (AX0), not through more arcs.
+- Pitfall (M99's referee): along an arc into the wall, compare a limit with the reference object at the end, its
+  parameters followed along the arc, never with the object at the last point's parameters. (h, s) still move at
+  |g| ~ 1e-5 and the (AX0) jet's F_i depend steeply on h (dF4/dh about -1.7e3, dF5/dh about -2e9 at 50437+): the jet
+  at the last point's h faked "F4 has not converged" (M94's referee) and "1 - ratio about 1e3 |g|" (M99); with the jet
+  followed to the end, F1..F5 agree to 1e-5..1e-3.
 - Scope: M40's model (M56's Q-model, free coordinates 0), invariant stage 9; the factor exact mod p at three parameter
   points (CLAIM for all), core[17] not examined; the shear chain exact; the escape structure proved under its
   hypotheses; the two kinds numerical on 21 + 28 half-arcs of M81/ARCS with bounded kernel-form point (19 + 26 distinct
-  ends, 20 unresolved), F_i at 5 arcs and 17 class-1 half-arcs. Not shown: an ideal-level statement at g0 = 0, the
-  edges s, h -> 0 (the same method should apply: I84), the 28 stretches whose kernel-form point grows.
+  ends, 20 unresolved), F_i at 5 arcs and 17 class-1 half-arcs; the residue numerical at four class-2 ends, the class-1
+  limit at two, rho != 0 at seven (no closed form); the pole-3 end not covered. Not shown: an ideal-level statement at
+  g0 = 0, why the chain's footprint is one row (U35), the edges s, h -> 0 (I84), the 28 stretches whose kernel-form
+  point grows.
 - Evidence: exact (shear chain, two certified real (AX0) stage-9 jets with s != 0), proved in outline (escape
-  structure), CLAIM mod p (the factor), numerical (the classes, the F_i). Source: `swarm/M94/result.md`,
-  `theorem.md`, `swarm/M94/REVIEW.md` (verdicts 1-12); added 2026-11-26 by the referee of M94
+  structure), CLAIM mod p (the factor), numerical (the classes, the F_i, the residue: two routes, 4e-7 and 3e-11 at
+  two ends). Source: `swarm/M94/result.md`, `theorem.md`, `swarm/M94/REVIEW.md` (verdicts 1-12),
+  `swarm/M99/PRIOR_ART.md`, `swarm/M99/REVIEW.md` (verdicts 1-7, Errors 1-2); added 2026-11-26 by the referee of M94,
+  rewritten 2026-11-26 by the referee of M98 and M99
 
 ## Constructions, closed lines, near-axis
 

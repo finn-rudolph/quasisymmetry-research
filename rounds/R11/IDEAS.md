@@ -1,4 +1,4 @@
-Last updated 2026-11-26 10:49 by the referee of M96 (Claude Opus 5.5)
+Last updated 2026-11-26 11:47 by the referee of M98 and M99 (Claude Opus 5.5)
 
 # Round 11: ideas and unexplained regularities
 
@@ -392,7 +392,15 @@ None carried. The rerun with msolve master and DMTCP that a goal needs (R10 I59)
   332 (pcross, exact vdim at four points of g0 = 2h0 mod 65521 and two mod 65519, 338 next to it; CLAIM at points;
   `swarm/M61/review/ref_runs.txt` Sec. 3-4).
 - Why it matters: a reason would say which special lines the plane programs of (i) and (ii-a) must expect.
-- State: unexplained; on g0 = 6 the jump at t = 3 has one locus, U34.
+- State: narrowed by M98 (prior-art check, no lane; refereed: `swarm/M98/REVIEW.md`). For (ii-a) one mechanism,
+  exact over Q: at chart N's wt-boundary two rows are s1v times linear forms in (a3v, a2v^2) with determinant
+  8 h0 tau, so the surface {nr2 = 0, 3 h0 a3v + 2 a2v^2 = 0} is boundary exactly on g0 = 2h0 (71ee0c04; U34); no other
+  boundary jump off the guards (CLAIM, every slope mod 101, 103, 1009). For (i), M46's C4 depends on tau alone and
+  falls into C1 at tau = 0 (exact); M78's line is one of a generic family c h0 - g0 (weak). Left: the link to (i)
+  (do (i)'s two escaping sheets go to C4's limit, the (ii-a) ones to S; one Puiseux count at a point, about an hour),
+  the raw origin of tau in c0 + g0 c4, X41's guard, CORE10's core[14] = (2h0 - g0) core[2], X38's root. Priority low:
+  g0 = 2h0 lies outside D_ell for (ii), and in family form t = 3 closes like any other class (M86). Not to be carried
+  over (understanding only; no decision depends on it).
 
 ### U32. Heavier unknown weights against the parameters are faster, up to about x2 (source: M61 `result.md` Sec. 5)
 
@@ -426,7 +434,11 @@ None carried. The rerun with msolve master and DMTCP that a goal needs (R10 I59)
   is not on it (V = 16987 mod 65521, not -1/9).
 - Why it matters: if the jump at g0 = 2h0 is one event (the relation with g0 in it), the plane program knows where
   to expect its special curve and what it looks like; it may also explain U31's other roles.
-- State: unexplained. How g0 enters the relation is not known.
+- State: explained by M98 (prior-art check, no lane; refereed: `swarm/M98/REVIEW.md` verdicts 1-6; 71ee0c04): the
+  relation is the top form of chart N's row c4 on nr2 = 0 and contains no g0; g0 enters only through tau, in the
+  second row c0 + g0 c4 = -4 h0 tau s1v a3v, which cuts the surface unless tau = 0 (exact over Q, two pipelines).
+  Z2's triple corner lies on the curve Gamma (nr2 = s1v = 0 on the relation), boundary for every t. Not checked chart
+  by chart: that each of M86's objects is a piece of the surface. Not to be carried over.
 
 ### U35. M63's l2 (on class 2), l3, l4 do not see the shear chain at stage 10 (source: `swarm/M94/result.md` Sec. 10 U-a)
 
@@ -437,7 +449,9 @@ None carried. The rerun with msolve master and DMTCP that a goal needs (R10 I59)
 - Why it matters: a reason would make "F1..F4 are regular at the wall" a statement for the whole cover (the ideal
   form F_i in (I : g^inf) + (g)), the footing of I82.
 - State: unexplained. First step: the columns of the compensated k0, k1 on the z^2, z^3 rows of stage 10 (M63's
-  `e7_indep.py` one generation further; `swarm/M94/result.md` Sec. 8 item 5).
+  `e7_indep.py` one generation further; `swarm/M94/result.md` Sec. 8 item 5). Pointer: M99's partial finding,
+  m1..m4 = O(g) (the chain's first-order footprint misses the rows l1..l4 read; numerical, `swarm/M99/PRIOR_ART.md`
+  Sec. 2 item 2; with the exact k(g) at four ends, `swarm/M99/REVIEW.md` verdict 2).
 
 ### U36. F5 has a simple pole exactly at the ends that are not (AX0) jets, also where the jet's pole has order 3 (source: `swarm/M94/result.md` Sec. 10 U-b)
 
@@ -447,7 +461,14 @@ None carried. The rerun with msolve master and DMTCP that a goal needs (R10 I59)
   multiple of the 15th (AX0) condition delta.
 - Why it matters: it is the one place where stage 10 sees the wall at leading order; a formula for the residue would
   make the dichotomy of b5b9aa4b a statement about F5.
-- State: unexplained.
+- State: answered numerically by M99 (prior-art check, no lane; refereed: `swarm/M99/REVIEW.md`; d6cc5cff): k0 is
+  invisible to F5 at g = 0, the chain's first-order footprint on the read rows is x^3 y^2 z alone, and
+  Res F5 = 2240 h s rho C = -2240 h s rho delta on class 2 (C = lim g^2 e7_1, delta normalised by lambda15 . w2 = 1,
+  rho = lim (1/g) d_k(g) [x^3 y^2 z] Phi_6), F5 -> F5(y0) + 2240 h s rho c' on class 1 (two routes; 3e-11..4e-7 and
+  4e-6..2e-5 after extrapolation). So the edge reduces to Z_0 where rho != 0 (heuristic). Left: why the footprint is one row
+  (U35), a closed form for rho, the pole-3 end (class 3), the set {rho = 0}. Not to be carried over as its own entry:
+  the "why" is U35's (lane M97); {rho = 0} and class 3 are soundness items of I82's reduction, to be carried over only
+  if M97's review leaves them open.
 
 ### U37. v(y) -> 0 linearly in g on some class-2 ends, and q + 4hs small at both certified (AX0) jets (source: `swarm/M94/result.md` Sec. 10 U-c)
 

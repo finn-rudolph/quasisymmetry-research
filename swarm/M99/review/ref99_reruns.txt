@@ -1,0 +1,6 @@
+# Last updated 2026-11-26 11:40 by the referee of M98 and M99 (Claude Opus 5.5)
+# Rerun of M99's own script: SW_TIMEOUT=1500 swarm/sw run M99 swarm/M99/prior/res5.py 24712:plus:650 300   (26 Nov 11:32, 34.9 s, 0.61 GB)
+# diff against prior/res5_24712_plus.txt (sw banner and time lines dropped): the only difference is the (AX0) Newton line,
+# which M99's run printed because it was started with AX0=1 (this rerun was not); every number of every other line is identical.
+24a25
+> # (AX0) Newton from the last point (g -2.505e-05): last step 2.7e+01, s0 - s = -2.331e-04

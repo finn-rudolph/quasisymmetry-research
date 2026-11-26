@@ -1,0 +1,32 @@
+# 2026-11-26 11:39 referee of M98 and M99: swarm/sw run M98 swarm/M98/review/ref98_tops.py 10 103,1 101,2
+drop a6v with its row c17 (only occurrence, linear)
+eliminate a4v by a resultant with c2 (pivot a unit: 4 terms, factors g0 h0 8*h0 + g0)
+eliminate a5v by a resultant with c12 (pivot a unit: 8 terms, factors g0 8*h0 + g0 h0)
+== ref98_tops.py stage 10: 24 rows ['c0', 'c1', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8', 'c9', 'c10', 'c11', 'c13', 'c14', 'c15', 'c16', 'c18', 'c19', 'c20', 'c21', 'c22', 'c23', 'c24', 'c25', 'c26']; wt-degrees [5, 7, 8, 5, 7, 9, 5, 8, 7, 5, 7, 10, 9, 7, 9, 9, 8, 8, 7, 5, 10, 9, 7, 9]; 5.6 s
+-- A. rows of wt-degree 5, top form on nr2 = 0, factored:
+   c0: -192 * (s1v) * (g0) * (2*g0*a2v^2 - 4*h0^2*a3v + 5*h0*g0*a3v) * (h0) * (8*h0 + g0)^2
+   c4: 64 * (s1v) * (2*a2v^2 + 3*h0*a3v) * (h0) * (g0)^2 * (8*h0 + g0)^2
+   c7: 28311552 * (s1v) * (2*g0*a2v^2 - 4*h0^2*a3v + 5*h0*g0*a3v) * (g0)^4 * (8*h0 + g0)^5 * (h0)^6
+   c10: -192 * (s1v) * (g0) * (2*g0*a2v^2 - 4*h0^2*a3v + 5*h0*g0*a3v) * (h0) * (20*h0 - g0) * (8*h0 + g0)^2
+   c22: -64 * (s1v) * (g0) * (h0) * (338*h0*g0*a2v^2 - 34*g0^2*a2v^2 - 660*h0^3*a3v + 897*h0^2*g0*a3v - 81*h0*g0^2*a3v) * (8*h0 + g0)^2
+   c4 on nr2 = 0 = (4096*h0^3*g0^2 + 1024*h0^2*g0^3 + 64*h0*g0^4) * F4 ; remainder zero: True; cofactor a unit: True
+   c0 on nr2 = 0 = (12288*h0^3*g0 + 3072*h0^2*g0^2 + 192*h0*g0^3) * F0 ; remainder zero: True; cofactor a unit: True
+   F0 + g0 F4 = 4*h0^2*a3v*s1v - 2*h0*g0*a3v*s1v ; = -4 h0 tau s1v a3v (tau = g0/2 - h0): True
+   det [[3h0, 2], [(4h0 - 5g0) h0, -2g0]] = -8*h0^2 + 4*h0*g0 = 8 h0 tau: True
+   c7: monomials in (a2v, a3v, s1v, nr3): [(0, 1, 0, 0, 0, 1, 0, 0), (2, 0, 0, 0, 0, 1, 0, 0)]
+   c10: monomials in (a2v, a3v, s1v, nr3): [(0, 1, 0, 0, 0, 1, 0, 0), (2, 0, 0, 0, 0, 1, 0, 0)]
+   c22: monomials in (a2v, a3v, s1v, nr3): [(0, 1, 0, 0, 0, 1, 0, 0), (2, 0, 0, 0, 0, 1, 0, 0)]
+-- B. Gamma {nr2 = s1v = 0, 3 h0 a3v + 2 a2v^2 = 0}: top forms vanishing identically: 24 of 24 
+-- C. S {nr2 = 0, 3 h0 a3v + 2 a2v^2 = 0}: top forms vanishing identically on S: 10 of 24 (['c3', 'c4', 'c5', 'c6', 'c8', 'c13', 'c15', 'c19', 'c20', 'c23']); the others vanish at g0 = 2h0: 14 of 14 (failures: [])  [Singular 0 s]
+-- D. surface ansatz {nr2 = 0, a3v = c a2v^2}: 55 coefficient polynomials in (c, h0, g0); minimal primes:
+   [2] 8*h0+g0
+   [2] g0
+   [1] 2*h0-g0,3*c*g0+4
+   [2] h0
+   eliminant in (h0, g0), factored: 1^1 h0^1 2*h0-g0^1 g0^2 8*h0+g0^2   [Singular 0 s]
+-- E. affine dimension of the top-form cone / with nr2 = 0 added (projective = affine - 1): (3,6):3/3 (3,7):2/2   [0 s]
+   top-dimensional minimal primes on g0 = 2h0: (3,6): nr2,2*a2v^2+9*a3v ;; 
+-- F. census p = 103, h0 = 1: affine cone dims (the unused ring variable g0 subtracted) {2: 100, 3: 1, 4: 1}; exceptions g0 -> dim: {2: 3, 95: 4}; 2h0 = 2, -8h0 = 95 mod p  [1 s]
+-- F. census p = 101, h0 = 2: affine cone dims (the unused ring variable g0 subtracted) {2: 98, 3: 1, 4: 1}; exceptions g0 -> dim: {4: 3, 85: 4}; 2h0 = 4, -8h0 = 85 mod p  [1 s]
+-- G. top forms jointly quasi-homogeneous with deg h0 = deg g0 = 1: True ; one weight vector on (a2v, a3v, s1v, nr2, nr3, h0, g0): [1, 1, 0, 1, 0, 1, 1] (nullspace dimension 2)
+[total 9 s]

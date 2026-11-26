@@ -1,4 +1,4 @@
-Last updated 2026-11-26 10:49 by the referee of M96 (Claude Opus 5.5)
+Last updated 2026-11-26 11:47 by the referee of M98 and M99 (Claude Opus 5.5)
 
 # Knowledge reviews
 
@@ -704,3 +704,15 @@ touched.
 | K71 | M | rewritten (title, a sixth item, Scope, Evidence, Reopen if; index line) | its "naming the obstruction does not decide (i)" is now false off E_T: the identity S v = L F puts every common zero of F1..F4 into E_T (verdicts 3-6); where it stops (E_T, heuristic: verdict 10) is the decision-relevant part |
 | K45 | T | one clause in Scope; index line | the constancy of Pi on the free family now has a reason (the family moves M inside col C, verdicts 1-2), and its failure mode at s = 0 a candidate mechanism |
 | attempts.md | A | new line ((AX)(i): M96) | the identity route of U2, where it stopped (E_T), scope |
+
+## Short referee of M98 and M99 (26 Nov)
+
+By the batched short referee of the prior-art checks M98 (U31, U34) and M99 (U36), which launched no lane
+(`swarm/M98/REVIEW.md`, `swarm/M99/REVIEW.md`). One row per entry touched.
+
+| Entry | File | Action | Reason |
+|---|---|---|---|
+| K91 | M | rewritten (title, Lesson, a Pitfall, Scope, Evidence; index line) | stage 10 sees the wall only through F5 and one row of Phi_6, with a residue formula (M99 verdicts 1-4): the Z_0 reduction holds where rho != 0, so {rho = 0} and the pole-3 ends join its soundness list; pitfall: an arc's limit compared with the (AX0) jet at the last point's h faked non-convergence twice (M99 Errors 1-2) |
+| attempts.md | A | new line ((AX)(ii-a): M98) | why g0 = 2h0 is special at chart N's boundary, where it stopped, scope |
+| attempts.md | A | new line ((AX)(i): M99) | F5's residue at the wall g = 0, where it stopped, scope |
+| (none for M98) | - | no K-entry | no decision rests on g0 = 2h0 (outside D_ell for (ii); a known plane of D for (i)) |
