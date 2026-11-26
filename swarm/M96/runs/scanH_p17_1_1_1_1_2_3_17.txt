@@ -1,0 +1,3 @@
+Thu 26 Nov 09:05:22 EST 2026
+slice (1,1,1) p=17: orbits (degree, H = rank S < 2, E = S v = 0): 1 1  (64s)
+slice (2,3,4) p=17: orbits (degree, H = rank S < 2, E = S v = 0): 1  (126s)

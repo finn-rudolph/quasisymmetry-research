@@ -1,0 +1,58 @@
+Thu 26 Nov 08:59:45 EST 2026
+odd matrix 28 x 32, 521 non-zero entries, 34306 terms
+
+(T1) level-8 odd columns
+   rows with a non-zero entry in a column o8_*: ['9:500', '9:320', '9:140']
+   row 9:500: o8_0: 0; o8_1: -12; o8_2: -12/5; o8_3: 0; o8_4: 0; o8_5: 336*ps + 336*ph
+   row 9:320: o8_0: 0; o8_1: 0; o8_2: -24; o8_3: -40; o8_4: 0; o8_5: -3360*ps + -3360*ph
+   row 9:140: o8_0: 0; o8_1: 0; o8_2: 0; o8_3: -20; o8_4: -420; o8_5: 1680*ps + 1680*ph
+
+(T3) dM/de for the even coordinates e of levels 7, 8
+   e7_0: rows ['9:500', '9:320', '9:311', '9:140', '9:131']; columns ['o3_3', 'Pp', 'q11']; degree in levels 7, 8 after d/de: 0; jet coordinates in it: []; rows other than 9:500, 9:320, 9:140, 9:311, 9:131: none; rows 311 + 131 sum to zero: True
+   e7_1: rows ['9:500']; columns ['o3_3', 'Pp']; degree in levels 7, 8 after d/de: 0; jet coordinates in it: []; rows other than 9:500, 9:320, 9:140, 9:311, 9:131: none; rows 311 + 131 sum to zero: n/a (both zero)
+   e7_2: rows ['9:500', '9:320', '9:311', '9:113']; columns ['o3_3', 'Pp', 'q11']; degree in levels 7, 8 after d/de: 0; jet coordinates in it: []; rows other than 9:500, 9:320, 9:140, 9:311, 9:131: ['9:113']; rows 311 + 131 sum to zero: False
+   e7_3: rows ['9:320', '9:311', '9:140', '9:131']; columns ['o3_3', 'Pp', 'q11']; degree in levels 7, 8 after d/de: 0; jet coordinates in it: []; rows other than 9:500, 9:320, 9:140, 9:311, 9:131: none; rows 311 + 131 sum to zero: False
+   e7_4: rows ['9:500', '9:320', '9:140', '9:131', '9:113']; columns ['o3_3', 'Pp', 'q11']; degree in levels 7, 8 after d/de: 0; jet coordinates in it: []; rows other than 9:500, 9:320, 9:140, 9:311, 9:131: ['9:113']; rows 311 + 131 sum to zero: False
+   e7_5: rows ['8:400', '8:220', '8:040', '9:500', '9:320', '9:311', '9:302', '9:140', '9:131', '9:122', '9:113']; columns ['o3_0', 'o3_1', 'o3_2', 'o3_3', 'Pp', 'q11']; degree in levels 7, 8 after d/de: 0; jet coordinates in it: []; rows other than 9:500, 9:320, 9:140, 9:311, 9:131: ['8:400', '8:220', '8:040', '9:302', '9:122', '9:113']; rows 311 + 131 sum to zero: False
+   e8_0: rows []; columns []; degree in levels 7, 8 after d/de: 0; jet coordinates in it: []; rows other than 9:500, 9:320, 9:140, 9:311, 9:131: none; rows 311 + 131 sum to zero: n/a (both zero)
+   e8_1: rows []; columns []; degree in levels 7, 8 after d/de: 0; jet coordinates in it: []; rows other than 9:500, 9:320, 9:140, 9:311, 9:131: none; rows 311 + 131 sum to zero: n/a (both zero)
+   e8_2: rows []; columns []; degree in levels 7, 8 after d/de: 0; jet coordinates in it: []; rows other than 9:500, 9:320, 9:140, 9:311, 9:131: none; rows 311 + 131 sum to zero: n/a (both zero)
+   e8_3: rows []; columns []; degree in levels 7, 8 after d/de: 0; jet coordinates in it: []; rows other than 9:500, 9:320, 9:140, 9:311, 9:131: none; rows 311 + 131 sum to zero: n/a (both zero)
+   e8_4: rows []; columns []; degree in levels 7, 8 after d/de: 0; jet coordinates in it: []; rows other than 9:500, 9:320, 9:140, 9:311, 9:131: none; rows 311 + 131 sum to zero: n/a (both zero)
+   e8_5: rows []; columns []; degree in levels 7, 8 after d/de: 0; jet coordinates in it: []; rows other than 9:500, 9:320, 9:140, 9:311, 9:131: none; rows 311 + 131 sum to zero: n/a (both zero)
+   e8_6: rows ['9:500', '9:320', '9:140']; columns ['Pp', 'q11']; degree in levels 7, 8 after d/de: 0; jet coordinates in it: []; rows other than 9:500, 9:320, 9:140, 9:311, 9:131: none; rows 311 + 131 sum to zero: n/a (both zero)
+
+(F) fibre directions (kernel of the even Jacobian of stages 8, 9 in the levels 7, 8) and D_d M
+   even rows of stages 8, 9: 18; columns: 13
+   stage-8 even rows depend on: ['e7_2', 'e7_3', 'e7_4', 'e7_5']
+   Jacobian entries (stage 8, any) and (stage 9, level 8) are free of jet coordinates: True
+   point 0: rank of the even Jacobian in levels 7, 8: 8; kernel dimension 5 (free columns ['e8_0', 'e8_2', 'e8_4', 'e8_5', 'e8_6'])
+      direction with level-7 part: False; D_d M: rows [], columns []; other rows: none; rows 311 + 131 sum to zero: True
+      direction with level-7 part: False; D_d M: rows [], columns []; other rows: none; rows 311 + 131 sum to zero: True
+      direction with level-7 part: True; D_d M: rows ['9:500', '9:320', '9:311', '9:140', '9:131'], columns ['o3_3', 'Pp', 'q11']; other rows: none; rows 311 + 131 sum to zero: True
+      its level-7 part (h = 8/5, s = -3/5, (2h+s)/s = -13/3): e7_0: -65/42462, e7_1: -5/2022, e7_2: 25/674, e7_3: -25/674, e7_4: 5/2022, e7_5: 0
+      direction with level-7 part: True; D_d M: rows ['9:500', '9:320', '9:311', '9:140', '9:131'], columns ['o3_3', 'Pp', 'q11']; other rows: none; rows 311 + 131 sum to zero: True
+      its level-7 part (h = 8/5, s = -3/5, (2h+s)/s = -13/3): e7_0: -325/42462, e7_1: -25/2022, e7_2: 125/674, e7_3: -125/674, e7_4: 25/2022, e7_5: 0
+      direction with level-7 part: True; D_d M: rows ['9:500', '9:320', '9:311', '9:140', '9:131'], columns ['o3_3', 'Pp', 'q11']; other rows: none; rows 311 + 131 sum to zero: True
+      its level-7 part (h = 8/5, s = -3/5, (2h+s)/s = -13/3): e7_0: 650/21231, e7_1: 50/1011, e7_2: -250/337, e7_3: 250/337, e7_4: -50/1011, e7_5: 0
+   point 1: rank of the even Jacobian in levels 7, 8: 8; kernel dimension 5 (free columns ['e8_0', 'e8_2', 'e8_4', 'e8_5', 'e8_6'])
+      direction with level-7 part: False; D_d M: rows [], columns []; other rows: none; rows 311 + 131 sum to zero: True
+      direction with level-7 part: False; D_d M: rows [], columns []; other rows: none; rows 311 + 131 sum to zero: True
+      direction with level-7 part: True; D_d M: rows ['9:500', '9:320', '9:311', '9:140', '9:131'], columns ['o3_3', 'Pp', 'q11']; other rows: none; rows 311 + 131 sum to zero: True
+      its level-7 part (h = 1, s = 9/2, (2h+s)/s = 13/9): e7_0: -3/5047, e7_1: 27/9373, e7_2: -405/9373, e7_3: 405/9373, e7_4: -27/9373, e7_5: 0
+      direction with level-7 part: True; D_d M: rows ['9:500', '9:320', '9:311', '9:140', '9:131'], columns ['o3_3', 'Pp', 'q11']; other rows: none; rows 311 + 131 sum to zero: True
+      its level-7 part (h = 1, s = 9/2, (2h+s)/s = 13/9): e7_0: -15/5047, e7_1: 135/9373, e7_2: -2025/9373, e7_3: 2025/9373, e7_4: -135/9373, e7_5: 0
+      direction with level-7 part: True; D_d M: rows ['9:500', '9:320', '9:311', '9:140', '9:131'], columns ['o3_3', 'Pp', 'q11']; other rows: none; rows 311 + 131 sum to zero: True
+      its level-7 part (h = 1, s = 9/2, (2h+s)/s = 13/9): e7_0: 330/5047, e7_1: -2970/9373, e7_2: 44550/9373, e7_3: -44550/9373, e7_4: 2970/9373, e7_5: 0
+   point 2: rank of the even Jacobian in levels 7, 8: 8; kernel dimension 5 (free columns ['e8_0', 'e8_2', 'e8_4', 'e8_5', 'e8_6'])
+      direction with level-7 part: False; D_d M: rows [], columns []; other rows: none; rows 311 + 131 sum to zero: True
+      direction with level-7 part: False; D_d M: rows [], columns []; other rows: none; rows 311 + 131 sum to zero: True
+      direction with level-7 part: True; D_d M: rows ['9:500', '9:320', '9:311', '9:140', '9:131'], columns ['o3_3', 'Pp', 'q11']; other rows: none; rows 311 + 131 sum to zero: True
+      its level-7 part (h = -5/4, s = -1/4, (2h+s)/s = 11): e7_0: -44/28525, e7_1: 4/4075, e7_2: -12/815, e7_3: 12/815, e7_4: -4/4075, e7_5: 0
+      direction with level-7 part: True; D_d M: rows ['9:500', '9:320', '9:311', '9:140', '9:131'], columns ['o3_3', 'Pp', 'q11']; other rows: none; rows 311 + 131 sum to zero: True
+      its level-7 part (h = -5/4, s = -1/4, (2h+s)/s = 11): e7_0: -44/5705, e7_1: 4/815, e7_2: -12/163, e7_3: 12/163, e7_4: -4/815, e7_5: 0
+      direction with level-7 part: True; D_d M: rows ['9:500', '9:320', '9:311', '9:140', '9:131'], columns ['o3_3', 'Pp', 'q11']; other rows: none; rows 311 + 131 sum to zero: True
+      its level-7 part (h = -5/4, s = -1/4, (2h+s)/s = 11): e7_0: -264/5705, e7_1: 24/815, e7_2: -72/163, e7_3: 72/163, e7_4: -24/815, e7_5: 0
+
+(F) at the three random rational points: every fibre direction d has D_d M on rows 500, 320, 140, 311, 131 only, with rows 311 + 131 = 0: True
+done (0.1s)

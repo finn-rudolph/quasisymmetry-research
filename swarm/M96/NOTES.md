@@ -1,4 +1,4 @@
-Last updated 2026-11-26 08:58 by M96 (Claude Fable 5.2)
+Last updated 2026-11-26 09:09 by M96 (Claude Fable 5.2)
 
 # M96 notes: anatomy of stage 10 of (AX)(i)
 
@@ -32,6 +32,24 @@ re-centring identity (d23b8cb5): M xi = R Phi_6, pi(xi) = v = (q+4hs, -q+(g-4h)s
   M changes with e8_6 only in rows 500, 320, 140 and columns Pp, q11; with e7_4 only in rows 500, 320, 140, 311, 131
   and columns Pp, o3_3, q11; not at all with e8_0, e8_2, e8_5; Theta is the same at the base point, at unit steps and
   at a random fibre point.
+
+- 2026-11-26 09:09 q1_fibre_exact.py, q2_exact.py (runs/q1_fibre_exact.txt, runs/q2_exact.txt): (T1), (T2), (T3), (F) are
+  polynomial identities over Q on M56's Q-model (exact; one engine). theorem.md written: Lemma 1 (the three facts),
+  Lemma 2 (the free family changes M only by columns in Z = span(e_500, e_320, e_140, e_311 - e_131), which C
+  contains), Theorem 1: for every kappa in the left kernel of C,
+  (kappa.c_P) v_P + (kappa.c_u) v_u = 5 kappa_104 F1 + 4 kappa_113 F2 + 3 kappa_122 F3 + 2 kappa_311 F4 (no rank
+  assumption, no F5); corollaries S v = L F with the strata rank S = 2 / 1 / S v = 0, quadruple zeros lie in E_T,
+  (i) at stage 10 = three functions on E_T. Proof rests on d23b8cb5 (b), M40 Lemma 1, f306189d (all ACCEPTED) and
+  Lemma 1.
+- 2026-11-26 09:09 m96lib.py, e2_cramer.py: the unified test S v = L F per orbit. (23,26,11) mod 43: holds at the 3 orbits of
+  degree <= 6, the E_T orbit has mu = (5, 10, 12, 9) as in the prior test (runs/e2_p43_23_26_11.txt).
+- 2026-11-26 09:09 scan_H.sh: line scans for H at p = 11, 13 running in the background (two processes, 1.65 GB each; four at
+  once exhausted memory and swap, two were killed by PID at 09:07; p = 17, 19 not run). First H points off E_T:
+  (1,1,1) and (4,7,10) mod 13: mu.F = 0, sigma = (row of L).F != 0, v not in Pi (runs/scanH_p13_*.txt).
+- Dead end / reading: the pitchfork's next order is not a stage-10 statement. Along a solution's axis the odd part
+  is l tau n + O(l^3) and the even part e_0 + l^2 e_2; the branch equation a(e) + c t^2 = 0 enters the odd rows at
+  order l^3 (stage 12, through the left null vector), the order-l^2 conditions are even rows (stage 11). Re-centring
+  at stage 10 is used up by (RC), which is an equivalence (d23b8cb5).
 
 ## Next steps
 

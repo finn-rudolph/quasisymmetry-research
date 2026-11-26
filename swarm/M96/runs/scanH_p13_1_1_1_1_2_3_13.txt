@@ -1,0 +1,15 @@
+Thu 26 Nov 09:05:22 EST 2026
+slice (1,1,1) p=13
+   orbit deg 1: rank C 26, rank M 27, rank S 1, rank L 2; (a) True; S v = L F: True; F zero: .....
+      H: mu = a^T L = (5, 4, 6, -5), mu.F = 0; sigma = (row of S).v = 2 = (row of L).F = 2; v in Pi: False; F = (-3, -6, 1, -4, -5); g s = 1
+slice (1,1,1) p=13: orbits (degree, H = rank S < 2, E = S v = 0): 1H 1 1  (63s)
+slice (2,3,4) p=13: orbits (degree, H = rank S < 2, E = S v = 0): 1 1 1  (127s)
+slice (3,5,7) p=13: orbits (degree, H = rank S < 2, E = S v = 0): 1 1 1 2  (161s)
+slice (4,7,10) p=13
+   orbit deg 1: rank C 26, rank M 27, rank S 1, rank L 2; (a) True; S v = L F: True; F zero: .....
+      H: mu = a^T L = (5, 6, -6, 3), mu.F = 0; sigma = (row of S).v = -4 = (row of L).F = -4; v in Pi: False; F = (4, 2, 6, -3, -3); g s = 5
+slice (4,7,10) p=13: orbits (degree, H = rank S < 2, E = S v = 0): 1H 2  (193s)
+slice (5,9,0) p=13: on a guard plane, skipped
+slice (6,11,3) p=13: orbits (degree, H = rank S < 2, E = S v = 0): 1 1  (225s)
+slice (7,0,6) p=13: on a guard plane, skipped
+slice (8,2,9) p=13: orbits (degree, H = rank S < 2, E = S v = 0):   (255s)

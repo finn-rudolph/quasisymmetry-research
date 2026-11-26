@@ -1,0 +1,8 @@
+Thu 26 Nov 09:05:22 EST 2026
+slice (1,1,1) p=11: orbits (degree, H = rank S < 2, E = S v = 0): 1 1 1 1 1 2 2  (67s)
+slice (2,3,4) p=11: orbits (degree, H = rank S < 2, E = S v = 0): 1 1  (131s)
+slice (3,5,7) p=11: orbits (degree, H = rank S < 2, E = S v = 0): 2  (162s)
+slice (4,7,10) p=11: orbits (degree, H = rank S < 2, E = S v = 0): 1 2  (194s)
+slice (5,9,2) p=11: orbits (degree, H = rank S < 2, E = S v = 0):   (226s)
+slice (6,0,5) p=11: on a guard plane, skipped
+slice (7,2,8) p=11: orbits (degree, H = rank S < 2, E = S v = 0):   (256s)

@@ -1,0 +1,7 @@
+Thu 26 Nov 09:04:34 EST 2026
+slice (23,26,11) p=43
+   orbit deg 1: rank C 26, rank M 27, rank S 1, rank L 2; (a) True; S v = L F: True; F zero: .....
+      H: mu = a^T L = (5, 10, 12, 9), mu.F = 0; sigma = (row of S).v = 0 = (row of L).F = 0; v in Pi: True; F = (-8, 8, -3, -10, 6); g s = -15
+slice (23,26,11) p=43: orbits (degree, H = rank S < 2, E = S v = 0): 1HE 6 6  (33s)
+TOTAL: 1 slices (0 unusable), 3 orbits, 13 jets; identity (a), (b) with rank C = 26 holds at 3 orbits; on H: 1 orbits; in E_T: 1
+done (32.6s)

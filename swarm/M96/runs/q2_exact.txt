@@ -1,0 +1,12 @@
+Thu 26 Nov 09:03:35 EST 2026
+Q-model swarm/M56/runs/qmodel.pkl sha256 9176e3015d386a79
+(T1) columns o8_* vanish outside rows 500, 320, 140: True; block on (o8_1, o8_2, o8_3) = [[-12, -12/5, 0], [0, -24, -40], [0, 0, -20]], triangular with constant non-zero diagonal: True (determinant -5760)
+(T2) column o7_0: rows ['9:500', '9:320', '9:311', '9:140', '9:131']; entry at 311: 960*ps, at 131: -960*ps  => 960 s (e_311 - e_131) mod rows 500, 320, 140: True
+(T3) M is affine in the 13 even coordinates of levels 7, 8: True; the derivatives contain no jet coordinate: True
+     dM/de8_k = 0 for k != 6: True; dM/de8_6 on rows 500, 320, 140 and columns Pp, q11 only: True
+     D = sum d7_k dM/de7_k: rows ['9:500', '9:320', '9:311', '9:140', '9:131'], columns ['o3_3', 'Pp', 'q11']; only rows 500, 320, 140, 311, 131 and columns o3_3, Pp, q11: True; rows 311 + 131 = 0: True
+     row 311 of D: {'Pp': -13440*ps, 'q11': -13440*ph}
+(F)  stage-8 even rows do not see level 8: True; they kill d7: True; stage-9 even rows are affine in levels 7, 8: True; their level-8 block is free of jet coordinates: True, of rank 3 (left kernel of dimension 9); the stage-9 rows along d7 lie in its image, identically in the jet: True
+     rows z-type of stage 9 along d7 (must vanish; the level-8 block is zero there): {}
+ALL EXACT CHECKS HOLD
+done (0.2s)
