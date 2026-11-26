@@ -1,0 +1,65 @@
+# file swarm/M81/scratch/cl/arcs_all_sd0.jsonl ; kept points with all five rows non-zero: 389375
+
+## g -> 0 stretches, bounded E_T point (|X| < 1e3 at the end, d log|X|/d log|g| > -0.5): 78
+  slope s     median  0.02  [10..90%: -0.06 -0.02 |  0.08  0.15]  (78 stretches)
+  slope h     median  0.02  [10..90%: -0.03 -0.00 |  0.08  0.15]  (78 stretches)
+  slope v     median  0.10  [10..90%: -0.12 -0.03 |  0.35  1.00]  (78 stretches)
+  slope X     median  0.08  [10..90%: -0.19 -0.06 |  0.34  0.47]  (78 stretches)
+  slope row0  median  1.02  [10..90%:  0.54  0.81 |  1.28  2.15]  (74 stretches)
+  slope row1  median  0.91  [10..90%:  0.33  0.74 |  1.21  2.33]  (70 stretches)
+  slope row2  median  0.97  [10..90%:  0.34  0.74 |  1.25  2.10]  (70 stretches)
+  slope row3  median  1.01  [10..90%: -0.02  0.60 |  1.30  1.95]  (65 stretches)
+  slope row4  median  0.11  [10..90%: -0.38 -0.11 |  0.78  2.02]  (62 stretches)
+  slope N     median  0.86  [10..90%:  0.09  0.44 |  1.26  2.36]  (75 stretches)
+  row0: spread of log10(rho/|g|) over the last 4 resolved points: median 0.09 (74)
+  row1: spread of log10(rho/|g|) over the last 4 resolved points: median 0.12 (72)
+  row2: spread of log10(rho/|g|) over the last 4 resolved points: median 0.08 (73)
+  row3: spread of log10(rho/|g|) over the last 4 resolved points: median 0.14 (71)
+  row4: spread of log10(rho/|g|) over the last 4 resolved points: median 0.64 (67)
+
+## g -> 0 stretches, E_T point growing or large: 28
+  slope s     median -0.05  [10..90%: -0.24 -0.12 |  0.05  0.17]  (28 stretches)
+  slope h     median  0.02  [10..90%: -0.14 -0.05 |  0.07  0.18]  (28 stretches)
+  slope v     median  0.13  [10..90%: -0.22  0.04 |  0.57  0.79]  (28 stretches)
+  slope X     median -1.03  [10..90%: -1.50 -1.27 | -0.66 -0.34]  (28 stretches)
+  slope row0  median  2.36  [10..90%:  1.11  1.30 |  2.87  3.37]  (24 stretches)
+  slope row1  median  2.22  [10..90%:  0.95  1.24 |  2.76  3.59]  (25 stretches)
+  slope row2  median  1.61  [10..90%:  0.63  1.12 |  2.69  4.36]  (22 stretches)
+  slope row3  median  1.54  [10..90%:  0.74  1.31 |  3.31  4.89]  (22 stretches)
+  slope row4  median  1.04  [10..90%:  0.01  0.38 |  1.91  2.71]  (14 stretches)
+  slope N     median  2.15  [10..90%:  0.71  1.39 |  2.85  3.30]  (25 stretches)
+  row0: spread of log10(rho/|g|) over the last 4 resolved points: median 0.06 (27)
+  row1: spread of log10(rho/|g|) over the last 4 resolved points: median 0.08 (27)
+  row2: spread of log10(rho/|g|) over the last 4 resolved points: median 0.11 (26)
+  row3: spread of log10(rho/|g|) over the last 4 resolved points: median 0.05 (24)
+  row4: spread of log10(rho/|g|) over the last 4 resolved points: median 0.27 (20)
+
+## cross-sectional fits of log10 N (points with N above 1e-13.5)
+  all:             lg +1.76  ls -0.29  lh -0.92  const -8.73  (sd 1.64, n 353873)
+  dilation form:   l|p| +0.45  l(g/p) +1.85  l(s/p) -0.26  l(h/p) -0.60  const -8.52  (sd 1.64, n 353873)
+  with log|X|:     lg +1.76  ls -0.33  lh -1.11  lX +0.06  const -8.90  (sd 1.64, n 353873)
+  row0:           lg +1.95  ls -0.16  lh -1.20  const -8.76  (sd 1.56, n 340631)
+  row1:           lg +1.55  ls -0.43  lh -0.57  const -9.45  (sd 1.70, n 338600)
+  row2:           lg +1.52  ls -0.35  lh -0.78  const -9.85  (sd 1.65, n 308691)
+  row3:           lg +1.22  ls -0.53  lh -0.41  const -10.57  (sd 1.65, n 286711)
+  row4:           lg +0.97  ls -0.65  lh -0.27  const -10.84  (sd 1.82, n 243993)
+
+## median log10 N by decade of |g| (rows) and of |p| = max(|h|,|g|,|s|) (columns); count in ()
+  |g| \ |p|      1e-1..        1e+0..        1e+1..        1e+2..     
+  1e-4..     -12.24 ( 2184)  -12.19 ( 1575)       -              -       
+  1e-3..     -11.27 ( 7115)  -12.27 ( 7398)       -              -       
+  1e-2..     -11.32 (20592)  -11.92 (34668)  -11.82 ( 1493)       -       
+  1e-1..      -9.04 (23054)  -10.44 (79134)  -10.58 (13032)       -       
+  1e+0..          -          -7.84 (94436)   -9.40 (35354)       -       
+  1e+1..          -              -          -7.20 (33488)       -       
+  1e+2..          -              -              -          -5.11 (   94)
+
+## median log10 N by decade of |g| (rows) and of |X| (E_T point size; columns)
+  |g| \ |X|      1e-1..        1e+1..        1e+3..        1e+5..        1e+7..     
+  1e-4..     -11.21 (  486)  -11.99 ( 1520)  -12.21 ( 1682)       -              -       
+  1e-3..     -12.13 ( 1853)  -10.93 ( 6522)  -12.13 ( 3380)  -12.66 ( 1700)  -10.61 (  108)
+  1e-2..     -11.66 (14355)  -11.61 (19731)  -11.82 (10294)  -11.79 ( 7304)  -10.62 ( 2046)
+  1e-1..      -9.51 (21504)   -9.92 (33318)  -10.50 (26525)  -10.55 (23449)  -10.72 (10424)
+  1e+0..      -6.72 (15700)   -7.44 (33187)   -8.66 (25333)   -9.06 (35021)   -9.23 (20549)
+  1e+1..          -          -6.35 (  650)   -7.31 ( 3417)   -7.29 (15402)   -7.17 (14019)
+  1e+2..          -              -              -              -          -5.11 (   94)

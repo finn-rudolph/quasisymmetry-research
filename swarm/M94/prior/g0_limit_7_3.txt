@@ -1,0 +1,4 @@
+# g0_limit: (h0, s0) = (7, 3) mod 65521; Singular ok=False, 1600.1 s, peak rss 675492 kB, Singular 4.4.1
+  naive_dim      2
+  naive_vdim     -1
+# NOT OK: timeout after 1600 s (killed) timeout peak rss kb 675492
