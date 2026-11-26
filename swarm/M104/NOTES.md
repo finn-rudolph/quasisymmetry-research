@@ -1,4 +1,4 @@
-Last updated 2026-11-26 15:49 by lane M104 (Claude Opus 5.5)
+Last updated 2026-11-26 15:58 by lane M104 (Claude Opus 5.5)
 
 # M104 notes
 
@@ -48,6 +48,14 @@ the other systems' lines.
   r = 2 904 (x1 g4).
 - P3 written ((ii-a)'s plane at x2 with zt weight 4 and 8, 65521, against MPLANE's 7 h 22 / 183 GB); generator
   `cluster/p3_gen.sh` tested (`runs/p3_gen_test_65521.txt`).
+
+- **P2 answered (JOBS OUT 11-26 15:58)**: Z_0's plane at 65521, x2 g2 (366b7bb9): `[1]` in 2198 s wall / 35225 CPU s /
+  47.0 GiB (node4702, EPYC 9475F, master-znver4, 32 threads, -g 1 -l 44 -m 2000) against Z0W's x2 g1 6932 s / 84253 /
+  122.5 GiB (node5900-c1, master-spr): 3.2x wall, 2.4x CPU, 2.6x memory (beyond the 1.6x node spread; other node
+  types, so the CPU factor is approximate, the memory factor is not). The line (h = 3) said 2.9x CPU, 2x memory.
+  No F4 profile copied (asked on the bulletin).
+- P3's inputs OK on the cluster (hashes match); the planes 30625352 (g8), 30625353 (g4) released at 192G.
+- ET0 s = 2 with the tool: WL g1 563, x2 g1 505 (tie), WL g2 650, g4 819 (g8, x2's guards, no guard running).
 
 ## Dead ends
 
