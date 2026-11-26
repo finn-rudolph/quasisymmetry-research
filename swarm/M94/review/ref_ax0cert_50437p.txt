@@ -1,0 +1,17 @@
+# 2026-11-26 09:47 referee of M94: swarm/sw run M94 swarm/M94/ax0cert.py 50437:plus:295 600 150 (a second class-1 end)
+Thu 26 Nov 09:47:01 EST 2026
+# ax0cert.py arc 50437 plus, PREC 600, box 2^-150
+# E_T arc point used as the start (float64): step 142, h = 1.2451754969696474, g = -2.042196e-05, s = -0.748151847858; g * e7_1 = 9.7160e+02
+# float64 Newton at g = 0: residual 1.4e-03
+# arb Newton at g = 0: last scaled step 5.2e-171
+KRAWCZYK PASS (margin 1.56e-37): exactly one zero of the 28 even conditions at (h, g) = (1.2451754969696474, 0), e7_1 = 0, in the box
+   s in [-0.7481064016296212642588095158493087305818 +/- 1.54e-41]  (s != 0 on the box: True)
+   distance to the arc point: max |d y_lo| = 2.281e-02, s(AX0) - s(arc) = +4.545e-05, at |g| = 2.042e-05
+   the jet (midpoints, 20 digits): e3_0=-0.69451069214088078248 e3_1=-1.8994827520645883526 e3_2=1.2362983672108482495 e3_3=-0.0037780114819716680299 e4_0=-5.2152582577683987987 e4_1=2.0940109223790349499 e4_2=21.372815826165380654 e4_3=8.9480197931029557176 e4_4=-1.7323214492201318119 e5_0=1.598851
+JetSys(9) residuals per level (numerical, 765 equations): 1: 0e+00 2: 0e+00 3: 1e-180 4: 5e-179 5: 1e-170 6: 4e-169 7: 3e-168 8: 1e-167 9: 2e-167; max |Taylor coefficient| 5.90e+04
+   second jet: chi_xx 0.000e+00 chi_xy 1.2451754970 chi_xz 1.0000000000 chi_yy 0.000e+00; u_x,x 0.000e+00 u_x,y 1.2451754970 u_y,x -2.7413883002;  expected (0, h, 1, 0; 0, h - g/2 = h, 2s - h + g/2 = 2s - h) = (1.2451754970, -2.7413883002)
+M63 functionals at the jet (numerical): F1..F5 = +3.18723958e-01 -2.13648575e+00 -1.03278148e+03 +1.86620243e+00 -2.13813968e+08
+   W(0) = 2 g = 0; q = 3.7336510647, v(y) = (q + 4hs, -q - 4hs) = (0.0075560230, -0.0075560230)
+W along the symmetry line (from the Taylor jet, numerical): W(0) = 0.000e+00, d_x W(0) = 1.9550708159, so g'(x0) = 0.9775354079 (a simple zero of g iff != 0); N(0) = (0.0e+00, -1.9e-180, 0.0e+00)
+EXIT 0
+Thu 26 Nov 09:47:14 EST 2026

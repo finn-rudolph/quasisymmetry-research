@@ -1,0 +1,15 @@
+# 2026-11-26 09:46 referee of M94: AX0=1 GLIST=-3,-3.5,-4,-4.5,-5 swarm/sw run M94 swarm/M94/jetF.py 50437:plus:295 300
+# jetF.py arc 50437 plus: re-tracked 146 points, end gsh_zero; PREC 300 bits
+# columns: g | log10|F1..F5| (jet) | log10|core[8],[5],[9],[6],[17]| | log10|core/F| | checks: polish step, level-9 residual, max rel change of F under another level-9 normalisation, CORE10 Newton step
+   g -1.007e-03 |   -0.52    0.29    2.97    1.24    8.21 |    0.94    1.61    3.99    4.53    5.46 |    1.46    1.32    1.02    3.29   -2.74 | 1e-76 7e-73 5e-84 2e-53 match 3e-76
+   g -3.071e-04 |   -0.50    0.32    3.00    0.68    8.25 |    0.46    1.15    3.54    4.10    5.04 |    0.97    0.84    0.54    3.43   -3.21 | 2e-78 5e-72 2e-83 1e-52 match 5e-75
+   g -1.211e-04 |   -0.50    0.33    3.01    0.03    8.26 |    0.07    0.77    3.15    3.72    4.66 |    0.57    0.44    0.14    3.69   -3.61 | 3e-80 2e-71 3e-83 4e-52 match 1e-74
+   g -3.239e-05 |   -0.50    0.33    3.01   -0.14    8.27 |   -0.50    0.20    2.59    3.16    4.10 |    0.00   -0.13   -0.43    3.30   -4.17 | 2e-79 3e-70 3e-83 6e-52 match 3e-73
+   g -9.852e-06 |   -0.50    0.33    3.01    0.07    8.27 |   -1.01   -0.31    2.07    2.65    3.58 |   -0.52   -0.64   -0.94    2.57   -4.69 | 4e-78 9e-69 1e-82 5e-54 match 5e-73
+#  (AX0) Newton from the last point (g -9.852e-06): last step 6.3e-81, s0 - s = +2.195e-05, max |d y_lo| = 1.102e-02
+#  at the (AX0) stage-9 jet (h 1.24532263, g 0, s -0.74823413; e7_1 = 0): F1..F5 = +3.188907e-01 -2.139275e+00 -1.033944e+03 +1.616728e+00 -2.141612e+08 (level-9 residual 1e-77)
+#  at the last arc point:                                        F1..F5 = +3.188811e-01 -2.139790e+00 -1.033986e+03 +1.180670e+00 -1.864648e+08
+#  same jet with e7_1 = 1 (others re-solved; s change 4.4e-86):       F1..F5 = +3.188907e-01 -2.139275e+00 -1.033944e+03 +1.616728e+00 -2.141612e+08
+#  slopes d log|F_i| / d log|g| (jet):    -0.01 -0.02 -0.02 +0.62 -0.03
+#  slopes d log|row_i| / d log|g| (CORE10): +0.97 +0.96 +0.96 +0.95 +0.94
+#  slopes of log|row_i / F_i|:              +0.98 +0.98 +0.98 +0.33 +0.97

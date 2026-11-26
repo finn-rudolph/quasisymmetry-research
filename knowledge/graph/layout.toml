@@ -259,6 +259,8 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "141d5b89",  # E_T(R) meets h = 1 in at least 1237 points, 544 in D_ell (M79, M81)
   "9ce2c912",  # Stage 10 excludes the 1237 certified real E_T jets over h = 1 (M81)
   "b86eef18",  # E_T(R) meets h = 1 in at least 1127 points, 434 in D_ell (M79)
+  "b5b9aa4b",  # E_T(R) at the wall g = 0: two kinds of ends (M94)
+  "0d44ccda",  # Escape of the stage-9 jet at the wall g = 0 (M94 Lemma L, Proposition P)
 ]
 "Q2 invariant jets" = [
   "d23b8cb5",  # Invariant stage 10 is the re-centring condition (M63)
@@ -275,12 +277,14 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "e78f3c05",  # Identification nr2 = q/2, ni2 = -r/2 (M40's jets and the line coordinates)
   "cf78fbd6",  # Source of CORE10's monomial pivots (M64)
   "c6e4bc52",  # CORE10's and M52's stage-10 rows as jet functionals (M63)
+  "9c93afb9",  # CORE10's rows carry the factor g h^a s^b (M94)
   "bcdabf6c",  # rank C <= 26 at every jet (M70)
   "e5f61417",  # Odd core N of M40's model (M70)
   "176699ef",  # Even core EC9 and K45 for Pi (M70)
   "841e645a",  # M40's model on the guard plane h = 0 (M70)
   "049269e1",  # Odd stage-10 block of M40's model (M74)
   "13abce5a",  # Monodromy of the stage-9 cover of (AX)(i) is S_536 (M68)
+  "68342c39",  # Shear chain of M40's stage-9 model at g = 0 (M94)
 ]
 "Q2 symmetric family" = [
   "a43ac028",  # Normalized Gamma11 is finite (X41)

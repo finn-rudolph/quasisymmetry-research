@@ -1,0 +1,26 @@
+# 2026-11-26 09:48 referee of M94: swarm/sw run M94 swarm/M94/review/ref_sbchain.py 6 4994
+# (a) columns (rows labelled (stage, (a, b, c)) = coefficient of x^a y^b z^c)
+e6_2:
+   row (8, (3, 1, 0)): -80*e3_3 + 40*ph*pg + -40*ph^2
+   row (8, (3, 0, 1)): 20*pg
+e7_1:
+   row (9, (4, 1, 0)): -120*e3_3 + 60*ph*pg + -60*ph^2
+   row (9, (4, 0, 1)): 30*pg
+level-8 columns (all their rows; they enter only stage 9):
+   e8_0: 
+   e8_1: (9, (0, 5, 0)): 84*1
+   e8_2: 
+   e8_3: (9, (4, 1, 0)): -20*1
+   e8_4: (9, (4, 1, 0)): -12*1; (9, (2, 3, 0)): -24*1
+   e8_5: (9, (2, 3, 0)): -120*1; (9, (0, 5, 0)): -12*1
+   e8_6: (9, (4, 1, 0)): -240*ps + -240*ph; (9, (2, 3, 0)): 480*ps + 480*ph; (9, (0, 5, 0)): -48*ps + -48*ph
+# (b) at g = 0: e7_1 column supported on rows [(9, (4, 1, 0))], e8_3 column on rows [(9, (4, 1, 0))]
+    e7_1 on (9,(4,1,0)): -120*e3_3 + -60*ph^2;  e8_3 on (9,(4,1,0)): -20*1
+    => k0 = e7_1 - (col_e7_1 / col_e8_3) e8_3 is in ker A(g = 0) for ALL (y_lo, h, s): True
+# (c) ranks at random rational points: reduced (14 columns) and full (19 columns)
+point 0: g = 0: rank14 13, rank19 13 | g = 6/7: rank14 14, rank19 14 | k1 exists in the reduced model with kappa_6 != 0: True (ranks 7 8 8 8)
+point 1: g = 0: rank14 13, rank19 13 | g = 1/8: rank14 14, rank19 14 | k1 exists in the reduced model with kappa_6 != 0: True (ranks 7 8 8 8)
+point 2: g = 0: rank14 13, rank19 13 | g = 7/8: rank14 14, rank19 14 | k1 exists in the reduced model with kappa_6 != 0: True (ranks 7 8 8 8)
+point 3: g = 0: rank14 13, rank19 13 | g = 3/2: rank14 14, rank19 14 | k1 exists in the reduced model with kappa_6 != 0: True (ranks 7 8 8 8)
+point 4: g = 0: rank14 13, rank19 13 | g = 1/3: rank14 14, rank19 14 | k1 exists in the reduced model with kappa_6 != 0: True (ranks 7 8 8 8)
+point 5: g = 0: rank14 13, rank19 13 | g = 1/3: rank14 14, rank19 14 | k1 exists in the reduced model with kappa_6 != 0: True (ranks 7 8 8 8)

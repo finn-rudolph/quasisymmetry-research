@@ -1,4 +1,4 @@
-Last updated 2026-11-26 09:07 by the referee of M95's prior-art check (Claude Opus 5.5)
+Last updated 2026-11-26 09:59 by the referee of M94 (Claude Opus 5.5)
 
 # Knowledge reviews
 
@@ -681,3 +681,16 @@ lane). One row per entry touched.
 | K72 | T | rewritten (title, Lesson, Scope, Evidence, new Reopen if; index line) | Lemma K ACCEPTED (verdict 1): with the generator bound the expected dimension of the crossing locus suffices, no smoothness; the total family, not a frozen slice (frozen and total closure differ on h0 = 0; at folds only smoothness differs: verdicts 4-5, Errors 2); silent at L and at stage >= 10 (verdicts 4, 6) |
 | K71 | M | two sentences (Scope "Not examined", Reopen if) | closure at singular fibres examined at stage 9 (M95); what remains is stage >= 10 at a point of Z |
 | attempts.md | A | new line ((AX)(i): M95) | I27 answered at stage 9 by the prior-art check, no lane (the user, 26 Nov) |
+
+## Referee of M94 (26 Nov)
+
+By the referee of M94 (`swarm/M94/REVIEW.md`; the edge g -> 0 of E_T(R), exploration lane). One row per entry
+touched.
+
+| Entry | File | Action | Reason |
+|---|---|---|---|
+| K91 | M | new (entry and index line) | no entry covered CORE10's normalisation or the wall g0 -> 0; changes Route B's decisions (divide rows by g h^a s^b; plan the edge through (AX0)'s stage-9 jets, not more arcs): verdicts 4-11 |
+| K66 | M | one clause in Scope | its "no common near-zero away from g s ~ 0" read the small rows near g ~ 0 as unexplained; they are CORE10's factor (verdict 10) |
+| INDEX header | - | "next free K90" -> K92 | K90 existed already |
+| attempts.md | A | new line ((AX)(i): M94) | the edge g -> 0 of Route B, where it stopped, scope |
+

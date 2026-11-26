@@ -1,4 +1,4 @@
-Last updated 2026-11-26 09:07 by the referee of M95's prior-art check (Claude Opus 5.5)
+Last updated 2026-11-26 09:58 by the referee of M94 (Claude Opus 5.5)
 
 # Knowledge base: index (read by every agent at start)
 
@@ -23,7 +23,7 @@ Entry format in the topic files (omit "Reopen if" when it does not apply):
     - Reopen if: <what would make the approach worth trying again>
 
 Rules: rewrite, do not append (no "Update" bullets; history is in git); change the index line with the entry; a new
-entry only when none fits (next free K90); superseded entries are deleted, with a row in `review_log.md` (reason, what
+entry only when none fits (next free K92); superseded entries are deleted, with a row in `review_log.md` (reason, what
 superseded them, the commit that still holds the text); every index line states its scope. Tags: [AX] (AX)-family incl.
 (AX0), (AX_p); [Q5] general case; [sym]; [W] closed lines; [constr]; [real]; [pressure]; [GB] Gröbner/F4; [msolve];
 [cert] over Q; [num]; [census]; [engine] second engines; [cluster]; [tool]; [brief]; [review]; [git].
@@ -164,6 +164,10 @@ superseded them, the commit that still holds the text); every index line states 
 - K88 [AX][real] The (ii-a) restricted container E_A is E_T's trace on s = 0 (outline): real points in D_ell,0 (one
   certified, the end of a real arc of E_T(R)), about 5e4 complex points on M65's component (heuristic); listing
   pi(E_A(R)) is E_T's plane-section wall: not a small finite job (M92).
+- K91 [AX][real][num] At the wall g0 -> 0 of E_T(R) CORE10's rows are small by their factor g h^a s^b (CLAIM mod p):
+  divide it out (or use M63's F_i) before any bound or statistic; the stage-9 jet escapes only along the shear chain
+  (exact; pole <= 2 proved in outline), and the ends are real (AX0) stage-9 jets or 14-of-15 points (numerical, 49
+  half-arcs): plan the edge through (AX0) (Z_0), not more arcs (M94).
 
 ## Methods and tools (`methods.md`)
 

@@ -1,4 +1,4 @@
-Last updated 2026-11-26 09:07 by the referee of M95's prior-art check (Claude Opus 5.5)
+Last updated 2026-11-26 09:59 by the referee of M94 (Claude Opus 5.5)
 
 # Knowledge base: ledger of attempts per open statement
 
@@ -289,6 +289,17 @@ by that explicit set ([[30948700|Theorem 1, container form: (AX)(i) replaced by 
   symmetric. Generic points of h0 = 0 carry no crossing jet. Stage >= 10: Lemma K is silent, and the question is
   vacuous for (i) until a point of Z. Scope: stage 9, g0 != 0, sample points mod p. K72; `swarm/M95/PRIOR_ART.md`,
   `swarm/M95/REVIEW.md`.
+- M94 (round 11, Fable; exploration; I56, U28): the edge g -> 0 of E_T(R) on Route B, after M81's "rows small near
+  g = 0". Outcome: the smallness is CORE10's factor g h^a s^b ([[9c93afb9|CORE10's rows carry the factor g h^a s^b
+  (M94)]], CLAIM mod p); the stage-9 jet escapes only along the shear chain ([[68342c39|Shear chain of M40's stage-9
+  model at g = 0 (M94)]], exact; [[0d44ccda|Escape of the stage-9 jet at the wall g = 0 (M94 Lemma L, Proposition
+  P)]], proved in outline under (N)); the ends are real (AX0) stage-9 jets or 14-of-15 points, F1..F4 finite at both,
+  F5 polar at the second ([[b5b9aa4b|E_T(R) at the wall g = 0: two kinds of ends (M94)]], numerical); two real
+  (AX0) stage-9 jets with s != 0 certified ([[6aa2ca0d|(AX0)(i) fails at stage 9 (exceptional curve)]]). Stopped:
+  explanation done; no ideal-level run (the flat limit at g0 = 0 needs a re-elimination keeping e5_1, e6_2, e7_1).
+  Scope: M81/ARCS half-arcs with bounded kernel-form point (49 resolved), not E_T(R) as a whole; s, h -> 0 not done.
+  Open: Z_0 (F1..F4 on (AX0)'s stage-9 jets; R11 I82), chain chart (I83), s -> 0 (I84). K91; `swarm/M94/result.md`,
+  `swarm/M94/REVIEW.md`.
 - Guard locus h0 = 0: AXh0 (M27, ran in round 7, stage 10, 65521): no answer in 22 h at 70 GB; M31 H9 (stage 9 on
   h0 = 0, 65521 only): H9i timeout at 5 h 33 min, 68 GB, the (ii-a) parts OOM-killed at 128 GB; M51's h0 = 0 core (41
   equations in 12 unknowns): degree-12 wall at 3 GB; census only (M41); M64's count: functions from stage 7, stage 9

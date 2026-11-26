@@ -1,0 +1,11 @@
+# 2026-11-26 09:53 referee of M94: swarm/sw run M94 swarm/M94/review/ref_kg.py
+row (8, (3, 1, 0)): lowest power of g = 2
+row (8, (3, 0, 1)): lowest power of g = 2
+row (9, (4, 1, 0)): lowest power of g = 2
+row (9, (4, 0, 1)): lowest power of g = 2
+row (9, (2, 3, 0)): lowest power of g = 2
+row (9, (2, 2, 1)): lowest power of g = 2
+row (9, (2, 1, 2)): lowest power of g = 2
+row (9, (2, 0, 3)): lowest power of g = 2
+row (9, (0, 0, 5)): lowest power of g = 2
+kappa_6 A(g) k(g): lowest power of g over all rows = 2 (claim: >= 2): True

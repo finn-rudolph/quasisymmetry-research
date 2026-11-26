@@ -1,0 +1,4 @@
+# 2026-11-26 09:49 referee of M94: swarm/sw run M94 swarm/M94/review/ref_trackend.py 45067:minus:12000 42487:minus:12000 61748:plus:600
+45067:minus:12000 end stepfail points 8025 min |g| 1.815e-03 at step 8017 of 8025 (h, s) there (0.70699, 0.47101); last |g| 1.815e-03
+42487:minus:12000 end stepfail points 7604 min |g| 1.847e-03 at step 7604 of 7604 (h, s) there (0.70667, 0.47107); last |g| 1.847e-03
+61748:plus:600 end stepfail points 239 min |g| 1.132e-07 at step 238 of 239 (h, s) there (0.52245, 0.39110); last |g| 3.169e-07

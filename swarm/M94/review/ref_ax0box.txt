@@ -1,0 +1,9 @@
+# 2026-11-26 09:45 referee of M94: swarm/sw run M94 swarm/M94/review/ref_ax0box.py 600, then ... ref_ax0box.py 200
+Krawczyk PASS (margin 2.96e-38) at h = 0.5268061470913551; s in [-0.1130394912681795433044767 +/- 4.26e-27]
+on the box: kappa_6 in [6.219703817520139627103989 +/- 8.93e-26] (excludes 0: True)
+on the box: g'(x0) in [0.2073234605840046542367996 +/- 3.04e-26] (excludes 0: True); W(0) in [+/- 2.06e-45]
+kappa_6 / g'(x0) in [30.00000000000000000000000 +/- 3e-28]
+Krawczyk PASS (margin 6.76e-07) at h = 0.5268061470913551; s in [-0.1130394912681795433044767 +/- 4.26e-27]
+on the box: kappa_6 in [6.219703817520139627103989 +/- 8.93e-26] (excludes 0: True)
+on the box: g'(x0) in [0.2073234605840046542367996 +/- 3.04e-26] (excludes 0: True); W(0) in [+/- 2.06e-45]
+kappa_6 / g'(x0) in [30.00000000000000000000000 +/- 3e-28]

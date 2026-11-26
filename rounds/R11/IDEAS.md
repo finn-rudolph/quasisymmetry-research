@@ -1,4 +1,4 @@
-Last updated 2026-11-26 09:08 by the referee of M95's prior-art check (Claude Opus 5.5)
+Last updated 2026-11-26 09:58 by the referee of M94 (Claude Opus 5.5)
 
 # Round 11: ideas and unexplained regularities
 
@@ -28,7 +28,13 @@ I71 are open ends of a round-10 referee that had no entry. New ideas start at I7
   like g^2/|h| (U28): the hard part may be an explicit edge analysis, not the whole curve.
 - First test: re-track in arb the M81/ARCS half-arcs that end at g = 0 (`swarm/M81/review/ref81_newpts.py`); each
   row's order in g and the limits of the rescaled rows (a common zero is a candidate; none bounds the end). Hours.
-- State: open. Completeness of the arcs (Route B's wall) stays open. `swarm/M81/REVIEW.md` verdicts 6-7, C3-C4.
+- State: tried by M94 for the edge g -> 0: partly worked. The edge is explained: CORE10's rows carry a factor
+  g h^a s^b (9c93afb9, CLAIM mod p), the stage-9 jet escapes along the shear chain (68342c39, exact; 0d44ccda), and
+  in the jet normalisation F1..F4 stay finite and non-zero at the wall while F5 has a simple pole on one of the two
+  kinds of ends (b5b9aa4b, numerical). Not done: the bound away from the edges, the edges s, h, v -> 0 and infinity,
+  completeness of the arcs (Route B's wall). Carry over, narrowed: normalise the rows by g h^a s^b (or use M63's F_i)
+  in any bound, and close the g -> 0 edge through I82, not by more arcs. `swarm/M81/REVIEW.md` verdicts 6-7, C3-C4;
+  `swarm/M94/result.md`, `swarm/M94/REVIEW.md`; K91.
 
 ### I39. (AX)(i) on h0 = 0 by Theorem 2 alone: E_T at h = 0 (ET0) (source: R10 I39)
 
@@ -96,6 +102,44 @@ I71 are open ends of a round-10 referee that had no entry. New ideas start at I7
     it is Fable's family or more.
   - (c) At one such limit point, on h0' = (3 + e) k0, find the order k with k0^k in I + k0^(k+1) at e = 0, and
     whether e is a nonzerodivisor on I + k0^k (K84's (T1) and (T2) in equal characteristic).
+- State: open. For B2 (g0 -> 0) the jet-side leading orders are known: 0d44ccda (pole <= 2 along the shear chain) and
+  b5b9aa4b (two kinds of ends); a chart for it is I83.
+
+### I82. Z_0: F1..F4 on (AX0)'s stage-9 jets close the edge g -> 0 of (i) (source: `swarm/M94/result.md` Sec. 4, 8)
+
+- Source: M94 (I-a) and its referee (`swarm/M94/REVIEW.md` verdict 11).
+- Idea: a failure or near-failure of (i) that concentrates at the wall g0 -> 0 with bounded low jet must end at an
+  (AX0) stage-9 jet (s != 0) where F1 = ... = F4 = 0 (M63's functionals in the jet normalisation; heuristic reduction,
+  from the observed dichotomy and F5's pole). So "F1..F4 have no common zero on (AX0)'s stage-9 jets" is the finite
+  statement for this edge: 09dced9c (M67's census on the cover) carried to the wall g0 = 0. (AX0)'s stage-9 jets lie
+  over M48's exceptional curve (6aa2ca0d), so Z_0 is four conditions on a curve.
+- First test: M48's stage-9 exceptional points at p = 101-113 (its census, the stage-9 control rows) with F1..F4
+  evaluated in M40's engine at g = 0 (no division by g); an hour or two locally. Then the real curve: certify more
+  class-1 ends (`swarm/M94/ax0cert.py`, about 10 s each) and follow the curve by Newton in h, with F1..F4 along it.
+- State: open. Sample so far: F1..F4 non-zero at 16 distinct class-1 ends and at the two certified (AX0) jets.
+
+### I83. Chain coordinates as the chart at the g0-edge (source: `swarm/M94/result.md` Sec. 8 item 3)
+
+- Source: M94 (I-c); the referee's exact chain (68342c39: k0, k1, kappa_6 = 30 g'(x0)).
+- Idea: re-eliminate M70's even core keeping E5 = g e5_1, E6 = g e6_2, E7 = g^2 e7_1 as coordinates; the cover should
+  then be regular at g0 = 0, with fibre the two boundary pieces (class-1 ends x c', class-2 points). It is the chart at
+  the g0-edge that M93's boundary list (lifting UNITs, I67) and I76's B2 need, and the setting for an ideal-level
+  version of 0d44ccda.
+- First test: the re-elimination at one rational (h, s) mod 65521 with g symbolic; check the fibre at g = 0 against
+  b5b9aa4b's ends (hours, local).
+- State: open.
+
+### I84. The chain method at the edge s -> 0 (and h -> 0) (source: `swarm/M94/result.md` Sec. 5 item 6, I-d)
+
+- Source: M94 (side question 6, I-d); the prior-art check (`swarm/M94/PRIOR_ART.md` (a): rows bimodal, order 0 or 1,
+  at s -> 0).
+- Idea: each 2-jet parameter is the symbol of one kernel direction (g: the shear s(x^n); s: the harmonic direction
+  g(Im zeta^n), coefficient 2688 s at stage 10; h: kk, pivot 1680 h). At s -> 0 the same analysis (which coordinates
+  carry s in their pivot, the rank drop, Lemma L) should give the orders of the rows (CORE10's factor s^3..s^5 against
+  poles of the F_i) and identify M92's bounded E_A ends as the analogue of class 1. h0 = 0 was M95's question (I27,
+  answered at stage 9); only the edge of E_T(R) there is meant.
+- First test: in a chart that holds e7_0 (K45, M92: M56's model is singular on s = 0), read the s-pivots of M70's
+  back-substitution and the rank of A at s = 0 (minutes); then two of M92's E_A ends (hours).
 - State: open.
 
 ## Ideas for the (ii-a) first target and Theorem 1's scope at s0 = 0
@@ -276,7 +320,11 @@ None carried. The rerun with msolve master and DMTCP that a goal needs (R10 I59)
   log10|h| (numerical, scatter 1.7 decades); on the stage-9 cover off E_T the branches to g = 0 differ (core[17]
   stays non-zero there).
 - Why it matters: the order of each row at g = 0 along E_T(R) is what I56's edge analysis needs.
-- State: unexplained.
+- State: explained by M94 (`swarm/M94/REVIEW.md` verdicts 10, 13). The edge order 1 is CORE10's factor g: core[8] =
+  -30720 g h^4 s^3 F1, core[5] = -24576 g h^5 s^4 F2, core[9], core[6] likewise with admixtures (9c93afb9, CLAIM mod p
+  at three points); in the jet normalisation no row vanishes at g -> 0 (b5b9aa4b). The cross-sectional |h|, |s|
+  exponents mix the monomials h^4..h^6 s^3..s^5 with the jet's size; the bulk "g^2" is a population statistic no
+  decision needs. Not to be carried over.
 
 ### U31. Zero torsion, g0 = 2h0, in several roles (source: R10 U31, narrowed)
 
@@ -322,4 +370,34 @@ None carried. The rerun with msolve master and DMTCP that a goal needs (R10 I59)
 - Why it matters: if the jump at g0 = 2h0 is one event (the relation with g0 in it), the plane program knows where
   to expect its special curve and what it looks like; it may also explain U31's other roles.
 - State: unexplained. How g0 enters the relation is not known.
+
+### U35. M63's l2 (on class 2), l3, l4 do not see the shear chain at stage 10 (source: `swarm/M94/result.md` Sec. 10 U-a)
+
+- Observation: along E_T(R) half-arcs into the wall g = 0 the stage-9 jet escapes along k0 (order up to 2) and k1
+  (order 1), order 3 on one arc (68342c39, b5b9aa4b), yet F1..F4 tend to finite limits on every class (numerical, arb,
+  5 arcs and 17 class-1 half-arcs). M63's triangularity in the z-exponent (584ee5f0) accounts heuristically for F1 on
+  classes 1-2 and F2 on class 1 only.
+- Why it matters: a reason would make "F1..F4 are regular at the wall" a statement for the whole cover (the ideal
+  form F_i in (I : g^inf) + (g)), the footing of I82.
+- State: unexplained. First step: the columns of the compensated k0, k1 on the z^2, z^3 rows of stage 10 (M63's
+  `e7_indep.py` one generation further; `swarm/M94/result.md` Sec. 8 item 5).
+
+### U36. F5 has a simple pole exactly at the ends that are not (AX0) jets, also where the jet's pole has order 3 (source: `swarm/M94/result.md` Sec. 10 U-b)
+
+- Observation: in the jet normalisation F5 ~ 1/g on class 2 (pole 2 of the jet) and on the one class-3 arc (pole 3),
+  finite on class 1 (pole 1) (numerical, 3 + 2 arcs); with CORE10's factor this is core[17] -> non-zero on all 28
+  class-2 half-arcs and O(g) on class 1 (the prior check's slopes). Hypothesis (M94): F5's residue is a non-zero
+  multiple of the 15th (AX0) condition delta.
+- Why it matters: it is the one place where stage 10 sees the wall at leading order; a formula for the residue would
+  make the dichotomy of b5b9aa4b a statement about F5.
+- State: unexplained.
+
+### U37. v(y) -> 0 linearly in g on some class-2 ends, and q + 4hs small at both certified (AX0) jets (source: `swarm/M94/result.md` Sec. 10 U-c)
+
+- Observation: on 75293- and 53478- v(y) tends to 0 like g, on 63876- and 38791+ not (numerical); at the two certified
+  (AX0) stage-9 jets q + 4hs = 0.0117 and 0.0076, small against the jets' other entries (`swarm/M94/ax0cert_52560m.txt`,
+  `swarm/M94/review/ref_ax0cert_50437p.txt`).
+- Why it matters: probably nothing; if q + 4hs -> 0 at every (AX0) stage-9 jet, it would be a second equation of
+  M48's exceptional curve (cheap to test at the next certified ends).
+- State: unexplained.
 

@@ -1,0 +1,9 @@
+# 2026-11-26 09:49 referee of M94: swarm/sw run M94 swarm/M94/review/ref_c10mono.py
+# core_k = sum_i C[k][i] F_i (M63 identification, exact mod p at three points); C[k][i] = const g^c h^a s^b ?
+core[5]: coefficient of F2 = -24576 g^1 h^5 s^4
+core[6]: coefficient of F2 = 98304 g^1 h^6 s^5
+core[6]: coefficient of F3 = no single monomial g^c h^a s^b (c <= 2, a, b <= 12)
+core[6]: coefficient of F4 = -49152 g^1 h^6 s^5
+core[8]: coefficient of F1 = -30720 g^1 h^4 s^3
+core[9]: coefficient of F1 = 122880 g^1 h^5 s^4
+core[9]: coefficient of F3 = -12288 g^1 h^5 s^4

@@ -1,0 +1,10 @@
+# 2026-11-26 09:42 referee of M94: GLIST=-2,-3,-4,-5 swarm/sw run M94 swarm/M94/jetF.py 75293:minus:400 300 (rerun)
+# jetF.py arc 75293 minus: re-tracked 229 points, end gsh_zero; PREC 300 bits
+# columns: g | log10|F1..F5| (jet) | log10|core[8],[5],[9],[6],[17]| | log10|core/F| | checks: polish step, level-9 residual, max rel change of F under another level-9 normalisation, CORE10 Newton step
+   g +1.014e-02 |   -1.82   -0.97    0.28    0.52    4.93 |   -2.83   -3.10   -2.19   -2.37   -0.06 |   -1.01   -2.13   -2.47   -2.89   -5.00 | 2e-83 2e-80 3e-83 2e-57 match 5e-84
+   g +9.345e-04 |   -1.93   -0.91    0.24    0.96    5.52 |   -4.64   -4.93   -4.11   -4.28   -1.47 |   -2.71   -4.02   -4.35   -5.24   -6.99 | 4e-84 3e-79 1e-83 4e-60 match 2e-83
+   g +9.137e-05 |   -1.95   -0.90    0.23    0.96    6.51 |   -5.69   -5.96   -5.17   -5.31   -1.53 |   -3.74   -5.06   -5.39   -6.27   -8.03 | 4e-82 3e-77 2e-83 2e-56 match 1e-81
+   g +9.157e-06 |   -1.95   -0.90    0.23    0.96    7.50 |   -6.69   -6.97   -6.17   -6.31   -1.53 |   -4.75   -6.07   -6.40   -7.28   -9.04 | 2e-77 3e-75 5e-82 2e-52 match 6e-80
+#  slopes d log|F_i| / d log|g| (jet):    +0.04 -0.02 +0.02 -0.13 -0.86
+#  slopes d log|row_i| / d log|g| (CORE10): +1.25 +1.25 +1.28 +1.27 +0.44
+#  slopes of log|row_i / F_i|:              +1.21 +1.27 +1.27 +1.40 +1.30

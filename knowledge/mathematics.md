@@ -1,4 +1,4 @@
-Last updated 2026-11-26 09:07 by the referee of M95's prior-art check (Claude Opus 5.5)
+Last updated 2026-11-26 09:58 by the referee of M94 (Claude Opus 5.5)
 
 # Knowledge base: mathematics (approaches and their limits)
 
@@ -270,7 +270,7 @@ Rewrite an entry when its lesson changes; do not append updates.
   stage 10 decided at each and at 23 arc points (M79, M81, exact); numerical arcs through all 1127 of M79's points in
   both directions (up to 20000 steps, h in [0.0002, 108], 63 entering D_ell from outside; cluster M81/ARCS): every row
   changes sign, and the five rows have no common near-zero away from g s ~ 0 and h ~ 0 (the ten smallest arc minima
-  certified non-zero); M65's arc h in [0.405, 1.807]. Triples (core[8], core[6], core[5]) and (core[8], core[17],
+  certified non-zero; near g ~ 0 the rows are small by CORE10's factor g h^a s^b, not by a near-zero, K91); M65's arc h in [0.405, 1.807]. Triples (core[8], core[6], core[5]) and (core[8], core[17],
   core[6]) at one point each, pairs on h = 1, single rows (core[9] only by a parity argument, CLAIM); the LP at 12
   rational points: no row and no constant combination of rows has a sign on a real fibre (CLAIM: msolve's real boxes).
   Not tested over R: other triples (those with core[9] among them), the general family (`rounds/R9/IDEAS.md` I30),
@@ -355,6 +355,29 @@ Rewrite an entry when its lesson changes; do not append updates.
   referee of M92's prior-art check
 - Reopen if: a completeness argument for E_T's plane sections appears (an upper bound or a trace test, K79), or a
   structure confines pi(E_A(R)) cap D_ell,0 to an enumerable set.
+
+### K91. The wall g0 -> 0 of E_T(R): CORE10's rows carry g h^a s^b, and the jet escapes along the shear chain
+- Lesson: CORE10's stage-10 rows are g h^a s^b times M63's jet functionals F_i (core[8] = -30720 g h^4 s^3 F1,
+  core[5] = -24576 g h^5 s^4 F2, core[9], core[6] with F1, F2 admixtures:
+  [[9c93afb9|CORE10's rows carry the factor g h^a s^b (M94)]]). So small rows near g, h, s = 0 (M81's N = |row|/f_abs,
+  the "g^2/|h|" trend) are this factor, not closeness to a failure of (i): divide by g h^a s^b, or compute the F_i,
+  before any bound, statistic or near-failure search (Route B). At the wall g0 -> 0 the stage-9 jet of E_T(R) escapes
+  only along the shear of u on the symmetry line (e7_1 and e6_2 with their compensations k0, k1), because g is the
+  coefficient with which the conditions see that shear ([[68342c39|Shear chain of M40's stage-9 model at g = 0
+  (M94)]]); with bounded low jet and g'(x0) != 0 the pole has order <= 2 under a non-degeneracy assumption
+  ([[0d44ccda|Escape of the stage-9 jet at the wall g = 0 (M94 Lemma L, Proposition P)]]). The ends are of two kinds:
+  real (AX0) stage-9 jets (pole 1; F1..F5 finite) or points satisfying 14 of the 15 (AX0) conditions (pole 2; F1..F4
+  finite, F5 simple pole) ([[b5b9aa4b|E_T(R) at the wall g = 0: two kinds of ends (M94)]]). A near-failure at this
+  wall would need a common zero of F1..F4 on (AX0)'s stage-9 jets (Z_0; heuristic reduction, `rounds/R11/IDEAS.md`
+  I82): plan the edge through (AX0), not through more arcs.
+- Scope: M40's model (M56's Q-model, free coordinates 0), invariant stage 9; the factor exact mod p at three parameter
+  points (CLAIM for all), core[17] not examined; the shear chain exact; the escape structure proved under its
+  hypotheses; the two kinds numerical on 21 + 28 half-arcs of M81/ARCS with bounded kernel-form point (19 + 26 distinct
+  ends, 20 unresolved), F_i at 5 arcs and 17 class-1 half-arcs. Not shown: an ideal-level statement at g0 = 0, the
+  edges s, h -> 0 (the same method should apply: I84), the 28 stretches whose kernel-form point grows.
+- Evidence: exact (shear chain, two certified real (AX0) stage-9 jets with s != 0), proved in outline (escape
+  structure), CLAIM mod p (the factor), numerical (the classes, the F_i). Source: `swarm/M94/result.md`,
+  `theorem.md`, `swarm/M94/REVIEW.md` (verdicts 1-12); added 2026-11-26 by the referee of M94
 
 ## Constructions, closed lines, near-axis
 

@@ -1,0 +1,6 @@
+# 2026-11-26 09:49 referee of M94: swarm/sw run M94 swarm/M94/review/ref_lq.py 4
+point 0 (h, g, s) = (7.000, 0, [-0.8333 +/- 3.34e-5]): B(0) = (0.0e+00, 0.0e+00, 1.000), chi_xy 7.000000 chi_xz 1.000 | F_yz+2h-g = 0.0e+00, F_yy-(-4e3_3+2hg-2h^2) = 0.0e+00, q-(-2e3_3-4hs) = 0.0e+00
+point 1 (h, g, s) = ([-1.667 +/- 3.34e-4], -0.5000, -7.000): B(0) = (0.0e+00, 0.0e+00, 1.000), chi_xy -1.666667 chi_xz 1.000 | F_yz+2h-g = -1.5e-59, F_yy-(-4e3_3+2hg-2h^2) = 0.0e+00, q-(-2e3_3-4hs) = 0.0e+00
+point 2 (h, g, s) = (0, 3.500, [-0.8333 +/- 3.34e-5]): B(0) = (0.0e+00, 0.0e+00, 1.000), chi_xy 0.000000 chi_xz 1.000 | F_yz+2h-g = 0.0e+00, F_yy-(-4e3_3+2hg-2h^2) = 0.0e+00, q-(-2e3_3-4hs) = 0.0e+00
+point 3 (h, g, s) = (1.250, 1.500, [-2.333 +/- 3.34e-4]): B(0) = (0.0e+00, 0.0e+00, 1.000), chi_xy 1.250000 chi_xz 1.000 | F_yz+2h-g = 0.0e+00, F_yy-(-4e3_3+2hg-2h^2) = 0.0e+00, q-(-2e3_3-4hs) = 0.0e+00
+max |residual| over all points: 1.5e-59  (IDENTITIES HOLD at these points)
