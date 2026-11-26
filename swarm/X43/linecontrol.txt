@@ -1,0 +1,14 @@
+Last updated 2026-11-26 18:29 by X43
+
+rtT theta=T at Z=0 on the line g0=6, with t=h0. Command: swarm/sw run X43 swarm/X43/cluster/job.py rtT 1 swarm/X43/scratch/phase1/control --threads 2 --memory 2.5 --line-control
+CONTRACT rtT_line.ms 2ab66d9b37f0a322c4c0dcedf2931859903b954986b85f9a267b21d3ecca09cb theta^k (T)^1 time 0.1 rss_KiB 69592 ok True 
+GEN t^8-8472*t^7+4926*t^6+17977*t^5-19675*t^4-12365*t^3-3266*t^2-858*t+18251
+MEM 1
+FAC 1 MULT 1
+FAC t-19300 MULT 1
+FAC t-6 MULT 1
+FAC t^2+32747*t-32731 MULT 1
+FAC t^2-8798*t-1370 MULT 1
+FAC t+26203 MULT 2
+COUNT 1
+CONTROL 1
