@@ -1,0 +1,44 @@
+# 2026-11-26 10:28 swarm/sw run M98 swarm/M98/prior/top_dim.py 9 ...
+CHART {"spec": "plane", "chart": "N", "p": 0, "stage": 9, "dropped": [["a5v", "c6"]], "eliminated": [["a4v", "c2"]], "n17": "drop", "N17": null, "n_all": 9, "kept": [0, 1, 2, 3, 4, 5, 6, 7, 8], "kept_labels": ["c0", "c1", "c3", "c4", "c5", "c8", "c9", "c10", "c11"], "all": null, "path": "/tmp/claude-1000/-home-d92-Code-mhd/48fc6826-e43d-49cf-a97f-554905bb1907/scratchpad/m98/m98_N9_plane.ms", "line": "", "wlin": "", "variables": ["h0", "g0", "a2v", "a3v", "s1v", "nr2", "nr3", "zt"], "n": 9, "max_terms": 2973, "degrees": [12, 12, 13, 16, 18, 18, 18, 19, 19], "target": "8*h0^2*g0*nr2 + h0*g0^2*nr2", "bytes": 408565, "sha256": "1ff002852471ce6be7abc66de7d61259c8054e0a0bb8b95b040ddb2a07e59835", "seconds": 1.9}
+== top_dim.py stage 9: 9 rows
+   (h0, g0) = (3,6)  [g0 = 2h0]: dim of the affine top-form cone 3 (projective 2); with nr2 = 0: 3; [0 s]
+      top-dimensional prime: [3] nr2,2*a2v^2+9*a3v
+   (h0, g0) = (5,10)  [g0 = 2h0]: dim of the affine top-form cone 3 (projective 2); with nr2 = 0: 3; [0 s]
+      top-dimensional prime: [3] nr2,2*a2v^2+15*a3v
+   (h0, g0) = (-1,-2)  [g0 = 2h0]: dim of the affine top-form cone 3 (projective 2); with nr2 = 0: 3; [0 s]
+      top-dimensional prime: [3] nr2,2*a2v^2-3*a3v
+   (h0, g0) = (3,7): dim of the affine top-form cone 2 (projective 1); with nr2 = 0: 2; [7 s]
+      top-dimensional prime: [2] nr2,s1v,3*a2v*nr3+9*nr3^2-a3v
+      top-dimensional prime: [2] 24*s1v*nr2-32*nr2^2-31*a2v,16*a3v*nr2^2-7*a2v^2*nr3+14*a2v*a3v-108*a3v*nr3,2058*a2v*s1v^2+68096*a2v*nr2^2-553536*nr2^2*nr3+24304*a2v^2-726516*a2v*nr3+3736368*nr3^2-60543*a3v,1984*nr2^3*nr3+868*a2v
+      top-dimensional prime: [2] nr2,s1v,2*a2v^2+9*a3v
+      top-dimensional prime: [2] nr2,a3v,a2v
+      top-dimensional prime: [2] nr3,3*s1v*nr2-128*nr2^2-31*a2v,77824*nr2^4+37504*a2v*nr2^2+4480*a2v^2+189*a3v,2412544*a2v*nr2^3+13440*a2v^2*s1v+589184*a2v^2*nr2+567*a3v*s1v-24192*a3v*nr2,13440*a2v^2*s1v^2+462848*a2v^2*nr2^2+1626
+      top-dimensional prime: [2] nr3,7*s1v+32*nr2,4096*nr2^4+896*a2v*nr2^2+343*a3v
+   (h0, g0) = (6,6): dim of the affine top-form cone 2 (projective 1); with nr2 = 0: 2; [1 s]
+      top-dimensional prime: [2] nr2,a3v,a2v
+      top-dimensional prime: [2] 24*s1v*nr2-16*nr2^2-27*a2v,8*a3v*nr2^2-3*a2v^2*nr3+6*a2v*a3v-216*a3v*nr3,18*a2v*s1v^2+640*a2v*nr2^2-23328*nr2^2*nr3+216*a2v^2-26244*a2v*nr3+629856*nr3^2-2187*a3v,96*nr2^3*nr3+36*a2v*nr2*nr3-2592*n
+      top-dimensional prime: [2] nr2,s1v,3*a2v*nr3+18*nr3^2-a3v
+      top-dimensional prime: [2] nr2,s1v,a2v^2+9*a3v
+      top-dimensional prime: [2] nr3,15*s1v*nr2-64*nr2^2-27*a2v,9728*nr2^4+7968*a2v*nr2^2+1152*a2v^2+2025*a3v,29184*a2v*nr2^3+1920*a2v^2*s1v+15712*a2v^2*nr2+3375*a3v*s1v-14400*a3v*nr2,5760*a2v^2*s1v^2+52736*a2v^2*nr2^2+40608*a2v^
+      top-dimensional prime: [2] nr3,3*s1v+16*nr2,512*nr2^4+96*a2v*nr2^2+27*a3v
+   (h0, g0) = (27/5,6): dim of the affine top-form cone 2 (projective 1); with nr2 = 0: 2; [7 s]
+      top-dimensional prime: [2] nr2,s1v,15*a2v*nr3+81*nr3^2-5*a3v
+      top-dimensional prime: [2] 108*s1v*nr2-80*nr2^2-123*a2v,200*a3v*nr2^2-75*a2v^2*nr3+150*a2v*a3v-4374*a3v*nr3,101250*a2v*s1v^2+3680000*a2v*nr2^2-108928800*nr2^2*nr3+1230000*a2v^2-122544900*a2v*nr3+2382272856*nr3^2-10212075*a3
+      top-dimensional prime: [2] nr2,s1v,10*a2v^2+81*a3v
+      top-dimensional prime: [2] nr2,a3v,a2v
+      top-dimensional prime: [2] nr3,63*s1v*nr2-320*nr2^2-123*a2v,243200*nr2^4+181920*a2v*nr2^2+25560*a2v^2+35721*a3v,9971200*a2v*nr2^3+536760*a2v^2*s1v+4732320*a2v^2*nr2+750141*a3v*s1v-3810240*a3v*nr2,536760*a2v^2*s1v^2+5619200*
+      top-dimensional prime: [2] nr3,3*s1v+16*nr2,512*nr2^4+96*a2v*nr2^2+27*a3v
+   (h0, g0) = (2/3,6): dim of the affine top-form cone 2 (projective 1); with nr2 = 0: 2; [7 s]
+      top-dimensional prime: [2] nr2,s1v,3*a2v*nr3+2*nr3^2-a3v
+      top-dimensional prime: [2] 8*s1v*nr2-48*nr2^2-17*a2v,24*a3v*nr2^2-9*a2v^2*nr3+18*a2v*a3v-8*a3v*nr3,486*a2v*s1v^2+44928*a2v*nr2^2-27744*nr2^2*nr3+11016*a2v^2-31212*a2v*nr3+9248*nr3^2-2601*a3v,1632*nr2^3*nr3+612*a2v*nr2*nr3-5
+      top-dimensional prime: [2] nr2,s1v,a2v^2+a3v
+      top-dimensional prime: [2] nr2,a3v,a2v
+      top-dimensional prime: [2] nr3,19*s1v*nr2+192*nr2^2+17*a2v,512*nr2^4+96*a2v*nr2^2+19*a3v,8704*a2v*nr2^3+1632*a2v^2*nr2-361*a3v*s1v-3648*a3v*nr2,147968*a2v^2*nr2^2+27744*a2v^3+6859*a3v*s1v^2-700416*a3v*nr2^2-124032*a2v*a3v,2
+      top-dimensional prime: [2] nr3,3*s1v+16*nr2,512*nr2^4+96*a2v*nr2^2+27*a3v
+   (h0, g0) = (1,-3): dim of the affine top-form cone 2 (projective 1); with nr2 = 0: 2; [6 s]
+      top-dimensional prime: [2] nr2,s1v,3*a2v*nr3+3*nr3^2-a3v
+      top-dimensional prime: [2] 8*s1v*nr2-32*nr2^2-5*a2v,16*a3v*nr2^2+3*a2v^2*nr3-6*a2v*a3v-12*a3v*nr3,18*a2v*s1v^2+512*a2v*nr2^2+1600*nr2^2*nr3-240*a2v^2-900*a2v*nr3-1200*nr3^2-75*a3v,320*nr2^3*nr3-60*a2v*nr2*nr3-240*nr2*nr3^2+
+      top-dimensional prime: [2] nr2,s1v,2*a2v^2+3*a3v
+      top-dimensional prime: [2] nr2,a3v,a2v
+      top-dimensional prime: [2] nr3,17*s1v*nr2-128*nr2^2-5*a2v,77824*nr2^4+4992*a2v*nr2^2-1152*a2v^2-2601*a3v,389120*a2v*nr2^3-19584*a2v^2*s1v+172416*a2v^2*nr2-44217*a3v*s1v+332928*a3v*nr2,19584*a2v^2*s1v^2-1224704*a2v^2*nr2^2-9
+      top-dimensional prime: [2] nr3,3*s1v-32*nr2,4096*nr2^4-384*a2v*nr2^2-27*a3v

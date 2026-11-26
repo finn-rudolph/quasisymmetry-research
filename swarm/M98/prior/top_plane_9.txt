@@ -1,0 +1,5 @@
+# 2026-11-26 10:24 swarm/sw run M98 swarm/M98/prior/top_plane.py 9 (Singular killed by the checker at 10:42, 18 min CPU)
+== top_plane.py stage 9: 9 rows
+   Singular: no answer (the end marker is missing or not the last line (the script stopped early?)): unfinished
+
+[exited with code 0]

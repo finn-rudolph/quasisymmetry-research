@@ -1,0 +1,6 @@
+# 2026-11-26 10:49 swarm/sw run M98 swarm/M98/prior/top_scan.py 9 101
+== top_scan.py stage 9, h0 = 1, p = 101: 9 rows
+   affine cone dimension (generic value 2): {2: 98, 3: 1, 4: 1}
+   g0 (mod 101) with another value: {2: 3, 93: 4}
+   [1 s]
+[sw] 38 min since your last sync: update swarm/M98/NOTES.md, then run  swarm/sw sync M98 <TAG> "..."

@@ -1,0 +1,29 @@
+== dom_tau.py L=11 built 164.4s; 87 conditions
+-- stage 9 T[0,0,5]: monomial a5v*s0^2 (own coefficient -38400*(g0))
+     dominator a5v*s0: 7680*(g0)*(2*h0 - g0)
+-- stage 11 T[2,0,5]: monomial a2v*a6v*s0^2 (own coefficient 5160960*(g0)^2)
+     dominator a2v*a6v*s0: -368640*(2*h0 - g0)*(g0)^2
+-- stage 11 T[2,1,4]: monomial a2v^5*s0^2 (own coefficient 2752512*)
+     dominator a2v^5*s0: 131072*(2*h0 - g0)
+-- stage 11 T[4,1,2]: monomial a2v^5*s0^2 (own coefficient 2752512*)
+     dominator a2v^5*s0: 131072*(2*h0 - g0)
+-- stage 11 T[4,1,2]: monomial a2v^3*a3v*s0^2 (own coefficient 1032192*(4*h0 - g0))
+     dominator a2v^3*a3v*s0: -12288*(2*h0 - g0)*(8*h0 + 3*g0)
+-- stage 11 T[4,1,2]: monomial a2v^3*a3v*s0^3 (own coefficient -4718592*)
+     dominator a2v^3*a3v*s0: -12288*(2*h0 - g0)*(8*h0 + 3*g0)
+-- stage 11 T[4,1,2]: monomial a2v^3*a3v*s0*nr2 (own coefficient 1179648*)
+     dominator a2v^3*a3v*s0: -12288*(2*h0 - g0)*(8*h0 + 3*g0)
+     dominator a2v^3*a3v*nr2: 98304*(2*h0 - g0)
+-- stage 11 T[6,1,0]: monomial a2v^5*s0^2 (own coefficient 2064384*)
+     dominator a2v^5*s0: 98304*(2*h0 - g0)
+-- stage 11 D[0,2,5]: monomial a2v^2*a4v*s0^2 (own coefficient -34430976*(g0))
+     dominator a2v^2*a4v*s0: 1314816*(g0)*(2*h0 - g0)
+-- stage 11 D[2,2,3]: monomial a2v^5*s0^2 (own coefficient 2752512*)
+     dominator a2v^5*s0: 131072*(2*h0 - g0)
+-- stage 11 D[4,1,2]: monomial a3v*a5v*s0^2 (own coefficient -11980800*(g0)^2)
+     dominator a3v*a5v*s0: 4147200*(2*h0 - g0)*(g0)^2
+-- stage 11 D[4,1,2]: monomial a7v*s0^2 (own coefficient 4515840*(g0)^3)
+     dominator a7v*s0: -967680*(2*h0 - g0)*(g0)^3
+-- stage 11 D[4,2,1]: monomial a2v^5*s0^2 (own coefficient 2752512*)
+     dominator a2v^5*s0: 131072*(2*h0 - g0)
+monomials on 2h0 - g0: 13; time 190.0s

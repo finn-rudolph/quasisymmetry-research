@@ -1,0 +1,61 @@
+CHART {"spec": "plane", "chart": "N", "p": 0, "stage": 9, "dropped": [["a5v", "c6"]], "eliminated": [["a4v", "c2"]], "n17": "drop", "N17": null, "n_all": 9, "kept": [0, 1, 2, 3, 4, 5, 6, 7, 8], "kept_labels": ["c0", "c1", "c3", "c4", "c5", "c8", "c9", "c10", "c11"], "all": null, "path": "/tmp/claude-1000/-home-d92-Code-mhd/48fc6826-e43d-49cf-a97f-554905bb1907/scratchpad/m98/m98_N9_plane.ms", "line": "", "wlin": "", "variables": ["h0", "g0", "a2v", "a3v", "s1v", "nr2", "nr3", "zt"], "n": 9, "max_terms": 2973, "degrees": [12, 12, 13, 16, 18, 18, 18, 19, 19], "target": "8*h0^2*g0*nr2 + h0*g0^2*nr2", "bytes": 408565, "sha256": "1ff002852471ce6be7abc66de7d61259c8054e0a0bb8b95b040ddb2a07e59835", "seconds": 1.8}
+== top_detail.py stage 9 (9 rows; 1.8 s)
+-- row 0 (c0), wt-degree 5: top form 62 terms, on nr2 = 0: 7 terms
+   a3v -> -2 a2v^2/(3h0): non-zero, 4 terms; parameter factors: g0, 2*h0 - g0, h0, 8*h0 + g0
+   a3v -> -4 a2v^2/(3g0): non-zero, 5 terms; parameter factors: g0, h0, 2*h0 - g0, 4*h0 - 3*g0, 8*h0 + g0
+     [a2v^2*s1v] -1/512*(h0)*(g0)^2*(8*h0 + g0)^2
+     [a3v*s1v] 1/1024*(g0)*(4*h0 - 5*g0)*(h0)^2*(8*h0 + g0)^2
+-- row 1 (c1), wt-degree 7: top form 200 terms, on nr2 = 0: 20 terms
+   a3v -> -2 a2v^2/(3h0): non-zero, 5 terms; parameter factors: 2*h0 - g0, g0, h0, 8*h0 + g0
+   a3v -> -4 a2v^2/(3g0): non-zero, 12 terms; parameter factors: 2*h0 - g0, g0, h0, 8*h0 + g0
+     [a2v^3*s1v] 1/1277952*(36*h0 + g0)*(g0)^2*(h0)^2*(8*h0 + g0)^3
+     [a2v^2*s1v*nr3] 3/106496*(3*h0 - g0)*(g0)^2*(h0)^3*(8*h0 + g0)^3
+     [a2v*a3v*s1v] 1/851968*(28*h0 + 5*g0)*(g0)^2*(h0)^3*(8*h0 + g0)^3
+     [a3v*s1v*nr3] 9/212992*(3*h0 - g0)*(g0)^2*(8*h0 + g0)^3*(h0)^4
+-- row 2 (c3), wt-degree 8: top form 249 terms, on nr2 = 0: 30 terms
+   a3v -> -2 a2v^2/(3h0): ZERO
+   a3v -> -4 a2v^2/(3g0): non-zero, 15 terms; parameter factors: 2*h0 - g0, g0, h0, 8*h0 + g0
+     [a2v^3*nr3] 9/475136*(g0)^2*(h0)^2*(8*h0 + g0)^4
+     [a2v^2*a3v] -3/475136*(g0)^2*(h0)^2*(8*h0 + g0)^4
+     [a2v^2*nr3^2] 9/475136*(g0)^2*(h0)^3*(8*h0 + g0)^4
+     [a2v*a3v*nr3] 27/950272*(g0)^2*(h0)^3*(8*h0 + g0)^4
+     [a3v^2] -9/950272*(g0)^2*(h0)^3*(8*h0 + g0)^4
+     [a3v*nr3^2] 27/950272*(g0)^2*(h0)^4*(8*h0 + g0)^4
+-- row 3 (c4), wt-degree 5: top form 58 terms, on nr2 = 0: 6 terms
+   a3v -> -2 a2v^2/(3h0): ZERO
+   a3v -> -4 a2v^2/(3g0): non-zero, 4 terms; parameter factors: h0, 2*h0 - g0, g0, 8*h0 + g0
+     [a2v^2*s1v] 1/15360*(h0)*(g0)^2*(8*h0 + g0)^2
+     [a3v*s1v] 1/10240*(g0)^2*(h0)^2*(8*h0 + g0)^2
+-- row 4 (c5), wt-degree 7: top form 133 terms, on nr2 = 0: 8 terms
+   a3v -> -2 a2v^2/(3h0): ZERO
+   a3v -> -4 a2v^2/(3g0): non-zero, 5 terms; parameter factors: h0, 2*h0 - g0, g0, 8*h0 + g0
+     [a2v^3*s1v] 1/1105920*(h0)*(g0)^2*(8*h0 + g0)^3
+     [a2v*a3v*s1v] 1/737280*(g0)^2*(h0)^2*(8*h0 + g0)^3
+-- row 5 (c8), wt-degree 8: top form 249 terms, on nr2 = 0: 30 terms
+   a3v -> -2 a2v^2/(3h0): ZERO
+   a3v -> -4 a2v^2/(3g0): non-zero, 15 terms; parameter factors: 2*h0 - g0, g0, h0, 8*h0 + g0
+     [a2v^3*nr3] 9/262144*(g0)^2*(h0)^2*(8*h0 + g0)^4
+     [a2v^2*a3v] -3/262144*(g0)^2*(h0)^2*(8*h0 + g0)^4
+     [a2v^2*nr3^2] 9/262144*(g0)^2*(h0)^3*(8*h0 + g0)^4
+     [a2v*a3v*nr3] 27/524288*(g0)^2*(h0)^3*(8*h0 + g0)^4
+     [a3v^2] -9/524288*(g0)^2*(h0)^3*(8*h0 + g0)^4
+     [a3v*nr3^2] 27/524288*(g0)^2*(h0)^4*(8*h0 + g0)^4
+-- row 6 (c9), wt-degree 7: top form 200 terms, on nr2 = 0: 20 terms
+   a3v -> -2 a2v^2/(3h0): non-zero, 5 terms; parameter factors: 2*h0 - g0, g0, h0, 8*h0 + g0
+   a3v -> -4 a2v^2/(3g0): non-zero, 12 terms; parameter factors: 2*h0 - g0, g0, h0, 8*h0 + g0
+     [a2v^3*s1v] 1/1277952*(36*h0 + g0)*(g0)^2*(h0)^2*(8*h0 + g0)^3
+     [a2v^2*s1v*nr3] 3/106496*(3*h0 - g0)*(g0)^2*(h0)^3*(8*h0 + g0)^3
+     [a2v*a3v*s1v] 1/851968*(28*h0 + 5*g0)*(g0)^2*(h0)^3*(8*h0 + g0)^3
+     [a3v*s1v*nr3] 9/212992*(3*h0 - g0)*(g0)^2*(8*h0 + g0)^3*(h0)^4
+-- row 7 (c10), wt-degree 5: top form 78 terms, on nr2 = 0: 9 terms
+   a3v -> -2 a2v^2/(3h0): non-zero, 5 terms; parameter factors: g0, 2*h0 - g0, 20*h0 - g0, h0, 8*h0 + g0
+   a3v -> -4 a2v^2/(3g0): non-zero, 6 terms; parameter factors: g0, h0, 2*h0 - g0, 4*h0 - 3*g0, 20*h0 - g0, 8*h0 + g0
+     [a2v^2*s1v] -1/10240*(h0)*(20*h0 - g0)*(g0)^2*(8*h0 + g0)^2
+     [a3v*s1v] 1/20480*(g0)*(4*h0 - 5*g0)*(20*h0 - g0)*(h0)^2*(8*h0 + g0)^2
+-- row 8 (c11), wt-degree 7: top form 200 terms, on nr2 = 0: 20 terms
+   a3v -> -2 a2v^2/(3h0): non-zero, 5 terms; parameter factors: 2*h0 - g0, g0, h0, 8*h0 + g0
+   a3v -> -4 a2v^2/(3g0): non-zero, 12 terms; parameter factors: 2*h0 - g0, g0, h0, 8*h0 + g0
+     [a2v^3*s1v] 1/638976*(18*h0 + 5*g0)*(g0)^2*(h0)^2*(8*h0 + g0)^3
+     [a2v^2*s1v*nr3] 3/106496*(3*h0 - g0)*(g0)^2*(h0)^3*(8*h0 + g0)^3
+     [a2v*a3v*s1v] 1/212992*(4*h0 + 5*g0)*(g0)^2*(h0)^3*(8*h0 + g0)^3
+     [a3v*s1v*nr3] 9/212992*(3*h0 - g0)*(g0)^2*(8*h0 + g0)^3*(h0)^4

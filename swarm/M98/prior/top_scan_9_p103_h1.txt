@@ -1,0 +1,5 @@
+# 2026-11-26 10:52 swarm/sw run M98 swarm/M98/prior/top_scan.py 9 103 1
+== top_scan.py stage 9, h0 = 1, p = 103: 9 rows
+   affine cone dimension (generic value 2): {2: 100, 3: 1, 4: 1}
+   g0 (mod 103) with another value: {2: 3, 95: 4}
+   [1 s]

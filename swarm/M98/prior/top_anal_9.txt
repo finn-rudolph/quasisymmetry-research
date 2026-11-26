@@ -1,0 +1,17 @@
+# 2026-11-26 10:28 swarm/sw run M98 swarm/M98/prior/top_anal.py 9
+CHART {"spec": "plane", "chart": "N", "p": 0, "stage": 9, "dropped": [["a5v", "c6"]], "eliminated": [["a4v", "c2"]], "n17": "drop", "N17": null, "n_all": 9, "kept": [0, 1, 2, 3, 4, 5, 6, 7, 8], "kept_labels": ["c0", "c1", "c3", "c4", "c5", "c8", "c9", "c10", "c11"], "all": null, "path": "/tmp/claude-1000/-home-d92-Code-mhd/48fc6826-e43d-49cf-a97f-554905bb1907/scratchpad/m98/m98_N9_plane.ms", "line": "", "wlin": "", "variables": ["h0", "g0", "a2v", "a3v", "s1v", "nr2", "nr3", "zt"], "n": 9, "max_terms": 2973, "degrees": [12, 12, 13, 16, 18, 18, 18, 19, 19], "target": "8*h0^2*g0*nr2 + h0*g0^2*nr2", "bytes": 408565, "sha256": "1ff002852471ce6be7abc66de7d61259c8054e0a0bb8b95b040ddb2a07e59835", "seconds": 1.9}
+== top_anal.py stage 9: 9 rows, 0 top forms vanish identically on {nr2 = 0, a3v = c a2v^2}; 16 coefficient polynomials in (c, h0, g0); 3.0 s
+   part 2: P(c = -2/(3 h0)) * (3 h0)^deg_c: 11 of 16 are zero
+   factors of the non-zero ones (factor: in how many of the 5):
+        5  g0
+        5  2*h0 - g0
+        5  h0
+        5  8*h0 + g0
+        1  20*h0 - g0
+   part 1: ideal of the coefficients in Q[c, h0, g0]: dim 2 (3 = the surface exists everywhere)
+   elimination of c: 128*h0^4*g0^2-32*h0^3*g0^3-14*h0^2*g0^4-h0*g0^5
+   minimal prime: [2] 8*h0+g0
+   minimal prime: [2] g0
+   minimal prime: [1] 2*h0-g0,3*c*g0+4
+   minimal prime: [2] h0
+   [Singular 0 s; total 3 s]

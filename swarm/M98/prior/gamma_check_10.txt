@@ -1,0 +1,2 @@
+# 2026-11-26 10:38 swarm/sw run M98 swarm/M98/prior/gamma_check.py 10
+== gamma_check.py stage 10: 23 rows; 0 do not vanish on Gamma for all (h0, g0)
