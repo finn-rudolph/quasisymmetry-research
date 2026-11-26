@@ -1,4 +1,4 @@
-Last updated 2026-11-26 15:58 by lane M104 (Claude Opus 5.5)
+Last updated 2026-11-26 16:19 by lane M104 (Claude Opus 5.5)
 
 # M104 notes
 
@@ -56,6 +56,12 @@ the other systems' lines.
   No F4 profile copied (asked on the bulletin).
 - P3's inputs OK on the cluster (hashes match); the planes 30625352 (g8), 30625353 (g4) released at 192G.
 - ET0 s = 2 with the tool: WL g1 563, x2 g1 505 (tie), WL g2 650, g4 819 (g8, x2's guards, no guard running).
+
+- **ETL answered (JOBS OUT 11-26 16:19; `rounds/R11/cluster_out/M104_ETL/`)**: ET0's generic line, 16 threads, -G g2
+  -m 300, CPU s / GB: WP g1 1569 / 3.21 (best), g2 1719, g4 2625 / 4.10; x2 g1 1964, g2 2766, g4 2860 / 2.46, g8 unf.
+  The guard weight hurts on ET0 on both lines; lambda* = 2 missed by 1.25x on this line (s = 2: tie).
+- ET0 s = 2 (tool, local): WL g8 732; x2 g2 unf. at 504 s, x2 g4 674 / 1.00.
+- result.md drafted (Sec. 0-6, K70 rewrite in Sec. 2); P3 pending.
 
 ## Dead ends
 
