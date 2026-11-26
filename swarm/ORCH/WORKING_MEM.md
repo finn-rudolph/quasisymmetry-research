@@ -52,7 +52,7 @@ five resumed by SendMessage at 09:10; fix d38977e: sw runs share swarm.slice, 9 
 computation through `swarm/sw run`. The cluster is at its per-user memory limit (about 4 TB running): 380G jobs wait
 on QOSMaxMemoryPerUser; X41's six jobs cancelled on the user's go at 09:09, OUT rows written.)
 
-1. **M86** RESUMED 25 Nov 22:3x (Fable): FRECON2 Z2 30370917 answered ((T2) in family form HOLDS at both primes, OUT 22:36); it finishes item 3 (t = 3 on g0 = 6 at 65521), then result.md and its referee. Closed: a3vwt, crt,
+1. **M86** ENDED 25 Nov 22:4x (Fable, 663k tokens): item 3 YES (CLAIM, unrefereed; `swarm/M86/result.md`). Its referee RUNNING (Opus xhigh, cores 0-3): also the cluster-result checks of FRECON2 a2vwt, Z2, FRECON3 utT, VERT2. Review its diff, commit. FRECON2 nr3wt 30370912 still running (cross-check of Prop. V). Closed: a3vwt, crt,
    Bs, Bn (refereed), a2vwt (checked), cut, cvt (Prop. K), nr2wt (Cor. V0), nr3wt (Prop. V; VERT2 = 1 at both primes)
    (CLAIMs). FRECON2 nr3wt 30370912 runs as the cross-check of Prop. V. Resume M86 with Z2's answer.
 2. **M88** PAUSED (Opus): T1 plane h0 = 3 UNIT at both primes (both builds now suite-passed; cluster-result check
