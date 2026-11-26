@@ -1,0 +1,39 @@
+M100 counts: p = 65519, LTOP = 11, base (h, g, s) = (2, -3, 5), symbolic params -
+built in 47.2s
+
+level | even (formula) | odd (formula)
+    3 |  4 ( 4) |  4 ( 4)
+    4 |  5 ( 5) |  4 ( 4)
+    5 |  5 ( 5) |  5 ( 5)
+    6 |  6 ( 6) |  5 ( 5)
+    7 |  6 ( 6) |  6 ( 6)
+    8 |  7 ( 7) |  6 ( 6)
+    9 |  7 ( 7) |  7 ( 7)
+   10 |  8 ( 8) |  7 ( 7)
+stage | even rows (formula) | odd rows (formula)
+    4 |  0 ( 0) |  1 ( 1)
+    5 |  2 ( 2) |  1 ( 1)
+    6 |  2 ( 2) |  4 ( 4)
+    7 |  6 ( 6) |  4 ( 4)
+    8 |  6 ( 6) |  9 ( 9)
+    9 | 12 (12) |  9 ( 9)
+   10 | 12 (12) | 16 (16)
+   11 | 20 (20) | 16 (16)
+kernel counts match the formulas: True; condition counts match: True
+Jacobians evaluated in 0.1s
+
+stage L | even: coords S_e, rows R_e, rank (pred), rank with params | odd: coords S_o, rows R_o, rank C (pred), rank M (pred) | dim Pi = 2 - (rk M - rk C)
+      4 |  4  0  0 (-1)  - |  4  1  1 ( 0)  1 ( 1) | 2
+      5 |  9  2  2 ( 2)  - |  8  2  2 ( 2)  2 ( 2) | 2
+      6 | 14  4  4 ( 4)  - | 13  6  6 ( 6)  6 ( 6) | 2
+      7 | 20 10 10 (10)  - | 18 10 10 (10) 10 (10) | 2
+      8 | 26 16 16 (16)  - | 24 19 19 (19) 19 (19) | 2
+      9 | 33 28 28 (28)  - | 30 28 26 (26) 28 (28) | 0
+     10 | 40 40 35 (35)  - | 37 44 33 (33) 35 (35) | 0
+     11 | 48 60 43 (43)  - | 44 60 40 (40) 42 (42) | 0
+
+total 47.3s
+
+real	0m47.498s
+user	0m47.124s
+sys	0m0.504s

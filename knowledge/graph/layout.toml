@@ -1,4 +1,4 @@
-# Last updated 2026-11-26 11:43 by the referee of M98 and M99 (Claude Opus 5.5)
+# Last updated 2026-11-26 14:41 by the referee of M97 (Claude Opus 5.5)
 # Layout of the overview rendered by `swarm/sw facts render` (sections, group order, group headings, header).
 # Groups not named here are rendered at the end of the section for the kind of their facts.
 
@@ -173,6 +173,8 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "d5c9a75c",  # (AX0)(i) on the lines s = 1, s = 2, h = 1 and on h = 0
   "43c16443",  # (AX0)(i), chart Q = 0, all (h, s, g_1)
   "6aa2ca0d",  # (AX0)(i) fails at stage 9 (exceptional curve)
+  "98b7cf3a",  # Z_0: F1..F4 have no common zero on (AX0)'s stage-9 jets with h s kappa_6 != 0 (M97)
+  "c4630cbc",  # No (AX0) stage-9 jet on h = 0 with s kappa_6 != 0 (M40's model) (M97)
 ]
 "(AX0_2)" = [
   "946b76e8",  # (AX0_2)
@@ -263,6 +265,8 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "b5b9aa4b",  # E_T(R) at the wall g = 0: two kinds of ends (M94)
   "0d44ccda",  # Escape of the stage-9 jet at the wall g = 0 (M94 Lemma L, Proposition P)
   "d6cc5cff",  # F5 at the wall g = 0 of E_T(R): residue 2240 h s rho C on class 2, F5(y0) + 2240 h s rho c' on class 1 (M99)
+  "13108f34",  # The shear chain on the stage-10 rows: O(g^2) on the rows of F1..F4, 3600 g P5 on x^3 y^2 z (M97)
+  "319e2825",  # Z_0 excludes near-failures of (i) at the wall g = 0 with bounded low jet and h s kappa_6 P5 != 0 (M94, M97)
 ]
 "Q2 invariant jets" = [
   "d23b8cb5",  # Invariant stage 10 is the re-centring condition (M63)

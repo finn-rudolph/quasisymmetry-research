@@ -1,0 +1,38 @@
+# 2026-11-26 14:37 referee of M97: z0_h0.py (a scratch copy writing its msolve files to <scratch>/h0 instead of swarm/M97/scratch/h0; otherwise unchanged) on the referee's pickle of 65519 (ref_gen_65519.txt)
+# main chart: ... z0_65519.pkl Ag,F123,Z0 --promote e3_3 --threads 4 --timeout 600
+h = 0: 19 equations (of 19); kappa_6 = 240*e3_3*ss + 65159*e3_0 + 120*e3_2
+reduce_ff: 5 equations in ['e3_1', 'e3_2', 'e3_3', 'ss']; terms [1231, 646, 353, 210, 108]; degrees [30, 24, 19, 16, 13]; eliminated 14 (0 constant, 5 unit, 4 parameter pivots) (1.0s)
+parameter pivots (guards, each zero locus a separate statement): ['e3_3 + 30712', 'e3_3 + 62789', 'e3_3', 'e3_3 + 57329']
+core on h = 0, s kappa_6 != 0: 5 equations in ['e3_1', 'e3_2', 'e3_3', 'ss']; terms [1231, 646, 353, 210, 108]; degrees [30, 24, 19, 16, 13]
+  F1: 3006 terms, degree 63, variables ['e3_1', 'e3_2', 'e3_3', 'ss']
+  F2: 4690 terms, degree 69, variables ['e3_1', 'e3_2', 'e3_3', 'ss']
+  F3: 5788 terms, degree 84, variables ['e3_1', 'e3_2', 'e3_3', 'ss']
+  F4: 7326 terms, degree 85, variables ['e3_1', 'e3_2', 'e3_3', 'e7_5', 'ss']
+  kap: 2 terms, degree 2, variables ['e3_3']
+  e33: 1 terms, degree 1, variables ['e3_3']
+variables of F1..F4, kappa_6, e3_3 outside the core: ['e7_5'] (free on h = 0: no core equation has them)
+F4 = a + b e7_5: b has 184 terms, degree 76, variables ['e3_2', 'e3_3', 'ss']; a has 7142 terms
+Ag    5 equations in 4 variables (6 guards), -l 2, sha256 169147460426: [1] (29.0s)
+F123  8 equations in 4 variables (6 guards), -l 44, sha256 4a962c1b95d1: [1] (23.6s)
+Z0    9 equations in 5 variables (6 guards), -l 44, sha256 654d0c2b5dbb: [1] (24.0s)
+done (80.0s)
+# charts e3_3 = 1/24, 1/32: ... Ag,Z0 --promote e3_3 --fix e3_3=1/24 (1/32) --threads 4
+fixed e3_3 = 1/24 (= 2730 mod p)
+h = 0: 19 equations (of 19); kappa_6 = 65159*e3_0 + 120*e3_2 + 10*ss
+reduce_ff: 6 equations in ['e3_2', 'e4_3', 'e6_4', 'ss']; terms [43, 101, 144, 84, 63, 43]; degrees [12, 18, 19, 16, 14, 12]; eliminated 13 (0 constant, 12 unit, 1 parameter pivots) (0.2s)
+parameter pivots (guards, each zero locus a separate statement): ['ss^2 + 2730']
+core on h = 0, s kappa_6 != 0: 6 equations in ['e3_2', 'e4_3', 'e6_4', 'ss']; terms [43, 101, 144, 84, 63, 43]; degrees [12, 18, 19, 16, 14, 12]
+variables of F1..F4, kappa_6, e3_3 outside the core: ['e7_5'] (free on h = 0: no core equation has them)
+F4 = a + b e7_5: b has 11 terms, degree 15, variables ['e3_2', 'ss']; a has 204 terms
+Ag    6 equations in 4 variables (2 guards), -l 2, sha256 0a8505865d16: [1] (0.0s)
+Z0    10 equations in 5 variables (2 guards), -l 44, sha256 f54f2ea4f685: [1] (0.0s)
+done (0.7s)
+fixed e3_3 = 1/32 (= 34807 mod p)
+h = 0: 19 equations (of 19); kappa_6 = 65159*e3_0 + 120*e3_2 + 32767*ss
+reduce_ff: 7 equations in ['e3_1', 'e3_2', 'e4_4', 'e6_4', 'ss']; terms [5, 25, 158, 72, 229, 72, 45]; degrees [3, 7, 15, 11, 16, 11, 9]; eliminated 12 (0 constant, 12 unit, 0 parameter pivots) (0.2s)
+core on h = 0, s kappa_6 != 0: 7 equations in ['e3_1', 'e3_2', 'e4_4', 'e6_4', 'ss']; terms [5, 25, 158, 72, 229, 72, 45]; degrees [3, 7, 15, 11, 16, 11, 9]
+variables of F1..F4, kappa_6, e3_3 outside the core: ['e7_5'] (free on h = 0: no core equation has them)
+F4 = a + b e7_5: b has 3 terms, degree 8, variables ['e3_2', 'ss']; a has 306 terms
+Ag    7 equations in 5 variables (1 guards), -l 2, sha256 b9e3c3ca86f5: [1] (0.0s)
+Z0    11 equations in 6 variables (1 guards), -l 44, sha256 ca7c24c9da9b: [1] (0.0s)
+done (0.7s)

@@ -1,4 +1,4 @@
-Last updated 2026-11-26 14:07 by the batched short referee of M101 and M102 (Claude Opus 5.5)
+Last updated 2026-11-26 14:40 by the referee of M100 (Claude Opus 5.5)
 
 # Knowledge base: mathematics (approaches and their limits)
 
@@ -127,7 +127,9 @@ Rewrite an entry when its lesson changes; do not append updates.
   - Why stage 10 (heuristic, M64; `rounds/R9/IDEAS.md` U2): an expected-dimension count (K9): stages 5-8 impose
     nothing on the low jets, stage 9 is square (five level-5 equations on five free unknowns: a finite cover, or a set
     of dimension d - 1 on a stratum with one more function), stage 10 is the first with excess. It says where to plan
-    the statement, not why the stage-10 set is empty.
+    the statement, not why the stage-10 set is empty. With pressure the same count (K92, M100) makes stage 11 the
+    first excess stage for (i) and (ii-a). It reproduces both pressure cases above: chart B fails everywhere at stage
+    9, and (ii-b) fails on a hypersurface once its forced s1 = 0 is imposed.
   - Not shown: that L+1 always suffices; the emptiness at stage L+1; that every statement has a stage-L failure:
     (AX0_2)(i) shows no stage-9 curve on random lines (`swarm/M59/REVIEW.md` verdict 7, CLAIM, one prime; isolated
     points not excluded).
@@ -155,8 +157,9 @@ Rewrite an entry when its lesson changes; do not append updates.
   cases: conditions become dependent on special strata (symmetric jets, G = 0, W = 0, planar strata) or factor through
   few parameters. Every known zero of the vacuum stage-10 conditions lies on such a locus, so a rigidity proof must use
   the open conditions that exclude them (at least G != 0). Use counts to choose the first stage worth running (after
-  linear elimination; profile tails count as unknowns, so pressure needs one stage more); compute the actual rank on
-  the solution stratum before resting a lane on a count. Krull counts bound dimension from below only.
+  linear elimination; profile tails count as unknowns, so pressure needs one stage more: one effective unknown per
+  stage, K92); compute the actual rank on the solution stratum, and impose forced zeros (rows c x) before resting a
+  lane on a count. Krull counts bound dimension from below only.
 - A count that worked (M64, the (AX) line system): the T-D syzygy ([[d3987f71|T and D as residuals of the slaved
   field u = N/W, and their syzygy (M64)]]) makes about half of the raw rows of every stage redundant modulo the lower
   stages (the rows R = 2(k+1) T[i,j,k+1] + (j+1) D[i,j+1,k]), so the independent rows of stage w are the
@@ -169,7 +172,8 @@ Rewrite an entry when its lesson changes; do not append updates.
 - Scope: L2/M7 vs X1 (closed lines), M3 vs M10, M16, M15, M19, X33, M32 vs M36; at the first zero-dimensional stage
   real solutions were present in every case examined (e.g. (AX)(i) at stage 9: degree 536 over a generic slice, 55
   real of the 535 points at (1, 6, 1), CLAIM). M64's count: invariant (AX) strata only (dimensions CLAIM, two primes;
-  the count itself heuristic).
+  the count itself heuristic). M100's (AX_p) count (K92) was pessimistic twice in parts (ii). For (ii-b) at stage 9
+  the forced zero was missing, in vacuum too. For chart B at stage 10 the planes and h^ = 0 are clean; unexplained.
 - Evidence: record (refereed). Source: referee M3, M10, M15, M16, M18, X1, X8, M32, M36; M31, M35 `result.md`;
   `swarm/M64/REVIEW.md` (verdicts 5, 11); added 2026-11-18 (extraction from rounds 1-7); rewritten 2026-11-22 by the
   round-9 knowledge review
@@ -415,8 +419,12 @@ Rewrite an entry when its lesson changes; do not append updates.
 - Lesson: With pressure the conclusion is axisymmetry, not nonexistence; two-generation finite type fails with free
   profiles; isodynamic jets satisfy the conditions to high order. Before a cluster campaign on a ported statement,
   search for exact low-stage counterexamples and add an isodynamic guard.
-- Scope: X36 (exact counterexamples to (B_p) below stage 9 and to vacuum-form (R*_p) at stage 14), X24.
-- Evidence: exact over Q. Source: X24, X32, X36 `result.md`; M24 Lemma 1G; added 2026-11-18 (extraction from rounds 1-7)
+- Scope: X36 (exact counterexamples to (B_p) below stage 9 and to vacuum-form (R*_p) at stage 14), X24. Not needed
+  for (AX_p): an isodynamic jet has F = F(psi), so F'(x0) = 0 at the crossing (a = 0) and K(x0) = F'(x0)/(2F) = 0,
+  which its normalisation K(x0) = 1 excludes (Theorem A_p assumes F'(x0) != 0; proved, one line, M100 REVIEW
+  verdict 11).
+- Evidence: exact over Q. Source: X24, X32, X36 `result.md`; M24 Lemma 1G; `swarm/M100/REVIEW.md` (verdict 11); added
+  2026-11-18 (extraction from rounds 1-7); rewritten 2026-11-26 by the referee of M100
 
 ### K11. Near-axis expansions: floors and orders
 - Lesson: Exact vacuum fields optimised near precise QA stall at a floor scaling with the minor radius (about rho^3 to

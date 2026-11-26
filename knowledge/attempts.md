@@ -1,4 +1,4 @@
-Last updated 2026-11-26 14:08 by the batched short referee of M101 and M102 (Claude Opus 5.5)
+Last updated 2026-11-26 14:44 by the referee of M97 (Claude Opus 5.5)
 
 # Knowledge base: ledger of attempts per open statement
 
@@ -315,6 +315,14 @@ by that explicit set ([[30948700|Theorem 1, container form: (AX)(i) replaced by 
   (M99)]], numerical, two routes). So the edge reduces to Z_0 (I82) where rho != 0 (heuristic). Stopped: answered
   numerically; why one row (U35, lane M97), rho's closed form, {rho = 0} and the pole-3 end open. Scope: eight
   half-arcs of M81/ARCS, not E_T(R) as a whole. K91; `swarm/M99/PRIOR_ART.md`, `REVIEW.md`.
+- M97 (round 11, Opus; target lane; I82, U35): Z_0, the edge g -> 0 of (i) for bounded low jets. Outcome: Z_0 mod
+  65521 and 65519 ([[98b7cf3a|Z_0: F1..F4 have no common zero on (AX0)'s stage-9 jets with h s kappa_6 != 0 (M97)]],
+  CLAIM; weighted x2 planes on the cluster, K70), no (AX0) jet on h = 0, U35 as identities mod p ([[13108f34|The shear
+  chain on the stage-10 rows: O(g^2) on the rows of F1..F4, 3600 g P5 on x^3 y^2 z (M97)]]), and the reduction as an
+  implication ([[319e2825|Z_0 excludes near-failures of (i) at the wall g = 0 with bounded low jet and h s kappa_6 P5
+  != 0 (M94, M97)]], accepted in outline). Stopped: deliverable met. Scope: bounded levels 3-5, h* s* kappa_6* P5* !=
+  0, under Proposition P's (N); open: kappa_6 -> 0 ends (real ones likely), P5 = 0 on S0, unbounded low jets with
+  class 3, the corners, Q (R11 I82). `swarm/M97/result.md`, `swarm/M97/REVIEW.md`.
 - M102 (round 11 prior-art check, no lane; the user, 26 Nov): I86, whether the denominators of (i)'s fixed-support
   certificates (X38, M69; degree about 1600 per direction) contain the norm of det S, the equation of pi(H). Outcome:
   no. X38's three sections share only linear forms and an order artefact on six lines at two primes, so the norm
@@ -510,6 +518,12 @@ Statement: [[ea4faafd|(AX0)(i)]]; [[881d8f5d|Theorem A0]] needs it. (AX0) as M34
   756447, 46 GB; request M48/C10SYM). It was the brief's one symbolic job: not resubmitted, 65519 not run. All CLAIM
   (M48 REVIEW verdicts 4-9, Addendum 2026-11-20). Stage 9 fails on a curve in (h, s) (K7).
   `swarm/M48/REVIEW.md`.
+- M97 (round 11, target lane on Z_0, I82): in M40's model at g = 0 the whole statement mod 65521 and 65519 (chart AN
+  of M48's model included): F1..F4 vanish at every stage-10 jet and at g = 0 see only the stage-9 jet, so Z_0's `[1]`
+  (core + F1 + F2, (h, s) symbolic, five unknowns squared, about 2 h and 125 GiB at 32 threads; the DRL forms died at
+  128 GB) and "no stage-9 jet on h = 0" decide it ([[ea4faafd|(AX0)(i)]], CLAIM entry). Scope: kappa_6 != 0 for
+  g_1 != 0 (numerical identity); M48's model J's chart AN itself not rerun (weighted is the next try, K70).
+  `swarm/M97/REVIEW.md` verdicts 1, 2, 4.
 - Over Q: three parameters; K65 / K67 do not reach it (same difficulty as (AX)(i)).
 
 ## (AX_p), pressure, stage 10-11, parameters (h^, g0, c0, p0) and s0
@@ -530,6 +544,13 @@ Statement: [[5120c321|(AX_p)]]; [[190c9e49|Theorem A_p]] needs it; it contains v
   at 3000 s; I11s, I11c ((i) at stage 11 on an s0-line and a c0-line): no answer at 20000 s (36-103 GB). G4 and G4G
   checked (CLAIM, `swarm/M47/REVIEW.md` Addendum 2026-11-21), I11 a job-log reading; PB graded in verdict 8 (chart B
   on the h^-line, CLAIM, one prime). `swarm/M47/`; `rounds/R8/cluster_out/M47_*`.
+- M100 (round 11): an expected-dimension count of the even sector (pcross over dual numbers; K92). Stopped: answered,
+  no solver run. (i) and (ii-a) are expected empty from stage 11 (margins 6, 8), (ii-b) from stage 10 (margin 1 after
+  the forced s1 = 0); stage 10 fails for (i) over every parameter point. The count was pessimistic for chart B at
+  stage 10 (planes and h^ = 0 clean; unexplained). Untested: the (ii-a) first target at stage 10 (R11 I89), a stage-11
+  (ii-a) generator without the level-10 rows (I90). The odd sector has no pressure engine (about 1000-1200 lines).
+  Scope: counts CLAIM at stages 4-14, the reading heuristic ([[028c727c|(AX_p) expected-dimension count, even sector
+  (M100)]]). `swarm/M100/result.md`, `swarm/M100/REVIEW.md`.
 - Not covered at all: W = 0 crossings and C(p_axis) = 0 with pressure. Over Q: nothing.
 
 ## (AXG'_10), (AXG_10), (A*_10): axis points without stellarator symmetry, stage 10

@@ -1,0 +1,25 @@
+# 2026-11-26 14:37 referee of M97: swarm/sw run M97 swarm/M97/review/ref_indep.py 65497 4
+names: stage 9 35, stage 10 42; stage-9 names all at stage 10: True
+(a) stage-<=9 rows: 28 at stage 9, 28 at stage 10; identical: True
+(b) stage-10 row x^1 y^0 z^5: level-9 coordinates none
+(b) stage-10 row x^1 y^1 z^4: level-9 coordinates none
+(b) stage-10 row x^1 y^2 z^3: level-9 coordinates none
+(b) stage-10 row x^1 y^3 z^2: level-9 coordinates none
+(b) stage-10 row x^1 y^4 z^1: level-9 coordinates none
+(b) stage-10 row x^1 y^5 z^0: level-9 coordinates ['e9_4', 'e9_5', 'e9_6']
+(b) stage-10 row x^3 y^0 z^3: level-9 coordinates none
+(b) stage-10 row x^3 y^1 z^2: level-9 coordinates none
+(b) stage-10 row x^3 y^2 z^1: level-9 coordinates none
+(b) stage-10 row x^3 y^3 z^0: level-9 coordinates ['e9_3', 'e9_4', 'e9_6']
+(b) stage-10 row x^5 y^0 z^1: level-9 coordinates none
+(b) stage-10 row x^5 y^1 z^0: level-9 coordinates ['e9_2', 'e9_3', 'e9_6']
+(c) reduce_even: eliminated ['e4_1', 'e5_2', 'e6_1', 'e6_3', 'e7_3', 'e7_2', 'e8_1', 'e8_4', 'e8_3']; free ['e7_1', 'e8_0', 'e8_2', 'e8_5', 'e8_6']; ev ['e3_0', 'e3_1', 'e3_2', 'e3_3', 'e4_0', 'e4_2', 'e4_3', 'e4_4', 'e5_0', 'e5_1', 'e5_3', 'e5_4', 'e6_0', 'e6_2', 'e6_4', 'e6_5', 'e7_0', 'e7_4', 'e7_5']
+(c) F1 o esub: 1090 terms; variables outside ev + (h, s): none
+(c) F2 o esub: 1493 terms; variables outside ev + (h, s): none
+(c) F3 o esub: 1127 terms; variables outside ev + (h, s): none
+(c) F4 o esub: 1800 terms; variables outside ev + (h, s): none
+(d) point 0: F1..F4 o esub with two random fibre/level-9 choices: [64252, 1402, 38387, 64714] equal
+(d) point 1: F1..F4 o esub with two random fibre/level-9 choices: [13620, 1763, 20344, 30050] equal
+(d) point 2: F1..F4 o esub with two random fibre/level-9 choices: [6423, 21238, 11679, 34731] equal
+(d) point 3: F1..F4 o esub with two random fibre/level-9 choices: [19830, 35945, 13469, 46383] equal
+done: consistent (32.7s)

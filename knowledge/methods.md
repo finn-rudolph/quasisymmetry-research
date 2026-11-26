@@ -1,4 +1,4 @@
-Last updated 2026-11-26 14:07 by the batched short referee of M101 and M102 (Claude Opus 5.5)
+Last updated 2026-11-26 14:44 by the referee of M97 (Claude Opus 5.5)
 
 # Knowledge base: methods and tools
 
@@ -151,30 +151,73 @@ formats: `qslib/README.md`.
   `swarm/M47/REVIEW.md`; added 2026-11-19 by the referee of M47; rewritten 2026-11-20 by the round-8 knowledge
   review and 2026-11-21 by the cluster-result checker of G4, G4G
 
-### K70. Weighted F4 by Kummer substitution: lines cheap, planes not
+### K92. Which stage to target: Jacobian counts by running the exporter over dual numbers
+- Lesson: Before a multi-parameter campaign, count at a random point. Run the exporter unchanged over a coefficient
+  base of dual numbers (value + gradient mod p, one epsilon per unknown and parameter). This gives the exact Jacobian
+  of the stage-L conditions at the point in seconds: stage 12 in 18 s, stage 14 in 100 s for (AX_p).
+  - Read the expected dimension of the failure set as d - (R - r_c), where d is the parameter dimension, R the number
+    of rows and r_c the rank in the unknowns. Check that the parameter columns raise the rank to min(R, r_c + d). The
+    first stage with R - r_c > d is the stage to target, with margin R - r_c - d.
+  - Before counting a part whose solution set contains a symmetric (Killing) family, impose its forced zeros: rows
+    of the form c x in a low deviation (print the low rows with all parameters symbolic).
+  - Trust a count's "solutions exist" no more than its "empty". It cannot see zeros at infinity or excluded by a
+    target, nor components on which the rank drops.
+  - Check the dual Jacobian once against the polynomial engine entry by entry, at the levels you count.
+- Scope: (AX_p), even sector (M100, `swarm/M100/pcounts.py` over qslib's pcross), stages 4-14.
+  - (i) and (ii-a) are expected empty from stage 11, with margins 6 and 8. Stage 10 fails for (i) over every
+    parameter point. (ii-b) is expected empty from stage 10, margin 1 after the forced s1 = 0. Pressure adds one
+    effective unknown per stage.
+  - It reproduced the vacuum records, M35's (i) slices at stages 10-11, and K7's two pressure cases.
+  - It was wrong twice, both times pessimistic, in parts (ii):
+    - (ii-b) at stage 9, before s1 = 0 was imposed (in vacuum too);
+    - chart B at stage 10: clean on seven (c0, p0)-planes and on h^ = 0, where it predicts finitely many failures.
+      Unexplained.
+  - The vacuum line system's excess equals M40's even cubic at stages 10-14
+    ([[f04ab334|Sector counts of M40's model and the excess cubics (M100 check, U38)]]).
+  - The odd sector has no pressure engine.
+- Evidence: the method is exact mod p. Its Jacobian equals the polynomial engine's at stages 7-9 with parameters
+  symbolic and at stage 11 on a slice. The counts are CLAIM (three primes on the generic stratum); their reading is
+  heuristic ([[028c727c|(AX_p) expected-dimension count, even sector (M100)]]). Source: `swarm/M100/result.md`,
+  `swarm/M100/REVIEW.md` (verdicts 3-10); added 2026-11-26 by the referee of M100
+- Reopen if: a count says "solutions exist" at the stage a campaign would target. Then test it on one line first (R11
+  I89).
+
+### K70. Weighted F4 by Kummer substitution: lines cheap; planes on the cluster where DRL dies
 - Lesson: msolve has only DRL. Substituting x_j -> y_j^(w_j) for the unknowns gives F4 in a weighted order, and
-  `[1]` is unchanged: K[y] is free over K[x], so J ∩ K[x] = I. Choose weights so that every unknown occurs in some
-  weighted top form (`swarm/M60/wsearch60.py`).
+  `[1]` is unchanged: K[y] is free over K[x], so J ∩ K[x] = I (a zero pulls back over the closure, Rabinowitsch guards
+  included: substitute in the guards too). Choose weights so that every unknown occurs in some weighted top form
+  (`swarm/M60/wsearch60.py`).
   - On (AX)(i) it turned DRL failures at 3 GB into `[1]` in 5-70 s at about 0.2 GB on every line tried, at stages
     10-11, with three cores (M60's, CORE10, M50's).
-  - It did not move planes in 3 GB (weighted degree 17-19, ~30k pairs). The in-plane generic line closes at the
-    same degree in 9 s, so the plane's cost is the second parameter, not the order. On the cluster it closed a
-    two-parameter plane that DRL had not: (ii-a)'s chart AN (K18).
+  - Planes do not fit in 3 GB (weighted degree 17-19, ~30k pairs): the plane's cost is the second parameter, not the
+    order. On the cluster weighting decided two planes that DRL had not: (ii-a)'s chart AN (K18; 23-37 h, 111 GB) and
+    the (AX0) stage-9 plane Z_0 (M97: core + F1 + F2 and core + F1..F4, five unknowns squared, about 2 h and 125 GiB
+    at 32 threads; the DRL forms of the same inputs were killed at 128 GB in degree 18 with matrices up to 2.6M x
+    3.5M, the weighted ones stayed at 0.5-1.0M rows in degrees 20-22, at most 2.85M x 3.0M at 25). For a plane that
+    must give `[1]`, submit the weighted form with or before the DRL one.
   - The scale against the parameters (weight 1) is a second knob. wsearch's criterion (least maximal weighted degree)
     returns the smallest vector, x1. On (ii-a)'s chart AN a generic line took 616 s / 4.2 GB at x1 = (2,4,1,1,2),
     285 s / 1.9 GB at x2 = (4,8,2,2,4), 318 s at x3, 507 s at x4; g0 = 6 was 1.4x faster at x2, h0 = 1 unchanged.
-    The plane closed at x2. Measure x1 against x2 on a generic line before choosing a plane's vector (R11 I75, U32).
+    The plane closed at x2. On M97's h-line x2 on the five unknowns was 1.8x faster than DRL and x3, x4 and wsearch's
+    vectors no better. Measure x1 against x2 on a generic line before choosing a plane's vector (R11 I75, U32); the
+    line predicts the direction, not the size (M97: 1.8x on the line, the difference between dying and finishing on
+    the plane).
+  - Solve mode (the points themselves) is not helped: the point count is multiplied by prod w_j (2^5 for M97), so a
+    zero-dimensional second route through a weighted form grows FGLM; M97's DRL solve-mode route died at 128 GB.
   - Controls: vdim is multiplied by exactly prod w_j. Use the vdim identity at a point (CORE10 on (1, -2, t):
-    12048 = 2 x 6024; (ii-a)'s chart AN at (3, 5): 338 x 16, x 20), and a planted finite set on a line where one
-    exists: M52's chart B of the stage-9 rows on g0 = 6 gave 1124 x prod w exactly for prod w = 1-8, in 7-64 s.
-- Scope: msolve 0.11, 3 GB, 65521/65519; (AX)(i) lines at stages 10-11; (ii-a)'s chart AN lines up to 6 GB (the scale
-  series: one line, one prime, one run each). On the cluster: (ii-a)'s chart AN plane, weights (4,8,2,2,4), `[1]` at
-  65521 in 23 h and at 65519 in 37 h, 111 GB each (M61/IIA10W; cluster-result checked 24-25 Nov; the lane refereed
-  25 Nov); a plane of (AX)(i) not tried. Not tried: Singular `std` in `wp` (slower on the h-line).
-- Evidence: soundness exact (algebra; ACCEPTED, re-derived by the referee); runs CLAIM mod p. Source:
+    12048 = 2 x 6024; (ii-a)'s chart AN at (3, 5): 338 x 16, x 20; M97's single zero of F3 on h = 11 mod 101: 1 and
+    32), and a planted finite set on a line where one exists: M52's chart B of the stage-9 rows on g0 = 6 gave
+    1124 x prod w exactly for prod w = 1-8, in 7-64 s.
+- Scope: msolve 0.11 and master, 65521/65519; (AX)(i) lines at stages 10-11; (ii-a)'s chart AN lines up to 6 GB (the
+  scale series: one line, one prime, one run each). On the cluster: (ii-a)'s chart AN plane, weights (4,8,2,2,4), `[1]`
+  at 65521 in 23 h and at 65519 in 37 h, 111 GB each (M61/IIA10W); M97's Z_0 plane ((AX0) stage-9 core, 7 variables
+  with the guards h s, kappa_6), x2, `[1]` at 65521 (two forms) and 65519 (F1F2), 1 h 55 - 2 h 06 (M97/Z0W); both
+  cluster-result checked. A plane of (AX)(i) at stage 10 not tried. Not tried: Singular `std` in `wp`.
+- Evidence: soundness exact (algebra; ACCEPTED, re-derived by the referees of M61 and M97); runs CLAIM mod p. Source:
   `swarm/M60/result.md`, `REVIEW.md`; `swarm/M61/result.md`, `REVIEW.md` (verdicts 3, 4, 9), `rounds/R10/JOBS.md`,
-  `rounds/R11/JOBS.md` (M61/IIA10W), `swarm/M84/REVIEW.md` (addenda 24-25 Nov); added 2026-11-19 by the referee of
-  M60; rewritten 2026-11-25 by the referee of M61
+  `rounds/R11/JOBS.md` (M61/IIA10W, M97/Z0P, M97/Z0W), `swarm/M84/REVIEW.md` (addenda 24-25 Nov),
+  `swarm/M97/result.md` Sec. 0, `swarm/M97/REVIEW.md` verdicts 1, 7; added 2026-11-19 by the referee of M60;
+  rewritten 2026-11-25 by the referee of M61 and 2026-11-26 by the referee of M97
 - Reopen if: a formulation removes the second parameter's cost (e.g. a generic-fibre certificate plus finitely many
   special lines, K65/K67), or a plane log converges.
 

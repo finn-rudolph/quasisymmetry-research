@@ -1,4 +1,4 @@
-Last updated 2026-11-26 14:09 by the batched short referee of M101 and M102 (Claude Opus 5.5)
+Last updated 2026-11-26 14:43 by the referee of M97 (Claude Opus 5.5)
 
 # Round 11: ideas and unexplained regularities
 
@@ -108,15 +108,23 @@ I71 are open ends of a round-10 referee that had no entry. New ideas start at I7
 ### I82. Z_0: F1..F4 on (AX0)'s stage-9 jets close the edge g -> 0 of (i) (source: `swarm/M94/result.md` Sec. 4, 8)
 
 - Source: M94 (I-a) and its referee (`swarm/M94/REVIEW.md` verdict 11).
-- Idea: a failure or near-failure of (i) that concentrates at the wall g0 -> 0 with bounded low jet must end at an
-  (AX0) stage-9 jet (s != 0) where F1 = ... = F4 = 0 (M63's functionals in the jet normalisation; heuristic reduction,
-  from the observed dichotomy and F5's pole). So "F1..F4 have no common zero on (AX0)'s stage-9 jets" is the finite
-  statement for this edge: 09dced9c (M67's census on the cover) carried to the wall g0 = 0. (AX0)'s stage-9 jets lie
-  over M48's exceptional curve (6aa2ca0d), so Z_0 is four conditions on a curve.
-- First test: M48's stage-9 exceptional points at p = 101-113 (its census, the stage-9 control rows) with F1..F4
-  evaluated in M40's engine at g = 0 (no division by g); an hour or two locally. Then the real curve: certify more
-  class-1 ends (`swarm/M94/ax0cert.py`, about 10 s each) and follow the curve by Newton in h, with F1..F4 along it.
-- State: open. Sample so far: F1..F4 non-zero at 16 distinct class-1 ends and at the two certified (AX0) jets.
+- Idea: a near-failure of (i) that concentrates at the wall g0 -> 0 with bounded low jet ends at an (AX0) stage-9 jet
+  with F1 = ... = F4 = 0; so Z_0, "F1..F4 have no common zero on (AX0)'s stage-9 jets", closes this edge (09dced9c
+  carried to g0 = 0).
+- State: tried by M97: **worked mod p** (`swarm/M97/result.md`, `swarm/M97/REVIEW.md` verdicts 1, 4, 8). Z_0 holds mod
+  65521 and 65519 on h s kappa_6 != 0 (98b7cf3a, CLAIM; weighted x2 planes, K70), h = 0 has no jet (c4630cbc), and the
+  reduction is now an implication on bounded levels 3-5 with h* s* kappa_6* P5* != 0 under Proposition P's (N)
+  (319e2825, accepted in outline). By-product: (AX0)(i) at stage 10 mod p in M40's model (ea4faafd).
+- Carried over: yes, narrowed to what is left of the edge g -> 0 (Z_0 touches none of it):
+  - (a) kappa_6 -> 0 ends (rank A_0 <= 12; real ones likely, 45067-/42487-: `swarm/M97/runs/kap6_ends.txt`). First
+    test: promote kappa_6 (or eliminate e3_0 by kappa_6 = 0) and redo z0lib's reduction, weighted from the start
+    (about a day with 128 GB cluster runs). (AX0_2) is proved at stage 10 (946b76e8), so the missing piece may be only
+    the escape analysis at rank 12 (heuristic).
+  - (b) {P5 = 0} on the class-2 limit surface S0 (rho = 3600 P5 / kappa_6, 13108f34): needs I83's chart.
+  - (c) unbounded levels 3-5: the 28 stretches, and class 3 (36387-: e5_1 ~ 1/g with kappa_6 -> 37.6, so neither
+    bounded nor a kappa_6 -> 0 end).
+  - (d) the corners: h* = 0 (no class-1 end by c4630cbc; the escape branch is not excluded, F5's residue vanishes
+    there) and s* -> 0 (I84); Proposition P's (N); Z_0 over Q.
 
 ### I83. Chain coordinates as the chart at the g0-edge (source: `swarm/M94/result.md` Sec. 8 item 3)
 
@@ -288,6 +296,43 @@ I71 are open ends of a round-10 referee that had no entry. New ideas start at I7
   (634ee970, exact | ACCEPTED). The first target over E_A is three functions on E_A, and listing E_A is still the
   wall (K88). `swarm/M101/PRIOR_ART.md`, `swarm/M101/REVIEW.md` verdicts 1-9. Not to be carried over.
 
+## Ideas for (AX_p) (pressure; the user's go of 26 Nov)
+
+The count of M100 (028c727c, K92; heuristic) expects (i) and (ii-a) empty from stage 11 (margins 6, 8) and (ii-b)
+from stage 10. The ideas below are its next steps.
+
+### I89. The (ii-a) first target at stage 10 on a p0-line: a test of the count's least certain prediction (source: `swarm/M100/result.md` Sec. 9 item 2)
+
+- Source: M100 and its referee (`swarm/M100/REVIEW.md` verdicts 8, 10).
+- Idea: the count says the (ii-a) first target fails at stage 10 on a hypersurface of (hh, g0, c0, p0). A line then
+  meets it in finitely many points. In parts (ii) the count was pessimistic twice: (ii-b) at stage 9 and chart B at
+  stage 10. A line with no failure would mean (ii-a) might be decided at stage 10, one stage below the campaign.
+- First test: M35's `--pelim` formulation on one p0-line at stage 10, both primes. Cluster, a few hours at 16 cores.
+- State: open. Carry over only if the user wants (ii-a) at stage 10. Otherwise stage 11 decides, and this only tests
+  the count.
+
+### I90. A stage-11 (ii-a) generator without the level-10 rows (source: `swarm/M100/result.md` Sec. 3, Sec. 8)
+
+- Source: M100 (`subsets.py`) and its referee (`swarm/M100/REVIEW.md` verdict 9).
+- Idea: without the 7 level-10 rows, (ii-a) at stage 11 keeps margin 1 (count). The generator then needs levels <= 8
+  only (`pcross.crossing(..., nmax=8)`). (i) needs at least 2 of the 7 rows.
+- First test: one stage-11 (ii-a) slice with and without the level-10 rows (msolve, both primes). Compare the answers
+  and the time (hours, cluster).
+- State: open. Carry over if a five-parameter (ii-a) campaign is planned: it is the cheapest generator the count
+  allows. Margin 1 is thin and lies in parts (ii), where the count has erred (pessimistically).
+
+### I91. Why chart B at stage 10 is clean where the count predicts failures (source: `swarm/M100/result.md` Sec. 4, 8)
+
+- Source: M100 and its referee (`swarm/M100/REVIEW.md` verdict 10, Errors 1).
+- Idea: at fixed (hh, g0) the profile directions alone make chart B's stage-10 map dominant (rank +2 = R), so every
+  (c0, p0)-plane should meet a finite failure set. On hh = 0 the count gives R - r_c = 3 = d. Yet M47 found seven
+  planes clean, and G4G all of hh = 0 (f5c137b1). Candidates: a forced zero in the chart's target ni2, or solutions
+  escaping to infinity. Neither is visible in the stage-5 row, s1 = -2 (8 hh + g0) ni2 / (16 hh + g0).
+- First test: the iib9-style structure (`swarm/M100/iib9_structure.py`) on one clean plane's stage-10 system: linear
+  parts in ni2 and the base ideal (an hour).
+- State: open. Understanding only. Not to be carried over unless chart B at stage 10 is to be stated for all
+  parameters.
+
 ## Tools and infrastructure
 
 None carried. The rerun with msolve master and DMTCP that a goal needs (R10 I59) is I39's first test.
@@ -454,14 +499,13 @@ None carried. The rerun with msolve master and DMTCP that a goal needs (R10 I59)
 
 - Observation: along E_T(R) half-arcs into the wall g = 0 the stage-9 jet escapes along k0 (order up to 2) and k1
   (order 1), order 3 on one arc (68342c39, b5b9aa4b), yet F1..F4 tend to finite limits on every class (numerical, arb,
-  5 arcs and 17 class-1 half-arcs). M63's triangularity in the z-exponent (584ee5f0) accounts heuristically for F1 on
-  classes 1-2 and F2 on class 1 only.
-- Why it matters: a reason would make "F1..F4 are regular at the wall" a statement for the whole cover (the ideal
-  form F_i in (I : g^inf) + (g)), the footing of I82.
-- State: unexplained. First step: the columns of the compensated k0, k1 on the z^2, z^3 rows of stage 10 (M63's
-  `e7_indep.py` one generation further; `swarm/M94/result.md` Sec. 8 item 5). Pointer: M99's partial finding,
-  m1..m4 = O(g) (the chain's first-order footprint misses the rows l1..l4 read; numerical, `swarm/M99/PRIOR_ART.md`
-  Sec. 2 item 2; with the exact k(g) at four ends, `swarm/M99/REVIEW.md` verdict 2).
+  5 arcs and 17 class-1 half-arcs).
+- Why it matters: a reason would make "F1..F4 are regular at the wall" a statement for the whole cover, the footing of
+  I82.
+- State: explained by M97 (`swarm/M97/result.md` Sec. 3; `swarm/M97/REVIEW.md` verdict 5; 13108f34, CLAIM: identities
+  mod 65521 and 65519, re-derived at 65497): kappa_6 d_k(g) R = O(g^2) on every row l1..l4 read except x^3 z^3, where
+  the first-order term is 400 g P3 with P3 a stage-5 row at g = 0, hence O(g) on the variety. Settled: not to be
+  carried over.
 
 ### U36. F5 has a simple pole exactly at the ends that are not (AX0) jets, also where the jet's pole has order 3 (source: `swarm/M94/result.md` Sec. 10 U-b)
 
@@ -475,10 +519,9 @@ None carried. The rerun with msolve master and DMTCP that a goal needs (R10 I59)
   invisible to F5 at g = 0, the chain's first-order footprint on the read rows is x^3 y^2 z alone, and
   Res F5 = 2240 h s rho C = -2240 h s rho delta on class 2 (C = lim g^2 e7_1, delta normalised by lambda15 . w2 = 1,
   rho = lim (1/g) d_k(g) [x^3 y^2 z] Phi_6), F5 -> F5(y0) + 2240 h s rho c' on class 1 (two routes; 3e-11..4e-7 and
-  4e-6..2e-5 after extrapolation). So the edge reduces to Z_0 where rho != 0 (heuristic). Left: why the footprint is one row
-  (U35), a closed form for rho, the pole-3 end (class 3), the set {rho = 0}. Not to be carried over as its own entry:
-  the "why" is U35's (lane M97); {rho = 0} and class 3 are soundness items of I82's reduction, to be carried over only
-  if M97's review leaves them open.
+  4e-6..2e-5 after extrapolation). The why (one row) and rho's closed form, rho = 3600 P5 / kappa_6: M97 (13108f34,
+  exact mod p); with them the edge reduces to Z_0 where rho != 0 as an implication (319e2825). Left open: {rho = 0}
+  on class 2 and class 3, carried in I82 (b), (c). Settled as a ledger entry: not to be carried over.
 
 ### U37. v(y) -> 0 linearly in g on some class-2 ends, and q + 4hs small at both certified (AX0) jets (source: `swarm/M94/result.md` Sec. 10 U-c)
 
@@ -504,8 +547,12 @@ None carried. The rerun with msolve master and DMTCP that a goal needs (R10 I59)
 - Why it matters: the square odd system is what makes the rigid layer of the Cramer rule exist; a reason for
   "dimension 3" would say why stage 9 is a finite cover and stage 10 the first excess (U2's first half). Nothing in
   (i) depends on it.
-- State: unexplained. Of interest for understanding only: carry over only if the user wants the conceptual question
-  kept.
+- State: explained by the count (M100's prior-art check, refereed): with the per-level kernels and per-stage
+  conditions split by the half-turn and 5 + 4 free directions, the excess of each sector is a cubic in the stage, and
+  both cubics vanish at stage 9 only. M96's "one fact" is the identity eps_e - eps_o = (L - 9)/2, which comes apart on
+  g = 0. No index, variational or syzygy mechanism beyond the count (heuristic). f04ab334;
+  `swarm/M100/PRIOR_ART.md` Sec. 2-3; `swarm/M100/REVIEW.md` verdicts 1-2. Explained as a count; not to be carried
+  over.
 
 ### U39. E_T's ends on Gamma = {s = 0, q = 0} (source: `swarm/M101/PRIOR_ART.md` item 4, `swarm/M92/PRIOR_ART.md` Sec. 2)
 
@@ -519,3 +566,12 @@ None carried. The rerun with msolve master and DMTCP that a goal needs (R10 I59)
 - State: unexplained. A first test, if wanted: at the limits of M92's 44 Gamma ends, r(y) (= -2 ni2) and the orders
   in s of F1..F5 (hours, numerical).
 
+### U40. rho takes nearly equal values at distinct certified (AX0) jets (source: `swarm/M97/result.md` Sec. 9 U-a)
+
+- Observation: rho = 3600 P5 / kappa_6 is 41.3638 at the (AX0) jet ending 40863- ((h, s) = (0.801, -0.417)) and
+  41.3619 at 73837- ((0.470, -0.306)), and -16.61, -16.46 at 29225+, 32123+, among 14 certified jets with rho from -262
+  to 1618 (`swarm/M97/runs/ax0_qcheck.txt`; numerical, 8 digits).
+- Why it matters: probably nothing (the pairs may lie on one real component where rho varies slowly); if rho is
+  constant on a component, P5 - c kappa_6 is an equation of it, a hidden relation on the exceptional curve.
+- State: unexplained. First test: follow the real (AX0) curve between the two jets by Newton in h (M94's ax0cert
+  machinery) and watch rho (an hour, numerical).

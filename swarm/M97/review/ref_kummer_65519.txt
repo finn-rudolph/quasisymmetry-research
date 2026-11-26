@@ -1,0 +1,31 @@
+# 2026-11-26 14:37 referee of M97: swarm/sw run M97 swarm/M97/review/ref_kummer_check.py <scratch>/z0_65519_T.ms <scratch>/z0_65519_T_w2.ms, T = F1F2, Z0 (the files of ref_gen_65519.txt)
+lint z0_65519_F1F2.ms: OK
+lint z0_65519_F1F2_w2.ms: OK
+variables plain ('zg0', 'zg1', 'e3_1', 'e3_2', 'e3_3', 'e4_2', 'e4_4', 'hh', 'ss'), weighted ('zg0', 'zg1', 'e3_1', 'e3_2', 'e3_3', 'e4_2', 'e4_4', 'hh', 'ss'); characteristic 65519, 65519; polynomials 10, 10
+poly  0:    185 terms; weighted = plain with squares: True
+poly  1:   4230 terms; weighted = plain with squares: True
+poly  2:   1330 terms; weighted = plain with squares: True
+poly  3:    713 terms; weighted = plain with squares: True
+poly  4:    543 terms; weighted = plain with squares: True
+poly  5:    388 terms; weighted = plain with squares: True
+poly  6:   1534 terms; weighted = plain with squares: True
+poly  7:   4843 terms; weighted = plain with squares: True
+poly  8:      2 terms; weighted = plain with squares: True; guard equation in ['zg0']
+poly  9:      7 terms; weighted = plain with squares: True; guard equation in ['zg1']
+ALL EQUAL
+lint z0_65519_Z0.ms: OK
+lint z0_65519_Z0_w2.ms: OK
+variables plain ('zg0', 'zg1', 'e3_1', 'e3_2', 'e3_3', 'e4_2', 'e4_4', 'hh', 'ss'), weighted ('zg0', 'zg1', 'e3_1', 'e3_2', 'e3_3', 'e4_2', 'e4_4', 'hh', 'ss'); characteristic 65519, 65519; polynomials 12, 12
+poly  0:    185 terms; weighted = plain with squares: True
+poly  1:   4230 terms; weighted = plain with squares: True
+poly  2:   1330 terms; weighted = plain with squares: True
+poly  3:    713 terms; weighted = plain with squares: True
+poly  4:    543 terms; weighted = plain with squares: True
+poly  5:    388 terms; weighted = plain with squares: True
+poly  6:   1534 terms; weighted = plain with squares: True
+poly  7:   4843 terms; weighted = plain with squares: True
+poly  8:   4232 terms; weighted = plain with squares: True
+poly  9:   6560 terms; weighted = plain with squares: True
+poly 10:      2 terms; weighted = plain with squares: True; guard equation in ['zg0']
+poly 11:      7 terms; weighted = plain with squares: True; guard equation in ['zg1']
+ALL EQUAL

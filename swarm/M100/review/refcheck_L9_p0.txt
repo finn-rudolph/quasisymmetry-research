@@ -1,0 +1,7 @@
+dual build: p = 65519, L = 9, seed 6, params (h0,g0,s0,p0,l0) = [16593, 37606, 53868, 31788, 39012], 19 rows x 55 cols, 2.9s
+exact build (p0 symbolic): 19 rows, 217.9s
+compared values and 51 columns (p0 and the unknowns) of 19 rows: 368 non-zero entries; OK (220.9s total)
+
+real	3m41.130s
+user	3m38.242s
+sys	0m1.644s

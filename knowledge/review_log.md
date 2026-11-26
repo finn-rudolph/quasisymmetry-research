@@ -1,4 +1,4 @@
-Last updated 2026-11-26 14:09 by the batched short referee of M101 and M102 (Claude Opus 5.5)
+Last updated 2026-11-26 14:44 by the referee of M97 (Claude Opus 5.5)
 
 # Knowledge reviews
 
@@ -731,3 +731,28 @@ By the batched short referee of the prior-art checks M101 (I84, I87) and M102 (I
 | attempts.md | A | new line ((AX)(ii-a) first target: M101) | the s = 0 Cramer rule and I84, where it stopped, scope |
 | attempts.md | A | new line ((AX)(i): M102) | I86, answered no, scope |
 
+
+## Referee of M100 (26 Nov)
+
+By the referee of M100 (the (AX_p) expected-dimension count, and its prior-art check's vacuum count for U38;
+`swarm/M100/REVIEW.md`). One row per entry touched.
+
+| Entry | File | Action | Reason |
+|---|---|---|---|
+| K92 | T | new (index line under Methods) | no entry said how to choose the stage of a multi-parameter campaign from a Jacobian count, nor how such counts fail (forced zeros; pessimism in parts (ii)) (M100 verdicts 3-10) |
+| K9 | M | one clause in Lesson, one sentence in Scope; index line | "pressure needs one stage more" made exact (K92); forced zeros must be imposed; the (AX_p) count's two failures (M100 verdicts 8, 10, Errors 5) |
+| K7 | M | one sentence in the "Why stage 10" item; index line | the same count with pressure gives stage 11 and reproduces both pressure cases of the Scope (M100 verdict 10) |
+| K10 | M | one sentence in Scope, Evidence; index line | the isodynamic guard is not needed for (AX_p): its normalisation K(x0) = 1 excludes isodynamic jets (M100 verdict 11) |
+| INDEX header | - | "next free K92" -> K93 | K92 taken |
+| attempts.md | A | new line ((AX_p): M100) | the count, where it stopped, scope |
+
+## Referee of M97 (26 Nov)
+
+By the referee of M97 (Z_0 mod p, target lane) with its cluster-result check (`swarm/M97/REVIEW.md`). One row per
+entry touched.
+
+| Entry | File | Action | Reason |
+|---|---|---|---|
+| K70 | M | rewritten (title, the planes item, a solve-mode item, a control, Scope, Evidence; index line) | weighting decided a second plane DRL could not at the same memory (M97's Z_0, x2: 2 h at 125 GiB where DRL died at 128 GB in degree 18); the line predicts direction, not size; solve mode is not helped (M97 verdicts 1, 7) |
+| attempts.md | A | new line ((AX)(i): M97) | I82's Z_0 decided mod p, the reduction as an implication, the open strata |
+| attempts.md | A | new line ((AX0)(i): M97) | the whole statement mod p in M40's model; chart AN of model J not rerun |

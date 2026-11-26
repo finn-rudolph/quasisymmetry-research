@@ -1,0 +1,13 @@
+# 2026-11-26 14:37 referee of M97: swarm/sw run M97 swarm/M97/review/ref_h0_gap.py <pickle> <scratch>; pickles: the referee's 65519 (ref_gen_65519.txt), the lane's swarm/M97/scratch/z0_65521.pkl
+p = 65519; -1/24 is a square mod p: False
+h = 0, e3_3 = 1/24: 19 equations; kappa_6 = 65159*e3_0 + 120*e3_2 + 10*ss
+plain: 20 equations in 19 variables (2 guards), exact -l 2: [1] (0.1s)
+reduce_ff: 8 equations in ['e3_1', 'e3_2', 'e4_3', 'e6_4', 'ss']; terms [11, 33, 86, 130, 85, 57, 34, 2]; degrees [5, 8, 12, 13, 12, 10, 8, 2]; eliminated 12 (0 constant, 12 unit, 0 parameter pivots) (0.2s)
+kappa_6 after the reduction is the non-zero constant 65439
+reduced: 8 equations in 5 variables (1 guards), exact -l 2: [1] (0.0s)
+p = 65521; -1/24 is a square mod p: True
+h = 0, e3_3 = 1/24: 19 equations; kappa_6 = 65161*e3_0 + 120*e3_2 + 10*ss
+plain: 20 equations in 19 variables (2 guards), exact -l 2: [1] (0.1s)
+reduce_ff: 8 equations in ['e3_1', 'e3_2', 'e4_3', 'e6_4', 'ss']; terms [11, 33, 86, 130, 85, 57, 34, 2]; degrees [5, 8, 12, 13, 12, 10, 8, 2]; eliminated 12 (0 constant, 12 unit, 0 parameter pivots) (0.2s)
+kappa_6 after the reduction is the non-zero constant 65441
+reduced: 8 equations in 5 variables (1 guards), exact -l 2: [1] (0.0s)
