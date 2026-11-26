@@ -97,7 +97,7 @@ on QOSMaxMemoryPerUser; X41's six jobs cancelled on the user's go at 09:09, OUT 
 
 ## Next free IDs
 
-M96, X42, S2 (checks launched 26 Nov: M93 lifting (i)'s mod-p UNIT; M94 I56/U28 edges of E_T(R); M95 I27 full-jet closure).
+M97, X42, S2 (checks launched 26 Nov: M93 lifting (i)'s mod-p UNIT; M94 I56/U28 edges of E_T(R); M95 I27 full-jet closure; M96 U2/U5 why stage 10 is empty; M96 holds 16-19, the orchestrator uses 4-7 while M88 is paused).
 
 ## Large files outside git
 
