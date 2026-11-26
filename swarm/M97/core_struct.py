@@ -1,7 +1,7 @@
 """M97: structure of the Z_0 core (z0lib.load): degrees per variable, and the lattice of weight vectors w with every
 equation (and F1..F4, kappa_6, e3_3) w-homogeneous (a grading would let h = 1 be fixed: one parameter less).
 usage: swarm/sw run M97 swarm/M97/core_struct.py swarm/M97/scratch/z0_P.pkl
-Last updated 2026-11-26 11:30 by M97 (Claude Opus 5.5)
+Last updated 2026-11-26 11:25 by M97 (Claude Opus 5.5)
 """
 import sys, os
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'prior'))

@@ -1,0 +1,11 @@
+Last updated 2026-11-26 11:36 by M97 (Claude Opus 5.5)
+Calibration on the h-line h = 3 at 65521 (workstation, msolve master ~/opt/msolve-master-ws, 4 threads), inputs by
+swarm/M97/gen_z0.py --p 65521 --h0 3 (s symbolic, guards s and kappa_6):
+  A_h3     (core alone)        solve mode     SOLUTIONS, dimension 0, 2311 points    77.7 s  3.7 GB
+  F1F2_h3                      -g 1 -l 44     [1]                                    13.9 s  1.0 GB
+  Z0_h3                        -g 1 -l 44     [1]                                    14.0 s  1.0 GB
+  F1F2_h3_w2 (unknowns -> ^2)  -g 1 -l 44     [1]                                     8.0 s  1.5 GB
+  Z0_h3_w2                     -g 1 -l 44     [1]                                     7.8 s  1.5 GB
+eval_s1.py on A_h3's parametrisation: core + guards vanish; F1, F2, F3, F4, kappa_6, e3_3: zero at 0 of 2311 points.
+Pipeline test of the Z0C command form (gen_solve.sh -g gen_z0.py ... -G solve, then eval_s1.py), from an empty
+directory, target A_h3: generator 38 s (rc 0), msolve 75.9 s, eval 13 s, rc 0 (11:35).
