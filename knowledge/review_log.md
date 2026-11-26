@@ -1,4 +1,4 @@
-Last updated 2026-11-25 13:52 by the referee of M91 (Claude Opus 5.5)
+Last updated 2026-11-26 00:05 by the referee of M86 (Claude Opus 5.5)
 
 # Knowledge reviews
 
@@ -661,3 +661,12 @@ entry touched.
 | K89 | T | new (index line; pitfall bullet "Cluster jobs") | OpenMP spin-wait of master at 16 threads on AMD EPYC 7352 nodes, 12-22x, removed by `OMP_WAIT_POLICY=PASSIVE` (M88/W11H3T, W11H3L logs; REVIEW verdict 5) |
 | INDEX | - | next free entry K90 | K89 added |
 
+
+## Review of M86 (25 Nov)
+
+By the referee of M86 (`swarm/M86/REVIEW.md`, Knowledge changes). One row per entry touched.
+
+| Entry | File | Action | Reason |
+|---|---|---|---|
+| K84 | T | rewritten (two Lesson bullets, Scope, Evidence, Reopen if; index line) | M86 (verdicts 1-12): (T2) decided at the associated primes of the special fibre (bases over Q(t) for dominating primes, transfer for vertical ones); theta = T U at bad corner points by Proposition K with mod-p tests of a minute; the class t = 3 mod v closed; costs; the Reopen condition "cut, cvt at t = 3 resist Lemma R and its length version" did not fire and is replaced |
+| attempts.md | A | (ii-a) first target: M86 line; "Over Q" line | M86 refereed; item 3 decided yes at 65521 (CLAIM) |

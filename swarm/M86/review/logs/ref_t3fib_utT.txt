@@ -1,0 +1,7 @@
+== ref_t3fib.py utT; exact rows sha256 248c1ead32914174; over Q at t = 3; 2026-11-25 23:04
+   J_1(3) = I(3) + T over Q: dim, mult = 2 1
+   minimal prime [dim, mult]: [1,8] T,81*V^2-36*V*R+4*R^2+54*V-8*R+4,15552*V*Q^2-12960*R*Q^2-16*U^2-144*V*R+120*R^2-1104*U*Q-9936*Q^2+522*V-222*R+99,2304*U*R*Q+33696*R*Q^2+16*U^2-312*R^2+720*U*Q+6480*Q^2-702*V+606*R-291,1296*U*V*Q+23328*R*Q^2+16*U^2-216*R^2+1872*U*Q+19440*Q^2-594*V+414*R-195,8*U*R^2+9*U*V-16*U*R-72*R*Q+8*U+90*Q,4*U*V*R-U*V-36*V*Q-2*Q,96*U^2*R+6624*U*R*Q+72576*R*Q^2+16*U^2-672*R^2+720*U*Q+6480*Q^2-1512*V+1236*R
+   minimal prime [dim, mult]: [2,1] R,9*V+2,T
+   minimal prime [dim, mult]: [1,5] Q,T,2*R^2+3*V-2*R,16*U^2*R+3,8*U^2*V-R+1
+   minimal prime [dim, mult]: [1,6] Q,T,19*R^2+72*V-2*R-17,4608*U^2*V-128*U^2*R-1088*U^2+57*R-285
+   [32 s]

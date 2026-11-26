@@ -1,4 +1,4 @@
-Last updated 2026-11-25 10:53 by the short referee of M92's prior-art check (Claude Opus 5.5)
+Last updated 2026-11-26 00:05 by the referee of M86 (Claude Opus 5.5)
 
 # Knowledge base: ledger of attempts per open statement
 
@@ -410,6 +410,20 @@ only over pi(E_A(R)) cap D_ell,0 ([[4fdfb117|Theorem 1, restricted container for
   - Scope: one prime, the line, stratum (a); (c1)-(c3), (u), the plane not addressed. K84.
   - Next: put in the nine answers of `swarm/M85/REVIEW.md` Open ends 2; then one plane probe per difficulty (Open
     ends 3). `swarm/M85/result.md`, `theorem.md`, `REVIEW.md`.
+- M86 (round 11, Fable; refereed): the class t = 3 mod v on g0 = 6 at 65521 (M85's item 3), and Lemma R with lengths
+  (I66). [[3bf648c8|(AX)(ii-a) first target on g0 = 6]].
+  - Lemmas (ACCEPTED): [[0ccb5a02|Lemma R with lengths: p-torsion is seen at the associated primes of the special
+    fibre (M86)]], [[0a191581|Corner and thick units at one residue: Propositions K and V (M86)]].
+  - Outcome: item 3 decided yes (CLAIM, one prime): all ten units closed over t = 3 mod v, so with (u) and (n) the
+    first target holds on that class, h0 = 3 included. Three of M85's nine cluster answers were used (FRECON3 utT,
+    FRECON2 a2vwt, Z2: bases over Q with t a variable); cut, cvt closed by theta = T U at 4 + 8 bad corner points
+    (Proposition K, mod-p tests of a minute; CERTP and RADP never answered at 128-380 GB); nr2wt, nr3wt by M83's
+    bases over Q(t) plus one quotient mod p (Proposition V). REVIEW verdicts 6-11.
+  - Stopped: brief answered. Weakest inputs: Z2's (T1f) certificate (one engine, 65521), the in-outline footing of
+    M83's nr2wt, nr3wt, a2vwt data, the nr3wt torsion test (one engine pair). Theorem L's length test not run (not
+    needed). At t0 = 27/5 the bad point of cut is double: Proposition K does not apply as stated.
+  - Scope: one prime, one class of the line, stratum (a); other classes, (c1)-(c3), the plane not addressed.
+    `swarm/M86/result.md`, `theorem.md`, `REVIEW.md`; K84.
 - M92 (round 11 prior-art check, no lane; the user, 25 Nov): I70, the restricted container E_A at s = 0 (hope: empty
   or a few points, each tested by stage 10). E_T's branches followed to s = 0 (M81's real arcs, 120 complex witness
   points from h = 1) and E_A's square system solved at s = 0 in a chart holding e7_0 (K45). Stopped: premise refuted.
@@ -417,9 +431,10 @@ only over pi(E_A(R)) cap D_ell,0 ([[4fdfb117|Theorem 1, restricted container for
   real E_A jet, end of a real arc of E_T(R) (M92)]]); E_A is E_T's trace on s = 0 (outline), about 5e4 complex points
   (heuristic); a complete list is E_T's plane-section wall (K63, K79). Scope: stage 9, M56's Q-model; stage 10 not
   tested at any E_A jet. `swarm/M92/PRIOR_ART.md`, `REVIEW.md`; K88.
-- Over Q: no piece. K67 is priced out on chart AN (M72, M82 above); the route under work is M83's and M85's (one
-  prime, then the plane; `swarm/M85/REVIEW.md` Open ends 3 for the plane's open strata). 65519 is the second prime of
-  every decided piece mod p (h0 = 0 also at 32003, 8h0 + g0 = 0 also at 32009).
+- Over Q: no piece. K67 is priced out on chart AN (M72, M82 above); the route under work is M83's, M85's and M86's
+  (one prime, then the plane; `swarm/M85/REVIEW.md` Open ends 3 for the plane's open strata); on g0 = 6 the genuine
+  special class t = 3 mod v is closed at 65521 (CLAIM, M86); other exceptional classes of the units are open. 65519
+  is the second prime of every decided piece mod p (h0 = 0 also at 32003, 8h0 + g0 = 0 also at 32009).
 
 ## (AX0)(i), simple zero of W at the crossing, stage 10, all (h, s, g_1)
 

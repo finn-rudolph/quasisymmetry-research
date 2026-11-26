@@ -1,0 +1,4 @@
+== ref_vert_ms.py nr2wt k=4 q=65521 t0=3; exact rows sha256 248c1ead32914174; own transform; input sha256 e7614fdc580219b5; 2026-11-25 23:57
+   msolve: 189 elements, 484 s
+   Singular: Jbar_4 size, dim, mult = 189 2 26; (Jbar_4 : (t - 3)) = Jbar_4 (no (t - t0)-torsion): 1  (6 s)
+[sw] 77 min since your last sync: update swarm/M86/NOTES.md, then run  swarm/sw sync M86 <TAG> "..."

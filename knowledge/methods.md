@@ -1,4 +1,4 @@
-Last updated 2026-11-25 13:52 by the referee of M91 (Claude Opus 5.5)
+Last updated 2026-11-26 00:05 by the referee of M86 (Claude Opus 5.5)
 
 # Knowledge base: methods and tools
 
@@ -982,9 +982,17 @@ formats: `qslib/README.md`.
     residue class at once; a jump of the boundary at a special value of characteristic 0 is (t - a)-torsion and does
     not matter. Taken one arc at a time (flatness over a DVR, Lemma G' over Q(t)), every root of a leading
     coefficient becomes an exceptional residue class: M83's form, whose (T2) classes were artefacts.
-  - Where that basis is out of reach: Lemma E for boundary schemes finite over the parameter line (etale points mod p
-    plus a basis over Q(t), which is small), Lemma R for corners (the special fibre reduced plus liftable
-    components). Reducedness is sufficient, not necessary: a non-reduced fibre means only that Lemma R does not apply.
+  - Where that basis is out of reach, decide (T2) at q at the associated primes of the special fibre
+    ([[0ccb5a02|Lemma R with lengths: p-torsion is seen at the associated primes of the special fibre (M86)]], L1):
+    the primes that dominate the parameter line are a statement over the DVR A_(p), given by the small basis over
+    Q(t) whatever its leading coefficients do at t0; a vertical prime needs order 1 there plus (T2) with k = 1 from
+    the same unit or a neighbouring chart (transfer). One ideal quotient mod p, (Jbar_k : (t - t0)) = Jbar_k, shows
+    there are none ([[0a191581|Corner and thick units at one residue: Propositions K and V (M86)]]). Lemma E (etale
+    boundary points) and Lemma R (reduced fibre) are special cases; reducedness is sufficient, not necessary.
+  - At a corner point where theta = T fails (a root of D at which a sheet of the other divisor arrives), use
+    theta = T U through Proposition K: three mod-p tests (the bad set reduced, a sheet through it, T U in
+    I + (T^2) + T U pZ, seconds to a minute) plus (T2) of I + T and of the sheet. A certificate for T U itself
+    (M85/CERTP) ran out of memory at 128-380 GB.
   - What remains exceptional: the roots of D, where the order of theta jumps in the family. They depend on theta: at
     a corner, theta = the product of the boundary variables removes them where a point of another divisor runs into
     the corner (D = 1 for the r-corner at two primes).
@@ -1000,20 +1008,26 @@ formats: `qslib/README.md`.
     every class at that prime, whether or not the special value lies in the region of interest (D_ell).
 - Scope: (AX)(ii-a) first target, stage 10, chart N in ratio form, the line g0 = 6 at p = 65521: ten units of orders
   1-5 and two empty corners cover stratum (a) (ACCEPTED); which units are closed: `attempts.md`, (ii-a) first target
-  (M83, M85). Costs on the line: order-1 certificates 2-60 s locally, Z2 at its triple corner 1 h / 22 GB; order 4/5
-  certificates 569 s / 3.1 GB and 1547 s / 12.4 GB on 16 cluster threads; bases over Q with t a variable 122-634
-  bits, Singular verification 3 s to 5.5 min (utT: more than 50 min); ideals that contain the 20-sheet e-divisor curve
-  (Bn; the corners with theta = product): 552503 terms, 94 % not reconstructed at 1116 bits. On the exact plane rows
-  the wt-top forms are jointly homogeneous with (h0, g0) (deg h0 = deg g0), the e-top forms are not: order-1 wt-type
-  (T2) statements on the plane reduce to one line, (T1) does not. Not shown: the plane, the strata (u), (c1)-(c3),
-  residues of degree > 1 for Bs, Bn.
-- Evidence: the lemmas proved (ACCEPTED, M83 and M85); units exact mod p and over Q, one prime, CLAIM as a whole.
+  (M83, M85, M86); the genuine special class t = 3 mod v closed (CLAIM, M86). Costs at that class: only the units
+  whose boundary jumps mod p there or that have no basis over Q(t) needed a basis over Q with t a variable (a3vwt,
+  utT, vtT, a2vwt, Z2); the corners at their bad points and nr2wt, nr3wt cost minutes mod p (nr3wt's family: 5 GB).
+  Singular alone builds the corner J2 = I + (T^2, T U) in 5 s (msolve 35 s), but not nr2wt's family Jbar_4 in 15 min
+  (degrevlex) or 55 min (block order); msolve: 132-484 s. Costs on the line: order-1 certificates 2-60 s locally, Z2
+  at its triple corner 1 h / 22 GB; order 4/5 certificates 569 s / 3.1 GB and 1547 s / 12.4 GB on 16 cluster threads;
+  bases over Q with t a variable 122-634 bits, Singular verification 3 s to 5.5 min locally, 2.2-6.5 h on the cluster
+  (a2vwt, utT, Z2); ideals that contain the 20-sheet e-divisor curve (Bn; the corners with theta = product): 552503
+  terms, 94 % not reconstructed at 1116 bits. On the exact plane rows the wt-top forms are jointly homogeneous with
+  (h0, g0) (deg h0 = deg g0), the e-top forms are not: order-1 wt-type (T2) statements on the plane reduce to one
+  line, (T1) does not. Not shown: the plane, the strata (u), (c1)-(c3), residues of degree > 1 for Bs, Bn.
+- Evidence: the lemmas proved (ACCEPTED, M83, M85, M86); units exact mod p and over Q, one prime, CLAIM as a whole.
   Source: `swarm/M83/theorem.md` (Sec. 2-4, 6, 9), `swarm/M83/REVIEW.md` (verdicts 1-16, Errors 1-2, Open ends 3),
-  `swarm/M85/theorem.md` (Sec. 1-4), `swarm/M85/REVIEW.md` (verdicts 1-10, Errors 1-3, Open ends 3-4); added
-  2026-11-24 by the referee of M83; rewritten 2026-11-24 by the round-10 close review
+  `swarm/M85/theorem.md` (Sec. 1-4), `swarm/M85/REVIEW.md` (verdicts 1-10, Errors 1-3, Open ends 3-4),
+  `swarm/M86/theorem.md` (Sec. 1-4), `swarm/M86/REVIEW.md` (verdicts 1-12); added 2026-11-24 by the referee of M83;
+  rewritten 2026-11-24 by the round-10 close review; rewritten 2026-11-25 by the referee of M86
 - Reopen if: a unit's family-form basis has p as a bad prime (p dropped from the reconstruction, or (G'3) fails); or
-  cut, cvt at t = 3 resist both Lemma R and its length version; or on the plane the certificates D vanish on curves
-  that no choice of theta removes.
+  a bad corner point where (B1) fails (a double point, cut at t0 = 27/5) resists Proposition K and Theorem L; or on
+  the plane the certificates D vanish on curves that no choice of theta removes, or the vertical associated primes
+  of a family mod p sit where the order of theta is high.
 
 ## Censuses and sampling
 

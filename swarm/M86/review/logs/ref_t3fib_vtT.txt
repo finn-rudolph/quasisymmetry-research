@@ -1,0 +1,8 @@
+== ref_t3fib.py vtT; exact rows sha256 248c1ead32914174; over Q at t = 3; 2026-11-25 23:10
+   J_1(3) = I(3) + T over Q: dim, mult = 2 2
+   minimal prime [dim, mult]: [1,16] T,2*Up^2*Q+W*Up-4*W*R+36*Q,8*W*Up^2-16*W*Up*R+8*W*R^2+90*Up*Q-72*R*Q+9*W,720*W^2*Up-2784*W^2*R-16200*Up*Q^2-21600*R*Q^2+200*Up^2-400*Up*R+200*R^2+24300*W*Q+513,864*R^2*Q^2+6*Up^3-20*Up^2*R+22*Up*R^2-8*R^3+9*Up-18*R,15552*Up*R*Q^2+12096*R^2*Q^2-60*Up^3+8*Up^2*R+164*Up*R^2-112*R^3-7290*W*Up*Q-5832*W*R*Q+243*W^2-87480*Q^2-1818*Up+1044*R,96*W*R^2*Q-8*Up^2+16*Up*R-8*R^2-9,16*W*Up*R*Q-8*W*R^2*Q+4
+   minimal prime [dim, mult]: [2,2] R,T,2*Up^2+9
+   minimal prime [dim, mult]: [1,8] Q,T,17*Up^2+2*Up*R-19*R^2-72,64*W^2*R^2+15*Up-3*R
+   minimal prime [dim, mult]: [1,4] Q,T,2*Up*R-2*R^2-3,8*W^2+Up-R
+   [354 s]
+[sw] 30 min since your last sync: update swarm/M86/NOTES.md, then run  swarm/sw sync M86 <TAG> "..."

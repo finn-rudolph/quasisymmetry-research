@@ -52,9 +52,12 @@ five resumed by SendMessage at 09:10; fix d38977e: sw runs share swarm.slice, 9 
 computation through `swarm/sw run`. The cluster is at its per-user memory limit (about 4 TB running): 380G jobs wait
 on QOSMaxMemoryPerUser; X41's six jobs cancelled on the user's go at 09:09, OUT rows written.)
 
-1. **M86** ENDED 25 Nov 22:4x (Fable, 663k tokens): item 3 YES (CLAIM, unrefereed; `swarm/M86/result.md`). Its referee RUNNING (Opus xhigh, cores 0-3): also the cluster-result checks of FRECON2 a2vwt, Z2, FRECON3 utT, VERT2. Review its diff, commit. FRECON2 nr3wt 30370912 still running (cross-check of Prop. V). Closed: a3vwt, crt,
-   Bs, Bn (refereed), a2vwt (checked), cut, cvt (Prop. K), nr2wt (Cor. V0), nr3wt (Prop. V; VERT2 = 1 at both primes)
-   (CLAIMs). FRECON2 nr3wt 30370912 runs as the cross-check of Prop. V. Resume M86 with Z2's answer.
+1. **M86** ENDED and REFEREED (26 Nov 00:06, `swarm/M86/REVIEW.md`, committed): item 3 YES at CLAIM, 65521, h0 = 3
+   included; new facts 0ccb5a02 (Lemma R with lengths), 0a191581 (Props. K, V), both ACCEPTED; 3bf648c8 stays open
+   (other classes of the line, (c1)-(c3), the plane). FRECON2 nr3wt 30370912 still running: its cluster-result check
+   per REVIEW Open ends 1 (a (G'3) failure at 65521 => recheck VERT/VERT2 in Singular alone). Grade-lifting jobs the
+   referee proposes (Open ends 2: VERT/VERT2 and Z2's certificate in Singular, (B2) from RADP's cached basis in
+   out/M85/RADP/scr_utP_65521, so keep out/M85) not submitted: for the next lane on this line (I81) to decide.
 2. **M88** PAUSED (Opus): T1 plane h0 = 3 UNIT at both primes (both builds now suite-passed; cluster-result check
    due). T2: ET0 charts e24, e32 UNIT both primes; main2B UNIT 65521; running: full ET0 30476306/08, main2A 30478081
    (et0m cancelled 13:23, slowest). T3: W11ALL 30482556/62 RUNNING (the three-parameter run); w11allp UNIT both
@@ -66,8 +69,9 @@ on QOSMaxMemoryPerUser; X41's six jobs cancelled on the user's go at 09:09, OUT 
 5. Policies of 25 Nov: master trusted (CLUSTER.md); cancel/requeue/nice for a good reason without asking
    (`swarm/ORCH/cancel.sh`); every computation through `swarm/sw run` (COMMON.md; 9 GB shared cap).
 6. **Storage plan since 25 Nov 20:10** (K90; rules/CLUSTER.md, Storage): each quota holds with every run at its
-   memory peak. Scratch: only Q2PLANE 65519 (30508702, master, CKPT_ONE=1, one image, every 4 h; first image due
-   about 20:11, then 00:11, ...). Pool: only the 65521 continuation 30514006 (0.11.0, node5500-c1, restored from the
+   memory peak. Scratch: only Q2PLANE 65519, now 30543827 (master, -l 44, restarted from the start 25 Nov ~21:39 on
+   node4302, two images, every 4 h; first image due about 01:40; MaxRSS 335 GiB of its 380G at 2.5 h: may OOM before
+   its first image; the exact run 30508702 was cancelled 20:39). Pool: only the 65521 continuation 30514006 (0.11.0, node5500-c1, restored from the
    pool image at 19:13, two images, every 2 h; the scratch copy deleted 19:02). gpool (the user's directory in the
    group's shared pool, 4.5 TB cap, nothing outside it is touched; the real path never in git): M88's five runs
    (30476306/08, 30478081, 30482556/62), their `<tag>.ckpt` symlinks to gpool since 19:48-20:10 (copy jobs
@@ -82,7 +86,7 @@ on QOSMaxMemoryPerUser; X41's six jobs cancelled on the user's go at 09:09, OUT 
   65519 entry -> 0.11.0, f55883cb's `missing`. Review its diff, commit; then M61's end and its referee.
 - node5800-c1 kills jobs within 1 s (exit 0:53, no log): four 380G jobs died there on 24 Nov; excluded in the
   drivers and rules/CLUSTER.md (e711bee), the four resubmitted (b73f00e).
-- **M77/Q2PLANE**: no run (item 6). When a run answers: cluster-result check, then fact bb4140b9; delete the
+- **M77/Q2PLANE**: 65519 -l 44 (30543827) and the 65521 continuation (30514006) running (item 6). When a run answers: cluster-result check, then fact bb4140b9; delete the
   checkpoint images after.
 - **M85's jobs for M86**: above. Resubmission recipe: `rounds/R11/JOBS.md` SUB row 11-25 (shell_job.sbatch from
   worktree mhd_m85a, `M85_SCRATCH=../out/M85/CERTP/<scr> swarm/M85/cluster/job.sh cert <p> <unit> 1 32 160000

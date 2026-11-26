@@ -1,0 +1,8 @@
+== ref_bb.py vtT q=65521 t0=3; exact rows sha256 248c1ead32914174; own transform; Singular alone; 2026-11-25 22:52
+   J2: size, dim, mult, seconds = 256 2 94 6
+   Qb = (J2 : T): size, dim, vdim = 31 0 32
+   D = Qb ∩ F_q[t] = t^9-8475*t^8+30342*t^7+3199*t^6-8085*t^5-18861*t^4-31692*t^3+8940*t^2+20825*t+10768
+   B = Qb + (t - 3): dim, vdim = 0 8; sum of the degrees of its points = 8; points: 2: t-3,zg+728,R,Up-23550,W,T,Q^2+18943 ;; 2: t-3,zg+728,R,Up+23550,W,T,Q^2+24398 ;; 2: t-3,zg+728,R,Up-23550,W,T,Q^2-24398 ;; 2: t-3,zg+728,R,Up+23550,W,T,Q^2-18943 ;; 
+   (B1): (Qb : (t - t0)) + B = (1): 1; B reduced: True
+   K'' = Ibar + (T^2) + T*W*B + guard: size, dim, mult, seconds = 256 2 94 5; K'' = J2: 1
+   (K1): T*W in K'': 1   (T in K'': 0, must be 0)   [12 s in all]

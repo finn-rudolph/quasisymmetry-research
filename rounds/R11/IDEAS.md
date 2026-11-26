@@ -1,4 +1,4 @@
-Last updated 2026-11-25 13:52 by the referee of M91 (Claude Opus 5.5)
+Last updated 2026-11-26 00:05 by the referee of M86 (Claude Opus 5.5)
 
 # Round 11: ideas and unexplained regularities
 
@@ -62,7 +62,9 @@ I71 are open ends of a round-10 referee that had no entry. New ideas start at I7
 - First test (proposed at this close): M83's gate on one (i) line with a UNIT: the boundary at infinity of the line's
   chart mod p and how many Corollary-T units cover it (hours, local). Worth it only if Route C is taken up
   (dropped 25 Nov; it needs no lifting for a mod-p CLAIM: `swarm/M87/REVIEW.md` verdicts 1, 4).
-- State: open. `swarm/M85/REVIEW.md` (Ideas), `swarm/M83/REVIEW.md` Open ends 3, K84.
+- State: open. The lifting step is now a proved lemma in general form (0ccb5a02: Theorem L, or its transfer form at
+  the associated primes of the special fibre; M86). `swarm/M85/REVIEW.md` (Ideas), `swarm/M83/REVIEW.md` Open ends 3,
+  `swarm/M86/theorem.md` Sec. 2 item 5, K84.
 
 ### I75. Scale the weight vector against the parameters before an (AX)(i) plane (source: M61 `result.md` Sec. 5)
 
@@ -104,8 +106,11 @@ I71 are open ends of a round-10 referee that had no entry. New ideas start at I7
   rigidity along L (no characteristic-0 input); corners by Lemma R or I66; strata (c1)-(c3) not started.
 - Why still promising: the family form removed the residue classes on the line (2e47fe33); M85's referee puts the
   route to the plane at about 15-20 % if M86 closes the class t = 3.
-- First test (after M86): the three plane probes of `swarm/M85/REVIEW.md` Open ends 3: (T1f) of a3vwt mod 65521
-  (cluster), I60's scaling for one unit (minutes), Bs over Q(h0, g0) with a global etale test.
+- First test (M86 has closed the class t = 3 at 65521, CLAIM): the three plane probes of `swarm/M85/REVIEW.md` Open
+  ends 3: (T1f) of a3vwt mod 65521 (cluster; M86 expects minutes to hours, tens of GB), I60's scaling for one unit
+  (minutes), Bs over Q(h0, g0) with a global mod-p test in Lemma S's form (characteristic polynomials over
+  F_p(h0, g0) of the corner charts' invariant coordinates). Corners by Proposition K, thick units by Proposition V
+  (0a191581) rather than by Lemma R; `swarm/M86/result.md` Next steps 3, `swarm/M86/REVIEW.md` Open ends 4.
 - State: open.
 
 ### I66. Lemma R with lengths instead of reducedness (source: R10 I66)
@@ -115,7 +120,11 @@ I71 are open ends of a round-10 referee that had no entry. New ideas start at I7
   equals the characteristic-0 multiplicity; this allows thick special fibres. Proof sketched only.
 - First test: write the proof for a referee; then the lengths at the minimal primes of the corner locus over t0 = 3
   mod p against the multiplicities over Q. Needed only if RADP answers "0" at t0 = 3 (M86's fallback).
-- State: open. `swarm/M85/REVIEW.md` Errors 1, Ideas; `rounds/R11/LANES.md` (M86).
+- State: tried by M86: worked, partly. The lemma is proved in general form (Theorem L with Lemmas L1, L2; 0ccb5a02,
+  ACCEPTED), and Lemma L1 (p-torsion is seen at the associated primes of the special fibre) closed cut, cvt, nr2wt
+  and nr3wt at t = 3 by transfer (Propositions K, V; 0a191581). The length comparison itself was not needed and was
+  not run on the line (RADP never answered). `swarm/M86/theorem.md` Sec. 1-2, `swarm/M86/REVIEW.md` verdicts 1, 3,
+  5 and Errors 1.
 
 ### I68. The e-divisor as one scheme (source: R10 I68)
 
@@ -124,6 +133,31 @@ I71 are open ends of a round-10 referee that had no entry. New ideas start at I7
   as one scheme, with Lemma E on its etale locus, it replaces several units and is the plane's form of Lemma E (I65).
 - First test: the 20-sheet family over g0 = 6 mod 65521 in the e-grading's weighted coordinates: is it finite over
   the line, where does it ramify (M85 Next step 5, endorsed by its referee; about a day)?
+- State: partly, by M86's Lemma S: characteristic polynomials over F_p(t) of the deck-invariant coordinates of a
+  corner chart on B_s's 20-point family show where sheets leave B_s and where they land in the corners (1 min
+  Singular, 2-4 min python-flint per chart and prime); the one-scheme cover itself is not built.
+  `swarm/M86/theorem.md` Sec. 3, `swarm/M86/REVIEW.md` verdict 4.
+
+### I80. A certificate polynomial for (T2f), and Proposition V on the plane (source: `swarm/M86/result.md` Sec. 7)
+
+- Source: M86 (`theorem.md` Sec. 4 Remark 3; `result.md` Sec. 7) and its referee.
+- Idea: for a unit with one boundary variable, the residues t0 at which the family mod p has vertical associated
+  primes are the roots of one polynomial d(t) = (Jbar_k : Jsat) ∩ F_p[t] with Jsat = Jbar_k F_p(t)[x] ∩ Sbar; off them
+  Corollary V0 and the basis over Q(t) give (T2f). On the plane: sort the associated primes of the special fibre by
+  their image in the parameter plane mod p (dominating: a basis over Q(h0, g0); over a curve: a line problem; over a
+  point).
+- First test: d(t) for nr2wt and nr3wt on g0 = 6 mod 65521 (one saturation each; nr3wt's family needs 5 GB, cluster).
+- State: open.
+
+### I81. The other roots of the units' D on g0 = 6, by Proposition K (source: `swarm/M86/result.md` Next steps 2)
+
+- Source: M86 and its referee.
+- Idea: close the remaining exceptional classes at 65521 with M86's tools: cut, cvt at the other roots of their D
+  (6 and 19300 done for cut; 27/5 needs Lemma D for a bad point of length 2; the two quadratic factors need Lemma S
+  at a place of degree 2), crt at the roots of its D with theta = T Z (Proposition K; CERTP rtP gave D = 1 for T Z at
+  both primes), Z2 at the two roots of its D.
+- First test: cut at t0 = 27/5: the structure of (Ibar + (T^2, T U)) : T there (length 2) and whether the sheet is
+  tangent to T = 0 (minutes, workstation).
 - State: open.
 
 ### I70. The (ii-a) container E_A, never computed (source: `rounds/R10/container_theorem.md` Remark C2)
@@ -250,7 +284,7 @@ None carried. The rerun with msolve master and DMTCP that a goal needs (R10 I59)
   332 (pcross, exact vdim at four points of g0 = 2h0 mod 65521 and two mod 65519, 338 next to it; CLAIM at points;
   `swarm/M61/review/ref_runs.txt` Sec. 3-4).
 - Why it matters: a reason would say which special lines the plane programs of (i) and (ii-a) must expect.
-- State: unexplained.
+- State: unexplained; on g0 = 6 the jump at t = 3 has one locus, U34.
 
 ### U32. Heavier unknown weights against the parameters are faster, up to about x2 (source: M61 `result.md` Sec. 5)
 
@@ -271,3 +305,18 @@ None carried. The rerun with msolve master and DMTCP that a goal needs (R10 I59)
 - Why it matters: solve mode at a 31-bit prime cannot run in the shared workstation budget and is not in the suite;
   probably a table sized by the prime (not checked).
 - State: unexplained.
+
+### U34. At t = 3 on g0 = 6 everything special lies on 3 h0 a3v + 2 a2v^2 = 0 (source: `swarm/M86/result.md` Sec. 6)
+
+- Source: M86 (Sec. 6, the reading) and its referee (the fibre components, exact over Q).
+- Observation: at h0 = t = 3 (g0 = 2h0) the special objects of M83's units lie on a3v = -(2/9) a2v^2: the
+  two-dimensional components of the fibre over Q of a3vwt (tau = yn2 = 0, 2 y2^2 + 9 = 0), utT (T = R = 0,
+  9V + 2 = 0) and vtT (T = R = 0, 2 Up^2 + 9 = 0) (exact over Q, `swarm/M86/review/logs/ref_t3fib_*.txt`); the bad
+  corner points of cut (V = -2/9) and cvt (Up^2 = -9/2) and the vertical torsion surface of nr3wt
+  (y2^2 = -(9/2) y3) (mod 65521 and 65519, CLAIM). Z2's triple corner has V = -2/(3t) for every t, i.e.
+  3 t a3v + 2 a2v^2 = 0 at one boundary point; at t = 3 the relation holds on surfaces. At t = 6 the bad point of cut
+  is not on it (V = 16987 mod 65521, not -1/9).
+- Why it matters: if the jump at g0 = 2h0 is one event (the relation with g0 in it), the plane program knows where
+  to expect its special curve and what it looks like; it may also explain U31's other roles.
+- State: unexplained. How g0 enters the relation is not known.
+

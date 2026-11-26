@@ -1,4 +1,4 @@
-Last updated 2026-11-25 13:52 by the referee of M91 (Claude Opus 5.5)
+Last updated 2026-11-26 00:05 by the referee of M86 (Claude Opus 5.5)
 
 # Knowledge base: index (read by every agent at start)
 
@@ -234,10 +234,12 @@ superseded them, the commit that still holds the text); every index line states 
 - K49 [num] Periodic linear problems: monodromy of the index-reduced ODE; find the codimension of kernels (M45).
 - K53 [AX][cert] Escape to a boundary point uniformly in p by one embedded length L(p) >= L(p0); no weights; cleared
   infinity over p0 for (AX)(i), relative to qexp and CORE10.
-- K84 [AX][cert][GB] From a mod-p UNIT to characteristic 0 at one prime ((ii-a) on g0 = 6, M83, M85): non-integral
-  zeros reduce to chart boundaries, excluded by a thick-boundary Nakayama step: (T1) mod p by a D(t)-certificate, (T2)
-  in family form (t a ring variable: one basis over Q, or Lemma E / Lemma R), which leaves no exceptional class but the
-  roots of D (theta = product removes them at corners); no block-order reconstructions; every residue class counts.
+- K84 [AX][cert][GB] From a mod-p UNIT to characteristic 0 at one prime ((ii-a) on g0 = 6, M83, M85, M86):
+  non-integral zeros reduce to chart boundaries, excluded by a thick-boundary Nakayama step: (T1) mod p by a
+  D(t)-certificate, (T2) in family form (t a ring variable: one basis over Q, or at the associated primes of the
+  special fibre: bases over Q(t) for the dominating ones, transfer for the vertical ones), which leaves no exceptional
+  class but the roots of D (theta = product at corners, Proposition K); no block-order reconstructions; every residue
+  class counts.
 - K54 [census] F_p census of every point at 15-25 primes with a positive control locates exceptional parameters
   (a known non-empty finite set showed points at 7 of 21 primes); evidence only, blind to rarely-fixed Galois orbits,
   counts about one point per Q-component whatever the degree (never a size);

@@ -1,0 +1,8 @@
+== ref_t3fib.py a3vwt; exact rows sha256 248c1ead32914174; over Q at t = 3; 2026-11-25 23:03
+   J_1(3) = I(3) + tau over Q: dim, mult = 2 2
+   minimal prime [dim, mult]: [1,6] yn3,tau,3*ys*yn2-64*yn2^2-15*y2,9728*yn2^4+4512*y2*yn2^2+504*y2^2+81,48640*y2*yn2^3+504*y2^2*ys+11808*y2^2*yn2+81*ys-1728*yn2,168*y2^2*ys^2+4608*y2^2*yn2^2+1760*y2^3+27*ys^2-12288*yn2^2-5760*y2
+   minimal prime [dim, mult]: [1,4] yn3,3*ys+16*yn2,tau,512*yn2^4+96*y2*yn2^2+27
+   minimal prime [dim, mult]: [1,12] tau,12*ys*yn2-16*yn2^2-15*y2,3*y2^2*yn3-8*yn2^2-6*y2+54*yn3,6*y2*ys^2+256*y2*yn2^2-2400*yn2^2*yn3+80*y2^2-2700*y2*yn3+16200*yn3^2-225,16200*y2*ys*yn3^2-21600*y2*yn2*yn3^2-108*ys^3-7744*yn2^3-1485*y2*ys-6300*y2*yn2+16200*ys*yn3+32400*yn2*yn3,160*yn2^3*yn3+60*y2*yn2*yn3-1080*yn2*yn3^2+9*ys+3*yn2,800*y2*yn2^2*yn3-5400*y2*yn3^2+36*ys^2+736*yn2^2+555*y2-5400*yn3,147200*yn2^4-1404*y2*ys^2-4704*y2
+   minimal prime [dim, mult]: [1,2] yn2,ys,tau,3*y2*yn3+9*yn3^2-1
+   minimal prime [dim, mult]: [2,2] yn2,tau,2*y2^2+9
+   [0 s]

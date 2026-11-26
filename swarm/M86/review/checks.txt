@@ -1,0 +1,37 @@
+Last updated 2026-11-26 00:05 by the referee of M86 (Claude Opus 5.5)
+
+# Referee of M86: own checks (commands, times, outcomes)
+
+All runs through `swarm/sw run M86` on cores 0-3, from the repository root. `reflib.py` is an own chart transform from
+the exact rows over Q[t] (swarm/M83/scratch/g6_N10_Q.json, sha256 248c1ead32914174); the chart specs typed into it
+were compared with swarm/M83/work/units.sh (equal for utT, vtT, nr2wt, nr3wt, a3vwt, Bs). No msolve in these checks.
+
+1. (B1), the bad set and (K1) of Proposition K, Singular alone (`ref_bb.py UNIT q 3`), logs `logs/ref_bb_*.txt`:
+   utT 65521 (12 s), vtT 65521 (12 s), utT 65519 (11 s), vtT 65519 (12 s). Each: J2 = Ibar + (T^2, T U) + guard
+   (dim 2, mult 70 / 94), Qb = (J2 : T) (vdim 16 / 32), D = the lane's degree-9 polynomial at that prime, the bad
+   points over t0 = 3 equal to `runs/badpts.txt`, (B1) holds, K'' = J2 and T U in K'' (T not): (K1) holds.
+2. Corollary V0 for nr2wt (`ref_vert.py nr2wt 4 65521 3`), Singular alone, degrevlex: std of Jbar_4 with t a
+   variable not finished in 900 s (the `swarm/sw run` default; unfinished, `logs/ref_vert_nr2wt_65521.txt`).
+   Block order (chart variables, then t): item 6.
+3. Fibre components over Q at t = 3 (`ref_t3fib.py UNIT`), Singular over Q, minAssGTZ, logs `logs/ref_t3fib_*.txt`:
+   a3vwt (0 s): the 2-dimensional component is {tau = yn2 = 0, 2 y2^2 + 9 = 0}; utT (32 s): {T = R = 0, 9 V + 2 = 0};
+   vtT (354 s): {T = R = 0, 2 Up^2 + 9 = 0}. All three are a3v = -(2/9) a2v^2.
+4. VERT inputs: the lane's generator (lib86.fam_polys + qslib.msolve.write_input) regenerates the four msolve inputs
+   of jobs 30489653/55 byte for byte (sha256 daeb5bd28a033bf8, d4086d8e674961d6 at 65521; 8bab56d1b35a570b,
+   eef77d6ccadd298d at 65519); a few seconds.
+5. Cluster (read-only ssh, 25 Nov 23:0x): the orchestrator's worktree `mhd` is at 0769c4dd, moved only by
+   `pull --ff-only`; `git status --porcelain` lists 2295 entries, all other lanes' run files (M48, M70, X34, X36, X41)
+   and untracked `.time` files, none under swarm/M83, M85, M86, qslib, swarm/ORCH; the ten files the VERT/VERT2 jobs
+   ran (vert.py, vert2.py, lib86.py, M86 job.sh, chartlib.py, M83 job.sh, units.sh, units85.sh, qslib/msolve.py,
+   qslib/singular.py) hash equal to the local ones. FRECON2 nr3wt 30370912: RUNNING (restart 3, node1425), log as in
+   REVIEW Open ends 1.
+6. Corollary V0 for nr2wt with msolve on my transform (`ref_vert_ms.py nr2wt 4 65521 3 2`,
+   `logs/ref_vert_ms_nr2wt_65521.txt`): in the lane's variable order (chart variables, zg, tau, t) the msolve input
+   is byte-identical to the lane's (sha256 e7614fdc580219b5); msolve 0.11.0, 2 threads, 189 elements, 484 s; Singular:
+   (Jbar_4 : (t - 3)) = Jbar_4: 1 (6 s). With tau as the first variable (input 7ce9ffcb3b91cf69) msolve ran more than
+   10 min and was stopped by me (`logs/ref_vert_ms_nr2wt_65521_taufirst.txt`; unfinished, not a result).
+   Singular alone in block order (`REF_ORD=block REF_TMO=3300 SW_TIMEOUT=3500`,
+   `logs/ref_vert_nr2wt_65521_block.txt`): no answer in 3300 s (unfinished; not a result).
+7. Direct test of (B2) (`ref_sheet.py utT 65521 3`, `logs/ref_sheet_utT_65521.txt`): Singular's saturation
+   (Ibar + (U)) : T^infinity with t a variable (std, then iterated quotients) gave no answer in 1500 s (unfinished;
+   not a result).
