@@ -1,0 +1,29 @@
+cluster_out.py copy of job 30625353 (request M104/P3), 11-26 16:35 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30625353|M104-p3-g4|mit_preemptable|COMPLETED|0:0|00:21:17|2-00:00:00|2026-11-26T16:08:19|2026-11-26T16:29:36|1|node4004|16|192G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/M104/P3_65521/an_g4.slurm.out
+30625353.batch|batch||COMPLETED|0:0|00:21:17||2026-11-26T16:08:19|2026-11-26T16:29:36||node4004|16||12221.50M||
+30625353.extern|extern||COMPLETED|0:0|00:21:17||2026-11-26T16:08:19|2026-11-26T16:29:36||node4004|16||||
+
+== Slurm log an_g4.slurm.out (1459 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/M104/P3_65521/an_g4.slurm.out
+host node5204 job 30625353 segment 0 start 2026-11-26T15:59:09-05:00 cpus 16 build master-spr OMP_WAIT_POLICY=PASSIVE
+binary /orcd~ sha256 128034541113
+cpu: Intel(R) Xeon(R) 6767P | flags 8a64f5e141f2
+795a9829ab4761a2884970647dd2fe1d90a7a81552253f7eedb8a29921e7641f  ../out/M104/P3_65521/iiaW_65521_AN_x2g4.ms
+h0,g0,a2v,a3v,s1v,nr2,nr3,zt
+65521
+cmd: /orcd~ -f ../out/M104/P3_65521/iiaW_65521_AN_x2g4.ms -o ../out/M104/P3_65521/an_g4.answer -t 16 -v 2 -g 2 -l 44 -m 300 (checkpoint every 10800s)
+[2026-11-26T16:04:23.157] error: *** JOB 30625353 ON node5204 CANCELLED AT 2026-11-26T16:04:23 DUE TO PREEMPTION ***
+host node4004 job 30625353 segment 1 start 2026-11-26T16:08:21-05:00 cpus 16 build master-znver4 OMP_WAIT_POLICY=PASSIVE
+binary /orcd~ sha256 079957cf7dd9
+cpu: AMD EPYC 9135 16-Core Processor | flags c75941c2cbf2
+795a9829ab4761a2884970647dd2fe1d90a7a81552253f7eedb8a29921e7641f  ../out/M104/P3_65521/iiaW_65521_AN_x2g4.ms
+h0,g0,a2v,a3v,s1v,nr2,nr3,zt
+65521
+cmd: /orcd~ -f ../out/M104/P3_65521/iiaW_65521_AN_x2g4.ms -o ../out/M104/P3_65521/an_g4.answer -t 16 -v 2 -g 2 -l 44 -m 300 (checkpoint every 10800s)
+rc=0 end 2026-11-26T16:29:36-05:00
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 21:12.75
+	Maximum resident set size (kbytes): 12398580
+[1]:
+
