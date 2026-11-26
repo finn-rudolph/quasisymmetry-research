@@ -1,11 +1,11 @@
-Last updated 2026-11-26 09:40 by M96 (Claude Fable 5.2)
+Last updated 2026-11-26 10:08 by M96 (Claude Fable 5.2)
 
 # M96 notes: anatomy of stage 10 of (AX)(i)
 
-**Status (2026-11-26 09:31):** items 1-5 of the brief are answered at their evidence levels; result.md and theorem.md
-are written. Still running at this time: two line scans for H / E_T at p = 11, 13 (scan_H.sh, six lines each;
-logs runs/scanH_p11_*.txt, runs/scanH_p13_*.txt); their counts go into result.md Sec. 2 and 4 (placeholders
-COUNTS_SCAN, COUNTS_ET) through tally.py. No cluster request.
+**Status (2026-11-26 10:08): ENDED.** Items 1-5 of the brief are answered at their evidence levels: result.md (answer,
+tests, E_T verdict, the explanation, ideas N1-N4, next steps) and theorem.md (Lemma 1, Lemma 2, Theorem 1, Corollaries
+2-4). No run is going, no cluster request is pending. A referee should start with theorem.md Sec. 1 (q2_exact.py)
+and Sec. 6.
 
 ## Working picture (mine, unrefereed; evidence level per item in the log below)
 
@@ -69,8 +69,11 @@ re-centring identity (d23b8cb5): M xi = R Phi_6, pi(xi) = v = (q+4hs, -q+(g-4h)s
   rank M 27, v = (5,-2) in Pi, mu = (5,3,-2,-2), L F = 0, F = (-3,-4,3,0,1): F4 vanishes there, the others do not.
   Confirmed by the prior script (runs/cramer_prior_p11_6_3_1.txt). A third process scans six more lines at p = 11.
 
+- 2026-11-26 10:08 Line scans stopped at 10:02 (drivers killed by PID, the running lines finished): 190 distinct slices at
+  p = 11, 13, 284 orbits, no failure; 19 orbits on H (18 rational), one in E_T. Final counts: runs/tally.txt.
+  The script headers carried guessed times; they were set to the files' modification times.
+
 ## Next steps
 
-- When the scans have ended: swarm/sw run M96 swarm/M96/tally.py > runs/tally.txt, fill COUNTS_FULL, COUNTS_SCAN,
-  COUNTS_ET in result.md, sync, hand back.
-- Then the list of result.md Sec. 9.
+- The list of result.md Sec. 9 (referee Lemma 1 with a second engine; N1 on g = 0; an exhaustive small-prime scan
+  for E_T points on the cluster; N3; the explicit polynomial certificate).

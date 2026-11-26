@@ -1,2 +1,16 @@
 Thu 26 Nov 09:39:00 EST 2026
 slice (1,6,8) p=13: orbits (degree, H = rank S < 2, E = S v = 0): 1  (61s)
+slice (8,9,10) p=13: orbits (degree, H = rank S < 2, E = S v = 0):   (121s)
+slice (2,12,12) p=13: orbits (degree, H = rank S < 2, E = S v = 0): 1 1 1  (188s)
+slice (9,2,1) p=13: orbits (degree, H = rank S < 2, E = S v = 0): 1 1 1 2  (232s)
+slice (3,5,3) p=13: orbits (degree, H = rank S < 2, E = S v = 0):   (273s)
+slice (10,8,5) p=13: orbits (degree, H = rank S < 2, E = S v = 0): 1  (367s)
+slice (4,11,7) p=13: orbits (degree, H = rank S < 2, E = S v = 0):   (427s)
+slice (11,1,9) p=13: orbits (degree, H = rank S < 2, E = S v = 0): 1  (490s)
+slice (5,4,11) p=13: orbits (degree, H = rank S < 2, E = S v = 0): 1 1  (549s)
+slice (12,7,0) p=13: on a guard plane, skipped
+slice (6,10,2) p=13: orbits (degree, H = rank S < 2, E = S v = 0): 1  (603s)
+slice (0,0,4) p=13: on a guard plane, skipped
+slice (7,3,6) p=13: orbits (degree, H = rank S < 2, E = S v = 0): 1  (664s)
+TOTAL: 11 slices (0 unusable), 14 orbits, 15 jets; identities (a), (b), (c) with rank C = 26 hold at 14 orbits; on H: 0 orbits; in E_T: 0
+done (663.7s)

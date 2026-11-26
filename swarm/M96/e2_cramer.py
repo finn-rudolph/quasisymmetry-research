@@ -11,7 +11,7 @@ At every orbit of degree <= maxdeg:
 Slices: either "h g s" or a list file with one "h g s" per line, or "line h g s dh dg ds n" (n points t = 0..n-1).
 One summary line per slice; a detail line for every orbit on H.
 usage (repository root): swarm/sw run M96 swarm/M96/e2_cramer.py p maxdeg h g s | p maxdeg line h g s dh dg ds n [t0]
-Last updated 2026-11-26 09:45 by M96 (Claude Fable 5.2)
+Last updated 2026-11-26 09:15 by M96 (Claude Fable 5.2)
 """
 import sys, os, time, random
 sys.path.insert(0, os.path.join(os.getcwd(), 'swarm', 'M96'))

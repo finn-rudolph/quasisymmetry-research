@@ -6,7 +6,7 @@ At each Galois orbit (degree <= maxdeg) of the slice (h, g, s) mod p with rank M
   * the support (rows, columns) of M(base + e_free) - M(base) for each free coordinate;
   * the rows of Theta that change, per free coordinate.
 usage (repository root): swarm/sw run M96 swarm/M96/e1_fibre.py p h g s [max orbit degree]
-Last updated 2026-11-26 08:55 by M96 (Claude Fable 5.2)
+Last updated 2026-11-26 08:51 by M96 (Claude Fable 5.2)
 """
 import sys, os, time, random
 ROOT = os.getcwd()

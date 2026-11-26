@@ -12,7 +12,7 @@ of M40's engine (all 33 even kernel coordinates and h, g, s symbolic).  theorem.
      conditions of stage 9 along d7 lie in the image of the (constant) level-8 block, identically in the jet.
 Exit status 0 iff all hold.
 usage (repository root): swarm/sw run M96 swarm/M96/q2_exact.py
-Last updated 2026-11-26 09:35 by M96 (Claude Fable 5.2)
+Last updated 2026-11-26 09:03 by M96 (Claude Fable 5.2)
 """
 import pickle, sys, time, hashlib
 import sympy as sp

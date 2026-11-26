@@ -2,7 +2,7 @@
 the orbits on H and in E_T, and how often each F_i vanishes at the rational H orbits.  A slice that occurs on two
 lines is counted once.
 usage (repository root): swarm/sw run M96 swarm/M96/tally.py
-Last updated 2026-11-26 09:33 by M96 (Claude Fable 5.2)
+Last updated 2026-11-26 09:32 by M96 (Claude Fable 5.2)
 """
 import glob, re, collections
 

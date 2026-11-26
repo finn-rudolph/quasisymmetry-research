@@ -1,4 +1,4 @@
-Last updated 2026-11-26 09:40 by M96 (Claude Fable 5.2)
+Last updated 2026-11-26 10:08 by M96 (Claude Fable 5.2)
 
 # M96 result: the anatomy of stage 10 of (AX)(i)
 
@@ -16,17 +16,18 @@ identities checked by this lane's scripts. Statements about jets are not stateme
   In matrix form S(y) v(y) = L(y) (F1..F4)(y), with S the 2 x 2 Schur complement of M40's odd system on (P, u11).
   The brief's three layers are the ranks of S: rank 2 (rigid: v = S^-1 L F, so g s is a combination of F1..F4),
   rank 1 (H: one combination of F1..F4 vanishes, a second one equals M40's (R_A) function), S v = 0 (E_T: two
-  combinations vanish). Proof written (`theorem.md`, Theorem 1); tested at 6 full slices and on line scans (Sec. 2).
+  combinations vanish). Proof written (`theorem.md`, Theorem 1); it holds at all 4288 jets of 8 slices and on
+  190 slices of line scans (Sec. 2).
 - **F5 never enters, and the reason is a block triangle.** The level-8 odd coordinates meet only the three z-free
   rows of stage 9 and fill them; F5 is the only function that lives there. Exact (Lemma 1 (T1)).
-- **The layer on H holds off E_T** at every point of H found (Sec. 2): mu.F = 0, and sigma = nu'.F with sigma != 0.
-  Exact mod p; CLAIM.
+- **The layer on H holds off E_T** at the 17 rational points of H found (Sec. 2): mu.F = 0, and sigma = nu'.F with
+  sigma != 0. Exact mod p; CLAIM.
 - **Consequences.** The common zeros of F1..F4 on the stage-9 cover lie in E_T (for h g s != 0); (i) at stage 10 is
   "three functions on the curve E_T have no common zero" (Corollaries 3, 4).
 - **E_T: no third layer; the residue looks generic.** Re-centring is used up at first order, and the two candidate
   sources named in the brief act at stages 11 and 12, not on the stage-10 functions (Sec. 4). Evidence level:
   heuristic, with the data of Sec. 4.
-- **For the orchestrator, for M94** (Sec. 7, N1): the identity does not use g != 0. On g = 0 it would read
+- **For the orchestrator, on M94's edge g -> 0** (Sec. 7, N1; M94 ended at 09:30): the identity does not use g != 0. On g = 0 it would read
   (kappa.c_P - kappa.c_u)(q + 4hs) = L F, so stage-10 jets on g = 0 off H would need q = -4hs. A prediction for
   the ends of E_T(R) at g -> 0; not checked on g = 0.
 
@@ -55,8 +56,15 @@ What changed against the prior-art test:
 `e2_cramer.py` checks at every Galois orbit: rank C = 26; (a) kappa on the five rows and the relation for
 kappa_302; (b) S v = L F with M63's functions; (c) the same K(y), S and rank M at a random point of the free family.
 
-- **Full slices, all orbits** (`runs/e2_full_*.txt`): COUNTS_FULL
-- **Line scans for H** at p = 11, 13, orbits of degree <= 2 (`scan_H.sh`, `runs/scanH_*.txt`): COUNTS_SCAN
+- **Full slices, all orbits** (`runs/e2_full_*.txt`): 8 slices at 7 primes, all 536 jets each (4288 jets, 44 orbits):
+  (3, 5, 7) mod 65521, (2, -3, 5) mod 65519, (61513, 34525, 11447) and (7, 11, 13) mod 65497, (5, -2, 9) mod 32003,
+  (12, -7, 31) mod 1000003, and the two E_T slices (23, 26, 11) mod 43, (1, 3, 39) mod 53. (a), (b), (c) and
+  rank C = 26 hold at every orbit. Two orbits lie on H; both are the known E_T jets.
+- **Line scans for H** at p = 11, 13, orbits of degree <= 2 (`scan_H.sh`, `runs/scanH_*.txt`): 190 distinct
+  slices (108 at p = 11, 82 at p = 13), 284 orbits, 381 jets: no failure. 19 orbits lie on H (18 rational, one of
+  degree 2), one of them in E_T. The rate, about one rational H orbit per p slices, is that of a surface with one
+  component over F_p. At these primes a few fibres have 531 or 532 points instead of 536; the test is pointwise and
+  does not need the full fibre.
 - **H off E_T.** At each rational H orbit off E_T: rank M = 27, rank S = 1, rank L = 2, mu.F = 0 with
   mu = a^T L, and sigma = (row of S).v = (row of L).F with sigma != 0. The list is printed by `tally.py`
   (`runs/tally.txt`).
@@ -94,8 +102,7 @@ component plus a combination of the others, with a constant pivot. (Reading of L
 not written as a theorem. The dimensions of the 4 x 4 part were checked at the 10 orbits of (1, 1, 1) mod 13, one of
 them on H: `e3_reduced.py`, `runs/e3_p13_1_1_1.txt`, exact mod p, CLAIM. The level-8 part was not checked
 separately; by the block of (T1) and the form of l5 it is 2240 h s (-24 xi_o8_2 - 80 xi_o8_3 - 840 xi_o8_4), hand
-arithmetic.) On H the
-kernel of the 5 x 5 system is a line n. "y extends" is "xi parallel to n": four conditions on the surface H (M65's
+arithmetic.) On H the kernel of the 5 x 5 system is a line n. "y extends" is "xi parallel to n": four conditions on the surface H (M65's
 1 + 4, now with the split 2-jet part / levels <= 7 / level 8 = 1 + 2 + 1). E_T is the first of the four. On E_T the
 other three remain.
 
@@ -114,19 +121,22 @@ other three remain.
   n's components are entries of a kernel vector of C, with no closed form. None was found. Heuristic.
 
 **Data.**
-- At the two exact E_T jets, (23, 26, 11) mod 43 and (1, 3, 39) mod 53: rank L = 2, L F = 0, and
+- At the two known exact E_T jets, (23, 26, 11) mod 43 and (1, 3, 39) mod 53: rank L = 2, L F = 0, and
   F = (-8, 8, -3, -10, 6), (-22, 10, 5, 6, 11): no F_i vanishes (`runs/e2_full_p43_23_26_11.txt`,
   `runs/e2_full_p53_1_3_39.txt`; exact mod p).
-- New E_T points from the line scans: COUNTS_ET
-- On the rational H orbits found, single functions vanish at the rate of a count (zeros per function in
-  `runs/tally.txt`); the quadruple never.
-- Over R (earlier lanes): at M81's 1464 certified points of E_T(R) all 32 sign patterns of the five rows occur
+- New E_T points from the line scans: one, (6, 3, 1) mod 11: rank M = 27, v = (5, -2) in Pi,
+  mu = (5, 3, -2, -2), L F = 0, F = (-3, -4, 3, 0, 1). So F4 vanishes at this jet of E_T and the others do not.
+  Confirmed by the prior-art script (`runs/cramer_prior_p11_6_3_1.txt`). Exact mod 11; CLAIM.
+- On the 18 rational H orbits found (p = 11, 13), F1, .., F5 vanish 1, 0, 0, 3, 4 times (1.5 expected for each if
+  a function vanishes with probability 1/p), two of them together once ((5, 3, 6) mod 11: F1 = F5 = 0), F1..F4
+  together never (`runs/tally.txt`).
+- Over R (earlier lanes): at M81's certified points of E_T(R) in D_ell all 32 sign patterns of the five rows occur
   (b439afee); along M65's arc one row changes sign (M65 Sec. 4.5). So no single row is a unit on E_T(R), and no sign
   pattern is excluded.
 
 **Verdict.** No third identity. The emptiness of stage 10 is structure off E_T and, as far as anything shows, the
 expected outcome of a count on E_T: three functions on a curve, margin 2. Evidence: the argument above (heuristic)
-and the data (two exact points, M81's and M65's real points). What would change it: a zero of two of the three
+and the data (three exact points, M81's and M65's real points). What would change it: a zero of two of the three
 residual functions at one point of E_T that recurs across primes.
 
 ## 5. The explanation (brief item 5)
@@ -242,14 +252,18 @@ dimension is 3 is not explained. (Counting; heuristic.)
 - The 4 x 4 and 5 x 5 forms of Sec. 4 are not written as a theorem; only the dimensions of the 4 x 4 part were
   checked, at one slice.
 - The polynomial form of the multipliers (minors of C, det S) is not written out.
-- Nothing was computed on g = 0, on s = 0 or at real points.
+- Nothing was computed on g = 0, on s = 0 or at real points. A test of L F = 0 at M81's real jets needs the
+  stage-10 functions in M40's model over Q, or CORE10's rows with their parameter-dependent constants; neither
+  exists.
+- The line scans were stopped at 10:02 (two of the 24 lines not started); the logs of the lines run are complete.
 
 ## 9. Next steps
 
 1. Referee Lemma 1 with an independent engine (the three matrix facts are small: minutes).
 2. N1: the identity on g = 0, with M94's limit jets. One hour once a model at g = 0 is at hand.
-3. More exact E_T points: an exhaustive scan of F_11^3 and F_13^3 with `e2_cramer.py` (about 3200 slices of 35 s,
-   1.7 GB each: 30 core-hours; a cluster array job). Gives every rational E_T point at two primes with its residual
+3. More exact E_T points: an exhaustive scan of F_11^3 and F_13^3 off the guard planes with `e2_cramer.py` (about
+   2700 slices, 1400 with the sign symmetry K55; 35-60 s on 4 threads and 1.7 GB each: a cluster array job of about
+   100 core-hours). Gives every rational E_T point at two primes with its residual
    triple, and a count of how often one or two of the three vanish. It cannot prove genericity.
 4. N3: one comparison of a certificate denominator with H on a line.
 5. The explicit polynomial identity g s det S = (1, 1) adj(S) L F on M70's cores, as a checkable certificate for the

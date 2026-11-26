@@ -2,7 +2,7 @@
 the objects of the stratified Cramer rule (theorem.md):
   M = [C | c_P | c_u] (28 x 32), the left kernel Kc of C, S = Kc [c_P, c_u], Lm = (5 k_104, 4 k_113, 3 k_122, 2 k_311),
   v = (q + 4hs, -q + (g - 4h)s), M63's five functions F1..F5 (formulas as in swarm/M96/prior/cramer.py).
-Last updated 2026-11-26 09:45 by M96 (Claude Fable 5.2)
+Last updated 2026-11-26 09:04 by M96 (Claude Fable 5.2)
 """
 import sys, os
 ROOT = os.getcwd()

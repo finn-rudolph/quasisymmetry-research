@@ -8,7 +8,7 @@ even kernel coordinates symbolic, coefficients in Q).
      of levels 7, 8 (stage-8 rows: level 7 only, constants; stage-9 rows: level 8 constants, level 7 jet-dependent);
      for a kernel vector d (computed at random rational points), D_d M = sum_e d_e dM/de: its rows, and rows 311 + 131.
 usage (repository root): swarm/sw run M96 swarm/M96/q1_fibre_exact.py
-Last updated 2026-11-26 09:20 by M96 (Claude Fable 5.2)
+Last updated 2026-11-26 08:59 by M96 (Claude Fable 5.2)
 """
 import pickle, random, sys, time
 from fractions import Fraction

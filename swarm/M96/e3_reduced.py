@@ -11,7 +11,7 @@ rows9z = the six stage-9 rows with z (311, 131, 302, 122, 113, 104).
                                                          with zero 2-jet part)
   Mbar = M0 modulo V on X0' modulo (ker, preimage of V)  expected 4 x 4, rank 4 off H, 3 on H
 usage (repository root): swarm/sw run M96 swarm/M96/e3_reduced.py p h g s [maxdeg]
-Last updated 2026-11-26 09:30 by M96 (Claude Fable 5.2)
+Last updated 2026-11-26 09:29 by M96 (Claude Fable 5.2)
 """
 import sys, os, time
 sys.path.insert(0, os.path.join(os.getcwd(), 'swarm', 'M96'))
