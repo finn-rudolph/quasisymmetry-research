@@ -97,7 +97,7 @@ on QOSMaxMemoryPerUser; X41's six jobs cancelled on the user's go at 09:09, OUT 
 
 ## Next free IDs
 
-M91, X42, S2 (M86-M89 are reserved for the planned lanes above).
+M94, X42, S2 (M93: the prior-art check for lifting (i)'s mod-p UNIT, launched 26 Nov 07:3x).
 
 ## Large files outside git
 
