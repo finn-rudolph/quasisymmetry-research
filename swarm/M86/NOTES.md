@@ -40,7 +40,7 @@ answers: enter it in `result.md` Sec. 1 ("If FRECON2 nr3wt disagrees").
 - The point Pb (order 4) is not an isolated boundary point (`work/pbloc.py`: the boundary fibre has dimension 1 at Pb
   at every t0 tested), so a constant-length argument does not apply there; Corollary V0 does not need it. BB_1 over
   t0 = 3 is Pb alone (fibre multiplicity 10).
-- nr3wt, k = 5: VERT answered: torsion over t0 = 3, supported on the surface W, which contains the axis (RESUME HERE
+- nr3wt, k = 5: VERT answered: torsion over t0 = 3, supported on the surface W, which contains the axis (`result.md`
   item 1); `work/vert2.py` (Lemma V2: is an associated prime of the torsion inside the axis?) is request VERT2; Lemma W
   (theorem.md Sec. 4) gives (V3) off the axis by transfer from a3vwt. Before that: locally unfinished both ways (degrevlex: msolve passed 3.5 GB after 10 min, stopped by me; block
   order: basis in 21 s, Singular's quotient not done in 900 s): cluster request M86/VERT (driver `cluster/job.sh`).
@@ -132,5 +132,5 @@ answers: enter it in `result.md` Sec. 1 ("If FRECON2 nr3wt disagrees").
 
 ## Next steps
 
-See RESUME HERE. After item 3: the list for `result.md` (t0 = 27/5 and the non-rational roots of D for cut, cvt;
+See `result.md`, Next steps. Recorded earlier: the list for `result.md` (t0 = 27/5 and the non-rational roots of D for cut, cvt;
 crt at the roots of its D with theta = T Z by the same route, chart rtT is already in `sheet2.py`; the plane probes).
