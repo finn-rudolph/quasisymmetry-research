@@ -60,8 +60,8 @@ on QOSMaxMemoryPerUser; X41's six jobs cancelled on the user's go at 09:09, OUT 
    out/M85/RADP/scr_utP_65521, so keep out/M85) not submitted: for the next lane on this line (I81) to decide.
 2. **M88** PAUSED (Opus): T1 plane h0 = 3 UNIT at both primes (both builds now suite-passed; cluster-result check
    due). T2: ET0 charts e24, e32 UNIT both primes; main2B UNIT 65521; running: full ET0 30476306/08, main2A 30478081
-   (et0m cancelled 13:23, slowest). T3: W11ALL 30482556/62 RUNNING (the three-parameter run); w11allp UNIT both
-   primes; w11s2 at both primes UNIT. The DRL line et0_gl_drl 30476311 OOM at 190G (no answer, 23:06; not resubmitted, M88 decides). Resume M88 when T3 or T2 answers.
+   (et0m cancelled 13:23, slowest). T3: W11ALL at 65521 (30482556) UNIT 11-26 03:30 (14 h 08, msolve 161 GiB, -l 44; OUT row; its gpool image deleted): (AX)(i) at stage 11 on all h0 g0 s0 != 0 mod 65521 (CLAIM); 65519 (30482562) RUNNING, 1.7x slower, answer about 13:30; w11allp UNIT both
+   primes; w11s2 at both primes UNIT. The DRL line et0_gl_drl 30476311 OOM at 190G (no answer, 23:06; not resubmitted, M88 decides). Resume M88 when 65519's W11ALL answers (T3's stop: both primes), with one cluster-result check of both.
 3. M92 DONE (no lane): certified real E_A jet (5b284e96), K88.
 4. **M91** DONE and merged (fdfca11): master the default of qslib and the drivers, fail-closed on the suite registry;
    OMP_WAIT_POLICY=PASSIVE; K89. Cluster checkout pulled. A rebuild of master or an update of the conda env qs's
