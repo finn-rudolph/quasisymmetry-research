@@ -1,4 +1,4 @@
-Last updated 2026-11-26 09:05 by M94 (Claude Fable 5.2)
+Last updated 2026-11-26 09:16 by M94 (Claude Fable 5.2)
 
 # M94 notes (exploration lane: the edge g -> 0 of E_T(R))
 
@@ -32,6 +32,24 @@ all 70 half-arcs running (`classify.py` -> `classify_70.txt`). Stage-10 rows on 
    symmetry line (u.grad G = 0; M34 Lemma 1 (a)), G_perp = g b^3. In the limit a = -G_par/G_perp converges away from
    a layer of width g0/g1 around x0 (the zero of W on the line runs into the axis point); the Taylor coefficients at
    x0 do not: a_5 (class 2) or a_6 (class 1) is the first that jumps.
+
+5. **Jet-side functionals** (numerical, arb midpoints at 300 bits; `jetF.py`: Phi_6 from the Taylor jet, M63's l_i).
+   - class 2 (75293-): F1, F2, F3, F4 tend to finite non-zero limits; F5 ~ 1/g (simple pole).
+   - class 1 (52560-): all five tend to finite non-zero limits; F1..F4 tend to their values at the (AX0) stage-9
+     jet (3.58e-4, -4.22e-3, -6.16e-2, 0.180), F5 does not (507 on the arc, -165 at the (AX0) jet).
+   - at the (AX0) jet F1..F5 do not depend on t = e7_1 (to 1e-88).
+   - CORE10's rows are g times the jet functionals (times a monomial in h, s; exponents to fit): log|row/F| has
+     slope 1.03 in g at fixed (h, s) for all five rows. So "F1..F4 = O(g)" is CORE10's factor W0 = 2 g
+     (M64: T = W0 d_z E); in the jet model nothing vanishes at the edge.
+6. **A certified real (AX0) stage-9 jet with s != 0** (exact, computer-assisted, on M56's Q-model at g = 0;
+   `ax0cert.py`, `ax0cert_52560m.txt`): Krawczyk PASS at h = 0.5268061470913551 (dyadic), g = 0,
+   s = -0.11303949126817954...; all 765 equations of JetSys(9) vanish to 1e-173 at the jet (numerical, 600 bits);
+   it is at distance 7.5e-5 from the E_T arc point at |g| = 3.0e-5 (arc 52560-). F1..F5 != 0 there (numerical).
+7. **Classification of the 70 half-arcs** (numerical; `classify2.py` -> `classify2_70.txt`, running): delta = the
+   least-squares defect of the (AX0) stage-9 system in y_hi at the arc point's y_lo. Class 1: delta ~ |g| (slope
+   1.00) and e6_2 bounded; class 2: delta -> const and (e5_1, e6_2, e7_1) ~ (1, 1/g, 1/g^2). One half-arc
+   (36387-) has (1/g, 1/g^2, 1/g^3) with levels 3-4 bounded: a class 3. `classify.py`/`classify_70.txt` (Newton
+   version) is superseded: its Newton fails from far starts.
 
 ## Working hypotheses (not tested)
 
