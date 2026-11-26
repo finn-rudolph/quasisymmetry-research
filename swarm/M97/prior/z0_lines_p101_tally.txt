@@ -1,0 +1,4 @@
+# swarm/sw run M97 swarm/M97/prior/z0_tally.py z0_lines_p101_h1-25.txt z0_lines_p101_h12-25.txt
+h-lines 25, jets (points over the closure) 57645, Galois orbits 236, F_p-rational jets (degree-1 orbits) 22
+orbits with a vanishing function (h0, orbit degree, which: F1..F4, ka(ppa), e3(3) = q + 4hs): [('11', '1', 'F3'), ('23', '1', 'F3')]
+lines not finished: []

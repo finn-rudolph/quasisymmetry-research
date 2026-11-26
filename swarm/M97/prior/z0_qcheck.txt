@@ -1,0 +1,12 @@
+# swarm/sw run M97 swarm/M97/prior/z0_qcheck.py swarm/M97/scratch/z0_67108859.pkl,..._67108837.pkl,..._67108819.pkl swarm/M97/scratch/z0_67108777.pkl
+F1 over Q: 1090 terms, 0 coefficients not reconstructed or not confirmed at 67108777
+F2 over Q: 1493 terms, 0 coefficients not reconstructed or not confirmed at 67108777
+F3 over Q: 1127 terms, 0 coefficients not reconstructed or not confirmed at 67108777
+F4 over Q: 1800 terms, 0 coefficients not reconstructed or not confirmed at 67108777
+swarm/M94/ax0cert_52560m.txt: (h, s) = (0.526806147091, -0.113039491268)
+   F1: this engine 0.000358370711808   M94 jetF 0.000358370712   ratio 0.999999999464
+   F2: this engine -0.00422061760736   M94 jetF -0.00422061761   ratio 0.999999999375
+   F3: this engine -0.0615543875401   M94 jetF -0.0615543875   ratio 1.00000000065
+   F4: this engine 0.179645964553   M94 jetF 0.179645965   ratio 0.999999997514
+   kappa_6 = 6.21970381752;  q + 4hs = -2 e3_3 = 0.0117323281969
+swarm/M94/review/ref_ax0cert_50437p.txt: the jet line in this file is truncated (missing ['e5_1', 'e5_3', 'e5_4', 'e6_0', 'e6_2', 'e6_4', 'e6_5', 'e7_0', 'e7_5']): skipped

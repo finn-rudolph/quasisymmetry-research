@@ -1,0 +1,13 @@
+# swarm/sw run M97 swarm/M97/prior/z0_vpoints.py swarm/M97/scratch/z0_65521.pkl --threads 2: OOM-killed at the 3 GB cap (unfinished)
+reduce_ff: 8 equations in ['e3_1', 'e3_2', 'e3_3', 'e4_2', 'e4_4', 'e5_1', 'e6_2', 'hh', 'ss']; terms [185, 752, 2289, 2280, 1346, 754, 543, 388]; degrees [11, 16, 21, 21, 19, 16, 15, 14]; eliminated 11 (0 constant, 11 unit, 0 parameter pivots) (2.4s)
+eliminated e5_1 with pivot (monomial in h, s) x kappa_6^k: 6 terms (from an equation of 752 terms)
+eliminated e6_2 with pivot (monomial in h, s) x kappa_6^k: 20 terms (from an equation of 4249 terms)
+core on h s kappa_6 != 0: 6 equations in ['e3_1', 'e3_2', 'e3_3', 'e4_2', 'e4_4', 'hh', 'ss']; terms [185, 4230, 1330, 713, 543, 388]; degrees [11, 25, 19, 16, 15, 14]
+  F1: 1534 terms, degree 19, variables ['e3_1', 'e3_2', 'e3_3', 'e4_2', 'e4_4', 'hh', 'ss']
+  F2: 4843 terms, degree 26, variables ['e3_1', 'e3_2', 'e3_3', 'e4_2', 'e4_4', 'hh', 'ss']
+  F3: 4232 terms, degree 25, variables ['e3_1', 'e3_2', 'e3_3', 'e4_2', 'e4_4', 'hh', 'ss']
+  F4: 6560 terms, degree 28, variables ['e3_1', 'e3_2', 'e3_3', 'e4_2', 'e4_4', 'hh', 'ss']
+  kap: 6 terms, degree 4, variables ['e3_2', 'e3_3', 'hh', 'ss']
+  e33: 1 terms, degree 1, variables ['e3_3']
+system: 6 equations in ['e3_1', 'e3_2', 'e4_2', 'e4_4', 'hh', 'ss'] (+ zg, zk); degrees [11, 25, 19, 16, 15, 14]
+Terminated                 "${wrap[@]}" taskset -c "$cores" timeout "$t" "$py" "$@"

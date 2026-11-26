@@ -1,0 +1,9 @@
+# swarm/sw run M97 swarm/M97/prior/z0_ideal.py swarm/M97/scratch/z0_P.pkl Z0,F1F2,V,L --write-only, P = 65521, 65519
+L      written: swarm/M97/scratch/ms/z0_65521_L.ms, 7 equations in 7 variables (2 guards), 200703 bytes, sha256 5ba6f4f315941e07a222fe61ef57fbb2fb4e95ac17382233e3f1951ffe0855b3
+V      written: swarm/M97/scratch/ms/z0_65521_V.ms, 7 equations in 7 variables (2 guards), 200686 bytes, sha256 f11d66e7ffe3c94b5ed2551385cbf8db8e3b655cd44c4ba85e771dc3f8c96dc4
+Z0     written: swarm/M97/scratch/ms/z0_65521_Z0.ms, 10 equations in 7 variables (2 guards), 696193 bytes, sha256 6690799bd1feb780555f24b5cb0e48bf96c96ec3a025017796cf9d032647732b
+F1F2   written: swarm/M97/scratch/ms/z0_65521_F1F2.ms, 8 equations in 7 variables (2 guards), 380614 bytes, sha256 67738b7da7a91450ababbf667de1a7203099b4d49b5911e2d302559d79c965d9
+L      written: swarm/M97/scratch/ms/z0_65519_L.ms, 7 equations in 7 variables (2 guards), 200679 bytes, sha256 63ae6ee8f297459fd8b83e68169883a20111463c153b1084410d4730917436d1
+V      written: swarm/M97/scratch/ms/z0_65519_V.ms, 7 equations in 7 variables (2 guards), 200662 bytes, sha256 aa912424902663aa57259c6257a5d8a3ba7a4cfcccb3f3c8d540580e31e37868
+Z0     written: swarm/M97/scratch/ms/z0_65519_Z0.ms, 10 equations in 7 variables (2 guards), 696080 bytes, sha256 bb165e990c51822163b5efd67b7f57725d833fa4558c48c0ae3d93cbbc6255c1
+F1F2   written: swarm/M97/scratch/ms/z0_65519_F1F2.ms, 8 equations in 7 variables (2 guards), 380478 bytes, sha256 d09d25a1af11829f2e1b954734f1e4e8f4cef12f4c09c37b34237f75eb6ed0e4
