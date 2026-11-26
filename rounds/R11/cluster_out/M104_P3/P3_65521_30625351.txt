@@ -1,0 +1,28 @@
+cluster_out.py copy of job 30625351 (request M104/P3), 11-26 15:58 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30625351|M104-p3gen|mit_preemptable|COMPLETED|0:0|00:01:00|00:30:00|2026-11-26T15:54:49|2026-11-26T15:55:49|0|node1292|2|8G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/M104/P3_65521/p3gen.slurm.out
+30625351.batch|batch||COMPLETED|0:0|00:01:00||2026-11-26T15:54:49|2026-11-26T15:55:49||node1292|2||567164K||
+30625351.extern|extern||COMPLETED|0:0|00:01:00||2026-11-26T15:54:49|2026-11-26T15:55:49||node1292|2||||
+
+== Slurm log p3gen.slurm.out (1673 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/M104/P3_65521/p3gen.slurm.out
+host node1292 job 30625351 restart 0 start 2026-11-26T15:54:51-05:00 checkout b3c9335b+dirty: bash swarm/M104/cluster/p3_gen.sh ../out/M104/P3_65521
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+raw conditions: 55, 9.1s, RSS 138
+guards ['g0', '8*h0 + g0', 'h0']
+done 40.6s RSS 538
+core sha256 f45b0a4addfcc69e47d261dca819be583bfeb567cdff5633518649a6302a5ce6
+CHART {"spec": "plane", "chart": "AN", "p": 65521, "stage": 10, "dropped": [["a6v", "c17"]], "eliminated": [["a4v", "c2"], ["a5v", "c12"]], "n17": "drop", "N17": null, "E0": "c4", "E0_terms": 276, "a3v_coeff_terms": 21, "L": "h0^3 + 57128*h0^2*s1v + 29307*h0^2 + 54072*h0*s1v + 23042*h0*nr2 + 7916*h0
+CHART {"spec": "plane", "chart": "AN", "p": 65521, "stage": 10, "dropped": [["a6v", "c17"]], "eliminated": [["a4v", "c2"], ["a5v", "c12"]], "n17": "drop", "N17": null, "E0": "c4", "E0_terms": 396, "a3v_coeff_terms": 15, "L": "h0^3 + 36855*h0^2*g0 + 52212*h0*g0^2 + 17404*h0*g0*s1v + 32759*h0*nr2 + 81
+da6145620c9cff99bfd30db2917146901767ff87d2d04f40bff623571ea78b07  iiaW_65521_l1.ms
+8b94098febad31757b74c1fcae30f852bd4a932d7b76c53264f2d7fb5b4ad2a2  iiaW_65521_AN.ms
+iiaW_65521_AN.ms sha256 8b94098febad31757b74c1fcae30f852bd4a932d7b76c53264f2d7fb5b4ad2a2 OK
+rekummer: wrote iiaW_65521_AN_x2g4.ms (24 polys, 2359697 bytes)
+rekummer: wrote iiaW_65521_AN_x2g8.ms (24 polys, 2359697 bytes)
+2 files: 0 with errors, 0 with warnings only, 2 clean
+iiaW_65521_AN_x2g4.ms sha256 795a9829ab4761a2884970647dd2fe1d90a7a81552253f7eedb8a29921e7641f OK
+iiaW_65521_AN_x2g8.ms sha256 9492698d2810f6d62091fa6bfeb5c76b4c7f9ffea6b0922697ebfc50e4549d43 OK
+p3_gen: OK
+rc=0 end 2026-11-26T15:55:48-05:00
+
