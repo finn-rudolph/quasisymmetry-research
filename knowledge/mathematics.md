@@ -1,4 +1,4 @@
-Last updated 2026-11-26 15:24 by the short referee of M103 (Claude Opus 5.5)
+Last updated 2026-11-26 18:07 by the referee of M88 (Claude Opus 5.5)
 
 # Knowledge base: mathematics (approaches and their limits)
 
@@ -224,40 +224,44 @@ Rewrite an entry when its lesson changes; do not append updates.
   `swarm/X40/REVIEW.md`; `swarm/M65/scope.md`, `REVIEW.md`; `swarm/M71/REVIEW.md`; added 2026-11-18 (extraction from
   rounds 1-7); rewritten 2026-11-22 by the referee of M71
 
-### K63. (AX)(i) for all parameters by direct F4: planes are the wall
-- Lesson: No plane of (AX)(i) fits in 3 GB in any direct-F4 form tried, while lines are cheap. With Q the non-monomial
-  factor of core[2]'s s2v-coefficient, chart Q = 0 decides coordinate lines in seconds and generic lines in minutes;
-  the unsplit core decides lines in 5-71 s in a weighted order (K70; its DRL failure on a coordinate line was an
-  artefact of the order). None of these lowered a plane's F4 degree: equation subsets (stage 10 has rank 5 modulo
-  I_9), partial eliminations, substituting s1v, sign charts, a monomial rescaling of the unknowns found by an LP on the
-  Newton polytopes (total degree 27 -> 21, a generic line 3x faster, the plane h0 = 3 not), eight stage-11
-  formulations (DRL and weighted; weighted degree 17-19, ~30k pairs). The plane's cost is the second parameter, not the
-  order (the in-plane generic line closes at the same degree in 9 s). Do not brief a cluster run of the full system or
-  of a plane calibration in DRL. Reducing (i) to its container E_T does not help: E_T has more than 10^4 points over
-  h = 1 ([[902f1626|E_T has more than 10^4 points over h = 1 (M79)]]; K79), and its F4 forms gave no answer even on a
-  line on the cluster. One plane was decided by another route: line certificates interpolated to the plane, their
+### K63. (AX)(i) for all parameters: 3 GB and DRL were the wall; weighted F4 on the cluster decides stage 11 mod p
+- Lesson: Locally no plane of (AX)(i) fits in 3 GB in any direct-F4 form tried, while lines are cheap: equation
+  subsets, partial eliminations, substituting s1v, sign charts, an LP rescaling of the unknowns, chart Q = 0, eight
+  stage-11 formulations (weighted degree 17-19, ~30k pairs pending at 3 GB). That wall was the budget and the order,
+  not the problem; do not brief DRL runs of the full system or of a plane. On the cluster M60's stage-11 core in a covering weighted order (K70), msolve master, `-m 300`,
+  decided the plane h0 = 3 in 3-6 min at 5 GB, the plane s0 = 2 in 5-7 min, and all three parameters at once in one
+  run per prime (guards h0 g0 s0 only: the 22 pivots are monomials): 14 h 08 and 27 h 33 at 161 GiB, 104-186 core-h
+  ([[0ff527cf|(AX)(i) at stage 11 on h0 g0 s0 != 0 (M88)]], CLAIM mod 65521, 65519). The price of a parameter
+  direction, measured once: line -> plane 60-90x in time and 20-40x in memory; plane -> volume 400-1000x in time
+  (node-dependent: the identical F4 run took 14 h on an EPYC 9474F, 28 h on a Xeon 8580) and 50x in memory. The guard
+  plane h0 = 0 needs its own core (the h0 != 0 core's pivots carry h0): core60 on (0, g0, s0) leaves 70 rows in 14
+  unknowns with monomial pivots (guards g0 s0), and a level-weighted plane closed locally in 2.5 min at 1.8 GB (the
+  referee of M88, R11 I95; not yet checked). Reducing (i) to its container E_T does not help: E_T has more than 10^4
+  points over h = 1 ([[902f1626|E_T has more than 10^4 points over h = 1 (M79)]]; K79), and its F4 forms gave no
+  answer even on a line on the cluster; on h = 0 E_T (ET0) splits into small charts by e3_3 (M88), whose generic chart
+  carries the cost. One plane was also decided by another route: line certificates interpolated to the plane, their
   finite residual closed by F4 on a curve (X38: h0 = 3 at stage 11, mod two 31-bit primes, about 100 core-h; K67).
-- Scope: msolve 0.11, 3 GB, 65521 / 65519; stage-12 export of a plane > 3 GB (measured under `ulimit -v`, K31). On the
-  cluster: round 7's unsplit symbolic runs in other formulations (M25 AX, M27 AXP1) gave no answer in 22-24 h at up to
-  380 GB; the free calibration M51's referee named instead of a plane run, M48's C10SYM chart AN (chart Q != 0 of a
-  3-parameter monomial-pivot core), gave no answer at msolve's 84000 s cap (46 GB, F4 degree 21; `swarm/M48/REVIEW.md`
-  Addendum 2026-11-20), so by that referee's rule the direct DRL route for (i) is closed. Not tried on the cluster:
-  CORE10's split charts and the weighted order for (i); (ii-a)'s generic chart AN (two parameters) closed in a weighted
-  order where DRL had not (K18, K70). M47's (h^, g0)-plane: 71 GB, no answer (K61). E_T (M70): the kernel form (EC9 + N
-  [w; v], 11 unknowns) and the chart form died at 3 GB on the s-line (23, 26, t) mod 43 (F4 degree 13-14), the plane
-  h = 23 mod 43 in F4 degree 14, the prior check's reduce_ff form on a plane at 6 GB; weighted orders blocked (no weight
-  vector covers every unknown); its components through the two known F_p-points have degree >= 126 ([[29d8475f|E_T mod
-  43, 53: smooth points on components of degree >= 126 (M70)]]). On the cluster (job logs): two lines no answer at
-  80000 s in F4 degree 13 (75-92 GB), the plane h = 23 mod 43 out of memory at 398 GB in F4 degree 36, the plane h = 1
-  mod 2^31 - 1 cancelled (its ideal has degree above 10^4).
-- Evidence: measured. Source: M51 `result.md`, `runs/results.jsonl`, `swarm/M51/REVIEW.md` (items 3, 8, Open ends);
-  M60 `result.md`, `swarm/M60/REVIEW.md`; `swarm/M48/REVIEW.md` (Addendum 2026-11-20); `swarm/X38/REVIEW.md` (verdict
-  11); `swarm/M70/REVIEW.md` (verdicts 6-7); `swarm/M79/REVIEW.md` (verdicts 1-4); `rounds/R10/JOBS.md` (M70/ET_LINES,
-  M70/ET_PLANES, M61/IIA10W); added 2026-11-19 by the referee of M51; rewritten 2026-11-24 by the round-10 close
-  review
-- Reopen if: a CORE10 plane (or a plane of its split charts) in a weighted order on the cluster, now that (ii-a)'s
-  generic chart closed that way (msolve master is about 3x faster there, K81); a plane log converges; a formulation
-  decides a plane of the Q != 0 part locally. Not for E_T (K79).
+- Scope: locally msolve 0.11 and master, 3 GB, 65521 / 65519; stage-12 export of a plane > 3 GB (K31). On the cluster,
+  undecided: round 7's unsplit symbolic DRL runs (M25 AX, M27 AXP1: 22-24 h at up to 380 GB), M48's C10SYM chart AN
+  (DRL, 84000 s cap, 46 GB, F4 degree 21), E_T's forms (M70: the kernel and chart forms died at 3 GB on an s-line mod
+  43 in F4 degree 13-14; no weight vector covers every unknown; components through the known F_p-points of degree
+  >= 126, [[29d8475f|E_T mod 43, 53: smooth points on components of degree >= 126 (M70)]]; on the cluster two lines no
+  answer at 80000 s in F4 degree 13, 75-92 GB, the plane h = 23 mod 43 out of memory at 398 GB in F4 degree 36, the
+  plane h = 1 mod 2^31 - 1 cancelled), ET0 in DRL (M70/ET_H0, 22 h; M88's generic line
+  OOM at 190 GB after 10 h 52 where the weighted form took 340 s). Decided: M88's weighted stage-11 runs above (16-32
+  threads, `OMP_WAIT_POLICY=PASSIVE`, K89; the volume under DMTCP, Slurm peak 380 GiB, K82). Not tried: stage 10 on
+  a plane in a weighted order on the cluster (CORE10; finite stages suffice for Theorem 1, X40 verdict 13); a fourth
+  parameter direction (none exists in (i); (AX_p) is the candidate, at 230-460 days and ~9 TB if the factors stayed
+  constant, heuristic; first calibrate the guard weight, R11 I93).
+- Evidence: measured (job logs, cluster-result checked). Source: M51 `result.md`, `swarm/M51/REVIEW.md`; M60
+  `result.md`, `swarm/M60/REVIEW.md`; `swarm/M48/REVIEW.md` (Addendum 2026-11-20); `swarm/X38/REVIEW.md` (verdict 11);
+  `swarm/M70/REVIEW.md` (verdicts 6-7); `swarm/M79/REVIEW.md` (verdicts 1-4); `swarm/M88/result.md` Sec. 2-3,
+  `swarm/M88/REVIEW.md` (verdicts 1-5, 11, Open ends 2); `rounds/R11/JOBS.md` (M88/W11H3, W11S2, W11ALL, ET0L); added
+  2026-11-19 by the referee of M51; rewritten 2026-11-24 by the round-10 close review and 2026-11-26 by the referee of
+  M88
+- Reopen if: the guard plane h0 = 0 at stage 11 fails to close at a second prime or on the cluster (I95), or ET0 does
+  not close (then (i) on h0 = 0 rests on stage 11 alone); a fourth-parameter run is planned (price it on a line and a
+  plane first, as here).
 
 ### K66. (AX)(i) over R: no real mechanism; reality enters Theorem 1 only through the scope D_ell
 - Lesson: Inside the region Theorem 1 uses (D_ell = {g s != 0, g (g - 4h + 4s) > 0}, K6), (i) over R has the

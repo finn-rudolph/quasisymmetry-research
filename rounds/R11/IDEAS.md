@@ -1,4 +1,4 @@
-Last updated 2026-11-26 17:16 by the referee of M104 (Claude Opus 5.5)
+Last updated 2026-11-26 18:07 by the referee of M88 (Claude Opus 5.5)
 
 # Round 11: ideas and unexplained regularities
 
@@ -45,7 +45,12 @@ I71 are open ends of a round-10 referee that had no entry. New ideas start at I7
   msolve master is 4-6x faster on our systems and DMTCP passes the 48 h limit (K81, K82).
 - First test: ET0 at 65521, 65519 and the control, msolve master under `swarm/M84/cluster/msolve_ckpt.sbatch`
   (cluster, a day or two); a `[1]` then needs 0.11.0 or a second engine. No answer again: I23's stage-7/8 functions.
-- State: open. `swarm/M70/REVIEW.md` verdict 5, `swarm/M70/cluster/README.md`, `rounds/R10/JOBS.md` (M70/ET_H0).
+- State: partly worked (M88, 25-26 Nov; `swarm/M88/result.md` Sec. 4, `swarm/M88/REVIEW.md` verdicts 6-9, 13). DRL
+  stays hopeless (the generic line OOM at 190 GB), a weighted order decides lines in minutes, and an exact split by
+  e3_3 cuts ET0 into four charts: e3_3 = 1/24 and 1/32 are `[1]` on the plane at both primes, main2B at 65521 (CLAIM,
+  checked). Running at the end of the lane: the full weighted ET0 at both primes and main2A at 65521 (JOBS M88/ET0P,
+  ET0P2). To be carried over until they are read; if the stage-11 route I95 is accepted first, ET0 still decides
+  stage 10 on h0 = 0 (344bb284), which Theorem 1 does not need (finite stages suffice).
 
 ### I27. Full-jet closure at singular crossing fibres (source: R10 I27 = R9 I27)
 
@@ -65,8 +70,10 @@ I71 are open ends of a round-10 referee that had no entry. New ideas start at I7
 - Source: M85 (`result.md` Sec. 8), entered by M85's referee; M83's referee: cec55bc5 is reusable for (i)'s Route C.
 - Idea: p-torsion-freeness from a mod-p statement (unramified, reduced, or I66's lengths) plus "every mod-p component
   is a limit of characteristic-0 points" lifts a mod-p UNIT where bases over Q are too large (2e47fe33, cec55bc5).
-- Why still promising: (i) has mod-p UNITs (lines 1de2d8ff, 7773d0ac; the plane h0 = 3 at stage 11, 97c10cc1) and no
-  route to exactness (`rounds/R10/STRATEGY_i.md` Sec. 4); Route C (Z finite) needs exactly this step.
+- Why still promising: (i) has mod-p UNITs (lines 1de2d8ff, 7773d0ac; the plane h0 = 3 at stage 11, 97c10cc1; since
+  26 Nov all of h0 g0 s0 != 0 at stage 11, 0ff527cf, M88) and no route to exactness (`rounds/R10/STRATEGY_i.md`
+  Sec. 4); Route C (Z finite) and Route D's UNIT both need exactly this step. M88's suggested first evidence: a census
+  of primes on random lines of the three-parameter core (p-torsion shows as a prime where a line is not `[1]`).
 - First test (proposed at this close): M83's gate on one (i) line with a UNIT: the boundary at infinity of the line's
   chart mod p and how many Corollary-T units cover it (hours, local). Worth it only if Route C is taken up
   (dropped 25 Nov; it needs no lifting for a mod-p CLAIM: `swarm/M87/REVIEW.md` verdicts 1, 4).
@@ -87,7 +94,9 @@ I71 are open ends of a round-10 referee that had no entry. New ideas start at I7
   x2 at guard weight 1 took 4x the CPU of x1 on the plane, though the line had them tied; with the guard weighted
   (g = 4) x1 and x2 tie and both beat x1 g1 by 1.8-2.0x in CPU. Superseded by K70's calibration of scale and guard
   weight together and by I93. Not to be carried over. `swarm/M104/result.md` Sec. 0, `swarm/M104/REVIEW.md`
-  verdicts 1, 7.
+  verdicts 1, 7. M88's own tests agree: x2 and x3 were slower than x1 on (i)'s lines (the prior-art line; the
+  three-parameter line, W3 1.8 s against x2 3.6 s), and every (i) plane and the volume closed at x1
+  (`swarm/M88/REVIEW.md` verdicts 1, 3-5).
 
 ### I76. Route C's edges on the family over h0 = 3: infinity (Fable's field), then g0 -> 0 (source: M87 PRIOR_ART)
 
@@ -222,7 +231,8 @@ I71 are open ends of a round-10 referee that had no entry. New ideas start at I7
 - First test: a W11ALL twin at W3 g4 (65521, 32 cores; W11ALL took 14 h 08 / 161 GiB at W3 g1, its core line was 2x
   faster at g4). It is calibration only: W11ALL is `[1]` at both primes. It shows whether g carries to three
   parameters. Then each wall run is calibrated with `cal104.py` on two lines (minutes) and sent at g = the median
-  unknown weight and at the lines' pick.
+  unknown weight and at the lines' pick. M88 declined the twin for its lane (decides nothing new; `swarm/M88/result.md`
+  Sec. 5); its price is now known (W11ALL: 14-28 h, Slurm 380 GiB under DMTCP; `swarm/M88/REVIEW.md` verdict 11).
 - State: open (new 26 Nov). Bears on (AX)(i) and on the (ii-a) first target over all of (h0, g0, s0).
 
 ### I94. ET0's plane with the guard squared: the one exception tested on a plane (source: `swarm/M104/result.md` Sec. 5)
@@ -233,8 +243,37 @@ I71 are open ends of a round-10 referee that had no entry. New ideas start at I7
   g = 1, since 25 Nov, checkpointed) decide (i) on h0 = 0 through I39. A z -> z^2 twin of the plane tests whether
   the exception holds on a plane, and may finish first.
 - First test: the twin at 65521 (`prof104.py --rekummer --w z=2` on M88's plane input), the same flags and threads
-  as the running plane (cluster).
+  as the running plane (cluster). M88 declined it for its lane (its ETL lines preferred the plain weighting;
+  `swarm/M88/result.md` Sec. 5).
 - State: open (new 26 Nov; the orchestrator's call: it competes with the running ET0 planes for memory).
+
+### I95. (i) on the guard plane h0 = 0 at stage 11 by M60's pipeline, not by ET0 (source: `swarm/M88/REVIEW.md` Open ends 2)
+
+- Source: the referee of M88 (26 Nov), from the question what remains of (i) mod p after T3 (only h0 = 0).
+- Idea: Theorem 1 needs (i) at some finite stage (f785685f), so h0 = 0 may be decided at stage 11 like the rest.
+  M88's three-parameter core cannot do it (its pivots carry h0), but `core60.py` on the export `exp60.py 11 0 sym sym`
+  with (h0, g0, s0) = (0, t, u) has 12 monomial pivots in (g0, s0) (guards g0 s0) and leaves 70 rows in 14 unknowns
+  (s1v, s2v, nr2-nr7, ni2-ni7).
+- First test (done by the referee, local, workstation master, 4 threads, level weights s1v 3, s2v 5, nr_k 2k - 2,
+  ni_k 2k - 1): the line (0, 2t - 7, 2 + 11t) `[1]` in 6 s / 0.09 GB (DRL killed at 3 GB); **the whole plane h0 = 0,
+  g0 s0 != 0, `[1]` mod 65521 (149 s, 1.8 GB) and mod 65519 (170 s, 1.8 GB)**, 38714 pairs at both primes, F4 degree
+  21; raw conditions at sample points of h0 = 0 `[1]` by msolve and Singular. Stage <= 10 alone on the plane gave no
+  answer in 900 s / 3.5 GB, and the positive control (stage <= 9 on a line, where C0 has points) did not finish in
+  3 GB: unfinished, not results. Not checked by anyone but the referee who ran it.
+- Next: an independent check (a fresh agent regenerates with the recipe in `swarm/M88/review/ref_runs.txt` Sec. 8 and
+  reruns, or the cluster at both primes) with the positive control on the cluster, then a new part fact under
+  f785685f. With 0ff527cf it gives (i) at stage 11 mod p on all of g0 s0 != 0. Minutes.
+- State: open (first test positive, 26 Nov). To be carried over.
+
+### I96. Route D for (AX0)(i): its three parameters in one weighted run (source: `swarm/M88/result.md` Sec. 8)
+
+- Source: M88 (Sec. 8, first idea).
+- Idea: (AX0)(i) (ea4faafd; (h, s, g_1), stage 10) is the other three-parameter finite statement; the pipeline that
+  decided (i) (monomial-pivot core, covering weighted order, master, PASSIVE, DMTCP) may decide it mod p in one run.
+- First test: build the core with symbolic (h, s, g_1) and check that its pivots are monomials (K59's promoted
+  coordinate may be needed); then one line and one plane on the workstation or the cluster, to price the volume by
+  M88's factors (line -> plane 60-90x, plane -> volume 400-1000x). Hours.
+- State: open (new 26 Nov). To be carried over.
 
 ## Ideas for the (ii-a) first target and Theorem 1's scope at s0 = 0
 
@@ -470,7 +509,8 @@ None carried. The rerun with msolve master and DMTCP that a goal needs (R10 I59)
   F1..F4 is impossible by an identity (2755f7f2; for M67's CORE10 rows through c6e4bc52, CLAIM). On E_T, about p
   F_p-points per rational component meet two conditions (the quadruple) or three (all of stage 10): an expected count
   of order 1/p per prime, so no hit at 21 primes is what the count predicts (heuristic). Overtaken at stage 11 by M88's
-  W11ALL, UNIT with h0, g0, s0 symbolic mod 65521 (CLAIM; `rounds/R11/JOBS.md`). (ii-a)'s half not addressed (I87).
+  W11ALL, UNIT with h0, g0, s0 symbolic mod 65521 and 65519 (0ff527cf, CLAIM, cluster-result checked;
+  `swarm/M88/REVIEW.md` verdict 1). (ii-a)'s half not addressed (I87).
   Not to be carried over.
 
 ### U28. The stage-10 rows on E_T(R) scale like g^2/|h| (source: R10 U28)
@@ -642,3 +682,20 @@ None carried. The rerun with msolve master and DMTCP that a goal needs (R10 I59)
 - Why it matters: a rule that predicts g would replace the two-weight plane runs of K70; ET0 is the case to explain.
 - State: unexplained. Low priority: two plane twins cost less than the analysis. Not to be carried over unless a
   run's weight choice comes to depend on it.
+
+### U42. The third parameter direction cost 5x more than the second (source: `swarm/M88/result.md` Sec. 3, 8)
+
+- Observation (measured, one run each): on (i)'s stage-11 core, line -> plane cost 60-90x in time and 20-40x in
+  memory, plane -> volume about 410x and 50x on the same build (about 1000x across builds). On (ii-a)'s chart AN the
+  second direction already cost 580-700x.
+- Why it matters: it is the only data for pricing a fourth direction ((AX_p), I93); a rule (e.g. the volume's F4
+  degree 28 against the plane's 19-21) would turn M88's heuristic 230-460 days into an estimate.
+- State: unexplained. Not to be carried over unless a four-parameter run is planned.
+
+### U43. ET0's e3_3-pivots are exactly 24 e3_3 - 1, 32 e3_3 - 1 and 280 e3_3 - 11 (source: `swarm/M88/result.md` Sec. 7, 8)
+
+- Observation (exact): in M70's odd core at h = 0 five kernel coordinates have pivots c g^a s^b (24 e3_3 - 1) or
+  (32 e3_3 - 1) (rows 1, 3, 5, 8, 10), row 6 has 280 e3_3 - 11, and row 0's w0 coefficient is
+  c s (g s + 4 s^2 + 4 e3_3).
+- Why it matters: these values split ET0 into cheap charts (M88); a reason might give the same split on other strata.
+- State: unexplained. Not to be carried over (understanding only; no decision depends on it).

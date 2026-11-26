@@ -1,0 +1,300 @@
+Referee of M88: local runs of the review (26 Nov 2026, workstation, cores 4-7, every run through swarm/sw run M88).
+Scratch paths shortened to SCR/. msolve: the workstation's admitted master build (~/opt/msolve-master-ws, M91 PASS).
+
+== 1. gen3.sh 65521 SCR/t3 (from an empty directory; T3's generator) and gen3.sh 65519 SCR/t3 (export reused)
+EXPORTED L=11 (sym,sym,sym): 87 conditions, 31 variables, 101.8s -> raw_L11_sss.json.tmp
+raw sha256 5ea8f2d269ec90353d9b3726877c761a57c23e9af439735e82b4bd7e69771f31
+core: 52 polys in ['s1v', 'nr2', 'nr3', 'ni2', 'ni3'] + ['t', 'u', 'v']; tdeg [15, 15, 15, 20, 16, 12, 17, 16, 22, 20, 16, 21, 25, 22, 16, 18, 23, 22, 21, 16, 13, 28, 25, 22, 28, 21, 31, 28, 26, 23, 1
+specialised: 52 polys in ['s1v', 'nr2', 'nr3', 'ni2', 'ni3', 't', 'u']; tdeg [10, 11, 12, 13, 14, 15, 17, 19, 20, 21, 23, 25, 28]
+specialised: 52 polys in ['s1v', 'nr2', 'nr3', 'ni2', 'ni3', 't']; tdeg [10, 11, 12, 13, 14, 15, 17, 19, 20, 21, 23, 25, 28]
+input w11all_65521.ms: 52 polys, tdeg max 34, 1229379 terms, 36.8 MB (15.6s)
+input w11allp_65521.ms: 52 polys, tdeg max 34, 471585 terms, 12.7 MB (4.9s)
+input w11alll_65521.ms: 52 polys, tdeg max 34, 121553 terms, 2.9 MB (1.3s)
+core: 51 polys in ['s1v', 'nr2', 'nr3', 'ni2', 'ni3'] + ['t', 'u']; tdeg [12, 11, 14, 12, 9, 17, 11, 14, 15, 12, 17, 16, 19, 17, 13, 14, 15, 16, 11, 10, 21, 19, 17, 22, 20, 16, 24, 21, 20, 18, 14, 24,
+core: 50 polys in ['s1v', 'nr2', 'nr3', 'ni2', 'ni3'] + ['t']; tdeg [16, 11, 16, 9, 12, 16, 11, 17, 16, 12, 20, 13, 14, 17, 19, 18, 17, 16, 11, 10, 20, 16, 22, 25, 16, 25, 21, 18, 14, 22, 22, 21, 18, 
+input w11s2_65521.ms: 51 polys, tdeg max 27, 566259 terms, 14.8 MB (6.2s)
+input w11s2l_65521.ms: 50 polys, tdeg max 27, 131094 terms, 3.1 MB (1.4s)
+w11all_65521.ms: WARN: duplicate-polynomial x1
+w11allp_65521.ms: WARN: duplicate-polynomial x1
+w11alll_65521.ms: WARN: duplicate-polynomial x1
+w11s2_65521.ms: WARN: duplicate-polynomial x1
+w11s2l_65521.ms: WARN: duplicate-polynomial x1
+5 files: 0 with errors, 5 with warnings only, 0 clean
+2e0d72b8faac39f0ce8ccdd61994ef8e05cce13733116130e06aab567b9a9717  w11all_65521.ms
+842fc11e60b1b2e35b12b4fe71f47fb062f7e8093f21510afb730fb9fc7a73a8  w11allp_65521.ms
+0897fd379453df314057716cde6cba16f90cd50635d4c51db9da4392aa52cb68  w11alll_65521.ms
+aa262267b16aac1be68e8b4810f9b45ffeb67f8db6896dda76fd6d3429f598e2  w11s2_65521.ms
+43b9711c7266d4e3517a1e90f990f5b8a7911129c05211ff10c0375d23809697  w11s2l_65521.ms
+input hashes as tested on the workstation (all, allp, alll, s2, s2l): OK
+runsh: rc=0 seconds=318.1
+--- 65519
+input w11all_65519.ms: 52 polys, tdeg max 34, 1229374 terms, 36.8 MB (14.7s)
+input w11allp_65519.ms: 52 polys, tdeg max 34, 471577 terms, 12.7 MB (4.9s)
+input w11alll_65519.ms: 52 polys, tdeg max 34, 121551 terms, 2.9 MB (1.3s)
+input w11s2_65519.ms: 51 polys, tdeg max 27, 569306 terms, 14.8 MB (6.0s)
+input w11s2l_65519.ms: 50 polys, tdeg max 27, 132228 terms, 3.1 MB (1.4s)
+99d7d4b05a89baf7f6dce4f8bd0292bee8f161fd04c42f466e68a17585af753e  w11all_65519.ms
+17352d7766476bda897ee75c6fdc73c013f85e7d191d2dfb4cad59c68f07de0e  w11allp_65519.ms
+e95d82b627efd366a94b1dad249efb88b4f9de7b64c1984666b13c550081b4c6  w11alll_65519.ms
+83ffb0cd97e8f94ca02b62cd67982a0d127d59ae377d253c35fccf3b993e7d28  w11s2_65519.ms
+48fd88d4bf94280d54e52d51cce21315309788be7ab1391da24b560abaef6f5f  w11s2l_65519.ms
+input hashes as tested on the workstation (all, allp, alll, s2, s2l): OK
+runsh: rc=0 seconds=212.4
+
+== 2. exact export vs mod-p exporter at 65519 (exp60.py 11 sym sym sym ... 65519; swarm/M60/cmp_exp.py)
+EXPORTED L=11 (sym,sym,sym): 87 conditions, 31 variables, 88.4s -> SCR/t3/rawp_L11_sss_65519.json
+compared 87 conditions: 0 differ
+
+== 3. gen.sh 65519 SCR/t1 (T1's generator, empty directory) and the plane w11h3_65519.ms on the workstation
+EXPORTED L=11 (3,sym,sym): 86 conditions, 30 variables, 51.4s -> raw_L11_3ss.json.tmp
+raw sha256 e29f59d1594f70407e76a1cb4dfbd6dffcebf1e8968945f503d4077ebde5685c
+core: 50 polys in ['s1v', 'nr2', 'nr3', 'ni2', 'ni3'] + ['t', 'u']; tdeg [13, 12, 16, 13, 10, 12, 16, 19, 13, 17, 21, 19, 14, 14, 17, 17, 17, 12, 11, 22, 21, 19, 22, 19, 17, 25, 22, 21, 19, 14, 25, 22
+core: 53 polys in ['s1v', 'nr2', 'nr3', 'ni2', 'ni3'] + ['t']; tdeg [12, 12, 17, 10, 13, 13, 13, 12, 19, 17, 12, 19, 17, 21, 19, 14, 14, 20, 19, 17, 13, 11, 21, 23, 19, 25, 17, 25, 23, 21, 19, 14, 21,
+input w11h3_65519.ms: 50 polys, tdeg max 27, 435078 terms, 11.4 MB (4.6s)
+input w11h3l_65519.ms: 53 polys, tdeg max 28, 124402 terms, 2.9 MB (1.3s)
+w11h3_65519.ms: WARN: duplicate-polynomial x2
+2 files: 0 with errors, 1 with warnings only, 1 clean
+f85dbd2ea5ad7fcab3c5ac671903948d320cbf79d029213dc64b40282f430303  w11h3_65519.ms
+8611574d6a439863102a53256103f143fa59d3d0a065af966a2b8a703c7e0e87  w11h3l_65519.ms
+input hashes as tested on the workstation (plane, line): OK
+runsh: rc=0 seconds=109.2
+input w11h3_65519.ms sha256 f85dbd2ea5ad7fcab3c5ac671903948d320cbf79d029213dc64b40282f430303
+answer unit (); 516.7 s; maxrss 4.10 GB; UNIT (g2, 1 elements); input sha256 f85dbd2ea5ad7fca; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 516.7 s; peak 4.10 GB
+---------- COMPUTATIONAL DATA -----------
+size of basis                     1
+#terms in basis                   1
+#pairs reduced                46172
+#GM criterion             726068752
+#redundant elements           38108
+#rows reduced                 92547
+#zero reductions               8215
+max. matrix data              22304 x 69555 (7.252%)
+max. symbolic hash table size  2^19
+
+== 4. pointcheck.py on T3's core: 65521 (3 points, seed 881) and 65519 (2 points, seed 884); pivots and guards
+raw raw_L11_sss.json: 87 conditions in 31 names (4.3s)
+core core3_65521.pkl: 52 polys in ['s1v', 'nr2', 'nr3', 'ni2', 'ni3', 't', 'u', 'v']; guards ['v', 't', 'u']; pivots 22, all parameter monomials: True
+  pivot a2v (stage 5): 8*v
+  pivot s2v (stage 7): 256*t*v
+  pivot a3v (stage 6): 65431*t*u*v^2
+  pivot nr4 (stage 7): 1442*t^2*v^2
+  pivot s3v (stage 8): 17308*t^3*v^2
+  pivot a4v (stage 7): 4852*t^3*v^3
+  pivot ni4 (stage 7): 23857*t^3*u*v^2
+  pivot nr5 (stage 9): 16538*t^4*u*v^3
+  pivot s4v (stage 9): 63507*t^5*u*v^3
+  pivot a5v (stage 8): 34991*t^5*u*v^4
+  pivot ni5 (stage 8): 34059*t^5*u^2*v^3
+  pivot nr6 (stage 9): 50263*t^6*u^2*v^4
+  pivot s5v (stage 10): 42998*t^7*u^2*v^4
+  pivot a6v (stage 9): 65041*t^7*u^2*v^5
+  pivot ni6 (stage 9): 62321*t^7*u^3*v^4
+  pivot nr7 (stage 10): 63025*t^8*u^3*v^5
+  pivot s6v (stage 11): 8418*t^9*u^3*v^5
+  pivot a7v (stage 10): 45669*t^9*u^3*v^6
+  pivot ni7 (stage 11): 61497*t^9*u^4*v^5
+  pivot nr8 (stage 11): 27464*t^10*u^4*v^6
+  pivot a8v (stage 11): 25285*t^10*u^4*v^7
+  pivot s7v (stage 11): 25092*t^10*u^5*v^6
+== point 0: (h0, g0, s0) = [43876, 21087, 11183] mod 65521
+   RAW at the point: 87 polys in 28 unknowns
+msolve raw_pt0: unit, 0.5 s, 1395 MB, UNIT (g2, 1 elements); input sha256 961c3e390b7054fe; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.5 s; peak 1; Singular std: unit=1 size=1 dim=-1 (23.0 s)
+   CORE at the point: 52 polys in ['s1v', 'nr2', 'nr3', 'ni2', 'ni3']
+msolve core_pt0: unit, 0.1 s, 1395 MB, UNIT (g2, 1 elements); input sha256 e91d83b37e840575; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.1 s; peak 1; Singular std: unit=1 size=1 dim=-1 (0.3 s)
+msolve wcore_pt0: unit, 0.0 s, 1395 MB, UNIT (g2, 1 elements); input sha256 b31b806b8cb5d933; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 1; Singular std: unit=1 size=1 dim=-1 (0.2 s)
+== point 1: (h0, g0, s0) = [53833, 29334, 42442] mod 65521
+   RAW at the point: 87 polys in 28 unknowns
+msolve raw_pt1: unit, 0.5 s, 1395 MB, UNIT (g2, 1 elements); input sha256 488aacb86c23b82d; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.5 s; peak 1; Singular std: unit=1 size=1 dim=-1 (22.9 s)
+   CORE at the point: 52 polys in ['s1v', 'nr2', 'nr3', 'ni2', 'ni3']
+msolve core_pt1: unit, 0.1 s, 1395 MB, UNIT (g2, 1 elements); input sha256 3b2e29771617294a; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.1 s; peak 1; Singular std: unit=1 size=1 dim=-1 (0.3 s)
+msolve wcore_pt1: unit, 0.0 s, 1395 MB, UNIT (g2, 1 elements); input sha256 e8d6e56ad42f3274; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 1; Singular std: unit=1 size=1 dim=-1 (0.2 s)
+== point 2: (h0, g0, s0) = [59130, 49333, 47180] mod 65521
+   RAW at the point: 87 polys in 28 unknowns
+msolve raw_pt2: unit, 0.5 s, 1395 MB, UNIT (g2, 1 elements); input sha256 707c40f81ef67a37; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.5 s; peak 1; Singular std: unit=1 size=1 dim=-1 (23.1 s)
+   CORE at the point: 52 polys in ['s1v', 'nr2', 'nr3', 'ni2', 'ni3']
+msolve core_pt2: unit, 0.1 s, 1395 MB, UNIT (g2, 1 elements); input sha256 56ec1b5e377d9ffd; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.1 s; peak 1; Singular std: unit=1 size=1 dim=-1 (0.3 s)
+msolve wcore_pt2: unit, 0.0 s, 1395 MB, UNIT (g2, 1 elements); input sha256 db7d5b650077f5bf; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 1; Singular std: unit=1 size=1 dim=-1 (0.2 s)
+done (105.2s)
+--- 65519
+raw raw_L11_sss.json: 87 conditions in 31 names (6.5s)
+core core3_65519.pkl: 52 polys in ['s1v', 'nr2', 'nr3', 'ni2', 'ni3', 't', 'u', 'v']; guards ['v', 't', 'u']; pivots 22, all parameter monomials: True
+  pivot a2v (stage 5): 8*v
+  pivot s2v (stage 7): 256*t*v
+  pivot a3v (stage 6): 65417*t*u*v^2
+  pivot nr4 (stage 7): 30093*t^2*v^2
+  pivot s3v (stage 8): 14969*t^3*v^2
+  pivot a4v (stage 7): 61500*t^3*v^3
+  pivot ni4 (stage 7): 15898*t^3*u*v^2
+  pivot nr5 (stage 9): 29470*t^4*u*v^3
+  pivot s4v (stage 9): 26605*t^5*u*v^3
+  pivot a5v (stage 8): 55821*t^5*u*v^4
+  pivot ni5 (stage 8): 43111*t^5*u^2*v^3
+  pivot nr6 (stage 9): 49279*t^6*u^2*v^4
+  pivot s5v (stage 10): 64911*t^7*u^2*v^4
+  pivot a6v (stage 9): 40006*t^7*u^2*v^5
+  pivot ni6 (stage 9): 22091*t^7*u^3*v^4
+  pivot nr7 (stage 10): 28957*t^8*u^3*v^5
+  pivot s6v (stage 11): 24278*t^9*u^3*v^5
+  pivot a7v (stage 10): 29970*t^9*u^3*v^6
+  pivot ni7 (stage 11): 40091*t^9*u^4*v^5
+  pivot nr8 (stage 11): 25919*t^10*u^4*v^6
+  pivot a8v (stage 11): 18836*t^10*u^4*v^7
+  pivot s7v (stage 11): 9469*t^10*u^5*v^6
+== point 0: (h0, g0, s0) = [54506, 44360, 49990] mod 65519
+   RAW at the point: 87 polys in 28 unknowns
+msolve raw_pt0: unit, 1.2 s, 1395 MB, UNIT (g2, 1 elements); input sha256 0677705552eaac5b; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 1.2 s; peak 1; Singular std: unit=1 size=1 dim=-1 (33.2 s)
+   CORE at the point: 52 polys in ['s1v', 'nr2', 'nr3', 'ni2', 'ni3']
+msolve core_pt0: unit, 0.1 s, 1395 MB, UNIT (g2, 1 elements); input sha256 675cb4473e6d9a4a; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.1 s; peak 1; Singular std: unit=1 size=1 dim=-1 (0.4 s)
+msolve wcore_pt0: unit, 0.0 s, 1395 MB, UNIT (g2, 1 elements); input sha256 57583e888fbcf058; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 1; Singular std: unit=1 size=1 dim=-1 (0.2 s)
+== point 1: (h0, g0, s0) = [6110, 55233, 48477] mod 65519
+   RAW at the point: 87 polys in 28 unknowns
+msolve raw_pt1: unit, 0.9 s, 1395 MB, UNIT (g2, 1 elements); input sha256 c74adbbed918bc55; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.9 s; peak 1; Singular std: unit=1 size=1 dim=-1 (32.8 s)
+   CORE at the point: 52 polys in ['s1v', 'nr2', 'nr3', 'ni2', 'ni3']
+msolve core_pt1: unit, 0.1 s, 1395 MB, UNIT (g2, 1 elements); input sha256 c25fcc9413e9e55a; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.1 s; peak 1; Singular std: unit=1 size=1 dim=-1 (0.3 s)
+msolve wcore_pt1: unit, 0.1 s, 1395 MB, UNIT (g2, 1 elements); input sha256 03226719dff39ead; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.1 s; peak 1; Singular std: unit=1 size=1 dim=-1 (0.2 s)
+done (108.2s)
+
+== 5. Positive control: core60 --stages 5,6,7,8,9 on the three-parameter export (65521), pointcheck at one point
+core: 11 polys in ['s1v', 'nr2', 'nr3', 'ni2', 'ni3'] + ['t', 'u', 'v']; tdeg [15, 15, 15, 20, 16, 12, 17, 16, 22, 20, 16]; terms [1830, 1830, 1830, 8020, 3305, 782, 3093, 2399, 14012, 8020, 3305]; guards ['v', 't', 'u']; pivots [('a2v', 5), ('s2v', 7), ('a3v', 6), ('nr4', 7), ('s3v', 8), ('a4v', 7)
+WROTE SCR/t3/core3_st9_65521.pkl
+raw raw_L11_sss.json: 37 conditions in 31 names (6.3s)
+core core3_st9_65521.pkl: 11 polys in ['s1v', 'nr2', 'nr3', 'ni2', 'ni3', 't', 'u', 'v']; guards ['v', 't', 'u']; pivots 14, all parameter monomials: True
+== point 0: (h0, g0, s0) = [65343, 766, 45554] mod 65521
+   RAW at the point: 37 polys in 20 unknowns
+msolve raw_pt0: basis vdim None, 17.2 s, 231 MB, BASIS (g2, 1404 elements); input sha256 7fc8523fc9afe7c2; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 17.2 s; p; Singular NOT OK (timeout after 900 s (killed))
+   CORE at the point: 11 polys in ['s1v', 'nr2', 'nr3', 'ni2', 'ni3']
+msolve core_pt0: basis vdim 536, 0.1 s, 246 MB, BASIS (g2, 293 elements); input sha256 e4be54d67deaa8aa; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.1 s; pea; Singular std: unit=0 size=293 dim=0 vdim=536 (3.1 s)
+== point 1: (h0, g0, s0) = [42043, 55811, 65012] mod 65521
+(the run was stopped after point 0: Singular on the raw stage<=9 system timed out at 900 s; msolve's raw basis is
+ positive-dimensional: ni6 occurs at stage <= 9 only in a pivot row, so it is free; the core's vdim 536 equals
+ the degree of the stage-9 cover, fact 13abce5a)
+
+== 6. gen_et0.sh 65521 SCR/et0 (T2's generator, empty directory): hashes and the Q-model
+Q-model: 28 even conditions (14443 terms), 521 odd entries (34306 terms), extras ['u0_101', 'u0_110', 'u1_002', 'u1_011', 'u1_020', 'u1_200', 'u2_020', 'u2_200']; largest coefficient 6 digits; primes 
+canonical sha256 of the Q-model: 88ab5152bf3c220a86180645d66bbb375395a7b6a949ec60c1809645600eafc1
+even reduction at h = 0: 11 equations in 10 unknowns ['e3_1', 'e3_2', 'e3_3', 'e4_2', 'e4_3', 'e4_4', 'e5_3', 'e5_4', 'e6_4', 'e6_5']; terms [93, 34, 283, 170, 
+odd elimination at h = 0: 16 monomial pivots [('o3_1', 4, [0, 0]), ('o4_1', -4, [0, 0]), ('o4_0', 192, [0, 1]), ('o5_1', -24, [0, 1]), ('o5_2', 12, [0, 1]), ('o
+input hashes as tested on the workstation: 15 targets OK
+runsh: rc=0 seconds=150.4
+dedb6c7f354335af8057551c6a26490bd74496dbb05df69d61e9247a09f78812  ctle24_plane_w_65521.ms
+1bf3bdbd52a10991d94d8caaa429b29b3535428b6a5953451bff52690d4fb27f  ctle32_plane_w_65521.ms
+7f0b271660f3bbc121d368dd551a082b939a5a37d73f0c0112b78f874eaf7a5a  ctl_gl_drl_65521.ms
+d535583e2117d5683582d6812c93d54f9352cfcd706a492fbb8836de3d779cc7  ctl_gl_w_65521.ms
+3475a5143b68cf67b21dfed3a1cf7a2fe2f7ac71847e65389be7446a9356dd34  ctl_plane_drl_65521.ms
+c32778951c3d514952a06c753dc52cca123b2fa32e831521dcc67bb4400f5fc9  ctl_s2_drl_65521.ms
+42841e8a9e0d574cc39e1443b11bf4f2cf839700935b929f26f462c898bb3ab4  ctl_s2_w_65521.ms
+b68daa5eab2f40faa065a2124f9e304f330abc5734cbd4f99e2a42ba7257cce6  et0e24_gl_w_65521.ms
+82f9b4f53571db9ffcd76d348201f3656d0011d295d38f2c5a9050904c3d7640  et0e24_plane_w_65521.ms
+8f9989652816e26385a6167202a7b8a417cadd99faab0c0f1b4356283b9aaf2f  et0e32_gl_w_65521.ms
+108851e4ae72d5186e992c92b2b1ffa4eab8b0ef6e88fcdb96f87dad07b7e236  et0e32_plane_w_65521.ms
+40ebb621223b5b97f823b587ea3a5b15d0aa4933c0ab1293626a1df4ba708f23  et0_gl_drl_65521.ms
+04445ffc50f9ccffb831df3a3d46fc3ecb639c952be5b2b23e392dacb9a1c321  et0_gl_w_65521.ms
+642fef3361a8da4d60e727d671092330e50e31aeb6889edf0be982ddf904d750  et0m2A_plane_w_65521.ms
+e1a5ad8a85897b0230f30b310fa10abecee9df16d75e69f60740b1447967a101  et0m2B_plane_w_65521.ms
+a70b76e9851acca6343568719b15c8bfde18e3ac642387c10f89a31231e8b187  et0m_gl_w_65521.ms
+4498cdc2f56c6d997c2416f8180527856c1ec5123a6f46eec4fab631921f41f1  et0m_plane_w_65521.ms
+13ec0f87a24119d0ae06d5c2c370574f5e33596ddf4939bf42dfef1c9531c581  et0_plane_drl_65521.ms
+84800ed538f385e5254464057a0073af4768195c6fa95e4259da4c7738255ac6  et0_plane_w_65521.ms
+7b0d1eb3057e36327728cf3afe2c0e08768fc186c7d19c14fe885870e2dc8f8d  et0_s2_drl_65521.ms
+5444d8960bb9b6a2e1229c21af92b8a8861474485b183f4771ccbeb8227cebc7  et0_s2_w_65521.ms
+a7a8fb150fe5b31dcb36cea4a4865bbf3892d9828609cc6b860d7d9ed44b409f  et0_s2_wp_65521.ms
+
+== 7. et0pts.py 65521 2 883 (ET0 and the four charts at two random points of h0 = 0, weighted as gate_inputs.sh)
+point 0 (g, s) = (36451, 7080) mod 65521: pt0_ET0_full unit (24 eq, 21 unk, 0.8 s); pt0_ET0_e24 unit (24 eq, 20 unk, 0.0 s); pt0_ET0_e32 unit (24 eq, 20 unk, 0.0 s); pt0_ET0_main2A unit (18 eq, 15 unk, 0.2 s); pt0_ET0_main2B unit (19 eq, 15 unk, 0.0 s); pt0_control_full unit (12 eq, 11 unk, 0.0 s)
+point 1 (g, s) = (10835, 21600) mod 65521: pt1_ET0_full unit (24 eq, 21 unk, 0.8 s); pt1_ET0_e24 unit (24 eq, 20 unk, 0.0 s); pt1_ET0_e32 unit (24 eq, 20 unk, 0.0 s); pt1_ET0_main2A unit (18 eq, 15 unk, 0.2 s); pt1_ET0_main2B unit (19 eq, 15 unk, 0.0 s); pt1_control_full unit (12 eq, 11 unk, 0.1 s)
+
+== 8. The guard plane h0 = 0 at stage 11 (the referee's first test, R11 I95; swarm/M88/review/h0test.sh, h0plane.sh, h0st.sh, runsh.py)
+recipe: exp60.py 11 0 sym sym RAW; core60.py RAW P - t u CORE --order lin [--stages ...];
+        ms60.py CORE TAG --wsub s1v=3,s2v=5,nr2=2,nr3=4,nr4=6,nr5=8,nr6=10,nr7=12,ni2=3,ni3=5,ni4=7,ni5=9,ni6=11,ni7=13 --write-only 1;
+        msrun.py TAG.ms 44 300 4 <timeout>  (-g 2 -l 44 -m 300, 4 threads)
+EXPORTED L=11 (0,sym,sym): 85 conditions, 30 variables, 26.5s -> SCR/h0/raw_L11_0ss.json
+raw sha256 f33e0798ffd46da696488cc85be974f128c2c7dcc7c5d2c4bbbd090fa0a6617d
+core: 70 polys in ['s1v', 's2v', 'nr2', 'nr3', 'nr4', 'nr5', 'nr6', 'nr7', 'ni2', 'ni3', 'ni4', 'ni5', 'ni6', 'ni7'] + ['t', 'u']; guards ['u', 't']; pivots [('a2v', 5), ('a3v', 6), ('a4v', 7), ('s3v', 9), ('a5v', 9), ('s4v', 9), ('a6v', 10), ('s5v', 10), ('a7v', 10), ('s6v', 10), ('a8v', 11), ('s7v', 11)] (7.1s)
+core: 70 polys in ['s1v', 's2v', 'nr2', 'nr3', 'nr4', 'nr5', 'nr6', 'nr7', 'ni2', 'ni3', 'ni4', 'ni5', 'ni6', 'ni7'] + ['t']; guards ['t + 23826', 't + 32757']; pivots [('a2v', 5), ('a3v', 6), ('a4v', 7), ('s3v', 7), ('a5v', 8), ('s4v', 8), ('a6v', 9), ('s5v', 9), ('a7v', 11), ('s6v', 10), ('a8v', 11), ('s7v', 11)] (7.4s)
+runsh: rc=0 seconds=49.8
+--- pivots and guards of the plane core at 65521 (pointcheck.py header)
+core core_h0_65521.pkl: 70 polys in ['s1v', 's2v', 'nr2', 'nr3', 'nr4', 'nr5', 'nr6', 'nr7', 'ni2', 'ni3', 'ni4', 'ni5', 'ni6', 'ni7', 't', 'u']; guards ['u', 't']; pivots 12, all parameter monomials:
+  pivot a2v (stage 5): 8*u
+  pivot a3v (stage 6): 1536*t*u^2
+  pivot a4v (stage 7): 56881*u^3
+  pivot s3v (stage 9): 53174*t*u^2
+  pivot a5v (stage 9): 39224*t*u^4
+  pivot s4v (stage 9): 44255*t^2*u^3
+  pivot a6v (stage 10): 25602*t^2*u^5
+  pivot s5v (stage 10): 22647*t^3*u^4
+  pivot a7v (stage 10): 52136*t^3*u^6
+  pivot s6v (stage 10): 12445*t^4*u^5
+  pivot a8v (stage 11): 13025*t^4*u^7
+  pivot s7v (stage 11): 38511*t^5*u^6
+--- the line (0, 2t - 7, 2 + 11t), 65521: level weights, then DRL
+input h0l_wlev_65521.ms sha256 342437ca963ed8bc776190cff4805c170492edbd7f6fcd5bd5d801ec855de5cf
+answer unit (); 6.2 s; maxrss 0.09 GB; UNIT (g2, 1 elements); input sha256 342437ca963ed8bc; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 6.2 s; peak 0.09 GB
+input h0l_drl_65521.ms sha256 8ab1d6a23a15f20bc4d9d2bd1d8ffe46b7286d99071bc12a77dc45c4002d809e
+Terminated                 "${wrap[@]}" taskset -c "$cores" timeout "$t" "$py" "$@"
+(DRL: the run's scope was stopped at the 3 GB cap within about a minute: unfinished, not a result)
+--- the plane h0 = 0, 65521
+input h0p_wlev_65521.ms sha256 f508553aa1a0abd844dc7343bb11cfbaba809f98fa659e9e9a15540e4c067f7e
+answer unit (); 148.7 s; maxrss 1.79 GB; UNIT (g2, 1 elements); input sha256 f508553aa1a0abd8; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 148.7 s; peak 1.79 GB
+#pairs reduced                38714
+max. matrix data              34068 x 61364 (2.099%)
+No solution
+--- the plane h0 = 0, 65519
+raw sha256 f33e0798ffd46da696488cc85be974f128c2c7dcc7c5d2c4bbbd090fa0a6617d
+core: 70 polys in ['s1v', 's2v', 'nr2', 'nr3', 'nr4', 'nr5', 'nr6', 'nr7', 'ni2', 'ni3', 'ni4', 'ni5', 'ni6', 'ni7'] + ['t', 'u']; ... guards ['u', 't']; pivots [('a2v', 5), ('a3v', 6), ('a4v', 7), ('s3v', 9), ('a5v', 9), ('s4v', 9), ('a6v', 10), ('s5v', 10), ('a7v', 10), ('s6v', 10), ('a8v', 11), (
+input h0p_wlev_65519.ms: 70 polys, tdeg max 26, 269936 terms, 7.4 MB (4.1s)
+1 files: 0 with errors, 1 with warnings only, 0 clean
+    warning  duplicate-polynomial     1 files
+input h0p_wlev_65519.ms sha256 03f243130bfa99b7a80205cbd4cbe6e568b4f737aa01ffddcbb3ca8d3c932762
+answer unit (); 169.5 s; maxrss 1.79 GB; UNIT (g2, 1 elements); input sha256 03f243130bfa99b7; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 169.5 s; peak 1.79 GB
+runsh: rc=0 seconds=187.2
+#pairs reduced                38714
+max. matrix data              34065 x 61361 (2.099%)
+No solution
+--- pointcheck.py on the plane core at two points (0, g0, s0) mod 65521 (seed 885)
+== point 0: (h0, g0, s0) = [0, 28468, 62108] mod 65521
+   RAW at the point: 85 polys in 28 unknowns
+msolve raw_pt0: unit, 0.4 s, 592 MB, UNIT (g2, 1 elements); input sha256 dcdce57743823c1f; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.4 s; peak 0; Singular std: unit=1 size=1 dim=-1 (23.6 s)
+   CORE at the point: 70 polys in ['s1v', 's2v', 'nr2', 'nr3', 'nr4', 'nr5', 'nr6', 'nr7', 'ni2', 'ni3', 'ni4', 'ni5', 'ni6', 'ni7']
+msolve core_pt0: unit, 0.3 s, 592 MB, UNIT (g2, 1 elements); input sha256 a7adf8d5770dd804; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.3 s; peak 0; Singular std: unit=1 size=1 dim=-1 (14.7 s)
+msolve wcore_pt0: unit, 0.2 s, 592 MB, UNIT (g2, 1 elements); input sha256 6245dcf26b4a031d; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.2 s; peak 0; Singular std: unit=1 size=1 dim=-1 (1.3 s)
+== point 1: (h0, g0, s0) = [0, 53375, 3251] mod 65521
+   RAW at the point: 85 polys in 28 unknowns
+msolve raw_pt1: unit, 1.5 s, 592 MB, UNIT (g2, 1 elements); input sha256 a4a26e77c3444d8d; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 1.5 s; peak 0; Singular std: unit=1 size=1 dim=-1 (26.0 s)
+   CORE at the point: 70 polys in ['s1v', 's2v', 'nr2', 'nr3', 'nr4', 'nr5', 'nr6', 'nr7', 'ni2', 'ni3', 'ni4', 'ni5', 'ni6', 'ni7']
+msolve core_pt1: unit, 0.3 s, 592 MB, UNIT (g2, 1 elements); input sha256 0c5869f2ba6f7b1e; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.3 s; peak 0; Singular std: unit=1 size=1 dim=-1 (15.1 s)
+msolve wcore_pt1: unit, 0.1 s, 592 MB, UNIT (g2, 1 elements); input sha256 1aa9218ab184d60b; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.1 s; peak 0; Singular std: unit=1 size=1 dim=-1 (1.8 s)
+--- stage <= 10 only (core60 --stages 5,...,10) on the plane h0 = 0, 65521
+core: 40 polys in ['s1v', 's2v', 'nr2', 'nr3', 'nr4', 'nr5', 'nr6', 'ni2', 'ni3', 'ni4', 'ni5', 'ni6'] + ['t', 'u']; ... guards ['u', 't']; pivots [('a2v', 5), ('a3v', 6), ('a4v', 7), ('s3v', 9), ('a5v', 9), ('s4v', 9), ('a6v', 10), ('s5v', 10), ('a7v', 10), ('s6v', 10)] (4.4s)
+input h0p10_65521.ms: 40 polys, tdeg max 22, 61469 terms, 1.6 MB (1.8s)
+input h0p10_65521.ms sha256 7598ae42c173ebe1dd8ad7eab70584aa3511b9bf806a3125ace81ac68738a746
+answer no answer (timeout after 900 s (killed)); 900.3 s; maxrss 3.52 GB; NO ANSWER (timeout after 900 s (killed)); input sha256 7598ae42c173ebe1; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 900.3 s; peak 3.52 GB
+runsh: rc=3 seconds=909.7
+--- positive control attempt: stage <= 9 on the line (0, 2t - 7, 2 + 11t), 65521, -l 2
+core: 24 polys in ['s1v', 's2v', 'nr2', 'nr3', 'nr4', 'nr5', 'ni2', 'ni3', 'ni4', 'ni5'] + ['t']; ... guards ['t + 23826', 't + 32757']; pivots [('a2v', 5), ('a3v', 6), ('a4v', 7), ('s3v', 7), ('a5v', 8), ('s4v', 8), ('a6v', 9), ('s5v', 9)] (2.5s)
+input h0l9_65521.ms: 24 polys, tdeg max 18, 12874 terms, 0.3 MB (0.5s)
+input h0l9_65521.ms sha256 64cd0ef9eed279ae583d5e93c553a5c73a8311de6b3a030977bb91b910e4346b
+Terminated                 "${wrap[@]}" taskset -c "$cores" timeout "$t" "$py" "$@"
+(stopped at the 3 GB cap after about 14 min, F4 degree 28 with matrices to 105811 x 112610: unfinished)
+
+== 9. Guards and pivots of the regenerated T1 and T3 cores (pickles of sections 1 and 3), and the inputs' guard rows
+core_h3_65519.pkl exprs ('-', 't', 'u') guards ['u', 't'] pivots [('s2v', '96'), ('a2v', '8*u'), ('a3v', '49101*t*u^2'
+), ('nr4', '60811*u^2'), ('s3v', '45677*u^2'), ('a4v', '65088*u^3'), ('ni4', '20306*t*u^2'), ('nr5', '64330*t*u^3'), (
+'s4v', '31681*t*u^3'), ('a5v', '6375*t*u^4'), ('ni5', '34534*t^2*u^3'), ('nr6', '20368*t^2*u^4'), ('s5v', '51698*t^2*u
+^4'), ('a6v', '48234*t^2*u^5'), ('ni6', '44653*t^3*u^4'), ('nr7', '32765*t^3*u^5'), ('s6v', '56794*t^3*u^5'), ('a7v', 
+'48920*t^3*u^6'), ('ni7', '57161*t^4*u^5'), ('nr8', '35789*t^4*u^6'), ('a8v', '55757*t^4*u^7'), ('s7v', '12346*t^5*u^6
+')]
+core3_65521.pkl exprs ('t', 'u', 'v') guards ['v', 't', 'u'] pivots [('a2v', '8*v'), ('s2v', '256*t*v'), ('a3v', '6543
+1*t*u*v^2'), ('nr4', '1442*t^2*v^2'), ('s3v', '17308*t^3*v^2'), ('a4v', '4852*t^3*v^3'), ('ni4', '23857*t^3*u*v^2'), (
+'nr5', '16538*t^4*u*v^3'), ('s4v', '63507*t^5*u*v^3'), ('a5v', '34991*t^5*u*v^4'), ('ni5', '34059*t^5*u^2*v^3'), ('nr6
+', '50263*t^6*u^2*v^4'), ('s5v', '42998*t^7*u^2*v^4'), ('a6v', '65041*t^7*u^2*v^5'), ('ni6', '62321*t^7*u^3*v^4'), ('n
+r7', '63025*t^8*u^3*v^5'), ('s6v', '8418*t^9*u^3*v^5'), ('a7v', '45669*t^9*u^3*v^6'), ('ni7', '61497*t^9*u^4*v^5'), ('
+nr8', '27464*t^10*u^4*v^6'), ('a8v', '25285*t^10*u^4*v^7'), ('s7v', '25092*t^10*u^5*v^6')]
+core3_65519.pkl exprs ('t', 'u', 'v') guards ['v', 't', 'u'] pivots [('a2v', '8*v'), ('s2v', '256*t*v'), ('a3v', '6541
+7*t*u*v^2'), ('nr4', '30093*t^2*v^2'), ('s3v', '14969*t^3*v^2'), ('a4v', '61500*t^3*v^3'), ('ni4', '15898*t^3*u*v^2'),
+ ('nr5', '29470*t^4*u*v^3'), ('s4v', '26605*t^5*u*v^3'), ('a5v', '55821*t^5*u*v^4'), ('ni5', '43111*t^5*u^2*v^3'), ('n
+r6', '49279*t^6*u^2*v^4'), ('s5v', '64911*t^7*u^2*v^4'), ('a6v', '40006*t^7*u^2*v^5'), ('ni6', '22091*t^7*u^3*v^4'), (
+'nr7', '28957*t^8*u^3*v^5'), ('s6v', '24278*t^9*u^3*v^5'), ('a7v', '29970*t^9*u^3*v^6'), ('ni7', '40091*t^9*u^4*v^5'),
+ ('nr8', '25919*t^10*u^4*v^6'), ('a8v', '18836*t^10*u^4*v^7'), ('s7v', '9469*t^10*u^5*v^6')]
+last row of w11h3_65519.ms: 1*zg0*t^2*u^2+65518
+last row of w11all_65521.ms: 1*zg0*t^2*u^2*v^2+65520
+last row of w11all_65519.ms: 1*zg0*t^2*u^2*v^2+65518

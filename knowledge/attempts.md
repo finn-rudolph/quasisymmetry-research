@@ -1,4 +1,4 @@
-Last updated 2026-11-26 17:15 by the referee of M104 (Claude Opus 5.5)
+Last updated 2026-11-26 18:07 by the referee of M88 (Claude Opus 5.5)
 
 # Knowledge base: ledger of attempts per open statement
 
@@ -345,30 +345,41 @@ by that explicit set ([[30948700|Theorem 1, container form: (AX)(i) replaced by 
   Stopped: deliverables met. Scope: one (i) plane (stage 11, 65521/65519); E_T's forms have no covering vector
   (K63), and no three-parameter run and no ET0 plane has run with g > 1. Open: the runs K18 and K63 call the wall,
   guard-weighted (R11 I93), ET0's plane with z^2 (I94). K70; `swarm/M104/result.md`, `REVIEW.md`.
+- M88 (round 11, Opus; target lane; Route D at stage 11): M60's stage-11 core, covering weighted order, msolve master
+  under DMTCP on the cluster. Outcome: the plane h0 = 3 `[1]` at both primes in 3-6 min / 5 GB (a second solver for
+  [[97c10cc1|(AX)(i) at stage 11 on the plane h0 = 3 (X38)]]), the plane s0 = 2 likewise, and **all of h0 g0 s0 != 0 in
+  one run per prime** (14 h 08 / 27 h 33, 161 GiB; [[0ff527cf|(AX)(i) at stage 11 on h0 g0 s0 != 0 (M88)]], CLAIM,
+  cluster-result checked). Stopped: deliverables met. Scope: stage 11, 65521 / 65519, h0 g0 s0 != 0 (g0 = 0, s0 = 0
+  lie outside (i)); not over Q, one exporter. Price per direction: K63. `swarm/M88/result.md`, `REVIEW.md`.
 - Guard locus h0 = 0: AXh0 (M27, ran in round 7, stage 10, 65521): no answer in 22 h at 70 GB; M31 H9 (stage 9 on
   h0 = 0, 65521 only): H9i timeout at 5 h 33 min, 68 GB, the (ii-a) parts OOM-killed at 128 GB; M51's h0 = 0 core (41
   equations in 12 unknowns): degree-12 wall at 3 GB; census only (M41); M64's count: functions from stage 7, stage 9
   empty over a generic point of the plane (CLAIM; I23); M70: by M40 Theorem 2, (i) on h0 = 0 follows from the
   inconsistency of ET0 (E_T at h = 0 in M70's exact h = 0 chart, 24 equations in 23 unknowns; every F_31-rational
   invariant stage-9 jet over h = 0 is rigid, CLAIM): locally F4 degree 9 at 3 GB; M70/ET_H0 at 65521 and 65519 and its
-  control (the even core alone): no answer at 80000 s (F4 degree 10-12, 74-130 GB; job logs). s0 = -2h0, g0 = 8h0,
+  control (the even core alone): no answer at 80000 s (F4 degree 10-12, 74-130 GB; job logs). M88 (round 11): ET0
+  weighted (lines in minutes; DRL's generic line OOM at 190 GB) and split exactly by e3_3 into four charts: e3_3 =
+  1/24, 1/32 `[1]` on the plane at both primes, main2B at 65521 (CLAIM, checked); main2A and the full ET0 were running
+  at the lane's end (`swarm/M88/result.md` Sec. 4, `REVIEW.md` verdicts 6-9). The referee of M88: the same plane at
+  stage 11 by core60 on (0, g0, s0) (70 rows, 14 unknowns, monomial pivots) `[1]` at both primes in 2.5-3 min locally
+  (unchecked; R11 I95; `swarm/M88/REVIEW.md` Open ends 2). s0 = -2h0, g0 = 8h0,
   16h0 + g0 = 0 are not guards of CORE10 and need no run once it is decided ([[73f54d5f|(AX)(i)]]).
-- Not tried: CORE10's split charts or the weighted order on the cluster; X38's certificate route at stage 10; a second
-  exporter on X38's conic (another plane: closed by the user, 22 Nov; over F_p(h0): walled, M69); a weighted-F4 line
-  test of core[0..4] + core[5, 6, 8, 9] against the full CORE10 (M67's option, not run; R10 IDEAS I17). Leads in
-  `rounds/R9/IDEAS.md`, tried in round 9 without a route: I1 (X39), I2 (partly), I4 (X38: one plane at stage 11 mod p),
-  I5 (nothing lighter than the five functions), I20 (X40), I24 (M67: census, no quadruple zero); set aside: I6. Tried in
-  round 10: I3 (X41, partly: the stage-11 local statement near L), I43 (answered for the constructed points by X41; M75,
-  partly: the v_s0 = 0 half generic exact, escape reduced; left: I49-I52), I50 (M76: worked, the lines exact), I49 (M76,
-  partly: the chart off a finite set F; M80: worked, F decided, 5dcb6653 proved), I42 (M74: no identity), I48 (M77:
-  census, plane on the cluster), I52 (M78: void at generator level), I44 (M79: E_T's sections are far too large for
-  route 1), I56 (M81: stage 10 excludes every certified real point of E_T over h = 1). Open, carried to
-  `rounds/R11/IDEAS.md` with their numbers: I27 (closure at singular fibres), I39 (ET0; I23 merged into it), I56
-  (E_T(R) in D_ell: a uniform bound, the edges; I45, U15 merged), I67 (one principle behind Lemmas E and R), I71 (b)
-  (a lifted rigid point bounds the container); ledger U2 (U12 merged), U5, U28 (U14, U29 merged). Set aside or
-  closed, each with its reason, in `rounds/R10/IDEAS.md`: I17, I18, I25, I26, I28, I29, I40, I58; U3, U10, U11,
-  U17-U20, U23, U24, U26 (I41 answered by M73). New in round 11: I76 (Route C's edges B3 and B2 on the family over
-  h0 = 3, M87's proposal).
+- Not tried: CORE10's split charts or the weighted order on the cluster at stage 10 (M88 decided stage 11); X38's
+  certificate route at stage 10; a second exporter on X38's conic (another plane: closed by the user, 22 Nov; over
+  F_p(h0): walled, M69); a weighted-F4 line test of core[0..4] + core[5, 6, 8, 9] against the full CORE10 (M67's option,
+  not run; R10 IDEAS I17). Leads in `rounds/R9/IDEAS.md`, tried in round 9 without a route: I1 (X39), I2 (partly), I4
+  (X38: one plane at stage 11 mod p), I5 (nothing lighter than the five functions), I20 (X40), I24 (M67: census, no
+  quadruple zero); set aside: I6. Tried in round 10: I3 (X41, partly: the stage-11 local statement near L), I43
+  (answered for the constructed points by X41; M75, partly: the v_s0 = 0 half generic exact, escape reduced; left:
+  I49-I52), I50 (M76: worked, the lines exact), I49 (M76, partly: the chart off a finite set F; M80: worked, F decided,
+  5dcb6653 proved), I42 (M74: no identity), I48 (M77: census, plane on the cluster), I52 (M78: void at generator level),
+  I44 (M79: E_T's sections are far too large for route 1), I56 (M81: stage 10 excludes every certified real point of E_T
+  over h = 1). Open, carried to `rounds/R11/IDEAS.md` with their numbers: I27 (closure at singular fibres), I39 (ET0;
+  I23 merged into it), I56 (E_T(R) in D_ell: a uniform bound, the edges; I45, U15 merged), I67 (one principle behind
+  Lemmas E and R), I71 (b) (a lifted rigid point bounds the container); ledger U2 (U12 merged), U5, U28 (U14, U29
+  merged). Set aside or closed, each with its reason, in `rounds/R10/IDEAS.md`: I17, I18, I25, I26, I28, I29, I40, I58;
+  U3, U10, U11, U17-U20, U23, U24, U26 (I41 answered by M73). New in round 11: I76 (Route C's edges B3 and B2 on the
+  family over h0 = 3, M87's proposal).
 
 ## (AX)(ii-a) first target (no stage-10 jet with nr2 != 0), mod p and over Q
 

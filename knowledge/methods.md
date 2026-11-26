@@ -1,4 +1,4 @@
-Last updated 2026-11-26 17:15 by the referee of M104 (Claude Opus 5.5)
+Last updated 2026-11-26 18:07 by the referee of M88 (Claude Opus 5.5)
 
 # Knowledge base: methods and tools
 
@@ -26,11 +26,13 @@ formats: `qslib/README.md`.
   factor made the special chart cheap but left the generic fibre in the generic chart. Do not resubmit a generic chart
   of a split core as it is; reformulate it (M52 `result.md` Sec. 6-8): in a weighted order (K70) M52's chart AN plane
   gave `[1]` with msolve 0.11.0 at 65521 in 23 h and at 65519 in 37 h (111 GB; M61/IIA10W), and with msolve master
-  at both primes in 6-7 h (M84); cluster-result checked (`swarm/M84/REVIEW.md`, addenda 24-25 Nov).
+  at both primes in 6-7 h (M84); cluster-result checked (`swarm/M84/REVIEW.md`, addenda 24-25 Nov). The same recipe
+  (monomial-pivot core, covering weighted order, master, `-m 300`, DMTCP) decided (AX)(i) at stage 11 with all three
+  parameters symbolic in one run per prime (14 h 08 / 27 h 33, 161 GiB; M88/W11ALL, checked; K63).
 - Evidence: job logs. Source: JOBS files; referee cluster addenda; X35 `toric_equivalence.md`; M26, M27 `result.md`;
-  `swarm/M48/REVIEW.md`, `swarm/M52/REVIEW.md`; `rounds/R10/JOBS.md`, `rounds/R11/JOBS.md` (M61/IIA10W, M84/MPLANE);
-  added 2026-11-18 (extraction from rounds 1-7); rewritten 2026-11-25 by the cluster-result checker of M61/IIA10W
-  65519d
+  `swarm/M48/REVIEW.md`, `swarm/M52/REVIEW.md`; `rounds/R10/JOBS.md`, `rounds/R11/JOBS.md` (M61/IIA10W, M84/MPLANE,
+  M88/W11ALL); `swarm/M88/REVIEW.md` verdict 1; added 2026-11-18 (extraction from rounds 1-7); rewritten 2026-11-25 by
+  the cluster-result checker of M61/IIA10W 65519d; M88's run added 2026-11-26 by the referee of M88
 - Reopen if: an F4 log shows convergence (degree stops growing, matrices shrink).
 
 ### K19. Formulation rules for exact parametric runs
@@ -518,18 +520,20 @@ formats: `qslib/README.md`.
     between the last image and the kill and has a cut line; DMTCP notes "Failed to restore area between saved_break
     and curr_break" at every restore (harmless in both tests).
   - Images are as large as msolve's memory (1.2-4.1 GB on the test line, written in 2-5 s; 132 GB on the IIA10W plane,
-    where Slurm's batch-step peak, 343 GB against msolve's 129 GB, included the image writing: request memory for
-    it); DMTCP renames a complete temporary file over the old image, so a kill during a write keeps the previous one;
+    where Slurm's batch-step peak, 343 GB against msolve's 129 GB, included the image writing; on M88's W11ALL
+    (master, 32 threads) 380 GiB, the request, against msolve's 161 GiB at both primes: request 2.4-2.7x msolve's
+    peak); DMTCP renames a complete temporary file over the old image, so a kill during a write keeps the previous one;
     preemption gives no grace time.
 - Scope: msolve 0.11.0, one input (l1_k24112_p65521, 2f975d23), `-g 2 -l 2 -m 300 -t 4`, Xeon Gold 6230 nodes, two
-  restores; the plane run (M84/PCAPCK, 16 threads) wrote images but needed no restore. Not tested: a restore at plane
-  size, master under DMTCP, a restore that fails half-way (it would end the job with a non-zero status and no done
-  marker; a resubmission tries the same image again).
+  restores; the plane run (M84/PCAPCK, 16 threads) wrote images but needed no restore; master under DMTCP ran 14-28 h
+  at 161 GiB with hourly images and no restore (M88/W11ALL, both primes, `[1]`). Not tested: a restore at plane size
+  or with master, a restore that fails half-way (it would end the job with a non-zero status and no done marker; a
+  resubmission tries the same image again).
 - Evidence: numerical (job logs read by the referee on the cluster). Source: M84 `rounds/R10/algorithms/INFRA.md`
   Sec. 2, `swarm/M84/runs/ckpt_test_slurm.txt`, `ckcont_test_slurm.txt`; `swarm/M84/REVIEW.md` verdict 2;
   `swarm/M84/cluster/msolve_ckpt.sbatch` (header); `rounds/R10/JOBS.md` (ORCH/ckfix, M84/PCAPCK); added 2026-11-23 by
   the referee of M84; rewritten 2026-11-24 by the round-10 close review (the `MSOLVE_VER` sentence: the referee of
-  M91, 2026-11-25)
+  M91, 2026-11-25; master at volume size: the referee of M88, 2026-11-26)
 
 ### K89. OpenMP spin-wait: msolve master at 16 threads ran 12-22x slower on AMD EPYC 7352 nodes; PASSIVE removes it
 - Lesson: with OpenMP's default wait policy, msolve master (v3 build) at 16 threads on AMD EPYC 7352 nodes spent
@@ -849,12 +853,14 @@ formats: `qslib/README.md`.
   line sampling (6 x 1420 lines, 35 s, 1.9 GB each), four resultants of degree 2.2e6 (2 h, 1.9 GB each), residual
   analysis 2 min, the conic by F4 13-15 min and 1.3 GB per prime; a 2000-degree fibre gate stopped the merge although
   the conic shortcut took seconds. Over Q at that size: not tried. Three parameters ((AX)(i), (AX0)(i)): no method
-  yet (`rounds/R8/RESULTS.md` Sec. 2.1); X38's route costs about 100 core-h per plane mod p.
+  over Q (`rounds/R8/RESULTS.md` Sec. 2.1); X38's route costs about 100 core-h per plane mod p, while weighted F4
+  decided (i) at stage 11 mod p on all three parameters in one run of 104-186 core-h (M88, K63), and the plane h0 = 3
+  in 3-6 min.
 - Evidence: exact (M57 Theorems 1, 2, Lemma C; M59 Theorems 1, 2; refereed); X38: lemmas ACCEPTED, the plane CLAIM mod
   two primes. Source: `swarm/M57/theorem.md`, `REVIEW.md`; `swarm/M59/theorem.md`, `REVIEW.md`;
   `swarm/X38/REVIEW.md` (verdicts 4-11), `swarm/X38/cluster/README.md`;
   added 2026-11-19 by the referee of M57; rewritten 2026-11-20 by the round-8 knowledge review and 2026-11-21 by the
-  referee of X38
+  referee of X38; the F4 comparison added 2026-11-26 by the referee of M88
 
 ### K75. Two-parameter projections through a small finite fibre: norms, lengths, proper models, Galois transport
 - Lesson: when guarded linear eliminations (pivots free of the fibre unknowns) and a weighted sign quotient reduce the

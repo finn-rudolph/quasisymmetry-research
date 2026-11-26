@@ -1,4 +1,4 @@
-Last updated 2026-11-26 17:16 by the referee of M104 (Claude Opus 5.5)
+Last updated 2026-11-26 18:05 by the referee of M88 (Claude Opus 5.5)
 
 # Knowledge reviews
 
@@ -778,3 +778,16 @@ P3 and ETL; `swarm/M104/REVIEW.md`). One row per entry touched.
 |---|---|---|---|
 | K70 | M | rewritten from the lane's proposal (title, the guard weight, scale, lines, calibration, the decided planes, Scope, Evidence, Reopen); index line | the guard weight carried to three planes (M104 verdicts 1-3, 5); lines give the sign, not the size or the best g (P3 g8, verdict 6); cross-node times marked (verdict 3) |
 | attempts.md | A | new lines ((AX)(i): M104; (ii-a) first target: M104) | P1 and the wall-run proposals (I93, I94); P3's re-runs of the chart-AN plane |
+
+## Referee of M88 (26 Nov)
+
+By the referee of M88 ((AX)(i) by weighted F4: T1 the plane h0 = 3, T3 all three parameters, T2 ET0; with the
+cluster-result check of its answered jobs; `swarm/M88/REVIEW.md`). One row per entry touched.
+
+| Entry | File | Action | Reason |
+|---|---|---|---|
+| K63 | M | rewritten (title, lesson, scope, evidence, reopen); index line | the wall was 3 GB and DRL: weighted F4 with master decided (i) at stage 11 mod p on planes in minutes and on all three parameters in 14-28 h (verdicts 1-5); the price per direction (verdict 11); h0 = 0 needs its own core (Open ends 2) |
+| K18 | M | scope and evidence: M88's three-parameter run added; index line | the same recipe as (ii-a)'s plane decided a three-parameter core (verdict 1) |
+| K67 | M | scope: three parameters mod p by one F4 run; index line | X38's route against M88's (verdicts 1, 3) |
+| K82 | M | images: 161 GiB msolve -> 380 GiB Slurm peak; master under DMTCP at volume size, no restore; index line | W11ALL logs at both primes (Errors 3) |
+| attempts.md | A | new line ((AX)(i): M88); guard locus h0 = 0: M88's ET0 split and the referee's stage-11 plane | verdicts 1, 6-9; Open ends 2 |
