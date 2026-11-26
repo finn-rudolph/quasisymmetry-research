@@ -1,0 +1,16 @@
+iiaW_65521_l1.ms: 24 equations, prime 65521; unknowns (weight read off) a2v:2 a3v:4 s1v:1 nr2:1 nr3:2; parameters ['h0']; guards ['zt']
+lambda* = 2 (2), set by equation(s) [4]; lambda_c distribution ['1.25', '1.33', '2']; K = ceil(lambda*) = 2
+guard row 23: guard degree 1, unknown degree 2 (as written), parameter degree 6, 19 terms
+L0 the input: 24 equations, lambda* = 2
+  L0  k=1  g=1  UNIT      wall   271.3  cpu     872   5.36 GB  deg 23   zero 32940   rounds 424
+  L0  k=2  g=1  UNIT      wall   124.1  cpu     390   2.46 GB  deg 31   zero 18913   rounds 545
+stage 1: scale 2 (CPU summed over lines: {1: 872.0, 2: 390.0})
+  L0  k=2  g=2  UNIT      wall   191.6  cpu     542   1.46 GB  deg 31   zero 14050   rounds 6130
+  L0  k=2  g=4  UNIT      wall   110.3  cpu     305   0.86 GB  deg 31   zero 16267   rounds 5178
+summary (CPU s summed over 1 line(s); "-" = unfinished on some line):
+  k=1  g=1  872
+  k=2  g=1  390
+  k=2  g=2  542
+  k=2  g=4  305
+PICK: scale 2, guard weight 4 (CPU 305 s; 2.86x against k=1 g=1); lambda* = 2; median unknown weight at the pick 4
+rc=0

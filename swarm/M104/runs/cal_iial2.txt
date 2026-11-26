@@ -1,0 +1,1 @@
+== iial2: cal104.py swarm/M104/scratch/iia/iiaW_65521_AN.ms --par h0,g0 --guard zt --line 31415,9265,35897,9323 --scales 2 --guards 1,2,4,8 --pairs 300 --cap 5.5 --timeout 1200 --noguard

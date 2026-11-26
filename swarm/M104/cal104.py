@@ -27,6 +27,7 @@ usage: swarm/sw run <ID> swarm/M104/cal104.py IN.ms --par t[,u] --guard zg0[,zg1
   --out DIR        inputs, logs, results.jsonl (default swarm/M104/scratch/cal/<tag>)
   --tag NAME       default: the input's basename
   --dry            profile, write the line inputs and variants, no runs
+  --noguard        diagnostic after the pick: the same scale with the guard rows dropped ('g=inf'; never picked)
   --write k,g      write IN itself (the plane) at scale k, guard weight g into DIR/<tag>_k<k>_g<g>.ms (lint + sha256);
                    'pick' = the weights the runs picked
 Prints the weights read off, lambda* and the rows that set it, the guard rows, a table per line (k, g, answer, wall
@@ -142,6 +143,7 @@ def main():
     ap.add_argument('--slack', type=float, default=3.0)
     ap.add_argument('--out', default=''); ap.add_argument('--tag', default='')
     ap.add_argument('--dry', action='store_true'); ap.add_argument('--write', default='')
+    ap.add_argument('--noguard', action='store_true')
     a = ap.parse_args()
     tag = a.tag or os.path.basename(a.inp).rsplit('.', 1)[0]
     out = a.out or os.path.join(HERE, 'scratch', 'cal', tag)
@@ -210,8 +212,15 @@ def main():
         key = (lname, k, g)
         if key in res:
             return res[key]
-        fn = os.path.join(out, '%s_%s_k%d_g%d.ms' % (tag, lname, k, g))
-        info = msolve.write_input(fn, variant(pl, nm, k, g), p, variables=nm, keep_unused=True)
+        fn = os.path.join(out, '%s_%s_k%d_g%s.ms' % (tag, lname, k, g if g else 'inf'))
+        if g:
+            info = msolve.write_input(fn, variant(pl, nm, k, g), p, variables=nm, keep_unused=True)
+        else:   # diagnostic: the guard rows dropped (guard weight 'infinite')
+            gi = {nm.index(names[j]) for j in guard}
+            kv = [j for j in range(len(nm)) if j not in gi]
+            pl0 = [{tuple(e[j] for j in kv): co for e, co in f.items()} for f in variant(pl, nm, k, 1)
+                   if not any(e[j] for e in f for j in gi)]
+            info = msolve.write_input(fn, pl0, p, variables=[nm[j] for j in kv], keep_unused=True)
         if a.dry:
             res[key] = dict(line=lname, k=k, g=g, status='written', file=fn)
             return res[key]
@@ -235,13 +244,13 @@ def main():
             fh.write(json.dumps(d, default=str) + '\n')
         with open(fn[:-3] + '.f4prof.txt', 'w') as fh:
             fh.write(r.summary() + '\n' + prof)
-        if ok and not d['unit']:
+        if ok and not d['unit'] and g:
             print('!! %s k=%d g=%d: NON-UNIT answer (%s): not sound under -l 44; rerun with -l 2 before believing it'
                   % (lname, k, g, r.answer.status))
         if ok:
             best_wall[lname] = min(best_wall.get(lname, 1e18), r.seconds)
-        print('  %-3s k=%-2d g=%-2d %-9s wall %7.1f  cpu %7s  %5.2f GB  deg %-4s zero %-7s rounds %s'
-              % (lname, k, g, 'UNIT' if d['unit'] else ('NONUNIT' if ok else 'unfinished'), r.seconds,
+        print('  %-3s k=%-2d g=%-3s %-9s wall %7.1f  cpu %7s  %5.2f GB  deg %-4s zero %-7s rounds %s'
+              % (lname, k, g if g else 'inf', 'UNIT' if d['unit'] else ('NONUNIT' if ok else 'unfinished'), r.seconds,
                  ('%.0f' % d['cpu']) if d['cpu'] is not None else '-', d['gb'], d['deg'], d['zero'], d['rounds']),
               flush=True)
         res[key] = d
@@ -286,7 +295,7 @@ def main():
         print('dry run: inputs in %s' % out)
         pick = None
     else:
-        allk = sorted({(k, g) for (_, k, g) in res})
+        allk = sorted({(k, g) for (_, k, g) in res if g})
         sc = {kg: score(*kg) for kg in allk}
         fin = [kg for kg in allk if sc[kg] is not None]
         print('summary (CPU s summed over %d line(s); "-" = unfinished on some line):' % len(lines))
@@ -300,6 +309,12 @@ def main():
                      lstar, wmedian(pick[0])))
         else:
             print('PICK: none (no variant finished on every line)')
+    if a.noguard and not a.dry:
+        k0 = pick[0] if pick else max(scales)
+        print('diagnostic: the guard rows dropped (guard weight "infinite"; a [1] here holds on the guard locus too, a '
+              'non-unit answer under -l 44 is not sound and only says that the guard is needed):')
+        for L in lines:
+            run(L, k0, 0)
     if a.write:
         if a.write == 'pick':
             if not pick:
