@@ -1,0 +1,7 @@
+q2ms_sym_sym_p65521.ms: 110 rows without guards, 48 unknowns (48 occur), parameters ['h0', 'g0']
+start 0: uncovered 36, max degree 14, sum 1166
+start 4: uncovered 32, max degree 18, sum 1335
+BEST uncovered 32, max weighted degree 18, sum 1335 (all ones: (40, 13, 1072))
+WEIGHTS a2v=3,a3v=6,a4v=3,a5v=4,a6v=5,v_s1v=3,v_s2v=5,v_s3v=6,v_s4v=1,v_s5v=5,v_s6v=1,v_nr2=1,v_nr3=4,v_nr4=1,v_nr5=3,v_nr6=6,v_nr7=1,v_ni2=3,v_ni3=5,v_ni4=6,v_ni5=6,v_ni6=6,v_ni7=1,w_s1v=2,w_s2v=2,w_s3v=4,w_s4v=4,w_s5v=4,w_s6v=2,w_nr2=1,w_nr3=4,w_nr4=2,w_nr5=5,w_nr6=4,w_nr7=2,w_ni2=2,w_ni3=5,w_ni4=5,w_ni5=5,w_ni6=4,w_ni7=1,b_h0=1,b_g0=1,b_a2v=3,b_a3v=2,b_a4v=4,b_a5v=6,b_a6v=5
+wrote swarm/M104/scratch/q2/q2_plane_W.ms
+rc=0

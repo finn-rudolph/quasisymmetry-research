@@ -1,4 +1,4 @@
-Last updated 2026-11-26 15:48 by lane M104 (Claude Opus 5.5)
+Last updated 2026-11-26 16:25 by lane M104 (Claude Opus 5.5)
 
 # M104 cluster requests
 
@@ -175,3 +175,37 @@ the answer head, and `python3 swarm/M88/cluster/f4prof.py $OUT/an_g$G.log > $OUT
 `rounds/R11/cluster_out/M104_P3/`); MPLANE's 65521 profile for comparison if it exists.
 
 **Priority.** High (deliverable 1's P3, triggered by P1's gain; hours of 16 cores).
+
+## Q2L: the calibration tool on lines of M77's Q2PLANE (deliverable 5)
+
+**Why.** P1 and P2 showed the guard weight carrying to planes (2.4-8x CPU, 2.6-4.8x memory). M77's Q2PLANE (the
+second-order system, h0 and g0 symbolic, 48 unknowns, 111 equations, guard tg, DRL) has run since 23 Nov: at 65519
+it was killed at 380G after 14 h in degree 9 (a 1.3M x 6.9M matrix) and continues at 740G (30605491). Its line
+h0 = 1 died at 2.5 GB in DRL on the workstation. No covering weight vector exists in 1..6 (`wsearch104.py`: at best
+32 of 48 unknowns uncovered, `runs/wsearch_q2plane.txt`; like E_T, K63), so the candidates are the uniform scales
+(lambda* = 3 at DRL) and the guard weight.
+
+**What.** `cluster/q2l.sh` rebuilds Q2PLANE's input with M77's generator (q2build.py + q2ms.py, about 1 min; sha256
+591c2339... = Q2PLANE's target, checked) and runs `cal104.py` on it restricted to two lines, M77's h0 = 1 and a random
+generic line: scales 1 (DRL), 2, 3 at tg weight 1, then tg weights 1, 2, 4, 8 (doubled while the heaviest is best)
+at the best scales; `-g 1 -l 44`, no pair cap (Q2PLANE's flags); 3x slack, 3000 s and 150 GB per variant.
+
+    OUT=../out/M104/Q2L_65521; mkdir -p $OUT
+    sbatch -p mit_preemptable -c 16 --mem=190G -t 20:00:00 -J M104-q2l -o $OUT/q2l.slurm.out \
+      swarm/ORCH/cluster/shell_job.sbatch M104 "bash swarm/M104/cluster/q2l.sh $OUT 16"
+
+Tested on the workstation with `DRY=1` (no msolve runs): rc 0, hash OK, the 12 variants written
+(`runs/q2l_dry_test.txt`).
+
+**Resources.** 16 cores, 190G, 20 h, mit_preemptable. Expected: minutes to hours per variant; worst case (nothing
+finishes) about 10 h of slack-limited runs.
+
+**Expected answer and meaning.** A table per line (`q2l.slurm.out`, `results.jsonl`, `*.f4prof.txt`).
+- A weighted variant `[1]` on the generic line (a CLAIM `[1]` at 65521 on that line, sound under `-l 44`): then I
+  write a weighted Q2PLANE request at the pick (`cal104.py --write`), to run next to the DRL one.
+- Nothing finishes in 3000 s / 150 GB: Q2's lines are not cheap in any of these weightings; the DRL plane run stays
+  the only route (report the degrees reached).
+
+**Please return** `q2l.slurm.out`, `results.jsonl` and the `*.f4prof.txt` (into `rounds/R11/cluster_out/M104_Q2L/`).
+
+**Priority.** Medium (deliverable 5; a long-running plane may profit).
