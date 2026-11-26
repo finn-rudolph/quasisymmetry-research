@@ -1,0 +1,26 @@
+cluster_out.py copy of job 30604472 (request M97/Z0GEN), 11-26 11:44 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30604472|M97-z0gen-65519|mit_preemptable|COMPLETED|0:0|00:01:32|00:30:00|2026-11-26T11:40:43|2026-11-26T11:42:15|0|node1298|2|8G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/M97/in/gen_65519.slurm.out
+30604472.batch|batch||COMPLETED|0:0|00:01:32||2026-11-26T11:40:43|2026-11-26T11:42:15||node1298|2||1109920K||
+30604472.extern|extern||COMPLETED|0:0|00:01:38||2026-11-26T11:40:43|2026-11-26T11:42:21||node1298|2||||
+
+== Slurm log gen_65519.slurm.out (2242 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/M97/in/gen_65519.slurm.out
+host node1298 job 30604472 restart 0 start 2026-11-26T11:40:46-05:00 checkout 6b18fa4a+dirty: python -B swarm/M97/gen_z0.py --p 65519 --out ../out/M97/in       --tests L,V,Z0,F1F2,F1,F2,F3,F4 --hashes swarm/M97/cluster/z0_inputs.sha256 &&       python -B swarm/M97/gen_z0.py --p 65519 --out ../out/M97/in --pkl ../out/M97/in/z0_65519.pkl --tests Z0,F1F2       --kummer e3_1=2,e3_2=2,e3_3=2,e4_2=2,e4_4=2 --ktag w2 --hashes swarm/M97/cluster/z0_inputs.sha256
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+gen_z0: built ../out/M97/in/z0_65519.pkl (59.7s)
+gen_z0: z0_65519_L.ms: 7 equations in 7 variables (2 guards), 200679 bytes, sha256 63ae6ee8f297459fd8b83e68169883a20111463c153b1084410d4730917436d1 hash OK
+gen_z0: z0_65519_V.ms: 7 equations in 7 variables (2 guards), 200662 bytes, sha256 aa912424902663aa57259c6257a5d8a3ba7a4cfcccb3f3c8d540580e31e37868 hash OK
+gen_z0: z0_65519_Z0.ms: 10 equations in 7 variables (2 guards), 696080 bytes, sha256 bb165e990c51822163b5efd67b7f57725d833fa4558c48c0ae3d93cbbc6255c1 hash OK
+gen_z0: z0_65519_F1F2.ms: 8 equations in 7 variables (2 guards), 380478 bytes, sha256 d09d25a1af11829f2e1b954734f1e4e8f4cef12f4c09c37b34237f75eb6ed0e4 hash OK
+gen_z0: z0_65519_F1.ms: 7 equations in 7 variables (2 guards), 240543 bytes, sha256 bdf677c4710a3eed49d955a7972a7d441c4e42cad52c6bc9f681c176fa973535 hash OK
+gen_z0: z0_65519_F2.ms: 7 equations in 7 variables (2 guards), 340589 bytes, sha256 4d1cbf5ee3f8c4f834af4e784b5f56aad9b1a729b28532d0f3b8dd7870a72329 hash OK
+gen_z0: z0_65519_F3.ms: 7 equations in 7 variables (2 guards), 322016 bytes, sha256 4adb246c145b052c73091d59191edb114c8ab225a2e2320a48b4ef75f2e54148 hash OK
+gen_z0: z0_65519_F4.ms: 7 equations in 7 variables (2 guards), 394894 bytes, sha256 cbea9d36bf1fb78e76dfc3eda6e436f7433a19387fb09a14dbd1f0f801f647ff hash OK
+gen_z0: done (70.7s)
+gen_z0: z0_65519_Z0_w2.ms: 10 equations in 7 variables (2 guards), 754750 bytes, sha256 ec1bf485b0518ceb0c5511ff8a1d76165977ad03649615ebe60576f701ea93dd hash OK
+gen_z0: z0_65519_F1F2_w2.ms: 8 equations in 7 variables (2 guards), 412710 bytes, sha256 bbf778fc1cff1adb18871f0a69e2d9f8076463a77b3ea774a83ffcd63d69ca09 hash OK
+gen_z0: done (9.7s)
+rc=0 end 2026-11-26T11:42:07-05:00
+

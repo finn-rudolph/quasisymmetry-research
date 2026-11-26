@@ -1,0 +1,22 @@
+cluster_out.py copy of job 30543827 (request M77/Q2PLANE), 11-26 11:44 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30543827|M77-q2plane-65519l44|mit_preemptable|OUT_OF_MEMORY|0:125|14:03:20|2-00:00:00|2026-11-25T21:38:10|2026-11-26T11:41:30|0|node4302|32|380G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/M77/Q2PLANE_65519_r4/q2l44.slurm.out
+30543827.batch|batch||OUT_OF_MEMORY|0:125|14:03:20||2026-11-25T21:38:10|2026-11-26T11:41:30||node4302|32||398460268K||
+30543827.extern|extern||COMPLETED|0:0|14:03:20||2026-11-25T21:38:10|2026-11-26T11:41:30||node4302|32||||
+
+== Slurm log q2l44.slurm.out (1223 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/M77/Q2PLANE_65519_r4/q2l44.slurm.out
+host node4302 job 30543827 segment 0 start 2026-11-25T21:38:12-05:00 cpus 32 build master-spr OMP_WAIT_POLICY=PASSIVE
+binary /orcd~ sha256 128034541113
+cpu: INTEL(R) XEON(R) PLATINUM 8562Y+ | flags cf38e168d88b
+a487d11d7a5fab7eead780719c923d0a46d191d3b8bbee73291973767ea1ffb9  ../out/M77/Q2PLANE_65519_r4/m77_q2_p65519.ms
+a2v,a3v,a4v,a5v,a6v,v_s1v,v_s2v,v_s3v,v_s4v,v_s5v,v_s6v,v_nr2,v_nr3,v_nr4,v_nr5,v_nr6,v_nr7,v_ni2,v_ni3,v_ni4,v_ni5,v_ni6,v_ni7,w_s1v,w_s2v,w_s3v,w_s4v,w_s5v,w_s6v,w_nr2,w_nr3,w_nr4,w_nr5,w_nr6,w_nr7,w_ni2,w_ni3,w_ni4,w_ni5,w_ni6,w_ni7,b_h0,b_g0,b_a2v,b_a3v,b_a4v,b_a5v,b_a6v,h0,g0,tg
+65519
+cmd: /orcd~ -f ../out/M77/Q2PLANE_65519_r4/m77_q2_p65519.ms -o ../out/M77/Q2PLANE_65519_r4/q2l44.answer -t 32 -v 2 -g 1 -l 44 (checkpoint every 14400s)
+rc=137 end 2026-11-26T11:41:30-05:00
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 14:03:15
+	Maximum resident set size (kbytes): 397647188
+image 434354587904 2026-11-26T10:53:29 ckpt_msolve_6572847cd34adb55-40000-a66938313894.dmtcp
+[2026-11-26T11:41:30.677] error: Detected 1 oom_kill event in StepId=30543827.batch. Some of the step tasks have been OOM Killed.
+

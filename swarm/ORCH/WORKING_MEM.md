@@ -70,9 +70,10 @@ on QOSMaxMemoryPerUser; X41's six jobs cancelled on the user's go at 09:09, OUT 
 5. Policies of 25 Nov: master trusted (CLUSTER.md); cancel/requeue/nice for a good reason without asking
    (`swarm/ORCH/cancel.sh`); every computation through `swarm/sw run` (COMMON.md; 9 GB shared cap).
 6. **Storage plan since 25 Nov 20:10** (K90; rules/CLUSTER.md, Storage): each quota holds with every run at its
-   memory peak. Scratch: only Q2PLANE 65519, now 30543827 (master, -l 44, restarted from the start 25 Nov ~21:39 on
-   node4302, two images, every 4 h; first image due about 01:40; MaxRSS 335 GiB of its 380G at 2.5 h: may OOM before
-   its first image; the exact run 30508702 was cancelled 20:39). Pool: only the 65521 continuation 30514006 (0.11.0, node5500-c1, restored from the
+   memory peak. Scratch: only Q2PLANE 65519: 30543827 (-l 44) OOM at 380G after 14 h (11:41, 26 Nov); continuation
+   30605491 restores its 10:53 image (404 GiB) on node4302 (same CPU type) with 740000M and CKPT_ONE=1, PENDING at 11:5x;
+   if it does not start within hours, or OOMs again, decide (another 1 TB node of the same CPU type, or give 65519 up). M97's
+   Z0P/Z0W images are on gpool (symlinked z0p.ckpt/z0w.ckpt). Pool: only the 65521 continuation 30514006 (0.11.0, node5500-c1, restored from the
    pool image at 19:13, two images, every 2 h; the scratch copy deleted 19:02). gpool (the user's directory in the
    group's shared pool, 4.5 TB cap, nothing outside it is touched; the real path never in git): M88's five runs
    (30476306/08, 30478081, 30482556/62), their `<tag>.ckpt` symlinks to gpool since 19:48-20:10 (copy jobs
