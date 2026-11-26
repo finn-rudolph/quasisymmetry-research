@@ -1,8 +1,8 @@
-Last updated 2026-11-26 15:57 by lane M104 (Claude Opus 5.5)
+Last updated 2026-11-26 16:48 by lane M104 (Claude Opus 5.5)
 
 # M104 result: weights for plane-sized weighted F4 runs (R11 U32, I75)
 
-DRAFT: P3 pending; the places marked PENDING are filled when it answers.
+Status at hand-back: P1, P2, P3 (g4) and ETL answered; P3's g8 twin and Q2L running (Sec. 3, 6).
 
 Evidence words as in `rules/COMMON.md`. Every `[1]` here is a CLAIM mod p that duplicates a statement already decided
 in another weighting (Kummer substitution, fact 7ec0b7a5; `-l 44` at a prime in (2^15, 2^16)): calibration, not a new
@@ -22,12 +22,13 @@ lambda* = the row statistic of `PRIOR_ART.md` item 3 (`prof104.py`, `cal104.py`)
    largest matrix 3.3x smaller at the same closing degree 25). **On (ii-a)'s chart-AN plane (P3, 65521) x2 g4 closed
    in 1272 s / 8522 CPU s / 11.8 GiB against MPLANE's x2 g1 7 h 25 / 174419 CPU s / 184 GB: about 20x in time and
    15x in memory** (other nodes; far beyond the 1.6x spread). The g8 twin: PENDING. Three planes of three; the plane
-   gains were 2-20x where the lines said 1.3-2.9x in CPU.
+   gains were 2-20x in CPU where the lines said 1.3-4.6x.
 2. **On lines, the best guard weight was 1-2 times the median unknown weight on four of five systems** (Z_0: 2 = 1x;
-   (i): 4 = 1-2x; W11ALL's core: 4, about 1.3x; (ii-a)'s chart AN: 8 = 2x, the heaviest tried), with CPU gains of
-   1.3-2.9x and memory gains of 2-6x against g1; **on ET0 g1 was best** on both lines (s = 2: g2 1.15x, g4 1.45x, g8 1.3x
-   slower; the generic line, ETL on the cluster: g2 1.1x, g4 1.7x slower). The cost is not convex in g ((ii-a): g2 worse than g1 and g4) and too heavy loses (Z_0: g8
-   unfinished where g2 took 99 s; dropping the guard rows altogether is worse everywhere it was tried).
+   (i): 4-8 = 1-2x; W11ALL's core: 4, about 1.3x; (ii-a)'s chart AN: 8 = 2x, the heaviest tried), with CPU gains of
+   1.3-4.6x and memory gains of 2-6x against g1; **on ET0 g1 was best** on both lines (s = 2: g2 1.15x, g4 1.45x,
+   g8 1.3x slower; the generic line, ETL on the cluster: g2 1.1x, g4 1.7x slower). The cost is not convex in g
+   ((ii-a): g2 worse than g1 and g4) and too heavy loses (Z_0: g8 unfinished where g2 took 99 s; dropping the guard
+   rows altogether is worse everywhere it was tried).
 3. **lambda* is a fair scale rule on lines, not on planes at guard weight 1.** It picked the best line scale or a tie
    on four systems and on ET0's line s = 2, and missed by 1.25x on ET0's generic line (WP 1569 against x2 1964 CPU s;
    lambda* = 2) (new here: (ii-a)'s chart AN, lambda* = 2 at (2,4,1,1,2), x2 390 against 872 CPU s and 2.5
@@ -86,7 +87,7 @@ runs (`runs/cal_*.txt`, JSON in `scratch/cal/<tag>/`).
 | (i), the plane W11H3 restricted to two random lines (`-m 300`) | 2 | x1 23, x2 23 per line (tie) | x1: g2 13, g4 11.5, g8 7, g16 8; x2: g2 11, g4 8, **g8 5 / 0.18**, g16 5 (per line) | | x2 g8 (4.6x) |
 | W11ALL's core, its line (W3, `-m 300`) | 1 | **W3 10**, x2 19 | W3: g2 7, **g4 5 / 0.12**, g8 8 | non-unit, 15 (deg 34) | W3 g4 (2x) |
 | Z_0's DRL plane restricted to two random lines (`-m 2000`) | 2 | x1, x2 unf. at 3.5 GB | x2: **g2 99 / 1.39**, g4 138 / 1.00, g8 unf. (per line) | | x2 g2 (P2's choice) |
-| (ii-a) chart AN, l1 (`-m 300`) | 2 | x1 872 / 5.36, **x2 390 / 2.46** | x2: g2 542 / 1.46, g4 305 / 0.86 | | |
+| (ii-a) chart AN, l1 (`-m 300`) | 2 | x1 872 / 5.36, **x2 390 / 2.46** | x2: g2 542 / 1.46, g4 305 / 0.86 | | x2 g4 (1.3x CPU, 2.9x memory vs x2 g1; 2.9x, 6.2x vs x1 g1) |
 | (ii-a) chart AN, l2 (plane restricted, `-m 300`) | 2 | x2 393 / 2.46 | x2: g2 544 / 1.46, g4 304 / 0.86, **g8 246 / 0.42** | unf. at 288 s (828 CPU s, deg 59, 4.15 GB) | x2 g8 (1.6x CPU, 5.9x memory vs x2 g1; 3.5x, 13x vs x1 g1) |
 | ET0, s = 2 (WL, `-m 300`) | 2 | WL 563 / 1.00, x2 505 / 1.03 (tie) | WL: **g1 563**, g2 650 / 1.12, g4 819 / 1.27, g8 732 / 1.27; x2: g2 unf. (504 s), g4 674 / 1.00, g8 unf. | x2: unf. at 504 s (1294 CPU s) | x2 g1 (505; 1.1x against WL g1) |
 | ET0, (5 + 3t, 2 + 7t) (WP; cluster ETL, 16 threads, `-G g2 -m 300`, `--grid`) | 2 | **WP 1569 / 3.21** (265 s wall), x2 1964 / 3.27 | WP: g2 1719 / 3.24, g4 2625 / 4.10; x2: g2 2766 / 3.02, g4 2860 / 2.46, g8 unf. (795 s) | | WP g1 (lambda* wrong by 1.25x; the guard weight 1.1-1.7x worse) |
@@ -118,7 +119,19 @@ without change. Its picks against the plane runs: (i) x2 g8 on lines, x2 g4 the 
 P1: `cluster/p1_gen.sh` (M88's gen.sh, then `prof104.py --rekummer`; the four variants' sha256 at both primes in the
 script; test `runs/p1_gen_test_65521.txt`). P2: `cluster/p2_gen.sh` (source 2644417c, output
 366b7bb9; tested locally, rc 0). P3: `cluster/p3_gen.sh` (x2 plane 8b94098f = M61/MPLANE's input; x2 g4 795a9829,
-x2 g8 9492698d; test `runs/p3_gen_test_65521.txt`). ETL: `cluster/etl.sh` (input 04445ffc = M88/ET0L's).
+x2 g8 9492698d; test `runs/p3_gen_test_65521.txt`). ETL: `cluster/etl.sh` (input 04445ffc = M88/ET0L's). Q2L:
+`cluster/q2l.sh` (Q2PLANE's input rebuilt, 591c2339; dry test `runs/q2l_dry_test.txt`).
+
+### 1.5 Application: M77's Q2PLANE (deliverable 5; started, not finished)
+
+Q2PLANE (the second-order system, (h0, g0) symbolic, 48 unknowns, 111 equations, guard tg; DRL) has run since 23 Nov
+and was killed at 380G in degree 9 after 14 h (65519; continuing at 740G). Its input has lambda* = 3 at DRL and **no
+covering weight vector**: `wsearch104.py` (weights 1..6, 6 starts) leaves at best 32 of 48 unknowns outside every
+weighted top form (`runs/wsearch_q2plane.txt`), as E_T's forms did (K63). So the candidates are uniform scales and
+the guard weight. Request Q2L (running, job 30628081, submitted 11-26 16:29): `cal104.py` on Q2PLANE's input
+restricted to M77's line h0 = 1 and a random generic line, scales 1-3 x guard tg 1-8+, Q2PLANE's flags. If a variant
+closes the generic line, the next step is a weighted Q2PLANE request at the pick (`cal104.py --write`); if nothing
+closes in 3000 s / 150 GB, the DRL plane run stays the only route.
 
 ## 2. The rule: proposed rewrite of K70
 
@@ -138,8 +151,8 @@ For the referee (who edits `knowledge/`): a full replacement of K70's text in `k
 >     2.7 GB against x2 g1 6464 / 12.9 and the earlier x1 g1 1611 / 4.4; Z_0's plane at 65521 (32 threads): x2 g2
 >     2198 s / 35225 CPU s / 47 GiB against x2 g1 6932 s / 84253 / 122.5 GiB; (ii-a)'s chart-AN plane at 65521 (16
 >     threads): x2 g4 1272 s / 8522 CPU s / 11.8 GiB against x2 g1 7 h 25 / 174419 / 184 GB (20x, 15x).
->     On generic lines the best g was 1-2 times the median unknown weight on four of five systems (Z_0 2, (i) 4,
->     W11ALL's core 4, (ii-a)'s chart AN >= 8), 1.3-2.9x less CPU and 2-6x less memory than g = 1; on ET0 (E_T on
+>     On generic lines the best g was 1-2 times the median unknown weight on four of five systems (Z_0 2, (i) 4-8,
+>     W11ALL's core 4, (ii-a)'s chart AN >= 8), 1.3-4.6x less CPU and 2-6x less memory than g = 1; on ET0 (E_T on
 >     h0 = 0) g = 1 was best (line s = 2: g = 2, 4, 8 1.15-1.45x slower; the generic line: g = 2, 4 1.1x, 1.7x slower). The cost is not convex
 >     in g ((ii-a): g = 2 worse than 1 and 4; ET0: 8 better than 4), too heavy loses (Z_0: g = 8 unfinished where 2
 >     took 99 s), and dropping the guard rows is worse than any weight tried. No row statistic predicts g: measure it.
@@ -194,7 +207,7 @@ For the referee (who edits `knowledge/`): a full replacement of K70's text in `k
   best on (ii-a) (g4 304 against g8 246), wrong on ET0. Kept only as the centre of the calibration grid.
 - No row statistic predicts the guard weight; the guard rows' shapes (parameter-only on (i), ET0 and Z_0's zg0;
   with unknowns on (ii-a) and Z_0's zg1) do not separate ET0 from the others.
-- Unfinished: P3 (running).
+- Unfinished (cluster, running at hand-back): P3's g8 twin (30625352; the g4 run answered) and Q2L (30628081).
 
 ## 4. What this says about the structure
 
@@ -221,9 +234,10 @@ Graded heuristic throughout; these are readings of F4 profiles, not statements a
 4. **Lines are guides with the right sign, not with the right size.** In all three plane A/B runs the line's sign
    held. The size did not transfer either way: (i) 2.0x on the plane against 1.9-4.6x on lines (CPU), Z_0 2.4x against
    2.9x, (ii-a) 20x (memory 15x) against 1.3x (memory 2.9x). The plane with the hardest g1 run gained most: (ii-a)'s
-   x2 g1 plane spent 7 h in degree 25-32 with matrices of 0.2-0.5M rows and 1-2 new elements per round (the profile's
-   last bins), a long verification phase that the weighted guard removed. A reading (heuristic): at g = 1 the plane's
-   two parameters and the guard are three weight-1 variables, the line's one parameter and the guard two, so the
+   x2 g1 plane (MPLANE) spent 5.5 of its 7.4 h in degrees 24-29 producing about 150k new elements, every selected
+   pair a new element and no zero reductions, against a pending pair list of 115k-196k; at g4 that phase is gone
+   (88.8k new elements in all, the pair list at most 57k; `rounds/R11/cluster_out/M104_P3/`). A reading
+   (heuristic): at g = 1 the plane's two parameters and the guard are three weight-1 variables, the line's one parameter and the guard two, so the
    guard multiples are a larger share of a plane's work than of a line's.
 
 ## 5. New ideas and unexplained observations
@@ -241,8 +255,9 @@ Ideas:
   orchestrator).
 - A cheap discriminator for the guard (to test): the g = 1 and g = 2 line runs' counts of new elements and pending
   pairs; where they fall with g (Z_0, (i), (ii-a)) go heavier; where they do not move (ET0), keep g = 1.
-- A joint 2-D calibration (scale x guard) on lines; the tool does the scales at g = 1 and then the guards at the best
-  scales, which missed (i)'s plane optimum x2 g4 on the line (the line tie sent it to x1).
+- A joint 2-D calibration (scale x guard) on lines (`cal104.py --grid`) where the scales tie at g = 1: the tool's
+  first version took only the best scale on to the guard stage and so went to x1 on (i)'s line tie; the final one
+  runs the guard stage at every scale within 15 % and picked x2 g8 there.
 - The same knob for any Rabinowitsch-type auxiliary variable (saturation variables of other formulations, M72's
   certificate supports, where a heavy guard shrank supports 5-20x).
 
@@ -256,13 +271,14 @@ Unexplained:
 
 ## 6. Next steps
 
-1. P3's answer (running since 26 Nov 15:5x: (ii-a)'s plane at x2 g4 and g8, 16 threads, 192G; expected hours) settles
-   the third plane; then K70's text (Sec. 2) loses its PENDING marks. If g8 and g4 both beat MPLANE clearly, the
-   referee can adopt Sec. 2 as it stands. Cost: none of mine (waiting).
-2. ETL's answer (ET0's generic line, 7 variants, about an hour of 16 cores): whether ET0's guard aversion holds on a
-   generic line, and whether x2 beats WP there (then a note to M88's running ET0 plane at WP).
-3. Deliverable 5, M77's Q2PLANE (see Sec. 1.5 when done): the line h0 = 1 (DRL died at 2.5 GB locally) with lambda* = 3,
-   guard weights, and a covering vector from `wsearch104.py`; if a weighted line closes, a weighted Q2PLANE request.
+1. P3's g8 twin (30625352, running): whether g8, the lines' pick, also beats g4 on (ii-a)'s plane; it changes only
+   the K70 scope line (Sec. 2), not the rule. Waiting only.
+2. Q2L (30628081, running; Sec. 1.5): if a weighted variant closes Q2's generic line, write a weighted Q2PLANE
+   request at the pick (an hour of work; then the cluster). A fresh short lane or this one resumed can do it.
+3. **The runs K18 and K63 call the wall, with the guard weighted** (Sec. 5, first idea): a W11ALL twin at W3 g4 (its
+   line 2x; 65521; the old run took 14 h 08 / 161 GiB), then Route D for (ii-a) (three parameters) and an (AX)(i)
+   plane at stage 10, each calibrated with `cal104.py` on two lines first (minutes) and sent at the pick. The
+   orchestrator's call; this is where the 20x on (ii-a)'s plane matters most.
 4. Promotion of `cal104.py` (with `prof104.py`'s profile and `--rekummer`, `wsearch104.py`) into `qslib` is the
    orchestrator's decision; a day of work with tests (the line restriction, the Kummer variants against known
    hashes, the slack logic with a stub msolve).

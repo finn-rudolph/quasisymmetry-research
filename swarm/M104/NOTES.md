@@ -1,10 +1,12 @@
-Last updated 2026-11-26 16:35 by lane M104 (Claude Opus 5.5)
+Last updated 2026-11-26 16:44 by lane M104 (Claude Opus 5.5)
 
 # M104 notes
 
-**Status (15:21):** P1 (30622232/33), P2 (gen 30622234 done, plane 30622240) and ETL (30622611, the tool on ET0's
-generic line) submitted. Local: the tool `cal104.py` written; running it on (ii-a) chart AN l1, then the tool tests on
-the other systems' lines.
+**Status (16:44):** deliverables 1-4 done; `result.md` written (K70 rewrite in Sec. 2). Answered: P1, P2, P3 g4
+(20x / 15x on (ii-a)'s plane), ETL. Running at hand-back: P3's g8 twin (30625352) and Q2L (30628081, deliverable 5).
+If resumed: read their OUT rows (`swarm/sw jobs M104`); g8 only changes K70's scope line and Sec. 1.1; for Q2L see
+`result.md` Sec. 1.5 (a closing weighted variant on the generic line -> write a weighted Q2PLANE request at the pick
+with `cal104.py --write k,g` on Q2PLANE's input, flags as Q2PLANE's, both primes).
 
 ## Done
 
@@ -70,13 +72,17 @@ the other systems' lines.
   Largest matrix 81k x 205k at degree 34 against 542k x 594k at 32 (the g4 profile's totals include the partial first
   segment). The line said 1.3x CPU, 2.9x memory. g8 (30625352) still running.
 - Tool tests `ip` ((i)'s plane restricted to two random lines): x1 g1 = x2 g1 (23 CPU s each line), then x2 g8 and
-  g16 10 (pick x2 g8, 4.6x), x1 g8 14. `z0p` running, then `i` with the final defaults.
+  g16 10 (pick x2 g8, 4.6x), x1 g8 14. `z0p`: as Z_0's generic line (pick x2 g2 = P2's). `i` rerun with the final defaults: pick x2 g8
+  (4.2x; `runs/cal_i.txt`; the first-defaults run is superseded).
 
 ## Dead ends
 
+- lambda* as a plane scale rule at guard weight 1: x2 g1 4x slower than x1 g1 on (i)'s plane (P1); on ET0's generic
+  line lambda* missed by 1.25x. Scope: the scale must be chosen with the guard weight, on lines.
+- "Guard weight = median unknown weight": right on Z_0, close on (i)/W3, half the best on (ii-a), wrong on ET0.
+- Dropping the guard rows (g = inf): worse than every weighted guard, on every system tried.
+- A covering vector for Q2PLANE's input: none in 1..6 (32 of 48 unknowns uncovered at best).
+
 ## Next steps
 
-1. Lines (local, `run104.py`): (ii-a) chart AN l1: lambda* at x1; x1, x2 (M61: 616 s / 285 s at -m 300, 0.11.0),
-   then guard zt weight at x2. ET0's generic line (5 + 3t, 2 + 7t) at WL and x2 with guard 1, 2.
-2. Calibration tool `cal104.py`; test on the five systems.
-3. `result.md` with the K70 rewrite after P1/P2.
+See `result.md` Sec. 6 (P3 g8 and Q2L running; weighted-guard twins of the 'wall' runs proposed).
