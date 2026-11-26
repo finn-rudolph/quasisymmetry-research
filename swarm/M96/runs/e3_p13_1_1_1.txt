@@ -1,0 +1,14 @@
+Thu 26 Nov 09:29:00 EST 2026
+slice (1,1,1) p=13 chart i: ok, 531 points in 10 orbits (degrees [1, 1, 1, 4, 6, 15, 22, 26, 78, 377]); free ['e7_4', 'e8_0', 'e8_2', 'e8_5', 'e8_6'] (55.1s)
+orbit deg   1 (on H): dim X0' = 7; rank M0 = 5 (kernel 2); rank pi = 2; dim V = 2, V inside M0(X0' with pi = 0): True; rank of M0 modulo V = 3  => as expected
+orbit deg   1: dim X0' = 7; rank M0 = 6 (kernel 1); rank pi = 2; dim V = 2, V inside M0(X0' with pi = 0): True; rank of M0 modulo V = 4  => as expected
+orbit deg   1: dim X0' = 7; rank M0 = 6 (kernel 1); rank pi = 2; dim V = 2, V inside M0(X0' with pi = 0): True; rank of M0 modulo V = 4  => as expected
+orbit deg   4: dim X0' = 7; rank M0 = 6 (kernel 1); rank pi = 2; dim V = 2, V inside M0(X0' with pi = 0): True; rank of M0 modulo V = 4  => as expected
+orbit deg   6: dim X0' = 7; rank M0 = 6 (kernel 1); rank pi = 2; dim V = 2, V inside M0(X0' with pi = 0): True; rank of M0 modulo V = 4  => as expected
+orbit deg  15: dim X0' = 7; rank M0 = 6 (kernel 1); rank pi = 2; dim V = 2, V inside M0(X0' with pi = 0): True; rank of M0 modulo V = 4  => as expected
+orbit deg  22: dim X0' = 7; rank M0 = 6 (kernel 1); rank pi = 2; dim V = 2, V inside M0(X0' with pi = 0): True; rank of M0 modulo V = 4  => as expected
+orbit deg  26: dim X0' = 7; rank M0 = 6 (kernel 1); rank pi = 2; dim V = 2, V inside M0(X0' with pi = 0): True; rank of M0 modulo V = 4  => as expected
+orbit deg  78: dim X0' = 7; rank M0 = 6 (kernel 1); rank pi = 2; dim V = 2, V inside M0(X0' with pi = 0): True; rank of M0 modulo V = 4  => as expected
+orbit deg 377: dim X0' = 7; rank M0 = 6 (kernel 1); rank pi = 2; dim V = 2, V inside M0(X0' with pi = 0): True; rank of M0 modulo V = 4  => as expected
+ALL AS EXPECTED
+done (67.1s)

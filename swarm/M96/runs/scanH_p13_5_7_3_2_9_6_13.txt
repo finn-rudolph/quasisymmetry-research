@@ -1,0 +1,19 @@
+Thu 26 Nov 09:31:52 EST 2026
+slice (5,7,3) p=13: orbits (degree, H = rank S < 2, E = S v = 0): 2 2  (51s)
+slice (7,3,9) p=13: orbits (degree, H = rank S < 2, E = S v = 0): 1 1 2  (85s)
+slice (9,12,2) p=13: orbits (degree, H = rank S < 2, E = S v = 0): 2 2  (117s)
+slice (11,8,8) p=13
+   orbit deg 1: rank C 26, rank M 27, rank S 1, rank L 2; (a) True; S v = L F: True; fibre-independent: True; F zero: .....
+      H: mu = a^T L = (5, -4, -1, -5), mu.F = 0; sigma = (row of S).v = 1 = (row of L).F = 1; v in Pi: False; F = (-6, 1, 6, 5, 5); g s = -1
+slice (11,8,8) p=13: orbits (degree, H = rank S < 2, E = S v = 0): 1H 1  (168s)
+slice (0,4,1) p=13: on a guard plane, skipped
+slice (2,0,7) p=13: on a guard plane, skipped
+slice (4,9,0) p=13: on a guard plane, skipped
+slice (6,5,6) p=13: orbits (degree, H = rank S < 2, E = S v = 0): 1 2  (222s)
+slice (8,1,12) p=13: orbits (degree, H = rank S < 2, E = S v = 0):   (252s)
+slice (10,10,5) p=13: orbits (degree, H = rank S < 2, E = S v = 0):   (303s)
+slice (12,6,11) p=13: orbits (degree, H = rank S < 2, E = S v = 0): 1 1  (350s)
+slice (1,2,4) p=13: orbits (degree, H = rank S < 2, E = S v = 0): 2  (381s)
+slice (3,11,10) p=13: orbits (degree, H = rank S < 2, E = S v = 0): 1  (428s)
+TOTAL: 10 slices (0 unusable), 15 orbits, 22 jets; identities (a), (b), (c) with rank C = 26 hold at 15 orbits; on H: 1 orbits; in E_T: 0
+done (427.7s)

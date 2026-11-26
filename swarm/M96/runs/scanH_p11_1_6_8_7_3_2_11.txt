@@ -1,0 +1,20 @@
+Thu 26 Nov 09:31:25 EST 2026
+slice (1,6,8) p=11: orbits (degree, H = rank S < 2, E = S v = 0): 2  (33s)
+slice (8,9,10) p=11: orbits (degree, H = rank S < 2, E = S v = 0): 2  (94s)
+slice (4,1,1) p=11
+   orbit deg 1: rank C 26, rank M 27, rank S 1, rank L 2; (a) True; S v = L F: True; fibre-independent: True; F zero: ....Z
+      H: mu = a^T L = (5, 3, 2, 2), mu.F = 0; sigma = (row of S).v = 3 = (row of L).F = 3; v in Pi: False; F = (4, 5, 2, -3, 0); g s = 1
+slice (4,1,1) p=11: orbits (degree, H = rank S < 2, E = S v = 0): 1H  (155s)
+slice (0,4,3) p=11: on a guard plane, skipped
+slice (7,7,5) p=11: orbits (degree, H = rank S < 2, E = S v = 0):   (188s)
+slice (3,10,7) p=11: orbits (degree, H = rank S < 2, E = S v = 0): 1 2 2  (245s)
+slice (10,2,9) p=11: orbits (degree, H = rank S < 2, E = S v = 0): 1  (298s)
+slice (6,5,0) p=11: on a guard plane, skipped
+slice (2,8,2) p=11: orbits (degree, H = rank S < 2, E = S v = 0): 1 1  (331s)
+slice (9,0,4) p=11: on a guard plane, skipped
+slice (5,3,6) p=11
+   orbit deg 1: rank C 26, rank M 27, rank S 1, rank L 2; (a) True; S v = L F: True; fibre-independent: True; F zero: Z...Z
+      H: mu = a^T L = (5, 0, -2, -1), mu.F = 0; sigma = (row of S).v = 2 = (row of L).F = 2; v in Pi: False; F = (0, -3, 3, 5, 0); g s = -4
+slice (5,3,6) p=11: orbits (degree, H = rank S < 2, E = S v = 0): 1H 1  (362s)
+TOTAL: 8 slices (0 unusable), 11 orbits, 15 jets; identities (a), (b), (c) with rank C = 26 hold at 11 orbits; on H: 2 orbits; in E_T: 0
+done (361.9s)

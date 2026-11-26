@@ -1,9 +1,11 @@
-Last updated 2026-11-26 09:09 by M96 (Claude Fable 5.2)
+Last updated 2026-11-26 09:40 by M96 (Claude Fable 5.2)
 
 # M96 notes: anatomy of stage 10 of (AX)(i)
 
-**Status (2026-11-26 08:58):** started 08:45. Reading done. First experiment (e1) confirms the structure behind the rigid
-layer at points; now proving it (exact on M56's Q-model + hand argument), then H off E_T, then E_T.
+**Status (2026-11-26 09:31):** items 1-5 of the brief are answered at their evidence levels; result.md and theorem.md
+are written. Still running at this time: two line scans for H / E_T at p = 11, 13 (scan_H.sh, six lines each;
+logs runs/scanH_p11_*.txt, runs/scanH_p13_*.txt); their counts go into result.md Sec. 2 and 4 (placeholders
+COUNTS_SCAN, COUNTS_ET) through tally.py. No cluster request.
 
 ## Working picture (mine, unrefereed; evidence level per item in the log below)
 
@@ -51,10 +53,24 @@ re-centring identity (d23b8cb5): M xi = R Phi_6, pi(xi) = v = (q+4hs, -q+(g-4h)s
   order l^3 (stage 12, through the left null vector), the order-l^2 conditions are even rows (stage 11). Re-centring
   at stage 10 is used up by (RC), which is an equivalence (d23b8cb5).
 
+- 2026-11-26 09:31 e2_cramer.py now also tests Lemma 2 (iii) at a random point of the free family. All orbits of a slice cost
+  40-70 s (the high-degree orbits are cheap). Full slices, all 536 jets each: (3,5,7) mod 65521, (2,-3,5) mod 65519,
+  (23,26,11) mod 43, (1,3,39) mod 53, (61513,34525,11447) and (7,11,13) mod 65497, (5,-2,9) mod 32003, (12,-7,31)
+  mod 1000003: every identity holds at every orbit (runs/e2_full_*.txt). The two E_T orbits: rank S = 1, S v = 0,
+  L F = 0, rank L = 2, no F_i zero.
+- 2026-11-26 09:31 e3_reduced.py, runs/e3_p13_1_1_1.txt: the dimensions of the 4 x 4 form (dim X0' = 7, rank M0 = 6 or 5 on H,
+  the two free columns on c >= 2 inside M0(X0' with pi = 0), M0 modulo them of rank 4 or 3 on H) at the 10 orbits of
+  (1,1,1) mod 13. Note: that slice has 531 points mod 13, not 536 (small prime).
+- 2026-11-26 09:31 Idea N1 corrected: on g = 0 the identity would give q = -4hs or H for stage-10 jets; it does NOT explain
+  the codimension-1 failure of (AX0)(i) (the other conditions remain). Prediction only.
+- Memory: one e2 process holds 1.65 GB after a few slices (not 0.9 GB). Run at most three at a time.
+
+- 2026-11-26 09:40 New exact E_T jet from the scans: (6,3,1) mod 11, rational orbit (the fibre has 532 points mod 11):
+  rank M 27, v = (5,-2) in Pi, mu = (5,3,-2,-2), L F = 0, F = (-3,-4,3,0,1): F4 vanishes there, the others do not.
+  Confirmed by the prior script (runs/cramer_prior_p11_6_3_1.txt). A third process scans six more lines at p = 11.
+
 ## Next steps
 
-- q1: exact check of (T1), (T3) on M56's Q-model (swarm/M56/runs/qmodel.pkl; not in git, regenerable by
-  swarm/M70/qmodel.py).
-- e2: the full 2 x 4 identity and the 4 x 4 form at points; H points on lines at small primes (Test B, C of
-  prior/cramer.py off E_T); E_T: the residual triple at the two F_p-points.
-- theorem.md, result.md.
+- When the scans have ended: swarm/sw run M96 swarm/M96/tally.py > runs/tally.txt, fill COUNTS_FULL, COUNTS_SCAN,
+  COUNTS_ET in result.md, sync, hand back.
+- Then the list of result.md Sec. 9.

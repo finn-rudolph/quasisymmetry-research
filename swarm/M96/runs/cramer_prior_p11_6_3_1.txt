@@ -1,0 +1,11 @@
+Thu 26 Nov 09:38:57 EST 2026
+slice (6,3,1) p=11 chart i: ok, 532 points in 5 orbits (degrees [1, 3, 13, 183, 332]); free ['e7_4', 'e8_0', 'e8_2', 'e8_5', 'e8_6'] (60.8s)
+orbit deg   1: rank A 7 (L.A = 0: True), rank C 26, rank M 27, dim Pi 1, v in Pi: True; F zero: ...Z.
+   on H: 1 left null vector(s) of M; f_lam nonzero on Phi: True, f_lam.A = 0: True, f_lam.b = 0: True, mu = (5, 3, -2, -2, 0), sum mu_i F_i = 0: True
+   Test C: f'.A = 0: True; f'.b = sigma: True (sigma = 0); nu' = (0, -3, -4, 0, 0); sum nu'_i F_i = sigma: True; nu' independent of mu: True
+   F = (-3, -4, 3, 0, 1), g s = 3, v = (5, -2)
+orbit deg   3: rank A 7 (L.A = 0: True), rank C 26, rank M 28, dim Pi 0, v in Pi: False; F zero: .....
+   rigid: f.A = 0: True; f.b = g s: True; f in span(L1..L5): True; sum nu_i F_i = g s: True; nu = (*, *, *, *, 0)  => CRAMER IDENTITY OK
+ALL PREDICTIONS HOLD at the tested orbits
+done (62.6s)
+[sw] 30 min since your last sync: update swarm/M96/NOTES.md, then run  swarm/sw sync M96 <TAG> "..."

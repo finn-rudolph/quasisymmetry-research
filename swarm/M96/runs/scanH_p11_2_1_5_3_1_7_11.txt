@@ -1,0 +1,17 @@
+Thu 26 Nov 09:10:40 EST 2026
+slice (2,1,5) p=11: orbits (degree, H = rank S < 2, E = S v = 0): 2 2  (35s)
+slice (5,2,1) p=11: orbits (degree, H = rank S < 2, E = S v = 0): 1 2  (67s)
+slice (8,3,8) p=11: orbits (degree, H = rank S < 2, E = S v = 0):   (99s)
+slice (0,4,4) p=11: on a guard plane, skipped
+slice (3,5,0) p=11: on a guard plane, skipped
+slice (6,6,7) p=11: orbits (degree, H = rank S < 2, E = S v = 0): 1 1 1 2  (132s)
+slice (9,7,3) p=11: orbits (degree, H = rank S < 2, E = S v = 0): 1 2  (165s)
+slice (1,8,10) p=11: orbits (degree, H = rank S < 2, E = S v = 0): 1  (196s)
+slice (4,9,6) p=11: orbits (degree, H = rank S < 2, E = S v = 0): 1 2  (227s)
+slice (7,10,2) p=11
+   orbit deg 1: rank C 26, rank M 27, rank S 1, rank L 2; (a) True; S v = L F: True; F zero: .....
+      H: mu = a^T L = (5, -3, 5, -3), mu.F = 0; sigma = (row of S).v = -5 = (row of L).F = -5; v in Pi: False; F = (-4, -5, 2, -2, -2); g s = -2
+slice (7,10,2) p=11: orbits (degree, H = rank S < 2, E = S v = 0): 1H  (258s)
+slice (10,0,9) p=11: on a guard plane, skipped
+TOTAL: 8 slices (0 unusable), 14 orbits, 20 jets; identity (a), (b) with rank C = 26 holds at 14 orbits; on H: 1 orbits; in E_T: 0
+done (257.8s)

@@ -1,0 +1,4 @@
+Thu 26 Nov 09:20:32 EST 2026
+slice (2,65516,5) p=65519: orbits (degree, H = rank S < 2, E = S v = 0): 1 1 1 7 7 24 58 437  (53s)
+TOTAL: 1 slices (0 unusable), 8 orbits, 536 jets; identities (a), (b), (c) with rank C = 26 hold at 8 orbits; on H: 0 orbits; in E_T: 0
+done (53.2s)

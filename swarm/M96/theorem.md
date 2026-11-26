@@ -120,6 +120,9 @@ m_1 = 5 kappa_104, m_2 = 4 kappa_113, m_3 = 3 kappa_122, m_4 = 2 kappa_311, and 
 3 kappa_302 = 3 m_3 - 12 (h+2s) m_4. Finally phi(b) = sum m_i l_i(b) = sum m_i F_i.  QED
 
 Remarks.
+- In one line: R Phi_6(y~) = v_P c_P + v_u c_u modulo the column space of C(y). The stage-10 obstruction, moved to
+  the stage-9 rows, is the velocity of (P, u11) modulo what the odd kernel coordinates can absorb; the quotient is
+  two-dimensional, and the class of R Phi_6 in it depends on F1..F4 only.
 - No rank assumption is used: (CR) holds for every kappa in the left kernel of C at every jet of the cover with
   h g s != 0, and it is the same identity on every stratum. It is the re-centring identity (RC) read on the rows that
   eliminate all components of xi except the two with a closed formula (M40 Lemma 1).
