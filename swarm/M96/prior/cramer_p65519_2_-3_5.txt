@@ -1,0 +1,19 @@
+Thu 26 Nov 08:39:43 EST 2026
+== swarm/sw run M96 swarm/M96/prior/cramer.py 65519 2 -3 5 20  (script sha256 1addc0acc3dbb5fc)
+slice (2,-3,5) p=65519 chart i: ok, 536 points in 8 orbits (degrees [1, 1, 1, 7, 7, 24, 58, 437]); free ['e7_4', 'e8_0', 'e8_2', 'e8_5', 'e8_6'] (64.7s)
+   rho by stage-9 odd row x^a y^b z^c (coefficient of x_P + x_u11 per unit right-hand side): 500: 0, 320: 0, 311: 28827, 302: 27256, 140: 0, 131: 28827, 122: -29396, 113: -395, 104: 13093
+orbit deg   1: rank A 7 (L.A = 0: True), rank C 26, rank M 28, dim Pi 0, v in Pi: False; F zero: .....
+   rigid: f.A = 0: True; f.b = g s: True; f in span(L1..L5): True; sum nu_i F_i = g s: True; nu = (-54, -1580, -22669, -7865, 0)  => CRAMER IDENTITY OK
+   rho by stage-9 odd row x^a y^b z^c (coefficient of x_P + x_u11 per unit right-hand side): 500: 0, 320: 0, 311: -17098, 302: -24849, 140: 0, 131: -17098, 122: -31267, 113: -12874, 104: 12275
+orbit deg   1: rank A 7 (L.A = 0: True), rank C 26, rank M 28, dim Pi 0, v in Pi: False; F zero: .....
+   rigid: f.A = 0: True; f.b = g s: True; f in span(L1..L5): True; sum nu_i F_i = g s: True; nu = (-4144, 14023, -28282, 31323, 0)  => CRAMER IDENTITY OK
+   rho by stage-9 odd row x^a y^b z^c (coefficient of x_P + x_u11 per unit right-hand side): 500: 0, 320: 0, 311: 21174, 302: 23681, 140: 0, 131: 21174, 122: 8432, 113: -7786, 104: 17050
+orbit deg   1: rank A 7 (L.A = 0: True), rank C 26, rank M 28, dim Pi 0, v in Pi: False; F zero: .....
+   rigid: f.A = 0: True; f.b = g s: True; f in span(L1..L5): True; sum nu_i F_i = g s: True; nu = (19731, -31144, 25296, -23171, 0)  => CRAMER IDENTITY OK
+orbit deg   7: rank A 7 (L.A = 0: True), rank C 26, rank M 28, dim Pi 0, v in Pi: False; F zero: .....
+   rigid: f.A = 0: True; f.b = g s: True; f in span(L1..L5): True; sum nu_i F_i = g s: True; nu = (*, *, *, *, 0)  => CRAMER IDENTITY OK
+orbit deg   7: rank A 7 (L.A = 0: True), rank C 26, rank M 28, dim Pi 0, v in Pi: False; F zero: .....
+   rigid: f.A = 0: True; f.b = g s: True; f in span(L1..L5): True; sum nu_i F_i = g s: True; nu = (*, *, *, *, 0)  => CRAMER IDENTITY OK
+ALL PREDICTIONS HOLD at the tested orbits
+done (72.2s)
+exit 0

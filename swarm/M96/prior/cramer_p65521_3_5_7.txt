@@ -1,0 +1,15 @@
+Thu 26 Nov 08:39:43 EST 2026
+== swarm/sw run M96 swarm/M96/prior/cramer.py 65521 3 5 7 13  (script sha256 1addc0acc3dbb5fc)
+slice (3,5,7) p=65521 chart i: ok, 536 points in 7 orbits (degrees [1, 4, 10, 13, 81, 197, 230]); free ['e7_4', 'e8_0', 'e8_2', 'e8_5', 'e8_6'] (64.9s)
+   rho by stage-9 odd row x^a y^b z^c (coefficient of x_P + x_u11 per unit right-hand side): 500: 0, 320: 0, 311: -28469, 302: -11301, 140: 0, 131: -28469, 122: -5782, 113: -3120, 104: -18509
+orbit deg   1: rank A 7 (L.A = 0: True), rank C 26, rank M 28, dim Pi 0, v in Pi: False; F zero: .....
+   rigid: f.A = 0: True; f.b = g s: True; f in span(L1..L5): True; sum nu_i F_i = g s: True; nu = (-27024, -12480, -17346, 8583, 0)  => CRAMER IDENTITY OK
+orbit deg   4: rank A 7 (L.A = 0: True), rank C 26, rank M 28, dim Pi 0, v in Pi: False; F zero: .....
+   rigid: f.A = 0: True; f.b = g s: True; f in span(L1..L5): True; sum nu_i F_i = g s: True; nu = (*, *, *, *, 0)  => CRAMER IDENTITY OK
+orbit deg  10: rank A 7 (L.A = 0: True), rank C 26, rank M 28, dim Pi 0, v in Pi: False; F zero: .....
+   rigid: f.A = 0: True; f.b = g s: True; f in span(L1..L5): True; sum nu_i F_i = g s: True; nu = (*, *, *, *, 0)  => CRAMER IDENTITY OK
+orbit deg  13: rank A 7 (L.A = 0: True), rank C 26, rank M 28, dim Pi 0, v in Pi: False; F zero: .....
+   rigid: f.A = 0: True; f.b = g s: True; f in span(L1..L5): True; sum nu_i F_i = g s: True; nu = (*, *, *, *, 0)  => CRAMER IDENTITY OK
+ALL PREDICTIONS HOLD at the tested orbits
+done (71.7s)
+exit 0
