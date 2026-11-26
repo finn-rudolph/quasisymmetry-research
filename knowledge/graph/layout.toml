@@ -1,4 +1,4 @@
-# Last updated 2026-11-26 00:05 by the referee of M86 (Claude Opus 5.5)
+# Last updated 2026-11-26 09:06 by the referee of M95's prior-art check (Claude Opus 5.5)
 # Layout of the overview rendered by `swarm/sw facts render` (sections, group order, group headings, header).
 # Groups not named here are rendered at the end of the section for the kind of their facts.
 
@@ -268,6 +268,7 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "7ba570a5",  # Line and axis lifts of the frozen obstruction tower (X39)
   "97381efd",  # Finite generation of the frozen obstruction tower, and its failure on h = s (X39)
   "e6dbe69f",  # Bounded stage-9 continuation at smooth crossing fibres (X40)
+  "36dd3176",  # Stage-9 closure is automatic where the crossing locus has its expected dimension (M95 Lemma K)
   "d3987f71",  # T and D as residuals of the slaved field u = N/W, and their syzygy (M64)
   "383be15b",  # D[1,1,0] and D[0,3,0] are multiples of D[0,0,1] (M62)
   "892a2711",  # Dictionary between M31's line rows and the jet-side fibre columns, stages 5-11 (M64)

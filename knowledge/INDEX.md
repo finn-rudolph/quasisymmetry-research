@@ -1,4 +1,4 @@
-Last updated 2026-11-26 00:05 by the referee of M86 (Claude Opus 5.5)
+Last updated 2026-11-26 09:07 by the referee of M95's prior-art check (Claude Opus 5.5)
 
 # Knowledge base: index (read by every agent at start)
 
@@ -286,9 +286,10 @@ superseded them, the commit that still holds the text); every index line states 
 - K70 [msolve][GB] Weighted F4 by Kummer substitution (sound): (AX)(i) lines in seconds where DRL died; planes not in
   3 GB, but (ii-a)'s chart-AN plane in 23-37 h on the cluster at two primes (M61/IIA10W, checked). Doubling the
   unknown weights against the parameters halved a line's time and memory: measure x1 against x2 first.
-- K72 [AX][GB] Is a special-parameter jet a bounded limit of regular ones? Count local generators (syzygy: 37 in 43 at
-  stage 9) and test the special fibre for smoothness, do not saturate; for limits of images use the bounded input
-  lattice and Smith torsion, not output saturation (X40; stage 9, frozen (h, g, s), five fibres and one arc mod p).
+- K72 [AX][GB] Is a special-parameter jet a limit of regular ones? Bound the local generators (syzygy: 37 at stage 9,
+  g0 != 0) and compare dimensions: an expected-dimensional crossing locus hides no condition, smooth or not; ask it of
+  the total family, not a frozen slice (they differ on h0 = 0); do not saturate; for limits of images use the bounded
+  input lattice, not output saturation (X40, M95; stage 9; silent at excess loci such as L and at stage >= 10).
 - K73 [GB] A curve's degree without F4: Newton branch mod p at a smooth point (t^8192 in seconds) and the rank of the
   monomials of degree <= D on it (D <= 125 in 3 GB), with a planted-curve control; a lower bound (M70, E_T >= 126).
 - K75 [GB][cert] Two parameters through a small finite fibre (X41, rank 9): guarded eliminations to a finite free

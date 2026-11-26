@@ -1,4 +1,4 @@
-Last updated 2026-11-25 10:50 by the short referee of M92's prior-art check (Claude Opus 5.5)
+Last updated 2026-11-26 09:07 by the referee of M95's prior-art check (Claude Opus 5.5)
 
 # Knowledge base: mathematics (approaches and their limits)
 
@@ -323,7 +323,8 @@ Rewrite an entry when its lesson changes; do not append updates.
   three sample families and one actual arc at (3, 5, 7) mod 65521; X40's closure at fixed (h, g, s), five reduced
   fibres mod 65521; general axis jets with W0 sigma eta != 0, stages 9-11 (M66; strata at points). Not examined:
   pressure, h = 0, the redundancy of CORE10's 14 rows (Lq, Lq'), the contact derivative with the affine source kept
-  (I26), closure at singular fibres (s = 0, h = 0; I27).
+  (I26); closure at singular fibres only at stage 9 (no condition where the crossing locus has its expected
+  dimension: K72).
 - Evidence: exact (identities over Q in two or three engines: M63 REVIEW verdicts 4-7, X39 REVIEW verdicts 1-6, M66
   REVIEW verdicts 3-4); proved (the closure lemma, X40 REVIEW verdict 1); CLAIM (census, engine matches, the jump, the
   fibres: M63 verdicts 8-11, X39 verdict 13, X40 verdicts 2, 6, 7; the odd block one stage up: CHECKS_REVIEW verdicts
@@ -332,7 +333,8 @@ Rewrite an entry when its lesson changes; do not append updates.
   referee of M63; rewritten 2026-11-23 by the referee of checks without a lane
 - Reopen if: a relation among the five functions on the cover; a grading from the (transversal degree, z-exponent)
   structure that lowers the elimination degree on planes (`rounds/R9/IDEAS.md` I18); a source-preserving contact
-  computation that isolates F5 off the crossing (I26); a closure exclusion at a singular fibre (I27).
+  computation that isolates F5 off the crossing (I26); a closure exclusion at stage >= 10 at a non-symmetric jet that
+  every computed stage admits (K72).
 
 ### K88. The (ii-a) restricted container E_A is E_T's trace on s = 0, not a small set
 - Lesson: Theorem 1 needs the (ii-a) first target only over pi(E_A(R)) cap D_ell,0, but this does not reduce it to a

@@ -1,4 +1,4 @@
-Last updated 2026-11-26 00:05 by the referee of M86 (Claude Opus 5.5)
+Last updated 2026-11-26 09:07 by the referee of M95's prior-art check (Claude Opus 5.5)
 
 # Knowledge reviews
 
@@ -670,3 +670,14 @@ By the referee of M86 (`swarm/M86/REVIEW.md`, Knowledge changes). One row per en
 |---|---|---|---|
 | K84 | T | rewritten (two Lesson bullets, Scope, Evidence, Reopen if; index line) | M86 (verdicts 1-12): (T2) decided at the associated primes of the special fibre (bases over Q(t) for dominating primes, transfer for vertical ones); theta = T U at bad corner points by Proposition K with mod-p tests of a minute; the class t = 3 mod v closed; costs; the Reopen condition "cut, cvt at t = 3 resist Lemma R and its length version" did not fire and is replaced |
 | attempts.md | A | (ii-a) first target: M86 line; "Over Q" line | M86 refereed; item 3 decided yes at 65521 (CLAIM) |
+
+## Short referee of M95's prior-art check (26 Nov)
+
+By the short referee of M95's prior-art check (`swarm/M95/REVIEW.md`; I27, closure at singular crossing fibres, no
+lane). One row per entry touched.
+
+| Entry | File | Action | Reason |
+|---|---|---|---|
+| K72 | T | rewritten (title, Lesson, Scope, Evidence, new Reopen if; index line) | Lemma K ACCEPTED (verdict 1): with the generator bound the expected dimension of the crossing locus suffices, no smoothness; the total family, not a frozen slice (frozen and total closure differ on h0 = 0; at folds only smoothness differs: verdicts 4-5, Errors 2); silent at L and at stage >= 10 (verdicts 4, 6) |
+| K71 | M | two sentences (Scope "Not examined", Reopen if) | closure at singular fibres examined at stage 9 (M95); what remains is stage >= 10 at a point of Z |
+| attempts.md | A | new line ((AX)(i): M95) | I27 answered at stage 9 by the prior-art check, no lane (the user, 26 Nov) |

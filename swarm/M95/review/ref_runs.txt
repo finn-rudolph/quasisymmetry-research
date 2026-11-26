@@ -1,0 +1,97 @@
+Last updated 2026-11-26 09:03 by the referee of M95's prior-art check (Claude Opus 5.5)
+
+# M95 short referee: commands, times, outputs (cores 12-15, swarm/sw run M95, 3 GB; msolve 0.11.0 /usr/bin/msolve)
+
+## 1. Rerun of the prior-art check (2026-11-26 08:40-08:42, about 2 min)
+
+    bash swarm/M95/prior/run_all.sh > <scratch>/runs_rerun.txt 2>&1
+
+Compared with `prior/runs.txt` after removing times, peaks and the [sw] reminders: IDENTICAL (every FIBRE, MSOLVE
+status and degree, input sha256, ORBIT_DEGREES, JET rank line, the s0_excess dimensions and L ranks, the stage-10
+free tops). The c0_scan (20 min) was not rerun; its three hits used below were rechecked in a second engine (Sec. 3).
+
+## 2. ref_check.py (this directory; independent of rank_test.py's Jacobian code)
+
+    REF_TMP=<scratch> SW_TIMEOUT=900 swarm/sw run M95 swarm/M95/review/ref_check.py      (A B C D L, 79 s)
+
+2026-11-26 09:02:13 start
+== A. syzygy of d3987f71 on M25's series at random jets with a0 != 0 (mod 65521)
+trial 0: a0 53404 g0 26405 | identity checked to degree 4 on 19 coefficients ({0: 1, 1: 1, 2: 4, 3: 4, 4: 9} non-zero per degree), L' = c R' with c = 32760 (1/2 = 32761, -1/2 = 32760); mismatches 0 | W0 = Om0/i = 52810, 2 g0 = 52810 | chi_1 coefficients (x, w, wbar) = (0, 32761, 32761)
+trial 1: a0 19795 g0 59729 | identity checked to degree 4 on 19 coefficients ({0: 1, 1: 1, 2: 4, 3: 4, 4: 9} non-zero per degree), L' = c R' with c = 32760 (1/2 = 32761, -1/2 = 32760); mismatches 0 | W0 = Om0/i = 53937, 2 g0 = 53937 | chi_1 coefficients (x, w, wbar) = (0, 32761, 32761)
+trial 2: a0 33847 g0 4030 | identity checked to degree 4 on 19 coefficients ({0: 1, 1: 1, 2: 4, 3: 4, 4: 9} non-zero per degree), L' = c R' with c = 32760 (1/2 = 32761, -1/2 = 32760); mismatches 0 | W0 = Om0/i = 8060, 2 g0 = 8060 | chi_1 coefficients (x, w, wbar) = (0, 32761, 32761)
+trial 3: a0 3769 g0 24438 | identity checked to degree 4 on 19 coefficients ({0: 1, 1: 1, 2: 4, 3: 4, 4: 9} non-zero per degree), L' = c R' with c = 32760 (1/2 = 32761, -1/2 = 32760); mismatches 0 | W0 = Om0/i = 48876, 2 g0 = 48876 | chi_1 coefficients (x, w, wbar) = (0, 32761, 32761)
+trial 4: a0 8994 g0 62255 | identity checked to degree 4 on 19 coefficients ({0: 1, 1: 1, 2: 4, 3: 4, 4: 9} non-zero per degree), L' = c R' with c = 32760 (1/2 = 32761, -1/2 = 32760); mismatches 0 | W0 = Om0/i = 58989, 2 g0 = 58989 | chi_1 coefficients (x, w, wbar) = (0, 32761, 32761)
+trial 5: a0 28425 g0 20835 | identity checked to degree 4 on 19 coefficients ({0: 1, 1: 1, 2: 4, 3: 4, 4: 9} non-zero per degree), L' = c R' with c = 32760 (1/2 = 32761, -1/2 = 32760); mismatches 0 | W0 = Om0/i = 41670, 2 g0 = 41670 | chi_1 coefficients (x, w, wbar) = (0, 32761, 32761)
+A RESULT: the identity holds with one constant c in [32760] at all 6 random jets (a0 != 0)
+== B. ranks by a second Jacobian code (one dual variable per column), tops 0 and random
+B p1009_632_45_269 jet 0 tops zero  : {'r_fib': 36, 'r_fa': 37, 'r_par': 37, 'r_tot': 37, 'r37_tot': 37} | rank_test: [36, 37, 37, 37] AGREE | r37 = r_tot: True (1.9 s)
+B p1009_632_45_269 jet 0 tops random: {'r_fib': 36, 'r_fa': 37, 'r_par': 37, 'r_tot': 37, 'r37_tot': 37} | rank_test: [36, 37, 37, 37] AGREE | r37 = r_tot: True (1.9 s)
+B p53_0_25_2 jet 0 tops zero  : {'r_fib': 36, 'r_fa': 37, 'r_par': 37, 'r_tot': 37, 'r37_tot': 37} | rank_test: [36, 37, 37, 37] AGREE | r37 = r_tot: True (1.7 s)
+B p53_0_25_2 jet 0 tops random: {'r_fib': 36, 'r_fa': 37, 'r_par': 37, 'r_tot': 37, 'r37_tot': 37} | rank_test: [36, 37, 37, 37] AGREE | r37 = r_tot: True (1.7 s)
+B p53_0_46_1 jet 0 tops zero  : {'r_fib': 36, 'r_fa': 37, 'r_par': 37, 'r_tot': 37, 'r37_tot': 37} | rank_test: [36, 37, 37, 37] AGREE | r37 = r_tot: True (1.7 s)
+B p53_0_46_1 jet 0 tops random: {'r_fib': 36, 'r_fa': 37, 'r_par': 37, 'r_tot': 37, 'r37_tot': 37} | rank_test: [36, 37, 37, 37] AGREE | r37 = r_tot: True (1.7 s)
+B p53_0_49_1 jet 0 tops zero  : {'r_fib': 36, 'r_fa': 37, 'r_par': 37, 'r_tot': 37, 'r37_tot': 37} | rank_test: [36, 37, 37, 37] AGREE | r37 = r_tot: True (1.7 s)
+B p53_0_49_1 jet 0 tops random: {'r_fib': 36, 'r_fa': 37, 'r_par': 37, 'r_tot': 37, 'r37_tot': 37} | rank_test: [36, 37, 37, 37] AGREE | r37 = r_tot: True (1.7 s)
+B p53_1_12_17 jet 0 tops zero  : {'r_fib': 37, 'r_fa': 37, 'r_par': 37, 'r_tot': 37, 'r37_tot': 37} | rank_test: [37, 37, 37, 37] AGREE | r37 = r_tot: True (1.8 s)
+B p53_1_12_17 jet 0 tops random: {'r_fib': 37, 'r_fa': 37, 'r_par': 37, 'r_tot': 37, 'r37_tot': 37} | rank_test: [37, 37, 37, 37] AGREE | r37 = r_tot: True (1.9 s)
+B p53_1_12_17 jet 1 tops zero  : {'r_fib': 37, 'r_fa': 37, 'r_par': 37, 'r_tot': 37, 'r37_tot': 37} | rank_test: [37, 37, 37, 37] AGREE | r37 = r_tot: True (1.9 s)
+B p53_1_12_17 jet 1 tops random: {'r_fib': 37, 'r_fa': 37, 'r_par': 37, 'r_tot': 37, 'r37_tot': 37} | rank_test: [37, 37, 37, 37] AGREE | r37 = r_tot: True (1.9 s)
+B p53_1_12_17 jet 2 tops zero  : {'r_fib': 36, 'r_fa': 37, 'r_par': 37, 'r_tot': 37, 'r37_tot': 37} | rank_test: [36, 37, 37, 37] AGREE | r37 = r_tot: True (1.9 s)
+B p53_1_12_17 jet 2 tops random: {'r_fib': 36, 'r_fa': 37, 'r_par': 37, 'r_tot': 37, 'r37_tot': 37} | rank_test: [36, 37, 37, 37] AGREE | r37 = r_tot: True (1.9 s)
+B p53_1_3_39 jet 0 tops zero  : {'r_fib': 37, 'r_fa': 37, 'r_par': 37, 'r_tot': 37, 'r37_tot': 37} | rank_test: [37, 37, 37, 37] AGREE | r37 = r_tot: True (1.9 s)
+B p53_1_3_39 jet 0 tops random: {'r_fib': 37, 'r_fa': 37, 'r_par': 37, 'r_tot': 37, 'r37_tot': 37} | rank_test: [37, 37, 37, 37] AGREE | r37 = r_tot: True (1.9 s)
+B p65521_3_5_0_nr2 jet 0 tops zero  : {'r_fib': 37, 'r_fa': 37, 'r_par': 37, 'r_tot': 37, 'r37_tot': 37} | rank_test: [37, 37, 37, 37] AGREE | r37 = r_tot: True (1.8 s)
+B p65521_3_5_0_nr2 jet 0 tops random: {'r_fib': 37, 'r_fa': 37, 'r_par': 37, 'r_tot': 37, 'r37_tot': 37} | rank_test: [37, 37, 37, 37] AGREE | r37 = r_tot: True (1.8 s)
+B p65521_3_5_7 jet 0 tops zero  : {'r_fib': 37, 'r_fa': 37, 'r_par': 37, 'r_tot': 37, 'r37_tot': 37} | rank_test: [37, 37, 37, 37] AGREE | r37 = r_tot: True (1.9 s)
+B p65521_3_5_7 jet 0 tops random: {'r_fib': 37, 'r_fa': 37, 'r_par': 37, 'r_tot': 37, 'r37_tot': 37} | rank_test: [37, 37, 37, 37] AGREE | r37 = r_tot: True (1.9 s)
+B p65521_5_10_0_nr2 jet 0 tops zero  : {'r_fib': 37, 'r_fa': 37, 'r_par': 37, 'r_tot': 37, 'r37_tot': 37} | rank_test: [37, 37, 37, 37] AGREE | r37 = r_tot: True (1.8 s)
+B p65521_5_10_0_nr2 jet 0 tops random: {'r_fib': 37, 'r_fa': 37, 'r_par': 37, 'r_tot': 37, 'r37_tot': 37} | rank_test: [37, 37, 37, 37] AGREE | r37 = r_tot: True (1.9 s)
+B p65521_5_10_0_nr2 jet 1 tops zero  : {'r_fib': 37, 'r_fa': 37, 'r_par': 37, 'r_tot': 37, 'r37_tot': 37} | rank_test: [37, 37, 37, 37] AGREE | r37 = r_tot: True (1.8 s)
+B p65521_5_10_0_nr2 jet 1 tops random: {'r_fib': 37, 'r_fa': 37, 'r_par': 37, 'r_tot': 37, 'r37_tot': 37} | rank_test: [37, 37, 37, 37] AGREE | r37 = r_tot: True (1.8 s)
+B p65521_5_10_0_nr2 jet 2 tops zero  : {'r_fib': 37, 'r_fa': 37, 'r_par': 37, 'r_tot': 37, 'r37_tot': 37} | rank_test: [37, 37, 37, 37] AGREE | r37 = r_tot: True (1.8 s)
+B p65521_5_10_0_nr2 jet 2 tops random: {'r_fib': 37, 'r_fa': 37, 'r_par': 37, 'r_tot': 37, 'r37_tot': 37} | rank_test: [37, 37, 37, 37] AGREE | r37 = r_tot: True (1.9 s)
+== C. regular jets (a0 != 0) at (3, 5, 7) mod 65521: fibre dimension by random coordinate slices, ranks
+C a0 = 11: core ['k1', 'k2', 'k3', 'h1', 'h2', 'g1', 'g2'] pending ['h6', 'g6', 'k7', 'h7']; 7 conditions in ['k1', 'h1', 'k2', 'h2', 'k3', 'g1', 'g2']; unused ['h6', 'g6', 'k7', 'h7']
+C a0 = 11: 2 random coordinates fixed ['h2', 'k3']: SOLUTIONS (solve, dimension 0, degree 1900); input sha256 94d9b0f508439924; msolve 0.11.0 /usr/bin/msolve; 4.0 s; peak 0.06 GB
+   1900 points (1900 distinct), 0 rational
+C a0 = 11: 2 random coordinates fixed ['g2', 'h2']: SOLUTIONS (solve, dimension 0, degree 1556); input sha256 f12b81102bfb71b8; msolve 0.11.0 /usr/bin/msolve; 2.9 s; peak 0.06 GB
+   1556 points (1556 distinct), 1 rational
+   regular jet: {'r_fib': 37, 'r_fa': 37, 'r_par': 37, 'r_tot': 37, 'r37_tot': 37} (expected r_tot = r37 = 37: smooth of dimension 10)
+C a0 = 11: 3 random coordinates fixed ['g2', 'k3', 'h2']: UNIT (solve, dimension -1); input sha256 faaeb08bb01947e6; msolve 0.11.0 /usr/bin/msolve; 0.2 s; peak 0.06 GB
+C a0 = 11: 3 random coordinates fixed ['h1', 'k1', 'h2']: UNIT (solve, dimension -1); input sha256 3f7165f37521a853; msolve 0.11.0 /usr/bin/msolve; 0.0 s; peak 0.06 GB
+C a0 = 4321: core ['k1', 'k2', 'k3', 'h1', 'h2', 'g1', 'g2'] pending ['h6', 'g6', 'k7', 'h7']; 7 conditions in ['k1', 'h1', 'k2', 'h2', 'k3', 'g1', 'g2']; unused ['h6', 'g6', 'k7', 'h7']
+C a0 = 4321: 2 random coordinates fixed ['k3', 'g1']: SOLUTIONS (solve, dimension 0, degree 1131); input sha256 dfeebc68f57e5700; msolve 0.11.0 /usr/bin/msolve; 1.3 s; peak 0.06 GB
+   1131 points (1131 distinct), 0 rational
+C a0 = 4321: 2 random coordinates fixed ['k3', 'h2']: SOLUTIONS (solve, dimension 0, degree 1900); input sha256 b34e175a710e2841; msolve 0.11.0 /usr/bin/msolve; 4.0 s; peak 0.06 GB
+   1900 points (1900 distinct), 1 rational
+   regular jet: {'r_fib': 37, 'r_fa': 37, 'r_par': 37, 'r_tot': 37, 'r37_tot': 37} (expected r_tot = r37 = 37: smooth of dimension 10)
+C a0 = 4321: 3 random coordinates fixed ['h1', 'k3', 'k1']: UNIT (solve, dimension -1); input sha256 1519e017955b90cc; msolve 0.11.0 /usr/bin/msolve; 0.0 s; peak 0.06 GB
+C a0 = 4321: 3 random coordinates fixed ['k1', 'g2', 'h1']: UNIT (solve, dimension -1); input sha256 ca7f92b080030c9d; msolve 0.11.0 /usr/bin/msolve; 0.0 s; peak 0.06 GB
+== D. s0 = 0, nr2 = 0 with ni2 != 0, at (h0, g0) = (3, 5) mod 65521
+D nr2=0,ni2!=0: UNIT (solve, dimension -1); input sha256 0afa23f557f03e2d; msolve 0.11.0 /usr/bin/msolve; 0.0 s; peak 0.06 GB
+D ni2=0,nr2!=0: UNIT (solve, dimension -1); input sha256 1234345acb784f1f; msolve 0.11.0 /usr/bin/msolve; 0.0 s; peak 0.06 GB
+D all,nr2!=0: SOLUTIONS (solve, dimension 0, degree 338); input sha256 4b48893e37c41a60; msolve 0.11.0 /usr/bin/msolve; 1.1 s; peak 0.06 GB
+   points: degree 338 distinct 338
+== L. the symmetric family L on s0 = 0 at (3, 5): ranks at s0_excess.py's first jet
+L jet: nr2 0 ni2 0; {'r_fib': 33, 'r_fa': 33, 'r_par': 34, 'r_tot': 34, 'r37_tot': 34} (s0_excess.py: 33, 33, 34, 34)
+DONE 79.3 s
+exit status 0
+2026-11-26 09:03:33 end
+
+## 3. Second engine for the C0 hits: M40's model on h = 0 (M70's chart; 2026-11-26 08:57-08:59)
+
+    M70_TMP=<scratch> swarm/sw run M95 swarm/M70/qmodel.py 15 4        (69 s; canonical sha256 88ab5152..., = M56's and M70's)
+    M70_TMP=<scratch> swarm/sw run M95 swarm/M70/h0_chart.py           (6 s; 11 equations in 10 unknowns, six free)
+    M70_TMP=<scratch> swarm/sw run M95 swarm/M70/h0_census.py 53 <out> I0 I1   at (g, s) = (46, 1), (46, 2), (49, 1),
+                                                                      (25, 2), (5, 6), (5, 7) mod 53 (about 2-3 s each)
+
+Output (`npts` = number of stage-9 jets at h = 0 with multiplicity; M40's full stage-9/10 data at the jet):
+{"p": 53, "g": 46, "s": 1, "status": "ok", "npts": 1, "orbits": [{"deg": 1, "trials": [[9, 11, 0, false], [9, 11, 0, false], [9, 11, 0, false]], "engine_even_ok": true, "full": {"rankC": 25, "rankM": 27, "dimPi": 0, "v_in_Pi": false, "agrees_with_N0": true}}], "sec": 2.81}
+{"p": 53, "g": 46, "s": 2, "status": "empty", "npts": 0, "orbits": [], "sec": 1.5}
+{"p": 53, "g": 49, "s": 1, "status": "ok", "npts": 1, "orbits": [{"deg": 1, "trials": [[9, 11, 0, false], [9, 11, 0, false], [9, 11, 0, false]], "engine_even_ok": true, "full": {"rankC": 25, "rankM": 27, "dimPi": 0, "v_in_Pi": false, "agrees_with_N0": true}}], "sec": 2.84}
+{"p": 53, "g": 25, "s": 2, "status": "ok", "npts": 1, "orbits": [{"deg": 1, "trials": [[9, 11, 0, false], [9, 11, 0, false], [9, 11, 0, false]], "engine_even_ok": true, "full": {"rankC": 25, "rankM": 27, "dimPi": 0, "v_in_Pi": false, "agrees_with_N0": true}}], "sec": 2.91}
+{"p": 53, "g": 5, "s": 6, "status": "empty", "npts": 0, "orbits": [], "sec": 1.5}
+{"p": 53, "g": 5, "s": 7, "status": "empty", "npts": 0, "orbits": [], "sec": 1.5}
+
+Reading: one jet (degree 1) exactly at the three C0 points where M25's engine (`prior/c0_scan_p53.txt`) has one,
+none at the three controls (no M25 hit there either): the C0 hit count agrees in two engines (shared: msolve).

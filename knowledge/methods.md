@@ -1,4 +1,4 @@
-Last updated 2026-11-26 00:05 by the referee of M86 (Claude Opus 5.5)
+Last updated 2026-11-26 09:07 by the referee of M95's prior-art check (Claude Opus 5.5)
 
 # Knowledge base: methods and tools
 
@@ -897,25 +897,39 @@ formats: `qslib/README.md`.
   `REVIEW.md`; `swarm/M46/REVIEW.md`;
   added 2026-11-19 by the referee of M43; rewritten 2026-11-20 by the round-8 knowledge review
 
-### K72. Degenerating jet families: count local generators, do not saturate; bounded inputs, not saturated images
-- Lesson: To decide whether a solution at a special parameter (a0 = 0, the crossing) is a limit of solutions at
-  a0 != 0 with all coordinates bounded, bound the number of local generators of the ideal uniformly near a0 = 0 and
-  test the special fibre for smoothness of the expected dimension; then the family is smooth over a0 and every such
-  point continues (formally, and analytically over R or C). For invariant stage-9 jets the T-D syzygy gives 28 T rows
-  and 9 D rows, 37 generators in 43 coordinates, and a reduced finite crossing algebra in shape position certifies
-  every sheet in seconds ([[e6dbe69f|Bounded stage-9 continuation at smooth crossing fibres (X40)]]). Global
-  saturation by a0 did not fit in 3 GB at stage 9 and answers only the projected question; an a0-adic division in
-  projected coordinates (h2, k3 on the regular chart, g5, k6 at the crossing) is a chart artefact, not a singular
-  family. For limits of obstruction images along a family, compute the image of the bounded input lattice (kernel
-  saturated in the input; Smith form for an affine source), not the output-saturated limit: they differ by torsion
-  (ranks 5 against 7, Smith orders 1, 2, on X39's family and on an actual arc).
-- Scope: stage 9 at fixed (h0, g0, s0) (a frozen slice, not the re-centring of a solution, which moves h, g, s and
-  obeys the contact identities); five reduced fibres mod 65521; one actual arc. Gives no exclusion at smooth fibres
-  (every sheet continues; K71); not tested at singular fibres (s0 = 0, h0 = 0, nonreduced), where a failed Jacobian
-  test is no exclusion. A dimension count alone does not suffice (a^2 = 0 has a smooth reduced special fibre).
-- Evidence: proved (the lemma, ACCEPTED; the lattice lemma, ACCEPTED); CLAIM mod 65521 (the fibres, two solvers; the
-  arc, one engine). Source: `swarm/X40/closure_audit.md`, `moving_analysis.md`, `actual_arc.md`, `REVIEW.md` (verdicts
-  1-6); added 2026-11-22 by the referee of X40
+### K72. Degenerating jet families: bound the local generators, compare dimensions in the total family; bounded inputs, not saturated images
+- Lesson: To decide whether a jet at a special parameter (a0 = 0, the crossing) is a limit of jets at a0 != 0, bound
+  the number of local generators of the ideal uniformly near the special locus and compare with the dimension of the
+  special locus. Where the crossing locus has its expected dimension (coordinates minus generators minus one), no
+  component hides in a0 = 0 (Krull) and closure adds no condition; smoothness or reducedness of the special fibre is
+  not needed (it adds only a0-analytic continuation). For invariant stage-9 jets the T-D syzygy gives 28 T rows and
+  9 D rows, 37 generators in 47 coordinates wherever g0 != 0
+  ([[e6dbe69f|Bounded stage-9 continuation at smooth crossing fibres (X40)]], [[36dd3176|Stage-9 closure is automatic
+  where the crossing locus has its expected dimension (M95 Lemma K)]]). Ask it of the total family ((h0, g0, s0)
+  moving): only its closure bounds an analytic solution (X40), and a frozen slice misleads. On h0 = 0 the C0 jets are
+  isolated in their frozen slice but limits in the total family; at the folds of the branch locus the frozen rank is
+  36 though the total family is smooth. Global saturation by a0 did not fit in 3 GB at stage 9 and answers only the
+  projected question; an a0-adic division in projected coordinates is a chart artefact. For limits of obstruction
+  images along a family, compute the image of the bounded input lattice (kernel saturated in the input; Smith form
+  for an affine source), not the output-saturated limit: they differ by torsion (ranks 5 against 7, Smith orders 1,
+  2, on X39's family and on an actual arc).
+- Scope: stage 9 with g0 != 0 (W0 = 2 g0 a unit; not (AX0), where W0 = 0 at the crossing).
+  - Closure is automatic at every crossing jet isolated in its frozen fibre up to the six free tops: generic fibres,
+    the computed points of the branch locus B and the escape cone D, the (ii-a) jets on s0 = 0. Also at the C0 jets on
+    h0 = 0 (total rank 37). At generic points of h0 = 0 there is no crossing jet.
+  - Ranks measured mod p: five reduced fibres (X40); two points of B, E_T's point, (ii-a) jets, three C0 jets (M95).
+  - Silent where the crossing locus is excess: the symmetric family L on s0 = 0, irrelevant to (AX). Silent at stage
+    >= 10: the crossing locus has dimension >= 6, the components >= 5; there closure can cut, but it matters only at a
+    non-symmetric jet that every computed stage admits.
+  - Gives no exclusion anywhere it applies (K71). A dimension count without the generator bound does not suffice
+    (a^2 = 0 has a smooth reduced special fibre).
+- Evidence: proved (X40's lemma and M95's Lemma K, ACCEPTED; the lattice lemma, ACCEPTED); CLAIM mod p (ranks and
+  fibres: two solvers or two Jacobian codes; the C0 hits in two engines; the arc, one engine). Source:
+  `swarm/X40/closure_audit.md`, `moving_analysis.md`, `actual_arc.md`, `REVIEW.md` (verdicts 1-6);
+  `swarm/M95/PRIOR_ART.md` Sec. 2-4, `swarm/M95/REVIEW.md` (verdicts 1-6); added 2026-11-22 by the referee of X40;
+  rewritten 2026-11-26 by the referee of M95's prior-art check
+- Reopen if: a non-symmetric crossing jet that every computed stage admits (a point of Z), or a stage-10 generator
+  count that makes the crossing locus expected-dimensional.
 
 ### K78. Escape along the symmetric family: generator-level leading systems only exclude, quadratic terms or not
 - Lesson: for non-symmetric stage-11 jets that approach the symmetric jets L as s0 -> 0 with the background

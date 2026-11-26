@@ -1,4 +1,4 @@
-Last updated 2026-11-26 00:05 by the referee of M86 (Claude Opus 5.5)
+Last updated 2026-11-26 09:08 by the referee of M95's prior-art check (Claude Opus 5.5)
 
 # Round 11: ideas and unexplained regularities
 
@@ -43,14 +43,16 @@ I71 are open ends of a round-10 referee that had no entry. New ideas start at I7
 
 ### I27. Full-jet closure at singular crossing fibres (source: R10 I27 = R9 I27)
 
-- Source: X40 (round 9) and its referee (`swarm/X40/REVIEW.md` verdict 2); round 10's shortlist B1, never run.
-- Idea: smooth crossing fibres add no condition (X40's closure lemma, e6dbe69f); at singular fibres (h0 = 0, the
-  non-reduced fibres of M68's branch locus B; s0 = 0 for (ii-a)) the closure of the regular locus may be smaller and
-  give a necessary condition that the stages at the crossing do not see.
-- Why still promising: the only entry that could add such a condition (`rounds/R10/STRATEGY_i.md` Sec. 3).
-- First test: the rank of the 56 raw rows (`swarm/X40/full_jet_arc.py` at the point) at a sheet of a non-reduced
-  fibre of B and at one of M52's 338 jets on s0 = 0; rank 37 means the point continues (seconds).
-- State: open. A lower rank is no exclusion: it needs a local deformation analysis. `swarm/X40/result.md` Sec. 7.
+- Idea: at singular crossing fibres (h0 = 0, the non-reduced fibres of M68's branch locus B, s0 = 0) the closure of
+  the regular locus might give a necessary condition that the stages at the crossing do not see (X40, e6dbe69f).
+- State: tried by M95's prior-art check (26 Nov; no lane, the user's decision): did not work as a source of
+  conditions. At stage 9 closure adds none wherever the crossing locus has its expected dimension (36dd3176, proved;
+  total rank 37 at folds of B, at (ii-a) jets on s0 = 0 and at jets over M70's curve C0 on h0 = 0, CLAIM mod p). It
+  fails only on the symmetric family L on s0 = 0, which is irrelevant to (AX). At stage >= 10 the argument is silent,
+  and the question is vacuous for (i) while every computed stage excludes every non-symmetric jet. Not to be carried
+  over. Reopen if: a non-symmetric crossing jet that every computed stage admits (a point of Z), or a stage-10
+  generator count that makes the crossing locus expected-dimensional. `swarm/M95/PRIOR_ART.md`,
+  `swarm/M95/REVIEW.md`.
 
 ### I67. Lift (i)'s mod-p UNITs by one principle behind Lemmas E and R (source: R10 I67)
 
@@ -255,6 +257,7 @@ None carried. The rerun with msolve master and DMTCP that a goal needs (R10 I59)
   and stage 10 is the first stage with excess (heuristic; `swarm/M64/REVIEW.md` verdict 11).
 - Why it matters: why the stage-10 set is empty, not only small, is the one ledger question whose answer could be an
   identity-type proof of (i) (`rounds/R10/STRATEGY_i.md` Sec. 3).
+- Closure does not explain it: stage 10 repairs stage 9 by contact, not closure (M95; `swarm/M95/REVIEW.md` verdict 7).
 - State: unexplained.
 
 ### U5. No exceptional F_p-point at any prime tested (source: R10 U5)

@@ -1,4 +1,4 @@
-Last updated 2026-11-26 00:05 by the referee of M86 (Claude Opus 5.5)
+Last updated 2026-11-26 09:07 by the referee of M95's prior-art check (Claude Opus 5.5)
 
 # Knowledge base: ledger of attempts per open statement
 
@@ -279,6 +279,16 @@ by that explicit set ([[30948700|Theorem 1, container form: (AX)(i) replaced by 
   exclusions hold, for the family: g0 -> 0 on 111 of 120 sampled rays, jet escape on 117 of 120, and bounded jets
   with only g0 or only s0 -> infinity. Scope: the plane form of Route C; no edge was analysed at the ideal level.
   Open: R11 I76. `swarm/M87/PRIOR_ART.md`, `swarm/M87/REVIEW.md`.
+- M95 (round 11 prior-art check; no lane): I27, closure of the regular locus at singular crossing fibres (the folds of
+  M68's branch locus B, s0 = 0, h0 = 0). Ranks of the 56 raw stage-9 rows in the total family (parameters moving),
+  and Lemma K: 37 local generators by the T-D syzygy, then Krull. Stopped: answered at stage 9; not launched (the
+  user, 26 Nov). No closure condition at a crossing jet whose crossing locus has its expected dimension
+  ([[36dd3176|Stage-9 closure is automatic where the crossing locus has its expected dimension (M95 Lemma K)]],
+  proved). Total rank 37 at two fold points, at (ii-a) jets and at three C0 jets (CLAIM mod p). A frozen slice
+  misleads: the C0 jets are isolated in theirs. The symmetric family L on s0 = 0 is excess, but its jets are
+  symmetric. Generic points of h0 = 0 carry no crossing jet. Stage >= 10: Lemma K is silent, and the question is
+  vacuous for (i) until a point of Z. Scope: stage 9, g0 != 0, sample points mod p. K72; `swarm/M95/PRIOR_ART.md`,
+  `swarm/M95/REVIEW.md`.
 - Guard locus h0 = 0: AXh0 (M27, ran in round 7, stage 10, 65521): no answer in 22 h at 70 GB; M31 H9 (stage 9 on
   h0 = 0, 65521 only): H9i timeout at 5 h 33 min, 68 GB, the (ii-a) parts OOM-killed at 128 GB; M51's h0 = 0 core (41
   equations in 12 unknowns): degree-12 wall at 3 GB; census only (M41); M64's count: functions from stage 7, stage 9

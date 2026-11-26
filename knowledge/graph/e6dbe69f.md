@@ -5,7 +5,7 @@ kind = "side result"
 group = "Q2 invariant jets"
 tags = ["AX", "vacuum"]
 status = "proved"
-updated = "2026-11-24 17:49 by the second referee of the container theorem (Claude Opus 5.5)"
+updated = "2026-11-26 09:06 by the referee of M95's prior-art check (Claude Opus 5.5)"
 statement = """
 At an axis-type point of the symmetry line (vacuum, stellarator-symmetric; k0 = 1, (h0, g0, s0) fixed, g0 != 0) the
 ideal of the invariant stage-9 conditions of M25's line system, in its 43 jet coordinates and a0 (a1 by (E0)), is
@@ -36,8 +36,9 @@ depends_on = ["d3987f71|T and D as residuals of the slaved field u = N/W, and th
 checked_by = ["e3024e53|M25's line system: the rest"]
 +++
 - The hypothesis holds at every sheet and top value of the fibres (3,5,7), (3,5,3), (4,3,-5), (3,-16,7), (3,5,-6)
-  mod 65521 (536, 535, 536, 536, 534 reduced sheets; Singular and msolve; CLAIM, X40 REVIEW verdict 2); not checked
-  at s0 = 0, h0 = 0 or nonreduced fibres.
+  mod 65521 (536, 535, 536, 536, 534 reduced sheets; Singular and msolve; CLAIM, X40 REVIEW verdict 2). At s0 = 0,
+  h0 = 0 and nonreduced fibres, and with the parameters moving: [[36dd3176|Stage-9 closure is automatic where the
+  crossing locus has its expected dimension (M95 Lemma K)]].
 - The closure is that of pointwise jets with (h, g, s) frozen, not of re-centred solutions (which move h, g, s and obey
   the contact identities): it excludes no sheet, and stage 10 is again the five functions of
   [[f306189d|Stage-10 obstruction at invariant crossing jets: five functionals (M63)]] (K71, K72).
