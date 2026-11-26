@@ -98,7 +98,9 @@ class Fail(Exception):
 # ---------------------------------------------------------------------------------------------------------------------
 
 _SUBST = ((re.compile(r"/home/[^ ]*"), "~"),                                        # rules/CLUSTER.md, sed -E,
-          (re.compile(r"/orcd/scratch/orcd/[0-9]+/[a-z0-9]+"), "~/orcd/scratch"),   # line by line, in this order
+          (re.compile(r"/orcd/pool/[0-9]+/[a-z0-9]+_shared/[a-z0-9]+"), "GPOOL"),   # line by line, in this order
+          (re.compile(r"/orcd/scratch/orcd/[0-9]+/[a-z0-9]+"), "~/orcd/scratch"),   # (the group pool's path names
+          (re.compile(r"/orcd/pool/[0-9]+/[a-z0-9]+"), "~/orcd/pool"),              # people: rules/CLUSTER.md)
           (re.compile(r"CANCELLED by [0-9]+"), "CANCELLED by <uid>"))             # slurm prints the numeric uid
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}")
 
@@ -127,6 +129,8 @@ def find_leaks(text: str, user: str) -> list[str]:
             found.append("line %d: a /home/ path" % no)
         if re.search(r"/orcd/scratch/orcd/[0-9]+/(?!<user>)", line):
             found.append("line %d: a scratch path with a user directory" % no)
+        if re.search(r"/orcd/pool/[0-9]+/[A-Za-z0-9]", line) or "_shared/" in line:
+            found.append("line %d: a pool path with a user or group directory" % no)
         if EMAIL.search(line):
             found.append("line %d: an e-mail address" % no)
     return found
