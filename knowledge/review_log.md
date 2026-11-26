@@ -1,4 +1,4 @@
-Last updated 2026-11-26 15:25 by the short referee of M103 (Claude Opus 5.5)
+Last updated 2026-11-26 17:16 by the referee of M104 (Claude Opus 5.5)
 
 # Knowledge reviews
 
@@ -768,3 +768,13 @@ One row per entry touched.
 | K71 | M | one clause in Scope, Evidence, Source; index line | the identity on g = 0 puts Z_0 into V cup P (M103 verdict 3) |
 | K91 | M | one sentence in the pitfall, Source; index line | odd-sector limits at class-1 ends must be compared with y0 + t k1, not y0 (M103 verdict 8) |
 | attempts.md | A | new line ((AX)(i): M103) | I85 answered, U37 explained, where it stopped, scope |
+
+## Referee of M104 (26 Nov)
+
+By the referee of M104 (weights for plane-sized weighted F4, R11 U32, I75; with the cluster-result check of P1, P2,
+P3 and ETL; `swarm/M104/REVIEW.md`). One row per entry touched.
+
+| Entry | File | Action | Reason |
+|---|---|---|---|
+| K70 | M | rewritten from the lane's proposal (title, the guard weight, scale, lines, calibration, the decided planes, Scope, Evidence, Reopen); index line | the guard weight carried to three planes (M104 verdicts 1-3, 5); lines give the sign, not the size or the best g (P3 g8, verdict 6); cross-node times marked (verdict 3) |
+| attempts.md | A | new lines ((AX)(i): M104; (ii-a) first target: M104) | P1 and the wall-run proposals (I93, I94); P3's re-runs of the chart-AN plane |

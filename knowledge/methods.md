@@ -1,4 +1,4 @@
-Last updated 2026-11-26 15:24 by the short referee of M103 (Claude Opus 5.5)
+Last updated 2026-11-26 17:15 by the referee of M104 (Claude Opus 5.5)
 
 # Knowledge base: methods and tools
 
@@ -182,44 +182,77 @@ formats: `qslib/README.md`.
 - Reopen if: a count says "solutions exist" at the stage a campaign would target. Then test it on one line first (R11
   I89).
 
-### K70. Weighted F4 by Kummer substitution: lines cheap; planes on the cluster where DRL dies
-- Lesson: msolve has only DRL. Substituting x_j -> y_j^(w_j) for the unknowns gives F4 in a weighted order, and
-  `[1]` is unchanged: K[y] is free over K[x], so J ∩ K[x] = I (a zero pulls back over the closure, Rabinowitsch guards
-  included: substitute in the guards too). Choose weights so that every unknown occurs in some weighted top form
-  (`swarm/M60/wsearch60.py`).
-  - On (AX)(i) it turned DRL failures at 3 GB into `[1]` in 5-70 s at about 0.2 GB on every line tried, at stages
-    10-11, with three cores (M60's, CORE10, M50's).
-  - Planes do not fit in 3 GB (weighted degree 17-19, ~30k pairs): the plane's cost is the second parameter, not the
-    order. On the cluster weighting decided two planes that DRL had not: (ii-a)'s chart AN (K18; 23-37 h, 111 GB) and
-    the (AX0) stage-9 plane Z_0 (M97: core + F1 + F2 and core + F1..F4, five unknowns squared, about 2 h and 125 GiB
-    at 32 threads; the DRL forms of the same inputs were killed at 128 GB in degree 18 with matrices up to 2.6M x
-    3.5M, the weighted ones stayed at 0.5-1.0M rows in degrees 20-22, at most 2.85M x 3.0M at 25). For a plane that
-    must give `[1]`, submit the weighted form with or before the DRL one.
-  - The scale against the parameters (weight 1) is a second knob. wsearch's criterion (least maximal weighted degree)
-    returns the smallest vector, x1. On (ii-a)'s chart AN a generic line took 616 s / 4.2 GB at x1 = (2,4,1,1,2),
-    285 s / 1.9 GB at x2 = (4,8,2,2,4), 318 s at x3, 507 s at x4; g0 = 6 was 1.4x faster at x2, h0 = 1 unchanged.
-    The plane closed at x2. On M97's h-line x2 on the five unknowns was 1.8x faster than DRL and x3, x4 and wsearch's
-    vectors no better. Measure x1 against x2 on a generic line before choosing a plane's vector (R11 I75, U32); the
-    line predicts the direction, not the size (M97: 1.8x on the line, the difference between dying and finishing on
-    the plane).
-  - Solve mode (the points themselves) is not helped: the point count is multiplied by prod w_j (2^5 for M97), so a
-    zero-dimensional second route through a weighted form grows FGLM; M97's DRL solve-mode route died at 128 GB.
+### K70. Weighted F4 (Kummer substitution): weight the guards too, calibrate on lines, send planes at two guard weights
+- Lesson: msolve has only DRL. Substituting x -> y^w for any variable (unknowns, Rabinowitsch guard variables,
+  parameters) gives F4 in a weighted order, and `[1]` is unchanged: K[y] is free over K[x], so J ∩ K[x] = I (a zero
+  pulls back over the closure by taking w-th roots, guards included). Three choices: a covering vector for the
+  unknowns, its scale k against the parameters (weight 1), and the guard weight g.
+  - Covering vector: every unknown in some weighted top form, least maximal weighted degree (`swarm/M60/wsearch60.py`;
+    `swarm/M104/wsearch104.py` for any msolve input). On (AX)(i) it turned DRL failures at 3 GB into `[1]` in 5-70 s
+    at about 0.2 GB on every line tried, at stages 10-11, with three cores (M60's, CORE10, M50's). None exists for
+    E_T's forms (K63) or M77's Q2PLANE input (at best 32 of 48 unknowns uncovered).
+  - **The guard weight g** (each Rabinowitsch variable -> its g-th power) is the knob that carried to planes. Plane
+    runs at 65521 (M104; memory and F4 counts do not depend on the node, times across CPU models do):
+    - (i)'s plane h0 = 3 at stage 11, five weightings in one job per prime (both primes): x2 g4 and x1 g4 took
+      1.8-2.0x less CPU and 1.4-1.6x less memory than the production weighting x1 g1 (1611 CPU s / 4.4 GB), and 7-8x
+      less CPU than x2 g1. x2 g2 lost to x1 g1.
+    - Z_0's plane at x2 g2: 47 GiB against x2 g1's 122.5 GiB, largest matrix 3.3x smaller, 2.4x less CPU on another
+      CPU model.
+    - (ii-a)'s chart-AN plane at x2 g4: 11.8 GiB and 21 min against x2 g1's 184 GB and 7 h 22 on another CPU model.
+      The run's own preempted segment showed its node at least 1.6x faster, so the time gain on one model is
+      probably 10-13x. At x2 g8 (same CPU model as g4) it took 3.2x the CPU and 1.8x the memory of g4.
+    On generic lines, g > 1 cut CPU 1.3-4.6x and memory 2-6x on four of five systems (Z_0, (i), W11ALL's core, (ii-a)).
+    On ET0 (E_T on h0 = 0) g = 1 was best on both lines tried (g = 2, 4, 8: 1.1-1.7x slower); ET0's plane is
+    untested. The cost is not convex in g, too heavy loses, and dropping the guard rows is worse than any weight
+    tried. No row statistic predicts g.
+  - **The scale** k (the unknowns' weights times k, parameters weight 1): a U-shape with a sharp bad side (k < 1 or a
+    parameter weight > 1: unfinished or 10x slower); beyond the optimum the closing degree grows about linearly in k.
+    The row statistic lambda* (`swarm/M104/cal104.py`; the least scale at which every equation's top form contains
+    its highest-unknown-degree terms, maximised over the equations without guards) picked the best line scale, or one
+    within 10 % of it, on the lines of five systems (ET0's s = 2 included) and missed by 1.25x on ET0's generic line.
+    A line's scale did not carry to a plane at g = 1: on (i)'s plane x2 g1 took 4x the CPU of x1 g1 (same node, both
+    primes) where the line had them tied; at g = 4 the two scales tied. Choose k and g together.
+  - **Lines give the sign, not the size or the best g.** Against g = 1 the lines' sign held on all three planes. The
+    size did not transfer: (i) 1.9-4.6x CPU on lines, 1.8-2.0x on the plane; (ii-a) 1.3-1.6x CPU and 3-6x memory on
+    lines, 10-20x and 15x on the plane. The best g did not transfer either: (ii-a)'s lines put g = 8 1.15-1.24x ahead
+    of g = 4, and the plane ran 3.2x faster at g = 4. On all three planes the best g tried was the median unknown
+    weight at the chosen scale ((i) at x2: g = 1, 2, 4 tried; (ii-a) at x2: 1, 4, 8; Z_0: 2 alone). Heuristic.
+  - **Calibration** (minutes): `cal104.py IN --par P1[,P2] --guard Z[,Z2] [--line random --line random] --pairs <the
+    plane's -m> [--write k,g]`. It computes lambda*, runs scales 1 and ceil(lambda*) at g = 1, then g = 1, 2, 4, 8
+    (doubled while the heaviest is best) at every scale within 15 % of the best, and picks the least CPU summed over
+    the lines. Calibrate on generic lines (a coordinate line can be far easier: Z_0's h = 3) and in the plane's msolve
+    mode (K60). Send the plane at g = the median unknown weight at the picked scale and, where the lines' pick
+    differs, at the pick as a twin. When the plane decides something, also send the previous weighting. When the size
+    of a gain matters, run the variants in one job (one node, as M104/P1): node models differ by 1.6x and more.
+  - On the cluster, weighting decided planes that DRL had not:
+    - (ii-a)'s chart AN (K18): 0.11.0 at x2 g1 23-37 h / 111 GB; master at x2 g1 6-7 h / 183-185 GB; x2 g4 21 min /
+      12 GB.
+    - The (AX0) stage-9 plane Z_0: M97 at x2 g1 about 2 h / 125 GiB, M104 at x2 g2 37 min / 47 GiB. The DRL forms
+      were killed at 128 GB in degree 18.
+    - W11ALL ((AX)(i) at stage 11, three parameters, W3 g1): 14 h 08 / 161 GiB at 65521 (M88).
+    For a plane that must give `[1]`, submit the weighted form with or before the DRL one.
+  - Solve mode (the points themselves) is not helped: the point count is multiplied by prod w_j over all substituted
+    variables, so a zero-dimensional second route through a weighted form grows FGLM; M97's DRL solve-mode route died
+    at 128 GB.
   - Controls: vdim is multiplied by exactly prod w_j. Use the vdim identity at a point (CORE10 on (1, -2, t):
     12048 = 2 x 6024; (ii-a)'s chart AN at (3, 5): 338 x 16, x 20; M97's single zero of F3 on h = 11 mod 101: 1 and
     32), and a planted finite set on a line where one exists: M52's chart B of the stage-9 rows on g0 = 6 gave
     1124 x prod w exactly for prod w = 1-8, in 7-64 s.
-- Scope: msolve 0.11 and master, 65521/65519; (AX)(i) lines at stages 10-11; (ii-a)'s chart AN lines up to 6 GB (the
-  scale series: one line, one prime, one run each). On the cluster: (ii-a)'s chart AN plane, weights (4,8,2,2,4), `[1]`
-  at 65521 in 23 h and at 65519 in 37 h, 111 GB each (M61/IIA10W); M97's Z_0 plane ((AX0) stage-9 core, 7 variables
-  with the guards h s, kappa_6), x2, `[1]` at 65521 (two forms) and 65519 (F1F2), 1 h 55 - 2 h 06 (M97/Z0W); both
-  cluster-result checked. A plane of (AX)(i) at stage 10 not tried. Not tried: Singular `std` in `wp`.
-- Evidence: soundness exact (algebra; ACCEPTED, re-derived by the referees of M61 and M97); runs CLAIM mod p. Source:
-  `swarm/M60/result.md`, `REVIEW.md`; `swarm/M61/result.md`, `REVIEW.md` (verdicts 3, 4, 9), `rounds/R10/JOBS.md`,
-  `rounds/R11/JOBS.md` (M61/IIA10W, M97/Z0P, M97/Z0W), `swarm/M84/REVIEW.md` (addenda 24-25 Nov),
-  `swarm/M97/result.md` Sec. 0, `swarm/M97/REVIEW.md` verdicts 1, 7; added 2026-11-19 by the referee of M60;
-  rewritten 2026-11-25 by the referee of M61 and 2026-11-26 by the referee of M97
-- Reopen if: a formulation removes the second parameter's cost (e.g. a generic-fibre certificate plus finitely many
-  special lines, K65/K67), or a plane log converges.
+- Scope: msolve 0.11 and master, 65521/65519. Planes with g > 1, all at 65521 and (i)'s also at 65519: (i)'s h0 = 3 at
+  stage 11 (x1 g1, g4; x2 g1, g2, g4; M104/P1), Z_0 (x2 g2; M104/P2), (ii-a)'s chart AN (x2 g4, g8; M104/P3). Planes
+  at g = 1: (ii-a)'s chart AN at x2 (M61/IIA10W, M84/MPLANE), Z_0 at x2 (M97/Z0W). Lines: Z_0 (h = 3 and a generic
+  line), (i)'s h0 = 3 line, W11ALL's core line, (ii-a)'s chart AN (l1, l2), ET0 (s = 2 and a generic line), single runs
+  on 4 threads (ET0's generic line on 16). Not tried: g > 1 on a three-parameter run (R11 I93) and on ET0's plane
+  (R11 I94); Singular `std` in `wp`; a weighted parameter on a plane (on lines always worse).
+- Evidence: soundness exact (algebra; ACCEPTED, re-derived by the referees of M60, M61, M97 and M104); runs CLAIM mod p;
+  costs measured: single runs, P1 repeated at the second prime with the same ranking, P2 and P3 against baselines on
+  other CPU models (`swarm/M104/REVIEW.md` verdicts 1-7). Source: `swarm/M60/result.md`, `REVIEW.md`;
+  `swarm/M61/result.md`, `REVIEW.md` (verdicts 3, 4, 9); `swarm/M97/result.md`, `REVIEW.md`; `swarm/M104/result.md`,
+  `PRIOR_ART.md`, `REVIEW.md`; `rounds/R10/JOBS.md`, `rounds/R11/JOBS.md` (M61/IIA10W, M84/MPLANE, M97/Z0W, M88/W11ALL,
+  M104/P1, P2, P3, ETL). Added 2026-11-19 by the referee of M60; rewritten 2026-11-25 by the referee of M61,
+  2026-11-26 by the referee of M97 and 2026-11-26 by the referee of M104.
+- Reopen if: a plane where g = the median unknown weight loses against g = 1; a row or profile statistic that predicts
+  g (ET0 is the case to explain, R11 U41); a formulation removes the second parameter's cost (K65/K67).
 
 ### K73. The degree of a curve without F4: Newton branches mod p and a relation finder
 - Lesson: Where F4 cannot solve a curve's plane sections, its size can still be measured: at a smooth F_p-point of a

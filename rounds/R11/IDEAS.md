@@ -1,4 +1,4 @@
-Last updated 2026-11-26 15:25 by the short referee of M103 (Claude Opus 5.5)
+Last updated 2026-11-26 17:16 by the referee of M104 (Claude Opus 5.5)
 
 # Round 11: ideas and unexplained regularities
 
@@ -83,7 +83,11 @@ I71 are open ends of a round-10 referee that had no entry. New ideas start at I7
   with x2. K70's (AX)(i) planes were tried at x1 only.
 - First test: CORE10 (or M60's vector on its core) on one generic line at x1, x2, x3, 65521, 4 threads, 3 GB
   (minutes each); then the plane in M88 with the faster vector.
-- State: open (M88's calibration).
+- State: tried by M104 (P1, (i)'s plane h0 = 3 at stage 11, one node per prime, both primes): did not work alone.
+  x2 at guard weight 1 took 4x the CPU of x1 on the plane, though the line had them tied; with the guard weighted
+  (g = 4) x1 and x2 tie and both beat x1 g1 by 1.8-2.0x in CPU. Superseded by K70's calibration of scale and guard
+  weight together and by I93. Not to be carried over. `swarm/M104/result.md` Sec. 0, `swarm/M104/REVIEW.md`
+  verdicts 1, 7.
 
 ### I76. Route C's edges on the family over h0 = 3: infinity (Fable's field), then g0 -> 0 (source: M87 PRIOR_ART)
 
@@ -205,6 +209,32 @@ I71 are open ends of a round-10 referee that had no entry. New ideas start at I7
 - Risk: K23. V with thousands of points and large coefficients would make the step over Q as heavy as the plane,
   and P has no model yet. Kind if launched: a target lane on Opus.
 - State: open (recorded 26 Nov; not recommended now, the user's choice).
+
+### I93. The runs K18 and K63 call the wall, again with the guard variables weighted (source: `swarm/M104/result.md` Sec. 5, 6 item 3)
+
+- Source: M104 and its referee (`swarm/M104/REVIEW.md` verdicts 3, 5, 6; K70).
+- Idea: weighting the Rabinowitsch variables moved (ii-a)'s chart-AN plane from 7 h 22 / 184 GB to 21 min / 12 GB
+  (x2 g4; probably 10-13x in time on one CPU model, 15x in memory). No run with more symbolic parameters, and none of
+  the forms K18 and K63 record as undecided, has been tried with g > 1: (AX)(i) planes at stage 10, M48's
+  three-parameter C10SYM chart AN (no answer at 84000 s), and (ii-a)'s Route D (three parameters, priced at 200 days
+  / 600 GB from DRL factors in R10). E_T's forms have no covering vector, so only g and a uniform scale are open
+  there.
+- First test: a W11ALL twin at W3 g4 (65521, 32 cores; W11ALL took 14 h 08 / 161 GiB at W3 g1, its core line was 2x
+  faster at g4). It is calibration only: W11ALL is `[1]` at both primes. It shows whether g carries to three
+  parameters. Then each wall run is calibrated with `cal104.py` on two lines (minutes) and sent at g = the median
+  unknown weight and at the lines' pick.
+- State: open (new 26 Nov). Bears on (AX)(i) and on the (ii-a) first target over all of (h0, g0, s0).
+
+### I94. ET0's plane with the guard squared: the one exception tested on a plane (source: `swarm/M104/result.md` Sec. 5)
+
+- Source: M104 (ETL, ET0's s = 2 line) and its referee (`swarm/M104/REVIEW.md` verdicts 6, 10).
+- Idea: on both of ET0's lines g = 1 was best (g = 2, 4, 8 1.1-1.7x slower), the only system of five where the guard
+  weight lost. But lines missed the plane's size by more than 6x on (ii-a) and its best g. M88's ET0 plane runs (WP,
+  g = 1, since 25 Nov, checkpointed) decide (i) on h0 = 0 through I39. A z -> z^2 twin of the plane tests whether
+  the exception holds on a plane, and may finish first.
+- First test: the twin at 65521 (`prof104.py --rekummer --w z=2` on M88's plane input), the same flags and threads
+  as the running plane (cluster).
+- State: open (new 26 Nov; the orchestrator's call: it competes with the running ET0 planes for memory).
 
 ## Ideas for the (ii-a) first target and Theorem 1's scope at s0 = 0
 
@@ -484,7 +514,11 @@ None carried. The rerun with msolve master and DMTCP that a goal needs (R10 I59)
   prod w = 1, 2, 4, 8) although its point count grows with prod w. Measured, one run each.
 - Why it matters: a reason (e.g. the Newton profile of the rows: pure parameter monomials in 22 of 23 DRL top forms,
   M61 REVIEW verdict 14) would predict a plane's vector instead of measuring it on lines (I75).
-- State: unexplained.
+- State: explained as far as decisions need it (M104). The scale has a U-shape: the closing degree grows about
+  linearly in it, and zero reductions fall up to x2, then stay flat. The row statistic lambda* gives the best line
+  scale, or one within 10 % of it, on five systems (1.25x off on ET0's generic line). No row reading predicts a plane:
+  on (i)'s plane x2 lost 4x at guard weight 1. The larger knob is the guard weight (K70; its open part is U41). Not to
+  be carried over. `swarm/M104/PRIOR_ART.md` items 1-3, `result.md`, `REVIEW.md` verdicts 6-7.
 
 ### U33. msolve's `-P 1` at p = 2147483629 takes more than 1.2 GB on tiny systems (source: `swarm/M91/result.md`, observations)
 
@@ -596,3 +630,15 @@ None carried. The rerun with msolve master and DMTCP that a goal needs (R10 I59)
   constant on a component, P5 - c kappa_6 is an equation of it, a hidden relation on the exceptional curve.
 - State: unexplained. First test: follow the real (AX0) curve between the two jets by Newton in h (M94's ax0cert
   machinery) and watch rho (an hour, numerical).
+
+### U41. Where the guard weight helps, and why lines prefer a heavier one than planes (source: `swarm/M104/result.md` Sec. 4-5)
+
+- Observation (measured, single runs): a guard weight g > 1 cut F4's new elements and largest matrix on three planes
+  and on the lines of four systems. On ET0's two lines it lost (on s = 2 with the same element and pair counts at g =
+  1 and 2). The cost is not convex in g ((ii-a)'s lines: g = 2 worse than g = 1 and 4). (ii-a)'s lines ranked g = 8
+  ahead of g = 4 by 1.15-1.24x, while the plane ran 3.2x faster at g = 4 (same CPU model). On all three planes the
+  best g tried was the median unknown weight at the scale. Also: (ii-a)'s final descent has 3996 single-element rounds
+  at g = 2 and 4 on both lines, the point count of V9 cap {c15 = 0} over l1 (M61); not checked.
+- Why it matters: a rule that predicts g would replace the two-weight plane runs of K70; ET0 is the case to explain.
+- State: unexplained. Low priority: two plane twins cost less than the analysis. Not to be carried over unless a
+  run's weight choice comes to depend on it.

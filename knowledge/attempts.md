@@ -1,4 +1,4 @@
-Last updated 2026-11-26 15:25 by the short referee of M103 (Claude Opus 5.5)
+Last updated 2026-11-26 17:15 by the referee of M104 (Claude Opus 5.5)
 
 # Knowledge base: ledger of attempts per open statement
 
@@ -337,6 +337,14 @@ by that explicit set ([[30948700|Theorem 1, container form: (AX)(i) replaced by 
   U37's small q + 4hs marks class-1 ends with y0 in V (numerical, four ends). Stopped: answered; it decides nothing
   new mod p (Z_0 is `[1]` at two primes). Scope: h s != 0, (AX0) jets of M40's model; class-2 ends of U37 untested.
   Open: Z_0 over Q through V and P (R11 I92). K45, K71, K91; `swarm/M103/PRIOR_ART.md`, `REVIEW.md`.
+- M104 (round 11, Opus; target lane; R11 U32, I75): weights for plane-sized weighted F4 (K70). Outcome: the weight
+  of the Rabinowitsch (guard) variables is the knob that carries to planes: (i)'s plane h0 = 3 at stage 11 at x2 g4
+  in 806 CPU s / 2.7 GB against the production x1 g1's 1611 s / 4.4 GB (one node per prime, both primes; `[1]`s of a
+  decided plane); scaling the unknowns alone (x2 g1) lost 4x there (I75 did not work alone); ET0's two lines prefer
+  g = 1; a calibration tool ([[f254848b|M104's Kummer re-weighting and line restriction (cal104.py, prof104.py)]]).
+  Stopped: deliverables met. Scope: one (i) plane (stage 11, 65521/65519); E_T's forms have no covering vector
+  (K63), and no three-parameter run and no ET0 plane has run with g > 1. Open: the runs K18 and K63 call the wall,
+  guard-weighted (R11 I93), ET0's plane with z^2 (I94). K70; `swarm/M104/result.md`, `REVIEW.md`.
 - Guard locus h0 = 0: AXh0 (M27, ran in round 7, stage 10, 65521): no answer in 22 h at 70 GB; M31 H9 (stage 9 on
   h0 = 0, 65521 only): H9i timeout at 5 h 33 min, 68 GB, the (ii-a) parts OOM-killed at 128 GB; M51's h0 = 0 core (41
   equations in 12 unknowns): degree-12 wall at 3 GB; census only (M41); M64's count: functions from stage 7, stage 9
@@ -506,6 +514,12 @@ only over pi(E_A(R)) cap D_ell,0 ([[4fdfb117|Theorem 1, restricted container for
   E_A is three functions on E_A (outline). I84: no rank drop in the e7_0 chart and E_A ends are regular limits
   (outline). Stopped: answered; E_A is not listed (K88). Scope: s = 0 with h g != 0; Omega_0 = 0 and the Gamma ends
   (q -> 0; R11 U39) not studied; no stage-10 test at an E_A jet. K45, K88; `swarm/M101/PRIOR_ART.md`, `REVIEW.md`.
+- M104 (round 11, Opus; target lane; R11 U32): M61's chart-AN plane (input 8b94098f) re-run at 65521 with the guard
+  zt -> zt^4 and zt^8 (x2): `[1]` in 21 min / 11.8 GiB and 66 min / 21.5 GiB against x2 g1's 7 h 22 / 184 GB on
+  another CPU model (calibration of K70, the same engine: not a second check of
+  [[b9112a7a|(AX)(ii-a) first target on h0 g0 (8h0 + g0) != 0, chart L != 0]]). Stopped: deliverable met. Scope: one
+  chart, one prime. Open: Route D (three parameters, priced at 200 days / 600 GB from DRL factors in R10) re-priced
+  with the guard weighted (R11 I93). K70; `swarm/M104/result.md`, `REVIEW.md` verdict 3.
 - Over Q: no piece. K67 is priced out on chart AN (M72, M82 above); the route under work is M83's, M85's and M86's
   (one prime, then the plane; `swarm/M85/REVIEW.md` Open ends 3 for the plane's open strata); on g0 = 6 the genuine
   special class t = 3 mod v is closed at 65521 (CLAIM, M86); other exceptional classes of the units are open. 65519

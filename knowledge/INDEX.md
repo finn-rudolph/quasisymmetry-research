@@ -1,4 +1,4 @@
-Last updated 2026-11-26 15:24 by the short referee of M103 (Claude Opus 5.5)
+Last updated 2026-11-26 17:15 by the referee of M104 (Claude Opus 5.5)
 
 # Knowledge base: index (read by every agent at start)
 
@@ -300,10 +300,12 @@ superseded them, the commit that still holds the text); every index line states 
   gcd mod p (3.5-6 core-h per plane); mod p only: L + a complete line identities are a plane certificate, two
   resultants + a fibre bound + F4 on the residual curve (X38, (AX)(i) on h0 = 3, ~100 core-h); three parameters: no
   method yet.
-- K70 [msolve][GB] Weighted F4 by Kummer substitution (sound, guards included): (AX)(i) lines in seconds where DRL
-  died; planes not in 3 GB, but on the cluster it decided two planes DRL could not: (ii-a)'s chart AN (23-37 h) and
-  M97's (AX0) Z_0 plane (x2, 2 h at 125 GiB; DRL killed at 128 GB in degree 18). Submit the weighted form with the
-  DRL one; measure x1 against x2 on a line first; solve mode is not helped (points x prod w).
+- K70 [msolve][GB] Weighted F4 by Kummer substitution (sound for any variable, guards included): decided planes DRL
+  could not ((ii-a)'s chart AN, Z_0) and W11ALL (three parameters). Weight the guard variables too: on three planes a
+  guard weight g of 2-4 cut memory 1.4-15x and CPU 1.8-20x, partly a node factor ((ii-a): 21 min / 12 GB against 7 h /
+  184 GB); ET0's lines the exception. Lines give the sign, not the size or the best g: calibrate scale and g on two
+  lines (`cal104.py`), send the plane at g = the median unknown weight and at the lines' pick; same-job pairs when a
+  gain's size matters; solve mode not helped.
 - K72 [AX][GB] Is a special-parameter jet a limit of regular ones? Bound the local generators (syzygy: 37 at stage 9,
   g0 != 0) and compare dimensions: an expected-dimensional crossing locus hides no condition, smooth or not; ask it of
   the total family, not a frozen slice (they differ on h0 = 0); do not saturate; for limits of images use the bounded
