@@ -1,0 +1,21 @@
+cluster_out.py copy of job 30604475 (request M97/Z0W), 11-26 13:42 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30604475|M97-z0w-Z0_w2-65521|mit_preemptable|COMPLETED|0:0|01:55:42|2-00:00:00|2026-11-26T11:44:46|2026-11-26T13:40:28|0|node5900-c1|32|128G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/M97/Z0W_Z0_w2_65521/z0w.slurm.out
+30604475.batch|batch||COMPLETED|0:0|01:55:42||2026-11-26T11:44:46|2026-11-26T13:40:28||node5900-c1|32||128868404K||
+30604475.extern|extern||COMPLETED|0:0|01:55:42||2026-11-26T11:44:46|2026-11-26T13:40:28||node5900-c1|32||||
+
+== Slurm log z0w.slurm.out (729 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/M97/Z0W_Z0_w2_65521/z0w.slurm.out
+host node5900-c1 job 30604475 segment 0 start 2026-11-26T11:44:49-05:00 cpus 32 build master-spr OMP_WAIT_POLICY=PASSIVE
+binary /orcd~ sha256 128034541113
+cpu: Intel(R) Xeon(R) 6776P | flags 6b2184050598
+2644417c9c946469fc2a725770c10688ec11ca381e03eae5c7b288a1056463d9  ../out/M97/in/z0_65521_Z0_w2.ms
+zg0,zg1,e3_1,e3_2,e3_3,e4_2,e4_4,hh,ss
+65521
+cmd: /orcd~ -f ../out/M97/in/z0_65521_Z0_w2.ms -o ../out/M97/Z0W_Z0_w2_65521/z0w.answer -t 32 -v 2 -g 1 -l 44 -m 2000 (checkpoint every 10800s)
+rc=0 end 2026-11-26T13:40:27-05:00
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:55:37
+	Maximum resident set size (kbytes): 128477236
+[1]:
+

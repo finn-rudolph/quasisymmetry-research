@@ -1,0 +1,37 @@
+cluster_out.py copy of job 30607764 (request M97/Z0P), 11-26 13:42 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30607764|M97-z0p-Z0-65521|mit_preemptable|CANCELLED by <uid>|0:0|00:03:04|2-00:00:00|2026-11-26T13:39:32|2026-11-26T13:42:36|1|node4103|32|380G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/M97/Z0P_Z0_65521/z0p.slurm.out
+30607764.batch|batch||CANCELLED|0:15|00:03:06||2026-11-26T13:39:32|2026-11-26T13:42:38||node4103|32||18202852K||
+30607764.extern|extern||COMPLETED|0:0|00:03:07||2026-11-26T13:39:32|2026-11-26T13:42:39||node4103|32||||
+
+== Slurm log z0p.slurm.out (2263 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/M97/Z0P_Z0_65521/z0p.slurm.out
+host node4302 job 30604473 segment 0 start 2026-11-26T11:44:49-05:00 cpus 32 build master-spr OMP_WAIT_POLICY=PASSIVE
+binary /orcd~ sha256 128034541113
+cpu: INTEL(R) XEON(R) PLATINUM 8562Y+ | flags cf38e168d88b
+6690799bd1feb780555f24b5cb0e48bf96c96ec3a025017796cf9d032647732b  ../out/M97/in/z0_65521_Z0.ms
+zg0,zg1,e3_1,e3_2,e3_3,e4_2,e4_4,hh,ss
+65521
+cmd: /orcd~ -f ../out/M97/in/z0_65521_Z0.ms -o ../out/M97/Z0P_Z0_65521/z0p.answer -t 32 -v 2 -g 1 -l 44 -m 2000 (checkpoint every 10800s)
+rc=137 end 2026-11-26T12:11:18-05:00
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 26:26.71
+	Maximum resident set size (kbytes): 133948196
+[2026-11-26T12:11:18.203] error: Detected 1 oom_kill event in StepId=30604473.batch. Some of the step tasks have been OOM Killed.
+host node5100 job 30607764 segment 1 start 2026-11-26T12:16:42-05:00 cpus 32 build master-spr OMP_WAIT_POLICY=PASSIVE
+binary /orcd~ sha256 128034541113
+cpu: INTEL(R) XEON(R) PLATINUM 8580 | flags 92c0a15b4016
+6690799bd1feb780555f24b5cb0e48bf96c96ec3a025017796cf9d032647732b  ../out/M97/in/z0_65521_Z0.ms
+zg0,zg1,e3_1,e3_2,e3_3,e4_2,e4_4,hh,ss
+65521
+cmd: /orcd~ -f ../out/M97/in/z0_65521_Z0.ms -o ../out/M97/Z0P_Z0_65521/z0p.answer -t 32 -v 2 -g 1 -l 44 -m 2000 (checkpoint every 10800s)
+[2026-11-26T13:35:12.150] error: *** JOB 30607764 ON node5100 CANCELLED AT 2026-11-26T13:35:12 DUE TO PREEMPTION ***
+host node4103 job 30607764 segment 2 start 2026-11-26T13:39:34-05:00 cpus 32 build master-spr OMP_WAIT_POLICY=PASSIVE
+binary /orcd~ sha256 128034541113
+cpu: INTEL(R) XEON(R) PLATINUM 8562Y+ | flags cf38e168d88b
+6690799bd1feb780555f24b5cb0e48bf96c96ec3a025017796cf9d032647732b  ../out/M97/in/z0_65521_Z0.ms
+zg0,zg1,e3_1,e3_2,e3_3,e4_2,e4_4,hh,ss
+65521
+cmd: /orcd~ -f ../out/M97/in/z0_65521_Z0.ms -o ../out/M97/Z0P_Z0_65521/z0p.answer -t 32 -v 2 -g 1 -l 44 -m 2000 (checkpoint every 10800s)
+[2026-11-26T13:42:36.397] error: *** JOB 30607764 ON node4103 CANCELLED AT 2026-11-26T13:42:36 DUE to SIGNAL Terminated ***
+
