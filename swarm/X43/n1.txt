@@ -1,0 +1,6 @@
+Last updated 2026-11-26 18:25 by X43
+
+(n1) on the guarded plane, chart N, nr2 = 0. Both inputs are generated from chart72.py --chart N --spec plane --ratio 1 --stage 10 --p P, followed by prior/gen43.py n1 SRC DST --w a2v=4,a3v=8,s1v=2,nr3=4,zg=4 (equivalent to the two-step prior/n1plane43.sh).
+Command for each DST: swarm/sw run X43 swarm/X43/prior/run43.py DST n1_exact_P --mode g2 --threads 2 --linalg 2 --pairs 300
+RUN43 {"tag": "n1_exact_65521", "input": "n65521.ms", "sha256": "d3c7500b0335282453d7e1b9df027f44c6ec640b7536ce95f1076b487f7ea6b0", "status": "unit", "unit": true, "reason": "", "wall": 10.4, "rss_gb": 0.38, "nbasis": 1, "version": "0.11.0+dev"}
+RUN43 {"tag": "n1_exact_65519", "input": "n65519.ms", "sha256": "c5d89c0a2c21702750a8055513e9bff87729a78b0826b316ba2e0ecf1f9c3db4", "status": "unit", "unit": true, "reason": "", "wall": 12.2, "rss_gb": 0.38, "nbasis": 1, "version": "0.11.0+dev"}
