@@ -1,0 +1,1 @@
+# 11-26 12:3x: core on h = 0 and on s = 0 with guard kappa_6 only: positive-dimensional both (spurious components of the divided core): the guard h s is needed

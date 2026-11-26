@@ -1,3 +1,4 @@
+# swarm/sw run M97 swarm/M97/kap6_ends.py swarm/M97/runs/kap6_ends_list.txt (11-26 12:1x-12:3x; float64; M94 classify2 machinery). Six log-spaced points per half-arc on the final approach (|g| < 2e-3), kappa_6 relative to its own term scale, kappa_6/g; the tracker stalls on most arcs (narrow |g| range), so most extrapolations are refused.
  24883 minus | 564 points, |g| 2.0e-03..4.9e-04
      g -1.994e-03  h 0.194718  s -0.897947  kappa_6 +7.205313e-01  kappa_6/(120 x term scale) +5.44e-03  kappa_6/g -3.613e+02  |e5_1| 1.031e+03  sigma13/sigma1 4.8e-04
      g -1.502e-03  h 0.190370  s -0.928778  kappa_6 +5.752892e-01  kappa_6/(120 x term scale) +4.32e-03  kappa_6/g -3.829e+02  |e5_1| 1.193e+03  sigma13/sigma1 3.7e-04
@@ -24,3 +25,55 @@
      g -1.430e-04  h 0.197214  s +1.221482  kappa_6 +1.246673e-02  kappa_6/(120 x term scale) +1.16e-04  kappa_6/g -8.719e+01  |e5_1| 1.179e+01  sigma13/sigma1 7.1e-06
      slope of log|kappa_6| against log|g| over the last points: -1.67 (1: kappa_6 ~ g; 0: kappa_6 -> const)
      no extrapolation: the last points span |g| by a factor 1.40 only (the tracker stalls)
+ 46991 plus  | 1220 points, |g| 2.0e-03..9.9e-04
+     g -1.997e-03  h 0.568791  s +1.004955  kappa_6 +4.429509e-01  kappa_6/(120 x term scale) +9.05e-03  kappa_6/g -2.218e+02  |e5_1| 3.820e+02  sigma13/sigma1 2.1e-04
+     g -1.737e-03  h 0.568896  s +1.043623  kappa_6 +3.920165e-01  kappa_6/(120 x term scale) +7.36e-03  kappa_6/g -2.257e+02  |e5_1| 4.123e+02  sigma13/sigma1 1.8e-04
+     g -1.509e-03  h 0.569472  s +1.085341  kappa_6 +3.469893e-01  kappa_6/(120 x term scale) +5.99e-03  kappa_6/g -2.299e+02  |e5_1| 4.483e+02  sigma13/sigma1 1.6e-04
+     g -1.313e-03  h 0.570413  s +1.129428  kappa_6 +3.077376e-01  kappa_6/(120 x term scale) +4.90e-03  kappa_6/g -2.344e+02  |e5_1| 4.903e+02  sigma13/sigma1 1.4e-04
+     g -1.141e-03  h 0.571656  s +1.176540  kappa_6 +2.729203e-01  kappa_6/(120 x term scale) +4.01e-03  kappa_6/g -2.392e+02  |e5_1| 5.398e+02  sigma13/sigma1 1.2e-04
+     g -9.917e-04  h 0.573122  s +1.226251  kappa_6 +2.422626e-01  kappa_6/(120 x term scale) +3.29e-03  kappa_6/g -2.443e+02  |e5_1| 5.973e+02  sigma13/sigma1 1.0e-04
+     slope of log|kappa_6| against log|g| over the last points: +0.85 (1: kappa_6 ~ g; 0: kappa_6 -> const)
+     no extrapolation: the last points span |g| by a factor 1.00 only (the tracker stalls)
+ 45067 minus | 478 points, |g| 2.0e-03..1.9e-03
+     g -2.000e-03  h 0.705149  s +0.471344  kappa_6 -5.103551e-02  kappa_6/(120 x term scale) -1.83e-03  kappa_6/g +2.552e+01  |e5_1| 3.993e+00  sigma13/sigma1 2.0e-05
+     g -1.970e-03  h 0.705440  s +0.471290  kappa_6 -5.028870e-02  kappa_6/(120 x term scale) -1.80e-03  kappa_6/g +2.552e+01  |e5_1| 3.998e+00  sigma13/sigma1 1.9e-05
+     g -1.943e-03  h 0.705712  s +0.471240  kappa_6 -4.959170e-02  kappa_6/(120 x term scale) -1.77e-03  kappa_6/g +2.552e+01  |e5_1| 4.002e+00  sigma13/sigma1 1.9e-05
+     g -1.915e-03  h 0.705985  s +0.471190  kappa_6 -4.889113e-02  kappa_6/(120 x term scale) -1.74e-03  kappa_6/g +2.553e+01  |e5_1| 4.006e+00  sigma13/sigma1 1.9e-05
+     g -1.887e-03  h 0.706264  s +0.471140  kappa_6 -4.817851e-02  kappa_6/(120 x term scale) -1.71e-03  kappa_6/g +2.553e+01  |e5_1| 4.010e+00  sigma13/sigma1 1.8e-05
+     g -1.861e-03  h 0.706532  s +0.471093  kappa_6 -4.749605e-02  kappa_6/(120 x term scale) -1.69e-03  kappa_6/g +2.553e+01  |e5_1| 4.014e+00  sigma13/sigma1 1.8e-05
+     slope of log|kappa_6| against log|g| over the last points: +1.00 (1: kappa_6 ~ g; 0: kappa_6 -> const)
+     no extrapolation: the last points span |g| by a factor 1.00 only (the tracker stalls)
+ 42487 minus | 215 points, |g| 2.0e-03..1.9e-03
+     g -1.999e-03  h 0.705152  s +0.471344  kappa_6 -5.102968e-02  kappa_6/(120 x term scale) -1.83e-03  kappa_6/g +2.552e+01  |e5_1| 3.993e+00  sigma13/sigma1 2.0e-05
+     g -1.981e-03  h 0.705339  s +0.471309  kappa_6 -5.054914e-02  kappa_6/(120 x term scale) -1.81e-03  kappa_6/g +2.552e+01  |e5_1| 3.996e+00  sigma13/sigma1 1.9e-05
+     g -1.962e-03  h 0.705524  s +0.471274  kappa_6 -5.007213e-02  kappa_6/(120 x term scale) -1.79e-03  kappa_6/g +2.552e+01  |e5_1| 3.999e+00  sigma13/sigma1 1.9e-05
+     g -1.943e-03  h 0.705707  s +0.471241  kappa_6 -4.960456e-02  kappa_6/(120 x term scale) -1.77e-03  kappa_6/g +2.552e+01  |e5_1| 4.002e+00  sigma13/sigma1 1.9e-05
+     g -1.925e-03  h 0.705892  s +0.471207  kappa_6 -4.912902e-02  kappa_6/(120 x term scale) -1.75e-03  kappa_6/g +2.553e+01  |e5_1| 4.005e+00  sigma13/sigma1 1.9e-05
+     g -1.907e-03  h 0.706066  s +0.471176  kappa_6 -4.868516e-02  kappa_6/(120 x term scale) -1.74e-03  kappa_6/g +2.553e+01  |e5_1| 4.007e+00  sigma13/sigma1 1.9e-05
+     slope of log|kappa_6| against log|g| over the last points: +1.00 (1: kappa_6 ~ g; 0: kappa_6 -> const)
+     no extrapolation: the last points span |g| by a factor 1.00 only (the tracker stalls)
+ 35028 plus  | 5 points, |g| 2.0e-03..2.0e-03
+     g -2.000e-03  h 0.855592  s +0.802574  kappa_6 -2.687303e-01  kappa_6/(120 x term scale) -2.97e-02  kappa_6/g +1.344e+02  |e5_1| 1.956e+02  sigma13/sigma1 6.6e-05
+     g -1.999e-03  h 0.855589  s +0.802614  kappa_6 -2.686503e-01  kappa_6/(120 x term scale) -2.97e-02  kappa_6/g +1.344e+02  |e5_1| 1.958e+02  sigma13/sigma1 6.6e-05
+     g -1.997e-03  h 0.855581  s +0.802690  kappa_6 -2.684972e-01  kappa_6/(120 x term scale) -2.98e-02  kappa_6/g +1.345e+02  |e5_1| 1.960e+02  sigma13/sigma1 6.6e-05
+     g -1.996e-03  h 0.855580  s +0.802704  kappa_6 -2.684677e-01  kappa_6/(120 x term scale) -2.98e-02  kappa_6/g +1.345e+02  |e5_1| 1.960e+02  sigma13/sigma1 6.6e-05
+     slope of log|kappa_6| against log|g| over the last points: +0.58 (1: kappa_6 ~ g; 0: kappa_6 -> const)
+     no extrapolation: the last points span |g| by a factor 1.00 only (the tracker stalls)
+ 79466 minus | 726 points, |g| 2.0e-03..7.7e-04
+     g +1.999e-03  h 0.190315  s +1.230062  kappa_6 -3.142430e-01  kappa_6/(120 x term scale) -2.63e-03  kappa_6/g -1.572e+02  |e5_1| 7.335e+01  sigma13/sigma1 1.4e-04
+     g +1.645e-03  h 0.190805  s +1.184024  kappa_6 -2.721622e-01  kappa_6/(120 x term scale) -2.41e-03  kappa_6/g -1.654e+02  |e5_1| 3.251e+01  sigma13/sigma1 1.1e-04
+     g +1.365e-03  h 0.191295  s +1.146980  kappa_6 -2.399142e-01  kappa_6/(120 x term scale) -2.22e-03  kappa_6/g -1.757e+02  |e5_1| 2.270e+00  sigma13/sigma1 9.3e-05
+     g +1.125e-03  h 0.191758  s +1.117150  kappa_6 -2.126454e-01  kappa_6/(120 x term scale) -2.04e-03  kappa_6/g -1.891e+02  |e5_1| 3.553e+01  sigma13/sigma1 9.6e-05
+     g +9.284e-04  h 0.192170  s +1.096368  kappa_6 -1.899161e-01  kappa_6/(120 x term scale) -1.88e-03  kappa_6/g -2.046e+02  |e5_1| 6.752e+01  sigma13/sigma1 9.6e-05
+     g +7.671e-04  h 0.192589  s +1.083366  kappa_6 -1.697926e-01  kappa_6/(120 x term scale) -1.71e-03  kappa_6/g -2.213e+02  |e5_1| 1.003e+02  sigma13/sigma1 9.4e-05
+     slope of log|kappa_6| against log|g| over the last points: +0.60 (1: kappa_6 ~ g; 0: kappa_6 -> const)
+     no extrapolation: the last points span |g| by a factor 1.00 only (the tracker stalls)
+ 70716 plus  | 2270 points, |g| 2.0e-03..1.0e-03
+     g +1.999e-03  h 0.645714  s -1.720166  kappa_6 +1.000773e-01  kappa_6/(120 x term scale) +4.21e-04  kappa_6/g +5.005e+01  |e5_1| 4.757e+01  sigma13/sigma1 5.9e-05
+     g +1.749e-03  h 0.654126  s -1.722421  kappa_6 +1.180545e-01  kappa_6/(120 x term scale) +4.82e-04  kappa_6/g +6.751e+01  |e5_1| 5.288e+01  sigma13/sigma1 6.7e-05
+     g +1.529e-03  h 0.663056  s -1.727515  kappa_6 +1.297180e-01  kappa_6/(120 x term scale) +5.13e-04  kappa_6/g +8.483e+01  |e5_1| 5.889e+01  sigma13/sigma1 7.1e-05
+     g +1.337e-03  h 0.672263  s -1.734972  kappa_6 +1.358065e-01  kappa_6/(120 x term scale) +5.19e-04  kappa_6/g +1.016e+02  |e5_1| 6.567e+01  sigma13/sigma1 7.1e-05
+     g +1.169e-03  h 0.681473  s -1.743937  kappa_6 +1.372758e-01  kappa_6/(120 x term scale) +5.08e-04  kappa_6/g +1.175e+02  |e5_1| 7.324e+01  sigma13/sigma1 6.9e-05
+     g +1.022e-03  h 0.690247  s -1.752998  kappa_6 +1.353855e-01  kappa_6/(120 x term scale) +4.84e-04  kappa_6/g +1.325e+02  |e5_1| 8.134e+01  sigma13/sigma1 6.6e-05
+     slope of log|kappa_6| against log|g| over the last points: +0.17 (1: kappa_6 ~ g; 0: kappa_6 -> const)
+     no extrapolation: the last points span |g| by a factor 1.00 only (the tracker stalls)

@@ -1,0 +1,25 @@
+# swarm/sw run M97 swarm/M97/z0_qcheck2.py scratch/z0_67108859.pkl,..837,..819 scratch/z0_67108777.pkl runs/ax0/*.txt (11-26 12:4x); jets: swarm/M94/ax0cert.py on the class-1 half-arcs of classify2_70.txt (runs/ax0/), 52560- is M94's own certificate
+F1 over Q: 1090 terms, 0 coefficients not reconstructed or not confirmed at 67108777
+F2 over Q: 1493 terms, 0 coefficients not reconstructed or not confirmed at 67108777
+F3 over Q: 1127 terms, 0 coefficients not reconstructed or not confirmed at 67108777
+F4 over Q: 1800 terms, 0 coefficients not reconstructed or not confirmed at 67108777
+swarm/M97/runs/ax0/ax0cert_22774p.txt: Krawczyk did not pass: skipped
+swarm/M97/runs/ax0/ax0cert_27235p.txt: Krawczyk did not pass: skipped
+ax0cert_29225p.txt: (h, s) = (1.1179655, -0.16757655); F1..F4 this engine / jetF - 1: 3.5e-09 2.2e-09 1.6e-10 3.7e-09; kappa_6 = 33.82039918, 30 g'(x0) = 33.8203991820; q + 4hs = 0.0169788; rho = 3600 P5 / kappa_6 = -16.613774
+ax0cert_32123p.txt: (h, s) = (1.4161853, -0.17594738); F1..F4 this engine / jetF - 1: 3.0e-11 3.0e-10 2.7e-10 6.6e-10; kappa_6 = 62.99041032, 30 g'(x0) = 62.9904103260; q + 4hs = 0.0225879; rho = 3600 P5 / kappa_6 = -16.46058
+ax0cert_36520p.txt: (h, s) = (0.44846665, 0.30402406); F1..F4 this engine / jetF - 1: 5.8e-10 4.0e-10 1.2e-09 3.4e-10; kappa_6 = -1.549761803, 30 g'(x0) = -1.5497618040; q + 4hs = 0.187288; rho = 3600 P5 / kappa_6 = -261.75691
+ax0cert_40863m.txt: (h, s) = (0.80096539, -0.41679196); F1..F4 this engine / jetF - 1: 5.8e-10 8.7e-10 2.5e-10 1.5e-09; kappa_6 = 343.4563374, 30 g'(x0) = 343.4563374330; q + 4hs = 0.337876; rho = 3600 P5 / kappa_6 = 41.363839
+ax0cert_44529p.txt: (h, s) = (0.42953454, -0.31922871); F1..F4 this engine / jetF - 1: 2.5e-10 1.3e-09 7.0e-10 1.1e-09; kappa_6 = 8.230524018, 30 g'(x0) = 8.2305240180; q + 4hs = -0.023444; rho = 3600 P5 / kappa_6 = -22.531905
+swarm/M97/runs/ax0/ax0cert_45067m.txt: Krawczyk did not pass: skipped
+ax0cert_47507m.txt: (h, s) = (0.7339637, -0.32020572); F1..F4 this engine / jetF - 1: 1.6e-09 2.4e-09 2.0e-09 9.1e-10; kappa_6 = 4.84095039, 30 g'(x0) = 4.8409503900; q + 4hs = -0.126968; rho = 3600 P5 / kappa_6 = -5.48173
+ax0cert_50437m.txt: (h, s) = (0.82970071, -0.52634461); F1..F4 this engine / jetF - 1: 1.0e-09 1.2e-09 1.5e-09 3.1e-10; kappa_6 = 11.15541331, 30 g'(x0) = 11.1554133060; q + 4hs = -1.02714e-5; rho = 3600 P5 / kappa_6 = -9.4679558
+ax0cert_50437p.txt: (h, s) = (1.2451755, -0.7481064); F1..F4 this engine / jetF - 1: 8.9e-11 1.6e-09 7.1e-10 6.5e-10; kappa_6 = 29.32606224, 30 g'(x0) = 29.3260622370; q + 4hs = 0.00755602; rho = 3600 P5 / kappa_6 = -13.646626
+ax0cert_52560m_M94.txt: (h, s) = (0.52680615, -0.11303949); F1..F4 this engine / jetF - 1: 5.4e-10 6.3e-10 6.5e-10 2.5e-09; kappa_6 = 6.219703818, 30 g'(x0) = 6.2197038180; q + 4hs = 0.0117323; rho = 3600 P5 / kappa_6 = 15.039135
+ax0cert_53478p.txt: (h, s) = (1.2458187, -0.74866528); F1..F4 this engine / jetF - 1: 1.2e-11 2.0e-09 1.9e-09 3.0e-10; kappa_6 = 29.36581058, 30 g'(x0) = 29.3658105810; q + 4hs = 0.00756707; rho = 3600 P5 / kappa_6 = -13.647744
+ax0cert_60562m.txt: (h, s) = (0.51165702, 0.45894935); F1..F4 this engine / jetF - 1: 3.3e-10 3.8e-10 9.2e-10 1.2e-09; kappa_6 = -162.0861166, 30 g'(x0) = -162.0861166020; q + 4hs = 0.241357; rho = 3600 P5 / kappa_6 = -75.338967
+swarm/M97/runs/ax0/ax0cert_60562p.txt: Krawczyk did not pass: skipped
+ax0cert_61748p.txt: (h, s) = (0.52286981, 0.39147871); F1..F4 this engine / jetF - 1: 7.8e-10 2.2e-10 1.3e-09 2.4e-09; kappa_6 = 0.6857590951, 30 g'(x0) = 0.6857590950; q + 4hs = 0.308998; rho = 3600 P5 / kappa_6 = 1617.573
+ax0cert_73837m.txt: (h, s) = (0.47037571, -0.30555183); F1..F4 this engine / jetF - 1: 8.0e-11 1.7e-10 6.0e-10 1.4e-09; kappa_6 = -25.66857315, 30 g'(x0) = -25.6685731470; q + 4hs = 2.77606e-5; rho = 3600 P5 / kappa_6 = 41.361898
+ax0cert_82903m.txt: (h, s) = (0.58451855, -0.52528481); F1..F4 this engine / jetF - 1: 5.7e-10 1.5e-09 2.7e-10 3.0e-09; kappa_6 = 192.3484586, 30 g'(x0) = 192.3484586250; q + 4hs = 0.0673989; rho = 3600 P5 / kappa_6 = 76.10577
+ax0cert_85958m.txt: (h, s) = (0.18988319, -0.15613144); F1..F4 this engine / jetF - 1: 1.1e-09 1.7e-09 6.6e-11 2.3e-11; kappa_6 = 25.33042204, 30 g'(x0) = 25.3304220390; q + 4hs = -0.274188; rho = 3600 P5 / kappa_6 = 19.315751
+worst relative difference of F1..F4 (this engine against jetF, which prints 9 digits): 3.7e-09
