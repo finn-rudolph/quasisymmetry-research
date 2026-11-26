@@ -1,0 +1,12 @@
+ 24883 minus | 564 points, |g| 2.0e-03..4.9e-04
+     g -4.934e-04  h 0.180353  s -1.161429  kappa_6 +2.607580e-01  (term scale 120 x 1.282e+00)  |e5_1| 2.840e+03  sigma13/sigma1 1.3e-04
+     g -4.934e-04  h 0.180353  s -1.161429  kappa_6 +2.607579e-01  (term scale 120 x 1.282e+00)  |e5_1| 2.840e+03  sigma13/sigma1 1.3e-04
+     g -4.934e-04  h 0.180353  s -1.161429  kappa_6 +2.607580e-01  (term scale 120 x 1.282e+00)  |e5_1| 2.840e+03  sigma13/sigma1 1.3e-04
+     g -4.934e-04  h 0.180353  s -1.161429  kappa_6 +2.607579e-01  (term scale 120 x 1.282e+00)  |e5_1| 2.840e+03  sigma13/sigma1 1.3e-04
+     extrapolated to g = 0 (3 points): kappa_6 -> +1.00121e-01 at (h, s) -> (0.17750, -1.51934)
+ 36387 minus | 5 points, |g| 1.7e-03..2.4e-04
+     g -1.152e-03  h 0.832720  s -0.335180  kappa_6 +3.761610e+01  (term scale 120 x 1.933e+00)  |e5_1| 1.335e+04  sigma13/sigma1 2.1e-04
+     g -8.570e-04  h 0.834015  s -0.335780  kappa_6 +3.762235e+01  (term scale 120 x 1.941e+00)  |e5_1| 1.797e+04  sigma13/sigma1 1.6e-04
+     g -6.289e-04  h 0.835017  s -0.336244  kappa_6 +3.762710e+01  (term scale 120 x 1.947e+00)  |e5_1| 2.450e+04  sigma13/sigma1 1.2e-04
+     g -2.407e-04  h 0.836727  s -0.337035  kappa_6 +3.763508e+01  (term scale 120 x 1.957e+00)  |e5_1| 6.406e+04  sigma13/sigma1 4.5e-05
+     extrapolated to g = 0 (3 points): kappa_6 -> +3.76401e+01 at (h, s) -> (0.83779, -0.33752)

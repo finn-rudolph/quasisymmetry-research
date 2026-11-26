@@ -1,0 +1,28 @@
+Last updated 2026-11-26 12:05 by M97 (Claude Opus 5.5)
+Z_0 on the plane h = 0 (brief item 3): swarm/M97/z0_h0.py on prior/z0_build.py's pickle (19 equations after constant
+pivots, valid for all (h, s)), hh := 0, then reduce_ff with unit s.  msolve master, 4 threads, workstation.
+
+Structure on h = 0: reduce_ff (unit pivots s^k only) leaves 14 equations in e3_1, e3_2, e3_3, e4_2, e4_3, e4_4, e5_1,
+e5_3, e5_4, e6_2, e6_4, e6_5, s; e7_4 and e7_5 become free (they leave the core with e7_0's elimination), and F4 =
+a + b e7_5 depends on the free e7_5 (b: 4 terms in e3_2, e3_3, s).  kappa_6 = 2880 e3_3 (8 e3_3 - 1) after the
+reduction.  This 14-equation form exceeded 5 GB within a minute with s symbolic (unfinished, not a result).
+With e3_3 promoted to a parameter (--promote e3_3: pivots s^k x (polynomial in e3_3), K58): 5 equations in e3_1,
+e3_2, e3_3, s; parameter pivots e3_3 in {0, 1/8, 1/24, 1/32} (mod p); 0 and 1/8 are kappa_6 = 0.
+
+| p | chart | Ag (jets; -l 2) | F123 (-l 44) | Z0 (-l 44) |
+|---|---|---|---|---|
+| 65521 | e3_3 not in {0, 1/8, 1/24, 1/32}, guards s, kappa_6 | [1] (27.0 s) | [1] | [1] |
+| 65521 | e3_3 = 1/24 (--fix), guard s (kappa_6 a non-zero constant) | [1] | [1] | [1] |
+| 65521 | e3_3 = 1/32 | [1] | [1] | [1] |
+| 65519 | e3_3 not in {0, 1/8, 1/24, 1/32} | [1] (26.7 s) | [1] | [1] |
+| 65519 | e3_3 = 1/24 | [1] | [1] | [1] |
+| 65519 | e3_3 = 1/32 | [1] | [1] | [1] |
+
+Controls (65521, --noguard: without s and kappa_6): main chart positive-dimensional; e3_3 = 1/32 positive-
+dimensional; e3_3 = 1/24 [1].  So the guards s kappa_6 do the work; the system is not inconsistent by itself.
+Second formulation (plain reduction, no promotion), the fibre over (0, s0) for every s0 = 1..100 mod 101: [1] at all
+100 (runs/h0_census_p101.txt).
+
+Reading (CLAIM mod 65521 and 65519, exact -l 2 for Ag): M40's stage-9 model at g = 0 has NO (AX0) stage-9 jet with
+h = 0, s != 0 and kappa_6 != 0 over the closure of F_p.  So Z_0 on h = 0 holds vacuously (and so does (AX0)(i) at
+stage 10 on h = 0 in this model).  The jets at h = 0 all have s kappa_6 = 0.  One engine (M40's model).
