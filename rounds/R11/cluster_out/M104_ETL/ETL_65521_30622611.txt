@@ -1,0 +1,34 @@
+cluster_out.py copy of job 30622611 (request M104/ETL), 11-26 16:19 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30622611|M104-etl|mit_preemptable|COMPLETED|0:0|00:55:43|08:00:00|2026-11-26T15:21:33|2026-11-26T16:17:16|0|node1628|16|64G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/M104/ETL_65521/etl.slurm.out
+30622611.batch|batch||COMPLETED|0:0|00:55:43||2026-11-26T15:21:33|2026-11-26T16:17:16||node1628|16||4474792K||
+30622611.extern|extern||COMPLETED|0:0|00:55:44||2026-11-26T15:21:33|2026-11-26T16:17:17||node1628|16||||
+
+== Slurm log etl.slurm.out (1817 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/M104/ETL_65521/etl.slurm.out
+host node1628 job 30622611 restart 0 start 2026-11-26T15:21:35-05:00 checkout 0ff49371+dirty: bash swarm/M104/cluster/etl.sh ../out/M104/ETL_65521 16
+msolve: 0.11.0+dev ~/opt/msolve-master-znver4/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+input et0_gl_w_65521.ms sha256 04445ffc50f9ccffb831df3a3d46fc3ecb639c952be5b2b23e392dacb9a1c321 OK
+et0_gl_w_65521.ms: 24 equations, prime 65521; unknowns (weight read off) w0:3 w1:3 w2:2 w3:5 w4:4 w5:7 w6:6 w7:9 w8:8 e3_1:2 e3_2:2 e3_3:1 e4_2:4 e4_3:4 e4_4:3 e5_3:6 e5_4:5 e6_4:8 e6_5:7 e7_5:9; parameters ['t']; guards ['z']
+lambda* = 2 (2), set by equation(s) [0, 11]; lambda_c distribution ['1', '1.33', '1.5', '2']; K = ceil(lambda*) = 2
+guard row 23: guard degree 1, unknown degree 0 (as written), parameter degree 2, 4 terms
+L0 the input: 24 equations, lambda* = 2
+  L0  k=1  g=1  UNIT      wall   265.0  cpu    1569   3.21 GB  deg 18   zero 20105   rounds 374
+  L0  k=1  g=2  UNIT      wall   275.6  cpu    1719   3.24 GB  deg 19   zero 21696   rounds 534
+  L0  k=1  g=4  UNIT      wall   428.9  cpu    2625   4.10 GB  deg 20   zero 30000   rounds 966
+  L0  k=2  g=1  UNIT      wall   342.9  cpu    1964   3.27 GB  deg 34   zero 25827   rounds 533
+  L0  k=2  g=2  UNIT      wall   596.3  cpu    2766   3.02 GB  deg 34   zero 15033   rounds 9443
+  L0  k=2  g=4  UNIT      wall   632.5  cpu    2860   2.46 GB  deg 36   zero 13692   rounds 9444
+  L0  k=2  g=8  unfinished wall   795.2  cpu    3652   2.96 GB  deg 37   zero 15381   rounds 7339
+summary (CPU s summed over 1 line(s); "-" = unfinished on some line):
+  k=1  g=1  1569
+  k=1  g=2  1719
+  k=1  g=4  2625
+  k=2  g=1  1964
+  k=2  g=2  2766
+  k=2  g=4  2860
+  k=2  g=8  -
+PICK: scale 1, guard weight 1 (CPU 1569 s; 1.00x against k=1 g=1); lambda* = 2; median unknown weight at the pick 4
+rc=0 end 2026-11-26T16:17:15-05:00
+
