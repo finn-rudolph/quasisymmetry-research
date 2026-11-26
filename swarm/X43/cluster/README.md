@@ -1,4 +1,4 @@
-Last updated 2026-11-26 18:45 by X43
+Last updated 2026-11-26 18:49 by X43
 
 ## PLANEBOUND
 
@@ -12,7 +12,7 @@ From the repository root with the project Python and OMP_WAIT_POLICY=PASSIVE, ru
 |---|---|---|---|
 | nr2wt | 1, 4 | tau^4, whole chart | 16 cores, 380 GB |
 | nr3wt | 1, 4 | tau^5, whole chart | 16 cores, 380 GB |
-| a2vwt | 1, 4 | tau^4 at yn2=0 | 16 cores, 380 GB |
+| a2vwt | retired | tau^4 at yn2=0 follows from local D=1 at order 1 (plane.txt) | cancel pending work |
 | vtP | 1, 4 | T W at T=W=0 | 16 cores, 380 GB |
 | Z2 | 1, 4 | T at U=Y=0 | 16 cores, 380 GB |
 | Z2P | 1, 4 | T U Y at T=U=Y=0 | 16 cores, 380 GB |
