@@ -12,11 +12,12 @@ All five parameters h0, g0, s0, p0, l0 are ring variables (their columns give th
 a linear subspace of the parameter space: the point is taken on it and the rank "with params" uses its tangent
 directions only.  Coordinates: hh = h0 + (p0 + l0)/2, c0 = p0 + l0 (M47).
 
-usage: pcounts.py p LTOP stratum [seed] [--vac] [--s0zero] [--n2zero] [--check] [--idle]
+usage: pcounts.py p LTOP stratum [seed] [--vac] [--s0zero] [--n2zero] [--check] [--checkslice] [--idle]
   stratum: gen | hh0 | g16 (16 hh + g0 = 0) | g32 (32 hh + g0 = 0) | s0 | c0 | p0 | g16s (16 hh + g0 + 8 s0 = 0)
            | combinations joined by '+', e.g. s0+hh0
   --s0zero: s0 = 0 and its column dropped (the stratum of parts (ii)); --n2zero: also nr2 = ni2 = 0 (part (ii-b))
   --zero=u1,u2: these unknowns = 0 (e.g. --zero=nr2 with --s0zero: chart B of (ii-a))
+  --maxlevel=N: the engine solves levels <= N only (rows E_n with n <= N, to the X-orders of each stage)
   --idle: a second random point; reports the common kernel of the two coordinate Jacobians (constant idle directions)
 Exact mod p, one engine (pcross), random points: CLAIM-level measurements.
 """
@@ -36,6 +37,7 @@ from qslib.engines.pcross import XS  # noqa: E402
 
 P = 65521
 POINT = {}
+VALS = []          # values of the rows at the point (last build)
 PARS = ('h0', 'g0', 's0', 'p0', 'l0')
 
 
@@ -211,10 +213,15 @@ def point_on(forms, rng):
     tc = nullspace_mod(fc) if fc else [[int(i == j) for j in range(3)] for i in range(3)]
     tp = nullspace_mod(fp) if fp else [[int(i == j) for j in range(2)] for i in range(2)]
     while True:
-        core = [sum(rng.randrange(1, P) * t[i] for t in tc) % P for i in range(3)]
-        prof = [sum(rng.randrange(1, P) * t[i] for t in tp) % P for i in range(2)]
+        cc = [rng.randrange(1, P) for _ in tc]          # one coefficient per tangent vector (the point is ON the stratum)
+        cp = [rng.randrange(1, P) for _ in tp]
+        core = [sum(c * t[i] for c, t in zip(cc, tc)) % P for i in range(3)]
+        prof = [sum(c * t[i] for c, t in zip(cp, tp)) % P for i in range(2)]
         if core[1] != 0:
             break
+    for k, v in forms:                                  # assert: the point satisfies every form
+        x = core if k == 'core' else prof
+        assert sum(int(Fraction(a).numerator * pow(Fraction(a).denominator, -1, P)) * b for a, b in zip(v, x)) % P == 0
     hh, g0, s0 = core
     c0, p0 = prof
     half = pow(2, -1, P)
@@ -231,7 +238,7 @@ def point_on(forms, rng):
     return pv, (tang_core, tang_prof)
 
 
-def build(LTOP, vac, s0zero, n2zero, rng, forms, zero=()):
+def build(LTOP, vac, s0zero, n2zero, rng, forms, zero=(), nmax=None):
     pv, tang = point_on(forms, rng)
     T = LTOP
     NPR = T // 2 + 5
@@ -252,15 +259,18 @@ def build(LTOP, vac, s0zero, n2zero, rng, forms, zero=()):
     orig = pcross.SerBase
     pcross.SerBase = DualSerBase
     try:
-        SB, LS, info = pcross.crossing(LTOP, par, p=P, vac=vac, s0zero=s0zero, n2zero=n2zero, extra_zero=tuple(zero))
+        SB, LS, info = pcross.crossing(LTOP, par, p=P, nmax=nmax, vac=vac, s0zero=s0zero, n2zero=n2zero,
+                                       extra_zero=tuple(zero))
     finally:
         pcross.SerBase = orig
     assert SB.names == names, 'name order differs from the engine'
     conds = pcross.conditions(SB, LS, LTOP)
     rows, labels = [], []
+    VALS.clear()
     for n, nm, r, f in conds:
         rows.append(np.zeros(len(names), dtype=np.int64) if f.g is None else f.g.copy())
         labels.append((n + r + 1, n, nm, r))         # stage of the row: n + r <= L - 1
+        VALS.append(f.v)
     return names, np.array(rows), labels, pv, tang
 
 
@@ -278,6 +288,7 @@ def main():
     seed = int(args[3]) if len(args) > 3 else 1
     vac, s0zero, n2zero = '--vac' in flags, '--s0zero' in flags or '--n2zero' in flags, '--n2zero' in flags
     zero = tuple(x for a in flags if a.startswith('--zero=') for x in a[7:].split(','))
+    nmax = next((int(a[11:]) for a in flags if a.startswith('--maxlevel=')), None)   # solve levels <= nmax only
     forms = []
     for s in strat.split('+'):
         forms += STRATA[s]
@@ -287,9 +298,9 @@ def main():
         forms += [('prof', (1, 0)), ('prof', (0, 1))]          # c0 = p0 = 0 (unused by the engine)
     rng = random.Random(7919 * seed + LTOP)
     t0 = time.time()
-    names, J, labels, pv, tang = build(LTOP, vac, s0zero, n2zero, rng, forms, zero)
-    print('M100 pcounts: p = %d, LTOP = %d, %s, stratum %s%s%s%s, seed %d; params (h0,g0,s0,p0,l0) = %s; '
-          'tangent dim %d; built in %.1fs' % (P, LTOP, 'VACUUM' if vac else 'pressure', strat,
+    names, J, labels, pv, tang = build(LTOP, vac, s0zero, n2zero, rng, forms, zero, nmax)
+    print('M100 pcounts: p = %d, LTOP = %d%s, %s, stratum %s%s%s%s, seed %d; params (h0,g0,s0,p0,l0) = %s; '
+          'tangent dim %d; built in %.1fs' % (P, LTOP, '' if nmax is None else ' (levels <= %d)' % nmax, 'VACUUM' if vac else 'pressure', strat,
                                               ' s0=0' if s0zero else '', ' n2=0' if n2zero else '', ''.join(' %s=0' % z for z in zero), seed, pv,
                                               len(tang[0]) + len(tang[1]), time.time() - t0), flush=True)
     npar = len(PARS)
@@ -304,11 +315,18 @@ def main():
         return (J[:, :npar] @ np.array(tg, dtype=np.int64).T) % P if len(tg) else np.zeros((len(J), 0), dtype=np.int64)
     Jcore, Jprof = pcols(tang[0]), pcols(tang[1])
     Jpar = np.hstack([Jcore, Jprof])
-    stage = np.array([lb[0] for lb in labels])
+    vals1 = list(VALS)
+    # a row that vanishes identically on the stratum (value 0, gradient 0 along unknowns and stratum directions) is
+    # not a condition there (e.g. the stage-5 row (16 hh + g0) s1 of (ii-b) on 16 hh + g0 = 0): dropped
+    live = [i for i in range(len(J)) if vals1[i] % P or J[i, ucols].any() or Jpar[i].any()]
+    if len(live) < len(J):
+        print('rows vanishing identically on the stratum (dropped): %s'
+              % ', '.join('%s[X^%d]' % (labels[i][2], labels[i][3]) for i in range(len(J)) if i not in live))
+    stage = np.array([labels[i][0] if i in live else 10 ** 6 for i in range(len(J))])
     J2 = None
     if '--idle' in flags:
         rng2 = random.Random(104729 * seed + LTOP + 17)
-        names2, J2full, labels2, pv2, tang2 = build(LTOP, vac, s0zero, n2zero, rng2, forms, zero)
+        names2, J2full, labels2, pv2, tang2 = build(LTOP, vac, s0zero, n2zero, rng2, forms, zero, nmax)
         assert names2 == names and labels2 == labels, 'second build differs in shape'
         J2 = J2full
     print('stage | new rows | rows R | new coords (by kind) | coords S | rank params fixed r_c | + core params | '
@@ -341,15 +359,25 @@ def main():
                  len(ri) - rc, len(ri) - rP, extra), flush=True)
     if '--check' in flags:
         check(LTOP, vac, s0zero, n2zero, names, J, labels, zero)
+    if '--checkslice' in flags:
+        check(LTOP, vac, s0zero, n2zero, names, J, labels, zero, slice_=True)
     print('total %.1fs' % (time.time() - t0))
 
 
-def check(LTOP, vac, s0zero, n2zero, names, J, labels, zero=()):
-    """the exact polynomial engine (unpatched) with all five parameters symbolic: derivatives at POINT"""
+def check(LTOP, vac, s0zero, n2zero, names, J, labels, zero=(), slice_=False):
+    """the exact polynomial engine (unpatched) with all five parameters symbolic (slice_: numeric, at the point's
+    values; then only the unknown columns are compared): derivatives at POINT"""
     t1 = time.time()
-    par = {k: 'sym' for k in PARS}
-    SB, LS, info = pcross.crossing(LTOP, par, p=P, vac=vac, s0zero=s0zero, n2zero=n2zero, extra_zero=tuple(zero))
-    assert list(SB.names) == names
+    if slice_:
+        par = {k: Fraction(POINT[k]) for k in PARS}
+        SB, LS, info = pcross.crossing(LTOP, par, p=P, vac=vac, s0zero=s0zero, n2zero=n2zero, extra_zero=tuple(zero))
+        assert list(SB.names) == names[len(PARS):]
+        J = J[:, len(PARS):]
+        names = names[len(PARS):]
+    else:
+        par = {k: 'sym' for k in PARS}
+        SB, LS, info = pcross.crossing(LTOP, par, p=P, vac=vac, s0zero=s0zero, n2zero=n2zero, extra_zero=tuple(zero))
+        assert list(SB.names) == names
     conds = pcross.conditions(SB, LS, LTOP)
     assert [(n + r + 1, n, nm, r) for n, nm, r, f in conds] == labels, 'row labels differ'
     vals = [POINT[nm] for nm in names]
@@ -360,8 +388,8 @@ def check(LTOP, vac, s0zero, n2zero, names, J, labels, zero=()):
             x = 0 if d.is_zero() else int(d(*vals)) % P
             if x != J[i, j] % P:
                 bad += 1
-    print('CHECK against the polynomial engine (stage %d, %d rows x %d cols): %s (%.1fs)'
-          % (LTOP, len(conds), len(names), 'OK' if bad == 0 else '%d MISMATCHES' % bad, time.time() - t1))
+    print('CHECK against the polynomial engine%s (stage %d, %d rows x %d cols): %s (%.1fs)'
+          % (' on the slice' if slice_ else '', LTOP, len(conds), len(names), 'OK' if bad == 0 else '%d MISMATCHES' % bad, time.time() - t1))
     if bad:
         sys.exit(3)
 

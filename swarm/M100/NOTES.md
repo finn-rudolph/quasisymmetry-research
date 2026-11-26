@@ -1,32 +1,39 @@
-Last updated 2026-11-26 13:45 by M100 (Claude Opus 5.5)
+Last updated 2026-11-26 14:04 by M100 (Claude Opus 5.5)
 
 # M100 notes (target lane: expected-dimension count of (AX_p))
 
-**Status.** Tool written and checked; generic counts done (pressure and vacuum, stages 4-12); strata and second prime
-running (`run_counts.sh A`, `B`; outputs `runs/*.txt`). Next: tables, records check, odd-sector estimate, result.md.
+**Status.** Counts done for stages 4-12 (13-14 for the closed forms); strata with mixed linear forms rerunning after a
+bug fix (`run_counts.sh E`, 14:0x). Next: summarize E, write result.md (items 1-4), sync, hand back.
 
-## Done
+## Done (all CLAIM-level measurements: exact mod p at random points, one engine; expected dimensions heuristic)
 
-- `pcounts.py p LTOP stratum [seed] [--vac] [--s0zero] [--n2zero] [--zero=u] [--idle] [--check]`: qslib's pcross
-  engine run unchanged over a dual-number base (value + gradient mod p at a random point), so the Jacobian of the
-  stage-L conditions at a random point of the coordinate space. Stage 12 in about 18 s, 0.1 GB. `--check` compares with
-  the exact polynomial engine (all five parameters symbolic): OK at stage 7 (seed 1) and stage 8 (seed 2). Ranks split by
-  the parameter directions: core (hh, g0, s0) and profile (c0, p0).
-- Vacuum control: the line system's R - r_c at stages 10, 11, 12 is 5, 17, 29 = -eps_e of PRIOR_ART (M40's model, an
-  independent engine). Vacuum records: (i) stage 9 finite per slice (535 pts), stage 10 margin 2; (ii-a) first target
-  stage 9 finite per slice (338 pts, M52), chart B stage 9 a curve (E_q, C_B), stage 10 margins 3, 4; (ii-b) stage 9
-  finite set (on 16 h0 + g0 = 0): the plain count reproduces all of these.
-- Pressure, generic (65521, seed 1): (i): R - r_c = 0, 0, 11, 22 at stages 9-12 (fiber S - r_c = 5, 2, 1, 2); failure
-  locus expected dim 5 at stages <= 10, empty at 11 (margin 6), 12 (margin 17). (ii-a) s0 = 0: R - r_c = 0, 1, 12, 23
-  (first target), chart B (nr2 = 0): 0, 2, 13, 24; (ii-b) (n2 = 0): 0, 3, 14, 25. Profile params add rank 2 at
-  stage 11 (not absorbed).
-- The plain count FAILS for (ii-b) at stage 9 with pressure: it predicts failure everywhere (S - R = 2 after the
-  elimination: 9 polys in 11 vars), but on the slice (3/7, -11/5, 2/9, 5/13) msolve gives the base ideal = (s1, nr3,
-  ni3) (3-element basis, targets UNIT; scratch/iib9_*.ms). The zero set is the Killing family (8-dim) only. Cause: the
-  conditions are triangular in the deviations (lowest rows: s1 alone, then n3 with coefficients in a2 only), so the
-  generic rank at a random point says nothing about non-Killing components. Same direction for chart B at stage 10
-  (count: a surface meeting every (c0,p0)-plane; M47: seven planes clean).
+- `pcounts.py`: qslib's pcross run unchanged over a dual-number base: the Jacobian of the stage-L conditions at a random
+  point. Stage 12 in about 18 s. Checks against the exact polynomial engine: all five parameters symbolic at stages 7
+  and 8 (every entry equal); numeric slice, unknown columns, at stage 10 for (i) (65521) and s0 = 0 (32003): OK
+  (`runs/check_slice_L10_*.txt`).
+- `run_counts.sh` A-E, logs in `runs/`, tables by `summarize.py`. Failure-locus dimension = d + r_c - R (d = stratum
+  dimension) when R > r_c, all of it when R = r_c.
+- Vacuum line system = M40's even sector: R - r_c = 5, 17, 29, 50, 71 at stages 10-14 = -eps_e of PRIOR_ART (13, 14 out
+  of sample). Vacuum records reproduced: (i) 535 pts per slice at 9, holds at 10 (margin 2); (i) on h0 = 0 a curve at
+  9; (ii-a) 338 pts per slice at 9 (M52), on h0 = 0 finitely many g0 at 9; chart B a curve at 9 (E_q); (ii-b) see below.
+- Pressure, (i): eps_p(L) = eps_v(L) + L - 5 (measured 4, 0, -11, -22, -42, -62 at 9-14; 13, 14 predicted before the
+  run). Failure locus 5 + eps_p: all at <= 10, empty at 11 (margin 6), 12 (17). s0 = 0: eps_v + L - 6 (margin 8 at 11).
+  Chart B: eps_v + L - 7; (ii-b): eps_v + L - 8 (plain). Profile directions (c0, p0) add full rank 2 at 11+.
+- hh = 0 (correct runs): one rank drop at stages 10-12 in every part (one more fibre direction), margins still >= 8.
+  c0 = 0, p0 = 0 (correct runs): no change.
+- (ii-b), refined: the stage-5 row is -(16 hh + g0) s1 / 8 exactly on s0 = n2 = 0, so s1 = 0 is forced off
+  16 hh + g0 = 0; with s1 = 0 the terms carrying a5, p2, l2 vanish (`iib9_structure.py`, `runs/iib9_structure.txt`: base
+  ideal of a stage-9 slice = (s1, nr3, ni3); after s1 = 0, 8 rows in 7 unknowns). Count with s1 = 0 imposed
+  (`--zero=s1`): pressure stage 9 overdetermined by 1 (failure = a hypersurface: matches M35's 16 p0 on a line and the
+  18 clean slices), stage 10 margin 1 (matches G4's s1 for all four parameters); vacuum stage 9 margin 1 (matches M31's
+  exact stage-9 result off 16 h0 + g0 = 0). The plain count (s1 free) was wrong for (ii-b) with pressure.
+- Chart B at stage 10: count says a surface meeting every (c0, p0)-plane in finitely many points; M47 found 7 planes
+  clean: the count is pessimistic there (cause not found).
+- Levels <= 8 only (`--maxlevel=8`): (i) expected empty from "stage 12 without E10" (margin 3), (ii-a) margin 5 there.
 
-## Dead ends
+## Dead ends / bugs
 
-- (none)
+- 14:0x: `point_on` drew a new random coefficient per coordinate, so strata given by MIXED forms (16hh+g0, 32hh+g0,
+  8hh+g0, l0 = 0, 16hh+g0+8s0) were sampled OFF the stratum (only the parameter directions were restricted); fixed
+  (assert added), those logs moved to `runs/old_offstratum/` and rerun. Single-coordinate strata (hh0, s0, c0, p0) and
+  the vacuum's c0 = p0 = 0 were right.

@@ -1,0 +1,16 @@
+(ii-b) stage 9, pressure, slice (h0, g0, p0, l0) = (3/7, -11/5, 2/9, 5/13), p = 65521: 19 raw conditions, 9 after eliminating s2 nr4 s3 ni4 nr5 s4 ni5 nr6 s5 ni6; variables ['a2', 'a3', 'a4', 'a5', 's1', 'nr3', 'ni3', 'p1', 'p2', 'l1', 'l2']
+  msolve base  sha256 db2961ba9532f4ab: BASIS (g2, 3 elements); input sha256 db2961ba9532f4ab; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.09 GB
+  base basis: [1*ni3^1, 1*nr3^1, 1*s1^1]:
+  msolve s1    sha256 9931db8b4bb38c9b: UNIT (g2, 1 elements); input sha256 9931db8b4bb38c9b; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.09 GB
+  msolve nr3   sha256 22883b7bdb13324f: UNIT (g2, 1 elements); input sha256 22883b7bdb13324f; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.09 GB
+  msolve ni3   sha256 a28acd07c74f63e5: UNIT (g2, 1 elements); input sha256 a28acd07c74f63e5; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.09 GB
+linear parts at s1 = 0 (f = A nr3 + B ni3 + O(n3^2); the constant part is zero for every row):
+  row 0: = c * s1
+  row 1: constant part zero True; A, B have 1, 1 terms in numbers only; the row involves ['nr3', 'ni3']
+  row 2: constant part zero True; A, B have 2, 2 terms in ['a2']; the row involves ['a2', 'nr3', 'ni3']
+  row 3: constant part zero True; A, B have 6, 6 terms in ['a2', 'a3', 'p1', 'l1']; the row involves ['a2', 'a3', 'nr3', 'ni3', 'p1', 'l1']
+  row 4: constant part zero True; A, B have 11, 11 terms in ['a2', 'a3', 'a4', 'p1', 'l1']; the row involves ['a2', 'a3', 'a4', 'nr3', 'ni3', 'p1', 'l1']
+  row 5: constant part zero True; A, B have 11, 11 terms in ['a2', 'a3', 'a4', 'p1', 'l1']; the row involves ['a2', 'a3', 'a4', 'nr3', 'ni3', 'p1', 'l1']
+  row 6: constant part zero True; A, B have 11, 6 terms in ['a2', 'a3', 'a4', 'p1', 'l1']; the row involves ['a2', 'a3', 'a4', 'nr3', 'ni3', 'p1', 'l1']
+  row 7: constant part zero True; A, B have 11, 11 terms in ['a2', 'a3', 'a4', 'p1', 'l1']; the row involves ['a2', 'a3', 'a4', 'nr3', 'ni3', 'p1', 'l1']
+  row 8: constant part zero True; A, B have 11, 6 terms in ['a2', 'a3', 'a4', 'p1', 'l1']; the row involves ['a2', 'a3', 'a4', 'nr3', 'ni3', 'p1', 'l1']
