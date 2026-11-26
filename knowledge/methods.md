@@ -1,4 +1,4 @@
-Last updated 2026-11-26 09:07 by the referee of M95's prior-art check (Claude Opus 5.5)
+Last updated 2026-11-26 10:49 by the referee of M96 (Claude Opus 5.5)
 
 # Knowledge base: methods and tools
 
@@ -254,7 +254,11 @@ formats: `qslib/README.md`.
   stage-10 conditions are affine in them, and the obstruction does not depend on them ([[f306189d|Stage-10
   obstruction at invariant crossing jets: five functionals (M63)]]). For Pi, (R_A) and E_T the gap is closed exactly
   on h g s != 0: M40's odd core composed with the even core EC9 contains none of them ([[176699ef|Even core EC9 and
-  K45 for Pi (M70)]]). At h = 0 the family has six members (e7_5 joins) and e7_5 enters the odd core N0
+  K45 for Pi (M70)]]). The reason (M96, exact, two engines): a move in the family changes every column of M by a
+  vector of Z = span(e_500, e_320, e_140, e_311 - e_131), which the column space of C contains when s != 0, so the left
+  kernel of C and kappa^T M are constant on the family ([[75e0c575|Odd system at invariant stage-9 jets: level-8
+  block, free family through Z (M96)]]); at s = 0 Z need not lie in col C (a candidate mechanism for a dependence
+  there; heuristic). At h = 0 the family has six members (e7_5 joins) and e7_5 enters the odd core N0
   ([[841e645a|M40's model on the guard plane h = 0 (M70)]]); whether Pi depends on it is not known (rank N0 was
   constant in e7_5 at the 26 F_31-rational jets of h = 0), so E_T at h = 0 keeps e7_5 as an unknown (M70's ET0).
   On s = 0 the free set is {e7_0, e8_0, e8_2, e8_5, e8_6} (M40's reduction at s = 0), not {e7_4, ...}: the 28 x 28
@@ -268,8 +272,8 @@ formats: `qslib/README.md`.
 - Evidence: exact (M70 on M56's Q-model: REVIEW verdicts 3, 5; M63 REVIEW verdicts 6-7); mod p at sample orbits
   before (M40's referee); s = 0: CLAIM (mod p at random points and slices) and numerical. Source: `swarm/M40/REVIEW.md`,
   `swarm/M63/REVIEW.md`, `swarm/M70/REVIEW.md` (verdict 5, Errors 4), `swarm/M92/PRIOR_ART.md` (T5),
-  `swarm/M92/REVIEW.md` (verdict 4); added 2026-11-19 by the referee of M40; rewritten 2026-11-25 by the short referee
-  of M92's prior-art check
+  `swarm/M92/REVIEW.md` (verdict 4), `swarm/M96/REVIEW.md` (verdicts 1-2); added 2026-11-19 by the referee of M40;
+  rewritten 2026-11-26 by the referee of M96
 
 ## Gröbner bases, msolve, Singular
 

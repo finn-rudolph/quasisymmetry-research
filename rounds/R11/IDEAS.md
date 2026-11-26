@@ -1,4 +1,4 @@
-Last updated 2026-11-26 09:58 by the referee of M94 (Claude Opus 5.5)
+Last updated 2026-11-26 10:49 by the referee of M96 (Claude Opus 5.5)
 
 # Round 11: ideas and unexplained regularities
 
@@ -142,6 +142,38 @@ I71 are open ends of a round-10 referee that had no entry. New ideas start at I7
   back-substitution and the rank of A at s = 0 (minutes); then two of M92's E_A ends (hours).
 - State: open.
 
+### I85. M96's identity on g = 0: F1..F4 = 0 there needs q = -4hs or (1, -1) in Pi (source: `swarm/M96/result.md` Sec. 7 N1)
+
+- Source: M96 (N1) and its referee (`swarm/M96/REVIEW.md` verdict 13 and "For the orchestrator").
+- Idea: the proof of the Cramer identity (6cde18ab) uses g != 0 only through (LK) and the free family. If it extends
+  to g = 0, where v = (q + 4hs)(1, -1), then at an invariant stage-9 jet over (h, 0, s) with h s != 0, F1 = .. = F4 = 0
+  forces q + 4hs = 0 or (1, -1) in Pi(y); so I82's Z_0 would lie in {q + 4hs = 0} cup {(1, -1) in Pi}. Without the
+  identity, closedness of "v in Pi" alone gives: a bounded end of E_T at g -> 0 with rank C = 26 in a model valid there
+  has q + 4hs = 0 or (1, -1) in Pi (U37).
+- First test: (a) q + 4hs and Pi at the jets where M97 evaluates F1..F4 (I82), and whether (1, -1) is in Pi at M94's
+  two certified (AX0) jets (minutes each); (b) the proof at g = 0: (LK) there (A loses SB's column, so [x^5 z] joins
+  the left kernel: harmless, kappa_500 = 0) and Lemma 2 for the free family in a model without g-pivots (I83's chart).
+- State: open (a prediction, not checked). Bears on I82 (M97, running) and U37.
+
+### I86. Certificate denominators and the norm of det S (source: `swarm/M96/result.md` Sec. 7 N3)
+
+- Source: M96 (N3; Sec. 9 items 4-5).
+- Idea: off H the identity is a certificate: g s det S lies in the stage-9 ideal plus (F1..F4), with cofactors
+  adj(S) L (6cde18ab). The F4 certificates of X38 and M69 have denominators of degree about 1600 in h; if these contain
+  the norm of det S over the cover (the equation of H's image), the denominators have a known factor, which could
+  help a lift (M93, I67).
+- First test: on one line mod p, compare the roots of a certificate's denominator with the points where the cover
+  meets H (`swarm/M96/e2_cramer.py` finds them; an hour).
+- State: open.
+
+### I88. The pitchfork's next order: a stage-12 condition on E_T (source: `swarm/M96/result.md` Sec. 4, 7 N2)
+
+- Idea: along the axis of a hypothetical solution the odd part of the jet moves like l and the even part like l^2; the
+  pitchfork's branch equation a(e) + c t^2 = 0 enters the odd rows at order l^3: a'(e_0)[e_2] + c tau^2 = 0 at stage 12,
+  on E_T jets that extend to stage 11.
+- State: set aside (M96, hand derivation, heuristic; `swarm/M96/REVIEW.md` verdict 10): it acts at stage 12, not on
+  the stage-10 functions, so it is no third layer on E_T and of no use for (i). Not to be carried over.
+
 ## Ideas for the (ii-a) first target and Theorem 1's scope at s0 = 0
 
 ### I65. The family form on the plane (source: R10 I65)
@@ -234,6 +266,18 @@ I71 are open ends of a round-10 referee that had no entry. New ideas start at I7
   candidate is fact 4fdfb117 (no field has data at a crossing outside pi(E_T(R)) cup (pi(E_A(R)) x {0}); exact |
   ACCEPTED). (b) open.
 
+### I87. The Cramer rule at s = 0 for the (ii-a) first target (source: `swarm/M96/result.md` Sec. 7 N4)
+
+- Source: M96 (N4) and its referee (`swarm/M96/REVIEW.md` verdict 14).
+- Idea: at s = 0 the 960 s of (T2) vanishes and Z leaves col C, while the q11 entry -13440 h of the family's
+  derivative D survives (75e0c575); the same computation should give [(kappa.c_P - kappa.c_u) + 13440 h t
+  (kappa_311 - kappa_131)] q = kappa^T R (A z + b), t the free level-7 coordinate (e7_0 at s = 0). A Cramer rule for
+  the first target with t as an unknown; it may also say whether Pi depends on the family at s = 0 (K45, open). E_A
+  (I70) is where (1, -1) lies in Pi.
+- First test: the identity at the rational orbits of one s = 0 slice mod p with M40's engine (it reduces at s = 0;
+  K45), at two values of t (an hour).
+- State: open.
+
 ## Tools and infrastructure
 
 None carried. The rerun with msolve master and DMTCP that a goal needs (R10 I59) is I39's first test.
@@ -302,7 +346,15 @@ None carried. The rerun with msolve master and DMTCP that a goal needs (R10 I59)
 - Why it matters: why the stage-10 set is empty, not only small, is the one ledger question whose answer could be an
   identity-type proof of (i) (`rounds/R10/STRATEGY_i.md` Sec. 3).
 - Closure does not explain it: stage 10 repairs stage 9 by contact, not closure (M95; `swarm/M95/REVIEW.md` verdict 7).
-- State: unexplained.
+- State: partly explained by M96 (`swarm/M96/result.md`; `swarm/M96/REVIEW.md` verdicts 3-6, 10-11). Off E_T stage 10
+  is empty by an identity: the re-centring identity S v = L F among v(y) and F1..F4 (6cde18ab, exact, ACCEPTED) puts
+  every common zero of F1..F4 into E_T (2755f7f2); F5 never enters, because the top odd level fills the z-free rows
+  (75e0c575). On E_T three functions remain on a curve (margin 2) and no third identity is known: the emptiness there
+  looks generic (heuristic). U12's odd half (28 = 28) is now U38. The first half (stage 9 fails on exceptional sets) is
+  M64's count, unchanged. Not to be carried over as a ledger question: what is left is (i) on E_T, which computation
+  decides (M88, M93). Reopen if two of the three residual functions on E_T vanish together at a point that recurs
+  across primes (test: all rational E_T jets of many slices mod 11, 13, `swarm/M96/result.md` Sec. 9 item 3, about 100
+  core-h on the cluster; check each slice's point count, `swarm/M96/REVIEW.md` Errors 5).
 
 ### U5. No exceptional F_p-point at any prime tested (source: R10 U5)
 
@@ -311,7 +363,12 @@ None carried. The rerun with msolve master and DMTCP that a goal needs (R10 I59)
   F1..F4 alone for (i) at 21 primes (09dced9c, CLAIM), while positive controls are hit.
 - Why it matters: empty, or without rational structure (ca81d136, heuristic)? The answer says what kind of argument
   can close (i).
-- State: unexplained.
+- State: explained for (i) as far as a census can be (M96; `swarm/M96/REVIEW.md` verdict 5). Off E_T an F_p-point of
+  F1..F4 is impossible by an identity (2755f7f2; for M67's CORE10 rows through c6e4bc52, CLAIM). On E_T, about p
+  F_p-points per rational component meet two conditions (the quadruple) or three (all of stage 10): an expected count
+  of order 1/p per prime, so no hit at 21 primes is what the count predicts (heuristic). Overtaken at stage 11 by M88's
+  W11ALL, UNIT with h0, g0, s0 symbolic mod 65521 (CLAIM; `rounds/R11/JOBS.md`). (ii-a)'s half not addressed (I87).
+  Not to be carried over.
 
 ### U28. The stage-10 rows on E_T(R) scale like g^2/|h| (source: R10 U28)
 
@@ -399,5 +456,22 @@ None carried. The rerun with msolve master and DMTCP that a goal needs (R10 I59)
   `swarm/M94/review/ref_ax0cert_50437p.txt`).
 - Why it matters: probably nothing; if q + 4hs -> 0 at every (AX0) stage-9 jet, it would be a second equation of
   M48's exceptional curve (cheap to test at the next certified ends).
-- State: unexplained.
+- State: unexplained. A candidate (M96's referee, `swarm/M96/REVIEW.md` "For the orchestrator"; I85): at g = 0,
+  v = (q + 4hs)(1, -1), and "v in Pi" is closed where rank C stays 26, so a bounded end of E_T at the wall has
+  q + 4hs = 0 or (1, -1) in Pi. If the two certified jets are such ends, (1, -1) lies in Pi there (q + 4hs != 0):
+  test Pi at them (minutes). Class-2 ends (jet poles) are not covered by this argument.
 
+### U38. Stage 9 is square in both sectors, 5 = 5 even and 28 = 28 odd (source: `swarm/M96/result.md` Sec. 5, 7)
+
+- Source: M96 and its referee (`swarm/M96/REVIEW.md` verdict 11); R10 U12 (M64's referee), merged into U2 in round 10.
+- Observation: the four odd directions that enter no stage-9 condition (bcdabf6c, exact) are three level-8 ones
+  killed by the top transfer and one harmonic level-7 one, the odd twin (2h+s) g(Re zeta^7) + s s(Im zeta^7) of the
+  free direction X0 (its stage-8 column is zero and its stage-9 column z-free: exact, the referee's engine); the five
+  free even directions are four level-8 ones and X0 (584ee5f0). So the odd system is effectively square (28 x 28), as
+  the even core is (five equations in five unknowns). M96 reads both equalities as one fact: the non-symmetric
+  stage-9 jets form a family of dimension 3, like the symmetric ones (heuristic).
+- Why it matters: the square odd system is what makes the rigid layer of the Cramer rule exist; a reason for
+  "dimension 3" would say why stage 9 is a finite cover and stage 10 the first excess (U2's first half). Nothing in
+  (i) depends on it.
+- State: unexplained. Of interest for understanding only: carry over only if the user wants the conceptual question
+  kept.

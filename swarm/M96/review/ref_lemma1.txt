@@ -1,0 +1,60 @@
+Thu 26 Nov 10:40:18 EST 2026
+command: swarm/sw run M96 swarm/M96/review/ref_lemma1.py
+background: 2-jet with P, u11; level 3 = particular + kernel (4 invariant a0..a3, 4 odd b0..b3); equations of levels <= 3 hold to first order in the odd coordinates: True (0.0s)
+level-8 symbol factored: 153 unknowns, 176 rows, kernel 13 (0.0s)
+
+(T1) stage-9 columns of the six odd level-8 kernel elements (invariant background: odd coordinates set to 0)
+   s(x^7y)        {'500': '84'}
+   s(x^7y): only odd monomials, and only the z-free ones x^5, x^3y^2, xy^4                           True
+   s(x^5y^3)      {'500': '12', '320': '120'}
+   s(x^5y^3): only odd monomials, and only the z-free ones x^5, x^3y^2, xy^4                         True
+   s(x^3y^5)      {'320': '120', '140': '60'}
+   s(x^3y^5): only odd monomials, and only the z-free ones x^5, x^3y^2, xy^4                         True
+   s(xy^7)        {'140': '420'}
+   s(xy^7): only odd monomials, and only the z-free ones x^5, x^3y^2, xy^4                           True
+   g(Re zeta^8)   {}
+   g(Re zeta^8): only odd monomials, and only the z-free ones x^5, x^3y^2, xy^4                      True
+   kk(Im zeta^7)  {'500': '336*h + 336*s', '320': '-3360*h - 3360*s', '140': '1680*h + 1680*s'}
+   kk(Im zeta^7): only odd monomials, and only the z-free ones x^5, x^3y^2, xy^4                     True
+(T1) the four stream columns are constants of rank 3 on (x^5, x^3y^2, xy^4)                          True
+(T1) kk(Im zeta^7) -> 8(h+s) k_xy = 336 (h+s) Re zeta^5 (H1 at n = 8, odd)                           True
+
+(T2) odd level-7 element g(Re zeta^7), completed through level 8 (invariant background)
+   stage 8: {}
+   stage 9: {'500': '-7392*h*s + 1176*g*s + 672*a3', '320': '47040*h*s - 11760*g*s - 6720*a3', '311': '-6720*s', '140': '-10080*h*s + 5880*g*s + 3360*a3', '131': '6720*s'}
+(T2) stage-8 column zero                                                                             True
+(T2) stage-9 column: odd monomials only; z-type part = -6720 s (x^3yz - xy^3z), nothing at z^>=2     True
+(U12 reading, result.md Sec. 5) the odd twin (2h+s) g(Re zeta^7) + s s(Im zeta^7) of X0: stage-8 column zero, stage-9 column z-free (so, compensated at level 8, a direction that enters no odd condition) True
+
+(T3) derivative of the odd stage-8/9 columns along the even level-7/8 directions (first order in P, u11, b0..b3)
+   g(Im zeta^8): no odd derivative at all                                                            True
+   s(x^8): no odd derivative at all                                                                  True
+   s(x^6y^2): no odd derivative at all                                                               True
+   s(x^4y^4): no odd derivative at all                                                               True
+   s(x^2y^6): no odd derivative at all                                                               True
+   s(y^8): no odd derivative at all                                                                  True
+   kk(Re zeta^7) d/dP  : {'9:500': '-336', '9:320': '3360', '9:140': '-1680'}
+   kk(Re zeta^7) d/dU  : {'9:500': '336', '9:320': '-3360', '9:140': '1680'}
+   kk(Re zeta^7): only d/dP, d/du11, z-free, = -/+ 8 k_xx = -/+ 336 Re zeta^5 (H1: 8(u11 - P) k_xx)  True
+X7 at the invariant background: zero on the z-type rows of stage 9 (it is the free direction, M63/584ee5f0) True
+   X7           d/dP  : {'9:500': '-13440*h*s - 336*g*s - 8064*s^2', '9:320': '80640*h*s + 3360*g*s + 53760*s^2', '9:311': '13440*s', '9:140': '-13440*h*s - 1680*g*s - 13440*s^2', '9:131': '-13440*s'}
+   X7           d/dU  : {'9:500': '16128*h^2 - 2352*h*g + 13104*h*s - 1176*g*s + 1680*s^2', '9:320': '-107520*h^2 + 23520*h*g - 104160*h*s + 11760*g*s - 16800*s^2', '9:311': '13440*h', '9:140': '26880*h^2 - 11760*h*g + 38640*h*s - 5880*g*s + 8400*s^2', '9:131': '-13440*h'}
+   X7           d/db3 : {'9:500': '-672*h - 672*s', '9:320': '6720*h + 6720*s', '9:140': '-3360*h - 3360*s'}
+(T3) D := d M / d X7: stage-8 rows zero; on z-type rows only the columns P, u11, along e_311 - e_131 True
+   row 311 of D (columns P, u11, b0..b3): {'P': '13440*s', 'U': '13440*h', 'b0': '0', 'b1': '0', 'b2': '0', 'b3': '0'}
+   M96 (M40 basis, d7 = (2h+s, -7s, 105s, -105s, 7s, 0)): row 311 = -13440 s on Pp, -13440 h on q11
+(T3) row 311 of D: P : u11 = s : h  (as in M96 up to the scale of the direction)                     True
+
+negative controls (must be rejected)
+control: X7 with the ratio (2h+s) : -2s is not z-type-free at the invariant background               True
+control: the test in_Z rejects D when the columns P, u11 are not allowed on z-type rows              True
+control: the test in_Z rejects D with an extra entry s on row 302                                    True
+control: the test in_Z rejects D with rows 311 + 131 = h in column u11                               True
+control: kk(Re zeta^6) (level 7, T_8 != 0) has no level-8 completion (the solver detects inconsistency) True
+
+ALL CHECKS PASS (0.4s)
+[sw] 32 min since your last sync: update swarm/M96/NOTES.md, then run  swarm/sw sync M96 <TAG> "..."
+
+real	0m0.516s
+user	0m0.449s
+sys	0m0.038s

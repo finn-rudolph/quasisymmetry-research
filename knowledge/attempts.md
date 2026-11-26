@@ -1,4 +1,4 @@
-Last updated 2026-11-26 09:59 by the referee of M94 (Claude Opus 5.5)
+Last updated 2026-11-26 10:49 by the referee of M96 (Claude Opus 5.5)
 
 # Knowledge base: ledger of attempts per open statement
 
@@ -300,6 +300,14 @@ by that explicit set ([[30948700|Theorem 1, container form: (AX)(i) replaced by 
   Scope: M81/ARCS half-arcs with bounded kernel-form point (49 resolved), not E_T(R) as a whole; s, h -> 0 not done.
   Open: Z_0 (F1..F4 on (AX0)'s stage-9 jets; R11 I82), chain chart (I83), s -> 0 (I84). K91; `swarm/M94/result.md`,
   `swarm/M94/REVIEW.md`.
+- M96 (round 11, Fable; exploration; U2 with U5): why stage 10 is empty, as identities among the five stage-10
+  functions. Outcome: the re-centring identity read on the left kernel of C is one identity S v = L F with F1..F4 only
+  ([[6cde18ab|Stratified Cramer rule at invariant stage-9 jets (M96)]], [[75e0c575|Odd system at invariant stage-9
+  jets: level-8 block, free family through Z (M96)]], exact, two engines); common zeros of F1..F4 lie in E_T
+  ([[2755f7f2|Common zeros of F1..F4 on the stage-9 cover lie in E_T (M96)]]), so (i) at stage 10 is three functions on
+  the curve E_T where rank L = 2. Stopped: on E_T no third identity; the two candidate sources (the pitchfork's next
+  order, stage 11's re-centring) act at stages 11-12 (heuristic); three exact E_T jets, M81's sign patterns. Scope: h g
+  s != 0; g = 0 (N1) and s = 0 (N4) predicted, not checked. K71; `swarm/M96/result.md`, `swarm/M96/REVIEW.md`.
 - Guard locus h0 = 0: AXh0 (M27, ran in round 7, stage 10, 65521): no answer in 22 h at 70 GB; M31 H9 (stage 9 on
   h0 = 0, 65521 only): H9i timeout at 5 h 33 min, 68 GB, the (ii-a) parts OOM-killed at 128 GB; M51's h0 = 0 core (41
   equations in 12 unknowns): degree-12 wall at 3 GB; census only (M41); M64's count: functions from stage 7, stage 9

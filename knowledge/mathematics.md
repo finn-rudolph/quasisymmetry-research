@@ -1,4 +1,4 @@
-Last updated 2026-11-26 09:58 by the referee of M94 (Claude Opus 5.5)
+Last updated 2026-11-26 10:50 by the referee of M96 (Claude Opus 5.5)
 
 # Knowledge base: mathematics (approaches and their limits)
 
@@ -287,14 +287,14 @@ Rewrite an entry when its lesson changes; do not append updates.
 - Reopen if: a jet-dependent (Positivstellensatz-type) identity is in hand, or a real structure of the general
   family appears (`rounds/R9/IDEAS.md` I30).
 
-### K71. The stage-10 obstruction of (AX)(i) is explicit at every stage; naming, generating or transporting it does not decide (i)
+### K71. The stage-10 obstruction of (AX)(i) is explicit at every stage; its identities decide (i) off E_T, not on it
 - Lesson: At invariant crossing jets the stage-L conditions are triangular in the z-exponent, and stage 10 is exactly
   five explicit functions on the 536-sheet stage-9 cover, four with jet-independent coefficients
   ([[f306189d|Stage-10 obstruction at invariant crossing jets: five functionals (M63)]]); the image is explicit at
   every stage ([[eaaacfba|Fibre image at invariant crossing jets, every stage L >= 9 (X39)]]), and at general
   axis-type jets the same structure holds with complex constants (pivots W0, sigma, eta, sigma eta; 14 functionals;
   [[eed8cb38|Stage-10 obstruction at general axis-type jets: nine directions, complex pivots, 14 functionals
-  (M66)]]). Five ways to turn the structure into a decision failed:
+  (M66)]]). Five ways to turn the structure into a decision failed, and a sixth decides everything off E_T:
   - the functions (M63): each of CORE10's five informative stage-10 rows (F1, F2 among them) vanishes somewhere on
     the cover (F_p census), so (i) stays the emptiness of a common zero set on a 3-fold: the K63 elimination;
   - the tower (X39): d_x transfers all but one functional off two planes ([[7ba570a5|Line and axis lifts of the frozen
@@ -311,7 +311,15 @@ Rewrite an entry when its lesson changes; do not append updates.
   - one stage up (M74's prior-art check): the odd stage-10 block of M40's model is overdetermined by nine (M66's nine
     odd functionals) and has no jet-independent row in (dP, du11) ([[049269e1|Odd stage-10 block of M40's model
     (M74)]], CLAIM mod p): rank C <= 26 has no stage-10 analogue, so (i) at stage 11 by an identity is closed; what
-    remains is "v in Pi10" over E_T, a 9 x 2 affine system per E_T point (inconsistent at both known ones).
+    remains is "v in Pi10" over E_T, a 9 x 2 affine system per E_T point (inconsistent at both known ones);
+  - the re-centring identity read on the left kernel of C (M96): one identity S v = L F among v(y) and F1..F4, the same
+    on every stratum, with no inverse of M and no rank assumption ([[6cde18ab|Stratified Cramer rule at invariant
+    stage-9 jets (M96)]]); F5 never enters, because the top odd level fills the z-free stage-9 rows
+    ([[75e0c575|Odd system at invariant stage-9 jets: level-8 block, free family through Z (M96)]]). It proves that
+    common zeros of F1..F4 lie in E_T ([[2755f7f2|Common zeros of F1..F4 on the stage-9 cover lie in E_T (M96)]]) and
+    makes (i) at stage 10 three functions on the curve E_T (two combinations of F1..F4 and F5; where rank L = 2). On
+    E_T it gives nothing more, and no third identity is known: the residue looks generic (heuristic; three exact E_T
+    jets, M81's sign patterns). So an identity-type proof of (i) stops at E_T; E_T is where computation decides.
   Use the structure for meaning, small necessary subsystems ((ii-a): five constant-coefficient functionals at every
   s = 0 jet; (i): the four constant-coefficient ones, censused by M67, `attempts.md`), certified pointwise exclusions
   (K21) and counts (K9), not as a decision route. Tools: columns at one stage in seconds
@@ -324,14 +332,17 @@ Rewrite an entry when its lesson changes; do not append updates.
   fibres mod 65521; general axis jets with W0 sigma eta != 0, stages 9-11 (M66; strata at points). Not examined:
   pressure, h = 0, the redundancy of CORE10's 14 rows (Lq, Lq'), the contact derivative with the affine source kept
   (I26); closure at singular fibres only at stage 9 (no condition where the crossing locus has its expected
-  dimension: K72).
+  dimension: K72). M96's identity: all jets with h g s != 0 (exact); g = 0 and s = 0 predicted only (R11 I85, I87);
+  the E_T verdict at three exact points (mod 43, 53, 11) and M81's real points.
 - Evidence: exact (identities over Q in two or three engines: M63 REVIEW verdicts 4-7, X39 REVIEW verdicts 1-6, M66
-  REVIEW verdicts 3-4); proved (the closure lemma, X40 REVIEW verdict 1); CLAIM (census, engine matches, the jump, the
-  fibres: M63 verdicts 8-11, X39 verdict 13, X40 verdicts 2, 6, 7; the odd block one stage up: CHECKS_REVIEW verdicts
-  1-3). Source: `swarm/M63/REVIEW.md` (Errors 3), `swarm/X39/REVIEW.md`, `swarm/X40/REVIEW.md`, `swarm/M66/REVIEW.md`
-  (verdicts 3, 4, 7), `swarm/M74/PRIOR_ART.md`, `rounds/R10/CHECKS_REVIEW.md` (verdicts 1-3); added 2026-11-21 by the
-  referee of M63; rewritten 2026-11-23 by the referee of checks without a lane
-- Reopen if: a relation among the five functions on the cover; a grading from the (transversal degree, z-exponent)
+  REVIEW verdicts 3-4, M96 REVIEW verdicts 1-6); proved (the closure lemma, X40 REVIEW verdict 1); heuristic (M96's
+  "no third layer on E_T", verdict 10); CLAIM (census, engine matches, the jump, the fibres: M63 verdicts 8-11, X39
+  verdict 13, X40 verdicts 2, 6, 7; the odd block one stage up: CHECKS_REVIEW verdicts 1-3). Source:
+  `swarm/M63/REVIEW.md` (Errors 3), `swarm/X39/REVIEW.md`, `swarm/X40/REVIEW.md`, `swarm/M66/REVIEW.md` (verdicts 3, 4,
+  7), `swarm/M74/PRIOR_ART.md`, `rounds/R10/CHECKS_REVIEW.md` (verdicts 1-3), `swarm/M96/REVIEW.md`; added 2026-11-21
+  by the referee of M63; rewritten 2026-11-26 by the referee of M96
+- Reopen if: a relation among the three residual functions on E_T (M96), e.g. a common zero of two of them that recurs
+  across primes; a grading from the (transversal degree, z-exponent)
   structure that lowers the elimination degree on planes (`rounds/R9/IDEAS.md` I18); a source-preserving contact
   computation that isolates F5 off the crossing (I26); a closure exclusion at stage >= 10 at a non-symmetric jet that
   every computed stage admits (K72).

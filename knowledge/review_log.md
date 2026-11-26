@@ -1,4 +1,4 @@
-Last updated 2026-11-26 09:59 by the referee of M94 (Claude Opus 5.5)
+Last updated 2026-11-26 10:49 by the referee of M96 (Claude Opus 5.5)
 
 # Knowledge reviews
 
@@ -694,3 +694,13 @@ touched.
 | INDEX header | - | "next free K90" -> K92 | K90 existed already |
 | attempts.md | A | new line ((AX)(i): M94) | the edge g -> 0 of Route B, where it stopped, scope |
 
+## Referee of M96 (26 Nov)
+
+By the referee of M96 (`swarm/M96/REVIEW.md`; the anatomy of stage 10 of (AX)(i), exploration lane). One row per entry
+touched.
+
+| Entry | File | Action | Reason |
+|---|---|---|---|
+| K71 | M | rewritten (title, a sixth item, Scope, Evidence, Reopen if; index line) | its "naming the obstruction does not decide (i)" is now false off E_T: the identity S v = L F puts every common zero of F1..F4 into E_T (verdicts 3-6); where it stops (E_T, heuristic: verdict 10) is the decision-relevant part |
+| K45 | T | one clause in Scope; index line | the constancy of Pi on the free family now has a reason (the family moves M inside col C, verdicts 1-2), and its failure mode at s = 0 a candidate mechanism |
+| attempts.md | A | new line ((AX)(i): M96) | the identity route of U2, where it stopped (E_T), scope |

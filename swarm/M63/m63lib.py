@@ -235,7 +235,7 @@ class Slice:
         path = os.path.join(WORK, 'sl_%d.ms' % os.getpid())
         self.status, self.orbits = mp.solve_points(polys, vs, p, path)
         for x in os.listdir(WORK):
-            if x.startswith('sl_%d' % os.getpid()):
+            if x.startswith('sl_%d.' % os.getpid()):   # the dot: pid 123 must not delete pid 1234's files (M96 REVIEW, Errors 5)
                 os.remove(os.path.join(WORK, x))
         self.free = list(self.Rd['free'])
         self.e9 = [n for n in self.M10.enames if n.startswith('e9_')]
