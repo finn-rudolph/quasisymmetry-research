@@ -77,7 +77,7 @@ runs (`runs/cal_*.txt`, JSON in `scratch/cal/<tag>/`).
 | W11ALL's core, its line (W3, `-m 300`) | 1 | **W3 10**, x2 19 | W3: g2 7, **g4 5 / 0.12**, g8 8 | non-unit, 15 (deg 34) | W3 g4 (2x) |
 | (ii-a) chart AN, l1 (`-m 300`) | 2 | x1 872 / 5.36, **x2 390 / 2.46** | x2: g2 542 / 1.46, g4 305 / 0.86 | | |
 | (ii-a) chart AN, l2 (plane restricted, `-m 300`) | 2 | x2 393 / 2.46 | x2: g2 544 / 1.46, g4 304 / 0.86, **g8 246 / 0.42** | unf. at 288 s (828 CPU s, deg 59, 4.15 GB) | x2 g8 (1.6x CPU, 5.9x memory vs x2 g1; 3.5x, 13x vs x1 g1) |
-| ET0, s = 2 (WL, `-m 300`) | 2 | WL 563 / 1.00, x2 505 / 1.03 (tie) | WL: **g1 563**, g2 650 / 1.12, g4 819 / 1.27, g8 732 / 1.27; x2: g2 unf. (504 s), g4 674 / 1.00, PENDING | PENDING | g1 |
+| ET0, s = 2 (WL, `-m 300`) | 2 | WL 563 / 1.00, x2 505 / 1.03 (tie) | WL: **g1 563**, g2 650 / 1.12, g4 819 / 1.27, g8 732 / 1.27; x2: g2 unf. (504 s), g4 674 / 1.00, g8 unf. | x2: unf. at 504 s (1294 CPU s) | x2 g1 (505; 1.1x against WL g1) |
 | ET0, (5 + 3t, 2 + 7t) (WP; cluster ETL, 16 threads, `-G g2 -m 300`, `--grid`) | 2 | **WP 1569 / 3.21** (265 s wall), x2 1964 / 3.27 | WP: g2 1719 / 3.24, g4 2625 / 4.10; x2: g2 2766 / 3.02, g4 2860 / 2.46, g8 unf. (795 s) | | WP g1 (lambda* wrong by 1.25x; the guard weight 1.1-1.7x worse) |
 
 Repeats: (ii-a) l1 and l2 gave the same F4 profiles and CPU within 1 % (generic lines give identical profiles, M61);

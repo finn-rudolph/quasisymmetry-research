@@ -1,4 +1,4 @@
-Last updated 2026-11-26 16:19 by lane M104 (Claude Opus 5.5)
+Last updated 2026-11-26 16:35 by lane M104 (Claude Opus 5.5)
 
 # M104 notes
 
@@ -62,6 +62,15 @@ the other systems' lines.
   The guard weight hurts on ET0 on both lines; lambda* = 2 missed by 1.25x on this line (s = 2: tie).
 - ET0 s = 2 (tool, local): WL g8 732; x2 g2 unf. at 504 s, x2 g4 674 / 1.00.
 - result.md drafted (Sec. 0-6, K70 rewrite in Sec. 2); P3 pending.
+
+- **P3 g4 answered (JOBS OUT 11-26 16:35)**: (ii-a)'s chart-AN plane at 65521, x2 g4 (795a9829): `[1]` in 1272 s wall /
+  8522 CPU s / 11.8 GiB (12.4 GB RSS), the completing segment on node4004 (EPYC 9135, master-znver4; the first segment
+  on node5204 was preempted after about 9 min and restarted from scratch), 16 threads, -g 2 -l 44 -m 300; against
+  MPLANE x2 g1 7 h 25 (26511 s F4) / 174419 CPU s / 184 GB (node5203): about 20x in time and CPU, 15x in memory.
+  Largest matrix 81k x 205k at degree 34 against 542k x 594k at 32 (the g4 profile's totals include the partial first
+  segment). The line said 1.3x CPU, 2.9x memory. g8 (30625352) still running.
+- Tool tests `ip` ((i)'s plane restricted to two random lines): x1 g1 = x2 g1 (23 CPU s each line), then x2 g8 and
+  g16 10 (pick x2 g8, 4.6x), x1 g8 14. `z0p` running, then `i` with the final defaults.
 
 ## Dead ends
 

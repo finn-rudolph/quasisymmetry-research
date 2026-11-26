@@ -1,1 +1,27 @@
 == et0s2: cal104.py swarm/M88/scratch/et0/et0_s2_w.ms --par t --guard z --pairs 300 --cap 3.5 --timeout 900 --noguard
+et0_s2_w.ms: 24 equations, prime 65521; unknowns (weight read off) w0:3 w1:2 w2:2 w3:4 w4:3 w5:6 w6:5 w7:8 w8:7 e3_1:1 e3_2:1 e3_3:1 e4_2:3 e4_3:3 e4_4:2 e5_3:5 e5_4:4 e6_4:7 e6_5:6 e7_5:9; parameters ['t']; guards ['z']
+lambda* = 2 (2), set by equation(s) [2, 3, 9, 10, 14, 15, 16]; lambda_c distribution ['1', '1.5', '2']; K = ceil(lambda*) = 2
+guard row 23: guard degree 1, unknown degree 0 (as written), parameter degree 1, 2 terms
+L0 the input: 24 equations, lambda* = 2
+  L0  k=1  g=1   UNIT      wall   168.1  cpu     563   1.00 GB  deg 13   zero 6033    rounds 126
+  L0  k=2  g=1   UNIT      wall   173.0  cpu     505   1.03 GB  deg 23   zero 13765   rounds 282
+stage 1: scale(s) [1, 2] (CPU summed over lines: {1: 563.0, 2: 505.0})
+  L0  k=1  g=2   UNIT      wall   190.9  cpu     650   1.12 GB  deg 14   zero 7254    rounds 156
+  L0  k=1  g=4   UNIT      wall   243.8  cpu     819   1.27 GB  deg 14   zero 8559    rounds 211
+  L0  k=1  g=8   UNIT      wall   213.5  cpu     732   1.27 GB  deg 14   zero 11960   rounds 169
+  L0  k=2  g=2   unfinished wall   504.2  cpu    1385   0.99 GB  deg 24   zero 5765    rounds 2998
+  L0  k=2  g=4   UNIT      wall   226.0  cpu     674   1.00 GB  deg 25   zero 5300    rounds 2798
+  L0  k=2  g=8   unfinished wall   504.3  cpu    1360   0.97 GB  deg 26   zero 4471    rounds 2540
+summary (CPU s summed over 1 line(s); "-" = unfinished on some line):
+  k=1  g=1  563
+  k=1  g=2  650
+  k=1  g=4  819
+  k=1  g=8  732
+  k=2  g=1  505
+  k=2  g=2  -
+  k=2  g=4  674
+  k=2  g=8  -
+PICK: scale 2, guard weight 1 (CPU 505 s; 1.11x against k=1 g=1); lambda* = 2; median unknown weight at the pick 6
+diagnostic: the guard rows dropped (guard weight "infinite"; a [1] here holds on the guard locus too, a non-unit answer under -l 44 is not sound and only says that the guard is needed):
+  L0  k=2  g=inf unfinished wall   504.2  cpu    1294   0.95 GB  deg 26   zero 4085    rounds 2514
+rc=0

@@ -1,0 +1,1 @@
+== z0p: cal104.py swarm/M104/scratch/m97plane/z0_65521_Z0.ms --par hh,ss --guard zg0,zg1 --line random --line random --pairs 2000 --cap 3.5
