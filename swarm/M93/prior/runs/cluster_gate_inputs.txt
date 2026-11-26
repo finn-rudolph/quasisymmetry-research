@@ -1,0 +1,13 @@
+M93 cluster gate (PRIOR_ART.md Sec. 7): inputs written on the workstation with --write-only 1, 2026-11-26 08:26; the cluster must reproduce these sha256 from ../out/M88/T3_65521/core3_65521.pkl
+### swarm/M93/prior/unit3.py <core3_65521.pkl> --w 2,1,3,2,2 --chart 1 --k 3 --write-only 1
+3-parameter core, P(1, w), w = [2, 1, 3, 2, 2], chart nr2 = 1, + tau^4, guard zg (h0) g0 s0 - 1, Kummer [3, 2, 4, 3, 5]: 54 polys in ['s1v', 'nr3', 'ni2', 'ni3', 't', 'u', 'v', 'zg', 'tau']; input sha256 2af763cdaa7d2054 (38372151 bytes)
+WROTE unit3_w21322_nr2_k3.ms sha256 2af763cdaa7d2054f72828668925aad548c9d9eed461d16a8df9d4f5f7d9d0a1
+### swarm/M93/prior/unitedge.py <core3_65521.pkl> --edge s0 --k 8 --write-only 1
+3-parameter core, edge s0 = 0 at finite core coordinates, theta = s0, + theta^9, guard zg t*u - 1, Kummer [3, 2, 4, 3, 5]: 54 polys in ['s1v', 'nr2', 'nr3', 'ni2', 'ni3', 't', 'u', 'zg', 'v']; input sha256 6538d1e2487ee9ca (36844341 bytes)
+WROTE unitedge_s0_k8.ms sha256 6538d1e2487ee9ca1ab799baba938caea7c9f9fda171eafaa2f3e448bf7cf1c4
+### swarm/M93/prior/unitedge.py <core3_65521.pkl> --edge g0 --k 3 --write-only 1
+3-parameter core, edge g0 = 0 at finite core coordinates, theta = g0, + theta^4, guard zg t*v - 1, Kummer [3, 2, 4, 3, 5]: 54 polys in ['s1v', 'nr2', 'nr3', 'ni2', 'ni3', 't', 'v', 'zg', 'u']; input sha256 cee6635e95c3e5e7 (36844341 bytes)
+WROTE unitedge_g0_k3.ms sha256 cee6635e95c3e5e7c6bc1d772ddf8f00d0c89d4a07d6fa303880ddd11b7e0673
+### swarm/M93/prior/unit3.py <core3_65521.pkl> --w 2,1,3,2,2 --chart 4 --k 8 --write-only 1
+3-parameter core, P(1, w), w = [2, 1, 3, 2, 2], chart ni3 = 1, + tau^9, guard zg (h0) g0 s0 - 1, Kummer [3, 2, 4, 3, 5]: 54 polys in ['s1v', 'nr2', 'nr3', 'ni2', 't', 'u', 'v', 'zg', 'tau']; input sha256 3f23a7a63d59a94e (42915451 bytes)
+WROTE unit3_w21322_ni3_k8.ms sha256 3f23a7a63d59a94e5b7e35ef169be4d814b3f86e1459c6d0a28f04c0cb972b1a

@@ -65,6 +65,9 @@ re-tracked half-arcs; `PRIOR_ART.md`, first test (a)-(c)):
    normalisation, the dilation (h, k, g, s) of M60's chart) or that it is not a law. Do not spend long on it.
 6. **The edge s -> 0 with the same method.** Rows there are bimodal, order 0 or 1 (`prior/gedge_mine_cl.txt`). M92
    found bounded E_A ends and escaping ends there. Do the two classes match? Leave h -> 0 to M95, which owns h0 = 0.
+   M95's check (`swarm/M95/PRIOR_ART.md` Sec. 2) is the jet side of this edge: each of the (ii-a) jets on s0 = 0 is
+   the s0 -> 0 limit of exactly one of the 536 sheets (338 of them), and all 536 sheets escape as h0 -> 0 (the C0 jets
+   are their limits). Its heuristic lead: the h0 -> 0 escape may be where U28's 1/|h| comes from (side question 5).
    Parameter infinity is M87's B3 and I76: only if your method applies directly.
 
 ## What is known (pointers)

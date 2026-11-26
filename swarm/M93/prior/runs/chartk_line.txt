@@ -1,0 +1,25 @@
+### 2026-11-26 08:19:42 swarm/M93/prior/chartk.py swarm/M88/scratch/gen3/core3l_65521.pkl --w 2,1,3,2,2 --chart 0 --timeout 500
+line core core3l_65521.pkl (h0, g0, s0) = (3, 2t - 7, 2 + 11t); P(1, w), w = [2, 1, 3, 2, 2]; chart s1v = 1; guard zg * (66*t**2 - 219*t - 42) - 1; Kummer [3, 2, 4, 3, 5]; 53 polys in ['nr2', 'nr3', 'ni2', 'ni3', 't', 'zg', 'tau']; input sha256 ed2671a403fc3084
+DRL basis: BASIS (g2, 51 elements); input sha256 ed2671a403fc3084; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 16.2 s; peak 0.69 GB
+  51 basis elements; least k with tau^k in J over the whole line: 3; dim(J + tau) = 2 (over the line), dim(J + tau + t) = 1 (over t = 0); OK; script sha256 618170591a663245; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.20 GB
+done in 17.9 s
+### 2026-11-26 08:20:00 swarm/M93/prior/chartk.py swarm/M88/scratch/gen3/core3l_65521.pkl --w 2,1,3,2,2 --chart 1 --timeout 500
+line core core3l_65521.pkl (h0, g0, s0) = (3, 2t - 7, 2 + 11t); P(1, w), w = [2, 1, 3, 2, 2]; chart nr2 = 1; guard zg * (66*t**2 - 219*t - 42) - 1; Kummer [3, 2, 4, 3, 5]; 53 polys in ['s1v', 'nr3', 'ni2', 'ni3', 't', 'zg', 'tau']; input sha256 5cba882ef3eb2d2d
+DRL basis: BASIS (g2, 45 elements); input sha256 5cba882ef3eb2d2d; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 8.0 s; peak 0.45 GB
+  45 basis elements; least k with tau^k in J over the whole line: 3; dim(J + tau) = 2 (over the line), dim(J + tau + t) = 1 (over t = 0); OK; script sha256 c674df1ee9f67dde; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.19 GB
+done in 9.7 s
+### 2026-11-26 08:20:10 swarm/M93/prior/chartk.py swarm/M88/scratch/gen3/core3l_65521.pkl --w 2,1,3,2,2 --chart 2 --timeout 500
+line core core3l_65521.pkl (h0, g0, s0) = (3, 2t - 7, 2 + 11t); P(1, w), w = [2, 1, 3, 2, 2]; chart nr3 = 1; guard zg * (66*t**2 - 219*t - 42) - 1; Kummer [3, 2, 4, 3, 5]; 53 polys in ['s1v', 'nr2', 'ni2', 'ni3', 't', 'zg', 'tau']; input sha256 a031f2522356d727
+DRL basis: BASIS (g2, 23 elements); input sha256 a031f2522356d727; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 17.4 s; peak 0.80 GB
+  23 basis elements; least k with tau^k in J over the whole line: 1; dim(J + tau) = 2 (over the line), dim(J + tau + t) = 1 (over t = 0); OK; script sha256 48308f6c9c300f44; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.20 GB
+done in 19.1 s
+### 2026-11-26 08:20:30 swarm/M93/prior/chartk.py swarm/M88/scratch/gen3/core3l_65521.pkl --w 2,1,3,2,2 --chart 3 --timeout 500
+line core core3l_65521.pkl (h0, g0, s0) = (3, 2t - 7, 2 + 11t); P(1, w), w = [2, 1, 3, 2, 2]; chart ni2 = 1; guard zg * (66*t**2 - 219*t - 42) - 1; Kummer [3, 2, 4, 3, 5]; 53 polys in ['s1v', 'nr2', 'nr3', 'ni3', 't', 'zg', 'tau']; input sha256 57a73ab496117f93
+DRL basis: BASIS (g2, 47 elements); input sha256 57a73ab496117f93; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 16.2 s; peak 0.69 GB
+  47 basis elements; least k with tau^k in J over the whole line: 3; dim(J + tau) = 2 (over the line), dim(J + tau + t) = 1 (over t = 0); OK; script sha256 dabce631eba0f446; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.19 GB
+done in 17.9 s
+### 2026-11-26 08:20:48 swarm/M93/prior/chartk.py swarm/M88/scratch/gen3/core3l_65521.pkl --w 2,1,3,2,2 --chart 4 --timeout 500
+line core core3l_65521.pkl (h0, g0, s0) = (3, 2t - 7, 2 + 11t); P(1, w), w = [2, 1, 3, 2, 2]; chart ni3 = 1; guard zg * (66*t**2 - 219*t - 42) - 1; Kummer [3, 2, 4, 3, 5]; 53 polys in ['s1v', 'nr2', 'nr3', 'ni2', 't', 'zg', 'tau']; input sha256 1cc74b2869ea6734
+DRL basis: BASIS (g2, 571 elements); input sha256 1cc74b2869ea6734; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 38.3 s; peak 1.27 GB
+  571 basis elements; least k with tau^k in J over the whole line: 8; dim(J + tau) = 2 (over the line), dim(J + tau + t) = 1 (over t = 0); OK; script sha256 80b80d747d35b921; Singular 4.4.1 /usr/bin/Singular; 0.9 s; peak 0.21 GB
+done in 40.9 s

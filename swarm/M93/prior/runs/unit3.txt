@@ -1,0 +1,12 @@
+### 2026-11-26 08:25:54 swarm/M93/prior/unit3.py swarm/M88/scratch/gen3/core3_65521.pkl --w 2,1,3,2,2 --chart 2 --k 1 --timeout 600 --mem 3.5
+3-parameter core, P(1, w), w = [2, 1, 3, 2, 2], chart nr3 = 1, + tau^2, guard zg (h0) g0 s0 - 1, Kummer [3, 2, 4, 3, 5]: 54 polys in ['s1v', 'nr2', 'ni2', 'ni3', 't', 'u', 'v', 'zg', 'tau']; input sha256 4b3917bdef98c2c1 (41878360 bytes)
+DRL basis: BASIS (g2, 24 elements); input sha256 4b3917bdef98c2c1; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 11.4 s; peak 1.59 GB
+  24 elements, 6016 characters, longest 480 characters
+  tau^1 in Jbar + tau^2: 1 (1 = yes: (T1f) with D = 1 on the whole parameter torus); dim 4; OK; script sha256 6ab4a0ccdd2a1312; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 1.59 GB
+done in 32.1 s
+### 2026-11-26 08:26:26 swarm/M93/prior/unit3.py swarm/M88/scratch/gen3/core3_65521.pkl --w 2,1,3,2,2 --chart 1 --k 3 --fixh0 3 --timeout 600 --mem 3.5
+plane h0 = 3 of the 3-parameter core, P(1, w), w = [2, 1, 3, 2, 2], chart nr2 = 1, + tau^4, guard zg (h0) g0 s0 - 1, Kummer [3, 2, 4, 3, 5]: 54 polys in ['s1v', 'nr3', 'ni2', 'ni3', 'u', 'v', 'zg', 'tau']; input sha256 746205a60573feb0 (13045171 bytes)
+DRL basis: BASIS (g2, 61 elements); input sha256 746205a60573feb0; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 5.5 s; peak 1.23 GB
+  61 elements, 360418 characters, longest 33830 characters
+  tau^3 in Jbar + tau^4: 1 (1 = yes: (T1f) with D = 1 on the whole parameter torus); dim 3; OK; script sha256 9dcfe4a4863db92f; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 1.23 GB
+done in 16.6 s

@@ -1,0 +1,113 @@
+2026-11-26 08:19  start
+== rank_test.py 65521 3 5 7 --max 5
+FIBRE {'p': 65521, 'hgs': [3, 5, 7], 'core': ['k1', 'k2', 'h1', 'g1', 'g2'], 'pending': ['g5', 'k6', 'h6', 'g6', 'k7', 'h7'], 'conditions': 7, 'used': ['k1', 'h1', 'k2', 'g1', 'g2'], 'seconds': 0.3}
+MSOLVE SOLUTIONS (solve, dimension 0, degree 536); input sha256 d5de2ac2f6349ff2; msolve 0.11.0 /usr/bin/msolve; 0.2 s; peak 0.05 GB
+PARAM {'degree': 536, 'n_points': 536, 'variables': ('k1', 'h1', 'k2', 'g1', 'g2')}
+ORBIT_DEGREES [1, 4, 10, 13, 81, 197, 230] multiplicity_total 536 distinct 536
+RATIONAL_POINTS 1
+JET {"r_fib": 37, "r_fa": 37, "r_par": 37, "r_tot": 37, "r_low": 5, "nr2": 2500, "mult": 1, "low": {"k1": 60450, "h1": 51120, "k2": 46518, "g1": 33839, "g2": 37672}}
+== rank_test.py 1009 632 45 269 --max 40
+FIBRE {'p': 1009, 'hgs': [632, 45, 269], 'core': ['k1', 'k2', 'h1', 'g1', 'g2'], 'pending': ['g5', 'k6', 'h6', 'g6', 'k7', 'h7'], 'conditions': 8, 'used': ['k1', 'h1', 'k2', 'g1', 'g2'], 'seconds': 0.3}
+MSOLVE SOLUTIONS (solve, dimension 0, degree 536); input sha256 c46a13f21d3ec024; msolve 0.11.0 /usr/bin/msolve; 0.2 s; peak 0.05 GB
+PARAM {'degree': 536, 'n_points': 535, 'variables': ('k1', 'h1', 'k2', 'g1', 'g2')}
+ORBIT_DEGREES [1, 2, 3, 4, 5, 11, 16, 32, 36, 57, 92, 111, 165] multiplicity_total 536 distinct 535
+RATIONAL_POINTS 1
+JET {"r_fib": 36, "r_fa": 37, "r_par": 37, "r_tot": 37, "r_low": 4, "nr2": 784, "mult": 1, "low": {"k1": 886, "h1": 848, "k2": 82, "g1": 581, "g2": 292}}
+== rank_test.py 53 1 12 17 --max 40
+FIBRE {'p': 53, 'hgs': [1, 12, 17], 'core': ['k1', 'k2', 'h1', 'g1', 'g2'], 'pending': ['g5', 'k6', 'h6', 'g6', 'k7', 'h7'], 'conditions': 7, 'used': ['k1', 'h1', 'k2', 'g1', 'g2'], 'seconds': 0.3}
+MSOLVE SOLUTIONS (solve, dimension 0, degree 536); input sha256 21b3fe4de059b8d0; msolve 0.11.0 /usr/bin/msolve; 0.2 s; peak 0.05 GB
+PARAM {'degree': 536, 'n_points': 535, 'variables': ('k1', 'h1', 'k2', 'g1', 'g2')}
+ORBIT_DEGREES [1, 1, 1, 4, 31, 32, 101, 364] multiplicity_total 536 distinct 535
+RATIONAL_POINTS 3
+JET {"r_fib": 37, "r_fa": 37, "r_par": 37, "r_tot": 37, "r_low": 5, "nr2": 13, "mult": 1, "low": {"k1": 4, "h1": 3, "k2": 48, "g1": 18, "g2": 47}}
+JET {"r_fib": 37, "r_fa": 37, "r_par": 37, "r_tot": 37, "r_low": 5, "nr2": 37, "mult": 1, "low": {"k1": 9, "h1": 36, "k2": 18, "g1": 9, "g2": 42}}
+JET {"r_fib": 36, "r_fa": 37, "r_par": 37, "r_tot": 37, "r_low": 4, "nr2": 8, "mult": 1, "low": {"k1": 14, "h1": 4, "k2": 1, "g1": 44, "g2": 17}}
+== rank_test.py 53 1 3 39 --max 40
+FIBRE {'p': 53, 'hgs': [1, 3, 39], 'core': ['k1', 'k2', 'h1', 'g1', 'g2'], 'pending': ['g5', 'k6', 'h6', 'g6', 'k7', 'h7'], 'conditions': 8, 'used': ['k1', 'h1', 'k2', 'g1', 'g2'], 'seconds': 0.3}
+MSOLVE SOLUTIONS (solve, dimension 0, degree 536); input sha256 ad74859bf9249cd8; msolve 0.11.0 /usr/bin/msolve; 0.2 s; peak 0.05 GB
+PARAM {'degree': 536, 'n_points': 536, 'variables': ('k1', 'h1', 'k2', 'g1', 'g2')}
+ORBIT_DEGREES [1, 2, 13, 17, 18, 235, 250] multiplicity_total 536 distinct 536
+RATIONAL_POINTS 1
+JET {"r_fib": 37, "r_fa": 37, "r_par": 37, "r_tot": 37, "r_low": 5, "nr2": 49, "mult": 1, "low": {"k1": 12, "h1": 27, "k2": 7, "g1": 5, "g2": 40}}
+== rank_test.py 65521 3 5 0 --guard nr2 --max 10
+FIBRE {'p': 65521, 'hgs': [3, 5, 0], 'core': ['k1', 'k2', 'h1', 'h3', 'g1', 'g2'], 'pending': ['g4', 'g5', 'k6', 'h6', 'g6', 'k7', 'h7'], 'conditions': 11, 'used': ['k1', 'h1', 'k2', 'h3', 'g1', 'g2', 'g4'], 'seconds': 0.3}
+MSOLVE SOLUTIONS (solve, dimension 0, degree 338); input sha256 4b48893e37c41a60; msolve 0.11.0 /usr/bin/msolve; 1.1 s; peak 0.05 GB
+PARAM {'degree': 338, 'n_points': 338, 'variables': ('zg0', 'k1', 'h1', 'k2', 'h3', 'g1', 'g2', 'g4')}
+ORBIT_DEGREES [1, 6, 18, 86, 227] multiplicity_total 338 distinct 338
+RATIONAL_POINTS 1
+JET {"r_fib": 37, "r_fa": 37, "r_par": 37, "r_tot": 37, "r_low": 7, "nr2": 28703, "mult": 1, "low": {"k1": 8128, "h1": 49578, "k2": 29973, "h3": 563, "g1": 52743, "g2": 17282, "g4": 54482}}
+== rank_test.py 65521 5 10 0 --guard nr2 --max 10
+FIBRE {'p': 65521, 'hgs': [5, 10, 0], 'core': ['k1', 'k2', 'h1', 'h3', 'g1', 'g2'], 'pending': ['g4', 'g5', 'k6', 'h6', 'g6', 'k7', 'h7'], 'conditions': 11, 'used': ['k1', 'h1', 'k2', 'h3', 'g1', 'g2', 'g4'], 'seconds': 0.3}
+MSOLVE SOLUTIONS (solve, dimension 0, degree 332); input sha256 069ef16cd224be74; msolve 0.11.0 /usr/bin/msolve; 1.1 s; peak 0.05 GB
+PARAM {'degree': 332, 'n_points': 332, 'variables': ('zg0', 'k1', 'h1', 'k2', 'h3', 'g1', 'g2', 'g4')}
+ORBIT_DEGREES [1, 1, 1, 3, 5, 6, 7, 7, 23, 23, 53, 80, 122] multiplicity_total 332 distinct 332
+RATIONAL_POINTS 3
+JET {"r_fib": 37, "r_fa": 37, "r_par": 37, "r_tot": 37, "r_low": 7, "nr2": 36619, "mult": 1, "low": {"k1": 57830, "h1": 50027, "k2": 51819, "h3": 11748, "g1": 33553, "g2": 23264, "g4": 41781}}
+JET {"r_fib": 37, "r_fa": 37, "r_par": 37, "r_tot": 37, "r_low": 7, "nr2": 50882, "mult": 1, "low": {"k1": 29304, "h1": 9496, "k2": 1005, "h3": 64118, "g1": 61472, "g2": 33955, "g4": 2067}}
+JET {"r_fib": 37, "r_fa": 37, "r_par": 37, "r_tot": 37, "r_low": 7, "nr2": 6211, "mult": 1, "low": {"k1": 53125, "h1": 27962, "k2": 26594, "h3": 48336, "g1": 47655, "g2": 33940, "g4": 63}}
+== rank_test.py 65521 12345 6 0 --guard nr2 --max 10
+FIBRE {'p': 65521, 'hgs': [12345, 6, 0], 'core': ['k1', 'k2', 'h1', 'h3', 'g1', 'g2'], 'pending': ['g4', 'g5', 'k6', 'h6', 'g6', 'k7', 'h7'], 'conditions': 11, 'used': ['k1', 'h1', 'k2', 'h3', 'g1', 'g2', 'g4'], 'seconds': 0.3}
+MSOLVE SOLUTIONS (solve, dimension 0, degree 338); input sha256 4181cb28c54a73ac; msolve 0.11.0 /usr/bin/msolve; 1.1 s; peak 0.05 GB
+PARAM {'degree': 338, 'n_points': 338, 'variables': ('zg0', 'k1', 'h1', 'k2', 'h3', 'g1', 'g2', 'g4')}
+ORBIT_DEGREES [64, 274] multiplicity_total 338 distinct 338
+RATIONAL_POINTS 0
+== rank_test.py 65521 0 5 7 --max 5
+FIBRE {'p': 65521, 'hgs': [0, 5, 7], 'core': ['k1', 'k2', 'k3', 'h1', 'h2', 'h3', 'g1', 'g2'], 'pending': ['k4', 'h4', 'k5', 'h5', 'k6', 'h6', 'g6', 'k7', 'h7'], 'conditions': 23, 'used': ['k1', 'h1', 'k2', 'h2', 'k3', 'h3', 'k4', 'h4', 'g1', 'g2'], 'seconds': 0.2}
+MSOLVE UNIT (solve, dimension -1); input sha256 21068c279db12a92; msolve 0.11.0 /usr/bin/msolve; 2.0 s; peak 0.05 GB
+NO CROSSING JET: the crossing conditions generate the unit ideal mod p
+== rank_test.py 65521 0 11 13 --max 5
+FIBRE {'p': 65521, 'hgs': [0, 11, 13], 'core': ['k1', 'k2', 'k3', 'h1', 'h2', 'h3', 'g1', 'g2'], 'pending': ['k4', 'h4', 'k5', 'h5', 'k6', 'h6', 'g6', 'k7', 'h7'], 'conditions': 23, 'used': ['k1', 'h1', 'k2', 'h2', 'k3', 'h3', 'k4', 'h4', 'g1', 'g2'], 'seconds': 0.2}
+MSOLVE UNIT (solve, dimension -1); input sha256 ffc10a93c0a5d696; msolve 0.11.0 /usr/bin/msolve; 2.0 s; peak 0.05 GB
+NO CROSSING JET: the crossing conditions generate the unit ideal mod p
+== rank_test.py 65521 0 1234 4321 --max 5
+FIBRE {'p': 65521, 'hgs': [0, 1234, 4321], 'core': ['k1', 'k2', 'k3', 'h1', 'h2', 'h3', 'g1', 'g2'], 'pending': ['k4', 'h4', 'k5', 'h5', 'k6', 'h6', 'g6', 'k7', 'h7'], 'conditions': 23, 'used': ['k1', 'h1', 'k2', 'h2', 'k3', 'h3', 'k4', 'h4', 'g1', 'g2'], 'seconds': 0.2}
+MSOLVE UNIT (solve, dimension -1); input sha256 1a5d568b38aa72fa; msolve 0.11.0 /usr/bin/msolve; 2.1 s; peak 0.05 GB
+NO CROSSING JET: the crossing conditions generate the unit ideal mod p
+== rank_test.py 1009 0 5 7 --max 5
+FIBRE {'p': 1009, 'hgs': [0, 5, 7], 'core': ['k1', 'k2', 'k3', 'h1', 'h2', 'h3', 'g1', 'g2'], 'pending': ['k4', 'h4', 'k5', 'h5', 'k6', 'h6', 'g6', 'k7', 'h7'], 'conditions': 24, 'used': ['k1', 'h1', 'k2', 'h2', 'k3', 'h3', 'k4', 'h4', 'g1', 'g2'], 'seconds': 0.2}
+MSOLVE UNIT (solve, dimension -1); input sha256 5941f9f86e7e9fcd; msolve 0.11.0 /usr/bin/msolve; 2.1 s; peak 0.05 GB
+NO CROSSING JET: the crossing conditions generate the unit ideal mod p
+== rank_test.py 53 0 46 1 --max 5
+FIBRE {'p': 53, 'hgs': [0, 46, 1], 'core': ['k1', 'k2', 'k3', 'h1', 'h2', 'h3', 'g1', 'g2'], 'pending': ['k4', 'h4', 'k5', 'h5', 'k6', 'h6', 'g6', 'k7', 'h7'], 'conditions': 24, 'used': ['k1', 'h1', 'k2', 'h2', 'k3', 'h3', 'k4', 'h4', 'g1', 'g2'], 'seconds': 0.2}
+MSOLVE SOLUTIONS (solve, dimension 0, degree 1); input sha256 8b0283aea92e8545; msolve 0.11.0 /usr/bin/msolve; 1.9 s; peak 0.04 GB
+PARAM {'degree': 1, 'n_points': 1, 'variables': ('k1', 'h1', 'k2', 'h2', 'k3', 'h3', 'k4', 'h4', 'g1', 'g2')}
+ORBIT_DEGREES [1] multiplicity_total 1 distinct 1
+RATIONAL_POINTS 1
+JET {"r_fib": 36, "r_fa": 37, "r_par": 37, "r_tot": 37, "r_low": 10, "nr2": 51, "mult": 1, "low": {"k1": 5, "h1": 35, "k2": 42, "h2": 39, "k3": 1, "h3": 28, "k4": 36, "h4": 41, "g1": 33, "g2": 36}}
+== rank_test.py 53 0 49 1 --max 5
+FIBRE {'p': 53, 'hgs': [0, 49, 1], 'core': ['k1', 'k2', 'k3', 'h1', 'h2', 'h3', 'g1', 'g2'], 'pending': ['k4', 'h4', 'k5', 'h5', 'k6', 'h6', 'g6', 'k7', 'h7'], 'conditions': 24, 'used': ['k1', 'h1', 'k2', 'h2', 'k3', 'h3', 'k4', 'h4', 'g1', 'g2'], 'seconds': 0.2}
+MSOLVE SOLUTIONS (solve, dimension 0, degree 1); input sha256 11cb685c66b1d703; msolve 0.11.0 /usr/bin/msolve; 18.3 s; peak 0.14 GB
+PARAM {'degree': 1, 'n_points': 1, 'variables': ('k1', 'h1', 'k2', 'h2', 'k3', 'h3', 'k4', 'h4', 'g1', 'g2')}
+ORBIT_DEGREES [1] multiplicity_total 1 distinct 1
+RATIONAL_POINTS 1
+JET {"r_fib": 36, "r_fa": 37, "r_par": 37, "r_tot": 37, "r_low": 10, "nr2": 19, "mult": 1, "low": {"k1": 16, "h1": 2, "k2": 47, "h2": 33, "k3": 2, "h3": 25, "k4": 42, "h4": 44, "g1": 47, "g2": 7}}
+== rank_test.py 53 0 25 2 --max 5
+FIBRE {'p': 53, 'hgs': [0, 25, 2], 'core': ['k1', 'k2', 'k3', 'h1', 'h2', 'h3', 'g1', 'g2'], 'pending': ['k4', 'h4', 'k5', 'h5', 'k6', 'h6', 'g6', 'k7', 'h7'], 'conditions': 24, 'used': ['k1', 'h1', 'k2', 'h2', 'k3', 'h3', 'k4', 'h4', 'g1', 'g2'], 'seconds': 0.2}
+MSOLVE SOLUTIONS (solve, dimension 0, degree 1); input sha256 9cf1e65b18249f70; msolve 0.11.0 /usr/bin/msolve; 1.9 s; peak 0.05 GB
+PARAM {'degree': 1, 'n_points': 1, 'variables': ('k1', 'h1', 'k2', 'h2', 'k3', 'h3', 'k4', 'h4', 'g1', 'g2')}
+ORBIT_DEGREES [1] multiplicity_total 1 distinct 1
+RATIONAL_POINTS 1
+JET {"r_fib": 36, "r_fa": 37, "r_par": 37, "r_tot": 37, "r_low": 10, "nr2": 1, "mult": 1, "low": {"k1": 52, "h1": 12, "k2": 20, "h2": 3, "k3": 35, "h3": 1, "k4": 33, "h4": 22, "g1": 47, "g2": 3}}
+== s0_excess.py 65521 3 5
+FIBRE {'p': 65521, 'hg': [3, 5], 'core': ['k1', 'k2', 'h1', 'h3', 'g1', 'g2'], 'pending': ['g4', 'g5', 'k6', 'h6', 'g6', 'k7', 'h7'], 'used': ['k1', 'h1', 'k2', 'h3', 'g1', 'g2', 'g4'], 'extra_for_nr2_ni2': [], 'free_tops': ['g5', 'k6', 'h6', 'g6', 'k7', 'h7']}
+DIM all {'dim_in_vars': 4, 'plus_free_tops': 10, 'vdim': None, 'seconds': 0.8}
+DIM nr2_0 {'dim_in_vars': 4, 'plus_free_tops': 10, 'vdim': None, 'seconds': 0.0}
+DIM L {'dim_in_vars': 4, 'plus_free_tops': 10, 'vdim': None, 'seconds': 0.0}
+L_INDEPENDENT_SET ['h3', 'g1', 'g2', 'g4']
+L_TRIAL 0 {'degree': 1, 'n_points': 1, 'rational': 1}
+L_JET {"r_fib": 33, "r_fa": 33, "r_par": 34, "r_tot": 34, "nr2": 0, "ni2": 0}
+L_TRIAL 1 {'degree': 1, 'n_points': 1, 'rational': 1}
+L_JET {"r_fib": 33, "r_fa": 33, "r_par": 34, "r_tot": 34, "nr2": 0, "ni2": 0}
+L_TRIAL 2 {'degree': 1, 'n_points': 1, 'rational': 1}
+L_JET {"r_fib": 33, "r_fa": 33, "r_par": 34, "r_tot": 34, "nr2": 0, "ni2": 0}
+L_TRIAL 3 {'degree': 1, 'n_points': 1, 'rational': 1}
+L_JET {"r_fib": 33, "r_fa": 33, "r_par": 34, "r_tot": 34, "nr2": 0, "ni2": 0}
+SECONDS 22.7
+== stage-10 free tops at (3, 5, 7) mod 65521 (M25's engine)
+stage 5 core ['k1', 'k2', 'k3', 'h1', 'h2', 'h3', 'g1', 'g2'] conditions 0 used [] free []
+stage 6 core ['k1', 'k2', 'k3', 'h1', 'h2', 'h3', 'g1', 'g2'] conditions 0 used [] free ['g3', 'k4', 'h4']
+stage 7 core ['k1', 'k2', 'h1', 'h3', 'g1', 'g2'] conditions 0 used [] free ['k4', 'h4', 'g4', 'k5', 'h5']
+stage 8 core ['k1', 'k2', 'h1', 'g1', 'g2'] conditions 0 used [] free ['g4', 'k5', 'h5', 'g5', 'k6', 'h6']
+stage 9 core ['k1', 'k2', 'h1', 'g1', 'g2'] conditions 7 used ['k1', 'h1', 'k2', 'g1', 'g2'] free ['g5', 'k6', 'h6', 'g6', 'k7', 'h7']
+stage 10 core ['k1', 'k2', 'h1', 'g1', 'g2'] conditions 19 used ['k1', 'h1', 'k2', 'g1', 'g2'] free ['g6', 'k7', 'h7', 'g7', 'k8', 'h8']
+2026-11-26 08:21  end

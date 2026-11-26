@@ -1,0 +1,9 @@
+### 2026-11-26 08:25:47 swarm/M93/prior/edgeprimes.py swarm/M88/scratch/gen3/core3_65521.pkl s0 12345,23456
+s0 = 0 at 12345,23456 : 52 nonzero core polys; OK; script sha256 5230ef0a9d4e897c; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 1.23 GB
+[dim 3: nr2,s1v+ni2] [dim 4: nr2^2+25855*s1v-24619*nr2+25122*ni2] 
+### 2026-11-26 08:25:49 swarm/M93/prior/edgeprimes.py swarm/M88/scratch/gen3/core3_65521.pkl h0 23456,34567
+h0 = 0 at 23456,34567 : 52 nonzero core polys; OK; script sha256 499b9dc4093ba351; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 1.23 GB
+[dim 4: s1v*nr2^2+15398*nr2^3+nr2^2*ni2+18357*s1v^2-15932*s1v*nr2+31689*nr2^2-10839*nr2*nr3-29540*s1v*ni2-7828*nr2*ni2+17624*ni2^2+2667*s1v+28868*nr2+13994*nr3+7851*ni2+10526] [dim 4: nr2+15264] [dim 3: nr2,s1v-17891*ni2+8216] 
+### 2026-11-26 08:25:51 swarm/M93/prior/edgeprimes.py swarm/M88/scratch/gen3/core3_65521.pkl g0 12345,34567
+g0 = 0 at 12345,34567 : 52 nonzero core polys; OK; script sha256 8e1cb4ea0e669f2b; Singular 4.4.1 /usr/bin/Singular; 0.5 s; peak 1.23 GB
+[dim 2: nr3-12345*ni2-30230,nr2-17316,s1v+ni2-16308] 

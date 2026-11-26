@@ -1,0 +1,49 @@
+### 2026-11-26 08:21:29 swarm/M93/prior/pedge.py swarm/M88/scratch/gen3/core3_65521.pkl --dir s0 --end zero --at 12345,23456 --timeout 400 --mem 1.6
+core core3_65521.pkl, line s0 = a through ['h0', 'g0'] = 12345,23456 (p = 65521): 52 polys in ['s1v', 'nr2', 'nr3', 'ni2', 'ni3', 'a']; Kummer weights [3, 2, 4, 3, 5]; input sha256 d40488a3e1a14c95
+DRL basis of the line ideal (Kummer form): BASIS (g2, 110 elements); input sha256 d40488a3e1a14c95; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 2.7 s; peak 1.23 GB
+  110 basis elements
+least k with a^k in I: 8; boundary V(I + a) at finite core coordinates: dim 4 (Kummer cover); OK; script sha256 f0035b3d34d739e1; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 1.23 GB
+done in 7.6 s
+### 2026-11-26 08:21:37 swarm/M93/prior/pedge.py swarm/M88/scratch/gen3/core3_65521.pkl --dir g0 --end zero --at 12345,34567 --timeout 400 --mem 1.6
+core core3_65521.pkl, line g0 = a through ['h0', 's0'] = 12345,34567 (p = 65521): 52 polys in ['s1v', 'nr2', 'nr3', 'ni2', 'ni3', 'a']; Kummer weights [3, 2, 4, 3, 5]; input sha256 05e14856f3a16d6e
+DRL basis of the line ideal (Kummer form): BASIS (g2, 24 elements); input sha256 05e14856f3a16d6e; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 1.3 s; peak 1.23 GB
+  24 basis elements
+least k with a^k in I: 3; boundary V(I + a) at finite core coordinates: dim 2 (Kummer cover); OK; script sha256 7d5e55c26c366773; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 1.23 GB
+done in 6.4 s
+### 2026-11-26 08:21:44 swarm/M93/prior/pedge.py swarm/M88/scratch/gen3/core3_65521.pkl --dir h0 --end zero --at 23456,34567 --timeout 400 --mem 1.6
+core core3_65521.pkl, line h0 = a through ['g0', 's0'] = 23456,34567 (p = 65521): 52 polys in ['s1v', 'nr2', 'nr3', 'ni2', 'ni3', 'a']; Kummer weights [3, 2, 4, 3, 5]; input sha256 8438c577bca62c1e
+DRL basis of the line ideal (Kummer form): BASIS (g2, 152 elements); input sha256 8438c577bca62c1e; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 6.2 s; peak 1.23 GB
+  152 basis elements
+least k with a^k in I: 4; boundary V(I + a) at finite core coordinates: dim 4 (Kummer cover); OK; script sha256 312cc73c7ccb63c5; Singular 4.4.1 /usr/bin/Singular; 0.6 s; peak 1.23 GB
+done in 12.2 s
+### 2026-11-26 08:21:56 swarm/M93/prior/pedge.py swarm/M88/scratch/gen3/core3_65521.pkl --dir s0 --end inf --at 12345,23456 --timeout 400 --mem 1.6
+core core3_65521.pkl, line s0 = 1/a through ['h0', 'g0'] = 12345,23456 (p = 65521): 52 polys in ['s1v', 'nr2', 'nr3', 'ni2', 'ni3', 'a']; Kummer weights [3, 2, 4, 3, 5]; input sha256 ffe831cb56da75e5
+DRL basis of the line ideal (Kummer form): UNIT (g2, 1 elements); input sha256 ffe831cb56da75e5; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 20.3 s; peak 1.23 GB
+  the line ideal is (1) already: the edge carries nothing at finite core coordinates (k = 0)
+### 2026-11-26 08:22:22 swarm/M93/prior/pedge.py swarm/M88/scratch/gen3/core3_65521.pkl --dir g0 --end inf --at 12345,34567 --timeout 400 --mem 1.6
+core core3_65521.pkl, line g0 = 1/a through ['h0', 's0'] = 12345,34567 (p = 65521): 52 polys in ['s1v', 'nr2', 'nr3', 'ni2', 'ni3', 'a']; Kummer weights [3, 2, 4, 3, 5]; input sha256 a7b399c93aae2a5d
+DRL basis of the line ideal (Kummer form): UNIT (g2, 1 elements); input sha256 a7b399c93aae2a5d; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 13.4 s; peak 1.23 GB
+  the line ideal is (1) already: the edge carries nothing at finite core coordinates (k = 0)
+### 2026-11-26 08:22:40 swarm/M93/prior/pedge.py swarm/M88/scratch/gen3/core3_65521.pkl --dir h0 --end inf --at 23456,34567 --timeout 400 --mem 1.6
+core core3_65521.pkl, line h0 = 1/a through ['g0', 's0'] = 23456,34567 (p = 65521): 52 polys in ['s1v', 'nr2', 'nr3', 'ni2', 'ni3', 'a']; Kummer weights [3, 2, 4, 3, 5]; input sha256 04fc18ab606a442a
+DRL basis of the line ideal (Kummer form): UNIT (g2, 1 elements); input sha256 04fc18ab606a442a; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 12.8 s; peak 1.23 GB
+  the line ideal is (1) already: the edge carries nothing at finite core coordinates (k = 0)
+### 2026-11-26 08:22:59 swarm/M93/prior/pedge.py swarm/M88/scratch/gen3/core3l_65521.pkl --dir s0 --end zero --at=-2/11 --timeout 400 --mem 3.0
+line edge: t = -2/11 + a; guard zg * (66*a - 243) - 1
+core core3l_65521.pkl, line t = a through ['h0', 'g0', 's0'] = -2/11 (p = 65521): 53 polys in ['s1v', 'nr2', 'nr3', 'ni2', 'ni3', 'zg', 'a']; Kummer weights [3, 2, 4, 3, 5]; input sha256 f166626df34cf174
+DRL basis of the line ideal (Kummer form): BASIS (g2, 135 elements); input sha256 f166626df34cf174; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 3.6 s; peak 0.19 GB
+  135 basis elements
+least k with a^k in I: 8; boundary V(I + a) at finite core coordinates: dim 4 (Kummer cover); OK; script sha256 ad3a6151b5ad644c; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.19 GB
+done in 6.2 s
+### 2026-11-26 08:23:05 swarm/M93/prior/pedge.py swarm/M88/scratch/gen3/core3l_65521.pkl --dir g0 --end zero --at=7/2 --timeout 400 --mem 3.0
+line edge: t = 7/2 + a; guard zg * (66*a + 243) - 1
+core core3l_65521.pkl, line t = a through ['h0', 'g0', 's0'] = 7/2 (p = 65521): 53 polys in ['s1v', 'nr2', 'nr3', 'ni2', 'ni3', 'zg', 'a']; Kummer weights [3, 2, 4, 3, 5]; input sha256 d71a96c29ff848e4
+DRL basis of the line ideal (Kummer form): BASIS (g2, 26 elements); input sha256 d71a96c29ff848e4; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 2.0 s; peak 0.21 GB
+  26 basis elements
+least k with a^k in I: 3; boundary V(I + a) at finite core coordinates: dim 2 (Kummer cover); OK; script sha256 4473bb88a3872fcb; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.21 GB
+done in 4.7 s
+### 2026-11-26 08:23:10 swarm/M93/prior/pedge.py swarm/M88/scratch/gen3/core3l_65521.pkl --dir t --end inf --at=inf --timeout 400 --mem 3.0
+line edge: t = 1/a; guard zg * (-42*a**2 - 219*a + 66) - 1
+core core3l_65521.pkl, line t = 1/a through ['h0', 'g0', 's0'] = inf (p = 65521): 53 polys in ['s1v', 'nr2', 'nr3', 'ni2', 'ni3', 'zg', 'a']; Kummer weights [3, 2, 4, 3, 5]; input sha256 86801e844d2abf7d
+DRL basis of the line ideal (Kummer form): UNIT (g2, 1 elements); input sha256 86801e844d2abf7d; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 155.2 s; peak 2.04 GB
+  the line ideal is (1) already: the edge carries nothing at finite core coordinates (k = 0)
