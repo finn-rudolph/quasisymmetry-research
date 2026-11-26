@@ -1,0 +1,51 @@
+F4 profile of w11h3_65519_x2g2.ms.log (bins of 60 s of F4 real time; a new bin at each new maximal degree)
+   t_real  rounds  deg           sel     pairs  pairs_mx      largest matrix      new     zero
+        0       1   17-17          2        51        51        4 x 638             0        2
+        0       1   19-19          3        49        49       12 x 1179            1        2
+        0       3   19-20          4        50        50      313 x 2228            2        2
+        0       1   21-21          3        49        49       37 x 2170            1        2
+        0       1   22-22          5        48        48      624 x 4148            4        1
+        0       3   22-23          5        62        62      366 x 4620            3        2
+        0      11   22-24         35       116       117     1512 x 7919           27        8
+        0       6   24-25         31       163       163     2040 x 11785          20       11
+        0       4   25-26         38       218       218     3453 x 14911          20       18
+        0       8   26-27        113       363       363     6349 x 25283          69       44
+        1      39   25-28        474       873       875     9539 x 33317         255      219
+        6      54   25-29       1188      2389      2389    17538 x 49544         636      553
+       18      65   27-30       2057      4513      4513    27625 x 67941         938     1123
+       78     133   27-31       4433      9922      9934    32307 x 74725        2580     1855
+      137      54   28-31       4417     18051     18051    35753 x 75068        2897     1529
+      197      37   29-30       6362     27429     27429    36651 x 75272        3916     2446
+      257      35   26-30      10293     32006     34412    34191 x 69768       10246       47
+      291      80    2-26      19604     12898     31246    11703 x 32568       19521       83
+totals: 536 rounds, 49067 pairs selected, 41136 new, 7947 zero reductions, F4 real 291 s, cpu 1906 s, max degree 31
+largest matrix: 36651 x 75272 at degree 30, F4 real time 159 s
+reduce final basis        1 x 1         100.00%        1 new       0 zero         0.03 | 0.03
+---------------- TIMINGS ----------------
+overall(elapsed)      290.93 sec
+overall(cpu)         1905.88 sec
+select                  7.14 sec   2.5%
+symbolic prep.         31.56 sec  10.8%
+update                 11.55 sec   4.0%
+convert                 8.46 sec   2.9%
+linear algebra        231.05 sec  79.4%
+reduce gb               0.00 sec   0.0%
+-----------------------------------------
+---------- COMPUTATIONAL DATA -----------
+size of basis                     1
+#terms in basis                   1
+#pairs reduced                49067
+#GM criterion             848101970
+#redundant elements           41186
+#rows reduced                 98167
+#zero reductions               7947
+max. matrix data              36651 x 75272 (10.522%)
+max. symbolic hash table size  2^21
+max. basis hash table size     2^18
+-----------------------------------------
+Grobner basis has a single element
+No solution
+------------------------------------------------------------------------------------
+msolve computation time     291.28 sec (elapsed) / 1906.22 sec (cpu)
+msolve output time            0.02 sec (elapsed) /  0.00 sec (cpu)
+msolve overall time         291.31 sec (elapsed) / 1906.22 sec (cpu)

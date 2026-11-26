@@ -1,0 +1,46 @@
+F4 profile of w11h3_65521_x1g4.ms.log (bins of 60 s of F4 real time; a new bin at each new maximal degree)
+   t_real  rounds  deg           sel     pairs  pairs_mx      largest matrix      new     zero
+        0       1   11-11          2        53        53        5 x 707             0        2
+        0       1   12-12          2        51        51       10 x 1148            0        2
+        0       1   13-13          5        49        49       30 x 1893            2        3
+        0       1   14-14          7        52        52      211 x 3879            6        1
+        0       3   15-15         11        82        82      232 x 5547            9        2
+        0       1   16-16         15        83        83      889 x 9537           11        4
+        0       3   17-17         42       178       178     1333 x 13165          24       18
+        0      21   14-18        246       436       436     2892 x 20475         141      105
+        1      31   15-19        723      1545      1545     5402 x 30304         417      308
+        8      41   16-20       2118      4413      4413    10132 x 43764        1094     1025
+       68     226   16-21      12246     12993     13004    18194 x 52867        5373     6923
+      128      42   17-20      12019     24210     27695    17456 x 45779       11750      292
+      136      78    3-17       9248      9063     23935     4059 x 16022        8000     1262
+totals: 450 rounds, 36684 pairs selected, 26827 new, 9947 zero reductions, F4 real 136 s, cpu 904 s, max degree 21
+largest matrix: 18194 x 52867 at degree 21, F4 real time 53 s
+reduce final basis        1 x 1         100.00%        1 new       0 zero         0.02 | 0.02
+---------------- TIMINGS ----------------
+overall(elapsed)      135.81 sec
+overall(cpu)          903.68 sec
+select                  4.01 sec   3.0%
+symbolic prep.         15.36 sec  11.3%
+update                  5.55 sec   4.1%
+convert                 4.37 sec   3.2%
+linear algebra        106.16 sec  78.2%
+reduce gb               0.00 sec   0.0%
+-----------------------------------------
+---------- COMPUTATIONAL DATA -----------
+size of basis                     1
+#terms in basis                   1
+#pairs reduced                36684
+#GM criterion             361154455
+#redundant elements           26877
+#rows reduced                 73549
+#zero reductions               9947
+max. matrix data              18194 x 52867 (17.273%)
+max. symbolic hash table size  2^18
+max. basis hash table size     2^17
+-----------------------------------------
+Grobner basis has a single element
+No solution
+------------------------------------------------------------------------------------
+msolve computation time     136.17 sec (elapsed) / 904.04 sec (cpu)
+msolve output time            0.00 sec (elapsed) /  0.00 sec (cpu)
+msolve overall time         136.17 sec (elapsed) / 904.04 sec (cpu)
