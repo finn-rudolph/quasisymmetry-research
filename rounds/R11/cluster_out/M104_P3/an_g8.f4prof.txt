@@ -1,0 +1,53 @@
+F4 profile of an_g8.log (bins of 1800 s of F4 real time; a new bin at each new maximal degree)
+   t_real  rounds  deg           sel     pairs  pairs_mx      largest matrix      new     zero
+# == segment 0: launch on node5106 2026-11-26T15:59:07-05:00
+        0       1   17-17          3        23        23        6 x 480             1        2
+        0       1   21-21          1        23        23       33 x 1503            1        0
+        0       1   23-23          1        23        23       73 x 2635            1        0
+        0       2   24-24          7        29        29      125 x 3102            4        3
+        0       2   25-25          4        38        38      193 x 4534            3        1
+        0       1   26-26          7        40        40      529 x 11144           4        3
+        0       2   27-27         11        62        62     1024 x 16780           8        3
+        0       3   28-28         18        86        86     1369 x 17393          16        2
+        0       2   29-29         30       138       138     2562 x 26516          18       12
+        0      11   16-30         66       176       176     2716 x 27624          33       33
+        0       8   18-31         63       258       264     5896 x 43834          43       20
+        0       5   31-32        119       514       514     8661 x 58996          76       43
+        1      20   19-33        215       847       847    12838 x 75948         114      101
+        3     112   20-34       1134      1482      1503    22666 x 109044        485      650
+      101    1100   21-35      22193      7626      7626    59146 x 171359       7218    15055
+      188     289   27-36       5871     11064     11064    79937 x 208198       1897     3989
+     1336    1442   23-37      46607     30497     30497   140911 x 272662      15014    32151
+     3136    1461   24-38      54362     41490     46188   153310 x 282109      18796    35691
+     3948     679    2-34      66662     36985     64061    72376 x 152585      58194     8639
+totals: 5142 rounds, 197374 pairs selected, 101926 new, 96398 zero reductions, F4 real 3948 s, cpu 26935 s, max degree 38
+largest matrix: 153310 x 282109 at degree 38, F4 real time 2384 s
+reduce final basis        1 x 1         100.00%        1 new       0 zero         0.11 | 0.11
+---------------- TIMINGS ----------------
+overall(elapsed)     3948.08 sec
+overall(cpu)        26935.17 sec
+select                 87.23 sec   2.2%
+symbolic prep.        839.52 sec  21.3%
+update                108.50 sec   2.7%
+convert                91.49 sec   2.3%
+linear algebra       2768.41 sec  70.1%
+reduce gb               0.00 sec   0.0%
+-----------------------------------------
+---------- COMPUTATIONAL DATA -----------
+size of basis                     1
+#terms in basis                   1
+#pairs reduced               197374
+#GM criterion            5196616050
+#redundant elements          101949
+#rows reduced                396649
+#zero reductions              96398
+max. matrix data             153310 x 282109 (4.100%)
+max. symbolic hash table size  2^26
+max. basis hash table size     2^19
+-----------------------------------------
+Grobner basis has a single element
+No solution
+------------------------------------------------------------------------------------
+msolve computation time    3948.16 sec (elapsed) / 26935.25 sec (cpu)
+msolve output time            0.00 sec (elapsed) /  0.00 sec (cpu)
+msolve overall time        3948.16 sec (elapsed) / 26935.25 sec (cpu)

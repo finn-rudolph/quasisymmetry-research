@@ -1,0 +1,21 @@
+cluster_out.py copy of job 30625352 (request M104/P3), 11-26 17:07 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30625352|M104-p3-g8|mit_preemptable|COMPLETED|0:0|01:05:54|2-00:00:00|2026-11-26T15:59:04|2026-11-26T17:04:58|0|node5106|16|192G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/M104/P3_65521/an_g8.slurm.out
+30625352.batch|batch||COMPLETED|0:0|01:05:54||2026-11-26T15:59:04|2026-11-26T17:04:58||node5106|16||22677756K||
+30625352.extern|extern||COMPLETED|0:0|01:05:54||2026-11-26T15:59:04|2026-11-26T17:04:58||node5106|16||||
+
+== Slurm log an_g8.slurm.out (750 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/M104/P3_65521/an_g8.slurm.out
+host node5106 job 30625352 segment 0 start 2026-11-26T15:59:07-05:00 cpus 16 build master-znver4 OMP_WAIT_POLICY=PASSIVE
+binary /orcd~ sha256 079957cf7dd9
+cpu: AMD EPYC 9135 16-Core Processor | flags 84bf6466cf9a
+9492698d2810f6d62091fa6bfeb5c76b4c7f9ffea6b0922697ebfc50e4549d43  ../out/M104/P3_65521/iiaW_65521_AN_x2g8.ms
+h0,g0,a2v,a3v,s1v,nr2,nr3,zt
+65521
+cmd: /orcd~ -f ../out/M104/P3_65521/iiaW_65521_AN_x2g8.ms -o ../out/M104/P3_65521/an_g8.answer -t 16 -v 2 -g 2 -l 44 -m 300 (checkpoint every 10800s)
+rc=0 end 2026-11-26T17:04:58-05:00
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:05:48
+	Maximum resident set size (kbytes): 22516696
+[1]:
+
