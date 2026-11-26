@@ -1,0 +1,22 @@
+cluster_out.py copy of job 30641389 (request X43/PLANEBOUND), 11-26 18:48 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30641389|X43-pb-Z2-g4|mit_preemptable|COMPLETED|0:0|00:07:31|2-00:00:00|2026-11-26T18:37:27|2026-11-26T18:44:58|0|node2111|16|128G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X43/PLANEBOUND/Z2_g4/job.slurm.out
+30641389.batch|batch||COMPLETED|0:0|00:07:31||2026-11-26T18:37:27|2026-11-26T18:44:58||node2111|16||43532296K||
+30641389.extern|extern||COMPLETED|0:0|00:07:32||2026-11-26T18:37:27|2026-11-26T18:44:59||node2111|16||||
+
+== Slurm log job.slurm.out (1719 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X43/PLANEBOUND/Z2_g4/job.slurm.out
+host node2111 job 30641389 restart 0 start 2026-11-26T18:37:53-05:00 checkout b405c70b+dirty: export OMP_WAIT_POLICY=PASSIVE; python -B swarm/X43/cluster/job.py Z2 4 ../out/X43/PLANEBOUND/Z2_g4 --threads 16 --memory 115
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+CHART {"spec": "plane", "chart": "N", "p": 65521, "stage": 10, "dropped": [["a6v", "c17"]], "eliminated": [["a4v", "c2"], ["a5v", "c12"]], "n17": "drop", "N17": null, "n_all": 23, "kept": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22], "kept_labels": ["c0", "c1", "c3", "c4", "c5", "c6", "c8", "c9", "c10", "c11", "c13", "c14", "c15", "c16", "c18", "c19", "c20", "c21", "c22", "c23", "c24", "c25", "c26"], "all": null, "path": "~/orcd/scratch/orch/out/X43/PLANEBOUND/Z2_g4/plane.ms", "line": "", "wlin": "", "variables": ["h0", "g0", "a2v", "a3v", "s1v", "nr2", "nr3", "zt"], "n": 23, "max_terms": 9374, "degrees": [12, 12, 13, 13, 16, 18, 18, 18, 18, 18, 19, 19, 19, 19, 20, 21, 23, 23, 24, 24, 24, 25, 25], "target": "8*h0^2*g0*nr2 + h0*g0^2*nr2", "bytes": 2151103, "sha256": "ea0af13d576a0cef7b3d45c76e592291fc5cec2cf07b23466c08ef03d0d45fbf", "seconds": 4.3}
+Z2 J 2 theta T localize ['U', 'Y'] Z2_cert_g4.ms 5d95b44cff950d74124cf25a6f3f1389d736cd97920da190c840ba4700b82dd9
+BASIS (g2, 261 elements); input sha256 5d95b44cff950d74; msolve 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve; 414.1 s; peak 41.25 GB
+CONTRACT Z2_cert_g4.ms 5d95b44cff950d74124cf25a6f3f1389d736cd97920da190c840ba4700b82dd9 theta^k (T)^1 time 0.6 rss_KiB 66576 ok True 
+GEN h0^2+28080*h0*g0+7800
+MEM 1
+FAC 28080 MULT 1
+FAC 21838*h0^2+h0*g0-18200 MULT 1
+COUNT 1
+rc=0 end 2026-11-26T18:44:58-05:00
+
