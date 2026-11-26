@@ -1,0 +1,7 @@
+# swarm/sw run M97 swarm/M97/modelJ_line.py 3 7 (2026-11-26 12:2x, M97): M48 model J stage-9 core (cache core9_sym_p65521.out) on h-lines, guards s g1; M40 side: gen_z0.py --h0 H --tests A + msolve solve (runs/calib_line_h3.txt; h = 7: 92.8 s, 2311 points; eval_s1: F1..F4, kappa_6, e3_3 zero at 0 of 2311)
+model J, h = 3, p = 65521: dimension 0, 2311 points (with multiplicity) (15.2s)
+   distinct points: 2311; added variable: False
+   M40 (scratch/line, z0_65521_A_h3.ms.answer; eliminant in ss): eliminants in s equal (monic): True
+model J, h = 7, p = 65521: dimension 0, 2311 points (with multiplicity) (15.7s)
+   distinct points: 2311; added variable: False
+   M40 (scratch/line, z0_65521_A_h7.ms.answer; eliminant in ss): eliminants in s equal (monic): True

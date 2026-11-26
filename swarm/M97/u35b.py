@@ -10,7 +10,7 @@ composing with the constant-pivot substitution of M40's stage-9 model (reduce_ev
 of P3 o esub, and (2) at g = 0, P3 and P5 on (AX0)'s stage-9 curve: carried through prior/z0lib.py's eliminations
 and evaluated at the 2311 points of the h-line h = 3 (msolve's parametrisation, scratch/line).  Exact mod p.
 usage: swarm/sw run M97 swarm/M97/u35b.py P [LINE.answer PKL]
-Last updated 2026-11-26 12:10 by M97 (Claude Opus 5.5)
+Last updated 2026-11-26 12:35 by M97 (Claude Opus 5.5)
 """
 import sys, os, time
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -55,9 +55,14 @@ for lab, P in polys_in(ctx).items():
     for m in Q.monoms():
         parts[m[ig]] = parts.get(m[ig], 0) + 1
     Q0 = ctx.from_dict({m: c for m, c in Q.to_dict().items() if m[ig] == 0})
-    print('(1) %s o esub: %s; g-powers (terms) %s; at g = 0: %s' % (lab, 'ZERO' if Q.is_zero() else '%d terms' % len(Q),
+    print('(1) %s o esub: %s, variables %s; g-powers (terms) %s; at g = 0: %s' % (lab, 'ZERO' if Q.is_zero() else
+          '%d terms' % len(Q), [n for n, d in zip(names, Q.degrees()) if d],
           dict(sorted(parts.items())), 'zero' if Q0.is_zero() else '%d terms, variables %s'
           % (len(Q0), [n for n, d in zip(names, Q0.degrees()) if d])), flush=True)
+    if lab == 'P3':
+        E = low[(5, (0, 1, 0))]
+        print('    the full row E_5(0,1,0) (g symbolic): %d terms, variables %s; E + 4 P3 = %s' % (len(E),
+              [n for n, d in zip(names, E.degrees()) if d], E + 4 * P))
     # is P (before substitution) one of the rows, up to a factor?  compare with the rows of stage <= 6
     for key, f in low.items():
         if key[0] <= 6:

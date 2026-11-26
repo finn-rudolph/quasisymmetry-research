@@ -5,7 +5,7 @@ Model56 Newton, float64): along the final approach of each half-arc to g = 0, ka
 least-squares line in g through the points with |g| < 2e-4 (the value AT the end, not at the last arc point: h and s
 still move along the arc; K91, the orchestrator's note of 26 Nov).  Numerical (float64).
 usage: swarm/sw run M97 swarm/M97/kap6_ends.py swarm/M97/runs/kap6_ends_list.txt
-Last updated 2026-11-26 12:25 by M97 (Claude Opus 5.5)
+Last updated 2026-11-26 12:10 by M97 (Claude Opus 5.5)
 """
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -63,15 +63,35 @@ def main():
             d, s1, s2 = C2.defect(M, yy.copy(), h, ss, hi)
             rec.append((gg, h, ss, kap, abs(yy[ix['e5_1']]), s2, abs(3 * e30 - e32) + abs(2 * (h - ss) * e33)
                         + abs(h * h * (h - ss))))
+        uniq = {}
+        for r in rec:                          # the tracker can repeat a point (it stalls): one record per g
+            uniq.setdefault(round(r[0], 12), r)
+        rec = sorted(uniq.values(), key=lambda r: -abs(r[0]))
         if len(rec) < 2:
-            print('%6d %-5s | too few polished points (%d)' % (idx, dn, len(rec)), flush=True)
+            print('%6d %-5s | too few distinct polished points (%d)%s' % (idx, dn, len(rec), '' if not rec else
+                  ': g %+.3e h %.6f s %+.6f kappa_6 %+.6e (term scale 120 x %.3e) |e5_1| %.3e sigma13/sigma1 %.1e'
+                  % (rec[0][0], rec[0][1], rec[0][2], rec[0][3], rec[0][6], rec[0][4], rec[0][5])), flush=True)
             continue
         print('%6d %-5s | %d points, |g| %.1e..%.1e' % (idx, dn, len(rec), abs(rec[0][0]), abs(rec[-1][0])), flush=True)
-        for r in rec[-4:]:
-            print('     g %+.3e  h %.6f  s %+.6f  kappa_6 %+.6e  (term scale 120 x %.3e)  |e5_1| %.3e  sigma13/sigma1 %.1e'
-                  % (r[0], r[1], r[2], r[3], r[6], r[4], r[5]), flush=True)
-        sel = [r for r in rec if abs(r[0]) < 2e-4] or rec[-3:]
-        if len(sel) >= 2:
+        lg = np.log10([abs(r[0]) for r in rec])
+        pick = sorted({int(np.argmin(np.abs(lg - t))) for t in np.linspace(lg[0], lg[-1], 6)})
+        for k in pick:
+            r = rec[k]
+            print('     g %+.3e  h %.6f  s %+.6f  kappa_6 %+.6e  kappa_6/(120 x term scale) %+.2e  kappa_6/g %+.3e  '
+                  '|e5_1| %.3e  sigma13/sigma1 %.1e' % (r[0], r[1], r[2], r[3], r[3] / (120 * r[6]), r[3] / r[0], r[4],
+                                                      r[5]), flush=True)
+        sel = [r for r in rec if abs(r[0]) < 2e-4]
+        if len(sel) < 3:
+            sel = rec[-3:]
+        span = max(abs(r[0]) for r in sel) / min(abs(r[0]) for r in sel)
+        dk = np.polyfit(np.log10([abs(r[0]) for r in rec[-min(len(rec), 8):]]),
+                        np.log10([abs(r[3]) for r in rec[-min(len(rec), 8):]]), 1)[0] if len(rec) >= 3 else float('nan')
+        print('     slope of log|kappa_6| against log|g| over the last points: %+.2f (1: kappa_6 ~ g; 0: kappa_6 -> const)'
+              % dk, flush=True)
+        if span < 3:
+            print('     no extrapolation: the last points span |g| by a factor %.2f only (the tracker stalls)' % span,
+                  flush=True)
+        else:
             A = np.vstack([[r[0] for r in sel], np.ones(len(sel))]).T
             c = np.linalg.lstsq(A, np.array([r[3] for r in sel]), rcond=None)[0]
             ch = np.linalg.lstsq(A, np.array([r[1] for r in sel]), rcond=None)[0]

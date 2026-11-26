@@ -1,0 +1,8 @@
+# swarm/sw run M97 swarm/M97/z0_census.py --p 101 --h0 10-13 --pkl swarm/M97/scratch/z0_101.pkl --threads 4 (11-26 12:2x, workstation); agrees with the prior's orbit-based z0_lines.py (prior/z0_lines_p101_h1-25.txt: h0=10 2298 points, h0=11 one F3 zero)
+z0_census: p = 101, h0 = 10..13, core and F1..F4 loaded (4.7s)
+h0    10: 2298 points; zeros F1..F4 [0, 0, 0, 0] kappa_6 0 e3_3 0; two of F1..F4: 0; all four: 0 (93s)
+h0    11: 2311 points; zeros F1..F4 [0, 0, 1, 0] kappa_6 0 e3_3 0; two of F1..F4: 0; all four: 0 (93s)
+h0    12: 2311 points; zeros F1..F4 [0, 0, 0, 0] kappa_6 0 e3_3 0; two of F1..F4: 0; all four: 0 (93s)
+h0    13: 2311 points; zeros F1..F4 [0, 0, 0, 0] kappa_6 0 e3_3 0; two of F1..F4: 0; all four: 0 (94s)
+z0_census: p = 101, h0 = 10..13: 4 lines, 9231 points, 0 without answer; zeros of F1..F4, kappa_6, e3_3: [0, 0, 1, 0, 0, 0]; points with two of F1..F4 zero: 0; with all four: 0 (378s)
+

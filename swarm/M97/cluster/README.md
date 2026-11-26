@@ -1,4 +1,4 @@
-Last updated 2026-11-26 11:33 by M97 (Claude Opus 5.5)
+Last updated 2026-11-26 12:17 by M97 (Claude Opus 5.5)
 
 # M97 cluster requests
 
@@ -28,6 +28,17 @@ squared): F1F2 8.0 s, Z0 7.8 s, 1.5 GB each. The curve itself on that line: 2311
 none with any of F1..F4 zero (`eval_s1.py`). The plane is the second parameter: other planes of (AX) cost 90-470x a
 line in time and 20-60x in memory (M88 T1, M61's IIA10W), i.e. perhaps 0.5-2 h and 20-60 GB here, but that is a
 guess (heuristic): the plane forms exceeded 3 GB within 85 s locally.
+
+## Scheduling under the memory limit (26 Nov 12:17, after Z0 65521 OOM at 128G in degree 18)
+
+Ranking for the 380G slots: (1) Z0_w2 at 65521 and Z0 at 65521 (the two forms of the deliverable, to learn which one
+progresses: both were [1] on the h = 3 line, the weighted 1.8x faster); (2) the 65519 twin of whichever reaches a
+higher degree first (or both, if room); (3) the F1F2 forms last (F1F2 contains fewer equations: if Z0 does not fit,
+F1F2 is unlikely to fit better). Keep Z0C's F1 job (the zero-dimensional route S1 = C n {F1 = 0}) running: if it
+finishes, eval_s1.py decides Z_0 at that prime without any plane. Not requested: Singular over F_p(h) (h-lines over
+F_p(h)): it gives only "no common zero for all but finitely many h" without the list of exceptional h (Singular does
+not log the denominators it divides by), and its coefficient growth is likely worse than the plane; the S1 route is
+the complete zero-dimensional alternative. The cheap fallback is the census Z0CEN below (K54 reading).
 
 ## Z0GEN
 
@@ -136,3 +147,26 @@ if memory allows, run both at once (unknown which one finishes first).
 
 **Resources, answers.** As Z0P. **Priority.** Medium-high: after Z0P's Z0 jobs; if only four 128G jobs fit, take
 Z0 and Z0_w2 at both primes, then the two F1F2 forms.
+
+## Z0CEN (fallback: h-line census at small primes, K54)
+
+**What.** `swarm/M97/z0_census.py`: for every h0 in 1..p-1 the core at h = h0 (s an unknown, guards s and kappa_6) in
+msolve's solve mode, then F1..F4, kappa_6, e3_3 on all its points over the closure of F_p at once (gcd with the
+eliminant; the parametrisation is checked against the core and the guard equations first). One job per prime; it
+builds its own pickle (`prior/z0_build.py`, 35 s).
+
+    for P in 101 103 107 109 113 127 131 137 139 149 151 157 163 167 173; do
+      OUT=../out/M97/Z0CEN_$P; mkdir -p $OUT
+      sbatch -p mit_preemptable -c 4 --mem=8G -t 12:00:00 -J M97-z0cen-$P -o $OUT/z0cen.slurm.out \
+        swarm/ORCH/cluster/shell_job.sbatch M97 "python -B swarm/M97/z0_census.py --p $P --out $OUT --threads 4"
+    done
+
+**Resources.** 15 jobs x 4 cores, 8 GB, 12 h (a line takes 93 s at 4 threads and 2-4 GB at p = 101 on the workstation, runs/census_test_p101.txt, which agrees
+with the prior check's orbit-based z0_lines.py;
+p - 1 lines per job: 2-4 h). mit_preemptable; a preempted job simply reruns (no state). **Answer and meaning.** The
+last line of each log is the tally: "points with all four: 0" at every prime = no Galois orbit of Z_0 with an
+F_p-rational h at any of the 15 primes (evidence, CLAIM census; K54: an orbit is seen at a positive share of primes);
+single zeros of F_i at the expected rate are the positive control. A line "all four: k > 0" = a candidate common zero:
+tell me at once (I verify it in a second engine). Exit 3 = a line without answer (then the tally is incomplete).
+Please copy the 15 logs (small) to `rounds/R11/cluster_out/M97_Z0CEN/`. **Priority.** Low-medium (cheap; useful
+whatever the planes do; a fallback if they do not finish).
