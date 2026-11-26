@@ -1,0 +1,20 @@
+Last updated 2026-11-26 18:42 by X43
+
+swarm/sw run X43 swarm/X43/work/walls.py swarm/X43/scratch/plane_N10_65521.ms
+SOURCE ea0af13d576a0cef7b3d45c76e592291fc5cec2cf07b23466c08ef03d0d45fbf
+inf constant-row gcd (1, [(x + 32760, 1), (x + 57331, 2), (x, 3)])
+['DIM -1', 'NGB 1', 'LM 1', 'GB 1'] True 
+h constant-row gcd none
+['DIM 4', 'NGB 2', 'LM s2n3', 'LM as2n2'] True 
+g constant-row gcd none
+['DIM 4', 'NGB 4', 'LM s2n2m', 'LM s2n3', 'LM s3n2', 'LM as2n2'] True 
+l constant-row gcd none
+['DIM 4', 'NGB 1', 'LM s3n2'] True 
+swarm/sw run X43 swarm/X43/work/checkcuts.py swarm/M83/scratch/g6_N10_Q.ms swarm/X43/scratch/phase1/jumps
+Native exact line fbb15c3a168f7669467a1c89eb8b88c9d7436a4ba9f10b0508628d96994ad89b first section bound (1*t^24+35816*t^23+14351*t^22+5593*t^21+45756*t^20+56228*t^19+24040*t^18+49397*t^17+32725*t^16+34946*t^15+33903*t^14+18658*t^13+32286*t^12+33221*t^11+24292*t^10+35879*t^9+9111*t^8+8840*t^7+45605*t^6+58402*t^5+42861*t^4+4534*t^3+2593*t^2+1866*t^1+33817)*(1)*(1*t^2+11066*t^1+38439)
+SINGULAR 5 0 ok True  0.19 True
+SINGULAR 5 1 ok True  0.07 True
+SINGULAR 5 2 ok True  0.07 True
+SINGULAR 11 0 ok True  0.2 True
+SINGULAR 11 1 ok True  0.07 True
+SINGULAR 11 2 ok True  0.07 True
