@@ -1,0 +1,12 @@
+Thu 26 Nov 13:12:38 EST 2026
+Q-model swarm/M56/runs/qmodel.pkl sha256 9176e3015d386a79; p = 2147483647
+s = 0, trial 0: rank C 26; smallest level k with target in span(o_k .. o_8): {'e311': 6, 'e131': 6, 'e311-e131': 7, 'e302-3e122': 6}
+s = 0, trial 1: rank C 26; smallest level k with target in span(o_k .. o_8): {'e311': 6, 'e131': 6, 'e311-e131': 7, 'e302-3e122': 6}
+s = 0, trial 2: rank C 26; smallest level k with target in span(o_k .. o_8): {'e311': 6, 'e131': 6, 'e311-e131': 7, 'e302-3e122': 6}
+s = 0, trial 3: rank C 26; smallest level k with target in span(o_k .. o_8): {'e311': 6, 'e131': 6, 'e311-e131': 7, 'e302-3e122': 6}
+s random, trial 0: rank C 26; smallest level k with target in span(o_k .. o_8): {'e311': 'never', 'e131': 'never', 'e311-e131': 7, 'e302-3e122': 'never'}
+s random, trial 1: rank C 26; smallest level k with target in span(o_k .. o_8): {'e311': 'never', 'e131': 'never', 'e311-e131': 7, 'e302-3e122': 'never'}
+s random, trial 2: rank C 26; smallest level k with target in span(o_k .. o_8): {'e311': 'never', 'e131': 'never', 'e311-e131': 7, 'e302-3e122': 'never'}
+s random, trial 3: rank C 26; smallest level k with target in span(o_k .. o_8): {'e311': 'never', 'e131': 'never', 'e311-e131': 7, 'e302-3e122': 'never'}
+s = 0: e_311, e_131, e_302 - 3 e_122 in span(o_6..o_8), e_311 - e_131 in span(o_7, o_8), at every trial: True
+s != 0 (control): e_311 and e_302 - 3 e_122 not in col C at any trial: True

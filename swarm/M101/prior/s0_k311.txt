@@ -1,0 +1,10 @@
+Thu 26 Nov 13:10:01 EST 2026
+slice (13,8,0) p=53 chart A: ok, 337 points in 4 orbits (degrees [1, 1, 1, 334]); free ['e7_0', 'e8_0', 'e8_2', 'e8_5', 'e8_6'] (60.3s)
+  orbit deg 1: rank C 26; smallest level k with target in span(o_k .. o_8): {'e311': 6, 'e131': 6, 'e311-e131': 7, 'e302-3e122': 6}
+  orbit deg 1: rank C 26; smallest level k with target in span(o_k .. o_8): {'e311': 6, 'e131': 6, 'e311-e131': 7, 'e302-3e122': 6}
+  orbit deg 1: rank C 26; smallest level k with target in span(o_k .. o_8): {'e311': 6, 'e131': 6, 'e311-e131': 7, 'e302-3e122': 6}
+done (60.9s)
+Thu 26 Nov 13:11:03 EST 2026
+slice (13,8,5) p=53 chart i: ok, 536 points in 6 orbits (degrees [2, 4, 9, 100, 138, 283]); free ['e7_4', 'e8_0', 'e8_2', 'e8_5', 'e8_6'] (60.5s)
+  orbit deg 2: rank C 26; smallest level k with target in span(o_k .. o_8): {'e311': 9, 'e131': 9, 'e311-e131': 7, 'e302-3e122': 9}
+done (61.4s)

@@ -1,0 +1,14 @@
+Thu 26 Nov 13:31:02 EST 2026
+slice (13,8,0) p=53 chart A: ok, 337 points in 4 orbits (degrees [1, 1, 1, 334]); free ['e7_0', 'e8_0', 'e8_2', 'e8_5', 'e8_6'] (101.7s)
+  (13,8,0) orbit deg 1: Omega_0 = -13440 h G0: True; G0 zero: False; q = -2 e3_3: True
+  (13,8,0) orbit deg 1: Omega_0 = -13440 h G0: True; G0 zero: False; q = -2 e3_3: True
+  (13,8,0) orbit deg 1: Omega_0 = -13440 h G0: True; G0 zero: False; q = -2 e3_3: True
+slice (1,22,0) p=53 chart A: ok, 338 points in 9 orbits (degrees [1, 1, 1, 1, 1, 2, 3, 86, 242]); free ['e7_0', 'e8_0', 'e8_2', 'e8_5', 'e8_6'] (104.6s)
+  (1,22,0) orbit deg 1: Omega_0 = -13440 h G0: True; G0 zero: False; q = -2 e3_3: True
+  (1,22,0) orbit deg 1: Omega_0 = -13440 h G0: True; G0 zero: False; q = -2 e3_3: True
+  (1,22,0) orbit deg 1: Omega_0 = -13440 h G0: True; G0 zero: False; q = -2 e3_3: True
+  (1,22,0) orbit deg 1: Omega_0 = -13440 h G0: True; G0 zero: False; q = -2 e3_3: True
+  (1,22,0) orbit deg 1: Omega_0 = -13440 h G0: True; G0 zero: False; q = -2 e3_3: True
+  (1,22,0) orbit deg 2: Omega_0 = -13440 h G0: True; G0 zero: False; q = -2 e3_3: True
+  (1,22,0) orbit deg 3: Omega_0 = -13440 h G0: True; G0 zero: False; q = -2 e3_3: True
+Omega_0 = -13440 h (e3_1 - 3 e3_2 + 20 h e3_3) at every orbit tested: True

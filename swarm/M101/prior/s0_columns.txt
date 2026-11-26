@@ -1,0 +1,46 @@
+Thu 26 Nov 12:57:26 EST 2026
+Q-model swarm/M56/runs/qmodel.pkl sha256 9176e3015d386a79
+
+z-type stage-9 rows of every odd column at s = 0 (columns with no z-type entry at s = 0 omitted):
+  o3_0  jet-free: False  {'311': '<2382 chars>', '131': '<2152 chars>', '302': '<2196 chars>', '122': '<2119 chars>', '113': '<1861 chars>', '104': '<1898 chars>'}
+  o3_1  jet-free: False  {'311': '<2805 chars>', '131': '<2567 chars>', '302': '<2569 chars>', '122': '<2529 chars>', '113': '<2676 chars>', '104': '<2488 chars>'}
+  o3_2  jet-free: False  {'311': '<2724 chars>', '131': '<2175 chars>', '302': '<2551 chars>', '122': '<2337 chars>', '113': '<2594 chars>', '104': '<2478 chars>'}
+  o3_3  jet-free: False  {'311': '<3070 chars>', '131': '<2557 chars>', '302': '<3013 chars>', '122': '<2849 chars>', '113': '<2890 chars>', '104': '<2936 chars>'}
+  o4_0  jet-free: False  {'311': '<900 chars>', '131': '<824 chars>', '302': '<675 chars>', '122': '<651 chars>', '113': '<565 chars>', '104': '<498 chars>'}
+  o4_1  jet-free: False  {'311': '<1108 chars>', '131': '<756 chars>', '302': '<917 chars>', '122': '<750 chars>', '113': '<919 chars>', '104': '<807 chars>'}
+  o4_2  jet-free: False  {'311': '<1102 chars>', '131': '<1022 chars>', '302': '<871 chars>', '122': '<885 chars>', '113': '<917 chars>', '104': '<795 chars>'}
+  o4_3  jet-free: False  {'311': '<1235 chars>', '131': '<1180 chars>', '302': '<1223 chars>', '122': '<1237 chars>', '113': '<1045 chars>', '104': '<1019 chars>'}
+  o5_0  jet-free: False  {'311': '<250 chars>', '131': '<248 chars>', '302': '<144 chars>', '122': '<145 chars>', '113': -32*(12*e3_1*e3_3 - 15*e3_1 + 12*e3_2*e3_3 - 25*e3_2 + 53*e3_3*pg - 96*e3_3*ph), '104': 16*e3_3*(48*e3_3 - 4*pg*ph + 8*ph**2 + 3)}
+  o5_1  jet-free: False  {'311': '<268 chars>', '131': '<365 chars>', '302': '<161 chars>', '122': '<275 chars>', '113': '<225 chars>', '104': '<221 chars>'}
+  o5_2  jet-free: False  {'311': '<343 chars>', '131': '<243 chars>', '302': '<270 chars>', '122': '<226 chars>', '113': '<248 chars>', '104': '<204 chars>'}
+  o5_3  jet-free: False  {'311': '<366 chars>', '131': '<338 chars>', '302': '<260 chars>', '122': '<269 chars>', '113': '<258 chars>', '104': '<203 chars>'}
+  o5_4  jet-free: False  {'311': '<458 chars>', '131': '<425 chars>', '302': '<406 chars>', '122': '<408 chars>', '113': '<372 chars>', '104': '<263 chars>'}
+  o6_0  jet-free: False  {'311': 480*(7*e3_1 + 7*e3_2 - 24*e3_3*pg + 48*e3_3*ph), '131': -480*(3*e3_1 + 19*e3_2 - 24*e3_3*pg + 48*e3_3*ph), '302': 1920*e3_3, '122': -5760*e3_3}
+  o6_1  jet-free: False  {'311': '<104 chars>', '131': 96*ph*(2*e3_3 - pg*ph + ph**2), '302': 376*e3_3 + pg**2 - 210*pg*ph + 300*ph**2 + 128, '122': 36*(4*e3_3 - 3*pg*ph), '113': 8*(4*e3_2 - 3*pg - 12*ph), '104': -2*(24*e3_3 - 2*pg*ph + 6*ph**2 + 15)}
+  o6_2  jet-free: False  {'311': -4*(192*e3_0 - 14*e3_1 + 6*e3_2 - 176*e3_3*ph + 88*pg*ph**2 + 16*pg - 216*ph**3 - 89*ph), '131': -4*(72*e3_0 + 12*e3_2 - 176*e3_3*ph + 88*pg*ph**2 + 13*pg - 136*ph**3 - 27*ph), '302': (56*e3_3 + pg**2 - 74*pg*ph - 284*ph**2 + 136)/2, '122': 3*(280*e3_3 + pg**2 - 162*pg*ph - 108*ph**2 + 56)/2, '113': -4*(6*e3_1 - 2*e3_2 + 3*pg + 92*ph), '104': -4*ph**2 - 17}
+  o6_3  jet-free: False  {'311': -40*(36*e3_0 - 152*e3_3*ph + 44*pg*ph**2 + 3*pg - 164*ph**3 - 16*ph), '131': '<121 chars>', '302': -1960*ph**2, '122': -15*(88*e3_3 - pg**2 - 10*pg*ph - 84*ph**2 - 64), '113': -80*(3*e3_1 + e3_2 + 12*ph), '104': 20*(12*e3_3 - pg*ph + ph**2 - 1)}
+  o6_4  jet-free: False  {'311': '<155 chars>', '131': '<154 chars>', '302': '<126 chars>', '122': '<127 chars>', '113': 80*(12*e3_1*ph + 12*e3_2*ph + 128*e3_3 - 41*pg*ph + 104*ph**2 - 7), '104': -40*ph*(48*e3_3 - 4*pg*ph + 8*ph**2 + 35)}
+  o7_1  jet-free: True   {'131': -480*ph}
+  o7_2  jet-free: True   {'311': 20*(pg + 4*ph), '302': 60}
+  o7_3  jet-free: True   {'311': 6*(pg + 32*ph), '131': 6*(pg + 12*ph), '302': 18, '122': 54}
+  o7_4  jet-free: True   {'311': 240*ph, '131': 20*(pg + 32*ph), '122': 180}
+  o7_5  jet-free: False  {'311': -80*(16*e3_3 - 4*pg*ph + 16*ph**2 - 1), '131': 80*(16*e3_3 - 4*pg*ph - 1), '302': 400*ph, '122': -1200*ph}
+  Pp    jet-free: False  {'311': '<6235 chars>', '131': '<5407 chars>', '302': '<5720 chars>', '122': '<5488 chars>', '113': '<5265 chars>', '104': '<5399 chars>'}
+  q11   jet-free: False  {'311': '<6625 chars>', '131': '<5450 chars>', '302': '<6400 chars>', '122': '<5825 chars>', '113': '<6474 chars>', '104': '<6286 chars>'}
+
+the o7_* columns at general s on the rows 311, 131 (factored):
+  o7_0: row 311: 960*ps; row 131: -960*ps; other z-type rows non-zero: []
+  o7_1: row 311: 0; row 131: -480*ph; other z-type rows non-zero: []
+  o7_2: row 311: 20*(pg + 4*ph); row 131: 0; other z-type rows non-zero: ['302']
+  o7_3: row 311: 6*(pg + 32*ph + 8*ps); row 131: 6*(pg + 12*ph); other z-type rows non-zero: ['302', '122', '113']
+  o7_4: row 311: 240*ph; row 131: 20*(pg + 32*ph + 8*ps); other z-type rows non-zero: ['122', '113']
+  o7_5: row 311: -80*(16*e3_3 - 4*pg*ph + 6*pg*ps + 16*ph**2 + 16*ps**2 - 1); row 131: 80*(16*e3_3 - 4*pg*ph + 6*pg*ps - 8*ph*ps + 8*ps**2 - 1); other z-type rows non-zero: ['302', '122', '113']
+
+D|_{s=0} = 2h dM/de7_0: row 311: {'q11': -13440*ph}; row 131: {'q11': 13440*ph}
+
+single columns of C with z-type part c h (e_311 - e_131) at s = 0: []
+combination o7_1 + 6 o7_2 - 20 o7_3 + 6 o7_4 at s = 0, on all 28 rows: rows with non-zero entries ['9:131', '9:140', '9:311', '9:320', '9:500'];
+   row 311: -1920*ph, row 131: 1920*ph; entries outside the rows 500, 320, 140, 311, 131: none
+   at general s, rows 311, 131 of the same combination: -960*(2*ph + ps), 960*(2*ph + ps)
+=> -1920 h (e_311 - e_131) + (rows 500, 320, 140): True. With (T1) (o8_1..o8_3 span e_500, e_320, e_140), Z lies in col C at s = 0 wherever h != 0, identically in the jet: True
+done (49.1s)
