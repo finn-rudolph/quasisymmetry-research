@@ -1,0 +1,26 @@
+cluster_out.py copy of job 30631646 (request M93/GATE), 11-26 17:12 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30631646|M93-gate-unit3_w21322_nr2_k3|mit_preemptable|COMPLETED|0:0|00:01:19|2-00:00:00|2026-11-26T17:08:27|2026-11-26T17:09:46|0|node2809|16|128G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/M93/gate/unit3_w21322_nr2_k3/gate.slurm.out
+30631646.batch|batch||COMPLETED|0:0|00:01:19||2026-11-26T17:08:27|2026-11-26T17:09:46||node2809|16||5245640K||
+30631646.extern|extern||COMPLETED|0:0|00:01:19||2026-11-26T17:08:27|2026-11-26T17:09:46||node2809|16||||
+
+== Slurm log gate.slurm.out (1344 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/M93/gate/unit3_w21322_nr2_k3/gate.slurm.out
+host node2809 job 30631646 segment 0 start 2026-11-26T17:08:29-05:00 cpus 16 build master-znver4 OMP_WAIT_POLICY=PASSIVE
+binary /orcd~ sha256 079957cf7dd9
+cpu: AMD EPYC 9474F 48-Core Processor | flags 93644648a787
+2af763cdaa7d2054f72828668925aad548c9d9eed461d16a8df9d4f5f7d9d0a1  ../out/M93/gate/in/unit3_w21322_nr2_k3.ms
+s1v,nr3,ni2,ni3,t,u,v,zg,tau
+65521
+cmd: /orcd~ -f ../out/M93/gate/in/unit3_w21322_nr2_k3.ms -o ../out/M93/gate/unit3_w21322_nr2_k3/gate.answer -t 16 -v 2 -g 2 (checkpoint every 10800s)
+rc=0 end 2026-11-26T17:09:46-05:00
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:14.29
+	Maximum resident set size (kbytes): 5096296
+[1*tau^3,
+1*t^1*u^1*v^1*zg^1+65520,
+1*s1v^3*t^1*tau^2+1*ni2^3*t^1*tau^2+61426*s1v^3*u^1*tau^2+57331*ni2^3*u^1*tau^2+65519*tau^2,
+1*nr3^4*tau^2,
+1*s1v^3*t^2*zg^1*tau^1+1*ni2^3*t^2*zg^1*tau^1+61426*s1v^3*t^1*u^1*zg^1*tau^1+57331*ni2^3*t^1*u^1*zg^1*tau^1+60061*ni2^3*t^1*tau^2+40918*s1v^3*u^1*tau^2+5426*ni2^3*u^1*tau^2+60061*s1v^3*v^1*tau^2+60061*ni2^3*v^1*tau^2+2*t^3*zg^1*tau^2+65520*t^2*u^1*zg^1*tau^2+65515*t^2*v^1*zg^1*tau^2+5460*nr3^4*tau^1+16380*t^1*zg^1*tau^2+65519*t^1*zg^1*tau^1+41908*tau^2,
+1*s1v^6*tau^1+2*s1v^3*ni2^3*tau^1+1*ni2^6*tau^1+4*ni2^3*t^1*tau^2+23743*s1v^3*u^1*tau^2+56538*ni2^3*
+
