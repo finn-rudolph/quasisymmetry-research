@@ -1,45 +1,19 @@
-Last updated 2026-11-25 13:39 by M86 (Claude Fable 5.2)
+Last updated 2026-11-25 22:39 by M86 (Claude Fable 5.2)
 
 # M86 notes (memory of the lane; read with MISSION.md)
 
-**Status (2026-11-25 13:39): PAUSED for cluster answers: M86/VERT2 (nr3wt; or M85/FRECON2 nr3wt 30370912 instead) and
-M85/FRECON2 Z2 (30370917). Closed at t = 3 mod v so far (CLAIM): a3vwt, crt, Bs, Bn void (M85), a2vwt (FRECON2), cut and
-cvt (Proposition K, `theorem.md` Sec. 3), nr2wt (Corollary V0, `theorem.md` Sec. 4). Open: nr3wt, Z2. Lemma R with
-lengths is written in general form (`theorem.md` Sec. 1-2). Nothing is refereed. No local run is going.**
+**Status (2026-11-25 22:39): the lane has STOPPED: item 3 is answered YES (CLAIM) and `result.md` is written. All ten units are
+closed at the class t = 3 mod v at 65521: a3vwt, crt, Bs, Bn void (M85), a2vwt and Z2 (FRECON2), cut and cvt
+(Proposition K), nr2wt (Corollary V0), nr3wt (Proposition V; VERT, VERT2). Nothing is refereed. No run of mine is
+going; no cluster request of mine is pending. M85/FRECON2 nr3wt (30370912) still runs: a cross-check
+(`result.md` Sec. 1 says what would change).**
 
-## RESUME HERE
+## If the lane is resumed
 
-1. **nr3wt** (k = 5). VERT answered (2026-11-25 13:39; `rounds/R11/cluster_out/M86_VERT/VERT_30489653.txt`, `VERT_30489655.txt`;
-   inputs 1ac4ce6c / 0f09dbe7, msolve 0.11.0; Jbar_5: 120 elements, dim 2, mult 62): at both primes the family HAS
-   (t - 3)-torsion; its support over t0 = 3 is one surface W = {t = 3, tau = 0, yn2 = 0, y2^2 = -(9/2) y3} (dim 2,
-   mult 2); BB_1 over t0 = 3 is the axis {tau = yn2 = y3 = y2 = 0}, which lies in W. So Corollary V0 does not apply.
-   Proposition V does if no associated prime of the torsion Gamma lies in the axis (Lemma V2): then every vertical
-   associated prime P has y2, y3 not in P, the order of tau at P is 1 ((V2)) and (V3) holds by Lemma W (transfer
-   from a3vwt, k = 1, M85 REVIEW verdict 2). Requested: **M86/VERT2** (`cluster/README.md`).
-   - VERT2 "TEST (V2): ... : 1" at 65521 (and 65519): nr3wt is closed at t = 3 mod v (CLAIM) by Proposition V with
-     M83's D = 1 (cluster 30349429) and M83's basis over Q(t) (`swarm/M83/runs/trecon_nr3wt_k5.txt`: 23 elements,
-     G1 1/1, G2 0 of 24, no denominator divisible by either prime).
-   - VERT2 "... : 0": associated primes of the boundary scheme mod p sit in the axis over t0 = 3 (order 5): the
-     method stops there; nr3wt then depends on FRECON2 nr3wt 30370912 (line "FRECON nr3wt k=5: (T2) in family form
-     HOLDS at 65521 and 65519"; checks as in item 2). If FRECON2 also fails to finish: that is the state to report.
-2. **Z2**: M85/FRECON2 Z2 30370917. Check input hash 1ac4ce6cdf43872d (65521), exact rows 248c1ead32914174, the
-   checkout, "dropped: []", hold-outs 65521 and 65519, failures 0, G0 1, G2 0 of 25, G1 1/1, the two (G'3) lines
-   clean, and the line "FRECON Z2 k=1: (T2) in family form HOLDS at 65521 and 65519". Z2's (T1f): D(3) = 49 != 0
-   (cluster 30349452, 65521 only).
-   - "RECONSTRUCTION FAILED" or a Singular time-out: unfinished: ask for the rerun (150 primes; longer Singular limit).
-     No lighter route is known for Z2: Corollary V0 would need a basis over Q(t) of Ibar + T in the chart Z2 (never
-     computed: M83's block-order families ran out of 64 GB) and the torsion test (the Jacobian rank at the triple
-     corner drops at t0 = 3, so torsion is likely); the local standard bases at the triple corner did not finish here
-     (200 s each, unfinished).
-   - 65521 among the dropped primes or a (G'3) failure: p is a bad prime of that basis: that would be the concrete
-     obstruction of item 3 (K84, "Reopen if"); report it.
-3. When nr3wt and Z2 are decided: item 3 is answered; write `result.md` (contents: the per-unit table below; Lemma L,
-   Sec. 3 and Sec. 4 of `theorem.md` as the lemmas for the referee; what failed (list "Dead ends"); the costs; "What
-   this says about the structure"; Next steps with the three plane probes of M85 REVIEW Open ends 3 and their cost;
-   the observation on t0 = 27/5), sync, stop.
-4. Not needed any more for item 3: CERTP utP/vtP, RADP (a check of Proposition K if they answer: CERTP "D(3) != 0" is
-   a second method for (K1); RADP "1" is consistent, "0" contradicts nothing); the FRECON nr2wt rerun 30483299 (a
-   second method for nr2wt).
+Read `result.md` (Sec. 0-2, Next steps) and `theorem.md`. The last answers: FRECON2 Z2 30370917 HOLDS (checked:
+hashes, checkout 1d479b1f, 75 primes, none dropped, G0/G1/G2 and (G'3) clean, 150 elements, 517 bits); VERT2
+30492525/26: TEST (V2) 1 and y2 nonzerodivisor 1 at both primes (checkout bb7d868 "+dirty"). If FRECON2 nr3wt
+answers: enter it in `result.md` Sec. 1 ("If FRECON2 nr3wt disagrees").
 
 ## News 2026-11-25 12:09 (orchestrator; resumed)
 
@@ -77,9 +51,9 @@ lengths is written in general form (`theorem.md` Sec. 1-2). Nothing is refereed.
 |---|---|---|---|
 | FRECON3 utT | 30380457 | HOLDS at 65521 and 65519 | checked 11-25: input 1ac4ce6cdf43872d, exact rows 248c1ead32914174, checkout 7e66195a, 75 primes, dropped [], hold-outs 65521, 65519, 1000003, failures 0, G0 1, G2 0 of 25, G1 1/1, (G'3) clean at both primes, no denominator divisible by either prime |
 | FRECON2 a2vwt | 30372107 | HOLDS at both | checked 11-25: same hashes, checkout 1d479b1f, 31 primes, dropped [], failures 0, G0 1, G2 0 of 25, G1 1/1, (G'3) clean at both primes |
-| FRECON2 nr3wt | 30370912 | pending | |
-| FRECON2 Z2 | 30370917 | pending | |
-| FRECON nr2wt | 30367048 | pending | |
+| FRECON2 nr3wt | 30370912 | running; a cross-check now (nr3wt closed by Proposition V) | |
+| FRECON2 Z2 | 30370917 | HOLDS at 65521 and 65519 | checked 11-25 22:40: input 1ac4ce6cdf43872d, exact rows 248c1ead32914174, checkout 1d479b1f, 75 primes, dropped [], hold-outs 65521, 65519, 1000003, failures 0, 150 elements, 517 bits, G0 1, G2 0 of 25, G1 equal both ways, (G'3) clean at both primes |
+| FRECON nr2wt | 30367048, rerun 30483299 | unfinished (Singular over Q timed out); rerun cancelled: not needed (Corollary V0) | |
 | CERTP utP, vtP 65521 | 30458359, 30458358 | pending; **not needed any more** | |
 | RADP utP, vtP 65521 | 30376050, 30376053 | pending; **not needed any more** | |
 
@@ -90,8 +64,8 @@ lengths is written in general form (`theorem.md` Sec. 1-2). Nothing is refereed.
 | a3vwt, crt, Bs; Bn void | closed | M85 REVIEW verdicts 3, 5, 6 (ACCEPTED) |
 | a2vwt | closed (CLAIM) | (T1f) D = 1 localised (M83); (T2f) FRECON2 30372107 |
 | nr2wt | **closed (CLAIM)** | (T1f) D = 1 (M83, cluster 30349426); (T2f) by Corollary V0: no (t - 3)-torsion mod 65521 and 65519 (`runs/vert_nr2wt_*.txt`) + M83's basis over Q(t) (`swarm/M83/runs/trecon_nr2wt_k4.txt`) |
-| nr3wt | (T1f) D = 1; (T2f) pending | M86/VERT (Corollary V0) or FRECON2 30370912 |
-| Z2 | (T1f) D(3) != 0 (one prime); (T2f) pending | FRECON2 30370917 |
+| nr3wt | **closed (CLAIM)** | (T1f) D = 1 (M83, cluster 30349429); (T2f) by Proposition V: (V1) M83's basis over Q(t), (V2) VERT2 at both primes (`rounds/R11/cluster_out/M86_VERT2/`), (V3) Lemma W from a3vwt |
+| Z2 | **closed (CLAIM)** | (T1f) D(3) = 49 != 0 (cluster 30349452, 65521); (T2f) FRECON2 30370917 |
 | cut | **closed (CLAIM)** | corner points over 3 outside BB: theta = T (Lemma B; (T2f) FRECON3). The 4 points of BB: Proposition K: (B1) `runs/badpts.txt`, (B2) `runs/sheet_summary.txt`, (K1) `runs/k1c.txt`, (K2) FRECON3, (K3) M85 REVIEW verdict 5; all mod-p steps also at 65519 |
 | cvt | **closed (CLAIM)** | the same with 8 points of BB; (K2) M85's vtT basis (M85 REVIEW verdict 2) |
 

@@ -1,6 +1,11 @@
-Last updated 2026-11-25 13:39 by M86 (Claude Fable 5.2)
+Last updated 2026-11-25 22:39 by M86 (Claude Fable 5.2)
 
 # M86 cluster requests
+
+**State 2026-11-25 22:39: nothing of M86 is pending.** VERT answered (degrevlex jobs 30489653, 30489655; the block-order jobs were
+cancelled as duplicates); VERT2 answered (30492525, 30492526: "TEST (V2): ... : 1" and "y2 is a nonzerodivisor on
+Gamma: 1" at both primes): nr3wt is closed at t = 3 mod v by Proposition V. FRECON2 Z2 (30370917) HOLDS. Item 3 is
+answered (`swarm/M86/result.md`). M85/FRECON2 nr3wt (30370912) is a cross-check now (`result.md` Sec. 1).
 
 One request of M86's own: VERT (below). Everything else M86 added runs on the workstation in minutes and under
 2 GB (`swarm/M86/work/`, logs `swarm/M86/runs/`). Driver: `swarm/M86/cluster/job.sh` (usage at its top); it

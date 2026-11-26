@@ -1,11 +1,12 @@
-Last updated 2026-11-25 13:38 by M86 (Claude Fable 5.2)
+Last updated 2026-11-25 22:38 by M86 (Claude Fable 5.2)
 
 # M86: Lemma L (Lemma R with lengths) in general form, and the corner units at the class t = 3
 
 Evidence words as in `rules/COMMON.md`. **Nothing here is refereed.** Sec. 1 is commutative algebra with complete
 proofs and no computation; it generalises Lemma R of `swarm/M85/theorem.md` Sec. 4 (fact 2e47fe33) and is
-R11 IDEAS I66. Sec. 2 says how its hypotheses are checked by computations modulo p and over Q. Sec. 3 applies it to
-the corner units cut and cvt of the line g0 = 6. Computations and their status: `result.md`, `NOTES.md`.
+R11 IDEAS I66. Sec. 2 says how its hypotheses are checked by computations modulo p and over Q. Sec. 3 (corner units
+cut, cvt) and Sec. 4 (thick units nr2wt, nr3wt) are its uses on the line g0 = 6 at the class t = 3 mod v: lemmas
+with proofs, and what has to be computed. Computations and their status: `result.md`, `NOTES.md`.
 
 ## 0. Notation and conventions
 
@@ -379,3 +380,13 @@ Remarks.
 3. *All t0 at once.* With Jsat := Jbar F_p(t)[x] ∩ Sbar (the saturation of Jbar by the nonzero polynomials in t),
    the residues at which the test fails are the roots of the generator d(t) of (Jbar : Jsat) ∩ F_p[t, 1/g]: a
    certificate polynomial for (T2f), like M83's D for (T1).
+
+**Application at t0 = 3 (computations: `result.md` Sec. 2).**
+- nr2wt, k = 4: (Jbar_4 : (t - 3)) = Jbar_4 at 65521 and 65519: Corollary V0. (The basis over Q(t) has t - 3 among
+  its leading coefficients, and the family is flat over the t-line at 3 all the same.)
+- nr3wt, k = 5: the torsion Gamma = Sat/Jbar_5 is supported over t0 = 3 on the surface
+  W = {t = 3, tau = 0, yn2 = 0, y2^2 = -(9/2) y3}, which contains the axis {tau = yn2 = y3 = y2 = 0} (= BB_1 over
+  t0 = 3, where the order of tau is 5). Lemma V2's test holds at both primes: no associated prime of Gamma lies in
+  the axis. So a vertical associated prime P contains y2^2 + (9/2) y3 (it contains the annihilator of Gamma) and not
+  B0; y2 is a nonzerodivisor on Gamma, so y2, hence y3, is not in P: (V2) holds, and (V3) holds by Lemma W.
+  Proposition V gives (T2f) for tau^5 at every boundary point over t0 = 3.
