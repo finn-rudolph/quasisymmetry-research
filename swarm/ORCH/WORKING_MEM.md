@@ -97,7 +97,7 @@ on QOSMaxMemoryPerUser; X41's six jobs cancelled on the user's go at 09:09, OUT 
 
 ## Next free IDs
 
-M94, X42, S2 (M93: the prior-art check for lifting (i)'s mod-p UNIT, launched 26 Nov 07:3x).
+M96, X42, S2 (checks launched 26 Nov: M93 lifting (i)'s mod-p UNIT; M94 I56/U28 edges of E_T(R); M95 I27 full-jet closure).
 
 ## Large files outside git
 
