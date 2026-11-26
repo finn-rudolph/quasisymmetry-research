@@ -1,0 +1,93 @@
+Last updated 2026-11-26 17:14 by the prior-art check X43 (Claude Opus 5.5)
+
+# X43 first test: raw results (workstation, cores 8-11, msolve master build '0.11.0+dev', 2 threads, 3 GB cgroup each)
+
+## RUN43 lines (run43.py; status, wall s, peak GB, basis size; sha256 of the input)
+a3vwt_g1               basis   wall     5.9  GB  0.27  basis  157  input a3vwt_g1.ms sha256 8f60f2a1296ecb52
+a3vwt_g4               basis   wall     5.5  GB  0.26  basis  137  input a3vwt_g4.ms sha256 0c1ea5fbe8021cc1
+a3vwt_g8               basis   wall     5.3  GB  0.13  basis  130  input a3vwt_g8.ms sha256 8895d190685bde9e
+Bn_g1                  basis   wall    13.4  GB  0.59  basis  424  input Bn_g1.ms sha256 36d1c21ee687d748
+Bn_g4                  basis   wall    19.6  GB  0.52  basis  404  input Bn_g4.ms sha256 3c5db2328465b77c
+X2_g4                  basis   wall    67.8  GB  2.16  basis  177  input X2_g4.ms sha256 7327a8e3ff4a26ba
+rtP_g1                 basis   wall    22.4  GB  1.47  basis  722  input rtP_g1.ms sha256 e975b358fe23b97f
+rtP_g4                 basis   wall    18.0  GB  0.88  basis  687  input rtP_g4.ms sha256 a9ba2eb9afedf50a
+utP_g4                 basis   wall    38.7  GB  0.82  basis  752  input utP_g6line_g4.ms sha256 12acef7558c71091
+n1plane_k2_g8          unit    wall    14.9  GB   0.3  basis    1  input n1_k2_g8.ms sha256 894bd9ac7e0ec05e
+n1plane_k2_g4          unit    wall    11.5  GB  0.38  basis    1  input n1_k2_g4.ms sha256 d3c7500b03352824
+n1plane_k1_g4          unit    wall    32.0  GB  0.56  basis    1  input n1_k1_g4.ms sha256 2a8de9f50358b9e8
+n1plane_k1_g1          unit    wall    29.4  GB  0.78  basis    1  input n1_k1_g1.ms sha256 35a4b9d99e28a058
+n1plane_65519_k2_g4    unit    wall    13.3  GB  0.37  basis    1  input n1_65519_k2_g4.ms sha256 c5d89c0a2c217027
+n1_wt_g2exact          unit    wall    57.2  GB  0.82  basis    1  input n1_wt_g2.ms sha256 35a4b9d99e28a058
+a3vwt_g6line_g1        basis   wall    11.6  GB  0.27  basis  157  input a3vwt_g6line.ms sha256 9da275e410c59fe5
+a3vwt_plane_g1         basis   wall   134.5  GB  1.67  basis  407  input a3vwt_plane_g1.ms sha256 a90f4ea3035d419c
+a3vwt_plane_g4         basis   wall   170.8  GB  1.59  basis  385  input a3vwt_plane_g4.ms sha256 8f15bd3172d5192e
+
+## msolve -v 2 statistics (logstat43.py; 'unf.' = no end of run in the log)
+a3vwt_g1                                 wall     5.86  cpu    10.56  rounds   187  maxdeg  22  new   6218  zero   21144  largest 84875 x 113870
+a3vwt_g4                                 wall     5.51  cpu     9.56  rounds   524  maxdeg  22  new   9247  zero   31945  largest 31539 x 35299
+a3vwt_g8                                 wall     5.29  cpu     9.23  rounds   512  maxdeg  22  new   6353  zero   19871  largest 24012 x 32175
+Bn_g1                                    wall    13.33  cpu    23.67  rounds   135  maxdeg  24  new   3076  zero    9896  largest 239117 x 242979
+Bn_g4                                    wall    19.54  cpu    35.51  rounds   320  maxdeg  24  new   6806  zero   25376  largest 79065 x 82826
+nr2wt4_g1                                wall     unf.  cpu        -  rounds    65  maxdeg  18  new   1043  zero    2708  largest 210433 x 292175
+nr2wt4_g4                                wall     unf.  cpu        -  rounds   343  maxdeg  18  new   8532  zero   30751  largest 60741 x 113532
+rtP_g1                                   wall    22.38  cpu    37.48  rounds   232  maxdeg  30  new   3193  zero   11806  largest 764970 x 891003
+rtP_g4                                   wall    17.96  cpu    30.92  rounds   551  maxdeg  30  new   4982  zero   18349  largest 412746 x 424658
+utP_g6line_g1                            wall     unf.  cpu        -  rounds   224  maxdeg  23  new   5039  zero   17402  largest 790224 x 924772
+utP_g6line_g4                            wall    38.65  cpu    68.30  rounds   465  maxdeg  30  new   7449  zero   26763  largest 398685 x 413805
+vtP_g6line_g1                            wall     unf.  cpu        -  rounds   264  maxdeg  23  new   8056  zero   29437  largest 438195 x 572934
+vtP_g6line_g2                            wall     unf.  cpu        -  rounds   502  maxdeg  23  new  10982  zero   40787  largest 273154 x 379603
+vtP_g6line_g4                            wall     unf.  cpu        -  rounds   660  maxdeg  26  new  13422  zero   49417  largest 650949 x 675102
+vtP_g6line_g8                            wall     unf.  cpu        -  rounds   700  maxdeg  25  new  13923  zero   53215  largest 402258 x 424018
+X2_g1                                    wall     unf.  cpu        -  rounds   145  maxdeg  25  new   6209  zero   17392  largest 286737 x 422572
+X2_g4                                    wall    67.73  cpu   123.25  rounds   625  maxdeg  41  new  14224  zero   50354  largest 464766 x 527828
+n1_65519_k2_g4                           wall    13.28  cpu    22.87  rounds   573  maxdeg  31  new   8170  zero   12226  largest 42914 x 46463
+n1_k1_g1                                 wall    29.37  cpu    52.38  rounds   269  maxdeg  23  new  10389  zero   21150  largest 69807 x 73380
+n1_k1_g4                                 wall    31.91  cpu    55.85  rounds   618  maxdeg  23  new  11069  zero   22051  largest 48311 x 51894
+n1_k2_g4                                 wall    11.50  cpu    20.00  rounds   573  maxdeg  31  new   8170  zero   12226  largest 43067 x 46616
+n1_k2_g8                                 wall    14.92  cpu    26.10  rounds   702  maxdeg  31  new   8090  zero    4122  largest 17677 x 27097
+n1_m83order                              wall     unf.  cpu        -  rounds   184  maxdeg  18  new   7377  zero   22487  largest 166075 x 303560
+n1_wt_g2                                 wall    57.21  cpu   109.83  rounds   208  maxdeg  23  new  10117  zero   24225  largest 71980 x 75520
+n1_x43order_now                          wall     unf.  cpu        -  rounds   184  maxdeg  18  new   6146  zero   21245  largest 210805 x 355772
+a3vwt_g6line                             wall    11.58  cpu    21.30  rounds   187  maxdeg  22  new   6218  zero   21144  largest 84875 x 113870
+a3vwt_plane_g1                           wall   134.42  cpu   258.21  rounds   370  maxdeg  22  new  25778  zero   93603  largest 300015 x 339025
+a3vwt_plane_g4                           wall   170.78  cpu   313.96  rounds  1824  maxdeg  22  new  46318  zero  181239  largest 154730 x 241814
+
+## Runs killed by the 3 GB cgroup (journal of the user session, X43 scopes): unfinished, not results
+OOM 3 GB: n1_m83order.ms -- 3min 15.819s CPU time over 1min 47.464s wall clock time, 3G memory peak.
+OOM 3 GB: nr2wt4_g4.ms -- 5min 33.765s CPU time over 2min 57.205s wall clock time, 3G memory peak.
+OOM 3 GB: n1_x43order_now.ms -- 4min 312ms CPU time over 2min 8.217s wall clock time, 3G memory peak.
+OOM 3 GB: nr2wt4_g1.ms -- 3min 31.003s CPU time over 1min 51.808s wall clock time, 3G memory peak.
+OOM 3 GB: X2_g1.ms -- 2min 31.571s CPU time over 1min 21.877s wall clock time, 3G memory peak.
+OOM 3 GB: utP_g6line_g1.ms -- 3min 2.221s CPU time over 1min 41.306s wall clock time, 3G memory peak.
+OOM 3 GB: vtP_g6line_g4.ms -- 2min 34.692s CPU time over 1min 25.977s wall clock time, 3G memory peak.
+OOM 3 GB: vtP_g6line_g1.ms -- 2min 59.564s CPU time over 1min 39.365s wall clock time, 3G memory peak.
+OOM 3 GB: vtP_g6line_g8.ms -- 2min 50.739s CPU time over 1min 35.719s wall clock time, 3G memory peak.
+OOM 3 GB: vtP_g6line_g2.ms -- 2min 30.063s CPU time over 1min 24.192s wall clock time, 3G memory peak.
+
+## Certificates and function-field runs
+MEMB43 a3vwt_plane_g1.ms: tau in J: 1 (normal form with 0 terms; Singular ok True, 0.1 s; basis 407 elements)
+CERT43 a3vwt_g4.ms: theta = tau, k = 1: D(t) of degree 0; reduce(D theta^k, G) == 0: 1; F_p-roots of D: []; factor degrees []
+FFSTD43 Bs_plane_g1.ms: ok True (), 28 s, peak 0.04 GB; NGB 16 VDIM 20 DIM 0; 15 leading coefficients non-constant in F_p(h0, g0), longest 10060 chars
+CERT43 utP_g6line_g4.ms: theta = T*U, k = 1: D(t) of degree 0; reduce(D theta^k, G) == 0: 1; F_p-roots of D: []; factor degrees []
+
+## Line calibration of (n1) (cal104.py, two random lines, seed 43)
+lambda* = 2 (2), set by equation(s) [4]; lambda_c distribution ['1.25', '1.33', '2']; K = ceil(lambda*) = 2
+L0 (h0, g0) = (2527 + 18749 t, 45628 + 49984 t): 24 equations, lambda* = 2
+L1 (h0, g0) = (9433 + 62876 t, 30313 + 24241 t): 24 equations, lambda* = 2
+  L0  k=1  g=1   UNIT      wall     0.2  cpu       0   0.03 GB  deg 19   zero 1649    rounds 114
+  L1  k=1  g=1   UNIT      wall     0.2  cpu       0   0.03 GB  deg 19   zero 1649    rounds 114
+  L0  k=2  g=1   UNIT      wall     0.2  cpu       0   0.04 GB  deg 26   zero 1227    rounds 218
+  L1  k=2  g=1   UNIT      wall     0.2  cpu       0   0.04 GB  deg 26   zero 1227    rounds 218
+  L0  k=1  g=2   UNIT      wall     0.2  cpu       0   0.04 GB  deg 19   zero 1504    rounds 148
+  L1  k=1  g=2   UNIT      wall     0.2  cpu       0   0.04 GB  deg 19   zero 1504    rounds 148
+  L0  k=1  g=4   UNIT      wall     0.1  cpu       0   0.04 GB  deg 19   zero 707     rounds 137
+  L1  k=1  g=4   UNIT      wall     0.1  cpu       0   0.04 GB  deg 19   zero 707     rounds 137
+  L0  k=1  g=8   UNIT      wall     0.1  cpu       0   0.04 GB  deg 20   zero 1235    rounds 207
+  L1  k=1  g=8   UNIT      wall     0.1  cpu       0   0.04 GB  deg 20   zero 1235    rounds 207
+  L0  k=2  g=2   UNIT      wall     0.2  cpu       0   0.04 GB  deg 26   zero 959     rounds 456
+  L1  k=2  g=2   UNIT      wall     0.2  cpu       0   0.04 GB  deg 26   zero 959     rounds 456
+  L0  k=2  g=4   UNIT      wall     0.2  cpu       0   0.04 GB  deg 26   zero 745     rounds 562
+  L1  k=2  g=4   UNIT      wall     0.2  cpu       0   0.04 GB  deg 26   zero 745     rounds 562
+  L0  k=2  g=8   UNIT      wall     0.2  cpu       0   0.04 GB  deg 29   zero 169     rounds 448
+  L1  k=2  g=8   UNIT      wall     0.2  cpu       0   0.04 GB  deg 29   zero 169     rounds 448
+PICK: scale 1, guard weight 1 (CPU 0 s); lambda* = 2; median unknown weight at the pick 2
