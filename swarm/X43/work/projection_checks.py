@@ -1,4 +1,4 @@
-# Last updated 2026-11-26 18:41 by X43
+# Last updated 2026-11-26 18:42 by X43
 """Check the separating projection in a regular specialization and measure discriminants on base lines."""
 from pathlib import Path
 import sys
@@ -27,6 +27,10 @@ lm=ref==[l[3:] for l in r.output.splitlines() if l.startswith('LM ')]
 print('SLICE',digest(gb),digest(fp),digest(src),r.ok,r.reason,'generic LM survive',lm, [s for s in r.output.splitlines() if s.startswith(('SAME','EQUAL','RANK20','MEM'))],flush=True)
 if not r.ok or not lm or not all(s in r.output.splitlines() for s in ['SAME 1','EQUAL 1','RANK20 1','MEM 1']):
     print(r.output[-600:]);sys.exit(3)
+if (fp.parent/'aux.txt').exists():
+    af=nmod_mpoly((fp.parent/'aux.txt').read_text(),ctx=B).subs({'h':13,'g':11})
+    print('FIBRE', 'squarefree',f.discriminant('m')!=0,'auxiliary degree',af.degrees()[3], 'gcd degree',f.gcd(af).degrees()[3],flush=True)
+    assert f.discriminant('m')!=0 and af and f.gcd(af).degrees()[3]<20
 # Family/plane curves have to be identified in two variables. Line factors alone do not identify them.
 C=nmod_mpoly_ctx.get(['t','m'],p); t,u=C.gens(); z=C.constant(0)
 for name,h,g in [('g=6',t,C.constant(6)),('generic',3+5*t,7-2*t)]:

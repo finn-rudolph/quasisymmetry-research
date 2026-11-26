@@ -1,4 +1,4 @@
-# Last updated 2026-11-26 18:32 by X43
+# Last updated 2026-11-26 18:43 by X43
 """Direct Singular checks of the plane's cover on g=6 for wt-top faces, which scale."""
 from pathlib import Path
 import sys
@@ -24,6 +24,7 @@ def build(p,fix,params):
     return ','.join(ds).replace('+-','-')
 for tag,fix,vars_,expected in [('a2-only',{'a':1,'b':0,'n':0},'s,m,t,z',None),('slope3',{'t':3},'a,b,s,n,m',3)]:
     code=f'ring r={p},({vars_}),dp; ideal J={build(p,fix,"t" in vars_)}; ideal G=std(J); print("DIM "+string(dim(G)));print("NGB "+string(size(G)));'
+    if tag=="a2-only": code+=' print("BASIS "+string(G));'
     r=singular.run(code,timeout=120,max_rss_gb=1.2)
-    print(tag,r.ok,r.reason,[l for l in r.output.splitlines() if l.startswith(('DIM','NGB'))],flush=True)
+    print(tag,r.ok,r.reason,[l for l in r.output.splitlines() if l.startswith(('DIM','NGB','BASIS'))],flush=True)
     if not r.ok or (expected and 'DIM '+str(expected) not in r.output.splitlines()): sys.exit(3)

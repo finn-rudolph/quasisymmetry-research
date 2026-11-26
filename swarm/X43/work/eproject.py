@@ -1,4 +1,4 @@
-# Last updated 2026-11-26 18:36 by X43
+# Last updated 2026-11-26 18:42 by X43
 """Multivariate resultants for the e-boundary in Bs/Bn; coefficient ring F_p[h0,g0]."""
 import argparse, sys
 from pathlib import Path
@@ -71,7 +71,14 @@ if __name__=='__main__':
     second=primitive((Q//qs).resultant(S2//ds,'y')); print('res2',profile(second),flush=True)
     common=primitive((qs*cs*first).gcd(qs*ds*second))
     a.dest.mkdir(parents=True,exist_ok=True)
-    for f,k in common.factor()[1]:
+    factors=common.factor()[1]
+    aux=C.constant(1)
+    for factor,exponent in factors:
+        if factor.degrees()[3]!=20: aux*=factor
+    if not a.sample:
+        out=a.dest/'aux.txt'; out.write_text(str(aux)); print('OTHER_RADICAL',profile(aux),digest(out),flush=True)
+    print('FACTORS',[(profile(f),k) for f,k in factors],flush=True)
+    for f,k in factors:
         print('ELIM_CANDIDATE',profile(f),k,flush=True)
         if f.degrees()[3]==20:
             file=a.dest/'e20.txt'; file.write_text(str(f));print('ELIM20',digest(file),flush=True)

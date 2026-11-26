@@ -1,4 +1,4 @@
-Last updated 2026-11-26 18:28 by X43
+Last updated 2026-11-26 18:45 by X43
 
 ## PLANEBOUND
 
@@ -22,3 +22,16 @@ From the repository root with the project Python and OMP_WAIT_POLICY=PASSIVE, ru
 | utT, vtT | 1, 4 each | T at U=0 or W=0 | 16 cores, 380 GB |
 
 The companion weights can be cancelled after one complete answer for the identical contraction. Budgeting uses the line measurements in prior/results43.txt and M83/M85's cluster records. The bounds are allocations, not measured memory. Line vtP and nr2wt already exceed the workstation limit in multiple weightings. Hashes of the regenerated base and all inputs are in hashes.txt. The driver fails on a hash mismatch or an unfinished answer. A unit generator closes the listed modular T1f everywhere on its chart locus in R. Other generators give the exact exceptional ideal in the two base parameters (the common zero set). A zero ideal means no certificate of this order exists generically. None of these answers by itself tests characteristic-zero torsion. Local validation uses the rtT line control in work/contract.py and the small control detailed in NOTES.md.
+
+## ECRIT
+
+Compute the actual closed images of the ramification locus of the boundary over F_65521, using the relative Jacobian. A single separating coordinate has a degree-2128 discriminant on a generic test line, with repeated factors; this alone cannot distinguish simple branches, coincident projections of distinct points, or vertical components. Four normalized tangent-vector patches cover all geometric ramification points (including positive-dimensional fibres). Each j sets earlier components to zero, v_j=1, and keeps the later ones as unknowns. For Bn only the new locus mp=0 is needed; its tangent is taken in the full Bn family before imposing mp=0. At mp nonzero use Bs by the reciprocal chart change. The output ideals describe the closures of the projections. Exceptional closed points on their closures may still require fibre checks.
+
+From the repository root, once per job (JOBSCR the allocated private directory):
+
+    python swarm/M72/prior/chart72.py --spec plane --chart N --ratio 1 --stage 10 --p 65521 --outdir JOBSCR --out plane
+    python swarm/X43/cluster/critical.py UNIT J JOBSCR --src JOBSCR/plane.ms --threads 16 --time 165600
+
+Create JOBSCR before the generator. Eight independent jobs, UNIT=Bs,Bn and J=0,1,2,3. Priority 2, after resources become free from PLANEBOUND. Stagger by unit or patch to respect fair share. 16 cores, 48 h. Bs j=0,1: 380 GB, other jobs 128 GB first. Exact -g 2 -l 2 in elimination order (read non-unit answers); no checkpoints. Input hashes for all variants in criticalhashes.txt. Return the summarized generators and factors, their hashes and wall/peak, retain full projection polynomials in scratch (copy results under 2 MB upon request).
+
+A projection 1 means that tangent patch is empty, one or more polynomials give its exceptional closed image, and a verified zero elimination ideal means a dense image. Time or memory limits leave the patch unfinished. The F4 pipeline was tested on the regular sample (13,11), Bs patch 0, p=65521. The bound from the one-coordinate projection and the rank-20 field test will be reported separately.
