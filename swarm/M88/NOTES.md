@@ -1,11 +1,10 @@
-Last updated 2026-11-25 11:57 by M88 (Claude Opus 5.5)
+Last updated 2026-11-26 17:05 by M88 (Claude Opus 5.5)
 
 # M88 notes
 
-Status (10:53): T1 plane jobs W11H3 30468143/30468145, W11H3U 30468146 pending (memory quota). T2: charts e24,
-e32 `[1]` on the plane at both primes locally; the main chart and the full ET0 plane requested (ET0GEN, ET0P, ET0L).
-The laptop was suspended 09:39-10:20. 08:55 workstation OOM (not my run). Every computation via `swarm/sw run`
-(shared 9 GB cap). Started 08:15; reading done (LANE, COMMON, MISSION, PRIOR_ART, line_calibration, M60 result/NOTES/tools,
+Status (2026-11-26 17:05): ENDED with result.md. T1 and T3 decided ([1] at both primes; the three-parameter run 14 h / 27.6 h,
+161 GiB). T2 pending: full ET0 30476306/08 and main2A 30478081 running; e24, e32 (both primes) and main2B (65521) [1].
+What each pending answer means: result.md Sec. 4. Started 08:15 on 11-25; reading done (LANE, COMMON, MISSION, PRIOR_ART, line_calibration, M60 result/NOTES/tools,
 M61 cluster README/gen.sh, M84 REVIEW addenda, M70 cluster README and Sec. 4, rules/CLUSTER.md, K entries, facts
 97c10cc1 344bb284 841e645a dd5bb762 fc3ae9bc, R11 I39 I75 U32, bulletin). Cores 4-7.
 
@@ -130,7 +129,7 @@ M61 cluster README/gen.sh, M84 REVIEW addenda, M70 cluster README and Sec. 4, ru
   Local lines (master, 4 thr): w11alll 1.8 s / 0.09 GB at both primes (x2 weights 3.6 s, plane vector 2.2 s: W3
   stays); w11s2l 4.4 s / 0.27 GB. w11all is 1.23 M terms (36.8 MB). Requests W11GEN3, W11S2, W11ALL (README).
 
-## RESUME HERE (11:58)
+## Ended 26 Nov (was: RESUME HERE 11:58; superseded by result.md Sec. 4 and 9)
 
 Pending cluster requests (`swarm/sw jobs M88`):
 - W11H3 30468143 (65521), 30468145 (65519); W11H3U 30468146 (uncapped, 65521): T1, the plane h0 = 3. On the answer:
@@ -149,6 +148,15 @@ Pending cluster requests (`swarm/sw jobs M88`):
   calibration plane w11allp). On answers: price table (T1 plane, s0 = 2 plane, allp, all), what a fourth
   direction / stage 12 would cost; a non-unit -> -l 2, then elimination to the parameters.
 - Then: result.md (T1 price, T2 answer, T3, structure, next steps), sync, final message.
+
+- 11-25/26 cluster answers (JOBS.md rows M88/...; details result.md Sec. 2-4): w11allp `[1]` 124 s / 98 s; W11S2
+  65519 `[1]` 271 s (65521 job 30482555: no OUT row); W11ALL `[1]` at 65521 (14 h 08, 161 GiB, znver4) and 65519
+  (27 h 33, 160.6 GiB, spr): T3 decided. T2: ET0GEN e24, e32 `[1]` on the cluster at both primes; main2B `[1]` at
+  65521 (1763 s, 15.9 GB); ET0L: full ET0 generic line `[1]` 340 s, main-chart line 58 min / 23.6 GB, DRL line OOM at
+  190 GB after 10 h 52; controls non-unit (2033, 1859, 2004 elements); ET0P main chart cancelled by the orchestrator;
+  full ET0 30476306/08 and main2A 30478081 running at the end.
+- 26 Nov 17:05 result.md written; lane ended with T2 pending (decided with the orchestrator's leave: T3 should not wait
+  for its referee). M104's twins declined (result.md Sec. 5).
 
 ## Dead ends
 
