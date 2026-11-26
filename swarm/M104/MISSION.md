@@ -2,7 +2,7 @@ Last updated 2026-11-26 14:50 by the prior-art check of M104 (Claude Opus 5.5)
 
 # M104: weights for plane-sized weighted F4 runs: the scale lambda* and the guard weight (R11 U32, I75)
 
-You are lane M104 (Claude Opus, effort xhigh). Rules: `rules/COMMON.md`, `rules/LANE.md`. Cores 16-19
+You are lane M104 (Claude Opus, effort xhigh). Rules: `rules/COMMON.md`, `rules/LANE.md`. Cores 12-15 (reassigned by the orchestrator at launch, 26 Nov)
 (`swarm/.state/M104.cores`), 3 GB per process, `SW_MEM_GB` up to 6 for one run at a time when `free -g` allows; at most
 two heavy processes at once (the workstation is shared). Kind: **target lane** (proposed by the prior-art check; the
 user chooses). No time limit; the stop criterion is below.
