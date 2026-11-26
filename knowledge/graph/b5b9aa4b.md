@@ -5,7 +5,7 @@ kind = "side result"
 group = "Q2 E_T"
 tags = ["AX", "real", "num"]
 status = "open"
-updated = "2026-11-26 11:47 by the referee of M98 and M99 (Claude Opus 5.5)"
+updated = "2026-11-26 15:24 by the short referee of M103 (Claude Opus 5.5)"
 statement = """
 Of the 70 half-arcs of M81/ARCS whose kernel-form point stays bounded as g -> 0 (M94's prior-art check), re-tracked
 to the wall g = 0: on 21 (19 distinct ends) the low jet (levels 3-5 of M40's model) converges to the low part of a
@@ -72,3 +72,7 @@ depends_on = ["388e24d8|M40's engine", "e6534b44|python-flint"]
 - Class-1 ends are real (AX0) stage-9 jets: [[6aa2ca0d|(AX0)(i) fails at stage 9 (exceptional curve)]].
 - Near-failures of (i) at this wall would need a common zero of F1..F4 on (AX0)'s stage-9 jets (Z_0, heuristic
   reduction; `rounds/R11/IDEAS.md` I82).
+- Class-1 ends, odd sector (R11 U37; numerical, M103 REVIEW verdict 8): M96's S along the arc tends to S(y0 + t k1),
+  t = -30 c'/kappa_6, not to S(y0) (k0 moves M on row 500 only, k1 off Z). Two kinds: (1, -1) in Pi of that limit
+  with q + 4hs != 0 at y0 (52560-, 29225+), or y0 in V = {q + 4hs = 0} with v -> 0 like g (50437-, 73837-: M97's
+  q + 4hs ~ 1e-5 there). Pi along the arc and Pi of the limit agree to 0.005 degrees at |g| ~ 1e-4 (73837-).

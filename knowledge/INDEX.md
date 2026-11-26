@@ -1,4 +1,4 @@
-Last updated 2026-11-26 14:44 by the referee of M97 (Claude Opus 5.5)
+Last updated 2026-11-26 15:24 by the short referee of M103 (Claude Opus 5.5)
 
 # Knowledge base: index (read by every agent at start)
 
@@ -160,8 +160,9 @@ superseded them, the commit that still holds the text); every index line states 
 - K71 [AX] Stage 10 of (AX)(i) is five explicit functions on the stage-9 cover (M63), explicit at every stage (X39) and
   at general axis jets with complex constants (M66; exact); no single row is a unit, frozen lifts and generator
   counts bound no deciding stage (X39), closure off the crossing excludes nothing (X40), odd functionals carry no sign
-  (M66), the odd block one stage up has no identity (M74); the re-centring identity S v = L F (M96, exact, h g s != 0)
-  puts every common zero of F1..F4 into E_T and leaves three functions on the curve E_T, with no further identity
+  (M66), the odd block one stage up has no identity (M74); the re-centring identity S v = L F (M96, exact, h g s != 0;
+  on g = 0 it puts Z_0 into V cup P, M103) puts every common zero of F1..F4 into E_T and leaves three functions on the
+  curve E_T, with no further identity
   known there (heuristic): use the structure for meaning, subsystems and counts, not as a route to (i) on E_T.
 - K88 [AX][real] The (ii-a) restricted container E_A is E_T's trace on s = 0 (outline): real points in D_ell,0 (one
   certified, the end of a real arc of E_T(R)), about 5e4 complex points on M65's component (heuristic); listing
@@ -170,8 +171,8 @@ superseded them, the commit that still holds the text); every index line states 
   divide it out (or use M63's F_i) before any bound or statistic; the stage-9 jet escapes only along the shear chain
   (exact; pole <= 2 proved in outline), and the ends are real (AX0) stage-9 jets or 14-of-15 points (numerical, 49
   half-arcs); stage 10 sees the wall only through F5, Res F5 = 2240 h s rho C (numerical): plan the edge through
-  (AX0) (Z_0) where rho != 0, not more arcs; compare arc limits with the end's (AX0) jet, not the last point's (M94,
-  M99).
+  (AX0) (Z_0) where rho != 0, not more arcs; compare arc limits with the end's (AX0) jet, not the last point's, and
+  odd-sector limits (S, Pi) with y0 + t k1, not y0 (M94, M99, M103).
 
 ## Methods and tools (`methods.md`)
 
@@ -231,9 +232,10 @@ superseded them, the commit that still holds the text); every index line states 
   (0.11.0; pitfalls above; master's `-q` untested).
 - K45 [AX] A solution "point" of a reduced jet model can be an affine family (pitfalls above); at invariant stage 9:
   four level-8 directions of ker T_9 and one level-7 direction (M63, exact); Pi and E_T do not depend on them on
-  h g s != 0 (M70, exact; the reason: the family moves M only by columns that C contains, M96), and on s = 0 with
-  h g != 0 (M101, exact); at h = 0 a sixth (e7_5) enters the odd core; on s = 0 e7_0 replaces e7_4, and models that
-  hold e7_4 = 0 are singular there (M92, CLAIM).
+  h g s != 0 (M70, exact; the reason: the family moves M only by columns that C contains, M96), on s = 0 with
+  h g != 0 (M101, exact) and on g = 0 with h s != 0, where k0 joins (M103, exact); at h = 0 a sixth (e7_5) enters the
+  odd core; on s = 0 e7_0 replaces e7_4, and models that hold e7_4 = 0 are singular there (M92, CLAIM). A new wall:
+  re-check with the definition engines on the wall, seconds over Q (M101, M103).
 - K46 [num][real] Real invariant stage-9 jets: exact Q-models at multiprecision points, Krawczyk at 2000 bits (M56);
   a second model by a parametric Krawczyk (parameters in the box, not at the midpoint) with exact invariants matched
   (M65); over C float64 in M70's kernel form (raw system: column scaling, fails near s = 0), complex Krawczyk at 400

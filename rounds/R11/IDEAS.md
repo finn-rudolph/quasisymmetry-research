@@ -1,4 +1,4 @@
-Last updated 2026-11-26 14:43 by the referee of M97 (Claude Opus 5.5)
+Last updated 2026-11-26 15:25 by the short referee of M103 (Claude Opus 5.5)
 
 # Round 11: ideas and unexplained regularities
 
@@ -124,7 +124,7 @@ I71 are open ends of a round-10 referee that had no entry. New ideas start at I7
   - (c) unbounded levels 3-5: the 28 stretches, and class 3 (36387-: e5_1 ~ 1/g with kappa_6 -> 37.6, so neither
     bounded nor a kappa_6 -> 0 end).
   - (d) the corners: h* = 0 (no class-1 end by c4630cbc; the escape branch is not excluded, F5's residue vanishes
-    there) and s* -> 0 (I84); Proposition P's (N); Z_0 over Q.
+    there) and s* -> 0 (I84); Proposition P's (N); Z_0 over Q (a route: I92).
 
 ### I83. Chain coordinates as the chart at the g0-edge (source: `swarm/M94/result.md` Sec. 8 item 3)
 
@@ -164,7 +164,12 @@ I71 are open ends of a round-10 referee that had no entry. New ideas start at I7
 - First test: (a) q + 4hs and Pi at the jets where M97 evaluates F1..F4 (I82), and whether (1, -1) is in Pi at M94's
   two certified (AX0) jets (minutes each); (b) the proof at g = 0: (LK) there (A loses SB's column, so [x^5 z] joins
   the left kernel: harmless, kappa_500 = 0) and Lemma 2 for the free family in a model without g-pivots (I83's chart).
-- State: open (a prediction, not checked). Bears on I82 (M97, running) and U37.
+- State: tried by M103's prior-art check (26 Nov; no lane, the user's decision): **answered, yes**. The identity
+  holds on g = 0 with h s != 0 as w S (1, -1)^T = L F, w = q + 4hs, by M96's proof; the g = 0 inputs (the 6-member
+  family with k0, the left kernel of A on the z^>=2 rows) are exact over Q in two definition engines. So Z_0 lies in
+  V cup P (53994033, proved). Both premises of the first test (b) were wrong and harmless: k0 takes [x^5 z] where
+  kappa_6 != 0, and no chain chart is needed. `swarm/M103/PRIOR_ART.md`, `swarm/M103/REVIEW.md` verdicts 1-7. Not to
+  be carried over.
 
 ### I86. Certificate denominators and the norm of det S (source: `swarm/M96/result.md` Sec. 7 N3)
 
@@ -187,6 +192,19 @@ I71 are open ends of a round-10 referee that had no entry. New ideas start at I7
   on E_T jets that extend to stage 11.
 - State: set aside (M96, hand derivation, heuristic; `swarm/M96/REVIEW.md` verdict 10): it acts at stage 12, not on
   the stage-10 functions, so it is no third layer on E_T and of no use for (i). Not to be carried over.
+
+### I92. Z_0 in characteristic 0 through V and P (source: `swarm/M103/PRIOR_ART.md` Sec. 6, `MISSION.md`)
+
+- Source: M103's prior-art check and its short referee (`swarm/M103/REVIEW.md` verdicts 3, 6-7, 10).
+- Idea: by 53994033, Z_0 lies in V cup P, V = {e3_3 = 0} on the (AX0) curve (finite: CLAIM), P = {(1, -1) in Pi}
+  (expected empty). So Z_0 over Q is two zero-dimensional questions. One is that F1, F2 have no zero on V, checked on
+  a rational description of V. The other is that P misses Z_0. That would give Z_0 over Q (98b7cf3a), which
+  319e2825 assumes for the edge g -> 0 of (AX)(i), and with M97's implication (AX0)(i) at stage 10 in M40's model.
+- First test: deg V. Run core + e3_3 = 0 + guards at 65521 in M97's weighted x2 form (Z0W driver), solve mode or -e
+  for an eliminant in h (a cluster hour). Then P, which needs an odd core of M40's model at g = 0 (none exists).
+- Risk: K23. V with thousands of points and large coefficients would make the step over Q as heavy as the plane,
+  and P has no model yet. Kind if launched: a target lane on Opus.
+- State: open (recorded 26 Nov; not recommended now, the user's choice).
 
 ## Ideas for the (ii-a) first target and Theorem 1's scope at s0 = 0
 
@@ -530,10 +548,13 @@ None carried. The rerun with msolve master and DMTCP that a goal needs (R10 I59)
   `swarm/M94/review/ref_ax0cert_50437p.txt`).
 - Why it matters: probably nothing; if q + 4hs -> 0 at every (AX0) stage-9 jet, it would be a second equation of
   M48's exceptional curve (cheap to test at the next certified ends).
-- State: unexplained. A candidate (M96's referee, `swarm/M96/REVIEW.md` "For the orchestrator"; I85): at g = 0,
-  v = (q + 4hs)(1, -1), and "v in Pi" is closed where rank C stays 26, so a bounded end of E_T at the wall has
-  q + 4hs = 0 or (1, -1) in Pi. If the two certified jets are such ends, (1, -1) lies in Pi there (q + 4hs != 0):
-  test Pi at them (minutes). Class-2 ends (jet poles) are not covered by this argument.
+- State: **explained (numerical) for the (AX0) / class-1 part** by M103's prior-art check (`swarm/M103/PRIOR_ART.md`
+  Answer item 3; `swarm/M103/REVIEW.md` verdicts 8-9). Along a class-1 arc S tends to S(y0 + t k1), t = -30
+  c'/kappa_6, not to S(y0). So the candidate above fails at y0 itself, and the ends are of two kinds: (1, -1) in the
+  kernel of that limit (52560-, 29225+; 0.0117 is an ordinary value), or y0 in V = {q + 4hs = 0} with v -> 0 like g
+  (50437-, 73837-: M97's ~1e-5). "q + 4hs -> 0 at every (AX0) jet" is refuted (1e-5..0.34 at 14 certified jets). The
+  class-2 part (v -> 0 like g on 75293-, 53478-) is untested but bears on no goal (F5's pole decides (i) there,
+  d6cc5cff). Not to be carried over.
 
 ### U38. Stage 9 is square in both sectors, 5 = 5 even and 28 = 28 odd (source: `swarm/M96/result.md` Sec. 5, 7)
 

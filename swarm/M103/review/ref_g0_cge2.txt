@@ -1,0 +1,39 @@
+# swarm/sw run M103 swarm/M103/review/ref_g0_cge2.py (referee of M103, 11-26 15:18; wall time in the last line)
+level 3: 16 invariant unknowns, rank 12, kernel 4 (0.0s)
+level 4: 20 invariant unknowns, rank 15, kernel 5 (0.0s)
+background through level 4: all equations of levels <= 4 hold identically (0.0s)
+q = 2[x^2]u_z = -4*h*s - 2*a3;  [x^2]u_y = a1;  [xy]u_x = -2*a2;  [x^2y]chi = h - 3*a0
+levels 8, 9: symbols factored (0.1s)
+background on the wall: no g anywhere in chi, u (levels <= 4)                                                          True
+(F7) level-7 invariant kernel: dimension 6; stage-8 columns: 2 rows, rank 2 over Q(h, s, jet), symbols ['h', 's']
+(F7) stage 8: rank 2 wherever h s != 0 (a 2 x 2 minor monomial in h, s: 256)                                           True
+(F7) stage-8 kernel: 4 polynomial vectors, independent wherever h s != 0 (minor 15)                                    True
+(F7) the four combinations have zero stage-8 column identically                                                        True
+(F7) stage 9 (z-type rows) on the stage-8 kernel: rank 2, a 2 x 2 minor monomial in h, s: -4838400*h*s                 True
+     => the level-7 parts of the family at g = 0 form a 2-dimensional space wherever h s != 0
+(F7) X7 = (2h+s) g(Im zeta^7) - s s(Re zeta^7): stage-8 column 0 and stage-9 z-type rows 0 (identically)               True
+(F7) s(x^7): stage-8 column 0 and stage-9 z-type rows 0 at g = 0 (identically)                                         True
+     so the level-7 parts of the family at g = 0 are exactly span(X7, s(x^7)) where h s != 0 (independent for s != 0)
+(F8) level-8 invariant kernel: dimension 7; T_9 rows [(0, 5, 0), (2, 3, 0), (4, 1, 0)]; rank over Q(h, s, jet) 3; constant columns 6 of rank 3
+(F8) G, SH, SB, K have zero stage-9 column; T_9 has rank 3 on constant columns: level-8 family = span(G, SH, SB, K)    True
+   G   z-type rows: {'501': '2688*s', '321': '-26880*s', '141': '13440*s'}
+   SH  z-type rows: {'501': '5376*h + 2688*s', '321': '-53760*h - 26880*s', '141': '26880*h + 13440*s'}
+   SB  z-type rows: {}
+   K   z-type rows: {'501': '-1344*h^2 - 6720*h*s + 2688*s^2 + 2688*a3 - 168', '321': '-13440*h^2 + 13440*h*s - 26880*s^2 - 26880*a3 + 1680', '141': '20160*h^2 + 20160*h*s + 13440*s^2 + 13440*a3 - 840', '312': '6720*h', '132': '-6720*h'}
+   X0  z-type rows: {'501': '-176736*h^3*s - 85344*h^2*s^2 + 64512*h^2*a3 + 29568*h*s^3 + 98112*h*s*a3 - 5544*h*s + 3696*h*a1 - 336*h*a2 + 28224*s^2*a3 - 3360*s^2 + 18144*s*a0 + 2016*s*a2', '321': '557760*h^3*s + 262080*h^2*s^2 - 430080*h^2*a3 - 188160*h*s^3 - 658560*h*s*a3 + 35280*h*s - 23520*h*a1 - 36960*h*a2 - 174720*s^2*a3 + 20160*s^2 - 20160*s*a0 - 20160*s*a2', '141': '3360*h^3*s + 3360*h^2*s^2 + 107520*h^2*a3 + 40320*h*s^3 + 168000*h*s*a3 - 7560*h*s + 5040*h*a1 + 38640*h*a2 + 33600*s^2*a3 - 3360*s^2 - 70560*s*a0 + 10080*s*a2', '312': '47040*h^2*s + 80640*h*s^2 + 13440*h*a3 - 40320*s*a3 + 1680*s', '132': '-20160*h^2*s - 26880*h*s^2 - 13440*h*a3 + 40320*s*a3 - 1680*s', '303': '2240*h*s', '123': '-6720*h*s'}
+   K0  z-type rows: {'501': '1176*h^3 - 1176*h^2*s + 2352*h*a3 - 2352*s*a3 + 3528*a0 - 1176*a2'}
+(A) l1 kills all six family columns at g = 0 (G, SH, SB, K, X0, K0), identically                                       True
+(A) l2 kills all six family columns at g = 0 (G, SH, SB, K, X0, K0), identically                                       True
+(A) l3 kills all six family columns at g = 0 (G, SH, SB, K, X0, K0), identically                                       True
+(A) l4 kills all six family columns at g = 0 (G, SH, SB, K, X0, K0), identically                                       True
+(A) the six z^>=2 rows: rank 2 over Q(h, s, jet); minor (rows 312, 303; columns K, X0) = 15052800*h**2*s               True
+(A) K0 (the new direction) has no entry on the z^>=2 rows in this completion                                           True
+(A) no z-type entry depends on the 4-jet (c0..c4): columns depending on it: []                                         True
+(x) q = 2[x^2]u_z at g = 0: -4*h*s - 2*a3
+(x) K0 on [x^5 z]: 1176*h^3 - 1176*h^2*s + 2352*h*a3 - 2352*s*a3 + 3528*a0 - 1176*a2
+(x) 2240 h s l5 on the six columns: {'G': '0', 'SH': '0', 'SB': '0', 'K': '0', 'X0': '0', 'K0': '0'}
+(x) rank of the nine z-type rows over the six columns (generic): 4 (4 means: with the three z-free rows of level 9, rank A = 7 and the left kernel of A has dimension 5)
+(x) K0 on [x^5 z] = 1176 (3 a0 - a2 + 2 (h - s) a3 + h^2 (h - s)): True (the form of kappa_6 = -120 (3 e3_0 - e3_2 + 2 (h - s) e3_3 + h^2 (h - s)), 68342c39)
+(x) 4 x 4 minor (rows 501, 312, 303, 141; columns K0, K, X0, G) = -237916127232000*h**2*s**2*(-3*a0 + a2 - 2*a3*h + 2*a3*s - h**3 + h**2*s); divided by that form: 237916127232000*h**2*s**2
+
+ALL CHECKS PASS (1.2s)

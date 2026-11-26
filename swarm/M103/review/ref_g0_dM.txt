@@ -1,0 +1,13 @@
+# swarm/sw run M103 swarm/M103/review/ref_g0_dM.py (referee of M103, 11-26 15:19)
+background: 2-jet with P, u11; level 3 = particular + kernel (4 invariant a0..a3, 4 odd b0..b3); equations of levels <= 3 hold to first order in the odd coordinates: True (0.0s)
+level-8 symbol factored: 153 unknowns, 176 rows, kernel 13 (0.0s)
+   s(x^7)         d/dP  : {'9:500': '-1176*h + 588*g + 1176*s'}
+   s(x^7)         d/db3 : {'9:500': '588'}
+(a) s(x^7) completed: no odd derivative on stage 8                                                               True
+(a) s(x^7) completed: no odd derivative on the z-type rows of stage 9 (so its columns lie in span(e500, e320, e140) inside Z), every g True
+   s(x^7) even stage-9 column, z-type rows (invariant background): {'401': '-210*g'}
+(b) z-type part = -210 g x^4 z: vanishes exactly at g = 0                                                        True
+(c) control: kk(Re zeta^7) moves M on z-free rows only (ref_lemma1 (T3))                                         True
+(c) control: X7 moves M on z-type rows only at 311, 131 in columns P, u11 (ref_lemma1 (T3))                      True
+
+ALL CHECKS PASS (0.1s)

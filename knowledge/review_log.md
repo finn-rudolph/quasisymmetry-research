@@ -1,4 +1,4 @@
-Last updated 2026-11-26 14:44 by the referee of M97 (Claude Opus 5.5)
+Last updated 2026-11-26 15:25 by the short referee of M103 (Claude Opus 5.5)
 
 # Knowledge reviews
 
@@ -756,3 +756,15 @@ entry touched.
 | K70 | M | rewritten (title, the planes item, a solve-mode item, a control, Scope, Evidence; index line) | weighting decided a second plane DRL could not at the same memory (M97's Z_0, x2: 2 h at 125 GiB where DRL died at 128 GB in degree 18); the line predicts direction, not size; solve mode is not helped (M97 verdicts 1, 7) |
 | attempts.md | A | new line ((AX)(i): M97) | I82's Z_0 decided mod p, the reduction as an implication, the open strata |
 | attempts.md | A | new line ((AX0)(i): M97) | the whole statement mod p in M40's model; chart AN of model J not rerun |
+
+## Short referee of M103 (26 Nov)
+
+By the short referee of M103's prior-art check (the Cramer rule on g = 0, R11 I85 and U37; `swarm/M103/REVIEW.md`).
+One row per entry touched.
+
+| Entry | File | Action | Reason |
+|---|---|---|---|
+| K45 | T | Scope: the g = 0 case and the method for a new wall; Evidence, Source; index line | the family grows by k0 at g = 0 and k0 takes [x^5 z]; three inputs re-checked over Q in seconds with the definition engines (M103 verdicts 1-2, 5) |
+| K71 | M | one clause in Scope, Evidence, Source; index line | the identity on g = 0 puts Z_0 into V cup P (M103 verdict 3) |
+| K91 | M | one sentence in the pitfall, Source; index line | odd-sector limits at class-1 ends must be compared with y0 + t k1, not y0 (M103 verdict 8) |
+| attempts.md | A | new line ((AX)(i): M103) | I85 answered, U37 explained, where it stopped, scope |

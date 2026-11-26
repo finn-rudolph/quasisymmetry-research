@@ -1,4 +1,4 @@
-Last updated 2026-11-26 14:40 by the referee of M100 (Claude Opus 5.5)
+Last updated 2026-11-26 15:24 by the short referee of M103 (Claude Opus 5.5)
 
 # Knowledge base: mathematics (approaches and their limits)
 
@@ -337,16 +337,19 @@ Rewrite an entry when its lesson changes; do not append updates.
   pressure, h = 0, the redundancy of CORE10's 14 rows (Lq, Lq'), the contact derivative with the affine source kept
   (I26); closure at singular fibres only at stage 9 (no condition where the crossing locus has its expected
   dimension: K72). M96's identity: all jets with h g s != 0 (exact), and on s = 0 with h g != 0, where F4 and F5 drop
-  out off Omega_0 = 0 ([[634ee970|Odd system and Cramer rule on the face s = 0 (M101)]], exact); g = 0 predicted only
-  (R11 I85); the E_T verdict at three exact points (mod 43, 53, 11) and M81's real points.
+  out off Omega_0 = 0 ([[634ee970|Odd system and Cramer rule on the face s = 0 (M101)]], exact); on g = 0 with h s != 0
+  as w S (1, -1)^T = L F, w = q + 4hs, so common zeros of F1..F4 there lie in V cup P ([[53994033|Cramer rule on the
+  wall g = 0; Z_0 lies in V cup P (M103)]], exact); the E_T verdict at three exact points (mod 43, 53, 11) and M81's
+  real points.
 - Evidence: exact (identities over Q in two or three engines: M63 REVIEW verdicts 4-7, X39 REVIEW verdicts 1-6, M66
-  REVIEW verdicts 3-4, M96 REVIEW verdicts 1-6); proved (the closure lemma, X40 REVIEW verdict 1); heuristic (M96's
+  REVIEW verdicts 3-4, M96 REVIEW verdicts 1-6, M103 REVIEW verdicts 1-3); proved (the closure lemma, X40 REVIEW
+  verdict 1); heuristic (M96's
   "no third layer on E_T", verdict 10); CLAIM (census, engine matches, the jump, the fibres: M63 verdicts 8-11, X39
   verdict 13, X40 verdicts 2, 6, 7; the odd block one stage up: CHECKS_REVIEW verdicts 1-3). Source:
   `swarm/M63/REVIEW.md` (Errors 3), `swarm/X39/REVIEW.md`, `swarm/X40/REVIEW.md`, `swarm/M66/REVIEW.md` (verdicts 3, 4,
   7), `swarm/M74/PRIOR_ART.md`, `rounds/R10/CHECKS_REVIEW.md` (verdicts 1-3), `swarm/M96/REVIEW.md`,
-  `swarm/M101/REVIEW.md` (verdicts 1-6); added 2026-11-21 by the referee of M63; rewritten 2026-11-26 by the referee of
-  M96 (one clause of Scope by the short referee of M101)
+  `swarm/M101/REVIEW.md` (verdicts 1-6), `swarm/M103/REVIEW.md` (verdicts 1-3); added 2026-11-21 by the referee of
+  M63; rewritten 2026-11-26 by the referee of M96 (one clause of Scope each by the short referees of M101 and M103)
 - Reopen if: a relation among the three residual functions on E_T (M96), e.g. a common zero of two of them that recurs
   across primes; a grading from the (transversal degree, z-exponent)
   structure that lowers the elimination degree on planes (`rounds/R9/IDEAS.md` I18); a source-preserving contact
@@ -399,7 +402,9 @@ Rewrite an entry when its lesson changes; do not append updates.
   parameters followed along the arc, never with the object at the last point's parameters. (h, s) still move at
   |g| ~ 1e-5 and the (AX0) jet's F_i depend steeply on h (dF4/dh about -1.7e3, dF5/dh about -2e9 at 50437+): the jet
   at the last point's h faked "F4 has not converged" (M94's referee) and "1 - ratio about 1e3 |g|" (M99); with the jet
-  followed to the end, F1..F5 agree to 1e-5..1e-3.
+  followed to the end, F1..F5 agree to 1e-5..1e-3. For the odd sector (M, S, Pi) the reference object at a class-1 end
+  is y0 + t k1, t = -30 c'/kappa_6, not y0: the escape's k0 part moves M on row 500 only, its finite k1 part moves M
+  off Z (M103, numerical at four ends; U37's small q + 4hs marks ends with y0 in V).
 - Scope: M40's model (M56's Q-model, free coordinates 0), invariant stage 9; the factor exact mod p at three parameter
   points (CLAIM for all), core[17] not examined; the shear chain exact; the escape structure proved under its
   hypotheses; the two kinds numerical on 21 + 28 half-arcs of M81/ARCS with bounded kernel-form point (19 + 26 distinct
@@ -410,8 +415,9 @@ Rewrite an entry when its lesson changes; do not append updates.
 - Evidence: exact (shear chain, two certified real (AX0) stage-9 jets with s != 0), proved in outline (escape
   structure), CLAIM mod p (the factor), numerical (the classes, the F_i, the residue: two routes, 4e-7 and 3e-11 at
   two ends). Source: `swarm/M94/result.md`, `theorem.md`, `swarm/M94/REVIEW.md` (verdicts 1-12),
-  `swarm/M99/PRIOR_ART.md`, `swarm/M99/REVIEW.md` (verdicts 1-7, Errors 1-2); added 2026-11-26 by the referee of M94,
-  rewritten 2026-11-26 by the referee of M98 and M99
+  `swarm/M99/PRIOR_ART.md`, `swarm/M99/REVIEW.md` (verdicts 1-7, Errors 1-2), `swarm/M103/REVIEW.md` (verdict 8);
+  added 2026-11-26 by the referee of M94, rewritten 2026-11-26 by the referee of M98 and M99; odd-sector pitfall
+  added 2026-11-26 by the short referee of M103
 
 ## Constructions, closed lines, near-axis
 

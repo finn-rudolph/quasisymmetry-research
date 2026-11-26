@@ -1,0 +1,31 @@
+# Referee of M103, 11-26 15:14-15:17: SW_TIMEOUT=1500 swarm/sw run M103 swarm/M103/review/ref_u37_pi.py 73837:minus:200 52560:minus:400 50437:minus:300 (block 1, 9 s) and ... 50437:plus:400 29225:plus:600 (block 2). Angles in degrees; n = right null vector of S (= Pi), n_arc at the arc point (g != 0), n_inf of S_inf = S(y1 + t_pred k1) at g = 0.
+# arc 73837 minus: 142 tracked points, min |g| = 9.30e-05
+#  g | v/g (arc) | n_arc vs v: angle | w(y1) | t_pred | sing. values of S_inf | angle(n_inf, n_arc) | angle(n_inf, (1,-1)) | angle(n_arc, (1,-1))
+  +9.91e-04 | (-0.1145, -0.1958) | 0.0e+00 | +2.96e-04 | +17.9380 | 5.01e-03 2.30e-06 | 5.11e-02 |  75.27 |  75.32
+  +2.71e-04 | (-0.1128, -0.1937) | 0.0e+00 | +8.10e-05 | +17.4409 | 4.99e-03 5.92e-07 | 1.39e-02 |  75.19 |  75.21
+  +9.30e-05 | (-0.1124, -0.1932) | 0.0e+00 | +2.78e-05 | +17.3148 | 4.99e-03 2.01e-07 | 4.75e-03 |  75.17 |  75.18
+# arc 52560 minus: 314 tracked points, min |g| = 3.49e-06
+#  g | v/g (arc) | n_arc vs v: angle | w(y1) | t_pred | sing. values of S_inf | angle(n_inf, n_arc) | angle(n_inf, (1,-1)) | angle(n_arc, (1,-1))
+  -1.01e-03 | (-12.5628, +12.4462) | 0.0e+00 | +1.22e-02 | +1.9135 | 2.37e-04 1.17e-05 | 6.00e-01 |   0.33 |   0.27
+  -2.77e-04 | (-43.2740, +43.1599) | 0.0e+00 | +1.19e-02 | +1.6922 | 2.34e-04 3.50e-06 | 2.53e-01 |   0.18 |   0.08
+  -1.11e-04 | (-106.2079, +106.0945) | 0.0e+00 | +1.18e-02 | +1.6419 | 2.33e-04 1.44e-06 | 1.12e-01 |   0.08 |   0.03
+  -3.03e-05 | (-388.0608, +387.9477) | 0.0e+00 | +1.17e-02 | +1.6172 | 2.33e-04 3.95e-07 | 3.17e-02 |   0.02 |   0.01
+  -1.69e-05 | (-695.7708, +695.6577) | 0.0e+00 | +1.17e-02 | +1.6131 | 2.33e-04 2.20e-07 | 1.78e-02 |   0.01 |   0.00
+# arc 50437 minus: 229 tracked points, min |g| = 4.18e-04
+#  g | v/g (arc) | n_arc vs v: angle | w(y1) | t_pred | sing. values of S_inf | angle(n_inf, n_arc) | angle(n_inf, (1,-1)) | angle(n_arc, (1,-1))
+  -1.11e-03 | (-0.5665, +0.0402) | 1.2e-06 | -4.37e-05 | -56.6551 | 1.07e-04 2.41e-05 | 1.86e+01 |  22.30 |  40.94
+  -4.18e-04 | (-0.5818, +0.0553) | 0.0e+00 | -1.03e-05 | -56.5861 | 1.15e-04 8.66e-06 | 6.79e+00 |  32.78 |  39.57
+# arc 50437 plus: 146 tracked points, min |g| = 9.86e-06
+#  g | v/g (arc) | n_arc vs v: angle | w(y1) | t_pred | sing. values of S_inf | angle(n_inf, n_arc) | angle(n_inf, (1,-1)) | angle(n_arc, (1,-1))
+   (AX0) Newton failed (1.7e-03)
+   (AX0) Newton failed (1.5e-03)
+   (AX0) Newton failed (1.4e-03)
+   (AX0) Newton failed (1.4e-03)
+   (AX0) Newton failed (1.4e-03)
+# arc 29225 plus: 488 tracked points, min |g| = 5.79e-06
+#  g | v/g (arc) | n_arc vs v: angle | w(y1) | t_pred | sing. values of S_inf | angle(n_inf, n_arc) | angle(n_inf, (1,-1)) | angle(n_arc, (1,-1))
+  -1.01e-03 | (-16.8123, +16.6450) | 0.0e+00 | +1.69e-02 | -113.8931 | 4.24e-04 9.56e-05 | 2.62e+01 |  25.94 |   0.29
+  -3.16e-04 | (-53.7261, +53.5586) | 0.0e+00 | +1.69e-02 | -119.3390 | 3.87e-04 3.15e-05 | 8.31e+00 |   8.22 |   0.09
+  -9.52e-05 | (-178.4009, +178.2334) | 8.5e-07 | +1.70e-02 | -121.1134 | 3.85e-04 9.42e-06 | 2.50e+00 |   2.47 |   0.03
+  -2.69e-05 | (-630.2844, +630.1168) | 0.0e+00 | +1.70e-02 | -121.6658 | 3.85e-04 2.65e-06 | 7.06e-01 |   0.70 |   0.01
+  -9.61e-06 | (-1766.6711, +1766.5035) | 1.5e-05 | +1.70e-02 | -121.8063 | 3.85e-04 9.45e-07 | 2.52e-01 |   0.25 |   0.00

@@ -1,4 +1,4 @@
-Last updated 2026-11-26 14:44 by the referee of M97 (Claude Opus 5.5)
+Last updated 2026-11-26 15:25 by the short referee of M103 (Claude Opus 5.5)
 
 # Knowledge base: ledger of attempts per open statement
 
@@ -330,6 +330,13 @@ by that explicit set ([[30948700|Theorem 1, container form: (AX)(i) replaced by 
   Stopped: answered; the bulk of a denominator is its section's own minor (K65), deg pi(H) not computed (no decision
   needs it). Scope: X38's support and orders; small-prime sections are not X38's. K65; `swarm/M102/PRIOR_ART.md`,
   `REVIEW.md`.
+- M103 (round 11 prior-art check, no lane; the user, 26 Nov): I85, M96's identity on the wall g = 0, and U37.
+  Outcome: the identity holds there as w S (1, -1)^T = L F, w = q + 4hs, by M96's proof with its g = 0 inputs
+  re-checked over Q in two definition engines; so Z_0 lies in V cup P ([[53994033|Cramer rule on the wall g = 0; Z_0
+  lies in V cup P (M103)]], proved). V's F_p-points appear only mod 103, 109 (census to 131, F1..F4 != 0 there);
+  U37's small q + 4hs marks class-1 ends with y0 in V (numerical, four ends). Stopped: answered; it decides nothing
+  new mod p (Z_0 is `[1]` at two primes). Scope: h s != 0, (AX0) jets of M40's model; class-2 ends of U37 untested.
+  Open: Z_0 over Q through V and P (R11 I92). K45, K71, K91; `swarm/M103/PRIOR_ART.md`, `REVIEW.md`.
 - Guard locus h0 = 0: AXh0 (M27, ran in round 7, stage 10, 65521): no answer in 22 h at 70 GB; M31 H9 (stage 9 on
   h0 = 0, 65521 only): H9i timeout at 5 h 33 min, 68 GB, the (ii-a) parts OOM-killed at 128 GB; M51's h0 = 0 core (41
   equations in 12 unknowns): degree-12 wall at 3 GB; census only (M41); M64's count: functions from stage 7, stage 9

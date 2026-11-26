@@ -1,4 +1,4 @@
-Last updated 2026-11-26 14:44 by the referee of M97 (Claude Opus 5.5)
+Last updated 2026-11-26 15:24 by the short referee of M103 (Claude Opus 5.5)
 
 # Knowledge base: methods and tools
 
@@ -302,8 +302,15 @@ formats: `qslib/README.md`.
   kernel of C and kappa^T M are constant on the family ([[75e0c575|Odd system at invariant stage-9 jets: level-8
   block, free family through Z (M96)]]). At s = 0, where o7_0 no longer reaches e_311 - e_131, Z still lies in col C
   wherever h != 0 (the stream s(Im zeta^7) carries 13440 h (e_311 - e_131)), and the family's level-7 part is e7_0, so
-  the same holds where h g != 0 ([[634ee970|Odd system and Cramer rule on the face s = 0 (M101)]]). At h = 0 the family
-  has six members (e7_5 joins) and e7_5 enters the odd core N0
+  the same holds where h g != 0 ([[634ee970|Odd system and Cramer rule on the face s = 0 (M101)]]). At g = 0 the family
+  has six members (k0 = e7_1 - (6 e3_3 + 3 h^2) e8_3 joins; level-7 parts span(d7, e7_1) where h s != 0), k0 moves M
+  on row 500 only, so Pi is again constant where h s != 0; but k0 takes the stage-10 row [x^5 z] (coefficient
+  proportional to kappa_6), which changes the left kernel of A ([[53994033|Cramer rule on the wall g = 0; Z_0 lies in
+  V cup P (M103)]]). Method for a new wall: re-check the family's level-7 parts, M's derivative along each new
+  direction and the left kernel of A on the rows the identity reads, coordinate-free, with the M63 and M96 referees'
+  definition engines (`swarm/M63/review/ref_engine.py`, `swarm/M96/review/ref_lemma1.py`) with the 2-jet set on the
+  wall: seconds, over Q (`swarm/M103/review/ref_g0_cge2.py`, `ref_g0_dM.py`; s = 0: `swarm/M101/review/`).
+  At h = 0 the family has six members (e7_5 joins) and e7_5 enters the odd core N0
   ([[841e645a|M40's model on the guard plane h = 0 (M70)]]); whether Pi depends on it is not known (rank N0 was
   constant in e7_5 at the 26 F_31-rational jets of h = 0), so E_T at h = 0 keeps e7_5 as an unknown (M70's ET0).
   On s = 0 the free set is {e7_0, e8_0, e8_2, e8_5, e8_6} (M40's reduction at s = 0), not {e7_4, ...}: the 28 x 28
@@ -315,11 +322,12 @@ formats: `qslib/README.md`.
   coordinates at s = 0 where h g != 0 (634ee970 above); h g = 0 on s = 0 is not covered. M40's own engine reduces at
   s = 0 and is not affected.
 - Evidence: exact (M70 on M56's Q-model: REVIEW verdicts 3, 5; M63 REVIEW verdicts 6-7; s = 0: M101 REVIEW verdicts
-  1-2, two engines); mod p at sample orbits before (M40's referee); the singularity of the e7_4 models on s = 0: CLAIM
-  (mod p at random points and slices) and numerical. Source: `swarm/M40/REVIEW.md`, `swarm/M63/REVIEW.md`,
-  `swarm/M70/REVIEW.md` (verdict 5, Errors 4), `swarm/M92/PRIOR_ART.md` (T5), `swarm/M92/REVIEW.md` (verdict 4),
-  `swarm/M96/REVIEW.md` (verdicts 1-2), `swarm/M101/REVIEW.md` (verdicts 1-2); added 2026-11-19 by the referee of M40;
-  rewritten 2026-11-26 by the referee of M96 and by the short referee of M101
+  1-2, two engines; g = 0: M103 REVIEW verdicts 1-2, 5, two engines); mod p at sample orbits before (M40's
+  referee); the singularity of the e7_4 models on s = 0: CLAIM (mod p at random points and slices) and numerical.
+  Source: `swarm/M40/REVIEW.md`, `swarm/M63/REVIEW.md`, `swarm/M70/REVIEW.md` (verdict 5, Errors 4),
+  `swarm/M92/PRIOR_ART.md` (T5), `swarm/M92/REVIEW.md` (verdict 4), `swarm/M96/REVIEW.md` (verdicts 1-2),
+  `swarm/M101/REVIEW.md` (verdicts 1-2), `swarm/M103/REVIEW.md` (verdicts 1-2, 5); added 2026-11-19 by the referee of
+  M40; rewritten 2026-11-26 by the referee of M96 and by the short referees of M101 and M103
 
 ## Gröbner bases, msolve, Singular
 
