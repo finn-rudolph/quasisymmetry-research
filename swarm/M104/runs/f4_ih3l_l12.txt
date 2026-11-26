@@ -1,0 +1,14 @@
+NO ANSWER (memory cap: resident 2.65 GB above max_rss_gb 2.60 (killed)); input sha256 0c79f92de02273a2; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 159.6 s; peak 2.65 GB
+F4 profile of ih3l_l12.log (bins of 60 s of F4 real time; a new bin at each new maximal degree)
+   t_real  rounds  deg           sel     pairs  pairs_mx      largest matrix      new     zero
+        0      16   15-21         47        62        64      976 x 8727           26       21
+        0       1   22-22          4        66        66      876 x 9065            1        3
+        0       1   23-23         10        65        65     2011 x 14474           4        6
+        1      37   16-24        824       701       701     6117 x 24363         332      492
+        2       3   24-25        279       932       932     9631 x 34442         111      168
+       31      47   16-26       5111      2137      2145    26000 x 63586        1493     3633
+       48       2   27-27        921      2250      2250    35932 x 81669         208      714
+      107      68   16-28      10418      3757      4909    47801 x 100806       2894     7605
+      157       9   24-26       3607      1556      3754    57147 x 81186         262     3362
+totals: 184 rounds, 21221 pairs selected, 5331 new, 16004 zero reductions, F4 real 157 s, cpu 527 s, max degree 28
+largest matrix: 47801 x 100806 at degree 28, F4 real time 68 s

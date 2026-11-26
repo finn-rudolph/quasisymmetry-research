@@ -1,0 +1,18 @@
+NO ANSWER (memory cap: resident 2.61 GB above max_rss_gb 2.60 (killed)); input sha256 5444d8960bb9b6a2; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 285.1 s; peak 2.61 GB
+F4 profile of et0s2w_z1.log (bins of 60 s of F4 real time; a new bin at each new maximal degree)
+   t_real  rounds  deg           sel     pairs  pairs_mx      largest matrix      new     zero
+        0       2    5-5           3        44        44       26 x 104             2        1
+        0       2    6-6           6        51        51       74 x 301             5        1
+        0       3    7-7          37       194       194      337 x 1078           28        9
+        0       3    8-8          71       567       567      912 x 2433           37       34
+        0       5    8-9         170      1327      1327     2816 x 6226           95       75
+        0       6    9-10        516      3872      3872     7562 x 14186         240      276
+        2      12   10-11       1469     10814     10814    18501 x 30246         647      822
+       24      10   11-12       4845     36166     36166    44845 x 64697        2084     2764
+       87       1   13-13       7187     36245     36245   102065 x 126395       2038     5150
+       98       6   11-12        837     62769     62769    40745 x 57933         506      334
+      167       1   13-13       5766     63227     63227   105180 x 128290       1938     3828
+      191       1   12-12       2096     81912     81912    44573 x 58618        1295      830
+      241       1   12-12       5568     81810     81810    48674 x 57866        2524     3125
+totals: 53 rounds, 28571 pairs selected, 11439 new, 17249 zero reductions, F4 real 241 s, cpu 888 s, max degree 13
+largest matrix: 105180 x 128290 at degree 13, F4 real time 167 s

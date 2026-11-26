@@ -1,0 +1,18 @@
+NO ANSWER (timeout after 400 s (killed)); input sha256 3daeef562be8861e; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 400.2 s; peak 2.46 GB
+F4 profile of et0s2w_z2.log (bins of 60 s of F4 real time; a new bin at each new maximal degree)
+   t_real  rounds  deg           sel     pairs  pairs_mx      largest matrix      new     zero
+        0       1    5-5           1        36        36        4 x 71              1        0
+        0       2    6-6           5        49        49       46 x 261             4        1
+        0       3    7-7          16       141       141      123 x 579            15        1
+        0       2    8-8          45       336       336      520 x 1817           32       13
+        0       3    9-9         100       934       934     1479 x 4001           57       43
+        0       5    8-10        295      2447      2447     3926 x 8876          160      135
+        1       9    9-11        835      6776      6776     9564 x 18885         400      435
+        6      11   10-12       2567     19216     19216    23724 x 40587        1149     1418
+       66      16   12-13       8101     58919     58919    53934 x 77988        3201     4902
+       66       1   13-13          4     59021     59021    30775 x 48159           1        3
+      271       1   14-14      11665     59035     59035   124522 x 147151       3529     8146
+      309       8   11-13       3604     94310     94327    54349 x 70366        1844     1782
+      333       1   12-12       1558     93162     93162    24440 x 36963        1558        1
+totals: 63 rounds, 28796 pairs selected, 11951 new, 16880 zero reductions, F4 real 333 s, cpu 1261 s, max degree 14
+largest matrix: 124522 x 147151 at degree 14, F4 real time 271 s

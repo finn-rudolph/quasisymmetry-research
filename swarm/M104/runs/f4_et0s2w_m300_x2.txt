@@ -1,0 +1,52 @@
+UNIT (g1, 1 elements); input sha256 85c801f809aa9915; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 163.3 s; peak 1.03 GB
+F4 profile of et0s2w_m300_x2.log (bins of 60 s of F4 real time; a new bin at each new maximal degree)
+   t_real  rounds  deg           sel     pairs  pairs_mx      largest matrix      new     zero
+        0       2    8-8           2        65        65       22 x 51              1        1
+        0       1    9-9           1        64        64        4 x 71              1        0
+        0       2   10-10          2        80        80       51 x 118             1        1
+        0       1   11-11          4        79        79      124 x 402             4        0
+        0       3   11-12         10       134       134      206 x 533             6        4
+        0       3   12-13         25       215       215      486 x 1184           14       11
+        0       3   14-14         17       276       276      675 x 1622            7       10
+        0       3   14-15         41       436       439     1097 x 2604           25       16
+        0       3   16-16         45       690       690     1845 x 4087           22       23
+        0       7   15-17        132      1275      1275     3871 x 7433           69       63
+        0       7   17-18        180      1992      1992     7230 x 12432          76      104
+        0      14   17-19        442      4133      4133    12359 x 20031         201      241
+        1       9   19-20        474      6135      6135    21526 x 32509         187      287
+        5      29   19-21       1310     12981     12981    35991 x 50729         560      751
+       18      30   21-22       2014     22502     22502    59181 x 77975         785     1229
+       78      67   21-23       4894     46175     46175    69918 x 91819        2610     2288
+      137      41   20-23       7255     55050     59477    64274 x 81464        4602     2654
+      163      57    2-20      14736      5515     54947    16196 x 24606        8654     6082
+totals: 282 rounds, 31584 pairs selected, 17825 new, 13765 zero reductions, F4 real 163 s, cpu 529 s, max degree 23
+largest matrix: 69918 x 91819 at degree 23, F4 real time 42 s
+reduce final basis        1 x 1         100.00%        1 new       0 zero         0.00 | 0.00
+---------------- TIMINGS ----------------
+overall(elapsed)      163.22 sec
+overall(cpu)          529.00 sec
+select                  3.77 sec   2.3%
+symbolic prep.         29.95 sec  18.4%
+update                  6.80 sec   4.2%
+convert                 3.33 sec   2.0%
+linear algebra        118.36 sec  72.5%
+reduce gb               0.00 sec   0.0%
+-----------------------------------------
+---------- COMPUTATIONAL DATA -----------
+size of basis                     1
+#terms in basis                   1
+#pairs reduced                31584
+#GM criterion             159247392
+#redundant elements           17848
+#rows reduced                 63181
+#zero reductions              13765
+max. matrix data              69918 x 91819 (0.850%)
+max. symbolic hash table size  2^21
+max. basis hash table size     2^18
+-----------------------------------------
+Grobner basis has a single element
+No solution
+------------------------------------------------------------------------------------
+msolve computation time     163.25 sec (elapsed) / 529.02 sec (cpu)
+msolve output time            0.00 sec (elapsed) /  0.00 sec (cpu)
+msolve overall time         163.25 sec (elapsed) / 529.02 sec (cpu)
