@@ -1,4 +1,4 @@
-Last updated 2026-11-26 15:07 by lane M104 (Claude Opus 5.5)
+Last updated 2026-11-26 15:13 by lane M104 (Claude Opus 5.5)
 
 # M104 cluster requests
 
@@ -99,3 +99,34 @@ head, and `python3 swarm/M88/cluster/f4prof.py $OUT/z0g.log > $OUT/z0g.f4prof.tx
 (`../out/M97/Z0W_Z0_w2_65521/z0w.log`, same command).
 
 **Priority.** High (deliverable 1; the decisive plane A/B, about 2 h).
+
+## ETL: the calibration tool on ET0's generic line (deliverable 2; locally above 3 GB)
+
+**What.** ET0 (E_T on h0 = 0, M88's full weighted formulation, guard z) on the generic line (g, s) = (5 + 3t, 2 + 7t),
+weights WP: M88/ET0L's target (`[1]` in 340 s / 3.4 GB at 16 threads, job 30476310). On the workstation it was
+killed at 3 GB after 6 min (M88 NOTES 09:31). `swarm/M104/cal104.py` runs every pair of scale k in {1 (WP), 2 (x2,
+lambda* = 2 for ET0)} and guard weight g in {1, 2, 4, median unknown weight}: 7 variants, ET0L's mode. On the line
+s = 2 (workstation, `-m 300`): WP z1 568 CPU s, WP z4 800, x2 529, x2 z2 unfinished at 300 s (PRIOR_ART.md).
+
+    OUT=../out/M104/ETL_65521; mkdir -p $OUT
+    sbatch -p mit_preemptable -c 16 --mem=64G -t 08:00:00 -J M104-etl -o $OUT/etl.slurm.out \
+      swarm/ORCH/cluster/shell_job.sbatch M104 "bash swarm/M104/cluster/etl.sh $OUT 16"
+
+`etl.sh` checks the input's sha256 (04445ffc...; rebuilds it with M88's `gen_et0.sh` if it is gone) and runs
+`cal104.py ... --grid --scales 1,2 --guards 1,2,4,M --mode g2 --pairs 300 --threads 16 --timeout 3000 --cap 60
+--slack 3` (a variant is stopped at 3x the best wall time so far and reported unfinished).
+
+**Resources.** 16 cores, 64G, 8 h, mit_preemptable (expected 0.5-2 h: 7 runs of 3-17 min; the slack cuts the slow
+ones).
+
+**Expected answer and meaning.** Seven `[1]` or unfinished ('>' at 3x the best). The table (wall, CPU, GB, closing
+degree, zero reductions) in `etl.slurm.out`, JSON lines in `$OUT/results.jsonl`.
+- k = 2 faster than k = 1 at g = 1: lambda* predicts ET0's scale, and ET0's plane (M88's et0_plane_w, running at WP)
+  might gain from x2 (a note for the orchestrator, not my question).
+- g = 1 best at both scales: the guard weight hurts on ET0's generic line as on s = 2 (the exception to the rule
+  stands on two lines); g > 1 best: the s = 2 line was not representative.
+
+**Please return** `etl.slurm.out`, `results.jsonl` and the `*.f4prof.txt` files (small; into
+`rounds/R11/cluster_out/M104_ETL/`).
+
+**Priority.** Medium (deliverable 2; about an hour of 16 cores).
