@@ -1,0 +1,21 @@
+p=11 (2,2,3): zero among h, s, g, g-2h, g+4h, Fq: none
+p=11 (3,3,4): zero among h, s, g, g-2h, g+4h, Fq: none
+p=11 (3,5,9): zero among h, s, g, g-2h, g+4h, Fq: none
+p=11 (4,1,1): zero among h, s, g, g-2h, g+4h, Fq: ['Fq']
+p=11 (5,3,6): zero among h, s, g, g-2h, g+4h, Fq: none
+p=11 (6,3,1): zero among h, s, g, g-2h, g+4h, Fq: ['Fq']
+p=11 (7,5,9): zero among h, s, g, g-2h, g+4h, Fq: ['g4h']
+p=11 (7,10,2): zero among h, s, g, g-2h, g+4h, Fq: none
+p=11 (7,10,10): zero among h, s, g, g-2h, g+4h, Fq: ['Fq']
+p=11 (8,2,10): zero among h, s, g, g-2h, g+4h, Fq: none
+p=11 (8,5,2): zero among h, s, g, g-2h, g+4h, Fq: ['g_2h']
+p=13 (1,1,1): zero among h, s, g, g-2h, g+4h, Fq: none
+p=13 (4,7,10): zero among h, s, g, g-2h, g+4h, Fq: none
+p=13 (7,7,8): zero among h, s, g, g-2h, g+4h, Fq: none
+p=13 (7,10,10): zero among h, s, g, g-2h, g+4h, Fq: none
+p=13 (8,3,6): zero among h, s, g, g-2h, g+4h, Fq: ['g_2h']
+p=13 (9,2,3): zero among h, s, g, g-2h, g+4h, Fq: none
+p=13 (11,8,8): zero among h, s, g, g-2h, g+4h, Fq: ['g4h']
+p=43 (23,26,11): zero among h, s, g, g-2h, g+4h, Fq: none
+p=53 (1,3,39): zero among h, s, g, g-2h, g+4h, Fq: none
+H points off the union of the planes h, s, g, g - 2h, g + 4h: 16 of 20

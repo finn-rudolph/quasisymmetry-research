@@ -1,0 +1,6 @@
+M102 h_fresh_lines P 43 core swarm/M102/scratch/core11_p43.pkl sha256 5abc302c559b3383 2026-11-26 13:03
+L43_23_26_11: line (23,26,11) + T (9,37,5) mod 43; support at T = 9: 1923 columns, 1375 rows; sections degasc n=1314 (t* 4), degasc_r7 n=1314 (t* 4), degasc_rev n=1314 (t* 4)
+   T with D(T) = 0: degasc [0, 12, 17, 23, 30, 32, 35, 42]; degasc_r7 [3, 8, 11, 12, 14, 23, 28, 32, 34, 35, 37, 38, 41, 42]; degasc_rev [2, 3, 8, 12, 14, 23, 24, 30, 32, 35, 37, 38, 42]; T where the full support is inconsistent: []; H point T = 0: degasc D=0, degasc_r7 D!=0, degasc_rev D!=0  (425s)
+SUMMARY P 43: H points (T = 0): degasc D=0 at 1 of 1, degasc_r7 D=0 at 0 of 1, degasc_rev D=0 at 0 of 1; inconsistent 0
+SUMMARY P 43: controls (other T): degasc D=0 at 7 of 39, degasc_r7 D=0 at 14 of 39, degasc_rev D=0 at 13 of 39; inconsistent 0
+[425s] END

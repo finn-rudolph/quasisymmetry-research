@@ -1,0 +1,6 @@
+M102 h_fresh_lines P 53 core swarm/M102/scratch/core11_p53.pkl sha256 0f850aefa957548f 2026-11-26 13:03
+L53_1_3_39: line (1,3,39) + T (9,37,52) mod 53; support at T = 9: 1987 columns, 1388 rows; sections degasc n=1331 (t* 51), degasc_r7 n=1331 (t* 51), degasc_rev n=1331 (t* 51)
+   T with D(T) = 0: degasc [1, 3, 4, 5, 6, 9, 14, 16, 23, 38, 46, 48, 50]; degasc_r7 [1, 10, 14, 15, 16, 18, 19, 27, 37, 43, 46, 48, 50, 52]; degasc_rev [1, 10, 14, 16, 18, 20, 27, 36, 44, 48, 49, 50]; T where the full support is inconsistent: []; H point T = 0: degasc D!=0, degasc_r7 D!=0, degasc_rev D!=0  (543s)
+SUMMARY P 53: H points (T = 0): degasc D=0 at 0 of 1, degasc_r7 D=0 at 0 of 1, degasc_rev D=0 at 0 of 1; inconsistent 0
+SUMMARY P 53: controls (other T): degasc D=0 at 13 of 49, degasc_r7 D=0 at 14 of 49, degasc_rev D=0 at 12 of 49; inconsistent 0
+[543s] END
