@@ -1,0 +1,101 @@
+Last updated 2026-11-26 15:07 by lane M104 (Claude Opus 5.5)
+
+# M104 cluster requests
+
+All commands from the root of the orchestrator's checkout of branch `swarm` (`rules/CLUSTER.md`); `../out/...` is
+`~/orcd/scratch/orch/out/...`. msolve master (the default build); the drivers set `OMP_WAIT_POLICY=PASSIVE`. Every
+answer here is calibration: a `[1]` duplicates a statement already decided mod p in another weighting (Kummer
+substitution, K70; sound for `[1]`, fact 7ec0b7a5; `-l 44` at a prime in (2^15, 2^16) is sound for `[1]`). What is
+read is time, peak memory and the F4 profile. An unexpected non-unit answer contradicts a decided statement: report
+it at once (it is not sound under `-l 44`; rerun that input with `-l 2`).
+
+Weights: "x1" = the input's own unknown weights, "x2" = those doubled (unknowns squared once more), "gk" = the guard
+(Rabinowitsch) variables `zg*` substituted by their k-th powers; the parameters keep weight 1. All inputs were made
+and linted on the workstation (26 Nov 15:0x; (i)'s plane inputs carry M60's two exact duplicate rows, lint warns,
+harmless); the generators below check every sha256 and exit 1 on a difference (then nothing is solved).
+
+## P1: (i)'s plane h0 = 3 in five weightings, both primes (minutes each)
+
+**What.** (AX)(i) at stage 11 on the plane h0 = 3 (M88's W11H3 input, `swarm/M88/cluster/gen.sh`, read-only), in the
+weightings x1 (the W11H3 input itself, the same-node baseline), x1 g4, x2, x2 g2, x2 g4, in W11H3's mode (`-G g2 -l
+44 -m 300`, 16 threads). One job per prime; 65519 is the repeat of the decisive comparison (single plane timings vary
+1.6x between nodes, K60).
+
+    for P in 65521 65519; do
+      OUT=../out/M104/P1_$P; mkdir -p $OUT
+      sbatch -p mit_preemptable -c 16 --mem=64G -t 06:00:00 -J M104-p1-$P -o $OUT/p1.slurm.out \
+        swarm/ORCH/cluster/shell_job.sbatch M104 "qslib/cluster/gen_solve.sh -g 'bash swarm/M104/cluster/p1_gen.sh \
+          $P $OUT' -G g2 -l 44 -m 300 -t 3000 -j 16 -o $OUT -- $OUT/w11h3_$P.ms $OUT/w11h3_${P}_x1g4.ms \
+          $OUT/w11h3_${P}_x2.ms $OUT/w11h3_${P}_x2g2.ms $OUT/w11h3_${P}_x2g4.ms; rc=\$?; for f in $OUT/w11h3_*.log; do \
+          python3 swarm/M88/cluster/f4prof.py \$f --bin 60 > \${f%.log}.f4prof.txt; done; exit \$rc"
+    done
+
+`p1_gen.sh` runs `gen.sh` (which checks the x1 plane's sha256: 83fe8365... at 65521, f85dbd2e... at 65519), then
+`prof104.py --rekummer` for the four variants, lints them and checks their sha256:
+
+| prime | x1 g4 | x2 | x2 g2 | x2 g4 |
+|---|---|---|---|---|
+| 65521 | cdc4b245... | b29a524b... | 426c2fb1... | 5aea176a... |
+| 65519 | a0481e5f... | ec967a59... | 722422c8... | 8d8e678c... |
+
+(full hashes in `p1_gen.sh`; tested on the workstation 26 Nov 15:0x at 65521 from a directory holding only
+M88's raw export: rc 0, gen.sh's and all four variant hashes OK).
+
+**Resources.** 16 cores, 64G, 6 h, mit_preemptable (generator about 3 min, W11H3L's; each target 3-10 min expected,
+3000 s timeout each, five targets: at most 4.2 h). No checkpointing needed.
+
+**Expected answer and meaning.** Five `[1]` per prime. Reference: W11H3 (x1, the same input and flags): 338 s /
+4.8 GB at 65521 (node3405), 194 s at 65519 (node3801). On the h0 = 3 line (workstation, 4 threads, `-m 0`): x1 27 CPU
+s, x1 g4 13, x2 23, x2 g4 8 (0.44 -> 0.07 GB).
+- x2 g4 (or x1 g4, x2 g2) clearly faster than x1 on the same node at both primes (more than 1.6x): the guard weight
+  carries to this plane; the brief's P3 follows.
+- All within 1.6x of x1: no plane gain on (i); the line gain did not transfer (then P2 decides alone).
+- A weighted form slower than x1 at both primes: the guard weight hurts on this plane (as on ET0's line).
+
+**Please return** per prime: `p1.slurm.out` (gen_solve's per-target lines: sha256, lint, answer, seconds, GB; the
+generator's hash lines) and the five `w11h3_*.f4prof.txt` (small; into `rounds/R11/cluster_out/M104_P1/`).
+
+**Priority.** High (deliverable 1; minutes of cluster time).
+
+## P2: Z_0's plane at x2 g2 (65521), an A/B against Z0W
+
+**What.** M97's Z_0 plane (core + F1..F4, (h, s) symbolic, five unknowns squared: Z0W's input
+`../out/M97/in/z0_65521_Z0_w2.ms`, sha256 2644417c...) with the two guard variables zg0, zg1 also squared (x2 g2), under
+the same driver and flags as Z0W's 65521 job 30604475 (`[1]` in 1 h 56, 6932 s, 122.5 GiB msolve peak, node5900-c1).
+On the h = 3 line x2 g2 was 2.9x faster in CPU and used half the memory of x2; on the generic line h = 1234 + 567 s
+x2 g2 closed in 35 s / 1.33 GB where x1 and x2 were unfinished at 2.6 GB (`swarm/M104/PRIOR_ART.md`).
+
+    # 1. the input (hash-checked; rebuilds Z0W's source with Z0GEN's command if it is gone)
+    mkdir -p ../out/M104/in
+    sbatch -p mit_preemptable -c 2 --mem=8G -t 00:30:00 -J M104-p2gen -o ../out/M104/in/p2gen.slurm.out \
+      swarm/ORCH/cluster/shell_job.sbatch M104 "bash swarm/M104/cluster/p2_gen.sh ../out/M97/in ../out/M104/in"
+    # 2. the plane (afterok 1)
+    OUT=../out/M104/P2_65521; mkdir -p $OUT
+    sbatch -p mit_preemptable -c 32 --mem=192G -t 2-00:00:00 -J M104-p2-65521 --dependency=afterok:<job 1> \
+      -o $OUT/z0g.slurm.out \
+      swarm/M84/cluster/msolve_ckpt.sbatch ../out/M104/in/z0_65521_Z0_w2g2.ms $OUT z0g 10800 -g 1 -l 44 -m 2000
+
+`p2_gen.sh` checks the source against `swarm/M97/cluster/z0_inputs.sha256`, writes the x2 g2 form with
+`prof104.py --rekummer --w zg0=2,zg1=2`, lints it and checks its sha256 (366b7bb9cd7a0e6b8669432414f9b96c6767ad68c31894aac563051f3f5dac8d;
+tested on the workstation 26 Nov 15:04: rc 0, lint clean, both hashes OK).
+
+**Resources.** 32 cores, 48 h, mit_preemptable, checkpoints every 3 h as Z0W. Memory 192G instead of Z0W's 128G: Z0W's
+batch step peaked at 129-134 GB against its 128G limit, so a variant that needs a little more must not die on the
+limit (the limit does not change msolve's computation; if 192G delays the start, 160G is fine). Delete
+`z0g.ckpt/` after the run.
+
+**Expected answer and meaning.** `[1]` (Z_0 mod 65521 is decided, M97). Read the time and the peak against Z0W's
+6932 s / 122.5 GiB (same prime, same flags, same thread count; other node):
+- clearly faster (under about 4300 s, i.e. beyond the 1.6x node spread) or clearly less memory (under about 80 GiB):
+  the guard weight carries to Z_0's plane. Then a 65519 twin may beat M97's x2 twin there (the orchestrator decides),
+  and P3 follows.
+- within 1.6x: no decisive plane gain; I would then ask for a same-node pair (x2 and x2 g2 in one gen_solve job) to
+  settle the sign.
+- slower or OOM at 192G: the guard weight hurts on this plane; report the degree reached (F4 profile).
+
+**Please return** `z0g.slurm.out`, the driver's per-segment lines (host, CPU, Elapsed, Maximum resident), the answer
+head, and `python3 swarm/M88/cluster/f4prof.py $OUT/z0g.log > $OUT/z0g.f4prof.txt` (into
+`rounds/R11/cluster_out/M104_P2/`); for the comparison also Z0W's profile if it exists
+(`../out/M97/Z0W_Z0_w2_65521/z0w.log`, same command).
+
+**Priority.** High (deliverable 1; the decisive plane A/B, about 2 h).
