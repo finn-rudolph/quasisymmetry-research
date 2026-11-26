@@ -1,0 +1,11 @@
+ls_65521_jw.ms: 12 equations, prime 65521; unknowns (weight read off) w0:1 w1:1 w2:1 w3:1 e4_4:3 e4_2:4 e3_2:2 e3_1:1 e3_3:1; parameters ['t']; guards ['z']
+lambda* = 4/3 (1.33), set by equation(s) [5, 6, 7, 8, 9, 10]; lambda_c distribution ['1', '1.33']; K = ceil(lambda*) = 2
+guard row 11: guard degree 1, unknown degree 0 (as written), parameter degree 1, 2 terms
+L0 the input: 12 equations, lambda* = 4/3
+  L0  k=1  g=1   unfinished wall    27.2  cpu      86   2.62 GB  deg 15   zero 1661    rounds 53
+stage 1: scale(s) [1] (CPU summed over lines: {1: None})
+  L0  k=1  g=4   unfinished wall    36.9  cpu     115   2.64 GB  deg 17   zero 1698    rounds 81
+summary (CPU s summed over 1 line(s); "-" = unfinished on some line):
+  k=1  g=1  -
+  k=1  g=4  -
+PICK: none (no variant finished on every line)
