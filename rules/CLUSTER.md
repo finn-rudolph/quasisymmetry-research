@@ -1,4 +1,4 @@
-Last updated 2026-11-25 13:54 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-25 21:06 by the orchestrator (Claude Opus 5.5): -l 44 for runs whose answer is [1]; the group pool (gpool)
 
 # Cluster rules (orchestrator only)
 
@@ -77,6 +77,12 @@ Lanes request jobs as in `rules/LANE.md` (Cluster requests). This file is how th
   safe, but in-place edits are not): add a mode or copy to a new name.
 - Exact Gröbner runs: `msolve -g 2 -m 2000` (pair cap; without it exact runs were OOM-killed at 380 GB in the symbolic
   preprocessing of a new degree). Heavy (AX)-type runs: 32 cores, 380 GB, 24-48 h on `mit_preemptable`.
+- **A run whose expected answer is `[1]`, at a prime in (2^15, 2^16) (65521, 65519): `-l 44`** (probabilistic linear
+  algebra: a `[1]` is sound, and exact `-l 2` was 3-4x slower, K60). Exact `-l 2` (msolve's default) only where a
+  non-unit answer is read: bases, eliminations, leading monomials, dimension counts, controls that must come out
+  consistent. Name it in every request: `gen_solve.sh -l 44`, `msolve_ckpt.sbatch ... -l 44`, `run_msolve(...,
+  linalg=44)`; none of them sets it by default. (M77's Q2PLANE ran exact for two days because its request named no
+  `-l`; the user, 25 Nov.)
 - Long msolve runs (over about 12 h on `mit_preemptable`): the checkpointing driver
   `swarm/M84/cluster/msolve_ckpt.sbatch` (DMTCP; usage at its top; K82). Take images every 2-4 h. A requeue or a
   resubmission of the same command resumes from the newest image, also past the 48 h limit, but only on the same CPU

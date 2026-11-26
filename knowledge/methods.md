@@ -349,7 +349,8 @@ formats: `qslib/README.md`.
     Judge progress by CPU time and read the log after the run.
   - For a second prime with `-l 44`, take one in (2^15, 2^16), such as 65519. Below 2^15 msolve silently uses `-l 2`,
     which was 3-4x slower here. With `-l 44` (probabilistic linear algebra) a `[1]` is sound, a non-unit answer is
-    not (`qslib/README.md`, Reading the answer).
+    not (`qslib/README.md`, Reading the answer). Since 25 Nov a rule (`rules/CLUSTER.md`): `-l 44` for every run whose
+    expected answer is `[1]`, exact `-l 2` only where a non-unit answer is read.
 - Scope: msolve 0.11.0; M48's cores (stage 10, 5-7 variables); the IIA10W plane at 65521 (M61/IIA10W against
   M84/PCAPCK). Not measured: master without a cap; the OOM risk of an uncapped exact run (`rules/CLUSTER.md`: exact
   runs use `-m 2000`).
