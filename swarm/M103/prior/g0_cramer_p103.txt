@@ -1,0 +1,13 @@
+# swarm/sw run M103 swarm/M103/prior/g0_cramer.py 103 85:1,1:2,56:3 (M48's stage-9 census hits mod 103, swarm/M48/runs/hunt9.txt) (run 11-26 13:5x-14:2x; header added 11-26 14:21)
+slice (85,0,1) p=103: 1 orbits (degrees [1]); free ['e7_1', 'e7_4', 'e8_0', 'e8_2', 'e8_5', 'e8_6']; ev 7
+  orbit deg 1: rank C 26, dim K 2, rank M 28, rank S 2, rank L 2 | w = q+4hs = 14 (= -2 e3_3: True) | (a) True | (b) phi A = 0, phi b = w(kc_P - kc_u): True | (c) w S(1,-1) = L F: True | (d) K, S, rank M constant on the family (e7_1, e7_4, random): True | (e) LK: dim 5; l1..l5 kill A: yyyyy; e_[x^5 z] kills A: False; left kernel = span(l1..l5): True; = span(l1..l5, e_[x^5 z]): False | (1,-1) in Pi: False | F zero: ..... | kappa_311 = 0 on K: False
+slice (85,0,1) p=103 done (5s)
+slice (1,0,2) p=103: 1 orbits (degrees [1]); free ['e7_1', 'e7_4', 'e8_0', 'e8_2', 'e8_5', 'e8_6']; ev 7
+  orbit deg 1: rank C 26, dim K 2, rank M 28, rank S 2, rank L 2 | w = q+4hs = 45 (= -2 e3_3: True) | (a) True | (b) phi A = 0, phi b = w(kc_P - kc_u): True | (c) w S(1,-1) = L F: True | (d) K, S, rank M constant on the family (e7_1, e7_4, random): True | (e) LK: dim 5; l1..l5 kill A: yyyyy; e_[x^5 z] kills A: False; left kernel = span(l1..l5): True; = span(l1..l5, e_[x^5 z]): False | (1,-1) in Pi: False | F zero: ..... | kappa_311 = 0 on K: False
+slice (1,0,2) p=103 done (11s)
+slice (56,0,3) p=103: 1 orbits (degrees [1]); free ['e7_1', 'e7_4', 'e8_0', 'e8_2', 'e8_5', 'e8_6']; ev 7
+  orbit deg 1: rank C 26, dim K 2, rank M 28, rank S 2, rank L 2 | w = q+4hs = -6 (= -2 e3_3: True) | (a) True | (b) phi A = 0, phi b = w(kc_P - kc_u): True | (c) w S(1,-1) = L F: True | (d) K, S, rank M constant on the family (e7_1, e7_4, random): True | (e) LK: dim 5; l1..l5 kill A: yyyyy; e_[x^5 z] kills A: False; left kernel = span(l1..l5): True; = span(l1..l5, e_[x^5 z]): False | (1,-1) in Pi: False | F zero: ..... | kappa_311 = 0 on K: False
+slice (56,0,3) p=103 done (16s)
+TOTAL p=103: 3 slices, 3 orbits, 3 jets; (a)-(d), w = -2 e3_3, rank C = 26, dim K = 2 hold at 3 orbits; on H 0; (1,-1) in Pi 0; w = 0 at 0; kappa_311 = 0 on all of K at 0
+LK patterns: {'dim 5; l1..l5 kill A: yyyyy; e_[x^5 z] kills A: False; left kernel = span(l1..l5): True; = span(l1..l5, e_[x^5 z]): False': 3}
+done (16.0s)

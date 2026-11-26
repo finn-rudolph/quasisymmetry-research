@@ -1,0 +1,3 @@
+# swarm/sw run M103 swarm/M103/prior/v_census.py swarm/M97/scratch/z0_65521.pkl 3 --full --threads 2 (SW_MEM_GB=5) (run 11-26 13:5x-14:2x; header added 11-26 14:21)
+h0=3: 2311 points in 5 orbits [deg 1029 s=* F1..F4 ....; deg 31 s=* F1..F4 ....; deg 206 s=* F1..F4 ....; deg 506 s=* F1..F4 ....; deg 539 s=* F1..F4 ....] (83.5s)
+TALLY p=65521: lines 1, empty 0, other 0, orbits 5, points 2311; rational (h:s):  (88.2s)

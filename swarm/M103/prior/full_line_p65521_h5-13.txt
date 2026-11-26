@@ -1,0 +1,6 @@
+# swarm/sw run M103 swarm/M103/prior/v_census.py swarm/M97/scratch/z0_65521.pkl 5,7,11,13 --full --threads 2 (SW_MEM_GB=5) (run 11-26 13:5x-14:2x; header added 11-26 14:21)
+h0=5: 2311 points in 5 orbits [deg 1010 s=* F1..F4 ....; deg 8 s=* F1..F4 ....; deg 126 s=* F1..F4 ....; deg 326 s=* F1..F4 ....; deg 841 s=* F1..F4 ....] (74.6s)
+h0=7: 2311 points in 7 orbits [deg 769 s=* F1..F4 ....; deg 1 s=61865 F1..F4 ....; deg 3 s=* F1..F4 ....; deg 170 s=* F1..F4 ....; deg 179 s=* F1..F4 ....; deg 542 s=* F1..F4 ....; deg 647 s=* F1..F4 ....] (71.7s)
+h0=11: 2311 points in 8 orbits [deg 830 s=* F1..F4 ....; deg 1 s=12503 F1..F4 ....; deg 3 s=* F1..F4 ....; deg 4 s=* F1..F4 ....; deg 14 s=* F1..F4 ....; deg 84 s=* F1..F4 ....; deg 605 s=* F1..F4 ....; deg 770 s=* F1..F4 ....] (82.6s)
+h0=13: 2311 points in 10 orbits [deg 1821 s=* F1..F4 ....; deg 2 s=* F1..F4 ....; deg 4 s=* F1..F4 ....; deg 7 s=* F1..F4 ....; deg 12 s=* F1..F4 ....; deg 13 s=* F1..F4 ....; deg 32 s=* F1..F4 ....; deg 89 s=* F1..F4 ....; deg 114 s=* F1..F4 ....; deg 217 s=* F1..F4 ....] (83.1s)
+TALLY p=65521: lines 4, empty 0, other 0, orbits 30, points 9244; rational (h:s): 7:61865,11:12503 (316.7s)

@@ -1,0 +1,24 @@
+# swarm/sw run M103 swarm/M103/prior/g0_columns.py (run 11-26 13:5x-14:2x; header added 11-26 14:21)
+Q-model swarm/M56/runs/qmodel.pkl sha256 9176e3015d386a79
+(a) dM/de7_0: {('9:500', 'o3_3'): 336, ('9:500', 'Pp'): 5040*ps, ('9:500', 'q11'): 168*(7*pg - 48*ph - 10*ps), ('9:320', 'o3_3'): -3360, ('9:320', 'Pp'): -23520*ps, ('9:320', 'q11'): -1680*(7*pg - 32*ph - 10*ps), ('9:311', 'q11'): -6720, ('9:140', 'o3_3'): 1680, ('9:140', 'Pp'): -1680*ps, ('9:140', 'q11'): 840*(7*pg - 16*ph - 10*ps), ('9:131', 'q11'): 6720}
+(a) dM/de7_1: {('9:500', 'o3_3'): -84, ('9:500', 'Pp'): -84*(pg - 2*ph + 2*ps)}
+(a) dM/de7_2: {('9:500', 'o3_3'): -12/5, ('9:500', 'Pp'): -12*(pg - 2*ph + 2*ps)/5, ('9:320', 'o3_3'): -24, ('9:320', 'Pp'): -24*(pg - 2*ph + 2*ps), ('9:311', 'Pp'): -112, ('9:311', 'q11'): 48, ('9:113', 'q11'): -32}
+(a) dM/de7_3: {('9:320', 'o3_3'): 8, ('9:320', 'Pp'): 8*(pg - 2*ph + 2*ps), ('9:311', 'Pp'): 16, ('9:311', 'q11'): -16, ('9:140', 'o3_3'): 4, ('9:140', 'Pp'): 4*(pg - 2*ph + 2*ps), ('9:131', 'Pp'): 16, ('9:131', 'q11'): 48}
+(a) dM/de7_4: {('9:500', 'Pp'): 48*(12*ph + 7*ps), ('9:500', 'q11'): -240*ph, ('9:320', 'Pp'): -480*(12*ph + 7*ps), ('9:320', 'q11'): 2400*ph, ('9:140', 'o3_3'): 300, ('9:140', 'Pp'): 60*(5*pg + 38*ph + 38*ps), ('9:140', 'q11'): -1200*ph, ('9:131', 'Pp'): 2160, ('9:131', 'q11'): -240, ('9:113', 'q11'): 480}
+(a) dM/de7_5: {('8:400', 'Pp'): -240, ('8:400', 'q11'): 240, ('8:220', 'Pp'): 1440, ('8:220', 'q11'): -1440, ('8:040', 'Pp'): -240, ('8:040', 'q11'): 240, ('9:500', 'o3_0'): -480, ('9:500', 'o3_1'): 24, ('9:500', 'o3_2'): -252, ('9:500', 'Pp'): 240, ('9:500', 'q11'): 600, ('9:320', 'o3_0'): 960, ('9:320', 'o3_1'): -1200, ('9:320', 'o3_2'): 1080, ('9:320', 'q11'): -3600, ('9:311', 'o3_3'): 3840, ('9:311', 'Pp'): 1920*(pg - 6*ph + ps), ('9:311', 'q11'): 960*(3*pg - 4*ph + 10*ps), ('9:302', 'Pp'): 2400, ('9:302', 'q11'): -1440, ('9:140', 'o3_0'): 1440, ('9:140', 'o3_1'): 1080, ('9:140', 'o3_2'): 180, ('9:140', 'Pp'): -1200, ('9:140', 'q11'): 600, ('9:131', 'o3_3'): -3840, ('9:131', 'Pp'): -1920*(pg + 2*ph + 3*ps), ('9:131', 'q11'): -960*(3*pg - 8*ph + 2*ps), ('9:122', 'Pp'): -7200, ('9:122', 'q11'): 4320, ('9:113', 'Pp'): 3840*ps, ('9:113', 'q11'): -3840*(ph + 2*ps)}
+    dM/de8_k non-zero for k in ['e8_6']
+(b) dM/de7_1 at g = 0: {('9:500', 'o3_3'): -84, ('9:500', 'Pp'): 168*(ph - ps)}; columns in Z: True
+    degree of dM/de7_1 in g: 1; N1 = d/dg at g = 0: {('9:500', 'Pp'): -84}; columns of N1 in Z: True
+(c) D = sum d7_k dM/de7_k at g = 0: columns in Z: True; row 311: {'Pp': -13440*ps, 'q11': -13440*ph}
+(d) even rows of stages 8, 9 along k0 at g = 0 (68342c39 (b) says: only row 9:410 may be non-zero, and A k0 = 0 holds on the affine part; here the full derivative): []
+    even rows along e7_1 at general g: [('9:410', -60*(2*e3_3 - pg*ph + ph**2)), ('9:401', 30*pg)]
+    A k0 = 0 at g = 0 on every even row of stages 8, 9: True
+(e) stage-8 even rows, level-7 Jacobian at g = 0: rank 2 over Q(jet, h, s), kernel dimension 4; kernel = span(d7, e7_1): False; jet coordinates in J87: ['ph', 'ps']
+    stage-9 level-8 block at g = 0: rank 3 (3 at general g, 75e0c575); symbols ['ph', 'ps']
+    g = 0: rank of the conditions 4; gcd of the maximal minors: 5898240*ph; minors that are monomials: ['-11147673600*ph*ps', '-111476736000*ph**2*ps', '-1238630400*ph*ps', '-1238630400*ph*ps**2'] (a monomial c h^k means: the family is span(d7, e7_1) exactly where h != 0)
+    level-7 parts of the family directions at g = 0: dimension 2; equal to span(d7, e7_1): True; jet symbols in the conditions: ['e3_3']
+    level-7 parts of the family directions at general g: dimension 1; equal to span(d7): True; jet symbols in the conditions: ['e3_3']
+(f) M affine in e6_2 with a derivative free of levels >= 6: True; dM/dk1 at g = 0 (e8_3, e8_4 do not move M): rows ['8:400', '9:302', '9:311', '9:320', '9:500']; columns in Z: False
+    entries of dM/dk1 at g = 0 outside the rows 500, 320, 140: {('8:400', 'o3_3'): -60, ('8:400', 'Pp'): 120*(ph - ps), ('9:311', 'o3_0'): 80, ('9:311', 'o3_1'): -80, ('9:311', 'o3_3'): 480*ph, ('9:311', 'Pp'): -120*(2*e3_3 + 9*ph**2 - 8*ph*ps), ('9:311', 'q11'): -120*(2*e3_3 + ph**2), ('9:302', 'o3_3'): 360, ('9:302', 'Pp'): -720*(ph - ps)}
+ALL CHECKS HOLD
+done (16.5s)

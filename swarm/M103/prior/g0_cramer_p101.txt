@@ -1,0 +1,46 @@
+# swarm/sw run M103 swarm/M103/prior/g0_cramer.py 101 91:1,9:2,19:3,59:3,23:5,11:6,68:8,73:8,97:8,27:9,43:10,89:12,90:15,50:16 (M48's 14 stage-9 census hits mod 101) (run 11-26 13:5x-14:2x; header added 11-26 14:21)
+slice (91,0,1) p=101: 1 orbits (degrees [1]); free ['e7_1', 'e7_4', 'e8_0', 'e8_2', 'e8_5', 'e8_6']; ev 7
+  orbit deg 1: rank C 26, dim K 2, rank M 28, rank S 2, rank L 2 | w = q+4hs = -3 (= -2 e3_3: True) | (a) True | (b) phi A = 0, phi b = w(kc_P - kc_u): True | (c) w S(1,-1) = L F: True | (d) K, S, rank M constant on the family (e7_1, e7_4, random): True | (e) LK: dim 5; l1..l5 kill A: yyyyy; e_[x^5 z] kills A: False; left kernel = span(l1..l5): True; = span(l1..l5, e_[x^5 z]): False | (1,-1) in Pi: False | F zero: ..... | kappa_311 = 0 on K: False
+slice (91,0,1) p=101 done (5s)
+slice (9,0,2) p=101: 1 orbits (degrees [1]); free ['e7_1', 'e7_4', 'e8_0', 'e8_2', 'e8_5', 'e8_6']; ev 7
+  orbit deg 1: rank C 26, dim K 2, rank M 28, rank S 2, rank L 2 | w = q+4hs = -18 (= -2 e3_3: True) | (a) True | (b) phi A = 0, phi b = w(kc_P - kc_u): True | (c) w S(1,-1) = L F: True | (d) K, S, rank M constant on the family (e7_1, e7_4, random): True | (e) LK: dim 5; l1..l5 kill A: yyyyy; e_[x^5 z] kills A: False; left kernel = span(l1..l5): True; = span(l1..l5, e_[x^5 z]): False | (1,-1) in Pi: False | F zero: ..... | kappa_311 = 0 on K: False
+slice (9,0,2) p=101 done (9s)
+slice (19,0,3) p=101: 1 orbits (degrees [1]); free ['e7_1', 'e7_4', 'e8_0', 'e8_2', 'e8_5', 'e8_6']; ev 7
+  orbit deg 1: rank C 26, dim K 2, rank M 28, rank S 2, rank L 2 | w = q+4hs = 20 (= -2 e3_3: True) | (a) True | (b) phi A = 0, phi b = w(kc_P - kc_u): True | (c) w S(1,-1) = L F: True | (d) K, S, rank M constant on the family (e7_1, e7_4, random): True | (e) LK: dim 5; l1..l5 kill A: yyyyy; e_[x^5 z] kills A: False; left kernel = span(l1..l5): True; = span(l1..l5, e_[x^5 z]): False | (1,-1) in Pi: False | F zero: ..... | kappa_311 = 0 on K: False
+slice (19,0,3) p=101 done (14s)
+slice (59,0,3) p=101: 1 orbits (degrees [1]); free ['e7_1', 'e7_4', 'e8_0', 'e8_2', 'e8_5', 'e8_6']; ev 7
+  orbit deg 1: rank C 26, dim K 2, rank M 28, rank S 2, rank L 2 | w = q+4hs = -22 (= -2 e3_3: True) | (a) True | (b) phi A = 0, phi b = w(kc_P - kc_u): True | (c) w S(1,-1) = L F: True | (d) K, S, rank M constant on the family (e7_1, e7_4, random): True | (e) LK: dim 5; l1..l5 kill A: yyyyy; e_[x^5 z] kills A: False; left kernel = span(l1..l5): True; = span(l1..l5, e_[x^5 z]): False | (1,-1) in Pi: False | F zero: ..... | kappa_311 = 0 on K: False
+slice (59,0,3) p=101 done (18s)
+slice (23,0,5) p=101: 1 orbits (degrees [1]); free ['e7_1', 'e7_4', 'e8_0', 'e8_2', 'e8_5', 'e8_6']; ev 7
+  orbit deg 1: rank C 26, dim K 2, rank M 28, rank S 2, rank L 2 | w = q+4hs = 28 (= -2 e3_3: True) | (a) True | (b) phi A = 0, phi b = w(kc_P - kc_u): True | (c) w S(1,-1) = L F: True | (d) K, S, rank M constant on the family (e7_1, e7_4, random): True | (e) LK: dim 5; l1..l5 kill A: yyyyy; e_[x^5 z] kills A: False; left kernel = span(l1..l5): True; = span(l1..l5, e_[x^5 z]): False | (1,-1) in Pi: False | F zero: ..... | kappa_311 = 0 on K: False
+slice (23,0,5) p=101 done (23s)
+slice (11,0,6) p=101: 1 orbits (degrees [1]); free ['e7_1', 'e7_4', 'e8_0', 'e8_2', 'e8_5', 'e8_6']; ev 7
+  orbit deg 1: rank C 26, dim K 2, rank M 28, rank S 2, rank L 2 | w = q+4hs = -27 (= -2 e3_3: True) | (a) True | (b) phi A = 0, phi b = w(kc_P - kc_u): True | (c) w S(1,-1) = L F: True | (d) K, S, rank M constant on the family (e7_1, e7_4, random): True | (e) LK: dim 5; l1..l5 kill A: yyyyy; e_[x^5 z] kills A: False; left kernel = span(l1..l5): True; = span(l1..l5, e_[x^5 z]): False | (1,-1) in Pi: False | F zero: ..... | kappa_311 = 0 on K: False
+slice (11,0,6) p=101 done (28s)
+slice (68,0,8) p=101: 1 orbits (degrees [1]); free ['e7_1', 'e7_4', 'e8_0', 'e8_2', 'e8_5', 'e8_6']; ev 7
+  orbit deg 1: rank C 26, dim K 2, rank M 28, rank S 2, rank L 2 | w = q+4hs = 38 (= -2 e3_3: True) | (a) True | (b) phi A = 0, phi b = w(kc_P - kc_u): True | (c) w S(1,-1) = L F: True | (d) K, S, rank M constant on the family (e7_1, e7_4, random): True | (e) LK: dim 5; l1..l5 kill A: yyyyy; e_[x^5 z] kills A: False; left kernel = span(l1..l5): True; = span(l1..l5, e_[x^5 z]): False | (1,-1) in Pi: False | F zero: ..... | kappa_311 = 0 on K: False
+slice (68,0,8) p=101 done (32s)
+slice (73,0,8) p=101: 1 orbits (degrees [1]); free ['e7_1', 'e7_4', 'e8_0', 'e8_2', 'e8_5', 'e8_6']; ev 7
+  orbit deg 1: rank C 26, dim K 2, rank M 28, rank S 2, rank L 2 | w = q+4hs = -46 (= -2 e3_3: True) | (a) True | (b) phi A = 0, phi b = w(kc_P - kc_u): True | (c) w S(1,-1) = L F: True | (d) K, S, rank M constant on the family (e7_1, e7_4, random): True | (e) LK: dim 5; l1..l5 kill A: yyyyy; e_[x^5 z] kills A: False; left kernel = span(l1..l5): True; = span(l1..l5, e_[x^5 z]): False | (1,-1) in Pi: False | F zero: ..... | kappa_311 = 0 on K: False
+slice (73,0,8) p=101 done (37s)
+slice (97,0,8) p=101: 1 orbits (degrees [1]); free ['e7_1', 'e7_4', 'e8_0', 'e8_2', 'e8_5', 'e8_6']; ev 7
+  orbit deg 1: rank C 26, dim K 2, rank M 28, rank S 2, rank L 2 | w = q+4hs = 19 (= -2 e3_3: True) | (a) True | (b) phi A = 0, phi b = w(kc_P - kc_u): True | (c) w S(1,-1) = L F: True | (d) K, S, rank M constant on the family (e7_1, e7_4, random): True | (e) LK: dim 5; l1..l5 kill A: yyyyy; e_[x^5 z] kills A: False; left kernel = span(l1..l5): True; = span(l1..l5, e_[x^5 z]): False | (1,-1) in Pi: False | F zero: ..... | kappa_311 = 0 on K: False
+slice (97,0,8) p=101 done (42s)
+slice (27,0,9) p=101: 1 orbits (degrees [1]); free ['e7_1', 'e7_4', 'e8_0', 'e8_2', 'e8_5', 'e8_6']; ev 7
+  orbit deg 1: rank C 26, dim K 2, rank M 28, rank S 2, rank L 2 | w = q+4hs = -26 (= -2 e3_3: True) | (a) True | (b) phi A = 0, phi b = w(kc_P - kc_u): True | (c) w S(1,-1) = L F: True | (d) K, S, rank M constant on the family (e7_1, e7_4, random): True | (e) LK: dim 5; l1..l5 kill A: yyyyy; e_[x^5 z] kills A: False; left kernel = span(l1..l5): True; = span(l1..l5, e_[x^5 z]): False | (1,-1) in Pi: False | F zero: ..... | kappa_311 = 0 on K: False
+slice (27,0,9) p=101 done (46s)
+slice (43,0,10) p=101: 1 orbits (degrees [1]); free ['e7_1', 'e7_4', 'e8_0', 'e8_2', 'e8_5', 'e8_6']; ev 7
+  orbit deg 1: rank C 26, dim K 2, rank M 28, rank S 2, rank L 2 | w = q+4hs = -27 (= -2 e3_3: True) | (a) True | (b) phi A = 0, phi b = w(kc_P - kc_u): True | (c) w S(1,-1) = L F: True | (d) K, S, rank M constant on the family (e7_1, e7_4, random): True | (e) LK: dim 5; l1..l5 kill A: yyyyy; e_[x^5 z] kills A: False; left kernel = span(l1..l5): True; = span(l1..l5, e_[x^5 z]): False | (1,-1) in Pi: False | F zero: ..... | kappa_311 = 0 on K: False
+slice (43,0,10) p=101 done (51s)
+slice (89,0,12) p=101: 1 orbits (degrees [1]); free ['e7_1', 'e8_0', 'e8_2', 'e8_4', 'e8_5', 'e8_6']; ev 7
+  orbit deg 1: rank C 26, dim K 2, rank M 28, rank S 2, rank L 2 | w = q+4hs = 37 (= -2 e3_3: True) | (a) True | (b) phi A = 0, phi b = w(kc_P - kc_u): True | (c) w S(1,-1) = L F: True | (d) K, S, rank M constant on the family (e7_1, random): True | (e) LK: dim 5; l1..l5 kill A: yyyyy; e_[x^5 z] kills A: False; left kernel = span(l1..l5): True; = span(l1..l5, e_[x^5 z]): False | (1,-1) in Pi: False | F zero: ..... | kappa_311 = 0 on K: False
+slice (89,0,12) p=101 done (55s)
+slice (90,0,15) p=101: 1 orbits (degrees [1]); free ['e7_1', 'e7_4', 'e8_0', 'e8_2', 'e8_5', 'e8_6']; ev 7
+  orbit deg 1: rank C 26, dim K 2, rank M 28, rank S 2, rank L 2 | w = q+4hs = 11 (= -2 e3_3: True) | (a) True | (b) phi A = 0, phi b = w(kc_P - kc_u): True | (c) w S(1,-1) = L F: True | (d) K, S, rank M constant on the family (e7_1, e7_4, random): True | (e) LK: dim 5; l1..l5 kill A: yyyyy; e_[x^5 z] kills A: False; left kernel = span(l1..l5): True; = span(l1..l5, e_[x^5 z]): False | (1,-1) in Pi: False | F zero: ..Z.. | kappa_311 = 0 on K: False
+slice (90,0,15) p=101 done (60s)
+slice (50,0,16) p=101: 1 orbits (degrees [1]); free ['e7_1', 'e7_4', 'e8_0', 'e8_2', 'e8_5', 'e8_6']; ev 10
+  orbit deg 1: rank C 26, dim K 2, rank M 28, rank S 2, rank L 2 | w = q+4hs = 35 (= -2 e3_3: True) | (a) True | (b) phi A = 0, phi b = w(kc_P - kc_u): True | (c) w S(1,-1) = L F: True | (d) K, S, rank M constant on the family (e7_1, e7_4, random): True | (e) LK: dim 5; l1..l5 kill A: yyyyy; e_[x^5 z] kills A: False; left kernel = span(l1..l5): True; = span(l1..l5, e_[x^5 z]): False | (1,-1) in Pi: False | F zero: .Z... | kappa_311 = 0 on K: False
+slice (50,0,16) p=101 done (67s)
+TOTAL p=101: 14 slices, 14 orbits, 14 jets; (a)-(d), w = -2 e3_3, rank C = 26, dim K = 2 hold at 14 orbits; on H 0; (1,-1) in Pi 0; w = 0 at 0; kappa_311 = 0 on all of K at 0
+LK patterns: {'dim 5; l1..l5 kill A: yyyyy; e_[x^5 z] kills A: False; left kernel = span(l1..l5): True; = span(l1..l5, e_[x^5 z]): False': 14}
+done (67.3s)

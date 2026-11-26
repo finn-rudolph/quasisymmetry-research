@@ -1,0 +1,10 @@
+# swarm/sw run M103 swarm/M103/prior/g0_cramer.py 103 28:76,75:27 (the points of V found by v_census_p103.txt) (run 11-26 13:5x-14:2x; header added 11-26 14:21)
+slice (28,0,76) p=103: 1 orbits (degrees [1]); free ['e7_1', 'e7_4', 'e8_0', 'e8_2', 'e8_5', 'e8_6']; ev 7
+  orbit deg 1: rank C 26, dim K 2, rank M 28, rank S 2, rank L 2 | w = q+4hs = 0 (= -2 e3_3: True) | (a) True | (b) phi A = 0, phi b = w(kc_P - kc_u): True | (c) w S(1,-1) = L F: True | (d) K, S, rank M constant on the family (e7_1, e7_4, random): True | (e) LK: dim 5; l1..l5 kill A: yyyyy; e_[x^5 z] kills A: False; left kernel = span(l1..l5): True; = span(l1..l5, e_[x^5 z]): False | (1,-1) in Pi: False | F zero: ..... | kappa_311 = 0 on K: False
+slice (28,0,76) p=103 done (5s)
+slice (75,0,27) p=103: 1 orbits (degrees [1]); free ['e7_1', 'e7_4', 'e8_0', 'e8_2', 'e8_5', 'e8_6']; ev 7
+  orbit deg 1: rank C 26, dim K 2, rank M 28, rank S 2, rank L 2 | w = q+4hs = 0 (= -2 e3_3: True) | (a) True | (b) phi A = 0, phi b = w(kc_P - kc_u): True | (c) w S(1,-1) = L F: True | (d) K, S, rank M constant on the family (e7_1, e7_4, random): True | (e) LK: dim 5; l1..l5 kill A: yyyyy; e_[x^5 z] kills A: False; left kernel = span(l1..l5): True; = span(l1..l5, e_[x^5 z]): False | (1,-1) in Pi: False | F zero: ..... | kappa_311 = 0 on K: False
+slice (75,0,27) p=103 done (9s)
+TOTAL p=103: 2 slices, 2 orbits, 2 jets; (a)-(d), w = -2 e3_3, rank C = 26, dim K = 2 hold at 2 orbits; on H 0; (1,-1) in Pi 0; w = 0 at 2; kappa_311 = 0 on all of K at 0
+LK patterns: {'dim 5; l1..l5 kill A: yyyyy; e_[x^5 z] kills A: False; left kernel = span(l1..l5): True; = span(l1..l5, e_[x^5 z]): False': 2}
+done (9.4s)
