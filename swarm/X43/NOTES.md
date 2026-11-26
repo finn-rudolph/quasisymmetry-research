@@ -1,4 +1,4 @@
-Last updated 2026-11-26 18:49 by X43
+Last updated 2026-11-26 18:53 by X43
 
 Status: phase 1 started. No cluster jobs requested. The prior-art computations in prior/results43.txt are inputs to this lane.
 
@@ -15,3 +15,5 @@ base.md formulates (c1)-(c3) including simultaneous jet escapes. The generic aff
 The e-projection m=nr3/s1v has a degree-20 factor F(m,h,g) of total degree 66, with generic leading coefficient of degree 46. At (13,11), m is primitive and F(m)=0 on the length-20 native fibre. The projection discriminant has degree 2128 on a test line with double factors. ECRIT measures the actual exceptional locus for Lemma E (relative tangent, includes vertical components), which affects the phase-2 price. Work on the intrinsic flatness test and the line's corner classes does not depend on this answer.
 
 Cluster OUT Z2 g4: exact sparse master [basis size 261], 414 s / 41.25 GB, theta=T at U=Y=0, k=1. D=h0^2+28080*h0*g0+7800 irreducible conic (rounds/R11/cluster_out/X43_PLANEBOUND/Z2_g4_30641389.txt, hash in cluster/hashes.txt). It is exactly one factor of the leading m coefficient of the 20-sheet projection. Combined with transferred T2f, Z2 closes off this conic. Orchestrator has attached ECRIT jobs to PLANEBOUND. New gluing.md gives a trace criterion for product boundaries even at nonreduced bad points. Test gluing on the line by work/glue.py, requiring the full weighted initial ideal of the e-family. Recheck line finite fibres at roots of D if it succeeds.
+
+Bs native basis validated at 65521 row-for-row in 25 s, both ideal containments and leading ideals. Bn's full characteristic-zero basis timed out at 840 s (0.84 GiB); the generic T2f is nevertheless covered by Bs: Bn with mp=0 projects into one irreducible degree-12 curve (exact sparse F4), so the whole generic special fibre has mp invertible. On the overlap the boundary schemes are isomorphic. EDISC is a staged job for the explicit projection discriminant. On g=6 its univariate factorization and product verification took under 1 s. work/glue.py: first-order gluing passes for all three corners at the double root 27/5, 6, 19300 and one quadratic, and at 3 where needed. Only t²+32747t+32790 fails. Both quadratic e-fibres are finite, of lengths 19 (passing) and 20 (failing). The factorwise line proof and the missing K1 at vtT are being recorded.

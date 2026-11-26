@@ -1,4 +1,4 @@
-# Last updated 2026-11-26 18:47 by X43
+# Last updated 2026-11-26 18:51 by X43
 """Line test: trace of the strict e-divisor at infinity vs (I + T^2 + TU):T at the corners."""
 import argparse
 from fractions import Fraction
@@ -49,8 +49,13 @@ def main():
             eqs.append('+'.join(parts))
         gs=','.join(an.basis)
         prog=f'ring r={p},({",".join(J.variables)}),dp; ideal G={gs};attrib(G,"isSB",1);ideal C={",".join(eqs)};ideal E=reduce(T*C,G);print("FAIL "+string(size(E)));'
+        factors=["t-6","5*t-27","t-19300","t^2+32747*t+32790","t^2+56723*t+64151"]
+        if unit!="rtT": factors+=["t-3"]
+        for fac in factors:
+            comp="*".join("("+z+")^"+("2" if z=="5*t-27" else "1") for z in factors if z!=fac)
+            prog+=f'print("AT {fac} "+string(size(reduce(({comp})*T*C,G))));'
         r=singular.run(prog,timeout=120,max_rss_gb=1.0)
-        print(unit,'J2',digest(jsrc),r.ok,r.reason,[l for l in r.output.splitlines() if l.startswith('FAIL ')],flush=True)
+        print(unit,'J2',digest(jsrc),r.ok,r.reason,[l for l in r.output.splitlines() if l.startswith(('FAIL ','AT '))],flush=True)
         if not r.ok:return 3
     return 0
 if __name__=='__main__':sys.exit(main())

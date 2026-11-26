@@ -1,4 +1,4 @@
-Last updated 2026-11-26 18:49 by X43
+Last updated 2026-11-26 18:53 by X43
 
 ## PLANEBOUND
 
@@ -35,3 +35,16 @@ From the repository root, once per job (JOBSCR the allocated private directory):
 Create JOBSCR before the generator. Eight independent jobs, UNIT=Bs,Bn and J=0,1,2,3. Priority 2, after resources become free from PLANEBOUND. Stagger by unit or patch to respect fair share. 16 cores, 48 h. Bs j=0,1: 380 GB, other jobs 128 GB first. Exact -g 2 -l 2 in elimination order (read non-unit answers); no checkpoints. Input hashes for all variants in criticalhashes.txt. Return the summarized generators and factors, their hashes and wall/peak, retain full projection polynomials in scratch (copy results under 2 MB upon request).
 
 A projection 1 means that tangent patch is empty, one or more polynomials give its exceptional closed image, and a verified zero elimination ideal means a dense image. Time or memory limits leave the patch unfinished. The F4 pipeline was tested on the regular sample (13,11), Bs patch 0, p=65521. The bound from the one-coordinate projection and the rank-20 field test will be reported separately.
+
+## EDISC
+
+Priority 2. One job, 8 cores, 64 GB, 48 h, after resources are available. A complement to ECRIT: obtain the irreducible factors and multiplicities of the actual characteristic-polynomial discriminant of the scalar e-projection. This measures the projection exceptional curves and provides a polynomial comparison with the tangent images. The full local run reached F but did not finish the discriminant in its 900 s allocation. A generic line has degree 2128 and the line g=6 degree 1928; the latter control passes full factor multiplication.
+
+Run from the repository root in the project environment; define JOBSCR as a private job directory and create it first:
+
+    python swarm/M83/work/chart72Q.py --spec plane --chart N --ratio 1 --stage 10 --outdir JOBSCR --out planeQ
+    python swarm/X43/work/inputs.py JOBSCR/planeQ.ms JOBSCR Bs --boundary --weights 1
+    python swarm/X43/work/eproject.py JOBSCR/Bs_bd_g1.ms JOBSCR
+    python swarm/X43/cluster/edisc.py JOBSCR/e20.txt --threads 8
+
+Use a fail-fast shell. Input SHA256: planeQ.ms 20b38cd52c4192e9f18bea89915ab2ca2d19f976166b947d66c8d1eb56b11b1f; Bs_bd_g1.ms 734e161cccfecbe0d4e7b3885d1a00fe031a4753a2e9a836551d835472114cad; e20.txt c6b2e02f2cc89b4d7ee1475140d7991ec0e8ac3c94945169b501e0bf1f1000bf (asserted before factoring). Exact FLINT, no msolve. Return stdout with the factor degrees, multiplicities, and all saved-stage hashes; keep large files in scratch. Each degree-j group is multiplied back before success. If factorization stops, POLY lines identify the completed stages. Discriminant components can include coincident projections and boundary contributions. ECRIT tests the intrinsic affine relative tangent at every point in the two charts.
