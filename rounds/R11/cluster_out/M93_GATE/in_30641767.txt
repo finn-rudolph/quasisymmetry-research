@@ -1,0 +1,23 @@
+cluster_out.py copy of job 30641767 (request M93/GATE), 11-26 18:47 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30641767|M93-gate-g0w4gen|mit_preemptable|COMPLETED|0:0|00:01:05|00:30:00|2026-11-26T18:41:21|2026-11-26T18:42:26|0|node1308|2|8G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/M93/gate/in/g0w4gen.slurm.out
+30641767.batch|batch||COMPLETED|0:0|00:01:05||2026-11-26T18:41:21|2026-11-26T18:42:26||node1308|2||1548344K||
+30641767.extern|extern||COMPLETED|0:0|00:01:05||2026-11-26T18:41:21|2026-11-26T18:42:26||node1308|2||||
+
+== Slurm log g0w4gen.slurm.out (1099 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/M93/gate/in/g0w4gen.slurm.out
+host node1308 job 30641767 restart 0 start 2026-11-26T18:41:51-05:00 checkout b405c70b+dirty: cd ../out/M93/gate/in && sha256sum -c expected.sha256 && cd - >/dev/null && python -B swarm/M104/prof104.py ../out/M93/gate/in/unitedge_g0_k3.ms --par t,v --rekummer ../out/M93/gate/in/unitedge_g0_k3_zg4.ms --w zg=4 && python -B -m qslib.msolve lint ../out/M93/gate/in/unitedge_g0_k3_zg4.ms && sha256sum ../out/M93/gate/in/unitedge_g0_k3_zg4.ms
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+unit3_w21322_nr2_k3.ms: OK
+unitedge_s0_k8.ms: OK
+unitedge_g0_k3.ms: OK
+unit3_w21322_ni3_k8.ms: OK
+rekummer: wrote ../out/M93/gate/in/unitedge_g0_k3_zg4.ms (54 polys, 36844343 bytes)
+../out/M93/gate/in/unitedge_g0_k3_zg4.ms: WARN: duplicate-polynomial x1
+    warning duplicate-polynomial (polynomial 2): polynomial 2 repeats an earlier one
+1 files: 0 with errors, 1 with warnings only, 0 clean
+    warning  duplicate-polynomial     1 files
+d455f3f3abb2a7bebdac62218f31c3f362663c52aa8bafd38700dddee1ff7239  ../out/M93/gate/in/unitedge_g0_k3_zg4.ms
+rc=0 end 2026-11-26T18:42:25-05:00
+
