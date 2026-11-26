@@ -19,8 +19,10 @@ lambda* = the row statistic of `PRIOR_ART.md` item 3 (`prof104.py`, `cal104.py`)
    prime) x2 g4 closed in 806 CPU s / 2.7 GB against 6464 / 12.9 at x2 g1 (8x, 4.8x) and 1611 / 4.4 at the
    weighting used so far, x1 g1 (2.0x, 1.6x); x1 g4 904 / 3.1. On Z_0's plane (P2, 65521) x2 g2 closed in 2198 s /
    35225 CPU s / 47.0 GiB against Z0W's x2 g1 6932 s / 84253 / 122.5 GiB (3.2x wall, 2.4x CPU, 2.6x memory; the
-   largest matrix 3.3x smaller at the same closing degree 25). PENDING: P3 ((ii-a)'s chart-AN plane at x2 g4 and g8
-   against MPLANE's 7 h 22 / 183 GB).
+   largest matrix 3.3x smaller at the same closing degree 25). **On (ii-a)'s chart-AN plane (P3, 65521) x2 g4 closed
+   in 1272 s / 8522 CPU s / 11.8 GiB against MPLANE's x2 g1 7 h 25 / 174419 CPU s / 184 GB: about 20x in time and
+   15x in memory** (other nodes; far beyond the 1.6x spread). The g8 twin: PENDING. Three planes of three; the plane
+   gains were 2-20x where the lines said 1.3-2.9x in CPU.
 2. **On lines, the best guard weight was 1-2 times the median unknown weight on four of five systems** (Z_0: 2 = 1x;
    (i): 4 = 1-2x; W11ALL's core: 4, about 1.3x; (ii-a)'s chart AN: 8 = 2x, the heaviest tried), with CPU gains of
    1.3-2.9x and memory gains of 2-6x against g1; **on ET0 g1 was best** on both lines (s = 2: g2 1.15x, g4 1.45x, g8 1.3x
@@ -49,15 +51,21 @@ lambda* = the row statistic of `PRIOR_ART.md` item 3 (`prof104.py`, `cal104.py`)
 | P1 65521 (node2008) | (i) stage 11, plane h0 = 3 (W11H3's input 83fe8365, x1 = (2,1,3,2,5)), `-G g2 -l 44 -m 300`, 16 threads | x1 / x1 g4 / x2 / x2 g2 / x2 g4 | all `[1]` | 242 / 1611 / 4.4; 136 / 904 / 3.1; 882 / 6464 / 12.9; 309 / 2003 / 5.5; **144 / 806 / 2.7** | CLAIM `[1]`; costs measured, same node |
 | P1 65519 (node2010) | the same at 65519 (f85dbd2e) | the same | all `[1]` | 203 / 1385 / 4.4; 117 / 775 / 3.1; 729 / 5443 / 12.9; 292 / 1906 / 5.5; **139 / 788 / 2.7** | the repeat: the same ranking |
 | P2 65521 (node4702, EPYC 9475F) | Z_0's plane (M97: core + F1..F4, guards hh ss and kappa_6), x2 g2 (366b7bb9), `-g 1 -l 44 -m 2000`, 32 threads; against Z0W's x2 g1 (2644417c; node5900-c1, Xeon, master-spr) | x2 g2 | `[1]` | **2198 / 35225 / 47.0 GiB** against 6932 / 84253 / 122.5 GiB: 3.2x wall, 2.4x CPU, 2.6x memory | CLAIM `[1]` (a second formulation of M97's Z_0 mod 65521); costs measured, two node types (CPU factor approximate, beyond the 1.6x spread) |
-| P3 | (ii-a)'s chart-AN plane at 65521, x2 g4 (795a9829) and x2 g8 (9492698d) against MPLANE's x2 g1 (8b94098f: 7 h 22, 183 GB, 16 threads) | x2 g4, x2 g8 | PENDING | | |
+| P3 g4 65521 (node4004, EPYC 9135, master-znver4; a first segment on node5204 was preempted after about 9 min and restarted from scratch) | (ii-a)'s chart-AN plane (M52/M61, stage 10, guard zt nr2 h0 g0 (8h0 + g0) L'), x2 g4 (795a9829), `-g 2 -l 44 -m 300`, 16 threads; against MPLANE's x2 g1 (8b94098f; node5203, master, the same flags) | x2 g4 | `[1]` | **1272 / 8522 / 11.8 GiB** against 26511 (7 h 25) / 174419 / 184 GB: 21x wall, 20x CPU, 15x memory | CLAIM `[1]` (a second formulation of the chart-AN plane mod 65521); costs measured, other nodes |
+| P3 g8 65521 | the same, x2 g8 (9492698d) | x2 g8 | PENDING | | |
 
-Files: `rounds/R11/JOBS.md` (OUT 11-26 15:47), `rounds/R11/cluster_out/M104_P1/` (slurm logs and the ten F4
-profiles); the requests and generators `cluster/README.md`, `cluster/p1_gen.sh`, `cluster/p2_gen.sh`,
+Files: `rounds/R11/JOBS.md` (OUT rows 11-26 15:47 P1, 15:58 P2, 16:35 P3 g4), `rounds/R11/cluster_out/M104_P1/`,
+`M104_P2/`, `M104_P3/` (slurm logs and F4 profiles); the requests and generators `cluster/README.md`, `cluster/p1_gen.sh`, `cluster/p2_gen.sh`,
 `cluster/p3_gen.sh` (each tested on the workstation, Sec. 1.4).
 
 F4 profiles of P2 against Z0W (`rounds/R11/cluster_out/M104_P2/z0g.f4prof.txt`, `z0w_x2g1.f4prof.txt`): the same
 closing degree 25; the largest matrix 0.86M x 0.97M against 2.85M x 3.02M (3.3x fewer rows); new elements 68.3k
 against 92.7k, zero reductions 162k against 201k; F4 rounds 545 against 504.
+
+F4 profiles of P3 g4 against MPLANE (`rounds/R11/cluster_out/M104_P3/an_g4.f4prof.txt`,
+`mplane_65521_x2g1.f4prof.txt`; the g4 profile's totals also contain the preempted first segment's rounds): largest
+matrix 81k x 205k at degree 34 against 542k x 594k at degree 32; new elements 88.8k (both segments) against 228k,
+zero reductions 58k against 174k.
 
 F4 profiles of P1 (65521): closing degree 19 / 21 / 30 / 31 / 32 and new basis elements 38.1k / 26.8k / 68.8k /
 41.1k / 25.9k for x1 / x1 g4 / x2 / x2 g2 / x2 g4: the guard weight cuts the elements F4 produces (at x2 by 2.7x),
@@ -73,8 +81,11 @@ runs (`runs/cal_*.txt`, JSON in `scratch/cal/<tag>/`).
 |---|---|---|---|---|---|
 | Z_0, h = 3 (PA, `-m 0`) | 2 | x1 126 / 0.96, **x2 84 / 1.40** | x2: g1 84, **g2 29 / 0.70**, g4 53 / 0.46, g8 91 / 0.49 | | x2 g2 (2.9x) |
 | Z_0, h = 1234 + 567 s (`-m 2000`) | 2 | x1, x2 unf. at 3.5 GB | x2: **g2 99 / 1.38**, g4 137 / 1.00, g8 unf. (276 s) | non-unit, 141 / 0.97 (deg 33) | x2 g2 |
-| (i), h0 = 3, M88's line (`-m 300`) | 2 | x1 23 / 0.21, x2 23 (tie) | x1: g2 13, **g4 12 / 0.14**; (PA, `-m 0`: x2 g4 8 / 0.07) | non-unit, 9 / 0.12 | g4 (1.9-2.9x) |
+| (i), h0 = 3, M88's line (`-m 300`; first defaults) | 2 | x1 23 / 0.21, x2 23 (tie) | x1: g2 13, **g4 12 / 0.14**; (PA, `-m 0`: x2 g4 8 / 0.07) | non-unit, 9 / 0.12 | g4 (1.9-2.9x) |
+| (i), the same line, final defaults (a second session; CPU about 1.6x higher throughout) | 2 | x1 38, x2 37 (tie) | x1: g2 21, g4 20, g8 11, g16 14; x2: g2 20, g4 13, **g8 9 / 0.11**, g16 11 | non-unit, 20 (deg 42) | x2 g8 (4.2x) |
+| (i), the plane W11H3 restricted to two random lines (`-m 300`) | 2 | x1 23, x2 23 per line (tie) | x1: g2 13, g4 11.5, g8 7, g16 8; x2: g2 11, g4 8, **g8 5 / 0.18**, g16 5 (per line) | | x2 g8 (4.6x) |
 | W11ALL's core, its line (W3, `-m 300`) | 1 | **W3 10**, x2 19 | W3: g2 7, **g4 5 / 0.12**, g8 8 | non-unit, 15 (deg 34) | W3 g4 (2x) |
+| Z_0's DRL plane restricted to two random lines (`-m 2000`) | 2 | x1, x2 unf. at 3.5 GB | x2: **g2 99 / 1.39**, g4 138 / 1.00, g8 unf. (per line) | | x2 g2 (P2's choice) |
 | (ii-a) chart AN, l1 (`-m 300`) | 2 | x1 872 / 5.36, **x2 390 / 2.46** | x2: g2 542 / 1.46, g4 305 / 0.86 | | |
 | (ii-a) chart AN, l2 (plane restricted, `-m 300`) | 2 | x2 393 / 2.46 | x2: g2 544 / 1.46, g4 304 / 0.86, **g8 246 / 0.42** | unf. at 288 s (828 CPU s, deg 59, 4.15 GB) | x2 g8 (1.6x CPU, 5.9x memory vs x2 g1; 3.5x, 13x vs x1 g1) |
 | ET0, s = 2 (WL, `-m 300`) | 2 | WL 563 / 1.00, x2 505 / 1.03 (tie) | WL: **g1 563**, g2 650 / 1.12, g4 819 / 1.27, g8 732 / 1.27; x2: g2 unf. (504 s), g4 674 / 1.00, g8 unf. | x2: unf. at 504 s (1294 CPU s) | x2 g1 (505; 1.1x against WL g1) |
@@ -96,8 +107,11 @@ every line); `--write pick` writes the plane at the pick; `--noguard` adds the d
 
 Tests (all 65521, `runs/cal_*.txt`): the variants of M61's l1 input are byte-identical to M61's x1 and x2 inputs
 (2f975d23, da614562); the restricted (ii-a) plane on l2 reproduces M61's l1 F4 profile; on (i), W11ALL's core, Z_0,
-(ii-a) and ET0 it reproduces the earlier rankings and the prior art's numbers within a few %. PENDING: `ip`, `z0p`
-(planes of (i) and Z_0 restricted to random lines), `i` with the final defaults.
+(ii-a) and ET0 it reproduces the earlier rankings and the prior art's numbers within a few %; the planes of (i) and
+Z_0 restricted to random lines (`ip`, `z0p`) give the same profiles on both lines and the same picks as the lines
+generated directly (generic lines give identical F4 profiles); ETL ran it on the cluster (16 threads, `--grid`)
+without change. Its picks against the plane runs: (i) x2 g8 on lines, x2 g4 the best of the five plane variants run
+(g8 not run on the plane); Z_0 x2 g2 = P2; (ii-a) x2 g8 on lines, x2 g4 on the plane 20x (g8 PENDING); ET0 WP g1.
 
 ### 1.4 Inputs and hashes
 
@@ -122,7 +136,8 @@ For the referee (who edits `knowledge/`): a full replacement of K70's text in `k
 >   - **The guard weight g** (each Rabinowitsch variable -> its g-th power) is the knob that carried to planes. Plane
 >     A/B runs (M104): (i)'s plane h0 = 3 at stage 11 (16 threads, both primes, one node per prime): x2 g4 806 CPU s /
 >     2.7 GB against x2 g1 6464 / 12.9 and the earlier x1 g1 1611 / 4.4; Z_0's plane at 65521 (32 threads): x2 g2
->     2198 s / 35225 CPU s / 47 GiB against x2 g1 6932 s / 84253 / 122.5 GiB; (ii-a)'s chart-AN plane: PENDING (P3).
+>     2198 s / 35225 CPU s / 47 GiB against x2 g1 6932 s / 84253 / 122.5 GiB; (ii-a)'s chart-AN plane at 65521 (16
+>     threads): x2 g4 1272 s / 8522 CPU s / 11.8 GiB against x2 g1 7 h 25 / 174419 / 184 GB (20x, 15x).
 >     On generic lines the best g was 1-2 times the median unknown weight on four of five systems (Z_0 2, (i) 4,
 >     W11ALL's core 4, (ii-a)'s chart AN >= 8), 1.3-2.9x less CPU and 2-6x less memory than g = 1; on ET0 (E_T on
 >     h0 = 0) g = 1 was best (line s = 2: g = 2, 4, 8 1.15-1.45x slower; the generic line: g = 2, 4 1.1x, 1.7x slower). The cost is not convex
@@ -143,10 +158,11 @@ For the referee (who edits `knowledge/`): a full replacement of K70's text in `k
 >     lines among the variants finished on all), and the plane written at the pick. Calibrate on generic lines (a
 >     coordinate line can be far easier: Z_0's h = 3) and in the plane's msolve mode (K60). Send the plane at the pick;
 >     when the plane decides something, send the previous weighting as a twin.
->   - A line predicts the direction, not the size: (i) 1.9-2.9x on the line, 2.0x on the plane (CPU); Z_0 2.9x and
->     2.4x; DRL against x2 on Z_0: 1.8x on the line, dying at 128 GB against finishing on the plane (M97).
+>   - A line predicts the direction, not the size: guard weight on (i) 1.9-4.6x on lines, 2.0x on the plane (CPU);
+>     Z_0 2.9x and 2.4x; (ii-a) 1.3x (memory 2.9x) on lines, 20x (memory 15x) on the plane; DRL against x2 on Z_0:
+>     1.8x on the line, dying at 128 GB against finishing on the plane (M97).
 >   - On the cluster weighting decided planes that DRL had not: (ii-a)'s chart AN (K18; 23-37 h, 111 GB with 0.11.0;
->     6-7 h, 183-185 GB with master) and the (AX0) stage-9 plane Z_0 (M97: about 2 h and 125 GiB at x2 g1; M104: 37
+>     6-7 h, 183-185 GB with master at x2 g1; 21 min, 12 GB at x2 g4) and the (AX0) stage-9 plane Z_0 (M97: about 2 h and 125 GiB at x2 g1; M104: 37
 >     min and 47 GiB at x2 g2; the DRL forms were killed at 128 GB in degree 18). For a plane that must give `[1]`,
 >     submit the weighted form with or before the DRL one.
 >   - Solve mode (the points themselves) is not helped: the point count is multiplied by prod w_j over all
@@ -157,7 +173,7 @@ For the referee (who edits `knowledge/`): a full replacement of K70's text in `k
 >     32), and a planted finite set on a line where one exists: M52's chart B of the stage-9 rows on g0 = 6 gave
 >     1124 x prod w exactly for prod w = 1-8, in 7-64 s.
 > - Scope: msolve 0.11 and master, 65521/65519. Planes: (ii-a)'s chart AN at x2 g1 (M61/IIA10W, M84/MPLANE) and
->   PENDING (P3, g4, g8); Z_0 at x2 g1 (M97/Z0W) and x2 g2 (M104/P2, 65521 only); (i)'s plane h0 = 3 at stage 11 in
+>   x2 g4 (M104/P3, 65521; g8 PENDING); Z_0 at x2 g1 (M97/Z0W) and x2 g2 (M104/P2, 65521 only); (i)'s plane h0 = 3 at stage 11 in
 >   five weightings at both primes (M104/P1). Lines: Z_0 (h = 3 and a generic line), (i) at stage 11 (h0 = 3 line),
 >   W11ALL's core (its line), (ii-a)'s chart AN (l1, l2), ET0 (s = 2 and a generic line, the latter at 16 threads), single
 >   runs on 4 threads. Not tried: Singular `std` in `wp`; a weighted parameter in a plane (lines: always worse); planes with
@@ -202,9 +218,13 @@ Graded heuristic throughout; these are readings of F4 profiles, not statements a
    line x1 and x2 tied at g = 1; on the plane (one more weight-1 variable) x2 g1 was 4x slower and 2.9x larger, but
    at g = 4 x1 and x2 were within 12 %. lambda*, a statistic of the rows without guards, cannot see this; it is a good
    scale rule on lines and, with the guard weighted, it was not wrong on (i)'s plane either.
-4. **Lines are guides with the right sign.** In both plane A/B runs the line's ranking held and the plane's gain was
-   of the line's size (CPU 2.0x against 1.9-2.9x on (i); 2.4x against 2.9x on Z_0), while memory gained a little
-   less on planes (1.6x and 2.6x against 2-3x).
+4. **Lines are guides with the right sign, not with the right size.** In all three plane A/B runs the line's sign
+   held. The size did not transfer either way: (i) 2.0x on the plane against 1.9-4.6x on lines (CPU), Z_0 2.4x against
+   2.9x, (ii-a) 20x (memory 15x) against 1.3x (memory 2.9x). The plane with the hardest g1 run gained most: (ii-a)'s
+   x2 g1 plane spent 7 h in degree 25-32 with matrices of 0.2-0.5M rows and 1-2 new elements per round (the profile's
+   last bins), a long verification phase that the weighted guard removed. A reading (heuristic): at g = 1 the plane's
+   two parameters and the guard are three weight-1 variables, the line's one parameter and the guard two, so the
+   guard multiples are a larger share of a plane's work than of a line's.
 
 ## 5. New ideas and unexplained observations
 
@@ -212,8 +232,13 @@ Ideas:
 - **Weight the guard variables in every plane request from now on, by the tool's pick** (the orchestrator's and the
   lanes' generators: M88's `gen*.sh`, M61's `gen.sh`, M97's `gen_z0.py` take a Kummer string that can include the
   guard; `prof104.py --rekummer` re-weights any input). Candidates now: M77's Q2PLANE (unweighted since 23 Nov;
-  Sec. 6), a W11ALL rerun or Route-D-type three-parameter runs (W11ALL's core line: W3 g4 2x against W3 g1), the
-  pressure planes to come; not ET0's plane (its lines say g = 1).
+  Q2L), the pressure planes to come, and above all **the runs that K18 and K63 call the wall**: three-parameter runs
+  (W11ALL: 14 h 08 / 161 GiB at W3 g1, its core line 2x at W3 g4; Route D for (ii-a), priced at 200 days / 600 GB
+  from DRL factors in R10, now that its plane went from 7 h 25 / 184 GB to 21 min / 12 GB) and the (AX)(i) planes at
+  stage 10 (never tried weighted). A weighted-guard W11ALL twin is the cheapest test of the three-parameter case.
+- ET0's plane (M88's et0_plane_w at WP g1, running since 25 Nov): its lines say g = 1, but lines missed the plane's
+  size by 15x on (ii-a); a z^2 twin of the plane is a cheap test of the one exception (M88's question; for the
+  orchestrator).
 - A cheap discriminator for the guard (to test): the g = 1 and g = 2 line runs' counts of new elements and pending
   pairs; where they fall with g (Z_0, (i), (ii-a)) go heavier; where they do not move (ET0), keep g = 1.
 - A joint 2-D calibration (scale x guard) on lines; the tool does the scales at g = 1 and then the guards at the best

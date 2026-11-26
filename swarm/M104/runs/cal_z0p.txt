@@ -1,1 +1,26 @@
 == z0p: cal104.py swarm/M104/scratch/m97plane/z0_65521_Z0.ms --par hh,ss --guard zg0,zg1 --line random --line random --pairs 2000 --cap 3.5
+z0_65521_Z0.ms: 12 equations, prime 65521; unknowns (weight read off) e3_1:1 e3_2:1 e3_3:1 e4_2:1 e4_4:1; parameters ['hh', 'ss']; guards ['zg0', 'zg1']
+lambda* = 2 (2), set by equation(s) [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]; lambda_c distribution ['2']; K = ceil(lambda*) = 2
+guard row 10: guard degree 1, unknown degree 0 (as written), parameter degree 2, 2 terms
+guard row 11: guard degree 1, unknown degree 2 (as written), parameter degree 4, 7 terms
+L0 (hh, ss) = (62912 + 1281 t, 57139 + 12968 t): 12 equations, lambda* = 2
+L1 (hh, ss) = (47967 + 50511 t, 14918 + 25627 t): 12 equations, lambda* = 2
+  L0  k=1  g=1   unfinished wall    52.5  cpu     152   3.55 GB  deg 15   zero 4827    rounds 67
+  L1  k=1  g=1   unfinished wall    52.4  cpu     151   3.55 GB  deg 15   zero 4827    rounds 67
+  L0  k=2  g=1   unfinished wall    53.4  cpu     162   3.53 GB  deg 19   zero 33429   rounds 210
+  L1  k=2  g=1   unfinished wall    53.5  cpu     162   3.53 GB  deg 19   zero 33429   rounds 210
+stage 1: scale(s) [2] (CPU summed over lines: {1: None, 2: None})
+  L0  k=2  g=2   UNIT      wall    33.9  cpu      99   1.39 GB  deg 25   zero 21895   rounds 2336
+  L1  k=2  g=2   UNIT      wall    33.7  cpu      99   1.39 GB  deg 25   zero 21895   rounds 2336
+  L0  k=2  g=4   UNIT      wall    47.6  cpu     138   1.00 GB  deg 25   zero 26107   rounds 2393
+  L1  k=2  g=4   UNIT      wall    47.5  cpu     138   1.01 GB  deg 25   zero 26107   rounds 2393
+  L0  k=2  g=8   unfinished wall   101.9  cpu     290   0.88 GB  deg 24   zero 36580   rounds 809
+  L1  k=2  g=8   unfinished wall   101.3  cpu     316   0.74 GB  deg 24   zero 31365   rounds 587
+summary (CPU s summed over 2 line(s); "-" = unfinished on some line):
+  k=1  g=1  -
+  k=2  g=1  -
+  k=2  g=2  198
+  k=2  g=4  276
+  k=2  g=8  -
+PICK: scale 2, guard weight 2 (CPU 198 s); lambda* = 2; median unknown weight at the pick 2
+rc=0
