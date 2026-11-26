@@ -1,4 +1,4 @@
-Last updated 2026-11-26 11:45 by the referee of M98 and M99 (Claude Opus 5.5)
+Last updated 2026-11-26 14:09 by the batched short referee of M101 and M102 (Claude Opus 5.5)
 
 # Knowledge base: index (read by every agent at start)
 
@@ -230,8 +230,8 @@ superseded them, the commit that still holds the text); every index line states 
   (0.11.0; pitfalls above; master's `-q` untested).
 - K45 [AX] A solution "point" of a reduced jet model can be an affine family (pitfalls above); at invariant stage 9:
   four level-8 directions of ker T_9 and one level-7 direction (M63, exact); Pi and E_T do not depend on them on
-  h g s != 0 (M70, exact; the reason: the family moves M only by columns that C contains, M96); at h = 0 a sixth
-  (e7_5) enters the odd core; on s = 0 e7_0 replaces e7_4, and models that
+  h g s != 0 (M70, exact; the reason: the family moves M only by columns that C contains, M96), and on s = 0 with
+  h g != 0 (M101, exact); at h = 0 a sixth (e7_5) enters the odd core; on s = 0 e7_0 replaces e7_4, and models that
   hold e7_4 = 0 are singular there (M92, CLAIM).
 - K46 [num][real] Real invariant stage-9 jets: exact Q-models at multiprecision points, Krawczyk at 2000 bits (M56);
   a second model by a parametric Krawczyk (parameters in the box, not at the midpoint) with exact invariants matched
@@ -286,7 +286,9 @@ superseded them, the commit that still holds the text); every index line states 
   a factor shared by two orders' denominators can be an artefact of one syzygy (X38's quadric cone, M69).
 - K65 [cert] One parameter over Q: fixed-support certificates, several column orders, chains, per-entry
   reconstruction (to 981 x 981 locally; larger on the cluster); the support sets the size, a rescaling cannot; Pade
-  projections need independent weights.
+  projections need independent weights; denominators carry no locus of the cover beyond the eliminant and V(J_S)
+  ((i): only linear forms and an order artefact shared, not pi(H); M102, CLAIM); root tests at p <= 53 read only
+  "regular at the point".
 - K67 [cert] Two parameters over Q: three bivariate certificates + exact local intersection bounds + one resultant
   gcd mod p (3.5-6 core-h per plane); mod p only: L + a complete line identities are a plane certificate, two
   resultants + a fibre bound + F4 on the residual curve (X38, (AX)(i) on h0 = 3, ~100 core-h); three parameters: no

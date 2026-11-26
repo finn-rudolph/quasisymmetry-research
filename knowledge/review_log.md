@@ -1,4 +1,4 @@
-Last updated 2026-11-26 11:47 by the referee of M98 and M99 (Claude Opus 5.5)
+Last updated 2026-11-26 14:09 by the batched short referee of M101 and M102 (Claude Opus 5.5)
 
 # Knowledge reviews
 
@@ -716,3 +716,18 @@ By the batched short referee of the prior-art checks M98 (U31, U34) and M99 (U36
 | attempts.md | A | new line ((AX)(ii-a): M98) | why g0 = 2h0 is special at chart N's boundary, where it stopped, scope |
 | attempts.md | A | new line ((AX)(i): M99) | F5's residue at the wall g = 0, where it stopped, scope |
 | (none for M98) | - | no K-entry | no decision rests on g0 = 2h0 (outside D_ell for (ii); a known plane of D for (i)) |
+
+## Short referee of M101 and M102 (26 Nov)
+
+By the batched short referee of the prior-art checks M101 (I84, I87) and M102 (I86), which launched no lane
+(`swarm/M101/REVIEW.md`, `swarm/M102/REVIEW.md`). One row per entry touched.
+
+| Entry | File | Action | Reason |
+|---|---|---|---|
+| K45 | T | rewritten (two sentences of Scope, Evidence; index line) | its open item "whether Pi depends on the free coordinates at s = 0" is closed for h g != 0, and the "candidate mechanism" does not exist (M101 verdicts 1-2; fact 634ee970) |
+| K71 | M | one clause in Scope, Source | "s = 0 predicted only" is now proved, with F4, F5 absent off Omega_0 = 0 (M101 verdicts 3-5) |
+| K88 | M | one sentence in Scope, Source | the s = 0 Cramer rule makes the first target over E_A three functions; the listing wall is unchanged (M101 verdict 9) |
+| K65 | T | two items (denominators; small-prime root tests), Evidence, Source; index line | no entry said what a fixed-support denominator contains beyond the eliminant, nor how root tests at small primes mislead (M102 verdicts 1-2) |
+| attempts.md | A | new line ((AX)(ii-a) first target: M101) | the s = 0 Cramer rule and I84, where it stopped, scope |
+| attempts.md | A | new line ((AX)(i): M102) | I86, answered no, scope |
+

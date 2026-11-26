@@ -1,4 +1,4 @@
-Last updated 2026-11-26 11:45 by the referee of M98 and M99 (Claude Opus 5.5)
+Last updated 2026-11-26 14:07 by the batched short referee of M101 and M102 (Claude Opus 5.5)
 
 # Knowledge base: mathematics (approaches and their limits)
 
@@ -332,15 +332,17 @@ Rewrite an entry when its lesson changes; do not append updates.
   fibres mod 65521; general axis jets with W0 sigma eta != 0, stages 9-11 (M66; strata at points). Not examined:
   pressure, h = 0, the redundancy of CORE10's 14 rows (Lq, Lq'), the contact derivative with the affine source kept
   (I26); closure at singular fibres only at stage 9 (no condition where the crossing locus has its expected
-  dimension: K72). M96's identity: all jets with h g s != 0 (exact); g = 0 and s = 0 predicted only (R11 I85, I87);
-  the E_T verdict at three exact points (mod 43, 53, 11) and M81's real points.
+  dimension: K72). M96's identity: all jets with h g s != 0 (exact), and on s = 0 with h g != 0, where F4 and F5 drop
+  out off Omega_0 = 0 ([[634ee970|Odd system and Cramer rule on the face s = 0 (M101)]], exact); g = 0 predicted only
+  (R11 I85); the E_T verdict at three exact points (mod 43, 53, 11) and M81's real points.
 - Evidence: exact (identities over Q in two or three engines: M63 REVIEW verdicts 4-7, X39 REVIEW verdicts 1-6, M66
   REVIEW verdicts 3-4, M96 REVIEW verdicts 1-6); proved (the closure lemma, X40 REVIEW verdict 1); heuristic (M96's
   "no third layer on E_T", verdict 10); CLAIM (census, engine matches, the jump, the fibres: M63 verdicts 8-11, X39
   verdict 13, X40 verdicts 2, 6, 7; the odd block one stage up: CHECKS_REVIEW verdicts 1-3). Source:
   `swarm/M63/REVIEW.md` (Errors 3), `swarm/X39/REVIEW.md`, `swarm/X40/REVIEW.md`, `swarm/M66/REVIEW.md` (verdicts 3, 4,
-  7), `swarm/M74/PRIOR_ART.md`, `rounds/R10/CHECKS_REVIEW.md` (verdicts 1-3), `swarm/M96/REVIEW.md`; added 2026-11-21
-  by the referee of M63; rewritten 2026-11-26 by the referee of M96
+  7), `swarm/M74/PRIOR_ART.md`, `rounds/R10/CHECKS_REVIEW.md` (verdicts 1-3), `swarm/M96/REVIEW.md`,
+  `swarm/M101/REVIEW.md` (verdicts 1-6); added 2026-11-21 by the referee of M63; rewritten 2026-11-26 by the referee of
+  M96 (one clause of Scope by the short referee of M101)
 - Reopen if: a relation among the three residual functions on E_T (M96), e.g. a common zero of two of them that recurs
   across primes; a grading from the (transversal degree, z-exponent)
   structure that lowers the elimination degree on planes (`rounds/R9/IDEAS.md` I18); a source-preserving contact
@@ -360,10 +362,14 @@ Rewrite an entry when its lesson changes; do not append updates.
   point only). Size: of 120 witness points of E_T over h = 1 tracked to s = 0, 41 ended in E_A (35 converged there,
   all non-real), 44 on Gamma = {s = 0, q = 0}, 2 at g = 0, 33 unclassified; extrapolated to 183889 points, about 5e4
   points of E_A on M65's component (heuristic). Not shown: a count, an upper bound, how many real points lie in
-  D_ell,0 (25 candidate arc ends, heuristic), stage 10 at any E_A jet.
+  D_ell,0 (25 candidate arc ends, heuristic), stage 10 at any E_A jet. The s = 0 Cramer rule sharpens the target
+  but not the listing: F1 = F2 = F3 = 0 with q != 0 forces E_A, and where Omega_0 != 0 and rank L' = 2 the first target
+  over E_A is three functions on E_A ([[634ee970|Odd system and Cramer rule on the face s = 0 (M101)]]; outline, M101
+  REVIEW verdict 9), as (i) is three functions on E_T.
 - Evidence: exact (the point and its arc), accepted in outline (the trace), heuristic (the size). Source:
-  `swarm/M92/PRIOR_ART.md`, `swarm/M92/prior/`, `swarm/M92/REVIEW.md` (verdicts 1-3); added 2026-11-25 by the short
-  referee of M92's prior-art check
+  `swarm/M92/PRIOR_ART.md`, `swarm/M92/prior/`, `swarm/M92/REVIEW.md` (verdicts 1-3), `swarm/M101/REVIEW.md` (verdict
+  9); added 2026-11-25 by the short referee of M92's prior-art check; one sentence of Scope by the short referee of
+  M101 (26 Nov)
 - Reopen if: a completeness argument for E_T's plane sections appears (an upper bound or a trace test, K79), or a
   structure confines pi(E_A(R)) cap D_ell,0 to an enumerable set.
 

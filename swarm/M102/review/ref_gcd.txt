@@ -1,0 +1,65 @@
+line ctlh3 (rebind, P = 2147483647, (h, g, s) = ['3+0t', '-7+2t', '2+11t']): degrees [1583, 1589, 1591]; sha256 ['d738ce5d407a', '381a9a36e8d4', '694f12977cab']
+   gcd(degasc, degasc_r7): degree 19 = g-2h^2 g^5 g+4h^1 Fq^1 s^9 Fq^1
+   gcd(degasc, degasc_rev): degree 17 = g-2h^2 g^5 g+4h^1 s^9
+   gcd(degasc_r7, degasc_rev): degree 18 = g-2h^2 g^6 g+4h^1 s^9
+   triple gcd: degree 17 = g-2h^2 g^5 g+4h^1 s^9; share of each denominator: ['1.1%', '1.1%', '1.1%']
+     degasc / gcd: degree 1566, irreducible factor degrees (largest 6) [1113, 219, 99, 49, 36, 34], 11 factors
+     degasc_r7 / gcd: degree 1572, irreducible factor degrees (largest 6) [996, 546, 17, 6, 3, 1], 9 factors
+     degasc_rev / gcd: degree 1574, irreducible factor degrees (largest 6) [812, 320, 192, 157, 73, 17], 8 factors
+line h1 (rebind, P = 2147483647, (h, g, s) = ['1+0t', '-7+2t', '2+11t']): degrees [1583, 1589, 1591]; sha256 ['97e0038439ee', '5be52cabc962', '29daada6aa90']
+   gcd(degasc, degasc_r7): degree 19 = g-2h^2 g^5 g+4h^1 s^9 Fq^1
+   gcd(degasc, degasc_rev): degree 17 = g-2h^2 g^5 g+4h^1 s^9
+   gcd(degasc_r7, degasc_rev): degree 18 = g-2h^2 g^6 g+4h^1 s^9
+   triple gcd: degree 17 = g-2h^2 g^5 g+4h^1 s^9; share of each denominator: ['1.1%', '1.1%', '1.1%']
+     degasc / gcd: degree 1566, irreducible factor degrees (largest 6) [792, 388, 197, 129, 46, 5], 10 factors
+     degasc_r7 / gcd: degree 1572, irreducible factor degrees (largest 6) [652, 465, 310, 47, 42, 31], 9 factors
+     degasc_rev / gcd: degree 1574, irreducible factor degrees (largest 6) [1053, 351, 121, 27, 13, 3], 11 factors
+line h5 (rebind, P = 2147483647, (h, g, s) = ['5+0t', '-7+2t', '2+11t']): degrees [1583, 1589, 1591]; sha256 ['d1982264c2ce', '157c37551931', 'dd80c0693ab1']
+   gcd(degasc, degasc_r7): degree 19 = g-2h^2 g^5 g+4h^1 s^9 Fq^1
+   gcd(degasc, degasc_rev): degree 17 = g-2h^2 g^5 g+4h^1 s^9
+   gcd(degasc_r7, degasc_rev): degree 18 = g-2h^2 g^6 g+4h^1 s^9
+   triple gcd: degree 17 = g-2h^2 g^5 g+4h^1 s^9; share of each denominator: ['1.1%', '1.1%', '1.1%']
+     degasc / gcd: degree 1566, irreducible factor degrees (largest 6) [766, 405, 337, 35, 15, 5], 8 factors
+     degasc_r7 / gcd: degree 1572, irreducible factor degrees (largest 6) [1532, 13, 8, 6, 4, 3], 10 factors
+     degasc_rev / gcd: degree 1574, irreducible factor degrees (largest 6) [590, 370, 316, 285, 7, 1], 11 factors
+line hline (rebind, P = 2147483647, (h, g, s) = ['3+1t', '1234+0t', '567+0t']): degrees [1595, 1602, 1603]; sha256 ['faaa23846bab', '1acfffd41343', 'bac4c7e04bc9']
+   gcd(degasc, degasc_r7): degree 14 = g+4h^1 Fq^1 Fq^1 g-2h^2 h^9
+   gcd(degasc, degasc_rev): degree 12 = g+4h^1 g-2h^2 h^9
+   gcd(degasc_r7, degasc_rev): degree 12 = g+4h^1 g-2h^2 h^9
+   triple gcd: degree 12 = g+4h^1 g-2h^2 h^9; share of each denominator: ['0.8%', '0.7%', '0.7%']
+     degasc / gcd: degree 1583, irreducible factor degrees (largest 6) [661, 518, 382, 10, 5, 2], 10 factors
+     degasc_r7 / gcd: degree 1590, irreducible factor degrees (largest 6) [749, 683, 140, 6, 5, 4], 9 factors
+     degasc_rev / gcd: degree 1591, irreducible factor degrees (largest 6) [1179, 337, 43, 17, 12, 2], 7 factors
+line l3d (rebind, P = 2147483647, (h, g, s) = ['3+5t', '-7+2t', '2+11t']): degrees [1636, 1641, 1643]; sha256 ['224215b2fe3f', '13769c1bf0ce', '26d22745c749']
+   gcd(degasc, degasc_r7): degree 28 = g^5 g-2h^2 Fq^1 g+4h^1 s^9 Fq^1 h^9
+   gcd(degasc, degasc_rev): degree 26 = g^5 g-2h^2 g+4h^1 s^9 h^9
+   gcd(degasc_r7, degasc_rev): degree 27 = g^6 g-2h^2 g+4h^1 s^9 h^9
+   triple gcd: degree 26 = g^5 g-2h^2 g+4h^1 s^9 h^9; share of each denominator: ['1.6%', '1.6%', '1.6%']
+     degasc / gcd: degree 1610, irreducible factor degrees (largest 6) [1230, 301, 71, 6, 1, 1], 6 factors
+     degasc_r7 / gcd: degree 1615, irreducible factor degrees (largest 6) [1148, 195, 173, 50, 46, 1], 8 factors
+     degasc_rev / gcd: degree 1617, irreducible factor degrees (largest 6) [855, 503, 183, 29, 28, 4], 13 factors
+line fh1 (fresh, P = 2147483647, (h, g, s) = ['1+0t', '5+3t', '-4+7t']): degrees [1583, 1589, 1591]; sha256 ['f1c7a8610f87', 'b7b2e33a3bbb', '5a7346b0d2dd']
+   gcd(degasc, degasc_r7): degree 19 = g-2h^2 s^9 g+4h^1 g^5 Fq^1
+   gcd(degasc, degasc_rev): degree 17 = g-2h^2 s^9 g+4h^1 g^5
+   gcd(degasc_r7, degasc_rev): degree 18 = g-2h^2 s^9 g+4h^1 g^6
+   triple gcd: degree 17 = g-2h^2 s^9 g+4h^1 g^5; share of each denominator: ['1.1%', '1.1%', '1.1%']
+     degasc / gcd: degree 1566, irreducible factor degrees (largest 6) [897, 610, 18, 15, 9, 7], 10 factors
+     degasc_r7 / gcd: degree 1572, irreducible factor degrees (largest 6) [1300, 260, 4, 3, 2, 1], 8 factors
+     degasc_rev / gcd: degree 1574, irreducible factor degrees (largest 6) [887, 365, 146, 68, 47, 25], 13 factors
+line fh1p2 (fresh, P = 2147483629, (h, g, s) = ['1+0t', '5+3t', '-4+7t']): degrees [1583, 1589, 1591]; sha256 ['38a34a768929', 'e697aea09a05', '78eaa73ffac9']
+   gcd(degasc, degasc_r7): degree 19 = g-2h^2 g+4h^1 s^9 g^5 Fq^1
+   gcd(degasc, degasc_rev): degree 17 = g-2h^2 g+4h^1 s^9 g^5
+   gcd(degasc_r7, degasc_rev): degree 18 = g-2h^2 g+4h^1 s^9 g^6
+   triple gcd: degree 17 = g-2h^2 g+4h^1 s^9 g^5; share of each denominator: ['1.1%', '1.1%', '1.1%']
+     degasc / gcd: degree 1566, irreducible factor degrees (largest 6) [1148, 252, 115, 24, 24, 2], 7 factors
+     degasc_r7 / gcd: degree 1572, irreducible factor degrees (largest 6) [963, 507, 71, 15, 8, 4], 9 factors
+     degasc_rev / gcd: degree 1574, irreducible factor degrees (largest 6) [716, 600, 204, 17, 11, 7], 12 factors
+line f3dp2 (fresh, P = 2147483629, (h, g, s) = ['3+5t', '-7+2t', '2+11t']): degrees [1636, 1641, 1643]; sha256 ['9419d29e4fac', '1a17fab8580d', 'd03cb4860fcd']
+   gcd(degasc, degasc_r7): degree 28 = g^5 h^9 g-2h^2 g+4h^1 s^9 Fq^1
+   gcd(degasc, degasc_rev): degree 26 = g^5 h^9 g-2h^2 g+4h^1 s^9
+   gcd(degasc_r7, degasc_rev): degree 27 = g^6 h^9 g-2h^2 g+4h^1 s^9
+   triple gcd: degree 26 = g^5 h^9 g-2h^2 g+4h^1 s^9; share of each denominator: ['1.6%', '1.6%', '1.6%']
+     degasc / gcd: degree 1610, irreducible factor degrees (largest 6) [842, 762, 3, 2, 1], 5 factors
+     degasc_r7 / gcd: degree 1615, irreducible factor degrees (largest 6) [861, 478, 91, 85, 74, 8], 13 factors
+     degasc_rev / gcd: degree 1617, irreducible factor degrees (largest 6) [721, 356, 250, 89, 81, 50], 12 factors
+done (64.5s)

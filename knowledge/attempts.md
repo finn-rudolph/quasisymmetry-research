@@ -1,4 +1,4 @@
-Last updated 2026-11-26 11:47 by the referee of M98 and M99 (Claude Opus 5.5)
+Last updated 2026-11-26 14:08 by the batched short referee of M101 and M102 (Claude Opus 5.5)
 
 # Knowledge base: ledger of attempts per open statement
 
@@ -315,6 +315,13 @@ by that explicit set ([[30948700|Theorem 1, container form: (AX)(i) replaced by 
   (M99)]], numerical, two routes). So the edge reduces to Z_0 (I82) where rho != 0 (heuristic). Stopped: answered
   numerically; why one row (U35, lane M97), rho's closed form, {rho = 0} and the pole-3 end open. Scope: eight
   half-arcs of M81/ARCS, not E_T(R) as a whole. K91; `swarm/M99/PRIOR_ART.md`, `REVIEW.md`.
+- M102 (round 11 prior-art check, no lane; the user, 26 Nov): I86, whether the denominators of (i)'s fixed-support
+  certificates (X38, M69; degree about 1600 per direction) contain the norm of det S, the equation of pi(H). Outcome:
+  no. X38's three sections share only linear forms and an order artefact on six lines at two primes, so the norm
+  divides at most one; fresh sections at p = 11, 13, 43, 53 are regular at H points at the controls' rate (CLAIM).
+  Stopped: answered; the bulk of a denominator is its section's own minor (K65), deg pi(H) not computed (no decision
+  needs it). Scope: X38's support and orders; small-prime sections are not X38's. K65; `swarm/M102/PRIOR_ART.md`,
+  `REVIEW.md`.
 - Guard locus h0 = 0: AXh0 (M27, ran in round 7, stage 10, 65521): no answer in 22 h at 70 GB; M31 H9 (stage 9 on
   h0 = 0, 65521 only): H9i timeout at 5 h 33 min, 68 GB, the (ii-a) parts OOM-killed at 128 GB; M51's h0 = 0 core (41
   equations in 12 unknowns): degree-12 wall at 3 GB; census only (M41); M64's count: functions from stage 7, stage 9
@@ -476,6 +483,14 @@ only over pi(E_A(R)) cap D_ell,0 ([[4fdfb117|Theorem 1, restricted container for
   answered for (ii-a)'s boundary; not tested whether the escaping sheets reach it, nor the (i) link (M46's C4 depends
   on tau alone and falls into C1 at tau = 0, exact), the raw origin of tau, X41's guard, core[14], X38's root. Scope:
   understanding only; g0 = 2h0 is outside D_ell for (ii). `swarm/M98/PRIOR_ART.md`, `REVIEW.md`.
+- M101 (round 11 prior-art check, no lane; the user, 26 Nov): I87 with I84, M96's Cramer rule and M94's chain method
+  on the face s = 0. Outcome: I87's premise is false. Z stays in col C where h != 0, Pi is constant on the s = 0
+  families where h g != 0, and the free level-7 coordinate does not enter. The identity holds at s = 0 with
+  v = q (1, -1), and off Omega_0 = 0 with F4, F5 absent: q S (1, -1)^T = L' (F1, F2, F3)^T, so F1 = F2 = F3 = 0 forces
+  E_A ([[634ee970|Odd system and Cramer rule on the face s = 0 (M101)]], exact, two engines). The first target over
+  E_A is three functions on E_A (outline). I84: no rank drop in the e7_0 chart and E_A ends are regular limits
+  (outline). Stopped: answered; E_A is not listed (K88). Scope: s = 0 with h g != 0; Omega_0 = 0 and the Gamma ends
+  (q -> 0; R11 U39) not studied; no stage-10 test at an E_A jet. K45, K88; `swarm/M101/PRIOR_ART.md`, `REVIEW.md`.
 - Over Q: no piece. K67 is priced out on chart AN (M72, M82 above); the route under work is M83's, M85's and M86's
   (one prime, then the plane; `swarm/M85/REVIEW.md` Open ends 3 for the plane's open strata); on g0 = 6 the genuine
   special class t = 3 mod v is closed at 65521 (CLAIM, M86); other exceptional classes of the units are open. 65519

@@ -1,0 +1,14 @@
+(h, g, s) = (17/7, -8/5, 0): 186 odd unknowns of levels 6-8, 210 linearised equations of levels 6-8, rank 176; dim W = 10; stage-7/8 columns of W non-zero on rows []; dim V = 6 (1s)
+   in V: 500 True, 320 True, 140 True, 311 True, 131 True, 302 False, 122 False, 113 False, 104 False, 311-131 True, 302-3*122 True; e_302 + c e_122 in V for integer c in [-12, 12]: c = -3
+   s = 0: e_311, e_131, e_302 - 3 e_122 and the z-free rows in V (stage-7/8 columns of W zero): True
+(h, g, s) = (17/7, -8/5, 3/4): 186 odd unknowns of levels 6-8, 210 linearised equations of levels 6-8, rank 176; dim W = 10; stage-7/8 columns of W non-zero on rows []; dim V = 6 (1s)
+   in V: 500 True, 320 True, 140 True, 311 False, 131 False, 302 False, 122 False, 113 False, 104 False, 311-131 True, 302-3*122 False; e_302 + c e_122 in V for integer c in [-12, 12]: c = None
+   control s = 3/4: e_311 in V: False, e_302 - 3 e_122 in V: False, e_311 - e_131 in V: True (M101: False, False, True)
+(h, g, s) = (-3/4, 2, 0): 186 odd unknowns of levels 6-8, 210 linearised equations of levels 6-8, rank 176; dim W = 10; stage-7/8 columns of W non-zero on rows []; dim V = 6 (2s)
+   in V: 500 True, 320 True, 140 True, 311 True, 131 True, 302 False, 122 False, 113 False, 104 False, 311-131 True, 302-3*122 True; e_302 + c e_122 in V for integer c in [-12, 12]: c = -3
+   s = 0: e_311, e_131, e_302 - 3 e_122 and the z-free rows in V (stage-7/8 columns of W zero): True
+(h, g, s) = (-3/4, 2, 1/2): 186 odd unknowns of levels 6-8, 210 linearised equations of levels 6-8, rank 176; dim W = 10; stage-7/8 columns of W non-zero on rows []; dim V = 6 (3s)
+   in V: 500 True, 320 True, 140 True, 311 False, 131 False, 302 False, 122 False, 113 False, 104 False, 311-131 True, 302-3*122 False; e_302 + c e_122 in V for integer c in [-12, 12]: c = None
+   control s = 1/2: e_311 in V: False, e_302 - 3 e_122 in V: False, e_311 - e_131 in V: True (M101: False, False, True)
+
+ALL CHECKS PASS (2.6s)

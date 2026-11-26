@@ -1,4 +1,4 @@
-Last updated 2026-11-26 10:49 by the referee of M96 (Claude Opus 5.5)
+Last updated 2026-11-26 14:07 by the batched short referee of M101 and M102 (Claude Opus 5.5)
 
 # Knowledge base: methods and tools
 
@@ -257,8 +257,10 @@ formats: `qslib/README.md`.
   K45 for Pi (M70)]]). The reason (M96, exact, two engines): a move in the family changes every column of M by a
   vector of Z = span(e_500, e_320, e_140, e_311 - e_131), which the column space of C contains when s != 0, so the left
   kernel of C and kappa^T M are constant on the family ([[75e0c575|Odd system at invariant stage-9 jets: level-8
-  block, free family through Z (M96)]]); at s = 0 Z need not lie in col C (a candidate mechanism for a dependence
-  there; heuristic). At h = 0 the family has six members (e7_5 joins) and e7_5 enters the odd core N0
+  block, free family through Z (M96)]]). At s = 0, where o7_0 no longer reaches e_311 - e_131, Z still lies in col C
+  wherever h != 0 (the stream s(Im zeta^7) carries 13440 h (e_311 - e_131)), and the family's level-7 part is e7_0, so
+  the same holds where h g != 0 ([[634ee970|Odd system and Cramer rule on the face s = 0 (M101)]]). At h = 0 the family
+  has six members (e7_5 joins) and e7_5 enters the odd core N0
   ([[841e645a|M40's model on the guard plane h = 0 (M70)]]); whether Pi depends on it is not known (rank N0 was
   constant in e7_5 at the 26 F_31-rational jets of h = 0), so E_T at h = 0 keeps e7_5 as an unknown (M70's ET0).
   On s = 0 the free set is {e7_0, e8_0, e8_2, e8_5, e8_6} (M40's reduction at s = 0), not {e7_4, ...}: the 28 x 28
@@ -266,14 +268,15 @@ formats: `qslib/README.md`.
   (exact mod 2^31 - 1 at random points and float SVD, M92). So M56's Q-model with e7_4 = 0 (M65's 'ET', M79's
   evaluators, M56's tracker) is singular on s = 0 and ill-conditioned near it (M70's kernel form: condition ~ s^-4
   where q != 0), and M70's cores hold on h g s != 0 only; at s = 0 hold e7_0 instead (`swarm/M92/prior/ea_newton0.py`,
-  `swarm/M92/review/ea_cert.py`: regular, Krawczyk-certified at a real E_A jet). Whether Pi depends on the free
-  coordinates at s = 0 is open (rank C and rank M unchanged at every orbit of five slices mod 53 and 65521, the
-  direction of Pi at three F_53-rational jets only). M40's own engine reduces at s = 0 and is not affected.
-- Evidence: exact (M70 on M56's Q-model: REVIEW verdicts 3, 5; M63 REVIEW verdicts 6-7); mod p at sample orbits
-  before (M40's referee); s = 0: CLAIM (mod p at random points and slices) and numerical. Source: `swarm/M40/REVIEW.md`,
-  `swarm/M63/REVIEW.md`, `swarm/M70/REVIEW.md` (verdict 5, Errors 4), `swarm/M92/PRIOR_ART.md` (T5),
-  `swarm/M92/REVIEW.md` (verdict 4), `swarm/M96/REVIEW.md` (verdicts 1-2); added 2026-11-19 by the referee of M40;
-  rewritten 2026-11-26 by the referee of M96
+  `swarm/M92/review/ea_cert.py`: regular, Krawczyk-certified at a real E_A jet). Pi does not depend on the free
+  coordinates at s = 0 where h g != 0 (634ee970 above); h g = 0 on s = 0 is not covered. M40's own engine reduces at
+  s = 0 and is not affected.
+- Evidence: exact (M70 on M56's Q-model: REVIEW verdicts 3, 5; M63 REVIEW verdicts 6-7; s = 0: M101 REVIEW verdicts
+  1-2, two engines); mod p at sample orbits before (M40's referee); the singularity of the e7_4 models on s = 0: CLAIM
+  (mod p at random points and slices) and numerical. Source: `swarm/M40/REVIEW.md`, `swarm/M63/REVIEW.md`,
+  `swarm/M70/REVIEW.md` (verdict 5, Errors 4), `swarm/M92/PRIOR_ART.md` (T5), `swarm/M92/REVIEW.md` (verdict 4),
+  `swarm/M96/REVIEW.md` (verdicts 1-2), `swarm/M101/REVIEW.md` (verdicts 1-2); added 2026-11-19 by the referee of M40;
+  rewritten 2026-11-26 by the referee of M96 and by the short referee of M101
 
 ## Gröbner bases, msolve, Singular
 
@@ -678,6 +681,17 @@ formats: `qslib/README.md`.
     t^7). Probe the gcds of D mod one prime across order FAMILIES first (`order_probe.py`).
   - Calibrate the gcd test at stage L-1 (K64): on M54's stage-9 line system the eliminant mod p (degree 248) divided
     both D.
+  - What else a denominator contains (M69, M102; (i) at stage 11): on six lines at two 31-bit primes X38's three
+    sections share only linear forms (h, s, g, g - 2h, g + 4h: 12-26 of about 1600 degrees) and one order artefact
+    (Fq, K64); the rest is a few irreducible factors of degree up to about 1500, different in each section. No locus of
+    the stage-9 cover is shared: the equation of pi(H) (M96's pitchfork surface) divides at most one of the three, and
+    fresh sections are regular at H points. A denominator is intrinsic only at the eliminant or at V(J_S) (X38
+    `theorem.md` Sec. 4): there is no structural factor to strip before a lift (M93).
+  - Root tests of denominators at small primes (p <= 53, where special points such as M96's H points are known): the
+    X38 pipeline's square sections are singular at 18-72 % of a line's F_p-points, the support depends on the line
+    (912-1987 columns at one point), and `core60.py`'s greedy elimination depends on the prime (51-54 polynomials), so
+    P1 labels do not transport and only "regular at the point" carries information. The small-prime sections even lack
+    X38's shared factor g + 4h (regular at (11, 8, 8) mod 13, which lies on g + 4h = 0) (M102).
   - The support, not a rescaling, sets the size: a guarded diagonal (monomial) rescaling of unknowns and rows with a
     fixed support and pivots leaves every non-guard denominator valuation unchanged (X38 `theorem.md` Lemma 3,
     ACCEPTED), whereas a support from a point lift in a weighted order cut (AX)(i)'s line certificate from 6585
@@ -709,10 +723,12 @@ formats: `qslib/README.md`.
   M55) needs the cluster: 1.4 M coefficients, recon 16 min and 12.6 GB from 239 primes. Series files of such a link
   take about 1 GB on disk: delete them after recon. Two parameters: K67.
 - Evidence: exact (M53 Theorems 1, 2; M54; M55; refereed). Reconstruction item measured (M53's link locally; L1CERT on
-  the cluster). Source: `swarm/M53/result.md` "Method", `theorem.md`, `REVIEW.md`; `swarm/M54/REVIEW.md`;
-  `swarm/M55/REVIEW.md`; `rounds/R8/JOBS.md` (M55 rows); `swarm/X38/REVIEW.md` (verdicts 1-3);
-  added 2026-11-19 by the referee of M53 and the orchestrator; rewritten 2026-11-20 by the round-8 knowledge review
-  and 2026-11-21 by the referee of X38
+  the cluster). The two denominator items: CLAIM (mod p, sample lines and points; M102 REVIEW verdicts 1-2). Source:
+  `swarm/M53/result.md` "Method", `theorem.md`, `REVIEW.md`; `swarm/M54/REVIEW.md`; `swarm/M55/REVIEW.md`;
+  `rounds/R8/JOBS.md` (M55 rows); `swarm/X38/REVIEW.md` (verdicts 1-3); `swarm/M69/PRIOR_ART.md`;
+  `swarm/M102/PRIOR_ART.md`, `REVIEW.md`; added 2026-11-19 by the referee of M53 and the orchestrator; rewritten
+  2026-11-20 by the round-8 knowledge review, 2026-11-21 by the referee of X38 and 2026-11-26 by the short referee of
+  M102
 
 ### K67. Two-parameter statements: bivariate certificates over Q; mod p, plane decisions from line certificates
 - Lesson: a plane statement that is `[1]` mod p lifts to Q as in K65, with series on vertical lines, Pade, one

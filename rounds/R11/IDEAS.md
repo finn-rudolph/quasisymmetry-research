@@ -1,4 +1,4 @@
-Last updated 2026-11-26 11:47 by the referee of M98 and M99 (Claude Opus 5.5)
+Last updated 2026-11-26 14:09 by the batched short referee of M101 and M102 (Claude Opus 5.5)
 
 # Round 11: ideas and unexplained regularities
 
@@ -140,7 +140,10 @@ I71 are open ends of a round-10 referee that had no entry. New ideas start at I7
   answered at stage 9); only the edge of E_T(R) there is meant.
 - First test: in a chart that holds e7_0 (K45, M92: M56's model is singular on s = 0), read the s-pivots of M70's
   back-substitution and the rank of A at s = 0 (minutes); then two of M92's E_A ends (hours).
-- State: open.
+- State: tried by M101's prior-art check (26 Nov; no lane, the user's decision). Answered in substance: there is no
+  rank drop at s = 0 in the e7_0 chart, so nothing like Lemma L; EC9's s-pivots belong to the chart that holds e7_4,
+  and E_A ends are regular limits (outline). The one unexplained piece, the Gamma ends, is U39. `swarm/M101/PRIOR_ART.md`
+  item 4, `swarm/M101/REVIEW.md` verdict 10. Not to be carried over.
 
 ### I85. M96's identity on g = 0: F1..F4 = 0 there needs q = -4hs or (1, -1) in Pi (source: `swarm/M96/result.md` Sec. 7 N1)
 
@@ -164,7 +167,10 @@ I71 are open ends of a round-10 referee that had no entry. New ideas start at I7
   help a lift (M93, I67).
 - First test: on one line mod p, compare the roots of a certificate's denominator with the points where the cover
   meets H (`swarm/M96/e2_cramer.py` finds them; an hour).
-- State: open.
+- State: answered no by M102's prior-art check (26 Nov; no lane, the user's decision). X38's three sections share only
+  linear forms and an order artefact, so the norm divides at most one of them; fresh sections at p = 11, 13, 43, 53 are
+  regular at H points at the controls' rate (CLAIM; K65). `swarm/M102/PRIOR_ART.md`, `swarm/M102/REVIEW.md` verdicts
+  1-2. Not to be carried over.
 
 ### I88. The pitchfork's next order: a stage-12 condition on E_T (source: `swarm/M96/result.md` Sec. 4, 7 N2)
 
@@ -276,7 +282,11 @@ I71 are open ends of a round-10 referee that had no entry. New ideas start at I7
   (I70) is where (1, -1) lies in Pi.
 - First test: the identity at the rational orbits of one s = 0 slice mod p with M40's engine (it reduces at s = 0;
   K45), at two values of t (an hour).
-- State: open.
+- State: tried by M101's prior-art check (26 Nov; no lane, the user's decision). Did not work as posed: the premise is
+  false. Z stays in col C where h != 0, Pi is constant on the s = 0 families where h g != 0, and t does not enter. What
+  replaces it worked: the identity holds at s = 0, and off Omega_0 = 0 without F4 and F5, so F1 = F2 = F3 = 0 forces E_A
+  (634ee970, exact | ACCEPTED). The first target over E_A is three functions on E_A, and listing E_A is still the
+  wall (K88). `swarm/M101/PRIOR_ART.md`, `swarm/M101/REVIEW.md` verdicts 1-9. Not to be carried over.
 
 ## Tools and infrastructure
 
@@ -496,3 +506,16 @@ None carried. The rerun with msolve master and DMTCP that a goal needs (R10 I59)
   (i) depends on it.
 - State: unexplained. Of interest for understanding only: carry over only if the user wants the conceptual question
   kept.
+
+### U39. E_T's ends on Gamma = {s = 0, q = 0} (source: `swarm/M101/PRIOR_ART.md` item 4, `swarm/M92/PRIOR_ART.md` Sec. 2)
+
+- Source: M101's check and its referee (`swarm/M101/REVIEW.md` verdict 10).
+- Observation: of 120 witness points of E_T over h = 1 followed to s = 0, 44 end on Gamma with q/s bounded, not in
+  E_A (M92; numerical). Their limits have nr2 = 0 (q = 2 nr2). There the (ii-a) second target excludes a stage-10
+  limit only if ni2 != 0; a limit with nr2 = ni2 = 0 is excluded by nothing known.
+- Why it matters: it is the s-edge of I56. Ends in E_A are regular limits, where the first target at the limit
+  decides (M101). The Gamma ends are the one part of that edge without an explanation: near s = 0 a near-failure of
+  (i) could accumulate only there, or at an E_A end that fails the first target (heuristic).
+- State: unexplained. A first test, if wanted: at the limits of M92's 44 Gamma ends, r(y) (= -2 ni2) and the orders
+  in s of F1..F5 (hours, numerical).
+

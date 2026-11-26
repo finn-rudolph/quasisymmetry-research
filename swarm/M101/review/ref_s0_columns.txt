@@ -1,0 +1,11 @@
+background: 2-jet with P, u11; level 3 = particular + kernel (4 invariant a0..a3, 4 odd b0..b3); equations of levels <= 3 hold to first order in the odd coordinates: True (0.0s)
+level-8 symbol factored: 153 unknowns, 176 rows, kernel 13 (0.2s)
+(a) s(Im zeta^7), completed through level 8 (invariant background, 3-jet symbolic)
+    stage 8: {}
+    stage 9, z-type rows: {'311': '13440*h + 6720*s', '131': '-13440*h - 6720*s'}
+    stage 9, z-free rows: {'500': '-1680*h^2 - 336*h*g - 2352*h*s + 672*a3', '320': '16800*h^2 + 3360*h*g + 23520*h*s - 6720*a3', '140': '-8400*h^2 - 1680*h*g - 11760*h*s + 3360*a3'}
+(a) stage-8 column zero                                                                                        True
+(a) only odd monomials                                                                                         True
+(a) z-type part = 6720 (2h + s) (x^3yz - xy^3z), nothing else on z-type rows                                   True
+
+ALL CHECKS PASS (0.1s)

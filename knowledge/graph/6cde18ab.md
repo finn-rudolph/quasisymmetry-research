@@ -5,7 +5,7 @@ kind = "lemma"
 group = "Q2 invariant jets"
 tags = ["AX"]
 status = "proved"
-updated = "2026-11-26 10:49 by the referee of M96 (Claude Opus 5.5)"
+updated = "2026-11-26 14:10 by the batched short referee of M101 and M102 (Claude Opus 5.5)"
 statement = """
 Let y be an invariant stage-9 jet at the crossing over (h, g, s) with h g s != 0, M(y) = [C | c_P | c_u] M40's
 linearised odd system, K(y) the left kernel of C(y), v(y) = (q + 4hs, -q + (g - 4h)s), and F_i = l_i(Phi_6), i = 1..4,
@@ -61,6 +61,9 @@ depends_on = ["388e24d8|M40's engine", "cf2727dc|msolve", "e6534b44|python-flint
 - The algebraic form of [[ae63ff29|Re-centring mechanism (M40 Theorem 2)]] at h g s != 0: the stage-10 obstruction
   moved to the stage-9 rows is the velocity of (P, u11) modulo what the odd kernel coordinates absorb, and its class
   depends on F1..F4 only. Consequence: [[2755f7f2|Common zeros of F1..F4 on the stage-9 cover lie in E_T (M96)]].
+- On s = 0 (h g != 0) the same identity holds with v = q (1, -1), and where Omega_0 != 0 with kappa_311 = 0 and
+  kappa_302 = 3 kappa_122, so F4 and F5 drop out: q S (1, -1)^T = L' (F1, F2, F3)^T ([[634ee970|Odd system and Cramer
+  rule on the face s = 0 (M101)]]).
 - On H off E_T: 17 rational points mod 11, 13 (mu.F = 0, sigma != 0), the first exact points of H off E_T; at the
   new E_T jet (6, 3, 1) mod 11 F4 = 0 (CLAIM; `swarm/M96/result.md` Sec. 2, 4). On g = 0 the identity is a prediction
   (`rounds/R11/IDEAS.md` I85).

@@ -1,0 +1,37 @@
+Q-model swarm/M56/runs/qmodel.pkl sha256 9176e3015d386a79
+stage-8 even rows do not see level 8: True
+J87 free of jet coordinates: True; J98 free of jet coordinates: True; J97 free of levels 7, 8: True
+J87 (general s) =
+⎡0  0  -16  -16   0    -960⋅(ph + ps)⎤
+⎢                                    ⎥
+⎢0  0   0    0    0          0       ⎥
+⎢                                    ⎥
+⎢0  0   0   -16  -240  960⋅(ph + ps) ⎥
+⎢                                    ⎥
+⎢0  0   0    0    0          0       ⎥
+⎢                                    ⎥
+⎢0  0   0    0    0          0       ⎥
+⎢                                    ⎥
+⎣0  0   0    0    0          0       ⎦
+rank J87 at general s: 2; at s = 0: 2
+ker J87 at s = 0: [[1, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0], [0, 0, 15, -15, 1, 0], [0, 0, -120*ph, 60*ph, 0, 1]]
+(ker J87 at s = 0 is 4-dimensional: the stage-9 rows must cut it down)
+rank J98 = 3 (level-8 directions with zero level-7 part: 4)
+W := N^T J97 B0 at s = 0 (9 x 4; N: left kernel of J98, B0: basis of ker J87): free of jet coordinates: False
+non-zero rows of W:
+⎡                               ⎛                         2    ⎞⎤
+⎢0  30⋅pg  30⋅(pg + 16⋅ph)  120⋅⎝16⋅e₃ ₃ - 6⋅pg⋅ph - 24⋅ph  - 1⎠⎥
+⎢                                                               ⎥
+⎢                                ⎛                        2    ⎞⎥
+⎢0    0       -2880⋅ph      -720⋅⎝16⋅e₃ ₃ - 3⋅pg⋅ph - 8⋅ph  - 1⎠⎥
+⎢                                                               ⎥
+⎢0    0           0                       2880⋅ph               ⎥
+⎢                                                               ⎥
+⎢                               ⎛                        2    ⎞ ⎥
+⎢0    0        480⋅ph       120⋅⎝16⋅e₃ ₃ - 3⋅pg⋅ph + 8⋅ph  - 1⎠ ⎥
+⎢                                                               ⎥
+⎣0    0           0                       -960⋅ph               ⎦
+rank W = 3 over Q(h, g, jet); kernel [[1, 0, 0, 0, 0, 0]]
+3 x 3 minors of W: 5 non-zero; gcd 13824000*pg*ph**2
+RESULT: at s = 0 the level-7 part of every direction of the free family is a multiple of e7_0 (= d7|_{s=0} / 2h), wherever the gcd above is non-zero: True
+done (87.3s)

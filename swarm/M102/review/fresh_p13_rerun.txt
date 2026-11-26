@@ -1,0 +1,11 @@
+M102 h_fresh_lines P 13 core swarm/M102/scratch/core11_p13.pkl sha256 18049ab898e24677 2026-11-26 13:59
+L13_9_2_3: line (9,2,3) + T (7,10,1) mod 13; support at T = 3: 1856 columns, 1374 rows; sections degasc n=1315 (t* 1), degasc_r7 n=1315 (t* 1), degasc_rev n=1315 (t* 1)
+   T with D(T) = 0: degasc [2, 3, 4, 7, 9, 12]; degasc_r7 [2, 3, 4, 7, 9, 11, 12]; degasc_rev [2, 3, 4, 7, 9, 11, 12]; T where the full support is inconsistent: []; H point T = 0: degasc D!=0, degasc_r7 D!=0, degasc_rev D!=0  (125s)
+L13_9_2_3: line (9,2,3) + T (10,5,12) mod 13; support at T = 1: 1361 columns, 1134 rows; sections degasc n=1075 (t* 1), degasc_r7 n=1075 (t* 1), degasc_rev n=1075 (t* 1)
+   T with D(T) = 0: degasc [0, 2, 4, 5, 6, 8, 9, 11]; degasc_r7 [0, 2, 4, 5, 6, 7, 8, 9, 11, 12]; degasc_rev [0, 2, 4, 5, 6, 7, 8, 9]; T where the full support is inconsistent: []; H point T = 0: degasc D=0, degasc_r7 D=0, degasc_rev D=0  (215s)
+L13_11_8_8: line (11,8,8) + T (6,12,12) mod 13; support at T = 3: 1186 columns, 1057 rows; sections degasc n=999 (t* 1), degasc_r7 n=999 (t* 1), degasc_rev n=999 (t* 1)
+   T with D(T) = 0: degasc [0, 3, 4, 5, 7, 10]; degasc_r7 [3, 4, 5, 10]; degasc_rev [3, 5, 10, 11]; T where the full support is inconsistent: []; H point T = 0: degasc D=0, degasc_r7 D!=0, degasc_rev D!=0  (300s)
+SUMMARY P 13: H points (T = 0): degasc D=0 at 2 of 3, degasc_r7 D=0 at 1 of 3, degasc_rev D=0 at 1 of 3; inconsistent 0
+SUMMARY P 13: controls (other T): degasc D=0 at 18 of 29, degasc_r7 D=0 at 20 of 29, degasc_rev D=0 at 18 of 29; inconsistent 0
+[300s] END
+exit 0
