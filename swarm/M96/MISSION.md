@@ -105,7 +105,7 @@ and say exactly where the mechanism ends:
   evidence levels, plus proofs in `theorem.md` where it gets them.
 - **Stop:** when items 1-5 are answered or each is shown blocked with the reason.
 - **Model:** Fable (structural, explanatory); Opus if Fable is out. Effort xhigh.
-- **Cores:** the block the orchestrator assigns. Local runs only, through `swarm/sw run M96` (3 GB is enough; about
+- **Cores:** 0-3 (assigned by the orchestrator, 26 Nov). Local runs only, through `swarm/sw run M96` (3 GB is enough; about
   1 GB per slice).
 - **No time limit.** No cluster request is expected. If one is needed (say points of H on many lines), the lane
   requests it through `rules/LANE.md`.

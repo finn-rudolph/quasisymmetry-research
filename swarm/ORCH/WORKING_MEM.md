@@ -58,7 +58,7 @@ on QOSMaxMemoryPerUser; X41's six jobs cancelled on the user's go at 09:09, OUT 
    per REVIEW Open ends 1 (a (G'3) failure at 65521 => recheck VERT/VERT2 in Singular alone). Grade-lifting jobs the
    referee proposes (Open ends 2: VERT/VERT2 and Z2's certificate in Singular, (B2) from RADP's cached basis in
    out/M85/RADP/scr_utP_65521, so keep out/M85) not submitted: for the next lane on this line (I81) to decide.
-1b. **26 Nov checks for (i)** (the user: conceptual understanding; LANES.md): M94 launched as an exploration lane (Fable, cores 8-11). M95 (I27) answered, no lane; its short referee RUNNING (cores 12-15): review its diff, commit; it sets I27's verdict in IDEAS.md (not carried). M96 (U2/U5) check RUNNING (cores 16-19). M93: the user's go for the cluster gate (`swarm/M93/PRIOR_ART.md` Sec. 7: 3-4 unit runs, msolve master exact -g 2 -t 16, msolve_ckpt.sbatch, 128G then 380G, one segment; compare the input hashes in `swarm/M93/prior/runs/cluster_gate_inputs.txt`) SUBMIT AFTER 65519's W11ALL answers; a lane only after the gate answers.
+1b. **26 Nov checks for (i)** (the user: conceptual understanding; LANES.md): M94 launched as an exploration lane (Fable, cores 8-11). M95 (I27) answered, no lane; its short referee RUNNING (cores 12-15): review its diff, commit; it sets I27's verdict in IDEAS.md (not carried). M96 launched as an exploration lane (Fable, cores 0-3; the orchestrator has 16-19 back). M93: the user's go for the cluster gate (`swarm/M93/PRIOR_ART.md` Sec. 7: 3-4 unit runs, msolve master exact -g 2 -t 16, msolve_ckpt.sbatch, 128G then 380G, one segment; compare the input hashes in `swarm/M93/prior/runs/cluster_gate_inputs.txt`) SUBMIT AFTER 65519's W11ALL answers; a lane only after the gate answers.
 2. **M88** PAUSED (Opus): T1 plane h0 = 3 UNIT at both primes (both builds now suite-passed; cluster-result check
    due). T2: ET0 charts e24, e32 UNIT both primes; main2B UNIT 65521; running: full ET0 30476306/08, main2A 30478081
    (et0m cancelled 13:23, slowest). T3: W11ALL at 65521 (30482556) UNIT 11-26 03:30 (14 h 08, msolve 161 GiB, -l 44; OUT row; its gpool image deleted): (AX)(i) at stage 11 on all h0 g0 s0 != 0 mod 65521 (CLAIM); 65519 (30482562) RUNNING, 1.7x slower, answer about 13:30; w11allp UNIT both
@@ -98,7 +98,7 @@ on QOSMaxMemoryPerUser; X41's six jobs cancelled on the user's go at 09:09, OUT 
 
 ## Next free IDs
 
-M97, X42, S2 (checks launched 26 Nov: M93 lifting (i)'s mod-p UNIT; M94 I56/U28 edges of E_T(R); M95 I27 full-jet closure; M96 U2/U5 why stage 10 is empty; M96 holds 16-19, the orchestrator uses 4-7 while M88 is paused).
+M97, X42, S2 (checks launched 26 Nov: M93 lifting (i)'s mod-p UNIT; M94 I56/U28 edges of E_T(R); M95 I27 full-jet closure; M96 U2/U5 why stage 10 is empty; M96 lane on 0-3, the orchestrator on 16-19).
 
 ## Large files outside git
 
