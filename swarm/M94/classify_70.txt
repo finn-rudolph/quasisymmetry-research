@@ -1,0 +1,5 @@
+# classify.py: 70 half-arcs; points with 2e-06 < |g| < 2e-03
+# arc dir | n pts, |g| range | (h*, s*) | slopes e5_1 e6_2 e7_1 | g*e6_2, g^2*e7_1, g*e7_1 at the last point | (AX0) Newton at the two smallest |g|: res, D, D/|g| | class
+ 24712 plus  | 14, 1.9e-03..2.5e-05 | (0.66998, +0.45762) | -0.05 -1.03 -2.04 | +8.645e+01 -3.221e+02 +1.286e+07 | 4e-01 3.00e+00 5.13e+04 ; inf inf inf | not-AX0, e6_2 escapes
+ 22774 plus  |  7, 1.8e-03..2.2e-04 | (1.88709, -0.33839) | +0.00 -0.00 -1.00 | +1.616e+01 +5.258e+02 -2.337e+06 | inf inf inf ; inf inf inf | not-AX0, e6_2 bounded
+ 30831 plus  |  4, 2.0e-03..7.0e-04 | (1.78832, -0.59959) | -0.03 -1.05 -2.06 | +4.142e+05 +1.208e+07 -1.717e+10 | inf inf inf ; inf inf inf | not-AX0, e6_2 escapes
