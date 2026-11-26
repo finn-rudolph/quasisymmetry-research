@@ -71,12 +71,10 @@ on QOSMaxMemoryPerUser; X41's six jobs cancelled on the user's go at 09:09, OUT 
    (scratch -> ~/orcd/pool/orch/out/M77/, verified); swap by hand on the login node (q2.ckpt -> symlink to pool; the
    scratch copy renamed q2.ckpt.scratch; the swap job 30508808 hung on node1291, and continuation 30508811 was
    cancelled); probe 30514005 on node5500-c1 OK; pool mtimes fixed (K90). Continuation **30514006** (0.11.0,
-   node5500-c1, images every 2 h on pool) PENDING (Priority) at 18:16; check "restore ckpt_msolve_" in its
-   q2.slurm.out (a "cmd:" line instead means a fresh start: cancel it at once). 65519: 30508702 (master,
-   CKPT_ONE=1, images every 4 h) RUNNING on node4701 since 16:11. **DEADLINE**: its first image (~380 GB, ~20:11)
-   needs scratch room: once 30514006 has restored, or at 19:00 at the latest, `swarm/ORCH/cluster_rm.sh
-   --inside-job-dir out/M77/Q2PLANE_65521_r4/q2.ckpt.scratch` (341 GB; user-approved), and a NOTE row. The rest of
-   the approved list is deleted (scratch 656 GB). Deletions: rules/CLUSTER.md (what needs no asking).
+   node5500-c1, images every 2 h on pool) restored from the pool image at 19:13 (the scratch copy deleted at
+   19:02). M88 T3_65521's checkpoint directory moves to pool (copy 30534117, then a symlink; the user's go 19:1x). 65519: 30508702 (master,
+   CKPT_ONE=1, images every 4 h) RUNNING on node4701 since 16:11. Its first image (364 GiB) at about 20:11 on scratch
+   (512 GiB at 19:02). The approved deletions are done. Deletions: rules/CLUSTER.md (what needs no asking).
 
 ## Cluster jobs still running (20 jobs at 07:30 on 25 Nov; rows in `rounds/R11/JOBS.md`)
 
