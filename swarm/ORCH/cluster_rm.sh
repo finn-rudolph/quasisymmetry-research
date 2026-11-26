@@ -12,7 +12,9 @@
 #     checkout or worktree itself (mhd, mhd_*; worktrees only with --worktree) or its .git; a symlink given as a path
 #   - a path holding a file git tracks
 #   - a path that a queued or running job names (output file, path arguments) or that contains one; a path inside a
-#     directory a job names only with --inside-job-dir, and never a <tag>.ckpt or anything in one
+#     directory a job names only with --inside-job-dir, and never a <tag>.ckpt or anything in one, except a <tag>.ckpt
+#     of an ended run beside the live one of an msolve_ckpt.sbatch job (its live one is <outdir>/<tag>.ckpt from its
+#     own arguments; any other job's directory keeps every .ckpt in it)
 #   - a worktree that a queued or running job runs in or names
 # Each deletion is logged to swarm/.state/cluster_rm.log (time, size, path). Exit: 0 done, 1 a deletion failed, 64
 # refused or bad arguments, 75 ssh failed. Written 2026-11-25 by the orchestrator.
@@ -35,11 +37,16 @@ if ! [[ $G =~ ^/orcd/pool/[^/]+/[^/]+_shared/[^/]+$ ]] || [ ! -d "$G" ] || [ "$(
 shopt -s nullglob
 show() { local x=$1; case $x in "$S"/*) echo "scratch:${x#$S/}" ;; "$P"/*) echo "pool:${x#$P/}" ;; "$G"/*) echo "gpool:${x#$G/}" ;; *) echo "(outside)" ;; esac; }
 # paths that queued or running jobs name: output files and path-like arguments (resolved), and working directories
-refs=(); wds=(); ids=$(squeue -h -u "$USER" -o %i | paste -sd, -)
+refs=(); wds=(); declare -A LIVECK; ids=$(squeue -h -u "$USER" -o %i | paste -sd, -)
 if [ -n "$ids" ]; then
   while IFS='|' read -r id wd line; do
     [ -n "$wd" ] || continue
     wds+=("$(readlink -m "$wd")|$id")
+    if [[ $line == *msolve_ckpt.sbatch* ]]; then   # its args: <input> <outdir> <tag> <interval> ...: live <outdir>/<tag>.ckpt
+      read -r -a tk <<< "${line#*msolve_ckpt.sbatch}"
+      od=${tk[1]:-}; case $od in /*) ;; *) od=$wd/$od ;; esac
+      [ -n "${tk[2]:-}" ] && LIVECK[$id]=$(readlink -m "$od/${tk[2]}.ckpt")
+    fi
     for tok in $line; do
       tok=$(printf '%s' "$tok" | tr -d "\"'();")
       tok=${tok#*=}
@@ -63,11 +70,21 @@ check_path() {
     if [ -n "$(git -C "$top" ls-files -- "${BASH_REMATCH[2]}" 2>/dev/null | head -1)" ]; then
       echo "refused: $(show "$x") holds files git tracks"; return 1; fi
   fi
+  # live checkpoint directories, resolved (a <tag>.ckpt may be a symlink to pool or gpool): never it, in it, or above it
+  for id in "${!LIVECK[@]}"; do
+    rp=${LIVECK[$id]}
+    if [ "$rp" = "$x" ] || [[ $x == "$rp"/* ]] || [[ $rp == "$x"/* ]]; then
+      echo "refused: $(show "$x") is, is in or contains job $id's live checkpoint directory $(show "$rp")"; return 1; fi
+  done
   for r in "${refs[@]}"; do
     rp=${r%|*}; id=${r##*|}
     if [ "$rp" = "$x" ] || [[ $rp == "$x"/* ]]; then echo "refused: $(show "$x") is or contains $(show "$rp"), named by job $id"; return 1; fi
     if [[ $x == "$rp"/* ]]; then
-      if [[ /${x#$rp/} =~ /[^/]*\.ckpt(/|$) ]]; then echo "refused: $(show "$x") is in a checkpoint directory of job $id's $(show "$rp")"; return 1; fi
+      if [[ /${x#$rp/} =~ /[^/]*\.ckpt(/|$) ]]; then
+        ck=$rp; IFS=/ read -r -a comps <<< "${x#$rp/}"; for c in "${comps[@]}"; do ck=$ck/$c; [[ $c == *.ckpt ]] && break; done
+        if [ -z "${LIVECK[$id]:-}" ] || [ "${LIVECK[$id]}" = "$ck" ]; then
+          echo "refused: $(show "$x") is in a checkpoint directory of job $id's $(show "$rp")"; return 1; fi
+      fi
       if [ "$INSIDE" != 1 ]; then echo "refused: $(show "$x") is inside $(show "$rp"), named by job $id (--inside-job-dir)"; return 1; fi
     fi
   done
