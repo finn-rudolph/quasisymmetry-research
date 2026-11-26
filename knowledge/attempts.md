@@ -1,4 +1,4 @@
-Last updated 2026-11-26 18:07 by the referee of M88 (Claude Opus 5.5)
+Last updated 2026-11-26 18:37 by the short referee of X42 (Claude Opus 5.5)
 
 # Knowledge base: ledger of attempts per open statement
 
@@ -351,6 +351,17 @@ by that explicit set ([[30948700|Theorem 1, container form: (AX)(i) replaced by 
   one run per prime** (14 h 08 / 27 h 33, 161 GiB; [[0ff527cf|(AX)(i) at stage 11 on h0 g0 s0 != 0 (M88)]], CLAIM,
   cluster-result checked). Stopped: deliverables met. Scope: stage 11, 65521 / 65519, h0 g0 s0 != 0 (g0 = 0, s0 = 0
   lie outside (i)); not over Q, one exporter. Price per direction: K63. `swarm/M88/result.md`, `REVIEW.md`.
+- X42 (round 11 prior-art check, no lane; the user, 26 Nov): E_T as a route to characteristic 0 (the orchestrator's
+  question): E_T's ideal mod p under calibrated weights, cut by two of (i)'s three functions on E_T to a finite set,
+  the third non-zero there, lifted to Q. Stopped: walled at step 1 by degree (a plane section has > 10^4 points,
+  902f1626; a weighting never shrinks a zero-dimensional ideal, in solve mode it multiplies it, K70); mis-posed at
+  step 2 (on a curve two functions have no common zero in general; their emptiness on E_T is
+  [[09dced9c|F1..F4 have no common zero on the stage-9 cover (M67)]], which needs no E_T); step 4's ends of
+  plane-section size (at h = ∞ >= 10219 with multiplicity, exact; distinct ends heuristic), as families M93's edges.
+  E_T's conditions lie in the radical of (i)'s ideal on h g s != 0 (2755f7f2), so no (i) computation needs E_T as
+  input. Weighted E_T line unfinished at 2.6 GB (seven weightings) and 4.5 GB (three). Scope: M70's kernel form on
+  the s-line (3, 7, t) mod 65521, one engine; the planes argued, not run. Left: R11 I98 (p-adic reading of 319e2825
+  at M93's g0-edge, conditional). K63; `swarm/X42/PRIOR_ART.md`, `REVIEW.md`.
 - Guard locus h0 = 0: AXh0 (M27, ran in round 7, stage 10, 65521): no answer in 22 h at 70 GB; M31 H9 (stage 9 on
   h0 = 0, 65521 only): H9i timeout at 5 h 33 min, 68 GB, the (ii-a) parts OOM-killed at 128 GB; M51's h0 = 0 core (41
   equations in 12 unknowns): degree-12 wall at 3 GB; census only (M41); M64's count: functions from stage 7, stage 9

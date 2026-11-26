@@ -1,4 +1,4 @@
-Last updated 2026-11-26 18:07 by the referee of M88 (Claude Opus 5.5)
+Last updated 2026-11-26 18:37 by the short referee of X42 (Claude Opus 5.5)
 
 # Knowledge base: index (read by every agent at start)
 
@@ -153,7 +153,8 @@ superseded them, the commit that still holds the text); every index line states 
   master on the cluster decided stage 11 mod p: planes in 3-7 min at 5 GB, all of h0 g0 s0 != 0 in one run per prime
   (14-28 h, 161 GiB; M88, checked); per direction line -> plane 60-90x, plane -> volume 400-1000x in time; h0 = 0
   needs its own core (14 unknowns; its plane closed locally in minutes, unchecked, R11 I95). E_T does not help (10^4
-  points over h = 1; M70, M79). One plane (h0 = 3) also by certificates (K67, X38).
+  points over h = 1; M70, M79), weighted or as a route to characteristic 0 (X42). One plane (h0 = 3) also by
+  certificates (K67, X38).
 - K66 [AX][real] (AX)(i) over R: no real mechanism inside D_ell: det S changes sign, E_T(R) is not empty (1464
   certified points over h = 1, all excluded by stage 10, every row taking both signs: M81), two triples of stage-10 rows
   vanish at real points (certified); reality enters Theorem 1 only through the scope D_ell.

@@ -1,0 +1,40 @@
+Last updated 2026-11-26 18:35 by the short referee of X42 (Claude Opus 5.5)
+
+Reruns of X42's first test by its short referee (workstation, swarm/sw run X42, cores 0-3, one run at a time).
+SCR = a scratch directory outside the repository. All commands from the repository root.
+
+1. Inputs regenerated (18:25, 1.7 s each) from M79's cached build of M70's exact cores:
+   M70_TMP=swarm/M79/scratch/tmp swarm/sw run X42 swarm/M70/et_line2.py 2147483647 3,7,0 0,0,1 --variant ker --write SCR/L31.ms
+   M70_TMP=swarm/M79/scratch/tmp swarm/sw run X42 swarm/M70/et_line2.py 65521 3,7,0 0,0,1 --variant ker --write SCR/ls_65521.ms
+   -> 12 equations in 11 unknowns [z, w0..w3, e4_4, e4_2, e3_2, e3_1, e3_3, t]; terms 942 ... 1485, 2; degrees 14 ... 15, 2
+   sha256 L31.ms       61732ae39dffb5187e009699034705ed5d49ee8b3a865a6eb4a61f4009e09d9f
+          = M70's L31 (swarm/M70/cluster/README.md line 10; rounds/R10/cluster_out/M70_ET_LINES/L31_30083788.txt line 28)
+   sha256 ls_65521.ms  5a34e4e2dcedbddf6ea2843ee5e4ae72e1cce215927d4ccd0980684ee57d0953  (= prior/README.txt)
+
+2. One row of the first test (18:25-18:27, 94 s wall in all), M104's tool, 2.6 GB cap:
+   swarm/sw run X42 swarm/M104/cal104.py SCR/ls_65521.ms --par t --guard z --out SCR/cal_k2g4 --scales 2 --guards 4 \
+       --no-extend --timeout 420 --threads 4 --slack 0
+   lambda* = 2 (rows 0-10), K = 2; guard row 11 (z t - 1)
+     k=2 g=1  unfinished  wall 50.0  cpu 68   2.60 GB  deg 19  zero 3978  rounds 72   variant sha256 a351e561...
+     k=2 g=4  unfinished  wall 43.5  cpu 90   2.60 GB  deg 20  zero 3413  rounds 120  variant sha256 86aa4cc1...
+   X42's rows (prior/runs/results_ls.jsonl.txt): k=2 g=1 50.0 s / 72 / 2.60 / deg 19 / zero 3978 / rounds 72 (a351e561);
+   k=2 g=4 42.6 s / 83 / 2.60 / deg 20 / zero 3413 / rounds 120 (86aa4cc1). Same variants (hash), same F4 counts.
+   Both stopped by the memory cap: unfinished runs, no result.
+
+3. The Kummer variants against an independent substitution (review/kummer_check.py: own parser of the msolve files,
+   exponents scaled, polynomial multisets compared; no qslib, no cal104 code):
+   kummer_check.py SCR/ls_65521.ms SCR/cal_k2g4/ls_65521_L0_k2_g4.ms w0..w3,e4_4,e4_2,e3_2,e3_1,e3_3=2,z=4
+     -> polys 12 12, terms 11686 11686, EQUAL
+   kummer_check.py SCR/ls_65521.ms SCR/cal_k2g4/ls_65521_L0_k2_g1.ms (the same, z=1)
+     -> polys 12 12, terms 11686 11686, EQUAL
+
+4. Jet-weight search (18:27, 2 s each):
+   M70_TMP=swarm/M79/scratch/tmp swarm/sw run X42 swarm/M70/et_line2.py 65521 3,7,0 0,0,1 --variant ker --wsearch 4 [--weights w0=W,w1=W,w2=W,w3=W]
+     W = 1 (no --weights): 0 of 1024 jet vectors in 1..4 cover every unknown; best (1,2,1,4,3), uncovered w0 w1 w2 w3 e3_1
+     W = 2, 3, 4, 6, 8:    0 cover every unknown; best (1,2,1,4,3), uncovered w0 w1 w3 e3_1 (max weighted degree 17..23)
+   (X42 ran W = 1, 2; M70's own search, jets 1..5 or 1..6, t 1..3, w individually, also found none: swarm/M70/result.md.)
+
+5. Read from X42's logs (swarm/X42/scratch/cal/*/ *.f4prof.txt, git-ignored), 4.5 GB runs with -m 300:
+     k=2 g=1: 20140 pairs at the end, largest matrix 105733 x 207414 (degree 20)
+     k=2 g=2: 29577 pairs,                 largest matrix  54394 x 140009 (degree 20)
+     k=2 g=4: 29794 pairs (9727 -> 15483 -> 21130 -> 23518 -> 26439 -> 29794 per 60 s bin), largest 29217 x 120743

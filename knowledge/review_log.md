@@ -1,4 +1,4 @@
-Last updated 2026-11-26 18:05 by the referee of M88 (Claude Opus 5.5)
+Last updated 2026-11-26 18:38 by the short referee of X42 (Claude Opus 5.5)
 
 # Knowledge reviews
 
@@ -791,3 +791,13 @@ cluster-result check of its answered jobs; `swarm/M88/REVIEW.md`). One row per e
 | K67 | M | scope: three parameters mod p by one F4 run; index line | X38's route against M88's (verdicts 1, 3) |
 | K82 | M | images: 161 GiB msolve -> 380 GiB Slurm peak; master under DMTCP at volume size, no restore; index line | W11ALL logs at both primes (Errors 3) |
 | attempts.md | A | new line ((AX)(i): M88); guard locus h0 = 0: M88's ET0 split and the referee's stage-11 plane | verdicts 1, 6-9; Open ends 2 |
+
+## Short referee of X42 (26 Nov)
+
+By the short referee of X42's prior-art check (E_T as a route to (AX)(i) in characteristic 0; no lane;
+`swarm/X42/REVIEW.md`). One row per entry touched.
+
+| Entry | File | Action | Reason |
+|---|---|---|---|
+| K63 | M | Lesson: the E_T sentence extended (weights do not shrink a zero-dimensional ideal; E_T's ends as a route to characteristic 0); Scope: X42's weighted s-line mod 65521; Source; index line | X42 verdicts 1-3, 5: the degree argument, the ends at h = ∞ (>= 10219 with multiplicity), the reproduced line runs |
+| attempts.md | A | new line ((AX)(i): X42) | the route, where each step stopped, scope; the remainder in R11 I97, I98 |

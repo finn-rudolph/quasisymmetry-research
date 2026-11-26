@@ -1,4 +1,4 @@
-Last updated 2026-11-26 18:07 by the referee of M88 (Claude Opus 5.5)
+Last updated 2026-11-26 18:38 by the short referee of X42 (Claude Opus 5.5)
 
 # Round 11: ideas and unexplained regularities
 
@@ -274,6 +274,37 @@ I71 are open ends of a round-10 referee that had no entry. New ideas start at I7
   coordinate may be needed); then one line and one plane on the workstation or the cluster, to price the volume by
   M88's factors (line -> plane 60-90x, plane -> volume 400-1000x). Hours.
 - State: open (new 26 Nov). To be carried over.
+
+### I97. (AX)(i) in characteristic 0 through the container curve E_T (source: the orchestrator, 26 Nov; `swarm/X42/PRIOR_ART.md`)
+
+- Idea: compute E_T's ideal mod p (lines, planes or the whole family) under M104's calibrated weights, cut it by two
+  of the three residual functions of (i) on E_T (2755f7f2 Corollary 4) to a finite set, show the third non-zero
+  there, and lift that finite statement to Q.
+- State: tried by X42's prior-art check (no lane): **did not work** (`swarm/X42/PRIOR_ART.md` Sec. 0,
+  `swarm/X42/REVIEW.md` verdicts 1-5). Step 1 is walled by degree: a plane section has > 10^4 points, and a weighting
+  never shrinks a zero-dimensional ideal; E_T's s-line stayed unfinished under seven weightings at 2.6-4.5 GB. Step 2
+  is mis-posed: on the curve E_T two functions have no common zero in general, and that emptiness is 09dced9c, which
+  needs no E_T. Step 4: E_T's ends are of plane-section size (>= 10219 at h = ∞ with multiplicity), and as families
+  they are M93's edges. E_T's conditions lie in the radical of (i)'s ideal on h g s != 0, so (i) never needs E_T as
+  input. Remainder, low prior: one M93 boundary unit with E_T's conditions added (sound in characteristic 0; needs
+  E_T exactly in M60's coordinates, whose dictionary is a CLAIM), only if M93's pricing lane runs. Not to be carried
+  over.
+
+### I98. The p-adic reading of 319e2825 at M93's g0-edge (source: `swarm/X42/PRIOR_ART.md` Sec. 7 idea 1)
+
+- Source: X42's prior-art check and its short referee (`swarm/X42/REVIEW.md` verdict 6 (a)).
+- Idea: read 319e2825's shear-chain argument with p-adic valuations. Let a characteristic-0 counterexample of (i)
+  reduce at p onto g = 0, with p-integral levels 3-5 and h s kappa_6 P5 a p-unit. Either v_p(t g) < 0, so F5 has
+  negative valuation (contradiction), or the jet reduces to an (AX0) stage-9 jet mod p with F1..F4 = 0, which Z_0
+  mod p excludes (98b7cf3a, `[1]` at two primes). So on that stratum the g0-edge's (T1) is Z_0 mod p, already in
+  hand. The (T2) content is the regularity of I83's chain chart over Z_(p), a p-adic Proposition P (0d44ccda).
+- Needs: 13108f34's identities over Z_(p) (CLAIM mod p); M60's stage-11 core matched to M40's model over Z_(p).
+  It inherits 319e2825's open strata (kappa_6 -> 0, P5 = 0, unbounded levels 3-5, the corners, (N)).
+- First test: I83's (M70's even core re-eliminated in chain coordinates at one (h, s) mod 65521 with g symbolic;
+  hours, local).
+- State: open, heuristic, conditional. It matters if M93/GATE's g0-edge unit at finite coordinates (30636367, 380G)
+  does not answer on a node. It may also bear on the corner g0 x x-infinity, where the jet escapes along k0, which
+  that unit does not cover (unchecked). Kind if launched: an exploration lane (Astra-type; `swarm/X42/MISSION.md`).
 
 ## Ideas for the (ii-a) first target and Theorem 1's scope at s0 = 0
 
