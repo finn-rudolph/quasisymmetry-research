@@ -1,0 +1,12 @@
+# 11-26 14:0x, M97: positive control of the [1] formulation (gen_z0.py --p 101 --pkl scratch/z0_101.pkl --h0 11, msolve -g 1 exact, 4 threads): the census line h = 11 mod 101 has one F_p-rational jet with F3 = 0 (prior/z0_lines_p101_h1-25.txt; z0_census.py: F3 zero at 1 of 2311 points)
+p101 h11 F3 drl:    answer: BASIS (8 elements, mode g1)
+p101 h11 F3F4 drl:    answer: UNIT (1 elements, mode g1)
+p101 h11 F1F3 drl:    answer: UNIT (1 elements, mode g1)
+p101 h11 F3 w2:    answer: BASIS (8 elements, mode g1)
+p101 h11 F3F4 w2:    answer: UNIT (1 elements, mode g1)
+p101 h11 F1F3 w2:    answer: UNIT (1 elements, mode g1)
+
+F3 on h = 11 mod 101, DRL : vdim 1
+F3 on h = 11 mod 101, _w2 : vdim 32
+# so both forms (DRL and Kummer x2: 2^5 preimages) see the single zero and give [1] for the pairs F3F4, F1F3.
+# slice at 65519 (14:0x): line h = 3: 2311 points (solve, 88.5 s), F1..F4, kappa_6, e3_3 zero at 0 of 2311 (eval_s1.py); F1F2 on the line -g 1 -l 44: [1] (11.3 s)

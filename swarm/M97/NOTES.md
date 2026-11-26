@@ -1,11 +1,13 @@
-Last updated 2026-11-26 12:40 by M97 (Claude Opus 5.5)
+Last updated 2026-11-26 14:09 by M97 (Claude Opus 5.5)
 
 # M97 notes (target lane: Z_0 mod 65521, 65519)
 
-Status: PAUSED for cluster jobs (RESUME HERE below). All local items of the brief are done (h = 0, U35, kappa_6 at
-the ends) plus two second-engine checks (curve: model J on lines; F1..F4: jetF at 14 certified real jets).
+Status: ENDED 14:09 (stop criterion met). Z_0 `[1]` at 65521 (Z0_w2 and F1F2_w2, two builds) and 65519 (F1F2_w2),
+cluster 13:40-13:57; logs checked (input hashes, -g 1 -l 44). result.md written. Pending only: Z0CEN census (15
+jobs, extra evidence). Z0C F1 OOM at 128G (not resubmitted). Slice checks after the answer: line h = 3 at 65519
+(no zero of F1..F4 at 2311 points; F1F2 [1]); positive control mod 101 h = 11 (runs/posctl_p101_h11.txt).
 
-## RESUME HERE (12:40)
+## RESUME HERE (12:40; superseded by the status above)
 
 Pending requests (`swarm/sw jobs M97`; README sections of the same names):
 - **Z0P** (deliverable, DRL): Z0 65521 resubmitted at 380G (30607764). OOM at 128G in weighted degree 18 (matrices to
