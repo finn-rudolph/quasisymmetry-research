@@ -1,0 +1,21 @@
+cluster_out.py copy of job 30604494 (request M97/Z0P), 11-26 13:31 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30604494|M97-z0p-F1F2-65519|mit_preemptable|OUT_OF_MEMORY|0:125|01:39:42|2-00:00:00|2026-11-26T11:46:50|2026-11-26T13:26:32|0|node3901|32|128G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/M97/Z0P_F1F2_65519/z0p.slurm.out
+30604494.batch|batch||OUT_OF_MEMORY|0:125|01:39:42||2026-11-26T11:46:50|2026-11-26T13:26:32||node3901|32||134219104K||
+30604494.extern|extern||COMPLETED|0:0|01:39:43||2026-11-26T11:46:50|2026-11-26T13:26:33||node3901|32||||
+
+== Slurm log z0p.slurm.out (865 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/M97/Z0P_F1F2_65519/z0p.slurm.out
+host node3901 job 30604494 segment 0 start 2026-11-26T11:46:53-05:00 cpus 32 build master-v3 OMP_WAIT_POLICY=PASSIVE
+binary /orcd~ sha256 2cdbb960cef0
+cpu: Intel(R) Xeon(R) Gold 5218R CPU @ 2.10GHz | flags f73f192aae88
+d09d25a1af11829f2e1b954734f1e4e8f4cef12f4c09c37b34237f75eb6ed0e4  ../out/M97/in/z0_65519_F1F2.ms
+zg0,zg1,e3_1,e3_2,e3_3,e4_2,e4_4,hh,ss
+65519
+cmd: /orcd~ -f ../out/M97/in/z0_65519_F1F2.ms -o ../out/M97/Z0P_F1F2_65519/z0p.answer -t 32 -v 2 -g 1 -l 44 -m 2000 (checkpoint every 10800s)
+rc=137 end 2026-11-26T13:26:32-05:00
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:39:36
+	Maximum resident set size (kbytes): 133953240
+[2026-11-26T13:26:32.985] error: Detected 1 oom_kill event in StepId=30604494.batch. Some of the step tasks have been OOM Killed.
+
