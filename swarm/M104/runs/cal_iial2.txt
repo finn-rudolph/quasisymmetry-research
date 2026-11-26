@@ -1,1 +1,19 @@
 == iial2: cal104.py swarm/M104/scratch/iia/iiaW_65521_AN.ms --par h0,g0 --guard zt --line 31415,9265,35897,9323 --scales 2 --guards 1,2,4,8 --pairs 300 --cap 5.5 --timeout 1200 --noguard
+iiaW_65521_AN.ms: 24 equations, prime 65521; unknowns (weight read off) a2v:2 a3v:4 s1v:1 nr2:1 nr3:2; parameters ['h0', 'g0']; guards ['zt']
+lambda* = 2 (2), set by equation(s) [4]; lambda_c distribution ['1.25', '1.33', '2']; K = ceil(lambda*) = 2
+guard row 23: guard degree 1, unknown degree 2 (as written), parameter degree 6, 12 terms
+L0 (h0, g0) = (31415 + 9265 t, 35897 + 9323 t): 24 equations, lambda* = 2
+  L0  k=2  g=1   UNIT      wall   125.1  cpu     393   2.46 GB  deg 31   zero 18913   rounds 545
+stage 1: scale 2 (CPU summed over lines: {2: 393.0})
+  L0  k=2  g=2   UNIT      wall   192.6  cpu     544   1.46 GB  deg 31   zero 14050   rounds 6130
+  L0  k=2  g=4   UNIT      wall   109.9  cpu     304   0.86 GB  deg 31   zero 16267   rounds 5178
+  L0  k=2  g=8   UNIT      wall    95.9  cpu     246   0.42 GB  deg 34   zero 8910    rounds 4607
+summary (CPU s summed over 1 line(s); "-" = unfinished on some line):
+  k=2  g=1  393
+  k=2  g=2  544
+  k=2  g=4  304
+  k=2  g=8  246
+PICK: scale 2, guard weight 8 (CPU 246 s); lambda* = 2; median unknown weight at the pick 4
+diagnostic: the guard rows dropped (guard weight "infinite"; a [1] here holds on the guard locus too, a non-unit answer under -l 44 is not sound and only says that the guard is needed):
+  L0  k=2  g=inf unfinished wall   288.0  cpu     828   4.15 GB  deg 59   zero 8153    rounds 2595
+rc=0

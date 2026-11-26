@@ -1,0 +1,16 @@
+raw conditions: 55, 15.6s, RSS 139
+guards ['g0', '8*h0 + g0', 'h0']
+done 59.2s RSS 484
+core sha256 f45b0a4addfcc69e47d261dca819be583bfeb567cdff5633518649a6302a5ce6
+CHART {"spec": "plane", "chart": "AN", "p": 65521, "stage": 10, "dropped": [["a6v", "c17"]], "eliminated": [["a4v", "c2"], ["a5v", "c12"]], "n17": "drop", "N17": null, "E0": "c4", "E0_te [cut]
+CHART {"spec": "plane", "chart": "AN", "p": 65521, "stage": 10, "dropped": [["a6v", "c17"]], "eliminated": [["a4v", "c2"], ["a5v", "c12"]], "n17": "drop", "N17": null, "E0": "c4", "E0_te [cut]
+da6145620c9cff99bfd30db2917146901767ff87d2d04f40bff623571ea78b07  iiaW_65521_l1.ms
+8b94098febad31757b74c1fcae30f852bd4a932d7b76c53264f2d7fb5b4ad2a2  iiaW_65521_AN.ms
+iiaW_65521_AN.ms sha256 8b94098febad31757b74c1fcae30f852bd4a932d7b76c53264f2d7fb5b4ad2a2 OK
+rekummer: wrote iiaW_65521_AN_x2g4.ms (24 polys, 2359697 bytes)
+rekummer: wrote iiaW_65521_AN_x2g8.ms (24 polys, 2359697 bytes)
+2 files: 0 with errors, 0 with warnings only, 2 clean
+iiaW_65521_AN_x2g4.ms sha256 795a9829ab4761a2884970647dd2fe1d90a7a81552253f7eedb8a29921e7641f OK
+iiaW_65521_AN_x2g8.ms sha256 9492698d2810f6d62091fa6bfeb5c76b4c7f9ffea6b0922697ebfc50e4549d43 OK
+p3_gen: OK
+rc=0

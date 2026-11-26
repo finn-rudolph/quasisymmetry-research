@@ -1,0 +1,22 @@
+== z0: cal104.py swarm/M104/scratch/z0_gl_Z0_x1.ms --par ss --guard zg0,zg1 --pairs 2000 --cap 3.5 --noguard
+z0_gl_Z0_x1.ms: 12 equations, prime 65521; unknowns (weight read off) e3_1:1 e3_2:1 e3_3:1 e4_2:1 e4_4:1; parameters ['ss']; guards ['zg0', 'zg1']
+lambda* = 2 (2), set by equation(s) [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]; lambda_c distribution ['2']; K = ceil(lambda*) = 2
+guard row 10: guard degree 1, unknown degree 0 (as written), parameter degree 2, 3 terms
+guard row 11: guard degree 1, unknown degree 2 (as written), parameter degree 4, 11 terms
+L0 the input: 12 equations, lambda* = 2
+  L0  k=1  g=1   unfinished wall    52.1  cpu     150   3.52 GB  deg 15   zero 4827    rounds 67
+  L0  k=2  g=1   unfinished wall    53.1  cpu     161   3.53 GB  deg 19   zero 33429   rounds 210
+stage 1: scale 2 (CPU summed over lines: {1: None, 2: None})
+  L0  k=2  g=2   UNIT      wall    33.6  cpu      99   1.38 GB  deg 25   zero 21895   rounds 2336
+  L0  k=2  g=4   UNIT      wall    47.2  cpu     137   1.00 GB  deg 25   zero 26107   rounds 2393
+  L0  k=2  g=8   unfinished wall   100.9  cpu     276   0.85 GB  deg 24   zero 36580   rounds 809
+summary (CPU s summed over 1 line(s); "-" = unfinished on some line):
+  k=1  g=1  -
+  k=2  g=1  -
+  k=2  g=2  99
+  k=2  g=4  137
+  k=2  g=8  -
+PICK: scale 2, guard weight 2 (CPU 99 s); lambda* = 2; median unknown weight at the pick 2
+diagnostic: the guard rows dropped (guard weight "infinite"; a [1] here holds on the guard locus too, a non-unit answer under -l 44 is not sound and only says that the guard is needed):
+  L0  k=2  g=inf NONUNIT   wall    49.2  cpu     141   0.97 GB  deg 33   zero 11106   rounds 1400
+rc=0

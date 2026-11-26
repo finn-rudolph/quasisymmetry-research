@@ -1,0 +1,1 @@
+== et0s2: cal104.py swarm/M88/scratch/et0/et0_s2_w.ms --par t --guard z --pairs 300 --cap 3.5 --timeout 900 --noguard

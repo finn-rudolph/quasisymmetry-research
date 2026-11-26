@@ -1,4 +1,4 @@
-Last updated 2026-11-26 15:13 by lane M104 (Claude Opus 5.5)
+Last updated 2026-11-26 15:48 by lane M104 (Claude Opus 5.5)
 
 # M104 cluster requests
 
@@ -130,3 +130,48 @@ degree, zero reductions) in `etl.slurm.out`, JSON lines in `$OUT/results.jsonl`.
 `rounds/R11/cluster_out/M104_ETL/`).
 
 **Priority.** Medium (deliverable 2; about an hour of 16 cores).
+
+## P3: (ii-a)'s chart-AN plane at x2 with the guard zt weighted 4 and 8 (65521)
+
+**Why now.** P1 answered (JOBS OUT 11-26 15:47): on (i)'s plane the guard weight carries: x2 g4 `[1]` in 806 CPU s /
+2.7 GB against x2 g1's 6464 s / 12.9 GB (8x, 4.8x) and the baseline x1 g1's 1611 s / 4.4 GB (2.0x, 1.6x), both
+primes alike. On (ii-a)'s generic lines l1 and l2 (workstation, master, 4 threads, `-m 300`; `runs/cal_iia_l1.txt`,
+`runs/cal_iial2.txt`) at x2: zt weight 1 / 2 / 4 / 8: 393 / 544 / 304 / 246 CPU s, 2.46 / 1.46 / 0.86 / 0.42 GB.
+
+**What.** M52's/M61's chart AN of (ii-a)'s first target on the (h0, g0)-plane at x2 = (4,8,2,2,4) (M61/IIA10W's and
+M84/MPLANE's input `iiaW_65521_AN.ms`, sha256 8b94098f...), with the Rabinowitsch variable zt -> zt^4 and zt -> zt^8.
+Reference: MPLANE at 65521 (x2, zt weight 1, master, the same flags): `[1]` in 7 h 22, 183 GB peak (node5203); at
+65519 6 h 09, 185 GB.
+
+    # 1. the inputs (M61's gen.sh, then prof104.py --rekummer; every sha256 checked)
+    OUT=../out/M104/P3_65521; mkdir -p $OUT
+    sbatch -p mit_preemptable -c 2 --mem=8G -t 00:30:00 -J M104-p3gen -o $OUT/p3gen.slurm.out \
+      swarm/ORCH/cluster/shell_job.sbatch M104 "bash swarm/M104/cluster/p3_gen.sh $OUT"
+    # 2. the two planes (afterok 1), each under the checkpointing driver, as MPLANE's flags
+    for G in 8 4; do
+      sbatch -p mit_preemptable -c 16 --mem=192G -t 2-00:00:00 -J M104-p3-g$G --dependency=afterok:<job 1> \
+        -o $OUT/an_g$G.slurm.out \
+        swarm/M84/cluster/msolve_ckpt.sbatch $OUT/iiaW_65521_AN_x2g$G.ms $OUT an_g$G 10800 -g 2 -l 44 -m 300
+    done
+
+`p3_gen.sh` runs M61's `gen.sh 65521 $OUT` (core f45b0a4a... checked there; the x2 plane 8b94098f... checked here),
+writes the two variants with `prof104.py --rekummer --w zt=4` / `zt=8`, lints them and checks their sha256
+(x2 g4 795a9829..., x2 g8 9492698d...; full hashes in the script). Tested on the workstation 26 Nov 15:4x from an
+empty directory: rc 0, all hashes OK.
+
+**Resources.** 16 cores, 192G, 48 h each, mit_preemptable; checkpoints every 3 h (images up to the run's peak; if the
+lines' memory ratio carries, 30-80 GB). The x2 g1 run peaked at 183-185 GB, so 192G covers the case of no gain; a
+run killed for memory at 192G is itself the answer "no memory gain" (report the degree reached). Delete
+`an_g*.ckpt/` after the runs.
+
+**Expected answer and meaning.** `[1]` (the chart-AN plane is decided at both primes: M61/IIA10W, M84/MPLANE).
+- peak well below 183 GB (under about 100 GB) and/or time below about 4.5 h (beyond the 1.6x node spread): the guard
+  weight carries to (ii-a)'s plane as to (i)'s; it then belongs in every plane request (K70 rewrite), and g8 against
+  g4 says whether the line's ranking holds on the plane.
+- about the same as MPLANE: the plane gain did not transfer here (the line gain was 1.6x CPU, 5.9x memory).
+
+**Please return** per run: `an_g*.slurm.out`, the driver's per-segment lines (host, CPU, Elapsed, Maximum resident),
+the answer head, and `python3 swarm/M88/cluster/f4prof.py $OUT/an_g$G.log > $OUT/an_g$G.f4prof.txt` (into
+`rounds/R11/cluster_out/M104_P3/`); MPLANE's 65521 profile for comparison if it exists.
+
+**Priority.** High (deliverable 1's P3, triggered by P1's gain; hours of 16 cores).

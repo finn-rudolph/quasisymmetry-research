@@ -2,8 +2,9 @@
 statistic and a few short runs on generic in-plane lines:
   the SCALE k of the unknowns against the parameters (unknown exponents x k; parameters keep weight 1): the row
       statistic lambda* (below) gives K = ceil(lambda*), and the runs compare k = 1 with k = K;
-  the GUARD WEIGHT g of the Rabinowitsch variables (guard exponents x g): runs with g = 1, 2, 4 and M (the median
-      unknown weight at the chosen scale).
+  the GUARD WEIGHT g of the Rabinowitsch variables (guard exponents x g): runs with g = 1, 2, 4, 8, doubled further
+      while the heaviest weight tried is the best (the optimum was 1 on ET0, 2 on Z_0, 4 on (i), >= 8 on (ii-a)'s
+      chart AN, and the curve is not always convex: (ii-a) had g = 2 worse than both 1 and 4).
 Every variant is a Kummer substitution of the input, so a [1] of any variant is a [1] of the input (fact 7ec0b7a5;
 guards and parameters included). The tool reads costs; it decides nothing.
 Last updated 2026-11-26 15:13 by lane M104 (Claude Opus 5.5)
@@ -17,9 +18,10 @@ usage: swarm/sw run <ID> swarm/M104/cal104.py IN.ms --par t[,u] --guard zg0[,zg1
                    repeatable; 'random' draws a, b, c, d (seed --seed); default: one random line. A line on which an
                    equation becomes a non-zero constant (a guard locus) is refused (exit 2).
   --scales 1,K     scales to try (default: 1 and K = ceil(lambda*); 1 and 2 if K = 1)
-  --guards 1,2,4,M guard weights to try (default; M = the median unknown weight at the chosen scale)
+  --guards 1,2,4,8 guard weights to try (default; 'M' = the median unknown weight at the chosen scale); then doubled
+                   while the heaviest tried is the best (at most 64; --no-extend: not)
   --grid           every (scale, guard) pair; default: two stages (the scales at guard 1, then the guard weights at
-                   the scale with the least CPU)
+                   the scale with the least CPU, and at every scale within 15 % of it)
   --mode g1 --threads 4 --pairs 0 --linalg 44 --timeout 600 --cap 2.6    msolve settings: calibrate in the mode of the
                    plane run (K60: rankings change with the pair cap -m)
   --slack 3        a variant is stopped at slack x the best wall time so far on its line (at least 60 s): it is
@@ -135,7 +137,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('inp'); ap.add_argument('--par', required=True); ap.add_argument('--guard', required=True)
     ap.add_argument('--line', action='append', default=[]); ap.add_argument('--seed', type=int, default=104)
-    ap.add_argument('--scales', default=''); ap.add_argument('--guards', default='1,2,4,M')
+    ap.add_argument('--scales', default=''); ap.add_argument('--guards', default='1,2,4,8')
+    ap.add_argument('--no-extend', dest='extend', action='store_false')
     ap.add_argument('--grid', action='store_true')
     ap.add_argument('--mode', default='g1'); ap.add_argument('--threads', type=int, default=4)
     ap.add_argument('--pairs', type=int, default=0); ap.add_argument('--linalg', type=int, default=44)
@@ -287,10 +290,22 @@ def main():
         sc = {k: score(k, 1) for k in scales}
         fin = [k for k in scales if sc[k] is not None]
         kb = min(fin, key=lambda k: sc[k]) if fin else max(scales)
-        print('stage 1: scale %d (CPU summed over lines: %s)' % (kb, {k: sc[k] for k in scales}))
-        for g in gw_list(kb):
-            for L in lines:
-                run(L, kb, g)
+        kss = [k for k in fin if sc[k] <= 1.15 * sc[kb]] if fin else [kb]   # ties (within 15 %): both go on
+        print('stage 1: scale(s) %s (CPU summed over lines: %s)' % (kss, {k: sc[k] for k in scales}))
+        for kb in kss:
+            for g in gw_list(kb):
+                for L in lines:
+                    run(L, kb, g)
+            while a.extend:
+                tried = sorted(g for (_, k, g) in res if k == kb and g)
+                sc2 = {g: score(kb, g) for g in tried}
+                fin2 = [g for g in tried if sc2[g] is not None]
+                if not fin2 or min(fin2, key=lambda g: sc2[g]) != tried[-1] or tried[-1] >= 64:
+                    break
+                print('extending: at scale %d the heaviest guard weight tried (%d) is the best; trying %d'
+                      % (kb, tried[-1], 2 * tried[-1]))
+                for L in lines:
+                    run(L, kb, 2 * tried[-1])
     if a.dry:
         print('dry run: inputs in %s' % out)
         pick = None

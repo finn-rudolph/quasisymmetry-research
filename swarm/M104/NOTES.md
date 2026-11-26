@@ -1,4 +1,4 @@
-Last updated 2026-11-26 15:21 by lane M104 (Claude Opus 5.5)
+Last updated 2026-11-26 15:49 by lane M104 (Claude Opus 5.5)
 
 # M104 notes
 
@@ -24,6 +24,30 @@ the other systems' lines.
 - Tool `cal104.py` (deliverable 3): lambda*, guard rows, plane -> line restriction, Kummer variants (scale k x guard g),
   two-stage runs (or `--grid`), table, pick, `--write` of the plane, `--noguard` diagnostic (guard rows dropped).
   Checked: its variants of M61's l1 input reproduce M61's x1, x2 inputs byte for byte (2f975d23, da614562).
+
+- (ii-a) chart AN on l2 (the x1 plane input restricted by the tool to (31415 + 9265t, 35897 + 9323t), x2): the same F4
+  profiles as l1 (generic lines give identical profiles, M61); g1 393 / g2 544 / g4 304 / **g8 246 CPU s**, memory
+  2.46 / 1.46 / 0.86 / **0.42 GB**; guard rows dropped (g = inf): unfinished at 288 s, degree 59, 4.15 GB (the guard is
+  needed). `runs/cal_iial2.txt`. So on (ii-a) the best guard weight is >= 8 (twice the median unknown weight), and the
+  curve is not convex (g2 worse than g1 and g4).
+- Tool tests with the first defaults (guards 1,2,4,M): (i) h0 = 3 line (b46b6227, -m 300): k = 1 and 2 tie at g1 (23
+  CPU s); g2 13, **g4 12**; no guard: non-unit in 9 CPU s (`runs/cal_i.txt`). W11ALL's core line (W3, -m 300):
+  lambda* = 1, k = 1 10 CPU s against k = 2 19 (W3 kept, as M88 found); g2 7, **g4 5**, g8 8; no guard: non-unit, 15 s
+  (`runs/cal_w3.txt`).
+- Tool changed (15:3x): guards default 1,2,4,8 and doubled while the heaviest is best (at most 64); the guard stage
+  runs at every scale within 15 % of the best scale (ties, as on (i)). 'i' to be rerun with the final version.
+
+- **P1 answered (JOBS OUT 11-26 15:47; profiles `rounds/R11/cluster_out/M104_P1/`)**: (i)'s plane h0 = 3, all five
+  `[1]` at both primes, one node per prime, 16 threads, -G g2 -l 44 -m 300. Wall s / CPU s / GB at 65521 (65519):
+  x1 242 / 1611 / 4.4 (203 / 1385); x1 g4 136 / 904 / 3.1 (117 / 775); x2 882 / 6464 / 12.9 (729 / 5443); x2 g2 309 /
+  2003 / 5.5 (292 / 1906); **x2 g4 144 / 806 / 2.7 (139 / 788)**. Reading: the guard weight carries to the plane
+  (x2: 8x CPU, 4.8x memory; x1: 1.8x, 1.4x); at g1 the scale lambda* = 2 is badly wrong on the plane (x2 4x slower
+  than x1, 2.9x memory; the line had them tied), at g4 the two scales are close (x2 g4 best by 2-12 % CPU, 13 %
+  memory). One reading that fits every system but ET0: what matters is the guard weight relative to the median
+  unknown weight, r = g / median(w): r = 0.25 (x2 g1) 6464, r = 0.5 1611 (x1 g1) / 2003 (x2 g2), r = 1 806 (x2 g4),
+  r = 2 904 (x1 g4).
+- P3 written ((ii-a)'s plane at x2 with zt weight 4 and 8, 65521, against MPLANE's 7 h 22 / 183 GB); generator
+  `cluster/p3_gen.sh` tested (`runs/p3_gen_test_65521.txt`).
 
 ## Dead ends
 
