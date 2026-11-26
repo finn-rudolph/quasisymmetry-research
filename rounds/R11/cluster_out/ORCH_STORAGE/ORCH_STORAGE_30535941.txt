@@ -1,0 +1,39 @@
+cluster_out.py copy of job 30535941 (request ORCH/STORAGE), 11-25 19:48 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30535941|ORCH-gcopy-ET0b_65521|mit_preemptable|COMPLETED|0:0|00:15:17|02:30:00|2026-11-25T19:31:56|2026-11-25T19:47:13|0|node1301|2|8G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/M88/ET0b_65521/gcopy_%j.out
+30535941.batch|batch||COMPLETED|0:0|00:15:17||2026-11-25T19:31:56|2026-11-25T19:47:13||node1301|2||8387836K||
+30535941.extern|extern||COMPLETED|0:0|00:15:17||2026-11-25T19:31:56|2026-11-25T19:47:13||node1301|2||||
+
+== Slurm log gcopy_30535941.out (2171 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/M88/ET0b_65521/gcopy_30535941.out
+host node1301 job 30535941 restart 0 start 2026-11-25T19:31:59-05:00 checkout 3ec63835+dirty: C=../out/M88/ET0b_65521/et0m2A_plane_w.ckpt; D=../gpool/out/M88/ET0b_65521; mkdir -p $D && echo "pool dir ok $(date -Is)" && until [ -z "$(ls $C/ | grep '\.dmtcp\.temp$')" ] && [ -n "$(find $C/ -maxdepth 1 -name 'ckpt_*.dmtcp' -mmin -30)" ]; do sleep 20; done; echo "write done $(date -Is)"; sleep 20; rsync -a --partial $C $D/ && echo "COPY_OK $(date -Is)" && ls -lgG --time-style=+%FT%T $C/ $D/et0m2A_plane_w.ckpt/
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+pool dir ok 2026-11-25T19:31:59-05:00
+write done 2026-11-25T19:31:59-05:00
+COPY_OK 2026-11-25T19:47:12-05:00
+../gpool/out/M88/ET0b_65521/et0m2A_plane_w.ckpt/:
+total 75604785
+-rw------- 1 85490276472 2026-11-25T19:23:15 ckpt_msolve_6572847cd34e3342-40000-8af29df87d34.dmtcp
+-rw-rw-r-- 1         346 2026-11-25T13:14:37 cmd
+-rw-rw-r-- 1         163 2026-11-25T11:34:50 coord.0.log
+-rw-rw-r-- 1         163 2026-11-25T13:14:37 coord.1.log
+-rw-rw-r-- 1          54 2026-11-25T13:14:37 cpu.sig
+lrwxrwxrwx 1          59 2026-11-25T14:15:17 dmtcp_restart_script.sh -> dmtcp_restart_script_6572847cd34e3342-40000-8af29a2b7adc.sh
+-rwxrw-r-- 1        6758 2026-11-25T19:24:04 dmtcp_restart_script_6572847cd34e3342-40000-8af29a2b7adc.sh
+-rw------- 1           5 2026-11-25T11:34:50 port.0
+-rw------- 1           5 2026-11-25T13:14:37 port.1
+
+../out/M88/ET0b_65521/et0m2A_plane_w.ckpt/:
+total 83486656
+-rw------- 1 85490276472 2026-11-25T19:23:15 ckpt_msolve_6572847cd34e3342-40000-8af29df87d34.dmtcp
+-rw-rw-r-- 1         346 2026-11-25T13:14:37 cmd
+-rw-rw-r-- 1         163 2026-11-25T11:34:50 coord.0.log
+-rw-rw-r-- 1         163 2026-11-25T13:14:37 coord.1.log
+-rw-rw-r-- 1          54 2026-11-25T13:14:37 cpu.sig
+lrwxrwxrwx 1          59 2026-11-25T14:15:17 dmtcp_restart_script.sh -> dmtcp_restart_script_6572847cd34e3342-40000-8af29a2b7adc.sh
+-rwxrw-r-- 1        6758 2026-11-25T19:24:04 dmtcp_restart_script_6572847cd34e3342-40000-8af29a2b7adc.sh
+-rw------- 1           5 2026-11-25T11:34:50 port.0
+-rw------- 1           5 2026-11-25T13:14:37 port.1
+rc=0 end 2026-11-25T19:47:13-05:00
+
