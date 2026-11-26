@@ -65,16 +65,15 @@ on QOSMaxMemoryPerUser; X41's six jobs cancelled on the user's go at 09:09, OUT 
    flint/gmp/mpfr needs a suite rerun (`python -m qslib.msolve suite`, about a minute per build).
 5. Policies of 25 Nov: master trusted (CLUSTER.md); cancel/requeue/nice for a good reason without asking
    (`swarm/ORCH/cancel.sh`); every computation through `swarm/sw run` (COMMON.md; 9 GB shared cap).
-6. **Scratch quota full 25 Nov 15:30** (1 TB per user, K90). Q2PLANE 65519 (30458361) died at its first checkpoint
-   write; 65521 (30273740, 0.11.0, 41.6 h, in the degree-9 round since 11-24 01:41) cancelled before its write.
-   User's go (15:45): continue 65521 from its 13:57 image on pool, start 65519 on master. Done: copy 30507035
-   (scratch -> ~/orcd/pool/orch/out/M77/, verified); swap by hand on the login node (q2.ckpt -> symlink to pool; the
-   scratch copy renamed q2.ckpt.scratch; the swap job 30508808 hung on node1291, and continuation 30508811 was
-   cancelled); probe 30514005 on node5500-c1 OK; pool mtimes fixed (K90). Continuation **30514006** (0.11.0,
-   node5500-c1, images every 2 h on pool) restored from the pool image at 19:13 (the scratch copy deleted at
-   19:02). M88 T3_65521's checkpoint directory moves to pool (copy 30534117, then a symlink; the user's go 19:1x). 65519: 30508702 (master,
-   CKPT_ONE=1, images every 4 h) RUNNING on node4701 since 16:11. Its first image (364 GiB) at about 20:11 on scratch
-   (512 GiB at 19:02). The approved deletions are done. Deletions: rules/CLUSTER.md (what needs no asking).
+6. **Storage plan since 25 Nov 20:10** (K90; rules/CLUSTER.md, Storage): each quota holds with every run at its
+   memory peak. Scratch: only Q2PLANE 65519 (30508702, master, CKPT_ONE=1, one image, every 4 h; first image due
+   about 20:11, then 00:11, ...). Pool: only the 65521 continuation 30514006 (0.11.0, node5500-c1, restored from the
+   pool image at 19:13, two images, every 2 h; the scratch copy deleted 19:02). gpool (the user's directory in the
+   group's shared pool, 4.5 TB cap, nothing outside it is touched; the real path never in git): M88's five runs
+   (30476306/08, 30478081, 30482556/62), their `<tag>.ckpt` symlinks to gpool since 19:48-20:10 (copy jobs
+   30535941-50, the swaps by a script on the login node, scratch copies deleted). Background: scratch full at 15:30
+   killed 65519's first run (30458361); 65521 (30273740, 41.6 h) cancelled and continued from pool on the user's go.
+   Check the first writes on gpool (from about 20:24) and 65519's first image.
 
 ## Cluster jobs still running (20 jobs at 07:30 on 25 Nov; rows in `rounds/R11/JOBS.md`)
 

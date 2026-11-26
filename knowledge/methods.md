@@ -485,10 +485,25 @@ formats: `qslib/README.md`.
   - Before submitting a checkpointed run, add up the images of the running ones (`find ~/orcd/scratch -name
     '*.dmtcp*' -size +1G`) and twice the new one's expected size (about the run's memory peak); delete `<tag>.ckpt/`
     when a run ends (K82), including cancelled runs.
+  - Size by peak memory, not by today's images: an image is the memory at the moment of the write, and M88's moved
+    between 64 and 147 GB from hour to hour (one grew 87 -> 115 GiB, another shrank 147 -> 125 GB) while their peaks
+    were 156-358 GiB. A plan holds when every quota holds with each run at its peak (two images for a normal run, one
+    for `CKPT_ONE`). Writes are short: 80-137 GiB in 1.5-3.5 min on scratch (0.7-0.9 GiB/s, 25 Nov 19:21-19:41);
+    copies by `rsync` to the group pool ran at about 90 MB/s with five in parallel (85-125 GB in 15-27 min).
+  - A running job's checkpoint directory can be moved without stopping it: right after a write (the next one is an
+    interval away), a job copies `<tag>.ckpt` with `rsync -a`; on the login node, check the copy (sizes, mtimes),
+    recall the delegations and reset the mtimes as above (`touch -r` from the originals), check stability over 30 s
+    and `image -nt cpu.sig`, then rename the original to `<tag>.ckpt.scratch` and put a symlink in its place; delete
+    the original. DMTCP writes the next image through the symlink. Done for M88's five runs on 25 Nov (19:48-20:10,
+    one script per run; R11 JOBS ORCH/STORAGE rows). A copy job on node1291 was moved off it (a stat on pool hung
+    there earlier).
+  - Third place: the user's directory in the group's shared pool (`~/orcd/scratch/orch/gpool`; rules/CLUSTER.md:
+    ours only below the link, at most 4.5 TB). With M88's five runs there, each quota holds at the runs' peaks.
 - Scope: Engaging, DMTCP 4.2.0, msolve 0.11.0 and master; quota seen by test writes on 25 Nov (the limit's exact
   value from the 1024 GB at which writes failed); pool's quota from `df` on its mount.
 - Evidence: record. Source: `rounds/R11/JOBS.md` (M77/Q2PLANE OUT rows of 25 Nov 15:41, ORCH/STORAGE NOTE);
-  `rounds/R11/cluster_out/M77_Q2PLANE/Q2PLANE_65519_r4_30458361.txt`; added 2026-11-25 by the orchestrator
+  `rounds/R11/cluster_out/M77_Q2PLANE/Q2PLANE_65519_r4_30458361.txt`; ORCH/STORAGE rows of 25 Nov 19:06-20:15
+  (the moves to gpool); added 2026-11-25 by the orchestrator
 
 ### K83. Trace learn/apply (Groebner.jl) does not pay on our lines; traces learned at 16-bit primes do not transfer
 - Lesson: on the h0 = 1 chart AN line, Groebner.jl 0.10.11's `groebner_learn` cost 6.6 plain runs (472-482 s);
