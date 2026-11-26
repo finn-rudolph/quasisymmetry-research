@@ -1,9 +1,9 @@
-Last updated 2026-11-26 14:04 by M100 (Claude Opus 5.5)
+Last updated 2026-11-26 14:15 by M100 (Claude Opus 5.5)
 
 # M100 notes (target lane: expected-dimension count of (AX_p))
 
-**Status.** Counts done for stages 4-12 (13-14 for the closed forms); strata with mixed linear forms rerunning after a
-bug fix (`run_counts.sh E`, 14:0x). Next: summarize E, write result.md (items 1-4), sync, hand back.
+**Status.** LANE STOPPED 14:15: items 1-4 answered in `result.md` (read it first). No run going, no cluster request.
+Strata reruns (part E) done and in result.md Sec. 2.3; refined (ii-b) at two primes; row subsets (`subsets.py`).
 
 ## Done (all CLAIM-level measurements: exact mod p at random points, one engine; expected dimensions heuristic)
 

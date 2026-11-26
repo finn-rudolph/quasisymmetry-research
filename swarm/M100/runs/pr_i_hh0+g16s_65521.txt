@@ -1,0 +1,11 @@
+M100 pcounts: p = 65521, LTOP = 12, pressure, stratum hh0+g16s, seed 5; params (h0,g0,s0,p0,l0) = [29596, 63511, 49392, 38267, 33583]; tangent dim 3; built in 13.5s
+stage | new rows | rows R | new coords (by kind) | coords S | rank params fixed r_c | + core params | + profile params | + all params r_P | S - r_c | R - r_c | R - r_P
+    5 |   1 |   1 | a:2 nr:2 |   2 |   1 |   1 (+0) |   1 (+0) |   1 (+0) |   1 |   0 |   0
+    6 |   1 |   2 | a:3 s:1 nr:3 ni:2 p:1 l:1 |   8 |   2 |   2 (+0) |   2 (+0) |   2 (+0) |   6 |   0 |   0
+    7 |   4 |   6 | a:4 s:2,3 nr:4 ni:3,4 |  14 |   6 |   6 (+0) |   6 (+0) |   6 (+0) |   8 |   0 |   0
+    8 |   4 |  10 | a:5 s:4 nr:5 ni:5 p:2 l:2 |  20 |  10 |  10 (+0) |  10 (+0) |  10 (+0) |  10 |   0 |   0
+    9 |   9 |  19 | a:6 s:5 nr:6 ni:6 |  24 |  19 |  19 (+0) |  19 (+0) |  19 (+0) |   5 |   0 |   0
+   10 |   9 |  28 | a:7 s:6 nr:7 ni:7 p:3 l:3 |  30 |  27 |  28 (+1) |  28 (+1) |  28 (+1) |   3 |   1 |   0
+   11 |  16 |  44 | a:8 s:7 nr:8 ni:8 |  34 |  32 |  33 (+1) |  34 (+2) |  35 (+3) |   2 |  12 |   9
+   12 |  16 |  60 | a:9 s:8 nr:9 ni:9 p:4 l:4 |  40 |  37 |  38 (+1) |  39 (+2) |  40 (+3) |   3 |  23 |  20
+total 13.5s

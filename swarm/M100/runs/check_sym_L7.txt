@@ -1,0 +1,7 @@
+M100 pcounts: p = 65521, LTOP = 7, pressure, stratum gen, seed 1; params (h0,g0,s0,p0,l0) = [61712, 34809, 60977, 10201, 143]; tangent dim 5; built in 0.6s
+stage | new rows | rows R | new coords (by kind) | coords S | rank params fixed r_c | + core params | + profile params | + all params r_P | S - r_c | R - r_c | R - r_P
+    5 |   1 |   1 | a:2 s:1 nr:2 ni:2 |   4 |   1 |   1 (+0) |   1 (+0) |   1 (+0) |   3 |   0 |   0
+    6 |   1 |   2 | a:3 s:2 nr:3 ni:3 p:1 l:1 |  10 |   2 |   2 (+0) |   2 (+0) |   2 (+0) |   8 |   0 |   0
+    7 |   4 |   6 | a:4 s:3 nr:4 ni:4 |  14 |   6 |   6 (+0) |   6 (+0) |   6 (+0) |   8 |   0 |   0
+CHECK against the polynomial engine (stage 7, 6 rows x 45 cols): OK (40.6s)
+total 41.2s
