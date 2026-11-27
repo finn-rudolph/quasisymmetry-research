@@ -1,4 +1,4 @@
-# Last updated 2026-11-26 18:42 by X43
+# Last updated 2026-11-27 00:08 by X43
 """Multivariate resultants for the e-boundary in Bs/Bn; coefficient ring F_p[h0,g0]."""
 import argparse, sys
 from pathlib import Path
@@ -31,6 +31,8 @@ def primitive(f):
         g=C.from_dict(d)
         common=g if common is None else common.gcd(g)
         if common.is_constant(): break
+    if common and not common.is_constant() and track_base:
+        base_contents.append(common)
     return f//common if common else f
 
 def profile(f):
@@ -40,8 +42,10 @@ if __name__=='__main__':
     ap=argparse.ArgumentParser()
     ap.add_argument('src',type=Path);ap.add_argument('dest',type=Path);ap.add_argument('--p',type=int,default=65521)
     ap.add_argument('--sample',action='store_true');ap.add_argument('--disc',action='store_true')
+    ap.add_argument('--track-base',action='store_true',help='save every discarded nonconstant base content')
     a=ap.parse_args()
     V=['x','b','y','m','h','g']; C=nmod_mpoly_ctx.get(V,a.p); x,b,y,m,h,g=C.gens()
+    track_base=a.track_base; base_contents=[]
     inp=msolve.parse_input(a.src.read_text()); assert inp.report.ok
     print('SOURCE',digest(a.src),list(inp.variables),'sample',a.sample,flush=True)
     polys=[]
@@ -71,6 +75,13 @@ if __name__=='__main__':
     second=primitive((Q//qs).resultant(S2//ds,'y')); print('res2',profile(second),flush=True)
     common=primitive((qs*cs*first).gcd(qs*ds*second))
     a.dest.mkdir(parents=True,exist_ok=True)
+    if a.track_base:
+        # The second resultant is zero in this input. Invert every recorded factor so the
+        # first resultant and its primitive version have the same geometric zero set.
+        assert not second and first
+        out=a.dest/'base_contents.txt'
+        out.write_text('\n'.join(str(f) for f in base_contents)+'\n')
+        print('BASE_CONTENTS',len(base_contents),[f.total_degree() for f in base_contents],digest(out),flush=True)
     factors=common.factor()[1]
     aux=C.constant(1)
     for factor,exponent in factors:
