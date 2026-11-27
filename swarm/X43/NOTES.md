@@ -1,6 +1,6 @@
-Last updated 2026-11-27 02:21 by X43
+Last updated 2026-11-27 02:26 by X43
 
-Status: Resumed on the failed plane products. The thin syzygy test succeeds for rtT. Checking utT and the g=16 line controls.
+Status: PAUSED for remaining PLANEBOUND units and A2FLAT. Structural replacements recorded in corners2.md. All local runs ended.
 
 First check the exact-linear-algebra (n1) inputs at both primes. In parallel with reading the structural sources, inspect the integral presentations for a direct obstruction or a reduction before commissioning large plane bases. Record the hypotheses of every transfer and the distinction between the boundary cover and actual p-torsion.
 
@@ -65,3 +65,15 @@ Independent order-two rtT probe finished. Exact J3 = I+(T³,T² Z), guard weight
 The g1/g4/g16 calibrations on the same seed-104 line show g16 unfinished for both original full corner products. For Bs g16 finishes with a smaller largest matrix and slower CPU and more RSS than g4. These sampled controls give no preference for another full 380G formulation. Direct full-unit jobs are held while pricing the structurally reduced equations.
 
 The order-two rtT approach closes the whole homogeneous quadratic off its intersections with D6, at 65521, internally checked CLAIM. B0 was checked to be the reduced graph there with t=6h/g, 2t²−27t+59=0, Up=(48t−41)/643, Vp=(6/g)(7272t−125488)/643², Q=0. The exact characteristic-zero first-order B0 after fixing that quadratic and keeping rho=(g/6)^2 contains the lift of this graph (GRAPH 1, 9.6 s/95 MiB). The specialization colon can only grow, so this proves a characteristic-zero graph in the mixed B0. All p-denominators are units. Lemma E is unnecessary: reduced B0 plus the lift gives p-regularity by M86 Cor R. With U in the modular first-order annihilator, M83 Lemma N compares that annihilator with B0; its p-regularity and that of I+T give p-regularity of I+T². D6 excludes the exceptional intersections. Applies in shared cut/cvt wherever R is a unit, including the quadratic off D6 (g=2h disjoint there). No product solve requested.
+
+Follow-up on the four intersections. Homogeneous factors in D6 miss D2 on R, and the cubic intersects D2 in four geometric base points (two degree-two residues in g). The bad order-two locus above them has length 32 and is disjoint from the explicit quadratic graph. The entire modular B0 is locally the graph there as well: B0⊂L and (B0:L)+L=1 for its graph ideal L. Thus the order-two argument covers the whole quadratic graph, including the intersections. Other points over these four base values are already counted under the cubic. This completes the old g=6 gap for the three double corners. Evidence in corners2.md and evidence_corners2.txt.
+
+## RESUME HERE — third pause
+
+Read `swarm/sw read X43` and `swarm/sw jobs X43`. All local runs ended. Keep nr3wt (30641380), Z2P (30641387), A2FLAT (30646532), and the queued Bn control (30652716). Do not restart the three failed full units Bs, rtP, utP without a new reason. The g16 line controls and the alternative tests are recorded in evidence_corners2.txt.
+
+1. nr3wt gates the thick-order price. Record a verified annihilator and costs or an exact unfinished reason. Use actual low-order alternate charts where the Q transfer permits them. Read the current Weights rule for any new independently justified polynomial solve.
+2. Z2P covers the residual triple conic if it returns a suitable contraction. It has not been subsumed by the double-corner syzygy calculation. Reprice its transfer according to the answer.
+3. A2FLAT gates the localized order-one a2vwt T2f. Combine a successful holdout with the already verified unit T1f and the exact scaling. Bn gates the price of the finite mp=0 exceptions; its generic new locus is settled. If its full job fails, use the small degree-12 graph and residual conormal/110 tangent possibilities.
+4. The double-corner replacement is now settled structurally. All guarded corners have reduced K1. The quadratic graph has full order-two T1f/T2f, including its four cubic intersections. Other R-invertible points need the strict trace over two lines and the cubic. The R=0 part adds the slope g=2h. Use the localized weighted trace or the small branch closures, and compare mixed p-regularity off T. Do not charge these as three independently oversized product bases. Bs uses the finite model and conormal test of geometry.md with an explicit thin-syzygy residual check. This costs less structure than constructing the full thick basis, but the global residual-locus bound is still open.
+5. Reprice the remaining work when the four filters above arrive. Report a phase-2 decision only then, or if the orchestrator asks you to end. Write result.md with evidence scope and Next steps when ending. Phase 2 requires the user's go.

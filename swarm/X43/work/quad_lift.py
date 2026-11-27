@@ -1,12 +1,19 @@
-# Last updated 2026-11-27 02:20 by X43
+# Last updated 2026-11-27 02:21 by X43
 """Test characteristic-zero lifts of the nilpotent rt corner on the homogeneous quadratic."""
+import argparse
+from hashlib import sha256
 import sys
 from pathlib import Path
 
 from qslib import singular
 from inputs import load_rows, spec, toric_setup, toric_transform, digest
 
-src=Path(sys.argv[1]); char,rows=load_rows(src); assert char==0
+parser=argparse.ArgumentParser()
+parser.add_argument('src',type=Path)
+parser.add_argument('--thick-curve',action='store_true')
+options=parser.parse_args()
+src=options.src
+char,rows=load_rows(src); assert char==0
 names,boundary,matrix=toric_setup(spec('rtT'))
 assert names==['T','Z','Up','Vp','Q']
 transformed=toric_transform(rows,names,boundary,matrix,2,['T'])
@@ -95,11 +102,6 @@ for z,q in [(0,1),(1,0),(1,1),(1,-1)]:
         if 5 in pivots:
             print('SECOND curvature coefficient -B',*[K.to_sympy(matrices[pivots.index(5)][j]) for j in (6,7)])
 
-import argparse
-args=argparse.ArgumentParser()
-args.add_argument('src')
-args.add_argument('--thick-curve',action='store_true')
-options=args.parse_args()
 if options.thick_curve:
     # Retain the full T-linear chart on the exact quadratic. After a unit
     # rescaling of T the only additional parameter is rho=(g/6)^2.
@@ -113,6 +115,7 @@ if options.thick_curve:
             terms.append(str(coefficient*6**gg)+''.join(f'*{v}^{i}' for v,i in
                          zip(['t',*names,'rho'],[ht,*ex,rho]) if i))
         normalized.append('+'.join(terms).replace('+-','-'))
+    print('NORMALIZED_ROWS',sha256(','.join(normalized).encode()).hexdigest(),flush=True)
     for p in [65521,0]:
         code=f'ring s=({p},t),(T,Z,Up,Vp,Q,rho),(dp(5),dp(1));minpoly=2*t^2-27*t+59;'
         code+=f'ideal I={",".join(normalized)},T^2,T*Z;ideal G=std(I);'

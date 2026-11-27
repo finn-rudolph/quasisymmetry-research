@@ -1,4 +1,4 @@
-Last updated 2026-11-26 19:01 by X43
+Last updated 2026-11-27 02:25 by X43
 
 # A corner trace test
 
@@ -26,3 +26,7 @@ For the line, an associated prime of O/C below q that does not dominate the t-li
 On g=6 the 33-element full weighted block basis gives the three dehomogenized traces. For each factor f^e of the M83 contraction D, multiply every proposed trace generator by T and D/f^e and reduce in I0+(T²,TU), using M83's full native basis. The complementary product is invertible over f, so zero remainders imply the desired local inclusion throughout that class, including its nilpotents. At 6, 27/5 (multiplicity two), 19300 and both roots of t²+56723t+64151 all three tests pass. At 3 both charts requiring the test pass as well. The affine e-fibres have lengths 19 at these roots and 18 at 3. For utP and rtP the modular product membership follows from their D=1 line certificates. For vtP the shortened K1 test above uses an exact 252-element basis of I0+(T²), followed by the localized colon test in Singular. It passes at every factor. The tests and hashes are in evidence_line.txt.
 
 For t²+32747t+32790 each of the three charts has 14 nonzero trace remainders after multiplying by its complementary product. The e-fibre there has affine length 20. This leaves the strict-trace argument inconclusive in precisely this class. Combining the passing cases with the existing T-boundary certificates off their roots closes cut, cvt and crt at every other guarded residue of the line at this prime (CLAIM). Product gluing checks on a line do not transfer to the plane by the order-one joint grading.
+
+## Order-two alternative
+
+The line calculations above leave the homogeneous quadratic outside the strict trace test. The later order-two argument in corners2.md closes the full quadratic corner graph on the plane, including at its intersections with the cubic. It uses a modular T² certificate and a characteristic-zero lift of the first-order corner graph. In particular cut, cvt and crt are now closed at all guarded residues of g=6. The syzygy calculation also makes the reduced K1 check available throughout the guarded plane.
