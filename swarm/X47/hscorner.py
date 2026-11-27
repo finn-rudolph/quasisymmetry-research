@@ -1,4 +1,4 @@
-# Last updated 2026-11-27 02:08 by X47
+# Last updated 2026-11-27 02:13 by X47
 """Cancel the initial h,s forms over the exact coefficient ring before testing the positive corner fan."""
 import argparse
 from fractions import Fraction
@@ -83,9 +83,8 @@ def check(R, forms, a, b, controls):
     ans=singular.run('\n'.join(code),timeout=25,max_rss_gb=2.2,cores='4-7')
     return ans.values if ans.ok else { 'failure': ans.reason }
 
-def main(args):
-    _,R,fs=build(args.core)
-    fs=[clean(R,f) for f in fs]
+def corner(R, fs, cap, controls=True):
+    fs=[clean(R,f) for f in fs if f]
     breaks=sorted({Fraction(b,a) for kind,a,b in chambers(list(map(polydata,fs)),3,4,1,1) if kind=='ray'})
     cells=[]
     for lower,upper in zip([Fraction(0)]+breaks,breaks+[None]):
@@ -95,7 +94,7 @@ def main(args):
             cells.append(('ray',(upper,upper),upper))
     for kind,bounds,v in cells:
         a,b=weight(v)
-        add=cancel(R,fs,a,b,args.terms)
+        add=cancel(R,fs,a,b,cap)
         full=fs+add
         print('original',kind,tuple(map(str,bounds)),'new rows',len(add),flush=True)
         if kind=='ray':
@@ -104,9 +103,13 @@ def main(args):
             ds=directions(list(map(polydata,full)),*bounds)
         for kind2,bb,v in ds:
             a,b=weight(v)
-            r=check(R,full,a,b,True)
+            r=check(R,full,a,b,controls)
             if 'first' in r:r['first']=r['first'][:230]
             print(kind2,tuple(map(str,bb)),'sample',str(v),r,flush=True)
+
+def main(args):
+    _,R,fs=build(args.core)
+    corner(R,fs,args.terms)
 
 if __name__ == '__main__':
     parser=argparse.ArgumentParser()

@@ -1,0 +1,10 @@
+root 0 finite strict row sizes [161, 363, 363, 583, 650, 650, 2025, 2159, 2159, 5487, 5487, 5487, 5488, 8058, 8058, 17418, 17418]
+original open ('0', 'None') new rows 135
+open ('0', '1') sample 1/2 {'dim': '4', 'size': '2', 'first': 'z^2-21841*z*g+21843*w'}
+ray ('1', '1') sample 1 {'dim': '4', 'size': '2', 'first': 'z^2-21841*z*g+21843*w'}
+open ('1', 'None') sample 2 {'dim': '4', 'size': '2', 'first': 'z^2-21841*z*g+21843*w'}
+root 1/8 finite strict row sizes [224, 502, 502, 735, 846, 846, 2560, 2914, 2913, 7072, 7072, 7071, 7072, 10225, 10225, 22468, 22469]
+original open ('0', 'None') new rows 119
+open ('0', '1') sample 1/2 {'dim': '4', 'size': '2', 'first': 'z^2+21841*z*g-8*w-32760'}
+ray ('1', '1') sample 1 {'dim': '4', 'size': '2', 'first': 'z^2+21841*z*g-8*w-32760'}
+open ('1', 'None') sample 2 {'dim': '4', 'size': '2', 'first': 'z^2+21841*z*g-8*w-32760'}

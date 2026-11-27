@@ -1,4 +1,4 @@
-Last updated 2026-11-27 00:35 by X47
+Last updated 2026-11-27 02:15 by X47
 
 # BPLANE
 
@@ -25,3 +25,14 @@ From repository root in the project environment, 8 cores, 32 GiB, 65 minutes. Pr
 Unknown substitutions x³,w⁴,a² at scale 1, parameter variables s,z and h unweighted. The guard has weight 16. Use g2, -l 2 and -m 300. Baseline g=1 input 504ee897f931e3e55143a16bc0d932d9bddd6d97de4963cc01776a16249346db. Selected g=16 input 776ebba164ca5b7711d4cfa415716e1eb609295ee354c1ae703d14d5abbd8812. Line calibration in hcal_exact.txt (--par s,z --guards 1,4,16 in the same mode). For g=1,4,16 respectively, CPU seconds 3.8,7.3,3.3 and largest reported matrix 232301x254285,191247x212966,35809x45639. The 16-weight line has the smallest matrix by more than an order of magnitude in area. The plane is the requested directional probe itself.
 
 Return D1, remainder_terms, dim, size, exact input and basis hashes and resource usage. A zero normal form supplies (T1f) for the strict chart, after which the basis size decides the T2 strategy. A nonzero form rules out uniform membership at order 3 even after the blow-up, and the stored basis is input for a colon. Such a residue can be missed by fixed fibres. An unfinished run measures this formulation only.
+
+# HANN3
+
+High priority. Locate where h³ remains nonzero in the HSTRICT3 thick ideal at 65521. This is postprocessing of the stored exact basis, with no rerun of msolve. HSTRICT3's D1=0 and size=1 say the normal form of h³ is exactly one nonzero term. Four fixed parameter fibres had order 3, and the generic strict row solves for w away from z=1/24 and 1/32. The family failure could be an embedded locus and is not settled by a higher-order sample. The support of the h³ class decides whether to reconstruct order 3 on its complement and where an order jump actually needs work.
+
+Use the saved HSTRICT3 artifact. From repository root, 1 core, 8 GiB, 25 minutes. Singular postprocessing only, so neither msolve weight calibration nor basis regeneration applies.
+
+    python -B swarm/X47/edgecolon.py ../out/X47/HSTRICT3/h3_g16.ms.out h 3 --probe '24*z-1' --probe '32*z-1' --probe '(24*z-1)*(32*z-1)' --pure ../out/X47/HSTRICT3/h3_pure.sing --seconds 150 --gb 6
+    python -B swarm/X47/edgecolon.py ../out/X47/HSTRICT3/h3_g16.ms.out h 3 --colon ../out/X47/HSTRICT3/h3_ann.sing --seconds 1200 --gb 6
+
+Return the literal remainder and probe answers. A pure multiple quotient furnishes a lower ideal in Ann(h³), hence an upper bound on its support. The exact quotient supplies the full support and its dimension. Retain both result files. If their sizes are modest, return their contents or place them in the cluster output directory. A timeout on the second command still leaves the first answer actionable.

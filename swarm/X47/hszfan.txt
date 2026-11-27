@@ -114,16 +114,28 @@ normal 3 (15, 17, 6) ((5, 6, 2), (3, 4, 2), (3, 3, 1), (4, 4, 1)) -1 constant
 normal 3 (15, 20, 11) ((8, 11, 6), (5, 7, 4), (2, 2, 1)) -1 constant
 normal 3 (17, 24, 13) ((6, 9, 5), (8, 11, 6), (3, 4, 2)) -1 constant
 normal 3 (19, 28, 14) ((1, 2, 1), (4, 7, 4), (6, 9, 5), (3, 4, 2), (5, 6, 2)) -1 constant
-counts 0 {'3': 40, '4': 25, '-1': 50}
-exact section representative cone (2, 1) -1 constant
-exact section representative ray (1, 1) 2 x*iv-21840*s+30030,s*g+21843*w*iv+21840*g,w*iv^2+8190*g*iv-24570,w*g*iv-31449*x*g+8190*g^2-15726*w,w*s*iv+2729*w*iv+8189*x+7849*g,x^2*g-14257*x*g^2+28582*w^2*iv-7281*x*w-11358*w*g,w*s^2-24567*x^2+27298*w*s-23547*x*g+20818*w
-exact section representative cone (2, 3) 2 w,x,s*g*iv-1
-exact section representative ray (1, 2) 2 w,x,s*g*iv-1
-exact section representative cone (2, 5) 2 w,x,s*g*iv-1
-exact section representative ray (1, 3) 2 w,x,s*g*iv-1
-exact section representative cone (2, 7) 2 w,x,s*g*iv-1
-exact section representative ray (1, 4) 2 w,x,s*g*iv-1
-exact section representative cone (1, 5) 2 x*g-21843*w,w^2,x*w,x^2,s*g*iv-1,w*s*iv+24570*x
+counts 0 {'3': 40, '4': 25, '-1': 50} surviving scale cones intersecting v(h)>v(s) 1
+exact section open ('0', '1/2') 1/3 -1 constant
+exact section ray ('1/2', '1/2') 1/2 -1 constant
+exact section open ('1/2', '1') 2/3 -1 constant
+exact section ray ('1', '1') 1 2 x*iv-21840*s+30030,s*g+21843*w*iv+21840*g,w*iv^2+8190*g*iv-24570,w*g*iv-31449*x*g+8190*g^2-15726*w,w*s*iv+2729*w*iv+8189*x+7849*g,x^2*g-14257*x*g^2+28582*w^2*iv-7281*x*w-11358*w*g,w*s^2-24567*x^2+27298*w*s-23547*x*g+20818*w
+exact section open ('1', '3/2') 4/3 2 w,x,s*g*iv-1
+exact section ray ('3/2', '3/2') 3/2 2 w,x,s*g*iv-1
+exact section open ('3/2', '5/3') 8/5 2 w,x,s*g*iv-1
+exact section ray ('5/3', '5/3') 5/3 2 w,x,s*g*iv-1
+exact section open ('5/3', '2') 7/4 2 w,x,s*g*iv-1
+exact section ray ('2', '2') 2 2 w,x,s*g*iv-1
+exact section open ('2', '5/2') 7/3 2 w,x,s*g*iv-1
+exact section ray ('5/2', '5/2') 5/2 2 w,x,s*g*iv-1
+exact section open ('5/2', '3') 8/3 2 w,x,s*g*iv-1
+exact section ray ('3', '3') 3 2 w,x,s*g*iv-1
+exact section open ('3', '7/2') 10/3 2 w,x,s*g*iv-1
+exact section ray ('7/2', '7/2') 7/2 2 w,x,s*g*iv-1
+exact section open ('7/2', '4') 11/3 2 w,x,s*g*iv-1
+exact section ray ('4', '4') 4 2 w,x,s*g*iv-1
+exact section open ('4', '5') 9/2 2 x*g-21843*w,w^2,x*w,x^2,s*g*iv-1,w*s*iv+24570*x
+exact section ray ('5', '5') 5 2 x*g-21843*w,w^2,x*w,x^2,s*g*iv-1,w*s*iv+24570*x
+exact section open ('5', 'None') 6 2 x*g-21843*w,w^2,x*w,x^2,s*g*iv-1,w*s*iv+24570*x
 centre 1/8 regions 12 cones 35
 normal 1 (1, 1, 1) ((1, 1, 1),) 4 s*Z*g*iv-1,Z^3*g*iv+16381*x*Z*g^2*iv-20476*Z^2*g^2*iv-16381*s^2*g^2-2*w*Z*g*iv-3*s*Z*g-32760*s*g^2-3*Z^2-32759*Z*g-10238*g^2+6*w+24570,s*Z^3*iv-2*w*s*Z*iv+21840*Z^3*iv+16380*x*Z*g*iv-15015*Z^2*g*iv-16380*s^2*g+21841*w*Z*iv-8190*s*Z*iv+s*Z+10920*s*g+32760*Z+252
 normal 1 (1, 2, 1) ((1, 2, 1),) 4 Z^2+16381*x*g-20476*Z*g-2*w,s*Z*g*iv-1,x*s*g^2*iv-21843*w*s*g*iv-21839*Z-5461*g
@@ -160,9 +172,19 @@ normal 3 (5, 9, 2) ((3, 8, 1), (2, 5, 1), (2, 2, 1), (3, 3, 1)) -1 constant
 normal 3 (5, 14, 2) ((0, 1, 0), (2, 5, 1), (3, 8, 1)) -1 constant
 normal 3 (6, 5, 1) ((2, 1, 0), (1, 1, 0), (3, 3, 1)) -1 constant
 normal 3 (8, 15, 2) ((1, 1, 0), (1, 3, 0), (3, 8, 1), (3, 3, 1)) -1 constant
-counts 1/8 {'4': 10, '-1': 25}
-exact section representative cone (2, 1) -1 constant
-exact section representative ray (1, 1) 2 s*g-12949*w*iv+16259*s*iv-32033*x-30570*g-19666*iv,w*iv^2+18427*s*iv^2+20480*x*iv-2730*g*iv+4095*iv^2+8359,w*g*iv+2582*s*iv^2+10483*x*g-2730*g^2-15492*x*iv+4095*g*iv+3632,x*g*iv+4368*s*g+30577*w*iv+21294*g+13104*iv,w*s*iv+9173*s^2*iv+10483*x*s-8743*w*iv-22638*
-exact section representative cone (2, 3) 3 x*g-21843*w,s*g*iv-1,w*s*iv+24570*x
-exact section representative ray (1, 2) 3 x*g-21843*w,s*g*iv-1,w*s*iv+24570*x
-exact section representative cone (1, 3) 3 x*g-21843*w,s*g*iv-1,w*s*iv+24570*x
+counts 1/8 {'4': 10, '-1': 25} surviving scale cones intersecting v(h)>v(s) 1
+exact section open ('0', '1/2') 1/3 -1 constant
+exact section ray ('1/2', '1/2') 1/2 -1 constant
+exact section open ('1/2', '2/3') 3/5 -1 constant
+exact section ray ('2/3', '2/3') 2/3 -1 constant
+exact section open ('2/3', '1') 3/4 -1 constant
+exact section ray ('1', '1') 1 2 s*g-12949*w*iv+16259*s*iv-32033*x-30570*g-19666*iv,w*iv^2+18427*s*iv^2+20480*x*iv-2730*g*iv+4095*iv^2+8359,w*g*iv+2582*s*iv^2+10483*x*g-2730*g^2-15492*x*iv+4095*g*iv+3632,x*g*iv+4368*s*g+30577*w*iv+21294*g+13104*iv,w*s*iv+9173*s^2*iv+10483*x*s-8743*w*iv-22638*
+exact section open ('1', '3/2') 4/3 3 x*g-21843*w,s*g*iv-1,w*s*iv+24570*x
+exact section ray ('3/2', '3/2') 3/2 3 x*g-21843*w,s*g*iv-1,w*s*iv+24570*x
+exact section open ('3/2', '2') 5/3 3 x*g-21843*w,s*g*iv-1,w*s*iv+24570*x
+exact section ray ('2', '2') 2 3 x*g-21843*w,s*g*iv-1,w*s*iv+24570*x
+exact section open ('2', '3') 5/2 3 x*g-21843*w,s*g*iv-1,w*s*iv+24570*x
+exact section ray ('3', '3') 3 3 x*g-21843*w,s*g*iv-1,w*s*iv+24570*x
+exact section open ('3', '4') 7/2 3 x*g-21843*w,s*g*iv-1,w*s*iv+24570*x
+exact section ray ('4', '4') 4 3 x*g-21843*w,s*g*iv-1,w*s*iv+24570*x
+exact section open ('4', 'None') 5 3 x*g-21843*w,s*g*iv-1,w*s*iv+24570*x

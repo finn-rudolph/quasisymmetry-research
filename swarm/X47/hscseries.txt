@@ -1,0 +1,8 @@
+centre 0 anchor s pivot 1/16*Z necessary lengths [3, 13, 13, 16, 16, 21, 29, 29, 29, 29, 29]
+OK; script sha256 5bc41144f4b78cf4; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.09 GB {'dim': '3', 'size': '3', 'ratio_zero': '3', 'ratio_unit': '3'}
+centre 0 anchor H pivot 1/16*Z necessary lengths [3, 13, 13, 16, 16, 21, 29, 29, 29, 29, 29]
+OK; script sha256 dd7498482c80251d; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.09 GB {'dim': '3', 'size': '3', 'ratio_zero': '2', 'ratio_unit': '3'}
+centre 1/8 anchor s pivot 3/64 necessary lengths [6, 14, 17, 20, 29, 29, 29, 29, 29]
+OK; script sha256 a137291763ae44c4; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.09 GB {'dim': '3', 'size': '5', 'ratio_zero': '3', 'ratio_unit': '3'}
+centre 1/8 anchor H pivot 3/64 necessary lengths [6, 14, 17, 20, 29, 29, 29, 29, 29]
+OK; script sha256 f0c689832ce6ec85; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.09 GB {'dim': '3', 'size': '5', 'ratio_zero': '3', 'ratio_unit': '3'}
