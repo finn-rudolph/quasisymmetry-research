@@ -1,4 +1,4 @@
-# Last updated 2026-11-27 00:06 by X43
+# Last updated 2026-11-27 00:15 by X43
 """Projective scalar fibres and Newton polygons of the e-characteristic polynomial."""
 import sys
 from collections import Counter
@@ -30,6 +30,9 @@ for name,h,g in [('8h+g',t,-8*t+l),('g-2h',t,2*t+l),('h',l,t),('g',t,l)]:
                          if a<=i<=c and (k-b)*(c-a)==(i-a)*(d-b)})
         ge=face.gcd(face.derivative('m'))
         print('FACE',c-a,'gcd m degree',ge.degrees()[0], 'tail',str(ge)[:200])
+        if name=='g':
+            print('G0 FACTOR PROFILE',[(factor.degrees()[0], multiplicity)
+                                        for factor,multiplicity in face.factor()[1]],flush=True)
 
 R=nmod_mpoly_ctx.get(['m','t'],p)
 m,t=R.gens(); z=R.constant(0)

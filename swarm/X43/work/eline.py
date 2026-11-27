@@ -1,4 +1,4 @@
-# Last updated 2026-11-26 19:05 by X43
+# Last updated 2026-11-27 00:16 by X43
 """Test torsion over exceptional line classes by the length of a projective special fibre."""
 import json, os, sys
 from pathlib import Path
@@ -44,6 +44,8 @@ if unit=='Bs':
     ff=json.loads(Path('swarm/M83/runs/lists_65521.json').read_text())['Bs:1']['(b)']
     factors=[nmod_poly(f,p) for f in ff if len(f)>2]
     assert sorted(f.degree() for f in factors)==[2,2,2,6,6,9,11]
+    if '--corner-quadratic' in sys.argv[3:]:
+        factors=[nmod_poly([32790,32747,1],p)]
 else:
     answer=msolve.read_answer(str(dest.parent/'bnnew.ms.out'),'g2'); assert answer.ok
     pars=['a2','a3','sig','zg','h0','g0']; fs=[]
