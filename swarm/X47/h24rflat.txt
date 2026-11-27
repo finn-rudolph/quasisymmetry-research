@@ -1,0 +1,21 @@
+initial common factor 102 unit generator indices [0]
+row 0 projected factor [((621, (0, 22, 14, 9)), 1)]
+row 1 projected factor [('32*z*s^2 - 32*z^2 + s*a + 4*z', 1), ((518, (0, 21, 12, 8)), 1)]
+row 2 projected factor [('32*z*s^2 - 32*z^2 + s*a + 4*z', 1), ((518, (0, 21, 12, 8)), 1)]
+row 3 projected factor [('192*z*s^2 - 160*z^2 + 5*s*a + 20*z', 1), ((518, (0, 21, 12, 8)), 1)]
+row 4 projected factor [('32*z*s^2 - 32*z^2 + s*a + 4*z', 1), ((518, (0, 21, 12, 8)), 1)]
+row 5 projected factor zero
+row 6 projected factor [('24*z - 1', 1), ('32*z*s^2 - 32*z^2 + s*a + 4*z', 1), ((518, (0, 21, 12, 8)), 1)]
+row 7 projected factor [('24*z - 1', 1), ('32*z*s^2 - 32*z^2 + s*a + 4*z', 1), ((518, (0, 21, 12, 8)), 1)]
+row 8 projected factor [('24*z - 1', 1), ('32*z*s^2 - 32*z^2 + s*a + 4*z', 1), ((518, (0, 21, 12, 8)), 1)]
+row 9 projected factor [('24*z - 1', 1), ('32*z*s^2 - 32*z^2 + s*a + 4*z', 1), ((518, (0, 21, 12, 8)), 1)]
+row 10 projected factor [('192*z*s^2 - 160*z^2 + 5*s*a + 20*z', 1), ((518, (0, 21, 12, 8)), 1)]
+row 11 projected factor [((518, (0, 21, 12, 8)), 1)]
+row 12 projected factor [((518, (0, 21, 12, 8)), 1)]
+row 13 projected factor [((518, (0, 21, 12, 8)), 1)]
+row 14 projected factor [((518, (0, 21, 12, 8)), 1)]
+projected groups [[0], [1, 2, 4], [3, 10], [5], [6, 7, 8, 9], [11, 12, 13, 14]]
+second row-group pivots with unit quotients [11, 12, 13, 14]
+exact coefficient generators E, row 0, row 11
+projected coprimality at p 1
+x pivot zero OK; script sha256 94447a4f3944b47c; Singular 4.4.1 /usr/bin/Singular; 44.7 s; peak 0.09 GB {'dim': '0', 'size': '258', 'length': '440'}

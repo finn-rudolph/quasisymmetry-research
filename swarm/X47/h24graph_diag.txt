@@ -1,0 +1,8 @@
+Timeout (0:00:04)!
+Thread 0x00007f930da25780 (most recent call first):
+  File "/home/d92/Code/mhd/swarm/X47/hregci.py", line 21 in remove
+  File "/home/d92/Code/mhd/swarm/X47/h24graph.py", line 23 in exact
+  File "/home/d92/Code/mhd/swarm/X47/h24graph.py", line 90 in run
+  File "/home/d92/Code/mhd/swarm/X47/h24graph.py", line 117 in <module>
+[sw] stopped after 16s (prefix the command with SW_TIMEOUT=<seconds> for a longer limit)
+[sw] 36 min since your last sync: update swarm/X47/NOTES.md, then run  swarm/sw sync X47 <TAG> "..."

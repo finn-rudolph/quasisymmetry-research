@@ -1,0 +1,6 @@
+G0(0),G6(0) generate the other constants after inverting only 24z-1 in addition to guards
+all adapted rows at h=0 vanish exactly on the degree-six graph, for arbitrary r
+base polynomial factors modulo p [('x^3 + 26321*x^2 + 40016*x + 59839', 1), ('x^3 + 39200*x^2 + 40016*x + 5682', 1)]
+factor x^3 + 26321*x^2 + 40016*x + 59839 OK; script sha256 5c29537642de14b6; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.06 GB {'pivot_06': '(11841*s^2-25634*s+22307)', 'pivot_01': '(2328*s^2-9927*s-4032)', 'h_deriv_obstruction': '1', 'all_four': '0', 'all_five': '0', 'base_three': '0', 'base_two': '1', 'first_four': '0'}
+factor x^3 + 39200*x^2 + 40016*x + 5682 OK; script sha256 c3fd66f7213104ee; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.06 GB {'pivot_06': '(11841*s^2+25634*s+22307)', 'pivot_01': '(-2328*s^2-9927*s+4032)', 'h_deriv_obstruction': '1', 'all_four': '0', 'all_five': '0', 'base_three': '0', 'base_two': '1', 'first_four': '0'}
+[sw] 36 min since your last sync: update swarm/X47/NOTES.md, then run  swarm/sw sync X47 <TAG> "..."

@@ -1,0 +1,4 @@
+initial common factor 102 unit generator indices [0]
+order originally 2 deflated order 1 rows 19 sizes [148, 1039, 1216, 1216, 1301, 1124, 148, 1375, 1375, 1274, 1274, 1301, 539, 539, 442, 442, 12, 1, 2] hash fda0c7a2dcf29b6b14a3ecdb072d0084c82d197a9d764a8a5d9147341319b297
+BASIS (g2, 577 elements); input sha256 fda0c7a2dcf29b6b; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 14.1 s; peak 0.64 GB
+OK; script sha256 c41078964e2b6a59; Singular 4.4.1 /usr/bin/Singular; 1.2 s; peak 0.13 GB {'T1': '1', 'dim': '1'}

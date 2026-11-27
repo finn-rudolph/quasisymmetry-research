@@ -1,4 +1,4 @@
-# Last updated 2026-11-27 06:37 by X47
+# Last updated 2026-11-27 08:36 by X47
 """Relative T1 probes at the two pivot walls after introducing the integral ratio r=P/h."""
 import argparse
 from math import comb
@@ -18,7 +18,7 @@ def first_rows(path,depth):
        for f in fs]
     return R,P,U,V
 
-def at24(src,depth):
+def at24(src,depth,relative=True):
     R,P,U,V=first_rows(src,depth)
     T=fmpq_mpoly_ctx.get(('x','z','s','a','r','h'),ordering='degrevlex')
     x,z,s,a,r,h=T.gens()
@@ -31,13 +31,13 @@ def at24(src,depth):
         poly=zero
         for f,lead in ((u,r),(v,T.constant(1))):
             by={}
-            for (x,z,w,k,s,a),c in f.terms():
-                by.setdefault((int(w),int(k)),{})[(x,z,s,a,0,0)]=c
+            for (ix,iz,iw,k,is_,ia),c in f.terms():
+                by.setdefault((int(iw),int(k)),{})[(ix,iz,is_,ia,0,0)]=c
             for (w,k),terms in by.items():
                 coeff=T.from_dict(terms)*lead*L**(d-w)
                 for j in range(min(w,depth-k)+1):
                     q=coeff*comb(w,j)*r**j*(-C)**(w-j)
-                    if j+k==depth:q=q.subs({'z':fmpq(1,24)})
+                    if relative and j+k==depth:q=q.subs({'z':fmpq(1,24)})
                     poly+=q*h**(j+k)
         if poly:output.append(poly)
     return T,output,(s,z,8*z-1,32*z-1)

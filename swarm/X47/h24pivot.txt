@@ -1,0 +1,20 @@
+0 factors zero
+1 factors [('9*s*g + 1', 1), ('27*s*g + 1', 1)]
+2 factors zero
+3 factors zero
+4 factors zero
+5 factors zero
+6 factors [('27*s*g + 1', 1)]
+pivot valid on the whole alpha!=0 wall 6 generic projected shape [('32*z - 1', 1), ('1152*z^2*s^2 + 640*z^3 - 48*z*s^2 - 48*z^2 - s*g', 1), ('s', 2)]
+7 factors [('27*s*g + 1', 1)]
+pivot valid on the whole alpha!=0 wall 7 generic projected shape [('32*z - 1', 1), ('1152*z^2*s^2 + 640*z^3 - 48*z*s^2 - 48*z^2 - s*g', 1), ('s', 2)]
+8 factors zero
+9 factors zero
+10 factors zero
+11 factors zero
+12 factors zero
+13 factors zero
+14 factors zero
+15 factors zero
+16 factors zero
+wall gcd of U row projections [('s', 1), ('27*s*g + 1', 1)]
