@@ -1,0 +1,30 @@
+row bases: 624 equations (all Laplace rows included; exact ranks per level = #unknowns - (n+5); level 2: 13 - 5)
+float: |G| = 4.10e-13, DG is 680 x 706, singular values: s_680/s_1 = 6.8e-10, s_681/s_1 = 0.0e+00 (0 s)
+square block: cond 2.35e+09
+ball arithmetic: max |G(z0)| (scaled) <= [3.5154e-60 +/- 4.29e-65] (1 s)
+Krawczyk: ||I - Y DG(Z)||_inf <= [5.8872e-7 +/- 3.77e-12], max |K(Z) - z0| <= [5.8872e-47 +/- 3.08e-52], box radius 1.0e-40 (scaled units)
+KRAWCZYK TEST PASSED: a zero of G exists (and is unique) in the box (3 s)
+on the box: P = [0.47591516807751413616 +/- 2.81e-21], u11 = [-0.38238530036996645490 +/- 4.57e-21], T = [-0.050012875596333302545 +/- 1.06e-22], u12 = [0.16416953207585609847 +/- 2.78e-21], u21 = [0.010318663206126753755 +/- 1.29e-22]
+on the box: W(0) = -8 T + 8 chi_012 = [-0.45662662591809118371 +/- 1.51e-21], s2 = (u12 + u21)/2 = [0.087244097640991426114 +/- 5.01e-23]
+nonzero on the box: P True, u11 True, W0 True
+on the box: det Hess_perp psi = -(T+u12)(T+u21) - (P+u11)^2 = [-0.0042164775853373440842 +/- 3.36e-23] : hyperbolic type (< 0)
+projection rows: ['u12', 'u11', 'T']
+frozen coefficient indices: [520, 189, 513]
+scaled Jacobian defect bound: [5.8871624e-7 +/- 2.11e-15]
+second-jet derivative minor: [-0.000377200073 +/- 4.06e-13]
+CERTIFIED: second-jet projection rank is at least 3
+row bases: 624 equations (all Laplace rows included; exact ranks per level = #unknowns - (n+5); level 2: 13 - 5)
+float: |G| = 3.55e-15, DG is 680 x 706, singular values: s_680/s_1 = 7.1e-09, s_681/s_1 = 0.0e+00 (0 s)
+square block: cond 2.42e+08
+ball arithmetic: max |G(z0)| (scaled) <= [1.4444e-61 +/- 9.66e-67] (1 s)
+Krawczyk: ||I - Y DG(Z)||_inf <= [1.6659e-8 +/- 3.33e-14], max |K(Z) - z0| <= [1.6659e-48 +/- 4.38e-54], box radius 1.0e-40 (scaled units)
+KRAWCZYK TEST PASSED: a zero of G exists (and is unique) in the box (3 s)
+on the box: P = [0.12123322558329376317 +/- 3.21e-21], u11 = [-0.28296908886664341956 +/- 4.06e-21], T = [-0.65644655399129117857 +/- 2.41e-21], u12 = [2.0326827984437176170 +/- 1.06e-20], u21 = [-0.11272980928042916847 +/- 1.13e-22]
+on the box: W(0) = -8 T + 8 chi_012 = [-5.5049449778097057538 +/- 2.81e-20], s2 = (u12 + u21)/2 = [0.95997649458164422427 +/- 2.35e-22]
+nonzero on the box: P True, u11 True, W0 True
+on the box: det Hess_perp psi = -(T+u12)(T+u21) - (P+u11)^2 = [1.0324099000386373129 +/- 1.52e-21] : ELLIPTIC type (> 0)
+projection rows: ['u11', 'u21', 'u12']
+frozen coefficient indices: [512, 320, 451]
+scaled Jacobian defect bound: [1.6659033e-8 +/- 2.71e-16]
+second-jet derivative minor: [0.65993181760838 +/- 5.94e-15]
+CERTIFIED: second-jet projection rank is at least 3

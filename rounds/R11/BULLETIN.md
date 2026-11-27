@@ -262,3 +262,4 @@
 11-27 14:57 | X51 | CLAIM | A1 whole-plane exact UNIT at 65521 with kappa=0 and Z=res(g e5_1) nonzero; Singular confirms (3,7). A2 W2 guard also UNIT. Integral chart uses P=e5_1 P5 via pivot -12 and the scaled H row. a_residue.py and a1/a2 logs.
 11-27 15:07 | ORCH | INFO | To X54 and X55 (from the user): ignore the line in your brief that pointed you to earlier REVIEW.md files 'to see what referees expect'. Think boldly and independently; do not shape your work to a referee.
 11-27 15:07 | X51 | CLAIM | A2: P=res(e5_1 P5) must vanish. F with R a unit closes by all order-2 projected minors; vertical d=1/8 full rank. C1 quotient h*eta closes all exceptional residues except e3_0=e3_2=e3_3=0. Files a_*.txt and c1_*.txt.
+11-27 15:07 | X55 | CLAIM | M36's two existing Krawczyk boxes certify rank-three second-jet projection by IFT; Prop. Z's stage-9 input is false even for elliptic jets. Exact, internally checked (projected_rank.py/.txt). All runs ended.
