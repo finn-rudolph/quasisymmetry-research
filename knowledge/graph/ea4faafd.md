@@ -6,11 +6,10 @@ group = "(AX0)(i)"
 tags = ["AX", "AX0", "vacuum"]
 status = "open"
 part_of = "67940337|(AX0)"
-updated = "2026-11-26 14:44 by the referee of M97 (Claude Opus 5.5)"
+updated = "2026-11-26 22:02 by the referee of M106 (Claude Opus 5.5)"
 statement = "(AX0)(i) at stage 10 (simple zero; parameters (h, s, g_1)): no jet with s != 0."
-missing = """Over Q. In M48's model J chart AN (Q != 0) is still undecided (M48/C10SYM: no answer at 84000 s); \
-  in M40's model the whole statement is decided mod 65521 and 65519 (M97), with g_1 != 0 read as kappa_6 != 0 \
-  (kappa_6 = 30 g'(x0) is numerical)."""
+missing = """Over Q (the statement is decided mod 65521 and 65519 in model J and, independently, in M40's \
+  model; R11 I101). Also open: a dictionary of the two models beyond slices."""
 
 [[evidence]]
 level = "exact"
@@ -38,8 +37,8 @@ verdict = """
 statement CLAIM (M97 REVIEW, verdict 2)"""
 verdict_refs = ["swarm/M97/REVIEW.md#2"]
 covers = """
-all (h, s) with s != 0 in M40's model at g = 0 with g_1 != 0 read as kappa_6 != 0 (68342c39, numerical), mod 65521
-and 65519 (M48's open chart AN included, in the other model)"""
+all (h, s) with s != 0 in M40's model at g = 0 with g_1 != 0 read as kappa_6 != 0 (68342c39; kappa_6 = 15 d_x W(0)
+exactly over Q, swarm/M106/REVIEW.md verdict 10), mod 65521 and 65519"""
 stage = "10"
 primes = "65521, 65519"
 engines = "M40's engine"
@@ -53,6 +52,30 @@ depends_on = ["98b7cf3a|Z_0: F1..F4 have no common zero on (AX0)'s stage-9 jets 
               "f306189d|Stage-10 obstruction at invariant crossing jets: five functionals (M63)",
               "388e24d8|M40's engine", "cf2727dc|msolve"]
 checked_by = ["57feea1d|M48's core"]
+
+[[evidence]]
+level = "CLAIM"
+grade = "CLAIM"
+verdict = """
+For p in {65521, 65519}, model J's stage-10 (AX0) system has no zero over the closure of F_p with s g1 != 0, for all
+(h, s, g1). CLAIM, two primes. The cover argument is ACCEPTED (M106 REVIEW, verdict 7; charts: verdicts 3-4)"""
+verdict_refs = ["swarm/M106/REVIEW.md#7", "swarm/M106/REVIEW.md#3-4"]
+stage = "10"
+primes = "65521, 65519"
+engines = "M48's core (model J, A0's own model), msolve master"
+note = """
+The strata: h s g_1 != 0 with Q != 0 (chart AN, weighted, M106) or Q = 0 (chart B, C10SYM; again weighted in 13 s);
+h = 0 with s g_1 != 0 (M48's native h = 0 core, guard s g_1; rerun at 65519 by the referee of M106, [1] in 26 s);
+g_1 = 0 is outside (AX0) (a double zero, 946b76e8); s = 0 is the conclusion. On h s g_1 != 0 the core is equivalent
+to the raw system (monomial pivots; M48 REVIEW verdict 1). The whole statement mod p is a few minutes per prime on the
+workstation. Cross-check: M40's model on the same domain (the entry above, through Z_0), which agrees with model J on
+slices only."""
+files = ["swarm/M106/PRIOR_ART.md (Sec. 0, 5)", "swarm/M106/REVIEW.md", "swarm/M106/review/ref_rerun106.txt"]
+depends_on = ["ec049f39|(AX0)(i), chart Q != 0, all (h, s, g_1)", "43c16443|(AX0)(i), chart Q = 0, all (h, s, g_1)",
+              "d5c9a75c|(AX0)(i) on the lines s = 1, s = 2, h = 1 and on h = 0", "57feea1d|M48's core",
+              "7ec0b7a5|M60's weighted F4", "cf2727dc|msolve"]
+checked_by = ["388e24d8|M40's engine"]
 +++
-C10SYM chart AN at 65521 gave no answer (M48 REVIEW, Addendum 2026-11-20, A1); attempts: `knowledge/attempts.md`,
-(AX0)(i).
+C10SYM chart AN at 65521 gave no answer in DRL (M48 REVIEW, Addendum 2026-11-20, A1); in a weighted order it is
+[[ec049f39|(AX0)(i), chart Q != 0, all (h, s, g_1)]] (M106). With (AX0)(ii) exact, Theorem A0 waits only on this
+statement over Q. Attempts: `knowledge/attempts.md`, (AX0)(i).

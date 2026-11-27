@@ -1,4 +1,4 @@
-Last updated 2026-11-26 21:42 by the referee of M105 (Claude Opus 5.5)
+Last updated 2026-11-26 22:02 by the referee of M106 (Claude Opus 5.5)
 
 # Knowledge base: ledger of attempts per open statement
 
@@ -582,9 +582,20 @@ Statement: [[ea4faafd|(AX0)(i)]]; [[881d8f5d|Theorem A0]] needs it. (AX0) as M34
   of M48's model included): F1..F4 vanish at every stage-10 jet and at g = 0 see only the stage-9 jet, so Z_0's `[1]`
   (core + F1 + F2, (h, s) symbolic, five unknowns squared, about 2 h and 125 GiB at 32 threads; the DRL forms died at
   128 GB) and "no stage-9 jet on h = 0" decide it ([[ea4faafd|(AX0)(i)]], CLAIM entry). Scope: kappa_6 != 0 for
-  g_1 != 0 (numerical identity); M48's model J's chart AN itself not rerun (weighted is the next try, K70).
-  `swarm/M97/REVIEW.md` verdicts 1, 2, 4.
-- Over Q: three parameters; K65 / K67 do not reach it (same difficulty as (AX)(i)).
+  g_1 != 0 (an identity, numerical then, exact since 26 Nov: `swarm/M106/REVIEW.md` verdict 10); the models agree on
+  slices only. `swarm/M97/REVIEW.md` verdicts 1, 2, 4.
+- M106 (round 11, prior-art check of R11 I96, no lane): M48's model-J chart AN with (h, s, g_1) symbolic (C10SYM's
+  input) in a weighted order: unknowns (k3v1, k3v3, k4v4) -> powers (3, 2, 4), guard zg0 -> zg0^16; msolve master,
+  4 threads: `[1]` at 65521 and 65519 in 3.5 min / 4.1 GB each on the workstation; chart B in the same weighting in
+  13 s. With M48's h = 0 core this decides the whole statement mod both primes in model J, A0's own model
+  ([[ec049f39|(AX0)(i), chart Q != 0, all (h, s, g_1)]], [[ea4faafd|(AX0)(i)]], CLAIM). g = 8 and 32 did not fit
+  4.8 GB at the volume. `swarm/M106/PRIOR_ART.md` Sec. 0, 4-5.
+- Referee of M106 (26 Nov): reran all four decisive charts on the committed qslib (hashes and F4 counts identical), and
+  chart AN again with an own Kummer writer and msolve run directly; reran h = 0 at 65519 (`[1]` in 26 s); the stage-9
+  volume control (must be non-unit) unfinished at 2.6 GB in both forms. `swarm/M106/REVIEW.md` verdicts 1-7.
+- Over Q: three parameters; K65 / K67 do not reach it (same difficulty as (AX)(i)). It is Theorem A0's only gap, and
+  the smallest three-parameter unit of the project (3 unknowns, minutes per prime): the first test-bed proposed for
+  I67's lift (R11 I101, not started).
 
 ## (AX_p), pressure, stage 10-11, parameters (h^, g0, c0, p0) and s0
 

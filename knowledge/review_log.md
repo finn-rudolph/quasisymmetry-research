@@ -1,4 +1,4 @@
-Last updated 2026-11-26 21:42 by the referee of M105 (Claude Opus 5.5)
+Last updated 2026-11-26 22:02 by the referee of M106 (Claude Opus 5.5)
 
 # Knowledge reviews
 
@@ -822,3 +822,16 @@ By the referee of M105 (guard weights by default: `qslib.weights`, `qslib.calibr
 |---|---|---|---|
 | K70 | M | title; Calibration rewritten (the tool is `python -m qslib.calibrate` / `qslib.msolve reweight`; g = 4 unless the line check says g = 1; the median unknown weight is no rule); the best-g bullet qualified and a fourth plane sign (nr2 k 3); Scope: three parameters (M93's lines, nr2's zg^4 plane) out of "Not tried", I100; Source; Reopen if; index line | verdicts 2, 4, 6; `PRIOR_ART.md` Sec. 5 |
 | attempts.md | A | new line ((AX)(i): M105) | verdict 6; Open ends 2-3 |
+
+## Short referee of M106, batched with X44's kappa_6 check (26 Nov)
+
+By the short referee of M106's prior-art check (Route D for (AX0)(i), R11 I96; no lane) and of X44's exact check
+kappa_6 = 30 g'(x0) (`swarm/M106/REVIEW.md`; item 2 is its verdict 10). One row per entry touched.
+
+| Entry | File | Action | Reason |
+|---|---|---|---|
+| K18 | T | scope: the generic chart of both split cores closed in a weighted order (M48's chart AN in 3.5 min locally); source; index line | verdicts 3, 7 |
+| K59 | T | scope: both full charts in the weighted form (13 s and 3.5 min on 4 cores); evidence and source; index line | verdicts 1, 3, 4 |
+| K63 | M | lesson: the price per parameter direction depends on the system (35x, 21x on (AX0)(i)'s chart AN); scope: C10SYM's chart AN from "undecided" to "decided"; source; index line | verdicts 3, 9; Errors 1 |
+| K70 | T | which g to send: a heavier g can beat g = 4 where lines cannot rank (g = 16 on M106's plane and volume); the decided runs: (AX0)(i)'s chart AN on the workstation; scope: three parameters (M106); source; index line | verdict 9 |
+| attempts.md | A | (AX0)(i): M97's line (kappa_6 exact, models on slices), new lines for M106 and its referee, "Over Q" with I101 | verdicts 1-7, 10 |

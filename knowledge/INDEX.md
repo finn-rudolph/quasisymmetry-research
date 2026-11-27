@@ -1,4 +1,4 @@
-Last updated 2026-11-26 21:42 by the referee of M105 (Claude Opus 5.5)
+Last updated 2026-11-26 22:02 by the referee of M106 (Claude Opus 5.5)
 
 # Knowledge base: index (read by every agent at start)
 
@@ -151,7 +151,8 @@ superseded them, the commit that still holds the text); every index line states 
   point (r^5, ACCEPTED); other bases, finite c_a open.
 - K63 [AX][GB] (AX)(i): no plane fits in 3 GB locally and DRL runs on the cluster are closed, but weighted F4 with
   master on the cluster decided stage 11 mod p: planes in 3-7 min at 5 GB, all of h0 g0 s0 != 0 in one run per prime
-  (14-28 h, 161 GiB; M88, checked); per direction line -> plane 60-90x, plane -> volume 400-1000x in time; h0 = 0
+  (14-28 h, 161 GiB; M88, checked); per direction line -> plane 60-90x, plane -> volume 400-1000x in time on M60's
+  core, 35x and 21x on (AX0)(i)'s chart AN, whose volume closed locally in 3.5 min (M106): measure per system; h0 = 0
   needs its own core (14 unknowns; its plane closed locally in minutes, confirmed by a fresh checker, R11 I95), so mod
   p (i) holds at stage 11 on all of g0 s0 != 0. E_T does not help (10^4 points over h = 1; M70, M79), weighted or as
   a route to characteristic 0 (X42). One plane (h0 = 3) also by certificates (K67, X38).
@@ -179,9 +180,9 @@ superseded them, the commit that still holds the text); every index line states 
 
 - K18 [GB][cluster] Structure first: unreduced multi-parameter runs stayed undecided at 128-380 GB for 11-48 h;
   after a structural reduction the cluster decided (CORE10, C10SYM chart B, M52's plane chart B); the generic chart of
-  both split cores did not in DRL (no answer at 84000 s), (ii-a)'s did in a weighted order (23-37 h at two primes;
-  master 6-7 h; checked), and so did (i)'s three-parameter stage-11 core (14-28 h, M88): reformulate, do not
-  resubmit. Brief formulation first.
+  both split cores did not in DRL (no answer at 84000 s); both did in a weighted order ((ii-a)'s plane: 23-37 h at two
+  primes, master 6-7 h; (AX0)(i)'s three-parameter chart AN: 3.5 min per prime on the workstation, M106; checked), and
+  so did (i)'s three-parameter stage-11 core (14-28 h, M88): reformulate, do not resubmit. Brief formulation first.
 - K19 [GB] Formulation rules for exact parametric runs: fraction-free linear elimination with constant pivots, no dense
   cores, append proven targets, one-parameter lines first (measured, M27-M36); no row subsets chosen at points, send
   the full chart (dimension count; one measurement, M52).
@@ -262,8 +263,8 @@ superseded them, the commit that still holds the text); every index line states 
 - K58 [GB] Monomial pivots: eliminate in Singular over `ring (0,h0,g0,s0)`, log every cleardenom content as a guard
   (unless its quotient is already a row).
 - K59 [AX][GB] Promote a guarded coordinate to a parameter, eliminate top-down, specialise the core ((AX0)(i): 17
-  equations in 3 unknowns where M34's form timed out); specialise split charts too, never rebuild them at a point
-  (the split factor can change).
+  equations in 3 unknowns where M34's form timed out; weighted (K70), both full charts close in minutes locally, M106);
+  specialise split charts too, never rebuild them at a point (the split factor can change).
 - K60 [msolve] Dense cores: `-m 300`; at plane size the cap cost time (IIA10W: 23 h with it, 6.4 h without, more
   memory; node timings vary 1.6x; checked job logs); judge by CPU time; second prime in (2^15, 2^16) for `-l 44`.
 - K81 [msolve][cluster] msolve master 0ae16f24: the same F4 run 4-6x faster on two lines, 3-6x on the IIA10W plane (two
@@ -304,12 +305,13 @@ superseded them, the commit that still holds the text); every index line states 
   resultants + a fibre bound + F4 on the residual curve (X38, (AX)(i) on h0 = 3, ~100 core-h); three parameters:
   no method over Q; mod p one weighted-F4 run decided (i) at stage 11 (M88, K63).
 - K70 [msolve][GB] Weighted F4 by Kummer substitution (sound for any variable, guards included): decided planes DRL
-  could not ((ii-a)'s chart AN, Z_0) and W11ALL (three parameters). Weight the guard variables too: on three planes a
-  guard weight g of 2-4 cut memory 1.4-15x and CPU 1.8-20x, partly a node factor ((ii-a): 21 min / 12 GB against 7 h /
-  184 GB); ET0's and M93's g0-edge lines the exceptions. Lines give the sign, not the size or the best g: g = 4 by
+  could not ((ii-a)'s chart AN, Z_0), W11ALL and (AX0)(i)'s chart AN (three parameters; the latter in 3.5 min locally,
+  M106). Weight the guard variables too: on three planes a guard weight g of 2-4 cut memory 1.4-15x and CPU 1.8-20x,
+  partly a node factor ((ii-a): 21 min / 12 GB against 7 h / 184 GB); ET0's and M93's g0-edge lines the exceptions. Lines give the sign, not the size or the best g: g = 4 by
   default, overruled by the line check `python -m qslib.calibrate` (g = 1 against 4 on a generic line in the run's
-  mode, any number of parameters; the median unknown weight is no rule, M105); same-job pairs when a gain's size
-  matters; solve mode and non-unit controls (vdim x prod w: run them in DRL) not helped.
+  mode, any number of parameters; the median unknown weight is no rule, M105); a heavier g can win where lines cannot
+  rank (M106: g = 16 3.8x faster than g = 4 on a plane, the only weight whose volume fit); same-job pairs when a
+  gain's size matters; solve mode and non-unit controls (vdim x prod w: run them in DRL) not helped.
 - K72 [AX][GB] Is a special-parameter jet a limit of regular ones? Bound the local generators (syzygy: 37 at stage 9,
   g0 != 0) and compare dimensions: an expected-dimensional crossing locus hides no condition, smooth or not; ask it of
   the total family, not a frozen slice (they differ on h0 = 0); do not saturate; for limits of images use the bounded

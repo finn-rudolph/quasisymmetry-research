@@ -1,4 +1,4 @@
-# Last updated 2026-11-26 21:42 by the referee of M105 (Claude Opus 5.5)
+# Last updated 2026-11-26 22:02 by the referee of M106 (Claude Opus 5.5)
 # Layout of the overview rendered by `swarm/sw facts render` (sections, group order, group headings, header).
 # Groups not named here are rendered at the end of the section for the kind of their facts.
 
@@ -174,6 +174,7 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "ea4faafd",  # (AX0)(i)
   "d5c9a75c",  # (AX0)(i) on the lines s = 1, s = 2, h = 1 and on h = 0
   "43c16443",  # (AX0)(i), chart Q = 0, all (h, s, g_1)
+  "ec049f39",  # (AX0)(i), chart Q != 0, all (h, s, g_1)
   "6aa2ca0d",  # (AX0)(i) fails at stage 9 (exceptional curve)
   "98b7cf3a",  # Z_0: F1..F4 have no common zero on (AX0)'s stage-9 jets with h s kappa_6 != 0 (M97)
   "c4630cbc",  # No (AX0) stage-9 jet on h = 0 with s kappa_6 != 0 (M40's model) (M97)

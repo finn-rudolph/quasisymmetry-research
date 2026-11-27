@@ -1,4 +1,4 @@
-Last updated 2026-11-26 21:42 by the referee of M105 (Claude Opus 5.5): I93, I94, U41; I100 new
+Last updated 2026-11-26 22:02 by the referee of M106 (Claude Opus 5.5): I96 worked; I101 new; U41, U42
 
 # Round 11: ideas and unexplained regularities
 
@@ -282,7 +282,13 @@ I71 are open ends of a round-10 referee that had no entry. New ideas start at I7
 - First test: build the core with symbolic (h, s, g_1) and check that its pivots are monomials (K59's promoted
   coordinate may be needed); then one line and one plane on the workstation or the cluster, to price the volume by
   M88's factors (line -> plane 60-90x, plane -> volume 400-1000x). Hours.
-- State: open (new 26 Nov). To be carried over.
+- State: tried by M106's prior-art check (26 Nov; no lane, the user's decision): **worked mod p**
+  (`swarm/M106/PRIOR_ART.md` Sec. 0, 4-5; `swarm/M106/REVIEW.md` verdicts 1-7). The first test ran the volume itself:
+  M48's model-J chart AN with (h, s, g_1) symbolic, covering weights (3, 2, 4) and guard weight 16, is `[1]` at 65521
+  and 65519 in 3.5 min and 4.1 GB each on the workstation, and chart B in 13 s. With M48's h = 0 core, (AX0)(i) holds
+  mod both primes on its whole domain (CLAIM; ec049f39, ea4faafd), rerun by the referee on the committed qslib. No
+  pipeline, DMTCP or cluster job was needed; M88's factors overestimated the volume 20-50x. What remains for Theorem
+  A0 is (AX0)(i) over Q (I101). Not to be carried over.
 
 ### I97. (AX)(i) in characteristic 0 through the container curve E_T (source: the orchestrator, 26 Nov; `swarm/X42/PRIOR_ART.md`)
 
@@ -326,6 +332,19 @@ I71 are open ends of a round-10 referee that had no entry. New ideas start at I7
   Its answer, or its peak against 398 GB, is also the first plane test of a line-negative sign (I94).
 - State: open (26 Nov; the orchestrator's call). Bears on M93's pricing of the three-parameter lift and on I98, which
   matters if this unit does not answer.
+
+### I101. (AX0)(i) over Q: the smallest three-parameter unit as the first test of a lift (source: `swarm/M106/PRIOR_ART.md` Sec. 9)
+
+- Source: M106's prior-art check and its referee (`swarm/M106/REVIEW.md`, Open ends).
+- Idea: (AX0)(i) at stage 10 (ea4faafd) is a CLAIM mod 65521 and 65519 on its whole domain in model J, and it is
+  Theorem A0's only gap ((AX0)(ii) is exact, ec5ecdc5). Its unit is the smallest three-parameter one in the project
+  (3 unknowns; minutes per prime weighted). Use it as the first test-bed of I67's lift (K84; the thick-boundary
+  Nakayama step 2e47fe33; Lemma R with lengths 0ccb5a02) before M93's larger (AX)(i) units.
+- First test: the weighted volume at about 20 primes in (2^15, 2^16) (about 1.5 h on the workstation; evidence of no
+  p-torsion only, heuristic); then the boundary at infinity of the weighted chart mod p (which edges a lift must
+  treat, as M93 lists them for (i)). Over Q K67 has no three-parameter method, and K23 warns against whole-system
+  lifts.
+- State: open (new 26 Nov; heuristic). A candidate exploration or target lane for the user.
 
 ## Ideas for the (ii-a) first target and Theorem 1's scope at s0 = 0
 
@@ -745,7 +764,11 @@ None carried. The rerun with msolve master and DMTCP that a goal needs (R10 I59)
   matrix shrank 3.8-114x at g = 4 whatever the CPU sign. The cost is not convex in g ((ii-a)'s lines: g = 2 worse
   than g = 1 and 4). (ii-a)'s lines ranked g = 8 ahead of g = 4 by 1.15-1.24x, while the plane ran 3.2x faster at
   g = 4 (same CPU model). On all three planes the best g tried was the median unknown weight at the scale; on 26
-  Nov's lines the median missed in both directions (`swarm/M105/PRIOR_ART.md` Sec. 5). Also: (ii-a)'s final descent has 3996 single-element rounds
+  Nov's lines the median missed in both directions (`swarm/M105/PRIOR_ART.md` Sec. 5). On (AX0)(i)'s model-J chart
+  AN (M106, unknowns (3, 2, 4)) the lines (1 s) could not rank g = 4-16, while the generic plane ran 3.8x faster at
+  g = 16 than at g = 4, and only g = 16 fit the volume in 4.8 GB (g = 8, 32 did not): here the heaviest weight tried
+  that fit was best, and the median (3) was 10x slower than g = 8 on the plane s = 1 (`swarm/M106/REVIEW.md` verdict
+  9). Also: (ii-a)'s final descent has 3996 single-element rounds
   at g = 2 and 4 on both lines, the point count of V9 cap {c15 = 0} over l1 (M61); not checked.
 - Why it matters: a rule that predicts g would replace the two-weight plane runs of K70; ET0 is the case to explain.
 - State: unexplained. Low priority: two plane twins cost less than the analysis. Not to be carried over unless a
@@ -755,7 +778,10 @@ None carried. The rerun with msolve master and DMTCP that a goal needs (R10 I59)
 
 - Observation (measured, one run each): on (i)'s stage-11 core, line -> plane cost 60-90x in time and 20-40x in
   memory, plane -> volume about 410x and 50x on the same build (about 1000x across builds). On (ii-a)'s chart AN the
-  second direction already cost 580-700x.
+  second direction already cost 580-700x. On (AX0)(i)'s model-J chart AN (M106, weighted (3, 2, 4) g16, one
+  workstation) line -> generic plane cost about 35x in wall time and plane -> volume 21x in CPU, 10x each in memory:
+  there the third direction cost less than the second, and 20-50x less than M88's, so the factors depend on the
+  system (`swarm/M106/REVIEW.md` verdict 9, Errors 1).
 - Why it matters: it is the only data for pricing a fourth direction ((AX_p), I93); a rule (e.g. the volume's F4
   degree 28 against the plane's 19-21) would turn M88's heuristic 230-460 days into an estimate.
 - State: unexplained. Not to be carried over unless a four-parameter run is planned.

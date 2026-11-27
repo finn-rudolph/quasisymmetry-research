@@ -1,4 +1,4 @@
-Last updated 2026-11-26 20:16 by the I95 checker (Claude Opus 5.5)
+Last updated 2026-11-26 22:02 by the referee of M106 (Claude Opus 5.5)
 
 # Knowledge base: mathematics (approaches and their limits)
 
@@ -233,7 +233,10 @@ Rewrite an entry when its lesson changes; do not append updates.
   run per prime (guards h0 g0 s0 only: the 22 pivots are monomials): 14 h 08 and 27 h 33 at 161 GiB, 104-186 core-h
   ([[0ff527cf|(AX)(i) at stage 11 on h0 g0 s0 != 0 (M88)]], CLAIM mod 65521, 65519). The price of a parameter
   direction, measured once: line -> plane 60-90x in time and 20-40x in memory; plane -> volume 400-1000x in time
-  (node-dependent: the identical F4 run took 14 h on an EPYC 9474F, 28 h on a Xeon 8580) and 50x in memory. The guard
+  (node-dependent: the identical F4 run took 14 h on an EPYC 9474F, 28 h on a Xeon 8580) and 50x in memory. The price
+  depends on the system: on (AX0)(i)'s model-J chart AN (three parameters, weighted (3, 2, 4) with guard weight 16;
+  M106) line -> generic plane cost about 35x in wall time and plane -> volume 21x in CPU, 10x each in memory, and the
+  volume closed on the workstation in 3.5 min / 4.1 GB per prime. Measure plane -> volume per system. The guard
   plane h0 = 0 needs its own core (the h0 != 0 core's pivots carry h0): core60 on (0, g0, s0) leaves 70 rows in 14
   unknowns with monomial pivots (guards g0 s0), and a level-weighted plane closed locally in 2.5-4 min at 1.8 GB at
   both primes (the referee of M88, R11 I95; regenerated and rerun by a fresh checker:
@@ -248,8 +251,7 @@ Rewrite an entry when its lesson changes; do not append updates.
   interpolated to the plane, their finite residual closed by F4 on a curve (X38: h0 = 3 at stage 11, mod two 31-bit
   primes, about 100 core-h; K67).
 - Scope: locally msolve 0.11 and master, 3 GB, 65521 / 65519; stage-12 export of a plane > 3 GB (K31). On the cluster,
-  undecided: round 7's unsplit symbolic DRL runs (M25 AX, M27 AXP1: 22-24 h at up to 380 GB), M48's C10SYM chart AN
-  (DRL, 84000 s cap, 46 GB, F4 degree 21), E_T's forms (M70: the kernel and chart forms died at 3 GB on an s-line mod
+  undecided: round 7's unsplit symbolic DRL runs (M25 AX, M27 AXP1: 22-24 h at up to 380 GB), E_T's forms (M70: the kernel and chart forms died at 3 GB on an s-line mod
   43 in F4 degree 13-14; no weight vector covers every unknown; components through the known F_p-points of degree
   >= 126, [[29d8475f|E_T mod 43, 53: smooth points on components of degree >= 126 (M70)]]; on the cluster two lines no
   answer at 80000 s in F4 degree 13, 75-92 GB, the plane h = 23 mod 43 out of memory at 398 GB in F4 degree 36, the
@@ -257,7 +259,9 @@ Rewrite an entry when its lesson changes; do not append updates.
   weightings at 2.6 GB (scale 1-2, guard weight 1-8, jet weights) and three at 4.5 GB with `-m 300`, pairs still
   growing in weighted degree 20), ET0 in DRL (M70/ET_H0, 22 h; M88's generic line
   OOM at 190 GB after 10 h 52 where the weighted form took 340 s). Decided: M88's weighted stage-11 runs above (16-32
-  threads, `OMP_WAIT_POLICY=PASSIVE`, K89; the volume under DMTCP, Slurm peak 380 GiB, K82). Not tried: stage 10 on
+  threads, `OMP_WAIT_POLICY=PASSIVE`, K89; the volume under DMTCP, Slurm peak 380 GiB, K82); M48's C10SYM chart AN of
+  (AX0)(i), undecided in DRL on the cluster (84000 s cap, 46 GB, F4 degree 21), weighted on the workstation (master,
+  4 threads, 4.8 GB cap; M106, rerun by its referee; [[ec049f39|(AX0)(i), chart Q != 0, all (h, s, g_1)]]). Not tried: stage 10 on
   a plane in a weighted order on the cluster (CORE10; finite stages suffice for Theorem 1, X40 verdict 13); a fourth
   parameter direction (none exists in (i); (AX_p) is the candidate, at 230-460 days and ~9 TB if the factors stayed
   constant, heuristic; first calibrate the guard weight, R11 I93).
@@ -267,7 +271,8 @@ Rewrite an entry when its lesson changes; do not append updates.
   `swarm/M88/REVIEW.md` (verdicts 1-5, 11, Open ends 2); `rounds/R11/JOBS.md` (M88/W11H3, W11S2, W11ALL, ET0L);
   `swarm/X42/PRIOR_ART.md` Sec. 0, 5, `swarm/X42/REVIEW.md` (verdicts 1-5); added 2026-11-19 by the referee of M51;
   rewritten 2026-11-24 by the round-10 close review and 2026-11-26 by the referee of M88; E_T clauses by the short
-  referee of X42 (26 Nov)
+  referee of X42 (26 Nov); `swarm/M106/PRIOR_ART.md` Sec. 4, 6, `swarm/M106/REVIEW.md` (verdicts 3, 9): (AX0)(i)'s
+  chart AN and its price, by the referee of M106 (26 Nov)
 - Reopen if: the guard plane h0 = 0 at stage 11 fails to close at a second prime or on the cluster (I95), or ET0 does
   not close (then (i) on h0 = 0 rests on stage 11 alone); a fourth-parameter run is planned (price it on a line and a
   plane first, as here).

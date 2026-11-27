@@ -1,4 +1,4 @@
-Last updated 2026-11-26 21:42 by the referee of M105 (Claude Opus 5.5)
+Last updated 2026-11-26 22:02 by the referee of M106 (Claude Opus 5.5)
 
 # Knowledge base: methods and tools
 
@@ -21,18 +21,23 @@ formats: `qslib/README.md`.
   cluster did decide: CORE10 (3 min, 1.8 GB), M48's C10SYM chart B (3 parameters, 46 min, 15 GB), M52's split core,
   chart B (L = 0) on the (h0, g0)-plane (5-8 h, 84 GB, two primes; CLAIM, `swarm/M52/REVIEW.md` verdict 6; X37's first
   chart at stage 11, AX11R, gave no answer on the same plane in 23 h at 130 GB). The generic chart of both split cores
-  did not decide: M48's chart AN (three parameters) and M52's chart AN (two) gave no answer at msolve's 84000 s cap (46
-  and 75 GB, F4 degree 21 and 17; M52's used about 1.3 of its 32 cores at the end). Splitting on a pivot's non-unit
-  factor made the special chart cheap but left the generic fibre in the generic chart. Do not resubmit a generic chart
-  of a split core as it is; reformulate it (M52 `result.md` Sec. 6-8): in a weighted order (K70) M52's chart AN plane
-  gave `[1]` with msolve 0.11.0 at 65521 in 23 h and at 65519 in 37 h (111 GB; M61/IIA10W), and with msolve master
-  at both primes in 6-7 h (M84); cluster-result checked (`swarm/M84/REVIEW.md`, addenda 24-25 Nov). The same recipe
-  (monomial-pivot core, covering weighted order, master, `-m 300`, DMTCP) decided (AX)(i) at stage 11 with all three
-  parameters symbolic in one run per prime (14 h 08 / 27 h 33, 161 GiB; M88/W11ALL, checked; K63).
+  did not decide in DRL: M48's chart AN (three parameters) and M52's chart AN (two) gave no answer at msolve's 84000 s
+  cap (46 and 75 GB, F4 degree 21 and 17; M52's used about 1.3 of its 32 cores at the end). Splitting on a pivot's
+  non-unit factor made the special chart cheap but left the generic fibre in the generic chart. Do not resubmit a
+  generic chart of a split core as it is; reformulate it (M52 `result.md` Sec. 6-8). In a weighted order (K70) both
+  closed:
+  - M52's chart AN plane gave `[1]` with msolve 0.11.0 at 65521 in 23 h and at 65519 in 37 h (111 GB; M61/IIA10W),
+    and with msolve master at both primes in 6-7 h (M84); cluster-result checked (`swarm/M84/REVIEW.md`, addenda
+    24-25 Nov);
+  - M48's chart AN, the same input as C10SYM's, gave `[1]` at both primes on the workstation in 3.5 min and 4.1 GB
+    per prime (covering weights (3, 2, 4), guard weight 16, master, 4 cores; M106, checked by its referee).
+  The same recipe (monomial-pivot core, covering weighted order, master, `-m 300`, DMTCP) decided (AX)(i) at stage 11
+  with all three parameters symbolic in one run per prime (14 h 08 / 27 h 33, 161 GiB; M88/W11ALL, checked; K63).
 - Evidence: job logs. Source: JOBS files; referee cluster addenda; X35 `toric_equivalence.md`; M26, M27 `result.md`;
   `swarm/M48/REVIEW.md`, `swarm/M52/REVIEW.md`; `rounds/R10/JOBS.md`, `rounds/R11/JOBS.md` (M61/IIA10W, M84/MPLANE,
   M88/W11ALL); `swarm/M88/REVIEW.md` verdict 1; added 2026-11-18 (extraction from rounds 1-7); rewritten 2026-11-25 by
-  the cluster-result checker of M61/IIA10W 65519d; M88's run added 2026-11-26 by the referee of M88
+  the cluster-result checker of M61/IIA10W 65519d; M88's run added 2026-11-26 by the referee of M88; M48's chart AN
+  (weighted, `swarm/M106/PRIOR_ART.md`, `swarm/M106/REVIEW.md` verdict 3) added 2026-11-26 by the referee of M106
 - Reopen if: an F4 log shows convergence (degree stops growing, matrices shrink).
 
 ### K19. Formulation rules for exact parametric runs
@@ -114,11 +119,15 @@ formats: `qslib/README.md`.
     `chart.py --spec h0=a,g0=b` takes E0 = c0 instead of c4, and at (3747, 5) mod 65521 its "chart B" of the stage-9
     rows is `[1]` where the specialised plane chart (`--at`) has a point. Two charts cover only if they split on the
     same factor; check the printed factor of every chart that enters a coverage argument.
-- Scope: (AX0)(i), model J, stage 10; the split pitfall: M52's (ii-a) charts. The cost sits in h (h-degree up to 32): an h-line takes 30 s, an s-line 12-21 min
-  and 2 GB, and the full chart Q = 0 took 46 min and 15 GB on 32 cores.
-- Evidence: exact mod p (construction; the referee's rebuild is byte-identical); the `[1]`s are CLAIM; the split
-  pitfall observed. Source: M48 `j48.py`, `theorem.md`, `REVIEW.md`; `swarm/M52/REVIEW.md` verdict 2; added 2026-11-19
-  by the referee of M48; rewritten 2026-11-20 by the referee of M52
+- Scope: (AX0)(i), model J, stage 10; the split pitfall: M52's (ii-a) charts. In DRL the cost sits in h (h-degree up
+  to 32): an h-line takes 30 s, an s-line 12-21 min and 2 GB, the full chart Q = 0 took 46 min and 15 GB on 32 cores,
+  and the full chart Q != 0 gave no answer at 84000 s (46 GB). In a weighted order (K70: unknowns (3, 2, 4), guard
+  weight 16) the full charts took 13 s / 0.5 GB (Q = 0) and 3.5 min / 4.1 GB (Q != 0) on 4 cores, so that with the
+  native h = 0 core (25 s) the whole of (AX0)(i) mod p is a few minutes per prime on the workstation (M106).
+- Evidence: exact mod p (construction; the referee's rebuild is byte-identical, again on 26 Nov from the committed
+  tree); the `[1]`s are CLAIM. The split pitfall was observed. Source: M48 `j48.py`, `theorem.md`, `REVIEW.md`;
+  `swarm/M52/REVIEW.md` verdict 2; `swarm/M106/REVIEW.md` verdicts 1, 3, 7. Added 2026-11-19 by the referee of M48;
+  rewritten 2026-11-20 by the referee of M52; the weighted charts added 2026-11-26 by the referee of M106
 
 ### K61. Parameter coordinates adapted to the indicial table: whole planes with numeric pivots
 - Lesson: For (AX_p), take h^ = h0 + (p0 + l0)/2 and c0 = p0 + l0 (with g0, p0) as the parameters. At fixed
@@ -232,9 +241,14 @@ formats: `qslib/README.md`.
     says g = 1. The median unknown weight is not a rule: on 26 Nov's units it missed in both directions (M93's g0 edge:
     g = 1 best by 1.2x where the median is 3; X43's DRL units Bs, utT, vtT: g = 4 better by 1.9-2.2x where it is 1);
     g = 4 was within 1.7x of the best on all 19 objects where it ran, g = 1 out of memory or 1.9-20x slower on ten
-    (`swarm/M105/PRIOR_ART.md` Sec. 5). A line where g = 1 wins still had g = 4's largest matrix 7.6x smaller (the g0
-    edge): for a memory-bound plane send both forms. The request rule is drafted in `swarm/M105/result.md` Sec. 6 (the
-    user decides). When the plane decides something, also send the previous weighting. When the size of a gain
+    (`swarm/M105/PRIOR_ART.md` Sec. 5). A heavier weight can beat g = 4 where the lines cannot tell. On (AX0)(i)'s
+    model-J chart AN (M106; three parameters, covering vector (3, 2, 4)) g = 16 ran a generic plane in 30 CPU s
+    against g = 8's 79 and g = 4's 113 (3.8x), and it was the only weight whose volume fit 4.8 GB (g = 8 and 32 did
+    not). There the median rule's g = 3 was 10x slower than g = 8 on the plane s = 1, and the lines (seconds) could
+    not rank g = 4-16 (`swarm/M106/PRIOR_ART.md` Sec. 4, 8; `swarm/M106/REVIEW.md` verdict 9). A line where g = 1 wins
+    still had g = 4's largest matrix 7.6x smaller (the g0 edge): for a memory-bound plane send both forms. The request rule is `rules/CLUSTER.md`, "Weights" (the
+    user, 26 Nov: M105's draft with its referee's two changes, and `--guards 1,4,16` with a plane comparison for a run
+    that decides a statement). When the plane decides something, also send the previous weighting. When the size of a gain
     matters, run the variants in one job (one node, as M104/P1): node models differ by 1.6x and more.
   - On the cluster, weighting decided planes that DRL had not:
     - (ii-a)'s chart AN (K18): 0.11.0 at x2 g1 23-37 h / 111 GB; master at x2 g1 6-7 h / 183-185 GB; x2 g4 21 min /
@@ -242,6 +256,8 @@ formats: `qslib/README.md`.
     - The (AX0) stage-9 plane Z_0: M97 at x2 g1 about 2 h / 125 GiB, M104 at x2 g2 37 min / 47 GiB. The DRL forms
       were killed at 128 GB in degree 18.
     - W11ALL ((AX)(i) at stage 11, three parameters, W3 g1): 14 h 08 / 161 GiB at 65521 (M88).
+    - On the workstation, (AX0)(i)'s three-parameter chart AN (M48/C10SYM's input; DRL: no answer at 84000 s on 32
+      threads, 46 GB): (3, 2, 4) g16 in 3.5 min / 4.1 GB per prime on 4 cores (M106; checked by its referee).
     For a plane that must give `[1]`, submit the weighted form with or before the DRL one.
   - Solve mode (the points themselves) is not helped: the point count is multiplied by prod w_j over all substituted
     variables, so a zero-dimensional second route through a weighted form grows FGLM; M97's DRL solve-mode route died
@@ -260,7 +276,8 @@ formats: `qslib/README.md`.
   on 4 threads (ET0's generic line on 16). Three parameters (M105): the lines of M93's chart units nr2 k 3 and ni3 k 8
   (g = 4 2.2-2.3x less CPU, largest matrix 3.8-9x smaller; the referee reproduced both, ni3 on a second line); nr2 k 3's
   plane at zg^4 took 340 CPU s / 2.6 GB against the plain plane's 536 s / 5.2 GB on another node model (M93/GATE
-  30658145; a job-log reading). Not tried: g > 1 on the wall runs of R11 I93 and on ET0's plane (R11 I94); M93's g0
+  30658145; a job-log reading). Three parameters (M106): (AX0)(i)'s chart AN, its volume at (3, 2, 4) g = 8, 16, 32
+  (4.8 GB cap), its planes at g = 1-16 and its lines, both primes for the volume. Not tried: g > 1 on the wall runs of R11 I93 and on ET0's plane (R11 I94); M93's g0
   edge at zg^4 above 128G (R11 I100); a weighted parameter on a plane (on lines always worse). Singular is no
   substitute: on (i)'s h0 = 0 stage-11 lines, which msolve on the Kummer form decides in 2.4-6 s, `std` and `slimgb`
   in wp(level weights) without the substitution, and `std` in dp on msolve's own input, gave no answer in 25-58 min
@@ -273,7 +290,8 @@ formats: `qslib/README.md`.
   `rounds/R11/JOBS.md` (M61/IIA10W, M84/MPLANE, M97/Z0W, M88/W11ALL, M104/P1, P2, P3, ETL, M93/GATE);
   `swarm/M88/review/I95_CHECK.md`. Added 2026-11-19 by the referee of M60; rewritten 2026-11-25 by the referee of M61,
   2026-11-26 by the referee of M97 and 2026-11-26 by the referee of M104; controls and Singular 2026-11-26 by the I95
-  checker; calibration (qslib, g = 4 by default) and three parameters 2026-11-26 by the referee of M105.
+  checker; calibration (qslib, g = 4 by default) and three parameters 2026-11-26 by the referee of M105; (AX0)(i)'s
+  volume and g = 16 2026-11-26 by the referee of M106 (`swarm/M106/PRIOR_ART.md`, `REVIEW.md`).
 - Reopen if: a plane whose line said WEIGHTED runs faster at g = 1, or one whose line said PLAIN runs faster at g = 4
   (M93's s0 and ni3 pairs are the next tests); a row or profile statistic that predicts g (ET0 and M93's g0 edge are
   the cases to explain, R11 U41); a formulation removes the second parameter's cost (K65/K67).

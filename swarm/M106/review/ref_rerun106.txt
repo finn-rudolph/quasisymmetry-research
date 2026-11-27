@@ -1,0 +1,66 @@
+Last updated 2026-11-26 22:02 by the referee of M106 (Claude Opus 5.5)
+# Referee of M106: reruns on the COMMITTED tree (HEAD 04ef1acd, exported with git archive into <scratch>/head:
+# qslib, swarm/**/*.py, swarm/M48, swarm/M106, swarm/M88/cluster, swarm/M104; the working tree's qslib changes of
+# M105 not used). Every run through swarm/sw run M106 (cores 4-7), one heavy run at a time, 26 Nov 21:27-21:54.
+# <scratch> = the referee's scratch directory (outside the repository). ref_wrap.py / ref_wrap_in.py print
+# QSLIB_USED: every run below imported <scratch>/head/qslib (the committed qslib).
+
+## 1. Inputs (gen106.py from the archive, --full 1, chart AN and B; core rebuilt from git, no cache; 24 s each)
+swarm/sw run M106 ref_wrap.py <scratch>/head/swarm/M106/gen106.py --prime P --out <scratch>/gen/pP --full 1 --chart AN|B
+core: built, 17 polys, guards ['g1', 'h', 's'], 0 non-monomial pivots (both primes)
+chart: pivot eq 7 (170 terms), var k3v1, monomial part [('g1', 1), ('h', 3)], Q factors 1, Q degrees k3v3 2, h 2, s 3, g1 1 (both primes)
+WROTE AN3_65521.ms polys=18 bytes=1766212 sha256=14e4d06d7f85fa410fa65e5d6266b707aad54b6a220c6168227ef067d8bd52b3
+WROTE B3_65521.ms  polys=19 bytes=1765960 sha256=6b25c452f2f562f0cbe8db8f5a29230c142a808bb8d5c92a530def26f899df17
+WROTE AN3_65519.ms polys=18 bytes=1766072 sha256=00e04aa1f2e1ca4a3bcf9abfd6e8f1542de0168e155c480998af0c10d0447da3
+WROTE B3_65519.ms  polys=19 bytes=1765820 sha256=5250f2ec092454ac460c4b6c3e2b4f64100630d187fb34d129dda294f6f450c3
+= C10SYM's four inputs (swarm/M48/REVIEW.md, Addendum 2026-11-20, lines 227-230) and M106's runs/inputs106.txt.
+
+## 2. Decisive runs, committed qslib (run106.py from the archive; master fec8226f..., -g 2 -l 44 -m 300 -t 4)
+SW_MEM_GB=5 swarm/sw run M106 ref_wrap.py <scratch>/head/swarm/M106/run106.py <AN3_P or B3_P> --par h,s,g1 --guard zg0
+    --w k3v1=3,k3v3=2,k4v4=4 --variant k=1,g=16 --cap 4.8 (B: 2.6) --timeout 1200 (B: 600)
+weighted file sha256 (written by the committed qslib)                      answer  wall     CPU   peak     F4
+AN 65521 937967b93e91affa2112f4804c351cb967b927757b47a3b9a9314334086892aa   UNIT    208.1 s  627 s 4.07 GB  deg 34, 1700 rounds, largest 51074 x 92583
+AN 65519 74aa4a849991bc5731fc244ae0ffcf6819691b9b3468174cef9684c7e6133c54   UNIT    205.4 s  619 s 4.07 GB  deg 34, 1700 rounds, largest 51059 x 92568
+B  65521 9c787f3ea47df7a6c72d89c94bfdf316aa514138141cee06ff756f2beeb46d13   UNIT     12.8 s   33 s 0.49 GB  deg 31, 1468 rounds, largest 35130 x 45971
+B  65519 27a8fdd75f7a0aaa55ec24dd627685633dc1afd88215dd80b68d87d9be7380bd   UNIT     12.7 s   33 s 0.49 GB  deg 31, 1468 rounds, largest 35130 x 45971
+= M106's hashes (runs/inputs106.txt). Answer files: "length of basis: 1 element", "[1]:".
+
+## 3. Without qslib: the referee's own Kummer writer + msolve run directly
+swarm/sw run M106 ref_textkummer.py AN3_P.ms AN3_P_txt_g16.ms k3v1=3,k3v3=2,k4v4=4,zg0=16   (token-level, own code)
+  65521: sha256 b7f8e83b5a2e64eb62597477ea439fee58403d190b60c0118700e70c4f147b3f (terms in the plain file's order)
+  65519: sha256 f3fb34b439929d6863d395ac58694fed950a205d9f68f2311ee4c8ad96502929
+SW_MEM_GB=5 swarm/sw run M106 ref_direct.py <scratch>/head AN3_P_txt_g16.ms 1200   (committed qslib's linter only)
+  65521: lint OK; msolve -t 4 -g 2 -l 44 -m 300 -v 2: rc 0, wall 211.3 s, CPU 640 s, peak 4.07 GB, [1]
+  65519: lint OK; rc 0, wall 205.9 s, CPU 624 s, peak 4.07 GB, [1]
+
+## 4. Kummer files (kumcheck106.py, its own parser, standard library)
+plain AN3_65521 -> 937967b9 at (3,2,4,16): 66094 terms, KUMMER OK;  own file b7f8e83b = 937967b9 as polynomials (weights 1): OK
+plain AN3_65519 -> 74aa4a84: 66092 terms, OK;                        own file f3fb34b4 = 74aa4a84 as polynomials: OK
+plain B3_65521 -> 9c787f3e: 66087 terms, OK;  plain B3_65519 -> 27a8fdd7: 66085 terms, OK
+fault injection: AN3_65521 -> 937967b9 checked at zg0=8: MISMATCH in polynomial 17 (the guard row), KUMMER FAILED
+
+## 5. The guard plane h = 0 at 65519 (M48 result #6; M48's referee had reproduced 65521 only)
+swarm/sw run M106 ref_wrap_in.py <scratch>/head swarm/M48/core.py --stage 10 --h 0 --s sym --prime 65519 --tag ref_h0_65519
+  57 equations, 11 unknowns, guards ['g1', 's'], 4 s; pivots, guards, order, degrees, term counts identical to
+  swarm/M48/runs/h0_10_p65519.json (M48's own build)
+swarm/sw run M106 ref_wrap_in.py <scratch>/head swarm/M48/chart.py --core ref_h0_65519 --chart native --linalg 44 --pairs 300 --threads 4
+  guard s*g1; input 919834 bytes, sha256 3a9c54ab25dbe188...; answer unit ("Grobner basis has a single element / No
+  solution"), 25.6 s, 389 MB (M48: 163 s on 2 threads, 386 MB; M48 recorded no hash for this input)
+
+## 6. Positive controls (ctl106.py from the archive; mod 101, -l 2, 2 threads; gen106.py --prime 101 --stage 9|10 --point ...)
+point0_L9_101.ms: plain vdim 1 | weighted vdim 384 (sha256 - / 8e05689bd577)    (h, s) = (91, 1)
+point1_L9_101.ms: plain vdim 1 | weighted vdim 384 (sha256 - / 2040ad397ce6)    (68, 8)
+point2_L9_101.ms: plain vdim 1 | weighted vdim 384 (sha256 - / 168c1d63cff1)    (23, 5)
+point0_L10_101.ms: plain [1] | weighted [1] (sha256 - / 9706bcdd49a9)
+point1_L10_101.ms: plain [1] | weighted [1] (sha256 - / 2e4e670ac782)
+point2_L10_101.ms: plain [1] | weighted [1] (sha256 - / 9ceab979d476)
+(identical to M106's runs/first_test106.txt, weighted hashes included)
+Extra control tried, UNFINISHED (not a result): the stage-9 chart AN with (h, s, g1) symbolic (gen106.py --stage 9
+--full 1, sha256 dd1694df...; it must come out non-unit on the stage-9 curve), -l 2, 2.6 GB cap:
+  weighted (3,2,4) g16: unfinished at 2.6 GB after 67 s (F4 degree 38); plain DRL: unfinished at 2.6 GB after 216 s
+  (degree 19). As K70 says, a non-unit control over a curve needs DRL and more memory than this workstation's share.
+
+## 7. X44's check of kappa_6 = 30 g'(x0) (rounds/R11/strategy/simple_zero.py)
+swarm/sw run M106 rounds/R11/strategy/simple_zero.py   (21:36, 1.4 s): output identical to simple_zero.txt
+  (ranks 10 and 13, 84 coordinate polynomials match M40 at 65521 and 65519, 30 g'(0) - kappa_6 = 0 over Q)
+Second route: swarm/M106/review/ref_g1_x0q.py, output ref_g1_x0q.txt.

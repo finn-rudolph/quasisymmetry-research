@@ -1,0 +1,9 @@
+# 2026-11-26 21:54 referee of M106: swarm/sw run M106 swarm/M106/review/ref_g1_x0q.py
+chi coefficients of degrees 1..5: 55 (free from X0 + harmonic extension); 0.1 s
+chi through degree 2 (the normal form): {(0, 0, 1): 1, (1, 1, 0): ph, (1, 0, 1): 1}
+W(0) = 2*pg
+d_x W(0) (g symbolic) = -2*(12*e3_0 - 4*e3_2 - 6*e3_3*pg + 8*e3_3*ph - 8*e3_3*ps + 3*pg**2*ph - 11*pg*ph**2 + 4*pg*ph*ps - 8*pg + 4*ph**3 - 4*ph**2*ps)
+g'(x0) = d_x W(0)/2 at g = 0: -12*e3_0 + 4*e3_2 - 8*e3_3*ph + 8*e3_3*ps - 4*ph**3 + 4*ph**2*ps ; coordinates of level >= 5 in it: []
+30 g'(x0) - kappa_6 = 0
+RESULT: kappa_6 = 30 g'(x0) = 15 d_x W(0) at g = 0, exactly over Q, all kernel coordinates free (0.2 s)
+# exit status 0

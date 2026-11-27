@@ -115,3 +115,12 @@ On these routes the chance of finishing both missing parts of Theorem 1 is bound
 - Set aside the direct K67 campaign at the measured certificate size, the raw three-parameter stage-10 campaign and higher-stage retries without a changed degree or coverage estimate.
 - End the original M93 $g$-edge formulation at its measured limit. Further effort there should resolve poles or lower the thick-boundary order. The assumed real rank bound, the integral dictionary and the remaining mixed corners each need evidence.
 - Keep broad pressure volumes, general-vacuum atlases, deformation searches around already regular seeds and the periodic-axis route off the current launch list. The bounded pilots in §3 give a point at which to reconsider each scientific direction.
+
+## Notes after the assessment (orchestrator, 26 Nov 22:03)
+
+- Sec. 3, A0: M106's check decided the model-J chart AN (Q != 0) at both primes in minutes (covering weights (3, 2, 4),
+  guard weight 16), so (AX0)(i) at stage 10 holds mod 65521 and 65519 on all s g_1 != 0 in model J (new part fact
+  ec049f39; ea4faafd's new CLAIM entry; refereed in `swarm/M106/REVIEW.md`). Theorem A0 now waits only on (AX0)(i)
+  over Q (R11 I101). The calibration and the 48 h job priced in Sec. 3 are not needed.
+- Sec. 5: kappa_6 = 30 g'(x0) is ACCEPTED as exact over Q (M106's referee, verdict 10, by an independent route through
+  M65's Q-lift); the identification "g'(x0) = d_x W(0)/2" is a convention of the normal form, not the field definition.
