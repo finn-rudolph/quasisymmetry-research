@@ -1,0 +1,10 @@
+Last updated 2026-11-27 02:09 by X45
+stage 9 (0,4,1) P5 quotient 17521 remainder terms 0
+F3 P5 quotient 0 remainder terms 0
+F4 P5 quotient 54111*ph + 16942*ps remainder terms 0
+P5 pivot equals transported kappa times 16387
+native e5_1 numerator at g=0 185 terms. Remainder modulo P5: 229
+EC9 then slopes and P5 [(1313, 18), (644, 16), (1218, 19), (398, 15), (186, 12), (42, 7), (0, -1), (63, 8), (42, 7)]
+projections [((1, 2, 3, 0, 1, 5, 4), [(42, 1)]), ((1, 2, 3, 0, 1, 6, 5), [(2, 1), (42, 1)]), ((1, 2, 3, 0, 1, 5, 4), [(42, 1)])]
+input 2cb5063ac7844135f177dc9a722cd541885e757685e02e27aa3b339b96ab2fbb 98281
+[sw] 67 min since your last sync: update swarm/X45/NOTES.md, then run  swarm/sw sync X45 <TAG> "..."

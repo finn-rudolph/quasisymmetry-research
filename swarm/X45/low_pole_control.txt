@@ -1,0 +1,6 @@
+Last updated 2026-11-27 02:09 by X45
+EC9 then slopes and P5 [(163, 8), (66, 7), (113, 8), (52, 6), (31, 5), (14, 3), (0, -1), (14, 3), (14, 3)]
+projections [((1, 2, 3, 0, 1), [(14, 1)]), ((1, 2, 3, 0, 1), [(14, 1)]), ((1, 2, 3, 0, 1), [(14, 1)])]
+input 60ddf2052bacea0567fdab2bba17d31bebf4b39327373321d16d4890cdb597fa 8496
+UNIT (g2, 1 elements); input sha256 60ddf2052bacea05; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.39 GB 0
+[sw] 66 min since your last sync: update swarm/X45/NOTES.md, then run  swarm/sw sync X45 <TAG> "..."

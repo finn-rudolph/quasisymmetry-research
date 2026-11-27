@@ -1,4 +1,4 @@
-Last updated 2026-11-26 22:57 by X45
+Last updated 2026-11-27 02:11 by X45
 
 # A valuation obstruction at the g = 0 edge
 
@@ -80,5 +80,7 @@ Define B_i=(df_i·k₀')/(30g). These are integral polynomials because [g⁰]δ_
 Since β is a unit, T is integral, and res(U)res(P₅)=0. The first four equations reduce simply by g=0, including J_i|₀=[g²]δ_i+α_i X|₀. On κ≠0 one may replace res(U) by −30C/res(κ), so the four C corrections have sign +C J_i/κ. The fifth equation determines res(T); if res(U)≠0 it determines res(P₅/g)=res(T/U). It imposes no further residue equation on the other coordinates when T is eliminated as a free variable. A further-order lifting obstruction could add conditions.
 
 On κ a unit the first exclusion proved v(g²t)≤0. Its integrality gives equality, hence U is a unit, v(gt)=−v(g) and P₅=gT/U. This proves the statement. All limiting equations are necessary. No lift of any residue point has been inferred.
+
+**Corollary using the one-prime wall tests.** Under the same assumptions except for the unit requirement on κ, every bounded-low candidate at unit h,s has both κ and W₂ in the maximal ideal. Here W₂ is the quadratic coefficient of W along the symmetry line. If κ is a unit then P₅∈m by the theorem, and WALLPK excludes the residue system. If κ∈m and W₂ is a unit then res(U)res(P₅)=0 splits the residue into the KU and KP systems. Both are empty at 65521. The three unit results, engines, and hashes are given in strata.md under R1 and R2. The corollary has CLAIM grade at 65521.
 
 **Reproduction.** From the repository root run each of rows_q.py, audit.py, rank.py and rank_intrinsic.py using `swarm/sw run X45 swarm/X45/<file>` in that order. The first creates the ignored rational cache; audit.txt, rank.txt and rank_intrinsic.txt contain the small outputs. The previous grade for Z₀ is retained. The present proof and new exact calculations await lane review.
