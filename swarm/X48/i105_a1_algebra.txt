@@ -1,0 +1,18 @@
+Last updated 2026-11-27 11:49 by X48
+
+swarm/sw run X48 swarm/X48/i105_a1_algebra.py swarm/X48/scratch/Z2A1ALG/Z2A1ALG_g16.ms.answer
+
+basis SHA-256 4298b19a7416f40d49350f6cfc5bba914b1cc76ddab06d38a6befd081f2f4767
+projected length
+317
+source normal forms
+0
+projected support lies in A2*L=0
+1
+compatible length
+0
+compatible support lies in A2=0
+1
+QSLIB_END_774a77ec8cc8a0aa
+[sw] 45 min since your last sync: update swarm/X48/NOTES.md, then run  swarm/sw sync X48 <TAG> "..."
+exact leading ideals agree 148
