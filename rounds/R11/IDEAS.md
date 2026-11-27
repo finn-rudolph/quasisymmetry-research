@@ -1,4 +1,4 @@
-Last updated 2026-11-26 23:39 by the orchestrator (Claude Opus 5.5): I102 walled (X46's check); I103, U44 new
+Last updated 2026-11-27 00:16 by the short referee of X46 (Claude Opus 5.5): I102 refereed (walled, heuristic); I103, U44 checked
 
 # Round 11: ideas and unexplained regularities
 
@@ -361,26 +361,35 @@ I71 are open ends of a round-10 referee that had no entry. New ideas start at I7
 - First test: the odd system of (AX_p) at invariant stage-9 jets on one profile slice where the vacuum rule is known:
   does the analogue of the level-8 block and of S v = L F exist, and with which correction terms in the profile
   parameters?
-- State: **walled for its payoff by a count; the identity itself untested** (X46's prior-art check, 26 Nov,
-  `swarm/X46/PRIOR_ART.md`, unrefereed): pressure adds only even unknowns, so no stage has both a finite even cover and
-  a square odd system; the container is either all of the parameters (stage 9) or expected empty (stage 10, odd
-  cokernel >= 7). Nothing in A_p moves. Not to be carried over; X46's narrowed brief (odd sector, pressure Lemma 1 and
-  Theorem 2) is on file if A_p's footing is wanted.
+- State: **did not work: walled for its payoff by a count (heuristic); the identity itself untested** (X46's
+  prior-art check, refereed in `swarm/X46/REVIEW.md` verdicts 1-5). Pressure adds only even unknowns at the crossing
+  (67e22ac9, accepted in outline). A container localises only where f < k < f + d (f: even fibre over the d
+  parameters, k: odd cokernel); with pressure stage 9 has f = 4 (the tails; the container is dominant) and stage 10
+  has k >= 7 > 5 (expected empty). Nothing in A_p moves. One condition is open: generic Pi10^p = 0 (it follows if
+  rank C10^p = 33; it needs the pressure odd engine). The pressure Lemma 1 has vacuum's form, v_P + v_u = g0 s0
+  (6770bf8b, the referee's exact computation), so v^p vanishes nowhere on (i)'s scope.
+  Not to be carried over; X46's narrowed brief is on file if A_p's footing is wanted, with its item 4 (the odd ranks)
+  first (REVIEW verdict 10). K10.
 
 ### I103. Do the profile directions (c0, p0) stay cheap at stage 11? (source: `swarm/X46/PRIOR_ART.md` Sec. 8)
 
 - Source: X46's prior-art check (26 Nov), entered by the orchestrator.
 - Idea: the real lever on A_p's parameter count is the profile directions, not re-centring. At stage 10 they are cheap
-  (Observation P, K61: whole (c0, p0)-planes in 30 s); M47's stage-11 c0-line (msolve 0.11, native) gave no answer in
-  20000 s at 36-103 GB. `rounds/R11/STRATEGY.md` Sec. 3 prices a fourth direction by transplanting M88's cost.
+  (Observation P, K61: whole (c0, p0)-planes in 30 s); M47's stage-11 lines (I11c on c0, I11s on s0 in chart form;
+  msolve 0.11) gave no answer in 20000 s (36 and 103 GB). `rounds/R11/STRATEGY.md` Sec. 3 prices a fourth direction by
+  transplanting M88's cost.
 - First test: one stage-11 (i) (c0, p0)-plane at a generic (hh, g0, s0) with msolve master and weights, against the
   same plane's (hh, s0) twin. A pricing question, not a structural one.
-- State: open (26 Nov). Carry over only if A_p is taken up.
+- State: open (26 Nov; pointers checked by X46's referee, `swarm/X46/REVIEW.md` verdict 11). Carry over only if A_p
+  is taken up.
 
-### U44. With pressure, the stage-11 obstruction count of (i) (11) equals the vacuum odd cokernel at stage 10 (11) (source: `swarm/X46/PRIOR_ART.md` Sec. 3.3, 8)
+### U44. With pressure, the stage-11 obstruction increment of (i) (11) equals the vacuum odd cokernel at stage 10 (11) (source: `swarm/X46/PRIOR_ART.md` Sec. 3.3, 8)
 
-- Both of M100's stage-11 margins (6, 8) follow from it; in vacuum the two numbers differ by one (12 against 11). The
-  tails absorb exactly the stage-10 obstructions (5 -> 4 -> 0).
+- The stage-11 increment of R - r_c is 11 both for (i) and for the (ii-a) first target (M100: 11, and 12 - 1); it equals
+  vacuum's coker C10 (11, M74, CLAIM). Vacuum's own stage-11 increment at a fixed stage-10 fibre is 12. With the
+  profile 2-jet fixed the pressure increment is 12 too; the tails absorb exactly the stage-10 obstructions
+  (5 -> 4 -> 0). Counts CLAIM, three primes (`swarm/X46/REVIEW.md` verdicts 3, 11). PRIOR_ART's "both of M100's
+  stage-11 margins follow from it" is numerology.
 - State: unexplained. Understanding only; not to be carried over unless A_p is taken up.
 
 ### I99. Prune M93's h0 -> 0 boundary with the plane fact d8c90967, in raw coordinates (source: `rounds/R11/STRATEGY.md` Sec. 5, X44)

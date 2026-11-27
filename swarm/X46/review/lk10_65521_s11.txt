@@ -1,0 +1,23 @@
+# swarm/sw run X46 swarm/X46/prior/lk10.py 65521 11 9 10 11   (referee of X46, 27 Nov; about 40 s)
+VACUUM: p = 65521, seed 11, params (h0, g0, s0, p0, l0) = [14023, 63313, 35220, 0, 0]
+  stage 9: 9 new rows; new unknowns a6,s5,nr6,ni6: rank 3 -> LK dim 6; + lower tails -: rank 3; + all lower unknowns: rank 9
+    fibre of stage 8 (tails fixed): dim 6; stage-9 rows on new unknowns + fibre: rank 9 -> obstruction space dim 0
+    fibre of stage 8 (tails free): dim 6; stage-9 rows on new unknowns + fibre: rank 9 -> obstruction space dim 0
+  stage 10: 9 new rows; new unknowns a7,s6,nr7,ni7: rank 3 -> LK dim 6; + lower tails -: rank 3; + all lower unknowns: rank 9
+    fibre of stage 9 (tails fixed): dim 1; stage-10 rows on new unknowns + fibre: rank 4 -> obstruction space dim 5
+    fibre of stage 9 (tails free): dim 1; stage-10 rows on new unknowns + fibre: rank 4 -> obstruction space dim 5
+  stage 11: 16 new rows; new unknowns a8,s7,nr8,ni8: rank 3 -> LK dim 13; + lower tails -: rank 3; + all lower unknowns: rank 16
+    fibre of stage 10 (tails fixed): dim 1; stage-11 rows on new unknowns + fibre: rank 4 -> obstruction space dim 12
+    fibre of stage 10 (tails free): dim 1; stage-11 rows on new unknowns + fibre: rank 4 -> obstruction space dim 12
+pressure: p = 65521, seed 11, params (h0, g0, s0, p0, l0) = [26358, 63313, 35220, 22326, 18525]
+  stage 9: 9 new rows; new unknowns a6,s5,nr6,ni6: rank 3 -> LK dim 6; + lower tails p1,p2,l1,l2: rank 7; + all lower unknowns: rank 9
+    fibre of stage 8 (tails fixed): dim 6; stage-9 rows on new unknowns + fibre: rank 9 -> obstruction space dim 0
+    fibre of stage 8 (tails free): dim 10; stage-9 rows on new unknowns + fibre: rank 9 -> obstruction space dim 0
+  stage 10: 9 new rows; new unknowns a7,s6,nr7,ni7,p3,l3: rank 4 -> LK dim 5; + lower tails p1,p2,l1,l2: rank 8; + all lower unknowns: rank 9
+    fibre of stage 9 (tails fixed): dim 1; stage-10 rows on new unknowns + fibre: rank 5 -> obstruction space dim 4
+    fibre of stage 9 (tails free): dim 5; stage-10 rows on new unknowns + fibre: rank 9 -> obstruction space dim 0
+    vacuum-type new unknowns alone: rank 3; the tails p3,l3 add 1
+  stage 11: 16 new rows; new unknowns a8,s7,nr8,ni8: rank 3 -> LK dim 13; + lower tails p1,p2,p3,l1,l2,l3: rank 9; + all lower unknowns: rank 16
+    fibre of stage 10 (tails fixed): dim 1; stage-11 rows on new unknowns + fibre: rank 4 -> obstruction space dim 12
+    fibre of stage 10 (tails free): dim 2; stage-11 rows on new unknowns + fibre: rank 5 -> obstruction space dim 11
+EXIT 0

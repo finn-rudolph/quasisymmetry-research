@@ -1,4 +1,4 @@
-Last updated 2026-11-26 22:02 by the referee of M106 (Claude Opus 5.5)
+Last updated 2026-11-27 00:16 by the short referee of X46 (Claude Opus 5.5)
 
 # Knowledge base: ledger of attempts per open statement
 
@@ -622,6 +622,15 @@ Statement: [[5120c321|(AX_p)]]; [[190c9e49|Theorem A_p]] needs it; it contains v
   (ii-a) generator without the level-10 rows (I90). The odd sector has no pressure engine (about 1000-1200 lines).
   Scope: counts CLAIM at stages 4-14, the reading heuristic ([[028c727c|(AX_p) expected-dimension count, even sector
   (M100)]]). `swarm/M100/result.md`, `swarm/M100/REVIEW.md`.
+- X46 (round 11, prior-art check, no lane; R11 I102): M96's re-centring container ported to pressure. Stopped: walled
+  for its payoff by a count. The odd sector keeps vacuum's shape ([[67e22ac9|Odd sector of the pressure jet system at
+  the crossing has vacuum's shape (X46 check)]], accepted in outline), the tails p1, l1, p2, l2 make the stage-9
+  container dominant, and stage 10's odd cokernel is >= 7 against five parameters (expected empty). The tails absorb
+  the stage-10 obstructions 5 -> 4 -> 0 (CLAIM, three primes). The referee found the pressure Lemma 1 in vacuum form
+  ([[6770bf8b|Velocity of the odd second jet with pressure: M40's Lemma 1 in vacuum form (X46 referee)]], exact, one
+  engine): v^p != 0 on (i)'s scope. Untested: the pressure odd ranks (generic Pi10^p = 0 is the open condition);
+  Theorem 2_p not written. Scope: (i), (ii-a) first target; heuristic (K10).
+  `swarm/X46/PRIOR_ART.md`, `swarm/X46/REVIEW.md`.
 - Not covered at all: W = 0 crossings and C(p_axis) = 0 with pressure. Over Q: nothing.
 
 ## (AXG'_10), (AXG_10), (A*_10): axis points without stellarator symmetry, stage 10

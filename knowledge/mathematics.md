@@ -1,4 +1,4 @@
-Last updated 2026-11-26 22:02 by the referee of M106 (Claude Opus 5.5)
+Last updated 2026-11-27 00:16 by the short referee of X46 (Claude Opus 5.5)
 
 # Knowledge base: mathematics (approaches and their limits)
 
@@ -439,16 +439,37 @@ Rewrite an entry when its lesson changes; do not append updates.
 
 ## Constructions, closed lines, near-axis
 
-### K10. Porting vacuum statements to pressure
-- Lesson: With pressure the conclusion is axisymmetry, not nonexistence; two-generation finite type fails with free
-  profiles; isodynamic jets satisfy the conditions to high order. Before a cluster campaign on a ported statement,
-  search for exact low-stage counterexamples and add an isodynamic guard.
-- Scope: X36 (exact counterexamples to (B_p) below stage 9 and to vacuum-form (R*_p) at stage 14), X24. Not needed
-  for (AX_p): an isodynamic jet has F = F(psi), so F'(x0) = 0 at the crossing (a = 0) and K(x0) = F'(x0)/(2F) = 0,
-  which its normalisation K(x0) = 1 excludes (Theorem A_p assumes F'(x0) != 0; proved, one line, M100 REVIEW
-  verdict 11).
-- Evidence: exact over Q. Source: X24, X32, X36 `result.md`; M24 Lemma 1G; `swarm/M100/REVIEW.md` (verdict 11); added
-  2026-11-18 (extraction from rounds 1-7); rewritten 2026-11-26 by the referee of M100
+### K10. Porting vacuum statements and mechanisms to pressure
+- Lesson:
+  - Statements: with pressure the conclusion is axisymmetry, not nonexistence; two-generation finite type fails with
+    free profiles; isodynamic jets satisfy the conditions to high order. Before a cluster campaign on a ported
+    statement, search for exact low-stage counterexamples and add an isodynamic guard.
+  - Mechanisms at the crossing: the odd sector keeps vacuum's shape and the profiles enter only through even
+    coordinates ([[67e22ac9|Odd sector of the pressure jet system at the crossing has vacuum's shape (X46 check)]]),
+    but the even side moves: the profile tails p1, l1, p2, l2 enter below stage 10. M96's re-centring container
+    localises only at a stage where f < k < f + d (f: fibre of the even cover over the d parameters; k: the odd
+    cokernel, read as a codimension where Pi = 0 generically); in vacuum that is stage 9 (f = 0, k = 2, d = 3: the
+    curve E_T). With pressure stage 9 has f = 4 (the container is dominant) and stage 10 has k >= 7 > d = 5 (expected
+    empty). So the Cramer rule gives (AX_p) no container and no fewer parameters: do not launch it to lower A_p's
+    price. Even in vacuum the container did not make (i) cheaper (K63, K71).
+- Scope: statements: X36 (exact counterexamples to (B_p) below stage 9 and to vacuum-form (R*_p) at stage 14), X24.
+  Not needed for (AX_p): an isodynamic jet has F = F(psi), so F'(x0) = 0 at the crossing (a = 0) and
+  K(x0) = F'(x0)/(2F) = 0, which its normalisation K(x0) = 1 excludes (Theorem A_p assumes F'(x0) != 0; proved, one
+  line, M100 REVIEW verdict 11). Mechanisms: R11 I102 for (i) and the (ii-a) first target (chart B and (ii-b) have
+  v = 0, so re-centring is silent there). For a fixed profile 2-jet a stage-9 container of dimension 3 exists, but no statement of the
+  project fixes the profile, and stage 10 fails there on a curve anyway. The pressure Lemma 1 has vacuum's form
+  (v_P + v_u = g0 s0, so v^p != 0 on (i)'s scope; [[6770bf8b|Velocity of the odd second jet with pressure: M40's
+  Lemma 1 in vacuum form (X46 referee)]], exact, one engine). Not shown: the pressure odd ranks (no engine), generic
+  Pi10^p = 0 (it follows if rank C10^p = 33, vacuum's value), the pressure Theorem 2 (not written; M40's proof
+  transfers).
+- Evidence: statements exact over Q. Mechanisms: heuristic count; the shape is accepted in outline (from M19's Lemma
+  1), the tail counts CLAIM (mod p at three primes, pcross over dual numbers), the pressure Lemma 1 exact (sympy, the
+  referee's own). Source: X24, X32, X36 `result.md`; M24 Lemma 1G; `swarm/M100/REVIEW.md` (verdict 11);
+  `swarm/X46/PRIOR_ART.md`, `swarm/X46/REVIEW.md` (verdicts 1-5, 12); added
+  2026-11-18 (extraction from rounds 1-7); rewritten 2026-11-26 by the referee of M100 and 2026-11-27 by the referee
+  of X46
+- Reopen if: a pressure odd engine shows generic Pi10^p != 0 (rank C10^p >= 34 with rank M10^p <= rank C10^p + 1, so
+  that E_10 has codimension <= 1).
 
 ### K11. Near-axis expansions: floors and orders
 - Lesson: Exact vacuum fields optimised near precise QA stall at a floor scaling with the minor radius (about rho^3 to

@@ -1,0 +1,21 @@
+# swarm/sw run X46 swarm/X46/review/lemma1p_check.py --vac   (referee of X46, 27 Nov; 25 s, sympy, exact)
+VACUUM (P0 = l0 = 0): level <= 3 equations 21, level-3 unknowns 28, free 8: [b1_4, b1_5, b2_4, b2_5, p3, p6, p8, p9]
+grad u(0) = [[0, -T + c, 1], [-T - a, 0, 0], [-1, 0, 0]]
+dictionary: h = -T, g = -2*c, s = -T - a/2 + c/2, q = d_xx u_z(0) = -2*T**2 - 2*T*a - 2*b2_5 + 2
+kappa(0) = 1, n(0) = [[1, 0, 0]], P(0) = 0, s1(0) = 0, |B|'(0) = 0, kappa'(0) = 0
+P'(0)        = -2*(-T**2 + T*c + b2_5 - 1)
+s1'(0)       = -2*T**2 + 4*T*c + a*c + 2*b2_5 - c**2 - 2
+P' + s1'     = c*(2*T + a - c)
+P' - (q + 4hs)        = 0
+s1' - (-q + (g-4h)s)  = 0
+P' + s1' - g s        = 0
+W(0)                  = -4*c
+W(0) - 2 g            = 0
+W(0) - 2 (g + c0)     = 0
+P' + s1' - (W(0)/2) s = 0
+q_v = d_xx v_z(0)     = -2*(T**2 + T*a + b2_5 - 1)    (q_v - q = 0 )
+P'  - (q_v + 4 h s)                        OK
+s1' - (-q_v + (g0 - 4h) s), g0 = W(0)/2    OK
+P' + s1' - g0 s                            OK
+LEMMA 1 IN VACUUM FORM: ALL OK
+EXIT 0

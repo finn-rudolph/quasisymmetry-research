@@ -1,4 +1,4 @@
-Last updated 2026-11-26 22:02 by the referee of M106 (Claude Opus 5.5)
+Last updated 2026-11-27 00:16 by the short referee of X46 (Claude Opus 5.5)
 
 # Knowledge reviews
 
@@ -835,3 +835,13 @@ kappa_6 = 30 g'(x0) (`swarm/M106/REVIEW.md`; item 2 is its verdict 10). One row 
 | K63 | M | lesson: the price per parameter direction depends on the system (35x, 21x on (AX0)(i)'s chart AN); scope: C10SYM's chart AN from "undecided" to "decided"; source; index line | verdicts 3, 9; Errors 1 |
 | K70 | T | which g to send: a heavier g can beat g = 4 where lines cannot rank (g = 16 on M106's plane and volume); the decided runs: (AX0)(i)'s chart AN on the workstation; scope: three parameters (M106); source; index line | verdict 9 |
 | attempts.md | A | (AX0)(i): M97's line (kappa_6 exact, models on slices), new lines for M106 and its referee, "Over Q" with I101 | verdicts 1-7, 10 |
+
+## Short referee of X46 (27 Nov)
+
+By the short referee of X46's prior-art check (a stratified Cramer rule for (AX_p), R11 I102; no lane;
+`swarm/X46/REVIEW.md`). One row per entry touched.
+
+| Entry | File | Action | Reason |
+|---|---|---|---|
+| K10 | M | rewritten (title, Lesson in two bullets, Scope, Evidence, Reopen if; index line): porting mechanisms, not only statements; M96's re-centring container gives (AX_p) no container and no fewer parameters (f < k < f + d fails at stages 9 and 10); no new entry, since K10 is the porting entry; the pressure Lemma 1 (6770bf8b) in Scope | verdicts 1-5, 12 |
+| attempts.md | A | (AX_p): one line for X46 and the pressure Lemma 1 | verdicts 1-6, 12 |

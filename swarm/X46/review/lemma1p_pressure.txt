@@ -1,0 +1,21 @@
+# swarm/sw run X46 swarm/X46/review/lemma1p_check.py   (referee of X46, 27 Nov; 50 s, sympy, exact)
+pressure: level <= 3 equations 21, level-3 unknowns 28, free 8: [b1_4, b1_5, b2_4, b2_5, p3, p6, p8, p9]
+grad u(0) = [[0, P0/2 - T + c + l0/2, 1], [-P0/2 - T - a - l0/2, 0, 0], [-1, 0, 0]]
+dictionary: h = -T, g = -P0 - 2*c - l0, s = -T - a/2 + c/2, q = d_xx u_z(0) = -P0**2/2 - 2*P0*T - P0*a - P0*l0 - 2*T**2 - 2*T*a - 2*T*l0 - a*l0 - 2*b2_5 - l0**2/2 + 2
+kappa(0) = 1, n(0) = [[1, 0, 0]], P(0) = 0, s1(0) = 0, |B|'(0) = 0, kappa'(0) = 0
+P'(0)        = -(P0**2 + 4*P0*T + 2*P0*a + 2*P0*l0 - 4*T**2 + 4*T*c + 4*T*l0 + 4*b2_5 + l0**2 - 4)/2
+s1'(0)       = (P0**2 + 4*P0*T + 2*P0*a + 2*P0*l0 - 4*T**2 + 8*T*c + 4*T*l0 + 2*a*c + 4*b2_5 - 2*c**2 + l0**2 - 4)/2
+P' + s1'     = c*(2*T + a - c)
+P' - (q + 4hs)        = a*l0
+s1' - (-q + (g-4h)s)  = -(2*P0*T + P0*a - P0*c + 2*T*l0 + 3*a*l0 - c*l0)/2
+P' + s1' - g s        = -(P0 + l0)*(2*T + a - c)/2
+W(0)                  = -4*c
+W(0) - 2 g            = 2*(P0 + l0)
+W(0) - 2 (g + c0)     = 0
+P' + s1' - (W(0)/2) s = 0
+q_v = d_xx v_z(0)     = -(P0**2 + 4*P0*T + 2*P0*a + 2*P0*l0 + 4*T**2 + 4*T*a + 4*T*l0 + 4*b2_5 + l0**2 - 4)/2    (q_v - q = a*l0 )
+P'  - (q_v + 4 h s)                        OK
+s1' - (-q_v + (g0 - 4h) s), g0 = W(0)/2    OK
+P' + s1' - g0 s                            OK
+LEMMA 1 IN VACUUM FORM: ALL OK
+EXIT 0
