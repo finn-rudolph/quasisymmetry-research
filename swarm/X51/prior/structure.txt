@@ -1,0 +1,31 @@
+Last updated 2026-11-27 14:34 by the prior-art checker of X51
+### swarm/sw run X51 swarm/X51/prior/m60_pivots.py
+keys ['p', 'names', 'params', 'polys', 'guards', 'guard_str', 'pivots', 'stages', 'meta']
+pivots <class 'list'> 22
+   ('a2v', '8*v', 5)
+   ('s2v', '256*t*v', 7)
+   ('a3v', '65431*t*u*v^2', 6)
+   ('nr4', '1442*t^2*v^2', 7)
+   ('s3v', '17308*t^3*v^2', 8)
+   ('a4v', '4852*t^3*v^3', 7)
+   ('ni4', '23857*t^3*u*v^2', 7)
+   ('nr5', '16538*t^4*u*v^3', 9)
+   ('s4v', '63507*t^5*u*v^3', 9)
+   ('a5v', '34991*t^5*u*v^4', 8)
+   ('ni5', '34059*t^5*u^2*v^3', 8)
+   ('nr6', '50263*t^6*u^2*v^4', 9)
+   ('s5v', '42998*t^7*u^2*v^4', 10)
+   ('a6v', '65041*t^7*u^2*v^5', 9)
+   ('ni6', '62321*t^7*u^3*v^4', 9)
+   ('nr7', '63025*t^8*u^3*v^5', 10)
+   ('s6v', '8418*t^9*u^3*v^5', 11)
+   ('a7v', '45669*t^9*u^3*v^6', 10)
+   ('ni7', '61497*t^9*u^4*v^5', 11)
+   ('nr8', '27464*t^10*u^4*v^6', 11)
+   ('a8v', '25285*t^10*u^4*v^7', 11)
+   ('s7v', '25092*t^10*u^5*v^6', 11)
+### swarm/sw run X51 swarm/X51/prior/grading_ec9.py
+difference vectors (73495, 36)
+kernel dimension 2
+{'e8_0': 1}
+{'e8_2': 1}

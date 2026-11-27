@@ -1,0 +1,14 @@
+Last updated 2026-11-27 14:44 by the prior-art checker of X51
+### swarm/sw run X51 swarm/X51/prior/a2_probe.py 3 7   (11-27 14:44)
+(h,s)=(3,7): 32 rows -> 9 after unit elimination in ['e3_1', 'e3_3', 'e4_4']
+  W2 guarded: input f8f7aab027fad4e3, 3 variables: UNIT
+  unguarded : input 8b01a672f82b31a9, 3 variables: BASIS, 2 elements, leading monomials ['e3_3^1', 'e4_4^1']; basis ['1*e4_4^1+65332', '1*e3_3^1']
+### swarm/sw run X51 swarm/X51/prior/a2_probe.py 12345 34567   (11-27 14:45)
+(h,s)=(12345,34567): 32 rows -> 9 after unit elimination in ['e3_1', 'e3_3', 'e4_4']
+  W2 guarded: input a9eec085a6c0e097, 3 variables: UNIT
+  unguarded : input 2bdd2ae90a3cfe86, 3 variables: BASIS, 2 elements, leading monomials ['e3_3^1', 'e4_4^1']; basis ['1*e4_4^1+15115', '1*e3_3^1']
+### swarm/sw run X51 swarm/X51/prior/a2_probe.py 40503 2711   (11-27 14:45)
+(h,s)=(40503,2711): 32 rows -> 9 after unit elimination in ['e3_1', 'e3_3', 'e4_4']
+  W2 guarded: input 768a567d3bc01a00, 3 variables: UNIT
+  unguarded : input 7032b4285c3d33ec, 3 variables: BASIS, 2 elements, leading monomials ['e3_3^1', 'e4_4^1']; basis ['1*e4_4^1+54094', '1*e3_3^1']
+h^3 s: 189 at (3,7), 50406 at (12345,34567), 11427 at (40503,2711): the unguarded answer is e3_3 = 0, e4_4 = h^3 s, e3_1 free (X48's F at e5_1 = 0)

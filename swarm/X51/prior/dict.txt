@@ -1,0 +1,50 @@
+Last updated 2026-11-27 14:43 by the prior-art checker of X51
+### swarm/sw run X51 swarm/X51/prior/dict_probe.py 12345 23456 34567 2   (11-27 14:34)
+m60s9: 12 polys, variables ('s1v', 'nr2', 'nr3', 'ni2', 'ni3', 'L'), degree 536, points 536, added var False (0.1 s)
+eliminants: deg 536 536 gcd degree 536 equal True
+check nr2 matches: True
+check ni2 matches: True
+basis monomials 21 rank of the monomial matrix 21
+s1v = {'1': 34567, 'e3_1': 1, 'e3_2': 65520}
+nr3 = {'1': 19168, 'e3_1': 35245, 'e3_2': 43353, 'e3_3': 27655, 'e4_4': 21840, 'e3_3*e3_3': 43686}
+ni3 = {'e4_2': 65520}
+nr2 = {'1': 17316, 'e3_3': 65520}
+ni2 = {'e3_1': 65520}
+### swarm/sw run X51 swarm/X51/prior/dict_fit.py   (grid {1..4}^3 in (h, g, s), 64 points, plus 3 random check points; 14:31-14:33)
+s1v :
+  [1] = (1)*s^1   (checked at 3 random points: True)
+  [e3_1] = (1)   (checked at 3 random points: True)
+  [e3_2] = (-1)   (checked at 3 random points: True)
+nr2 :
+  [1] = (-2)*h^1*s^1   (checked at 3 random points: True)
+  [e3_3] = (-1)   (checked at 3 random points: True)
+ni2 :
+  [e3_1] = (-1)   (checked at 3 random points: True)
+nr3 :
+  [1] = (1/6)*g^1*s^1 + (-4/3)*h^1*g^1*s^2 + (-2/3)*h^1*g^2*s^1 + (4/3)*h^2*s^2 + (4/3)*h^3*s^1   (checked at 3 random points: True)
+  [e3_1] = (1/6)*g^1 + (-1)*h^1   (checked at 3 random points: True)
+  [e3_2] = (4/3)*s^1 + (1/6)*g^1 + (3)*h^1   (checked at 3 random points: True)
+  [e3_3] = (-2/3) + (8/3)*s^2 + (4/3)*g^1*s^1 + (8/3)*h^1*s^1 + (-8/3)*h^1*g^1 + (16/3)*h^2   (checked at 3 random points: True)
+  [e3_3*e3_3] = (16/3)   (checked at 3 random points: True)
+  [e4_4] = (-1/3)   (checked at 3 random points: True)
+ni3 :
+  [e4_2] = (-1)   (checked at 3 random points: True)
+### X51_P=65519 swarm/sw run X51 swarm/X51/prior/dict_fit.py   (the same grid and checks at 65519, M60 core core3_65519.pkl; 11-27 14:41): the same rationals
+s1v :
+  [1] = (1)*s^1   (checked at 3 random points: True)
+  [e3_1] = (1)   (checked at 3 random points: True)
+  [e3_2] = (-1)   (checked at 3 random points: True)
+nr2 :
+  [1] = (-2)*h^1*s^1   (checked at 3 random points: True)
+  [e3_3] = (-1)   (checked at 3 random points: True)
+ni2 :
+  [e3_1] = (-1)   (checked at 3 random points: True)
+nr3 :
+  [1] = (1/6)*g^1*s^1 + (-4/3)*h^1*g^1*s^2 + (-2/3)*h^1*g^2*s^1 + (4/3)*h^2*s^2 + (4/3)*h^3*s^1   (checked at 3 random points: True)
+  [e3_1] = (1/6)*g^1 + (-1)*h^1   (checked at 3 random points: True)
+  [e3_2] = (4/3)*s^1 + (1/6)*g^1 + (3)*h^1   (checked at 3 random points: True)
+  [e3_3] = (-2/3) + (8/3)*s^2 + (4/3)*g^1*s^1 + (8/3)*h^1*s^1 + (-8/3)*h^1*g^1 + (16/3)*h^2   (checked at 3 random points: True)
+  [e3_3*e3_3] = (16/3)   (checked at 3 random points: True)
+  [e4_4] = (-1/3)   (checked at 3 random points: True)
+ni3 :
+  [e4_2] = (-1)   (checked at 3 random points: True)

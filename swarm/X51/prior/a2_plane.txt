@@ -1,0 +1,5 @@
+Last updated 2026-11-27 14:45 by the prior-art checker of X51
+### SW_TIMEOUT=700 swarm/sw run X51 swarm/X51/prior/a2_plane.py 600   (11-27 14:44; msolve master, workstation build)
+plane: 32 rows -> 9 after unit elimination in ['e3_1', 'e3_3', 'e4_4', 'ph', 'ps']; W2 guard 10 terms
+input bb6e8d58874d51d22c51b510465fb6fc9659bf930257435fb88aac2a1686b7c2, 5 variables, msolve -g 2 -l 44: UNIT (3.1 s)
+Reading: the weaker necessary A2 system (e5_1 = 0, kappa_6 = P5 = 0, rows (9,(0,4,1)) and F4 dropped) has no point with h s W2 != 0 mod 65521 (one engine; -l 44 is sound for a [1]). The derivation of the A2 residue system is argued in PRIOR_ART.md Sec. 4.3, not checked.
