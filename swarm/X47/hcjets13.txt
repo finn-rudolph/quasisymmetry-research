@@ -1,0 +1,3 @@
+h^2 factored out, truncation h^6, rows 18 input 2d76bc7aa808758e204e7a6514dd0f88543e64b3f1ed961a9f3a6d9e9434db61 row lengths [211, 232, 232, 232, 225, 154, 154, 231, 231, 223, 223, 232, 157, 157, 155, 155, 2, 1]
+exact modular basis BASIS (g2, 43 elements); input sha256 2d76bc7aa808758e; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.3 s; peak 0.06 GB
+original order answers OK; script sha256 df1eac7dc696590e; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.06 GB {'h2': '0', 'h3': '0', 'h4': '1', 'h5': '1', 'dim': '2', 'size': '43'}

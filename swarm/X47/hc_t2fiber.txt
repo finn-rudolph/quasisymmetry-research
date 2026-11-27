@@ -1,0 +1,1 @@
+z 13 exact Q FAILED (timeout after 50 s (killed)); script sha256 aa84abb7e7b00664; Singular 4.4.1 /usr/bin/Singular; 50.0 s; peak 0.10 GB timeout after 50 s (killed)

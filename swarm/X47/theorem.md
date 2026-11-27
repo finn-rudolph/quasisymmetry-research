@@ -1,4 +1,4 @@
-Last updated 2026-11-27 04:14 by X47
+Last updated 2026-11-27 06:24 by X47
 
 # The one-prime cover for piece A
 
@@ -205,3 +205,15 @@ The natural map from L₀[[d]] to Q[x,s,s^(-1),K^(-1)][[d]] is injective. Thus P
 Together with the unit U₀ at z≠1/24 and the first wall tests, this proves P/h is integral on the whole bounded finite h-edge. The exact computation uses the existing first normal rows and the formal uniqueness argument. It rules out another pole chart rather than the finite P/h chart. The latter retains the regular obstruction curve and the two dimension-two affine normal schemes stated above.
 
 The full local HANN3 colon timed out at 1200 seconds and 1.11 GB peak (hann3_colon.txt). Its literal remainder and dimension were read correctly before the quotient began. The full annihilator still awaits a longer computation. The regular support description and both exact pole exclusions above do not depend on that computation.
+
+## The uniform modular order on the simple-root strict chart is four
+
+The two-hour direct HANN3 repeat timed out at 1.23 GB and left no colon (hann3_colon_local.txt). It repeated the remainder h³. To determine the next order, use the existing simple-root chart and the unit rescaling h=L²H. Use row 7 to eliminate w modulo H⁵. All the other rows have a common exact H² factor at this precision. In the guarded coefficient ring R over F_p, let G_i be the resulting rows divided by H² and truncated modulo H³. Then h⁴ membership in the original thick ideal is equivalent to H² membership in (G_i,H³). The formal pivot is a unit Jacobian, so this statement holds at every centre of the simple-root open. It also applies to the Kummer weighted presentation by faithful flatness.
+
+Write G_5(0)=cE with c a unit as before, and G_i(0)=q_i E. Subtract q_i G_5 from cG_i and divide by H to form A_i+H B_i modulo H². Then
+
+    H² in (G_i,H³)  iff  H in (G_5 mod H², A_i+H B_i,H²).
+
+For the forward implication, in an identity for H² involving G_5 and the new H-multiples, the coefficient of G_5 must itself be in (H) by reducing at H=0. Indeed cE is nonzero in the guarded polynomial ring, which is a domain. Cancelling H gives the right-hand identity. The reverse implication follows by multiplying by H. This reduces the modular computation to order two and omits w without restricting x or parametrizing its pivot locus. Only guard units common to each whole truncated row are divided out.
+
+At fixed z=13 and z=17, leaving s symbolic, h³ fails and h⁴ passes before this second division (hcjets13.txt and hcjets17.txt). Direct un-deflated testing on the whole simple-root open terminated with signal 11 after 52 seconds (hcjets_reg.txt). In the twice-reduced presentation, exact modular F4 gives a 467-element basis on the complete open. Singular finds H has zero remainder. The H²-truncated input SHA256 is 975d572075348786c32543cb6065027bd21a2f8944048cf5957e84c829f658d2. It uses x³,s²,a² with guard weight four. The run was 69 seconds at 1.33 GB (hcdeflate_reg.txt). Thus (T1f) holds throughout the simple-root chart at order 4, and order 3 is ruled out on that open by the earlier support result. This does not verify characteristic-zero T2 at order 4 or any upper bound on the two pivot walls. It removes the direct full h³-colon computation from the critical path.

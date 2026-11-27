@@ -1,0 +1,14 @@
+basis size 565 hash 64a9f1adf0098099ab4cbda38e568b7ca133721800e7051f871226bb2e2dc86e
+variables ('x', 'w', 'a', 's', 'z', 'iv', 'h')
+FAILED (timeout after 7200 s (killed)); script sha256 ada30ac6757be153; Singular 4.4.1 /usr/bin/Singular; 7200.1 s; peak 1.23 GB
+reason timeout after 7200 s (killed) tail QSLIB_VALUE_BEGIN residue_terms
+1
+QSLIB_VALUE_END residue_terms
+QSLIB_VALUE_BEGIN residue
+h^3
+QSLIB_VALUE_END residue
+QSLIB_VALUE_BEGIN dim
+4
+QSLIB_VALUE_END dim
+
+[sw] 123 min since your last sync: update swarm/X47/NOTES.md, then run  swarm/sw sync X47 <TAG> "..."

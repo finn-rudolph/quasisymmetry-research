@@ -1,4 +1,4 @@
-Last updated 2026-11-27 06:19 by X47
+Last updated 2026-11-27 06:24 by X47
 
 Active on the strict h-edge after the two-hour HANN3 timeout. Piece B is closed exactly relative to model J. Every putative piece-A counterexample lies over the nonzero Cramer determinant D(h,s). The all-parameters assertion is open. All results are unrefereed. theorem.md gives proofs, scope and hashes.
 
@@ -62,3 +62,5 @@ HANN's pure lower ideal becomes exactly (h,P,guard) after adjoining the guard, w
 Exact new h-edge result during the HANN3 wait: the P/h pole over z=1/24 is fully excluded, including K=0. The pole graph has a 3×3 p-unit normal pivot in z,w,a. Its integral formal root exists over Z_(p)[x,s,s^-1][[d]], d=h/P. Over Q[x,s,s^-1,K^-1], imposing P=0 leaves a common exact compatibility divisor E and a 2×2 unit pivot, yielding that same root. Formal uniqueness and injectivity force P=0 on the integral formal root before inverting K, and at the valued zero. Proof and literal K in theorem.md. Checks hann_wallpole.txt and hann_pole_graph.txt. The P/h finite chart and HANN3 colon remain.
 
 The orchestrator's two-hour run of the same Singular colon on X47's idle cores ended at 7200 s and 1.23 GB, no quotient (scratch/HSTRICT3/hann3_colon_local.txt). It reconfirmed the normal form h³ and dimension 4. The long direct colon has now been tried twice. To decide whether it is needed, test the next nilpotence order on the formal w-eliminated simple chart, leaving s symbolic to retain the jump curve. On the adapted chart the common h² factor reduces a test of h⁴ to a test of the square of the uniformizer in a truncated ideal.
+
+Uniform T1 at order 4 now passes on the simple-root open. Use row 7 to eliminate w mod H^5, remove H^2, cancel the shared E constant by the unit row 5, and cancel one additional H. This leaves H membership in a thin H^2 ideal. hcdeflate_reg.txt: 467-element exact F4 basis at 65521 (69s, 1.33 GB), Singular verifies H normal form zero. Samples z=13,17 with s symbolic pass order 4 and fail order 3 before the second cancellation. Original chart on this open fails at order 3 also by the h^3 support theorem. T2 at order 4 and the two pivot walls remain. Do not requeue the full h^3 colon. It is superseded on the simple-root open and is not needed to target the new r=P/h charts on the two walls.

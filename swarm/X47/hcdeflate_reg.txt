@@ -1,0 +1,3 @@
+H^2 truncated, thin equations 15 row lengths [370, 1063, 1426, 1426, 1428, 1183, 1425, 1425, 1281, 1281, 1428, 779, 779, 629, 629] input 975d572075348786c32543cb6065027bd21a2f8944048cf5957e84c829f658d2
+BASIS (g2, 467 elements); input sha256 975d572075348786; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 68.8 s; peak 1.33 GB
+OK; script sha256 2add3908e620afea; Singular 4.4.1 /usr/bin/Singular; 0.8 s; peak 0.11 GB {'T1_order4': '1', 'schematic_dimension': '1'}

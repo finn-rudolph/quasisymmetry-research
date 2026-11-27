@@ -1,0 +1,9 @@
+h^2 factored out, truncation h^5, rows 18 input 40f97858e1997ee5d9237c79addef878f13b8c2208954a88781739d27f309f2d row lengths [1384, 1766, 1766, 1767, 1595, 929, 929, 1767, 1767, 1720, 1720, 1767, 1044, 1044, 954, 954, 5, 1]
+exact modular basis NO ANSWER (killed by signal 11 (SIGSEGV)); input sha256 40f97858e1997ee5; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 52.3 s; peak 2.02 GB
+Traceback (most recent call last):
+  File "/home/d92/Code/mhd/swarm/X47/hcjets.py", line 116, in <module>
+    main(p.parse_args())
+  File "/home/d92/Code/mhd/swarm/X47/hcjets.py", line 101, in main
+    assert ans.answer.ok
+           ^^^^^^^^^^^^^
+AssertionError
