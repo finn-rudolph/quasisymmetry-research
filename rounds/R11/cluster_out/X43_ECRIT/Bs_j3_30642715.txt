@@ -1,0 +1,18 @@
+cluster_out.py copy of job 30642715 (request X43/ECRIT), 11-26 19:47 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30642715|X43-ecrit-Bs-j3|mit_preemptable|COMPLETED|0:0|00:08:53|2-00:00:00|2026-11-26T19:36:02|2026-11-26T19:44:55|0|node5500-c1|16|128G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X43/ECRIT/Bs_j3/job.slurm.out
+30642715.batch|batch||COMPLETED|0:0|00:08:53||2026-11-26T19:36:02|2026-11-26T19:44:55||node5500-c1|16||20031072K||
+30642715.extern|extern||COMPLETED|0:0|00:08:53||2026-11-26T19:36:02|2026-11-26T19:44:55||node5500-c1|16||||
+
+== Slurm log job.slurm.out (1768 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X43/ECRIT/Bs_j3/job.slurm.out
+host node5500-c1 job 30642715 restart 0 start 2026-11-26T19:36:02-05:00 checkout 0707cc30+dirty: export OMP_WAIT_POLICY=PASSIVE; python -B swarm/M72/prior/chart72.py --spec plane --chart N --ratio 1 --stage 10 --p 65521 --outdir ../out/X43/ECRIT/Bs_j3 --out plane && python -B swarm/X43/cluster/critical.py Bs 3 ../out/X43/ECRIT/Bs_j3 --src ../out/X43/ECRIT/Bs_j3/plane.ms --threads 16 --time 165600
+msolve: 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+CHART {"spec": "plane", "chart": "N", "p": 65521, "stage": 10, "dropped": [["a6v", "c17"]], "eliminated": [["a4v", "c2"], ["a5v", "c12"]], "n17": "drop", "N17": null, "n_all": 23, "kept": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22], "kept_labels": ["c0", "c1", "c3", "c4", "c5", "c6", "c8", "c9", "c10", "c11", "c13", "c14", "c15", "c16", "c18", "c19", "c20", "c21", "c22", "c23", "c24", "c25", "c26"], "all": null, "path": "../out/X43/ECRIT/Bs_j3/plane.ms", "line": "", "wlin": "", "variables": ["h0", "g0", "a2v", "a3v", "s1v", "nr2", "nr3", "zt"], "n": 23, "max_terms": 9374, "degrees": [12, 12, 13, 13, 16, 18, 18, 18, 18, 18, 19, 19, 19, 19, 20, 21, 23, 23, 24, 24, 24, 25, 25], "target": "8*h0^2*g0*nr2 + h0*g0^2*nr2", "bytes": 2151103, "sha256": "ea0af13d576a0cef7b3d45c76e592291fc5cec2cf07b23466c08ef03d0d45fbf", "seconds": 4.8}
+Bs J 1 theta n localize [] Bs_bd_g1.ms 71c7fd1e269aa3623ac47686e4667251b9328c218b3b16eee7e94dd7e5021001
+INPUT critical_Bs_3.ms b85e686bf9de607a6b7821415e6fb9a09e6535025be7dcc6d54218719945e2f3 rows 24 23 unknowns 7
+RUN UNIT (g2, 1 elements, eliminating 5); input sha256 b85e686bf9de607a; msolve 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve; 524.1 s; peak 18.87 GB
+PROJECTION 1
+rc=0 end 2026-11-26T19:44:52-05:00
+
