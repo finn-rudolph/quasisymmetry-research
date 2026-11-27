@@ -1,4 +1,4 @@
-Last updated 2026-11-27 13:59 by the referee of X48 (Claude Opus 5.5)
+Last updated 2026-11-27 14:46 by the referee of X53 (Claude Opus 5.5)
 
 # Knowledge reviews
 
@@ -903,3 +903,16 @@ By the referee of X48 (the strata I105 and I104 of W11ALL's g0-edge at 65521; `s
 
 Checked against sources: K84's earlier sentence that the single e5_1 pole was "a finite test, unfinished" and that the
 pointwise route stops at kappa_6 = W2 = 0 (X45) is superseded by X48 (rewritten, not appended).
+
+## Referee of X53 (27 Nov)
+
+By the referee of X53 (the backbone of the main implications; `swarm/X53/REVIEW.md`).
+
+| Entry | File | Action | Reason |
+|---|---|---|---|
+| K6 | M | lesson and scope rewritten: real scopes for A_p (p0 != 0, pressure elliptic region) and for A0 at a nested axis (h != s); finite-stage reading written out for A_p; a C^1 witness suffices; evidence and index line | verdicts 1-6 |
+| attempts.md | A | (AX0)(i), (AX_p), degenerate-axis cases: new lines for X53; the M100 line's "stage 10 fails for (i)" made an expectation | verdicts 3, 5, 6, 12 |
+
+Checked against sources: M100 REVIEW (l. 114) says stage-10 failures of (i) are "expected" over every parameter
+point; the ledger and 5120c321 said "fails" (rewritten). X53's other lesson proposals (K5, K1/K2, K10/K27, K12, K17,
+K28) were not adopted: wording only, no decision changes (REVIEW verdict 13).

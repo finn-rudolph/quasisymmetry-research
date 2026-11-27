@@ -1,4 +1,4 @@
-Last updated 2026-11-27 13:59 by the referee of X48 (Claude Opus 5.5)
+Last updated 2026-11-27 14:46 by the referee of X53 (Claude Opus 5.5)
 
 # Knowledge base: ledger of attempts per open statement
 
@@ -646,6 +646,10 @@ Statement: [[ea4faafd|(AX0)(i)]]; [[881d8f5d|Theorem A0]] needs it. (AX0) as M34
   the divided-minor common-row lemma, a shorter proof of M85's Lemma E, and a decision procedure for X48's and X49's
   strata (consistent with both lanes). Stopped: deliverables met, no runs. Scope: method only, no stratum closed.
   `swarm/X50/principle.md`, `procedure.md`, `swarm/X50/REVIEW.md` (verdicts 1-18).
+- X53 (round 11, review lane, Astra/Codex, the user's request): the backbone of the main implications. For (AX0)(i):
+  at a strict-extremum (nested) axis a simple zero forces h != s (rank-one Hessian), so the physical Theorem A0 needs
+  (i) only on real h != s, with a C^1 witness. Stopped: review done, no runs. Scope: no open case decided (D(h, s) is
+  not expanded; R11 I109). `swarm/X53/backbone.md` Sec. 4, `swarm/X53/REVIEW.md` verdicts 3, 5.
 - Over Q: what is left is piece A over the curve D(h, s) = 0 (X47). Routes: more Cramer circuits and K67's resultant
   test mod p to shrink the curve to points (R11 I106, walled as posed by M108's check); or finish the lift at 65521
   (R11 I107: X49 closed the raw-integral (h, s) corner; the earlier raw poles at (h, s) decide whether the corners
@@ -671,11 +675,11 @@ Statement: [[5120c321|(AX_p)]]; [[190c9e49|Theorem A_p]] needs it; it contains v
   on the h^-line, CLAIM, one prime). `swarm/M47/`; `rounds/R8/cluster_out/M47_*`.
 - M100 (round 11): an expected-dimension count of the even sector (pcross over dual numbers; K92). Stopped: answered,
   no solver run. (i) and (ii-a) are expected empty from stage 11 (margins 6, 8), (ii-b) from stage 10 (margin 1 after
-  the forced s1 = 0); stage 10 fails for (i) over every parameter point. The count was pessimistic for chart B at
-  stage 10 (planes and h^ = 0 clean; unexplained). Untested: the (ii-a) first target at stage 10 (R11 I89), a stage-11
-  (ii-a) generator without the level-10 rows (I90). The odd sector has no pressure engine (about 1000-1200 lines).
-  Scope: counts CLAIM at stages 4-14, the reading heuristic ([[028c727c|(AX_p) expected-dimension count, even sector
-  (M100)]]). `swarm/M100/result.md`, `swarm/M100/REVIEW.md`.
+  the forced s1 = 0); stage-10 failures of (i) are expected over every parameter point. The count was pessimistic for
+  chart B at stage 10 (planes and h^ = 0 clean; unexplained). Untested: the (ii-a) first target at stage 10 (R11 I89),
+  a stage-11 (ii-a) generator without the level-10 rows (I90). The odd sector has no pressure engine (about 1000-1200
+  lines). Scope: counts CLAIM at stages 4-14, the reading heuristic ([[028c727c|(AX_p) expected-dimension count, even
+  sector (M100)]]). `swarm/M100/result.md`, `swarm/M100/REVIEW.md`.
 - X46 (round 11, prior-art check, no lane; R11 I102): M96's re-centring container ported to pressure. Stopped: walled
   for its payoff by a count. The odd sector keeps vacuum's shape ([[67e22ac9|Odd sector of the pressure jet system at
   the crossing has vacuum's shape (X46 check)]], accepted in outline), the tails p1, l1, p2, l2 make the stage-9
@@ -685,6 +689,10 @@ Statement: [[5120c321|(AX_p)]]; [[190c9e49|Theorem A_p]] needs it; it contains v
   engine): v^p != 0 on (i)'s scope. Untested: the pressure odd ranks (generic Pi10^p = 0 is the open condition);
   Theorem 2_p not written. Scope: (i), (ii-a) first target; heuristic (K10).
   `swarm/X46/PRIOR_ART.md`, `swarm/X46/REVIEW.md`.
+- X53 (round 11, review lane): the physical scope of Theorem A_p: (AX_p) is needed only for p0 != 0 on the elliptic
+  region g0 (g0 - 4h^ + 4s0) > 0 (g0 (g0 - 4h^) > 0 for (ii)), each part at its own stage ([[4b2a142b|Scope of (AX_p)
+  in Theorem A_p: the elliptic pressure region (X53)]], accepted in outline). Stopped: review done, no runs. Not done:
+  M35 Prop. 1 to proof level (R11 I110). `swarm/X53/REVIEW.md` verdict 6.
 - Not covered at all: W = 0 crossings and C(p_axis) = 0 with pressure. Over Q: nothing.
 
 ## (AXG'_10), (AXG_10), (A*_10): axis points without stellarator symmetry, stage 10
@@ -747,6 +755,10 @@ inputs (P_G), (U), (S), (S0), (R*) of [[0aaac2d6|Theorem B]].
   <= 5 on the line by Lemma F0^(M) (M34) and (AX0_M).
 - (AX0_M), M = 3..5: slices only (M34); M58 (round 8) not launched, its prior-art check judged the value low.
 - (AX0_2) at h = 0 (outside Theorem A0^(2)); a second symbolic engine for (AX0_2) (agreement only on slices mod p).
+- X53 (round 11, review lane): regularity hypotheses of Theorem B: a C^1 witness and an axis that is only a strict
+  extremum set (no regular levels, no parity) suffice ([[e3a277c0|C^1 normalised vacuum witnesses are analytic where W
+  is not the zero germ (X53)]], [[a3061058|W is not the zero germ near a strict-extremum closed axis (X53; extends M26
+  Lemma 21)]], ACCEPTED); the finite inputs are unchanged. `swarm/X53/REVIEW.md` verdicts 1-3.
 - Not covered: W-zeros of order >= 6, h(x0) = 0 with M >= 2, g == 0 on the line, W = 0 on the line near x0. A
   statement for all M is impossible (helicoid fields, M34). K6.
 

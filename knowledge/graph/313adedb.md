@@ -6,7 +6,7 @@ group = "Theorem G"
 tags = ["general", "vacuum"]
 status = "proved"
 assumes = ["af717400|(AXG'_L) for curves (M66 Prop. Z)"]
-updated = "2026-11-24 16:57 by the graph cleanup agent of round 10's close (Claude Opus 5.5)"
+updated = "2026-11-27 14:44 by the referee of X53 (Claude Opus 5.5)"
 statement = """
 General vacuum: [[af717400|(AXG'_L) for curves (M66 Prop. Z)]] for some L; normalised C^2 witness; closed axis with
 W not identically 0 -> S_u = 0 on the axis, the axis is a round circle and Hess_perp psi is indefinite where W != 0;
@@ -31,3 +31,5 @@ depends_on = ["6493f896|Theorem G"]
 A weakening of the hypothesis of [[6493f896|Theorem G]] ([[1da07e86|(AXG'_L)]] implies the curve statement):
 M37's T.2 with the symmetric-type exception. Consequence: an isolated real stage-10 jet with strain would be fatal
 for the crossing statement (AX)(i) but harmless for arcs (M66 `result.md` Sec. 6.4).
+Its input needs only that the second-jet projection of E_L contain no real-analytic curve (finite suffices; X53
+REVIEW, verdict 7). Regularity: as in the note of [[6493f896|Theorem G]].

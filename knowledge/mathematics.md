@@ -1,4 +1,4 @@
-Last updated 2026-11-27 00:16 by the short referee of X46 (Claude Opus 5.5)
+Last updated 2026-11-27 14:45 by the referee of X53 (Claude Opus 5.5)
 
 # Knowledge base: mathematics (approaches and their limits)
 
@@ -205,24 +205,29 @@ Rewrite an entry when its lesson changes; do not append updates.
   replaced statements on whole lines with many parameters by ONE pointwise statement with fewer parameters. The most
   productive structural step of rounds 5-7; it carried over to zeros of W on the line and to pressure (same indicial
   factors). When a statement on a curve has too many parameters, look for such a point first. State a finite statement
-  with the scope its theorem uses: Theorem 1 applies (AX) only to the jets of the analytic solution, so any finite
+  with the scope its theorem uses: the theorems apply it only to the jets of an analytic solution, so any finite
   stage serves, chosen per part and per parameter point, and so does the analytic version ([[c288533e|Theorem 1]]);
-  and only where the flux Hessian at the crossing is definite: (i) on D_ell = {g s != 0, g (g - 4h + 4s) > 0}, (ii) on
-  g (g - 4h) > 0 ([[6394de0d|Scope of (AX) in Theorem 1: the elliptic region D_ell (M65)]]). Plan stage 11 or 12 where
-  it is cheaper (K7), and combine stages across regions.
+  and only the real parameters a field with that axis can have. Theorem 1: (i) on D_ell = {g s != 0,
+  g (g - 4h + 4s) > 0}, (ii) on g (g - 4h) > 0 ([[6394de0d|Scope of (AX) in Theorem 1: the elliptic region D_ell
+  (M65)]]). Theorem A_p: p0 != 0, (i) on g0 (g0 - 4h^ + 4s0) > 0, (ii) on g0 (g0 - 4h^) > 0 ([[4b2a142b|Scope of
+  (AX_p) in Theorem A_p: the elliptic pressure region (X53)]]). Theorem A0 at a nested axis: (i) only on h != s
+  (X53 REVIEW verdict 5). Plan stage 11 or 12 where it is cheaper (K7), and combine stages across regions.
 - Scope: stellarator-symmetric case only (needs the line and its parity). The finite-stage reading was checked for
-  Theorem 1 (M27 Theorem A), not written out for Theorems A0, A_p; the analytic version replaces (AX) as a whole
+  Theorem 1 (X40) and for A_p (X53); for A0 it is the same argument. The analytic version replaces (AX) as a whole
   (analytic (i) alone does not suffice). With pressure the profile tails add unknowns: (AX_p) is stated at stage 11
   for (i) and (ii-a) (M35 REVIEW); (ii-b) and chart B of (ii-a) are decided at stage 10 on whole (c0, p0)-planes at
   fixed (h^, g0) (M47, CLAIM mod p; K61). Not covered: zero order M >= 6, h(x0) = 0 with M >= 2, g == 0 near x0; a
-  statement for all M is impossible (helicoid fields, M34). The D_ell restriction is for Theorem 1 (definite Hessian;
-  a strict-extremum axis adds v = 0); Theorem A at a general axis point needs all real parameters.
+  statement for all M is impossible (helicoid fields, M34). The real scopes are for the axis theorems (definite
+  Hessian; a strict-extremum axis adds v = 0); Theorem A at a general axis point needs all real parameters. The
+  witness needs only C^1 in Theorems 1, A0, B ([[e3a277c0|C^1 normalised vacuum witnesses are analytic where W is not
+  the zero germ (X53)]]; B with a strict extremum set and no regular levels).
 - Evidence: proved for vacuum: Theorem 1 and Theorems A0, A0^(2), A0^(M) ACCEPTED as implications once M25's part
   was proved (M71 REVIEW verdicts 11-13); indicial tables machine-checked; the finite-stage reading ACCEPTED as an
-  implication (X40 REVIEW verdicts 11, 13); the D_ell scope ACCEPTED (M65 REVIEW verdict 1). With pressure in outline
-  (M35's line system). Source: M25, M27, M34, M35, M71 `theorem.md`; referee_round3 M27, M34; `swarm/M35/REVIEW.md`;
-  `swarm/X40/REVIEW.md`; `swarm/M65/scope.md`, `REVIEW.md`; `swarm/M71/REVIEW.md`; added 2026-11-18 (extraction from
-  rounds 1-7); rewritten 2026-11-22 by the referee of M71
+  implication (X40 REVIEW verdicts 11, 13); the D_ell scope ACCEPTED (M65 REVIEW verdict 1); the pressure scope, h != s
+  and the C^1 witness ACCEPTED (X53 REVIEW verdicts 1-6; pressure on M35's footing, in outline). With pressure in
+  outline (M35's line system). Source: M25, M27, M34, M35, M71 `theorem.md`; referee_round3 M27, M34;
+  `swarm/M35/REVIEW.md`; `swarm/X40/REVIEW.md`; `swarm/M65/scope.md`, `REVIEW.md`; `swarm/M71/REVIEW.md`;
+  `swarm/X53/REVIEW.md`; added 2026-11-18 (extraction from rounds 1-7); rewritten 2026-11-27 by the referee of X53
 
 ### K63. (AX)(i) for all parameters: 3 GB and DRL were the wall; weighted F4 on the cluster decides stage 11 mod p
 - Lesson: Locally no plane of (AX)(i) fits in 3 GB in any direct-F4 form tried, while lines are cheap: equation

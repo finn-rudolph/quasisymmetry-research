@@ -1,4 +1,4 @@
-Last updated 2026-11-27 13:59 by the referee of X48 (Claude Opus 5.5): I104, I105 states, I98, new I108 (X48)
+Last updated 2026-11-27 14:46 by the referee of X53 (Claude Opus 5.5): new I109, I110 (X53)
 
 # Round 11: ideas and unexplained regularities
 
@@ -412,6 +412,20 @@ I71 are open ends of a round-10 referee that had no entry. New ideas start at I7
   no F_p-rational h. Exact over Q (H8) and at 65521 (`swarm/X49/REVIEW.md` verdicts 6-8).
 - State: unexplained (the lane notes the coincidence, `theorem.md` B2). Matters for I107's g_1-edge continuation.
 
+### I109. The nested-axis scope of (AX0)(i): h != s and a strict-extremum inequality (source: `swarm/X53/REVIEW.md` verdict 5)
+
+- Source: X53 (`backbone.md` Sec. 4, l. 58) and its referee.
+- Idea: Theorem A0 is used at a nested (strict-extremum) axis. There a simple zero of W on l forces h != s (the
+  Hessian of psi at the crossing is diag(2(h - s), 0), rank one; proved). A strict extremum also needs a sign condition
+  one order up: in the normal plane, psi - psi(Gamma) = lambda x^2/2 + c x y^2 + d y^4 + (higher weight), lambda =
+  2(h - s), y -> -y by parity, so lambda d >= c^2/2 is necessary (else psi changes sign along x = -c y^2/lambda). c
+  and d are polynomials in the 4-jet of psi, i.e. in the stage-4 data of the jet. So nested fields need (AX0)(i) only
+  for real jets with h != s that satisfy this inequality: a semialgebraic cut that could remove real failure sets.
+- First test: compute c, d in M40's or model J's coordinates (minutes) and evaluate lambda d - c^2/2 at M94's two
+  certified real stage-9 (AX0) jets with s != 0 (6aa2ca0d). If it is negative at both, test along the exceptional
+  curve: the physical A0 might then need less than stage 10 there (heuristic; an hour).
+- State: open (27 Nov, from X53's review).
+
 ## Ideas for the (ii-a) first target and Theorem 1's scope at s0 = 0
 
 ### I102. A stratified Cramer rule for the pressure system (AX_p) (source: the orchestrator, 26 Nov; the user's choice)
@@ -657,6 +671,17 @@ from stage 10. The ideas below are its next steps.
   parts in ni2 and the base ideal (an hour).
 - State: open. Understanding only. Not to be carried over unless chart B at stage 10 is to be stated for all
   parameters.
+
+### I110. M35 Proposition 1 to proof level: an all-symbolic Cartesian identity for E4, E6 (source: `swarm/X53/result.md` Next steps 2; R10 I35)
+
+- Source: X53 and its referee; M35 REVIEW verdict 2 (what is missing for ACCEPTED); R10 I35 (set aside then as
+  outside the goals; pressure is a goal since 26 Nov).
+- Idea: Theorem A_p's footing is accepted in outline only because the closed forms E4, E6 of the pressure line system
+  were checked as PDE residuals at random rational data, not as identities with all jets symbolic. Do what M71 did for
+  vacuum (L13): an independent Cartesian engine and an exact symbolic identity through the levels E4, E6 use.
+- First test: the level-4 identity (E4) with all jets symbolic in an independent Cartesian engine, reusing M71's
+  vacuum engine with the two profile terms added (a lane-day on the workstation; split by level if over 3 GB).
+- State: open (27 Nov). Raises 992e4afc and hence 190c9e49, 4b2a142b from "in outline".
 
 ## Tools and infrastructure
 
