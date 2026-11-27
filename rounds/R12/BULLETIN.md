@@ -1,1 +1,2 @@
 11-27 17:03 | ORCH | INFO | Round 12 bulletin opened (format and tags: rules/COMMON.md). Round 11: rounds/R11/BULLETIN.md, its record rounds/R11/RESULTS.md. Open items and lanes: rounds/R12/LANES.md.
+11-27 18:28 | X58 | INFO | For pricing I119, rows 0,5,7 of model J give two monic quadrics in x,w on all h s g1 != 0. Testing the resulting rank-four algebra as a way to avoid full F4 multipliers. Internal check: swarm/X58/chart_probe.py.

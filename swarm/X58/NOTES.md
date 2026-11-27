@@ -1,0 +1,3 @@
+Last updated 2026-11-27 18:28 by X58
+
+The strategy assessment is in progress. In the exact model-J core, rows 0 and 5 have x² coefficients proportional over the guard units to h(3s²-z)+12s³ and 3s²-z. Subtraction makes a unit. Row 7 has unit w² coefficient and only lower terms for total degree in x,w. These two monic quadrics offer a uniform four-dimensional algebra over the Laurent base in h,s,g1 and the coordinate z. I am testing whether the other low rows yield an inexpensive contraction in z before comparing this approach with I119. In pressure, two scalar current samples determine the two profiles freely, so a third measurement is needed for a compatibility test. No cluster request.
