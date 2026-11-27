@@ -1,4 +1,4 @@
-# Last updated 2026-11-27 14:22 by X49
+# Last updated 2026-11-27 14:27 by X49
 """Eliminate affine columns from the h=0 specialization of partial6."""
 import argparse
 from pathlib import Path
@@ -80,12 +80,40 @@ def elim(C,G,fs):
     return fs
 
 
+def eliminate_last(C,G,F):
+    nm="k4v1"
+    k=list(G).index(nm)
+    a=min((q for q in F if q.degrees()[k]==1),key=len)
+    b=a.derivative(nm)
+    print("last affine pivot factor sizes",[(len(f),e) for f,e in b.factor()[1]],flush=True)
+    print("pivot at z=1/8",str(b.subs({"k3v3":__import__("flint").fmpq(1,8)}).factor())[:700],flush=True)
+    v=G[nm]*b-a
+    out=[]
+    for f in F:
+        if f==a:
+            continue
+        S=j48.split_var(f,k,C)
+        d=max(S)
+        T=sum((q*v**e*b**(d-e) for e,q in S.items()),C.constant(0))
+        T=strip(T,G)
+        B=b.gcd(T)
+        while B and not B.is_constant():
+            T=T/B
+            B=b.gcd(T)
+        out.append(T)
+    R=out[0].resultant(out[1],list(G).index("k3v0"))
+    print("q-resultant",len(R),[(len(f),tuple(f.degrees()),e) for f,e in R.factor()[1]],flush=True)
+    return out
+
 if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("--test",action="store_true")
+    p.add_argument("--last",action="store_true")
     a=p.parse_args()
     C,G,_=load_raw()
     F=elim(C,G,charts(C,G,load_partial(C,G,6)))
+    if a.last:
+        F=eliminate_last(C,G,F)
     names=j48.active(F,list(G))
     print("remaining variables",names, "row sizes",sorted(map(len,F))[:15],flush=True)
     if a.test:

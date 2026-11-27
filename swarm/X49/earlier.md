@@ -1,4 +1,4 @@
-Last updated 2026-11-27 14:25 by X49
+Last updated 2026-11-27 14:38 by X49
 
 # Continuation: earlier poles at the (h,s) corner
 
@@ -87,3 +87,67 @@ about the generic boundary, where 8z−1 is inverted. It does not show
 that a graph lifts every one of the 30 centres. Modular DRL leaves a
 positive-dimensional boundary in these coordinates. The exact formal
 graph or a higher-order obstruction on these finite centres remains open.
+
+## A first pole only in k4v0 through level 5
+
+Assume all raw coordinates through level 5 other than k4v0 are
+integral, including the three level-3 coordinates and w. The level-3
+row forces z=0 or 1/8 in the residue. Raw row 2 forces s*k4v0 integral.
+At z=1/8 the coefficient of k4v0 in raw row 8 is a unit, and all its
+other terms are integral. Hence an actual pole has residue z=0.
+The level-3 identity at z=0 gives z∈(h,s)O.
+
+Let t0=1/k4v0. It is nonzero and small, and t0 divides s. The two
+exact charts used in k4pole49.py are
+```
+A: h=t0*eta, s=t0*U, z=t0*Z, k4v0=1/t0
+B: t0=h*tau, s=h*tau*U, z=h*Z, k4v0=1/(h*tau).
+```
+Chart A has integral eta when v(h)≥v(t0). Chart B has small tau
+when v(h)<v(t0). The other displayed variables are all integral.
+Polynomials are obtained from P_6 by exact substitutions and
+multiplication or division by nonzero powers of the chart boundaries.
+
+In both charts the first face forces the seven normals
+(U,Z,k3v1,k4v1,k4v2,k4v4,k3v0+g1/12) to vanish at the centre.
+The Jacobian in those columns has unit pivots even with all three
+level-5 normals free. Compare with the first candidate graph given
+by the seven normals zero at their exact s=0 values (k3v0 shifted
+by h³/3), keeping the free variables actual. The residual belongs to
+(t0) in chart A and (h) in chart B. This follows from the exact
+polynomial divisions checked by the script. The divided difference
+matrix bounds the seven differences by the corresponding principal
+ideal. Divide these differences and all equations by the stated
+factor to obtain the second face.
+
+In chart A the new face has one free level-5 normal k5v1. The only
+nonzero proposed normal at that face is the divided k4v2, equal to
+5*g1*k5v1/24. Nine vertical pivots are units uniformly along it.
+Compare with that candidate at the actual horizontal coordinates.
+Its exact row residual is divisible by t0, so division by t0 is
+legal once again. At the resulting face, all ten normals vanish and
+their Jacobian is full rank. Setting every normal to zero is the
+exact strict s=0 graph, with h,t0,g1,k5v0 as inherited horizontal
+coordinates (h=t0*eta). Comparison forces U=0, hence s=0.
+
+In chart B the second face leaves k5v1,k5v2 free, with eight unit
+vertical pivots. The exact placeholder with the other eight normal
+coordinates zero has residual divisible by tau. After dividing those
+normal differences and equations by tau, the face is the graph of
+k4v2=5*g1*k5v1/24 with k5v1 free, and nine vertical pivots are units
+uniformly on it. Here the exact placeholder residual is divisible
+by h*tau. Dividing the nine differences and equations by h*tau gives
+a linear face with ten zero normals and full normal Jacobian. The
+exact strict s=0 graph sets every normal to zero. Comparison again
+forces U=0 and hence s=0.
+
+The repeated comparison is valid even when both h and tau are small
+with arbitrary relative sizes. If R is an integral chart row vector
+and R(y)=0 at an actual zero, while R(y0) is divisible by d at a
+candidate y0 agreeing in the residue, a unit square minor gives
+y−y0∈d O in the varied columns. The horizontal coordinates are fixed
+in each comparison. This proves the single-pole exclusion on both
+charts with no restriction on pole order, and arbitrary levels 6–8.
+It extends the previously accepted C2, which used one maximal pole
+chart. The new exact identities and modular calculations are CLAIM
+pending review.

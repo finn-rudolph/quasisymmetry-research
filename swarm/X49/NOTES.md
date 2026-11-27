@@ -1,15 +1,23 @@
-Last updated 2026-11-27 14:25 by X49
+Last updated 2026-11-27 14:40 by X49
 
-Status: Step 1 only, with no cluster. See earlier.md for exact arguments
-in progress. P_7 closes integral levels 3–6 with all higher poles.
-P_6 closes its z=0 branch with levels 3–5 integral, including the 10
-centres of the divided chart. The z=1/8 branch has 30 exact centres
-with a surviving s tangent at quadratic order; h=0 exact graph pending.
+Status: Step 1 gate, no cluster. Strong new closures and still occupied
+earlier-pole charts. Write the continuation result after the level-4
+and level-5 projective tests finish.
 
-Lower poles: the mild single-k4v0 tests with divided variables tau and
-s/tau leave the level-5 normals invisible at the first divisor. Need
-one further divided step. Propagate accepted C2 only on its stated
-scope. The level-three q=k3v0 pole with bounded core has a positive-
-dimensional initial chart when h*q can be any integral value. Exact
-three-weight fans for a single core pole are running. Simultaneous low
-poles require additional charts. A gate pass requires covering them.
+earlier.md gives the exact comparison proofs for P_7 and P_6 z=0,
+and both arbitrary-order single k4v0 pole charts. In the latter all
+other raw coordinates through 5 must be integral. This now includes
+both ratios v(h) vs v(1/k4v0), and upper raw poles. Singular terminal
+faces also agree with msolve's ten Rabinowitsch targets on each chart.
+P_6 z=1/8 has 30 centres, rank 13 of 14, quadratic s tangent. A reduced
+three-row h=0 model still has zero normal determinant at all 30.
+
+For bounded core, q=k3v0 poles reduce via qpath/qfans/qwall to the
+z=1/8 wall v(h)=v(s), 3s/h=1 in the residue. Its second strict chart
+still leaves dimensional residues. The weighted (5,1,4) core projective
+tests cover simultaneous core poles; 156 of 231 first cones are
+occupied. Exact leading-row cancellation on z's 17 open cones closed
+one and left 16 positive-dimensional. The single z pole with x,w
+integral has 37/37 empty cones including F4 controls. Simultaneous
+level-4 divided system U=s*(k4v0-k4v1), V=h*k4v1, D=hs*g1*k4v2
+has v(D)>0 but the U/V unit tests still survive at the corner.
