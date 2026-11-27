@@ -38,7 +38,7 @@ round 11's record: `rounds/R11/RESULTS.md` (refereed); results: `swarm/sw facts 
 - Pending: a batched short referee of M93, M107, M108, X43's check and M109; when the I95SING controls answer, OUT
   rows and a cluster-result check on d8c90967; OUT rows for M93's two gate reruns and for X43's two jobs, then resume
   X43 (`CODEX_THREAD=$(cat swarm/.state/X43.thread)`, cores 8-11).
-- Next free IDs: M110, X59, S2.
+- Next free IDs: M112, X59, S2.
 
 ## Large files outside git
 
