@@ -1,0 +1,15 @@
+== vtT: cal104.py swarm/M105/scratch/x43/vtT_cert_g1.ms --par h0,g0 --guard zg --line random --guards 1,4 --no-extend --cap 3.0 --timeout 240
+vtT_cert_g1.ms: 26 equations, prime 65521; unknowns (weight read off) Up:1 R:1 Q:1 T:1 W:1; parameters ['h0', 'g0']; guards ['zg']
+lambda* = 2 (2), set by equation(s) [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]; lambda_c distribution ['0', '2']; K = ceil(lambda*) = 2
+guard row 25: guard degree 1, unknown degree 0 (as written), parameter degree 3, 3 terms
+L0 (h0, g0) = (62912 + 1281 t, 57139 + 12968 t): 26 equations, lambda* = 2
+!! L0 k=1 g=1: NON-UNIT answer (basis): not sound under -l 44; rerun with -l 2 before believing it
+  L0  k=1  g=1   NONUNIT   wall    20.6  cpu      67   0.73 GB  deg 29   zero 18013   rounds 216
+stage 1: scale(s) [1] (CPU summed over lines: {1: 67.0})
+!! L0 k=1 g=4: NON-UNIT answer (basis): not sound under -l 44; rerun with -l 2 before believing it
+  L0  k=1  g=4   NONUNIT   wall    10.9  cpu      32   0.33 GB  deg 29   zero 29889   rounds 680
+summary (CPU s summed over 1 line(s); "-" = unfinished on some line):
+  k=1  g=1  67
+  k=1  g=4  32
+PICK: scale 1, guard weight 4 (CPU 32 s; 2.09x against k=1 g=1); lambda* = 2; median unknown weight at the pick 1
+rc=0

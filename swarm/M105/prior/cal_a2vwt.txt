@@ -1,0 +1,13 @@
+== a2vwt: cal104.py swarm/M105/scratch/x43/a2vwt_cert_g1.ms --par h0,g0 --guard zg --line random --guards 1,4 --no-extend --cap 3.0 --timeout 240
+a2vwt_cert_g1.ms: 26 equations, prime 65521; unknowns (weight read off) y3:1 ys:1 yn2:1 yn3:1 tau:1; parameters ['h0', 'g0']; guards ['zg']
+lambda* = 1 (1), set by equation(s) [1, 7, 9, 10, 12, 17, 19, 21, 22]; lambda_c distribution ['0', '0.5', '1']; K = ceil(lambda*) = 1
+guard row 25: guard degree 1, unknown degree 0 (as written), parameter degree 3, 3 terms
+L0 (h0, g0) = (62912 + 1281 t, 57139 + 12968 t): 26 equations, lambda* = 1
+  L0  k=1  g=1   unfinished wall   240.2  cpu     790   2.09 GB  deg 19   zero 16486   rounds 109
+stage 1: scale(s) [1] (CPU summed over lines: {1: None})
+  L0  k=1  g=4   unfinished wall   240.1  cpu     843   1.56 GB  deg 19   zero 28117   rounds 449
+summary (CPU s summed over 1 line(s); "-" = unfinished on some line):
+  k=1  g=1  -
+  k=1  g=4  -
+PICK: none (no variant finished on every line)
+rc=3

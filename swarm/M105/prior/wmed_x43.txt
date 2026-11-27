@@ -1,0 +1,33 @@
+# swarm/sw run M105 swarm/M105/prior/wmed105.py <X43's PLANEBOUND inputs at g = 1 (phase1) and X43's line inputs (units)>, 2026-11-26 19:41
+nr2wt_cert_g1.ms: 25 polys, 8 variables; parameters ['h0', 'g0']; guards (name, row, weight) [('zg', 24, 1)]
+  unknown weights y2:1 y3:1 ys:1 yn3:1 tau:1; median_low 1, median 1.0, max 1
+nr3wt_cert_g1.ms: 25 polys, 8 variables; parameters ['h0', 'g0']; guards (name, row, weight) [('zg', 24, 1)]
+  unknown weights y2:1 y3:1 ys:1 yn2:1 tau:1; median_low 1, median 1.0, max 1
+a2vwt_cert_g1.ms: 26 polys, 8 variables; parameters ['h0', 'g0']; guards (name, row, weight) [('zg', 25, 1)]
+  unknown weights y3:1 ys:1 yn2:1 yn3:1 tau:1; median_low 1, median 1.0, max 1
+vtP_cert_g1.ms: 27 polys, 8 variables; parameters ['h0', 'g0']; guards (name, row, weight) [('zg', 26, 1)]
+  unknown weights Up:1 R:1 Q:1 T:1 W:1; median_low 1, median 1.0, max 1
+Z2_cert_g1.ms: 27 polys, 8 variables; parameters ['h0', 'g0']; guards (name, row, weight) [('zg', 26, 1)]
+  unknown weights V:1 R:1 T:1 U:1 Y:1; median_low 1, median 1.0, max 1
+Z2P_cert_g1.ms: 28 polys, 8 variables; parameters ['h0', 'g0']; guards (name, row, weight) [('zg', 27, 1)]
+  unknown weights V:1 R:1 T:1 U:1 Y:1; median_low 1, median 1.0, max 1
+Bs_cert_g1.ms: 25 polys, 8 variables; parameters ['h0', 'g0']; guards (name, row, weight) [('zg', 24, 1)]
+  unknown weights a2:1 a3:1 sig:1 m:1 n:1; median_low 1, median 1.0, max 1
+Bn_cert_g1.ms: 25 polys, 8 variables; parameters ['h0', 'g0']; guards (name, row, weight) [('zg', 24, 1)]
+  unknown weights a2:1 a3:1 sig:1 mp:1 n:1; median_low 1, median 1.0, max 1
+utP_cert_g1.ms: 27 polys, 8 variables; parameters ['h0', 'g0']; guards (name, row, weight) [('zg', 26, 1)]
+  unknown weights V:1 R:1 Q:1 T:1 U:1; median_low 1, median 1.0, max 1
+rtP_cert_g1.ms: 27 polys, 8 variables; parameters ['h0', 'g0']; guards (name, row, weight) [('zg', 26, 1)]
+  unknown weights Up:1 Vp:1 Q:1 T:1 Z:1; median_low 1, median 1.0, max 1
+utT_cert_g1.ms: 26 polys, 8 variables; parameters ['h0', 'g0']; guards (name, row, weight) [('zg', 25, 1)]
+  unknown weights V:1 R:1 Q:1 T:1 U:1; median_low 1, median 1.0, max 1
+vtT_cert_g1.ms: 26 polys, 8 variables; parameters ['h0', 'g0']; guards (name, row, weight) [('zg', 25, 1)]
+  unknown weights Up:1 R:1 Q:1 T:1 W:1; median_low 1, median 1.0, max 1
+X2_g1.ms: 26 polys, 7 variables; parameters ['t']; guards (name, row, weight) [('zg', 24, 1)]
+  unknown weights ys:1 V:1 R:1 U:1 T:1; median_low 1, median 1.0, max 1
+utP_g6line_g1.ms: 27 polys, 7 variables; parameters ['t']; guards (name, row, weight) [('zg', 24, 1)]
+  unknown weights V:1 R:1 Q:1 T:1 U:1; median_low 1, median 1.0, max 1
+rtP_g1.ms: 27 polys, 7 variables; parameters ['t']; guards (name, row, weight) [('zg', 24, 1)]
+  unknown weights Q:1 Up:1 Vp:1 Z:1 T:1; median_low 1, median 1.0, max 1
+Bn_g1.ms: 25 polys, 7 variables; parameters ['t']; guards (name, row, weight) [('zg', 24, 1)]
+  unknown weights a2:1 a3:1 sig:1 mp:1 n:1; median_low 1, median 1.0, max 1

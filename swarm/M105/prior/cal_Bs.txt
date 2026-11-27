@@ -1,0 +1,15 @@
+== Bs: cal104.py swarm/M105/scratch/x43/Bs_cert_g1.ms --par h0,g0 --guard zg --line random --guards 1,4 --no-extend --cap 3.0 --timeout 240
+Bs_cert_g1.ms: 25 equations, prime 65521; unknowns (weight read off) a2:1 a3:1 sig:1 m:1 n:1; parameters ['h0', 'g0']; guards ['zg']
+lambda* = 3 (3), set by equation(s) [0, 1, 3, 5, 7, 8, 9, 11, 12, 13, 14, 17, 18, 20, 21]; lambda_c distribution ['0', '2', '3']; K = ceil(lambda*) = 3
+guard row 24: guard degree 1, unknown degree 0 (as written), parameter degree 3, 3 terms
+L0 (h0, g0) = (62912 + 1281 t, 57139 + 12968 t): 25 equations, lambda* = 3
+!! L0 k=1 g=1: NON-UNIT answer (basis): not sound under -l 44; rerun with -l 2 before believing it
+  L0  k=1  g=1   NONUNIT   wall    38.1  cpu     119   1.33 GB  deg 26   zero 7462    rounds 129
+stage 1: scale(s) [1] (CPU summed over lines: {1: 119.0})
+!! L0 k=1 g=4: NON-UNIT answer (basis): not sound under -l 44; rerun with -l 2 before believing it
+  L0  k=1  g=4   NONUNIT   wall    19.3  cpu      62   0.49 GB  deg 24   zero 18112   rounds 282
+summary (CPU s summed over 1 line(s); "-" = unfinished on some line):
+  k=1  g=1  119
+  k=1  g=4  62
+PICK: scale 1, guard weight 4 (CPU 62 s; 1.92x against k=1 g=1); lambda* = 3; median unknown weight at the pick 1
+rc=0

@@ -3,7 +3,8 @@
 #SBATCH --exclude=node1305,node4802,node4803,node4100-c1,node5702-c1,node5800-c1
 #SBATCH --requeue
 #SBATCH --open-mode=append
-# Last updated 2026-11-25 16:00 by the orchestrator: CKPT_ONE=1 (room for one image, ckpt_one.sh; K90). Before:
+# Last updated 2026-11-26 19:44 by the orchestrator: the segment marker starts its own line (M105 check, M104 REVIEW). Before: 11-25
+# 16:00, the orchestrator: CKPT_ONE=1 (room for one image, ckpt_one.sh; K90). Before:
 # 13:36, referee of M91: master by default, only an admitted build (exit 5; an explicit MSOLVE_VER too);
 # OMP_WAIT_POLICY=PASSIVE; a directory without a cmd file needs MSOLVE_VER (exit 4)
 # msolve under DMTCP (external checkpointing): periodic checkpoints; after a requeue (preemption, `scontrol requeue`,
@@ -100,6 +101,10 @@ rm -f "$PORTF"
 for _ in $(seq 50); do [ -s "$PORTF" ] && break; sleep 0.2; done
 PORT=$(cat "$PORTF" 2>/dev/null) || { echo "no coordinator port"; exit 3; }
 IMG=$(ls -t "$CK"/ckpt_*.dmtcp 2>/dev/null | head -1)
+# the segment marker starts a line of its own: a killed msolve leaves its block-buffered log cut inside a line, and
+# f4prof.py reads only markers at the start of a line (M104 REVIEW verdict 3)
+mark() { if [ -s "$OUT/$TAG.log" ] && [ -n "$(tail -c1 "$OUT/$TAG.log")" ]; then echo >> "$OUT/$TAG.log"; fi
+  echo "== segment $N: $1 on $(hostname) $(date -Is)" >> "$OUT/$TAG.log"; }
 LIMIT=${MSOLVE_TIMEOUT:-0}
 TO=""; [ "$LIMIT" -gt 0 ] && TO="timeout $LIMIT"
 ONEPID=""
@@ -113,7 +118,7 @@ if [ "${CKPT_ONE:-0}" = 1 ]; then
 fi
 if [ -n "$IMG" ] && [ -f "$CK/cpu.sig" ] && [ "$(cat "$CK/cpu.sig")" = "$SIG" ] && [ "$IMG" -nt "$CK/cpu.sig" ]; then
   echo "restore $(basename "$IMG") ($(du -h "$IMG" | cut -f1), written $(date -Is -r "$IMG")) on $(hostname)"
-  echo "== segment $N: restore on $(hostname) $(date -Is)" >> "$OUT/$TAG.log"
+  mark restore
   /usr/bin/time -v -o "$OUT/$TAG.time.$N" "$D/dmtcp_restart" --join-coordinator -h localhost -p "$PORT" \
       --ckptdir "$CK" "$IMG" >> "$OUT/$TAG.log" 2>&1
   rc=$?
@@ -126,7 +131,7 @@ else
   echo "segment $N fresh start $(date -Is) on $(hostname): binary ${MSOLVE/#$HOME/\~} sha256 ${BINH:-missing} ($VER-$B)" >> "$CK/cmd"
   sha256sum "$IN"; head -2 "$IN" | cut -c1-300
   echo "cmd: ${MSOLVE/#$HOME/\~} -f $IN -o $OUT/$TAG.answer -t $T -v 2 $* (checkpoint every ${IVL}s)"
-  echo "== segment $N: launch on $(hostname) $(date -Is)" >> "$OUT/$TAG.log"
+  mark launch
   # shellcheck disable=SC2086
   /usr/bin/time -v -o "$OUT/$TAG.time.$N" $TO "$D/dmtcp_launch" --join-coordinator -h localhost -p "$PORT" --no-gzip \
       --ckptdir "$CK" "$MSOLVE" -f "$IN" -o "$OUT/$TAG.answer" -t "$T" -v 2 "$@" >> "$OUT/$TAG.log" 2>&1

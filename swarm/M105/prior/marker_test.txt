@@ -1,0 +1,18 @@
+glued marker lines in old.log: 1; in new.log: 0
+--- f4prof (a) on old.log:
+# == segment 0: launch
+totals: 2420 rounds, 67514 pairs selected, 21121 new, 46554 zero reductions, F4 real 165 s, cpu 528 s, max degree 34
+--- f4prof (b) on old.log:
+# == segment 0: launch
+# == segment 1: launch
+totals: 2419 rounds, 67500 pairs selected, 21115 new, 46546 zero reductions, F4 real 165 s, cpu 528 s, max degree 34
+--- f4prof (a) on new.log:
+# == segment 0: launch
+# == segment 1: launch
+totals: 2420 rounds, 67514 pairs selected, 21121 new, 46554 zero reductions, F4 real 165 s, cpu 528 s, max degree 34
+--- f4prof (b) on new.log:
+# == segment 0: launch
+# == segment 1: launch
+totals: 2420 rounds, 67514 pairs selected, 21121 new, 46554 zero reductions, F4 real 165 s, cpu 528 s, max degree 34
+--- f4prof (a) on the single-segment log:
+totals: 1613 rounds, 46420 pairs selected, 13923 new, 32622 zero reductions, F4 real 128 s, cpu 408 s, max degree 34

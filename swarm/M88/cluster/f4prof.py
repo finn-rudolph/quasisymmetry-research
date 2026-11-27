@@ -39,9 +39,9 @@ def main():
 
     with open(path, errors='replace') as fh:
         for line in fh:
-            if line.startswith('== segment'):
+            if '== segment' in line:   # a marker; after a kill it may follow a cut log line (drivers before M105)
                 flush()
-                out.append('# ' + line.strip())
+                out.append('# ' + line[line.index('== segment'):].strip())
                 continue
             if 'TIMINGS' in line or 'COMPUTATIONAL DATA' in line:
                 in_tail = True

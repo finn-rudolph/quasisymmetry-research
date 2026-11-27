@@ -1,0 +1,45 @@
+--- a/swarm/M84/cluster/msolve_ckpt.sbatch
++++ b/swarm/M84/cluster/msolve_ckpt.sbatch
+@@ -100,6 +100,10 @@
+ for _ in $(seq 50); do [ -s "$PORTF" ] && break; sleep 0.2; done
+ PORT=$(cat "$PORTF" 2>/dev/null) || { echo "no coordinator port"; exit 3; }
+ IMG=$(ls -t "$CK"/ckpt_*.dmtcp 2>/dev/null | head -1)
++# the segment marker starts a line of its own: a killed msolve leaves its block-buffered log cut inside a line, and
++# f4prof.py reads only markers at the start of a line (M104 REVIEW verdict 3)
++mark() { if [ -s "$OUT/$TAG.log" ] && [ -n "$(tail -c1 "$OUT/$TAG.log")" ]; then echo >> "$OUT/$TAG.log"; fi
++  echo "== segment $N: $1 on $(hostname) $(date -Is)" >> "$OUT/$TAG.log"; }
+ LIMIT=${MSOLVE_TIMEOUT:-0}
+ TO=""; [ "$LIMIT" -gt 0 ] && TO="timeout $LIMIT"
+ ONEPID=""
+@@ -113,7 +117,7 @@
+ fi
+ if [ -n "$IMG" ] && [ -f "$CK/cpu.sig" ] && [ "$(cat "$CK/cpu.sig")" = "$SIG" ] && [ "$IMG" -nt "$CK/cpu.sig" ]; then
+   echo "restore $(basename "$IMG") ($(du -h "$IMG" | cut -f1), written $(date -Is -r "$IMG")) on $(hostname)"
+-  echo "== segment $N: restore on $(hostname) $(date -Is)" >> "$OUT/$TAG.log"
++  mark restore
+   /usr/bin/time -v -o "$OUT/$TAG.time.$N" "$D/dmtcp_restart" --join-coordinator -h localhost -p "$PORT" \
+       --ckptdir "$CK" "$IMG" >> "$OUT/$TAG.log" 2>&1
+   rc=$?
+@@ -126,7 +130,7 @@
+   echo "segment $N fresh start $(date -Is) on $(hostname): binary ${MSOLVE/#$HOME/\~} sha256 ${BINH:-missing} ($VER-$B)" >> "$CK/cmd"
+   sha256sum "$IN"; head -2 "$IN" | cut -c1-300
+   echo "cmd: ${MSOLVE/#$HOME/\~} -f $IN -o $OUT/$TAG.answer -t $T -v 2 $* (checkpoint every ${IVL}s)"
+-  echo "== segment $N: launch on $(hostname) $(date -Is)" >> "$OUT/$TAG.log"
++  mark launch
+   # shellcheck disable=SC2086
+   /usr/bin/time -v -o "$OUT/$TAG.time.$N" $TO "$D/dmtcp_launch" --join-coordinator -h localhost -p "$PORT" --no-gzip \
+       --ckptdir "$CK" "$MSOLVE" -f "$IN" -o "$OUT/$TAG.answer" -t "$T" -v 2 "$@" >> "$OUT/$TAG.log" 2>&1
+--- a/swarm/M88/cluster/f4prof.py
++++ b/swarm/M88/cluster/f4prof.py
+@@ -39,9 +39,9 @@
+ 
+     with open(path, errors='replace') as fh:
+         for line in fh:
+-            if line.startswith('== segment'):
++            if '== segment' in line:   # a marker; after a kill it may follow a cut log line (drivers before M105)
+                 flush()
+-                out.append('# ' + line.strip())
++                out.append('# ' + line[line.index('== segment'):].strip())
+                 continue
+             if 'TIMINGS' in line or 'COMPUTATIONAL DATA' in line:
+                 in_tail = True

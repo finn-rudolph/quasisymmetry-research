@@ -1,0 +1,23 @@
+== g0e: cal104.py swarm/M105/scratch/m93/unitedge_g0_k3.ms --par t,v --guard zg --line random --mode g2 --linalg 2 --pairs 0 --guards 1,2,M,4,8 --scales 1 --cap 3.5 --timeout 900 --slack 3 --out swarm/M105/scratch/cal/g0e --tag g0e  (SW_MEM_GB=5; started 18:43, ended 19:03)
+unitedge_g0_k3.ms: 54 equations, prime 65521; unknowns (weight read off) s1v:3 nr2:2 nr3:4 ni2:3 ni3:5 u:1; parameters ['t', 'v']; guards ['zg']
+lambda* = 1 (1), set by equation(s) [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51]; lambda_c distribution ['0', '1']; K = ceil(lambda*) = 1
+guard row 52: guard degree 1, unknown degree 0 (as written), parameter degree 2, 2 terms
+L0 (t, v) = (62912 + 1281 t, 57139 + 12968 t): 54 equations, lambda* = 1
+!! L0 k=1 g=1: NON-UNIT answer (basis): not sound under -l 44; rerun with -l 2 before believing it
+  L0  k=1  g=1   NONUNIT   wall   129.7  cpu     408   1.06 GB  deg 34   zero 32622   rounds 1613
+stage 1: scale(s) [1] (CPU summed over lines: {1: 408.0})
+!! L0 k=1 g=2: NON-UNIT answer (basis): not sound under -l 44; rerun with -l 2 before believing it
+  L0  k=1  g=2   NONUNIT   wall   191.3  cpu     529   1.06 GB  deg 34   zero 28469   rounds 4974
+!! L0 k=1 g=3: NON-UNIT answer (basis): not sound under -l 44; rerun with -l 2 before believing it
+  L0  k=1  g=3   NONUNIT   wall   235.3  cpu     647   1.06 GB  deg 34   zero 30007   rounds 6294
+!! L0 k=1 g=4: NON-UNIT answer (basis): not sound under -l 44; rerun with -l 2 before believing it
+  L0  k=1  g=4   NONUNIT   wall   169.2  cpu     491   1.06 GB  deg 34   zero 26948   rounds 5017
+  L0  k=1  g=8   unfinished wall   389.2  cpu    1150   1.06 GB  deg 33   zero 33265   rounds 7046
+summary (CPU s summed over 1 line(s); "-" = unfinished on some line):
+  k=1  g=1  408
+  k=1  g=2  529
+  k=1  g=3  647
+  k=1  g=4  491
+  k=1  g=8  -
+PICK: scale 1, guard weight 1 (CPU 408 s; 1.00x against k=1 g=1); lambda* = 1; median unknown weight at the pick 3
+rc=0
