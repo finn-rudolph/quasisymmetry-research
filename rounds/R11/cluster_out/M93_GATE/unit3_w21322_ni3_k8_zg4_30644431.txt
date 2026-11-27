@@ -1,0 +1,21 @@
+cluster_out.py copy of job 30644431 (request M93/GATE), 11-27 01:39 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30644431|M93-gate-unit3_w21322_ni3_k8-zg4|mit_preemptable|OUT_OF_MEMORY|0:125|04:11:42|2-00:00:00|2026-11-26T21:23:34|2026-11-27T01:35:16|0|node3609|16|192G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/M93/gate/unit3_w21322_ni3_k8_zg4/gate.slurm.out
+30644431.batch|batch||OUT_OF_MEMORY|0:125|04:11:42||2026-11-26T21:23:34|2026-11-27T01:35:16||node3609|16||201331008K||
+30644431.extern|extern||COMPLETED|0:0|04:11:42||2026-11-26T21:23:34|2026-11-27T01:35:16||node3609|16||||
+
+== Slurm log gate.slurm.out (889 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/M93/gate/unit3_w21322_ni3_k8_zg4/gate.slurm.out
+host node3609 job 30644431 segment 0 start 2026-11-26T21:23:36-05:00 cpus 16 build master-znver4 OMP_WAIT_POLICY=PASSIVE
+binary /orcd~ sha256 079957cf7dd9
+cpu: AMD EPYC 9474F 48-Core Processor | flags 93644648a787
+47df6b3cb74eefacab92a8d7a35321ff8928ec2a60344246aa384e4455d3c187  ../out/M93/gate/in/unit3_w21322_ni3_k8_zg4.ms
+s1v,nr2,nr3,ni2,t,u,v,zg,tau
+65521
+cmd: /orcd~ -f ../out/M93/gate/in/unit3_w21322_ni3_k8_zg4.ms -o ../out/M93/gate/unit3_w21322_ni3_k8_zg4/gate.answer -t 16 -v 2 -g 2 (checkpoint every 10800s)
+rc=137 end 2026-11-27T01:35:15-05:00
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 4:11:36
+	Maximum resident set size (kbytes): 200299652
+[2026-11-27T01:35:15.317] error: Detected 1 oom_kill event in StepId=30644431.batch. Some of the step tasks have been OOM Killed.
+
