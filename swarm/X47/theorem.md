@@ -1,4 +1,4 @@
-Last updated 2026-11-27 00:29 by X47
+Last updated 2026-11-27 00:32 by X47
 
 # The one-prime cover for piece A
 
@@ -18,11 +18,11 @@ The UNIT at 65521 comes from the complementary Q != 0 and Q = 0 charts of M48, f
 | h,s,g all units | any pole | Closed by the three weighted charts below. |
 | s positive, h,g units | integral | Closed by the exact thick ideal below. |
 | h positive, s,g units | integral | Pole of (sg+16z²-2z)/h excluded exactly below. Further finite-ratio equations in hnormal.txt, implicit.txt and hr5.txt. |
-| g positive, h,s units | integral | The exact sheet z=0,w=h³s and its first transverse conditions in gwall.txt and gnormal.txt. Off-sheet and exceptional loci require separate checks. |
+| g positive, h,s units | integral | At z=0 the residue must have w=h³s. At rank two the possible sheet centres form finite schemes. The rank-drop curve and the z-unit chart need more work. |
 | Two parameters positive, third a unit | integral | All three first Newton fans leave nonempty divisors at every tested cone and ray in their complete positive fans, faces.txt. |
-| Three parameters positive | integral | Open. |
-| One or more parameter poles, all three jet coordinates integral | integral | All pair fans with third parameter a unit in faces.txt. See pair restrictions below. Simultaneous three moving parameters open. |
-| Some nonunit parameter, including poles | any jet pole | Open outside any refined chart explicitly identified below. |
+| Three parameters positive | integral | All 29 relatively open cones of the common fan have a dimension-four first divisor. The higher strict transforms are open. |
+| One or more parameter poles, all three jet coordinates integral | integral | Every isolated pole with the other parameters units closes. Two-coordinate fans are in faces.txt and all three-coordinate fans in triple.txt, including their generators. Only surviving cones need higher tests. |
+| Some nonunit parameter, including poles | any jet pole | For exactly one moving parameter, all 18 chart/sign fans are in mixed.txt. Empty cones close. Mixed jet infinity with two or three moving parameters is open. |
 
 ## Jet infinity above the parameter torus
 
@@ -81,6 +81,43 @@ Choose the 1,769 rows R and columns C specified by aline.py and its K65 struct r
 
 with d_r nonzero and d_r,b_ri in Q[s]. The support of each left relation is sampled for discovery only. Verification uses the original polynomial entries on every selected column. The largest support has 135 pivot rows. The 77 verified left relations have SHA256 9b7a3e4f1a1315f5ef62a37f844645d77629033b611f63279714d2d56d854b11.
 
-Define the 1,769 cofactor coefficients to be adj(M)e[R], in the order C, and set all other coefficients to zero. The pivot rows give D e[R] by the adjugate identity. The displayed relations imply d_r times the residual is zero in each other row. Since Q[s] is a domain, every residual is zero. This is an exact determinant formula over Q[s] for all polynomial cofactors of D(s)g². Its denominator has degree at most 22,997. The normalized rows used to form A are necessary for the guarded jets even at values of s where an earlier scalar denominator in the core model has zero guard. The original application is only for s,g nonzero.
+Define the 1,769 cofactor coefficients to be adj(M)e[R], in the order C, and set all other coefficients to zero. The pivot rows give D e[R] by the adjugate identity. The displayed relations imply d_r times the residual is zero in each other row. Since Q[s] is a domain, every residual is zero. This is an exact determinant formula over Q[s] for all polynomial cofactors of D(s)g². Its denominator has degree at most 22,997. The core is applied only on its original domain s,g nonzero.
 
 Reproduce with supp.py A ... --power 2, aline.py, aleft.py and aleftq.py (arguments and logs in NOTES.md). The exact polynomial identities and nonzero determinant certify the line test asked for in the brief. This gives a dense open of the line. The roots of D, including possible artificial rank drops, have not been excluded on this line. Expanding the full right cofactors is unnecessary for verification.
+
+## Three-parameter and mixed jet fans
+
+For three moving parameters and bounded jets, intersect each sign orthant with the positive simplex for absolute valuations. In each row the exposed exponent is constant in the relative interior of each normal cone. triple.py constructs the common refinement by exact homogeneous polygon clipping. Its floating-point hull proposes candidate vertices only. At every vertex of each computed polygon the code checks every input exponent against the selected minimum, and checks exact total area one. Interiors for distinct exponents cannot overlap. This certifies the fan used for the test. Each two-dimensional cell of the simplex, each interior edge and each interior vertex has an explicit relative-interior representative in triple.txt. Reinstating the signs on the listed generators recovers its cone of valuations. The reduction and initial-coefficient normalization are the same as for the two-coordinate fan. An empty modular divisor or a constant p-unit initial row closes that cone.
+
+| Signs of v(h),v(s),v(g) | Empty / total cones |
+|---|---|
+| +++ | 0 / 29 |
+| ++− | 3 / 19 |
+| +−+ | 5 / 15 |
+| +−− | 5 / 5 |
+| −++ | 2 / 5 |
+| −+− | 14 / 19 |
+| −−+ | 4 / 5 |
+| −−− | 12 / 13 |
+
+The only possible all-pole directions are in the relative interior of the cone spanned by (-1,-1,-3) and (-1,-4,0). In particular v(s)+v(g)=4v(h). The only remaining cone with h,s poles and g positive is spanned by (0,-1,1) and (-1,-4,0) and satisfies the same linear relation. The generators on the boundary of an orthant belong to the separately tested lower-dimensional sign patterns.
+
+With one moving parameter and bounded jets, every single pole closes uniformly over the other parameter units (mixed.txt). For jet infinity, fix the (5,1,4) chart by its maximizing coordinate as above. Take the common two-coordinate Newton fan in tau and the moving parameter on the exact homogenized rows, with the other two parameters units. Homogenized jet residues can be zero. mixed.txt lists open cones alternating with their exact break rays by slope v(parameter)/v(tau), giving every initial dimension for each of the three charts and both signs of each parameter. For positive g the w-chart closes for every slope. For positive h on the z-chart all slopes greater than 1/2 close. The complementary charts retain divisors. No proof for an occupied divisor follows just from this test.
+
+## The finite g-edge
+
+Suppose g has positive valuation, h,s are units and the jet coordinates are bounded. At g=z=0, the gcd of the restrictions contains W=w-h³s. If W is nonzero in the residue field, divide every restricted row by W. Row 7 then gives w as the polynomial in h,s displayed in goff.txt, with constant pivot after division by h⁴s. Substitution in all rows and inversion of hsW gives [1] at 65521. Thus any residue with z=0 belongs to the sheet W=z=g=0. Every exact row vanishes identically along that sheet for all x,h,s.
+
+Let n=(z,W,g) and form the 17-by-3 linear normal matrix M at the sheet, over Q[x,h,s]. The cross product of rows 5 and 6 divided by its polynomial gcd gives a primitive vector V. Direct contraction is zero for all 17 linear rows. Each nonzero pair cross product is a polynomial multiple of V. The g-coordinate of V is proportional to 32h⁵+32h³+48h²s+3s. The rank-drop locus consists of V=0 (dimension one at p on hs nonzero) and the common zeros of all cross-product multipliers (dimension zero there).
+
+At a rank-two centre choose a unit component V_j and put t=n_j/V_j using V evaluated at the actual, possibly moving, x,h,s. In the residue field the initial normal vector must lie in the kernel: divide the original rows by a component of n of least valuation. Consequently n_j has that valuation and t is nonzero. The two exact equations with a nonzero complementary linear minor imply n−Vt belongs to t² times the valuation ring: the j coordinate is zero, the two linear rows on the other coordinates have unit determinant, and their higher terms belong to t². Write n=Vt+t²e. For a row with lowest homogeneous normal form F_d, gcone.py checks F_d(V)=0 identically, even for d=2,3,4. Division by t^(d+1) followed by reduction therefore gives an affine-linear condition on e with coefficients in the residue field:
+
+    grad F_d(V) · e + F_(d+1)(V) = 0.
+
+Taking primitive polynomial syzygies of the gradients gives 39 necessary equations in the base coordinates. gsecond.py verifies the syzygies and checks p-integrality before reducing. Inverting hs and in turn V_g, V_z, V_w gives dimension-zero schemes of respective lengths 22,16,22 at 65521. Some minors survive on their supports. This excludes every rank-two centre outside the finite union of these schemes. The initial kernel alone excludes none of these directions. The schemes are only necessary and can overlap. The curve and the finite points at rank drop require other charts.
+
+## Generic two-parameter base in characteristic zero
+
+The same Cramer circuit works before specializing h. Build A(h,s) from the full seventeen rational core rows with the same multiplier monomials and column indices. aplane.py checks every monomial of each selected product occurs in the enumerated output basis. It constructs the original entries as bivariate polynomials in Q[h,s] and recomputes all 77 left identities with the same conjectured supports. Every coefficient of each identity on every selected column and of its target relation is checked in Q[h,s]. The SHA256 digest of the 77 relation digests is 9bff54f1aeb84b87d407ee9d883cb466cf1299284c44727c305411fe02911a10. The run took 71 seconds (aplane.txt). Scalar normalizations are in Q, and the polynomial denominators of the row relations are nonzero and are cleared before testing the residual.
+
+Put D(h,s)=det A(h,s)[R,C]. It specializes at h=3 to the polynomial with the nonzero determinant witness above. The same adjugate proof now gives an exact identity D(h,s)g² in the ideal generated by the model-J core over Q[h,s,x,z,w,g]. Therefore every putative piece-A counterexample projects to D(h,s)=0. This is a partial characteristic-zero result over the whole two-parameter base, including any algebraic value of g, and bypasses boundary integrality on the open D nonzero. The polynomial is supplied as an explicit determinant circuit. Its vanishing is necessary only, and no calculation here establishes that all or any of its points lift. This does not prove the requested all-parameters theorem.

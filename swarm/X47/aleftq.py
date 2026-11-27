@@ -1,4 +1,4 @@
-# Last updated 2026-11-27 00:27 by X47
+# Last updated 2026-11-27 00:30 by X47
 """Exact left relations over Q[s]. Together with one nonzero modular determinant these are a Cramer circuit for the K65 line."""
 import argparse
 import hashlib
@@ -56,14 +56,14 @@ def verify(A,r,supp,sol,rhs):
     assert sum((q*rhs.get(i,0).numerator for i,q in co.items()),ZERO)==common*rhs.get(r,0).numerator
     return common,co
 
-def solve(A,r,supp,p,at):
+def solve(A,r,supp,p,at,degree=lambda f:f.degree(),evaluate=None):
     # Choose the sparsest exact column equations forming a square nonsingular system at the price point.
     eq={}
     for i in supp:
         for j,f in A[i].items():eq.setdefault(j,{})[i]=f
-    cols=sorted(eq,key=lambda j:(len(eq[j]),max(f.degree() for f in eq[j].values()),j))
+    cols=sorted(eq,key=lambda j:(len(eq[j]),max(degree(f) for f in eq[j].values()),j))
     def val(f):
-        q=f(at);return int(q.p)*pow(int(q.q),-1,p)%p
+        q=f(at) if evaluate is None else evaluate(f);return int(q.p)*pow(int(q.q),-1,p)%p
     m=nmod_mat([[val(eq[j][i]) if i in eq[j] else 0 for j in cols] for i in supp],p)
     R,rank=m.rref();assert rank==len(supp)
     chosen=[];k=0
@@ -89,8 +89,8 @@ def solve(A,r,supp,p,at):
             div=br
             for q in D.values():
                 div=div.gcd(q)
-                if div.degree()==0:break
-            if div.degree()>0:
+                if degree(div)==0:break
+            if degree(div)>0:
                 D={c:q//div for c,q in D.items()};br=br//div
             lc=next(iter(D.values())).leading_coefficient()
             equations[k]=({c:q/lc for c,q in D.items()},br/lc)
