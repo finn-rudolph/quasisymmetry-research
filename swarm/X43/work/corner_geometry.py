@@ -1,4 +1,4 @@
-# Last updated 2026-11-27 00:06 by X43
+# Last updated 2026-11-27 00:10 by X43
 """Locate the support of T in the square-boundary quotient in the three charts."""
 import sys
 from pathlib import Path
@@ -17,10 +17,12 @@ if mode=='Bn':
         d=d.gcd(v)
     print('Bn common gcd',d)
     code='ring r=65521,(h0,g0),dp; ideal I='+','.join(str(f) for f in rows)+';'
-    code+='ideal G=std(I); print("DIM "+string(dim(G)));print("LENGTH "+string(vdim(G)));print("BASIS "+string(G));'
+    code+='ideal G=std(I); print("DIM "+string(dim(G)));print("LENGTH "+string(vdim(G)));'
+    code+='proc powerMod(poly a,int k,ideal G){poly b=1;while(k>0){if(k%2){b=reduce(a*b,G);}a=reduce(a*a,G);k=k div 2;}return(b);}'
+    code+='ideal K=kbase(G);ideal Fr;for(int i=1;i<=size(K);i++){Fr[i]=powerMod(K[i],65521,G);}print("REDUCED "+string(rank(coeffs(Fr,K,h0*g0))));'
     test=singular.run(code,timeout=90)
     assert test.ok,test.reason
-    print('\n'.join(x for x in test.output.splitlines() if x.startswith(('DIM','LENGTH','BASIS'))))
+    print('\n'.join(x for x in test.output.splitlines() if x.startswith(('DIM','LENGTH','REDUCED'))))
     sys.exit(0)
 
 a=Path(source)
@@ -35,7 +37,7 @@ code=f'ring r={pi.char},({",".join(names)}),dp; ideal G={",".join(run.answer.bas
 code+=f'ideal B=quotient(G,ideal(T))+ideal(T,{boundary});option(redSB); B=std(B);'
 code+='int i;int j;list L;ideal C;'
 nonpar='*'.join(v for v in names if v not in ['h0','g0'])
-for label,constraint in [('B','0'),('FIRST',first),('SECOND',second),('LAST',extra),('BOTH',first+','+second),('SLOPE','g0-2*h0')]:
+for label,constraint in [('B','0'),('FIRST',first),('SECOND',second),('LAST',extra),('BOTH',first+','+second),('SLOPE','g0-2*h0'),('SLOPE_NO_M','g0-2*h0,'+extra)]:
     code+=f'print("TEST {label}"); ideal Bc=std(B+ideal({constraint})); C=std(eliminate(Bc,{nonpar}));print("DIM "+string(dim(Bc))+" "+string(dim(C)));'
     code+='for(i=1;i<=size(C);i++){L=factorize(C[i]);for(j=1;j<=size(L[1]);j++){print("FAC "+string(L[1][j])+" "+string(L[2][j]));}}'
     if label in ('B','SLOPE'):

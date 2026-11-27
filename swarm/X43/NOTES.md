@@ -1,4 +1,4 @@
-Last updated 2026-11-27 00:09 by X43
+Last updated 2026-11-27 00:11 by X43
 
 Status: Phase 1 resumed. EDISC and the first thick-unit T1f have answered. Checking the discriminant interpretation and the common corner support before returning to the gate.
 
@@ -38,3 +38,5 @@ Run `swarm/sw read X43` and `swarm/sw jobs X43` first. No local solver is runnin
 Resumed after EDISC, nr2wt and the Bn tangent jobs. A critical correction from the actual 13 Bn j0 generators: their gcd is 1 and the projection quotient has dimension zero and length 110, so the degree-12 new-point curve is generically unramified. All other new Bn tangent patches are empty. Exact Newton faces of F show 20 simple poles at 8h+g=0 and two simple poles at g=2h, with squarefree nonzero leading residues. F488 has discriminant valuation one. F514 has valuation two and just one double scalar root generically, as verified by specializing at (18233,6) and (9134,6). Thus its quadratic cluster splits over a strict henselization. Native lengths at those two fibres are both 20 reduced, against 19 reduced at total length 20 on a sample of F488. Working out the extent of the finite native model and the shared corner support before repricing.
 
 Exact corner support calculation (work/corner_geometry.py). In utT, B0+(V) is the unit ideal, and in vtT B0+(Up) is the unit ideal. Thus the whole bad support of each is in their finite étale overlap, including at g=2h. Adding R projects precisely to g=2h in both. rtT sees the common support with R invertible, because its own Up and Vp are units on B0. One product calculation in either utP or vtP suffices on the entire shared exceptional support. Keep the already queued utP continuation from the measured 128G failure. Request cancellation of vtP (30641386) and hold its companion.
+
+Bs full modular thick basis exhausted 380G (30646653). My next direction is structural: use n-linear rows and the conormal/relative tangent test on the finite e-scheme, with local generic residues and an open-set test. Bn is the same test where mp is a unit; only the degree-12 locus is new. The generic n-linear test and the geometry cost substantially less than a full two-parameter thick basis. Leave Bs g16 and a larger node unsubmitted pending this reduction. The Bn g1 job could still settle new-locus T1f, so keep it for now.
