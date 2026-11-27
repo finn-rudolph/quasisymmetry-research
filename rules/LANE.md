@@ -1,4 +1,4 @@
-Last updated 2026-11-24 13:00 by the orchestrator (Claude Opus 5.5), rules cleanup
+Last updated 2026-11-26 21:47 by the orchestrator (Claude Opus 5.5): cluster requests state their weights and the line check (the user)
 
 # Rules for lanes
 
@@ -66,7 +66,9 @@ and size them generously: up to 32 cores, 380 GB (nodes up to 1.5 TB) and 48 h p
 
 1. Write the request into `swarm/<ID>/cluster/README.md`, one section per request, named `<request>`: exact commands
    (from the repository root), resources (cores, memory, time), expected answer and what each possible answer means,
-   priority. Commit it (`swarm/sw commit` or `sync`).
+   priority. For an msolve run with two or more symbolic parameters, also its weights (guard weight g = 4 by default)
+   and the line check's table (`python -m qslib.calibrate IN --par ... --json`), or why it was skipped
+   (`rules/CLUSTER.md`, "Weights"; K70). Commit it (`swarm/sw commit` or `sync`).
 2. Register it: `swarm/sw ask <ID> <request> "<one line: what and why>"`. This appends a `REQ` row to
    `rounds/<current>/JOBS.md` and posts an `ASK` line.
 3. The orchestrator appends `SUB` (job IDs) and `OUT` (outcome) rows for your request. `swarm/sw jobs <ID>` shows

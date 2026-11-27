@@ -1,4 +1,4 @@
-Last updated 2026-11-25 21:06 by the orchestrator (Claude Opus 5.5): -l 44 for runs whose answer is [1]; the group pool (gpool)
+Last updated 2026-11-26 21:47 by the orchestrator (Claude Opus 5.5): weights of msolve runs (guard weight 4 by default, the line check, a higher weight for runs that decide a statement; the user)
 
 # Cluster rules (orchestrator only)
 
@@ -83,6 +83,29 @@ Lanes request jobs as in `rules/LANE.md` (Cluster requests). This file is how th
   consistent. Name it in every request: `gen_solve.sh -l 44`, `msolve_ckpt.sbatch ... -l 44`, `run_msolve(...,
   linalg=44)`; none of them sets it by default. (M77's Q2PLANE ran exact for two days because its request named no
   `-l`; the user, 25 Nov.)
+- **Weights of msolve runs with two or more symbolic parameters, or expected above 32 GB** (K70; M105 and its
+  referee; the user, 26 Nov). The request names its weights: the unknowns' vector and scale, and the guard weight g
+  (each Rabinowitsch variable z -> z^g; `python -m qslib.msolve reweight IN OUT --guards g` in the generator step,
+  printing both sha256). **The default is g = 4.** Before a run requested at 128G or more, the line check decides
+  (`python -m qslib.calibrate IN --par ...` in the run's own mode: g = 1 against g = 4 on one generic line; minutes):
+  - WEIGHTED: g = 4 alone.
+  - PLAIN or plain+twin (g = 1 takes less CPU by more than 1.2x): send g = 1 and g = 4 as twins; g = 1 alone only if
+    g = 4's largest line matrix is not smaller (it was 3.8-114x smaller on every line pair so far, and memory is what
+    stops planes).
+  - BOTH (the line does not finish on the workstation): send g = 4 and run the same check on the cluster
+    (`--print-cluster`; 16 cores, 64-128G, hours at most); send g = 1 only if that check says PLAIN or does not
+    finish either. Where the plane run itself should take less than the cluster check, send both forms at once.
+  - **A run that decides a statement also tries a higher weight:** `--guards 1,4,16` on the line. When the line
+    cannot rank g = 4 and 16 (all variants in seconds), compare them on a generic plane that fits the workstation and
+    send the plane's pick (M106: g = 16 ran 3.8x faster than g = 4 on a plane where the lines could not rank them,
+    and was the only weight whose volume fit).
+
+  The thresholds 1.2x and 1.5x are provisional (about ten line pairs; no plane has yet tested a line that favoured
+  g = 1): revise them, and K70, as plane pairs answer. A line's memory says nothing about its plane's; its largest
+  matrix is the only memory signal. Keep the previous weighting as a twin only when the run decides a statement and
+  the per-user memory allows. Never weight solve mode. Read bases, leading ideals and vdim of a weighted run as the
+  weighted ideal's; a `[1]`, a membership of a power of an unsubstituted variable (M93's tau^3) and an elimination to
+  unsubstituted variables are the input's (`qslib/README.md`, "Weighted inputs").
 - Long msolve runs (over about 12 h on `mit_preemptable`): the checkpointing driver
   `swarm/M84/cluster/msolve_ckpt.sbatch` (DMTCP; usage at its top; K82). Take images every 2-4 h. A requeue or a
   resubmission of the same command resumes from the newest image, also past the 48 h limit, but only on the same CPU
