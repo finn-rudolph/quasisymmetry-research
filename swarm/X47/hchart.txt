@@ -1,0 +1,5 @@
+at h=0 off the double root {'dim': '-1', 'length': '1', 'small': '1'}
+transformed exact rows [583, 5487, 5487, 5488, 2025, 363, 363, 161, 17418, 17418, 8058, 8058, 5487, 2159, 2159, 650, 650]
+v(h),v(b) cone (2, 1) dim 4 basis 2 z+2730
+v(h),v(b) ray (1, 1) dim 4 basis 8 z^2*s*g*iv+8190*z*s*g*iv+8190
+v(h),v(b) cone (1, 2) dim 4 basis 3 z*s*g*iv-2*w*s*g*iv-3840*z^3+256*z^2+1280*z*w+8*z+21715*w+1

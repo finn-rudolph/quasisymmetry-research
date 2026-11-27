@@ -1,0 +1,12 @@
+system c3f5e5da504a3a141bb5d1b00a63af9510b146fac75fecfe45b4dd302c612ebb
+[    0.4s] struct: order degasc_rev, 407 unknowns, 289 equations, rank 270, square system 270 x 270, t-degree of entries <= 32
+[    0.8s] struct: order degasc_r3, 407 unknowns, 289 equations, rank 270, square system 270 x 270, t-degree of entries <= 32
+[    2.9s] series: prime 0 (2147483647), t0 = 795582645, 3500 coefficients, n = 270, nnz(B) = 491744
+degasc_rev common denominator degree 473
+[    5.7s] series: prime 0 (2147483647), t0 = 795582645, 3500 coefficients, n = 270, nnz(B) = 481120
+degasc_r3 common denominator degree 460
+factor x 11
+factor 8*x + 2147483646 9
+factor 24*x + 2147483646 4
+factor 32*x + 2147483646 8
+residual gcd degree 2

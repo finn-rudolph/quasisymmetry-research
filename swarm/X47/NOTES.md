@@ -1,4 +1,4 @@
-Last updated 2026-11-26 23:55 by X47
+Last updated 2026-11-26 23:59 by X47
 
 Active. Rebuild M107's exact and finite-field inputs into this lane, then study initial forms at the parameter corners and test whether a chart adapted to the raw stage-9 equations settles the native h = 0 piece. Compare exact boundary calculations against the recorded 65521 UNIT. No cluster request.
 
@@ -8,3 +8,5 @@ faces.py computed all two-parameter Newton cones/rays for integral core coordina
 
 Exact new closure of the whole finite s-edge at p=65521. sverify.py mod/inc/gb: s^4 is a member of the reconstructed G; trim the ideal generators mod s^5, verify 65521 basis equality by coefficients, discard terms divisible by pure monomials of G for G'2, and use Singular system("verifyGB",GG) for G'1 over Q. Positive test (no isSB attribute) in 1.4 s, wrong-basis control rejected. All hypotheses with k=5. The basis is reproducible from M107's recon107.py as in prior/runs/s_edge_overQ.txt; pickle hash in sverify.txt. No cluster needed here.
 B: normalized t=s²,u=s*k3v0,v=s*k3v1, z=k3v3 reduces stage 10 to 12 equations of degree <=10 in (t,u,v) over Q[z]; a sample z supports a K65 certificate of t with 407 columns and rank 270. On A's fallback line h=3, s symbolic, g1 an unknown, a K65 support at one s has 10471 columns (asup.txt); no characteristic-zero identity yet.
+
+BPLANE prepared. At one prime two orders give denominators 473,460, common factors z,8z-1,24z-1,32z-1 and z+1/312,z-5/3. The last two fibres have exact t-nilpotence of orders 2,1 (bexception.txt). M55 reconstructs/verifies the two full t identities; results determine the exact remaining finite set. Check swarm/sw jobs X47. Next independent work on A: near h=0 set b=s*g1+16z²-2z. The finite h-wall requires b=0 mod v, and v(b)<v(h) forces z=1/24 mod v (hchart.txt). Analyse the strict transform and the mixed charts before any expensive request.

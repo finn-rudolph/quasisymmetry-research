@@ -1,0 +1,2 @@
+p 0 z -1/312 OK; script sha256 f72dc23638029b97; Singular 4.4.1 /usr/bin/Singular; 4.5 s; peak 0.04 GB {'n': '6', 'dim': '0', 'order': '2'}
+p 0 z 5/3 OK; script sha256 07f167b39f0c159b; Singular 4.4.1 /usr/bin/Singular; 7.4 s; peak 0.04 GB {'n': '4', 'dim': '0', 'order': '1'}

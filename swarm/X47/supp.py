@@ -1,4 +1,4 @@
-# Last updated 2026-11-26 23:50 by X47
+# Last updated 2026-11-26 23:59 by X47
 """K65 probe with the target t (or 1) using qslib.singular. Emit the supports to the lane scratch directory."""
 import sys,json,hashlib,pickle,argparse
 from pathlib import Path
@@ -45,7 +45,7 @@ def run(a):
         'int i; poly acc=0; for(i=1;i<=nrows(L);i++){acc=acc+L[i,1]*I[i];}',singular.emit('valid','acc==goal')]
     for i in range(len(rows)):
         sc += [singular.emit('L%d'%i,'string(L[%d,1])'%(i+1))]
-    ans=singular.run('\n'.join(sc),cores='4-7',timeout=a.timeout,max_rss_gb=2.7)
+    ans=singular.run('\n'.join(sc),timeout=a.timeout,max_rss_gb=2.7)
     print(a.case,'source',hashlib.sha256(src).hexdigest(),'p',p,'parameter',a.at,ans.summary(),flush=True)
     if not ans.ok or ans.values['valid']!='1':
         print('unfinished',ans.reason,flush=True)
