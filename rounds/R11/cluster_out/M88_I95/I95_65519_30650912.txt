@@ -1,0 +1,199 @@
+cluster_out.py copy of job 30650912 (request M88/I95), 11-27 05:55 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30650912|M88-i95ctl-65519|mit_preemptable|OUT_OF_MEMORY|0:125|04:42:34|1-00:00:00|2026-11-27T01:09:35|2026-11-27T05:52:09|1|node2501|16|190G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/M88/I95_65519/ctl.slurm.out
+30650912.batch|batch||OUT_OF_MEMORY|0:125|04:42:34||2026-11-27T01:09:35|2026-11-27T05:52:09||node2501|16||199229404K||
+30650912.extern|extern||COMPLETED|0:0|04:42:37||2026-11-27T01:09:35|2026-11-27T05:52:12||node2501|16||||
+
+== Slurm log ctl.slurm.out (5497 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/M88/I95_65519/ctl.slurm.out
+host node2501 job 30650912 restart 1 start 2026-11-27T01:09:37-05:00 checkout 8f3f209c+dirty: qslib/cluster/gen_solve.sh       -g 'bash swarm/M88/review/i95_gen.sh 65519 ../out/M88/I95_65519' -G g2 -l 2 -m 2000 -t 40000 -j 16 -o ../out/M88/I95_65519/ctl --       ../out/M88/I95_65519/ctl9g_65519.ms ../out/M88/I95_65519/ctl9_65519.ms
+msolve: 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+gen_solve: host node2501 job 30650912 start 2026-11-27T01:09:37-05:00 msolve 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve
+gen_solve: 2 target(s), timeout 40000s each, threads 16 (OMP_WAIT_POLICY PASSIVE), mode g2, pairs 2000, elim 0, linalg 2
+gen_solve: Slurm time limit / left: 1-00:00:00 / 23:59:57
+gen_solve: generator: bash swarm/M88/review/i95_gen.sh 65519 ../out/M88/I95_65519
+raw sha256 f33e0798ffd46da696488cc85be974f128c2c7dcc7c5d2c4bbbd090fa0a6617d
+core: 70 polys in ['s1v', 's2v', 'nr2', 'nr3', 'nr4', 'nr5', 'nr6', 'nr7', 'ni2', 'ni3', 'ni4', 'ni5', 'ni6', 'ni7'] + ['t', 'u']; ... guards ['u', 't']; pivots [('a2v', 5), ('a3v', 6), ('a4v', 7), ('s3v', 9), ('a5v', 9), ('s4v', 9), ('a6v', 10), ('s5v', 10), ('a7v', 10), ('s6v', 10), ('a8v', 11), ('s7v', 11)] (6.4s)
+core: 24 polys in ['s1v', 's2v', 'nr2', 'nr3', 'nr4', 'nr5', 'ni2', 'ni3', 'ni4', 'ni5'] + ['t', 'u']; ... guards ['u', 't']; pivots [('a2v', 5), ('a3v', 6), ('a4v', 7), ('s3v', 9), ('a5v', 9), ('s4v', 9), ('a6v', 9), ('s5v', 9)] (1.4s)
+input h0p_wlev_65519.ms: 70 polys, tdeg max 26, 269936 terms, 7.4 MB (4.4s)
+core core_h0_65519.pkl: 70 polys -> 70 non-zero on the line g0 = 44669 + 3566 T, s0 = 34119 + 19859 T (p 65519)
+wrote l11w_65519.ms
+core core_h0_65519.pkl: 70 polys -> 70 non-zero on the line g0 = 44669 + 3566 T, s0 = 34119 + 19859 T (p 65519)
+wrote l11wp_65519.sing order wp(1,3,5,2,4,6,8,10,12,3,5,7,9,11,13,1) rows 71
+core core9_h0_65519.pkl: 24 polys -> 24 non-zero on the line g0 = 44669 + 3566 T, s0 = 34119 + 19859 T (p 65519)
+wrote ctl9_65519.ms
+core core9_h0_65519.pkl: 24 polys -> 24 non-zero on the line g0 = 44669 + 3566 T, s0 = 34119 + 19859 T (p 65519)
+wrote ctl9wp_65519.sing order wp(1,3,5,2,4,6,8,3,5,7,9,1) rows 25
+core core9_h0_65519.pkl: 24 polys -> 24 non-zero on the line g0 = 0 + 1 T, s0 = 34119 + 0 T (p 65519)
+wrote ctl9g_65519.ms
+4 files: 0 with errors, 4 with warnings only, 0 clean
+    warning  duplicate-polynomial     4 files
+03f243130bfa99b7a80205cbd4cbe6e568b4f737aa01ffddcbb3ca8d3c932762  h0p_wlev_65519.ms
+b740d68096bc040e1aeab9c2f5358bcadc47dd33f11c69fbed5782aa46076942  l11w_65519.ms
+c58b1ba2e48043dceec013bf8a8d0fbb8081241e4ff8b47626b648842af13c87  ctl9_65519.ms
+309149f407c33e5aa56f6357ea5732dbfbc8e15f08ee3c9b56a67fcd9f5a37a6  l11wp_65519.sing
+293c6ccaed13d745e5ce7bc5cf5e89425c07772eb1690d246e075a3952474556  ctl9wp_65519.sing
+32fcf88f6631253f27fe7a9efb541e1276412e3e447f9ae4c9dc2f05edab90fc  ctl9g_65519.ms
+input hashes as tested on the workstation (plane, line, two controls, two Singular scripts): OK
+gen_solve: generator rc=0 seconds=26
+== target ../out/M88/I95_65519/ctl9g_65519.ms: sha256 32fcf88f6631253f, 167230 bytes
+   input: 12 variables, characteristic 65519, 25 polynomials; lint WARN: duplicate-polynomial x1
+   cmd: /orcd~ -f ../out/M88/I95_65519/ctl9g_65519.ms -o ../out/M88/I95_65519/ctl/ctl9g_65519.ms.answer -t 16 -g 2 -m 2000 -l 2 -v 2
+   msolve: 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve
+   rc=0 seconds=399.2 maxrss_kb=24548532 timed_out=0 timeout=40000s omp_num_threads=16 rlimit_as=unlimited omp_wait_policy=PASSIVE
+   answer: BASIS (10531 elements, mode g2)
+   head: [1*zg0^1*T^2+40675, 1*nr2^3*T^1+30712*s1v^1*nr2^1*T^2+38446*nr2^2*T^2+61424*nr2^1*ni2^1*T^2+29866*s1v^1*T^3+10293*nr2^1*T^3+59732*ni2^1*T^3+21839*s1v^1*nr2^2+18302*nr2^3+21839*nr2^2*ni2^1+1365*s1v^2*T^1+58071*s1v^1*nr2^1*T^1+42636*nr2^2*T^1+4095*s1v^1*ni2^1*T^1+3523*nr2^1*ni2^1*T^1+2730*ni2^2*T^1+27613*s1v^1*T^2+40851*nr2^1*T^2+55226*ni2^1*T^2+31400*s1v^2+49373*s1v^1*nr2^1+54411*nr2^2+5438*nr2^1*nr3^1+62800*s1v^1*ni2^1+49373*nr2^1*ni2^1+31400*ni2^2+9712*s1v^1*T^1+11283*nr2^1*T^1+3925*ni2^1*T^1+2179*s1v^1+58308*nr2^1+61594*nr3^1+2179*ni2^1+14054*T^1+39544, 1*s1v^1*nr2^1*T^3+16882*nr2^2*T^3+2*nr ...
+== target ../out/M88/I95_65519/ctl9_65519.ms: sha256 c58b1ba2e48043dc, 238704 bytes
+   input: 12 variables, characteristic 65519, 25 polynomials; lint WARN: duplicate-polynomial x1
+   cmd: /orcd~ -f ../out/M88/I95_65519/ctl9_65519.ms -o ../out/M88/I95_65519/ctl/ctl9_65519.ms.answer -t 16 -g 2 -m 2000 -l 2 -v 2
+   msolve: 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve
+   rc=-9 seconds=6166.4 maxrss_kb=198837672 timed_out=0 timeout=40000s omp_num_threads=16 rlimit_as=unlimited omp_wait_policy=PASSIVE
+   answer: NO ANSWER (killed by signal 9 (SIGKILL))
+   last messages:  14    2000    5024 3273473 x 3483202     0.19%      242 new    1758 zero       677.41 | 9469.75       |  14     450    5331 3522652 x 3736722     0.18%        9 new     441 zero       813.05 | 12168.67      |  15    2000    4963 4419746 x 4649444     0.13%
+gen_solve: summary
+   ../out/M88/I95_65519/ctl9g_65519.ms: BASIS (10531 elements, mode g2)
+   ../out/M88/I95_65519/ctl9_65519.ms: NO ANSWER (killed by signal 9 (SIGKILL))
+gen_solve: end 2026-11-27T02:59:40-05:00 elapsed 6603s; targets without answer: 1 of 2
+rc=1 end 2026-11-27T02:59:40-05:00
+[2026-11-27T02:59:40.753] error: Detected 1 oom_kill event in StepId=30650912.batch. Some of the step tasks have been OOM Killed.
+
+== answer head (first 1200 bytes) of ctl9g_65519.ms.answer (1642887756 bytes); path ~/orcd/scratch/orch/out/M88/I95_65519/ctl/ctl9g_65519.ms.answer
+#Reduced Groebner basis data
+#---
+#field characteristic: 65519
+#variable order:       zg0, s1v, s2v, nr2, nr3, nr4, nr5, ni2, ni3, ni4, ni5, T
+#monomial order:       graded reverse lexicographical
+#length of basis:      10531 elements sorted by increasing leading monomials
+#---
+[1*zg0^1*T^2+40675,
+1*nr2^3*T^1+30712*s1v^1*nr2^1*T^2+38446*nr2^2*T^2+61424*nr2^1*ni2^1*T^2+29866*s1v^1*T^3+10293*nr2^1*T^3+59732*ni2^1*T^3+21839*s1v^1*nr2^2+18302*nr2^3+21839*nr2^2*ni2^1+1365*s1v^2*T^1+58071*s1v^1*nr2^1*T^1+42636*nr2^2*T^1+4095*s1v^1*ni2^1*T^1+3523*nr2^1*ni2^1*T^1+2730*ni2^2*T^1+27613*s1v^1*T^2+40851*nr2^1*T^2+55226*ni2^1*T^2+31400*s1v^2+49373*s1v^1*nr2^1+54411*nr2^2+5438*nr2^1*nr3^1+62800*s1v^1*ni2^1+49373*nr2^1*ni2^1+31400*ni2^2+9712*s1v^1*T^1+11283*nr2^1*T^1+3925*ni2^1*T^1+2179*s1v^1+58308*nr2^1+61594*nr3^1+2179*ni2^1+14054*T^1+39544,
+1*s1v^1*nr2^1*T^3+16882*nr2^2*T^3+2*nr2^1*ni2^1*T^3+27073*s1v^1*T^4+53133*nr2^1*T^4+54146*ni2^1*T^4+35732*s1v^1*nr2^3+27531*nr2^4+59574*nr2^3*ni2^1+23453*s1v^2*nr2^1*T^1+49928*s1v^1*nr2^2*T^1+40583*nr2^2*ni2^1*T^1+37226*nr2^1*ni2^2*T^1+40558*s1v^2*T^2+13240*s1v^1*nr2^1*T^2+13516*nr2^2*T^2+46796*s1v^1*ni2^1*T^2+15604*nr2^1*ni2^1*T^2+62398*ni2^2*T^2+22177*s1v
+
+== msolve log tail (last 60 lines) of ctl9g_65519.ms.log (17409 bytes); path ~/orcd/scratch/orch/out/M88/I95_65519/ctl/ctl9g_65519.ms.log
+  7    2003   44869   32610 x 36488      14.62%        0 new    2003 zero         2.22 | 31.20        
+  7    2002   42866   33083 x 36961      14.45%        0 new    2003 zero         2.32 | 31.29        
+  7    2000   40864   33702 x 37583      14.15%        0 new    2000 zero         2.41 | 32.31        
+  7    2000   38864   34207 x 38088      14.00%        0 new    2000 zero         2.41 | 32.43        
+  7    2000   36864   35248 x 39129      13.74%        0 new    2000 zero         2.44 | 33.21        
+  7    2001   34864   35265 x 39145      13.79%        0 new    2001 zero         2.46 | 32.71        
+  7    2002   32863   35929 x 39807      13.53%        0 new    2003 zero         2.57 | 33.39        
+  7    2002   30861   36537 x 40413      13.37%        0 new    2005 zero         2.63 | 33.31        
+  7    2003   28859   37455 x 41318      13.10%        0 new    2018 zero         2.74 | 35.97        
+  7    2002   26856   37875 x 41751      12.99%        0 new    2005 zero         2.76 | 36.50        
+  7    2001   24854   38309 x 42165      12.77%        0 new    2025 zero         2.89 | 37.88        
+  7    2002   22853   39096 x 42952      12.61%        0 new    2025 zero         2.99 | 38.80        
+  7    2000   20851   40173 x 44046      12.34%        0 new    2008 zero         3.02 | 39.82        
+  7    2001   18851   40793 x 44671      12.17%        0 new    2003 zero         3.12 | 40.46        
+  7    2004   16850   41303 x 45167      11.97%        0 new    2017 zero         3.25 | 42.15        
+  7    2001   14846   42016 x 45878      11.78%        0 new    2019 zero         3.25 | 42.54        
+  7    2000   12845   42693 x 46569      11.69%        0 new    2005 zero         3.20 | 42.41        
+  7    2001   10845   43727 x 47606      11.37%        0 new    2002 zero         3.46 | 44.31        
+  7    2001    8844   44739 x 48607      11.11%        0 new    2013 zero         3.42 | 44.57        
+  7    1957    6843   45773 x 49694      10.98%        0 new    1960 zero         3.54 | 43.86        
+  8    2000    4886  108961 x 112842      4.53%        0 new    2000 zero         6.78 | 82.59        
+  8     680    2886  118845 x 124046      3.97%        0 new     680 zero         4.76 | 49.75        
+  9    1380    2206  283251 x 287752      1.55%        0 new    1380 zero        13.07 | 168.11       
+ 10     807     826  634049 x 639123      0.62%        0 new     807 zero        19.85 | 229.71       
+ 11      19      19  734949 x 740811      0.50%        0 new      19 zero         9.78 | 83.56        
+------------------------------------------------------------------------------------------------------
+reduce final basis    12013 x 17894      33.08%    10531 new       0 zero         5.97 | 82.39        
+------------------------------------------------------------------------------------------------------
+
+---------------- TIMINGS ----------------
+overall(elapsed)      381.26 sec
+overall(cpu)         4935.46 sec
+select                  4.89 sec   1.3%
+symbolic prep.         27.28 sec   7.2%
+update                  7.02 sec   1.8%
+convert                 4.12 sec   1.1%
+linear algebra        336.40 sec  88.2%
+reduce gb               0.00 sec   0.0%
+-----------------------------------------
+
+---------- COMPUTATIONAL DATA -----------
+size of basis                 10531
+#terms in basis            61890331
+#pairs reduced               199128
+#GM criterion             381910062
+#redundant elements           17118
+#rows reduced                411089
+#zero reductions             172659
+max. matrix data             734949 x 740811 (0.501%)
+max. symbolic hash table size  2^23
+max. basis hash table size     2^18
+-----------------------------------------
+
+
+
+------------------------------------------------------------------------------------
+msolve computation time     381.58 sec (elapsed) / 4935.79 sec (cpu)
+msolve output time           17.24 sec (elapsed) / 16.10 sec (cpu)
+msolve overall time         398.82 sec (elapsed) / 4951.89 sec (cpu)
+------------------------------------------------------------------------------------
+
+== answer head (first 1200 bytes) of ctl9_65519.ms.answer (0 bytes); path ~/orcd/scratch/orch/out/M88/I95_65519/ctl/ctl9_65519.ms.answer
+
+
+== msolve log tail (last 60 lines) of ctl9_65519.ms.log (18696 bytes); path ~/orcd/scratch/orch/out/M88/I95_65519/ctl/ctl9_65519.ms.log
+  9    2001   36485   34980 x 63599      12.10%      132 new    1908 zero         3.22 | 43.85        
+  9    2000   35719   36942 x 66437      11.49%      123 new    1917 zero         3.42 | 47.14        
+  9    2003   34838   36446 x 66124      12.22%      245 new    1762 zero         3.74 | 51.42        
+  9    2000   34969   39172 x 70627      11.42%      351 new    1655 zero         4.12 | 57.20        
+  9    2000   36058   41962 x 72984      10.91%       44 new    2037 zero         4.16 | 58.65        
+  9    2000   34437   44157 x 75205      10.39%       57 new    1981 zero         4.42 | 61.49        
+  9    2000   32922   47335 x 80698       9.68%      249 new    1788 zero         5.32 | 72.29        
+  9    2000   33099   46964 x 80616      10.23%      287 new    1717 zero         6.07 | 79.27        
+  9    2000   33695   49389 x 84703       9.87%      248 new    1758 zero         6.97 | 86.56        
+  9    2003   33948   53391 x 88929       9.34%      190 new    1816 zero         6.85 | 90.28        
+  9    2001   33684   54570 x 89923       9.30%       38 new    1974 zero         6.56 | 93.69        
+  9    2002   31999   57146 x 92586       9.00%       33 new    1974 zero         7.00 | 101.02       
+  9    2000   30290   59762 x 95175       8.70%       49 new    1956 zero         7.49 | 107.95       
+  9    2001   28724   64212 x 102475      7.99%       82 new    1924 zero         7.70 | 110.86       
+  9    2000   27485   64234 x 105356      8.14%      343 new    1657 zero         8.82 | 125.65       
+  9    2001   28679   68443 x 111515      7.91%      288 new    1713 zero        10.00 | 137.84       
+  9    2002   29419   75627 x 121272      7.49%      367 new    1635 zero        11.87 | 166.52       
+  9    2000   30834   77252 x 124722      7.43%       80 new    1920 zero        11.85 | 171.87       
+  9    2000   29574   80018 x 127442      7.29%       42 new    1961 zero        12.79 | 186.38       
+  9    2000   27960   83075 x 130519      7.17%       32 new    1971 zero        13.48 | 193.20       
+  9    2000   26235   86278 x 134163      7.01%       38 new    1962 zero        14.13 | 199.96       
+  9    2000   24563   89765 x 138115      6.86%       78 new    1922 zero        15.28 | 212.18       
+  9    2000   23233   93741 x 142498      6.74%       71 new    1929 zero        15.83 | 225.86       
+  9     371   21855   94431 x 144673      6.26%        0 new     371 zero        13.79 | 206.89       
+ 10    2000   21484  100117 x 150593      6.34%      146 new    1855 zero        16.66 | 243.56       
+ 10    2000   20794  104772 x 155594      6.11%      113 new    1888 zero        17.99 | 256.38       
+ 10    2000   19823  127749 x 181602      4.80%      116 new    1885 zero        19.37 | 278.29       
+ 10    2000   18849  124516 x 180420      5.07%      270 new    1730 zero        21.05 | 303.38       
+ 10    2000   19343  132728 x 188905      4.82%      173 new    1827 zero        23.83 | 339.57       
+ 10    2000   18957  147789 x 204356      4.37%       37 new    1963 zero        25.07 | 358.36       
+ 10    2000   17305  165812 x 227096      3.87%      114 new    1886 zero        27.28 | 386.73       
+ 10    2001   16355  165810 x 229427      3.94%      249 new    1752 zero        30.10 | 428.17       
+ 10    2000   16759  173603 x 241323      3.81%      264 new    1736 zero        32.80 | 472.56       
+ 10    2000   17279  197189 x 268196      3.48%      177 new    1823 zero        37.25 | 535.90       
+ 10    2000   16928  211750 x 282914      3.33%       48 new    1952 zero        40.25 | 582.07       
+ 10    1626   15338  236435 x 309021      3.00%       22 new    1604 zero        36.14 | 523.03       
+ 11    2000   13916  255971 x 331506      2.80%      166 new    1834 zero        49.33 | 707.04       
+ 11    2000   13434  287560 x 366504      2.44%      162 new    1838 zero        52.66 | 758.27       
+ 11    2000   12946  312217 x 393734      2.23%      113 new    1887 zero        58.02 | 835.07       
+ 11    2000   12017  367898 x 454838      1.87%      113 new    1887 zero        64.97 | 935.85       
+ 11    2000   11085  367813 x 457319      1.91%      223 new    1777 zero        71.13 | 1025.68      
+ 11    2000   11200  398295 x 493591      1.77%      203 new    1797 zero        77.02 | 1111.27      
+ 11    2001   11153  472079 x 572204      1.54%      186 new    1815 zero        91.59 | 1328.39      
+ 11    1319   10888  521866 x 625489      1.39%       16 new    1303 zero        72.21 | 1003.83      
+ 12    2000    9716  606390 x 714538      1.17%      145 new    1855 zero       114.13 | 1630.40      
+ 12    2000    9080  709542 x 823252      0.98%      162 new    1838 zero       132.43 | 1884.23      
+ 12    2000    8631  746165 x 866513      0.95%      176 new    1824 zero       155.60 | 2224.46      
+ 12    2000    8305  805302 x 931070      0.88%      212 new    1788 zero       174.92 | 2486.80      
+ 12    2000    8315 1044476 x 1177463     0.67%      129 new    1871 zero       213.87 | 2986.22      
+ 12     201    7535 1059525 x 1194505     0.65%        6 new     195 zero       116.17 | 1597.60      
+ 13    2000    7391 1217663 x 1359396     0.56%      155 new    1845 zero       242.27 | 3429.39      
+ 13    2000    6889 1414110 x 1568042     0.48%      172 new    1828 zero       296.06 | 4169.96      
+ 13    2000    6553 1537763 x 1695045     0.44%      144 new    1856 zero       325.92 | 4584.23      
+ 13    1690    5915 1934178 x 2106408     0.34%      141 new    1549 zero       355.77 | 4838.29      
+ 13      11    5588 1863615 x 2037496     0.36%        3 new       8 zero        54.86 | 411.73       
+ 14    2000    5605 2137254 x 2317332     0.31%      183 new    1817 zero       461.15 | 6438.15      
+ 14    2000    5348 2617203 x 2812721     0.25%      176 new    1824 zero       558.64 | 7799.40      
+ 14    2000    5024 3273473 x 3483202     0.19%      242 new    1758 zero       677.41 | 9469.75      
+ 14     450    5331 3522652 x 3736722     0.18%        9 new     441 zero       813.05 | 12168.67     
+ 15    2000    4963 4419746 x 4649444     0.13%
+

@@ -1,0 +1,107 @@
+cluster_out.py copy of job 30656697 (request M105/CALX43), 11-27 05:55 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30656697|M105-calx43|mit_preemptable|FAILED|3:0|05:45:48|06:00:00|2026-11-27T00:06:24|2026-11-27T05:52:12|0|node2300|16|64G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/M105/CALX43_65521/calx43.slurm.out
+30656697.batch|batch||FAILED|3:0|05:45:48||2026-11-27T00:06:24|2026-11-27T05:52:12||node2300|16||59727260K||
+30656697.extern|extern||COMPLETED|0:0|05:45:50||2026-11-27T00:06:24|2026-11-27T05:52:14||node2300|16||||
+
+== Slurm log calx43.slurm.out (12411 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/M105/CALX43_65521/calx43.slurm.out
+host node2300 job 30656697 restart 0 start 2026-11-27T00:06:28-05:00 checkout 357cc25f+dirty: python -B swarm/M105/cluster/calx43.py ../out/M105/CALX43_65521 --threads 16 --cap 56
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+CHART {"spec": "plane", "chart": "N", "p": 65521, "stage": 10, "dropped": [["a6v", "c17"]], "eliminated": [["a4v", "c2"], ["a5v", "c12"]], "n17": "drop", "N17": null, "n_all": 23, "kept": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22], "kept_labels": ["c0", "c1", "c3", "c4", "c5", "c6", "c8", "c9", "c10", "c11", "c13", "c14", "c15", "c16", "c18", "c19", "c20", "c21", "c22", "c23", "c24", "c25", "c26"], "all": null, "path": "~/orcd/scratch/orch/out/M105/CALX43_65521/in/plane.ms", "line": "", "wlin": "", "variables": ["h0", "g0", "a2v", "a3v", "s1v", "nr2", "nr3", "zt"], "n": 23, "max_terms": 9374, "degrees": [12, 12, 13, 13, 16, 18, 18, 18, 18, 18, 19, 19, 19, 19, 20, 21, 23, 23, 24, 24, 24, 25, 25], "target": "8*h0^2*g0*nr2 + h0*g0^2*nr2", "bytes": 2151103, "sha256": "ea0af13d576a0cef7b3d45c76e592291fc5cec2cf07b23466c08ef03d0d45fbf", "seconds": 4.7}
+GEN plane.ms sha256 ea0af13d576a0cef7b3d45c76e592291fc5cec2cf07b23466c08ef03d0d45fbf OK
+Z2 J 2 theta T localize ['U', 'Y'] Z2_cert_g1.ms 1ba1ec8fc3d102277fb835888dd71e24f9b21cbadffe11cbf9e0e5db53b17d65
+Z2P J 2 theta T*U*Y localize ['T', 'U', 'Y'] Z2P_cert_g1.ms 0849528f81bf3f328753a2e829fa6f15e3dcfc59f4d6cfb1ae1d97239575a90d
+vtP J 2 theta T*W localize ['T', 'W'] vtP_cert_g1.ms 8006948f400cb8e75b5ee1ada3b3df78627a95ce3acb4c2f64eeb13593929414
+nr2wt J 5 theta tau localize [] nr2wt_cert_g1.ms caec7064ab592221a17131ea830f84f0cf0e476d33a3b5bf06cf8eb895a38b88
+nr3wt J 6 theta tau localize [] nr3wt_cert_g1.ms 8fa981e1904a47ea445dcf69093f01c4cda685745a843e34b68ebce49d8467c1
+a2vwt J 5 theta tau localize ['yn2'] a2vwt_cert_g1.ms e01dcf1e305ee11409638619c3f2750ad1e83fc76b489b564362c29d38f21f56
+GEN Z2_cert_g1.ms sha256 1ba1ec8fc3d102277fb835888dd71e24f9b21cbadffe11cbf9e0e5db53b17d65 OK
+GEN Z2P_cert_g1.ms sha256 0849528f81bf3f328753a2e829fa6f15e3dcfc59f4d6cfb1ae1d97239575a90d OK
+GEN vtP_cert_g1.ms sha256 8006948f400cb8e75b5ee1ada3b3df78627a95ce3acb4c2f64eeb13593929414 OK
+GEN nr2wt_cert_g1.ms sha256 caec7064ab592221a17131ea830f84f0cf0e476d33a3b5bf06cf8eb895a38b88 OK
+GEN nr3wt_cert_g1.ms sha256 8fa981e1904a47ea445dcf69093f01c4cda685745a843e34b68ebce49d8467c1 OK
+GEN a2vwt_cert_g1.ms sha256 e01dcf1e305ee11409638619c3f2750ad1e83fc76b489b564362c29d38f21f56 OK
+TOOL qslib
+== Z2 11-27 00:06:40: -B -m qslib.calibrate ~/orcd/scratch/orch/out/M105/CALX43_65521/in/Z2_cert_g1.ms --par h0,g0 --mode g2 --linalg 2 --pairs 0 --threads 16 --cap 56.0 --timeout 10000 --seed 104 --out ~/orcd/scratch/orch/out/M105/CALX43_65521/Z2 --json ~/orcd/scratch/orch/out/M105/CALX43_65521/Z2/cal.json --tag Z2
+~/orcd/scratch/orch/out/M105/CALX43_65521/in/Z2_cert_g1.ms: sha256 1ba1ec8fc3d102277fb835888dd71e24f9b21cbadffe11cbf9e0e5db53b17d65
+unknowns (weight as written) V:1 R:1 T:1 U:1 Y:1; parameters ['h0', 'g0']; guards zg (row 26, weight 1); median unknown weight 1; lambda* = 2/3 (K = 1)
+settings: -g 2, -l 2, -m none, 16 threads, timeout 10000 s, cap 56.0 GB, slack 3 (min 60 s); guard weights 1,4 at scale 1
+L0 (h0, g0) = (62912 + 1281 t, 57139 + 12968 t): 27 equations, 7 variables
+  L0  k=1  g=1   BASIS      wall  1402.3  cpu  12737.0   50.46 GB  deg 54  zero 49282   rounds 274    largest 7518865 x 7729156 (deg 37)
+  L0  k=1  g=4   BASIS      wall   304.3  cpu   1901.4   14.18 GB  deg 54  zero 65745   rounds 579    largest 2056363 x 2176541 (deg 37)
+summary (CPU s summed over 1 line(s); '-' = unfinished on some line; largest matrix over the lines):
+  k=1  g=1      12737.0   largest 7518865 x 7729156
+  k=1  g=4       1901.4   largest 2056363 x 2176541
+VERDICT: WEIGHTED g = 4: 6.70x less CPU than g = 1
+(a line gives the sign, not the size: K70; 1707 s in all; files in ~/orcd/scratch/orch/out/M105/CALX43_65521/Z2)
+== Z2 rc=0 11-27 00:35:08
+== Z2P 11-27 00:35:08: -B -m qslib.calibrate ~/orcd/scratch/orch/out/M105/CALX43_65521/in/Z2P_cert_g1.ms --par h0,g0 --mode g2 --linalg 2 --pairs 0 --threads 16 --cap 56.0 --timeout 10000 --seed 104 --out ~/orcd/scratch/orch/out/M105/CALX43_65521/Z2P --json ~/orcd/scratch/orch/out/M105/CALX43_65521/Z2P/cal.json --tag Z2P
+~/orcd/scratch/orch/out/M105/CALX43_65521/in/Z2P_cert_g1.ms: sha256 0849528f81bf3f328753a2e829fa6f15e3dcfc59f4d6cfb1ae1d97239575a90d
+unknowns (weight as written) V:1 R:1 T:1 U:1 Y:1; parameters ['h0', 'g0']; guards zg (row 27, weight 1); median unknown weight 1; lambda* = 2/3 (K = 1)
+settings: -g 2, -l 2, -m none, 16 threads, timeout 10000 s, cap 56.0 GB, slack 3 (min 60 s); guard weights 1,4 at scale 1
+L0 (h0, g0) = (62912 + 1281 t, 57139 + 12968 t): 28 equations, 7 variables
+  L0  k=1  g=1   unfinished wall  1015.5  cpu   9376.3   56.05 GB  deg 32  zero 15740   rounds 171    largest 5981070 x 6891954 (deg 32)  [memory cap: resident 56.05 GB above max_rss_gb 56.00 (killed); limit 10000 s]
+  L0  k=1  g=4   BASIS      wall  1476.4  cpu   8977.7   36.97 GB  deg 54  zero 111827  rounds 1333   largest 15992670 x 16034209 (deg 54)
+summary (CPU s summed over 1 line(s); '-' = unfinished on some line; largest matrix over the lines):
+  k=1  g=1            -   largest 5981070 x 6891954
+  k=1  g=4       8977.7   largest 15992670 x 16034209
+VERDICT: WEIGHTED g = 4: g = 1 did not finish (g = 4 took 8978 CPU s)
+(a line gives the sign, not the size: K70; 2493 s in all; files in ~/orcd/scratch/orch/out/M105/CALX43_65521/Z2P)
+== Z2P rc=0 11-27 01:16:42
+== vtP 11-27 01:16:42: -B -m qslib.calibrate ~/orcd/scratch/orch/out/M105/CALX43_65521/in/vtP_cert_g1.ms --par h0,g0 --mode g2 --linalg 2 --pairs 0 --threads 16 --cap 56.0 --timeout 10000 --seed 104 --out ~/orcd/scratch/orch/out/M105/CALX43_65521/vtP --json ~/orcd/scratch/orch/out/M105/CALX43_65521/vtP/cal.json --tag vtP
+~/orcd/scratch/orch/out/M105/CALX43_65521/in/vtP_cert_g1.ms: sha256 8006948f400cb8e75b5ee1ada3b3df78627a95ce3acb4c2f64eeb13593929414
+unknowns (weight as written) Up:1 R:1 Q:1 T:1 W:1; parameters ['h0', 'g0']; guards zg (row 26, weight 1); median unknown weight 1; lambda* = 2 (K = 2)
+settings: -g 2, -l 2, -m none, 16 threads, timeout 10000 s, cap 56.0 GB, slack 3 (min 60 s); guard weights 1,4 at scale 1
+L0 (h0, g0) = (62912 + 1281 t, 57139 + 12968 t): 27 equations, 7 variables
+  L0  k=1  g=1   unfinished wall  1693.4  cpu  10216.1   56.05 GB  deg 54  zero 41401   rounds 342    largest 61278506 x 61469518 (deg 54)  [memory cap: resident 56.05 GB above max_rss_gb 56.00 (killed); limit 10000 s]
+  L0  k=1  g=4   unfinished wall  1840.7  cpu  10362.5   56.62 GB  deg 63  zero 70511   rounds 1056   largest 58960050 x 59091902 (deg 63)  [memory cap: resident 56.52 GB above max_rss_gb 56.00 (killed); limit 10000 s]
+summary (CPU s summed over 1 line(s); '-' = unfinished on some line; largest matrix over the lines):
+  k=1  g=1            -   largest 61278506 x 61469518
+  k=1  g=4            -   largest 58960050 x 59091902
+VERDICT: BOTH: undecided, neither g = 1 nor g = 4 finished on the line; send both forms, or run the check on the cluster (--print-cluster)
+(a line gives the sign, not the size: K70; 3535 s in all; files in ~/orcd/scratch/orch/out/M105/CALX43_65521/vtP)
+NO ANSWER: on some line no variant finished (unfinished runs are not rankings: more memory or time, or the cluster)
+== vtP rc=3 11-27 02:15:37
+== nr2wt 11-27 02:15:37: -B -m qslib.calibrate ~/orcd/scratch/orch/out/M105/CALX43_65521/in/nr2wt_cert_g1.ms --par h0,g0 --mode g2 --linalg 2 --pairs 0 --threads 16 --cap 56.0 --timeout 10000 --seed 104 --out ~/orcd/scratch/orch/out/M105/CALX43_65521/nr2wt --json ~/orcd/scratch/orch/out/M105/CALX43_65521/nr2wt/cal.json --tag nr2wt
+~/orcd/scratch/orch/out/M105/CALX43_65521/in/nr2wt_cert_g1.ms: sha256 caec7064ab592221a17131ea830f84f0cf0e476d33a3b5bf06cf8eb895a38b88
+unknowns (weight as written) y2:1 y3:1 ys:1 yn3:1 tau:1; parameters ['h0', 'g0']; guards zg (row 24, weight 1); median unknown weight 1; lambda* = 1 (K = 1)
+settings: -g 2, -l 2, -m none, 16 threads, timeout 10000 s, cap 56.0 GB, slack 3 (min 60 s); guard weights 1,4 at scale 1
+L0 (h0, g0) = (62912 + 1281 t, 57139 + 12968 t): 25 equations, 7 variables
+  L0  k=1  g=1   BASIS      wall   279.6  cpu   2248.2   12.11 GB  deg 26  zero 34195   rounds 220    largest 810690 x 895424 (deg 21)
+  L0  k=1  g=4   BASIS      wall   318.3  cpu   2443.6    7.00 GB  deg 26  zero 85787   rounds 1358   largest 300054 x 358056 (deg 21)
+summary (CPU s summed over 1 line(s); '-' = unfinished on some line; largest matrix over the lines):
+  k=1  g=1       2248.2   largest 810690 x 895424
+  k=1  g=4       2443.6   largest 300054 x 358056
+VERDICT: WEIGHTED g = 4: within 1.09x of g = 1 (the default holds)
+(a line gives the sign, not the size: K70; 599 s in all; files in ~/orcd/scratch/orch/out/M105/CALX43_65521/nr2wt)
+== nr2wt rc=0 11-27 02:25:37
+== nr3wt 11-27 02:25:37: -B -m qslib.calibrate ~/orcd/scratch/orch/out/M105/CALX43_65521/in/nr3wt_cert_g1.ms --par h0,g0 --mode g2 --linalg 2 --pairs 0 --threads 16 --cap 56.0 --timeout 10000 --seed 104 --out ~/orcd/scratch/orch/out/M105/CALX43_65521/nr3wt --json ~/orcd/scratch/orch/out/M105/CALX43_65521/nr3wt/cal.json --tag nr3wt
+~/orcd/scratch/orch/out/M105/CALX43_65521/in/nr3wt_cert_g1.ms: sha256 8fa981e1904a47ea445dcf69093f01c4cda685745a843e34b68ebce49d8467c1
+unknowns (weight as written) y2:1 y3:1 ys:1 yn2:1 tau:1; parameters ['h0', 'g0']; guards zg (row 24, weight 1); median unknown weight 1; lambda* = 1/2 (K = 1)
+settings: -g 2, -l 2, -m none, 16 threads, timeout 10000 s, cap 56.0 GB, slack 3 (min 60 s); guard weights 1,4 at scale 1
+L0 (h0, g0) = (62912 + 1281 t, 57139 + 12968 t): 25 equations, 7 variables
+  L0  k=1  g=1   BASIS      wall  1776.9  cpu  17521.0   43.45 GB  deg 29  zero 97233   rounds 208    largest 1581966 x 1793853 (deg 23)
+  L0  k=1  g=4   BASIS      wall  1407.4  cpu  11343.5   17.73 GB  deg 29  zero 173599  rounds 993    largest 505445 x 625337 (deg 23)
+summary (CPU s summed over 1 line(s); '-' = unfinished on some line; largest matrix over the lines):
+  k=1  g=1      17521.0   largest 1581966 x 1793853
+  k=1  g=4      11343.5   largest 505445 x 625337
+VERDICT: WEIGHTED g = 4: 1.54x less CPU than g = 1
+(a line gives the sign, not the size: K70; 3186 s in all; files in ~/orcd/scratch/orch/out/M105/CALX43_65521/nr3wt)
+== nr3wt rc=0 11-27 03:18:43
+== a2vwt 11-27 03:18:43: -B -m qslib.calibrate ~/orcd/scratch/orch/out/M105/CALX43_65521/in/a2vwt_cert_g1.ms --par h0,g0 --mode g2 --linalg 2 --pairs 0 --threads 16 --cap 56.0 --timeout 10000 --seed 104 --out ~/orcd/scratch/orch/out/M105/CALX43_65521/a2vwt --json ~/orcd/scratch/orch/out/M105/CALX43_65521/a2vwt/cal.json --tag a2vwt
+~/orcd/scratch/orch/out/M105/CALX43_65521/in/a2vwt_cert_g1.ms: sha256 e01dcf1e305ee11409638619c3f2750ad1e83fc76b489b564362c29d38f21f56
+unknowns (weight as written) y3:1 ys:1 yn2:1 yn3:1 tau:1; parameters ['h0', 'g0']; guards zg (row 25, weight 1); median unknown weight 1; lambda* = 1 (K = 1)
+settings: -g 2, -l 2, -m none, 16 threads, timeout 10000 s, cap 56.0 GB, slack 3 (min 60 s); guard weights 1,4 at scale 1
+L0 (h0, g0) = (62912 + 1281 t, 57139 + 12968 t): 26 equations, 7 variables
+  L0  k=1  g=1   BASIS      wall   359.7  cpu   3653.7   11.25 GB  deg 27  zero 56167   rounds 230    largest 901641 x 916503 (deg 21)
+  L0  k=1  g=4   BASIS      wall   375.5  cpu   2637.4    4.33 GB  deg 27  zero 114286  rounds 1415   largest 302053 x 310209 (deg 21)
+summary (CPU s summed over 1 line(s); '-' = unfinished on some line; largest matrix over the lines):
+  k=1  g=1       3653.7   largest 901641 x 916503
+  k=1  g=4       2637.4   largest 302053 x 310209
+VERDICT: WEIGHTED g = 4: 1.39x less CPU than g = 1
+(a line gives the sign, not the size: K70; 737 s in all; files in ~/orcd/scratch/orch/out/M105/CALX43_65521/a2vwt)
+== a2vwt rc=0 11-27 03:31:00
+rc=3 end 2026-11-27T03:31:00-05:00
+
