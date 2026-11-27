@@ -1,0 +1,1 @@
+OK; script sha256 ae281a8ca80e1ffc; Singular 4.4.1 /usr/bin/Singular; 17.8 s; peak 0.05 GB {'sample_terms': '758', 'degree': '-1', 'poly': '0', 'basis_count': '61'}

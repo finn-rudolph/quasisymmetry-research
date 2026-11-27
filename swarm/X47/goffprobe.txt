@@ -1,0 +1,3 @@
+h fixed 1 OK; script sha256 44f24751da94692f; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.04 GB {'dim': '-1', 'vdim': '0'}
+h fixed 2 OK; script sha256 dd07608f70f88b0d; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.04 GB {'dim': '-1', 'vdim': '0'}
+h fixed 3 OK; script sha256 6b298946f859b18a; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.04 GB {'dim': '-1', 'vdim': '0'}

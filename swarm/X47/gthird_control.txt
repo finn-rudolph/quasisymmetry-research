@@ -1,0 +1,3 @@
+chart g row lengths [189, 884, 883, 898, 411, 146, 146, 96, 1758, 1758, 1087, 1087, 898, 452, 452, 191, 191] complementary minors 15
+OK; script sha256 b1f4f2b25c9046f9; Singular 4.4.1 /usr/bin/Singular; 1.0 s; peak 0.09 GB {'dim': '-1', 'length': '0', 'size': '1', 'non_nilpotent_complementary_minors': '0'}
+modular F4 control 138a2605435433cc544a566a4f4afda85b8def0ee432d1d6e8a3d77a1cfcdda0 UNIT (g2, 1 elements); input sha256 138a2605435433cc; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.09 GB

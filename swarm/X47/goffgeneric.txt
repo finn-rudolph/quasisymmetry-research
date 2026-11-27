@@ -1,0 +1,1 @@
+generic h FAILED (timeout after 65 s (killed)); script sha256 ffe6275781b0c269; Singular 4.4.1 /usr/bin/Singular; 65.0 s; peak 0.10 GB timeout after 65 s (killed)

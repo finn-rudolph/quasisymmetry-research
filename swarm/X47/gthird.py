@@ -1,8 +1,9 @@
-# Last updated 2026-11-27 02:21 by X47
+# Last updated 2026-11-27 02:25 by X47
 """A second blow-up of the rank-two finite g-edge sheet, in the chart where one component of the primitive V is a unit."""
 import argparse
 from functools import reduce
 from itertools import combinations
+from pathlib import Path
 from math import comb
 
 from flint import fmpq_mpoly_ctx
@@ -77,10 +78,19 @@ def run(a):
         singular.ideal(minors,char=P),
         'int i;int j;int count=0;poly q;for(i=1;i<=size(I);i++){q=reduce(I[i],G);for(j=0;j<5;j++){q=reduce(q*q,G);}if(q!=0){count++;}}',
         singular.emit('non_nilpotent_complementary_minors','count')]
+    if a.control:
+        sc.append(singular.emit('control','string(J)'))
     ans=singular.run('\n'.join(sc),timeout=90,max_rss_gb=2.5,cores='4-7')
     print('chart',a.chart,'row lengths',list(map(len,rows)),'complementary minors',len(minors),flush=True)
-    print(ans.summary(),ans.values if ans.ok else ans.reason,flush=True)
+    print(ans.summary(),{k:v for k,v in ans.values.items() if k!='control'} if ans.ok else ans.reason,flush=True)
     if not ans.ok:raise SystemExit(3)
+    if a.control:
+        check_rows=[msolve.parse_polynomial(f,base) for f in ans.values['control'].split(',') if f!='0']
+        dest=Path(a.control)
+        info=msolve.write_input(dest,check_rows,P,base,keep_unused=True)
+        proof=msolve.run_msolve(dest,mode='g2',linalg=2,threads=4,timeout=45,max_rss_gb=2.4)
+        print('modular F4 control',info.sha256,proof.summary(),flush=True)
+        assert proof.answer.ok and proof.answer.is_unit
 if __name__=='__main__':
-    ap=argparse.ArgumentParser();ap.add_argument('core');ap.add_argument('necessary');ap.add_argument('chart',choices=['z','w','g'])
+    ap=argparse.ArgumentParser();ap.add_argument('core');ap.add_argument('necessary');ap.add_argument('chart',choices=['z','w','g']);ap.add_argument('--control')
     run(ap.parse_args())

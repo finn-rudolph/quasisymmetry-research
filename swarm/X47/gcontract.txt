@@ -1,0 +1,4 @@
+contracted 646 to 646 basis elements with 1084741 terms
+contracted data SHA256 dec538b5c8ec121b738d60e0874d40c5c90562ac86966abae407af9f703164f2
+FAILED (timeout after 75 s (killed)); script sha256 2658fbc3d142537f; Singular 4.4.1 /usr/bin/Singular; 75.0 s; peak 0.46 GB {'rem': 'g1^2', 'size': '646', 'dim': '3', 'lead': 'g1^3'}
+

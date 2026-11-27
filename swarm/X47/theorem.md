@@ -1,4 +1,4 @@
-Last updated 2026-11-27 02:19 by X47
+Last updated 2026-11-27 02:27 by X47
 
 # The one-prime cover for piece A
 
@@ -17,9 +17,9 @@ The UNIT at 65521 comes from the complementary Q != 0 and Q = 0 charts of M48, f
 | h,s,g all units | integral | Closed by the UNIT and Lemma U. |
 | h,s,g all units | any pole | Closed by the three weighted charts below. |
 | s positive, h,g units | integral | Closed by the exact thick ideal below. |
-| h positive, s,g units | integral | Pole of (sg+16z²-2z)/h excluded exactly below. Further finite-ratio equations in hnormal.txt, implicit.txt and hr5.txt. |
-| g positive, h,s units | integral | At z=0 the residue must have w=h³s. At rank two the possible sheet centres form finite schemes. The rank-drop curve and the z-unit chart need more work. |
-| Two parameters positive, third a unit | integral | All three first Newton fans leave nonempty divisors at every tested cone and ray in their complete positive fans, faces.txt. |
+| h positive, s,g units | integral | Pole of (sg+16z²-2z)/h excluded exactly below. On the bounded ratio simple-root open, T2 at order 3 is exact. The simultaneous modular obstructions have dimension at most one, leaving that locus and z=1/24,1/32. |
+| g positive, h,s units | integral | At z=0 the residue must have w=h³s. The rank-two sheet closes by the full second normal equations. The rank-drop curve, its isolated exceptions and the z-unit chart remain. |
+| Two parameters positive, third a unit | integral | The first fans in faces.txt survive. For h,s positive with g a unit, the refined fans force z=0 or 1/8 in the residue. In the sector v(h)>v(s) they also give integral (sg+16z²−2z)/h and a unit w pivot. |
 | Three parameters positive | integral | All 29 relatively open cones of the common fan have a dimension-four first divisor. The higher strict transforms are open. |
 | One or more parameter poles, all three jet coordinates integral | integral | Every isolated pole with the other parameters units closes. Two-coordinate fans are in faces.txt and all three-coordinate fans in triple.txt, including their generators. Only surviving cones need higher tests. |
 | Some nonunit parameter, including poles | any jet pole | For exactly one moving parameter, all 18 chart/sign fans are in mixed.txt. Empty cones close. Mixed jet infinity with two or three moving parameters is open. |
@@ -149,3 +149,23 @@ In this open sector put H=h/s, Z=(z−c)/s and b=sg+16z²−2z. Then H and b/s a
     h=sH, z=c+sZ, g=(2−32c)Z−16sZ²+b/s.
 
 Using six shortest original rows, the Newton fan in (H,s,b/s) is empty in the whole cone v(b/s)<v(H), for both centres. Its proof is a nonzero constant modular initial row after removing unit monomials. Thus a=b/h is integral, with b=0 also allowed. The resulting strict row 7 has unit w derivative at H=s=0, equal after the indicated monomial division to Z/16 at c=0 and 3Z/64 at c=1/8. The exact Hensel expansion in the smaller-valuation coordinate of H and s is in hscseries.py. The necessary residue ideals through degree seven still have dimension 3 in both anchor charts. Further branching at those residues is required. For the complementary sector v(h)≤v(s), the first residual cones and the exact-section results are in hszfan.txt.
+
+## Rank-two closure on the finite g-edge sheet
+
+Keep the notation n=(z,W,g) and V from the finite g-edge section. At a rank-two centre with unit V_j, set t=n_j/V_j at the actual base coordinates. Because the residue normal vector is a nonzero multiple of V, t has the least positive normal valuation. Solving the two exact linear pivot equations modulo t² gives n=tV+t²E with integral E and E_j=0. These conclusions use the invertible complementary minor at the centre. The polynomials comprising V give the exact kernel of the linear normal matrix for all values of the moving base. Thus using values of V at the actual base also controls any movement in x,h,s.
+
+For each exact row F, let F_d be its lowest homogeneous normal component. The identity F_d(V)=0 makes the coefficient of t^d in F(tV+t²E) identically zero. Since t is nonzero, the actual zero gives the residue equations
+
+    grad F_d(V) · E + F_(d+1)(V) = 0.
+
+The earlier syzygies are a subset of their implications. gthird.py retains the entire affine system in the two free coordinates of E instead of only the sampled polynomial syzygies. It first imposes the known finite base ideal on each V_j-unit chart and then reduces and adjoins all seventeen equations for E. For j=g,z,w the three exact modular standard bases are [1] at 65521. Their Singular script hashes are a4f2fe0701ebdd99, 263496461bebd1a6, 49c42a0f4af4b054. See gthird_all.txt. Thus the sheet contributes no finite g-edge counterexample with normal rank two. The lower-rank case survives its first projective normal tests (glowrank.txt). With V=0 the base is a curve and the normal chart schemes have dimension 2. At the finite all-multipliers-zero locus the normal chart schemes have dimension 1.
+
+In the earlier weighted g-edge basis modulo g³, the normal form of g² is g². The basis contains the pure elements giving g²z and g²(w−h³s), by faithful-flat Kummer descent (gpure.txt). Hence off the sheet, in particular at a z-unit centre, T1f holds for order 2. This information does not establish T2f there. The quotient on the z-unit subchart prior to reinstating x has dimension one as in greduce.txt.
+
+The h-edge order-three obstruction on the simple-root open was checked further in hregloc.py. Eliminating x by E where its coefficient is a unit leaves a modular candidate scheme of dimension one and a weighted basis of 409 elements. The complementary zero-pivot scheme has dimension zero and a weighted basis of 151 elements. These bounds apply to the simultaneous vanishing of the necessary order-two E and the order-three cancellation polynomials. Proposition F excludes their complement on this open, using the exact T2 computation above (hreggen.txt, hregloc.txt). Exact truncation and powers of verified guards justify the x elimination. The zero-dimensional length 28160 in the Kummer ring includes the cover multiplicity.
+
+There is also a smaller T2 problem at the next order of the regular finite h-edge. After eliminating w through H³, and using row 5 as the order-two generator, the exact local ideal modulo H⁴ takes the form
+
+    (H²(E+H E'), H³ B_1,..., H³ B_m, H⁴).
+
+Here the B_i are the order-three cancellation polynomials used above, up to unit factors in R. The H-adic graded pieces are R, R, R/(E), R/(E,B_1,...,B_m). For the top piece, if an order-two coefficient cancels exactly, that coefficient is a multiple of E and must be zero since R is a domain. The remaining order-three contributions are exactly generated by E and the B_i. This also follows by multiplying H²(E+H E') by H first. Since the first three pieces are p-regular, T2 for order 4 on this open is equivalent to p-regularity of the last, smaller coefficient-ring quotient. No characteristic-zero basis or T1 at order 4 has yet been checked for it.
