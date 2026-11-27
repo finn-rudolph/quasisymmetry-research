@@ -513,7 +513,7 @@ I71 are open ends of a round-10 referee that had no entry. New ideas start at I7
   (4 e3_3 s - 3 e3_0) in m), s in m, parameter infinity.
 - First test: the integration check X48 names (under an hour, no new plane run), then the five core-pole charts'
   leading systems at one (h, s) mod 65521 (minutes each, local).
-- State: open (27 Nov, from X48's review).
+- State: open (27 Nov, from X48's review). Prior-art check X51 launched 27 Nov (the user).
 
 ### I65. The family form on the plane (source: R10 I65)
 
