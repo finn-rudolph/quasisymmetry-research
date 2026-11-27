@@ -1,4 +1,4 @@
-# Last updated 2026-11-26 18:05 by the referee of M88 (Claude Opus 5.5)
+# Last updated 2026-11-26 20:16 by the I95 checker (Claude Opus 5.5)
 # Layout of the overview rendered by `swarm/sw facts render` (sections, group order, group headings, header).
 # Groups not named here are rendered at the end of the section for the kind of their facts.
 
@@ -163,6 +163,7 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "f785685f",  # (AX)(i) at finite stages
   "0ff527cf",  # (AX)(i) at stage 11 on h0 g0 s0 != 0 (M88)
   "97c10cc1",  # (AX)(i) at stage 11 on the plane h0 = 3 (X38)
+  "d8c90967",  # (AX)(i) at stage 11 on the plane h0 = 0 (M88 referee, confirmed)
   "344bb284",  # (AX)(i) on the guard locus h0 = 0
 ]
 "(AX0)(ii)" = [

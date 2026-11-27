@@ -1,4 +1,4 @@
-Last updated 2026-11-26 18:37 by the short referee of X42 (Claude Opus 5.5)
+Last updated 2026-11-26 20:16 by the I95 checker (Claude Opus 5.5)
 
 # Knowledge base: ledger of attempts per open statement
 
@@ -373,8 +373,16 @@ by that explicit set ([[30948700|Theorem 1, container form: (AX)(i) replaced by 
   1/24, 1/32 `[1]` on the plane at both primes, main2B at 65521 (CLAIM, checked); main2A and the full ET0 were running
   at the lane's end (`swarm/M88/result.md` Sec. 4, `REVIEW.md` verdicts 6-9). The referee of M88: the same plane at
   stage 11 by core60 on (0, g0, s0) (70 rows, 14 unknowns, monomial pivots) `[1]` at both primes in 2.5-3 min locally
-  (unchecked; R11 I95; `swarm/M88/REVIEW.md` Open ends 2). s0 = -2h0, g0 = 8h0,
+  (R11 I95; `swarm/M88/REVIEW.md` Open ends 2), confirmed by the I95 checker (next line). s0 = -2h0, g0 = 8h0,
   16h0 + g0 = 0 are not guards of CORE10 and need no run once it is decided ([[73f54d5f|(AX)(i)]]).
+- The I95 checker (round 11, Opus; confirmation check of the referee's h0 = 0 plane at stage 11): regenerated from the
+  raw export with its own scripts, hashes equal, `[1]` mod 65521 and 65519 (220.7 s, 1.78 GB each, the referee's F4
+  counts); exporter = mod-p exporter, monomial pivots, guards g0 s0, Kummer on the unknowns only; Singular agrees at
+  sample points; the stage <= 8 core non-unit (dimension 4) at random points. Stopped: deliverables met except the
+  stage-9 positive control on a line (DRL killed at the 3 GB and 6 GB caps in F4 degree 9) and Singular on a line
+  (four formulations, no answer in 25-58 min): cluster requests M88/I95CTL, I95SING. Scope: stage 11, two primes,
+  g0 s0 != 0 on h0 = 0 ([[d8c90967|(AX)(i) at stage 11 on the plane h0 = 0 (M88 referee, confirmed)]], CLAIM); not
+  over Q, one exporter. `swarm/M88/review/I95_CHECK.md`.
 - Not tried: CORE10's split charts or the weighted order on the cluster at stage 10 (M88 decided stage 11); X38's
   certificate route at stage 10; a second exporter on X38's conic (another plane: closed by the user, 22 Nov; over
   F_p(h0): walled, M69); a weighted-F4 line test of core[0..4] + core[5, 6, 8, 9] against the full CORE10 (M67's option,

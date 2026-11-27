@@ -1,0 +1,255 @@
+Last updated 2026-11-26 20:16 by the I95 checker (Claude Opus 5.5): outputs of the confirmation check of R11 I95 (swarm/M88/review/I95_CHECK.md).
+Workstation, cores 4-7, every run through swarm/sw run M88; scratch paths shortened to SCR/. msolve: ~/opt/msolve-master-ws (admitted).
+Lines marked (terminal) are copied from the command output of this session; the others are the saved files.
+
+== 1. raw export (exact): swarm/M60/exp60.py 11 0 sym sym SCR/raw_L11_0ss.json
+EXPORTED L=11 (0,sym,sym): 85 conditions, 30 variables, 25.9s -> raw_L11_0ss.json
+raw sha256 f33e0798ffd46da696488cc85be974f128c2c7dcc7c5d2c4bbbd090fa0a6617d
+
+== 2. cores: swarm/M60/core60.py RAW P - t u SCR/core_h0_P.pkl --order lin (terminal), P = 65521 and 65519, 7.0 s each
+core: 70 polys in ['s1v', 's2v', 'nr2', 'nr3', 'nr4', 'nr5', 'nr6', 'nr7', 'ni2', 'ni3', 'ni4', 'ni5', 'ni6', 'ni7'] + ['t', 'u']; ... guards ['u', 't']; pivots [('a2v', 5), ('a3v', 6), ('a4v', 7), ('s3v', 9), ('a5v', 9), ('s4v', 9), ('a6v', 10), ('s5v', 10), ('a7v', 10), ('s6v', 10), ('a8v', 11), ('s7v', 11)] (both primes)
+--- swarm/M88/review/i95_core.py CORE INPUT at both primes
+core core_h0_65521.pkl: p 65521, 70 polys, names ['s1v', 's2v', 'nr2', 'nr3', 'nr4', 'nr5', 'nr6', 'nr7', 'ni2', 'ni3', 'ni4', 'ni5', 'ni6', 'ni7', 't', 'u'], params ['t', 'u'], exprs ('-', 't', 'u'), order lin, stages ''
+guards ['u', 't']
+  pivot a2v  stage  5: 8*u 
+  pivot a3v  stage  6: 1536*t*u^2 
+  pivot a4v  stage  7: 56881*u^3 
+  pivot s3v  stage  9: 53174*t*u^2 
+  pivot a5v  stage  9: 39224*t*u^4 
+  pivot s4v  stage  9: 44255*t^2*u^3 
+  pivot a6v  stage 10: 25602*t^2*u^5 
+  pivot s5v  stage 10: 22647*t^3*u^4 
+  pivot a7v  stage 10: 52136*t^3*u^6 
+  pivot s6v  stage 10: 12445*t^4*u^5 
+  pivot a8v  stage 11: 13025*t^4*u^7 
+  pivot s7v  stage 11: 38511*t^5*u^6 
+all 12 pivots are c t^a u^b, c != 0 mod p: True
+eliminated 12: ['a2v', 'a3v', 'a4v', 'a5v', 'a6v', 'a7v', 'a8v', 's3v', 's4v', 's5v', 's6v', 's7v']; unknowns left 14: ['s1v', 's2v', 'nr2', 'nr3', 'nr4', 'nr5', 'nr6', 'nr7', 'ni2', 'ni3', 'ni4', 'ni5', 'ni6', 'ni7']; overlap []
+rows by stage [(7, 4), (8, 7), (9, 15), (10, 14), (11, 30)]
+input variables ['zg0', 's1v', 's2v', 'nr2', 'nr3', 'nr4', 'nr5', 'nr6', 'nr7', 'ni2', 'ni3', 'ni4', 'ni5', 'ni6', 'ni7', 't', 'u'] characteristic 65521
+input rows 71 (core 70 + guard 1)
+last row 1*zg0*t^2*u^2+65520
+rows with zg0: 1
+core core_h0_65519.pkl: p 65519, 70 polys, names ['s1v', 's2v', 'nr2', 'nr3', 'nr4', 'nr5', 'nr6', 'nr7', 'ni2', 'ni3', 'ni4', 'ni5', 'ni6', 'ni7', 't', 'u'], params ['t', 'u'], exprs ('-', 't', 'u'), order lin, stages ''
+guards ['u', 't']
+  pivot a2v  stage  5: 8*u 
+  pivot a3v  stage  6: 1536*t*u^2 
+  pivot a4v  stage  7: 55727*u^3 
+  pivot s3v  stage  9: 12953*t*u^2 
+  pivot a5v  stage  9: 52703*t*u^4 
+  pivot s4v  stage  9: 31894*t^2*u^3 
+  pivot a6v  stage 10: 12136*t^2*u^5 
+  pivot s5v  stage 10: 22191*t^3*u^4 
+  pivot a7v  stage 10: 27147*t^3*u^6 
+  pivot s6v  stage 10: 63480*t^4*u^5 
+  pivot a8v  stage 11: 42304*t^4*u^7 
+  pivot s7v  stage 11: 43424*t^5*u^6 
+all 12 pivots are c t^a u^b, c != 0 mod p: True
+eliminated 12: ['a2v', 'a3v', 'a4v', 'a5v', 'a6v', 'a7v', 'a8v', 's3v', 's4v', 's5v', 's6v', 's7v']; unknowns left 14: ['s1v', 's2v', 'nr2', 'nr3', 'nr4', 'nr5', 'nr6', 'nr7', 'ni2', 'ni3', 'ni4', 'ni5', 'ni6', 'ni7']; overlap []
+rows by stage [(7, 4), (8, 7), (9, 15), (10, 14), (11, 30)]
+input variables ['zg0', 's1v', 's2v', 'nr2', 'nr3', 'nr4', 'nr5', 'nr6', 'nr7', 'ni2', 'ni3', 'ni4', 'ni5', 'ni6', 'ni7', 't', 'u'] characteristic 65519
+input rows 71 (core 70 + guard 1)
+last row 1*zg0*t^2*u^2+65518
+rows with zg0: 1
+--- bookkeeping (terminal): raw 85 rows (stages 5:1, 6:1, 7:7, 8:8, 9:18, 10:18, 11:32) in 28 unknowns; 85 - 12 pivot rows = 73; core 70 (3 rows vanish);
+    free after the elimination: nr8, ni8 (they occur only in the stage-11 rows D[0,0,7], D[2,0,5], D[4,0,3], D[6,0,1]); both primes
+
+== 3. inputs: swarm/M60/ms60.py CORE h0p_wlev_P --wsub s1v=3,s2v=5,nr2=2,nr3=4,nr4=6,nr5=8,nr6=10,nr7=12,ni2=3,ni3=5,ni4=7,ni5=9,ni6=11,ni7=13 --write-only 1 (terminal)
+input h0p_wlev_65521.ms: 70 polys, tdeg max 26, 267715 terms, 7.3 MB (4.1s)
+input h0p_wlev_65519.ms: 70 polys, tdeg max 26, 269936 terms, 7.4 MB (4.1s)
+f508553aa1a0abd844dc7343bb11cfbaba809f98fa659e9e9a15540e4c067f7e  h0p_wlev_65521.ms
+03f243130bfa99b7a80205cbd4cbe6e568b4f737aa01ffddcbb3ca8d3c932762  h0p_wlev_65519.ms
+lint: 2 files: 0 with errors, 2 with warnings only (duplicate-polynomial x1: polynomial 3 repeats an earlier one)
+
+== 4. msolve on the plane, both primes side by side: swarm/M88/review/i95_ms.py INPUT 44 300 2 1400 (-g 2 -l 44 -m 300 -t 2)
+input h0p_wlev_65521.ms sha256 f508553aa1a0abd844dc7343bb11cfbaba809f98fa659e9e9a15540e4c067f7e
+binary ~/opt/msolve-master-ws/bin/msolve
+status unit unit True; 220.7 s; maxrss 1.78 GB; UNIT (g2, 1 elements); input sha256 f508553aa1a0abd8; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 220.7 s; peak 1.78 GB
+answer file: 263 bytes; head '#Reduced Groebner basis data\n#---\n#field characteristic: 65521\n#variable order:       zg0, s1v, s2v, nr2, nr3, nr4, nr5, nr6, nr7, ni2, ni3, ni4, ni5, ni6, ni7, t, u\n#monomial order:       graded reve'
+  log: size of basis                     1
+  log: #pairs reduced                38714
+  log: #rows reduced                 77507
+  log: max. matrix data              34068 x 61364 (2.099%)
+  log: Grobner basis has a single element
+  log: No solution
+rc=0 end Thu 26 Nov 18:15:59 EST 2026
+  answer file: #Reduced Groebner basis data
+  answer file: #---
+  answer file: #field characteristic: 65521
+  answer file: #variable order:       zg0, s1v, s2v, nr2, nr3, nr4, nr5, nr6, nr7, ni2, ni3, ni4, ni5, ni6, ni7, t, u
+  answer file: #monomial order:       graded reverse lexicographical
+  answer file: #length of basis:      1 element
+  answer file: #---
+  answer file: [1]:
+input h0p_wlev_65519.ms sha256 03f243130bfa99b7a80205cbd4cbe6e568b4f737aa01ffddcbb3ca8d3c932762
+binary ~/opt/msolve-master-ws/bin/msolve
+status unit unit True; 220.7 s; maxrss 1.78 GB; UNIT (g2, 1 elements); input sha256 03f243130bfa99b7; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 220.7 s; peak 1.78 GB
+answer file: 263 bytes; head '#Reduced Groebner basis data\n#---\n#field characteristic: 65519\n#variable order:       zg0, s1v, s2v, nr2, nr3, nr4, nr5, nr6, nr7, ni2, ni3, ni4, ni5, ni6, ni7, t, u\n#monomial order:       graded reve'
+  log: size of basis                     1
+  log: #pairs reduced                38714
+  log: #rows reduced                 77507
+  log: max. matrix data              34065 x 61361 (2.099%)
+  log: Grobner basis has a single element
+  log: No solution
+rc=0 end Thu 26 Nov 18:15:59 EST 2026
+  answer file: #Reduced Groebner basis data
+  answer file: #---
+  answer file: #field characteristic: 65519
+  answer file: #variable order:       zg0, s1v, s2v, nr2, nr3, nr4, nr5, nr6, nr7, ni2, ni3, ni4, ni5, ni6, ni7, t, u
+  answer file: #monomial order:       graded reverse lexicographical
+  answer file: #length of basis:      1 element
+  answer file: #---
+  answer file: [1]:
+
+== 5. exact export against the mod-p exporter: exp60.py 11 0 sym sym SCR/rawp_L11_0ss_P.json P; swarm/M60/cmp_exp.py RAW RAWP P (terminal)
+65521: EXPORTED L=11 (0,sym,sym): 85 conditions, 30 variables, 25.0s; compared 85 conditions: 0 differ
+65519: EXPORTED L=11 (0,sym,sym): 85 conditions, 30 variables, 25.1s; compared 85 conditions: 0 differ
+small primes (bad for this export path): 31: 67 differ; 37: 76; 41: 76; 43: 83; 47: 69; 53: 75
+core60 at 31: 72 polys, pivots [('a2v', 5), ('a3v', 9), ('a4v', 7), ('s3v', 7), ('a5v', 11), ('s4v', 8), ('a6v', 10), ('s5v', 10), ('a7v', 10), ('s6v', 11), ('a8v', 11), ('s7v', 11)] (other stages than at 65521)
+
+== 6. stage-restricted cores on the plane (65521): core60 --stages 5,6,7,8,9 and --stages 5,6,7,8
+core core9_h0_65521.pkl: p 65521, 24 polys, names ['s1v', 's2v', 'nr2', 'nr3', 'nr4', 'nr5', 'ni2', 'ni3', 'ni4', 'ni5', 't', 'u'], params ['t', 'u'], exprs ('-', 't', 'u'), order lin, stages '5,6,7,8,9'
+guards ['u', 't']
+  pivot a2v  stage  5: 8*u 
+  pivot a3v  stage  6: 1536*t*u^2 
+  pivot a4v  stage  7: 56881*u^3 
+  pivot s3v  stage  9: 53174*t*u^2 
+  pivot a5v  stage  9: 39224*t*u^4 
+  pivot s4v  stage  9: 44255*t^2*u^3 
+  pivot a6v  stage  9: 51962*t^2*u^5 
+  pivot s5v  stage  9: 38271*t^3*u^4 
+all 8 pivots are c t^a u^b, c != 0 mod p: True
+rows by stage [(7, 4), (8, 7), (9, 13)]
+input rows 71 (core 24 + guard 1)
+core core8_h0_65521.pkl: p 65521, 8 polys, names ['s1v', 's2v', 'nr2', 'nr3', 'nr4', 'ni2', 'ni3', 'ni4', 't', 'u'], params ['t', 'u'], exprs ('-', 't', 'u'), order lin, stages '5,6,7,8'
+guards ['u', 't']
+  pivot a2v  stage  5: 8*u 
+  pivot a3v  stage  6: 1536*t*u^2 
+  pivot a4v  stage  7: 56881*u^3 
+  pivot s3v  stage  7: 59032*t*u^2 
+  pivot a5v  stage  8: 25109*t*u^4 
+  pivot s4v  stage  8: 54982*t^2*u^3 
+all 6 pivots are c t^a u^b, c != 0 mod p: True
+rows by stage [(7, 3), (8, 5)]
+input rows 71 (core 8 + guard 1)
+
+== 7. points of h0 = 0 (swarm/M88/review/i95_points.py CORE SCR/pts N SEED; msolve -g 2 -l 2 and Singular std dp) (terminal)
+core8_h0_65521: 8 polys in ['s1v', 's2v', 'nr2', 'nr3', 'nr4', 'ni2', 'ni3', 'ni4'], stages [7, 8]   (seed 9601)
+point 0 (h0, g0, s0) = (0, 31300, 28312): 8 rows; msolve basis vdim None, 77 elements (0.1 s); Singular {'dim': '4', 'size': '77', 'vdim': '-1'} (0.9 s)
+point 1 (h0, g0, s0) = (0, 35798, 9176): 8 rows; msolve basis vdim None, 77 elements (0.1 s); Singular {'dim': '4', 'size': '77', 'vdim': '-1'} (0.9 s)
+point 2 (h0, g0, s0) = (0, 38616, 13159): 8 rows; msolve basis vdim None, 77 elements (0.1 s); Singular {'dim': '4', 'size': '77', 'vdim': '-1'} (0.9 s)
+core9_h0_65521: 24 polys in ['s1v', 's2v', 'nr2', 'nr3', 'nr4', 'nr5', 'ni2', 'ni3', 'ni4', 'ni5'], stages [7, 8, 9]   (seed 9602)
+point 0 (h0, g0, s0) = (0, 30989, 13783): 24 rows; msolve unit (2.5 s); Singular {'dim': '-1', 'size': '1', 'vdim': '0'} (39.2 s)
+point 1 (h0, g0, s0) = (0, 56957, 64117): 24 rows; msolve unit (2.7 s); Singular {'dim': '-1', 'size': '1', 'vdim': '0'} (40.0 s)
+core_h0_65521: 70 polys in ['s1v', 's2v', 'nr2', 'nr3', 'nr4', 'nr5', 'nr6', 'nr7', 'ni2', 'ni3', 'ni4', 'ni5', 'ni6', 'ni7'], stages [7, 8, 9, 10, 11]   (seed 9603)
+point 0 (h0, g0, s0) = (0, 50742, 23781): 70 rows; msolve unit (0.3 s); Singular {'dim': '-1', 'size': '1', 'vdim': '0'} (16.6 s)
+point 1 (h0, g0, s0) = (0, 35771, 7816): 70 rows; msolve unit (0.3 s); Singular {'dim': '-1', 'size': '1', 'vdim': '0'} (16.6 s)
+
+== 8. the stage-11 core on lines (swarm/M88/review/i95_line.py; generic line g0 = 44669 + 3566 T, s0 = 34119 + 19859 T, seed 9595)
+--- msolve, Kummer form (-g 2 -l 44 -m 300), 65521 (4 threads, terminal) and 65519 (2 threads)
+input l11_w_65521.ms sha256 d6616d8f4e82f62d292e2d332137910745e7dfebbcd6c4377ac5b52d07a2c297
+status unit unit True; 2.4 s; maxrss 0.09 GB; UNIT (g2, 1 elements); 7416 pairs reduced, max. matrix 5084 x 8249; No solution
+input l11w_65519.ms sha256 b740d68096bc040e1aeab9c2f5358bcadc47dd33f11c69fbed5782aa46076942
+binary ~/opt/msolve-master-ws/bin/msolve
+status unit unit True; 6.0 s; maxrss 0.09 GB; UNIT (g2, 1 elements); input sha256 b740d68096bc040e; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 6.0 s; peak 0.09 GB
+  log: size of basis                     1
+  log: #pairs reduced                 7416
+  log: #rows reduced                 14843
+  log: max. matrix data               5084 x 8249 (6.959%)
+  log: Grobner basis has a single element
+  log: No solution
+--- axis-parallel line g0 = T, s0 = 34119, msolve Kummer form, 65521, 1 thread (terminal)
+input l11gT_65521.ms sha256 765c083efbe6149e...; status unit; 4.2 s; peak 0.06 GB; 5404 pairs reduced
+--- Singular on the generic line, 65521: the 70 rows NOT substituted, ring order wp(1,3,5,2,4,6,8,10,12,3,5,7,9,11,13,1) (zg0, unknowns, T)
+script l11_wp_65521.sing sha256 50b6fe6d47eb80aa7a8cb4b406414a0f81da21ff3d37cf4d702eda9c148e5f6b
+FAILED (timeout after 1500 s (killed)); script sha256 874c8dbc9c49155f; Singular 4.4.1 /usr/bin/Singular; 1500.0 s; peak 0.71 GB
+raw values {} errors () ()
+rc=3 end Thu 26 Nov 18:46:04 EST 2026
+--- the same with slimgb in place of std
+script l11_wp_slim_65521.sing sha256 8f3a136bdc6604a560afd80ebc4f1edde39cf660698e798d126af4663c5e0884
+FAILED (timeout after 1500 s (killed)); script sha256 ae9c46900df4f255; Singular 4.4.1 /usr/bin/Singular; 1500.1 s; peak 0.36 GB
+raw values {} errors () ()
+rc=3 end Thu 26 Nov 18:56:38 EST 2026
+
+== 9. positive control, stage <= 9 on a line (core60 --stages 5,...,9 on the plane, restricted to the line; DRL, unweighted, -l 2)
+--- generic line, -m 300, 2 threads, 3 GB cap
+input ctl9_line_drl_65521.ms sha256 612136ec63b07975af015ad2db612d10da0f939ed5716954142b221ee1dbcab0
+Terminated                 "${wrap[@]}" taskset -c "$cores" timeout "$t" "$py" "$@"
+rc=143 end Thu 26 Nov 18:27:55 EST 2026
+  9     301    9298   21433 x 54831       9.00%       53 new     248 zero         5.19 | 9.99         
+  9     300    9389   21913 x 55259       9.02%       21 new     280 zero         5.38 | 10.36        
+--- axis-parallel line g0 = T, s0 = 34119 (degree 10 in T against 15), -m 300, 6 GB: stopped by the checker after 8 min in degree 9 (300-pair rounds, about 17000 pairs pending, 2.0 GB)
+  9     300   17075   39001 x 65645       7.69%       57 new     243 zero         6.20 | 11.90        
+  9     301   17285   39030 x 66397       7.68%       39 new     262 zero         6.38 | 12.23        
+--- the same with -m 2000, 6 GB cap
+input ctl9_gT_65521.ms sha256 83be3cbcba8c1f17cb97808ffc95d58cee0a63b2a608889e9162a1ef89ea965d
+Terminated                 "${wrap[@]}" taskset -c "$cores" timeout "$t" "$py" "$@"
+rc=143 end Thu 26 Nov 19:07:34 EST 2026
+  8    1115    3890   11690 x 27035       7.83%      205 new     910 zero         1.50 | 2.91         
+  8       7    4225    9750 x 25995       7.44%        3 new       4 zero         0.21 | 0.38         
+  9    2001    4238   18404 x 39223       6.57%      285 new    1716 zero
+
+== 10. generator swarm/M88/review/i95_gen.sh 65521 SCR/gen21b (empty directory) and 65519 SCR/gen19 (export reused)
+EXPORTED L=11 (0,sym,sym): 85 conditions, 30 variables, 44.6s -> raw_L11_0ss.json.tmp
+raw sha256 f33e0798ffd46da696488cc85be974f128c2c7dcc7c5d2c4bbbd090fa0a6617d
+core: 70 polys in ['s1v', 's2v', 'nr2', 'nr3', 'nr4', 'nr5', 'nr6', 'nr7', 'ni2', 'ni3', 'ni4', 'ni5', 'ni6', 'ni7'] + ['t', 'u']; ... guards ['u', 't']; pivots [('a2v', 5), ('a3v', 6), ('a4v', 7), ('s3v', 9), ('a5v', 9), ('s4v', 9), ('a6v', 10), ('s5v', 10), ('a7v', 10), ('s6v', 10), ('a8v', 11), ('s7v', 11)] (12.2s)
+core: 24 polys in ['s1v', 's2v', 'nr2', 'nr3', 'nr4', 'nr5', 'ni2', 'ni3', 'ni4', 'ni5'] + ['t', 'u']; ... guards ['u', 't']; pivots [('a2v', 5), ('a3v', 6), ('a4v', 7), ('s3v', 9), ('a5v', 9), ('s4v', 9), ('a6v', 9), ('s5v', 9)] (2.6s)
+input h0p_wlev_65521.ms: 70 polys, tdeg max 26, 267715 terms, 7.3 MB (6.9s)
+core core_h0_65521.pkl: 70 polys -> 70 non-zero on the line g0 = 44669 + 3566 T, s0 = 34119 + 19859 T (p 65521)
+wrote l11w_65521.ms
+core core_h0_65521.pkl: 70 polys -> 70 non-zero on the line g0 = 44669 + 3566 T, s0 = 34119 + 19859 T (p 65521)
+wrote l11wp_65521.sing order wp(1,3,5,2,4,6,8,10,12,3,5,7,9,11,13,1) rows 71
+core core9_h0_65521.pkl: 24 polys -> 24 non-zero on the line g0 = 44669 + 3566 T, s0 = 34119 + 19859 T (p 65521)
+wrote ctl9_65521.ms
+core core9_h0_65521.pkl: 24 polys -> 24 non-zero on the line g0 = 44669 + 3566 T, s0 = 34119 + 19859 T (p 65521)
+wrote ctl9wp_65521.sing order wp(1,3,5,2,4,6,8,3,5,7,9,1) rows 25
+core core9_h0_65521.pkl: 24 polys -> 24 non-zero on the line g0 = 0 + 1 T, s0 = 34119 + 0 T (p 65521)
+wrote ctl9g_65521.ms
+4 files: 0 with errors, 4 with warnings only, 0 clean
+    warning  duplicate-polynomial     4 files
+f508553aa1a0abd844dc7343bb11cfbaba809f98fa659e9e9a15540e4c067f7e  h0p_wlev_65521.ms
+d6616d8f4e82f62d292e2d332137910745e7dfebbcd6c4377ac5b52d07a2c297  l11w_65521.ms
+612136ec63b07975af015ad2db612d10da0f939ed5716954142b221ee1dbcab0  ctl9_65521.ms
+50b6fe6d47eb80aa7a8cb4b406414a0f81da21ff3d37cf4d702eda9c148e5f6b  l11wp_65521.sing
+39cfcbf524829f9f1e546d19072423c776c32ea0f68804b7c5791671522ce18b  ctl9wp_65521.sing
+83be3cbcba8c1f17cb97808ffc95d58cee0a63b2a608889e9162a1ef89ea965d  ctl9g_65521.ms
+input hashes as tested on the workstation (plane, line, two controls, two Singular scripts): OK
+runsh: rc=0 seconds=87.4
+---
+raw sha256 f33e0798ffd46da696488cc85be974f128c2c7dcc7c5d2c4bbbd090fa0a6617d
+core: 70 polys in ['s1v', 's2v', 'nr2', 'nr3', 'nr4', 'nr5', 'nr6', 'nr7', 'ni2', 'ni3', 'ni4', 'ni5', 'ni6', 'ni7'] + ['t', 'u']; ... guards ['u', 't']; pivots [('a2v', 5), ('a3v', 6), ('a4v', 7), ('s3v', 9), ('a5v', 9), ('s4v', 9), ('a6v', 10), ('s5v', 10), ('a7v', 10), ('s6v', 10), ('a8v', 11), ('s7v', 11)] (12.2s)
+core: 24 polys in ['s1v', 's2v', 'nr2', 'nr3', 'nr4', 'nr5', 'ni2', 'ni3', 'ni4', 'ni5'] + ['t', 'u']; ... guards ['u', 't']; pivots [('a2v', 5), ('a3v', 6), ('a4v', 7), ('s3v', 9), ('a5v', 9), ('s4v', 9), ('a6v', 9), ('s5v', 9)] (2.6s)
+input h0p_wlev_65519.ms: 70 polys, tdeg max 26, 269936 terms, 7.4 MB (6.9s)
+core core_h0_65519.pkl: 70 polys -> 70 non-zero on the line g0 = 44669 + 3566 T, s0 = 34119 + 19859 T (p 65519)
+wrote l11w_65519.ms
+core core_h0_65519.pkl: 70 polys -> 70 non-zero on the line g0 = 44669 + 3566 T, s0 = 34119 + 19859 T (p 65519)
+wrote l11wp_65519.sing order wp(1,3,5,2,4,6,8,10,12,3,5,7,9,11,13,1) rows 71
+core core9_h0_65519.pkl: 24 polys -> 24 non-zero on the line g0 = 44669 + 3566 T, s0 = 34119 + 19859 T (p 65519)
+wrote ctl9_65519.ms
+core core9_h0_65519.pkl: 24 polys -> 24 non-zero on the line g0 = 44669 + 3566 T, s0 = 34119 + 19859 T (p 65519)
+wrote ctl9wp_65519.sing order wp(1,3,5,2,4,6,8,3,5,7,9,1) rows 25
+core core9_h0_65519.pkl: 24 polys -> 24 non-zero on the line g0 = 0 + 1 T, s0 = 34119 + 0 T (p 65519)
+wrote ctl9g_65519.ms
+4 files: 0 with errors, 4 with warnings only, 0 clean
+    warning  duplicate-polynomial     4 files
+03f243130bfa99b7a80205cbd4cbe6e568b4f737aa01ffddcbb3ca8d3c932762  h0p_wlev_65519.ms
+b740d68096bc040e1aeab9c2f5358bcadc47dd33f11c69fbed5782aa46076942  l11w_65519.ms
+c58b1ba2e48043dceec013bf8a8d0fbb8081241e4ff8b47626b648842af13c87  ctl9_65519.ms
+309149f407c33e5aa56f6357ea5732dbfbc8e15f08ee3c9b56a67fcd9f5a37a6  l11wp_65519.sing
+293c6ccaed13d745e5ce7bc5cf5e89425c07772eb1690d246e075a3952474556  ctl9wp_65519.sing
+32fcf88f6631253f27fe7a9efb541e1276412e3e447f9ae4c9dc2f05edab90fc  ctl9g_65519.ms
+input hashes as tested on the workstation (plane, line, two controls, two Singular scripts): OK
+runsh: rc=0 seconds=42.5
+
+== 11. Singular on lines, further formulations (65521)
+--- generic line, std in dp on the Kummer-form rows (the .ms is byte-identical to l11_w_65521.ms), no option(redSB)
+script l11_wdp_65521.sing sha256 25466384364557190d892e044422ea8f1a0c67fca66245cd29fd3fa4b85d31fe
+FAILED (timeout after 1600 s (killed)); script sha256 225e2a037f0266b8; Singular 4.4.1 /usr/bin/Singular; 1600.1 s; peak 0.61 GB
+raw values {} errors () ()
+rc=3 end Thu 26 Nov 20:14:49 EST 2026
+--- axis-parallel line g0 = T, s0 = 34119, std in wp(level weights), unsubstituted, no option(redSB)
+script l11gT_wp_65521.sing sha256 05ee4090c5118392d0c62eabac059148698d9d7eff263535cd7feed58c5ef500
+FAILED (timeout after 3500 s (killed)); script sha256 20c5022ffe33846a; Singular 4.4.1 /usr/bin/Singular; 3500.1 s; peak 0.68 GB
+raw values {} errors () ()
+rc=3 end Thu 26 Nov 20:15:36 EST 2026
+(the workstation was suspended for about 20 min around 19:10; the timeouts above count running time only)

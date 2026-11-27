@@ -1,4 +1,4 @@
-Last updated 2026-11-26 18:38 by the short referee of X42 (Claude Opus 5.5)
+Last updated 2026-11-26 20:16 by the I95 checker (Claude Opus 5.5)
 
 # Knowledge reviews
 
@@ -801,3 +801,14 @@ By the short referee of X42's prior-art check (E_T as a route to (AX)(i) in char
 |---|---|---|---|
 | K63 | M | Lesson: the E_T sentence extended (weights do not shrink a zero-dimensional ideal; E_T's ends as a route to characteristic 0); Scope: X42's weighted s-line mod 65521; Source; index line | X42 verdicts 1-3, 5: the degree argument, the ends at h = ∞ (>= 10219 with multiplicity), the reproduced line runs |
 | attempts.md | A | new line ((AX)(i): X42) | the route, where each step stopped, scope; the remainder in R11 I97, I98 |
+
+## The I95 checker (26 Nov)
+
+By the confirmation checker of R11 I95 (the guard plane h0 = 0 of (AX)(i) at stage 11, found by M88's referee;
+`swarm/M88/review/I95_CHECK.md`). One row per entry touched.
+
+| Entry | File | Action | Reason |
+|---|---|---|---|
+| K70 | M | Controls: a non-unit control over a curve of jets in DRL, never in the Kummer form; Scope: Singular `std` / `slimgb` in wp and `std` in dp tried (no answer in 25-58 min on lines msolve decides in 2.4-6 s), out of "Not tried"; Source; index line | I95_CHECK verdicts 4-5, Errors 1 |
+| K63 | M | the guard plane h0 = 0 clause: "not yet checked" replaced by the confirmation (d8c90967); index line | verdicts 1-3 |
+| attempts.md | A | guard locus h0 = 0: the referee's plane marked confirmed; new line (the I95 checker) | verdicts 1-5 |
