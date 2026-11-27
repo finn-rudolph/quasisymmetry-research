@@ -2,8 +2,10 @@
 # Run one Codex lane of the swarm non-interactively (orchestrator only).
 #
 #   swarm/ORCH/codex_lane.sh <ID> <cores> [max_turns]      e.g.  swarm/ORCH/codex_lane.sh X1 16-19
-#   Model and effort: CODEX_MODEL=gpt-6.2-astra swarm/ORCH/codex_lane.sh ...  (defaults: config, xhigh; xhigh is the
-#   rule for every lane, rules/ORCH.md; CODEX_EFFORT=ultra only with the user's agreement)
+#   Model and effort: defaults gpt-6.2-astra (set explicitly: the Codex config default changed to another model on
+#   26 Nov and every lane ran on it for a day) and xhigh (the rule for every lane, rules/ORCH.md); CODEX_MODEL=<model>
+#   or CODEX_EFFORT=ultra only with the user's agreement. After the first turn the log names the model the session
+#   really used (from ~/.codex/sessions).
 #   No time limit (the user, 11-23): the lane stops when its question is answered, every variant is dead or its
 #   context is used up (rules/LANE.md item 7).
 #
@@ -42,7 +44,7 @@ case "$mode" in lane) sid=$id ;; check) sid=$id.check ;; *) echo "CODEX_MODE is 
 S=swarm/.state; mkdir -p "$S"
 echo "$cores" > "$S/$id.cores"
 EFFORT=${CODEX_EFFORT:-xhigh}
-MODEL=${CODEX_MODEL:-}        # e.g. CODEX_MODEL=gpt-6.2-astra; empty = the config default model
+MODEL=${CODEX_MODEL:-gpt-6.2-astra}
 CFG=(-c sandbox_mode=\"workspace-write\" -c "sandbox_workspace_write.writable_roots=[\"$ROOT/.git\"]"
      -c model_reasoning_effort=\"$EFFORT\")
 [ -n "$MODEL" ] && CFG+=(-c model=\"$MODEL\")
@@ -120,6 +122,7 @@ while [ "$turn" -lt "$max" ]; do
     rc=$?
     thread=$(grep '"thread.started"' "$S/codex_$sid.jsonl" | tail -1 | sed 's/.*"thread_id":"\([^"]*\)".*/\1/')
     [ -n "$thread" ] && echo "$thread" > "$S/$sid.thread"
+    [ -n "$thread" ] && log "session model: $(grep -oh '"model":"[^"]*"' "$HOME"/.codex/sessions/*/*/*/*"$thread"*.jsonl 2>/dev/null | sort -u | tr '\n' ' ')"
   else
     log "turn $turn: resume $thread"
     codex exec resume "$thread" "${CFG[@]}" --json -o "$S/$sid.last.md" "$NEXT" </dev/null >> "$S/codex_$sid.jsonl" 2>> "$S/codex_$sid.err"

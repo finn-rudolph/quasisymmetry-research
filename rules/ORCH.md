@@ -1,4 +1,4 @@
-Last updated 2026-11-27 15:42 by the orchestrator (Claude Opus 5.5): the point of a prior-art check; review lanes get a short brief (the user)
+Last updated 2026-11-27 15:51 by the orchestrator (Claude Opus 5.5): Astra set explicitly by the launcher
 
 # Rules for the orchestrator
 
@@ -26,7 +26,7 @@ Also binding: `rules/COMMON.md`; cluster work: `rules/CLUSTER.md`. Working state
 ## The user's standing rules
 
 - At most 4 lanes run at the same time (all kinds together).
-- Models: Fable (Claude) and Astra (Codex lanes, `gpt-6.2-astra`, the Codex config default, `swarm/ORCH/codex_lane.sh`) for structural,
+- Models: Fable (Claude) and Astra (Codex lanes, `gpt-6.2-astra`, set explicitly by `swarm/ORCH/codex_lane.sh`; the Codex config default is not relied on, and the launcher logs the model each session really used) for structural,
   explanatory and formulation lanes; libraries, measurements, replays and pipeline lanes on Opus (also the fallback
   when Fable is out). Referees, checkers and assessors: Opus, fresh context.
 - Effort: every agent runs at effort **xhigh** by default, lanes included, for all models (Claude: the Agent tool's
