@@ -1,0 +1,5 @@
+Last updated 2026-11-26 22:52 by X45
+reduce_ff: 16 equations in ['e3_1', 'e3_2', 'e3_3', 'e4_2', 'e4_3', 'e4_4', 'e5_1', 'e5_3', 'e5_4', 'e6_2', 'e6_4', 'e6_5', 'ps']; terms [27, 55, 11, 89, 58, 437, 264, 264, 136, 119, 451, 148, 113, 303, 505, 468]; degrees [7, 8, 5, 10, 8, 13, 13, 13, 11, 10, 13, 11, 10, 13, 14, 14]; eliminated 15 (10 constant, 5 unit, 0 parameter pivots) (0.5s)
+input ecb09fcda65c511c6337f52afb8083dc1d5e307c774d4219709e4fc60006374a bytes 78277
+sample UNIT (g2, 1 elements); input sha256 b2455ab180b9f263; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 1.0 s; peak 0.25 GB b2455ab180b9f2636b3166e22d2ad90807f504f75b85698ae98494fa0d0ec4d1 0
+all NO ANSWER (timeout after 105 s (killed)); input sha256 ecb09fcda65c511c; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 105.1 s; peak 1.53 GB ecb09fcda65c511c6337f52afb8083dc1d5e307c774d4219709e4fc60006374a timeout after 105 s (killed)

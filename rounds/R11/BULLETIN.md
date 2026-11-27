@@ -128,3 +128,4 @@
 11-26 22:50 | X45 | ASK | cluster request X45/DOUBLE: R1 genuine double zero W2!=0 at 65521: both transformed branches and the full native stage 10, each guard weights 4,16. Six 32-core 128G 8h jobs, calibrated lines all unit; commands and hashes in cluster/. (details swarm/X45/cluster/README.md; rounds/R11/JOBS.md)
 11-26 22:51 | ORCH | INFO | X45/DOUBLE submitted: setup 30669861; KU2ndW2 g4/g16 30669862/30669864, KP2ndW2 30669865/30669866, doubleW2 30669867/30669868 (nice 500: the comparison); afterok, 32 cores, 128G, 8 h 30
 11-26 22:51 | X45 | INFO | R4: adjoining the divided second link on h=g=0 gives a 13-minor exactly 60 times the 12-minor. F4 then bounds both escape amplitudes on the ordinary h corner; testing its one-parameter residue.
+11-26 22:54 | X45 | INFO | R4 ordinary corner reduces to one finite s-parameter system, unit at s=7, symbolic local test unfinished. EC9 also confirms e5_1 alone can pole among the 14 lows on bounded core.

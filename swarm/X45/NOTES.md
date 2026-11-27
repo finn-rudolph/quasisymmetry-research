@@ -1,4 +1,4 @@
-Last updated 2026-11-26 22:51 by X45
+Last updated 2026-11-26 22:54 by X45
 
 Status: D1 and bounded-low residual equations checked. FIBRE and WALLPK submitted. Drafting theorem and testing the double-zero guard.
 
@@ -15,3 +15,5 @@ R4 corner.py finds an exact compensating e7_5 column at h=0 for all g; its F4 de
 theorem.md now contains the finite witness bridge, all D1 inputs, exact coefficients, rank and valuation proofs. Stronger conclusion for unit h,s,κ: v(g²t)=0 and v(P5)≥v(g)>0. R1 exact native msolve -l 2 samples at (3,7): unguarded, all five systems positive dimensional, including the full native stage 10; on W2 nonzero each is a unit. Hashes in r1_sample.txt. Thus the unrestricted assertion suggested by R1 is false mod p. Calibrated and prepared DOUBLE (both exact-double wall branches and the native stage 10, guard weight twins); see cluster/README.md. Higher-order requires a further degeneration rather than the X29 double-zero theorem.
 
 R4 improved: corner_rank.py gives det[12 short,D] on adding (8,121) equal to 60 times the 12-minor, itself a unit on sκ(24e33−1)(32e33−1)≠0. Adding F4's q slope gives a 14th unit pivot there off 4e33s−3e30=0. Hence b,τ=g²t/κ,η=e7_5/s are integral over this whole open. The residual stage 9 and F1..3 form a one-s-parameter system; testing its exact native residue and retaining the two special e33 values and F4-root separately. DOUBLE submitted as recorded in jobs.
+
+HCORNER: the necessary aggregate h=g=0 system at sκ≠0 (16 rows in 13 unknowns before guards, includes first three F) has exact unit at s=7, SHA in corner_wall.txt. Full one-parameter native exact solve unfinished after 105s, 1.53 GB. Requesting HCORNER. R3 symbolic recovery core_low.py finds all 13 low entries other than e5_1 independent of e5_1 and integral on bounded EC9 core and unit hs. Thus on this subchart e5_1 really is the only possible low pole, with valuation at least −v(g).

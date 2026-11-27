@@ -1,4 +1,4 @@
-Last updated 2026-11-26 22:50 by X45
+Last updated 2026-11-26 22:54 by X45
 
 # X45 cluster requests
 
@@ -85,3 +85,23 @@ qslib/cluster/gen_solve.sh -j 32 -t 27500 -G g1 -l 44 -- "../out/X45/DOUBLE/${ca
 ```
 
 Return input hash, answer, build, wall time, memory. Even when a twin finishes, record each job's disposition.
+
+## HCORNER
+
+Priority 2. R4 on h=g=0 with bounded b, tau=g²t/κ and eta, including arbitrary original poles in t. Stage 9 plus the first three stage-10 obstructions; no rank or slope guards in the input, only sκ≠0. The augmented minor proves the required bounds on the ordinary open stated in strata.md. One exact solve with 16 cores, 64 GB and 6 h. Only s is symbolic. Native exponents one, two ordinary Rabinowitsch inverses; no two-parameter line calibration. At s=7, exact native -g 2 -l 2 yielded [1] in 1 s. The symbolic s run was unfinished at the local 105 s wall time, 1.53 GB peak. Unknown full answer, so use exact linear algebra. A unit covers the generic corner plus any point satisfying the explicit bounds. A nonunit gives candidates for the fifth equation and the relative valuations of h and g; return basis dimension/length if feasible.
+
+Setup from root. Source and hash checked along with X45/DOUBLE; no need to rebuild a matching existing rational cache.
+
+```bash
+set -eu
+mkdir -p swarm/X45/scratch ../out/X45/HCORNER
+test -s swarm/X45/scratch/rowsQ.pkl || python swarm/X45/rows_q.py
+python swarm/X45/corner_wall.py --generate-only
+cp swarm/X45/scratch/corner_wall.ms ../out/X45/HCORNER/
+```
+
+Target corner_wall.ms SHA-256 ecb09fcda65c511c6337f52afb8083dc1d5e307c774d4219709e4fc60006374a, 78277 bytes. Use the project wrapper from root. With a check-only generator include -S as on WALLPK.
+
+```bash
+qslib/cluster/gen_solve.sh -j 16 -t 20000 -G g2 -l 2 -- ../out/X45/HCORNER/corner_wall.ms
+```
