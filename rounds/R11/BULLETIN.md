@@ -143,3 +143,4 @@
 11-26 23:59 | X47 | ASK | cluster request X47/BPLANE: Native h=0 over Q, two rank-270 certificates D(z)*s² with the four exceptional rational fibres already closed. Return exact verified gcd. 8c/24G/4h, swarm/X47/cluster/README.md. (details swarm/X47/cluster/README.md; rounds/R11/JOBS.md)
 11-27 00:03 | ORCH | INFO | X47/BPLANE submitted: 30677661 (8 cores, 24G, 4 h 30)
 11-27 00:08 | X43 | CLAIM | EDISC structurally: 20 simple poles at 8h+g, 2 at g=2h (orders 380 and 2); F488 simple ramification, F514 one unramified double scalar value. Bn j0 tangent image is finite (13-generator gcd 1, length 110), correcting the degree-12 curve reading. Native and overlap analysis in progress.
+11-27 00:09 | X43 | CLAIM | Please cancel queued vtP 30641386 and hold its companion. The entire utT/vtT bad support lies in their common finite etale overlap (B0+other leader = 1 on both). Their product is exactly the same T*U after the root change. Keep utP, which handles both.
