@@ -1,4 +1,4 @@
-# Last updated 2026-11-27 00:20 by X47
+# Last updated 2026-11-27 00:23 by X47
 """Exact common normal fan for three moving parameters with bounded jet coordinates."""
 import argparse
 import hashlib
@@ -65,7 +65,7 @@ def subdivision(exps):
 def fan(data,sign):
     regions=[SIMPLEX]
     for row in data:
-        exps=sorted({tuple(s*v for s,v in zip(sign,m[3:])) for m in row})
+        exps=sorted({tuple(s*v for s,v in zip(sign,m)) for m in row})
         cells=subdivision(exps)
         if len(cells)==1:continue
         out=[]
@@ -81,11 +81,11 @@ def fan(data,sign):
     samples={}
     for A in regions:
         for v in A:
-            if min(v)>0:samples[v]=1
+            if min(v)>0:samples[v]=(1,(v,))
         for v,w in zip(A,A[1:]+A[:1]):
             mid=mix(v,w,1,1)
-            if min(mid)>0:samples[mid]=2
-        samples[prim(tuple(map(sum,zip(*A))))]=3
+            if min(mid)>0:samples[mid]=(2,(v,w))
+        samples[prim(tuple(map(sum,zip(*A))))]=(3,A)
     return samples,regions
 
 def direction(rows,weight,cache):
@@ -94,9 +94,10 @@ def direction(rows,weight,cache):
     ps=[]
     p=65521
     for ds in rows:
-        order=min(dot(m[3:],weight) for m in ds)
-        terms=[(m,c) for m,c in ds.items() if dot(m[3:],weight)==order]
-        F=R.from_dict({m[:3]+m[4:]:fmpq(*c) for m,c in terms})
+        orders={m:dot(m,weight) for m in ds}
+        order=min(orders.values())
+        terms=[pair for m,v in orders.items() if v==order for pair in ds[m]]
+        F=R.from_dict({m:fmpq(*c) for m,c in terms})
         assert len(terms)==len(F)
         mon=tuple(F.term_content().monoms()[0])
         F=F/R.from_dict({(0,0,0)+mon[3:]:1})
@@ -115,7 +116,13 @@ def direction(rows,weight,cache):
 
 if __name__=='__main__':
     ap=argparse.ArgumentParser();ap.add_argument('core');ap.add_argument('--signs',default='all')
-    a=ap.parse_args();src=Path(a.core).read_bytes();D=pickle.loads(src);rows=D['polys'];cache={}
+    a=ap.parse_args();src=Path(a.core).read_bytes();D=pickle.loads(src);rows=[];cache={}
+    for poly in D['polys']:
+        groups={}
+        for e,c in poly.items():
+            m=tuple(map(int,e))
+            groups.setdefault(m[3:],[]).append((m[:3]+m[4:],c))
+        rows.append(groups)
     print('exact input',hashlib.sha256(src).hexdigest(),flush=True)
     for sign in itertools.product((1,-1),repeat=3):
         label=''.join('+' if s==1 else '-' for s in sign)
@@ -123,8 +130,8 @@ if __name__=='__main__':
         dirs,regions=fan(rows,sign)
         print('sign h,s,g',label,'2D domains',len(regions),'all interior strata',len(dirs),flush=True)
         tally={}
-        for d,k in sorted(dirs.items(),key=lambda v:(v[1],v[0])):
+        for d,(k,vertices) in sorted(dirs.items(),key=lambda v:(v[1][0],v[0])):
             weight=tuple(s*j for s,j in zip(sign,d))
             dim,how=direction(rows,weight,cache);tally[dim]=tally.get(dim,0)+1
-            print(label,'coneDimension',k,'representative',weight,'dimension',dim,how,flush=True)
+            print(label,'coneDimension',k,'representative',weight,'dimension',dim,how,'generators',vertices,flush=True)
         print('counts',label,tally,flush=True)

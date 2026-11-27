@@ -1,0 +1,29 @@
+model J raw-to-core replay at 65521 canonical rows 35 guards ['g1', 's'] identical to Q reduction
+input swarm/X47/scratch/native.pkl f1bdb5023b4313a3c40ca2698805fcd3ba7850dc38e73b78695aac62a124b40e chart 
+solve g1 coeff s new guards []
+solve k5v2 coeff -1/4320*s^5*k3v3 + 1/34560*s^5 new guards []
+solve k6v5 coeff -1/15*s^6*k3v3 + 1/480*s^6 new guards ['k3v3 - 1/32']
+solve k5v4 coeff 2/9*s^4*k3v3 - 1/144*s^4 new guards []
+solve k4v4 coeff 1/6*s^2*k3v3 - 1/192*s^2 new guards []
+solve k6v1 coeff -1/45*s^7*k3v3^8 + 31/4320*s^7*k3v3^7 - 7/7680*s^7*k3v3^6 + 1/16384*s^7*k3v3^5 - 67/28311552*s^7*k3v3^4 + 9/167772160*s^7*k3v3^3 - 1/1509949440*s^7*k3v3^2 + 1/289910292480*s^7*k3v3 new guards ['k3v3 - 1/24']
+solve k4v1 coeff 1/4*s^3*k3v3^2 - 7/384*s^3*k3v3 + 1/3072*s^3 new guards []
+residual [(113, 13), (215, 16), (402, 20), (726, 25), (1352, 30)] variables ['s', 'k3v0', 'k3v1', 'k3v3'] guards ['s', 'k3v3', 'k3v3 - 1/8', 'k3v3 - 1/32', 'k3v3 - 1/24']
+residual degrees [(7, 4, 1, 10), (9, 5, 2, 12), (11, 6, 2, 14), (13, 7, 3, 19), (15, 8, 3, 24)]
+input swarm/X47/scratch/native.pkl f1bdb5023b4313a3c40ca2698805fcd3ba7850dc38e73b78695aac62a124b40e chart 1/24
+solve g1 coeff s new guards []
+solve k6v5 coeff 1/288*s^6 new guards []
+solve k5v4 coeff -1/720*s^4 new guards []
+solve k5v2 coeff 1/194400*s^5 new guards []
+solve k4v4 coeff 1/6*s^2 new guards []
+residual [(11, 6), (11, 7), (20, 8), (30, 10), (48, 12), (80, 14), (83, 14), (121, 16)] variables ['s', 'k3v0', 'k3v1', 'k4v1', 'k6v1'] guards ['s']
+char 65521 OK; script sha256 86b1d442133fb5d2; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.07 GB {'unit': '1'}
+input swarm/X47/scratch/native.pkl f1bdb5023b4313a3c40ca2698805fcd3ba7850dc38e73b78695aac62a124b40e chart 1/32
+solve g1 coeff s new guards []
+solve k6v1 coeff 5/239616*s^7 new guards []
+solve k5v4 coeff 1/84*s^4 new guards []
+solve k5v2 coeff -1/148992*s^5 new guards []
+solve k4v1 coeff 1/28*s^3 new guards []
+residual [(4, 4), (4, 5), (25, 8), (45, 10), (68, 12), (72, 12), (104, 14), (176, 16)] variables ['s', 'k3v0', 'k3v1', 'k4v4', 'k6v5'] guards ['s']
+char 65521 OK; script sha256 34aa5d8856d9291c; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.07 GB {'unit': '1'}
+all monic row normalizations were units 65521
+bed6f5ec1460300f2d8b74691b9cf65a23cf83bf172b57db05847c3ede5abf7f UNIT (g2, 1 elements); input sha256 bed6f5ec1460300f; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.7 s; peak 0.04 GB

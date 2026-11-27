@@ -1,0 +1,7 @@
+z=0,W != 0: exact w 1/3*h^4 + 7*h^3*s + 12*h^2*s^2 + 6*h*s^3 - 1/6*h^2 - 1/32 pivot constant 3
+off sheet z=0 over hs units OK; script sha256 a8b9dfc76c0d579f; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.08 GB {'dim': '-1', 'size': '1'}
+z != 0: row 7 w leading coefficient (6, [(s, 1), (h, 4)])
+quadratic discriminant [((93, (0, 6, 0, 12, 8, 0)), 1), ('h', 4)]
+common x coefficient factor [('48*h^7*s + 48*h^6*s^2 + 32*z*h^6 + 320*z*h^5*s + 288*z*h^4*s^2 + 416*z^2*h^4 + 672*z^2*h^3*s + 192*z^2*h^2*s^2 + 448*z^3*h^2 - 28*z*h^4 - 48*w*h^4 + 320*z^3*h*s - 36*z*h^3*s - 48*w*h^3*s - 24*z*h^2*s^2 + 128*z^4 - 56*z^2*h^2 - 32*z*w*h^2 - 64*z^2*h*s - 32*z^3 + 3*z*h*s + 2*z^2', 1), ('h', 2)]
+z != 0 common x minors 31 smallest lengths [91, 139, 337, 337, 341, 341]
+smallest factorizations [[((91, (0, 6, 2, 11, 5, 0)), 1)], [('3*s^2 - z', 1), ((91, (0, 6, 2, 11, 5, 0)), 1)], [((337, (0, 9, 2, 15, 9, 0)), 1)], [((337, (0, 9, 2, 15, 9, 0)), 1)], [((341, (0, 9, 2, 15, 9, 0)), 1)]]

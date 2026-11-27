@@ -1,11 +1,11 @@
-# Last updated 2026-11-27 00:02 by X47
+# Last updated 2026-11-27 00:22 by X47
 """Normalized stage-9 native chart at 65521, including the t and z guards."""
 import sys
 from scaled import scale,polynomials
 from qslib import msolve
 _,_,ps=polynomials(sys.argv[1])
 ctx,qs=scale(ps)
-p=65521
+p=int(sys.argv[3]) if len(sys.argv)>3 else 65521
 vs=['v','u','t','z','iv']
 def exp(m):
     t,u,v,z=m

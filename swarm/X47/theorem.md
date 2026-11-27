@@ -1,4 +1,4 @@
-Last updated 2026-11-27 00:18 by X47
+Last updated 2026-11-27 00:29 by X47
 
 # The one-prime cover for piece A
 
@@ -70,3 +70,17 @@ Job BPLANE 30677661 reconstructed two identities D_j(z)t = sum_i C_ij(z,t,u,v) F
     z^11 (8z-1)^9 (24z-1)^4 (32z-1)^8 (312z+1) (3z-5).
 
 At a zero with t nonzero both denominators must vanish. The first four factors have already been covered. At z=-1/312 and 5/3 the exact rational specialized ideals contain t² and t, respectively (bexception.txt). This exhausts the gcd. Thus no such stage-10 jet with h=0 exists over the algebraic closure of Q. The K65 supports affect discovery only. Verification and the gcd are exact. See rounds/R11/cluster_out/X47_BPLANE/BPLANE_30677661.txt, cluster/README.md and the large certificates retained by the orchestrator. Evidence is internally checked, pending referee review.
+
+## Exact fallback line for piece A
+
+Fix h=3 and let s vary. Use g² as target on the unguarded 17-row core in x,z,w,g. A certificate D(s)g² is enough to exclude every guarded jet on this line with D(s) nonzero. The point lift supplies 2,336 cofactor monomials, as against 10,471 for target 1 with an extra inverse. With these supports the polynomial multiplication matrix A(s) over Q[s] has 1,846 rows and 2,336 columns. Its right-hand side e is the coefficient vector of g². The system hash is 474fc1450451ea7a31f5674e20500b0b257f3e2704e607f2396a0d90ce070c6f.
+
+Choose the 1,769 rows R and columns C specified by aline.py and its K65 struct routine. Put M=A[R,C] and D=det(M). At s=1710794921 modulo 2147483647 the exact determinant is 1676251574, so D is a nonzero polynomial over Q. For each of the 77 other rows r, aleftq.py computes and multiplies out an exact identity
+
+    d_r A[r,C] = sum_(i in R) b_ri A[i,C],     d_r e[r] = sum_(i in R) b_ri e[i],
+
+with d_r nonzero and d_r,b_ri in Q[s]. The support of each left relation is sampled for discovery only. Verification uses the original polynomial entries on every selected column. The largest support has 135 pivot rows. The 77 verified left relations have SHA256 9b7a3e4f1a1315f5ef62a37f844645d77629033b611f63279714d2d56d854b11.
+
+Define the 1,769 cofactor coefficients to be adj(M)e[R], in the order C, and set all other coefficients to zero. The pivot rows give D e[R] by the adjugate identity. The displayed relations imply d_r times the residual is zero in each other row. Since Q[s] is a domain, every residual is zero. This is an exact determinant formula over Q[s] for all polynomial cofactors of D(s)g². Its denominator has degree at most 22,997. The normalized rows used to form A are necessary for the guarded jets even at values of s where an earlier scalar denominator in the core model has zero guard. The original application is only for s,g nonzero.
+
+Reproduce with supp.py A ... --power 2, aline.py, aleft.py and aleftq.py (arguments and logs in NOTES.md). The exact polynomial identities and nonzero determinant certify the line test asked for in the brief. This gives a dense open of the line. The roots of D, including possible artificial rank drops, have not been excluded on this line. Expanding the full right cofactors is unnecessary for verification.

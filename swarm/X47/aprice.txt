@@ -1,0 +1,2 @@
+exact system 474fc1450451ea7a31f5674e20500b0b257f3e2704e607f2396a0d90ce070c6f
+[    4.7s] struct: order degasc_rev, 2336 unknowns, 1846 equations, rank 1769, square system 1769 x 1769, t-degree of entries <= 13
