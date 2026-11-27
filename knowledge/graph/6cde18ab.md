@@ -5,7 +5,7 @@ kind = "lemma"
 group = "Q2 invariant jets"
 tags = ["AX"]
 status = "proved"
-updated = "2026-11-26 15:24 by the short referee of M103 (Claude Opus 5.5)"
+updated = "2026-11-27 14:59 by the referee of X52 (Claude Opus 5.5)"
 statement = """
 Let y be an invariant stage-9 jet at the crossing over (h, g, s) with h g s != 0, M(y) = [C | c_P | c_u] M40's
 linearised odd system, K(y) the left kernel of C(y), v(y) = (q + 4hs, -q + (g - 4h)s), and F_i = l_i(Phi_6), i = 1..4,
@@ -68,3 +68,8 @@ depends_on = ["388e24d8|M40's engine", "cf2727dc|msolve", "e6534b44|python-flint
   new E_T jet (6, 3, 1) mod 11 F4 = 0 (CLAIM; `swarm/M96/result.md` Sec. 2, 4).
 - On g = 0 (h s != 0) the same identity holds with v = w (1, -1), w = q + 4hs, by the same proof; F4 stays:
   [[53994033|Cramer rule on the wall g = 0; Z_0 lies in V cup P (M103)]].
+- Basis-free form on all three strata: [[684e7444|Stage-10 transfer at invariant stage-9 jets: lambda(o) = S v, image
+  ker(Q_9 -> coker C_8) (X52)]]. The identity is lambda(o) = S v for the map lambda: coker A -> coker C induced by R;
+  its linear algebra is standard (map induced on cokernels, snake lemma: Stacks 07JW), the jet identities are M96's.
+  rank L = dim coker C - dim coker C_8, so where rank C = 26, rank L = 2 iff C_8 (the rows of stages 4-8) is onto
+  (observed at 8 orbits, `swarm/X52/review/ref_transfer_rank.txt`; X52 REVIEW verdict 1).

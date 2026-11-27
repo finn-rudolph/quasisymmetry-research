@@ -1,4 +1,4 @@
-Last updated 2026-11-27 14:46 by the referee of X53 (Claude Opus 5.5): new I109, I110 (X53)
+Last updated 2026-11-27 14:59 by the referee of X52 (Claude Opus 5.5): new I111 (X52); I82, I102 states
 
 # Round 11: ideas and unexplained regularities
 
@@ -137,7 +137,9 @@ I71 are open ends of a round-10 referee that had no entry. New ideas start at I7
   - (c) unbounded levels 3-5: the 28 stretches, and class 3 (36387-: e5_1 ~ 1/g with kappa_6 -> 37.6, so neither
     bounded nor a kappa_6 -> 0 end).
   - (d) the corners: h* = 0 (no class-1 end by c4630cbc; the escape branch is not excluded, F5's residue vanishes
-    there) and s* -> 0 (I84); Proposition P's (N); Z_0 over Q (a route: I92).
+    there) and s* -> 0 (I84); Z_0 over Q (a route: I92). Proposition P's (N) is no longer open where h* s* kappa_6*
+    != 0: X52's Schur chart reduces it to r(0) != 0, and X45's exact Schur residual (the constant 60) gives that
+    identically (`swarm/X52/REVIEW.md` verdict 4; 0d44ccda note).
 
 ### I83. Chain coordinates as the chart at the g0-edge (source: `swarm/M94/result.md` Sec. 8 item 3)
 
@@ -412,6 +414,19 @@ I71 are open ends of a round-10 referee that had no entry. New ideas start at I7
   no F_p-rational h. Exact over Q (H8) and at 65521 (`swarm/X49/REVIEW.md` verdicts 6-8).
 - State: unexplained (the lane notes the coincidence, `theorem.md` B2). Matters for I107's g_1-edge continuation.
 
+### I111. "C_8 onto" as an identity: rank L = 2 from rank C = 26 alone (source: `swarm/X52/REVIEW.md` verdict 1)
+
+- Source: X52 (`mechanism.md` Sec. 1) and its referee.
+- Idea: the stage-10 transfer has rank dim coker C - dim coker C_8, C_8 = C on the 19 odd rows of stages 4-8 (684e7444).
+  So where C_8 is onto, rank L = dim coker C: rank L = 2 at every jet with rank C = 26 (M96 Corollary 4's hypothesis on
+  E_T), and rank L' = 2 on E_A wherever rank C = 26 there (M101 verdict 9's "Missing for ACCEPTED"; rank C = 26 at E_A
+  is accepted in outline, M92 verdict 2). C_8 depends only on the jets of levels <= 7; its pivots may be monomials in
+  h, g, s as in X45's 12-minor.
+- First test: a 19-minor of C_8 symbolic on M56's Q-model (M96's `q2_exact.py` builds M symbolically), or C_8's rank at
+  M92's certified real E_A jet (5b284e96) and at the three exact E_T jets (an hour). Observed 19 at 8 orbits
+  (`swarm/X52/review/ref_transfer_rank.txt`).
+- State: open (27 Nov, from X52's review).
+
 ### I109. The nested-axis scope of (AX0)(i): h != s and a strict-extremum inequality (source: `swarm/X53/REVIEW.md` verdict 5)
 
 - Source: X53 (`backbone.md` Sec. 4, l. 58) and its referee.
@@ -449,7 +464,9 @@ I71 are open ends of a round-10 referee that had no entry. New ideas start at I7
   rank C10^p = 33; it needs the pressure odd engine). The pressure Lemma 1 has vacuum's form, v_P + v_u = g0 s0
   (6770bf8b, the referee's exact computation), so v^p vanishes nowhere on (i)'s scope.
   Not to be carried over; X46's narrowed brief is on file if A_p's footing is wanted, with its item 4 (the odd ranks)
-  first (REVIEW verdict 10). K10.
+  first (REVIEW verdict 10). K10. X52 (27 Nov) sharpened the count, not the verdict: the top odd block at the
+  crossing is z-free, so coker C10^p >= 10 and the new stage-10 conditions are >= 8 where rank C9^p >= 26; and it
+  sketched the pressure Theorem 2 (both accepted in outline, `swarm/X52/REVIEW.md` verdicts 7-8).
 
 ### I103. Do the profile directions (c0, p0) stay cheap at stage 11? (source: `swarm/X46/PRIOR_ART.md` Sec. 8)
 
@@ -859,8 +876,8 @@ None carried. The rerun with msolve master and DMTCP that a goal needs (R10 I59)
   I82.
 - State: explained by M97 (`swarm/M97/result.md` Sec. 3; `swarm/M97/REVIEW.md` verdict 5; 13108f34, CLAIM: identities
   mod 65521 and 65519, re-derived at 65497): kappa_6 d_k(g) R = O(g^2) on every row l1..l4 read except x^3 z^3, where
-  the first-order term is 400 g P3 with P3 a stage-5 row at g = 0, hence O(g) on the variety. Settled: not to be
-  carried over.
+  the first-order term is 400 g P3 with P3 a stage-5 row at g = 0, hence O(g) on the variety. Exact over Q since X45
+  (13108f34, `swarm/X45/REVIEW.md` verdict 13). Settled: not to be carried over.
 
 ### U36. F5 has a simple pole exactly at the ends that are not (AX0) jets, also where the jet's pole has order 3 (source: `swarm/M94/result.md` Sec. 10 U-b)
 

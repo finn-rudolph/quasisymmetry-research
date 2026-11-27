@@ -1,4 +1,4 @@
-Last updated 2026-11-27 14:46 by the referee of X53 (Claude Opus 5.5)
+Last updated 2026-11-27 14:59 by the referee of X52 (Claude Opus 5.5)
 
 # Knowledge base: ledger of attempts per open statement
 
@@ -392,6 +392,14 @@ by that explicit set ([[30948700|Theorem 1, container form: (AX)(i) replaced by 
   CLAIM). Stopped: stop criterion met; the direct A1 wall plane out of memory at 64 GB (closed after the sign descent
   u = h^2). Open: core poles, kappa_6 in m with a pole, the h-corner's exceptional loci, s0 in m, parameter infinity
   (R11 I108). Scope: one prime, M40's coordinates. K84; `swarm/X48/result.md`, `REVIEW.md`.
+- X52 (round 11, Astra/Codex; structural review of why stage 10 works, the user's request; no runs): one transfer
+  lambda: coker A -> coker C, lambda(o) = S v, behind the stratified Cramer rules, with rank dim coker C - dim coker
+  C_8 ([[684e7444|Stage-10 transfer at invariant stage-9 jets: lambda(o) = S v, image ker(Q_9 -> coker C_8) (X52)]],
+  ACCEPTED; standard linear algebra on M96's identities); a 13-column Schur chart at the wall g = 0 (a shorter proof
+  of M94's Proposition P with the limit of g^2 e7_1; the referee: (N) is automatic where h s kappa_6 != 0 by X45's
+  exact residual); the pressure top block (coker C10^p >= 10, outline); a standard-results map. Stopped: stop
+  criterion met. Decides nothing new: emptiness on E_T, E_A and Z_0's V, P is untouched. Scope: invariant crossing
+  jets, the three strata. `swarm/X52/mechanism.md`, `swarm/X52/REVIEW.md` (verdicts 1-12).
 - Guard locus h0 = 0: AXh0 (M27, ran in round 7, stage 10, 65521): no answer in 22 h at 70 GB; M31 H9 (stage 9 on
   h0 = 0, 65521 only): H9i timeout at 5 h 33 min, 68 GB, the (ii-a) parts OOM-killed at 128 GB; M51's h0 = 0 core (41
   equations in 12 unknowns): degree-12 wall at 3 GB; census only (M41); M64's count: functions from stage 7, stage 9

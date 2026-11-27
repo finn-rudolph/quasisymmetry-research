@@ -1,0 +1,22 @@
+# 2026-11-27 14:47 referee of X52: swarm/sw run X52 swarm/X52/review/ref_transfer_rank.py 65521 3,5,7 1,6,0 (97 s); ... 11 2,2,3 7,10,2
+== 65521 3,5,7 1,6,0
+(3,5,7) p=65521 orbit: rows 28 (early 19, stage 9 9), C cols 30 (level 8: 6, zero on early rows: True), R onto stage 9: True; rank C 26, rank C_8 19 -> dim Q9 2, dim coker C8 0; rank L 2, rank K|9 2, dim im p9R 2  [ok] (51s)
+(3,5,7) p=65521 family point: rows 28 (early 19, stage 9 9), C cols 30 (level 8: 6, zero on early rows: True), R onto stage 9: True; rank C 26, rank C_8 19 -> dim Q9 2, dim coker C8 0; rank L 2, rank K|9 2, dim im p9R 2  [ok] (51s)
+(1,6,0) p=65521 orbit: rows 28 (early 19, stage 9 9), C cols 30 (level 8: 6, zero on early rows: True), R onto stage 9: True; rank C 26, rank C_8 19 -> dim Q9 2, dim coker C8 0; rank L 2, rank K|9 2, dim im p9R 2  [ok] (94s)
+(1,6,0) p=65521 family point: rows 28 (early 19, stage 9 9), C cols 30 (level 8: 6, zero on early rows: True), R onto stage 9: True; rank C 26, rank C_8 19 -> dim Q9 2, dim coker C8 0; rank L 2, rank K|9 2, dim im p9R 2  [ok] (94s)
+(1,6,0) p=65521 orbit: rows 28 (early 19, stage 9 9), C cols 30 (level 8: 6, zero on early rows: True), R onto stage 9: True; rank C 26, rank C_8 19 -> dim Q9 2, dim coker C8 0; rank L 2, rank K|9 2, dim im p9R 2  [ok] (94s)
+(1,6,0) p=65521 family point: rows 28 (early 19, stage 9 9), C cols 30 (level 8: 6, zero on early rows: True), R onto stage 9: True; rank C 26, rank C_8 19 -> dim Q9 2, dim coker C8 0; rank L 2, rank K|9 2, dim im p9R 2  [ok] (95s)
+(1,6,0) p=65521 orbit: rows 28 (early 19, stage 9 9), C cols 30 (level 8: 6, zero on early rows: True), R onto stage 9: True; rank C 26, rank C_8 19 -> dim Q9 2, dim coker C8 0; rank L 2, rank K|9 2, dim im p9R 2  [ok] (95s)
+(1,6,0) p=65521 family point: rows 28 (early 19, stage 9 9), C cols 30 (level 8: 6, zero on early rows: True), R onto stage 9: True; rank C 26, rank C_8 19 -> dim Q9 2, dim coker C8 0; rank L 2, rank K|9 2, dim im p9R 2  [ok] (95s)
+(1,6,0) p=65521 orbit: rows 28 (early 19, stage 9 9), C cols 30 (level 8: 6, zero on early rows: True), R onto stage 9: True; rank C 26, rank C_8 19 -> dim Q9 2, dim coker C8 0; rank L 2, rank K|9 2, dim im p9R 2  [ok] (96s)
+(1,6,0) p=65521 family point: rows 28 (early 19, stage 9 9), C cols 30 (level 8: 6, zero on early rows: True), R onto stage 9: True; rank C 26, rank C_8 19 -> dim Q9 2, dim coker C8 0; rank L 2, rank K|9 2, dim im p9R 2  [ok] (96s)
+FAILURES: 0  (96s)
+
+== 11 2,2,3 7,10,2 (7,10,2 has an orbit on H, rank S = 1)
+(2,2,3) p=11 orbit: rows 28 (early 19, stage 9 9), C cols 30 (level 8: 6, zero on early rows: True), R onto stage 9: True; rank C 26, rank C_8 19 -> dim Q9 2, dim coker C8 0; rank L 2, rank K|9 2, dim im p9R 2  [ok] (43s)
+(2,2,3) p=11 family point: rows 28 (early 19, stage 9 9), C cols 30 (level 8: 6, zero on early rows: True), R onto stage 9: True; rank C 26, rank C_8 19 -> dim Q9 2, dim coker C8 0; rank L 2, rank K|9 2, dim im p9R 2  [ok] (43s)
+(2,2,3) p=11 orbit: rows 28 (early 19, stage 9 9), C cols 30 (level 8: 6, zero on early rows: True), R onto stage 9: True; rank C 26, rank C_8 19 -> dim Q9 2, dim coker C8 0; rank L 2, rank K|9 2, dim im p9R 2  [ok] (44s)
+(2,2,3) p=11 family point: rows 28 (early 19, stage 9 9), C cols 30 (level 8: 6, zero on early rows: True), R onto stage 9: True; rank C 26, rank C_8 19 -> dim Q9 2, dim coker C8 0; rank L 2, rank K|9 2, dim im p9R 2  [ok] (44s)
+(7,10,2) p=11 orbit: rows 28 (early 19, stage 9 9), C cols 30 (level 8: 6, zero on early rows: True), R onto stage 9: True; rank C 26, rank C_8 19 -> dim Q9 2, dim coker C8 0; rank L 2, rank K|9 2, dim im p9R 2  [ok] (85s)
+(7,10,2) p=11 family point: rows 28 (early 19, stage 9 9), C cols 30 (level 8: 6, zero on early rows: True), R onto stage 9: True; rank C 26, rank C_8 19 -> dim Q9 2, dim coker C8 0; rank L 2, rank K|9 2, dim im p9R 2  [ok] (85s)
+FAILURES: 0  (85s)

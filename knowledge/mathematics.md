@@ -1,4 +1,4 @@
-Last updated 2026-11-27 14:45 by the referee of X53 (Claude Opus 5.5)
+Last updated 2026-11-27 14:59 by the referee of X52 (Claude Opus 5.5)
 
 # Knowledge base: mathematics (approaches and their limits)
 
@@ -342,7 +342,11 @@ Rewrite an entry when its lesson changes; do not append updates.
   - the re-centring identity read on the left kernel of C (M96): one identity S v = L F among v(y) and F1..F4, the same
     on every stratum, with no inverse of M and no rank assumption ([[6cde18ab|Stratified Cramer rule at invariant
     stage-9 jets (M96)]]); F5 never enters, because the top odd level fills the z-free stage-9 rows
-    ([[75e0c575|Odd system at invariant stage-9 jets: level-8 block, free family through Z (M96)]]). It proves that
+    ([[75e0c575|Odd system at invariant stage-9 jets: level-8 block, free family through Z (M96)]]). Basis-free it is
+    one map lambda: coker A -> coker C with lambda(o) = S v, of rank dim coker C - dim coker C_8 (standard linear
+    algebra: induced map on cokernels, snake lemma), so rank L = 2 is "C_8 onto" where rank C = 26
+    ([[684e7444|Stage-10 transfer at invariant stage-9 jets: lambda(o) = S v, image ker(Q_9 -> coker C_8) (X52)]]).
+    It proves that
     common zeros of F1..F4 lie in E_T ([[2755f7f2|Common zeros of F1..F4 on the stage-9 cover lie in E_T (M96)]]) and
     makes (i) at stage 10 three functions on the curve E_T (two combinations of F1..F4 and F5; where rank L = 2). On
     E_T it gives nothing more, and no third identity is known: the residue looks generic (heuristic; three exact E_T
@@ -371,8 +375,9 @@ Rewrite an entry when its lesson changes; do not append updates.
   verdict 13, X40 verdicts 2, 6, 7; the odd block one stage up: CHECKS_REVIEW verdicts 1-3). Source:
   `swarm/M63/REVIEW.md` (Errors 3), `swarm/X39/REVIEW.md`, `swarm/X40/REVIEW.md`, `swarm/M66/REVIEW.md` (verdicts 3, 4,
   7), `swarm/M74/PRIOR_ART.md`, `rounds/R10/CHECKS_REVIEW.md` (verdicts 1-3), `swarm/M96/REVIEW.md`,
-  `swarm/M101/REVIEW.md` (verdicts 1-6), `swarm/M103/REVIEW.md` (verdicts 1-3); added 2026-11-21 by the referee of
-  M63; rewritten 2026-11-26 by the referee of M96 (one clause of Scope each by the short referees of M101 and M103)
+  `swarm/M101/REVIEW.md` (verdicts 1-6), `swarm/M103/REVIEW.md` (verdicts 1-3), `swarm/X52/REVIEW.md` (verdict 1);
+  added 2026-11-21 by the referee of M63; rewritten 2026-11-26 by the referee of M96 (one clause of Scope each by the
+  short referees of M101 and M103; the basis-free sentence by the referee of X52, 27 Nov)
 - Reopen if: a relation among the three residual functions on E_T (M96), e.g. a common zero of two of them that recurs
   across primes; a grading from the (transversal degree, z-exponent)
   structure that lowers the elimination degree on planes (`rounds/R9/IDEAS.md` I18); a source-preserving contact
@@ -411,8 +416,10 @@ Rewrite an entry when its lesson changes; do not append updates.
   before any bound, statistic or near-failure search (Route B). At the wall g0 -> 0 the stage-9 jet of E_T(R) escapes
   only along the shear of u on the symmetry line (e7_1 and e6_2 with their compensations k0, k1), because g is the
   coefficient with which the conditions see that shear ([[68342c39|Shear chain of M40's stage-9 model at g = 0
-  (M94)]]); with bounded low jet and g'(x0) != 0 the pole has order <= 2 under a non-degeneracy assumption
-  ([[0d44ccda|Escape of the stage-9 jet at the wall g = 0 (M94 Lemma L, Proposition P)]]). The ends are of two kinds:
+  (M94)]]); with bounded low jet and h s g'(x0) != 0 the pole has order <= 2 and g^2 e7_1 has a limit
+  ([[0d44ccda|Escape of the stage-9 jet at the wall g = 0 (M94 Lemma L, Proposition P)]]: a 13-column Schur chart
+  reduces the escape to g^2 e7_1 r(g) = -bbar(g), and M94's non-degeneracy (N) is r(0) != 0, which X45's exact Schur
+  residual (the constant 60) makes automatic there; X52 REVIEW verdict 4). The ends are of two kinds:
   real (AX0) stage-9 jets (pole 1; F1..F5 finite) or points satisfying 14 of the 15 (AX0) conditions (pole 2; F1..F4
   finite, F5 simple pole) ([[b5b9aa4b|E_T(R) at the wall g = 0: two kinds of ends (M94)]]). Stage 10 sees the wall at
   leading order only through F5 and one row of Phi_6: k0 is invisible to all l_i at g = 0, the chain's first-order
@@ -432,15 +439,18 @@ Rewrite an entry when its lesson changes; do not append updates.
   points (CLAIM for all), core[17] not examined; the shear chain exact; the escape structure proved under its
   hypotheses; the two kinds numerical on 21 + 28 half-arcs of M81/ARCS with bounded kernel-form point (19 + 26 distinct
   ends, 20 unresolved), F_i at 5 arcs and 17 class-1 half-arcs; the residue numerical at four class-2 ends, the class-1
-  limit at two, rho != 0 at seven (no closed form); the pole-3 end not covered. Not shown: an ideal-level statement at
-  g0 = 0, why the chain's footprint is one row (U35), the edges s, h -> 0 (I84), the 28 stretches whose kernel-form
-  point grows.
-- Evidence: exact (shear chain, two certified real (AX0) stage-9 jets with s != 0), proved in outline (escape
-  structure), CLAIM mod p (the factor), numerical (the classes, the F_i, the residue: two routes, 4e-7 and 3e-11 at
-  two ends). Source: `swarm/M94/result.md`, `theorem.md`, `swarm/M94/REVIEW.md` (verdicts 1-12),
-  `swarm/M99/PRIOR_ART.md`, `swarm/M99/REVIEW.md` (verdicts 1-7, Errors 1-2), `swarm/M103/REVIEW.md` (verdict 8);
+  limit at two, rho != 0 at seven (no closed form); the pole-3 end not covered. Why the chain's footprint is one row
+  (U35) is exact over Q ([[13108f34|The shear chain on the stage-10 rows: O(g^2) on the rows of F1..F4, 3600 g P5 on
+  x^3 y^2 z (M97)]]). Not shown: an ideal-level statement at g0 = 0, the edges s, h -> 0 (I84), kappa_6 -> 0 over R,
+  the 28 stretches whose kernel-form point grows.
+- Evidence: exact (shear chain, two certified real (AX0) stage-9 jets with s != 0, U35), proved (escape structure
+  where h s kappa_6 != 0: X52's Schur chart, ACCEPTED, with (N) from X45's exact residual, the referee's finding),
+  CLAIM mod p (the factor), numerical (the classes, the F_i, the residue: two routes, 4e-7 and 3e-11 at two ends).
+  Source: `swarm/M94/result.md`, `theorem.md`, `swarm/M94/REVIEW.md` (verdicts 1-12), `swarm/M99/PRIOR_ART.md`,
+  `swarm/M99/REVIEW.md` (verdicts 1-7, Errors 1-2), `swarm/M103/REVIEW.md` (verdict 8), `swarm/X52/REVIEW.md`
+  (verdict 4);
   added 2026-11-26 by the referee of M94, rewritten 2026-11-26 by the referee of M98 and M99; odd-sector pitfall
-  added 2026-11-26 by the short referee of M103
+  added 2026-11-26 by the short referee of M103; (N) and U35 updated 2026-11-27 by the referee of X52
 
 ## Constructions, closed lines, near-axis
 
@@ -452,11 +462,15 @@ Rewrite an entry when its lesson changes; do not append updates.
   - Mechanisms at the crossing: the odd sector keeps vacuum's shape and the profiles enter only through even
     coordinates ([[67e22ac9|Odd sector of the pressure jet system at the crossing has vacuum's shape (X46 check)]]),
     but the even side moves: the profile tails p1, l1, p2, l2 enter below stage 10. M96's re-centring container
-    localises only at a stage where f < k < f + d (f: fibre of the even cover over the d parameters; k: the odd
-    cokernel, read as a codimension where Pi = 0 generically); in vacuum that is stage 9 (f = 0, k = 2, d = 3: the
-    curve E_T). With pressure stage 9 has f = 4 (the container is dominant) and stage 10 has k >= 7 > d = 5 (expected
-    empty). So the Cramer rule gives (AX_p) no container and no fewer parameters: do not launch it to lower A_p's
-    price. Even in vacuum the container did not make (i) cheaper (K63, K71).
+    {S_L v = 0} is expected to localise (non-empty, with proper image in the d parameters) only at a stage where
+    f < k <= f + d (f: fibre of the even cover; k = f + d gives a finite set). Here k is the odd cokernel relative to
+    stage L - 1 (a stage-L jet already has v in Pi_(L-1)), and it is a codimension only if S_L v has full-rank
+    differential at its zeros: generic rank S_L = 2 alone does not give it (S = diag(a, 1), v = (1, 0) imposes only
+    a = 0). In vacuum that is stage 9 (f = 0, k = 2, d = 3: the curve E_T). With pressure stage 9 has f = 4 (the
+    container is dominant) and stage 10 has f = 0 and k >= 8 > d = 5 where rank C9^p >= 26 (expected empty): the top
+    odd block at the crossing is z-free, so rank C10^p <= 34 and coker C10^p >= 10. So the Cramer rule gives (AX_p) no
+    container and no fewer parameters: do not launch it to lower A_p's price. Even in vacuum the container did not
+    make (i) cheaper (K63, K71).
 - Scope: statements: X36 (exact counterexamples to (B_p) below stage 9 and to vacuum-form (R*_p) at stage 14), X24.
   Not needed for (AX_p): an isodynamic jet has F = F(psi), so F'(x0) = 0 at the crossing (a = 0) and
   K(x0) = F'(x0)/(2F) = 0, which its normalisation K(x0) = 1 excludes (Theorem A_p assumes F'(x0) != 0; proved, one
@@ -464,17 +478,18 @@ Rewrite an entry when its lesson changes; do not append updates.
   v = 0, so re-centring is silent there). For a fixed profile 2-jet a stage-9 container of dimension 3 exists, but no statement of the
   project fixes the profile, and stage 10 fails there on a curve anyway. The pressure Lemma 1 has vacuum's form
   (v_P + v_u = g0 s0, so v^p != 0 on (i)'s scope; [[6770bf8b|Velocity of the odd second jet with pressure: M40's
-  Lemma 1 in vacuum form (X46 referee)]], exact, one engine). Not shown: the pressure odd ranks (no engine), generic
-  Pi10^p = 0 (it follows if rank C10^p = 33, vacuum's value), the pressure Theorem 2 (not written; M40's proof
-  transfers).
+  Lemma 1 in vacuum form (X46 referee)]], exact, one engine). Not shown: the pressure odd ranks beyond the top block
+  (no engine), generic Pi10^p = 0 (it follows if rank C10^p = 33, vacuum's value), the pressure Theorem 2 (sketched
+  in outline by X52, `mechanism.md` Sec. 6; the pcross dictionary unchecked).
 - Evidence: statements exact over Q. Mechanisms: heuristic count; the shape is accepted in outline (from M19's Lemma
   1), the tail counts CLAIM (mod p at three primes, pcross over dual numbers), the pressure Lemma 1 exact (sympy, the
-  referee's own). Source: X24, X32, X36 `result.md`; M24 Lemma 1G; `swarm/M100/REVIEW.md` (verdict 11);
-  `swarm/X46/PRIOR_ART.md`, `swarm/X46/REVIEW.md` (verdicts 1-5, 12); added
-  2026-11-18 (extraction from rounds 1-7); rewritten 2026-11-26 by the referee of M100 and 2026-11-27 by the referee
-  of X46
-- Reopen if: a pressure odd engine shows generic Pi10^p != 0 (rank C10^p >= 34 with rank M10^p <= rank C10^p + 1, so
-  that E_10 has codimension <= 1).
+  referee's own), the top block and the count criterion accepted in outline (a hand computation; X52 REVIEW verdicts
+  8-9). Source: X24, X32, X36 `result.md`; M24 Lemma 1G; `swarm/M100/REVIEW.md` (verdict 11);
+  `swarm/X46/PRIOR_ART.md`, `swarm/X46/REVIEW.md` (verdicts 1-5, 12); `swarm/X52/REVIEW.md` (verdicts 7-9); added
+  2026-11-18 (extraction from rounds 1-7); rewritten 2026-11-26 by the referee of M100 and 2026-11-27 by the referees
+  of X46 and X52
+- Reopen if: a pressure odd engine shows generic Pi10^p != 0 (rank C10^p = 34, the top block's maximum, with
+  rank M10^p <= rank C10^p + 1, so that E_10 has codimension <= 1).
 
 ### K11. Near-axis expansions: floors and orders
 - Lesson: Exact vacuum fields optimised near precise QA stall at a floor scaling with the minor radius (about rho^3 to

@@ -1,4 +1,4 @@
-Last updated 2026-11-27 14:46 by the referee of X53 (Claude Opus 5.5)
+Last updated 2026-11-27 14:59 by the referee of X52 (Claude Opus 5.5)
 
 # Knowledge reviews
 
@@ -916,3 +916,19 @@ By the referee of X53 (the backbone of the main implications; `swarm/X53/REVIEW.
 Checked against sources: M100 REVIEW (l. 114) says stage-10 failures of (i) are "expected" over every parameter
 point; the ledger and 5120c321 said "fails" (rewritten). X53's other lesson proposals (K5, K1/K2, K10/K27, K12, K17,
 K28) were not adopted: wording only, no decision changes (REVIEW verdict 13).
+
+## Referee of X52 (27 Nov)
+
+By the referee of X52 (the structural review of why stage 10 works for (AX)(i); `swarm/X52/REVIEW.md`).
+
+| Entry | File | Action | Reason |
+|---|---|---|---|
+| K91 | M | escape sentence rewritten ((N) automatic where h s kappa_6 != 0; the limit of g^2 e7_1); stale "U35 not shown" removed; evidence and index line | verdict 4 |
+| K10 | M | count criterion rewritten (relative k, the finite endpoint, codimension needs transversality at zeros); pressure stage 10 k >= 8 from the top block; reopen condition; scope, evidence, index line | verdicts 7-9 |
+| K71 | M | the M96 bullet names the basis-free transfer and the C_8 reading of rank L = 2; evidence | verdict 1 |
+| K45 | T | kept: its "Method for a new wall" already states X52's portable test | verdict 11 |
+| attempts.md | A | (AX)(i): new line for X52 | verdicts 1-12 |
+
+Checked against sources: K91 listed U35 under "Not shown", but 13108f34 (exact over Q, X45 REVIEW verdict 13) answers
+it. X52's proposals that the graph already implements (F5's polynomial normalization, U35's level, kappa_6 = 30
+g'(x0) exact, [x^5 z] at kappa_6 = 0) were not re-entered.
