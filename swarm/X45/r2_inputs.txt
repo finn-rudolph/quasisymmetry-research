@@ -1,0 +1,5 @@
+Last updated 2026-11-26 22:38 by X45
+reduce_ff: 11 equations in ['e3_1', 'e3_2', 'e3_3', 'e4_2', 'e4_4', 'ph', 'ps']; terms [180, 42, 2247, 1299, 705, 524, 373, 1503, 2556, 2249, 3632]; degrees [11, 7, 21, 19, 16, 15, 14, 19, 22, 21, 24]; eliminated 22 (12 constant, 10 unit, 0 parameter pivots) (3.7s)
+guard after elimination 6 ['e3_2', 'e3_3', 'ph', 'ps'] core ['e3_1', 'e3_2', 'e3_3', 'e4_2', 'e4_4', 'ph', 'ps']
+PK 1 a7b0ec32439772cfe81607103be2648d5f3d0405bb85170bd341672bcd57ad2b 410079
+PK 2 3af4bd228cf7931dee6587ecd2ff066fe16735c3b9b053cec7c854d1c79edb22 445676

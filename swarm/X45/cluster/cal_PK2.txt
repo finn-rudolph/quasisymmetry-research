@@ -1,0 +1,14 @@
+Last updated 2026-11-26 22:38 by X45
+swarm/X45/scratch/wall/PK2.ms: sha256 3af4bd228cf7931dee6587ecd2ff066fe16735c3b9b053cec7c854d1c79edb22
+unknowns (weight as written) e3_1:2 e3_2:2 e3_3:2 e4_2:2 e4_4:2; parameters ['ph', 'ps']; guards zg0 (row 11, weight 1), zg1 (row 12, weight 1); median unknown weight 2; lambda* = 1 (K = 1)
+settings: -g 1, -l 44, -m none, 4 threads, timeout 200 s, cap 2.6 GB, slack 3 (min 60 s); guard weights 1,4,16 at scale 1
+L0 (ph, ps) = (62912 + 1281 t, 57139 + 12968 t): 13 equations, 8 variables
+  L0  k=1  g=1   UNIT       wall     4.3  cpu     12.8    0.41 GB  deg 19  zero 15985   rounds 211    largest 114088 x 119716 (deg 19)
+  L0  k=1  g=4   UNIT       wall     2.4  cpu      6.8    0.12 GB  deg 19  zero 9296    rounds 619    largest 15191 x 18147 (deg 19)
+  L0  k=1  g=16  UNIT       wall     1.2  cpu      3.1    0.10 GB  deg 27  zero 2992    rounds 381    largest 25215 x 35394 (deg 26)
+summary (CPU s summed over 1 line(s); '-' = unfinished on some line; largest matrix over the lines):
+  k=1  g=1         12.8   largest 114088 x 119716
+  k=1  g=4          6.8   largest 15191 x 18147
+  k=1  g=16         3.1   largest 25215 x 35394
+VERDICT: WEIGHTED g = 4: 1.90x less CPU than g = 1
+(a line gives the sign, not the size: K70; 8 s in all; temporary files removed)

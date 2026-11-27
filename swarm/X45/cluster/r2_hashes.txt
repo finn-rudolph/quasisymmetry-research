@@ -1,0 +1,9 @@
+Last updated 2026-11-26 22:39 by X45
+in:  swarm/X45/scratch/wall/PK2.ms sha256 3af4bd228cf7931dee6587ecd2ff066fe16735c3b9b053cec7c854d1c79edb22
+out: swarm/X45/scratch/wall/PK2g4.ms sha256 d33dc75f169889f7590ef5190227010f99d54612b3ebf9b5555fefd0cf092130 (13 polynomials, 445690 bytes; lint OK)
+substitution: zg0^1 -> zg0^4 (guard, row 11); zg1^1 -> zg1^4 (guard, row 12)
+a [1], membership and contractions of polynomials free of zg0, zg1 are those of the input; bases, leading ideals and vdim are the weighted ideal's (qslib/README.md, Weighted inputs)
+in:  swarm/X45/scratch/wall/PK2.ms sha256 3af4bd228cf7931dee6587ecd2ff066fe16735c3b9b053cec7c854d1c79edb22
+out: swarm/X45/scratch/wall/PK2g16.ms sha256 9c1d5fdab0a86cf22318c922b8f58d4e07faf935016eb98a61523395089e8768 (13 polynomials, 445697 bytes; lint OK)
+substitution: zg0^1 -> zg0^16 (guard, row 11); zg1^1 -> zg1^16 (guard, row 12)
+a [1], membership and contractions of polynomials free of zg0, zg1 are those of the input; bases, leading ideals and vdim are the weighted ideal's (qslib/README.md, Weighted inputs)
