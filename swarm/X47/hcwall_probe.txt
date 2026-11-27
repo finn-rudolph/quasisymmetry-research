@@ -1,0 +1,6 @@
+z fixed 1/24 s symbolic, rows 19 hash aaee6ed9e209ef12d53c28f7327cd71b61eaa5e59d6686d657844da250e403e8
+BASIS (g2, 77 elements); input sha256 aaee6ed9e209ef12; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.2 s; peak 0.05 GB
+OK; script sha256 e07f6276dfcc163c; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.05 GB {'h2': '0', 'h3': '0', 'h4': '1', 'h5': '1'}
+z fixed 1/32 s symbolic, rows 19 hash 386124674ea6b74d252c06a9b0a52499b6accdd7f884e1aca26de99dc61a5f7d
+BASIS (g2, 83 elements); input sha256 386124674ea6b74d; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.3 s; peak 0.05 GB
+OK; script sha256 a2822511982d44cb; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.05 GB {'h2': '0', 'h3': '0', 'h4': '1', 'h5': '1'}

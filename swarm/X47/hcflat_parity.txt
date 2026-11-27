@@ -1,0 +1,6 @@
+prime 65521 b2ef138d331f2f8b8edf34018526b52a5977fa8c8ec4367261716e549ef51094 BASIS (g2, 341 elements); input sha256 b2ef138d331f2f8b; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 40.0 s; peak 1.93 GB
+prime 65521 leading digest 4d0c65b60351075c1fe11580cd78d2a3ba99c66fd91b243b3d1473511f00b2d7 coefficients 575744
+prime 65519 84888e75afa2dace5b21e3124a2df26585096a64ca9d58e85863a10787919d41 BASIS (g2, 341 elements); input sha256 84888e75afa2dace; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 40.3 s; peak 1.93 GB
+prime 65519 leading digest 4d0c65b60351075c1fe11580cd78d2a3ba99c66fd91b243b3d1473511f00b2d7 coefficients 575747
+prime 2147483647 0df4be48a5d601d04910add4c58705ff2a29362791611338fbf15790bc7dced5 BASIS (g2, 341 elements); input sha256 0df4be48a5d601d0; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 41.0 s; peak 1.93 GB
+prime 2147483647 leading digest 4d0c65b60351075c1fe11580cd78d2a3ba99c66fd91b243b3d1473511f00b2d7 coefficients 575755

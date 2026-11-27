@@ -1,4 +1,4 @@
-Last updated 2026-11-27 06:24 by X47
+Last updated 2026-11-27 06:33 by X47
 
 # BPLANE
 
@@ -29,3 +29,24 @@ Return D1, remainder_terms, dim, size, exact input and basis hashes and resource
 # HANN3
 
 Hold this request. The literal remainder is h³ and its support dominates both s and z. The pure lower ideal after adjoining the guard is (h,P,guard). The direct quotient timed out twice (1200 s and 7200 s, peak 1.23 GB on the second run). The thin order-four test passes throughout the simple-root open, so a further h³ colon is unnecessary for that chart. The wall charts can be studied through the now integral P/h variable. See theorem.md and hcdeflate_reg.txt.
+
+# HREG4FLAT
+
+Medium-high priority. Obtain the exact p-regularity input at h-order 4 on the simple-root open. The complete modular T1 has already passed on that open. After eliminating w and the common H² coefficient, the only missing T2 is p-regularity of the order-three coefficient ideal (E,A_i) in 4 variables with a guard. The two direct Q fibre controls (z=13,17) time out, and DRL weight preserving sign quotient used more coefficients and time. The original coefficient ideal has 466 elements and 511456 coefficients at the 31-bit primes, with identical leading digest 1934e6c0 across p=65521,65519 and 24 large primes. At 24 images/744 bits only 154/1398 sampled coefficients reconstruct compatibly with both test primes. Thus the modular stage is cheap and coefficient height is the first issue.
+
+One job, 8 cores, 48 GiB, 5 hours. Exact modular F4 uses four threads, x³,s²,a², z unweighted, inverse weight 4. The symbolic family was directly measured at both residue primes and 24 31-bit primes in this same g2, linalg 2, pair-cap 300 mode. It takes 2.4 s and at most 0.54 GB per full modular image, so a generic line price is unnecessary. The larger budget is for reconstructing and exactly verifying the characteristic-zero basis. Peak verification size has not been measured.
+
+From repository root in the project environment:
+
+    set -e
+    folder=../out/X47/HREG4FLAT
+    mkdir -p "$folder"
+    python -B swarm/M107/prior/coreq107.py --out "$folder/coreq.pkl"
+    python -B swarm/X47/hcflat_prepare.py "$folder/coreq.pkl" "$folder"
+    python -B swarm/X47/hcflat_recon.py reconstruct "$folder/coefficients.pkl" "$folder" --primes 256 --seconds 120 --gb 8 --threads 4
+    python -B swarm/X47/hcflat_recon.py inclusion "$folder/coefficients.pkl" "$folder" --seconds 4200 --gb 42
+    python -B swarm/X47/hcflat_recon.py gb "$folder/coefficients.pkl" "$folder" --seconds 6000 --gb 42
+
+The coefficient input SHA256 is 7a23946dd06a45f15b47cae06beeb2ff4048c34c3e292a4f22acb63c484efeb3. Normalize and check every leading coefficient and every coefficient at p. Both final stages independently check the p reduction against the exact modular F4 result. The inclusion stage reduces original generators by the candidate. The other stage uses system("verifyGB") with no isSB attribute to check Buchberger over Q. Both are needed for G''.
+
+Return any candidate content hash, number of primes, max rational height, and both verification answers and resources. If reconstruction is unresolved at 256 primes or an exact verification cannot finish, retain the intermediate file and report which test remains. A positive result verifies T2 for order 4 on the simple-root chart and closes that chart. The pivot walls remain separate. Hold HANN3.

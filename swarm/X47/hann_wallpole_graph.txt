@@ -1,0 +1,9 @@
+source indices in hfirst order for rows vanishing identically on the full pole chart graph [8, 9, 10, 11]
+h-coefficient restrictions, terms [5, 9, 9, 9, 9, 9, 7, 7, 0, 0, 0, 0, 9, 7, 7, 7, 7]
+finite ratio on the graph OK; script sha256 95cee6e5def4aa80; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.05 GB {'finite_ratio_graph_dim': '0', 'finite_ratio_graph_length': '6', 'finite_ratio_graph_basis': 's*iv-1,s^2+24829*x*iv+19712*iv^2-8040,x*s-18957*x*iv-17695*iv^2-9014,x^2-11735*x*iv+25258*iv^2-7850,iv^3+18998*x-27390*s+23441*iv,x*iv^2+18703*x-1828*s+17107*iv'}
+finite ratio graph after exact x elimination, univariate gcd (1/369360, [(369360*s^6 + 29070*s^4 + 327*s^2 + 14, 1)])
+nonzero exact normal 4x4 minors after stripping s powers 0
+of these, nonzero mod p 0
+smallest exact 3x3 pivot in z,w,a (0, 1, 6) after removing s powers 1/78517370880
+scaled P along pivot root at orders d,d^2 0 0
+quadratic compatibility on graph 0 equations, lengths []

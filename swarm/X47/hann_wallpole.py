@@ -1,4 +1,4 @@
-# Last updated 2026-11-27 04:05 by X47
+# Last updated 2026-11-27 06:29 by X47
 """Exact graph restrictions for the remaining P/h pole at z=1/24."""
 import argparse
 from flint import fmpq, fmpq_mpoly_ctx
@@ -28,6 +28,38 @@ def test(path):
     zeros=[i for i,f in enumerate(checks) if not f]
     print('source indices in hfirst order for rows vanishing identically on the full pole chart graph',zeros,flush=True)
     print('h-coefficient restrictions, terms',list(map(len,checks)),flush=True)
+    sc=[singular.ring(P_PRIME,['x','s','iv']),singular.ideal(checks,char=P_PRIME),
+        'ideal J=I,iv*s-1;option(redSB);ideal B=std(J);',
+        singular.emit('finite_ratio_graph_dim','dim(B)'),
+        singular.emit('finite_ratio_graph_length','vdim(B)'),
+        singular.emit('finite_ratio_graph_basis','string(B)')]
+    g=singular.run('\n'.join(sc),timeout=10,max_rss_gb=0.15,cores='4-7')
+    print('finite ratio on the graph',g.summary(),g.values if g.ok else g.reason,flush=True)
+    assert g.ok
+    K=46656*X*S**3-68688*S**4+1944*X*S-2874*S**2+289
+    factor=checks[0]/K
+    assert factor and len(factor)==1 and not factor.degrees()[0]
+    scalar=factor.leading_coefficient()
+    assert int(scalar.p)%P_PRIME and int(scalar.q)%P_PRIME
+    A=K.derivative(0);C=K-A*X
+    from functools import reduce
+    assert not C.degrees()[0] and C.gcd(A).is_constant()
+    # At K=0 with s a unit, the x coefficient can only vanish at 24s^2+1=0.
+    # There C is 579/2, which is a p-unit.
+    assert C % (24*S**2+1)==fmpq(579,2)
+    projected=[]
+    for f in checks:
+        if not f:continue
+        n=int(f.degrees()[0])
+        q=sum((T.from_dict({(0,m[1]):c for m,c in f.terms() if m[0]==j})*(-C)**j*A**(n-j)
+               for j in range(n+1)),T.constant(0))
+        assert all(int(c.q)%P_PRIME for c in q.coeffs())
+        if q:
+            for u in [S,24*S**2+1]:
+                while not q%u:q=q/u
+            projected.append(q)
+    exact=reduce(lambda a,b:a.gcd(b),projected)
+    print('finite ratio graph after exact x elimination, univariate gcd',exact.factor(),flush=True)
     # At d=0 the p-integral pole equations vanish identically on the graph.
     # Their normal variables are z-c, w-w0(s), a-a0(s) and d=h/P.
     from itertools import combinations

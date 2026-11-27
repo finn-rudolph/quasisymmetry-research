@@ -1,0 +1,5 @@
+p baseline OK; script sha256 f4264a712e0c20d1; Singular 4.4.1 /usr/bin/Singular; 0.9 s; peak 0.17 GB {'incl': '1'} leading digest 1934e6c0ec120cb0ac6ca8c2b48401ffd8e6e5746fd54106c660ef31f89aa282 coefs 511450
+prime 65519 f4db8e4ccdec8437d7f24260d5964a76c857eceb7fbbe243cc45e9417be59849 BASIS (g2, 466 elements); input sha256 f4db8e4ccdec8437; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 2.4 s; peak 0.26 GB
+prime 65519 leading digest 1934e6c0ec120cb0ac6ca8c2b48401ffd8e6e5746fd54106c660ef31f89aa282 coefficients 511452
+prime 2147483647 15c04922ce574b29f88de29835a6f2a52274d658d723488cd20531c4b15be509 BASIS (g2, 466 elements); input sha256 15c04922ce574b29; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 2.4 s; peak 0.26 GB
+prime 2147483647 leading digest 1934e6c0ec120cb0ac6ca8c2b48401ffd8e6e5746fd54106c660ef31f89aa282 coefficients 511456
