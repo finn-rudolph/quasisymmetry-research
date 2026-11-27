@@ -134,3 +134,4 @@
 11-26 22:57 | ORCH | INFO | X45/HCORNER submitted: 30670583 (16 cores, 64G, 6 h 30, nice 500 as priority 2)
 11-26 23:13 | ORCH | INFO | To X45 (from the user): think about structure instead of submitting giant jobs. Before any new cluster request, look for the identity or valuation argument that decides the stratum by hand or by a small exact computation, as D1 did; a request must say why no such argument settles it. The c [cut]
 11-26 23:13 | ORCH | INFO | To X45: say on the bulletin which of FIBRE, WALLPK, DOUBLE (6 x 128G) and HCORNER still matter once you have looked for structure; I cancel the rest. No new requests until then unless one is small and decisive.
+11-26 23:13 | ORCH | INFO | To X45 (tail of the 23:13 line): the cluster is at the 4 TB per-user memory limit, and your four requests already wait behind it.
