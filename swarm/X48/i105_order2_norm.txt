@@ -1,0 +1,50 @@
+# Last updated 2026-11-27 09:33 by X48
+first-order Laurent quotients []
+S cache sha256 1c4756ff421922394d030ee2c80534e06cd2c3883a2be68ddabd93aeb64ae244
+stage 3 nonzero conditions 0
+stage 4 nonzero conditions 0
+Taylor row 0 order 2 (637, 38, (6, 2, 4))
+Taylor row 1 order 2 (477, 36, (6, 2, 4))
+Taylor row 2 order 2 (1042, 45, (7, 2, 5))
+Taylor row 3 order 2 (900, 41, (6, 2, 4))
+Taylor row 4 order 2 (1355, 47, (7, 2, 5))
+Taylor row 5 order 2 (1187, 45, (7, 2, 5))
+Taylor row 6 order 2 (1250, 45, (7, 2, 5))
+Taylor row 7 order 2 (1165, 45, (7, 2, 5))
+Taylor row 8 order 2 (1399, 46, (7, 2, 5))
+Taylor row 9 order 2 (1339, 46, (7, 2, 5))
+Taylor row 10 order 2 (1896, 49, (8, 3, 5))
+Taylor row 11 order 2 (1613, 49, (8, 3, 5))
+Taylor row 12 order 2 (1572, 47, (8, 2, 5))
+Taylor row 13 order 2 (1559, 47, (7, 2, 5))
+Taylor row 14 order 2 (1860, 49, (8, 2, 5))
+Taylor row 15 order 2 (1829, 48, (8, 2, 5))
+Taylor row 16 order 2 (2462, 52, (8, 3, 5))
+Taylor row 17 order 2 (2198, 52, (8, 3, 5))
+Taylor row 18 order 2 (2080, 50, (8, 3, 5))
+Taylor row 19 order 2 (2041, 49, (8, 3, 5))
+Taylor row 20 order 2 (1669, 50, (8, 3, 5))
+Taylor row 21 order 2 (1654, 49, (8, 3, 5))
+Taylor row 22 order 2 (1753, 49, (8, 3, 5))
+Taylor row 23 order 2 (2037, 50, (8, 3, 5))
+Taylor row 24 order 2 (2015, 49, (8, 2, 5))
+Taylor row 25 order 2 (2478, 54, (8, 3, 6))
+Taylor row 26 order 2 (2457, 54, (8, 3, 6))
+Taylor row 27 order 2 (2372, 50, (8, 3, 5))
+Taylor row 28 order 2 (2977, 56, (9, 3, 6))
+Taylor row 29 order 2 (2632, 54, (9, 3, 6))
+Taylor row 30 order 2 (3038, 56, (9, 3, 6))
+Taylor row 31 order 2 (3602, 57, (9, 3, 6))
+Taylor row 33 order 2 0
+output i105_order2_wide.pkl sha256 a83060d1c8a93938b38d4d9becca61b1f0e489ea37705ca9b79f8c3fff25f862
+order 2, projected numerators [(19, (6559, 71, (10, 2, 6))), (21, (10322, 75, (11, 3, 6))), (26, (5791, 67, (9, 2, 5))), (28, (7477, 72, (10, 2, 6))), (29, (6908, 72, (10, 2, 6))), (30, (8266, 73, (10, 2, 6))), (31, (12098, 76, (11, 3, 6))), (33, '0')]
+reduce order 2 by common factors along selected minor
+obstruction 19 removed delta power 0 (6559, 71, (10, 2, 6))
+obstruction 21 removed delta power 0 (10322, 75, (11, 3, 6))
+obstruction 26 removed delta power 0 (5791, 67, (9, 2, 5))
+obstruction 28 removed delta power 0 (7477, 72, (10, 2, 6))
+obstruction 29 removed delta power 0 (6908, 72, (10, 2, 6))
+obstruction 30 removed delta power 0 (8266, 73, (10, 2, 6))
+obstruction 31 removed delta power 0 (12098, 76, (11, 3, 6))
+obstruction 33 removed delta power 0 0
+output i105_order2_norm.pkl sha256 45ae2c7e605b09818fd8b19a080f8436e0c3b7f65e96f9fa4fb9039a64752365

@@ -1,0 +1,15 @@
+# Last updated 2026-11-27 09:33 by X48
+P5 pivot/cleared kappa 273
+EC9 input sha 1c6c5ef245e41a8ac6da645965cbcc48b1eab40d6342d67ff7a15e99a7133705
+BASIS (g1, 407 elements); input sha256 1c6c5ef245e41a8a; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 10.0 s; peak 0.83 GB
+SOLUTIONS (solve, dimension 0, degree 710); input sha256 1c6c5ef245e41a8a; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 10.0 s; peak 0.83 GB
+verified EC9 length 710 orbit degrees [4, 5, 12, 18, 68, 77, 96, 430]
+orbit 4 guarded gcd degree 0 rows used ['F1']
+orbit 5 guarded gcd degree 0 rows used ['F1']
+orbit 12 guarded gcd degree 0 rows used ['F1']
+orbit 18 guarded gcd degree 0 rows used ['F1']
+orbit 68 guarded gcd degree 0 rows used ['F1']
+orbit 77 guarded gcd degree 0 rows used ['F1']
+orbit 96 guarded gcd degree 0 rows used ['F1']
+orbit 430 guarded gcd degree 0 rows used ['F1']
+finite algebra Sigma residue count with gcd multiplicities 0

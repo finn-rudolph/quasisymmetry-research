@@ -1,0 +1,7 @@
+# Last updated 2026-11-27 09:33 by X48
+R=0 sample 0 0 5658 rank C, augmented 3 4 direction [18039, 56544, 14293, 0]
+R=0 sample 1 1 37968 rank C, augmented 3 4 direction [22742, 16555, 14637, 0]
+R=0 sample 2 2 12266 rank C, augmented 3 4 direction [65165, 12984, 12478, 0]
+R=0 sample 3 5 59594 rank C, augmented 3 4 direction [21794, 46032, 25855, 0]
+R=0 sample 6 2 50069 rank C, augmented 3 4 direction [26490, 41346, 51485, 0]
+R=0 sample 2238 467 63664 rank C, augmented 3 4 direction [37716, 34429, 48846, 0]

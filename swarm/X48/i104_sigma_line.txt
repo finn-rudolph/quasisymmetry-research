@@ -1,0 +1,5 @@
+# Last updated 2026-11-27 09:33 by X48
+P5 pivot/cleared kappa 273
+subsystem Sigma nonzero rows [309, 907, 239, 136, 136, 1957, 907, 309, 239, 678, 989, 1185, 2615] guard term counts [3, 11, 327]
+input sha256 2c6aa3a9e57a3b80752e4753129824637772af8fc0a2e05dbab529d1b7a4fe13
+NO ANSWER (killed by signal 11 (SIGSEGV)); input sha256 2c6aa3a9e57a3b80; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 55.7 s; peak 2.20 GB

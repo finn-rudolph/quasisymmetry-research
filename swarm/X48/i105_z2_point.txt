@@ -1,0 +1,11 @@
+# Last updated 2026-11-27 09:33 by X48
+row 26 (2404, 53, (49, 12, 0, 0, 7, 2, 4))
+row 19 (2817, 57, (53, 12, 0, 0, 8, 2, 5))
+row 29 (2996, 58, (53, 13, 0, 0, 8, 2, 5))
+row 28 (3272, 58, (53, 13, 0, 0, 8, 2, 5))
+row 30 (3691, 59, (54, 14, 0, 0, 8, 2, 5))
+row 21 (4704, 61, (55, 16, 0, 0, 9, 3, 5))
+row 31 (5637, 62, (56, 17, 0, 0, 9, 3, 5))
+order2 global gcd [] polynomials 7
+locus input 0ccf4709af4cf86ecfdc574db0155f7364ad851d5102f8d573f1eefe57321a20
+UNIT (g1, 1 elements); input sha256 0ccf4709af4cf86e; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.12 GB

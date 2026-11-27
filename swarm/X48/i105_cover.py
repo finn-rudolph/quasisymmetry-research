@@ -37,9 +37,9 @@ def singular_control(path, ctx, polys, guard, variables):
 
     script = f"ring cc={P},({','.join(variables)},Inv),dp;\n"
     script += "ideal aa=" + ",\n".join([*(sing(f) for f in polys), f"Inv*({sing(guard)})-1"]) + ";\n"
-    script += 'ideal bb=std(aa); print(size(bb)); print(reduce(1,bb));'
+    script += 'ideal bb=std(aa); print(size(bb)); print(reduce(1,bb)); print(dim(bb));'
     r = singular.run(script, timeout=120, script_path=path.with_suffix(".sing"))
-    print("Singular", r.ok, r.reason, r.stdout.strip(), flush=True)
+    print("Singular", r.ok, r.reason, r.output.strip(), flush=True)
     if not r.ok:
         raise SystemExit(3)
 
@@ -52,7 +52,12 @@ def run_case(path, ctx, polys, guard, args):
     used = [n for j, n in enumerate(ctx.names()) if any(f.degrees()[j] > 0 for f in [*polys, guard])]
     print(path.stem, "variables", used, "polynomial counts",
           [(len(f), f.total_degree()) for f in polys], "target terms", len(guard), flush=True)
-    assert polys
+    if not polys:
+        print("nonempty open in the free variables after elimination", flush=True)
+        return
+    if args.h_d:
+        print("vertical residual generators", [str(f) if len(f) <= 12 else len(f)
+                                              for f in polys], flush=True)
     if args.singular:
         singular_control(path, ctx, polys, guard, used)
         return
@@ -80,6 +85,7 @@ def main():
     ap.add_argument("branch", choices=["U", "P5"])
     ap.add_argument("case", choices=["d", "r", "u", "p", "v", "t"])
     ap.add_argument("--at", nargs=2, type=int)
+    ap.add_argument("--h-d", nargs=2, type=int)
     ap.add_argument("--weight", type=int, default=1)
     ap.add_argument("--guard-weight", type=int, default=4)
     ap.add_argument("--timeout", type=int, default=300)
@@ -87,14 +93,16 @@ def main():
     ap.add_argument("--exact", action="store_true")
     ap.add_argument("--singular", action="store_true")
     args = ap.parse_args()
+    assert not (args.at and args.h_d)
+    if args.h_d:
+        assert args.case == "d"
     src, _, rows, kap, p5, w2 = data()
-    ns = [n for n in src.names() if n != "pg" and (args.at is None or n not in BASE)]
+    values = (dict(zip(BASE, args.at)) if args.at else
+              dict(zip(["ph", "e3_3"], args.h_d)) if args.h_d else {})
+    ns = [n for n in src.names() if n != "pg" and n not in values]
     dst = nmod_mpoly_ctx.get(ns, P, Ordering.degrevlex)
     ind = [src.names().index(n) for n in ns]
-    if args.at:
-        pair = [(src.names().index(n), a % P) for n, a in zip(BASE, args.at)]
-    else:
-        pair = []
+    pair = [(src.names().index(n), a % P) for n, a in values.items()]
 
     def red(f):
         d = {}
@@ -107,7 +115,8 @@ def main():
         return dst.from_dict(d)
 
     v = dict(zip(ns, dst.gens()))
-    h, s = [dst.constant(a) for a in args.at] if args.at else [v[n] for n in BASE]
+    v.update({n: dst.constant(a) for n, a in values.items()})
+    h, s = (v[n] for n in BASE)
     d, r = v["e3_3"], v["e4_4"] - h**3*s
     eqs = [red(g_coefficient(f, 0, src)) for f in rows] + [red(kap), red(w2)]
     p = red(p5)
@@ -119,7 +128,7 @@ def main():
         eqs.append(r)
     polys, image = reducer(dst, eqs)
     guard = h*s*image(targets[args.case])
-    tag = "" if args.at is None else "_" + "_".join(map(str, args.at))
+    tag = "" if not values else "_" + "_".join(f"{n}{a}" for n, a in values.items())
     path = SCRATCH / f"cover_{args.branch}_{args.case}{tag}_x{args.weight}_g{args.guard_weight}.ms"
     run_case(path, dst, polys, guard, args)
 

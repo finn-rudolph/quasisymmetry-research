@@ -1,4 +1,4 @@
-Last updated 2026-11-27 09:22 by X48
+Last updated 2026-11-27 09:31 by X48
 
 # The integral graph and its first-order lift at the g-edge
 
@@ -60,3 +60,40 @@ e0) is empty, by the residue unit in `i105_rankextra.txt`. This identifies the r
 On the rank divisor, one can retain (g) as a normal variable and instead use a normal jet coordinate for the local parameter. Let (C=[Jmid S_1(F)]). At a residue of (F), suppose (C) has rank 26 and the vector ((n^*,R)) has a unit component at some column (j). The complementary 26 columns of (C) are independent. Indeed ((n^*,R)) spans the one-dimensional kernel there and its component (j) is nonzero. In the slice with the same five chart coordinates as the actual point, let (	au) be the displacement of column (j) from its value on (F) divided by that component of ((n^*,R)) at those chart coordinates. The 26 pivot rows solve for all other normal coordinates in (O[[	au]]). The graph and the exact tangent vector give the constant and first-order coefficients. Write (q^*) for ([t^2] S(g=tR,x=F+t n^*)). If (ar q^*
 otinoperatorname{im}ar C), one of the formal residual equations is (	au^2) times a unit. The same Hensel argument then forces (	au=0), which gives (g=0). This gives a criterion for closure on the rank divisor using the same exact first-order identity. Where (ar R
 e0), it gives the order-two criterion on the full rank open immediately, including the two vanishing factors of the selected minor.
+
+## The full residue system for the single (e_{5,1}) pole
+
+Take the unit-(hskappa_6) EC9 chart of X45, with its five bounded core coordinates and (z=e_{5,1}) the only low pole. The Laurent low graph for the thirteen remaining low coordinates has no (z)-dependence. The remaining triangular row gives
+[
+ -768 h^2s^2 g z=N.
+]
+Put (Z=operatorname{res}(gz)). Thus (Z=operatorname{res}(N)/(-768ar h^2ar s^2)) even when it is zero.
+
+The augmented high matrix (M), with the (z)-independent (14	imes 14) unit minor (M_I) from X45, gives
+[
+ (b,V,U)=B_0+zB_1,qquad
+ B_j=-M_I^{-1}(f_j)_I,qquad f=f_0+z f_1 .
+]
+All coefficients are integral before multiplication by (z). Differentiating the 14 pivot equations in (g) gives the first-order coefficient
+[
+ B_{1,1}=-(M_I)_0^{-1}ig((f_1)_{I,1}+(M_I)_1 B_{1,0}ig).
+]
+Here all expansions include the (g)-dependence of the bounded triangular low graph. The coefficient of (U) in (B_{1,0}) is (-kappa_6/30). In particular (U/z) is a unit. Dividing the fifth row by (z) shows (T/z) integral, so (Pi=P_5/g=(T/z)/(U/z)) is integral. This uses the equation (gT=UP_5).
+
+For each complementary stage-9 row and (F_1,ldots,F_4) after the high substitution, write the equation as (c_0(g)+z c_1(g)=0). The computation `i104_sigma.py` verifies over (mathbb Q) on the full Laurent EC9 low chart that (c_1(0)=u P_5(0)), with zero (u) except in row ((9,041)) and (F_4). In particular the (F_3) slope vanishes over (mathbb Q) already. The equality follows by exact polynomial division and comparison after clearing Laurent powers of (h,s), with only (p)-unit denominators. Thus (c_1-uP_5) is divisible by (g) over (O), regardless of the relative valuations of (g) and (p). Let (c'_1=[g^1]c_1) and (P'_{5,0}=[g^1]P_5) on that low chart. The precise residue equations are
+[
+ overline{c_0(0)}
+ + Zleft(overline{c'_1-uP'_{5,0}}+ar u,arPiight)=0 .
+]
+For the fifth row let (H_{1,0}) be the (g^0) coefficient of its slope in (z) after setting (T=0) and solving the 14 pivots, and put (eta=2240cdot3600hs). Reduction of the fifth row divided by (z) gives
+[
+ overline{H_{1,0}}+rac{areta,arkappa_6}{900}arPi=0 .
+]
+This is an additional necessary equation fixing (arPi), and is used in our version of (Sigma).
+
+**Zero-amplitude lemma.** If (Z=0), every complementary stage-9 row and each of the first four functionals has residue (c_0(0)=0). Together with the 14 pivot rows this is a residue point of X45's WALLPK system at (e_{5,1}=0), (g=0), (P_5=0) with (hskappa_6
+e0). Indeed (c_0(0)) uses the same unit pivots and means the value at (z=0). The identity for the coefficient of (z) ensures no polar residue term survives. The WALLPK unit at 65521 (1adf35ab, CLAIM) therefore excludes this class, including every pole with (-v(g)<v(z)<0).
+
+**Nonzero amplitude.** Use the same residue equations, the triangular amplitude (Z), the (P_5=0) equation, the residue EC9 equations and the guard (hskappa_6 Z
+e0). The fourth and fifth equations allow elimination of (arPi) by the unit (aretaarkappa_6). The coefficient of the linear (e_{3,1}) term in (P_5) is a Laurent unit times (kappa_6). Thus it can be eliminated whenever (hskappa_6
+e0). In the resulting coordinates the four corrected stage-10 equations are independent of (e_{4,2}); all four surviving EC9 equations are too. These give a subsystem in ((h,s,e_{3,2},e_{3,3},e_{4,4})). Their vanishing is necessary even if the high graph is only defined in the valued field before taking residues. The stronger system with just (hskappa_6) inverted is also a valid test for exclusion.

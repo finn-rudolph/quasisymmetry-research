@@ -82,7 +82,7 @@ def independent_singular(ring, rows, guard, variables, op, path, timeout):
     if op == "length":
         body += 'print(vdim(bb));'
     result = singular.run(body, timeout=timeout, script_path=path.with_suffix(".sing"))
-    print("Singular:", result.ok, result.reason, result.stdout.strip(), flush=True)
+    print("Singular:", result.ok, result.reason, result.output.strip(), flush=True)
     if not result.ok:
         raise SystemExit(3)
 
@@ -91,7 +91,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--at", nargs=2, type=int)
     ap.add_argument("--line", nargs=4, type=int)
-    ap.add_argument("--subsystem", choices=["EC9", "Sigma", "F12"], default="Sigma")
+    ap.add_argument("--subsystem", choices=["EC9", "Sigma", "F12", "F1234"], default="Sigma")
+    ap.add_argument("--omit-pole-guard", action="store_true")
     ap.add_argument("--weight", type=int, default=1)
     ap.add_argument("--guard-weight", type=int, default=4)
     ap.add_argument("--timeout", type=int, default=300)
@@ -102,16 +103,16 @@ def main():
     ring, rows, p0, kap, z, ec9 = equations()
     if args.subsystem == "EC9":
         selected = {}
-    elif args.subsystem == "F12":
+    elif args.subsystem in {"F12", "F1234"}:
         selected = {lab: f for lab, f in rows.items()
-                    if lab in {"F1", "F2"}}
+                    if lab in set("F"+k for k in args.subsystem[1:])}
     else:
         selected = rows
     fs, z = eliminate(ring, [*ec9, *selected.values()], p0, kap, z)
     vs = [n for n in CORE if n != "e3_1"] + list(BASE)
     v = ring.v
     guard = [v["ph"]*v["ps"], kap]
-    if args.subsystem != "EC9":
+    if args.subsystem != "EC9" and not args.omit_pole_guard:
         guard.append(z)
     ns = ring.names
     if args.at or args.line:
@@ -136,10 +137,13 @@ def main():
     if not ph:
         raise RuntimeError("empty guard specialization")
     assert all(all(n in vs or d <= 0 for n, d in zip(ns, f.degrees())) for f in fs if f)
-    print("subsystem", args.subsystem, "nonzero rows", [len(f) for f in fs if f],
+    j = ns.index("e4_2")
+    print("subsystem", args.subsystem, "nonzero rows (terms, e4_2 degree)",
+          [(len(f), f.degrees()[j]) for f in fs if f],
           "guard term counts", list(map(len, guard)), flush=True)
     site = "_".join(map(str, args.at or args.line or [])) or "plane"
-    path = SCRATCH / f"i104_{args.subsystem}_{site}_x{args.weight}_g{args.guard_weight}.ms"
+    kind = args.subsystem + ("_hskap" if args.omit_pole_guard else "")
+    path = SCRATCH / f"i104_{kind}_{site}_x{args.weight}_g{args.guard_weight}.ms"
     if args.singular:
         independent_singular(ring, fs, ph, vs, "length" if args.subsystem == "EC9" else "",
                              path, args.timeout)

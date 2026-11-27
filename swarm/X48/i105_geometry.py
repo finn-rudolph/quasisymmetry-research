@@ -34,6 +34,10 @@ def main():
     ap.add_argument("--solve", action="store_true")
     ap.add_argument("--singular", action="store_true")
     ap.add_argument("--at", type=int, nargs=2)
+    ap.add_argument("--line", type=int, nargs=4)
+    ap.add_argument("--generate", action="store_true")
+    ap.add_argument("--weight", type=int, default=1)
+    ap.add_argument("--guard-weight", type=int, default=4)
     ap.add_argument("--timeout", type=int, default=300)
     args = ap.parse_args()
     ring = Laurent(FREE, P)
@@ -41,7 +45,7 @@ def main():
     v = ring.v
     delta = primitive(delta, ring)
     rank = args.mode in {"rank", "rankextra", "kernelzero"}
-    polys = read_polys(f"i105_{'rank' if rank else 'order2'}.pkl", ring)
+    polys = read_polys(f"i105_{'rank' if rank else 'order2_norm'}.pkl", ring)
     pols = []
     for j, f in sorted(polys.items(), key=lambda kv: len(kv[1])):
         if not f:
@@ -72,9 +76,7 @@ def main():
         print("extended rank conditions", [(n, shape(f)) for n, f
                                              in zip(["R", *(normal[j] for j in columns)], pols)],
               flush=True)
-    if args.mode == "order2" and polys[33]:
-        print("order-two scalar multiplication row factors", factor(pols[0]), flush=True)
-    if not args.solve:
+    if not args.solve and not args.generate:
         return
     ns = list(ring.names)
     images = list(ring.ctx.gens())
@@ -83,26 +85,47 @@ def main():
         for n, a in zip(BASE, args.at):
             images[ns.index(n)] = ring.ctx.constant(a)
         params = ring.one
-    guard = params if rank else params*delta.compose(*images)
+    if args.line:
+        assert not args.at
+        h0,h1,s0,s1 = args.line
+        images[:2] = [h0+h1*v["ph"], s0+s1*v["ph"]]
+        params = params.compose(*images)
+    for n in FREE:
+        images[ns.index(n)] **= args.weight
+    guards = [params]
+    if not rank:
+        guards.extend(f.compose(*images) for f, _ in delta.factor()[1])
+    guard = ring.one
+    for f in guards:
+        guard *= f
     pols = [f.compose(*images) for f in pols]
     vs = [n for n in (*FREE, *BASE) if any(f.degrees()[ns.index(n)] > 0 for f in [*pols, guard])]
     if not vs:
-        print("Constant ideal", [f.constant_coefficient() for f in pols], flush=True)
+        print("Constant ideal", [f.coefficient(0) for f in pols if f], flush=True)
         return
     # The full list for rank and every compatiblity for order two.
-    key = "" if args.at is None else "_" + "_".join(map(str, args.at))
-    path = SCRATCH / f"i105_{args.mode}_locus{key}.ms"
+    key = "_" + "_".join(map(str, args.at or args.line or ["plane"]))
+    path = SCRATCH / f"i105_{args.mode}_locus{key}_x{args.weight}_g{args.guard_weight}.ms"
     if args.singular:
         singular_control(path, ring.ctx, pols, guard, vs)
         return
-    w = msolve.write_input(path, pols, P, vs, guards=[guard])
+    w = msolve.write_input(path, pols, P, vs, guards=guards, guard_weight=args.guard_weight)
     print("locus input", w.sha256, flush=True)
+    if args.generate:
+        return
     r = msolve.run_msolve(path, mode="g1", threads=4, linalg=2, timeout=args.timeout)
     print(r.summary(), flush=True)
     if not r.answer.ok:
         raise SystemExit(3)
     if not r.answer.is_unit:
-        print("leading monomials", len(r.answer.leading_monomials()), flush=True)
+        mons = r.answer.leading_monomials()
+        supports = [set(term.split("^")[0] for term in mon.split("*")) for mon in mons]
+        from itertools import combinations
+        height = next(k for k in range(len(r.answer.variables) + 1)
+                      if any(all(set(part) & support for support in supports)
+                             for part in combinations(r.answer.variables, k)))
+        print("leading monomials", len(mons), "dimension", len(r.answer.variables)-height,
+              "vdim", r.answer.vdim(), flush=True)
 
 
 if __name__ == "__main__":

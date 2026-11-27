@@ -1,0 +1,58 @@
+# Last updated 2026-11-27 09:33 by X48
+S cache sha256 1c4756ff421922394d030ee2c80534e06cd2c3883a2be68ddabd93aeb64ae244
+stage 3 nonzero conditions 0
+stage 4 nonzero conditions 0
+EC9 sha256 95c0ce3f677f93739a57ad8e6a8cae7240fb2a99b146c827d0e95e39e59adf87
+row (5, (0, 1, 0)) unpolarized, slope sizes 0 0 0
+row (5, (0, 0, 1)) unpolarized, slope sizes 0 0 0
+row (6, (1, 1, 0)) unpolarized, slope sizes 0 0 0
+row (6, (1, 0, 1)) unpolarized, slope sizes 0 0 0
+row (7, (2, 1, 0)) unpolarized, slope sizes 519 2 1
+row (7, (0, 3, 0)) unpolarized, slope sizes 498 0 0
+row (7, (0, 2, 1)) unpolarized, slope sizes 0 0 0
+row (7, (0, 1, 2)) unpolarized, slope sizes 0 0 0
+row (7, (2, 0, 1)) unpolarized, slope sizes 185 0 1
+row (7, (0, 0, 3)) unpolarized, slope sizes 0 0 0
+row (8, (3, 1, 0)) unpolarized, slope sizes 1213 14 14
+row (8, (1, 3, 0)) unpolarized, slope sizes 1197 0 0
+row (8, (1, 2, 1)) unpolarized, slope sizes 817 2 1
+row (8, (1, 1, 2)) unpolarized, slope sizes 535 2 1
+row (8, (3, 0, 1)) unpolarized, slope sizes 832 8 6
+row (8, (1, 0, 3)) unpolarized, slope sizes 578 2 2
+row (9, (4, 1, 0)) unpolarized, slope sizes 3156 123 122
+row (9, (2, 3, 0)) unpolarized, slope sizes 3134 114 117
+row (9, (2, 2, 1)) unpolarized, slope sizes 2056 42 45
+row (9, (2, 1, 2)) unpolarized, slope sizes 1341 16 14
+row (9, (0, 5, 0)) unpolarized, slope sizes 2893 0 0
+row (9, (0, 4, 1)) unpolarized, slope sizes 1814 0 0
+row (9, (0, 3, 2)) unpolarized, slope sizes 1279 2 1
+row (9, (0, 2, 3)) unpolarized, slope sizes 1551 4 2
+row (9, (0, 1, 4)) unpolarized, slope sizes 1030 7 5
+row (9, (4, 0, 1)) unpolarized, slope sizes 2073 48 48
+row (9, (2, 0, 3)) unpolarized, slope sizes 1559 22 19
+row (9, (0, 0, 5)) unpolarized, slope sizes 1453 18 16
+row F1 unpolarized, slope sizes 3747 135 131
+row F2 unpolarized, slope sizes 2522 49 54
+row F3 unpolarized, slope sizes 3836 151 148
+row F4 unpolarized, slope sizes 5160 237 234
+row H unpolarized, slope sizes 8717 554 550
+bordered row (5, (0, 1, 0)) c0/c10/c11 0 0 0 P5 multiplier 0 remainder 0
+bordered row (5, (0, 0, 1)) c0/c10/c11 0 0 0 P5 multiplier 0 remainder 0
+bordered row (6, (1, 1, 0)) c0/c10/c11 0 0 0 P5 multiplier 0 remainder 0
+bordered row (6, (1, 0, 1)) c0/c10/c11 0 0 0 P5 multiplier 0 remainder 0
+bordered row (7, (0, 2, 1)) c0/c10/c11 0 0 0 P5 multiplier 0 remainder 0
+bordered row (7, (0, 1, 2)) c0/c10/c11 0 0 0 P5 multiplier 0 remainder 0
+bordered row (7, (2, 0, 1)) c0/c10/c11 185 0 1 P5 multiplier 0 remainder 0
+bordered row (7, (0, 0, 3)) c0/c10/c11 0 0 0 P5 multiplier 0 remainder 0
+bordered row (8, (1, 3, 0)) c0/c10/c11 388 0 4 P5 multiplier 0 remainder 0
+bordered row (8, (1, 0, 3)) c0/c10/c11 185 0 1 P5 multiplier 0 remainder 0
+bordered row (9, (0, 4, 1)) c0/c10/c11 2262 42 50 P5 multiplier 1 remainder 0
+bordered row (9, (0, 3, 2)) c0/c10/c11 1331 0 13 P5 multiplier 0 remainder 0
+bordered row (9, (0, 2, 3)) c0/c10/c11 674 0 4 P5 multiplier 0 remainder 0
+bordered row (9, (0, 1, 4)) c0/c10/c11 525 0 2 P5 multiplier 0 remainder 0
+bordered row F1 c0/c10/c11 1293 0 25 P5 multiplier 0 remainder 0
+bordered row F2 c0/c10/c11 2052 0 48 P5 multiplier 0 remainder 0
+bordered row F3 c0/c10/c11 2040 0 33 P5 multiplier 0 remainder 0
+bordered row F4 c0/c10/c11 3576 63 92 P5 multiplier 2 remainder 0
+H slope at order zero 202
+footprints cache i104_footprints_None_None.pkl sha256 7a32c1b6dc6e86ef8b1bd4c4183bee9d5a0241d435da728b647eb86e1a36577c
