@@ -1,0 +1,9 @@
+(H, S) = (3, 7) mod 65521; core terms [1287, 412, 749, 277, 150], rel51 200 terms, kappa_6 9, P5 52 terms (1.0s)
+Singular ok: False; 916.5s
+Traceback (most recent call last):
+  File "/home/d92/Code/mhd/swarm/X45/prior/chart_fibre.py", line 119, in <module>
+    print('Singular ok: %s; %.1fs' % (R.ok, time.time() - t0))
+                                 ^^^^^^^^
+  File "/home/d92/Code/mhd/qslib/singular.py", line 107, in values
+    raise SingularError("the Singular run is not ok (%s)" % self.reason)
+qslib.singular.SingularError: the Singular run is not ok (the end marker is missing or not the last line (the script stopped early?))

@@ -1,0 +1,34 @@
+Q-model even rows: denominator primes [2, 3, 5] ; P = 65521 divides none
+h = 0 substituted
+A_0 built: 28 x 14, 129 non-zero entries (0.0s)
+unit pivots: 9; row strips by (h, s) monomials (exponents): [(0, 1), (0, 2)]
+   (7, (2, 1, 0))   e6_3  -12
+   (7, (0, 3, 0))   e6_1  40
+   (8, (1, 3, 0))   e7_3  7680
+   (8, (3, 1, 0))   e7_2  1474560
+   (9, (0, 5, 0))   e8_1  25804800
+   (9, (2, 3, 0))   e8_4  130459631616000
+   (9, (4, 1, 0))   e8_3  14183096234485355642880000000
+   (8, (3, 0, 1))   e6_0  -1920*s
+   (9, (0, 4, 1))   e7_0  129024000*s^2
+remaining columns: ['e6_2', 'e6_4', 'e6_5', 'e7_1', 'e7_5'] ; remaining rows: 19 (0.0s)
+column e6_2: 1 non-zero entries in S
+   (9, (4, 0, 1))   terms    3  kappa_6 | entry: False ; entry = 21040529387028480000000*s*(-3*e3_0 + e3_2 + 2*e3_3*s)
+column e6_4: 4 non-zero entries in S
+   (9, (4, 0, 1))   terms    4  kappa_6 | entry: False ; entry = 1402701959135232000000*s*(105*e3_0 - 3*e3_2 + 58*e3_3*s - 8*s)
+   (9, (2, 2, 1))   terms    3  kappa_6 | entry: False ; entry = -175337744891904000000*s*(12*e3_0 + 8*e3_3*s - s)
+   (9, (2, 1, 2))   terms    2  kappa_6 | entry: False ; entry = -6262062317568000*s*(24*e3_3 - 1)
+   (9, (0, 3, 2))   terms    2  kappa_6 | entry: False ; entry = 56623104000*s*(24*e3_3 - 1)
+column e6_5: 6 non-zero entries in S
+   (9, (4, 0, 1))   terms   12  kappa_6 | entry: False ; entry = 1402701959135232000000*(-168*e3_0*s**2 + 32*e3_1*e3_3 - 2*e3_1 - 96*e3_2*e3_3 - 8*e3_2*s**2 + 6*e3_2 + 512*e3_3**2*s + 240*e3_3*s**3 - 64*e3_3*s - 64*e4_4*s - 32*s**3 + 5*s)
+   (9, (2, 2, 1))   terms   12  kappa_6 | entry: False ; entry = -21917218111488000000*(480*e3_0*s**2 + 32*e3_1*e3_3 - 2*e3_1 - 96*e3_2*e3_3 - 32*e3_2*s**2 + 6*e3_2 + 512*e3_3**2*s + 192*e3_3*s**3 - 64*e3_3*s - 64*e4_4*s - 32*s**3 + 5*s)
+   (9, (2, 1, 2))   terms    6  kappa_6 | entry: False ; entry = 12524124635136000*(6*e3_0*s + 14*e3_2*s + 16*e3_3**2 + 60*e3_3*s**2 - e3_3 - 3*s**2)
+   (9, (2, 0, 3))   terms    2  kappa_6 | entry: False ; entry = 2087354105856000*(32*e3_3 - 1)
+   (9, (0, 3, 2))   terms    6  kappa_6 | entry: False ; entry = 113246208000*(42*e3_0*s - 14*e3_2*s - 16*e3_3**2 + 4*e3_3*s**2 + e3_3 - s**2)
+   (9, (0, 2, 3))   terms    2  kappa_6 | entry: False ; entry = -56623104000*(32*e3_3 - 1)
+column e7_1: 0 non-zero entries in S
+column e7_5: 0 non-zero entries in S
+control g = 7/3: unit pivots 14, remaining columns []
+done (0.1s)
+S entry / kappa_6 is a constant: False
+prime factors of all pivot constants and of the S entry / kappa_6: [2, 3, 5, 7] -> all units at P

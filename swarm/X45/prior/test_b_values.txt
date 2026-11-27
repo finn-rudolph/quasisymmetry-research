@@ -1,0 +1,13 @@
+X45 test B: Singular values as logged (copied from swarm/X45/scratch/, git-ignored), 2026-11-26 22:21
+== scratch/core_h3_s7.log (chart_fibre.py, X45_MODE=core, (h, s) = (3, 7) mod 65521; stopped by the checker as a duplicate of the first run, in sat(C, g))
+QSLIB_VALUE_BEGIN d_gen
+536
+QSLIB_VALUE_END d_gen
+QSLIB_VALUE_BEGIN dim_gen
+0
+QSLIB_VALUE_END dim_gen
+
+== scratch/chain_h3_s7.log (chain_chart.py 3 7 65521 900; timeout in std(C + (g)))
+QSLIB_VALUE_BEGIN vdim_gen
+536
+QSLIB_VALUE_END vdim_gen

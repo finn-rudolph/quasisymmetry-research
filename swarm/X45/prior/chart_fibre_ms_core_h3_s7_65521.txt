@@ -1,0 +1,3 @@
+(H, S) = (3, 7) mod 65521; core terms [1287, 412, 749, 277, 150], rel51 200 terms, kappa_6 9, P5 52 terms (0.6s)
+msolve -e 1: no answer; 20.4 s; sha256 9b80bce917b6319b
+NO ANSWER: memory cap: resident 2.70 GB above max_rss_gb 2.60 (killed)

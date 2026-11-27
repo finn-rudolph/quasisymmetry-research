@@ -1,0 +1,10 @@
+(H, S) = (3, 7) mod 65521; core terms [1287, 412, 749, 277, 150], g-degrees [13, 9, 11, 8, 7]
+Singular ok: False; 1200.7s
+Traceback (most recent call last):
+  File "/home/d92/Code/mhd/swarm/X45/prior/core_g0.py", line 57, in <module>
+    print('  %-10s %s' % (k, R.values.get(k)))
+                             ^^^^^^^^
+  File "/home/d92/Code/mhd/qslib/singular.py", line 107, in values
+    raise SingularError("the Singular run is not ok (%s)" % self.reason)
+qslib.singular.SingularError: the Singular run is not ok (timeout after 1200 s (killed); value 'vdim0_red' is not closed)
+[sw] 39 min since your last sync: update swarm/X45/NOTES.md, then run  swarm/sw sync X45 <TAG> "..."
