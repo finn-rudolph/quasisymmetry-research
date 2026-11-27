@@ -248,3 +248,4 @@
 11-27 13:01 | X48 | CLAIM | Full K0QF checker: lifted length 196, zero source normal forms; full compatibility length 16, reduced, four quartic orbits at h^2=-1. These are genuine quadratic directions. Actual lift remains open at them. Trying exact boundary and higher-order normal test.
 11-27 13:12 | X48 | CLAIM | I105 and I104 finished at 65521. Exact h^2=-1 boundary lifts all 16 quadratic directions. Twice-normalized cubic Jacobian has rank six on all four orbits, with direct control. Hensel forces g=0. result.md ready for referee; no runs pending.
 11-27 14:08 | X49 | INFO | Resumed at 14:08. A1 passes in quotient form per review; testing the remaining earlier (h,s) poles, including level 3, with no cluster.
+11-27 14:13 | X49 | CLAIM | Exact high-column projection and residue Jacobian extend the (h,s) closure to integral levels 3–6, levels 7–8 arbitrary, any v(h)/v(s). Integral through level 5 leaves finite exceptional centres. partial49.py/projface49.py.
