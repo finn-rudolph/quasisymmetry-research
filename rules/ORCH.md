@@ -1,4 +1,4 @@
-Last updated 2026-11-27 15:11 by the orchestrator (Claude Opus 5.5): memory is one pointer to INDEX.md (the user)
+Last updated 2026-11-27 15:39 by the orchestrator (Claude Opus 5.5): checks get only the question; the agent writes the brief (the user)
 
 # Rules for the orchestrator
 
@@ -55,6 +55,10 @@ Also binding: `rules/COMMON.md`; cluster work: `rules/CLUSTER.md`. Working state
    source of an established fact or an open question.
 2. Brief with prior art (`rules/REFEREE.md`, "Prior-art check and brief"): a fresh agent searches the repository,
    runs the cheapest decisive first test, and writes `swarm/<ID>/PRIOR_ART.md` and `swarm/<ID>/MISSION.md` together.
+   The orchestrator gives the check only the few-line question of step 1 and its cores (Codex: `swarm/<ID>/QUESTION.md`,
+   then `codex_lane.sh <ID> <cores>` runs it as the check; Claude: the same few lines as the prompt). The check reads
+   the rules and the sources and writes the technical brief; the orchestrator writes none and keeps technical detail
+   out of its prompts and its own context (the user, 27 Nov).
    The orchestrator reads both critically and shows the user the result; the user approves, sends it back with
    changes, or drops the lane. A check that answers its question, or whose lane the user drops, launches no lane: its
    findings stay in `swarm/<ID>/PRIOR_ART.md` (not in the round's `IDEAS.md`; `LANES.md` names the check), and a short
@@ -64,7 +68,8 @@ Also binding: `rules/COMMON.md`; cluster work: `rules/CLUSTER.md`. Working state
    `swarm/ORCH/codex_lane.sh <ID> <cores>`: one turn, a short final turn if the lane stopped without `result.md`).
    Lanes have no time limit and no checkpoints (`rules/LANE.md`, item 7); the referee at the end checks their work.
 4. While it runs: act on its `ASK` lines (`rules/CLUSTER.md`), keep `LANES.md` current.
-5. When it ends, or the user ends it: launch a referee (`rules/REFEREE.md`). It writes `swarm/<ID>/REVIEW.md` and
+5. When it ends, or the user ends it: launch a referee (`rules/REFEREE.md`). Its prompt names the lane, its cores, who runs beside it
+   and any decision already taken; the referee reads the lane's claims itself. It writes `swarm/<ID>/REVIEW.md` and
    makes its changes itself: the facts in `knowledge/graph/` (`swarm/sw facts check` must pass), the knowledge entries
    with their index lines and the attempts ledger, the round's `IDEAS.md`. The orchestrator reviews the diff (`git
    diff knowledge/ rounds/<current>/IDEAS.md`), sends the referee back for anything it objects to, updates `LANES.md`

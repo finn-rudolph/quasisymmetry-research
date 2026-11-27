@@ -7,6 +7,11 @@
 #   No time limit (the user, 11-23): the lane stops when its question is answered, every variant is dead or its
 #   context is used up (rules/LANE.md item 7).
 #
+# Prior-art check (rules/ORCH.md, A lane's life, 2): when swarm/<ID>/MISSION.md is absent and swarm/<ID>/QUESTION.md
+# (the few-line question agreed with the user) exists, the agent is the lane's prior-art check: it writes
+# swarm/<ID>/PRIOR_ART.md and swarm/<ID>/MISSION.md and reports in its final message (swarm/.state/<ID>.check.last.md).
+# Its state files are named <ID>.check (codex_<ID>.check.log, ...). CODEX_MODE=check|lane overrides the detection.
+#
 # The lane's brief must already be in swarm/<ID>/MISSION.md. The first turn starts a Codex session; further turns
 # (only if max_turns > 1, default 1) resume it with "continue" until one of these holds:
 #   - swarm/<ID>/result.md exists (the lane says it is finished),
@@ -27,7 +32,13 @@ id=${1:?usage: codex_lane.sh <ID> <cores> [max_turns]}
 cores=${2:?usage: codex_lane.sh <ID> <cores> [max_turns]}
 max=${3:-1}
 [[ "$id" =~ ^X[1-9][0-9]{0,2}$ ]] || { echo "codex lanes are X1..X999" >&2; exit 2; }
-[ -f "swarm/$id/MISSION.md" ] || { echo "no swarm/$id/MISSION.md" >&2; exit 2; }
+mode=${CODEX_MODE:-}
+if [ -z "$mode" ]; then
+  if [ -f "swarm/$id/MISSION.md" ]; then mode=lane
+  elif [ -f "swarm/$id/QUESTION.md" ]; then mode=check
+  else echo "no swarm/$id/MISSION.md (lane) or swarm/$id/QUESTION.md (prior-art check)" >&2; exit 2; fi
+fi
+case "$mode" in lane) sid=$id ;; check) sid=$id.check ;; *) echo "CODEX_MODE is check or lane" >&2; exit 2 ;; esac
 S=swarm/.state; mkdir -p "$S"
 echo "$cores" > "$S/$id.cores"
 EFFORT=${CODEX_EFFORT:-xhigh}
@@ -35,8 +46,8 @@ MODEL=${CODEX_MODEL:-}        # e.g. CODEX_MODEL=gpt-6.2-astra; empty = the conf
 CFG=(-c sandbox_mode=\"workspace-write\" -c "sandbox_workspace_write.writable_roots=[\"$ROOT/.git\"]"
      -c model_reasoning_effort=\"$EFFORT\")
 [ -n "$MODEL" ] && CFG+=(-c model=\"$MODEL\")
-paused() { [ -f "$S/$id.last.md" ] && grep -m1 -v '^[[:space:]]*$' "$S/$id.last.md" | grep -qiE '^[^[:alnum:]]*PAUSED'; }
-log() { printf '%s %s\n' "$(date '+%m-%d %H:%M:%S')" "$*" >> "$S/codex_$id.log"; }
+paused() { [ -f "$S/$sid.last.md" ] && grep -m1 -v '^[[:space:]]*$' "$S/$sid.last.md" | grep -qiE '^[^[:alnum:]]*PAUSED'; }
+log() { printf '%s %s\n' "$(date '+%m-%d %H:%M:%S')" "$*" >> "$S/codex_$sid.log"; }
 STOP_LINE="There is no time limit: stop when your question is answered, every variant is dead, your context is \
 nearly used up, or the orchestrator asks you to stop on the bulletin; then write swarm/$id/result.md (rules/LANE.md \
 item 7, with 'Next steps'). Do not move on to new questions: list them under Next steps instead of starting them."
@@ -63,6 +74,36 @@ WRAP="Your turn ended without swarm/$id/result.md. Write it now with what you ha
 (results with evidence levels and files, unfinished runs, pending cluster requests, Next steps), sync it, and stop. \
 Start no new computations."
 
+DONE_FILES="swarm/$id/result.md"
+if [ "$mode" = check ]; then
+  DONE_FILES="swarm/$id/PRIOR_ART.md and swarm/$id/MISSION.md"
+  REPORT="End your turn with a short final message to the orchestrator: your recommendation (launch or not, the kind \
+of lane) and why, what the first test measured, the odds and the price, the main risk, and what the brief changed \
+against the question."
+  FIRST="You are the prior-art check for lane $id of a research swarm working in this repository (git branch swarm). \
+You are a Codex agent running non-interactively: nobody will answer questions, so decide for yourself and record your \
+reasoning.
+
+Read, in this order: rules/COMMON.md, rules/REFEREE.md (section 'Prior-art check and brief (before a lane is \
+launched)' is your task), rules/LANE.md (the brief you write is for a lane), swarm/$id/QUESTION.md (the question the \
+user and the orchestrator agreed), PROBLEM_STATEMENT.md, the output of 'swarm/sw facts render --index' and \
+knowledge/INDEX.md (rounds/CURRENT names the round directory). Then do the check: search, run the cheapest decisive \
+first test, and write swarm/$id/PRIOR_ART.md and swarm/$id/MISSION.md (the lane's brief); sync them with swarm/sw.
+
+- Your cores are $cores; swarm/sw run $id ... pins them and sets the thread counts. Read long files by line range.
+- Do not launch the lane and do not submit cluster jobs (specify any that are needed, weights per rules/CLUSTER.md). \
+Do not edit knowledge/, rounds/*/IDEAS.md, JOBS.md or other lanes' directories; the round's LANES.md shows who runs \
+beside you.
+- Think boldly and independently, and be critical of the question itself.
+- $REPORT"
+  NEXT="Continue the prior-art check for $id where you left off: re-read your files, then carry on. When \
+$DONE_FILES are written and synced, stop. $REPORT"
+  WRAP="Your turn ended without $DONE_FILES. Write them now with what you have, sync them, and stop. Start no new \
+computations. $REPORT"
+  STOP_LINE=""
+fi
+finished() { if [ "$mode" = check ]; then [ -f "swarm/$id/PRIOR_ART.md" ] && [ -f "swarm/$id/MISSION.md" ]; else [ -f "swarm/$id/result.md" ]; fi; }
+
 thread=${CODEX_THREAD:-}
 if [ -n "${CODEX_RESUME_MSG:-}" ]; then   # first turn of a resumed session: the orchestrator's focused message
   [ -n "$thread" ] && [ -f "$CODEX_RESUME_MSG" ] || { echo "CODEX_RESUME_MSG needs CODEX_THREAD and a file" >&2; exit 2; }
@@ -70,18 +111,18 @@ if [ -n "${CODEX_RESUME_MSG:-}" ]; then   # first turn of a resumed session: the
 fi
 quick=0; turn=0
 while [ "$turn" -lt "$max" ]; do
-  [ -f "swarm/$id/result.md" ] && { log "result.md present: lane finished"; break; }
-  [ -f "$S/$id.stop" ] && { log "stop file present: paused"; break; }
+  finished && { log "$mode finished ($DONE_FILES present)"; break; }
+  [ -f "$S/$sid.stop" ] && { log "stop file present: paused"; break; }
   turn=$((turn + 1)); t0=$(date +%s)
   if [ -z "$thread" ]; then
     log "turn $turn: new session (model ${MODEL:-default}, effort $EFFORT, cores $cores)"
-    codex exec -C "$ROOT" "${CFG[@]}" --json -o "$S/$id.last.md" "$FIRST" </dev/null >> "$S/codex_$id.jsonl" 2>> "$S/codex_$id.err"
+    codex exec -C "$ROOT" "${CFG[@]}" --json -o "$S/$sid.last.md" "$FIRST" </dev/null >> "$S/codex_$sid.jsonl" 2>> "$S/codex_$sid.err"
     rc=$?
-    thread=$(grep -m1 '"thread.started"' "$S/codex_$id.jsonl" | sed 's/.*"thread_id":"\([^"]*\)".*/\1/')
-    [ -n "$thread" ] && echo "$thread" > "$S/$id.thread"
+    thread=$(grep '"thread.started"' "$S/codex_$sid.jsonl" | tail -1 | sed 's/.*"thread_id":"\([^"]*\)".*/\1/')
+    [ -n "$thread" ] && echo "$thread" > "$S/$sid.thread"
   else
     log "turn $turn: resume $thread"
-    codex exec resume "$thread" "${CFG[@]}" --json -o "$S/$id.last.md" "$NEXT" </dev/null >> "$S/codex_$id.jsonl" 2>> "$S/codex_$id.err"
+    codex exec resume "$thread" "${CFG[@]}" --json -o "$S/$sid.last.md" "$NEXT" </dev/null >> "$S/codex_$sid.jsonl" 2>> "$S/codex_$sid.err"
     rc=$?
   fi
   dt=$(( $(date +%s) - t0 ))
@@ -91,9 +132,9 @@ while [ "$turn" -lt "$max" ]; do
   if [ "$dt" -lt 120 ]; then quick=$((quick + 1)); else quick=0; fi
   [ "$quick" -ge 2 ] && { log "two quick turns in a row; giving up (see codex_$id.err)"; break; }
 done
-if [ -n "$thread" ] && [ ! -f "swarm/$id/result.md" ] && [ ! -f "$S/$id.stop" ] && [ "$quick" -lt 2 ] && ! paused; then
-  log "final turn: asking for result.md"
-  codex exec resume "$thread" "${CFG[@]}" --json -o "$S/$id.last.md" "$WRAP" </dev/null >> "$S/codex_$id.jsonl" 2>> "$S/codex_$id.err"
+if [ -n "$thread" ] && ! finished && [ ! -f "$S/$sid.stop" ] && [ "$quick" -lt 2 ] && ! paused; then
+  log "final turn: asking for $DONE_FILES"
+  codex exec resume "$thread" "${CFG[@]}" --json -o "$S/$sid.last.md" "$WRAP" </dev/null >> "$S/codex_$sid.jsonl" 2>> "$S/codex_$sid.err"
   log "final turn ended: rc $?"
 fi
 log "launcher exits after $turn turns"
