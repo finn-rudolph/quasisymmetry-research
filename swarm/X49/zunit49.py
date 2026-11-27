@@ -1,4 +1,4 @@
-# Last updated 2026-11-27 12:18 by X49
+# Last updated 2026-11-27 12:22 by X49
 """Restore the omitted affine x equations to the z-unit g=0 face."""
 import argparse
 from flint import fmpq_mpoly_ctx
@@ -13,6 +13,7 @@ def main():
     p.add_argument("answer")
     p.add_argument("--h", type=int)
     p.add_argument("--projection",action="store_true")
+    p.add_argument("--f4", action="store_true")
     p.add_argument("--timeout",type=int,default=160)
     a = p.parse_args()
     G = msolve.read_answer(a.answer,mode="g2")
@@ -46,6 +47,22 @@ def main():
         base = [f.subs({"h":a.h}) for f in base]
         eq = [f.subs({"h":a.h}) for f in eq]
         variables = tuple(n for n in variables if n != "h")
+    if a.f4:
+        from pathlib import Path
+        indices = [list(C.names()).index(n) for n in variables]
+        weights = dict(zip(C.names(), (4,4,2,1,1,4)))
+        polys = [{tuple(m[k]*weights[n] for k,n in zip(indices,variables)):int(c.p)*pow(int(c.q),-1,P)%P
+                  for m,c in f.terms()} for f in base+eq if f]
+        name = Path("swarm/X49/scratch/ZUNIT-full.ms")
+        info = msolve.write_input(name,polys,P,variables,keep_unused=True)
+        ans = msolve.run_msolve(name,mode="g2",linalg=2,threads=4,timeout=a.timeout,max_rss_gb=2.6,max_pairs=300)
+        print("ZUNIT-full",info.sha256,ans.summary(),flush=True)
+        if not ans.answer.ok:
+            raise SystemExit(3)
+        if ans.answer.is_unit:
+            return
+        print("nonunit basis count",len(ans.answer.basis),flush=True)
+        return
     cs = [singular.ring(P,variables),singular.ideal(base,char=P,name="Pj"),
           "option(redSB); ideal B=std(Pj);", singular.emit("baseDim","dim(B)"),
           singular.emit("baseSize","size(B)")]

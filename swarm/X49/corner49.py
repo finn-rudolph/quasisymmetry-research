@@ -1,11 +1,9 @@
-# Last updated 2026-11-27 12:13 by X49
+# Last updated 2026-11-27 12:27 by X49
 """Exact residue ideal and corner Jacobian at every point of the sheet."""
 import argparse
 from flint import fmpq_mat, fmpq_poly
-from qslib import singular
 
-from raw49 import load_raw, specialize, P
-from tri49 import NORMAL
+from raw49 import NORMAL, load_raw, specialize, P
 
 
 def bareiss(rows):
@@ -38,23 +36,6 @@ def full_rank_rows(matrix):
             pivots[pivot] = [a/v[pivot] for a in v]
             selected.append(i)
     return selected
-
-
-def face_check(g, rows):
-    variables = [n for n in g if n not in {"h", "s", "k8v0", "k8v1"}] + ["ig"]
-    F = [r.subs({"h": 0, "s": 0}) for r in rows]
-    L = ["12*k3v0+g1"] + [n for n in NORMAL if n != "k3v0"]
-    for prime in (P, 0):
-        sc = [singular.ring(prime, variables), singular.ideal([r for r in F if r], char=prime),
-              "ideal J=I,ig*g1-1;", f"ideal L=ig*g1-1,{','.join(L)};",
-              "option(redSB); ideal G=std(J); ideal H=std(L);",
-              singular.emit("len", "size(G)"),
-              singular.emit("faceEqualsL", "size(reduce(L,G))+size(reduce(J,H))")]
-        ans = singular.run("\n".join(sc), timeout=45, cores="4-7", max_rss_gb=2.6)
-        print("face", prime, ans.summary(), ans.values, flush=True)
-        if not ans.ok:
-            raise SystemExit(3)
-        assert ans.values["faceEqualsL"] == "0"
 
 
 def jac_check(ctx, g, rows):
@@ -109,16 +90,12 @@ def graph_sample(g, rows, J, pivot, coords, order):
 def main():
     from flint import fmpq
     p = argparse.ArgumentParser()
-    p.add_argument("mode", choices=("face", "jac", "graph"))
     p.add_argument("--order", default=4, type=int)
     a = p.parse_args()
     ctx, g, rows = load_raw()
-    if a.mode == "face":
-        face_check(g, rows)
-    else:
-        J, pivot = jac_check(ctx, g, rows)
-        if a.mode == "graph":
-            graph_sample(g, rows, J, pivot, list(map(fmpq, [1,2,3,5,7,11,13])), a.order)
+    J, pivot = jac_check(ctx, g, rows)
+    graph_sample(g, rows, J, pivot, list(map(fmpq, [1,2,3,5,7,11,13])), a.order)
+
 
 if __name__ == "__main__":
     main()

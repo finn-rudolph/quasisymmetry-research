@@ -1,11 +1,10 @@
-# Last updated 2026-11-27 12:15 by X49
+# Last updated 2026-11-27 12:27 by X49
 """Exact residue ideal and corner Jacobian at every point of the sheet."""
 import argparse
 from itertools import combinations
 from qslib import singular
 
-from raw49 import load_raw, specialize, P
-from tri49 import NORMAL
+from raw49 import NORMAL, load_raw, specialize, P
 
 
 def face_check(g, rows):

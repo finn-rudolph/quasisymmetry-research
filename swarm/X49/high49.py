@@ -1,11 +1,10 @@
-# Last updated 2026-11-27 12:17 by X49
+# Last updated 2026-11-27 12:27 by X49
 """Exact quotient of the highest raw block at the (h,s) corner."""
 from itertools import combinations
-from qslib import singular
+from qslib import msolve, singular
 
-from raw49 import load_raw, specialize, P
+from raw49 import NORMAL, load_raw, specialize, P
 from symbol49 import pivot_block
-from tri49 import NORMAL
 
 
 def highest(ctx, g, rows):
@@ -38,13 +37,17 @@ def geometry(ctx, g, rows):
     F = [r.subs({"h":0,"s":0}) for r in rows]
     names = [n for n in g if n not in {"s","h","k8v1"}]+["ig"]
     L = ["12*k3v0+g1"]+[n for n in pnormal if n!="k3v0"]
+    L.append("ig*g1-1")
     sc = [singular.ring(P,names),singular.ideal(F,char=P),
           "ideal J=I,ig*g1-1; option(redSB); ideal B=std(J);",
+          f"ideal L={','.join(L)}; ideal H=std(L);",
+          singular.emit("equalsSheet","size(reduce(L,B))+size(reduce(J,H))"),
           singular.emit("dim","dim(B)"),singular.emit("basis","string(B)")]
     ans = singular.run("\n".join(sc),timeout=45,max_rss_gb=2.5,cores="4-7")
     print("Highest quotient face", ans.summary(), ans.values if ans.ok else ans.reason, flush=True)
     if not ans.ok:
         raise SystemExit(3)
+    assert ans.values["equalsSheet"]=="0"
     jnames = ["s"]+pnormal
     J = [[specialize(g,r.derivative(n),**graph0) for n in jnames] for r in rows]
     live, reduced, pivots = pivot_block(J,jnames,g)
@@ -62,6 +65,18 @@ def geometry(ctx, g, rows):
           singular.emit("dim","dim(B)"),singular.emit("basis","string(B)")]
     ans = singular.run("\n".join(sc),timeout=45,max_rss_gb=2.5,cores="4-7")
     print("Highest quotient Jacobian",ans.summary(),ans.values if ans.ok else ans.reason,flush=True)
+    if not ans.ok or ans.values["basis"]!="1":
+        raise SystemExit(3)
+    ix=[list(g).index(n) for n in names[:-1]]
+    polys=[{tuple(m[k] for k in ix)+(0,):int(c.p)*pow(int(c.q),-1,P)%P
+             for m,c in f.terms()} for f in generators]
+    polys.append({(1,0,0,0,0,1):1,(0,)*6:-1})
+    fn="swarm/X49/scratch/highest-rank.ms"
+    info=msolve.write_input(fn,polys,P,names,keep_unused=True)
+    check=msolve.run_msolve(fn,mode="g2",linalg=2,threads=4,timeout=30,max_rss_gb=2.4)
+    print("Highest quotient rank F4 control",info.sha256,check.summary(),flush=True)
+    if not check.answer.ok or not check.answer.is_unit:
+        raise SystemExit(3)
     if not ans.ok:
         raise SystemExit(3)
 
