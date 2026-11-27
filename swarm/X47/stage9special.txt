@@ -1,0 +1,16 @@
+input swarm/X47/scratch/native.pkl f1bdb5023b4313a3c40ca2698805fcd3ba7850dc38e73b78695aac62a124b40e chart 1/24
+solve g1 coeff s new guards []
+solve k6v5 coeff 1/288*s^6 new guards []
+solve k5v4 coeff -1/720*s^4 new guards []
+solve k5v2 coeff 1/194400*s^5 new guards []
+solve k4v4 coeff 1/6*s^2 new guards []
+residual [(11, 6), (11, 7), (20, 8), (30, 10), (48, 12), (80, 14), (83, 14), (121, 16)] variables ['s', 'k3v0', 'k3v1', 'k4v1', 'k6v1'] guards ['s']
+char 65521 OK; script sha256 86b1d442133fb5d2; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.06 GB {'unit': '1'}
+input swarm/X47/scratch/native.pkl f1bdb5023b4313a3c40ca2698805fcd3ba7850dc38e73b78695aac62a124b40e chart 1/32
+solve g1 coeff s new guards []
+solve k6v1 coeff 5/239616*s^7 new guards []
+solve k5v4 coeff 1/84*s^4 new guards []
+solve k5v2 coeff -1/148992*s^5 new guards []
+solve k4v1 coeff 1/28*s^3 new guards []
+residual [(4, 4), (4, 5), (25, 8), (45, 10), (68, 12), (72, 12), (104, 14), (176, 16)] variables ['s', 'k3v0', 'k3v1', 'k4v4', 'k6v5'] guards ['s']
+char 65521 OK; script sha256 34aa5d8856d9291c; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.06 GB {'unit': '1'}

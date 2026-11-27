@@ -1,4 +1,4 @@
-Last updated 2026-11-27 00:10 by X47
+Last updated 2026-11-27 00:18 by X47
 
 # The one-prime cover for piece A
 
@@ -58,3 +58,15 @@ Row 7 has this entire boundary factor times a unit. Its derivative with respect 
 For any two nonzero moving parameters, with third parameter a unit and all jets bounded, take the lower convex hull of their exponent pairs in each exact row. The union of inward edge normals partitions the positive quadrant for each fixed sign convention. On each open cone the initial terms are constant as a set. Include each boundary ray separately. The code uses integer hull operations and rational slopes. After a finite extension one may scale the initial coefficient of the first moving parameter to 1 without affecting the existence of a zero, by rowwise weighted homogeneity. The other moving parameter's initial coefficient and the third parameter are inverted. Jet residues can be zero. Each empty initial system modulo p excludes all valued zeros with that direction, by reducing the rescaled exact equation. Any normalization by a rational scalar must have p-unit leading coefficient for this conclusion; the input check is recorded with faces.py.
 
 In faces.txt, dim=-1 means an empty divisor, other dimensions are residual schemes. With finite jets and third parameter a unit: if h,g have poles or if s,g have poles, every direction closes. If h,s have poles, only v(s)=4v(h) survives the first fan, with initial relation s_init g_init=-4 after setting h_init=1. The h-positive/s-negative quadrant closes in every direction, as do both mixed-sign h,g quadrants. For h-negative/s-positive the directions v(s)<=-v(h) close. See faces.txt for the full table including s,g with mixed signs. Nonempty divisors are necessary conditions.
+
+## Piece B over Q
+
+Suppose h=0 and s and g are nonzero. At stage 10, model J's native equations reduce using nine monomial pivots involving only s and g. The exact normalized row hash is 8518e7e7c34353aec906b7b28a62f4110a27b54a6a7a05bb26af8a37ea7e2952 (native10.txt). One equation is sg = 2z(1-8z), with z=k3v3. Thus z=0 and z=1/8 are impossible. Eliminate g and the higher jet variables using the pivots in plane_reduced.txt. Their only further excluded z values are 1/24 and 1/32. Native stage-9 equations at each fixed value already have basis [1] with s inverted over Q (plane_special.txt). The surviving open therefore has exactly the guards used below.
+
+Set t=s², u=s k3v0, v=s k3v1. For each remaining equation substitute k3v0=u/s and k3v1=v/s, divide by its minimum power of s, and write every remaining even power as a power of t. The parity check in scaled.py is termwise. This yields twelve F_i in Q[z,t,u,v]. Every jet on the open gives a zero of these twelve with t nonzero.
+
+Job BPLANE 30677661 reconstructed two identities D_j(z)t = sum_i C_ij(z,t,u,v) F_i. Both were multiplied out and verified over Q, including a corrupted-certificate control. The system content hash is c3f5e5da504a3a141bb5d1b00a63af9510b146fac75fecfe45b4dd302c612ebb. The certificate file hashes are b9bb1939e10942b6c2a7d849e8cd6d44571476ee46bea87de94a0000687b5795 (degree 460) and 12ba9092eb6e46b289574d76b73d5c2291dc5f4b5deda1f5bd149ae9e60586ef (degree 473). Up to a nonzero rational constant their exact gcd is
+
+    z^11 (8z-1)^9 (24z-1)^4 (32z-1)^8 (312z+1) (3z-5).
+
+At a zero with t nonzero both denominators must vanish. The first four factors have already been covered. At z=-1/312 and 5/3 the exact rational specialized ideals contain t² and t, respectively (bexception.txt). This exhausts the gcd. Thus no such stage-10 jet with h=0 exists over the algebraic closure of Q. The K65 supports affect discovery only. Verification and the gcd are exact. See rounds/R11/cluster_out/X47_BPLANE/BPLANE_30677661.txt, cluster/README.md and the large certificates retained by the orchestrator. Evidence is internally checked, pending referee review.

@@ -1,4 +1,4 @@
-# Last updated 2026-11-26 23:44 by X47
+# Last updated 2026-11-27 00:13 by X47
 """Exact Newton fan of two moving parameters, integral core coordinates, third parameter a unit."""
 import argparse
 from fractions import Fraction
@@ -45,7 +45,7 @@ def chambers(rows,i,j,si,sj):
         yield ('ray',b.denominator,b.numerator)
     yield ('cone',1,breaks[-1].__ceil__()+1)
 
-def test(rows, names, i,j,a,b, prime):
+def test(rows, names, i,j,a,b, prime, first_parameter=3):
     # First moving parameter's initial coefficient can be set to 1 by a finite extension.
     keep = [k for k in range(len(names)) if k!=i]
     vs = [names[k] for k in keep]
@@ -57,10 +57,12 @@ def test(rows, names, i,j,a,b, prime):
         assert len(d)==sum(a*m[i]+b*m[j]==low for m in row)
         f = ctx.from_dict(d)
         # Both remaining parameter initials are nonzero. Divide their monomial content.
-        e = [v if k>=3 else 0 for k,v in zip(keep,f.term_content().monoms()[0])]
+        e = [v if k>=first_parameter else 0 for k,v in zip(keep,f.term_content().monoms()[0])]
         f = f / ctx.from_dict({tuple(e):1})
-        gs.append(f/f.leading_coefficient())
-    guard = '*'.join(names[k] for k in keep if k>=3)
+        lc = f.leading_coefficient()
+        assert int(lc.p) % prime and int(lc.q) % prime
+        gs.append(f/lc)
+    guard = '*'.join(names[k] for k in keep if k>=first_parameter)
     scr = [
            singular.ring(prime,vs+['iv']),singular.ideal(gs,char=prime),'ideal T=I,iv*('+guard+')-1;',
            'ideal B=std(T);',singular.emit('dim','dim(B)'),singular.emit('size','size(B)')]

@@ -1,4 +1,4 @@
-# Last updated 2026-11-27 00:09 by X47
+# Last updated 2026-11-27 00:17 by X47
 """The first transverse correction to the exact tangent line at the g-face."""
 import argparse,pickle
 from itertools import combinations
@@ -15,6 +15,9 @@ def make(path,out,tests):
     def cross(A,B):return [A[(i+1)%3]*B[(i+2)%3]-A[(i+2)%3]*B[(i+1)%3] for i in range(3)]
     V=cross(M[5],M[6])
     d=reduce(lambda a,b:a.gcd(b),V); V=[v/d for v in V]
+    def integral(q):
+        return all(int(c.q)%65521 for c in q.coeffs())
+    assert all(integral(q) for q in V)
     # Every row of normal degree r vanishes identically on V to that order, including over Q at moving base coordinates.
     P=[];Q=[]
     for f in rows:
@@ -26,6 +29,7 @@ def make(path,out,tests):
     def strip(f):
         m=f.term_content().monoms()[0]
         g=f/R.from_dict({(0,m[1],m[2]):1})
+        assert int(g.leading_coefficient().p)%65521 and integral(g)
         return g/g.leading_coefficient()
     # Choose a fixed generically independent pair; primitive polynomial syzygies are legitimate across its minor wall.
     i,j=5,6
@@ -38,6 +42,7 @@ def make(path,out,tests):
             if not any(C):continue
             div=reduce(lambda a,b:a.gcd(b),C)
             C=[v/div for v in C]
+            assert all(integral(c) for c in C)
             assert all(not sum((c*P[k][col] for c,k in zip(C,(i,j,l))),zero) for col in range(3))
             q=sum((c*Q[k] for c,k in zip(C,(i,j,l))),zero)
             if q:
@@ -75,7 +80,12 @@ def make(path,out,tests):
         ans=msolve.run_msolve(path,mode='g2',threads=4,timeout=90,max_rss_gb=2.7,max_pairs=300)
         print(var,info.sha256,ans.summary(),flush=True)
         if not ans.answer.ok:raise SystemExit(3)
-        if not ans.answer.is_unit: print('shortest two', [str(q)[:250] for q in sorted(ans.answer.basis,key=len)[:2]],flush=True)
+        if not ans.answer.is_unit:
+            sc=[singular.ring(p,vs),'ideal B='+','.join(ans.answer.basis)+';', 'attrib(B,"isSB",1);',
+                singular.emit('dim','dim(B)'),singular.emit('length','vdim(B)')]
+            size=singular.run('\n'.join(sc),timeout=30,max_rss_gb=2,cores='4-7')
+            assert size.ok
+            print('residual dimension and quotient length',size.values,flush=True)
 
 if __name__=='__main__':
     ap=argparse.ArgumentParser();ap.add_argument('core');ap.add_argument('out');ap.add_argument('--tests',default='g,z,w')

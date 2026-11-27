@@ -1,0 +1,4 @@
+point (s,z) 177 13 OK; script sha256 bb31088c93ccc82c; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.06 GB {'order': '3', 'dim': '2', 'size': '11'}
+point (s,z) 37 23 OK; script sha256 fe2047ca72472435; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.06 GB {'order': '3', 'dim': '2', 'size': '11'}
+point (s,z) 177 1/24 OK; script sha256 01556485543207df; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.06 GB {'order': '3', 'dim': '3', 'size': '11'}
+point (s,z) 177 1/32 OK; script sha256 e1ef1fa9f1a22b12; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.06 GB {'order': '3', 'dim': '2', 'size': '11'}

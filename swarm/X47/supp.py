@@ -1,4 +1,4 @@
-# Last updated 2026-11-26 23:59 by X47
+# Last updated 2026-11-27 00:17 by X47
 """K65 probe with the target t (or 1) using qslib.singular. Emit the supports to the lane scratch directory."""
 import sys,json,hashlib,pickle,argparse
 from pathlib import Path
@@ -13,7 +13,7 @@ def data_b(path):
     _,rows=scale(ps)
     return ['t','u','v'],[{(int(m[-1]),tuple(int(i) for i in m[:-1])):Fraction(int(c.p),int(c.q)) for m,c in f.terms()} for f in rows[:-1]],(1,0,0)
 
-def data_a(path):
+def data_a(path, power=0):
     # h=3, s is the line parameter. On the function field Q(s) only g1 needs an inverse.
     ds=pickle.loads(Path(path).read_bytes())
     assert ds['names']==['k3v1','k3v3','k4v4','h','s','g1']
@@ -25,12 +25,15 @@ def data_a(path):
             key=(s,(x,y,w,g,0))
             poly[key]=poly.get(key,0)+Fraction(*c)*3**h
         rows.append({k:c for k,c in poly.items() if c})
+    if power:
+        rows=[{(k,m[:-1]):c for (k,m),c in f.items()} for f in rows]
+        return ['x','y','w','g'],rows,(0,0,0,power)
     rows.append({(0,(0,0,0,1,1)):1,(0,(0,0,0,0,0)):-1})
     return ['x','y','w','g','iv'],rows,(0,)*5
 
 def run(a):
     src=Path(a.path).read_bytes()
-    names,rows,target=(data_b if a.case=='B' else data_a)(a.path)
+    names,rows,target=data_b(a.path) if a.case=='B' else data_a(a.path,a.power)
     p=2147483629
     ctx=fmpq_mpoly_ctx.get(tuple(names),ordering='degrevlex')
     point=[]
@@ -65,6 +68,7 @@ if __name__=='__main__':
     ap.add_argument('case',choices=['A','B'])
     ap.add_argument('path')
     ap.add_argument('save')
+    ap.add_argument('--power',type=int,default=0)
     ap.add_argument('--at',type=int,default=177)
     ap.add_argument('--timeout',type=int,default=180)
     run(ap.parse_args())
