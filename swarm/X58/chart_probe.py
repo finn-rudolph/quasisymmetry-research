@@ -1,4 +1,4 @@
-# Last updated 2026-11-27 18:34 by X58
+# Last updated 2026-11-27 18:36 by X58
 """Price model J's four-dimensional algebra. Input from M107/prior/coreq107.py."""
 import hashlib
 import pickle
@@ -168,3 +168,46 @@ for j in (5, 6, 15):
     norms.append(strip_guard(an4.resultant(quad, 2), guard))
 print("AN h=3,s=2,z=1: g1 degrees", [f.degrees()[5] for f in norms],
       "joint gcd degree", norms[0].gcd(norms[1]).gcd(norms[2]).degrees()[5])
+
+# The same slope, now specializing the sources before taking common-root tests.
+# x=s*X makes the signed involution trivial after the s unit is removed.
+four = nmod_mpoly_ctx.get(("X", "Z", "w", "v"), p, ordering="degrevlex")
+def slope_row(f):
+    powers = [m[0]+2*m[1]+m[3]+m[4] for m in f.monoms()]
+    low = min(powers)
+    out = {}
+    for m, c in f.terms():
+        exponent = m[0]+2*m[1]+m[3]+m[4]-low
+        assert exponent % 2 == 0
+        key = (m[0], m[1], m[2], exponent//2)
+        val = int(c.p) * pow(int(c.q), -1, p) * pow(3, m[3], p)
+        out[key] = (out.get(key, 0)+val) % p
+    return four.from_dict(out)
+
+px, pw = slope_row(bx), slope_row(bw)
+unit_guard = four.gens()[3] * slope_row(bg)
+f5, f15 = (slope_row(on_b(rows[j])) for j in (5,15))
+
+def slope_norm(f):
+    n = f.resultant(px, 0).resultant(pw, 2)
+    n = strip_guard(n, unit_guard)
+    return small.from_dict({(m[1], m[3]): int(c) for m, c in n.terms()})
+
+n5, n15 = slope_norm(f5), slope_norm(f15)
+for old, new in zip(slope_norms, (n5,n15)):
+    old = strip_guard(old, small.gens()[1])
+    assert (old/new).is_constant() and (new/old).is_constant()
+z_rows = [n5,n15]
+bound = strip_guard(elim, small.gens()[1])
+print("B modular slope: pairwise projection after stripping v degree", bound.degrees()[1], flush=True)
+for name, test in [("pencil 1", f5 + f15), ("pencil 2", f5 + 2*f15),
+                   ("pencil 3", f5 + 3*f15), ("cubic 4", slope_row(on_b(rows[4])))]:
+    if bound.is_constant():
+        break
+    n = slope_norm(test)
+    for old in z_rows:
+        bound = bound.gcd(old.resultant(n,0))
+        if bound.is_constant():
+            break
+    z_rows.append(n)
+    print("B modular slope:", name, "projection gcd degree", bound.degrees()[1], flush=True)

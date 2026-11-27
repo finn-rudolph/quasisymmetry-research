@@ -1,5 +1,3 @@
-Last updated 2026-11-27 18:35 by X58
+Last updated 2026-11-27 18:40 by X58
 
-Strategy assessment. The exact checked pivots in chart_probe.py produce a rank-four algebra in x,w on the whole of model-J piece A. On its Q=0 chart, two coprime necessary norm equations have z degrees 36 and 38; their top coefficients have common guarded slopes h/s=±2. A sample of AN has g1 degrees 17 and 20. Rebuilding the hashed rational input from M107's committed generator, then checking the two special slopes and one modular resultant for a cost estimate. This prices a prospective proof, which still needs common roots and parameter exceptions.
-
-For pressure, the current at two signed points on a pressure surface determines the two profiles freely. A third observation such as its second material derivative supplies a candidate compatibility condition. For general vacuum, derivatives of the orbit invariants through order six may exclude sustained low-jet motion without enumerating a full stage-ten scheme. Compare these with I124 and I116 in the final recommendation. No cluster request.
+Complete. strategy.md ranks the R12 programmes and proposes four lanes. result.md records the exact internal model-J check, limits, failed shortcuts, and Next steps. probe.txt gives both commands, the input hash, and the characteristic-zero and modular measurements. The rational core was rebuilt into scratch using the committed M107 generator. The raw six-quadric determinant was zero. The full parameter question is open. No local run or cluster request is outstanding.
