@@ -1,0 +1,20 @@
+normal form 0 degree 1 on kernel 0 terms
+normal form 1 degree 3 on kernel 0 terms
+normal form 2 degree 3 on kernel 0 terms
+normal form 3 degree 3 on kernel 0 terms
+normal form 4 degree 2 on kernel 0 terms
+normal form 5 degree 1 on kernel 0 terms
+normal form 6 degree 1 on kernel 0 terms
+normal form 7 degree 1 on kernel 0 terms
+normal form 8 degree 4 on kernel 0 terms
+normal form 9 degree 4 on kernel 0 terms
+normal form 10 degree 3 on kernel 0 terms
+normal form 11 degree 3 on kernel 0 terms
+normal form 12 degree 3 on kernel 0 terms
+normal form 13 degree 2 on kernel 0 terms
+normal form 14 degree 2 on kernel 0 terms
+normal form 15 degree 1 on kernel 0 terms
+normal form 16 degree 1 on kernel 0 terms
+necessary eqs normalized [(167, (3, 21, 8)), (195, (3, 23, 8)), (195, (3, 23, 8)), (218, (3, 23, 9)), (218, (3, 23, 9)), (204, (3, 22, 9)), (205, (3, 22, 9)), (222, (3, 24, 9)), (167, (3, 21, 8)), (167, (3, 21, 8)), (195, (3, 23, 8)), (218, (3, 23, 9)), (205, (3, 22, 9))]
+kernel contraction system, hs != 0 5a18af1befecb0d8cfc426e69b5f442375e6369c75649810f147d2788643427d BASIS (g2, 121 elements); input sha256 5a18af1befecb0d8; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.2 s; peak 0.09 GB
+shortest 1*h^1*s^1*iv^1+65520
