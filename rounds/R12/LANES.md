@@ -13,17 +13,18 @@ and general vacuum. Ideas: `IDEAS.md` (new programmes I119-I126, X57). Lanes: to
 - Cluster: M93's two 380 GB gate reruns; the I95SING Singular controls, then a cluster-result check on d8c90967
   (`JOBS.md` NOTE rows).
 - Unrefereed: the prior-art checks M93, M107, M108 and X43's, and the library lane M109; a batched short referee
-  before their findings enter the knowledge base (`rounds/R11/RESULTS_REVIEW.md`, correction 1).
+  (the user: yes; running since 27 Nov 18:24) before their findings enter the knowledge base (`rounds/R11/RESULTS_REVIEW.md`, correction 1).
 - Graph open ends (`rounds/R11/RESULTS_REVIEW.md`): 6770bf8b's second leg (pcross at rational points); a second
   checker for 6957894c's left relations.
 - For the user: should exact Q-models (M56's, X45's rows) become tool facts of the graph?
 
 ## Lanes
 
-Next free IDs: M110 (Claude), X58 (Codex), S2. A lane's State cell holds at most about 20 words plus a pointer
+Next free IDs: M110 (Claude), X59 (Codex), S2. A lane's State cell holds at most about 20 words plus a pointer
 (`rules/ORCH.md`, "Keeping the files clean"); when the lane ends, the usage (tokens, tool calls, duration) of the lane
 and of its referee goes into it (`rules/ORCH.md`, "A lane's life" 5).
 
 | ID | Question | Model, cores | Started | State |
 |---|---|---|---|---|
 | X43 | target with a gate, phase 1 (the user, 26 Nov): the (ii-a) first target towards characteristic 0 by the one-prime route on the whole plane at 65521: seven deliverables and a priced go/no-go for phase 2 (`swarm/X43/MISSION.md`) | Astra (Codex gpt-6.2-astra; its turns after 26 Nov 23:48 ran on gpt-6.2-sol, launcher fixed 9cbdc79), effort xhigh, cores 8-11 | 26 Nov 18:24 | PAUSED 19:06 for PLANEBOUND, ECRIT, EDISC, A2FLAT (RESUME HERE in its NOTES.md; resume with CODEX_THREAD). Bulletin CLAIMs (unrefereed): Z2 on the plane off a conic; on g0 = 6 all non-rational Bs classes pass the length test, the three double corners pass except one quadratic (27/5 included); Bn's locus one degree-12 curve; a2vwt order 1 D = 1 locally ; RESUMED 27 Nov 00:04 on EDISC's answer (resume message 1; structural work while PLANEBOUND queues); PAUSED 00:22 for PLANEBOUND and A2FLAT; RESUMED 02:06 (message 2: rtP and utP out of memory at 380G, cancellations); PAUSED again 27 Nov 02:26 for nr3wt, Z2P, Bn and A2FLAT (keep them; hold Bs, rtP, utP relaunches; line-syzygy K1 passes in both overlaps, order-two transfer closes the quadratic graph; corners2.md, pricing.md); RESUMED 27 Nov 05:56 (message 3: Z2P and Bn out of memory, M105's CALX43 verdicts); PAUSED 06:21 for nr3wt, A2FLAT and Z2TFLAT (Bn mp = 0 closed; hold full Bn and Z2P; late_boundary.md); CLAIM 06:34: Z2 closes on a dense open of C2 at 65521 (residual support finite, points unlisted); PAUSED 06:34 for nr3wt and A2FLAT |
+| X58 | strategy (the user, 27 Nov): rank R12's programmes I119-I126 and the carried ideas, propose R12's lanes (`swarm/X58/MISSION.md`) | Astra (Codex, gpt-6.2-astra), effort xhigh, cores 4-7 | 27 Nov 18:24 | RUNNING |
