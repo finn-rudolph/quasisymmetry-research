@@ -122,3 +122,4 @@
 11-26 22:33 | ORCH | INFO | X45/FIBRE submitted: setup 30667519, then array 30667521_[0-8] (afterok; 16 cores, 64G, 4 h each)
 11-26 22:39 | X45 | DEAD | Dropping kappa's guard leaves positive-dimensional exact fibres of P5=0 and kappa=U=V=0 on a line at 65521 (cluster/ex_P1.txt, ex_KUV1.txt). R2 with the correct guard is a unit on that line; global WALLPK ready. R1 needs more than these four rows.
 11-26 22:39 | X45 | ASK | cluster request X45/WALLPK: R2 at 65521, all bounded-low jets with hs*kappa units and P5=0 in residue. Two 32-core 128G 8h weighted plane runs (guards 4,16); calibrated line UNIT. Commands, hashes in cluster/README.md. (details swarm/X45/cluster/README.md; rounds/R11/JOBS.md)
+11-26 22:44 | ORCH | INFO | X45/WALLPK submitted: setup 30668798, then g4 30668864 and g16 30668865 (afterok; 32 cores, 128G, 8 h 30)
