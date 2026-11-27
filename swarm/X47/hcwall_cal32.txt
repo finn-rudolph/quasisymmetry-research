@@ -1,0 +1,13 @@
+swarm/X47/scratch/hcwall_thin_32_order2.ms: sha256 01645226c784f311e54b3fdb0f4f395246d3470514983acc37acc70096204a3e
+unknowns (weight as written) x:3 w:4 a:2 h:1; parameters ['s', 'z']; guards iv (row 17, weight 4); median unknown weight 2; lambda* = 11/3 (K = 4)
+settings: -g 2, -l 2, -m 300, 4 threads, timeout 30 s, cap 2.6 GB, slack 3 (min 60 s); guard weights 1,4,16 at scale 1
+L0 (s, z) = (62912 + 1281 t, 57139 + 12968 t): 20 equations, 6 variables
+  L0  k=1  g=1   BASIS      wall     0.2  cpu      0.5    0.04 GB  deg 32  zero 870     rounds 207    largest 31936 x 34407 (deg 32)
+  L0  k=1  g=4   BASIS      wall     0.2  cpu      0.3    0.03 GB  deg 32  zero 988     rounds 297    largest 8593 x 9708 (deg 32)
+  L0  k=1  g=16  BASIS      wall     0.6  cpu      1.2    0.03 GB  deg 41  zero 1906    rounds 803    largest 10150 x 11605 (deg 41)
+summary (CPU s summed over 1 line(s); '-' = unfinished on some line; largest matrix over the lines):
+  k=1  g=1          0.5   largest 31936 x 34407
+  k=1  g=4          0.3   largest 8593 x 9708
+  k=1  g=16         1.2   largest 10150 x 11605
+VERDICT: WEIGHTED g = 4: 1.47x less CPU than g = 1
+(a line gives the sign, not the size: K70; 1 s in all; files in swarm/X47/scratch/hcwall_cal32)

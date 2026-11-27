@@ -1,0 +1,4 @@
+wall 24 target 2 rows 20 sizes [130, 402, 999, 999, 1000, 755, 261, 261, 1310, 1310, 1059, 1059, 1000, 525, 525, 331, 331, 2, 1, 2] input 600b63ca1c0c9420bd6761fc3164d7b97fd6646ebbe2252c9a44ce6397fc1f26
+24 NO ANSWER (killed by signal 11 (SIGSEGV)); input sha256 600b63ca1c0c9420; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 30.7 s; peak 1.98 GB
+wall 32 target 2 rows 20 sizes [61, 453, 1030, 1030, 1032, 742, 250, 250, 1425, 1425, 1120, 1120, 1032, 516, 516, 335, 335, 4, 1, 2] input 01645226c784f311e54b3fdb0f4f395246d3470514983acc37acc70096204a3e
+32 NO ANSWER (killed by signal 11 (SIGSEGV)); input sha256 01645226c784f311; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 42.2 s; peak 1.99 GB

@@ -1,0 +1,6 @@
+wall 24 target 1 rows 20 sizes [62, 201, 438, 438, 437, 334, 126, 126, 538, 538, 425, 425, 437, 198, 198, 154, 154, 2, 1, 2] input 230b876c908f4155bf1dae0ce6131f7c36fb08a73087b324602b4f20eeecb643
+24 BASIS (g2, 54 elements); input sha256 230b876c908f4155; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.05 GB
+24 OK; script sha256 67cec63cf4079e69; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.05 GB {'relative_T1': '0', 'dim': '4'}
+wall 32 target 1 rows 20 sizes [26, 223, 443, 443, 445, 338, 129, 129, 560, 560, 467, 467, 445, 216, 216, 159, 159, 4, 1, 2] input 2e90b7e66cf4e1edd6af222e1ca339580894c10ce53274a62b2304d9da270f6a
+32 BASIS (g2, 111 elements); input sha256 2e90b7e66cf4e1ed; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 19.1 s; peak 1.58 GB
+32 OK; script sha256 b4c5cfa73b2988b7; Singular 4.4.1 /usr/bin/Singular; 0.9 s; peak 0.10 GB {'relative_T1': '0', 'dim': '3'}

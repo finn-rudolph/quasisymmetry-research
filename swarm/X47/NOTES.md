@@ -1,4 +1,4 @@
-Last updated 2026-11-27 06:33 by X47
+Last updated 2026-11-27 06:37 by X47
 
 Active on the strict h-edge after the two-hour HANN3 timeout. Piece B is closed exactly relative to model J. Every putative piece-A counterexample lies over the nonzero Cramer determinant D(h,s). The all-parameters assertion is open. All results are unrefereed. theorem.md gives proofs, scope and hashes.
 
@@ -68,3 +68,5 @@ Uniform T1 at order 4 now passes on the simple-root open. Use row 7 to eliminate
 Wall controls and T2 price. Exact z=1/24 and 1/32 slices, with s symbolic, each have least modular order 4 (hcwall_probe.txt). The neighbourhoods still require separate analysis. At the z=1/24 first-normal graph and finite P/h, the coefficients V_i(0) constrain (x,s) to length six. Exact projected gcd 369360s^6+29070s^4+327s^2+14, with x solved by K and r still free (hann_wallpole_graph.txt).
 
 At order 4 the exact coefficient base has 466 GB elements and 511456 coefficients. Its independent p image agrees with the thin basis at H=0 coefficientwise. All 24 large images have the same leading digest. At 744 bits only 154/1398 probe coefficients reconstruct consistently with both small test primes. Direct Q fibre tests at z=13,17 timed out under 50-second caps. The sign quotient has 341 elements but 575k coefficients and took around 40s per measured prime with these weights, compared with 2.4s on the raw coefficient base. HREG4FLAT is the smallest directly verified route tested so far. The two exact post-reconstruction checks and p equality are required; stable leading shapes alone are not T2. The 17-row h³ direct colon remains shelved.
+
+Both adapted wall chart relative T1 tests at order one return nonzero h (54 and 111 GB elements). Keeping z symbolic except the top coefficient avoids the fixed-z fibre pitfall. Order two at both wall inputs terminated locally on signal 11 near 2 GB. K70 calibration prefers guard four in both. HWALL2 is the targeted relative-order-two request, independent of HREG4FLAT. A successful relative T1 determines the exact T2 problem at the new order (adapted chart modulo h²). See theorem.md and the two calibration logs.

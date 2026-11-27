@@ -1,4 +1,4 @@
-# Last updated 2026-11-27 00:01 by X47
+# Last updated 2026-11-27 06:36 by X47
 """Compute normal equations about the exceptional hypersurface of the two h-blow-up charts."""
 from functools import reduce
 from pathlib import Path
@@ -27,7 +27,7 @@ def pole(path):
     c=det.leading_coefficient()
     assert int(c.p)%65521 and int(c.q)%65521
 
-def finite(path,save):
+def finite(path,save,stats=True):
     ns,ctx,fs=chart_rows(path,'finite')
     h=ctx.gen(3)
     vals=[f.subs({'h':0}) for f in fs]
@@ -55,6 +55,8 @@ def finite(path,save):
             full.append(new); rows.append(new.subs({'h':0}))
     pack=[{tuple(map(int,m)):(int(c.p),int(c.q)) for m,c in f.terms()} for f in full]
     Path(save).write_bytes(pickle.dumps((ns,pack)))
+    if not stats:
+        return
     gs=[f for f in rows if f]
     print('first normal elimination',len(gs),'nonzero rows', 'common',reduce(lambda a,b:a.gcd(b),gs).factor(),flush=True)
     vs=['x','z','w','s','g','iv']; p=65521
