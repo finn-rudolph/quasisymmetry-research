@@ -1,0 +1,19 @@
+M93 nr2 k3, two lines (seed 104: L0 = the lane's line; L1 new): SW_MEM_GB=5 swarm/sw run M105 -m qslib.calibrate swarm/M105/scratch/m93/unit3_w21322_nr2_k3.ms --par t,u,v --linalg 2 --cap 3.5 --timeout 1200 --lines 2 --seed 104 --out SCRATCH/cal_nr2 --json SCRATCH/cal_nr2/cal.json (11-26 21:23)
+swarm/M105/scratch/m93/unit3_w21322_nr2_k3.ms: sha256 2af763cdaa7d2054f72828668925aad548c9d9eed461d16a8df9d4f5f7d9d0a1
+unknowns (weight as written) s1v:3 nr3:4 ni2:3 ni3:5 tau:1; parameters ['t', 'u', 'v']; guards zg (row 52, weight 1); median unknown weight 3; lambda* = 3 (K = 3)
+settings: -g 2, -l 2, -m none, 4 threads, timeout 1200 s, cap 3.5 GB, slack 3 (min 60 s); guard weights 1,4 at scale 1
+L0 (t, u, v) = (62912 + 1281 t, 57139 + 12968 t, 47967 + 50511 t): 54 equations, 7 variables
+L1 (t, u, v) = (14918 + 25627 t, 21669 + 442 t, 46781 + 8200 t): 54 equations, 7 variables
+  L0  k=1  g=1   BASIS      wall     2.9  cpu      8.4    0.44 GB  deg 48  zero 5069    rounds 294    largest 31705 x 32940 (deg 48)
+  L0  k=1  g=4   BASIS      wall     1.7  cpu      3.6    0.44 GB  deg 48  zero 4961    rounds 782    largest 16047 x 17322 (deg 36)
+  L1  k=1  g=1   BASIS      wall     2.9  cpu      8.5    0.44 GB  deg 48  zero 5069    rounds 294    largest 31705 x 32940 (deg 48)
+  L1  k=1  g=4   BASIS      wall     1.7  cpu      3.6    0.44 GB  deg 48  zero 4961    rounds 782    largest 16047 x 17322 (deg 36)
+summary (CPU s summed over 2 line(s); '-' = unfinished on some line; largest matrix over the lines):
+  k=1  g=1         16.9   largest 31705 x 32940
+  k=1  g=4          7.3   largest 16047 x 17322
+VERDICT: WEIGHTED g = 4: 2.32x less CPU than g = 1
+(a line gives the sign, not the size: K70; 34 s in all; files in SCRATCH/cal_nr2)
+
+real	0m33.853s
+user	0m47.739s
+sys	0m1.547s

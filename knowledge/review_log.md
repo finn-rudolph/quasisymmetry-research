@@ -1,4 +1,4 @@
-Last updated 2026-11-26 20:16 by the I95 checker (Claude Opus 5.5)
+Last updated 2026-11-26 21:42 by the referee of M105 (Claude Opus 5.5)
 
 # Knowledge reviews
 
@@ -812,3 +812,13 @@ By the confirmation checker of R11 I95 (the guard plane h0 = 0 of (AX)(i) at sta
 | K70 | M | Controls: a non-unit control over a curve of jets in DRL, never in the Kummer form; Scope: Singular `std` / `slimgb` in wp and `std` in dp tried (no answer in 25-58 min on lines msolve decides in 2.4-6 s), out of "Not tried"; Source; index line | I95_CHECK verdicts 4-5, Errors 1 |
 | K63 | M | the guard plane h0 = 0 clause: "not yet checked" replaced by the confirmation (d8c90967); index line | verdicts 1-3 |
 | attempts.md | A | guard locus h0 = 0: the referee's plane marked confirmed; new line (the I95 checker) | verdicts 1-5 |
+
+## Referee of M105 (26 Nov)
+
+By the referee of M105 (guard weights by default: `qslib.weights`, `qslib.calibrate`, the F4 profile, the rule draft;
+`swarm/M105/REVIEW.md`). One row per entry touched.
+
+| Entry | File | Action | Reason |
+|---|---|---|---|
+| K70 | M | title; Calibration rewritten (the tool is `python -m qslib.calibrate` / `qslib.msolve reweight`; g = 4 unless the line check says g = 1; the median unknown weight is no rule); the best-g bullet qualified and a fourth plane sign (nr2 k 3); Scope: three parameters (M93's lines, nr2's zg^4 plane) out of "Not tried", I100; Source; Reopen if; index line | verdicts 2, 4, 6; `PRIOR_ART.md` Sec. 5 |
+| attempts.md | A | new line ((AX)(i): M105) | verdict 6; Open ends 2-3 |

@@ -1,4 +1,4 @@
-Last updated 2026-11-25 13:52 by the referee of M91 (Claude Opus 5.5)
+Last updated 2026-11-26 21:30 by the referee of M105 (Claude Opus 5.5): weighted inputs, the line check, the F4 profile (M105)
 
 # qslib: the shared library of the quasisymmetry project
 
@@ -27,8 +27,10 @@ mathematics of its own.
 
 | Module | What | Needs |
 |---|---|---|
-| `qslib.msolve` | strict msolve input format: writer, linter; runner (with provenance; by default this machine's msolve master build, run only with a pass of the master suite); answer parser; `vdim`; `-P 1` parametrisations and Galois orbits | standard library (numpy in `vdim`, python-flint in `galois_orbits`) |
+| `qslib.msolve` | strict msolve input format: writer (guard rows at any guard weight), linter; runner (with provenance and CPU time; by default this machine's msolve master build, run only with a pass of the master suite); answer parser; `vdim`; `-P 1` parametrisations and Galois orbits; the F4 profile of a `-v 2` log | standard library (numpy in `vdim`, python-flint in `galois_orbits`) |
 | `qslib.msolve_suite` | the master suite: a master build against 0.11.0 on systems with known answers (`data/msolve_suite/`), parser pins; records passes in `msolve_passes.jsonl` | standard library, sympy (parser pins), numpy, python-flint |
+| `qslib.weights` | weighted inputs (Kummer substitution v -> v^k): weights as written, guard rows, `reweight`, restriction of a family to a line of any number of parameters, lambda* | standard library |
+| `qslib.calibrate` | the line check for guard weights: g = 1 against g = 4 on a generic line in the run's own mode, a verdict, the weighted input, the cluster command | standard library, an admitted msolve build |
 | `qslib.singular` | Singular: fail-closed runner, polynomials as Singular text, `check_basis` ((G'1)-(G'3)) | standard library, Singular |
 | `qslib.exact` | rationals, residues mod p, rational reconstruction, primality, sympy <-> flint; prime lists, CRT, multi-modular reconstruction with hold-out primes, Pade mod p | sympy / python-flint only in the converters and in `rational_function` |
 | `qslib.lanes` | import an engine from a lane directory by path, pinned by sha256 | standard library |
@@ -69,6 +71,7 @@ msolve.read_answer("cluster/x.answer", mode="g1")       # the same Answer for a 
 # provenance: print this line, not your own, so that every log names the input and the build
 run.summary()      # 'BASIS (g2, 7 elements); input sha256 1f0c3a..; msolve 0.11.0 /usr/bin/msolve; 1.2 s; peak 0.05 GB'
 run.input_sha256, run.executable_path, run.version     # version: '0.11.0', or '0.11.0+dev' for master (-V says 0.11.0)
+run.cpu_seconds    # user + system CPU of the msolve process (all threads), from the kernel at its exit; also when killed
 msolve.run_msolve(path, timeout=600, elim=2, elim_drl=0)   # master's default --elim-drl 2 is another computation
 #   --elim-drl k: development builds only (ValueError for 0.11.0); master's default changes -e runs; 0 = 0.11.0's
 ```
@@ -85,6 +88,9 @@ Command line (exit status in brackets):
                                                            [3 and the reason if none may run]
     python -m qslib.msolve suite [--ref EXE] [--test EXE] [--record [FILE]] [--log FILE] [--workers N]
                                                            the master suite  [0 PASS, 1 FAIL, 3 a binary cannot run]
+    python -m qslib.msolve weights FILE --par P1[,P2..]    weights as written, guard rows, median, lambda*  [3 refused]
+    python -m qslib.msolve reweight IN OUT [--w v=k,..] [--guards g]   the Kummer image; both sha256  [3 refused]
+    python -m qslib.msolve profile LOG [--bin S]           the F4 profile of a -v 2 log (as M88's f4prof.py)
 
 `run` prints per target the input's sha256, the lint verdict, the command, a line `msolve: <build> <binary>`, exit
 status, time, peak memory and the head of the answer.
@@ -171,6 +177,86 @@ variable separates the solutions it ADDS a last variable `A` (linear form non-ze
 solve mode prints the parametrisation even without `-P`. `galois_orbits(..., check=...)` raises ValueError if a
 coordinate does not satisfy the equations, so a misread convention cannot pass silently. Replaces M40's
 `m40_point.parse_param` / `solve_points` and M68's `m68lib.parse_rur` (both tried both signs).
+
+## Weighted inputs (Kummer substitution): `qslib.weights`, guard weights, the line check
+
+msolve has only DRL. Substituting v -> v^k for chosen variables runs F4 in a weighted order (knowledge K70). The knob
+that carried to planes is the **guard weight** g (each Rabinowitsch variable z -> z^g): (i)'s plane 2x CPU, Z_0's
+2.4x, (ii-a)'s chart AN 20x CPU and 15x memory (M104). No rule predicts g: the median unknown weight missed in both
+directions on the units of 26 Nov, and on some families g = 1 is best (ET0's lines, M93's g0 edge). g = 4 was within
+1.7x of the best on every object where it ran (19), while g = 1 ran out of memory or was 1.9-20x slower on ten
+(`swarm/M105/PRIOR_ART.md` Sec. 5). Hence: **g = 4 by default, overruled by a line check** (`qslib.calibrate`).
+
+### What a weighted run's answer means
+
+I' = the ideal of the weighted input (every v_i -> v_i^(k_i)); x = the variables not substituted. K[v'] is free of rank
+prod k over K[v] (v = v'^k), hence flat: I' cap K[v, x] = I, and every construction that commutes with a flat
+extension is unchanged.
+
+| read from the weighted run | relation to the input's ideal I | use |
+|---|---|---|
+| `[1]` | the same (fact 7ec0b7a5) | unit tests, `-l 44` |
+| f in I' for f free of the substituted variables (normal form 0, a Rabinowitsch target f*zt - 1) | the same: f in I | membership certificates (M93's gate, X43's PLANEBOUND) |
+| I' : f, I' : f^inf (f free of them), then contracted | the same | colon ideals, saturations |
+| I' cap K[y] for variables y none of which is substituted (an `-e` run that keeps only such variables) | the same: I cap K[y] | eliminations, contractions (no run tested yet) |
+| Groebner basis, leading ideal, normal forms of other polynomials | those of I', **not** I | do not read them as I's |
+| vdim (points with multiplicity, zero-dimensional) | multiplied by prod k exactly | a control: vdim(I') / vdim(I) = prod k |
+| points, solve mode, `-P 1` | prod k times as many points (k-th roots); FGLM grows | **never weight solve mode** |
+
+`guard_weight` / `--guards g` sets each guard's exponent to g: for a guard already at weight d this is z^d -> z then
+z -> z^g, so the rows "the same" hold against the input as given, while prod k counts from the weight-1 form: against
+an input already at d, vdim and the point count change by g/d per guard (`--guards 4` on a zg^4 input changes nothing;
+`--guards 1` divides vdim by 4). The tests (`tests/test_calibrate.py`) pin `[1]` under
+g = 1, 2, 4, 8, vdim x 4 and x 8 at 65521 and 65519, and membership of guard-free polynomials (Singular).
+
+### Usage
+
+```python
+from qslib import msolve, weights as W
+P, sha = W.read_input("in.ms")                     # ParsedInput (lint-clean) and the file's sha256
+W.read_weights(P)                                 # {'s1v': 3, 'nr2': 2, ..., 'zg': 1}: gcd of each variable's exponents
+W.guard_variables(P)                              # [Guard('zg', 52, 1)]: a row z^d G - c, z in no other row (targets too)
+W.lambda_star(P, ["t", "v"]).K                    # M104's scale statistic; W.median_unknown_weight(P, ["t", "v"])
+W.reweight("in.ms", "in_zg4.ms", guard_weight=4)  # WrittenInput (.sha256); every detected guard at weight 4
+W.reweight("in.ms", "in_x2.ms", {"s1v": 2})       # v -> v^k, bytes equal to swarm/M104/prof104.py --rekummer --w s1v=2
+(a, b), = W.random_lines(3, P.char, seed=104)     # (P_i) = (a_i + b_i t); seed 104 = cal104's lines
+L = W.restrict_to_line(P, ["t", "u", "v"], a, b)  # the family on the line (ValueError where a row becomes constant)
+msolve.write_input("line.ms", L.polys, L.char, L.variables, keep_unused=True)
+msolve.write_input(path, polys, 65521, guards=[g], guard_weight=4)   # guard rows g*zg0^4 - 1 from the start
+msolve.f4_profile("run.log").totals()             # rounds, zero reductions, closing degree, largest matrix, CPU
+```
+
+    python -m qslib.msolve weights IN.ms --par t,v                 # weights, guards, median, lambda*
+    python -m qslib.msolve reweight IN.ms OUT.ms --guards 4        # prints both sha256 and OUT's lint
+    python -m qslib.calibrate IN.ms --par t,v --linalg 2 [--mode g2] [--pairs 0] [--threads 4] [--out DIR]
+
+**The line check** (`qslib.calibrate`): restricts the family to one random generic line (two with `--lines 2`; an
+input with one parameter is its own line), writes it at g = 1 and g = 4 (the unknowns as written), runs both in the
+run's own mode (`--mode`, `--linalg`, `--pairs`: K60, rankings change with them) and prints per run the answer, wall,
+CPU (the process's, not whole seconds), peak GB, closing degree, zero reductions, rounds and the largest matrix, then a
+verdict:
+- WEIGHTED g = 4 unless g = 1 takes less CPU by more than 1.2x;
+- PLAIN g = 1 when it does (or when g = 4 did not finish), "plain+twin" when g = 4's largest matrix (rows x columns)
+  is at least 1.5x smaller (a memory-bound plane may gain from that: M93's g0 edge, 7.6x on its line);
+- BOTH when neither finished (exit status 3): send both forms, or check on the cluster.
+A variant is stopped at 3x the line's best wall time (`--slack`) and is then unfinished, never ranked. A non-unit
+answer is flagged only under `-l 44` (not sound); answers that differ between weights on one line under exact linear
+algebra are flagged INCONSISTENT (a Kummer substitution keeps `[1]`). `--grid` runs M104's grid (scales 1 and
+ceil(lambda*) x g = 1, 2, 4, 8, the heaviest doubled while it wins) and prints the pick (least CPU). `--write` writes the
+full input at the verdict's weight(s) (`--write pick`, `--write 4`) into `--out`, with sha256 and lint; `--json` keeps
+the record. Without `--out` the files go to a temporary directory that is removed. `--print-cluster [--lane ID --cores
+16 --mem 128 --hours 6]` prints the `shell_job.sbatch` command for the same check (threads = cores, memory cap per
+variant = mem - 8 GB, time limit per variant 45 % of the job's unless `--timeout` is given); the input must exist in the cluster checkout, so put its generator (with a hash check) in front.
+Costs: 1-2 min per X43 unit, 7-20 min for M93's units on 4 threads; lines that need more than 3 GB go to the cluster.
+**Lines give the sign, not the size** (K70): a plane can gain far more than its line ((ii-a): 1.3x on lines, 20x on
+the plane), and a line's peak memory says little about a memory-bound plane.
+
+**On the cluster** reweighting belongs in the generator step, which prints both hashes; the driver takes the weighted
+file unchanged:
+
+    gen_solve.sh -g "python -B swarm/<lane>/gen.py --out ../out/<lane>/in && python -B -m qslib.msolve reweight \
+        ../out/<lane>/in/u.ms ../out/<lane>/in/u_zg4.ms --guards 4" -t 86400 -l 44 -o ../out/<lane> -- ../out/<lane>/in/u_zg4.ms
+    msolve_ckpt.sbatch ../out/<lane>/in/u_zg4.ms ../out/<lane>/u_zg4 gate 10800 -g 2      # after a gen job that reweighted
 
 ## Usage: `qslib.singular`
 
@@ -417,8 +503,8 @@ Reading the answer (the details behind `rules/COMMON.md`, msolve; not re-tested 
     python -m pytest -q qslib/tests/test_msolve_format.py                    # no msolve, no jax: under a second
 
 Measured: 240 tests in 172 s on two cores (11-24, before M90); 322 tests in 168 s on four cores (11-24, M90); 335
-in 303 s, 337 in 307 s on four cores (11-25, M91: the master suite inside takes about 70 s); most of
-the time is `test_engines.py`.
+in 303 s, 337 in 307 s on four cores (11-25, M91: the master suite inside takes about 70 s); 385 in 337 s on four
+cores (11-26, M105; `test_weights.py` 2 s, `test_calibrate.py` 11 s); most of the time is `test_engines.py`.
 
 JAX under a 3 GiB address-space limit aborts unless malloc arenas are
 capped; `qslib.acceptance` does this itself at its first use of JAX, the variable covers scripts that use JAX before.
@@ -435,6 +521,8 @@ keyed on the binary: master also answers `-V` with 0.11.0, and `msolve_version` 
 | `tests/test_msolve_format.py` | parser, linter (every code), writer (round trips, fault injection of the self-check), answer parser (every NO ANSWER case), `vdim`, command line; `-P 1` outputs (char p, char 0, added `A`, zero numerator, malformed ones) |
 | `tests/test_msolve_suite.py` | canonical forms and profiles; the build policy with stand-ins (no master build, no pass, a FAIL line, a changed binary, an explicit 0.11.0 / dev / other version, `require_pass=False`); a swapped `libneogb` changes the fingerprint (workstation); the whole suite on this machine's builds; fault injection (a build that answers `[1]` on one planted point fails, no record); the registry's lines |
 | `tests/test_msolve_live.py` | writer -> msolve = Singular `std` at two primes and over Q; tolerated inputs; the pitfall table; runner (crash, spin, timeout, stale and truncated output, the `OMP_NUM_THREADS` trap); provenance (hash, binary, a stub master build, `--elim-drl` refused for 0.11.0, bounded probes); parametrisations (the sign, rational points and a quadratic orbit, a double root, an added variable, reordering, empty, positive-dimensional, over Q, truncated) |
+| `tests/test_weights.py` | `qslib.weights` against sympy's substitution and evaluation on lines (1-3 parameters, char p and 0), a regex reader of the written files, brute force for lambda*; guard detection on the shapes of M93's, X43's and Z_0's inputs and five non-guards; fault injection (a wrong weight, a dropped term, lines through a guard locus or a row's zero set); `guard_weight` pinned (default byte-identical); `reweight` = `swarm/M104/prof104.py --rekummer` (skipped without it); `f4_profile` on synthetic logs in both driver forms (a fresh start after a cut line, restores, a complete row before a glued marker); the command lines |
+| `tests/test_calibrate.py` | the verdict rule; the check against a stub msolve (slack, pick, two lines, temporary directory, warnings: INCONSISTENT and `-l 44`, the grid's doubling, the command line with `--write`, `--json`, `--print-cluster`, exit status); live: `[1]` unchanged under g = 1-8, vdim x prod w at two primes, membership of guard-free polynomials (Singular), `Run.cpu_seconds`, the check end to end |
 | `tests/test_singular.py` | `qslib.singular`: errors, fatal texts (X41's log), early stop, spin, memory hog, exit status, signal, output limit; `poly` round trips through Singular (rationals, coefficients above 2^64); `check_basis` against msolve's bases (two primes and Q), a non-basis, a missing generator, over Q(t) |
 | `tests/test_lane_engines.py` | the sha256 pins of "Engines outside the library"; `qslib.lanes.load` |
 | `tests/test_acceptance.py` | helical, Solov'ev, Landreman fields; coordinate map against the Cartesian form; Killing defect on synthetic samples |

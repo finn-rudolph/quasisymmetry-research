@@ -1,0 +1,9 @@
+start 11-26 21:32:03
+1. import qslib.msolve: third-party modules loaded: none
+2./3. format_input: 300 random families byte-identical at the defaults; guard_weight = regex substitution
+   write_input / extend_input: 40 files byte-identical
+   flint fmpz_mpoly input: identical
+4. Run: old fields in the old order; cpu_seconds appended, default None
+   __all__: every old public name kept; new: ['F4Profile', 'F4Segment', 'f4_profile']
+   signatures: no old parameter changed or reordered; new ones have defaults
+rc=0 end 11-26 21:32:05

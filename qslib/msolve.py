@@ -27,8 +27,13 @@ Public functions:
     default_executable(), admit(exe), build_identity(exe)          which msolve runs: by default this machine's master
                                                                    build, only with a pass of the master suite
                                                                    (registry msolve_passes.jsonl; BuildError if none)
+    f4_profile(log, bin_seconds=1800)  the F4 profile of a -v 2 log: per segment of the checkpointing driver, totals
+                                       of the current computation, the largest matrix (F4Profile.text())
+    Weighted inputs (Kummer substitution, guard weights, line restrictions): qslib/weights.py; write_input's
+    guard_weight writes guard rows g*zg^w - 1.
 Command line:  python -m qslib.msolve lint FILE... | answer FILE [--mode g1|g2|solve] | run FILE --timeout S [...]
                | version [--msolve EXE] | which [--msolve EXE] | suite [--ref EXE] [--test EXE] [--record] ...
+               | weights FILE --par P1[,P2..] | reweight IN OUT [--w v=k,..] [--guards g] | profile LOG [--bin S]
 
 Evidence level of what msolve says: a `[1]` modulo one prime is a CLAIM (rules/COMMON.md); two primes are the minimum.
 Only the standard library is needed for parsing, linting, running; polynomial objects (python-flint, sympy) are
@@ -57,7 +62,8 @@ __all__ = ["UNIT", "BASIS", "SOLUTIONS", "NO_ANSWER", "Issue", "LintReport", "Pa
            "Run", "NoAnswerError", "parse_input", "parse_polynomial", "lint_text", "lint_file", "format_input", "write_input",
            "extend_input", "run_msolve", "parse_answer", "read_answer", "vdim", "msolve_version", "display_path",
            "Parametrization", "Orbit", "galois_orbits", "BuildError", "default_executable", "admit", "build_identity",
-           "suite_pass", "suite_passes", "master_candidates", "cpu_type", "cpu_model"]
+           "suite_pass", "suite_passes", "master_candidates", "cpu_type", "cpu_model", "F4Segment", "F4Profile",
+           "f4_profile"]
 
 INT32_LIMIT = 2**31          # msolve: characteristic < 2^31; a first-written coefficient >= 2^31 is truncated
 MAX_EXPONENT = 32767         # msolve stores exponents in 16 bits (x^65536 is read as x^0); we stay below 2^15
@@ -473,7 +479,8 @@ def _format_poly(terms, names, char):
 
 
 def format_input(polys, char: int, variables=None, *, guards=(), target=None, keep_unused: bool = False,
-                 aux_last: bool = False, guard_prefix: str = "zg", target_name: str = "zt"):
+                 aux_last: bool = False, guard_prefix: str = "zg", target_name: str = "zt", guard_weight: int = 1,
+                 target_weight: int = 1):
     """Text of an msolve input in the strict format, and its description: returns (text, WrittenInput with path None).
 
     polys     : the generators: flint mpolys (fmpz, fmpq, nmod, fmpz_mod), sympy expressions / Polys, dicts
@@ -489,8 +496,17 @@ def format_input(polys, char: int, variables=None, *, guards=(), target=None, ke
     target    : Rabinowitsch target: adds the variable `zt` and the equation target*zt - 1; a unit ideal then says
                 that the target is in the radical of the generators (mod p: a CLAIM).
     aux_last  : put the guard / target variables after the others (default: first, so that `-e` can eliminate them).
+    guard_weight, target_weight: the exponent w of the Rabinowitsch variable in each guard row g*zg_i^w - 1 (target
+                row: target*zt^w - 1); default 1, which writes exactly the text of earlier versions.  w > 1 is the
+                Kummer substitution zg_i -> zg_i^w (K70: the guard weight; often a much cheaper F4 run).  It keeps
+                `[1]`, ideal membership and contractions of polynomials free of the guard variables, but not bases,
+                leading ideals or vdim (multiplied by w per guard): qslib/README.md, "Weighted inputs".  Never for solve
+                mode.  An integer in 1..32767; ValueError otherwise.
     The text is parsed again by the strict parser and compared with what was meant (RuntimeError on a mismatch,
     which would be a bug in this module)."""
+    for nm, w in (("guard_weight", guard_weight), ("target_weight", target_weight)):
+        if not isinstance(w, int) or isinstance(w, bool) or not 1 <= w <= MAX_EXPONENT:
+            raise ValueError("%s must be an integer in 1..%d: %r" % (nm, MAX_EXPONENT, w))
     if not isinstance(char, int) or isinstance(char, bool) or char < 0:
         raise ValueError("characteristic must be 0 or a prime: %r" % (char,))
     if char and (char >= INT32_LIMIT or not exact.is_prime(char)):
@@ -522,8 +538,8 @@ def format_input(polys, char: int, variables=None, *, guards=(), target=None, ke
     off = 0 if aux_last else len(aux)
     nfull = len(full)
 
-    def place(names, terms, auxname=None):
-        """terms over `names` -> reduced integer terms over `full` (times the auxiliary variable, minus 1)."""
+    def place(names, terms, auxname=None, auxweight=1):
+        """terms over `names` -> reduced integer terms over `full` (times the auxiliary variable^auxweight, minus 1)."""
         pos = [index.get(nm) for nm in names]
         ia = None if auxname is None else full.index(auxname)
         out = {}
@@ -535,7 +551,7 @@ def format_input(polys, char: int, variables=None, *, guards=(), target=None, ke
                         raise ValueError("variable %r is not among the declared variables" % names[j])
                     e[off + pos[j]] = ej
             if ia is not None:
-                e[ia] = 1
+                e[ia] = auxweight
             out[tuple(e)] = c
         red = _reduce(out, char)
         if auxname is not None:
@@ -553,10 +569,10 @@ def format_input(polys, char: int, variables=None, *, guards=(), target=None, ke
             else:
                 dropped_zero += 1
         elif kind == "guard":
-            final.append(place(names, terms, gnames[gi]))
+            final.append(place(names, terms, gnames[gi], guard_weight))
             gi += 1
         else:
-            final.append(place(names, terms, target_name))
+            final.append(place(names, terms, target_name, target_weight))
     if len(final) == len(aux):
         raise ValueError("every generator vanishes%s: nothing to write" % (" mod %d" % char if char else ""))
     used = [False] * nfull
@@ -1147,6 +1163,9 @@ class Run:
     probabilistic : True if probabilistic linear algebra (-l 42 / 44) was requested: then only a UNIT answer at a
                     prime above 2^15 is sound (rules: a non-unit answer with -l 44 is not)
     input_sha256  : sha256 of the input file as msolve was given it (None if it could not be read)
+    cpu_seconds   : user + system CPU time of the msolve process (all its threads), from the kernel's accounting at
+                    its exit (os.wait4); None if msolve was not started.  Also for a run killed at the timeout or
+                    the memory cap
     executable_path: the msolve binary, resolved (PATH lookup, symbolic links); None if it was not found
     version       : (property) msolve_version of that binary: '0.11.0', '0.11.0+dev' (a development build such as
                     master), None if unknown.  Probed on first use, once per binary file per process.
@@ -1167,6 +1186,7 @@ class Run:
     executable_path: str | None = None
     executable_id: tuple = dataclasses.field(default=(), repr=False, compare=False)   # (inode, size, mtime_ns)
     omp_wait_policy: str = ""
+    cpu_seconds: float | None = None
 
     @property
     def version(self):
@@ -1579,9 +1599,9 @@ def run_msolve(input_path, output_path=None, *, timeout: float, mode: str = "g2"
 
     wait_policy = os.environ.get("OMP_WAIT_POLICY") or "PASSIVE"
 
-    def record(answer, cmd=(), rc=None, timed_out=False, seconds=0.0, rss=None, tail="", rep=None):
+    def record(answer, cmd=(), rc=None, timed_out=False, seconds=0.0, rss=None, tail="", rep=None, cpu=None):
         return Run(answer, tuple(cmd), rc, timed_out, seconds, rss, rlimit, threads, output_path, tail, rep, prob,
-                   sha, exe_path, exe_id or (), wait_policy)
+                   sha, exe_path, exe_id or (), wait_policy, cpu)
 
     if os.path.exists(output_path):
         os.remove(output_path)
@@ -1707,7 +1727,254 @@ def run_msolve(input_path, output_path=None, *, timeout: float, mode: str = "g2"
         ans = _no(why, mode)
     else:
         ans = read_answer(output_path, mode)
-    return record(ans, cmd, rc, timed_out, seconds, int(ru.ru_maxrss), tail, rep)
+    return record(ans, cmd, rc, timed_out, seconds, int(ru.ru_maxrss), tail, rep, ru.ru_utime + ru.ru_stime)
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# F4 profile of an msolve -v 2 log
+# ---------------------------------------------------------------------------------------------------------------------
+
+_F4ROW = re.compile(r"\s*(\d+)\s+(\d+)\s+(\d+)\s+(\d+) x (\d+)\s+([\d.]+)%\s+(\d+) new\s+(\d+) zero\s+([\d.]+) \|"
+                    r"\s*([\d.]+)")
+_MARKER = "== segment"
+_MARKER_RE = re.compile(r"== segment (\d+):\s*(\S+)")
+_OVERALL = re.compile(r"msolve overall time\s+([\d.]+) sec \(elapsed\) / ([\d.]+) sec \(cpu\)")
+
+
+@dataclasses.dataclass
+class F4Segment:
+    """One segment of an msolve `-v 2` log, or the totals of several (F4Profile.totals()).
+
+    A segment is the part of the log after a marker line "== segment N: launch|restore on <host> <date>" (written by
+    the checkpointing driver swarm/M84/cluster/msolve_ckpt.sbatch: 'launch' starts F4 afresh, 'restore' continues the
+    F4 table of a DMTCP image and repeats the rounds between that image and the kill), or the part before any marker.
+    Fields: index N and kind ('launch', 'restore', the word as written; None for the part before any marker), the
+    marker text; the sums over the F4 rounds of the table (rounds; pairs selected; new elements; zero reductions; real
+    and CPU time, at the log's 0.01 s resolution); the highest degree of pairs selected (max_degree: the closing degree
+    of a finished run); the largest matrix (rows, cols, degree, the segment's F4 real time at that round; by
+    rows x cols); the pair list after the last round and its maximum; finished: msolve printed its final line
+    'msolve overall time' (whose elapsed and CPU seconds are kept); glued: the marker followed a cut log line on the
+    same line (the driver before 26 Nov; such a cut line is read as a round only if it is complete)."""
+    index: int | None = None
+    kind: str | None = None
+    marker: str = ""
+    rounds: int = 0
+    pairs_selected: int = 0
+    new: int = 0
+    zero: int = 0
+    f4_real: float = 0.0
+    f4_cpu: float = 0.0
+    max_degree: int = 0
+    largest: tuple | None = None
+    pairs_end: int = 0
+    pairs_max: int = 0
+    finished: bool = False
+    elapsed: float | None = None
+    cpu: float | None = None
+    glued: bool = False
+
+    def line(self) -> str:
+        """One line: '<rounds> rounds, <pairs> pairs selected, <new> new, <zero> zero reductions, F4 real <s> s, cpu
+        <s> s, max degree <d>' (the format of swarm/M88/cluster/f4prof.py's totals line)."""
+        return ("%d rounds, %d pairs selected, %d new, %d zero reductions, F4 real %.1f s, cpu %.1f s, max degree %d"
+                % (self.rounds, self.pairs_selected, self.new, self.zero, self.f4_real, self.f4_cpu, self.max_degree))
+
+
+@dataclasses.dataclass
+class F4Profile:
+    """The F4 profile of an msolve `-v 2` log (f4_profile): its segments (F4Segment, in log order), the rows of the
+    binned table (dicts: segment, t_end, rounds, dmin, dmax, sel, pairs_end, pairs_max, mat, new, zero), msolve's
+    closing lines (tail: 'Grobner basis has', 'No solution', 'reduce final basis', the TIMINGS and COMPUTATIONAL DATA
+    blocks), the bin width in seconds and the path (None for lines given directly).
+    current: the segments of the computation the log ends with (from its last fresh start on: the last 'launch', or
+    the part before any marker); totals(): their sums; finished: the last segment printed msolve's final times;
+    text(): the table as swarm/M88/cluster/f4prof.py prints it, with a line per segment."""
+    path: str | None
+    segments: list
+    bins: list
+    tail: list
+    bin_seconds: float
+
+    @property
+    def current(self) -> list:
+        """The segments of the computation the log ends with: from the last fresh start on (a 'launch' marker or the
+        part before any marker); a 'restore' continues the segment before it.  [] for a log without F4 rounds."""
+        start = 0
+        for i, s in enumerate(self.segments):
+            if s.kind != "restore":
+                start = i
+        return self.segments[start:]
+
+    @property
+    def finished(self) -> bool:
+        """True if the log's last segment printed msolve's final times ('msolve overall time')."""
+        return bool(self.segments) and self.segments[-1].finished
+
+    def totals(self) -> F4Segment:
+        """The current computation's totals as an F4Segment (index and kind of its first segment): sums of rounds,
+        pairs, new elements, zero reductions and F4 times over `current` (upper bounds when a restore is among them: it
+        repeats the rounds between its image and the kill), the highest degree, the largest matrix (its time is the
+        F4 real time since the fresh start), finished / elapsed / cpu of the last segment."""
+        cur = self.current
+        if not cur:
+            return F4Segment()
+        t = F4Segment(index=cur[0].index, kind=cur[0].kind, marker=cur[0].marker)
+        t0 = 0.0
+        for s in cur:
+            t.rounds += s.rounds
+            t.pairs_selected += s.pairs_selected
+            t.new += s.new
+            t.zero += s.zero
+            t.max_degree = max(t.max_degree, s.max_degree)
+            if s.largest and (t.largest is None or s.largest[0] * s.largest[1] > t.largest[0] * t.largest[1]):
+                t.largest = (s.largest[0], s.largest[1], s.largest[2], t0 + s.largest[3])
+            t0 += s.f4_real
+            t.f4_real += s.f4_real
+            t.f4_cpu += s.f4_cpu
+            t.glued = t.glued or s.glued
+        last = cur[-1]
+        t.pairs_end, t.pairs_max = last.pairs_end, max(s.pairs_max for s in cur)
+        t.finished, t.elapsed, t.cpu = last.finished, last.elapsed, last.cpu
+        return t
+
+    def text(self) -> str:
+        """The profile as text: the binned table (a new bin at every new maximal degree and at every segment), a line
+        per segment when there are markers, the totals of the current computation (the line 'totals: ...' in the
+        format of swarm/M88/cluster/f4prof.py), the largest matrix and msolve's closing lines."""
+        name = os.path.basename(self.path) if self.path else "the log"
+        out = ["F4 profile of %s (bins of %.0f s of F4 real time; a new bin at each new maximal degree and at each "
+               "segment)" % (name, self.bin_seconds),
+               "%9s %7s  %-7s %9s %9s %9s %19s %8s %8s" % ("t_real", "rounds", "deg", "sel", "pairs", "pairs_mx",
+                                                           "largest matrix", "new", "zero")]
+        seg = None
+        for b in self.bins:
+            if b["segment"] is not seg:
+                seg = b["segment"]
+                if seg.marker:
+                    out.append("# " + seg.marker)
+            out.append("%9.0f %7d  %3d-%-3d %9d %9d %9d %8d x %-8d %8d %8d" % (
+                b["t_end"], b["rounds"], b["dmin"], b["dmax"], b["sel"], b["pairs_end"], b["pairs_max"], b["mat"][0],
+                b["mat"][1], b["new"], b["zero"]))
+        marked = [s for s in self.segments if s.marker]
+        for s in marked:
+            out.append("segment %s (%s%s): %s%s%s" % (
+                s.index, s.kind, ", after a cut line" if s.glued else "", s.line(),
+                ", largest matrix %d x %d at degree %d" % s.largest[:3] if s.largest else "",
+                ", finished" if s.finished else ""))
+        t = self.totals()
+        cur = self.current
+        scope = ""
+        if marked:
+            scope = " (segments %s-%s: the last fresh start%s)" % (
+                cur[0].index, cur[-1].index, " and its restores; sums over restores repeat rounds" if len(cur) > 1
+                else "") if cur else ""
+        out.append("totals: %s%s" % (t.line(), scope))
+        if t.largest:
+            out.append("largest matrix: %d x %d at degree %d, F4 real time %.0f s" % t.largest)
+        out.extend(self.tail[:60])
+        return "\n".join(out)
+
+
+def f4_profile(log, bin_seconds: float = 1800.0) -> F4Profile:
+    """Read an msolve `-v 2` log (a path, or an iterable of lines) into an F4Profile.
+
+    Reads the F4 table's rows (degree, pairs selected, pair list, matrix rows x columns, density, new, zero, real and
+    CPU seconds of the round), the segment markers of the checkpointing driver ('== segment N: launch|restore ...')
+    anywhere in a line (a killed msolve leaves its block-buffered log cut inside a line, and the driver before 26 Nov
+    appended its marker to that cut line), msolve's closing lines and its final 'msolve overall time'.  Totals are kept
+    per segment, so that a fresh start is not added to the computation before it (F4Profile.totals()).  Bins of
+    `bin_seconds` of F4 real time (a new bin also at each new maximal degree and at each segment) for text().
+    Evidence level: a measurement (what the log says); the log's times have 0.01 s resolution per round.  Does NOT
+    check that the log belongs to one input or one command (the driver refuses another command in a directory), and a
+    cut last row may be read with a cut number."""
+    path = None
+    if isinstance(log, (str, os.PathLike)):
+        path = os.fspath(log)
+        with open(path, errors="replace") as fh:
+            lines = fh.read().split("\n")
+    else:
+        lines = log
+    segments, bins, tail = [], [], []
+    seg = F4Segment()
+    state = {"t": 0.0, "maxdeg": 0, "cur": None, "in_tail": False}
+
+    def close_bin():
+        if state["cur"] is not None:
+            bins.append(state["cur"])
+        state["cur"] = None
+
+    def add_row(m):
+        d, sel, pairs, r, c, _dens, new, zero, tr, tc = m.groups()
+        d, sel, pairs, r, c, new, zero, tr, tc = (int(d), int(sel), int(pairs), int(r), int(c), int(new), int(zero),
+                                                  float(tr), float(tc))
+        seg.rounds += 1
+        seg.pairs_selected += sel
+        seg.new += new
+        seg.zero += zero
+        seg.f4_real += tr
+        seg.f4_cpu += tc
+        seg.pairs_end = pairs
+        seg.pairs_max = max(seg.pairs_max, pairs)
+        if seg.largest is None or r * c > seg.largest[0] * seg.largest[1]:
+            seg.largest = (r, c, d, seg.f4_real)
+        seg.max_degree = max(seg.max_degree, d)
+        state["t"] += tr
+        newmax = d > state["maxdeg"]
+        state["maxdeg"] = max(state["maxdeg"], d)
+        cur = state["cur"]
+        if cur is None or newmax or state["t"] - cur["t_start"] >= bin_seconds:
+            close_bin()
+            cur = state["cur"] = dict(segment=seg, t_start=state["t"] - tr, t_end=0.0, rounds=0, dmin=d, dmax=d, sel=0,
+                                      pairs_end=0, pairs_max=0, mat=(0, 0), new=0, zero=0)
+        cur["t_end"] = state["t"]
+        cur["rounds"] += 1
+        cur["dmin"], cur["dmax"] = min(cur["dmin"], d), max(cur["dmax"], d)
+        cur["sel"] += sel
+        cur["pairs_end"], cur["pairs_max"] = pairs, max(cur["pairs_max"], pairs)
+        if r * c > cur["mat"][0] * cur["mat"][1]:
+            cur["mat"] = (r, c)
+        cur["new"] += new
+        cur["zero"] += zero
+
+    for raw in lines:
+        line = raw.rstrip("\n")
+        k = line.find(_MARKER)
+        if k >= 0:
+            prefix = line[:k]
+            m = _F4ROW.match(prefix)
+            if m and prefix[m.end():].strip() == "" and prefix[m.end():] != "":   # a complete row before the marker
+                add_row(m)
+            close_bin()
+            if seg.rounds or seg.finished or seg.marker:
+                segments.append(seg)
+            text = line[k:].strip()
+            mm = _MARKER_RE.match(text)
+            seg = F4Segment(index=int(mm.group(1)) if mm else None, kind=mm.group(2) if mm else None, marker=text,
+                            glued=bool(prefix.strip()))
+            if seg.kind != "restore":
+                state["t"], state["maxdeg"] = 0.0, 0
+            state["in_tail"] = False
+            continue
+        if "TIMINGS" in line or "COMPUTATIONAL DATA" in line:
+            state["in_tail"] = True
+        if state["in_tail"] or line.startswith("msolve overall time"):
+            if line.strip():
+                tail.append(line.rstrip())
+            m = _OVERALL.search(line)
+            if m:
+                seg.finished, seg.elapsed, seg.cpu = True, float(m.group(1)), float(m.group(2))
+                state["in_tail"] = False
+            continue
+        if line.startswith(("Grobner basis has", "No solution", "reduce final basis")):
+            tail.append(line.rstrip())
+            continue
+        m = _F4ROW.match(line)
+        if m:
+            add_row(m)
+    close_bin()
+    if seg.rounds or seg.finished or seg.marker:
+        segments.append(seg)
+    return F4Profile(path, segments, bins, tail, float(bin_seconds))
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -1770,6 +2037,86 @@ def _run_report(args) -> int:
     return 0
 
 
+def _parse_wspec(text):
+    """'v=k,w=m' -> {'v': k, 'w': m} (command line of `reweight`)."""
+    out = {}
+    for item in filter(None, (x.strip() for x in text.split(","))):
+        v, sep, k = item.partition("=")
+        if not sep or not k.strip().isdigit():
+            raise ValueError("--w takes v=k,... with positive integers k: %r" % item)
+        out[v.strip()] = int(k)
+    return out
+
+
+def _weights_report(args) -> int:
+    """`weights` subcommand: the weights read off, the guards, the unknowns' median weight and lambda*."""
+    from . import weights as W
+    try:
+        parsed, sha = W.read_input(args.file)
+    except (OSError, ValueError) as e:
+        print("cannot read %s: %s" % (args.file, e))
+        return 3
+    names = list(parsed.variables)
+    par = [v for v in args.par.split(",") if v]
+    try:
+        wts = W.read_weights(parsed)
+        found = W.guard_variables(parsed)
+        guards = found if args.guard is None else [g for g in args.guard.split(",") if g]
+        unk = W.unknown_variables(parsed, par, guards)
+        lam = W.lambda_star(parsed, par, guards)
+        med = W.median_unknown_weight(parsed, par, guards)
+    except ValueError as e:
+        print("refused: %s" % e)
+        return 3
+    print("%s: %d polynomials, %d variables, characteristic %s; sha256 %s" % (
+        args.file, len(parsed.polys), len(names), parsed.char, sha))
+    print("weights as written (gcd of the exponents): %s" % " ".join("%s:%d" % (v, wts[v]) for v in names))
+    print("parameters: %s" % (", ".join(par) or "(none)"))
+    if not found:
+        print("guards detected: none (no row z^d G - c with z in no other row)")
+    for g in found:
+        f = parsed.polys[g.row]
+        j = names.index(g.name)
+        pj = [names.index(v) for v in par]
+        print("guard detected: %s, row %d (0-based), weight %d; the row: %d terms, parameter degree %d, unknown "
+              "degree %d" % (g.name, g.row, g.weight, len(f), max(sum(e[i] for i in pj) for e in f),
+                             max(sum(x for i, x in enumerate(e) if i != j and i not in pj) for e in f)))
+    if args.guard is not None:
+        print("guards as given: %s" % ", ".join(guards))
+    print("unknowns: %s; median (low) weight %s" % (" ".join("%s:%d" % (v, wts[v]) for v in unk) or "(none)", med))
+    print("lambda* = %s (%.3g), set by rows %s%s; K = ceil(lambda*) = %d; lambda_c values %s" % (
+        lam.value, float(lam.value), list(lam.rows[:12]), " ..." if len(lam.rows) > 12 else "", lam.K,
+        sorted({str(x) for x in lam.per_row.values()}, key=Fraction)))
+    return 0
+
+
+def _reweight_report(args) -> int:
+    """`reweight` subcommand: write the Kummer image of an input and print both sha256."""
+    from . import weights as W
+    try:
+        wspec = _parse_wspec(args.w)
+        if not wspec and args.guards is None:
+            raise ValueError("nothing to do: give --w v=k,... and/or --guards g")
+        parsed, sha = W.read_input(args.file)
+        found = W.guard_variables(parsed)
+        info = W.reweight(args.file, args.out, wspec, guard_weight=args.guards)
+    except (OSError, ValueError) as e:
+        print("refused: %s" % e)
+        return 3
+    subst = ["%s -> %s^%d" % (v, v, k) for v, k in wspec.items()]
+    if args.guards is not None:
+        subst += ["%s^%d -> %s^%d (guard, row %d)" % (g.name, g.weight, g.name, args.guards, g.row) for g in found]
+    rep = lint_file(args.out)
+    print("in:  %s sha256 %s" % (args.file, sha))
+    print("out: %s sha256 %s (%d polynomials, %d bytes; lint %s)" % (args.out, info.sha256, info.n_polys, info.nbytes,
+                                                                     rep.summary()))
+    print("substitution: %s" % "; ".join(subst))
+    print("a [1], membership and contractions of polynomials free of %s are those of the input; bases, leading "
+          "ideals and vdim are the weighted ideal's (qslib/README.md, Weighted inputs)" % ", ".join(
+              sorted(set(wspec) | ({g.name for g in found} if args.guards is not None else set()))))
+    return 0 if rep.ok else 3
+
+
 def _main(argv=None) -> int:
     """lint FILE... : one line per file that is not clean, then a summary; exit status 1 if any file has an error.
     answer FILE [--mode M] : print the status of an msolve output; exit status 0 (unit or basis / solutions) or 3
@@ -1781,7 +2128,12 @@ def _main(argv=None) -> int:
     msolve cannot be run or may not run (a second line says why).
     which [--msolve EXE] : print the absolute path of the msolve that runs: the machine's master build with a pass of
     the master suite (or EXE if it has a pass or is the 0.11.0 release); exit status 3 and the reason otherwise.
-    suite [...] : the master suite, msolve master against 0.11.0 (qslib/msolve_suite.py; `suite -h`)."""
+    suite [...] : the master suite, msolve master against 0.11.0 (qslib/msolve_suite.py; `suite -h`).
+    weights FILE --par P1[,P2..] [--guard Z,..] : the weights as written, the guard rows, the unknowns' median weight
+    and lambda* (qslib/weights.py); exit status 3 if the file cannot be read or has lint errors.
+    reweight IN OUT [--w v=k,..] [--guards g] : write IN with v -> v^k and every detected guard at weight g; prints
+    both sha256 and the lint of OUT; exit status 3 if refused.
+    profile LOG [--bin S] : the F4 profile of an msolve -v 2 log (segments, totals, the largest matrix)."""
     import argparse
     ap = argparse.ArgumentParser(prog="python -m qslib.msolve", description=_main.__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -1817,6 +2169,18 @@ def _main(argv=None) -> int:
     pr.add_argument("--extra", default="", help="further msolve flags, as one string")
     pr.add_argument("--elim-drl", type=int, default=None, choices=[0, 1, 2],
                     help="msolve --elim-drl (development builds only; refused for 0.11.0)")
+    pwt = sub.add_parser("weights", help="weights as written, guard rows, median unknown weight, lambda*")
+    pwt.add_argument("file")
+    pwt.add_argument("--par", required=True, help="the parameters, comma-separated")
+    pwt.add_argument("--guard", default=None, help="the guard variables (default: those detected by their row)")
+    prw = sub.add_parser("reweight", help="write the Kummer image v -> v^k of an input")
+    prw.add_argument("file")
+    prw.add_argument("out")
+    prw.add_argument("--w", default="", help="v=k,...: multiply every exponent of v by k")
+    prw.add_argument("--guards", type=int, default=None, help="set every detected guard's exponent to this weight")
+    ppf = sub.add_parser("profile", help="the F4 profile of an msolve -v 2 log")
+    ppf.add_argument("log")
+    ppf.add_argument("--bin", type=float, default=1800.0, help="bin width, seconds of F4 real time")
     argv = sys.argv[1:] if argv is None else list(argv)
     if argv[:1] == ["suite"]:
         from . import msolve_suite
@@ -1844,6 +2208,18 @@ def _main(argv=None) -> int:
         return 0 if build and refused is None else 3
     if args.cmd == "run":
         return _run_report(args)
+    if args.cmd == "weights":
+        return _weights_report(args)
+    if args.cmd == "reweight":
+        return _reweight_report(args)
+    if args.cmd == "profile":
+        try:
+            prof = f4_profile(args.log, args.bin)
+        except OSError as e:
+            print("cannot read %s: %s" % (args.log, e.strerror))
+            return 3
+        print(prof.text())
+        return 0
     if args.cmd == "answer":
         a = read_answer(args.file, args.mode)
         if not a.ok:

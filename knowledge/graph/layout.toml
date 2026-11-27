@@ -1,4 +1,4 @@
-# Last updated 2026-11-26 20:16 by the I95 checker (Claude Opus 5.5)
+# Last updated 2026-11-26 21:42 by the referee of M105 (Claude Opus 5.5)
 # Layout of the overview rendered by `swarm/sw facts render` (sections, group order, group headings, header).
 # Groups not named here are rendered at the end of the section for the kind of their facts.
 
@@ -332,6 +332,7 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "1bc2b0bf",  # M41's census engines
   "7ec0b7a5",  # M60's weighted F4
   "f254848b",  # M104's Kummer re-weighting and line restriction (cal104.py, prof104.py)
+  "4a7cd524",  # qslib.weights and qslib.calibrate (Kummer re-weighting, guard weights, line restriction, the line check)
   "388e24d8",  # M40's engine
   "f54f8dbc",  # X37's chart B
 ]

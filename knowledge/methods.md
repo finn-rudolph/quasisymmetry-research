@@ -1,4 +1,4 @@
-Last updated 2026-11-26 20:16 by the I95 checker (Claude Opus 5.5)
+Last updated 2026-11-26 21:42 by the referee of M105 (Claude Opus 5.5)
 
 # Knowledge base: methods and tools
 
@@ -184,7 +184,7 @@ formats: `qslib/README.md`.
 - Reopen if: a count says "solutions exist" at the stage a campaign would target. Then test it on one line first (R11
   I89).
 
-### K70. Weighted F4 (Kummer substitution): weight the guards too, calibrate on lines, send planes at two guard weights
+### K70. Weighted F4 (Kummer substitution): weight the guards too (g = 4 by default), check the sign on a line
 - Lesson: msolve has only DRL. Substituting x -> y^w for any variable (unknowns, Rabinowitsch guard variables,
   parameters) gives F4 in a weighted order, and `[1]` is unchanged: K[y] is free over K[x], so J ∩ K[x] = I (a zero
   pulls back over the closure by taking w-th roots, guards included). Three choices: a covering vector for the
@@ -218,14 +218,24 @@ formats: `qslib/README.md`.
     size did not transfer: (i) 1.9-4.6x CPU on lines, 1.8-2.0x on the plane; (ii-a) 1.3-1.6x CPU and 3-6x memory on
     lines, 10-20x and 15x on the plane. The best g did not transfer either: (ii-a)'s lines put g = 8 1.15-1.24x ahead
     of g = 4, and the plane ran 3.2x faster at g = 4. On all three planes the best g tried was the median unknown
-    weight at the chosen scale ((i) at x2: g = 1, 2, 4 tried; (ii-a) at x2: 1, 4, 8; Z_0: 2 alone). Heuristic.
-  - **Calibration** (minutes): `cal104.py IN --par P1[,P2] --guard Z[,Z2] [--line random --line random] --pairs <the
-    plane's -m> [--write k,g]`. It computes lambda*, runs scales 1 and ceil(lambda*) at g = 1, then g = 1, 2, 4, 8
-    (doubled while the heaviest is best) at every scale within 15 % of the best, and picks the least CPU summed over
-    the lines. Calibrate on generic lines (a coordinate line can be far easier: Z_0's h = 3) and in the plane's msolve
-    mode (K60). Send the plane at g = the median unknown weight at the picked scale and, where the lines' pick
-    differs, at the pick as a twin. When the plane decides something, also send the previous weighting. When the size
-    of a gain matters, run the variants in one job (one node, as M104/P1): node models differ by 1.6x and more.
+    weight at the chosen scale ((i) at x2: g = 1, 2, 4 tried; (ii-a) at x2: 1, 4, 8; Z_0: 2 alone), on coarse grids;
+    on lines it was not (below). A fourth plane kept its line's sign: M93's nr2 k 3 (line 2.3x, plane 1.6x at g = 4;
+    M105). Heuristic.
+  - **Calibration** (minutes; qslib since M105): `python -m qslib.calibrate IN --par P1,P2[,P3..] --mode g2 --linalg
+    <the run's -l> --pairs <its -m>` runs g = 1 against g = 4 at the input's unknown weights on one generic line (any
+    number of parameters; `--lines 2` for two) in the run's own msolve mode (K60), and prints the CPU, memory, rounds
+    and largest matrix of each and a verdict (WEIGHTED / PLAIN / plain+twin / BOTH); `--grid` is cal104.py's grid of
+    scales and g = 1, 2, 4, 8; `--write` writes the full input at the chosen weight; `--print-cluster` the same check
+    as a cluster job. Inputs are reweighted with `python -m qslib.msolve reweight IN OUT --guards g` (SETS each guard's
+    exponent; `--w v=k` multiplies, as `prof104.py --rekummer`, whose files it reproduces byte for byte). Calibrate on
+    generic lines (a coordinate line can be far easier: Z_0's h = 3). **Which g to send:** g = 4 unless the line check
+    says g = 1. The median unknown weight is not a rule: on 26 Nov's units it missed in both directions (M93's g0 edge:
+    g = 1 best by 1.2x where the median is 3; X43's DRL units Bs, utT, vtT: g = 4 better by 1.9-2.2x where it is 1);
+    g = 4 was within 1.7x of the best on all 19 objects where it ran, g = 1 out of memory or 1.9-20x slower on ten
+    (`swarm/M105/PRIOR_ART.md` Sec. 5). A line where g = 1 wins still had g = 4's largest matrix 7.6x smaller (the g0
+    edge): for a memory-bound plane send both forms. The request rule is drafted in `swarm/M105/result.md` Sec. 6 (the
+    user decides). When the plane decides something, also send the previous weighting. When the size of a gain
+    matters, run the variants in one job (one node, as M104/P1): node models differ by 1.6x and more.
   - On the cluster, weighting decided planes that DRL had not:
     - (ii-a)'s chart AN (K18): 0.11.0 at x2 g1 23-37 h / 111 GB; master at x2 g1 6-7 h / 183-185 GB; x2 g4 21 min /
       12 GB.
@@ -247,20 +257,26 @@ formats: `qslib/README.md`.
   stage 11 (x1 g1, g4; x2 g1, g2, g4; M104/P1), Z_0 (x2 g2; M104/P2), (ii-a)'s chart AN (x2 g4, g8; M104/P3). Planes
   at g = 1: (ii-a)'s chart AN at x2 (M61/IIA10W, M84/MPLANE), Z_0 at x2 (M97/Z0W). Lines: Z_0 (h = 3 and a generic
   line), (i)'s h0 = 3 line, W11ALL's core line, (ii-a)'s chart AN (l1, l2), ET0 (s = 2 and a generic line), single runs
-  on 4 threads (ET0's generic line on 16). Not tried: g > 1 on a three-parameter run (R11 I93) and on ET0's plane
-  (R11 I94); a weighted parameter on a plane (on lines always worse). Singular is no substitute: on (i)'s h0 = 0
-  stage-11 lines, which msolve on the Kummer form decides in 2.4-6 s, `std` and `slimgb` in wp(level weights) without
-  the substitution, and `std` in dp on msolve's own input, gave no answer in 25-58 min (under 0.7 GB; I95 checker).
+  on 4 threads (ET0's generic line on 16). Three parameters (M105): the lines of M93's chart units nr2 k 3 and ni3 k 8
+  (g = 4 2.2-2.3x less CPU, largest matrix 3.8-9x smaller; the referee reproduced both, ni3 on a second line); nr2 k 3's
+  plane at zg^4 took 340 CPU s / 2.6 GB against the plain plane's 536 s / 5.2 GB on another node model (M93/GATE
+  30658145; a job-log reading). Not tried: g > 1 on the wall runs of R11 I93 and on ET0's plane (R11 I94); M93's g0
+  edge at zg^4 above 128G (R11 I100); a weighted parameter on a plane (on lines always worse). Singular is no
+  substitute: on (i)'s h0 = 0 stage-11 lines, which msolve on the Kummer form decides in 2.4-6 s, `std` and `slimgb`
+  in wp(level weights) without the substitution, and `std` in dp on msolve's own input, gave no answer in 25-58 min
+  (under 0.7 GB; I95 checker).
 - Evidence: soundness exact (algebra; ACCEPTED, re-derived by the referees of M60, M61, M97 and M104); runs CLAIM mod p;
   costs measured: single runs, P1 repeated at the second prime with the same ranking, P2 and P3 against baselines on
   other CPU models (`swarm/M104/REVIEW.md` verdicts 1-7). Source: `swarm/M60/result.md`, `REVIEW.md`;
   `swarm/M61/result.md`, `REVIEW.md` (verdicts 3, 4, 9); `swarm/M97/result.md`, `REVIEW.md`; `swarm/M104/result.md`,
-  `PRIOR_ART.md`, `REVIEW.md`; `rounds/R10/JOBS.md`, `rounds/R11/JOBS.md` (M61/IIA10W, M84/MPLANE, M97/Z0W, M88/W11ALL,
-  M104/P1, P2, P3, ETL); `swarm/M88/review/I95_CHECK.md`. Added 2026-11-19 by the referee of M60; rewritten
-  2026-11-25 by the referee of M61, 2026-11-26 by the referee of M97 and 2026-11-26 by the referee of M104; controls
-  and Singular 2026-11-26 by the I95 checker.
-- Reopen if: a plane where g = the median unknown weight loses against g = 1; a row or profile statistic that predicts
-  g (ET0 is the case to explain, R11 U41); a formulation removes the second parameter's cost (K65/K67).
+  `PRIOR_ART.md`, `REVIEW.md`; `swarm/M105/PRIOR_ART.md`, `result.md`, `REVIEW.md`; `rounds/R10/JOBS.md`,
+  `rounds/R11/JOBS.md` (M61/IIA10W, M84/MPLANE, M97/Z0W, M88/W11ALL, M104/P1, P2, P3, ETL, M93/GATE);
+  `swarm/M88/review/I95_CHECK.md`. Added 2026-11-19 by the referee of M60; rewritten 2026-11-25 by the referee of M61,
+  2026-11-26 by the referee of M97 and 2026-11-26 by the referee of M104; controls and Singular 2026-11-26 by the I95
+  checker; calibration (qslib, g = 4 by default) and three parameters 2026-11-26 by the referee of M105.
+- Reopen if: a plane whose line said WEIGHTED runs faster at g = 1, or one whose line said PLAIN runs faster at g = 4
+  (M93's s0 and ni3 pairs are the next tests); a row or profile statistic that predicts g (ET0 and M93's g0 edge are
+  the cases to explain, R11 U41); a formulation removes the second parameter's cost (K65/K67).
 
 ### K73. The degree of a curve without F4: Newton branches mod p and a relation finder
 - Lesson: Where F4 cannot solve a curve's plane sections, its size can still be measured: at a smooth F_p-point of a

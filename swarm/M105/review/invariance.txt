@@ -1,0 +1,10 @@
+start 11-26 21:32:05
+char 65521 trial 0: vdim 4 -> 24 (x2*g3) -> 16 (SET g2); I cap K[y] equal: y^4-24456*y^3+6132*y^2-26456*y-28065
+char 65521 trial 1: vdim 4 -> 24 (x2*g3) -> 16 (SET g2); I cap K[y] equal: y^4-2821*y^3+7470*y^2+17700*y+12659
+char 65521 trial 2: vdim 4 -> 24 (x2*g3) -> 16 (SET g2); I cap K[y] equal: y^4-8503*y^3-18779*y^2-16526*y-23912
+char 0 trial 0: vdim 4 -> 24 (x2*g3) -> 16 (SET g2); I cap K[y] equal: 529*y^4+756*y^3-1954*y^2+4797*y-127
+char 0 trial 1: vdim 4 -> 24 (x2*g3) -> 16 (SET g2); I cap K[y] equal: 46208*y^4+11913*y^3-32205*y^2+70448*y-26852
+char 0 trial 2: vdim 4 -> 24 (x2*g3) -> 16 (SET g2); I cap K[y] equal: 31487*y^4+1539*y^3+57159*y^2+3664*y+28720
+[1] through the guard: unchanged at g = 1, 2, 3, 5 (Singular std)
+membership of guard-free polynomials over Q: unchanged at g = 3 (6 polynomials)
+rc=0 end 11-26 21:32:09

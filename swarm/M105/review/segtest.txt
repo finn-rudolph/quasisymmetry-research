@@ -1,0 +1,20 @@
+start 11-26 21:32:09
+Bs_L0_k1_g1.log              rows   129 cut at row    46: new parser 129 rounds (= full run); f4prof.py 175 (adds the killed segment); restore sum 131
+Bs_L0_k1_g4.log              rows   282 cut at row    29: new parser 282 rounds (= full run); f4prof.py 311 (adds the killed segment); restore sum 283
+Z2_L0_k1_g1.log              rows    93 cut at row    17: new parser 93 rounds (= full run); f4prof.py 110 (adds the killed segment); restore sum 94
+Z2_L0_k1_g4.log              rows   192 cut at row    19: new parser 192 rounds (= full run); f4prof.py 211 (adds the killed segment); restore sum 196
+a2vwt_L0_k1_g1.log           rows   109 cut at row     9: new parser 109 rounds (= full run); f4prof.py 118 (adds the killed segment); restore sum 111
+a2vwt_L0_k1_g4.log           rows   449 cut at row   219: new parser 449 rounds (= full run); f4prof.py 668 (adds the killed segment); restore sum 453
+g0e_L0_k1_g1.log             rows  1613 cut at row   190: new parser 1613 rounds (= full run); f4prof.py 1803 (adds the killed segment); restore sum 1615
+g0e_L0_k1_g2.log             rows  4974 cut at row   489: new parser 4974 rounds (= full run); f4prof.py 5463 (adds the killed segment); restore sum 4979
+g0e_L0_k1_g3.log             rows  6294 cut at row  1833: new parser 6294 rounds (= full run); f4prof.py 8127 (adds the killed segment); restore sum 6299
+g0e_L0_k1_g4.log             rows  5017 cut at row  4732: new parser 5017 rounds (= full run); f4prof.py 9749 (adds the killed segment); restore sum 5019
+g0e_L0_k1_g8.log             rows  7046 cut at row   411: new parser 7046 rounds (= full run); f4prof.py 7457 (adds the killed segment); restore sum 7051
+s0e_L0_k1_g1.log             rows   735 cut at row   575: new parser 735 rounds (= full run); f4prof.py 1310 (adds the killed segment); restore sum 738
+s0e_L0_k1_g4.log             rows  2232 cut at row  1721: new parser 2232 rounds (= full run); f4prof.py 3953 (adds the killed segment); restore sum 2233
+utT_L0_k1_g1.log             rows   245 cut at row    35: new parser 245 rounds (= full run); f4prof.py 280 (adds the killed segment); restore sum 248
+utT_L0_k1_g4.log             rows   594 cut at row   578: new parser 594 rounds (= full run); f4prof.py 1172 (adds the killed segment); restore sum 599
+vtT_L0_k1_g1.log             rows   216 cut at row   153: new parser 216 rounds (= full run); f4prof.py 369 (adds the killed segment); restore sum 220
+vtT_L0_k1_g4.log             rows   680 cut at row   386: new parser 680 rounds (= full run); f4prof.py 1066 (adds the killed segment); restore sum 681
+OK
+rc=0 end 11-26 21:32:11

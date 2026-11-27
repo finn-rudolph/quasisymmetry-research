@@ -1,4 +1,4 @@
-Last updated 2026-11-26 20:16 by the I95 checker (Claude Opus 5.5)
+Last updated 2026-11-26 21:42 by the referee of M105 (Claude Opus 5.5)
 
 # Knowledge base: index (read by every agent at start)
 
@@ -306,9 +306,10 @@ superseded them, the commit that still holds the text); every index line states 
 - K70 [msolve][GB] Weighted F4 by Kummer substitution (sound for any variable, guards included): decided planes DRL
   could not ((ii-a)'s chart AN, Z_0) and W11ALL (three parameters). Weight the guard variables too: on three planes a
   guard weight g of 2-4 cut memory 1.4-15x and CPU 1.8-20x, partly a node factor ((ii-a): 21 min / 12 GB against 7 h /
-  184 GB); ET0's lines the exception. Lines give the sign, not the size or the best g: calibrate scale and g on two
-  lines (`cal104.py`), send the plane at g = the median unknown weight and at the lines' pick; same-job pairs when a
-  gain's size matters; solve mode and non-unit controls (vdim x prod w: run them in DRL) not helped.
+  184 GB); ET0's and M93's g0-edge lines the exceptions. Lines give the sign, not the size or the best g: g = 4 by
+  default, overruled by the line check `python -m qslib.calibrate` (g = 1 against 4 on a generic line in the run's
+  mode, any number of parameters; the median unknown weight is no rule, M105); same-job pairs when a gain's size
+  matters; solve mode and non-unit controls (vdim x prod w: run them in DRL) not helped.
 - K72 [AX][GB] Is a special-parameter jet a limit of regular ones? Bound the local generators (syzygy: 37 at stage 9,
   g0 != 0) and compare dimensions: an expected-dimensional crossing locus hides no condition, smooth or not; ask it of
   the total family, not a frozen slice (they differ on h0 = 0); do not saturate; for limits of images use the bounded

@@ -1,4 +1,4 @@
-Last updated 2026-11-26 20:16 by the I95 checker (Claude Opus 5.5)
+Last updated 2026-11-26 21:42 by the referee of M105 (Claude Opus 5.5)
 
 # Knowledge base: ledger of attempts per open statement
 
@@ -362,6 +362,15 @@ by that explicit set ([[30948700|Theorem 1, container form: (AX)(i) replaced by 
   input. Weighted E_T line unfinished at 2.6 GB (seven weightings) and 4.5 GB (three). Scope: M70's kernel form on
   the s-line (3, 7, t) mod 65521, one engine; the planes argued, not run. Left: R11 I98 (p-adic reading of 319e2825
   at M93's g0-edge, conditional). K63; `swarm/X42/PRIOR_ART.md`, `REVIEW.md`.
+- M105 (round 11, Opus; target lane, infrastructure; the user, 26 Nov: guard weights by default): the guard-weight
+  line check for M93's gate units of the three-parameter lift (and X43's PLANEBOUND units), with a library tool
+  ([[4a7cd524|qslib.weights and qslib.calibrate (Kummer re-weighting, guard weights, line restriction, the line
+  check)]]). Outcome (exact -g 2 at 65521, one generic line, 4 threads): nr2 k 3 and ni3 k 8 (three parameters) run
+  2.2-2.3x faster at g = 4, largest matrix 3.8-9x smaller (the referee reproduced both, ni3 on a second line); the g0
+  edge's line 1.2x faster at g = 1 with a 7.6x smaller matrix at g = 4; s0 k 8's line exceeds 3.5 GB at both
+  weights. nr2 k 3's plane at zg^4 then took 1.6x less CPU and half the memory of the plain one (30658145, job log).
+  Stopped: deliverables met; calibration only, nothing decided. Scope: costs on lines, single runs. Left: the g0 edge
+  at zg^4 above 128G (R11 I100), CALM93, CALX43, the s0 and ni3 plane pairs. K70; `swarm/M105/result.md`, `REVIEW.md`.
 - Guard locus h0 = 0: AXh0 (M27, ran in round 7, stage 10, 65521): no answer in 22 h at 70 GB; M31 H9 (stage 9 on
   h0 = 0, 65521 only): H9i timeout at 5 h 33 min, 68 GB, the (ii-a) parts OOM-killed at 128 GB; M51's h0 = 0 core (41
   equations in 12 unknowns): degree-12 wall at 3 GB; census only (M41); M64's count: functions from stage 7, stage 9
