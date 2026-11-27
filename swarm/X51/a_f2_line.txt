@@ -1,0 +1,9 @@
+normal e3_2 z degree 1
+normal e3_3 z degree 1
+normal e4_4 z degree 1
+modular tangent and boundary verified 18 rows; R terms 24
+distinct rows 14 selected 10
+quadratic inputs 122 terms [46, 54, 70, 70, 52, 52, 52, 58, 60, 60, 60, 66, 78, 78, 60, 78, 82, 78, 82, 86, 57, 57, 76, 80, 82, 86, 82, 86, 90, 63, 63, 63, 69, 63, 84, 84, 63, 84, 88, 84, 88, 92, 63, 60, 90, 90, 63, 90, 94, 90, 94, 98, 63, 84, 84, 90, 90, 94, 94, 98, 102, 98, 78, 148, 148, 158, 166, 86, 86, 86, 94, 164, 164, 164, 164, 164, 172, 180, 174, 174, 182, 174, 190, 182, 182, 190, 198, 190, 170, 178, 170, 178, 186, 174, 86, 186, 186, 186, 194, 186, 194, 202, 186, 186, 194, 186, 194, 202, 202, 186, 186, 174, 182, 186, 194, 202, 190, 186, 186, 194, 174, 202] guard terms 52
+input 3c924844d5f656682d25d4a0e48335952dc822c9c1b9cefa93e3cab1bf435dbb
+UNIT (g2, 1 elements); input sha256 3c924844d5f65668; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.1 s; peak 0.10 GB
+unit True dimension/length 0

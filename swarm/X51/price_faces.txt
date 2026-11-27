@@ -1,6 +1,6 @@
 evencore_q.pkl sha256 95c0ce3f677f93739a57ad8e6a8cae7240fb2a99b146c827d0e95e39e59adf87
 EC9 ['e3_1', 'e3_2', 'e3_3', 'e4_2', 'e4_4']
-EC9_B_specialized OK; script sha256 72c23f34717faec9; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.39 GB
+EC9_B_specialized OK; script sha256 72c23f34717faec9; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.39 GB
 component 1 dimension 3 rows 2
 e4_4
 e3_2
@@ -48,6 +48,18 @@ QSLIB_VALUE_BEGIN components
 1
 QSLIB_VALUE_END components
 QSLIB_END_1da4e69098f469ed
+EC9_E_hinf_joint OK; script sha256 548ae7c424762e2f; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.39 GB
+component 1 dimension 2 rows 3
+e4_4+30954
+e3_3
+e3_2-30954
+QSLIB_VALUE_BEGIN dimension
+2
+QSLIB_VALUE_END dimension
+QSLIB_VALUE_BEGIN components
+1
+QSLIB_VALUE_END components
+QSLIB_END_d0a082dc51f8049e
 core3_65521.pkl sha256 dec1e436951882e006822408ee4045465c60c2be78ffbb21aaea46ec78786c68
 W11 ['s1v', 'nr2', 'nr3', 'ni2', 'ni3']
 W11_B_specialized OK; script sha256 6dc22bd3a37d2bee; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 1.32 GB
@@ -92,6 +104,109 @@ QSLIB_VALUE_BEGIN components
 QSLIB_VALUE_END components
 QSLIB_END_148e06bdc211751a
 F-end test point (1, 0, 0, 65520, 38980) violated rows 0
+F-end chart s1v ranks top, +tau, +tau+g [0, 0, 0]
+F-end chart ni2 ranks top, +tau, +tau+g [0, 0, 0]
+F-end chart ni3 ranks top, +tau, +tau+g [0, 0, 0]
+W11_B_chart_s1v OK; script sha256 ab453577b1fce093; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 1.32 GB
+component 1 dimension 2 rows 5
+s1v-1
+nr2*ni2+nr2+14243*nr3
+nr2*nr3+21840*ni2^2-21841*ni2+21840
+nr2^2+26588*ni2+26588
+ni2^3-22792*nr3^2+3*ni2^2+3*ni2+1
+component 2 dimension 1 rows 4
+ni2+5782
+nr3
+s1v-1
+nr2^2-14888
+QSLIB_VALUE_BEGIN dimension
+2
+QSLIB_VALUE_END dimension
+QSLIB_VALUE_BEGIN components
+2
+QSLIB_VALUE_END components
+QSLIB_END_6eebe893e69c72b3
+W11_B_chart_nr2 OK; script sha256 88ac99ad87a124ef; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 1.32 GB
+component 1 dimension 2 rows 3
+nr3+25332
+nr2-1
+s1v+ni2+20471
+component 2 dimension 1 rows 4
+ni2+10501
+nr3
+nr2-1
+s1v-3798
+component 3 dimension 1 rows 4
+ni2
+nr3
+nr2-1
+s1v
+QSLIB_VALUE_BEGIN dimension
+2
+QSLIB_VALUE_END dimension
+QSLIB_VALUE_BEGIN components
+3
+QSLIB_VALUE_END components
+QSLIB_END_e75d03988f6be6f3
+W11_B_chart_nr3 OK; script sha256 35e82cfb616c3b32; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 1.32 GB
+component 1 dimension 2 rows 4
+nr3-1
+nr2^2+26588*s1v+26588*ni2
+s1v*nr2+nr2*ni2+14243
+s1v^2+2*s1v*ni2+ni2^2-3*nr2
+QSLIB_VALUE_BEGIN dimension
+2
+QSLIB_VALUE_END dimension
+QSLIB_VALUE_BEGIN components
+1
+QSLIB_VALUE_END components
+QSLIB_END_95a6ed534dbbd52e
+W11_B_chart_ni2 OK; script sha256 f89fd993c617e568; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 1.32 GB
+component 1 dimension 1 rows 4
+ni2-1
+nr3
+nr2+5785
+s1v-10482
+component 2 dimension 1 rows 4
+ni2-1
+nr3
+nr2-5785
+s1v-10482
+component 3 dimension 2 rows 4
+ni2-1
+nr2^2+26588*s1v+26588
+s1v*nr2+nr2+14243*nr3
+s1v^2-3*nr2*nr3+2*s1v+1
+QSLIB_VALUE_BEGIN dimension
+2
+QSLIB_VALUE_END dimension
+QSLIB_VALUE_BEGIN components
+3
+QSLIB_VALUE_END components
+QSLIB_END_504fdef9e5989cbc
+W11_B_chart_ni3 OK; script sha256 3bdacd77723b7c22; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 1.32 GB
+component 1 dimension 1 rows 4
+ni3-1
+ni2
+nr3
+s1v
+component 2 dimension 2 rows 4
+ni3-1
+nr2^2+26588*s1v+26588*ni2
+s1v*nr2+nr2*ni2+14243*nr3
+s1v^2-3*nr2*nr3+2*s1v*ni2+ni2^2
+component 3 dimension 1 rows 4
+ni3-1
+nr3
+s1v-10482*ni2
+nr2^2+15006*ni2
+QSLIB_VALUE_BEGIN dimension
+2
+QSLIB_VALUE_END dimension
+QSLIB_VALUE_BEGIN components
+3
+QSLIB_VALUE_END components
+QSLIB_END_611dde48ce67af19
 W11_C2b OK; script sha256 e7078f912b5bc044; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 1.32 GB
 component 1 dimension 4 rows 1
 nr2
@@ -124,3 +239,15 @@ QSLIB_VALUE_BEGIN components
 1
 QSLIB_VALUE_END components
 QSLIB_END_a80db247846edae9
+W11_E_hinf_joint OK; script sha256 06677584287805e9; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 1.32 GB
+component 1 dimension 2 rows 3
+nr3-ni2+3613
+nr2+3613
+s1v+ni2+30954
+QSLIB_VALUE_BEGIN dimension
+2
+QSLIB_VALUE_END dimension
+QSLIB_VALUE_BEGIN components
+1
+QSLIB_VALUE_END components
+QSLIB_END_88136e21d6ecfa84

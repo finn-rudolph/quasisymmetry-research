@@ -1,0 +1,10 @@
+q compensated columns ['e7_5', 'e7_3', 'e7_2', 'e7_0', 'e8_1', 'e8_4', 'e8_3', 'e7_1']
+exact at_h q slope F1 0
+exact at_h q slope F2 0
+exact at_h q slope F3 0
+columns ['e6_3', 'e6_5', 'e6_1', 'e7_2', 'e7_3', 'e8_1', 'e8_4', 'e8_3', 'e6_0', 'e6_4', 'e7_0', 'V', 'U', 'hEta']
+unit pivots [((7, (2, 1, 0)), 0), ((7, (0, 3, 0)), 1), ((8, (1, 2, 1)), 8), ((8, (3, 0, 1)), 12), ((8, (1, 3, 0)), 4), ((9, (0, 2, 3)), 2), ((9, (0, 3, 2)), 9), ((8, (3, 1, 0)), 3), ((9, (2, 2, 1)), 10), ('F2', 13), ((9, (2, 3, 0)), 6), ((9, (4, 1, 0)), 7), ((9, (0, 5, 0)), 5), ((9, (4, 0, 1)), 11)] remaining cols []
+reduce_ff: 5 equations in ['ps']; terms [3, 4, 2, 4, 5]; degrees [4, 6, 2, 6, 8]; eliminated 12 (5 constant, 7 unit, 0 parameter pivots) (0.0s)
+input 63c193409f4e4dc8644c3638a9ddc39f5ba7ffe1feee6ddff9e0c5d738d9043e
+UNIT (g2, 1 elements); input sha256 63c193409f4e4dc8; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.25 GB
+unit True vdim 0

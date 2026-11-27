@@ -4,7 +4,7 @@ from pathlib import Path
 import hashlib
 import pickle
 
-from flint import nmod_mpoly_ctx
+from flint import nmod_mpoly_ctx, nmod_mat
 from qslib import singular
 
 LANE = Path(__file__).resolve().parent
@@ -91,6 +91,24 @@ for(i=1;i<=size(qq);i++){
         print("F-end test point", point, "violated rows", failed, flush=True)
 
 
+def first_columns(ctx,rows,weights,point):
+    coefficients=[]
+    for f in rows:
+        top=max(sum(a*b for a,b in zip(e,weights)) for e in f.monoms())
+        top_form=ctx.from_dict({e:c for e,c in f.to_dict().items() if sum(a*b for a,b in zip(e,weights))==top})
+        next_form=ctx.from_dict({e:c for e,c in f.to_dict().items() if sum(a*b for a,b in zip(e,weights))==top-1})
+        get=lambda a:int(a(*point,H,0,S))
+        coefficients.append([*[get(top_form.derivative(j)) for j in range(5)],get(next_form),get(top_form.derivative(6))])
+    for j in range(5):
+        if not point[j]:
+            continue
+        boundary=[row[:j]+row[j+1:5] for row in coefficients]
+        transverse=[row+[c[5]] for row,c in zip(boundary,coefficients)]
+        both=[row+[c[6]] for row,c in zip(transverse,coefficients)]
+        print("F-end chart",ctx.names()[j],"ranks top, +tau, +tau+g",
+              [nmod_mat(m,P).rank() for m in (boundary,transverse,both)],flush=True)
+
+
 def main():
     p = LANE.parent
     models = {"EC9": p/"M79/scratch/tmp/evencore_q.pkl",
@@ -108,6 +126,9 @@ def main():
         report(name+"_B_specialized",ctx,f,point)
         if name=="W11":
             report(name+"_B_weighted_then_specialized",ctx,boundary(ctx,rows,w,(H,0,S),True),point)
+            first_columns(ctx,[a for f in rows if (a:=f.compose(*ctx.gens()[:5],ctx.constant(H),ctx.gen(6),ctx.constant(S)))],w,point)
+            for j in range(5):
+                report(name+"_B_chart_"+core[j],ctx,f,chart=j)
         report(name+"_C2b",ctx,boundary(ctx,rows,w,(0,0,S)))
         report(name+"_D",ctx,finite_face(ctx,rows,H,0))
         # h -> infinity, g -> 0, s fixed and finite jet. Clear h by the
@@ -118,6 +139,9 @@ def main():
         tips=[value.compose(*ctx.gens()[:5],ctx.constant(1),zero,ctx.constant(S))
               for value in tips]
         report(name+"_E_hinf",ctx,tips)
+        joint=boundary(ctx,f,(*w,1,0,0),(None,0,S),True)
+        joint=[value.compose(*ctx.gens()[:5],ctx.constant(1),zero,ctx.constant(S)) for value in joint]
+        report(name+"_E_hinf_joint",ctx,joint)
 
 
 if __name__=="__main__":

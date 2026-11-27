@@ -1,0 +1,10 @@
+d 3 /8, h 44909 normal rows 18
+sample 7 11 17 rank 4
+sample 1 3 4 rank 4
+sample 17 1 23 rank 4
+selected nonzero rank minors 0
+d 3 /8, h 20612 normal rows 18
+sample 7 11 17 rank 4
+sample 1 3 4 rank 4
+sample 17 1 23 rank 4
+selected nonzero rank minors 0

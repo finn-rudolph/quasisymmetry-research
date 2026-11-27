@@ -1,0 +1,15 @@
+q compensated columns ['e7_5', 'e7_3', 'e7_2', 'e7_0', 'e8_1', 'e8_4', 'e8_3', 'e7_1']
+exact at_h q slope F1 0
+exact at_h q slope F2 0
+exact at_h q slope F3 0
+gEta face entries [('F4', '64081*ps')]
+ordinary d 42 kappa 6076 short/V/U/hEta/gEta/lEta ranks [11, 12, 13, 14, 15, 15] undivided rank 14
+L d 42 kappa 6076 short/V/U/hEta/gEta/lEta ranks [11, 12, 13, 14, 15, 15] undivided rank 13
+0 d 0 kappa 0 short/V/U/hEta/gEta/lEta ranks [11, 12, 13, 14, 15, 15] undivided rank 14
+0L d 0 kappa 0 short/V/U/hEta/gEta/lEta ranks [11, 12, 13, 14, 15, 15] undivided rank 13
+1/8 d 57331 kappa 0 short/V/U/hEta/gEta/lEta ranks [11, 12, 13, 14, 15, 15] undivided rank 14
+1/8L d 57331 kappa 0 short/V/U/hEta/gEta/lEta ranks [11, 12, 13, 14, 15, 15] undivided rank 13
+1/24 d 62791 kappa 134 short/V/U/hEta/gEta/lEta ranks [11, 12, 13, 14, 15, 15] undivided rank 14
+1/24L d 62791 kappa 134 short/V/U/hEta/gEta/lEta ranks [11, 12, 13, 14, 15, 15] undivided rank 13
+1/32 d 30713 kappa 61539 short/V/U/hEta/gEta/lEta ranks [11, 12, 13, 14, 15, 15] undivided rank 14
+1/32L d 30713 kappa 61539 short/V/U/hEta/gEta/lEta ranks [11, 12, 13, 14, 15, 15] undivided rank 13

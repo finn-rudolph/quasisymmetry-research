@@ -1,0 +1,9 @@
+q compensated columns ['e7_5', 'e7_3', 'e7_2', 'e7_0', 'e8_1', 'e8_4', 'e8_3', 'e7_1']
+exact at_h q slope F1 0
+exact at_h q slope F2 0
+exact at_h q slope F3 0
+columns ['e6_3', 'e6_5', 'e6_1', 'e7_2', 'e7_3', 'e8_1', 'e8_4', 'e8_3', 'e6_0', 'e6_4', 'e7_0', 'V', 'U', 'hEta']
+unit pivots [((7, (2, 1, 0)), 0), ((7, (0, 3, 0)), 1), ((8, (1, 2, 1)), 8), ((8, (3, 0, 1)), 12), ((8, (1, 3, 0)), 4), ((9, (0, 3, 2)), 13), ((8, (3, 1, 0)), 3), ((9, (2, 2, 1)), 10), ((9, (2, 3, 0)), 6), ((9, (4, 1, 0)), 7), ((9, (0, 5, 0)), 5), ((9, (4, 0, 1)), 11)] remaining cols ['e6_1', 'e6_4']
+reduce_ff: 14 equations in ['e3_1', 'e3_2', 'e3_3', 'e4_2', 'e4_3', 'e4_4', 'e5_1', 'e5_3', 'e5_4', 'ps', 'e6_1', 'e6_4']; terms [27, 55, 11, 89, 58, 281, 532, 164, 119, 186, 113, 360, 409, 416]; degrees [7, 8, 5, 10, 8, 14, 15, 12, 10, 12, 10, 14, 15, 14]; eliminated 5 (2 constant, 3 unit, 0 parameter pivots) (0.1s)
+input 085af4b091250a2dfed0813f6e89479eb14bb440a864366af7f171cc17b161aa
+NO ANSWER (killed by signal 11 (SIGSEGV)); input sha256 085af4b091250a2d; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 94.9 s; peak 1.80 GB

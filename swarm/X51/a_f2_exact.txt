@@ -1,0 +1,23 @@
+normal e3_2 z degree 1
+normal e3_3 z degree 1
+normal e4_4 z degree 1
+exact tangent and boundary verified 18 rows; R terms 24
+remaining normals 3
+row sizes (7, (2, 0, 1)) [17, 29, 8, 89]
+row sizes (8, (1, 3, 0)) [31, 47, 15, 132]
+row sizes (8, (1, 0, 3)) [17, 29, 8, 89]
+row sizes (9, (0, 3, 2)) [69, 96, 39, 236]
+row sizes (9, (0, 2, 3)) [40, 57, 20, 156]
+row sizes (9, (0, 1, 4)) [36, 53, 19, 144]
+row sizes F1 [73, 104, 41, 243]
+row sizes F2 [91, 124, 52, 284]
+row sizes F3 [87, 119, 51, 273]
+row sizes F4 [132, 173, 82, 378]
+row sizes gT-UP5 [0, 0, 0, 0]
+row sizes P5 [6, 11, 2, 37]
+row sizes amp [17, 29, 8, 89]
+row sizes EC9_0 [0, 0, 0, 0]
+row sizes EC9_1 [32, 44, 17, 120]
+row sizes EC9_2 [48, 67, 30, 180]
+row sizes EC9_3 [22, 31, 13, 92]
+row sizes EC9_4 [13, 19, 6, 67]

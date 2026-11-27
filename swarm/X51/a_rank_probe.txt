@@ -1,0 +1,9 @@
+normal e3_2 z degree 1
+normal e3_3 z degree 1
+normal e4_4 z degree 1
+modular tangent and boundary verified 18 rows; R terms 24
+F rank divisor (3, 7, 43681, 56161, 11, 24620) tangent [35695, 48279, 44050, 0] J, [J|Z], [J|Z|Q] 2 3 4
+F rank divisor (1, 2, 1, 32761, 3, 60554) tangent [46425, 429, 22804, 0] J, [J|Z], [J|Z|Q] 2 3 4
+F rank divisor (17, 11, 42396, 11913, 1, 57336) tangent [6377, 184, 59606, 0] J, [J|Z], [J|Z|Q] 2 3 4
+F rank divisor (3, 7, 43681, 56161, 19, 51174) tangent [56552, 30783, 44029, 0] J, [J|Z], [J|Z|Q] 2 3 4
+F rank divisor (3, 7, 43681, 56161, 1, 6192) tangent [26004, 4628, 27696, 0] J, [J|Z], [J|Z|Q] 2 3 4
