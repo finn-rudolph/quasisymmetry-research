@@ -1,0 +1,20 @@
+OK   Bs source = hashes.txt: 137178764f833780
+OK   Bs reweight(guard_weight=4) = X43 Bs_cert_g4.ms: b0991d608b7f2509
+OK   Bs restrict_to_line(seed 104) = cal104 line ((62912, 57139), (1281, 12968)): ab901950b71b9233
+OK   utT source = hashes.txt: a8126a1c5ede24eb
+OK   utT reweight(guard_weight=4) = X43 utT_cert_g4.ms: 361b28ad9a68c30a
+OK   utT restrict_to_line(seed 104) = cal104 line ((62912, 57139), (1281, 12968)): 7826021c58b023ef
+OK   vtT source = hashes.txt: ea8594d7570ca025
+OK   vtT reweight(guard_weight=4) = X43 vtT_cert_g4.ms: e23f8503b8164987
+OK   vtT restrict_to_line(seed 104) = cal104 line ((62912, 57139), (1281, 12968)): 8469c1a2224be53e
+OK   Z2 source = hashes.txt: 1ba1ec8fc3d10227
+OK   Z2 reweight(guard_weight=4) = X43 Z2_cert_g4.ms: 5d95b44cff950d74
+OK   Z2 restrict_to_line(seed 104) = cal104 line ((62912, 57139), (1281, 12968)): d8894e0373bc83ad
+OK   Z2P source = hashes.txt: 0849528f81bf3f32
+OK   Z2P reweight(guard_weight=4) = X43 Z2P_cert_g4.ms: 6fee2f853830c1c1
+OK   a2vwt source = hashes.txt: e01dcf1e305ee114
+OK   a2vwt reweight(guard_weight=4) = X43 a2vwt_cert_g4.ms: bf314d57318434bd
+OK   a2vwt restrict_to_line(seed 104) = cal104 line ((62912, 57139), (1281, 12968)): ffab83601915ec35
+OK   nr3wt source = hashes.txt: 8fa981e1904a47ea
+OK   nr3wt reweight(guard_weight=4) = X43 nr3wt_cert_g4.ms: 82686249dd466e2b
+0 DIFF

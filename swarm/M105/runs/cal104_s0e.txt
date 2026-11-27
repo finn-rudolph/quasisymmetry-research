@@ -1,0 +1,5 @@
+== s0e (reference for the new tool): cal104.py swarm/M105/scratch/m93/unitedge_s0_k8.ms --par t,u --guard zg --line random --guards 1,4 --no-extend --scales 1 --mode g2 --linalg 2 --pairs 0 --slack 3 --cap 3.5 --timeout 1200 (SW_MEM_GB=5; started 11-26 20:27)
+unitedge_s0_k8.ms: 54 equations, prime 65521; unknowns (weight read off) s1v:3 nr2:2 nr3:4 ni2:3 ni3:5 v:1; parameters ['t', 'u']; guards ['zg']
+lambda* = 1 (1), set by equation(s) [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51]; lambda_c distribution ['0', '1']; K = ceil(lambda*) = 1
+guard row 52: guard degree 1, unknown degree 0 (as written), parameter degree 2, 2 terms
+L0 (t, u) = (62912 + 1281 t, 57139 + 12968 t): 54 equations, lambda* = 1
