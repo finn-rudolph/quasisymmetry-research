@@ -1,0 +1,7 @@
+# swarm/sw run M107 swarm/M107/prior/lineq107.py swarm/M107/scratch/coreQ.pkl --line 3,2,5,-1,7,3 --char 65521 --timeout 300
+line/plane 3,2,5,-1,7,3: 17 rows, terms [302, 1463, 1463, 1463, 655, 234, 234, 110, 3205, 3205, 1685, 1685, 1463, 765, 765, 319, 319]; 0.7 s to build
+Singular std over F_65521: unit = 1, 1 elements, dim -1; OK; script sha256 957d03b5b15b8ea8; Singular 4.4.1 /usr/bin/Singular; 3.8 s; peak 0.08 GB
+# swarm/sw run M107 swarm/M107/prior/lineq107.py swarm/M107/scratch/coreQ.pkl --line 3,2,5,-1,7,3 --char 0 --timeout 560
+line/plane 3,2,5,-1,7,3: 17 rows, terms [302, 1463, 1463, 1463, 655, 234, 234, 110, 3205, 3205, 1685, 1685, 1463, 765, 765, 319, 319]; 0.7 s to build
+Singular std over Q: NOT OK (timeout after 560 s (killed)); FAILED (timeout after 560 s (killed)); script sha256 c7ebec46e00a56cb; Singular 4.4.1 /usr/bin/Singular; 560.1 s; peak 1.70 GB
+# (26 Nov 22:34-22:44; the first, sympy-based build of this script was killed by PID and rewritten with flint)

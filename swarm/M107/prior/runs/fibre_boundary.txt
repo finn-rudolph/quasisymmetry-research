@@ -1,0 +1,29 @@
+Thu 26 Nov 23:00:36 EST 2026
+core core_65521.pkl at 12345,2345,34567 (p = 65521): 17 polys in ['k3v1', 'k3v3', 'k4v4']; 439 primitive weight vectors in {1..8}^3; OK; script sha256 ed9b122903b21573; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.08 GB
+  boundary dim 0 in P(w): 14 vectors; e.g. (4,1,1) (4,1,2) (4,1,3) (5,1,4) (6,1,4) (8,2,1) (6,1,5) (7,1,5)
+  boundary dim 1 in P(w): 425 vectors; e.g. (1,1,1) (1,1,2) (1,2,1) (2,1,1) (1,1,3) (1,2,2) (1,3,1) (2,1,2)
+done in 0.4 s
+core core_65521.pkl: 17 polys in ['k3v1', 'k3v3', 'k4v4'], params ['h', 's', 'g1'], p = 65521; w = [5, 1, 4]; at 12345,2345,34567
+top forms: affine dim of V(T) = 1 (P(w) dim 0), std size 4; minimal primes 1: dim/size 1/2 ; OK; script sha256 43b8af305e315ba3; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.08 GB
+chart k3v1 = 1 (weight 5): dim J = -1, dim boundary (J + tau) = -1, least k with tau^k in J: 1; minimal primes of J + tau: 1 (dim/vdim -1/0 ); OK; script sha256 3a5654c7d9e6c1b7; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.08 GB
+chart k3v3 = 1 (weight 1): dim J = 0, dim boundary (J + tau) = 0, least k with tau^k in J: 5; vdim(J + tau) = 4; vdim(J + tau^k) = 13; minimal primes of J + tau: 1 (dim/vdim 0/1 ); OK; script sha256 0a20d50d0597a21e; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.08 GB
+chart k4v4 = 1 (weight 4): dim J = -1, dim boundary (J + tau) = -1, least k with tau^k in J: 1; minimal primes of J + tau: 1 (dim/vdim -1/0 ); OK; script sha256 e86f00091e1c9efb; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.08 GB
+done in 0.5 s
+core core_65521.pkl: 17 polys in ['k3v1', 'k3v3', 'k4v4'], params ['h', 's', 'g1'], p = 65521; w = [4, 1, 2]; at 12345,2345,34567
+top forms: affine dim of V(T) = 1 (P(w) dim 0), std size 4; minimal primes 1: dim/size 1/2 ; OK; script sha256 d4539ef1080835a6; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.08 GB
+chart k3v1 = 1 (weight 4): dim J = -1, dim boundary (J + tau) = -1, least k with tau^k in J: 1; minimal primes of J + tau: 1 (dim/vdim -1/0 ); OK; script sha256 ea26570364231213; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.08 GB
+chart k3v3 = 1 (weight 1): dim J = -1, dim boundary (J + tau) = -1, least k with tau^k in J: 1; minimal primes of J + tau: 1 (dim/vdim -1/0 ); OK; script sha256 50b4ab3d36b45c7e; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.08 GB
+chart k4v4 = 1 (weight 2): dim J = 0, dim boundary (J + tau) = 0, least k with tau^k in J: 6; vdim(J + tau) = 13; vdim(J + tau^k) = 46; minimal primes of J + tau: 1 (dim/vdim 0/1 ); OK; script sha256 f78c9f55ab9554bb; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.08 GB
+done in 0.5 s
+core core_65521.pkl: 17 polys in ['k3v1', 'k3v3', 'k4v4'], params ['h', 's', 'g1'], p = 65521; w = [4, 1, 1]; at 12345,2345,34567
+top forms: affine dim of V(T) = 1 (P(w) dim 0), std size 4; minimal primes 1: dim/size 1/2 ; OK; script sha256 d4539ef1080835a6; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.08 GB
+chart k3v1 = 1 (weight 4): dim J = -1, dim boundary (J + tau) = -1, least k with tau^k in J: 1; minimal primes of J + tau: 1 (dim/vdim -1/0 ); OK; script sha256 de91080911b5c4a9; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.08 GB
+chart k3v3 = 1 (weight 1): dim J = -1, dim boundary (J + tau) = -1, least k with tau^k in J: 1; minimal primes of J + tau: 1 (dim/vdim -1/0 ); OK; script sha256 dd08bd5297a37ba1; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.08 GB
+chart k4v4 = 1 (weight 1): dim J = 0, dim boundary (J + tau) = 0, least k with tau^k in J: 10; vdim(J + tau) = 13; vdim(J + tau^k) = 70; minimal primes of J + tau: 1 (dim/vdim 0/1 ); OK; script sha256 9b7a2afc64e53eff; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.08 GB
+done in 0.5 s
+core core_65521.pkl: 17 polys in ['k3v1', 'k3v3', 'k4v4'], params ['h', 's', 'g1'], p = 65521; w = [8, 2, 1]; at 12345,2345,34567
+top forms: affine dim of V(T) = 1 (P(w) dim 0), std size 4; minimal primes 1: dim/size 1/2 ; OK; script sha256 d4539ef1080835a6; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.08 GB
+chart k3v1 = 1 (weight 8): dim J = -1, dim boundary (J + tau) = -1, least k with tau^k in J: 1; minimal primes of J + tau: 1 (dim/vdim -1/0 ); OK; script sha256 eb2c4793a4ad045b; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.08 GB
+chart k3v3 = 1 (weight 2): dim J = -1, dim boundary (J + tau) = -1, least k with tau^k in J: 1; minimal primes of J + tau: 1 (dim/vdim -1/0 ); OK; script sha256 63ec87ca7c6d3b02; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.08 GB
+chart k4v4 = 1 (weight 1): dim J = 0, dim boundary (J + tau) = 0, least k with tau^k in J: 24; vdim(J + tau) = 13; vdim(J + tau^k) = 162; minimal primes of J + tau: 1 (dim/vdim 0/1 ); OK; script sha256 18a7f9b024d1d960; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.08 GB
+done in 0.6 s

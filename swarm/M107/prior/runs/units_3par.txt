@@ -1,0 +1,30 @@
+Thu 26 Nov 23:00:56 EST 2026
+xinf_w514_c0_k0_w312_g4: 19 polys in ['tau', 'y_k3v3', 'y_k4v4', 'h', 's', 'g1', 'zg']; theta = tau, + theta^1; Kummer [3, 1, 2], guard weight 4; input sha256 ebee8ae38a5a2f696bd18ecd1bf3810214e56ed3d5e29e8a072cd16cc67c87eb
+DRL basis: UNIT (g2, 1 elements); input sha256 ebee8ae38a5a2f69; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.1 s; peak 0.11 GB
+the ideal is (1): nothing of this chart / edge over the torus (the unit is empty)
+xinf_w514_c1_k5_w312_g4: 19 polys in ['tau', 'y_k3v1', 'y_k4v4', 'h', 's', 'g1', 'zg']; theta = tau, + theta^6; Kummer [3, 1, 2], guard weight 4; input sha256 ed8f0c365b4dca1830b519f77e0d11cb483f9026e0fe362c9f8f9d4430c66a04
+DRL basis: BASIS (g2, 64 elements); input sha256 ed8f0c365b4dca18; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 1.9 s; peak 0.11 GB
+64 basis elements, 20715 characters
+theta^5 reduces to 0 (T1f with D = 1 over the torus): 1; least such k: 5; dim of the ideal: 3; OK; script sha256 cd6f0ce8e2db443e; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.11 GB
+done 2.9 s
+xinf_w514_c2_k0_w312_g4: 19 polys in ['tau', 'y_k3v1', 'y_k3v3', 'h', 's', 'g1', 'zg']; theta = tau, + theta^1; Kummer [3, 1, 2], guard weight 4; input sha256 76ab2ea773d35ad1edbd013a03ba74db13c7e584fbf4a90ded417b6d5be41e2e
+DRL basis: UNIT (g2, 1 elements); input sha256 76ab2ea773d35ad1; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.1 s; peak 0.11 GB
+the ideal is (1): nothing of this chart / edge over the torus (the unit is empty)
+xinf_w412_c0_k0_w111_g1: 19 polys in ['tau', 'y_k3v3', 'y_k4v4', 'h', 's', 'g1', 'zg']; theta = tau, + theta^1; Kummer [1, 1, 1], guard weight 1; input sha256 25d30c9eb06491ec92408d74d634cce773adabb915dea65ee825f1329f337c94
+DRL basis: UNIT (g2, 1 elements); input sha256 25d30c9eb06491ec; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.1 s; peak 0.11 GB
+the ideal is (1): nothing of this chart / edge over the torus (the unit is empty)
+xinf_w412_c1_k0_w111_g1: 19 polys in ['tau', 'y_k3v1', 'y_k4v4', 'h', 's', 'g1', 'zg']; theta = tau, + theta^1; Kummer [1, 1, 1], guard weight 1; input sha256 4b1b5ea84868921fa7f77a318f1d60809a06c02e43e363758b5596aa6b61e9de
+DRL basis: BASIS (g2, 4 elements); input sha256 4b1b5ea84868921f; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.1 s; peak 0.11 GB
+4 basis elements, 45 characters
+theta^0 reduces to 0 (T1f with D = 1 over the torus): 0; least such k: -1; dim of the ideal: 3; OK; script sha256 bb4f8c686e0b6922; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.11 GB
+done 1.1 s
+edge_s_k4_w324_g4: 19 polys in ['k3v1', 'k3v3', 'k4v4', 'h', 'g1', 'zg', 's']; theta = s, + theta^5; Kummer [3, 2, 4], guard weight 4; input sha256 9c0bfe3dbeef439d6f571dabd6b9ace2ef065a46a532d8c3137377cf7b28d5b4
+DRL basis: BASIS (g2, 62 elements); input sha256 9c0bfe3dbeef439d; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 9.3 s; peak 0.25 GB
+62 basis elements, 1328060 characters
+theta^4 reduces to 0 (T1f with D = 1 over the torus): 1; least such k: 4; dim of the ideal: 4; OK; script sha256 fdd2095a76acc0d5; Singular 4.4.1 /usr/bin/Singular; 0.2 s; peak 0.11 GB
+done 10.3 s
+edge_g1_k2_w324_g4: 19 polys in ['k3v1', 'k3v3', 'k4v4', 'h', 's', 'zg', 'g1']; theta = g1, + theta^3; Kummer [3, 2, 4], guard weight 4; input sha256 03daff7defa0cc256d2816ff64220b8c1896bffa4f6a9e9991ad1999ab69970d
+DRL basis: BASIS (g2, 646 elements); input sha256 03daff7defa0cc25; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 51.2 s; peak 1.43 GB
+646 basis elements, 26368710 characters
+theta^2 reduces to 0 (T1f with D = 1 over the torus): 0; least such k: -1; dim of the ideal: 3; OK; script sha256 93a70a6d28cb01fa; Singular 4.4.1 /usr/bin/Singular; 2.0 s; peak 0.25 GB
+done 54.3 s

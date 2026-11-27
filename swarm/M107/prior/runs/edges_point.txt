@@ -1,0 +1,60 @@
+Thu 26 Nov 23:00:40 EST 2026
+line h = a through ['s', 'g1'] = 2345,34567 (p = 65521): 17 polys in ['k3v1', 'k3v3', 'k4v4', 'a']; Kummer weights [1, 1, 1]; input sha256 8ab27398642fea83
+DRL basis of the line ideal (Kummer form): BASIS (g2, 31 elements); input sha256 8ab27398642fea83; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.2 s; peak 0.08 GB
+  31 basis elements
+least k with a^k in I: 6; boundary V(I + a) at finite core coordinates: dim 2 (Kummer cover); minimal primes 2: 2/a,k3v3-24182 | 2/a,k3v3+32372 | ; OK; script sha256 b3c29efbe24efaa6; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.08 GB
+done in 0.7 s
+line h = a through ['s', 'g1'] = 777,31337 (p = 65521): 17 polys in ['k3v1', 'k3v3', 'k4v4', 'a']; Kummer weights [1, 1, 1]; input sha256 e0f0181a8613aea8
+DRL basis of the line ideal (Kummer form): BASIS (g2, 31 elements); input sha256 e0f0181a8613aea8; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.2 s; peak 0.08 GB
+  31 basis elements
+least k with a^k in I: 6; boundary V(I + a) at finite core coordinates: dim 2 (Kummer cover); minimal primes 1: 2/k3v3^2+8190*k3v3+10725,a | ; OK; script sha256 4dd8f2a74e7b5df1; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.08 GB
+done in 0.7 s
+line h = a through ['s', 'g1'] = 40001,5 (p = 65521): 17 polys in ['k3v1', 'k3v3', 'k4v4', 'a']; Kummer weights [1, 1, 1]; input sha256 5b4164f32be99573
+DRL basis of the line ideal (Kummer form): BASIS (g2, 31 elements); input sha256 5b4164f32be99573; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.2 s; peak 0.08 GB
+  31 basis elements
+least k with a^k in I: 6; boundary V(I + a) at finite core coordinates: dim 2 (Kummer cover); minimal primes 2: 2/a,k3v3-18548 | 2/a,k3v3+26738 | ; OK; script sha256 e79a5a4a78a05d0b; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.08 GB
+done in 0.6 s
+line s = a through ['h', 'g1'] = 12345,34567 (p = 65521): 17 polys in ['k3v1', 'k3v3', 'k4v4', 'a']; Kummer weights [1, 1, 1]; input sha256 c43176a30dab480b
+DRL basis of the line ideal (Kummer form): BASIS (g2, 28 elements); input sha256 c43176a30dab480b; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.1 s; peak 0.08 GB
+  28 basis elements
+least k with a^k in I: 4; boundary V(I + a) at finite core coordinates: dim 2 (Kummer cover); minimal primes 3: 2/a,27955*k3v3^4-29849*k3v3^3+23056*k3v3^2+9823*k3v3*k4v4+k3v1-2815*k3v3+7050*k4v4 | 1/a,k4v4,k3v3 | 1/a,k3v3,k3v1 | ; OK; script sha256 8ff029db40f2f09d; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.08 GB
+done in 0.4 s
+line s = a through ['h', 'g1'] = 999,4242 (p = 65521): 17 polys in ['k3v1', 'k3v3', 'k4v4', 'a']; Kummer weights [1, 1, 1]; input sha256 14310423aa59b75a
+DRL basis of the line ideal (Kummer form): BASIS (g2, 28 elements); input sha256 14310423aa59b75a; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.1 s; peak 0.08 GB
+  28 basis elements
+least k with a^k in I: 4; boundary V(I + a) at finite core coordinates: dim 2 (Kummer cover); minimal primes 3: 2/a,-23651*k3v3^4-31623*k3v3^3-12988*k3v3^2-5509*k3v3*k4v4+k3v1+30659*k3v3-16796*k4v4 | 1/a,k4v4,k3v3 | 1/a,k3v3,k3v1 | ; OK; script sha256 40d2f54c75c39c1c; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.08 GB
+done in 0.5 s
+line s = a through ['h', 'g1'] = 61000,17 (p = 65521): 17 polys in ['k3v1', 'k3v3', 'k4v4', 'a']; Kummer weights [1, 1, 1]; input sha256 12b77a96acb47bb2
+DRL basis of the line ideal (Kummer form): BASIS (g2, 28 elements); input sha256 12b77a96acb47bb2; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.1 s; peak 0.08 GB
+  28 basis elements
+least k with a^k in I: 4; boundary V(I + a) at finite core coordinates: dim 2 (Kummer cover); minimal primes 3: 2/a,9494*k3v3^4-18415*k3v3^3+17160*k3v3^2+12846*k3v3*k4v4+k3v1+4746*k3v3+5856*k4v4 | 1/a,k4v4,k3v3 | 1/a,k3v3,k3v1 | ; OK; script sha256 985f88ad0065c7fb; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.08 GB
+done in 0.5 s
+line g1 = a through ['h', 's'] = 12345,2345 (p = 65521): 17 polys in ['k3v1', 'k3v3', 'k4v4', 'a']; Kummer weights [1, 1, 1]; input sha256 f6a6d6a4032af4ba
+DRL basis of the line ideal (Kummer form): BASIS (g2, 5 elements); input sha256 f6a6d6a4032af4ba; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.08 GB
+  5 basis elements
+least k with a^k in I: 2; boundary V(I + a) at finite core coordinates: dim 1 (Kummer cover); minimal primes 1: 1/a,k4v4+21688,k3v3 | ; OK; script sha256 d583635dea75351d; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.08 GB
+done in 0.4 s
+line g1 = a through ['h', 's'] = 4242,999 (p = 65521): 17 polys in ['k3v1', 'k3v3', 'k4v4', 'a']; Kummer weights [1, 1, 1]; input sha256 a7641279f39787af
+DRL basis of the line ideal (Kummer form): BASIS (g2, 5 elements); input sha256 a7641279f39787af; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.08 GB
+  5 basis elements
+least k with a^k in I: 2; boundary V(I + a) at finite core coordinates: dim 1 (Kummer cover); minimal primes 1: 1/a,k4v4-18679,k3v3 | ; OK; script sha256 feb4040679c284f8; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.08 GB
+done in 0.4 s
+line g1 = a through ['h', 's'] = 17,61000 (p = 65521): 17 polys in ['k3v1', 'k3v3', 'k4v4', 'a']; Kummer weights [1, 1, 1]; input sha256 1da658be6961e5a3
+DRL basis of the line ideal (Kummer form): BASIS (g2, 5 elements); input sha256 1da658be6961e5a3; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.08 GB
+  5 basis elements
+least k with a^k in I: 2; boundary V(I + a) at finite core coordinates: dim 1 (Kummer cover); minimal primes 1: 1/a,k4v4+54,k3v3 | ; OK; script sha256 8ff1843f19bf30b7; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.08 GB
+done in 0.4 s
+line g1 = a through ['h', 's'] = 3,7 (p = 65521): 17 polys in ['k3v1', 'k3v3', 'k4v4', 'a']; Kummer weights [1, 1, 1]; input sha256 9dc219be18d30546
+DRL basis of the line ideal (Kummer form): BASIS (g2, 5 elements); input sha256 9dc219be18d30546; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.08 GB
+  5 basis elements
+least k with a^k in I: 2; boundary V(I + a) at finite core coordinates: dim 1 (Kummer cover); minimal primes 1: 1/a,k4v4-189,k3v3 | ; OK; script sha256 d5947ff8b5afa547; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.08 GB
+done in 0.4 s
+line h = 1/a through ['s', 'g1'] = 2345,34567 (p = 65521): 17 polys in ['k3v1', 'k3v3', 'k4v4', 'a']; Kummer weights [1, 1, 1]; input sha256 348a8af5885e6d6f
+DRL basis of the line ideal (Kummer form): UNIT (g2, 1 elements); input sha256 348a8af5885e6d6f; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 1.2 s; peak 0.13 GB
+  the line ideal is (1): the edge carries nothing at finite core coordinates (k = 0)
+line s = 1/a through ['h', 'g1'] = 12345,34567 (p = 65521): 17 polys in ['k3v1', 'k3v3', 'k4v4', 'a']; Kummer weights [1, 1, 1]; input sha256 d5d921106519e63e
+DRL basis of the line ideal (Kummer form): UNIT (g2, 1 elements); input sha256 d5d921106519e63e; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.3 s; peak 0.08 GB
+  the line ideal is (1): the edge carries nothing at finite core coordinates (k = 0)
+line g1 = 1/a through ['h', 's'] = 12345,2345 (p = 65521): 17 polys in ['k3v1', 'k3v3', 'k4v4', 'a']; Kummer weights [1, 1, 1]; input sha256 be7532fef3f0f992
+DRL basis of the line ideal (Kummer form): UNIT (g2, 1 elements); input sha256 be7532fef3f0f992; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.1 s; peak 0.08 GB
+  the line ideal is (1): the edge carries nothing at finite core coordinates (k = 0)

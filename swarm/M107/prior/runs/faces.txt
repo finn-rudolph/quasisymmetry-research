@@ -1,0 +1,19 @@
+Thu 26 Nov 23:00:49 EST 2026
+face_h_invs_g1: 18 polys in ['k3v1', 'k3v3', 'k4v4', 's', 'g1', 'zg']; input sha256 0d3011bf6fcc03fd
+DRL basis: BASIS (g2, 4 elements); input sha256 0d3011bf6fcc03fd; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.08 GB
+4 basis elements; dimension 4 (variables ['k3v1', 'k3v3', 'k4v4', 's', 'g1', 'zg']; zg counts if present); OK; script sha256 7f5747b89d144e03; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.08 GB
+face_s_invh_g1: 18 polys in ['k3v1', 'k3v3', 'k4v4', 'h', 'g1', 'zg']; input sha256 36e9f0d6299121ef
+DRL basis: BASIS (g2, 13 elements); input sha256 36e9f0d6299121ef; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.08 GB
+13 basis elements; dimension 4 (variables ['k3v1', 'k3v3', 'k4v4', 'h', 'g1', 'zg']; zg counts if present); OK; script sha256 2a7c67d8291324cd; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.08 GB
+face_g1_invh_s: 18 polys in ['k3v1', 'k3v3', 'k4v4', 'h', 's', 'zg']; input sha256 4420c48a43df6347
+DRL basis: BASIS (g2, 440 elements); input sha256 4420c48a43df6347; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 3.7 s; peak 0.21 GB
+440 basis elements; dimension 3 (variables ['k3v1', 'k3v3', 'k4v4', 'h', 's', 'zg']; zg counts if present); OK; script sha256 ddbed9284abad4f6; Singular 4.4.1 /usr/bin/Singular; 0.8 s; peak 0.14 GB
+face_h_s_invg1: 1 polys in ['k3v1', 'k3v3', 'k4v4', 'g1', 'zg']; input sha256 08c1b753d3ad3357
+DRL basis: BASIS (g2, 1 elements); input sha256 08c1b753d3ad3357; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.08 GB
+1 basis elements; dimension 4 (variables ['k3v1', 'k3v3', 'k4v4', 'g1', 'zg']; zg counts if present); OK; script sha256 9cddc607be4b7fe8; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.08 GB
+face_h_g1_invs: 13 polys in ['k3v1', 'k3v3', 'k4v4', 's', 'zg']; input sha256 bac93df943c07ac4
+DRL basis: BASIS (g2, 2 elements); input sha256 bac93df943c07ac4; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.08 GB
+2 basis elements; dimension 3 (variables ['k3v1', 'k3v3', 'k4v4', 's', 'zg']; zg counts if present); OK; script sha256 d455f69b37709e16; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.08 GB
+face_s_g1_invh: 17 polys in ['k3v1', 'k3v3', 'k4v4', 'h', 'zg']; input sha256 071c8aed877e7c5e
+DRL basis: BASIS (g2, 12 elements); input sha256 071c8aed877e7c5e; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.08 GB
+12 basis elements; dimension 3 (variables ['k3v1', 'k3v3', 'k4v4', 'h', 'zg']; zg counts if present); OK; script sha256 d33b199ff32b31d5; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.08 GB

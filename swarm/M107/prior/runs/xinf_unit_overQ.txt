@@ -1,0 +1,16 @@
+Thu 26 Nov 23:02:09 EST 2026
+q = 2147483647: 64 elements, 778 coefficients, msolve BASIS (g2, 64 elements); input sha256 eaae8e9d3c0e53b0; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 1.9 s; peak 0.12 GB
+q = 2147483629 (2 primes, 62 bits): reconstructed 768 / 778, stable since the previous step 0, max height 62 bits; msolve 1.8 s 0.12 GB
+q = 2147483587 (3 primes, 93 bits): reconstructed 778 / 778, stable since the previous step 761, max height 72 bits; msolve 1.8 s 0.12 GB
+q = 2147483579 (4 primes, 124 bits): reconstructed 778 / 778, stable since the previous step 778, max height 72 bits; msolve 1.8 s 0.12 GB
+ALL STABLE after 4 primes (124 bits): basis over Q found (unverified); max height 72 bits
+saved the reconstructed basis to swarm/M107/scratch/Gx_w514_k5.pkl
+done 11 s
+G: 64 elements, 778 coefficients; denominators divisible by 65521: none
+(G'0) monic: True; p-integral: True
+(G'1) std(G) over Q: 64 elements (G: 64); same leading ideal: True; std(G) reduces to 0 mod G: True
+(G'2) every generator of J reduces to 0 mod G over Q: True
+(G'3) std(J mod 65521) has the leading ideal <LM(G)>: True
+(T1f) second engine: tau^5 reduces to 0 modulo Singular's std(J mod 65521) (J contains tau^6): True
+ALL HYPOTHESES OF LEMMA G'' HOLD: True; OK; script sha256 7ac06c29e60bb7fe; Singular 4.4.1 /usr/bin/Singular; 17.8 s; peak 0.09 GB; 18.3 s
+Thu 26 Nov 23:02:38 EST 2026

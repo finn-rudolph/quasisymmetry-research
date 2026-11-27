@@ -1,0 +1,28 @@
+# swarm/sw run M107 swarm/M107/prior/recon107.py swarm/M107/scratch/coreQ.pkl --edge s --k 4 --wk 3,2,4 --gw 4 --nprimes 24 --save swarm/M107/scratch/Gs_k4.pkl
+q = 2147483647: 62 elements, 46610 coefficients, msolve BASIS (g2, 62 elements); input sha256 da4f478a5b593285; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 8.1 s; peak 0.29 GB
+q = 2147483629 (2 primes, 62 bits): reconstructed 32632 / 46610, stable since the previous step 0, max height 62 bits; msolve 8.1 s 0.29 GB
+q = 2147483587 (3 primes, 93 bits): reconstructed 35214 / 46610, stable since the previous step 11475, max height 92 bits; msolve 8.1 s 0.29 GB
+q = 2147483579 (4 primes, 124 bits): reconstructed 37452 / 46610, stable since the previous step 17972, max height 124 bits; msolve 8.1 s 0.29 GB
+q = 2147483563 (5 primes, 155 bits): reconstructed 39032 / 46610, stable since the previous step 23276, max height 154 bits; msolve 8.2 s 0.29 GB
+q = 2147483549 (6 primes, 186 bits): reconstructed 40899 / 46610, stable since the previous step 27915, max height 186 bits; msolve 8.2 s 0.29 GB
+q = 2147483543 (7 primes, 217 bits): reconstructed 42356 / 46610, stable since the previous step 32290, max height 216 bits; msolve 10.3 s 0.30 GB
+q = 2147483497 (8 primes, 248 bits): reconstructed 43250 / 46610, stable since the previous step 35872, max height 248 bits; msolve 10.7 s 0.30 GB
+q = 2147483489 (9 primes, 279 bits): reconstructed 43947 / 46610, stable since the previous step 38254, max height 278 bits; msolve 11.2 s 0.30 GB
+q = 2147483477 (10 primes, 310 bits): reconstructed 44470 / 46610, stable since the previous step 39867, max height 310 bits; msolve 12.1 s 0.30 GB
+q = 2147483423 (11 primes, 341 bits): reconstructed 45134 / 46610, stable since the previous step 41253, max height 340 bits; msolve 9.5 s 0.29 GB
+q = 2147483399 (12 primes, 372 bits): reconstructed 45533 / 46610, stable since the previous step 42780, max height 372 bits; msolve 9.7 s 0.29 GB
+q = 2147483353 (13 primes, 403 bits): reconstructed 45891 / 46610, stable since the previous step 43853, max height 402 bits; msolve 9.7 s 0.29 GB
+q = 2147483323 (14 primes, 434 bits): reconstructed 46244 / 46610, stable since the previous step 44867, max height 434 bits; msolve 9.3 s 0.29 GB
+q = 2147483269 (15 primes, 465 bits): reconstructed 46445 / 46610, stable since the previous step 45692, max height 464 bits; msolve 9.8 s 0.29 GB
+q = 2147483249 (16 primes, 496 bits): reconstructed 46548 / 46610, stable since the previous step 46225, max height 496 bits; msolve 9.5 s 0.29 GB
+q = 2147483237 (17 primes, 527 bits): reconstructed 46608 / 46610, stable since the previous step 46481, max height 525 bits; msolve 8.1 s 0.29 GB
+q = 2147483179 (18 primes, 558 bits): reconstructed 46610 / 46610, stable since the previous step 46607, max height 455 bits; msolve 8.1 s 0.29 GB
+q = 2147483171 (19 primes, 589 bits): reconstructed 46610 / 46610, stable since the previous step 46610, max height 455 bits; msolve 8.3 s 0.29 GB
+ALL STABLE after 19 primes (589 bits): basis over Q found (unverified); max height 455 bits
+saved the reconstructed basis to swarm/M107/scratch/Gs_k4.pkl
+done 201 s
+Thu 26 Nov 22:54:28 EST 2026
+# swarm/sw run M107 swarm/M107/prior/verify107.py swarm/M107/scratch/coreQ.pkl swarm/M107/scratch/Gs_k4.pkl --timeout 1400 --mem 2.5  (22:54-23:17)
+G: 62 elements, 46610 coefficients; denominators divisible by 65521: none
+Singular NOT OK (timeout after 1400 s (killed)) FAILED (timeout after 1400 s (killed)); script sha256 6c06addb2110a13b; Singular 4.4.1 /usr/bin/Singular; 1400.1 s; peak 1.33 GB
+Thu 26 Nov 23:17:49 EST 2026
