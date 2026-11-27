@@ -5,9 +5,6 @@ import hashlib
 import pickle
 from functools import lru_cache
 from itertools import combinations
-from math import comb
-from pathlib import Path
-
 from i105_exact import BASE, FREE, P, SCRATCH, Laurent, data, det3, g_coefficient
 
 
@@ -121,10 +118,32 @@ def save(name, rows, ring):
     print("output", name, "sha256", hashlib.sha256(path.read_bytes()).hexdigest(), flush=True)
 
 
+def normalized_direction():
+    ring = Laurent(FREE)
+    _, _, _, _, _, _, _, delta, nums, _ = load_normal(ring)
+    factorization = ring.clear(delta)[0].factor()[1]
+    den = ring.one
+    for factor, multiplicity in factorization:
+        if not any(factor.derivative(j) for j in range(2, len(ring.names))):
+            if len(factor) == 1:
+                continue
+        test = [ring.divide(n, factor**multiplicity)[1] for n in nums]
+        if any(test):
+            den *= factor**multiplicity
+    common, rem = ring.divide(delta, den)
+    assert not rem
+    divided = [ring.divide(n, common) for n in nums]
+    assert all(not r for _, r in divided)
+    assert len(den) == 25
+    return den, [n for n, _ in divided]
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--rank", action="store_true")
     ap.add_argument("--order2", action="store_true")
+    ap.add_argument("--normalized", action="store_true",
+                    help="cancel the chart factors from the tangent direction")
     ap.add_argument("--prime", type=int, default=P)
     args = ap.parse_args()
 
@@ -141,36 +160,47 @@ def main():
         save("i105_rank.pkl", rank, ring)
         print("rank minor sizes", sorted((len(f), i) for i, f in rank.items())[:14], flush=True)
         d0 = compact(delta, ring)
-        data = [(str(f) if len(f) <= 10 else (len(f), f.total_degree()), m)
-                for f, m in d0.factor()[1]]
-        print("delta factors", data, flush=True)
+        factors = [(str(f) if len(f) <= 10 else (len(f), f.total_degree()), m)
+                   for f, m in d0.factor()[1]]
+        print("delta factors", factors, flush=True)
     if not args.order2:
         return
-    source, _, rows, _, _, _ = load_system()
+    source, _, rows, _, _, _ = data()
     assert ns == list(source.names())
     s0 = [g_coefficient(f, 0, source) for f in rows]
     jac = [[ring.evaluate(f.derivative(ns.index(j)), graph) for j in normal]
            for f in [source_to_mod(a, source, ring) for a in s0]]
 
-    # Substitute g = delta*t, x = F + t*y_num. Each degree-two coefficient
-    # is delta^2 times the order-two right-hand side for the g-slice.
-    x1 = dict(zip(normal, ynum))
-    x1["pg"] = delta
+    # Evaluate along the exact tangent direction with a polynomial scale.
+    d1, n1 = delta, ynum
+    if args.normalized:
+        den, num = normalized_direction()
+        d1, n1 = ring.reduce(den), [ring.reduce(x) for x in num]
+    x1 = dict(zip(normal, n1))
+    x1["pg"] = d1
     direction = [x1.get(name, ring.zero) for name in ns]
     rhs = []
+    assert all(bool(r[normal.index("T")]) == (i == 32) for i, r in enumerate(jac))
+    assert pivots[-1] == (32, normal.index("T"))
     for i, row in enumerate(rows):
+        if i == 32 and args.normalized:
+            # T is a late unit pivot and its column is zero on all residual rows.
+            rhs.append(ring.zero)
+            continue
         const, linear, square = evaluate_series(row, ring, graph, direction, 2)
         assert not const and not linear, i
         rhs.append(square)
         print("Taylor row", i, "order 2", describe(square, ring), flush=True)
     reduced_rhs = row_operations(rhs, jac, pivots, ring)
+    if args.normalized:
+        save("i105_order2_wide.pkl", {i: reduced_rhs[i] for i in active}, ring)
     n2 = [det3([[reduced_rhs[i] if k == j else matrix[i][k] for k in cols]
                  for i in final], ring) for j in cols]
     obstruction = {i: ring.norm(delta * reduced_rhs[i] - sum(
         (matrix[i][j] * f for j, f in zip(cols, n2)), ring.zero))
         for i in active if i not in final}
-    print("order 2, det^3 numerators", [(i, describe(f, ring))
-                                        for i, f in obstruction.items()], flush=True)
+    print("order 2, projected numerators", [(i, describe(f, ring))
+                                             for i, f in obstruction.items()], flush=True)
     print("reduce order 2 by common factors along selected minor", flush=True)
     clean = {}
     for i, f in obstruction.items():
@@ -184,12 +214,7 @@ def main():
                 f = q
         print("obstruction", i, "removed delta power", k, describe(f, ring), flush=True)
         clean[i] = f
-    save("i105_order2.pkl", clean, ring)
-
-
-def load_system():
-    # The name keeps the modular factor diagnostics separate from the source.
-    return data()
+    save("i105_order2_norm.pkl" if args.normalized else "i105_order2.pkl", clean, ring)
 
 
 @lru_cache(maxsize=None)

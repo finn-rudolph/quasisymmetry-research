@@ -133,7 +133,7 @@ def build(ring, at):
     ns = list(source.names())
     lower, zbar, ec9 = series_chart(ring, at)
     labs = [lab for lab in load()[2] if lab[0] <= 9]
-    labels = labs + ["F1", "F2", "F3", "F4"]
+    labels = labs + ["F1", "F2", "F3", "F4", "H"]
     normal = [n for _, n in PIVOTS] + ["V", "U"]
     pivot = [labs.index(lab) for lab, _ in PIVOTS] + [labs.index(LAST), labs.index((8, (1, 2, 1)))]
     col = [ns.index(n) for n in normal]
@@ -141,7 +141,7 @@ def build(ring, at):
     chart = [lower(n) if n not in (*normal, "e5_1", "T") else (ring.zero, ring.zero) for n in ns]
     x0, x1 = zip(*chart)
     mar0, mar1, f0, f10, f11 = [], [], [], [], []
-    for i, f in enumerate(rows[:32]):
+    for i, f in enumerate(rows[:33]):
         assert f.degrees()[iz] <= 1 and all(not f.derivative(j).derivative(iz) for j in col)
         a, b = zip(*(evaluate_series(f.derivative(j), ring, x0, x1, 1) for j in col))
         c0 = evaluate_series(f, ring, x0, x1, 0)[0]
@@ -156,7 +156,7 @@ def build(ring, at):
     minor = [mar0[i] for i in pivot]
     b0, b10 = solve_unit(minor, [[-f0[i], -f10[i]] for i in pivot], ring)
     kap = evaluate_series(kappa, ring, x0, x1, 0)[0]
-    assert not ring.norm(b10[-1] + kap*pow(30, -1, P)) if ring.prime == P else b10[-1] == -kap/30
+    assert not ring.norm(b10[-1] + kap*ring.inv(ring.ctx.constant(30)))
     p0, p1 = evaluate_series(p5, ring, x0, x1, 1)
     t = [ring.norm(-f11[i] - dot(mar1[i], b10, ring)) for i in pivot]
     b11, = solve_unit(minor, [[f] for f in t], ring)
@@ -167,6 +167,10 @@ def build(ring, at):
         c0 = ring.norm(f0[i] + dot(mar0[i], b0, ring))
         c10 = ring.norm(f10[i] + dot(mar0[i], b10, ring))
         c11 = ring.norm(f11[i] + dot(mar0[i], b11, ring) + dot(mar1[i], b10, ring))
+        if lab == "H":
+            print("H slope at order zero", len(c10), flush=True)
+            point.append((lab, c0, c10, c11, ring.zero, ring.zero))
+            continue
         quot, rem = ring.divide(c10, p0)
         if rem:
             print("slope identity", lab, "has remainder", len(rem), rem.total_degree(), flush=True)

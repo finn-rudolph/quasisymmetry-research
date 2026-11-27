@@ -1,0 +1,8 @@
+# Last updated 2026-11-27 09:24 by X48
+S cache sha256 1c4756ff421922394d030ee2c80534e06cd2c3883a2be68ddabd93aeb64ae244
+stage 3 nonzero conditions 0
+stage 4 nonzero conditions 0
+reduce_ff: 12 equations in ['ph', 'ps', 'e3_1', 'e4_2', 'e4_4', 'e5_1']; terms [17, 4, 57, 156, 87, 40, 57, 33, 96, 180, 156, 220]; degrees [8, 5, 13, 18, 15, 12, 13, 10, 15, 18, 18, 20]; eliminated 25 (15 constant, 10 unit, 0 parameter pivots) (1.3s)
+cover_U_r_x1_g4 variables ['ph', 'ps', 'e3_1', 'e4_2', 'e4_4', 'e5_1'] polynomial counts [(17, 8), (4, 5), (57, 13), (156, 18), (87, 15), (40, 12), (57, 13), (33, 10), (96, 15), (180, 18), (156, 18), (220, 20)] target terms 2
+cover_U_r_x1_g4 input sha256 3f3f4c42f4c49fdd4aa9efff5db912ae875ce568e83f53ef600eefe91dacafbb
+UNIT (g1, 1 elements); input sha256 3f3f4c42f4c49fdd; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.24 GB

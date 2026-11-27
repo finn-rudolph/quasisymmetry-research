@@ -1,7 +1,6 @@
 # Last updated 2026-11-27 09:12 by X48
 """Whole-plane residue cover for I105 using two branches of U P5=0."""
 import argparse
-import sys
 
 from flint import nmod_mpoly_ctx, Ordering
 from qslib import msolve, singular
@@ -64,13 +63,16 @@ def run_case(path, ctx, polys, guard, args):
                            guards=[denominator], guard_weight=args.guard_weight)
     print(path.stem, "input sha256", w.sha256, flush=True)
     if not args.generate:
-        r = msolve.run_msolve(path, mode="g1", threads=4, linalg=44, timeout=args.timeout)
+        r = msolve.run_msolve(path, mode="g2" if args.exact else "g1",
+                              threads=4, linalg=2 if args.exact else 44, timeout=args.timeout)
         print(r.summary(), flush=True)
         if not r.answer.ok:
             raise SystemExit(3)
-        if not r.answer.is_unit:
+        if not r.answer.is_unit and not args.exact:
             print("Non-unit in probabilistic mode; exact solve needed", flush=True)
             raise SystemExit(3)
+        if args.exact:
+            print("vdim", r.answer.vdim(), flush=True)
 
 
 def main():
@@ -82,6 +84,7 @@ def main():
     ap.add_argument("--guard-weight", type=int, default=4)
     ap.add_argument("--timeout", type=int, default=300)
     ap.add_argument("--generate", action="store_true")
+    ap.add_argument("--exact", action="store_true")
     ap.add_argument("--singular", action="store_true")
     args = ap.parse_args()
     src, _, rows, kap, p5, w2 = data()
@@ -94,7 +97,6 @@ def main():
         pair = []
 
     def red(f):
-        pol = dst.constant(0)
         d = {}
         for e, c in f.to_dict().items():
             coeff = int(c.p)*pow(int(c.q), -1, P) % P
@@ -102,7 +104,7 @@ def main():
                 coeff = coeff*pow(a, e[i], P) % P
             m = tuple(e[i] for i in ind)
             d[m] = (d.get(m, 0) + coeff) % P
-        return dst.from_dict(d) + pol
+        return dst.from_dict(d)
 
     v = dict(zip(ns, dst.gens()))
     h, s = [dst.constant(a) for a in args.at] if args.at else [v[n] for n in BASE]
