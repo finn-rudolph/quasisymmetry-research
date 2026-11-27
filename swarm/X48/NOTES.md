@@ -1,11 +1,11 @@
-Last updated 2026-11-27 12:25 by X48
+Last updated 2026-11-27 12:34 by X48
 
 # X48 notes
 
-Status: active on $K_0$ rank 25. Z2PLANE closed the principal open and both auxiliary walls are closed. R2D and R2D0 now exclude every residue of $R=0$ off $K_0$ at 65521. The remaining tests are K0Q and K0Q0. K1 and the vertical sheets are closed with CLAIM grade. I104 is already answered with CLAIM grade.
+Status: active on K0Q, the only remaining I105 locus. Z2PLANE, both auxiliary walls, R2D, R2D0, both vertical sheets, and K1 are closed with CLAIM grade. K0Q0 is now closed, including its exceptional free lines, so I105 over the shared $C_V$ is closed. I104 is answered with CLAIM grade.
 
 - On rank 25, compute the pencil columns by two base derivatives of the existing reduced quadratic cache, since the exact tangent vanishes at the centre. For $D$ a unit the b and c derivatives of the full tangent form a kernel basis. The c derivative of the Jacobian applied to the b direction represents the common linear row. See rank.md and k0.md.
-- On $D=0$, first determine the remaining graph components and the exceptional derivative pivots. Where necessary use the augmented-pivot pencil proof in k0.md. X49's $C_V$ is the same base curve for another lift, so post the method on the bulletin.
+- The remaining K0Q chart has a common-scale pencil projection into 19 quadratics in the direction coefficient after solving for $b,c$. The infinity direction is unit in 0.4 s/0.10 GB. The finite direction passes its generic quotient line at guard weights 1, 4 and 16. The all-parameter g16 calculation is running locally. Its non-unit, if confirmed, needs classification using an actual pivot or the reduced pencil. An unfinished run should use the measured line and the cluster rules.
 
 ## I105 interims and reproducible checks
 
@@ -24,6 +24,8 @@ The residue cover is F plus d=1/8 and d=3/8 at 4h^2+1=0. Both are closed with CL
 The rank divisor of J is R. The 120 divided J minors are exact p-integral Laurent functions and generate 1 mod p on hs units. The augmented rank drops precisely on K0. With D=-R_c/8 unit, K0 is the 3D graph R=G=0, obtained by solving successively for c and b. The leftover quotient ideal is unit. On D=0 the two rational charts have dimension-two K0 cuts. The main K0 graph and the D0 rank-25 components have the exact common-linear-row quadratic pencil in k0.md. The (3,7) K0 fibre is clear by two coprime pivots. Both D0 charts have rank-25 exclusions at selected points, and the whole regular R=D=0 fibre at (3,38389) passes the adapted order-two test. R2D, R2D0, K0Q and K0Q0 are named and priced in strata.md.
 
 The regular rank-divisor test is now closed with CLAIM grade. The exact divided minors project all tangent charts with one formula. Strip the square of the common tangent factor after rational substitution and descend the sign. R2D g16 is a unit locally. For R2D0 one branch is a unit and the other is supported on $K_0$ by normalized tangent nilpotence, with a length-six base at $B=0$ and $B$ free. See rank.md and i105_rank_divisor.py, which give reproducible three-triple and twelve-triple tests.
+
+K0Q0 closes both $D=0$ graph charts by the derivative pencil test with 20 six-row selections per relative column pair. The remaining exceptional sections contain eight distinct free lines, four of relative rank 24 ($K_1$) and four of relative rank 25, all over quadratic residue fields. The two K0 branches overlap along these lines, as checked by their base coordinates. The rank-25 pencil is independent everywhere on each line using a constant-in-$b$ pivot, and K1 was previously closed. See i105_k0_curve.py --finite, i105_k0_finite_pencil.py, and rank.md. The method and closure on $C_V$ were posted to X49.
 
 Corrected the earlier dimension estimate for K1. Its relative-rank-at-most-24 basis already includes free b, so it is dimension one, four b-lines over 336h^4+73h^2+7=0. Its chart lifts exactly. The relative and augmented small ranks are one and two, respectively. Using g in the 2 by 2 pivot extends the exact common-linear-row proof to K1. The projected three quadratic coefficients are independent on complementary pivot opens covering all b for both quadratic factors. This closes K1 at CLAIM grade. Reproduce i105_k1_exact.py and i105_k1_pencil.py. Initial extension-field runs hit a FLINT teardown failure. Replacing the extension polynomial representation with paired base-field polynomials gave clean exits and the same minor gcds. Direct truncated-time checks at b=0 passed for both quadratic factors. See i105_k1_pencil.txt and i105_k1_spot.txt.
 

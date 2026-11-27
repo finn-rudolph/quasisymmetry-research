@@ -1,0 +1,19 @@
+Last updated 2026-11-27 12:34 by X48
+
+0 pivot [45894, 22124, 1] K1 line
+0 pivot [45894, 43397, 1] K1 line
+0 pivot [47274, 29567, 1] H 12836*x + 26729 C x kernel guards [('ph', 'e6_4', 0), ('ps', 'e6_4', 0), ('ph', 'ps', 1), ('ph', 'e3_1', 1), ('ps', 'e3_1', 1)]
+pivot rows 8 19 guard degree 0 uncovered degree 0
+line result 0
+0 pivot [47274, 35954, 1] H 12836*x + 38792 C x kernel guards [('ph', 'e6_4', 0), ('ps', 'e6_4', 0), ('ph', 'ps', 1), ('ph', 'e3_1', 1), ('ps', 'e3_1', 1)]
+pivot rows 8 19 guard degree 0 uncovered degree 0
+line result 0
+1 derivative [47274, 29567, 1] H 12836*x + 26729 C x kernel guards [('ph', 'e6_4', 0), ('ps', 'e6_4', 0), ('ph', 'ps', 1), ('ph', 'e3_1', 1), ('ps', 'e3_1', 1)]
+pivot rows 8 19 guard degree 0 uncovered degree 0
+line result 0
+1 derivative [47274, 35954, 1] H 12836*x + 38792 C x kernel guards [('ph', 'e6_4', 0), ('ps', 'e6_4', 0), ('ph', 'ps', 1), ('ph', 'e3_1', 1), ('ps', 'e3_1', 1)]
+pivot rows 8 19 guard degree 0 uncovered degree 0
+line result 0
+1 extra [45894, 22124, 1] K1 line
+1 extra [45894, 43397, 1] K1 line
+distinct quadratic orbits by relative rank {24: 2, 25: 2}

@@ -1,0 +1,20 @@
+Last updated 2026-11-27 12:32 by X48
+
+branch 0 R component ph^11 + 40953*ph^9 + 6144*ph^7 + 22011*ph^5 + 51188*ph^4*e3_1 + 56819*ph^3 + 39159*ph^2*e3_1 + 52412*e3_1
+K0 gcd (41, 42, (42, 0, 0, 0, 0, 1, 2))
+affine pivot factors [('ph + 24297', 1), ('ph + 41224', 1), ('ph^2 + 29078*ph + 49193', 1), ('ph^2 + 36443*ph + 49193', 1), ('ph + 10306', 4), ('ph + 55215', 4), ('ph', 11)]
+R_a factors [('ph^2 + 29078*ph + 49193', 1), ('ph^2 + 36443*ph + 49193', 1)]
+quotient tangent factors [[('ph + 9109', 1), ('ph + 56412', 1), ('ph^2 + 13598*ph + 63959', 1), ('ph^2 + 51923*ph + 63959', 1)], [], [('ph^2 + 16525', 1), ('ph^4 + 54457*ph^2 + 13995', 1)]]
+extra 188d110a8cadb9d4f0bb3b11f77e0ce7af70bbf5d920ab6c0fd3400d20639198 UNIT (g2, 1 elements); input sha256 188d110a8cadb9d4; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.09 GB
+length 0 leading ('1',)
+pivot 7a417de346bc19e3660420b411b8367b9b6a570ff9e01e73258c98a41402bdda BASIS (g2, 4 elements); input sha256 7a417de346bc19e3; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.09 GB
+length None leading ('zg0^1', 'ph^1*e6_4^1', 'ph^2', 'e6_4^3')
+branch 1 R component ph^11 + 61427*ph^9 + 16636*ph^7 + 42486*ph^5 + 51188*ph^4*e3_1 + 21755*ph^3 + 39159*ph^2*e3_1 + 52412*e3_1
+K0 gcd ph^21 + 8191*ph^19 + 10748*ph^17 + 59569*ph^15 + 53720*ph^13 + 44890*ph^11 + 30713*ph^9 + 48053*ph^7 + 39927*ph^6*e6_4 + 52532*ph^4*e6_4 + 52424*ph^2*e6_4 + 55693*e6_4
+affine pivot factors [('ph + 10306', 3), ('ph + 55215', 3)]
+R_a factors [('ph^2 + 29078*ph + 49193', 1), ('ph^2 + 36443*ph + 49193', 1)]
+quotient tangent factors [[((18, 27, (27, 0, 0, 0, 0, 0, 1)), 1)], [('ph^21 + 40951*ph^19 + 62960*ph^17 + 3902*ph^15 + 13381*ph^13 + 5415*ph^11 + 52556*ph^9 + 13109*ph^7 + 39927*ph^6*e6_4 + 52532*ph^4*e6_4 + 52424*ph^2*e6_4 + 55693*e6_4', 1)], [((18, 27, (27, 0, 0, 0, 0, 0, 1)), 1)]]
+extra ec8168ab2b9eac9fb6cbaebefd2dab9b7b0c0d6f4cff891e141bdf8262cfc073 BASIS (g2, 3 elements); input sha256 ec8168ab2b9eac9f; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.09 GB
+length 2 leading ('ph^1', 'zg0^1', 'e6_4^2')
+pivot 1299bd9689a8c81f37c66df3b81b96a29f5e6643e7774b26465d2193deefae79 UNIT (g2, 1 elements); input sha256 1299bd9689a8c81f; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.09 GB
+length 0 leading ('1',)
