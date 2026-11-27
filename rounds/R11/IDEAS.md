@@ -1,4 +1,4 @@
-Last updated 2026-11-26 20:16 by the I95 checker (Claude Opus 5.5)
+Last updated 2026-11-26 21:06 by the orchestrator (Claude Opus 5.5): I99 from X44's strategy note
 
 # Round 11: ideas and unexplained regularities
 
@@ -309,6 +309,19 @@ I71 are open ends of a round-10 referee that had no entry. New ideas start at I7
   that unit does not cover (unchecked). Kind if launched: an exploration lane (Astra-type; `swarm/X42/MISSION.md`).
 
 ## Ideas for the (ii-a) first target and Theorem 1's scope at s0 = 0
+
+### I99. Prune M93's h0 -> 0 boundary with the plane fact d8c90967, in raw coordinates (source: `rounds/R11/STRATEGY.md` Sec. 5, X44)
+
+- Source: the round-11 strategy assessor X44 (26 Nov), entered by the orchestrator.
+- Idea: conditional on d8c90967 ((i) at stage 11 on h0 = 0 mod p, CLAIM; its controls I95CTL, I95SING pending), a
+  characteristic-0 jet whose raw Taylor coordinates are integral at a place above 65521 with g0, s0 units and h0
+  reducing to 0 reduces to an excluded jet of the native h0 = 0 plane; this covers h0 of positive valuation as well as
+  h0 = 0. A point with finite eliminated-core coordinates can still have a pole once the raw coordinates are recovered
+  through a pivot containing h0, so the h0-edge chart of M93's inventory may be removable or mergeable with a chart at
+  jet infinity.
+- First test: in M93's pricing lane, back-substitute the recorded pivots on one h0-edge chart at its generic point and
+  identify which raw coefficient must have a pole (a few workstation hours).
+- State: open (26 Nov). Carry over with M93's pricing.
 
 ### I65. The family form on the plane (source: R10 I65)
 
