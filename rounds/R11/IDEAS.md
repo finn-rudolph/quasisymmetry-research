@@ -1,4 +1,4 @@
-Last updated 2026-11-27 14:59 by the referee of X52 (Claude Opus 5.5): new I111 (X52); I82, I102 states
+Last updated 2026-11-27 15:26 by the referee of X49's continuation (Claude Opus 5.5): I107 state; new I112, U46 (X49's continuation)
 
 # Round 11: ideas and unexplained regularities
 
@@ -393,17 +393,17 @@ I71 are open ends of a round-10 referee that had no entry. New ideas start at I7
   unit square, so check such a transfer to X49's Gamma_V, or verify the needed normal rows directly there (heuristic;
   1-2 h). (b) For the z-unit T2 at order two, the coefficient pieces are R/(a_i) and
   R/((a_i) + {s.b : s.a = 0}), so only the exact syzygies of the constant rows are needed (ACCEPTED).
-- State: **tried by X49 (27 Nov, gated lane): partly.** Closed (exact at 65521, ACCEPTED): the (h, s) corner with raw
-  levels 3-7 integral and any level-8 poles, by level-8 quotient coordinates (the planned raw s = 0 graph does not
-  exist on k8v1 != 0), and one first k4v0 pole chart (1fe0eca7). Reduced, not closed: Gamma_V to at most 60 residue
-  h-values at quadratic order; the eight multiplier centres (exact over Q) keep positive-dimensional direction
-  schemes; the z-unit residues located (1134 points off Q, positive-dimensional on Q = 0), T2 missing. The gate was
-  called failed by its letter after about 20 minutes; in substance it is undecided on the earlier raw poles. Raised,
-  not followed: quotient coordinates may remove other spurious pole directions before residues are taken (heuristic).
-  The referee's continuation: re-gate on the earlier raw poles at (h, s) (two-level blocks for the columns each
-  level leaves silent; one session, half a day, about 50 %), then Gamma_V's fibres and the multiplier centres with
-  X48's tangent-derivative pencil (2-4 h) and the z-unit T2; the whole lift about 15-20 %, several sessions.
-  `swarm/X49/result.md`, `swarm/X49/REVIEW.md` (verdicts 1-10, Continuation).
+- State: **tried by X49 (27 Nov, two turns): did not work for the corners; the lift stopped** (the user's re-gate on
+  step 1, the earlier raw poles at (h, s), did not pass, 14:08-14:44). Closed at the (h, s) corner (exact at 65521):
+  raw levels 3-6 integral with any higher poles and a single k4v0 pole of any order (ACCEPTED, 0e37d935); only z
+  unbounded in the core and v4-maximal first poles at levels 4-5 (in outline, 3618a90b). Open there: every stratum
+  with two or more unbounded raw directions (positive-dimensional necessary systems after one or two strict steps;
+  156 occupied mixed-infinity cones), and levels 3-5 integral with a level-6 pole: 10 + 30 exact centres of rank 13
+  of 14 with an s-tangent (X49's closure of the 10 was an evaluation error, `swarm/X49/REVIEW_2.md` Errors 1).
+  Unchanged from the first turn: Gamma_V reduced to at most 60 residue h-values, the eight multiplier centres, the
+  z-unit residues located; the other corners, parameter poles and mixed infinity untouched. Steps 2-3 (Gamma_V with
+  X48's pencil, the z-unit T2) were not started (the stop rule). With I106 walled at the same corner, Theorem A0 over
+  Q needs a new idea (I112). `swarm/X49/result_1.md`, `result.md`, `earlier.md`, `swarm/X49/REVIEW.md`, `REVIEW_2.md`.
 
 ### U45. The g_1-edge's eight multiplier centres carry the special factors (source: `swarm/X49/theorem.md` B1-B3)
 
@@ -413,6 +413,17 @@ I71 are open ends of a round-10 referee that had no entry. New ideas start at I7
   are positive-dimensional in each of the three charts. On the z-unit face the off-Q residue algebra (1134 points) has
   no F_p-rational h. Exact over Q (H8) and at 65521 (`swarm/X49/REVIEW.md` verdicts 6-8).
 - State: unexplained (the lane notes the coincidence, `theorem.md` B2). Matters for I107's g_1-edge continuation.
+
+### U46. Rank 13 of 14 with an s-tangent at every "levels 3-5 integral" centre of the (h, s) corner (source: `swarm/X49/REVIEW_2.md` verdicts 3-4)
+
+- At the raw (h, s) corner with levels 3-5 integral, the divided system of X49's P_6 has 10 exact centres over
+  k3v3 = 0 (a Q-algebra over 483840 g_1^10 - 1291200 g_1^8 + ... - 10130432) and 30 over k3v3 = 1/8. At every one the
+  Jacobian in all 14 coordinates has rank 13: the h-column is independent and the kernel vector has v_s = 1, v_h = 0
+  (msolve, exact at 65521; the same on the referee's independent projection). On k3v3 = 1/8 the modular quadratic
+  coefficient along the tangent also vanishes in the cokernel (X49, CLAIM).
+- State: unexplained. Both residue branches of the level-3 row behave alike; the s = 0 family may be tangent to the
+  divided system there. X50's order-two coefficient formula decides each centre (minutes); matters only if I107 or
+  I112 resumes the corner.
 
 ### I111. "C_8 onto" as an identity: rank L = 2 from rank C = 26 alone (source: `swarm/X52/REVIEW.md` verdict 1)
 
@@ -440,6 +451,23 @@ I71 are open ends of a round-10 referee that had no entry. New ideas start at I7
   certified real stage-9 (AX0) jets with s != 0 (6aa2ca0d). If it is negative at both, test along the exceptional
   curve: the physical A0 might then need less than stage 10 there (heuristic; an hour).
 - State: open (27 Nov, from X53's review).
+
+### I112. A corner-adapted Cramer certificate for (AX0)(i)'s piece A in raw coordinates (source: `swarm/X49/REVIEW_2.md`, "Stopping")
+
+- Source: the referee of X49's continuation.
+- Idea: both routes to Theorem A0 over Q stop at the corner h = s = 0: the core is fat there (every core row lies in
+  (h, s)), so every core circuit determinant vanishes there to high order (M108), and the lift has no step for
+  several unbounded raw directions (X49). In M48's raw coordinates the corner face is a reduced linear sheet with a
+  unit Jacobian along the s = 0 family (X49 REVIEW verdicts 1-2, REVIEW_2 verdict 2). A Cramer circuit of the raw
+  rows (after the level-8 quotient) for a target s^m g_1^k (the s = 0 family forces a power of s) might have a
+  determinant u(h, s) with u(0, 0) != 0. Then no zero with s != 0 lies near the corner at any prime, the corner is
+  closed over Q at once, and piece A is left on D(h, s) = 0 away from h = s = 0. Unknown: whether the raw poles force
+  u(0, 0) = 0, as the core's fatness forces det = 0.
+- First test: X47's point-lift support (K65) on the raw rows for the target s g_1^2 at a point of h = 3; then the
+  circuit's determinant mod p on two lines through the origin, (h, s) = (lambda a, lambda b), at a few lambda: its
+  lambda-order at 0 against the order forced by s (heuristic; an hour or two locally). K23 warns that raw-size
+  certificates may be large.
+- State: open (27 Nov, from X49's continuation review).
 
 ## Ideas for the (ii-a) first target and Theorem 1's scope at s0 = 0
 

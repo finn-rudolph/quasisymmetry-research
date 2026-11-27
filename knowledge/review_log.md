@@ -1,4 +1,4 @@
-Last updated 2026-11-27 14:59 by the referee of X52 (Claude Opus 5.5)
+Last updated 2026-11-27 15:25 by the referee of X49's continuation (Claude Opus 5.5)
 
 # Knowledge reviews
 
@@ -932,3 +932,18 @@ By the referee of X52 (the structural review of why stage 10 works for (AX)(i); 
 Checked against sources: K91 listed U35 under "Not shown", but 13108f34 (exact over Q, X45 REVIEW verdict 13) answers
 it. X52's proposals that the graph already implements (F5's polynomial normalization, U35's level, kappa_6 = 30
 g'(x0) exact, [x^5 z] at kappa_6 = 0) were not re-entered.
+
+## Referee of X49's continuation (27 Nov)
+
+By the referee of X49's continuation (step 1 of the lift's re-gate: earlier poles at the (h, s) corner;
+`swarm/X49/REVIEW_2.md`).
+
+| Entry | File | Action | Reason |
+|---|---|---|---|
+| K84 | M | X49 bullet extended (guarded projections P_L, chains of graph comparisons for one unbounded unknown, several unbounded directions leave positive-dimensional systems; the lift stopped); new pitfall bullet (simultaneous `compose` keeps h in substituted values: a false rank 14); scope, evidence, index line | verdicts 2-3, 5, 8-9; Errors 1 |
+| attempts.md | A | (AX0)(i): X49's line rewritten for both turns and the stop; the "Over Q" line rewritten (both routes stop at the corner) | verdict 9; "Stopping" |
+
+Checked against sources: X49's `earlier.md` and `result.md` count the z = 0 branch as closed; the referee's kernel
+charts (on X49's projection and on an independent one) and X49's own matrix evaluated at h = 0 give rank 13 at all
+ten centres, so no lesson or fact records that closure.
+

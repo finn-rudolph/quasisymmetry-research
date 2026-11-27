@@ -4,8 +4,8 @@ title = "Raw (h, s) corner strata of the one-prime lift of (AX0)(i) at 65521 (X4
 kind = "lemma"
 group = "(AX0)(i)"
 tags = ["AX", "AX0", "vacuum", "cert"]
-status = "proved"
-updated = "2026-11-27 12:48 by the referee of X49 (Claude Opus 5.5)"
+status = "superseded"
+updated = "2026-11-27 15:24 by the referee of X49's continuation (Claude Opus 5.5)"
 statement = """
 Raw (h, s) corner strata of the one-prime lift of (AX0)(i) at 65521. Let K be a number field, v a place of K above
 65521, and (h, s, g_1, k) in K^25 with h s g_1 != 0 a zero of the 76 raw rows of model J at stage 10 (M48's build_raw
@@ -39,10 +39,9 @@ files = ["swarm/X49/theorem.md (Sec. A)", "swarm/X49/evidence/A_face.txt", "swar
   "swarm/X49/review/ref_a1.py", "swarm/X49/review/ref_a1.txt", "swarm/X49/review/ref_reruns.txt"]
 depends_on = ["57feea1d|M48's core", "cf2727dc|msolve", "8940ea6a|Singular", "e6534b44|python-flint"]
 +++
-Part of the one-prime lift of [[ea4faafd|(AX0)(i)]]'s piece A, next to
+Superseded by [[0e37d935|Raw (h, s) corner strata of the one-prime lift of (AX0)(i) at 65521 (X49, continuation)]]
+(levels 3-6 integral in (C1); any k4v0 pole order and any ratio v(h)/v(s) in (C2); `swarm/X49/REVIEW_2.md`). It was
+part of the one-prime lift of [[ea4faafd|(AX0)(i)]]'s piece A, next to
 [[d4dedf66|Strata of the one-prime lift of (AX0)(i) at 65521 (X47)]]. A zero of M48's 17-row core with h s g_1 != 0
 gives a raw zero (the other raw unknowns by the monomial pivots; level 8 up to the free direction (2h + s, s, 0) of
-(k8v0, k8v1, k8v6)), so (C1) closes the part of the core's (h, s) corner (x, z, w integral, g_1 a unit) whose other
-raw unknowns of levels 3-7 are integral. Open at this corner: an earlier raw pole (levels 3-7; each level's columns
-k_l v1, k_l v2 vanish in its own top block at h = s = 0), v(h) < v(s) or a mild pole in (C2)'s chart, simultaneous
-poles; not reached: mixed jet infinity (x, z, w are raw unknowns of levels 3-4). `swarm/X49/REVIEW.md`.
+(k8v0, k8v1, k8v6)). `swarm/X49/REVIEW.md`.

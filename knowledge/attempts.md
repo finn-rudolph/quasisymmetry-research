@@ -1,4 +1,4 @@
-Last updated 2026-11-27 14:59 by the referee of X52 (Claude Opus 5.5)
+Last updated 2026-11-27 15:25 by the referee of X49's continuation (Claude Opus 5.5)
 
 # Knowledge base: ledger of attempts per open statement
 
@@ -636,17 +636,22 @@ Statement: [[ea4faafd|(AX0)(i)]]; [[881d8f5d|Theorem A0]] needs it. (AX0) as M34
   strict chart (HSTRICT3: normal form h^3), the h^3 colon (timeouts at 1200 s and 7200 s), HREG4FLAT (466-element
   reconstruction, no candidate at 7936 bits), HWALL2's z = 1/24 input (misguarded by a shadowing loop). All checks
   rerun by the referee. `swarm/X47/result.md`, `theorem.md`, `swarm/X47/REVIEW.md`.
-- X49 (round 11, gated structural lane, Astra, R11 I107; brief of its prior-art check): the lift's open strata at
-  65521. (h, s) corner in M48's raw coordinates: the planned s = 0 graph through the residue sheet does not exist on
-  k8v1 != 0 (k8v0, k8v1 enter only through s k8v0 - (2h + s) k8v1); level-8 quotient coordinates Y, T = h k8v6 give an
-  exact graph with a unit Jacobian and close the corner with raw levels 3-7 integral, any level-8 poles, and one
-  first k4v0 pole chart ([[1fe0eca7|Raw (h, s) corner strata of the one-prime lift of (AX0)(i) at 65521 (X49)]]).
-  Stopped: the gate called failed by its letter after about 20 min; earlier raw poles unmeasured beyond that chart
-  (each level 4-7 leaves two columns that only later rows see). g_1-edge: Gamma_V confined to at most 60 residue
+- X49 (round 11, gated structural lane, Astra, R11 I107; brief of its prior-art check; two turns): the lift's open
+  strata at 65521. (h, s) corner in M48's raw coordinates: level-8 quotient coordinates (the planned s = 0 graph fails
+  on k8v1 != 0), then guarded projections P_L (levels >= L eliminated by monomial pivots) and chains of graph
+  comparisons close raw levels 3-6 integral with any higher poles and a single k4v0 pole of any order
+  ([[0e37d935|Raw (h, s) corner strata of the one-prime lift of (AX0)(i) at 65521 (X49, continuation)]]); only z
+  unbounded in the core and v4-maximal first poles at levels 4-5 by initial forms, in outline
+  ([[3618a90b|Single-direction poles at the raw (h, s) corner by initial forms (X49)]]). Stopped (the user's re-gate on
+  the earlier poles, 27 Nov 14:08-14:44, did not pass): wherever two or more raw directions are unbounded (v0/v1/v2
+  first poles at levels 4-5, simultaneous poles, the k3v0 pole over z = 1/8, x or w unbounded, mixed core infinity:
+  156 occupied cones) the necessary systems stay positive-dimensional after one or two strict steps; levels 3-5
+  integral with a level-6 pole leaves 10 + 30 exact centres of rank 13 of 14 with an s-tangent (the lane's closure of
+  the 10 was an evaluation error, REVIEW_2 Errors 1). g_1-edge (first turn): Gamma_V confined to at most 60 residue
   h-values at quadratic order, the eight multiplier centres exact over Q with positive-dimensional direction schemes,
-  the z-unit residues located (1134 points off Q, positive-dimensional on Q = 0); no T2, nothing closed there. X47's
-  fans reproduce byte for byte. Scope: one prime, raw coordinates of model J. `swarm/X49/result.md`, `theorem.md`,
-  `swarm/X49/REVIEW.md` (continuation priced there).
+  the z-unit residues located; no T2, nothing closed there. Scope: one prime, raw coordinates of model J; the other
+  guard corners, parameter poles and mixed infinity with a non-unit parameter untouched. `swarm/X49/result_1.md`,
+  `result.md`, `earlier.md`, `theorem.md`, `swarm/X49/REVIEW.md`, `REVIEW_2.md`.
 - X50 (round 11, structural lane, Astra/Codex, the user's request): one principle behind the lift at one prime
   (M83-M86, X45, X47, X48). Outcome: the exact local condition, q off V(I : (p theta)^oo), with its number-field
   converse ([[029cccaf|Valuative lift criterion: characteristic-0 centres above p are the points of V(I : (p theta)^oo)
@@ -658,10 +663,10 @@ Statement: [[ea4faafd|(AX0)(i)]]; [[881d8f5d|Theorem A0]] needs it. (AX0) as M34
   at a strict-extremum (nested) axis a simple zero forces h != s (rank-one Hessian), so the physical Theorem A0 needs
   (i) only on real h != s, with a C^1 witness. Stopped: review done, no runs. Scope: no open case decided (D(h, s) is
   not expanded; R11 I109). `swarm/X53/backbone.md` Sec. 4, `swarm/X53/REVIEW.md` verdicts 3, 5.
-- Over Q: what is left is piece A over the curve D(h, s) = 0 (X47). Routes: more Cramer circuits and K67's resultant
-  test mod p to shrink the curve to points (R11 I106, walled as posed by M108's check); or finish the lift at 65521
-  (R11 I107: X49 closed the raw-integral (h, s) corner; the earlier raw poles at (h, s) decide whether the corners
-  have a uniform method).
+- Over Q: what is left is piece A over the curve D(h, s) = 0 (X47). Both routes stop at the corner h = s = 0: more
+  Cramer circuits (R11 I106) are walled there (every det vanishes to high order at the corner, M108), and the lift at
+  65521 (R11 I107) stopped there (X49: no step for several unbounded raw directions). A new idea is needed (R11 I112:
+  a corner-adapted raw certificate; `swarm/X49/REVIEW_2.md`, "Stopping").
 
 ## (AX_p), pressure, stage 10-11, parameters (h^, g0, c0, p0) and s0
 

@@ -1,4 +1,4 @@
-Last updated 2026-11-27 14:59 by the referee of X52 (Claude Opus 5.5)
+Last updated 2026-11-27 15:25 by the referee of X49's continuation (Claude Opus 5.5): K84 (X49's continuation)
 
 # Knowledge base: index (read by every agent at start)
 
@@ -269,7 +269,9 @@ superseded them, the commit that still holds the text); every index line states 
   (T2) without a basis over Q: theta-adic pieces whose coefficient ideals are complete intersections of full residue
   height (Koszul lifting); walls by integral ratios and relative (T1) (X47: (AX0)(i)'s s- and h-edges, jet infinity
   and the rank-two g_1-sheet at 65521). A free top-level direction breaks a raw graph argument: exact quotient
-  coordinates first (X49: the raw (h, s) corner of model J).
+  coordinates first (X49: the raw (h, s) corner of model J); one unbounded raw unknown closes by a chain of graph
+  comparisons, several do not (the lift stopped there); pitfall: simultaneous `compose` leaves h in substituted
+  values (a false rank 14).
 - K54 [census] F_p census of every point at 15-25 primes with a positive control locates exceptional parameters
   (a known non-empty finite set showed points at 7 of 21 primes); evidence only, blind to rarely-fixed Galois orbits,
   counts about one point per Q-component whatever the degree (never a size);

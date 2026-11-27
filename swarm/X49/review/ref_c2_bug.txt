@@ -1,0 +1,10 @@
+Last updated 2026-11-27 15:21 by the referee of X49's continuation (Claude Opus 5.5)
+Output of swarm/X49/review/ref_c2_bug.py (scratch directory shown as <scratch>).
+
+Raw cache SHA-256 d38c6313d9757b87d397920bf98d892ff77ded88e2b71b7f17fe90c71afb1c3c
+second-order entries containing h: 56 of 60
+example: -4*h^3*k3v3 + 18*k3v0^2 - 3/8*g1*k3v3 - k3v3^2 - 4*k3v3*k4v4 - 3*k3v0 - 3/2*k4v1
+centre g1 = 51786, h = 0 (correct): rank of (h, s, 12 face columns) = 13; face + s = 12; face + h = 13
+centre g1 = 51786, h read as 1 (X49): rank of (h, s, 12 face columns) = 14; face + s = 13; face + h = 13
+centre g1 = 13735, h = 0 (correct): rank of (h, s, 12 face columns) = 13; face + s = 12; face + h = 13
+centre g1 = 13735, h read as 1 (X49): rank of (h, s, 12 face columns) = 14; face + s = 13; face + h = 13

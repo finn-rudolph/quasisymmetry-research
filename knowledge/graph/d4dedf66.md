@@ -5,7 +5,7 @@ kind = "lemma"
 group = "(AX0)(i)"
 tags = ["AX", "AX0", "vacuum", "cert"]
 status = "proved"
-updated = "2026-11-27 12:47 by the referee of X49 (Claude Opus 5.5)"
+updated = "2026-11-27 15:24 by the referee of X49's continuation (Claude Opus 5.5)"
 statement = """
 Strata of the one-prime lift of (AX0)(i) at 65521. Let K be a number field, v a place of K above 65521, and
 (h, s, g_1, x, z, w) in K^6 with h s g_1 != 0 a zero of M48's 17-row core of model J at stage 10 (x = k3v1, z = k3v3,
@@ -55,7 +55,10 @@ The lift of [[ea4faafd|(AX0)(i)]]'s piece A at one prime (K84). Still open for t
 10): the g_1-edge at normal rank drop and with z a unit; the corners (h, s), (h, g_1), (s, g_1), (h, s, g_1) with
 bounded jets; parameter poles; jet infinity with a nonunit parameter. Over Q, piece A is already reduced to the curve
 of [[6957894c|(AX0)(i) off the curve D(h, s) = 0 over Q (X47)]].
-X49 (27 Nov): the (h, s) corner with raw levels 3-7 integral and one first-pole chart are closed in
-[[1fe0eca7|Raw (h, s) corner strata of the one-prime lift of (AX0)(i) at 65521 (X49)]]; the g_1-edge rank drop and
-z-unit part are reduced, not closed; X47's fan scripts reproduce byte for byte, their completeness stays CLAIM
-(`swarm/X49/REVIEW.md` verdicts 6-9).
+X49 (27 Nov): at the (h, s) corner, raw levels 3-6 integral and a single k4v0 pole are closed in
+[[0e37d935|Raw (h, s) corner strata of the one-prime lift of (AX0)(i) at 65521 (X49, continuation)]], and two
+single-direction pole strata in
+[[3618a90b|Single-direction poles at the raw (h, s) corner by initial forms (X49)]]; the rest of the corner (several
+unbounded directions; 40 finite centres with an s-tangent at levels 3-5 integral) stays open, and the lift stopped
+there (`swarm/X49/REVIEW_2.md`); the g_1-edge rank drop and z-unit part are reduced, not closed; X47's fan scripts
+reproduce byte for byte, their completeness stays CLAIM (`swarm/X49/REVIEW.md` verdicts 6-9).

@@ -1,0 +1,48 @@
+Last updated 2026-11-27 15:21 by the referee of X49's continuation (Claude Opus 5.5)
+
+Reruns of X49's continuation scripts (continuation/README.txt), 27 Nov 14:52-15:18, cores 4-7, each through
+swarm/sw run X49 on a scratch copy of swarm/X49/*.py whose output paths point outside the repository; the raw cache
+rawq49.pkl (sha256 d38c6313...) and X47's coreq.pkl (a8059a6b...) as in the README. Comparison: the lane's
+continuation/*.txt against the rerun output with timings, script hashes, sw reminder lines and blank lines removed.
+
+file                     wall      result
+partial_7                  2.09 s   identical
+partial_6                  3.40 s   identical
+partial_5                  6.21 s   identical
+partial_4                  9.32 s   identical
+projgraph_7                1.59 s   identical
+projgraph_6                1.46 s   identical
+projgraph_5                1.80 s   identical
+projface_6                 1.39 s   identical
+projctrl                   2.67 s   identical
+k4_tau                     1.85 s   identical
+k4_h                       1.95 s   identical
+lowprobe                   0.43 s   identical
+simultaneous               3.45 s   identical
+rawtop_4                   9.76 s   identical
+rawtop_5                   6.09 s   identical
+corepole_z_control         0.87 s   identical
+corepole_k3v1              3.27 s   identical
+corepole_k4v4              1.49 s   identical
+cornerinf                 12.04 s   identical
+corner_refine             59.22 s   identical
+qpath_refine               3.66 s   identical
+qwall                      1.97 s   identical
+qwall2                     6.92 s   identical
+six_z8_p                   1.03 s   identical
+six_z8_q                   2.20 s   identical
+six_z8_algrank             1.25 s   identical
+six_z0_p                   1.77 s   identical
+six_z0_q                   1.82 s   identical
+six_z0_algrank             1.78 s   identical
+z8_taylor_p                1.73 s   identical
+z8_elim_stripped          16.29 s   identical
+z8last                    74.52 s   identical
+z8_graph_first             1.26 s   identical
+
+Notes: partial4..7.pkl rebuilt with sha256 equal to the README (6060e569..., d11131b3..., b1edf3ee..., f69a3dc0...).
+k4_tau, k4_h are continuation/k4_tau_final.txt, k4_hfinal.txt. cornerinf: the rerun of corner_inf.txt equals the lane's
+continuation/corner_inf.txt line by line except one sw reminder line. six_z0_q: the lane's file has one more line (a
+Singular run of 100 s that timed out); the rerun prints the two lines before it identically.
+Extra run: k4pole49.py --project 6 (2 s): the first face of both k4v0 charts on P_6 is exactly the seven-normal
+floor (chart tau: Z,U,k4v4,k4v2,k4v1,k3v1,k3v0+g1/12, dim 6; chart h: the same, dim 5); X49's files do not record it.

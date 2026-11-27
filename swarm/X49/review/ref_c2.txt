@@ -1,0 +1,44 @@
+Last updated 2026-11-27 15:26 by the referee of X49's continuation (Claude Opus 5.5)
+Output of swarm/X49/review/ref_c2.py (scratch directory shown as <scratch>).
+
+[   4.2s] raw rows 76 coordinates ['h', 's', 'g1', 'k3v0', 'k3v1', 'k3v3', 'k4v0', 'k4v1', 'k4v2', 'k4v4', 'k5v0', 'k5v1', 'k5v2', 'k5v4', 'k6v0', 'k6v1', 'k6v2', 'k6v5', 'k7v0', 'k7v1', 'k7v2', 'k7v5', 'k8v0', 'k8v1', 'k8v6']
+[   4.4s] level 8 removed by Y (row 56) and T (row 54): 74 rows
+[   4.8s] P7': 70 rows 41050 terms; pivots [('k7v5', '-480*h', 638), ('k7v1', '480*h*g1', 3739), ('k7v0', '-80640*h*s', 1631), ('k7v2', '82575360*h^2', 1430)]
+[   5.5s] level 6 order ['k6v5', 'k6v2', 'k6v1', 'k6v0'] : no monomial pivot for any of ['k6v0']
+[   6.4s] P6': 66 rows 73999 terms; pivots [('k6v0', '-16*s', 378), ('k6v1', '1280/3*h', 400), ('k6v2', '2642411520000*h*s*g1', 1966), ('k6v5', '32*h', 222)]
+[   8.5s] P5': 62 rows 133584 terms; pivots [('k5v4', '96*h', 64), ('k5v1', '245760*h*g1', 553), ('k5v0', '-7680*h*s', 207), ('k5v2', '-1310720*h^2', 175)]
+[   8.6s] all coefficients of P7', P6', P5' are p-integral, every row p-primitive
+[  12.3s] 1a. P7' exact s=0 graph residual rows: []
+[  13.1s] 1b. P7' face h=s=0, g1!=0 inside the sheet: targets not unit: [] of 12
+[  13.6s] 1c. P7' Jacobian (s + 12 normals) at the sheet: kernel charts not unit: [] of 13
+[  13.7s] 2a. P6' exact s=0 graph residual rows: []
+[  14.0s] 2b. P6' face with z=0 inside the sheet: targets not unit: []
+[  14.3s] 2c. P6' vertical Jacobian (9 normals) on the z=0 sheet: kernel charts not unit: []
+[  14.4s] own-P6' 2d. Q = P6'(graph + s(1,u))/s: exact division, 66 rows
+[  14.4s] own-P6' 2e. msolve solve mode on the face of Q (h=s=0, g1 guarded): SOLUTIONS (solve, dimension 0, degree 10); input sha256 8f9458126d09de7c; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 1.33 GB dimension 0 degree 10
+[  14.5s] own-P6' 2f. Singular over Q, face of Q: {'dim': '0', 'vdim': '10', 'elim': '483840*g1^10-1291200*g1^8+14531616*g1^6+15554503*g1^4+9477620*g1^2-10130432'}
+[  14.5s] own-P6' 2g. lex basis over Q: 13 elements; shape form: True ; p-adic valuations of denominators after dividing by leading coefficients: [0]
+[  15.9s] own-P6' 2h. Jacobian of Q in all 14 coordinates at the face of Q: kernel charts not unit: ['u_k3v0', 'u_k3v1', 'u_k3v3', 'u_k4v1', 'u_k4v2', 'u_k4v4', 'u_k5v1', 'u_k5v2', 'u_k5v4', 'g1', 'k4v0', 'k5v0', 's']
+[  16.2s] own-P6' 2i. s-chart kernel system (face of Q, J v = 0, v_s = 1) in solve mode: SOLUTIONS (solve, dimension 0, degree 10); input sha256 29a98079f9db259a; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.3 s; peak 1.33 GB dimension 0 degree 10
+[  16.3s] X49 P_6 pickle sha256 b1edf3eec3f1c96b10a9b3f38d6cb2b656696ac90671d50ada2130d1dc8ba717
+[  16.9s] X49 P_6: 60 rows; exact s=0 graph residual rows: []
+[  17.0s] X49-P6 2d. Q = P6'(graph + s(1,u))/s: exact division, 60 rows
+[  17.0s] X49-P6 2e. msolve solve mode on the face of Q (h=s=0, g1 guarded): SOLUTIONS (solve, dimension 0, degree 10); input sha256 26a65766abd4449b; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 1.33 GB dimension 0 degree 10
+[  17.1s] X49-P6 2f. Singular over Q, face of Q: {'dim': '0', 'vdim': '10', 'elim': '483840*g1^10-1291200*g1^8+14531616*g1^6+15554503*g1^4+9477620*g1^2-10130432'}
+[  17.1s] X49-P6 2g. lex basis over Q: 13 elements; shape form: True ; p-adic valuations of denominators after dividing by leading coefficients: [0]
+[  18.4s] X49-P6 2h. Jacobian of Q in all 14 coordinates at the face of Q: kernel charts not unit: ['u_k3v0', 'u_k3v1', 'u_k3v3', 'u_k4v1', 'u_k4v2', 'u_k4v4', 'u_k5v1', 'u_k5v2', 'u_k5v4', 'g1', 'k4v0', 'k5v0', 's']
+[  18.8s] X49-P6 2i. s-chart kernel system (face of Q, J v = 0, v_s = 1) in solve mode: SOLUTIONS (solve, dimension 0, degree 10); input sha256 ed8eba46a19b85ef; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.4 s; peak 1.33 GB dimension 0 degree 10
+[  19.1s] union 2d. Q = P6'(graph + s(1,u))/s: exact division, 126 rows
+[  19.1s] union 2e. msolve solve mode on the face of Q (h=s=0, g1 guarded): SOLUTIONS (solve, dimension 0, degree 10); input sha256 a97ca58bd3914362; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 1.33 GB dimension 0 degree 10
+[  19.2s] union 2f. Singular over Q, face of Q: {'dim': '0', 'vdim': '10', 'elim': '483840*g1^10-1291200*g1^8+14531616*g1^6+15554503*g1^4+9477620*g1^2-10130432'}
+[  19.2s] union 2g. lex basis over Q: 13 elements; shape form: True ; p-adic valuations of denominators after dividing by leading coefficients: [0]
+[  21.0s] union 2h. Jacobian of Q in all 14 coordinates at the face of Q: kernel charts not unit: ['u_k3v0', 'u_k3v1', 'u_k3v3', 'u_k4v1', 'u_k4v2', 'u_k4v4', 'u_k5v1', 'u_k5v2', 'u_k5v4', 'g1', 'k4v0', 'k5v0', 's']
+[  21.5s] union 2i. s-chart kernel system (face of Q, J v = 0, v_s = 1) in solve mode: SOLUTIONS (solve, dimension 0, degree 10); input sha256 4db1d2ef1c620ef4; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.4 s; peak 1.33 GB dimension 0 degree 10
+[  21.5s] done
+wall 21.67 s, maxrss 1395132 KB
+
+Distinct points (swarm/X49/review/ref_c2_npts.py on two inputs written above, msolve -P 1):
+q_X49-P6_schart_solve.ms 10 distinct points: 10 orbits: [1, 1, 8]   (centres with a kernel vector v_s = 1)
+q0_solve_X49-P6.ms 10 distinct points: 10 orbits: [1, 1, 8]          (the centres of the face of Q)
+So all ten centres carry an s-tangent: Jacobian rank 13 of 14 at each (the 12 face columns have rank 12 and the
+h kernel chart is UNIT).

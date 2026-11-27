@@ -1,0 +1,22 @@
+Last updated 2026-11-27 15:21 by the referee of X49's continuation (Claude Opus 5.5)
+Output of swarm/X49/review/ref_c2b.py (scratch directory shown as <scratch>).
+
+[   0.8s] P6' rows 66
+[   3.6s] chart A rows 66
+[   3.8s] A1 normals ['U', 'Z', 'k3v1', 'k4v1', 'k4v2', 'k4v4', 'k3v0'] | face outside the root: [] | kernel charts not unit: []
+[   3.9s] A1 divisor tau
+[   4.2s] A2 normals ['U', 'Z', 'k3v1', 'k4v1', 'k4v2', 'k4v4', 'k3v0', 'k5v2', 'k5v4'] | face outside the root: [] | kernel charts not unit: []
+[   4.3s] A2 divisor tau
+[   4.6s] A3 normals ['U', 'Z', 'k3v1', 'k4v1', 'k4v2', 'k4v4', 'k3v0', 'k5v2', 'k5v4', 'k5v1'] | face outside the root: [] | kernel charts not unit: []
+[   4.6s] A3 LAST: rows nonzero at the root: 0 (0 = the root is an exact zero: comparison forces s = 0)
+[   7.3s] chart B rows 66
+[   7.6s] B1 normals ['U', 'Z', 'k3v1', 'k4v1', 'k4v2', 'k4v4', 'k3v0'] | face outside the root: [] | kernel charts not unit: []
+[   7.7s] B1 divisor eta
+[   7.9s] B2 normals ['U', 'Z', 'k3v1', 'k4v1', 'k4v2', 'k4v4', 'k3v0', 'k5v4'] | face outside the root: [] | kernel charts not unit: []
+[   8.0s] B2 divisor tau
+[   8.2s] B3 normals ['U', 'Z', 'k3v1', 'k4v1', 'k4v2', 'k4v4', 'k3v0', 'k5v2', 'k5v4'] | face outside the root: [] | kernel charts not unit: []
+[   8.3s] B3 divisor tau*eta
+[   8.6s] B4 normals ['U', 'Z', 'k3v1', 'k4v1', 'k4v2', 'k4v4', 'k3v0', 'k5v2', 'k5v4', 'k5v1'] | face outside the root: [] | kernel charts not unit: []
+[   8.6s] B4 LAST: rows nonzero at the root: 0 (0 = the root is an exact zero: comparison forces s = 0)
+[   8.6s] single k4v0 pole excluded in charts: {'A': True, 'B': True}
+wall 8.79 s, maxrss 754416 KB

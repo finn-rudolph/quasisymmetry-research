@@ -1,4 +1,4 @@
-Last updated 2026-11-27 13:59 by the referee of X48 (Claude Opus 5.5)
+Last updated 2026-11-27 15:25 by the referee of X49's continuation (Claude Opus 5.5)
 
 # Knowledge base: methods and tools
 
@@ -1234,6 +1234,18 @@ formats: `qslib/README.md`.
     T = h k8v6; every row F_low + aY + dT over Q, with constant a or d in two rows) are integral whenever the lower
     levels are, so top-level poles cost nothing, and they carry an explicit s = 0 zero with a unit Jacobian. In a raw
     level chain each level's top block may also leave columns that only later rows see (two per level at that corner).
+    Lower levels: eliminate every level >= L by affine pivots with monomial coefficients (a necessary system P_L; any
+    poles above L allowed); the s = 0 graph survives in P_L, and the same comparison closed "levels 3-6 integral"
+    (L = 7). One unbounded unknown closes by a chain of graph comparisons: compare, divide the normal differences and
+    the rows by the boundary, compare again, until the root is an exact zero (three or four steps for a k4v0 pole of
+    any order). Where several raw directions are unbounded, initial-form tests left positive-dimensional necessary
+    systems after one or two further strict steps (the s = 0 family reaches raw infinity along its free v0 unknowns),
+    and at L = 6 the residue branches z = 0, 1/8 gave 10 + 30 exact centres of rank 13 of 14 with an s-tangent; the
+    lift stopped there (X49 REVIEW_2).
+  - Pitfall (X49 REVIEW_2 Errors 1): flint's `compose` substitutes simultaneously, so a point {h: 0, k3v0: -g_1/12 -
+    h^3/3} leaves h inside k3v0's value, and an evaluator that reads only the face coordinates' exponents then takes h
+    as 1. A rank 14 claimed at ten centres came from this; the true rank is 13. Check ranks at centres by kernel charts
+    on the polynomial system (msolve), which evaluates every variable.
   - A sheet on which every row vanishes, with linear normal matrix of rank two and kernel V (X47, the g_1-edge): then
     n = tV + t^2 E, and the second-order affine equations in E closed the rank-two part mod p in seconds. The rank-drop
     locus needs another chart.
@@ -1269,9 +1281,11 @@ formats: `qslib/README.md`.
   (X47, model J, 3 unknowns, parameters h, s, g_1): jet infinity over the torus (order 6, basis of 64), the bounded
   s-edge (order 5, basis of 62), the bounded h-edge (order 4 on the simple-root open, order 2 on the walls z = 1/24 and
   1/32, the graph by a Jacobian) and the rank-two g_1-edge sheet, each check seconds to a few minutes locally; one
-  cluster run (HWALL2's wall 32: 507 s, 12.6 GB). The (h, s) corner with raw levels 3-7 integral (X49, the quotient
-  above; seconds). Not shown: the g_1-edge at rank drop and with k3v3 a unit (reduced to finite h-sets and located
-  residues, X49), the corners with an earlier raw pole or another guard, parameter poles, mixed jet infinity.
+  cluster run (HWALL2's wall 32: 507 s, 12.6 GB). At the (h, s) corner: raw levels 3-6 integral, a single k4v0 pole,
+  only z unbounded, first poles at levels 4-5 with the v4 unknown maximal (X49; seconds each). Not shown, and the
+  lift stopped there: the (h, s) corner with several unbounded raw directions or a level-6 pole over integral levels
+  3-5 (40 centres with an s-tangent); the g_1-edge at rank drop and with k3v3 a unit (reduced to finite h-sets and
+  located residues, X49); the other guard corners, parameter poles, mixed jet infinity.
 - Evidence: the lemmas proved (ACCEPTED, M83, M85, M86); units exact mod p and over Q, one prime, CLAIM as a whole.
   Source: `swarm/M83/theorem.md` (Sec. 2-4, 6, 9), `swarm/M83/REVIEW.md` (verdicts 1-16, Errors 1-2, Open ends 3),
   `swarm/M85/theorem.md` (Sec. 1-4), `swarm/M85/REVIEW.md` (verdicts 1-10, Errors 1-3, Open ends 3-4),
@@ -1281,7 +1295,9 @@ formats: `qslib/README.md`.
   referee of M86; rewritten 2026-11-27 02:43 by the referee of X45; X47's strata ACCEPTED (exact at 65521),
   `swarm/X47/theorem.md`, `swarm/X47/REVIEW.md` (verdicts 4-7), rewritten 2026-11-27 09:28 by the referee of X47;
   X49's raw (h, s) corner ACCEPTED (exact at 65521), `swarm/X49/theorem.md` Sec. A, `swarm/X49/REVIEW.md` (verdicts
-  1-4), rewritten 2026-11-27 12:47 by the referee of X49; the exact condition at q and the (T2) bullet ACCEPTED
+  1-4), rewritten 2026-11-27 12:47 by the referee of X49; X49's continuation: levels 3-6 and the single k4v0 pole
+  ACCEPTED, two single-direction strata in outline, the z = 0 centres' closure rejected, `swarm/X49/earlier.md`,
+  `swarm/X49/REVIEW_2.md` (verdicts 1-9, Errors 1), rewritten 2026-11-27 15:25 by the referee of X49's continuation (Claude Opus 5.5); the exact condition at q and the (T2) bullet ACCEPTED
   (textbook algebra), `swarm/X50/principle.md` Sec. 1-2, `swarm/X50/REVIEW.md` (verdicts 1-7), rewritten
   2026-11-27 12:54 by the referee of X50; X48's strata ACCEPTED as an implication, its residue tests CLAIM at 65521,
   `swarm/X48/theorem.md`, `rank.md`, `k0.md`, `swarm/X48/REVIEW.md` (verdicts 1-13), rewritten 2026-11-27 13:59 by
