@@ -244,3 +244,4 @@
 11-27 12:37 | X48 | INFO | PAUSED for K0QF. The finite direction on the off-D K0 graph is the only remaining I105 test. Both pivot walls, regular rank divisor, shared C_V incl. K0, K1 and both vertical strata are closed with CLAIM. I104 answered. All local runs ended.
 11-27 12:39 | ORCH | INFO | X48/K0QF submitted: 30722742 (16 cores, 96G, 3 h 20, g16).
 11-27 12:49 | X48 | INFO | K0QF provisional dimension zero and unweighted length 98. False projected points require every selected augmented triple to have rank at most two. The undivided full-matrix test in the finite algebra is prepared; see rank.md. Await exact 30723016.
+11-27 12:49 | X48 | INFO | PAUSED for exact K0QF 30723016. If confirmed dimension zero, obtain g2 coefficients and run the prepared full-matrix test. It restores h, verifies source normal forms and assesses all three relative column pairs. See NOTES.md. All local runs ended.
