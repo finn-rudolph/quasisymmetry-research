@@ -102,7 +102,7 @@ on QOSMaxMemoryPerUser; X41's six jobs cancelled on the user's go at 09:09, OUT 
 
 ## Next free IDs
 
-M106, X44, S2 (M105: guard-weight infrastructure check, 26 Nov 18:3x; X42, X43: checks for Astra lanes, 26 Nov 16:4x; M103: I85/U37, M104: U32, checks 26 Nov 13:4x; M100: U38, M101: the s = 0 face I84/I87, M102: I86, checks 26 Nov 12:4x; M98: U31/U34 check, M99: U36 check, 26 Nov 10:0x; M97: the I82 check, 26 Nov 10:0x; checks launched 26 Nov: M93 lifting (i)'s mod-p UNIT; M94 I56/U28 edges of E_T(R); M95 I27 full-jet closure; M96 U2/U5 why stage 10 is empty; M96 lane on 0-3, the orchestrator on 16-19).
+M107, X44, S2 (M106: the I96 check, 26 Nov 20:4x; M105: guard-weight infrastructure check, 26 Nov 18:3x; X42, X43: checks for Astra lanes, 26 Nov 16:4x; M103: I85/U37, M104: U32, checks 26 Nov 13:4x; M100: U38, M101: the s = 0 face I84/I87, M102: I86, checks 26 Nov 12:4x; M98: U31/U34 check, M99: U36 check, 26 Nov 10:0x; M97: the I82 check, 26 Nov 10:0x; checks launched 26 Nov: M93 lifting (i)'s mod-p UNIT; M94 I56/U28 edges of E_T(R); M95 I27 full-jet closure; M96 U2/U5 why stage 10 is empty; M96 lane on 0-3, the orchestrator on 16-19).
 
 ## Large files outside git
 
