@@ -1,0 +1,16 @@
+S cache sha256 1c4756ff421922394d030ee2c80534e06cd2c3883a2be68ddabd93aeb64ae244
+stage 3 nonzero conditions 0
+stage 4 nonzero conditions 0
+EC9 sha256 95c0ce3f677f93739a57ad8e6a8cae7240fb2a99b146c827d0e95e39e59adf87
+input footprint 7a32c1b6dc6e86ef8b1bd4c4183bee9d5a0241d435da728b647eb86e1a36577c P pivot -12 F4 multiplier 24*ph + 240*ps
+reduce_ff: 17 equations in ['ph', 'ps', 'e3_1', 'e3_3', 'e4_2', 'e4_4']; terms [455, 293, 518, 208, 91, 109, 191, 109, 566, 306, 303, 580, 879, 901, 1472, 22, 109]; degrees [21, 18, 20, 16, 13, 13, 15, 13, 20, 18, 18, 20, 23, 23, 25, 8, 13]; eliminated 1 (0 constant, 1 unit, 0 parameter pivots) (0.1s)
+residue pivots ['e3_2'] rows [(455, 21), (293, 18), (518, 20), (208, 16), (91, 13), (109, 13), (191, 15), (109, 13), (566, 20), (306, 18), (303, 18), (580, 20), (879, 23), (901, 23), (1472, 25), (22, 8), (109, 13)]
+variables ['ph', 'ps', 'e3_1', 'e3_3', 'e4_2', 'e4_4'] guard terms 1
+input sha256 8588f41784b7cdc7c1880b7ef73ecc18bf0fd1196a3290677c56971ffb5a2cc1
+BASIS (g2, 69 elements); input sha256 8588f41784b7cdc7; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 1.6 s; peak 0.42 GB
+unit False vdim None
+basis elements 69
+1*zg0^1*ph^1*ps^1+65520
+1*ph^2*ps^1*e3_3^1+21842*zg0^1*ps^1*e3_3^2+21859*ph^1*e3_3^3+65505*ps^1*e3_3^3+65520*zg0^1*ps^1*e3_3^1*e4_4^1+21819*ph^1*e3_3^2*e4_4^1+21844*ph^1*e3_3^2+43686*ps^1*e3_3^2
+1*ph^1*e3_3^3*e4_4^1+21755*zg0^1*ps^1*e3_3^2+4095*ph^1*e3_3^3+57331*ps^1*e3_3^3+24570*ph^1*e3_3^2*e4_4^1+60914*ph^1*e3_3^2+52212*ps^1*e3_3^2
+1*zg0^1*ps^1*e3_3^2*e4_4^1+19110*zg0^1*ps^1*e3_3^2+43684*ph^1*e3_3^3+43682*ph^1*e3_3^2*e4_4^1+27299*ph^1*e3_3^2+21840*ps^1*e3_3^2

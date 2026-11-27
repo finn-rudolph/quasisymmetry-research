@@ -1,9 +1,11 @@
-Last updated 2026-11-27 14:53 by X51
+Last updated 2026-11-27 14:57 by X51
 
 # X51 notes
 
-Status: D0 complete, exact over Q pending referee. The raw real cubic is simpler before imposing the stage-5 row E_(5,001); adding one twelfth of that row gives the fitted nr3. See theorem.md and dictionary.py/.txt. The partition distinguishes D (integral h) from E (parameter poles).
+Status: D0 exact over Q. Raw cubic nr3 plus E_(5,001)/12 gives the polynomial map. Theorem, dictionary.py and dictionary.txt give the derivation and partition.
 
-D1 next: set t=1/e5_1, Z=g/t and P=P5/t. The unit pivot equations give an affine high solution in e5_1; multiply the fifth equation by t and use Z (t T)=(t B0_U+B1_U)P. This is an integral chart. At the residue, P5=0 since a row with u a unit bounds P. A1 then requires H's z-slope to vanish; A2 need not. Build both planes, including the compatibility of the two u rows, then evaluate the local chart along the surviving graphs.
+D1: the integral chart uses t=1/e5_1, Z=g/t and P=P5/t. Both u-rows have exact slopes u P5 mod g. Their coefficients are -12 for (9,041) and 24h+240s for F4. The former bounds P and the latter can be combined with it. The scaled H row gives Z K=(tB0_U+B1_U)P, K=tT. For res(Z) nonzero the H slope vanishes. Exact msolve A1 all-plane unit, with Singular slice at (3,7), closes A1 at CLAIM grade. A2 W2-guarded exact plane is also a unit. A2 unguarded nonunit, including vertical support. Next: determine A2's residue support and order-two obstruction on F via the t=0 face, with the exact I105 tangent supplying the all-t identity on unit-minor charts. a_residue.py uses the X48 reproducible coefficient cache.
 
-No runs or cluster requests pending.
+D2: build the h-corner affine matrix after both chain changes. Separate the extra q direction into h*eta, g*eta, and (4ds-3a)*eta. Determine ranks and the projected equations on each exceptional locus. D3: price_faces.py measures the generator-level boundary at selected points. C2a beyond D2 remains open.
+
+Local probes are in progress. No cluster requests.

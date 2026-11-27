@@ -1,0 +1,126 @@
+evencore_q.pkl sha256 95c0ce3f677f93739a57ad8e6a8cae7240fb2a99b146c827d0e95e39e59adf87
+EC9 ['e3_1', 'e3_2', 'e3_3', 'e4_2', 'e4_4']
+EC9_B_specialized OK; script sha256 72c23f34717faec9; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.39 GB
+component 1 dimension 3 rows 2
+e4_4
+e3_2
+component 2 dimension 3 rows 3
+e3_3^2-26588*e3_2
+e3_2*e3_3-26588*e4_4
+e3_2^2-e3_3*e4_4
+QSLIB_VALUE_BEGIN dimension
+3
+QSLIB_VALUE_END dimension
+QSLIB_VALUE_BEGIN components
+2
+QSLIB_VALUE_END components
+QSLIB_END_13838a2f6ba10b89
+F-end test point (1, 0, 0, 26541, 0) violated rows 0
+EC9_C2b OK; script sha256 7b13edcf8a23c56f; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.39 GB
+component 1 dimension 4 rows 1
+e3_3
+component 2 dimension 4 rows 1
+e3_2*e3_3^2-19090*e3_2^2+3613*e3_3*e4_4
+QSLIB_VALUE_BEGIN dimension
+4
+QSLIB_VALUE_END dimension
+QSLIB_VALUE_BEGIN components
+2
+QSLIB_VALUE_END components
+QSLIB_END_dfda1dd0c79fe710
+EC9_D OK; script sha256 429a13434c2fe565; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.39 GB
+component 1 dimension 4 rows 1
+e3_3^2-26588*e3_2+5369*e3_3
+QSLIB_VALUE_BEGIN dimension
+4
+QSLIB_VALUE_END dimension
+QSLIB_VALUE_BEGIN components
+1
+QSLIB_VALUE_END components
+QSLIB_END_c66aa637497c92d9
+EC9_E_hinf OK; script sha256 8ca7eabfe35ef20d; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.39 GB
+component 1 dimension -1 rows 1
+1
+QSLIB_VALUE_BEGIN dimension
+-1
+QSLIB_VALUE_END dimension
+QSLIB_VALUE_BEGIN components
+1
+QSLIB_VALUE_END components
+QSLIB_END_1da4e69098f469ed
+core3_65521.pkl sha256 dec1e436951882e006822408ee4045465c60c2be78ffbb21aaea46ec78786c68
+W11 ['s1v', 'nr2', 'nr3', 'ni2', 'ni3']
+W11_B_specialized OK; script sha256 6dc22bd3a37d2bee; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 1.32 GB
+component 1 dimension 2 rows 3
+ni2
+nr3
+s1v
+component 2 dimension 3 rows 3
+nr2^2+26588*s1v+26588*ni2
+s1v*nr2+nr2*ni2+14243*nr3
+s1v^2-3*nr2*nr3+2*s1v*ni2+ni2^2
+component 3 dimension 2 rows 3
+nr3
+s1v-10482*ni2
+nr2^2+15006*ni2
+QSLIB_VALUE_BEGIN dimension
+3
+QSLIB_VALUE_END dimension
+QSLIB_VALUE_BEGIN components
+3
+QSLIB_VALUE_END components
+QSLIB_END_6f6e932f6a9c7a30
+F-end test point (1, 0, 0, 65520, 38980) violated rows 0
+W11_B_weighted_then_specialized OK; script sha256 847cecd66c82958a; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 1.32 GB
+component 1 dimension 2 rows 3
+ni2
+nr3
+s1v
+component 2 dimension 3 rows 3
+nr2^2+26588*s1v+26588*ni2
+s1v*nr2+nr2*ni2+14243*nr3
+s1v^2-3*nr2*nr3+2*s1v*ni2+ni2^2
+component 3 dimension 2 rows 3
+nr3
+s1v-10482*ni2
+nr2^2+15006*ni2
+QSLIB_VALUE_BEGIN dimension
+3
+QSLIB_VALUE_END dimension
+QSLIB_VALUE_BEGIN components
+3
+QSLIB_VALUE_END components
+QSLIB_END_148e06bdc211751a
+F-end test point (1, 0, 0, 65520, 38980) violated rows 0
+W11_C2b OK; script sha256 e7078f912b5bc044; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 1.32 GB
+component 1 dimension 4 rows 1
+nr2
+component 2 dimension 4 rows 1
+s1v*nr2^2+nr2^2*ni2+19090*s1v^2-10839*nr2*nr3-27341*s1v*ni2+19090*ni2^2
+QSLIB_VALUE_BEGIN dimension
+4
+QSLIB_VALUE_END dimension
+QSLIB_VALUE_BEGIN components
+2
+QSLIB_VALUE_END components
+QSLIB_END_d29cf0b209b5e1de
+W11_D OK; script sha256 7d378de5df444d37; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 1.32 GB
+component 1 dimension 4 rows 1
+nr2^2+26588*s1v-5369*nr2+26588*ni2
+QSLIB_VALUE_BEGIN dimension
+4
+QSLIB_VALUE_END dimension
+QSLIB_VALUE_BEGIN components
+1
+QSLIB_VALUE_END components
+QSLIB_END_d3084aab1e4fd625
+W11_E_hinf OK; script sha256 c0e0a421a7a4bc94; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 1.32 GB
+component 1 dimension -1 rows 1
+1
+QSLIB_VALUE_BEGIN dimension
+-1
+QSLIB_VALUE_END dimension
+QSLIB_VALUE_BEGIN components
+1
+QSLIB_VALUE_END components
+QSLIB_END_a80db247846edae9

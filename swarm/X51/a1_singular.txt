@@ -1,0 +1,13 @@
+S cache sha256 1c4756ff421922394d030ee2c80534e06cd2c3883a2be68ddabd93aeb64ae244
+stage 3 nonzero conditions 0
+stage 4 nonzero conditions 0
+EC9 sha256 95c0ce3f677f93739a57ad8e6a8cae7240fb2a99b146c827d0e95e39e59adf87
+input footprint 7a32c1b6dc6e86ef8b1bd4c4183bee9d5a0241d435da728b647eb86e1a36577c P pivot -12 F4 multiplier 24*ph + 240*ps
+reduce_ff: 15 equations in ['ph', 'ps', 'e3_1', 'e3_3', 'e4_2', 'e4_4']; terms [455, 293, 518, 208, 91, 91, 546, 293, 208, 366, 658, 885, 1453, 22, 115]; degrees [21, 18, 20, 16, 13, 13, 20, 18, 16, 18, 21, 23, 25, 8, 13]; eliminated 1 (0 constant, 1 unit, 0 parameter pivots) (0.1s)
+residue pivots ['e3_2'] rows [(455, 21), (293, 18), (518, 20), (208, 16), (91, 13), (91, 13), (546, 20), (293, 18), (208, 16), (366, 18), (658, 21), (885, 23), (1453, 25), (22, 8), (115, 13)]
+variables ['e3_1', 'e3_3', 'e4_2', 'e4_4'] guard terms 19
+Singular True  1
+0
+-1
+1
+QSLIB_END_e5395efb818de734

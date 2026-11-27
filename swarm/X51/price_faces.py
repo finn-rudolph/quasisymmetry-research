@@ -1,0 +1,124 @@
+# Last updated 2026-11-27 14:57 by X51
+"""Selected generator-level boundary decompositions for D3 at 65521."""
+from pathlib import Path
+import hashlib
+import pickle
+
+from flint import nmod_mpoly_ctx
+from qslib import singular
+
+LANE = Path(__file__).resolve().parent
+P = 65521
+H, S = 12345, 34567
+
+
+def projections(path, is_q):
+    raw = path.read_bytes()
+    print(path.name, "sha256", hashlib.sha256(raw).hexdigest(), flush=True)
+    data = pickle.loads(raw)
+    names = data["names"]
+    core = data["core_vars"] if is_q else [n for n in names if n not in data["params"]]
+    params = ("ph","pg","ps") if is_q else ("t","u","v")
+    indices = [names.index(n) for n in [*core,*params]]
+    ctx = nmod_mpoly_ctx.get([*core,"hh","gg","ss"],P,"degrevlex")
+    rows = data["core"] if is_q else data["polys"]
+
+    def coefficient(c):
+        return int(c.numerator)*pow(int(c.denominator),-1,P)%P
+
+    return core, ctx, [
+        ctx.from_dict({tuple(e[i] for i in indices):coefficient(c) for e,c in f.items()})
+        for f in rows
+    ]
+
+
+def boundary(ctx, rows, weights, at, before=False):
+    n = len(weights)
+    image = list(ctx.gens()[:n])+[ctx.constant(x) if x is not None else v
+                                  for x,v in zip(at,ctx.gens()[n:])]
+
+    def top(f):
+        if not f:
+            return f
+        exponents = f.to_dict()
+        score = lambda e: sum(ej*wj for ej,wj in zip(e,weights))
+        d = max(map(score,exponents))
+        return ctx.from_dict({m:c for m,c in exponents.items() if score(m)==d})
+
+    if before:
+        return [a for f in rows if (a:=top(f).compose(*image))]
+    return [a for f in rows if (a:=top(f.compose(*image)))]
+
+
+def finite_face(ctx, rows, h, s):
+    images = [*ctx.gens()[:5],ctx.constant(h),ctx.constant(0),ctx.constant(s)]
+    return [a for f in rows if (a:=f.compose(*images))]
+
+
+def report(tag, ctx, rows, point=None, chart=None):
+    vs = ctx.names()[:5]
+    if chart is not None:
+        image=list(ctx.gens())
+        image[chart]=ctx.constant(1)
+        rows=[f.compose(*image) for f in rows]
+        # Keep the fixed coordinate to record the components with their ambient labels.
+        rows.append(ctx.gen(chart)-1)
+    rows=[f for f in rows if f]
+    script = 'LIB "primdec.lib";\n' + singular.ring(P, vs)
+    script += singular.ideal(rows, vs, P, name="II")
+    script += """
+option(redSB);
+ideal JJ=std(II);
+list qq=minAssGTZ(JJ);
+int i; int j;
+ideal pp;
+for(i=1;i<=size(qq);i++){
+  pp=std(qq[i]);
+  print("component "+string(i)+" dimension "+string(dim(pp))+" rows "+string(size(pp)));
+  for(j=1;j<=size(pp);j++){if(size(pp[j])<12){print(pp[j]);}}
+}
+"""
+    script += singular.emit("dimension","dim(JJ)")
+    script += singular.emit("components","size(qq)")
+    answer = singular.run(script, timeout=70, script_path=LANE/"scratch"/(tag+".sing"))
+    print(tag, answer.summary(), flush=True)
+    if not answer.ok:
+        raise SystemExit(3)
+    print(answer.output.strip(), flush=True)
+    if point is not None:
+        imgs=[ctx.constant(x) for x in [*point,0,0,0]]
+        failed=sum(bool(f.compose(*imgs)) for f in rows)
+        print("F-end test point", point, "violated rows", failed, flush=True)
+
+
+def main():
+    p = LANE.parent
+    models = {"EC9": p/"M79/scratch/tmp/evencore_q.pkl",
+              "W11": p/"M88/scratch/gen3/core3_65521.pkl"}
+    for name,path in models.items():
+        core,ctx,rows=projections(path,name=="EC9")
+        print(name, core, flush=True)
+        if name=="EC9":
+            w=(1,2,1,1,3)
+            point=(1,0,0,(-5*H*H*pow(3,-1,P)-1)%P,0)
+        else:
+            w=(2,1,3,2,2)
+            point=(1,0,0,P-1,(5*H*H*pow(3,-1,P)+1)%P)
+        f=boundary(ctx,rows,w,(H,0,S))
+        report(name+"_B_specialized",ctx,f,point)
+        if name=="W11":
+            report(name+"_B_weighted_then_specialized",ctx,boundary(ctx,rows,w,(H,0,S),True),point)
+        report(name+"_C2b",ctx,boundary(ctx,rows,w,(0,0,S)))
+        report(name+"_D",ctx,finite_face(ctx,rows,H,0))
+        # h -> infinity, g -> 0, s fixed and finite jet. Clear h by the
+        # generic h degree after fixing s, then specialize g=0.
+        zero=ctx.constant(0)
+        f=[f.compose(*ctx.gens()[:7],ctx.constant(S)) for f in rows]
+        tips=boundary(ctx,f,(0,0,0,0,0,1,0,0),(None,0,S),True)
+        tips=[value.compose(*ctx.gens()[:5],ctx.constant(1),zero,ctx.constant(S))
+              for value in tips]
+        report(name+"_E_hinf",ctx,tips)
+
+
+if __name__=="__main__":
+    main()
