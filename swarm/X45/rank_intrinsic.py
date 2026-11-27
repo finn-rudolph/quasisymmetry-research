@@ -1,4 +1,4 @@
-# Last updated 2026-11-26 22:38 by X45
+# Last updated 2026-11-26 22:49 by X45
 """Coordinate-free rank on g=0 using M103/M63's Cartesian definition engine, without M56/M40 rows."""
 from copy import copy
 from contextlib import redirect_stdout
@@ -16,6 +16,10 @@ with redirect_stdout(StringIO()):
         assert end.code == 0
 lev = a['LV']
 lev[6] = a['Level'](6)
+for n in range(7,10):
+    R=lev[n].R
+    assert all(int(R[i,j].q)%65521 for i in range(R.nrows()) for j in range(R.ncols()))
+print("All three symbol sections and consistency matrices are integral at 65521.")
 Z,O,BG = a['ZERO'],a['ONE'],a['BG']
 C = a['ctx']
 names = a['VARS']
@@ -55,6 +59,10 @@ def unit(f):
     (m,c),=f.to_dict().items()
     return sum(m)==m[ih]+m[is_] and int(c.p)%65521 and int(c.q)%65521
 
+def unit_summary(f):
+    (m,c),=f.to_dict().items()
+    return (int(c.p)*pow(int(c.q),-1,65521)%65521,m[ih],m[is_])
+
 def strip(row):
     nz=[e for f in row for e in f.monoms()]
     if not nz:
@@ -69,7 +77,7 @@ for j in range(12):
     _,i,k=min(cand)
     row=mat.pop(i)
     pv=row[k]
-    print('pivot',j+1,pv,flush=True)
+    print('pivot (coefficient mod p, h exponent, s exponent)',j+1,unit_summary(pv),flush=True)
     mat=[strip([pv*f-r[k]*w for ix,(f,w) in enumerate(zip(r,row)) if ix!=k]) for r in mat]
 # W_x from the actual field definition. Only degree <=1 is needed after the gradients.
 D=a['G']['D']; dot=a['G']['dot']; grad=a['G']['grad']; deg=a['G']['deg_part']
@@ -85,6 +93,6 @@ mat=[[divmod(f,kap) for f in row] for row in mat]
 assert all(not rem for row in mat for q,rem in row)
 mat=[[q for q,rem in row] for row in mat]
 i,k=next((i,k) for i,row in enumerate(mat) for k,f in enumerate(row) if unit(f))
-print('residual / (15 W_x): unit entry',mat[i][k])
+print('residual / (15 W_x): unit entry',unit_summary(mat[i][k]))
 assert all(mat[i][k]*r[l] == r[k]*mat[i][l] for r in mat for l in range(len(r)))
 print('all residual 2-minors vanish. Full high rank 12 + indicator(W_x != 0), h*s a unit at 65521.')

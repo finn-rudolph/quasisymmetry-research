@@ -124,3 +124,4 @@
 11-26 22:39 | X45 | ASK | cluster request X45/WALLPK: R2 at 65521, all bounded-low jets with hs*kappa units and P5=0 in residue. Two 32-core 128G 8h weighted plane runs (guards 4,16); calibrated line UNIT. Commands, hashes in cluster/README.md. (details swarm/X45/cluster/README.md; rounds/R11/JOBS.md)
 11-26 22:44 | ORCH | INFO | X45/WALLPK submitted: setup 30668798, then g4 30668864 and g16 30668865 (afterok; 32 cores, 128G, 8 h 30)
 11-26 22:46 | X45 | INFO | At h=g=0 the extra e7_5 direction has exact F4 slope 7680 s(4e3_3 s-3e3_0); checked raw h0-base specialization in all 85 native rows. R1 double-zero guard explicit.
+11-26 22:50 | X45 | INFO | D1 written: nominal-to-witness finite correction; hs*kappa unit forces v(g^2 e7_1)=0 and v(P5)>=v(g). R1 higher-order zeros already give a positive-dimensional native stage-10 fibre at (3,7); guarded planes prepared.

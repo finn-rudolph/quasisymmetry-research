@@ -1,4 +1,4 @@
-Last updated 2026-11-26 22:47 by X45
+Last updated 2026-11-26 22:50 by X45
 
 Status: D1 and bounded-low residual equations checked. FIBRE and WALLPK submitted. Drafting theorem and testing the double-zero guard.
 
@@ -11,3 +11,5 @@ M71 Fact E only gives a chi-only jet. M64 syzygy integrates the missing degree-8
 R2: wall.py builds the special fibre. The PK system with P5=0, kappa!=0 is a unit on the test line (cal_PK2.txt); requesting WALLPK. Without the kappa guard, P, KU (kappa=U=0) and even KUV (V=0 too) all have exact non-unit positive-dimensional fibres on that line. Next: distinguish genuine double zero from higher order, full stage-10 witness conditions versus the five necessary ones, and h-corner escape. No global exclusion follows from the line. R3 FIBRE setup and array registered.
 
 R4 corner.py finds an exact compensating e7_5 column at h=0 for all g; its F4 derivative at the crossing is 7680 s(4e3_3 s-3e3_0). This excludes poles of this column when g²t is small on the unit minor locus. D3 transfer.py checks every raw h0 equation at 65521 up to units on g nonzero. R1 double.py generates five-obstruction and genuine stage-10 tests, plus both wall branches, with and without the AX0_2 guard W2=[x²]W. Test their native fibres at (3,7) and calibrate the native stage-10 and two guarded branches before a cluster request. Both WALLPK plane jobs submitted (30668864/5).
+
+theorem.md now contains the finite witness bridge, all D1 inputs, exact coefficients, rank and valuation proofs. Stronger conclusion for unit h,s,κ: v(g²t)=0 and v(P5)≥v(g)>0. R1 exact native msolve -l 2 samples at (3,7): unguarded, all five systems positive dimensional, including the full native stage 10; on W2 nonzero each is a unit. Hashes in r1_sample.txt. Thus the unrestricted assertion suggested by R1 is false mod p. Calibrated and prepared DOUBLE (both exact-double wall branches and the native stage 10, guard weight twins); see cluster/README.md. Higher-order requires a further degeneration rather than the X29 double-zero theorem.
