@@ -1,23 +1,23 @@
-Last updated 2026-11-27 16:37 by X57
+Last updated 2026-11-27 16:56 by X57
 
-# X57 round-close result
+# X57 second round-close result
 
-The [R12 register](../../rounds/R12/IDEAS.md) contains six ideas and two unexplained regularities. All 52 ideas and 19 regularities from R11 have individual verdicts in the [archive](../../rounds/R11/IDEAS.md). The [table](table.md) accounts for all 71 entries and identifies the five additions. Three entries were carried under their existing numbers, six merged into live entries, 33 tried and 29 set aside.
+The [R12 register](../../rounds/R12/IDEAS.md) now has **21 ideas and four unexplained regularities**. Eight new programmes, I119–I126, give the theorem-level payoff, its rationale and a first test that could rule out the approach. All 71 R11 entries were reconsidered. Twelve were carried under their original numbers, 17 merged, 27 recorded as tried and 15 set aside. The [archived verdicts](../../rounds/R11/IDEAS.md) and [disposition table](table.md) give the reasons. The [first report](result_1.md) is preserved.
 
 ## What this says about the structure
 
-**Heuristic.** For (AX0)(i), the same hypothetical jet must lie over X47's exact determinant curve and approach along one of X49's admissible pole directions. I115 tests their compatibility at the residue slope 1/3. I117 tests whether simultaneous poles merely follow the projective closure of the known boundary family. For (AX), a tangent can satisfy the stage-9 crossing equations and still move a quantity conserved on an actual axis. I116 tests this at the two real crossing containers. I118 asks whether a later-stage equation shortens the order-four boundary calculation in the existing (ii-a) programme.
+- **Symmetric vacuum.** The modular units leave simultaneous poles and vanishing guards open. I119 asks for one rational identity across a whole chart. I120 tests every normal direction over a symmetric boundary family. Two physical alternatives use counts on complete real elliptic fibres (I121) and a volume coordinate regular through $W=0$ that could expose a periodic obstruction on a nested axis (I122). [R11 §1.4](../../rounds/R11/RESULTS.md)
+- **Pressure.** Both sides of an elliptic crossing evaluate the same two profile functions. I123 pairs their equations to eliminate shared Taylor coefficients. I124 uses the nonzero prescribed velocity one stage beyond the failed pressure container. A pairing against the odd equations could exclude stage-11 jets even with the tails free. Together with the residual (ii) targets, that would give axisymmetry under $A_p$'s hypotheses. [Pressure scope](../../knowledge/graph/4b2a142b.md) · [X46](../X46/REVIEW.md)
+- **General vacuum.** Real stage-9 second jets can move at fixed $c$. I125 asks whether a strained arc can sustain that motion on successive exceptional fibres of four conserved quantities. For G*, I126 uses the second derivative at a positive maximum to exclude weights even when stationary jets survive. [X55](../X55/REVIEW.md) · [M66](../M66/REVIEW.md)
 
-Two observations merit explanation. The forty finite (AX0) centres share an s-tangent at 65521 (U46). In X51's sampled mixed (AX) boundary the same pole direction appears in both cores and loses the first transverse columns in M60 (U47). Each now has a test.
+These programmes are **heuristic**. The ledger retains four observations with distinct first tests: eleven pressure conditions (U44), eight recurring multiplier centres (U45), the common tangent at forty corner centres (U46), and the shared loss of transverse columns in two vacuum cores (U47).
 
-## Limits and handoff
+## Verification and limits
 
-The tests above are proposals. X49's simultaneous-pole calculation and X56's ordinary raw determinant stopped for different reasons. A jet can escape the raw chart, and the exact s=0 family forces the raw determinant to vanish there. I115 uses an existing guarded determinant and asks for a unit in one *direction*. I116 and the carried I109 can address actual fields under their geometric hypotheses. They do not, by themselves, upgrade the algebraic finite statements.
-
-No X57 solver computation was started, no X57 run is unfinished and no cluster request is pending. X43 owns its existing phase-one gate. The orchestrator reviews and commits the two shared round files under the round-close protocol.
+The internal audit matched all 52 historical idea IDs and 19 observation IDs, their dispositions and merge destinations. It checked every live entry's first test and state, and the local links. No new finite statement was proved. X57 has no unfinished research run or cluster request. The orchestrator reviews and commits the two shared round files.
 
 ## Next steps
 
-1. For algebraic (AX0), try I115 at 65521 on four workstation cores for a few hours. For the nested-axis conclusion, I109's signed interval test takes an estimated one to two hours.
-2. For (AX), allow half a lane-day on the workstation for I116 on the certified real jets. Use a rank gain to choose symbolic minors, or identify the redundant covector.
-3. Read X43's remaining phase-one outputs under I65. I118 is a half-day fibre test if high-order transfer remains expensive. I117 is a separate half-day test for a genuine two-pole family. No larger run follows from these estimates alone.
+1. For algebraic vacuum, allow one to two lane-days on four cores to price I119's multiplier support on the entire (AX0) B chart. A verified rational identity would justify AN. Excessive support would favour I120's family calculation. X43 retains its separate (ii-a) plane investigation.
+2. For pressure, allow two to three lane-days for I123's first paired elimination, or two to four for I124's pressure odd blocks and a consistency test at a genuine stage-10 jet. I89–I91 supply distinct benchmark targets.
+3. For general vacuum, allow two to four lane-days on four cores for I125's first exceptional stratum. I113 and I126 together need an estimated two to three lane-days for a parameter box and the fourth-jet maximum test.
