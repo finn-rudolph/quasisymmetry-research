@@ -1,4 +1,4 @@
-Last updated 2026-11-27 06:37 by X47
+Last updated 2026-11-27 07:54 by X47
 
 # BPLANE
 
@@ -31,6 +31,7 @@ Return D1, remainder_terms, dim, size, exact input and basis hashes and resource
 Hold this request. The literal remainder is h³ and its support dominates both s and z. The pure lower ideal after adjoining the guard is (h,P,guard). The direct quotient timed out twice (1200 s and 7200 s, peak 1.23 GB on the second run). The thin order-four test passes throughout the simple-root open, so a further h³ colon is unnecessary for that chart. The wall charts can be studied through the now integral P/h variable. See theorem.md and hcdeflate_reg.txt.
 
 # HREG4FLAT
+Hold. HREG4FLAT ended without a candidate. The exact three-generator presentation and height argument in theorem.md now give T2 without any reconstruction.
 
 Medium-high priority. Obtain the exact p-regularity input at h-order 4 on the simple-root open. The complete modular T1 has already passed on that open. After eliminating w and the common H² coefficient, the only missing T2 is p-regularity of the order-three coefficient ideal (E,A_i) in 4 variables with a guard. The two direct Q fibre controls (z=13,17) time out, and DRL weight preserving sign quotient used more coefficients and time. The original coefficient ideal has 466 elements and 511456 coefficients at the 31-bit primes, with identical leading digest 1934e6c0 across p=65521,65519 and 24 large primes. At 24 images/744 bits only 154/1398 sampled coefficients reconstruct compatibly with both test primes. Thus the modular stage is cheap and coefficient height is the first issue.
 

@@ -1,0 +1,5 @@
+two exact projected generators 621 518 normalized x-pivot terms 14
+all other projected rows are multiples of the second, quotient lengths [4, 4, 4, 4, 4, 1, 1, 1, 1]
+gcd mod p 1
+EXACT T2 by p-regular complete intersection on the x-pivot open
+normalized data sha256 10a99b9b818f85e57e281a31608e32a6fadb5d89cfbfe246c8cfbb2f4a97c85d
