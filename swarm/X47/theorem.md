@@ -1,4 +1,4 @@
-Last updated 2026-11-27 07:59 by X47
+Last updated 2026-11-27 08:38 by X47
 
 # The one-prime cover for piece A
 
@@ -17,7 +17,7 @@ The UNIT at 65521 comes from the complementary Q != 0 and Q = 0 charts of M48, f
 | h,s,g all units | integral | Closed by the UNIT and Lemma U. |
 | h,s,g all units | any pole | Closed by the three weighted charts below. |
 | s positive, h,g units | integral | Closed by the exact thick ideal below. |
-| h positive, s,g units | integral | Both (sg+16z²−2z)/h and P/h are integral by the exact pole-chart arguments below. On the bounded ratio simple-root open, T2 at order 3 is exact. The simultaneous modular obstructions have dimension at most one, leaving that locus and z=1/24,1/32. |
+| h positive, s,g units | integral | Closed. The pole arguments make both (sg+16z²−2z)/h and P/h integral. The simple-root chart lifts at order 4. The adapted z=1/32 chart and the z=1/24 chart off its graph lift at order 2. The remaining graph closes by an exact unit Jacobian argument. |
 | g positive, h,s units | integral | At z=0 the residue must have w=h³s. The rank-two sheet closes by the full second normal equations. The rank-drop curve, its isolated exceptions and the z-unit chart remain. |
 | Two parameters positive, third a unit | integral | The first fans in faces.txt survive. For h,s positive with g a unit, the refined fans force z=0 or 1/8 in the residue. In the sector v(h)>v(s) they also give integral (sg+16z²−2z)/h and a unit w pivot. |
 | Three parameters positive | integral | All 29 relatively open cones of the common fan have a dimension-four first divisor. The higher strict transforms are open. |
@@ -128,7 +128,7 @@ On the remaining z-unit chart on g=0, write each row as A_i x+B_i. All A_i have 
 
 ## Follow-up on the strict finite h-edge
 
-HSTRICT3 (30679652) completed at p=65521 with an exact 565-element modular basis for the full strict chart modulo h⁴ (Kummer weights x³,w⁴,a², guard weight 16). Its normal form of h³ has one term and is nonzero. Thus uniform order 3 fails. The 565-element basis content hash is 64a9f1adf0098099ab4cbda38e568b7ca133721800e7051f871226bb2e2dc86e. HANN3 requests the annihilator of this single class from the saved basis.
+HSTRICT3 (30679652) completed at p=65521 with an exact 565-element modular basis for the full strict chart modulo h⁴ (Kummer weights x³,w⁴,a², guard weight 16). Its normal form of h³ is the single monomial h³. Thus uniform order 3 fails. The 565-element basis content hash is 64a9f1adf0098099ab4cbda38e568b7ca133721800e7051f871226bb2e2dc86e. The HANN3 probes below locate part of its support. The eventual closure uses other charts.
 
 On the strict chart with z, 8z−1, 24z−1, 32z−1 and s units, the exact T2 condition for order 3 follows directly from the row expansion, without reconstructing a global basis. Put R=Z_(65521)[x,z,s,a] localized by those factors, and L=z(24z−1)(32z−1)s⁴/16. Set H=h/L² and write w=W/L. Row 7 has W coefficient 1 and the remaining W dependence is divisible by H after this substitution. Its unique computed formal root through H² lifts to every local ring at H=0 of the quotient modulo H³. Indeed the expansion around the computed root factors its difference by a polynomial congruent to 1 at H=0. Hence quotienting by row 7 and H³ is the same locally as eliminating w by the truncated root.
 
@@ -204,7 +204,7 @@ The natural map from L₀[[d]] to Q[x,s,s^(-1),K^(-1)][[d]] is injective. Thus P
 
 Together with the unit U₀ at z≠1/24 and the first wall tests, this proves P/h is integral on the whole bounded finite h-edge. The exact computation uses the existing first normal rows and the formal uniqueness argument. It rules out another pole chart rather than the finite P/h chart. The latter retains the regular obstruction curve and the two dimension-two affine normal schemes stated above.
 
-The full local HANN3 colon timed out at 1200 seconds and 1.11 GB peak (hann3_colon.txt). Its literal remainder and dimension were read correctly before the quotient began. The full annihilator still awaits a longer computation. The regular support description and both exact pole exclusions above do not depend on that computation.
+The full local HANN3 colon timed out at 1200 seconds and 1.11 GB peak (hann3_colon.txt). Its literal remainder and dimension were recorded before the quotient began. A second timeout is reported below. The closure arguments bypass the full annihilator.
 
 ## The uniform modular order on the simple-root strict chart is four
 
@@ -224,7 +224,7 @@ At order 4 on the simple-root open, characteristic-zero T2 reduces to the exact 
 
 On the z=1/24 wall at the exact first-normal graph, the finite P/h case requires the h-coefficients V_i(0) to vanish since U_i vanish there. This leaves six residue points in (x,s). Eliminating x via its unit slope in K, the exact projected gcd, up to s-unit factors and a nonzero scalar, is 369360 s⁶+29070 s⁴+327 s²+14. The slope in K is a unit at zeros on the s-torus since the constant part at 24s²+1=0 is 579/2. This computation concerns the first equations at the graph with r finite. There is still a free r coordinate at those six centres and it does not prove their closure (hann_wallpole_graph.txt).
 
-For the wall neighbourhoods we now use the bounded P/h ratio directly. At z=1/24 put r=P/h and use the identity P=h r to eliminate w by its unit coefficient in P. The equations are r U_i+V_i(h)=0. At z=1/32, the unit U_0 eliminates r, leaving U_0 P+h V_0=0 and U_0 V_i−U_iV_0=0. Multiplying by powers of known units preserves the ideal near the respective wall. In either chart, adjoining (c z−1)h^k and h^(k+1) only specializes the coefficient of h^k. If h^k has zero remainder, then an identity in the enlarged ideal yields (1−u(c z−1)−v h)h^k in the original modular ideal. This factor is a unit locally at the wall, giving relative T1. Conversely a nonzero class in this test is supported at h=c z−1=0 and precludes uniform order k there. Exact F4 and Singular find order one fails in both charts (54 and 111 basis elements). The order-two local runs terminated on signal 11 after 31 and 42 seconds. Targeted HWALL2 computes these two smaller jets rather than reopening the full h³ annihilator (hcwall_thin.txt, hcwall_thin2.txt).
+For the wall neighbourhoods use the bounded ratio r=P/h directly. At z=1/24 eliminate w from P=h r using the unit w coefficient in P. The equations are r U_i+V_i(h)=0 with w substituted. At z=1/32 the unit U_0 eliminates r, leaving U_0 P+h V_0=0 and U_0 V_i−U_iV_0=0. Multiplying by powers of known units preserves the ideal near the respective wall. In either chart, adjoining (c z−1)h^k and h^(k+1) only specializes the coefficient of h^k. If h^k has zero remainder, an identity in the enlarged ideal yields (1−u(c z−1)−v h)h^k in the original modular ideal. This factor is a unit locally at the wall, giving relative T1. The initial local order-two runs terminated on signal 11 after 31 and 42 seconds (hcwall_thin2.txt). HWALL2 computed these two truncated inputs on the cluster.
 
 ## Exact order-four flatness closes the simple-root h chart
 
@@ -240,7 +240,7 @@ The image of this ideal modulo p has height at least three at every point in its
 
 In particular every syzygy of the three elements modulo p is generated by Koszul syzygies, which lift to exact syzygies of the integral three-generator presentation. If p f belongs to K, reduce a coefficient vector for this membership modulo p, lift and subtract its Koszul syzygies, and divide the remaining coefficient vector by p. Thus f belongs to K in the local ring. This proves p-regularity of R/K everywhere over p. The lower H-adic graded pieces of the thick order-four chart were already p-regular. This coefficient calculation gives T2 at order 4. Combined with the complete simple-root modular T1 at order 4, Proposition F excludes every integral h-edge counterexample at a simple-root centre. No basis reconstruction is needed.
 
-HWALL2 returns a nonzero class at order two on the adapted 1/24 wall and a zero class on the adapted 1/32 wall. At 1/32, T1 at order two is established for the full wall neighbourhood. Its exact T2 is distinct. At 1/24 order two fails even on the adapted chart, so a stronger T1 would be needed. See the full 30695031 run log.
+HWALL2 returns zero on the adapted 1/32 input (01645226, 536 basis elements, dimension 3), establishing relative T1 at order two. The archived 1/24 input (600b63ca, 519 elements) used the constant guard 217*iv^4−1 modulo p due to variable shadowing in hcwall_thin.py. Its nonzero remainder is inconclusive on the intended localized chart. The same correction applies to the archived order-one test at 1/24. The 1/32 generator resets the symbols and used its stated guard. The 1/24 generator is fixed. The following proof for 1/24 uses the correct guards throughout.
 
 ## Exact order-two flatness on the adapted z=1/32 wall
 
@@ -252,4 +252,28 @@ The top coefficient ideal has exactly four generators after the guards are inver
 
 This four-generator ideal has residue height at least four. At δ=0 the section has dimension zero and length 84, by direct Singular computation. Off δ, eliminate w. The two projected equations on the x-pivot open are coprime mod p in z,s,a, while the x-pivot-zero section gives length 440 and dimension zero. See h32height.txt. Thus the reduced equations form a regular sequence at every maximal ideal of their support. The Koszul argument proves p-regularity of the top coefficient quotient and hence of the whole adapted chart modulo h². This supplies T2 at order two. The positive relative T1 at 1/32 from HWALL2 then excludes the whole wall neighbourhood in this adapted chart. This proof does not use the failed characteristic-zero reconstruction.
 
-The integral bounded h-edge now remains only at the residue wall z=1/24.
+## The adapted z=1/24 wall off the first normal graph
+
+Put α=27sa+1. At the residue wall z=1/24, the complement of the first normal graph is exactly α≠0. All candidates have P=0 in the residue, and solving it in w recovers the graph equation for w when α=0. Let G_i denote r U_i+V_i(h) after substituting w=(h r−P|_{w=0})/[8s(1−32z)] and clearing powers of its unit denominator. At h=0 the r coefficient of row 6 is a unit times
+
+    D_r = 1152z²s² + 640z³ − 48zs² − 48z² − sa.
+
+Here D_r|_{z=1/24}=−α/27. The exact pivot check is h24pivot.txt. Localize R=Z_(65521)[x,z,s,a] by s,z,8z−1,32z−1,D_r. Row 6 solves for r formally in h, including on the wall. Its coefficient at h=0 is denoted L in h24runit.py. Scaling h by the computed power of the unit L makes all the truncated substitution coefficients polynomial. Write H for the rescaled h.
+
+The remaining constants have a common polynomial E of 102 terms. Row 0 has constant term equal to a guard unit times E. With row 0 as pivot, subtract the known constant-term multiples from the other rows to obtain rows divisible by H. For relative T1 at original order 2 the tested ideal becomes the pivot row and those new rows divided by H, modulo H² and (24z−1)H. Indeed the coefficient of the pivot in an identity for H² in the original ideal modulo H³ and (24z−1)H² must be divisible by H, since reducing at H=0 gives a multiple of the nonzero E in a domain. Cancelling H gives the reduced test, and multiplying back recovers the original identity. Exact modular F4 gives a 577-element basis and Singular gives H remainder zero. The input hash is fda0c7a2dcf29b6b14a3ecdb072d0084c82d197a9d764a8a5d9147341319b297. See h24runit2.txt.
+
+For T2, the exact truncation modulo H² has graded pieces R/(E) and R/(E,B_i), where B_i are the constants of the divided cancellation rows. This follows by the same cancellation argument and by multiplying the pivot by H. The first quotient is p-regular because E mod p is nonzero. For the second, write E=Dx+C. In the order of h24rflat.py, the projections of B_i after eliminating x for i≥1 have a common gcd, and the quotient for j=11 is a guard unit. The verified identities q_j B_i−q_i B_j=E L_i have p-integral coefficients and do not invert D. Consequently the top ideal is exactly (E,B_0,B_11). The two projected equations are coprime mod p where D is a unit. The D=0 section has dimension zero and length 440 by Singular. Thus the three generators form a regular sequence locally modulo p, and lifting their Koszul syzygies gives p-regularity as on the simple-root open. See h24rflat.txt. These two graded pieces give T2. Relative T1 and Proposition F exclude the whole α-unit part of the wall.
+
+## Exact closure of the remaining first normal graph at z=1/24
+
+Use G_i as in the preceding section, now with only s,z,8z−1,32z−1 inverted. Put ζ=z−1/24 and use α in place of a, with a=(α−1)/(27s). A residue solution with ζ=α=0 has K(x,s)=0 and
+
+    F(s) = 369360 s⁶ + 29070 s⁴ + 327 s² + 14 = 0
+
+by the first normal restriction above. The x coefficient of K is a unit at these points. The polynomial F has two distinct irreducible cubic factors modulo p. For a putative zero work in its complete valuation ring O, and lift its s residue to the exact root s₀ of F by Hensel. Determine x₀ by K(x₀,s₀)=0. Fix r at its actual integral value. At ζ=α=h=0 and x=x₀,s=s₀ every G_i vanishes exactly, for any r. The check in h24graph.py evaluates the equations in Q[s]/(F) with r symbolic, using the explicit inverse of the x coefficient of K.
+
+The same script checks the Jacobian at the residue graph over each of the two cubic fields with r symbolic. The derivative in s is taken at fixed α, so it is ∂_s−(a/s)∂_a in the original coordinates. In the columns x,s, the determinant for rows 0 and 6 is a nonzero constant in r on each field. In the three columns x,s,h, the ideal of all 3-by-3 minors is (1) in each field's polynomial ring in r. Thus there is a unit 3-by-3 minor at every possible residue of r, in every extension of either field. See h24graph.txt.
+
+The first determinant gives a formal solution x(ζ,α),s(ζ,α) over O[[ζ,α]] of G_0=G_6=0 at h=0 through (x₀,s₀). To check all remaining equations on it, write G_i(0)=r Ũ_i+Ṽ_i. The script verifies Ũ_0 is (24z−1) times a guard unit, every Ũ_0Ṽ_i−Ũ_iṼ_0 is divisible by E exactly, and the quotient for i=6 is a guard unit. The two solved equations therefore force E=0, and Ũ_0 G_i(0)=0 for every i. The series ring is a domain and Ũ_0 is nonzero there, so all G_i(0) vanish as formal identities. This argument permits evaluation even at ζ=0.
+
+Evaluate the formal solution at the actual ζ,α, which have positive valuation or are zero. This produces a zero with h=0 at the same z,α,r and the same residues of x,s,h as the putative zero. Choose three rows whose Jacobian in x,s,h has a unit determinant at that common residue. After clearing the unit denominators in s, the polynomial difference identity between the two zeros factors the three differences of these rows as a matrix times the differences in x,s,h. The matrix reduces to the unit Jacobian block at the common residue. Therefore the differences are zero and the putative zero has h=0, a contradiction. Together with the other two charts and the pole exclusions, this exhausts the bounded finite h-edge for unit s,g.

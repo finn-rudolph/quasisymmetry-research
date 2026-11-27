@@ -1,4 +1,4 @@
-Last updated 2026-11-27 07:54 by X47
+Last updated 2026-11-27 08:39 by X47
 
 # BPLANE
 
@@ -28,7 +28,7 @@ Return D1, remainder_terms, dim, size, exact input and basis hashes and resource
 
 # HANN3
 
-Hold this request. The literal remainder is h³ and its support dominates both s and z. The pure lower ideal after adjoining the guard is (h,P,guard). The direct quotient timed out twice (1200 s and 7200 s, peak 1.23 GB on the second run). The thin order-four test passes throughout the simple-root open, so a further h³ colon is unnecessary for that chart. The wall charts can be studied through the now integral P/h variable. See theorem.md and hcdeflate_reg.txt.
+Superseded. The literal remainder is h³ and its support dominates both s and z. The pure lower ideal after adjoining the guard is (h,P,guard). The direct quotient timed out twice (1200 s and 7200 s, peak 1.23 GB on the second run). The order-four simple-root lift and the adapted wall proofs using the integral P/h variable exhaust this edge. See theorem.md.
 
 # HREG4FLAT
 Hold. HREG4FLAT ended without a candidate. The exact three-generator presentation and height argument in theorem.md now give T2 without any reconstruction.
@@ -54,7 +54,9 @@ Return any candidate content hash, number of primes, max rational height, and bo
 
 # HWALL2
 
-Medium priority. Test relative T1 at order two in the two adapted h charts. The exact P/h pole argument makes that ratio integral on the full bounded finite h-edge. Use the first normal rows F_i=P U_i+h V_i(h). At the 1/24 wall set r=P/h, eliminate w by P=h r using its unit w coefficient, and retain r U_i+V_i. At the 1/32 wall use the unit U_0 to eliminate r directly; retain U_0 P+hV_0 and U_0 V_i−U_i V_0. In each chart test h² membership modulo the ideal with h³ and (c z−1) h² adjoined, with c=24 or 32. This specializes only the top h coefficient, leaving z symbolic in lower degrees. Order one fails exactly on both adapted charts. Order two at the two inputs below terminated on signal 11 on the workstation after 31 and 42 seconds, at about 2 GB. See hcwall_thin.txt and hcwall_thin2.txt. The two ordinary fixed-wall fibres have strict order four, which by itself gives no result in the neighbourhood.
+Archived. The wall-32 answer is positive and paired with exact T2 in theorem.md. The archived wall-24 hash below records a misguarded generator with variable shadowing. Its nonzero class is inconclusive on the desired chart. The generator is fixed and will emit a different wall-24 input. The independent order-two pivot-open proof and the graph valuation proof now close that wall. No retry or basis copy is needed.
+
+Original request. Test relative T1 at order two in the two adapted h charts. The exact P/h pole argument makes that ratio integral on the full bounded finite h-edge. Use the first normal rows F_i=P U_i+h V_i(h). At the 1/24 wall set r=P/h, eliminate w by P=h r using its unit w coefficient, and retain r U_i+V_i. At the 1/32 wall use the unit U_0 to eliminate r directly. Retain U_0 P+hV_0 and U_0 V_i−U_i V_0. In each chart test h² membership modulo the ideal with h³ and (c z−1) h² adjoined, with c=24 or 32. This specializes only the top h coefficient, leaving z symbolic in lower degrees. Order two at the archived inputs terminated on signal 11 on the workstation after 31 and 42 seconds, at about 2 GB. See hcwall_thin.txt and hcwall_thin2.txt. The two ordinary fixed-wall fibres have strict order four.
 
 One job, 8 cores, 32 GiB, 2 hours. Run the two charts serially. Exact g2/linalg2 with pair cap 300. Kummer weights x³,w⁴,a²,r⁴ when present, s,z,h unweighted, inv weight four. The K70 line controls at guard weights 1/4/16 are in hcwall_cal24.txt and hcwall_cal32.txt. The 1/24 line is tied at 0.2 CPU seconds, largest matrix 2636×4263 for all three. The 1/32 line prefers default four at 0.3 CPU seconds and 8593×9708 largest matrix, compared with 0.5 and 31936×34407 for one, and 1.2 and 10150×11605 for sixteen. The first normal artifact hash is d46f951a89b0605c12ef34ad732c45bf9f109cadd686051bc83a355bfff7fc73. Inputs 600b63ca1c0c9420bd6761fc3164d7b97fd6646ebbe2252c9a44ce6397fc1f26 (1/24), 01645226c784f311e54b3fdb0f4f395246d3470514983acc37acc70096204a3e (1/32).
 
