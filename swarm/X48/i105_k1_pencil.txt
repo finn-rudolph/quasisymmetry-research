@@ -1,0 +1,13 @@
+Last updated 2026-11-27 10:40 by X48
+
+S cache sha256 1c4756ff421922394d030ee2c80534e06cd2c3883a2be68ddabd93aeb64ae244
+stage 3 nonzero conditions 0
+stage 4 nonzero conditions 0
+factor [49193, 29078, 1] first derivatives evaluated
+rows 8 19 column e3_2 pivot degree 1 6-minor gcd 7 guarded failure 0
+rows 8 29 column e3_2 pivot degree 1 6-minor gcd 7 guarded failure 0
+uncovered degree 0
+factor [49193, 36443, 1] first derivatives evaluated
+rows 8 19 column e3_2 pivot degree 1 6-minor gcd 7 guarded failure 0
+rows 8 29 column e3_2 pivot degree 1 6-minor gcd 7 guarded failure 0
+uncovered degree 0

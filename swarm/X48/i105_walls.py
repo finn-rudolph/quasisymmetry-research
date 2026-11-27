@@ -1,4 +1,4 @@
-# Last updated 2026-11-27 10:03 by X48
+# Last updated 2026-11-27 10:42 by X48
 """The two selected-minor walls with R a unit, in the same adapted equations."""
 import argparse
 from functools import lru_cache
@@ -9,6 +9,7 @@ from qslib import msolve
 from i105_exact import P, FREE, Laurent, SCRATCH, det3
 from i105_adapted import get_system
 from i105_geometry import primitive, shape
+from i105_cover import singular_control
 
 
 def h_reduce(ring):
@@ -31,10 +32,26 @@ def h_reduce(ring):
     return apply
 
 
+def descend_sign(f,ring):
+    """Descend h,s,b,c -> h,h*S,h*B,h*C and then u=h^2 on the h torus."""
+    jh=ring.names.index("ph")
+    scaled=[ring.names.index(n) for n in ["ps","e5_1","e6_4"]]
+    terms=f.to_dict()
+    weights={m:m[jh]+sum(m[j] for j in scaled) for m in terms}
+    assert len({w%2 for w in weights.values()})==1
+    shift=min(weights.values())
+    reduced={m[:jh]+((weights[m]-shift)//2,)+m[jh+1:]:c for m,c in terms.items()}
+    assert len(reduced)==len(terms)
+    return ring.ctx.from_dict(reduced)
+
+
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument("wall",choices=["A1","A2"])
     ap.add_argument("--generate",action="store_true")
+    ap.add_argument("--singular",action="store_true")
+    ap.add_argument("--inspect",action="store_true")
+    ap.add_argument("--a1-square",action="store_true")
     ap.add_argument("--at",type=int,nargs=2)
     ap.add_argument("--s",type=int)
     ap.add_argument("--line",type=int,nargs=4)
@@ -46,6 +63,8 @@ def main():
     ap.add_argument("--linalg",type=int,choices=[2,44],default=44)
     ap.add_argument("--mode",choices=["g1","g2"],default="g1")
     args=ap.parse_args()
+    if args.a1_square and not (args.wall=="A1" and args.project):
+        ap.error("--a1-square requires projected A1 equations")
     ring=Laurent((*FREE,"y0","y1","y2"),P)
     h,s=ring.v["ph"],ring.v["ps"]
     small=Laurent(FREE,P)
@@ -75,6 +94,9 @@ def main():
         else:
             quotient=ring
         active=[i for i,row in enumerate(c) if any(row) or q[i]]
+        if args.inspect:
+            for i in active:
+                print("row",i,[(len(f),f.total_degree()) for f in [*c[i],q[i]]],flush=True)
         triples=sorted(combinations(active,3),key=lambda ids:sum(len(f) for i in ids for f in c[i]))
 
         @lru_cache(maxsize=None)
@@ -102,8 +124,18 @@ def main():
                     if r:
                         break
                     f=q0
+            if args.inspect:
+                print("minor",ids,"terms",len(f),"degrees",f.degrees(),
+                      "slots",sorted({(m[5],m[6]) for m in f.to_dict()}),flush=True)
             fs.append(f)
         print("projected using triples",keep,flush=True)
+        if args.inspect and args.wall=="A1":
+            supports=[[tuple(m[i] for i in (0,1,5,6)) for m in f.to_dict()]
+                      for f in [*fs,guard]]
+            for bj,cj in [(0,0),(0,1),(1,0),(1,1)]:
+                parities=[len({(u+v+bj*w+cj*x)%2 for u,v,w,x in support})
+                          for support in supports]
+                print("sign weights h,s,b,c",(1,1,bj,cj),"parities",parities,flush=True)
     else:
         v=[ring.v[f"y{j}"] for j in range(3)]
         fs=[primitive(conv(z)+sum((conv(f)*a for f,a in zip(row,v) if f),ring.zero),ring)
@@ -111,6 +143,10 @@ def main():
         names.extend(["y0","y1","y2"])
     fs=[f for f in [*fs,cut] if f]
     base=h*s
+    if args.a1_square:
+        fs=[descend_sign(f,ring) for f in fs]
+        guard=descend_sign(guard,ring)
+        print("square chart ph=h^2 ps=s/h e5_1=b/h e6_4=c/h",flush=True)
     if args.at or args.s:
         p=list(ring.ctx.gens())
         values = list(enumerate(args.at)) if args.at else [(1,args.s)]
@@ -131,9 +167,14 @@ def main():
     print("weighted wall",args.wall,"equations",[(len(f),f.total_degree()) for f in fs],
           "guard",shape(guard),flush=True)
     extra="".join("_m"+"".join(map(str,ids)) for ids in args.rows)
+    if args.a1_square:
+        extra+="_square"
     path=SCRATCH/f"i105_wall_{args.wall}_p{args.project}{extra}_g{args.guard_weight}.ms"
     if args.at or args.s or args.line:
         path=path.with_stem(path.stem+"_"+"_".join(map(str,args.at or args.line or [args.s])))
+    if args.singular:
+        singular_control(path,ring.ctx,fs,base*guard,names)
+        return
     w=msolve.write_input(path,fs,P,names,guards=[base,guard],
                          guard_weight=args.guard_weight)
     print("input",w.sha256,flush=True)

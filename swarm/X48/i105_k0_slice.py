@@ -1,4 +1,4 @@
-# Last updated 2026-11-27 10:09 by X48
+# Last updated 2026-11-27 10:30 by X48
 """Univariate rank-six certificate for the K0 quadratic pencil at fixed h,s."""
 import argparse
 from functools import lru_cache

@@ -1,4 +1,4 @@
-# Last updated 2026-11-27 09:55 by X48
+# Last updated 2026-11-27 10:30 by X48
 """Exact h-transverse tangent on the d=3/8 vertical graph."""
 import pickle
 from itertools import combinations

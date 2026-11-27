@@ -1,0 +1,8 @@
+Last updated 2026-11-27 10:35 by X48
+
+quartic 336*x^4 + 73*x^2 + 7 s (-25/6)*x^3 + (-7/6)*x a (-2449877/508032)*x^3 + (-104861/72576)*x c 4235844397786511/12950250637492224*x^3 + 30861592205159/1850035805356032*x
+R, gradient of R, and active n vanish over Q[H]
+exact vanishing of all 165 2x2 minors, b arbitrary
+residue quartic degrees [2, 2] and all required inverses are p-units
+quartic residue factor [49193, 29078, 1] relative entry gcd degree 0 augmented 2-minor gcd degree 0
+quartic residue factor [49193, 36443, 1] relative entry gcd degree 0 augmented 2-minor gcd degree 0

@@ -1,4 +1,4 @@
-# Last updated 2026-11-27 09:58 by X48
+# Last updated 2026-11-27 10:30 by X48
 """Probe the rank-25 K0 quadratic pencil after killing the exact linear row."""
 import argparse
 from flint import nmod_mat, nmod_poly

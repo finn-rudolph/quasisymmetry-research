@@ -1,0 +1,8 @@
+Last updated 2026-11-27 10:35 by X48
+
+specializing ps 7
+weighted wall A2 equations [(235, 10), (308, 11), (432, 12), (262, 11), (262, 11), (261, 11), (330, 12), (313, 11), (331, 12), (466, 13), (3, 4)] guard (14, 4, (3, 0, 0, 0, 2, 0, 1, 0, 0, 0))
+Singular True  1
+0
+-1
+QSLIB_END_51f0e7546eb7620b

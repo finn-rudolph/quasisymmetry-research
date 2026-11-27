@@ -1,4 +1,4 @@
-Last updated 2026-11-27 10:14 by X48
+Last updated 2026-11-27 10:42 by X48
 
 # X48 valuation obstructions at the g edge
 
@@ -61,7 +61,7 @@ For $d=3/8$, take $\theta=h-H$ as the parameter and let the 27 normal coordinate
 
 At both residues of $H$, all the 210 nonzero $4\times4$ minors after 23 unit steps give a unit with $s$ inverted. Thus the normal rank is 27 on the entire vertical graph. The 252 nonzero $5\times5$ minors augmented by the quadratic coefficient also give a unit without a selected-minor guard. Both tests use exact linear algebra modulo 65521. Singular independently confirms all four units on the $s=7$ slices. Hensel with $\theta$ as parameter and the exact first-order vector then makes at least one remaining residual equal to $\theta^2$ times a unit. It forces $\theta=0$ and hence $g=0$. This excludes the entire $d=3/8$ graph with CLAIM grade. See i105_v3_rank20612.txt, i105_v3_rank44909.txt, i105_v3_normalized.txt and i105_v3_check.txt.
 
-On the auxiliary wall $A_2=0$ with $R$ a unit, reduce the adapted compatibility coefficients modulo $A_2$, using $h^{-1}=(32h^3-16h)/3$. Use two different triples of rows of the three-column reduced normal matrix and all $4\times4$ augmented minors involving either triple. Compatibility forces all these minors to vanish. Together with the wall equation and the $hsR$ guard, the minors give a unit on the whole wall at 65521. A separate lifted linear-correction system on $s=7$ also gives a unit. This covers the intersection with $A_1=0$ and both quadratic factors of $A_2$ over the residue closure. See i105_A2_project.txt and i105_walls_samples.txt.
+On the auxiliary wall $A_2=0$ with $R$ a unit, reduce the adapted compatibility coefficients modulo $A_2$, using $h^{-1}=(32h^3-16h)/3$. Use two different triples of rows of the three-column reduced normal matrix and all $4\times4$ augmented minors involving either triple. Compatibility forces all these minors to vanish. Together with the wall equation and the $hsR$ guard, the minors give a unit on the whole wall at 65521. Singular gives a unit in the lifted linear-correction system on $s=7$. This covers the intersection with $A_1=0$ and both quadratic factors of $A_2$ over the residue closure. See i105_A2_project.txt and i105_walls_samples.txt.
 
 ## I104. The only low pole is z
 

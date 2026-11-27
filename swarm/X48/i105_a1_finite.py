@@ -1,4 +1,4 @@
-# Last updated 2026-11-27 10:17 by X48
+# Last updated 2026-11-27 10:30 by X48
 """Check full A1 compatibility over the finite algebra cut out by the two projected triples."""
 from functools import lru_cache
 from itertools import combinations

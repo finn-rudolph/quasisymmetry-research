@@ -1,4 +1,4 @@
-# Last updated 2026-11-27 10:00 by X48
+# Last updated 2026-11-27 10:30 by X48
 """All normal maximal minors on the h-transverse d=3/8 graph."""
 import argparse
 import pickle

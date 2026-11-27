@@ -1,4 +1,4 @@
-# Last updated 2026-11-27 10:01 by X48
+# Last updated 2026-11-27 10:30 by X48
 """Check the exact saturation identity needed for the K0 quadratic pencil."""
 from i105_exact import FREE, Laurent, integral
 from i105_order2 import load_normal, rank_minors, normalized_direction

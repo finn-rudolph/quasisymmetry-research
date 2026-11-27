@@ -1,4 +1,4 @@
-# Last updated 2026-11-27 09:57 by X48
+# Last updated 2026-11-27 10:30 by X48
 """Separate K0 by eliminating the rank-divisor coordinate."""
 import argparse
 from itertools import combinations

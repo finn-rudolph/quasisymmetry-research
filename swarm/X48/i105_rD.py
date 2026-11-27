@@ -1,4 +1,4 @@
-# Last updated 2026-11-27 10:11 by X48
+# Last updated 2026-11-27 10:30 by X48
 """Measure the two rational R=D=0 charts and their K0 cuts."""
 from flint import nmod_poly
 from qslib import msolve

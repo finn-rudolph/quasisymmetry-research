@@ -1,10 +1,10 @@
-Last updated 2026-11-27 10:21 by X48
+Last updated 2026-11-27 10:42 by X48
 
 # X48 cluster requests
 
 ## Z2LINE
 
-Priority 1 for deciding the next I105 calculation. Run the same generic line in two weights. The selected normal minor is (Delta), with its parameter factors and the true rank divisor inverted. This line measures the projection of the second-order zero locus on that open. The graph and its first-order deformation are exact over (mathbb Z_{(65521)}) on the open. (Z_2) is empty on the entire fibre at ((h,s)=(3,7)); one fixed fibre does not decide the projection. The full plane run locally was unfinished and all three generic-line controls were unfinished. The open can be described without the auxiliary minor factors by an adapted chart, but that version adds three normal-correction unknowns. Here the three-column Cramer elimination gives seven explicit coefficients in only three jet variables. This probe comes before a plane request.
+Priority 1 for deciding the next I105 calculation. Run the same generic line in two weights. The selected normal minor is $\Delta$, with its parameter factors and the true rank divisor inverted. This line measures the projection of the second-order zero locus on that open. The graph and its first-order deformation are exact over $\mathbb Z_{(65521)}$ on the open. $Z_2$ is empty on the entire fibre at $(h,s)=(3,7)$. The local full plane run and all three local line controls were unfinished. The adapted chart covers the open without the auxiliary minor factors and uses three more unknowns for normal corrections. The three-column Cramer elimination gives seven explicit coefficients in just three jet variables. This probe comes before a plane request.
 
 | variant | local wall seconds | largest matrix | disposition |
 |---|---:|---:|---|
@@ -13,7 +13,7 @@ Priority 1 for deciding the next I105 calculation. Run the same generic line in 
 | (x^2), guard (16) | 85.0 | 47,860 x 56,204 | timeout at measured 1.74 GB |
 
 The two symbolic parameters are (ph,ps) in the plane source and both have weight 1. Restrict to
-((h,s)=(62912,57139)+(1281,12968)t) in characteristic 65521. The retained parameter (t) has weight 1, the three jet weights are 2, and the five guard weights are all 4 or all 16. Request 16 cores, 80 GB, 2 hours for weight 4 and 16 cores, 64 GB, 2 hours for weight 16. Prefer the latter first. Calibration in `../i105_z2_calibration.txt`. The smaller matrix for weight 16 does not rank completion times.
+$(h,s)=(62912,57139)+(1281,12968)t$ in characteristic 65521. The retained parameter $t$ has weight 1, the three jet weights are 2, and the five guard weights are all 4 or all 16. Request 16 cores, 80 GB, 2 hours for weight 4 and 16 cores, 64 GB, 2 hours for weight 16. Prefer the latter first. Calibration in `../i105_z2_calibration.txt`.
 
 Use project Python from the repository root. The setup may reuse the matching X45 rational-row cache. Run it once for the pair. The first-order and normalized second-order generators need one core and well under 8 GB, with about five minutes of local wall time. The target hashes are in `z2line_hashes.txt`.
 
@@ -81,3 +81,30 @@ qslib/cluster/gen_solve.sh -j 16 -t 10200 -G g1 -l 44 -m 300 -- ../out/X48/Z2A1/
 ~~~
 
 A unit excludes the entire $A_1=0,\ R\ne0$ wall by the adapted order-two argument. A non-unit requires exact confirmation and may still come from omitted augmented rows. Use the same algebraic check or a projected basis before claiming a real compatibility point. An out-of-resource run leaves the wall unanswered.
+
+Job 30711214 exceeded 64 GB after 276 seconds, at F4 degree 59 and a matrix of size 12,627,416 by 14,760,504. The wall has a smaller presentation below.
+
+## Z2A1SQ
+
+Priority 2. Test the same $A_1=0$, $hsR\ne0$ wall as Z2A1. In every one of the 14 projected equations and in the R guard, all monomials have the same parity of total degree in $(h,s,e_{5,1},e_{6,4})$. Substitute $s=hS$, $e_{5,1}=hB$, $e_{6,4}=hC$ and discard each common power of h. All remaining h exponents are even, so use $u=h^2$. The initial hs guard becomes the $uS$ guard. Every point on the quotient torus lifts over the residue closure by choosing a square root of u. The new polynomial degrees are 36–47, down from 53–64. The generator checks parity and that distinct monomials stay distinct. See i105_A1_structure.txt and i105_A1_square_gen.txt.
+
+Use one 16-core, 96 GiB job for 3 h 15 at guard weight 16. The parameter weights for $u,S$ and the jet weights for $B,C$ are all 1. The line time favors g1, while g16 has about 45 times fewer matrix entries than g4 and almost 300 times fewer than g1. The old plane was memory-bound. The following generic line is in the quotient parameters, $(u,S)=(62912,57139)+(1281,12968)t$. See i105_A1_square_cal.txt for the command and build settings.
+
+| guard weight | result | wall seconds | peak GB | largest matrix |
+|---:|---|---:|---:|---|
+| 1 | unit | 0.2 | 0.05 | 89,603 by 89,629 |
+| 4 | unit | 0.3 | 0.04 | 35,277 by 35,306 |
+| 16 | unit | 0.5 | 0.06 | 4,245 by 6,508 |
+
+Reuse the Z2LINE setup through generation of i105_order2_wide.pkl (normalized order2). From the repository root, run the following.
+
+~~~bash
+set -eu
+mkdir -p ../out/X48/Z2A1SQ
+python swarm/X48/i105_walls.py A1 --project 2 --rows 0 1 5 6 --guard-weight 4 --generate --a1-square
+python -m qslib.msolve reweight swarm/X48/scratch/i105_wall_A1_p2_m0156_square_g4.ms ../out/X48/Z2A1SQ/Z2A1SQ_g16.ms --guards 16
+(cd ../out/X48/Z2A1SQ && printf '%s  %s\n' 70928b8ea14be13d9e8df0281395e42d8a94f9dd8098d9dc1dcdc35448e6465c Z2A1SQ_g16.ms | sha256sum -c -)
+qslib/cluster/gen_solve.sh -j 16 -t 10200 -G g1 -l 44 -m 300 -- ../out/X48/Z2A1SQ/Z2A1SQ_g16.ms
+~~~
+
+A unit excludes every residue on the original wall. A non-unit needs exact confirmation. Lift any candidate from $u=h^2$ and check the full augmented matrix before drawing a compatibility conclusion. An unfinished run leaves the wall unanswered. Return the input hash, solver answer, memory, times and terminal F4 data.
