@@ -84,7 +84,8 @@ Tags:
     tag and quote the statement's first line as the tool prints it; read its hypotheses before relying on it.
     `swarm/sw stacks check <file>` resolves every tag cited in a file. Never cite a tag from memory.
   - **Textbook and paper citations** (not covered by the mirror): book or paper, theorem and page; mark a citation you
-    could not check as "unverified".
+    could not check as "unverified". Cite books bibliographically; never link to copies of copyrighted books on
+    third-party servers (arXiv, DOI and the authors' own pages are fine).
   - **Referees** re-run `swarm/sw stacks check` on the files they review, compare each tag's statement with its use,
     and verify the textbook citations the argument relies on (on the web if needed).
 - A decisive claim (one that would change a fact of the knowledge graph: a `[1]` that settles part of a finite
