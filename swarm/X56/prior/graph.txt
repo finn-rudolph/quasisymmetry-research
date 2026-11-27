@@ -1,0 +1,19 @@
+Last updated 2026-11-27 15:51 by the prior-art check of X56 (Codex)
+
+Command: SW_TIMEOUT=140 swarm/sw run X56 swarm/X56/prior/corner_probe.py
+Constant-pivot quotient: 74 rows 40027 terms
+Q graph identity: every row vanishes for arbitrary h, g1 and k4v0..k7v0
+Q corner control: h=s=0, g1=1, k3v0=-1/12, all other coordinates zero
+Q sample normal rank: 16 of 16
+Normal pivots with g1 inverted: 14 remaining columns: 2
+Nonzero maximal minors: 629
+Jacobian minor ideal, char 0 OK; script sha256 0d7cd1ed8161f1a1; Singular 4.4.1 /usr/bin/Singular; 0.3 s; peak 0.11 GB
+unit after inverting g1: 1
+Jacobian minor ideal, char 65521 OK; script sha256 057f8f97676a4a6a; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.11 GB
+unit after inverting g1: 1
+Jacobian minor ideal, char 65519 OK; script sha256 f4d14e7f58ad5cd9; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.11 GB
+unit after inverting g1: 1
+
+real	0m6.279s
+user	0m6.387s
+sys	0m0.100s

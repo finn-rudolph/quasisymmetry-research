@@ -1,0 +1,9 @@
+Last updated 2026-11-27 15:51 by the prior-art check of X56 (Codex)
+
+Command: SW_TIMEOUT=295 swarm/sw run X56 swarm/X56/prior/corner_probe.py --order 3 --timeout 220
+Constant-pivot quotient: 74 rows 40027 terms
+Additional constant pivots: []
+Test input: 22 coordinates 74 rows 19953 terms char 0 slope None order 3 g1 inverted False
+Input SHA-256 167229773ec67e2fd955f07a02456e20c1f60cf0cbeb4645397b04f4c3827ea6
+FAILED (timeout after 220 s (killed)); script sha256 32d28774a068b8cb; Singular 4.4.1 /usr/bin/Singular; 220.1 s; peak 0.25 GB
+() ()
