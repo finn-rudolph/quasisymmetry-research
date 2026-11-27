@@ -1,4 +1,4 @@
-# Last updated 2026-11-27 06:11 by X43
+# Last updated 2026-11-27 06:16 by X43
 """Compute the cotangent of the first T-annihilator at the generic Z2 conic."""
 from collections import defaultdict
 from itertools import combinations_with_replacement
@@ -29,20 +29,22 @@ def fmt(d):
                     for ex,c in d.items() if c) or '0'
 
 rows=[]
+t_degree=max(e[positions['T']] for f in pi.polys if len(f)>1 and
+             not any(ex[positions['zg']] for ex in f) for e in f)
 for f in pi.polys:
     if len(f)==1 or any(ex[positions['zg']] for ex in f):
         continue
     shifts={degree(ex) for ex in f if not ex[positions['T']]}
     shift,=shifts
-    F=[defaultdict(int),defaultdict(int)]
+    F=[defaultdict(int) for _ in range(t_degree+1)]
     for ex,c in f.items():
         order=ex[positions['T']]
-        assert order in (0,1)
         power=degree(ex)-shift
         k=0
         if order:
-            assert power in (-12,12)
-            k=(power+12)//24
+            scaled=power+12*order
+            assert scaled>=0 and scaled%24==0,(order,power)
+            k=scaled//24
         idx=tuple(ex[positions[v]] for v in names[:4])+(ex[-2],k)
         F[order][idx]=(F[order][idx]+c*pow(6,ex[-1],p))%p
     rows.append(tuple(map(fmt,F)))
@@ -55,11 +57,14 @@ else:
     order='dp' if out else 'ds'
     code=f'ring r={p},(v,R,U,Y,c,T),{order};option(redSB);short=0;poly t={slope};'
 code+='poly V=(v-2)/(3*t);poly rho=(c-7800)/(t^2+6*28080*t);'
-m2=['*'.join(values) for values in combinations_with_replacement(locals_,maximal_order)]
-code+=f'ideal M=std(ideal({",".join(m2)}));'
-code+='ideal J=T^2,'+','.join('T*'+z for z in m2)+';'
-for i,(F,G) in enumerate(rows,1):
-    code+=f'J[{i+len(m2)+1}]=({F})+T*reduce(({G}),M);'
+m2=(['*'.join(values) for values in combinations_with_replacement(locals_,maximal_order)]
+    if maximal_order else [])
+code+=f'ideal M=std(ideal({",".join(m2) if m2 else "0"}));'
+assert not maximal_order or t_degree==1
+code+='ideal J='+','.join([f'T^{t_degree+1}',*('T*'+z for z in m2)])+';'
+for i,(F,*higher) in enumerate(rows,1):
+    terms=[f'({F})']+[f'T^{k}*reduce(({G}),M)' for k,G in enumerate(higher,1)]
+    code+=f'J[{i+len(m2)+1}]='+ '+'.join(terms)+';'
 if out:
     count=len(m2)+len(rows)+1
     program=code+f'int i;for(i=1;i<={count};i++){{print("ROW "+string(J[i]));}}'
@@ -83,10 +88,18 @@ for name in ['1',*locals_,'U*Y','Y^2']:
 code+='ideal B=std(G+ideal(T*Y));'
 for name in ['1',*locals_]:
     code+=f'A=reduce(T*{name},B);print("PRODUCT_NF {name} "+string(A));'
-code+='ideal N=std(quotient(G,ideal(T)));print("ANN_LENGTH "+string(vdim(N)));'
+code+='ideal N=std(quotient(G,ideal(T)));print("ANN_DIM "+string(dim(N)));print("ANN_LENGTH "+string(vdim(N)));'
+if not maximal_order and t_degree==1:
+    code+='ideal L=std(ideal(T,v,R,U,c));print("LINE_CONTAINS "+string(size(reduce(N,L))==0));'
+    code+='ideal C=std(quotient(N,L)+ideal(T,v,R,U,c,Y));print("LINE_LOCAL "+string(reduce(1,C)==0));'
+if t_degree==2:
+    code+='ideal P=ideal(T,v,R,U,c,Y);'
+    for a in ['T^2*Y','T*U*Y','T^2*Y^2']:
+        code+=f'ideal W=std(quotient(G,ideal({a}))+P);print("SECOND_TEST {a} "+string(reduce(1,W)==0));'
 r=singular.run(code,timeout=100,max_rss_gb=2.1)
 print('Z2_LOCAL',digest(src),'slope',slope,r.ok,r.reason,round(r.seconds,2),r.peak_rss_kb,flush=True)
-print(*(z[:500] for z in r.output.splitlines() if z.startswith(("NF ","PRODUCT_NF ","ANN_LENGTH "))),sep=chr(10))
+print(*(z[:500] for z in r.output.splitlines() if z.startswith(
+    ("NF ","PRODUCT_NF ","ANN_","LINE_","SECOND_TEST "))),sep=chr(10))
 if not r.ok:
     print(r.output[-500:])
     sys.exit(3)

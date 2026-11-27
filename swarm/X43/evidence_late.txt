@@ -1,0 +1,207 @@
+Last updated 2026-11-27 06:20 by X43
+
+Commands from repository root, each through swarm/sw run X43. Let S=swarm/X43/scratch/phase1, N=swarm/X43/scratch/resume3 and W=swarm/X43/work. See evidence_e.txt and cluster/README.md for preparation of native plane inputs, thin Bn mp=0 (bnnew.ms and its answer), and the exact Q source.
+$W/bn_bound.py $S/Bn_cert_g1.ms $S/bnnew.ms $N
+$W/bn_bound.py $S/Bn_cert_g1.ms $S/bnnew.ms $N --pivot-fibres
+$W/bn_projective.py $S/bnnew.ms $N/bn_graph.txt $N/bnproj
+$W/conic_fibre.py $S/q/Bs_bd_g1.ms
+$W/corner_syz.py $S/Z2_cert_g1.ms $N/zy Z2 --product Y   [timed out]
+$W/z2_conic.py $S/Z2_cert_g1.ms   [timed out over Fp(t)]
+$W/z2_conic.py $S/Z2_cert_g1.ms 5  [local Singular timeout]
+$W/z2_conic.py $S/Z2_cert_g1.ms 5 $N/z2_order0.ms 0
+$W/z2_conic.py $S/Z2_cert_g1.ms 5 $N/z2_orderK.ms K   [K=2,3,4]
+For Z2 order three use inputs.py's make with config['Z2']=(2,[]) to give the actual 23 native rows modulo T^3 with no extra localization; source and result hashes below. See the Z2 section of late_boundary.md.
+$W/z2_conic.py $N/z3/Z2_cert_g1.ms 5 $N/z2_second.ms 0
+$W/z2_vertical.py $S/planeQ.ms
+$W/z2_thinflat.py swarm/M83/scratch/tfam_g6_65521_Z2_k1.ms $N/z2_thinflat.ms 5 [signal 11]
+$W/z2_thinflat.py $S/Z2_cert_g1.ms $N/z2_thin_plane.ms 5 --prepare
+For S with a space-free absolute path, keep the same arguments to reproduce the hashes that include a generated script's output path.
+
+Contrary resource measurements: rounds/R11/cluster_out/X43_PLANEBOUND/Z2P_g4_30641387.txt, OOM at 192G and 201 GB batch peak, elapsed 10 h 03 according to accounting; Bn_g1_380_30652716.txt, OOM at 380G and 398 GB batch peak, elapsed 3 h 46 according to accounting. Slurm controller was unavailable through much of that interval. The concrete lower-dimensional replacements are now in late_boundary.md.
+
+Line calibration uses qslib.calibrate, exact g2/linalg 2, seed 104, --guards 1,4,16, --par h0,g0, --threads 2, --timeout 100, --cap 2.4. Input S/Bn_cert_g1.ms or S/Z2P_cert_g1.ms. These are the original thick formulations. No new full request was made. M105's longer g1/g4 comparisons are in rounds/R11/cluster_out/M105_CALX43/CALX43_65521_30656697.txt.
+
+Outputs:
+THIN 914af8b044ee4345b4b37eca406138723b477b0a2f41b771f5cc534f1b5940d4 GRAPH 8359adf1291f07ce54c54c041f5782515e61743abca69bd0d22a2bc396acf4d4 ELIM 12 PIVOTS [('zg', 25), ('sig', 8), ('a3', 23), ('a2', 8)]
+NATIVE_GRAPH True  ['1 1 0', '2 1 0', '3 1 0', '4 1 0', '5 1 0'] sec 0.06
+EQUAL_ON_PIVOT_OPEN True
+THICK 042efc87cf65c01e32e49ba26a90395570bfda875e51267bb9a0488a03ef0d4a RELATIVE_MINOR_ROWS (0, 1, 2, 3, 4) SAMPLE_JETS [41612, 50934, 24265]
+MINOR 321 7194 2e3d2b8f2fb839abf2b80354b4da0f9e2edab42a561a9a9cf01d08082dee33bf
+H_BOUND 2532 1148
+H_BOUND SHA256 22f40b0b86723109bc18298e75088fa2ccae66b49666cf1e5e3ee725063700eb
+PIVOT_SUPPORT [(1, 2), (1, 4), (1, 4), (2, 1), (2, 3), (2, 3), (2, 3), (4, 2), (4, 2), (4, 2), (5, 1), (5, 1)]
+RESIDUAL_FACTORS [(1, 1), (1, 1), (2, 1), (3, 1), (3, 1), (5, 1), (5, 1), (6, 1), (13, 1), (13, 1), (66, 1), (74, 1)] distinct h bound 192
+FIBRE 1 RANKS (4, 5, 4, 5)
+FIBRE 1 RANKS (4, 5, 4, 5)
+FIBRE 2 RANKS (3, 4, 4, 5)
+FIBRE 3 RANKS (3, 4, 4, 5)
+FIBRE 3 RANKS (3, 4, 4, 5)
+FIBRE 5 RANKS (3, 4, 4, 5)
+FIBRE 5 RANKS (3, 4, 4, 5)
+FIBRE 6 RANKS (4, 5, 4, 5)
+FIBRE 13 RANKS (3, 4, 4, 5)
+FIBRE 13 RANKS (3, 4, 4, 5)
+FIBRE 66 RANKS (3, 4, 4, 5)
+FIBRE 74 RANKS (4, 5, 4, 5)
+GEOMETRIC_COUNTS {(3, 4, 4, 5): 110, (4, 5, 4, 5): 82}
+PROJECTIVE 0a14ee5dc48b0102b12c3f1ab2078719d76dd766b684ada638d38ca59d9fac40 BASIS (g2, 25 elements, eliminating 5); input sha256 0a14ee5dc48b0102; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.03 GB
+FIBRE x + 23424 True  0.02 ['DIM 1', 'LENGTH 7']
+FIBRE x + 42097 True  0.04 ['DIM 1', 'LENGTH 7']
+FIBRE x^2 + 40976 True  0.04 ['DIM 1', 'LENGTH 7']
+FIBRE x^2 + 65015 True  0.05 ['DIM 1', 'LENGTH 7']
+FIBRE x^2 + 2158*x + 28115 True  0.04 ['DIM 1', 'LENGTH 7']
+FIBRE x^2 + 63363*x + 28115 True  0.05 ['DIM 1', 'LENGTH 7']
+FIBRE x^4 + 26317*x^2 + 17747 True  0.04 ['DIM 1', 'LENGTH 7']
+FIBRE x^4 + 16747*x^3 + 4916*x^2 + 34425*x + 44880 True  0.05 ['DIM 1', 'LENGTH 7']
+FIBRE x^4 + 48774*x^3 + 4916*x^2 + 31096*x + 44880 True  0.05 ['DIM 1', 'LENGTH 7']
+FIBRE x^5 + 3799*x^4 + 27696*x^3 + 2772*x^2 + 2729*x + 43057 True  0.03 ['DIM 1', 'LENGTH 7']
+FIBRE x^5 + 61722*x^4 + 27696*x^3 + 62749*x^2 + 2729*x + 22464 True  0.05 ['DIM 1', 'LENGTH 7']
+BS_CONIC 734e161cccfecbe0d4e7b3885d1a00fe031a4753a2e9a836551d835472114cad True  1.2 27252 ['DIM 0', 'LENGTH 19', 'GB 16']
+CONTROL_INPUT 943e9bd149a954cd278d2b0a86c968ebf504b295d104bfe59a83fe0bd3f27b6c BASIS (g2, 35 elements); input sha256 943e9bd149a954cd; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 3.2 s; peak 0.25 GB
+Z2_LOCAL 1ba1ec8fc3d102277fb835888dd71e24f9b21cbadffe11cbf9e0e5db53b17d65 slope 5 True  0.02 30420
+NF 1 T
+NF v vT
+NF R RT
+NF U UT
+NF Y YT
+NF c cT
+NF U*Y 17396RT+531UT
+NF Y^2 Y2T
+PRODUCT_NF 1 T
+PRODUCT_NF v 31906cT
+PRODUCT_NF R 32252UT
+PRODUCT_NF U UT
+PRODUCT_NF Y 0
+PRODUCT_NF c cT
+ANN_DIM 1
+ANN_LENGTH -1
+LINE_CONTAINS 1
+LINE_LOCAL 1
+CONTROL_INPUT 2674bf9db68ece96caee5f13ffb22928e54b7b3e7a930a123bd498ccb4521a77 BASIS (g2, 26 elements); input sha256 2674bf9db68ece96; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.3 s; peak 0.03 GB
+Z2_LOCAL 1ba1ec8fc3d102277fb835888dd71e24f9b21cbadffe11cbf9e0e5db53b17d65 slope 5 True  0.04 30860
+NF 1 T
+NF v 0
+NF R 0
+NF U 0
+NF Y YT
+NF c 0
+NF U*Y 0
+NF Y^2 0
+PRODUCT_NF 1 T
+PRODUCT_NF v 0
+PRODUCT_NF R 0
+PRODUCT_NF U 0
+PRODUCT_NF Y 0
+PRODUCT_NF c 0
+ANN_LENGTH 2
+CONTROL_INPUT 3220437e53006680b6c5c0965084a70acb8aa19ea8ae3f7da355d5fc7734bd9c BASIS (g2, 26 elements); input sha256 3220437e53006680; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.2 s; peak 0.03 GB
+Z2_LOCAL 1ba1ec8fc3d102277fb835888dd71e24f9b21cbadffe11cbf9e0e5db53b17d65 slope 5 True  0.02 30924
+NF 1 T
+NF v 0
+NF R 0
+NF U 0
+NF Y YT
+NF c 0
+NF U*Y 0
+NF Y^2 Y2T
+PRODUCT_NF 1 T
+PRODUCT_NF v 0
+PRODUCT_NF R 0
+PRODUCT_NF U 0
+PRODUCT_NF Y 0
+PRODUCT_NF c 0
+ANN_LENGTH 3
+CONTROL_INPUT 6a56e437d05eea418cec95f7bddb18f22d928fc566fbca8215a93e045620e34f BASIS (g2, 26 elements); input sha256 6a56e437d05eea41; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.2 s; peak 0.03 GB
+Z2_LOCAL 1ba1ec8fc3d102277fb835888dd71e24f9b21cbadffe11cbf9e0e5db53b17d65 slope 5 True  0.04 30896
+NF 1 T
+NF v 0
+NF R 0
+NF U 0
+NF Y YT
+NF c 0
+NF U*Y 0
+NF Y^2 Y2T
+PRODUCT_NF 1 T
+PRODUCT_NF v 0
+PRODUCT_NF R 0
+PRODUCT_NF U 0
+PRODUCT_NF Y 0
+PRODUCT_NF c 0
+ANN_LENGTH 4
+CONIC CONTROL x^2 + 7708 D9 gcd 1 E12 gcd 1 guard gcd 1
+Z2 J 3 theta T localize [] Z2_cert_g1.ms 4454409f15555af7dc8a907f4af13db41de2d6f7897ce234be6d9de49df2b371
+CONTROL_INPUT 2de7c0957aeec2056b2a6417b1400eaf094dfc089ee04f9751aee6284358486c BASIS (g2, 37 elements); input sha256 2de7c0957aeec205; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 17.0 s; peak 1.03 GB
+Z2_LOCAL 4454409f15555af7dc8a907f4af13db41de2d6f7897ce234be6d9de49df2b371 slope 5 True  0.02 35124
+NF 1 T
+NF v vT
+NF R RT
+NF U UT
+NF Y YT
+NF c cT
+NF U*Y -10807YT2-2803cT2+17396RT+531UT+12082T2
+NF Y^2 Y2T
+PRODUCT_NF 1 T
+PRODUCT_NF v vT
+PRODUCT_NF R RT
+PRODUCT_NF U UT
+PRODUCT_NF Y 0
+PRODUCT_NF c cT
+ANN_DIM 1
+ANN_LENGTH -1
+SECOND_TEST T^2*Y 1
+SECOND_TEST T*U*Y 1
+SECOND_TEST T^2*Y^2 1
+VERTICAL 65521 20b38cd52c4192e9f18bea89915ab2ca2d19f976166b947d66c8d1eb56b11b1f True  0.02 ['THIN 1', 'RANK 3 3']
+VERTICAL 0 20b38cd52c4192e9f18bea89915ab2ca2d19f976166b947d66c8d1eb56b11b1f True  0.02 ['THIN 1', 'RANK 3 3']
+SOURCE 1ba1ec8fc3d102277fb835888dd71e24f9b21cbadffe11cbf9e0e5db53b17d65 SINGULAR 5bb53ea7be59499297a577f2402ed9756b4ce71d998a169b8ff8042c8648a3b0 WEIGHTS [-12, 12] -12 24
+SYZYGIES False timeout after 140 s (killed) 140.11 1332840 []
+
+Z2_LOCAL 1ba1ec8fc3d102277fb835888dd71e24f9b21cbadffe11cbf9e0e5db53b17d65 False timeout after 100 s (killed) 100.1 1485484
+
+
+Z2_LOCAL 1ba1ec8fc3d102277fb835888dd71e24f9b21cbadffe11cbf9e0e5db53b17d65 slope 5 False timeout after 100 s (killed) 100.04 495784
+
+
+THIN_INPUT 8f420712e645686f6033bc84bf4ffbd753f67510b7da29bfafe42ae5c53d1d8c e3b1f879e04d2969587f1f1724692a6eb5f01d13b056a3e338d6c7e5cbeef737 NO ANSWER (killed by signal 11 (SIGSEGV)); input sha256 e3b1f879e04d2969; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 30.1 s; peak 2.01 GB
+INPUT 1ba1ec8fc3d102277fb835888dd71e24f9b21cbadffe11cbf9e0e5db53b17d65 964dd80979d97bd8fe59c7ca29fca751aac125bfbf66921a2095e9a3983bcfc5
+PLANE/NATIVE normalized thin identity True
+swarm/X43/scratch/phase1/Bn_cert_g1.ms: sha256 042efc87cf65c01e32e49ba26a90395570bfda875e51267bb9a0488a03ef0d4a
+unknowns (weight as written) a2:1 a3:1 sig:1 mp:1 n:1; parameters ['h0', 'g0']; guards zg (row 24, weight 1); median unknown weight 1; lambda* = 3/2 (K = 2)
+settings: -g 2, -l 2, -m none, 2 threads, timeout 100 s, cap 2.4 GB, slack 3 (min 60 s); guard weights 1,4,16 at scale 1
+L0 (h0, g0) = (62912 + 1281 t, 57139 + 12968 t): 25 equations, 7 variables
+  L0  k=1  g=1   BASIS      wall    26.7  cpu     45.6    1.48 GB  deg 26  zero 13569   rounds 159    largest 531603 x 536474 (deg 26)
+  L0  k=1  g=4   BASIS      wall    20.4  cpu     36.0    0.79 GB  deg 26  zero 29601   rounds 372    largest 177499 x 181859 (deg 22)
+  L0  k=1  g=16  BASIS      wall    23.5  cpu     39.5    0.81 GB  deg 34  zero 19094   rounds 345    largest 130291 x 134903 (deg 34)
+summary (CPU s summed over 1 line(s); '-' = unfinished on some line; largest matrix over the lines):
+  k=1  g=1         45.6   largest 531603 x 536474
+  k=1  g=4         36.0   largest 177499 x 181859
+  k=1  g=16        39.5   largest 130291 x 134903
+VERDICT: WEIGHTED g = 4: 1.27x less CPU than g = 1
+(a line gives the sign, not the size: K70; 71 s in all; files in swarm/X43/scratch/resume3/cal_Bn)
+swarm/X43/scratch/phase1/Z2P_cert_g1.ms: sha256 0849528f81bf3f328753a2e829fa6f15e3dcfc59f4d6cfb1ae1d97239575a90d
+unknowns (weight as written) V:1 R:1 T:1 U:1 Y:1; parameters ['h0', 'g0']; guards zg (row 27, weight 1); median unknown weight 1; lambda* = 2/3 (K = 1)
+settings: -g 2, -l 2, -m none, 2 threads, timeout 100 s, cap 2.4 GB, slack 3 (min 60 s); guard weights 1,4,16 at scale 1
+L0 (h0, g0) = (62912 + 1281 t, 57139 + 12968 t): 28 equations, 7 variables
+  L0  k=1  g=1   unfinished wall   100.1  cpu    196.0    1.81 GB  deg 25  zero 10121   rounds 149    largest 166541 x 265178 (deg 21)  [timeout after 100 s (killed); limit 100 s]
+  L0  k=1  g=4   unfinished wall   100.1  cpu    183.8    2.13 GB  deg 27  zero 10600   rounds 310    largest 412091 x 599171 (deg 27)  [timeout after 100 s (killed); limit 100 s]
+  L0  k=1  g=16  unfinished wall    86.1  cpu    163.7    2.42 GB  deg 33  zero 9154    rounds 492    largest 333786 x 468999 (deg 28)  [memory cap: resident 2.42 GB above max_rss_gb 2.40 (killed); limit 100 s]
+summary (CPU s summed over 1 line(s); '-' = unfinished on some line; largest matrix over the lines):
+  k=1  g=1            -   largest 166541 x 265178
+  k=1  g=4            -   largest 412091 x 599171
+  k=1  g=16           -   largest 333786 x 468999
+VERDICT: BOTH: undecided, neither g = 1 nor g = 4 finished on the line; send both forms, or run the check on the cluster (--print-cluster)
+(a line gives the sign, not the size: K70; 287 s in all; files in swarm/X43/scratch/resume3/cal_Z2P)
+NO ANSWER: on some line no variant finished (unfinished runs are not rankings: more memory or time, or the cluster)
+PIVOT_TORSION False timeout after 90 s (killed) 90.08 []
+PIVOT_FIBRE x + 23424 True  0.04 ['0'] ['6'] ['0']
+PIVOT_FIBRE x + 42097 True  0.03 ['0'] ['6'] ['0']
+PIVOT_FIBRE x^2 + 40976 True  0.05 ['0'] ['6'] ['0']
+PIVOT_FIBRE x^2 + 65015 True  0.05 ['0'] ['7'] ['0']
+PIVOT_FIBRE x^2 + 2158*x + 28115 True  0.07 ['0'] ['7'] ['0']
+PIVOT_FIBRE x^2 + 63363*x + 28115 True  0.07 ['0'] ['7'] ['0']
+PIVOT_FIBRE x^4 + 26317*x^2 + 17747 True  0.07 ['0'] ['6'] ['0']
+PIVOT_FIBRE x^4 + 16747*x^3 + 4916*x^2 + 34425*x + 44880 True  0.14 ['0'] ['6'] ['0']
+PIVOT_FIBRE x^4 + 48774*x^3 + 4916*x^2 + 31096*x + 44880 True  0.17 ['0'] ['6'] ['0']
+PIVOT_FIBRE x^5 + 3799*x^4 + 27696*x^3 + 2772*x^2 + 2729*x + 43057 True  0.21 ['0'] ['6'] ['0']
+PIVOT_FIBRE x^5 + 61722*x^4 + 27696*x^3 + 62749*x^2 + 2729*x + 22464 True  0.21 ['0'] ['6'] ['0']
+PIVOT_GEOMETRIC_LENGTH (198, 0) from 11 factors

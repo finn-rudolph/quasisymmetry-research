@@ -1,4 +1,4 @@
-Last updated 2026-11-26 19:04 by X43
+Last updated 2026-11-27 06:20 by X43
 
 ## PLANEBOUND
 
@@ -61,3 +61,18 @@ From the repository root, set JOBSCR to a private empty scratch directory (creat
     M85_PAR=4 bash swarm/M85/cluster/job.sh frecon a2vwt 1 block 28 4 40000
 
 Expected SYS hash 1ac4ce6cdf43872d7b401e29f7f050e012c9ce31b853a29be0e25374ab34f677 and 65521 native k=1 msolve input hash 766d06de4262627105ea475e862a8d1f4852f46fc5bc148cf3a1ef8057b9d750. M85_PAR=4 with 4 msolve threads per family, 28 CRT primes plus independent validation primes. The runtime estimate is hours by the k=4 line reference; 48 h allows Singular verification. Return the FRECON validation summary, (G'1), (G'2), holdout results for 65521 and 65519, and time/RSS. HOLDS closes a2vwt on all of R with the localized order-one certificate. A low CRT bound, timeout or disagreement only leaves this test unfinished. No extra jobs contingent on this outcome.
+
+## Z2TFLAT
+
+One 8-core, 32 GB, 2 h job, priority 2. Test multiplication by t−5 in the thin Z2 family over the normalized line at 65521. This is the remaining modular input for the generic conic argument in late_boundary.md. The prior work's char-0 thin p-regularity already holds. This asks for a different nonzerodivisor, t−5 in the modular family. The large product calculation is no longer needed for the generic test.
+
+From repository root, set JOBSCR to a fresh writable directory (create before the first command). Run in the admitted exact msolve environment.
+
+    python swarm/M72/prior/chart72.py --spec plane --chart N --ratio 1 --stage 10 --p 65521 --outdir "$JOBSCR" --out plane
+    python swarm/X43/work/inputs.py "$JOBSCR/plane.ms" "$JOBSCR" Z2 --weights 1
+    python swarm/X43/work/z2_thinflat.py "$JOBSCR/Z2_cert_g1.ms" "$JOBSCR/z2_thin_t5.ms" 5 --prepare
+    python swarm/X43/work/z2_thinflat.py "$JOBSCR/Z2_cert_g1.ms" "$JOBSCR/z2_thin_t5.ms" 5 --threads 8 --time 4400 --post-time 2200 --memory 28
+
+Expected source/input SHA256s: plane.ms ea0af13d576a0cef7b3d45c76e592291fc5cec2cf07b23466c08ef03d0d45fbf, Z2_cert_g1.ms 1ba1ec8fc3d102277fb835888dd71e24f9b21cbadffe11cbf9e0e5db53b17d65, z2_thin_t5.ms 964dd80979d97bd8fe59c7ca29fca751aac125bfbf66921a2095e9a3983bcfc5. The latter is independently checked to have the native g=6 thin rows after permutation and scaling by constants. There is one symbolic parameter t. Unknown weights are one. The guard is omitted because t(8t+6) is a unit at t=5, so there is no guard inverse to weight. The g1/4/16 checks for the rejected plane product are in evidence_late.txt.
+
+Use g2 exact linalg 2 and Singular's quotient by t−5. LOCAL_REGULAR 1 gives the required result at the triple point even if REGULAR 0 away from it. LOCAL_REGULAR 0 leaves the current deformation argument unfinished. The script falls back to the local annihilator check if global regularity fails. No companion requested.
