@@ -1,0 +1,6 @@
+Last updated 2026-11-27 00:57 by X45
+reduce_ff: 8 equations in ['e3_1', 'e3_2', 'e3_3', 'e5_1', 'ps']; terms [1205, 646, 210, 1204, 353, 108, 666, 1224]; degrees [28, 24, 16, 28, 19, 13, 24, 28]; eliminated 8 (0 constant, 0 unit, 4 parameter pivots) (0.5s)
+introduced rank factors ['e3_3 + 34808', 'e3_3 + 2730', 'e3_3', 'e3_3 + 8190']
+parameters of structural reduction ['e3_1', 'e3_2', 'e3_3', 'e5_1', 'ps'] guards [e3_3 + 34808, e3_3 + 2730, e3_3, e3_3 + 8190]
+UNIT (g2, 1 elements); input sha256 411c96f0408dd8fe; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 11.5 s; peak 0.90 GB 411c96f0408dd8fe766599dddf5940a0932aa1348c3f7464dfdb6112d224af02
+[sw] 120 min since your last sync: update swarm/X45/NOTES.md, then run  swarm/sw sync X45 <TAG> "..."

@@ -1,0 +1,6 @@
+Last updated 2026-11-27 00:52 by X45
+KP2nd projected terms and degrees [(101, 10), (196, 11), (260, 11), (273, 12), (350, 12), (425, 13)]
+gcd [('ph^4 + 4*e3_3*ph^2 + 2*e3_3^2 + 32760*ph^2 + 38903', 1), ('e3_3', 2), ('ph', 13)]
+KU2nd projected terms and degrees [(4945, 30), (6746, 33), (9479, 36)]
+gcd [('ps^2 + 21840*e3_3', 1), ((1282, 36, (0, 0, 0, 16, 0, 0, 0, 32, 15)), 1), ('ph^4 + 4*e3_3*ph^2 + 2*e3_3^2 + 32760*ph^2 + 38903', 2), ('e3_3', 4), ('ps', 5), ('ph', 40)]
+[sw] 114 min since your last sync: update swarm/X45/NOTES.md, then run  swarm/sw sync X45 <TAG> "..."

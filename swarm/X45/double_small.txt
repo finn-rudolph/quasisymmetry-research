@@ -1,0 +1,7 @@
+Last updated 2026-11-27 00:54 by X45
+guard terms 5 pivot factors (57666, [(ph^2 + ph*ps + 21841*e3_3, 1), (ph, 2)])
+normal BASIS (g2, 113 elements); input sha256 156a494437a63ebc; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 2.7 s; peak 0.14 GB 156a494437a63ebcbd2272d6d5683222db02d695b2e722392351f06af62f53d7 138
+basis length 113
+exceptional UNIT (g2, 1 elements); input sha256 96e70ee8c7a217a1; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.1 s; peak 0.08 GB 96e70ee8c7a217a12e214596cb05618de307dd205ef703e8f9e1cfdca4ad4025 0
+finite lift UNIT (g2, 1 elements); input sha256 7b14634c36f78fa6; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.3 s; peak 0.09 GB 7b14634c36f78fa632c50726a5f3690bda43187f6d3107cfe745c88615ed2f37 0
+[sw] 116 min since your last sync: update swarm/X45/NOTES.md, then run  swarm/sw sync X45 <TAG> "..."

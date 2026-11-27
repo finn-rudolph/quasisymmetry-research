@@ -1,0 +1,22 @@
+Last updated 2026-11-27 00:55 by X45
+early row 42 [(36, 7), (0, -1), (6, 4), (0, -1)]
+early row 180 [(134, 11), (6, 6), (40, 8), (0, -1)]
+early row 373 [(269, 14), (17, 9), (87, 11), (0, -1)]
+early row 524 [(378, 15), (23, 10), (123, 12), (0, -1)]
+b 6 factors [('ph^3*ps + 2*e3_3*ph^2 + 2*e3_3*ph*ps + 2*e3_3^2 + e3_2*ph + 16380*e3_3', 1)] kappa divisor True
+u 6 factors [('ps', 1), ('ph', 1), ('ph^3*ps + 2*e3_3*ph^2 + 2*e3_3*ph*ps + 2*e3_3^2 + e3_2*ph + 16380*e3_3', 1)] kappa divisor True
+b 40 factors [(40, 1)] kappa divisor False
+u 17 factors [('ps', 1), ('ph^2 + 4*ph*ps + 21845*e3_3 + 32752', 1), ('ph^3*ps + 2*e3_3*ph^2 + 2*e3_3*ph*ps + 2*e3_3^2 + e3_2*ph + 16380*e3_3', 1), ('ph', 2)] kappa divisor True
+b 87 factors [(87, 1)] kappa divisor False
+u 23 factors [('ps', 1), ('ph^3*ps + 2*e3_3*ph^2 + 2*e3_3*ph*ps + 2*e3_3^2 + e3_2*ph + 16380*e3_3', 1), ('e3_2*ph*ps + 49140*ph^2*ps + 65512*ph*ps^2 + 65518*e3_3*ph + 65515*e3_3*ps', 1), ('ph', 2)] kappa divisor True
+b 123 factors [(123, 1)] kappa divisor False
+unit pivot e3_1 15379*ph^3*ps + 30758*e3_3*ph^2 + 30758*e3_3*ph*ps + 30758*e3_3^2 + 15379*e3_2*ph + 45296*e3_3
+unit pivot e4_2 27801*ph^7*ps^3 + 45683*e3_3*ph^6*ps^2 + 45683*e3_3*ph^5*ps^3 + 45683*e3_3^2*ph^5*ps + 6007*e3_3^2*ph^4*ps^2 + 55602*e3_2*ph^5*ps^2 + 45683*e3_3^2*ph^3*ps^3 + 25845*e3_3^3*ph^3*ps + 45683*e3_2*e3_3*ph^4*ps + 25845*e3_3^3*ph^2*ps^2 + 45683*e3_2*e3_3*ph^3*ps^2 + 18860*e3_3*ph^4*ps^2 + 45683*e3_3^4*ph*ps + 45683*e3_2*e3_3^2*ph^2*ps + 27801*e3_2^2*ph^3*ps + 37720*e3_3^2*ph^3*ps + 37720*e3_3^2*ph^2*ps^2 + 37720*e3_3^3*ph*ps + 18860*e3_2*e3_3*ph^2*ps + 30403*e3_3^2*ph*ps
+structural R2 projection terms, degrees [(149, 12), (298, 15), (470, 16), (1468, 23), (1617, 23), (3428, 29), (3431, 29), (3897, 30), (4922, 32)]
+row (0, 0, 0, 3, 5, 0, 2, 9, 6) factors [(149, 1)]
+row (0, 0, 0, 3, 6, 0, 2, 11, 8) factors [(298, 1)]
+row (0, 0, 0, 4, 7, 0, 2, 12, 9) factors [(470, 1)]
+row (0, 0, 0, 5, 10, 0, 3, 17, 12) factors [(1468, 1)]
+input de485780f666b73950a2c7fe6c266f371ba9815b2fe44b87e141c70c8d0767b1 541438
+direct projected test NO ANSWER (killed by signal 11 (SIGSEGV)); input sha256 de485780f666b739; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 35.2 s; peak 1.74 GB de485780f666b73950a2c7fe6c266f371ba9815b2fe44b87e141c70c8d0767b1
+[sw] 118 min since your last sync: update swarm/X45/NOTES.md, then run  swarm/sw sync X45 <TAG> "..."

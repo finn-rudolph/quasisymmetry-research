@@ -1,0 +1,29 @@
+Last updated 2026-11-27 00:55 by X45
+P5 (17933, [(ph^7*ps + ph^6*ps^2 + 21841*e3_3*ph^6 + 21847*e3_3*ph^5*ps + 6*e3_3*ph^4*ps^2 + 21849*e3_3^2*ph^4 + 14*e3_3^2*ph^3*ps + 4*e3_3^2*ph^2*ps^2 + 43690*e3_3^3*ph^2 + 38220*e3_3*ph^4 + 65520*e4_4*ph^4 + 21847*e3_3^3*ph*ps + 49140*e3_3*ph^3*ps + 65520*e4_4*ph^3*ps + 32760*e3_3*ph^2*ps^2 + 21843*e3_3^4 + 10919*e3_3^2*ph^2 + 43680*e3_3*e4_4*ph^2 + 21839*e3_3^2*ph*ps + 43680*e3_3^3 + 61426*e3_3*ph*ps + 62791*e3_3^2, 1)])
+row 109 jet coefficients
+e3_1 [('ph^7*ps + 21841*e3_3*ph^6 + 21847*e3_3*ph^5*ps + 21849*e3_3^2*ph^4 + 8*e3_3^2*ph^3*ps + 43690*e3_3^3*ph^2 + 38220*e3_3*ph^4 + 65520*e4_4*ph^4 + 21843*e3_3^3*ph*ps + 32760*e3_3*ph^3*ps + 21843*e3_3^4 + 10919*e3_3^2*ph^2 + 43680*e3_3*e4_4*ph^2 + 21840*e3_3^2*ph*ps + 43680*e3_3^3 + 62791*e3_3^2', 1), ('ph', 2)] P5 unit factor False
+row 191 jet coefficients
+e3_1 [('ph^2 + 4*ph*ps + 21845*e3_3 + 32752', 1), ('ph^7*ps + 21841*e3_3*ph^6 + 21847*e3_3*ph^5*ps + 21849*e3_3^2*ph^4 + 8*e3_3^2*ph^3*ps + 43690*e3_3^3*ph^2 + 38220*e3_3*ph^4 + 65520*e4_4*ph^4 + 21843*e3_3^3*ph*ps + 32760*e3_3*ph^3*ps + 21843*e3_3^4 + 10919*e3_3^2*ph^2 + 43680*e3_3*e4_4*ph^2 + 21840*e3_3^2*ph*ps + 43680*e3_3^3 + 62791*e3_3^2', 1), ('ph', 2)] P5 unit factor False
+row 305 jet coefficients
+e3_1 [(68, 1), ('ph', 2)] P5 unit factor False
+row 397 jet coefficients
+e4_2 [('ps', 1), (22, 1), ('ph', 4)] P5 unit factor False
+row 398 jet coefficients
+e4_2 [('ps', 1), (22, 1), ('ph', 4)] P5 unit factor False
+row 577 jet coefficients
+e4_2 [('ps', 1), (34, 1), ('ph', 5)] P5 unit factor False
+row 758 jet coefficients
+e4_2 [('ps', 1), (58, 1), ('ph', 5)] P5 unit factor False
+row 1088 jet coefficients
+e4_2 [('ps', 1), (115, 1), ('ph', 4)] P5 unit factor False
+e5_1 [(22, 1), ('ps', 2), ('ph', 6)] P5 unit factor True
+row 1089 jet coefficients
+e4_2 [('ps', 1), (115, 1), ('ph', 4)] P5 unit factor False
+e5_1 [(22, 1), ('ps', 2), ('ph', 6)] P5 unit factor True
+row 1245 jet coefficients
+e4_2 [('ps', 1), (130, 1), ('ph', 4)] P5 unit factor False
+e5_1 [(22, 1), ('ps', 3), ('ph', 6)] P5 unit factor True
+row 1532 jet coefficients
+e4_2 [('ps', 1), (167, 1), ('ph', 5)] P5 unit factor False
+e5_1 [('ph + 19657*ps', 1), (22, 1), ('ps', 2), ('ph', 7)] P5 unit factor True
+[sw] 117 min since your last sync: update swarm/X45/NOTES.md, then run  swarm/sw sync X45 <TAG> "..."
