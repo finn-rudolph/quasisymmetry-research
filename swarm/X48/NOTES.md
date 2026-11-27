@@ -1,11 +1,12 @@
-Last updated 2026-11-27 12:37 by X48
+Last updated 2026-11-27 12:49 by X48
 
 # X48 notes
 
-Status: PAUSED. RESUME HERE for K0QF, the only remaining I105 locus. Z2PLANE, both auxiliary walls, R2D, R2D0, both vertical sheets, and K1 are closed with CLAIM grade. K0Q0 is closed including its exceptional free lines, so I105 over the shared $C_V$ is closed. I104 is answered with CLAIM grade. See swarm/sw jobs X48 for the K0QF job ID. All local runs ended.
+Status: active on K0QF, the only remaining I105 locus. Job 30722742 returned a provisional non-unit of 54 leading monomials at g16 (37 s and 2.8 GB). Exact confirmation 30723016 is pending. Z2PLANE, both auxiliary walls, R2D, R2D0, both vertical sheets and K1 are closed with CLAIM grade. K0Q0 is closed including its exceptional free lines, so I105 over the shared $C_V$ is closed. I104 is answered with CLAIM grade.
 
 - On rank 25, compute the pencil columns by two base derivatives of the existing reduced quadratic cache, since the exact tangent vanishes at the centre. For $D$ a unit the b and c derivatives of the full tangent form a kernel basis. The c derivative of the Jacobian applied to the b direction represents the common linear row. See rank.md and k0.md.
 - The remaining K0Q chart has a common-scale pencil projection into 19 quadratics after solving for $b,c$. The infinity direction is unit in 0.4 s/0.10 GB. The finite direction passes its generic quotient line at guard weights 1, 4 and 16. The original all-parameter g16 calculation ended with SIGSEGV at 2.02 GB after 42.3 s. The squarefree-guard K0QF input has hash 7998e394 at g16. If it is unit, I105 and I104 both have their requested conclusions. Confirm any probabilistic non-unit, then classify the support using full projected compatibility. An unfinished run leaves the finite direction open. See rank.md and cluster/README.md.
+- The provisional K0QF answer gives dimension zero, unweighted length 98 and weighted length 1568. If exact 30723016 confirms it, obtain the exact g2 basis and use i105_k0_algebra.py with the confirmed length. Generate the full matrix cache using i105_k0_derivatives.py offD --incidence finite --matrix. The checker contracts the guard and restores $h^2=u$, then tests the full augmented matrix. It verifies the source normal forms and lifted length before interpreting the result. Details and proof of the projection alternatives are in rank.md.
 
 ## I105 interims and reproducible checks
 

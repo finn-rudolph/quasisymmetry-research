@@ -1,0 +1,16 @@
+Last updated 2026-11-27 12:49 by X48
+
+lifted projected length
+2
+source normal forms
+0
+selected linear pivot failure length
+0
+compatibility after relative pair
+1
+2
+0
+full compatibility length
+0
+QSLIB_END_96a3f26e2846a89d
+

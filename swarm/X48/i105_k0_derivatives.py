@@ -1,8 +1,9 @@
-# Last updated 2026-11-27 12:36 by X48
+# Last updated 2026-11-27 12:49 by X48
 """Quadratic-pencil coefficient rank on the derivative charts of K0."""
 import argparse
 from functools import lru_cache,reduce
 from itertools import combinations
+import pickle
 
 from qslib import msolve
 from i105_exact import FREE,P,Laurent,SCRATCH
@@ -97,11 +98,14 @@ def main():
     p.add_argument("--timeout",type=int,default=90)
     p.add_argument("--generate",action="store_true")
     p.add_argument("--incidence",choices=["finite","infinity"])
+    p.add_argument("--matrix",action="store_true",help="save the coherently scaled finite-pencil matrix")
     p.add_argument("--mode",choices=["g1","g2"],default="g2")
     p.add_argument("--linalg",type=int,choices=[2,44],default=2)
     args=p.parse_args()
     if args.incidence and args.branch!="offD":
         p.error("the incidence projection currently uses the off-D chart")
+    if args.matrix and (args.incidence!="finite" or args.at is not None):
+        p.error("--matrix needs the unrestricted finite incidence chart")
     ring=Laurent(FREE,P)
     R,n=normalized_direction()
     R=ring.reduce(R)
@@ -148,6 +152,12 @@ def main():
         if not args.incidence or l<4:
             columns[l]=restrict_column(col,steps,guard,ring)
         print("column",column_names[l],"terms",[len(f) for f in columns[l]],flush=True)
+    if args.matrix:
+        path=SCRATCH/"i105_K0Q_full_matrix.pkl"
+        with path.open("wb") as out:
+            pickle.dump((active,[[f.to_dict() for f in col] for col in columns]),out)
+        print("wrote",path,flush=True)
+        return
     if args.at is not None:
         vals=list(ring.ctx.gens())
         vals[0]=ring.ctx.constant(args.at%P)

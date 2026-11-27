@@ -1,0 +1,6 @@
+Last updated 2026-11-27 12:49 by X48
+
+PROVISIONAL probabilistic answer 9f90e94b3f5938d0ba31bd95ec6a051f18aa16b7f962cc615915026644d991f3
+leading monomial count 54 codimension 5 dimension 0
+unweighted length 98
+weighted length 1568

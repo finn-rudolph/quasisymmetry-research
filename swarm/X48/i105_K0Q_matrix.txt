@@ -1,0 +1,13 @@
+Last updated 2026-11-27 12:49 by X48
+
+rank-25 chart offD free ['ph', 'ps', 'e3_1'] affine pivots [('e6_4', '65265*ph^5 + 65265*ph^3 + 65137*ph^2*ps + 65497*ps'), ('e5_1', '59823*ph^10 + 54125*ph^8 + 48427*ph^7*ps + 59823*ph^6 + 6408*ph^5*ps + 19940*ph^4*ps^2 + 23502*ph^3*ps + 35253*ph^2*ps^2 + 56385*ps^2')]
+column 1 terms [67, 158, 211, 106, 121, 95, 187, 183, 204, 270, 0]
+column 2 terms [93, 198, 260, 136, 151, 124, 230, 227, 248, 327, 0]
+column 7 terms [40, 110, 161, 67, 78, 59, 132, 127, 144, 207, 0]
+column lambda terms [4, 19, 39, 9, 12, 9, 27, 25, 31, 55, 0]
+column jj terms [373, 629, 833, 494, 546, 466, 709, 709, 784, 977, 0]
+column jk terms [511, 819, 1068, 660, 726, 627, 916, 920, 1015, 1239, 0]
+column kk terms [639, 992, 1283, 816, 893, 775, 1106, 1115, 1223, 1483, 0]
+wrote /home/d92/Code/mhd/swarm/X48/scratch/i105_K0Q_full_matrix.pkl
+
+matrix data SHA-256 333875d252a458714f26b56f7cf6e2ef500f855b7f69b86318af294db0d86d88
