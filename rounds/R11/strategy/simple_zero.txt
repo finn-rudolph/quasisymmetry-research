@@ -1,0 +1,9 @@
+Last updated 2026-11-26 20:53 by X44
+swarm/sw run X44 rounds/R11/strategy/simple_zero.py
+level 3: 14 columns, rank 10, 4 free
+level 4: 18 columns, rank 13, 5 free
+M40 at 65521: 84 low coordinate polynomials match
+M40 at 65519: 84 low coordinate polynomials match
+W(0) = 0
+g'(0) = W'(0)/2 = -12*e3_0 + 4*e3_2 - 8*e3_3*h + 8*e3_3*s - 4*h**3 + 4*h**2*s
+30 g'(0) - kappa_6 = 0 over Q, all even kernel coordinates free
