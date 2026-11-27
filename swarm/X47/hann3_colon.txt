@@ -1,2 +1,13 @@
 basis size 565 hash 64a9f1adf0098099ab4cbda38e568b7ca133721800e7051f871226bb2e2dc86e
 variables ('x', 'w', 'a', 's', 'z', 'iv', 'h')
+FAILED (timeout after 1200 s (killed)); script sha256 737b0a89fc17089a; Singular 4.4.1 /usr/bin/Singular; 1200.1 s; peak 1.11 GB
+reason timeout after 1200 s (killed) tail QSLIB_VALUE_BEGIN residue_terms
+1
+QSLIB_VALUE_END residue_terms
+QSLIB_VALUE_BEGIN residue
+h^3
+QSLIB_VALUE_END residue
+QSLIB_VALUE_BEGIN dim
+4
+QSLIB_VALUE_END dim
+

@@ -1,4 +1,4 @@
-Last updated 2026-11-27 04:09 by X47
+Last updated 2026-11-27 04:14 by X47
 
 # The one-prime cover for piece A
 
@@ -17,7 +17,7 @@ The UNIT at 65521 comes from the complementary Q != 0 and Q = 0 charts of M48, f
 | h,s,g all units | integral | Closed by the UNIT and Lemma U. |
 | h,s,g all units | any pole | Closed by the three weighted charts below. |
 | s positive, h,g units | integral | Closed by the exact thick ideal below. |
-| h positive, s,g units | integral | Pole of (sg+16z²-2z)/h excluded exactly below. On the bounded ratio simple-root open, T2 at order 3 is exact. The simultaneous modular obstructions have dimension at most one, leaving that locus and z=1/24,1/32. |
+| h positive, s,g units | integral | Both (sg+16z²−2z)/h and P/h are integral by the exact pole-chart arguments below. On the bounded ratio simple-root open, T2 at order 3 is exact. The simultaneous modular obstructions have dimension at most one, leaving that locus and z=1/24,1/32. |
 | g positive, h,s units | integral | At z=0 the residue must have w=h³s. The rank-two sheet closes by the full second normal equations. The rank-drop curve, its isolated exceptions and the z-unit chart remain. |
 | Two parameters positive, third a unit | integral | The first fans in faces.txt survive. For h,s positive with g a unit, the refined fans force z=0 or 1/8 in the residue. In the sector v(h)>v(s) they also give integral (sg+16z²−2z)/h and a unit w pivot. |
 | Three parameters positive | integral | All 29 relatively open cones of the common fan have a dimension-four first divisor. The higher strict transforms are open. |
@@ -203,3 +203,5 @@ Consequently, after inverting K in Q[x,s,s^(-1)], the two equations E=0 and Ũ_
 The natural map from L₀[[d]] to Q[x,s,s^(-1),K^(-1)][[d]] is injective. Thus P evaluated on the original formal root is identically zero already over L₀. This lets us specialize x,s without inverting K, including on its residue zero locus. At any actual valued zero, the formal root can be evaluated since d is small and s is a unit. The three equations have unit Jacobian at the common residue, so the actual zero and the evaluated formal root agree by the polynomial difference identity with invertible normal matrix. It follows that P=0, contradicting the pole-chart assumption.
 
 Together with the unit U₀ at z≠1/24 and the first wall tests, this proves P/h is integral on the whole bounded finite h-edge. The exact computation uses the existing first normal rows and the formal uniqueness argument. It rules out another pole chart rather than the finite P/h chart. The latter retains the regular obstruction curve and the two dimension-two affine normal schemes stated above.
+
+The full local HANN3 colon timed out at 1200 seconds and 1.11 GB peak (hann3_colon.txt). Its literal remainder and dimension were read correctly before the quotient began. The full annihilator still awaits a longer computation. The regular support description and both exact pole exclusions above do not depend on that computation.
