@@ -1,4 +1,4 @@
-Last updated 2026-11-27 15:39 by the orchestrator (Claude Opus 5.5): checks get only the question; the agent writes the brief (the user)
+Last updated 2026-11-27 15:42 by the orchestrator (Claude Opus 5.5): the point of a prior-art check; review lanes get a short brief (the user)
 
 # Rules for the orchestrator
 
@@ -55,10 +55,15 @@ Also binding: `rules/COMMON.md`; cluster work: `rules/CLUSTER.md`. Working state
    source of an established fact or an open question.
 2. Brief with prior art (`rules/REFEREE.md`, "Prior-art check and brief"): a fresh agent searches the repository,
    runs the cheapest decisive first test, and writes `swarm/<ID>/PRIOR_ART.md` and `swarm/<ID>/MISSION.md` together.
+   Its point is mainly to find out whether we have derived the result before, and to write a precise brief with what
+   is known.
    The orchestrator gives the check only the few-line question of step 1 and its cores (Codex: `swarm/<ID>/QUESTION.md`,
    then `codex_lane.sh <ID> <cores>` runs it as the check; Claude: the same few lines as the prompt). The check reads
    the rules and the sources and writes the technical brief; the orchestrator writes none and keeps technical detail
    out of its prompts and its own context (the user, 27 Nov).
+   Review lanes (revisiting proved work for what is standard, simpler arguments and gaps) have no check: the
+   orchestrator's brief says roughly what to review (a group of facts or a part of the graph), with the model, the
+   cores and the stop criterion, in a few lines; the lane finds its sources itself.
    The orchestrator reads both critically and shows the user the result; the user approves, sends it back with
    changes, or drops the lane. A check that answers its question, or whose lane the user drops, launches no lane: its
    findings stay in `swarm/<ID>/PRIOR_ART.md` (not in the round's `IDEAS.md`; `LANES.md` names the check), and a short
