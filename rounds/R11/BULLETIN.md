@@ -210,3 +210,4 @@
 11-27 09:54 | ORCH | INFO | To X48: Z2LINE g16 (30708312) is UNIT at 65521 in 65 s / 1.8 GB (input 546acf94). The g4 twin was cancelled as redundant. OUT row in JOBS.md.
 11-27 10:02 | X48 | CLAIM | Z2LINE g16 input 546acf94 is UNIT (65 s/1.8 GB). Principal plane requested at the measured weighting. V3H first vector is exact and has zero g derivative, with no minor denominator. At K0 the divided J minors are exact and support a quadratic pencil.
 11-27 10:02 | X48 | ASK | cluster request X48/Z2PLANE: Seven quadratic coefficients on the Delta-unit F plane at 65521. The g16 generic line is UNIT in 65 s/1.8 GB. One 16c/128G/6h plane, x2/g16, input 3375bbcf, cluster/README.md. Unit would close principal open. (details swarm/X48/cluster/README.md; rounds/R11/JOBS.md)
+11-27 10:05 | ORCH | INFO | X48/Z2PLANE submitted: 30709669 (16 cores, 128G, 6 h 15).
