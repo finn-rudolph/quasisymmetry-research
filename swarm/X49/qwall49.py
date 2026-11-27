@@ -1,4 +1,4 @@
-# Last updated 2026-11-27 14:33 by X49
+# Last updated 2026-11-27 14:44 by X49
 """The bounded-core k3v0-pole cone at z=1/8 and 3s/h=1."""
 import sys
 from collections import Counter
@@ -27,6 +27,17 @@ def run(raw,wall):
     ctx=raw[0].context()
     x,z,w,h,s,g=ctx.gens()
     vals=(x,z+fmpq(1,8),w,h,h*(1+s)/3,g)
+    if not wall:
+        probe=(4,3,1)
+        forms=[]
+        for f in raw:
+            r=f.compose(*vals)
+            order=min(dot((int(m[3]),int(m[1]),int(m[4])),probe) for m in r.monoms())
+            q=ctx.from_dict({m:c for m,c in r.terms() if dot((int(m[3]),int(m[1]),int(m[4])),probe)==order})
+            d=48*z*s+25*h*g
+            assert not (q%d)
+            forms.append(len(q/d))
+        print("weight",probe,"all exact initial rows divisible by",d,"quotient sizes",forms,flush=True)
     R=fmpq_mpoly_ctx.get(("x","Z","w","S","g1"))
     data=[]
     for f in raw:

@@ -1,0 +1,19 @@
+Last updated 2026-11-27 14:43 by X49
+
+(1, 1, 2) before 3 uniform cancellation rows 78 OK; script sha256 e421ba74ea623587; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.13 GB {'dim': '3', 'first': 'x*g1+21819*w-21755*t'}
+(1, 2, 2) before 4 uniform cancellation rows 84 OK; script sha256 1781732b8e220729; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.13 GB {'dim': '3', 'first': 'x*g1+21819*w-21755*t'}
+(2, 1, 4) before 3 uniform cancellation rows 71 OK; script sha256 bd1275c0ae3efb45; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.14 GB {'dim': '3', 'first': 'w^2-8*w*t+16*t^2'}
+(1, 1, 3) before 3 uniform cancellation rows 86 OK; script sha256 b430bac3def995ba; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.14 GB {'dim': '3', 'first': 'w^2'}
+(1, 2, 3) before 3 uniform cancellation rows 74 OK; script sha256 0caa50095d51170a; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.14 GB {'dim': '3', 'first': 'x*g1+21819*w'}
+(1, 3, 2) before 4 uniform cancellation rows 60 OK; script sha256 c37bc276c45e1de0; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.14 GB {'dim': '4', 'first': 'x*g1+21819*w-21755*t'}
+(1, 3, 3) before 4 uniform cancellation rows 63 OK; script sha256 0884ce22029feb99; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.14 GB {'dim': '3', 'first': 'x*g1+21819*w'}
+(2, 3, 4) before 4 uniform cancellation rows 75 OK; script sha256 f88b34e7f1fe1910; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.14 GB {'dim': '3', 'first': 'x*g1+21819*w-21755*t'}
+(3, 1, 6) before 3 uniform cancellation rows 73 OK; script sha256 a98ca528f733d4bf; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.14 GB {'dim': '3', 'first': 'w^2-8*w*t+16*t^2'}
+(3, 1, 7) before 3 uniform cancellation rows 87 OK; script sha256 b0f842f557f19bcd; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.14 GB {'dim': '3', 'first': 'w^2'}
+(3, 2, 6) before 3 uniform cancellation rows 70 OK; script sha256 88a5aec3b4ef0594; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.14 GB {'dim': '3', 'first': 'w^2-8*w*t+16*t^2'}
+(3, 3, 5) before 3 uniform cancellation rows 81 OK; script sha256 75a0db85f486814f; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.14 GB {'dim': '-1', 'first': '1'}
+(1, 2, 4) before 3 uniform cancellation rows 73 OK; script sha256 d7284e7ce4d63535; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.14 GB {'dim': '3', 'first': 'w^2'}
+(1, 4, 3) before 4 uniform cancellation rows 46 OK; script sha256 080332d2a8be1fef; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.14 GB {'dim': '4', 'first': 'x*g1+21819*w'}
+(2, 1, 5) before 3 uniform cancellation rows 59 OK; script sha256 ca101f54fe904c2d; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.14 GB {'dim': '3', 'first': 'w^2'}
+(2, 4, 5) before 4 uniform cancellation rows 51 OK; script sha256 0ebc05702f3c0e77; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.14 GB {'dim': '3', 'first': 'x*g1+21819*w'}
+(4, 1, 9) before 3 uniform cancellation rows 76 OK; script sha256 a0f35e8a65c042a4; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.14 GB {'dim': '3', 'first': 'w^2'}

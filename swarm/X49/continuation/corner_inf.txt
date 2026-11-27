@@ -1,0 +1,240 @@
+Last updated 2026-11-27 14:43 by X49
+
+core sha256 a8059a6b1d83d555eacfe6dc128e232d4e9ae52a12696d9dbbd06b6cdd8a411e
+chart k3v1 degree weights (5, 1, 4) regions 25 cones 77
+cone 1 direction (1, 1, 1) dimension 4 script sha256 226c519a470098e0 rays ((1, 1, 1),) t*s*g1*iv-1,k3v3^5
+cone 1 direction (1, 1, 2) dimension -1 script sha256 7e89bae182ac04af rays ((1, 1, 2),) 1
+cone 1 direction (1, 2, 2) dimension 4 script sha256 ae977741a2484e83 rays ((1, 2, 2),) t*s*g1*iv-1,k3v3^2*k4v4*s*g1*iv-4*k3v3^5-13309*k3v3*s*g1^2*iv,k3v3^4*k4v4*t-24570*k3v3*k4v4*s^2*g1*iv+32759*k3v3^4*s-13181*s^2*g1^2*iv+16380*k3v3*k4v4^2-13053*k4v4*g1,k3v3^5*t+1638
+cone 1 direction (2, 1, 1) dimension 4 script sha256 a517aaa6107f7d55 rays ((2, 1, 1),) t*s*g1*iv-1,k3v3^6
+cone 1 direction (2, 1, 4) dimension -1 script sha256 df9dc42ff6ee122f rays ((2, 1, 4),) 1
+cone 1 direction (2, 2, 3) dimension 4 script sha256 60a786f9501218b8 rays ((2, 2, 3),) t*s*g1*iv-1,k3v3^5
+cone 1 direction (2, 3, 2) dimension 4 script sha256 2c19d88175ad824d rays ((2, 3, 2),) t*s*g1*iv-1,k3v3^5
+cone 1 direction (3, 3, 1) dimension 4 script sha256 76df583fb24d2cc7 rays ((3, 3, 1),) t*s*g1*iv-1,k3v3^5
+cone 1 direction (3, 4, 1) dimension 4 script sha256 10ae2b6b9efd9528 rays ((3, 4, 1),) t*s*g1*iv-1,k3v3^5
+cone 1 direction (3, 9, 1) dimension 4 script sha256 a1f323a321703299 rays ((3, 9, 1),) t*s*g1*iv-1,k3v3^5
+cone 1 direction (4, 1, 1) dimension 4 script sha256 3af6dd4059e7fc9c rays ((4, 1, 1),) t*s*g1*iv-1,k3v3^6
+cone 1 direction (4, 5, 5) dimension 4 script sha256 b55fe5c4b0eb68fc rays ((4, 5, 5),) t*s*g1*iv-1,k3v3^5
+cone 1 direction (4, 7, 3) dimension 4 script sha256 f267c60599af8e95 rays ((4, 7, 3),) t*s*g1*iv-1,k3v3^5
+cone 1 direction (5, 3, 3) dimension 4 script sha256 c510550c7fe060c0 rays ((5, 3, 3),) t*s*g1*iv-1,k3v3^5
+cone 2 direction (1, 1, 3) dimension -1 script sha256 acc0eb8c36dfc3f2 rays ((0, 0, 1), (1, 1, 2)) 1
+cone 2 direction (1, 2, 1) dimension 4 script sha256 8a25b5e31adf70ca rays ((2, 3, 2), (0, 1, 0)) t*s*g1*iv-1,k3v3^5
+cone 2 direction (1, 2, 3) dimension -1 script sha256 012020322c8179c5 rays ((1, 1, 2), (0, 1, 1)) 1
+cone 2 direction (1, 3, 2) dimension 4 script sha256 ba0b0ac51e1e0bfa rays ((1, 2, 2), (0, 1, 0)) t*s*g1*iv-1,k3v3*k4v4^2*s*g1*iv-4*k3v3^4*k4v4-13309*k4v4*s*g1^2*iv,k3v3^2*k4v4*s*g1*iv-4*k3v3^5-13309*k3v3*s*g1^2*iv,k3v3^4*k4v4*t+16380*k3v3*k4v4^2-13053*k4v4*g1,k3v3^5*t+16380*k3
+cone 2 direction (1, 3, 3) dimension 4 script sha256 c55a8429287a98ab rays ((1, 2, 2), (0, 1, 1)) k3v3^2*k4v4-13309*k3v3*g1,t*s*g1*iv-1,k3v3*k4v4^2*t+32759*k3v3*k4v4*s-13309*k4v4*t*g1-12797*s*g1,k3v3*k4v4*s^2*g1*iv-13309*s^2*g1^2*iv-21841*k3v3*k4v4^2+30713*k4v4*g1
+cone 2 direction (2, 2, 1) dimension 4 script sha256 02d7cb86be37dc77 rays ((1, 1, 1), (3, 3, 1)) t*s*g1*iv-1,k3v3^5
+cone 2 direction (2, 3, 4) dimension 4 script sha256 bcbfc4031e4bbaed rays ((1, 1, 2), (1, 2, 2)) t*s*g1*iv-1,k3v3*k4v4*s*g1*iv-4*k3v3^4-13309*s*g1^2*iv,k3v3^4*t+16380*k3v3*k4v4-13053*g1
+cone 2 direction (3, 1, 1) dimension 4 script sha256 185519a9fb1f27e9 rays ((4, 1, 1), (2, 1, 1)) t*s*g1*iv-1,k3v3^6
+cone 2 direction (3, 1, 2) dimension 4 script sha256 9e0a002554e4d8db rays ((4, 0, 3), (5, 3, 3)) t*s*g1*iv-1,k3v3^6
+cone 2 direction (3, 1, 6) dimension -1 script sha256 d746aa6158b6bf20 rays ((1, 0, 2), (2, 1, 4)) 1
+cone 2 direction (3, 1, 7) dimension -1 script sha256 c5ae9feb8416217a rays ((1, 0, 3), (2, 1, 4)) 1
+cone 2 direction (3, 2, 2) dimension 4 script sha256 9c6b58c42380ef6b rays ((5, 3, 3), (1, 1, 1)) t*s*g1*iv-1,k3v3^5
+cone 2 direction (3, 2, 6) dimension -1 script sha256 2f397da963f2f14c rays ((2, 1, 4), (1, 1, 2)) 1
+cone 2 direction (3, 3, 4) dimension 4 script sha256 49cb01986e73f840 rays ((2, 2, 3), (1, 1, 1)) t*s*g1*iv-1,k3v3^5
+cone 2 direction (3, 3, 5) dimension 4 script sha256 4cf98be140ad9c24 rays ((1, 1, 2), (2, 2, 3)) t*s*g1*iv-1,k3v3^5
+cone 2 direction (3, 4, 3) dimension 4 script sha256 6edae42659c8d6b5 rays ((1, 1, 1), (2, 3, 2)) t*s*g1*iv-1,k3v3^5
+cone 2 direction (3, 10, 1) dimension 4 script sha256 096078200c92accc rays ((3, 9, 1), (0, 1, 0)) t*s*g1*iv-1,k3v3^5
+cone 2 direction (4, 3, 2) dimension 4 script sha256 795c12208f4a91be rays ((5, 3, 3), (3, 3, 1)) t*s*g1*iv-1,k3v3^5
+cone 2 direction (4, 3, 7) dimension 4 script sha256 e4cf4a18abffa90a rays ((2, 1, 4), (2, 2, 3)) t*s*g1*iv-1,k3v3^5
+cone 2 direction (4, 4, 1) dimension 4 script sha256 0103550024a3cd4b rays ((3, 3, 1), (1, 1, 0)) t*s*g1*iv-1,k3v3^6*s+k3v3^6,k3v3^7,k3v3^6*t*g1*iv+k3v3^6
+cone 2 direction (4, 5, 1) dimension 4 script sha256 2be08d6dfe5fb135 rays ((3, 4, 1), (1, 1, 0)) t*s*g1*iv-1,k3v3^6
+cone 2 direction (4, 12, 1) dimension 4 script sha256 bb96c5565899715a rays ((3, 9, 1), (1, 3, 0)) t*s*g1*iv-1,k3v3^6
+cone 2 direction (5, 1, 3) dimension 4 script sha256 e626e8ae53cd953e rays ((3, 0, 2), (2, 1, 1)) t*s*g1*iv-1,k3v3^6
+cone 2 direction (5, 4, 2) dimension 4 script sha256 b94ca88662b23d5d rays ((2, 1, 1), (3, 3, 1)) t*s*g1*iv-1,k3v3^6
+cone 2 direction (5, 6, 6) dimension 4 script sha256 bae58e2dbbed6b48 rays ((1, 1, 1), (4, 5, 5)) t*s*g1*iv-1,k3v3^5
+cone 2 direction (5, 7, 7) dimension 4 script sha256 3417ad32e7ef6a56 rays ((4, 5, 5), (1, 2, 2)) t*s*g1*iv-1,k3v3^5
+cone 2 direction (6, 1, 2) dimension 4 script sha256 0fb8954a6229f4f1 rays ((2, 0, 1), (4, 1, 1)) t*s*g1*iv-1,k3v3^6
+cone 2 direction (6, 2, 1) dimension 4 script sha256 124a26bc0a95e326 rays ((4, 1, 1), (2, 1, 0)) t*s*g1*iv-1,k3v3^6
+cone 2 direction (6, 3, 4) dimension 4 script sha256 5cf394ffbad4f4fa rays ((1, 0, 1), (5, 3, 3)) t*s*g1*iv-1,k3v3^5
+cone 2 direction (6, 7, 2) dimension 4 script sha256 af8bcee1b6761fa1 rays ((3, 3, 1), (3, 4, 1)) t*s*g1*iv-1,k3v3^5
+cone 2 direction (6, 7, 8) dimension 4 script sha256 992253c45081d7ad rays ((2, 2, 3), (4, 5, 5)) t*s*g1*iv-1,k3v3^5
+cone 2 direction (6, 8, 7) dimension 4 script sha256 d821da7b8a58953f rays ((4, 5, 5), (2, 3, 2)) t*s*g1*iv-1,k3v3^5
+cone 2 direction (6, 10, 5) dimension 4 script sha256 260c7009ef34d91f rays ((2, 3, 2), (4, 7, 3)) t*s*g1*iv-1,k3v3^5
+cone 2 direction (6, 13, 2) dimension 4 script sha256 59a62162bdb3d0b9 rays ((3, 4, 1), (3, 9, 1)) t*s*g1*iv-1,k3v3^5
+cone 2 direction (7, 1, 2) dimension 4 script sha256 87d0337e0bc9bea3 rays ((3, 0, 1), (4, 1, 1)) t*s*g1*iv-1,k3v3^6
+cone 2 direction (7, 4, 4) dimension 4 script sha256 d6395941a41ff0fb rays ((2, 1, 1), (5, 3, 3)) t*s*g1*iv-1,k3v3^6
+cone 2 direction (7, 11, 4) dimension 4 script sha256 ee522ddced0a069f rays ((4, 7, 3), (3, 4, 1)) t*s*g1*iv-1,k3v3^5
+cone 2 direction (7, 16, 4) dimension 4 script sha256 87c812a551b4e3fa rays ((4, 7, 3), (3, 9, 1)) t*s*g1*iv-1,k3v3^5
+cone 3 direction (1, 2, 4) dimension -1 script sha256 94c035236a91bc7d rays ((0, 1, 1), (0, 0, 1), (1, 1, 2)) 1
+cone 3 direction (1, 4, 3) dimension 4 script sha256 e696024c08a40caa rays ((0, 1, 0), (0, 1, 1), (1, 2, 2)) k3v3*k4v4^2-13309*k4v4*g1,k3v3^2*k4v4-13309*k3v3*g1,t*s*g1*iv-1
+cone 3 direction (2, 1, 5) dimension -1 script sha256 f3d9b02f9f0459be rays ((0, 0, 1), (1, 0, 3), (2, 1, 4), (1, 1, 2)) 1
+cone 3 direction (2, 4, 1) dimension 4 script sha256 7254d164d07d383e rays ((3, 9, 1), (4, 7, 3), (3, 4, 1)) t*s*g1*iv-1,k3v3^5
+cone 3 direction (2, 4, 5) dimension 4 script sha256 50430cf0829e7400 rays ((0, 1, 1), (1, 1, 2), (1, 2, 2)) k3v3*k4v4-13309*g1,t*s*g1*iv-1
+cone 3 direction (4, 1, 9) dimension -1 script sha256 f40859b8f42ae737 rays ((1, 0, 3), (1, 0, 2), (2, 1, 4)) 1
+cone 3 direction (4, 5, 6) dimension 4 script sha256 cf2802e80ffaa673 rays ((1, 2, 2), (1, 1, 2), (2, 2, 3), (4, 5, 5)) t*s*g1*iv-1,k3v3^5
+cone 3 direction (4, 13, 1) dimension 4 script sha256 9358ab16b86bbcab rays ((1, 3, 0), (0, 1, 0), (3, 9, 1)) t*s*g1*iv-1,k3v3^6
+cone 3 direction (5, 1, 1) dimension 4 script sha256 05141a8264b3f36e rays ((1, 0, 0), (2, 1, 0), (4, 1, 1), (3, 0, 1)) t*s*g1*iv-1,k3v3^6
+cone 3 direction (5, 4, 9) dimension 4 script sha256 b2df46efb8712c40 rays ((1, 1, 2), (2, 1, 4), (2, 2, 3)) t*s*g1*iv-1,k3v3^5
+cone 3 direction (7, 8, 2) dimension 4 script sha256 fa31f1b33238b568 rays ((1, 1, 0), (3, 4, 1), (3, 3, 1)) t*s*g1*iv-1,k3v3^6
+cone 3 direction (7, 8, 9) dimension 4 script sha256 28f68bc127425ab2 rays ((4, 5, 5), (2, 2, 3), (1, 1, 1)) t*s*g1*iv-1,k3v3^5
+cone 3 direction (7, 9, 8) dimension 4 script sha256 c873c2fef24d2174 rays ((2, 3, 2), (4, 5, 5), (1, 1, 1)) t*s*g1*iv-1,k3v3^5
+cone 3 direction (7, 11, 9) dimension 4 script sha256 c4f94e8f0bea1252 rays ((0, 1, 0), (1, 2, 2), (4, 5, 5), (2, 3, 2)) t*s*g1*iv-1,k3v3^5
+cone 3 direction (8, 17, 2) dimension 4 script sha256 5507e473c6cdefe6 rays ((1, 1, 0), (1, 3, 0), (3, 9, 1), (3, 4, 1)) t*s*g1*iv-1,k3v3^6
+cone 3 direction (9, 1, 3) dimension 4 script sha256 b855143f8448a0fe rays ((2, 0, 1), (3, 0, 1), (4, 1, 1)) t*s*g1*iv-1,k3v3^6
+cone 3 direction (9, 7, 5) dimension 4 script sha256 6caeb903d358ecdb rays ((1, 1, 1), (5, 3, 3), (3, 3, 1)) t*s*g1*iv-1,k3v3^5
+cone 3 direction (9, 20, 6) dimension 4 script sha256 c1e3461096e9722a rays ((0, 1, 0), (2, 3, 2), (4, 7, 3), (3, 9, 1)) t*s*g1*iv-1,k3v3^5
+cone 3 direction (10, 3, 7) dimension 4 script sha256 4ee069b41fa3fc82 rays ((1, 0, 1), (4, 0, 3), (5, 3, 3)) t*s*g1*iv-1,k3v3^6
+cone 3 direction (10, 7, 5) dimension 4 script sha256 02733146e70e5634 rays ((2, 1, 1), (3, 3, 1), (5, 3, 3)) t*s*g1*iv-1,k3v3^6
+cone 3 direction (11, 2, 5) dimension 4 script sha256 fdde937aebccb1df rays ((2, 1, 1), (3, 0, 2), (2, 0, 1), (4, 1, 1)) t*s*g1*iv-1,k3v3^6
+cone 3 direction (12, 7, 3) dimension 4 script sha256 38f05b60ea10d7b1 rays ((2, 1, 0), (1, 1, 0), (3, 3, 1), (2, 1, 1), (4, 1, 1)) t*s*g1*iv-1,k3v3^6
+cone 3 direction (12, 7, 14) dimension 4 script sha256 c4bcd623a5e403d6 rays ((2, 2, 3), (2, 1, 4), (1, 0, 2), (1, 0, 1), (5, 3, 3), (1, 1, 1)) t*s*g1*iv-1,k3v3^5
+cone 3 direction (13, 18, 8) dimension 4 script sha256 6caeb903d358ecdb rays ((3, 4, 1), (4, 7, 3), (2, 3, 2), (1, 1, 1), (3, 3, 1)) t*s*g1*iv-1,k3v3^5
+cone 3 direction (14, 4, 9) dimension 4 script sha256 31f4c1a2d3a32d9e rays ((4, 0, 3), (3, 0, 2), (2, 1, 1), (5, 3, 3)) t*s*g1*iv-1,k3v3^6
+chart tally k3v1 {-1: 10, 4: 67} systems 76
+chart k3v3 degree weights (5, 1, 4) regions 25 cones 77
+cone 1 direction (1, 1, 1) dimension -1 constant rays ((1, 1, 1),) 
+cone 1 direction (1, 1, 2) dimension 3 script sha256 e750aad408f3c301 rays ((1, 1, 2),) k3v1^2*g1+21819*k3v1*k4v4-21755*k3v1*t,k4v4^2*s-8*k4v4*t*s+16*t^2*s-12285*k3v1*t*g1-4*k4v4*t+16*t^2,k3v1*k4v4^2-8*k3v1*k4v4*t+16*k3v1*t^2,k3v1^2*k4v4-4*k3v1^2*t,k3v1^3,t*s*g1*iv-1,
+cone 1 direction (1, 2, 2) dimension 4 script sha256 4da2d64421957f9a rays ((1, 2, 2),) k3v1*g1+21819*k4v4-21755*t,t*s*g1*iv-1,k4v4*t*s*iv-4*t^2*s*iv-13309*k3v1
+cone 1 direction (2, 1, 1) dimension -1 constant rays ((2, 1, 1),) 
+cone 1 direction (2, 1, 4) dimension 3 script sha256 7bcc09ba31d58867 rays ((2, 1, 4),) k4v4^2-8*k4v4*t+16*t^2,k3v1^2*g1+21819*k3v1*k4v4-21755*k3v1*t,k3v1^2*k4v4-4*k3v1^2*t,k3v1^3,t*s*g1*iv-1,k3v1*k4v4*t*s*iv-4*k3v1*t^2*s*iv-13309*k3v1^2
+cone 1 direction (2, 2, 3) dimension -1 script sha256 c1f2ad2b0fd0f19a rays ((2, 2, 3),) 1
+cone 1 direction (2, 3, 2) dimension -1 constant rays ((2, 3, 2),) 
+cone 1 direction (3, 3, 1) dimension -1 constant rays ((3, 3, 1),) 
+cone 1 direction (3, 4, 1) dimension -1 constant rays ((3, 4, 1),) 
+cone 1 direction (3, 9, 1) dimension -1 constant rays ((3, 9, 1),) 
+cone 1 direction (4, 1, 1) dimension -1 constant rays ((4, 1, 1),) 
+cone 1 direction (4, 5, 5) dimension -1 constant rays ((4, 5, 5),) 
+cone 1 direction (4, 7, 3) dimension -1 constant rays ((4, 7, 3),) 
+cone 1 direction (5, 3, 3) dimension -1 constant rays ((5, 3, 3),) 
+cone 2 direction (1, 1, 3) dimension 3 script sha256 0711567d298be707 rays ((0, 0, 1), (1, 1, 2)) k4v4^2,k3v1^2*g1+21819*k3v1*k4v4,k3v1^2*k4v4,k3v1^3,t*s*g1*iv-1,k3v1*k4v4*t*s*iv-13309*k3v1^2
+cone 2 direction (1, 2, 1) dimension -1 constant rays ((2, 3, 2), (0, 1, 0)) 
+cone 2 direction (1, 2, 3) dimension 3 script sha256 81c3f99651ebfdf7 rays ((1, 1, 2), (0, 1, 1)) k3v1^2*g1+21819*k3v1*k4v4,k4v4^2*s-12285*k3v1*t*g1-4*k4v4*t,k3v1*k4v4^2,k3v1^2*k4v4,k3v1^3,t*s*g1*iv-1,k3v1*k4v4*t*s*iv-13309*k3v1^2,k3v1*t^2*g1^2*iv+21819*k4v4*t^2*g1*iv-21835*k4v
+cone 2 direction (1, 3, 2) dimension 4 script sha256 ba9156faac25f4e9 rays ((1, 2, 2), (0, 1, 0)) k3v1*g1+21819*k4v4-21755*t,t*s*g1*iv-1,k4v4*t*s*iv-4*t^2*s*iv-13309*k3v1
+cone 2 direction (1, 3, 3) dimension 4 script sha256 78657120a29622e8 rays ((1, 2, 2), (0, 1, 1)) k3v1*g1+21819*k4v4,t*s*g1*iv-1,k4v4*t*s*iv-13309*k3v1
+cone 2 direction (2, 2, 1) dimension -1 constant rays ((1, 1, 1), (3, 3, 1)) 
+cone 2 direction (2, 3, 4) dimension 4 script sha256 0f1849234592b331 rays ((1, 1, 2), (1, 2, 2)) k3v1*g1+21819*k4v4-21755*t,t*s*g1*iv-1,k4v4*t*s*iv-4*t^2*s*iv-13309*k3v1
+cone 2 direction (3, 1, 1) dimension -1 constant rays ((4, 1, 1), (2, 1, 1)) 
+cone 2 direction (3, 1, 2) dimension -1 constant rays ((4, 0, 3), (5, 3, 3)) 
+cone 2 direction (3, 1, 6) dimension 3 script sha256 a6c6618ebcd54f64 rays ((1, 0, 2), (2, 1, 4)) k4v4^2-8*k4v4*t+16*t^2,k3v1^2*g1+21819*k3v1*k4v4-21755*k3v1*t,k3v1^2*k4v4-4*k3v1^2*t,k3v1^3,t*s*g1*iv-1,k3v1*k4v4*t*s*iv-4*k3v1*t^2*s*iv-13309*k3v1^2
+cone 2 direction (3, 1, 7) dimension 3 script sha256 ec02f112bfff21cf rays ((1, 0, 3), (2, 1, 4)) k4v4^2,k3v1^2*g1+21819*k3v1*k4v4,k3v1^2*k4v4,k3v1^3,t*s*g1*iv-1,k3v1*k4v4*t*s*iv-13309*k3v1^2
+cone 2 direction (3, 2, 2) dimension -1 constant rays ((5, 3, 3), (1, 1, 1)) 
+cone 2 direction (3, 2, 6) dimension 3 script sha256 39f7557342c7b487 rays ((2, 1, 4), (1, 1, 2)) k4v4^2-8*k4v4*t+16*t^2,k3v1^2*g1+21819*k3v1*k4v4-21755*k3v1*t,k3v1^2*k4v4-4*k3v1^2*t,k3v1^3,t*s*g1*iv-1,k3v1*k4v4*t*s*iv-4*k3v1*t^2*s*iv-13309*k3v1^2
+cone 2 direction (3, 3, 4) dimension -1 constant rays ((2, 2, 3), (1, 1, 1)) 
+cone 2 direction (3, 3, 5) dimension 3 script sha256 5190d39d7deca97d rays ((1, 1, 2), (2, 2, 3)) s+1,k3v1,t*g1*iv+1
+cone 2 direction (3, 4, 3) dimension -1 constant rays ((1, 1, 1), (2, 3, 2)) 
+cone 2 direction (3, 10, 1) dimension -1 constant rays ((3, 9, 1), (0, 1, 0)) 
+cone 2 direction (4, 3, 2) dimension -1 constant rays ((5, 3, 3), (3, 3, 1)) 
+cone 2 direction (4, 3, 7) dimension -1 constant rays ((2, 1, 4), (2, 2, 3)) 
+cone 2 direction (4, 4, 1) dimension -1 constant rays ((3, 3, 1), (1, 1, 0)) 
+cone 2 direction (4, 5, 1) dimension -1 constant rays ((3, 4, 1), (1, 1, 0)) 
+cone 2 direction (4, 12, 1) dimension -1 constant rays ((3, 9, 1), (1, 3, 0)) 
+cone 2 direction (5, 1, 3) dimension -1 constant rays ((3, 0, 2), (2, 1, 1)) 
+cone 2 direction (5, 4, 2) dimension -1 constant rays ((2, 1, 1), (3, 3, 1)) 
+cone 2 direction (5, 6, 6) dimension -1 constant rays ((1, 1, 1), (4, 5, 5)) 
+cone 2 direction (5, 7, 7) dimension -1 constant rays ((4, 5, 5), (1, 2, 2)) 
+cone 2 direction (6, 1, 2) dimension -1 constant rays ((2, 0, 1), (4, 1, 1)) 
+cone 2 direction (6, 2, 1) dimension -1 constant rays ((4, 1, 1), (2, 1, 0)) 
+cone 2 direction (6, 3, 4) dimension -1 constant rays ((1, 0, 1), (5, 3, 3)) 
+cone 2 direction (6, 7, 2) dimension -1 constant rays ((3, 3, 1), (3, 4, 1)) 
+cone 2 direction (6, 7, 8) dimension -1 constant rays ((2, 2, 3), (4, 5, 5)) 
+cone 2 direction (6, 8, 7) dimension -1 constant rays ((4, 5, 5), (2, 3, 2)) 
+cone 2 direction (6, 10, 5) dimension -1 constant rays ((2, 3, 2), (4, 7, 3)) 
+cone 2 direction (6, 13, 2) dimension -1 constant rays ((3, 4, 1), (3, 9, 1)) 
+cone 2 direction (7, 1, 2) dimension -1 constant rays ((3, 0, 1), (4, 1, 1)) 
+cone 2 direction (7, 4, 4) dimension -1 constant rays ((2, 1, 1), (5, 3, 3)) 
+cone 2 direction (7, 11, 4) dimension -1 constant rays ((4, 7, 3), (3, 4, 1)) 
+cone 2 direction (7, 16, 4) dimension -1 constant rays ((4, 7, 3), (3, 9, 1)) 
+cone 3 direction (1, 2, 4) dimension 3 script sha256 93cd6b12a3d46c19 rays ((0, 1, 1), (0, 0, 1), (1, 1, 2)) k4v4^2,k3v1^2*g1+21819*k3v1*k4v4,k3v1^2*k4v4,k3v1^3,t*s*g1*iv-1,k3v1*k4v4*t*s*iv-13309*k3v1^2
+cone 3 direction (1, 4, 3) dimension 4 script sha256 9513e1e6dbab6392 rays ((0, 1, 0), (0, 1, 1), (1, 2, 2)) k3v1*g1+21819*k4v4,t*s*g1*iv-1,k4v4*t*s*iv-13309*k3v1
+cone 3 direction (2, 1, 5) dimension 3 script sha256 d15252f302be1681 rays ((0, 0, 1), (1, 0, 3), (2, 1, 4), (1, 1, 2)) k4v4^2,k3v1^2*g1+21819*k3v1*k4v4,k3v1^2*k4v4,k3v1^3,t*s*g1*iv-1,k3v1*k4v4*t*s*iv-13309*k3v1^2
+cone 3 direction (2, 4, 1) dimension -1 constant rays ((3, 9, 1), (4, 7, 3), (3, 4, 1)) 
+cone 3 direction (2, 4, 5) dimension 4 script sha256 fbc854b223268566 rays ((0, 1, 1), (1, 1, 2), (1, 2, 2)) k3v1*g1+21819*k4v4,t*s*g1*iv-1,k4v4*t*s*iv-13309*k3v1
+cone 3 direction (4, 1, 9) dimension 3 script sha256 e344698fd5e027f4 rays ((1, 0, 3), (1, 0, 2), (2, 1, 4)) k4v4^2,k3v1^2*g1+21819*k3v1*k4v4,k3v1^2*k4v4,k3v1^3,t*s*g1*iv-1,k3v1*k4v4*t*s*iv-13309*k3v1^2
+cone 3 direction (4, 5, 6) dimension -1 constant rays ((1, 2, 2), (1, 1, 2), (2, 2, 3), (4, 5, 5)) 
+cone 3 direction (4, 13, 1) dimension -1 constant rays ((1, 3, 0), (0, 1, 0), (3, 9, 1)) 
+cone 3 direction (5, 1, 1) dimension -1 constant rays ((1, 0, 0), (2, 1, 0), (4, 1, 1), (3, 0, 1)) 
+cone 3 direction (5, 4, 9) dimension -1 constant rays ((1, 1, 2), (2, 1, 4), (2, 2, 3)) 
+cone 3 direction (7, 8, 2) dimension -1 constant rays ((1, 1, 0), (3, 4, 1), (3, 3, 1)) 
+cone 3 direction (7, 8, 9) dimension -1 constant rays ((4, 5, 5), (2, 2, 3), (1, 1, 1)) 
+cone 3 direction (7, 9, 8) dimension -1 constant rays ((2, 3, 2), (4, 5, 5), (1, 1, 1)) 
+cone 3 direction (7, 11, 9) dimension -1 constant rays ((0, 1, 0), (1, 2, 2), (4, 5, 5), (2, 3, 2)) 
+cone 3 direction (8, 17, 2) dimension -1 constant rays ((1, 1, 0), (1, 3, 0), (3, 9, 1), (3, 4, 1)) 
+cone 3 direction (9, 1, 3) dimension -1 constant rays ((2, 0, 1), (3, 0, 1), (4, 1, 1)) 
+cone 3 direction (9, 7, 5) dimension -1 constant rays ((1, 1, 1), (5, 3, 3), (3, 3, 1)) 
+cone 3 direction (9, 20, 6) dimension -1 constant rays ((0, 1, 0), (2, 3, 2), (4, 7, 3), (3, 9, 1)) 
+cone 3 direction (10, 3, 7) dimension -1 constant rays ((1, 0, 1), (4, 0, 3), (5, 3, 3)) 
+cone 3 direction (10, 7, 5) dimension -1 constant rays ((2, 1, 1), (3, 3, 1), (5, 3, 3)) 
+cone 3 direction (11, 2, 5) dimension -1 constant rays ((2, 1, 1), (3, 0, 2), (2, 0, 1), (4, 1, 1)) 
+cone 3 direction (12, 7, 3) dimension -1 constant rays ((2, 1, 0), (1, 1, 0), (3, 3, 1), (2, 1, 1), (4, 1, 1)) 
+cone 3 direction (12, 7, 14) dimension -1 constant rays ((2, 2, 3), (2, 1, 4), (1, 0, 2), (1, 0, 1), (5, 3, 3), (1, 1, 1)) 
+cone 3 direction (13, 18, 8) dimension -1 constant rays ((3, 4, 1), (4, 7, 3), (2, 3, 2), (1, 1, 1), (3, 3, 1)) 
+cone 3 direction (14, 4, 9) dimension -1 constant rays ((4, 0, 3), (3, 0, 2), (2, 1, 1), (5, 3, 3)) 
+chart tally k3v3 {-1: 60, 3: 11, 4: 6} systems 76
+chart k4v4 degree weights (5, 1, 4) regions 25 cones 77
+cone 1 direction (1, 1, 1) dimension 4 script sha256 14deea1265c6ea67 rays ((1, 1, 1),) t*s*g1*iv-1,k3v1*k3v3^5,k3v3^6*s+k3v3^6,k3v3^8,k3v3^6*t*g1*iv+k3v3^6
+cone 1 direction (1, 1, 2) dimension 3 script sha256 a766bd3b76188480 rays ((1, 1, 2),) k3v1^3,t*s*g1*iv-1,k3v1^2*k3v3^2*g1-21819*k3v1*k3v3^3+21835*k3v1*s*g1*iv,k3v1^2*k3v3^3+16380*k3v1^2*s*g1*iv,k3v1^2*s*g1^2*iv-21755*k3v1*k3v3^4+21819*k3v1*k3v3*s*g1*iv,k3v1*k3v3^4*t
+cone 1 direction (1, 2, 2) dimension 4 script sha256 b4bfcab175044747 rays ((1, 2, 2),) t*s*g1*iv-1,k3v1*k3v3^2*s*g1^2*iv-21755*k3v3^6+21819*k3v3^3*s*g1*iv,k3v1^2*k3v3*s*g1^2*iv-21755*k3v1*k3v3^5+21819*k3v1*k3v3^2*s*g1*iv,k3v3^6*t-13053*k3v1*k3v3^2*g1+16380*k3v3^3,k3v
+cone 1 direction (2, 1, 1) dimension 4 script sha256 62fb4cf6514a642a rays ((2, 1, 1),) t*s*g1*iv-1,k3v3^6
+cone 1 direction (2, 1, 4) dimension 3 script sha256 d8bb6fb50e2982f6 rays ((2, 1, 4),) k3v1^3,t*s*g1*iv-1,k3v1^2*k3v3^2*g1-21819*k3v1*k3v3^3+21835*k3v1*s*g1*iv,k3v1^2*k3v3^3+16380*k3v1^2*s*g1*iv,k3v1^2*s*g1^2*iv-21755*k3v1*k3v3^4+21819*k3v1*k3v3*s*g1*iv,k3v1*k3v3^4*t
+cone 1 direction (2, 2, 3) dimension 4 script sha256 72a38fdb5a0f32f4 rays ((2, 2, 3),) t*s*g1*iv-1,k3v1*k3v3^5,k3v3^6*s+k3v3^6,k3v3^8,k3v3^6*t*g1*iv+k3v3^6
+cone 1 direction (2, 3, 2) dimension 4 script sha256 395ab95e7f6a5f2d rays ((2, 3, 2),) t*s*g1*iv-1,k3v3^6,k3v1*k3v3^5
+cone 1 direction (3, 3, 1) dimension 4 script sha256 bf13b93d83ed4173 rays ((3, 3, 1),) t*s*g1*iv-1,k3v3^6*s+k3v3^6,k3v1*k3v3^5*s+k3v1*k3v3^5,k3v1*k3v3^6,k3v1^2*k3v3^5,k3v3^8,k3v3^6*t*g1*iv+k3v3^6,k3v1*k3v3^5*t*g1*iv+k3v1*k3v3^5,k3v3^7*t^2+27063*k3v1*k3v3^5*g1*iv,k3v1
+cone 1 direction (3, 4, 1) dimension 4 script sha256 e9b405c365668031 rays ((3, 4, 1),) t*s*g1*iv-1,k3v3^6,k3v1*k3v3^5
+cone 1 direction (3, 9, 1) dimension 4 script sha256 5d2695d6e80eb651 rays ((3, 9, 1),) t*s*g1*iv-1,k3v3^6,k3v1*k3v3^5
+cone 1 direction (4, 1, 1) dimension 4 script sha256 3cbe07cd9a19ba1b rays ((4, 1, 1),) t*s*g1*iv-1,k3v3^6
+cone 1 direction (4, 5, 5) dimension 4 script sha256 a065b78cb7665c00 rays ((4, 5, 5),) t*s*g1*iv-1,k3v3^6,k3v1*k3v3^5
+cone 1 direction (4, 7, 3) dimension 4 script sha256 27fcc08a3a6eb700 rays ((4, 7, 3),) t*s*g1*iv-1,k3v3^6,k3v1*k3v3^5
+cone 1 direction (5, 3, 3) dimension 4 script sha256 b429750ea8a8fab6 rays ((5, 3, 3),) t*s*g1*iv-1,k3v3^6,k3v1*k3v3^5
+cone 2 direction (1, 1, 3) dimension -1 constant rays ((0, 0, 1), (1, 1, 2)) 
+cone 2 direction (1, 2, 1) dimension 4 script sha256 ffa12580e021cd80 rays ((2, 3, 2), (0, 1, 0)) t*s*g1*iv-1,k3v3^6,k3v1*k3v3^5
+cone 2 direction (1, 2, 3) dimension 3 script sha256 6abde07920284e60 rays ((1, 1, 2), (0, 1, 1)) k3v1,s^2*g1*iv-4*k3v3^3,t*s*g1*iv-1,k3v3^3*t+16380*s
+cone 2 direction (1, 3, 2) dimension 4 script sha256 725e0f77d2249a33 rays ((1, 2, 2), (0, 1, 0)) t*s*g1*iv-1,k3v1^2*s*g1^2*iv-21755*k3v1*k3v3^4+21819*k3v1*k3v3*s*g1*iv,k3v1*k3v3^4*t-13053*k3v1^2*g1+16380*k3v1*k3v3,k3v1*k3v3^2*s*g1^2*iv-21755*k3v3^6+21819*k3v3^3*s*g1*iv,k3v3^6*
+cone 2 direction (1, 3, 3) dimension 4 script sha256 a44e8fe456e8461d rays ((1, 2, 2), (0, 1, 1)) t*s*g1*iv-1,k3v1*k3v3^2*g1+21819*k3v3^3,k3v1^2*k3v3*g1+21819*k3v1*k3v3^2,k3v1^3*s*g1+21819*k3v1^2*k3v3*s-21841*k3v1^2*t*g1-14546*k3v1*k3v3*t,k3v3^3*t*s*iv-13309*k3v1*k3v3^2,k3v1*k3
+cone 2 direction (2, 2, 1) dimension 4 script sha256 22dc963b6210b856 rays ((1, 1, 1), (3, 3, 1)) t*s*g1*iv-1,k3v1*k3v3^5,k3v3^6*s+k3v3^6,k3v3^8,k3v3^6*t*g1*iv+k3v3^6
+cone 2 direction (2, 3, 4) dimension 4 script sha256 f659d9636a6626a1 rays ((1, 1, 2), (1, 2, 2)) t*s*g1*iv-1,k3v1*k3v3^2*s*g1^2*iv-21755*k3v3^6+21819*k3v3^3*s*g1*iv,k3v1^2*k3v3*s*g1^2*iv-21755*k3v1*k3v3^5+21819*k3v1*k3v3^2*s*g1*iv,k3v1^3*s*g1^2*iv-21755*k3v1^2*k3v3^4+21819*k3v
+cone 2 direction (3, 1, 1) dimension 4 script sha256 d76500ca2bc9d182 rays ((4, 1, 1), (2, 1, 1)) t*s*g1*iv-1,k3v3^6
+cone 2 direction (3, 1, 2) dimension 4 script sha256 4ecc01cae082450d rays ((4, 0, 3), (5, 3, 3)) t*s*g1*iv-1,k3v3^6
+cone 2 direction (3, 1, 6) dimension 3 script sha256 28d62d7bf9614d05 rays ((1, 0, 2), (2, 1, 4)) k3v1^3,t*s*g1*iv-1,k3v1^2*k3v3^2*g1-21819*k3v1*k3v3^3+21835*k3v1*s*g1*iv,k3v1^2*k3v3^3+16380*k3v1^2*s*g1*iv,k3v1^2*s*g1^2*iv-21755*k3v1*k3v3^4+21819*k3v1*k3v3*s*g1*iv,k3v1*k3v3^4*t
+cone 2 direction (3, 1, 7) dimension -1 constant rays ((1, 0, 3), (2, 1, 4)) 
+cone 2 direction (3, 2, 2) dimension 4 script sha256 16c1383e094fb446 rays ((5, 3, 3), (1, 1, 1)) t*s*g1*iv-1,k3v3^6,k3v1*k3v3^5
+cone 2 direction (3, 2, 6) dimension 3 script sha256 4157c276801bd073 rays ((2, 1, 4), (1, 1, 2)) k3v1^3,t*s*g1*iv-1,k3v1^2*k3v3^2*g1-21819*k3v1*k3v3^3+21835*k3v1*s*g1*iv,k3v1^2*k3v3^3+16380*k3v1^2*s*g1*iv,k3v1^2*s*g1^2*iv-21755*k3v1*k3v3^4+21819*k3v1*k3v3*s*g1*iv,k3v1*k3v3^4*t
+cone 2 direction (3, 3, 4) dimension 4 script sha256 530303ba25d195a1 rays ((2, 2, 3), (1, 1, 1)) t*s*g1*iv-1,k3v1*k3v3^5,k3v3^6*s+k3v3^6,k3v3^8,k3v3^6*t*g1*iv+k3v3^6
+cone 2 direction (3, 3, 5) dimension 4 script sha256 326ac5d58ebd8045 rays ((1, 1, 2), (2, 2, 3)) t*s*g1*iv-1,k3v1*k3v3^5,k3v3^6*s+k3v3^6,k3v3^6*t*g1*iv+k3v3^6
+cone 2 direction (3, 4, 3) dimension 4 script sha256 faf263d6a8f3d9e2 rays ((1, 1, 1), (2, 3, 2)) t*s*g1*iv-1,k3v3^6,k3v1*k3v3^5
+cone 2 direction (3, 10, 1) dimension 4 script sha256 13828a2ad1f06acd rays ((3, 9, 1), (0, 1, 0)) t*s*g1*iv-1,k3v3^6,k3v1*k3v3^5
+cone 2 direction (4, 3, 2) dimension 4 script sha256 65415238f7172403 rays ((5, 3, 3), (3, 3, 1)) t*s*g1*iv-1,k3v3^6,k3v1*k3v3^5
+cone 2 direction (4, 3, 7) dimension 4 script sha256 f2c5477a470873e0 rays ((2, 1, 4), (2, 2, 3)) t*s*g1*iv-1,k3v3^6,k3v1*k3v3^5
+cone 2 direction (4, 4, 1) dimension 4 script sha256 f48f8af1f338f5dc rays ((3, 3, 1), (1, 1, 0)) t*s*g1*iv-1,k3v3^6*s+k3v3^6,k3v3^7,k3v3^6*t*g1*iv+k3v3^6
+cone 2 direction (4, 5, 1) dimension 4 script sha256 d9acc65073c48150 rays ((3, 4, 1), (1, 1, 0)) t*s*g1*iv-1,k3v3^6
+cone 2 direction (4, 12, 1) dimension 4 script sha256 ca04515866ced2a9 rays ((3, 9, 1), (1, 3, 0)) t*s*g1*iv-1,k3v3^6
+cone 2 direction (5, 1, 3) dimension 4 script sha256 c31517a807ae766e rays ((3, 0, 2), (2, 1, 1)) t*s*g1*iv-1,k3v3^6
+cone 2 direction (5, 4, 2) dimension 4 script sha256 97548e9cb8983ea1 rays ((2, 1, 1), (3, 3, 1)) t*s*g1*iv-1,k3v3^6
+cone 2 direction (5, 6, 6) dimension 4 script sha256 a89522539fc7af28 rays ((1, 1, 1), (4, 5, 5)) t*s*g1*iv-1,k3v3^6,k3v1*k3v3^5
+cone 2 direction (5, 7, 7) dimension 4 script sha256 6b28c7bb37d4a255 rays ((4, 5, 5), (1, 2, 2)) t*s*g1*iv-1,k3v3^6,k3v1*k3v3^5
+cone 2 direction (6, 1, 2) dimension 4 script sha256 863a9291bb5ad8b7 rays ((2, 0, 1), (4, 1, 1)) t*s*g1*iv-1,k3v3^6
+cone 2 direction (6, 2, 1) dimension 4 script sha256 8d6c918315f153b4 rays ((4, 1, 1), (2, 1, 0)) t*s*g1*iv-1,k3v3^6
+cone 2 direction (6, 3, 4) dimension 4 script sha256 0381a627f6f15d4d rays ((1, 0, 1), (5, 3, 3)) t*s*g1*iv-1,k3v3^6,k3v1*k3v3^5
+cone 2 direction (6, 7, 2) dimension 4 script sha256 20dacf785d90f5b1 rays ((3, 3, 1), (3, 4, 1)) t*s*g1*iv-1,k3v3^6,k3v1*k3v3^5
+cone 2 direction (6, 7, 8) dimension 4 script sha256 98681b3e6ce499a2 rays ((2, 2, 3), (4, 5, 5)) t*s*g1*iv-1,k3v3^6,k3v1*k3v3^5
+cone 2 direction (6, 8, 7) dimension 4 script sha256 a68ae3004ab1fb3b rays ((4, 5, 5), (2, 3, 2)) t*s*g1*iv-1,k3v3^6,k3v1*k3v3^5
+cone 2 direction (6, 10, 5) dimension 4 script sha256 a298d7368dde4622 rays ((2, 3, 2), (4, 7, 3)) t*s*g1*iv-1,k3v3^6,k3v1*k3v3^5
+cone 2 direction (6, 13, 2) dimension 4 script sha256 94667e32fba353ef rays ((3, 4, 1), (3, 9, 1)) t*s*g1*iv-1,k3v3^6,k3v1*k3v3^5
+cone 2 direction (7, 1, 2) dimension 4 script sha256 62ad1f7192c8dafc rays ((3, 0, 1), (4, 1, 1)) t*s*g1*iv-1,k3v3^6
+cone 2 direction (7, 4, 4) dimension 4 script sha256 a305c60095b90883 rays ((2, 1, 1), (5, 3, 3)) t*s*g1*iv-1,k3v3^6
+cone 2 direction (7, 11, 4) dimension 4 script sha256 6aad46b1d947fc2c rays ((4, 7, 3), (3, 4, 1)) t*s*g1*iv-1,k3v3^6,k3v1*k3v3^5
+cone 2 direction (7, 16, 4) dimension 4 script sha256 1b843ec440eb8531 rays ((4, 7, 3), (3, 9, 1)) t*s*g1*iv-1,k3v3^6,k3v1*k3v3^5
+cone 3 direction (1, 2, 4) dimension -1 constant rays ((0, 1, 1), (0, 0, 1), (1, 1, 2)) 
+cone 3 direction (1, 4, 3) dimension 4 script sha256 08a25b0185984d49 rays ((0, 1, 0), (0, 1, 1), (1, 2, 2)) k3v1^2*g1+21819*k3v1*k3v3,t*s*g1*iv-1,k3v1*k3v3^2*g1+21819*k3v3^3,k3v1*k3v3*t*s*iv-13309*k3v1^2,k3v3^3*t*s*iv-13309*k3v1*k3v3^2
+cone 3 direction (2, 1, 5) dimension -1 constant rays ((0, 0, 1), (1, 0, 3), (2, 1, 4), (1, 1, 2)) 
+cone 3 direction (2, 4, 1) dimension 4 script sha256 46de6edd5317d81e rays ((3, 9, 1), (4, 7, 3), (3, 4, 1)) t*s*g1*iv-1,k3v3^6,k3v1*k3v3^5
+cone 3 direction (2, 4, 5) dimension 4 script sha256 6dc3f07ad90fa1e2 rays ((0, 1, 1), (1, 1, 2), (1, 2, 2)) t*s*g1*iv-1,k3v1*k3v3^2*g1+21819*k3v3^3,k3v1^2*k3v3*g1+21819*k3v1*k3v3^2,k3v1^3*g1+21819*k3v1^2*k3v3,k3v3^3*t*s*iv-13309*k3v1*k3v3^2,k3v1*k3v3^2*t*s*iv-13309*k3v1^2*k3v3,k3v1^2*k3v
+cone 3 direction (4, 1, 9) dimension -1 constant rays ((1, 0, 3), (1, 0, 2), (2, 1, 4)) 
+cone 3 direction (4, 5, 6) dimension 4 script sha256 32fd2d367af86bf7 rays ((1, 2, 2), (1, 1, 2), (2, 2, 3), (4, 5, 5)) t*s*g1*iv-1,k3v3^6,k3v1*k3v3^5
+cone 3 direction (4, 13, 1) dimension 4 script sha256 057aebc121240246 rays ((1, 3, 0), (0, 1, 0), (3, 9, 1)) t*s*g1*iv-1,k3v3^6
+cone 3 direction (5, 1, 1) dimension 4 script sha256 29dc7ff01737daf6 rays ((1, 0, 0), (2, 1, 0), (4, 1, 1), (3, 0, 1)) t*s*g1*iv-1,k3v3^6
+cone 3 direction (5, 4, 9) dimension 4 script sha256 3f1282a28ac2d0c1 rays ((1, 1, 2), (2, 1, 4), (2, 2, 3)) t*s*g1*iv-1,k3v3^6,k3v1*k3v3^5
+cone 3 direction (7, 8, 2) dimension 4 script sha256 69ffb92a68d46403 rays ((1, 1, 0), (3, 4, 1), (3, 3, 1)) t*s*g1*iv-1,k3v3^6
+cone 3 direction (7, 8, 9) dimension 4 script sha256 3c55b4674756abf0 rays ((4, 5, 5), (2, 2, 3), (1, 1, 1)) t*s*g1*iv-1,k3v3^6,k3v1*k3v3^5
+cone 3 direction (7, 9, 8) dimension 4 script sha256 82797dd6f6617730 rays ((2, 3, 2), (4, 5, 5), (1, 1, 1)) t*s*g1*iv-1,k3v3^6,k3v1*k3v3^5
+cone 3 direction (7, 11, 9) dimension 4 script sha256 2c307879216bca33 rays ((0, 1, 0), (1, 2, 2), (4, 5, 5), (2, 3, 2)) t*s*g1*iv-1,k3v3^6,k3v1*k3v3^5
+cone 3 direction (8, 17, 2) dimension 4 script sha256 54c8b2abeea138dc rays ((1, 1, 0), (1, 3, 0), (3, 9, 1), (3, 4, 1)) t*s*g1*iv-1,k3v3^6
+cone 3 direction (9, 1, 3) dimension 4 script sha256 1295870f210730f7 rays ((2, 0, 1), (3, 0, 1), (4, 1, 1)) t*s*g1*iv-1,k3v3^6
+cone 3 direction (9, 7, 5) dimension 4 script sha256 ad19608a49e9f35a rays ((1, 1, 1), (5, 3, 3), (3, 3, 1)) t*s*g1*iv-1,k3v3^6,k3v1*k3v3^5
+cone 3 direction (9, 20, 6) dimension 4 script sha256 7cd96c0fdc718d58 rays ((0, 1, 0), (2, 3, 2), (4, 7, 3), (3, 9, 1)) t*s*g1*iv-1,k3v3^6,k3v1*k3v3^5
+cone 3 direction (10, 3, 7) dimension 4 script sha256 b47666d4f29a6ec6 rays ((1, 0, 1), (4, 0, 3), (5, 3, 3)) t*s*g1*iv-1,k3v3^6
+cone 3 direction (10, 7, 5) dimension 4 script sha256 63aa7cf7054ac5b0 rays ((2, 1, 1), (3, 3, 1), (5, 3, 3)) t*s*g1*iv-1,k3v3^6
+cone 3 direction (11, 2, 5) dimension 4 script sha256 17addaa141431aa7 rays ((2, 1, 1), (3, 0, 2), (2, 0, 1), (4, 1, 1)) t*s*g1*iv-1,k3v3^6
+cone 3 direction (12, 7, 3) dimension 4 script sha256 69edc54d642d3306 rays ((2, 1, 0), (1, 1, 0), (3, 3, 1), (2, 1, 1), (4, 1, 1)) t*s*g1*iv-1,k3v3^6
+cone 3 direction (12, 7, 14) dimension 4 script sha256 169081d5acf86c3c rays ((2, 2, 3), (2, 1, 4), (1, 0, 2), (1, 0, 1), (5, 3, 3), (1, 1, 1)) t*s*g1*iv-1,k3v3^6,k3v1*k3v3^5
+cone 3 direction (13, 18, 8) dimension 4 script sha256 ad19608a49e9f35a rays ((3, 4, 1), (4, 7, 3), (2, 3, 2), (1, 1, 1), (3, 3, 1)) t*s*g1*iv-1,k3v3^6,k3v1*k3v3^5
+cone 3 direction (14, 4, 9) dimension 4 script sha256 1351aebe40b6bbcc rays ((4, 0, 3), (3, 0, 2), (2, 1, 1), (5, 3, 3)) t*s*g1*iv-1,k3v3^6
+chart tally k4v4 {-1: 5, 3: 5, 4: 67} systems 76

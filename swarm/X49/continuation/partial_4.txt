@@ -1,0 +1,7 @@
+Last updated 2026-11-27 14:43 by X49
+
+Raw cache SHA-256 d38c6313d9757b87d397920bf98d892ff77ded88e2b71b7f17fe90c71afb1c3c
+partial minimum level 4 rows 51 terms 164755 active ['h', 's', 'g1', 'k3v0', 'k3v1', 'k3v3', 'k4v4'] guards ['g1', 'h', 's']
+pivots [('k8v0', '70/7373*s', 2178), ('k8v6', '60/32971*h', 1477), ('k7v0', '280/3177*s', 951), ('k7v1', '-35/57186*s*g1', 3572), ('k7v2', '-8/4025*h', 990), ('k7v5', '240/463*h', 549), ('k6v0', '-20/101*s', 357), ('k6v1', '-6/221*h', 370), ('k6v2', '-5/9446*h*s*g1', 1858), ('k6v5', '-16/297*h', 222), ('k5v0', '-120/223*s', 135), ('k5v1', '-5/446*s*g1', 584), ('k5v2', '-1/49*h', 132), ('k5v4', '4/3*h', 61), ('k4v0', '3/2*s', 39), ('k4v1', '-12/29*h', 30), ('k4v2', '1/50*h*s*g1', 208)]
+export sha256 6060e5691459aa5131dc4afcb46420166f73bcbe8d5ebdfeef4cfd99ece652cd
+OK; script sha256 5f24af12dda75ab5; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.78 GB {'dim': '4', 'size': '2', 'first': 'g1*ig-1', 'base': 'k3v3^2+8190*k3v3'} wall 0.1

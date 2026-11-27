@@ -1,4 +1,4 @@
-Last updated 2026-11-27 14:38 by X49
+Last updated 2026-11-27 14:41 by X49
 
 # Continuation: earlier poles at the (h,s) corner
 
@@ -151,3 +151,74 @@ charts with no restriction on pole order, and arbitrary levels 6–8.
 It extends the previously accepted C2, which used one maximal pole
 chart. The new exact identities and modular calculations are CLAIM
 pending review.
+
+## Earlier poles that survive the tests
+
+The following are necessary residue tests. A non-unit here gives
+no lift or counterexample by the valuative criterion 029cccaf.
+
+- **Simultaneous level-4 poles.** With level 3 and w integral, raw
+  rows 2 and 9 give integral U=s(k4v0−k4v1) and V=h*k4v1. The
+  coefficient minor is 64. Substitute these exact solutions into
+  P_5 by the common denominator hs. An affine pivot solves
+  D=hs*g1*k4v2 with a p-integral numerator in the remaining integral
+  coordinates, and its support lies in (h,s) exactly. Thus
+  v(k4v2)≥−max(v(h),v(s)). The unit-amplitude D chart is empty, while
+  each of the U- and V-unit tests has dimension four. These tests
+  allow simultaneous k4v0 and k4v1 poles and leave their mild walls.
+- **Raw level-4 and level-5 first poles.** Use P_5 and P_6 respectively.
+  Homogenize the four coordinates of the first unbounded level with
+  equal weights. Choose a pole of maximal order as pivot, set the
+  corresponding normalized coordinate to 1, and take the common
+  normal fan in the positive valuations of (h,s,t), where t is the
+  inverse pivot. The lower raw coordinates are all integral and the
+  higher levels have already been eliminated. All 35 candidate cones
+  at the k4v4 pivot and all 21 at the k5v4 pivot are empty. Thus a
+  first pole at level 4 or 5 cannot have the companion v4 among its
+  greatest pole orders. The three other pivots at each level retain
+  positive-dimensional initial schemes even after eliminating the
+  next and all later levels. At level 4 their dimensions are 6 (8
+  cones per chart) and 7 (27 per chart), and at level 5 they are
+  6 (6 per chart) and 7 (15 per chart).
+- **Level-3 pole k3v0 with bounded x,z,w.** The level-3 equation bounds
+  r=h*k3v0. Set t0=1/k3v0. In the chart v(s)<v(t0), use t0=s*T and
+  h=s*T*r. The projected P_4 initial system is a unit. When
+  v(t0)≤v(s), the chart h=t0*r, s=t0*S forces r=S=0 at the residue
+  but leaves positive-dimensional centres. Tighter tests use the
+  rerun X47 hscorner, hszfan and hsover fans. With h,s in m and
+  x,z,w integral, the residue of z is c=0 or 1/8. For v(h)>v(s),
+  the strict X47 bound b/h integral with b=sg1+16z²−2z gives k3v0
+  integral from the raw row 0. For v(h)≤v(s), a pole in k3v0 would
+  force v(z−c)<v(h), since the h*k3v0 term has smaller valuation
+  than h or s. The rerun fans leave one two-dimensional normal cone,
+  entirely over c=1/8, v(h)=v(s), and
+  v(h)/2 < v(Z) < v(h), where Z=z−1/8. On this cone 3s/h reduces to 1.
+  Set S=3s/h−1. The first strict fan leaves one open cone with
+  v(h)=v(Z)+v(S), v(Z)>v(S), and leading equation 48ZS+25hg1=0.
+  In the second strict fan put h=ZS(B−48/25)/g1, with B small.
+  Two occupied cones with B nonzero remain (dimension 5), and one
+  with B=0 (dimension 4). The bounded-core k3v0 pole is therefore
+  still open there.
+- **Mixed core poles.** If only z is unbounded among x,z,w, all 37
+  three-weight initial systems are units. Those with a direct unit
+  monomial need no solver. The other units also pass the msolve
+  controls. For x alone 54 of 97 cones are empty, and for w alone
+  14 of 31. For all simultaneous poles, use the (5,1,4)-weighted
+  projective charts, choosing the coordinate of greatest normalized
+  pole order and allowing ties. The normalized coordinates are
+  integral after adjoining a root of the pole coordinate. With
+  h,s,t small the common fan has 77 cones in each chart. Empty cone
+  counts are 10 for x, 60 for z, and 5 for w. The other 156 initial
+  systems have positive dimension. Exact cancellation of leading
+  row pairs uniformly on each of z's 17 occupied cones excludes
+  one additional cone and leaves the other 16 positive-dimensional.
+  The fan uses X47's exact rational cone clipping with certified
+  area and minimum checks. The surviving ideals are generator-level
+  necessary systems. All exclusions are CLAIM pending review.
+
+The P_6 z=1/8 finite case also resists a direct h=0 graph proof.
+After the eight affine substitutions described above, all three
+reduced exact h=0 equations vanish when specialized at the 30
+algebraic centres. Their 3 by 3 determinant in (g1,k3v0,k4v1) vanishes
+modulo the whole degree-30 residue polynomial. Thus the first
+elimination alone gives no unit-graph certificate on this branch.

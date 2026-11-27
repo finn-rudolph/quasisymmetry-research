@@ -1,0 +1,6 @@
+Last updated 2026-11-27 14:43 by X49
+
+Raw cache SHA-256 d38c6313d9757b87d397920bf98d892ff77ded88e2b71b7f17fe90c71afb1c3c
+z0 0 OK; script sha256 d41ea4f40cb4d95c; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.26 GB {'dim': '0', 'length': '10', 'size': '49', 'g1_projection': '483840*g1^10-1291200*g1^8+14531616*g1^6+15554503*g1^4+9477620*g1^2-10130432'}
+lex output SHA-256 79a5d3682091be2ee85d0e72ad4c501f1ac713e8ab9a498b9bf677ddb89f8db6
+full jet Jacobian FAILED (timeout after 100 s (killed); value 'lex' printed twice); script sha256 db569d359a5b1a56; Singular 4.4.1 /usr/bin/Singular; 100.0 s; peak 0.26 GB timeout after 100 s (killed); value 'lex' printed twice

@@ -1,0 +1,5 @@
+Last updated 2026-11-27 14:43 by X49
+
+bounded z-shift, v(z-c)<v(h)<=v(s) 62 survivors 1
+normal 2 (3, 3, 2) ((1, 1, 1), (2, 2, 1)) 4 s+21840,Z*g*iv-3
+strict b/s pole chart v(b/s)<v(H) 2 survivors 0

@@ -1,0 +1,12 @@
+Last updated 2026-11-27 14:43 by X49
+
+Raw cache SHA-256 d38c6313d9757b87d397920bf98d892ff77ded88e2b71b7f17fe90c71afb1c3c
+first normal rank on full face 7 of 7 remaining []
+normalized next link OK; script sha256 378d333ade2c53ce; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.26 GB {'dimension': '4', 'length': '-1', 'size': '11', 'basis': 'Z,U,k5v4,k5v2,k4v4,k4v1,k3v1,k3v0,g1*ig-1,k4v2*ig+13650*k5v1,k5v1*g1-13109*k4v2'}
+normalized graph residual [] rank 9 remaining ['k5v1']
+second vertical rank along k5v1 9 remaining []
+last link divisor tau
+third face OK; script sha256 c20454fa61c9b3da; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.26 GB {'dim': '3', 'basis': 'Z,U,k5v4,k5v2,k5v1,k4v4,k4v2,k4v1,k3v1,k3v0,g1*ig-1'}
+third exact s=0 graph nonzero rows 0
+third rank unit pivots {'k4v4': -18/341, 'U': 1/8*g1, 'k3v1': 3/223, 'k3v0': 1, 'k5v4': 1, 'k5v1': 1, 'Z': 1, 'k4v1': 1, 'k5v2': 1, 'k4v2': 1} unresolved []
+terminal ten F4 controls UNIT ['44688394c725', '40eb959f0751', '8dd4a02f5b2f', '8815a9e7e49d', 'c7c6ca6ce042', '3581deea449b', 'f2ddc0378125', '787cddd69a6f', '726289833f4f', '40d741423af0']

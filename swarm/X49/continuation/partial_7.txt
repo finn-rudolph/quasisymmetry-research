@@ -1,0 +1,7 @@
+Last updated 2026-11-27 14:43 by X49
+
+Raw cache SHA-256 d38c6313d9757b87d397920bf98d892ff77ded88e2b71b7f17fe90c71afb1c3c
+partial minimum level 7 rows 64 terms 37910 active ['h', 's', 'g1', 'k3v0', 'k3v1', 'k3v3', 'k4v0', 'k4v1', 'k4v2', 'k4v4', 'k5v0', 'k5v1', 'k5v2', 'k5v4', 'k6v0', 'k6v1', 'k6v2', 'k6v5'] guards ['g1', 'h', 's']
+pivots [('k8v0', '70/7373*s', 2178), ('k8v6', '60/32971*h', 1477), ('k7v0', '280/3177*s', 951), ('k7v1', '-35/57186*s*g1', 3572), ('k7v2', '-8/4025*h', 990), ('k7v5', '240/463*h', 549)]
+export sha256 f69a3dc0629e049d98182a4d00055c0428e6072a9099ce8cecc20bf6d62ba3ed
+OK; script sha256 f285c89f5abc39b5; Singular 4.4.1 /usr/bin/Singular; 0.5 s; peak 0.23 GB {'dim': '4', 'size': '13', 'first': 'k6v5', 'base': 'k6v5,k6v2,k6v1,k5v4,k5v2,k5v1,k4v4,k4v2,k4v1,k3v3,k3v1,g1+12*k3v0'} wall 0.5

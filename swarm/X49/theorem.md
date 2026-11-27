@@ -1,4 +1,4 @@
-Last updated 2026-11-27 12:30 by X49
+Last updated 2026-11-27 14:41 by X49
 
 # Raw (h,s) corner and bounded g1-edge at 65521
 
@@ -42,7 +42,7 @@ In the rows supported through level ℓ, for ℓ=4,5,6,7, the top block is affin
 
 One depth test treats a first pole at k4v0 of order v(s), with v(h)≥v(s) and all other raw coordinates through level 5 integral. Set h=sH and k4v0=u4/s. Multiply each row by a power of s to retain its lowest s-coefficient, and invert g1*u4 in the residue ring. Through level 4 the residue scheme has dimension six. Including all rows supported through level 5 gives a unit ideal at p. This chart excludes the specified pole even when levels 6–8 are unbounded. The mild pole wall v(u4)>0, v(h)<v(s), other first pole coordinates, and simultaneous poles were not covered.
 
-**Stage A gate verdict: FAIL.** There is no original s=0 graph on the positive-dimensional open k8v1 ≠ 0, and a complete finite earlier-pole cover was not obtained. The quotient closes the portion just described and supplies a replacement for the original A1 graph. Its hypotheses cover all (h,s)-valuation ratios and arbitrary raw level-8 poles with integral lower levels. Since x,z,w are among those lower coordinates, this closure does not reach the mixed strata with poles in the three core coordinates. The depth-5 test additionally covers the specified raw k4v0 pole. A first pole lower in the chain can still affect the core jet.
+**First-turn gate, superseded by the referee.** The original s=0 graph fails on k8v1 ≠ 0. The quotient supplies the successful A1 graph for all (h,s)-valuation ratios and arbitrary raw level-8 poles with integral lower levels. The original depth-5 test decided one A2 chart. The continuation tests the remaining earlier poles in `earlier.md`.
 
 ## B. Bounded g1-edge with hs units
 

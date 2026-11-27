@@ -1,0 +1,5 @@
+Last updated 2026-11-27 14:43 by X49
+
+Raw cache SHA-256 d38c6313d9757b87d397920bf98d892ff77ded88e2b71b7f17fe90c71afb1c3c
+z8 65521 OK; script sha256 eecc294eccb94772; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.26 GB {'dim': '0', 'length': '30', 'size': '71', 'g1_projection': 'g1^30+22987*g1^28+19694*g1^26-17736*g1^24-9351*g1^22+23114*g1^20-17035*g1^18+31266*g1^16-20393*g1^14+30507*g1^12+7753*g1^10-21099*g1^8-19050*g1^6+30138*g1^4-28059*g1^2-16740'}
+lex output SHA-256 8106ab301ff123448557b74ec5b26dd6c97dd3909aa2c771018dadb1de557389

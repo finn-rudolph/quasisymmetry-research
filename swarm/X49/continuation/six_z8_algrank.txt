@@ -1,0 +1,15 @@
+Last updated 2026-11-27 14:43 by X49
+
+Raw cache SHA-256 d38c6313d9757b87d397920bf98d892ff77ded88e2b71b7f17fe90c71afb1c3c
+component x^2 + 32027*x + 41585 normal rank, parameter rank, samples (12, 1, [('dh', '60293*x + 32164', 'ds', '0'), ('dh', '13212*x + 23941', 'ds', '0')])
+Singular linear control OK; script sha256 f84c5e04dedd264d; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.26 GB {'dimension': '1', 'basisSize': '13'}
+component x^2 + 33494*x + 41585 normal rank, parameter rank, samples (12, 1, [('dh', '5228*x + 32164', 'ds', '0'), ('dh', '52309*x + 23941', 'ds', '0')])
+Singular linear control OK; script sha256 91ba3a8023b26124; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.26 GB {'dimension': '1', 'basisSize': '13'}
+component x^5 + 9449*x^4 + 29215*x^3 + 13280*x^2 + 59610*x + 61657 normal rank, parameter rank, samples (12, 1, [('dh', '62968*x^4 + 33465*x^3 + 61593*x^2 + 25510*x + 63935', 'ds', '0'), ('dh', '20689*x^4 + 49328*x^3 + 65221*x^2 + 63466*x + 26968', 'ds', '0')])
+Singular linear control OK; script sha256 b49e2b9fdd3707b0; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.26 GB {'dimension': '1', 'basisSize': '13'}
+component x^5 + 56072*x^4 + 29215*x^3 + 52241*x^2 + 59610*x + 3864 normal rank, parameter rank, samples (12, 1, [('dh', '62968*x^4 + 32056*x^3 + 61593*x^2 + 40011*x + 63935', 'ds', '0'), ('dh', '20689*x^4 + 16193*x^3 + 65221*x^2 + 2055*x + 26968', 'ds', '0')])
+Singular linear control OK; script sha256 41d2c48a2baf9978; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.26 GB {'dimension': '1', 'basisSize': '13'}
+component x^8 + 23479*x^7 + 44585*x^6 + 25547*x^5 + 20721*x^4 + 54617*x^3 + 38437*x^2 + 60547*x + 50766 normal rank, parameter rank, samples (12, 1, [('dh', '23240*x^7 + 41322*x^6 + 54081*x^5 + 24687*x^4 + 40414*x^3 + 31567*x^2 + 36421*x + 16692', 'ds', '0'), ('dh', '19523*x^7 + 23306*x^6 + 14072*x^5 + 23837*x^4 + 18833*x^3 + 61193*x^2 + 45417*x + 54519', 'ds', '0')])
+Singular linear control OK; script sha256 faaaa1331c79ba37; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.26 GB {'dimension': '1', 'basisSize': '13'}
+component x^8 + 42042*x^7 + 44585*x^6 + 39974*x^5 + 20721*x^4 + 10904*x^3 + 38437*x^2 + 4974*x + 50766 normal rank, parameter rank, samples (12, 1, [('dh', '42281*x^7 + 41322*x^6 + 11440*x^5 + 24687*x^4 + 25107*x^3 + 31567*x^2 + 29100*x + 16692', 'ds', '0'), ('dh', '45998*x^7 + 23306*x^6 + 51449*x^5 + 23837*x^4 + 46688*x^3 + 61193*x^2 + 20104*x + 54519', 'ds', '0')])
+Singular linear control OK; script sha256 27768fa19c6ec09d; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.26 GB {'dimension': '1', 'basisSize': '13'}

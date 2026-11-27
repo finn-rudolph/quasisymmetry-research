@@ -1,0 +1,22 @@
+Last updated 2026-11-27 14:43 by X49
+
+Raw cache SHA-256 d38c6313d9757b87d397920bf98d892ff77ded88e2b71b7f17fe90c71afb1c3c
+pivot k3v1 coefficient (1/8192, [(g1, 3)])
+remaining rows 24 terms 4805
+pivot k4v4 coefficient (-1/352, [(32*k3v3 - 1, 1), (g1, 1)])
+remaining rows 22 terms 6235
+pivot k4v0 coefficient (1/524288, [(k3v3, 1), (32*k3v3 - 1, 1), (256*k3v3^3 + g1^2 - 64*k3v3^2 + 4*k3v3, 1), (g1, 1)])
+remaining rows 18 terms 9556
+pivot k5v0 coefficient (-5/3401614098432, [(k3v3, 2), (32*k3v3 - 1, 2), (256*k3v3^3 + g1^2 - 64*k3v3^2 + 4*k3v3, 2), (g1, 2)])
+remaining rows 15 terms 11179
+pivot k4v2 coefficient (-1/1374389534720, [(8*k3v3 - 1, 1), (24*k3v3 - 1, 1), (k3v3, 2), (32*k3v3 - 1, 2), (256*k3v3^3 + g1^2 - 64*k3v3^2 + 4*k3v3, 2), (g1, 2)])
+remaining rows 11 terms 9088
+pivot k5v2 coefficient (1/2533274790395904, [(k3v3, 1), (8*k3v3 - 1, 1), (24*k3v3 - 1, 1), (32*k3v3 - 1, 2), (256*k3v3^3 + g1^2 - 64*k3v3^2 + 4*k3v3, 2), (g1, 3)])
+remaining rows 7 terms 3921
+pivot k5v4 coefficient (1/9663676416, [(k3v3, 1), (256*k3v3^3 + g1^2 - 64*k3v3^2 + 4*k3v3, 1), (g1, 2), (32*k3v3 - 1, 3)])
+remaining rows 5 terms 3513
+pivot k5v1 coefficient (-5/1020031160299843366158336, [(8*k3v3 - 1, 1), (24*k3v3 - 1, 1), (k3v3, 2), (256*k3v3^3 + g1^2 - 64*k3v3^2 + 4*k3v3, 3), (32*k3v3 - 1, 4), (g1, 5)])
+remaining rows 3 terms 1123
+remaining variables ['g1', 'k3v0', 'k3v3', 'k4v1'] row sizes [120, 396, 607]
+modular h=0 7d8e4a52c3940fd6d4250b2323419eefb9e029816f9a89774ac4bc75d3d0595a BASIS (g2, 859 elements); input sha256 7d8e4a52c3940fd6; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 14.7 s; peak 1.66 GB
+vdim None

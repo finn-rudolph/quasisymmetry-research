@@ -1,0 +1,9 @@
+Last updated 2026-11-27 14:43 by X49
+
+second wall False regions 7 cones 17
+survivor (4, 1, 1) ((1, 0, 0), (3, 1, 1)) 5 g1*ig-1,x*S+10920*S*ig-14844*g1*B,Z*B^2*iv-25526*x*ig-17586*ig^2,Z*S*B*iv-1
+survivor (4, 1, 2) ((1, 0, 0), (3, 1, 1), (0, 0, 1)) 5 x+10920*ig,g1*ig-1,Z*S*B*iv-1
+chart tally False {-1: 13, 5: 2}
+second wall True regions 4 cones 7
+survivor (4, 1, 1) ((1, 0, 0), (3, 1, 0), (0, 0, 1)) 4 x+10920*ig,g1*ig-1,Z*S*iv-1
+chart tally True {-1: 4, 4: 1}

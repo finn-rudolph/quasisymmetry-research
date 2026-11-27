@@ -1,4 +1,4 @@
-# Last updated 2026-11-27 14:13 by X49
+# Last updated 2026-11-27 14:44 by X49
 """Exact face and derivative tests for the saturated high-level projections."""
 from itertools import combinations
 import argparse
@@ -10,7 +10,7 @@ from scaled49 import load_partial
 from symbol49 import pivot_block
 
 
-def check(C,G,F,lev):
+def check(C,G,F,lev,vertical=False):
     names=list(G)
     face=[f.subs({"h":0,"s":0}) for f in F]
     low=[n for n in NORMAL if level(n)<lev]
@@ -37,7 +37,8 @@ def check(C,G,F,lev):
     gpts=[graph.get(n,g) for n,g in G.items()]
     problems=[(i,len(f.compose(*gpts))) for i,f in enumerate(F) if f.compose(*gpts)]
     print("exact s=0 graph residual",problems,flush=True)
-    low=["s"]+low
+    if not vertical:
+        low=["s"]+low
     base=ln|{"h":C.constant(0),"s":C.constant(0)}
     pts=[base.get(n,g) for n,g in G.items()]
     M=[[f.derivative(n).compose(*pts) for n in low] for f in F]
@@ -73,10 +74,11 @@ if __name__=="__main__":
     a=argparse.ArgumentParser()
     a.add_argument("level",type=int)
     a.add_argument("--joined",action="store_true")
+    a.add_argument("--vertical",action="store_true")
     args=a.parse_args()
     lev=args.level
     C,G,_=load_raw()
     F=load_partial(C,G,lev)
     if args.joined:
         F+=load_partial(C,G,f"{lev}_small")
-    check(C,G,F,lev)
+    check(C,G,F,lev,args.vertical)

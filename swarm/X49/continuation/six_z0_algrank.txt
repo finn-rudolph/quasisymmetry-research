@@ -1,0 +1,7 @@
+Last updated 2026-11-27 14:43 by X49
+
+Raw cache SHA-256 d38c6313d9757b87d397920bf98d892ff77ded88e2b71b7f17fe90c71afb1c3c
+component x + 13735 normal rank, parameter rank, samples (12, 2, [('dh', '0', 'ds', '50973'), ('dh', '0', 'ds', '8030')])
+component x + 51786 normal rank, parameter rank, samples (12, 2, [('dh', '0', 'ds', '14548'), ('dh', '0', 'ds', '25581')])
+component x^8 + 59074*x^6 + 55968*x^4 + 33329*x^2 + 37831 normal rank, parameter rank, samples (12, 2, [('dh', '0', 'ds', '17588*x^7 + 2156*x^5 + 54685*x^3 + 34034*x'), ('dh', '0', 'ds', '20466*x^7 + 3624*x^6 + 62692*x^5 + 22902*x^4 + 10481*x^3 + 27769*x^2 + 54215*x + 33984')])
+Singular linear control OK; script sha256 c679bb99a5e0a23b; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.26 GB {'dimension': '0', 'basisSize': '14'}

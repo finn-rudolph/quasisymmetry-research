@@ -1,0 +1,8 @@
+Last updated 2026-11-27 14:43 by X49
+
+Raw cache SHA-256 d38c6313d9757b87d397920bf98d892ff77ded88e2b71b7f17fe90c71afb1c3c
+exact zero-base residual []
+projection faces OK; script sha256 faf78e6a370ee18c; Singular 4.4.1 /usr/bin/Singular; 0.7 s; peak 0.18 GB {'dim': '4', 'size': '13', 'dim0': '4', 'base0': 'k6v5,k6v2,k6v1,k5v4,k5v2,k5v1,k4v4,k4v2,k4v1,k3v3,k3v1,k3v0-5460*g1,g1*ig-1', 'dim1': '-1', 'base1': '1'}
+exact s=0 graph residual []
+projection jac 11 ['s', 'k4v4']
+rank-drop OK; script sha256 831402d0f874d4b4; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.18 GB {'basis': '1'}

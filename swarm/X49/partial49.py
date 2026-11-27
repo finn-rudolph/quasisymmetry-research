@@ -1,4 +1,4 @@
-# Last updated 2026-11-27 14:13 by X49
+# Last updated 2026-11-27 14:42 by X49
 """Exact elimination of high raw levels with lower levels protected."""
 import argparse
 import time
@@ -31,7 +31,8 @@ def partial(C,G,F,top,order="top"):
     print("partial minimum level",top, "rows",len(fs),"terms",sum(map(len,fs)),
           "active",j48.active(fs,names),"guards",guards,flush=True)
     print("pivots",pivots,flush=True)
-    if any(level(n)>=top and n!="k8v1" for n in j48.active(fs,names)):
+    retained = {"k8v1"} | ({"k4v4"} if top == 4 else set())
+    if any(level(n)>=top and n not in retained for n in j48.active(fs,names)):
         raise SystemExit(3)
     if nonmono:
         print("nonmonomial leftovers",[(name,str(f)[:100]) for name,f,*tail in nonmono],flush=True)

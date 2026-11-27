@@ -1,0 +1,7 @@
+Last updated 2026-11-27 14:43 by X49
+
+Raw cache SHA-256 d38c6313d9757b87d397920bf98d892ff77ded88e2b71b7f17fe90c71afb1c3c
+pole chart initial rows 9 length profile [3, 3, 3, 3, 3, 3, 5, 5, 5]
+OK; script sha256 2e3c6ff509aa10f0; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.58 GB {'dim': '4', 'unit_r': '4', 'zero_r': '3', 'shape': 'g1*ig-1,z^2+8190*z-32759*r'}
+tau_le_s rows 51 OK; script sha256 7ca8bada5f2e9c31; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.59 GB {'dim': '3', 'unit_r': '-1', 'r_zero': '3', 'basis': 'g1*ig-1,r^2+9*r*S-36*S^2,z*r-3*z*S+144*r*S-648*S^2,z^2+8190*z-32759*r,S^3,r*S^2,z*S^2+8190*S^2'}
+s_lt_tau rows 46 OK; script sha256 4783ffaf320604f6; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.59 GB {'dim': '-1', 'unit_r': '-1', 'r_zero': '3', 'basis': '1'}

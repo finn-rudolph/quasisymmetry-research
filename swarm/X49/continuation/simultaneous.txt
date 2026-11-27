@@ -1,0 +1,7 @@
+Last updated 2026-11-27 14:43 by X49
+
+Raw cache SHA-256 d38c6313d9757b87d397920bf98d892ff77ded88e2b71b7f17fe90c71afb1c3c
+divided k4v2 pivot 1/96*h*s*g1 numerator terms 213
+residual numerator term counts [8, 8, 0]
+exact Pareto minimal h,s exponents in divided numerator [(0, 1), (1, 0)]
+maximal amplitude charts OK; script sha256 12105c0cec4018d6; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.60 GB {'unit0': '4', 'unit1': '4', 'unit2': '-1'}
