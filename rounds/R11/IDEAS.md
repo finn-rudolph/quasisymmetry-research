@@ -1,4 +1,4 @@
-Last updated 2026-11-26 22:02 by the referee of M106 (Claude Opus 5.5): I96 worked; I101 new; U41, U42
+Last updated 2026-11-26 23:15 by the orchestrator (Claude Opus 5.5): I102 (the user)
 
 # Round 11: ideas and unexplained regularities
 
@@ -347,6 +347,21 @@ I71 are open ends of a round-10 referee that had no entry. New ideas start at I7
 - State: open (new 26 Nov; heuristic). A candidate exploration or target lane for the user.
 
 ## Ideas for the (ii-a) first target and Theorem 1's scope at s0 = 0
+
+### I102. A stratified Cramer rule for the pressure system (AX_p) (source: the orchestrator, 26 Nov; the user's choice)
+
+- Source: the orchestrator's lane candidates (26 Nov 23:15); `rounds/R11/STRATEGY.md` Sec. 0, 3 (Theorem A_p would do most
+  for the Goal; no five-parameter budget buys it).
+- Idea: in vacuum, the stratified Cramer rules (6cde18ab, 75e0c575, 2755f7f2; 634ee970 on s = 0; 53994033 on g = 0)
+  explain stage 10: S v = L (F1..F4) ties the crossing jet's displacement to the first stage-10 obstructions, and their
+  common zeros lie in the container E_T (hence the container forms 30948700, 4fdfb117). Does the mechanism carry over to
+  (AX_p) (5120c321) with its pressure and current profile parameters? If so, (AX_p)'s common zeros localize to a
+  pressure container, and Theorem A_p (190c9e49) gets the shape Theorem 1 has, with a smaller effective parameter
+  count than M100's (028c727c: stage 11, margins 6 and 8).
+- First test: the odd system of (AX_p) at invariant stage-9 jets on one profile slice where the vacuum rule is known:
+  does the analogue of the level-8 block and of S v = L F exist, and with which correction terms in the profile
+  parameters?
+- State: open (new 26 Nov; heuristic). Prior-art check X46 launched 26 Nov (the user).
 
 ### I99. Prune M93's h0 -> 0 boundary with the plane fact d8c90967, in raw coordinates (source: `rounds/R11/STRATEGY.md` Sec. 5, X44)
 
