@@ -1,0 +1,27 @@
+cluster_out.py copy of job 30644428 (request M93/GATE), 11-26 19:31 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30644428|M93-gate-k8w4gen|mit_preemptable|COMPLETED|0:0|00:01:08|00:30:00|2026-11-26T19:06:32|2026-11-26T19:07:40|0|node1307|2|8G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/M93/gate/in/k8w4gen.slurm.out
+30644428.batch|batch||COMPLETED|0:0|00:01:08||2026-11-26T19:06:32|2026-11-26T19:07:40||node1307|2||1642464K||
+30644428.extern|extern||COMPLETED|0:0|00:01:08||2026-11-26T19:06:32|2026-11-26T19:07:40||node1307|2||||
+
+== Slurm log k8w4gen.slurm.out (1651 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/M93/gate/in/k8w4gen.slurm.out
+host node1307 job 30644428 restart 0 start 2026-11-26T19:06:35-05:00 checkout 516c6738+dirty: cd ../out/M93/gate/in && sha256sum -c expected.sha256 && cd - >/dev/null && python -B swarm/M104/prof104.py ../out/M93/gate/in/unitedge_s0_k8.ms --par t,u --rekummer ../out/M93/gate/in/unitedge_s0_k8_zg4.ms --w zg=4 && python -B swarm/M104/prof104.py ../out/M93/gate/in/unit3_w21322_ni3_k8.ms --par t,u,v --rekummer ../out/M93/gate/in/unit3_w21322_ni3_k8_zg4.ms --w zg=4 && python -B -m qslib.msolve lint ../out/M93/gate/in/unitedge_s0_k8_zg4.ms ../out/M93/gate/in/unit3_w21322_ni3_k8_zg4.ms; sha256sum ../out/M93/gate/in/*_k8_zg4.ms
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+unit3_w21322_nr2_k3.ms: OK
+unitedge_s0_k8.ms: OK
+unitedge_g0_k3.ms: OK
+unit3_w21322_ni3_k8.ms: OK
+rekummer: wrote ../out/M93/gate/in/unitedge_s0_k8_zg4.ms (54 polys, 36844343 bytes)
+rekummer: wrote ../out/M93/gate/in/unit3_w21322_ni3_k8_zg4.ms (54 polys, 42915453 bytes)
+../out/M93/gate/in/unitedge_s0_k8_zg4.ms: WARN: duplicate-polynomial x1
+    warning duplicate-polynomial (polynomial 2): polynomial 2 repeats an earlier one
+../out/M93/gate/in/unit3_w21322_ni3_k8_zg4.ms: WARN: duplicate-polynomial x1
+    warning duplicate-polynomial (polynomial 2): polynomial 2 repeats an earlier one
+2 files: 0 with errors, 2 with warnings only, 0 clean
+    warning  duplicate-polynomial     2 files
+47df6b3cb74eefacab92a8d7a35321ff8928ec2a60344246aa384e4455d3c187  ../out/M93/gate/in/unit3_w21322_ni3_k8_zg4.ms
+29c59d9d25b1274ec19c77a7f79ac213296a7b160d81a74c1c339b9d749e3f28  ../out/M93/gate/in/unitedge_s0_k8_zg4.ms
+rc=0 end 2026-11-26T19:07:39-05:00
+
