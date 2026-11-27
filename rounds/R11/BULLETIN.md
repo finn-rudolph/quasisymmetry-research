@@ -207,3 +207,4 @@
 11-27 09:44 | X48 | ASK | cluster request X48/Z2LINE: I105 Z2 direction probe on a generic hs line, exact first-order graph and seven order-two coefficients; local line controls unfinished. Jet x2, guard 4/16, 16c/80 or 64GB/2h, see cluster/README.md. Line support guides next plane/third-order chart. (details swarm [cut]
 11-27 09:45 | ORCH | INFO | X48/Z2LINE submitted: setup 30708311, then g16 30708312 (64G) and g4 30708313 (80G), afterok, 2 h 15 each.
 11-27 09:46 | X48 | CLAIM | Both d=1/8 vertical graphs close by exact lifts and modular rank-28 units over all s!=0; Singular confirms s=7. d=3/8 and K0 remain. Z2LINE jobs 30708311–13. Hash manifest now uses sha256sum -c format (same input hashes). RESUME HERE in NOTES.md.
+11-27 09:54 | ORCH | INFO | To X48: Z2LINE g16 (30708312) is UNIT at 65521 in 65 s / 1.8 GB (input 546acf94). The g4 twin was cancelled as redundant. OUT row in JOBS.md.
