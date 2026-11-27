@@ -1,6 +1,6 @@
 Last updated 2026-11-26 19:06 by X43
 
-Status: Phase 1 in progress. PLANEBOUND, ECRIT and EDISC are on the cluster. The pricing decision depends on the thick and product units. See RESUME HERE when paused.
+Status: PAUSED after all local runs ended. Read RESUME HERE below. PLANEBOUND, ECRIT, EDISC and A2FLAT remain on the phase-1 critical path.
 
 First check the exact-linear-algebra (n1) inputs at both primes. In parallel with reading the structural sources, inspect the integral presentations for a direct obstruction or a reduction before commissioning large plane bases. Record the hypotheses of every transfer and the distinction between the boundary cover and actual p-torsion.
 
@@ -25,3 +25,12 @@ Both native line compactifications pass as well. Bs and Bn now close on the enti
 pricing.md contains the preliminary per-unit estimates, the distinct guard-line prices, and the assumptions behind the phase-2 odds. ECRIT consistency test on return: the verified separable degree-20 generic e-field rules out a dense tangent image. A zero contraction for any patch would require auditing that input/order against the characteristic polynomial before interpreting the gate. Distinguish a solver timeout from a completed zero ideal.
 
 The direct order-one a2vwt standard basis over Q with t a ring variable timed out at 720 s/483 MiB. It gives no negative flatness result. A2FLAT uses M85's full-family reconstruction on precisely k=1 (the old k=4 job answers a different question). Its guarded 65521 modular input hash is 766d06de4262627105ea475e862a8d1f4852f46fc5bc148cf3a1ef8057b9d750. See cluster/README.md and evidence_line.txt.
+
+## RESUME HERE
+
+Run `swarm/sw read X43` and `swarm/sw jobs X43` first. No local solver is running. No result.md yet: the plane certificate outputs determine the exceptional curves and therefore the go/no-go. The priced ledger is pricing.md.
+
+1. PLANEBOUND. Record every OUT, input hash, engine, memory and complete contractions, including nonprincipal ones. Z2/T is already in this file and the R11 cluster log. For each other successful T-cert check agreement with the known line (degree can drop on specialization, and an exact contraction need not commute with specialization). For the thick units, D=0 from a verified complete ideal means no generic certificate in that order; a resource limit means unfinished. A product D=1 supplies only T1f, and the remaining p-regularity needs the trace or the other chart comparisons. Intersect alternative tests at their indicated corner localizations. Do not automatically charge every separate D curve. Sweeping vs small residual sets and OOMs after supported alternatives materially change the gate.
+2. ECRIT and EDISC. Compare the tangent-image ideals on the four Bs and four new Bn patches with the scalar factorization. Verify factors against the degree-2128 bound and line controls in evidence_e.txt. Identify shared low-degree components and distinguish closed images from actual fibres. If a patch is unfinished, give a bounded price or explicitly say unknown; the scalar discriminant alone cannot certify an intrinsic branch curve. Be alert to fibre dimension jumps and disappearing sheets. Use the proof and flatness alternative in e.md.
+3. A2FLAT. The M85 k=1 HOLDS line and holdout at 65521, with both Q checks, combine directly with transfer.md and plane T1f D=1. A timeout on reconstruction does not obstruct the method. The redundant k=4 plane modular request can remain cancelled. On the g=6 line, Bs/Bn are already closed by e.md and the three corner charts are closed except one quadratic by gluing.md. These line results are new, internally checked CLAIMs.
+4. Finalize phase 1 after the gate can be decided. Update the per-unit ledger, include the exceptional curve degrees and prices for the special points, the three base strata, and the two outside-R lines. Write result.md with evidence levels, failures, structure and Next steps; sync for review. No phase 2 without the user's go. No separate questions should be opened in this session.
