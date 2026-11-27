@@ -1,0 +1,21 @@
+lam = 3.3453995660, box radius 1.585e-36 on all 706 free coefficients
+own engine, residual at the stored jet: max |R| = 2.197e-58 over 765 equations (0 s)
+Jacobian on the box: 51106 non-zero entries (0 s)
+Jacobian self-check against residual differences (101 columns): 0 mismatches
+scaled float Jacobian: s_680/s_1 = 1.06e-07, s_681/s_1 = 7.79e-17
+parameters: the 26 labels of swarm/X55/review/ref_frozen_ell.json
+rows: 680 of 765 by QR pivoting; square block cond (float, scaled) 1.39e+07
+ball solve of the 680 x 680 block: certified invertible (13 s)
+max radius of the scaled tangent entries: 1.41e-32
+from the definitions: W(0) = [-5.50494497780971 +/- 4.25e-15], det Hess_perp psi = [1.03240990003864 +/- 2.69e-15], Q_xy - Q_yx = [+/- 9.51e-36]
+formula checks: W + 4 (T + u12) = [+/- 3.81e-35], d + (T+u12)(T+u21) + (P+u11)^2 = [+/- 1.67e-35]
+second jet: rows ['u11', 'u21', 'u12'], parameter columns [('u', 1, (5, 1, 2)), ('u', 0, (2, 3, 2)), ('u', 1, (2, 3, 1))], minor [0.659931817608 +/- 3.81e-13]
+  normalised singular values of the 5 x 26 derivative: 2.27e+00 1.04e+00 5.49e-01 9.32e-17 2.97e-17
+  CERTIFIED rank >= 3
+(c, x, W): rows ['W', 'x', 'c'], parameter columns [('u', 1, (2, 3, 1)), ('u', 1, (5, 1, 2)), ('u', 0, (2, 3, 2))], minor [0.189711323537 +/- 3.06e-13]
+  normalised singular values of the 3 x 26 derivative: 1.22e+00 5.79e-01 8.16e-02
+  CERTIFIED (c, x, W) rank 3, hence (c, x~, y~) rank 3 (y = -W/4 at kappa = 1)
+at X55's columns [('u', 1, (5, 1, 2)), ('u', 0, (2, 3, 2)), ('u', 1, (2, 3, 1))]: second-jet minor rows ['u11', 'u21', 'u12'] = [0.65993181760838 +/- 6.41e-16]; (c, x, y) minor = [0.047427830884174 +/- 4.59e-16]
+done (13 s)
+wall 13.49 s
+exit 0

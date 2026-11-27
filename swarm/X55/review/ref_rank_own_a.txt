@@ -1,0 +1,20 @@
+lam = 1.7477236916, box radius 8.792e-39 on all 706 free coefficients
+own engine, residual at the stored jet: max |R| = 1.600e-59 over 765 equations (0 s)
+Jacobian on the box: 51106 non-zero entries (0 s)
+Jacobian self-check against residual differences (101 columns): 0 mismatches
+scaled float Jacobian: s_680/s_1 = 1.11e-08, s_681/s_1 = 1.18e-16
+own parameter choice (last 26 pivots of QR on the scaled Jacobian)
+rows: 680 of 765 by QR pivoting; square block cond (float, scaled) 1.95e+08
+ball solve of the 680 x 680 block: certified invertible (13 s)
+max radius of the scaled tangent entries: 5.39e-32
+from the definitions: W(0) = [-0.456626625918091 +/- 1.84e-16], det Hess_perp psi = [-0.00421647758533734 +/- 4.09e-18], Q_xy - Q_yx = [+/- 5.28e-38]
+formula checks: W + 4 (T + u12) = [+/- 2.12e-37], d + (T+u12)(T+u21) + (P+u11)^2 = [+/- 1.53e-38]
+second jet: rows ['u11', 'u12', 'T'], parameter columns [('chi', (3, 2, 4)), ('u', 1, (4, 0, 3)), ('u', 1, (5, 0, 3))], minor [0.000401218627596 +/- 2.60e-16]
+  normalised singular values of the 5 x 26 derivative: 1.59e+00 5.09e-01 7.01e-03 7.03e-17 1.15e-17
+  CERTIFIED rank >= 3
+(c, x, W): rows ['x', 'W', 'c'], parameter columns [('chi', (3, 2, 4)), ('u', 1, (4, 0, 3)), ('u', 1, (5, 0, 3))], minor [2.02999084626e-8 +/- 2.82e-20]
+  normalised singular values of the 3 x 26 derivative: 1.43e+00 5.45e-01 6.19e-07
+  CERTIFIED (c, x, W) rank 3, hence (c, x~, y~) rank 3 (y = -W/4 at kappa = 1)
+done (13 s)
+wall 13.11 s
+exit 0

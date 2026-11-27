@@ -1,4 +1,4 @@
-Last updated 2026-11-27 14:59 by the referee of X52 (Claude Opus 5.5)
+Last updated 2026-11-27 15:42 by the referee of X55 (Claude Opus 5.5)
 
 # Knowledge base: mathematics (approaches and their limits)
 
@@ -186,9 +186,15 @@ Rewrite an entry when its lesson changes; do not append updates.
   jet and so not (AX)(i); [[2d14d9a0|(AXG_10)]] adds (AX)(i) and the non-invariant jets of symmetric type, which
   Theorem G does not need. Theorem G* with weight 1 needs (A*_L), which contains (AX)(i); with an odd weight
   exp(a x~) its hypothesis has no invariant jet. For arcs only real-analytic curves of jets with strain must be
-  excluded (M37 T.2, M66 Prop. Z): an isolated real stage-10 jet is harmless there.
-- Scope: refuted (AXG'_L) for 3 <= L <= 9 (also for elliptic second jets) and (A*_9) (every real invariant stage-9 jet
-  with s0 != 0 has A = 0, and such jets exist: M32's 55, certified in M56); open (AXG'_10), (AXG_10), (A*_10), the
+  excluded (M37 T.2, M66 Prop. Z): an isolated real stage-10 jet is harmless there. Prop. Z's input is exactly that
+  the second-jet image of the guarded set E_L is finite (Nash cells), and at stage 9 it is not: it has dimension 3 at
+  M36's certified jets, also inside a level set of the first integral c = d^3/W^2. So the curve form gives nothing
+  below stage 10 either, nor does fixing c alone; with M37 Prop. F's four integrals the fibres were 0-dimensional at
+  16 jets (float, untested exactly).
+- Scope: refuted (AXG'_L) for 3 <= L <= 9 (also for elliptic second jets), its curve form
+  [[395fa4f1|(AXG'_9) for curves]] for 3 <= L <= 9 (exact, interval minors of the IFT tangent at M36's two jets, two
+  engines), and (A*_9) (every real invariant stage-9 jet with s0 != 0 has A = 0, and such jets exist: M32's 55,
+  certified in M56); open (AXG'_10), (AXG_10), (A*_10), the
   odd-weight (A^a_10), M37's Prop. F / Cor. F'. Stage 10 on M36's Y': exact only at two points
   ([[cdb49a21|The 6-jets of M36's certified real stage-9 jets do not extend to stage 10 (M66)]]), float elsewhere;
   what blocks more is that the non-invariant real components have no exact or certified description (TS10e did not
@@ -196,7 +202,8 @@ Rewrite an entry when its lesson changes; do not append updates.
   directions, complex pivots, 14 functionals (M66)]]).
 - Evidence: proved (computer-assisted). Source: M32 `theorem.md` Sec. 3 (Remark 2), M36, M37 `result.md`;
   referee_round3 M32, M36, M37 ((a), (c)); `rounds/R8/RESULTS_REVIEW.md` item 10; `swarm/M66/REVIEW.md` (verdicts 6,
-  12, 13); added 2026-11-18 (extraction from rounds 1-7); rewritten 2026-11-22 by the round-9 knowledge review
+  12, 13); `swarm/X55/REVIEW.md` (verdicts 1-2); added 2026-11-18 (extraction from rounds 1-7); rewritten 2026-11-22
+  by the round-9 knowledge review; curve form at stage 9 added 2026-11-27 by the referee of X55
 
 ## The stellarator-symmetric reduction
 
