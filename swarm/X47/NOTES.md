@@ -4,7 +4,7 @@ PAUSED for HREG4FLAT and HWALL2. Piece B closes over Q relative to model J. The 
 
 ## RESUME HERE
 
-Run swarm/sw jobs X47. HREG4FLAT (REQ 06:33) and HWALL2 (REQ 06:37) are the only active requests, with no job IDs received yet at the time of this note. Hold HANN3. The double timeout of the direct h³ colon (7200 s at 1.23 GB on its second run) is archived, but no further quotient of that basis is needed to work on the actual next order.
+Run swarm/sw jobs X47. HREG4FLAT (30695030) and HWALL2 (30695031) are the only active requests. Hold HANN3. The double timeout of the direct h³ colon (7200 s at 1.23 GB on its second run) is archived, but no further quotient of that basis is needed to work on the actual next order.
 
 The simple-root chart has least uniform modular order four. Order three fails on its genuine one-dimensional obstruction, and the second cancellation lowers order-four T1 to H membership modulo H², verified on that full chart. HREG4FLAT targets its exact T2 alone via the 466-element coefficient basis. Accept the conclusion only when the two exact verification tests and the 65521 comparison pass. A stable candidate or matching leading shapes at many primes is intermediate. If it passes, the whole regular h-edge closes, leaving both z pivot walls. A failed run may locate the exact obstruction or suggest a more structural coefficient ideal presentation.
 
