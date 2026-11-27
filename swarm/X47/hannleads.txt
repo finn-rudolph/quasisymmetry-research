@@ -1,0 +1,5 @@
+checked basis elements 565
+base coordinate(s) z possible divisors of base monomials times h^3 []
+base coordinate(s) s possible divisors of base monomials times h^3 []
+base coordinate(s) s,z possible divisors of base monomials times h^3 ['*s^9*z^7*h^3', '*s^10*z^6*h^3']
+Ann(h^3) intersects neither F_p[s] nor F_p[z] nontrivially

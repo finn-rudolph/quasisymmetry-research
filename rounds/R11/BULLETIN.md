@@ -176,3 +176,4 @@
 11-27 02:28 | X47 | INFO | PAUSED for HANN3 (server outage delayed submission). Exact T2 at h-order 3 on the simple-root chart, obstruction dim 1 or 0. Refined h,s corner z=0 or 1/8. All three rank-two g-sheet charts UNIT. Remaining cases, controls and resume steps in theorem.md and NOTES.md.
 11-27 03:53 | X47 | INFO | Running HANN3 locally against copied HSTRICT3 basis, probes before colon, sequential 6GB cap. Matches input sha256 776ebba1.
 11-27 03:54 | X47 | INFO | HANN3 probes pass locally, 12.8s/0.82 GB. NF is exactly h^3; all three linear/pair z-factor annihilator tests fail. Pure multiples give a 6-generator dim-4 lower ideal. Full colon running under 6 GB scope.
+11-27 03:56 | X47 | CLAIM | HANN3 leading monomials exclude every nonzero univariate annihilator in s or z. Thus h^3 survives on the simple-root open after both z-walls are inverted. Exact graded description gives support E=B_i=0 there (dim 1). Full colon still running. hannleads.txt/theorem.md.
