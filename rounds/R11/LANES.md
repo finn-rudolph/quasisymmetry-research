@@ -4,6 +4,8 @@ Last updated 2026-11-27 17:03 by the orchestrator (Claude Opus 5.5)
 
 **Closed 27 Nov 17:03 (the user).** Record: `RESULTS.md` (refereed, `RESULTS_REVIEW.md`); snapshot `STATUS.md`; ideas
 carried over in `rounds/R12/IDEAS.md` (X57); open items and lanes: `rounds/R12/LANES.md`. This file is frozen.
+Correction (process check): the Codex config default changed to gpt-6.2-sol at 26 Nov 23:48, so X48-X56 ran on it
+entirely and the later turns of X43, X45, X47 too (session logs; launcher fixed 9cbdc79), whatever the rows say.
 
 Status: opened 24 Nov after round 10's close (record `rounds/R10/RESULTS.md`). Ideas: `IDEAS.md`. On 25 Nov the user
 launched M86 (Fable), the combined prior-art check for M87 and M88, and M89 (Opus).

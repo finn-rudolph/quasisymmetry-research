@@ -1,4 +1,4 @@
-Last updated 2026-11-27 16:40 by the knowledge cleanup agent of round 11's close (Claude Opus 5.5): (AX)(i) statement and closing paragraph; superseded links; K93 pointers
+Last updated 2026-11-27 17:10 by the orchestrator (Claude Opus 5.5): the model of R11's Codex lanes
 
 # Knowledge base: ledger of attempts per open statement
 
@@ -132,7 +132,7 @@ form: (AX)(i) replaced by pi(E_T(R))]]).
   H is not in the ramification locus (18 points mod 53); Z's container is E_T ([[dd5bb762|Support of (AX)(i) at stage 10
   is E_T (M40 Theorem 2)]]), not a locus of the cover. Scope: CORE10's stage-9 cover; samples at six primes. K54;
   `swarm/M68/PRIOR_ART.md`, `swarm/M68/REVIEW.md`.
-- X54 (round 11, Astra/Codex; review of the computational inferences, the user's request; toys only): the premise
+- X54 (round 11, Codex, gpt-6.2-sol; review of the computational inferences, the user's request; toys only): the premise
   "generic degree 536" of the stage-9 cover. Stopped: the degree upper bound over Q(h0, g0, s0) is on record nowhere
   (M31's slices are mod 65521; M42 named the lemma and left it; M43's (b9) unproved); every specialisation gives
   only >= 536; a Hensel argument proves S_536 given the bound. Scope: 13abce5a only. `swarm/X54/gaps.md` Sec. 1,
@@ -381,7 +381,7 @@ form: (AX)(i) replaced by pi(E_T(R))]]).
   weights. nr2 k 3's plane at zg^4 then took 1.6x less CPU and half the memory of the plain one (30658145, job log).
   Stopped: deliverables met; calibration only, nothing decided. Scope: costs on lines, single runs. Left: the g0 edge
   at zg^4 above 128G (R11 I100), CALM93, CALX43, the s0 and ni3 plane pairs. K70; `swarm/M105/result.md`, `REVIEW.md`.
-- X45 (round 11, Astra/Codex; exploration; R11 I98 with I83, I99): M93's lift of W11ALL at 65521, the g0-edge by a
+- X45 (round 11, Codex, Astra then gpt-6.2-sol; exploration; R11 I98 with I83, I99): M93's lift of W11ALL at 65521, the g0-edge by a
   pointwise valuation argument in M40's model. Outcome: the bounded-stratum lemma without (N), at one place
   ([[00066630|Valuation lemma at the g0-edge of W11ALL above 65521: bounded low jet (X45)]], ACCEPTED as an
   implication); residue units at 65521 for kappa_6 a unit (WALLPK), kappa_6 in m with W2 a unit (KU, KP) and the
@@ -392,7 +392,7 @@ form: (AX)(i) replaced by pi(E_T(R))]]).
   = h^3 s, so no residue unit closes it; R11 I105) and the single e5_1 pole (I104); FIBRE (branch count) out of memory
   at 58 GB. Scope: one prime, M40's coordinates (not M93's M60-core charts). K93, K45; `swarm/X45/result.md`,
   `REVIEW.md`.
-- X48 (round 11, Astra/Codex; structural; R11 I105, I104): X45's two residual strata of the g0-edge at 65521, one order
+- X48 (round 11, Codex, gpt-6.2-sol; structural; R11 I105, I104): X45's two residual strata of the g0-edge at 65521, one order
   past the residue. Outcome: kappa_6 = W2 = 0 closed by an exact residue graph, an exact first-order identity and
   order-two obstructions mod p (Z2PLANE 51 GB; walls, rank divisor, K0 by a common linear row and a binary pencil, its
   16 zeros over h^2 = -1 by a twice-normalized Hensel chart; vertical graphs by transverse tests); the single e5_1 pole
@@ -402,7 +402,7 @@ form: (AX)(i) replaced by pi(E_T(R))]]).
   stop criterion met; the direct A1 wall plane out of memory at 64 GB (closed after the sign descent u = h^2). Left to
   X51: kappa_6 in m with a pole and the rest (R11 I108). Scope: one prime, M40's coordinates. K93;
   `swarm/X48/result.md`, `REVIEW.md`.
-- X51 (round 11, Astra/Codex; structural; R11 I108): the rest of W11ALL's g0-edge at 65521 and its transfer into M93's
+- X51 (round 11, Codex, gpt-6.2-sol; structural; R11 I108): the rest of W11ALL's g0-edge at 65521 and its transfer into M93's
   lift. Outcome: an exact triangular map between M60's and M40's cores ([[734d261f|Triangular dictionary between M60's
   core and M40's EC9 core (X51)]]), so M93's finite g0-edge is M40's "h, s units, core integral"; its last stratum A
   (kappa_6 in m with an e5_1 pole) closed in the integral pole chart t = 1/e5_1, Z = g e5_1 by residue units and X48's
@@ -414,7 +414,7 @@ form: (AX)(i) replaced by pi(E_T(R))]]).
   B, C2b; C1's rank-13 locus, where F4's slope is 7680 s l - 1440 s g against h T; C2a; s0 in m; parameter infinity); D3
   priced them (no leading-order exclusion at the samples). Scope: one prime. K93, K57; `swarm/X51/result.md`,
   `REVIEW.md`.
-- X52 (round 11, Astra/Codex; structural review of why stage 10 works, the user's request; no runs): one transfer
+- X52 (round 11, Codex, gpt-6.2-sol; structural review of why stage 10 works, the user's request; no runs): one transfer
   lambda: coker A -> coker C, lambda(o) = S v, behind the stratified Cramer rules, with rank dim coker C - dim coker
   C_8 ([[684e7444|Stage-10 transfer at invariant stage-9 jets: lambda(o) = S v, image ker(Q_9 -> coker C_8) (X52)]],
   ACCEPTED; standard linear algebra on M96's identities); a 13-column Schur chart at the wall g = 0 (a shorter proof
@@ -641,7 +641,7 @@ Statement: [[ea4faafd|(AX0)(i)]]; [[881d8f5d|Theorem A0]] needs it. (AX0) as M34
 - Referee of M106 (26 Nov): reran all four decisive charts on the committed qslib (hashes and F4 counts identical), and
   chart AN again with an own Kummer writer and msolve run directly; reran h = 0 at 65519 (`[1]` in 26 s); the stage-9
   volume control (must be non-unit) unfinished at 2.6 GB in both forms. `swarm/M106/REVIEW.md` verdicts 1-7.
-- X47 (round 11, target lane, Astra, R11 I101; brief of the prior-art check M107): over Q in model J.
+- X47 (round 11, target lane, Codex, Astra then gpt-6.2-sol, R11 I101; brief of the prior-art check M107): over Q in model J.
   Piece B (h = 0): guard equation, z-pivots and the sign parity t = s^2 reduce M48's native core to the z-line; two
   K65 certificates (BPLANE, 192 primes, 5 min) and an exact gcd of six linear factors, each fibre closed over Q:
   proved ([[23824c47|(AX0)(i) on h = 0 over Q (X47)]]). Piece A (h s g_1 != 0): a Cramer circuit for g_1^2 (1769-square
@@ -655,7 +655,7 @@ Statement: [[ea4faafd|(AX0)(i)]]; [[881d8f5d|Theorem A0]] needs it. (AX0) as M34
   strict chart (HSTRICT3: normal form h^3), the h^3 colon (timeouts at 1200 s and 7200 s), HREG4FLAT (466-element
   reconstruction, no candidate at 7936 bits), HWALL2's z = 1/24 input (misguarded by a shadowing loop). All checks
   rerun by the referee. K67, K84, K93; `swarm/X47/result.md`, `theorem.md`, `swarm/X47/REVIEW.md`.
-- X49 (round 11, gated structural lane, Astra, R11 I107; brief of its prior-art check; two turns): the lift's open
+- X49 (round 11, gated structural lane, Codex, gpt-6.2-sol, R11 I107; brief of its prior-art check; two turns): the lift's open
   strata at 65521. (h, s) corner in M48's raw coordinates: level-8 quotient coordinates (the planned s = 0 graph fails
   on k8v1 != 0), then guarded projections P_L (levels >= L eliminated by monomial pivots) and chains of graph
   comparisons close raw levels 3-6 integral with any higher poles and a single k4v0 pole of any order
@@ -671,18 +671,18 @@ Statement: [[ea4faafd|(AX0)(i)]]; [[881d8f5d|Theorem A0]] needs it. (AX0) as M34
   the z-unit residues located; no T2, nothing closed there. Scope: one prime, raw coordinates of model J; the other
   guard corners, parameter poles and mixed infinity with a non-unit parameter untouched. K93; `swarm/X49/result_1.md`,
   `result.md`, `earlier.md`, `theorem.md`, `swarm/X49/REVIEW.md`, `REVIEW_2.md`.
-- X50 (round 11, structural lane, Astra/Codex, the user's request): one principle behind the lift at one prime
+- X50 (round 11, structural lane, Codex, gpt-6.2-sol, the user's request): one principle behind the lift at one prime
   (M83-M86, X45, X47, X48). Outcome: the exact local condition, q off V(I : (p theta)^oo), with its number-field
   converse ([[029cccaf|Valuative lift criterion: characteristic-0 centres above p are the points of V(I : (p theta)^oo)
   (X50)]], ACCEPTED, textbook algebra). The other outcomes are the sharp (T2) test, the order-two coefficient formula,
   the divided-minor common-row lemma, a shorter proof of M85's Lemma E, and a decision procedure for X48's and X49's
   strata (consistent with both lanes). Stopped: deliverables met, no runs. Scope: method only, no stratum closed.
   `swarm/X50/principle.md`, `procedure.md`, `swarm/X50/REVIEW.md` (verdicts 1-18).
-- X53 (round 11, review lane, Astra/Codex, the user's request): the backbone of the main implications. For (AX0)(i):
+- X53 (round 11, review lane, Codex, gpt-6.2-sol, the user's request): the backbone of the main implications. For (AX0)(i):
   at a strict-extremum (nested) axis a simple zero forces h != s (rank-one Hessian), so the physical Theorem A0 needs
   (i) only on real h != s, with a C^1 witness. Stopped: review done, no runs. Scope: no open case decided (D(h, s) is
   not expanded; R11 I109). `swarm/X53/backbone.md` Sec. 4, `swarm/X53/REVIEW.md` verdicts 3, 5.
-- X56 (round 11, prior-art check of R11 I112, Astra/Codex; no lane, the user): a Cramer circuit of the raw rows
+- X56 (round 11, prior-art check of R11 I112, Codex, gpt-6.2-sol; no lane, the user): a Cramer circuit of the raw rows
   with h, s as coefficients for a target s^m g_1^k, whose det would be a unit at the corner. Outcome: impossible as
   posed: s^m cancels in Cramer's rule, so det g_1^k lies in the ideal, and the exact s = 0 graph (all h) forces s | det
   for every support ([[c1729b41|The s = 0 graph forces s into every (AX0)(i) Cramer determinant (X56)]], proved; the
