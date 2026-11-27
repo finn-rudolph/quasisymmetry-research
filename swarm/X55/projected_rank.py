@@ -1,5 +1,5 @@
-# Last updated 2026-11-27 15:06 by X55
-"""Certify a rank-three minor of the second-jet map at an M36 stage-9 zero."""
+# Last updated 2026-11-27 15:09 by X55
+"""Certify rank-three projections at an M36 stage-9 zero."""
 
 import runpy
 import sys
@@ -17,6 +17,14 @@ def infinity_norm_upper(matrix):
     )
 
 
+def choose_minor(matrix):
+    # Floating-point pivoting selects the minor. Arb decides its sign.
+    midpoint = np.array([[float(entry.mid()) for entry in row] for row in matrix])
+    rows = qr(midpoint.T, pivoting=True)[2][:3]
+    columns = qr(midpoint[rows], pivoting=True)[2][:3]
+    return rows, columns, arb_mat([[matrix[i][j] for j in columns] for i in rows]).det()
+
+
 def main():
     m36 = Path(__file__).resolve().parents[1] / "M36"
     sys.path.insert(0, str(m36))
@@ -28,7 +36,7 @@ def main():
     # The IFT uses the square block in the original Krawczyk certificate.
     # Use the same row and column scalings for the separate parameter block.
     frozen = sorted(set(cert["free"]) - set(cert["cols"]))
-    scales = dict(zip(cert["free"], map(lambda value: arb(float(value)), cert["csc"])))
+    scales = {index: arb(float(scale)) for index, scale in zip(cert["free"], cert["csc"])}
     size = len(cert["cols"])
     _, derivatives = cert["G_and_DG"](cert["Xbox"], frozen, arb(0))
     parameter_block = arb_mat(size, len(frozen))
@@ -64,11 +72,7 @@ def main():
             entries = [arb(int(index == parameter)) for parameter in frozen]
         projected.append([entry * scales[index] * multiplier for entry in entries])
 
-    # Floating-point pivoting only selects the minor. Arb decides its sign.
-    midpoint = np.array([[float(entry.mid()) for entry in row] for row in projected])
-    rows = qr(midpoint.T, pivoting=True)[2][:3]
-    columns = qr(midpoint[rows], pivoting=True)[2][:3]
-    minor = arb_mat([[projected[i][j] for j in columns] for i in rows]).det()
+    rows, columns, minor = choose_minor(projected)
     print("projection rows:", [coordinates[i][0] for i in rows])
     print("frozen coefficient indices:", [int(frozen[j]) for j in columns])
     print("scaled Jacobian defect bound:", norm.str(8))
@@ -77,6 +81,30 @@ def main():
         print("INCONCLUSIVE: the minor enclosure contains zero")
         return 3
     print("CERTIFIED: second-jet projection rank is at least 3")
+
+    # Normal form: x = P + u11, y = T + u12, W = -4 y,
+    # d = -y (T + u21) - x^2, c = d^3 / W^2. Since c != 0, use
+    # dc/c = 3 dd/d - 2 dy/y for the first row.
+    x = cert["P"] + cert["u11"]
+    y = cert["T"] + cert["u12"]
+    transverse = cert["T"] + cert["u21"]
+    det_q = cert["detQ"]
+    conserved = det_q**3 / (16 * y**2)
+    invariant_projection = [[], [], []]
+    for dp, dt, du11, du12, du21 in zip(*projected):
+        dx = dp + du11
+        dy = dt + du12
+        dd = -dy * transverse - y * (dt + du21) - 2 * x * dx
+        dc = conserved * (3 * dd / det_q - 2 * dy / y)
+        for row, derivative in zip(invariant_projection, (dc, dx, dy)):
+            row.append(derivative)
+    _, columns, minor = choose_minor(invariant_projection)
+    print("frozen coefficient indices:", [int(frozen[j]) for j in columns])
+    print("(c, x, y) derivative minor (row order selected by pivoting):", minor.str(14))
+    if not abs(minor) > 0:
+        print("INCONCLUSIVE: the invariant projection minor enclosure contains zero")
+        return 3
+    print("CERTIFIED: (c, x, y) projection has rank 3")
     return 0
 
 

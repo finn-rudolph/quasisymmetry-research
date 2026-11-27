@@ -1,5 +1,9 @@
+Last updated 2026-11-27 15:09 by X55
+
++ for jet in a ell
++ swarm/sw run X55 swarm/X55/projected_rank.py swarm/M36/runs/real_jet9_a.json
 row bases: 624 equations (all Laplace rows included; exact ranks per level = #unknowns - (n+5); level 2: 13 - 5)
-float: |G| = 4.10e-13, DG is 680 x 706, singular values: s_680/s_1 = 6.8e-10, s_681/s_1 = 0.0e+00 (0 s)
+float: |G| = 4.10e-13, DG is 680 x 706, singular values: s_680/s_1 = 6.8e-10, s_681/s_1 = 0.0e+00 (1 s)
 square block: cond 2.35e+09
 ball arithmetic: max |G(z0)| (scaled) <= [3.5154e-60 +/- 4.29e-65] (1 s)
 Krawczyk: ||I - Y DG(Z)||_inf <= [5.8872e-7 +/- 3.77e-12], max |K(Z) - z0| <= [5.8872e-47 +/- 3.08e-52], box radius 1.0e-40 (scaled units)
@@ -13,6 +17,11 @@ frozen coefficient indices: [520, 189, 513]
 scaled Jacobian defect bound: [5.8871624e-7 +/- 2.11e-15]
 second-jet derivative minor: [-0.000377200073 +/- 4.06e-13]
 CERTIFIED: second-jet projection rank is at least 3
+frozen coefficient indices: [520, 189, 513]
+(c, x, y) derivative minor (row order selected by pivoting): [-4.7711687e-9 +/- 5.30e-17]
+CERTIFIED: (c, x, y) projection has rank 3
++ for jet in a ell
++ swarm/sw run X55 swarm/X55/projected_rank.py swarm/M36/runs/real_jet9_ell.json
 row bases: 624 equations (all Laplace rows included; exact ranks per level = #unknowns - (n+5); level 2: 13 - 5)
 float: |G| = 3.55e-15, DG is 680 x 706, singular values: s_680/s_1 = 7.1e-09, s_681/s_1 = 0.0e+00 (0 s)
 square block: cond 2.42e+08
@@ -28,3 +37,6 @@ frozen coefficient indices: [512, 320, 451]
 scaled Jacobian defect bound: [1.6659033e-8 +/- 2.71e-16]
 second-jet derivative minor: [0.65993181760838 +/- 5.94e-15]
 CERTIFIED: second-jet projection rank is at least 3
+frozen coefficient indices: [512, 451, 320]
+(c, x, y) derivative minor (row order selected by pivoting): [-0.04742783088417 +/- 4.64e-15]
+CERTIFIED: (c, x, y) projection has rank 3
