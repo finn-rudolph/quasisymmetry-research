@@ -1,4 +1,4 @@
-Last updated 2026-11-27 16:07 by the referee of X51 (Claude Opus 5.5)
+Last updated 2026-11-27 16:22 by the referee of X56 (Claude Opus 5.5)
 
 # Knowledge base: ledger of attempts per open statement
 
@@ -679,10 +679,20 @@ Statement: [[ea4faafd|(AX0)(i)]]; [[881d8f5d|Theorem A0]] needs it. (AX0) as M34
   at a strict-extremum (nested) axis a simple zero forces h != s (rank-one Hessian), so the physical Theorem A0 needs
   (i) only on real h != s, with a C^1 witness. Stopped: review done, no runs. Scope: no open case decided (D(h, s) is
   not expanded; R11 I109). `swarm/X53/backbone.md` Sec. 4, `swarm/X53/REVIEW.md` verdicts 3, 5.
+- X56 (round 11, prior-art check of R11 I112, Astra/Codex; no lane, the user): a Cramer circuit of the raw rows
+  with h, s as coefficients for a target s^m g_1^k, whose det would be a unit at the corner. Outcome: impossible as
+  posed: s^m cancels in Cramer's rule, so det g_1^k lies in the ideal, and the exact s = 0 graph (all h) forces s | det
+  for every support ([[c1729b41|The s = 0 graph forces s into every (AX0)(i) Cramer determinant (X56)]], proved; the
+  corner Jacobian rank 16 along the graph also over Q). A standard basis modulo (h, s)^3 did not finish in 220 s.
+  Held, not launched: a guard-cleared corner certificate u(h, s)(h s g_1)^N in I with u(0, 0) != 0 (strip certified
+  h^a s^b from a raw det, or guard-divided columns); first test if reopened: on one raw circuit mod p, orders on lines
+  s = c, h = c and through the origin (u(0, 0) != 0 iff the origin order is a + b); heuristic odds 10-20 %; Theorem
+  A0 stays low-odds even then. `swarm/X56/PRIOR_ART.md`, `MISSION.md`, `swarm/X56/REVIEW.md` verdicts 1-9.
 - Over Q: what is left is piece A over the curve D(h, s) = 0 (X47). Both routes stop at the corner h = s = 0: more
   Cramer circuits (R11 I106) are walled there (every det vanishes to high order at the corner, M108), and the lift at
-  65521 (R11 I107) stopped there (X49: no step for several unbounded raw directions). A new idea is needed (R11 I112:
-  a corner-adapted raw certificate; `swarm/X49/REVIEW_2.md`, "Stopping").
+  65521 (R11 I107) stopped there (X49: no step for several unbounded raw directions). A raw circuit cannot be a unit
+  there either (X56): what is open is a guard-cleared corner certificate (held, `swarm/X56/MISSION.md`) or another
+  idea. The certificate exists if piece A holds (1 is then in (I : (h s g_1)^oo)); its size is the question.
 
 ## (AX_p), pressure, stage 10-11, parameters (h^, g0, c0, p0) and s0
 

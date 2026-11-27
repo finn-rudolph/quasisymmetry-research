@@ -1,4 +1,4 @@
-Last updated 2026-11-27 16:08 by the referee of X51 (Claude Opus 5.5): I98, I100, I108
+Last updated 2026-11-27 16:22 by the referee of X56 (Claude Opus 5.5): I112
 
 # Round 11: ideas and unexplained regularities
 
@@ -470,8 +470,14 @@ I71 are open ends of a round-10 referee that had no entry. New ideas start at I7
   circuit's determinant mod p on two lines through the origin, (h, s) = (lambda a, lambda b), at a few lambda: its
   lambda-order at 0 against the order forced by s (heuristic; an hour or two locally). K23 warns that raw-size
   certificates may be large.
-- State: open (27 Nov, from X49's continuation review). Prior-art check X56 launched 27 Nov (the user; Astra for the
-  check and the lane).
+- State: **did not work as posed** (X56's prior-art check, 27 Nov, refereed; no lane, the user's decision). Cramer's
+  rule cancels the target's s^m, so det g_1^k lies in the ideal, and the exact s = 0 graph (all h) forces s | det for
+  every support (c1729b41, proved): no circuit determinant is a unit at the corner. Open and held: the guard-stripped
+  reading, det = h^a s^b u with u(0, 0) != 0, or guard-divided columns (`swarm/X56/MISSION.md`; heuristic 10-20 %).
+  First test if reopened: one raw circuit mod p (point-lift support at h = 3), the det's orders on lines s = c,
+  h = c and through the origin; u(0, 0) != 0 iff the origin order is a + b (cost unmeasured for the raw rows).
+  Such a certificate exists if piece A holds; its size is the question. `swarm/X56/PRIOR_ART.md`,
+  `swarm/X56/REVIEW.md` (verdicts 3, 6, Errors 1-2).
 
 ### I114. The generic degree of (i)'s stage-9 cover: an upper bound 536 (source: `swarm/X54/gaps.md` Sec. 1; `swarm/X54/REVIEW.md` verdict 2)
 

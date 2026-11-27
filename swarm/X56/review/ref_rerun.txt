@@ -1,0 +1,21 @@
+Last updated 2026-11-27 16:19 by the referee of X56 (Claude Opus 5.5)
+
+Rerun of the check's graph test on the shared tree at HEAD 44be811 (swarm/M48, swarm/X29, qslib and swarm/X56/prior unchanged since the check's commit a535ed8), started 16:00:28:
+Command: SW_TIMEOUT=140 swarm/sw run X56 swarm/X56/prior/corner_probe.py
+
+Constant-pivot quotient: 74 rows 40027 terms
+Q graph identity: every row vanishes for arbitrary h, g1 and k4v0..k7v0
+Q corner control: h=s=0, g1=1, k3v0=-1/12, all other coordinates zero
+Q sample normal rank: 16 of 16
+Normal pivots with g1 inverted: 14 remaining columns: 2
+Nonzero maximal minors: 629
+Jacobian minor ideal, char 0 OK; script sha256 0d7cd1ed8161f1a1; Singular 4.4.1 /usr/bin/Singular; 0.4 s; peak 0.11 GB
+unit after inverting g1: 1
+Jacobian minor ideal, char 65521 OK; script sha256 057f8f97676a4a6a; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.11 GB
+unit after inverting g1: 1
+Jacobian minor ideal, char 65519 OK; script sha256 f4d14e7f58ad5cd9; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.11 GB
+unit after inverting g1: 1
+
+real	0m5.915s
+user	0m5.:00s
+sys	0m0.104s

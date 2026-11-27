@@ -1,4 +1,4 @@
-Last updated 2026-11-27 16:07 by the referee of X51 (Claude Opus 5.5): K84, K57 (X51)
+Last updated 2026-11-27 16:22 by the referee of X56 (Claude Opus 5.5): K67 (X56)
 
 # Knowledge base: index (read by every agent at start)
 
@@ -327,7 +327,8 @@ superseded them, the commit that still holds the text); every index line states 
   resultants + a fibre bound + F4 on the residual curve (X38, (AX)(i) on h0 = 3, ~100 core-h); three parameters:
   no complete method over Q; mod p one weighted-F4 run decided (i) at stage 11 (M88, K63). A plane may reduce to a
   line (X47: (AX0)(i) on h = 0 by two K65 certificates); a Cramer circuit with exact left relations confines
-  (AX0)(i) to a curve D(h, s) = 0 (X47).
+  (AX0)(i) to a curve D(h, s) = 0 (X47); its det vanishes on every zero family with g_1 != 0 (a parameter power in
+  the target cancels): at (AX0)(i)'s corner s divides every det, strip h^a s^b first (X56, proved).
 - K70 [msolve][GB] Weighted F4 by Kummer substitution (sound for any variable, guards included): decided planes DRL
   could not ((ii-a)'s chart AN, Z_0), W11ALL and (AX0)(i)'s chart AN (three parameters; the latter in 3.5 min locally,
   M106). Weight the guard variables too: on three planes a guard weight g of 2-4 cut memory 1.4-15x and CPU 1.8-20x,

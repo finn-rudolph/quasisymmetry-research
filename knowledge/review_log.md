@@ -1,4 +1,4 @@
-Last updated 2026-11-27 16:07 by the referee of X51 (Claude Opus 5.5)
+Last updated 2026-11-27 16:22 by the referee of X56 (Claude Opus 5.5)
 
 # Knowledge reviews
 
@@ -992,3 +992,15 @@ By the referee of X51 (the g0-edge of W11ALL's lift at 65521: the core map, stra
 
 Checked against sources: M64 Sec. 1.2's line dictionary is a top-order derivation and e78f3c05 covers the 2-jet only;
 the 3-jet identity behind ni3 = -e4_2 is now checked on qexp's slaved field (`swarm/X51/review/ref_u3jet_L7.txt`).
+
+## Referee of X56 (27 Nov)
+
+By the referee of X56 (prior-art check of R11 I112, no lane; `swarm/X56/REVIEW.md`).
+
+| Entry | File | Action | Reason |
+|---|---|---|---|
+| K67 | M | Cramer-circuit bullet: what a circuit cannot do (det in (I : g_1^oo) ∩ Q[h, s]; s forced at (AX0)(i)'s corner); evidence; index line | verdicts 2-4 |
+| attempts.md | A | (AX0)(i): new line for X56; the closing paragraph rewritten (I112 dead as posed, the held certificate) | verdicts 3, 6, 9 |
+
+Checked against sources: X56's citations of M108 Sec. 3 (C_V, C_13, s = -h, deg >= 2600) and R11 U46 match; M108's
+check is unrefereed. The s = 0 graph was already exact (X49 REVIEW verdict 2); the corner Jacobian over Q is new.

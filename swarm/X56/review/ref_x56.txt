@@ -1,0 +1,87 @@
+Last updated 2026-11-27 16:19 by the referee of X56 (Claude Opus 5.5)
+
+Command: SW_TIMEOUT=900 swarm/sw run X56 swarm/X56/review/ref_x56.py --jac   (started 16:09:27, cores 4-7)
+
+exporter: j48.build_raw(10, sym, sym, 0); j48 sha256 742aca659c1bfe72
+raw rows: 76 terms: 43725 coordinates: 25
+names: h s g1 k3v0 k3v1 k3v3 k4v0 k4v1 k4v2 k4v4 k5v0 k5v1 k5v2 k5v4 k6v0 k6v1 k6v2 k6v5 k7v0 k7v1 k7v2 k7v5 k8v0 k8v1 k8v6
+RAW GRAPH OK: all 76 raw rows vanish identically on s = 0, k3v0 = -g1/12 - h^3/3, k8v0 free, other raw unknowns 0 (h, g1, k4v0..k8v0 symbolic); 2609 surviving terms summed
+fault injection k8v1 = 1      : 6 rows nonzero (first [52, 53, 56, 67, 68, 71])
+fault injection k3v0 + 1/1000 : 76 rows nonzero (first [0, 1, 2, 3, 4, 5])
+fault injection s = t         : 76 rows nonzero (first [0, 1, 2, 3, 4, 5])
+rows with constant Y coefficient (T-free): [56, 71] ; constant T coefficient (Y-free): [54, 57, 69, 72]
+own quotient: pivots rows 56 54 -> 74 nonzero rows
+normals (16): s k3v0 k3v1 k3v3 k4v1 k4v2 k4v4 k5v1 k5v2 k5v4 k6v1 k6v2 k6v5 k7v1 k7v2 k7v5
+own quotient: graph identity OK on all 74 rows
+Jacobian 74 x 16 at the corner fibre; entries involve ['g1', 'k4v0', 'k5v0', 'k6v0', 'k7v0']
+kernel equations: 70
+kernel chart v_s = 1: UNIT; lint ok; UNIT (g2, 1 elements); input sha256 d75ae074a0e2f60e; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.39 GB
+    mod 65521: UNIT; UNIT (g2, 1 elements); input sha256 cae1a0f8cd73ace9; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.39 GB
+    mod 65519: UNIT; UNIT (g2, 1 elements); input sha256 14bf5bc2222c5773; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.39 GB
+    Singular over Q: UNIT; OK; script sha256 59aa52a888c1a31d; Singular 4.4.1 /usr/bin/Singular; 0.4 s; peak 0.39 GB
+kernel chart v_k3v0 = 1: UNIT; lint ok; UNIT (g2, 1 elements); input sha256 416c7b2dcce77120; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.39 GB
+    mod 65521: UNIT; UNIT (g2, 1 elements); input sha256 f759b3b8e4fe6829; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.39 GB
+    mod 65519: UNIT; UNIT (g2, 1 elements); input sha256 2ed533af6ac214cb; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.39 GB
+    Singular over Q: UNIT; OK; script sha256 3c079bef265fcd0a; Singular 4.4.1 /usr/bin/Singular; 20.0 s; peak 0.39 GB
+kernel chart v_k3v1 = 1: UNIT; lint ok; UNIT (g2, 1 elements); input sha256 5d8e7824535e4767; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.39 GB
+    mod 65521: UNIT; UNIT (g2, 1 elements); input sha256 ae11f238441fedf4; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.39 GB
+    mod 65519: UNIT; UNIT (g2, 1 elements); input sha256 4faadba6ce920bcf; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.39 GB
+    Singular over Q: UNIT; OK; script sha256 d6e9343e9ec06b21; Singular 4.4.1 /usr/bin/Singular; 2.7 s; peak 0.39 GB
+kernel chart v_k3v3 = 1: UNIT; lint ok; UNIT (g2, 1 elements); input sha256 76f247de162616d0; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.39 GB
+    mod 65521: UNIT; UNIT (g2, 1 elements); input sha256 dd1971bd52896ad4; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.39 GB
+    mod 65519: UNIT; UNIT (g2, 1 elements); input sha256 2f54b20489c23135; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.39 GB
+    Singular over Q: UNIT; OK; script sha256 241b52c66b00c3c7; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.39 GB
+kernel chart v_k4v1 = 1: UNIT; lint ok; UNIT (g2, 1 elements); input sha256 dc3473823ff1ef6d; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.39 GB
+    mod 65521: UNIT; UNIT (g2, 1 elements); input sha256 336bfb67282b40b5; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.39 GB
+    mod 65519: UNIT; UNIT (g2, 1 elements); input sha256 096ae19324258ee8; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.39 GB
+    Singular over Q: UNIT; OK; script sha256 d1f56c8c265d3163; Singular 4.4.1 /usr/bin/Singular; 0.3 s; peak 0.39 GB
+kernel chart v_k4v2 = 1: UNIT; lint ok; UNIT (g2, 1 elements); input sha256 b2696a640bbdb5b2; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.39 GB
+    mod 65521: UNIT; UNIT (g2, 1 elements); input sha256 d414a21ee582f48f; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.39 GB
+    mod 65519: UNIT; UNIT (g2, 1 elements); input sha256 6ff6b50d1ebccda1; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.39 GB
+    Singular over Q: UNIT; OK; script sha256 9685f4e1ae44ea5f; Singular 4.4.1 /usr/bin/Singular; 5.9 s; peak 0.39 GB
+kernel chart v_k4v4 = 1: UNIT; lint ok; UNIT (g2, 1 elements); input sha256 45b08b9e758356bb; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.39 GB
+    mod 65521: UNIT; UNIT (g2, 1 elements); input sha256 4c70cd8d90a2f2e4; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.39 GB
+    mod 65519: UNIT; UNIT (g2, 1 elements); input sha256 2c363c60e72d4b99; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.39 GB
+    Singular over Q: UNIT; OK; script sha256 d12370d8b76c4f6b; Singular 4.4.1 /usr/bin/Singular; 1.5 s; peak 0.39 GB
+kernel chart v_k5v1 = 1: UNIT; lint ok; UNIT (g2, 1 elements); input sha256 0f58d7543343c8c1; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.39 GB
+    mod 65521: UNIT; UNIT (g2, 1 elements); input sha256 34a3f7f53381c46b; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.39 GB
+    mod 65519: UNIT; UNIT (g2, 1 elements); input sha256 1115bd815f554fb7; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.39 GB
+    Singular over Q: UNIT; OK; script sha256 89efb6ff6eb1131d; Singular 4.4.1 /usr/bin/Singular; 102.4 s; peak 0.39 GB
+kernel chart v_k5v2 = 1: UNIT; lint ok; UNIT (g2, 1 elements); input sha256 aadae7c40fd9133a; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.39 GB
+    mod 65521: UNIT; UNIT (g2, 1 elements); input sha256 094730be6f2f504b; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.39 GB
+    mod 65519: UNIT; UNIT (g2, 1 elements); input sha256 42ac10f87fd57c0a; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.39 GB
+    Singular over Q: UNIT; OK; script sha256 60c4c2b9d70ac398; Singular 4.4.1 /usr/bin/Singular; 47.9 s; peak 0.39 GB
+kernel chart v_k5v4 = 1: UNIT; lint ok; UNIT (g2, 1 elements); input sha256 7c2b228777a4f99d; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.39 GB
+    mod 65521: UNIT; UNIT (g2, 1 elements); input sha256 d0f2ae9c270cff07; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.39 GB
+    mod 65519: UNIT; UNIT (g2, 1 elements); input sha256 41516470d3514aaf; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.39 GB
+    Singular over Q: UNIT; OK; script sha256 df9c054d501ab3fe; Singular 4.4.1 /usr/bin/Singular; 1.2 s; peak 0.39 GB
+kernel chart v_k6v1 = 1: UNIT; lint ok; UNIT (g2, 1 elements); input sha256 dba32961435769ed; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.39 GB
+    mod 65521: UNIT; UNIT (g2, 1 elements); input sha256 b5363c7b71d946bb; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.39 GB
+    mod 65519: UNIT; UNIT (g2, 1 elements); input sha256 a75952408bc8da1c; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.39 GB
+    Singular over Q: UNIT; OK; script sha256 8d6f726ac6a21235; Singular 4.4.1 /usr/bin/Singular; 14.8 s; peak 0.39 GB
+kernel chart v_k6v2 = 1: UNIT; lint ok; UNIT (g2, 1 elements); input sha256 7aa3706a3f6b9207; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.1 s; peak 0.39 GB
+    mod 65521: UNIT; UNIT (g2, 1 elements); input sha256 d2c26b6df9b071d5; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.39 GB
+    mod 65519: UNIT; UNIT (g2, 1 elements); input sha256 47b53c1ab837bb40; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.39 GB
+    Singular over Q: UNIT; OK; script sha256 7611f97fa6fa158c; Singular 4.4.1 /usr/bin/Singular; 120.6 s; peak 0.39 GB
+kernel chart v_k6v5 = 1: UNIT; lint ok; UNIT (g2, 1 elements); input sha256 be47ad6a06b1d411; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.39 GB
+    mod 65521: UNIT; UNIT (g2, 1 elements); input sha256 b3c4c1833728b319; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.39 GB
+    mod 65519: UNIT; UNIT (g2, 1 elements); input sha256 f4a76115b8edd753; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.39 GB
+    Singular over Q: UNIT; OK; script sha256 db60a2d69560a776; Singular 4.4.1 /usr/bin/Singular; 2.9 s; peak 0.39 GB
+kernel chart v_k7v1 = 1: UNIT; lint ok; UNIT (g2, 1 elements); input sha256 efcd1c743f972551; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.39 GB
+    mod 65521: UNIT; UNIT (g2, 1 elements); input sha256 b6b171e679ff6aa9; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.39 GB
+    mod 65519: UNIT; UNIT (g2, 1 elements); input sha256 6a25a8d45b9631be; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.1 s; peak 0.39 GB
+    Singular over Q: UNIT; OK; script sha256 50817a3d3cf96ef6; Singular 4.4.1 /usr/bin/Singular; 0.5 s; peak 0.39 GB
+kernel chart v_k7v2 = 1: UNIT; lint ok; UNIT (g2, 1 elements); input sha256 9db4b493c99b6d0d; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.39 GB
+    mod 65521: UNIT; UNIT (g2, 1 elements); input sha256 e0feccf2c91f8d05; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.39 GB
+    mod 65519: UNIT; UNIT (g2, 1 elements); input sha256 6bd58852b0482f54; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.39 GB
+    Singular over Q: UNIT; OK; script sha256 61b97f6de4f92afb; Singular 4.4.1 /usr/bin/Singular; 0.4 s; peak 0.39 GB
+kernel chart v_k7v5 = 1: UNIT; lint ok; UNIT (g2, 1 elements); input sha256 195840543b20158e; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.39 GB
+    mod 65521: UNIT; UNIT (g2, 1 elements); input sha256 116dc595eb6dbea5; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.39 GB
+    mod 65519: UNIT; UNIT (g2, 1 elements); input sha256 345d7f4b46949fad; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.39 GB
+    Singular over Q: UNIT; OK; script sha256 e63a1bb285fc0514; Singular 4.4.1 /usr/bin/Singular; 5.3 s; peak 0.39 GB
+JACOBIAN OK: rank 16 (full column rank) at every corner-fibre point with g1 != 0: msolve char 0, 65521, 65519; Singular std over Q (exact)
+total 594.4 s
+
+real	9m55.995s
+user	9m51.845s
+sys	0m3.121s
