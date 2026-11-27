@@ -1,4 +1,4 @@
-Last updated 2026-11-25 13:54 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-27 14:15 by the orchestrator (Claude Opus 5.5): do not prove what is standard (the user)
 
 # Rules for every agent (lanes, referees, checkers, orchestrator)
 
@@ -74,6 +74,11 @@ Tags:
 - A `FOUND` needs all four conditions of `PROBLEM_STATEMENT.md` and a script that reproduces the check: residuals at
   round-off on several surfaces, plus a symbolic identity or an `mpmath` check at 40 digits.
 - A `LEMMA` needs a complete written proof in the lane's directory.
+- **Do not prove what is standard** (the user, 27 Nov). Before proving a general statement (commutative algebra,
+  algebraic geometry, PDE, analysis), check whether it is in the Stacks Project or a standard textbook, and if it is,
+  cite it precisely (Stacks lemma tag, or book, theorem and page) instead of proving it. Prove only what is specific to
+  our systems: its hypotheses, how they are verified, and how it is applied. A referee checks such citations and flags
+  a "new" lemma that is standard (X50's valuative criterion was Stacks 00IA).
 - A decisive claim (one that would change a fact of the knowledge graph: a `[1]` that settles part of a finite
   statement, an exact certificate, a `FOUND`, a numerical "no solution" used as evidence) is cross-checked before the
   status changes: by a second, independently written engine (at least on one slice or sample) or by the referee's
