@@ -1,4 +1,4 @@
-Last updated 2026-11-26 21:10 by lane M105 (Claude Opus 5.5)
+Last updated 2026-11-26 21:15 by lane M105 (Claude Opus 5.5)
 
 # M105 result: guard weights by default (Kummer weighting in qslib, the two-weight line check, the rule)
 
@@ -9,9 +9,11 @@ Target lane (library and measurement). Brief: `MISSION.md`; prior art: `PRIOR_AR
 ## 1. In brief
 
 - **qslib can now weight any input in one command and check the weight on a line in minutes.** New:
-  `qslib/weights.py`, `qslib/calibrate.py`; changed (backward compatible): `qslib/msolve.py`; tests
-  `qslib/tests/test_weights.py`, `test_calibrate.py`; `qslib/README.md` section "Weighted inputs". All uncommitted,
-  for the referee and the orchestrator. Full qslib suite: 385 passed; msolve master suite: PASS (779 checks).
+  `qslib/weights.py`, `qslib/calibrate.py`, `qslib/tests/test_weights.py`, `qslib/tests/test_calibrate.py`; changed
+  (backward compatible): `qslib/msolve.py`, `qslib/__init__.py` (docstring), `qslib/README.md` (section "Weighted
+  inputs", module, command-line and test rows). All uncommitted, for the referee and the orchestrator. Full qslib
+  suite: 385 passed in 337 s on 4 cores (`runs/qslib_suite_2.txt`); msolve master suite after the `qslib.msolve`
+  changes: PASS, 779 checks (`runs/msolve_suite_1.txt`; not recorded).
 - **Exact identities with the tools it replaces, on real inputs** (`checks/ident105.py`, `runs/ident105_*.txt`):
   - `reweight(guard_weight=4)` writes X43's own `*_cert_g4.ms` byte for byte on seven units (X43's independent writer);
   - `reweight` equals `prof104.py --rekummer` byte for byte (Bs; a random family in the tests);
@@ -44,12 +46,12 @@ Target lane (library and measurement). Brief: `MISSION.md`; prior art: `PRIOR_AR
 | `Run.cpu_seconds` | `qslib/msolve.py` | user + system CPU of the msolve process from `os.wait4` (also when killed) | stub that burns a set CPU time |
 | `f4_profile`, `F4Profile`, `F4Segment` | `qslib/msolve.py` | per-segment totals (a fresh start is not added to the run before it; restores add), markers anywhere in a line (a complete row before a glued marker counts), largest matrix, finished flag, f4prof's text | synthetic logs in both driver forms; f4prof.py on 17 real logs |
 | CLI `weights`, `reweight`, `profile` | `python -m qslib.msolve` | prints weights/guards/median/lambda*; both sha256 and lint; the profile | tests |
-| the line check | `python -m qslib.calibrate` | g = 1 against g = 4 at the input's weights on one (`--lines 2`: two) generic lines in the run's mode; per run answer, wall, CPU, GB, closing degree, zero reductions, rounds, largest matrix; slack 3; verdict; `--grid` (cal104's grid); `--write`; `--json`; `--print-cluster` | stub msolve (slack, pick, verdicts, warnings, grid doubling, CLI, exit status); live end to end; on utT, Bs, nr2 against the prior-art numbers (same F4 counts) |
+| the line check | `python -m qslib.calibrate` | g = 1 against g = 4 at the input's weights on one (`--lines 2`: two) generic lines in the run's mode; per run answer, wall, CPU, GB, closing degree, zero reductions, rounds, largest matrix; slack 3; verdict; `--grid` (cal104's grid); `--write`; `--json`; `--print-cluster` | stub msolve (slack, pick, verdicts, warnings, grid doubling, CLI, exit status); live end to end; on utT and Bs against the prior-art numbers (the same F4 counts) |
 
 What a weighted answer means (README table, pinned by live tests): `[1]` (g = 1, 2, 4, 8), membership and contractions
-of guard-free polynomials (Singular, plain and zg^4 forms agree on five polynomials, three of them in the ideal only
-through the guard) are the input's; vdim is multiplied by exactly prod w (x4 for zg^4, x8 with x -> x^2 as well, at
-65521 and 65519); bases, leading ideals and points are the weighted ideal's; never weight solve mode.
+of guard-free polynomials (Singular: plain and zg^4 forms agree on five polynomials, three in the ideal only through
+the guard and two not in it) are the input's; vdim is multiplied by exactly prod w (x4 for zg^4, x8 with x -> x^2 as
+well, at 65521 and 65519); bases, leading ideals and points are the weighted ideal's; never weight solve mode.
 
 Design decisions (mine, for the referee to weigh):
 1. `reweight --w v=k` multiplies exponents (Kummer, = prof104); `--guards g` SETS each detected guard's exponent to
@@ -93,10 +95,11 @@ where it lost 1.59x to g = 1); the lines' best of {1, 4} was 1 on g0 and 4 on nr
 
 Profiles g = 1 -> g = 4 on the six finished line pairs (`runs/line_profiles.txt`; ni3: 1226 -> 4636 rounds, 9.2x):
 the rounds grow 2.2-3.8x and the largest matrix shrinks 3.8-114x in area on every one, but the CPU sign differs (g0:
-1.2x worse; the five others 2.1-2.3x better), and the shrink does not order them (g0 and vtT both 7.6x). The guard weight trades large matrices for more
-rounds; when that pays is not readable from these totals (R11 U41, out of scope).
+1.2x worse; the five others 2.1-2.3x better), and the shrink does not order them (g0 and vtT both 7.6x). The guard
+weight trades large matrices for more rounds; when that pays is not readable from these totals (R11 U41, out of
+scope).
 
-## 5. Plane outcomes against their line's sign (as of 21:10; JOBS.md)
+## 5. Plane outcomes against their line's sign (as of 21:15; JOBS.md)
 
 | plane | line verdict | plane runs | outcome |
 |---|---|---|---|
@@ -114,9 +117,8 @@ rounds; when that pays is not readable from these totals (R11 U41, out of scope)
 
 Reading: no plane ran both forms to the end today, so none tests a line sign. What the day does show: 8 of the 12 runs
 requested at 128G (M93's gate and X43's PLANEBOUND) ran out of memory, at either weight; the g0 edge needs more than
-380G plain. For memory-bound planes
-the line's CPU sign is the wrong number to send by; the largest matrix is the line's best memory signal (g0: 7.6x
-smaller at g4), which is why the rule keeps a twin there.
+380G plain. For memory-bound planes the line's CPU sign is the wrong number to send by; the largest matrix is the
+line's best memory signal (g0: 7.6x smaller at g4), which is why the rule keeps a twin there.
 
 ## 6. The rule (deliverable 5; a draft for the orchestrator and the user; `rules/` not edited)
 
@@ -155,7 +157,7 @@ sign; the next plane A/B pairs (M93's s0 and ni3, running) should set them.
 | M93 gate g0 k 3 | plain 380G + zg4 128G | PLAIN with twin | both forms OOM; the twin was right to send (the line's matrix signal), but at 128G it could not show anything. A zg4 run at 380G is the untried form (orchestrator's call) |
 | M93 gate s0, ni3 k 8 | plain 380G + zg4 192G | ni3 WEIGHTED 2.2x; s0 by CALM93 | twins already sent; for ni3 the zg4 form (192G) is the line's choice, and the plain 380G run would be the one to drop if memory were short |
 | M93 gate nr2 k 3 | plain | WEIGHTED 2.3x | none (the plane closed in 74 s); a zg4 plane would be a one-minute test of a positive line sign on M93's family |
-| Q2PLANE | DRL | Q2L (30628081) not reported (no OUT row at 21:10; file asked on the bulletin) | open |
+| Q2PLANE | DRL | Q2L (30628081, still running; partial output `rounds/R11/cluster_out/M104_Q2L/`, 21:05): at guard weight 1, scales 1, 2, 3 on both lines (h0 = 1 and the seed-104 line) all unfinished at 3000 s / up to 150 GB; the scale cut the memory (generic line: 150 GB at degree 8 for k = 1, 72 GB at degree 11 for k = 2) but closed nothing; the guard-weight stage had not reported | none yet: no weighted variant closed a line, so no weighted Q2PLANE input is written (brief item 6's condition not met) |
 | M88 ET0 | WP, g = 1 | both lines g = 1 | none |
 
 ## 8. Unfinished runs and pending requests
@@ -164,18 +166,21 @@ sign; the next plane A/B pairs (M93's s0 and ni3, running) should set them.
   companion (WEIGHTED: never worth sending; PLAIN: send it if the g = 4 plane fails; BOTH: no change). Runs
   `cal104.py` (same check) while the qslib diff is not in the checkout.
 - CALM93 (submitted 21:05, 30656699): M93's s0 k 8, 16c/128G/8h; its sign against 30644422 / 30644430.
-- Q2L's partial output (file asked on the bulletin, 21:00): Q2PLANE's weighted input only if a weighted variant
-  closed Q2's generic line.
+- Q2L (30628081, running): its guard-weight stage. Only if a weighted variant closes Q2's generic line: the weighted
+  Q2PLANE input with `python -m qslib.msolve reweight` (the request then follows M104's Q2L plan).
 - Plane runs to set against their line (section 5): M93 ni3 (line WEIGHTED) and s0; X43's g4 units at 380G.
+- Workstation use: about an hour of runs on cores 12-15 (s0's reference line 30 min, ni3 8 min, three suite runs,
+  identity checks), at most two heavy processes at a time. No local run is left going.
 
 ## 9. What this says about the structure (heuristic)
 
-- The guard weight works by trading a few huge F4 matrices for 2-3x more, much smaller ones: on all five finished
-  line pairs the largest matrix shrank 3.8-114x in area at g = 4 while the rounds grew 2.2-3.1x. Whether that pays in
+- The guard weight works by trading a few huge F4 matrices for 2-4x more, much smaller ones: on all six finished
+  line pairs the largest matrix shrank 3.8-114x in area at g = 4 while the rounds grew 2.2-3.8x. Whether that pays in
   CPU depends on the family (M93's g0 edge: no), and the line's totals do not say which.
 - Guard-weighted planes and lines agree in sign where both were run (M104: three of three); today added no pair.
-- On M93's family the line sign is not uniform: the g0 edge (k 3) prefers g = 1, the nr2 and ni3 charts g = 4 by 2.2-2.3x.
-  The guard row is a parameter monomial in all three (zg t v, zg t u v), so the guard's shape alone does not decide.
+- On M93's family the line sign is not uniform: the g0 edge (k 3) prefers g = 1, the nr2 and ni3 charts g = 4 by
+  2.2-2.3x. The guard row is a parameter monomial in all three (zg t v, zg t u v), so the guard's shape alone does not
+  decide.
 - The day's 128G failures (8 of 12 runs, at either weight) say the memory of these planes is not predicted by their
   lines' peaks at all (0.3-1.5 GB): the largest matrix is the only line number that relates to it.
 
@@ -195,9 +200,10 @@ sign; the next plane A/B pairs (M93's s0 and ni3, running) should set them.
 
 1. When CALX43 and CALM93 answer: their verdicts into the tables of sections 4, 5 and 7 (10 min); set them against the
    plane runs as they end (M93's s0 and ni3 pairs are the next sign tests).
-2. The referee's review of the qslib diff; then the orchestrator commits it (CALM93's ni3 part needs it on the
-   cluster).
+2. The referee's review of the qslib diff; then the orchestrator commits it (cluster line checks of three-parameter
+   families need `qslib.calibrate` in the checkout; CALX43 and CALM93 do not, they fall back to cal104.py).
 3. If the rule is adopted: `knowledge/methods.md` K70's calibration paragraph points to `qslib.calibrate` instead of
    `cal104.py`, and its "median" sentence goes (the referee's or the orchestrator's edit).
-4. Q2PLANE: when Q2L's output is read, a weighted Q2PLANE input with `python -m qslib.msolve reweight` (its sha256
-   equal to `cal104.py --write`'s) if a weighted variant closed the generic line.
+4. Q2PLANE: when Q2L ends, a weighted Q2PLANE input with `python -m qslib.msolve reweight` (its sha256 equal to
+   `cal104.py --write`'s) if a weighted variant closed the generic line; by the partial output (scales 1-3 at g = 1
+   unfinished at 3000 s / 150 GB) that is unlikely (10 min of work if it happens).
