@@ -1,1 +1,2 @@
 Last updated 2026-11-26 22:54 by X45
+40 full rational rows agree coefficientwise with the validated native M40 engine mod 65521

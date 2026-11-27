@@ -1,4 +1,4 @@
-Last updated 2026-11-26 22:54 by X45
+Last updated 2026-11-26 22:55 by X45
 e3_0 e5_1 slope 0 denominator 24*ps
 e3_1 e5_1 slope 0 denominator 1
 e3_2 e5_1 slope 0 denominator 1
@@ -14,3 +14,5 @@ e5_2 e5_1 slope 0 denominator 4096*ph**3*ps**2
 e5_3 e5_1 slope 0 denominator 24576*ph**3*ps**2
 e5_4 e5_1 slope 0 denominator 6144*ph**2*ps**2
 e5_1 pivot -768*pg*ph**2*ps**2 cleared numerator has 970 terms after the other substitutions
+e7_1 pole-order bound 3 pivot g exponent 3
+e6_2 pole-order bound 2 pivot g exponent 2

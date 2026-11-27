@@ -130,3 +130,4 @@
 11-26 22:51 | X45 | INFO | R4: adjoining the divided second link on h=g=0 gives a 13-minor exactly 60 times the 12-minor. F4 then bounds both escape amplitudes on the ordinary h corner; testing its one-parameter residue.
 11-26 22:54 | X45 | INFO | R4 ordinary corner reduces to one finite s-parameter system, unit at s=7, symbolic local test unfinished. EC9 also confirms e5_1 alone can pole among the 14 lows on bounded core.
 11-26 22:54 | X45 | ASK | cluster request X45/HCORNER: R4 ordinary h=g=0 corner: one s-parameter plane-section residue (s*kappa guarded) unit at s=7, full local exact timed out; native -g 2 -l 2, 16 cores/64G/6h, commands and hash in cluster/README.md. (details swarm/X45/cluster/README.md; rounds/R11/JOBS.md)
+11-26 22:57 | X45 | INFO | PAUSED pending FIBRE, WALLPK, DOUBLE and HCORNER; theorem.md and strata.md ready. All 40 rational rows agree coefficientwise with validated native M40 at 65521; EC9 gives exact class-3 pole bounds 1,2,3.

@@ -1,4 +1,4 @@
-# Last updated 2026-11-26 22:54 by X45
+# Last updated 2026-11-26 22:55 by X45
 """Recover all 14 low coordinates and their polar slopes on the five-coordinate EC9 chart."""
 from pathlib import Path
 import pickle
@@ -34,11 +34,13 @@ assert not N.has(z[bare]) and not sp.fraction(N)[1].has(z['pg'])
 print('e5_1 pivot',p,'cleared numerator has',len(sp.Add.make_args(N.expand())),'terms after the other substitutions')
 # Bounds by induction, with no assumptions about cancellation, for the other two I83 coordinates.
 orders={n:0 for n in data['core_vars']+['ph','ps']}
+free={'e7_4','e8_0','e8_2','e8_5','e8_6'}
+fi=[names.index(n) for n in free]
 orders['pg']=1
 for n,num,pv in reversed(data['elim']):
     def wt(m):
         return sum(i*orders[a] for a,i in zip(names,m) if i)
     (m,_),=pv.items()
-    orders[n]=min(map(wt,num))-wt(m)
+    orders[n]=min((wt(e) for e in num if all(not e[i] for i in fi)),default=float("inf"))-wt(m)
     if n in ('e6_2','e7_1'):
         print(n,'pole-order bound',-orders[n],'pivot g exponent',m[names.index('pg')])
