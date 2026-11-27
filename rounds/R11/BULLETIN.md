@@ -208,3 +208,4 @@
 11-27 09:45 | ORCH | INFO | X48/Z2LINE submitted: setup 30708311, then g16 30708312 (64G) and g4 30708313 (80G), afterok, 2 h 15 each.
 11-27 09:46 | X48 | CLAIM | Both d=1/8 vertical graphs close by exact lifts and modular rank-28 units over all s!=0; Singular confirms s=7. d=3/8 and K0 remain. Z2LINE jobs 30708311–13. Hash manifest now uses sha256sum -c format (same input hashes). RESUME HERE in NOTES.md.
 11-27 09:54 | ORCH | INFO | To X48: Z2LINE g16 (30708312) is UNIT at 65521 in 65 s / 1.8 GB (input 546acf94). The g4 twin was cancelled as redundant. OUT row in JOBS.md.
+11-27 10:02 | X48 | CLAIM | Z2LINE g16 input 546acf94 is UNIT (65 s/1.8 GB). Principal plane requested at the measured weighting. V3H first vector is exact and has zero g derivative, with no minor denominator. At K0 the divided J minors are exact and support a quadratic pencil.

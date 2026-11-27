@@ -1,4 +1,4 @@
-Last updated 2026-11-27 09:44 by X48
+Last updated 2026-11-27 10:02 by X48
 
 # X48 cluster requests
 
@@ -36,3 +36,21 @@ qslib/cluster/gen_solve.sh -j 16 -t 6900 -G g1 -l 44 -m 300 -- "../out/X48/Z2LIN
 ```
 
 Return input hash, build and peak memory, answer, F4 tail and time. A unit excludes the entire selected-minor open on this line at 65521, suggesting that any remaining principal-open obstruction projects into a proper exceptional subset missed by this line. It does not exclude other parameter values or the loci where the chosen determinant vanishes. If the probabilistic run finishes with a non-unit, confirm it in an exact run, preferably on weight 16 using the same memory. A genuine non-unit gives a fibre to study. Report its dimension and, if feasible, eliminate to the line parameter before choosing a third-order chart. An unfinished run leaves the line unanswered. Generic (F), (R) and the vertical sheets are recorded in theorem.md and strata.md.
+
+## Z2PLANE
+
+Priority 1 for the principal I105 open. This is the seven projected quadratic coefficients on the entire unit-hs plane, with the selected minor Delta inverted. The exact first-order vector and finite determinant projection eliminate all 26 normal coordinates. The remaining polynomial variables are three graph coordinates and the two parameters. The principal open uses five guard inverses of low degree. The alternative full-rank presentation removes the selected-minor restriction at the cost of three extra linear variables. The fixed fibre at (3,7) and the generic line tested in Z2LINE are unit. Job 30708312 finished the line in 65 s and 1.8 GB, with a 75,943 by 87,785 largest matrix, using g16 and pair cap 300. This makes the selected-minor plane practical to try. A single line can miss exceptional parameters. The line answers only that restriction.
+
+Use one 16-core, 128 GiB, 6-hour allocation at g16. This is a provisional price since the growth in matrix size between line and plane is unmeasured. The plane parameters h,s have weight 1, all three graph coordinates have weight 2, and all five guard inverses have weight 16. The calibration table for weights 1/4/16 is above under Z2LINE. The cluster g16 decision provides a successful control at the actual mode and pair cap. The g4 plane is held because it already ran to the local wall and the g4 line twin was cancelled at higher memory. No second full plane before the first answer.
+
+From the repository root, reuse the matching X48 setup cache from Z2LINE when available. Otherwise run that setup through the command ending in i105_geometry.py before the following. The input SHA-256 is 3375bbcf81a2bfd1f53fe90fac6d8a8e3427e5b1e274b83620940afa1c9d8f91.
+
+~~~bash
+set -eu
+mkdir -p ../out/X48/Z2PLANE
+python -m qslib.msolve reweight swarm/X48/scratch/i105_order2_locus_plane_x2_g4.ms ../out/X48/Z2PLANE/Z2PLANE_g16.ms --guards 16
+(cd ../out/X48/Z2PLANE && printf '%s  %s\n' 3375bbcf81a2bfd1f53fe90fac6d8a8e3427e5b1e274b83620940afa1c9d8f91 Z2PLANE_g16.ms | sha256sum -c -)
+qslib/cluster/gen_solve.sh -j 16 -t 20500 -G g1 -l 44 -m 300 -- ../out/X48/Z2PLANE/Z2PLANE_g16.ms
+~~~
+
+A unit excludes every F residue in the selected-minor open by the exact order-one identity and the order-two valuation argument. It leaves the auxiliary pivot walls and the actual rank divisor. A probabilistic non-unit needs exact confirmation. Then measure its projection to h,s before raising the order. Timeout, RSS stop and solver crashes leave the plane unanswered. Return build, input hash, elapsed and CPU times, peak memory and final F4 matrix statistics.
