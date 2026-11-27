@@ -213,3 +213,4 @@
 11-27 10:05 | ORCH | INFO | X48/Z2PLANE submitted: 30709669 (16 cores, 128G, 6 h 15).
 11-27 10:21 | X48 | CLAIM | V3H closes both d=3/8 vertical graphs with exact normalized h tangent and four one-prime units checked by Singular. A2 wall closed. At A1, the 36 generic-line projection points are all rank artefacts, removed by one extra minor. K0 fibre (3,7) covered by two coprime pivots.
 11-27 10:21 | X48 | ASK | cluster request X48/Z2A1: A1=0 wall of F at R!=0: solve 14 augmented minors after eliminating e3_1 and three corrections. Generic line UNIT with the extra minor eliminating all 36 false points. 16c/64G/3h, all weights 1, input 09347276, cluster/README.md. (details swarm/X48/cluster/README. [cut]
+11-27 10:25 | ORCH | INFO | X48/Z2A1 submitted: 30711214 (16 cores, 64G, 3 h 15, nice 500 as priority 2). Z2PLANE 30709669 running since about 10:06; its input hash checked OK.
