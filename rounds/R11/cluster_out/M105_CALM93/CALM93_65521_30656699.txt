@@ -1,0 +1,28 @@
+cluster_out.py copy of job 30656699 (request M105/CALM93), 11-27 00:58 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30656699|M105-calm93|mit_preemptable|COMPLETED|0:0|00:17:56|08:00:00|2026-11-27T00:38:33|2026-11-27T00:56:29|0|node1803|16|128G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/M105/CALM93_65521/calm93.slurm.out
+30656699.batch|batch||COMPLETED|0:0|00:17:56||2026-11-27T00:38:33|2026-11-27T00:56:29||node1803|16||9268520K||
+30656699.extern|extern||COMPLETED|0:0|00:17:56||2026-11-27T00:38:33|2026-11-27T00:56:29||node1803|16||||
+
+== Slurm log calm93.slurm.out (1903 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/M105/CALM93_65521/calm93.slurm.out
+host node1803 job 30656699 restart 0 start 2026-11-27T00:38:35-05:00 checkout 8f3f209c+dirty: python -B swarm/M105/cluster/calm93.py ../out/M105/CALM93_65521 --units s0 --threads 16 --cap 120
+msolve: 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+GEN ../out/M93/gate/in/unitedge_s0_k8.ms sha256 6538d1e2487ee9ca1ab799baba938caea7c9f9fda171eafaa2f3e448bf7cf1c4 OK
+TOOL qslib
+== s0 11-27 00:38:36: -B -m qslib.calibrate ../out/M93/gate/in/unitedge_s0_k8.ms --par t,u --mode g2 --linalg 2 --pairs 0 --threads 16 --cap 120.0 --timeout 10800 --seed 104 --out ~/orcd/scratch/orch/out/M105/CALM93_65521/s0 --json ~/orcd/scratch/orch/out/M105/CALM93_65521/s0/cal.json --tag s0
+../out/M93/gate/in/unitedge_s0_k8.ms: sha256 6538d1e2487ee9ca1ab799baba938caea7c9f9fda171eafaa2f3e448bf7cf1c4
+unknowns (weight as written) s1v:3 nr2:2 nr3:4 ni2:3 ni3:5 v:1; parameters ['t', 'u']; guards zg (row 52, weight 1); median unknown weight 3; lambda* = 1 (K = 1)
+settings: -g 2, -l 2, -m none, 16 threads, timeout 10800 s, cap 120.0 GB, slack 3 (min 60 s); guard weights 1,4 at scale 1
+L0 (t, u) = (62912 + 1281 t, 57139 + 12968 t): 54 equations, 8 variables
+  L0  k=1  g=1   BASIS      wall   491.2  cpu   5017.7    8.31 GB  deg 35  zero 48095   rounds 1022   largest 791431 x 881353 (deg 35)
+  L0  k=1  g=4   BASIS      wall   551.3  cpu   4962.8    7.61 GB  deg 43  zero 37026   rounds 2655   largest 722754 x 827427 (deg 43)
+summary (CPU s summed over 1 line(s); '-' = unfinished on some line; largest matrix over the lines):
+  k=1  g=1       5017.7   largest 791431 x 881353
+  k=1  g=4       4962.8   largest 722754 x 827427
+VERDICT: WEIGHTED g = 4: 1.01x less CPU than g = 1
+(a line gives the sign, not the size: K70; 1071 s in all; files in ~/orcd/scratch/orch/out/M105/CALM93_65521/s0)
+== s0 rc=0 11-27 00:56:27
+rc=0 end 2026-11-27T00:56:29-05:00
+
