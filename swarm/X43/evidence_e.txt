@@ -1,0 +1,66 @@
+Last updated 2026-11-26 19:01 by X43
+
+Root-relative reproduction (prefix each Python script locally by swarm/sw run X43). Set S=swarm/X43/scratch/phase1, W=swarm/X43/work, G=$S/q/Bs_bd_g1_std_0.sing. See cluster/README.md, PLANEBOUND and EDISC, for the base chart-N generation.
+$W/inputs.py $S/planeQ.ms $S/q Bs Bn --boundary --weights 1
+$W/ebasis.py $S/q/Bs_bd_g1.ms 0
+$W/evalidate.py $S/q/Bs_bd_g1.ms $G
+$W/ebasis.py $S/q/Bn_bd_g1.ms 0    [timeout]
+$W/inputs.py swarm/X43/scratch/plane_N10_65521.ms $S Bn --weights 1
+$W/bnnew.py $S/Bn_cert_g1.ms $S/bnnew.ms
+$W/eproject.py $S/q/Bs_bd_g1.ms $S/proj
+$W/projection_checks.py $S/proj/e20.txt $G $S/q/Bs_bd_g1.ms
+$W/compare_e.py $S
+swarm/X43/cluster/edisc.py $S/proj/e20.txt --control
+
+Exact Singular generic Q basis verification, p validation, plane factorization and sample checks follow.
+EBASIS Bs_bd_g1.ms 734e161cccfecbe0d4e7b3885d1a00fe031a4753a2e9a836551d835472114cad 0 ok True  sec 361.3 rss 137608
+VDIM 20
+NGB 15
+CHECK_INPUT 1
+CHECK_LM 1
+LM a2^2
+LM sig*m^2
+LM a2*sig*m
+LM a2*a3*m
+LM sig^3
+LM a3*sig^2
+LM a2*sig^2
+LM a3^2*sig
+LM a2*a3*sig
+LM a3^3
+LM a2*a3^2
+LM m^4
+LM a3*m^3
+LM a2*m^3
+LM a3^2*m^2
+BASIS Bs_bd_g1_std_0.sing 2f1e53972426b08ccc201129e1f026e708b68a258cfd1f1bea5d63bbb6de4ac8
+VALID Bs_bd_g1.ms 734e161cccfecbe0d4e7b3885d1a00fe031a4753a2e9a836551d835472114cad Bs_bd_g1_std_0.sing 2f1e53972426b08ccc201129e1f026e708b68a258cfd1f1bea5d63bbb6de4ac8 65521 True  25.0 63168
+char0 LM preserved row for row True ['N 15 15', 'RED1 1', 'RED2 1', 'LMAGREE 1']
+EBASIS Bn_bd_g1.ms 0e3d6cb598b3627c1d99d29e226deadc7f5b4d296006f257a883daf3a78c539f 0 ok False timeout after 840 s (killed) sec 840.1 rss 884408
+
+
+BNNEW 914af8b044ee4345b4b37eca406138723b477b0a2f41b771f5cc534f1b5940d4 BASIS (g2, 13 elements, eliminating 4); input sha256 914af8b044ee4345; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.03 GB
+ELIM h0^12 + 26745*h0^11*g0 + 63324*h0^10*g0^2 + 4020*h0^10 + 47511*h0^9*g0^3 + 51252*h0^9*g0 + 10885*h0^8*g0^4 + 36927*h0^8*g0^2 + 55328*h0^8 + 49715*h0^7*g0^5 + 28727*h0^7*g0^3 + 4368*h0^7*g0 + 49058*h0^6*g0^6 + 17980*h0^6*g0^4 + 16124*h0^6*g0^2 + 48089*h0^6 + 19223*h0^5*g0^7 + 26987*h0^5*g0^5 + 28228*h0^5*g0^3 + 23031*h0^5*g0 + 23865*h0^4*g0^6 + 25337*h0^4*g0^4 + 27328*h0^4*g0^2 + 18983*h0^4 + 41390*h0^3*g0^5 + 8235*h0^3*g0^3 + 31750*h0^3*g0 + 59916*h0^2*g0^4 + 41650*h0^2*g0^2 + 48044*h0^2 + 13641*h0*g0^3 + 6038*h0*g0 + 26459*g0^2 + 12603 [('h0^12 + 26745*h0^11*g0 + 63324*h0^10*g0^2 + 4020*h0^10 + 47511*h0^9*g0^3 + 51252*h0^9*g0 + 10885*h0^8*g0^4 + 36927*h0^8*g0^2 + 55328*h0^8 + 49715*h0^7*g0^5 + 28727*h0^7*g0^3 + 4368*h0^7*g0 + 49058*h0^6*g0^6 + 17980*h0^6*g0^4 + 16124*h0^6*g0^2 + 48089*h0^6 + 19223*h0^5*g0^7 + 26987*h0^5*g0^5 + 28228*h0^5*g0^3 + 23031*h0^5*g0 + 23865*h0^4*g0^6 + 25337*h0^4*g0^4 + 27328*h0^4*g0^2 + 18983*h0^4 + 41390*h0^3*g0^5 + 8235*h0^3*g0^3 + 31750*h0^3*g0 + 59916*h0^2*g0^4 + 41650*h0^2*g0^2 + 48044*h0^2 + 13641*h0*g0^3 + 6038*h0*g0 + 26459*g0^2 + 12603', 1)]
+PARAMETER GENERATORS 1
+SOURCE 734e161cccfecbe0d4e7b3885d1a00fe031a4753a2e9a836551d835472114cad ['a2', 'a3', 'sig', 'm', 'zg', 'n', 'h0', 'g0'] sample False
+b pivot ((0, 0, 0, 0, 4, 4), 4) reduced [((2, 0, 2, 3, 12, 9), 234), ((2, 0, 2, 2, 10, 8), 110), ((3, 0, 3, 3, 15, 11), 443), ((3, 0, 3, 3, 14, 11), 563)]
+x pivot ((1, 0, 2, 3, 13, 10), 221) x content [1, 0]
+after second elimination [((0, 0, 4, 7, 29, 23), 2226), ((0, 0, 6, 9, 41, 32), 6941), ((0, 0, 6, 10, 42, 33), 7901)]
+res1 ((0, 0, 0, 56, 186, 149), 210756)
+res2 ((-1, -1, -1, -1, -1, -1), 0)
+OTHER_RADICAL ((0, 0, 0, 7, 24, 19), 535) 844fe020b6425683c0080de19ebcaa3ec35a232e956f938f04e9fe4fae0a2ed1
+FACTORS [(((0, 0, 0, 1, 4, 3), 9), 1), (((0, 0, 0, 20, 66, 53), 11899), 1), (((0, 0, 0, 6, 20, 16), 353), 6)]
+ELIM_CANDIDATE ((0, 0, 0, 1, 4, 3), 9) 1
+ELIM_CANDIDATE ((0, 0, 0, 20, 66, 53), 11899) 1
+ELIM20 c6b2e02f2cc89b4d7ee1475140d7991ec0e8ac3c94945169b501e0bf1f1000bf
+COEFF 0 total degree 66 factors [(66, 1, '809 terms')]
+COEFF 20 total degree 46 factors [(1, 1, 'h + 58968*g'), (2, 1, 'h^2 + 28080*h*g + 7800'), (3, 1, 'h^3 + 60838*h^2*g + 31825*h*g^2 + 3276*h + 60607*g'), (12, 1, '34 terms'), (1, 2, 'h + 32760*g'), (1, 6, 'h'), (1, 20, 'h + 57331*g')]
+SLICE 2f1e53972426b08ccc201129e1f026e708b68a258cfd1f1bea5d63bbb6de4ac8 c6b2e02f2cc89b4d7ee1475140d7991ec0e8ac3c94945169b501e0bf1f1000bf 734e161cccfecbe0d4e7b3885d1a00fe031a4753a2e9a836551d835472114cad True  generic LM survive True ['SAME 1', 'EQUAL 1', 'RANK20 1', 'MEM 1']
+FIBRE squarefree True auxiliary degree 7 gcd degree 0
+DISCLINE g=6 1928 [(1, 1), (2, 1), (2, 1), (4, 1), (4, 1), (39, 1), (198, 1), (238, 1), (1, 2), (1, 2), (1, 2), (3, 2), (5, 2), (9, 2), (11, 2), (13, 2), (81, 2), (390, 2), (1, 30), (1, 380)]
+DISCLINE generic 2128 [(1, 1), (1, 1), (3, 1), (15, 1), (468, 1), (1, 2), (10, 2), (58, 2), (58, 2), (388, 2), (1, 30), (1, 200), (1, 380)]
+F total degree 66 coefficient degrees [66, 65, 64, 63, 62, 61, 60, 59, 58, 57, 56, 55, 54, 53, 52, 51, 50, 49, 48, 47, 46]
+LC GCD Bn mp=0 12 12
+LC GCD Z2/T 2 2
+LC GCD crt/T cubic 3 3
+SHA c6b2e02f2cc89b4d7ee1475140d7991ec0e8ac3c94945169b501e0bf1f1000bf 9f934a7e3140c2e76e485e93ec51e889f9b2136e5857cbf3b59bd228664c095b

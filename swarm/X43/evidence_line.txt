@@ -1,0 +1,43 @@
+Last updated 2026-11-26 19:01 by X43
+
+Root-relative reproduction, each script via swarm/sw run X43. Set S=swarm/X43/scratch/phase1, W=swarm/X43/work. M83 inputs and full block bases are read from swarm/M83/scratch. To regenerate in an isolated scratch directory use M83's cluster/job.sh fam 65521 UNIT 1 2 900 (UNIT=Bs,Bn) and cert 65521 UNIT 1 2 900 EXTRA (utT/U, vtT/W, rtT/Z), as described in that driver's header. Override M83_SCRATCH for regeneration. The msolve default linear algebra for the native bases is exact sparse. Use the script's input path for the generated files.
+$W/glue.py swarm/M83/scratch/tfam_g6_65521_Bs_k1.ms $S/glue
+$W/line_k1.py $S fibres
+$W/line_k1.py $S vtT
+$W/eline.py Bs $S/ehilb
+$W/eline.py Bn $S/ehilb   [Kummer variant terminated by signal 11]
+$W/eline.py Bs $S/ehilb --native
+$W/eline.py Bn $S/ehilb --native
+The Bn tests read the independently generated bnnew.ms.out (evidence_e.txt). All these Singular projective length tests use standard bases of the homogeneous ideal over the actual residue field, after specialization of the full homogenized rows.
+initial e0e70ccf104bfbeca74ece670893589efe4300de61738ce09969a2c5d9d19057 BASIS (g2, 33 elements, eliminating 4); input sha256 e0e70ccf104bfbec; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.2 s; peak 0.03 GB
+utT J2 6ab824a13f3cc2d268babbb6c279932dedb63e4314f5c65358e94cd31bcb2f72 True  ['FAIL 14', 'AT t-6 0', 'AT 5*t-27 0', 'AT t-19300 0', 'AT t^2+32747*t+32790 14', 'AT t^2+56723*t+64151 0', 'AT t-3 0']
+vtT J2 e8f841eb1e2a62d583242bf4ccbd636e148520939a0d4f7b9532bf2939fc9da9 True  ['FAIL 14', 'AT t-6 0', 'AT 5*t-27 0', 'AT t-19300 0', 'AT t^2+32747*t+32790 14', 'AT t^2+56723*t+64151 0', 'AT t-3 0']
+rtT J2 5ef797fe16af884f94d9dda5bc00cd70deda678f29899cf0d9ef00560f260c80 True  ['FAIL 14', 'AT t-6 0', 'AT 5*t-27 0', 'AT t-19300 0', 'AT t^2+32747*t+32790 14', 'AT t^2+56723*t+64151 0']
+FIBRE 1bac733e348ddb1470432e4f35e6ce829318346af9f9cb8844214485edbd8ad8 t-6 True  ['DIM 0', 'LENGTH 19']
+FIBRE 1bac733e348ddb1470432e4f35e6ce829318346af9f9cb8844214485edbd8ad8 5*t-27 True  ['DIM 0', 'LENGTH 19']
+FIBRE 1bac733e348ddb1470432e4f35e6ce829318346af9f9cb8844214485edbd8ad8 t-19300 True  ['DIM 0', 'LENGTH 19']
+FIBRE 1bac733e348ddb1470432e4f35e6ce829318346af9f9cb8844214485edbd8ad8 t^2+32747*t+32790 True  ['DIM 0', 'LENGTH 20']
+FIBRE 1bac733e348ddb1470432e4f35e6ce829318346af9f9cb8844214485edbd8ad8 t^2+56723*t+64151 True  ['DIM 0', 'LENGTH 19']
+FIBRE 1bac733e348ddb1470432e4f35e6ce829318346af9f9cb8844214485edbd8ad8 t-3 True  ['DIM 0', 'LENGTH 18']
+Tsquare vtT 17c396c547d7dc4e695dda47812d309e2679676f5940d34a45a27041b0ae9fe4 BASIS (g2, 252 elements); input sha256 17c396c547d7dc4e; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 119.4 s; peak 1.94 GB
+K1_CHECK e8f841eb1e2a62d583242bf4ccbd636e148520939a0d4f7b9532bf2939fc9da9 True  ['K1 t-6 1', 'K1 5*t-27 1', 'K1 t-19300 1', 'K1 t^2+32747*t+32790 1', 'K1 t^2+56723*t+64151 1', 'K1 t-3 1']
+Bs complete block basis e0e70ccf104bfbeca74ece670893589efe4300de61738ce09969a2c5d9d19057 BASIS (g2, 33 elements, eliminating 4); input sha256 e0e70ccf104bfbec; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.2 s; peak 0.04 GB
+FIBRE [3225, 11038, 48880, 35817, 19876, 58041, 43134, 17003, 47404, 1] True  0.08 ['DIM 1', 'LENGTH 320']
+FIBRE [10920, 32758, 1] True  0.05 ['DIM 1', 'LENGTH 320']
+FIBRE [22321, 6809, 25685, 59947, 34516, 45748, 1] True  0.05 ['DIM 1', 'LENGTH 320']
+FIBRE [24148, 57187, 1] True  0.05 ['DIM 1', 'LENGTH 320']
+FIBRE [31324, 39245, 50986, 2813, 4952, 52135, 1] True  0.07 ['DIM 1', 'LENGTH 320']
+FIBRE [37994, 51013, 44045, 40272, 29093, 1876, 17288, 50436, 40813, 48900, 31591, 1] True  0.12 ['DIM 1', 'LENGTH 320']
+FIBRE [64151, 56723, 1] True  0.05 ['DIM 1', 'LENGTH 320']
+Bn complete block basis 6cf09e774eb634644e6f2970827315c804a6fe9d9771c407a68f5118f7a99be9 NO ANSWER (killed by signal 11 (SIGSEGV)); input sha256 6cf09e774eb63464; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 212.8 s; peak 2.36 GB
+Bs prior native full block basis 1bac733e348ddb1470432e4f35e6ce829318346af9f9cb8844214485edbd8ad8 015ebb01b8ae36b515a1e7b86571dd52030ae20431e17371a9c9c3f9675a4623 85
+FIBRE [3225, 11038, 48880, 35817, 19876, 58041, 43134, 17003, 47404, 1] True  0.74 ['DIM 1', 'LENGTH 20']
+FIBRE [10920, 32758, 1] True  0.11 ['DIM 1', 'LENGTH 20']
+FIBRE [22321, 6809, 25685, 59947, 34516, 45748, 1] True  0.36 ['DIM 1', 'LENGTH 20']
+FIBRE [24148, 57187, 1] True  0.12 ['DIM 1', 'LENGTH 20']
+FIBRE [31324, 39245, 50986, 2813, 4952, 52135, 1] True  0.32 ['DIM 1', 'LENGTH 20']
+FIBRE [37994, 51013, 44045, 40272, 29093, 1876, 17288, 50436, 40813, 48900, 31591, 1] True  0.76 ['DIM 1', 'LENGTH 20']
+FIBRE [64151, 56723, 1] True  0.12 ['DIM 1', 'LENGTH 20']
+Bn prior native full block basis 497c21f6115b474f1207212ee6a95681703cd8a82d20bf91955511c30298edd9 cabcd110120251466bf1662deb39de2a2fc8a98e349a9a0d9406f11570653a76 66
+FIBRE [63358, 1] True  0.05 ['DIM 1', 'LENGTH 20']
+FIBRE [37994, 51013, 44045, 40272, 29093, 1876, 17288, 50436, 40813, 48900, 31591, 1] True  0.31 ['DIM 1', 'LENGTH 20']
