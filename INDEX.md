@@ -1,4 +1,4 @@
-Last updated 2026-11-27 16:34 by the rules cleanup agent of round 11's close (Claude Opus 5.5)
+Last updated 2026-11-27 17:04 by the orchestrator (Claude Opus 5.5): round 12 opened
 
 # Index
 
@@ -53,7 +53,9 @@ Research project: an exact quasisymmetric MHD equilibrium, or a proof that none 
   (`rules/CLUSTER.md`, Submitting).
 - `rounds/template/`: templates for a new round's `LANES.md`, `IDEAS.md`, `JOBS.md`, `BULLETIN.md` (`rules/ORCH.md`,
   "A round's life").
-- `rounds/R11/`: round 11 (closing): `LANES.md`, `IDEAS.md` (with the entries carried over from round 10),
+- `rounds/R12/`: round 12 (current): `LANES.md`, `IDEAS.md` (with the entries carried over from round 11),
+  `BULLETIN.md`, `JOBS.md`.
+- `rounds/R11/`: round 11 (closed): `LANES.md`, `IDEAS.md` (with the entries carried over from round 10),
   `BULLETIN.md`, `JOBS.md`, `cluster_out/` (cluster logs cited as evidence); at the close the refereed record
   `RESULTS.md` (+ `RESULTS_REVIEW.md`) and `STATUS.md` (snapshot). Also: `STRATEGY.md` (X44's strategy assessment
   after the two-prime crossing results; its scripts in `strategy/`), `qslib_check/` (the qslib assessment of 24 Nov:
