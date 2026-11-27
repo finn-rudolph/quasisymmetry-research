@@ -1,0 +1,20 @@
+# Last updated 2026-11-27 09:44 by X48
+S cache sha256 1c4756ff421922394d030ee2c80534e06cd2c3883a2be68ddabd93aeb64ae244
+stage 3 nonzero conditions 0
+stage 4 nonzero conditions 0
+vertical 20612 57331 7 U free ['e8_4', 'e8_3', 'e6_4'] ranks (J,Jhs,[Jhs|S1]) [(26, 27, 28), (26, 27, 28), (26, 27, 28)]
+vertical 20612 57331 7 P5 free ['e8_4', 'e8_3', 'e6_4'] ranks (J,Jhs,[Jhs|S1]) [(26, 27, 28), (26, 27, 28), (26, 27, 28)]
+vertical 20612 57331 11 U free ['e8_4', 'e8_3', 'e6_4'] ranks (J,Jhs,[Jhs|S1]) [(26, 27, 28), (26, 27, 28), (26, 27, 28)]
+vertical 20612 57331 11 P5 free ['e8_4', 'e8_3', 'e6_4'] ranks (J,Jhs,[Jhs|S1]) [(26, 27, 28), (26, 27, 28), (26, 27, 28)]
+vertical 20612 40951 7 U free ['e8_3', 'e6_4', 'e7_0'] ranks (J,Jhs,[Jhs|S1]) [(26, 26, 27), (26, 26, 27), (26, 26, 27)]
+vertical 20612 40951 7 P5 free ['e8_3', 'e6_4', 'e7_0'] ranks (J,Jhs,[Jhs|S1]) [(26, 26, 27), (26, 26, 27), (26, 26, 27)]
+vertical 20612 40951 11 U free ['e8_3', 'e6_4', 'e7_0'] ranks (J,Jhs,[Jhs|S1]) [(26, 26, 27), (26, 26, 27), (26, 26, 27)]
+vertical 20612 40951 11 P5 free ['e8_3', 'e6_4', 'e7_0'] ranks (J,Jhs,[Jhs|S1]) [(26, 26, 27), (26, 26, 27), (26, 26, 27)]
+vertical 44909 57331 7 U free ['e8_4', 'e8_3', 'e6_4'] ranks (J,Jhs,[Jhs|S1]) [(26, 27, 28), (26, 27, 28), (26, 27, 28)]
+vertical 44909 57331 7 P5 free ['e8_4', 'e8_3', 'e6_4'] ranks (J,Jhs,[Jhs|S1]) [(26, 27, 28), (26, 27, 28), (26, 27, 28)]
+vertical 44909 57331 11 U free ['e8_4', 'e8_3', 'e6_4'] ranks (J,Jhs,[Jhs|S1]) [(26, 27, 28), (26, 27, 28), (26, 27, 28)]
+vertical 44909 57331 11 P5 free ['e8_4', 'e8_3', 'e6_4'] ranks (J,Jhs,[Jhs|S1]) [(26, 27, 28), (26, 27, 28), (26, 27, 28)]
+vertical 44909 40951 7 U free ['e8_3', 'e6_4', 'e7_0'] ranks (J,Jhs,[Jhs|S1]) [(26, 26, 27), (26, 26, 27), (26, 26, 27)]
+vertical 44909 40951 7 P5 free ['e8_3', 'e6_4', 'e7_0'] ranks (J,Jhs,[Jhs|S1]) [(26, 26, 27), (26, 26, 27), (26, 26, 27)]
+vertical 44909 40951 11 U free ['e8_3', 'e6_4', 'e7_0'] ranks (J,Jhs,[Jhs|S1]) [(26, 26, 27), (26, 26, 27), (26, 26, 27)]
+vertical 44909 40951 11 P5 free ['e8_3', 'e6_4', 'e7_0'] ranks (J,Jhs,[Jhs|S1]) [(26, 26, 27), (26, 26, 27), (26, 26, 27)]

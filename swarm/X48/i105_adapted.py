@@ -1,4 +1,4 @@
-# Last updated 2026-11-27 09:26 by X48
+# Last updated 2026-11-27 09:44 by X48
 """Test compatibility of the second-order term in the adapted normal system."""
 import argparse
 from itertools import combinations
@@ -82,6 +82,9 @@ def main():
     ap.add_argument("--singular", action="store_true")
     ap.add_argument("--timeout", type=int, default=100)
     ap.add_argument("--generate", action="store_true")
+    ap.add_argument("--guard-weight", type=int, default=4)
+    ap.add_argument("--jet-weight", type=int, default=1)
+    ap.add_argument("--correction-weight", type=int, default=1)
     args = ap.parse_args()
 
     ring = Laurent(FREE, P)
@@ -92,7 +95,8 @@ def main():
         return
     chart = int(args.chart)
     tag = "_".join(map(str, args.at or ["plane"]))
-    path = SCRATCH / f"i105_adapted_{tag}_{chart}_{int(args.divisor)}.ms"
+    path = SCRATCH / (f"i105_adapted_{tag}_{chart}_{int(args.divisor)}"
+                      f"_x{args.jet_weight}_y{args.correction_weight}_g{args.guard_weight}.ms")
     vars_ = list(FREE) if args.at else [*FREE,*BASE]
     guard = primitive(x[chart], ring)
     if not args.at:
@@ -123,7 +127,11 @@ def main():
     if args.singular:
         singular_control(path, ring.ctx, fs, guard, vars_)
         return
-    w = msolve.write_input(path, fs, P, vars_, guards=[guard], guard_weight=4)
+    images = [v**(args.jet_weight if n in FREE else args.correction_weight if n in {"y0","y1","y2"} else 1)
+              for n,v in ring.v.items()]
+    fs = [f.compose(*images) for f in fs]
+    guard = guard.compose(*images)
+    w = msolve.write_input(path, fs, P, vars_, guards=[guard], guard_weight=args.guard_weight)
     print("input", w.sha256, flush=True)
     if args.generate:
         return

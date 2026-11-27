@@ -1,0 +1,15 @@
+# Last updated 2026-11-27 09:44 by X48
+swarm/X48/scratch/i105_order2_locus_plane_x2_g4.ms: sha256 ddc96c263326c312446f1c7ab865027ac1c4a1742eb793bd2293377fcfcaf7fd
+unknowns (weight as written) e3_1:2 e5_1:2 e6_4:2; parameters ['ph', 'ps']; guards zg0 (row 7, weight 4), zg1 (row 8, weight 4), zg2 (row 9, weight 4), zg3 (row 10, weight 4), zg4 (row 11, weight 4); median unknown weight 2; lambda* = 7/2 (K = 4)
+settings: -g 1, -l 44, -m none, 4 threads, timeout 85 s, cap 2.6 GB, slack 3 (min 60 s); guard weights 1,4,16 at scale 1
+L0 (ph, ps) = (62912 + 1281 t, 57139 + 12968 t): 12 equations, 9 variables
+  L0  k=1  g=1   unfinished wall    52.3  cpu    120.1    1.54 GB  deg 57  zero 3049    rounds 164    largest 2620481 x 2789557 (deg 57)  [killed by signal 11 (SIGSEGV); limit 85 s]
+  L0  k=1  g=4   unfinished wall    75.7  cpu    176.7    2.11 GB  deg 57  zero 14413   rounds 572    largest 554874 x 665101 (deg 50)  [killed by signal 11 (SIGSEGV); limit 85 s]
+  L0  k=1  g=16  unfinished wall    85.0  cpu    191.2    1.74 GB  deg 60  zero 20168   rounds 4361   largest 47860 x 56204 (deg 52)  [timeout after 85 s (killed); limit 85 s]
+summary (CPU s summed over 1 line(s); '-' = unfinished on some line; largest matrix over the lines):
+  k=1  g=1            -   largest 2620481 x 2789557
+  k=1  g=4            -   largest 554874 x 665101
+  k=1  g=16           -   largest 47860 x 56204
+VERDICT: BOTH: undecided, neither g = 1 nor g = 4 finished on the line; send both forms, or run the check on the cluster (--print-cluster)
+(a line gives the sign, not the size: K70; 214 s in all; temporary files removed)
+NO ANSWER: on some line no variant finished (unfinished runs are not rankings: more memory or time, or the cluster)

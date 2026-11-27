@@ -1,4 +1,4 @@
-# Last updated 2026-11-27 09:15 by X48
+# Last updated 2026-11-27 09:44 by X48
 """Factor first-order denominators and certify exact cancellation on pivot overlaps."""
 from i105_exact import FREE, Laurent
 from i105_order2 import load_normal

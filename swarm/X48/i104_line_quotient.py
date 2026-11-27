@@ -1,4 +1,4 @@
-# Last updated 2026-11-27 09:29 by X48
+# Last updated 2026-11-27 09:44 by X48
 """Test Sigma over the finite EC9 algebra of a parameter line."""
 import argparse
 from functools import lru_cache

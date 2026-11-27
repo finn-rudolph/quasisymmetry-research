@@ -1,4 +1,4 @@
-# Last updated 2026-11-27 09:12 by X48
+# Last updated 2026-11-27 09:44 by X48
 """Whole-plane residue cover for I105 using two branches of U P5=0."""
 import argparse
 
@@ -24,10 +24,10 @@ def reducer(ctx, eqs):
                                      ctx.constant(0)), units, ctx)
         return f
 
-    return r["polys"], image
+    return r["polys"], image, [n for n, _, _ in r["elim"]]
 
 
-def singular_control(path, ctx, polys, guard, variables):
+def singular_control(path, ctx, polys, guard, variables, report_small=False):
     # Build a new script directly from FLINT terms, without parsing the msolve input.
     numbers = ctx.names()
     def sing(f):
@@ -37,7 +37,9 @@ def singular_control(path, ctx, polys, guard, variables):
 
     script = f"ring cc={P},({','.join(variables)},Inv),dp;\n"
     script += "ideal aa=" + ",\n".join([*(sing(f) for f in polys), f"Inv*({sing(guard)})-1"]) + ";\n"
-    script += 'ideal bb=std(aa); print(size(bb)); print(reduce(1,bb)); print(dim(bb));'
+    script += 'option(redSB); ideal bb=std(aa); print(size(bb)); print(reduce(1,bb)); print(dim(bb));'
+    if report_small:
+        script += 'if(size(bb)<6){print(bb);}'
     r = singular.run(script, timeout=120, script_path=path.with_suffix(".sing"))
     print("Singular", r.ok, r.reason, r.output.strip(), flush=True)
     if not r.ok:
@@ -59,7 +61,7 @@ def run_case(path, ctx, polys, guard, args):
         print("vertical residual generators", [str(f) if len(f) <= 12 else len(f)
                                               for f in polys], flush=True)
     if args.singular:
-        singular_control(path, ctx, polys, guard, used)
+        singular_control(path, ctx, polys, guard, used, report_small=bool(args.h_d))
         return
     imgs = [g[n]**(1 if n in BASE else args.weight) for n in ctx.names()]
     fs = [f.compose(*imgs) for f in polys]
@@ -95,7 +97,7 @@ def main():
     args = ap.parse_args()
     assert not (args.at and args.h_d)
     if args.h_d:
-        assert args.case == "d"
+        assert args.case in {"d", "p", "u"}
     src, _, rows, kap, p5, w2 = data()
     values = (dict(zip(BASE, args.at)) if args.at else
               dict(zip(["ph", "e3_3"], args.h_d)) if args.h_d else {})
@@ -122,11 +124,13 @@ def main():
     p = red(p5)
     targets = dict(d=d, r=r, u=v["U"], p=p, v=v["V"], t=v["T"])
     eqs.append(v["U"] if args.branch == "U" else p)
-    if args.case != "d":
+    if args.case != "d" and not args.h_d:
         eqs.append(d)
-    if args.case not in ["d", "r"]:
+    if args.case not in ["d", "r"] and not args.h_d:
         eqs.append(r)
-    polys, image = reducer(dst, eqs)
+    polys, image, eliminated = reducer(dst, eqs)
+    if args.h_d:
+        print("vertical retained variables", [n for n in ns if n not in eliminated], flush=True)
     guard = h*s*image(targets[args.case])
     tag = "" if not values else "_" + "_".join(f"{n}{a}" for n, a in values.items())
     path = SCRATCH / f"cover_{args.branch}_{args.case}{tag}_x{args.weight}_g{args.guard_weight}.ms"

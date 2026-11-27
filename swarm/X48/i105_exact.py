@@ -1,4 +1,4 @@
-# Last updated 2026-11-27 09:08 by X48
+# Last updated 2026-11-27 09:44 by X48
 """Exact Laurent graph and normal system for the bounded g-edge."""
 import argparse
 import hashlib

@@ -1,0 +1,61 @@
+# Last updated 2026-11-27 09:44 by X48
+S cache sha256 1c4756ff421922394d030ee2c80534e06cd2c3883a2be68ddabd93aeb64ae244
+stage 3 nonzero conditions 0
+stage 4 nonzero conditions 0
+reduce_ff: 12 equations in ['ps', 'e3_1', 'e4_2', 'e4_4', 'e5_1']; terms [13, 5, 35, 79, 45, 23, 35, 18, 53, 90, 79, 100]; degrees [4, 2, 7, 10, 7, 6, 7, 5, 7, 11, 10, 11]; eliminated 24 (19 constant, 5 unit, 0 parameter pivots) (0.6s)
+vertical retained variables ['ps', 'e3_1', 'e4_2', 'e4_4', 'e5_1']
+cover_U_p_ph20612_e3_357331_x1_g4 variables ['ps', 'e3_1', 'e4_2', 'e4_4', 'e5_1'] polynomial counts [(13, 4), (5, 2), (35, 7), (79, 10), (45, 7), (23, 6), (35, 7), (18, 5), (53, 7), (90, 11), (79, 10), (100, 11)] target terms 3
+vertical residual generators [13, '18646*ps^2 + 12370*ps*e4_4 + 43270*ps + 56458*e4_4 + 37422', 35, 79, 45, 23, 35, 18, 53, 90, 79, 100]
+Singular True  1
+0
+-1
+1
+QSLIB_END_6b16a01901a7aa47
+S cache sha256 1c4756ff421922394d030ee2c80534e06cd2c3883a2be68ddabd93aeb64ae244
+stage 3 nonzero conditions 0
+stage 4 nonzero conditions 0
+reduce_ff: 0 equations in []; terms []; degrees []; eliminated 25 (23 constant, 2 unit, 0 parameter pivots) (0.6s)
+vertical retained variables ['ps', 'e7_3', 'e8_3', 'e6_4']
+cover_P5_u_ph20612_e3_357331_x1_g4 coverage target vanishes identically
+S cache sha256 1c4756ff421922394d030ee2c80534e06cd2c3883a2be68ddabd93aeb64ae244
+stage 3 nonzero conditions 0
+stage 4 nonzero conditions 0
+reduce_ff: 0 equations in []; terms []; degrees []; eliminated 25 (22 constant, 3 unit, 0 parameter pivots) (0.6s)
+vertical retained variables ['ps', 'e6_1', 'e8_3', 'e6_4']
+cover_U_p_ph20612_e3_340951_x1_g4 coverage target vanishes identically
+S cache sha256 1c4756ff421922394d030ee2c80534e06cd2c3883a2be68ddabd93aeb64ae244
+stage 3 nonzero conditions 0
+stage 4 nonzero conditions 0
+reduce_ff: 0 equations in []; terms []; degrees []; eliminated 25 (23 constant, 2 unit, 0 parameter pivots) (0.5s)
+vertical retained variables ['ps', 'e5_3', 'e8_3', 'e6_4']
+cover_P5_u_ph20612_e3_340951_x1_g4 coverage target vanishes identically
+S cache sha256 1c4756ff421922394d030ee2c80534e06cd2c3883a2be68ddabd93aeb64ae244
+stage 3 nonzero conditions 0
+stage 4 nonzero conditions 0
+reduce_ff: 12 equations in ['ps', 'e3_1', 'e4_2', 'e4_4', 'e5_1']; terms [13, 5, 35, 79, 45, 23, 35, 18, 53, 90, 79, 100]; degrees [4, 2, 7, 10, 7, 6, 7, 5, 7, 11, 10, 11]; eliminated 24 (19 constant, 5 unit, 0 parameter pivots) (0.5s)
+vertical retained variables ['ps', 'e3_1', 'e4_2', 'e4_4', 'e5_1']
+cover_U_p_ph44909_e3_357331_x1_g4 variables ['ps', 'e3_1', 'e4_2', 'e4_4', 'e5_1'] polynomial counts [(13, 4), (5, 2), (35, 7), (79, 10), (45, 7), (23, 6), (35, 7), (18, 5), (53, 7), (90, 11), (79, 10), (100, 11)] target terms 3
+vertical residual generators [13, '18646*ps^2 + 53151*ps*e4_4 + 22251*ps + 56458*e4_4 + 37422', 35, 79, 45, 23, 35, 18, 53, 90, 79, 100]
+Singular True  1
+0
+-1
+1
+QSLIB_END_c3ab626a7c621cf2
+S cache sha256 1c4756ff421922394d030ee2c80534e06cd2c3883a2be68ddabd93aeb64ae244
+stage 3 nonzero conditions 0
+stage 4 nonzero conditions 0
+reduce_ff: 0 equations in []; terms []; degrees []; eliminated 25 (23 constant, 2 unit, 0 parameter pivots) (0.6s)
+vertical retained variables ['ps', 'e7_3', 'e8_3', 'e6_4']
+cover_P5_u_ph44909_e3_357331_x1_g4 coverage target vanishes identically
+S cache sha256 1c4756ff421922394d030ee2c80534e06cd2c3883a2be68ddabd93aeb64ae244
+stage 3 nonzero conditions 0
+stage 4 nonzero conditions 0
+reduce_ff: 0 equations in []; terms []; degrees []; eliminated 25 (22 constant, 3 unit, 0 parameter pivots) (0.6s)
+vertical retained variables ['ps', 'e6_1', 'e8_3', 'e6_4']
+cover_U_p_ph44909_e3_340951_x1_g4 coverage target vanishes identically
+S cache sha256 1c4756ff421922394d030ee2c80534e06cd2c3883a2be68ddabd93aeb64ae244
+stage 3 nonzero conditions 0
+stage 4 nonzero conditions 0
+reduce_ff: 0 equations in []; terms []; degrees []; eliminated 25 (23 constant, 2 unit, 0 parameter pivots) (0.5s)
+vertical retained variables ['ps', 'e5_3', 'e8_3', 'e6_4']
+cover_P5_u_ph44909_e3_340951_x1_g4 coverage target vanishes identically

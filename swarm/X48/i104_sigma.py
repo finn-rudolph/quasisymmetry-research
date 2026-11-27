@@ -1,4 +1,4 @@
-# Last updated 2026-11-27 09:17 by X48
+# Last updated 2026-11-27 09:44 by X48
 """Third-link first-order equations on the unit-hs EC9 chart."""
 import argparse
 import hashlib

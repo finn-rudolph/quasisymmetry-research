@@ -1,4 +1,4 @@
-# Last updated 2026-11-27 09:14 by X48
+# Last updated 2026-11-27 09:44 by X48
 """Read the next W coefficient from the actual Cartesian potential jet."""
 from i105_exact import FREE, Laurent, P, SCRATCH
 from i105_order2 import load_normal

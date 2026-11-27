@@ -1,4 +1,4 @@
-Last updated 2026-11-27 09:31 by X48
+Last updated 2026-11-27 09:41 by X48
 
 # The integral graph and its first-order lift at the g-edge
 
@@ -97,3 +97,22 @@ e0). Indeed (c_0(0)) uses the same unit pivots and means the value at (z=0). The
 **Nonzero amplitude.** Use the same residue equations, the triangular amplitude (Z), the (P_5=0) equation, the residue EC9 equations and the guard (hskappa_6 Z
 e0). The fourth and fifth equations allow elimination of (arPi) by the unit (aretaarkappa_6). The coefficient of the linear (e_{3,1}) term in (P_5) is a Laurent unit times (kappa_6). Thus it can be eliminated whenever (hskappa_6
 e0). In the resulting coordinates the four corrected stage-10 equations are independent of (e_{4,2}); all four surviving EC9 equations are too. These give a subsystem in ((h,s,e_{3,2},e_{3,3},e_{4,4})). Their vanishing is necessary even if the high graph is only defined in the valued field before taking residues. The stronger system with just (hskappa_6) inverted is also a valid test for exclusion.
+
+## Coverage of the residue graph and the two vertical graphs
+
+In residue characteristic 65521 every point with (arkappa_6=ar W_2=0) belongs to the (U=0) or (P_5=0) branch since (gT=UP_5). Write (d=e_{3,3}).
+With (d
+e0) inverted, the reduced modular bases of both branches contain
+[
+  h^2+4d^2-2d+7/16,qquad (d-1/8)(d-3/8)^2 .
+]
+These force (4h^2+1=0). The two bases have 20 and 6 rows, respectively, and are non-units. This disproves coverage by (F) alone on the whole (hs)-torus at 65521. With (d=0), the test inverting (e_{4,4}-h^3s) in the (U)-branch is a unit. In the (P_5)-branch this difference already vanishes after the monomial pivots. After imposing (d=e_{4,4}-h^3s=0), each of the remaining targets (U,V,T,P_5) vanishes by the same substitutions. Thus (F) covers exactly the (d=0) part, and covers the entire stratum off (4h^2+1=0). Evidence and inputs are in `i105_cover_bases.txt`, `i105_cover_d_exact.txt`, `i105_cover_ur_run.txt` and `i105_cover_cuts.txt`.
+
+At either root of (4h^2+1) modulo 65521, the (d=1/8) and (d=3/8) extra pieces with (s
+e0) are each of dimension four (three jet coordinates and (s)). The (U=0) and (P_5=0) branch tests coincide there as sets. On the (d=1/8) (U)-branch the two nonzero small Singular bases reduce to (e_{4,4}=hs/2+1/16) and the inverse equation, and inverting (P_5) gives a unit at both roots. The (d=3/8) (U)-branch forces (P_5=0) by the unit substitutions alone. The (P_5)-branch forces (U=0) on all four vertical pieces by unit substitution. These are modular exact computations, CLAIMs at the lift prime. See `i105_cover_vertical.txt` and `i105_vertical_overlap.txt`.
+
+Each of the two (P_5)-branch graphs lifts exactly over
+[
+  mathbb Z_{(p)}[H,1/s]/(4H^2+1)
+]
+at (g=0), (h=H), (d=1/8) or (3/8). The Laurent unit eliminations in `i105_vertical_exact.py` act on (S_0) with those cuts and (kappa_6=W_2=P_5=0). The pivots are powers of (s) times algebraic constants whose norms are (p)-units. The graph coordinates in the two cases are respectively ((e_{8,4},e_{8,3},e_{6,4})) and ((e_{5,3},e_{8,3},e_{6,4})). Substitution verifies every row exactly, including (U=V=T=P_5=0). On the first graph take (h) as one of the 27 normal coordinates. At every point where the matrix of these columns of (J) augmented by (S_1) has rank 28 modulo (p), this graph is excluded by Hensel at order one. In fact one lifts (H) by the corresponding simple root, holds (s) and the three graph coordinates fixed, solves the 27 normal coordinates, and some remaining equation has an exact zero constant and a unit first coefficient. On the (d=3/8) graph, the measured absolute rank is 26 with augmented rank 27. The exact graph lift alone does not supply a unit normal pivot for (h) there. That is a separate relative thick-boundary calculation.

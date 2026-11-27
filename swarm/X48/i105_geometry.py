@@ -1,7 +1,8 @@
-# Last updated 2026-11-27 09:14 by X48
+# Last updated 2026-11-27 09:44 by X48
 """Inspect and solve the I105 rank and order-two loci after chart restriction."""
 import argparse
 import pickle
+from itertools import combinations
 
 from qslib import msolve
 from i105_exact import BASE, FREE, P, SCRATCH, Laurent
@@ -30,7 +31,7 @@ def factor(f):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("mode", choices=["rank", "rankextra", "kernelzero", "order2"])
+    ap.add_argument("mode", choices=["rank", "rankextra", "rankbelow25", "kernelzero", "order2"])
     ap.add_argument("--solve", action="store_true")
     ap.add_argument("--singular", action="store_true")
     ap.add_argument("--at", type=int, nargs=2)
@@ -41,11 +42,15 @@ def main():
     ap.add_argument("--timeout", type=int, default=300)
     args = ap.parse_args()
     ring = Laurent(FREE, P)
-    _, _, normal, _, _, _, columns, delta, _, _ = load_normal(ring)
+    _, _, normal, matrix, _, active, columns, delta, _, _ = load_normal(ring)
     v = ring.v
     delta = primitive(delta, ring)
-    rank = args.mode in {"rank", "rankextra", "kernelzero"}
-    polys = read_polys(f"i105_{'rank' if rank else 'order2_norm'}.pkl", ring)
+    rank = args.mode != "order2"
+    if args.mode == "rankbelow25":
+        polys = {(i,k,a,b): ring.norm(matrix[i][a]*matrix[k][b]-matrix[k][a]*matrix[i][b])
+                 for i,k in combinations(active, 2) for a,b in combinations(columns, 2)}
+    else:
+        polys = read_polys(f"i105_{'rank' if rank else 'order2_norm'}.pkl", ring)
     pols = []
     for j, f in sorted(polys.items(), key=lambda kv: len(kv[1])):
         if not f:
@@ -64,7 +69,7 @@ def main():
             print("row", j, shape(x), flush=True)
     assert pols
     print(args.mode, "global gcd", factor(gcd), "polynomials", len(pols), flush=True)
-    if rank:
+    if rank and args.mode != "rankbelow25":
         print("rank divisor:", gcd, flush=True)
         print("rank divisor e6_4 derivative:", gcd.derivative(ring.names.index("e6_4")), flush=True)
     if args.mode == "rankextra":
@@ -120,7 +125,6 @@ def main():
     if not r.answer.is_unit:
         mons = r.answer.leading_monomials()
         supports = [set(term.split("^")[0] for term in mon.split("*")) for mon in mons]
-        from itertools import combinations
         height = next(k for k in range(len(r.answer.variables) + 1)
                       if any(all(set(part) & support for support in supports)
                              for part in combinations(r.answer.variables, k)))

@@ -1,4 +1,4 @@
-# Last updated 2026-11-27 09:19 by X48
+# Last updated 2026-11-27 09:44 by X48
 """Construct and solve the single-low-pole residue system at 65521."""
 import argparse
 import pickle
