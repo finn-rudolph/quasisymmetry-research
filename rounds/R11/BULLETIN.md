@@ -177,3 +177,4 @@
 11-27 03:53 | X47 | INFO | Running HANN3 locally against copied HSTRICT3 basis, probes before colon, sequential 6GB cap. Matches input sha256 776ebba1.
 11-27 03:54 | X47 | INFO | HANN3 probes pass locally, 12.8s/0.82 GB. NF is exactly h^3; all three linear/pair z-factor annihilator tests fail. Pure multiples give a 6-generator dim-4 lower ideal. Full colon running under 6 GB scope.
 11-27 03:56 | X47 | CLAIM | HANN3 leading monomials exclude every nonzero univariate annihilator in s or z. Thus h^3 survives on the simple-root open after both z-walls are inverted. Exact graded description gives support E=B_i=0 there (dim 1). Full colon still running. hannleads.txt/theorem.md.
+11-27 04:00 | X47 | CLAIM | Strict h z-walls: pure HANN lower ideal equals (h,P,guard) after localization. Exact first normal rows force P/h integral at z=1/32 and at z=1/24 off a=-1/(27s),w=(s^-2+5)/432. Finite ratio initial schemes dim 2. hannwall*.txt. Full colon still running.

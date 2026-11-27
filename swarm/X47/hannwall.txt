@@ -1,0 +1,3 @@
+exact constant normal rows are P times 17 p-integral polynomials
+centre 1/24 OK; script sha256 37272e7500a223a4; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.05 GB {'dim': '-1', 'size': '1', 'quotients_dim': '2', 'quotients_size': '4', 'quotients_basis': 'g-24267*iv,iv^2-432*w+5,s*iv-1,w*s-21082*s+21992*iv', 'quotients_dim_on_P': '2', 'graph': '1'}
+centre 1/32 OK; script sha256 730cfa828c27ae59; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.05 GB {'dim': '-1', 'size': '1', 'quotients_dim': '-1', 'quotients_size': '1', 'quotients_basis': '1', 'quotients_dim_on_P': '-1'}

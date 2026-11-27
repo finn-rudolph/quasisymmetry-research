@@ -1,0 +1,2 @@
+centre 1/24 OK; script sha256 f0153419174776b4; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.05 GB {'dim': '2', 'size': '29', 'first': 's*iv-1'}
+centre 1/32 OK; script sha256 1b6307d4c804cad0; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.05 GB {'dim': '2', 'size': '19', 'first': 's*iv-1'}

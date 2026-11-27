@@ -1,0 +1,1 @@
+OK; script sha256 75ed47b14a179407; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.03 GB {'pure_has_P': '1', 'lower_subset_boundary': '1', 'B_dim': '4', 'wall24_dim': '3', 'wall32_dim': '3', 'wall24_has_w_pivot': '1', 'wall32_identity': '1'}

@@ -1,4 +1,4 @@
-Last updated 2026-11-27 03:56 by X47
+Last updated 2026-11-27 04:00 by X47
 
 # The one-prime cover for piece A
 
@@ -177,3 +177,11 @@ The copied input 776ebba1 and normalized basis 64a9f1ad match HSTRICT3. Singular
 The leading monomials of the same exact modular basis give a stronger point about its projection. Of all leading monomials with h-exponent at most 3 and support in s,z,h, the only two are s⁹z⁷h³ and s¹⁰z⁶h³ (hannleads.py and hannleads.txt). No leading monomial divides z^n h³ or s^n h³ for any n. Therefore neither F_p[z] nor F_p[s] contains a nonzero annihilator of h³. The support of that class projects densely to each coordinate line, since even a univariate polynomial vanishing on the support would give an annihilator after taking a power. In particular the order-three failure survives off the union of the two exceptional z walls, even after inverting their defining factors. This statement uses the whole family, whereas passing at a fixed residue value of z or s can reflect loss of the class under specialization.
 
 There is an exact description of the support on the simple-root open. The displayed filtered form for the ideal modulo H⁴ gives its degree-three submodule R/(E,B_1,...,B_m) multiplied by H³. The same proof applies modulo p because R/(p) is a domain and E mod p is nonzero. Hence on that open the local order-three failure locus is precisely the simultaneous vanishing of E and the order-three cancellation coefficients. It has dimension at most one by hregloc.txt, and at least one component dominates the z line by the leading-monomial test. T2 for order 3 applies outside the two pivot walls, so this is the remaining order-three T1 issue there. A higher-order lift on that component is still required.
+
+After adjoining the guard, the pure-row lower ideal equals (h,P,guard) in the weighted chart (hannpure.txt). In particular P itself annihilates h³. On z=1/24 its equation fixes w. On z=1/32 it becomes 3(128 s a²−2a+s)/128 in unweighted coordinates and implies s=2a/(128a²+1) with both a and the denominator units.
+
+A separate exact valuation argument restricts the pivot walls, including at points where T2 was not computed. The normal rows in hfirst.pkl, which came from exact cancellation of the common boundary multiple and division by h, have the form P U_i+h V_i with p-integral coefficients. Their boundary systems at z=1/24 and z=1/32 are empty if P is inverted (hannwall.py). Each centre must therefore have P=0 in the residue field. Where some U_i is a unit the exact equation forces P/h to be integral. At z=1/32 this holds at every point with s a unit. At z=1/24 the common U_i-zero scheme with s inverted is exactly
+
+    a = -1/(27s),    w = (s^(-2)+5)/432,
+
+with x free. This graph is verified by mutual ideal inclusion at 65521. It is the only possible centre on either wall where P/h can have a pole. When P/h is integral, the 17 affine normal equations U_i(0)(P/h)+V_i(0)=0 at either residue value, with P=0, still leave dimension-two schemes (hannwall_ratio.txt). These are necessary conditions. The new charts do not decide the remaining strict h-edge.
