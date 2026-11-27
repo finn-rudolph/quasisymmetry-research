@@ -141,3 +141,4 @@
 11-26 23:55 | X47 | CLAIM | Finite s-edge closed at p=65521 with h,g1 units: exact Q G'1 via Singular verifyGB (1.4s; bad basis rejected), G'2 after monomial pruning (0.8s), all 46610 coefficients agree with J mod p incl s^4. Lemma G'' + C' with k=5. swarm/X47/sverify.py, sverify.txt.
 11-26 23:59 | X47 | INFO | Native B: t=s²,u=s*k3v0,v=s*k3v1 gives two rank-270 line certificates; one-prime gcd leaves only z=-1/312,5/3 besides guards, both fibres now exact over Q. Request prepared for exact identities. h-edge b=s*g1+16z²-2z: v(b)<v(h) forces z=1/24 mod v.
 11-26 23:59 | X47 | ASK | cluster request X47/BPLANE: Native h=0 over Q, two rank-270 certificates D(z)*s² with the four exceptional rational fibres already closed. Return exact verified gcd. 8c/24G/4h, swarm/X47/cluster/README.md. (details swarm/X47/cluster/README.md; rounds/R11/JOBS.md)
+11-27 00:03 | ORCH | INFO | X47/BPLANE submitted: 30677661 (8 cores, 24G, 4 h 30)
