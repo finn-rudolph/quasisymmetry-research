@@ -6,8 +6,7 @@ You are lane X54 (Codex). Rules: `rules/COMMON.md` (read its Standards items on 
 citations), `rules/LANE.md`.
 
 - Model: Astra (Codex, gpt-6.2-astra), effort xhigh (the user, 27 Nov).
-- Kind: **structural and explanatory review lane**, in the series X50, X52, X53 (refereed: `swarm/X50/REVIEW.md`,
-  `swarm/X52/REVIEW.md`, `swarm/X53/REVIEW.md`; read one to see what referees expect). No prior-art check: you revisit
+- Kind: **structural and explanatory review lane**, in the series X50, X52, X53. No prior-art check: you revisit
   proved work, as the user asked, for what is standard, simpler arguments and gaps.
 - Cores 12-15 (`swarm/.state/X54.cores`), 3 GB per process; `SW_MEM_GB` up to 6 for one run at a time when `free -g`
   allows. At most two heavy processes at once.
@@ -15,6 +14,8 @@ citations), `rules/LANE.md`.
 
 ## Working style
 
+- Think boldly and independently: follow your own reading of the mathematics; do not shape your work to what a
+  referee might expect (the user, 27 Nov).
 - The focus is the logic of the inferences. Small computations that test a hypothesis or a counterexample are welcome
   (Singular, msolve on toy systems, through `swarm/sw run X54`).
 - **Standard results**: Groebner bases and F4/F5, the Rabinowitsch trick, saturation and elimination, Kummer (power)

@@ -6,9 +6,7 @@ You are lane X55 (Codex). Rules: `rules/COMMON.md` (read its Standards items on 
 citations), `rules/LANE.md`.
 
 - Model: Astra (Codex, gpt-6.2-astra), effort xhigh (the user, 27 Nov).
-- Kind: **structural and explanatory review lane**, in the series X50, X52, X53 (refereed: `swarm/X50/REVIEW.md`,
-  `swarm/X52/REVIEW.md`, `swarm/X53/REVIEW.md`; read X53's to see what referees expect, it covers the neighbouring
-  backbone). No prior-art check: you revisit proved work, as the user asked, for what is standard, simpler arguments,
+- Kind: **structural and explanatory review lane**, in the series X50, X52, X53. No prior-art check: you revisit proved work, as the user asked, for what is standard, simpler arguments,
   shortcuts and gaps.
 - Cores 8-11 (`swarm/.state/X55.cores`). Lane X43 (paused; its runs are on the cluster) also owns these cores: run at
   most one heavy local process at a time, 3 GB, and stop it if X43 resumes local work.
@@ -16,6 +14,8 @@ citations), `rules/LANE.md`.
 
 ## Working style
 
+- Think boldly and independently: follow your own reading of the mathematics; do not shape your work to what a
+  referee might expect (the user, 27 Nov).
 - The focus is the logic and the real geometry of the proofs. Small computations that test a hypothesis are welcome
   (through `swarm/sw run X55`).
 - **Standard results**: semialgebraic and subanalytic geometry (the curve selection lemma, Tarski-Seidenberg,
