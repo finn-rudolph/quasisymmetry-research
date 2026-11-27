@@ -32,9 +32,7 @@ Lanes request jobs as in `rules/LANE.md` (Cluster requests). This file is how th
   `out/M55/L1CERT`). A NOTE row in `JOBS.md` for each deletion (what, size, why); the script logs to
   `swarm/.state/cluster_rm.log`.
 - Strip user names and home paths from anything copied into the repository (`swarm/ORCH/cluster_out.py` does):
-  `sed -E 's#/home/[^ ]*#~#g; s#/orcd/pool/[0-9]+/[a-z0-9]+_shared/[a-z0-9]+#GPOOL#g; s#/orcd/scratch/orcd/[0-9]+/[a-z0-9]+#~/orcd/scratch#g; s#/orcd/pool/[0-9]+/[a-z0-9]+#~/orcd/pool#g; s#[a-z0-9]+@orcd-login#USER@orcd-login#g'`.
-  `ls -l` on the cluster prints the user name as owner: use `ls -lgG`. `reports/notes.md` is the user's: never commit
-  it (the user).
+  `sed -E 's#/home/[^ ]*#~#g; s#/orcd/pool/[0-9]+/[a-z0-9]+_shared/[a-z0-9]+#GPOOL#g; s#/orcd/scratch/orcd/[0-9]+/[a-z0-9]+#~/orcd/scratch#g; s#/orcd/pool/[0-9]+/[a-z0-9]+#~/orcd/pool#g'`.
 
 ## Partitions and limits
 

@@ -36,7 +36,7 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
   an entry set aside gets a clear reason. Next free numbers in R11: I75, U32.
 - The user values decisions taken and explained afterwards (rules/ORCH.md, Role); still ask for big rule
   changes, money (AWS only when asked), destructive actions. Cancelling cluster jobs: rules/CLUSTER.md (a good reason suffices).
-- Privacy: rules/CLUSTER.md (stripping logs, `ls -lgG`, `reports/notes.md`) and rules/COMMON.md (Git).
+- Privacy: rules/COMMON.md (Git) and rules/CLUSTER.md (stripping logs).
 - Times in files: always from `date`, never written by hand (several wrong times in round 10).
 
 ## Round 11: what we want to do now

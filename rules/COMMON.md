@@ -38,6 +38,7 @@ Act locally, but think globally.
 ## Git
 
 - Never commit cluster user names, cluster home paths or e-mail addresses (strip them from logs first).
+- `reports/notes.md` is the user's: never commit it.
 - Nothing larger than 2 MB in git (`swarm/sw` refuses it). Git ignores `*.log` and `*.out` (except under
   `rounds/*/cluster_out/`) and, under `swarm/`, `*.pkl`, `*.npy`, `*.npz`, `*.h5`, `*.hdf5` and `scratch/`. A file
   cited as evidence in `result.md`, `theorem.md`, `REVIEW.md`, a fact file or `JOBS.md` must be in git: write it as
