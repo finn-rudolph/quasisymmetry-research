@@ -1,4 +1,4 @@
-Last updated 2026-11-27 06:20 by X43
+Last updated 2026-11-27 06:34 by X43
 
 Commands from repository root, each through swarm/sw run X43. Let S=swarm/X43/scratch/phase1, N=swarm/X43/scratch/resume3 and W=swarm/X43/work. See evidence_e.txt and cluster/README.md for preparation of native plane inputs, thin Bn mp=0 (bnnew.ms and its answer), and the exact Q source.
 $W/bn_bound.py $S/Bn_cert_g1.ms $S/bnnew.ms $N
@@ -205,3 +205,5 @@ PIVOT_FIBRE x^4 + 48774*x^3 + 4916*x^2 + 31096*x + 44880 True  0.17 ['0'] ['6'] 
 PIVOT_FIBRE x^5 + 3799*x^4 + 27696*x^3 + 2772*x^2 + 2729*x + 43057 True  0.21 ['0'] ['6'] ['0']
 PIVOT_FIBRE x^5 + 61722*x^4 + 27696*x^3 + 62749*x^2 + 2729*x + 22464 True  0.21 ['0'] ['6'] ['0']
 PIVOT_GEOMETRIC_LENGTH (198, 0) from 11 factors
+
+Z2TFLAT cluster OUT 30693874. Native plane, Z2_cert_g1.ms and z2_thin_t5.ms all match the three preflight hashes in cluster/README.md. Exact sparse msolve g2/linalg 2: 163 basis elements, 49.3 s and 6.26 GB peak. Exact Singular quotient: 17.67 s, REGULAR 1 and LOCAL_REGULAR 1. Total batch elapsed 75 s, peak 6.6 GB. Source rounds/R11/cluster_out/X43_Z2TFLAT/Z2TFLAT_30693874.txt. This verifies t−5 regularity in the one-parameter special-fibre thin model and supplies both base-change steps of late_boundary.md.

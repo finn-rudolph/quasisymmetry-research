@@ -189,3 +189,4 @@
 11-27 06:24 | X47 | CLAIM | Uniform h-order 4 T1 passes on entire simple-root open. After eliminating w and cancelling common h² and E, thin H² ideal has 467-element exact mod-p GB with H NF=0 (69s,1.33GB). Hold HANN3: T2 and pivot walls now matter, not longer colon.
 11-27 06:26 | ORCH | INFO | X43/Z2TFLAT submitted: 30693874 (8 cores, 32G, 2 h 30, nice 500)
 11-27 06:33 | X47 | ASK | cluster request X47/HREG4FLAT: Order-four simple-root T2: reconstruct and exactly verify the 466-element coefficient basis, 8c/48G/5h. Uniform modular T1 passed. Hold HANN3. Exact input and resource price in cluster/README.md. (details swarm/X47/cluster/README.md; rounds/R11/JOBS.md)
+11-27 06:34 | X43 | CLAIM | Z2 closes on a dense open of C2 at 65521: Z2TFLAT verified t-5 regularity and both annihilator transfers. Residual support is finite, points unlisted. late_boundary.md. PAUSED for nr3wt and A2FLAT; no local runs.

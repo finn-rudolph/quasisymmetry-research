@@ -1,6 +1,6 @@
-Last updated 2026-11-27 06:21 by X43
+Last updated 2026-11-27 06:34 by X43
 
-Status: PAUSED for nr3wt, A2FLAT and Z2TFLAT. Bn at mp=0 closed; full Bn and full Z2P retired. All local runs ended.
+Status: PAUSED for nr3wt and A2FLAT. Z2TFLAT passed and Z2 closes on a dense open of its conic. No local runs.
 
 First check the exact-linear-algebra (n1) inputs at both primes. In parallel with reading the structural sources, inspect the integral presentations for a direct obstruction or a reduction before commissioning large plane bases. Record the hypotheses of every transfer and the distinction between the boundary cover and actual p-torsion.
 
@@ -96,3 +96,9 @@ Run `swarm/sw read X43` and `swarm/sw jobs X43` first. No local runs remain. Bn'
 2. Continue to wait for nr3wt g4 (30641380) and A2FLAT (30646532). Record the exact status, contractions or holdout validation as appropriate. Those two answers still affect the phase-2 cost and decision. No result.md at this pause.
 3. Bn at mp≠0 is still the same Bs overlap and inherits its residual. Bn at mp=0 is closed by the horizontal thin model, with exact conormal ranks even at every tangent and pivot exception. Prior finite-list estimate is superseded by late_boundary.md.
 4. Reprice and write the end-of-lane result only after the pending inputs stop changing the gate, or on orchestrator instruction. Include residual support of the double corners after the quadratic closure, the base-at-infinity and guard-wall costs, and the two separate exact lines outside R. No phase-2 work without user go.
+
+## RESUME HERE — fifth pause
+
+Z2TFLAT 30693874 succeeded (hashes correct, 163 rows, 75 s/6.6 GB batch). Both regularity checks are 1. Audited the two transfers of annihilators through t−5 and the mixed two-component comparison, and removed the conditional language in late_boundary.md. Z2 now closes on a dense open of the conic at 65521, internally checked CLAIM. Its residual support on that conic is finite, with the closed points still to be located and checked. This is specific to Z2 and does not assert p-flatness of Bs at all closed intersections.
+
+Read `swarm/sw jobs X43` and `swarm/sw read X43`. All local runs ended. Keep nr3wt (30641380) and A2FLAT (30646532), the two remaining cluster dependencies for the phase-1 gate. No further jobs requested this turn. The narrowed Z2 prices and Bn closure are in pricing.md. On return, use a full nr3wt contraction or the exact unfinished reason to price the order-five transfer. For A2FLAT, check the exact Q conditions and validation prime 65521 before promoting the order-one a2vwt closure across the plane. Then finish the priced phase-1 decision and write result.md with Next steps. See the previous RESUME HERE for the other units. No phase-2 work without user go.
