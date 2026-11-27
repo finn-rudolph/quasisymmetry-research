@@ -1,6 +1,6 @@
-Last updated 2026-11-27 02:28 by X47
+Last updated 2026-11-27 03:53 by X47
 
-PAUSED for HANN3. Piece B is closed exactly relative to model J. Every putative piece-A counterexample lies over the nonzero Cramer determinant D(h,s). The all-parameters assertion is open. All results are unrefereed. theorem.md gives proofs, scope and hashes.
+Active on local HANN3. Piece B is closed exactly relative to model J. Every putative piece-A counterexample lies over the nonzero Cramer determinant D(h,s). The all-parameters assertion is open. All results are unrefereed. theorem.md gives proofs, scope and hashes.
 
 ## RESUME HERE
 
@@ -54,3 +54,5 @@ New exact g-edge valuation closure: at z=W=g=0 and rank 2, choose a unit compone
 Follow-up controls: hreggen.txt, hregloc.txt record exact E and the two x-pivot charts. On the nonzero pivot chart the order-three modular obstruction is one-dimensional (409 weighted GB elements), and on the zero pivot chart it is zero-dimensional (151 elements, weighted length 28160). The characteristic-zero order-three torsion check is by the exact truncated normal form in theorem.md. The reduced g chart of the rank-two residue test was also cross-checked internally with msolve (gthird_control.txt). The g-z-unit specialized tests at h=1,2,3 are empty, but no eliminant in h of degree at most 60 appeared from its weighted basis normal forms, and a generic h run over F_p(h) timed out at 65 s (goffprobe.txt, gunivar.txt, goffgeneric.txt). Thus those samples do not give a universal parameter restriction. The Kummer contraction of the full g² colon preserved all 646 basis elements and the colon timed out again (gcontract.txt).
 
 All local runs are finished. HANN3 is the outstanding basis-dependent request. No result.md on this pause.
+
+At the 03:53 resume the orchestrator provided the read-only HSTRICT3 basis in scratch/HSTRICT3 and authorized sequential local tests with up to 6 GB. Input hash 776ebba164ca5b7711d4cfa415716e1eb609295ee354c1ae703d14d5abbd8812 matches the cluster input. Run the three probes and pure-row test first, then the full colon.
