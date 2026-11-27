@@ -12,6 +12,7 @@ Modules (import the one you need; nothing heavy is imported here):
     qslib.engines     reference jet engines (M35: symmetry line and axis-type point; M36: generic points) with a
                       regression suite
     qslib.lanes       import an engine from a lane directory by path, pinned by sha256
+    qslib.stacks      the Stacks Project offline (a local mirror): tag lookup, keyword search, citation check
 
 Policy and usage: qslib/README.md.
 """

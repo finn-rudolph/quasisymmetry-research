@@ -1,4 +1,4 @@
-Last updated 2026-11-27 14:15 by the orchestrator (Claude Opus 5.5): do not prove what is standard (the user)
+Last updated 2026-11-27 14:46 by the orchestrator (Claude Opus 5.5): Stacks citations through the offline mirror (swarm/sw stacks; the user)
 
 # Rules for every agent (lanes, referees, checkers, orchestrator)
 
@@ -76,9 +76,17 @@ Tags:
 - A `LEMMA` needs a complete written proof in the lane's directory.
 - **Do not prove what is standard** (the user, 27 Nov). Before proving a general statement (commutative algebra,
   algebraic geometry, PDE, analysis), check whether it is in the Stacks Project or a standard textbook, and if it is,
-  cite it precisely (Stacks lemma tag, or book, theorem and page) instead of proving it. Prove only what is specific to
-  our systems: its hypotheses, how they are verified, and how it is applied. A referee checks such citations and flags
-  a "new" lemma that is standard (X50's valuative criterion was Stacks 00IA).
+  cite it precisely instead of proving it. Prove only what is specific to our systems: its hypotheses, how they are
+  verified, and how it is applied. (X50's "new" valuative criterion was standard: closures of generic fibres and
+  specialization by dominating valuation rings, Stacks 00IA; compare the valuative criterion, 01KE.)
+  - **Stacks citations come from the offline mirror**: `swarm/sw stacks search "<words>"` (keyword search; try the
+    Stacks Project's own wording, several formulations), `swarm/sw stacks tag <TAG>` (the full statement). Cite the
+    tag and quote the statement's first line as the tool prints it; read its hypotheses before relying on it.
+    `swarm/sw stacks check <file>` resolves every tag cited in a file. Never cite a tag from memory.
+  - **Textbook and paper citations** (not covered by the mirror): book or paper, theorem and page; mark a citation you
+    could not check as "unverified".
+  - **Referees** re-run `swarm/sw stacks check` on the files they review, compare each tag's statement with its use,
+    and verify the textbook citations the argument relies on (on the web if needed).
 - A decisive claim (one that would change a fact of the knowledge graph: a `[1]` that settles part of a finite
   statement, an exact certificate, a `FOUND`, a numerical "no solution" used as evidence) is cross-checked before the
   status changes: by a second, independently written engine (at least on one slice or sample) or by the referee's
