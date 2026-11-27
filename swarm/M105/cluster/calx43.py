@@ -1,6 +1,6 @@
 """M105 cluster request CALX43: the line check (qslib.calibrate: g = 1 against g = 4) on one random generic line of
 X43's PLANEBOUND units, in their own mode (exact -g 2 -l 2, no pair cap).
-Last updated 2026-11-26 20:52 by lane M105 (Claude Opus 5.5)
+Last updated 2026-11-26 21:00 by lane M105 (Claude Opus 5.5)
 
 usage (from the repository root, in the job): python -B swarm/M105/cluster/calx43.py OUTDIR [--units Z2,Z2P,...]
          [--threads 16] [--cap 56] [--timeout 10000] [--seed 104] [--gen-only]

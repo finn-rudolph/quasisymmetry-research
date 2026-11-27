@@ -1,6 +1,6 @@
 """M105: the new qslib code against the tools it replaces, on real inputs (exact identities; reads only, writes into
 swarm/M105/scratch/ident/).
-Last updated 2026-11-26 20:58 by lane M105 (Claude Opus 5.5)
+Last updated 2026-11-26 21:00 by lane M105 (Claude Opus 5.5)
 
 usage: swarm/sw run M105 swarm/M105/checks/ident105.py [x43] [m93] [prof]
   x43   X43's PLANEBOUND inputs at g = 1 (copies in swarm/M105/scratch/x43/, sha256 as swarm/X43/cluster/hashes.txt):

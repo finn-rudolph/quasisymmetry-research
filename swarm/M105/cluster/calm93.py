@@ -1,6 +1,6 @@
 """M105 cluster request CALM93: the line check (g = 1 against g = 4) on one random generic line of M93's gate units
 whose lines exceed the workstation, in the gate's own mode (exact -g 2 -l 2, no pair cap).
-Last updated 2026-11-26 21:05 by lane M105 (Claude Opus 5.5)
+Last updated 2026-11-26 21:00 by lane M105 (Claude Opus 5.5)
 
 usage (from the repository root, in the job): python -B swarm/M105/cluster/calm93.py OUTDIR --units s0[,ni3,nr2,g0]
          [--in-dir ../out/M93/gate/in] [--threads 16] [--cap 120] [--timeout 10800] [--seed 104] [--tool auto]

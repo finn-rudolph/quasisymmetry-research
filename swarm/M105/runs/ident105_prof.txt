@@ -1,0 +1,20 @@
+start 11-26 21:09
+OK   f4_profile = f4prof.py on cal/Bs/Bs_L0_k1_g1.log (rounds, sel, new, zero, deg, largest, cpu): (129, 9605, 2235, 7462, 26, (847554, 851992, 26), 119)
+OK   f4_profile = f4prof.py on cal/Bs/Bs_L0_k1_g4.log (rounds, sel, new, zero, deg, largest, cpu): (282, 23142, 5114, 18112, 24, (78372, 81156, 24), 62)
+OK   f4_profile = f4prof.py on cal/Z2/Z2_L0_k1_g1.log (rounds, sel, new, zero, deg, largest, cpu): (93, 16789, 4260, 12707, 25, (219441, 357559, 24), 792)
+OK   f4_profile = f4prof.py on cal/Z2/Z2_L0_k1_g4.log (rounds, sel, new, zero, deg, largest, cpu): (192, 14118, 3467, 10750, 30, (259610, 429285, 30), 418)
+OK   f4_profile = f4prof.py on cal/a2vwt/a2vwt_L0_k1_g1.log (rounds, sel, new, zero, deg, largest, cpu): (109, 21393, 4977, 16486, 19, (288604, 438200, 19), 790)
+OK   f4_profile = f4prof.py on cal/a2vwt/a2vwt_L0_k1_g4.log (rounds, sel, new, zero, deg, largest, cpu): (449, 36992, 8961, 28117, 19, (68012, 136117, 19), 843)
+OK   f4_profile = f4prof.py on cal/g0e/g0e_L0_k1_g1.log (rounds, sel, new, zero, deg, largest, cpu): (1613, 46420, 13923, 32622, 34, (386340, 397098, 34), 408)
+OK   f4_profile = f4prof.py on cal/g0e/g0e_L0_k1_g2.log (rounds, sel, new, zero, deg, largest, cpu): (4974, 40789, 12611, 28469, 34, (258127, 266626, 34), 529)
+OK   f4_profile = f4prof.py on cal/g0e/g0e_L0_k1_g3.log (rounds, sel, new, zero, deg, largest, cpu): (6294, 43227, 13356, 30007, 34, (174395, 181753, 34), 647)
+OK   f4_profile = f4prof.py on cal/g0e/g0e_L0_k1_g4.log (rounds, sel, new, zero, deg, largest, cpu): (5017, 38951, 12172, 26948, 34, (139185, 145850, 34), 491)
+OK   f4_profile = f4prof.py on cal/g0e/g0e_L0_k1_g8.log (rounds, sel, new, zero, deg, largest, cpu): (7046, 47603, 14469, 33265, 33, (109505, 123829, 33), 1150)
+OK   f4_profile = f4prof.py on cal/s0e104/s0e_L0_k1_g1.log (rounds, sel, new, zero, deg, largest, cpu): (735, 53843, 17000, 36912, 30, (304157, 358527, 30), 2385)
+OK   f4_profile = f4prof.py on cal/s0e104/s0e_L0_k1_g4.log (rounds, sel, new, zero, deg, largest, cpu): (2232, 45206, 15372, 30087, 35, (241883, 295066, 35), 2884)
+OK   f4_profile = f4prof.py on cal/utT/utT_L0_k1_g1.log (rounds, sel, new, zero, deg, largest, cpu): (245, 19011, 4133, 15008, 29, (319155, 356259, 21), 84)
+OK   f4_profile = f4prof.py on cal/utT/utT_L0_k1_g4.log (rounds, sel, new, zero, deg, largest, cpu): (594, 27887, 6136, 21945, 29, (95190, 115327, 21), 38)
+OK   f4_profile = f4prof.py on cal/vtT/vtT_L0_k1_g1.log (rounds, sel, new, zero, deg, largest, cpu): (216, 23095, 5278, 18013, 29, (267725, 313481, 21), 67)
+OK   f4_profile = f4prof.py on cal/vtT/vtT_L0_k1_g4.log (rounds, sel, new, zero, deg, largest, cpu): (680, 37934, 8238, 29889, 29, (100921, 109649, 21), 32)
+0 DIFF
+end 11-26 21:09

@@ -1,0 +1,10 @@
+start 11-26 21:07
+OK   unitedge_g0_k3.ms source = cluster_gate_inputs.txt: cee6635e95c3e5e7
+OK   unitedge_g0_k3.ms reweight(zg=4) = the cluster twin: d455f3f3abb2a7be
+OK   unitedge_s0_k8.ms source = cluster_gate_inputs.txt: 6538d1e2487ee9ca
+OK   unitedge_s0_k8.ms reweight(zg=4) = the cluster twin: 29c59d9d25b1274e
+OK   unit3_w21322_ni3_k8.ms source = cluster_gate_inputs.txt: 3f23a7a63d59a94e
+OK   unit3_w21322_ni3_k8.ms reweight(zg=4) = the cluster twin: 47df6b3c
+OK   g0e restrict_to_line(seed 104) = cal104 line: cdc5e74999a067b4
+0 DIFF
+end 11-26 21:09

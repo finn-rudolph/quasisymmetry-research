@@ -1,0 +1,7 @@
+# M105 11-26 21:10: qslib.msolve.f4_profile totals of the line runs g = 1 -> g = 4 (seed 104, exact -g 2 -l 2, 4 threads; logs in swarm/M105/scratch/cal*/, regenerable with lines105.sh / python -m qslib.calibrate as in runs/cal_*.txt)
+M93 g0 k3   rounds  1613 ->  5017 (3.1x); largest area 1.53e+11 -> 2.03e+10 (7.6x smaller); zero 32622 -> 26948; F4 cpu 408 -> 491 (1.20); deg 34/34
+M93 nr2 k3  rounds   294 ->   782 (2.7x); largest area 1.04e+09 -> 2.78e+08 (3.8x smaller); zero 5069 -> 4961; F4 cpu 8 -> 3 (0.33); deg 48/48
+X43 Bs      rounds   129 ->   282 (2.2x); largest area 7.22e+11 -> 6.36e+09 (113.5x smaller); zero 7462 -> 18112; F4 cpu 119 -> 62 (0.52); deg 26/24
+X43 utT     rounds   245 ->   594 (2.4x); largest area 1.14e+11 -> 1.1e+10 (10.4x smaller); zero 15008 -> 21945; F4 cpu 84 -> 38 (0.46); deg 29/29
+X43 vtT     rounds   216 ->   680 (3.1x); largest area 8.39e+10 -> 1.11e+10 (7.6x smaller); zero 18013 -> 29889; F4 cpu 67 -> 32 (0.48); deg 29/29
+M93 ni3 k8  rounds  1226 ->  4636 (3.8x); largest area 1.55e+11 -> 1.67e+10 (9.2x smaller); zero 62879 -> 52876; F4 cpu 1054 -> 480 (0.46); deg 48/48

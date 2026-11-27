@@ -1,4 +1,4 @@
-Last updated 2026-11-26 21:00 by lane M105 (Claude Opus 5.5)
+Last updated 2026-11-26 21:09 by lane M105 (Claude Opus 5.5)
 
 # M105 cluster requests
 
@@ -60,8 +60,8 @@ the workstation: on s0's line (seed 104, (t, u) = (62912 + 1281 t, 57139 + 12968
 3.5 GB (g = 1 reached degree 30 in 695 s, g = 4 degree 35 in 1059 s; `swarm/M105/runs/cal104_s0e.txt`). The line's
 sign, set against the two plane runs when they end, is the second test of a line sign on M93's family (the g0 edge
 is the first: both its forms ran out of memory at 128G; the plain one runs at 380G). nr2 k 3's line fitted here (g = 4
-2.3x less CPU; `runs/cal_nr2.txt`). ni3 k 8: probed here first (`runs/cal_ni3.txt`); if its line does not finish
-within 3.5 GB, the same job takes it (`--units s0,ni3`).
+2.3x less CPU; `runs/cal_nr2.txt`). ni3 k 8's line fitted too (21:07: WEIGHTED, g = 4 2.2x less CPU and memory;
+`runs/cal_ni3.txt`), so CALM93 is s0 alone (submitted 21:05 as 30656699); no ni3 job is needed.
 
 **What.** `swarm/M105/cluster/calm93.py` takes the gate's own inputs (`../out/M93/gate/in/`, hash-checked against
 `swarm/M93/prior/runs/cluster_gate_inputs.txt`; regenerated with M93's `unitedge.py` / `unit3.py --write-only 1` from

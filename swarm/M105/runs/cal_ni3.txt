@@ -2,3 +2,12 @@
 swarm/M105/scratch/m93/unit3_w21322_ni3_k8.ms: sha256 3f23a7a63d59a94e5b7e35ef169be4d814b3f86e1459c6d0a28f04c0cb972b1a
 unknowns (weight as written) s1v:3 nr2:2 nr3:4 ni2:3 tau:1; parameters ['t', 'u', 'v']; guards zg (row 52, weight 1); median unknown weight 3; lambda* = 2 (K = 2)
 settings: -g 2, -l 2, -m none, 4 threads, timeout 900 s, cap 3.5 GB, slack 3 (min 60 s); guard weights 1,4 at scale 1
+L0 (t, u, v) = (62912 + 1281 t, 57139 + 12968 t, 47967 + 50511 t): 54 equations, 7 variables
+  L0  k=1  g=1   BASIS      wall   292.0  cpu   1055.5    1.50 GB  deg 48  zero 62879   rounds 1226   largest 379783 x 407192 (deg 36)
+  L0  k=1  g=4   BASIS      wall   151.1  cpu    480.6    0.68 GB  deg 48  zero 52876   rounds 4636   largest 123723 x 135294 (deg 39)
+summary (CPU s summed over 1 line(s); '-' = unfinished on some line; largest matrix over the lines):
+  k=1  g=1       1055.5   largest 379783 x 407192
+  k=1  g=4        480.6   largest 123723 x 135294
+VERDICT: WEIGHTED g = 4: 2.20x less CPU than g = 1
+(a line gives the sign, not the size: K70; 462 s in all; files in swarm/M105/scratch/cal105/ni3)
+rc=0 ended 11-26 21:07
