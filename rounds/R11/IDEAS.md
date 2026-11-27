@@ -366,7 +366,7 @@ I71 are open ends of a round-10 referee that had no entry. New ideas start at I7
   Pade at one 31-bit prime, as BPLANE's probe did; the determinant itself has degree up to 22997 and is not needed),
   then their gcd mod that prime (minutes). A small gcd on several lines h = c means no common curve component outside
   those lines' exceptional points.
-- State: open (new 27 Nov).
+- State: open (new 27 Nov). Prior-art check M108 launched 27 Nov (the user).
 
 ### I107. The remaining strata of (AX0)(i)'s lift at 65521 (source: `swarm/X47/result.md` Open strata, Next steps 2-3)
 
