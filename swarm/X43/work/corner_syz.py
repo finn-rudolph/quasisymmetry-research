@@ -1,4 +1,4 @@
-# Last updated 2026-11-27 02:12 by X43
+# Last updated 2026-11-27 05:57 by X43
 """Derive the first-order corner product test from syzygies on the normalized line."""
 import argparse
 from collections import defaultdict
@@ -12,19 +12,24 @@ from inputs import digest
 parser=argparse.ArgumentParser()
 parser.add_argument('src',type=Path)
 parser.add_argument('dest',type=Path)
-parser.add_argument('unit',choices=['rtT','utT'])
+parser.add_argument('unit',choices=['rtT','utT','Z2'])
 parser.add_argument('--prepare',action='store_true')
+parser.add_argument('--product',choices=['Y','UY'],default='Y',
+                    help='second boundary at Z2, for the truncated product membership')
 args=parser.parse_args()
 p=65521
 weights={
     'utT': {'T':-6,'U':6,'V':-12,'R':0,'Q':-6},
     'rtT': {'T':-6,'Z':6,'Up':0,'Vp':-12,'Q':-6},
+    'Z2': {'T':-6,'U':6,'Y':0,'V':-12,'R':-6},
 }
 w=weights[args.unit]
 data=msolve.parse_input(args.src.read_text()); assert data.report.ok and data.char==p
 names=list(data.variables)
 position={v:names.index(v) for v in names}
-U={'rtT':'Z','utT':'U'}[args.unit]
+second={'rtT':['Z'],'utT':['U'],'Z2':list(args.product)}[args.unit]
+U='*'.join(second)
+U2='*'.join(v+'^2' for v in second)
 jets=[v for v in names if v in w and v!='T']
 assert len(jets)==4
 parameters=jets+['t']
@@ -45,7 +50,7 @@ for row in data.polys:
         value=int(c)*pow(6,e[-1],p)
         if not order:
             thin[expo]=(thin[expo]+value)%p
-        elif e[position[U]]<2:
+        elif any(e[position[v]]<2 for v in second):
             shift=12*(e[-2]+e[-1])+sum(e[position[v]]*wi for v,wi in w.items())-degree
             thick[expo+(shift,)]=(thick[expo+(shift,)]+value)%p
     processed.append((thin,thick))
@@ -66,7 +71,7 @@ args.dest.mkdir(exist_ok=True,parents=True)
 out=(args.dest/(args.unit+'_corner_syz.txt')).resolve()
 code=f'ring r={p},({line_names}),dp;ideal F={",".join(equations)};matrix S=syz(F);print("SYZ "+string(nrows(S))+" "+string(ncols(S)));'
 code+=f'ring ext={p},({",".join(ambient)}),dp;short=0;ideal F=imap(r,F);matrix L[1][23]={",".join(shifts)};matrix S=imap(r,S);matrix K=L*S;'
-code+=f'ideal G=std(F+ideal({U}^2));'
+code+=f'ideal G=std(F+ideal({U2}));'
 code+='print("IMAGE "+string(ncols(K)));'
 code+=f'print("SHAPE "+string(size(G)));for(int i=1;i<=ncols(K);i++){{write("{out}",string(reduce(K[1,i],G)));}}'
 cmd=(args.dest/(args.unit+'_corner_syz.sing')).resolve()
@@ -88,7 +93,7 @@ full=ambient+['zg']
 def pack(row):return {e+(0,):c for e,c in row.items()}
 target=args.dest/(args.unit+'_K1.ms')
 guard=msolve.parse_polynomial('8*zg^4*b*t^2+6*zg^4*b*t-1',full)
-allrows=[pack(row) for row in equations_native+rows]+[msolve.parse_polynomial(U+'^2',full),guard]
+allrows=[pack(row) for row in equations_native+rows]+[msolve.parse_polynomial(U2,full),guard]
 msolve.write_input(str(target),allrows,p,full)
 print('K1',digest(target),len(allrows),flush=True)
 run=msolve.run_msolve(str(target),timeout=120,threads=2,mode='g2',linalg=2)
