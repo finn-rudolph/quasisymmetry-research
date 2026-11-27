@@ -1,4 +1,4 @@
-Last updated 2026-11-27 02:12 by X43
+Last updated 2026-11-27 02:17 by X43
 
 Status: Resumed on the failed plane products. The thin syzygy test succeeds for rtT. Checking utT and the g=16 line controls.
 
@@ -57,3 +57,9 @@ Read `swarm/sw read X43` and `swarm/sw jobs X43`. No local solver is running. Th
 4. The second-turn deliverable is geometry.md plus evidence_geometry.txt. The proof puts the two slope poles in the common corner, explains the 380 at the guard, makes F488 a simple native branch, distinguishes F514 as a scalar collision, and gives an actual finite Bn tangent image. It also identifies the unresolved quadratic as independent of horizontal e-sheet escape. Use pricing.md for revised per-unit estimates. Return the phase-1 gate after the pending units are priced, with the evidence levels and distinct outside-R prices. Write result.md with Next steps only when ending the lane.
 
 Third turn resumed at 02:06. Both full corner products exhausted 380G (rtP in 1h22, utP in 1h45). Work on replacement: use the exact line syzygies of the T=0 rows under the verified Kummer scaling. In both corner charts every term of the normalized first T slice has exponent -12 or +12 in the Kummer coordinate, so after removal of a common unit it is affine in (g/6)^2. Contract only the T-linear syzygy image further modulo U^2. This is exact for the truncated membership TU∈I+(T²) locally, by Nakayama on U. rtT has 483 line syzygies (37s, 0.38 GiB incl. images) and U membership succeeds on the whole normalized plane (0.1s, 35 basis rows), internally checked. This bypasses the 380G computation for the reduced K1 test. utT is in progress. This test still needs a trace identity or a higher-order chart to lift it to full product T1f. The existing Bs finite/conormal strategy remains the replacement for the failed full thick solve.
+
+utT syzygies pass also (708 line syzygies, 82s/0.69 GiB; 42-row plane membership basis, 0.2s/0.21 GB). The étale overlap transfers to vtT. Full product T1f needs the strict-trace hypothesis even though truncated K1 holds everywhere.
+
+Independent order-two rtT probe finished. Exact J3 = I+(T³,T² Z), guard weight 4, 636 rows in 120 s/1.47 GB. The T² annihilator contraction is D6 = (g−h)(inhomogeneous cubic)(7279h+g)^2 up to a unit. The troublesome homogeneous quadratic of D8 is absent. Off the three D6 curves (thus generically on the quadratic), T² gives an alternative modular boundary certificate. Characteristic-zero regularity reduces to the mixed annihilator of T with U=0, using the order-one p-flat family and M83 Lemma N. This provides a lower-dimensional exact comparison target instead of full product flatness on that quadratic. work/corner_square.py and corners2.md as assembled.
+
+The g1/g4/g16 calibrations on the same seed-104 line show g16 unfinished for both original full corner products. For Bs g16 finishes with a smaller largest matrix and slower CPU and more RSS than g4. These sampled controls give no preference for another full 380G formulation. Direct full-unit jobs are held while pricing the structurally reduced equations.
