@@ -389,6 +389,9 @@ I71 are open ends of a round-10 referee that had no entry. New ideas start at I7
   where g1's order is 3 (use theta = g1, k = 3); a second curve C_13 (s-degree 13 on h = 3, unidentified) belongs to the lift's
   g1-edge list too.
 - Prior-art check X49 launched 27 Nov (the user).
+- X49's check (27 Nov 12:07, `swarm/X49/PRIOR_ART.md`, unrefereed): open-ended with the core's fans (every core row vanishes at h = s = 0);
+  a raw-coordinate route for the corners (graph argument plus level chain) is the gate; theta = g1, k = 3 holds on the whole
+  g1-edge mod p; C_13 is not a lift stratum. Whole lift about 10-15 %.
 
 ### I102. A stratified Cramer rule for the pressure system (AX_p) (source: the orchestrator, 26 Nov; the user's choice)
 

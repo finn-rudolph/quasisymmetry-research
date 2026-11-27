@@ -1,0 +1,40 @@
+names ['k3v1', 'k3v3', 'k4v4', 'h', 's', 'g1'] params ['h', 's', 'g1'] rows 17
+(a) rank of exponent differences 6 of 6: 0 independent homogeneity weights
+(b) per-row order in each face ideal (0 = the row does not vanish on that face)
+    row terms       h       s      g1     h,s    h,g1    s,g1  h,s,g1
+      0   611       0       0       0       2       0       0       2
+      1  4565       0       0       0       1       0       0       1
+      2  4565       0       0       0       1       0       0       1
+      3  4565       0       0       0       1       0       0       1
+      4  1585       0       0       0       2       1       1       3
+      5   384       0       0       0       2       0       0       2
+      6   384       0       0       0       2       0       0       2
+      7   170       0       0       0       1       0       0       1
+      8 13587       0       0       0       1       0       0       1
+      9 13587       0       0       0       1       0       0       1
+     10  6200       0       0       0       2       1       0       3
+     11  6200       0       0       0       2       1       0       3
+     12  4564       0       0       0       1       0       0       1
+     13  1895       0       0       0       2       1       0       2
+     14  1895       0       0       0       2       1       0       2
+     15   664       0       0       0       2       0       0       2
+     16   664       0       0       0       2       0       0       2
+(c) per row: max(e_g1 - e_s), min(e_s - e_g1), range of e_h + 4 e_g1 and of e_s - e_g1 over the support
+      0  max(e_g1-e_s)=1  e_h+4e_g1 in [0,19]  e_s-e_g1 in [-1,8]  deg_h<=15 deg_s<=9 deg_g1<=4
+      1  max(e_g1-e_s)=3  e_h+4e_g1 in [0,32]  e_s-e_g1 in [-3,9]  deg_h<=25 deg_s<=12 deg_g1<=7
+      2  max(e_g1-e_s)=3  e_h+4e_g1 in [0,32]  e_s-e_g1 in [-3,9]  deg_h<=25 deg_s<=12 deg_g1<=7
+      3  max(e_g1-e_s)=3  e_h+4e_g1 in [0,32]  e_s-e_g1 in [-3,9]  deg_h<=25 deg_s<=12 deg_g1<=7
+      4  max(e_g1-e_s)=3  e_h+4e_g1 in [1,25]  e_s-e_g1 in [-3,8]  deg_h<=19 deg_s<=10 deg_g1<=5
+      5  max(e_g1-e_s)=1  e_h+4e_g1 in [0,16]  e_s-e_g1 in [-1,7]  deg_h<=13 deg_s<=8 deg_g1<=3
+      6  max(e_g1-e_s)=1  e_h+4e_g1 in [0,16]  e_s-e_g1 in [-1,7]  deg_h<=13 deg_s<=8 deg_g1<=3
+      7  max(e_g1-e_s)=1  e_h+4e_g1 in [0,14]  e_s-e_g1 in [-1,5]  deg_h<=11 deg_s<=6 deg_g1<=3
+      8  max(e_g1-e_s)=4  e_h+4e_g1 in [0,41]  e_s-e_g1 in [-4,11]  deg_h<=32 deg_s<=15 deg_g1<=9
+      9  max(e_g1-e_s)=4  e_h+4e_g1 in [0,41]  e_s-e_g1 in [-4,11]  deg_h<=32 deg_s<=15 deg_g1<=9
+     10  max(e_g1-e_s)=4  e_h+4e_g1 in [1,34]  e_s-e_g1 in [-4,10]  deg_h<=27 deg_s<=13 deg_g1<=7
+     11  max(e_g1-e_s)=4  e_h+4e_g1 in [1,34]  e_s-e_g1 in [-4,10]  deg_h<=27 deg_s<=13 deg_g1<=7
+     12  max(e_g1-e_s)=3  e_h+4e_g1 in [0,32]  e_s-e_g1 in [-3,9]  deg_h<=25 deg_s<=12 deg_g1<=7
+     13  max(e_g1-e_s)=2  e_h+4e_g1 in [1,25]  e_s-e_g1 in [-2,9]  deg_h<=19 deg_s<=11 deg_g1<=5
+     14  max(e_g1-e_s)=2  e_h+4e_g1 in [1,25]  e_s-e_g1 in [-2,9]  deg_h<=19 deg_s<=11 deg_g1<=5
+     15  max(e_g1-e_s)=1  e_h+4e_g1 in [0,19]  e_s-e_g1 in [-1,8]  deg_h<=15 deg_s<=9 deg_g1<=4
+     16  max(e_g1-e_s)=1  e_h+4e_g1 in [0,19]  e_s-e_g1 in [-1,8]  deg_h<=15 deg_s<=9 deg_g1<=4
+(d) pivots of M48s elimination (unknown, pivot): [('k8v0', '70/7373*s'), ('k8v6', '60/32971*h'), ('k7v0', '280/3177*s'), ('k7v1', '-35/57186*s*g1'), ('k7v2', '-8/4025*h'), ('k7v5', '240/463*h'), ('k6v0', '-20/101*s'), ('k6v1', '-6/221*h'), ('k6v2', '-5/9446*h*s*g1'), ('k6v5', '-16/297*h'), ('k5v0', '-120/223*s'), ('k5v1', '-5/446*s*g1'), ('k5v2', '-1/49*h'), ('k5v4', '4/3*h'), ('k4v0', '3/2*s'), ('k4v1', '-12/29*h'), ('k4v2', '1/50*h*s*g1'), ('k3v0', '3*h')]

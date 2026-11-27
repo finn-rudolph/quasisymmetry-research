@@ -1,0 +1,5 @@
+edge_g1_k3_w324_g4: 19 polys in ['k3v1', 'k3v3', 'k4v4', 'h', 's', 'zg', 'g1']; theta = g1, + theta^4; Kummer [3, 2, 4], guard weight 4; input sha256 36a5fc03685bb4391996dfedb71c8ececb5485b6b70da7751a1622653df118a1
+DRL basis: BASIS (g2, 646 elements); input sha256 36a5fc03685bb439; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 59.1 s; peak 1.68 GB
+646 basis elements, 26368710 characters
+theta^3 reduces to 0 (T1f with D = 1 over the torus): 1; least such k: 3; dim of the ideal: 3; OK; script sha256 edfbdc3709540997; Singular 4.4.1 /usr/bin/Singular; 2.0 s; peak 0.26 GB
+done 62.1 s

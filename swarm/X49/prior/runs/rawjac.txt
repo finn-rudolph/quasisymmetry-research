@@ -1,0 +1,10 @@
+raw (h, s symbolic): 76 eqs, 43725 terms, 4 s
+  kernel vectors (h, s components): [(19499, 0)]
+point 0: residual nonzero rows 0 (0 = on L); Jacobian rank 17 of 18 normal coordinates; columns not needed for the rank (kernel meets them): ['h', 'k8v6']
+  kernel vectors (h, s components): [(7699, 0)]
+point 1: residual nonzero rows 0 (0 = on L); Jacobian rank 17 of 18 normal coordinates; columns not needed for the rank (kernel meets them): ['h', 'k8v6']
+  kernel vectors (h, s components): [(53242, 0)]
+point 2: residual nonzero rows 0 (0 = on L); Jacobian rank 17 of 18 normal coordinates; columns not needed for the rank (kernel meets them): ['h', 'k8v6']
+  kernel vectors (h, s components): [(58630, 0)]
+point 3: residual nonzero rows 0 (0 = on L); Jacobian rank 17 of 18 normal coordinates; columns not needed for the rank (kernel meets them): ['h', 'k8v6']
+done 10 s

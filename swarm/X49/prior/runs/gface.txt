@@ -1,0 +1,3 @@
+rows at g1 = 0: 17 nonzero of 17
+FAILED (timeout after 900 s (killed)); script sha256 ce8228205827ecb0; Singular 4.4.1; 900.1 s; peak 0.69 GB
+Singular NOT OK: timeout after 900 s (unfinished, not a result: the std of K0 with h, s symbolic plus the colon by (z, w - h^3 s) did not finish in 15 min)
