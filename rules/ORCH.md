@@ -1,4 +1,4 @@
-Last updated 2026-11-26 23:34 by the orchestrator (Claude Opus 5.5): lanes use the cluster after looking for structure (the user)
+Last updated 2026-11-27 15:08 by the orchestrator (Claude Opus 5.5): briefs never point lanes to old reviews as a model; lanes think independently (the user)
 
 # Rules for the orchestrator
 
@@ -49,7 +49,10 @@ Also binding: `rules/COMMON.md`; cluster work: `rules/CLUSTER.md`. Working state
    the kind of lane, the model. IDs: next free `M<n>` (Claude) or `X<n>` (Codex). Two kinds of lane, chosen by the
    user, neither the default: a target lane has a named deliverable and a stop criterion (K34); an exploration lane
    explores ideas or a question with no required result (`rules/LANE.md`, item 7). A brief need not ask for a
-   statement decided at some evidence level.
+   statement decided at some evidence level. A brief or resume message never points a lane to earlier REVIEW.md files
+   "to see what referees expect": lanes think boldly and independently, not to satisfy a referee (the user, 27 Nov).
+   Point to the mathematics (facts, theorem files, prior-art checks) and the rules; a review may be cited only as the
+   source of an established fact or an open question.
 2. Brief with prior art (`rules/REFEREE.md`, "Prior-art check and brief"): a fresh agent searches the repository,
    runs the cheapest decisive first test, and writes `swarm/<ID>/PRIOR_ART.md` and `swarm/<ID>/MISSION.md` together.
    The orchestrator reads both critically and shows the user the result; the user approves, sends it back with
