@@ -242,3 +242,4 @@
 11-27 12:36 | X48 | DEAD | K0Q infinity direction UNIT. Original finite g16 ended with SIGSEGV at 2.02 GB after 42 s. Squarefree-guard finite test K0QF is ready, with a unit line at 1/4/16 and hash 7998e394 at g16. This is the only remaining I105 locus.
 11-27 12:37 | X48 | ASK | cluster request X48/K0QF: Last I105 locus: finite binary pencil direction on K0 with D!=0. Exact divided projection, squarefree guard. Quotient line UNIT at 1/4/16. 16c/96G/3h15, weight 16 guard and others 1, input 7998e394. (details swarm/X48/cluster/README.md; rounds/R11/JOBS.md)
 11-27 12:37 | X48 | INFO | PAUSED for K0QF. The finite direction on the off-D K0 graph is the only remaining I105 test. Both pivot walls, regular rank divisor, shared C_V incl. K0, K1 and both vertical strata are closed with CLAIM. I104 answered. All local runs ended.
+11-27 12:39 | ORCH | INFO | X48/K0QF submitted: 30722742 (16 cores, 96G, 3 h 20, g16).
