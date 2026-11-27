@@ -1,4 +1,4 @@
-Last updated 2026-11-27 16:40 by the knowledge cleanup agent of round 11's close (Claude Opus 5.5): K63, K70, K76, K84, K91 lines; K93 new
+Last updated 2026-11-27 18:55 by the batched short referee of R12 (Claude Opus 5.5): K67, K84 lines
 
 # Knowledge base: index (read by every agent at start)
 
@@ -260,7 +260,8 @@ superseded them, the commit that still holds the text); every index line states 
   (t a ring variable: one basis over Q) or without a basis over Q (associated primes of the special fibre, M86; Koszul
   lifting of complete-intersection pieces, X47); only the roots of D stay exceptional (theta = product at corners,
   Proposition K); walls by integral ratios and relative (T1); no block-order reconstructions; every residue class
-  counts ((ii-a) on g0 = 6, M83-M86; (AX0)(i)'s piece A, X47).
+  counts ((ii-a) on g0 = 6, M83-M86; (AX0)(i)'s piece A, X47); thick units with three parameters ((i) at stage 11,
+  orders 3-8) ran out of memory at 128-380 G (M93's gate).
 - K93 [AX][cert] Lifting at one prime pointwise, where the escape is affine: divided coordinates with a unit minor,
   exact chain identities, residue units mod p, no (T2) (X45); residue families one order up by exact graphs and an
   order-two obstruction (X48); lost pole units by integral pole coordinates (X51); raw corners by exact quotient
@@ -319,7 +320,9 @@ superseded them, the commit that still holds the text); every index line states 
   no complete method over Q; mod p one weighted-F4 run decided (i) at stage 11 (M88, K63). A plane may reduce to a
   line (X47: (AX0)(i) on h = 0 by two K65 certificates); a Cramer circuit with exact left relations confines
   (AX0)(i) to a curve D(h, s) = 0 (X47); its det vanishes on every zero family with g_1 != 0 (a parameter power in
-  the target cancels): at (AX0)(i)'s corner s divides every det, strip h^a s^b first (X56, proved).
+  the target cancels): at (AX0)(i)'s corner s divides every det, strip h^a s^b first (X56, proved); the eliminant
+  (I : theta^k) ∩ F_p[s] on a line is every circuit's floor: for g_1^2 the order-jump curves C_V, C_13, so more
+  circuits did not shrink D = 0, and only det M (deg >= 2600 on h = 3) is exact (M108, mod p).
 - K70 [msolve][GB] Weighted F4 by Kummer substitution (sound for any variable, guards included) decided every plane
   and volume DRL could not ((ii-a)'s chart AN, Z_0, W11ALL, (AX0)(i)'s chart AN). Weight the guard variables too: on
   three planes g = 2-4 cut memory 1.4-15x and CPU 1.8-20x (ET0's and M93's g0-edge lines the exceptions). Lines give

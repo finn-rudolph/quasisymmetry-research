@@ -1,0 +1,13 @@
+Last updated 2026-11-27 18:51 by the batched short referee of R12 (Claude Opus 5.5)
+Referee reruns of M93's first test (PRIOR_ART.md Sec. 4), 27 Nov 18:26-18:28, swarm/sw run M93 (cores 0-3), M93_SCR in a
+scratch directory outside the repository; inputs swarm/M88/scratch/gen3/core3_65521.pkl, core3l_65521.pkl (as M93).
+
+1. swarm/M93/prior/unit3.py core3_65521.pkl --w 2,1,3,2,2 --chart 2 --k 1 --timeout 600 --mem 3.0 --cores 0-3
+   3-parameter core, P(1, w), w = [2, 1, 3, 2, 2], chart nr3 = 1, + tau^2, guard zg (h0) g0 s0 - 1, Kummer [3, 2, 4, 3, 5]:
+   54 polys; input sha256 4b3917bdef98c2c1 (41878360 bytes)   [M93's log: the same hash]
+   DRL basis: BASIS (g2, 24 elements); msolve 0.11.0+dev (master ws build); 11.6 s; peak 1.58 GB
+   tau^1 in Jbar + tau^2: 1; dim 4; Singular 4.4.1 0.1 s                       [M93: 24 elements, 11.4 s, 1]
+2. swarm/M93/prior/chartk.py core3l_65521.pkl --w 2,1,3,2,2 --chart 4 --timeout 500 --cores 0-3
+   line (3, 2t - 7, 2 + 11t), chart ni3 = 1, guard zg * (66*t**2 - 219*t - 42) - 1; input sha256 1cc74b2869ea6734
+   DRL basis: BASIS (g2, 571 elements); 36.1 s; peak 1.27 GB
+   least k with tau^k in J over the whole line: 8; dim(J + tau) = 2, dim(J + tau + t) = 1   [M93: 571, 38.3 s, 8]

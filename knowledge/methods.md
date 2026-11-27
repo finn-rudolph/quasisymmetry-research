@@ -1,4 +1,4 @@
-Last updated 2026-11-27 16:40 by the knowledge cleanup agent of round 11's close (Claude Opus 5.5): K84 split into K84 and K93; K18, K45, K60, K70, K90 rewritten; trails
+Last updated 2026-11-27 18:55 by the batched short referee of R12 (Claude Opus 5.5): K67 (M108), K84 Scope (M93, X43)
 
 # Knowledge base: methods and tools
 
@@ -878,6 +878,15 @@ formats: `qslib/README.md`.
     ([[c1729b41|The s = 0 graph forces s into every (AX0)(i) Cramer determinant (X56)]]); a corner-adapted circuit
     (R11 I112) must strip certified powers h^a s^b and show that the rest is a unit at the origin (on lines: order at
     the origin = a + b). Look for such zero families before pricing a circuit at a boundary point.
+    The floor of every circuit for a target theta^k on a line h = c is the eliminant E_k = (I : theta^k) ∩ F_p[s]
+    (Singular quotient and eliminate, about a minute): it separates what the ideal forces from support and
+    column-order artefacts (M108, (AX0)(i), mod 65521 on h = 3, 5). For g_1^2 it forces the order-jump curves of g_1
+    on the g_1 = 0 part of the fibres, C_V = {32 h^5 + 32 h^3 + 48 h^2 s + 3 s = 0} (X47's g_1-edge rank drop) and an
+    unidentified C_13, into every det; for g_1^3 nothing (E_3 = s^5). A g_1^(k+1) support lifted at a generic point is
+    g_1 times the g_1^k support (the same system): lift at a point of the jump locus. The canonical denominator den
+    (K65's series and Pade) is certified mod p only; the exact polynomial is det M, which is larger (X47's circuit:
+    deg det M(3, s) >= 2600 against den's 1262) and kept C_V, C_13 and s = -h in every circuit tested even where den
+    lost them. So more circuits did not shrink D = 0 (R11 I106; about 10 %, thousands of core-h by K67 at that size).
 - Scope: (AX)(ii-a) chart B, stage 10 (210 x 210 pivot systems; shared points: the origin, four points on g0 = 0,
   [0:1:0]; two orders were not enough: 29,110 common points mod p); (AX0_2)(i) (45 equations, square 422: the whole
   (h, s)-plane in about 6 core-h locally, three orders, 1.6-2.1e6 coefficients of <= 1060 bits, 47-60 primes).
@@ -892,8 +901,9 @@ formats: `qslib/README.md`.
   two primes. Source: `swarm/M57/theorem.md`, `REVIEW.md`; `swarm/M59/theorem.md`, `REVIEW.md`;
   `swarm/X38/REVIEW.md` (verdicts 4-11), `swarm/X38/cluster/README.md`;
   X47's two bullets ACCEPTED (exact), `swarm/X47/REVIEW.md` (verdicts 1, 2); the corner limit of circuits proved,
-  `swarm/X56/REVIEW.md` (verdicts 2-4); added 2026-11-19 by the referee of M57; rewritten 2026-11-27 by the referee of
-  X56
+  `swarm/X56/REVIEW.md` (verdicts 2-4); the eliminant floor and det sizes CLAIM mod 65521 on two lines,
+  `swarm/M108/REVIEW.md` (verdicts 1-5); added 2026-11-19 by the referee of M57; rewritten 2026-11-27 by the referee of
+  X56 and by the batched short referee of R12 (M108)
 
 ### K75. Two-parameter projections through a small finite fibre: norms, lengths, proper models, Galois transport
 - Lesson: when guarded linear eliminations (pivots free of the fibre unknowns) and a weighted sign quotient reduce the
@@ -1213,15 +1223,24 @@ formats: `qslib/README.md`.
   statements on the plane reduce to one line, (T1) does not. (AX0)(i)'s piece A at 65521 (X47, model J, 3 unknowns,
   parameters h, s, g_1): jet infinity (order 6, basis of 64), the bounded s-edge (order 5, basis of 62), the bounded
   h-edge (order 4 on the simple-root open, order 2 on the walls z = 1/24, 1/32), each check seconds to minutes locally,
-  one cluster run (HWALL2's wall 32: 507 s, 12.6 GB); what is left there: `missing` of ea4faafd.
+  one cluster run (HWALL2's wall 32: 507 s, 12.6 GB); what is left there: `missing` of ea4faafd. (AX)(i) at stage
+  11 with h0, g0, s0 all symbolic (M93's check and gate, M60's core, P(1; 2,1,3,2,2), 65521): the fibre boundary at
+  jet infinity is never empty (57781 weightings), five charts of orders 1, 3, 3, 3, 8 (D = 1 on a line) and edges
+  g0, h0, s0 -> 0 of orders 3, 4, 8; the order-1 unit 12 s, the order-3 chart nr2 74 s / 5 GB on a node, but the
+  order-8 vertex, the g0-edge and the s0-edge out of memory at 128-380 G: thick units with three parameters are
+  walled by memory in the core's coordinates (the g0-edge was then taken pointwise, K93). (ii-a)'s plane at 65521
+  (X43's check): (n1) `[1]` in seconds once the unknowns are weighted (unweighted: out of memory at 3 GB), a3vwt's
+  family with (h0, g0) both ring variables 407 elements in 1-2 min with D = 1, utP's corner D = 1 only at zg^4.
 - Evidence: the lemmas proved (ACCEPTED: M83, M85, M86; the exact condition and the (T2) bullet as textbook algebra,
   X50; X47's strata, exact at 65521); units exact mod p and over Q at one prime, CLAIM as a whole. Source:
   `swarm/M83/theorem.md` (Sec. 2-4, 6, 9), `swarm/M83/REVIEW.md` (verdicts 1-16, Errors 1-2, Open ends 3),
   `swarm/M85/theorem.md` (Sec. 1-4), `swarm/M85/REVIEW.md` (verdicts 1-10, Errors 1-3, Open ends 3-4),
   `swarm/M86/theorem.md` (Sec. 1-4), `swarm/M86/REVIEW.md` (verdicts 1-12); `swarm/X47/theorem.md`,
   `swarm/X47/REVIEW.md` (verdicts 4-7); `swarm/X50/principle.md` Sec. 1-2, `swarm/X50/REVIEW.md` (verdicts 1-7);
-  `swarm/X54/REVIEW.md` (verdicts 5, 9); added 2026-11-24 by the referee of M83; rewritten 2026-11-27 by the
-  round-11 close review (the pointwise route moved to K93)
+  `swarm/X54/REVIEW.md` (verdicts 5, 9); the three-parameter and plane sizes CLAIM mod p, `swarm/M93/REVIEW.md`
+  (verdicts 3, 5, 6; the gate from job logs), `swarm/X43/REVIEW.md` (Check, verdicts 1-3); added 2026-11-24 by the
+  referee of M83; rewritten 2026-11-27 by the round-11 close review (the pointwise route moved to K93) and by the
+  batched short referee of R12 (Scope)
 - Reopen if: a unit's family-form basis has p as a bad prime (p dropped from the reconstruction, or (G'3) fails); or
   a bad corner point where (B1) fails (a double point, cut at t0 = 27/5) resists Proposition K and Theorem L; or on
   the plane the certificates D vanish on curves that no choice of theta removes, or the vertical associated primes

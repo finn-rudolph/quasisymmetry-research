@@ -1,4 +1,4 @@
-Last updated 2026-11-27 16:40 by the knowledge cleanup agent of round 11's close (Claude Opus 5.5): section "Round 11 close"
+Last updated 2026-11-27 18:55 by the batched short referee of R12 (Claude Opus 5.5): section "Batched short referee of R12"
 
 # Knowledge reviews
 
@@ -1044,3 +1044,20 @@ Cramer circuits): unrefereed, so not entered (`rules/ORCH.md`, A lane's life 2);
 Not changed, though checked: the facts named in the edited entries (statuses read from `knowledge/graph/`; only
 0d44ccda and 319e2825 were superseded, and the ledger's M81 and M75 lines already name their successors). No
 evidence level was raised; job-log readings are labelled as such.
+
+## Batched short referee of R12 (27 Nov): M93, M107, M108, X43's check, M109
+
+By the batched short referee of the prior-art checks M93, M107, M108, X43's check and the library lane M109
+(`swarm/<ID>/REVIEW.md`; X43: section "Check"). Their attempts, left out at round 11's close as unrefereed, are now
+in the ledger.
+
+| Entry | File | Action | Reason |
+|---|---|---|---|
+| K67 | M | Cramer-circuit bullet: the eliminant floor (I : theta^k) ∩ F_p[s], the generic-lift trap, den against det, det's size; evidence; index line | M108 REVIEW verdicts 1-5 |
+| K84 | M | Scope: (i)'s three-parameter thick units (sizes, gate) and (ii-a)'s plane probes; evidence; index line | M93 REVIEW verdicts 3, 5, 6; X43 REVIEW Check verdicts 1-3 |
+| attempts.md | A | (AX)(i): M93 line; (AX0)(i): M107, M108 lines; (ii-a) first target: X43's check line | the five reviews |
+
+Checked against sources: the gate outcomes against the M93/GATE rows of `rounds/R11/JOBS.md` and `rounds/R12/JOBS.md`
+(job logs, no cluster-result check); C_V against `swarm/X47/theorem.md` l. 111. M109: no knowledge change (the limit
+of `stacks check` is a code fix, `swarm/M109/REVIEW.md` Errors 1).
+

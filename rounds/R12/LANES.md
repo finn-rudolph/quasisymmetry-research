@@ -12,8 +12,8 @@ and general vacuum. Ideas: `IDEAS.md` (new programmes I119-I126, X57). Lanes: to
 - X43 (Astra, paused; row below): resume when X43/PLANEBOUND nr3wt and X43/A2FLAT answer (`JOBS.md`).
 - Cluster: M93's two 380 GB gate reruns; the I95SING Singular controls, then a cluster-result check on d8c90967
   (`JOBS.md` NOTE rows).
-- Unrefereed: the prior-art checks M93, M107, M108 and X43's, and the library lane M109; a batched short referee
-  (the user: yes; running since 27 Nov 18:24) before their findings enter the knowledge base (`rounds/R11/RESULTS_REVIEW.md`, correction 1).
+- Refereed 27 Nov 18:56 (batched short referee, the user): M93, M107, M108, X43's check, M109 (`swarm/<ID>/REVIEW.md`). Open
+  from it: `swarm/sw stacks check` misses citations wrapped across lines (M109 REVIEW).
 - Graph open ends (`rounds/R11/RESULTS_REVIEW.md`): 6770bf8b's second leg (pcross at rational points); a second
   checker for 6957894c's left relations.
 - For the user: should exact Q-models (M56's, X45's rows) become tool facts of the graph?

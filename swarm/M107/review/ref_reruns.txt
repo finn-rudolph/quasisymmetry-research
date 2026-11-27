@@ -1,0 +1,10 @@
+Last updated 2026-11-27 18:51 by the batched short referee of R12 (Claude Opus 5.5)
+Referee rerun of M107's T6 (PRIOR_ART.md Sec. 4), 27 Nov 18:28, run as swarm/sw run M93 (cores 0-3; M107's block 4-7
+was X58's), --cores 0-3, output directory outside the repository; core swarm/M107/scratch/core_65521.pkl.
+
+swarm/M107/prior/unit107.py core_65521.pkl --edge g1 --k 2 --wk 3,2,4 --gw 4 --cores 0-3
+  edge_g1_k2_w324_g4: 19 polys in [k3v1, k3v3, k4v4, h, s, zg, g1]; theta = g1, + theta^3; Kummer [3, 2, 4], guard weight 4;
+  input sha256 03daff7defa0cc256d2816ff64220b8c1896bffa4f6a9e9991ad1999ab69970d
+  DRL basis: BASIS (g2, 646 elements); msolve 0.11.0+dev; 38.5 s; peak 1.43 GB
+  theta^2 reduces to 0 (T1f with D = 1 over the torus): 0; dim of the ideal: 3; Singular 4.4.1 1.6 s
+  [M107: 646 elements, 44 s, 1.43 GB, g1^2 not in Jbar + g1^3]

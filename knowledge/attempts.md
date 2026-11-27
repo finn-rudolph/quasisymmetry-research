@@ -1,4 +1,4 @@
-Last updated 2026-11-27 17:10 by the orchestrator (Claude Opus 5.5): the model of R11's Codex lanes
+Last updated 2026-11-27 18:55 by the batched short referee of R12 (Claude Opus 5.5): M93, M107, M108, X43 check lines
 
 # Knowledge base: ledger of attempts per open statement
 
@@ -361,6 +361,15 @@ form: (AX)(i) replaced by pi(E_T(R))]]).
   one run per prime** (14 h 08 / 27 h 33, 161 GiB; [[0ff527cf|(AX)(i) at stage 11 on h0 g0 s0 != 0 (M88)]], CLAIM,
   cluster-result checked). Stopped: deliverables met. Scope: stage 11, 65521 / 65519, h0 g0 s0 != 0 (g0 = 0, s0 = 0
   lie outside (i)); not over Q, one exporter. Price per direction: K63. `swarm/M88/result.md`, `REVIEW.md`.
+- M93 (round 11 prior-art check, no lane; the user, 26 Nov; R11 I67): lift W11ALL's `[1]` at 65521 (M60's stage-11
+  core, h0 g0 s0 inverted) to characteristic 0 by thick boundary units (K84). Measured mod 65521: the fibre boundary
+  at jet infinity is never empty (57781 weightings), five charts of P(1; 2,1,3,2,2) of orders 1, 3, 3, 3, 8 (D = 1 on a
+  line), edges g0, h0, s0 -> 0 of orders 3, 4, 8; with three parameters the order-1 unit has D = 1 (12 s), the
+  others did not fit 3.5 GB. The gate (M93/GATE, job logs): chart nr2 (order 3) answered in 74 s / 5 GB; the g0-edge
+  (order 3) and the ni3 vertex (order 8) out of memory at 380 G, the s0-edge (order 8) at 192 G (its 380 G rerun
+  running). Stopped: no lift lane (about 5 %, heuristic); the g0-edge was taken pointwise instead (X45, X48, X51).
+  Open: jet infinity over the torus and the other strata (`missing` of [[0ff527cf|(AX)(i) at stage 11 on h0 g0 s0 !=
+  0 (M88)]]). Scope: one prime, CLAIM measurements. K84; `swarm/M93/PRIOR_ART.md`, `REVIEW.md`.
 - X42 (round 11 prior-art check, no lane; the user, 26 Nov): E_T as a route to characteristic 0 (the orchestrator's
   question): E_T's ideal mod p under calibrated weights, cut by two of (i)'s three functions on E_T to a finite set, the
   third non-zero there, lifted to Q. Stopped: walled at step 1 by degree (a plane section has > 10^4 points, 902f1626; a
@@ -607,6 +616,12 @@ only over pi(E_A(R)) cap D_ell,0 ([[4fdfb117|Theorem 1, restricted container for
   [[b9112a7a|(AX)(ii-a) first target on h0 g0 (8h0 + g0) != 0, chart L != 0]]). Stopped: deliverable met. Scope: one
   chart, one prime. Open: Route D (three parameters, priced at 200 days / 600 GB from DRL factors in R10) re-priced
   with the guard weighted (R11 I93). K70; `swarm/M104/result.md`, `REVIEW.md` verdict 3.
+- X43's prior-art check (round 11; launched X43, R11 I65): the plane's one-prime route at 65521 under the guard
+  weight. Outcome: stratum (n) void on h0 g0 (8h0 + g0) != 0 ((n1) `[1]` at 65521 by msolve and Groebner.jl, at 65519
+  by msolve; unweighted out of memory at 3 GB); a3vwt's (T1f) with D = 1 on the whole plane (two engines); utP's corner
+  certificate D = 1 on g0 = 6 at zg^4; vtP and nr2wt (order 4) unfinished at 3 GB. The E_A route moves the wall (K88).
+  Scope: CLAIM, mod p. X43's lane results (paused): unrefereed, not entered. K84; `swarm/X43/PRIOR_ART.md`,
+  `REVIEW.md` (Check).
 - Over Q: no piece. K67 is priced out on chart AN (M72, M82 above); the route under work is M83's, M85's and M86's
   (one prime, then the plane; `swarm/M85/REVIEW.md` Open ends 3 for the plane's open strata); on g0 = 6 the genuine
   special class t = 3 mod v is closed at 65521 (CLAIM, M86); other exceptional classes of the units are open. 65519
@@ -641,6 +656,12 @@ Statement: [[ea4faafd|(AX0)(i)]]; [[881d8f5d|Theorem A0]] needs it. (AX0) as M34
 - Referee of M106 (26 Nov): reran all four decisive charts on the committed qslib (hashes and F4 counts identical), and
   chart AN again with an own Kummer writer and msolve run directly; reran h = 0 at 65519 (`[1]` in 26 s); the stage-9
   volume control (must be non-unit) unfinished at 2.6 GB in both forms. `swarm/M106/REVIEW.md` verdicts 1-7.
+- M107 (round 11 prior-art check of R11 I101; launched X47): model J's core over Q (17 rows, small denominators, equal
+  to M48's mod-p core) and the first boundary inventory of the lift at 65521: jet infinity and the s-edge closed exactly
+  (finished and accepted in X47's review, [[d4dedf66|Strata of the one-prime lift of (AX0)(i) at 65521 (X47)]]); edge
+  orders h 6, s 4, g_1 2 with D != 1 on the g_1-edge; every row vanishes on h = s = 0; the h-edge and the corners
+  unfinished at 2 GB; Singular std over Q on one line unfinished at 560 s (mod p 3.8 s). Stopped: brief written
+  (CLAIM measurements, one prime). `swarm/M107/PRIOR_ART.md`, `REVIEW.md`.
 - X47 (round 11, target lane, Codex, Astra then gpt-6.2-sol, R11 I101; brief of the prior-art check M107): over Q in model J.
   Piece B (h = 0): guard equation, z-pivots and the sign parity t = s^2 reduce M48's native core to the z-line; two
   K65 certificates (BPLANE, 192 primes, 5 min) and an exact gcd of six linear factors, each fibre closed over Q:
@@ -655,6 +676,12 @@ Statement: [[ea4faafd|(AX0)(i)]]; [[881d8f5d|Theorem A0]] needs it. (AX0) as M34
   strict chart (HSTRICT3: normal form h^3), the h^3 colon (timeouts at 1200 s and 7200 s), HREG4FLAT (466-element
   reconstruction, no candidate at 7936 bits), HWALL2's z = 1/24 input (misguarded by a shadowing loop). All checks
   rerun by the referee. K67, K84, K93; `swarm/X47/result.md`, `theorem.md`, `swarm/X47/REVIEW.md`.
+- M108 (round 11 prior-art check of R11 I106, no lane): shrink D(h, s) = 0 by more Cramer circuits and close the
+  rest by K67. Outcome (mod 65521 on h = 3, 5): every g_1^2 circuit vanishes on the order-jump curves C_V (X47's
+  g_1-edge rank drop) and C_13, forced by the eliminant (I : g_1^2) ∩ F_p[s]; g_1^3 circuits lifted at a point of C_V
+  avoid them in den but not in det M, which also keeps s = -h; deg det M(3, s) >= 2600. Stopped: walled as posed;
+  exact route about 10 % at thousands of core-h (K67; heuristic). Scope: two lines, seven circuits, one prime.
+  `swarm/M108/PRIOR_ART.md`, `REVIEW.md`.
 - X49 (round 11, gated structural lane, Codex, gpt-6.2-sol, R11 I107; brief of its prior-art check; two turns): the lift's open
   strata at 65521. (h, s) corner in M48's raw coordinates: level-8 quotient coordinates (the planned s = 0 graph fails
   on k8v1 != 0), then guarded projections P_L (levels >= L eliminated by monomial pivots) and chains of graph

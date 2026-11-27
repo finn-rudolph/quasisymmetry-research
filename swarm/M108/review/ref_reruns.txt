@@ -1,0 +1,11 @@
+Last updated 2026-11-27 18:51 by the batched short referee of R12 (Claude Opus 5.5)
+Referee rerun of M108's T1 on h = 3 (PRIOR_ART.md Sec. 3), 27 Nov 18:29-18:30, run as swarm/sw run M93 (cores 0-3);
+core swarm/X47/scratch/coreq.pkl, sha256 a8059a6b1d83d555eacf... (= swarm/M107/scratch/coreQ.pkl).
+
+swarm/M108/prior/jump108.py coreq.pkl --h 3 --k 2,3 --inf 0
+  core sha256 a8059a6b1d83d555  h = 3  p = 65521; Singular 4.4.1; 65.2 s; peak 0.13 GB; dimI 4, sizeG 77
+  E2: degree 20, factors [1^1](s+27132) [13^1] [1^6](s); e2 identical to runs/jump_h3_e2.txt
+  E3: s^5
+Arithmetic (swarm/sw run M93 -c ...): -576/29 = 38389 = -27132 mod 65521 (C_V on h = 3); -104000/1203 = 13094 mod 65521
+  (C_V on h = 5); 3 s (16 h^2 + 1) + 32 h^3 (h^2 + 1) = 32 h^5 + 32 h^3 + 48 h^2 s + 3 s vanishes at (3, -576/29) and
+  (5, -104000/1203) over Q; X47 theorem.md l. 111: V_g is proportional to 32h^5+32h^3+48h^2 s+3s.
