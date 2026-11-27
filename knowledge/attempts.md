@@ -1,4 +1,4 @@
-Last updated 2026-11-27 09:29 by the referee of X47 (Claude Opus 5.5)
+Last updated 2026-11-27 12:47 by the referee of X49 (Claude Opus 5.5)
 
 # Knowledge base: ledger of attempts per open statement
 
@@ -618,8 +618,21 @@ Statement: [[ea4faafd|(AX0)(i)]]; [[881d8f5d|Theorem A0]] needs it. (AX0) as M34
   strict chart (HSTRICT3: normal form h^3), the h^3 colon (timeouts at 1200 s and 7200 s), HREG4FLAT (466-element
   reconstruction, no candidate at 7936 bits), HWALL2's z = 1/24 input (misguarded by a shadowing loop). All checks
   rerun by the referee. `swarm/X47/result.md`, `theorem.md`, `swarm/X47/REVIEW.md`.
+- X49 (round 11, gated structural lane, Astra, R11 I107; brief of its prior-art check): the lift's open strata at
+  65521. (h, s) corner in M48's raw coordinates: the planned s = 0 graph through the residue sheet does not exist on
+  k8v1 != 0 (k8v0, k8v1 enter only through s k8v0 - (2h + s) k8v1); level-8 quotient coordinates Y, T = h k8v6 give an
+  exact graph with a unit Jacobian and close the corner with raw levels 3-7 integral, any level-8 poles, and one
+  first k4v0 pole chart ([[1fe0eca7|Raw (h, s) corner strata of the one-prime lift of (AX0)(i) at 65521 (X49)]]).
+  Stopped: the gate called failed by its letter after about 20 min; earlier raw poles unmeasured beyond that chart
+  (each level 4-7 leaves two columns that only later rows see). g_1-edge: Gamma_V confined to at most 60 residue
+  h-values at quadratic order, the eight multiplier centres exact over Q with positive-dimensional direction schemes,
+  the z-unit residues located (1134 points off Q, positive-dimensional on Q = 0); no T2, nothing closed there. X47's
+  fans reproduce byte for byte. Scope: one prime, raw coordinates of model J. `swarm/X49/result.md`, `theorem.md`,
+  `swarm/X49/REVIEW.md` (continuation priced there).
 - Over Q: what is left is piece A over the curve D(h, s) = 0 (X47). Routes: more Cramer circuits and K67's resultant
-  test mod p to shrink the curve to points (R11 I106); or finish the lift at 65521 (R11 I107).
+  test mod p to shrink the curve to points (R11 I106, walled as posed by M108's check); or finish the lift at 65521
+  (R11 I107: X49 closed the raw-integral (h, s) corner; the earlier raw poles at (h, s) decide whether the corners
+  have a uniform method).
 
 ## (AX_p), pressure, stage 10-11, parameters (h^, g0, c0, p0) and s0
 

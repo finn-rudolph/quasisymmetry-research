@@ -1,4 +1,4 @@
-Last updated 2026-11-27 09:29 by the referee of X47 (Claude Opus 5.5)
+Last updated 2026-11-27 12:47 by the referee of X49 (Claude Opus 5.5)
 
 # Knowledge reviews
 
@@ -867,3 +867,12 @@ One row per entry touched.
 | K84 | M | rewritten: five bullets (complete-intersection (T2) without a basis over Q; cheap (T1) by cancelling a common order-two coefficient; walls by integral ratios, formal uniqueness and relative (T1); a residue graph closed by a unit Jacobian including theta; rank-two normal sheets) and a generator pitfall (a loop rebinding generator names); Scope and Evidence extended; index line | verdicts 4-7, 9 |
 | K67 | M | two bullets: a plane reduced to a line (piece B); Cramer circuits with exact left relations, without expansion (D(h, s) g_1^2); Scope sentence and Evidence; index line | verdicts 1, 2 |
 | attempts.md | A | (AX0)(i): new line for X47; the closing "Over Q" line rewritten | verdicts 1-10 |
+
+## Referee of X49 (27 Nov)
+
+By the referee of X49 (the remaining strata of (AX0)(i)'s one-prime lift at 65521, R11 I107; `swarm/X49/REVIEW.md`).
+
+| Entry | File | Action | Reason |
+|---|---|---|---|
+| K84 | M | new bullet (a free top-level direction breaks a raw graph argument: exact quotient coordinates first; silent columns in a raw level chain); Scope and Evidence extended; index line | verdicts 1-4 |
+| attempts.md | A | (AX0)(i): new line for X49; the closing "Over Q" line rewritten | verdicts 1-10 |

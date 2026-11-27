@@ -1,0 +1,119 @@
+Last updated 2026-11-27 12:45 by the referee of X49 (Claude Opus 5.5)
+
+Referee reruns of X49's scripts on a scratch copy (outputs redirected outside the repository), 27 Nov 12:37-12:50,
+cores 4-7, each through swarm/sw run X49. Each output was compared with the lane's evidence file (identical up to
+timings unless said). Wall times: raw49 --rebuild 6 s; symbol49 face/jac 1-2 s; corner49 1 s; high49 3 s;
+lower49 1 s; rankone49 geometry, gamma49, mult49 1 s each; greduce (X47) 5 s; zsplit49 --off-q 4 s; zfinite49 27 s;
+zsplit49 (both Q charts) 1 s; X47's faces/triple/mixed 4/6/15 s.
+
+== out_symbol49.py_face
+Raw cache SHA-256 d38c6313d9757b87d397920bf98d892ff77ded88e2b71b7f17fe90c71afb1c3c
+face 65521 OK; script sha256 2623d06b5497260d; Singular 4.4.1 /usr/bin/Singular; 1.2 s; peak 0.18 GB {'len': '17', 'faceEqualsL': '0'}
+== out_symbol49.py_jac
+Raw cache SHA-256 d38c6313d9757b87d397920bf98d892ff77ded88e2b71b7f17fe90c71afb1c3c
+Unit normal pivots {'k3v3': 4, 'k4v1': 6, 'k3v0': -21/5*g1, 'k3v1': -3/5*g1, 'k5v2': 8, 'k5v4': -1/5*g1, 'k4v2': 6/7*g1^2, 'k6v1': 160/17*g1, 'k6v5': -64/11*g1^2, 'k5v1': -240/137*g1^3, 'k7v5': 640/201*g1, 'k7v2': -128/603*g1, 'k6v2': 320/1139*g1^4, 'k8v6': 640/1407*g1^2, 'k7v1': 4480/20703*g1^5} remaining ['s', 'k4v4']
+Rank-drop minors 369 shortest 10
+Rank drop OK; script sha256 090a9df68582cecb; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.18 GB {'basis': '1'}
+s=0 unit pivots {'k3v3': 4, 'k4v1': 1, 'k3v0': g1, 'k3v1': g1, 'k4v2': g1, 'k5v4': 4/5*g1, 'k5v2': 2/15, 'k6v5': 4/15*g1^2, 'k6v1': -4/9*g1, 'k5v1': -4/37*g1^3, 'k7v5': -8/27*g1, 'k7v2': 8/405*g1, 'k6v2': -4/153*g1^4, 'k8v6': -8/189*g1^2, 'k7v1': -56/2781*g1^5} remaining ['k4v4']
+s=0 order-two remainders 1 shortest: ['(-896/27, [(k8v1, 1), (g1, 5)])']
+== out_corner49.py___order_2
+Raw cache SHA-256 d38c6313d9757b87d397920bf98d892ff77ded88e2b71b7f17fe90c71afb1c3c
+Sample-selected normal determinant factorization (-20971520/3, [(66*g1^10 + 196*g1^8 + 228*g1^7*k4v0 - 7296*g1^6*k4v0^2 + 14400*g1^7*k5v0 + 120*g1^6 + 4475*g1^5*k4v0 + 26304*g1^4*k4v0^2 + 85248*g1^3*k4v0^3 - 26400*g1^5*k5v0 - 243840*g1^4*k4v0*k5v0 - 8640*g1^5*k6v0 + 344*g1^3*k4v0 + 7800*g1^2*k4v0^2 + 37728*g1*k4v0^3 + 82944*k4v0^4 - 3840*g1^3*k5v0 - 97440*g1^2*k4v0*k5v0 - 368640*g1*k4v0^2*k5v0 - 230400*g1^2*k5v0^2 - 2640*g1^3*k6v0 - 24960*g1^2*k4v0*k6v0, 1), (g1, 3)])
+graph order 1 updates [('k8v6', 364)] bad []
+graph order 2 updates [('k7v1', -11440), ('k7v2', 21840), ('k8v6', -4368)] bad [(56, 116480), (71, -116480)]
+== out_high49.py
+Raw cache SHA-256 d38c6313d9757b87d397920bf98d892ff77ded88e2b71b7f17fe90c71afb1c3c
+beta 4/7*h^2 + 12/7*h*s - 8/7*k3v3 + 1/14
+highest row 52 Y coefficient 24 T coefficient 192/7*h + 384/7*s
+highest row 53 Y coefficient -336 T coefficient -192*h - 384*s
+highest row 54 Y coefficient 0 T coefficient -96
+highest row 56 Y coefficient 280 T coefficient 0
+highest row 57 Y coefficient 0 T coefficient 160
+highest row 67 Y coefficient -24 T coefficient -192/7*h - 384/7*s
+highest row 68 Y coefficient 336 T coefficient 192*h + 384*s
+highest row 69 Y coefficient 0 T coefficient 96
+highest row 71 Y coefficient -280 T coefficient 0
+highest row 72 Y coefficient 0 T coefficient -160
+Explicit graph residual support []
+Highest quotient face OK; script sha256 884a1d205fbf2065; Singular 4.4.1 /usr/bin/Singular; 1.2 s; peak 0.18 GB {'equalsSheet': '0', 'dim': '5', 'basis': 'k8v6,k8v0,k7v5,k7v2,k7v1,k6v5,k6v2,k6v1,k5v4,k5v2,k5v1,k4v4,k4v2,k4v1,k3v3,k3v1,g1+12*k3v0,k3v0*ig-5460'}
+Unit quotient pivots {'k3v3': 4, 'k4v1': 6, 'k3v0': -21/5*g1, 'k3v1': -3/5*g1, 'k5v2': 8, 'k5v4': -1/5*g1, 'k4v2': 6/7*g1^2, 'k6v1': 160/17*g1, 'k6v5': -64/11*g1^2, 'k5v1': -240/137*g1^3, 'k7v5': 640/201*g1, 'k7v2': -128/603*g1, 'k6v2': 320/1139*g1^4, 'k8v0': 1280/201*g1^2, 'k8v6': 2560/201*g1^5, 'k7v1': -7168/15133*g1^5} remaining ['s', 'k4v4']
+Highest quotient Jacobian OK; script sha256 3746d4db7e6f0547; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.18 GB {'dim': '-1', 'basis': '1'}
+Highest quotient rank F4 control a5cdef4498d1769b55cedfb6a0da14b1d864b4b7ca6795ec16c989cc7f765127 UNIT (g2, 1 elements); input sha256 a5cdef4498d1769b; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.18 GB
+== out_lower49.py
+Raw cache SHA-256 d38c6313d9757b87d397920bf98d892ff77ded88e2b71b7f17fe90c71afb1c3c
+level 4, z = 0 short minors [(2, 9, 16/3), (2, 16, -16/3), (2, 24, -32/15), (2, 42, 32/105)]
+level 4, z = 1/8 short minors [(2, 9, -16), (2, 16, 16), (2, 24, 32/5), (2, 42, -32/35)]
+level-4 columns absent ['k4v2']
+level 4 z 0 active ['k4v0', 'k4v4'] unit pivots {'k4v0': 8, 'k4v4': 1} remaining ['k4v1', 'k4v2'] residue zero cols ['k4v1', 'k4v2']
+level 4 z 1/8 active ['k4v0', 'k4v4'] unit pivots {'k4v0': 8, 'k4v4': 1} remaining ['k4v1', 'k4v2'] residue zero cols ['k4v1', 'k4v2']
+level 5 z 0 active ['k5v0', 'k5v4'] unit pivots {'k5v0': -80, 'k5v4': 1} remaining ['k5v1', 'k5v2'] residue zero cols ['k5v1', 'k5v2']
+level 5 z 1/8 active ['k5v0', 'k5v4'] unit pivots {'k5v0': -80, 'k5v4': 1} remaining ['k5v1', 'k5v2'] residue zero cols ['k5v1', 'k5v2']
+level 6 z 0 active ['k6v0', 'k6v5'] unit pivots {'k6v0': -16, 'k6v5': 1} remaining ['k6v1', 'k6v2'] residue zero cols ['k6v1', 'k6v2']
+level 6 z 1/8 active ['k6v0', 'k6v5'] unit pivots {'k6v0': -16, 'k6v5': 1} remaining ['k6v1', 'k6v2'] residue zero cols ['k6v1', 'k6v2']
+level 7 z 0 active ['k7v0', 'k7v5'] unit pivots {'k7v0': 168, 'k7v5': 1} remaining ['k7v1', 'k7v2'] residue zero cols ['k7v1', 'k7v2']
+level 7 z 1/8 active ['k7v0', 'k7v5'] unit pivots {'k7v0': 168, 'k7v5': 1} remaining ['k7v1', 'k7v2'] residue zero cols ['k7v1', 'k7v2']
+first pole level 4 depth 4 rows 13 guard u*g1 OK; script sha256 85fefbf3a616d625; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.18 GB {'dimension': '6', 'size': '9'}
+first pole level 4 depth 5 rows 31 guard u*g1 OK; script sha256 e67c10cc3d593918; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.18 GB {'dimension': '-1', 'size': '1'}
+== out_rankone49.py_geometry
+h*Vw coefficients in (a,d) -51/26624*h^2*s + 85/212992*h + 17/106496*s -85/212992*h*s - 17/106496*s^2
+Gamma_V equations 17*h^3*s + 24*h^2*s^2 - 3*x*h + 5*h*s + 3*s^2 32*h^5 + 32*h^3 + 48*h^2*s + 3*s
+V OK; script sha256 95c0c82fe0be9340; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.09 GB {'dimension': '1', 'length': '-1', 'basis': 'h*s*iv-1,x*h*iv-s^2*iv-21846*h^2-8*h*s-21842,h^3+26618*x*iv-22523*s*iv+2048*h+16381*s,x*s*iv^2-21842*s^2*iv^2+8*s^2*iv+21851*h^2+5,x^2*iv^2-14563*s^2*iv^2+26*s^2*iv-29117*h^2-80*h*s-64*s^2+21857,s^3*iv+21846*h^2*s+8*h*s^2-x+21842*s,x*s^2*iv-21839*x*h^2+15481*h^2*s+21863*h*s^2+8*s^3-2731*x+26392*s,h*s^3+17404*x^2*iv+19313*x*s*iv-29572*s^2*iv+22523*x*h-352*h*s-5204*s^2,h^2*s^2+8446*x*s*iv+29604*s^2*iv+8190*x*h+28580*h*s-6143*s^2,x*h^2*s+10082*x*h*s^2-10082*s^4+5355*x^2*iv+24140*x*s*iv+32253*s^2*iv+15120*x^2-16826*x*h+25831*x*s+19590*h*s-19800*s^2,s^5+17404*x^3*iv+1877*x^2*s*iv+10579*x^2*h+28203*x*h^2-8190*x^2*s+29703*x*h*s+14772*h^2*s-6143*x*s^2-30227*h*s^2-16620*s^3+13447*x+21269*s', 'rank_zero': '1', 'p7_1': '0', 'l7_1': '16', 'p5_1': '0', 'l5_1': '22', 'p6_1': '0', 'l6_1': '22', 'p7_2': '0', 'l7_2': '20', 'p7_0': '0', 'l7_0': '22', 'p0_1': '0', 'l0_1': '28'}
+multipliers OK; script sha256 4e1aaae9078c4095; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.09 GB {'dimension': '0', 'length': '8', 'basis': 'h*iv-11171*s*iv-14449*x+24810*h-15175*s,x*iv-31518*s*iv-2563*x-31922*h+21395*s,h*s+15962*s^2-2777*iv^2-17136*iv+32561,x*s-4101*s^2-11019*iv^2-22494*iv+23353,h^2+18629*s^2-5602*iv^2-27072*iv+6759,x*h+25356*s^2-14462*iv^2-24575*iv-13347,x^2+29739*s^2+31474*iv^2-11743*iv-22305,iv^3+6389*s^2+22018*iv^2+12580*iv+27614,s*iv^2-29686*s*iv+1521*x+27593*h-26258*s,s^2*iv-29457*s^2-4807*iv^2+7178*iv-10437,s^3-27645*s*iv+23416*x-13834*h+30634*s', 'rank_zero': '1', 'p7_1': '0', 'l7_1': '4', 'p5_1': '0', 'l5_1': '4', 'p6_1': '0', 'l6_1': '4', 'p7_2': '0', 'l7_2': '4', 'p7_0': '0', 'l7_0': '4', 'p0_1': '-1', 'l0_1': '0'}
+multiplier locus over Q OK; script sha256 36668fcaf2c68beb; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.09 GB {'basis': '10752*h^8-3040*h^6-1952*h^4-331*h^2-21,423360*iv-14956032*h^6+24023072*h^4-2354560*h^2-3809019,45*s-2688*h^7+928*h^5+460*h^3+84*h,720*x-31456*h^7+6736*h^5+5765*h^3+1323*h', 'length': '8'}
+== out_gamma49.py
+Chart 7 1 quadratic rows [(0, 5), (0, 6), (0, 15), (0, 16), (5, 15), (5, 16), (6, 15), (6, 16), (15, 16)] leading degrees [2, 3]
+Pivot 7 1 degree 20 binary forms [(28, (20, 2, 2, 0)), (28, (20, 2, 2, 0)), (37, (26, 2, 2, 0)), (37, (26, 2, 2, 0)), (28, (20, 2, 2, 0)), (28, (20, 2, 2, 0)), (28, (20, 2, 2, 0)), (28, (20, 2, 2, 0)), (37, (26, 2, 2, 0))]
+Common binary factor [('h^2 + 29078*h + 49193', 1), ('h^2 + 36443*h + 49193', 1)]
+Removed common guarded base factors x^4 + 51286*x^2 + 64156
+u OK; script sha256 660f072525ad9f7a; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.09 GB {'dim': '0', 'size': '16', 'h_projection': 'h^36+23034*h^34-27818*h^32-17630*h^30+5327*h^28-7770*h^26-26227*h^24-30984*h^22+5239*h^20-19986*h^18-10504*h^16+29665*h^14-6633*h^12-16531*h^10-9703*h^8-31885*h^6+12175*h^4+3721*h^2+32479', 'length': '36', 'short': 'h*v^3-5029*v^4-27721*h^3*iv-7069*h^2*v*iv-26063*h*v^2*iv+29653*v^3*iv-7337*h^2*iv^2+3750*h*v*iv^2+19078*v^2*iv^2+10923*h*iv^3-3733*v*iv^3-1275*iv^4-22108*h^2-27791*h*v-5493*v^2+12382*h*iv-5895*v*iv-1654*iv^2-11256'}
+modular F4 control 5dee4dfaf848d4110e289fef96f78f9a86f8b03c9180427c4f1a730d6f72cbd3 BASIS (g2, 16 elements); input sha256 5dee4dfaf848d411; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.09 GB
+v OK; script sha256 a086a6d047f25471; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.09 GB {'dim': '0', 'size': '16', 'h_projection': 'h^36+23034*h^34-27818*h^32-17630*h^30+5327*h^28-7770*h^26-26227*h^24-30984*h^22+5239*h^20-19986*h^18-10504*h^16+29665*h^14-6633*h^12-16531*h^10-9703*h^8-31885*h^6+12175*h^4+3721*h^2+32479', 'length': '36', 'short': 'h*u^3+18309*u^4-2570*h^3*iv+16527*h^2*u*iv+6214*h*u^2*iv-17994*u^3*iv+29775*h^2*iv^2-10372*h*u*iv^2-3722*u^2*iv^2-7546*h*iv^3+4559*u*iv^3-11540*iv^4-8697*h^2-17789*h*u+26232*u^2-17693*h*iv-9397*u*iv+24495*iv^2-2512'}
+modular F4 control 68f030d6386e17cbf6b26c91ba105a369ed1d407774c67b006e0c85ccad60628 BASIS (g2, 16 elements); input sha256 68f030d6386e17cb; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.09 GB
+First-pivot wall factors (44161, [(x + 220, 1), (x + 65301, 1), (x + 10306, 2), (x + 55215, 2), (x^2 + 13159, 1), (x^2 + 19601, 1), (x^2 + 61285, 1), (x^2 + 6998*x + 2955, 1), (x^2 + 58523*x + 2955, 1), (x^4 + 41783*x^2 + 12359, 1)])
+Chart 0 1 quadratic rows [(5, 6), (5, 7), (5, 15), (5, 16), (6, 7), (6, 15), (6, 16), (7, 15), (7, 16), (15, 16)] leading degrees [2, 3]
+Pivot 0 1 degree 32 binary forms [(34, (24, 2, 2, 0)), (34, (24, 2, 2, 0)), (39, (28, 2, 2, 0)), (39, (28, 2, 2, 0)), (34, (24, 2, 2, 0)), (43, (30, 2, 2, 0)), (43, (30, 2, 2, 0)), (43, (30, 2, 2, 0)), (43, (30, 2, 2, 0)), (45, (32, 2, 2, 0))]
+Common binary factor [('h^2 + 13159', 1), ('h^2 + 19601', 1), ('h^2 + 29078*h + 49193', 1), ('h^2 + 36443*h + 49193', 1)]
+Removed common guarded base factors x^8 + 18525*x^6 + 11895*x^4 + 32730*x^2 + 34936
+u OK; script sha256 11afec4bb95d2cbc; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.10 GB {'dim': '-1', 'size': '1', 'h_projection': '1', 'length': '0', 'short': '1'}
+modular F4 control 8e5371161d3804e41f26579e0ec741c19ef63ef352ddf07228cfee0efdfef85e UNIT (g2, 1 elements); input sha256 8e5371161d3804e4; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.10 GB
+v OK; script sha256 c7ceb0bc6078191d; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.10 GB {'dim': '-1', 'size': '1', 'h_projection': '1', 'length': '0', 'short': '1'}
+modular F4 control 07e33aec4289738e3443094dfffd4bf7ae36a08fef229690c2e1b796e7b4814c UNIT (g2, 1 elements); input sha256 07e33aec4289738e; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.10 GB
+Common pivot-wall support x^4 + 57331*x^2 + 61170
+== out_mult49.py
+residue degree-eight ring; factors (1, [(x^2 + 13159, 1), (x^2 + 19601, 1), (x^2 + 29078*x + 49193, 1), (x^2 + 36443*x + 49193, 1)])
+Chart 0 1 quadratic rows [(5, 6), (5, 7), (5, 15), (5, 16), (6, 7), (6, 15), (6, 16), (7, 15), (7, 16), (15, 16)] leading degrees [2, 3]
+active forms 10
+Z OK; script sha256 d2cbee4484c0be85; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.09 GB {'dim': '1', 'size': '16', 'length': '-1', 'projection': 'h^8+18525*h^6+11895*h^4+32730*h^2-30585'}
+W OK; script sha256 8c4e5a8cac87f4b1; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.09 GB {'dim': '1', 'size': '16', 'length': '-1', 'projection': 'h^8+18525*h^6+11895*h^4+32730*h^2-30585'}
+G OK; script sha256 82337510cefab0b1; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.09 GB {'dim': '1', 'size': '10', 'length': '-1', 'projection': 'h^8+18525*h^6+11895*h^4+32730*h^2-30585'}
+== b3_greduce
+quadratic and 19 remainders linear in Y; smallest [367, 369, 369, 490, 490, 616, 794]
+b79dc3c14e772598ad73fddb0a5aaa235624a45be995e14e0b463a858dcb4d57 BASIS (g2, 316 elements); input sha256 b79dc3c14e772598; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 3.3 s; peak 0.26 GB
+OK; script sha256 87151bb5081cb7db; Singular 4.4.1 /usr/bin/Singular; 0.4 s; peak 0.08 GB {'dim': '1', 'vdim': '-1'}
+== b3_zsplit49.pyoff_q__tmp_claude_1000__home_.txt
+Projected off Q 488df0e54219aa68e4e94e2334804c21aaa7329a59395822b8f49581e655deda BASIS (g2, 301 elements); input sha256 488df0e54219aa68; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 3.4 s; peak 0.39 GB
+Nonunit leading ideal ('z^2*h^1*s^1*iv^12', 'h^4*iv^12', 'z^2*h^2*iv^12', 'z^4*iv^12', 'Y^4*s^4*iv^8', 'Y^4*h^1*s^3*iv^8', 'Y^4*h^2*s^2*iv^8', 'z^6*s^2*iv^8')
+== b3_zfinite49.pyzfinite49.py.txt
+OK; script sha256 3656fe3eb9cd8a68; Singular 4.4.1 /usr/bin/Singular; 25.2 s; peak 0.08 GB {'dimension': '0', 'length': '1134', 'inputNF': '0', 'lexSize': '5'}
+h degree 1134 distinct roots 1134 factor degrees and multiplicities [(2, 1), (2, 1), (2, 1), (23, 1), (23, 1), (44, 1), (44, 1), (70, 1), (70, 1), (100, 1), (189, 1), (189, 1), (376, 1)]
+lex sha256 4be3f3a6ebf647cbb87ae337ab7e8f6929f6eecb350fc10965c590a2322019f1
+== b3_zsplit49.pyzsplit49.py.txt
+Q=0 off w-pivot wall; row sizes [160, 117, 117, 57, 171, 171, 4]
+8ba79def6c3e668c68a1a34f368724b0a79fbd5de211daba8769dff52b3f6256 BASIS (g2, 25 elements); input sha256 8ba79def6c3e668c; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.09 GB
+OK; script sha256 bf6aa7a5c469b678; Singular 4.4.1 /usr/bin/Singular; 0.2 s; peak 0.09 GB {'dim': '1', 'size': '25', 'length': '-1', 'short': 'h^4+4*z*h^2+2*z^2+32760*h^2-26618', 'h_projection': 'h^18-20443*h^16+30775*h^14-26685*h^12-15826*h^10-23559*h^8+32233*h^6+25658*h^4-7513*h^2-16901'}
+== b3_zsplit49.pywall.txt
+Q=0 on w-pivot wall; row sizes [77, 185, 185, 185, 83, 59, 59, 36, 344, 344, 208, 208, 185, 111, 111, 81, 81, 8, 3]
+00502b1e003baa04a7e0953c5278743b341d54aad1f4c68cca0089c82e430d85 BASIS (g2, 17 elements); input sha256 00502b1e003baa04; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.08 GB
+OK; script sha256 560243e4e4f1a963; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.08 GB {'dim': '0', 'size': '17', 'length': '16', 'short': 'w^2+23281*h^2-30628*h*s-22608*s^2-20286*h*iv+18491*s*iv+16791*iv^2+27363*w+16791', 'h_projection': 'h^16-4063*h^14-17350*h^12+10413*h^10-2049*h^8+26094*h^6-7051*h^4-21720*h^2-2083'}
+== level-3 rows at h=s=0 (referee, lev3.py inline): residue z(z-1/8)=0
+basis g1*ig-1, k3v3^2+8190*k3v3  (8190 = -1/8 mod 65521)
+== fan reruns (sha256; X47's archived files)
+faces exit 0 4 s
+triple exit 0 6 s
+mixed exit 0 15 s
+b8d4236198ecf595d2b7cee0f0dd24eba48b17ae4a30fcd8d67bc9476bdc85f2  fan_faces.txt
+5f6d8d1a27563d65560958607f3c13b5589db547fd23e882b5d748d9360a8c03  fan_mixed.txt
+146bf8c3d3f68b3b6660e9108150e3806a4e2139d24ebd4190b9e71b13a22bbd  fan_triple.txt
+b8d4236198ecf595d2b7cee0f0dd24eba48b17ae4a30fcd8d67bc9476bdc85f2  swarm/X47/faces.txt
+146bf8c3d3f68b3b6660e9108150e3806a4e2139d24ebd4190b9e71b13a22bbd  swarm/X47/triple.txt
+5f6d8d1a27563d65560958607f3c13b5589db547fd23e882b5d748d9360a8c03  swarm/X47/mixed.txt

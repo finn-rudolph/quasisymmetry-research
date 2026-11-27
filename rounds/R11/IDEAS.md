@@ -1,4 +1,4 @@
-Last updated 2026-11-27 10:54 by the orchestrator (Claude Opus 5.5): I106 walled as posed (M108's check); I107 note
+Last updated 2026-11-27 12:48 by the referee of X49 (Claude Opus 5.5): I107 state (X49 tried, partly); U45 new
 
 # Round 11: ideas and unexplained regularities
 
@@ -382,16 +382,32 @@ I71 are open ends of a round-10 referee that had no entry. New ideas start at I7
   balance v(s) + v(g_1) = 4 v(h); X47's fans are unrefereed, `swarm/X47/REVIEW.md` verdict 8).
 - First test: the g_1-edge z-unit order-2 coefficient ideal and its residue height, as on the h-edge (15-30 min on
   four cores, 3 GB); rerun `faces.py`, `triple.py`, `mixed.py` before relying on a fan.
-- State: open (new 27 Nov). I106 may make it unnecessary for Theorem A0.
+- Notes: M108's check (27 Nov): the g1-edge rank drop projects onto C_V = {3s(16h^2+1) + 32h^3(h^2+1) = 0}, where
+  g1's order is 3. X49's prior-art check (27 Nov 12:07, `swarm/X49/PRIOR_ART.md`): theta = g1, k = 3 on the whole
+  g1-edge mod p; C_13 is covered by E_g (not a lift stratum); the core is fat at the corners (every core row vanishes
+  at h = s = 0), so the corners were re-posed in M48's raw coordinates.
+- State: **tried by X49 (27 Nov, gated lane): partly.** Closed (exact at 65521, ACCEPTED): the (h, s) corner with raw
+  levels 3-7 integral and any level-8 poles, by level-8 quotient coordinates (the planned raw s = 0 graph does not
+  exist on k8v1 != 0), and one first k4v0 pole chart (1fe0eca7). Reduced, not closed: Gamma_V to at most 60 residue
+  h-values at quadratic order; the eight multiplier centres (exact over Q) keep positive-dimensional direction
+  schemes; the z-unit residues located (1134 points off Q, positive-dimensional on Q = 0), T2 missing. The gate was
+  called failed by its letter after about 20 minutes; in substance it is undecided on the earlier raw poles. Raised,
+  not followed: quotient coordinates may remove other spurious pole directions before residues are taken (heuristic).
+  The referee's continuation: re-gate on the earlier raw poles at (h, s) (two-level blocks for the columns each
+  level leaves silent; one session, half a day, about 50 %), then Gamma_V's fibres and the multiplier centres with
+  X48's tangent-derivative pencil (2-4 h) and the z-unit T2; the whole lift about 15-20 %, several sessions.
+  `swarm/X49/result.md`, `swarm/X49/REVIEW.md` (verdicts 1-10, Continuation).
+
+### U45. The g_1-edge's eight multiplier centres carry the special factors (source: `swarm/X49/theorem.md` B1-B3)
+
+- The common multiplier zeros of the g_1-edge form an exact degree-8 Q-algebra (H8 = 10752h^8 - 3040h^6 - 1952h^4 -
+  331h^2 - 21); mod 65521 H8 splits into four quadratics, and exactly these account for the h-only common factors of
+  both B1 chart presentations on Gamma_V (C4 is two of them). Over all eight centres the quadratic direction schemes
+  are positive-dimensional in each of the three charts. On the z-unit face the off-Q residue algebra (1134 points) has
+  no F_p-rational h. Exact over Q (H8) and at 65521 (`swarm/X49/REVIEW.md` verdicts 6-8).
+- State: unexplained (the lane notes the coincidence, `theorem.md` B2). Matters for I107's g_1-edge continuation.
 
 ## Ideas for the (ii-a) first target and Theorem 1's scope at s0 = 0
-- Note (M108's check, 27 Nov): the g1-edge rank-drop stratum projects onto the curve C_V = {3s(16h^2+1) + 32h^3(h^2+1) = 0},
-  where g1's order is 3 (use theta = g1, k = 3); a second curve C_13 (s-degree 13 on h = 3, unidentified) belongs to the lift's
-  g1-edge list too.
-- Prior-art check X49 launched 27 Nov (the user).
-- X49's check (27 Nov 12:07, `swarm/X49/PRIOR_ART.md`, unrefereed): open-ended with the core's fans (every core row vanishes at h = s = 0);
-  a raw-coordinate route for the corners (graph argument plus level chain) is the gate; theta = g1, k = 3 holds on the whole
-  g1-edge mod p; C_13 is not a lift stratum. Whole lift about 10-15 %.
 
 ### I102. A stratified Cramer rule for the pressure system (AX_p) (source: the orchestrator, 26 Nov; the user's choice)
 

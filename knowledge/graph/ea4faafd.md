@@ -6,13 +6,14 @@ group = "(AX0)(i)"
 tags = ["AX", "AX0", "vacuum"]
 status = "partial"
 part_of = "67940337|(AX0)"
-updated = "2026-11-27 09:28 by the referee of X47 (Claude Opus 5.5)"
+updated = "2026-11-27 12:47 by the referee of X49 (Claude Opus 5.5)"
 statement = "(AX0)(i) at stage 10 (simple zero; parameters (h, s, g_1)): no jet with s != 0."
 missing = """Over Q only over the curve D(h, s) = 0 of piece A (h s g_1 != 0): h = 0 and D(h, s) != 0 are proved \
   over Q in model J (X47). The one-prime lift at 65521 that would close piece A has its torus, s-edge, h-edge and \
-  rank-two g_1-edge strata closed; open: the g_1-edge at rank drop and with k3v3 a unit, the guard corners, \
-  parameter poles, mixed jet infinity (X47 REVIEW verdict 10; R11 I106, I107). Also open: a dictionary of the two \
-  models beyond slices."""
+  rank-two g_1-edge strata closed (X47), and the (h, s) corner with raw levels 3-7 integral (X49); open: the g_1-edge \
+  at rank drop and with k3v3 a unit (reduced to finite h-sets and located residues, X49), the (h, s) corner with an \
+  earlier raw pole, the other guard corners, parameter poles, mixed jet infinity (X47 REVIEW verdict 10; X49 REVIEW; \
+  R11 I107). Also open: a dictionary of the two models beyond slices."""
 
 [[evidence]]
 level = "exact"
