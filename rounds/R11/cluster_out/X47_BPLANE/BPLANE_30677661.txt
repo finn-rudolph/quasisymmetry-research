@@ -1,0 +1,501 @@
+cluster_out.py copy of job 30677661 (request X47/BPLANE), 11-27 00:15 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30677661|X47-bplane|mit_preemptable|COMPLETED|0:0|00:05:25|04:30:00|2026-11-27T00:06:25|2026-11-27T00:11:50|0|node1407|8|24G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X47/BPLANE/bplane.slurm.out
+30677661.batch|batch||COMPLETED|0:0|00:05:25||2026-11-27T00:06:25|2026-11-27T00:11:50||node1407|8||1185632K||
+30677661.extern|extern||COMPLETED|0:0|00:05:26||2026-11-27T00:06:25|2026-11-27T00:11:51||node1407|8||||
+
+== Slurm log bplane.slurm.out (51077 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X47/BPLANE/bplane.slurm.out
+host node1407 job 30677661 restart 0 start 2026-11-27T00:06:28-05:00 checkout 357cc25f+dirty: export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1; python -B swarm/X47/cluster/bplane.py ../out/X47/BPLANE --prepare --workers 8
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+pivots [('k8v0', '-35/36324*s', 585), ('k7v0', '5/36*s', 248), ('k7v1', '35/290016*s*g1', 814), ('k6v0', '5/66*s', 103), ('k6v2', '-5/6912*s*g1', 383), ('k5v0', '5/18*s', 41), ('k5v1', '-5/3456*s*g1', 152), ('k4v0', '-1/4*s', 15), ('k4v2', '-1/256*s*g1', 52)] guards ['g1', 's']
+variables ['s', 'g1', 'k3v0', 'k3v1', 'k3v3', 'k4v1', 'k4v4', 'k5v2', 'k5v4', 'k6v1', 'k6v5', 'k7v2', 'k7v5'] row hash 8518e7e7c34353aec906b7b28a62f4110a27b54a6a7a05bb26af8a37ea7e2952
+0 3 ['s', 'g1', 'k3v3'] s*g1 + 16*k3v3^2 - 2*k3v3
+1 12 ['s', 'g1', 'k3v0', 'k3v3', 'k4v4'] s*g1*k3v3 + 32*s*k3v0*k3v3 - 128/3*k3v3^3 - 5/12*s*g1 - 7/24*g1^2 - s*k3v0 - 13/2*g1*k3v0 - 36*k3v0^2 - 2*k3v3^2 + 16/3*k3v3*k4v4 + 2/3*k3v3 - 1/6*k4v4
+2 12 ['s', 'g1', 'k3v0', 'k3v3', 'k4v4'] s*g1*k3v3 + 96/5*s*k3v0*k3v3 - 96/5*k3v3^3 - 3/20*s*g1 - 7/40*g1^2 - 3/5*s*k3v0 - 39/10*g1*k3v0 - 108/5*k3v0^2 - 2/5*k3v3^2 + 16/5*k3v3*k4v4 + 1/5*k3v3 - 1/10*k4v4
+3 5 ['s', 'g1', 'k3v3'] s*g1*k3v3 + 16*k3v3^3 + s*g1 + 14*k3v3^2 - 2*k3v3
+4 3 ['s', 'g1', 'k3v3'] s*g1*k3v3 + 16*k3v3^3 - 2*k3v3^2
+5 9 ['s', 'g1', 'k3v0', 'k3v3', 'k4v4'] s^2*g1*k3v0 + 16*s*k3v0*k3v3^2 + 1/6*s*g1*k3v3 - 2*s*k3v0*k3v3 + 8/3*k3v3^3 + 1/6*s*g1*k4v4 + 8/3*k3v3^2*k4v4 - 1/3*k3v3^2 - 1/3*k3v3*k4v4
+6 9 ['s', 'g1', 'k3v0', 'k3v3', 'k4v4'] s^2*g1*k3v0 + 16*s*k3v0*k3v3^2 + 1/3*s*g1*k3v3 - 2*s*k3v0*k3v3 + 16/3*k3v3^3 + 1/6*s*g1*k4v4 + 8/3*k3v3^2*k4v4 - 2/3*k3v3^2 - 1/3*k3v3*k4v4
+7 29 ['s', 'g1', 'k3v0', 'k3v1', 'k3v3', 'k4v1', 'k4v4'] 
+8 29 ['s', 'g1', 'k3v0', 'k3v1', 'k3v3', 'k4v1', 'k4v4'] 
+9 29 ['s', 'g1', 'k3v0', 'k3v1', 'k3v3', 'k4v1', 'k4v4'] 
+10 29 ['s', 'g1', 'k3v0', 'k3v1', 'k3v3', 'k4v1', 'k4v4'] 
+11 10 ['s', 'g1', 'k3v0', 'k3v3', 'k4v4'] s*g1*k3v3 + 12*s*k3v0*k3v3 - 6*k3v3^3 - 1/32*s*g1 - 7/64*g1^2 - 3/8*s*k3v0 - 39/16*g1*k3v0 - 27/2*k3v0^2 + 2*k3v3*k4v4 - 1/16*k4v4
+12 11 ['s', 'g1', 'k3v0', 'k3v3', 'k4v4'] s*g1*k3v3 + 144/17*s*k3v0*k3v3 + 8/17*k3v3^3 - 3/136*s*g1 - 21/272*g1^2 - 9/34*s*k3v0 - 117/68*g1*k3v0 - 162/17*k3v0^2 - 10/17*k3v3^2 + 24/17*k3v3*k4v4 - 3/68*k4v4
+13 11 ['s', 'g1', 'k3v0', 'k3v3', 'k4v4'] s^2*g1*k3v0 + 16*s*k3v0*k3v3^2 + s*g1*k3v3 - 2*s*k3v0*k3v3 + 16*k3v3^3 + 1/6*s*g1*k4v4 + 8/3*k3v3^2*k4v4 + 1/2*s*g1 + 6*k3v3^2 - 1/3*k3v3*k4v4 - k3v3
+14 24 ['s', 'g1', 'k3v0', 'k3v3', 'k4v4', 'k5v4'] 
+15 155 ['s', 'g1', 'k3v0', 'k3v1', 'k3v3', 'k4v1', 'k4v4', 'k5v2', 'k5v4'] 
+16 156 ['s', 'g1', 'k3v0', 'k3v1', 'k3v3', 'k4v1', 'k4v4', 'k5v2', 'k5v4'] 
+17 46 ['s', 'g1', 'k3v0', 'k3v1', 'k3v3', 'k4v1', 'k4v4', 'k5v4'] 
+18 46 ['s', 'g1', 'k3v0', 'k3v1', 'k3v3', 'k4v1', 'k4v4', 'k5v4'] 
+19 36 ['s', 'g1', 'k3v0', 'k3v1', 'k3v3', 'k4v1', 'k4v4'] 
+20 1325 ['s', 'g1', 'k3v0', 'k3v1', 'k3v3', 'k4v1', 'k4v4', 'k5v2', 'k5v4', 'k6v1', 'k6v5'] 
+21 1325 ['s', 'g1', 'k3v0', 'k3v1', 'k3v3', 'k4v1', 'k4v4', 'k5v2', 'k5v4', 'k6v1', 'k6v5'] 
+22 545 ['s', 'g1', 'k3v0', 'k3v1', 'k3v3', 'k4v1', 'k4v4', 'k5v2', 'k5v4', 'k6v1', 'k6v5'] 
+23 545 ['s', 'g1', 'k3v0', 'k3v1', 'k3v3', 'k4v1', 'k4v4', 'k5v2', 'k5v4', 'k6v1', 'k6v5'] 
+24 247 ['s', 'g1', 'k3v0', 'k3v1', 'k3v3', 'k4v1', 'k4v4', 'k5v2', 'k5v4', 'k6v5'] 
+25 247 ['s', 'g1', 'k3v0', 'k3v1', 'k3v3', 'k4v1', 'k4v4', 'k5v2', 'k5v4', 'k6v5'] 
+26 15 ['s', 'g1', 'k3v0', 'k3v3', 'k5v4'] s^2*g1*k3v0*k3v3 + 16*s*k3v0*k3v3^3 - 1/8*s*g1^2*k3v0 - 3/2*s*g1*k3v0^2 + 1/6*s*g1*k3v3^2 - 2*s*k3v0*k3v3^2 - 2*g1*k3v0*k3v3^2 - 24*k3v0^2*k3v3^2 + 8/3*k3v3^4 + 1/4*g1*k3v0*k3v3 + 3*k3v0^2*k3v3 - 1/3*k3v3^3 - 1/6*s*g1*k5v4 - 8/3*k3v3^2*k5v4 + 1/3*k3v3*k5v4
+27 564 ['s', 'g1', 'k3v0', 'k3v1', 'k3v3', 'k4v1', 'k4v4', 'k5v2', 'k5v4', 'k6v1', 'k6v5'] 
+28 564 ['s', 'g1', 'k3v0', 'k3v1', 'k3v3', 'k4v1', 'k4v4', 'k5v2', 'k5v4', 'k6v1', 'k6v5'] 
+29 564 ['s', 'g1', 'k3v0', 'k3v1', 'k3v3', 'k4v1', 'k4v4', 'k5v2', 'k5v4', 'k6v1', 'k6v5'] 
+30 236 ['s', 'g1', 'k3v0', 'k3v1', 'k3v3', 'k4v1', 'k4v4', 'k5v2', 'k5v4', 'k6v5'] 
+31 236 ['s', 'g1', 'k3v0', 'k3v1', 'k3v3', 'k4v1', 'k4v4', 'k5v2', 'k5v4', 'k6v5'] 
+32 157 ['s', 'g1', 'k3v0', 'k3v1', 'k3v3', 'k4v1', 'k4v4', 'k5v2', 'k5v4'] 
+33 157 ['s', 'g1', 'k3v0', 'k3v1', 'k3v3', 'k4v1', 'k4v4', 'k5v2', 'k5v4'] 
+34 157 ['s', 'g1', 'k3v0', 'k3v1', 'k3v3', 'k4v1', 'k4v4', 'k5v2', 'k5v4'] 
+35 57 ['s', 'g1', 'k3v0', 'k3v1', 'k3v3', 'k4v1', 'k4v4', 'k5v4'] 
+36 57 ['s', 'g1', 'k3v0', 'k3v1', 'k3v3', 'k4v1', 'k4v4', 'k5v4'] 
+37 57 ['s', 'g1', 'k3v0', 'k3v1', 'k3v3', 'k4v1', 'k4v4', 'k5v4'] 
+38 218 ['s', 'g1', 'k3v0', 'k3v1', 'k3v3', 'k4v1', 'k4v4', 'k5v2', 'k5v4', 'k6v5'] 
+39 4595 ['s', 'g1', 'k3v0', 'k3v1', 'k3v3', 'k4v1', 'k4v4', 'k5v2', 'k5v4', 'k6v1', 'k6v5', 'k7v2', 'k7v5'] 
+40 4597 ['s', 'g1', 'k3v0', 'k3v1', 'k3v3', 'k4v1', 'k4v4', 'k5v2', 'k5v4', 'k6v1', 'k6v5', 'k7v2', 'k7v5'] 
+41 2647 ['s', 'g1', 'k3v0', 'k3v1', 'k3v3', 'k4v1', 'k4v4', 'k5v2', 'k5v4', 'k6v1', 'k6v5', 'k7v2', 'k7v5'] 
+42 2647 ['s', 'g1', 'k3v0', 'k3v1', 'k3v3', 'k4v1', 'k4v4', 'k5v2', 'k5v4', 'k6v1', 'k6v5', 'k7v2', 'k7v5'] 
+43 2637 ['s', 'g1', 'k3v0', 'k3v1', 'k3v3', 'k4v1', 'k4v4', 'k5v2', 'k5v4', 'k6v1', 'k6v5', 'k7v2', 'k7v5'] 
+44 2634 ['s', 'g1', 'k3v0', 'k3v1', 'k3v3', 'k4v1', 'k4v4', 'k5v2', 'k5v4', 'k6v1', 'k6v5', 'k7v2', 'k7v5'] 
+45 830 ['s', 'g1', 'k3v0', 'k3v1', 'k3v3', 'k4v1', 'k4v4', 'k5v2', 'k5v4', 'k6v1', 'k6v5', 'k7v5'] 
+46 830 ['s', 'g1', 'k3v0', 'k3v1', 'k3v3', 'k4v1', 'k4v4', 'k5v2', 'k5v4', 'k6v1', 'k6v5', 'k7v5'] 
+47 1330 ['s', 'g1', 'k3v0', 'k3v1', 'k3v3', 'k4v1', 'k4v4', 'k5v2', 'k5v4', 'k6v1', 'k6v5', 'k7v5'] 
+48 1330 ['s', 'g1', 'k3v0', 'k3v1', 'k3v3', 'k4v1', 'k4v4', 'k5v2', 'k5v4', 'k6v1', 'k6v5', 'k7v5'] 
+49 567 ['s', 'g1', 'k3v0', 'k3v1', 'k3v3', 'k4v1', 'k4v4', 'k5v2', 'k5v4', 'k6v1', 'k6v5'] 
+50 568 ['s', 'g1', 'k3v0', 'k3v1', 'k3v3', 'k4v1', 'k4v4', 'k5v2', 'k5v4', 'k6v1', 'k6v5'] 
+51 249 ['s', 'g1', 'k3v0', 'k3v1', 'k3v3', 'k4v1', 'k4v4', 'k5v2', 'k5v4', 'k6v5'] 
+52 249 ['s', 'g1', 'k3v0', 'k3v1', 'k3v3', 'k4v1', 'k4v4', 'k5v2', 'k5v4', 'k6v5'] 
+53 663 ['s', 'g1', 'k3v0', 'k3v1', 'k3v3', 'k4v1', 'k4v4', 'k5v2', 'k5v4', 'k6v1', 'k6v5'] 
+54 294 ['s', 'g1', 'k3v0', 'k3v1', 'k3v3', 'k4v1', 'k4v4', 'k5v2', 'k5v4', 'k6v5'] 
+55 235 ['s', 'g1', 'k3v0', 'k3v1', 'k3v3', 'k4v1', 'k4v4', 'k5v2', 'k5v4', 'k6v5'] 
+56 215 ['s', 'g1', 'k3v0', 'k3v1', 'k3v3', 'k4v1', 'k4v4', 'k5v2', 'k5v4', 'k6v5'] 
+input ../out/X47/BPLANE/native10.pkl b86768f46fb96ff6e44d9afe4797e1d53e7fa44daffb4165f7bdb4385baf0bcf chart 
+solve g1 coeff s new guards []
+solve k5v2 coeff -1/4320*s^5*k3v3 + 1/34560*s^5 new guards []
+solve k7v5 coeff 1/2016*s^8*k3v3^3 - 5/64512*s^8*k3v3^2 + 1/516096*s^8*k3v3 new guards ['k3v3 - 1/32']
+solve k6v5 coeff -1/15*s^6*k3v3 + 1/480*s^6 new guards []
+solve k5v4 coeff 2/9*s^4*k3v3 - 1/144*s^4 new guards []
+solve k4v4 coeff 1/6*s^2*k3v3 - 1/192*s^2 new guards []
+solve k7v2 coeff -1/1099350*s^9*k3v3^13 + 61/105537600*s^9*k3v3^12 - 107/675440640*s^9*k3v3^11 + 99/4002611200*s^9*k3v3^10 - 2827/1152752025600*s^9*k3v3^9 + 859/5269723545600*s^9*k3v3^8 - 419/56210384486400*s^9*k3v3^7 + 1781/7554675674972160*s^9*k3v3^6 - 767/151093513499443200*s^9*k3v3^5 + 43/604374053997772800*s^9*k3v3^4 - 17/29009954591893094400*s^9*k3v3^3 + 1/464159273470289510400*s^9*k3v3^2 new guards ['k3v3 - 1/24']
+solve k6v1 coeff -1/45*s^7*k3v3^8 + 31/4320*s^7*k3v3^7 - 7/7680*s^7*k3v3^6 + 1/16384*s^7*k3v3^5 - 67/28311552*s^7*k3v3^4 + 9/167772160*s^7*k3v3^3 - 1/1509949440*s^7*k3v3^2 + 1/289910292480*s^7*k3v3 new guards []
+solve k4v1 coeff 1/4*s^3*k3v3^2 - 7/384*s^3*k3v3 + 1/3072*s^3 new guards []
+residual [(113, 13), (215, 16), (246, 17), (402, 20), (464, 20), (726, 25), (799, 25), (802, 25), (1349, 30), (1352, 30), (1814, 33), (3125, 40)] variables ['s', 'k3v0', 'k3v1', 'k3v3'] guards ['s', 'k3v3', 'k3v3 - 1/8', 'k3v3 - 1/32', 'k3v3 - 1/24']
+residual degrees [(7, 4, 1, 10), (9, 5, 2, 12), (9, 5, 2, 13), (11, 6, 2, 14), (11, 6, 2, 16), (13, 7, 3, 19), (13, 7, 3, 20), (13, 7, 3, 20), (15, 8, 3, 24), (15, 8, 3, 24), (17, 9, 4, 26), (19, 10, 4, 32)]
+B source 8be6d24212e67a1edfc0530e6446731342b8886e3d85a5c9f02b86e858beae48 p 2147483629 parameter 177 OK; script sha256 bab61a2f0119caa7; Singular 4.4.1 ~/.conda/envs/qs/bin/Singular; 0.1 s; peak 0.04 GB
+terms 407 per row [102, 0, 77, 53, 53, 34, 0, 34, 20, 20, 10, 4] support hash 28c9108d738c0ea014dc1bfd65a57c70aac48eef00bd0d3fe3da3adf6f67f688
+system c3f5e5da504a3a141bb5d1b00a63af9510b146fac75fecfe45b4dd302c612ebb
+[    0.7s] struct: order degasc_rev, 407 unknowns, 289 equations, rank 270, square system 270 x 270, t-degree of entries <= 32
+[    1.2s] struct: order degasc_r3, 407 unknowns, 289 equations, rank 270, square system 270 x 270, t-degree of entries <= 32
+[   17.5s] series: prime 3 (2147483579), t0 = 1744112716, 1200 coefficients, n = 270, nnz(B) = 481120
+[   17.7s] series: prime 21 (2147483077), t0 = 1130992182, 1200 coefficients, n = 270, nnz(B) = 481120
+[   17.7s] series: prime 15 (2147483249), t0 = 1544829080, 1200 coefficients, n = 270, nnz(B) = 481120
+[   17.7s] series: prime 12 (2147483353), t0 = 858955242, 1200 coefficients, n = 270, nnz(B) = 481120
+[   18.0s] series: prime 6 (2147483543), t0 = 1912700252, 1200 coefficients, n = 270, nnz(B) = 481120
+[   18.0s] series: prime 9 (2147483477), t0 = 1939071953, 1200 coefficients, n = 270, nnz(B) = 481120
+[   18.6s] series: prime 0 (2147483647), t0 = 795582645, 1200 coefficients, n = 270, nnz(B) = 481120
+[   18.6s] series: prime 18 (2147483171), t0 = 140219997, 1200 coefficients, n = 270, nnz(B) = 481120
+[   22.2s] series: prime 10 (2147483423), t0 = 313680930, 1200 coefficients, n = 270, nnz(B) = 481120
+[   22.8s] series: prime 7 (2147483497), t0 = 1086300111, 1200 coefficients, n = 270, nnz(B) = 481120
+[   23.6s] series: prime 4 (2147483563), t0 = 213857617, 1200 coefficients, n = 270, nnz(B) = 481120
+[   24.1s] series: prime 13 (2147483323), t0 = 1850152357, 1200 coefficients, n = 270, nnz(B) = 481120
+[   24.1s] series: prime 16 (2147483237), t0 = 1940684598, 1200 coefficients, n = 270, nnz(B) = 481120
+[   24.1s] series: prime 22 (2147483069), t0 = 757826358, 1200 coefficients, n = 270, nnz(B) = 481120
+[   25.7s] series: prime 1 (2147483629), t0 = 2023469536, 1200 coefficients, n = 270, nnz(B) = 481120
+[   26.1s] series: prime 19 (2147483137), t0 = 1987505775, 1200 coefficients, n = 270, nnz(B) = 481120
+[   27.4s] series: prime 11 (2147483399), t0 = 304335250, 1200 coefficients, n = 270, nnz(B) = 481120
+[   27.8s] series: prime 8 (2147483489), t0 = 602584965, 1200 coefficients, n = 270, nnz(B) = 481120
+[   28.4s] series: prime 5 (2147483549), t0 = 1318811510, 1200 coefficients, n = 270, nnz(B) = 481120
+[   28.6s] series: prime 23 (2147483059), t0 = 1339527640, 1200 coefficients, n = 270, nnz(B) = 481120
+[   29.3s] series: prime 14 (2147483269), t0 = 290573547, 1200 coefficients, n = 270, nnz(B) = 481120
+[   29.3s] series: prime 17 (2147483179), t0 = 72074042, 1200 coefficients, n = 270, nnz(B) = 481120
+[   30.3s] series: prime 2 (2147483587), t0 = 1366852972, 1200 coefficients, n = 270, nnz(B) = 481120
+[   30.6s] series: prime 20 (2147483123), t0 = 1915511656, 1200 coefficients, n = 270, nnz(B) = 481120
+[   31.0s] series: prime 24 (2147483053), t0 = 1123002320, 1200 coefficients, n = 270, nnz(B) = 481120
+[   31.3s] series: prime 27 (2147482951), t0 = 303608311, 1200 coefficients, n = 270, nnz(B) = 481120
+[   31.6s] series: prime 30 (2147482937), t0 = 1545283755, 1200 coefficients, n = 270, nnz(B) = 481120
+[   32.1s] series: prime 33 (2147482873), t0 = 631243985, 1200 coefficients, n = 270, nnz(B) = 481120
+[   32.9s] series: prime 39 (2147482801), t0 = 1659813019, 1200 coefficients, n = 270, nnz(B) = 481120
+[   32.9s] series: prime 36 (2147482819), t0 = 921341902, 1200 coefficients, n = 270, nnz(B) = 481120
+[   34.9s] series: prime 25 (2147483033), t0 = 1019723921, 1200 coefficients, n = 270, nnz(B) = 481120
+[   34.9s] series: prime 31 (2147482921), t0 = 1996464352, 1200 coefficients, n = 270, nnz(B) = 481120
+[   35.2s] series: prime 28 (2147482949), t0 = 729593000, 1200 coefficients, n = 270, nnz(B) = 481120
+[   35.3s] series: prime 42 (2147482697), t0 = 610067006, 1200 coefficients, n = 270, nnz(B) = 481120
+[   35.6s] series: prime 34 (2147482867), t0 = 1628769717, 1200 coefficients, n = 270, nnz(B) = 481120
+[   35.6s] series: prime 45 (2147482663), t0 = 1054306008, 1200 coefficients, n = 270, nnz(B) = 481120
+[   36.3s] series: prime 37 (2147482817), t0 = 1176232222, 1200 coefficients, n = 270, nnz(B) = 481120
+[   36.3s] series: prime 40 (2147482763), t0 = 1236472081, 1200 coefficients, n = 270, nnz(B) = 481120
+[   38.3s] series: prime 32 (2147482877), t0 = 1438224663, 1200 coefficients, n = 270, nnz(B) = 481120
+[   38.7s] series: prime 26 (2147483029), t0 = 277958986, 1200 coefficients, n = 270, nnz(B) = 481120
+[   39.0s] series: prime 29 (2147482943), t0 = 527704894, 1200 coefficients, n = 270, nnz(B) = 481120
+[   39.2s] series: prime 35 (2147482859), t0 = 1871563497, 1200 coefficients, n = 270, nnz(B) = 481120
+[   40.0s] series: prime 38 (2147482811), t0 = 488589335, 1200 coefficients, n = 270, nnz(B) = 481120
+[   40.0s] series: prime 41 (2147482739), t0 = 1814117836, 1200 coefficients, n = 270, nnz(B) = 481120
+[   40.5s] series: prime 43 (2147482693), t0 = 779186216, 1200 coefficients, n = 270, nnz(B) = 481120
+[   40.8s] series: prime 46 (2147482661), t0 = 1129727335, 1200 coefficients, n = 270, nnz(B) = 481120
+[   41.6s] series: prime 48 (2147482591), t0 = 1291243825, 1200 coefficients, n = 270, nnz(B) = 481120
+[   42.6s] series: prime 51 (2147482507), t0 = 1402413143, 1200 coefficients, n = 270, nnz(B) = 481120
+[   42.9s] series: prime 57 (2147482361), t0 = 794036555, 1200 coefficients, n = 270, nnz(B) = 481120
+[   43.0s] series: prime 54 (2147482417), t0 = 1723062950, 1200 coefficients, n = 270, nnz(B) = 481120
+[   43.7s] series: prime 63 (2147482237), t0 = 266595060, 1200 coefficients, n = 270, nnz(B) = 481120
+[   43.7s] series: prime 60 (2147482327), t0 = 1718047972, 1200 coefficients, n = 270, nnz(B) = 481120
+[   44.8s] series: prime 49 (2147482583), t0 = 1783093311, 1200 coefficients, n = 270, nnz(B) = 481120
+[   45.6s] series: prime 44 (2147482681), t0 = 1308300667, 1200 coefficients, n = 270, nnz(B) = 481120
+[   45.8s] series: prime 47 (2147482621), t0 = 2061952373, 1200 coefficients, n = 270, nnz(B) = 481120
+[   46.4s] series: prime 52 (2147482501), t0 = 1141652589, 1200 coefficients, n = 270, nnz(B) = 481120
+[   46.5s] series: prime 58 (2147482349), t0 = 1495716895, 1200 coefficients, n = 270, nnz(B) = 481120
+[   46.7s] series: prime 55 (2147482409), t0 = 1688052121, 1200 coefficients, n = 270, nnz(B) = 481120
+[   47.4s] series: prime 61 (2147482291), t0 = 1892107666, 1200 coefficients, n = 270, nnz(B) = 481120
+[   47.4s] series: prime 0 (2147483647), t0 = 795582645, 1200 coefficients, n = 270, nnz(B) = 491744
+[   48.2s] series: prime 50 (2147482577), t0 = 1932177871, 1200 coefficients, n = 270, nnz(B) = 481120
+[   49.9s] series: prime 59 (2147482343), t0 = 1150413531, 1200 coefficients, n = 270, nnz(B) = 481120
+[   50.3s] series: prime 53 (2147482481), t0 = 2028079761, 1200 coefficients, n = 270, nnz(B) = 481120
+[   50.6s] series: prime 56 (2147482367), t0 = 194531365, 1200 coefficients, n = 270, nnz(B) = 481120
+[   50.7s] series: prime 2 (2147483587), t0 = 1366852972, 1200 coefficients, n = 270, nnz(B) = 491744
+[   50.9s] series: prime 5 (2147483549), t0 = 1318811510, 1200 coefficients, n = 270, nnz(B) = 491744
+[   51.0s] series: prime 62 (2147482273), t0 = 1767860446, 1200 coefficients, n = 270, nnz(B) = 481120
+[   51.1s] series: prime 1 (2147483629), t0 = 2023469536, 1200 coefficients, n = 270, nnz(B) = 491744
+[   51.8s] series: prime 8 (2147483489), t0 = 602584965, 1200 coefficients, n = 270, nnz(B) = 491744
+[   53.3s] series: prime 11 (2147483399), t0 = 304335250, 1200 coefficients, n = 270, nnz(B) = 491744
+[   54.5s] series: prime 14 (2147483269), t0 = 290573547, 1200 coefficients, n = 270, nnz(B) = 491744
+[   54.7s] series: prime 20 (2147483123), t0 = 1915511656, 1200 coefficients, n = 270, nnz(B) = 491744
+[   54.8s] series: prime 17 (2147483179), t0 = 72074042, 1200 coefficients, n = 270, nnz(B) = 491744
+[   54.8s] series: prime 23 (2147483059), t0 = 1339527640, 1200 coefficients, n = 270, nnz(B) = 491744
+[   55.4s] series: prime 9 (2147483477), t0 = 1939071953, 1200 coefficients, n = 270, nnz(B) = 491744
+[   55.7s] series: prime 3 (2147483579), t0 = 1744112716, 1200 coefficients, n = 270, nnz(B) = 491744
+[   56.0s] series: prime 6 (2147483543), t0 = 1912700252, 1200 coefficients, n = 270, nnz(B) = 491744
+[   56.4s] series: prime 12 (2147483353), t0 = 858955242, 1200 coefficients, n = 270, nnz(B) = 491744
+[   58.6s] series: prime 21 (2147483077), t0 = 1130992182, 1200 coefficients, n = 270, nnz(B) = 491744
+[   58.6s] series: prime 24 (2147483053), t0 = 1123002320, 1200 coefficients, n = 270, nnz(B) = 491744
+[   58.7s] series: prime 15 (2147483249), t0 = 1544829080, 1200 coefficients, n = 270, nnz(B) = 491744
+[   58.9s] series: prime 18 (2147483171), t0 = 140219997, 1200 coefficients, n = 270, nnz(B) = 491744
+[   59.1s] series: prime 10 (2147483423), t0 = 313680930, 1200 coefficients, n = 270, nnz(B) = 491744
+[   59.6s] series: prime 13 (2147483323), t0 = 1850152357, 1200 coefficients, n = 270, nnz(B) = 491744
+[   60.8s] series: prime 4 (2147483563), t0 = 213857617, 1200 coefficients, n = 270, nnz(B) = 491744
+[   61.1s] series: prime 7 (2147483497), t0 = 1086300111, 1200 coefficients, n = 270, nnz(B) = 491744
+[   62.6s] series: prime 22 (2147483069), t0 = 757826358, 1200 coefficients, n = 270, nnz(B) = 491744
+[   62.6s] series: prime 25 (2147483033), t0 = 1019723921, 1200 coefficients, n = 270, nnz(B) = 491744
+[   63.0s] series: prime 16 (2147483237), t0 = 1940684598, 1200 coefficients, n = 270, nnz(B) = 491744
+[   63.1s] series: prime 26 (2147483029), t0 = 277958986, 1200 coefficients, n = 270, nnz(B) = 491744
+[   63.2s] series: prime 19 (2147483137), t0 = 1987505775, 1200 coefficients, n = 270, nnz(B) = 491744
+[   63.3s] series: prime 29 (2147482943), t0 = 527704894, 1200 coefficients, n = 270, nnz(B) = 491744
+[   65.9s] series: prime 32 (2147482877), t0 = 1438224663, 1200 coefficients, n = 270, nnz(B) = 491744
+[   66.2s] series: prime 35 (2147482859), t0 = 1871563497, 1200 coefficients, n = 270, nnz(B) = 491744
+[   66.6s] series: prime 38 (2147482811), t0 = 488589335, 1200 coefficients, n = 270, nnz(B) = 491744
+[   66.7s] series: prime 41 (2147482739), t0 = 1814117836, 1200 coefficients, n = 270, nnz(B) = 491744
+[   67.2s] series: prime 27 (2147482951), t0 = 303608311, 1200 coefficients, n = 270, nnz(B) = 491744
+[   67.2s] series: prime 44 (2147482681), t0 = 1308300667, 1200 coefficients, n = 270, nnz(B) = 491744
+[   67.2s] series: prime 30 (2147482937), t0 = 1545283755, 1200 coefficients, n = 270, nnz(B) = 491744
+[   67.3s] series: prime 47 (2147482621), t0 = 2061952373, 1200 coefficients, n = 270, nnz(B) = 491744
+[   70.3s] series: prime 39 (2147482801), t0 = 1659813019, 1200 coefficients, n = 270, nnz(B) = 491744
+[   70.4s] series: prime 42 (2147482697), t0 = 610067006, 1200 coefficients, n = 270, nnz(B) = 491744
+[   70.8s] series: prime 33 (2147482873), t0 = 631243985, 1200 coefficients, n = 270, nnz(B) = 491744
+[   71.1s] series: prime 28 (2147482949), t0 = 729593000, 1200 coefficients, n = 270, nnz(B) = 491744
+[   71.1s] series: prime 31 (2147482921), t0 = 1996464352, 1200 coefficients, n = 270, nnz(B) = 491744
+[   71.1s] series: prime 36 (2147482819), t0 = 921341902, 1200 coefficients, n = 270, nnz(B) = 491744
+[   71.5s] series: prime 45 (2147482663), t0 = 1054306008, 1200 coefficients, n = 270, nnz(B) = 491744
+[   71.5s] series: prime 48 (2147482591), t0 = 1291243825, 1200 coefficients, n = 270, nnz(B) = 491744
+[   73.9s] series: prime 40 (2147482763), t0 = 1236472081, 1200 coefficients, n = 270, nnz(B) = 491744
+[   74.0s] series: prime 43 (2147482693), t0 = 779186216, 1200 coefficients, n = 270, nnz(B) = 491744
+[   74.8s] series: prime 53 (2147482481), t0 = 2028079761, 1200 coefficients, n = 270, nnz(B) = 491744
+[   74.8s] series: prime 50 (2147482577), t0 = 1932177871, 1200 coefficients, n = 270, nnz(B) = 491744
+[   75.9s] series: prime 46 (2147482661), t0 = 1129727335, 1200 coefficients, n = 270, nnz(B) = 491744
+[   75.9s] series: prime 49 (2147482583), t0 = 1783093311, 1200 coefficients, n = 270, nnz(B) = 491744
+[   76.2s] series: prime 34 (2147482867), t0 = 1628769717, 1200 coefficients, n = 270, nnz(B) = 491744
+[   76.4s] series: prime 37 (2147482817), t0 = 1176232222, 1200 coefficients, n = 270, nnz(B) = 491744
+[   77.3s] series: prime 56 (2147482367), t0 = 194531365, 1200 coefficients, n = 270, nnz(B) = 491744
+[   77.5s] series: prime 59 (2147482343), t0 = 1150413531, 1200 coefficients, n = 270, nnz(B) = 491744
+[   78.0s] series: prime 62 (2147482273), t0 = 1767860446, 1200 coefficients, n = 270, nnz(B) = 491744
+[   78.1s] series: prime 54 (2147482417), t0 = 1723062950, 1200 coefficients, n = 270, nnz(B) = 491744
+[   78.1s] series: prime 51 (2147482507), t0 = 1402413143, 1200 coefficients, n = 270, nnz(B) = 491744
+[   80.3s] series: prime 57 (2147482361), t0 = 794036555, 1200 coefficients, n = 270, nnz(B) = 491744
+[   80.3s] series: prime 63 (2147482237), t0 = 266595060, 1200 coefficients, n = 270, nnz(B) = 491744
+[   80.7s] series: prime 60 (2147482327), t0 = 1718047972, 1200 coefficients, n = 270, nnz(B) = 491744
+[   81.0s] series: prime 55 (2147482409), t0 = 1688052121, 1200 coefficients, n = 270, nnz(B) = 491744
+[   81.7s] series: prime 52 (2147482501), t0 = 1141652589, 1200 coefficients, n = 270, nnz(B) = 491744
+[   82.7s] series: prime 58 (2147482349), t0 = 1495716895, 1200 coefficients, n = 270, nnz(B) = 491744
+[   83.1s] series: prime 61 (2147482291), t0 = 1892107666, 1200 coefficients, n = 270, nnz(B) = 491744
+[   88.4s] series: prime 82 (2147481827), t0 = 1186913534, 1200 coefficients, n = 270, nnz(B) = 481120
+[   88.4s] series: prime 73 (2147481967), t0 = 275336639, 1200 coefficients, n = 270, nnz(B) = 481120
+[   88.4s] series: prime 64 (2147482231), t0 = 603843318, 1200 coefficients, n = 270, nnz(B) = 481120
+[   88.5s] series: prime 67 (2147482093), t0 = 41619425, 1200 coefficients, n = 270, nnz(B) = 481120
+[   88.8s] series: prime 79 (2147481893), t0 = 1432972496, 1200 coefficients, n = 270, nnz(B) = 481120
+[   88.9s] series: prime 85 (2147481793), t0 = 887478391, 1200 coefficients, n = 270, nnz(B) = 481120
+[   89.6s] series: prime 70 (2147482063), t0 = 26343977, 1200 coefficients, n = 270, nnz(B) = 481120
+[   89.7s] series: prime 76 (2147481907), t0 = 1698611544, 1200 coefficients, n = 270, nnz(B) = 481120
+[   92.0s] series: prime 65 (2147482223), t0 = 142943213, 1200 coefficients, n = 270, nnz(B) = 481120
+[   92.0s] series: prime 74 (2147481949), t0 = 1107310123, 1200 coefficients, n = 270, nnz(B) = 481120
+[   92.0s] series: prime 83 (2147481811), t0 = 587640689, 1200 coefficients, n = 270, nnz(B) = 481120
+[   92.1s] series: prime 68 (2147482091), t0 = 2013246743, 1200 coefficients, n = 270, nnz(B) = 481120
+[   92.7s] series: prime 80 (2147481883), t0 = 1267636753, 1200 coefficients, n = 270, nnz(B) = 481120
+[   92.8s] series: prime 86 (2147481673), t0 = 39294499, 1200 coefficients, n = 270, nnz(B) = 481120
+[   94.5s] series: prime 71 (2147482021), t0 = 2040551768, 1200 coefficients, n = 270, nnz(B) = 481120
+[   94.6s] series: prime 77 (2147481901), t0 = 1929188304, 1200 coefficients, n = 270, nnz(B) = 481120
+[   95.7s] series: prime 66 (2147482121), t0 = 1727352461, 1200 coefficients, n = 270, nnz(B) = 481120
+[   95.8s] series: prime 84 (2147481797), t0 = 1849799106, 1200 coefficients, n = 270, nnz(B) = 481120
+[   95.8s] series: prime 75 (2147481937), t0 = 1123161514, 1200 coefficients, n = 270, nnz(B) = 481120
+[   95.8s] series: prime 69 (2147482081), t0 = 1329575099, 1200 coefficients, n = 270, nnz(B) = 481120
+[   96.6s] series: prime 81 (2147481863), t0 = 1091523000, 1200 coefficients, n = 270, nnz(B) = 481120
+[   96.7s] series: prime 87 (2147481629), t0 = 1543619151, 1200 coefficients, n = 270, nnz(B) = 481120
+[   99.5s] series: prime 72 (2147481997), t0 = 334137063, 1200 coefficients, n = 270, nnz(B) = 481120
+[   99.6s] series: prime 88 (2147481571), t0 = 1035750022, 1200 coefficients, n = 270, nnz(B) = 481120
+[   99.6s] series: prime 91 (2147481509), t0 = 824181009, 1200 coefficients, n = 270, nnz(B) = 481120
+[   99.6s] series: prime 78 (2147481899), t0 = 768223000, 1200 coefficients, n = 270, nnz(B) = 481120
+[   99.6s] series: prime 97 (2147481359), t0 = 1679641125, 1200 coefficients, n = 270, nnz(B) = 481120
+[   99.6s] series: prime 94 (2147481487), t0 = 1789839900, 1200 coefficients, n = 270, nnz(B) = 481120
+[  100.5s] series: prime 100 (2147481317), t0 = 1519450711, 1200 coefficients, n = 270, nnz(B) = 481120
+[  100.6s] series: prime 103 (2147481269), t0 = 823761781, 1200 coefficients, n = 270, nnz(B) = 481120
+[  103.3s] series: prime 89 (2147481563), t0 = 1312692342, 1200 coefficients, n = 270, nnz(B) = 481120
+[  103.4s] series: prime 92 (2147481499), t0 = 1174525983, 1200 coefficients, n = 270, nnz(B) = 481120
+[  103.4s] series: prime 98 (2147481353), t0 = 1599418936, 1200 coefficients, n = 270, nnz(B) = 481120
+[  103.4s] series: prime 95 (2147481373), t0 = 1413628687, 1200 coefficients, n = 270, nnz(B) = 481120
+[  104.5s] series: prime 106 (2147481209), t0 = 1414957877, 1200 coefficients, n = 270, nnz(B) = 481120
+[  104.6s] series: prime 109 (2147481173), t0 = 1030947265, 1200 coefficients, n = 270, nnz(B) = 481120
+[  104.7s] series: prime 101 (2147481311), t0 = 1186057179, 1200 coefficients, n = 270, nnz(B) = 481120
+[  104.7s] series: prime 104 (2147481263), t0 = 247240360, 1200 coefficients, n = 270, nnz(B) = 481120
+[  106.9s] series: prime 90 (2147481529), t0 = 342675249, 1200 coefficients, n = 270, nnz(B) = 481120
+[  107.0s] series: prime 93 (2147481491), t0 = 658508445, 1200 coefficients, n = 270, nnz(B) = 481120
+[  107.0s] series: prime 99 (2147481337), t0 = 1700014163, 1200 coefficients, n = 270, nnz(B) = 481120
+[  107.0s] series: prime 96 (2147481367), t0 = 56133622, 1200 coefficients, n = 270, nnz(B) = 481120
+[  108.8s] series: prime 105 (2147481247), t0 = 1805137294, 1200 coefficients, n = 270, nnz(B) = 481120
+[  108.8s] series: prime 102 (2147481283), t0 = 876538743, 1200 coefficients, n = 270, nnz(B) = 481120
+[  109.4s] series: prime 107 (2147481199), t0 = 872883954, 1200 coefficients, n = 270, nnz(B) = 481120
+[  109.5s] series: prime 110 (2147481151), t0 = 592910950, 1200 coefficients, n = 270, nnz(B) = 481120
+[  110.6s] series: prime 112 (2147481139), t0 = 2062609179, 1200 coefficients, n = 270, nnz(B) = 481120
+[  110.6s] series: prime 115 (2147481031), t0 = 981780281, 1200 coefficients, n = 270, nnz(B) = 481120
+[  110.6s] series: prime 121 (2147480941), t0 = 1320135169, 1200 coefficients, n = 270, nnz(B) = 481120
+[  110.6s] series: prime 118 (2147480971), t0 = 154615580, 1200 coefficients, n = 270, nnz(B) = 481120
+[  112.7s] series: prime 124 (2147480899), t0 = 1010296706, 1200 coefficients, n = 270, nnz(B) = 481120
+[  112.7s] series: prime 127 (2147480849), t0 = 929115273, 1200 coefficients, n = 270, nnz(B) = 481120
+[  114.3s] series: prime 113 (2147481071), t0 = 2010193911, 1200 coefficients, n = 270, nnz(B) = 481120
+[  114.4s] series: prime 108 (2147481179), t0 = 642440060, 1200 coefficients, n = 270, nnz(B) = 481120
+[  114.4s] series: prime 122 (2147480927), t0 = 1511298518, 1200 coefficients, n = 270, nnz(B) = 481120
+[  114.4s] series: prime 119 (2147480969), t0 = 1461644491, 1200 coefficients, n = 270, nnz(B) = 481120
+[  114.4s] series: prime 116 (2147481019), t0 = 1022519654, 1200 coefficients, n = 270, nnz(B) = 481120
+[  114.5s] series: prime 111 (2147481143), t0 = 492641677, 1200 coefficients, n = 270, nnz(B) = 481120
+[  116.6s] series: prime 125 (2147480897), t0 = 1108142803, 1200 coefficients, n = 270, nnz(B) = 481120
+[  116.7s] series: prime 64 (2147482231), t0 = 603843318, 1200 coefficients, n = 270, nnz(B) = 491744
+[  118.2s] series: prime 114 (2147481053), t0 = 2002934569, 1200 coefficients, n = 270, nnz(B) = 481120
+[  118.3s] series: prime 117 (2147480989), t0 = 833280297, 1200 coefficients, n = 270, nnz(B) = 481120
+[  118.3s] series: prime 123 (2147480921), t0 = 932830889, 1200 coefficients, n = 270, nnz(B) = 481120
+[  118.3s] series: prime 120 (2147480957), t0 = 210392779, 1200 coefficients, n = 270, nnz(B) = 481120
+[  119.5s] series: prime 66 (2147482121), t0 = 1727352461, 1200 coefficients, n = 270, nnz(B) = 491744
+[  119.7s] series: prime 69 (2147482081), t0 = 1329575099, 1200 coefficients, n = 270, nnz(B) = 491744
+[  120.7s] series: prime 126 (2147480893), t0 = 1970869759, 1200 coefficients, n = 270, nnz(B) = 481120
+[  120.8s] series: prime 65 (2147482223), t0 = 142943213, 1200 coefficients, n = 270, nnz(B) = 491744
+[  122.1s] series: prime 72 (2147481997), t0 = 334137063, 1200 coefficients, n = 270, nnz(B) = 491744
+[  122.3s] series: prime 75 (2147481937), t0 = 1123161514, 1200 coefficients, n = 270, nnz(B) = 491744
+[  122.3s] series: prime 78 (2147481899), t0 = 768223000, 1200 coefficients, n = 270, nnz(B) = 491744
+[  122.3s] series: prime 81 (2147481863), t0 = 1091523000, 1200 coefficients, n = 270, nnz(B) = 491744
+[  124.8s] series: prime 67 (2147482093), t0 = 41619425, 1200 coefficients, n = 270, nnz(B) = 491744
+[  125.0s] series: prime 70 (2147482063), t0 = 26343977, 1200 coefficients, n = 270, nnz(B) = 491744
+[  125.0s] series: prime 84 (2147481797), t0 = 1849799106, 1200 coefficients, n = 270, nnz(B) = 491744
+[  125.1s] series: prime 87 (2147481629), t0 = 1543619151, 1200 coefficients, n = 270, nnz(B) = 491744
+[  125.9s] series: prime 73 (2147481967), t0 = 275336639, 1200 coefficients, n = 270, nnz(B) = 491744
+[  126.3s] series: prime 76 (2147481907), t0 = 1698611544, 1200 coefficients, n = 270, nnz(B) = 491744
+[  126.3s] series: prime 79 (2147481893), t0 = 1432972496, 1200 coefficients, n = 270, nnz(B) = 491744
+[  126.3s] series: prime 82 (2147481827), t0 = 1186913534, 1200 coefficients, n = 270, nnz(B) = 491744
+[  129.6s] series: prime 85 (2147481793), t0 = 887478391, 1200 coefficients, n = 270, nnz(B) = 491744
+[  129.6s] series: prime 88 (2147481571), t0 = 1035750022, 1200 coefficients, n = 270, nnz(B) = 491744
+[  129.7s] series: prime 74 (2147481949), t0 = 1107310123, 1200 coefficients, n = 270, nnz(B) = 491744
+[  130.2s] series: prime 68 (2147482091), t0 = 2013246743, 1200 coefficients, n = 270, nnz(B) = 491744
+[  130.3s] series: prime 83 (2147481811), t0 = 587640689, 1200 coefficients, n = 270, nnz(B) = 491744
+[  130.3s] series: prime 77 (2147481901), t0 = 1929188304, 1200 coefficients, n = 270, nnz(B) = 491744
+[  130.3s] series: prime 80 (2147481883), t0 = 1267636753, 1200 coefficients, n = 270, nnz(B) = 491744
+[  130.3s] series: prime 71 (2147482021), t0 = 2040551768, 1200 coefficients, n = 270, nnz(B) = 491744
+[  133.0s] series: prime 90 (2147481529), t0 = 342675249, 1200 coefficients, n = 270, nnz(B) = 491744
+[  133.9s] series: prime 86 (2147481673), t0 = 39294499, 1200 coefficients, n = 270, nnz(B) = 491744
+[  134.0s] series: prime 89 (2147481563), t0 = 1312692342, 1200 coefficients, n = 270, nnz(B) = 491744
+[  134.4s] series: prime 96 (2147481367), t0 = 56133622, 1200 coefficients, n = 270, nnz(B) = 491744
+[  134.4s] series: prime 102 (2147481283), t0 = 876538743, 1200 coefficients, n = 270, nnz(B) = 491744
+[  134.5s] series: prime 99 (2147481337), t0 = 1700014163, 1200 coefficients, n = 270, nnz(B) = 491744
+[  135.6s] series: prime 93 (2147481491), t0 = 658508445, 1200 coefficients, n = 270, nnz(B) = 491744
+[  135.6s] series: prime 91 (2147481509), t0 = 824181009, 1200 coefficients, n = 270, nnz(B) = 491744
+[  135.7s] series: prime 105 (2147481247), t0 = 1805137294, 1200 coefficients, n = 270, nnz(B) = 491744
+[  137.7s] series: prime 108 (2147481179), t0 = 642440060, 1200 coefficients, n = 270, nnz(B) = 491744
+[  137.8s] series: prime 111 (2147481143), t0 = 492641677, 1200 coefficients, n = 270, nnz(B) = 491744
+[  138.9s] series: prime 97 (2147481359), t0 = 1679641125, 1200 coefficients, n = 270, nnz(B) = 491744
+[  138.9s] series: prime 103 (2147481269), t0 = 823761781, 1200 coefficients, n = 270, nnz(B) = 491744
+[  139.3s] series: prime 92 (2147481499), t0 = 1174525983, 1200 coefficients, n = 270, nnz(B) = 491744
+[  139.4s] series: prime 100 (2147481317), t0 = 1519450711, 1200 coefficients, n = 270, nnz(B) = 491744
+[  140.5s] series: prime 94 (2147481487), t0 = 1789839900, 1200 coefficients, n = 270, nnz(B) = 491744
+[  140.7s] series: prime 106 (2147481209), t0 = 1414957877, 1200 coefficients, n = 270, nnz(B) = 491744
+[  141.7s] series: prime 109 (2147481173), t0 = 1030947265, 1200 coefficients, n = 270, nnz(B) = 491744
+[  141.8s] series: prime 112 (2147481139), t0 = 2062609179, 1200 coefficients, n = 270, nnz(B) = 491744
+[  142.4s] series: prime 104 (2147481263), t0 = 247240360, 1200 coefficients, n = 270, nnz(B) = 491744
+[  142.5s] series: prime 98 (2147481353), t0 = 1599418936, 1200 coefficients, n = 270, nnz(B) = 491744
+[  142.8s] series: prime 114 (2147481053), t0 = 2002934569, 1200 coefficients, n = 270, nnz(B) = 491744
+[  143.2s] series: prime 101 (2147481311), t0 = 1186057179, 1200 coefficients, n = 270, nnz(B) = 491744
+[  147.2s] series: prime 113 (2147481071), t0 = 2010193911, 1200 coefficients, n = 270, nnz(B) = 491744
+[  147.9s] series: prime 110 (2147481151), t0 = 592910950, 1200 coefficients, n = 270, nnz(B) = 491744
+[  148.4s] series: prime 95 (2147481373), t0 = 1413628687, 1200 coefficients, n = 270, nnz(B) = 491744
+[  148.6s] series: prime 107 (2147481199), t0 = 872883954, 1200 coefficients, n = 270, nnz(B) = 491744
+[  148.8s] series: prime 117 (2147480989), t0 = 833280297, 1200 coefficients, n = 270, nnz(B) = 491744
+[  148.9s] series: prime 120 (2147480957), t0 = 210392779, 1200 coefficients, n = 270, nnz(B) = 491744
+[  149.3s] series: prime 115 (2147481031), t0 = 981780281, 1200 coefficients, n = 270, nnz(B) = 491744
+[  149.5s] series: prime 123 (2147480921), t0 = 932830889, 1200 coefficients, n = 270, nnz(B) = 491744
+[  150.0s] series: prime 126 (2147480893), t0 = 1970869759, 1200 coefficients, n = 270, nnz(B) = 491744
+[  152.8s] series: prime 127 (2147480849), t0 = 929115273, 1200 coefficients, n = 270, nnz(B) = 491744
+[  153.4s] series: prime 118 (2147480971), t0 = 154615580, 1200 coefficients, n = 270, nnz(B) = 491744
+[  153.8s] series: prime 121 (2147480941), t0 = 1320135169, 1200 coefficients, n = 270, nnz(B) = 491744
+[  154.7s] series: prime 116 (2147481019), t0 = 1022519654, 1200 coefficients, n = 270, nnz(B) = 491744
+[  154.8s] series: prime 124 (2147480899), t0 = 1010296706, 1200 coefficients, n = 270, nnz(B) = 491744
+[  155.7s] series: prime 119 (2147480969), t0 = 1461644491, 1200 coefficients, n = 270, nnz(B) = 491744
+[  156.7s] series: prime 125 (2147480897), t0 = 1108142803, 1200 coefficients, n = 270, nnz(B) = 491744
+[  157.0s] series: prime 122 (2147480927), t0 = 1511298518, 1200 coefficients, n = 270, nnz(B) = 491744
+[  162.7s] series: prime 140 (2147480611), t0 = 2087449258, 1200 coefficients, n = 270, nnz(B) = 481120
+[  162.7s] series: prime 131 (2147480747), t0 = 134122550, 1200 coefficients, n = 270, nnz(B) = 481120
+[  162.8s] series: prime 134 (2147480707), t0 = 914578096, 1200 coefficients, n = 270, nnz(B) = 481120
+[  162.8s] series: prime 128 (2147480843), t0 = 208476284, 1200 coefficients, n = 270, nnz(B) = 481120
+[  163.1s] series: prime 143 (2147480527), t0 = 644646806, 1200 coefficients, n = 270, nnz(B) = 481120
+[  163.1s] series: prime 137 (2147480651), t0 = 1847948094, 1200 coefficients, n = 270, nnz(B) = 481120
+[  163.7s] series: prime 146 (2147480471), t0 = 1234789714, 1200 coefficients, n = 270, nnz(B) = 481120
+[  163.8s] series: prime 149 (2147480429), t0 = 1776694975, 1200 coefficients, n = 270, nnz(B) = 481120
+[  168.3s] series: prime 141 (2147480591), t0 = 1727437247, 1200 coefficients, n = 270, nnz(B) = 481120
+[  168.6s] series: prime 129 (2147480837), t0 = 1967117381, 1200 coefficients, n = 270, nnz(B) = 481120
+[  168.9s] series: prime 132 (2147480743), t0 = 1526169877, 1200 coefficients, n = 270, nnz(B) = 481120
+[  169.0s] series: prime 135 (2147480683), t0 = 306420201, 1200 coefficients, n = 270, nnz(B) = 481120
+[  169.1s] series: prime 144 (2147480519), t0 = 1007372927, 1200 coefficients, n = 270, nnz(B) = 481120
+[  169.3s] series: prime 138 (2147480641), t0 = 303569323, 1200 coefficients, n = 270, nnz(B) = 481120
+[  172.3s] series: prime 147 (2147480459), t0 = 634914739, 1200 coefficients, n = 270, nnz(B) = 481120
+[  172.4s] series: prime 150 (2147480369), t0 = 1127686423, 1200 coefficients, n = 270, nnz(B) = 481120
+[  173.9s] series: prime 142 (2147480551), t0 = 1905729993, 1200 coefficients, n = 270, nnz(B) = 481120
+[  174.9s] series: prime 130 (2147480791), t0 = 285449871, 1200 coefficients, n = 270, nnz(B) = 481120
+[  175.4s] series: prime 136 (2147480677), t0 = 410284032, 1200 coefficients, n = 270, nnz(B) = 481120
+[  175.5s] series: prime 133 (2147480723), t0 = 108653246, 1200 coefficients, n = 270, nnz(B) = 481120
+[  175.6s] series: prime 145 (2147480507), t0 = 1230575294, 1200 coefficients, n = 270, nnz(B) = 481120
+[  175.7s] series: prime 139 (2147480623), t0 = 229135710, 1200 coefficients, n = 270, nnz(B) = 481120
+[  177.7s] series: prime 152 (2147480311), t0 = 470391446, 1200 coefficients, n = 270, nnz(B) = 481120
+[  178.1s] series: prime 155 (2147480227), t0 = 554321600, 1200 coefficients, n = 270, nnz(B) = 481120
+[  178.8s] series: prime 158 (2147480197), t0 = 1644508635, 1200 coefficients, n = 270, nnz(B) = 481120
+[  178.9s] series: prime 161 (2147480011), t0 = 57960636, 1200 coefficients, n = 270, nnz(B) = 481120
+[  179.2s] series: prime 148 (2147480437), t0 = 905948605, 1200 coefficients, n = 270, nnz(B) = 481120
+[  179.3s] series: prime 151 (2147480327), t0 = 482635431, 1200 coefficients, n = 270, nnz(B) = 481120
+[  179.7s] series: prime 164 (2147479937), t0 = 500427226, 1200 coefficients, n = 270, nnz(B) = 481120
+[  179.8s] series: prime 167 (2147479891), t0 = 1263134332, 1200 coefficients, n = 270, nnz(B) = 481120
+[  180.9s] series: prime 153 (2147480299), t0 = 1102428150, 1200 coefficients, n = 270, nnz(B) = 481120
+[  181.6s] series: prime 156 (2147480219), t0 = 1122343509, 1200 coefficients, n = 270, nnz(B) = 481120
+[  182.2s] series: prime 159 (2147480161), t0 = 15833740, 1200 coefficients, n = 270, nnz(B) = 481120
+[  182.3s] series: prime 162 (2147480009), t0 = 564693916, 1200 coefficients, n = 270, nnz(B) = 481120
+[  183.6s] series: prime 165 (2147479907), t0 = 1647315413, 1200 coefficients, n = 270, nnz(B) = 481120
+[  183.7s] series: prime 168 (2147479879), t0 = 484477124, 1200 coefficients, n = 270, nnz(B) = 481120
+[  184.0s] series: prime 170 (2147479819), t0 = 1952824370, 1200 coefficients, n = 270, nnz(B) = 481120
+[  184.1s] series: prime 173 (2147479757), t0 = 184769562, 1200 coefficients, n = 270, nnz(B) = 481120
+[  184.8s] series: prime 154 (2147480297), t0 = 45829357, 1200 coefficients, n = 270, nnz(B) = 481120
+[  185.3s] series: prime 157 (2147480207), t0 = 2020819136, 1200 coefficients, n = 270, nnz(B) = 481120
+[  187.4s] series: prime 160 (2147480039), t0 = 245245857, 1200 coefficients, n = 270, nnz(B) = 481120
+[  187.5s] series: prime 166 (2147479897), t0 = 1569541760, 1200 coefficients, n = 270, nnz(B) = 481120
+[  187.5s] series: prime 169 (2147479823), t0 = 545834882, 1200 coefficients, n = 270, nnz(B) = 481120
+[  187.5s] series: prime 163 (2147479991), t0 = 132712279, 1200 coefficients, n = 270, nnz(B) = 481120
+[  188.1s] series: prime 176 (2147479681), t0 = 8355374, 1200 coefficients, n = 270, nnz(B) = 481120
+[  188.3s] series: prime 179 (2147479637), t0 = 295683400, 1200 coefficients, n = 270, nnz(B) = 481120
+[  188.6s] series: prime 171 (2147479787), t0 = 1351640973, 1200 coefficients, n = 270, nnz(B) = 481120
+[  188.8s] series: prime 174 (2147479753), t0 = 1591280378, 1200 coefficients, n = 270, nnz(B) = 481120
+[  191.8s] series: prime 177 (2147479657), t0 = 32358500, 1200 coefficients, n = 270, nnz(B) = 481120
+[  192.0s] series: prime 182 (2147479589), t0 = 1105835239, 1200 coefficients, n = 270, nnz(B) = 481120
+[  192.1s] series: prime 180 (2147479619), t0 = 889530483, 1200 coefficients, n = 270, nnz(B) = 481120
+[  192.2s] series: prime 191 (2147479447), t0 = 573658350, 1200 coefficients, n = 270, nnz(B) = 481120
+[  192.8s] series: prime 185 (2147479547), t0 = 81268719, 1200 coefficients, n = 270, nnz(B) = 481120
+[  192.8s] series: prime 188 (2147479513), t0 = 1018451210, 1200 coefficients, n = 270, nnz(B) = 481120
+[  193.5s] series: prime 172 (2147479781), t0 = 770453629, 1200 coefficients, n = 270, nnz(B) = 481120
+[  193.6s] series: prime 175 (2147479751), t0 = 486113822, 1200 coefficients, n = 270, nnz(B) = 481120
+[  196.0s] series: prime 183 (2147479573), t0 = 1034705257, 1200 coefficients, n = 270, nnz(B) = 481120
+[  196.5s] series: prime 181 (2147479601), t0 = 48532074, 1200 coefficients, n = 270, nnz(B) = 481120
+[  196.5s] series: prime 128 (2147480843), t0 = 208476284, 1200 coefficients, n = 270, nnz(B) = 491744
+[  196.6s] series: prime 178 (2147479643), t0 = 663901839, 1200 coefficients, n = 270, nnz(B) = 481120
+[  197.2s] series: prime 189 (2147479507), t0 = 42322271, 1200 coefficients, n = 270, nnz(B) = 481120
+[  197.7s] series: prime 186 (2147479531), t0 = 8416631, 1200 coefficients, n = 270, nnz(B) = 481120
+[  198.6s] series: prime 130 (2147480791), t0 = 285449871, 1200 coefficients, n = 270, nnz(B) = 491744
+[  198.7s] series: prime 133 (2147480723), t0 = 108653246, 1200 coefficients, n = 270, nnz(B) = 491744
+[  199.1s] series: prime 184 (2147479549), t0 = 804007334, 1200 coefficients, n = 270, nnz(B) = 481120
+[  199.9s] series: prime 136 (2147480677), t0 = 410284032, 1200 coefficients, n = 270, nnz(B) = 491744
+[  199.9s] series: prime 129 (2147480837), t0 = 1967117381, 1200 coefficients, n = 270, nnz(B) = 491744
+[  199.9s] series: prime 139 (2147480623), t0 = 229135710, 1200 coefficients, n = 270, nnz(B) = 491744
+[  201.6s] series: prime 190 (2147479489), t0 = 118111684, 1200 coefficients, n = 270, nnz(B) = 481120
+[  201.7s] series: prime 142 (2147480551), t0 = 1905729993, 1200 coefficients, n = 270, nnz(B) = 491744
+[  202.4s] series: prime 187 (2147479517), t0 = 105843896, 1200 coefficients, n = 270, nnz(B) = 481120
+[  203.4s] series: prime 137 (2147480651), t0 = 1847948094, 1200 coefficients, n = 270, nnz(B) = 491744
+[  203.4s] series: prime 145 (2147480507), t0 = 1230575294, 1200 coefficients, n = 270, nnz(B) = 491744
+[  203.5s] series: prime 140 (2147480611), t0 = 2087449258, 1200 coefficients, n = 270, nnz(B) = 491744
+[  204.3s] series: prime 143 (2147480527), t0 = 644646806, 1200 coefficients, n = 270, nnz(B) = 491744
+[  204.9s] series: prime 148 (2147480437), t0 = 905948605, 1200 coefficients, n = 270, nnz(B) = 491744
+[  205.7s] series: prime 131 (2147480747), t0 = 134122550, 1200 coefficients, n = 270, nnz(B) = 491744
+[  205.7s] series: prime 134 (2147480707), t0 = 914578096, 1200 coefficients, n = 270, nnz(B) = 491744
+[  206.3s] series: prime 151 (2147480327), t0 = 482635431, 1200 coefficients, n = 270, nnz(B) = 491744
+[  207.7s] series: prime 149 (2147480429), t0 = 1776694975, 1200 coefficients, n = 270, nnz(B) = 491744
+[  209.4s] series: prime 152 (2147480311), t0 = 470391446, 1200 coefficients, n = 270, nnz(B) = 491744
+[  209.4s] series: prime 138 (2147480641), t0 = 303569323, 1200 coefficients, n = 270, nnz(B) = 491744
+[  209.6s] series: prime 141 (2147480591), t0 = 1727437247, 1200 coefficients, n = 270, nnz(B) = 491744
+[  209.6s] series: prime 146 (2147480471), t0 = 1234789714, 1200 coefficients, n = 270, nnz(B) = 491744
+[  209.8s] series: prime 144 (2147480519), t0 = 1007372927, 1200 coefficients, n = 270, nnz(B) = 491744
+[  209.9s] series: prime 132 (2147480743), t0 = 1526169877, 1200 coefficients, n = 270, nnz(B) = 491744
+[  210.0s] series: prime 135 (2147480683), t0 = 306420201, 1200 coefficients, n = 270, nnz(B) = 491744
+[  210.4s] series: prime 150 (2147480369), t0 = 1127686423, 1200 coefficients, n = 270, nnz(B) = 491744
+[  213.8s] series: prime 153 (2147480299), t0 = 1102428150, 1200 coefficients, n = 270, nnz(B) = 491744
+[  214.1s] series: prime 169 (2147479823), t0 = 545834882, 1200 coefficients, n = 270, nnz(B) = 491744
+[  214.7s] series: prime 160 (2147480039), t0 = 245245857, 1200 coefficients, n = 270, nnz(B) = 491744
+[  215.4s] series: prime 154 (2147480297), t0 = 45829357, 1200 coefficients, n = 270, nnz(B) = 491744
+[  215.6s] series: prime 157 (2147480207), t0 = 2020819136, 1200 coefficients, n = 270, nnz(B) = 491744
+[  215.6s] series: prime 147 (2147480459), t0 = 634914739, 1200 coefficients, n = 270, nnz(B) = 491744
+[  216.6s] series: prime 163 (2147479991), t0 = 132712279, 1200 coefficients, n = 270, nnz(B) = 491744
+[  216.9s] series: prime 166 (2147479897), t0 = 1569541760, 1200 coefficients, n = 270, nnz(B) = 491744
+[  218.9s] series: prime 161 (2147480011), t0 = 57960636, 1200 coefficients, n = 270, nnz(B) = 491744
+[  219.4s] series: prime 158 (2147480197), t0 = 1644508635, 1200 coefficients, n = 270, nnz(B) = 491744
+[  219.4s] series: prime 175 (2147479751), t0 = 486113822, 1200 coefficients, n = 270, nnz(B) = 491744
+[  219.5s] series: prime 172 (2147479781), t0 = 770453629, 1200 coefficients, n = 270, nnz(B) = 491744
+[  219.5s] series: prime 170 (2147479819), t0 = 1952824370, 1200 coefficients, n = 270, nnz(B) = 491744
+[  219.8s] series: prime 155 (2147480227), t0 = 554321600, 1200 coefficients, n = 270, nnz(B) = 491744
+[  221.4s] series: prime 164 (2147479937), t0 = 500427226, 1200 coefficients, n = 270, nnz(B) = 491744
+[  221.7s] series: prime 167 (2147479891), t0 = 1263134332, 1200 coefficients, n = 270, nnz(B) = 491744
+[  223.7s] series: prime 162 (2147480009), t0 = 564693916, 1200 coefficients, n = 270, nnz(B) = 491744
+[  225.2s] series: prime 159 (2147480161), t0 = 15833740, 1200 coefficients, n = 270, nnz(B) = 491744
+[  225.2s] series: prime 176 (2147479681), t0 = 8355374, 1200 coefficients, n = 270, nnz(B) = 491744
+[  225.3s] series: prime 173 (2147479757), t0 = 184769562, 1200 coefficients, n = 270, nnz(B) = 491744
+[  225.3s] series: prime 171 (2147479787), t0 = 1351640973, 1200 coefficients, n = 270, nnz(B) = 491744
+[  225.5s] series: prime 156 (2147480219), t0 = 1122343509, 1200 coefficients, n = 270, nnz(B) = 491744
+[  226.3s] series: prime 178 (2147479643), t0 = 663901839, 1200 coefficients, n = 270, nnz(B) = 491744
+[  226.3s] series: prime 165 (2147479907), t0 = 1647315413, 1200 coefficients, n = 270, nnz(B) = 491744
+[  226.6s] series: prime 168 (2147479879), t0 = 484477124, 1200 coefficients, n = 270, nnz(B) = 491744
+[  229.5s] series: prime 177 (2147479657), t0 = 32358500, 1200 coefficients, n = 270, nnz(B) = 491744
+[  229.6s] series: prime 187 (2147479517), t0 = 105843896, 1200 coefficients, n = 270, nnz(B) = 491744
+[  230.0s] series: prime 179 (2147479637), t0 = 295683400, 1200 coefficients, n = 270, nnz(B) = 491744
+[  230.1s] series: prime 181 (2147479601), t0 = 48532074, 1200 coefficients, n = 270, nnz(B) = 491744
+[  230.8s] series: prime 174 (2147479753), t0 = 1591280378, 1200 coefficients, n = 270, nnz(B) = 491744
+[  230.8s] series: prime 184 (2147479549), t0 = 804007334, 1200 coefficients, n = 270, nnz(B) = 491744
+[  230.9s] series: prime 190 (2147479489), t0 = 118111684, 1200 coefficients, n = 270, nnz(B) = 491744
+[  233.7s] series: prime 185 (2147479547), t0 = 81268719, 1200 coefficients, n = 270, nnz(B) = 491744
+[  234.3s] series: prime 188 (2147479513), t0 = 1018451210, 1200 coefficients, n = 270, nnz(B) = 491744
+[  235.3s] series: prime 180 (2147479619), t0 = 889530483, 1200 coefficients, n = 270, nnz(B) = 491744
+[  235.3s] series: prime 182 (2147479589), t0 = 1105835239, 1200 coefficients, n = 270, nnz(B) = 491744
+[  236.0s] series: prime 191 (2147479447), t0 = 573658350, 1200 coefficients, n = 270, nnz(B) = 491744
+[  236.1s] series: prime 186 (2147479531), t0 = 8416631, 1200 coefficients, n = 270, nnz(B) = 491744
+[  236.4s] series: prime 189 (2147479507), t0 = 42322271, 1200 coefficients, n = 270, nnz(B) = 491744
+[  237.6s] series: prime 183 (2147479573), t0 = 1034705257, 1200 coefficients, n = 270, nnz(B) = 491744
+[    0.8s] 192 primes (dropped, other deg D: []); deg D = 460, numerator degree <= 451, non-zero unknowns 182
+[    0.9s] slots 82725, non-zero at some prime 80496
+[   11.9s] Garner digits over 191 primes done
+[   17.4s] integers assembled: modulus 5921 bits
+[   18.2s] D: 461 of 461 coefficients reconstructed, L 2662 bits
+[   22.8s] pass 1: {'fast': 80035, 'y': 0, 'x': 0, 'fail': 0}; open 0 (incl. 0 of D); L 2662 bits
+[   22.8s] rational reconstruction: 80035 by the common denominator, 0 by y-ratrec, 0 by x-ratrec (L 2662 bits), 0 failed
+[   23.2s] check at 2147479447: 0 mismatches; max bits(num)+bits(den) = 3726
+[   24.8s] RESULT: certificate written: ../out/X47/BPLANE/degasc_r3-cert.json (83067497 bytes, content sha256 9325475a262c2fcdd504fd287cc21ba00a330bcbe6f11e3d71621cad44faf16a)
+[  266.3s] verify: 182 cofactor entries in 10 cofactors, deg D = 460, content sha256 9325475a262c2fcdd504fd287cc21ba00a330bcbe6f11e3d71621cad44faf16a
+[  271.9s] RESULT: IDENTITY VERIFIED: D(t) * rhs = sum C_i F_i exactly in Q[z,t,u,v] (rhs [((1, 0, 0), Fraction(1, 1))])
+[  277.2s] negative control (cofactor 0, monomial (0, 0, 0), t^451 coefficient + 1/7): detected
+VERIFIED degasc_r3 sha256 b9bb1939e10942b6c2a7d849e8cd6d44571476ee46bea87de94a0000687b5795
+[    0.8s] 192 primes (dropped, other deg D: []); deg D = 473, numerator degree <= 464, non-zero unknowns 182
+[    0.9s] slots 85104, non-zero at some prime 82834
+[   13.0s] Garner digits over 191 primes done
+[   18.8s] integers assembled: modulus 5921 bits
+[   19.6s] D: 474 of 474 coefficients reconstructed, L 2709 bits
+[   24.5s] pass 1: {'fast': 82360, 'y': 0, 'x': 0, 'fail': 0}; open 0 (incl. 0 of D); L 2709 bits
+[   24.5s] rational reconstruction: 82360 by the common denominator, 0 by y-ratrec, 0 by x-ratrec (L 2709 bits), 0 failed
+[   24.9s] check at 2147479447: 0 mismatches; max bits(num)+bits(den) = 3820
+[   26.7s] RESULT: certificate written: ../out/X47/BPLANE/degasc_rev-cert.json (87934166 bytes, content sha256 e88b049f8e4793ee6329806dbb34c65afd6608dd9f604cb3f223d0609e275a63)
+[  307.6s] verify: 182 cofactor entries in 10 cofactors, deg D = 473, content sha256 e88b049f8e4793ee6329806dbb34c65afd6608dd9f604cb3f223d0609e275a63
+[  313.4s] RESULT: IDENTITY VERIFIED: D(t) * rhs = sum C_i F_i exactly in Q[z,t,u,v] (rhs [((1, 0, 0), Fraction(1, 1))])
+[  319.1s] negative control (cofactor 0, monomial (0, 0, 0), t^464 coefficient + 1/7): detected
+VERIFIED degasc_rev sha256 12ba9092eb6e46b289574d76b73d5c2291dc5f4b5deda1f5bd149ae9e60586ef
+Exact common denominator factors: (1/45827959969951362754761719808, [(x, 11), (3*x + (-5), 1), (312*x + 1, 1), (24*x + (-1), 4), (32*x + (-1), 8), (8*x + (-1), 9)])
+Remaining gcd after six closed loci: 1/45827959969951362754761719808 degree 0
+rc=0 end 2026-11-27T00:11:50-05:00
+
