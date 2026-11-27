@@ -94,6 +94,9 @@ M40's model.
     for 2240 h s F5, all mod 65521;
   - P3' + E_5(0,1,0)/4 in (g), over Q.
 - Test A with a second engine, at g = 0 (coordinate-free, M103's).
+- (Orchestrator, 22:23) The expansion F_i(y_lo, b + t k) = F_i(y_lo, b) + t dF_i . k that both cases use needs F1..F5 affine
+  in the levels-6-8 coordinates (expected from the weight grading: a product of two of them has weight >= 12). Prove
+  it, or bound the t^2 terms' valuations; say also whether dF_i . k depends on b.
 - The reduction step of case (a): Z_0's core covers the reduced point (y_lo-bar, b-bar), with e7_4 = 0, e7_1 = 0 and
   the other free coordinates 0. Check that z0lib's elimination has no pivot outside h, s, kappa_6.
 - The Setting's chain of implications, from an algebraic counterexample of W11ALL's statement to a K-point of M40's
