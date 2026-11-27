@@ -1,0 +1,3 @@
+OK; script sha256 afa8763a319d6a7a; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.04 GB {'dim': '0', 'size': '54', 'length': '84'}
+off the w wall and x-pivot locus, projected gcd mod p 1
+off the w wall at x-pivot=0 OK; script sha256 f7f1988faa46c8a4; Singular 4.4.1 /usr/bin/Singular; 5.9 s; peak 0.04 GB {'dim': '0', 'size': '259', 'length': '440'}
