@@ -1,0 +1,102 @@
+cluster_out.py copy of job 30718146 (request X48/Z2A1ALG), 11-27 11:46 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30718146|X48-z2a1alg|mit_preemptable|COMPLETED|0:0|00:02:14|01:00:00|2026-11-27T11:42:01|2026-11-27T11:44:15|0|node2420|16|96G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X48/Z2A1ALG/z2a1alg.slurm.out
+30718146.batch|batch||COMPLETED|0:0|00:02:14||2026-11-27T11:42:01|2026-11-27T11:44:15||node2420|16||10429032K||
+30718146.extern|extern||COMPLETED|0:0|00:02:14||2026-11-27T11:42:01|2026-11-27T11:44:15||node2420|16||||
+
+== Slurm log z2a1alg.slurm.out (2479 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X48/Z2A1ALG/z2a1alg.slurm.out
+host node2420 job 30718146 restart 0 start 2026-11-27T11:42:04-05:00 checkout 8e74bf61+dirty: qslib/cluster/gen_solve.sh -g "set -eu; cp ../out/X48/Z2A1SQ/Z2A1SQ_g16.ms ../out/X48/Z2A1ALG/Z2A1ALG_g16.ms; cd ../out/X48/Z2A1ALG && printf \"%s  %s\\n\" 70928b8ea14be13d9e8df0281395e42d8a94f9dd8098d9dc1dcdc35448e6465c Z2A1ALG_g16.ms | sha256sum -c -" -G g2 -l 2 -m 300 -t 2700 -j 16 -o ../out/X48/Z2A1ALG -- ../out/X48/Z2A1ALG/Z2A1ALG_g16.ms
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+gen_solve: host node2420 job 30718146 start 2026-11-27T11:42:05-05:00 msolve 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve
+gen_solve: 1 target(s), timeout 2700s each, threads 16 (OMP_WAIT_POLICY PASSIVE), mode g2, pairs 300, elim 0, linalg 2
+gen_solve: Slurm time limit / left: 1:00:00 / 59:56
+gen_solve: generator: set -eu; cp ../out/X48/Z2A1SQ/Z2A1SQ_g16.ms ../out/X48/Z2A1ALG/Z2A1ALG_g16.ms; cd ../out/X48/Z2A1ALG && printf "%s  %s\n" 70928b8ea14be13d9e8df0281395e42d8a94f9dd8098d9dc1dcdc35448e6465c Z2A1ALG_g16.ms | sha256sum -c -
+Z2A1ALG_g16.ms: OK
+gen_solve: generator rc=0 seconds=0
+== target ../out/X48/Z2A1ALG/Z2A1ALG_g16.ms: sha256 70928b8ea14be13d, 468161 bytes
+   input: 6 variables, characteristic 65521, 16 polynomials; lint OK
+   cmd: /orcd~ -f ../out/X48/Z2A1ALG/Z2A1ALG_g16.ms -o ../out/X48/Z2A1ALG/Z2A1ALG_g16.ms.answer -t 16 -g 2 -m 300 -l 2 -v 2
+   msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve
+   rc=0 seconds=129.0 maxrss_kb=10176000 timed_out=0 timeout=2700s omp_num_threads=16 rlimit_as=unlimited omp_wait_policy=PASSIVE
+   answer: BASIS (148 elements, mode g2)
+   head: [1*ph^4*ps^1+36692*ph^3*ps^2+2621*ph^4+24898*ph^3*ps^1+47175*ph^2*ps^2+43244*ph^3+9746*ph^2*ps^1+53891*ph^1*ps^2+819*ph^2+24038*ph^1*ps^1+25717*ph^1+37219*ps^1, 1*ps^1*e6_4^7+65409*e5_1^1*e6_4^7+18311*e6_4^8+37203*ph^7+48114*ph^3*ps^4+18675*ph^2*ps^5+26001*ph^1*ps^6+43435*ps^7+14758*ph^6*e5_1^1+3925*ph^3*ps^3*e5_1^1+62114*ph^2*ps^4*e5_1^1+49417*ph^1*ps^5*e5_1^1+42992*ps^6*e5_1^1+50201*ph^5*e5_1^2+64788*ph^3*ps^2*e5_1^2+13332*ph^2*ps^3*e5_1^2+60906*ph^1*ps^4*e5_1^2+6659*ps^5*e5_1^2+50348*ph^4*e5_1^3+63250*ph^3*ps^1*e5_1^3+2529*ph^2*ps^2*e5_1^3+13722*ph^1*ps^3*e5_1^3+9644*ps^4*e5_1^3+14141*ph^3* ...
+gen_solve: summary
+   ../out/X48/Z2A1ALG/Z2A1ALG_g16.ms: BASIS (148 elements, mode g2)
+gen_solve: end 2026-11-27T11:44:14-05:00 elapsed 129s; targets without answer: 0 of 1
+rc=0 end 2026-11-27T11:44:14-05:00
+
+== answer head (first 1200 bytes) of Z2A1ALG_g16.ms.answer (986659 bytes); path ~/orcd/scratch/orch/out/X48/Z2A1ALG/Z2A1ALG_g16.ms.answer
+#Reduced Groebner basis data
+#---
+#field characteristic: 65521
+#variable order:       zg0, zg1, ph, ps, e5_1, e6_4
+#monomial order:       graded reverse lexicographical
+#length of basis:      148 elements sorted by increasing leading monomials
+#---
+[1*ph^4*ps^1+36692*ph^3*ps^2+2621*ph^4+24898*ph^3*ps^1+47175*ph^2*ps^2+43244*ph^3+9746*ph^2*ps^1+53891*ph^1*ps^2+819*ph^2+24038*ph^1*ps^1+25717*ph^1+37219*ps^1,
+1*ps^1*e6_4^7+65409*e5_1^1*e6_4^7+18311*e6_4^8+37203*ph^7+48114*ph^3*ps^4+18675*ph^2*ps^5+26001*ph^1*ps^6+43435*ps^7+14758*ph^6*e5_1^1+3925*ph^3*ps^3*e5_1^1+62114*ph^2*ps^4*e5_1^1+49417*ph^1*ps^5*e5_1^1+42992*ps^6*e5_1^1+50201*ph^5*e5_1^2+64788*ph^3*ps^2*e5_1^2+13332*ph^2*ps^3*e5_1^2+60906*ph^1*ps^4*e5_1^2+6659*ps^5*e5_1^2+50348*ph^4*e5_1^3+63250*ph^3*ps^1*e5_1^3+2529*ph^2*ps^2*e5_1^3+13722*ph^1*ps^3*e5_1^3+9644*ps^4*e5_1^3+14141*ph^3*e5_1^4+1278*ph^2*ps^1*e5_1^4+56391*ph^1*ps^2*e5_1^4+51467*ps^3*e5_1^4+6677*ph^2*e5_1^5+56540*ph^1*ps^1*e5_1^5+23604*ps^2*e5_1^5+22686*ph^1*e5_1^6+33322*ps^1*e5_1^6+57214*e5_1^7+52589*ph^6*e6_4^1+58104*ph^3*ps^3*e6_4^1+28287*ph^2*ps^4*e6_4^1+52896*ph^1*ps^5*e6_4^1+56345*ps^6*e6_4^1+25127*ph^5*e5_1^1*e6_4^1+64121*ph^3*ps^2*e5_1^1*e6_4^1+24228*ph^2*ps^
+
+== msolve log tail (last 60 lines) of Z2A1ALG_g16.ms.log (83226 bytes); path ~/orcd/scratch/orch/out/X48/Z2A1ALG/Z2A1ALG_g16.ms.log
+ 22      56     402     266 x 527        56.05%        0 new      56 zero         0.00 | 0.01         
+ 23      64     346    2329 x 2582       10.14%        0 new      64 zero         0.01 | 0.02         
+ 24      65     282    4080 x 4332        5.88%        0 new      65 zero         0.01 | 0.06         
+ 25      11     217    4690 x 4996        4.91%        0 new      11 zero         0.01 | 0.03         
+ 26      16     206    5552 x 5853        4.10%        0 new      16 zero         0.01 | 0.04         
+ 27      11     190    7696 x 8002        2.82%        0 new      11 zero         0.01 | 0.05         
+ 28      12     179    8254 x 8559        2.56%        0 new      12 zero         0.01 | 0.06         
+ 29      13     167   10250 x 10554       1.98%        0 new      13 zero         0.01 | 0.07         
+ 30      24     154   12346 x 12639       1.60%        0 new      24 zero         0.02 | 0.09         
+ 31      12     130   13974 x 14279       1.36%        0 new      12 zero         0.02 | 0.08         
+ 32      15     118   15959 x 16261       1.15%        0 new      15 zero         0.02 | 0.10         
+ 33      15     103   19150 x 19452       0.94%        0 new      15 zero         0.02 | 0.11         
+ 34      13      88   22408 x 22712       0.79%        0 new      13 zero         0.03 | 0.14         
+ 35       2      75   23278 x 23593       0.71%        0 new       2 zero         0.03 | 0.11         
+ 36       4      73   23712 x 24025       0.70%        0 new       4 zero         0.03 | 0.12         
+ 37      18      69   27753 x 28052       0.59%        0 new      18 zero         0.03 | 0.17         
+ 38      14      51   30283 x 30586       0.52%        0 new      14 zero         0.03 | 0.16         
+ 39      13      37   35864 x 36168       0.43%        0 new      13 zero         0.04 | 0.19         
+ 40       9      24   37370 x 37678       0.40%        0 new       9 zero         0.04 | 0.18         
+ 41       6      15   39335 x 39646       0.38%        0 new       6 zero         0.04 | 0.18         
+ 42       4       9  118788 x 119101      0.11%        0 new       4 zero         0.10 | 0.45         
+ 44       1       5   96032 x 96348       0.13%        0 new       1 zero         0.09 | 0.38         
+ 45       1       4  102960 x 103276      0.12%        0 new       1 zero         0.09 | 0.37         
+ 46       2       3  110304 x 110619      0.11%        0 new       2 zero         0.09 | 0.39         
+ 47       1       1  117892 x 118208      0.10%        0 new       1 zero         0.10 | 0.42         
+------------------------------------------------------------------------------------------------------
+reduce final basis      167 x 484        63.94%      148 new       0 zero         0.03 | 0.03         
+------------------------------------------------------------------------------------------------------
+
+---------------- TIMINGS ----------------
+overall(elapsed)      128.70 sec
+overall(cpu)         1367.05 sec
+select                  3.81 sec   3.0%
+symbolic prep.         23.10 sec  17.9%
+update                  4.20 sec   3.3%
+convert                 3.71 sec   2.9%
+linear algebra         91.83 sec  71.3%
+reduce gb               0.00 sec   0.0%
+-----------------------------------------
+
+---------- COMPUTATIONAL DATA -----------
+size of basis                   148
+#terms in basis               46757
+#pairs reduced                70613
+#GM criterion             505692497
+#redundant elements           31657
+#rows reduced                141838
+#zero reductions              39056
+max. matrix data             149849 x 153361 (0.154%)
+max. symbolic hash table size  2^21
+max. basis hash table size     2^18
+-----------------------------------------
+
+
+
+------------------------------------------------------------------------------------
+msolve computation time     128.81 sec (elapsed) / 1367.16 sec (cpu)
+msolve output time            0.02 sec (elapsed) /  0.01 sec (cpu)
+msolve overall time         128.83 sec (elapsed) / 1367.17 sec (cpu)
+------------------------------------------------------------------------------------
+
