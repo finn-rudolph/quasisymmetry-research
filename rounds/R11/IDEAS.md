@@ -422,7 +422,7 @@ I71 are open ends of a round-10 referee that had no entry. New ideas start at I7
 - First test: eliminate e3_1 with the kappa_6 pivot of P5 and solve the remaining five EC9 equations with the guards
   (the (3, 7) slice is `[1]` in 0 s; the native two-parameter test timed out at 45 s locally): price on a line, then one
   exact cluster solve (minutes to hours, tens of GB).
-- State: open (27 Nov, from X45's review).
+- State: open (27 Nov, from X45's review). Prior-art check X48 launched 27 Nov (the user; with I104/I105 together).
 
 ### I105. kappa_6 = W2 = 0 at the g0-edge: a transverse obstruction along the residue family (source: `swarm/X45/result.md` Next steps 2)
 
@@ -431,7 +431,7 @@ I71 are open ends of a round-10 referee that had no entry. New ideas start at I7
   terms of stage 9 and of F1..F5 with the residues of kappa_6/g and of the next W coefficient (level 6 enters) as
   unknowns; a `[1]` of that first-order system excludes the stratum at 65521.
 - First test: write the first-order system on the family at one (h, s) mod 65521 and solve it (hours, local).
-- State: open (27 Nov, from X45's review).
+- State: open (27 Nov, from X45's review). Prior-art check X48 launched 27 Nov (the user; with I104/I105 together).
 
 ### I65. The family form on the plane (source: R10 I65)
 
