@@ -1,0 +1,10 @@
+Last updated 2026-11-27 12:24 by X48
+
+R=D=0 branch 0 ph^11 + 40953*ph^9 + 6144*ph^7 + 22011*ph^5 + 51188*ph^4*e3_1 + 56819*ph^3 + 39159*ph^2*e3_1 + 52412*e3_1
+common tangent factor (41, 42, (42, 0, 0, 0, 0, 1, 2))
+projecting with divided triples [(8, 24, 27), (8, 26, 27), (8, 24, 26)]
+chart u=h^2,B=e5_1/h,C=e6_4/h ['16*ph^3 + 17*ph^2 + ph', (41, 20, (20, 0, 0, 0, 0, 1, 2))]
+equations [(31, 19), (23, 15), (28, 18), (55, 24), (43, 20), (52, 23), (10, 9), (32, 19), (31, 19), (36, 21), (62, 26), (24, 15), (23, 15), (28, 17), (50, 22), (29, 18), (28, 18), (33, 20), (58, 25)]
+input sha256 60edc752173d7bfeec16fa1b2b4c9dd9a76d25dcdd4e53620077d40aa4b88803
+UNIT (g2, 1 elements); input sha256 60edc752173d7bfe; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.17 GB
+vdim 0

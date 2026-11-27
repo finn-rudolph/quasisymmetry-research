@@ -1,4 +1,4 @@
-# Last updated 2026-11-27 11:02 by X48
+# Last updated 2026-11-27 12:25 by X48
 """The two selected-minor walls with R a unit, in the same adapted equations."""
 import argparse
 from functools import lru_cache
@@ -32,10 +32,10 @@ def h_reduce(ring):
     return apply
 
 
-def descend_sign(f,ring):
-    """Descend h,s,b,c -> h,h*S,h*B,h*C and then u=h^2 on the h torus."""
+def descend_sign(f,ring,names=("ps","e5_1","e6_4")):
+    """Rescale the specified coordinates by h and descend to u=h^2."""
     jh=ring.names.index("ph")
-    scaled=[ring.names.index(n) for n in ["ps","e5_1","e6_4"]]
+    scaled=[ring.names.index(n) for n in names]
     terms=f.to_dict()
     weights={m:m[jh]+sum(m[j] for j in scaled) for m in terms}
     assert len({w%2 for w in weights.values()})==1

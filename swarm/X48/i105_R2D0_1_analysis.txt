@@ -1,0 +1,17 @@
+Last updated 2026-11-27 12:24 by X48
+
+rank divisor branch 1 ph^11 + 61427*ph^9 + 16636*ph^7 + 42486*ph^5 + 51188*ph^4*e3_1 + 21755*ph^3 + 39159*ph^2*e3_1 + 52412*e3_1
+common tangent factor ph^21 + 8191*ph^19 + 10748*ph^17 + 59569*ph^15 + 53720*ph^13 + 44890*ph^11 + 30713*ph^9 + 48053*ph^7 + 39927*ph^6*e6_4 + 52532*ph^4*e6_4 + 52424*ph^2*e6_4 + 55693*e6_4
+projected dim
+1
+selected pivots fail dim
+-1
+normalized tangent zero dim
+1
+section at B=0 length
+6
+normalized tangent nilpotence (1 means zero on all support)
+1
+1
+1
+QSLIB_END_ff49abb6596a28a9

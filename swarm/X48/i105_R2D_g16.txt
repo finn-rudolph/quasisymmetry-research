@@ -1,0 +1,10 @@
+Last updated 2026-11-27 12:24 by X48
+
+rank divisor branch offD (25, 14, (13, 3, 0, 0, 2, 0, 1))
+common tangent factor (70, 17, (16, 4, 0, 0, 3, 1, 0))
+projecting with divided triples [(8, 24, 27), (8, 26, 27), (8, 24, 26)]
+chart u=h^2 and h-scaled coordinates ['ps', 'e3_1', 'e5_1'] ['65265*ph^3*ps + 65137*ph^2*ps^2 + 65265*ph^2*ps + 65497*ph*ps^2', (70, 11, (7, 4, 0, 0, 3, 1, 0))]
+equations [(367, 22), (268, 19), (328, 20), (764, 27), (547, 24), (715, 26), (167, 16), (417, 23), (412, 23), (485, 25), (893, 29), (314, 20), (289, 20), (362, 22), (667, 26), (375, 21), (385, 22), (459, 24), (834, 28)]
+input sha256 b6a83b5ccdc18c443639cb78e4ecf5f2512cd794b4e57521917891424d8c3087
+UNIT (g1, 1 elements); input sha256 b6a83b5ccdc18c44; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.1 s; peak 0.17 GB
+vdim 0
