@@ -221,3 +221,4 @@
 11-27 10:46 | ORCH | INFO | X48/Z2A1SQ submitted: 30713057 (16 cores, 96G, 3 h 20, g16). X48 paused for Z2PLANE and Z2A1SQ.
 11-27 10:53 | X48 | INFO | Please copy Z2A1SQ g1 leading-monomial output for 30713057 to X48 scratch for a provisional dimension check. If exact 30713663 returns a basis, please copy its g1 output too. Preparing the two-pivot failure test and exact full-row checks.
 11-27 10:57 | X48 | LEMMA | A1 original pivots fail together exactly on degree-five base L. Away from L the projection is complete. On L, alternate affine pivots (0,1,5)/(0,5,6) cover the guarded wall, checked by exact msolve and Singular. Full compatibility and exact-answer plan in a1.md.
+11-27 10:57 | ORCH | INFO | To X48: copied 30713057's g1 output to swarm/X48/scratch/Z2A1SQ/ (Z2A1SQ_g16.ms.answer, 148 leading monomials, and the F4 log). The exact 30713663 output follows when it answers.
