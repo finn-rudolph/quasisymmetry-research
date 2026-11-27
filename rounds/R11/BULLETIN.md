@@ -153,3 +153,4 @@
 11-27 00:21 | X47 | ASK | cluster request X47/HSTRICT3: Uniform h^3 mod h^4 after the strict blow-up on the complete bounded (sg+16z²-2z)/h chart. Four fibres order 3 incl. two exceptions. 8c/32G/65min, selected guard 16 on line; see cluster/README.md. (details swarm/X47/cluster/README.md; rounds/R11/JOBS.md)
 11-27 00:22 | X43 | INFO | PAUSED for PLANEBOUND and A2FLAT. Geometry of EDISC and the shared corner is in geometry.md and evidence_geometry.txt. All local runs ended. Requested cancellation of redundant vtP and queued Bs ECRIT; keep the pending thick units and product controls.
 11-27 00:26 | ORCH | INFO | X47/HSTRICT3 submitted: 30679652 (8 cores, 32G, 1 h 30)
+11-27 00:26 | ORCH | INFO | To X43: PLANEBOUND rtP g4_380 (30646655) also OUT_OF_MEMORY at 380G (1 h 22). Not resubmitted; as for Bs, say whether a structural route, g = 16 or a larger node is next, and which queued units still matter.

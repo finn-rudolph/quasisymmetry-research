@@ -1,0 +1,17 @@
+cluster_out.py copy of job 30646655 (request X43/PLANEBOUND), 11-27 00:26 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30646655|X43-pb-rtP-g4_380|mit_preemptable|OUT_OF_MEMORY|0:125|01:21:37|2-00:00:00|2026-11-26T23:03:29|2026-11-27T00:25:06|0|node3618|16|380G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X43/PLANEBOUND/rtP_g4_380/job.slurm.out
+30646655.batch|batch||OUT_OF_MEMORY|0:125|01:21:37||2026-11-26T23:03:29|2026-11-27T00:25:06||node3618|16||398456364K||
+30646655.extern|extern||COMPLETED|0:0|01:21:37||2026-11-26T23:03:29|2026-11-27T00:25:06||node3618|16||||
+
+== Slurm log job.slurm.out (1665 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X43/PLANEBOUND/rtP_g4_380/job.slurm.out
+host node3618 job 30646655 restart 0 start 2026-11-26T23:03:32-05:00 checkout 368a7478+dirty: export OMP_WAIT_POLICY=PASSIVE; python -B swarm/X43/cluster/job.py rtP 4 ../out/X43/PLANEBOUND/rtP_g4_380 --threads 16 --memory 340
+msolve: 0.11.0+dev ~/opt/msolve-master-znver4/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+CHART {"spec": "plane", "chart": "N", "p": 65521, "stage": 10, "dropped": [["a6v", "c17"]], "eliminated": [["a4v", "c2"], ["a5v", "c12"]], "n17": "drop", "N17": null, "n_all": 23, "kept": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22], "kept_labels": ["c0", "c1", "c3", "c4", "c5", "c6", "c8", "c9", "c10", "c11", "c13", "c14", "c15", "c16", "c18", "c19", "c20", "c21", "c22", "c23", "c24", "c25", "c26"], "all": null, "path": "~/orcd/scratch/orch/out/X43/PLANEBOUND/rtP_g4_380/plane.ms", "line": "", "wlin": "", "variables": ["h0", "g0", "a2v", "a3v", "s1v", "nr2", "nr3", "zt"], "n": 23, "max_terms": 9374, "degrees": [12, 12, 13, 13, 16, 18, 18, 18, 18, 18, 19, 19, 19, 19, 20, 21, 23, 23, 24, 24, 24, 25, 25], "target": "8*h0^2*g0*nr2 + h0*g0^2*nr2", "bytes": 2151103, "sha256": "ea0af13d576a0cef7b3d45c76e592291fc5cec2cf07b23466c08ef03d0d45fbf", "seconds": 3.8}
+rtP J 2 theta T*Z localize ['T', 'Z'] rtP_cert_g4.ms d5557713d07ce894cec9cf72a99b50e59b2868a7ab9bfcfe629560870cf3a1ae
+NO ANSWER (killed by signal 9 (SIGKILL)); input sha256 d5557713d07ce894; msolve 0.11.0+dev ~/opt/msolve-master-znver4/bin/msolve; 4888.8 s; peak 379.23 GB
+rc=3 end 2026-11-27T00:25:06-05:00
+[2026-11-27T00:25:06.537] error: Detected 1 oom_kill event in StepId=30646655.batch. Some of the step tasks have been OOM Killed.
+
