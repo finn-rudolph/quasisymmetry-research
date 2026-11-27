@@ -1,4 +1,4 @@
-Last updated 2026-11-27 09:41 by X48
+Last updated 2026-11-27 09:46 by X48
 
 # The integral graph and its first-order lift at the g-edge
 
@@ -116,3 +116,8 @@ Each of the two (P_5)-branch graphs lifts exactly over
   mathbb Z_{(p)}[H,1/s]/(4H^2+1)
 ]
 at (g=0), (h=H), (d=1/8) or (3/8). The Laurent unit eliminations in `i105_vertical_exact.py` act on (S_0) with those cuts and (kappa_6=W_2=P_5=0). The pivots are powers of (s) times algebraic constants whose norms are (p)-units. The graph coordinates in the two cases are respectively ((e_{8,4},e_{8,3},e_{6,4})) and ((e_{5,3},e_{8,3},e_{6,4})). Substitution verifies every row exactly, including (U=V=T=P_5=0). On the first graph take (h) as one of the 27 normal coordinates. At every point where the matrix of these columns of (J) augmented by (S_1) has rank 28 modulo (p), this graph is excluded by Hensel at order one. In fact one lifts (H) by the corresponding simple root, holds (s) and the three graph coordinates fixed, solves the 27 normal coordinates, and some remaining equation has an exact zero constant and a unit first coefficient. On the (d=3/8) graph, the measured absolute rank is 26 with augmented rank 27. The exact graph lift alone does not supply a unit normal pivot for (h) there. That is a separate relative thick-boundary calculation.
+
+Both maximal-minor tests for the (d=1/8) vertical graph are units at 65521. The computation uses 23 Laurent-unit steps followed by all 252 nonzero (5	imes5) minors in the remaining 11 rows, and inverts (s). Singular independently confirms the units after fixing (s=7) at both values of (H). With the exact lifted graph this excludes the whole (d=1/8) vertical piece at the lift prime, with CLAIM grade. The (d=3/8) graph and the thin singular part (K_0) of (F) still need their adapted higher-order tests.
+
+For I104, the eight reduced EC9 and corrected functional rows give ([1]) on all (hskappa_6
+e0) at 65521. The exact msolve run uses jet weights 2 and guard weights 4, omitting the amplitude guard to give a stronger system. The hash, result and timing (15.5 s, 0.57 GB) are in `i104_f1234_plane_run.txt`. Singular gives the same unit on the line ((3+5t,7+11t)). On the same line the EC9 positive control has 710 distinct closed-field points counted with degree; all parametrized orbits satisfy the input, and the first corrected functional (F_1) already excludes every orbit. This gives a separate check using the finite EC9 algebra. See `i104_f1234_line_singular.txt` and `i104_line_quotient.txt`. I104 is excluded at the lift prime with CLAIM grade, using the WALLPK CLAIM for zero amplitude and the new residue unit for nonzero amplitude.

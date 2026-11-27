@@ -1,0 +1,11 @@
+# Last updated 2026-11-27 09:46 by X48
+h, s 20612 7 plane SHA fa539c4fdfffc92f148a9a907e00af2b1b60b865fa2261ba2e475098796c4f85
+Singular True  1
+0
+-1
+QSLIB_END_f6a4cb8bc33d416c
+h, s 44909 7 plane SHA 5b0eaf7519bc23e7c9616dac4593a7e1704300ce225f2328c564f5b72df9368a
+Singular True  1
+0
+-1
+QSLIB_END_4cf0d9d0b5691054

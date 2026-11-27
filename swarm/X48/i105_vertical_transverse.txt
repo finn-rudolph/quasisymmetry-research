@@ -1,0 +1,21 @@
+# Last updated 2026-11-27 09:46 by X48
+S cache sha256 1c4756ff421922394d030ee2c80534e06cd2c3883a2be68ddabd93aeb64ae244
+stage 3 nonzero conditions 0
+stage 4 nonzero conditions 0
+unit pivots [(1, 'e3_0'), (0, 'e4_1'), (3, 'e4_0'), (2, 'e3_1'), (9, 'e4_3'), (7, 'e5_4'), (6, 'e5_0'), (5, 'e5_2'), (4, 'e4_2'), (15, 'e5_3'), (13, 'e6_5'), (12, 'e6_0'), (14, 'U'), (11, 'e6_3'), (23, 'e6_1'), (22, 'e7_5'), (21, 'e7_0'), (20, 'e8_1'), (17, 'e5_1'), (10, 'e7_2'), (16, 'e7_3'), (25, 'V'), (32, 'T')]
+survivors [8, 18, 19, 24, 26, 27, 28, 29, 30, 31, 33] ['ph', 'e3_2', 'e3_3', 'e4_4', 'g']
+residual matrix shape 11 5
+nonzero maximal minors 252 smallest [(170, 14, (0, 14, 0, 0, 3, 3, 5)), (170, 14, (0, 14, 0, 0, 3, 3, 5)), (170, 14, (0, 14, 0, 0, 3, 3, 5)), (183, 15, (0, 15, 0, 0, 3, 3, 5))]
+input sha256 fa539c4fdfffc92f148a9a907e00af2b1b60b865fa2261ba2e475098796c4f85
+UNIT (g1, 1 elements); input sha256 fa539c4fdfffc92f; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.2 s; peak 0.24 GB
+vdim 0
+S cache sha256 1c4756ff421922394d030ee2c80534e06cd2c3883a2be68ddabd93aeb64ae244
+stage 3 nonzero conditions 0
+stage 4 nonzero conditions 0
+unit pivots [(1, 'e3_0'), (0, 'e4_1'), (3, 'e4_0'), (2, 'e3_1'), (9, 'e4_3'), (7, 'e5_4'), (6, 'e5_0'), (5, 'e5_2'), (4, 'e4_2'), (15, 'e5_3'), (13, 'e6_5'), (12, 'e6_0'), (14, 'U'), (11, 'e6_3'), (23, 'e6_1'), (22, 'e7_5'), (21, 'e7_0'), (20, 'e8_1'), (17, 'e5_1'), (10, 'e7_2'), (16, 'e7_3'), (25, 'V'), (32, 'T')]
+survivors [8, 18, 19, 24, 26, 27, 28, 29, 30, 31, 33] ['ph', 'e3_2', 'e3_3', 'e4_4', 'g']
+residual matrix shape 11 5
+nonzero maximal minors 252 smallest [(170, 14, (0, 14, 0, 0, 3, 3, 5)), (170, 14, (0, 14, 0, 0, 3, 3, 5)), (170, 14, (0, 14, 0, 0, 3, 3, 5)), (183, 15, (0, 15, 0, 0, 3, 3, 5))]
+input sha256 5b0eaf7519bc23e7c9616dac4593a7e1704300ce225f2328c564f5b72df9368a
+UNIT (g1, 1 elements); input sha256 5b0eaf7519bc23e7; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.1 s; peak 0.24 GB
+vdim 0
