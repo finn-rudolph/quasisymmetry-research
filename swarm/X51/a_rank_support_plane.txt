@@ -1,0 +1,2 @@
+basis sha256 f68d14c105d760a3197807c31323518a09ba7270001affe9fc7bd8fc18df47f8
+FAILED (timeout after 90 s (killed)); script sha256 b91455026b4ae0ad; Singular 4.4.1 /usr/bin/Singular; 90.0 s; peak 0.44 GB dim 2

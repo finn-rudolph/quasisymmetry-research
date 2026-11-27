@@ -105,7 +105,7 @@ def first_columns(ctx,rows,weights,point):
         boundary=[row[:j]+row[j+1:5] for row in coefficients]
         transverse=[row+[c[5]] for row,c in zip(boundary,coefficients)]
         both=[row+[c[6]] for row,c in zip(transverse,coefficients)]
-        print("F-end chart",ctx.names()[j],"ranks top, +tau, +tau+g",
+        print("incident chart",ctx.names()[j],"ranks top, +tau, +tau+g",
               [nmod_mat(m,P).rank() for m in (boundary,transverse,both)],flush=True)
 
 
@@ -126,7 +126,12 @@ def main():
         report(name+"_B_specialized",ctx,f,point)
         if name=="W11":
             report(name+"_B_weighted_then_specialized",ctx,boundary(ctx,rows,w,(H,0,S),True),point)
-            first_columns(ctx,[a for f in rows if (a:=f.compose(*ctx.gens()[:5],ctx.constant(H),ctx.gen(6),ctx.constant(S)))],w,point)
+            mixed=[a for f0 in rows if (a:=f0.compose(*ctx.gens()[:5],ctx.constant(H),ctx.gen(6),ctx.constant(S)))]
+            first_columns(ctx,mixed,w,point)
+            sum_ni=-pow(26588,-1,P)%P
+            sample=(7,1,-sum_ni*pow(14243,-1,P)%P,(sum_ni-7)%P,11)
+            print("B twisted chart sample",sample,flush=True)
+            first_columns(ctx,mixed,w,sample)
             for j in range(5):
                 report(name+"_B_chart_"+core[j],ctx,f,chart=j)
         report(name+"_C2b",ctx,boundary(ctx,rows,w,(0,0,S)))

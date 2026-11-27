@@ -1,0 +1,10 @@
+low tangent z degrees [0, 0, 0]
+exact boundary and tangent verified over Q[H]/(4H^2+1) 18 rows
+h root 44909 minors 226
+input edd8ae60302c9696e7343023c1a9bab0d92b0f57574b1eaa6ffd9facf26fbb74
+UNIT (g2, 1 elements); input sha256 edd8ae60302c9696; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.10 GB
+vdim 0
+h root 20612 minors 226
+input d60687d6e61ab77a964dec12d2af4e0ee302dbe317d7228f58431ccced1ed118
+UNIT (g2, 1 elements); input sha256 d60687d6e61ab77a; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.10 GB
+vdim 0

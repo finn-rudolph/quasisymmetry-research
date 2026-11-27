@@ -1,0 +1,34 @@
+normal e3_2 z degree 1
+normal e3_3 z degree 1
+normal e4_4 z degree 1
+exact tangent and boundary verified 18 rows; R terms 24
+exact n_d / A 3*ph^4
+exact after A=0 n_c / D: -3/4*ph^3*ps
+exact after A=0 n_r / D: 15/4*ph^4*ps + 3/2*ph^3*ps^2
+exact after A=0 R / D: 66*ph^8*ps + 288*ph^7*ps^2 + 192*ph^6*ps^3 + 2*ph^6*ps + 88*ph^5*ps^2 + 48*ph^4*ps^3 + 8*ph^4*ps + 10*ph^3*ps^2 + 3*ph^2*ps^3 - 6*ph^4*e4_2
+normal e3_2 z degree 1
+normal e3_3 z degree 1
+normal e4_4 z degree 1
+modular tangent and boundary verified 18 rows; R terms 24
+n_c factorization [('ph^4*ps + 3122*ph^3*ps^2 + 56162*ph^2*ps^3 + 44071*ph^2*ps + 31201*ph*ps^2 + 56161*ps^3 + 9360*ph^2*e3_1 + 9360*ph*ps*e3_1 + 1950*ps + 64351*e3_1', 1), ('ph', 4)]
+n_d factorization [('ph^3*ps + 34689*ph^2*ps^2 + 15417*ph*ps + 61667*ps^2 + 3854*ph*e3_1', 1), ('ph', 4)]
+n_r factorization [('ph^5*ps + 3279*ph^4*ps^2 + 26212*ph^3*ps^3 + 2048*ph^3*ps + 20477*ph^2*ps^2 + 16381*ph*ps^3 + 29484*ph^2*ps*e3_1 + 42998*ph*ps + 4095*ps^2 + 26618*ph*e3_1 + 63064*ps*e3_1', 1), ('ph', 4)]
+R factorization [(24, 1), ('ph', 4)]
+tangent-zero e3_1 21846*ph^2*ps + 8*ph*ps^2 + ps^2*ih + 21842*ps
+after solving n_d n_c [('ps', 1), ('ph^5 + ph^3 + 32762*ph^2*ps + 26618*ps', 1), ('ph', 3)]
+after solving n_d n_r [('ps', 1), ('ph + 39313*ps', 1), ('ph^5 + ph^3 + 32762*ph^2*ps + 26618*ps', 1), ('ph', 3)]
+after solving n_d R [('ph^5 + ph^3 + 32762*ph^2*ps + 26618*ps', 1), ('ph^6*ps + 47656*ph^5*ps^2 + 53611*ph^4*ps^3 + 3971*ph^4*ps + 43682*ph^3*ps^2 + 29783*ph^2*ps^3 + 15884*ph^2*ps + 19855*ph*ps^2 + 38717*ps^3 + 53608*ph^2*e4_2', 1), ('ph', 2)]
+OK; script sha256 73c4786f718bf807; Singular 4.4.1 /usr/bin/Singular; 0.2 s; peak 0.11 GB dimension 2
+component 1 dim 2 rows 11
+ps^2*inv-ph*e3_1*inv+21846*ph^2+8*ph*ps+21842
+ph*ps*inv-1
+ph^3-22523*ps*inv+26618*e3_1*inv+2048*ph+16381*ps
+ps*e3_1*inv^2-26209*e3_1^2*inv^2-26216*ph*e3_1*inv+21892*ph^2+13213*ph*ps-26170*ps^2+21848
+ph*e3_1*inv^2+10483*e3_1^2*inv^2-21846*ph^2*inv+10474*ph*e3_1*inv+13156*ph^2-5138*ph*ps-15702*ps^2-21842*inv+26210
+ph*e3_1^2*inv+15481*ph^2*ps+21863*ph*ps^2+8*ps^3+21836*ph^2*e3_1-8*ph*ps*e3_1+26392*ps-24573*e3_1
+ph^2*e3_1*inv-8*ph^2*ps+25252*ps*inv-2047*e3_1*inv-32077*ph-16377*ps
+ps^4-30031*ph^2*ps*e3_1-ph*ps^2*e3_1+7100*ph*e3_1*inv-23996*ps*e3_1*inv-27471*e3_1^2*inv-18393*ph^2+14490*ph*ps+10725*ps^2+3654*ph*e3_1-27642*ps*e3_1-8190*e3_1^2+10007
+ph*ps^3-29572*ph*e3_1*inv+19313*ps*e3_1*inv+17404*e3_1^2*inv-7148*ph^2-25860*ph*ps-5204*ps^2+22523*ph*e3_1+5606
+ph^2*ps^2+29604*ph*e3_1*inv+8446*ps*e3_1*inv+28807*ph^2-11689*ph*ps-6143*ps^2+8190*ph*e3_1+16181
+e3_1^3*inv^2-11903*ph^2*ps+6513*ph*ps^2-208*ps^3+14529*ph^2*e3_1-80*ph*ps*e3_1-64*ps^2*e3_1-10508*ps*inv+19409*e3_1*inv-22623*ph-23688*ps+12804*e3_1
+QSLIB_END_42c6867004891581

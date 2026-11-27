@@ -72,6 +72,8 @@ def matrix():
             U=-(gcoef(kap*dk(f)-30*g*dl(f),2)+alpha[j]*X)/30
         qh=face((qder-at_h(qder))/h)
         qg=face((at_h(qder)-residue_q)/g)
+        if lab=="F4":
+            assert qg==-1440*s
         rows9.append([face(f.compose(*at_base)),*[face(f.derivative(nidx[n])) for n in short],
                       face(V),face(U),qh,qg,ctx.constant(7680)*s if lab=="F4" else zero])
     return names, ctx, keep, ["rhs",*short,"V","U","hEta","gEta","lEta"], labs, rows9, face(kap),ell

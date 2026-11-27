@@ -1,0 +1,10 @@
+normal e3_2 z degree 1
+normal e3_3 z degree 1
+normal e4_4 z degree 1
+modular tangent and boundary verified 18 rows; R terms 24
+input ac4f5459b7cccee03cda3c15b530e492064a7a1539c84da8254285d0381604da
+BASIS (g2, 133 elements); input sha256 ac4f5459b7cccee0; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.3 s; peak 0.14 GB
+projected length 150
+SOLUTIONS (solve, dimension 0, degree 150); input sha256 ac4f5459b7cccee0; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.6 s; peak 0.14 GB
+verified residue points 150 orbit degree histogram {2: 1, 6: 2, 10: 1, 63: 2}
+point counts by normal and quadratic rank {(3, 4): 150}

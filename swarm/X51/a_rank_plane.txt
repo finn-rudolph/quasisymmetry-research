@@ -1,0 +1,9 @@
+normal e3_2 z degree 1
+normal e3_3 z degree 1
+normal e4_4 z degree 1
+modular tangent and boundary verified 18 rows; R terms 24
+R's e4_2 pivot 65329*ph^9 + 65329*ph^7 + 65233*ph^6*ps + 65503*ph^4*ps
+minors 366 term range (24, 2543)
+input 80e836b01398b9b5c41f0298fa440395ac4c5adeb0e34dc74dc49d26351bc9b0
+BASIS (g2, 190 elements); input sha256 80e836b01398b9b5; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 3.4 s; peak 0.49 GB
+vdim None

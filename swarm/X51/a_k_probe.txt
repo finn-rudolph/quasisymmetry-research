@@ -1,0 +1,12 @@
+normal e3_2 z degree 1
+normal e3_3 z degree 1
+normal e4_4 z degree 1
+exact tangent and boundary verified 18 rows; R terms 24
+relative pivot (0, 1) (0, 1) lambda lifted rank 3
+line point 30745 -3319 1 rank 2 tangent [0, 0, 0, 0]
+kernel directions [[36701, 38264, 1, 0], [9006, 55742, 0, 1]]
+finite pencil gcd 1 second direction compatible False
+relative pivot (0, 1) (0, 1) lambda lifted rank 3
+line point 30745 -3319 2 rank 2 tangent [0, 0, 0, 0]
+kernel directions [[18092, 13400, 1, 0], [60898, 40574, 0, 1]]
+finite pencil gcd 1 second direction compatible False

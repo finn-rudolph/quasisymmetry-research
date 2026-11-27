@@ -1,0 +1,7 @@
+normal e3_2 z degree 1
+normal e3_3 z degree 1
+normal e4_4 z degree 1
+modular tangent and boundary verified 18 rows; R terms 24
+FAILED (timeout after 65 s (killed)); script sha256 6ee1ec1ef4a23784; Singular 4.4.1 /usr/bin/Singular; 65.0 s; peak 0.10 GB projected dimension 0
+projected size 133
+projected length 150

@@ -1,0 +1,31 @@
+basis sha256 c9daebb53b64a33b5f3ae546f44b913205aa79a5879f613d1c6fccdcdd532ae4
+OK; script sha256 4a1300bd18a071c5; Singular 4.4.1 /usr/bin/Singular; 16.5 s; peak 0.07 GB dim 1
+component 1 dim 1 generators 3
+e3_1+3319
+ph-30745
+zg0+7683
+component 2 dim 1 generators 6
+e3_1^2-11676*zg0+11634*ph+22945*e3_1+297
+ph*e3_1-23854*e3_1^2+20058*ph-3876*e3_1-27719
+zg0*e3_1-2428*zg0-13917*ph-16172*e3_1-14754
+ph^2+2712*e3_1^2-10966*ph+9792*e3_1-2662
+zg0*ph-17241*zg0-28248*ph-32125*e3_1+16253
+zg0^2+32748*zg0-18655*ph-27933*e3_1+31632
+component 3 dim 0 generators 4
+e4_2+32530
+e3_1-6262
+ph+3953
+zg0+18880
+component 4 dim 0 generators 4
+e3_1+25230*e4_2-13638
+ph-17542*e4_2+14710
+zg0+10361*e4_2+4696
+e4_2^2+27447*e4_2+20709
+component 5 dim 0 generators 5
+ph-26845*e3_1+16949*e4_2+10176
+zg0-12035*ph+28850*e4_2+2340
+e4_2^2-3408*zg0-30598*e4_2-27080
+e3_1*e4_2-14964*e3_1+23998*e4_2+21947
+e3_1^2-15286*e3_1+8346*e4_2+18902
+component 6 dim 0 generators 22
+QSLIB_END_2133e6b24f8b1003
