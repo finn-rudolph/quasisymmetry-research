@@ -61,13 +61,13 @@ Also binding: `rules/COMMON.md`; cluster work: `rules/CLUSTER.md`. Working state
    then `codex_lane.sh <ID> <cores>` runs it as the check; Claude: the same few lines as the prompt). The check reads
    the rules and the sources and writes the technical brief; the orchestrator writes none and keeps technical detail
    out of its prompts and its own context (the user, 27 Nov).
-   Review lanes (revisiting proved work for what is standard, simpler arguments and gaps) have no check: the
-   orchestrator's brief says roughly what to review (a group of facts or a part of the graph), with the model, the
-   cores and the stop criterion, in a few lines; the lane finds its sources itself.
    The orchestrator reads both critically and shows the user the result; the user approves, sends it back with
    changes, or drops the lane. A check that answers its question, or whose lane the user drops, launches no lane: its
    findings stay in `swarm/<ID>/PRIOR_ART.md` (not in the round's `IDEAS.md`; `LANES.md` names the check), and a short
    referee (several checks may be batched) checks them before they enter the knowledge graph or the knowledge base.
+   Review lanes (revisiting proved work for what is standard, simpler arguments and gaps) have no check: the
+   orchestrator's brief says roughly what to review (a group of facts or a part of the graph), with the model, the
+   cores and the stop criterion, in a few lines; the lane finds its sources itself.
 3. On the user's go: write the core block into `swarm/.state/<ID>.cores`, add a row to `rounds/<current>/LANES.md`,
    commit, launch (Claude: Agent tool, prompt "You are lane <ID> ... read rules/LANE.md"; Codex:
    `swarm/ORCH/codex_lane.sh <ID> <cores>`: one turn, a short final turn if the lane stopped without `result.md`).
