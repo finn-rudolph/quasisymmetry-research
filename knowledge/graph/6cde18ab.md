@@ -5,7 +5,7 @@ kind = "lemma"
 group = "Q2 invariant jets"
 tags = ["AX"]
 status = "proved"
-updated = "2026-11-27 14:59 by the referee of X52 (Claude Opus 5.5)"
+updated = "2026-11-27 16:56 by the referee of round 11's record (Claude Opus 5.5)"
 statement = """
 Let y be an invariant stage-9 jet at the crossing over (h, g, s) with h g s != 0, M(y) = [C | c_P | c_u] M40's
 linearised odd system, K(y) the left kernel of C(y), v(y) = (q + 4hs, -q + (g - 4h)s), and F_i = l_i(Phi_6), i = 1..4,
@@ -38,7 +38,8 @@ depends_on = ["75e0c575|Odd system at invariant stage-9 jets: level-8 block, fre
               "d23b8cb5|Invariant stage 10 is the re-centring condition (M63)",
               "f306189d|Stage-10 obstruction at invariant crossing jets: five functionals (M63)",
               "ae63ff29|Re-centring mechanism (M40 Theorem 2)",
-              "176699ef|Even core EC9 and K45 for Pi (M70)"]
+              "176699ef|Even core EC9 and K45 for Pi (M70)",
+              "584ee5f0|Fibre directions are triangular in the z-exponent, stages 9-11 (M63)"]
 
 [[evidence]]
 level = "CLAIM"

@@ -5,7 +5,7 @@ kind = "finite statement"
 group = "(AX0)(i)"
 tags = ["AX", "AX0", "vacuum", "census", "real", "cert"]
 status = "partial"
-updated = "2026-11-26 14:44 by the referee of M97 (Claude Opus 5.5)"
+updated = "2026-11-27 16:56 by the referee of round 11's record (Claude Opus 5.5)"
 statement = "(AX0)(i) at stage 9 is NOT enough: it fails on an exceptional curve in (h, s)."
 
 [[evidence]]
@@ -16,9 +16,10 @@ A certified real (AX0) stage-9 jet ... ACCEPTED (exact, computer-assisted, relat
 verdict 9)"""
 verdict_refs = ["swarm/M94/REVIEW.md#9"]
 covers = """
-stage 9 is not enough over R: real invariant stage-9 jets at g = 0 with s != 0 and a simple zero of g on the symmetry
-line exist over (h, s) = (0.5268061470913551, -0.11303949126817954...) and (1.2451754969696474, -0.74810640162962126...)
-(the ends of the E_T(R) half-arcs 52560- and 50437+); not the curve"""
+stage 9 is not enough over R: a real invariant stage-9 jet at g = 0 with s != 0 and a simple zero of g on the symmetry
+line (g'(x0) enclosed) exists over (h, s) = (0.5268061470913551, -0.11303949126817954...), the end of the E_T(R)
+half-arc 52560-; a second certified jet over (1.2451754969696474, -0.74810640162962126...) (50437+) has its simple
+zero numerically (g'(x0) = 0.978); not the curve"""
 stage = "9"
 engines = "M56's Q-model of M40's model (Krawczyk in arb, 600 bits); JetSys(9) at the midpoint (numerical)"
 note = """
