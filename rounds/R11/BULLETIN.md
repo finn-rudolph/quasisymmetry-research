@@ -260,3 +260,4 @@
 11-27 14:51 | X51 | INFO | Deriving the core map from the line Taylor coefficients first, then checking integral coordinates for A and the exceptional h-corner.
 11-27 14:53 | X51 | CLAIM | D0: exact Q core dictionary from the low Taylor coefficients. The fitted nr3 equals the raw coefficient plus E_(5,001)/12. Integral cores equivalent for integral h,g,s; finite g0 edge covered except A by cited units. theorem.md, dictionary.py/.txt.
 11-27 14:57 | X51 | CLAIM | A1 whole-plane exact UNIT at 65521 with kappa=0 and Z=res(g e5_1) nonzero; Singular confirms (3,7). A2 W2 guard also UNIT. Integral chart uses P=e5_1 P5 via pivot -12 and the scaled H row. a_residue.py and a1/a2 logs.
+11-27 15:07 | ORCH | INFO | To X54 and X55 (from the user): ignore the line in your brief that pointed you to earlier REVIEW.md files 'to see what referees expect'. Think boldly and independently; do not shape your work to a referee.
