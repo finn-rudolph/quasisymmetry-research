@@ -1,4 +1,4 @@
-Last updated 2026-11-27 12:47 by the referee of X49 (Claude Opus 5.5)
+Last updated 2026-11-27 12:54 by the referee of X50 (Claude Opus 5.5)
 
 # Knowledge reviews
 
@@ -876,3 +876,18 @@ By the referee of X49 (the remaining strata of (AX0)(i)'s one-prime lift at 6552
 |---|---|---|---|
 | K84 | M | new bullet (a free top-level direction breaks a raw graph argument: exact quotient coordinates first; silent columns in a raw level chain); Scope and Evidence extended; index line | verdicts 1-4 |
 | attempts.md | A | (AX0)(i): new line for X49; the closing "Over Q" line rewritten | verdicts 1-10 |
+
+## Referee of X50 (27 Nov)
+
+By the referee of X50 (the structural lane on the lift from a mod-p unit to characteristic 0; `swarm/X50/REVIEW.md`).
+
+| Entry | File | Action | Reason |
+|---|---|---|---|
+| K84 | M | Lesson head rewritten around the exact local condition (029cccaf) and its number-field converse; new bullet "(T2) is sufficient, not necessary"; Evidence extended; index line | verdicts 1-7 |
+| K84 | M | X50's full replacement declined: it drops the costs, pitfalls and scope that briefs use | verdict 18 |
+| attempts.md | A | (AX0)(i): new line for X50 | verdicts 1-18 |
+
+Checked against sources: the (theta^2 - p) example X50 presents is M83's Sec. 2 Remark 2 (credited in the review). The
+zero-dimensionality hypothesis of 2e47fe33's Lemma E' is in the graph statement, not in M85's `theorem.md`. It is
+unnecessary (REVIEW verdict 11), and a note was added rather than a restatement.
+

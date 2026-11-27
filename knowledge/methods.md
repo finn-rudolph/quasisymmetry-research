@@ -1,4 +1,4 @@
-Last updated 2026-11-27 12:47 by the referee of X49 (Claude Opus 5.5)
+Last updated 2026-11-27 12:53 by the referee of X50 (Claude Opus 5.5)
 
 # Knowledge base: methods and tools
 
@@ -1149,7 +1149,15 @@ formats: `qslib/README.md`.
 ### K84. From a mod-p UNIT to characteristic 0 at one prime: thick boundaries, adapted charts, the family form
 - Lesson: a `[1]` modulo p excludes only the jets integral at a place above p. A non-integral zero reduces to a
   boundary point q of a chart: by valuations, for one weight vector (Lemma V); where the order is high, through a
-  weighted blow-up of that locus (Lemma V'). There it is excluded by the Nakayama step
+  weighted blow-up of that locus (Lemma V'); with the guard inverses as coordinates, a projective cover of the
+  guarded system always works. The exact condition at q is one membership: no characteristic-0 point with
+  theta != 0 reduces to q if and only if u (p theta)^N lies in I with u(q) != 0, i.e. q is off
+  V(I : (p theta)^oo) ([[029cccaf|Valuative lift criterion: characteristic-0 centres above p are the points of
+  V(I : (p theta)^oo) (X50)]]; textbook algebra). Every tool below is a sufficient test of it. Conversely, a closed
+  point of V(I : (p theta)^oo) mod p on a chart with exact rows is the reduction of a number-field point: a
+  counterexample, never an artefact of p. Passing all charts of a projective cover is equivalent to emptiness over
+  Q, at every prime, so a one-prime lift of a true statement can only stall on the cost of a test. Charts with only
+  necessary rows keep the exclusion direction only. The main test is the Nakayama step
   [[cec55bc5|From a mod-p UNIT to characteristic 0: thick-boundary Nakayama step (M83)]], with two halves:
   - (T1) theta^k lies in I + theta^(k+1) at q: a mod-p statement on the k + 1 top pieces. A certificate
     D(t) theta^k in I + theta^(k+1) (+ localisation), from one degrevlex basis with t a variable, is far cheaper and
@@ -1183,6 +1191,11 @@ formats: `qslib/README.md`.
     h0 = 0 (X45)]]). It stops where the residue system carries a positive-dimensional family (X45: at kappa_6 = W2 = 0
     every residue equation vanishes on e3_3 = 0, e4_4 = h^3 s), which only a next-order (transverse) argument can
     exclude, and at poles of the low jet, which need leading-coordinate charts as M93's x-infinity does.
+  - (T2) is sufficient, not necessary (X50): I = (p theta, theta^2) has theta^2 in I but p-torsion in every
+    S/(I + theta^k), k >= 2. Under (T1), theta^k lies in I_q exactly when every p-torsion class of S/(I + theta^k)
+    lifts to p-torsion of S/I. Where (T2) fails, inspect that torsion before changing order or chart. Exact
+    consequences f with (p theta)^a f in I (vertical rows) may be adjoined first. After full p-saturation (T2) holds
+    at some order exactly when q is excluded, but the saturation is a basis over Q.
   - Use the thick ideal I + theta^k, never the radical: M46's reduced Lemma E (K53) is the case k = 1, and it cannot
     apply where the boundary is non-reduced.
   - Charts adapted to the Newton data bring every unit to order 1 except isolated loci; corners on which the chart
@@ -1255,7 +1268,9 @@ formats: `qslib/README.md`.
   referee of M86; rewritten 2026-11-27 02:43 by the referee of X45; X47's strata ACCEPTED (exact at 65521),
   `swarm/X47/theorem.md`, `swarm/X47/REVIEW.md` (verdicts 4-7), rewritten 2026-11-27 09:28 by the referee of X47;
   X49's raw (h, s) corner ACCEPTED (exact at 65521), `swarm/X49/theorem.md` Sec. A, `swarm/X49/REVIEW.md` (verdicts
-  1-4), rewritten 2026-11-27 12:47 by the referee of X49
+  1-4), rewritten 2026-11-27 12:47 by the referee of X49; the exact condition at q and the (T2) bullet ACCEPTED
+  (textbook algebra), `swarm/X50/principle.md` Sec. 1-2, `swarm/X50/REVIEW.md` (verdicts 1-7), rewritten
+  2026-11-27 12:54 by the referee of X50
 - Reopen if: a unit's family-form basis has p as a bad prime (p dropped from the reconstruction, or (G'3) fails); or
   a bad corner point where (B1) fails (a double point, cut at t0 = 27/5) resists Proposition K and Theorem L; or on
   the plane the certificates D vanish on curves that no choice of theta removes, or the vertical associated primes

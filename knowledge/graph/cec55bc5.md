@@ -5,7 +5,7 @@ kind = "lemma"
 group = "(AX)(ii-a)"
 tags = ["AX", "vacuum", "cert", "GB"]
 status = "proved"
-updated = "2026-11-24 16:57 by the graph cleanup agent of round 10's close (Claude Opus 5.5)"
+updated = "2026-11-27 12:53 by the referee of X50 (Claude Opus 5.5)"
 statement = """
 M83's thick-boundary lemmas (swarm/M83/theorem.md Sec. 2, 3, 9.1). Let O be a discrete valuation ring with p in its
 maximal ideal (uniformiser pi), S = O[x_1, ..., x_n], I an ideal of S, theta in S, k >= 1 and q a maximal ideal of S
@@ -45,3 +45,10 @@ files = ["swarm/M83/theorem.md (Sec. 2, 3, 4, 6 item 1, 9.1)", "swarm/M83/REVIEW
   M46's Lemma E over C (K53) is the case k = 1 with a reduced boundary; K84.
 - Family form (t a ring variable instead of one arc at a time), which removes the (T2) residue classes:
   [[2e47fe33|Family form of the thick-boundary Nakayama step; etale and reduced-fibre criteria (M85)]].
+- The exact condition behind Lemma N (X50 REVIEW verdicts 1-7): a characteristic-0 point with theta != 0 cannot reach
+  q exactly when u (p theta)^N lies in I with u(q) != 0 (pi for p in the arc form)
+  ([[029cccaf|Valuative lift criterion: characteristic-0 centres above p are the points of V(I : (p theta)^oo)
+  (X50)]]). Corollary T is one sufficient test of it. (T2) is not necessary: I = (p theta, theta^2) has theta^2 in I
+  but p-torsion in every S/(I + theta^k), k >= 2. Under (T1), theta^k lies in I_q exactly when every p-torsion class
+  of S/(I + theta^k) lifts to S/I. Exact consequences f with (p theta)^a f in I may be adjoined to I before (T2) is
+  tested.

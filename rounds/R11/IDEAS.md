@@ -1,4 +1,4 @@
-Last updated 2026-11-27 12:48 by the referee of X49 (Claude Opus 5.5): I107 state (X49 tried, partly); U45 new
+Last updated 2026-11-27 12:54 by the referee of X50 (Claude Opus 5.5): I107 notes (X50)
 
 # Round 11: ideas and unexplained regularities
 
@@ -385,7 +385,12 @@ I71 are open ends of a round-10 referee that had no entry. New ideas start at I7
 - Notes: M108's check (27 Nov): the g1-edge rank drop projects onto C_V = {3s(16h^2+1) + 32h^3(h^2+1) = 0}, where
   g1's order is 3. X49's prior-art check (27 Nov 12:07, `swarm/X49/PRIOR_ART.md`): theta = g1, k = 3 on the whole
   g1-edge mod p; C_13 is covered by E_g (not a lift stratum); the core is fat at the corners (every core row vanishes
-  at h = s = 0), so the corners were re-posed in M48's raw coordinates.
+  at h = s = 0), so the corners were re-posed in M48's raw coordinates. X50 (27 Nov, `swarm/X50/result.md` Next steps,
+  `procedure.md` Sec. 3; `swarm/X50/REVIEW.md` verdicts 9, 14): (a) X48 closed I105 over C_V in its own model. An
+  integral normal-coordinate change with invertible row transfer on C_V carries the quadratic cokernel class up to a
+  unit square, so check such a transfer to X49's Gamma_V, or verify the needed normal rows directly there (heuristic;
+  1-2 h). (b) For the z-unit T2 at order two, the coefficient pieces are R/(a_i) and
+  R/((a_i) + {s.b : s.a = 0}), so only the exact syzygies of the constant rows are needed (ACCEPTED).
 - State: **tried by X49 (27 Nov, gated lane): partly.** Closed (exact at 65521, ACCEPTED): the (h, s) corner with raw
   levels 3-7 integral and any level-8 poles, by level-8 quotient coordinates (the planned raw s = 0 graph does not
   exist on k8v1 != 0), and one first k4v0 pole chart (1fe0eca7). Reduced, not closed: Gamma_V to at most 60 residue

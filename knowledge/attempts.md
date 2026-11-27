@@ -1,4 +1,4 @@
-Last updated 2026-11-27 12:47 by the referee of X49 (Claude Opus 5.5)
+Last updated 2026-11-27 12:54 by the referee of X50 (Claude Opus 5.5)
 
 # Knowledge base: ledger of attempts per open statement
 
@@ -629,6 +629,13 @@ Statement: [[ea4faafd|(AX0)(i)]]; [[881d8f5d|Theorem A0]] needs it. (AX0) as M34
   the z-unit residues located (1134 points off Q, positive-dimensional on Q = 0); no T2, nothing closed there. X47's
   fans reproduce byte for byte. Scope: one prime, raw coordinates of model J. `swarm/X49/result.md`, `theorem.md`,
   `swarm/X49/REVIEW.md` (continuation priced there).
+- X50 (round 11, structural lane, Astra/Codex, the user's request): one principle behind the lift at one prime
+  (M83-M86, X45, X47, X48). Outcome: the exact local condition, q off V(I : (p theta)^oo), with its number-field
+  converse ([[029cccaf|Valuative lift criterion: characteristic-0 centres above p are the points of V(I : (p theta)^oo)
+  (X50)]], ACCEPTED, textbook algebra). The other outcomes are the sharp (T2) test, the order-two coefficient formula,
+  the divided-minor common-row lemma, a shorter proof of M85's Lemma E, and a decision procedure for X48's and X49's
+  strata (consistent with both lanes). Stopped: deliverables met, no runs. Scope: method only, no stratum closed.
+  `swarm/X50/principle.md`, `procedure.md`, `swarm/X50/REVIEW.md` (verdicts 1-18).
 - Over Q: what is left is piece A over the curve D(h, s) = 0 (X47). Routes: more Cramer circuits and K67's resultant
   test mod p to shrink the curve to points (R11 I106, walled as posed by M108's check); or finish the lift at 65521
   (R11 I107: X49 closed the raw-integral (h, s) corner; the earlier raw poles at (h, s) decide whether the corners

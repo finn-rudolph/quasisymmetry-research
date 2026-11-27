@@ -1,4 +1,4 @@
-# Last updated 2026-11-26 22:02 by the referee of M106 (Claude Opus 5.5)
+# Last updated 2026-11-27 12:53 by the referee of X50 (Claude Opus 5.5)
 # Layout of the overview rendered by `swarm/sw facts render` (sections, group order, group headings, header).
 # Groups not named here are rendered at the end of the section for the kind of their facts.
 
@@ -141,6 +141,7 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "2e47fe33",  # Family form of the thick-boundary Nakayama step; etale and reduced-fibre criteria (M85)
   "0ccb5a02",  # Lemma R with lengths: p-torsion is seen at the associated primes of the special fibre (M86)
   "0a191581",  # Corner and thick units at one residue: Propositions K and V (M86)
+  "029cccaf",  # Valuative lift criterion: characteristic-0 centres above p are the points of V(I : (p theta)^oo) (X50)
   "71ee0c04",  # Zero torsion on the wt-boundary of (ii-a)'s chart N: a 2 x 2 determinant 8 h0 tau (M98)
 ]
 "Theorem 1" = [

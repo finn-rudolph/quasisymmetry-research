@@ -1,0 +1,28 @@
+// X50 referee: counterexamples of principle.md Sec. 2 and 4, the sharp torsion test, the order-two formula.
+LIB "elim.lib";
+ring r = integer, (t), dp;
+option(redSB);
+int P = 65521;
+// (A) I = (t^2 - p): (T1) at k = 2 holds, p kills the order-two quotient, and I : (p t)^oo = I is proper mod p.
+ideal I1 = t^2 - P;
+print("A T1 k=2: t^2 in I1+(p): " + string(reduce(t^2, std(I1 + ideal(P))) == 0));
+print("A p in I1+(t^2) (whole quotient p-torsion): " + string(reduce(P, std(I1 + ideal(t^2))) == 0));
+ideal L1 = sat(I1, ideal(P*t))[1];
+print("A L1 = I1 : (p t)^oo: " + string(L1));
+print("A L1 + (p) proper: " + string(reduce(1, std(L1 + ideal(P))) != 0));
+// (B) I = (p t, t^2)
+ideal I2 = P*t, t^2;
+print("B T1 k=1 (t in I2+(p)): " + string(reduce(t, std(I2 + ideal(P))) == 0));
+int k;
+for (k = 2; k <= 5; k++) {
+  ideal Jk = std(I2 + ideal(t^k));
+  // p-torsion of S/Jk: Jk : p strictly larger than Jk
+  ideal Qk = std(quotient(Jk, ideal(P)));
+  print("B k=" + string(k) + ": T1 " + string(reduce(t^k, std(I2 + ideal(P))) == 0) + ", t in Jk:p " + string(reduce(t, Qk) == 0) + ", t in Jk " + string(reduce(t, Jk) == 0) + ", t^k in I2 " + string(reduce(t^k, std(I2)) == 0));
+  kill Jk, Qk;
+}
+print("B I2 : p^oo = " + string(sat(I2, ideal(P))[1]));
+print("B I2 : (p t)^oo = " + string(sat(I2, ideal(P*t))[1]));
+// (C) f = p t + t^2: root t = -p, mod p the quadratic t^2 only
+poly f = P*t + t^2;
+print("C f(-p) = " + string(subst(f, t, -P)));

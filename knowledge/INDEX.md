@@ -1,4 +1,4 @@
-Last updated 2026-11-27 12:47 by the referee of X49 (Claude Opus 5.5)
+Last updated 2026-11-27 12:54 by the referee of X50 (Claude Opus 5.5)
 
 # Knowledge base: index (read by every agent at start)
 
@@ -252,7 +252,9 @@ superseded them, the commit that still holds the text); every index line states 
 - K53 [AX][cert] Escape to a boundary point uniformly in p by one embedded length L(p) >= L(p0); no weights; cleared
   infinity over p0 for (AX)(i), relative to qexp and CORE10.
 - K84 [AX][cert][GB] From a mod-p UNIT to characteristic 0 at one prime ((ii-a) on g0 = 6, M83, M85, M86):
-  non-integral zeros reduce to chart boundaries, excluded by a thick-boundary Nakayama step: (T1) mod p by a
+  non-integral zeros reduce to chart boundaries; the exact condition at a centre q is q off V(I : (p theta)^oo)
+  (u (p theta)^N in I; a surviving closed centre on an exact chart is a number-field point; X50); the tools here are
+  sufficient tests of it, (T2) is not necessary. The main test is a thick-boundary Nakayama step: (T1) mod p by a
   D(t)-certificate, (T2) in family form (t a ring variable: one basis over Q, or at the associated primes of the
   special fibre: bases over Q(t) for the dominating ones, transfer for the vertical ones), which leaves no exceptional
   class but the roots of D (theta = product at corners, Proposition K); no block-order reconstructions; every residue
