@@ -1,0 +1,17 @@
+Last updated 2026-11-27 13:52 by the referee of X48 (Claude Opus 5.5)
+
+swarm/sw run X48 swarm/X48/review/ref_k0_newton.py <lane copy> 0   (48 s), then 1 2 3 (2 min 20 s); lane caches as in ref_reruns.txt
+
+orbits [4, 4, 4, 4]
+orbit 0 (2244, 1169, 53405, 51514, 1) rank J 25 rank [J|S1] 25 (V0,1) in kernel True
+  own chart: zeta = V_V, solved rows [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 25, 32] left rows [24, 26, 27, 28, 29, 30, 31, 33]
+  dE (8 x 6, columns g,h,s,a,b,zeta) rank 6 rows [24, 26, 27, 28, 29, 30]
+orbit 1 (20526, 15859, 59890, 53701, 1) rank J 25 rank [J|S1] 25 (V0,1) in kernel True
+  own chart: zeta = V_V, solved rows [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 25, 32] left rows [24, 26, 27, 28, 29, 30, 31, 33]
+  dE (8 x 6, columns g,h,s,a,b,zeta) rank 6 rows [24, 26, 27, 28, 29, 30]
+orbit 2 (56002, 22040, 64687, 36336, 1) rank J 25 rank [J|S1] 25 (V0,1) in kernel True
+  own chart: zeta = V_V, solved rows [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 25, 32] left rows [24, 26, 27, 28, 29, 30, 31, 33]
+  dE (8 x 6, columns g,h,s,a,b,zeta) rank 6 rows [24, 26, 27, 28, 29, 30]
+orbit 3 (64001, 41222, 40677, 38523, 1) rank J 25 rank [J|S1] 25 (V0,1) in kernel True
+  own chart: zeta = V_V, solved rows [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 25, 32] left rows [24, 26, 27, 28, 29, 30, 31, 33]
+  dE (8 x 6, columns g,h,s,a,b,zeta) rank 6 rows [24, 26, 27, 28, 29, 30]

@@ -1,4 +1,4 @@
-Last updated 2026-11-27 12:54 by the referee of X50 (Claude Opus 5.5)
+Last updated 2026-11-27 13:59 by the referee of X48 (Claude Opus 5.5)
 
 # Knowledge reviews
 
@@ -891,3 +891,15 @@ Checked against sources: the (theta^2 - p) example X50 presents is M83's Sec. 2 
 zero-dimensionality hypothesis of 2e47fe33's Lemma E' is in the graph statement, not in M85's `theorem.md`. It is
 unnecessary (REVIEW verdict 11), and a note was added rather than a restatement.
 
+
+## Referee of X48 (27 Nov)
+
+By the referee of X48 (the strata I105 and I104 of W11ALL's g0-edge at 65521; `swarm/X48/REVIEW.md`).
+
+| Entry | File | Action | Reason |
+|---|---|---|---|
+| K84 | M | the pointwise-route bullet rewritten (a surviving residue family one order up: exact graph, exact first-order identity, order-two obstruction mod p; the common linear row and binary pencil at a rank drop; twice-normalized chart at the pencil's zeros; selected-minor projections and contracted weighted bases); Scope and Evidence extended; index line | verdicts 1-13 |
+| attempts.md | A | (AX)(i): new line for X48 | verdicts 1-14 |
+
+Checked against sources: K84's earlier sentence that the single e5_1 pole was "a finite test, unfinished" and that the
+pointwise route stops at kappa_6 = W2 = 0 (X45) is superseded by X48 (rewritten, not appended).

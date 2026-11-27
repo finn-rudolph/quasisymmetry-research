@@ -1,4 +1,4 @@
-Last updated 2026-11-27 12:54 by the referee of X50 (Claude Opus 5.5)
+Last updated 2026-11-27 13:59 by the referee of X48 (Claude Opus 5.5)
 
 # Knowledge base: ledger of attempts per open statement
 
@@ -382,6 +382,16 @@ by that explicit set ([[30948700|Theorem 1, container form: (AX)(i) replaced by 
   e4_4 = h^3 s, so no residue unit closes it; R11 I105), the single e5_1 pole (a finite test, unfinished; I104), core
   poles, the h-corner's exceptional loci, s0 in m, parameter infinity; FIBRE (branch count) out of memory at 58 GB.
   Scope: one prime, M40's coordinates (not M93's M60-core charts). K84, K45; `swarm/X45/result.md`, `REVIEW.md`.
+- X48 (round 11, Astra/Codex; structural; R11 I105, I104): X45's two residual strata of the g0-edge at 65521, one
+  order past the residue. Outcome: kappa_6 = W2 = 0 closed by an exact residue graph, an exact first-order identity
+  and order-two obstructions mod p (Z2PLANE 51 GB; walls, rank divisor, K0 by a common linear row and a binary pencil,
+  its 16 zeros over h^2 = -1 by a twice-normalized Hensel chart; vertical graphs by transverse tests); the single
+  e5_1 pole by the full residue system Sigma (a plane unit in 18 s, which also covers the zero amplitude)
+  ([[00f9e6e1|The strata I105 and I104 of W11ALL's g0-edge above 65521 are empty (X48)]], ACCEPTED as an implication;
+  its tests [[d5eeb896|X48's residue tests at the g0-edge have no point mod 65521 (I105 strata, I104's Sigma)]],
+  CLAIM). Stopped: stop criterion met; the direct A1 wall plane out of memory at 64 GB (closed after the sign descent
+  u = h^2). Open: core poles, kappa_6 in m with a pole, the h-corner's exceptional loci, s0 in m, parameter infinity
+  (R11 I108). Scope: one prime, M40's coordinates. K84; `swarm/X48/result.md`, `REVIEW.md`.
 - Guard locus h0 = 0: AXh0 (M27, ran in round 7, stage 10, 65521): no answer in 22 h at 70 GB; M31 H9 (stage 9 on
   h0 = 0, 65521 only): H9i timeout at 5 h 33 min, 68 GB, the (ii-a) parts OOM-killed at 128 GB; M51's h0 = 0 core (41
   equations in 12 unknowns): degree-12 wall at 3 GB; census only (M41); M64's count: functions from stage 7, stage 9

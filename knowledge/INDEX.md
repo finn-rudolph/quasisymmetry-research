@@ -1,4 +1,4 @@
-Last updated 2026-11-27 12:54 by the referee of X50 (Claude Opus 5.5)
+Last updated 2026-11-27 13:59 by the referee of X48 (Claude Opus 5.5)
 
 # Knowledge base: index (read by every agent at start)
 
@@ -260,8 +260,10 @@ superseded them, the commit that still holds the text); every index line states 
   class but the roots of D (theta = product at corners, Proposition K); no block-order reconstructions; every residue
   class counts.
   Where the escape is linear (an affine chain), a pointwise valuation argument needs no (T2): divided coordinates with
-  a unit minor, exact chain identities, a residue unit mod p (X45: W11ALL's g0-edge with bounded low jet except
-  kappa_6 = W2 = 0, where a residue family survives; the integral h0-edge); low-jet poles still need charts.
+  a unit minor, exact chain identities, a residue unit mod p (X45: W11ALL's g0-edge with bounded low jet; the integral
+  h0-edge); a surviving residue family by an exact graph, an exact first-order identity and an order-two obstruction
+  mod p, rank drops by an exact common linear row and a binary pencil, the pencil's zeros by a twice-normalized chart
+  (X48: kappa_6 = W2 = 0 and the single e5_1 pole); core poles still need charts.
   (T2) without a basis over Q: theta-adic pieces whose coefficient ideals are complete intersections of full residue
   height (Koszul lifting); walls by integral ratios and relative (T1) (X47: (AX0)(i)'s s- and h-edges, jet infinity
   and the rank-two g_1-sheet at 65521). A free top-level direction breaks a raw graph argument: exact quotient

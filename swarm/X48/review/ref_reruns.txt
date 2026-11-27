@@ -1,0 +1,68 @@
+Last updated 2026-11-27 14:00 by the referee of X48 (Claude Opus 5.5)
+
+Referee's reruns of X48 (27 Nov, 13:24-13:52), cores 0-3, every run through `swarm/sw run X48`, on a scratch copy of
+swarm/X48 (scripts copied, caches regenerated from X45's rowsQ.pkl; X45, M40, M56 linked read-only). Hashes are
+sha256; "=" means byte-identical to the lane's file or to the hash its log or README names.
+
+I105, exact chain (the decisive identities)
+- prior/i105_first_order.py --orders -2: i105_S.pkl 1c4756ff = lane (3 s, built from scratch).
+- i105_exact.py --cover (9 s): graph by 26 unit eliminations, all S0 rows and cuts zero on it; 23 unit normal pivots;
+  final rows (8, 24, 27), Delta 93 terms; exact deformation residual zero in all 34 rows; i105_normal.pkl 76429656 =,
+  i105_cover.pkl 1dffac72 =.
+- i105_order2.py --normalized --order2 --rank (1 min 43 s): Delta = (h^2+13159)(h^2+19601) A1 R mod p; constant and
+  linear Taylor terms zero in every row along (n*, R); seven projected numerators (row 33 zero); i105_rank.pkl e424362f =,
+  i105_order2_wide.pkl a83060d1 =, i105_order2_norm.pkl 45ae2c7e =.
+- i105_geometry.py order2 --generate --weight 2 --guard-weight 4: ddc96c26 = (the input of Z2PLANE's generator);
+  qslib.msolve reweight --guards 16: 3375bbcf = Z2PLANE_g16.ms (the cluster input).
+- i105_geometry.py rankextra --solve: the 120 divided minors with hs inverted UNIT (input aa1929a1; the lane's log
+  fb8462b0 predates the script's last edit). i105_k0_exact.py: 120 exact p-integral quotients, reduced normal syzygy
+  in all 11 rows.
+
+Cover (i105_cover.py; seconds each)
+- U d --exact: BASIS 20 (input 6f409c0c =), contains h^2 + 4d^2 - 2d + 7/16 and (d - 1/8)(d - 3/8)^2; P5 d --exact:
+  BASIS 6 (294e30da =); U r: UNIT (3f3f4c42 =); P5 r, U p/v/t, P5 u/v/t: target zero identically after elimination.
+
+Vertical sheets (4 min 45 s for the chain)
+- i105_vertical_exact.py 1 P5, 3 P5: exact graphs over Q[h]/(4h^2+1) with s inverted, U = P5 = 0 on both.
+- i105_vertical_transverse.py 20612/44909 --solve: 252 nonzero 5x5 minors, UNIT (fa539c4f =, 5b0eaf75 =).
+- i105_v3_tangent.py: rows (8, 24, 26, 27), g first numerator 0, Q(H) identity mismatches none.
+- i105_v3_rank.py H --solve: 210 minors, UNIT (7cbc10e1 =, 7b4ff786 =); i105_v3_order2.py H --normalized --solve:
+  252 minors, UNIT (ae3a35c3 =, 53f3fa42 =); i105_vertical_check.py and --v3: Singular units at s = 7.
+
+Walls, rank divisor, K0 over C_V, K1 (seconds to 1 min each)
+- i105_walls.py A2 --project 2: UNIT (e419fa7b =).
+- i105_walls.py A1 --project 2 --rows 0 1 5 6 --guard-weight 4 --generate --a1-square: 2e5a6f16; reweight 16:
+  70928b8e = (Z2A1SQ, Z2A1ALG input); --triple 0 1 5 --triple 0 5 6 --guard-weight 1: 785d1287 = (checked by the
+  checker's assert); i105_a1_algebra.py on Z2A1ALG's answer 4298b19a (1 min 30 s): length 317, source normal forms 0,
+  support in A2 L = 0, with the 13 alternate minors compatible length 0.
+- i105_rank_divisor.py offD --guard-weight 16 --mode g1 --linalg 44: UNIT (b6a83b5c =); 0: UNIT (60edc752 =);
+  1 --triples 12: BASIS 10 (037ff419), --pivot-study: dim 1, section length 6, all three normalized tangent entries
+  nilpotent.
+- i105_k0_derivatives.py 0 --minors 20: UNIT (1979aa99 =); 1 --minors 20: UNIT (24a7c578 =);
+  offD --incidence infinity --minors 3 --guard-weight 16: UNIT (8d302ed9).
+- i105_k0_curve.py --finite: branch 0, 8 points (4 quadratic orbits); branch 1, 4 + 4 points; (G_1)_c = unit
+  (16h^2+1)^3, (G_0)_b's non-guard factors = R_a's two quadratics. i105_k0_finite_pencil.py: rank-25 lines "line
+  result 0" with pivot rows (8, 19); 2 + 2 quadratic orbits of relative rank 24 and 25.
+- i105_k1_exact.py: R, grad R and the active n* vanish over Q[H]/(336H^4+73H^2+7); 165 2x2 minors vanish for all b.
+  i105_k1_pencil.py: both residue quadratics, pivots (8,19) and (8,29), guarded failure 0, uncovered degree 0.
+
+K0 with D a unit (5 min 43 s for the chain)
+- i105_k0_derivatives.py offD --incidence finite --minors 3 --generate: d45d624a = (cluster log); reweight 16:
+  7998e394 = (K0QF input); --matrix: i105_K0Q_full_matrix.pkl 333875d2 =.
+- i105_k0_algebra.py on K0QF alg answer 029f751d, --length 98: lifted length 196, source normal forms 0, pivot
+  failure 180, each relative pair 16, full compatibility 16; i105_k0_centres.py: 16 points, 4 orbits of degree 4,
+  h^2 = -1, A = 2S - 4S^2, P(S) = Q(S, t) = 0 with simple roots and S(S+2)t a unit at all orbits.
+- i105_k0_boundary.py: 210 exact minors over Q[H]/(H^2+1); Singular over Q: length 8, P(S) and Q(S, t) as in rank.md.
+- i105_k0_cubic.py: ranks [6, 6, 6, 6]; --control: [6].
+- Referee: ref_sb_check.py (ref_sb_K0Q.txt, ref_sb_a1.txt): the contracted msolve bases are standard bases
+  (std recomputed: lengths 196 and 317, mutual reduction zero); every later step unchanged.
+- Referee: ref_k0_newton.py (ref_k0_newton.txt): independent Newton solve on the twice-normalized chart, own chart
+  (zeta = V_V), rank 6 at all four orbits; E = 0 at the boundary points.
+
+I105 order two, independent
+- Referee: ref_slice_order2.py (ref_slice_order2.txt): at random points of F the directly solved slice's order-two
+  residuals equal the lane's N_i up to one common factor per point (the Z2PLANE polynomials are the obstruction).
+
+I104 (2 min 46 s)
+- i104_sigma.py: i104_footprints_None_None.pkl 7a32c1b6 =; i104_solve.py --subsystem F1234 --omit-pole-guard
+  --weight 2 --guard-weight 4: UNIT (94606785 =, 18.4 s, 0.57 GB); --line 3 5 7 11 --singular: Singular UNIT.

@@ -1,4 +1,4 @@
-Last updated 2026-11-27 12:53 by the referee of X50 (Claude Opus 5.5)
+Last updated 2026-11-27 13:59 by the referee of X48 (Claude Opus 5.5)
 
 # Knowledge base: methods and tools
 
@@ -1188,9 +1188,19 @@ formats: `qslib/README.md`.
     terms, and what is left is a residue system mod p (X45 at M93's g0-edge, M40's model:
     [[00066630|Valuation lemma at the g0-edge of W11ALL above 65521: bounded low jet (X45)]]; a raw-coordinate
     reduction onto a decided plane: [[20033f92|The integral part of W11ALL's h0-edge above 65521 reduces to the plane
-    h0 = 0 (X45)]]). It stops where the residue system carries a positive-dimensional family (X45: at kappa_6 = W2 = 0
-    every residue equation vanishes on e3_3 = 0, e4_4 = h^3 s), which only a next-order (transverse) argument can
-    exclude, and at poles of the low jet, which need leading-coordinate charts as M93's x-infinity does.
+    h0 = 0 (X45)]]). Where the residue system carries a positive-dimensional family (X45: at kappa_6 = W2 = 0 every
+    residue equation vanishes on e3_3 = 0, e4_4 = h^3 s), go one order up, still without (T2) or a basis over Q (X48,
+    [[00f9e6e1|The strata I105 and I104 of W11ALL's g0-edge above 65521 are empty (X48)]]): an exact residue graph
+    over Z_(p) and an exact first-order identity J n* + R S1 = 0 on it (cancel the auxiliary factors of the selected
+    determinant: they divide every numerator), then the order-two coefficient mod p must leave the image of [J | S1].
+    Where the augmented rank drops, remove the exact common linear row lambda_i (R z - n*_ell g) before taking
+    valuations; a binary quadratic pencil remains, read off base derivatives of the cached quadratic column (the
+    tangent vanishes there). At its zeros, normalize twice (V = y / g; divide the rows that vanish on the solved graph
+    by g again): an exact g = 0 boundary point and a unit Jacobian force g = 0 (16 directions over h^2 = -1). A
+    selected-minor projection keeps artefacts where its pivots fail together: test necessity, then compute in the
+    exact finite algebra (contract weighted bases by the guard weight and check that the contraction is a standard
+    basis). A single pole whose amplitude enters affinely gives a residue system (X48's Sigma for the e5_1 pole);
+    core poles still need leading-coordinate charts as M93's x-infinity does.
   - (T2) is sufficient, not necessary (X50): I = (p theta, theta^2) has theta^2 in I but p-torsion in every
     S/(I + theta^k), k >= 2. Under (T1), theta^k lies in I_q exactly when every p-torsion class of S/(I + theta^k)
     lifts to p-torsion of S/I. Where (T2) fails, inspect that torsion before changing order or chart. Exact
@@ -1249,10 +1259,13 @@ formats: `qslib/README.md`.
   terms, 94 % not reconstructed at 1116 bits. On the exact plane rows the wt-top forms are jointly homogeneous with
   (h0, g0) (deg h0 = deg g0), the e-top forms are not: order-1 wt-type (T2) statements on the plane reduce to one
   line, (T1) does not. Not shown: the plane, the strata (u), (c1)-(c3), residues of degree > 1 for Bs, Bn. Pointwise
-  route (X45, W11ALL at 65521, one place, M40's coordinates): the g0-edge with bounded low jet and h s units closed
-  except kappa_6 = W2 = 0, the ordinary h-corner, the h0-edge with integral raw coordinates; residue units in seconds
-  to 100 s and at most 4 GB (guard weight 16); not shown: kappa_6 = W2 = 0, low-jet poles (the single e5_1 pole is a
-  finite test, unfinished), the h-corner's exceptional loci, s0 in m, parameter infinity. (AX0)(i)'s piece A at 65521
+  route (X45, X48; W11ALL at 65521, one place, M40's coordinates): the g0-edge with bounded low jet and h s units
+  (X48 added kappa_6 = W2 = 0: the residue graph F, two vertical graphs, walls, the rank divisor, K0 and K1), the
+  single e5_1 pole (X48), the ordinary h-corner, the h0-edge with integral raw coordinates; residue units in seconds
+  to 100 s and at most 4 GB (guard weight 16); X48's selected-minor plane 72 min / 51 GB on 16 cluster cores, its A1
+  wall out of memory at 64 GB until the sign descent u = h^2 (exact basis then 3 min / 10 GB), K0QF 34 s / 2.8 GB, the
+  twice-normalized Jacobian 6 min locally; not shown: core poles, kappa_6 in m with a pole, the h-corner's exceptional
+  loci, s0 in m, parameter infinity. (AX0)(i)'s piece A at 65521
   (X47, model J, 3 unknowns, parameters h, s, g_1): jet infinity over the torus (order 6, basis of 64), the bounded
   s-edge (order 5, basis of 62), the bounded h-edge (order 4 on the simple-root open, order 2 on the walls z = 1/24 and
   1/32, the graph by a Jacobian) and the rank-two g_1-edge sheet, each check seconds to a few minutes locally; one
@@ -1270,7 +1283,9 @@ formats: `qslib/README.md`.
   X49's raw (h, s) corner ACCEPTED (exact at 65521), `swarm/X49/theorem.md` Sec. A, `swarm/X49/REVIEW.md` (verdicts
   1-4), rewritten 2026-11-27 12:47 by the referee of X49; the exact condition at q and the (T2) bullet ACCEPTED
   (textbook algebra), `swarm/X50/principle.md` Sec. 1-2, `swarm/X50/REVIEW.md` (verdicts 1-7), rewritten
-  2026-11-27 12:54 by the referee of X50
+  2026-11-27 12:54 by the referee of X50; X48's strata ACCEPTED as an implication, its residue tests CLAIM at 65521,
+  `swarm/X48/theorem.md`, `rank.md`, `k0.md`, `swarm/X48/REVIEW.md` (verdicts 1-13), rewritten 2026-11-27 13:59 by
+  the referee of X48
 - Reopen if: a unit's family-form basis has p as a bad prime (p dropped from the reconstruction, or (G'3) fails); or
   a bad corner point where (B1) fails (a double point, cut at t0 = 27/5) resists Proposition K and Theorem L; or on
   the plane the certificates D vanish on curves that no choice of theta removes, or the vertical associated primes

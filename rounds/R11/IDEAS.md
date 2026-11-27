@@ -1,4 +1,4 @@
-Last updated 2026-11-27 12:54 by the referee of X50 (Claude Opus 5.5): I107 notes (X50)
+Last updated 2026-11-27 13:59 by the referee of X48 (Claude Opus 5.5): I104, I105 states, I98, new I108 (X48)
 
 # Round 11: ideas and unexplained regularities
 
@@ -323,9 +323,9 @@ I71 are open ends of a round-10 referee that had no entry. New ideas start at I7
 - State: tried by X45: partly worked. Proved without (N) and without a chart at one place above 65521
   (00066630, ACCEPTED as an implication); with Z_0 and the residue units 1adf35ab (CLAIM at 65521: WALLPK, KU, KP, the
   ordinary h-corner) a counterexample with bounded M40 low jet and h s units has kappa_6 = W2 = 0 in the residue.
-  Open: kappa_6 = W2 = 0 (I105), low-jet poles (single e5_1 pole: I104; core poles: charts), the h-corner's
-  exceptional loci, s in m, parameter infinity. The strata are M40's: it replaces M93's g0-edge unit (I100) only with
-  them. `swarm/X45/result.md`, `swarm/X45/REVIEW.md`.
+  X48 closed kappa_6 = W2 = 0 (I105) and the single e5_1 pole (I104) at 65521 (00f9e6e1). Open: core poles,
+  kappa_6 in m with a pole, the h-corner's exceptional loci, s in m, parameter infinity (I108). The strata are M40's:
+  it replaces M93's g0-edge unit (I100) only with them. `swarm/X45/result.md`, `swarm/X45/REVIEW.md`.
 
 ### I100. M93's g0-edge unit with the guard at zg^4 above 128G (source: `swarm/M105/result.md` Sec. 10, I-M105b)
 
@@ -482,7 +482,11 @@ I71 are open ends of a round-10 referee that had no entry. New ideas start at I7
 - First test: eliminate e3_1 with the kappa_6 pivot of P5 and solve the remaining five EC9 equations with the guards
   (the (3, 7) slice is `[1]` in 0 s; the native two-parameter test timed out at 45 s locally): price on a line, then one
   exact cluster solve (minutes to hours, tens of GB).
-- State: open (27 Nov, from X45's review). Prior-art check X48 launched 27 Nov (the user; with I104/I105 together).
+- State: **tried by X48: worked (CLAIM at 65521).** X45's test was a curve (prior-art check); X48 built the full
+  residue system Sigma (X45's slope identities over Q, the pole amplitude Z = res(g e5_1), Pi = P5/g fixed by the fifth
+  row): a plane unit with only h s kappa_6 inverted (18 s, 0.6 GB), which also covers Z = 0, so WALLPK is not needed
+  (00f9e6e1, ACCEPTED as an implication; d5eeb896, CLAIM). `swarm/X48/theorem.md` (I104), `swarm/X48/REVIEW.md`
+  verdicts 12-13, Errors 1.
 
 ### I105. kappa_6 = W2 = 0 at the g0-edge: a transverse obstruction along the residue family (source: `swarm/X45/result.md` Next steps 2)
 
@@ -491,7 +495,25 @@ I71 are open ends of a round-10 referee that had no entry. New ideas start at I7
   terms of stage 9 and of F1..F5 with the residues of kappa_6/g and of the next W coefficient (level 6 enters) as
   unknowns; a `[1]` of that first-order system excludes the stratum at 65521.
 - First test: write the first-order system on the family at one (h, s) mod 65521 and solve it (hours, local).
-- State: open (27 Nov, from X45's review). Prior-art check X48 launched 27 Nov (the user; with I104/I105 together).
+- State: **tried by X48: worked (CLAIM at 65521), not as posed.** The first-order system has solutions (no `[1]`);
+  the obstruction is at order two. Residue set: the exact graph F and two vertical graphs over 4h^2 + 1 = 0; exact
+  first-order identity on F; order-two units on the selected-minor open (Z2PLANE, 51 GB), the walls A1, A2, the
+  regular rank divisor; K0 by an exact common linear row and a binary pencil, whose 16 zeros (h^2 = -1) a
+  twice-normalized Hensel chart excludes; K1 and the vertical graphs by transverse tests (00f9e6e1, ACCEPTED as an
+  implication; d5eeb896, CLAIM). Not explained: why the pencil's zeros sit at h^2 = -1 on a quartic in S/h; W3
+  vanishes identically on F. `swarm/X48/result.md`, `swarm/X48/REVIEW.md` verdicts 1-11; next: I108.
+
+### I108. The rest of W11ALL's g0-edge above 65521, and its transfer into M93's lift (source: `swarm/X48/result.md` Next steps 2; `swarm/X48/REVIEW.md` Open ends)
+
+- Idea: with 00066630, 1adf35ab and 00f9e6e1 the g0-edge at one place above 65521 is closed for an integral M40 low
+  jet with h, s units and for the single e5_1 pole (one prime, given Z_0). Write the bookkeeping that carries these
+  M40-coordinate strata into M93's lift (X45's chart transfer, M60-core charts), and price what is left: core poles
+  (a pole among e3_1, e3_2, e3_3, e4_2, e4_4: leading-coordinate charts, as M93's x-infinity), kappa_6 in m with an
+  e5_1 pole (U/z loses its unit), the h-corner's exceptional loci (s kappa_6 (24 e3_3 - 1)(32 e3_3 - 1)
+  (4 e3_3 s - 3 e3_0) in m), s in m, parameter infinity.
+- First test: the integration check X48 names (under an hour, no new plane run), then the five core-pole charts'
+  leading systems at one (h, s) mod 65521 (minutes each, local).
+- State: open (27 Nov, from X48's review).
 
 ### I65. The family form on the plane (source: R10 I65)
 

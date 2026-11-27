@@ -1,0 +1,16 @@
+Last updated 2026-11-27 13:52 by the referee of X48 (Claude Opus 5.5)
+
+swarm/sw run X48 swarm/X48/review/ref_slice_order2.py swarm/X48/scratch 3 11   (5 s; S cache 1c4756ff, normal cache 76429656, order2_norm 45ae2c7e)
+
+point (29648, 56738, 36686, 56156, 60570) rank J 26 first-order residual zero in all 34 rows True Delta 42759
+  order-2 residuals {19: 30519, 21: 20774, 26: 4021, 28: 47023, 29: 63537, 30: 7804, 31: 45545, 33: 0}
+  lane N_i {19: 39047, 21: 41590, 26: 1862, 28: 3590, 29: 2992, 30: 38957, 31: 40693, 33: 0}
+  ratio res/N_i (must be one common value 1/(Delta R^2)) [40293] zero pattern equal True
+point (51198, 30517, 29612, 33282, 56037) rank J 26 first-order residual zero in all 34 rows True Delta 11179
+  order-2 residuals {19: 63460, 21: 8969, 26: 29062, 28: 62599, 29: 62627, 30: 3427, 31: 25670, 33: 0}
+  lane N_i {19: 27088, 21: 50897, 26: 11955, 28: 12749, 29: 13748, 30: 26329, 31: 3255, 33: 0}
+  ratio res/N_i (must be one common value 1/(Delta R^2)) [1115] zero pattern equal True
+point (38495, 12446, 12102, 52685, 33549) rank J 26 first-order residual zero in all 34 rows True Delta 3900
+  order-2 residuals {19: 22281, 21: 41419, 26: 36245, 28: 26823, 29: 30188, 30: 25778, 31: 5874, 33: 0}
+  lane N_i {19: 40731, 21: 30883, 26: 57586, 28: 32334, 29: 3912, 30: 57419, 31: 41765, 33: 0}
+  ratio res/N_i (must be one common value 1/(Delta R^2)) [48713] zero pattern equal True
