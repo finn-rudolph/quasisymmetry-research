@@ -1,0 +1,16 @@
+cluster_out.py copy of job 30667521_0 (request X45/FIBRE), 11-27 00:47 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30667521_0|X45-fibre|mit_preemptable|FAILED|3:0|00:07:31|04:00:00|2026-11-27T00:38:33|2026-11-27T00:46:04|0|node2308|16|64G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X45/FIBRE/fibre_%a.slurm.out
+30667521_0.batch|batch||FAILED|3:0|00:07:31||2026-11-27T00:38:33|2026-11-27T00:46:04||node2308|16||59755M||
+30667521_0.extern|extern||COMPLETED|0:0|00:07:31||2026-11-27T00:38:33|2026-11-27T00:46:04||node2308|16||||
+
+== Slurm log fibre_0.slurm.out (917 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X45/FIBRE/fibre_0.slurm.out
+host node2308 job 30668186 restart 0 start 2026-11-27T00:38:36-05:00 checkout 8f3f209c+dirty: set -eu; export X45_QMODEL=$PWD/swarm/X45/scratch/models/qmodel.pkl X45_EC9=$PWD/swarm/X45/scratch/models/evencore_q.pkl OMP_WAIT_POLICY=PASSIVE; python -B swarm/X45/cluster/fibre.py ../out/X45/FIBRE $SLURM_ARRAY_TASK_ID --threads 16 --rss 58 --timeout 5700; sha256sum ../out/X45/FIBRE/*.ms | sed "s#../out/X45/FIBRE/##"
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+(H, S) = (3, 7) mod 65521; core terms [1287, 412, 749, 277, 150], rel51 200 terms, kappa_6 9, P5 52 terms (0.7s)
+NO ANSWER (memory cap: resident 58.07 GB above max_rss_gb 58.00 (killed)); input sha256 9b80bce917b6319b; msolve 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve; 445.5 s; peak 58.07 GB
+no complete elimination basis: memory cap: resident 58.07 GB above max_rss_gb 58.00 (killed)
+rc=3 end 2026-11-27T00:46:03-05:00
+
