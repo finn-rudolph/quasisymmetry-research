@@ -5,7 +5,7 @@ kind = "lemma"
 group = "(AX)(ii-a)"
 tags = ["AX", "vacuum", "cert"]
 status = "proved"
-updated = "2026-11-27 12:52 by the referee of X50 (Claude Opus 5.5)"
+updated = "2026-11-27 15:42 by the referee of X54 (Claude Opus 5.5)"
 statement = """
 X50's valuative lift criterion (swarm/X50/principle.md Sec. 1-2). Let p be a prime, A = Z_(p), S a finitely
 generated A-algebra, I an ideal of S, theta in S, L = I : (p theta)^infinity and q a prime of S containing p.
@@ -48,6 +48,10 @@ files = ["swarm/X50/principle.md (Sec. 1-2)", "swarm/X50/REVIEW.md (verdicts 1-3
   associated-prime tests ([[0ccb5a02|Lemma R with lengths: p-torsion is seen at the associated primes of the special
   fibre (M86)]], [[0a191581|Corner and thick units at one residue: Propositions K and V (M86)]]) and the pointwise
   valuation arguments of X45, X47 and X48 are sufficient tests of it.
+- In (d) a p-torsion element is one killed by p: the test is that M[p] -> (M/B)[p] is onto, M = S_q / I_q,
+  B = theta^k M (snake lemma: its cokernel is B / pB since B lies in pM; Nakayama). Read as p-power torsion, (d)
+  fails: S = A[theta], I = (p^2, theta - p), k = 1 give M = Z_(p) / p^2 and B = pM != 0, yet every p-power torsion
+  class of M / B lifts (`swarm/X54/REVIEW.md` verdict 5).
 - (T2) is not necessary ((e)). Exact consequences f with (p theta)^a f in I may be adjoined to I before (T2) is
   tested (X50 REVIEW verdict 6).
 - (b) and (c): on a chart with exact equations, a closed point of V(L mod p) is the reduction of a number-field point

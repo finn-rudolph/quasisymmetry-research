@@ -1,4 +1,4 @@
-Last updated 2026-11-27 15:25 by the referee of X49's continuation (Claude Opus 5.5)
+Last updated 2026-11-27 15:43 by the referee of X54 (Claude Opus 5.5)
 
 # Knowledge base: ledger of attempts per open statement
 
@@ -124,11 +124,16 @@ by that explicit set ([[30948700|Theorem 1, container form: (AX)(i) replaced by 
   `swarm/M67/REVIEW.md`.
 - M68 (round 10 prior-art check; no lane): the geometry of the stage-9 cover (monodromy, branch and escape loci) as a
   way to split (i) or to locate Z. Stopped: answered by the first test: the monodromy group is S_536
-  ([[13abce5a|Monodromy of the stage-9 cover of (AX)(i) is S_536 (M68)]], exact, accepted in outline), so nothing
-  splits; U8's degenerate fibres are the escape cone D (degree about 184 on a line, six rational planes) plus a
+  ([[13abce5a|Monodromy of the stage-9 cover of (AX)(i) is S_536 (M68)]], partial: exact given the generic degree
+  536, whose upper bound is CLAIM; X54 REVIEW verdict 2), so nothing splits; U8's degenerate fibres are the escape cone D (degree about 184 on a line, six rational planes) plus a
   branch locus B (CLAIM, census at 43, 47); the odd degeneracy H is not in the ramification locus (18 points mod 53);
   Z's container is E_T ([[dd5bb762|Support of (AX)(i) at stage 10 is E_T (M40 Theorem 2)]]), not a locus of the
   cover. Scope: CORE10's stage-9 cover; samples at six primes. K54; `swarm/M68/PRIOR_ART.md`, `swarm/M68/REVIEW.md`.
+- X54 (round 11, Astra/Codex; review of the computational inferences, the user's request; toys only): the premise
+  "generic degree 536" of the stage-9 cover. Stopped: the degree upper bound over Q(h0, g0, s0) is on record nowhere
+  (M31's slices are mod 65521; M42 named the lemma and left it; M43's (b9) unproved); every specialisation gives
+  only >= 536; a Hensel argument proves S_536 given the bound. Scope: 13abce5a only. `swarm/X54/gaps.md` Sec. 1,
+  `swarm/X54/REVIEW.md` verdict 2; route: R11 I114.
 - M69 (round 10 prior-art check; no lane): I25(a) and U13, X38's plane route on another plane and over F_p(h0).
   Stopped: X38's residual conic is an artefact of two certificate orders (they share the quadric cone
   48 g s = (g - 8h)(g + 14h) through one syzygy, on every plane; CLAIM mod p, a prediction on h0 = 7 checked by the
@@ -734,6 +739,13 @@ from [[af717400|(AXG'_L) for curves (M66 Prop. Z)]]). K5.
   2 of M36's 21 samples connect to H. Stopped: no reduction of (AXG'_10) to a small statement, no sign (odd
   functionals change sign under the half-turn); the non-invariant real components have no exact or certified
   description. Scope: W0 sigma eta != 0, strata at points. `swarm/M66/result.md`, `swarm/M66/REVIEW.md`.
+- X55 (round 11, review lane): the real geometry of G, Prop. Z and G*. Prop. Z's input = finite second-jet image of
+  E_L (Nash cells); false at stage <= 9 ([[395fa4f1|(AXG'_9) for curves]]: rank 3 of the second jet and of
+  (c, x~, y~) at M36's two jets, exact, two engines), so fixing c alone does not help at stage 9. Closed-axis
+  variants of G*: weight a(c) per axis, two-parameter weights, the guarded weight (P~^2 + s1~^2) keeping the maximum
+  in E_L and, with |eta|^2, in M66's regular chart; P = T = 0 on a closed axis forces ellipticity and reduces to M23
+  Lemma 5 (in outline). Stopped: no stage-10 test run; no global description of Y'. Scope: two points; implications
+  for closed axes. `swarm/X55/realgeom.md`, `swarm/X55/REVIEW.md`; I113.
 - Not tried: M60's weighted F4 (K70) on these slices, locally first.
 - Leads: `rounds/R9/IDEAS.md` I31 (certify the pitchfork; Y' from H), I32 (certified boxes of Y' with the odd weight),
   I33 (the odd constant-coefficient towers as a filter); guards W0, u11^2 + s2^2, P^2 + h^2 for any exact run.

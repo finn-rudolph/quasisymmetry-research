@@ -1,4 +1,4 @@
-Last updated 2026-11-27 15:25 by the referee of X49's continuation (Claude Opus 5.5): K84 (X49's continuation)
+Last updated 2026-11-27 15:43 by the referee of X54 (Claude Opus 5.5): K54, K65, K84 (X54)
 
 # Knowledge base: index (read by every agent at start)
 
@@ -118,8 +118,9 @@ superseded them, the commit that still holds the text); every index line states 
 - K4 [Q5] Far from symmetry every route met the stage-10/11 core, nonlinear at levels 3-5 (vacuum, formal; heuristic):
   a Q5 lane must say how it handles that core.
 - K5 [AX] General vacuum case: at axis points without symmetry no pointwise statement at stage <= 9 holds (M36,
-  M37; proved, computer-assisted): plan stage >= 10, and brief (AXG'_10) for Theorem G (no invariant jet in its
-  scope, so not (AX)(i)), not (AXG_10); G* with an odd weight avoids (AX)(i) too; for arcs only curves matter.
+  M37; proved, computer-assisted), nor its curve form (second-jet image 3-dimensional, also at fixed c; X55): plan
+  stage >= 10, and brief (AXG'_10) for Theorem G (no invariant jet in its scope, so not (AX)(i)), not (AXG_10); G*
+  with an odd weight avoids (AX)(i) too; for arcs only curves matter (finite second-jet image).
 - K6 [AX] Lemma F: the crossing of axis and symmetry line turns line statements into ONE pointwise statement
   (stellarator-symmetric; W-zeros of order <= 5; with pressure (i), (ii-a) at stage 11); Theorem 1 needs it at some
   finite stage per part and parameter point (or the analytic version of all of (AX); X40) and only where the flux
@@ -192,9 +193,10 @@ superseded them, the commit that still holds the text); every index line states 
   the full chart (dimension count; one measurement, M52).
 - K20 [GB][census] Slices, samples and counts miss components over images of codim >= 1 (Y'); a `[1]` decides only
   its slice (proved by example).
-- K21 [num][real] Real points: Gauss-Newton on the unreduced coefficient system, Krawczyk for single points, never a
-  branch (M36, 706 unknowns); a certified point's non-extension one stage up by fibre-constant coefficients, seconds
-  (M66; build the fibre block at an exact solution of levels <= 4).
+- K21 [num][real] Real points: Gauss-Newton on the unreduced coefficient system, Krawczyk for single points (M36, 706
+  unknowns); the certified Jacobian block also gives the local branch by the IFT and, with interval minors, the local
+  rank of any projection (X55, seconds); a patch needs a parametric inclusion; a certified point's non-extension one
+  stage up by fibre-constant coefficients, seconds (M66; build the fibre block at an exact solution of levels <= 4).
 - K22 [cert] Exact rank at a rational point: a minor mod p below, a solution family above; mod p ignores positivity.
 - K23 [cert] Whole-system Singular lifts over Q time out: reduce first, then certify (subsets, SLPs, resultants,
   restricted supports, minors; rounds 3-8).
@@ -275,7 +277,8 @@ superseded them, the commit that still holds the text); every index line states 
 - K54 [census] F_p census of every point at 15-25 primes with a positive control locates exceptional parameters
   (a known non-empty finite set showed points at 7 of 21 primes); evidence only, blind to rarely-fixed Galois orbits,
   counts about one point per Q-component whatever the degree (never a size);
-  at p = 43, 47 a third of CORE10's stage-9 fibres degenerate (escape cone, branch locus; monodromy S_536; M68).
+  at p = 43, 47 a third of CORE10's stage-9 fibres degenerate (escape cone, branch locus; monodromy S_536 if the
+  generic degree is 536, which no specialisation bounds from above; M68, X54).
 - K55 [AX] (AX) is odd-even symmetric in (h0, g0, s0) (exact): the mirror z -> -z; +- pairs, even line eliminants.
 - K56 [cert] Generic lower bound of a local length: a rational dual basis verified as identities (M49).
 - K58 [GB] Monomial pivots: eliminate in Singular over `ring (0,h0,g0,s0)`, log every cleardenom content as a guard

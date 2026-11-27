@@ -1,4 +1,4 @@
-Last updated 2026-11-27 15:25 by the referee of X49's continuation (Claude Opus 5.5)
+Last updated 2026-11-27 15:43 by the referee of X54 (Claude Opus 5.5)
 
 # Knowledge reviews
 
@@ -946,4 +946,36 @@ By the referee of X49's continuation (step 1 of the lift's re-gate: earlier pole
 Checked against sources: X49's `earlier.md` and `result.md` count the z = 0 branch as closed; the referee's kernel
 charts (on X49's projection and on an independent one) and X49's own matrix evaluated at h = 0 give rank 13 at all
 ten centres, so no lesson or fact records that closure.
+
+## Referee of X55 (27 Nov)
+
+By the referee of X55 (the real geometry of Theorems G, G* and their inputs; `swarm/X55/REVIEW.md`).
+
+| Entry | File | Action | Reason |
+|---|---|---|---|
+| K5 | M | lesson and scope rewritten: the curve form (Prop. Z's input, a finite second-jet image) also fails at stage <= 9, exactly, also at fixed c; evidence and index line | verdicts 1-2 |
+| K21 | M | "never a branch" replaced: a point certificate also gives the local branch (IFT) and certified local ranks of projections; a patch needs a parametric inclusion; evidence and index line | verdict 1 |
+| K20, K28, K33 | T | kept: X55's proposals are wording, no decision changes | verdict 9 |
+| attempts.md | A | (AXG'_10) section: new line for X55 | verdicts 1-5 |
+
+Checked against sources: M36's C1 (rank 3 of the second-jet projection, float at 16 jets) is now exact at the two
+certified jets (two engines); 58ff8e19's "a pencil of 2-folds" was an expected dimension (made so in the fact); the
+G*.1 normalisation and M32 Prop. 6's rate, which X55 lists as gaps, were already corrected in referee_round3 or the
+graph.
+
+## Referee of X54 (27 Nov)
+
+By the referee of X54 (the soundness of the computational inferences; `swarm/X54/REVIEW.md`).
+
+| Entry | File | Action | Reason |
+|---|---|---|---|
+| K54 | M | the S_536 sentence conditional on the generic degree (upper bound CLAIM); "15-25 primes" marked heuristic (assumed group, independence); evidence; index line | verdicts 2, 5 |
+| K65 | M | the random-evaluation bullet called a probabilistic cross-check; the exact assertion stays the full identity | verdict 6 |
+| K84 | M | (T1) written as theta^k in I + p at q (the old display was the conclusion itself in the mixed-characteristic ring); M[p] in the torsion test; the contraction check names the inclusion it leaves open; evidence | verdicts 5, 9 |
+| K60, K70, K81 | T | kept: X54's proposals are wording ("-l 44" interval, weighted point counts belong to `qslib/README.md`), no decision changes | verdicts 3, 4 |
+| attempts.md | A | (AX)(i): M68's line (13abce5a partial); new line for X54 | verdict 2 |
+
+Checked against sources: 13abce5a was "proved" on a degree premise that M31 measured only mod 65521 and M42 named
+as open; the M68 referee's specialisation sketch presupposed it. K84's (T1) display, read in the local ring, already
+stated theta^k in I_q.
 

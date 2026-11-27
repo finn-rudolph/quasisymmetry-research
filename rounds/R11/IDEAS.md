@@ -1,4 +1,4 @@
-Last updated 2026-11-27 15:36 by the orchestrator (Claude Opus 5.5): I112 check X56 launched
+Last updated 2026-11-27 15:44 by the referee of X54 (Claude Opus 5.5): I114
 
 # Round 11: ideas and unexplained regularities
 
@@ -470,6 +470,22 @@ I71 are open ends of a round-10 referee that had no entry. New ideas start at I7
 - State: open (27 Nov, from X49's continuation review). Prior-art check X56 launched 27 Nov (the user; Astra for the
   check and the lane).
 
+### I114. The generic degree of (i)'s stage-9 cover: an upper bound 536 (source: `swarm/X54/gaps.md` Sec. 1; `swarm/X54/REVIEW.md` verdict 2)
+
+- Source: X54 and its referee (27 Nov). New.
+- Idea: 13abce5a (S_536) is proved given that the generic fibre of CORE10's core[0..4] has at most 536 points over
+  the closure of Q(h0, g0, s0); slices, primes and lines give only >= 536. Two routes: (a) M43's (b9) at p0 = (1, -2,
+  3/2): no point of the closure of X9 at infinity over p0, by M46's Lemmas R and E applied to the five stage-9 rows
+  (with an OCERT-type lower bound where Lemma E needs one), then an exact count of the fibre at p0 over Q; (b) Groebner
+  witnesses over Q(h0, g0, s0): ideal members with explicit cofactors whose leading monomials leave at most 536
+  standard monomials. A mixed volume of 536 in other coordinates would do it too (628, 618 reached; M42).
+- Why still promising: it upgrades 13abce5a (and K54's 1 - 1/e reading) to proved; (a) reuses M43/M46's machinery
+  and M42's boundary data (six B-top components at p0).
+- First test: the rank survey of M46 Proposition 3 with the five stage-9 rows only, mod p at p0: list the boundary
+  points where Lemma R fails and their embedded lengths (`swarm/M46/reduce3.py`; at z5 the length is 0, at O* the
+  slice length 9). Hours. Only worth a lane if a result uses S_536 or the degree as a premise.
+- State: open.
+
 ## Ideas for the (ii-a) first target and Theorem 1's scope at s0 = 0
 
 ### I102. A stratified Cramer rule for the pressure system (AX_p) (source: the orchestrator, 26 Nov; the user's choice)
@@ -728,6 +744,22 @@ from stage 10. The ideas below are its next steps.
 - First test: the level-4 identity (E4) with all jets symbolic in an independent Cartesian engine, reusing M71's
   vacuum engine with the two profile terms added (a lane-day on the workstation; split by level if over 3 GB).
 - State: open (27 Nov). Raises 992e4afc and hence 190c9e49, 4b2a142b from "in outline".
+
+## Ideas for the general vacuum case (Theorems G, G*)
+
+### I113. A certified (c, x~, y~) patch of Y' for the closed-axis tests (source: `swarm/X55/result.md` Next steps 2; `swarm/X55/REVIEW.md` verdicts 1, 3-4)
+
+- Idea: at M36's certified jets the stage-9 set is locally a graph over 26 frozen coefficients with (c, x~, y~) as
+  coordinates of its 3-dimensional second-jet image (395fa4f1, exact). On a patch around the elliptic jet E, test
+  the closed-axis inputs of Theorem G*'s variants (a9af98f1 note): the guarded stationary function f A + E Df
+  (f = P~^2 + s1~^2, maximum inside E_L), and A + a x~' E with a per-c weight; then M66's 14 stage-10 functionals on
+  their zero sets. Positive outcome per patch: the zero set has the expected dimension 2 (or 1 at fixed c) and the
+  functionals have no common zero on it. A surviving real stage-10 jet refutes that variant at stage 10.
+- First test: write the normal-form polynomial of Df (P', s1' in level-3 coefficients; one symbolic check against
+  M37's A), evaluate f A + E Df and its gradient in (c, x~, y~) at E with `swarm/X55/review/ref_rank.py`'s tangent
+  (minutes); then a parametric Krawczyk on a small (c, x~, y~) box (hours; K46). Bears on the general-vacuum goal only
+  (R11 STRATEGY Sec. 3: "if general vacuum becomes a priority").
+- State: open.
 
 ## Tools and infrastructure
 

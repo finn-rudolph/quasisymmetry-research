@@ -5,7 +5,7 @@ kind = "side result"
 group = "Q2"
 tags = ["AX", "census"]
 status = "open"
-updated = "2026-11-26 10:49 by the referee of M96 (Claude Opus 5.5)"
+updated = "2026-11-27 15:42 by the referee of X54 (Claude Opus 5.5)"
 statement = """
 On CORE10's stage-9 cover (the common zeros of core[0..4] in (s1v, s2v, nr2, nr3, ni2) over (h0, g0, s0)), the rows
 core[5], core[6], core[8], core[9] have no common zero over any (h0, g0, s0) in C^3 with h0 g0 s0 != 0. (Their span
@@ -49,7 +49,8 @@ checked_by = ["8940ea6a|Singular"]
 - Triples of the four rows do vanish together at isolated points: [[d3459ac5|Real common zeros of three stage-10 rows
   in D_ell (M65)]] over R, the census's triple hits mod p; most hits of the triple (8, 5, 6) lie in the escape locus
   of the cover (R10 IDEAS U19).
-- Off E_T this is a theorem: a common zero of F1..F4 with h g s != 0 lies in E_T ([[2755f7f2|Common zeros of F1..F4 on
-  the stage-9 cover lie in E_T (M96)]]). So, with the span identification above, the statement is equivalent to "F1..F4
-  have no common zero on E_T"; there it is two conditions on a curve (count, heuristic; `swarm/M96/REVIEW.md`
-  verdict 5).
+- Off E_T this is a theorem for F1..F4: a common zero of F1..F4 with h g s != 0 lies in E_T ([[2755f7f2|Common zeros
+  of F1..F4 on the stage-9 cover lie in E_T (M96)]]). For CORE10's four rows it rests on the span identification
+  above, CLAIM at three slices (its exact entry is M52's N17, another assertion; `swarm/X54/REVIEW.md` verdict 7).
+  With it the statement is equivalent to "F1..F4 have no common zero on E_T"; there it is two conditions on a curve
+  (count, heuristic; `swarm/M96/REVIEW.md` verdict 5). The Singular leg ran at the triple hits only.
