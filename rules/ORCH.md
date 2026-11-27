@@ -1,4 +1,4 @@
-Last updated 2026-11-27 15:08 by the orchestrator (Claude Opus 5.5): briefs never point lanes to old reviews as a model; lanes think independently (the user)
+Last updated 2026-11-27 15:11 by the orchestrator (Claude Opus 5.5): memory is one pointer to INDEX.md (the user)
 
 # Rules for the orchestrator
 
@@ -166,8 +166,8 @@ A round is a set of lanes the user starts together; the user decides when it end
   as not bearing on the goals gets a clear reason, since that is often hard to tell.
 - `WORKING_MEM.md`: short, rewritten (not appended) at every change of state. `INDEX.md`: when a file or
   directory is added or removed.
-- The orchestrator's memory files outside the repository hold only pointers (to `INDEX.md`, `WORKING_MEM.md` and the
-  rules), no facts.
+- The orchestrator's memory outside the repository is a single pointer to `INDEX.md` (the user, 27 Nov); every
+  fact, rule or wish of the user goes into the repository.
 - Commit only named paths, never `git commit -a`: running lanes edit tracked files concurrently. Commit trailer:
   `Co-Authored-By: <model> <noreply@anthropic.com>` (`swarm/sw` adds the lanes' trailers, Codex lanes' included).
 - On a policy change: If there is a good reason and it is relevant to the future, it might be appropriate to briefly 
