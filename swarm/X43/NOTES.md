@@ -1,4 +1,4 @@
-Last updated 2026-11-27 02:17 by X43
+Last updated 2026-11-27 02:21 by X43
 
 Status: Resumed on the failed plane products. The thin syzygy test succeeds for rtT. Checking utT and the g=16 line controls.
 
@@ -63,3 +63,5 @@ utT syzygies pass also (708 line syzygies, 82s/0.69 GiB; 42-row plane membership
 Independent order-two rtT probe finished. Exact J3 = I+(T³,T² Z), guard weight 4, 636 rows in 120 s/1.47 GB. The T² annihilator contraction is D6 = (g−h)(inhomogeneous cubic)(7279h+g)^2 up to a unit. The troublesome homogeneous quadratic of D8 is absent. Off the three D6 curves (thus generically on the quadratic), T² gives an alternative modular boundary certificate. Characteristic-zero regularity reduces to the mixed annihilator of T with U=0, using the order-one p-flat family and M83 Lemma N. This provides a lower-dimensional exact comparison target instead of full product flatness on that quadratic. work/corner_square.py and corners2.md as assembled.
 
 The g1/g4/g16 calibrations on the same seed-104 line show g16 unfinished for both original full corner products. For Bs g16 finishes with a smaller largest matrix and slower CPU and more RSS than g4. These sampled controls give no preference for another full 380G formulation. Direct full-unit jobs are held while pricing the structurally reduced equations.
+
+The order-two rtT approach closes the whole homogeneous quadratic off its intersections with D6, at 65521, internally checked CLAIM. B0 was checked to be the reduced graph there with t=6h/g, 2t²−27t+59=0, Up=(48t−41)/643, Vp=(6/g)(7272t−125488)/643², Q=0. The exact characteristic-zero first-order B0 after fixing that quadratic and keeping rho=(g/6)^2 contains the lift of this graph (GRAPH 1, 9.6 s/95 MiB). The specialization colon can only grow, so this proves a characteristic-zero graph in the mixed B0. All p-denominators are units. Lemma E is unnecessary: reduced B0 plus the lift gives p-regularity by M86 Cor R. With U in the modular first-order annihilator, M83 Lemma N compares that annihilator with B0; its p-regularity and that of I+T give p-regularity of I+T². D6 excludes the exceptional intersections. Applies in shared cut/cvt wherever R is a unit, including the quadratic off D6 (g=2h disjoint there). No product solve requested.
