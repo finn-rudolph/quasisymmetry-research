@@ -2,7 +2,7 @@ Last updated 2026-11-27 10:42 by X48
 
 # X48 notes
 
-Status: RESUME HERE. The principal plane test Z2PLANE (30709669) is submitted. The original wall run Z2A1 (30711214) stopped at 64 GB. Z2A1SQ uses the lower-degree sign quotient for the same wall. The choice of the remaining principal and divisor computations depends on those answers. See swarm/sw jobs X48 and cluster/README.md for inputs, resources, and answer interpretation.
+Status: PAUSED. RESUME HERE for the principal plane test Z2PLANE (30709669) and the descended wall test Z2A1SQ (requested). The original wall run Z2A1 (30711214) stopped at 64 GB. The choice of the remaining principal and divisor computations depends on these two answers. See swarm/sw jobs X48 and cluster/README.md for job IDs, inputs, resources, and answer interpretation. All local runs ended.
 
 - If Z2PLANE is a unit, close its selected-minor principal open at 65521. The $A_2$ wall with $R$ a unit is already closed. If Z2A1SQ is also a unit, the remaining F problem is entirely on $R=0$. Use R2D and R2D0, then K0Q and K0Q0 as appropriate. K1 is already closed.
 - If either returns an exact non-unit, measure its base projection and any extra pivot conditions, and evaluate a relative compression or exact next-order local flatness test on it. Any probabilistic non-unit needs confirmation. On Z2A1SQ, lift any proposed point through $u=h^2$ and check all augmented rows for compatibility.
