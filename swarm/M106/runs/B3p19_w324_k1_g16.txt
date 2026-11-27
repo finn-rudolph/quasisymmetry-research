@@ -1,0 +1,74 @@
+== F4 profile (swarm/M88/cluster/f4prof.py, bins of 60 s) of B3p19_w324_k1_g16.log
+UNIT (g2, 1 elements); input sha256 27a8fdd75f7a0aaa; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 12.7 s; peak 0.49 GB
+F4 profile of B3p19_w324_k1_g16.log (bins of 60 s of F4 real time; a new bin at each new maximal degree)
+   t_real  rounds  deg           sel     pairs  pairs_mx      largest matrix      new     zero
+        0       1   13-13          1        17        17      108 x 296             1        0
+        0       1   16-16          2        17        17      282 x 707             1        1
+        0       1   18-18          4        18        18      503 x 1140            3        1
+        0       1   20-20          3        24        24      270 x 1072            2        1
+        0       1   21-21          3        29        29      456 x 1815            3        0
+        0       1   22-22          8        40        40      610 x 2228            6        2
+        0       1   23-23         10        55        55     1875 x 3903            7        3
+        0       1   24-24         18        77        77     2463 x 5203           10        8
+        0       3   24-25         26       138       138     1572 x 4755           17        9
+        0       3   25-26         46       233       233     2499 x 6999           28       18
+        0       7   26-27        194       496       496     4243 x 11431         124       70
+        8     361   16-28      18999       493      7973    16914 x 24205        9817     9491
+        9      22   16-29        144       465       519    24717 x 32691          21      123
+        9      35   16-30        182       488       506    24854 x 34182          39      143
+       11    1029    3-31      13722        32       901    35130 x 45971        2894    10892
+totals: 1468 rounds, 33362 pairs selected, 12973 new, 20762 zero reductions, F4 real 11 s, cpu 33 s, max degree 31
+largest matrix: 35130 x 45971 at degree 31, F4 real time 9 s
+reduce final basis        1 x 1         100.00%        1 new       0 zero         0.00 | 0.00
+---------------- TIMINGS ----------------
+overall(elapsed)       12.66 sec
+overall(cpu)           34.42 sec
+select                  0.71 sec   5.6%
+symbolic prep.          3.04 sec  24.0%
+update                  1.36 sec  10.7%
+convert                 0.63 sec   5.0%
+linear algebra          6.07 sec  47.9%
+reduce gb               0.00 sec   0.0%
+-----------------------------------------
+---------- COMPUTATIONAL DATA -----------
+size of basis                     1
+#terms in basis                   1
+#pairs reduced                33362
+#GM criterion              84356143
+#redundant elements           12991
+#rows reduced                 67471
+#zero reductions              20762
+max. matrix data              35130 x 45971 (0.655%)
+max. symbolic hash table size  2^19
+max. basis hash table size     2^17
+-----------------------------------------
+Grobner basis has a single element
+No solution
+------------------------------------------------------------------------------------
+msolve computation time      12.70 sec (elapsed) / 34.46 sec (cpu)
+msolve output time            0.00 sec (elapsed) /  0.00 sec (cpu)
+msolve overall time          12.70 sec (elapsed) / 34.46 sec (cpu)
+
+== the answer file B3p19_w324_k1_g16.answer:
+#Reduced Groebner basis data
+#---
+#field characteristic: 65519
+#variable order:       zg0, k3v1, k3v3, k4v4, h, s, g1
+#monomial order:       graded reverse lexicographical
+#length of basis:      1 element
+#---
+[1]:
+
+== last 12 lines of the msolve -v 2 log:
+max. basis hash table size     2^17
+-----------------------------------------
+
+Grobner basis has a single element
+No solution
+
+
+------------------------------------------------------------------------------------
+msolve computation time      12.70 sec (elapsed) / 34.46 sec (cpu)
+msolve output time            0.00 sec (elapsed) /  0.00 sec (cpu)
+msolve overall time          12.70 sec (elapsed) / 34.46 sec (cpu)
+------------------------------------------------------------------------------------

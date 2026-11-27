@@ -1,0 +1,79 @@
+== F4 profile (swarm/M88/cluster/f4prof.py, bins of 60 s) of vol5_w324_k1_g16.log
+UNIT (g2, 1 elements); input sha256 937967b93e91affa; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 206.4 s; peak 4.07 GB
+F4 profile of vol5_w324_k1_g16.log (bins of 60 s of F4 real time; a new bin at each new maximal degree)
+   t_real  rounds  deg           sel     pairs  pairs_mx      largest matrix      new     zero
+        0       1   16-16          2        17        17       10 x 500             1        1
+        0       1   18-18          4        17        17       34 x 1038            3        1
+        0       1   20-20          2        21        21       48 x 1321            2        0
+        0       1   21-21          3        24        24       94 x 2156            3        0
+        0       1   22-22          3        30        30      171 x 2628            3        0
+        0       1   23-23          7        36        36      311 x 3748            5        2
+        0       1   24-24          7        42        42      496 x 5381            5        2
+        0       3   24-25         15        66        66      589 x 6090           12        3
+        0       1   26-26         15        74        74     1222 x 10078           9        6
+        0       1   27-27         21        90        90     1651 x 12596          11       10
+        0       1   28-28         29       106       106     2322 x 15206          19       10
+        0       5   26-29         67       259       259     3627 x 18828          45       22
+        0       1   30-30        101       287       287     5148 x 25168          65       36
+        1       7   29-31        232       864       866     7065 x 32327         144       88
+        4      25   29-32       1035      2032      2050    11859 x 48583         618      417
+       64      55   30-33       9725     18046     18046    12906 x 53408        8536     1190
+      123      36   28-31       8569     20161     20983    14211 x 50111        8440      129
+      183     510   18-33      35246      2833     20110    40212 x 76836       13223    22436
+      196     182   19-33       3772       586      2948    41833 x 77520         348     3461
+      205     866    2-34      12375        67      1491    51074 x 92583        2880     9526
+totals: 1700 rounds, 71230 pairs selected, 34372 new, 37340 zero reductions, F4 real 205 s, cpu 624 s, max degree 34
+largest matrix: 51074 x 92583 at degree 34, F4 real time 196 s
+reduce final basis        1 x 1         100.00%        1 new       0 zero         0.01 | 0.01
+---------------- TIMINGS ----------------
+overall(elapsed)      206.13 sec
+overall(cpu)          624.31 sec
+select                  7.09 sec   3.4%
+symbolic prep.         39.72 sec  19.3%
+update                 10.39 sec   5.0%
+convert                 5.68 sec   2.8%
+linear algebra        141.22 sec  68.5%
+reduce gb               0.00 sec   0.0%
+-----------------------------------------
+---------- COMPUTATIONAL DATA -----------
+size of basis                     1
+#terms in basis                   1
+#pairs reduced                71230
+#GM criterion             591247559
+#redundant elements           34389
+#rows reduced                143425
+#zero reductions              37340
+max. matrix data              51074 x 92583 (1.363%)
+max. symbolic hash table size  2^20
+max. basis hash table size     2^18
+-----------------------------------------
+Grobner basis has a single element
+No solution
+------------------------------------------------------------------------------------
+msolve computation time     206.18 sec (elapsed) / 624.36 sec (cpu)
+msolve output time            0.00 sec (elapsed) /  0.00 sec (cpu)
+msolve overall time         206.18 sec (elapsed) / 624.36 sec (cpu)
+
+== the answer file vol5_w324_k1_g16.answer:
+#Reduced Groebner basis data
+#---
+#field characteristic: 65521
+#variable order:       zg0, k3v1, k3v3, k4v4, h, s, g1
+#monomial order:       graded reverse lexicographical
+#length of basis:      1 element
+#---
+[1]:
+
+== last 12 lines of the msolve -v 2 log:
+max. basis hash table size     2^18
+-----------------------------------------
+
+Grobner basis has a single element
+No solution
+
+
+------------------------------------------------------------------------------------
+msolve computation time     206.18 sec (elapsed) / 624.36 sec (cpu)
+msolve output time            0.00 sec (elapsed) /  0.00 sec (cpu)
+msolve overall time         206.18 sec (elapsed) / 624.36 sec (cpu)
+------------------------------------------------------------------------------------

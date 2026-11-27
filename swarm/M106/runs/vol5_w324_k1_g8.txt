@@ -1,0 +1,41 @@
+== F4 profile (swarm/M88/cluster/f4prof.py, bins of 60 s) of vol5_w324_k1_g8.log
+NO ANSWER (memory cap: resident 4.85 GB above max_rss_gb 4.80 (killed)); input sha256 267bceea156cbbc8; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 305.0 s; peak 4.84 GB
+F4 profile of vol5_w324_k1_g8.log (bins of 60 s of F4 real time; a new bin at each new maximal degree)
+   t_real  rounds  deg           sel     pairs  pairs_mx      largest matrix      new     zero
+        0       1   16-16          2        17        17       10 x 500             1        1
+        0       1   18-18          4        17        17       34 x 1038            3        1
+        0       1   20-20          2        21        21       48 x 1321            2        0
+        0       1   21-21          3        24        24       94 x 2156            3        0
+        0       1   22-22          3        30        30      171 x 2628            3        0
+        0       1   23-23          8        36        36      398 x 4100            6        2
+        0       1   24-24          8        44        44      584 x 5761            6        2
+        0       3   24-25         15        73        73      589 x 6090           12        3
+        0       1   26-26         16        81        81     1458 x 10972          10        6
+        0       1   27-27         24       102       102     2059 x 14080          14       10
+        0       1   28-28         34       127       127     2613 x 16590          22       12
+        0       5   26-29         71       304       304     4235 x 20941          47       24
+        0      16   20-30        253       549       570     6179 x 28615         136      117
+       60     552   17-31      11641      2370      2486    30940 x 109714       4152     7560
+      120     269   20-31       4591      2738      2748    33382 x 111288       1294     3304
+      180     177   21-31       3585      3066      3099    50258 x 141527        967     2631
+      239      76   25-31       2378      3371      3481    56050 x 157092        811     1567
+      298      59   26-31       3247      3260      4024    58855 x 158954        898     2352
+      302       2   31-31         10      3255      3261    57781 x 157323          1        9
+totals: 1169 rounds, 25895 pairs selected, 8388 new, 17601 zero reductions, F4 real 302 s, cpu 885 s, max degree 31
+largest matrix: 58855 x 158954 at degree 31, F4 real time 296 s
+
+== the answer file vol5_w324_k1_g8.answer:
+
+== last 12 lines of the msolve -v 2 log:
+ 30      37    3278   41049 x 126248      4.74%        3 new      34 zero         1.70 | 5.02         
+ 31     300    3254   53215 x 150690      4.29%       82 new     218 zero         5.10 | 17.39        
+ 28       3    3327   12271 x 45880      11.42%        0 new       3 zero         0.43 | 1.16         
+ 29       1    3324   17383 x 56571      10.08%        0 new       1 zero         0.62 | 1.69         
+ 30      56    3323   23868 x 69066       9.06%       11 new      45 zero         1.32 | 4.05         
+ 31     234    3293   58855 x 158954      4.07%       40 new     195 zero         5.04 | 17.11        
+ 28       3    3264    9525 x 39459      11.28%        0 new       3 zero         0.29 | 0.75         
+ 29       1    3261   13690 x 49070      10.20%        0 new       1 zero         0.43 | 1.16         
+ 30       4    3260   42756 x 129337      4.57%        1 new       3 zero         1.72 | 4.75         
+ 31       7    3261   57781 x 157323      4.08%        1 new       6 zero         2.60 | 7.11         
+ 31       3    3255   26751 x 77421       8.55%        0 new       3 zero         1.16 | 3.23         
+ 32     300    3252   67135 x 176223      3.91%

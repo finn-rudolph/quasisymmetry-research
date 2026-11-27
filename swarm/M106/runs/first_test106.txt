@@ -1,0 +1,70 @@
+Last updated 2026-11-26 21:19 by the prior-art check of M106 (Claude Opus 5.5)
+# M106 first test: the stdout of every run (workstation, msolve master (qslib's admitted build msolve-master-ws), mod 65521 unless named, -g 2 -l 44 -m 300, 4 threads unless named; memory caps 2.6 GB, volumes 4.8 GB)
+
+## generic lines (cal104.py, k = scale on all unknowns, g = guard weight)
+line0_65521.ms: 18 equations, prime 65521; unknowns (weight read off) k3v1:1 k3v3:1 k4v4:1; parameters ['t']; guards ['zg0']
+lambda* = 2 (2), set by equation(s) [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]; lambda_c distribution ['2']; K = ceil(lambda*) = 2
+guard row 17: guard degree 1, unknown degree 2 (as written), parameter degree 7, 19 terms
+L0 the input: 18 equations, lambda* = 2
+  L0  k=1  g=1   UNIT      wall     1.5  cpu       4   0.19 GB  deg 23   zero 4488    rounds 101
+  L0  k=1  g=4   UNIT      wall     0.9  cpu       3   0.09 GB  deg 23   zero 6476    rounds 113
+  L0  k=2  g=1   UNIT      wall     0.4  cpu       1   0.07 GB  deg 23   zero 2182    rounds 159
+  L0  k=2  g=4   UNIT      wall     0.5  cpu       1   0.04 GB  deg 23   zero 2417    rounds 650
+summary (CPU s summed over 1 line(s); "-" = unfinished on some line):
+  k=1  g=1  4
+  k=1  g=4  3
+  k=2  g=1  1
+  k=2  g=4  1
+PICK: scale 2, guard weight 1 (CPU 1 s; 4.00x against k=1 g=1); lambda* = 2; median unknown weight at the pick 2
+
+## generic lines, 2 threads (run106.py; w324 = covering vector k3v1, k3v3, k4v4 -> 3, 2, 4)
+line0_65521.ms: 18 equations, prime 65521; unknowns (weight read off) k3v1:1 k3v3:1 k4v4:1; parameters ['t']; guards ['zg0']
+  line0_65521_w1_k1_g1         unit       wall    3.7 cpu   4.0  0.19 GB deg 23 largest matrix: 37529 x 37996 at degree 23, F4 real time 4 s
+  line0_65521_w1_k1_g4         unit       wall    1.7 cpu   2.0  0.09 GB deg 23 largest matrix: 10215 x 10682 at degree 23, F4 real time 2 s
+  line0_65521_w324_k1_g1       unit       wall    1.3 cpu   1.0  0.05 GB deg 23 largest matrix: 5348 x 5815 at degree 23, F4 real time 1 s
+  line0_65521_w324_k1_g4       unit       wall    1.6 cpu   0.0  0.04 GB deg 25 largest matrix: 1409 x 1810 at degree 22, F4 real time 1 s
+  line0_65521_w324_k1_g8       unit       wall    0.4 cpu   0.0  0.04 GB deg 27 largest matrix: 517 x 1620 at degree 27, F4 real time 0 s
+  line0_65521_w324_k1_g16      unit       wall    0.3 cpu   0.0  0.04 GB deg 28 largest matrix: 1058 x 1616 at degree 27, F4 real time 0 s
+  line1_65521_w1_k1_g1         unit       wall    3.5 cpu   4.0  0.19 GB deg 23 largest matrix: 37529 x 37996 at degree 23, F4 real time 3 s
+  line1_65521_w1_k1_g4         unit       wall    2.5 cpu   2.0  0.09 GB deg 23 largest matrix: 10230 x 10697 at degree 23, F4 real time 2 s
+  line1_65521_w324_k1_g1       unit       wall    1.3 cpu   1.0  0.05 GB deg 23 largest matrix: 5347 x 5814 at degree 23, F4 real time 1 s
+  line1_65521_w324_k1_g4       unit       wall    0.8 cpu   0.0  0.04 GB deg 25 largest matrix: 1409 x 1810 at degree 22, F4 real time 0 s
+  line1_65521_w324_k1_g8       unit       wall    0.3 cpu   0.0  0.04 GB deg 27 largest matrix: 517 x 1620 at degree 27, F4 real time 0 s
+  line1_65521_w324_k1_g16      unit       wall    0.3 cpu   0.0  0.04 GB deg 28 largest matrix: 1058 x 1616 at degree 27, F4 real time 0 s
+
+## plane0 = the coordinate plane s = 1, (h, g1) symbolic (gen106.py --plane s=1)
+  plane0_65521_w1_k2_g4                    UNIT       wall     30.7  cpu       88    0.72 GB  deg 24   rounds 680   largest matrix: 29521 x 31681 at degree 24, F4 real time 29 s
+  plane0_65521_w1_k2_g1                    UNIT       wall     28.1  cpu       73    1.53 GB  deg 24   rounds 277   largest matrix: 93449 x 95609 at degree 24, F4 real time 27 s
+  plane0_65521_w1_k1_g4                    UNIT       wall     62.7  cpu      200    1.65 GB  deg 20   rounds 430   largest matrix: 69741 x 71901 at degree 20, F4 real time 62 s
+  plane0_65521_w1_k1_g1                    UNFINISHED wall     33.7  cpu       98    2.61 GB  deg 18   rounds 133   largest matrix: 110037 x 129942 at degree 18, F4 real time 31 s
+  plane0_65521_w1_k2_g2                    UNIT       wall     18.2  cpu       56    0.95 GB  deg 24   rounds 410   largest matrix: 51842 x 54002 at degree 24, F4 real time 17 s
+  plane0_65521_w1_k3_g4                    UNIT       wall     29.6  cpu       89    1.20 GB  deg 35   rounds 765   largest matrix: 65888 x 68048 at degree 35, F4 real time 29 s
+  plane0_65521_w324_k1_g1                  UNIT       wall     17.7  cpu       53    0.81 GB  deg 24   rounds 391   largest matrix: 39751 x 41911 at degree 24, F4 real time 17 s
+  plane0_65521_w324_k1_g4                  UNIT       wall      2.9  cpu        8    0.15 GB  deg 24   rounds 338   largest matrix: 4105 x 10831 at degree 24, F4 real time 1 s
+  plane0_65521_w324_k1_g3                  UNIT       wall      9.7  cpu       29    0.37 GB  deg 24   rounds 528   largest matrix: 14952 x 17112 at degree 24, F4 real time 9 s
+  plane0_65521_w324_k1_g8                  UNIT       wall      1.1  cpu        3    0.09 GB  deg 26   rounds 249   largest matrix: 2213 x 6827 at degree 26, F4 real time 0 s
+  plane0_65521_w324_k1_g16                 UNIT       wall      1.3  cpu        3    0.10 GB  deg 27   rounds 381   largest matrix: 6575 x 9717 at degree 27, F4 real time 1 s
+  plane0_65521_w324_k1_g2                  UNIT       wall      7.5  cpu       22    0.42 GB  deg 24   rounds 437   largest matrix: 21158 x 23318 at degree 24, F4 real time 6 s
+  plane0_65521_w324_k2_g8                  UNIT       wall     40.9  cpu      118    0.76 GB  deg 46   rounds 1568  largest matrix: 34428 x 36588 at degree 46, F4 real time 40 s
+
+## plane1 = a random generic plane (gen106.py --plane random, seed 106; spec in gen106's output: (h,s,g1)=(52844+16988t+52724u,4186+12302t+53066u,63658+32382t+23851u))
+  plane1_65521_w324_k1_g8                  UNIT       wall     27.7  cpu       79    0.44 GB  deg 31   rounds 1009  largest matrix: 9902 x 23412 at degree 30, F4 real time 18 s
+  plane1_65521_w324_k1_g4                  UNIT       wall     39.4  cpu      113    0.51 GB  deg 28   rounds 728   largest matrix: 9678 x 24442 at degree 28, F4 real time 17 s
+  plane1_65521_w324_k1_g16                 UNIT       wall     10.5  cpu       30    0.39 GB  deg 32   rounds 441   largest matrix: 12425 x 25012 at degree 32, F4 real time 10 s
+
+## the volume: chart AN with (h, s, g1) symbolic (C10SYM's input), and chart B
+  vol_w324_k1_g16                          UNFINISHED wall     93.4  cpu      280    2.65 GB  deg 33   rounds 118   largest matrix: 14211 x 50111 at degree 31, F4 real time 77 s
+  vol5_w324_k1_g16                         UNIT       wall    206.4  cpu      624    4.07 GB  deg 34   rounds 1700  largest matrix: 51074 x 92583 at degree 34, F4 real time 196 s
+  vol5p19_w324_k1_g16                      UNIT       wall    213.1  cpu      623    4.08 GB  deg 34   rounds 1700  largest matrix: 51059 x 92568 at degree 34, F4 real time 203 s
+  vol5_w324_k1_g8                          UNFINISHED wall    305.0  cpu      885    4.84 GB  deg 31   rounds 1169  largest matrix: 58855 x 158954 at degree 31, F4 real time 296 s
+  vol5_w324_k1_g32                         UNFINISHED wall    206.4  cpu      625    4.84 GB  deg 39   rounds 850   largest matrix: 122070 x 195409 at degree 39, F4 real time 203 s
+  B3_w324_k1_g16               unit       wall   13.7 cpu  33.0  0.49 GB deg 31 largest matrix: 35130 x 45971 at degree 31, F4 real time 10 s (B3_65521.ms)
+  B3p19_w324_k1_g16            unit       wall   12.7 cpu  33.0  0.49 GB deg 31 largest matrix: 35130 x 45971 at degree 31, F4 real time 9 s (B3_65519.ms)
+
+## positive controls (ctl106.py; mod 101, -l 2, 2 threads; stage 9 / stage 10 at M48's census hits, g1 an unknown)
+point0_L9_101.ms: plain vdim 1 | weighted vdim 384 (sha256 - / 8e05689bd577)
+point1_L9_101.ms: plain vdim 1 | weighted vdim 384 (sha256 - / 2040ad397ce6)
+point2_L9_101.ms: plain vdim 1 | weighted vdim 384 (sha256 - / 168c1d63cff1)
+point0_L10_101.ms: plain [1] | weighted [1] (sha256 - / 9706bcdd49a9)
+point1_L10_101.ms: plain [1] | weighted [1] (sha256 - / 2e4e670ac782)
+point2_L10_101.ms: plain [1] | weighted [1] (sha256 - / 9ceab979d476)

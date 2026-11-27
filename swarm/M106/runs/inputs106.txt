@@ -1,0 +1,18 @@
+Last updated 2026-11-26 21:18 by the prior-art check of M106 (Claude Opus 5.5)
+# sha256 of the inputs of M106's first test (regenerable: swarm/M106/gen106.py, run106.py; files in swarm/M106/scratch/, git-ignored)
+# plain inputs (gen106.py --full 1; = M48/C10SYM's inputs, swarm/M48/REVIEW.md Addendum 2026-11-20):
+14e4d06d7f85fa410fa65e5d6266b707aad54b6a220c6168227ef067d8bd52b3  AN3_65521.ms
+00e04aa1f2e1ca4a3bcf9abfd6e8f1542de0168e155c480998af0c10d0447da3  AN3_65519.ms
+6b25c452f2f562f0cbe8db8f5a29230c142a808bb8d5c92a530def26f899df17  B3_65521.ms
+5250f2ec092454ac460c4b6c3e2b4f64100630d187fb34d129dda294f6f450c3  B3_65519.ms
+177b4715cb5dcf5e451c1b520e3cda75dfae123e5d4d8fccb26e4b81da1af0ca  line0_65521.ms
+8e3ec80758ce01349b5f11f2b5d1af18c607bfa2865ae05b90d1909753728364  line1_65521.ms
+9c9006539c56bbfb2e92ec5d96a42a6a152506b739f4b56b689050e1fa063729  plane0_65521.ms
+c62f42294d408b31af2ec585d59955b8991145a542db3e3d48db84c92de3755e  plane1_65521.ms
+# Kummer variants (run106.py: k3v1, k3v3, k4v4 -> ^3, ^2, ^4 (wsearch104's covering vector) times k; zg0 -> ^g):
+937967b93e91affa2112f4804c351cb967b927757b47a3b9a9314334086892aa  vol5_w324_k1_g16.ms
+74aa4a849991bc5731fc244ae0ffcf6819691b9b3468174cef9684c7e6133c54  vol5p19_w324_k1_g16.ms
+267bceea156cbbc80cbfeb114cd0ec019251ad5da70314ecf47b3ed1a27c702a  vol5_w324_k1_g8.ms
+0f603191faae04c5e257c2d0497dcfe846bf61e4067a2877456ebc9464abf839  vol5_w324_k1_g32.ms
+9c787f3ea47df7a6c72d89c94bfdf316aa514138141cee06ff756f2beeb46d13  B3_w324_k1_g16.ms
+27a8fdd75f7a0aaa55ec24dd627685633dc1afd88215dd80b68d87d9be7380bd  B3p19_w324_k1_g16.ms
