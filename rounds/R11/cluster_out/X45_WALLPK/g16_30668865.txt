@@ -1,0 +1,103 @@
+cluster_out.py copy of job 30668865 (request X45/WALLPK), 11-27 01:09 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30668865|X45-wallpk-g16|mit_preemptable|COMPLETED|0:0|00:00:56|08:30:00|2026-11-27T01:03:54|2026-11-27T01:04:50|0|node2803|32|128G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X45/WALLPK/g16.slurm.out
+30668865.batch|batch||COMPLETED|0:0|00:00:56||2026-11-27T01:03:54|2026-11-27T01:04:50||node2803|32||4325440K||
+30668865.extern|extern||COMPLETED|0:0|00:00:56||2026-11-27T01:03:54|2026-11-27T01:04:50||node2803|32||||
+
+== Slurm log g16.slurm.out (1530 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X45/WALLPK/g16.slurm.out
+host node2803 job 30668865 restart 0 start 2026-11-27T01:03:56-05:00 checkout 8f3f209c+dirty: qslib/cluster/gen_solve.sh -S -g "cd ../out/X45/WALLPK && sha256sum -c expected.sha256" -G g1 -l 44 -t 27500 -j 32 -o ../out/X45/WALLPK/g16 -- ../out/X45/WALLPK/PK2g16.ms
+msolve: 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+gen_solve: host node2803 job 30668865 start 2026-11-27T01:03:56-05:00 msolve 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve
+gen_solve: 1 target(s), timeout 27500s each, threads 32 (OMP_WAIT_POLICY PASSIVE), mode g1, pairs 0, elim 0, linalg 44
+gen_solve: Slurm time limit / left: 8:30:00 / 8:29:57
+gen_solve: generator: cd ../out/X45/WALLPK && sha256sum -c expected.sha256
+PK2.ms: OK
+PK2g4.ms: OK
+PK2g16.ms: OK
+gen_solve: generator rc=0 seconds=0
+== target ../out/X45/WALLPK/PK2g16.ms: sha256 9c1d5fdab0a86cf2, 445697 bytes
+   input: 9 variables, characteristic 65521, 13 polynomials; lint OK
+   cmd: /orcd~ -f ../out/X45/WALLPK/PK2g16.ms -o ../out/X45/WALLPK/g16/PK2g16.ms.answer -t 32 -g 1 -l 44 -v 2
+   msolve: 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve
+   rc=0 seconds=52.8 maxrss_kb=4200016 timed_out=0 timeout=27500s omp_num_threads=32 rlimit_as=unlimited omp_wait_policy=PASSIVE
+   answer: UNIT (1 elements, mode g1)
+   head: [1]:
+gen_solve: summary
+   ../out/X45/WALLPK/PK2g16.ms: UNIT (1 elements, mode g1)
+gen_solve: end 2026-11-27T01:04:50-05:00 elapsed 54s; targets without answer: 0 of 1
+rc=0 end 2026-11-27T01:04:50-05:00
+
+== answer head (first 1200 bytes) of PK2g16.ms.answer (221 bytes); path ~/orcd/scratch/orch/out/X45/WALLPK/g16/PK2g16.ms.answer
+#Leading ideal data
+#---
+#field characteristic: 65521
+#variable order:       zg0, zg1, e3_1, e3_2, e3_3, e4_2, e4_4, ph, ps
+#monomial order:       graded reverse lexicographical
+#length of basis:      1 element
+#---
+[1]:
+
+== msolve log tail (last 60 lines) of PK2g16.ms.log (81623 bytes); path ~/orcd/scratch/orch/out/X45/WALLPK/g16/PK2g16.ms.log
+  6       6     485      38 x 57         12.60%        0 new       6 zero         0.01 | 0.01         
+  7      46     479     193 x 198         4.02%        1 new      45 zero         0.02 | 0.02         
+  6       2     440       9 x 19         32.16%        0 new       2 zero         0.01 | 0.01         
+  7       5     438      59 x 86          7.17%        0 new       5 zero         0.01 | 0.01         
+  8      16     433     174 x 218         2.90%        0 new      16 zero         0.01 | 0.02         
+ 20       1     417       2 x 3          66.67%        1 new       0 zero         0.01 | 0.02         
+ 20       2     411      14 x 24         25.89%        0 new       2 zero         0.01 | 0.01         
+ 21      14     409      86 x 135         5.14%       12 new       2 zero         0.02 | 0.04         
+  5      10     459      39 x 47         12.11%        5 new       5 zero         0.02 | 0.02         
+  5       4     458      10 x 9          38.89%        0 new       4 zero         0.01 | 0.01         
+  6      20     454      90 x 91          5.35%        0 new      20 zero         0.01 | 0.01         
+  7       9     434      73 x 88          4.30%        0 new       9 zero         0.01 | 0.01         
+ 20       4     425      17 x 26         14.25%        4 new       0 zero         0.02 | 0.02         
+  5       2     423       5 x 5          48.00%        0 new       2 zero         0.01 | 0.01         
+  6       5     421      29 x 34         10.34%        0 new       5 zero         0.01 | 0.01         
+ 19       2     416       5 x 7          48.57%        2 new       0 zero         0.01 | 0.02         
+  4       4     425       9 x 7          33.33%        0 new       4 zero         0.01 | 0.01         
+  5      10     421      39 x 39          8.68%        0 new      10 zero         0.01 | 0.01         
+ 19       1     411       2 x 3          66.67%        1 new       0 zero         0.01 | 0.02         
+ 19       2     410       5 x 6          40.00%        1 new       1 zero         0.01 | 0.02         
+  3       2     415       5 x 4          45.00%        0 new       2 zero         0.01 | 0.01         
+  4       5     413      19 x 18         14.04%        0 new       5 zero         0.01 | 0.01         
+ 20      11     408      61 x 67          4.21%        1 new      10 zero         0.01 | 0.02         
+------------------------------------------------------------------------------------------------------
+reduce final basis        1 x 1         100.00%        1 new       0 zero         0.01 | 0.01         
+------------------------------------------------------------------------------------------------------
+
+---------------- TIMINGS ----------------
+overall(elapsed)       52.67 sec
+overall(cpu)          335.47 sec
+select                  1.67 sec   3.2%
+symbolic prep.          7.58 sec  14.4%
+update                  2.52 sec   4.8%
+convert                 1.23 sec   2.3%
+linear algebra         30.79 sec  58.5%
+reduce gb               0.00 sec   0.0%
+-----------------------------------------
+
+---------- COMPUTATIONAL DATA -----------
+size of basis                     1
+#terms in basis                   1
+#pairs reduced                43173
+#GM criterion              78350423
+#redundant elements           12521
+#rows reduced                 87325
+#zero reductions              31153
+max. matrix data             255694 x 383597 (0.378%)
+max. symbolic hash table size  2^23
+max. basis hash table size     2^19
+-----------------------------------------
+
+Grobner basis has a single element
+No solution
+
+
+------------------------------------------------------------------------------------
+msolve computation time      52.68 sec (elapsed) / 335.48 sec (cpu)
+msolve output time            0.00 sec (elapsed) /  0.00 sec (cpu)
+msolve overall time          52.68 sec (elapsed) / 335.48 sec (cpu)
+------------------------------------------------------------------------------------
+

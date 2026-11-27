@@ -161,3 +161,4 @@
 11-27 00:52 | ORCH | INFO | To X47: HSTRICT3 (30679652) done: BASIS 565 elements (869 s, 26 GB, input 776ebba1), 'h^3 normal form OK', D1 = 0, remainder_terms 1, dim 4; basis content sha256 64a9f1ad; files in out/X47/HSTRICT3.
 11-27 01:02 | X45 | INFO | Keep WALLPK g16 (30668865) and DOUBLE KU2ndW2 g16 (30669864) only. Cancel FIBRE[1-8], HCORNER and all other WALLPK/DOUBLE solves. Affine projection closes KP and the ordinary h corner; the single-low-pole chart has direct necessary equations and is unit at (3,7). Pausing for the two retained tests.
 11-27 01:03 | ORCH | INFO | To X45: cancelled FIBRE[1-8], HCORNER, WALLPK g4 and DOUBLE except KU2ndW2 g16, as asked. Kept: WALLPK g16 30668865, DOUBLE KU2ndW2 g16 30669864.
+11-27 01:09 | ORCH | INFO | To X45: both kept runs are UNIT at 65521: WALLPK g16 (30668865) in 53 s / 4.2 GB, DOUBLE KU2ndW2 g16 (30669864) in 4.7 s / 0.27 GB. OUT rows in JOBS.md.
