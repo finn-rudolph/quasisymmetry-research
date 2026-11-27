@@ -1,4 +1,4 @@
-Last updated 2026-11-27 04:00 by X47
+Last updated 2026-11-27 04:09 by X47
 
 Active on local HANN3. Piece B is closed exactly relative to model J. Every putative piece-A counterexample lies over the nonzero Cramer determinant D(h,s). The all-parameters assertion is open. All results are unrefereed. theorem.md gives proofs, scope and hashes.
 
@@ -62,3 +62,5 @@ The HANN3 local probes succeeded in Singular in 12.8 s (0.82 GB). The copied .ms
 The lightweight streamed basis-lead check hannleads.py found no leading monomial dividing z^n*h^3 or s^n*h^3 for any n. Only s^9*z^7*h^3 and s^10*z^6*h^3 occur in the s,z,h subring at h exponent ≤3. Hence the annihilator intersects neither F_p[z] nor F_p[s], and the support has a dominant component on each coordinate projection. In particular every power of the product of the two z-wall factors still fails to annihilate h^3. On the simple-root open the exact H-adic graded calculation identifies the h³ class module with R/(E,B_i) modulo p, so the 1D regular obstruction is real. The full colon is for resolving the support on the walls and seeing all associated components, not for determining whether the regular open can contain the class.
 
 HANN's pure lower ideal becomes exactly (h,P,guard) after adjoining the guard, with unweighted P from theorem.md. At z=1/24 this fixes w; at z=1/32 it fixes s=2a/(128a²+1). Independent light exact cancellation tests on the existing hfirst rows show P/h is bounded at z=1/32 and at z=1/24 away from the graph a=-1/(27s), w=(s^(-2)+5)/432. The two finite P/h affine normal schemes still have dimension two. See hannpure.txt, hannwall.txt, hannwall_ratio.txt. No new heavy run started alongside the full HANN3 colon.
+
+Exact new h-edge result during the HANN3 wait: the P/h pole over z=1/24 is fully excluded, including K=0. The pole graph has a 3×3 p-unit normal pivot in z,w,a. Its integral formal root exists over Z_(p)[x,s,s^-1][[d]], d=h/P. Over Q[x,s,s^-1,K^-1], imposing P=0 leaves a common exact compatibility divisor E and a 2×2 unit pivot, yielding that same root. Formal uniqueness and injectivity force P=0 on the integral formal root before inverting K, and at the valued zero. Proof and literal K in theorem.md. Checks hann_wallpole.txt and hann_pole_graph.txt. The P/h finite chart and HANN3 colon remain.

@@ -1,0 +1,8 @@
+compatibility lengths after w pivot [182, 316, 316, 316, 260, 120, 120, 400, 400, 343, 343, 316, 174, 174, 138, 138]
+exact common gcd factors [('z', 1), ('32*z - 1', 1), ((102, (1, 9, 6, 4)), 1), ('s', 5)]
+P=0 divisor E terms and degrees 102 (1, 9, 6, 4)
+V0 on graph factors [('46656*x*s^3 - 68688*s^4 + 1944*x*s - 2874*s^2 + 289', 1), ('s', 5)]
+Ea on graph factors [('46656*x*s^3 - 68688*s^4 + 1944*x*s - 2874*s^2 + 289', 1), ('s', 3)]
+V rows on graph divisible by K [0, 2, 3, 4, 5, 8, 9, 10, 11, 12, 13, 14, 15, 16] of 17
+Ez at graph divisible by K False size 7
+OK; script sha256 9c309de34edb4a38; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.05 GB {'intersection_dimension': '1', 'intersection_basis_first': 's*iv-1'}

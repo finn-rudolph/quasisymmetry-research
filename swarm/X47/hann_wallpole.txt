@@ -1,0 +1,7 @@
+source indices in hfirst order for rows vanishing identically on the full pole chart graph [8, 9, 10, 11]
+h-coefficient restrictions, terms [5, 9, 9, 9, 9, 9, 7, 7, 0, 0, 0, 0, 9, 7, 7, 7, 7]
+nonzero exact normal 4x4 minors after stripping s powers 0
+of these, nonzero mod p 0
+smallest exact 3x3 pivot in z,w,a (0, 1, 6) after removing s powers 1/78517370880
+scaled P along pivot root at orders d,d^2 0 0
+quadratic compatibility on graph 0 equations, lengths []

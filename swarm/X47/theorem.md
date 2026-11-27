@@ -1,4 +1,4 @@
-Last updated 2026-11-27 04:00 by X47
+Last updated 2026-11-27 04:09 by X47
 
 # The one-prime cover for piece A
 
@@ -185,3 +185,21 @@ A separate exact valuation argument restricts the pivot walls, including at poin
     a = -1/(27s),    w = (s^(-2)+5)/432,
 
 with x free. This graph is verified by mutual ideal inclusion at 65521. It is the only possible centre on either wall where P/h can have a pole. When P/h is integral, the 17 affine normal equations U_i(0)(P/h)+V_i(0)=0 at either residue value, with P=0, still leave dimension-two schemes (hannwall_ratio.txt). These are necessary conditions. The new charts do not decide the remaining strict h-edge.
+
+## Excluding the pole of P/h on the strict h-edge
+
+The graph just identified at z=1/24 can also be excluded for v(P)<v(h). Work over the completed valuation ring. Put d=h/P, so v(d)>0 and d≠0. Write the exact seventeen first normal rows as F_i=P U_i+h V_i(h). The three variables z,w,a reduce to the graph with z₀=1/24, w₀=(s^(-2)+5)/432, a₀=−1/(27s) at the actual x,s. Dividing by the nonzero P gives the polynomial equations
+
+    G_i = U_i + d V_i(dP) = 0.
+
+Let L₀=Z_(65521)[x,s,s^(-1)]. Every U_i vanishes at the exact graph over L₀. For rows 0,1,6 of hfirst.pkl, the Jacobian of U in z,w,a on that graph has determinant a p-unit times a Laurent monomial in s (hann_wallpole.txt). Hence these three G_i have a unique formal root through the graph in L₀[[d]], found by solving with that constant normal matrix at each degree.
+
+To identify this root, impose P=0 provisionally. Near the graph, w is eliminated by its unit coefficient 8s(1−32z). Write Ũ_i,Ṽ_i for U_i and V_i(0) after that substitution and clearing powers of this unit. hann_pole_graph.py calculates their compatibility polynomials Ũ_i Ṽ_0−Ũ_0 Ṽ_i. All are divisible over Q by the same 102-term polynomial E after discarding unit powers. Over Q[x,s,s^(-1)] the restrictions of E and Ũ_0 to (z₀,a₀) vanish. The derivative of Ũ_0 in z is a p-unit times a power of s and its a derivative is zero there. Both E_a and the restricted Ṽ_0 are p-unit multiples of a power of s times
+
+    K = 46656 x s³ − 68688 s⁴ + 1944 x s − 2874 s² + 289.
+
+Consequently, after inverting K in Q[x,s,s^(-1)], the two equations E=0 and Ũ_0+dṼ_0=0 have a formal solution z(d),a(d) through (z₀,a₀). Adjoin w by P=0. Since Ṽ_0 is a unit, all the compatibility polynomials then imply Ũ_i+dṼ_i=0 for every i. Here h=dP=0, so these are exactly the restrictions of the G_i. The formal solution with P identically zero therefore agrees with the unique root of the three original pivots over the localized coefficient ring.
+
+The natural map from L₀[[d]] to Q[x,s,s^(-1),K^(-1)][[d]] is injective. Thus P evaluated on the original formal root is identically zero already over L₀. This lets us specialize x,s without inverting K, including on its residue zero locus. At any actual valued zero, the formal root can be evaluated since d is small and s is a unit. The three equations have unit Jacobian at the common residue, so the actual zero and the evaluated formal root agree by the polynomial difference identity with invertible normal matrix. It follows that P=0, contradicting the pole-chart assumption.
+
+Together with the unit U₀ at z≠1/24 and the first wall tests, this proves P/h is integral on the whole bounded finite h-edge. The exact computation uses the existing first normal rows and the formal uniqueness argument. It rules out another pole chart rather than the finite P/h chart. The latter retains the regular obstruction curve and the two dimension-two affine normal schemes stated above.
