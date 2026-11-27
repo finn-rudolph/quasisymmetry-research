@@ -1,0 +1,4 @@
+== ni3 k8 (M93 vertex chart unit, 3 parameters t,u,v; sha256 3f23a7a6): python -m qslib.calibrate swarm/M105/scratch/m93/unit3_w21322_ni3_k8.ms --par t,u,v --linalg 2 --cap 3.5 --timeout 900 (SW_MEM_GB=5; started 11-26 20:59)
+swarm/M105/scratch/m93/unit3_w21322_ni3_k8.ms: sha256 3f23a7a63d59a94e5b7e35ef169be4d814b3f86e1459c6d0a28f04c0cb972b1a
+unknowns (weight as written) s1v:3 nr2:2 nr3:4 ni2:3 tau:1; parameters ['t', 'u', 'v']; guards zg (row 52, weight 1); median unknown weight 3; lambda* = 2 (K = 2)
+settings: -g 2, -l 2, -m none, 4 threads, timeout 900 s, cap 3.5 GB, slack 3 (min 60 s); guard weights 1,4 at scale 1

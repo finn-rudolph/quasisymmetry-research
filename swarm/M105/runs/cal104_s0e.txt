@@ -3,3 +3,11 @@ unitedge_s0_k8.ms: 54 equations, prime 65521; unknowns (weight read off) s1v:3 n
 lambda* = 1 (1), set by equation(s) [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51]; lambda_c distribution ['0', '1']; K = ceil(lambda*) = 1
 guard row 52: guard degree 1, unknown degree 0 (as written), parameter degree 2, 2 terms
 L0 (t, u) = (62912 + 1281 t, 57139 + 12968 t): 54 equations, lambda* = 1
+  L0  k=1  g=1   unfinished wall   694.8  cpu    2385   3.56 GB  deg 30   zero 36912   rounds 735
+stage 1: scale(s) [1] (CPU summed over lines: {1: None})
+  L0  k=1  g=4   unfinished wall  1058.8  cpu    2884   3.57 GB  deg 35   zero 30087   rounds 2232
+summary (CPU s summed over 1 line(s); "-" = unfinished on some line):
+  k=1  g=1  -
+  k=1  g=4  -
+PICK: none (no variant finished on every line)
+rc=3 ended 11-26 20:57

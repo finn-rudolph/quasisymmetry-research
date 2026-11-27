@@ -1,0 +1,18 @@
+start 11-26 20:51:52
+family                  cases  checks  failures
+Bezout                      6      80         0
+fat point                   3      52         0
+over Q                      3      31         0
+parser pins                41      82         0
+pipeline (M52)              2      16         0
+pipeline (M61)              5      44         0
+pipeline (pcross)           4      43         0
+planted point               8     175         0
+planted points              6     134         0
+positive dim.               3      43         0
+unit                        6      79         0
+msolve runs: ref 224 (90 s), test 219 (71 s); wall 126 s
+RESULT: PASS (779 checks, 0 failures)
+PASS-RECORD {"build":"msolve-master-ws","cases":46,"checks":779,"commit":"0ae16f24d3c6ef2457448e39f2de33a5ac1d6b72","cpu":"13th Gen Intel(R) Core(TM) i9-13900H","cpu_type":"v3","date":"2026-11-26 20:53","fingerprint":"a67c0a6b30a68b9bc6cc97d1456d94ce9cae5be8b7de9bf5ac82b4c5f28692bc","host":"fedora","libs":{"libflint.so.22":"7d1cf5c296cfa604d88acf5f44d18cc65c05a4dcb69d1746e647b5ca037fa9dc","libgmp.so.10":"47e2550d2f19c8c87886d82db6ed4896db9342e3f26f6d992911c4f037b6ef5d","libmpfr.so.6":"d9cd83626df4c3962e5ade80d901763a1952ef43a26a0403a28e6cbf27decfb2","libneogb.so.4":"a8904953f61d0a07bab41677219a81dcbb17043e65dc0fa900c5e52cc004fa5a"},"path":"~/opt/msolve-master-ws/bin/msolve","ref":{"fingerprint":"f244ddba813f4f5abe814efcfa468da8507c3dbd8f9ede2ea92485d045ac612e","path":"/usr/bin/msolve","sha256":"d46d1e03f9dd7f7b738dd0018151469675536e8b0a4518297b39a1704daa4759"},"result":"PASS","runs":219,"seconds":125.6,"sha256":"fec8226fa97713dd88236adaf208a404ba18e154aff1a9b5efba665c087a0ce3","suite":"36d8fe8b0645fb82","version":"0.11.0+dev"}
+rc=0
+end 11-26 20:53:59

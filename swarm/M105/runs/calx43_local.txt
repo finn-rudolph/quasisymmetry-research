@@ -1,0 +1,35 @@
+start 11-26 20:54:22
+GEN plane.ms sha256 ea0af13d576a0cef7b3d45c76e592291fc5cec2cf07b23466c08ef03d0d45fbf OK
+Z2 J 2 theta T localize ['U', 'Y'] Z2_cert_g1.ms 1ba1ec8fc3d102277fb835888dd71e24f9b21cbadffe11cbf9e0e5db53b17d65
+Z2P J 2 theta T*U*Y localize ['T', 'U', 'Y'] Z2P_cert_g1.ms 0849528f81bf3f328753a2e829fa6f15e3dcfc59f4d6cfb1ae1d97239575a90d
+vtP J 2 theta T*W localize ['T', 'W'] vtP_cert_g1.ms 8006948f400cb8e75b5ee1ada3b3df78627a95ce3acb4c2f64eeb13593929414
+nr2wt J 5 theta tau localize [] nr2wt_cert_g1.ms caec7064ab592221a17131ea830f84f0cf0e476d33a3b5bf06cf8eb895a38b88
+nr3wt J 6 theta tau localize [] nr3wt_cert_g1.ms 8fa981e1904a47ea445dcf69093f01c4cda685745a843e34b68ebce49d8467c1
+a2vwt J 5 theta tau localize ['yn2'] a2vwt_cert_g1.ms e01dcf1e305ee11409638619c3f2750ad1e83fc76b489b564362c29d38f21f56
+GEN Z2_cert_g1.ms sha256 1ba1ec8fc3d102277fb835888dd71e24f9b21cbadffe11cbf9e0e5db53b17d65 OK
+GEN Z2P_cert_g1.ms sha256 0849528f81bf3f328753a2e829fa6f15e3dcfc59f4d6cfb1ae1d97239575a90d OK
+GEN vtP_cert_g1.ms sha256 8006948f400cb8e75b5ee1ada3b3df78627a95ce3acb4c2f64eeb13593929414 OK
+GEN nr2wt_cert_g1.ms sha256 caec7064ab592221a17131ea830f84f0cf0e476d33a3b5bf06cf8eb895a38b88 OK
+GEN nr3wt_cert_g1.ms sha256 8fa981e1904a47ea445dcf69093f01c4cda685745a843e34b68ebce49d8467c1 OK
+GEN a2vwt_cert_g1.ms sha256 e01dcf1e305ee11409638619c3f2750ad1e83fc76b489b564362c29d38f21f56 OK
+rc=0
+end 11-26 20:54:37
+start 11-26 20:54:46
+GEN plane.ms sha256 ea0af13d576a0cef7b3d45c76e592291fc5cec2cf07b23466c08ef03d0d45fbf OK
+Bs J 2 theta n localize [] Bs_cert_g1.ms 137178764f833780fd770163f4bc97ca0747f9a7cae0b83988d1ea8790a8c3bf
+GEN Bs_cert_g1.ms sha256 137178764f833780fd770163f4bc97ca0747f9a7cae0b83988d1ea8790a8c3bf OK
+== Bs 11-26 20:54:47: -B -m qslib.calibrate /home/d92/Code/mhd/swarm/M105/scratch/calx43_local/in/Bs_cert_g1.ms --par h0,g0 --mode g2 --linalg 2 --pairs 0 --threads 4 --cap 3.0 --timeout 300.0 --seed 104 --out /home/d92/Code/mhd/swarm/M105/scratch/calx43_local/Bs --json /home/d92/Code/mhd/swarm/M105/scratch/calx43_local/Bs/cal.json --tag Bs
+/home/d92/Code/mhd/swarm/M105/scratch/calx43_local/in/Bs_cert_g1.ms: sha256 137178764f833780fd770163f4bc97ca0747f9a7cae0b83988d1ea8790a8c3bf
+unknowns (weight as written) a2:1 a3:1 sig:1 m:1 n:1; parameters ['h0', 'g0']; guards zg (row 24, weight 1); median unknown weight 1; lambda* = 3 (K = 3)
+settings: -g 2, -l 2, -m none, 4 threads, timeout 300 s, cap 3.0 GB, slack 3 (min 60 s); guard weights 1,4 at scale 1
+L0 (h0, g0) = (62912 + 1281 t, 57139 + 12968 t): 25 equations, 7 variables
+  L0  k=1  g=1   BASIS      wall    78.7  cpu    126.1    1.33 GB  deg 26  zero 7462    rounds 129    largest 847554 x 851992 (deg 26)
+  L0  k=1  g=4   BASIS      wall    42.4  cpu     60.8    0.49 GB  deg 24  zero 18112   rounds 282    largest 78372 x 81156 (deg 24)
+summary (CPU s summed over 1 line(s); '-' = unfinished on some line; largest matrix over the lines):
+  k=1  g=1        126.1   largest 7.22e+11
+  k=1  g=4         60.8   largest 6.36e+09
+VERDICT: WEIGHTED g = 4: 2.07x less CPU than g = 1
+(a line gives the sign, not the size: K70; 122 s in all; files in /home/d92/Code/mhd/swarm/M105/scratch/calx43_local/Bs)
+== Bs rc=0 11-26 20:56:50
+rc=0
+end 11-26 20:56:50
