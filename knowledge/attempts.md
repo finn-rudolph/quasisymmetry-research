@@ -1,4 +1,4 @@
-Last updated 2026-11-27 16:22 by the referee of X56 (Claude Opus 5.5)
+Last updated 2026-11-27 16:40 by the knowledge cleanup agent of round 11's close (Claude Opus 5.5): (AX)(i) statement and closing paragraph; superseded links; K93 pointers
 
 # Knowledge base: ledger of attempts per open statement
 
@@ -16,15 +16,17 @@ Append a line per new attempt; rewrite a line when its outcome changes.
 
 ## (AX)(i) for all (h0, g0, s0), stage 10: the bottleneck of Theorem 1
 
-Statement: no invariant stage-10 jet with s0 != 0 ([[73f54d5f|(AX)(i)]], [[8fed9423|Q2. Proof of (AX)]]). Proved:
-one point p0 = (1, -2, 3/2) over Q (M43) and generic validity (outside a non-explicit proper closed Z; M42-M50).
-Open: all parameters, the guard locus h0 = 0, anything over Q beyond p0. Theorem 1 needs (i) only at some finite
-stage at each parameter point ([[f785685f|(AX)(i) at finite stages]], [[c288533e|Theorem 1]]; X40
-REVIEW verdict 13): stage-11 and stage-12 results count, and stages combine across regions. It needs (i) only on
-D_ell = {g0 s0 != 0, g0 (g0 - 4h0 + 4s0) > 0} ([[6394de0d|Scope of (AX) in Theorem 1: the elliptic region D_ell
-(M65)]]): not on the hyperbolic region nor on the plane v = 0, which holds p0. Every failure lies over the container
-pi(E_T(R)) ([[dd5bb762|Support of (AX)(i) at stage 10 is E_T (M40 Theorem 2)]]), so Theorem 1 holds with (i) replaced
-by that explicit set ([[30948700|Theorem 1, container form: (AX)(i) replaced by pi(E_T(R))]]).
+Statement: no invariant stage-10 jet with s0 != 0 ([[73f54d5f|(AX)(i)]], [[8fed9423|Q2. Proof of (AX)]]). Proved: one
+point p0 = (1, -2, 3/2) over Q (M43) and generic validity (outside a non-explicit proper closed Z; M42-M50). Mod p:
+stage 11 holds on all of g0 s0 != 0 at 65521 and 65519 ([[0ff527cf|(AX)(i) at stage 11 on h0 g0 s0 != 0 (M88)]],
+[[d8c90967|(AX)(i) at stage 11 on the plane h0 = 0 (M88 referee, confirmed)]], CLAIM). Open: anything over Q beyond p0
+(the one-prime lift: X45, X48, X51 below). Theorem 1 needs (i) only at some finite stage at each parameter point
+([[f785685f|(AX)(i) at finite stages]], [[c288533e|Theorem 1]]; X40 REVIEW verdict 13): stage-11 and stage-12 results
+count, and stages combine across regions. It needs (i) only on D_ell = {g0 s0 != 0, g0 (g0 - 4h0 + 4s0) > 0}
+([[6394de0d|Scope of (AX) in Theorem 1: the elliptic region D_ell (M65)]]): not on the hyperbolic region nor on the
+plane v = 0, which holds p0. Every failure lies over the container pi(E_T(R)) ([[dd5bb762|Support of (AX)(i) at stage 10
+is E_T (M40 Theorem 2)]]), so Theorem 1 holds with (i) replaced by that explicit set ([[30948700|Theorem 1, container
+form: (AX)(i) replaced by pi(E_T(R))]]).
 
 - M25, M27 (rounds 4-5): (i) on 34 slices (30 + 4; CLAIM mod p). referee_round3 M27.
 - M25 AX, M27 AXP1, AXm2h (submitted rounds 4-5, ran in round 7): unsplit symbolic Gröbner runs (M25's line variables;
@@ -124,11 +126,12 @@ by that explicit set ([[30948700|Theorem 1, container form: (AX)(i) replaced by 
   `swarm/M67/REVIEW.md`.
 - M68 (round 10 prior-art check; no lane): the geometry of the stage-9 cover (monodromy, branch and escape loci) as a
   way to split (i) or to locate Z. Stopped: answered by the first test: the monodromy group is S_536
-  ([[13abce5a|Monodromy of the stage-9 cover of (AX)(i) is S_536 (M68)]], partial: exact given the generic degree
-  536, whose upper bound is CLAIM; X54 REVIEW verdict 2), so nothing splits; U8's degenerate fibres are the escape cone D (degree about 184 on a line, six rational planes) plus a
-  branch locus B (CLAIM, census at 43, 47); the odd degeneracy H is not in the ramification locus (18 points mod 53);
-  Z's container is E_T ([[dd5bb762|Support of (AX)(i) at stage 10 is E_T (M40 Theorem 2)]]), not a locus of the
-  cover. Scope: CORE10's stage-9 cover; samples at six primes. K54; `swarm/M68/PRIOR_ART.md`, `swarm/M68/REVIEW.md`.
+  ([[13abce5a|Monodromy of the stage-9 cover of (AX)(i) is S_536 (M68)]], partial: exact given the generic degree 536,
+  whose upper bound is CLAIM; X54 REVIEW verdict 2), so nothing splits; U8's degenerate fibres are the escape cone D
+  (degree about 184 on a line, six rational planes) plus a branch locus B (CLAIM, census at 43, 47); the odd degeneracy
+  H is not in the ramification locus (18 points mod 53); Z's container is E_T ([[dd5bb762|Support of (AX)(i) at stage 10
+  is E_T (M40 Theorem 2)]]), not a locus of the cover. Scope: CORE10's stage-9 cover; samples at six primes. K54;
+  `swarm/M68/PRIOR_ART.md`, `swarm/M68/REVIEW.md`.
 - X54 (round 11, Astra/Codex; review of the computational inferences, the user's request; toys only): the premise
   "generic degree 536" of the stage-9 cover. Stopped: the degree upper bound over Q(h0, g0, s0) is on record nowhere
   (M31's slices are mod 65521; M42 named the lemma and left it; M43's (b9) unproved); every specialisation gives
@@ -294,17 +297,18 @@ by that explicit set ([[30948700|Theorem 1, container form: (AX)(i) replaced by 
   symmetric. Generic points of h0 = 0 carry no crossing jet. Stage >= 10: Lemma K is silent, and the question is
   vacuous for (i) until a point of Z. Scope: stage 9, g0 != 0, sample points mod p. K72; `swarm/M95/PRIOR_ART.md`,
   `swarm/M95/REVIEW.md`.
-- M94 (round 11, Fable; exploration; I56, U28): the edge g -> 0 of E_T(R) on Route B, after M81's "rows small near
-  g = 0". Outcome: the smallness is CORE10's factor g h^a s^b ([[9c93afb9|CORE10's rows carry the factor g h^a s^b
-  (M94)]], CLAIM mod p); the stage-9 jet escapes only along the shear chain ([[68342c39|Shear chain of M40's stage-9
-  model at g = 0 (M94)]], exact; [[0d44ccda|Escape of the stage-9 jet at the wall g = 0 (M94 Lemma L, Proposition
-  P)]], proved in outline under (N)); the ends are real (AX0) stage-9 jets or 14-of-15 points, F1..F4 finite at both,
-  F5 polar at the second ([[b5b9aa4b|E_T(R) at the wall g = 0: two kinds of ends (M94)]], numerical); two real
-  (AX0) stage-9 jets with s != 0 certified ([[6aa2ca0d|(AX0)(i) fails at stage 9 (exceptional curve)]]). Stopped:
-  explanation done; no ideal-level run (the flat limit at g0 = 0 needs a re-elimination keeping e5_1, e6_2, e7_1).
-  Scope: M81/ARCS half-arcs with bounded kernel-form point (49 resolved), not E_T(R) as a whole; s, h -> 0 not done.
-  Open: Z_0 (F1..F4 on (AX0)'s stage-9 jets; R11 I82), chain chart (I83), s -> 0 (I84). K91; `swarm/M94/result.md`,
-  `swarm/M94/REVIEW.md`.
+- M94 (round 11, Fable; exploration; I56, U28): the edge g -> 0 of E_T(R) on Route B, after M81's "rows small near g =
+  0". Outcome: the smallness is CORE10's factor g h^a s^b ([[9c93afb9|CORE10's rows carry the factor g h^a s^b (M94)]],
+  CLAIM mod p); the stage-9 jet escapes only along the shear chain ([[68342c39|Shear chain of M40's stage-9 model at g =
+  0 (M94)]], exact; [[0d44ccda|Escape of the stage-9 jet at the wall g = 0 (M94 Lemma L, Proposition P)]], proved in
+  outline under (N); restated with (N) automatic where h s kappa_6 != 0 as [[ec538089|Escape of the stage-9 jet at the
+  wall g = 0, (N) automatic on h s kappa_6 != 0 (M94, X52)]], ACCEPTED); the ends are real (AX0) stage-9 jets or
+  14-of-15 points, F1..F4 finite at both, F5 polar at the second ([[b5b9aa4b|E_T(R) at the wall g = 0: two kinds of ends
+  (M94)]], numerical); two real (AX0) stage-9 jets with s != 0 certified ([[6aa2ca0d|(AX0)(i) fails at stage 9
+  (exceptional curve)]]). Stopped: explanation done; no ideal-level run (the flat limit at g0 = 0 needs a re-elimination
+  keeping e5_1, e6_2, e7_1). Scope: M81/ARCS half-arcs with bounded kernel-form point (49 resolved), not E_T(R) as a
+  whole; s, h -> 0 not done. Open: Z_0 (F1..F4 on (AX0)'s stage-9 jets; R11 I82), chain chart (I83), s -> 0 (I84). K91;
+  `swarm/M94/result.md`, `swarm/M94/REVIEW.md`.
 - M96 (round 11, Fable; exploration; U2 with U5): why stage 10 is empty, as identities among the five stage-10
   functions. Outcome: the re-centring identity read on the left kernel of C is one identity S v = L F with F1..F4 only
   ([[6cde18ab|Stratified Cramer rule at invariant stage-9 jets (M96)]], [[75e0c575|Odd system at invariant stage-9
@@ -320,14 +324,15 @@ by that explicit set ([[30948700|Theorem 1, container form: (AX)(i) replaced by 
   (M99)]], numerical, two routes). So the edge reduces to Z_0 (I82) where rho != 0 (heuristic). Stopped: answered
   numerically; why one row (U35, lane M97), rho's closed form, {rho = 0} and the pole-3 end open. Scope: eight
   half-arcs of M81/ARCS, not E_T(R) as a whole. K91; `swarm/M99/PRIOR_ART.md`, `REVIEW.md`.
-- M97 (round 11, Opus; target lane; I82, U35): Z_0, the edge g -> 0 of (i) for bounded low jets. Outcome: Z_0 mod
-  65521 and 65519 ([[98b7cf3a|Z_0: F1..F4 have no common zero on (AX0)'s stage-9 jets with h s kappa_6 != 0 (M97)]],
-  CLAIM; weighted x2 planes on the cluster, K70), no (AX0) jet on h = 0, U35 as identities mod p ([[13108f34|The shear
-  chain on the stage-10 rows: O(g^2) on the rows of F1..F4, 3600 g P5 on x^3 y^2 z (M97)]]), and the reduction as an
-  implication ([[319e2825|Z_0 excludes near-failures of (i) at the wall g = 0 with bounded low jet and h s kappa_6 P5
-  != 0 (M94, M97)]], accepted in outline). Stopped: deliverable met. Scope: bounded levels 3-5, h* s* kappa_6* P5* !=
-  0, under Proposition P's (N); open: kappa_6 -> 0 ends (real ones likely), P5 = 0 on S0, unbounded low jets with
-  class 3, the corners, Q (R11 I82). `swarm/M97/result.md`, `swarm/M97/REVIEW.md`.
+- M97 (round 11, Opus; target lane; I82, U35): Z_0, the edge g -> 0 of (i) for bounded low jets. Outcome: Z_0 mod 65521
+  and 65519 ([[98b7cf3a|Z_0: F1..F4 have no common zero on (AX0)'s stage-9 jets with h s kappa_6 != 0 (M97)]], CLAIM;
+  weighted x2 planes on the cluster, K70), no (AX0) jet on h = 0, U35 as identities mod p ([[13108f34|The shear chain on
+  the stage-10 rows: O(g^2) on the rows of F1..F4, 3600 g P5 on x^3 y^2 z (M97)]]), and the reduction as an implication
+  ([[319e2825|Z_0 excludes near-failures of (i) at the wall g = 0 with bounded low jet and h s kappa_6 P5 != 0 (M94,
+  M97)]], accepted in outline; restated without (N) as [[bb37a100|Z_0 excludes near-failures of (i) at the wall g = 0 on
+  h s kappa_6 P5 != 0, without (N) (M94, M97)]], ACCEPTED, X51's referee). Stopped: deliverable met. Scope: bounded
+  levels 3-5, h* s* kappa_6* P5* != 0, under Proposition P's (N); open: kappa_6 -> 0 ends (real ones likely), P5 = 0 on
+  S0, unbounded low jets with class 3, the corners, Q (R11 I82). `swarm/M97/result.md`, `swarm/M97/REVIEW.md`.
 - M102 (round 11 prior-art check, no lane; the user, 26 Nov): I86, whether the denominators of (i)'s fixed-support
   certificates (X38, M69; degree about 1600 per direction) contain the norm of det S, the equation of pi(H). Outcome:
   no. X38's three sections share only linear forms and an order artefact on six lines at two primes, so the norm
@@ -357,16 +362,16 @@ by that explicit set ([[30948700|Theorem 1, container form: (AX)(i) replaced by 
   cluster-result checked). Stopped: deliverables met. Scope: stage 11, 65521 / 65519, h0 g0 s0 != 0 (g0 = 0, s0 = 0
   lie outside (i)); not over Q, one exporter. Price per direction: K63. `swarm/M88/result.md`, `REVIEW.md`.
 - X42 (round 11 prior-art check, no lane; the user, 26 Nov): E_T as a route to characteristic 0 (the orchestrator's
-  question): E_T's ideal mod p under calibrated weights, cut by two of (i)'s three functions on E_T to a finite set,
-  the third non-zero there, lifted to Q. Stopped: walled at step 1 by degree (a plane section has > 10^4 points,
-  902f1626; a weighting never shrinks a zero-dimensional ideal, in solve mode it multiplies it, K70); mis-posed at
-  step 2 (on a curve two functions have no common zero in general; their emptiness on E_T is
-  [[09dced9c|F1..F4 have no common zero on the stage-9 cover (M67)]], which needs no E_T); step 4's ends of
-  plane-section size (at h = ∞ >= 10219 with multiplicity, exact; distinct ends heuristic), as families M93's edges.
-  E_T's conditions lie in the radical of (i)'s ideal on h g s != 0 (2755f7f2), so no (i) computation needs E_T as
-  input. Weighted E_T line unfinished at 2.6 GB (seven weightings) and 4.5 GB (three). Scope: M70's kernel form on
-  the s-line (3, 7, t) mod 65521, one engine; the planes argued, not run. Left: R11 I98 (p-adic reading of 319e2825
-  at M93's g0-edge, conditional). K63; `swarm/X42/PRIOR_ART.md`, `REVIEW.md`.
+  question): E_T's ideal mod p under calibrated weights, cut by two of (i)'s three functions on E_T to a finite set, the
+  third non-zero there, lifted to Q. Stopped: walled at step 1 by degree (a plane section has > 10^4 points, 902f1626; a
+  weighting never shrinks a zero-dimensional ideal, in solve mode it multiplies it, K70); mis-posed at step 2 (on a
+  curve two functions have no common zero in general; their emptiness on E_T is [[09dced9c|F1..F4 have no common zero on
+  the stage-9 cover (M67)]], which needs no E_T); step 4's ends of plane-section size (at h = ∞ >= 10219 with
+  multiplicity, exact; distinct ends heuristic), as families M93's edges. E_T's conditions lie in the radical of (i)'s
+  ideal on h g s != 0 (2755f7f2), so no (i) computation needs E_T as input. Weighted E_T line unfinished at 2.6 GB
+  (seven weightings) and 4.5 GB (three). Scope: M70's kernel form on the s-line (3, 7, t) mod 65521, one engine; the
+  planes argued, not run. Left: R11 I98 (p-adic reading of 319e2825, now bb37a100, at M93's g0-edge, conditional). K63;
+  `swarm/X42/PRIOR_ART.md`, `REVIEW.md`.
 - M105 (round 11, Opus; target lane, infrastructure; the user, 26 Nov: guard weights by default): the guard-weight
   line check for M93's gate units of the three-parameter lift (and X43's PLANEBOUND units), with a library tool
   ([[4a7cd524|qslib.weights and qslib.calibrate (Kummer re-weighting, guard weights, line restriction, the line
@@ -382,32 +387,33 @@ by that explicit set ([[30948700|Theorem 1, container form: (AX)(i) replaced by 
   implication); residue units at 65521 for kappa_6 a unit (WALLPK), kappa_6 in m with W2 a unit (KU, KP) and the
   ordinary h-corner ([[1adf35ab|X45's residue systems at the g0-edge have no point mod 65521 (R1 with W2 != 0, R2,
   ordinary h-corner)]], CLAIM); so bounded-low counterexamples with h s units have kappa_6, W2 in m; the h0-edge with
-  integral raw coordinates reduces to d8c90967 ([[20033f92|The integral part of W11ALL's h0-edge above 65521 reduces
-  to the plane h0 = 0 (X45)]]). Stopped: stop criterion met. Open: kappa_6 = W2 = 0 (a residue family e3_3 = 0,
-  e4_4 = h^3 s, so no residue unit closes it; R11 I105), the single e5_1 pole (a finite test, unfinished; I104), core
-  poles, the h-corner's exceptional loci, s0 in m, parameter infinity; FIBRE (branch count) out of memory at 58 GB.
-  Scope: one prime, M40's coordinates (not M93's M60-core charts). K84, K45; `swarm/X45/result.md`, `REVIEW.md`.
-- X48 (round 11, Astra/Codex; structural; R11 I105, I104): X45's two residual strata of the g0-edge at 65521, one
-  order past the residue. Outcome: kappa_6 = W2 = 0 closed by an exact residue graph, an exact first-order identity
-  and order-two obstructions mod p (Z2PLANE 51 GB; walls, rank divisor, K0 by a common linear row and a binary pencil,
-  its 16 zeros over h^2 = -1 by a twice-normalized Hensel chart; vertical graphs by transverse tests); the single
-  e5_1 pole by the full residue system Sigma (a plane unit in 18 s, which also covers the zero amplitude)
-  ([[00f9e6e1|The strata I105 and I104 of W11ALL's g0-edge above 65521 are empty (X48)]], ACCEPTED as an implication;
-  its tests [[d5eeb896|X48's residue tests at the g0-edge have no point mod 65521 (I105 strata, I104's Sigma)]],
-  CLAIM). Stopped: stop criterion met; the direct A1 wall plane out of memory at 64 GB (closed after the sign descent
-  u = h^2). Open: core poles, kappa_6 in m with a pole, the h-corner's exceptional loci, s0 in m, parameter infinity
-  (R11 I108). Scope: one prime, M40's coordinates. K84; `swarm/X48/result.md`, `REVIEW.md`.
-- X51 (round 11, Astra/Codex; structural; R11 I108): the rest of W11ALL's g0-edge at 65521 and its transfer into
-  M93's lift. Outcome: an exact triangular map between M60's and M40's cores ([[734d261f|Triangular dictionary between
-  M60's core and M40's EC9 core (X51)]]), so M93's finite g0-edge is M40's "h, s units, core integral"; its last
-  stratum A (kappa_6 in m with an e5_1 pole) closed in the integral pole chart t = 1/e5_1, Z = g e5_1 by residue units
-  and X48's graph tests rerun on F ([[420abca6|The stratum A and M93's finite g0-edge of W11ALL above 65521 are empty
-  (X51)]], ACCEPTED as an implication; its tests [[c4cdbab1|X51's pole-chart tests at the g0-edge have no point mod
-  65521 (stratum A)]], CLAIM; all local, under 25 s each); C1 closed except its rank-13 locus e3_0 = e3_2 = e3_3 = 0
-  (residue units, CLAIM, not in the graph). Stopped: stop criterion met; the unrestricted C1 residue solve SIGSEGV at
-  1.8 GB (not needed). Open: core poles (B, C2b, with x-infinity), C1's rank-13 locus (F4's slope 7680 s l - 1440 s g
-  against h T), C2a, s0 in m, parameter infinity; D3 priced them (no leading-order exclusion at the samples). Scope:
-  one prime. K84, K57; `swarm/X51/result.md`, `REVIEW.md`.
+  integral raw coordinates reduces to d8c90967 ([[20033f92|The integral part of W11ALL's h0-edge above 65521 reduces to
+  the plane h0 = 0 (X45)]]). Stopped: stop criterion met. Left to X48: kappa_6 = W2 = 0 (a residue family e3_3 = 0, e4_4
+  = h^3 s, so no residue unit closes it; R11 I105) and the single e5_1 pole (I104); FIBRE (branch count) out of memory
+  at 58 GB. Scope: one prime, M40's coordinates (not M93's M60-core charts). K93, K45; `swarm/X45/result.md`,
+  `REVIEW.md`.
+- X48 (round 11, Astra/Codex; structural; R11 I105, I104): X45's two residual strata of the g0-edge at 65521, one order
+  past the residue. Outcome: kappa_6 = W2 = 0 closed by an exact residue graph, an exact first-order identity and
+  order-two obstructions mod p (Z2PLANE 51 GB; walls, rank divisor, K0 by a common linear row and a binary pencil, its
+  16 zeros over h^2 = -1 by a twice-normalized Hensel chart; vertical graphs by transverse tests); the single e5_1 pole
+  by the full residue system Sigma (a plane unit in 18 s, which also covers the zero amplitude) ([[00f9e6e1|The strata
+  I105 and I104 of W11ALL's g0-edge above 65521 are empty (X48)]], ACCEPTED as an implication; its tests
+  [[d5eeb896|X48's residue tests at the g0-edge have no point mod 65521 (I105 strata, I104's Sigma)]], CLAIM). Stopped:
+  stop criterion met; the direct A1 wall plane out of memory at 64 GB (closed after the sign descent u = h^2). Left to
+  X51: kappa_6 in m with a pole and the rest (R11 I108). Scope: one prime, M40's coordinates. K93;
+  `swarm/X48/result.md`, `REVIEW.md`.
+- X51 (round 11, Astra/Codex; structural; R11 I108): the rest of W11ALL's g0-edge at 65521 and its transfer into M93's
+  lift. Outcome: an exact triangular map between M60's and M40's cores ([[734d261f|Triangular dictionary between M60's
+  core and M40's EC9 core (X51)]]), so M93's finite g0-edge is M40's "h, s units, core integral"; its last stratum A
+  (kappa_6 in m with an e5_1 pole) closed in the integral pole chart t = 1/e5_1, Z = g e5_1 by residue units and X48's
+  graph tests rerun on F ([[420abca6|The stratum A and M93's finite g0-edge of W11ALL above 65521 are empty (X51)]],
+  ACCEPTED as an implication; its tests [[c4cdbab1|X51's pole-chart tests at the g0-edge have no point mod 65521
+  (stratum A)]], CLAIM; all local, under 25 s each); C1 closed except its rank-13 locus e3_0 = e3_2 = e3_3 = 0 (residue
+  units, CLAIM, not in the graph). Stopped: stop criterion met; the unrestricted C1 residue solve SIGSEGV at 1.8 GB (not
+  needed). Open strata of M93's lift: `missing` of [[0ff527cf|(AX)(i) at stage 11 on h0 g0 s0 != 0 (M88)]] (core poles
+  B, C2b; C1's rank-13 locus, where F4's slope is 7680 s l - 1440 s g against h T; C2a; s0 in m; parameter infinity); D3
+  priced them (no leading-order exclusion at the samples). Scope: one prime. K93, K57; `swarm/X51/result.md`,
+  `REVIEW.md`.
 - X52 (round 11, Astra/Codex; structural review of why stage 10 works, the user's request; no runs): one transfer
   lambda: coker A -> coker C, lambda(o) = S v, behind the stratified Cramer rules, with rank dim coker C - dim coker
   C_8 ([[684e7444|Stage-10 transfer at invariant stage-9 jets: lambda(o) = S v, image ker(Q_9 -> coker C_8) (X52)]],
@@ -440,19 +446,16 @@ by that explicit set ([[30948700|Theorem 1, container form: (AX)(i) replaced by 
 - Not tried: CORE10's split charts or the weighted order on the cluster at stage 10 (M88 decided stage 11); X38's
   certificate route at stage 10; a second exporter on X38's conic (another plane: closed by the user, 22 Nov; over
   F_p(h0): walled, M69); a weighted-F4 line test of core[0..4] + core[5, 6, 8, 9] against the full CORE10 (M67's option,
-  not run; R10 IDEAS I17). Leads in `rounds/R9/IDEAS.md`, tried in round 9 without a route: I1 (X39), I2 (partly), I4
+  not run; R10 IDEAS I17). Ideas of `rounds/R9/IDEAS.md`, tried in round 9 without a route: I1 (X39), I2 (partly), I4
   (X38: one plane at stage 11 mod p), I5 (nothing lighter than the five functions), I20 (X40), I24 (M67: census, no
-  quadruple zero); set aside: I6. Tried in round 10: I3 (X41, partly: the stage-11 local statement near L), I43
-  (answered for the constructed points by X41; M75, partly: the v_s0 = 0 half generic exact, escape reduced; left:
-  I49-I52), I50 (M76: worked, the lines exact), I49 (M76, partly: the chart off a finite set F; M80: worked, F decided,
-  5dcb6653 proved), I42 (M74: no identity), I48 (M77: census, plane on the cluster), I52 (M78: void at generator level),
-  I44 (M79: E_T's sections are far too large for route 1), I56 (M81: stage 10 excludes every certified real point of E_T
-  over h = 1). Open, carried to `rounds/R11/IDEAS.md` with their numbers: I27 (closure at singular fibres), I39 (ET0;
-  I23 merged into it), I56 (E_T(R) in D_ell: a uniform bound, the edges; I45, U15 merged), I67 (one principle behind
-  Lemmas E and R), I71 (b) (a lifted rigid point bounds the container); ledger U2 (U12 merged), U5, U28 (U14, U29
-  merged). Set aside or closed, each with its reason, in `rounds/R10/IDEAS.md`: I17, I18, I25, I26, I28, I29, I40, I58;
-  U3, U10, U11, U17-U20, U23, U24, U26 (I41 answered by M73). New in round 11: I76 (Route C's edges B3 and B2 on the
-  family over h0 = 3, M87's proposal).
+  quadruple zero); set aside: I6. Tried in round 10 (`rounds/R10/IDEAS.md`): I3 (X41, partly), I43 (X41; M75, partly),
+  I50 (M76: worked), I49 (M76, M80: worked, 5dcb6653 proved), I42 (M74: no identity), I48 (M77), I52 (M78: void at
+  generator level), I44 (M79: E_T's sections far too large), I56 (M81: stage 10 excludes every certified real point
+  of E_T over h = 1); set aside or closed there with their reasons: I17, I18, I25, I26, I28, I29, I40, I58; U3, U10,
+  U11, U17-U20, U23, U24, U26. Tried in round 11 (`rounds/R11/IDEAS.md`, each with its verdict): I27 (M95), I39 (M88;
+  ET0 unfinished, made unnecessary by d8c90967), I67 (X50), I82 (M97), I83, I98, I99 (X45), I84, I87 (M101), I85
+  (M103), I86 (M102), I95 (the I95 checker), I97 (X42), I104, I105 (X48), I108 (X51), U2 and U5 (M96), U28 (M94); not
+  launched: I76 (Route C, M87). What stays open is in `rounds/R12/IDEAS.md`.
 
 ## (AX)(ii-a) first target (no stage-10 jet with nr2 != 0), mod p and over Q
 
@@ -651,7 +654,7 @@ Statement: [[ea4faafd|(AX0)(i)]]; [[881d8f5d|Theorem A0]] needs it. (AX0) as M34
   guard corners, parameter poles, mixed jet infinity; partial fans unrefereed. Failed variants: uniform h^3 on the
   strict chart (HSTRICT3: normal form h^3), the h^3 colon (timeouts at 1200 s and 7200 s), HREG4FLAT (466-element
   reconstruction, no candidate at 7936 bits), HWALL2's z = 1/24 input (misguarded by a shadowing loop). All checks
-  rerun by the referee. `swarm/X47/result.md`, `theorem.md`, `swarm/X47/REVIEW.md`.
+  rerun by the referee. K67, K84, K93; `swarm/X47/result.md`, `theorem.md`, `swarm/X47/REVIEW.md`.
 - X49 (round 11, gated structural lane, Astra, R11 I107; brief of its prior-art check; two turns): the lift's open
   strata at 65521. (h, s) corner in M48's raw coordinates: level-8 quotient coordinates (the planned s = 0 graph fails
   on k8v1 != 0), then guarded projections P_L (levels >= L eliminated by monomial pivots) and chains of graph
@@ -666,7 +669,7 @@ Statement: [[ea4faafd|(AX0)(i)]]; [[881d8f5d|Theorem A0]] needs it. (AX0) as M34
   the 10 was an evaluation error, REVIEW_2 Errors 1). g_1-edge (first turn): Gamma_V confined to at most 60 residue
   h-values at quadratic order, the eight multiplier centres exact over Q with positive-dimensional direction schemes,
   the z-unit residues located; no T2, nothing closed there. Scope: one prime, raw coordinates of model J; the other
-  guard corners, parameter poles and mixed infinity with a non-unit parameter untouched. `swarm/X49/result_1.md`,
+  guard corners, parameter poles and mixed infinity with a non-unit parameter untouched. K93; `swarm/X49/result_1.md`,
   `result.md`, `earlier.md`, `theorem.md`, `swarm/X49/REVIEW.md`, `REVIEW_2.md`.
 - X50 (round 11, structural lane, Astra/Codex, the user's request): one principle behind the lift at one prime
   (M83-M86, X45, X47, X48). Outcome: the exact local condition, q off V(I : (p theta)^oo), with its number-field
@@ -688,11 +691,12 @@ Statement: [[ea4faafd|(AX0)(i)]]; [[881d8f5d|Theorem A0]] needs it. (AX0) as M34
   h^a s^b from a raw det, or guard-divided columns); first test if reopened: on one raw circuit mod p, orders on lines
   s = c, h = c and through the origin (u(0, 0) != 0 iff the origin order is a + b); heuristic odds 10-20 %; Theorem
   A0 stays low-odds even then. `swarm/X56/PRIOR_ART.md`, `MISSION.md`, `swarm/X56/REVIEW.md` verdicts 1-9.
-- Over Q: what is left is piece A over the curve D(h, s) = 0 (X47). Both routes stop at the corner h = s = 0: more
-  Cramer circuits (R11 I106) are walled there (every det vanishes to high order at the corner, M108), and the lift at
-  65521 (R11 I107) stopped there (X49: no step for several unbounded raw directions). A raw circuit cannot be a unit
-  there either (X56): what is open is a guard-cleared corner certificate (held, `swarm/X56/MISSION.md`) or another
-  idea. The certificate exists if piece A holds (1 is then in (I : (h s g_1)^oo)); its size is the question.
+- Over Q: what is left is piece A over the curve D(h, s) = 0 (X47); the lift's open strata: `missing` of ea4faafd. Both
+  routes stop at the corner h = s = 0: more Cramer circuits (R11 I106) are walled there (every det vanishes to high
+  order at the corner, M108), and the lift at 65521 (R11 I107) stopped there (X49: no step for several unbounded raw
+  directions). A raw circuit cannot be a unit there either (X56): what is open is a guard-cleared corner certificate
+  (held, `swarm/X56/MISSION.md`) or another idea. The certificate exists if piece A holds (1 is then in (I : (h s
+  g_1)^oo)); its size is the question.
 
 ## (AX_p), pressure, stage 10-11, parameters (h^, g0, c0, p0) and s0
 
@@ -722,11 +726,11 @@ Statement: [[5120c321|(AX_p)]]; [[190c9e49|Theorem A_p]] needs it; it contains v
 - X46 (round 11, prior-art check, no lane; R11 I102): M96's re-centring container ported to pressure. Stopped: walled
   for its payoff by a count. The odd sector keeps vacuum's shape ([[67e22ac9|Odd sector of the pressure jet system at
   the crossing has vacuum's shape (X46 check)]], accepted in outline), the tails p1, l1, p2, l2 make the stage-9
-  container dominant, and stage 10's odd cokernel is >= 7 against five parameters (expected empty). The tails absorb
-  the stage-10 obstructions 5 -> 4 -> 0 (CLAIM, three primes). The referee found the pressure Lemma 1 in vacuum form
-  ([[6770bf8b|Velocity of the odd second jet with pressure: M40's Lemma 1 in vacuum form (X46 referee)]], exact, one
-  engine): v^p != 0 on (i)'s scope. Untested: the pressure odd ranks (generic Pi10^p = 0 is the open condition);
-  Theorem 2_p not written. Scope: (i), (ii-a) first target; heuristic (K10).
+  container dominant, and stage 10's odd cokernel is >= 7 against five parameters (expected empty; >= 10 by X52's top
+  block, K10). The tails absorb the stage-10 obstructions 5 -> 4 -> 0 (CLAIM, three primes). The referee found the
+  pressure Lemma 1 in vacuum form ([[6770bf8b|Velocity of the odd second jet with pressure: M40's Lemma 1 in vacuum form
+  (X46 referee)]], exact, one engine): v^p != 0 on (i)'s scope. Untested: the pressure odd ranks (generic Pi10^p = 0 is
+  the open condition); Theorem 2_p not written. Scope: (i), (ii-a) first target; heuristic (K10).
   `swarm/X46/PRIOR_ART.md`, `swarm/X46/REVIEW.md`.
 - X53 (round 11, review lane): the physical scope of Theorem A_p: (AX_p) is needed only for p0 != 0 on the elliptic
   region g0 (g0 - 4h^ + 4s0) > 0 (g0 (g0 - 4h^) > 0 for (ii)), each part at its own stage ([[4b2a142b|Scope of (AX_p)

@@ -51,7 +51,7 @@ depends_on = ["cec55bc5|From a mod-p UNIT to characteristic 0: thick-boundary Na
   "2e47fe33|Family form of the thick-boundary Nakayama step; etale and reduced-fibre criteria (M85)",
   "57feea1d|M48's core", "cf2727dc|msolve", "8940ea6a|Singular", "e6534b44|python-flint"]
 +++
-The lift of [[ea4faafd|(AX0)(i)]]'s piece A at one prime (K84); what is still open for it is in the `missing` of
+The lift of [[ea4faafd|(AX0)(i)]]'s piece A at one prime (K84, K93); what is still open for it is in the `missing` of
 [[ea4faafd|(AX0)(i)]] (X47 REVIEW verdicts 7-8, 10; X49). At the (h, s) corner:
 [[0e37d935|Raw (h, s) corner strata of the one-prime lift of (AX0)(i) at 65521 (X49, continuation)]] and
 [[3618a90b|Single-direction poles at the raw (h, s) corner by initial forms (X49)]]. X47's fan scripts reproduce byte

@@ -1,4 +1,4 @@
-Last updated 2026-11-27 16:07 by the referee of X51 (Claude Opus 5.5): K57 (X51)
+Last updated 2026-11-27 16:40 by the knowledge cleanup agent of round 11's close (Claude Opus 5.5): K76 rewritten; K57 source
 
 # Knowledge base: process (briefs, referees, evidence, git)
 
@@ -110,9 +110,8 @@ are in `rules/`; an entry here is the evidence behind a rule or a lesson no rule
   against X29 + M34) are still compared only at samples.
 - Evidence: process record (referee findings); exact identities (M62). Source: `swarm/M49/ccheck.py`, `core_line.py`,
   `REVIEW.md`; `swarm/M50/REVIEW.md`; `swarm/M53/REVIEW.md`; `swarm/M54/REVIEW.md`; `swarm/M55/REVIEW.md`;
-  `swarm/M62/result.md`, `REVIEW.md`; `swarm/M89/review/referee_log.txt`; added 2026-11-19 by the referee of M49;
-  rewritten 2026-11-20 by the round-8 knowledge review; rewritten 2026-11-21 by the referee of M62; rewritten
-  2026-11-25 by M89, referee
+  `swarm/M62/result.md`, `REVIEW.md`; `swarm/M89/review/referee_log.txt`; `swarm/X51/REVIEW.md`; added 2026-11-19
+  by the referee of M49; rewritten 2026-11-27 by the referee of X51
 
 ## Running work
 
@@ -154,23 +153,23 @@ are in `rules/`; an entry here is the evidence behind a rule or a lesson no rule
   `swarm/.state/codex_X4*.log`, `rounds/R10/BULLETIN.md` (X41's lines 11-22 16:21 to 11-23 01:07), the user's report of
   the cost; added 2026-11-22, rewritten 2026-11-23 twice by the orchestrator (the user's instructions)
 
-### K76. A lane's artifacts, audits and cluster escalation (X41)
+### K76. A lane's artifacts, audits and cluster escalation (X41, M83)
 - Lesson: X41 committed 615 MB in 3280 files (30% of the repository's tracked bytes; large outputs split into parts
   below 2 MB to pass the size check), labelled audits by its own sub-agents "independent" (none re-derived its
-  reduction; the referee did), and wrote NOTES.md without spaces. It escalated to the cluster after self-imposed light
-  caps of 200 MB-1 GB rather than after a run at the full local limit: several requests finished in 5-26 s on the
-  cluster (one was then done locally in 75 s), while three point-location runs died at 64 GB. The rules now:
-  regenerable outputs go into the lane's git-ignored `scratch/`, with generator, command and sha256 committed
-  (`rules/LANE.md` item 4); a lane's own checks are internal and never replace the referee's (`rules/COMMON.md`,
-  Standards); NOTES.md in plain prose (item 2). Cluster requests stay free; early escalation costs only a round
-  trip. M83 (24 Nov) repeated the pattern: Groebner families it had tried for hours to fit into 4 GB with
-  variable-order searches took 20 s to 11 min each on the cluster. Since then lanes never fit a computation into the
-  workstation and pause for cluster answers (`rules/LANE.md`, Cluster requests).
+  reduction; the referee did), and wrote NOTES.md without spaces. X41 and M83 both spent hours fitting computations
+  into self-imposed or workstation caps that then took seconds to minutes on the cluster: X41 escalated after light
+  caps of 200 MB-1 GB (several requests finished in 5-26 s, one was then done locally in 75 s, while three
+  point-location runs died at 64 GB); M83 tried Groebner families for hours in 4 GB with variable-order searches
+  (20 s to 11 min each on the cluster). A computation a lane needs, once it has looked for structure, goes to the
+  cluster at once, not into a local workaround; the cluster does not replace the search for structure, and its
+  memory is shared (when to ask: `rules/LANE.md`, Cluster requests). Regenerable outputs go into the lane's
+  git-ignored `scratch/`, with generator, command and sha256 committed (`rules/LANE.md` item 4); a lane's own checks
+  are internal and never replace the referee's (`rules/COMMON.md`, Standards); NOTES.md is plain prose (item 2).
 - Scope: Codex lanes (gpt-6-astra) in round 10, and M83 (Claude Fable); the size check counts files, not a lane's
   total.
 - Evidence: record. Source: `swarm/X41/REVIEW.md` (Errors and overstatements, Knowledge changes), `rounds/R10/JOBS.md`
-  (X41 rows), `git ls-files swarm/X41`; added 2026-11-23 by the orchestrator; M83 added 2026-11-24
-  (`rounds/R10/JOBS.md`, M83 rows)
+  (X41 and M83 rows), `git ls-files swarm/X41`; added 2026-11-23 by the orchestrator; rewritten 2026-11-27 by the
+  round-11 close review
 
 ### K69. Evidence that git ignores is not in the record
 - Lesson: `*.out` and `*.log` are git-ignored (a LaTeX rule; `swarm/` also ignores `*.pkl`), and `git add` of a
@@ -197,5 +196,5 @@ are in `rules/`; an entry here is the evidence behind a rule or a lesson no rule
   Cluster runs before the review go from a pinned worktree of that branch (M91's SUITE: branch m91-suite).
 - Scope: lanes that change code other agents import or run (qslib, `swarm/ORCH/cluster/`, `swarm/sw`). A lane's
   own `swarm/<ID>/` needs no worktree.
-- Evidence: record. Source: `swarm/M91/NOTES.md`, its report of 25 Nov; `rounds/R11/JOBS.md` (M91/SUITE); added 2026-11-25 by
-  the orchestrator
+- Evidence: record. Source: `swarm/M91/NOTES.md`, its report of 25 Nov; `rounds/R11/JOBS.md` (M91/SUITE); added
+  2026-11-25 by the orchestrator

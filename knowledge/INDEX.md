@@ -1,4 +1,4 @@
-Last updated 2026-11-27 16:22 by the referee of X56 (Claude Opus 5.5): K67 (X56)
+Last updated 2026-11-27 16:40 by the knowledge cleanup agent of round 11's close (Claude Opus 5.5): K63, K70, K76, K84, K91 lines; K93 new
 
 # Knowledge base: index (read by every agent at start)
 
@@ -23,7 +23,7 @@ Entry format in the topic files (omit "Reopen if" when it does not apply):
     - Reopen if: <what would make the approach worth trying again>
 
 Rules: rewrite, do not append (no "Update" bullets; history is in git); change the index line with the entry; a new
-entry only when none fits (next free K93); superseded entries are deleted, with a row in `review_log.md` (reason, what
+entry only when none fits (next free K94); superseded entries are deleted, with a row in `review_log.md` (reason, what
 superseded them, the commit that still holds the text); every index line states its scope. Tags: [AX] (AX)-family incl.
 (AX0), (AX_p); [Q5] general case; [sym]; [W] closed lines; [constr]; [real]; [pressure]; [GB] Gröbner/F4; [msolve];
 [cert] over Q; [num]; [census]; [engine] second engines; [cluster]; [tool]; [brief]; [review]; [git].
@@ -156,11 +156,10 @@ superseded them, the commit that still holds the text); every index line states 
   point (r^5, ACCEPTED); other bases, finite c_a open.
 - K63 [AX][GB] (AX)(i): no plane fits in 3 GB locally and DRL runs on the cluster are closed, but weighted F4 with
   master on the cluster decided stage 11 mod p: planes in 3-7 min at 5 GB, all of h0 g0 s0 != 0 in one run per prime
-  (14-28 h, 161 GiB; M88, checked); per direction line -> plane 60-90x, plane -> volume 400-1000x in time on M60's
-  core, 35x and 21x on (AX0)(i)'s chart AN, whose volume closed locally in 3.5 min (M106): measure per system; h0 = 0
-  needs its own core (14 unknowns; its plane closed locally in minutes, confirmed by a fresh checker, R11 I95), so mod
-  p (i) holds at stage 11 on all of g0 s0 != 0. E_T does not help (10^4 points over h = 1; M70, M79), weighted or as
-  a route to characteristic 0 (X42). One plane (h0 = 3) also by certificates (K67, X38).
+  (14-28 h, 161 GiB; M88, checked), the guard plane h0 = 0 by its own 14-unknown core locally in minutes (confirmed by
+  a fresh checker): mod p (i) holds at stage 11 on all of g0 s0 != 0. The price of a parameter direction depends on the
+  system (line -> plane 60-90x, plane -> volume 400-1000x in time on M60's core, 35x and 21x on (AX0)(i)'s chart AN):
+  measure it. E_T does not help (10^4 points over h = 1; M70, M79), weighted or as a route to characteristic 0 (X42).
 - K66 [AX][real] (AX)(i) over R: no real mechanism inside D_ell: det S changes sign, E_T(R) is not empty (1464
   certified points over h = 1, all excluded by stage 10, every row taking both signs: M81), two triples of stage-10 rows
   vanish at real points (certified); reality enters Theorem 1 only through the scope D_ell.
@@ -176,10 +175,10 @@ superseded them, the commit that still holds the text); every index line states 
   pi(E_A(R)) is E_T's plane-section wall: not a small finite job (M92).
 - K91 [AX][real][num] At the wall g0 -> 0 of E_T(R) CORE10's rows are small by their factor g h^a s^b (CLAIM mod p):
   divide it out (or use M63's F_i) before any bound or statistic; the stage-9 jet escapes only along the shear chain
-  (exact; pole <= 2 proved where h s kappa_6 != 0, (N) automatic there), and the ends are real (AX0) stage-9 jets or 14-of-15 points (numerical, 49
-  half-arcs); stage 10 sees the wall only through F5, Res F5 = 2240 h s rho C (numerical): plan the edge through
-  (AX0) (Z_0) where rho != 0, not more arcs; compare arc limits with the end's (AX0) jet, not the last point's, and
-  odd-sector limits (S, Pi) with y0 + t k1, not y0 (M94, M99, M103).
+  (pole <= 2 where h s kappa_6 != 0, proved), the ends are real (AX0) stage-9 jets or 14-of-15 points, and stage 10 sees
+  the wall only through F5 (numerical): planned through (AX0), the edge with bounded low jet and h s kappa_6 P5 != 0
+  closed mod p by Z_0 (M97, X51's referee); compare arc limits with the end's object, not the last point's (M94, M99,
+  M103).
 
 ## Methods and tools (`methods.md`)
 
@@ -255,26 +254,18 @@ superseded them, the commit that still holds the text); every index line states 
 - K49 [num] Periodic linear problems: monodromy of the index-reduced ODE; find the codimension of kernels (M45).
 - K53 [AX][cert] Escape to a boundary point uniformly in p by one embedded length L(p) >= L(p0); no weights; cleared
   infinity over p0 for (AX)(i), relative to qexp and CORE10.
-- K84 [AX][cert][GB] From a mod-p UNIT to characteristic 0 at one prime ((ii-a) on g0 = 6, M83, M85, M86):
-  non-integral zeros reduce to chart boundaries; the exact condition at a centre q is q off V(I : (p theta)^oo)
-  (u (p theta)^N in I; a surviving closed centre on an exact chart is a number-field point; X50); the tools here are
-  sufficient tests of it, (T2) is not necessary. The main test is a thick-boundary Nakayama step: (T1) mod p by a
-  D(t)-certificate, (T2) in family form (t a ring variable: one basis over Q, or at the associated primes of the
-  special fibre: bases over Q(t) for the dominating ones, transfer for the vertical ones), which leaves no exceptional
-  class but the roots of D (theta = product at corners, Proposition K); no block-order reconstructions; every residue
-  class counts.
-  Where the escape is linear (an affine chain), a pointwise valuation argument needs no (T2): divided coordinates with
-  a unit minor, exact chain identities, a residue unit mod p (X45: W11ALL's g0-edge with bounded low jet; the integral
-  h0-edge); a surviving residue family by an exact graph, an exact first-order identity and an order-two obstruction
-  mod p, rank drops by an exact common linear row and a binary pencil, the pencil's zeros by a twice-normalized chart
-  (X48: kappa_6 = W2 = 0 and the single e5_1 pole); a lost pole unit by integral pole coordinates t = 1/z, Z = g z
-  (X51: kappa_6 in m with the pole, so M93's finite g0-edge); core poles still need charts.
-  (T2) without a basis over Q: theta-adic pieces whose coefficient ideals are complete intersections of full residue
-  height (Koszul lifting); walls by integral ratios and relative (T1) (X47: (AX0)(i)'s s- and h-edges, jet infinity
-  and the rank-two g_1-sheet at 65521). A free top-level direction breaks a raw graph argument: exact quotient
-  coordinates first (X49: the raw (h, s) corner of model J); one unbounded raw unknown closes by a chain of graph
-  comparisons, several do not (the lift stopped there); pitfall: simultaneous `compose` leaves h in substituted
-  values (a false rank 14).
+- K84 [AX][cert][GB] From a mod-p UNIT to characteristic 0 at one prime: the exact condition at a boundary centre q is
+  q off V(I : (p theta)^oo) (X50; a surviving closed centre on an exact chart is a number-field point); every tool is a
+  sufficient test. Main test: the thick-boundary Nakayama step, (T1) mod p by a D(t)-certificate, (T2) in family form
+  (t a ring variable: one basis over Q) or without a basis over Q (associated primes of the special fibre, M86; Koszul
+  lifting of complete-intersection pieces, X47); only the roots of D stay exceptional (theta = product at corners,
+  Proposition K); walls by integral ratios and relative (T1); no block-order reconstructions; every residue class
+  counts ((ii-a) on g0 = 6, M83-M86; (AX0)(i)'s piece A, X47).
+- K93 [AX][cert] Lifting at one prime pointwise, where the escape is affine: divided coordinates with a unit minor,
+  exact chain identities, residue units mod p, no (T2) (X45); residue families one order up by exact graphs and an
+  order-two obstruction (X48); lost pole units by integral pole coordinates (X51); raw corners by exact quotient
+  coordinates and chains of graph comparisons (X49). Stops where several raw directions are unbounded at once (the
+  (h, s) corner of (AX0)(i)); core poles need charts. Pitfall: flint's simultaneous `compose` (a false rank 14).
 - K54 [census] F_p census of every point at 15-25 primes with a positive control locates exceptional parameters
   (a known non-empty finite set showed points at 7 of 21 primes); evidence only, blind to rarely-fixed Galois orbits,
   counts about one point per Q-component whatever the degree (never a size);
@@ -329,14 +320,12 @@ superseded them, the commit that still holds the text); every index line states 
   line (X47: (AX0)(i) on h = 0 by two K65 certificates); a Cramer circuit with exact left relations confines
   (AX0)(i) to a curve D(h, s) = 0 (X47); its det vanishes on every zero family with g_1 != 0 (a parameter power in
   the target cancels): at (AX0)(i)'s corner s divides every det, strip h^a s^b first (X56, proved).
-- K70 [msolve][GB] Weighted F4 by Kummer substitution (sound for any variable, guards included): decided planes DRL
-  could not ((ii-a)'s chart AN, Z_0), W11ALL and (AX0)(i)'s chart AN (three parameters; the latter in 3.5 min locally,
-  M106). Weight the guard variables too: on three planes a guard weight g of 2-4 cut memory 1.4-15x and CPU 1.8-20x,
-  partly a node factor ((ii-a): 21 min / 12 GB against 7 h / 184 GB); ET0's and M93's g0-edge lines the exceptions. Lines give the sign, not the size or the best g: g = 4 by
-  default, overruled by the line check `python -m qslib.calibrate` (g = 1 against 4 on a generic line in the run's
-  mode, any number of parameters; the median unknown weight is no rule, M105); a heavier g can win where lines cannot
-  rank (M106: g = 16 3.8x faster than g = 4 on a plane, the only weight whose volume fit); same-job pairs when a
-  gain's size matters; solve mode and non-unit controls (vdim x prod w: run them in DRL) not helped.
+- K70 [msolve][GB] Weighted F4 by Kummer substitution (sound for any variable, guards included) decided every plane
+  and volume DRL could not ((ii-a)'s chart AN, Z_0, W11ALL, (AX0)(i)'s chart AN). Weight the guard variables too: on
+  three planes g = 2-4 cut memory 1.4-15x and CPU 1.8-20x (ET0's and M93's g0-edge lines the exceptions). Lines give
+  the sign, not the size or the best g: g = 4 by default, overruled by the line check (`qslib.calibrate`; request rule
+  `rules/CLUSTER.md`, Weights); a heavier g can win where lines cannot rank (M106: g = 16); no statistic predicts g;
+  solve mode and non-unit controls (vdim x prod w: run them in DRL) are not helped.
 - K72 [AX][GB] Is a special-parameter jet a limit of regular ones? Bound the local generators (syzygy: 37 at stage 9,
   g0 != 0) and compare dimensions: an expected-dimensional crossing locus hides no condition, smooth or not; ask it of
   the total family, not a frozen slice (they differ on h0 = 0); do not saturate; for limits of images use the bounded
@@ -387,9 +376,10 @@ superseded them, the commit that still holds the text); every index line states 
 - K74 [lane] Lane length (Codex lanes, rounds 9-10): early stops misread local limits as results, and a push to run
   long made X41 run 7.5 h past its answered question; depth pays: no time limit and no checkpoints (the user, 23 Nov),
   a lane stops when its question is answered, local-limit stops are unfinished runs, the referee at the end.
-- K76 [lane][git] A Codex lane's artifacts and escalation (X41): 615 MB committed in parts below 2 MB, its own
-  sub-agent audits called "independent", cluster requests that ran 5-26 s: regenerable outputs into the git-ignored
-  `scratch/` (generator + hash committed); a lane's own checks are internal and never replace the referee's.
+- K76 [lane][git] A lane's artifacts and escalation (X41, M83): 615 MB committed in parts below 2 MB, its own
+  sub-agent audits called "independent", hours spent fitting runs into local caps that took seconds on the cluster:
+  regenerable outputs into the git-ignored `scratch/` (generator + hash committed); a lane's own checks are internal;
+  a needed computation goes to the cluster once structure has been looked for (`rules/LANE.md`).
 - K69 [git] Evidence that git ignores is not in the record, nor are the inputs and helpers of a cited run (pitfalls
   above).
 - K87 [lane][git] A lane that edits shared code (qslib, drivers, `swarm/sw`) works in its own git worktree: in the

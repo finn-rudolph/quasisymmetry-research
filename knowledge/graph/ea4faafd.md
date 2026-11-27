@@ -10,7 +10,7 @@ updated = "2026-11-27 16:38 by the graph cleanup agent of round 11's close (Clau
 statement = "(AX0)(i) at stage 10 (simple zero; parameters (h, s, g_1)): no jet with s != 0."
 missing = """
 Over Q only over the curve D(h, s) = 0 of piece A (h s g_1 != 0): h = 0 and D(h, s) != 0 are proved over Q in model
-J (X47, parts below). The one-prime lift at 65521 (K84) has closed the torus, s-edge, h-edge and rank-two g_1-edge
+J (X47, parts below). The one-prime lift at 65521 (K84, K93) has closed the torus, s-edge, h-edge and rank-two g_1-edge
 strata (d4dedf66) and, at the (h, s) corner, raw levels 3-6 integral, a single k4v0 pole and two single-direction
 pole strata (0e37d935, 3618a90b). Open for the lift: at the (h, s) corner several unbounded raw directions and 40
 finite centres with an s-tangent (0e37d935; the lift stopped there, X49 REVIEW_2, R11 I107); the g_1-edge at rank

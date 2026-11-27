@@ -1,4 +1,4 @@
-Last updated 2026-11-27 15:42 by the referee of X55 (Claude Opus 5.5)
+Last updated 2026-11-27 16:40 by the knowledge cleanup agent of round 11's close (Claude Opus 5.5): K63, K91 rewritten; trails
 
 # Knowledge base: mathematics (approaches and their limits)
 
@@ -202,8 +202,8 @@ Rewrite an entry when its lesson changes; do not append updates.
   directions, complex pivots, 14 functionals (M66)]]).
 - Evidence: proved (computer-assisted). Source: M32 `theorem.md` Sec. 3 (Remark 2), M36, M37 `result.md`;
   referee_round3 M32, M36, M37 ((a), (c)); `rounds/R8/RESULTS_REVIEW.md` item 10; `swarm/M66/REVIEW.md` (verdicts 6,
-  12, 13); `swarm/X55/REVIEW.md` (verdicts 1-2); added 2026-11-18 (extraction from rounds 1-7); rewritten 2026-11-22
-  by the round-9 knowledge review; curve form at stage 9 added 2026-11-27 by the referee of X55
+  12, 13); `swarm/X55/REVIEW.md` (verdicts 1-2); added 2026-11-18 (extraction from rounds 1-7); rewritten 2026-11-27
+  by the referee of X55
 
 ## The stellarator-symmetric reduction
 
@@ -240,54 +240,53 @@ Rewrite an entry when its lesson changes; do not append updates.
 - Lesson: Locally no plane of (AX)(i) fits in 3 GB in any direct-F4 form tried, while lines are cheap: equation
   subsets, partial eliminations, substituting s1v, sign charts, an LP rescaling of the unknowns, chart Q = 0, eight
   stage-11 formulations (weighted degree 17-19, ~30k pairs pending at 3 GB). That wall was the budget and the order,
-  not the problem; do not brief DRL runs of the full system or of a plane. On the cluster M60's stage-11 core in a covering weighted order (K70), msolve master, `-m 300`,
-  decided the plane h0 = 3 in 3-6 min at 5 GB, the plane s0 = 2 in 5-7 min, and all three parameters at once in one
-  run per prime (guards h0 g0 s0 only: the 22 pivots are monomials): 14 h 08 and 27 h 33 at 161 GiB, 104-186 core-h
-  ([[0ff527cf|(AX)(i) at stage 11 on h0 g0 s0 != 0 (M88)]], CLAIM mod 65521, 65519). The price of a parameter
-  direction, measured once: line -> plane 60-90x in time and 20-40x in memory; plane -> volume 400-1000x in time
-  (node-dependent: the identical F4 run took 14 h on an EPYC 9474F, 28 h on a Xeon 8580) and 50x in memory. The price
-  depends on the system: on (AX0)(i)'s model-J chart AN (three parameters, weighted (3, 2, 4) with guard weight 16;
-  M106) line -> generic plane cost about 35x in wall time and plane -> volume 21x in CPU, 10x each in memory, and the
-  volume closed on the workstation in 3.5 min / 4.1 GB per prime. Measure plane -> volume per system. The guard
-  plane h0 = 0 needs its own core (the h0 != 0 core's pivots carry h0): core60 on (0, g0, s0) leaves 70 rows in 14
-  unknowns with monomial pivots (guards g0 s0), and a level-weighted plane closed locally in 2.5-4 min at 1.8 GB at
-  both primes (the referee of M88, R11 I95; regenerated and rerun by a fresh checker:
-  [[d8c90967|(AX)(i) at stage 11 on the plane h0 = 0 (M88 referee, confirmed)]], CLAIM), so mod p (i) holds at
-  stage 11 on all of g0 s0 != 0. Reducing (i) to its container E_T does not help: E_T has more than 10^4
-  points over h = 1 ([[902f1626|E_T has more than 10^4 points over h = 1 (M79)]]; K79), and its F4 forms gave no
-  answer even on a line on the cluster; weights do not change this, since a weighting shortens F4's path to a `[1]`
-  but never shrinks a zero-dimensional ideal (a plane section of E_T), and as a route to characteristic 0 E_T only
-  moves the work to its ends, about as many as a plane section's points (heuristic; at h = ∞ at least 10^4 counted
-  with multiplicity) and lying over M93's edges (X42; `attempts.md`); on h = 0 E_T (ET0) splits into small charts by
-  e3_3 (M88), whose generic chart carries the cost. One plane was also decided by another route: line certificates
-  interpolated to the plane, their finite residual closed by F4 on a curve (X38: h0 = 3 at stage 11, mod two 31-bit
-  primes, about 100 core-h; K67).
-- Scope: locally msolve 0.11 and master, 3 GB, 65521 / 65519; stage-12 export of a plane > 3 GB (K31). On the cluster,
-  undecided: round 7's unsplit symbolic DRL runs (M25 AX, M27 AXP1: 22-24 h at up to 380 GB), E_T's forms (M70: the kernel and chart forms died at 3 GB on an s-line mod
-  43 in F4 degree 13-14; no weight vector covers every unknown; components through the known F_p-points of degree
-  >= 126, [[29d8475f|E_T mod 43, 53: smooth points on components of degree >= 126 (M70)]]; on the cluster two lines no
-  answer at 80000 s in F4 degree 13, 75-92 GB, the plane h = 23 mod 43 out of memory at 398 GB in F4 degree 36, the
-  plane h = 1 mod 2^31 - 1 cancelled; X42, locally: the s-line (3, 7, t) mod 65521 unfinished under seven Kummer
-  weightings at 2.6 GB (scale 1-2, guard weight 1-8, jet weights) and three at 4.5 GB with `-m 300`, pairs still
-  growing in weighted degree 20), ET0 in DRL (M70/ET_H0, 22 h; M88's generic line
-  OOM at 190 GB after 10 h 52 where the weighted form took 340 s). Decided: M88's weighted stage-11 runs above (16-32
-  threads, `OMP_WAIT_POLICY=PASSIVE`, K89; the volume under DMTCP, Slurm peak 380 GiB, K82); M48's C10SYM chart AN of
-  (AX0)(i), undecided in DRL on the cluster (84000 s cap, 46 GB, F4 degree 21), weighted on the workstation (master,
-  4 threads, 4.8 GB cap; M106, rerun by its referee; [[ec049f39|(AX0)(i), chart Q != 0, all (h, s, g_1)]]). Not tried: stage 10 on
-  a plane in a weighted order on the cluster (CORE10; finite stages suffice for Theorem 1, X40 verdict 13); a fourth
-  parameter direction (none exists in (i); (AX_p) is the candidate, at 230-460 days and ~9 TB if the factors stayed
-  constant, heuristic; first calibrate the guard weight, R11 I93).
-- Evidence: measured (job logs, cluster-result checked). Source: M51 `result.md`, `swarm/M51/REVIEW.md`; M60
-  `result.md`, `swarm/M60/REVIEW.md`; `swarm/M48/REVIEW.md` (Addendum 2026-11-20); `swarm/X38/REVIEW.md` (verdict 11);
-  `swarm/M70/REVIEW.md` (verdicts 6-7); `swarm/M79/REVIEW.md` (verdicts 1-4); `swarm/M88/result.md` Sec. 2-3,
-  `swarm/M88/REVIEW.md` (verdicts 1-5, 11, Open ends 2); `rounds/R11/JOBS.md` (M88/W11H3, W11S2, W11ALL, ET0L);
-  `swarm/X42/PRIOR_ART.md` Sec. 0, 5, `swarm/X42/REVIEW.md` (verdicts 1-5); added 2026-11-19 by the referee of M51;
-  rewritten 2026-11-24 by the round-10 close review and 2026-11-26 by the referee of M88; E_T clauses by the short
-  referee of X42 (26 Nov); `swarm/M106/PRIOR_ART.md` Sec. 4, 6, `swarm/M106/REVIEW.md` (verdicts 3, 9): (AX0)(i)'s
-  chart AN and its price, by the referee of M106 (26 Nov)
-- Reopen if: the guard plane h0 = 0 at stage 11 fails to close at a second prime or on the cluster (I95), or ET0 does
-  not close (then (i) on h0 = 0 rests on stage 11 alone); a fourth-parameter run is planned (price it on a line and a
-  plane first, as here).
+  not the problem; do not brief DRL runs of the full system or of a plane. On the cluster M60's stage-11 core in a
+  covering weighted order (K70), msolve master, `-m 300`, decided the plane h0 = 3 in 3-6 min at 5 GB, the plane
+  s0 = 2 in 5-7 min, and all three parameters at once in one run per prime (guards h0 g0 s0 only: the 22 pivots are
+  monomials): 14 h 08 and 27 h 33 at 161 GiB, 104-186 core-h ([[0ff527cf|(AX)(i) at stage 11 on h0 g0 s0 != 0
+  (M88)]], CLAIM mod 65521, 65519). The guard plane h0 = 0 needs its own core (the h0 != 0 core's pivots carry h0):
+  core60 on (0, g0, s0) leaves 70 rows in 14 unknowns with monomial pivots (guards g0 s0), and a level-weighted plane
+  closed locally in 2.5-4 min at 1.8 GB at both primes ([[d8c90967|(AX)(i) at stage 11 on the plane h0 = 0 (M88
+  referee, confirmed)]], CLAIM; Singular agreed at both primes, M88/I95SING, job logs), so mod p (i) holds at stage 11
+  on all of g0 s0 != 0.
+  - The price of a parameter direction depends on the system; measure it on a line and a plane first. M60's core
+    (measured once): line -> plane 60-90x in time and 20-40x in memory, plane -> volume 400-1000x in time
+    (node-dependent: the identical F4 run took 14 h on an EPYC 9474F, 28 h on a Xeon 8580) and 50x in memory.
+    (AX0)(i)'s model-J chart AN (three parameters, weighted (3, 2, 4) with guard weight 16; M106): line -> generic
+    plane about 35x in wall time, plane -> volume 21x in CPU, 10x each in memory, and the volume closed on the
+    workstation in 3.5 min / 4.1 GB per prime.
+  - Reducing (i) to its container E_T does not help: E_T has more than 10^4 points over h = 1 ([[902f1626|E_T has
+    more than 10^4 points over h = 1 (M79)]]; K79), and its F4 forms gave no answer even on a line on the cluster.
+    Weights do not change this: a weighting shortens F4's path to a `[1]` but never shrinks a zero-dimensional ideal
+    (a plane section of E_T); as a route to characteristic 0 E_T only moves the work to its ends, about as many as a
+    plane section's points (heuristic; at h = ∞ at least 10^4 counted with multiplicity) and lying over M93's edges
+    (X42; `attempts.md`). On h = 0 E_T (ET0) splits into small charts by e3_3 (M88), whose generic chart carries the
+    cost; the stage-11 plane made ET0 unnecessary for (i) mod p.
+  - One plane was also decided by another route: line certificates interpolated to the plane, their finite residual
+    closed by F4 on a curve (X38: h0 = 3 at stage 11, mod two 31-bit primes, about 100 core-h; K67).
+- Scope: locally msolve 0.11 and master, 3 GB, 65521 / 65519; stage-12 export of a plane > 3 GB (K31). Undecided on
+  the cluster: round 7's unsplit symbolic DRL runs (M25 AX, M27 AXP1: 22-24 h at up to 380 GB); E_T's forms (M70: the
+  kernel and chart forms died at 3 GB on an s-line mod 43 in F4 degree 13-14; no weight vector covers every unknown;
+  components through the known F_p-points of degree >= 126, [[29d8475f|E_T mod 43, 53: smooth points on components of
+  degree >= 126 (M70)]]; on the cluster two lines no answer at 80000 s in F4 degree 13, 75-92 GB, the plane h = 23 mod
+  43 out of memory at 398 GB in F4 degree 36, the plane h = 1 mod 2^31 - 1 cancelled; X42, locally: the s-line
+  (3, 7, t) mod 65521 unfinished under seven Kummer weightings at 2.6 GB and three at 4.5 GB with `-m 300`); ET0 in
+  DRL (M70/ET_H0, 22 h; M88's generic line OOM at 190 GB after 10 h 52 where the weighted form took 340 s) and
+  weighted on planes (cancelled after 34 h once d8c90967 covered h0 = 0). Decided: M88's weighted stage-11 runs above
+  (16-32 threads, `OMP_WAIT_POLICY=PASSIVE`, K89; the volume under DMTCP, Slurm peak 380 GiB, K82); M48's C10SYM chart
+  AN of (AX0)(i), undecided in DRL on the cluster (84000 s cap, 46 GB, F4 degree 21), weighted on the workstation
+  (M106; [[ec049f39|(AX0)(i), chart Q != 0, all (h, s, g_1)]]). Not tried: stage 10 on a plane in a weighted order on
+  the cluster (CORE10; finite stages suffice for Theorem 1, X40 verdict 13); a fourth parameter direction (none exists
+  in (i); (AX_p) is the candidate, at 230-460 days and ~9 TB if the factors stayed constant, heuristic; first
+  calibrate the guard weight, K70).
+- Evidence: measured (job logs, cluster-result checked; I95SING not yet checked). Source: M51 `result.md`,
+  `swarm/M51/REVIEW.md`; M60 `result.md`, `swarm/M60/REVIEW.md`; `swarm/M48/REVIEW.md` (Addendum 2026-11-20);
+  `swarm/X38/REVIEW.md` (verdict 11); `swarm/M70/REVIEW.md` (verdicts 6-7); `swarm/M79/REVIEW.md` (verdicts 1-4);
+  `swarm/M88/result.md` Sec. 2-4, `swarm/M88/REVIEW.md` (verdicts 1-11, Open ends 2), `swarm/M88/review/I95_CHECK.md`;
+  `swarm/X42/PRIOR_ART.md` Sec. 0, 5, `swarm/X42/REVIEW.md` (verdicts 1-5); `swarm/M106/PRIOR_ART.md` Sec. 4, 6,
+  `swarm/M106/REVIEW.md` (verdicts 3, 9); `rounds/R11/JOBS.md` (M88/W11H3, W11S2, W11ALL, ET0L, ET0P, I95); added
+  2026-11-19 by the referee of M51; rewritten 2026-11-27 by the round-11 close review
+- Reopen if: a fourth-parameter run is planned (price it on a line and a plane first, as here).
 
 ### K66. (AX)(i) over R: no real mechanism; reality enters Theorem 1 only through the scope D_ell
 - Lesson: Inside the region Theorem 1 uses (D_ell = {g s != 0, g (g - 4h + 4s) > 0}, K6), (i) over R has the
@@ -304,14 +303,15 @@ Rewrite an entry when its lesson changes; do not append updates.
   stage 10 decided at each and at 23 arc points (M79, M81, exact); numerical arcs through all 1127 of M79's points in
   both directions (up to 20000 steps, h in [0.0002, 108], 63 entering D_ell from outside; cluster M81/ARCS): every row
   changes sign, and the five rows have no common near-zero away from g s ~ 0 and h ~ 0 (the ten smallest arc minima
-  certified non-zero; near g ~ 0 the rows are small by CORE10's factor g h^a s^b, not by a near-zero, K91); M65's arc h in [0.405, 1.807]. Triples (core[8], core[6], core[5]) and (core[8], core[17],
-  core[6]) at one point each, pairs on h = 1, single rows (core[9] only by a parity argument, CLAIM); the LP at 12
-  rational points: no row and no constant combination of rows has a sign on a real fibre (CLAIM: msolve's real boxes).
-  Not tested over R: other triples (those with core[9] among them), the general family (`rounds/R9/IDEAS.md` I30),
-  E_T(R)'s components that meet h = 1 in none of the 1464 points. The quadruple core[5, 6, 8, 9] (= span F1..F4) has
-  no common zero over any F_p-point with h g s != 0 at 21 primes 29-113 ([[09dced9c|F1..F4 have no common zero on the
-  stage-9 cover (M67)]], census, CLAIM). Isotropy audit (no positive definite form among the loci of (i) except
-  kappa^2 + 4h^2, which has no real point and no known exception): heuristic.
+  certified non-zero; near g ~ 0 the rows are small by CORE10's factor g h^a s^b, not by a near-zero, K91); M65's arc h
+  in [0.405, 1.807]. Triples (core[8], core[6], core[5]) and (core[8], core[17], core[6]) at one point each, pairs on h
+  = 1, single rows (core[9] only by a parity argument, CLAIM); the LP at 12 rational points: no row and no constant
+  combination of rows has a sign on a real fibre (CLAIM: msolve's real boxes). Not tested over R: other triples (those
+  with core[9] among them), the general family (`rounds/R9/IDEAS.md` I30), E_T(R)'s components that meet h = 1 in none
+  of the 1464 points. The quadruple core[5, 6, 8, 9] (= span F1..F4) has no common zero over any F_p-point with h g s !=
+  0 at 21 primes 29-113 ([[09dced9c|F1..F4 have no common zero on the stage-9 cover (M67)]], census, CLAIM). Isotropy
+  audit (no positive definite form among the loci of (i) except kappa^2 + 4h^2, which has no real point and no known
+  exception): heuristic.
 - Evidence: exact (Krawczyk on M40's model over Q and on CORE10, rerun; an independent interval engine in mpmath;
   a parametric CORE10 transport matching the jet to 361 digits; at the 1464 points a parametric Krawczyk in arb,
   rerun in the referee's code) + second engine (JetSys, numerical). Source: `swarm/M56/result.md`, `REVIEW.md`;
@@ -348,16 +348,15 @@ Rewrite an entry when its lesson changes; do not append updates.
     remains is "v in Pi10" over E_T, a 9 x 2 affine system per E_T point (inconsistent at both known ones);
   - the re-centring identity read on the left kernel of C (M96): one identity S v = L F among v(y) and F1..F4, the same
     on every stratum, with no inverse of M and no rank assumption ([[6cde18ab|Stratified Cramer rule at invariant
-    stage-9 jets (M96)]]); F5 never enters, because the top odd level fills the z-free stage-9 rows
-    ([[75e0c575|Odd system at invariant stage-9 jets: level-8 block, free family through Z (M96)]]). Basis-free it is
-    one map lambda: coker A -> coker C with lambda(o) = S v, of rank dim coker C - dim coker C_8 (standard linear
-    algebra: induced map on cokernels, snake lemma), so rank L = 2 is "C_8 onto" where rank C = 26
-    ([[684e7444|Stage-10 transfer at invariant stage-9 jets: lambda(o) = S v, image ker(Q_9 -> coker C_8) (X52)]]).
-    It proves that
-    common zeros of F1..F4 lie in E_T ([[2755f7f2|Common zeros of F1..F4 on the stage-9 cover lie in E_T (M96)]]) and
-    makes (i) at stage 10 three functions on the curve E_T (two combinations of F1..F4 and F5; where rank L = 2). On
-    E_T it gives nothing more, and no third identity is known: the residue looks generic (heuristic; three exact E_T
-    jets, M81's sign patterns). So an identity-type proof of (i) stops at E_T; E_T is where computation decides.
+    stage-9 jets (M96)]]); F5 never enters, because the top odd level fills the z-free stage-9 rows ([[75e0c575|Odd
+    system at invariant stage-9 jets: level-8 block, free family through Z (M96)]]). Basis-free it is one map lambda:
+    coker A -> coker C with lambda(o) = S v, of rank dim coker C - dim coker C_8 (standard linear algebra: induced map
+    on cokernels, snake lemma), so rank L = 2 is "C_8 onto" where rank C = 26 ([[684e7444|Stage-10 transfer at invariant
+    stage-9 jets: lambda(o) = S v, image ker(Q_9 -> coker C_8) (X52)]]). It proves that common zeros of F1..F4 lie in
+    E_T ([[2755f7f2|Common zeros of F1..F4 on the stage-9 cover lie in E_T (M96)]]) and makes (i) at stage 10 three
+    functions on the curve E_T (two combinations of F1..F4 and F5; where rank L = 2). On E_T it gives nothing more, and
+    no third identity is known: the residue looks generic (heuristic; three exact E_T jets, M81's sign patterns). So an
+    identity-type proof of (i) stops at E_T; E_T is where computation decides.
   Use the structure for meaning, small necessary subsystems ((ii-a): five constant-coefficient functionals at every
   s = 0 jet; (i): the four constant-coefficient ones, censused by M67, `attempts.md`), certified pointwise exclusions
   (K21) and counts (K9), not as a decision route. Tools: columns at one stage in seconds
@@ -383,8 +382,8 @@ Rewrite an entry when its lesson changes; do not append updates.
   `swarm/M63/REVIEW.md` (Errors 3), `swarm/X39/REVIEW.md`, `swarm/X40/REVIEW.md`, `swarm/M66/REVIEW.md` (verdicts 3, 4,
   7), `swarm/M74/PRIOR_ART.md`, `rounds/R10/CHECKS_REVIEW.md` (verdicts 1-3), `swarm/M96/REVIEW.md`,
   `swarm/M101/REVIEW.md` (verdicts 1-6), `swarm/M103/REVIEW.md` (verdicts 1-3), `swarm/X52/REVIEW.md` (verdict 1);
-  added 2026-11-21 by the referee of M63; rewritten 2026-11-26 by the referee of M96 (one clause of Scope each by the
-  short referees of M101 and M103; the basis-free sentence by the referee of X52, 27 Nov)
+  added 2026-11-21 by the referee of M63; rewritten 2026-11-26 by the referee of M96 and 2026-11-27
+  by the referee of X52
 - Reopen if: a relation among the three residual functions on E_T (M96), e.g. a common zero of two of them that recurs
   across primes; a grading from the (transversal degree, z-exponent)
   structure that lowers the elimination degree on planes (`rounds/R9/IDEAS.md` I18); a source-preserving contact
@@ -410,8 +409,8 @@ Rewrite an entry when its lesson changes; do not append updates.
   REVIEW verdict 9), as (i) is three functions on E_T.
 - Evidence: exact (the point and its arc), accepted in outline (the trace), heuristic (the size). Source:
   `swarm/M92/PRIOR_ART.md`, `swarm/M92/prior/`, `swarm/M92/REVIEW.md` (verdicts 1-3), `swarm/M101/REVIEW.md` (verdict
-  9); added 2026-11-25 by the short referee of M92's prior-art check; one sentence of Scope by the short referee of
-  M101 (26 Nov)
+  9); added 2026-11-25 by the short referee of M92's prior-art check; rewritten 2026-11-26 by the short
+  referee of M101
 - Reopen if: a completeness argument for E_T's plane sections appears (an upper bound or a trace test, K79), or a
   structure confines pi(E_A(R)) cap D_ell,0 to an enumerable set.
 
@@ -424,17 +423,21 @@ Rewrite an entry when its lesson changes; do not append updates.
   only along the shear of u on the symmetry line (e7_1 and e6_2 with their compensations k0, k1), because g is the
   coefficient with which the conditions see that shear ([[68342c39|Shear chain of M40's stage-9 model at g = 0
   (M94)]]); with bounded low jet and h s g'(x0) != 0 the pole has order <= 2 and g^2 e7_1 has a limit
-  ([[0d44ccda|Escape of the stage-9 jet at the wall g = 0 (M94 Lemma L, Proposition P)]]: a 13-column Schur chart
-  reduces the escape to g^2 e7_1 r(g) = -bbar(g), and M94's non-degeneracy (N) is r(0) != 0, which X45's exact Schur
-  residual (the constant 60) makes automatic there; X52 REVIEW verdict 4). The ends are of two kinds:
+  ([[ec538089|Escape of the stage-9 jet at the wall g = 0, (N) automatic on h s kappa_6 != 0 (M94, X52)]]: a
+  13-column Schur chart reduces the escape to g^2 e7_1 r(g) = -bbar(g), and M94's non-degeneracy (N) is r(0) != 0,
+  which X45's exact Schur residual (the constant 60) makes automatic there). The ends are of two kinds:
   real (AX0) stage-9 jets (pole 1; F1..F5 finite) or points satisfying 14 of the 15 (AX0) conditions (pole 2; F1..F4
   finite, F5 simple pole) ([[b5b9aa4b|E_T(R) at the wall g = 0: two kinds of ends (M94)]]). Stage 10 sees the wall at
   leading order only through F5 and one row of Phi_6: k0 is invisible to all l_i at g = 0, the chain's first-order
   footprint on the read rows is x^3 y^2 z alone, and Res F5 = 2240 h s rho C on class 2, F5 -> F5(y0) + 2240 h s rho c'
   on class 1 ([[d6cc5cff|F5 at the wall g = 0 of E_T(R): residue 2240 h s rho C on class 2, F5(y0) + 2240 h s rho c'
-  on class 1 (M99)]]). So a near-failure at this wall needs a common zero of F1..F4 on (AX0)'s stage-9 jets (Z_0,
-  `rounds/R11/IDEAS.md` I82) where rho != 0; {rho = 0} and the pole-3 ends are that reduction's exceptional sets. Plan
-  the edge through (AX0), not through more arcs.
+  on class 1 (M99)]]). So a near-failure at this wall needs a common zero of F1..F4 on (AX0)'s stage-9 jets (Z_0)
+  where rho != 0. Planned through (AX0) rather than through more arcs, the edge closed mod p: Z_0 is `[1]` mod 65521
+  and 65519 ([[98b7cf3a|Z_0: F1..F4 have no common zero on (AX0)'s stage-9 jets with h s kappa_6 != 0 (M97)]], CLAIM),
+  and it excludes near-failures at the wall with bounded low jet where h s kappa_6 P5 != 0 ([[bb37a100|Z_0 excludes
+  near-failures of (i) at the wall g = 0 on h s kappa_6 P5 != 0, without (N) (M94, M97)]], ACCEPTED as an
+  implication). Left: kappa_6 = 0, P5 = 0 (rho = 0) with an unbounded shear, unbounded low jets, the pole-3 ends,
+  h s = 0.
 - Pitfall (M99's referee): along an arc into the wall, compare a limit with the reference object at the end, its
   parameters followed along the arc, never with the object at the last point's parameters. (h, s) still move at
   |g| ~ 1e-5 and the (AX0) jet's F_i depend steeply on h (dF4/dh about -1.7e3, dF5/dh about -2e9 at 50437+): the jet
@@ -456,8 +459,8 @@ Rewrite an entry when its lesson changes; do not append updates.
   Source: `swarm/M94/result.md`, `theorem.md`, `swarm/M94/REVIEW.md` (verdicts 1-12), `swarm/M99/PRIOR_ART.md`,
   `swarm/M99/REVIEW.md` (verdicts 1-7, Errors 1-2), `swarm/M103/REVIEW.md` (verdict 8), `swarm/X52/REVIEW.md`
   (verdict 4);
-  added 2026-11-26 by the referee of M94, rewritten 2026-11-26 by the referee of M98 and M99; odd-sector pitfall
-  added 2026-11-26 by the short referee of M103; (N) and U35 updated 2026-11-27 by the referee of X52
+  `swarm/X51/REVIEW.md` (verdict 10); added 2026-11-26 by the referee of M94; rewritten 2026-11-27 by the round-11
+  close review
 
 ## Constructions, closed lines, near-axis
 
@@ -478,23 +481,23 @@ Rewrite an entry when its lesson changes; do not append updates.
     odd block at the crossing is z-free, so rank C10^p <= 34 and coker C10^p >= 10. So the Cramer rule gives (AX_p) no
     container and no fewer parameters: do not launch it to lower A_p's price. Even in vacuum the container did not
     make (i) cheaper (K63, K71).
-- Scope: statements: X36 (exact counterexamples to (B_p) below stage 9 and to vacuum-form (R*_p) at stage 14), X24.
-  Not needed for (AX_p): an isodynamic jet has F = F(psi), so F'(x0) = 0 at the crossing (a = 0) and
-  K(x0) = F'(x0)/(2F) = 0, which its normalisation K(x0) = 1 excludes (Theorem A_p assumes F'(x0) != 0; proved, one
-  line, M100 REVIEW verdict 11). Mechanisms: R11 I102 for (i) and the (ii-a) first target (chart B and (ii-b) have
-  v = 0, so re-centring is silent there). For a fixed profile 2-jet a stage-9 container of dimension 3 exists, but no statement of the
-  project fixes the profile, and stage 10 fails there on a curve anyway. The pressure Lemma 1 has vacuum's form
-  (v_P + v_u = g0 s0, so v^p != 0 on (i)'s scope; [[6770bf8b|Velocity of the odd second jet with pressure: M40's
-  Lemma 1 in vacuum form (X46 referee)]], exact, one engine). Not shown: the pressure odd ranks beyond the top block
-  (no engine), generic Pi10^p = 0 (it follows if rank C10^p = 33, vacuum's value), the pressure Theorem 2 (sketched
-  in outline by X52, `mechanism.md` Sec. 6; the pcross dictionary unchecked).
+- Scope: statements: X36 (exact counterexamples to (B_p) below stage 9 and to vacuum-form (R*_p) at stage 14), X24. Not
+  needed for (AX_p): an isodynamic jet has F = F(psi), so F'(x0) = 0 at the crossing (a = 0) and K(x0) = F'(x0)/(2F) =
+  0, which its normalisation K(x0) = 1 excludes (Theorem A_p assumes F'(x0) != 0; proved, one line, M100 REVIEW verdict
+  11). Mechanisms: R11 I102 for (i) and the (ii-a) first target (chart B and (ii-b) have v = 0, so re-centring is silent
+  there). For a fixed profile 2-jet a stage-9 container of dimension 3 exists, but no statement of the project fixes the
+  profile, and stage 10 fails there on a curve anyway. The pressure Lemma 1 has vacuum's form (v_P + v_u = g0 s0, so v^p
+  != 0 on (i)'s scope; [[6770bf8b|Velocity of the odd second jet with pressure: M40's Lemma 1 in vacuum form (X46
+  referee)]], exact, one engine). Not shown: the pressure odd ranks beyond the top block (no engine), generic Pi10^p = 0
+  (it follows if rank C10^p = 33, vacuum's value), the pressure Theorem 2 (sketched in outline by X52, `mechanism.md`
+  Sec. 6; the pcross dictionary unchecked).
 - Evidence: statements exact over Q. Mechanisms: heuristic count; the shape is accepted in outline (from M19's Lemma
   1), the tail counts CLAIM (mod p at three primes, pcross over dual numbers), the pressure Lemma 1 exact (sympy, the
   referee's own), the top block and the count criterion accepted in outline (a hand computation; X52 REVIEW verdicts
   8-9). Source: X24, X32, X36 `result.md`; M24 Lemma 1G; `swarm/M100/REVIEW.md` (verdict 11);
   `swarm/X46/PRIOR_ART.md`, `swarm/X46/REVIEW.md` (verdicts 1-5, 12); `swarm/X52/REVIEW.md` (verdicts 7-9); added
-  2026-11-18 (extraction from rounds 1-7); rewritten 2026-11-26 by the referee of M100 and 2026-11-27 by the referees
-  of X46 and X52
+  2026-11-18 (extraction from rounds 1-7); rewritten 2026-11-27 by the referees of X46 and
+  X52
 - Reopen if: a pressure odd engine shows generic Pi10^p != 0 (rank C10^p = 34, the top block's maximum, with
   rank M10^p <= rank C10^p + 1, so that E_10 has codimension <= 1).
 

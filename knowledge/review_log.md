@@ -1,4 +1,4 @@
-Last updated 2026-11-27 16:22 by the referee of X56 (Claude Opus 5.5)
+Last updated 2026-11-27 16:40 by the knowledge cleanup agent of round 11's close (Claude Opus 5.5): section "Round 11 close"
 
 # Knowledge reviews
 
@@ -1004,3 +1004,43 @@ By the referee of X56 (prior-art check of R11 I112, no lane; `swarm/X56/REVIEW.m
 
 Checked against sources: X56's citations of M108 Sec. 3 (C_V, C_13, s = -h, deg >= 2600) and R11 U46 match; M108's
 check is unrefereed. The s = 0 graph was already exact (X49 REVIEW verdict 2); the corner Jacobian over Q is new.
+
+## Round 11 close (27 Nov): cleanup of round 11's knowledge changes
+
+By one Opus agent of the round's cleanup cycle (`rules/ORCH.md`, "A round's life" 2), 27 Nov 16:40. Scope: every entry
+that `git diff a78d8e1..bb99ac8 -- knowledge/*.md` adds or changes (round 11 opened 24 Nov 17:24), the attempts ledger
+for the statements round 11 worked on, and K76 (the orchestrator's request). Sources read: the REVIEWs of X45, X47,
+X48, X49 (and REVIEW_2), X50, X51, X52, X54, X55, X56 (verdicts, knowledge changes), `rounds/R11/LANES.md`, the M77,
+M88, M93 rows of `rounds/R11/JOBS.md`, `rules/CLUSTER.md` ("Weights", Access), `rules/LANE.md` (Cluster requests),
+`qslib/README.md` (weighted inputs), the graph's statuses of every fact the five files link. The text before this
+review is in commit bb99ac8. Counts: kept 27 (several with evidence trails cut), rewritten 8 (K76 among them), split 1
+(K84 into K84 and the new K93), merged 0, removed 0; ledger: about a dozen places edited, no line added.
+
+| Entry | File | Action | Reason |
+|---|---|---|---|
+| K5, K6, K7, K9, K66, K88 | M | kept (K5, K88: evidence trail cut to the last rewrite; K66: scope rewrapped) | K5 checked against X55 REVIEW verdicts 1-2; the others read for duplicates and stale pointers, not re-checked line by line |
+| K10 | M | kept (scope rewrapped, trail cut) | the mechanism bullet checked against X52 REVIEW verdicts 7-9 (top block, coker C10^p >= 10, the dimension test) |
+| K63 | M | rewritten (Lesson regrouped: decided runs, price per direction, E_T, X38; Scope, Evidence, Reopen if; index line) | the guard plane h0 = 0 is confirmed (the I95 checker; Singular `[1]` at both primes, M88/I95SING, job logs not yet checked); ET0's plane runs were cancelled once d8c90967 covered h0 = 0; the Reopen condition on I95 and ET0 was out of date |
+| K71 | M | kept (a broken line joined, trail cut) | round-11 clauses checked against the M96, M101, M103, X52 verdicts it cites |
+| K91 | M | rewritten (the escape link, the closing sentences, Evidence; index line) | it linked 0d44ccda, superseded by ec538089 (X51's referee); "plan the edge through (AX0)" has been done: Z_0 `[1]` mod 65521, 65519 (98b7cf3a, CLAIM) and the reduction bb37a100 (ACCEPTED, superseding 319e2825) close the edge with bounded low jet where h s kappa_6 P5 != 0; what is left is named |
+| K18 | T | rewritten (the weighted-order paragraph, Evidence) | the same numbers stood in K18, K59, K63 and K70: K18 keeps its own point (the split cores' generic charts closed when weighted) and points to K59, K63 |
+| K21, K54, K59, K65, K67, K82 | T | kept (evidence trails cut to the last rewrite; K65 and K67 sources completed) | spot-checked: K21 against X55 verdict 1, K54 against X54 verdict 5; K67's circuit bullet against X56's knowledge changes |
+| K31, K39, K40, K44, K72, K81, K85, K86, K89, K92 | T | kept, not edited | read for duplicates and stale pointers (K39's 13 forms agree with K81 and the index); not re-checked against the M90, M91, M95, M87, M100 reviews |
+| K45 | T | rewritten (Scope regrouped by locus: h g s != 0, s = 0, g = 0, h = 0, method for a new wall; X45 source added) | five referees had appended one clause each; nothing removed |
+| K60 | T | rewritten (one sentence) | "Since 25 Nov a rule" restated as a pointer to the rule, without the policy date |
+| K70 | T | rewritten (103 -> 78 lines; Not tried, Reopen if, Evidence, trail) | collected updates of six reviews: the calibration CLI is in `qslib/README.md` ("The line check"), the request rule in `rules/CLUSTER.md` ("Weights"), W11ALL's and (AX0)(i)'s run costs in K63 and K59; dropped: "on all three planes the best g tried was the median unknown weight" (M106's plane contradicts it: the median's g = 3 was 10x slower than g = 8; no statistic predicts g); "Not tried: g > 1 on the runs K18 and K63 call the wall (R11 I93)" out of date (M106 ran (AX0)(i)'s wall at g = 16; W11ALL is decided) |
+| K84 | T | rewritten and split (Lesson, tests regrouped: (T1)/(T2), (T2) without a basis over Q, charts/corners/walls, pitfalls; Scope's per-stratum results replaced by `attempts.md` pointers; trail cut; index line) | seven reviews had appended to it (177 lines, a 20-line index line); the ideal-level tests (M83-M86, X47, X50) stay in K84 |
+| K93 | T | new (split from K84; index line; next free K94) | the pointwise route (X45, X48, X51 at W11ALL's g0-edge; X47's graph pieces and X49's raw corner of model J; X54 verdict 9's contraction check; the `compose` pitfall) is a different method with its own stop; no graph fact cites K84 for it |
+| K90 | T | rewritten (Lesson's incident sentence, CKPT_ONE, the move procedure's tail, third place, Evidence) | "CKPT_ONE not yet on a production run" was out of date (Q2PLANE 65519, master, 375-405 GiB images); "With M88's five runs there, each quota holds" was state, not a lesson; gpool's rule is in `rules/CLUSTER.md` |
+| K57, K69, K87 | P | kept (K57: X51 source and trail; K87: rewrapped) | X51's C1-slice bullet checked against X51 REVIEW (Errors 3) |
+| K76 | P | rewritten (Lesson, Evidence; index line) | the orchestrator's request: "Cluster requests stay free; early escalation costs only a round trip" contradicted the structure-first rule (`rules/LANE.md`, Cluster requests); the lesson kept (do not fit a needed computation into local caps) with the rule's frame; the policy-history sentence removed |
+| INDEX | - | rewritten (lines of K63, K70, K76, K84, K91; K93 added; next free K94) | as the entries |
+| attempts.md | A | rewritten ((AX)(i): Statement (mod p at stage 11 on all of g0 s0 != 0); M94, M97 lines (their superseded facts' restatements ec538089, bb37a100); X45, X48, X51 lines point to K93, X47, X49 lines to K67/K84/K93; the closing paragraph: round 11's tried ideas, open ones in `rounds/R12/IDEAS.md`; X45, X48, X51 and the (AX0)(i) "Over Q" line point to the `missing` of 0ff527cf and ea4faafd for the lifts' open strata (the graph cleanup's one home); X42 line: 319e2825 now bb37a100; (AX_p): X46 line, X52's bound) | links to superseded facts; one home for open strata; ledger state after round 11 |
+
+Round 11's attempts are in the ledger for every statement worked on except the prior-art checks M93 (the
+three-parameter lift of (i), and its cluster gate M93/GATE), M107 (folded into X47's line) and M108 ((AX0)(i) by more
+Cramer circuits): unrefereed, so not entered (`rules/ORCH.md`, A lane's life 2); several lines cite them.
+
+Not changed, though checked: the facts named in the edited entries (statuses read from `knowledge/graph/`; only
+0d44ccda and 319e2825 were superseded, and the ledger's M81 and M75 lines already name their successors). No
+evidence level was raised; job-log readings are labelled as such.

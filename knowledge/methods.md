@@ -1,4 +1,4 @@
-Last updated 2026-11-27 16:22 by the referee of X56 (Claude Opus 5.5): K67 (X56)
+Last updated 2026-11-27 16:40 by the knowledge cleanup agent of round 11's close (Claude Opus 5.5): K84 split into K84 and K93; K18, K45, K60, K70, K90 rewritten; trails
 
 # Knowledge base: methods and tools
 
@@ -25,19 +25,15 @@ formats: `qslib/README.md`.
   cap (46 and 75 GB, F4 degree 21 and 17; M52's used about 1.3 of its 32 cores at the end). Splitting on a pivot's
   non-unit factor made the special chart cheap but left the generic fibre in the generic chart. Do not resubmit a
   generic chart of a split core as it is; reformulate it (M52 `result.md` Sec. 6-8). In a weighted order (K70) both
-  closed:
-  - M52's chart AN plane gave `[1]` with msolve 0.11.0 at 65521 in 23 h and at 65519 in 37 h (111 GB; M61/IIA10W),
-    and with msolve master at both primes in 6-7 h (M84); cluster-result checked (`swarm/M84/REVIEW.md`, addenda
-    24-25 Nov);
-  - M48's chart AN, the same input as C10SYM's, gave `[1]` at both primes on the workstation in 3.5 min and 4.1 GB
-    per prime (covering weights (3, 2, 4), guard weight 16, master, 4 cores; M106, checked by its referee).
-  The same recipe (monomial-pivot core, covering weighted order, master, `-m 300`, DMTCP) decided (AX)(i) at stage 11
-  with all three parameters symbolic in one run per prime (14 h 08 / 27 h 33, 161 GiB; M88/W11ALL, checked; K63).
+  closed: M52's chart AN plane `[1]` at both primes (0.11.0 in 23-37 h / 111 GB, master in 6-7 h; M61/IIA10W,
+  M84/MPLANE; cluster-result checked, `swarm/M84/REVIEW.md` addenda 24-25 Nov), and M48's chart AN, C10SYM's input,
+  on the workstation in minutes (M106, K59). The same recipe (monomial-pivot core, covering weighted order, master,
+  `-m 300`, DMTCP) decided (AX)(i) at stage 11 with all three parameters symbolic in one run per prime (M88/W11ALL,
+  checked; K63).
 - Evidence: job logs. Source: JOBS files; referee cluster addenda; X35 `toric_equivalence.md`; M26, M27 `result.md`;
   `swarm/M48/REVIEW.md`, `swarm/M52/REVIEW.md`; `rounds/R10/JOBS.md`, `rounds/R11/JOBS.md` (M61/IIA10W, M84/MPLANE,
-  M88/W11ALL); `swarm/M88/REVIEW.md` verdict 1; added 2026-11-18 (extraction from rounds 1-7); rewritten 2026-11-25 by
-  the cluster-result checker of M61/IIA10W 65519d; M88's run added 2026-11-26 by the referee of M88; M48's chart AN
-  (weighted, `swarm/M106/PRIOR_ART.md`, `swarm/M106/REVIEW.md` verdict 3) added 2026-11-26 by the referee of M106
+  M88/W11ALL); `swarm/M88/REVIEW.md` verdict 1; `swarm/M106/REVIEW.md` verdict 3; added 2026-11-18 (extraction from
+  rounds 1-7); rewritten 2026-11-27 by the round-11 close review
 - Reopen if: an F4 log shows convergence (degree stops growing, matrices shrink).
 
 ### K19. Formulation rules for exact parametric runs
@@ -127,7 +123,7 @@ formats: `qslib/README.md`.
 - Evidence: exact mod p (construction; the referee's rebuild is byte-identical, again on 26 Nov from the committed
   tree); the `[1]`s are CLAIM. The split pitfall was observed. Source: M48 `j48.py`, `theorem.md`, `REVIEW.md`;
   `swarm/M52/REVIEW.md` verdict 2; `swarm/M106/REVIEW.md` verdicts 1, 3, 7. Added 2026-11-19 by the referee of M48;
-  rewritten 2026-11-20 by the referee of M52; the weighted charts added 2026-11-26 by the referee of M106
+  rewritten 2026-11-26 by the referee of M106
 
 ### K61. Parameter coordinates adapted to the indicial table: whole planes with numeric pivots
 - Lesson: For (AX_p), take h^ = h0 + (p0 + l0)/2 and c0 = p0 + l0 (with g0, p0) as the parameters. At fixed
@@ -197,103 +193,78 @@ formats: `qslib/README.md`.
 - Lesson: msolve has only DRL. Substituting x -> y^w for any variable (unknowns, Rabinowitsch guard variables,
   parameters) gives F4 in a weighted order, and `[1]` is unchanged: K[y] is free over K[x], so J ∩ K[x] = I (a zero
   pulls back over the closure by taking w-th roots, guards included). Three choices: a covering vector for the
-  unknowns, its scale k against the parameters (weight 1), and the guard weight g.
+  unknowns, its scale k against the parameters (weight 1), and the guard weight g. On the cluster this decided every
+  plane and volume that DRL had not (list below); submit the weighted form of a plane that must give `[1]` with or
+  before the DRL one.
   - Covering vector: every unknown in some weighted top form, least maximal weighted degree (`swarm/M60/wsearch60.py`;
     `swarm/M104/wsearch104.py` for any msolve input). On (AX)(i) it turned DRL failures at 3 GB into `[1]` in 5-70 s
     at about 0.2 GB on every line tried, at stages 10-11, with three cores (M60's, CORE10, M50's). None exists for
     E_T's forms (K63) or M77's Q2PLANE input (at best 32 of 48 unknowns uncovered).
-  - **The guard weight g** (each Rabinowitsch variable -> its g-th power) is the knob that carried to planes. Plane
-    runs at 65521 (M104; memory and F4 counts do not depend on the node, times across CPU models do):
-    - (i)'s plane h0 = 3 at stage 11, five weightings in one job per prime (both primes): x2 g4 and x1 g4 took
-      1.8-2.0x less CPU and 1.4-1.6x less memory than the production weighting x1 g1 (1611 CPU s / 4.4 GB), and 7-8x
-      less CPU than x2 g1. x2 g2 lost to x1 g1.
-    - Z_0's plane at x2 g2: 47 GiB against x2 g1's 122.5 GiB, largest matrix 3.3x smaller, 2.4x less CPU on another
-      CPU model.
-    - (ii-a)'s chart-AN plane at x2 g4: 11.8 GiB and 21 min against x2 g1's 184 GB and 7 h 22 on another CPU model.
-      The run's own preempted segment showed its node at least 1.6x faster, so the time gain on one model is
-      probably 10-13x. At x2 g8 (same CPU model as g4) it took 3.2x the CPU and 1.8x the memory of g4.
-    On generic lines, g > 1 cut CPU 1.3-4.6x and memory 2-6x on four of five systems (Z_0, (i), W11ALL's core, (ii-a)).
-    On ET0 (E_T on h0 = 0) g = 1 was best on both lines tried (g = 2, 4, 8: 1.1-1.7x slower); ET0's plane is
-    untested. The cost is not convex in g, too heavy loses, and dropping the guard rows is worse than any weight
-    tried. No row statistic predicts g.
-  - **The scale** k (the unknowns' weights times k, parameters weight 1): a U-shape with a sharp bad side (k < 1 or a
-    parameter weight > 1: unfinished or 10x slower); beyond the optimum the closing degree grows about linearly in k.
-    The row statistic lambda* (`swarm/M104/cal104.py`; the least scale at which every equation's top form contains
-    its highest-unknown-degree terms, maximised over the equations without guards) picked the best line scale, or one
-    within 10 % of it, on the lines of five systems (ET0's s = 2 included) and missed by 1.25x on ET0's generic line.
-    A line's scale did not carry to a plane at g = 1: on (i)'s plane x2 g1 took 4x the CPU of x1 g1 (same node, both
-    primes) where the line had them tied; at g = 4 the two scales tied. Choose k and g together.
-  - **Lines give the sign, not the size or the best g.** Against g = 1 the lines' sign held on all three planes. The
-    size did not transfer: (i) 1.9-4.6x CPU on lines, 1.8-2.0x on the plane; (ii-a) 1.3-1.6x CPU and 3-6x memory on
-    lines, 10-20x and 15x on the plane. The best g did not transfer either: (ii-a)'s lines put g = 8 1.15-1.24x ahead
-    of g = 4, and the plane ran 3.2x faster at g = 4. On all three planes the best g tried was the median unknown
-    weight at the chosen scale ((i) at x2: g = 1, 2, 4 tried; (ii-a) at x2: 1, 4, 8; Z_0: 2 alone), on coarse grids;
-    on lines it was not (below). A fourth plane kept its line's sign: M93's nr2 k 3 (line 2.3x, plane 1.6x at g = 4;
-    M105). Heuristic.
-  - **Calibration** (minutes; qslib since M105): `python -m qslib.calibrate IN --par P1,P2[,P3..] --mode g2 --linalg
-    <the run's -l> --pairs <its -m>` runs g = 1 against g = 4 at the input's unknown weights on one generic line (any
-    number of parameters; `--lines 2` for two) in the run's own msolve mode (K60), and prints the CPU, memory, rounds
-    and largest matrix of each and a verdict (WEIGHTED / PLAIN / plain+twin / BOTH); `--grid` is cal104.py's grid of
-    scales and g = 1, 2, 4, 8; `--write` writes the full input at the chosen weight; `--print-cluster` the same check
-    as a cluster job. Inputs are reweighted with `python -m qslib.msolve reweight IN OUT --guards g` (SETS each guard's
-    exponent; `--w v=k` multiplies, as `prof104.py --rekummer`, whose files it reproduces byte for byte). Calibrate on
-    generic lines (a coordinate line can be far easier: Z_0's h = 3). **Which g to send:** g = 4 unless the line check
-    says g = 1. The median unknown weight is not a rule: on 26 Nov's units it missed in both directions (M93's g0 edge:
-    g = 1 best by 1.2x where the median is 3; X43's DRL units Bs, utT, vtT: g = 4 better by 1.9-2.2x where it is 1);
-    g = 4 was within 1.7x of the best on all 19 objects where it ran, g = 1 out of memory or 1.9-20x slower on ten
-    (`swarm/M105/PRIOR_ART.md` Sec. 5). A heavier weight can beat g = 4 where the lines cannot tell. On (AX0)(i)'s
-    model-J chart AN (M106; three parameters, covering vector (3, 2, 4)) g = 16 ran a generic plane in 30 CPU s
-    against g = 8's 79 and g = 4's 113 (3.8x), and it was the only weight whose volume fit 4.8 GB (g = 8 and 32 did
-    not). There the median rule's g = 3 was 10x slower than g = 8 on the plane s = 1, and the lines (seconds) could
-    not rank g = 4-16 (`swarm/M106/PRIOR_ART.md` Sec. 4, 8; `swarm/M106/REVIEW.md` verdict 9). A line where g = 1 wins
-    still had g = 4's largest matrix 7.6x smaller (the g0 edge): for a memory-bound plane send both forms. The request rule is `rules/CLUSTER.md`, "Weights" (the
-    user, 26 Nov: M105's draft with its referee's two changes, and `--guards 1,4,16` with a plane comparison for a run
-    that decides a statement). When the plane decides something, also send the previous weighting. When the size of a gain
-    matters, run the variants in one job (one node, as M104/P1): node models differ by 1.6x and more.
-  - On the cluster, weighting decided planes that DRL had not:
-    - (ii-a)'s chart AN (K18): 0.11.0 at x2 g1 23-37 h / 111 GB; master at x2 g1 6-7 h / 183-185 GB; x2 g4 21 min /
-      12 GB.
-    - The (AX0) stage-9 plane Z_0: M97 at x2 g1 about 2 h / 125 GiB, M104 at x2 g2 37 min / 47 GiB. The DRL forms
-      were killed at 128 GB in degree 18.
-    - W11ALL ((AX)(i) at stage 11, three parameters, W3 g1): 14 h 08 / 161 GiB at 65521 (M88).
-    - On the workstation, (AX0)(i)'s three-parameter chart AN (M48/C10SYM's input; DRL: no answer at 84000 s on 32
-      threads, 46 GB): (3, 2, 4) g16 in 3.5 min / 4.1 GB per prime on 4 cores (M106; checked by its referee).
-    For a plane that must give `[1]`, submit the weighted form with or before the DRL one.
+  - **The guard weight g** (each Rabinowitsch variable -> its g-th power) is the knob that carried to planes (M104,
+    65521; memory and F4 counts do not depend on the node, times across CPU models do): (i)'s plane h0 = 3 at stage
+    11, x1 or x2 at g = 4: 1.8-2.0x less CPU and 1.4-1.6x less memory than the production x1 g1 (1611 CPU s /
+    4.4 GB), both primes, one job per prime (x2 g2 lost to x1 g1); Z_0's plane at x2 g2: 47 GiB against 122.5 GiB,
+    2.4x less CPU on another CPU model; (ii-a)'s chart-AN plane at x2 g4: 21 min / 11.8 GiB against x2 g1's 7 h 22 /
+    184 GB on another CPU model (probably 10-13x in time on one model), and g = 8 took 3.2x the CPU of g = 4. On
+    generic lines g > 1 cut CPU 1.3-4.6x and memory 2-6x on four of five systems; on ET0 (E_T on h0 = 0) g = 1 was best
+    on both lines (g = 2-8 1.1-1.7x slower; its plane untested). The cost is not convex in g, too heavy loses, and
+    dropping the guard rows is worse than any weight tried.
+  - **The scale** k (the unknowns' weights times k): a U-shape with a sharp bad side (k < 1 or a parameter weight > 1:
+    unfinished or 10x slower); beyond the optimum the closing degree grows about linearly in k. The row statistic
+    lambda* (`qslib.weights`; the least scale at which every guard-free equation's top form contains its
+    highest-unknown-degree terms) picked the best line scale or one within 10 % on five systems and missed by 1.25x on
+    ET0's generic line. A line's scale did not carry to a plane at g = 1 ((i)'s plane: x2 g1 4x the CPU of x1 g1 where
+    the line had them tied; at g = 4 they tied): choose k and g together.
+  - **Lines give the sign, not the size or the best g.** Against g = 1 the line's sign held on all four planes tried
+    ((i), (ii-a), Z_0, M93's nr2 k 3: line 2.3x, plane 1.6x at g = 4, M105); the size did not ((i): 1.9-4.6x CPU on
+    lines, 1.8-2.0x on the plane; (ii-a): 1.3-1.6x CPU and 3-6x memory on lines, 10-20x and 15x on the plane), nor
+    did the best g ((ii-a)'s lines put g = 8 1.15-1.24x ahead of g = 4; the plane ran 3.2x faster at g = 4). No row or
+    profile statistic predicts g: the median unknown weight missed in both directions (M93's g0 edge: g = 1 best by
+    1.2x where the median is 3; X43's units Bs, utT, vtT: g = 4 better by 1.9-2.2x where it is 1), while g = 4 was
+    within 1.7x of the best on all 19 objects where it ran and g = 1 out of memory or 1.9-20x slower on ten
+    (`swarm/M105/PRIOR_ART.md` Sec. 5). A heavier weight can win where lines cannot rank: on (AX0)(i)'s model-J chart
+    AN (M106; covering vector (3, 2, 4)) g = 16 ran a generic plane 3.8x faster than g = 4 and was the only weight whose
+    volume fit 4.8 GB (g = 8, 32 did not); the median's g = 3 was 10x slower than g = 8 on the plane s = 1. Where g = 1
+    wins on a line, g = 4's largest matrix can still be much smaller (7.6x on M93's g0 edge): for a memory-bound plane
+    send both forms.
+  - **What to send:** g = 4 unless the line check (`python -m qslib.calibrate`: g = 1 against g = 4 on a generic line
+    in the run's own mode; `qslib/README.md`, "The line check") says g = 1; the request rule, twins and the higher
+    weight for a run that decides a statement are in `rules/CLUSTER.md`, "Weights". Calibrate on generic lines (a
+    coordinate line can be far easier: Z_0's h = 3). When the size of a gain matters, run the variants in one job (one
+    node, as M104/P1): node models differ by 1.6x and more.
+  - Decided on the cluster where DRL had not: (ii-a)'s chart AN plane (K18; 0.11.0 at x2 g1 23-37 h / 111 GB, master
+    6-7 h / 183-185 GB, x2 g4 21 min / 12 GB); Z_0 (M97 at x2 g1 about 2 h / 125 GiB, M104 at x2 g2 37 min / 47 GiB;
+    the DRL forms killed at 128 GB in degree 18); W11ALL, (i) at stage 11 on all three parameters (K63). On the
+    workstation (AX0)(i)'s three-parameter chart AN, DRL's no-answer at 84000 s on the cluster (K59).
   - Solve mode (the points themselves) is not helped: the point count is multiplied by prod w_j over all substituted
     variables, so a zero-dimensional second route through a weighted form grows FGLM; M97's DRL solve-mode route died
     at 128 GB.
   - Controls: vdim is multiplied by exactly prod w_j. Use the vdim identity at a point (CORE10 on (1, -2, t):
     12048 = 2 x 6024; (ii-a)'s chart AN at (3, 5): 338 x 16, x 20; M97's single zero of F3 on h = 11 mod 101: 1 and
-    32), and a planted finite set on a line where one exists: M52's chart B of the stage-9 rows on g0 = 6 gave
-    1124 x prod w exactly for prod w = 1-8, in 7-64 s. A control that must come out non-unit over a curve of jets goes
-    in DRL (or a weighted order without substitution), never in the Kummer form: the stage-9 control of (i)'s h0 = 0
-    core on a line (prod w = 5443200 on its ten unknowns) stopped at 3 GB weighted (M88's referee); in DRL it still
-    needed more than 6 GB (I95 checker, `swarm/M88/review/I95_CHECK.md` verdict 4).
-- Scope: msolve 0.11 and master, 65521/65519. Planes with g > 1, all at 65521 and (i)'s also at 65519: (i)'s h0 = 3 at
-  stage 11 (x1 g1, g4; x2 g1, g2, g4; M104/P1), Z_0 (x2 g2; M104/P2), (ii-a)'s chart AN (x2 g4, g8; M104/P3). Planes
-  at g = 1: (ii-a)'s chart AN at x2 (M61/IIA10W, M84/MPLANE), Z_0 at x2 (M97/Z0W). Lines: Z_0 (h = 3 and a generic
-  line), (i)'s h0 = 3 line, W11ALL's core line, (ii-a)'s chart AN (l1, l2), ET0 (s = 2 and a generic line), single runs
-  on 4 threads (ET0's generic line on 16). Three parameters (M105): the lines of M93's chart units nr2 k 3 and ni3 k 8
-  (g = 4 2.2-2.3x less CPU, largest matrix 3.8-9x smaller; the referee reproduced both, ni3 on a second line); nr2 k 3's
-  plane at zg^4 took 340 CPU s / 2.6 GB against the plain plane's 536 s / 5.2 GB on another node model (M93/GATE
-  30658145; a job-log reading). Three parameters (M106): (AX0)(i)'s chart AN, its volume at (3, 2, 4) g = 8, 16, 32
-  (4.8 GB cap), its planes at g = 1-16 and its lines, both primes for the volume. Not tried: g > 1 on the wall runs of R11 I93 and on ET0's plane (R11 I94); M93's g0
-  edge at zg^4 above 128G (R11 I100); a weighted parameter on a plane (on lines always worse). Singular is no
-  substitute: on (i)'s h0 = 0 stage-11 lines, which msolve on the Kummer form decides in 2.4-6 s, `std` and `slimgb`
-  in wp(level weights) without the substitution, and `std` in dp on msolve's own input, gave no answer in 25-58 min
-  (under 0.7 GB; I95 checker).
+    32), and a planted finite set on a line where one exists (M52's chart B on g0 = 6: 1124 x prod w exactly for
+    prod w = 1-8, in 7-64 s). A control that must come out non-unit over a curve of jets goes in DRL, never in the
+    Kummer form: the stage-9 control of (i)'s h0 = 0 core on a line (prod w = 5443200) stopped at 3 GB weighted, and
+    in DRL needed more than 6 GB (I95 checker).
+  - Singular is no substitute: on (i)'s h0 = 0 stage-11 lines, which msolve decides on the Kummer form in 2.4-6 s,
+    `std` and `slimgb` in wp(level weights) without the substitution, and `std` in dp on msolve's own input, gave no
+    answer in 25-58 min (I95 checker).
+- Scope: msolve 0.11 and master, 65521/65519. Planes with g > 1 (65521; (i)'s also at 65519): (i)'s h0 = 3 at stage
+  11 (M104/P1), Z_0 (M104/P2), (ii-a)'s chart AN (M104/P3), M93's nr2 k 3 (job log). Lines: Z_0, (i)'s h0 = 3,
+  W11ALL's core, (ii-a)'s chart AN, ET0, the lines of M93's gate units (M105), single runs on 4 threads. Three
+  parameters: (AX0)(i)'s chart AN, its volume at g = 8, 16, 32 (4.8 GB cap), its planes at g = 1-16, both primes for
+  the volume (M106). Not tried: g > 1 on ET0's plane (R11 I94; ET0 is no longer needed for (i) mod p, K63); M93's g0
+  edge at g = 4 above 128G (R11 I100; X51's pointwise argument covers that edge, K93); a weighted parameter on a plane
+  (on lines always worse).
 - Evidence: soundness exact (algebra; ACCEPTED, re-derived by the referees of M60, M61, M97 and M104); runs CLAIM mod p;
   costs measured: single runs, P1 repeated at the second prime with the same ranking, P2 and P3 against baselines on
   other CPU models (`swarm/M104/REVIEW.md` verdicts 1-7). Source: `swarm/M60/result.md`, `REVIEW.md`;
   `swarm/M61/result.md`, `REVIEW.md` (verdicts 3, 4, 9); `swarm/M97/result.md`, `REVIEW.md`; `swarm/M104/result.md`,
-  `PRIOR_ART.md`, `REVIEW.md`; `swarm/M105/PRIOR_ART.md`, `result.md`, `REVIEW.md`; `rounds/R10/JOBS.md`,
-  `rounds/R11/JOBS.md` (M61/IIA10W, M84/MPLANE, M97/Z0W, M88/W11ALL, M104/P1, P2, P3, ETL, M93/GATE);
-  `swarm/M88/review/I95_CHECK.md`. Added 2026-11-19 by the referee of M60; rewritten 2026-11-25 by the referee of M61,
-  2026-11-26 by the referee of M97 and 2026-11-26 by the referee of M104; controls and Singular 2026-11-26 by the I95
-  checker; calibration (qslib, g = 4 by default) and three parameters 2026-11-26 by the referee of M105; (AX0)(i)'s
-  volume and g = 16 2026-11-26 by the referee of M106 (`swarm/M106/PRIOR_ART.md`, `REVIEW.md`).
+  `PRIOR_ART.md`, `REVIEW.md`; `swarm/M105/PRIOR_ART.md`, `result.md`, `REVIEW.md`; `swarm/M106/PRIOR_ART.md` Sec. 4,
+  8, `swarm/M106/REVIEW.md` (verdict 9); `swarm/M88/review/I95_CHECK.md` (verdict 4); `rounds/R10/JOBS.md`,
+  `rounds/R11/JOBS.md` (M61/IIA10W, M84/MPLANE, M97/Z0W, M88/W11ALL, M104/P1, P2, P3, ETL, M93/GATE); added
+  2026-11-19 by the referee of M60; rewritten 2026-11-27 by the round-11 close review
 - Reopen if: a plane whose line said WEIGHTED runs faster at g = 1, or one whose line said PLAIN runs faster at g = 4
-  (M93's s0 and ni3 pairs are the next tests); a row or profile statistic that predicts g (ET0 and M93's g0 edge are
+  (M93's s0 and ni3 gate pairs were to test it; their g = 4 runs ran out of memory at 192G); a row or profile statistic that predicts g (ET0 and M93's g0 edge are
   the cases to explain, R11 U41); a formulation removes the second parameter's cost (K65/K67).
 
 ### K73. The degree of a curve without F4: Newton branches mod p and a relation finder
@@ -366,46 +337,48 @@ formats: `qslib/README.md`.
   coordinates as unknowns or repeat the test at random values of them. Re-check on every guard locus: there the family
   can grow, a coordinate can enter the test, or the free set itself changes, and then a model that holds the generic
   free coordinates at 0 is singular on the locus (no error message: Newton stalls or a tracker dies near it).
-- Scope: M40 `m40_point.full_point` (default 0), and likewise M32's det M. e7_4 and e8_6 enter the columns Pp, q11,
-  o3_3 of M. What the five are (M63, exact, every jet with h g != 0): the four even level-8 directions of ker T_9 and
-  one level-7 direction ([[584ee5f0|Fibre directions are triangular in the z-exponent, stages 9-11 (M63)]]); the
-  stage-10 conditions are affine in them, and the obstruction does not depend on them ([[f306189d|Stage-10
-  obstruction at invariant crossing jets: five functionals (M63)]]). For Pi, (R_A) and E_T the gap is closed exactly
-  on h g s != 0: M40's odd core composed with the even core EC9 contains none of them ([[176699ef|Even core EC9 and
-  K45 for Pi (M70)]]). The reason (M96, exact, two engines): a move in the family changes every column of M by a
-  vector of Z = span(e_500, e_320, e_140, e_311 - e_131), which the column space of C contains when s != 0, so the left
-  kernel of C and kappa^T M are constant on the family ([[75e0c575|Odd system at invariant stage-9 jets: level-8
-  block, free family through Z (M96)]]). At s = 0, where o7_0 no longer reaches e_311 - e_131, Z still lies in col C
-  wherever h != 0 (the stream s(Im zeta^7) carries 13440 h (e_311 - e_131)), and the family's level-7 part is e7_0, so
-  the same holds where h g != 0 ([[634ee970|Odd system and Cramer rule on the face s = 0 (M101)]]). At g = 0 the family
-  has six members (k0 = e7_1 - (6 e3_3 + 3 h^2) e8_3 joins; level-7 parts span(d7, e7_1) where h s != 0), k0 moves M
-  on row 500 only, so Pi is again constant where h s != 0; but k0 takes the stage-10 row [x^5 z] (coefficient
-  proportional to kappa_6), which changes the left kernel of A ([[53994033|Cramer rule on the wall g = 0; Z_0 lies in
-  V cup P (M103)]]). Method for a new wall: re-check the family's level-7 parts, M's derivative along each new
-  direction and the left kernel of A on the rows the identity reads, coordinate-free, with the M63 and M96 referees'
-  definition engines (`swarm/M63/review/ref_engine.py`, `swarm/M96/review/ref_lemma1.py`) with the 2-jet set on the
-  wall: seconds, over Q (`swarm/M103/review/ref_g0_cge2.py`, `ref_g0_dM.py`; s = 0: `swarm/M101/review/`).
-  At h = 0 the family has six members (e7_5 joins) and e7_5 enters the odd core N0
-  ([[841e645a|M40's model on the guard plane h = 0 (M70)]]); whether Pi depends on it is not known (rank N0 was
-  constant in e7_5 at the 26 F_31-rational jets of h = 0), so E_T at h = 0 keeps e7_5 as an unknown (M70's ET0).
-  Nor is it free for the stage-10 functions: its compensated direction q (e7_5 = s; A q in h O^28) leaves F1..F3
-  unchanged at h = g = 0 but moves F4 by 7680 s (4 e3_3 s - 3 e3_0) and F5 by
-  4300800 s^2 (32 e3_3 - 1)(4 e3_3 s - 3 e3_0) (X45 `corner.py`, exact over Q): at the h-corner it is a pivot for F4.
-  On s = 0 the free set is {e7_0, e8_0, e8_2, e8_5, e8_6} (M40's reduction at s = 0), not {e7_4, ...}: the 28 x 28
-  even Jacobian in M56's non-free coordinates has rank 27 on s = 0 and 28 off it, and rank 28 in the s = 0 coordinates
-  (exact mod 2^31 - 1 at random points and float SVD, M92). So M56's Q-model with e7_4 = 0 (M65's 'ET', M79's
-  evaluators, M56's tracker) is singular on s = 0 and ill-conditioned near it (M70's kernel form: condition ~ s^-4
-  where q != 0), and M70's cores hold on h g s != 0 only; at s = 0 hold e7_0 instead (`swarm/M92/prior/ea_newton0.py`,
-  `swarm/M92/review/ea_cert.py`: regular, Krawczyk-certified at a real E_A jet). Pi does not depend on the free
-  coordinates at s = 0 where h g != 0 (634ee970 above); h g = 0 on s = 0 is not covered. M40's own engine reduces at
-  s = 0 and is not affected.
+- Scope: M40 `m40_point.full_point` (default 0), and likewise M32's det M; e7_4 and e8_6 enter the columns Pp, q11,
+  o3_3 of M. By locus:
+  - h g s != 0: the five are the four even level-8 directions of ker T_9 and one level-7 direction (M63, exact, every
+    jet with h g != 0: [[584ee5f0|Fibre directions are triangular in the z-exponent, stages 9-11 (M63)]]); the
+    stage-10 conditions are affine in them, and the obstruction does not depend on them ([[f306189d|Stage-10
+    obstruction at invariant crossing jets: five functionals (M63)]]). Pi, (R_A) and E_T do not depend on them: M40's
+    odd core composed with the even core EC9 contains none of them ([[176699ef|Even core EC9 and K45 for Pi (M70)]]).
+    The reason (M96, exact, two engines): a move in the family changes every column of M by a vector of
+    Z = span(e_500, e_320, e_140, e_311 - e_131), which the column space of C contains when s != 0, so the left kernel
+    of C and kappa^T M are constant on the family ([[75e0c575|Odd system at invariant stage-9 jets: level-8 block, free
+    family through Z (M96)]]).
+  - s = 0: the free set is {e7_0, e8_0, e8_2, e8_5, e8_6} (M40's reduction at s = 0), not {e7_4, ...}: the 28 x 28
+    even Jacobian in M56's non-free coordinates has rank 27 on s = 0 and 28 off it, and rank 28 in the s = 0
+    coordinates (exact mod 2^31 - 1 at random points and float SVD, M92). So M56's Q-model with e7_4 = 0 (M65's 'ET',
+    M79's evaluators, M56's tracker) is singular on s = 0 and ill-conditioned near it (M70's kernel form: condition
+    ~ s^-4 where q != 0), and M70's cores hold on h g s != 0 only; at s = 0 hold e7_0 instead
+    (`swarm/M92/prior/ea_newton0.py`, `swarm/M92/review/ea_cert.py`: regular, Krawczyk-certified at a real E_A jet).
+    M40's own engine reduces at s = 0 and is not affected. Pi is still constant on the family where h g != 0: o7_0 no
+    longer reaches e_311 - e_131, but Z still lies in col C wherever h != 0 (the stream s(Im zeta^7) carries
+    13440 h (e_311 - e_131)) ([[634ee970|Odd system and Cramer rule on the face s = 0 (M101)]]); h g = 0 on s = 0 is
+    not covered.
+  - g = 0 (h s != 0): six members (k0 = e7_1 - (6 e3_3 + 3 h^2) e8_3 joins; level-7 parts span(d7, e7_1)); k0 moves M
+    on row 500 only, so Pi is again constant; but k0 takes the stage-10 row [x^5 z] (coefficient proportional to
+    kappa_6), which changes the left kernel of A ([[53994033|Cramer rule on the wall g = 0; Z_0 lies in V cup P
+    (M103)]]).
+  - h = 0: six members (e7_5 joins) and e7_5 enters the odd core N0 ([[841e645a|M40's model on the guard plane h = 0
+    (M70)]]); whether Pi depends on it is not known (rank N0 was constant in e7_5 at the 26 F_31-rational jets of
+    h = 0), so E_T at h = 0 keeps e7_5 as an unknown (M70's ET0). Nor is it free for the stage-10 functions: its
+    compensated direction q (e7_5 = s; A q in h O^28) leaves F1..F3 unchanged at h = g = 0 but moves F4 by
+    7680 s (4 e3_3 s - 3 e3_0) and F5 by 4300800 s^2 (32 e3_3 - 1)(4 e3_3 s - 3 e3_0) (X45 `corner.py`, exact over Q):
+    at the h-corner it is a pivot for F4.
+  - Method for a new wall: re-check the family's level-7 parts, M's derivative along each new direction and the left
+    kernel of A on the rows the identity reads, coordinate-free, with the M63 and M96 referees' definition engines
+    (`swarm/M63/review/ref_engine.py`, `swarm/M96/review/ref_lemma1.py`) with the 2-jet set on the wall: seconds, over
+    Q (`swarm/M103/review/ref_g0_cge2.py`, `ref_g0_dM.py`; s = 0: `swarm/M101/review/`).
 - Evidence: exact (M70 on M56's Q-model: REVIEW verdicts 3, 5; M63 REVIEW verdicts 6-7; s = 0: M101 REVIEW verdicts
   1-2, two engines; g = 0: M103 REVIEW verdicts 1-2, 5, two engines); mod p at sample orbits before (M40's
   referee); the singularity of the e7_4 models on s = 0: CLAIM (mod p at random points and slices) and numerical.
   Source: `swarm/M40/REVIEW.md`, `swarm/M63/REVIEW.md`, `swarm/M70/REVIEW.md` (verdict 5, Errors 4),
   `swarm/M92/PRIOR_ART.md` (T5), `swarm/M92/REVIEW.md` (verdict 4), `swarm/M96/REVIEW.md` (verdicts 1-2),
-  `swarm/M101/REVIEW.md` (verdicts 1-2), `swarm/M103/REVIEW.md` (verdicts 1-2, 5); added 2026-11-19 by the referee of
-  M40; rewritten 2026-11-26 by the referee of M96 and by the short referees of M101 and M103
+  `swarm/M101/REVIEW.md` (verdicts 1-2), `swarm/M103/REVIEW.md` (verdicts 1-2, 5), `swarm/X45/REVIEW.md`; added
+  2026-11-19 by the referee of M40; rewritten 2026-11-27 by the round-11 close review
 
 ## Gröbner bases, msolve, Singular
 
@@ -485,8 +458,8 @@ formats: `qslib/README.md`.
     Judge progress by CPU time and read the log after the run.
   - For a second prime with `-l 44`, take one in (2^15, 2^16), such as 65519. Below 2^15 msolve silently uses `-l 2`,
     which was 3-4x slower here. With `-l 44` (probabilistic linear algebra) a `[1]` is sound, a non-unit answer is
-    not (`qslib/README.md`, Reading the answer). Since 25 Nov a rule (`rules/CLUSTER.md`): `-l 44` for every run whose
-    expected answer is `[1]`, exact `-l 2` only where a non-unit answer is read.
+    not (`qslib/README.md`, Reading the answer). The rule (`rules/CLUSTER.md`): `-l 44` for every run whose expected
+    answer is `[1]`, exact `-l 2` only where a non-unit answer is read.
 - Scope: msolve 0.11.0; M48's cores (stage 10, 5-7 variables); the IIA10W plane at 65521 (M61/IIA10W against
   M84/PCAPCK). Not measured: master without a cap; the OOM risk of an uncapped exact run (`rules/CLUSTER.md`: exact
   runs use `-m 2000`).
@@ -504,8 +477,8 @@ formats: `qslib/README.md`.
   master); linear algebra 1.0-1.2x; memory +30-38 % on the lines, +65 % on the plane. It gave more than the algorithms
   assessment's higher-ranked trace (K83: no gain) and took the cheap half of a fork (parallel preprocessing is
   upstream; a prime-field trace is about 2 person-days, not worth it now; `rounds/R10/algorithms/README.md` Sec. 5,
-  `INFRA.md` Sec. 5). It is the build for every run (`rules/CLUSTER.md`), with checkpoints (K82) for long ones. A constant factor moves no wall:
-  formulation stays first (K18).
+  `INFRA.md` Sec. 5). It is the build for every run (`rules/CLUSTER.md`), with checkpoints (K82) for long ones. A
+  constant factor moves no wall: formulation stays first (K18).
   - Master's `msolve -V` prints 0.11.0: record the build and the binary. `qslib.msolve.msolve_version` reports a
     build whose help lists `--elim-drl` as '0.11.0+dev' (so the pitfall tests pinned to 0.11.0 skip it); since M90
     every Run carries it (`Run.version`, `Run.executable_path`, `Run.summary()`), `python -m qslib.msolve run` prints
@@ -575,8 +548,7 @@ formats: `qslib/README.md`.
 - Evidence: numerical (job logs read by the referee on the cluster). Source: M84 `rounds/R10/algorithms/INFRA.md`
   Sec. 2, `swarm/M84/runs/ckpt_test_slurm.txt`, `ckcont_test_slurm.txt`; `swarm/M84/REVIEW.md` verdict 2;
   `swarm/M84/cluster/msolve_ckpt.sbatch` (header); `rounds/R10/JOBS.md` (ORCH/ckfix, M84/PCAPCK); added 2026-11-23 by
-  the referee of M84; rewritten 2026-11-24 by the round-10 close review (the `MSOLVE_VER` sentence: the referee of
-  M91, 2026-11-25; master at volume size: the referee of M88, 2026-11-26)
+  the referee of M84; rewritten 2026-11-26 by the referee of M88
 
 ### K89. OpenMP spin-wait: msolve master at 16 threads ran 12-22x slower on AMD EPYC 7352 nodes; PASSIVE removes it
 - Lesson: with OpenMP's default wait policy, msolve master (v3 build) at 16 threads on AMD EPYC 7352 nodes spent
@@ -602,9 +574,9 @@ formats: `qslib/README.md`.
 - Lesson: scratch (`~/orcd/scratch`) has a 1 TB per-user quota that `df` does not show (it reports the whole file
   system; only a write sees the limit: "Disk quota exceeded"). DMTCP writes each new image next to the old one
   (`.dmtcp.temp`, renamed over it when complete), so a run with an image of size S needs 2S free at every checkpoint.
-  A failed write ("writeAll failed during ckpt") stops msolve, and the run is lost back to its last image. On 25 Nov
-  scratch held 1024 GB, 993 GB of it images: Q2PLANE 65521 (366 GB), M88's nine (23-92 GB), and the 65519 run's write
-  stopped at 280 GB (job 30458361, exit 99). Two Q2-size runs (about 360 GB each) cannot both checkpoint on scratch.
+  A failed write ("writeAll failed during ckpt") stops msolve, and the run is lost back to its last image: Q2PLANE
+  65519's write stopped at 280 GB (job 30458361, exit 99) with scratch at 1024 GB, 993 GB of it images (Q2PLANE 65521
+  366 GB, M88's nine 23-92 GB). Two Q2-size runs (about 360 GB each) cannot both checkpoint on scratch.
   - `dmtcp_command --interval <s>` does not change a running computation's interval in DMTCP 4.2: images kept coming
     every 5 s after setting 3600 (login-node test with `sleep`, 25 Nov), and `--status` keeps the old value. The
     interval is fixed at submission (the driver's `<interval_s>`).
@@ -617,10 +589,10 @@ formats: `qslib/README.md`.
     NFS delegation (likely mechanism; one client alone never showed it). The driver restores only an image newer than
     `cpu.sig`, so such bumps can turn a restore into a fresh start. After copying a run directory: open every file
     once for reading from another node (`head -c1`), reset the mtimes (`touch -d`), check `image -nt cpu.sig`.
-  - `CKPT_ONE=1` (driver mode, `swarm/M84/cluster/ckpt_one.sh`, 25 Nov) needs room for one image: the old one is
-    removed when a new write begins, so a kill during a write restarts the run from scratch. Tested on the login node
-    (800 MB process, images every 6 s: the old image went when each write began, the written image was never touched,
-    the last one restored and continued); not yet on a production run.
+  - `CKPT_ONE=1` (driver mode, `swarm/M84/cluster/ckpt_one.sh`) needs room for one image: the old one is removed
+    when a new write begins, so a kill during a write restarts the run from scratch. Tested on the login node (800 MB
+    process, images every 6 s: the old image went when each write began, the written image was never touched, the
+    last one restored and continued) and used on Q2PLANE 65519 (master, images of 375-405 GiB; R11 JOBS).
   - Before submitting a checkpointed run, add up the images of the running ones (`find ~/orcd/scratch -name
     '*.dmtcp*' -size +1G`) and twice the new one's expected size (about the run's memory peak); delete `<tag>.ckpt/`
     when a run ends (K82), including cancelled runs.
@@ -633,16 +605,15 @@ formats: `qslib/README.md`.
     interval away), a job copies `<tag>.ckpt` with `rsync -a`; on the login node, check the copy (sizes, mtimes),
     recall the delegations and reset the mtimes as above (`touch -r` from the originals), check stability over 30 s
     and `image -nt cpu.sig`, then rename the original to `<tag>.ckpt.scratch` and put a symlink in its place; delete
-    the original. DMTCP writes the next image through the symlink. Done for M88's five runs on 25 Nov (19:48-20:10,
-    one script per run; R11 JOBS ORCH/STORAGE rows). A copy job on node1291 was moved off it (a stat on pool hung
-    there earlier).
-  - Third place: the user's directory in the group's shared pool (`~/orcd/scratch/orch/gpool`; rules/CLUSTER.md:
-    ours only below the link, at most 4.5 TB). With M88's five runs there, each quota holds at the runs' peaks.
+    the original. DMTCP writes the next image through the symlink. Done for M88's five runs (R11 JOBS ORCH/STORAGE
+    rows); a stat on pool hung once on node1291 (keep copy jobs off it).
+  - Third place: gpool, the user's directory in the group's shared pool (`rules/CLUSTER.md`, Access: ours only below
+    the link, at most 4.5 TB).
 - Scope: Engaging, DMTCP 4.2.0, msolve 0.11.0 and master; quota seen by test writes on 25 Nov (the limit's exact
   value from the 1024 GB at which writes failed); pool's quota from `df` on its mount.
-- Evidence: record. Source: `rounds/R11/JOBS.md` (M77/Q2PLANE OUT rows of 25 Nov 15:41, ORCH/STORAGE NOTE);
-  `rounds/R11/cluster_out/M77_Q2PLANE/Q2PLANE_65519_r4_30458361.txt`; ORCH/STORAGE rows of 25 Nov 19:06-20:15
-  (the moves to gpool); added 2026-11-25 by the orchestrator
+- Evidence: record. Source: `rounds/R11/JOBS.md` (M77/Q2PLANE rows of 25-26 Nov, ORCH/STORAGE rows of 25 Nov
+  19:06-20:15); `rounds/R11/cluster_out/M77_Q2PLANE/Q2PLANE_65519_r4_30458361.txt`; added 2026-11-25 by the
+  orchestrator; rewritten 2026-11-27 by the round-11 close review
 
 ### K83. Trace learn/apply (Groebner.jl) does not pay on our lines; traces learned at 16-bit primes do not transfer
 - Lesson: on the h0 = 1 chart AN line, Groebner.jl 0.10.11's `groebner_learn` cost 6.6 plain runs (472-482 s);
@@ -859,9 +830,8 @@ formats: `qslib/README.md`.
   the cluster). The two denominator items: CLAIM (mod p, sample lines and points; M102 REVIEW verdicts 1-2). Source:
   `swarm/M53/result.md` "Method", `theorem.md`, `REVIEW.md`; `swarm/M54/REVIEW.md`; `swarm/M55/REVIEW.md`;
   `rounds/R8/JOBS.md` (M55 rows); `swarm/X38/REVIEW.md` (verdicts 1-3); `swarm/M69/PRIOR_ART.md`;
-  `swarm/M102/PRIOR_ART.md`, `REVIEW.md`; added 2026-11-19 by the referee of M53 and the orchestrator; rewritten
-  2026-11-20 by the round-8 knowledge review, 2026-11-21 by the referee of X38 and 2026-11-26 by the short referee of
-  M102; the random-evaluation bullet rewritten 2026-11-27 15:42 by the referee of X54 (`swarm/X54/REVIEW.md` verdict 6)
+  `swarm/M102/PRIOR_ART.md`, `REVIEW.md`; `swarm/X54/REVIEW.md` (verdict 6); added 2026-11-19 by the referee of M53 and
+  the orchestrator; rewritten 2026-11-27 by the referee of X54
 
 ### K67. Two-parameter statements: bivariate certificates over Q; mod p, plane decisions from line certificates
 - Lesson: a plane statement that is `[1]` mod p lifts to Q as in K65, with series on vertical lines, Pade, one
@@ -921,10 +891,9 @@ formats: `qslib/README.md`.
 - Evidence: exact (M57 Theorems 1, 2, Lemma C; M59 Theorems 1, 2; refereed); X38: lemmas ACCEPTED, the plane CLAIM mod
   two primes. Source: `swarm/M57/theorem.md`, `REVIEW.md`; `swarm/M59/theorem.md`, `REVIEW.md`;
   `swarm/X38/REVIEW.md` (verdicts 4-11), `swarm/X38/cluster/README.md`;
-  added 2026-11-19 by the referee of M57; rewritten 2026-11-20 by the round-8 knowledge review and 2026-11-21 by the
-  referee of X38; the F4 comparison added 2026-11-26 by the referee of M88; X47's two bullets ACCEPTED (exact),
-  `swarm/X47/REVIEW.md` (verdicts 1, 2), added 2026-11-27 09:29 by the referee of X47; the corner limit of circuits
-  proved (X56's prior-art check, `swarm/X56/REVIEW.md` verdicts 2-4), added 2026-11-27 16:22 by the referee of X56
+  X47's two bullets ACCEPTED (exact), `swarm/X47/REVIEW.md` (verdicts 1, 2); the corner limit of circuits proved,
+  `swarm/X56/REVIEW.md` (verdicts 2-4); added 2026-11-19 by the referee of M57; rewritten 2026-11-27 by the referee of
+  X56
 
 ### K75. Two-parameter projections through a small finite fibre: norms, lengths, proper models, Galois transport
 - Lesson: when guarded linear eliminations (pivots free of the fibre unknowns) and a weighted sign quotient reduce the
@@ -1155,24 +1124,27 @@ formats: `qslib/README.md`.
   `swarm/M87/review/rerun.txt`; added 2026-11-25 by the short referee of M87's prior-art check
 - Reopen if: a plane is decided only off extra guard curves (then those curves are edges too)
 
-### K84. From a mod-p UNIT to characteristic 0 at one prime: thick boundaries, adapted charts, the family form
+### K84. From a mod-p UNIT to characteristic 0 at one prime: the exact condition, thick-boundary tests, the family form
 - Lesson: a `[1]` modulo p excludes only the jets integral at a place above p. A non-integral zero reduces to a
   boundary point q of a chart: by valuations, for one weight vector (Lemma V); where the order is high, through a
   weighted blow-up of that locus (Lemma V'); with the guard inverses as coordinates, a projective cover of the
   guarded system always works. The exact condition at q is one membership: no characteristic-0 point with
-  theta != 0 reduces to q if and only if u (p theta)^N lies in I with u(q) != 0, i.e. q is off
-  V(I : (p theta)^oo) ([[029cccaf|Valuative lift criterion: characteristic-0 centres above p are the points of
-  V(I : (p theta)^oo) (X50)]]; textbook algebra). Every tool below is a sufficient test of it. Conversely, a closed
-  point of V(I : (p theta)^oo) mod p on a chart with exact rows is the reduction of a number-field point: a
-  counterexample, never an artefact of p. Passing all charts of a projective cover is equivalent to emptiness over
-  Q, at every prime, so a one-prime lift of a true statement can only stall on the cost of a test. Charts with only
-  necessary rows keep the exclusion direction only. The main test is the Nakayama step
-  [[cec55bc5|From a mod-p UNIT to characteristic 0: thick-boundary Nakayama step (M83)]], with two halves:
+  theta != 0 reduces to q if and only if u (p theta)^N lies in I with u(q) != 0, i.e. q is off V(I : (p theta)^oo)
+  ([[029cccaf|Valuative lift criterion: characteristic-0 centres above p are the points of V(I : (p theta)^oo)
+  (X50)]]; textbook algebra). Every test below, and the pointwise route of K93, is a sufficient test of it. Passing
+  all charts of a projective cover is equivalent to emptiness over Q, at every prime, so a one-prime lift of a true
+  statement can only stall on the cost of a test. Conversely, a closed point of V(I : (p theta)^oo) mod p on a chart
+  with exact rows is the reduction of a number-field point: a counterexample, never an artefact of p. Charts with
+  only necessary rows keep the exclusion direction only.
+- The main test is the thick-boundary Nakayama step
+  ([[cec55bc5|From a mod-p UNIT to characteristic 0: thick-boundary Nakayama step (M83)]]), with two halves:
   - (T1) theta^k lies in I + p at q. Mod p it reads theta^k in Ibar + theta^(k+1) in the residue ring at q
-    (Nakayama there; in the mixed-characteristic ring the same display would already be theta^k in I_q): a
-    statement on the k + 1 top pieces. A certificate
-    D(t) theta^k in I + theta^(k+1) (+ localisation), from one degrevlex basis with t a variable, is far cheaper and
-    sharper than comparing block-order families; D = 1 is common.
+    (Nakayama there; in the mixed-characteristic ring the same display would already be theta^k in I_q): a statement
+    on the k + 1 top pieces. A certificate D(t) theta^k in I + theta^(k+1) (+ localisation), from one degrevlex basis
+    with t a variable, is far cheaper and sharper than comparing block-order families; D = 1 is common. Cheap order
+    k: when every row but a unit pivot starts at theta^2 with constant q_i E, cancel E with the pivot and divide by
+    theta; membership of theta^k becomes membership of theta in a thin ideal mod theta^2 (X47: 467 elements, 69 s,
+    1.3 GB, where the direct colon of the order-3 obstruction timed out at 7200 s).
   - (T2) needs characteristic 0 (mod-p data never give it). Take it in **family form**, with the parameter t a ring
     variable: p is a nonzerodivisor on Z_(p)[t, 1/g][x]/(I + theta^k) at q
     ([[2e47fe33|Family form of the thick-boundary Nakayama step; etale and reduced-fibre criteria (M85)]]). One
@@ -1180,155 +1152,160 @@ formats: `qslib/README.md`.
     residue class at once; a jump of the boundary at a special value of characteristic 0 is (t - a)-torsion and does
     not matter. Taken one arc at a time (flatness over a DVR, Lemma G' over Q(t)), every root of a leading
     coefficient becomes an exceptional residue class: M83's form, whose (T2) classes were artefacts.
-  - Where that basis is out of reach, decide (T2) at q at the associated primes of the special fibre
-    ([[0ccb5a02|Lemma R with lengths: p-torsion is seen at the associated primes of the special fibre (M86)]], L1):
-    the primes that dominate the parameter line are a statement over the DVR A_(p), given by the small basis over
-    Q(t) whatever its leading coefficients do at t0; a vertical prime needs order 1 there plus (T2) with k = 1 from
-    the same unit or a neighbouring chart (transfer). One ideal quotient mod p, (Jbar_k : (t - t0)) = Jbar_k, shows
-    there are none ([[0a191581|Corner and thick units at one residue: Propositions K and V (M86)]]). Lemma E (etale
-    boundary points) and Lemma R (reduced fibre) are special cases; reducedness is sufficient, not necessary.
-  - At a corner point where theta = T fails (a root of D at which a sheet of the other divisor arrives), use
-    theta = T U through Proposition K: three mod-p tests (the bad set reduced, a sheet through it, T U in
-    I + (T^2) + T U pZ, seconds to a minute) plus (T2) of I + T and of the sheet. A certificate for T U itself
-    (M85/CERTP) ran out of memory at 128-380 GB.
-  - What remains exceptional: the roots of D, where the order of theta jumps in the family. They depend on theta: at
-    a corner, theta = the product of the boundary variables removes them where a point of another divisor runs into
-    the corner (D = 1 for the r-corner at two primes).
-  - Where the escaping coordinates enter linearly (an affine chain), no (T2) and no basis over Q is needed: divided
-    coordinates with a unit minor are integral at v, exact chain identities over Q give the valuations of the escaping
-    terms, and what is left is a residue system mod p (X45 at M93's g0-edge, M40's model:
-    [[00066630|Valuation lemma at the g0-edge of W11ALL above 65521: bounded low jet (X45)]]; a raw-coordinate
-    reduction onto a decided plane: [[20033f92|The integral part of W11ALL's h0-edge above 65521 reduces to the plane
-    h0 = 0 (X45)]]). Where the residue system carries a positive-dimensional family (X45: at kappa_6 = W2 = 0 every
-    residue equation vanishes on e3_3 = 0, e4_4 = h^3 s), go one order up, still without (T2) or a basis over Q (X48,
-    [[00f9e6e1|The strata I105 and I104 of W11ALL's g0-edge above 65521 are empty (X48)]]): an exact residue graph
-    over Z_(p) and an exact first-order identity J n* + R S1 = 0 on it (cancel the auxiliary factors of the selected
-    determinant: they divide every numerator), then the order-two coefficient mod p must leave the image of [J | S1].
-    Where the augmented rank drops, remove the exact common linear row lambda_i (R z - n*_ell g) before taking
-    valuations; a binary quadratic pencil remains, read off base derivatives of the cached quadratic column (the
-    tangent vanishes there). At its zeros, normalize twice (V = y / g; divide the rows that vanish on the solved graph
-    by g again): an exact g = 0 boundary point and a unit Jacobian force g = 0 (16 directions over h^2 = -1). A
-    selected-minor projection keeps artefacts where its pivots fail together: test necessity, then compute in the
-    exact finite algebra (contract weighted bases by the guard weight and check that the contraction is a standard
-    basis; source rows reducing to 0 modulo it give only source in contraction, so every point of the contraction is
-    a source point; that it lists every source point needs the other inclusion, from msolve's contraction or a
-    second engine: X54 REVIEW verdict 9; a parametrization whose degree equals the length, with distinct verified
-    points, lists every point: X51's rank-divisor algebras). A single pole whose amplitude enters affinely gives a
-    residue system (X48's Sigma for the e5_1 pole). When its unit is lost too (kappa_6 in m), integral pole
-    coordinates make it cost nothing: t = 1/z, Z = g z (the amplitude), P = z P5 from a unit-pivot row, K = t T; the
-    residues split by res(Z) into small residue systems and the bounded residue cover at z = 0, whose graph F x {Z = 0}
-    is exact for every t; X48's tangent becomes (t n*, R) and its order-two, common-linear-row and pencil tests rerun
-    unchanged (X51, [[420abca6|The stratum A and M93's finite g0-edge of W11ALL above 65521 are empty (X51)]]). Core
-    poles still need leading-coordinate charts as M93's x-infinity does.
   - (T2) is sufficient, not necessary (X50): I = (p theta, theta^2) has theta^2 in I but p-torsion in every
     S/(I + theta^k), k >= 2. Under (T1), theta^k lies in I_q exactly when every class of S/(I + theta^k) killed by p
     lifts to a class of S/I killed by p (M[p], not p-power torsion: 029cccaf's note). Where (T2) fails, inspect that
     torsion before changing order or chart. Exact consequences f with (p theta)^a f in I (vertical rows) may be
     adjoined first. After full p-saturation (T2) holds at some order exactly when q is excluded, but the saturation is
     a basis over Q.
-  - Use the thick ideal I + theta^k, never the radical: M46's reduced Lemma E (K53) is the case k = 1, and it cannot
-    apply where the boundary is non-reduced.
-  - Charts adapted to the Newton data bring every unit to order 1 except isolated loci; corners on which the chart
-    ideal mod p has no zero cost nothing; the cost is set by the order k and by what the ideal contains.
-  - (T2) without a basis over Q (X47, (AX0)(i)'s h-edge at 65521): after a unit pivot is eliminated by its formal
-    root, the thick quotient is filtered by theta-adic pieces R/J_j. When the top coefficient ideal reduces by exact
-    identities (q_j A_i - q_i A_j = E L_i: exact division over Q, p-integral, q_j a guard unit) to as many generators
-    as its residue height (mod p: coprime projections plus a zero-dimensional pivot section), every mod-p syzygy is
-    Koszul and lifts, so R/J_j is p-torsion-free. This replaced a 466-element reconstruction that failed at 7936 bits
+- (T2) without a basis over Q:
+  - At the associated primes of the special fibre ([[0ccb5a02|Lemma R with lengths: p-torsion is seen at the
+    associated primes of the special fibre (M86)]], L1): the primes that dominate the parameter line are a statement
+    over the DVR A_(p), given by the small basis over Q(t) whatever its leading coefficients do at t0; a vertical
+    prime needs order 1 there plus (T2) with k = 1 from the same unit or a neighbouring chart (transfer). One ideal
+    quotient mod p, (Jbar_k : (t - t0)) = Jbar_k, shows there are none ([[0a191581|Corner and thick units at one
+    residue: Propositions K and V (M86)]]). Lemma E (etale boundary points) and Lemma R (reduced fibre) are special
+    cases; reducedness is sufficient, not necessary.
+  - By Koszul lifting (X47, (AX0)(i)'s h-edge at 65521): after a unit pivot is eliminated by its formal root, the
+    thick quotient is filtered by theta-adic pieces R/J_j. When the top coefficient ideal reduces by exact identities
+    (q_j A_i - q_i A_j = E L_i: exact division over Q, p-integral, q_j a guard unit) to as many generators as its
+    residue height (mod p: coprime projections plus a zero-dimensional pivot section), every mod-p syzygy is Koszul
+    and lifts, so R/J_j is p-torsion-free. This replaced a 466-element reconstruction that failed at 7936 bits
     (HREG4FLAT).
-  - Cheap (T1) at order k: when every row but a unit pivot starts at theta^2 with constant q_i E, cancel E with the
-    pivot and divide by theta. Membership of theta^k then becomes membership of theta in a thin ideal mod theta^2
-    (467 elements, 69 s, 1.3 GB), where the direct colon of the order-3 obstruction had timed out at 7200 s.
-  - Walls where a pivot vanishes: first make a ratio (P/h) integral by valuations. Use a unit coefficient where there
-    is one. Over an exceptional graph, the root of three equations with unit Jacobian is unique; identify it with a
-    P = 0 solution over the ring with one more factor inverted and pull P = 0 back by injectivity. Then work in an
-    adapted chart with relative (T1): adjoin (c z - 1) theta^k and theta^(k+1), which specialises only the top
+- Charts, corners, walls:
+  - Use the thick ideal I + theta^k, never the radical: M46's reduced Lemma E (K53) is the case k = 1 and cannot
+    apply where the boundary is non-reduced. Charts adapted to the Newton data bring every unit to order 1 except
+    isolated loci; corners on which the chart ideal mod p has no zero cost nothing; the cost is set by the order k and
+    by what the ideal contains.
+  - What remains exceptional: the roots of D, where the order of theta jumps in the family. They depend on theta: at
+    a corner, theta = the product of the boundary variables removes them where a point of another divisor runs into
+    the corner (D = 1 for the r-corner at two primes). At a corner point where theta = T fails (a root of D at which a
+    sheet of the other divisor arrives), use theta = T U through Proposition K: three mod-p tests (the bad set
+    reduced, a sheet through it, T U in I + (T^2) + T U pZ; seconds to a minute) plus (T2) of I + T and of the sheet.
+    A certificate for T U itself (M85/CERTP) ran out of memory at 128-380 GB.
+  - Walls where a pivot vanishes (X47): first make a ratio (P/h) integral by valuations; use a unit coefficient where
+    there is one. Over an exceptional graph the root of three equations with unit Jacobian is unique: identify it
+    with a P = 0 solution over the ring with one more factor inverted and pull P = 0 back by injectivity. Then work
+    in an adapted chart with relative (T1): adjoin (c z - 1) theta^k and theta^(k+1), which specialises only the top
     coefficient.
-  - A residue graph that carries an exact theta = 0 solution: solve two rows formally at theta = 0, extend the other
-    rows by exact compatibility identities, and compare with the actual zero through a unit Jacobian in coordinates
-    that include theta: theta = 0 follows (X47, the graph at z = 1/24).
-  - A free top-level direction breaks a raw graph argument; divide it out first (X49, the raw (h, s) corner of model
-    J). Where the top unknowns enter only through a combination (U = s k8v0 - (2h + s) k8v1: the direction
-    (2h + s, s, 0) changes no row), the expected s = 0 graph does not exist off a divisor (k8v1 != 0, an order-two
-    obstruction) although the Jacobian has the expected rank. Exact quotient coordinates (Y = U + beta k8v6,
-    T = h k8v6; every row F_low + aY + dT over Q, with constant a or d in two rows) are integral whenever the lower
-    levels are, so top-level poles cost nothing, and they carry an explicit s = 0 zero with a unit Jacobian. In a raw
-    level chain each level's top block may also leave columns that only later rows see (two per level at that corner).
-    Lower levels: eliminate every level >= L by affine pivots with monomial coefficients (a necessary system P_L; any
-    poles above L allowed); the s = 0 graph survives in P_L, and the same comparison closed "levels 3-6 integral"
-    (L = 7). One unbounded unknown closes by a chain of graph comparisons: compare, divide the normal differences and
-    the rows by the boundary, compare again, until the root is an exact zero (three or four steps for a k4v0 pole of
-    any order). Where several raw directions are unbounded, initial-form tests left positive-dimensional necessary
-    systems after one or two further strict steps (the s = 0 family reaches raw infinity along its free v0 unknowns),
-    and at L = 6 the residue branches z = 0, 1/8 gave 10 + 30 exact centres of rank 13 of 14 with an s-tangent; the
-    lift stopped there (X49 REVIEW_2).
-  - Pitfall (X49 REVIEW_2 Errors 1): flint's `compose` substitutes simultaneously, so a point {h: 0, k3v0: -g_1/12 -
-    h^3/3} leaves h inside k3v0's value, and an evaluator that reads only the face coordinates' exponents then takes h
-    as 1. A rank 14 claimed at ten centres came from this; the true rank is 13. Check ranks at centres by kernel charts
-    on the polynomial system (msolve), which evaluates every variable.
-  - A sheet on which every row vanishes, with linear normal matrix of rank two and kernel V (X47, the g_1-edge): then
-    n = tV + t^2 E, and the second-order affine equations in E closed the rank-two part mod p in seconds. The rank-drop
-    locus needs another chart.
-  - Pitfall: a generator loop `for (x, z, w, k, s, a), c in f.terms()` rebinds the names of ring generators; the
-    guard built after it became the constant 217 iv^4 - 1 (HWALL2's z = 1/24 input). Comprehensions do not leak their
-    names, plain loops do. After such a fix, regenerate and hash every input of the generator.
+- Pitfalls:
   - Reconstruction: use degrevlex with t an ordinary variable, or the reduced basis over Q(t). Block-order elements
     with t a variable have tails of high t-degree (Bn: 143) and heights far above 6200 bits even when the basis over
     Q(t) is small (Bs: 15 elements, 6 s). A reconstruction validates p only if p is not among the primes it dropped
     (M83 REVIEW Errors 2).
   - A class t mod v holds infinitely many t, and no finite set of primes empties it: a one-prime proof must close
     every class at that prime, whether or not the special value lies in the region of interest (D_ell).
-- Scope: (AX)(ii-a) first target, stage 10, chart N in ratio form, the line g0 = 6 at p = 65521: ten units of orders
-  1-5 and two empty corners cover stratum (a) (ACCEPTED); which units are closed: `attempts.md`, (ii-a) first target
-  (M83, M85, M86); the genuine special class t = 3 mod v closed (CLAIM, M86). Costs at that class: only the units
-  whose boundary jumps mod p there or that have no basis over Q(t) needed a basis over Q with t a variable (a3vwt,
-  utT, vtT, a2vwt, Z2); the corners at their bad points and nr2wt, nr3wt cost minutes mod p (nr3wt's family: 5 GB).
-  Singular alone builds the corner J2 = I + (T^2, T U) in 5 s (msolve 35 s), but not nr2wt's family Jbar_4 in 15 min
-  (degrevlex) or 55 min (block order); msolve: 132-484 s. Costs on the line: order-1 certificates 2-60 s locally, Z2
-  at its triple corner 1 h / 22 GB; order 4/5 certificates 569 s / 3.1 GB and 1547 s / 12.4 GB on 16 cluster threads;
+  - A generator loop `for (x, z, w, k, s, a), c in f.terms()` rebinds the names of ring generators; the guard built
+    after it became the constant 217 iv^4 - 1 (X47, HWALL2's z = 1/24 input). Comprehensions do not leak their names,
+    plain loops do. After such a fix, regenerate and hash every input of the generator.
+- Scope: (AX)(ii-a) first target, stage 10, chart N in ratio form, the line g0 = 6 at p = 65521 (M83, M85, M86): ten
+  units of orders 1-5 and two empty corners cover stratum (a) (ACCEPTED); which units and classes are closed:
+  `attempts.md`, (ii-a) first target; not shown: the plane, the strata (u), (c1)-(c3), residues of degree > 1 for Bs,
+  Bn. At the class t = 3 mod v only the units whose boundary jumps mod p there or that have no basis over Q(t) needed a
+  basis over Q with t a variable (a3vwt, utT, vtT, a2vwt, Z2). Costs on the line: order-1 certificates 2-60 s locally,
+  Z2 at its triple corner 1 h / 22 GB, order 4/5 certificates 569 s / 3.1 GB and 1547 s / 12.4 GB on 16 cluster threads;
   bases over Q with t a variable 122-634 bits, Singular verification 3 s to 5.5 min locally, 2.2-6.5 h on the cluster
-  (a2vwt, utT, Z2); ideals that contain the 20-sheet e-divisor curve (Bn; the corners with theta = product): 552503
-  terms, 94 % not reconstructed at 1116 bits. On the exact plane rows the wt-top forms are jointly homogeneous with
-  (h0, g0) (deg h0 = deg g0), the e-top forms are not: order-1 wt-type (T2) statements on the plane reduce to one
-  line, (T1) does not. Not shown: the plane, the strata (u), (c1)-(c3), residues of degree > 1 for Bs, Bn. Pointwise
-  route (X45, X48, X51; W11ALL at 65521, one place, M40's coordinates, which are M60's core by an exact triangular
-  map): the g0-edge with bounded low jet and h s units (X48 added kappa_6 = W2 = 0: the residue graph F, two vertical
-  graphs, walls, the rank divisor, K0 and K1), the single e5_1 pole (X48; X51 with kappa_6 in m), so M93's whole
-  finite g0-edge, the ordinary h-corner and its exceptional loci but one (X51, in outline), the h0-edge with integral
-  raw coordinates; residue units in seconds to 100 s and at most 4 GB (guard weight 16); X48's selected-minor plane
-  72 min / 51 GB on 16 cluster cores, its A1 wall out of memory at 64 GB until the sign descent u = h^2 (exact basis
-  then 3 min / 10 GB), K0QF 34 s / 2.8 GB, the twice-normalized Jacobian 6 min locally; X51's pole chart (kappa_6
-  in m with the e5_1 pole) every test under 25 s and 0.5 GB locally, Singular's plane checks 2 s to 9 min; not
-  shown: core poles, the h-corner's rank-13 locus and its poles, s0 in m, parameter infinity. (AX0)(i)'s piece A at 65521
-  (X47, model J, 3 unknowns, parameters h, s, g_1): jet infinity over the torus (order 6, basis of 64), the bounded
-  s-edge (order 5, basis of 62), the bounded h-edge (order 4 on the simple-root open, order 2 on the walls z = 1/24 and
-  1/32, the graph by a Jacobian) and the rank-two g_1-edge sheet, each check seconds to a few minutes locally; one
-  cluster run (HWALL2's wall 32: 507 s, 12.6 GB). At the (h, s) corner: raw levels 3-6 integral, a single k4v0 pole,
-  only z unbounded, first poles at levels 4-5 with the v4 unknown maximal (X49; seconds each). Not shown, and the
-  lift stopped there: the (h, s) corner with several unbounded raw directions or a level-6 pole over integral levels
-  3-5 (40 centres with an s-tangent); the g_1-edge at rank drop and with k3v3 a unit (reduced to finite h-sets and
-  located residues, X49); the other guard corners, parameter poles, mixed jet infinity.
-- Evidence: the lemmas proved (ACCEPTED, M83, M85, M86); units exact mod p and over Q, one prime, CLAIM as a whole.
-  Source: `swarm/M83/theorem.md` (Sec. 2-4, 6, 9), `swarm/M83/REVIEW.md` (verdicts 1-16, Errors 1-2, Open ends 3),
+  (a2vwt, utT, Z2); the corners at their bad points and nr2wt, nr3wt minutes mod p (nr3wt's family: 5 GB); Singular
+  builds the corner J2 = I + (T^2, T U) in 5 s (msolve 35 s) but not nr2wt's family Jbar_4 in 15 min (degrevlex) or 55
+  min (block order; msolve 132-484 s); ideals that contain the 20-sheet e-divisor curve (Bn; the corners with theta =
+  product) are out of reach over Q (552503 terms, 94 % not reconstructed at 1116 bits). On the exact plane rows the
+  wt-top forms are jointly homogeneous in (h0, g0) (deg h0 = deg g0), the e-top forms are not: order-1 wt-type (T2)
+  statements on the plane reduce to one line, (T1) does not. (AX0)(i)'s piece A at 65521 (X47, model J, 3 unknowns,
+  parameters h, s, g_1): jet infinity (order 6, basis of 64), the bounded s-edge (order 5, basis of 62), the bounded
+  h-edge (order 4 on the simple-root open, order 2 on the walls z = 1/24, 1/32), each check seconds to minutes locally,
+  one cluster run (HWALL2's wall 32: 507 s, 12.6 GB); what is left there: `missing` of ea4faafd.
+- Evidence: the lemmas proved (ACCEPTED: M83, M85, M86; the exact condition and the (T2) bullet as textbook algebra,
+  X50; X47's strata, exact at 65521); units exact mod p and over Q at one prime, CLAIM as a whole. Source:
+  `swarm/M83/theorem.md` (Sec. 2-4, 6, 9), `swarm/M83/REVIEW.md` (verdicts 1-16, Errors 1-2, Open ends 3),
   `swarm/M85/theorem.md` (Sec. 1-4), `swarm/M85/REVIEW.md` (verdicts 1-10, Errors 1-3, Open ends 3-4),
-  `swarm/M86/theorem.md` (Sec. 1-4), `swarm/M86/REVIEW.md` (verdicts 1-12); pointwise route: proved (ACCEPTED), its
-  residue units CLAIM at one prime, `swarm/X45/theorem.md`, `strata.md`, `swarm/X45/REVIEW.md` (verdicts 1-12); added
-  2026-11-24 by the referee of M83; rewritten 2026-11-24 by the round-10 close review; rewritten 2026-11-25 by the
-  referee of M86; rewritten 2026-11-27 02:43 by the referee of X45; X47's strata ACCEPTED (exact at 65521),
-  `swarm/X47/theorem.md`, `swarm/X47/REVIEW.md` (verdicts 4-7), rewritten 2026-11-27 09:28 by the referee of X47;
-  X49's raw (h, s) corner ACCEPTED (exact at 65521), `swarm/X49/theorem.md` Sec. A, `swarm/X49/REVIEW.md` (verdicts
-  1-4), rewritten 2026-11-27 12:47 by the referee of X49; X49's continuation: levels 3-6 and the single k4v0 pole
-  ACCEPTED, two single-direction strata in outline, the z = 0 centres' closure rejected, `swarm/X49/earlier.md`,
-  `swarm/X49/REVIEW_2.md` (verdicts 1-9, Errors 1), rewritten 2026-11-27 15:25 by the referee of X49's continuation (Claude Opus 5.5); the exact condition at q and the (T2) bullet ACCEPTED
-  (textbook algebra), `swarm/X50/principle.md` Sec. 1-2, `swarm/X50/REVIEW.md` (verdicts 1-7), rewritten
-  2026-11-27 12:54 by the referee of X50; X48's strata ACCEPTED as an implication, its residue tests CLAIM at 65521,
-  `swarm/X48/theorem.md`, `rank.md`, `k0.md`, `swarm/X48/REVIEW.md` (verdicts 1-13), rewritten 2026-11-27 13:59 by
-  the referee of X48; (T1), M[p] and the contraction check made precise, `swarm/X54/REVIEW.md` (verdicts 5, 9),
-  rewritten 2026-11-27 15:42 by the referee of X54
+  `swarm/M86/theorem.md` (Sec. 1-4), `swarm/M86/REVIEW.md` (verdicts 1-12); `swarm/X47/theorem.md`,
+  `swarm/X47/REVIEW.md` (verdicts 4-7); `swarm/X50/principle.md` Sec. 1-2, `swarm/X50/REVIEW.md` (verdicts 1-7);
+  `swarm/X54/REVIEW.md` (verdicts 5, 9); added 2026-11-24 by the referee of M83; rewritten 2026-11-27 by the
+  round-11 close review (the pointwise route moved to K93)
 - Reopen if: a unit's family-form basis has p as a bad prime (p dropped from the reconstruction, or (G'3) fails); or
   a bad corner point where (B1) fails (a double point, cut at t0 = 27/5) resists Proposition K and Theorem L; or on
   the plane the certificates D vanish on curves that no choice of theta removes, or the vertical associated primes
   of a family mod p sit where the order of theta is high.
+
+### K93. Lifting at one prime pointwise: valuations, residue graphs, pole charts, graph comparisons
+- Lesson: where the escaping coordinates enter linearly (an affine chain), the exact condition of K84 can be checked
+  pointwise at one place v above p, with no (T2) and no basis over Q: divided coordinates with a unit minor are
+  integral at v, exact chain identities over Q give the valuations of the escaping terms, and what is left is a
+  residue system mod p (X45 at M93's g0-edge of W11ALL, M40's model: [[00066630|Valuation lemma at the g0-edge of
+  W11ALL above 65521: bounded low jet (X45)]]; a raw-coordinate reduction onto a decided plane: [[20033f92|The
+  integral part of W11ALL's h0-edge above 65521 reduces to the plane h0 = 0 (X45)]]). Each obstruction met so far
+  had a pointwise remedy one step further; the route stops where several raw directions are unbounded at once.
+  - A positive-dimensional residue family (X45: at kappa_6 = W2 = 0 every residue equation vanishes on e3_3 = 0,
+    e4_4 = h^3 s): go one order up ([[00f9e6e1|The strata I105 and I104 of W11ALL's g0-edge above 65521 are empty
+    (X48)]]). An exact residue graph over Z_(p) and an exact first-order identity J n* + R S1 = 0 on it (cancel the
+    auxiliary factors of the selected determinant: they divide every numerator); then the order-two coefficient mod p
+    must leave the image of [J | S1]. Where the augmented rank drops, remove the exact common linear row
+    lambda_i (R z - n*_ell g) before taking valuations; a binary quadratic pencil remains, read off base derivatives
+    of the cached quadratic column (the tangent vanishes there). At its zeros, normalize twice (V = y / g; divide the
+    rows that vanish on the solved graph by g again): an exact g = 0 boundary point and a unit Jacobian force g = 0
+    (X48: 16 directions over h^2 = -1).
+  - A selected-minor projection keeps artefacts where its pivots fail together: test necessity, then compute in the
+    exact finite algebra. Contract weighted bases by the guard weight and check that the contraction is a standard
+    basis; source rows reducing to 0 modulo it show only source ⊆ contraction, so every point of the contraction is a
+    source point; that it lists every source point needs the other inclusion, from msolve's contraction or a second
+    engine (X54 REVIEW verdict 9). A parametrization whose degree equals the length, with distinct verified points,
+    lists every point (X51's rank-divisor algebras).
+  - Poles: a single pole whose amplitude enters affinely gives a residue system (X48's Sigma for the e5_1 pole). When
+    its unit is lost too (kappa_6 in m), integral pole coordinates make it cost nothing: t = 1/z, Z = g z (the
+    amplitude), P = z P5 from a unit-pivot row, K = t T; the residues split by res(Z) into small residue systems and
+    the bounded residue cover at z = 0, whose graph F x {Z = 0} is exact for every t; X48's tangent becomes
+    (t n*, R) and its order-two, common-linear-row and pencil tests rerun unchanged ([[420abca6|The stratum A and
+    M93's finite g0-edge of W11ALL above 65521 are empty (X51)]]). Core poles still need leading-coordinate charts,
+    as M93's x-infinity does.
+  - Graph comparisons (X47, X49; (AX0)(i) in model J): a residue graph that carries an exact theta = 0 solution:
+    solve two rows formally at theta = 0, extend the other rows by exact compatibility identities, and compare with
+    the actual zero through a unit Jacobian in coordinates that include theta; theta = 0 follows (X47, the graph at
+    z = 1/24). A sheet on which every row vanishes, with linear normal matrix of rank two and kernel V (X47, the
+    g_1-edge): n = tV + t^2 E, and the second-order affine equations in E closed the rank-two part mod p in seconds;
+    the rank-drop locus needs another chart.
+  - A free top-level direction breaks a raw graph argument; divide it out first (X49, the raw (h, s) corner of model
+    J). Where the top unknowns enter only through a combination (U = s k8v0 - (2h + s) k8v1: the direction
+    (2h + s, s, 0) changes no row), the expected s = 0 graph does not exist off a divisor (k8v1 != 0, an order-two
+    obstruction) although the Jacobian has the expected rank. Exact quotient coordinates (Y = U + beta k8v6,
+    T = h k8v6; every row F_low + aY + dT over Q, with constant a or d in two rows) are integral whenever the lower
+    levels are, so top-level poles cost nothing, and they carry an explicit s = 0 zero with a unit Jacobian. In a raw
+    level chain each level's top block may also leave columns that only later rows see (two per level at that
+    corner). Lower levels: eliminate every level >= L by affine pivots with monomial coefficients (a necessary system
+    P_L; any poles above L allowed); the s = 0 graph survives in P_L, and the same comparison closed "levels 3-6
+    integral" (L = 7). One unbounded unknown closes by a chain of graph comparisons: compare, divide the normal
+    differences and the rows by the boundary, compare again, until the root is an exact zero (three or four steps
+    for a k4v0 pole of any order).
+  - Where it stops (X49): where several raw directions are unbounded, initial-form tests left positive-dimensional
+    necessary systems after one or two further strict steps (the s = 0 family reaches raw infinity along its free v0
+    unknowns), and at L = 6 the residue branches z = 0, 1/8 gave 10 + 30 exact centres of rank 13 of 14 with an
+    s-tangent. The same s = 0 family puts s into every Cramer determinant at that corner (K67, X56).
+  - Pitfall (X49 REVIEW_2 Errors 1): flint's `compose` substitutes simultaneously, so a point {h: 0, k3v0: -g_1/12 -
+    h^3/3} leaves h inside k3v0's value, and an evaluator that reads only the face coordinates' exponents then takes
+    h as 1. A rank 14 claimed at ten centres came from this; the true rank is 13. Check ranks at centres by kernel
+    charts on the polynomial system (msolve), which evaluates every variable.
+- Scope: W11ALL ((AX)(i) at stage 11) at 65521, one place, M40's coordinates, which are M60's core by an exact
+  triangular map ([[734d261f|Triangular dictionary between M60's core and M40's EC9 core (X51)]]): the g0-edge with
+  bounded low jet and h, s units, including kappa_6 = W2 = 0, the single e5_1 pole and kappa_6 in m with that pole, so
+  M93's whole finite g0-edge (X45, X48, X51); the ordinary h-corner (X45); the h0-edge with integral raw coordinates
+  (X45). (AX0)(i)'s piece A at 65521 in model J: the h-edge graph and the rank-two g_1-edge sheet (X47), the raw (h, s)
+  corner with levels 3-6 integral and a single k4v0 pole (X49), in outline only z unbounded and first poles at levels
+  4-5 with the v4 unknown maximal ([[3618a90b|Single-direction poles at the raw (h, s) corner by initial forms (X49)]]).
+  What is left (core poles, the h-corner's rank-13 locus, s0 in m, parameter infinity; at (AX0)(i)'s corner several
+  unbounded directions): the `missing` fields of 0ff527cf and ea4faafd. Costs: residue units seconds to 100 s at most 4
+  GB (guard weight 16); X48's selected-minor plane 72 min / 51 GB on 16 cluster cores, its A1 wall out of memory at 64
+  GB until the sign descent u = h^2 (exact basis then 3 min / 10 GB), K0QF 34 s / 2.8 GB, the twice-normalized Jacobian
+  6 min locally; X51's pole chart every test under 25 s and 0.5 GB locally, Singular's plane checks 2 s to 9 min; X49's
+  checks seconds each.
+- Evidence: the reductions proved (ACCEPTED as implications: 00066630, 00f9e6e1, 420abca6; X49's corner strata
+  [[0e37d935|Raw (h, s) corner strata of the one-prime lift of (AX0)(i) at 65521 (X49, continuation)]], exact at
+  65521); the residue tests CLAIM at one prime. Source: `swarm/X45/theorem.md`, `strata.md`, `swarm/X45/REVIEW.md`
+  (verdicts 1-12); `swarm/X47/REVIEW.md` (verdicts 4-7); `swarm/X48/theorem.md`, `rank.md`, `k0.md`,
+  `swarm/X48/REVIEW.md` (verdicts 1-13); `swarm/X49/theorem.md`, `earlier.md`, `swarm/X49/REVIEW.md` (verdicts 1-4),
+  `swarm/X49/REVIEW_2.md` (verdicts 1-9, Errors 1); `swarm/X51/REVIEW.md`; `swarm/X54/REVIEW.md` (verdict 9); added
+  2026-11-27 by the round-11 close review (split from K84, where the referees of X45, X47, X48, X49, X51 and X54 had
+  written it)
+- Reopen if: a pointwise step for several simultaneously unbounded raw directions (the (h, s) corner of model J), or
+  a leading-coordinate chart that turns a core pole of the g0-edge into a residue system.
 
 ## Censuses and sampling
 
@@ -1373,7 +1350,7 @@ formats: `qslib/README.md`.
   `result.md`, `census.py`, `REVIEW.md`; `rounds/R8/RESULTS_REVIEW.md` item 1; `swarm/M67/PRIOR_ART.md` (bad primes),
   `swarm/M67/REVIEW.md` (verdicts 5-6); `swarm/M68/PRIOR_ART.md` T1-T4, `swarm/M68/REVIEW.md` (verdicts 1-5);
   `swarm/M79/REVIEW.md` (verdict 1), `swarm/M92/REVIEW.md` (verdict 5); added 2026-11-19 by the referee of M41;
-  rewritten 2026-11-25 by the short referee of M92's prior-art check; rewritten 2026-11-27 15:42 by the referee of X54
+  rewritten 2026-11-27 by the referee of X54
 
 ## Numerics
 
@@ -1400,8 +1377,7 @@ formats: `qslib/README.md`.
   and near H (M66).
 - Evidence: proved (computer-assisted, refereed). Source: M36 `cert9.py`, `jetsys.py`; X3 `certify9.py`; X12, X14, M18;
   `swarm/M66/REVIEW.md` (verdict 6); `swarm/X55/projected_rank.py`, `swarm/X55/REVIEW.md` (verdict 1); added
-  2026-11-18 (extraction from rounds 1-7); rewritten 2026-11-22 by the referee of M66; local-branch sentence
-  2026-11-27 by the referee of X55
+  2026-11-18 (extraction from rounds 1-7); rewritten 2026-11-27 by the referee of X55
 
 ### K46. Real invariant jets of high stage need exact or multiprecision arithmetic
 - Lesson: The real invariant stage-9 jets of (AX)(i) are very badly scaled: the largest Taylor coefficient ranges from
