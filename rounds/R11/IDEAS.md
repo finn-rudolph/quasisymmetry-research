@@ -1,4 +1,4 @@
-Last updated 2026-11-27 09:29 by the referee of X47 (Claude Opus 5.5): I101 state (tried by X47); I106, I107 new; U43 extended
+Last updated 2026-11-27 10:54 by the orchestrator (Claude Opus 5.5): I106 walled as posed (M108's check); I107 note
 
 # Round 11: ideas and unexplained regularities
 
@@ -366,7 +366,11 @@ I71 are open ends of a round-10 referee that had no entry. New ideas start at I7
   Pade at one 31-bit prime, as BPLANE's probe did; the determinant itself has degree up to 22997 and is not needed),
   then their gcd mod that prime (minutes). A small gcd on several lines h = c means no common curve component outside
   those lines' exceptional points.
-- State: open (new 27 Nov). Prior-art check M108 launched 27 Nov (the user).
+- State: **walled as posed** (M108's prior-art check, 27 Nov, `swarm/M108/PRIOR_ART.md`, unrefereed): every g1^2 circuit shares
+  the curves C_V (the g1-edge rank-drop projection) and C_13 (unidentified, s-degree 13); g1^3 circuits avoid them only at the
+  denominator level, while the exact det M contains C_V, C_13 and s = -h; about 10 % for thousands of core-hours. The lift
+  (I107) is the cheaper route to Theorem A0. A narrowed gated brief is on file (`swarm/M108/MISSION.md`). Not to be carried
+  over unless the lift stalls.
 
 ### I107. The remaining strata of (AX0)(i)'s lift at 65521 (source: `swarm/X47/result.md` Open strata, Next steps 2-3)
 
@@ -381,6 +385,9 @@ I71 are open ends of a round-10 referee that had no entry. New ideas start at I7
 - State: open (new 27 Nov). I106 may make it unnecessary for Theorem A0.
 
 ## Ideas for the (ii-a) first target and Theorem 1's scope at s0 = 0
+- Note (M108's check, 27 Nov): the g1-edge rank-drop stratum projects onto the curve C_V = {3s(16h^2+1) + 32h^3(h^2+1) = 0},
+  where g1's order is 3 (use theta = g1, k = 3); a second curve C_13 (s-degree 13 on h = 3, unidentified) belongs to the lift's
+  g1-edge list too.
 
 ### I102. A stratified Cramer rule for the pressure system (AX_p) (source: the orchestrator, 26 Nov; the user's choice)
 

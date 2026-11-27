@@ -1,0 +1,11 @@
+n = 1769; det degree bounds: rows 12106, columns 15295
+one det mod 65521: 0.64 s (value 26386)
+det M(t) mod 65521: degree 1399 (from 1400 points, 895 s)
+interpolant agrees with det at 4 further points: False (if False: deg det >= 1400)
+den degree 1262 divides det: False; det/den degree 137
+--- 2600 points (two slices of 1300, 845 s and 864 s), combined:
+n = 1769; det degree bounds: rows 12106, columns 15295
+one det mod 65521: 0.64 s (value 26386)
+det M(t) mod 65521: degree 2599 (from 2600 points, 0 s)
+interpolant agrees with det at 4 further points: False (if False: deg det >= 2600)
+den degree 1262 divides det: False; det/den degree 1337

@@ -1,0 +1,15 @@
+core sha256 a8059a6b1d83d555  h = 3  p = 65521
+OK; script sha256 b7199ea7a8efda7a; Singular 4.4.1 /usr/bin/Singular; 81.5 s; peak 0.13 GB
+dimI: 4
+sizeG: 77
+tstd: 81
+E2_size: 1
+E2_deg: 20
+E2_fac:  [0^1](1) [1^1](s+27132) [13^1] [1^6](s)
+e2: s^20+17466*s^19-27072*s^18+9778*s^17-18312*s^16+21276*s^15+1064*s^14+27578*s^13+26820*s^12+29885*s^11+23542*s^10-20016*s^9-31370*s^8-12294*s^7-25406*s^6
+E2_t: 81
+Ez_fac:  [0^1](1) [1^2](s)
+ez: s^2
+Ez_t: 81
+wall 81.6 s
+[sw] 31 min since your last sync: update swarm/M108/NOTES.md, then run  swarm/sw sync M108 <TAG> "..."

@@ -1,0 +1,21 @@
+core sha256 a8059a6b1d83d555  h = 3  p = 65521
+OK; script sha256 9952b795df99165d; Singular 4.4.1 /usr/bin/Singular; 454.1 s; peak 0.41 GB
+dimI: 4
+sizeG: 77
+tstd: 81
+E1_size: 0
+E1_deg: -1
+E1_fac: 
+E1_t: 81
+E2_size: 1
+E2_deg: 20
+E2_fac:  [0^1](1) [1^1](s+27132) [13^1] [1^6](s)
+E2_t: 81
+E3_size: 1
+E3_deg: 5
+E3_fac:  [0^1](1) [1^5](s)
+E3_t: 81
+Einf_size: 1
+Einf: s^4
+Einf_t: 453
+wall 454.2 s

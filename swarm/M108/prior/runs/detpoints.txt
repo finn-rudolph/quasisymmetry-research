@@ -1,0 +1,16 @@
+swarm/M108/scratch/c1: t = -576/29 mod 65521: det M = 0, rank 1766 of 1769
+swarm/M108/scratch/c1: t = -3 mod 65521: det M = 0, rank 1765 of 1769
+swarm/M108/scratch/c4: t = -576/29 mod 65521: det M = 0, rank 2115 of 2117
+swarm/M108/scratch/c4: t = -3 mod 65521: det M = 0, rank 2114 of 2117
+swarm/M108/scratch/c7: t = -576/29 mod 65521: det M = 0, rank 1796 of 1798
+swarm/M108/scratch/c7: t = -3 mod 65521: det M = 0, rank 1795 of 1798
+swarm/M108/scratch/c4_h5: t = 13094 mod 65521: det M = 0, rank 2115 of 2117
+swarm/M108/scratch/c4_h5: t = 53393 mod 65521: det M = 0, rank 2116 of 2117
+swarm/M108/scratch/c4_h5: t = 10077 mod 65521: det M = 0, rank 2116 of 2117
+swarm/M108/scratch/c4_h5: t = -5 mod 65521: det M = 0, rank 2114 of 2117
+swarm/M108/scratch/c4_h5: t = 12345 mod 65521: det M = 46896, rank 2117 of 2117
+swarm/M108/scratch/c7_h5: t = 13094 mod 65521: det M = 0, rank 1796 of 1798
+swarm/M108/scratch/c7_h5: t = 53393 mod 65521: det M = 0, rank 1797 of 1798
+swarm/M108/scratch/c7_h5: t = 10077 mod 65521: det M = 0, rank 1797 of 1798
+swarm/M108/scratch/c7_h5: t = -5 mod 65521: det M = 0, rank 1795 of 1798
+swarm/M108/scratch/c7_h5: t = 12345 mod 65521: det M = 21918, rank 1798 of 1798
