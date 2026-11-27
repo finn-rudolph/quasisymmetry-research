@@ -1,0 +1,46 @@
+cluster_out.py copy of job 30643227 (request X43/EDISC), 11-27 00:04 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30643227|X43-edisc|mit_preemptable|COMPLETED|0:0|04:14:19|2-00:00:00|2026-11-26T19:48:51|2026-11-27T00:03:10|0|node1395|8|64G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X43/EDISC/job.slurm.out
+30643227.batch|batch||COMPLETED|0:0|04:14:19||2026-11-26T19:48:51|2026-11-27T00:03:10||node1395|8||1547172K||
+30643227.extern|extern||COMPLETED|0:0|04:14:19||2026-11-26T19:48:51|2026-11-27T00:03:10||node1395|8||||
+
+== Slurm log job.slurm.out (4397 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X43/EDISC/job.slurm.out
+host node1395 job 30643227 restart 0 start 2026-11-26T19:48:55-05:00 checkout a1b06005+dirty: set -euo pipefail; python -B swarm/M83/work/chart72Q.py --spec plane --chart N --ratio 1 --stage 10 --outdir ../out/X43/EDISC --out planeQ && echo '20b38cd52c4192e9f18bea89915ab2ca2d19f976166b947d66c8d1eb56b11b1f  ../out/X43/EDISC/planeQ.ms' | sha256sum -c && python -B swarm/X43/work/inputs.py ../out/X43/EDISC/planeQ.ms ../out/X43/EDISC Bs --boundary --weights 1 && echo '734e161cccfecbe0d4e7b3885d1a00fe031a4753a2e9a836551d835472114cad  ../out/X43/EDISC/Bs_bd_g1.ms' | sha256sum -c && python -B swarm/X43/work/eproject.py ../out/X43/EDISC/Bs_bd_g1.ms ../out/X43/EDISC && echo 'c6b2e02f2cc89b4d7ee1475140d7991ec0e8ac3c94945169b501e0bf1f1000bf  ../out/X43/EDISC/e20.txt' | sha256sum -c && python -B swarm/X43/cluster/edisc.py ../out/X43/EDISC/e20.txt --threads 8
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+CHART {"spec": "plane", "chart": "N", "p": 0, "stage": 10, "dropped": [["a6v", "c17"]], "eliminated": [["a4v", "c2"], ["a5v", "c12"]], "n17": "drop", "N17": null, "n_all": 23, "kept": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22], "kept_labels": ["c0", "c1", "c3", "c4", "c5", "c6", "c8", "c9", "c10", "c11", "c13", "c14", "c15", "c16", "c18", "c19", "c20", "c21", "c22", "c23", "c24", "c25", "c26"], "all": null, "path": "../out/X43/EDISC/planeQ.ms", "line": "", "wlin": "", "variables": ["h0", "g0", "a2v", "a3v", "s1v", "nr2", "nr3", "zt"], "n": 23, "max_terms": 9374, "degrees": [12, 12, 13, 13, 16, 18, 18, 18, 18, 18, 19, 19, 19, 19, 20, 21, 23, 23, 24, 24, 24, 25, 25], "target": "8*h0^2*g0*nr2 + h0*g0^2*nr2", "bytes": 2660896, "sha256": "20b38cd52c4192e9f18bea89915ab2ca2d19f976166b947d66c8d1eb56b11b1f", "seconds": 8.0}
+../out/X43/EDISC/planeQ.ms: OK
+Bs J 1 theta n localize [] Bs_bd_g1.ms 734e161cccfecbe0d4e7b3885d1a00fe031a4753a2e9a836551d835472114cad
+../out/X43/EDISC/Bs_bd_g1.ms: OK
+SOURCE 734e161cccfecbe0d4e7b3885d1a00fe031a4753a2e9a836551d835472114cad ['a2', 'a3', 'sig', 'm', 'zg', 'n', 'h0', 'g0'] sample False
+b pivot ((0, 0, 0, 0, 4, 4), 4) reduced [((2, 0, 2, 3, 12, 9), 234), ((2, 0, 2, 2, 10, 8), 110), ((3, 0, 3, 3, 15, 11), 443), ((3, 0, 3, 3, 14, 11), 563)]
+x pivot ((1, 0, 2, 3, 13, 10), 221) x content [1, 0]
+after second elimination [((0, 0, 4, 7, 29, 23), 2226), ((0, 0, 6, 9, 41, 32), 6941), ((0, 0, 6, 10, 42, 33), 7901)]
+res1 ((0, 0, 0, 56, 186, 149), 210756)
+res2 ((-1, -1, -1, -1, -1, -1), 0)
+OTHER_RADICAL ((0, 0, 0, 7, 24, 19), 535) 844fe020b6425683c0080de19ebcaa3ec35a232e956f938f04e9fe4fae0a2ed1
+FACTORS [(((0, 0, 0, 1, 4, 3), 9), 1), (((0, 0, 0, 20, 66, 53), 11899), 1), (((0, 0, 0, 6, 20, 16), 353), 6)]
+ELIM_CANDIDATE ((0, 0, 0, 1, 4, 3), 9) 1
+ELIM_CANDIDATE ((0, 0, 0, 20, 66, 53), 11899) 1
+ELIM20 c6b2e02f2cc89b4d7ee1475140d7991ec0e8ac3c94945169b501e0bf1f1000bf
+../out/X43/EDISC/e20.txt: OK
+POLY discriminant.txt degree 2128 terms 655931 sha256 1a6dedbe79392f220a76e241c796eff60e0a4e1c85544748f81a7f0f5b00ae04
+POLY squarefree_30.txt degree 1 terms 1 sha256 aaa9402664f1a41f40ebbc52c9993eb66aeb366602958fdfaa283b71e64db123
+POLY squarefree_200.txt degree 1 terms 1 sha256 cd0aa9856147b6c5b4ff2b7dfee5da20aa38253099ef1b4a64aced233c9afe29
+POLY squarefree_1.txt degree 488 terms 45634 sha256 4dbf7c785e97f474138527dfb47e0ed4977d32cb563bc22bbe2782ce5670618e
+POLY squarefree_2.txt degree 515 terms 49645 sha256 5b038601124ece52028dbec1420e27759815c0dc44f8af5bc142c7a82342d681
+POLY squarefree_380.txt degree 1 terms 2 sha256 911cbda782b63c429a7792dbc80f37f0d90fa691a739f6a298b5b5dc5f09ad94
+POLY factor_30_0_1.txt degree 1 terms 1 sha256 aaa9402664f1a41f40ebbc52c9993eb66aeb366602958fdfaa283b71e64db123
+SMALL h
+POLY factor_200_0_1.txt degree 1 terms 1 sha256 cd0aa9856147b6c5b4ff2b7dfee5da20aa38253099ef1b4a64aced233c9afe29
+SMALL g
+POLY factor_1_0_1.txt degree 488 terms 45634 sha256 4dbf7c785e97f474138527dfb47e0ed4977d32cb563bc22bbe2782ce5670618e
+POLY factor_2_0_1.txt degree 1 terms 2 sha256 8abe31326a87e0faed839432bfb053903cd60c8707e05e8fb62c67fee241aef2
+SMALL h + 32760*g
+POLY factor_2_1_1.txt degree 514 terms 49444 sha256 88eb2cae799d5a4202384f62e8bd250951a89c894bca2dcb938b09a629109e82
+POLY factor_380_0_1.txt degree 1 terms 2 sha256 911cbda782b63c429a7792dbc80f37f0d90fa691a739f6a298b5b5dc5f09ad94
+SMALL h + 57331*g
+VERIFIED factor products
+rc=0 end 2026-11-27T00:03:10-05:00
+
