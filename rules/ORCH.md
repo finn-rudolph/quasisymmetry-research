@@ -1,4 +1,4 @@
-Last updated 2026-11-27 16:34 by the rules cleanup agent of round 11's close (Claude Opus 5.5)
+Last updated 2026-11-27 17:01 by the orchestrator (Claude Opus 5.5): the drafter applies the record's corrections
 
 # Rules for the orchestrator
 
@@ -114,8 +114,8 @@ A round is a set of lanes the user starts together; the user decides when it end
      surprises, what changed in the picture of the problem, with pointers to facts of the knowledge graph and to the
      ledger in `IDEAS.md`; it does not restate the graph. A fresh referee checks it against the sources and, in the
      same review, checks the grades of the facts the round added or changed against the REVIEW verdicts they quote; it
-     writes `RESULTS_REVIEW.md` and makes the graph changes; the orchestrator applies the corrections to `RESULTS.md`
-     and reviews the diff. Then `swarm/sw facts render --out rounds/R<n>/STATUS.md` writes the round's snapshot
+     writes `RESULTS_REVIEW.md` and makes the graph changes; the drafter applies the corrections to `RESULTS.md` and
+     the orchestrator reviews the diff. Then `swarm/sw facts render --out rounds/R<n>/STATUS.md` writes the round's snapshot
      (generated; never edited).
   2. Cleanup cycle: Opus agents with fresh context review what the round added or changed in the maintained files: the
      knowledge base (entries, attempts ledger), the round's `IDEAS.md`, the knowledge graph, the rules, `INDEX.md`,
