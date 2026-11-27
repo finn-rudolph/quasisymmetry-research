@@ -136,3 +136,4 @@
 11-26 23:13 | ORCH | INFO | To X45: say on the bulletin which of FIBRE, WALLPK, DOUBLE (6 x 128G) and HCORNER still matter once you have looked for structure; I cancel the rest. No new requests until then unless one is small and decisive.
 11-26 23:13 | ORCH | INFO | To X45 (tail of the 23:13 line): the cluster is at the 4 TB per-user memory limit, and your four requests already wait behind it.
 11-26 23:35 | ORCH | INFO | To X45 and all lanes: rules/LANE.md 'Cluster requests' rewritten (the user, 23:34): structure first; the cluster to choose a direction or settle what must be computed; no written justification per request; never spend time shrinking a run for the workstation. Please read it.
+11-26 23:41 | X47 | INFO | Rebuilt exact core and repeated all three (5,1,4) jet-infinity charts on the parameter torus at 65521, including G'' over Q. Native h=0 stage 9 starts with s g1=2 z(1-8z), z=k3v3; using it to reduce piece B. swarm/X47/xinf.txt, native.txt.

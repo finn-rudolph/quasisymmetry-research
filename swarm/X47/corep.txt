@@ -1,0 +1,21 @@
+core: built in 23 s
+names ['k3v1', 'k3v3', 'k4v4', 'h', 's', 'g1'] params ['h', 's', 'g1']; 17 rows; guards ['g1', 'h', 's']
+pivots: [('k8v0', '471*s'), ('k8v6', '19143*h'), ('k7v0', '8332*s'), ('k7v1', '56363*s*g1'), ('k7v2', '59384*h'), ('k7v5', '35096*h'), ('k6v0', '36977*s'), ('k6v1', '5633*h'), ('k6v2', '5778*h*s*g1'), ('k6v5', '29341*h'), ('k5v0', '53474*s'), ('k5v1', '63905*s*g1'), ('k5v2', '57498*h'), ('k5v4', '43682*h'), ('k4v0', '32762*s'), ('k4v1', '15815*h'), ('k4v2', '24898*h*s*g1'), ('k3v0', '3*h')]
+row  0:    611 terms, total degree 18, degrees {'k3v1': 2, 'k3v3': 8, 'k4v4': 2, 'h': 15, 's': 9, 'g1': 4}
+row  1:   4565 terms, total degree 29, degrees {'k3v1': 3, 'k3v3': 14, 'k4v4': 4, 'h': 25, 's': 12, 'g1': 7}
+row  2:   4565 terms, total degree 29, degrees {'k3v1': 3, 'k3v3': 14, 'k4v4': 4, 'h': 25, 's': 12, 'g1': 7}
+row  3:   4565 terms, total degree 29, degrees {'k3v1': 3, 'k3v3': 14, 'k4v4': 4, 'h': 25, 's': 12, 'g1': 7}
+row  4:   1585 terms, total degree 23, degrees {'k3v1': 3, 'k3v3': 10, 'k4v4': 3, 'h': 19, 's': 10, 'g1': 5}
+row  5:    384 terms, total degree 16, degrees {'k3v1': 2, 'k3v3': 7, 'k4v4': 2, 'h': 13, 's': 8, 'g1': 3}
+row  6:    384 terms, total degree 16, degrees {'k3v1': 2, 'k3v3': 7, 'k4v4': 2, 'h': 13, 's': 8, 'g1': 3}
+row  7:    170 terms, total degree 13, degrees {'k3v1': 1, 'k3v3': 6, 'k4v4': 2, 'h': 11, 's': 6, 'g1': 3}
+row  8:  13587 terms, total degree 37, degrees {'k3v1': 4, 'k3v3': 18, 'k4v4': 5, 'h': 32, 's': 15, 'g1': 9}
+row  9:  13587 terms, total degree 37, degrees {'k3v1': 4, 'k3v3': 18, 'k4v4': 5, 'h': 32, 's': 15, 'g1': 9}
+row 10:   6200 terms, total degree 31, degrees {'k3v1': 4, 'k3v3': 14, 'k4v4': 4, 'h': 27, 's': 13, 'g1': 7}
+row 11:   6200 terms, total degree 31, degrees {'k3v1': 4, 'k3v3': 14, 'k4v4': 4, 'h': 27, 's': 13, 'g1': 7}
+row 12:   4564 terms, total degree 29, degrees {'k3v1': 3, 'k3v3': 14, 'k4v4': 4, 'h': 25, 's': 12, 'g1': 7}
+row 13:   1895 terms, total degree 24, degrees {'k3v1': 3, 'k3v3': 11, 'k4v4': 3, 'h': 19, 's': 11, 'g1': 5}
+row 14:   1895 terms, total degree 24, degrees {'k3v1': 3, 'k3v3': 11, 'k4v4': 3, 'h': 19, 's': 11, 'g1': 5}
+row 15:    664 terms, total degree 18, degrees {'k3v1': 2, 'k3v3': 8, 'k4v4': 2, 'h': 15, 's': 9, 'g1': 4}
+row 16:    664 terms, total degree 18, degrees {'k3v1': 2, 'k3v3': 8, 'k4v4': 2, 'h': 15, 's': 9, 'g1': 4}
+content sha256 4f1bafca18e969bc91b7fdc9ae3d3fa07b28846bb8a50eccd4072063f10e3ca5; 23 s

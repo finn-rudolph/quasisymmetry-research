@@ -1,0 +1,25 @@
+xinf_w514_c0_k0_w312_g4: 19 polys in ['tau', 'y_k3v3', 'y_k4v4', 'h', 's', 'g1', 'zg']; theta = tau, + theta^1; Kummer [3, 1, 2], guard weight 4; input sha256 ebee8ae38a5a2f696bd18ecd1bf3810214e56ed3d5e29e8a072cd16cc67c87eb
+DRL basis: UNIT (g2, 1 elements); input sha256 ebee8ae38a5a2f69; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.1 s; peak 0.11 GB
+the ideal is (1): nothing of this chart / edge over the torus (the unit is empty)
+xinf_w514_c1_k5_w312_g4: 19 polys in ['tau', 'y_k3v1', 'y_k4v4', 'h', 's', 'g1', 'zg']; theta = tau, + theta^6; Kummer [3, 1, 2], guard weight 4; input sha256 ed8f0c365b4dca1830b519f77e0d11cb483f9026e0fe362c9f8f9d4430c66a04
+DRL basis: BASIS (g2, 64 elements); input sha256 ed8f0c365b4dca18; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 1.5 s; peak 0.11 GB
+64 basis elements, 20715 characters
+theta^5 reduces to 0 (T1f with D = 1 over the torus): 1; least such k: 5; dim of the ideal: 3; OK; script sha256 cd6f0ce8e2db443e; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.11 GB
+done 2.4 s
+xinf_w514_c2_k0_w312_g4: 19 polys in ['tau', 'y_k3v1', 'y_k3v3', 'h', 's', 'g1', 'zg']; theta = tau, + theta^1; Kummer [3, 1, 2], guard weight 4; input sha256 76ab2ea773d35ad1edbd013a03ba74db13c7e584fbf4a90ded417b6d5be41e2e
+DRL basis: UNIT (g2, 1 elements); input sha256 76ab2ea773d35ad1; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.1 s; peak 0.11 GB
+the ideal is (1): nothing of this chart / edge over the torus (the unit is empty)
+q = 2147483647: 64 elements, 778 coefficients, msolve BASIS (g2, 64 elements); input sha256 eaae8e9d3c0e53b0; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 1.5 s; peak 0.12 GB
+q = 2147483629 (2 primes, 62 bits): reconstructed 768 / 778, stable since the previous step 0, max height 62 bits; msolve 1.5 s 0.12 GB
+q = 2147483587 (3 primes, 93 bits): reconstructed 778 / 778, stable since the previous step 761, max height 72 bits; msolve 1.5 s 0.12 GB
+q = 2147483579 (4 primes, 124 bits): reconstructed 778 / 778, stable since the previous step 778, max height 72 bits; msolve 1.5 s 0.12 GB
+ALL STABLE after 4 primes (124 bits): basis over Q found (unverified); max height 72 bits
+saved the reconstructed basis to swarm/X47/scratch/Gx.pkl
+done 9 s
+G: 64 elements, 778 coefficients; denominators divisible by 65521: none
+(G'0) monic: True; p-integral: True
+(G'1) std(G) over Q: 64 elements (G: 64); same leading ideal: True; std(G) reduces to 0 mod G: True
+(G'2) every generator of J reduces to 0 mod G over Q: True
+(G'3) std(J mod 65521) has the leading ideal <LM(G)>: True
+(T1f) second engine: tau^5 reduces to 0 modulo Singular's std(J mod 65521) (J contains tau^6): True
+ALL HYPOTHESES OF LEMMA G'' HOLD: True; OK; script sha256 7ac06c29e60bb7fe; Singular 4.4.1 /usr/bin/Singular; 17.6 s; peak 0.09 GB; 18.0 s
