@@ -1,4 +1,4 @@
-Last updated 2026-11-27 11:00 by X48
+Last updated 2026-11-27 12:36 by X48
 
 # X48 cluster requests
 
@@ -126,3 +126,30 @@ qslib/cluster/gen_solve.sh -j 16 -t 2700 -G g2 -l 2 -m 300 -- ../out/X48/Z2A1ALG
 ~~~
 
 On an exact reduced non-unit, contract the guard exponents by 16 and compare the leading ideal with 30713663. Reduce the alternate augmented minors in the resulting 317-dimensional algebra. An exact unit would conflict with the leading-ideal result and require an input and solver audit. An unfinished reduced-basis run leaves the support classification open. The smaller independent compatibility test on the curve $L=0$ would then be a candidate.
+
+## K0QF
+
+Priority 1. Test the last I105 locus, the off-$D=0$ rank-25 chart of $K_0$, in the finite projective direction of its binary quadratic pencil. The two affine substitutions solve for $e_{6,4}$ and $e_{5,1}$. Base derivatives of the exact normalized tangent give the two kernel entries, and differentiating the cached quadratic column twice gives the three binary coefficients with a common scale. Project modulo the two relative columns and the exact common linear row. Divide the omitted relative tangent entry from the projected minors, and descend the common sign. See rank.md for the proof and i105_k0_derivatives.py for the checked divisions. The infinity direction is already a unit, and the chosen generic line in the finite direction is unit at all three tested weights.
+
+Use one 16-core, 96 GiB job, 3 h 15, with all four base and direction variables of weight 1 and the single guard of weight 16. The parameters are $u=h^2$ and $S=s/h$ (ph and ps), and the unknowns are $A=e_{3,1}/h$ and the direction ratio $t$ (e3_1 and e5_1). The original non-squarefree guarded plane ended with SIGSEGV at 2.02 GB after 42.3 s. The squarefree guard retains only the factors $u$, $S$ and the descended $D/h$. On the revised input, guard weight 16 gives the smallest line matrix at a comparable CPU time to 4. Use the memory advantage for the plane request.
+
+The generic line is $(u,S)=(62912,57139)+(1281,12968)v$. Calibration settings and full log are in i105_K0Q_finite_finalcal.txt.
+
+| Guard weight | Result | Wall seconds | CPU seconds | Largest matrix |
+|---:|---|---:|---:|---|
+| 1 | UNIT | 0.4 | 0.9 | 8,442 by 11,836 |
+| 4 | UNIT | 0.2 | 0.5 | 5,206 by 5,260 |
+| 16 | UNIT | 0.2 | 0.6 | 3,696 by 5,238 |
+
+Reuse the X48 Z2LINE setup through generation of i105_order2_wide.pkl (normalized order2). From the repository root:
+
+~~~bash
+set -eu
+mkdir -p ../out/X48/K0QF
+python swarm/X48/i105_k0_derivatives.py offD --incidence finite --minors 3 --generate
+python -m qslib.msolve reweight swarm/X48/scratch/i105_K0Q_offD_None_m3_g1_finite.ms ../out/X48/K0QF/K0QF_g16.ms --guards 16
+(cd ../out/X48/K0QF && printf '%s  %s\n' 7998e3947a9da0a5005f1dc412240bf3bad197f1025e15617f18ae7a04a51e5c K0QF_g16.ms | sha256sum -c -)
+qslib/cluster/gen_solve.sh -j 16 -t 10200 -G g1 -l 44 -m 300 -- ../out/X48/K0QF/K0QF_g16.ms
+~~~
+
+A unit excludes every finite projective pencil direction at 65521 on this chart. A probabilistic non-unit needs exact confirmation. A confirmed non-unit may still come from the selected projection, so return its leading ideal for dimension and the full basis if requested. An unfinished run leaves the finite direction unresolved. Return input hash, memory, times and terminal F4 data.

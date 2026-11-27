@@ -1,11 +1,11 @@
-Last updated 2026-11-27 12:34 by X48
+Last updated 2026-11-27 12:36 by X48
 
 # X48 notes
 
 Status: active on K0Q, the only remaining I105 locus. Z2PLANE, both auxiliary walls, R2D, R2D0, both vertical sheets, and K1 are closed with CLAIM grade. K0Q0 is now closed, including its exceptional free lines, so I105 over the shared $C_V$ is closed. I104 is answered with CLAIM grade.
 
 - On rank 25, compute the pencil columns by two base derivatives of the existing reduced quadratic cache, since the exact tangent vanishes at the centre. For $D$ a unit the b and c derivatives of the full tangent form a kernel basis. The c derivative of the Jacobian applied to the b direction represents the common linear row. See rank.md and k0.md.
-- The remaining K0Q chart has a common-scale pencil projection into 19 quadratics in the direction coefficient after solving for $b,c$. The infinity direction is unit in 0.4 s/0.10 GB. The finite direction passes its generic quotient line at guard weights 1, 4 and 16. The all-parameter g16 calculation is running locally. Its non-unit, if confirmed, needs classification using an actual pivot or the reduced pencil. An unfinished run should use the measured line and the cluster rules.
+- The remaining K0Q chart has a common-scale pencil projection into 19 quadratics after solving for $b,c$. The infinity direction is unit in 0.4 s/0.10 GB. The finite direction passes its generic quotient line at guard weights 1, 4 and 16. The original all-parameter g16 calculation ended with SIGSEGV at 2.02 GB after 42.3 s. The squarefree-guard K0QF input has hash 7998e394 at g16. If it is unit, I105 and I104 both have their requested conclusions. Confirm any probabilistic non-unit, then classify the support using full projected compatibility. An unfinished run leaves the finite direction open. See rank.md and cluster/README.md.
 
 ## I105 interims and reproducible checks
 

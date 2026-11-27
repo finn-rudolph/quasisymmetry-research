@@ -1,4 +1,4 @@
-# Last updated 2026-11-27 12:34 by X48
+# Last updated 2026-11-27 12:36 by X48
 """Quadratic-pencil coefficient rank on the derivative charts of K0."""
 import argparse
 from functools import lru_cache,reduce
@@ -57,9 +57,9 @@ def determinant(matrix,ring):
     return sign*a[-1][-1]
 
 
-def projected_pencil(columns,active,two_rows,quotient,guard,ring,chart,count):
+def projected_pencil(columns,active,two_columns,quotient,guard,ring,chart,count):
     """Project one binary direction and divide the omitted relative kernel entry."""
-    c0,c1=two_rows
+    c0,c1=two_columns
     linear=[(columns[c0][i],columns[c1][i],columns[3][i]) for i in range(len(active))]
 
     @lru_cache(maxsize=None)
@@ -188,6 +188,9 @@ def main():
             break
     if args.at is None:
         guard=ring.v["ph"]*descend_sign(guard,ring,scaled)
+    if args.incidence and guard:
+        guard=reduce(lambda a,b:a*b,(f for f,_ in guard.factor()[1]),ring.one)
+        print("squarefree incidence guard",guard,flush=True)
     tag=f"{args.branch}_{args.at}_m{args.minors}_g{args.guard_weight}"
     if args.incidence:
         tag+=f"_{args.incidence}"

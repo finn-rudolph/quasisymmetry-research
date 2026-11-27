@@ -1,0 +1,15 @@
+Last updated 2026-11-27 12:36 by X48
+
+swarm/X48/scratch/i105_K0Q_offD_None_m3_g1_finite.ms: sha256 d45d624a2681d10f1dc91a2403a7846a8388315d5130febd99570c83941caf91
+unknowns (weight as written) e3_1:1 e5_1:1; parameters ['ph', 'ps']; guards zg0 (row 19, weight 1); median unknown weight 1; lambda* = 4 (K = 4)
+settings: -g 1, -l 44, -m 300, 4 threads, timeout 45 s, cap 2.6 GB, slack 3 (min 60 s); guard weights 1,4,16 at scale 1
+L0 (ph, ps) = (62912 + 1281 t, 57139 + 12968 t): 20 equations, 4 variables
+  L0  k=1  g=1   UNIT       wall     0.4  cpu      0.9    0.04 GB  deg 32  zero 2417    rounds 149    largest 8442 x 11836 (deg 22)
+  L0  k=1  g=4   UNIT       wall     0.2  cpu      0.5    0.04 GB  deg 32  zero 2494    rounds 146    largest 5206 x 5260 (deg 29)
+  L0  k=1  g=16  UNIT       wall     0.2  cpu      0.6    0.04 GB  deg 32  zero 2238    rounds 185    largest 3696 x 5238 (deg 30)
+summary (CPU s summed over 1 line(s); '-' = unfinished on some line; largest matrix over the lines):
+  k=1  g=1          0.9   largest 8442 x 11836
+  k=1  g=4          0.5   largest 5206 x 5260
+  k=1  g=16         0.6   largest 3696 x 5238
+VERDICT: WEIGHTED g = 4: 1.78x less CPU than g = 1
+(a line gives the sign, not the size: K70; 1 s in all; temporary files removed)

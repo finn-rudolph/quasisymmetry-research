@@ -1,4 +1,4 @@
-Last updated 2026-11-27 11:49 by X48
+Last updated 2026-11-27 12:36 by X48
 
 # X48 valuation obstructions at the g edge
 
@@ -46,11 +46,11 @@ Set $q^*=[t^2]S(g=tR,x=F+tn^*)$. The expression and its 23-row projection are ca
 $$
  N_i=\Delta q'_i-\sum_j J'_{ij}m_j .
 $$
-The compatible zero set on this open is denoted $Z_2$. The evaluated coefficients for the $g$ chart are $N_i/(\Delta R^2)$. In particular the choice to normalize the exact tangent leaves their common vanishing unchanged. The seven nonzero projected numerators have no common polynomial factor after removing powers of the guarded factors. The fixed $(3,7)$ fibre is empty. The measured Z2LINE restriction is empty on the selected-minor open on that one line, with a one-prime unit in 65 s and 1.8 GB. The principal plane test is Z2PLANE. See i105_order2_norm.txt, i105_z2_point.txt, and cluster/README.md.
+The compatible zero set on this open is denoted $Z_2$. The evaluated coefficients for the $g$ chart are $N_i/(\Delta R^2)$. Normalizing the exact tangent leaves their common vanishing unchanged. The $(3,7)$ fibre and the generic Z2LINE restriction are empty. Z2PLANE job 30709669 established the unit on the full selected-minor open at 65521, in 4316 seconds and 51 GB peak memory. See i105_order2_norm.txt, i105_z2_point.txt and strata.md.
 
 More generally, off $K_0$ one can use any unit component of $(n^*,R)$. Drop this column from the normal unknowns and divide its displacement by the corresponding component evaluated at the actual fixed graph coordinates. Call the resulting parameter $\tau$. The complementary 26 columns are independent in residue characteristic, so 26 normal rows solve the other coordinates over $O[[\tau]]$. The constant term is $F$ and the exact tangent gives the coefficient of $\tau$. If $\bar q^*\notin\operatorname{im}\bar C$, a remaining row has residual $\tau^2$ times a unit. Hensel uniqueness identifies the actual point with this slice, and the residual forces $\tau=0$ and $g=0$. This contradicts the premise. The argument is valid for ramified places.
 
-The same test on the entire relative-rank-26 open uses $g$ as parameter while avoiding auxiliary pivots $A_1,A_2$. On $\bar R=0$ off $K_0$ use a jet-coordinate parameter instead. The four compatibility charts are all units at $(3,7)$ on their respective domains. At rank 25 on $K_0$ the exact common linear row and the resulting binary quadratic criterion are proved in k0.md. This method retains arbitrary drift in the base coefficients. Also $W_3=[x^3]W$ vanishes identically on $F$ over $\mathbb Q$, with no dependence on the omitted $e_{6,2}$ direction. The $Z_2$ obstruction therefore cannot be distinguished by $W_3$. See i105_w3.py and i105_w3.txt.
+The same test on the entire relative-rank-26 open uses $g$ as parameter while avoiding auxiliary pivots $A_1,A_2$. On $\bar R=0$ off $K_0$ use a jet-coordinate parameter instead. The divided minors give one projection covering all tangent charts, which excludes every regular augmented-rank residue on $R=0$ at 65521. At rank 25 on $K_0$ the exact common linear row and the binary quadratic criterion are proved in k0.md. This method retains arbitrary drift in the base coefficients. The derivative pencils and finite exceptions close the rank-25 part over $D=0$ with CLAIM grade. See rank.md. Also $W_3=[x^3]W$ vanishes identically on $F$ over $\mathbb Q$, with no dependence on the omitted $e_{6,2}$ direction. The $Z_2$ obstruction cannot be distinguished by $W_3$. See i105_w3.py and i105_w3.txt.
 
 ## I105. Transverse tests on the vertical graphs
 
