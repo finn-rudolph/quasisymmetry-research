@@ -1,12 +1,11 @@
-Last updated 2026-11-27 11:49 by X48
+Last updated 2026-11-27 12:18 by X48
 
 # X48 notes
 
-Status: PAUSED. RESUME HERE for Z2PLANE (30709669). Z2A1ALG (30718146) returned the exact reduced basis and the finite-algebra checker gives a unit after adding the 13 alternate augmented minors. This closes $A_1=0$, $R\ne0$ with CLAIM grade. Both auxiliary walls are now closed. See a1.md and i105_a1_algebra.txt. All local runs ended.
+Status: active on the I105 rank divisor. Z2PLANE (30709669) is a unit at 65521 (input 3375bbcf, 4316 s wall, 22,412 CPU s, 51 GB peak). Both auxiliary walls were already closed, so every residue on F with $R$ a unit is now excluded with CLAIM grade. I104 is already answered with CLAIM grade.
 
-- If Z2PLANE is a unit, close its selected-minor principal open at 65521. Since both auxiliary walls are closed with $R$ a unit, the remaining F problem is entirely on $R=0$. Use R2D and R2D0, then K0Q and K0Q0 as appropriate. K1 is already closed.
-- If Z2PLANE returns an exact non-unit, measure its base projection and any extra pivot conditions, then choose a relative compression or exact higher-order test.
-- An unfinished run leaves its locus unresolved. Read terminal memory and matrix data, then choose among the full-rank adapted correction formulation and the projected minor forms. The proof of the principal valuation implication and current resource estimates for each remaining stratum are in theorem.md and strata.md.
+- Work first on R2D0, the regular augmented-rank part over $D=0$. X49's $C_V$ is the same base curve on the sheet, for a different lift. X49's prior-art notes identify the overlap and discuss the drifting-base approach. Share the resulting method on the bulletin.
+- For R2D0 and R2D, project the quadratic obstruction using the divided minors of $J'$ before choosing a tangent coordinate. All four maximal minors of a three-row augmented submatrix are the divided relative minor times the entries of $(n^*,R)$ with cofactor signs. At rank three and nonzero tangent, vanishing of the four-row augmentation is equivalent to vanishing of the sums of the divided minors against the quadratic coefficients. Then use the rational substitution on each chart and strip the square of the common tangent factor with the corresponding guard. Continue with K0Q and K0Q0. K1 is closed.
 
 ## I105 interims and reproducible checks
 
