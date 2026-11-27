@@ -1,4 +1,4 @@
-# Last updated 2026-11-27 00:17 by X47
+# Last updated 2026-11-27 00:19 by X47
 """The first transverse correction to the exact tangent line at the g-face."""
 import argparse,pickle
 from itertools import combinations
@@ -83,6 +83,9 @@ def make(path,out,tests):
         if not ans.answer.is_unit:
             sc=[singular.ring(p,vs),'ideal B='+','.join(ans.answer.basis)+';', 'attrib(B,"isSB",1);',
                 singular.emit('dim','dim(B)'),singular.emit('length','vdim(B)')]
+            sc.extend([singular.ideal(ratios,char=p),
+                       'int j;int k;int nn=0;poly u;for(j=1;j<=size(I);j++){u=reduce(I[j],B);for(k=0;k<5;k++){u=reduce(u*u,B);}if(u!=0){nn++;}}',
+                       singular.emit('multipliers_surviving_on_support','nn')])
             size=singular.run('\n'.join(sc),timeout=30,max_rss_gb=2,cores='4-7')
             assert size.ok
             print('residual dimension and quotient length',size.values,flush=True)

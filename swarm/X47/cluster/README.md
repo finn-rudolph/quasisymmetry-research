@@ -1,4 +1,4 @@
-Last updated 2026-11-26 23:59 by X47
+Last updated 2026-11-27 00:21 by X47
 
 # BPLANE
 
@@ -13,3 +13,15 @@ From the repository root in the project environment, use a fresh output director
 Structural reduction and price. The first native equation solves for g1 with unit s. Monomial pivots in s with linear factors in z=k3v3 eliminate all higher unknowns except at z=1/32,1/24. The sign involution yields t=s², u=s k3v0, v=s k3v1; t is the target. The two K65 systems have rank 270 (407 columns); nominal z-fibre has a length-four boundary at t=0. The common denominator degrees at the probe prime are 473 and 460, with common nonguard roots -1/312 and 5/3. The independent projection weights and all-column Padé tail check are in the driver. Each exact identity is verified by M55 over Q before taking the gcd. PP work resumes from atomically written per-prime files with the same generator. The code stops after the first successful batch and exits 3 if reconstruction is unfinished at 600 primes. The local smoke test ran both actual modular images (bsmoke.txt).
 
 Return the VERIFIED lines, both certificate SHA256s and content hashes, number of primes, exact gcd factorisation and residual degree. A constant residual closes the generic chart over Q. A nonconstant residual identifies an exact finite list still to check. An unfinished reconstruction measures the required height or a computational limit. Preserve both certificate JSONs outside git for checking. The script, commands and small local checks suffice to regenerate the inputs.
+
+# HSTRICT3
+
+High priority. Decide whether h³ vanishes in the entire strict finite h chart modulo h⁴ at 65521. The pole chart for a=(sg+16z²-2z)/h is already excluded by an exact invertible 2-by-2 block. On the finite chart row 7 gives a factored residue and solves for w away from two z values. Even at those two exact z values all four tested (s,z) fibres have h-nilpotence order 3 (hthick.txt), down from 6 in the original coordinates. One uniform NF determines whether to reconstruct this order-3 basis or resolve its jump locus.
+
+From repository root in the project environment, 8 cores, 32 GiB, 65 minutes. Preserve the .ms and .ms.out. The driver regenerates the rational core, changes variables exactly, discards multiples of the explicit generator h⁴, writes a linted input and reads its exact modular F4 basis with Singular. No guard at z=1/24 or 1/32. The units s, z and 8z-1 suffice at this boundary.
+
+    python swarm/X47/cluster/hfamily.py ../out/X47/HSTRICT3 --gw 16 --threads 8 --seconds 3300 --gb 27
+
+Unknown substitutions x³,w⁴,a² at scale 1, parameter variables s,z and h unweighted. The guard has weight 16. Use g2, -l 2 and -m 300. Baseline g=1 input 504ee897f931e3e55143a16bc0d932d9bddd6d97de4963cc01776a16249346db. Selected g=16 input 776ebba164ca5b7711d4cfa415716e1eb609295ee354c1ae703d14d5abbd8812. Line calibration in hcal_exact.txt (--par s,z --guards 1,4,16 in the same mode). For g=1,4,16 respectively, CPU seconds 3.8,7.3,3.3 and largest reported matrix 232301x254285,191247x212966,35809x45639. The 16-weight line has the smallest matrix by more than an order of magnitude in area. The plane is the requested directional probe itself.
+
+Return D1, remainder_terms, dim, size, exact input and basis hashes and resource usage. A zero normal form supplies (T1f) for the strict chart, after which the basis size decides the T2 strategy. A nonzero form identifies an order jump even after the blow-up, and the stored basis is input for a colon. An unfinished run measures this formulation only.

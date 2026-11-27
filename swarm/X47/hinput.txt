@@ -1,0 +1,1 @@
+whole strict family ['x', 'w', 'a', 's', 'z', 'iv', 'h'] k 3 gw 1 504ee897f931e3e55143a16bc0d932d9bddd6d97de4963cc01776a16249346db

@@ -1,0 +1,2 @@
+exact core file hash a8059a6b1d83d555eacfe6dc128e232d4e9ae52a12696d9dbbd06b6cdd8a411e
+whole strict family ['x', 'w', 'a', 's', 'z', 'iv', 'h'] k 3 gw 16 776ebba164ca5b7711d4cfa415716e1eb609295ee354c1ae703d14d5abbd8812
