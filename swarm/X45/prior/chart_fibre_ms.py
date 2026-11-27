@@ -1,3 +1,4 @@
+# Last updated 2026-11-26 22:27 by X45
 """
 X45 prior-art check, test B by msolve (the same quantities as chart_fibre.py; that script's Singular `sat` did
 not finish in 25 min).  sat(C, g) is computed as the elimination ideal (C + (z g - 1)) cap F_P[g, x] with msolve master
@@ -21,7 +22,7 @@ MODE = sys.argv[4] if len(sys.argv) > 4 else 'core'
 TMO = int(sys.argv[5]) if len(sys.argv) > 5 else 1200
 G1 = 12345
 t0 = time.time()
-E = pickle.load(open(os.path.join(ROOT, 'swarm/M79/scratch/tmp/evencore_q.pkl'), 'rb'))
+E = pickle.load(open(os.environ.get('X45_EC9', os.path.join(ROOT, 'swarm/M79/scratch/tmp/evencore_q.pkl')), 'rb'))
 names = E['names']
 CORE = ['e3_1', 'e3_2', 'e3_3', 'e4_2', 'e4_4']
 assert E['core_vars'] == CORE
@@ -83,6 +84,13 @@ used = RV if MODE == 'lo' else RV[:-1]
 os.makedirs(os.path.join(ROOT, 'swarm/X45/scratch'), exist_ok=True)
 inp = os.path.join(ROOT, 'swarm/X45/scratch/sat_%s_h%d_s%d_%d.ms' % (MODE, H, Sv, P))
 W = M_.write_input(inp, gens_, P, used)
+if os.environ.get('X45_EXPORT'):
+    import json
+    base = os.environ['X45_EXPORT']
+    M_.write_input(base + '.ms', gens_, P, used)
+    with open(base + '.json', 'w') as meta:
+        json.dump({'kap': S_.poly(kap, RV, P), 'pp5': S_.poly(P5, RV, P)}, meta)
+    sys.exit(0)
 r = M_.run_msolve(inp, timeout=TMO, mode='g2', threads=int(os.environ.get('X45_THREADS', '2')), elim=1, elim_drl=2,
                   max_rss_gb=float(os.environ.get('X45_RSS', '2.6')),
                   log_path=inp + '.log')

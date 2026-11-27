@@ -1,3 +1,4 @@
+# Last updated 2026-11-26 22:27 by X45
 """X45 prior-art check, test B'' (X44's probe as posed, I83): M70's even core re-eliminated keeping the chain
 coordinates, then the special fibre at g = 0 at one (h, s) mod P.
 
@@ -28,7 +29,7 @@ Sv = int(sys.argv[2]) if len(sys.argv) > 2 else 7
 P = int(sys.argv[3]) if len(sys.argv) > 3 else 65521
 TMO = int(sys.argv[4]) if len(sys.argv) > 4 else 900
 t0 = time.time()
-Q = pickle.load(open(os.path.join(ROOT, 'swarm/M56/runs/qmodel.pkl'), 'rb'))
+Q = pickle.load(open(os.environ.get('X45_QMODEL', os.path.join(ROOT, 'swarm/M56/runs/qmodel.pkl')), 'rb'))
 names = list(Q['names'])
 PAR = ('ph', 'pg', 'ps')
 CORE = ['e3_1', 'e3_2', 'e3_3', 'e4_2', 'e4_4']
@@ -149,6 +150,15 @@ for f in polys:
 print('chart unknowns %s; equations: %d, terms %s, g-degrees %s' % (RV[1:], len(chart), [len(f) for f in chart],
       [int(f.degrees()[0]) for f in chart]), flush=True)
 # kappa_6 and P5 are not in the chart's unknowns unless e3_0, e4_0, e4_1 were kept; skip them if eliminated
+if os.environ.get('X45_EXPORT'):
+    import json
+    from qslib import msolve
+    base = os.environ['X45_EXPORT']
+    assert all(entry[1] % P for entry in log)
+    msolve.write_input(base + '.ms', chart, P, RV, guards=[cg['g']])
+    with open(base + '.json', 'w') as meta:
+        json.dump({'eSeven': 'E7'}, meta)
+    sys.exit(0)
 sc = [S_.ring(P, RV), S_.ideal(chart, RV, P, name='C'), 'option(redSB); LIB "primdec.lib";',
       S_.emit('vdim_gen', 'vdim(std(C + ideal(g - 12345)))'),
       'ideal C0 = std(C + ideal(g));',
