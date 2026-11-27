@@ -8,8 +8,8 @@ B=rounds/$(cat rounds/CURRENT)/BULLETIN.md   # current round; run from the repos
 # Jobs whose names match WATCH_IGNORE (extended regex, matched against "<id> <name> <state>") are not watched: e.g. the
 # many array tasks of a census; watch a single sentinel job (--dependency=afterany:...) for them instead.
 IGN=${WATCH_IGNORE:-' K1-| M41_(iia|i|iib)_| M41-cen'}
-# Bulletin lines that wake the orchestrator: every ASK, and a lane's (M<n>/X<n>) line naming a cancellation or a pause.
-PAT='\| ASK \||^[0-9-]+ [0-9:]+ \| [MX][0-9]+ \| [A-Z]+ \|.*([Cc]ancel([^a-z]|$)|PAUSED)'   # 'cancel' as a word: not 'cancellations'
+# Bulletin lines that wake the orchestrator: every ASK, and a lane's (M<n>/X<n>) line naming a cancellation, a pause or a request ('please').
+PAT='\| ASK \||^[0-9-]+ [0-9:]+ \| [MX][0-9]+ \| [A-Z]+ \|.*([Cc]ancel([^a-z]|$)|PAUSED|[Pp]lease )'   # 'cancel' as a word: not 'cancellations'; 'please': a lane's request (27 Nov: X47's copy request)
 # q fails when ssh or squeue fails, so an empty queue (the last job gone) is told apart from a dropped connection.
 q() { local o; o=$(timeout 90 ssh -o BatchMode=yes engaging 'squeue --me -h -o "%i %j %T"' 2>/dev/null) || return 1
       printf '%s\n' "$o" | grep -v -E "$IGN" | grep -v '^\s*$' | sort; return 0; }
