@@ -1,6 +1,6 @@
-Last updated 2026-11-27 04:14 by X47
+Last updated 2026-11-27 06:19 by X47
 
-PAUSED for HANN3 on the cluster. Piece B is closed exactly relative to model J. Every putative piece-A counterexample lies over the nonzero Cramer determinant D(h,s). The all-parameters assertion is open. All results are unrefereed. theorem.md gives proofs, scope and hashes.
+Active on the strict h-edge after the two-hour HANN3 timeout. Piece B is closed exactly relative to model J. Every putative piece-A counterexample lies over the nonzero Cramer determinant D(h,s). The all-parameters assertion is open. All results are unrefereed. theorem.md gives proofs, scope and hashes.
 
 ## RESUME HERE
 
@@ -60,3 +60,5 @@ The lightweight streamed basis-lead check hannleads.py found no leading monomial
 HANN's pure lower ideal becomes exactly (h,P,guard) after adjoining the guard, with unweighted P from theorem.md. At z=1/24 this fixes w; at z=1/32 it fixes s=2a/(128a²+1). Independent light exact cancellation tests on the existing hfirst rows show P/h is bounded at z=1/32 and at z=1/24 away from the graph a=-1/(27s), w=(s^(-2)+5)/432. The two finite P/h affine normal schemes still have dimension two. See hannpure.txt, hannwall.txt, hannwall_ratio.txt. No new heavy run started alongside the full HANN3 colon.
 
 Exact new h-edge result during the HANN3 wait: the P/h pole over z=1/24 is fully excluded, including K=0. The pole graph has a 3×3 p-unit normal pivot in z,w,a. Its integral formal root exists over Z_(p)[x,s,s^-1][[d]], d=h/P. Over Q[x,s,s^-1,K^-1], imposing P=0 leaves a common exact compatibility divisor E and a 2×2 unit pivot, yielding that same root. Formal uniqueness and injectivity force P=0 on the integral formal root before inverting K, and at the valued zero. Proof and literal K in theorem.md. Checks hann_wallpole.txt and hann_pole_graph.txt. The P/h finite chart and HANN3 colon remain.
+
+The orchestrator's two-hour run of the same Singular colon on X47's idle cores ended at 7200 s and 1.23 GB, no quotient (scratch/HSTRICT3/hann3_colon_local.txt). It reconfirmed the normal form h³ and dimension 4. The long direct colon has now been tried twice. To decide whether it is needed, test the next nilpotence order on the formal w-eliminated simple chart, leaving s symbolic to retain the jump curve. On the adapted chart the common h² factor reduces a test of h⁴ to a test of the square of the uniformizer in a truncated ideal.
