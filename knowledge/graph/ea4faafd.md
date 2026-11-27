@@ -6,15 +6,18 @@ group = "(AX0)(i)"
 tags = ["AX", "AX0", "vacuum"]
 status = "partial"
 part_of = "67940337|(AX0)"
-updated = "2026-11-27 15:24 by the referee of X49's continuation (Claude Opus 5.5)"
+updated = "2026-11-27 16:38 by the graph cleanup agent of round 11's close (Claude Opus 5.5)"
 statement = "(AX0)(i) at stage 10 (simple zero; parameters (h, s, g_1)): no jet with s != 0."
-missing = """Over Q only over the curve D(h, s) = 0 of piece A (h s g_1 != 0): h = 0 and D(h, s) != 0 are proved \
-  over Q in model J (X47). The one-prime lift at 65521 that would close piece A has its torus, s-edge, h-edge and \
-  rank-two g_1-edge strata closed (X47), and at the (h, s) corner raw levels 3-6 integral, a single k4v0 pole and two \
-  single-direction pole strata (X49); it stopped at the (h, s) corner (X49 REVIEW_2, R11 I107): open there are \
-  several unbounded raw directions and 40 finite centres with an s-tangent; open elsewhere: the g_1-edge at rank \
-  drop and with k3v3 a unit (reduced, X49), the other guard corners, parameter poles, mixed jet infinity. The \
-  circuit route is walled at the same corner (M108, I106). Also open: a dictionary of the two models beyond slices."""
+missing = """
+Over Q only over the curve D(h, s) = 0 of piece A (h s g_1 != 0): h = 0 and D(h, s) != 0 are proved over Q in model
+J (X47, parts below). The one-prime lift at 65521 (K84) has closed the torus, s-edge, h-edge and rank-two g_1-edge
+strata (d4dedf66) and, at the (h, s) corner, raw levels 3-6 integral, a single k4v0 pole and two single-direction
+pole strata (0e37d935, 3618a90b). Open for the lift: at the (h, s) corner several unbounded raw directions and 40
+finite centres with an s-tangent (0e37d935; the lift stopped there, X49 REVIEW_2, R11 I107); the g_1-edge at rank
+drop and with k3v3 a unit (reduced, X49); the corners (h, g_1), (s, g_1), (h, s, g_1) with bounded jets; parameter
+poles; jet infinity with a nonunit parameter. Cramer circuits over Q[h, s] are walled at the same corner (M108,
+I106): s divides every circuit determinant (c1729b41, R11 I112). Also open: a dictionary of the two models beyond
+slices."""
 
 [[evidence]]
 level = "exact"

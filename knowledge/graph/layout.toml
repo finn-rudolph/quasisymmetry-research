@@ -1,4 +1,4 @@
-# Last updated 2026-11-27 16:07 by the referee of X51 (Claude Opus 5.5)
+# Last updated 2026-11-27 16:37 by the graph cleanup agent of round 11's close (Claude Opus 5.5)
 # Layout of the overview rendered by `swarm/sw facts render` (sections, group order, group headings, header).
 # Groups not named here are rendered at the end of the section for the kind of their facts.
 
@@ -166,6 +166,14 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "97c10cc1",  # (AX)(i) at stage 11 on the plane h0 = 3 (X38)
   "d8c90967",  # (AX)(i) at stage 11 on the plane h0 = 0 (M88 referee, confirmed)
   "344bb284",  # (AX)(i) on the guard locus h0 = 0
+  "20033f92",  # The integral part of W11ALL's h0-edge above 65521 reduces to the plane h0 = 0 (X45)
+  "734d261f",  # Triangular dictionary between M60's core and M40's EC9 core (X51)
+  "00066630",  # Valuation lemma at the g0-edge of W11ALL above 65521: bounded low jet (X45)
+  "1adf35ab",  # X45's residue systems at the g0-edge have no point mod 65521 (R1 with W2 != 0, R2, ordinary h-corner)
+  "00f9e6e1",  # The strata I105 and I104 of W11ALL's g0-edge above 65521 are empty (X48)
+  "d5eeb896",  # X48's residue tests at the g0-edge have no point mod 65521 (I105 strata, I104's Sigma)
+  "420abca6",  # The stratum A and M93's finite g0-edge of W11ALL above 65521 are empty (X51)
+  "c4cdbab1",  # X51's pole-chart tests at the g0-edge have no point mod 65521 (stratum A)
 ]
 "(AX0)(ii)" = [
   "ec5ecdc5",  # (AX0)(ii)
@@ -174,11 +182,18 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
 "(AX0)(i)" = [
   "ea4faafd",  # (AX0)(i)
   "d5c9a75c",  # (AX0)(i) on the lines s = 1, s = 2, h = 1 and on h = 0
+  "23824c47",  # (AX0)(i) on h = 0 over Q (X47)
   "43c16443",  # (AX0)(i), chart Q = 0, all (h, s, g_1)
   "ec049f39",  # (AX0)(i), chart Q != 0, all (h, s, g_1)
+  "6957894c",  # (AX0)(i) off the curve D(h, s) = 0 over Q (X47)
   "6aa2ca0d",  # (AX0)(i) fails at stage 9 (exceptional curve)
   "98b7cf3a",  # Z_0: F1..F4 have no common zero on (AX0)'s stage-9 jets with h s kappa_6 != 0 (M97)
   "c4630cbc",  # No (AX0) stage-9 jet on h = 0 with s kappa_6 != 0 (M40's model) (M97)
+  "d4dedf66",  # Strata of the one-prime lift of (AX0)(i) at 65521 (X47)
+  "0e37d935",  # Raw (h, s) corner strata of the one-prime lift of (AX0)(i) at 65521 (X49, continuation)
+  "1fe0eca7",  # Raw (h, s) corner strata of the one-prime lift of (AX0)(i) at 65521 (X49)
+  "3618a90b",  # Single-direction poles at the raw (h, s) corner by initial forms (X49)
+  "c1729b41",  # The s = 0 graph forces s into every (AX0)(i) Cramer determinant (X56)
 ]
 "(AX0_2)" = [
   "946b76e8",  # (AX0_2)
@@ -210,6 +225,12 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "395fa4f1",  # (AXG'_9) for curves
   "cdb49a21",  # The 6-jets of M36's certified real stage-9 jets do not extend to stage 10 (M66)
   "1be56361",  # Stage-10 extension is relatively closed near the invariant family (M66)
+]
+"Q4" = [
+  "4b61b244",  # Q4. Pressure
+  "67e22ac9",  # Odd sector of the pressure jet system at the crossing has vacuum's shape (X46 check)
+  "6770bf8b",  # Velocity of the odd second jet with pressure: M40's Lemma 1 in vacuum form (X46 referee)
+  "028c727c",  # (AX_p) expected-dimension count, even sector (M100)
 ]
 "Q5 general axis jets" = [
   "c437be02",  # General re-centring identity at axis-type jets (M66)
@@ -258,6 +279,7 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
 ]
 "Q2 E_T" = [
   "dd5bb762",  # Support of (AX)(i) at stage 10 is E_T (M40 Theorem 2)
+  "2755f7f2",  # Common zeros of F1..F4 on the stage-9 cover lie in E_T (M96)
   "13aaadad",  # Stage 10 excludes the real E_T jet (M65)
   "9afce359",  # E_T(R) meets h = 1 in at least 1464 points, 572 in D_ell (M79, M81)
   "b439afee",  # Stage 10 excludes the 1464 certified real E_T jets over h = 1 (M81)
@@ -298,6 +320,12 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "049269e1",  # Odd stage-10 block of M40's model (M74)
   "13abce5a",  # Monodromy of the stage-9 cover of (AX)(i) is S_536 (M68)
   "68342c39",  # Shear chain of M40's stage-9 model at g = 0 (M94)
+  "75e0c575",  # Odd system at invariant stage-9 jets: level-8 block, free family through Z (M96)
+  "6cde18ab",  # Stratified Cramer rule at invariant stage-9 jets (M96)
+  "634ee970",  # Odd system and Cramer rule on the face s = 0 (M101)
+  "53994033",  # Cramer rule on the wall g = 0; Z_0 lies in V cup P (M103)
+  "684e7444",  # Stage-10 transfer at invariant stage-9 jets: lambda(o) = S v, image ker(Q_9 -> coker C_8) (X52)
+  "f04ab334",  # Sector counts of M40's model and the excess cubics (M100 check, U38)
 ]
 "Q2 symmetric family" = [
   "a43ac028",  # Normalized Gamma11 is finite (X41)

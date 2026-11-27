@@ -5,7 +5,7 @@ kind = "side result"
 group = "Q2 E_T"
 tags = ["AX", "real", "num"]
 status = "open"
-updated = "2026-11-26 15:24 by the short referee of M103 (Claude Opus 5.5)"
+updated = "2026-11-27 16:35 by the graph cleanup agent of round 11's close (Claude Opus 5.5)"
 statement = """
 Of the 70 half-arcs of M81/ARCS whose kernel-form point stays bounded as g -> 0 (M94's prior-art check), re-tracked
 to the wall g = 0: on 21 (19 distinct ends) the low jet (levels 3-5 of M40's model) converges to the low part of a
@@ -34,9 +34,9 @@ slope (about 0 on class 2, about 1 on class 1) agree on every resolved half-arc.
 class 2, two class 1, one class 3) at |g| = 1e-2..1e-5, and 17 class-1 half-arcs (16 ends) at |g| ~ 1e-4; at
 50437+ F4 does converge: 1.383 on the arc extrapolated to g = 0, 1.385 at the (AX0) jet of the end (M94's referee's
 1.617 was the (AX0) jet over the last point's h; M99 REVIEW, Errors 2; 53478+ not rerun). The escape vectors are those
-of
-[[0d44ccda|Escape of the stage-9 jet at the wall g = 0 (M94 Lemma L, Proposition P)]] to 3-4 digits on four class-2
-arcs. Scope: half-arcs of M81/ARCS through the certified points over h = 1, not E_T(R) as a whole."""
+of [[ec538089|Escape of the stage-9 jet at the wall g = 0, (N) automatic on h s kappa_6 != 0 (M94, X52)]] to 3-4
+digits on four class-2 arcs. Scope: half-arcs of M81/ARCS through the certified points over h = 1, not E_T(R) as a
+whole."""
 files = ["swarm/M94/result.md (Sec. 1-4)", "swarm/M94/jetorders_7.txt", "swarm/M94/classify2_70.txt",
          "swarm/M94/jetF_75293_minus_400.txt", "swarm/M94/jetF_63876_minus_400.txt", "swarm/M94/jetF_class1.txt",
          "swarm/M94/prior/gedge_classify_cl.txt", "swarm/M94/review/ref_classify2_sample12.txt",
@@ -70,8 +70,9 @@ depends_on = ["388e24d8|M40's engine", "e6534b44|python-flint"]
   14-of-15 points (`swarm/M94/result.md` Sec. 1.5); small rows near g = 0 are CORE10's factor
   ([[9c93afb9|CORE10's rows carry the factor g h^a s^b (M94)]]), not near-failures.
 - Class-1 ends are real (AX0) stage-9 jets: [[6aa2ca0d|(AX0)(i) fails at stage 9 (exceptional curve)]].
-- Near-failures of (i) at this wall would need a common zero of F1..F4 on (AX0)'s stage-9 jets (Z_0, heuristic
-  reduction; `rounds/R11/IDEAS.md` I82).
+- Near-failures of (i) at this wall reduce to Z_0 (a common zero of F1..F4 on (AX0)'s stage-9 jets) where
+  h s kappa_6 P5 != 0: [[bb37a100|Z_0 excludes near-failures of (i) at the wall g = 0 on h s kappa_6 P5 != 0, without
+  (N) (M94, M97)]].
 - Class-1 ends, odd sector (R11 U37; numerical, M103 REVIEW verdict 8): M96's S along the arc tends to S(y0 + t k1),
   t = -30 c'/kappa_6, not to S(y0) (k0 moves M on row 500 only, k1 off Z). Two kinds: (1, -1) in Pi of that limit
   with q + 4hs != 0 at y0 (52560-, 29225+), or y0 in V = {q + 4hs = 0} with v -> 0 like g (50437-, 73837-: M97's

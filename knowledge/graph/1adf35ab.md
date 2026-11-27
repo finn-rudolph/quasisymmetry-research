@@ -5,7 +5,7 @@ kind = "finite statement"
 group = "(AX)(i)"
 tags = ["AX", "msolve"]
 status = "open"
-updated = "2026-11-27 13:59 by the referee of X48 (Claude Opus 5.5)"
+updated = "2026-11-27 16:35 by the graph cleanup agent of round 11's close (Claude Opus 5.5)"
 statement = """
 Over the algebraic closure of F_65521, in M40's model at g = 0 with h s != 0 and the coordinates of X45 `theorem.md`
 (b on the 12 short columns, V = 30 g e7_1 + kappa_6 e6_2, U = g e6_2 of the free-zero section; the residue system is
@@ -51,7 +51,7 @@ checked_by = ["8940ea6a|Singular", "388e24d8|M40's engine"]
 +++
 - Used by [[00066630|Valuation lemma at the g0-edge of W11ALL above 65521: bounded low jet (X45)]] (c), (d).
 - Not covered (and not closable by a residue unit): kappa_6 = W2 = 0, where both projected systems vanish identically on
-  e3_3 = 0, e4_4 = h^3 s (X45 `r1_affine.txt`); R4's exceptional loci; poles of the low jet. X48 (27 Nov) closed kappa_6
+  e3_3 = 0, e4_4 = h^3 s (X45 `r1_affine.txt`); R4's exceptional loci; poles of the low jet. X48 closed kappa_6
   = W2 = 0 and the single e5_1 pole at the next order: [[00f9e6e1|The strata I105 and I104 of W11ALL's g0-edge above
   65521 are empty (X48)]] (CLAIM through [[d5eeb896|X48's residue tests at the g0-edge have no point mod 65521 (I105
   strata, I104's Sigma)]]). Its I104 test covers the zero amplitude too, so the single pole does not need R2

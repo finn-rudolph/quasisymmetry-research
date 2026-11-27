@@ -6,7 +6,7 @@ group = "Q2 E_T"
 tags = ["AX", "real", "cert"]
 status = "proved"
 supersedes = ["9ce2c912|Stage 10 excludes the 1237 certified real E_T jets over h = 1 (M81)"]
-updated = "2026-11-25 08:18 by M89, referee (Claude Opus 5.5)"
+updated = "2026-11-27 16:37 by the graph cleanup agent of round 11's close (Claude Opus 5.5)"
 statement = """
 At each of the 1464 real points of E_T over h = 1 of [[9afce359|E_T(R) meets h = 1 in at least 1464 points, 572 in
 D_ell (M79, M81)]] (572 of them in D_ell), the CORE10 stage-9 point with nr2 = q/2, ni2 = -r/2 exists and the five
@@ -32,7 +32,7 @@ at 1000 bits). Second engine: the lane's refine.py (c10.py's own Krawczyk and ro
 driver fails at one point near s = 0; one needs the old tangent rule), signs equal at all 225. Identification as in
 13aaadad and 9ce2c912 (the CORE10 box's (nr2, ni2) overlap the E_T box's (q/2, -r/2); one keeper among the
 candidates; dictionary [[e78f3c05|Identification nr2 = q/2, ni2 = -r/2 (M40's jets and the
-line coordinates)]], ACCEPTED (exact) for all s0 since M89 REVIEW verdict 1; E_T jets have s != 0). Ten further real
+line coordinates)]], ACCEPTED (exact) for all s0 (M89 REVIEW verdict 1; E_T jets have s != 0). Ten further real
 E_T jets, at the smallest minima of N on the cluster arcs (dyadic h*), are excluded the same way, with certified
 N = 1e-12.4 .. 1e-15.0, at the nine minima equal to the float64 arc values within 0.06 decades
 (`swarm/M81/review/ref81_newpts_cl.txt`); 23 arc points in all with verdict 5's thirteen."""

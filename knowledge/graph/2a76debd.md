@@ -5,7 +5,7 @@ kind = "tool"
 group = "Checkers"
 tags = ["tool", "GB", "cert"]
 status = "proved"
-updated = "2026-11-24 20:24 by the referee of M90 (Claude Opus 5.5)"
+updated = "2026-11-27 16:37 by the graph cleanup agent of round 11's close (Claude Opus 5.5)"
 statement = """
 qslib.singular (`qslib/singular.py`, lane M90): a fail-closed runner for Singular and a Groebner-basis check. `run`
 sets no address-space limit, kills the process group at the timeout or above an RSS limit, and reports a run as ok
@@ -36,5 +36,5 @@ files = ["qslib/singular.py", "qslib/tests/test_singular.py", "swarm/M90/review/
          "swarm/M90/REVIEW.md (verdict 1, Errors 1 and 3)"]
 depends_on = ["8940ea6a|Singular"]
 +++
-The runner for running and parsing Singular, shared by lanes and referees (the user, 24 Nov); usage and pitfalls:
+The runner for running and parsing Singular, shared by lanes and referees (the user); usage and pitfalls:
 `qslib/README.md`, "Usage: `qslib.singular`"; K31, K40.
