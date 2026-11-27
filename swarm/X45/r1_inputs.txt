@@ -1,0 +1,28 @@
+Last updated 2026-11-26 22:43 by X45
+stage 3 nonzero conditions 0
+stage 4 nonzero conditions 0
+reduce_ff: 13 equations in ['e3_1', 'e3_3', 'e4_2', 'e4_4', 'e5_1', 'e6_2', 'ph', 'ps']; terms [109, 397, 1088, 577, 305, 1092, 398, 191, 758, 1245, 1092, 1532, 2602]; degrees [13, 18, 23, 20, 18, 23, 18, 15, 21, 24, 23, 25, 28]; eliminated 21 (10 constant, 11 unit, 0 parameter pivots) (3.7s)
+mildA1.ms 44d87dfac35f7f0770bcf27417fb72fb33151dc49de2930f5e473271856ea98e 290039
+mildA2.ms 41a74c9307fcdf2ff6e822afcc289ede389091c4d4180babf1214df20e6431df 311677
+mildW1.ms 84488967c36ff74407798e7ba0873ef13b4ecda98fa6e21687c7c3d62ae3e8d9 290524
+mildW2.ms 633c1d9d7842e4dc4ac822889e2893a17226515e7c19c1c8f19899d23b83df2e 312184
+reduce_ff: 14 equations in ['e3_1', 'e3_3', 'e4_2', 'e4_4', 'e5_1', 'e6_2', 'ph', 'ps']; terms [109, 397, 1088, 577, 305, 1092, 398, 191, 2601, 1531, 1245, 2601, 1092, 758]; degrees [13, 18, 23, 20, 18, 23, 18, 15, 28, 25, 24, 28, 23, 21]; eliminated 27 (13 constant, 14 unit, 0 parameter pivots) (7.3s)
+doubleA1.ms 352c9c43b1403aab8ebb0eb108ec866d1dfa760ae06c8d76142a946b8ef20644 360371
+doubleA2.ms f666711f0bdc4a6ccd0ea9c953215f706ecfc8906cfdb271b7764b6aef3f6cb1 387444
+doubleW1.ms 70844c6f87f1096306c023a1dc4d675f929be1188506a6bcb2d76ca53bbbba67 360856
+doubleW2.ms 44888d07122f1b33e64f6f0465e33717022897282b2288c277d6fd8124094a54 387951
+reduce_ff: 11 equations in ['e3_1', 'e3_3', 'e4_2', 'e4_4', 'e5_1', 'ph', 'ps']; terms [109, 397, 1088, 577, 305, 398, 191, 758, 1245, 1089, 1532]; degrees [13, 18, 23, 20, 18, 18, 15, 21, 24, 23, 25]; eliminated 23 (12 constant, 11 unit, 0 parameter pivots) (2.7s)
+KU2ndA1.ms 29aa9cc468732fac0e7570676abd76892f51451202797965bb18eaf58b1e10cf 191700
+KU2ndA2.ms 776f677107a31d83f03bb61063ea10f1ccddc6bd8a9a9e7b2c5b0b2fb181232f 205799
+KU2ndW1.ms b2ec50fe8db5daa3d4bea6792fe36985ec5033742ae91c08498c143c87ff95dc 192185
+KU2ndW2.ms 08e700a9f74aae4371f3935dc83e6cd88cc8e3aaca2e97daa7e4475a01f9fc12 206306
+reduce_ff: 11 equations in ['e3_1', 'e3_3', 'e4_2', 'e4_4', 'ph', 'ps']; terms [78, 22, 924, 434, 258, 242, 142, 398, 1048, 924, 1272]; degrees [12, 8, 22, 19, 17, 17, 14, 19, 23, 22, 24]; eliminated 23 (13 constant, 10 unit, 0 parameter pivots) (2.4s)
+KP2ndA1.ms daf056aa967f4a1700c3bd98343bcf35a8637d81b4566fce15c9c126936f248e 139179
+KP2ndA2.ms c64f5551e2d8dde440701fe6954dd98eafb150b01d5f2acd49abe7f4d6e1627f 149251
+KP2ndW1.ms 6a58ef60bdc595af6e23b42784c4db48d2dcfc21c9c5b20c9609efccd1f855a2 139380
+KP2ndW2.ms bc4990770ab3e3bcde2d26683503c71c78dcfe8601563ee4643456410f3c74d0 149462
+reduce_ff: 12 equations in ['e3_1', 'e3_3', 'e4_2', 'e4_4', 'e5_1', 'ph', 'ps']; terms [109, 397, 1088, 577, 305, 1092, 398, 191, 758, 1245, 1092, 1532]; degrees [13, 18, 23, 20, 18, 23, 18, 15, 21, 24, 23, 25]; eliminated 23 (12 constant, 11 unit, 0 parameter pivots) (2.9s)
+KUV2ndA1.ms 0126342af85f01fd374334ccdeee795399ffada5da1f6f91b4c396d334d1b5c9 219529
+KUV2ndA2.ms b71dded90d0b561b89f434799ec00fe4120b805c425105e8d59664cd524dcd6b 235726
+KUV2ndW1.ms 9a610f53901b0312ed55c43d38674cceb1e83aec5b2cbb01bc8e9e067230dcf0 220014
+KUV2ndW2.ms 0621ea6f6ae21a35c73b24b34c7783de1e838589e5b2a30d6e2d6fc278857760 236233

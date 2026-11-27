@@ -1,0 +1,9 @@
+Last updated 2026-11-26 22:40 by X45
+columns ['e7_0', 'e7_2', 'e7_3', 'e7_5', 'e8_1', 'e8_3', 'e8_4']
+extra direction e7_5 coefficient s; compensations: {'e7_5': 'ps', 'e7_3': '60*ps^2', 'e7_2': '-120*ps^2', 'e7_0': '1/2*pg*ps + 2/7*ps^2 + 8/7*e3_3 - 1/14', 'e7_1': '12*ps^2'}
+Aq divisible by h as a polynomial vector before low substitutions.
+F 1 derivative at h=g=0 0
+F 2 derivative at h=g=0 0
+F 3 derivative at h=g=0 0
+F 4 derivative at h=g=0 (7680, [(ps, 1), (4*e3_3*ps - 3*e3_0, 1)])
+F 5 derivative at h=g=0 (4300800, [(32*e3_3 - 1, 1), (4*e3_3*ps - 3*e3_0, 1), (ps, 2)])

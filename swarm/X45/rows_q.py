@@ -1,4 +1,4 @@
-# Last updated 2026-11-26 22:29 by X45
+# Last updated 2026-11-26 22:41 by X45
 """Invariant conditions in M40 coordinates over Q. Assemble the Cartesian equations and their symbol directly."""
 from collections import defaultdict
 from pathlib import Path
@@ -117,7 +117,7 @@ def residual(level, B, u):
     return rows
 
 
-def calculate():
+def calculate(low_field_only=False):
     levels = {i: Symbol(i) for i in range(3,10)}
     names = [f'e{i}_{j}' for i,t in levels.items() for j in range(len(t.fc))] + ['ph','pg','ps']
     ctx = fmpq_mpoly_ctx.get(names, Ordering.degrevlex)
@@ -143,6 +143,8 @@ def calculate():
             t = levels[i]
             ch, vel[i] = t.solve(rows, [v[f'e{i}_{j}'] for j in range(len(t.fc))])
             B[i] = [gradient_component(ch,a) for a in range(3)]
+            if i == 5 and low_field_only:
+                return names, B
             if i == 3:
                 om = (-13440*h*vel[i][1][2,0,0] - 20160*h*vel[i][0][1,1,0] + 53760*s*ch[2,1,0]
                       + 2*vel[i][2][2,0,0]*(134400*h*h+134400*h*s-107520*s*s)

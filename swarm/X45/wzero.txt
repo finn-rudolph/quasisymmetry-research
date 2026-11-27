@@ -1,0 +1,7 @@
+Last updated 2026-11-26 22:41 by X45
+stage 3 nonzero conditions 0
+stage 4 nonzero conditions 0
+W2 terms 25 variables ['e3_0', 'e3_1', 'e3_2', 'e3_3', 'e4_0', 'e4_3', 'e4_4', 'ph', 'ps']
+P5 remainder -4*e3_3**2*ph + 4*e3_3**2*ps - 4*e3_3*ph**3 + 4*e3_3*ph**2*ps - 2*e3_3*ph - e4_0 + e4_1 - ph**5 + ph**4*ps - ph**3
+W2 remainder 2*(64*e3_3**3 + 72*e3_3**2*ph**2 + 88*e3_3**2*ph*ps - 16*e3_3**2 - 24*e3_3*ph**4 + 120*e3_3*ph**3*ps - 16*e3_3*ph**2 - 8*e3_3*ph*ps + e3_3 - 6*e4_0*ph + 6*e4_1*ph - 16*e4_4*ph**2 - 6*ph**6 + 22*ph**5*ps - 6*ph**4)/ph
+ratio -2*(64*e3_3**3 + 72*e3_3**2*ph**2 + 88*e3_3**2*ph*ps - 16*e3_3**2 - 24*e3_3*ph**4 + 120*e3_3*ph**3*ps - 16*e3_3*ph**2 - 8*e3_3*ph*ps + e3_3 - 6*e4_0*ph + 6*e4_1*ph - 16*e4_4*ph**2 - 6*ph**6 + 22*ph**5*ps - 6*ph**4)/(ph*(4*e3_3**2*ph - 4*e3_3**2*ps + 4*e3_3*ph**3 - 4*e3_3*ph**2*ps + 2*e3_3*ph + e4_0 - e4_1 + ph**5 - ph**4*ps + ph**3))

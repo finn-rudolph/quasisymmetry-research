@@ -1,0 +1,5 @@
+Last updated 2026-11-26 22:42 by X45
+input sha256 5ea8f2d269ec90353d9b3726877c761a57c23e9af439735e82b4bd7e69771f31 f33e0798ffd46da696488cc85be974f128c2c7dcc7c5d2c4bbbd090fa0a6617d
+nonzero labels 86 85 g contents Counter({0: 82, 1: 4}) Counter({0: 85})
+additional label (7, 'D[0,3,0]') duplicate of [(5, 'D[0,0,1]')]
+All 85 native stage/label polynomials agree after multiplication by units in F_65521[g0,1/g0]; the additional specialized row duplicates a native row.
