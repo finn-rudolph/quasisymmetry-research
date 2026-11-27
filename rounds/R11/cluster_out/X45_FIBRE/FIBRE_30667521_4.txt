@@ -1,0 +1,14 @@
+cluster_out.py copy of job 30667521_4 (request X45/FIBRE), 11-27 01:03 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30667521_4|X45-fibre|mit_preemptable|CANCELLED by <uid>|0:0|00:01:57|04:00:00|2026-11-27T01:01:37|2026-11-27T01:03:34|0|node2305|16|64G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X45/FIBRE/fibre_%a.slurm.out
+30667521_4.batch|batch||CANCELLED|0:15|00:01:59||2026-11-27T01:01:37|2026-11-27T01:03:36||node2305|16||20695256K||
+30667521_4.extern|extern||COMPLETED|0:0|00:02:00||2026-11-27T01:01:37|2026-11-27T01:03:37||node2305|16||||
+
+== Slurm log fibre_4.slurm.out (739 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X45/FIBRE/fibre_4.slurm.out
+host node2305 job 30668190 restart 0 start 2026-11-27T01:01:40-05:00 checkout 8f3f209c+dirty: set -eu; export X45_QMODEL=$PWD/swarm/X45/scratch/models/qmodel.pkl X45_EC9=$PWD/swarm/X45/scratch/models/evencore_q.pkl OMP_WAIT_POLICY=PASSIVE; python -B swarm/X45/cluster/fibre.py ../out/X45/FIBRE $SLURM_ARRAY_TASK_ID --threads 16 --rss 58 --timeout 5700; sha256sum ../out/X45/FIBRE/*.ms | sed "s#../out/X45/FIBRE/##"
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+(H, S) = (17818, 27374) mod 65521; core terms [1287, 412, 749, 277, 150], rel51 200 terms, kappa_6 9, P5 52 terms (0.8s)
+[2026-11-27T01:03:34.719] error: *** JOB 30668190 ON node2305 CANCELLED AT 2026-11-27T01:03:34 DUE to SIGNAL Terminated ***
+

@@ -1,0 +1,18 @@
+cluster_out.py copy of job 30667521_2 (request X45/FIBRE), 11-27 01:03 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30667521_2|X45-fibre|mit_preemptable|FAILED|3:0|00:01:36|04:00:00|2026-11-27T00:59:14|2026-11-27T01:00:50|0|node1621|16|64G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X45/FIBRE/fibre_%a.slurm.out
+30667521_2.batch|batch||FAILED|3:0|00:01:36||2026-11-27T00:59:14|2026-11-27T01:00:50||node1621|16||61089372K||
+30667521_2.extern|extern||COMPLETED|0:0|00:01:36||2026-11-27T00:59:14|2026-11-27T01:00:50||node1621|16||||
+
+== Slurm log fibre_2.slurm.out (1728 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X45/FIBRE/fibre_2.slurm.out
+host node1621 job 30668188 restart 0 start 2026-11-27T00:59:16-05:00 checkout 8f3f209c+dirty: set -eu; export X45_QMODEL=$PWD/swarm/X45/scratch/models/qmodel.pkl X45_EC9=$PWD/swarm/X45/scratch/models/evencore_q.pkl OMP_WAIT_POLICY=PASSIVE; python -B swarm/X45/cluster/fibre.py ../out/X45/FIBRE $SLURM_ARRAY_TASK_ID --threads 16 --rss 58 --timeout 5700; sha256sum ../out/X45/FIBRE/*.ms | sed "s#../out/X45/FIBRE/##"
+msolve: 0.11.0+dev ~/opt/msolve-master-znver4/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+eliminated 19 with g-free monomial pivots: [('e4_1', 3, [0, 0, 0]), ('e5_2', -4, [0, 0, 0]), ('e6_1', -120, [0, 0, 0]), ('e6_3', 24, [0, 0, 0]), ('e7_3', -96, [0, 0, 0]), ('e7_2', 192, [0, 0, 0]), ('e8_1', -10080, [0, 0, 0]), ('e8_4', 576, [0, 0, 0]), ('e8_3', 1920, [0, 0, 0]), ('e3_0', -24, [0, 0, 1]), ('e4_0', 96, [0, 0, 2]), ('e4_3', -32, [1, 0, 1]), ('e5_4', -6144, [2, 0, 2]), ('e5_0', 61440, [2, 0, 3]), ('e6_5', 49152, [3, 0, 3]), ('e6_0', -983040, [3, 0, 4]), ('e6_4', -196608, [4, 0, 3]), ('e7_5', -94371840, [5, 0, 4]), ('e7_0', 1321205760, [5, 0, 5])]
+left: 9 equations in ['e3_1', 'e3_2', 'e3_3', 'e4_2', 'e4_4', 'e5_1', 'e5_3', 'e6_2', 'e7_1']; terms [714, 3812, 824, 11295, 10610, 3819, 5443, 1966, 1697] (7.5s)
+chart unknowns ['e31', 'e32', 'e33', 'e42', 'e44', 'e53', 'E5', 'E6', 'E7']; equations: 9, terms [154, 555, 165, 1219, 1227, 555, 788, 314, 242], g-degrees [7, 11, 7, 13, 13, 11, 12, 8, 8]
+NO ANSWER (memory cap: resident 58.06 GB above max_rss_gb 58.00 (killed)); input sha256 6ecad5d1f3229b0d; msolve 0.11.0+dev ~/opt/msolve-master-znver4/bin/msolve; 83.1 s; peak 58.06 GB
+no complete elimination basis: memory cap: resident 58.06 GB above max_rss_gb 58.00 (killed)
+rc=3 end 2026-11-27T01:00:49-05:00
+
