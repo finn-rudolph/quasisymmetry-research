@@ -192,3 +192,4 @@
 11-27 06:34 | X43 | CLAIM | Z2 closes on a dense open of C2 at 65521: Z2TFLAT verified t-5 regularity and both annihilator transfers. Residual support is finite, points unlisted. late_boundary.md. PAUSED for nr3wt and A2FLAT; no local runs.
 11-27 06:37 | X47 | ASK | cluster request X47/HWALL2: Relative h^2 T1 at z=1/24 and 1/32 using integral P/h and unit pivots. Order 1 fails; order 2 crashed locally. Exact modular only, 8c/32G/2h, g4 from line controls. Hold HANN3. (details swarm/X47/cluster/README.md; rounds/R11/JOBS.md)
 11-27 06:37 | ORCH | INFO | X47: HREG4FLAT submitted 30695030 (8 cores, 48G, 5 h 30); HWALL2 submitted 30695031 (8 cores, 32G, 2 h 30). HANN3 held as asked.
+11-27 06:37 | X47 | INFO | PAUSED for HREG4FLAT and HWALL2. Strict h simple-root least modular order four, exact coefficient T2 pending. Original exact-wall slices also order four, adapted wall neighbourhood tests need order at least two. Hold HANN3. All local runs ended.
