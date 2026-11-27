@@ -1,0 +1,10 @@
+# Last updated 2026-11-27 10:21 by X48
+specializing ph 3
+specializing ps 7
+weighted wall A1 equations [(16, 5), (18, 5), (27, 6), (16, 5), (16, 5), (16, 5), (18, 5), (18, 5), (18, 5), (27, 6)] guard 37562*e6_4 + 12537
+input 34b0f0351fb0dbf146db9081f234f4f406023b544c480eff5793e2ff707068ca
+UNIT (g1, 1 elements); input sha256 34b0f0351fb0dbf1; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.09 GB
+specializing ps 7
+weighted wall A2 equations [(235, 10), (308, 11), (432, 12), (262, 11), (262, 11), (261, 11), (330, 12), (313, 11), (331, 12), (466, 13), (3, 4)] guard (14, 4, (3, 0, 0, 0, 2, 0, 1, 0, 0, 0))
+input 6746d75e212af1ac3e40d6fb1f99c616de62dbad59c3528d52cdd1b17e1b266d
+UNIT (g1, 1 elements); input sha256 6746d75e212af1ac; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.5 s; peak 0.11 GB

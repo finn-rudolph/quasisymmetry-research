@@ -1,0 +1,13 @@
+# Last updated 2026-11-27 10:21 by X48
+adapted chart variable e3_2 equations 211 guard 16046*e3_1^3 + 3831*e3_1^2 + 12483*e3_1*e5_1 + 64229*e3_1*e6_4 + 7077*e6_4^2 + 43003*e3_1 + 13977*e5_1 + 56241*e6_4 + 56513
+input ae3944b9ea4bc9954ce1c03bdac55360767d8e3fa52f72805cf1a6962b64add0
+UNIT (g1, 1 elements); input sha256 ae3944b9ea4bc995; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.09 GB
+vdim 0
+adapted chart variable e3_3 equations 211 guard 62445*e3_1^3 + 39374*e3_1^2 + 63334*e3_1*e5_1 + 46930*e3_1*e6_4 + 4854*e6_4^2 + 29484*e3_1 + 16447*e5_1 + 34500*e6_4 + 34933
+input ea6770a46b91e51c4b8f3d7c928fbbdabce95bfa2f9105b5ef6ddf8ce23029cc
+UNIT (g1, 1 elements); input sha256 ea6770a46b91e51c; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.09 GB
+vdim 0
+adapted chart variable e4_4 equations 211 guard 42547*e3_1^3 + 52713*e3_1^2 + 43662*e3_1*e5_1 + 39236*e3_1*e6_4 + 65143*e6_4^2 + 38567*e3_1 + 420*e5_1 + 42762*e6_4 + 29827
+input b65d2525e54676df92530e8d21af20d899eb375fbc812f32b4294085c0db4f86
+UNIT (g1, 1 elements); input sha256 b65d2525e54676df; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.09 GB
+vdim 0

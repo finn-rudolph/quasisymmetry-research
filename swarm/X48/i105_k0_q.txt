@@ -1,0 +1,12 @@
+# Last updated 2026-11-27 10:21 by X48
+rank-divisor e6_4 pivot -256*ph^5 - 256*ph^3 - 384*ph^2*ps - 24*ps
+K0 projections [('e3_2', (201, 22, (20, 7, 0, 0, 4, 1, 0))), ('e3_3', (140, 21, (19, 6, 0, 0, 4, 1, 0))), ('e4_4', (205, 23, (21, 7, 0, 0, 4, 1, 0)))]
+gcd (70, 17, (16, 4, 0, 0, 3, 1, 0))
+gcd factors [((70, 17, (16, 4, 0, 0, 3, 1, 0)), 1)]
+coefficient of e5_1 factors [('32*ph^5 + 32*ph^3 + 48*ph^2*ps + 3*ps', 2)]
+projected quotient 15826944*ph^4*ps + 30900224*ph^3*ps^2 + 18087936*ph^2*ps^3 + 5181440*ph^2*ps + 8290304*ph*ps^2 + 2260992*ps^3 - 2260992*ph^2*e3_1 - 2260992*ph*ps*e3_1 - 471040*ps + 282624*e3_1
+projected quotient -6406144*ph^3*ps - 9043968*ph^2*ps^2 - 1884160*ph*ps - 1130496*ps^2 + 1130496*ph*e3_1
+projected quotient -15073280*ph^5*ps - 44466176*ph^4*ps^2 - 54263808*ph^3*ps^3 - 7065600*ph^3*ps - 25436160*ph^2*ps^2 - 11304960*ph*ps^3 + 6782976*ph^2*ps*e3_1 + 2355200*ph*ps + 942080*ps^2 - 1413120*ph*e3_1 - 565248*ps*e3_1
+quotient sizes [10, 5, 11]
+projection quotient polys onto h,s [[('32*ph^5 + 32*ph^3 + 48*ph^2*ps + 3*ps', 1)], [('5*ph + 2*ps', 1), ('32*ph^5 + 32*ph^3 + 48*ph^2*ps + 3*ps', 1)], [('32*ph^5 + 32*ph^3 + 48*ph^2*ps + 3*ps', 1)]]
+R after D=0 eliminates s [('8192*ph^11 + 8704*ph^9 - 1568*ph^7 - 2240*ph^5 - 2304*ph^4*e3_1 - 160*ph^3 - 288*ph^2*e3_1 - 9*e3_1', 1), ('8192*ph^11 + 19456*ph^9 + 11520*ph^7 + 320*ph^5 - 2304*ph^4*e3_1 + 64*ph^3 - 288*ph^2*e3_1 - 9*e3_1', 1)]

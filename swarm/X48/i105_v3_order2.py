@@ -91,8 +91,18 @@ def main():
     rows = {}
     inds=[i for i in active if q[i] or any(ref[i][j] for j in cols)]
     rowsets=combinations(inds,5) if args.normalized else [(*ii,i) for i in inds if i not in ii]
+    cache={}
+
+    def minor(ids):
+        sign=(-1)**sum(a>b for j,a in enumerate(ids) for b in ids[j+1:])
+        key=tuple(sorted(ids))
+        if key not in cache:
+            cache[key]=determinant([[ref[i][j] for j in cols] for i in key],ring)
+        return sign*cache[key]
+
     for ids in rowsets:
-        f = determinant([[*(ref[k][j] for j in cols), q[k]] for k in ids],ring)
+        f=ring.norm(sum(((-1)**j*q[i]*minor(ids[:j]+ids[j+1:]) for j,i in enumerate(ids)
+                         if q[i]),ring.zero))
         if f:
             rows[ids] = primitive(f,ring)
     print("second-order projected count",len(rows),

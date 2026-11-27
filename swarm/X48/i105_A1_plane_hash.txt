@@ -1,0 +1,5 @@
+# Last updated 2026-11-27 10:21 by X48
+in:  swarm/X48/scratch/i105_wall_A1_p2_m0156_g4.ms sha256 552608e7b66c7414a98897b54a3e3b6e08cb4ca483ea641355819e8012973429
+out: swarm/X48/scratch/Z2A1_g1.ms sha256 09347276543adb38119d4c29675934d14f4b5bd01479e22caa5d700c2e448141 (16 polynomials, 471443 bytes; lint OK)
+substitution: zg0^4 -> zg0^1 (guard, row 14); zg1^4 -> zg1^1 (guard, row 15)
+a [1], membership and contractions of polynomials free of zg0, zg1 are those of the input; bases, leading ideals and vdim are the weighted ideal's (qslib/README.md, Weighted inputs)

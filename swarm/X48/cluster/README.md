@@ -1,4 +1,4 @@
-Last updated 2026-11-27 10:02 by X48
+Last updated 2026-11-27 10:21 by X48
 
 # X48 cluster requests
 
@@ -54,3 +54,30 @@ qslib/cluster/gen_solve.sh -j 16 -t 20500 -G g1 -l 44 -m 300 -- ../out/X48/Z2PLA
 ~~~
 
 A unit excludes every F residue in the selected-minor open by the exact order-one identity and the order-two valuation argument. It leaves the auxiliary pivot walls and the actual rank divisor. A probabilistic non-unit needs exact confirmation. Then measure its projection to h,s before raising the order. Timeout, RSS stop and solver crashes leave the plane unanswered. Return build, input hash, elapsed and CPU times, peak memory and final F4 matrix statistics.
+
+## Z2A1
+
+Priority 2, independent of Z2PLANE. Test the whole $A_1=0$ wall under the $hsR$ guard. These points are outside Z2PLANE's selected minor open. The unit coefficient $-3h$ solves for $e_{3,1}$ in $A_1$, leaving only $e_{5,1},e_{6,4},h,s$. Augmented minors eliminate the three second-order linear corrections. The two-triple system had 36 geometric points on the generic line. A verified finite-algebra check found rank 3 for the normal columns and rank 4 after adding the quadratic coefficient at every one of the five orbits. The extra minor of reduced row indices (0,1,5,6) is nonzero on all five. Add this necessary minor on the plane. The test retains every true compatibility point and removes the measured projection artefacts. The unreduced lifted line and the previous local plane attempts were unfinished. See i105_A1_line_exact.txt and i105_A1_finite.txt.
+
+Calibration of the augmented input on $(h,s)=(62912,57139)+(1281,12968)t$, with pair cap 300, carries the following table. All variables have weight 1 except the inverse variables in the calibration.
+
+| guard weight | result | wall seconds | peak GB | largest matrix |
+|---:|---|---:|---:|---|
+| 1 | unit | 0.4 | 0.04 | 25,721 by 30,460 |
+| 4 | unit | 1.2 | 0.10 | 75,800 by 75,850 |
+| 16 | unit | 2.0 | 0.16 | 37,770 by 37,820 |
+
+Use one 16-core, 64 GiB, 3-hour allocation at guard weight 1. Both parameter weights, both remaining jet weights and both guard weights are 1. Line evidence favors the unweighted chart. The plane memory is unmeasured on the augmented input. A separate twin is held pending the first run. Return input hash, answer, timing, memory and terminal F4 data.
+
+Use the X48 Z2LINE setup, through generation of i105_order2_wide.pkl (normalized order2), before the following commands from the repository root. The target SHA-256 is 09347276543adb38119d4c29675934d14f4b5bd01479e22caa5d700c2e448141.
+
+~~~bash
+set -eu
+mkdir -p ../out/X48/Z2A1
+python swarm/X48/i105_walls.py A1 --project 2 --rows 0 1 5 6 --guard-weight 4 --generate
+python -m qslib.msolve reweight swarm/X48/scratch/i105_wall_A1_p2_m0156_g4.ms ../out/X48/Z2A1/Z2A1_g1.ms --guards 1
+(cd ../out/X48/Z2A1 && printf '%s  %s\n' 09347276543adb38119d4c29675934d14f4b5bd01479e22caa5d700c2e448141 Z2A1_g1.ms | sha256sum -c -)
+qslib/cluster/gen_solve.sh -j 16 -t 10200 -G g1 -l 44 -m 300 -- ../out/X48/Z2A1/Z2A1_g1.ms
+~~~
+
+A unit excludes the entire $A_1=0,\ R\ne0$ wall by the adapted order-two argument. A non-unit requires exact confirmation and may still come from omitted augmented rows. Use the same algebraic check or a projected basis before claiming a real compatibility point. An out-of-resource run leaves the wall unanswered.

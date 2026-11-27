@@ -1,0 +1,9 @@
+# Last updated 2026-11-27 10:21 by X48
+projected using triples [(0, 4, 5), (0, 3, 4)]
+weighted wall A1 equations [(478, 60), (466, 59), (610, 63), (595, 62), (332, 53), (478, 60), (478, 60), (490, 61), (625, 64), (466, 59), (466, 59), (478, 60), (610, 63)] guard (21, 14, (14, 0, 0, 0, 0, 0, 1, 0, 0, 0))
+input eda2efe875a608fe0cee7e5340db81354d6a04f89f8998fd1b65ee570cb937eb
+BASIS (g2, 35 elements); input sha256 eda2efe875a608fe; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.4 s; peak 0.10 GB
+vdim 36
+weighted wall A1 equations [(343, 45), (481, 51), (679, 54), (391, 48), (375, 47), (375, 47), (499, 52), (513, 53), (499, 52), (706, 55)] guard (21, 14, (14, 0, 0, 0, 0, 0, 1, 0, 0, 0))
+input 773e5716ef951baa708bc172c2a6cfdb93cb9e202d3036a855f2902edbd2391f
+NO ANSWER (killed by signal 11 (SIGSEGV)); input sha256 773e5716ef951baa; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 52.2 s; peak 1.97 GB

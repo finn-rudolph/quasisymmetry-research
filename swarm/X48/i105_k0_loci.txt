@@ -1,0 +1,19 @@
+# Last updated 2026-11-27 10:21 by X48
+rank-divisor e6_4 pivot 65265*ph^5 + 65265*ph^3 + 65137*ph^2*ps + 65497*ps
+K0 projections [('e3_2', (201, 22, (20, 7, 0, 0, 4, 1, 0))), ('e3_3', (140, 21, (19, 6, 0, 0, 4, 1, 0))), ('e4_4', (205, 23, (21, 7, 0, 0, 4, 1, 0)))]
+gcd (70, 17, (16, 4, 0, 0, 3, 1, 0))
+gcd factors [((70, 17, (16, 4, 0, 0, 3, 1, 0)), 1)]
+coefficient of e5_1 factors [('ph^5 + ph^3 + 32762*ph^2*ps + 26618*ps', 2)]
+projected quotient 36383*ph^4*ps + 39833*ph^3*ps^2 + 4140*ph^2*ps^3 + 5281*ph^2*ps + 34658*ph*ps^2 + 33278*ps^3 + 32243*ph^2*e3_1 + 32243*ph*ps*e3_1 + 53128*ps + 20540*e3_1
+projected quotient 14914*ph^3*ps + 63451*ph^2*ps^2 + 15949*ph*ps + 48882*ps^2 + 16639*ph*e3_1
+projected quotient 62071*ph^5*ps + 22583*ph^4*ps^2 + 53101*ph^3*ps^3 + 10668*ph^3*ps + 51509*ph^2*ps^2 + 30173*ph*ps^3 + 34313*ph^2*ps*e3_1 + 61965*ph*ps + 24786*ps^2 + 28342*ph*e3_1 + 24441*ps*e3_1
+quotient sizes [10, 5, 11]
+projection quotient polys onto h,s [[('ph^5 + ph^3 + 32762*ph^2*ps + 26618*ps', 1)], [('ph + 39313*ps', 1), ('ph^5 + ph^3 + 32762*ph^2*ps + 26618*ps', 1)], [('ph^5 + ph^3 + 32762*ph^2*ps + 26618*ps', 1)]]
+offD_quotients input sha a84f7dc718f5f9b305b04f9f7b745eda7b559c30566b5e4dbeda9aab213558d5
+UNIT (g2, 1 elements); input sha256 a84f7dc718f5f9b3; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.09 GB
+vdim 0
+basis ['1']
+onD input sha 1251dbb89abb5e2cca608aeeac02f014231cc3814e278b2dd2f7de1a5e9bcbd5
+BASIS (g2, 65 elements); input sha256 1251dbb89abb5e2c; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.09 GB
+vdim None
+dimension 2

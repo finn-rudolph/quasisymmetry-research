@@ -1,0 +1,10 @@
+# Last updated 2026-11-27 10:21 by X48
+SOLUTIONS (solve, dimension 0, degree 36); input sha256 eda2efe875a608fe; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.4 s; peak 0.08 GB
+projection length 36 distinct points 36 orbit degrees [3, 6, 6, 9, 12]
+orbit degree 3 rank C, augmented 3 4
+orbit degree 6 rank C, augmented 3 4
+orbit degree 6 rank C, augmented 3 4
+orbit degree 9 rank C, augmented 3 4
+orbit degree 12 rank C, augmented 3 4
+compatible projected points 0
+extra minors covering all false points [(0, 1, 5, 6)] uncovered orbits []

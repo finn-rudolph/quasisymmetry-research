@@ -1,0 +1,85 @@
+# Last updated 2026-11-27 10:21 by X48
+S cache sha256 1c4756ff421922394d030ee2c80534e06cd2c3883a2be68ddabd93aeb64ae244
+stage 3 nonzero conditions 0
+stage 4 nonzero conditions 0
+minor factors [((102, 11, (0, 10, 0, 0, 4, 1, 2)), 1)]
+row 0 second-order terms 4
+row 1 second-order terms 3
+row 2 second-order terms 6
+row 3 second-order terms 6
+row 4 second-order terms 14
+row 5 second-order terms 6
+row 6 second-order terms 7
+row 7 second-order terms 7
+row 8 second-order terms 10
+row 9 second-order terms 9
+row 10 second-order terms 19
+row 11 second-order terms 15
+row 12 second-order terms 15
+row 13 second-order terms 16
+row 14 second-order terms 21
+row 15 second-order terms 17
+row 16 second-order terms 21
+row 17 second-order terms 20
+row 18 second-order terms 21
+row 19 second-order terms 21
+row 20 second-order terms 15
+row 21 second-order terms 15
+row 22 second-order terms 16
+row 23 second-order terms 21
+row 24 second-order terms 21
+row 25 second-order terms 32
+row 26 second-order terms 32
+row 27 second-order terms 31
+row 28 second-order terms 40
+row 29 second-order terms 33
+row 30 second-order terms 40
+row 31 second-order terms 50
+row 33 second-order terms 0
+second-order projected count 252 first [((8, 18, 19, 24, 26), (275, 15, (0, 14, 0, 0, 7, 2, 4))), ((8, 18, 19, 24, 27), (129, 11, (0, 11, 0, 0, 6, 1, 3))), ((8, 18, 19, 24, 28), (275, 15, (0, 14, 0, 0, 7, 2, 4))), ((8, 18, 19, 24, 29), (275, 15, (0, 14, 0, 0, 7, 2, 4))), ((8, 18, 19, 24, 30), (275, 15, (0, 14, 0, 0, 7, 2, 4))), ((8, 18, 19, 24, 31), (313, 16, (0, 15, 0, 0, 7, 2, 4))), ((8, 18, 19, 26, 27), (274, 15, (0, 14, 0, 0, 7, 2, 4))), ((8, 18, 19, 26, 28), (313, 16, (0, 15, 0, 0, 7, 2, 4)))]
+output i105_v3_20612_order2_norm.pkl sha256 1716c19e516d53aed86ed01c4f1acc7512912e1c266779c88af3e437853ed44b
+input sha256 ae3a35c3a71d2fe2adc351b1f45d875d6275d8940e5a78975f2168e88c78c16a
+UNIT (g1, 1 elements); input sha256 ae3a35c3a71d2fe2; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.1 s; peak 0.26 GB
+vdim 0
+S cache sha256 1c4756ff421922394d030ee2c80534e06cd2c3883a2be68ddabd93aeb64ae244
+stage 3 nonzero conditions 0
+stage 4 nonzero conditions 0
+minor factors [((102, 11, (0, 10, 0, 0, 4, 1, 2)), 1)]
+row 0 second-order terms 4
+row 1 second-order terms 3
+row 2 second-order terms 6
+row 3 second-order terms 6
+row 4 second-order terms 14
+row 5 second-order terms 6
+row 6 second-order terms 7
+row 7 second-order terms 7
+row 8 second-order terms 10
+row 9 second-order terms 9
+row 10 second-order terms 19
+row 11 second-order terms 15
+row 12 second-order terms 15
+row 13 second-order terms 16
+row 14 second-order terms 21
+row 15 second-order terms 17
+row 16 second-order terms 21
+row 17 second-order terms 20
+row 18 second-order terms 21
+row 19 second-order terms 21
+row 20 second-order terms 15
+row 21 second-order terms 15
+row 22 second-order terms 16
+row 23 second-order terms 21
+row 24 second-order terms 21
+row 25 second-order terms 32
+row 26 second-order terms 32
+row 27 second-order terms 31
+row 28 second-order terms 40
+row 29 second-order terms 33
+row 30 second-order terms 40
+row 31 second-order terms 50
+row 33 second-order terms 0
+second-order projected count 252 first [((8, 18, 19, 24, 26), (275, 15, (0, 14, 0, 0, 7, 2, 4))), ((8, 18, 19, 24, 27), (129, 11, (0, 11, 0, 0, 6, 1, 3))), ((8, 18, 19, 24, 28), (275, 15, (0, 14, 0, 0, 7, 2, 4))), ((8, 18, 19, 24, 29), (275, 15, (0, 14, 0, 0, 7, 2, 4))), ((8, 18, 19, 24, 30), (275, 15, (0, 14, 0, 0, 7, 2, 4))), ((8, 18, 19, 24, 31), (313, 16, (0, 15, 0, 0, 7, 2, 4))), ((8, 18, 19, 26, 27), (274, 15, (0, 14, 0, 0, 7, 2, 4))), ((8, 18, 19, 26, 28), (313, 16, (0, 15, 0, 0, 7, 2, 4)))]
+output i105_v3_44909_order2_norm.pkl sha256 d5841a2e9f5fad3f36dc1959ffe007329aebddc615d19dc4db92400a825a826e
+input sha256 53f3fa4282ccfb7f2e2d19cd1476409d6d70d642a8ca075c8f467f8c08f737ba
+UNIT (g1, 1 elements); input sha256 53f3fa4282ccfb7f; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.1 s; peak 0.26 GB
+vdim 0

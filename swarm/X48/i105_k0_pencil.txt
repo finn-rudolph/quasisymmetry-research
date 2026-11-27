@@ -1,0 +1,9 @@
+# Last updated 2026-11-27 10:21 by X48
+S cache sha256 1c4756ff421922394d030ee2c80534e06cd2c3883a2be68ddabd93aeb64ae244
+stage 3 nonzero conditions 0
+stage 4 nonzero conditions 0
+h,s,free 3 7 [0, 42477, 5658] ranks C,C+lambda,with pencil 2 3 6 gcd degree 0 infinity root False
+h,s,free 3 7 [1, 17935, 37968] ranks C,C+lambda,with pencil 2 3 6 gcd degree 0 infinity root False
+h,s,free 11 2 [3, 23936, 47384] ranks C,C+lambda,with pencil 2 3 6 gcd degree 0 infinity root False
+h,s,free 8 9 [5, 39019, 11181] ranks C,C+lambda,with pencil 2 3 6 gcd degree 0 infinity root False
+h,s,free 20612 7 [9, 21428, 27836] ranks C,C+lambda,with pencil 2 3 6 gcd degree 0 infinity root False

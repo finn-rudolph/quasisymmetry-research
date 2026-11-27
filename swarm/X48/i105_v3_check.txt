@@ -1,0 +1,21 @@
+# Last updated 2026-11-27 10:21 by X48
+i105_v3_rank_20612 s=7 plane SHA 7cbc10e195f9dd388de04b859a944a57e3dcc700baef0f4b65c081f378b5dc9e
+Singular True  1
+0
+-1
+QSLIB_END_c0612e1d54d9c9d3
+i105_v3_20612_order2_norm s=7 plane SHA ae3a35c3a71d2fe2adc351b1f45d875d6275d8940e5a78975f2168e88c78c16a
+Singular True  1
+0
+-1
+QSLIB_END_90ee86e6c8285f07
+i105_v3_rank_44909 s=7 plane SHA 7b4ff786a5fadf616b368ad1a500dd0a7ca76f907b9c75262650efb384db1a01
+Singular True  1
+0
+-1
+QSLIB_END_7e0fc3eb92f2b8d4
+i105_v3_44909_order2_norm s=7 plane SHA 53f3fa4282ccfb7f2e2d19cd1476409d6d70d642a8ca075c8f467f8c08f737ba
+Singular True  1
+0
+-1
+QSLIB_END_f203081c07d0e049

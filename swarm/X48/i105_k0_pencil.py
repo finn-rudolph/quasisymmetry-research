@@ -1,5 +1,6 @@
 # Last updated 2026-11-27 09:58 by X48
 """Probe the rank-25 K0 quadratic pencil after killing the exact linear row."""
+import argparse
 from flint import nmod_mat, nmod_poly
 
 from i105_exact import P, FREE, Laurent, data, g_coefficient
@@ -8,6 +9,9 @@ from i105_k0_chart import chart
 
 
 def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--point",nargs=5,type=int,action="append")
+    args=parser.parse_args()
     ring,r,n,normal,cols,num,den,fs,gcd=chart(P)
     names,graph,_,mat,pivots,active,*_=load_normal(ring)
     ctx,_,rows,*_=data()
@@ -21,18 +25,21 @@ def main():
     all_j=[[source_to_mod(g_coefficient(f,0,ctx).derivative(j),ctx,ring)
             for j in normal_cols] for f in rows]
 
-    for h,s,a in [(3,7,0),(3,7,1),(11,2,3),(8,9,5),(20612,7,9)]:
-        ins=[h,s,pow(h,-1,P),pow(s,-1,P),a,0,0]
+    points=args.point or [(3,7,0,0,0),(3,7,1,0,0),(11,2,3,0,0),
+                          (8,9,5,0,0),(20612,7,9,0,0)]
+    for h,s,a,b0,c0 in points:
+        ins=[h,s,pow(h,-1,P),pow(s,-1,P),a,b0,c0]
         def ev(f):
             ans=f.compose(*(rg.constant(x) for x in ins))
             return int(ans.coefficient(0)) if ans else 0
-        d=ev(den)
-        if not d or not ev(gcd.derivative(b)):
-            print("pivot zero",h,s,a,flush=True)
-            continue
-        ins[c]=ev(num)*pow(d,-1,P)%P
-        ins[b]=-ev(gcd)*pow(ev(gcd.derivative(b)),-1,P)%P
-        assert not any(ev(f) for f in [r,*fs,*(n[j] for j in cols)])
+        if not args.point:
+            d=ev(den)
+            if not d or not ev(gcd.derivative(b)):
+                print("pivot zero",h,s,a,flush=True)
+                continue
+            ins[c]=ev(num)*pow(d,-1,P)%P
+            ins[b]=-ev(gcd)*pow(ev(gcd.derivative(b)),-1,P)%P
+        assert not any(ev(f) for f in [r,*(n[j] for j in cols)])
         M=[[ev(f) for f in row] for row in nrows]
         J=nmod_mat([row[:3] for row in M],P)
         C=nmod_mat(M,P)
@@ -67,7 +74,11 @@ def main():
             assert not any(a or b for a,b,c in abc)
             q=row_operations([c for a,b,c in abc],FF,pivots,ring)
             return [int(q[i].coefficient(0)) if q[i] else 0 for i in active]
-        lam=[sum(ev(f.derivative(c))*a for f,a in zip(row,v0[:3]))%P for row in nrows]
+        deriv=next((j for j in [c,ring.names.index("e3_1"),b] if ev(r.derivative(j))),None)
+        if deriv is None:
+            print("use a divided minor in place of the derivative",h,s,ins[4:],flush=True)
+            continue
+        lam=[sum(ev(f.derivative(deriv))*a for f,a in zip(row,v0[:3]))%P for row in nrows]
         q0,q1,q01=map(quadratic,[v0,v1,[(a+b)%P for a,b in zip(v0,v1)]])
         full=[row+[l,f,(t-f-g)%P,g] for row,l,f,g,t in zip(M,lam,q0,q1,q01)]
         Z,nr=nmod_mat(full,P).rref()

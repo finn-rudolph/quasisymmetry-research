@@ -1,6 +1,7 @@
 # Last updated 2026-11-27 09:57 by X48
 """Separate K0 by eliminating the rank-divisor coordinate."""
 import argparse
+from itertools import combinations
 
 from i105_exact import P, FREE, Laurent, SCRATCH
 from m40_red import _coeffs_in
@@ -65,9 +66,16 @@ def main():
         proj=[primitive(substitute(f,k,b,a,ring),ring) for f in [pols[0],pols[2],den]]
         print("projection quotient polys onto h,s",
               [[(shape(d),m) for d,m in f.factor()[1]] for f in proj],flush=True)
+        j=ring.names.index("ps")
+        ps_pivot=den.derivative(j)
+        ps_numerator=ps_pivot*s-den
+        restricted=primitive(substitute(r,j,ps_numerator,ps_pivot,ring),ring)
+        print("R after D=0 eliminates s",
+              [(shape(f),m) for f,m in restricted.factor()[1]],flush=True)
         flds=[*FREE,"ph","ps"]
         p=ring.prime
-        assert p==P
+        if p is None:
+            return
         for name, rows, dims in [
             ("offD_quotients",proj[:2],["ph","ps"]),
             ("onD", [primitive(f,ring) for f in [den,r,*(num[j] for j in cols)]],flds),
@@ -81,6 +89,12 @@ def main():
             if not out.answer.ok:
                 raise SystemExit(3)
             print("vdim",out.answer.vdim(),flush=True)
+            if not out.answer.is_unit:
+                sups=[{v.split("^")[0] for v in m.split("*")} for m in out.answer.leading_monomials()]
+                height=next(k for k in range(len(out.answer.variables)+1)
+                            if any(all(set(x)&s for s in sups)
+                                   for x in combinations(out.answer.variables,k)))
+                print("dimension",len(out.answer.variables)-height,flush=True)
             if len(out.answer.basis)<20:
                 print("basis",[f if len(f)<250 else f[:100]+"..." for f in out.answer.basis],flush=True)
 

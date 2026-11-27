@@ -1,0 +1,15 @@
+# Last updated 2026-11-27 10:21 by X48
+S cache sha256 1c4756ff421922394d030ee2c80534e06cd2c3883a2be68ddabd93aeb64ae244
+stage 3 nonzero conditions 0
+stage 4 nonzero conditions 0
+h,s 3 7 2x2 rows 8 27 columns 1 2 den degree 2
+chosen pivot 546*e3_1^2 + 57526*e3_1 + 39001 common degree with first 2
+rank-six minors 210 gcd degree 11
+guarded rank-six failure degree 0
+S cache sha256 1c4756ff421922394d030ee2c80534e06cd2c3883a2be68ddabd93aeb64ae244
+stage 3 nonzero conditions 0
+stage 4 nonzero conditions 0
+h,s 3 7 2x2 rows 8 24 columns 1 7 den degree 3
+chosen pivot 42744*e3_1^3 + 14258*e3_1^2 + 20490*e3_1 + 33780 common degree with first 0
+rank-six minors 210 gcd degree 18
+guarded rank-six failure degree 0
