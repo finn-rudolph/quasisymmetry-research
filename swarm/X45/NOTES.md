@@ -1,7 +1,9 @@
-Last updated 2026-11-26 22:30 by X45
+Last updated 2026-11-26 22:32 by X45
 
-Status: prepared FIBRE, the nine exact-elimination tests of R3. The wrapper passed the two-point toy. Local input hashes in cluster/fibre_hashes.txt. See cluster/README.md for setup and interpretation.
+Status: exact two-link coordinates cover ALL bounded-low jets at h,s units, even when kappa=0. FIBRE requested for R3; jobs X45 tracks it. No R1/R2 request yet.
 
-D1: M71 Fact E gives a chi-only jet. M26 explicitly leaves its same-stage witness converse open. For L=11 to witness stage 10, repair the leading degree-8 bracket and divergence of u=N/W with f (B x grad F), f homogeneous of degree 9. M64 syzygy is the compatibility condition. In the normal frame one integrates in z and y; dot stays exact. This construction takes place over K before valuations.
+rows_q.py computes all affine rows in Cartesian harmonic coordinates over Q. audit.py verifies equality of all 28 old rows to M56, all five U35 coefficients over Q, total high degree <=1, E5/4+P3=g X, Omega integral; audit.txt. M63's polynomial fifth obstruction is 2240hs times the rational functional. Its first coefficient uses Omega(0), since Omega has a g term.
 
-rows_q.py now builds all 40 invariant rows and Omega from the Cartesian definitions over Q in the M40 harmonic and pivot coordinates. It generated scratch/rowsQ.pkl. Check matching to M56, shear coefficients, denominator primes and the rank-augmented high block next. No answer to FIBRE yet.
+Write k0p=k0+3hg e8_3, w=e6_2, t=e7_1, y=b+w k1+t k0p. b has 12 entries. Set V=30g t+kappa w, U=g w. Stage 9 becomes A_short b + V e401 + U (A k1-kappa e401)/g = -F0. At g=0 this 14-column system has a full unit minor on hs nonzero, independent of kappa (rank.py, rank.txt, row 8,121). Thus b,V,U are ALL integral. Previous rank 12/13 follows separately. For i<=4, B_i=dF_i k0p/(30g), J_i=(kappa dF_i k0p-30g dF_i k1)/g^2 on stage 5 (use P3/g=X). F_i=F_i(b)+V B_i-U J_i/30. In F5 introduce T=w P5 integral by its equation, with g T=U P5. Reduce at g=0. Generate R1 with kappa=0, R2 with P5=0; use F1..4, stage 9 and U P5=0, and report role of T. See cluster/README.md FIBRE for the independent R3 jobs.
+
+M71 Fact E only gives a chi-only jet. M64 syzygy integrates the missing degree-8 bracket/divergence residual with a homogeneous degree-9 multiple of B cross grad F for the 11-to-10 implication. Write the proof in theorem.md. Also work R4 and D3.
