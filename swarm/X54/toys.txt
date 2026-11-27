@@ -1,0 +1,15 @@
+Last updated 2026-11-27 15:08 by X54
+Command: swarm/sw run X54 swarm/X54/toys.py
+
+two_prime_example_vdim_65521: 0
+two_prime_example_vdim_65519: 0
+two_prime_example_vdim_0: 1
+unweighted_length: 1
+inseparable_pullback_length: 5
+inseparable_pullback_equals_fat_point: 0
+proper_residue_system_length: 2
+no_F5_point: 0
+same_length_0: 1
+same_length_different_point_0: 5*x-1
+same_length_5: 1
+same_length_different_point_5: x

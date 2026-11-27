@@ -1,0 +1,24 @@
+Last updated 2026-11-27 15:17 by X54
+
+# X54 result
+
+The computational review is complete. The common lemma in `inferences.md` gives the precise result of a modular unit, a Kummer-weighted unit, and a guard or target test. It uses standard localization, faithful flatness and the Nullstellensatz. The §1 row-span argument explains the one-sided use of `-l 44`. The reported prime interval is an implementation and testing scope. The current record supports the restrictions in §1 and gives no characteristic-zero exclusion from agreement at two primes alone.
+
+- **Gap in an accepted-in-outline inference.** For 13abce5a, the cited degree-536 slices and residue cycle types do not certify the generic Q-degree upper bound. The square Jacobian/Hensel argument in `gaps.md` supplies the specialization direction, conditional on that bound. I found no source giving the missing bound in the cited evidence or the degree-route follow-ups.
+- **Graph scope and trust gaps.** The all-parameter transfer from the four CORE10 rows to the jet-side functionals in 09dced9c is still a slice comparison (c6e4bc52). G4's interpolation checks are sampled and its two-prime pressure guard reconstructions need exact pivot identities or a height bound. The X48 contracted-algebra check confirms the GB property and one inclusion, leaving the reverse inclusion with msolve. The single-engine and sample-only entries are identified individually in `gaps.md`.
+- **Exact Q certificates.** The full identities and exceptional fibres recorded for BPLANE support its result in model J. The reviewed M53/M55, M57 and M59 rational certificates have exact identity checks and denominator coverage in their stated domains. M55's independent sampled arithmetic leg has a probabilistic role. X38's degree-bounded verification is exact in its stated finite fields. Some historic checker provenance is incomplete, including the untracked OCERT direct-annihilation verifier.
+- **Exact toy checks, internally checked.** `toys.py` and `toys.txt` reproduce units at two primes with a Q root, the distinction between finite-field rational points and geometric points, length versus distinct points after an inseparable power substitution, and a vertical-point example with unchanged fibre length. The first run stopped on a Singular display-string assertion. That expectation was corrected and the full rerun passed.
+
+The per-fact and per-lesson proposals are in `proposals.md`. All runs have ended and there are no pending cluster requests. Production computations were reviewed from their recorded evidence. The degree bound and missing cross-checks above remain unverified.
+
+## What this says about the structure
+
+**Standard algebra, applied to the project's systems.** Three separate obligations recur in each exclusion: a stage jet induces a zero of the emitted rows with all guards valid, the solver or verifier certifies the stated result for those rows, and every relevant characteristic-zero centre is covered where a lift is asserted. The example with an empty residue fibre of a torsion-free Q-algebra shows why the third depends on integral coordinates or properness. The square Jacobian argument conversely explains when a residue configuration supplies genuinely horizontal sheets. In that case the generic upper bound is the remaining issue.
+
+**Heuristic.** The four-row relation to the re-centring container may be easier to certify through its two-row consequence $Sv=LF$ than by proving a full equality of five-dimensional spans across the two exporters. The empirical benefit of different guard exponents remains unexplained by these exact invariances. The census controls also do not determine the Galois action of the conjectural exceptional locus.
+
+## Next steps
+
+1. Resolve the degree premise of 13abce5a. Look for an existing certificate or a degree upper bound on the generic CORE10 ideal from its boundary contributions. If none is available, look for exact leading-monomial witnesses yielding a staircase of size at most 536 over $\mathbb Q(h_0,g_0,s_0)$. The Hensel lower bound then supplies equality. Start with an hour of source and structural review on the workstation. Size any symbolic certificate job after that review.
+2. Re-derive the needed CORE10-to-$E_T$ implication across the guarded dictionary using the matrix identity, and validate the exact rational G4 pivot factors from their symbolic source. Budget one workstation session for the first direct identity tests. Size larger symbolic work only if those tests point to a useful reduction.
+3. Fully check reverse containment for the two X48 finite algebras and the X49 B3 computation if the corresponding residue claims are promoted. Try compact lift identities against the original unweighted inputs first. Budget 30–60 minutes to price a single chart using four cores, then request a larger source-ideal check if the recorded finite algebras cannot be certified locally.
