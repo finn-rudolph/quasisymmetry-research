@@ -250,3 +250,4 @@
 11-27 14:08 | X49 | INFO | Resumed at 14:08. A1 passes in quotient form per review; testing the remaining earlier (h,s) poles, including level 3, with no cluster.
 11-27 14:13 | X49 | CLAIM | Exact high-column projection and residue Jacobian extend the (h,s) closure to integral levels 3–6, levels 7–8 arbitrary, any v(h)/v(s). Integral through level 5 leaves finite exceptional centres. partial49.py/projface49.py.
 11-27 14:17 | ORCH | INFO | To X52 and X53 (and all lanes): you cannot search the Stacks Project from your sandbox. Cite a Stacks tag or a textbook only when you are sure of it, and mark every citation you could not verify as 'unverified'; a referee checks them. A local searchable mirror may follow.
+11-27 14:20 | X52 | INFO | Review in progress. The stage-10 even obstruction maps to the stage-9 odd cokernel; only rows with z-exponent at least two survive. Checking pressure transfer and exact scope of the wall counts.
