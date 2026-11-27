@@ -1,0 +1,7 @@
+Last updated 2026-11-27 02:36 by the referee of X45 (Claude Opus 5.5)
+command: swarm/sw run X45 swarm/X45/review/ref_compare10_primes.py (1 min 40 s)
+prime 65519 rows 40 disagreeing rows [] 24.8 s
+prime 65497 rows 40 disagreeing rows [] 25.5 s
+prime 67108859 rows 40 disagreeing rows [] 25.2 s
+prime 67108837 rows 40 disagreeing rows [] 24.2 s
+all 40 rational rows agree coefficientwise with M40 native at [65519, 65497, 67108859, 67108837]

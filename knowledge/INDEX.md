@@ -1,4 +1,4 @@
-Last updated 2026-11-27 00:16 by the short referee of X46 (Claude Opus 5.5)
+Last updated 2026-11-27 02:43 by the referee of X45 (Claude Opus 5.5)
 
 # Knowledge base: index (read by every agent at start)
 
@@ -239,8 +239,9 @@ superseded them, the commit that still holds the text); every index line states 
   four level-8 directions of ker T_9 and one level-7 direction (M63, exact); Pi and E_T do not depend on them on
   h g s != 0 (M70, exact; the reason: the family moves M only by columns that C contains, M96), on s = 0 with
   h g != 0 (M101, exact) and on g = 0 with h s != 0, where k0 joins (M103, exact); at h = 0 a sixth (e7_5) enters the
-  odd core; on s = 0 e7_0 replaces e7_4, and models that hold e7_4 = 0 are singular there (M92, CLAIM). A new wall:
-  re-check with the definition engines on the wall, seconds over Q (M101, M103).
+  odd core and, at h = g = 0, F4 and F5 (X45, exact); on s = 0 e7_0 replaces e7_4, and models that hold e7_4 = 0 are
+  singular there (M92, CLAIM). A new wall: re-check with the definition engines on the wall, seconds over Q (M101,
+  M103).
 - K46 [num][real] Real invariant stage-9 jets: exact Q-models at multiprecision points, Krawczyk at 2000 bits (M56);
   a second model by a parametric Krawczyk (parameters in the box, not at the midpoint) with exact invariants matched
   (M65); over C float64 in M70's kernel form (raw system: column scaling, fails near s = 0), complex Krawczyk at 400
@@ -256,6 +257,9 @@ superseded them, the commit that still holds the text); every index line states 
   special fibre: bases over Q(t) for the dominating ones, transfer for the vertical ones), which leaves no exceptional
   class but the roots of D (theta = product at corners, Proposition K); no block-order reconstructions; every residue
   class counts.
+  Where the escape is linear (an affine chain), a pointwise valuation argument needs no (T2): divided coordinates with
+  a unit minor, exact chain identities, a residue unit mod p (X45: W11ALL's g0-edge with bounded low jet except
+  kappa_6 = W2 = 0, where a residue family survives; the integral h0-edge); low-jet poles still need charts.
 - K54 [census] F_p census of every point at 15-25 primes with a positive control locates exceptional parameters
   (a known non-empty finite set showed points at 7 of 21 primes); evidence only, blind to rarely-fixed Galois orbits,
   counts about one point per Q-component whatever the degree (never a size);

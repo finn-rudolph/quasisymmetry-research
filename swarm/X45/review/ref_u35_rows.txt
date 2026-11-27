@@ -1,0 +1,20 @@
+Last updated 2026-11-27 02:36 by the referee of X45 (Claude Opus 5.5)
+command: swarm/sw run X45 swarm/X45/review/ref_u35_rows.py
+(a) all 40 rows affine in levels 6-9 jointly; the stage-10 rows with z have no level-9 coordinate: [(1, 0, 5), (1, 1, 4), (1, 2, 3), (1, 3, 2), (1, 4, 1), (3, 0, 3), (3, 1, 2), (3, 2, 1), (5, 0, 1)]
+c (e8_3 entry of k1) = 9*ph^4 + 24*e3_3*ph^2 + 12*e3_3^2 + 36*e3_0*ph + 6*e3_2*ph - 5/2*ph^2 - 36*e3_0*ps - 6*e4_4
+equals the lane's c83: True
+(b) A k0' = 30 g e_401 and [g^0] A k1 = kappa e_401 on all 28 stage-5..9 rows (exact over Q)
+(d) E_5(0,1,0) + 4 P3 = 4 g X exactly over Q
+(c) row (1, 0, 5) g^0 term zero: True | g^1 term as in 13108f34: True
+(c) row (1, 1, 4) g^0 term zero: True | g^1 term as in 13108f34: True
+(c) row (1, 2, 3) g^0 term zero: True | g^1 term as in 13108f34: True
+(c) row (1, 3, 2) g^0 term zero: True | g^1 term as in 13108f34: True
+(c) row (1, 4, 1) g^0 term zero: True | g^1 term as in 13108f34: True
+(c) row (1, 5, 0) (not read by F1..F5): g^0 term terms 0 | g^1 term terms 4
+(c) row (3, 0, 3) g^0 term zero: True | g^1 term as in 13108f34: True
+(c) row (3, 1, 2) g^0 term zero: True | g^1 term as in 13108f34: True
+(c) row (3, 2, 1) g^0 term zero: True | g^1 term as in 13108f34: True
+(c) row (3, 3, 0) (not read by F1..F5): g^0 term terms 14 | g^1 term terms 21
+(c) row (5, 0, 1) (not read by F1..F5): g^0 term terms 20 | g^1 term terms 27
+(c) row (5, 1, 0) (not read by F1..F5): g^0 term terms 37 | g^1 term terms 24
+13108f34 row identities hold over Q on the rational rows

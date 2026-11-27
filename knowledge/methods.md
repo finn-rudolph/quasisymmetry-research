@@ -1,4 +1,4 @@
-Last updated 2026-11-26 22:02 by the referee of M106 (Claude Opus 5.5)
+Last updated 2026-11-27 02:43 by the referee of X45 (Claude Opus 5.5)
 
 # Knowledge base: methods and tools
 
@@ -388,6 +388,9 @@ formats: `qslib/README.md`.
   At h = 0 the family has six members (e7_5 joins) and e7_5 enters the odd core N0
   ([[841e645a|M40's model on the guard plane h = 0 (M70)]]); whether Pi depends on it is not known (rank N0 was
   constant in e7_5 at the 26 F_31-rational jets of h = 0), so E_T at h = 0 keeps e7_5 as an unknown (M70's ET0).
+  Nor is it free for the stage-10 functions: its compensated direction q (e7_5 = s; A q in h O^28) leaves F1..F3
+  unchanged at h = g = 0 but moves F4 by 7680 s (4 e3_3 s - 3 e3_0) and F5 by
+  4300800 s^2 (32 e3_3 - 1)(4 e3_3 s - 3 e3_0) (X45 `corner.py`, exact over Q): at the h-corner it is a pivot for F4.
   On s = 0 the free set is {e7_0, e8_0, e8_2, e8_5, e8_6} (M40's reduction at s = 0), not {e7_4, ...}: the 28 x 28
   even Jacobian in M56's non-free coordinates has rank 27 on s = 0 and 28 off it, and rank 28 in the s = 0 coordinates
   (exact mod 2^31 - 1 at random points and float SVD, M92). So M56's Q-model with e7_4 = 0 (M65's 'ET', M79's
@@ -1160,6 +1163,14 @@ formats: `qslib/README.md`.
   - What remains exceptional: the roots of D, where the order of theta jumps in the family. They depend on theta: at
     a corner, theta = the product of the boundary variables removes them where a point of another divisor runs into
     the corner (D = 1 for the r-corner at two primes).
+  - Where the escaping coordinates enter linearly (an affine chain), no (T2) and no basis over Q is needed: divided
+    coordinates with a unit minor are integral at v, exact chain identities over Q give the valuations of the escaping
+    terms, and what is left is a residue system mod p (X45 at M93's g0-edge, M40's model:
+    [[00066630|Valuation lemma at the g0-edge of W11ALL above 65521: bounded low jet (X45)]]; a raw-coordinate
+    reduction onto a decided plane: [[20033f92|The integral part of W11ALL's h0-edge above 65521 reduces to the plane
+    h0 = 0 (X45)]]). It stops where the residue system carries a positive-dimensional family (X45: at kappa_6 = W2 = 0
+    every residue equation vanishes on e3_3 = 0, e4_4 = h^3 s), which only a next-order (transverse) argument can
+    exclude, and at poles of the low jet, which need leading-coordinate charts as M93's x-infinity does.
   - Use the thick ideal I + theta^k, never the radical: M46's reduced Lemma E (K53) is the case k = 1, and it cannot
     apply where the boundary is non-reduced.
   - Charts adapted to the Newton data bring every unit to order 1 except isolated loci; corners on which the chart
@@ -1182,12 +1193,18 @@ formats: `qslib/README.md`.
   (a2vwt, utT, Z2); ideals that contain the 20-sheet e-divisor curve (Bn; the corners with theta = product): 552503
   terms, 94 % not reconstructed at 1116 bits. On the exact plane rows the wt-top forms are jointly homogeneous with
   (h0, g0) (deg h0 = deg g0), the e-top forms are not: order-1 wt-type (T2) statements on the plane reduce to one
-  line, (T1) does not. Not shown: the plane, the strata (u), (c1)-(c3), residues of degree > 1 for Bs, Bn.
+  line, (T1) does not. Not shown: the plane, the strata (u), (c1)-(c3), residues of degree > 1 for Bs, Bn. Pointwise
+  route (X45, W11ALL at 65521, one place, M40's coordinates): the g0-edge with bounded low jet and h s units closed
+  except kappa_6 = W2 = 0, the ordinary h-corner, the h0-edge with integral raw coordinates; residue units in seconds
+  to 100 s and at most 4 GB (guard weight 16); not shown: kappa_6 = W2 = 0, low-jet poles (the single e5_1 pole is a
+  finite test, unfinished), the h-corner's exceptional loci, s0 in m, parameter infinity.
 - Evidence: the lemmas proved (ACCEPTED, M83, M85, M86); units exact mod p and over Q, one prime, CLAIM as a whole.
   Source: `swarm/M83/theorem.md` (Sec. 2-4, 6, 9), `swarm/M83/REVIEW.md` (verdicts 1-16, Errors 1-2, Open ends 3),
   `swarm/M85/theorem.md` (Sec. 1-4), `swarm/M85/REVIEW.md` (verdicts 1-10, Errors 1-3, Open ends 3-4),
-  `swarm/M86/theorem.md` (Sec. 1-4), `swarm/M86/REVIEW.md` (verdicts 1-12); added 2026-11-24 by the referee of M83;
-  rewritten 2026-11-24 by the round-10 close review; rewritten 2026-11-25 by the referee of M86
+  `swarm/M86/theorem.md` (Sec. 1-4), `swarm/M86/REVIEW.md` (verdicts 1-12); pointwise route: proved (ACCEPTED), its
+  residue units CLAIM at one prime, `swarm/X45/theorem.md`, `strata.md`, `swarm/X45/REVIEW.md` (verdicts 1-12); added
+  2026-11-24 by the referee of M83; rewritten 2026-11-24 by the round-10 close review; rewritten 2026-11-25 by the
+  referee of M86; rewritten 2026-11-27 02:43 by the referee of X45
 - Reopen if: a unit's family-form basis has p as a bad prime (p dropped from the reconstruction, or (G'3) fails); or
   a bad corner point where (B1) fails (a double point, cut at t0 = 27/5) resists Proposition K and Theorem L; or on
   the plane the certificates D vanish on curves that no choice of theta removes, or the vertical associated primes

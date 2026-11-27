@@ -1,0 +1,11 @@
+Last updated 2026-11-27 02:36 by the referee of X45 (Claude Opus 5.5)
+command: swarm/sw run X45 swarm/X45/review/ref_descent.py
+trial 0 g -1 rank A_full 14 rank A_y 14 kernel dim 5 rank of kernel on free coords 5 dF_i . kernel all zero True
+trial 1 g -1 rank A_full 14 rank A_y 14 kernel dim 5 rank of kernel on free coords 5 dF_i . kernel all zero True
+trial 2 g -1/3 rank A_full 14 rank A_y 14 kernel dim 5 rank of kernel on free coords 5 dF_i . kernel all zero True
+trial 3 g -1/3 rank A_full 14 rank A_y 14 kernel dim 5 rank of kernel on free coords 5 dF_i . kernel all zero True
+trial 4 g -3/7 rank A_full 14 rank A_y 14 kernel dim 5 rank of kernel on free coords 5 dF_i . kernel all zero True
+trial 5 g 2/5 rank A_full 14 rank A_y 14 kernel dim 5 rank of kernel on free coords 5 dF_i . kernel all zero True
+trial 6 g 0 rank A_full 13 rank A_y 13 kernel dim 6 rank of kernel on free coords 5 dF_i . kernel all zero True
+trial 7 g 0 rank A_full 13 rank A_y 13 kernel dim 6 rank of kernel on free coords 5 dF_i . kernel all zero True
+descent check passed at the sample points with g != 0

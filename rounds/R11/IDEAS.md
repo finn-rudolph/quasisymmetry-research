@@ -1,4 +1,4 @@
-Last updated 2026-11-27 00:16 by the short referee of X46 (Claude Opus 5.5): I102 refereed (walled, heuristic); I103, U44 checked
+Last updated 2026-11-27 02:44 by the referee of X45 (Claude Opus 5.5): I83, I98, I99 states (tried by X45); I104, I105 new
 
 # Round 11: ideas and unexplained regularities
 
@@ -148,7 +148,10 @@ I71 are open ends of a round-10 referee that had no entry. New ideas start at I7
   version of 0d44ccda.
 - First test: the re-elimination at one rational (h, s) mod 65521 with g symbolic; check the fibre at g = 0 against
   b5b9aa4b's ends (hours, local).
-- State: open.
+- State: tried by X45: did not work as posed. The bounded stratum needs no chart (unit pivots, 00066630); the cover
+  has degree 536 in I83's chart at (3, 7), but its special fibre stopped at 58 GB (FIBRE), and the chart misses the
+  branches with a single e5_1 pole (there g e6_2 and g^2 e7_1 have the pole of e5_1; g^2 e6_2, g^3 e7_1 would keep
+  them). `swarm/X45/strata.md` R3, `swarm/X45/REVIEW.md` verdict 9.
 
 ### I84. The chain method at the edge s -> 0 (and h -> 0) (source: `swarm/M94/result.md` Sec. 5 item 6, I-d)
 
@@ -317,9 +320,12 @@ I71 are open ends of a round-10 referee that had no entry. New ideas start at I7
   It inherits 319e2825's open strata (kappa_6 -> 0, P5 = 0, unbounded levels 3-5, the corners, (N)).
 - First test: I83's (M70's even core re-eliminated in chain coordinates at one (h, s) mod 65521 with g symbolic;
   hours, local).
-- State: open, heuristic, conditional. It matters if M93/GATE's g0-edge unit at finite coordinates (30636367, 380G)
-  does not answer on a node. It may also bear on the corner g0 x x-infinity, where the jet escapes along k0, which
-  that unit does not cover (unchecked). Kind if launched: an exploration lane (Astra-type; `swarm/X42/MISSION.md`).
+- State: tried by X45: partly worked. Proved without (N) and without a chart at one place above 65521
+  (00066630, ACCEPTED as an implication); with Z_0 and the residue units 1adf35ab (CLAIM at 65521: WALLPK, KU, KP, the
+  ordinary h-corner) a counterexample with bounded M40 low jet and h s units has kappa_6 = W2 = 0 in the residue.
+  Open: kappa_6 = W2 = 0 (I105), low-jet poles (single e5_1 pole: I104; core poles: charts), the h-corner's
+  exceptional loci, s in m, parameter infinity. The strata are M40's: it replaces M93's g0-edge unit (I100) only with
+  them. `swarm/X45/result.md`, `swarm/X45/REVIEW.md`.
 
 ### I100. M93's g0-edge unit with the guard at zg^4 above 128G (source: `swarm/M105/result.md` Sec. 10, I-M105b)
 
@@ -403,7 +409,29 @@ I71 are open ends of a round-10 referee that had no entry. New ideas start at I7
   jet infinity.
 - First test: in M93's pricing lane, back-substitute the recorded pivots on one h0-edge chart at its generic point and
   identify which raw coefficient must have a pole (a few workstation hours).
-- State: open (26 Nov). Carry over with M93's pricing.
+- State: tried by X45: partly worked. The integral part (raw coordinates integral, g0 s0 units, h0 in m) reduces to
+  the native plane, so d8c90967 excludes it at 65521 (20033f92, ACCEPTED as an implication; `swarm/X45/strata.md`
+  D3, `REVIEW.md` verdict 12). The first test (which raw coefficient has a pole on M93's h0-edge charts) not run;
+  what is left of the edge is raw-coordinate poles and g0 in m. Carry over with M93's pricing.
+
+### I104. The single-pole class of the g0-edge at 65521: the global residue test (source: `swarm/X45/result.md` Next steps 1)
+
+- Idea: on the unit-hs EC9 chart, a pole of e5_1 alone (v(e5_1) >= -v(g)) with kappa_6 a unit forces P5 in g O, and
+  its residue satisfies EC9 at g = 0, P5 = 0 with h s kappa_6 != 0 (X45 `strata.md` R3; the slopes are multiples of
+  P5 mod 65521). A `[1]` of that system excludes the class at 65521.
+- First test: eliminate e3_1 with the kappa_6 pivot of P5 and solve the remaining five EC9 equations with the guards
+  (the (3, 7) slice is `[1]` in 0 s; the native two-parameter test timed out at 45 s locally): price on a line, then one
+  exact cluster solve (minutes to hours, tens of GB).
+- State: open (27 Nov, from X45's review).
+
+### I105. kappa_6 = W2 = 0 at the g0-edge: a transverse obstruction along the residue family (source: `swarm/X45/result.md` Next steps 2)
+
+- Idea: at kappa_6 = W2 = 0 every residue equation vanishes on e3_3 = 0, e4_4 = h^3 s (other entries free), so no
+  residue unit can exclude it (X45 `r1_affine.txt`, `r1_sample.txt`). Lift one order: along the family, the g^1
+  terms of stage 9 and of F1..F5 with the residues of kappa_6/g and of the next W coefficient (level 6 enters) as
+  unknowns; a `[1]` of that first-order system excludes the stratum at 65521.
+- First test: write the first-order system on the family at one (h, s) mod 65521 and solve it (hours, local).
+- State: open (27 Nov, from X45's review).
 
 ### I65. The family form on the plane (source: R10 I65)
 

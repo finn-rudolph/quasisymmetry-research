@@ -1,4 +1,4 @@
-Last updated 2026-11-27 00:16 by the short referee of X46 (Claude Opus 5.5)
+Last updated 2026-11-27 02:43 by the referee of X45 (Claude Opus 5.5)
 
 # Knowledge base: ledger of attempts per open statement
 
@@ -371,6 +371,17 @@ by that explicit set ([[30948700|Theorem 1, container form: (AX)(i) replaced by 
   weights. nr2 k 3's plane at zg^4 then took 1.6x less CPU and half the memory of the plain one (30658145, job log).
   Stopped: deliverables met; calibration only, nothing decided. Scope: costs on lines, single runs. Left: the g0 edge
   at zg^4 above 128G (R11 I100), CALM93, CALX43, the s0 and ni3 plane pairs. K70; `swarm/M105/result.md`, `REVIEW.md`.
+- X45 (round 11, Astra/Codex; exploration; R11 I98 with I83, I99): M93's lift of W11ALL at 65521, the g0-edge by a
+  pointwise valuation argument in M40's model. Outcome: the bounded-stratum lemma without (N), at one place
+  ([[00066630|Valuation lemma at the g0-edge of W11ALL above 65521: bounded low jet (X45)]], ACCEPTED as an
+  implication); residue units at 65521 for kappa_6 a unit (WALLPK), kappa_6 in m with W2 a unit (KU, KP) and the
+  ordinary h-corner ([[1adf35ab|X45's residue systems at the g0-edge have no point mod 65521 (R1 with W2 != 0, R2,
+  ordinary h-corner)]], CLAIM); so bounded-low counterexamples with h s units have kappa_6, W2 in m; the h0-edge with
+  integral raw coordinates reduces to d8c90967 ([[20033f92|The integral part of W11ALL's h0-edge above 65521 reduces
+  to the plane h0 = 0 (X45)]]). Stopped: stop criterion met. Open: kappa_6 = W2 = 0 (a residue family e3_3 = 0,
+  e4_4 = h^3 s, so no residue unit closes it; R11 I105), the single e5_1 pole (a finite test, unfinished; I104), core
+  poles, the h-corner's exceptional loci, s0 in m, parameter infinity; FIBRE (branch count) out of memory at 58 GB.
+  Scope: one prime, M40's coordinates (not M93's M60-core charts). K84, K45; `swarm/X45/result.md`, `REVIEW.md`.
 - Guard locus h0 = 0: AXh0 (M27, ran in round 7, stage 10, 65521): no answer in 22 h at 70 GB; M31 H9 (stage 9 on
   h0 = 0, 65521 only): H9i timeout at 5 h 33 min, 68 GB, the (ii-a) parts OOM-killed at 128 GB; M51's h0 = 0 core (41
   equations in 12 unknowns): degree-12 wall at 3 GB; census only (M41); M64's count: functions from stage 7, stage 9

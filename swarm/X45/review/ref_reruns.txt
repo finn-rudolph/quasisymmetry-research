@@ -1,0 +1,31 @@
+Last updated 2026-11-27 02:37 by the referee of X45 (Claude Opus 5.5)
+
+Reruns of X45's scripts on a scratch copy of swarm/X45 (scripts copied, other swarm/ directories linked), cores 0-3,
+through swarm/sw run X45. "identical" = the output (or file hash) equals the lane's committed log.
+
+rows_q.py                      2.2 s   scratch rowsQ.pkl sha256 b657716b14a177737680fbf5625dad2b394fadc5f362bc51c9e8bf61d85bdd8e (= audit.txt)
+audit.py                       1.2 s   identical to audit.txt (28 rows = M56 Q-model; LCMs 960, 5760, 1, 1920; affine; identities)
+rank.py                        0.7 s   identical to rank.txt (12-minor 28278471496166277120000 h^3 s^3 = 2^47 3^8 5^4 7^2 h^3 s^3;
+                                       14-minor 1696708289769976627200000 h^3 s^3 = 2^49 3^9 5^5 7^2 h^3 s^3)
+rank_intrinsic.py              1.8 s   identical (M103's definition engine: 12 unit pivots, residual = 15 W_x x rank 1)
+compare10.py                  26.5 s   identical (40 rows = M40 native at 65521); referee: ref_compare10_primes.txt (4 more primes)
+wzero.py                       0.8 s   identical (W(0) = 2g, 15 W_x = kappa at g = 0; W2 25 terms in levels 3-4)
+corner.py, corner_rank.py      <2 s    identical (Aq in hO^28; F4 slope 7680 s (4 e3_3 s - 3 e3_0); 13-minor = 60 x 12-minor;
+                                       -30684105356083200000 = -2^38 3^6 5^5 7^2)
+M60/exp60.py 11 0 sym sym     26.1 s   raw_L11_0ss.json sha256 f33e0798... (= d8c90967's raw)
+transfer.py                    2.6 s   identical (raw 5ea8f2d2 = W11ALL's raw export, M88 REVIEW l. 40; 85 rows matched, 1 duplicate)
+wall.py --case PK              5.2 s   PK1 a7b0ec32..., PK2 3af4bd22... (= r2_inputs.txt); reweight --guards 16 -> 9c1d5fda... (= job 30668865)
+double.py KU2nd KP2nd double  16.7 s   every hash = r1_inputs.txt / r1_hashes.txt; reweight --guards 16 of KU2ndW2 -> 247de1fd... (= job 30669864)
+double_projection.py           1.3 s   identical (KP2nd and KU2nd projections, gcd factors)
+double_small.py                3.3 s   identical: projected 156a4944... vdim 138; L4 = 0 patch 96e70ee8... UNIT; finite lift 7b14634c... UNIT
+corner_wall.py --generate-only 1 s     ecb09fcd... (= cluster/README.md HCORNER)
+hsmall.py                     10.6 s   UNIT (exact -g 2 -l 2), 9.6 s, 0.90 GB, input 411c96f0... (= strata.md)
+
+msolve reruns of the two cluster units (master-ws, the workstation's admitted master build, 4 threads):
+KU2ndW2g16.ms (247de1fd)  -g 1 -l 44   UNIT   3.7 s   0.23 GB
+KU2ndW2g16.ms (247de1fd)  -g 1 -l 2    UNIT   3.3 s   0.22 GB   (exact linear algebra)
+PK2g16.ms     (9c1d5fda)  -g 1 -l 44   UNIT 100.0 s   3.95 GB   (SW_MEM_GB=6)
+
+Second engine on slices: ref_slice_singular.txt (Singular). Referee identities: ref_u35_rows.txt, ref_descent.txt.
+slope.py                       0.9 s   identical to slope_proof.txt (U slope 4 (3e3_0 - e3_2 + (h - s)L) = -kappa_6/30; early pivots)
+low_pole_sample.py             0.9 s   UNIT, input 8e9eb1d2... (= low_pole_sample.txt; the (3, 7) single-pole sample)

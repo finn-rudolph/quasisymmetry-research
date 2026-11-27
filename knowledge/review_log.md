@@ -1,4 +1,4 @@
-Last updated 2026-11-27 00:16 by the short referee of X46 (Claude Opus 5.5)
+Last updated 2026-11-27 02:43 by the referee of X45 (Claude Opus 5.5)
 
 # Knowledge reviews
 
@@ -845,3 +845,14 @@ By the short referee of X46's prior-art check (a stratified Cramer rule for (AX_
 |---|---|---|---|
 | K10 | M | rewritten (title, Lesson in two bullets, Scope, Evidence, Reopen if; index line): porting mechanisms, not only statements; M96's re-centring container gives (AX_p) no container and no fewer parameters (f < k < f + d fails at stages 9 and 10); no new entry, since K10 is the porting entry; the pressure Lemma 1 (6770bf8b) in Scope | verdicts 1-5, 12 |
 | attempts.md | A | (AX_p): one line for X46 and the pressure Lemma 1 | verdicts 1-6, 12 |
+
+## Referee of X45 (27 Nov)
+
+By the referee of X45 (the g0-edge of M93's lift of W11ALL at 65521 by valuations, R11 I98, I83, I99;
+`swarm/X45/REVIEW.md`). One row per entry touched.
+
+| Entry | File | Action | Reason |
+|---|---|---|---|
+| K84 | M | rewritten: a bullet on the pointwise route (divided coordinates with a unit minor, exact chain identities, a residue unit mod p; no (T2)) and where it stops (a residue family at kappa_6 = W2 = 0; low-jet poles); Scope and Evidence extended; index line | verdicts 1-12 |
+| K45 | M | one sentence: at h = g = 0 the e7_5 direction moves F4 and F5 (not F1..F3), so it is no free direction for the stage-10 functions there; index line | verdict 10 |
+| attempts.md | A | (AX)(i): new line for X45 | verdicts 1-12 |
