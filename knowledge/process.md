@@ -1,4 +1,4 @@
-Last updated 2026-11-25 08:18 by M89, referee (Claude Opus 5.5)
+Last updated 2026-11-27 16:07 by the referee of X51 (Claude Opus 5.5): K57 (X51)
 
 # Knowledge base: process (briefs, referees, evidence, git)
 
@@ -79,7 +79,10 @@ are in `rules/`; an entry here is the evidence behind a rule or a lesson no rule
   only against a corrupted run. Other forms of the same pitfall:
   - a row check "rebuilt through the generator path" that calls the same build function checks the serialisation, not
     the construction (`verify2_sing.py --x37` and `prior/build_q.py` both call X37 `generate.build`);
-  - two checkers that share the code producing the certified polynomials are one engine for that step (K23).
+  - two checkers that share the code producing the certified polynomials are one engine for that step (K23);
+  - a Singular "control" run after the lane's own unit eliminations has left only non-zero constants decides
+    nothing (X51's C1 slice: `reduce_ff` had already found the unit); give the second engine the system before the
+    step that decides it, and check what it actually received.
   How to compare:
   - first harmonise the choices: give the second pipeline the first one's pivot rows (labels only, no polynomial) and
     its elimination order. Then independent exporters and eliminations agree polynomial by polynomial up to units, an

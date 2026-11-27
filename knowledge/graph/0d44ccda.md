@@ -4,8 +4,8 @@ title = "Escape of the stage-9 jet at the wall g = 0 (M94 Lemma L, Proposition P
 kind = "lemma"
 group = "Q2 E_T"
 tags = ["AX", "real"]
-status = "proved"
-updated = "2026-11-27 14:59 by the referee of X52 (Claude Opus 5.5)"
+status = "superseded"
+updated = "2026-11-27 16:07 by the referee of X51 (Claude Opus 5.5)"
 statement = """
 Notation of [[68342c39|Shear chain of M40's stage-9 model at g = 0 (M94)]]. Let (y(t), h(t), g(t), s(t)), 0 < t <= t0,
 be continuous real zeros of the reduced model with g(t) != 0, g(t) -> 0, (h, s) -> (h*, s*), y_lo(t) -> y_lo*, and
@@ -61,6 +61,8 @@ bbar(g)/g."""
 files = ["swarm/X52/mechanism.md (Sec. 4)", "swarm/X52/REVIEW.md (verdict 4)"]
 depends_on = ["68342c39|Shear chain of M40's stage-9 model at g = 0 (M94)"]
 +++
+- Superseded by [[ec538089|Escape of the stage-9 jet at the wall g = 0, (N) automatic on h s kappa_6 != 0 (M94, X52)]]:
+  restated with h* s* kappa_6* != 0 in place of (N) and rank A_0 = 13 (`swarm/X51/REVIEW.md` verdict 10).
 - (N) and rank A_0 = 13 are automatic where h* s* kappa_6(y_lo*) != 0 (the referee of X52's finding,
   `swarm/X52/REVIEW.md` verdict 4; exact through X45's residual, no grade of its own): A k(g) = -30 g^2 D / kappa_6
   with X45's divided column D = (A k1 - kappa_6 e_401)/g, and X45's exact Bareiss run gives D's Schur residual modulo

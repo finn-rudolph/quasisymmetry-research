@@ -1,4 +1,4 @@
-Last updated 2026-11-27 15:43 by the referee of X54 (Claude Opus 5.5)
+Last updated 2026-11-27 16:07 by the referee of X51 (Claude Opus 5.5)
 
 # Knowledge base: ledger of attempts per open statement
 
@@ -397,6 +397,17 @@ by that explicit set ([[30948700|Theorem 1, container form: (AX)(i) replaced by 
   CLAIM). Stopped: stop criterion met; the direct A1 wall plane out of memory at 64 GB (closed after the sign descent
   u = h^2). Open: core poles, kappa_6 in m with a pole, the h-corner's exceptional loci, s0 in m, parameter infinity
   (R11 I108). Scope: one prime, M40's coordinates. K84; `swarm/X48/result.md`, `REVIEW.md`.
+- X51 (round 11, Astra/Codex; structural; R11 I108): the rest of W11ALL's g0-edge at 65521 and its transfer into
+  M93's lift. Outcome: an exact triangular map between M60's and M40's cores ([[734d261f|Triangular dictionary between
+  M60's core and M40's EC9 core (X51)]]), so M93's finite g0-edge is M40's "h, s units, core integral"; its last
+  stratum A (kappa_6 in m with an e5_1 pole) closed in the integral pole chart t = 1/e5_1, Z = g e5_1 by residue units
+  and X48's graph tests rerun on F ([[420abca6|The stratum A and M93's finite g0-edge of W11ALL above 65521 are empty
+  (X51)]], ACCEPTED as an implication; its tests [[c4cdbab1|X51's pole-chart tests at the g0-edge have no point mod
+  65521 (stratum A)]], CLAIM; all local, under 25 s each); C1 closed except its rank-13 locus e3_0 = e3_2 = e3_3 = 0
+  (residue units, CLAIM, not in the graph). Stopped: stop criterion met; the unrestricted C1 residue solve SIGSEGV at
+  1.8 GB (not needed). Open: core poles (B, C2b, with x-infinity), C1's rank-13 locus (F4's slope 7680 s l - 1440 s g
+  against h T), C2a, s0 in m, parameter infinity; D3 priced them (no leading-order exclusion at the samples). Scope:
+  one prime. K84, K57; `swarm/X51/result.md`, `REVIEW.md`.
 - X52 (round 11, Astra/Codex; structural review of why stage 10 works, the user's request; no runs): one transfer
   lambda: coker A -> coker C, lambda(o) = S v, behind the stratified Cramer rules, with rank dim coker C - dim coker
   C_8 ([[684e7444|Stage-10 transfer at invariant stage-9 jets: lambda(o) = S v, image ker(Q_9 -> coker C_8) (X52)]],

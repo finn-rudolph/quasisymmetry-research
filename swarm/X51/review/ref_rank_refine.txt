@@ -1,0 +1,27 @@
+# Referee of X51: Singular in-algebra test of the full augmented 4-minors on the three rank-divisor algebras
+# (the lane's a_rank_refine.py N --timeout 1400 on a scratch copy, through swarm/sw run X51; order N = 1, 0, 2)
+Fri 27 Nov 15:52:59 EST 2026
+OK; script sha256 6ee1ec1ef4a23784; Singular 4.4.1 /usr/bin/Singular; 526.0 s; peak 0.10 GB projected dimension 0
+projected size 133
+projected length 150
+matrix reduced
+after minor 1 length 0
+complete dimension -1
+QSLIB_END_217709a2747e8797
+Fri 27 Nov 16:01:46 EST 2026
+OK; script sha256 54ccd161344e9e23; Singular 4.4.1 /usr/bin/Singular; 376.6 s; peak 0.10 GB projected dimension 0
+projected size 125
+projected length 150
+matrix reduced
+after minor 1 length 0
+complete dimension -1
+QSLIB_END_f0183aafc81af675
+Fri 27 Nov 16:08:04 EST 2026
+OK; script sha256 44c90c7a65ad7657; Singular 4.4.1 /usr/bin/Singular; 514.0 s; peak 0.10 GB projected dimension 0
+projected size 133
+projected length 150
+matrix reduced
+after minor 1 length 0
+complete dimension -1
+QSLIB_END_dc61a1337e0e0d2f
+Fri 27 Nov 16:16:39 EST 2026

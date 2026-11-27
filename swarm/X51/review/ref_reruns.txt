@@ -1,0 +1,201 @@
+# Referee of X51 (Claude Opus 5.5), 2026-11-27: reruns of the lane's decisive scripts on a scratch copy of swarm/X51
+# (<copy> = a copy of swarm/X51 without scratch/, with X45, X48, M40, M79, M88, X49 linked), through swarm/sw run X51.
+# Every input sha256 below equals the one in the lane's log of the same name.
+
+## a_residue.py (A1, A2), run in place, 15:41
+=== A1 all
+input sha256 9fcbad7d0fd0e28dcf73f2c48e101ed7077b1ac53e8b626f4dbd630d2198e696
+UNIT (g2, 1 elements); input sha256 9fcbad7d0fd0e28d; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.2 s; peak 0.42 GB
+unit True vdim 0
+2.19 s 435172 KB
+=== A2 all
+input sha256 8588f41784b7cdc7c1880b7ef73ecc18bf0fd1196a3290677c56971ffb5a2cc1
+BASIS (g2, 69 elements); input sha256 8588f41784b7cdc7; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 1.7 s; peak 0.41 GB
+unit False vdim None
+4.24 s 434720 KB
+=== A2 w2
+input sha256 61eac00e0648d4812b82a38d93b2281a50ebcae02f3d0f7ac0d80cc49e085eb1
+UNIT (g2, 1 elements); input sha256 61eac00e0648d481; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 2.4 s; peak 0.41 GB
+unit True vdim 0
+4.31 s 434792 KB
+=== A2 P
+input sha256 098c82e8620fdbc7da454bdc6b3464ef39c8148184b7cd59a3fc85cc81a7f55c
+UNIT (g2, 1 elements); input sha256 098c82e8620fdbc7; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.4 s; peak 0.41 GB
+unit True vdim 0
+2.66 s 434972 KB
+
+## pole-chart transverse tests, rank divisor, K_inf (15:46-15:47)
+### <copy>/a_f2.py --exact
+15:46:17
+normal e3_2 z degree 1
+normal e3_3 z degree 1
+normal e4_4 z degree 1
+exact tangent and boundary verified 18 rows; R terms 24
+TIME 0.86 s MAXRSS 108596 KB
+### <copy>/a_f2.py --limit 14 --guard-weight 1
+15:46:18
+normal e3_2 z degree 1
+normal e3_3 z degree 1
+normal e4_4 z degree 1
+modular tangent and boundary verified 18 rows; R terms 24
+quadratic inputs 821 term range (70, 2107) guard terms 24
+input 464afbaa66ae87b12f431e18971e2cd8f5d65095a5e5f0f7d39905a34acc25a9
+UNIT (g2, 1 elements); input sha256 464afbaa66ae87b1; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.5 s; peak 0.45 GB
+unit True dimension/length 0
+TIME 18.94 s MAXRSS 469008 KB
+### <copy>/a_vertical.py 1
+15:46:37
+sample 7 11 17 rank 5
+sample 1 3 4 rank 5
+sample 17 1 23 rank 5
+selected nonzero rank minors 94
+input 81a58661af8ff66ec6cba4618bf7cbf2d36593559a192e2e9b8ef9bba97881e7
+UNIT (g2, 1 elements); input sha256 81a58661af8ff66e; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.10 GB
+vdim 0
+sample 7 11 17 rank 5
+sample 1 3 4 rank 5
+sample 17 1 23 rank 5
+selected nonzero rank minors 94
+input 9b0454afddf17a0ac6889235a6ed32c88360ffd480329604f5fdc8df3d86c4da
+UNIT (g2, 1 elements); input sha256 9b0454afddf17a0a; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.10 GB
+vdim 0
+TIME 5.07 s MAXRSS 108664 KB
+### <copy>/a_v3.py
+15:46:42
+low tangent z degrees [0, 0, 0]
+exact boundary and tangent verified over Q[H]/(4H^2+1) 18 rows
+input edd8ae60302c9696e7343023c1a9bab0d92b0f57574b1eaa6ffd9facf26fbb74
+UNIT (g2, 1 elements); input sha256 edd8ae60302c9696; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.10 GB
+vdim 0
+input d60687d6e61ab77a964dec12d2af4e0ee302dbe317d7228f58431ccced1ed118
+UNIT (g2, 1 elements); input sha256 d60687d6e61ab77a; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.10 GB
+vdim 0
+TIME 7.74 s MAXRSS 107584 KB
+### <copy>/a_rank.py --limit 12
+15:46:49
+normal e3_2 z degree 1
+normal e3_3 z degree 1
+normal e4_4 z degree 1
+modular tangent and boundary verified 18 rows; R terms 24
+input 80e836b01398b9b5c41f0298fa440395ac4c5adeb0e34dc74dc49d26351bc9b0
+BASIS (g2, 190 elements); input sha256 80e836b01398b9b5; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 3.8 s; peak 0.49 GB
+vdim None
+TIME 24.12 s MAXRSS 514264 KB
+### <copy>/a_rank_algebra.py 0
+15:47:14
+normal e3_2 z degree 1
+normal e3_3 z degree 1
+normal e4_4 z degree 1
+modular tangent and boundary verified 18 rows; R terms 24
+input a91ff586e10b52aebdc7396ab118c1c5242f35afe63eb2e39d60369cb0307cae
+BASIS (g2, 125 elements); input sha256 a91ff586e10b52ae; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.2 s; peak 0.14 GB
+projected length 150
+SOLUTIONS (solve, dimension 0, degree 150); input sha256 a91ff586e10b52ae; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.2 s; peak 0.14 GB
+verified residue points 150 orbit degree histogram {2: 1, 6: 2, 10: 1, 63: 2}
+point counts by normal and quadratic rank {(3, 4): 150}
+TIME 5.37 s MAXRSS 143728 KB
+### <copy>/a_rank_algebra.py 1
+15:47:19
+normal e3_2 z degree 1
+normal e3_3 z degree 1
+normal e4_4 z degree 1
+modular tangent and boundary verified 18 rows; R terms 24
+input f4dfeff886fce5d9a344125299e1a349b8905e83f8fb8754b41b344da4b43c71
+BASIS (g2, 133 elements); input sha256 f4dfeff886fce5d9; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.2 s; peak 0.14 GB
+projected length 150
+SOLUTIONS (solve, dimension 0, degree 150); input sha256 f4dfeff886fce5d9; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.5 s; peak 0.14 GB
+verified residue points 150 orbit degree histogram {2: 1, 6: 2, 10: 1, 63: 2}
+point counts by normal and quadratic rank {(3, 4): 150}
+TIME 5.07 s MAXRSS 143668 KB
+### <copy>/a_rank_algebra.py 2
+15:47:24
+normal e3_2 z degree 1
+normal e3_3 z degree 1
+normal e4_4 z degree 1
+modular tangent and boundary verified 18 rows; R terms 24
+input ac4f5459b7cccee03cda3c15b530e492064a7a1539c84da8254285d0381604da
+BASIS (g2, 133 elements); input sha256 ac4f5459b7cccee0; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.2 s; peak 0.14 GB
+projected length 150
+SOLUTIONS (solve, dimension 0, degree 150); input sha256 ac4f5459b7cccee0; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.6 s; peak 0.14 GB
+verified residue points 150 orbit degree histogram {2: 1, 6: 2, 10: 1, 63: 2}
+point counts by normal and quadratic rank {(3, 4): 150}
+TIME 5.13 s MAXRSS 143832 KB
+### <copy>/a_rank_locus.py
+15:47:29
+normal e3_2 z degree 1
+normal e3_3 z degree 1
+normal e4_4 z degree 1
+exact tangent and boundary verified 18 rows; R terms 24
+exact n_d / A 3*ph^4
+exact after A=0 n_c / D: -3/4*ph^3*ps
+exact after A=0 n_r / D: 15/4*ph^4*ps + 3/2*ph^3*ps^2
+exact after A=0 R / D: 66*ph^8*ps + 288*ph^7*ps^2 + 192*ph^6*ps^3 + 2*ph^6*ps + 88*ph^5*ps^2 + 48*ph^4*ps^3 + 8*ph^4*ps + 10*ph^3*ps^2 + 3*ph^2*ps^3 - 6*ph^4*e4_2
+normal e3_2 z degree 1
+normal e3_3 z degree 1
+normal e4_4 z degree 1
+modular tangent and boundary verified 18 rows; R terms 24
+n_c factorization [('ph^4*ps + 3122*ph^3*ps^2 + 56162*ph^2*ps^3 + 44071*ph^2*ps + 31201*ph*ps^2 + 56161*ps^3 + 9360*ph^2*e3_1 + 9360*ph*ps*e3_1 + 1950*ps + 64351*e3_1', 1), ('ph', 4)]
+n_d factorization [('ph^3*ps + 34689*ph^2*ps^2 + 15417*ph*ps + 61667*ps^2 + 3854*ph*e3_1', 1), ('ph', 4)]
+n_r factorization [('ph^5*ps + 3279*ph^4*ps^2 + 26212*ph^3*ps^3 + 2048*ph^3*ps + 20477*ph^2*ps^2 + 16381*ph*ps^3 + 29484*ph^2*ps*e3_1 + 42998*ph*ps + 4095*ps^2 + 26618*ph*e3_1 + 63064*ps*e3_1', 1), ('ph', 4)]
+R factorization [(24, 1), ('ph', 4)]
+OK; script sha256 73c4786f718bf807; Singular 4.4.1 /usr/bin/Singular; 0.2 s; peak 0.11 GB dimension 2
+TIME 2.02 s MAXRSS 114980 KB
+### <copy>/a_k_plane.py --cover
+15:47:31
+normal e3_2 z degree 1
+normal e3_3 z degree 1
+normal e4_4 z degree 1
+exact tangent and boundary verified 18 rows; R terms 24
+pivot_cover_0 input 8a70e6b2009463fff91e16e5f56866eb670f9ebc998b34211c3f3701f1c5bb42 rows 2 degree bound 39
+pivot_cover_0 BASIS (g2, 15 elements); input sha256 8a70e6b2009463ff; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.11 GB
+length 28
+pivot_cover_1 input 18675b142b4bfce6f898e9acb9bb01a13ffe57eb2b224192c17317b6d3665e8e rows 3 degree bound 39
+pivot_cover_1 UNIT (g2, 1 elements); input sha256 18675b142b4bfce6; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.12 GB
+length 0
+TIME 1.19 s MAXRSS 120884 KB
+### <copy>/a_k_plane.py --project
+15:47:32
+normal e3_2 z degree 1
+normal e3_3 z degree 1
+normal e4_4 z degree 1
+exact tangent and boundary verified 18 rows; R terms 24
+pivot labels (7, (2, 0, 1)) (8, (1, 3, 0)) columns [0, 1] pivot factorization [('hh + 220', 1), ('hh + 24297', 1), ('hh + 41224', 1), ('hh + 65301', 1), ('hh^2 + 13159', 1), ('hh^2 + 19601', 1), ('hh^2 + 61285', 1), ('hh^2 + 6998*hh + 2955', 1), ('hh
+ranklambda_0_1_0_1_0 input e69ba6bcda0a3f401f2fb30108b66c78451c397303de3ba64c8712683b90fe02 rows 8 degree bound 45
+ranklambda_0_1_0_1_0 UNIT (g2, 1 elements); input sha256 e69ba6bcda0a3f40; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.11 GB
+length 0
+project_0_1_0_1_0 input 1312b71c85034126cfd44778b874697e69ecedd6231b746c12c037a407bf9b79 rows 576 degree bound 208
+project_0_1_0_1_0 UNIT (g2, 1 elements); input sha256 1312b71c85034126; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.2 s; peak 0.15 GB
+length 0
+TIME 3.05 s MAXRSS 154304 KB
+### <copy>/a_k_plane.py --project --pivot 0 4 2 3 --previous 0 1 0 1
+15:47:35
+normal e3_2 z degree 1
+normal e3_3 z degree 1
+normal e4_4 z degree 1
+exact tangent and boundary verified 18 rows; R terms 24
+pivot labels (7, (2, 0, 1)) (9, (0, 2, 3)) columns [2, 3] pivot factorization [('hh + 31190', 1), ('hh + 34331', 1), ('hh^2 + 10196', 1), ('hh^2 + 62206', 1), ('hh^2 + 2243*hh + 29492', 1), ('hh^2 + 63278*hh + 29492', 1), ('hh^9 + 32570*hh^8 + 7466*h
+ranklambda_0_4_2_3_1 input 74da12da86ddf80f98b48c8e53b01f7ccf29c75a209964a0e5c1ee0dde09f9fe rows 12 degree bound 53
+ranklambda_0_4_2_3_1 UNIT (g2, 1 elements); input sha256 74da12da86ddf80f; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.11 GB
+length 0
+project_0_4_2_3_1 input cb8941c7f1f0d5c069f5c7228a3a5be1776f0f0b1ed8fb5cae9f3ac693963f4e rows 801 degree bound 254
+project_0_4_2_3_1 UNIT (g2, 1 elements); input sha256 cb8941c7f1f0d5c0; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.7 s; peak 0.19 GB
+length 0
+TIME 3.43 s MAXRSS 195604 KB
+### <copy>/a_k_plane.py --project --pivot 0 12 2 3 --previous 0 1 0 1 --previous 0 4 2 3
+15:47:39
+normal e3_2 z degree 1
+normal e3_3 z degree 1
+normal e4_4 z degree 1
+exact tangent and boundary verified 18 rows; R terms 24
+pivot labels (7, (2, 0, 1)) EC9_1 columns [2, 3] pivot factorization [('hh + 32060', 1), ('hh + 33461', 1), ('hh^2 + 26162*hh + 25443', 1), ('hh^2 + 39359*hh + 25443', 1), ('hh^10 + 2380*hh^8 + 31054*hh^6 + 8555*hh^4 + 53227*hh^2 + 54783', 1), ('hh^1
+ranklambda_0_12_2_3_2 input fabc7d2a27a2abd0285ae4f4aa7d58e4df5235808d7651b6c981679e42217710 rows 13 degree bound 65
+ranklambda_0_12_2_3_2 UNIT (g2, 1 elements); input sha256 fabc7d2a27a2abd0; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.11 GB
+length 0
+project_0_12_2_3_2 input fcd977d517d04b2cc0d474c9ab03bfbe6866726166036faf586bc1812d429c9c rows 765 degree bound 254
+project_0_12_2_3_2 UNIT (g2, 1 elements); input sha256 fcd977d517d04b2c; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.1 s; peak 0.18 GB
+length 0
+TIME 2.75 s MAXRSS 189400 KB
+DONE
+15:47:42
+
+## price_faces.py (D3), 15:55: output identical to swarm/X51/price_faces.txt apart from times and script hashes

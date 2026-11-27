@@ -1,4 +1,4 @@
-Last updated 2026-11-27 15:43 by the referee of X54 (Claude Opus 5.5)
+Last updated 2026-11-27 16:07 by the referee of X51 (Claude Opus 5.5): K84 (X51)
 
 # Knowledge base: methods and tools
 
@@ -1205,8 +1205,14 @@ formats: `qslib/README.md`.
     exact finite algebra (contract weighted bases by the guard weight and check that the contraction is a standard
     basis; source rows reducing to 0 modulo it give only source in contraction, so every point of the contraction is
     a source point; that it lists every source point needs the other inclusion, from msolve's contraction or a
-    second engine: X54 REVIEW verdict 9). A single pole whose amplitude enters affinely gives a residue system (X48's
-    Sigma for the e5_1 pole); core poles still need leading-coordinate charts as M93's x-infinity does.
+    second engine: X54 REVIEW verdict 9; a parametrization whose degree equals the length, with distinct verified
+    points, lists every point: X51's rank-divisor algebras). A single pole whose amplitude enters affinely gives a
+    residue system (X48's Sigma for the e5_1 pole). When its unit is lost too (kappa_6 in m), integral pole
+    coordinates make it cost nothing: t = 1/z, Z = g z (the amplitude), P = z P5 from a unit-pivot row, K = t T; the
+    residues split by res(Z) into small residue systems and the bounded residue cover at z = 0, whose graph F x {Z = 0}
+    is exact for every t; X48's tangent becomes (t n*, R) and its order-two, common-linear-row and pencil tests rerun
+    unchanged (X51, [[420abca6|The stratum A and M93's finite g0-edge of W11ALL above 65521 are empty (X51)]]). Core
+    poles still need leading-coordinate charts as M93's x-infinity does.
   - (T2) is sufficient, not necessary (X50): I = (p theta, theta^2) has theta^2 in I but p-torsion in every
     S/(I + theta^k), k >= 2. Under (T1), theta^k lies in I_q exactly when every class of S/(I + theta^k) killed by p
     lifts to a class of S/I killed by p (M[p], not p-power torsion: 029cccaf's note). Where (T2) fails, inspect that
@@ -1278,13 +1284,15 @@ formats: `qslib/README.md`.
   terms, 94 % not reconstructed at 1116 bits. On the exact plane rows the wt-top forms are jointly homogeneous with
   (h0, g0) (deg h0 = deg g0), the e-top forms are not: order-1 wt-type (T2) statements on the plane reduce to one
   line, (T1) does not. Not shown: the plane, the strata (u), (c1)-(c3), residues of degree > 1 for Bs, Bn. Pointwise
-  route (X45, X48; W11ALL at 65521, one place, M40's coordinates): the g0-edge with bounded low jet and h s units
-  (X48 added kappa_6 = W2 = 0: the residue graph F, two vertical graphs, walls, the rank divisor, K0 and K1), the
-  single e5_1 pole (X48), the ordinary h-corner, the h0-edge with integral raw coordinates; residue units in seconds
-  to 100 s and at most 4 GB (guard weight 16); X48's selected-minor plane 72 min / 51 GB on 16 cluster cores, its A1
-  wall out of memory at 64 GB until the sign descent u = h^2 (exact basis then 3 min / 10 GB), K0QF 34 s / 2.8 GB, the
-  twice-normalized Jacobian 6 min locally; not shown: core poles, kappa_6 in m with a pole, the h-corner's exceptional
-  loci, s0 in m, parameter infinity. (AX0)(i)'s piece A at 65521
+  route (X45, X48, X51; W11ALL at 65521, one place, M40's coordinates, which are M60's core by an exact triangular
+  map): the g0-edge with bounded low jet and h s units (X48 added kappa_6 = W2 = 0: the residue graph F, two vertical
+  graphs, walls, the rank divisor, K0 and K1), the single e5_1 pole (X48; X51 with kappa_6 in m), so M93's whole
+  finite g0-edge, the ordinary h-corner and its exceptional loci but one (X51, in outline), the h0-edge with integral
+  raw coordinates; residue units in seconds to 100 s and at most 4 GB (guard weight 16); X48's selected-minor plane
+  72 min / 51 GB on 16 cluster cores, its A1 wall out of memory at 64 GB until the sign descent u = h^2 (exact basis
+  then 3 min / 10 GB), K0QF 34 s / 2.8 GB, the twice-normalized Jacobian 6 min locally; X51's pole chart (kappa_6
+  in m with the e5_1 pole) every test under 25 s and 0.5 GB locally, Singular's plane checks 2 s to 9 min; not
+  shown: core poles, the h-corner's rank-13 locus and its poles, s0 in m, parameter infinity. (AX0)(i)'s piece A at 65521
   (X47, model J, 3 unknowns, parameters h, s, g_1): jet infinity over the torus (order 6, basis of 64), the bounded
   s-edge (order 5, basis of 62), the bounded h-edge (order 4 on the simple-root open, order 2 on the walls z = 1/24 and
   1/32, the graph by a Jacobian) and the rank-two g_1-edge sheet, each check seconds to a few minutes locally; one

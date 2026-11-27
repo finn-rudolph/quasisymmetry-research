@@ -1,0 +1,11 @@
+Fri 27 Nov 15:38:21 EST 2026
+stage 5: unknown c-jets ['cr5_0', 'ci5_0'] -> solved 2, pending []; 1 new conditions, terms [23] (0.0s)
+stage 6: unknown c-jets ['cr5_1', 'ci5_1'] -> solved 2, pending []; 2 new conditions, terms [174, 23] (0.1s)
+stage 7: unknown c-jets ['cr7_0', 'ci7_0', 'cr5_2', 'ci5_2'] -> solved 4, pending []; 8 new conditions, terms [294, 106, 475, 313, 174, 37, 612, 211] (0.2s)
+W(0) = 2*g0
+[x^2]u_y(40) = -ni2 : True 
+[x^2]u_z(40) = nr2 : True 
+[xy]u_x(40) = 2 s1 + 2 ni2 - 2 s0 : True 
+[x^3]u_y(40) = -ni3 : True 
+[x^3]u_z(40) = nr3 : True 
+ALL True

@@ -1,0 +1,4 @@
+Fri 27 Nov 15:42:56 EST 2026
+A1 all plane  variables ['ph', 'ps', 'e3_1', 'e3_3', 'e4_2', 'e4_4'] rows 15
+ok True  values {'size': '1', 'one_in': '1', 'dim': '-1'} elapsed None
+2.05 s 435612 KB

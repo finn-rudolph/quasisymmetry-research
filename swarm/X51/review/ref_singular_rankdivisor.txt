@@ -1,0 +1,12 @@
+Fri 27 Nov 15:48:36 EST 2026
+base FR0_plane_12_g1.ms sha256 80e836b01398b9b5c41f0298fa440395ac4c5adeb0e34dc74dc49d26351bc9b0 variables ['zg0', 'ph', 'ps', 'e3_1', 'e4_2'] polys 368 char 65521
+added last row of FR0_algebra_0.ms sha256 a91ff586e10b52aebdc7396ab118c1c5242f35afe63eb2e39d60369cb0307cae
+Singular ok True  {'unit': '0', 'dim': '0', 'size': '125', 'vdim': '150'}
+base FR0_plane_12_g1.ms sha256 80e836b01398b9b5c41f0298fa440395ac4c5adeb0e34dc74dc49d26351bc9b0 variables ['zg0', 'ph', 'ps', 'e3_1', 'e4_2'] polys 368 char 65521
+added last row of FR0_algebra_1.ms sha256 f4dfeff886fce5d9a344125299e1a349b8905e83f8fb8754b41b344da4b43c71
+Singular ok True  {'unit': '0', 'dim': '0', 'size': '133', 'vdim': '150'}
+base FR0_plane_12_g1.ms sha256 80e836b01398b9b5c41f0298fa440395ac4c5adeb0e34dc74dc49d26351bc9b0 variables ['zg0', 'ph', 'ps', 'e3_1', 'e4_2'] polys 368 char 65521
+added last row of FR0_algebra_2.ms sha256 ac4f5459b7cccee03cda3c15b530e492064a7a1539c84da8254285d0381604da
+Singular ok True  {'unit': '0', 'dim': '0', 'size': '133', 'vdim': '150'}
+Fri 27 Nov 16:01:24 EST 2026
+

@@ -1,0 +1,22 @@
+Fri 27 Nov 15:48:14 EST 2026
+base Kpole_pivot_cover_1.ms sha256 18675b142b4bfce6f898e9acb9bb01a13ffe57eb2b224192c17317b6d3665e8e variables ['zg0', 'hh', 'xx'] polys 4 char 65521
+Singular ok True  {'unit': '1', 'dim': '-1', 'size': '1'}
+TIME 0.19 s
+base Kpole_ranklambda_0_1_0_1_0.ms sha256 e69ba6bcda0a3f401f2fb30108b66c78451c397303de3ba64c8712683b90fe02 variables ['zg0', 'hh', 'xx'] polys 9 char 65521
+Singular ok True  {'unit': '1', 'dim': '-1', 'size': '1'}
+TIME 0.16 s
+base Kpole_project_0_1_0_1_0.ms sha256 1312b71c85034126cfd44778b874697e69ecedd6231b746c12c037a407bf9b79 variables ['zg0', 'hh', 'xx'] polys 577 char 65521
+Singular ok True  {'unit': '1', 'dim': '-1', 'size': '1'}
+TIME 0.78 s
+base Kpole_ranklambda_0_4_2_3_1.ms sha256 74da12da86ddf80f98b48c8e53b01f7ccf29c75a209964a0e5c1ee0dde09f9fe variables ['zg0', 'hh', 'xx'] polys 13 char 65521
+Singular ok True  {'unit': '1', 'dim': '-1', 'size': '1'}
+TIME 0.19 s
+base Kpole_project_0_4_2_3_1.ms sha256 cb8941c7f1f0d5c069f5c7228a3a5be1776f0f0b1ed8fb5cae9f3ac693963f4e variables ['zg0', 'hh', 'xx'] polys 802 char 65521
+Singular ok True  {'unit': '1', 'dim': '-1', 'size': '1'}
+TIME 2.37 s
+base Kpole_ranklambda_0_12_2_3_2.ms sha256 fabc7d2a27a2abd0285ae4f4aa7d58e4df5235808d7651b6c981679e42217710 variables ['zg0', 'hh', 'xx'] polys 14 char 65521
+Singular ok True  {'unit': '1', 'dim': '-1', 'size': '1'}
+TIME 0.18 s
+base Kpole_project_0_12_2_3_2.ms sha256 fcd977d517d04b2cc0d474c9ab03bfbe6866726166036faf586bc1812d429c9c variables ['zg0', 'hh', 'xx'] polys 766 char 65521
+Singular ok True  {'unit': '1', 'dim': '-1', 'size': '1'}
+TIME 1.02 s

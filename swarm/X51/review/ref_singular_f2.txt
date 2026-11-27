@@ -1,0 +1,4 @@
+Fri 27 Nov 16:00:07 EST 2026
+base F2_plane_14_g1.ms sha256 464afbaa66ae87b12f431e18971e2cd8f5d65095a5e5f0f7d39905a34acc25a9 variables ['zg0', 'ph', 'ps', 'e3_1', 'e4_2'] polys 822 char 65521
+Singular ok True  {'unit': '1', 'dim': '-1', 'size': '1'}
+Fri 27 Nov 16:00:18 EST 2026

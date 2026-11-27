@@ -1,4 +1,4 @@
-# Last updated 2026-11-27 15:41 by the referee of X55 (Claude Opus 5.5)
+# Last updated 2026-11-27 16:07 by the referee of X51 (Claude Opus 5.5)
 # Layout of the overview rendered by `swarm/sw facts render` (sections, group order, group headings, header).
 # Groups not named here are rendered at the end of the section for the kind of their facts.
 
@@ -268,9 +268,11 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "9ce2c912",  # Stage 10 excludes the 1237 certified real E_T jets over h = 1 (M81)
   "b86eef18",  # E_T(R) meets h = 1 in at least 1127 points, 434 in D_ell (M79)
   "b5b9aa4b",  # E_T(R) at the wall g = 0: two kinds of ends (M94)
+  "ec538089",  # Escape of the stage-9 jet at the wall g = 0, (N) automatic on h s kappa_6 != 0 (M94, X52)
   "0d44ccda",  # Escape of the stage-9 jet at the wall g = 0 (M94 Lemma L, Proposition P)
   "d6cc5cff",  # F5 at the wall g = 0 of E_T(R): residue 2240 h s rho C on class 2, F5(y0) + 2240 h s rho c' on class 1 (M99)
   "13108f34",  # The shear chain on the stage-10 rows: O(g^2) on the rows of F1..F4, 3600 g P5 on x^3 y^2 z (M97)
+  "bb37a100",  # Z_0 excludes near-failures of (i) at the wall g = 0 on h s kappa_6 P5 != 0, without (N) (M94, M97)
   "319e2825",  # Z_0 excludes near-failures of (i) at the wall g = 0 with bounded low jet and h s kappa_6 P5 != 0 (M94, M97)
 ]
 "Q2 invariant jets" = [

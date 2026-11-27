@@ -1,0 +1,19 @@
+Fri 27 Nov 15:38:34 EST 2026
+nonzero coefficient differences by degree: {0: 0, 1: 0, 2: 0, 3: 4, 4: 6}
+solutions (chi to degree 4 fixes a2v+ni2, a3v+ni3, s1v, nr2, nr3; ni2, ni3 stay free): 1
+a2v = 3*e3_0 + 3*g/4 - h - ni2 + 2*s
+a3v = -2*e3_0 + e3_2/3 + 5*e3_3*g/6 - 2*e3_3*h/3 + 8*e3_3*s/3 + e4_0 - 5*g**2*h/12 + 5*g*h**2/3 - 4*g*h*s/3 + 7*g/12 - 5*h**3/3 + 13*h**2*s/3 - h - ni2 - ni3 + 2*s
+s1v = -e3_2 - ni2 + s
+nr2 = -e3_3 - 2*h*s
+nr3 = 4*e3_0*s + e3_2*h/3 - e4_4/3 + g*s/3 + h*ni2
+all coefficient equations satisfied identically: True
+M40 witness: [x^2]u_y = e3_1  [x^3]u_y = e4_2  [x^2]u_z = -e3_3 - 2*h*s  [x^3]u_z = 4*e3_0*s - e3_1*h + e3_2*h/3 - e4_4/3 + g*s/3
+consistency: chi-derived nr2 = [x^2]u_z(witness): True ; chi-derived nr3 = [x^3]u_z(witness): True ; [xy]u_x = 2 s1 + 2 ni2 - 2 s: True
+s1v agrees with X51: True
+nr2 agrees with X51: True
+ni2 agrees with X51: True
+ni3 agrees with X51: True
+nr3(raw) - nr3(X51) = 4*e3_0*s - e3_1*g/6 - e3_2*g/6 - 8*e3_2*h/3 - 4*e3_2*s/3 - 16*e3_3**2/3 + 8*e3_3*g*h/3 - 4*e3_3*g*s/3 - 16*e3_3*h**2/3 - 8*e3_3*h*s/3 - 8*e3_3*s**2/3 + 2*e3_3/3 + 2*g**2*h*s/3 + 4*g*h*s**2/3 + g*s/6 - 4*h**3*s/3 - 4*h**2*s**2/3
+  = (-1/12) * R5(0, 0, 1)
+stage-5 monomials: [(0, 0, 1), (0, 1, 0)]
+R5[(0,0,1)] = -48*e3_0*s + 2*e3_1*g + 2*e3_2*g + 32*e3_2*h + 16*e3_2*s + 64*e3_3**2 - 32*e3_3*g*h + 16*e3_3*g*s + 64*e3_3*h**2 + 32*e3_3*h*s + 32*e3_3*s**2 - 8*e3_3 - 8*g**2*h*s - 16*g*h*s**2 - 2*g*s + 16*h**3*s + 16*h**2*s**2

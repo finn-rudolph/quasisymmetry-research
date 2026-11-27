@@ -1,4 +1,4 @@
-Last updated 2026-11-27 15:44 by the referee of X54 (Claude Opus 5.5): I114
+Last updated 2026-11-27 16:08 by the referee of X51 (Claude Opus 5.5): I98, I100, I108
 
 # Round 11: ideas and unexplained regularities
 
@@ -126,8 +126,8 @@ I71 are open ends of a round-10 referee that had no entry. New ideas start at I7
   carried to g0 = 0).
 - State: tried by M97: **worked mod p** (`swarm/M97/result.md`, `swarm/M97/REVIEW.md` verdicts 1, 4, 8). Z_0 holds mod
   65521 and 65519 on h s kappa_6 != 0 (98b7cf3a, CLAIM; weighted x2 planes, K70), h = 0 has no jet (c4630cbc), and the
-  reduction is now an implication on bounded levels 3-5 with h* s* kappa_6* P5* != 0 under Proposition P's (N)
-  (319e2825, accepted in outline). By-product: (AX0)(i) at stage 10 mod p in M40's model (ea4faafd).
+  reduction is an implication on bounded levels 3-5 with h* s* kappa_6* P5* != 0, without (N) since 27 Nov
+  (bb37a100, ACCEPTED; restates 319e2825). By-product: (AX0)(i) at stage 10 mod p in M40's model (ea4faafd).
 - Carried over: yes, narrowed to what is left of the edge g -> 0 (Z_0 touches none of it):
   - (a) kappa_6 -> 0 ends (rank A_0 <= 12; real ones likely, 45067-/42487-: `swarm/M97/runs/kap6_ends.txt`). First
     test: promote kappa_6 (or eliminate e3_0 by kappa_6 = 0) and redo z0lib's reduction, weighted from the start
@@ -139,7 +139,7 @@ I71 are open ends of a round-10 referee that had no entry. New ideas start at I7
   - (d) the corners: h* = 0 (no class-1 end by c4630cbc; the escape branch is not excluded, F5's residue vanishes
     there) and s* -> 0 (I84); Z_0 over Q (a route: I92). Proposition P's (N) is no longer open where h* s* kappa_6*
     != 0: X52's Schur chart reduces it to r(0) != 0, and X45's exact Schur residual (the constant 60) gives that
-    identically (`swarm/X52/REVIEW.md` verdict 4; 0d44ccda note).
+    identically (`swarm/X52/REVIEW.md` verdict 4); restated in ec538089 and bb37a100 (`swarm/X51/REVIEW.md` verdict 10).
 
 ### I83. Chain coordinates as the chart at the g0-edge (source: `swarm/M94/result.md` Sec. 8 item 3)
 
@@ -325,9 +325,11 @@ I71 are open ends of a round-10 referee that had no entry. New ideas start at I7
 - State: tried by X45: partly worked. Proved without (N) and without a chart at one place above 65521
   (00066630, ACCEPTED as an implication); with Z_0 and the residue units 1adf35ab (CLAIM at 65521: WALLPK, KU, KP, the
   ordinary h-corner) a counterexample with bounded M40 low jet and h s units has kappa_6 = W2 = 0 in the residue.
-  X48 closed kappa_6 = W2 = 0 (I105) and the single e5_1 pole (I104) at 65521 (00f9e6e1). Open: core poles,
-  kappa_6 in m with a pole, the h-corner's exceptional loci, s in m, parameter infinity (I108). The strata are M40's:
-  it replaces M93's g0-edge unit (I100) only with them. `swarm/X45/result.md`, `swarm/X45/REVIEW.md`.
+  X48 closed kappa_6 = W2 = 0 (I105) and the single e5_1 pole (I104) at 65521 (00f9e6e1); X51 closed kappa_6 in m
+  with the pole and, by an exact map between the cores (734d261f), M93's whole finite g0-edge (420abca6, CLAIM at
+  65521 through its tests). Open: core poles, the h-corner's rank-13 locus and poles, s in m, parameter infinity
+  (I108). (N) is no longer a stratum: 319e2825 is restated without it (bb37a100). `swarm/X45/result.md`,
+  `swarm/X45/REVIEW.md`, `swarm/X51/REVIEW.md`.
 
 ### I100. M93's g0-edge unit with the guard at zg^4 above 128G (source: `swarm/M105/result.md` Sec. 10, I-M105b)
 
@@ -338,8 +340,9 @@ I71 are open ends of a round-10 referee that had no entry. New ideas start at I7
   on the cluster) has never run above 128G.
 - First test: the zg^4 form at 380G with the checkpointing driver, exact -g 2 as 30636367 (hours; per-user memory).
   Its answer, or its peak against 398 GB, is also the first plane test of a line-negative sign (I94).
-- State: open (26 Nov; the orchestrator's call). Bears on M93's pricing of the three-parameter lift and on I98, which
-  matters if this unit does not answer.
+- State: open (26 Nov; the orchestrator's call). Its purpose is met another way: X51 excluded the finite g0-edge
+  pointwise at 65521 (420abca6, given Z_0, 1adf35ab, d5eeb896, c4cdbab1; `swarm/X51/REVIEW.md` verdict 7), so this
+  unit is now only a second route (and a calibration of the zg^4 form at 380G), not needed for the lift.
 
 ### I101. (AX0)(i) over Q: the smallest three-parameter unit as the first test of a lift (source: `swarm/M106/PRIOR_ART.md` Sec. 9)
 
@@ -589,7 +592,13 @@ I71 are open ends of a round-10 referee that had no entry. New ideas start at I7
   (4 e3_3 s - 3 e3_0) in m), s in m, parameter infinity.
 - First test: the integration check X48 names (under an hour, no new plane run), then the five core-pole charts'
   leading systems at one (h, s) mod 65521 (minutes each, local).
-- State: open (27 Nov, from X48's review). Prior-art check X51 launched 27 Nov (the user).
+- State: tried by X51: partly worked. The two cores are related by an exact triangular map (734d261f), so M93's
+  finite g0-edge is M40's "h, s units, core integral"; its last stratum A (kappa_6 in m with an e5_1 pole) closed in
+  the integral pole chart t = 1/e5_1, Z = g e5_1, so the finite g0-edge is empty at 65521 (420abca6, an implication
+  from four CLAIM inputs); C1 closed except the rank-13 locus e3_0 = e3_2 = e3_3 = 0 (residue units, CLAIM). Left: C1's
+  rank-13 locus, C2a, and the corners B, C2b (with x-infinity), D (with the s0-edge), E (parameter infinity).
+  Observation: the EC9 leading cone of B maps onto M60's leading surface under the map's leading terms, so B is one
+  problem in either core. `swarm/X51/result.md`, `swarm/X51/REVIEW.md` (Open ends).
 
 ### I65. The family form on the plane (source: R10 I65)
 

@@ -1,4 +1,4 @@
-Last updated 2026-11-27 15:43 by the referee of X54 (Claude Opus 5.5)
+Last updated 2026-11-27 16:07 by the referee of X51 (Claude Opus 5.5)
 
 # Knowledge reviews
 
@@ -979,3 +979,16 @@ Checked against sources: 13abce5a was "proved" on a degree premise that M31 meas
 as open; the M68 referee's specialisation sketch presupposed it. K84's (T1) display, read in the local ring, already
 stated theta^k in I_q.
 
+
+## Referee of X51 (27 Nov)
+
+By the referee of X51 (the g0-edge of W11ALL's lift at 65521: the core map, stratum A, C1; `swarm/X51/REVIEW.md`).
+
+| Entry | File | Action | Reason |
+|---|---|---|---|
+| K84 | M | pointwise-route bullet: X51's pole chart, the finite-algebra reading; price paragraph: timings, "not shown" | verdicts 3-7 |
+| K57 | P | one more form: a Singular control that receives only constants (X51's C1 slice) | Errors 3 |
+| attempts.md | A | (AX)(i): new line for X51 | verdicts 1-9 |
+
+Checked against sources: M64 Sec. 1.2's line dictionary is a top-order derivation and e78f3c05 covers the 2-jet only;
+the 3-jet identity behind ni3 = -e4_2 is now checked on qexp's slaved field (`swarm/X51/review/ref_u3jet_L7.txt`).
