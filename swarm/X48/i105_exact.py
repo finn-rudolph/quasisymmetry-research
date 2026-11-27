@@ -94,6 +94,30 @@ class Laurent:
             for e, c in f.to_dict().items()
         })
 
+    def clear(self, f):
+        """Return a polynomial and its unit multiplier."""
+        if not f:
+            return f, self.one
+        ih, iss = f.degrees()[2:4]
+        unit = self.v["ph"]**ih * self.v["ps"]**iss
+        return self.norm(unit * f), unit
+
+    def divide(self, f, d):
+        if not f:
+            return self.zero, self.zero
+
+        def primitive(x):
+            top, unit = self.clear(x)
+            ah = min(e[0] for e in top.monoms())
+            ass = min(e[1] for e in top.monoms())
+            return (top / (self.v["ph"]**ah * self.v["ps"]**ass),
+                    self.norm(unit * self.v["ih"]**ah * self.v["is"]**ass))
+
+        f0, uf = primitive(f)
+        d0, ud = primitive(d)
+        q, r = divmod(f0, d0)
+        return self.norm(q * ud * self.inv(uf)), r
+
 
 def integral(f):
     return all(int(c.q) % P for c in f.coeffs())

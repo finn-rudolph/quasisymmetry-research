@@ -1,9 +1,11 @@
-Last updated 2026-11-27 09:09 by X48
+Last updated 2026-11-27 09:17 by X48
 
 # X48 notes
 
-Status: I105 in progress. The graph and first-order deformation have exact identities over Q. Continuing with the global residue cover, rank locus and second-order obstruction.
+Status: I105 in progress. The graph and order-one identity are exact. The genuine modular rank divisor is identified. The symbolic second-order expansion is in progress.
 
-`i105_exact.py --cover` loads the regenerable prior-art S cache. Use (e3_1,e5_1,e6_4) as free coordinates, since the earlier (e8_3,e6_4,e7_0) chart needs parameter guards. The 26 eliminations for S0 plus e3_3=0, e4_4=h^3s, kappa=W2=U=0 use only p-unit multiples of h,s monomials. The graph also has P5=V=T=0. With 23 Laurent-unit pivots in J, only the e3_2,e3_3,e4_4 columns remain. Rows 8,24,27 give a 93-term minor delta; Cramer's vector divided by delta verifies all 34 equations J y1 + S1 exactly over Q. It is integral wherever delta reduces to a unit. The reduced whole-plane residue presentation has 13 equations in the eight variables ph,ps,e3_1,e3_3,e4_2,e4_4,e5_1,e6_4.
+Run `i105_exact.py --cover` after the prior-art S cache. It gives the Laurent graph over (e3_1,e5_1,e6_4), the 23 unit normal pivots, the minor from rows 8,24,27 and the exact verified Cramer vector. `theorem.md` gives the formulas and the mixed-characteristic implication. The original (e8_3,e6_4,e7_0) chart is optional and has extra coordinate pivots. The chosen normal minor factors into a scalar Laurent unit, two chart factors and the genuine rank factor R (25 terms). `i105_den.py` checks both chart factors cancel exactly from every first-order coordinate. Every normal 3-minor is divisible modulo 65521 by R. The divided minors give `[1]` off R with hs inverted (`i105_geometry.py rankextra --solve`), so the rank-drop set is exactly R=0. Rank depth and the adapted lift remain to measure. `i105_w3.py` finds W3 identically zero on F over Q, independent of the omitted e6_2 coordinate.
 
-Next compute second-order compatibility via truncated Taylor evaluation, then try to remove delta using either a polynomial first-order vector or alternate minors. I104 follows after I105. The old EC9+P5 test has a curve. Use X45's valuation reduction for zero amplitude and build the first-order third-link footprints for the simple pole.
+`i105_order2.py --rank --order2` extracts [t^2] of S(g=delta*t,x=F+t*n) and projects through the 26 pivot rows. The first attempt uses the full delta and consequently expands many terms. Read its output before using a smaller denominator. For whole-plane cover use the two branches of U P5=0 and guard e3_3, e4_4-h^3s in that order (`i105_cover.py`); testing still needed.
+
+I104: `i104_sigma.py` builds the augmented matrix to first order along the exact triangular low chart. Prove the constant slopes are multiples of P5 over Q or modulo exact EC9 equations before dividing by g. A mod-p identity alone can leave p/g unbounded. Need the zero-amplitude Wallace reduction and the full Sigma; earlier EC9+P5 alone leaves a curve.
