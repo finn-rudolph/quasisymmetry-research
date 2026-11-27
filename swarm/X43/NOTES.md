@@ -1,6 +1,6 @@
-Last updated 2026-11-27 06:20 by X43
+Last updated 2026-11-27 06:21 by X43
 
-Status: Resumed on Z2P and Bn failure. The Bn graph reduces to the 110 tangent classes off pivots. Z2 conic structure and smaller trace test in progress.
+Status: PAUSED for nr3wt, A2FLAT and Z2TFLAT. Bn at mp=0 closed; full Bn and full Z2P retired. All local runs ended.
 
 First check the exact-linear-algebra (n1) inputs at both primes. In parallel with reading the structural sources, inspect the integral presentations for a direct obstruction or a reduction before commissioning large plane bases. Record the hypotheses of every transfer and the distinction between the boundary cover and actual p-torsion.
 
@@ -87,3 +87,12 @@ Bn new locus closes on the entire guarded plane (CLAIM, pending review). On the 
 Z2 structural replacement in late_boundary.md. A normalized t=5 exact square-boundary computation shows that its first T-annihilator is locally the reduced Y-line, with U,R,V+2/(3t) and conic coordinate zero. This is why the simple strict Y-trace comparison misses a component and TY order one fails there. Over both Fp(t,Y) and Q(t,Y) the exact constant row values vanish and the thin/augmented derivatives have ranks 3 and 3. This gives a symbolic dual-number lift of that vertical Y-line. The second T slice at the same t=5 gives T²Y in I+T³ locally, 17s/1.03 GB. A T power alone remains impossible on the strict e-sheet.
 
 The explicit argument reduces generic conic closure to t−5 regularity of the thin normalized J1=I+(T) at the triple point. It transfers both annihilator slices, yields a reduced crossing T·Y in the mod-p colon by T, and compares the two mixed-characteristic components. The unguarded native g=6 thin basis hit signal 11 at 30 s/2.01 GB locally. Z2TFLAT asks for that one-parameter basis and t−5 colon (8c/32G/2h). The control against the native g=6 rows passed and the exact hashes are in cluster/README.md. This is a different problem from the failed full product; hold its requeue. Evidence in evidence_late.txt.
+
+## RESUME HERE — fourth pause
+
+Run `swarm/sw read X43` and `swarm/sw jobs X43` first. No local runs remain. Bn's new unit is closed, so no Bn relaunch. The conditional Z2 reduction and its evidence are in late_boundary.md and evidence_late.txt. Keep the full Z2P basis retired.
+
+1. Z2TFLAT asks for t−5 regularity at the triple point of the normalized thin line. LOCAL_REGULAR 1 supplies exactly the missing base-change input for both first-order and second-order annihilators. Recheck the two-component mixed comparison in late_boundary.md, then mark the generic C2 conic closed as a CLAIM. Closed exceptions and curve intersections still need a price. LOCAL_REGULAR 0 or a resource limit leaves the generic argument unfinished, with the fully symbolic two-slice method as a fallback to price. Do not repeat the 192G full product.
+2. Continue to wait for nr3wt g4 (30641380) and A2FLAT (30646532). Record the exact status, contractions or holdout validation as appropriate. Those two answers still affect the phase-2 cost and decision. No result.md at this pause.
+3. Bn at mp≠0 is still the same Bs overlap and inherits its residual. Bn at mp=0 is closed by the horizontal thin model, with exact conormal ranks even at every tangent and pivot exception. Prior finite-list estimate is superseded by late_boundary.md.
+4. Reprice and write the end-of-lane result only after the pending inputs stop changing the gate, or on orchestrator instruction. Include residual support of the double corners after the quadratic closure, the base-at-infinity and guard-wall costs, and the two separate exact lines outside R. No phase-2 work without user go.
