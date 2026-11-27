@@ -1,0 +1,24 @@
+cluster_out.py copy of job 30478081 (request M88/ET0P2), 11-26 22:55 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30478081|M88-et0m2A_plane_w-65521|mit_preemptable|CANCELLED by <uid>|0:0|00:00:00|2-00:00:00|None|2026-11-26T22:54:31|2|None assigned|0|380G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/M88/ET0b_65521/et0m2A_plane_w.slurm.out
+
+== Slurm log et0m2A_plane_w.slurm.out (1420 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/M88/ET0b_65521/et0m2A_plane_w.slurm.out
+host node3502 job 30478081 segment 0 start 2026-11-25T11:34:50-05:00 cpus 16 build master-spr
+binary ~/opt/msolve-master-spr/bin/msolve sha256 128034541113
+cpu: INTEL(R) XEON(R) PLATINUM 8562Y+ | flags cf38e168d88b
+642fef3361a8da4d60e727d671092330e50e31aeb6889edf0be982ddf904d750  ../out/M88/ET0b_65521/et0m2A_plane_w_65521.ms
+z,w1,w2,w4,e3_1,e3_2,e3_3,e4_2,e4_3,e4_4,e5_3,e5_4,e6_4,e6_5,e7_5,s,g
+65521
+cmd: ~/opt/msolve-master-spr/bin/msolve -f ../out/M88/ET0b_65521/et0m2A_plane_w_65521.ms -o ../out/M88/ET0b_65521/et0m2A_plane_w.answer -t 16 -v 2 -g 2 -l 44 -m 300 (checkpoint every 3600s)
+[2026-11-25T11:41:05.735] error: *** JOB 30478081 ON node3502 CANCELLED AT 2026-11-25T11:41:05 DUE TO PREEMPTION ***
+host node4107 job 30478081 segment 1 start 2026-11-25T13:14:37-05:00 cpus 16 build master-spr
+binary ~/opt/msolve-master-spr/bin/msolve sha256 128034541113
+cpu: INTEL(R) XEON(R) PLATINUM 8562Y+ | flags cf38e168d88b
+642fef3361a8da4d60e727d671092330e50e31aeb6889edf0be982ddf904d750  ../out/M88/ET0b_65521/et0m2A_plane_w_65521.ms
+z,w1,w2,w4,e3_1,e3_2,e3_3,e4_2,e4_3,e4_4,e5_3,e5_4,e6_4,e6_5,e7_5,s,g
+65521
+cmd: ~/opt/msolve-master-spr/bin/msolve -f ../out/M88/ET0b_65521/et0m2A_plane_w_65521.ms -o ../out/M88/ET0b_65521/et0m2A_plane_w.answer -t 16 -v 2 -g 2 -l 44 -m 300 (checkpoint every 3600s)
+[2026-11-26T20:32:47.585] error: *** JOB 30478081 ON node4107 CANCELLED AT 2026-11-26T20:32:47 DUE TO PREEMPTION ***
+
