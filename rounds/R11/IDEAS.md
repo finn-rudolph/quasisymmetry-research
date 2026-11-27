@@ -388,6 +388,7 @@ I71 are open ends of a round-10 referee that had no entry. New ideas start at I7
 - Note (M108's check, 27 Nov): the g1-edge rank-drop stratum projects onto the curve C_V = {3s(16h^2+1) + 32h^3(h^2+1) = 0},
   where g1's order is 3 (use theta = g1, k = 3); a second curve C_13 (s-degree 13 on h = 3, unidentified) belongs to the lift's
   g1-edge list too.
+- Prior-art check X49 launched 27 Nov (the user).
 
 ### I102. A stratified Cramer rule for the pressure system (AX_p) (source: the orchestrator, 26 Nov; the user's choice)
 
