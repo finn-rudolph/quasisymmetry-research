@@ -71,7 +71,7 @@ Also binding: `rules/COMMON.md`; cluster work: `rules/CLUSTER.md`. Working state
 3. On the user's go: write the core block into `swarm/.state/<ID>.cores`, add a row to `rounds/<current>/LANES.md`,
    commit, launch (Claude: Agent tool, prompt "You are lane <ID> ... read rules/LANE.md"; Codex:
    `swarm/ORCH/codex_lane.sh <ID> <cores>`: one turn, a short final turn if the lane stopped without `result.md`).
-   Lanes have no time limit and no checkpoints (`rules/LANE.md`, item 7); the referee at the end checks their work.
+   Lanes have no time limit; the referee at the end checks their work.
 4. While it runs: act on its `ASK` lines (`rules/CLUSTER.md`), keep `LANES.md` current.
 5. When it ends, or the user ends it: launch a referee (`rules/REFEREE.md`). Its prompt names the lane, its cores, who runs beside it
    and any decision already taken; the referee reads the lane's claims itself. It writes `swarm/<ID>/REVIEW.md` and
