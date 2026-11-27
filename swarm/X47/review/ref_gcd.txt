@@ -1,0 +1,8 @@
+degasc_r3-cert.json file sha256 b9bb1939e10942b6c2a7d849e8cd6d44571476ee46bea87de94a0000687b5795
+degasc_rev-cert.json file sha256 12ba9092eb6e46b289574d76b73d5c2291dc5f4b5deda1f5bd149ae9e60586ef
+deg D 460 z-order 11
+exact multiplicities confirmed; quotient degree 426
+deg D 473 z-order 11
+exact multiplicities confirmed; quotient degree 439
+prime 3971815179540597713 p-units ok True deg gcd mod q 0
+RESULT: gcd(D1, D2) = z^11 (8z-1)^9 (24z-1)^4 (32z-1)^8 (312z+1) (3z-5) up to a constant, exactly over Q

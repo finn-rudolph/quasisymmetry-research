@@ -1,4 +1,4 @@
-Last updated 2026-11-27 02:43 by the referee of X45 (Claude Opus 5.5)
+Last updated 2026-11-27 09:29 by the referee of X47 (Claude Opus 5.5)
 
 # Knowledge reviews
 
@@ -856,3 +856,14 @@ By the referee of X45 (the g0-edge of M93's lift of W11ALL at 65521 by valuation
 | K84 | M | rewritten: a bullet on the pointwise route (divided coordinates with a unit minor, exact chain identities, a residue unit mod p; no (T2)) and where it stops (a residue family at kappa_6 = W2 = 0; low-jet poles); Scope and Evidence extended; index line | verdicts 1-12 |
 | K45 | M | one sentence: at h = g = 0 the e7_5 direction moves F4 and F5 (not F1..F3), so it is no free direction for the stage-10 functions there; index line | verdict 10 |
 | attempts.md | A | (AX)(i): new line for X45 | verdicts 1-12 |
+
+## Referee of X47 (27 Nov)
+
+By the referee of X47 ((AX0)(i) at stage 10 over Q by the one-prime lift at 65521, R11 I101; `swarm/X47/REVIEW.md`).
+One row per entry touched.
+
+| Entry | File | Action | Reason |
+|---|---|---|---|
+| K84 | M | rewritten: five bullets (complete-intersection (T2) without a basis over Q; cheap (T1) by cancelling a common order-two coefficient; walls by integral ratios, formal uniqueness and relative (T1); a residue graph closed by a unit Jacobian including theta; rank-two normal sheets) and a generator pitfall (a loop rebinding generator names); Scope and Evidence extended; index line | verdicts 4-7, 9 |
+| K67 | M | two bullets: a plane reduced to a line (piece B); Cramer circuits with exact left relations, without expansion (D(h, s) g_1^2); Scope sentence and Evidence; index line | verdicts 1, 2 |
+| attempts.md | A | (AX0)(i): new line for X47; the closing "Over Q" line rewritten | verdicts 1-10 |

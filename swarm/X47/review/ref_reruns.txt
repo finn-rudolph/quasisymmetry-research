@@ -1,0 +1,60 @@
+Last updated 2026-11-27 09:43 by the referee of X47 (Claude Opus 5.5)
+
+Referee reruns of X47's checks, 27 Nov 08:59-09:44, cores 4-7, every command through "swarm/sw run X47", on a scratch
+directory R outside the repository (inputs regenerated from the committed tree; the lane's scratch was not used,
+except swarm/M107/scratch/Gs_k4.pkl, the archived s-edge basis, sha256 e591e00f). "same" = output identical to the
+lane's log up to timings and paths.
+
+Piece B (h = 0)
+  cluster/bplane.py R/bplane --prepare --workers 3      6 min, 1.2 GB. native10 rows: row hash 8518e7e7 (file
+      b86768f4), system.json c3f5e5da = BPLANE's; 192 primes; certificates byte-identical to the cluster's:
+      degasc_r3-cert.json b9bb1939 (content 9325475a, deg D 460), degasc_rev-cert.json 12ba9092 (content e88b049f,
+      deg D 473); both IDENTITY VERIFIED by cert_line.verify with negative controls detected; gcd and residual degree 0
+      as in the log.
+  swarm/M55/verify2_sing.py CERT --sys system.json      Singular, no shared code: IDENTITY VERIFIED for both (4 s
+      each; 80035 and 82360 cofactor coefficients); --fault 12345: FAILED for both (remainders 1349, 464 terms).
+      Logs: v2sing.txt.
+  review/ref_gcd.py CERT1 CERT2                           Python standard library only: exact multiplicities
+      z^11 (8z-1)^9 (24z-1)^4 (32z-1)^8 (312z+1)(3z-5) in both D (exact division, multiplicity +1 fails); quotients of
+      degree 426 and 439 coprime (gcd mod a random 62-bit prime of degree 0, p-unit leading/trailing coefficients).
+      Log: ref_gcd.txt.
+  native.py R/native9.pkl 9                               row hash 1b670254 (file f1bdb502) = the lane's native.pkl.
+  plane.py R/native9.pkl --z 1/32 ; --z 1/24              same: {'unit': '1'} over Q, s inverted (11 s, 7 s).
+  bpoint.py R/bplane/res10.pkl -1/312 0 ; 5/3 0          same: t-order 2 and 1 over Q (9 s, 15 s).
+
+Core and inputs
+  M107/prior/coreq107.py --out R/coreq.pkl                sha256 a8059a6b (= theorem.md); 37 s.
+  M107/prior/core107.py --prime 65521; coreq107.py --check  Q rows reduce to the mod-p rows as sets: True.
+
+s-edge
+  sverify.py mod | inc | gb | gb --fault                  same: coefficient equality incl. s^4 True; inc ok 1;
+      verifyGB 1; fault 0 (23 s, 2 s, 3 s, 2 s).
+  review/ref_t1sing.py sunit_trunc.ms s^4                  Singular std from the msolve input: unfinished at
+      300 s and 1200 s (sing_t1.txt).
+
+Jet infinity over the torus (M107 prior scripts, as in M107/prior/rerun.sh)
+  unit107.py --xinf 5,1,4 --chart 0|1|2                   same: UNIT, 64-element basis with tau^5 (k = 5), UNIT.
+  recon107.py (4 primes stable, 72 bits); verify107.py     same: (G'0)-(G'3) and the second-engine T1 all True.
+
+h-edge (hcflat_prepare.py R/coreq.pkl R/hprep --walls: hchart 8bf2edee, first_normal d46f951a, coefficients
+7a23946d, all = the lane's)
+  hchart.py, hnormal.py, hannwall.py, hann_wallpole.py, hann_pole_graph.py      same (hann_wallpole prints in
+      addition the finite-ratio graph that the lane logged separately in hann_wallpole_graph.txt).
+  hcdeflate.py (input 975d5720; msolve 467 elements, T1_order4 1)  same, 88 s.
+  hregci_global.py, hregci.py, hregci_dim.py                         same.
+  h32flat.py, h32relation.py, h32height.py                           same.
+  hcwall_thin.py --wall 32 --depth 2 --write-only                    input 01645226 = HWALL2's wall-32 input.
+  h24pivot.py, h24runit.py (input fda0c7a2; 577 elements, T1 1), h24rflat.py, h24graph.py   same.
+  review/ref_t1sing.py h24runit2.ms H       Singular std from scratch: T1 1, 577 elements, dim 1 (233 s, 0.28 GB).
+  review/ref_t1sing.py hcdeflate_reg.ms H   unfinished at 900 s; on the slices z = 13, 17, 1/3 (hcdeflate.py --z)
+      Singular agrees, T1 1 (sing_t1.txt).
+  cluster/hfamily.py --core R/coreq.pkl --write-only                 input 776ebba1 = HSTRICT3's.
+
+g-edge
+  goff.py, gsecond.py, gthird.py g|z|w                    same: W = w - h^3 s at z = 0; three charts [1].
+
+Piece A over Q off D(h, s) = 0
+  supp.py A --power 2, aline.py, aleft.py, aleftq.py      same: support b108e6b0, system 474fc145, 77 relations
+      (content 9b7a3e4f), determinant witness 1676251574 at 1710794921 mod 2^31-1, rank 1769.
+  aplane.py                                               same: 77 bivariate relations, digest 9bff54f1, 71 s.
+  acontrol.py at 65521 and 65519                          same (17792, 54548; altered cofactor rejected).

@@ -1,0 +1,31 @@
+Last updated 2026-11-27 09:42 by the referee of X47 (Claude Opus 5.5)
+
+Second engine for X47's modular T1 tests: review/ref_t1sing.py (Singular std from the msolve input itself, then the normal form of the target). R = referee scratch.
+
+== wall 1/24, alpha != 0 (h24runit.py input, relative T1 at original order 2)
+input sha256 fda0c7a2dcf29b6b14a3ecdb072d0084c82d197a9d764a8a5d9147341319b297 target H
+OK; script sha256 66e86105e5d87f75; Singular 4.4.1 /usr/bin/Singular; 232.7 s; peak 0.28 GB {'T1': '1', 'size': '577', 'dim': '1'}
+rc=0 wall=233s
+
+== simple-root open, order 4 (hcdeflate.py input, whole family)
+input sha256 975d572075348786c32543cb6065027bd21a2f8944048cf5957e84c829f658d2 target H
+FAILED (timeout after 900 s (killed)); script sha256 867db84403bcb873; Singular 4.4.1 /usr/bin/Singular; 900.1 s; peak 0.84 GB timeout after 900 s (killed)
+rc=3 wall=900s
+
+== simple-root open, slices z = 13, 17, 1/3 (hcdeflate.py --z c --write-only; msolve: 36 elements, T1 1 at z = 13)
+input sha256 c9ece4c765090afa8f237458cfdf17f6e0e5925e042a925b525675cb56ae7236 target H (z = 13)
+OK; Singular 4.4.1; 0.1 s; peak 0.03 GB {'T1': '1', 'size': '36', 'dim': '0'}
+input sha256 233685dcb6e542b8131e089c1a8ff230a078f8d97a2459f840ba5d66befed69b target H (z = 17)
+OK; Singular 4.4.1; 0.1 s; peak 0.03 GB {'T1': '1', 'size': '36', 'dim': '0'}
+input sha256 e663d067bbbeeb95a6d588452e0ae793a95dc13e74111be18d0d818827225eb2 target H (z = 1/3)
+OK; Singular 4.4.1; 0.1 s; peak 0.03 GB {'T1': '1', 'size': '36', 'dim': '0'}
+
+== s-edge (sverify.py mod input sunit_trunc.ms, target s^4)
+input sha256 01bc70a569641fcbc4e92f581f7d6656a9984ed5f7595ab419170921831eecd3 target s^4
+FAILED (timeout after 300 s (killed)); script sha256 971677fa537fe5aa; Singular 4.4.1 /usr/bin/Singular; 300.1 s; peak 0.62 GB timeout after 300 s (killed)
+rc=3 wall=300s
+
+== s-edge again, cap 1200 s
+input sha256 01bc70a569641fcbc4e92f581f7d6656a9984ed5f7595ab419170921831eecd3 target s^4
+FAILED (timeout after 1200 s (killed)); script sha256 971677fa537fe5aa; Singular 4.4.1 /usr/bin/Singular; 1200.1 s; peak 1.26 GB timeout after 1200 s (killed)
+rc=3 wall=1201s

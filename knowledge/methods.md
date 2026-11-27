@@ -1,4 +1,4 @@
-Last updated 2026-11-27 02:43 by the referee of X45 (Claude Opus 5.5)
+Last updated 2026-11-27 09:28 by the referee of X47 (Claude Opus 5.5)
 
 # Knowledge base: methods and tools
 
@@ -889,21 +889,33 @@ formats: `qslib/README.md`.
     residual on the shared curve closed by weighted F4 (K70) on its parametrisation at the same primes (31-bit primes
     work in msolve 0.11). Expect such a residual: two orders shared the conic 48 g s = (g - 24)(g + 42) and the third
     cut it in 2317 points; mixtures cannot remove those base points.
+  - A plane can reduce to a line (X47, (AX0)(i) on h = 0, parameters s, g_1): the guard equation solves g_1, pivots in
+    s and z = k3v3 (factors z, 8z - 1, 24z - 1, 32z - 1) eliminate eight unknowns, and the sign parity of s
+    (t = s^2, u = s k3v0, v = s k3v1) leaves twelve equations over the z-line. Two K65 certificates (rank 270, 192
+    primes, 6 min on three cores, 1.2 GB; target t) and an exact gcd of six linear factors, each closed over Q at its
+    fibre, decided the plane ([[23824c47|(AX0)(i) on h = 0 over Q (X47)]]).
+  - Cramer circuits without expansion (X47, (AX0)(i) on h s g_1 != 0): for the target g_1^2 the multiplication
+    matrix A(h, s) (1846 x 2336, support from one point lift) has a 1769-square minor M. Exact sparse left relations of
+    the 77 other rows (supports of at most 135 rows, verified in Q[h, s]) and the adjugate give D(h, s) g_1^2 in the
+    ideal, D = det M (nonzero by one modular value), in 71 s, with neither D nor the cofactors expanded. Since g_1 enters
+    only through the target, this decides a three-parameter statement off the curve D = 0
+    ([[6957894c|(AX0)(i) off the curve D(h, s) = 0 over Q (X47)]]); the curve itself is untouched.
 - Scope: (AX)(ii-a) chart B, stage 10 (210 x 210 pivot systems; shared points: the origin, four points on g0 = 0,
   [0:1:0]; two orders were not enough: 29,110 common points mod p); (AX0_2)(i) (45 equations, square 422: the whole
   (h, s)-plane in about 6 core-h locally, three orders, 1.6-2.1e6 coefficients of <= 1060 bits, 47-60 primes).
   X38 (mod p only): 844 x 844 pivot systems, curves of total degree about 1580 with 1e6 terms; about 86 core-h of
   line sampling (6 x 1420 lines, 35 s, 1.9 GB each), four resultants of degree 2.2e6 (2 h, 1.9 GB each), residual
   analysis 2 min, the conic by F4 13-15 min and 1.3 GB per prime; a 2000-degree fibre gate stopped the merge although
-  the conic shortcut took seconds. Over Q at that size: not tried. Three parameters ((AX)(i), (AX0)(i)): no method
-  over Q (`rounds/R8/RESULTS.md` Sec. 2.1); X38's route costs about 100 core-h per plane mod p, while weighted F4
-  decided (i) at stage 11 mod p on all three parameters in one run of 104-186 core-h (M88, K63), and the plane h0 = 3
-  in 3-6 min.
+  the conic shortcut took seconds. Over Q at that size: not tried. Three parameters ((AX)(i), (AX0)(i)): no complete
+  method over Q (`rounds/R8/RESULTS.md` Sec. 2.1; a Cramer circuit confines (AX0)(i) to a curve, X47); X38's route
+  costs about 100 core-h per plane mod p, while weighted F4 decided (i) at stage 11 mod p on all three parameters in
+  one run of 104-186 core-h (M88, K63), and the plane h0 = 3 in 3-6 min.
 - Evidence: exact (M57 Theorems 1, 2, Lemma C; M59 Theorems 1, 2; refereed); X38: lemmas ACCEPTED, the plane CLAIM mod
   two primes. Source: `swarm/M57/theorem.md`, `REVIEW.md`; `swarm/M59/theorem.md`, `REVIEW.md`;
   `swarm/X38/REVIEW.md` (verdicts 4-11), `swarm/X38/cluster/README.md`;
   added 2026-11-19 by the referee of M57; rewritten 2026-11-20 by the round-8 knowledge review and 2026-11-21 by the
-  referee of X38; the F4 comparison added 2026-11-26 by the referee of M88
+  referee of X38; the F4 comparison added 2026-11-26 by the referee of M88; X47's two bullets ACCEPTED (exact),
+  `swarm/X47/REVIEW.md` (verdicts 1, 2), added 2026-11-27 09:29 by the referee of X47
 
 ### K75. Two-parameter projections through a small finite fibre: norms, lengths, proper models, Galois transport
 - Lesson: when guarded linear eliminations (pivots free of the fibre unknowns) and a weighted sign quotient reduce the
@@ -1175,6 +1187,29 @@ formats: `qslib/README.md`.
     apply where the boundary is non-reduced.
   - Charts adapted to the Newton data bring every unit to order 1 except isolated loci; corners on which the chart
     ideal mod p has no zero cost nothing; the cost is set by the order k and by what the ideal contains.
+  - (T2) without a basis over Q (X47, (AX0)(i)'s h-edge at 65521): after a unit pivot is eliminated by its formal
+    root, the thick quotient is filtered by theta-adic pieces R/J_j. When the top coefficient ideal reduces by exact
+    identities (q_j A_i - q_i A_j = E L_i: exact division over Q, p-integral, q_j a guard unit) to as many generators
+    as its residue height (mod p: coprime projections plus a zero-dimensional pivot section), every mod-p syzygy is
+    Koszul and lifts, so R/J_j is p-torsion-free. This replaced a 466-element reconstruction that failed at 7936 bits
+    (HREG4FLAT).
+  - Cheap (T1) at order k: when every row but a unit pivot starts at theta^2 with constant q_i E, cancel E with the
+    pivot and divide by theta. Membership of theta^k then becomes membership of theta in a thin ideal mod theta^2
+    (467 elements, 69 s, 1.3 GB), where the direct colon of the order-3 obstruction had timed out at 7200 s.
+  - Walls where a pivot vanishes: first make a ratio (P/h) integral by valuations. Use a unit coefficient where there
+    is one. Over an exceptional graph, the root of three equations with unit Jacobian is unique; identify it with a
+    P = 0 solution over the ring with one more factor inverted and pull P = 0 back by injectivity. Then work in an
+    adapted chart with relative (T1): adjoin (c z - 1) theta^k and theta^(k+1), which specialises only the top
+    coefficient.
+  - A residue graph that carries an exact theta = 0 solution: solve two rows formally at theta = 0, extend the other
+    rows by exact compatibility identities, and compare with the actual zero through a unit Jacobian in coordinates
+    that include theta: theta = 0 follows (X47, the graph at z = 1/24).
+  - A sheet on which every row vanishes, with linear normal matrix of rank two and kernel V (X47, the g_1-edge): then
+    n = tV + t^2 E, and the second-order affine equations in E closed the rank-two part mod p in seconds. The rank-drop
+    locus needs another chart.
+  - Pitfall: a generator loop `for (x, z, w, k, s, a), c in f.terms()` rebinds the names of ring generators; the
+    guard built after it became the constant 217 iv^4 - 1 (HWALL2's z = 1/24 input). Comprehensions do not leak their
+    names, plain loops do. After such a fix, regenerate and hash every input of the generator.
   - Reconstruction: use degrevlex with t an ordinary variable, or the reduced basis over Q(t). Block-order elements
     with t a variable have tails of high t-degree (Bn: 143) and heights far above 6200 bits even when the basis over
     Q(t) is small (Bs: 15 elements, 6 s). A reconstruction validates p only if p is not among the primes it dropped
@@ -1197,14 +1232,20 @@ formats: `qslib/README.md`.
   route (X45, W11ALL at 65521, one place, M40's coordinates): the g0-edge with bounded low jet and h s units closed
   except kappa_6 = W2 = 0, the ordinary h-corner, the h0-edge with integral raw coordinates; residue units in seconds
   to 100 s and at most 4 GB (guard weight 16); not shown: kappa_6 = W2 = 0, low-jet poles (the single e5_1 pole is a
-  finite test, unfinished), the h-corner's exceptional loci, s0 in m, parameter infinity.
+  finite test, unfinished), the h-corner's exceptional loci, s0 in m, parameter infinity. (AX0)(i)'s piece A at 65521
+  (X47, model J, 3 unknowns, parameters h, s, g_1): jet infinity over the torus (order 6, basis of 64), the bounded
+  s-edge (order 5, basis of 62), the bounded h-edge (order 4 on the simple-root open, order 2 on the walls z = 1/24 and
+  1/32, the graph by a Jacobian) and the rank-two g_1-edge sheet, each check seconds to a few minutes locally; one
+  cluster run (HWALL2's wall 32: 507 s, 12.6 GB). Not shown: the g_1-edge at rank drop and with k3v3 a unit, the
+  corners with bounded jets, parameter poles, mixed jet infinity.
 - Evidence: the lemmas proved (ACCEPTED, M83, M85, M86); units exact mod p and over Q, one prime, CLAIM as a whole.
   Source: `swarm/M83/theorem.md` (Sec. 2-4, 6, 9), `swarm/M83/REVIEW.md` (verdicts 1-16, Errors 1-2, Open ends 3),
   `swarm/M85/theorem.md` (Sec. 1-4), `swarm/M85/REVIEW.md` (verdicts 1-10, Errors 1-3, Open ends 3-4),
   `swarm/M86/theorem.md` (Sec. 1-4), `swarm/M86/REVIEW.md` (verdicts 1-12); pointwise route: proved (ACCEPTED), its
   residue units CLAIM at one prime, `swarm/X45/theorem.md`, `strata.md`, `swarm/X45/REVIEW.md` (verdicts 1-12); added
   2026-11-24 by the referee of M83; rewritten 2026-11-24 by the round-10 close review; rewritten 2026-11-25 by the
-  referee of M86; rewritten 2026-11-27 02:43 by the referee of X45
+  referee of M86; rewritten 2026-11-27 02:43 by the referee of X45; X47's strata ACCEPTED (exact at 65521),
+  `swarm/X47/theorem.md`, `swarm/X47/REVIEW.md` (verdicts 4-7), rewritten 2026-11-27 09:28 by the referee of X47
 - Reopen if: a unit's family-form basis has p as a bad prime (p dropped from the reconstruction, or (G'3) fails); or
   a bad corner point where (B1) fails (a double point, cut at t0 = 27/5) resists Proposition K and Theorem L; or on
   the plane the certificates D vanish on curves that no choice of theta removes, or the vertical associated primes

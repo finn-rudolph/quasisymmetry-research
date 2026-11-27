@@ -1,4 +1,4 @@
-Last updated 2026-11-27 02:43 by the referee of X45 (Claude Opus 5.5)
+Last updated 2026-11-27 09:29 by the referee of X47 (Claude Opus 5.5)
 
 # Knowledge base: ledger of attempts per open statement
 
@@ -604,9 +604,22 @@ Statement: [[ea4faafd|(AX0)(i)]]; [[881d8f5d|Theorem A0]] needs it. (AX0) as M34
 - Referee of M106 (26 Nov): reran all four decisive charts on the committed qslib (hashes and F4 counts identical), and
   chart AN again with an own Kummer writer and msolve run directly; reran h = 0 at 65519 (`[1]` in 26 s); the stage-9
   volume control (must be non-unit) unfinished at 2.6 GB in both forms. `swarm/M106/REVIEW.md` verdicts 1-7.
-- Over Q: three parameters; K65 / K67 do not reach it (same difficulty as (AX)(i)). It is Theorem A0's only gap, and
-  the smallest three-parameter unit of the project (3 unknowns, minutes per prime): the first test-bed proposed for
-  I67's lift (R11 I101, not started).
+- X47 (round 11, target lane, Astra, R11 I101; brief of the prior-art check M107): over Q in model J.
+  Piece B (h = 0): guard equation, z-pivots and the sign parity t = s^2 reduce M48's native core to the z-line; two
+  K65 certificates (BPLANE, 192 primes, 5 min) and an exact gcd of six linear factors, each fibre closed over Q:
+  proved ([[23824c47|(AX0)(i) on h = 0 over Q (X47)]]). Piece A (h s g_1 != 0): a Cramer circuit for g_1^2 (1769-square
+  minor, 77 exact left relations in Q[h, s], 71 s) confines every jet to D(h, s) = 0, D not expanded
+  ([[6957894c|(AX0)(i) off the curve D(h, s) = 0 over Q (X47)]]). One-prime lift at 65521: jet infinity over the
+  torus, the bounded s-edge, the bounded h-edge (order 4 on the simple-root open via a complete-intersection T2, both
+  pivot walls via the integral ratio P/h and relative T1, the graph at z = 1/24 by a Jacobian) and the rank-two
+  g_1-edge sheet closed ([[d4dedf66|Strata of the one-prime lift of (AX0)(i) at 65521 (X47)]]); the integral torus
+  rests on the mod-p UNIT. Stopped (end of context): the g_1-edge at rank drop and with k3v3 a unit, the h,s and other
+  guard corners, parameter poles, mixed jet infinity; partial fans unrefereed. Failed variants: uniform h^3 on the
+  strict chart (HSTRICT3: normal form h^3), the h^3 colon (timeouts at 1200 s and 7200 s), HREG4FLAT (466-element
+  reconstruction, no candidate at 7936 bits), HWALL2's z = 1/24 input (misguarded by a shadowing loop). All checks
+  rerun by the referee. `swarm/X47/result.md`, `theorem.md`, `swarm/X47/REVIEW.md`.
+- Over Q: what is left is piece A over the curve D(h, s) = 0 (X47). Routes: more Cramer circuits and K67's resultant
+  test mod p to shrink the curve to points (R11 I106); or finish the lift at 65521 (R11 I107).
 
 ## (AX_p), pressure, stage 10-11, parameters (h^, g0, c0, p0) and s0
 

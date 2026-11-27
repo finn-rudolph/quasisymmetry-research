@@ -4,12 +4,15 @@ title = "(AX0)(i)"
 kind = "finite statement"
 group = "(AX0)(i)"
 tags = ["AX", "AX0", "vacuum"]
-status = "open"
+status = "partial"
 part_of = "67940337|(AX0)"
-updated = "2026-11-26 22:02 by the referee of M106 (Claude Opus 5.5)"
+updated = "2026-11-27 09:28 by the referee of X47 (Claude Opus 5.5)"
 statement = "(AX0)(i) at stage 10 (simple zero; parameters (h, s, g_1)): no jet with s != 0."
-missing = """Over Q (the statement is decided mod 65521 and 65519 in model J and, independently, in M40's \
-  model; R11 I101). Also open: a dictionary of the two models beyond slices."""
+missing = """Over Q only over the curve D(h, s) = 0 of piece A (h s g_1 != 0): h = 0 and D(h, s) != 0 are proved \
+  over Q in model J (X47). The one-prime lift at 65521 that would close piece A has its torus, s-edge, h-edge and \
+  rank-two g_1-edge strata closed; open: the g_1-edge at rank drop and with k3v3 a unit, the guard corners, \
+  parameter poles, mixed jet infinity (X47 REVIEW verdict 10; R11 I106, I107). Also open: a dictionary of the two \
+  models beyond slices."""
 
 [[evidence]]
 level = "exact"
@@ -79,3 +82,6 @@ checked_by = ["388e24d8|M40's engine"]
 C10SYM chart AN at 65521 gave no answer in DRL (M48 REVIEW, Addendum 2026-11-20, A1); in a weighted order it is
 [[ec049f39|(AX0)(i), chart Q != 0, all (h, s, g_1)]] (M106). With (AX0)(ii) exact, Theorem A0 waits only on this
 statement over Q. Attempts: `knowledge/attempts.md`, (AX0)(i).
+Parts proved over Q (X47): [[23824c47|(AX0)(i) on h = 0 over Q (X47)]] and
+[[6957894c|(AX0)(i) off the curve D(h, s) = 0 over Q (X47)]]; the one-prime lift of piece A at 65521:
+[[d4dedf66|Strata of the one-prime lift of (AX0)(i) at 65521 (X47)]].

@@ -1,0 +1,32 @@
+== v2sing_degasc_r3
+certificate: 80035 cofactor coefficients in 10 cofactors, deg D = 460, L has 2686 bits
+rhs (membership form): (1)*t
+Singular: rc 0, 3.8 s, peak 0.16 GB
+   COFACTOR_TERMS 80035
+   REMAINDER_TERMS 0
+RESULT (verify2, Singular): IDENTITY VERIFIED
+rc=0 wall=9s
+== v2sing_degasc_rev
+certificate: 82360 cofactor coefficients in 10 cofactors, deg D = 473, L has 2733 bits
+rhs (membership form): (1)*t
+Singular: rc 0, 4.0 s, peak 0.17 GB
+   COFACTOR_TERMS 82360
+   REMAINDER_TERMS 0
+RESULT (verify2, Singular): IDENTITY VERIFIED
+rc=0
+== v2sing_degasc_r3_fault
+certificate: 80035 cofactor coefficients in 10 cofactors, deg D = 460, L has 2686 bits, FAULT at coefficient 12345
+rhs (membership form): (1)*t
+Singular: rc 0, 3.8 s, peak 0.16 GB
+   COFACTOR_TERMS 80035
+   REMAINDER_TERMS 1349
+RESULT (verify2, Singular): FAILED
+rc=1
+== v2sing_degasc_rev_fault
+certificate: 82360 cofactor coefficients in 10 cofactors, deg D = 473, L has 2733 bits, FAULT at coefficient 12345
+rhs (membership form): (1)*t
+Singular: rc 0, 4.0 s, peak 0.17 GB
+   COFACTOR_TERMS 82360
+   REMAINDER_TERMS 464
+RESULT (verify2, Singular): FAILED
+rc=1

@@ -1,4 +1,4 @@
-Last updated 2026-11-27 02:44 by the referee of X45 (Claude Opus 5.5): I83, I98, I99 states (tried by X45); I104, I105 new
+Last updated 2026-11-27 09:29 by the referee of X47 (Claude Opus 5.5): I101 state (tried by X47); I106, I107 new; U43 extended
 
 # Round 11: ideas and unexplained regularities
 
@@ -350,7 +350,35 @@ I71 are open ends of a round-10 referee that had no entry. New ideas start at I7
   p-torsion only, heuristic); then the boundary at infinity of the weighted chart mod p (which edges a lift must
   treat, as M93 lists them for (i)). Over Q K67 has no three-parameter method, and K23 warns against whole-system
   lifts.
-- State: open (new 26 Nov; heuristic). A candidate exploration or target lane for the user.
+- State: tried by X47 (27 Nov): partly. Piece B (h = 0) is proved over Q (23824c47); piece A is proved over Q off a
+  curve D(h, s) = 0 (6957894c); the lift at 65521 closes jet infinity over the torus, the bounded s- and h-edges and
+  the rank-two g_1-edge sheet (d4dedf66). Open: piece A over D(h, s) = 0 (I106), the lift's remaining strata (I107).
+  `swarm/X47/result.md`, `swarm/X47/REVIEW.md`.
+
+### I106. Shrink (AX0)(i)'s curve D(h, s) = 0 by more Cramer circuits (source: `swarm/X47/result.md` Next steps 4; `swarm/X47/REVIEW.md` verdict 2)
+
+- Idea: X47's Cramer circuit (a 1769-square minor of the multiplication matrix for the target g_1^2, 77 exact left
+  relations in Q[h, s]) puts every piece-A jet over Q on D(h, s) = 0. A second circuit with another target (g_1^3,
+  g_1 Q), cofactor support or column order gives D'. If D and D' share no curve, piece A reduces to finitely many
+  (h, s) points, which K67's resultant test (mod p on lines, exact local bounds at shared points) and point or line
+  certificates can close: Theorem A0 over Q without finishing the lift.
+- First test: on the line h = 3, the minimal common denominators of the two circuits' solutions (K65's series and
+  Pade at one 31-bit prime, as BPLANE's probe did; the determinant itself has degree up to 22997 and is not needed),
+  then their gcd mod that prime (minutes). A small gcd on several lines h = c means no common curve component outside
+  those lines' exceptional points.
+- State: open (new 27 Nov).
+
+### I107. The remaining strata of (AX0)(i)'s lift at 65521 (source: `swarm/X47/result.md` Open strata, Next steps 2-3)
+
+- Idea: finish the one-prime lift of piece A (d4dedf66 holds the closed strata). Left: the bounded g_1-edge at normal
+  rank drop (the curve V = 0 and the finite set where every cross-product multiplier vanishes; first normal schemes of
+  dimension 2 and 1 mod p) and with k3v3 a unit (T1 at order 2 there by `gpure.txt`; T2 missing: use the monic
+  quadratic in w and linearity in x, as on the h-edge); the bounded h,s corner (z residue 0 or 1/8; in v(h) > v(s)
+  the row-7 w pivot is a unit); the other guard corners; parameter poles and mixed jet infinity (several fans meet the
+  balance v(s) + v(g_1) = 4 v(h); X47's fans are unrefereed, `swarm/X47/REVIEW.md` verdict 8).
+- First test: the g_1-edge z-unit order-2 coefficient ideal and its residue height, as on the h-edge (15-30 min on
+  four cores, 3 GB); rerun `faces.py`, `triple.py`, `mixed.py` before relying on a fan.
+- State: open (new 27 Nov). I106 may make it unnecessary for Theorem A0.
 
 ## Ideas for the (ii-a) first target and Theorem 1's scope at s0 = 0
 
@@ -863,5 +891,8 @@ None carried. The rerun with msolve master and DMTCP that a goal needs (R10 I59)
 - Observation (exact): in M70's odd core at h = 0 five kernel coordinates have pivots c g^a s^b (24 e3_3 - 1) or
   (32 e3_3 - 1) (rows 1, 3, 5, 8, 10), row 6 has 280 e3_3 - 11, and row 0's w0 coefficient is
   c s (g s + 4 s^2 + 4 e3_3).
+- Also in model J's (AX0) (X47, exact): in the native h = 0 elimination the pivots of k4v4, k5v4, k6v5 carry
+  32 k3v3 - 1 and that of k4v1 (24 k3v3 - 1)(32 k3v3 - 1); on the h-edge row 7's w-derivative is
+  k3v3 (24 k3v3 - 1)(32 k3v3 - 1) s^4/16, and these two values are the walls of the lift (`swarm/X47/theorem.md`).
 - Why it matters: these values split ET0 into cheap charts (M88); a reason might give the same split on other strata.
 - State: unexplained. Not to be carried over (understanding only; no decision depends on it).
