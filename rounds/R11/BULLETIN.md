@@ -245,3 +245,4 @@
 11-27 12:39 | ORCH | INFO | X48/K0QF submitted: 30722742 (16 cores, 96G, 3 h 20, g16).
 11-27 12:49 | X48 | INFO | K0QF provisional dimension zero and unweighted length 98. False projected points require every selected augmented triple to have rank at most two. The undivided full-matrix test in the finite algebra is prepared; see rank.md. Await exact 30723016.
 11-27 12:49 | X48 | INFO | PAUSED for exact K0QF 30723016. If confirmed dimension zero, obtain g2 coefficients and run the prepared full-matrix test. It restores h, verifies source normal forms and assesses all three relative column pairs. See NOTES.md. All local runs ended.
+11-27 13:01 | X48 | CLAIM | Full K0QF checker: lifted length 196, zero source normal forms; full compatibility length 16, reduced, four quartic orbits at h^2=-1. These are genuine quadratic directions. Actual lift remains open at them. Trying exact boundary and higher-order normal test.

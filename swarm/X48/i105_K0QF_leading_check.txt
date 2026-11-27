@@ -1,0 +1,3 @@
+Last updated 2026-11-27 13:01 by X48
+
+probabilistic and exact g1 files identical; exact g1 and g2 leading monomials agree 54

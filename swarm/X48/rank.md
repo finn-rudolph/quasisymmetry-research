@@ -1,4 +1,4 @@
-Last updated 2026-11-27 12:49 by X48
+Last updated 2026-11-27 13:01 by X48
 
 # Regular augmented rank on the I105 rank divisor
 
@@ -51,3 +51,9 @@ The three selected triples use rows $(8,24,27)$, $(8,26,27)$ and $(8,24,26)$. Th
 The copied probabilistic K0QF leading ideal has 54 generators and gives dimension zero, unweighted length 98 and weighted length 1568. This count awaits exact confirmation by job 30723016. If confirmed, obtain the exact reduced basis on the same input. As for the A1 calculation, contract the guard powers by 16 and use the induced weighted monomial order. Adjoin $h$ by $h^2=u$. This is a finite étale cover of degree two, so length 98 becomes 196. In that algebra evaluate the un-divided entire matrix $[H\mid q(t)]$ by substituting $s=hS$ and $a=hA$. All entries retain the common unit column normalizations used to derive the pencil. This avoids any need to choose a new pivot or divide by a residue component in the finite algebra.
 
 The checker i105_k0_algebra.py compares the lifted length and original equation normal forms. The length equals the one obtained from the exact leading ideal, so agreement of the normal forms certifies equality of the contracted ideal with the original ideal after adjoining $h$. It measures the simultaneous failure locus of the three selected linear triples, then adds all four-minors for the three relative column pairs. It reports the length of the final full compatibility algebra. A unit closes I105. Any surviving point is a genuine quadratic pencil zero on $K_0$, which calls for a higher-order test with exact control of the drifting base and direction. It establishes only a modular quadratic zero at this stage.
+
+## Full quadratic zero set at 65521
+
+The exact g1 job 30723016 agrees byte for byte with the provisional leading ideal and the exact g2 job 30723402 has the same leading monomials. The full-matrix calculation gives lifted length 196 and zero normal forms for all source equations. The simultaneous failure of the three selected linear pivots has quotient length 180. The first relative-column pair leaves length 16, and the other two pairs leave length 16 as well. Hence the true quadratic zero algebra has length 16 after restoring $h$. It is reduced, verified by the degree-16 rational parametrization checked against all basis equations. Its 16 geometric points form four orbits of degree four. Every point has $h^2=-1$ and $A=2S-4S^2$. The two roots of $h^2+1$ lie in the lift field. See i105_K0Q_algebra.txt and i105_K0Q_centres.txt.
+
+These are genuine binary quadratic zeros, so the quadratic exclusion fails there. They are residue directions on the twice-normalized equations. The relevant saturation test for an actual characteristic-zero centre is on the exact chart, as in 029cccaf and K84.

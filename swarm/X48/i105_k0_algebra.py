@@ -1,4 +1,4 @@
-# Last updated 2026-11-27 12:49 by X48
+# Last updated 2026-11-27 13:01 by X48
 """Check full K0QF compatibility in the exact projected finite algebra."""
 import argparse
 from hashlib import sha256
@@ -26,7 +26,7 @@ def matrix_entry(polynomial):
     return terms_text({m:c for m,c in result.items() if c},("hh","ph","ps","e3_1"))
 
 
-def make_script(basis,source,active,columns,length):
+def make_script(basis,source,active,columns):
     normal=",\n".join(map(unweight_basis,basis.basis))
     equations=",\n".join(unweight_basis(terms_text(f,source.variables)) for f in source.polys)
     head=f"""
@@ -89,6 +89,10 @@ for (first=1;first<=2;first++)
     }}
 }}
 print("full compatibility length"); print(vdim(compatible));
+short=0;
+print("BEGIN COMPATIBLE BASIS");
+for (k=1;k<=size(compatible);k++) {{ print(compatible[k]); }}
+print("END COMPATIBLE BASIS");
 """
     return head
 
@@ -107,7 +111,7 @@ def main():
         active,columns=pickle.load(f)
     print("basis SHA-256",sha256(args.basis.read_bytes()).hexdigest(),flush=True)
     print("matrix data SHA-256",sha256(MAT.read_bytes()).hexdigest(),flush=True)
-    script=make_script(basis,source,list(active),columns,args.length)
+    script=make_script(basis,source,list(active),columns)
     result=singular.run(script,timeout=180,script_path=SCRATCH/"i105_K0Q_algebra.sing",
                         log_path=SCRATCH/"i105_K0Q_algebra.singular.txt")
     print(result.output.strip(),flush=True)

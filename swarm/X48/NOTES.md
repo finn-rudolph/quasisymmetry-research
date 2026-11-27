@@ -1,12 +1,12 @@
-Last updated 2026-11-27 12:49 by X48
+Last updated 2026-11-27 13:01 by X48
 
 # X48 notes
 
-Status: PAUSED. RESUME HERE for exact K0QF confirmation 30723016, the only remaining I105 locus. Job 30722742 returned a provisional non-unit of 54 leading monomials at g16 (37 s and 2.8 GB). The full-matrix checker is prepared and passed a synthetic Singular smoke check. Z2PLANE, both auxiliary walls, R2D, R2D0, both vertical sheets and K1 are closed with CLAIM grade. K0Q0 is closed including its exceptional free lines, so I105 over the shared $C_V$ is closed. I104 is answered with CLAIM grade. All local runs ended.
+Status: active on the 16 finite quadratic zeros of K0QF, the only remaining I105 locus. Exact K0QF 30723016 confirms dimension zero and unweighted length 98. Exact g2 30723402 gives the matching reduced basis. The full lifted compatibility algebra has length 16 and is reduced. At all points $h^2=-1$ and $A=2S-4S^2$. I104 and every other I105 stratum are closed with CLAIM grade. See rank.md and i105_K0Q_centres.txt.
 
 - On rank 25, compute the pencil columns by two base derivatives of the existing reduced quadratic cache, since the exact tangent vanishes at the centre. For $D$ a unit the b and c derivatives of the full tangent form a kernel basis. The c derivative of the Jacobian applied to the b direction represents the common linear row. See rank.md and k0.md.
 - The remaining K0Q chart has a common-scale pencil projection into 19 quadratics after solving for $b,c$. The infinity direction is unit in 0.4 s/0.10 GB. The finite direction passes its generic quotient line at guard weights 1, 4 and 16. The original all-parameter g16 calculation ended with SIGSEGV at 2.02 GB after 42.3 s. The squarefree-guard K0QF input has hash 7998e394 at g16. If it is unit, I105 and I104 both have their requested conclusions. Confirm any probabilistic non-unit, then classify the support using full projected compatibility. An unfinished run leaves the finite direction open. See rank.md and cluster/README.md.
-- The provisional K0QF answer gives dimension zero, unweighted length 98 and weighted length 1568. If exact 30723016 confirms it, obtain the exact g2 basis and use i105_k0_algebra.py with the confirmed length. Generate the full matrix cache using i105_k0_derivatives.py offD --incidence finite --matrix. The checker contracts the guard and restores $h^2=u$, then tests the full augmented matrix. It verifies the source normal forms and lifted length before interpreting the result. Details and proof of the projection alternatives are in rank.md.
+- Use i105_k0_algebra.py with the exact g2 answer and length 98. It contracts the guard and restores $h^2=u$, then tests the full augmented matrix. The projected length 196 and zero source normal forms agree. Full compatible length is 16. i105_k0_centres.py verifies the four quartic orbits. A higher-order test needs the exact normalized blowup system at these specified centres, including the base and direction drift. See rank.md and K84 fact 029cccaf.
 
 ## I105 interims and reproducible checks
 
