@@ -1,0 +1,7 @@
+primitive x pivot 14 terms; order 2 x-constant 73
+regular necessary row lengths [621, 677, 677, 677, 677, 677, 518, 518, 518, 518] 62fc0feb41620fb784d9dd27083013b232baf7acacb35911a7fcf03a9a964aac
+regular BASIS (g2, 409 elements); input sha256 62fc0feb41620fb7; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 5.6 s; peak 0.56 GB
+regular OK; script sha256 69c991397bc18fd6; Singular 4.4.1 /usr/bin/Singular; 1.4 s; peak 0.14 GB {'dim': '1', 'vdim': '-1'}
+pivot_zero necessary row lengths [354, 448, 449, 399, 442, 399, 248, 248, 188, 188, 14, 73] f24aa83c68d09573cc60e9341d77456178aa9c8514f4cea0a2b452206f0bf1dc
+pivot_zero BASIS (g2, 151 elements); input sha256 f24aa83c68d09573; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.3 s; peak 0.14 GB
+pivot_zero OK; script sha256 f2cb9097df9bff30; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.14 GB {'dim': '0', 'vdim': '28160'}

@@ -1,0 +1,6 @@
+chart g row lengths [189, 884, 883, 898, 411, 146, 146, 96, 1758, 1758, 1087, 1087, 898, 452, 452, 191, 191] complementary minors 15
+OK; script sha256 a4f2fe0701ebdd99; Singular 4.4.1 /usr/bin/Singular; 1.0 s; peak 0.08 GB {'dim': '-1', 'length': '0', 'size': '1', 'non_nilpotent_complementary_minors': '0'}
+chart z row lengths [183, 869, 869, 883, 404, 140, 140, 94, 1734, 1734, 1070, 1070, 883, 442, 442, 185, 185] complementary minors 15
+OK; script sha256 263496461bebd1a6; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.08 GB {'dim': '-1', 'length': '0', 'size': '1', 'non_nilpotent_complementary_minors': '0'}
+chart w row lengths [204, 932, 931, 948, 436, 155, 155, 103, 1838, 1838, 1144, 1144, 948, 479, 479, 204, 204] complementary minors 15
+OK; script sha256 49c42a0f4af4b054; Singular 4.4.1 /usr/bin/Singular; 0.2 s; peak 0.08 GB {'dim': '-1', 'length': '0', 'size': '1', 'non_nilpotent_complementary_minors': '0'}

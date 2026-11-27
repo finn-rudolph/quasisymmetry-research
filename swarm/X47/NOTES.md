@@ -1,4 +1,4 @@
-Last updated 2026-11-27 02:15 by X47
+Last updated 2026-11-27 02:22 by X47
 
 Active after HSTRICT3. Piece B closes over Q relative to model J. Piece A lies over an explicit determinantal curve. HSTRICT3 returned D1=0, size(rem3)=1, so the whole order-3 membership is false and rem3 is exactly one nonzero term. The actual term and its annihilator need the stored basis.
 
@@ -40,3 +40,5 @@ With bounded jets, mixed.txt rules out each lone parameter pole uniformly, faces
 After HSTRICT3: the g² colon on the earlier 646-element basis did not finish in 80s (gcolon.txt). It supplied no closure. At the finite h,s positive corner and g unit, hscorner.py uses exact pair cancellations with h,s guard monomials removed. The complete subdivided fan now excludes every residue except z=0 or z=1/8 (hscorner.txt). The new first fans in h,s,z−centre close 50 of 115 and 25 of 35 cones, respectively (hszfan.txt). The exact-centre sections in the same log are representative checks pending complete refinement. The h³ basis was requested on the bulletin for local postprocessing at 02:06.
 
 HANN3 prepared to consume the stored HSTRICT3 basis if the local copy is too large or delayed. It returns the nonzero monomial, probes both z pivot loci, and obtains Ann(h³) if its Singular computation finishes. First pass supplies a certified subideal of Ann(h³) even if the full colon fails.
+
+New exact g-edge valuation closure: at z=W=g=0 and rank 2, choose a unit component of V and expand n=tV+t²E with that E component zero. In each chart retain the full seventeen affine-linear equations in the two remaining components of E. The three residues are all UNIT at 65521 when combined with the earlier verified syzygies. Thus the finite h,s-unit g-edge sheet is completely closed wherever its normal matrix has rank 2. gthird.py and gthird_all.txt. A full rankless colon is unnecessary here. Lower-rank centre charts and the z-unit component are next. gpure.txt shows the original modulus g³ basis has g² as its one-term normal form and g²*z, g²*(w−h³s) vanish in that quotient by Kummer descent.

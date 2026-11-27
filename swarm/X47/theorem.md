@@ -1,4 +1,4 @@
-Last updated 2026-11-27 00:35 by X47
+Last updated 2026-11-27 02:19 by X47
 
 # The one-prime cover for piece A
 
@@ -125,3 +125,27 @@ Put D(h,s)=det A(h,s)[R,C]. It specializes at h=3 to the polynomial with the non
 Two direct checks evaluate the right coefficients by solving the square pivot system and multiply by all 1,846 rows of the original evaluated core. At (h,s)=(5,191) the determinant is 54548 modulo 65519 and 17792 modulo 65521. A one-entry corruption fails in both cases (acontrol.txt and acontrol21.txt). The bivariate generator also checks all seventeen rows specialize coefficientwise at h=3 to the line system before verifying the 77 relations. In particular D mod 65521 is a nonzero polynomial. The cofactors adj(M)e and the determinants use only p-integral coefficients of the original core. Thus the same exact identity gives an explicit D(h,s) certificate at the g-edge, with Dg² already in the modular ideal. The minimal order-jump locus can be smaller than D=0.
 
 On the remaining z-unit chart on g=0, write each row as A_i x+B_i. All A_i have a common exact factor H, recorded in goff.txt. Use Hx as the new unknown, which only enlarges the projection on H=0. Row 7 is a quadratic in w independent of x with leading coefficient L=3h⁴s, a unit. Put Y=Lw and reduce the linear-x minors modulo its monic quadratic in Y. The quadratic and nineteen resulting relations linear in Y, with hs z inverted, have dimension one at 65521 (greduce.py and greduce.txt, 316 weighted basis elements). This bounds the dimension of the necessary (h,s) projection by one, including H=0. It does not bound the dimension of the forgotten x-fibres. The direct block-elimination probe to write this plane projection explicitly stopped with a solver signal and supplies no eliminant (gproject.txt).
+
+## Follow-up on the strict finite h-edge
+
+HSTRICT3 (30679652) completed at p=65521 with an exact 565-element modular basis for the full strict chart modulo h⁴ (Kummer weights x³,w⁴,a², guard weight 16). Its normal form of h³ has one term and is nonzero. Thus uniform order 3 fails. The 565-element basis content hash is 64a9f1adf0098099ab4cbda38e568b7ca133721800e7051f871226bb2e2dc86e. HANN3 requests the annihilator of this single class from the saved basis.
+
+On the strict chart with z, 8z−1, 24z−1, 32z−1 and s units, the exact T2 condition for order 3 follows directly from the row expansion, without reconstructing a global basis. Put R=Z_(65521)[x,z,s,a] localized by those factors, and L=z(24z−1)(32z−1)s⁴/16. Set H=h/L² and write w=W/L. Row 7 has W coefficient 1 and the remaining W dependence is divisible by H after this substitution. Its unique computed formal root through H² lifts to every local ring at H=0 of the quotient modulo H³. Indeed the expansion around the computed root factors its difference by a polynomial congruent to 1 at H=0. Hence quotienting by row 7 and H³ is the same locally as eliminating w by the truncated root.
+
+hregular.py checks that each of the other sixteen rows has zero constant and linear H coefficients after substitution. Each H² coefficient is divisible by one primitive polynomial E in R. Row 5 is a unit times E at that order, with multiplier -243 z⁶s²⁶(32z−1)⁴(24z−1)⁵/3328 in the row scaling used by the script. The verified normalized E has 102 terms, linear in x, and SHA256 f5ee9286f36ef4cae21fde179d2be859a5d690bcbeb29c16f774fdfa97726d31. All numerical denominators used by the expansion and the divisions are prime to 65521. The truncated chart ring is therefore locally the localization of
+
+    R[H] / (H³,H²E).
+
+As an R-module this is R ⊕ RH ⊕ (R/(E))H². Because R/(p) is a domain and E reduces to a nonzero polynomial in it, R/(E) has no p-torsion. This proves T2f for order 3 on this open. T1f follows at every point where one of the order-three cancellation coefficients is a unit. These coefficients are the leading coefficients after subtracting the multiples that cancel H²E across the other rows. The tested set of coefficients and E is generated in hregular.py. Any points left here require a sharper T1f or a higher-order analysis. The two pivot walls at z=1/24 and 1/32 need their own T2 treatment.
+
+## Refined finite h,s corner with g a unit
+
+Start on any of the seven positive h,s cones or rays from faces.txt. hscorner.py forms exact combinations cancelling initial forms in h and s. Multipliers are polynomial and the only factors removed from whole exact rows are pure powers of h and s, which are nonzero for the original jet. The expanded family subdivides each original cone by all break rays of its new rows. After this refinement, adjoining the inverse of z(8z−1) to the initial ideal always gives UNIT modulo 65521. Thus a bounded-jet counterexample at the h,s corner with g a unit has z residue 0 or 1/8.
+
+For each centre c, hszfan.py uses the complete three-coordinate fan in (h,s,z−c) when z−c is nonzero. Excluding the empty initial cones leaves 65 of 115 other cones at c=0 and 10 of 35 at c=1/8. For v(h)>v(s) only one relative interior per centre survives. On each such interior the exact exponent fan forces v(z−c)=v(s) and the modular initial equations give sg=(2−32c)(z−c) in initial coefficients. This is checked by power membership. Exact sections z=c have no candidate when v(h)>v(s), as certified by the separately refined two-coordinate fans.
+
+In this open sector put H=h/s, Z=(z−c)/s and b=sg+16z²−2z. Then H and b/s are small, while Z is a unit. Substitute
+
+    h=sH, z=c+sZ, g=(2−32c)Z−16sZ²+b/s.
+
+Using six shortest original rows, the Newton fan in (H,s,b/s) is empty in the whole cone v(b/s)<v(H), for both centres. Its proof is a nonzero constant modular initial row after removing unit monomials. Thus a=b/h is integral, with b=0 also allowed. The resulting strict row 7 has unit w derivative at H=s=0, equal after the indicated monomial division to Z/16 at c=0 and 3Z/64 at c=1/8. The exact Hensel expansion in the smaller-valuation coordinate of H and s is in hscseries.py. The necessary residue ideals through degree seven still have dimension 3 in both anchor charts. Further branching at those residues is required. For the complementary sector v(h)≤v(s), the first residual cones and the exact-section results are in hszfan.txt.

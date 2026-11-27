@@ -1,0 +1,4 @@
+basis size 646 hash b8e0b8a80703fcf8e04c085c9ae31f5519e7ccf64fda059834920e351282bb76
+variables ('k3v1', 'k3v3', 'k4v4', 'h', 's', 'zg', 'g1')
+OK; script sha256 1d4e44c4d3135b8e; Singular 4.4.1 /usr/bin/Singular; 2.1 s; peak 0.19 GB
+{'residue_terms': '1', 'residue': 'g1^2', 'dim': '3', 'test0': '0', 'pure_count': '3', 'pure_dim': '4', 'pure_size': '3'}
