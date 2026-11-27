@@ -1,0 +1,42 @@
+cluster_out.py copy of job 30679652 (request X47/HSTRICT3), 11-27 00:52 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30679652|X47-hstrict3|mit_preemptable|COMPLETED|0:0|00:15:40|01:30:00|2026-11-27T00:33:05|2026-11-27T00:48:45|0|node1365|8|32G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X47/HSTRICT3/hstrict3.slurm.out
+30679652.batch|batch||COMPLETED|0:0|00:15:40||2026-11-27T00:33:05|2026-11-27T00:48:45||node1365|8||27615024K||
+30679652.extern|extern||COMPLETED|0:0|00:15:40||2026-11-27T00:33:05|2026-11-27T00:48:45||node1365|8||||
+
+== Slurm log hstrict3.slurm.out (2537 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X47/HSTRICT3/hstrict3.slurm.out
+host node1365 job 30679652 restart 0 start 2026-11-27T00:33:08-05:00 checkout 8f3f209c+dirty: python -B swarm/X47/cluster/hfamily.py ../out/X47/HSTRICT3 --gw 16 --threads 8 --seconds 3300 --gb 27; sha256sum ../out/X47/HSTRICT3/*.ms | sed "s#../out/X47/HSTRICT3/##"
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+raw over Q: 76 eqs, 43725 terms, 9 s, RSS 92 MB
+core over Q: 17 rows, guards ['g1', 'h', 's'], 43 s, RSS 125 MB
+pivots: [('k8v0', '70/7373*s'), ('k8v6', '60/32971*h'), ('k7v0', '280/3177*s'), ('k7v1', '-35/57186*s*g1'), ('k7v2', '-8/4025*h'), ('k7v5', '240/463*h'), ('k6v0', '-20/101*s'), ('k6v1', '-6/221*h'), ('k6v2', '-5/9446*h*s*g1'), ('k6v5', '-16/297*h'), ('k5v0', '-120/223*s'), ('k5v1', '-5/446*s*g1'), ('k5v2', '-1/49*h'), ('k5v4', '4/3*h'), ('k4v0', '3/2*s'), ('k4v1', '-12/29*h'), ('k4v2', '1/50*h*s*g1'), ('k3v0', '3*h')]
+heights: numerators <= 36 bits, denominators <= 47 bits
+lcm of denominators: 72 bits; primes < 10^6 dividing it: [2, 3, 5, 7, 13, 37, 151]; cofactor none
+row  0:    611 terms, max numerator 16 bits
+row  1:   4565 terms, max numerator 25 bits
+row  2:   4565 terms, max numerator 25 bits
+row  3:   4565 terms, max numerator 26 bits
+row  4:   1585 terms, max numerator 19 bits
+row  5:    384 terms, max numerator 14 bits
+row  6:    384 terms, max numerator 16 bits
+row  7:    170 terms, max numerator 11 bits
+row  8:  13587 terms, max numerator 36 bits
+row  9:  13587 terms, max numerator 36 bits
+row 10:   6200 terms, max numerator 31 bits
+row 11:   6200 terms, max numerator 31 bits
+row 12:   4564 terms, max numerator 27 bits
+row 13:   1895 terms, max numerator 23 bits
+row 14:   1895 terms, max numerator 22 bits
+row 15:    664 terms, max numerator 21 bits
+row 16:    664 terms, max numerator 20 bits
+done 43 s
+exact core file hash a8059a6b1d83d555eacfe6dc128e232d4e9ae52a12696d9dbbd06b6cdd8a411e
+whole strict family ['x', 'w', 'a', 's', 'z', 'iv', 'h'] k 3 gw 16 776ebba164ca5b7711d4cfa415716e1eb609295ee354c1ae703d14d5abbd8812
+exact modular F4 BASIS (g2, 565 elements); input sha256 776ebba164ca5b77; msolve 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve; 869.0 s; peak 26.24 GB
+h^3 normal form OK; script sha256 86e8bcec7215726c; Singular 4.4.1 ~/.conda/envs/qs/bin/Singular; 17.5 s; peak 0.84 GB {'D1': '0', 'remainder_terms': '1', 'dim': '4', 'size': '565'}
+basis content sha256 64a9f1adf0098099ab4cbda38e568b7ca133721800e7051f871226bb2e2dc86e
+776ebba164ca5b7711d4cfa415716e1eb609295ee354c1ae703d14d5abbd8812  h3_g16.ms
+rc=0 end 2026-11-27T00:48:45-05:00
+
