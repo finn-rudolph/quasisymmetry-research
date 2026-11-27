@@ -1,0 +1,233 @@
+Last updated 2026-11-27 00:20 by X43
+
+Use swarm/sw run X43 for each root-relative Python script. S=swarm/X43/scratch/phase1, N=swarm/X43/scratch/resume, W=swarm/X43/work. Preparation of inputs and plane projections is recorded in evidence_e.txt and cluster/README.md.
+
+$W/disc_geometry.py $S/proj/e20.txt
+$W/disc_native.py $S/q/Bs_bd_g1.ms
+$W/e_finite_open.py $S
+$W/conormal.py $S/Bs_cert_g1.ms 63680 18233 9134 3 6 13 quadratic
+$W/conormal.py $S/Bn_cert_g1.ms 2163 generic
+$W/curve_fibres.py $S Bs
+$W/curve_fibres.py $S Bn
+$W/eline.py Bs $N/ehilb --native --corner-quadratic
+swarm/X43/cluster/critical.py Bn 0 $N --src swarm/X43/scratch/plane_N10_65521.ms --threads 2 --time 90
+$W/corner_geometry.py $N/critical_Bn_0.ms.projection Bn
+$W/corner_geometry.py $S/rtT_cert_g1.ms rtT
+$W/corner_geometry.py $S/utT_cert_g4.ms utT
+$W/corner_geometry.py $S/vtT_cert_g4.ms vtT
+
+Exact cluster sources in rounds/R11/cluster_out:
+X43_EDISC/EDISC_30643227.txt verifies factor products: F488 sha256 4dbf7c785e97f474138527dfb47e0ed4977d32cb563bc22bbe2782ce5670618e, F514 sha256 88eb2cae799d5a4202384f62e8bd250951a89c894bca2dcb938b09a629109e82.
+X43_PLANEBOUND/utT_g4_30641396.txt and vtT_g4_30641397.txt, degree-nine contractions, compared locally below.
+X43_PLANEBOUND/nr2wt_g4_30641379.txt, exact 624 rows, 9858 s / 101 GB, tau^4, MEM 1, GEN 1.
+X43_PLANEBOUND/Bs_g4_380_30646653.txt, OOM at 380G (~398 GB batch peak) after 65 min, no contraction.
+X43_ECRIT/Bn_j0_30642716.txt, same projection sha256 as the local run. The other new Bn patches j1,j2,j3 and Bs j3 give PROJECTION 1.
+
+Exact output below. The degree of a base polynomial alone does not give the dimension of a multi-generator contraction.
+F c6b2e02f2cc89b4d7ee1475140d7991ec0e8ac3c94945169b501e0bf1f1000bf
+WALL 8h+g orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20] hull [(0, 0), (20, 20)]
+FACE 20 gcd m degree 0 tail t^10
+WALL g-2h orders [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2] hull [(0, 0), (18, 0), (20, 2)]
+FACE 18 gcd m degree 0 tail t^26 + 61881*t^24
+FACE 2 gcd m degree 0 tail t^42 + 38738*t^40 + 29209*t^38 + 13268*t^36 + 51502*t^34 + 11417*t^32 + 3222*t^30 + 54088*t^28
+WALL h orders [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 4, 5, 6] hull [(0, 0), (14, 0), (20, 6)]
+FACE 14 gcd m degree 0 tail t^24
+FACE 6 gcd m degree 0 tail t^24
+WALL g orders [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] hull [(0, 0), (20, 0)]
+FACE 20 gcd m degree 17 tail m^17*t^30 + 3276*m^17*t^28 + 17*m^16*t^31 + 55692*m^16*t^29 + 136*m^15*t^32 + 52410*m^15*t^30 + 680*m^14*t^33 + 65487*m^14*t^31 + 2380*m^13*t^34 + 65402*m^13*t^32 + 6188*m^12*t^35 + 25899*m^12*t^33 + 
+G0 FACTOR PROFILE [(0, 1), (0, 1), (2, 1), (1, 18), (0, 28)]
+LINE t + 1841 degree 1 mult 1 ['DEG 20', 'GCD 1']
+LINE t + 47288 degree 1 mult 2 ['DEG 20', 'GCD 1']
+LINE t + 56387 degree 1 mult 2 ['DEG 20', 'GCD 1']
+LINE t + 65518 degree 1 mult 2 ['DEG 18', 'GCD 0']
+LINE t degree 1 mult 30 ['DEG 14', 'GCD 0']
+LINE t + 16381 degree 1 mult 380 ['DEG 0', 'GCD 0']
+LINE t^2 + 28770*t + 64839 degree 2 mult 1 ['DEG 20', 'GCD 1']
+LINE t^2 + 36283*t + 16451 degree 2 mult 1 ['DEG 20', 'GCD 1']
+LINE t^3 + 46343*t^2 + 8098*t + 42805 degree 3 mult 2 ['DEG 20', 'GCD 1']
+LINE t^4 + 1942*t^3 + 48042*t^2 + 27972*t + 16362 degree 4 mult 1 ['DEG 20', 'GCD 1']
+LINE t^4 + 17683*t^3 + 6529*t^2 + 18343*t + 46385 degree 4 mult 1 ['DEG 20', 'GCD 1']
+LINE t^5 + 40903*t^4 + 433*t^3 + 15382*t^2 + 24093*t + 31128 degree 5 mult 2 ['DEG 20', 'GCD 1']
+LINE t^9 + 53455*t^8 + 18237*t^7 + 21198*t^6 + 21133*t^5 + 29025*t^4 + 35993*t^3 + 58741*t^2 + 6405*t + 54570 degree 9 mult 2 ['DEG 20', 'GCD 1']
+LINE t^11 + 15984*t^10 + 53044*t^9 + 45414*t^8 + 7968*t^7 + 13682*t^6 + 12477*t^5 + 37194*t^4 + 30899*t^3 + 38402*t^2 + 59143*t + 45031 degree 11 mult 2 ['DEG 20', 'GCD 1']
+LINE t^13 + 30826*t^12 + 29939*t^11 + 23877*t^10 + 4562*t^9 + 47100*t^8 + 43969*t^7 + 41598*t^6 + 35207*t^5 + 55608*t^4 + 32880*t^3 + 42056*t^2 + 50980*t + 25675 degree 13 mult 2 ['DEG 20', 'GCD 1']
+INPUT 734e161cccfecbe0d4e7b3885d1a00fe031a4753a2e9a836551d835472114cad
+H 63680 True  ['DIM 0', 'LENGTH 20', 'REDUCED 19']
+H 18233 True  ['DIM 0', 'LENGTH 20', 'REDUCED 20']
+H 9134 True  ['DIM 0', 'LENGTH 20', 'REDUCED 20']
+H 3 True  ['DIM 0', 'LENGTH 18', 'REDUCED 18']
+H 6 True  ['DIM 0', 'LENGTH 19', 'REDUCED 19']
+H 13 True  ['DIM 0', 'LENGTH 20', 'REDUCED 20']
+H quadratic True  ['DIM 0', 'LENGTH 20', 'REDUCED 20']
+Bn basis 9f934a7e3140c2e76e485e93ec51e889f9b2136e5857cbf3b59bd228664c095b
+AT 63680 6 {'guard': 61611, 'slope': 3688, 'equal slopes': 1847, 'quadratic': 41946, 'cubic': 33878, 'double line': 31172, 'Z2': 60244, 'Bn': 63771}
+AT 18233 6 {'guard': 50147, 'slope': 29061, 'equal slopes': 47294, 'quadratic': 60155, 'cubic': 35793, 'double line': 37988, 'Z2': 5811, 'Bn': 20638}
+AT 9134 6 {'guard': 61108, 'slope': 47259, 'equal slopes': 56393, 'quadratic': 22656, 'cubic': 24691, 'double line': 48098, 'Z2': 34116, 'Bn': 58938}
+AT 13 6 {'guard': 8580, 'slope': 65501, 'equal slopes': 65514, 'quadratic': 18907, 'cubic': 39006, 'double line': 29112, 'Z2': 36016, 'Bn': 65401}
+CRT factors on g=6
+slope [(h + 65518, 1)]
+equal slopes [(h + 65515, 1)]
+quadratic [(h^2 + 32747*h + 32790, 1)]
+cubic [(h + 46221, 1), (h^2 + 56723*h + 64151, 1)]
+double line [(h + 26203, 1)]
+Z2 [(h + 49447, 1), (h + 53512, 1)]
+NATIVE LINE EQUALITY 734e161cccfecbe0d4e7b3885d1a00fe031a4753a2e9a836551d835472114cad 1bac733e348ddb1470432e4f35e6ce829318346af9f9cb8844214485edbd8ad8 True
+INPUT 137178764f833780fd770163f4bc97ca0747f9a7cae0b83988d1ea8790a8c3bf 23
+H 63680 True  ['DIM 0', 'LENGTH 20', 'RANK 4 1 rows 5', 'RANK 5 1 rows 6']
+H 18233 True  ['DIM 0', 'LENGTH 20', 'RANK 4 1 rows 5', 'RANK 5 1 rows 6']
+H 9134 True  ['DIM 0', 'LENGTH 20', 'RANK 4 1 rows 5', 'RANK 5 1 rows 6']
+H 3 True  ['DIM 0', 'LENGTH 18', 'RANK 4 1 rows 5', 'RANK 5 1 rows 6']
+H 6 True  ['DIM 0', 'LENGTH 19', 'RANK 4 1 rows 5', 'RANK 5 1 rows 6']
+H 13 True  ['DIM 0', 'LENGTH 20', 'RANK 4 1 rows 5', 'RANK 5 1 rows 6']
+INPUT 137178764f833780fd770163f4bc97ca0747f9a7cae0b83988d1ea8790a8c3bf 23
+H quadratic True  ['DIM 0', 'LENGTH 20', 'RANK 4 1 rows 5', 'RANK 5 1 rows 6']
+INPUT 042efc87cf65c01e32e49ba26a90395570bfda875e51267bb9a0488a03ef0d4a 23
+H 2163 True  ['DIM 0', 'LENGTH 1', 'RANK 4 1 rows 5', 'RANK 5 1 rows 6']
+H generic False timeout after 100 s (killed) ['DIM 0', 'LENGTH 7']
+DIM 0
+LENGTH 7
+
+Bs prior native full block basis 1bac733e348ddb1470432e4f35e6ce829318346af9f9cb8844214485edbd8ad8 015ebb01b8ae36b515a1e7b86571dd52030ae20431e17371a9c9c3f9675a4623 85
+FIBRE [32790, 32747, 1] True  0.1 ['DIM 1', 'LENGTH 20']
+Bn new Bn 914af8b044ee4345b4b37eca406138723b477b0a2f41b771f5cc534f1b5940d4 True  0.47 ['DIM 0', 'LENGTH 7', 'LM g0^7', 'LM zg', 'LM sig', 'LM a3', 'LM a2']
+ELIM deg g 7
+SAMPLE 2163 6 lc [9159, 6178, 61540, 47770, 61540] eliminant 0
+Bn J 1 theta n localize [] Bn_bd_g1.ms bfee8ede3fc74cb528966a0001ea1f14d995bc9c12be6af110c94a3923a47042
+INPUT critical_Bn_0.ms 2a027ab71bb704edcccce621b614488b9227f02f1217684d2119f1475ffaf503 rows 25 23 unknowns 10
+RUN BASIS (g2, 21 elements, eliminating 8); input sha256 2a027ab71bb704ed; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 5.3 s; peak 0.19 GB
+PROJECTION 13 generators 22d19f56d184d6704372f6cc4872214c921e309e9cf1c418a0f9fa5e112023fa degrees [12, 14, 14, 14, 14, 14, 15, 15, 15, 15, 15, 15, 16]
+FACTOR 12 34 multiplicity 1 (see projection)
+FACTOR 14 56 multiplicity 1 (see projection)
+FACTOR 14 56 multiplicity 1 (see projection)
+FACTOR 14 56 multiplicity 1 (see projection)
+FACTOR 14 56 multiplicity 1 (see projection)
+FACTOR 14 56 multiplicity 1 (see projection)
+FACTOR 15 56 multiplicity 1 (see projection)
+FACTOR 15 56 multiplicity 1 (see projection)
+FACTOR 15 56 multiplicity 1 (see projection)
+FACTOR 15 56 multiplicity 1 (see projection)
+FACTOR 15 56 multiplicity 1 (see projection)
+FACTOR 15 56 multiplicity 1 (see projection)
+FACTOR 16 56 multiplicity 1 (see projection)
+Bn relative tangent input 22d19f56d184d6704372f6cc4872214c921e309e9cf1c418a0f9fa5e112023fa
+Bn common gcd 1
+DIM 0
+LENGTH 110
+REDUCED 110
+Bs g=h 734e161cccfecbe0d4e7b3885d1a00fe031a4753a2e9a836551d835472114cad True  0.1 ['DIM 0', 'LENGTH 19']
+Bs g=2h 734e161cccfecbe0d4e7b3885d1a00fe031a4753a2e9a836551d835472114cad True  0.23 ['DIM 0', 'LENGTH 18']
+Bs 9g=10h 734e161cccfecbe0d4e7b3885d1a00fe031a4753a2e9a836551d835472114cad True  0.11 ['DIM 0', 'LENGTH 19']
+Bs quadratic 734e161cccfecbe0d4e7b3885d1a00fe031a4753a2e9a836551d835472114cad True  13.8 ['DIM 0', 'LENGTH 40']
+Bs cubic 734e161cccfecbe0d4e7b3885d1a00fe031a4753a2e9a836551d835472114cad True  71.81 ['DIM 0', 'LENGTH 38']
+rtT ce70ef81a4d0b630a3d493e1bab629a8116f91b753f9d946568931ce353a61dc BASIS (g2, 309 elements); input sha256 ce70ef81a4d0b630; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 1.4 s; peak 0.12 GB
+TEST B
+DIM 1 7
+FAC 1399 1
+FAC -h0+g0 1
+FAC 12217*h0^2-11108*h0*g0+g0^2 1
+FAC 3642*h0^3-20026*h0^2*g0+h0*g0^2+6370*h0-9555*g0 1
+FAC 7279*h0+g0 2
+TEST FIRST
+DIM -1 -1
+FAC 1 1
+TEST SECOND
+DIM -1 -1
+FAC 1 1
+TEST LAST
+DIM 1 7
+FAC 1 1
+FAC h0-6553*g0 1
+FAC h0-g0 1
+FAC h0^2+16378*h0*g0+11831*g0^2 1
+TEST BOTH
+DIM -1 -1
+FAC 1 1
+TEST SLOPE
+DIM 0 6
+FAC 1 1
+FAC h0+32760*g0 1
+FAC 1 1
+FAC g0+16948 1
+FAC g0-16948 1
+BASIS h0+32760*g0,Vp-19218*g0,Up-13105,g0^2+9360,Q^2+9668*g0
+utT 361b28ad9a68c30a9110b74e7edd486b4787be4bc7852d480a334d1d58256345 BASIS (g2, 532 elements); input sha256 361b28ad9a68c30a; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 28.6 s; peak 0.73 GB
+TEST B
+DIM 1 7
+FAC 32061 1
+FAC -2*h0+g0 1
+FAC -h0+g0 1
+FAC 12217*h0^2-11108*h0*g0+g0^2 1
+FAC 3642*h0^3-20026*h0^2*g0+h0*g0^2+6370*h0-9555*g0 1
+FAC 7279*h0+g0 2
+TEST FIRST
+DIM -1 -1
+FAC 1 1
+TEST SECOND
+DIM 1 7
+FAC 1 1
+FAC h0+32760*g0 1
+TEST LAST
+DIM 1 7
+FAC 1 1
+FAC h0+32760*g0 1
+FAC h0-6553*g0 1
+FAC h0-g0 1
+FAC h0^2+16378*h0*g0+11831*g0^2 1
+FAC 17200 1
+FAC g0+16607 1
+FAC g0-16607 1
+FAC 7279*h0+g0 1
+FAC -h0+g0 1
+FAC 12217*h0^2-11108*h0*g0+g0^2 1
+TEST BOTH
+DIM -1 -1
+FAC 1 1
+TEST SLOPE
+DIM 1 7
+FAC 1 1
+FAC h0+32760*g0 1
+BASIS h0+32760*g0,V*g0-13105*R-21839,R^2+16379*R,V*R-21838*R*g0,R*g0^2+9360*R,R*Q^2+12085*R*g0,V*Q^4-26208*Q^4*g0-26172*V^2*Q^2+4141*V^3+4834*Q^2+24077*R*g0-32393*V,Q^4*g0^2+21837*Q^4+21719*V*Q^2+12085*Q^2*g0+8037*V^2-9465*R-1225
+TEST SLOPE_NO_M
+DIM 0 6
+FAC 1 1
+FAC h0+32760*g0 1
+FAC 1 1
+FAC g0+16607 1
+FAC g0-16607 1
+vtT e23f8503b816498767f826ce7f08430529fe73b8be177dab2f7583e7482cc18e BASIS (g2, 522 elements); input sha256 e23f8503b8164987; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 24.1 s; peak 1.08 GB
+TEST B
+DIM 1 7
+FAC 32061 1
+FAC -2*h0+g0 1
+FAC -h0+g0 1
+FAC 12217*h0^2-11108*h0*g0+g0^2 1
+FAC 3642*h0^3-20026*h0^2*g0+h0*g0^2+6370*h0-9555*g0 1
+FAC 7279*h0+g0 2
+TEST FIRST
+DIM -1 -1
+FAC 1 1
+TEST SECOND
+DIM 1 7
+FAC 1 1
+FAC h0+32760*g0 1
+TEST LAST
+DIM 1 7
+FAC 1 1
+FAC h0+32760*g0 1
+FAC h0-6553*g0 1
+FAC h0-g0 1
+FAC h0^2+16378*h0*g0+11831*g0^2 1
+FAC 17200 1
+FAC g0+16607 1
+FAC g0-16607 1
+FAC 7279*h0+g0 1
+FAC -h0+g0 1
+FAC 12217*h0^2-11108*h0*g0+g0^2 1
+TEST BOTH
+DIM -1 -1
+FAC 1 1
+TEST SLOPE
+DIM 1 7
+FAC 1 1
+FAC h0+32760*g0 1
+BASIS h0+32760*g0,Up*R-13105*R^2,Up^2-7863*R^2+16381*g0,R*g0^2+9360*R,R*Q^2+9668*R^2*g0,R^3+20480*R*g0,Q^4*g0^3+21837*Q^4*g0+12085*Up*Q^2*g0^2+14722*Up*Q^2+111*R^2*g0+17299*g0^2-10716
