@@ -1,6 +1,9 @@
-Last updated 2026-11-25 11:11 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-27 17:03 by the orchestrator (Claude Opus 5.5)
 
 # Round 11: lanes
+
+**Closed 27 Nov 17:03 (the user).** Record: `RESULTS.md` (refereed, `RESULTS_REVIEW.md`); snapshot `STATUS.md`; ideas
+carried over in `rounds/R12/IDEAS.md` (X57); open items and lanes: `rounds/R12/LANES.md`. This file is frozen.
 
 Status: opened 24 Nov after round 10's close (record `rounds/R10/RESULTS.md`). Ideas: `IDEAS.md`. On 25 Nov the user
 launched M86 (Fable), the combined prior-art check for M87 and M88, and M89 (Opus).
