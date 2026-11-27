@@ -1,6 +1,6 @@
-Last updated 2026-11-26 19:01 by X43
+Last updated 2026-11-26 19:06 by X43
 
-Root-relative reproduction, each script via swarm/sw run X43. Set S=swarm/X43/scratch/phase1, W=swarm/X43/work. M83 inputs and full block bases are read from swarm/M83/scratch. To regenerate in an isolated scratch directory use M83's cluster/job.sh fam 65521 UNIT 1 2 900 (UNIT=Bs,Bn) and cert 65521 UNIT 1 2 900 EXTRA (utT/U, vtT/W, rtT/Z), as described in that driver's header. Override M83_SCRATCH for regeneration. The msolve default linear algebra for the native bases is exact sparse. Use the script's input path for the generated files.
+Root-relative reproduction, each script via swarm/sw run X43. Set S=swarm/X43/scratch/phase1, W=swarm/X43/work. M83 inputs and full block bases are read from swarm/M83/scratch. To regenerate in an isolated scratch directory use M83's cluster/job.sh fam 65521 UNIT 1 2 900 (UNIT=Bs,Bn) and cert 65521 UNIT 1 2 900 EXTRA (utT/U, vtT/W, rtT/Z), as described in that driver's header. Keep M83_SCRATCH set to the directory of any regenerated inputs when running the X43 controls. The msolve default linear algebra for the native bases is exact sparse. Use the script's input path for the generated files.
 $W/glue.py swarm/M83/scratch/tfam_g6_65521_Bs_k1.ms $S/glue
 $W/line_k1.py $S fibres
 $W/line_k1.py $S vtT
@@ -41,3 +41,9 @@ FIBRE [64151, 56723, 1] True  0.12 ['DIM 1', 'LENGTH 20']
 Bn prior native full block basis 497c21f6115b474f1207212ee6a95681703cd8a82d20bf91955511c30298edd9 cabcd110120251466bf1662deb39de2a2fc8a98e349a9a0d9406f11570653a76 66
 FIBRE [63358, 1] True  0.05 ['DIM 1', 'LENGTH 20']
 FIBRE [37994, 51013, 44045, 40272, 29093, 1876, 17288, 50436, 40813, 48900, 31591, 1] True  0.31 ['DIM 1', 'LENGTH 20']
+
+Line a2vwt order one, direct Q family as a cost probe. The guard and exact weighted rows are used, with t a ring variable. This attempt gives no basis. Prepared the separate A2FLAT reconstruction input (cluster/README.md).
+$W/a2flat.py swarm/M83/scratch/g6_N10_Q.ms $S 720
+Q fbb15c3a168f7669467a1c89eb8b88c9d7436a4ba9f10b0508628d96994ad89b False timeout after 720 s (killed) 720.06 494380 []
+SYS g6_N10_65521.json 1ac4ce6cdf43872d7b401e29f7f050e012c9ce31b853a29be0e25374ab34f677
+A2 k1 tfam_g6_65521_a2vwt_k1.ms 766d06de4262627105ea475e862a8d1f4852f46fc5bc148cf3a1ef8057b9d750

@@ -1,4 +1,4 @@
-Last updated 2026-11-26 19:01 by X43
+Last updated 2026-11-26 19:06 by X43
 
 Status: Phase 1 in progress. PLANEBOUND, ECRIT and EDISC are on the cluster. The pricing decision depends on the thick and product units. See RESUME HERE when paused.
 
@@ -21,3 +21,7 @@ Bs native basis validated at 65521 row-for-row in 25 s, both ideal containments 
 The strict e trace and K1 now close all three line double corners except the single quadratic t²+32747t+32790 (criterion inconclusive there). work/eline.py tests a different integral invariant on the line: homogenize the actual finite-field family before specializing at the bad factors and compute the projective fibre length. For Bs the degree 2,2,2,6,6,9,11 fibres of the Kummer cover all have projective length 320, the generic rank. Projectivity + equal lengths over the local DVR rules out all vertical associated primes, including embedded ones, and Lemma L1 transfers the verified generic p-regularity of the line to them. The native M83 block basis supplies a separate unweighted check with expected length 20 and covers Bn without the Kummer construction. See e.md and evidence_line.txt as assembled.
 
 Both native line compactifications pass as well. Bs and Bn now close on the entire guarded g=6 line at 65521, including the degree-11 new Bn point. The native checks use previously generated full 85- and 66-element bases and exact Singular over each residue field. The separate Kummer-weighted Bn variant hit a solver segmentation fault. e.md and evidence_e.txt give the plane characteristic polynomial proof and verify that its leading coefficient contains exactly the computed degree-12 new Bn curve, Z2 conic and crt cubic (as distinct irreducible factors). evidence_line.txt and gluing.md have both line results, commands and hashes.
+
+pricing.md contains the preliminary per-unit estimates, the distinct guard-line prices, and the assumptions behind the phase-2 odds. ECRIT consistency test on return: the verified separable degree-20 generic e-field rules out a dense tangent image. A zero contraction for any patch would require auditing that input/order against the characteristic polynomial before interpreting the gate. Distinguish a solver timeout from a completed zero ideal.
+
+The direct order-one a2vwt standard basis over Q with t a ring variable timed out at 720 s/483 MiB. It gives no negative flatness result. A2FLAT uses M85's full-family reconstruction on precisely k=1 (the old k=4 job answers a different question). Its guarded 65521 modular input hash is 766d06de4262627105ea475e862a8d1f4852f46fc5bc148cf3a1ef8057b9d750. See cluster/README.md and evidence_line.txt.

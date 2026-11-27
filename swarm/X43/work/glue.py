@@ -1,6 +1,6 @@
-# Last updated 2026-11-26 18:51 by X43
+# Last updated 2026-11-26 19:05 by X43
 """Line test: trace of the strict e-divisor at infinity vs (I + T^2 + TU):T at the corners."""
-import argparse
+import argparse, os
 from fractions import Fraction
 from pathlib import Path
 import sys
@@ -35,7 +35,8 @@ def main():
         tops.append({tuple(e[i]//w[i] for i in range(4))+(e[4],):c for e,c in d.items() if sum(e[:4])==D})
     for unit,img in locs.items():
         # M83's ordinary, unweighted g=6 input with the corner localization.
-        jsrc=Path(f'swarm/M83/scratch/t1cert_g6_65521_{unit}_k1.ms')
+        archive=Path(os.environ.get('M83_SCRATCH','swarm/M83/scratch'))
+        jsrc=archive/f't1cert_g6_65521_{unit}_k1.ms'
         J=msolve.parse_input(jsrc.read_text()); assert J.report.ok and J.char==p
         U={'utT':'U','vtT':'W','rtT':'Z'}[unit]
         ex={'T':1,U:1}

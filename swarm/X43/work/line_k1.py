@@ -1,14 +1,15 @@
-# Last updated 2026-11-26 18:52 by X43
+# Last updated 2026-11-26 19:05 by X43
 """Family K1 with the strict-e trace. Test ((I+T²):TU)+B0 fibrewise for all factors."""
-import sys
+import os, sys
 from pathlib import Path
 from qslib import msolve,singular
 from inputs import digest
 factors=['t-6','5*t-27','t-19300','t^2+32747*t+32790','t^2+56723*t+64151','t-3']
 p=65521
 work=Path(sys.argv[1]); mode=sys.argv[2]
+archive=Path(os.environ.get('M83_SCRATCH','swarm/M83/scratch'))
 if mode=='fibres':
-    src=Path('swarm/M83/scratch/tfam_g6_65521_Bs_k1.ms')
+    src=archive/'tfam_g6_65521_Bs_k1.ms'
     pi=msolve.parse_input(src.read_text()); assert pi.report.ok
     V=list(pi.variables); x=[v for v in V if v not in ('n','zg','t')]
     fs=[]
@@ -27,7 +28,7 @@ if mode=='fibres':
         if not r.ok or not any(z in keep for z in ('DIM 0','DIM -1')):sys.exit(3)
     sys.exit(0)
 unit=mode; U={'utT':'U','vtT':'W','rtT':'Z'}[unit]
-src=Path(f'swarm/M83/scratch/t1cert_g6_65521_{unit}_k1.ms')
+src=archive/f't1cert_g6_65521_{unit}_k1.ms'
 inp=msolve.parse_input(src.read_text());assert inp.report.ok and inp.char==p
 V=list(inp.variables); target=work/f'{unit}_Tsquare.ms'
 tup=tuple(int(v in ('T',U)) for v in V)

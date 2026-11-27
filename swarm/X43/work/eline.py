@@ -1,20 +1,20 @@
-# Last updated 2026-11-26 18:59 by X43
+# Last updated 2026-11-26 19:05 by X43
 """Test torsion over exceptional line classes by the length of a projective special fibre."""
-import json, sys
+import json, os, sys
 from pathlib import Path
 from flint import nmod_poly
 from qslib import msolve,singular
 from inputs import digest
 
 p=65521; unit=sys.argv[1]; dest=Path(sys.argv[2]); dest.mkdir(exist_ok=True,parents=True)
-src=Path(f'swarm/M83/scratch/tfam_g6_65521_{unit}_k1.ms')
+archive=Path(os.environ.get('M83_SCRATCH','swarm/M83/scratch'))
+src=archive/f'tfam_g6_65521_{unit}_k1.ms'
 pi=msolve.parse_input(src.read_text());assert pi.report.ok
 V=list(pi.variables); names=['a','b','s','m','t']; w=(2,4,2,1)
 aff=['a2','a3','sig','m' if unit=='Bs' else 'mp']; pol=[]
 for d in pi.polys:
     if any(e[V.index('zg')] or e[V.index('n')] for e in d): continue
     pol.append({tuple(e[V.index(x)]*k for x,k in zip(aff,w))+(e[V.index('t')],):c for e,c in d.items()})
-fpath=dest/f'proj_{unit}.ms';msolve.write_input(str(fpath),pol,p,names)
 native='--native' in sys.argv[3:]
 if native:
     path=Path(str(src)+'.out')
@@ -24,6 +24,8 @@ if native:
     names=V
     print(unit,'prior native full block basis',digest(src),digest(path),len(answer.basis),flush=True)
 else:
+    fpath=dest/f'proj_{unit}.ms'
+    msolve.write_input(str(fpath),pol,p,names)
     run=msolve.run_msolve(str(fpath),timeout=240,threads=2,mode='g2',linalg=2,elim=4,elim_drl=0)
     print(unit,'complete block basis',digest(fpath),run.summary(),flush=True)
     if not run.answer.ok:sys.exit(3)
@@ -70,5 +72,8 @@ for f in factors:
             terms.append('('+(fmt(v) if ext else str(v))+')'+''.join('*%s^%d'%(n,i) for n,i in zip(homogeneous,ex) if i))
         gs.append('+'.join(terms) or '0')
     r=singular.run(head+'ideal J='+','.join(gs)+';ideal G=std(J);print("DIM "+string(dim(G)));print("LENGTH "+string(mult(G)));',timeout=140,max_rss_gb=1.2)
-    print('FIBRE',list(map(int,f.coeffs())),r.ok,r.reason,round(r.seconds,2),[l for l in r.output.splitlines() if l.startswith(('DIM','LENGTH'))],flush=True)
-    if not r.ok:print(r.output[-300:]);sys.exit(3)
+    measured=[l for l in r.output.splitlines() if l.startswith(('DIM','LENGTH'))]
+    print('FIBRE',list(map(int,f.coeffs())),r.ok,r.reason,round(r.seconds,2),measured,flush=True)
+    if not r.ok or measured!=['DIM 1','LENGTH 20' if native else 'LENGTH 320']:
+        print('Flatness check did not pass.',r.output[-300:])
+        sys.exit(3)
