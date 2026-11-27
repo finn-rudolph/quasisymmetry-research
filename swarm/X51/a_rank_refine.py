@@ -1,4 +1,4 @@
-# Last updated 2026-11-27 15:14 by X51
+# Last updated 2026-11-27 15:28 by X51
 """Refine F's R=0 quadratic compatibility inside an exact projected algebra."""
 import argparse
 from itertools import combinations

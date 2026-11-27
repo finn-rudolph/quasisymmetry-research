@@ -1,4 +1,4 @@
-# Last updated 2026-11-27 14:59 by X51
+# Last updated 2026-11-27 15:28 by X51
 """Divided affine high matrix at the bounded h,g corner."""
 from pathlib import Path
 import sys

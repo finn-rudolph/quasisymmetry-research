@@ -1,4 +1,4 @@
-# Last updated 2026-11-27 14:59 by X51
+# Last updated 2026-11-27 15:28 by X51
 """F's leading order-two obstruction on the principal pole chart."""
 import argparse
 from itertools import combinations

@@ -1,4 +1,4 @@
-# Last updated 2026-11-27 15:13 by X51
+# Last updated 2026-11-27 15:28 by X51
 """Factor the pole tangent components and characterize its vanishing locus."""
 from a_f2 import geometry,P
 from a_residue import Laurent

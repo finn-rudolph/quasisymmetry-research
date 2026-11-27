@@ -1,3 +1,4 @@
+Last updated 2026-11-27 15:28 by X51
 q compensated columns ['e7_5', 'e7_3', 'e7_2', 'e7_0', 'e8_1', 'e8_4', 'e8_3', 'e7_1']
 exact at_h q slope F1 0
 exact at_h q slope F2 0

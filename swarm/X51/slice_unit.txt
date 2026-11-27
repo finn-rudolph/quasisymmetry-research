@@ -1,0 +1,31 @@
+Last updated 2026-11-27 15:28 by X51
+S cache sha256 1c4756ff421922394d030ee2c80534e06cd2c3883a2be68ddabd93aeb64ae244
+stage 3 nonzero conditions 0
+stage 4 nonzero conditions 0
+EC9 sha256 95c0ce3f677f93739a57ad8e6a8cae7240fb2a99b146c827d0e95e39e59adf87
+input footprint 7a32c1b6dc6e86ef8b1bd4c4183bee9d5a0241d435da728b647eb86e1a36577c P pivot -12 F4 multiplier 24*ph + 240*ps
+reduce_ff: 17 equations in ['ph', 'ps', 'e3_1', 'e3_3', 'e4_2', 'e4_4']; terms [455, 293, 518, 208, 91, 109, 191, 109, 566, 306, 303, 580, 879, 901, 1472, 22, 109]; degrees [21, 18, 20, 16, 13, 13, 15, 13, 20, 18, 18, 20, 23, 23, 25, 8, 13]; eliminated 1 (0 constant, 1 unit, 0 parameter pivots) (0.1s)
+residue pivots ['e3_2'] rows [(455, 21), (293, 18), (518, 20), (208, 16), (91, 13), (109, 13), (191, 15), (109, 13), (566, 20), (306, 18), (303, 18), (580, 20), (879, 23), (901, 23), (1472, 25), (22, 8), (109, 13)]
+variables ['e3_1', 'e3_3', 'e4_2', 'e4_4'] guard terms 7
+Singular True  1
+0
+-1
+1
+QSLIB_END_d91aa4d3d4666c11
+S cache sha256 1c4756ff421922394d030ee2c80534e06cd2c3883a2be68ddabd93aeb64ae244
+stage 3 nonzero conditions 0
+stage 4 nonzero conditions 0
+EC9 sha256 95c0ce3f677f93739a57ad8e6a8cae7240fb2a99b146c827d0e95e39e59adf87
+input footprint 7a32c1b6dc6e86ef8b1bd4c4183bee9d5a0241d435da728b647eb86e1a36577c P pivot -12 F4 multiplier 24*ph + 240*ps
+reduce_ff: 17 equations in ['ph', 'ps', 'e3_1', 'e3_3', 'e4_2', 'e4_4']; terms [455, 293, 518, 208, 91, 109, 191, 109, 566, 306, 303, 580, 879, 901, 1472, 22, 109]; degrees [21, 18, 20, 16, 13, 13, 15, 13, 20, 18, 18, 20, 23, 23, 25, 8, 13]; eliminated 1 (0 constant, 1 unit, 0 parameter pivots) (0.1s)
+residue pivots ['e3_2'] rows [(455, 21), (293, 18), (518, 20), (208, 16), (91, 13), (109, 13), (191, 15), (109, 13), (566, 20), (306, 18), (303, 18), (580, 20), (879, 23), (901, 23), (1472, 25), (22, 8), (109, 13)]
+variables ['e3_1', 'e3_3', 'e4_2', 'e4_4'] guard terms 82
+Singular True  1
+0
+-1
+1
+QSLIB_END_e7301470b3996530
+V1_20612_rank.ms ['ps=7'] OK; script sha256 1692bb1587810975; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.03 GB {'unit': '1'}
+V3_quad_20612.ms ['ps=7'] OK; script sha256 51721ed50181d3b9; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.03 GB {'unit': '1'}
+Kpole_project_0_1_0_1_0.ms ['hh=22686'] OK; script sha256 c4bc1dc8a588f5f5; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.05 GB {'unit': '1'}
+Kpole_pivot_cover_1.ms ['hh=22686'] OK; script sha256 b9257e94f7bc7289; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.03 GB {'unit': '1'}

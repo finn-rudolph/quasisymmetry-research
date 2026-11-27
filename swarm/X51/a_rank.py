@@ -1,4 +1,4 @@
-# Last updated 2026-11-27 15:06 by X51
+# Last updated 2026-11-27 15:28 by X51
 """Projected quadratic test on F at pole-chart rank divisor R=0."""
 import argparse
 from itertools import combinations

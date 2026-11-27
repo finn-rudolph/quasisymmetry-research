@@ -1,4 +1,4 @@
-# Last updated 2026-11-27 14:52 by X51
+# Last updated 2026-11-27 15:28 by X51
 """Compare the raw line coefficients with the first two Cartesian symbol solves."""
 from pathlib import Path
 import sys

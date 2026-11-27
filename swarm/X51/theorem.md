@@ -1,4 +1,4 @@
-Last updated 2026-11-27 15:00 by X51
+Last updated 2026-11-27 15:28 by X51
 
 # D0. Core dictionary and the finite g edge
 
@@ -29,7 +29,7 @@ Take a raw stage-11 characteristic-zero point with \(hgs\ne0\), use the X45 sect
 | Same bounded case, \(\kappa_6\in\mathfrak m\), \(W_2\) a unit | 00066630(c), using 1adf35ab | Finite \(g_0\) edge |
 | Same bounded case, \(\kappa_6,W_2\in\mathfrak m\) | 00f9e6e1(a), using d5eeb896 | Finite \(g_0\) edge |
 | \(h,s\) units, core integral, \(e_{5,1}\) a pole, \(\kappa_6\) a unit | 00f9e6e1(b), using d5eeb896 | Finite \(g_0\) edge |
-| A, same pole with \(\kappa_6\in\mathfrak m\) | D1 | Finite \(g_0\) edge |
+| A, same pole with \(\kappa_6\in\mathfrak m\) | D1, excluded at CLAIM grade at 65521 | Finite \(g_0\) edge |
 | B, \(h,s\) units, core pole | Open | \(g_0\) edge at jet infinity (B4) |
 | \(h\in\mathfrak m,s\) unit, lows integral, \(\kappa_6(24d-1)(32d-1)(4ds-3a)\) a unit | 00066630(d), using 1adf35ab | Finite \(g_0,h_0\) corner |
 | C1, same bounded case with that product in \(\mathfrak m\) | D2 | Finite \(g_0,h_0\) corner |
@@ -38,4 +38,4 @@ Take a raw stage-11 characteristic-zero point with \(hgs\ne0\), use the X45 sect
 | D, \(s\in\mathfrak m,h\in O\) | Open | \(g_0,s_0\) corner, including intersections with \(h_0\) and jet infinity |
 | E, \(v(h)<0\) or \(v(s)<0\) | Open | \(g_0\) edge at parameter infinity |
 
-A is the only case of M93's finite \(g_0\)-edge test (unit \(h_0,s_0\), integral M60 core) outside the cited results. The dictionary identifies the two boundedness conditions at each characteristic-zero point. An identification of integral model schemes would involve the other coordinates and their pivots.
+A was the only case of M93's finite \(g_0\)-edge test (unit \(h_0,s_0\), integral M60 core) outside the prior results. D1 excludes A at 65521 at CLAIM grade. The dictionary identifies the two boundedness conditions at each characteristic-zero point. An identification of integral model schemes would involve the other coordinates and their pivots.

@@ -1,3 +1,4 @@
+Last updated 2026-11-27 15:28 by X51
 evencore_q.pkl sha256 95c0ce3f677f93739a57ad8e6a8cae7240fb2a99b146c827d0e95e39e59adf87
 EC9 ['e3_1', 'e3_2', 'e3_3', 'e4_2', 'e4_4']
 EC9_B_specialized OK; script sha256 72c23f34717faec9; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.39 GB

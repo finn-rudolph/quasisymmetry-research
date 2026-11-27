@@ -1,4 +1,4 @@
-# Last updated 2026-11-27 15:06 by X51
+# Last updated 2026-11-27 15:28 by X51
 """Rank and quadratic probe on the pole chart's principal rank divisor."""
 from flint import nmod_mat
 from a_f2 import geometry, P

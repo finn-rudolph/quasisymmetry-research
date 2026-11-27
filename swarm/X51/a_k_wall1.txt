@@ -1,0 +1,14 @@
+Last updated 2026-11-27 15:28 by X51
+normal e3_2 z degree 1
+normal e3_3 z degree 1
+normal e4_4 z degree 1
+exact tangent and boundary verified 18 rows; R terms 24
+pivot labels (7, (2, 0, 1)) (9, (0, 2, 3)) columns [2, 3] pivot factorization [('hh + 31190', 1), ('hh + 34331', 1), ('hh^2 + 10196', 1), ('hh^2 + 62206', 1), ('hh^2 + 2243*hh + 29492', 1), ('hh^2 + 63278*hh + 29492', 1), ('hh^9 + 32570*hh^8 + 7466*hh^7 + 46218*hh^6 + 60400*hh^5 + 46360*hh^4 + 24341*hh^3 + 40918*hh^2 + 9512*hh + 61593', 1), ('hh^9 + 32951*hh^8 + 7466*hh^7 + 19303*hh^6 + 60400*hh^5 + 19161*hh^4 + 24341*hh^3 + 24603*hh^2 + 9512*hh + 3928', 1), ('hh + 24297', 2), ('hh + 41224', 2), ('hh + 10306', 7), ('hh + 55215', 7), ('hh', 8)]
+ranklambda_0_4_2_3_1 input 74da12da86ddf80f98b48c8e53b01f7ccf29c75a209964a0e5c1ee0dde09f9fe rows 12 degree bound 53
+ranklambda_0_4_2_3_1 UNIT (g2, 1 elements); input sha256 74da12da86ddf80f; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.11 GB
+length 0
+distinct pencil rows 27 projecting 27
+projector gcd []
+project_0_4_2_3_1 input cb8941c7f1f0d5c069f5c7228a3a5be1776f0f0b1ed8fb5cae9f3ac693963f4e rows 801 degree bound 254
+project_0_4_2_3_1 UNIT (g2, 1 elements); input sha256 cb8941c7f1f0d5c0; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.7 s; peak 0.19 GB
+length 0

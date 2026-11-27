@@ -1,0 +1,13 @@
+Last updated 2026-11-27 15:28 by X51
+normal e3_2 z degree 1
+normal e3_3 z degree 1
+normal e4_4 z degree 1
+exact tangent and boundary verified 18 rows; R terms 24
+cover adds (0, 4, 2, 3)
+pivot_cover_0 input 8a70e6b2009463fff91e16e5f56866eb670f9ebc998b34211c3f3701f1c5bb42 rows 2 degree bound 39
+pivot_cover_0 BASIS (g2, 15 elements); input sha256 8a70e6b2009463ff; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.11 GB
+length 28
+cover adds (0, 12, 2, 3)
+pivot_cover_1 input 18675b142b4bfce6f898e9acb9bb01a13ffe57eb2b224192c17317b6d3665e8e rows 3 degree bound 39
+pivot_cover_1 UNIT (g2, 1 elements); input sha256 18675b142b4bfce6; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.11 GB
+length 0

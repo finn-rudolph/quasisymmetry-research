@@ -1,4 +1,4 @@
-# Last updated 2026-11-27 14:57 by X51
+# Last updated 2026-11-27 15:28 by X51
 """A-pole residues using the exact X48 Laurent coefficients."""
 import argparse
 import hashlib

@@ -1,4 +1,4 @@
-# Last updated 2026-11-27 15:18 by X51
+# Last updated 2026-11-27 15:28 by X51
 """Test full quadratic rank on the finite regular R=0 projection."""
 import argparse
 from collections import Counter

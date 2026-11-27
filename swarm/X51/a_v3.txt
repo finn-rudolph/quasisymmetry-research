@@ -1,3 +1,4 @@
+Last updated 2026-11-27 15:28 by X51
 low tangent z degrees [0, 0, 0]
 exact boundary and tangent verified over Q[H]/(4H^2+1) 18 rows
 h root 44909 minors 226

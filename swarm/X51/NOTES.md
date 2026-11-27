@@ -1,13 +1,14 @@
-Last updated 2026-11-27 15:20 by X51
+Last updated 2026-11-27 15:28 by X51
 
 # X51 notes
 
-Status: D0 exact over Q. The raw cubic nr3 plus E_(5,001)/12 gives the polynomial map. theorem.md and dictionary.py/.txt give the derivation and partition.
+Status: D0 and D1 complete at their stated evidence levels. D2 case inventory and D3 pricing complete. See result.md for the scope and next steps. The finite g0-edge exclusion rests on the residue units at 65521, including the cited X45 and X48 inputs.
 
-D1: integral chart t=1/e5_1, Z=g/t, P=P5/t, K=tT, regular necessary equations in pole.md. All-plane A1 unit, A2 W2 and P guard units. The A2 residue cover follows from X48 via z=0. Both vertical graphs close (unit normal Jacobian at d=1/8, exact h tangent and quadratic units at d=3/8). On F the three low normal components of X48's tangent have degree one in z and t multiplication gives an integral exact tangent. R unit closes by the full quadratic minor plane unit. On R=0 a 366-minor projection has dimension two. Each guard n_c,n_d,n_r gives length 150; complete field evaluation of all normal and quadratic columns gives rank (3,4) at every point of each exact finite algebra. Thus only the exact tangent-zero graph K_infty remains. It is D=32h^3(h^2+1)+3s(16h^2+1)=0 and A=17h^3s+24h^2s^2+5hs+3s^2-3h*e3_1=0, with e4_2 free (a_rank_locus.txt). a_k_probe verifies an exact common linear row from det(J)/R on one pivot pair and excluded binary directions at two K_infty samples. Working on this specific full-graph projection.
+D0: the exact triangular map uses the raw Taylor coefficients and the stage-5 row correction. Scope and partition in theorem.md.
 
-D2: exact h*eta quotient in the 31 rows through F3. Full rank off d=c=0, residue units leave only d=a=c=0 (corner.md). This answers the D2 case inventory. C2a remains open.
+D1: t=1/e5_1, Z=g/t, P=P5/t, K=tT give an integral chart. A1 and the A2 residue guards are units. The A2 residue cover follows from X48 via z=0. Both vertical graphs and F close. On F with R=0, each guard n_c,n_d,n_r leaves 150 verified projection points, all removed by the complete quadratic matrix. The tangent-zero graph is exactly D=A1=0. Its three pivot charts work by the exact divided common linear row and residue binary resultant and coefficient-minor tests. See pole.md for the proof, commands and controls.
 
-D3: price_faces.txt and pricing.md give component measurements. The F end is nonisolated and has no first-divided rank in the incident M60 generator charts.
+D2: the h*eta quotient gives full rank off d=c=0 and targeted residue units leave d=c=a=0. See corner.md. D3: component and transverse-rank measurements in pricing.md.
 
-No cluster requests. Check outstanding local sessions before stopping.
+All local sessions have ended. There are no cluster requests.
+

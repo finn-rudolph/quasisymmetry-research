@@ -1,4 +1,4 @@
-# Last updated 2026-11-27 15:12 by X51
+# Last updated 2026-11-27 15:28 by X51
 """Divided-minor and quadratic pencil samples on the pole tangent-zero graph."""
 from flint import nmod_mpoly_ctx, nmod_mat, nmod_poly
 from a_face import face, NORMAL

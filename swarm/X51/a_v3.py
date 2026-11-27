@@ -1,4 +1,4 @@
-# Last updated 2026-11-27 15:08 by X51
+# Last updated 2026-11-27 15:28 by X51
 """Order-two compatibility on A2's d=3/8 vertical graph."""
 import pickle
 from itertools import combinations

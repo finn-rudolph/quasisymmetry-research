@@ -1,3 +1,4 @@
+Last updated 2026-11-27 15:28 by X51
 basis sha256 c9daebb53b64a33b5f3ae546f44b913205aa79a5879f613d1c6fccdcdd532ae4
 OK; script sha256 4a1300bd18a071c5; Singular 4.4.1 /usr/bin/Singular; 16.5 s; peak 0.07 GB dim 1
 component 1 dim 1 generators 3

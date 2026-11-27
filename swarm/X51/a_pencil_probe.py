@@ -1,4 +1,4 @@
-# Last updated 2026-11-27 15:12 by X51
+# Last updated 2026-11-27 15:28 by X51
 """Direct quadratic compatibility at rational points of the R=0 line support."""
 from flint import nmod_mpoly_ctx, nmod_mat, nmod_poly
 from a_face import face, NORMAL

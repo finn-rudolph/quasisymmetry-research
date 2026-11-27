@@ -1,4 +1,4 @@
-Last updated 2026-11-27 15:13 by X51
+Last updated 2026-11-27 15:28 by X51
 
 # D1. The single \(e_{5,1}\) pole with small \(\kappa_6\)
 
@@ -37,7 +37,7 @@ In A1, \(\bar Z\ne0\) implies \(\overline{C_H^{(1)}}=0\) by the last equation an
 
 ## Transverse tests on the three graphs
 
-For each of the three graphs in the cover, project the exact \(g=0\) graph to the pole equations with \(Z=0\), free \((e_{3,1},e_{4,2})\) and fixed \((h,s,t)\). On the vertical graphs \(h\) is the exact root of \(4h^2+1=0\) lifting the selected residue and is omitted from the horizontal variables. Such a root exists in the complete valuation ring by Hensel, since \(8h\) is a unit. The free graph variables of X48 may be chosen to give the specified \(z=1/t\) for \(t\ne0\), together with \(e_{3,1},e_{4,2}\). On F this uses the unit \(4/(3h^4)\) for \(e_{6,4}\) in \(e_{4,2}\). On the vertical graphs the corresponding three affine coordinate changes have unit determinants, from the exact graph formulae of X48 (`i105_vertical_q_1_p5.txt` and `i105_vertical_q_3_p5.txt`). The derived regular equations therefore vanish at the given graph coordinates for all \(t\), including \(t=0\).
+For each of the three graphs in the cover, project the exact \(g=0\) graph to the pole equations with \(Z=0\), free \((e_{3,1},e_{4,2})\) and fixed \((h,s,t)\). On the vertical graphs \(h\) is the exact root of \(4h^2+1=0\) lifting the selected residue and is omitted from the horizontal variables. Such a root exists in the complete valuation ring by Hensel (Stacks Tag 04GM and Tag 04GF), since \(8h\) is a unit. The free graph variables of X48 may be chosen to give the specified \(z=1/t\) for \(t\ne0\), together with \(e_{3,1},e_{4,2}\). On F this uses the unit \(4/(3h^4)\) for \(e_{6,4}\) in \(e_{4,2}\). On the vertical graphs the corresponding three affine coordinate changes have unit determinants, from the exact graph formulae of X48 (`i105_vertical_q_1_p5.txt` and `i105_vertical_q_3_p5.txt`). The derived regular equations therefore vanish at the given graph coordinates for all \(t\), including \(t=0\).
 
 For a unit normal minor the divided differences with the exact graph reduce to the Jacobian. For the order-two test, choose a normal coordinate \(j\) on which an exact tangent \(v\) has a unit entry. A valued point near the graph and at the same horizontal parameters has normal displacement \(\delta\). If the Jacobian has rank one less than the number of normals then the other columns have a unit left inverse, since \(v_j\) is a unit. Write \(\delta=\lambda v+w\) with \(w_j=0\). The linear equations give \(v(w)\ge 2\min_i v(\delta_i)\), so a nonzero \(\delta\) has \(v(\lambda)=\min_i v(\delta_i)>0\). Divide the Taylor equations by \(\lambda^2\). The residue of the quadratic coefficient along \(\bar v\) must lie in the image of the residue Jacobian. This is X48's order-two comparison in the integral pole coordinates. In particular it remains valid for arbitrarily large \(v(g)/v(p)\).
 
@@ -51,4 +51,65 @@ One can hold \(e_{4,2}\) fixed by adding a tangent along \(e_{6,4}\) to the boun
 - **Vertical \(d=1/8\)** is closed at CLAIM grade. The derivative includes the \(h\)-column and all five normal columns have full rank on both vertical graphs mod 65521 (`a_vertical1.txt`).
 - **Vertical \(d=3/8\)** is closed at CLAIM grade. The exact \(h\)-tangent of X48 has \(g\)-component zero. Substituting the three free vertical coordinates to give \((e_{3,1},e_{4,2},z)\) yields degree zero in \(z\) for the three low tangent entries (`a_v3.py`). Correcting for fixed \(e_{3,1},e_{4,2},z\) leaves those normal entries unchanged because the low normal coordinates of the graph are constant in the three free jet directions. Its \(h\)-component is one, its \(Z\)-component zero. The exact graph and tangent identities check over \(\mathbf Q[H]/(4H^2+1)\) on the pole face. Both augmented normal-minor systems are exact units mod 65521 (`a_v3.txt`).
 
-The remaining part is F with \(\bar R=0\).
+
+
+## F on the rank divisor
+
+Let \(v=(n_c(t),n_d(t),n_r(t),R)\) denote the exact integral tangent of the pole chart, and write \(n_c,n_d,n_r\) for its three low entries at \(t=0\). The normal Jacobian is \(C=[J\mid S_Z]\), and \(Q\) is the quadratic column along \(\bar v\).
+
+On \(\bar R=0\) and at least one \(\bar n_j\ne0\), omit normal column \(j\) and apply the order-two comparison above. A necessary condition is that all four-minors of \([C\mid Q]\) vanish. In this residue chart the minors using \(S_Z,Q\) and two relative columns suffice to obtain a small projection. `a_rank.py` computes a 366-minor projection on \(\bar R=0\). Its exact basis has dimension two. Inverting each of \(n_c,n_d,n_r\) separately gives a finite algebra of length 150 in each case. `a_rank_algebra.py` verifies all source normal forms in the parametrizations. Their degrees are 150 and all 150 points are distinct, in orbits of degrees \(2,6,6,10,63,63\). Re-evaluating the complete matrix in each residue field has ranks \(3,4\) for the three unomitted normal columns and their quadratic augmentation, at every point of all three algebras. Thus every projected point in these opens is eliminated. The residue pencil on the remaining graph uses a different argument.
+
+## The pole tangent-zero graph
+
+The entries at \(t=0\) satisfy exact identities over Q:
+\[
+\begin{aligned}
+ A_1&=17h^3s+24h^2s^2+5hs+3s^2-3he_{3,1},\\
+ D&=32h^3(h^2+1)+3s(16h^2+1),\\
+ n_d&=3h^4 A_1,\qquad n_c|_{A_1=0}=-3h^3sD/4,\\
+ D&\mid n_r|_{A_1=0},\qquad D\mid R|_{A_1=0}.
+\end{aligned}
+\]
+The quotients are \(p\)-integral and \(h,s\) are units. See `a_rank_locus.txt`, including the exact quotient of \(R\). Hence the all-zero tangent locus \(K_\infty\) is exactly \(A_1=D=0\), with \(e_{4,2}\) free. On this graph \(h^2+1,16h^2+1\) are units. Solve \(D=0\) for \(s\) and \(A_1=0\) for \(e_{3,1}\); the residue base is parametrized by \(h,e_{4,2}\) with those two guards and \(h\).
+
+### Exact linear cancellation on the pole chart
+
+Omit \(P_5-t\widehat P\) and the scaled fifth/link row for this test. In the retained normal matrix at the exact graph the three relative columns \(J\) are independent of \(t\), since at \(Z=0\) the only \(g\)-dependence reads \(g=0\). The fourth column \(S_Z\) may depend on \(t\), and the exact identity \(C v=0\) holds for all \(t\). On a two-row and two-column pivot open, for each other row \(i\) form
+\[
+ L_i=\det J_{\{\text{pivot rows},i\}}/R .
+\]
+`a_k_plane.py` checks each division over Q for all three chosen pivot pairs, and the results reduce at 65521. With consistent signs, the vector of four signed three-minors of the three-row matrix \(C\) equals \(L_i v\), by Cramer's rule over the fraction field before specialization. Thus after removing the two pivot columns the entire linear part of row \(i\) is a common two-variable form times \(L_i/\Delta\), up to a common sign, where \(\Delta\) is the two-column pivot. This includes the pivots using \(Z\). It holds at the actual horizontal parameters, so any \(t\)- or base-coordinate drift is included.
+
+The modular rank tests always find some \(L_i\) a unit on each selected pivot chart. Subtracting this row with integral multipliers kills the remaining linear part exactly. For a hypothetical valued point, the two pivot equations express the two corresponding normal increments to first order in the two remaining increments. If the latter both vanish the unit pivot and the smallness of all normal increments force \(Z=0\). Otherwise divide by their smaller scale. The reduction is a nonzero binary direction in the kernel of \(C\). Dividing the linearly cancelled equations by the square of that scale gives the quadratic pencil. `a_k_plane.py` uses the adjugate of \(\Delta\) to compute its two kernel directions and removes the pivot columns and the \(L\) column from the quadratic equations. Unit row rescalings account for the denominators of the \(s\) substitution.
+
+### Coverage and finite tests
+
+The three pivots below cover \(K_\infty\) at 65521 by an exact unit of their common vanishing ideal (`a_k_cover.txt`). Use each on the zero locus of the preceding pivots.
+
+| Pivot rows | Normal columns | Result |
+|---|---|---|
+| \((7,201),(8,130)\) | \(c,d\) | Quotient-column unit and binary projection unit (`a_k_project.txt`). |
+| \((7,201),(9,023)\) | \(e_{4,4},Z\) | Both units with the first pivot zero (`a_k_wall1.txt`). |
+| \((7,201),EC9_1\) | \(e_{4,4},Z\) | Both units with the first two pivots zero (`a_k_wall2.txt`). |
+
+The binary projection imposes pairwise homogeneous Sylvester resultants and selected three-minors of the coefficient rows \((q_{11},q_{12},q_{22})\). Both are necessary for a common projective direction, including a direction at infinity. The units therefore exclude every binary direction. The first direct two-variable-direction presentation returned an infinity unit and a SIGSEGV in its finite-direction run at 1.79 GB. The resultant projection supersedes that unfinished finite solve. The rank-only test has a length-four relative-rank-drop algebra but the augmented two-minor ideal is a unit (`a_k_rank.txt`). This explains why the cover needs pivots with \(Z\).
+
+Together these tests exclude A over a place above 65521, at CLAIM grade through the finite assertions. The argument uses exact identities and Taylor comparisons over the valuation ring.
+
+The cited Stacks statements begin as follows.
+
+- Tag 04GM, “Let $(R, \mathfrak m, \kappa)$ be a complete local ring, see”
+- Tag 04GF, “Let $(R, \mathfrak m, \kappa)$ be a local ring.”
+
+Singular confirms the W2 and P exclusions at (3,7), the vertical tests at s=7 on one root, and the binary projection and pivot-cover units at h=22686. The slice log is `slice_unit.txt`.
+
+## Reproduction
+
+Run each command through `swarm/sw run X51`. The selected runs and their input hashes are recorded in the corresponding text files.
+
+- `swarm/X51/a_residue.py A1 all` and `A2 all`, `A2 w2`, `A2 P`. Use `--at 3 7 --singular` for the slice controls.
+- `swarm/X51/a_f2.py --exact` and `--limit 14 --guard-weight 1`. For the ten-row cross-check use `--line --singular`.
+- `swarm/X51/a_vertical.py 1` and `swarm/X51/a_v3.py`.
+- `swarm/X51/a_rank.py --limit 12` generates the basis input used by `swarm/X51/a_rank_algebra.py 0`, `1`, `2`. The basis file SHA-256 is f68d14c105d760a3197807c31323518a09ba7270001affe9fc7bd8fc18df47f8. `a_rank_locus.py` verifies the exact tangent-zero identities.
+- `swarm/X51/a_k_plane.py --cover` and `--project`, then `--project --pivot 0 4 2 3 --previous 0 1 0 1` and `--project --pivot 0 12 2 3 --previous 0 1 0 1 --previous 0 4 2 3`. The offsets refer to the face rows, with the two stated rows omitted, and the normal order above. The log prints their actual labels.
+
