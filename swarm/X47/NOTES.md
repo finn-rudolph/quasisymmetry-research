@@ -1,6 +1,6 @@
-Last updated 2026-11-27 06:37 by X47
+Last updated 2026-11-27 07:51 by X47
 
-PAUSED for HREG4FLAT and HWALL2. Piece B closes over Q relative to model J. The exact Cramer witness confines every possible piece-A counterexample to D(h,s)=0. The all-parameters assertion is still open. theorem.md records proofs and residuals. All results here await referee review.
+Active on the order-four coefficient ideal and the two wall results. Piece B closes over Q relative to model J. The exact Cramer witness confines every possible piece-A counterexample to D(h,s)=0. The all-parameters assertion is still open. theorem.md records proofs and residuals. All results here await referee review.
 
 ## RESUME HERE
 
@@ -72,3 +72,5 @@ Wall controls and T2 price. Exact z=1/24 and 1/32 slices, with s symbolic, each 
 At order 4 the exact coefficient base has 466 GB elements and 511456 coefficients. Its independent p image agrees with the thin basis at H=0 coefficientwise. All 24 large images have the same leading digest. At 744 bits only 154/1398 probe coefficients reconstruct consistently with both small test primes. Direct Q fibre tests at z=13,17 timed out under 50-second caps. The sign quotient has 341 elements but 575k coefficients and took around 40s per measured prime with these weights, compared with 2.4s on the raw coefficient base. HREG4FLAT is the smallest directly verified route tested so far. The two exact post-reconstruction checks and p equality are required; stable leading shapes alone are not T2. The 17-row h³ direct colon remains shelved.
 
 Both adapted wall chart relative T1 tests at order one return nonzero h (54 and 111 GB elements). Keeping z symbolic except the top coefficient avoids the fixed-z fibre pitfall. Order two at both wall inputs terminated locally on signal 11 near 2 GB. K70 calibration prefers guard four in both. HWALL2 is the targeted relative-order-two request, independent of HREG4FLAT. A successful relative T1 determines the exact T2 problem at the new order (adapted chart modulo h²). See theorem.md and the two calibration logs.
+
+At 07:50 resume, HREG4FLAT ended at 256 primes and 7936 CRT bits, with 1144/1398 probes matching and no candidate or Q verification. HWALL2 wall 24 gives relative_T1=0 at order 2 and dimension 4. Wall 32 gives relative_T1=1 at order 2 and dimension 3. Thus the adapted wall 24 still needs a stronger T1, while wall 32 now needs T2 at order 2. Both use symbolic z in lower h powers. Study small presentations before any extended reconstruction.
