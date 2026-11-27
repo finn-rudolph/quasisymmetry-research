@@ -1,0 +1,63 @@
+cluster_out.py copy of job 30669861 (request X45/DOUBLE), 11-26 23:08 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30669861|X45-double-setup|mit_preemptable|COMPLETED|0:0|00:00:20|00:30:00|2026-11-26T23:03:30|2026-11-26T23:03:50|0|node1632|4|16G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X45/DOUBLE/setup.slurm.out
+30669861.batch|batch||COMPLETED|0:0|00:00:20||2026-11-26T23:03:30|2026-11-26T23:03:50||node1632|4||435132K||
+30669861.extern|extern||COMPLETED|0:0|00:00:20||2026-11-26T23:03:30|2026-11-26T23:03:50||node1632|4||||
+
+== Slurm log setup.slurm.out (5752 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X45/DOUBLE/setup.slurm.out
+host node1632 job 30669861 restart 0 start 2026-11-26T23:03:32-05:00 checkout 368a7478+dirty: set -eu; mkdir -p swarm/X45/scratch ../out/X45/DOUBLE; test -s swarm/X45/scratch/rowsQ.pkl || python -B swarm/X45/rows_q.py; python -B swarm/X45/double.py ../out/X45/DOUBLE KU2nd KP2nd double; for c in KU2ndW2 KP2ndW2 doubleW2; do for gw in 4 16; do python -B -m qslib.msolve reweight ../out/X45/DOUBLE/$c.ms ../out/X45/DOUBLE/${c}g$gw.ms --guards $gw; done; done; cd ../out/X45/DOUBLE && sha256sum -c expected.sha256
+msolve: 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+stage 3 nonzero conditions 0
+stage 4 nonzero conditions 0
+reduce_ff: 11 equations in ['e3_1', 'e3_3', 'e4_2', 'e4_4', 'e5_1', 'ph', 'ps']; terms [109, 397, 1088, 577, 305, 398, 191, 758, 1245, 1089, 1532]; degrees [13, 18, 23, 20, 18, 18, 15, 21, 24, 23, 25]; eliminated 23 (12 constant, 11 unit, 0 parameter pivots) (2.6s)
+KU2ndA1.ms 29aa9cc468732fac0e7570676abd76892f51451202797965bb18eaf58b1e10cf 191700
+KU2ndA2.ms 776f677107a31d83f03bb61063ea10f1ccddc6bd8a9a9e7b2c5b0b2fb181232f 205799
+KU2ndW1.ms b2ec50fe8db5daa3d4bea6792fe36985ec5033742ae91c08498c143c87ff95dc 192185
+KU2ndW2.ms 08e700a9f74aae4371f3935dc83e6cd88cc8e3aaca2e97daa7e4475a01f9fc12 206306
+reduce_ff: 11 equations in ['e3_1', 'e3_3', 'e4_2', 'e4_4', 'ph', 'ps']; terms [78, 22, 924, 434, 258, 242, 142, 398, 1048, 924, 1272]; degrees [12, 8, 22, 19, 17, 17, 14, 19, 23, 22, 24]; eliminated 23 (13 constant, 10 unit, 0 parameter pivots) (2.3s)
+KP2ndA1.ms daf056aa967f4a1700c3bd98343bcf35a8637d81b4566fce15c9c126936f248e 139179
+KP2ndA2.ms c64f5551e2d8dde440701fe6954dd98eafb150b01d5f2acd49abe7f4d6e1627f 149251
+KP2ndW1.ms 6a58ef60bdc595af6e23b42784c4db48d2dcfc21c9c5b20c9609efccd1f855a2 139380
+KP2ndW2.ms bc4990770ab3e3bcde2d26683503c71c78dcfe8601563ee4643456410f3c74d0 149462
+reduce_ff: 14 equations in ['e3_1', 'e3_3', 'e4_2', 'e4_4', 'e5_1', 'e6_2', 'ph', 'ps']; terms [109, 397, 1088, 577, 305, 1092, 398, 191, 2601, 1531, 1245, 2601, 1092, 758]; degrees [13, 18, 23, 20, 18, 23, 18, 15, 28, 25, 24, 28, 23, 21]; eliminated 27 (13 constant, 14 unit, 0 parameter pivots) (7.1s)
+doubleA1.ms 352c9c43b1403aab8ebb0eb108ec866d1dfa760ae06c8d76142a946b8ef20644 360371
+doubleA2.ms f666711f0bdc4a6ccd0ea9c953215f706ecfc8906cfdb271b7764b6aef3f6cb1 387444
+doubleW1.ms 70844c6f87f1096306c023a1dc4d675f929be1188506a6bcb2d76ca53bbbba67 360856
+doubleW2.ms 44888d07122f1b33e64f6f0465e33717022897282b2288c277d6fd8124094a54 387951
+in:  ../out/X45/DOUBLE/KU2ndW2.ms sha256 08e700a9f74aae4371f3935dc83e6cd88cc8e3aaca2e97daa7e4475a01f9fc12
+out: ../out/X45/DOUBLE/KU2ndW2g4.ms sha256 b7987d4d4d0adb28f5ab88072600a42252e70cbeb6f5a73438830c4cc64a300b (13 polynomials, 206352 bytes; lint OK)
+substitution: zg0^1 -> zg0^4 (guard, row 11); zg1^1 -> zg1^4 (guard, row 12)
+a [1], membership and contractions of polynomials free of zg0, zg1 are those of the input; bases, leading ideals and vdim are the weighted ideal's (qslib/README.md, Weighted inputs)
+in:  ../out/X45/DOUBLE/KU2ndW2.ms sha256 08e700a9f74aae4371f3935dc83e6cd88cc8e3aaca2e97daa7e4475a01f9fc12
+out: ../out/X45/DOUBLE/KU2ndW2g16.ms sha256 247de1fd167514f4d86f1d88edbb02aaa013ce34e1b7d12cece055cb68896067 (13 polynomials, 206375 bytes; lint OK)
+substitution: zg0^1 -> zg0^16 (guard, row 11); zg1^1 -> zg1^16 (guard, row 12)
+a [1], membership and contractions of polynomials free of zg0, zg1 are those of the input; bases, leading ideals and vdim are the weighted ideal's (qslib/README.md, Weighted inputs)
+in:  ../out/X45/DOUBLE/KP2ndW2.ms sha256 bc4990770ab3e3bcde2d26683503c71c78dcfe8601563ee4643456410f3c74d0
+out: ../out/X45/DOUBLE/KP2ndW2g4.ms sha256 984a4d07ccf4b9f4b598c98f7de3a3b4ecdc1458409eecac7c2c7dbb1f5763bd (13 polynomials, 149484 bytes; lint OK)
+substitution: zg0^1 -> zg0^4 (guard, row 11); zg1^1 -> zg1^4 (guard, row 12)
+a [1], membership and contractions of polynomials free of zg0, zg1 are those of the input; bases, leading ideals and vdim are the weighted ideal's (qslib/README.md, Weighted inputs)
+in:  ../out/X45/DOUBLE/KP2ndW2.ms sha256 bc4990770ab3e3bcde2d26683503c71c78dcfe8601563ee4643456410f3c74d0
+out: ../out/X45/DOUBLE/KP2ndW2g16.ms sha256 ce7160c2e8ebd39afb8003d421071c57b5384fae9b28cd882925f6d1ba3143ab (13 polynomials, 149495 bytes; lint OK)
+substitution: zg0^1 -> zg0^16 (guard, row 11); zg1^1 -> zg1^16 (guard, row 12)
+a [1], membership and contractions of polynomials free of zg0, zg1 are those of the input; bases, leading ideals and vdim are the weighted ideal's (qslib/README.md, Weighted inputs)
+in:  ../out/X45/DOUBLE/doubleW2.ms sha256 44888d07122f1b33e64f6f0465e33717022897282b2288c277d6fd8124094a54
+out: ../out/X45/DOUBLE/doubleW2g4.ms sha256 bfb344e3294bb46bf84e666065a7593113fe4b7beb4ba86c4bbbd85f96ac4dcf (16 polynomials, 387997 bytes; lint OK)
+substitution: zg0^1 -> zg0^4 (guard, row 14); zg1^1 -> zg1^4 (guard, row 15)
+a [1], membership and contractions of polynomials free of zg0, zg1 are those of the input; bases, leading ideals and vdim are the weighted ideal's (qslib/README.md, Weighted inputs)
+in:  ../out/X45/DOUBLE/doubleW2.ms sha256 44888d07122f1b33e64f6f0465e33717022897282b2288c277d6fd8124094a54
+out: ../out/X45/DOUBLE/doubleW2g16.ms sha256 5638c0d3d4eb6eed8ca0f7262250fc1031ac6ba0c802b34d9e92f47de94ea8cb (16 polynomials, 388020 bytes; lint OK)
+substitution: zg0^1 -> zg0^16 (guard, row 14); zg1^1 -> zg1^16 (guard, row 15)
+a [1], membership and contractions of polynomials free of zg0, zg1 are those of the input; bases, leading ideals and vdim are the weighted ideal's (qslib/README.md, Weighted inputs)
+KU2ndW2.ms: OK
+KU2ndW2g4.ms: OK
+KU2ndW2g16.ms: OK
+KP2ndW2.ms: OK
+KP2ndW2g4.ms: OK
+KP2ndW2g16.ms: OK
+doubleW2.ms: OK
+doubleW2g4.ms: OK
+doubleW2g16.ms: OK
+rc=0 end 2026-11-26T23:03:50-05:00
+
