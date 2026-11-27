@@ -1,0 +1,10 @@
+basis size 646 hash b8e0b8a80703fcf8e04c085c9ae31f5519e7ccf64fda059834920e351282bb76
+variables ('k3v1', 'k3v3', 'k4v4', 'h', 's', 'zg', 'g1')
+FAILED (timeout after 80 s (killed)); script sha256 0056f9c887dcbb1c; Singular 4.4.1 /usr/bin/Singular; 80.0 s; peak 0.21 GB
+Traceback (most recent call last):
+  File "/home/d92/Code/mhd/swarm/X47/edgecolon.py", line 50, in <module>
+    run(parser.parse_args())
+  File "/home/d92/Code/mhd/swarm/X47/edgecolon.py", line 38, in run
+    print('reason', ans.reason, 'tail', ans.stdout[-1200:], flush=True)
+                                        ^^^^^^^^^^
+AttributeError: 'Run' object has no attribute 'stdout'

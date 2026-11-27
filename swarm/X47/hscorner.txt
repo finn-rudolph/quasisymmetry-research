@@ -1,0 +1,24 @@
+original open ('0', '1/2') new rows 77
+open ('0', '1/3') sample 1/4 {'dim': '4', 'size': '2', 'first': 's*g*i0-1', 'z': '4', 'z8': '4', 'other': '-1'}
+ray ('1/3', '1/3') sample 1/3 {'dim': '4', 'size': '2', 'first': 's*g*i0-1', 'z': '4', 'z8': '4', 'other': '-1'}
+open ('1/3', '1/2') sample 2/5 {'dim': '4', 'size': '2', 'first': 's*g*i0-1', 'z': '4', 'z8': '4', 'other': '-1'}
+original ray ('1/2', '1/2') new rows 74
+ray ('1/2', '1/2') sample 1/2 {'dim': '4', 'size': '2', 'first': 's*g*i0-1', 'z': '4', 'z8': '4', 'other': '-1'}
+original open ('1/2', '1') new rows 99
+open ('1/2', '2/3') sample 3/5 {'dim': '4', 'size': '2', 'first': 's*g*i0-1', 'z': '4', 'z8': '4', 'other': '-1'}
+ray ('2/3', '2/3') sample 2/3 {'dim': '4', 'size': '2', 'first': 's*g*i0-1', 'z': '4', 'z8': '4', 'other': '-1'}
+open ('2/3', '1') sample 3/4 {'dim': '4', 'size': '2', 'first': 's*g*i0-1', 'z': '4', 'z8': '4', 'other': '-1'}
+original ray ('1', '1') new rows 73
+ray ('1', '1') sample 1 {'dim': '4', 'size': '2', 'first': 's*g*i0-1', 'z': '4', 'z8': '4', 'other': '-1'}
+original open ('1', '3') new rows 111
+open ('1', '2') sample 3/2 {'dim': '4', 'size': '2', 'first': 's*g*i0-1', 'z': '4', 'z8': '4', 'other': '-1'}
+ray ('2', '2') sample 2 {'dim': '4', 'size': '2', 'first': 's*g*i0-1', 'z': '4', 'z8': '4', 'other': '-1'}
+open ('2', '3') sample 5/2 {'dim': '4', 'size': '2', 'first': 's*g*i0-1', 'z': '4', 'z8': '4', 'other': '-1'}
+original ray ('3', '3') new rows 107
+ray ('3', '3') sample 3 {'dim': '4', 'size': '2', 'first': 's*g*i0-1', 'z': '4', 'z8': '4', 'other': '-1'}
+original open ('3', 'None') new rows 109
+open ('3', '4') sample 7/2 {'dim': '4', 'size': '2', 'first': 's*g*i0-1', 'z': '4', 'z8': '4', 'other': '-1'}
+ray ('4', '4') sample 4 {'dim': '4', 'size': '2', 'first': 's*g*i0-1', 'z': '4', 'z8': '4', 'other': '-1'}
+open ('4', '5') sample 9/2 {'dim': '4', 'size': '2', 'first': 's*g*i0-1', 'z': '4', 'z8': '4', 'other': '-1'}
+ray ('5', '5') sample 5 {'dim': '4', 'size': '2', 'first': 's*g*i0-1', 'z': '4', 'z8': '4', 'other': '-1'}
+open ('5', 'None') sample 6 {'dim': '4', 'size': '2', 'first': 's*g*i0-1', 'z': '4', 'z8': '4', 'other': '-1'}
