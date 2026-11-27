@@ -1,0 +1,48 @@
+cluster_out.py copy of job 30695031 (request X47/HWALL2), 11-27 07:50 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30695031|X47-hwall2|mit_preemptable|COMPLETED|0:0|00:21:37|02:30:00|2026-11-27T06:38:42|2026-11-27T07:00:19|0|node1392|8|32G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X47/HWALL2/hwall2.slurm.out
+30695031.batch|batch||COMPLETED|0:0|00:21:37||2026-11-27T06:38:42|2026-11-27T07:00:19||node1392|8||28216608K||
+30695031.extern|extern||COMPLETED|0:0|00:21:37||2026-11-27T06:38:42|2026-11-27T07:00:19||node1392|8||||
+
+== Slurm log hwall2.slurm.out (3848 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X47/HWALL2/hwall2.slurm.out
+host node1392 job 30695031 restart 0 start 2026-11-27T06:38:45-05:00 checkout e8ec0504+dirty: set -e; folder=../out/X47/HWALL2; python -B swarm/M107/prior/coreq107.py --out $folder/coreq.pkl; python -B swarm/X47/hcflat_prepare.py $folder/coreq.pkl $folder --walls; sha256sum $folder/first_normal.pkl; python -B swarm/X47/hcwall_thin.py $folder/first_normal.pkl $folder/wall --depth 2 --threads 8 --seconds 2800 --gb 28
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+raw over Q: 76 eqs, 43725 terms, 9 s, RSS 91 MB
+core over Q: 17 rows, guards ['g1', 'h', 's'], 43 s, RSS 122 MB
+pivots: [('k8v0', '70/7373*s'), ('k8v6', '60/32971*h'), ('k7v0', '280/3177*s'), ('k7v1', '-35/57186*s*g1'), ('k7v2', '-8/4025*h'), ('k7v5', '240/463*h'), ('k6v0', '-20/101*s'), ('k6v1', '-6/221*h'), ('k6v2', '-5/9446*h*s*g1'), ('k6v5', '-16/297*h'), ('k5v0', '-120/223*s'), ('k5v1', '-5/446*s*g1'), ('k5v2', '-1/49*h'), ('k5v4', '4/3*h'), ('k4v0', '3/2*s'), ('k4v1', '-12/29*h'), ('k4v2', '1/50*h*s*g1'), ('k3v0', '3*h')]
+heights: numerators <= 36 bits, denominators <= 47 bits
+lcm of denominators: 72 bits; primes < 10^6 dividing it: [2, 3, 5, 7, 13, 37, 151]; cofactor none
+row  0:    611 terms, max numerator 16 bits
+row  1:   4565 terms, max numerator 25 bits
+row  2:   4565 terms, max numerator 25 bits
+row  3:   4565 terms, max numerator 26 bits
+row  4:   1585 terms, max numerator 19 bits
+row  5:    384 terms, max numerator 14 bits
+row  6:    384 terms, max numerator 16 bits
+row  7:    170 terms, max numerator 11 bits
+row  8:  13587 terms, max numerator 36 bits
+row  9:  13587 terms, max numerator 36 bits
+row 10:   6200 terms, max numerator 31 bits
+row 11:   6200 terms, max numerator 31 bits
+row 12:   4564 terms, max numerator 27 bits
+row 13:   1895 terms, max numerator 23 bits
+row 14:   1895 terms, max numerator 22 bits
+row 15:    664 terms, max numerator 21 bits
+row 16:    664 terms, max numerator 20 bits
+done 44 s
+boundary generator (1/18432, [(24*z - 1, 1), (768*z^3*s + 64*z*s^2*g - 256*z*w*s + 16*z^2*g - 2*s^2*g + 3*s*g^2 + 8*w*s - 2*z*g, 1)]) coefficient of row 7 (-144, [(z, 1), (s, 3)])
+F2 hash f5ee9286f36ef4cae21fde179d2be859a5d690bcbeb29c16f774fdfa97726d31 terms 102 degree (1, 9, 6, 4) x-coefficient factors (1/2717908992, [(z, 1), (8*z - 1, 1), (55296*z^2*s^4 + 65536*z^3*s^2 - 3456*z*s^4 + 1152*z*s^3*a + 10240*z^4 - 4992*z^2*s^2 + 48*s^4 + 2304*z^2*s*a - 64*s^3*a - 1536*z^3 + 80*z*s^2 - 136*z*s*a + 32*z^2 + s*a, 1), (32*z - 1, 2)])
+pivot E multiplier (unit) (-243/3328, [(32*z - 1, 4), (24*z - 1, 5), (z, 6), (s, 26)])
+order-3 residual generators 11 lengths [102, 354, 448, 449, 399, 442, 399, 248, 248, 188, 188]
+exact coefficient input sha256 7a23946dd06a45f15b47cae06beeb2ff4048c34c3e292a4f22acb63c484efeb3
+d46f951a89b0605c12ef34ad732c45bf9f109cadd686051bc83a355bfff7fc73  ../out/X47/HWALL2/first_normal.pkl
+wall 24 target 2 rows 20 sizes [130, 402, 999, 999, 1000, 755, 261, 261, 1310, 1310, 1059, 1059, 1000, 525, 525, 331, 331, 2, 1, 2] input 600b63ca1c0c9420bd6761fc3164d7b97fd6646ebbe2252c9a44ce6397fc1f26
+24 BASIS (g2, 519 elements); input sha256 600b63ca1c0c9420; msolve 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve; 709.8 s; peak 26.80 GB
+24 OK; script sha256 8eb1373f1677827d; Singular 4.4.1 ~/.conda/envs/qs/bin/Singular; 17.6 s; peak 0.71 GB {'relative_T1': '0', 'dim': '4'}
+wall 32 target 2 rows 20 sizes [61, 453, 1030, 1030, 1032, 742, 250, 250, 1425, 1425, 1120, 1120, 1032, 516, 516, 335, 335, 4, 1, 2] input 01645226c784f311e54b3fdb0f4f395246d3470514983acc37acc70096204a3e
+32 BASIS (g2, 536 elements); input sha256 01645226c784f311; msolve 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve; 506.8 s; peak 12.63 GB
+32 OK; script sha256 cef26afe5d544da1; Singular 4.4.1 ~/.conda/envs/qs/bin/Singular; 5.9 s; peak 0.71 GB {'relative_T1': '1', 'dim': '3'}
+rc=0 end 2026-11-27T07:00:19-05:00
+
