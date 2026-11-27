@@ -1,4 +1,4 @@
-Last updated 2026-11-27 10:42 by X48
+Last updated 2026-11-27 11:00 by X48
 
 # X48 cluster requests
 
@@ -108,3 +108,21 @@ qslib/cluster/gen_solve.sh -j 16 -t 10200 -G g1 -l 44 -m 300 -- ../out/X48/Z2A1S
 ~~~
 
 A unit excludes every residue on the original wall. A non-unit needs exact confirmation. Lift any candidate from $u=h^2$ and check the full augmented matrix before drawing a compatibility conclusion. An unfinished run leaves the wall unanswered. Return the input hash, solver answer, memory, times and terminal F4 data.
+
+## Z2A1ALG
+
+Priority 2. Obtain the coefficients of the exact reduced basis of Z2A1SQ for a finite-algebra compatibility test. Job 30713663 confirmed the 148-element leading ideal at 65521 in 186 seconds and 10.2 GB. Its leading-monomial file is identical to the provisional file. The confirmed weighted length is 81,152 and the unweighted length is 317. The leading ideal gives the length, while the reduced coefficients are needed for normal forms of the omitted minors. See a1.md for the compatibility test, including the two pivots covering $L=0$.
+
+Use the same g16 input, SHA-256 70928b8ea14be13d9e8df0281395e42d8a94f9dd8098d9dc1dcdc35448e6465c. Other variable weights are 1 as in Z2A1SQ, with the 1/4/16 line table there. Request 16 cores, 96 GiB and 50 minutes. The reduced-basis and output cost above the 186-second leading-ideal calculation is unmeasured. Preserve the output in scratch on the workstation after copying it and report the output SHA-256, basis size, timing, memory and F4 tail.
+
+From the repository root reuse the exact input, or regenerate it as under Z2A1SQ. Use a distinct output filename so the previous g1 result remains available.
+
+~~~bash
+set -eu
+mkdir -p ../out/X48/Z2A1ALG
+cp ../out/X48/Z2A1SQ/Z2A1SQ_g16.ms ../out/X48/Z2A1ALG/Z2A1ALG_g16.ms
+(cd ../out/X48/Z2A1ALG && printf '%s  %s\n' 70928b8ea14be13d9e8df0281395e42d8a94f9dd8098d9dc1dcdc35448e6465c Z2A1ALG_g16.ms | sha256sum -c -)
+qslib/cluster/gen_solve.sh -j 16 -t 2700 -G g2 -l 2 -m 300 -- ../out/X48/Z2A1ALG/Z2A1ALG_g16.ms
+~~~
+
+On an exact reduced non-unit, contract the guard exponents by 16 and compare the leading ideal with 30713663. Reduce the alternate augmented minors in the resulting 317-dimensional algebra. An exact unit would conflict with the leading-ideal result and require an input and solver audit. An unfinished reduced-basis run leaves the support classification open. The smaller independent compatibility test on the curve $L=0$ would then be a candidate.
