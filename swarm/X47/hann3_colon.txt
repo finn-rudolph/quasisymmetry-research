@@ -1,0 +1,2 @@
+basis size 565 hash 64a9f1adf0098099ab4cbda38e568b7ca133721800e7051f871226bb2e2dc86e
+variables ('x', 'w', 'a', 's', 'z', 'iv', 'h')

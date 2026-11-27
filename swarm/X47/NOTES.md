@@ -1,4 +1,4 @@
-Last updated 2026-11-27 03:53 by X47
+Last updated 2026-11-27 03:54 by X47
 
 Active on local HANN3. Piece B is closed exactly relative to model J. Every putative piece-A counterexample lies over the nonzero Cramer determinant D(h,s). The all-parameters assertion is open. All results are unrefereed. theorem.md gives proofs, scope and hashes.
 
@@ -56,3 +56,5 @@ Follow-up controls: hreggen.txt, hregloc.txt record exact E and the two x-pivot 
 All local runs are finished. HANN3 is the outstanding basis-dependent request. No result.md on this pause.
 
 At the 03:53 resume the orchestrator provided the read-only HSTRICT3 basis in scratch/HSTRICT3 and authorized sequential local tests with up to 6 GB. Input hash 776ebba164ca5b7711d4cfa415716e1eb609295ee354c1ae703d14d5abbd8812 matches the cluster input. Run the three probes and pure-row test first, then the full colon.
+
+The HANN3 local probes succeeded in Singular in 12.8 s (0.82 GB). The copied .ms.out file SHA256 is 83569efe4b38ddf7344bb172aa55fbbf523fca4ef3c85144e59eddc8269ad4c0, and the normalized 565-element basis has the recorded HSTRICT3 hash 64a9f1adf0098099ab4cbda38e568b7ca133721800e7051f871226bb2e2dc86e. The literal remainder is h^3. Neither 24z-1, 32z-1 nor their product annihilates that class. The pure multiples of h^3 in the basis supply a dimension-4 subideal of the colon with six standard generators. Its script output is scratch/h3_pure.sing SHA256 61d12c061dec6a81664b4386858d62a5be01a02c46d38ca6413b11f0722adc86. These probes do not tell whether higher powers of the z-factors annihilate the class. Full colon running separately to hann3_colon.txt under SW_MEM_GB=6 SW_TIMEOUT=1500, child timeout 1200s and RSS guard 5.5 GB.
