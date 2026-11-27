@@ -1,0 +1,5 @@
+Last updated 2026-11-27 12:30 by X49
+
+OK; script sha256 3656fe3eb9cd8a68; Singular 4.4.1 /usr/bin/Singular; 25.2 s; peak 0.08 GB {'dimension': '0', 'length': '1134', 'inputNF': '0', 'lexSize': '5'}
+h degree 1134 distinct roots 1134 factor degrees and multiplicities [(2, 1), (2, 1), (2, 1), (23, 1), (23, 1), (44, 1), (44, 1), (70, 1), (70, 1), (100, 1), (189, 1), (189, 1), (376, 1)]
+lex sha256 4be3f3a6ebf647cbb87ae337ab7e8f6929f6eecb350fc10965c590a2322019f1

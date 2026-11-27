@@ -1,0 +1,8 @@
+Last updated 2026-11-27 12:30 by X49
+
+Raw cache SHA-256 d38c6313d9757b87d397920bf98d892ff77ded88e2b71b7f17fe90c71afb1c3c
+Unit normal pivots {'k3v3': 4, 'k4v1': 6, 'k3v0': -21/5*g1, 'k3v1': -3/5*g1, 'k5v2': 8, 'k5v4': -1/5*g1, 'k4v2': 6/7*g1^2, 'k6v1': 160/17*g1, 'k6v5': -64/11*g1^2, 'k5v1': -240/137*g1^3, 'k7v5': 640/201*g1, 'k7v2': -128/603*g1, 'k6v2': 320/1139*g1^4, 'k8v6': 640/1407*g1^2, 'k7v1': 4480/20703*g1^5} remaining ['s', 'k4v4']
+Rank-drop minors 369 shortest 10
+Rank drop OK; script sha256 090a9df68582cecb; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.18 GB {'basis': '1'}
+s=0 unit pivots {'k3v3': 4, 'k4v1': 1, 'k3v0': g1, 'k3v1': g1, 'k4v2': g1, 'k5v4': 4/5*g1, 'k5v2': 2/15, 'k6v5': 4/15*g1^2, 'k6v1': -4/9*g1, 'k5v1': -4/37*g1^3, 'k7v5': -8/27*g1, 'k7v2': 8/405*g1, 'k6v2': -4/153*g1^4, 'k8v6': -8/189*g1^2, 'k7v1': -56/2781*g1^5} remaining ['k4v4']
+s=0 order-two remainders 1 shortest: ['(-896/27, [(k8v1, 1), (g1, 5)])']

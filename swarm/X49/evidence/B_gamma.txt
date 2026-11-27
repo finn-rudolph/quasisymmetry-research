@@ -1,0 +1,20 @@
+Last updated 2026-11-27 12:30 by X49
+
+Chart 7 1 quadratic rows [(0, 5), (0, 6), (0, 15), (0, 16), (5, 15), (5, 16), (6, 15), (6, 16), (15, 16)] leading degrees [2, 3]
+Pivot 7 1 degree 20 binary forms [(28, (20, 2, 2, 0)), (28, (20, 2, 2, 0)), (37, (26, 2, 2, 0)), (37, (26, 2, 2, 0)), (28, (20, 2, 2, 0)), (28, (20, 2, 2, 0)), (28, (20, 2, 2, 0)), (28, (20, 2, 2, 0)), (37, (26, 2, 2, 0))]
+Common binary factor [('h^2 + 29078*h + 49193', 1), ('h^2 + 36443*h + 49193', 1)]
+Removed common guarded base factors x^4 + 51286*x^2 + 64156
+u OK; script sha256 660f072525ad9f7a; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.09 GB {'dim': '0', 'size': '16', 'h_projection': 'h^36+23034*h^34-27818*h^32-17630*h^30+5327*h^28-7770*h^26-26227*h^24-30984*h^22+5239*h^20-19986*h^18-10504*h^16+29665*h^14-6633*h^12-16531*h^10-9703*h^8-31885*h^6+12175*h^4+3721*h^2+32479', 'length': '36', 'short': 'h*v^3-5029*v^4-27721*h^3*iv-7069*h^2*v*iv-26063*h*v^2*iv+29653*v^3*iv-7337*h^2*iv^2+3750*h*v*iv^2+19078*v^2*iv^2+10923*h*iv^3-3733*v*iv^3-1275*iv^4-22108*h^2-27791*h*v-5493*v^2+12382*h*iv-5895*v*iv-1654*iv^2-11256'}
+modular F4 control 5dee4dfaf848d4110e289fef96f78f9a86f8b03c9180427c4f1a730d6f72cbd3 BASIS (g2, 16 elements); input sha256 5dee4dfaf848d411; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.09 GB
+v OK; script sha256 a086a6d047f25471; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.09 GB {'dim': '0', 'size': '16', 'h_projection': 'h^36+23034*h^34-27818*h^32-17630*h^30+5327*h^28-7770*h^26-26227*h^24-30984*h^22+5239*h^20-19986*h^18-10504*h^16+29665*h^14-6633*h^12-16531*h^10-9703*h^8-31885*h^6+12175*h^4+3721*h^2+32479', 'length': '36', 'short': 'h*u^3+18309*u^4-2570*h^3*iv+16527*h^2*u*iv+6214*h*u^2*iv-17994*u^3*iv+29775*h^2*iv^2-10372*h*u*iv^2-3722*u^2*iv^2-7546*h*iv^3+4559*u*iv^3-11540*iv^4-8697*h^2-17789*h*u+26232*u^2-17693*h*iv-9397*u*iv+24495*iv^2-2512'}
+modular F4 control 68f030d6386e17cbf6b26c91ba105a369ed1d407774c67b006e0c85ccad60628 BASIS (g2, 16 elements); input sha256 68f030d6386e17cb; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.09 GB
+First-pivot wall factors (44161, [(x + 220, 1), (x + 65301, 1), (x + 10306, 2), (x + 55215, 2), (x^2 + 13159, 1), (x^2 + 19601, 1), (x^2 + 61285, 1), (x^2 + 6998*x + 2955, 1), (x^2 + 58523*x + 2955, 1), (x^4 + 41783*x^2 + 12359, 1)])
+Chart 0 1 quadratic rows [(5, 6), (5, 7), (5, 15), (5, 16), (6, 7), (6, 15), (6, 16), (7, 15), (7, 16), (15, 16)] leading degrees [2, 3]
+Pivot 0 1 degree 32 binary forms [(34, (24, 2, 2, 0)), (34, (24, 2, 2, 0)), (39, (28, 2, 2, 0)), (39, (28, 2, 2, 0)), (34, (24, 2, 2, 0)), (43, (30, 2, 2, 0)), (43, (30, 2, 2, 0)), (43, (30, 2, 2, 0)), (43, (30, 2, 2, 0)), (45, (32, 2, 2, 0))]
+Common binary factor [('h^2 + 13159', 1), ('h^2 + 19601', 1), ('h^2 + 29078*h + 49193', 1), ('h^2 + 36443*h + 49193', 1)]
+Removed common guarded base factors x^8 + 18525*x^6 + 11895*x^4 + 32730*x^2 + 34936
+u OK; script sha256 11afec4bb95d2cbc; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.11 GB {'dim': '-1', 'size': '1', 'h_projection': '1', 'length': '0', 'short': '1'}
+modular F4 control 8e5371161d3804e41f26579e0ec741c19ef63ef352ddf07228cfee0efdfef85e UNIT (g2, 1 elements); input sha256 8e5371161d3804e4; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.11 GB
+v OK; script sha256 c7ceb0bc6078191d; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.11 GB {'dim': '-1', 'size': '1', 'h_projection': '1', 'length': '0', 'short': '1'}
+modular F4 control 07e33aec4289738e3443094dfffd4bf7ae36a08fef229690c2e1b796e7b4814c UNIT (g2, 1 elements); input sha256 07e33aec4289738e; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.11 GB
+Common pivot-wall support x^4 + 57331*x^2 + 61170

@@ -1,0 +1,4 @@
+Last updated 2026-11-27 12:30 by X49
+
+Raw cache SHA-256 d38c6313d9757b87d397920bf98d892ff77ded88e2b71b7f17fe90c71afb1c3c
+face 65521 OK; script sha256 2623d06b5497260d; Singular 4.4.1 /usr/bin/Singular; 1.2 s; peak 0.18 GB {'len': '17', 'faceEqualsL': '0'}

@@ -1,0 +1,5 @@
+Last updated 2026-11-27 12:30 by X49
+
+Contracted Kummer basis length 316
+ZUNIT-full ada00d4b03e235162683afe8ce883f685ab40dc2971b94fe0e4af1aa850279e0 BASIS (g2, 424 elements); input sha256 ada00d4b03e23516; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 7.3 s; peak 2.03 GB
+nonunit basis count 424

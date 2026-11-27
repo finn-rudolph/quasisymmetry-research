@@ -1,0 +1,16 @@
+Last updated 2026-11-27 12:30 by X49
+
+Raw cache SHA-256 d38c6313d9757b87d397920bf98d892ff77ded88e2b71b7f17fe90c71afb1c3c
+level 4, z = 0 short minors [(2, 9, 16/3), (2, 16, -16/3), (2, 24, -32/15), (2, 42, 32/105)]
+level 4, z = 1/8 short minors [(2, 9, -16), (2, 16, 16), (2, 24, 32/5), (2, 42, -32/35)]
+level-4 columns absent ['k4v2']
+level 4 z 0 active ['k4v0', 'k4v4'] unit pivots {'k4v0': 8, 'k4v4': 1} remaining ['k4v1', 'k4v2'] residue zero cols ['k4v1', 'k4v2']
+level 4 z 1/8 active ['k4v0', 'k4v4'] unit pivots {'k4v0': 8, 'k4v4': 1} remaining ['k4v1', 'k4v2'] residue zero cols ['k4v1', 'k4v2']
+level 5 z 0 active ['k5v0', 'k5v4'] unit pivots {'k5v0': -80, 'k5v4': 1} remaining ['k5v1', 'k5v2'] residue zero cols ['k5v1', 'k5v2']
+level 5 z 1/8 active ['k5v0', 'k5v4'] unit pivots {'k5v0': -80, 'k5v4': 1} remaining ['k5v1', 'k5v2'] residue zero cols ['k5v1', 'k5v2']
+level 6 z 0 active ['k6v0', 'k6v5'] unit pivots {'k6v0': -16, 'k6v5': 1} remaining ['k6v1', 'k6v2'] residue zero cols ['k6v1', 'k6v2']
+level 6 z 1/8 active ['k6v0', 'k6v5'] unit pivots {'k6v0': -16, 'k6v5': 1} remaining ['k6v1', 'k6v2'] residue zero cols ['k6v1', 'k6v2']
+level 7 z 0 active ['k7v0', 'k7v5'] unit pivots {'k7v0': 168, 'k7v5': 1} remaining ['k7v1', 'k7v2'] residue zero cols ['k7v1', 'k7v2']
+level 7 z 1/8 active ['k7v0', 'k7v5'] unit pivots {'k7v0': 168, 'k7v5': 1} remaining ['k7v1', 'k7v2'] residue zero cols ['k7v1', 'k7v2']
+first pole level 4 depth 4 rows 13 guard u*g1 OK; script sha256 85fefbf3a616d625; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.18 GB {'dimension': '6', 'size': '9'}
+first pole level 4 depth 5 rows 31 guard u*g1 OK; script sha256 e67c10cc3d593918; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.18 GB {'dimension': '-1', 'size': '1'}

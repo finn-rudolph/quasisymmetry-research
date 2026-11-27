@@ -1,0 +1,19 @@
+Last updated 2026-11-27 12:30 by X49
+
+Raw cache SHA-256 d38c6313d9757b87d397920bf98d892ff77ded88e2b71b7f17fe90c71afb1c3c
+beta 4/7*h^2 + 12/7*h*s - 8/7*k3v3 + 1/14
+highest row 52 Y coefficient 24 T coefficient 192/7*h + 384/7*s
+highest row 53 Y coefficient -336 T coefficient -192*h - 384*s
+highest row 54 Y coefficient 0 T coefficient -96
+highest row 56 Y coefficient 280 T coefficient 0
+highest row 57 Y coefficient 0 T coefficient 160
+highest row 67 Y coefficient -24 T coefficient -192/7*h - 384/7*s
+highest row 68 Y coefficient 336 T coefficient 192*h + 384*s
+highest row 69 Y coefficient 0 T coefficient 96
+highest row 71 Y coefficient -280 T coefficient 0
+highest row 72 Y coefficient 0 T coefficient -160
+Explicit graph residual support []
+Highest quotient face OK; script sha256 884a1d205fbf2065; Singular 4.4.1 /usr/bin/Singular; 1.2 s; peak 0.18 GB {'equalsSheet': '0', 'dim': '5', 'basis': 'k8v6,k8v0,k7v5,k7v2,k7v1,k6v5,k6v2,k6v1,k5v4,k5v2,k5v1,k4v4,k4v2,k4v1,k3v3,k3v1,g1+12*k3v0,k3v0*ig-5460'}
+Unit quotient pivots {'k3v3': 4, 'k4v1': 6, 'k3v0': -21/5*g1, 'k3v1': -3/5*g1, 'k5v2': 8, 'k5v4': -1/5*g1, 'k4v2': 6/7*g1^2, 'k6v1': 160/17*g1, 'k6v5': -64/11*g1^2, 'k5v1': -240/137*g1^3, 'k7v5': 640/201*g1, 'k7v2': -128/603*g1, 'k6v2': 320/1139*g1^4, 'k8v0': 1280/201*g1^2, 'k8v6': 2560/201*g1^5, 'k7v1': -7168/15133*g1^5} remaining ['s', 'k4v4']
+Highest quotient Jacobian OK; script sha256 3746d4db7e6f0547; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.18 GB {'dim': '-1', 'basis': '1'}
+Highest quotient rank F4 control a5cdef4498d1769b55cedfb6a0da14b1d864b4b7ca6795ec16c989cc7f765127 UNIT (g2, 1 elements); input sha256 a5cdef4498d1769b; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.18 GB

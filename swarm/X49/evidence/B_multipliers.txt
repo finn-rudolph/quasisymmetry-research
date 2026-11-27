@@ -1,0 +1,8 @@
+Last updated 2026-11-27 12:30 by X49
+
+residue degree-eight ring; factors (1, [(x^2 + 13159, 1), (x^2 + 19601, 1), (x^2 + 29078*x + 49193, 1), (x^2 + 36443*x + 49193, 1)])
+Chart 0 1 quadratic rows [(5, 6), (5, 7), (5, 15), (5, 16), (6, 7), (6, 15), (6, 16), (7, 15), (7, 16), (15, 16)] leading degrees [2, 3]
+active forms 10
+Z OK; script sha256 d2cbee4484c0be85; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.09 GB {'dim': '1', 'size': '16', 'length': '-1', 'projection': 'h^8+18525*h^6+11895*h^4+32730*h^2-30585'}
+W OK; script sha256 8c4e5a8cac87f4b1; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.09 GB {'dim': '1', 'size': '16', 'length': '-1', 'projection': 'h^8+18525*h^6+11895*h^4+32730*h^2-30585'}
+G OK; script sha256 82337510cefab0b1; Singular 4.4.1 /usr/bin/Singular; 0.0 s; peak 0.09 GB {'dim': '1', 'size': '10', 'length': '-1', 'projection': 'h^8+18525*h^6+11895*h^4+32730*h^2-30585'}

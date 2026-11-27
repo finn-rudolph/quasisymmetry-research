@@ -1,0 +1,5 @@
+Last updated 2026-11-27 12:30 by X49
+
+greduce 316 dimension 1 maximal-size independent variables [['s'], ['iv']]
+ZUNIT-offQ 301 dimension 0 maximal-size independent variables [[]]
+ZUNIT-full 424 dimension 2 maximal-size independent variables [['x', 's'], ['x', 'iv']]

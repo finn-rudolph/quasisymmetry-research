@@ -1,0 +1,4 @@
+Last updated 2026-11-27 12:30 by X49
+
+Projected off Q 488df0e54219aa68e4e94e2334804c21aaa7329a59395822b8f49581e655deda BASIS (g2, 301 elements); input sha256 488df0e54219aa68; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 3.4 s; peak 0.39 GB
+Nonunit leading ideal ('z^2*h^1*s^1*iv^12', 'h^4*iv^12', 'z^2*h^2*iv^12', 'z^4*iv^12', 'Y^4*s^4*iv^8', 'Y^4*h^1*s^3*iv^8', 'Y^4*h^2*s^2*iv^8', 'z^6*s^2*iv^8')

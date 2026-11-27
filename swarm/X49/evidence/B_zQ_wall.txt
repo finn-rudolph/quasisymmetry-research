@@ -1,0 +1,5 @@
+Last updated 2026-11-27 12:30 by X49
+
+Q=0 on w-pivot wall; row sizes [77, 185, 185, 185, 83, 59, 59, 36, 344, 344, 208, 208, 185, 111, 111, 81, 81, 8, 3]
+00502b1e003baa04a7e0953c5278743b341d54aad1f4c68cca0089c82e430d85 BASIS (g2, 17 elements); input sha256 00502b1e003baa04; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.08 GB
+OK; script sha256 560243e4e4f1a963; Singular 4.4.1 /usr/bin/Singular; 0.1 s; peak 0.08 GB {'dim': '0', 'size': '17', 'length': '16', 'short': 'w^2+23281*h^2-30628*h*s-22608*s^2-20286*h*iv+18491*s*iv+16791*iv^2+27363*w+16791', 'h_projection': 'h^16-4063*h^14-17350*h^12+10413*h^10-2049*h^8+26094*h^6-7051*h^4-21720*h^2-2083'}
