@@ -1,4 +1,4 @@
-# Last updated 2026-11-27 06:04 by X43
+# Last updated 2026-11-27 06:07 by X43
 """Bound the new Bn residual by evaluating one relative conormal minor on the thin graph."""
 import itertools
 import sys
@@ -78,6 +78,7 @@ inp=msolve.parse_input(thick.read_text())
 assert inp.report.ok and inp.char==p
 V=list(inp.variables); indices={v:V.index(v) for v in V}
 row_jets=jets+['mp','n']
+columns=row_jets+['h0','g0']
 target=jets+['h0','g0']
 D=nmod_mpoly_ctx.get(target,p)
 jac=[]
@@ -85,7 +86,7 @@ for row in inp.polys:
     if any(e[indices['zg']] for e in row) or all(e[indices['n']]>=2 for e in row):
         continue
     entries=[]
-    for col in row_jets:
+    for col in columns:
         dd={}
         for e,value in row.items():
             power=e[indices[col]]
@@ -99,7 +100,7 @@ assert len(jac)==23
 point_h,point_g=2163,6
 coords=[int(num[v](point_h,point_g))*pow(int(den[v](point_h,point_g)),-1,p)%p for v in jets]
 point=coords+[point_h,point_g]
-values=[[int(f(*point)) for f in row] for row in jac]
+values=[[int(f(*point)) for f in row[:5]] for row in jac]
 chosen=next(combo for combo in itertools.combinations(range(23),5)
             if nmod_mat([values[i] for i in combo],p).det())
 print('THICK',digest(thick),'RELATIVE_MINOR_ROWS',chosen,'SAMPLE_JETS',coords,flush=True)
@@ -119,7 +120,7 @@ def substitute(row):
         result.append(value)
     return result
 
-M=[substitute(jac[i]) for i in chosen]
+M=[substitute(jac[i][:5]) for i in chosen]
 
 def det(m):
     # Five columns, fraction-free, and remove the zero branches from expansion.
@@ -205,7 +206,50 @@ for factor,multiplicity in kept:
             value+=term
         return value
     matrix=[[at_point(f) for f in row] for row in jac]
-    ranks=rank([row[:4] for row in matrix],field),rank(matrix,field)
+    relative=(rank([row[:4] for row in matrix],field),rank([row[:5] for row in matrix],field))
+    absolute=(rank([row[:4]+row[5:] for row in matrix],field),rank(matrix,field))
+    ranks=relative+absolute
     profiles[ranks]+=factor.degree()
     print('FIBRE',factor.degree(),'RANKS',ranks,flush=True)
 print('GEOMETRIC_COUNTS',dict(sorted(profiles.items())),flush=True)
+
+if '--pivot-fibres' not in sys.argv[4:]:
+    sys.exit(0)
+code=f'ring r={p},({",".join(native.variables)}),(dp(4),dp(2));ideal J={",".join(old.basis)};attrib(J,"isSB",1);'
+code+=f'ideal A=quotient(J,ideal({piv}));print("REGULAR "+string(size(reduce(A,J))==0));'
+test=singular.run(code,timeout=90,max_rss_gb=2)
+print('PIVOT_TORSION',test.ok,test.reason,round(test.seconds,2),extract(test,'REGULAR '),flush=True)
+if not test.ok:
+    print(test.output[-320:])
+profiles={}
+for factor,_ in piv_factors:
+    degree=factor.degree()
+    if degree==1:
+        value=-int(factor[0])*pow(int(factor[1]),-1,p)%p
+        if value==0:
+            continue
+        head=f'ring r={p},({",".join(variables)}),dp;poly h0={value};'
+    else:
+        poly=str(factor).replace('x','h0')
+        head=f'ring r=({p},h0),({",".join(variables)}),dp;minpoly={poly};'
+    code=head+f'option(redSB);ideal J={",".join(old.basis)};ideal G=std(J);'
+    code+='print("DIM "+string(dim(G)));print("LENGTH "+string(vdim(G)));'
+    code+='if(dim(G)==0){'
+    code+='matrix M[9][5]='+','.join(str(f) for row in jac[:9] for f in row[:5])+';'
+    code+='for(int i=1;i<=9;i++){for(int j=1;j<=5;j++){M[i,j]=reduce(M[i,j],G);}}'
+    code+='ideal E=std(G+minor(M,5));print("FAIL_LENGTH "+string(vdim(E)));}'
+    test=singular.run(code,timeout=60,max_rss_gb=2)
+    print('PIVOT_FIBRE',str(factor),test.ok,test.reason,round(test.seconds,2),
+          extract(test,'DIM '),extract(test,'LENGTH '),extract(test,'FAIL_LENGTH '),flush=True)
+    if not test.ok:
+        print(test.output[-300:])
+        continue
+    dim,=map(int,extract(test,'DIM '))
+    if dim==0:
+        length,=map(int,extract(test,'LENGTH ')); bad,=map(int,extract(test,'FAIL_LENGTH '))
+        profiles[str(factor)]=(degree*length,degree*bad)
+    elif dim==-1:
+        profiles[str(factor)]=(0,0)
+    else:
+        print('POSITIVE_DIMENSION',factor,flush=True)
+print('PIVOT_GEOMETRIC_LENGTH',tuple(map(sum,zip(*profiles.values()))),'from',len(profiles),'factors',flush=True)
