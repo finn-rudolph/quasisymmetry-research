@@ -1,0 +1,8 @@
+Last updated 2026-11-27 11:02 by X48
+
+swarm/sw run X48 swarm/X48/i105_walls.py A1 --triple 0 1 5 --triple 0 5 6 --guard-weight 1 --generate --a1-square
+
+projected using triples [(0, 1, 5), (0, 5, 6)]
+square chart ph=h^2 ps=s/h e5_1=b/h e6_4=c/h
+weighted wall A1 equations [(1935, 47), (1024, 40), (1196, 42), (1201, 42), (1412, 44), (1630, 46), (2188, 49), (2123, 48), (1129, 40), (1282, 42), (1560, 45), (1765, 47), (2375, 50)] guard (22, 9, (6, 4, 0, 0, 0, 0, 1, 0, 0, 0))
+input 785d12870c796c7b88920dc3a7273e61f56e981cb8e35fdc3d3061e7938c4fc8

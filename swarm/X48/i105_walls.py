@@ -1,4 +1,4 @@
-# Last updated 2026-11-27 10:42 by X48
+# Last updated 2026-11-27 11:02 by X48
 """The two selected-minor walls with R a unit, in the same adapted equations."""
 import argparse
 from functools import lru_cache
@@ -57,13 +57,15 @@ def main():
     ap.add_argument("--line",type=int,nargs=4)
     ap.add_argument("--project",type=int,default=0,
                     help="keep minors meeting this many of the smallest independent row triples")
+    ap.add_argument("--triple",type=int,nargs=3,action="append",default=[],
+                    help="project using these explicit normal row triples")
     ap.add_argument("--rows",type=int,nargs=4,action="append",default=[])
     ap.add_argument("--timeout",type=int,default=100)
     ap.add_argument("--guard-weight",type=int,default=16)
     ap.add_argument("--linalg",type=int,choices=[2,44],default=44)
     ap.add_argument("--mode",choices=["g1","g2"],default="g1")
     args=ap.parse_args()
-    if args.a1_square and not (args.wall=="A1" and args.project):
+    if args.a1_square and not (args.wall=="A1" and (args.project or args.triple)):
         ap.error("--a1-square requires projected A1 equations")
     ring=Laurent((*FREE,"y0","y1","y2"),P)
     h,s=ring.v["ph"],ring.v["ps"]
@@ -82,7 +84,7 @@ def main():
     def conv(f):
         return normalize(f.compose(*images))
     guard=primitive(conv(x[-1]),ring)
-    if args.project:
+    if args.project or args.triple:
         c=[[conv(f) for f in row[:3]] for row in c]
         q=list(map(conv,q))
         if args.wall=="A2":
@@ -103,11 +105,16 @@ def main():
         def minor(ids):
             return det3([c[i] for i in ids],quotient)
 
-        keep=[]
-        for ids in triples:
-            if minor(ids):
-                keep.append(ids)
-                if len(keep)==args.project: break
+        if args.triple:
+            keep=[tuple(sorted(ids)) for ids in args.triple]
+            assert all(len(set(ids))==3 and set(ids)<=set(active) and minor(ids) for ids in keep)
+        else:
+            keep=[]
+            for ids in triples:
+                if minor(ids):
+                    keep.append(ids)
+                    if len(keep)==args.project:
+                        break
         sets={tuple(sorted((*ids,i))) for ids in keep for i in active if i not in ids}
         sets.update(tuple(sorted(ids)) for ids in args.rows)
         fs=[]
@@ -167,6 +174,7 @@ def main():
     print("weighted wall",args.wall,"equations",[(len(f),f.total_degree()) for f in fs],
           "guard",shape(guard),flush=True)
     extra="".join("_m"+"".join(map(str,ids)) for ids in args.rows)
+    extra+="".join("_t"+"".join(map(str,ids)) for ids in args.triple)
     if args.a1_square:
         extra+="_square"
     path=SCRATCH/f"i105_wall_{args.wall}_p{args.project}{extra}_g{args.guard_weight}.ms"
