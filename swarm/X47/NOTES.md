@@ -1,4 +1,4 @@
-Last updated 2026-11-27 00:32 by X47
+Last updated 2026-11-27 00:35 by X47
 
 Active. Rebuild M107's exact and finite-field inputs into this lane, then study initial forms at the parameter corners and test whether a chart adapted to the raw stage-9 equations settles the native h = 0 piece. Compare exact boundary calculations against the recorded 65521 UNIT. No cluster request.
 
@@ -20,3 +20,5 @@ Exact fallback K65 line now certified, not just priced. Starting at h=3, use tar
 HSTRICT3 registered, submitted as 30679652. Four strict-chart fibres have order 3 including both pivot walls. hcal_exact.txt is the line price. triple.py enumerates all 110 open cones/rays for bounded jets when all three parameters have nonzero valuation. The output includes generators for every cone and its initial dimension. At g=z=0 outside w=h³s, explicit w elimination gives UNIT at 65521, goff.txt. The rank-two finite centres in gsecond.txt persist at some nonzero minors.
 
 The line circuit extends EXACTLY over Q[h,s]: aplane.py coreq.pkl aprice/ aleft.json recomputed all 77 left relations over the bivariate polynomial ring and checked each identity on all 1769 selected columns. Nonzero determinant follows from the h=3 witness. Result D(h,s)g² belongs to the exact core ideal; every remaining piece-A counterexample lies above the single explicit determinantal curve D(h,s)=0. Full proof and digest in theorem.md; 71s in aplane.txt. This is stronger than the requested fallback line but does not decide its exceptional divisor. Full strata table, triple fan and g-sheet argument updated.
+
+Internal right-cofactor controls at (h,s)=(5,191) pass at 65519 and 65521 on all 1846 rows and reject a corrupted coefficient (acontrol*.txt). Thus D mod 65521 is nonzero, and Dg² is a g-edge membership certificate at the actual lifting prime. At the g-face off z=0, absorb the shared x coefficient, use the unit leading w² coefficient to reduce modulo a monic quadratic, and obtain a one-dimensional necessary projection at 65521 (greduce.txt). Direct block elimination of its auxiliaries to print an (h,s) relation SIGSEGV after 21 s in exact -l2, gproject.txt. No eliminant from that run. The global determinant condition is already available.

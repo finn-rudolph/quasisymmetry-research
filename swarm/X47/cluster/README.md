@@ -1,4 +1,4 @@
-Last updated 2026-11-27 00:21 by X47
+Last updated 2026-11-27 00:35 by X47
 
 # BPLANE
 
@@ -24,4 +24,4 @@ From repository root in the project environment, 8 cores, 32 GiB, 65 minutes. Pr
 
 Unknown substitutions x³,w⁴,a² at scale 1, parameter variables s,z and h unweighted. The guard has weight 16. Use g2, -l 2 and -m 300. Baseline g=1 input 504ee897f931e3e55143a16bc0d932d9bddd6d97de4963cc01776a16249346db. Selected g=16 input 776ebba164ca5b7711d4cfa415716e1eb609295ee354c1ae703d14d5abbd8812. Line calibration in hcal_exact.txt (--par s,z --guards 1,4,16 in the same mode). For g=1,4,16 respectively, CPU seconds 3.8,7.3,3.3 and largest reported matrix 232301x254285,191247x212966,35809x45639. The 16-weight line has the smallest matrix by more than an order of magnitude in area. The plane is the requested directional probe itself.
 
-Return D1, remainder_terms, dim, size, exact input and basis hashes and resource usage. A zero normal form supplies (T1f) for the strict chart, after which the basis size decides the T2 strategy. A nonzero form identifies an order jump even after the blow-up, and the stored basis is input for a colon. An unfinished run measures this formulation only.
+Return D1, remainder_terms, dim, size, exact input and basis hashes and resource usage. A zero normal form supplies (T1f) for the strict chart, after which the basis size decides the T2 strategy. A nonzero form rules out uniform membership at order 3 even after the blow-up, and the stored basis is input for a colon. Such a residue can be missed by fixed fibres. An unfinished run measures this formulation only.

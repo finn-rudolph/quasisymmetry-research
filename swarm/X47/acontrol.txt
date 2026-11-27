@@ -1,0 +1,2 @@
+independent direct right cofactor solve at h,s,p 5 191 65519 pivot determinant 54548 verified 1846 polynomial coefficients
+one altered cofactor rejected

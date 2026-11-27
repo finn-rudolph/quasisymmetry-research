@@ -1,4 +1,4 @@
-# Last updated 2026-11-27 00:30 by X47
+# Last updated 2026-11-27 00:32 by X47
 """A two-parameter version of the verified K65 left-relations circuit. The nonzero Cramer minor specializes to the tested line."""
 import argparse
 import hashlib
@@ -22,6 +22,15 @@ def run(a):
             x,z,w,h,s,g=map(int,m)
             d.setdefault((x,z,w,g),{})[h,s]=fmpq(*c)
         F.append({m:R.from_dict(q) for m,q in d.items()})
+    _,line=aq.cl.load_system(str(a.folder/'system.json'))
+    for f,expected in zip(F,line):
+        got={}
+        for m,q in f.items():
+            for (i,j),value in q.terms():
+                key=(int(j),m)
+                got[key]=got.get(key,0)+3**int(i)*value
+        assert {(j,m):(int(c.p),int(c.q)) for (j,m),c in got.items() if c}=={key:(c.numerator,c.denominator) for key,c in expected.items()}
+    print('all 17 bivariate rows specialize coefficientwise at h=3 to the exact K65 line system',flush=True)
     A={r:{} for r in Aline}
     allrows=set()
     for j in st['pivots']:
