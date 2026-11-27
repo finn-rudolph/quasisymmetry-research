@@ -1,4 +1,4 @@
-Last updated 2026-11-26 18:27 by the orchestrator (Claude Opus 5.5): Astra is gpt-6.2-astra (the user)
+Last updated 2026-11-26 23:34 by the orchestrator (Claude Opus 5.5): lanes use the cluster after looking for structure (the user)
 
 # Rules for the orchestrator
 
@@ -33,7 +33,8 @@ Also binding: `rules/COMMON.md`; cluster work: `rules/CLUSTER.md`. Working state
   `effort: xhigh`; Codex: `CODEX_EFFORT=xhigh`, the launcher's default). Reason: max (Claude) and ultra (Codex) cost
   too much in usage. Only when lanes have repeatedly hit a wall on the same question, propose max or ultra for the
   next attempt to the user.
-- The cluster is free and lanes should use it: submit a lane's requests at once. A lane whose next step depends on a
+- Lanes use the cluster after looking for structure, to choose a direction or to settle what must be computed
+  (`rules/LANE.md`, Cluster requests): submit a lane's requests at once. A lane whose next step depends on a
   cluster answer pauses itself (`rules/LANE.md`, Cluster requests, item 4); a pause is not an end (no referee).
   Resume it when the answers are in (Claude: SendMessage; Codex: `CODEX_THREAD`), or earlier if it can do useful
   work meanwhile. Tell a lane that spends its effort fitting a computation into the workstation to send it to the

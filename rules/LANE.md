@@ -1,4 +1,4 @@
-Last updated 2026-11-26 21:47 by the orchestrator (Claude Opus 5.5): cluster requests state their weights and the line check (the user)
+Last updated 2026-11-26 23:34 by the orchestrator (Claude Opus 5.5): Cluster requests: structure first, the cluster for choosing a direction and settling what must be computed (the user)
 
 # Rules for lanes
 
@@ -53,16 +53,30 @@ do not redo it.
 
 ## Cluster requests
 
-**The cluster is free, and you should use it.** You cannot reach it yourself; the orchestrator
-submits your jobs as soon as your `ASK` line appears. Its only cost is the user's fair share, so request jobs freely
-and size them generously: up to 32 cores, 380 GB (nodes up to 1.5 TB) and 48 h per job, and several jobs at once
-(other variable orders, other primes, both formulations of a test).
-- **If a computation can settle a question, request it on the cluster and pause** (item 4), instead of working around
-  it.
-- **Never spend thinking time fitting a computation into the workstation's memory or time limits**: no searching for
-  variable orders, splitting runs or shrinking inputs to save memory, no runs of hours here. When a run needs more
-  than the limits of Protocol item 4 (or is likely to), write the request. If you do not know which variant will
-  finish, request them all.
+**Structure first; the cluster serves your thinking, it does not replace it** (the user, 26 Nov). The project's aim
+is understanding: an identity, a valuation argument, a chart, a reason why a statement holds. Look for that first. You
+cannot reach the cluster yourself; the orchestrator submits your jobs as soon as your `ASK` line appears. Use it for
+two things:
+- **Choosing a direction:** when you cannot tell which route is most promising and a computation would tell you (a
+  probe, a measurement, a control).
+- **Settling what must be computed:** a statement with no structural proof in sight after you have looked (a mod-p
+  unit of a large system, a census a decision depends on).
+
+How:
+- **Look for structure first.** Before a request, make a serious attempt: can an identity, a valuation argument, a
+  better chart or a reduction to fewer parameters decide the point by hand or by a small exact computation?
+- **Make computations efficient, within reason.** A better formulation (weights, a regular chart, an elimination
+  order, a line before a plane) is often structural insight itself. Ask for the smallest run that answers the
+  question: running jobs share a cap of 4 TB of memory per user.
+- **But never spend time fitting a computation into the workstation's limits**, once you have looked for structure:
+  no searching for variable orders, splitting runs or shrinking inputs to save memory, no runs of hours here. Requests
+  of tens or a hundred GB are essentially free: write the request.
+- **Variants:** if you cannot tell which formulation will finish and a line check does not tell you, request the two
+  most likely, not every variant.
+- **Pause** when your next step really depends on the answer (item 4). Your own thinking time is a resource too:
+  guessing past an answer that is hours away wastes it.
+
+Limits per job: up to 32 cores, 380 GB (nodes up to 1.5 TB), 48 h.
 
 1. Write the request into `swarm/<ID>/cluster/README.md`, one section per request, named `<request>`: exact commands
    (from the repository root), resources (cores, memory, time), expected answer and what each possible answer means,

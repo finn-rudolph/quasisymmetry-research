@@ -1,4 +1,4 @@
-Last updated 2026-11-26 21:47 by the orchestrator (Claude Opus 5.5): weights of msolve runs (guard weight 4 by default, the line check, a higher weight for runs that decide a statement; the user)
+Last updated 2026-11-26 23:34 by the orchestrator (Claude Opus 5.5): cost of the cluster: fair share and the per-user caps (the user); weights of msolve runs
 
 # Cluster rules (orchestrator only)
 
@@ -36,9 +36,9 @@ Lanes request jobs as in `rules/LANE.md` (Cluster requests). This file is how th
 
 ## Partitions and limits
 
-- Cost: Engaging is free for the project; its only cost is the user's slurm fair share (later jobs wait longer). Use
-  it whenever a run helps: a census or a second prime needs no special
-  justification. AWS costs money (`rules/ORCH.md`, standing rules).
+- Cost: Engaging costs the project no money. Its costs are the user's slurm fair share (later jobs wait longer) and
+  the per-user caps (4 TB of memory for running jobs, 256 jobs): a large request delays the other lanes' jobs. A second
+  prime for a decisive mod-p step needs no special justification. AWS costs money (`rules/ORCH.md`, standing rules).
 - `mit_normal`: 96 cores / 386 GB / 12 h per user, never preempted. Its queue can be days long on priority (start
   estimates of days, even for small jobs, while mit_preemptable started within hours): check `squeue --start -j <id>`
   after submitting.
