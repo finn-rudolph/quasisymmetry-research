@@ -1,4 +1,4 @@
-# Last updated 2026-11-26 23:39 by X47
+# Last updated 2026-11-26 23:45 by X47
 """Export the native stage-9 equations at h=0 over Q and inspect their triangular structure."""
 import hashlib
 import pickle
@@ -15,9 +15,9 @@ def strip(f, ctx, parameters):
     monomial = ctx.from_dict({e: 1})
     return (f / monomial) / f.leading_coefficient(), e if any(e) else None
 
-def core():
+def core(stage=9):
     j48.strip_par_content = strip
-    ctx, names, rows, par, _ = j48.build_raw(9, '0', 'sym', 0, quiet=True)
+    ctx, names, rows, par, _ = j48.build_raw(stage, '0', 'sym', 0, quiet=True)
     rows, pivots, guards, _ = j48.eliminate(rows, ctx, names, par, verbose=False)
     print('pivots', pivots, 'guards', guards)
     variables = j48.active(rows, names)
@@ -27,7 +27,7 @@ def core():
     return variables, forms
 
 if __name__ == '__main__':
-    names, forms = core()
+    names, forms = core(int(sys.argv[2]) if len(sys.argv)>2 else 9)
     ctx = fmpq_mpoly_ctx.get(tuple(names), ordering='degrevlex')
     from flint import fmpq
     for i,d in enumerate(forms):
