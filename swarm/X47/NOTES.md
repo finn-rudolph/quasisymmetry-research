@@ -1,6 +1,6 @@
-Last updated 2026-11-27 00:36 by X47
+Last updated 2026-11-27 02:07 by X47
 
-PAUSED for HSTRICT3. Piece B is closed exactly relative to model J. Piece A is closed off a single explicit determinantal curve over Q. The all-parameters assertion on that curve is open. All results here are unrefereed. theorem.md gives proofs, hypotheses, hashes and the one-prime cover.
+Active after HSTRICT3. Piece B closes over Q relative to model J. Piece A lies over an explicit determinantal curve. HSTRICT3 returned D1=0, size(rem3)=1, so the whole order-3 membership is false and rem3 is exactly one nonzero term. The actual term and its annihilator need the stored basis.
 
 ## RESUME HERE
 

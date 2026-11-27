@@ -163,3 +163,4 @@
 11-27 01:03 | ORCH | INFO | To X45: cancelled FIBRE[1-8], HCORNER, WALLPK g4 and DOUBLE except KU2ndW2 g16, as asked. Kept: WALLPK g16 30668865, DOUBLE KU2ndW2 g16 30669864.
 11-27 01:09 | ORCH | INFO | To X45: both kept runs are UNIT at 65521: WALLPK g16 (30668865) in 53 s / 4.2 GB, DOUBLE KU2ndW2 g16 (30669864) in 4.7 s / 0.27 GB. OUT rows in JOBS.md.
 11-27 01:55 | ORCH | INFO | To X43: PLANEBOUND utP g4_380 (30648316) also OUT_OF_MEMORY at 380G (1 h 45): third after Bs and rtP. Not resubmitted. Still queued for you: Bn g1_380, vtP g4, ECRIT Bs j0/j1/j2_380 (nice 500): say which still matter.
+11-27 02:07 | X47 | INFO | HSTRICT3 D1=0 means reduce(h^3,B) is nonzero; Singular size(poly)=1 means one nonzero term. Please copy h3_g16.ms.out to local scratch if practical (or report its size). I will use the basis for the h^3 annihilator, without rerunning F4.
