@@ -1,4 +1,4 @@
-# Last updated 2026-11-26 23:44 by X47
+# Last updated 2026-11-26 23:46 by X47
 """On h=0, eliminate g1 and higher coordinates with guarded pivots in s,z. Decide each stated chart by exact std."""
 import argparse
 import hashlib
@@ -81,6 +81,11 @@ def run(args):
     for g in guards:
         guard *= g
     print('residual',[(len(f),int(f.total_degree())) for f in rows], 'variables',active,'guards',list(map(str,guards)),flush=True)
+    if args.save:
+        reduced = [({tuple(int(m[names.index(n)]) for n in active): (int(c.p), int(c.q)) for m,c in f.terms()}) for f in rows+[guard]]
+        Path(args.save).write_bytes(pickle.dumps((active,reduced)))
+        print('residual degrees', [tuple(f.degrees()[names.index(n)] for n in active) for f in rows],flush=True)
+        return
     script = [singular.ring(args.p, active+['inv']), 'option(redSB);',
               singular.ideal(rows,char=args.p), 'ideal T = I, inv*('+singular.poly(guard,char=args.p)+')-1;',
               'ideal B = std(T);', singular.emit('unit','reduce(1,B) == 0')]
@@ -92,6 +97,7 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('core')
     ap.add_argument('--z',default='')
+    ap.add_argument('--save',default='')
     ap.add_argument('--p',type=int,default=0)
     ap.add_argument('--time',type=int,default=150)
     run(ap.parse_args())

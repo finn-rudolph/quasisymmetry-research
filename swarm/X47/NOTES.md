@@ -1,7 +1,10 @@
-Last updated 2026-11-26 23:46 by X47
+Last updated 2026-11-26 23:55 by X47
 
 Active. Rebuild M107's exact and finite-field inputs into this lane, then study initial forms at the parameter corners and test whether a chart adapted to the raw stage-9 equations settles the native h = 0 piece. Compare exact boundary calculations against the recorded 65521 UNIT. No cluster request.
 
 T1/T3/T7 reproduced with the original generators and private output paths. corep.txt, coreq.txt, xinf.txt give the 17-row comparison, three chart answers, reconstruction and exact Singular G'' check. Native stage 9 at h=0 (native.py, native.txt) has first row s*g1=2*z*(1-8*z), z=k3v3. Eliminate g1 and use z-dependent pivots, checking every new divisor.
 
 faces.py computed all two-parameter Newton cones/rays for integral core coordinates and the third parameter a unit. Both-pole h,g1 and s,g1 cases are empty throughout. Both-pole h,s has one surviving ray v(s)=4v(h). All three positive corners survive this initial test (faces.txt). Native B's only additional z-guards are 1/32 and 1/24. Both fixed z charts give exact UNIT over Q at stage 9 (plane_special.txt). The generic narrowed stage-9 Singular test mod p at 150 s timed out. Next test full native mod p and an economical degree/rank certificate using the extra stage-10 rows. Examine the h-adapted chart A=s*g1+16z²-2z.
+
+Exact new closure of the whole finite s-edge at p=65521. sverify.py mod/inc/gb: s^4 is a member of the reconstructed G; trim the ideal generators mod s^5, verify 65521 basis equality by coefficients, discard terms divisible by pure monomials of G for G'2, and use Singular system("verifyGB",GG) for G'1 over Q. Positive test (no isSB attribute) in 1.4 s, wrong-basis control rejected. All hypotheses with k=5. The basis is reproducible from M107's recon107.py as in prior/runs/s_edge_overQ.txt; pickle hash in sverify.txt. No cluster needed here.
+B: normalized t=s²,u=s*k3v0,v=s*k3v1, z=k3v3 reduces stage 10 to 12 equations of degree <=10 in (t,u,v) over Q[z]; a sample z supports a K65 certificate of t with 407 columns and rank 270. On A's fallback line h=3, s symbolic, g1 an unknown, a K65 support at one s has 10471 columns (asup.txt); no characteristic-zero identity yet.

@@ -1,0 +1,6 @@
+p 65521 input db2c6ed4406503292d28cb534965a40b0e05aafa0382d38c65c5bf1e6941b66f NO ANSWER (killed by signal 11 (SIGSEGV)); input sha256 db2c6ed440650329; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 39.7 s; peak 1.61 GB
+Traceback (most recent call last):
+  File "/home/d92/Code/mhd/swarm/X47/modplane.py", line 16, in <module>
+    if not ans.answer.ok or not ans.answer.is_unit:
+           ^^^^^^^^^^^^
+AttributeError: 'Run' object has no attribute 'answered'. Did you mean: 'answer'?

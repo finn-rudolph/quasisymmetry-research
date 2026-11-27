@@ -1,0 +1,2 @@
+A source a8059a6b1d83d555eacfe6dc128e232d4e9ae52a12696d9dbbd06b6cdd8a411e p 2147483629 parameter 177 OK; script sha256 62f11a9aa57a297c; Singular 4.4.1 /usr/bin/Singular; 2.2 s; peak 0.09 GB
+terms 10471 per row [0, 0, 0, 0, 267, 0, 1474, 2019, 1, 1, 21, 21, 21, 267, 267, 1126, 1126, 3860] support hash 7b155342ee67734de265a492898054ad468a2cf45d7109a04939c4d85b0d5861

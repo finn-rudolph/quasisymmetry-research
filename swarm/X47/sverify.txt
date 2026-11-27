@@ -1,0 +1,16 @@
+swarm/X47/scratch/coreq.pkl a8059a6b1d83d555eacfe6dc128e232d4e9ae52a12696d9dbbd06b6cdd8a411e
+swarm/M107/scratch/Gs_k4.pkl e591e00f1d498a0aa64cce1d827d537e926b2978c2766863caec34dd68fbd47b
+01bc70a569641fcbc4e92f581f7d6656a9984ed5f7595ab419170921831eecd3 BASIS (g2, 62 elements); input sha256 01bc70a569641fcb; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 7.5 s; peak 0.25 GB
+coefficient equality of both reduced bases at p, including s^4: True
+swarm/X47/scratch/coreq.pkl a8059a6b1d83d555eacfe6dc128e232d4e9ae52a12696d9dbbd06b6cdd8a411e
+swarm/M107/scratch/Gs_k4.pkl e591e00f1d498a0aa64cce1d827d537e926b2978c2766863caec34dd68fbd47b
+inc OK; script sha256 2f883a6dd82e0494; Singular 4.4.1 /usr/bin/Singular; 0.8 s; peak 0.11 GB {'ok': '1'}
+swarm/X47/scratch/coreq.pkl a8059a6b1d83d555eacfe6dc128e232d4e9ae52a12696d9dbbd06b6cdd8a411e
+swarm/M107/scratch/Gs_k4.pkl e591e00f1d498a0aa64cce1d827d537e926b2978c2766863caec34dd68fbd47b
+gb OK; script sha256 28aa0a51a73d74a8; Singular 4.4.1 /usr/bin/Singular; 1.3 s; peak 0.11 GB {'ok': '1'}
+swarm/X47/scratch/coreq.pkl a8059a6b1d83d555eacfe6dc128e232d4e9ae52a12696d9dbbd06b6cdd8a411e
+swarm/M107/scratch/Gs_k4.pkl e591e00f1d498a0aa64cce1d827d537e926b2978c2766863caec34dd68fbd47b
+gb OK; script sha256 2b89d10cc94b658e; Singular 4.4.1 /usr/bin/Singular; 1.4 s; peak 0.11 GB {'ok': '1'}
+swarm/X47/scratch/coreq.pkl a8059a6b1d83d555eacfe6dc128e232d4e9ae52a12696d9dbbd06b6cdd8a411e
+swarm/M107/scratch/Gs_k4.pkl e591e00f1d498a0aa64cce1d827d537e926b2978c2766863caec34dd68fbd47b
+gb OK; script sha256 215f4dea736bff8f; Singular 4.4.1 /usr/bin/Singular; 0.2 s; peak 0.11 GB {'ok': '0'}
