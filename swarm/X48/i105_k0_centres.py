@@ -1,5 +1,6 @@
-# Last updated 2026-11-27 13:01 by X48
+# Last updated 2026-11-27 13:12 by X48
 """Verify and factor the finite support of the full K0QF pencil test."""
+from flint import fmpz_mod_poly_ctx,fq_default_ctx
 from qslib import msolve
 from i105_exact import P,SCRATCH
 
@@ -22,6 +23,17 @@ def main():
     print("geometric points",p.n_points,"parametrization degree",p.degree,flush=True)
     for o in orbits:
         print("orbit",o.degree,"factor",o.factor,"coordinates",o.coordinates,flush=True)
+        field=fq_default_ctx(modulus=fmpz_mod_poly_ctx(P)(list(o.factor)))
+        h,S,A,t=[field(o.coordinates[n]) for n in ("hh","ps","e3_1","e5_1")]
+        B=570186000*S**3+1897878000*S*S+2727332040*S+1451502720
+        C=136078380*S**3+439558308*S*S+604578258*S+276260373
+        assert h*h==-1 and A==2*S-4*S*S
+        assert 90*S**4+319*S**3+494*S*S+318*S+72==0
+        assert 581479216*t*t-B*t+C==0
+        assert S*(S+2)*t!=0
+        assert 360*S**3+957*S*S+988*S+318!=0
+        assert 1162958432*t-B!=0
+    print("exact section equations, unit guards and simple roots verified at all orbits",flush=True)
 
 
 if __name__=="__main__":

@@ -1,0 +1,17 @@
+Last updated 2026-11-27 13:10 by X48
+
+swarm/sw run X48 swarm/X48/i105_k0_boundary.py
+
+exact base b -16*ph*ps^4 + 8*ph*ps^3 c 6*ph*ps^3 - ph*ps^2
+S cache sha256 1c4756ff421922394d030ee2c80534e06cd2c3883a2be68ddabd93aeb64ae244
+stage 3 nonzero conditions 0
+stage 4 nonzero conditions 0
+exact quadratic row terms [21, 27, 33, 24, 27, 24, 30, 30, 33, 36, 0]
+exact projected polynomials 210
+exact boundary section
+8
+90*ps^4+319*ps^3+494*ps^2+318*ps+72,
+581479216*tt^2-570186000*tt*ps^3-1897878000*tt*ps^2-2727332040*tt*ps-1451502720*tt+136078380*ps^3+439558308*ps^2+604578258*ps+276260373,
+3600*inv+1710*ps^3+7141*ps^2+11054*ps+8634
+QSLIB_END_61217924a821a33f
+

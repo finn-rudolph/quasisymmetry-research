@@ -1,10 +1,12 @@
-Last updated 2026-11-27 12:36 by X48
+Last updated 2026-11-27 13:12 by X48
 
 # X48 valuation obstructions at the g edge
 
 Let $O$ be the complete discrete valuation ring at a place above $p=65521$, with maximal ideal $\mathfrak m$ and residue field $k$. The base parameters $h,s$ are units and $0\ne g\in\mathfrak m$. All implications here use the rational row model and two-link transfer of X45. Its 34 rows, in the order of the prior-art export, consist of the 28 stage-9 rows, four corrected functionals $F_i(b)+VB_i-UJ_i/30$, the fifth row $H(b)+VB_5-UJ_5/30-\beta T/30$, and $gT-UP_5$. Denote them by $S=S_0+gS_1+\cdots$. The bounded-low case gives an integral point in these coordinates. For transfer from the nominal stage-11 system see X45's review, verdicts 1, 2 and 4.
 
 We give exact model identities and valuation implications. All finite-field unit computations in this lane concern the lift prime and carry CLAIM grade. Residue exclusions conditional on an X45 unit retain that hypothesis.
+
+**Conclusions.** At 65521, I105 excludes an integral bounded-low point with $\bar\kappa_6=\bar W_2=0$. The exact residue graphs cover every case, including the two vertical sheets and the rank drops on the Laurent graph. I104 excludes the sole low pole $e_{5,1}$ under the stated unit-$hs\kappa_6$ hypotheses and bound $v(e_{5,1})\ge-v(g)$. The zero-amplitude branch uses the WALLPK unit 1adf35ab. Both conclusions are at CLAIM grade.
 
 ## I105. The residue cover
 
@@ -51,6 +53,8 @@ The compatible zero set on this open is denoted $Z_2$. The evaluated coefficient
 More generally, off $K_0$ one can use any unit component of $(n^*,R)$. Drop this column from the normal unknowns and divide its displacement by the corresponding component evaluated at the actual fixed graph coordinates. Call the resulting parameter $\tau$. The complementary 26 columns are independent in residue characteristic, so 26 normal rows solve the other coordinates over $O[[\tau]]$. The constant term is $F$ and the exact tangent gives the coefficient of $\tau$. If $\bar q^*\notin\operatorname{im}\bar C$, a remaining row has residual $\tau^2$ times a unit. Hensel uniqueness identifies the actual point with this slice, and the residual forces $\tau=0$ and $g=0$. This contradicts the premise. The argument is valid for ramified places.
 
 The same test on the entire relative-rank-26 open uses $g$ as parameter while avoiding auxiliary pivots $A_1,A_2$. On $\bar R=0$ off $K_0$ use a jet-coordinate parameter instead. The divided minors give one projection covering all tangent charts, which excludes every regular augmented-rank residue on $R=0$ at 65521. At rank 25 on $K_0$ the exact common linear row and the binary quadratic criterion are proved in k0.md. This method retains arbitrary drift in the base coefficients. The derivative pencils and finite exceptions close the rank-25 part over $D=0$ with CLAIM grade. See rank.md. Also $W_3=[x^3]W$ vanishes identically on $F$ over $\mathbb Q$, with no dependence on the omitted $e_{6,2}$ direction. The $Z_2$ obstruction cannot be distinguished by $W_3$. See i105_w3.py and i105_w3.txt.
+
+For $K_0$ with $D$ a unit, the complete quadratic pencil has 16 geometric zeros, all at $h^2=-1$. The exact section in rank.md lifts every zero to $g=0$. After normalizing by $g$ and solving 25 scaled jet coordinates and $c=e_{6,4}$, the other rows vanish at $g=0$ identically on that implicit graph. Divide them by $g$ again. Their Jacobian in the six remaining variables is full rank in each residue orbit, computed from the third-order Taylor terms of the original rows. Hensel uniqueness forces $g=0$ at each of these candidates. Together with the rank-24 analysis of $K_1$ in k0.md, this closes the rank divisor with CLAIM grade.
 
 ## I105. Transverse tests on the vertical graphs
 

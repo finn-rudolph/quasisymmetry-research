@@ -1,4 +1,4 @@
-# Last updated 2026-11-27 09:44 by X48
+# Last updated 2026-11-27 13:12 by X48
 """Symbolic second-order obstruction and rank tests for I105."""
 import argparse
 import hashlib
@@ -36,11 +36,13 @@ def convert_terms(f, ring):
     def coeff(c):
         if ring.prime is None:
             return c
+        if isinstance(c,int):
+            return c%ring.prime
         return int(c.p) * pow(int(c.q), -1, ring.prime) % ring.prime
     return {e: a for e, c in f.to_dict().items() if (a := coeff(c))}
 
 
-def evaluate_series(f, ring, x0, x1, order, x2=None):
+def evaluate_series(f, ring, x0, x1, order, x2=None, x3=None):
     """Coefficient extraction by sparse Horner evaluation in a truncated ring."""
     zero = (ring.zero,) * (order + 1)
     def mul(a, b):
@@ -55,7 +57,8 @@ def evaluate_series(f, ring, x0, x1, order, x2=None):
     def power(i, d):
         if not d:
             return (ring.one, *zero[1:])
-        a = [x0[i], x1[i], x2[i] if x2 is not None else ring.zero]
+        a = [x0[i], x1[i], x2[i] if x2 is not None else ring.zero,
+             x3[i] if x3 is not None else ring.zero]
         x = tuple((a + list(zero))[:order + 1])
         if d == 1:
             return x
