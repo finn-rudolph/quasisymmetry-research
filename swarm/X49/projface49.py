@@ -1,4 +1,4 @@
-# Last updated 2026-11-27 14:12 by X49
+# Last updated 2026-11-27 14:13 by X49
 """Exact face and derivative tests for the saturated high-level projections."""
 from itertools import combinations
 import argparse
@@ -72,6 +72,11 @@ def check(C,G,F,lev):
 if __name__=="__main__":
     a=argparse.ArgumentParser()
     a.add_argument("level",type=int)
-    lev=a.parse_args().level
+    a.add_argument("--joined",action="store_true")
+    args=a.parse_args()
+    lev=args.level
     C,G,_=load_raw()
-    check(C,G,load_partial(C,G,lev),lev)
+    F=load_partial(C,G,lev)
+    if args.joined:
+        F+=load_partial(C,G,f"{lev}_small")
+    check(C,G,F,lev)

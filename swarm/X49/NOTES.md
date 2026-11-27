@@ -1,18 +1,15 @@
-Last updated 2026-11-27 14:13 by X49
+Last updated 2026-11-27 14:25 by X49
 
-Status: Step 1 earlier-pole gate. Exact high-column elimination extends
-the A1 graph from levels 3–7 integral to levels 3–6 integral, with levels
-7 and 8 unrestricted. Verify the residue/rank calculations with a second
-solver. The original raw Stage A "FAIL" overstates; see REVIEW.md.
+Status: Step 1 only, with no cluster. See earlier.md for exact arguments
+in progress. P_7 closes integral levels 3–6 with all higher poles.
+P_6 closes its z=0 branch with levels 3–5 integral, including the 10
+centres of the divided chart. The z=1/8 branch has 30 exact centres
+with a surviving s tangent at quadratic order; h=0 exact graph pending.
 
-The continuation uses partial49.py (p-integral rational monomial pivots,
-guards h*s*g1) and projface49.py (guarded face and graph Jacobian).
-Partial7 gives the exact s=0 graph and no rank-drop locus. Partial6
-closes on the z=0 sheet off a finite rank-drop locus, and has a finite
-z=1/8 face. Need carefully measure both finite sets and see whether
-the lost rows of the two-level blocks improve the normalized pivots.
-Partial5/4 handle earlier levels only after the late tests. The naive
-scaling of v0 by min(h,s) misses coefficients in the lower normals
-(scaled49.py); the projection exposes those normals before division.
-
-No cluster. Continue Step 1 only until the gate decides the later work.
+Lower poles: the mild single-k4v0 tests with divided variables tau and
+s/tau leave the level-5 normals invisible at the first divisor. Need
+one further divided step. Propagate accepted C2 only on its stated
+scope. The level-three q=k3v0 pole with bounded core has a positive-
+dimensional initial chart when h*q can be any integral value. Exact
+three-weight fans for a single core pole are running. Simultaneous low
+poles require additional charts. A gate pass requires covering them.

@@ -1,4 +1,4 @@
-# Last updated 2026-11-27 14:10 by X49
+# Last updated 2026-11-27 14:13 by X49
 """Exact elimination of high raw levels with lower levels protected."""
 import argparse
 import time
@@ -22,15 +22,17 @@ def strip_par_content(f,C,pset):
     return (f/coef if int(coef.p)%P else f), (exponents if any(exponents) else None)
 
 
-def partial(C,G,F,top):
+def partial(C,G,F,top,order="top"):
     names=list(G)
     ps=[names.index(n) for n in ("h","s","g1")]
     lower=[n for n in names if 0<level(n)<top]
     j48.strip_par_content=strip_par_content
-    fs,pivots,guards,nonmono=j48.eliminate(F,C,names,ps,order="top",verbose=False,skip=lower)
+    fs,pivots,guards,nonmono=j48.eliminate(F,C,names,ps,order=order,verbose=False,skip=lower,maxterms=600000)
     print("partial minimum level",top, "rows",len(fs),"terms",sum(map(len,fs)),
           "active",j48.active(fs,names),"guards",guards,flush=True)
     print("pivots",pivots,flush=True)
+    if any(level(n)>=top and n!="k8v1" for n in j48.active(fs,names)):
+        raise SystemExit(3)
     if nonmono:
         print("nonmonomial leftovers",[(name,str(f)[:100]) for name,f,*tail in nonmono],flush=True)
     return fs
@@ -62,11 +64,13 @@ def face(C, G, F,top):
 if __name__=="__main__":
     a=argparse.ArgumentParser()
     a.add_argument("top",type=int,choices=range(4,9))
+    a.add_argument("--order",choices=("top","small"),default="top")
     args=a.parse_args()
     C,G,F=load_raw()
-    fs=partial(C,G,F,args.top)
+    fs=partial(C,G,F,args.top,args.order)
     data=dumps((list(G),[{tuple(m):(int(c.p),int(c.q)) for m,c in f.terms()} for f in fs]))
-    dest=Path(f"swarm/X49/scratch/partial{args.top}.pkl")
+    suffix = "_small" if args.order == "small" else ""
+    dest=Path(f"swarm/X49/scratch/partial{args.top}{suffix}.pkl")
     dest.write_bytes(data)
     print("export sha256",sha256(data).hexdigest(),flush=True)
     face(C,G,fs,args.top)
