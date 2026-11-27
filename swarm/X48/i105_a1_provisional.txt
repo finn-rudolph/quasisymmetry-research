@@ -1,0 +1,8 @@
+Last updated 2026-11-27 10:59 by X48
+
+swarm/sw run X48 swarm/X48/i105_a1_basis.py swarm/X48/scratch/Z2A1SQ/Z2A1SQ_g16.ms.answer --provisional
+
+PROVISIONAL probabilistic answer b5eb214e29f6d283de94cd1ed7e9b2fb0f4c742f223a6798e10699cc641a3c46
+leading monomial count 148 codimension 6 dimension 0
+unweighted length 317
+weighted length 81152
