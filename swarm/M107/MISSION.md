@@ -1,4 +1,4 @@
-Last updated 2026-11-26 23:18 by the prior-art check of M107 (Claude Opus 5.5)
+Last updated 2026-11-26 23:18 by the prior-art check of M107 (Claude Opus 5.5); the orchestrator 23:34: cluster wording aligned with rules/LANE.md (the user)
 
 # (AX0)(i) at stage 10 over Q by the one-prime lift (R11 I101; brief of prior-art check M107)
 
@@ -17,10 +17,10 @@ Last updated 2026-11-26 23:18 by the prior-art check of M107 (Claude Opus 5.5)
   - a weighted blow-up whose new boundary is empty mod p;
   - an adapted chart;
   - a factorisation that shows why the rows vanish where they do.
-- Every cluster request must say, in its `cluster/README.md` section, which such arguments you tried and why none
-  settles the stratum.
-- The cluster is at its per-user memory limit (4 TB): ask for little, and only for runs whose answer you cannot get
-  by thinking.
+- Then use the cluster as `rules/LANE.md` (Cluster requests) says: to choose a direction, or to settle what must be
+  computed. Once you have looked for structure, never spend time fitting a run into the workstation's limits:
+  requests of tens or a hundred GB are essentially free. Ask for the smallest run that answers the question (running
+  jobs share a 4 TB memory cap per user).
 - A unit that "does not fit" is first a question about the chart, not about memory.
 
 ## The question
@@ -136,7 +136,7 @@ exclude the rest, at one prime (65521), stratum by stratum (K84).
 - msolve inputs go through `qslib.msolve.write_input` and are linted.
   - Kummer weights are free extensions (K70, 7ec0b7a5). Never weight solve mode.
   - Cluster requests state their weights (`rules/CLUSTER.md`, "Weights"; guard weight 4 by default; the line check
-    above 128G), and the structure-first justification above.
+    above 128G).
 
 ## Required reading
 
