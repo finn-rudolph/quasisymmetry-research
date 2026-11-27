@@ -1,4 +1,4 @@
-Last updated 2026-11-27 15:26 by the referee of X49's continuation (Claude Opus 5.5): I107 state; new I112, U46 (X49's continuation)
+Last updated 2026-11-27 15:36 by the orchestrator (Claude Opus 5.5): I112 check X56 launched
 
 # Round 11: ideas and unexplained regularities
 
@@ -467,7 +467,8 @@ I71 are open ends of a round-10 referee that had no entry. New ideas start at I7
   circuit's determinant mod p on two lines through the origin, (h, s) = (lambda a, lambda b), at a few lambda: its
   lambda-order at 0 against the order forced by s (heuristic; an hour or two locally). K23 warns that raw-size
   certificates may be large.
-- State: open (27 Nov, from X49's continuation review).
+- State: open (27 Nov, from X49's continuation review). Prior-art check X56 launched 27 Nov (the user; Astra for the
+  check and the lane).
 
 ## Ideas for the (ii-a) first target and Theorem 1's scope at s0 = 0
 
