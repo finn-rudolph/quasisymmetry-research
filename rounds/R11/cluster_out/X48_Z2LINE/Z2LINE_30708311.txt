@@ -1,0 +1,130 @@
+cluster_out.py copy of job 30708311 (request X48/Z2LINE), 11-27 09:53 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30708311|X48-z2line-setup|mit_preemptable|COMPLETED|0:0|00:03:47|00:40:00|2026-11-27T09:46:13|2026-11-27T09:50:00|0|node1298|4|16G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/X48/Z2LINE/setup.slurm.out
+30708311.batch|batch||COMPLETED|0:0|00:03:47||2026-11-27T09:46:13|2026-11-27T09:50:00||node1298|4||324236K||
+30708311.extern|extern||COMPLETED|0:0|00:03:47||2026-11-27T09:46:13|2026-11-27T09:50:00||node1298|4||||
+
+== Slurm log setup.slurm.out (8290 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/X48/Z2LINE/setup.slurm.out
+host node1298 job 30708311 restart 0 start 2026-11-27T09:46:16-05:00 checkout 9a53ba5f+dirty: set -eu; mkdir -p swarm/X45/scratch swarm/X48/scratch ../out/X48/Z2LINE; test -s swarm/X45/scratch/rowsQ.pkl || python -B swarm/X45/rows_q.py; python -B swarm/X48/prior/i105_first_order.py --orders -2; python -B swarm/X48/i105_exact.py; python -B swarm/X48/i105_order2.py --normalized --order2; python -B swarm/X48/i105_geometry.py order2 --generate --weight 2 --guard-weight 4; python -B swarm/X48/cluster/z2line.py swarm/X48/scratch/i105_order2_locus_plane_x2_g4.ms ../out/X48/Z2LINE; cd ../out/X48/Z2LINE && sha256sum -c expected.sha256
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+S: 34 equations; terms [1028, 964, 2273, 2214, 2353, 4192, 13920, 15]
+stage 3 nonzero conditions 0
+stage 4 nonzero conditions 0
+S0 nonzero 34 S1 nonzero 34
+S cache sha256 1c4756ff421922394d030ee2c80534e06cd2c3883a2be68ddabd93aeb64ae244
+stage 3 nonzero conditions 0
+stage 4 nonzero conditions 0
+graph elimination 26 ['e3_3', 'U', 'e4_4', 'e3_0', 'e3_2', 'e4_1', 'e4_0', 'e4_3', 'e5_2', 'e5_4', 'e6_1', 'e6_3', 'e7_3', 'e7_2', 'e8_1', 'V', 'e8_4', 'e8_3', 'e5_0', 'e5_3', 'e6_5', 'e6_0', 'e7_5', 'T', 'e7_0', 'e4_2']
+graph ph = ph
+graph pg = 0
+graph ps = ps
+graph e3_0 = -1/3*ph^3
+graph e3_1 = e3_1
+graph e3_2 = -ph^2*ps
+graph e3_3 = 0
+graph e4_0 = -ph^5 - ph^3
+graph e4_1 = -ph^4*ps
+graph e4_2 = -4*ph^4*ps + 4/3*ih^4*e6_4 - 11/3*ph^2*ps - 5/3*ph^2*e3_1 - ps - e3_1
+graph e4_3 = -2*ph^4*ps - ph^2*ps - ph^2*e3_1
+graph e4_4 = ph^3*ps
+graph e5_0 = 1/5*ph^7 + 1/5*ph^5
+graph e5_1 = e5_1
+graph e5_2 = 3*ph^6*ps + 5/2*ph^4*ps + ph^4*e3_1 + 1/2*ph^2*ps + 1/2*ph^2*e3_1 - 2*ih^2*e6_4
+graph e5_3 = 3/4*ph^6*ps + 1/4*ph^4*ps + 1/4*ph^4*e3_1
+graph e5_4 = 0
+graph e6_3 = 4*ph^8*ps + 22/3*ph^6*ps + 4/3*ph^6*e3_1 + 7/2*ph^4*ps + 2*ph^4*e3_1 + 1/2*ph^2*ps + 1/2*ph^2*e3_1 - 2*ph^2*e5_1 - 2*ih^2*e6_4 - 8/3*e6_4
+graph e6_5 = -3/4*ph^7*ps - 1/4*ph^5*ps - 1/4*ph^5*e3_1
+graph e6_1 = 3/4*ph^8*ps + 1/4*ph^6*ps + 1/4*ph^6*e3_1
+graph e7_2 = 55/8*ph^10*ps + 331/24*ph^8*ps + 55/24*ph^8*e3_1 + 34/3*ph^6*ps + 23/6*ph^6*e3_1 + 4*ph^4*ps + 5/2*ph^4*e3_1 - 5/2*ph^4*e5_1 + 1/2*ph^2*ps + 1/2*ph^2*e3_1 - 2*ph^2*e5_1 - 5/6*ph^2*e6_4 - 2*ih^2*e6_4 - 14/3*e6_4
+graph e7_3 = -39/8*ph^10*ps - 13/2*ph^8*ps - 13/8*ph^8*e3_1 - 11/4*ph^6*ps - 13/8*ph^6*e3_1 - 3/8*ph^4*ps - 3/8*ph^4*e3_1 + 3/2*ph^4*e5_1 + ph^2*e6_4 + 5/2*e6_4
+graph e8_1 = -29/56*ph^12*ps - 1/7*ph^11*ps^2 + 1/7*ph^10*ps^3 - 65/168*ph^10*ps - 1/21*ph^9*ps^2 + 1/21*ph^8*ps^3 - 29/168*ph^10*e3_1 - 1/21*ph^9*ps*e3_1 + 1/21*ph^8*ps^2*e3_1 - 1/8*ph^8*ps - 1/14*ph^8*e3_1 - 1/56*ph^6*ps - 1/56*ph^6*e3_1 + 1/14*ph^6*e5_1 - 1/3*ph^4*e6_4 - 4/21*ph^3*ps*e6_4 + 4/21*ph^2*ps^2*e6_4 + 1/7*ph^2*e6_4
+graph e8_4 = -221/4*ph^12*ps - 25*ph^11*ps^2 + 5*ph^10*ps^3 - 193/6*ph^10*ps - 25/3*ph^9*ps^2 + 5/3*ph^8*ps^3 - 221/12*ph^10*e3_1 - 25/3*ph^9*ps*e3_1 + 5/3*ph^8*ps^2*e3_1 - 199/12*ph^8*ps - 55/12*ph^8*e3_1 - 53/8*ph^6*ps - 4*ph^6*e3_1 + 2*ph^6*e5_1 - 7/8*ph^4*ps - 7/8*ph^4*e3_1 + 7/2*ph^4*e5_1 - 397/6*ph^4*e6_4 - 100/3*ph^3*ps*e6_4 + 20/3*ph^2*ps^2*e6_4 + 37/6*ph^2*e6_4 + 9/2*e6_4
+graph e8_3 = 699/8*ph^12*ps + 42*ph^11*ps^2 - 6*ph^10*ps^3 + 341/8*ph^10*ps + 14*ph^9*ps^2 - 2*ph^8*ps^3 + 233/8*ph^10*e3_1 + 14*ph^9*ps*e3_1 - 2*ph^8*ps^2*e3_1 + 179/8*ph^8*ps + 9/2*ph^8*e3_1 + 359/24*ph^6*ps + 143/24*ph^6*e3_1 - 3/2*ph^6*e5_1 + 9/2*ph^4*ps + 3*ph^4*e3_1 - 9/2*ph^4*e5_1 + 112*ph^4*e6_4 + 56*ph^3*ps*e6_4 - 8*ph^2*ps^2*e6_4 + 1/2*ph^2*ps + 1/2*ph^2*e3_1 - 2*ph^2*e5_1 - 5*ph^2*e6_4 - 2*ih^2*e6_4 - 20/3*e6_4
+graph e6_0 = ph^9 + 2*ph^7 + ph^5
+graph e6_4 = e6_4
+graph e7_5 = 0
+graph e7_0 = -3/28*ph^11 + 1/56*ph^10*ps + 1/84*ph^9*is*e3_1 - 23/84*ph^9 + 1/168*ph^8*ps + 1/168*ph^8*e3_1 - 1/7*ph^7 + 1/21*ph^3*is*e6_4 + 1/42*ph^2*e6_4
+graph V = 0
+graph U = 0
+graph T = 0
+unit pivots [(1, 'e3_0'), (0, 'e4_1'), (3, 'e4_0'), (2, 'e4_2'), (9, 'e4_3'), (7, 'e5_4'), (6, 'e5_0'), (4, 'e6_3'), (15, 'e5_3'), (13, 'e6_5'), (5, 'e5_2'), (12, 'e6_0'), (14, 'U'), (11, 'e7_3'), (23, 'e6_1'), (22, 'e7_5'), (10, 'e7_2'), (18, 'e7_0'), (17, 'e8_4'), (16, 'e8_3'), (20, 'e8_1'), (25, 'V'), (32, 'T')]
+survivors [8, 19, 21, 24, 26, 27, 28, 29, 30, 31, 33] ['e3_2', 'e3_3', 'e4_4']
+remaining row 8 [('e3_2', 17), ('e3_3', 29), ('e4_4', 8)] rhs terms 30
+remaining row 19 [('e3_2', 60), ('e3_3', 85), ('e4_4', 34)] rhs terms 101
+remaining row 21 [('e3_2', 102), ('e3_3', 142), ('e4_4', 64)] rhs terms 163
+remaining row 24 [('e3_2', 37), ('e3_3', 55), ('e4_4', 19)] rhs terms 64
+remaining row 26 [('e3_2', 41), ('e3_3', 59), ('e4_4', 20)] rhs terms 70
+remaining row 27 [('e3_2', 31), ('e3_3', 47), ('e4_4', 15)] rhs terms 56
+remaining row 28 [('e3_2', 78), ('e3_3', 108), ('e4_4', 44)] rhs terms 134
+remaining row 29 [('e3_2', 79), ('e3_3', 109), ('e4_4', 45)] rhs terms 134
+remaining row 30 [('e3_2', 85), ('e3_3', 116), ('e4_4', 49)] rhs terms 149
+remaining row 31 [('e3_2', 138), ('e3_3', 190), ('e4_4', 87)] rhs terms 222
+remaining row 33 [] rhs terms 0
+three final pivot rows (8, 24, 27) minor terms 93 degree 16
+exact deformation verification, nonzero residual sizes []
+first-order Laurent quotients []
+S cache sha256 1c4756ff421922394d030ee2c80534e06cd2c3883a2be68ddabd93aeb64ae244
+stage 3 nonzero conditions 0
+stage 4 nonzero conditions 0
+Taylor row 0 order 2 (637, 38, (6, 2, 4))
+Taylor row 1 order 2 (477, 36, (6, 2, 4))
+Taylor row 2 order 2 (1042, 45, (7, 2, 5))
+Taylor row 3 order 2 (900, 41, (6, 2, 4))
+Taylor row 4 order 2 (1355, 47, (7, 2, 5))
+Taylor row 5 order 2 (1187, 45, (7, 2, 5))
+Taylor row 6 order 2 (1250, 45, (7, 2, 5))
+Taylor row 7 order 2 (1165, 45, (7, 2, 5))
+Taylor row 8 order 2 (1399, 46, (7, 2, 5))
+Taylor row 9 order 2 (1339, 46, (7, 2, 5))
+Taylor row 10 order 2 (1896, 49, (8, 3, 5))
+Taylor row 11 order 2 (1613, 49, (8, 3, 5))
+Taylor row 12 order 2 (1572, 47, (8, 2, 5))
+Taylor row 13 order 2 (1559, 47, (7, 2, 5))
+Taylor row 14 order 2 (1860, 49, (8, 2, 5))
+Taylor row 15 order 2 (1829, 48, (8, 2, 5))
+Taylor row 16 order 2 (2462, 52, (8, 3, 5))
+Taylor row 17 order 2 (2198, 52, (8, 3, 5))
+Taylor row 18 order 2 (2080, 50, (8, 3, 5))
+Taylor row 19 order 2 (2041, 49, (8, 3, 5))
+Taylor row 20 order 2 (1669, 50, (8, 3, 5))
+Taylor row 21 order 2 (1654, 49, (8, 3, 5))
+Taylor row 22 order 2 (1753, 49, (8, 3, 5))
+Taylor row 23 order 2 (2037, 50, (8, 3, 5))
+Taylor row 24 order 2 (2015, 49, (8, 2, 5))
+Taylor row 25 order 2 (2478, 54, (8, 3, 6))
+Taylor row 26 order 2 (2457, 54, (8, 3, 6))
+Taylor row 27 order 2 (2372, 50, (8, 3, 5))
+Taylor row 28 order 2 (2977, 56, (9, 3, 6))
+Taylor row 29 order 2 (2632, 54, (9, 3, 6))
+Taylor row 30 order 2 (3038, 56, (9, 3, 6))
+Taylor row 31 order 2 (3602, 57, (9, 3, 6))
+Taylor row 33 order 2 0
+output i105_order2_wide.pkl sha256 a83060d1c8a93938b38d4d9becca61b1f0e489ea37705ca9b79f8c3fff25f862
+order 2, projected numerators [(19, (6559, 71, (10, 2, 6))), (21, (10322, 75, (11, 3, 6))), (26, (5791, 67, (9, 2, 5))), (28, (7477, 72, (10, 2, 6))), (29, (6908, 72, (10, 2, 6))), (30, (8266, 73, (10, 2, 6))), (31, (12098, 76, (11, 3, 6))), (33, '0')]
+reduce order 2 by common factors along selected minor
+obstruction 19 removed delta power 0 (6559, 71, (10, 2, 6))
+obstruction 21 removed delta power 0 (10322, 75, (11, 3, 6))
+obstruction 26 removed delta power 0 (5791, 67, (9, 2, 5))
+obstruction 28 removed delta power 0 (7477, 72, (10, 2, 6))
+obstruction 29 removed delta power 0 (6908, 72, (10, 2, 6))
+obstruction 30 removed delta power 0 (8266, 73, (10, 2, 6))
+obstruction 31 removed delta power 0 (12098, 76, (11, 3, 6))
+obstruction 33 removed delta power 0 0
+output i105_order2_norm.pkl sha256 45ae2c7e605b09818fd8b19a080f8436e0c3b7f65e96f9fa4fb9039a64752365
+row 26 (2404, 53, (49, 12, 0, 0, 7, 2, 4))
+row 19 (2817, 57, (53, 12, 0, 0, 8, 2, 5))
+row 29 (2996, 58, (53, 13, 0, 0, 8, 2, 5))
+row 28 (3272, 58, (53, 13, 0, 0, 8, 2, 5))
+row 30 (3691, 59, (54, 14, 0, 0, 8, 2, 5))
+row 21 (4704, 61, (55, 16, 0, 0, 9, 3, 5))
+row 31 (5637, 62, (56, 17, 0, 0, 9, 3, 5))
+order2 global gcd [] polynomials 7
+locus input ddc96c263326c312446f1c7ab865027ac1c4a1742eb793bd2293377fcfcaf7fd
+Z2LINE_g4.ms 7e2c453ad15566b45b26688beafea0458b5fbee97c59f188324b9d409f594971
+Z2LINE_g16.ms 546acf941705095fa9c1262eabcf2fe30507630b34631c7c15602fd5b48aa23f
+Z2LINE_g4.ms: OK
+Z2LINE_g16.ms: OK
+rc=0 end 2026-11-27T09:50:00-05:00
+
