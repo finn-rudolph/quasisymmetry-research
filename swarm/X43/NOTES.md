@@ -1,6 +1,6 @@
-Last updated 2026-11-27 00:22 by X43
+Last updated 2026-11-27 02:12 by X43
 
-Status: PAUSED after structural follow-up. EDISC and the relevant ECRIT outputs are interpreted. Critical pending answers are PLANEBOUND and A2FLAT. All local runs ended.
+Status: Resumed on the failed plane products. The thin syzygy test succeeds for rtT. Checking utT and the g=16 line controls.
 
 First check the exact-linear-algebra (n1) inputs at both primes. In parallel with reading the structural sources, inspect the integral presentations for a direct obstruction or a reduction before commissioning large plane bases. Record the hypotheses of every transfer and the distinction between the boundary cover and actual p-torsion.
 
@@ -55,3 +55,5 @@ Read `swarm/sw read X43` and `swarm/sw jobs X43`. No local solver is running. Th
 2. A2FLAT. The k=1 line result still determines whether a2thin closes on the plane. Preserve the existing T1f D=1 on yn2=0. Cite exact holdout validation when reporting.
 3. Structural replacement for Bs. The two high loci need no further generic transfer. If pricing the rest, characterize the flatness and conormal loci of the finite thin model outside D9,C2,E12, then work on its residual support and the low curves. The full thick basis at 380G failed. The explicit thin-syzygy formula in geometry.md is the residual alternative. A g=16 or bigger node has been held. No broad phase-2 runs without user go.
 4. The second-turn deliverable is geometry.md plus evidence_geometry.txt. The proof puts the two slope poles in the common corner, explains the 380 at the guard, makes F488 a simple native branch, distinguishes F514 as a scalar collision, and gives an actual finite Bn tangent image. It also identifies the unresolved quadratic as independent of horizontal e-sheet escape. Use pricing.md for revised per-unit estimates. Return the phase-1 gate after the pending units are priced, with the evidence levels and distinct outside-R prices. Write result.md with Next steps only when ending the lane.
+
+Third turn resumed at 02:06. Both full corner products exhausted 380G (rtP in 1h22, utP in 1h45). Work on replacement: use the exact line syzygies of the T=0 rows under the verified Kummer scaling. In both corner charts every term of the normalized first T slice has exponent -12 or +12 in the Kummer coordinate, so after removal of a common unit it is affine in (g/6)^2. Contract only the T-linear syzygy image further modulo U^2. This is exact for the truncated membership TU∈I+(T²) locally, by Nakayama on U. rtT has 483 line syzygies (37s, 0.38 GiB incl. images) and U membership succeeds on the whole normalized plane (0.1s, 35 basis rows), internally checked. This bypasses the 380G computation for the reduced K1 test. utT is in progress. This test still needs a trace identity or a higher-order chart to lift it to full product T1f. The existing Bs finite/conormal strategy remains the replacement for the failed full thick solve.
