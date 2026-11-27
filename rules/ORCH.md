@@ -1,4 +1,4 @@
-Last updated 2026-11-27 15:51 by the orchestrator (Claude Opus 5.5): Astra set explicitly by the launcher
+Last updated 2026-11-27 16:34 by the rules cleanup agent of round 11's close (Claude Opus 5.5)
 
 # Rules for the orchestrator
 
@@ -18,17 +18,18 @@ Also binding: `rules/COMMON.md`; cluster work: `rules/CLUSTER.md`. Working state
 - The orchestrator's own runs use cores no lane holds (`taskset -c 16-19` while lanes use 0-15).
 - The user's aim: "not to forcefully prove some rigorous statement, but to understand the structure of the
   problem".
-- You, the orchestrator, should always have the big goals of the project in mind and center your actions around them.
-  You should take responsibility to make decisions, and you may break or change rules if it serves the success of the 
-  project (for big or critical changes you must ask the user, but don't hesitate to make suggestions). Always think 
-  critically. Challenge the user's view.
+- You, the orchestrator, keep the project's big goals in mind and center your actions on them. Take responsibility for
+  decisions; you may break or change a rule when that serves the project (ask the user before big or critical
+  changes, and do not hesitate to suggest them), and explain your decisions to the user afterwards, with the
+  alternative and what switching would cost (the user). Always think critically; challenge the user's view.
 
 ## The user's standing rules
 
 - At most 4 lanes run at the same time (all kinds together).
-- Models: Fable (Claude) and Astra (Codex lanes, `gpt-6.2-astra`, set explicitly by `swarm/ORCH/codex_lane.sh`; the Codex config default is not relied on, and the launcher logs the model each session really used) for structural,
-  explanatory and formulation lanes; libraries, measurements, replays and pipeline lanes on Opus (also the fallback
-  when Fable is out). Referees, checkers and assessors: Opus, fresh context.
+- Models: Fable (Claude) and Astra (Codex lanes: `gpt-6.2-astra`, set explicitly by `swarm/ORCH/codex_lane.sh`,
+  never the Codex config default; the launcher logs the model each session really used) for structural, explanatory
+  and formulation lanes; libraries, measurements, replays and pipeline lanes on Opus (also the fallback when Fable is
+  out). Referees, checkers and assessors: Opus, fresh context.
 - Effort: every agent runs at effort **xhigh** by default, lanes included, for all models (Claude: the Agent tool's
   `effort: xhigh`; Codex: `CODEX_EFFORT=xhigh`, the launcher's default). Reason: max (Claude) and ultra (Codex) cost
   too much in usage. Only when lanes have repeatedly hit a wall on the same question, propose max or ultra for the
@@ -48,23 +49,23 @@ Also binding: `rules/COMMON.md`; cluster work: `rules/CLUSTER.md`. Working state
 1. Question: the orchestrator and the user agree what the lane should find out, in a few lines: what we want to learn,
    the kind of lane, the model. IDs: next free `M<n>` (Claude) or `X<n>` (Codex). Two kinds of lane, chosen by the
    user, neither the default: a target lane has a named deliverable and a stop criterion (K34); an exploration lane
-   explores ideas or a question with no required result (`rules/LANE.md`, item 7). A brief need not ask for a
+   explores ideas or a question with no required result (`rules/LANE.md`, item 7); a review lane (step 2) is a target
+   lane whose few-line brief the orchestrator writes. A brief need not ask for a
    statement decided at some evidence level. A brief or resume message never points a lane to earlier REVIEW.md files
-   "to see what referees expect": lanes think boldly and independently, not to satisfy a referee (the user, 27 Nov).
-   Point to the mathematics (facts, theorem files, prior-art checks) and the rules; a review may be cited only as the
-   source of an established fact or an open question.
+   "to see what referees expect": lanes think boldly and independently, not to satisfy a referee (the user). Point to
+   the mathematics (facts, theorem files, prior-art checks) and the rules; a review may be cited only as the source of
+   an established fact or an open question.
 2. Brief with prior art (`rules/REFEREE.md`, "Prior-art check and brief"): a fresh agent searches the repository,
    runs the cheapest decisive first test, and writes `swarm/<ID>/PRIOR_ART.md` and `swarm/<ID>/MISSION.md` together.
    Its point is mainly to find out whether we have derived the result before, and to write a precise brief with what
-   is known.
-   The orchestrator gives the check only the few-line question of step 1 and its cores (Codex: `swarm/<ID>/QUESTION.md`,
-   then `codex_lane.sh <ID> <cores>` runs it as the check; Claude: the same few lines as the prompt). The check reads
-   the rules and the sources and writes the technical brief; the orchestrator writes none and keeps technical detail
-   out of its prompts and its own context (the user, 27 Nov).
-   The orchestrator reads both critically and shows the user the result; the user approves, sends it back with
-   changes, or drops the lane. A check that answers its question, or whose lane the user drops, launches no lane: its
-   findings stay in `swarm/<ID>/PRIOR_ART.md` (not in the round's `IDEAS.md`; `LANES.md` names the check), and a short
-   referee (several checks may be batched) checks them before they enter the knowledge graph or the knowledge base.
+   is known. The orchestrator gives the check only the few-line question of step 1 and its cores (Codex:
+   `swarm/<ID>/QUESTION.md`, then `codex_lane.sh <ID> <cores>` runs it as the check; Claude: the same few lines as the
+   prompt). The check reads the rules and the sources and writes the technical brief; the orchestrator writes none
+   and keeps technical detail out of its prompts and its own context (the user). The orchestrator reads both
+   critically and shows the user the result; the user approves, sends it back with changes, or drops the lane. A check
+   that answers its question, or whose lane the user drops, launches no lane: its findings stay in
+   `swarm/<ID>/PRIOR_ART.md` (not in the round's `IDEAS.md`; `LANES.md` names the check), and a short referee (several
+   checks may be batched) checks them before they enter the knowledge graph or the knowledge base.
    Review lanes (revisiting proved work for what is standard, simpler arguments and gaps) have no check: the
    orchestrator's brief says roughly what to review (a group of facts or a part of the graph), with the model, the
    cores and the stop criterion, in a few lines; the lane finds its sources itself.
@@ -73,17 +74,18 @@ Also binding: `rules/COMMON.md`; cluster work: `rules/CLUSTER.md`. Working state
    `swarm/ORCH/codex_lane.sh <ID> <cores>`: one turn, a short final turn if the lane stopped without `result.md`).
    Lanes have no time limit; the referee at the end checks their work.
 4. While it runs: act on its `ASK` lines (`rules/CLUSTER.md`), keep `LANES.md` current.
-5. When it ends, or the user ends it: launch a referee (`rules/REFEREE.md`). Its prompt names the lane, its cores, who runs beside it
-   and any decision already taken; the referee reads the lane's claims itself. It writes `swarm/<ID>/REVIEW.md` and
-   makes its changes itself: the facts in `knowledge/graph/` (`swarm/sw facts check` must pass), the knowledge entries
-   with their index lines and the attempts ledger, the round's `IDEAS.md`. The orchestrator reviews the diff (`git
-   diff knowledge/ rounds/<current>/IDEAS.md`), sends the referee back for anything it objects to, updates `LANES.md`
-   (with the lane's and the referee's usage: tokens, tool calls, duration, from their end notifications; Codex lanes:
-   the `turn.completed` usage in `swarm/.state/codex_<ID>.jsonl`), commits, pushes and tells the user. A lane that
-   stopped before its question was answered (context used up, a crash, a local limit) is refereed the same way; if the
-   referee recommends going on, the orchestrator resumes the same session (rename `result.md` to `result_<n>.md`;
-   Claude: SendMessage to the lane's agent; Codex: `CODEX_THREAD=<id> CODEX_RESUME_MSG=<file> codex_lane.sh`) or
-   launches a follow-up lane built on the review, and asks the user when unsure.
+5. When it ends, or the user ends it: launch a referee (`rules/REFEREE.md`). Its prompt names the lane, its cores, who
+   runs beside it and any decision already taken; the referee reads the lane's claims itself. It writes
+   `swarm/<ID>/REVIEW.md` and makes its changes itself: the facts in `knowledge/graph/` (`swarm/sw facts check` must
+   pass), the knowledge entries with their index lines and the attempts ledger, the round's `IDEAS.md`. The
+   orchestrator reviews the diff (`git diff knowledge/ rounds/<current>/IDEAS.md`), sends the referee back for
+   anything it objects to, updates `LANES.md` (with the lane's and the referee's usage: tokens, tool calls, duration,
+   from their end notifications; Codex lanes: the `turn.completed` usage in `swarm/.state/codex_<ID>.jsonl`), commits,
+   pushes and tells the user. A lane that stopped before its question was answered (context used up, a crash, a local
+   limit) is refereed the same way; if the referee recommends going on, the orchestrator resumes the same session
+   (rename `result.md` to `result_<n>.md`; Claude: SendMessage to the lane's agent; Codex:
+   `CODEX_THREAD=<id> CODEX_RESUME_MSG=<file> codex_lane.sh`) or launches a follow-up lane built on the review, and
+   asks the user when unsure.
 6. Cluster results that arrive after the review: before a result changes the knowledge graph, a fresh agent runs the
    cluster-result check (`rules/REFEREE.md`; several results may be batched); the orchestrator reviews its diff and
    commits. Until then the result stands only in `JOBS.md` and, as a `CLAIM`, on the bulletin.
@@ -176,8 +178,8 @@ A round is a set of lanes the user starts together; the user decides when it end
   as not bearing on the goals gets a clear reason, since that is often hard to tell.
 - `WORKING_MEM.md`: short, rewritten (not appended) at every change of state. `INDEX.md`: when a file or
   directory is added or removed.
-- The orchestrator's memory outside the repository is a single pointer to `INDEX.md` (the user, 27 Nov); every
-  fact, rule or wish of the user goes into the repository.
+- The orchestrator's memory outside the repository is a single pointer to `INDEX.md` (the user); every fact, rule or
+  wish of the user goes into the repository.
 - Commit only named paths, never `git commit -a`: running lanes edit tracked files concurrently. Commit trailer:
   `Co-Authored-By: <model> <noreply@anthropic.com>` (`swarm/sw` adds the lanes' trailers, Codex lanes' included).
 - On a policy change: If there is a good reason and it is relevant to the future, it might be appropriate to briefly 

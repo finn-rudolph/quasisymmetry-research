@@ -1,4 +1,4 @@
-Last updated 2026-11-27 14:46 by the orchestrator (Claude Opus 5.5): Stacks citations through the offline mirror (swarm/sw stacks; the user)
+Last updated 2026-11-27 16:34 by the rules cleanup agent of round 11's close (Claude Opus 5.5)
 
 # Rules for every agent (lanes, referees, checkers, orchestrator)
 
@@ -74,7 +74,7 @@ Tags:
 - A `FOUND` needs all four conditions of `PROBLEM_STATEMENT.md` and a script that reproduces the check: residuals at
   round-off on several surfaces, plus a symbolic identity or an `mpmath` check at 40 digits.
 - A `LEMMA` needs a complete written proof in the lane's directory.
-- **Do not prove what is standard** (the user, 27 Nov). Before proving a general statement (commutative algebra,
+- **Do not prove what is standard** (the user). Before proving a general statement (commutative algebra,
   algebraic geometry, PDE, analysis), check whether it is in the Stacks Project or a standard textbook, and if it is,
   cite it precisely instead of proving it. Prove only what is specific to our systems: its hypotheses, how they are
   verified, and how it is applied. (X50's "new" valuative criterion was standard: closures of generic fibres and
@@ -108,8 +108,8 @@ Tags:
   for all parameters needs the parameters symbolic (or an argument): when the symbolic run is not `[1]`, eliminate to
   the parameters (`-e`) and test the exceptional values one stage higher.
 - Exact certificates over Q: parameter lifts (Singular `lift`), straight-line programs, two independent checkers;
-  characteristic 0 (`-P 0`) is evidence, not a certificate. msolve `-S` does not reliably saturate (K44; 0.11.0 and master): saturate with
-  an explicit inverse (Rabinowitsch).
+  characteristic 0 (`-P 0`) is evidence, not a certificate. msolve `-S` does not reliably saturate (K44; 0.11.0 and
+  master): saturate with an explicit inverse (Rabinowitsch).
 - Locally, two symbolic parameters at stage 10 usually exceed 3 GB within minutes: such runs go to the cluster.
 
 ## Setup (workstation)
@@ -121,8 +121,9 @@ Tags:
   `SW_MEM_GB=<n>` for more memory, one run at a time, up to the RAM available at its start less 1 GB, or 6 GB if that
   is more (check `free -g`). One heavy process at a time. **Every computation runs through `swarm/sw run`** (msolve,
   Singular, any script that computes), never directly in your shell: all agents' runs share one cap (the RAM less
-  6 GB; the workstation has 15 GB), and a process killed for memory outside it stops the session of every agent. A run stopped by a local limit (timeout, memory) is an
-  unfinished run, not a result: report it as unfinished, with what it would need, never as "no answer" or `DEAD`.
+  6 GB), and a process killed for memory outside it stops the session of every agent. A run stopped by a local limit
+  (timeout, memory) is an unfinished run, not a result: report it as unfinished, with what it would need, never as
+  "no answer" or `DEAD`.
   A script that ends without its answer (a solver's NO ANSWER, a time-out, a failed reconstruction or verification)
   prints why and exits with a non-zero status (3), so that a cluster job running it ends FAILED, `afternotok` fires
   and nobody reads it as done.
@@ -138,7 +139,7 @@ Tags:
 - Shared code: `qslib/` (small, essential, tested; `qslib/README.md`): msolve input/output, exact helpers, the
   acceptance tests, a generic cluster driver, reference jet engines. Tests: `MALLOC_ARENA_MAX=2 swarm/sw run <ID> -m
   pytest -q qslib/tests` (about 3 min on two cores).
-- Cluster (MIT Engaging): free; only the orchestrator submits jobs; lanes request them (`rules/LANE.md`, Cluster
+- Cluster (MIT Engaging): only the orchestrator submits jobs; lanes request them (`rules/LANE.md`, Cluster
   requests). Referees and checkers may read job outputs there (read-only:
   `timeout 60 ssh -o BatchMode=yes engaging '...'`). Details: `rules/CLUSTER.md`.
 - Wait loops ("until <log shows a result>; do sleep; done"): give every loop a timeout (`timeout 3600 bash -c '...'`)

@@ -1,4 +1,4 @@
-Last updated 2026-11-26 23:34 by the orchestrator (Claude Opus 5.5): cost of the cluster: fair share and the per-user caps (the user); weights of msolve runs
+Last updated 2026-11-27 16:34 by the rules cleanup agent of round 11's close (Claude Opus 5.5)
 
 # Cluster rules (orchestrator only)
 
@@ -17,28 +17,31 @@ Lanes request jobs as in `rules/LANE.md` (Cluster requests). This file is how th
   scipy, Singular); msolve builds in `~/opt`, one per CPU type (picked by the drivers): master and 0.11.0.
 - Storage: scratch and pool (`~/orcd/pool`) have 1 TB per user each, which `df` does not show (a full quota shows only
   as "Disk quota exceeded" on a write, and every job writing there fails). Checkpoint images fill it (K90).
-  A third place, given by the user on 25 Nov: `~/orcd/scratch/orch/gpool`, a symlink (on the cluster, not in git) to
-  the user's own directory in their group's shared pool (5 TB, shared with other people). Ours is only what lies below
-  the link's target: never read, touch or delete anything outside it (the other directories belong to other people).
-  Write at most 4.5 TB there. Never write the target path into a committed file (it names people): the strip below
-  turns it into `GPOOL`. For checkpoint images when scratch and pool are tight (M88's five runs since 25 Nov).
+  A third place, given by the user: `~/orcd/scratch/orch/gpool`, a symlink (on the cluster, not in git) to the user's
+  own directory in their group's shared pool (5 TB, shared with other people), for checkpoint images when scratch and
+  pool are tight. Ours is only what lies below the link's target: never read, touch or delete anything outside it
+  (the other directories belong to other people). Write at most 4.5 TB there. Never write the target path into a
+  committed file (it names people): the strip below turns it into `GPOOL`.
 - Deleting on the cluster (orchestrator only): `swarm/ORCH/cluster_rm.sh [--dry-run] <path> ...` (paths under
   `~/orcd/scratch/orch`, `pool/<path>`, or `gpool/<path>`, which must lie below the gpool link's target; worktrees
-  with `--worktree mhd_<name>`). It refuses top levels, checkouts,
-  files git tracks, and whatever a queued or running job names (inside a job's directory only with
-  `--inside-job-dir`, never in a live `<tag>.ckpt`). Delete without asking: images of runs that ended and will not be
-  continued (also cancelled ones), partial `.temp` images, a copy made redundant by a verified copy, regenerable
-  scratch of ended lanes (generator in git), worktrees no job uses. Ask the user first for anything else, above all
-  results or certificates outside git that a fact or a README cites (e.g. `out/M55/L1CERT`). A NOTE row in `JOBS.md`
-  for each deletion (what, size, why); the script logs to `swarm/.state/cluster_rm.log`.
+  with `--worktree mhd_<name>`). It refuses top levels, checkouts, files git tracks, and whatever a queued or running
+  job names (inside a job's directory only with `--inside-job-dir`, never in a live `<tag>.ckpt`). Delete without
+  asking: images of runs that ended and will not be continued (also cancelled ones), partial `.temp` images, a copy
+  made redundant by a verified copy, regenerable scratch of ended lanes (generator in git), worktrees no job uses. Ask
+  the user first for anything else, above all results or certificates outside git that a fact or a README cites (e.g.
+  `out/M55/L1CERT`). A NOTE row in `JOBS.md` for each deletion (what, size, why); the script logs to
+  `swarm/.state/cluster_rm.log`.
 - Strip user names and home paths from anything copied into the repository (`swarm/ORCH/cluster_out.py` does):
-  `sed -E 's#/home/[^ ]*#~#g; s#/orcd/pool/[0-9]+/[a-z0-9]+_shared/[a-z0-9]+#GPOOL#g; s#/orcd/scratch/orcd/[0-9]+/[a-z0-9]+#~/orcd/scratch#g; s#/orcd/pool/[0-9]+/[a-z0-9]+#~/orcd/pool#g'`.
+  `sed -E 's#/home/[^ ]*#~#g; s#/orcd/pool/[0-9]+/[a-z0-9]+_shared/[a-z0-9]+#GPOOL#g; s#/orcd/scratch/orcd/[0-9]+/[a-z0-9]+#~/orcd/scratch#g; s#/orcd/pool/[0-9]+/[a-z0-9]+#~/orcd/pool#g; s#[a-z0-9]+@orcd-login#USER@orcd-login#g'`.
+  `ls -l` on the cluster prints the user name as owner: use `ls -lgG`. `reports/notes.md` is the user's: never commit
+  it (the user).
 
 ## Partitions and limits
 
 - Cost: Engaging costs the project no money. Its costs are the user's slurm fair share (later jobs wait longer) and
-  the per-user caps (4 TB of memory for running jobs, 256 jobs): a large request delays the other lanes' jobs. A second
-  prime for a decisive mod-p step needs no special justification. AWS costs money (`rules/ORCH.md`, standing rules).
+  the per-user caps (4 TB of memory for running jobs, 256 jobs): a large request delays the other lanes' jobs. A
+  second prime for a decisive mod-p step needs no special justification. AWS costs money (`rules/ORCH.md`, standing
+  rules).
 - `mit_normal`: 96 cores / 386 GB / 12 h per user, never preempted. Its queue can be days long on priority (start
   estimates of days, even for small jobs, while mit_preemptable started within hours): check `squeue --start -j <id>`
   after submitting.
@@ -77,17 +80,16 @@ Lanes request jobs as in `rules/LANE.md` (Cluster requests). This file is how th
   safe, but in-place edits are not): add a mode or copy to a new name.
 - Exact Gröbner runs: `msolve -g 2 -m 2000` (pair cap; without it exact runs were OOM-killed at 380 GB in the symbolic
   preprocessing of a new degree). Heavy (AX)-type runs: 32 cores, 380 GB, 24-48 h on `mit_preemptable`.
-- **A run whose expected answer is `[1]`, at a prime in (2^15, 2^16) (65521, 65519): `-l 44`** (probabilistic linear
-  algebra: a `[1]` is sound, and exact `-l 2` was 3-4x slower, K60). Exact `-l 2` (msolve's default) only where a
-  non-unit answer is read: bases, eliminations, leading monomials, dimension counts, controls that must come out
-  consistent. Name it in every request: `gen_solve.sh -l 44`, `msolve_ckpt.sbatch ... -l 44`, `run_msolve(...,
-  linalg=44)`; none of them sets it by default. (M77's Q2PLANE ran exact for two days because its request named no
-  `-l`; the user, 25 Nov.)
-- **Weights of msolve runs with two or more symbolic parameters, or expected above 32 GB** (K70; M105 and its
-  referee; the user, 26 Nov). The request names its weights: the unknowns' vector and scale, and the guard weight g
-  (each Rabinowitsch variable z -> z^g; `python -m qslib.msolve reweight IN OUT --guards g` in the generator step,
-  printing both sha256). **The default is g = 4.** Before a run requested at 128G or more, the line check decides
-  (`python -m qslib.calibrate IN --par ...` in the run's own mode: g = 1 against g = 4 on one generic line; minutes):
+- **A run whose expected answer is `[1]`, at a prime in (2^15, 2^16) (65521, 65519): `-l 44`** (the user;
+  probabilistic linear algebra: a `[1]` is sound, and exact `-l 2` was 3-4x slower, K60). Exact `-l 2` (msolve's
+  default) only where a non-unit answer is read: bases, eliminations, leading monomials, dimension counts, controls
+  that must come out consistent. Name it in every request: `gen_solve.sh -l 44`, `msolve_ckpt.sbatch ... -l 44`,
+  `run_msolve(..., linalg=44)`; none of them sets it by default.
+- **Weights of msolve runs with two or more symbolic parameters, or expected above 32 GB** (K70; the user). The
+  request names its weights: the unknowns' vector and scale, and the guard weight g (each Rabinowitsch variable
+  z -> z^g; `python -m qslib.msolve reweight IN OUT --guards g` in the generator step, printing both sha256).
+  **The default is g = 4.** Before a run requested at 128G or more, the line check decides (`python -m qslib.calibrate
+  IN --par ...` in the run's own mode: g = 1 against g = 4 on one generic line; minutes):
   - WEIGHTED: g = 4 alone.
   - PLAIN or plain+twin (g = 1 takes less CPU by more than 1.2x): send g = 1 and g = 4 as twins; g = 1 alone only if
     g = 4's largest line matrix is not smaller (it was 3.8-114x smaller on every line pair so far, and memory is what
@@ -100,12 +102,13 @@ Lanes request jobs as in `rules/LANE.md` (Cluster requests). This file is how th
     send the plane's pick (M106: g = 16 ran 3.8x faster than g = 4 on a plane where the lines could not rank them,
     and was the only weight whose volume fit).
 
-  The thresholds 1.2x and 1.5x are provisional (about ten line pairs; no plane has yet tested a line that favoured
-  g = 1): revise them, and K70, as plane pairs answer. A line's memory says nothing about its plane's; its largest
-  matrix is the only memory signal. Keep the previous weighting as a twin only when the run decides a statement and
-  the per-user memory allows. Never weight solve mode. Read bases, leading ideals and vdim of a weighted run as the
-  weighted ideal's; a `[1]`, a membership of a power of an unsubstituted variable (M93's tau^3) and an elimination to
-  unsubstituted variables are the input's (`qslib/README.md`, "Weighted inputs").
+  The thresholds (1.2x above; the calibrator's 1.5x between PLAIN and plain+twin) are provisional (about ten line
+  pairs; no plane has yet tested a line that favoured g = 1): revise them, and K70, as plane pairs answer. A line's
+  memory says nothing about its plane's; its largest matrix is the only memory signal. Keep the previous weighting as
+  a twin only when the run decides a statement and the per-user memory allows. Never weight solve mode. Read bases,
+  leading ideals and vdim of a weighted run as the weighted ideal's; a `[1]`, a membership of a power of an
+  unsubstituted variable (M93's tau^3) and an elimination to unsubstituted variables are the input's
+  (`qslib/README.md`, "Weighted inputs").
 - Long msolve runs (over about 12 h on `mit_preemptable`): the checkpointing driver
   `swarm/M84/cluster/msolve_ckpt.sbatch` (DMTCP; usage at its top; K82). Take images every 2-4 h. A requeue or a
   resubmission of the same command resumes from the newest image, also past the 48 h limit, but only on the same CPU
@@ -114,8 +117,8 @@ Lanes request jobs as in `rules/LANE.md` (Cluster requests). This file is how th
   answer <tag>.answer --mode g2`. Delete `<tag>.ckpt/` after the run, also after a cancel. Each checkpoint write needs
   room for a second image (about the run's memory peak) and a failed write stops msolve (K90): before submitting, add
   the running runs' images (`find ~/orcd/scratch -name '*.dmtcp*' -size +1G`) and twice the new one's; put a run that
-  does not fit in an `<outdir>` on pool, or submit it with `CKPT_ONE=1` (room for one image; no image while a write
-  runs). The interval cannot be changed once the run has started.
+  does not fit in an `<outdir>` on pool or gpool (Storage), or submit it with `CKPT_ONE=1` (room for one image; no
+  image while a write runs). The interval cannot be changed once the run has started.
 - **msolve master (commit 0ae16f24) is the build for every run**, trusted like a release: 4-6x faster than 0.11.0
   on our inputs and the same F4 computation (K81), so its answers need no 0.11.0 run. The tooling uses a master
   binary only after it has passed the master suite (lane M91: master against 0.11.0 on systems with known answers;
@@ -124,9 +127,9 @@ Lanes request jobs as in `rules/LANE.md` (Cluster requests). This file is how th
   100+ GB): a decisive mod-p step gets a second prime. `qslib.msolve` and the drivers use the node's admitted master
   build by default (`python -m qslib.msolve which`; registry `qslib/msolve_passes.jsonl`) and refuse an unadmitted one
   (exit 5); name 0.11.0 explicitly where it is wanted (`MSOLVE_VER=0.11.0`, `executable=`). A checkpoint directory
-  started before 25 Nov is continued only with `MSOLVE_VER` given (exit 4). Record the binary path (master's `msolve -V` prints 0.11.0); for `-e` runs set `--elim-drl`
-  explicitly (`--elim-drl 0` is 0.11.0's computation). Lint every input: master still misreads some forms silently
-  (`qslib/README.md`, "msolve format pitfalls").
+  started before 25 Nov is continued only with `MSOLVE_VER` given (exit 4). Record the binary path (master's
+  `msolve -V` prints 0.11.0); for `-e` runs set `--elim-drl` explicitly (`--elim-drl 0` is 0.11.0's computation).
+  Lint every input: master still misreads some forms silently (`qslib/README.md`, "msolve format pitfalls").
 - After submitting: a `SUB` row in `rounds/<current>/JOBS.md` (request, job IDs, resources) and, for a lane, a
   bulletin line with the IDs. When a job ends: read its output on the cluster; `swarm/ORCH/cluster_out.py
   <lane>/<request> <job IDs> [-o <dir under out/>]` drafts the `OUT` row (sacct state, times, restarts, batch peak
@@ -140,7 +143,6 @@ Lanes request jobs as in `rules/LANE.md` (Cluster requests). This file is how th
 - Rows of `JOBS.md`: `| time | request | event | job IDs | details |`, events `REQ` (lane, via `swarm/sw ask`),
   `SUB`, `OUT`, `NOTE`. Append only; never edit earlier rows. Times from `date '+%m-%d %H:%M'` or `cluster_out.py`.
   Jobs of earlier rounds are logged in the current round's `JOBS.md` when they report.
-
 - Cancel, requeue or deprioritise a job whenever there is a good reason, without asking: it is no longer needed (its
   question answered or dropped, its lane asks), superseded, wrong (input, code, node), stuck (a bad node), or it holds
   resources that more important work waits for (the per-user memory limit). Use `swarm/ORCH/cancel.sh [--requeue |

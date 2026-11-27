@@ -24,10 +24,10 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
 
 ## Policies in force (details in the rules)
 
-- Lanes: at most 4 at once; no time limit, no checkpoints, effort xhigh for every agent (max only on the user's go
+- Lanes: at most 4 at once; no time limit, effort xhigh for every agent (max only on the user's go
   after repeated walls); a prior-art check and brief before a new lane (ORCH.md, A lane's life, 2); the referee at the
   end; an unfinished lane is resumed or followed up on the referee's word. Usage of every lane and referee into LANES.md.
-- Cluster: free; lanes request freely and pause for the answers; submit their ASK lines at once (16-32 cores, up to
+- Cluster: structure first (rules/LANE.md); lanes pause for the answers; submit their ASK lines at once (16-32 cores, up to
   380 GB, 48 h; msolve: rules/CLUSTER.md; DMTCP for long runs). Exclude node1305, node4802, node4803, node4100-c1, node5702-c1, node5800-c1 (the drivers do). A decisive OUT row
   gets its cluster-result check promptly (round 10's lesson: the chart AN plane waited 1.5 days). A script that ends
   without its answer exits 3 (COMMON.md); older pinned worktrees (e.g. mhd_m85a at 44f643d) still exit 0 on NO
@@ -36,9 +36,7 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`, `rules/COMMON.md`, `rules/REFEREE.md
   an entry set aside gets a clear reason. Next free numbers in R11: I75, U32.
 - The user values decisions taken and explained afterwards (rules/ORCH.md, Role); still ask for big rule
   changes, money (AWS only when asked), destructive actions. Cancelling cluster jobs: rules/CLUSTER.md (a good reason suffices).
-- Privacy: never commit cluster user names, cluster home paths or e-mail addresses; strip every copied log with
-  `sed -E 's#/home/[^ ]*#~#g; s#/orcd/scratch/orcd/[0-9]+/[a-z0-9]+#~/orcd/scratch#g; s#[a-z0-9]+@orcd-login#USER@orcd-login#g'`;
-  `ls -l` on the cluster prints the user name as owner: use `ls -lgG`. `reports/notes.md` is the user's: never commit it.
+- Privacy: rules/CLUSTER.md (stripping logs, `ls -lgG`, `reports/notes.md`) and rules/COMMON.md (Git).
 - Times in files: always from `date`, never written by hand (several wrong times in round 10).
 
 ## Round 11: what we want to do now

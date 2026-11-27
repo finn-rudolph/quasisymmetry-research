@@ -1,4 +1,4 @@
-Last updated 2026-11-26 23:34 by the orchestrator (Claude Opus 5.5): Cluster requests: structure first, the cluster for choosing a direction and settling what must be computed (the user)
+Last updated 2026-11-27 16:34 by the rules cleanup agent of round 11's close (Claude Opus 5.5)
 
 # Rules for lanes
 
@@ -29,7 +29,7 @@ do not redo it.
    `swarm/<ID>/scratch/`, which git ignores; commit the generator, the command and the output's sha256 in a small
    `.txt`. Logs, small answers and proofs that your claims cite stay committed (K69). An unfinished run needs a longer
    `SW_TIMEOUT` (up to an hour), a larger `SW_MEM_GB` or a cluster request; a computation that does not fit these
-   limits goes to the cluster at once (Cluster requests below).
+   limits goes to the cluster (Cluster requests below), not into a local workaround.
 5. **Economy.** Read references by line range, never whole long files; keep script output short; do not print large
    arrays or long expressions.
 6. **Pivot.** When an approach fails, post `DEAD` with the reason and its exact scope (what was shown to fail, under
@@ -53,8 +53,8 @@ do not redo it.
 
 ## Cluster requests
 
-**Structure first; the cluster serves your thinking, it does not replace it** (the user, 26 Nov). The project's aim
-is understanding: an identity, a valuation argument, a chart, a reason why a statement holds. Look for that first. You
+**Structure first; the cluster serves your thinking, it does not replace it** (the user). The project's aim is
+understanding: an identity, a valuation argument, a chart, a reason why a statement holds. Look for that first. You
 cannot reach the cluster yourself; the orchestrator submits your jobs as soon as your `ASK` line appears. Use it for
 two things:
 - **Choosing a direction:** when you cannot tell which route is most promising and a computation would tell you (a
@@ -80,9 +80,11 @@ Limits per job: up to 32 cores, 380 GB (nodes up to 1.5 TB), 48 h.
 
 1. Write the request into `swarm/<ID>/cluster/README.md`, one section per request, named `<request>`: exact commands
    (from the repository root), resources (cores, memory, time), expected answer and what each possible answer means,
-   priority. For an msolve run with two or more symbolic parameters, also its weights (guard weight g = 4 by default)
-   and the line check's table (`python -m qslib.calibrate IN --par ... --json`), or why it was skipped
-   (`rules/CLUSTER.md`, "Weights"; K70). Commit it (`swarm/sw commit` or `sync`).
+   priority. For an msolve run with two or more symbolic parameters or expected above 32 GB, also its weights (guard
+   weight g = 4 by default) and the line check's table (`python -m qslib.calibrate IN --par ... --json`), or why it
+   was skipped (`rules/CLUSTER.md`, Submitting, "Weights"; K70). In every msolve command name the linear algebra:
+   `-l 44` where the expected answer is `[1]`, exact `-l 2` where a non-unit answer is read (`rules/CLUSTER.md`,
+   Submitting). Commit it (`swarm/sw commit` or `sync`).
 2. Register it: `swarm/sw ask <ID> <request> "<one line: what and why>"`. This appends a `REQ` row to
    `rounds/<current>/JOBS.md` and posts an `ASK` line.
 3. The orchestrator appends `SUB` (job IDs) and `OUT` (outcome) rows for your request. `swarm/sw jobs <ID>` shows

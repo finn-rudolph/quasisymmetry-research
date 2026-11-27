@@ -1,4 +1,4 @@
-Last updated 2026-11-25 08:23 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-27 16:34 by the rules cleanup agent of round 11's close (Claude Opus 5.5)
 
 # Rules for referees and checkers
 
@@ -46,26 +46,29 @@ Input: the job's logs and answers (on the cluster or copied into `rounds/<curren
 `rounds/<current>/JOBS.md`, the lane's `cluster/README.md` (what the job means), the generator. Check that the input
 the job solved is the one the generator writes (hash); that the code that ran is the submitted one (a restarted job
 runs the checkout of its restart: compare the commit that `shell_job.sbatch` logs at every start); that the answer
-is read correctly (unit, basis, no answer; lint, guards, prime); and what it means for the statement. Write a dated addendum at the end of the lane's
-`REVIEW.md` (a few lines: reading, checks done, grade, the facts changed) and make the graph changes and the
-attempts-ledger line yourself (`swarm/sw facts check` must pass). About 20 minutes; several results may be checked
-together.
+is read correctly (unit, basis, no answer; lint, guards, prime); and what it means for the statement. Write a dated
+addendum at the end of the lane's `REVIEW.md` (a few lines: reading, checks done, grade, the facts changed) and make
+the graph changes and the attempts-ledger line yourself (`swarm/sw facts check` must pass). About 20 minutes; several
+results may be checked together.
 
 ## Prior-art check and brief (before a lane is launched)
 
-Input: the question agreed by the orchestrator and the user (`rules/ORCH.md`, "A lane's life", step 1). Read
-`knowledge/INDEX.md`, `knowledge/attempts.md` (the ledger of attempts), `swarm/sw facts render --index`, the round's
-`IDEAS.md`, and search the repository (`swarm/*/result.md`, `swarm/*/REVIEW.md`, `swarm/ORCH/referee_round*.md`,
-`reports/`, the bulletins) for earlier attempts at the same question or method. Run the cheapest decisive first test
-(at most about an hour, on the cores the orchestrator names). Then write two files.
-`swarm/<ID>/PRIOR_ART.md` (as short as the matter allows):
+Input: the question agreed by the orchestrator and the user (`rules/ORCH.md`, "A lane's life", step 1), in
+`swarm/<ID>/QUESTION.md` or your prompt; the brief is yours to write. Read `knowledge/INDEX.md`,
+`knowledge/attempts.md` (the ledger of attempts), `swarm/sw facts render --index`, the round's `IDEAS.md`, and search
+the repository (`swarm/*/result.md`, `swarm/*/REVIEW.md`, `swarm/ORCH/referee_round*.md`, `reports/`, the bulletins)
+for earlier attempts at the same question or method. Run the cheapest decisive first test (at most about an hour, on
+the cores the orchestrator names). Then write two files. `swarm/<ID>/PRIOR_ART.md` (as short as the matter allows):
 - **Closest earlier attempts**: lane, what it did, what came out, file pointers.
 - **What is new** in the proposal compared with them (or: nothing).
 - **Expected failure mode**: where, from what is known, the approach is most likely to stop, and why.
 - **Cheapest decisive first test**: the computation or argument of at most an hour that shows early whether the
   approach can work; run it and report what it measured (or why it could not be run).
 - **Required reading**: the knowledge entries, the graph topics (`swarm/sw facts render --topic <tag>`) or facts
-  (`show <id>`) the lane must read in full, and the earlier files it must know.
+  (`show <id>`) the lane must read in full, and the earlier files it must know. Required reading and the brief point
+  to the mathematics (facts, theorem files, prior-art checks) and the rules, never to earlier `REVIEW.md` files "to
+  see what referees expect" (a review only as the source of an established fact or an open question): lanes think
+  boldly and independently (the user).
 - **Recommendation**: launch / do not launch (with the reason); what the brief had to give up or change against the
   question, and why.
 `swarm/<ID>/MISSION.md`, the brief, built on what the search and the test found: the question, what is known (with

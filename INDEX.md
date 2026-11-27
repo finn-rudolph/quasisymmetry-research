@@ -1,4 +1,4 @@
-Last updated 2026-11-24 16:57 by the graph and process-files cleanup agent of round 10's close (Claude Opus 5.5)
+Last updated 2026-11-27 16:34 by the rules cleanup agent of round 11's close (Claude Opus 5.5)
 
 # Index
 
@@ -10,11 +10,11 @@ Research project: an exact quasisymmetric MHD equilibrium, or a proof that none 
 | File | What | Who reads it |
 |---|---|---|
 | `PROBLEM_STATEMENT.md` | goal, equations, acceptance tests for a candidate, references in `refs/` | everyone |
-| `rules/COMMON.md` | rules for every agent: general principles, files, git, evidence levels, bulletin tags, standards, msolve, setup and running code | everyone |
+| `rules/COMMON.md` | rules for every agent: general principles, files, git, evidence levels, bulletin tags, standards (proofs; citations, the Stacks Project through its offline mirror), msolve, setup and running code | everyone |
 | `rules/LANE.md` | lane protocol, cluster requests and pauses | lanes |
-| `rules/REFEREE.md` | referee after a lane, cluster-result check, prior-art check before a lane | referees, checkers |
+| `rules/REFEREE.md` | referee after a lane, cluster-result check, prior-art check and brief before a lane | referees, checkers |
 | `rules/ORCH.md` | orchestrator: role, the user's standing rules, life of a lane and of a round, keeping the files clean | orchestrator |
-| `rules/CLUSTER.md` | MIT Engaging: access, partitions, drivers, job log, watcher | orchestrator |
+| `rules/CLUSTER.md` | MIT Engaging: access, storage and deletion, partitions, drivers, the msolve build, `-l 44` and guard weights, job log, cancelling, watcher | orchestrator |
 | `rounds/CURRENT` | name of the active round (one at a time) | everyone |
 | `swarm/sw facts render --index` | what is proved, claimed and open: generated from the knowledge graph `knowledge/graph/` (one file per fact; `README.md` there); `--topic <tag>`, `show <id>` for detail; a snapshot `rounds/R<n>/STATUS.md` is generated at a round's close | everyone |
 | `rounds/<round>/IDEAS.md` | the round's ideas (none lost: each tried, set aside or carried over) and the ledger of unexplained regularities (from R9) | orchestrator, the user, lanes |
@@ -29,30 +29,38 @@ Research project: an exact quasisymmetric MHD equilibrium, or a proof that none 
 
 ## Directories
 
-- `swarm/<ID>/`: one directory per lane, for good (C*, P*: round 1; L*: round 2; M*, X*: rounds 3-10; X* are Codex
+- `swarm/<ID>/`: one directory per lane, for good (C*, P*: round 1; L*: round 2; M*, X*: rounds 3-11; X* are Codex
   lanes; S*: lanes under special rules set by the user, from round 10). Each has `MISSION.md` (brief), `NOTES.md`
   (memory), `result.md` (final; `result_<n>.md` or `result_cp1.md` for an earlier stop of a resumed lane),
   `theorem.md` where it writes proofs, from round 8 `PRIOR_ART.md` and `REVIEW.md` (the referee's scripts and logs in
   `review/`; a checkpoint review `CHECKPOINT_1.md`, M83); cluster requests in `cluster/README.md` (a lane that submits
-  its own jobs logs them in `cluster/JOBS.md`: S1, M84). A prior-art check that launched no lane leaves `PRIOR_ART.md`
-  and `prior/`, sometimes its brief `MISSION.md`, and once refereed `REVIEW.md` and `review/` (M67-M69, M73; M74, M77,
-  M78 refereed together in `rounds/R10/CHECKS_REVIEW.md`; M72, M82 not refereed). `swarm/sw` is the lanes' tool (sync,
-  post, read, commit, run, ask, jobs, status, changed; `facts` for the fact graph).
-- `swarm/ORCH/`: orchestrator files. `cluster/` (job drivers, `rules/CLUSTER.md`; `index_wave.sh` runs several
-  indices in one array task; `submit_<lane>.sh`: the orchestrator's submissions of a lane's requests, M70, M75, M77,
-  X41; `m83_recon_more.sh`: M83's Lemma G' reconstruction with more primes), `watch_cluster_local.sh` (watcher), `cancel.sh` (cancels, requeues or deprioritises cluster jobs; logs to `.state/cancel.log`),
-  `cluster_out.py` (drafts JOBS.md OUT rows, copies stripped logs; tests `test_cluster_out.py`, fixtures
-  `test_data/`), `codex_lane.sh` (Codex lane launcher), `rules_cleanup_2026-11-24.md` (the rules cleanup of 24 Nov:
-  proposals, the user's decisions, where removed text lives); archives: `referee_round2.md`, `referee_round3.md`
-  (referee reports of rounds 2-7, one section per lane, cluster addenda), `referee_checks/` (scripts of those
-  referees), `vacuum_U_background.md`, `guide_factcheck.md`. The checkpointing msolve driver and the msolve-master
-  wrapper are M84's: `swarm/M84/cluster/msolve_ckpt.sbatch`, `with_master.sh` (`rules/CLUSTER.md`, Submitting).
+  its own jobs logs them in `cluster/JOBS.md`: S1, M84). A Codex prior-art check starts from `QUESTION.md` (from round
+  11). A prior-art check that launched no lane leaves `PRIOR_ART.md` and `prior/`, sometimes its brief `MISSION.md`,
+  and once refereed `REVIEW.md` and `review/` (a batched referee writes into one of them or into the round's
+  directory, e.g. `rounds/R10/CHECKS_REVIEW.md`); the round's `LANES.md` names the checks. `swarm/sw` is the lanes'
+  tool (sync, post, read, commit, run, ask, jobs, status, changed; `facts` for the fact graph; `stacks` for the
+  offline Stacks Project).
+- `swarm/ORCH/`: orchestrator files. `cluster/` (job drivers, `rules/CLUSTER.md`; `index_wave.sh` runs several indices
+  in one array task; `submit_<lane>.sh`: the orchestrator's submissions of a lane's requests, M70, M75, M77, X41;
+  `m83_recon_more.sh`: M83's Lemma G' reconstruction with more primes), `watch_cluster_local.sh` (watcher),
+  `cancel.sh` (cancels, requeues or deprioritises cluster jobs), `cluster_rm.sh` (deletions on the cluster with
+  safeguards; both log to `swarm/.state/`), `cluster_out.py` (drafts JOBS.md OUT rows, copies stripped logs; tests
+  `test_cluster_out.py`, fixtures `test_data/`), `codex_lane.sh` (Codex launcher: a lane, or its prior-art check from
+  `QUESTION.md`), `rules_cleanup_2026-11-24.md` (the rules cleanup of 24 Nov: proposals, the user's decisions, where
+  removed text lives); archives: `referee_round2.md`, `referee_round3.md` (referee reports of rounds 2-7, one section
+  per lane, cluster addenda), `referee_checks/` (scripts of those referees), `vacuum_U_background.md`,
+  `guide_factcheck.md`. The checkpointing msolve driver is M84's: `swarm/M84/cluster/msolve_ckpt.sbatch`
+  (`rules/CLUSTER.md`, Submitting).
 - `rounds/template/`: templates for a new round's `LANES.md`, `IDEAS.md`, `JOBS.md`, `BULLETIN.md` (`rules/ORCH.md`,
   "A round's life").
-- `rounds/R11/`: round 11 (in preparation while round 10 closes): `LANES.md` (planned lanes).
-- `rounds/R10/`: round 10 (closing): `LANES.md`, `IDEAS.md` (with the entries carried over from round 9),
+- `rounds/R11/`: round 11 (closing): `LANES.md`, `IDEAS.md` (with the entries carried over from round 10),
   `BULLETIN.md`, `JOBS.md`, `cluster_out/` (cluster logs cited as evidence); at the close the refereed record
-  `RESULTS.md` (+ `RESULTS_REVIEW.md`) and `STATUS.md` (snapshot). Also: `panel/` (the round's panel on (AX)(i): a
+  `RESULTS.md` (+ `RESULTS_REVIEW.md`) and `STATUS.md` (snapshot). Also: `STRATEGY.md` (X44's strategy assessment
+  after the two-prime crossing results; its scripts in `strategy/`), `qslib_check/` (the qslib assessment of 24 Nov:
+  `INVENTORY.md`, `PROPOSALS.md`).
+- `rounds/R10/`: round 10 (closed): `LANES.md`, `IDEAS.md` (with the entries carried over from round 9),
+  `BULLETIN.md`, `JOBS.md`, `cluster_out/` (cluster logs cited as evidence), the refereed record `RESULTS.md`
+  (+ `RESULTS_REVIEW.md`), `STATUS.md` (snapshot). Also: `panel/` (the round's panel on (AX)(i): a
   dossier, three models' answers with their work directories, the filter's `SHORTLIST.md`), `CHECKS_REVIEW.md` (the
   referee of the checks M74, M77, M78 and the panel filter's checks), `STRATEGY_i.md` (assessment: what it takes to
   settle (AX)(i) and the (ii-a) first target; its test scripts in `strategy/`), `container_theorem.md` (Theorem 1's
@@ -68,8 +76,12 @@ Research project: an exact quasisymmetric MHD equilibrium, or a proof that none 
 - `reports/`: `guide.tex` (the user's long human-readable account and introduction, compiled `guide.pdf`; updated only
   when the user asks), `quasisymmetry.tex`, `quasisymmetric_search.tex` (reports of rounds 1-3, archives).
 - `refs/`: the papers (LaTeX sources); pointers in `PROBLEM_STATEMENT.md`.
+- `external/`: offline mirrors of external projects, outside git: the Stacks Project (`swarm/sw stacks`,
+  `qslib/stacks.py`; its version in `qslib/stacks_version.txt`).
 - `knowledge/`: the knowledge base: `INDEX.md` (always read), topic files `mathematics.md`, `methods.md`,
   `process.md`, `attempts.md` (ledger of attempts per open statement), `review_log.md` (one table per knowledge
   review); `graph/`: the fact graph (one file per fact, `layout.toml`, schema in `README.md`).
-- `qslib/`: the shared library (small, essential, tested; built by M39): `README.md` (policy, usage, msolve format
-  pitfalls), `msolve.py`, `exact.py`, `acceptance.py`, `cluster/gen_solve.sh`, `engines/`, `tests/`.
+- `qslib/`: the shared library (small, essential, tested; built by M39): `README.md` (policy, modules, usage, msolve
+  format pitfalls), `msolve.py` (with `msolve_suite.py` and `msolve_passes.jsonl`: the master suite and the admitted
+  builds), `weights.py` and `calibrate.py` (guard weights, the line check), `singular.py`, `stacks.py`, `exact.py`,
+  `acceptance.py`, `lanes.py`, `cluster/gen_solve.sh`, `engines/`, `data/`, `tests/`.
