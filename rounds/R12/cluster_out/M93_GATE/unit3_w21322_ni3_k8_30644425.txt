@@ -1,0 +1,32 @@
+cluster_out.py copy of job 30644425 (request M93/GATE), 11-27 17:39 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30644425|M93-gate-unit3_w21322_ni3_k8|mit_preemptable|OUT_OF_MEMORY|0:125|20:45:46|2-00:00:00|2026-11-26T20:52:51|2026-11-27T17:38:37|0|node2901|16|380G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/M93/gate/unit3_w21322_ni3_k8/gate.slurm.out
+30644425.batch|batch||OUT_OF_MEMORY|0:125|20:45:46||2026-11-26T20:52:51|2026-11-27T17:38:37||node2901|16||398456896K||
+30644425.extern|extern||COMPLETED|0:0|20:45:46||2026-11-26T20:52:51|2026-11-27T17:38:37||node2901|16||||
+
+== Slurm log gate.slurm.out (1736 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/M93/gate/unit3_w21322_ni3_k8/gate.slurm.out
+host node3600 job 30631649 segment 0 start 2026-11-26T17:10:47-05:00 cpus 16 build master-spr OMP_WAIT_POLICY=PASSIVE
+binary /orcd~ sha256 128034541113
+cpu: INTEL(R) XEON(R) PLATINUM 8562Y+ | flags cf38e168d88b
+3f23a7a63d59a94e5b7e35ef169be4d814b3f86e1459c6d0a28f04c0cb972b1a  ../out/M93/gate/in/unit3_w21322_ni3_k8.ms
+s1v,nr2,nr3,ni2,t,u,v,zg,tau
+65521
+cmd: /orcd~ -f ../out/M93/gate/in/unit3_w21322_ni3_k8.ms -o ../out/M93/gate/unit3_w21322_ni3_k8/gate.answer -t 16 -v 2 -g 2 (checkpoint every 10800s)
+rc=137 end 2026-11-26T19:02:42-05:00
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:51:53
+	Maximum resident set size (kbytes): 133950840
+[2026-11-26T19:02:42.815] error: Detected 1 oom_kill event in StepId=30631649.batch. Some of the step tasks have been OOM Killed.
+host node2901 job 30644425 segment 1 start 2026-11-26T20:52:54-05:00 cpus 16 build master-spr OMP_WAIT_POLICY=PASSIVE
+binary /orcd~ sha256 128034541113
+cpu: Intel(R) Xeon(R) Platinum 8480+ | flags fae6cbf246f2
+3f23a7a63d59a94e5b7e35ef169be4d814b3f86e1459c6d0a28f04c0cb972b1a  ../out/M93/gate/in/unit3_w21322_ni3_k8.ms
+s1v,nr2,nr3,ni2,t,u,v,zg,tau
+65521
+cmd: /orcd~ -f ../out/M93/gate/in/unit3_w21322_ni3_k8.ms -o ../out/M93/gate/unit3_w21322_ni3_k8/gate.answer -t 16 -v 2 -g 2 (checkpoint every 10800s)
+rc=137 end 2026-11-27T17:38:37-05:00
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 20:45:40
+	Maximum resident set size (kbytes): 397664996
+[2026-11-27T17:38:37.203] error: Detected 1 oom_kill event in StepId=30644425.batch. Some of the step tasks have been OOM Killed.
+
