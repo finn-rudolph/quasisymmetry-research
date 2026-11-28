@@ -19,7 +19,7 @@ and general vacuum. Ideas: `IDEAS.md` (new programmes I119-I126, X57). Lanes: to
 
 ## Lanes
 
-Next free IDs: M115 (Claude), X59 (Codex), S2 (M110: the cores of the writer of the astra-AX statement, the user's experiment outside the swarm; M111: the stacks-check fix). A lane's State cell holds at most about 20 words plus a pointer
+Next free IDs: M116 (Claude), X59 (Codex), S2 (M110: the cores of the writer of the astra-AX statement, the user's experiment outside the swarm; M111: the stacks-check fix). A lane's State cell holds at most about 20 words plus a pointer
 (`rules/ORCH.md`, "Keeping the files clean"); when the lane ends, the usage (tokens, tool calls, duration) of the lane
 and of its referee goes into it (`rules/ORCH.md`, "A lane's life" 5).
 
@@ -30,4 +30,5 @@ and of its referee goes into it (`rules/ORCH.md`, "A lane's life" 5).
 | M111 | library fix (the orchestrator): `swarm/sw stacks check` misses wrapped citations (M109 REVIEW); worktree, tests, rule wording | Opus xhigh, cores 12-15 | 27 Nov 18:56 | ENDED (171k tokens, 57 tool calls, 44 min; commit 3ebb6d5): `stacks check` finds wrapped and distant citations, prints counts, `--all`; 28 tests; COMMON and README wording; M109's open end closed |
 | M112 | short check (the user, 27 Nov): are the astra-AX experiment's generic (i) and (ii-a) claims at L = 15 correct and new to the graph? Report only, no graph changes (`swarm/M112/REVIEW.md`) | Opus xhigh, cores 12-15 | 27 Nov 21:45 | ENDED 23:12 (387k tokens, 118 tool calls, 55 min): (ii-a) first target exact at L = 15 on an implicit Zariski-open set, new; (i), (ii-b) not new; accepted in outline until M112/AXREPRO (`swarm/M112/REVIEW.md`) |
 | M113 | writer for the user's experiment outside the swarm: a self-contained statement of (AX0) for an independent Astra agent (`~/Code/astra-AX0/`) | Opus xhigh, cores 0-3 | 27 Nov 23:55 | ENDED 00:29 (284k tokens, 54 tool calls, 45 min): `~/Code/astra-AX0/STATEMENT.md`, checked against model J (114 checks, `swarm/M113/NOTES.md`); its Astra agent started 00:30 |
-| M114 | writer for the user's experiment outside the swarm: a self-contained statement of (AX_p) for an independent Astra agent (`~/Code/astra-AXp/`) | Opus xhigh, cores 4-7 | 27 Nov 23:55 | running |
+| M114 | writer for the user's experiment outside the swarm: a self-contained statement of (AX_p) for an independent Astra agent (`~/Code/astra-AXp/`) | Opus xhigh, cores 4-7 | 27 Nov 23:55 | ENDED 01:20 (379k tokens, 102 tool calls, 1 h 50): `~/Code/astra-AXp/STATEMENT.md` (elliptic scope, p0 != 0), checked against `qslib.engines.pcross` exactly at L = 6-8 (`swarm/M114/NOTES.md`); its Astra agent started 01:27 |
+| M115 | short check (the orchestrator, as M112): are the astra-AX0 experiment's claims ((AX0) at L = 9 off proper algebraic subsets; on h = 0, (ii) for all g1 and (i) for s g1 >= 1/16) correct and new to the graph? Report only, no graph changes (`swarm/M115/REVIEW.md`) | Opus xhigh, cores 0-3 | 28 Nov 01:30 | running |

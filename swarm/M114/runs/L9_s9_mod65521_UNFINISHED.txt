@@ -1,0 +1,35 @@
+stage L = 9, seed 9, mode sym; parameters {'h0': '5/3', 'g0': '1', 's0': '-3/5', 'p0': '5', 'l0': '1'}
+  degree 0: 2 residual coefficients, 2 non-line unknowns of degree 1 (all pivots), 0 left-over combinations, 0 non-zero  (0.0 s)
+  degree 1: 10 residual coefficients, 10 non-line unknowns of degree 2 (all pivots), 0 left-over combinations, 0 non-zero  (0.0 s)
+  degree 2: 16 residual coefficients, 14 non-line unknowns of degree 3 (all pivots), 2 left-over combinations, 0 non-zero  (0.0 s)
+  degree 3: 32 residual coefficients, 29 non-line unknowns of degree 4 (all pivots), 3 left-over combinations, 1 non-zero  (0.0 s)
+  degree 4: 42 residual coefficients, 35 non-line unknowns of degree 5 (all pivots), 7 left-over combinations, 2 non-zero  (0.1 s)
+  degree 5: 66 residual coefficients, 56 non-line unknowns of degree 6 (all pivots), 10 left-over combinations, 5 non-zero  (0.1 s)
+  degree 6: 80 residual coefficients, 64 non-line unknowns of degree 7 (all pivots), 16 left-over combinations, 8 non-zero  (0.3 s)
+  degree 7: 112 residual coefficients, 91 non-line unknowns of degree 8 (all pivots), 21 left-over combinations, 13 non-zero  (0.8 s)
+  (1) h0 = -d_x B_z(0)                                               OK
+  (1) g0 = -2 d_z^2 psi(0)                                           OK
+  (1) d_y^2 psi(0) = 0                                               OK
+  (1) d_x^2 psi(0) = -(g0/2 - 2 hh + 2 s0)                           OK
+  (1) B(0) = e_y, d_x B_y(0) = 1, psi(0) = d_x psi(0) = 0            OK
+  (1) s(x) = S_u(e_x, B x e_x) on the axis = s^ + l(psi_0) a^2/2, x^0..x^6 OK
+  (1) s(0) = s0                                                      OK
+  (1) m(x) = c(psi)(u_y + i u_z) on the axis = m_v, real part, x^0..x^7 OK
+  (1) m(x) = c(psi)(u_y + i u_z) on the axis = m_v, imaginary part, x^0..x^7 OK
+  conditions per degree (degree, residual coefficients, unknowns, left-over, non-zero): [(0, 2, 2, 0, 0), (1, 10, 10, 0, 0), (2, 16, 14, 2, 0), (3, 32, 29, 3, 1), (4, 42, 35, 7, 2), (5, 66, 56, 10, 5), (6, 80, 64, 16, 8), (7, 112, 91, 21, 13)]
+  engine: 19 conditions E_n[X^r], n + r <= 8: [('E4_re21', 0), ('E4_re21', 1), ('E4_re21', 2), ('E4_re21', 3), ('E4_re21', 4), ('E6_re32', 0), ('E6_re32', 1), ('E6_re32', 2), ('E6_re41', 0), ('E6_re41', 1), ('E6_re41', 2), ('E6_im41', 0), ('E6_im41', 1), ('E6_im41', 2), ('E8_re43', 0), ('E8_re52', 0), ('E8_im52', 0), ('E8_re61', 0), ('E8_im61', 0)]
+  unknowns in the Cartesian conditions: ['a2', 'a3', 'a4', 'a5', 'a6', 'l1', 'l2', 'ni2', 'ni3', 'ni4', 'ni5', 'ni6', 'nr2', 'nr3', 'nr4', 'nr5', 'nr6', 'p1', 'p2', 's1', 's2', 's3', 's4', 's5']
+  unknowns in the engine conditions:    ['a2', 'a3', 'a4', 'a5', 'a6', 'l1', 'l2', 'ni2', 'ni3', 'ni4', 'ni5', 'ni6', 'nr2', 'nr3', 'nr4', 'nr5', 'nr6', 'p1', 'p2', 's1', 's2', 's3', 's4', 's5']
+  Cartesian: pivots in order: ['s1', 's2', 'ni3', 'nr4', 's3', 'ni4', 'a4', 'nr5', 's4', 'ni5', 'a5', 'nr6', 's5', 'ni6'] ; stuck: 5 [54, 83, 127, 200, 304]
+  engine   : pivots in order: ['s1', 's2', 'nr4', 's3', 'ni4', 'ni3', 'nr5', 's4', 'ni5', 'a4', 'nr6', 'a5', 's5', 'ni6'] ; stuck: 5 [83, 421, 421, 421, 421]
+  (2) not triangular (stuck: Cartesian 5, engine 5)
+      same pivots; Q-ranks of the set-aside polynomials: engine 5, Cartesian 5, together 6; pivot expressions differing: 6 (rank with them 8)
+  (2) ideal of the Cartesian conditions = ideal of the engine conditions (exact over Q; same pivots, set-aside parts with the same Q-span, pivot expressions agreeing modulo it): UNDECIDED by this test
+Traceback (most recent call last):
+  File "~/Code/mhd/swarm/M114/cartelim.py", line 677, in <module>
+    sc += singular.emit('CinE', 'size(reduce(CE, GE)) + size(reduce(GD, GE))') + '\n'
+                                                           ^^^^^^^^^^
+  File "~/Code/mhd/qslib/singular.py", line 107, in values
+    raise SingularError("the Singular run is not ok (%s)" % self.reason)
+qslib.singular.SingularError: the Singular run is not ok (timeout after 1500 s (killed))
+[sw] 67 min since your last sync: update swarm/M114/NOTES.md, then run  swarm/sw sync M114 <TAG> "..."

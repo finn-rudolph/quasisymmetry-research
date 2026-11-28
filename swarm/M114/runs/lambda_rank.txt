@@ -1,0 +1,11 @@
+stage L = 6, seed 1, mode num; parameters {'h0': '-5', 'g0': '1/4', 's0': '1', 'p0': '-1/4', 'l0': '-7/4'}
+degree 0: 2 residual coefficients, 2 non-line unknowns; det of the pivot block at p0 = 0..3: 1; constant in p0: True; constant in h0 (7 values): True
+degree 1: 10 residual coefficients, 10 non-line unknowns; det of the pivot block at p0 = 0..11: -128; constant in p0: True; constant in h0 (7 values): True
+degree 2: 16 residual coefficients, 14 non-line unknowns; det of the pivot block at p0 = 0..15: 2304; constant in p0: True; constant in h0 (7 values): True
+degree 3: 32 residual coefficients, 29 non-line unknowns; det of the pivot block at p0 = 0..30: -48922361856; constant in p0: True; constant in h0 (7 values): True
+degree 4: 42 residual coefficients, 35 non-line unknowns; det of the pivot block at p0 = 0..36: -29353417113600; constant in p0: True; constant in h0 (7 values): True
+degree 5: 66 residual coefficients, 56 non-line unknowns; det of the pivot block at p0 = 0..57: -94660740554258644992000000; constant in p0: True; constant in h0 (7 values): True
+degree 6: 80 residual coefficients, 64 non-line unknowns; det of the pivot block at p0 = 0..65: 3339630926754244995317760000000; constant in p0: True; constant in h0 (7 values): True
+degree 7: 112 residual coefficients, 91 non-line unknowns; det of the pivot block at p0 = 0..92: -6276507216426363078292399447943896104960000000000; constant in p0: True; constant in h0 (7 values): True
+M114 LAMBDA RANK (d <= 7): full column rank for every p0 (det constant, non-zero)
+[sw] 61 min since your last sync: update swarm/M114/NOTES.md, then run  swarm/sw sync M114 <TAG> "..."

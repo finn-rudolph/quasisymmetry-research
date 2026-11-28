@@ -1,0 +1,24 @@
+stage L = 7 jet over {'h0': '1/2', 'g0': '-1/5', 's0': '-3/5', 'p0': '-5/2', 'l0': '-1/4'}
+  V_L      True
+  parities True
+  N1       True
+  N2       True
+  N3       True
+  conditions of stage <= L: 336 coefficients (monomials of degree <= L-2 in R1x..R4), 0 non-zero
+  parameter h0 = 1/2 (expected 1/2): OK
+  parameter g0 = -1/5 (expected -1/5): OK
+  parameter s0 = -3/5 (expected -3/5): OK
+  parameter p0 = -5/2 (expected -5/2): OK
+  parameter l0 = -1/4 (expected -1/4): OK
+  d_x^2 psi(0) = -(g0/2 - 2 hh + 2 s0): OK
+  n_0 = m(0) = 1: OK
+  s1 = 60923/18000 (engine 60923/18000): OK
+  nr2 = -1/3 (engine -1/3): OK
+  nr3 = -3 (engine -3): OK
+  ni2 = -2 (engine -2): OK
+  ni3 = 1683719355067/9720000000 (engine 1683719355067/9720000000): OK
+  negative control (B_x top coefficient changed): 2 non-zero conditions -> OK
+  negative control (psi coefficient of degree L-1 changed): 2 non-zero conditions -> OK
+  negative control (P coefficient p_1 changed): 64 non-zero conditions -> OK
+M114 STATEMENT CHECK (swarm/M114/runs/jet_L7_s7.json): ALL OK
+[sw] 61 min since your last sync: update swarm/M114/NOTES.md, then run  swarm/sw sync M114 <TAG> "..."
