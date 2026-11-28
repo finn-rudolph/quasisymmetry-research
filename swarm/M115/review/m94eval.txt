@@ -1,0 +1,12 @@
+jet: h = 0.52680614709135509255, s = -0.1130394912681795433, g = 0.20732346058400465424
+1a. reconstructed coefficients: 108 of chi (degrees 2..9), 248 of u (degrees 1..8); jet has 708 such monomials; max |reconstructed - jet| = 3.24e-168 (jet scale 138.0)
+1a. the jet's other 352 coefficients in these degrees (sigma-parity zeros): max |value| = 0.0
+1b. 29 rel() equations (Delta D coefficients, n = 2..8, and the parameter equation): max |value| = 9.34e-168
+1c. PROOF (2): -1.81e-170;  PROOF (3): -1.61e-170
+2. p_1: 5269 terms, |p_1(jet)| / sum|terms| = 5.69e-178
+2. p_2: 1776 terms, |p_2(jet)| / sum|terms| = 3.11e-175
+2. p_3: 663 terms, |p_3(jet)| / sum|terms| = 6.15e-174
+2. p_4: 421 terms, |p_4(jet)| / sum|terms| = 8.26e-174
+2. p_5: 190 terms, |p_5(jet)| / sum|terms| = 1.38e-173
+2. control (V perturbed by 1e-6 relative): |p_i| = 2.63e-8, 3.63e-9, 8.03e-11, 5.34e-11, 5.88e-12
+RESULT: recurrence reproduces the jet and its equations vanish: True; the five case-I polynomials vanish at the jet: True; control: True

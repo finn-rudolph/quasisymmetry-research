@@ -1,0 +1,11 @@
+start 01:43:16
+low        OK      0.1 s
+repeated   OK      0.8 s
+zero       OK      1.1 s
+  part 1: 5 input polynomials, V-degrees [3, 3, 2, 2, 1]
+proj1      OK     19.9 s
+  part 2: 5 input polynomials, V-degrees [1, 2, 2, 1, 1]
+proj2      OK      1.3 s
+ALL REQUESTED STEPS PASSED in 23.2 s
+exit 0
+end 01:43:40
