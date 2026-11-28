@@ -43,7 +43,11 @@ round 11's record: `rounds/R11/RESULTS.md` (refereed); results: `swarm/sw facts 
   only a statement of (AX) at finite stages, in `~/Code/astra-AX/`. Killed 27 Nov 20:53 by the 4 GB memory cap of
   its systemd scope (a child hit the cap and the scope stopped). It left `PROOF.md`; the user chose not to resume.
   Lesson: a capped scope needs `-p OOMPolicy=continue`, or one child's OOM kills the agent.
-- Next free IDs: M113, X59, S2.
+- Next free IDs: M115, X59, S2.
+- The user's experiments outside the swarm (27 Nov night; no lanes, no referees unless the user asks): independent
+  Astra agents (max effort, web search, no project context) on (AX0) in `~/Code/astra-AX0/` (cores 0-3) and on (AX_p)
+  in `~/Code/astra-AXp/` (cores 4-7). Writers M113, M114 (Opus) write each `STATEMENT.md`; I leak-check it, then
+  launch the agent with a 2.5 GB cap and `OOMPolicy=continue` (the workstation has about 4.4 GB free).
 - M112 ended 23:12 (`swarm/M112/REVIEW.md`): the astra-AX experiment's (ii-a) first target, exact at L = 15 on an
   implicit Zariski-open set, is new; (i) and (ii-b) are not. Its rerun M112/AXREPRO (30779733) passed every step at 23:39 (`JOBS.md` OUT row).
   Decisions for the user:

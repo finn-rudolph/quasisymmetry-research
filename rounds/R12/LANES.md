@@ -19,7 +19,7 @@ and general vacuum. Ideas: `IDEAS.md` (new programmes I119-I126, X57). Lanes: to
 
 ## Lanes
 
-Next free IDs: M113 (Claude), X59 (Codex), S2 (M110: the cores of the writer of the astra-AX statement, the user's experiment outside the swarm; M111: the stacks-check fix). A lane's State cell holds at most about 20 words plus a pointer
+Next free IDs: M115 (Claude), X59 (Codex), S2 (M110: the cores of the writer of the astra-AX statement, the user's experiment outside the swarm; M111: the stacks-check fix). A lane's State cell holds at most about 20 words plus a pointer
 (`rules/ORCH.md`, "Keeping the files clean"); when the lane ends, the usage (tokens, tool calls, duration) of the lane
 and of its referee goes into it (`rules/ORCH.md`, "A lane's life" 5).
 
@@ -29,3 +29,5 @@ and of its referee goes into it (`rules/ORCH.md`, "A lane's life" 5).
 | X58 | strategy (the user, 27 Nov): rank R12's programmes I119-I126 and the carried ideas, propose R12's lanes (`swarm/X58/MISSION.md`) | Astra (Codex, gpt-6.2-astra), effort xhigh, cores 4-7 | 27 Nov 18:24 | ENDED 18:40 (16 min, gpt-6.2-astra; 7.99M input tokens, 7.85M cached, 36k output): four lanes proposed in priority order (`swarm/X58/strategy.md`); user to choose |
 | M111 | library fix (the orchestrator): `swarm/sw stacks check` misses wrapped citations (M109 REVIEW); worktree, tests, rule wording | Opus xhigh, cores 12-15 | 27 Nov 18:56 | ENDED (171k tokens, 57 tool calls, 44 min; commit 3ebb6d5): `stacks check` finds wrapped and distant citations, prints counts, `--all`; 28 tests; COMMON and README wording; M109's open end closed |
 | M112 | short check (the user, 27 Nov): are the astra-AX experiment's generic (i) and (ii-a) claims at L = 15 correct and new to the graph? Report only, no graph changes (`swarm/M112/REVIEW.md`) | Opus xhigh, cores 12-15 | 27 Nov 21:45 | ENDED 23:12 (387k tokens, 118 tool calls, 55 min): (ii-a) first target exact at L = 15 on an implicit Zariski-open set, new; (i), (ii-b) not new; accepted in outline until M112/AXREPRO (`swarm/M112/REVIEW.md`) |
+| M113 | writer for the user's experiment outside the swarm: a self-contained statement of (AX0) for an independent Astra agent (`~/Code/astra-AX0/`) | Opus xhigh, cores 0-3 | 27 Nov 23:55 | running |
+| M114 | writer for the user's experiment outside the swarm: a self-contained statement of (AX_p) for an independent Astra agent (`~/Code/astra-AXp/`) | Opus xhigh, cores 4-7 | 27 Nov 23:55 | running |
