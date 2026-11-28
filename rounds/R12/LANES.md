@@ -10,7 +10,7 @@ and general vacuum. Ideas: `IDEAS.md` (new programmes I119-I126, X57). Lanes: to
 
 - What the theorems still need, and where each open end now lives: `rounds/R11/RESULTS.md` Sec. 4.
 - X43 (Astra, paused; row below): resume when X43/PLANEBOUND nr3wt and X43/A2FLAT answer (`JOBS.md`).
-- Cluster: M93's two 380 GB gate reruns; the I95SING Singular controls, then a cluster-result check on d8c90967
+- Cluster: the I95SING Singular controls (M93's two gate reruns ended out of memory, `JOBS.md`), then a cluster-result check on d8c90967
   (`JOBS.md` NOTE rows).
 - Refereed 27 Nov 18:56 (batched short referee, the user): M93, M107, M108, X43's check, M109 (`swarm/<ID>/REVIEW.md`).
 - Graph open ends (`rounds/R11/RESULTS_REVIEW.md`): 6770bf8b's second leg (pcross at rational points); a second

@@ -37,7 +37,7 @@ round 11's record: `rounds/R11/RESULTS.md` (refereed); results: `swarm/sw facts 
   whether exact Q-models become tool facts (the user decides later).
 - Running: X43 paused (cores 8-11 kept), resume when X43/PLANEBOUND nr3wt answers (`CODEX_THREAD=$(cat
   swarm/.state/X43.thread)`, resume message pointing to the JOBS OUT rows). Free cores: 0-7, 12-15.
-- Pending cluster: OUT row for M93's s0-edge gate rerun; the I95SING controls, then OUT rows and a cluster-result
+- Pending cluster: the I95SING controls, then OUT rows and a cluster-result
   check on d8c90967 (`JOBS.md` NOTE rows).
 - The user's experiment outside the swarm (no lane, no referee unless the user asks): an Astra max-effort agent given
   only a statement of (AX) at finite stages, in `~/Code/astra-AX/`. Killed 27 Nov 20:53 by the 4 GB memory cap of

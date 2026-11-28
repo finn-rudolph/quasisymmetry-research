@@ -1,0 +1,50 @@
+cluster_out.py copy of job 30644422 (request M93/GATE), 11-27 22:23 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30644422|M93-gate-unitedge_s0_k8|mit_preemptable|OUT_OF_MEMORY|0:125|10:18:27|2-00:00:00|2026-11-27T12:01:18|2026-11-27T22:19:45|2|node3507|16|380G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/M93/gate/unitedge_s0_k8/gate.slurm.out
+30644422.batch|batch||OUT_OF_MEMORY|0:125|10:18:27||2026-11-27T12:01:18|2026-11-27T22:19:45||node3507|16||398459812K||
+30644422.extern|extern||COMPLETED|0:0|10:18:27||2026-11-27T12:01:18|2026-11-27T22:19:45||node3507|16||||
+
+== Slurm log gate.slurm.out (3356 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/M93/gate/unitedge_s0_k8/gate.slurm.out
+host node5106 job 30631647 segment 0 start 2026-11-26T17:08:28-05:00 cpus 16 build master-znver4 OMP_WAIT_POLICY=PASSIVE
+binary /orcd~ sha256 079957cf7dd9
+cpu: AMD EPYC 9135 16-Core Processor | flags 84bf6466cf9a
+6538d1e2487ee9ca1ab799baba938caea7c9f9fda171eafaa2f3e448bf7cf1c4  ../out/M93/gate/in/unitedge_s0_k8.ms
+s1v,nr2,nr3,ni2,ni3,t,u,zg,v
+65521
+cmd: /orcd~ -f ../out/M93/gate/in/unitedge_s0_k8.ms -o ../out/M93/gate/unitedge_s0_k8/gate.answer -t 16 -v 2 -g 2 (checkpoint every 10800s)
+rc=137 end 2026-11-26T18:58:43-05:00
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:50:12
+	Maximum resident set size (kbytes): 133958668
+[2026-11-26T18:58:43.273] error: Detected 1 oom_kill event in StepId=30631647.batch. Some of the step tasks have been OOM Killed.
+host node2435 job 30644422 segment 1 start 2026-11-26T20:49:35-05:00 cpus 16 build master-spr OMP_WAIT_POLICY=PASSIVE
+binary /orcd~ sha256 128034541113
+cpu: INTEL(R) XEON(R) PLATINUM 8562Y+ | flags 8a64f5e141f2
+6538d1e2487ee9ca1ab799baba938caea7c9f9fda171eafaa2f3e448bf7cf1c4  ../out/M93/gate/in/unitedge_s0_k8.ms
+s1v,nr2,nr3,ni2,ni3,t,u,zg,v
+65521
+cmd: /orcd~ -f ../out/M93/gate/in/unitedge_s0_k8.ms -o ../out/M93/gate/unitedge_s0_k8/gate.answer -t 16 -v 2 -g 2 (checkpoint every 10800s)
+[2026-11-27T11:50:25.396] error: *** JOB 30644422 ON node2435 CANCELLED AT 2026-11-27T11:50:25 DUE TO PREEMPTION ***
+host node1621 job 30644422 segment 2 start 2026-11-27T11:56:09-05:00 cpus 16 build master-znver4 OMP_WAIT_POLICY=PASSIVE
+binary /orcd~ sha256 079957cf7dd9
+cpu: AMD EPYC 9654 96-Core Processor | flags 93644648a787
+checkpoint present but from another CPU type (INTEL(R) XEON(R) PLATINUM 8562Y+ | flags 8a64f5e141f2): from scratch
+6538d1e2487ee9ca1ab799baba938caea7c9f9fda171eafaa2f3e448bf7cf1c4  ../out/M93/gate/in/unitedge_s0_k8.ms
+s1v,nr2,nr3,ni2,ni3,t,u,zg,v
+65521
+cmd: /orcd~ -f ../out/M93/gate/in/unitedge_s0_k8.ms -o ../out/M93/gate/unitedge_s0_k8/gate.answer -t 16 -v 2 -g 2 (checkpoint every 10800s)
+[2026-11-27T11:56:50.146] error: *** JOB 30644422 ON node1621 CANCELLED AT 2026-11-27T11:56:50 DUE TO PREEMPTION ***
+host node3507 job 30644422 segment 3 start 2026-11-27T12:01:20-05:00 cpus 16 build master-spr OMP_WAIT_POLICY=PASSIVE
+binary /orcd~ sha256 128034541113
+cpu: INTEL(R) XEON(R) PLATINUM 8562Y+ | flags cf38e168d88b
+checkpoint present but from another CPU type (AMD EPYC 9654 96-Core Processor | flags 93644648a787): from scratch
+6538d1e2487ee9ca1ab799baba938caea7c9f9fda171eafaa2f3e448bf7cf1c4  ../out/M93/gate/in/unitedge_s0_k8.ms
+s1v,nr2,nr3,ni2,ni3,t,u,zg,v
+65521
+cmd: /orcd~ -f ../out/M93/gate/in/unitedge_s0_k8.ms -o ../out/M93/gate/unitedge_s0_k8/gate.answer -t 16 -v 2 -g 2 (checkpoint every 10800s)
+rc=137 end 2026-11-27T22:19:45-05:00
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 10:18:22
+	Maximum resident set size (kbytes): 397711104
+[2026-11-27T22:19:45.820] error: Detected 1 oom_kill event in StepId=30644422.batch. Some of the step tasks have been OOM Killed.
+
