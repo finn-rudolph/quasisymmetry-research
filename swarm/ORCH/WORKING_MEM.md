@@ -1,4 +1,4 @@
-Last updated 2026-11-27 21:40 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-27 23:20 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -43,7 +43,7 @@ round 11's record: `rounds/R11/RESULTS.md` (refereed); results: `swarm/sw facts 
   only a statement of (AX) at finite stages, in `~/Code/astra-AX/`. Killed 27 Nov 20:53 by the 4 GB memory cap of
   its systemd scope (a child hit the cap and the scope stopped). It left `PROOF.md`; the user chose not to resume.
   Lesson: a capped scope needs `-p OOMPolicy=continue`, or one child's OOM kills the agent.
-- Next free IDs: M113, X59, S2. Running: M112 (short check of astra-AX's PROOF.md, cores 12-15).
+- Next free IDs: M113, X59, S2. M112 ended 23:12 (`swarm/M112/REVIEW.md`): the experiment's (ii-a) result is new; its cluster rerun M112/AXREPRO is in `JOBS.md`, then the user decides on graph changes and X43.
 
 ## Large files outside git
 
