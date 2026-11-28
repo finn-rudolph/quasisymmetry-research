@@ -1,0 +1,139 @@
+==== test A
+OK     A L=2 trial 0 (3 engine rows equal, 0 nonzero coefficients without an engine row)
+OK     A L=2 trial 1 (3 engine rows equal, 0 nonzero coefficients without an engine row)
+OK     A L=2 trial 2 (3 engine rows equal, 0 nonzero coefficients without an engine row)
+OK     A L=3 trial 0 (14 engine rows equal, 0 nonzero coefficients without an engine row)
+OK     A L=3 trial 1 (14 engine rows equal, 0 nonzero coefficients without an engine row)
+OK     A L=3 trial 2 (14 engine rows equal, 0 nonzero coefficients without an engine row)
+OK     A L=4 trial 0 (28 engine rows equal, 0 nonzero coefficients without an engine row)
+OK     A L=4 trial 1 (28 engine rows equal, 0 nonzero coefficients without an engine row)
+OK     A L=4 trial 2 (28 engine rows equal, 0 nonzero coefficients without an engine row)
+OK     A L=5 trial 0 (59 engine rows equal, 0 nonzero coefficients without an engine row)
+OK     A L=5 trial 1 (59 engine rows equal, 0 nonzero coefficients without an engine row)
+OK     A L=5 trial 2 (59 engine rows equal, 0 nonzero coefficients without an engine row)
+OK     A L=6 trial 0 (95 engine rows equal, 0 nonzero coefficients without an engine row)
+OK     A L=6 trial 1 (95 engine rows equal, 0 nonzero coefficients without an engine row)
+OK     A L=6 trial 2 (95 engine rows equal, 0 nonzero coefficients without an engine row)
+OK     A L=7 trial 0 (156 engine rows equal, 0 nonzero coefficients without an engine row)
+OK     A L=7 trial 1 (156 engine rows equal, 0 nonzero coefficients without an engine row)
+OK     A L=7 trial 2 (156 engine rows equal, 0 nonzero coefficients without an engine row)
+OK     A L=8 trial 0 (224 engine rows equal, 0 nonzero coefficients without an engine row)
+OK     A L=8 trial 1 (224 engine rows equal, 0 nonzero coefficients without an engine row)
+OK     A L=8 trial 2 (224 engine rows equal, 0 nonzero coefficients without an engine row)
+OK     A L=9 trial 0 (325 engine rows equal, 0 nonzero coefficients without an engine row)
+OK     A L=10 trial 0 (435 engine rows equal, 0 nonzero coefficients without an engine row)
+==== test B
+OK     B L=1 
+OK     B L=2 
+OK     B L=3 
+OK     B L=4 
+OK     B L=5 
+OK     B L=6 
+OK     B L=7 
+OK     B L=8 
+OK     B L=9 
+OK     B L=10 
+==== test C
+   level <= 2 under (N1)-(N3), stage 2, h, s (r = py free): [{cxy: h, cxz: 1, cy: 0, cz: 1, pz: 1, q0: 0, qx: -py + 2*s, w0: 1, wx: -1}]
+OK     C level <= 2 forced (r = d_y u_x(0) the only free datum besides h, s) 
+OK     C W(0) = 4(h - r) on stage-3 jets, (h, r, t) = (0, 1/2, -1) W(0) = -2
+OK     C W(0) = 4(h - r) on stage-3 jets, (h, r, t) = (9/2, -5, 6) W(0) = 38
+OK     C W(0) = 4(h - r) on stage-3 jets, (h, r, t) = (-5, -5/3, 7/5) W(0) = -40/3
+OK     C W(0) = 4(h - r) on stage-3 jets, (h, r, t) = (4, 5/4, -2) W(0) = 11
+==== test C2
+OK     C2 symbolic (h, r, t): stage-3 jets, (N1)-(N3), W(0) = 4(h - r), s = (r + t)/2 W(0) = 4*h - 4*r
+==== test D
+OK     D (h, s) = (-3, 3): stage-5 equations: zero, or in the Q-span of the engine's remaining equations (0) 
+OK     D (h, s) = (-3, 3): spaces 
+OK     D (h, s) = (-3, 3): (N1)-(N4) 
+OK     D (h, s) = (-3, 3): h, s 
+OK     D (h, s) = (-3, 3): g_1 = engine dyG_series[1] 
+OK     D (h, s) = (-3, 3): W(x,0,0) = 2 g_1 x + O(x^2) 
+OK     D (h, s) = (-3, 3): alpha_y, alpha_z, [x]varsigma_M34 = engine ay, az, s1 
+OK     D (h, s) = (-3, 3): varsigma'(0) = s + s1/2 
+OK     D (h, s) = (-3, 3): u_y''(0) = s1 - ay 
+OK     D (h, s) = (-3, 3): u_z''(0) = -az - 2 h s 
+OK     D (h, s) = (-3, 3): u_y'''(0), u_z'''(0) = 6 uy3, 6 uz3 
+   g_1 = 16/3*k3v3^2 - 24*k3v0 + 286/3*k3v3 + 216
+   targets: varsigma_1 = -4/3*k3v3^2 + 3*k3v0 + k3v1 - 71/6*k3v3 + 3; uy2 = 2*k3v1; uz2 = -2*k3v3 + 36; uy3 = 6*k4v2; uz3 = -8*k3v3^2 + 90*k3v0 + 18*k3v1 - 71*k3v3 - 2*k4v4
+OK     D (h, s) = (-5/2, -5/3): stage-5 equations: zero, or in the Q-span of the engine's remaining equations (0) 
+OK     D (h, s) = (-5/2, -5/3): spaces 
+OK     D (h, s) = (-5/2, -5/3): (N1)-(N4) 
+OK     D (h, s) = (-5/2, -5/3): h, s 
+OK     D (h, s) = (-5/2, -5/3): g_1 = engine dyG_series[1] 
+OK     D (h, s) = (-5/2, -5/3): W(x,0,0) = 2 g_1 x + O(x^2) 
+OK     D (h, s) = (-5/2, -5/3): alpha_y, alpha_z, [x]varsigma_M34 = engine ay, az, s1 
+OK     D (h, s) = (-5/2, -5/3): varsigma'(0) = s + s1/2 
+OK     D (h, s) = (-5/2, -5/3): u_y''(0) = s1 - ay 
+OK     D (h, s) = (-5/2, -5/3): u_z''(0) = -az - 2 h s 
+OK     D (h, s) = (-5/2, -5/3): u_y'''(0), u_z'''(0) = 6 uy3, 6 uz3 
+   g_1 = 12/5*k3v3^2 - 9*k3v0 + 297/10*k3v3 + 375/8
+   targets: varsigma_1 = -3/5*k3v3^2 - 3/4*k3v0 + k3v1 - 691/120*k3v3 - 785/96; uy2 = 2*k3v1; uz2 = -2*k3v3 - 50/3; uy3 = 6*k4v2; uz3 = -18/25*k3v3^3 - 189/50*k3v0*k3v3 - 6/25*k3v1*k3v3 - 274/25*k3v3^2 - 849/16*k3v0 + 57/4*k3v1 - 7373/160*k3v3 + 9/25*k4v1 - 3/25*k4v3 - 5465/128
+OK     D (h, s) = (0, -2): stage-5 equations: zero, or in the Q-span of the engine's remaining equations (0) 
+OK     D (h, s) = (0, -2): spaces 
+OK     D (h, s) = (0, -2): (N1)-(N4) 
+OK     D (h, s) = (0, -2): h, s 
+OK     D (h, s) = (0, -2): g_1 = engine dyG_series[1] 
+OK     D (h, s) = (0, -2): W(x,0,0) = 2 g_1 x + O(x^2) 
+OK     D (h, s) = (0, -2): alpha_y, alpha_z, [x]varsigma_M34 = engine ay, az, s1 
+OK     D (h, s) = (0, -2): varsigma'(0) = s + s1/2 
+OK     D (h, s) = (0, -2): u_y''(0) = s1 - ay 
+OK     D (h, s) = (0, -2): u_z''(0) = -az - 2 h s 
+OK     D (h, s) = (0, -2): u_y'''(0), u_z'''(0) = 6 uy3, 6 uz3 
+   g_1 = 8*k3v3^2 - k3v3
+   targets: varsigma_1 = -2*k3v3^2 - 3*k3v0 + k3v1 - 15/4*k3v3 - 2; uy2 = 2*k3v1; uz2 = -2*k3v3; uy3 = 6*k4v2; uz3 = -5*k3v3^3 - 27/2*k3v0*k3v3 - 1/2*k3v1*k3v3 - 75/8*k3v3^2 - 72*k3v0 + 3/4*k4v1 - 1/4*k4v3
+OK     D (h, s) = (5/3, 0): stage-5 equations: zero, or in the Q-span of the engine's remaining equations (0) 
+OK     D (h, s) = (5/3, 0): spaces 
+OK     D (h, s) = (5/3, 0): (N1)-(N4) 
+OK     D (h, s) = (5/3, 0): h, s 
+OK     D (h, s) = (5/3, 0): g_1 = engine dyG_series[1] 
+OK     D (h, s) = (5/3, 0): W(x,0,0) = 2 g_1 x + O(x^2) 
+OK     D (h, s) = (5/3, 0): alpha_y, alpha_z, [x]varsigma_M34 = engine ay, az, s1 
+OK     D (h, s) = (5/3, 0): varsigma'(0) = s + s1/2 
+OK     D (h, s) = (5/3, 0): u_y''(0) = s1 - ay 
+OK     D (h, s) = (5/3, 0): u_z''(0) = -az - 2 h s 
+OK     D (h, s) = (5/3, 0): u_y'''(0), u_z'''(0) = 6 uy3, 6 uz3 
+   g_1 = -24/5*k3v3^2 - 12*k3v0 - 391/15*k3v3 - 500/27
+   targets: varsigma_1 = 6/5*k3v3^2 + k3v1 + 191/60*k3v3; uy2 = 2*k3v1; uz2 = -2*k3v3; uy3 = 6*k4v2; uz3 = -18/5*k3v3^3 + 36/5*k3v0*k3v3 + 3/5*k3v1*k3v3 - 371/20*k3v3^2 - 55/6*k3v1 - 183/8*k3v3 - 9/10*k4v1 + 3/10*k4v3
+OK     D (h, s) = (0, 0): stage-5 equations: zero, or in the Q-span of the engine's remaining equations (2) 
+OK     D (h, s) = (0, 0): spaces 
+OK     D (h, s) = (0, 0): (N1)-(N4) 
+OK     D (h, s) = (0, 0): h, s 
+OK     D (h, s) = (0, 0): g_1 = engine dyG_series[1] 
+OK     D (h, s) = (0, 0): W(x,0,0) = 2 g_1 x + O(x^2) 
+OK     D (h, s) = (0, 0): alpha_y, alpha_z, [x]varsigma_M34 = engine ay, az, s1 
+OK     D (h, s) = (0, 0): varsigma'(0) = s + s1/2 
+OK     D (h, s) = (0, 0): u_y''(0) = s1 - ay 
+OK     D (h, s) = (0, 0): u_z''(0) = -az - 2 h s 
+OK     D (h, s) = (0, 0): u_y'''(0), u_z'''(0) = 6 uy3, 6 uz3 
+   g_1 = -12*k3v0 + 4*k3v2
+   targets: varsigma_1 = k3v1 - k3v2; uy2 = 2*k3v1; uz2 = -2*k3v3; uy3 = 6*k4v2; uz3 = -2*k4v4
+==== test D2
+OK     D2 symbolic (h, s): stage-5 equations: zero or in the span of the remaining engine equations (2) 
+OK     D2 symbolic (h, s): spaces 
+OK     D2 symbolic (h, s): (N1)-(N4) 
+OK     D2 symbolic (h, s): h, s 
+OK     D2 symbolic (h, s): g_1 = engine dyG_series[1] 
+OK     D2 symbolic (h, s): W(x,0,0) = 2 g_1 x + O(x^2) 
+OK     D2 symbolic (h, s): alpha_y, alpha_z, [x]varsigma_M34 = engine ay, az, s1 
+OK     D2 symbolic (h, s): varsigma'(0) = s + (alpha_y + u_y''(0))/2 
+OK     D2 symbolic (h, s): u_y''(0) = s1 - ay 
+OK     D2 symbolic (h, s): u_z''(0) = -az - 2 h s 
+OK     D2 symbolic (h, s): u_y'''(0), u_z'''(0) = 6 uy3, 6 uz3 
+   g_1 = -4*h^3 + 4*h^2*s - 8*h*k3v3 + 8*s*k3v3 - 12*k3v0 + 4*k3v2
+   varsigma_1 = s + k3v1 - k3v2
+   uy2 = 2*k3v1
+   uz2 = -4*h*s - 2*k3v3
+   uy3 = 6*k4v2
+   uz3 = 24*s*k3v0 - 6*h*k3v1 + 2*h*k3v2 - 2*k4v4
+==== test E
+OK     E L=6 h=0: an exact jet in J_L(h, 0, g_1), targets 0 (engine equations zero: True; spaces ok; g_1 = -4; 56 coefficients of the stage-L equations checked)
+OK     E L=6 h=1/5: an exact jet in J_L(h, 0, g_1), targets 0 (engine equations zero: True; spaces ok; g_1 = -2404/125; 79 coefficients of the stage-L equations checked)
+OK     E L=6 h=6: an exact jet in J_L(h, 0, g_1), targets 0 (engine equations zero: True; spaces ok; g_1 = -888; 79 coefficients of the stage-L equations checked)
+OK     E L=8 h=0: an exact jet in J_L(h, 0, g_1), targets 0 (engine equations zero: True; spaces ok; g_1 = -20; 122 coefficients of the stage-L equations checked)
+OK     E L=8 h=-1: an exact jet in J_L(h, 0, g_1), targets 0 (engine equations zero: True; spaces ok; g_1 = -20; 182 coefficients of the stage-L equations checked)
+OK     E L=8 h=-3: an exact jet in J_L(h, 0, g_1), targets 0 (engine equations zero: True; spaces ok; g_1 = 129; 184 coefficients of the stage-L equations checked)
+OK     E L=10 h=0: an exact jet in J_L(h, 0, g_1), targets 0 (engine equations zero: True; spaces ok; g_1 = -42; 225 coefficients of the stage-L equations checked)
+OK     E L=10 h=-9/2: an exact jet in J_L(h, 0, g_1), targets 0 (engine equations zero: True; spaces ok; g_1 = 777/2; 355 coefficients of the stage-L equations checked)
+OK     E L=10 h=-2: an exact jet in J_L(h, 0, g_1), targets 0 (engine equations zero: True; spaces ok; g_1 = 44; 355 coefficients of the stage-L equations checked)
+FAILURES: none (9 s)

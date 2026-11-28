@@ -1,0 +1,8 @@
+Krawczyk PASS (margin 2.96e-38) at h = 0.5268061470913551; s in [-0.1130394912681795433044767 +/- 4.26e-27]
+jet written to ~/Code/mhd/swarm/M113/runs/m94jet_52560m.txt
+stmt: spaces ok; 645 stage-9 coefficients, max |residual| 5.7e-173
+stmt: (N1)-(N4): N1 d_x chi(0) 0.0e+00, N1 d_y chi(0) 0.0e+00, N1 d_z chi(0) - 1 0.0e+00, N2 d_x d_z chi(0) - 1 0.0e+00, N3 u_x(0) 0.0e+00, N3 u_y(0) 0.0e+00, N3 u_z(0) - 1 0.0e+00, N4 W(0) 1.9e-180
+stmt: h = 0.52680614709135509255, s = -0.1130394912681795433044767, g_1 = 0.20732346058400465424
+stmt: W(x,0,0) = 1.9e-180 + 0.41464692116800930847 x + O(x^2)
+stmt: targets varsigma_1 -1.4876e-01, uy2 6.2934e-03, uz2 2.4993e-01, uy3 -8.3624e-01, uz3 2.3816e-01
+RESULT: the certified jet is a point of J_9(h, s, g_1) with s g_1 != 0 under stmt's definitions: True
