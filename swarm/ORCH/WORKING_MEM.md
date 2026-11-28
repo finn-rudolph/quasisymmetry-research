@@ -43,7 +43,15 @@ round 11's record: `rounds/R11/RESULTS.md` (refereed); results: `swarm/sw facts 
   only a statement of (AX) at finite stages, in `~/Code/astra-AX/`. Killed 27 Nov 20:53 by the 4 GB memory cap of
   its systemd scope (a child hit the cap and the scope stopped). It left `PROOF.md`; the user chose not to resume.
   Lesson: a capped scope needs `-p OOMPolicy=continue`, or one child's OOM kills the agent.
-- Next free IDs: M113, X59, S2. M112 ended 23:12 (`swarm/M112/REVIEW.md`): the experiment's (ii-a) result is new; its cluster rerun M112/AXREPRO is in `JOBS.md`, then the user decides on graph changes and X43.
+- Next free IDs: M113, X59, S2.
+- M112 ended 23:12 (`swarm/M112/REVIEW.md`): the astra-AX experiment's (ii-a) first target, exact at L = 15 on an
+  implicit Zariski-open set, is new; (i) and (ii-b) are not. Its rerun M112/AXREPRO is in `JOBS.md`.
+  Decisions for the user once AXREPRO is back:
+  1. Graph changes (M112 only proposed them): a referee enters them after AXREPRO passes?
+  2. X43 (paused, same target at stage 10 mod p) is probably superseded: drop or redirect rather than resume.
+  3. Candidate lane: make the exceptional set explicit, then settle h0 = 0 (closes the (ii-a) first target at finite
+     stages and makes Theorem 1's container form unconditional).
+- The user is on governance work (27 Nov): short rules drafts in `swarm/ORCH/ORCH_draft.md` and `swarm/ORCH/drafts/`; no new lanes meanwhile.
 
 ## Large files outside git
 
