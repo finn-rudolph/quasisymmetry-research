@@ -51,7 +51,9 @@ round 11's record: `rounds/R11/RESULTS.md` (refereed); results: `swarm/sw facts 
     proper algebraic subsets, and on h = 0 part (ii) for all g1 and part (i) for s g1 >= 1/16. Short check M115
     (`swarm/M115/REVIEW.md`): all claims correct (ACCEPTED), little new; Theorem A0's open piece ((i) over Q on
     D(h, s) = 0) untouched. Three optional side facts proposed, for the user.
-  - (AX_p): `~/Code/astra-AXp/`, cores 4-7, running since 28 Nov 01:27 (log `~/Code/astra-AXp.jsonl`); writer M114.
+  - (AX_p): `~/Code/astra-AXp/`, ended 02:09 after 34 min (0.7 GB peak; thread in its log): `PROOF.md` claims (ii-b) at
+    L = 7 on h^ = 0 and L = 9 off a proper algebraic subset; for (i), (ii-a) only that stage 6 is not enough. Unchecked;
+    for the user: a short check, or resume the thread on (i) and (ii-a)?
   - When one ends: read its `PROOF.md`, report to the user; a short check (like M112) only on the user's go.
 - M112 ended 23:12 (`swarm/M112/REVIEW.md`): the astra-AX experiment's (ii-a) first target, exact at L = 15 on an
   implicit Zariski-open set, is new; (i) and (ii-b) are not. Its rerun M112/AXREPRO (30779733) passed every step at 23:39 (`JOBS.md` OUT row).
