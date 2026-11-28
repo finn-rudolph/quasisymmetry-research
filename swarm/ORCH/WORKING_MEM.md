@@ -44,6 +44,8 @@ round 11's record: `rounds/R11/RESULTS.md` (refereed); results: `swarm/sw facts 
   its systemd scope (a child hit the cap and the scope stopped). It left `PROOF.md`; the user chose not to resume.
   Lesson: a capped scope needs `-p OOMPolicy=continue`, or one child's OOM kills the agent.
 - Next free IDs: M116, X59, S2.
+- The watcher is stopped (28 Nov: Claude Code reaped it when memory ran low). Restart it only when the user says so;
+  until then check `squeue --me` by hand. Waiting on it: X43/PLANEBOUND nr3wt, the I95SING controls (`JOBS.md`).
 - The user's experiments outside the swarm (no lanes, no referees unless the user asks): independent Astra agents
   (max effort, web search, no project context, 4 GB cap with `OOMPolicy=continue`), launched by
   `scratchpad/launch_exp.sh <dir> <cores> 4096` after a leak check of the writer's `STATEMENT.md`.
