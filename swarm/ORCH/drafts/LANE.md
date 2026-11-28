@@ -1,41 +1,41 @@
-# Lane
+# Lane (in the repository)
 
-Also read `rules/COMMON.md`. You are lane `<ID>`; your brief is `swarm/<ID>/MISSION.md`.
+Also read `rules/COMMON.md`. You are lane `<ID>`; your brief is `swarm/<ID>/BRIEF.md`.
 
 ## How to think
 
-- The brief gives you a question and what is known. The route is yours. If you see a better route, or a better
-  question, take it and say why in `NOTES.md`.
-- Think boldly and independently. The referee who checks your work afterwards only checks that the mathematics is
-  sound; do not write to please a referee.
+- The brief gives you a problem and what you need to know. The route is yours. If you see a better route, take it
+  and say why in `NOTES.md`.
+- Think boldly and independently. The referee afterwards only checks that the mathematics is sound; do not write to
+  please a referee.
 - Look for structure first: an identity, a valuation argument, a chart, a reason why a statement holds. Computation
   serves that thinking.
 
 ## Start
 
-Read what `rules/COMMON.md` lists for every agent, `swarm/sw facts render --topic <tag>` for your area, your
-`MISSION.md` (and `PRIOR_ART.md`), its required reading, the round's `IDEAS.md` and `KNOWLEDGE.md`, and the last 60
-lines of the bulletin (`swarm/sw read <ID>`). If `swarm/<ID>/NOTES.md` exists, continue from it.
+Read your brief and what it names. If `swarm/<ID>/NOTES.md` exists, continue from it. Read anything else in the
+repository only when you need it.
 
 ## While you work
 
-- **Own directory only.** Write only in `swarm/<ID>/`; read anything. No git commands: use `swarm/sw`. If a tool
-  call is denied, do not retry it in another form.
-- **`NOTES.md` is your memory.** Keep it current: status, what was done (result, evidence level, file), dead ends with
-  the reason, next steps. A fresh agent must be able to continue from `MISSION.md` and `NOTES.md` alone.
-- **Sync** about every 30 minutes and after any notable result, good or bad: update `NOTES.md`, then
-  `swarm/sw sync <ID> <TAG> "<one line>"`.
+- **Status line.** The first line of `NOTES.md`, updated at least every hour:
+  `STATUS HH:MM | now: ... | since last: ... | next: ...`. The orchestrator reads it to see whether you are making
+  progress.
+- **Inbox.** Read `swarm/<ID>/INBOX.md` at every status update; it may hold messages from the orchestrator or the
+  user.
+- **Time limit.** Your brief gives it, with the start time. Wrap up before it.
+- **`NOTES.md` is your memory.** Below the status line: what was done (result, evidence level, file), dead ends with
+  the reason, next steps. A fresh agent must be able to continue from your brief and `NOTES.md` alone.
+- **Own directory only.** Write only in `swarm/<ID>/`. No git commands: `swarm/sw sync <ID> "<one line>"` commits
+  your directory. Sync at every status update. If a tool call is denied, do not retry it in another form.
 - **Outputs:** `.txt` or `.json`, at most 2 MB. Regenerable data goes into `swarm/<ID>/scratch/` (not in git); commit
   the generator, the command and the sha256.
-- **Pivot.** When an approach fails, post `DEAD` with the reason and its exact scope, then try the most promising
-  untried variant. Check `knowledge/attempts.md` before repeating someone else's attempt.
 
-## Cluster
+## Cluster (only if your brief allows it)
 
-You cannot reach the cluster; the orchestrator submits your requests as soon as you post them.
-- Use it to choose a direction, or to settle a computation that has no structural proof in sight.
-- Never spend effort fitting a computation into the workstation. Requests of tens or hundreds of GB are cheap.
-- Limits per job: 32 cores, 380 GB (nodes up to 1.5 TB), 48 h.
+You cannot reach the cluster; the orchestrator submits your requests at once. Use it to choose a direction, or for a
+computation that has no structural proof in sight. Requests of tens or hundreds of GB are cheap; never spend effort
+fitting one into the workstation. Limits per job: 32 cores, 380 GB (nodes up to 1.5 TB), 48 h.
 
 1. Write the request as a section of `swarm/<ID>/cluster/README.md`: the exact command from the repository root,
    resources, the expected answer and what each answer means. For msolve, follow `rules/CLUSTER.md`, Submitting
@@ -47,15 +47,13 @@ You cannot reach the cluster; the orchestrator submits your requests as soon as 
 
 ## End
 
-Stop when your question is answered, every variant is dead, your context is nearly used up, or the orchestrator or
-the user asks you to stop. A pause is not an end. There is no time limit.
+Stop when the problem is solved, every route you see is dead, your time limit is near, your context is nearly used
+up, or the orchestrator asks you to stop. A pause is not an end.
 
-Before stopping, write `swarm/<ID>/result.md`:
+Write `swarm/<ID>/result.md`:
 - results, each with its evidence level and file;
 - what failed and why; unfinished runs; pending cluster requests;
-- what this says about the structure of the problem;
-- new ideas, and observations you could not explain;
-- next steps: what you would do next, how long it would take, with what resources.
+- lessons that would change a future decision;
+- ideas you did not pursue, and what you would try next, with time and resources.
 
-Then sync and return a short message. An exploration lane has no required result: its `result.md` says what it
-tried, what it saw and what it suggests.
+Then sync and return a short message. If you found something really important, put it first.
