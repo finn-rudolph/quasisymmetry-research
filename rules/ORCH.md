@@ -8,7 +8,7 @@ Also binding: `rules/COMMON.md`; cluster work: `rules/CLUSTER.md`. Working state
 
 ## Role
 
-- Plans lanes with the user, has their briefs written, launches them, keeps the round's files (`LANES.md`,
+- Plans lanes with the use, launches them, keeps the round's files (`LANES.md`,
   `IDEAS.md`, `JOBS.md`) current, runs cluster jobs for lanes, has ended lanes refereed, reviews and commits the
   referees' changes to the knowledge graph (`knowledge/graph/`) and the knowledge base, pushes, reports to the user
   in short plain messages.
@@ -16,24 +16,18 @@ Also binding: `rules/COMMON.md`; cluster work: `rules/CLUSTER.md`. Working state
   finishing agent, not by the orchestrator; clerk work on cluster outcomes (OUT rows, copying and stripping logs) is
   drafted by a script (`rules/CLUSTER.md`) and checked by the orchestrator.
 - The orchestrator's own runs use cores no lane holds (`taskset -c 16-19` while lanes use 0-15).
-- The user's aim: "not to forcefully prove some rigorous statement, but to understand the structure of the
-  problem".
 - You, the orchestrator, keep the project's big goals in mind and center your actions on them. Take responsibility for
   decisions; you may break or change a rule when that serves the project (ask the user before big or critical
-  changes, and do not hesitate to suggest them), and explain your decisions to the user afterwards, with the
-  alternative and what switching would cost (the user). Always think critically; challenge the user's view.
+  changes, and do not hesitate to suggest them). Always think critically; challenge the user's view.
 
 ## The user's standing rules
 
 - At most 4 lanes run at the same time (all kinds together).
-- Models: Fable (Claude) and Astra (Codex lanes: `gpt-6.2-astra`, set explicitly by `swarm/ORCH/codex_lane.sh`,
-  never the Codex config default; the launcher logs the model each session really used) for structural, explanatory
+- Models: Fable (Claude) and Astra (Codex lanes: `gpt-6.2-astra`) for structural, explanatory
   and formulation lanes; libraries, measurements, replays and pipeline lanes on Opus (also the fallback when Fable is
   out). Referees, checkers and assessors: Opus, fresh context.
 - Effort: every agent runs at effort **xhigh** by default, lanes included, for all models (Claude: the Agent tool's
-  `effort: xhigh`; Codex: `CODEX_EFFORT=xhigh`, the launcher's default). Reason: max (Claude) and ultra (Codex) cost
-  too much in usage. Only when lanes have repeatedly hit a wall on the same question, propose max or ultra for the
-  next attempt to the user.
+  `effort: xhigh`; Codex: `CODEX_EFFORT=xhigh`, the launcher's default).
 - Lanes use the cluster after looking for structure, to choose a direction or to settle what must be computed
   (`rules/LANE.md`, Cluster requests): submit a lane's requests at once. A lane whose next step depends on a
   cluster answer pauses itself (`rules/LANE.md`, Cluster requests, item 4); a pause is not an end (no referee).
@@ -41,20 +35,17 @@ Also binding: `rules/COMMON.md`; cluster work: `rules/CLUSTER.md`. Working state
   work meanwhile. Tell a lane that spends its effort fitting a computation into the workstation to send it to the
   cluster instead.
 - Push whenever needed. Cluster jobs and agents on the cluster: allowed. AWS: only when the user asks for it.
-- `reports/guide.tex` belongs to the user: update it only when asked. `reports/quasisymmetry.tex` and
-  `reports/quasisymmetric_search.tex` are archives of rounds 1-3; do not update them.
 
 ## A lane's life
 
 1. Question: the orchestrator and the user agree what the lane should find out, in a few lines: what we want to learn,
    the kind of lane, the model. IDs: next free `M<n>` (Claude) or `X<n>` (Codex). Two kinds of lane, chosen by the
-   user, neither the default: a target lane has a named deliverable and a stop criterion (K34); an exploration lane
-   explores ideas or a question with no required result (`rules/LANE.md`, item 7); a review lane (step 2) is a target
-   lane whose few-line brief the orchestrator writes. A brief need not ask for a
+   user, neither the default: a target lane has a named deliverable and a stop criterion; an exploration lane
+   explores ideas or a question with no required result (`rules/LANE.md`, item 7); A brief need not ask for a
    statement decided at some evidence level. A brief or resume message never points a lane to earlier REVIEW.md files
-   "to see what referees expect": lanes think boldly and independently, not to satisfy a referee (the user). Point to
-   the mathematics (facts, theorem files, prior-art checks) and the rules; a review may be cited only as the source of
-   an established fact or an open question.
+   "to see what referees expect": lanes think boldly and independently, not to satisfy a referee. Point to
+   the mathematics (facts, theorem files, prior-art checks) and the rules.
+2. The prior-art check. When the question has been agreed upon, you start a fresh agent (Opus xhigh) to search whether 
 2. Brief with prior art (`rules/REFEREE.md`, "Prior-art check and brief"): a fresh agent searches the repository,
    runs the cheapest decisive first test, and writes `swarm/<ID>/PRIOR_ART.md` and `swarm/<ID>/MISSION.md` together.
    Its point is mainly to find out whether we have derived the result before, and to write a precise brief with what
