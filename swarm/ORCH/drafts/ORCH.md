@@ -42,11 +42,12 @@ A lane is one agent on one focused problem.
 1. **Agree with the user** on the problem and the setup:
    - where it runs: **independent** (outside the repository, no history) or **in the repository** (with the graph);
    - which known results the brief includes, which it withholds, and the angle to start from;
-   - cluster or not; model; cores and memory; time limit.
+   - cluster or not (lanes in the repository only); model; cores and memory; time limit.
 
    Typical setups: an independent lane for a fresh approach; a development lane in the repository that develops a
    fresh approach or a known line with the graph; a review lane (brief from `rules/templates/REVIEW_LANE.md`).
-2. **Brief writer** (`rules/BRIEF_WRITER.md`). Its prompt is those few lines and its cores. Read what it writes
+2. **Brief writer** (`rules/BRIEF_INDEPENDENT.md` or `rules/BRIEF_REPO.md`). Its prompt is those few lines, the
+   setup and its cores. Read what it writes
    critically and show the user. If it finds the problem solved or badly posed, no lane starts.
 3. **Launch** on the user's go: record the cores, add a row to `LANES.md` (problem, setup, model, cores, time limit,
    start), commit, launch (`HOWTO.md`). A lane that edits shared code works in its own git worktree.

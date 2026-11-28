@@ -9,8 +9,7 @@ The orchestrator fills in the brackets and writes the result to `swarm/<ID>/BRIE
 **What to review:** <facts by id, a topic tag (`swarm/sw facts render --topic <tag>`), or theorem files>.
 
 **Look for:**
-- results that are standard: replace the proof by a precise citation (Stacks Project through `swarm/sw stacks`, or a
-  textbook with theorem and page);
+- results that are standard: replace the proof by a precise citation (book or paper, theorem and page);
 - simpler arguments: write them out in full;
 - gaps: unstated hypotheses, steps that do not follow, steps resting on a computation whose check is weak.
 

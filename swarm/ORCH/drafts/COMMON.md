@@ -1,9 +1,5 @@
 # Rules for every agent in the repository
 
-For lanes, brief writers, referees, the round's close and the orchestrator. Independent lanes run outside the
-repository and get only `rules/INDEPENDENT_LANE.md`. Role rules: `rules/LANE.md`, `rules/BRIEF_WRITER.md`,
-`rules/REFEREE.md`, `rules/ORCH.md`. File map: `INDEX.md`.
-
 ## Principles
 
 - The goal (`PROBLEM_STATEMENT.md`): an exact quasisymmetric MHD equilibrium, or a proof that none exists.
@@ -19,7 +15,7 @@ repository and get only `rules/INDEPENDENT_LANE.md`. Role rules: `rules/LANE.md`
 - Lessons about methods and tools: `knowledge/INDEX.md` and the round's `KNOWLEDGE.md`.
 - Clean, self-contained statements of open questions: `statements/`.
 - The current round is named in `rounds/CURRENT`; its directory holds `LANES.md`, `KNOWLEDGE.md` and `JOBS.md`.
-- Lanes live in `swarm/<ID>/`.
+- Lanes live in `swarm/<ID>/`. File map: `INDEX.md`.
 - One home per fact: point to sources instead of restating them.
 
 ## Git
@@ -56,9 +52,6 @@ needs a second, independent engine or a referee's re-derivation before it change
 
 ## Standards
 
-- Do not prove what is standard. Check the Stacks Project (`swarm/sw stacks search "<words>"`, `swarm/sw stacks tag
-  <TAG>`; never cite a tag from memory; write "Stacks <TAG>") or a textbook (theorem and page; mark what you could not
-  check "unverified"). Prove only what is specific to our systems.
 - A proof is complete and written down in your directory; a `FOUND` candidate passes all four conditions of
   `PROBLEM_STATEMENT.md` with a script that reproduces the check.
 - Report failures as plainly as successes.

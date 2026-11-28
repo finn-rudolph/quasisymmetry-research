@@ -17,7 +17,4 @@ search the rest of the file system.
 - **Resources.** `BRIEF.md` gives your cores and memory. A process that exceeds the memory is killed, but you keep
   running. Make a computation small by reformulating the mathematics, never by engineering the same computation to
   squeeze into memory. If it does not fit, write down what it would need and move on.
-- **Large computations** (only if `BRIEF.md` allows them): write the request into `REQUESTS.md` (command, resources,
-  expected answer, what each answer means) and go on with what does not depend on it. The answers appear in
-  `ANSWERS.md`.
 - **At the end,** add to `PROOF.md` the ideas you did not pursue and what you would try next.

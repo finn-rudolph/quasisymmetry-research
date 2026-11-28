@@ -1,7 +1,7 @@
 # Cluster (orchestrator only)
 
-Lanes request jobs (`rules/LANE.md`, Cluster; independent lanes through their `REQUESTS.md`). This file is how the
-orchestrator runs them. Commands: `swarm/ORCH/HOWTO.md`, Cluster. Background and measurements: the knowledge base
+Lanes in the repository request jobs (`rules/LANE.md`, Cluster); independent lanes have no cluster. This file is
+how the orchestrator runs them. Commands: `swarm/ORCH/HOWTO.md`, Cluster. Background and measurements: the knowledge base
 entries named below.
 
 ## Safety
@@ -79,6 +79,6 @@ entries named below.
 ## Watcher
 
 `swarm/ORCH/watch_cluster_local.sh` runs as a background task and exits when one of our jobs leaves the queue, a new
-`REQ` row appears in `JOBS.md`, an independent lane writes a request, or a Codex lane pauses or ends. On each exit:
+`REQ` row appears in `JOBS.md`, or a Codex lane pauses or ends. On each exit:
 read its output, act, restart it. It retries silently while ssh is down and keeps its state in
 `swarm/.state/watch_*.txt`; `WATCH_IGNORE` (a regex) leaves out jobs such as a census's array tasks.

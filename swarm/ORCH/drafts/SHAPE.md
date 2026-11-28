@@ -11,7 +11,7 @@ agree on:
 - the problem, the model, the time limit, cores and memory;
 - where it runs: outside the repository (no history) or inside (with the knowledge graph);
 - which known results the brief contains, which it withholds, and from which angle the lane should start;
-- whether it may use the cluster.
+- whether it may use the cluster (lanes in the repository only).
 
 Typical setups:
 - **Independent lane:** outside the repository, a self-contained brief, short. For fresh approaches.
@@ -82,8 +82,7 @@ writes `REVIEW.md`. It does not touch the graph.
 
 ## Removed
 
-- The bulletin. Cluster requests go to `JOBS.md` (lanes in the repository: `swarm/sw ask`; independent lanes: a
-  request file the orchestrator watches).
+- The bulletin. Cluster requests go to `JOBS.md` (`swarm/sw ask`); only lanes in the repository use the cluster.
 - Lane types and their rules; required reading beyond a short list of pitfalls that silently falsify results.
 - `IDEAS.md` and its ledger of unexplained regularities (a precise one becomes an open fact).
 - The round-to-round process comparison; notes of who proposed something and when.

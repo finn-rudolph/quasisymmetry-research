@@ -9,8 +9,8 @@ Every agent: effort xhigh unless the user chose otherwise. Before launching a la
 `swarm/.state/<ID>.cores`.
 
 - **Brief writer:** Agent tool, opus, in the background. Prompt: the few lines agreed with the user, then "You are
-  the brief writer for lane <ID>. Read `rules/BRIEF_WRITER.md`. Setup: <where it runs, results to include or
-  withhold, angle, cluster, model, cores, memory, time limit>. Cores <a-b>."
+  the brief writer for lane <ID>. Read `rules/BRIEF_INDEPENDENT.md` (or `rules/BRIEF_REPO.md`). Setup: <results to
+  include or withhold, angle, cluster, model, cores, memory, time limit>. Cores <a-b>."
 - **Lane in the repository, Claude:** Agent tool, model fable or opus, in the background. Prompt: "You are lane <ID>
   of the quasisymmetry swarm (`~/Code/mhd`, branch `swarm`). Read `rules/LANE.md`. Cores <a-b>." For a lane that
   edits shared code, add `isolation: "worktree"`. Write the agent's ID into `swarm/.state/<ID>.agent`.
@@ -46,8 +46,7 @@ Every agent: effort xhigh unless the user chose otherwise. Before launching a la
 
 A background Bash task, restarted after every exit:
 `WATCH_IGNORE='<patterns of old jobs>' bash swarm/ORCH/watch_cluster_local.sh` (current patterns in
-`WORKING_MEM.md`). (new) It watches `REQ` rows in `JOBS.md` and `REQUESTS.md` of independent lanes instead of the
-bulletin. At a round's opening delete `swarm/.state/watch_*.txt` first.
+`WORKING_MEM.md`). (new) It watches `REQ` rows in `JOBS.md` instead of the bulletin. At a round's opening delete `swarm/.state/watch_*.txt` first.
 
 ## Cluster
 
@@ -63,8 +62,8 @@ Details and limits: `rules/CLUSTER.md`.
    LIBRARY_PATH=$CONDA_PREFIX/lib LD_LIBRARY_PATH=$CONDA_PREFIX/lib` in the command).
 4. Record it: a `SUB` row in `JOBS.md`: `| MM-DD HH:MM | <lane>/<REQ> | SUB | <job IDs> | what, resources |`.
 5. When it ends: `swarm/ORCH/cluster_out.py <lane>/<REQ> <job IDs> [-o <dir under out/>]` drafts the `OUT` row and
-   copies the stripped logs; check the draft, then rerun it with `--meaning "<what it means>" --append`. For an
-   independent lane, also write the answer into its `ANSWERS.md`. Resume the lane if it was waiting.
+   copies the stripped logs; check the draft, then rerun it with `--meaning "<what it means>" --append`. Resume the
+   lane if it was waiting.
 6. Cancel or requeue: `swarm/ORCH/cancel.sh [--requeue | --nice <n>] <job IDs>`, then a row in `JOBS.md`. Delete on
    the cluster only with `swarm/ORCH/cluster_rm.sh`.
 
