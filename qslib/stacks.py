@@ -35,7 +35,10 @@ Public functions:
                                                    or title (or a list)
     tag(tag) -> Entry | None                       a tag ('00IA', 'Tag 00ia'); None if the mirror has no such tag
     label(label, chapter=None) -> Entry | None     a full label ('algebra-lemma-dominate'), or a local one with chapter
-    find_tags(text) -> list[(line, tag)]           tag-like tokens (0XXX) after the words Stacks / Tag (citations)
+    find_tags(text) -> list[(line, tag)]           the citations: tag-like tokens (0XXX) within CITE_GAP = 200
+                                                   characters of the word Stacks or Tag (before or after, across
+                                                   lines) or of another citation; scan_tags(text) -> [(line, tag,
+                                                   cited)] lists every tag-like token
     load(mirror=None, index=None, rebuild=False) -> StacksIndex     the index (built when stale); cached per paths
     build(mirror=None, index=None) -> StacksIndex  parse the mirror and write the index
     parse_chapter(text, stem, number=None) -> list[dict]           the parser on one file's text (tests)
@@ -43,9 +46,12 @@ Public functions:
     Entry.url, Entry.title ('Lemma 10.50.2'), Entry.first_lines(n), Entry.text() (full, for printing), Entry.refs
     (the labels a statement \\refs, with their tags), readable(tex) (lists as (1), (2): for display)
 Command line:  python -m qslib.stacks search "<words>" [-k N] [--kind lemma[,theorem]] [--chapter algebra] [-l LINES]
-               | tag TAG... [--short] | label LABEL [--chapter C] | check FILE... | build | info
-               (also swarm/sw stacks ...). Exit status: 0 found; 1 a tag or label not found, or `check` met an
-               unknown tag; 2 usage or no mirror and no index.
+               | tag TAG... [--short] | label LABEL [--chapter C] | check [--all] FILE... | build | info
+               (also swarm/sw stacks ...). check prints each citation (find_tags) with its statement, then per
+               file the number of citations found and resolved and the lines of tag-like tokens not near
+               Stacks / Tag; --all resolves every tag-like token (scan_tags). Exit status: 0 found; 1 a tag or
+               label not found, or `check` met a citation that is not a tag (with --all: any tag-like token);
+               2 usage or no mirror and no index.
 
 Evidence level: a lookup shows the mirror's own text for the tag (exact, for the mirror's commit). A search hit is a
 suggestion: read the statement and its hypotheses before citing. The parser does not expand macros; a \\ref is
@@ -68,8 +74,8 @@ import textwrap
 import time
 from pathlib import Path
 
-__all__ = ["Entry", "Hit", "StacksIndex", "MirrorMissing", "search", "tag", "label", "find_tags", "load", "build",
-           "parse_chapter", "tokens", "stem", "readable", "STATEMENT_KINDS", "URL"]
+__all__ = ["Entry", "Hit", "StacksIndex", "MirrorMissing", "search", "tag", "label", "find_tags", "scan_tags", "load",
+           "build", "parse_chapter", "tokens", "stem", "readable", "STATEMENT_KINDS", "URL", "CITE_GAP"]
 
 FORMAT = 1
 URL = "https://stacks.math.columbia.edu/tag/"
@@ -910,23 +916,60 @@ def label(lab: str, chapter: str | None = None) -> Entry | None:
     return load().label(lab, chapter)
 
 
-_TAGLIKE = re.compile(r"(?<![0-9A-Za-z])(0[0-9A-Z]{3})(?![0-9A-Za-z])")
+_TAGLIKE = re.compile(r"(?<![0-9A-Za-z.])(0[0-9A-Z]{3})(?![0-9A-Za-z]|\.[0-9])")
 _CONTEXT = re.compile(r"(?i)stacks|\btags?\b")
+_WS_RUN = re.compile(r"\s{2,}")
+CITE_GAP = 200   # scan_tags: at most this many characters from a citation to its cue word or to the next citation
 
 
-def find_tags(text: str) -> list[tuple[int, str]]:
-    """Tag-like tokens ('0' and three digits or capitals: every tag so far, 0000-0HB3) that follow the word Stacks
-    or Tag within 80 characters on the same line: [(line, tag)]. A heuristic for finding citations (a tag written
-    without either word nearby is missed); whether a tag exists is decided by tag()."""
-    out = []
-    for no, ln in enumerate(text.splitlines(), 1):
-        ctx = [m.end() for m in _CONTEXT.finditer(ln)]
-        if not ctx:
-            continue
-        for m in _TAGLIKE.finditer(ln):
-            if any(0 <= m.start() - c <= 80 for c in ctx) and (no, m.group(1)) not in out[-8:]:
-                out.append((no, m.group(1)))
-    return out
+def scan_tags(text: str, gap: int = CITE_GAP) -> list[tuple[int, str, bool]]:
+    """Every tag-like token of text: [(line, tag, cited)], one entry per tag and line, in the order of the text.
+
+    Tag-like: '0' and three digits or capitals (every tag so far, 0000-0HB3), not inside a word and not part of a
+    decimal number (0.0123, 0123.5). cited: the token is linked to the word Stacks or Tag/Tags (any case, also inside
+    a word or a URL) by a chain of tag-like tokens and these words, each at most `gap` characters from the next,
+    before or after it and across line breaks; every run of whitespace (a line break with the next line's indent)
+    counts as one character. So "(Stacks\\n01KE)", "00IA (Stacks)" and "Stacks: 00FV (...), 00T6 (...), ..." (a
+    list longer than gap) are citations; a tag written with neither word within gap characters is not (cited False).
+    A heuristic: nearly every 4-digit number 0000-0999 is a tag too, so a number near the word is 'cited' and
+    resolves to some statement. Whether a tag exists is decided by tag()."""
+    runs_end, dropped, n = [], [], 0       # whitespace runs: their ends and the characters dropped up to there
+    for m in _WS_RUN.finditer(text):
+        n += m.end() - m.start() - 1
+        runs_end.append(m.end())
+        dropped.append(n)
+
+    def squeezed(i: int) -> int:           # position i with every whitespace run counted as one character
+        k = bisect.bisect_right(runs_end, i)
+        return i - (dropped[k - 1] if k else 0)
+
+    items = sorted([(m.start(), m.end(), None) for m in _CONTEXT.finditer(text)]
+                   + [(m.start(), m.end(), m.group(1)) for m in _TAGLIKE.finditer(text)])
+    groups, end = [], -1                   # items split where the gap to the previous one exceeds gap
+    for s, e, t in items:
+        if not groups or squeezed(s) - squeezed(end) > gap:
+            groups.append([])
+        groups[-1].append((s, t))
+        end = max(end, e)
+    newlines = [m.start() for m in re.finditer("\n", text)]
+    out: dict[tuple[int, str], bool] = {}
+    for g in groups:
+        cited = any(t is None for _, t in g)
+        for s, t in g:
+            if t is not None:
+                key = (bisect.bisect_left(newlines, s) + 1, t)
+                out[key] = out.get(key, False) or cited
+    return [(no, t, c) for (no, t), c in out.items()]
+
+
+def find_tags(text: str, gap: int = CITE_GAP) -> list[tuple[int, str]]:
+    """The Stacks citations of text: [(line, tag)], the tokens scan_tags() marks cited (near the word Stacks or Tag,
+    across line breaks). A tag written with neither word nearby is missed: scan_tags() lists it."""
+    return [(no, t) for no, t, cited in scan_tags(text, gap) if cited]
+
+
+def _count(k: int, word: str) -> str:
+    return "%d %s%s" % (k, word, "" if k == 1 else "s")
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -957,8 +1000,10 @@ def main(argv=None) -> int:
     lb = sub.add_parser("label", help="the full statement of a label")
     lb.add_argument("label")
     lb.add_argument("--chapter", default=None)
-    c = sub.add_parser("check", help="resolve every Stacks tag cited in files (near the words Stacks / Tag)")
+    c = sub.add_parser("check", help="resolve the Stacks tags cited in files (tag-like tokens near the words "
+                                     "Stacks / Tag, across line breaks), with counts")
     c.add_argument("files", nargs="+")
+    c.add_argument("--all", action="store_true", help="every tag-like token (0XXX), near those words or not")
     sub.add_parser("build", help="rebuild the index from the mirror")
     sub.add_parser("info", help="mirror, commit, index and counts")
     a = ap.parse_args(argv)
@@ -1009,6 +1054,8 @@ def main(argv=None) -> int:
         return 0
     if a.cmd == "check":
         rc = 0
+        total = [0, 0, 0]                  # listed, resolved, not a tag
+        what = "tag-like token" if a.all else "citation"
         for f in a.files:
             try:
                 text = Path(f).read_text(errors="replace")
@@ -1016,13 +1063,34 @@ def main(argv=None) -> int:
                 print("%s: %s" % (f, exc))
                 rc = 1
                 continue
-            for no, t_ in find_tags(text):
+            toks = scan_tags(text)
+            shown = toks if a.all else [x for x in toks if x[2]]
+            ok = 0
+            for no, t_, cited in shown:
                 e = idx.tag(t_)
+                mark = "" if cited else "(not near Stacks/Tag) "
                 if e is None:
-                    print("%s:%d  %s  NOT A STACKS TAG" % (f, no, t_))
-                    rc = 1
+                    print("%s:%d  %s%s  NOT A STACKS TAG" % (f, no, mark, t_))
                 else:
-                    print("%s:%d  %s: %s" % (f, no, e.heading(), e.first_lines(1, 160)[0]))
+                    ok += 1
+                    print("%s:%d  %s%s: %s" % (f, no, mark, e.heading(), e.first_lines(1, 160)[0]))
+            bad = len(shown) - ok
+            rc = 1 if bad else rc
+            line = "%s: %s found (%s): %d resolved, %d not a tag of the mirror" % (
+                f, _count(len(shown), what), _count(len({t for _, t, _ in shown}), "distinct tag"), ok, bad)
+            far = [no for no, _, cited in toks if not cited]
+            if a.all:
+                line += "; %d of them not near Stacks/Tag" % len(far)
+            elif far:
+                lines = sorted(set(far))
+                line += "; %s not near Stacks/Tag (line%s %s%s; --all resolves every token)" % (
+                    _count(len(far), "tag-like token"), "s" if len(lines) > 1 else "",
+                    ", ".join(map(str, lines[:12])), ", ..." if len(lines) > 12 else "")
+            print(line)
+            total = [total[0] + len(shown), total[1] + ok, total[2] + bad]
+        if len(a.files) > 1:
+            print("total: %s found in %s: %d resolved, %d not a tag of the mirror" % (
+                _count(total[0], what), _count(len(a.files), "file"), total[1], total[2]))
         return rc
     if a.cmd in ("build", "info"):
         d = idx.data

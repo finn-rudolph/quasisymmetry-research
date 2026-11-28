@@ -1,4 +1,4 @@
-Last updated 2026-11-27 16:34 by the rules cleanup agent of round 11's close (Claude Opus 5.5)
+Last updated 2026-11-27 19:07 by M111 (Claude Opus 5.5)
 
 # Rules for every agent (lanes, referees, checkers, orchestrator)
 
@@ -83,12 +83,18 @@ Tags:
   - **Stacks citations come from the offline mirror**: `swarm/sw stacks search "<words>"` (keyword search; try the
     Stacks Project's own wording, several formulations), `swarm/sw stacks tag <TAG>` (the full statement). Cite the
     tag and quote the statement's first line as the tool prints it; read its hypotheses before relying on it.
-    `swarm/sw stacks check <file>` resolves every tag cited in a file. Never cite a tag from memory.
+    `swarm/sw stacks check <file>` resolves the tags it finds: a tag-like token (`0` and three digits or capitals)
+    within 200 characters of the word Stacks or Tag (before or after it, across line breaks) or of another such
+    tag (lists); details in `qslib/README.md`, "Stacks Project (offline)". It prints each with its statement, the
+    numbers of citations found and resolved (exit 1: one is not a tag), and the lines of tag-like tokens far from
+    either word; `--all` resolves those too. Write each citation as "Stacks <TAG>" so that it is found. Never cite
+    a tag from memory.
   - **Textbook and paper citations** (not covered by the mirror): book or paper, theorem and page; mark a citation you
     could not check as "unverified". Cite books bibliographically; never link to copies of copyrighted books on
     third-party servers (arXiv, DOI and the authors' own pages are fine).
-  - **Referees** re-run `swarm/sw stacks check` on the files they review, compare each tag's statement with its use,
-    and verify the textbook citations the argument relies on (on the web if needed).
+  - **Referees** re-run `swarm/sw stacks check` on the files they review (with `--all` when it reports tag-like
+    tokens far from Stacks/Tag), compare each tag's statement with its use, and verify the textbook citations the
+    argument relies on (on the web if needed).
 - A decisive claim (one that would change a fact of the knowledge graph: a `[1]` that settles part of a finite
   statement, an exact certificate, a `FOUND`, a numerical "no solution" used as evidence) is cross-checked before the
   status changes: by a second, independently written engine (at least on one slice or sample) or by the referee's

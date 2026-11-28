@@ -1,8 +1,9 @@
 """Tests of qslib.stacks: the parser on a synthetic chapter (statements without proofs, slogans, names, items,
 equations, verbatim and comments, LaTeX numbering), the tag map and the index cache on a synthetic mirror (counts,
-staleness, a missing mirror), tokens and stemming, find_tags; on the real mirror (skipped without it): every tag
-against tags/tags and against a grep of its \\label in the source, known tags, searches with known answers, the
-command line."""
+staleness, a missing mirror), tokens and stemming, find_tags and scan_tags (citations across line breaks, before the
+word, chains), `check` on the synthetic mirror (counts, --all, exit status); on the real mirror (skipped without it):
+every tag against tags/tags and against a grep of its \\label in the source, known tags, searches with known answers,
+the command line (the wrapped citation of M109's REVIEW)."""
 import json
 import random
 import re
@@ -144,9 +145,69 @@ def test_readable():
 
 def test_find_tags():
     text = ("see [Stacks, Tag 00IA] and Stacks 01KE, written in 2026 by 0ABC\n"
-            "the year 0123 without context\n"
-            "https://stacks.math.columbia.edu/tag/00I8 (Stacks 00I8)\n")
-    assert S.find_tags(text) == [(1, "00IA"), (1, "01KE"), (1, "0ABC"), (3, "00I8")]
+            "https://stacks.math.columbia.edu/tag/00I8 (Stacks 00I8)\n"
+            + "filler words. " * 20 + "\n"
+            "the year 0123 without context; 0.0123, 0123.5 and x0123 are no tokens\n")
+    assert S.find_tags(text) == [(1, "00IA"), (1, "01KE"), (1, "0ABC"), (2, "00I8")]
+    assert S.scan_tags(text) == [(1, "00IA", True), (1, "01KE", True), (1, "0ABC", True), (2, "00I8", True),
+                                 (4, "0123", False)]
+
+
+@pytest.mark.parametrize("text, cited", [
+    ("(Stacks\n01KE)", [(2, "01KE")]),                                   # the fault case of M109's REVIEW
+    ("valuative criterion (Stacks,\n      Tag 01KE).", [(2, "01KE")]),
+    ("dominating valuation rings [Tag\n> 00IA]", [(2, "00IA")]),
+    ("Stacks Project: " + "closures of generic fibres " * 4 + "00IA", [(1, "00IA")]),   # 108 characters after
+    ("00IA (Stacks) and 01KE of the Stacks\nProject", [(1, "00IA"), (1, "01KE")]),        # before the word
+    ("see 02GU and 03QG in a file. [Tag 04GK](https://stacks.math.columbia.edu/tag/04GK)",
+     [(1, "02GU"), (1, "03QG"), (1, "04GK")]),                            # one entry per tag and line
+    ("Stacks tags, one by one:\n" + "".join("- %s (%s)\n" % (t, "words " * 25) for t in ("00FV", "00T6", "00T7")),
+     [(2, "00FV"), (3, "00T6"), (4, "00T7")]),                            # a list longer than the gap: a chain
+    ("Stacks" + " " * 500 + "\n" * 50 + "00IA", [(51, "00IA")]),          # a whitespace run counts as one character
+    ("Stacks " + "y" * 198 + " 00IA", [(1, "00IA")]),                     # 200 characters between: cited
+    ("Stacks " + "y" * 199 + " 00IA", []),                                # 201: not cited
+    ("00IA " + "y" * 199 + " tag", []),
+    ("the height theorem (0BBZ; S is noetherian)", []),                   # no cue word: scan_tags only
+])
+def test_find_tags_across_lines(text, cited):
+    assert S.find_tags(text) == cited
+    toks = S.scan_tags(text)
+    assert [(no, t) for no, t, c in toks if c] == cited and len(toks) >= len(cited)
+
+
+def test_check_command_line_mini_mirror(tmp_path, monkeypatch, capsys):
+    """check on the synthetic mirror (tags 0001-000D; 000E is retired): counts, --all, exit status."""
+    m = _mini_mirror(tmp_path)
+    monkeypatch.setenv("STACKS_MIRROR", str(m))
+    monkeypatch.setenv("STACKS_INDEX", str(tmp_path / "index.json"))
+    S.load.cache_clear()
+    good, bad, none, far = (tmp_path / n for n in ("good.md", "bad.md", "none.md", "far.md"))
+    good.write_text("valuation rings dominate (Stacks\n0006), and the flat theorem 000C\n")
+    bad.write_text("a retired tag (Stacks\n000E)\n")
+    none.write_text("no citation here\n")
+    far.write_text("Stacks 0006\n" + "filler words. " * 20 + "\nthe theorem (000C) and a placeholder 0ZZZ\n")
+    assert S.main(["check", str(good)]) == 0
+    out = capsys.readouterr().out
+    assert "good.md:2  0006  Lemma 2.1.2" in out and "good.md:2  000C  Theorem" in out
+    assert "good.md: 2 citations found (2 distinct tags): 2 resolved, 0 not a tag of the mirror\n" in out
+    assert S.main(["check", str(bad)]) == 1
+    out = capsys.readouterr().out
+    assert "bad.md:2  000E  NOT A STACKS TAG" in out and "1 citation found (1 distinct tag): 0 resolved, 1 not" in out
+    assert S.main(["check", str(none)]) == 0
+    assert capsys.readouterr().out == "%s: 0 citations found (0 distinct tags): 0 resolved, 0 not a tag of the " \
+                                      "mirror\n" % none
+    assert S.main(["check", str(far)]) == 0                       # 000C and 0ZZZ are not citations here
+    out = capsys.readouterr().out
+    assert "far.md:1  0006  Lemma" in out and "000C  Theorem" not in out and "0ZZZ" not in out
+    assert "2 tag-like tokens not near Stacks/Tag (line 3; --all resolves every token)" in out
+    assert S.main(["check", "--all", str(far)]) == 1              # --all: every token; 0ZZZ is no tag
+    out = capsys.readouterr().out
+    assert "far.md:3  (not near Stacks/Tag) 000C  Theorem" in out
+    assert "far.md:3  (not near Stacks/Tag) 0ZZZ  NOT A STACKS TAG" in out
+    assert "far.md: 3 tag-like tokens found (3 distinct tags): 2 resolved, 1 not a tag of the mirror; 2 of them" in out
+    assert S.main(["check", str(good), str(none), str(tmp_path / "absent.md")]) == 1
+    assert "total: 2 citations found in 3 files: 2 resolved, 0 not a tag of the mirror" in capsys.readouterr().out
+    S.load.cache_clear()
 
 
 def _mini_mirror(tmp_path, commit="a" * 40):
@@ -329,3 +390,9 @@ def test_real_command_line(real, capsys, tmp_path):
     assert S.main(["check", str(f)]) == 1
     out = capsys.readouterr().out
     assert "00IA  Lemma" in out and "0ZZZ  NOT A STACKS TAG" in out
+    f.write_text("by the valuative criterion (Stacks\n01KE)\n")       # M109's REVIEW: was missed with exit 0
+    assert S.main(["check", str(f)]) == 0
+    out = capsys.readouterr().out
+    assert "cites.md:2  01KE  Lemma" in out and "1 citation found (1 distinct tag): 1 resolved, 0 not" in out
+    f.write_text("a tag from memory (Stacks\n0ZZZ)\n")
+    assert S.main(["check", str(f)]) == 1 and "cites.md:2  0ZZZ  NOT A STACKS TAG" in capsys.readouterr().out

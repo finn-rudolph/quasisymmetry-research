@@ -14,7 +14,7 @@
 #   swarm/sw changed <ID>                                  your uncommitted files in swarm/<ID>/ (instead of git status)
 #   swarm/sw facts  <command> [args]                       the fact graph knowledge/graph/: render, check, show,
 #                                                          search, revoke, id (swarm/facts.py; no agent id)
-#   swarm/sw stacks search "<words>" | tag TAG.. | label L | check FILE..   the offline Stacks Project (qslib/stacks.py)
+#   swarm/sw stacks search "<words>" | tag TAG.. | label L | check [--all] FILE..   offline Stacks (qslib/stacks.py)
 #
 # TAG is one of: FOUND CLAIM DEAD LEMMA ASK INFO TOOL
 # Environment for `run`: SW_TIMEOUT=<seconds> (default 900), SW_MEM_GB=<GB> (default 3; resident memory, a cgroup cap
