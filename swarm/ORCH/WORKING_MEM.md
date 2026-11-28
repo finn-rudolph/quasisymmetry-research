@@ -1,4 +1,4 @@
-Last updated 2026-11-27 17:04 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-27 21:40 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -30,14 +30,19 @@ round 11's record: `rounds/R11/RESULTS.md` (refereed); results: `swarm/sw facts 
 ## Round 12 now
 
 - Opened 27 Nov 17:03. The user's aim: step back and see what can crack (AX) or (AX0) on a large scale, not
-  forgetting pressure and general vacuum. R12's IDEAS (X57, two passes): programmes I119-I126.
-- Waiting for the user: R12's lanes; whether an Astra strategy agent ranks the programmes first; whether exact
-  Q-models become tool facts.
-- Running: the process check of R11 (Opus; its baselines go into the top-level `IDEAS.md`, then report to the user).
-  X43 paused (cores 8-11 kept), cluster jobs in `rounds/R12/JOBS.md` NOTE rows.
-- Pending: a batched short referee of M93, M107, M108, X43's check and M109; when the I95SING controls answer, OUT
-  rows and a cluster-result check on d8c90967; OUT rows for M93's two gate reruns and for X43's two jobs, then resume
-  X43 (`CODEX_THREAD=$(cat swarm/.state/X43.thread)`, cores 8-11).
+  forgetting pressure and general vacuum. Programmes I119-I126 (`IDEAS.md`); X58's ranking and four proposed lanes
+  (`swarm/X58/strategy.md`, "Four proposed lanes"): 1 A0 over Q on charts B/AN (Astra, target), 2 I116 (Fable,
+  target), 3 pressure I124/U44 (Astra, target), 4 general vacuum I125 (Fable, exploration).
+- Waiting for the user: which of X58's lanes get prior-art checks (the user, 27 Nov 21:40: go on with the swarm);
+  whether exact Q-models become tool facts (the user decides later).
+- Running: X43 paused (cores 8-11 kept), resume when X43/PLANEBOUND nr3wt answers (`CODEX_THREAD=$(cat
+  swarm/.state/X43.thread)`, resume message pointing to the JOBS OUT rows). Free cores: 0-7, 12-15.
+- Pending cluster: OUT row for M93's s0-edge gate rerun; the I95SING controls, then OUT rows and a cluster-result
+  check on d8c90967 (`JOBS.md` NOTE rows).
+- The user's experiment outside the swarm (no lane, no referee unless the user asks): an Astra max-effort agent given
+  only a statement of (AX) at finite stages, in `~/Code/astra-AX/`. Killed 27 Nov 20:53 by the 4 GB memory cap of
+  its systemd scope (a child hit the cap and the scope stopped). It left `PROOF.md`; the user chose not to resume.
+  Lesson: a capped scope needs `-p OOMPolicy=continue`, or one child's OOM kills the agent.
 - Next free IDs: M112, X59, S2.
 
 ## Large files outside git
