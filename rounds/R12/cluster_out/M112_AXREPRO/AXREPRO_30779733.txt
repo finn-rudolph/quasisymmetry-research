@@ -1,0 +1,39 @@
+cluster_out.py copy of job 30779733 (request M112/AXREPRO), 11-27 23:44 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30779733|M112-axrepro|mit_preemptable|COMPLETED|0:0|00:06:35|06:00:00|2026-11-27T23:32:45|2026-11-27T23:39:20|0|node4005|8|32G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/M112/AXREPRO/slurm-%j.out
+30779733.batch|batch||COMPLETED|0:0|00:06:35||2026-11-27T23:32:45|2026-11-27T23:39:20||node4005|8||2039060K||
+30779733.extern|extern||COMPLETED|0:0|00:06:35||2026-11-27T23:32:45|2026-11-27T23:39:20||node4005|8||||
+
+== Slurm log slurm-30779733.out (1714 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/M112/AXREPRO/slurm-30779733.out
+host node4005 job 30779733 restart 0 start 2026-11-27T23:32:48-05:00 checkout dc4a5495+dirty: export CPATH=$CONDA_PREFIX/include LIBRARY_PATH=$CONDA_PREFIX/lib LD_LIBRARY_PATH=$CONDA_PREFIX/lib:${LD_LIBRARY_PATH:-}; set -o pipefail; bash swarm/M112/cluster/axrepro.sh 2>&1 | tee ../out/M112/AXREPRO/axrepro.log
+msolve: 0.11.0+dev ~/opt/msolve-master-znver4/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+commit dc4a5495d6fa2cc33fdf13eec976d288d685d59d
+generic.py: OK
+jetcalc.py: OK
+parameter_rank.c: OK
+pivots_i.txt: OK
+PROOF.md: OK
+rank_check.c: OK
+STATEMENT.md: OK
+verify.py: OK
+=== python3 swarm/M112/astra/generic.py ii-a (2026-11-27 23:32:49)
+ii-a verified over the parameter field. 4812 rows, 4430 columns, nullity 581, 1394 selected columns, rank bound 813.
+[time] 55.18 s wall, 697992 KB peak
+=== python3 swarm/M112/astra/generic.py i (2026-11-27 23:33:44)
+i verified over the parameter field. 2762 rows, 2079 columns, nullity 86, 564 selected columns, rank bound 478.
+[time] 280.86 s wall, 1850416 KB peak
+=== python3 swarm/M112/astra/verify.py points (2026-11-27 23:38:25)
+rows 2762, columns 2079, modular nullity 86, selected columns 564, rational rank 478
+i parameter point verified
+rows 4812, columns 4427, modular nullity 578, selected columns 1391, rational rank 813
+ii-a parameter point verified
+[time] 38.41 s wall, 537660 KB peak
+=== env PYTHONPATH=. python3 swarm/M112/review/run_symII.py swarm/M112/review/symII.sing 7200 (2026-11-27 23:39:03)
+OK; script sha256 7e951a759d70c081; Singular 4.4.1 ~/.conda/envs/qs/bin/Singular; 16.4 s; peak 0.03 GB
+RESULT rank bound 813 verified (clean run)
+[time] 16.60 s wall, 28948 KB peak
+=== done (2026-11-27 23:39:20), failures: 0
+rc=0 end 2026-11-27T23:39:20-05:00
+

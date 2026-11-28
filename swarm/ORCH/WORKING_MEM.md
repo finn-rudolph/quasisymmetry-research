@@ -45,9 +45,9 @@ round 11's record: `rounds/R11/RESULTS.md` (refereed); results: `swarm/sw facts 
   Lesson: a capped scope needs `-p OOMPolicy=continue`, or one child's OOM kills the agent.
 - Next free IDs: M113, X59, S2.
 - M112 ended 23:12 (`swarm/M112/REVIEW.md`): the astra-AX experiment's (ii-a) first target, exact at L = 15 on an
-  implicit Zariski-open set, is new; (i) and (ii-b) are not. Its rerun M112/AXREPRO is in `JOBS.md`.
-  Decisions for the user once AXREPRO is back:
-  1. Graph changes (M112 only proposed them): a referee enters them after AXREPRO passes?
+  implicit Zariski-open set, is new; (i) and (ii-b) are not. Its rerun M112/AXREPRO (30779733) passed every step at 23:39 (`JOBS.md` OUT row).
+  Decisions for the user:
+  1. Graph changes (M112 only proposed them): a cluster-result check enters them (AXREPRO passed)?
   2. X43 (paused, same target at stage 10 mod p) is probably superseded: drop or redirect rather than resume.
   3. Candidate lane: make the exceptional set explicit, then settle h0 = 0 (closes the (ii-a) first target at finite
      stages and makes Theorem 1's container form unconditional).
