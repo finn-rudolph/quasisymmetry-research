@@ -1,0 +1,25 @@
+# M112 2026-11-27 23:06: modification times in /home/d92/Code/astra-AX (stat), sorted; the memory cap stopped the experiment at 20:53
+19:02:09 STATEMENT.md
+20:23:53 .rationalrank.log
+20:24:33 .rankII.log
+20:28:48 .sym1.log
+20:30:16 .symrank.log
+20:31:02 .symII.log
+20:36:41 .genfinalII.log
+20:37:21 pivots_i.txt
+20:38:43 .fpdata.py
+20:38:43 .rankpoly.c
+20:38:44 .rankpoly.dat
+20:40:18 .spI.log
+20:40:19 .sp2.log
+20:42:44 parameter_rank.c
+20:46:02 generic.py
+20:46:07 .final_I.log
+20:46:43 .allchecks.log
+20:47:07 .final_II.log
+20:49:31 PROOF.md
+20:50:21 rank_check.c
+20:50:48 .rankpoly.log
+20:50:48 verify.py
+20:50:58 .pointzero.log
+20:51:43 .zero2I.log

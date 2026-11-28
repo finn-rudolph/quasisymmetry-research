@@ -1,0 +1,42 @@
+forward check: recursion through k = 7, Delta P_k = 0 solved for 4 <= k <= 7; chi of degree 8; (b, g, a) = (2/3, -5/7, 3/11), seed 1
+OK; script sha256 35d69a0edd4490a8; Singular 4.4.1 /usr/bin/Singular; 0.3 s; peak 0.07 GB
+  solved (variable@step):  t2j1@4 t3j3@4 t3j1@5 t4j3@5 t4j1@6 i3@6 t5j3@6 r4@6 i4@6 t5j5@6 t5j1@7 b4@7 t6j3@7 r5@7 i5@7 t6j5@7
+  [jet] harmonic: ok 
+  [jet] odd under sigma: ok 
+  [jet] (N1) B(0) = e_y: ok 
+  [jet] (N2) d_x d_y chi(0) = 1: ok 
+  [jet] h0 = -b: ok 
+  [jet] W(0) = 4 g (g0 = 2 g): ok W(0) = -20/7
+  [jet] T vanishes through degree 4 (stage 8): ok 
+  [jet] D vanishes through degree 4 (stage 8): ok 
+  [jet] u(0) = e_y: ok 
+  [jet] s0 = -a/2: ok s0 = -3/22
+  [jet] n2 = r2 + i i2: ok (u_y, u_z) = (-1/2, 3/4)
+  [jet] t2j1: ok 
+  [jet] n3 = r3 + i i3: ok (u_y, u_z) = (6, -4338573427041943135/70449262304563296)
+  [jet] t3j1: ok 
+  [jet] t3j3: ok 
+  [jet] n4 = r4 + i i4: ok (u_y, u_z) = (1291244206592310294763/65095118369416485504, -2281188916373320236200833522051/2748157065467942641754250240)
+  [jet] t4j1: ok 
+  [jet] t4j3: ok 
+  [jet] n5 = r5 + i i5: ok (u_y, u_z) = (1290011661036808503982304781765017/5078594256984758001961854443520, -153048168452443905956723260721482103341862509/2599671025338901960403819580626938060800)
+  [jet] t5j1: ok 
+  [jet] t5j3: ok 
+  [jet] t5j5: ok 
+  [jet] b2: ok 
+  [jet] b3: ok 
+  [jet] b4: ok 
+  [jet] b5: ok 
+  [jet] b6: ok 
+  [jet] b7: ok 
+  [control] harmonic: ok 
+  [control] odd under sigma: ok 
+  [control] (N1) B(0) = e_y: ok 
+  [control] (N2) d_x d_y chi(0) = 1: ok 
+  [control] h0 = -b: ok 
+  [control] W(0) = 4 g (g0 = 2 g): ok W(0) = -20/7
+  [control] T vanishes through degree 4 (stage 8): FAIL (15 nonzero coefficients)
+  [control] D vanishes through degree 4 (stage 8): FAIL (14 nonzero coefficients)
+  [control] u(0) = e_y: ok 
+  [control] s0 = -a/2: ok s0 = -3/22
+RESULT PASS

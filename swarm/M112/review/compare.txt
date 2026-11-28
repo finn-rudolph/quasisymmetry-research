@@ -1,0 +1,30 @@
+# M112 2026-11-27 23:06: compare_rank_inputs.py (experiment's .rankpoly.dat, sha256 84d62dc4..., vs final pipeline input for (i))
+old: rows 1322, columns 564, parameters 3, schedule 478
+new: rows 1322, columns 564, parameters 3, schedule 478
+headers equal: True; schedules equal: True
+30043 entries compared; global factor new/old = 1; mismatches: 0
+RESULT SAME MATRIX
+
+# compare_symII.py (experiment's .symII.sing, sha256 2b27c7cd..., vs final pipeline input for (ii-a))
+.symII.sing: 2396 rows, 1394 columns, 813 pivots
+new: rows 2396, columns 1394, parameters 2, schedule 813
+36705 entries compared; global factor new/old = 2435759952657460593452469532023763501929219166080; mismatches: 0
+RESULT SAME MATRIX
+
+# sha256 of the experiment's files compared (copies in swarm/M112/scratch, not in git; originals in /home/d92/Code/astra-AX)
+84d62dc4a4a7a712741f91db34e2468bee2488d2f6c7024f7843c5bf7b99652b  .rankpoly.dat
+77f2c3a2bd0595aad1d69a0b2d6f6b371daa80fceb56fb5e623f17faf19ddbfb  .rankpoly.c
+8035dc01ae5a4da2bc08e37f25a2650c4ddcbe3dba501481dd0f39869c94e970  .rankpoly.log
+2b27c7cd3f0082d06b01f53c3215c953dc8a155e7afaa325d29f8e88f6b29665  .symII.sing
+397e9e5423667f1cfbf55e9d47d87fde10b6d7fab8953c19d73691aaac321d93  .symII.log
+2c2895d8ccf1b7f6efc39f1aeb95c03790415b682956c449823a812014237557  .final_II.log
+abdfbf6be55e4933fab80cfd7f4497a8a5dbf22d71cdf792a5322b7f259c14e2  .allchecks.log
+# contents of the logs
+## .rankpoly.log (last line; '?' lines: 0)
+rank upper verified
+## .symII.log (last line; '?' lines: 0)
+exact symbolic rank bound verified
+## .final_II.log (last line; '?' lines: 0)
+ii-a verified over the parameter field. 4812 rows, 4430 columns, nullity 581, 1394 selected columns, rank bound 813.
+## .allchecks.log (last line; '?' lines: 0)
+ii-a parameter point verified

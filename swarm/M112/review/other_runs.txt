@@ -1,0 +1,20 @@
+# M112 2026-11-27 23:08: the experiment's verify.py (final copy) low / cubic / quadratic, through swarm/sw run M112 (cores 12-15, 3 GB cap)
+low-order compatibility verified
+  (low: exit 0, 1 s)
+cubic case verified
+  (cubic: exit 0, 1 s)
+quadratic case verified
+  (quadratic: exit 0, 169 s)
+
+# msolve_points.py: the reduced point systems (the experiment's point_polynomials) mod 65521 and 65519, msolve master -l 44
+point i, target (none), p = 65521: 14 polynomials, input sha256 29f3a1f3602b6ef8; UNIT (g2, 1 elements); input sha256 29f3a1f3602b6ef8; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.08 GB; unit ideal: True
+point i, target (none), p = 65519: 14 polynomials, input sha256 aac04a594b2f0d18; UNIT (g2, 1 elements); input sha256 aac04a594b2f0d18; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.1 s; peak 0.08 GB; unit ideal: True
+point ii-a, target r2, p = 65521: 17 polynomials, input sha256 68cb66251e31e27e; UNIT (g2, 1 elements); input sha256 68cb66251e31e27e; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.08 GB; unit ideal: True
+point ii-a, target r2, p = 65519: 17 polynomials, input sha256 fb917fd971d4053f; UNIT (g2, 1 elements); input sha256 fb917fd971d4053f; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.08 GB; unit ideal: True
+point ii-a, target t2j1, p = 65521: 17 polynomials, input sha256 0702b6a8105737c3; UNIT (g2, 1 elements); input sha256 0702b6a8105737c3; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.08 GB; unit ideal: True
+point ii-a, target t2j1, p = 65519: 17 polynomials, input sha256 ed02cc28c963389c; UNIT (g2, 1 elements); input sha256 ed02cc28c963389c; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 0.0 s; peak 0.08 GB; unit ideal: True
+RESULT PASS
+
+# gb_check.py i (Singular std over Q of the (i) point system), run 22:31-22:51:
+point i: 14 polynomials in ['i2', 't2j1', 'r2', 'r3', 'i3']; Singular std over Q: FAILED (timeout after 1200 s (killed)); script sha256 33c205694ebf86e7; Singular 4.4.1 /usr/bin/Singular; 1200.0 s; peak 0.14 GB
+RESULT UNFINISHED timeout after 1200 s (killed)

@@ -1,0 +1,7 @@
+i: params ['a', 'g', 'p']; n = 2079; test point 3,5,7: nullity 86
+  point (1,1,1): nullity mod 32003 = 86: in the open set
+  point (-1,-2,1): nullity mod 32003 = 86: in the open set
+  point (2,-3,5): nullity mod 32003 = 86: in the open set
+  point (-1/2,4,9): nullity mod 32003 = 86: in the open set
+  point (1,8,1): nullity mod 32003 = 86: in the open set
+[sw] 34 min since your last sync: update swarm/M112/NOTES.md, then run  swarm/sw sync M112 <TAG> "..."
