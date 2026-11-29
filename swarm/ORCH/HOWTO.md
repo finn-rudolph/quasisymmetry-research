@@ -72,7 +72,11 @@ Details and limits: `rules/CLUSTER.md`.
 1. Check access: `timeout 60 ssh -o BatchMode=yes engaging 'squeue --me'`. On "Permission denied" ask the user to
    run `! ssh engaging true` (Duo).
 2. Push, then update the cluster checkout:
-   `timeout 90 ssh -o BatchMode=yes engaging 'cd ~/orcd/scratch/orch/mhd && git pull -q --ff-only origin swarm'`.
+   `timeout 90 ssh -o BatchMode=yes engaging 'cd ~/orcd/scratch/orch/mhd && git pull -q --ff-only origin swarm &&
+   git status --short -uno'`. The status must print nothing: a job that writes into tracked files dirties the
+   checkout, and its logs no longer show which code ran. If it prints files, save them under
+   `../out/ORCH/dirty_checkout_<date>/` (`git diff --binary HEAD`, a tar of the files), `git stash push -m '<why>'`, a
+   `NOTE` row in `JOBS.md`; and have the lane's command write under `../out/<lane>/` instead.
 3. Submit from that checkout:
    `mkdir -p ../out/<lane>/<REQ> && sbatch -p mit_preemptable -c <n> --mem=<m>G -t <hh:mm:ss> -J <lane>-<req>
    -o ../out/<lane>/<REQ>/slurm-%j.out swarm/ORCH/cluster/shell_job.sbatch <lane> '<the request's command>'`.

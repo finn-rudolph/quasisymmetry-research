@@ -10,3 +10,4 @@ report).
 | time | request | event | job IDs | details |
 |---|---|---|---|---|
 | 11-28 21:02 | - | NOTE | - | Round 13 log opened. Jobs of earlier rounds still running: none (squeue at 11-28 21:02) |
+| 11-28 22:48 | - | NOTE | - | Cluster checkout cleaned: 82 tracked data files (JSON, Singular inputs and outputs of M48, X34, X36, X41; no code) had been rewritten by those lanes' jobs, so the checkout was `+dirty` at every job start since at least 25 Nov (rounds/R13/LESSONS.md). Saved to ../out/ORCH/dirty_checkout_20261128/ (tracked.patch, files.tar.gz, files.txt, head.txt) and `git stash` (stash@{0}); checkout pulled to 1b7150c, status clean. Check before every submission: swarm/ORCH/HOWTO.md, Cluster step 2 |

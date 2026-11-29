@@ -11,10 +11,11 @@ everything since commit 7f3423a (named at the top of R13's `LANES.md`). Lessons 
   Writes `swarm/M119/REVIEW.md`; does not commit.
 - Done: M112/AXREPRO check (29caeb2): verdicts 4-7 ACCEPTED, relative to the experiment's single exporter (addendum
   in `swarm/M112/REVIEW.md`). M112 enters R13's graph merge.
-- Open: the cluster checkout has been `+dirty` since 25 Nov (R13 `LESSONS.md`); find out why with
-  `git status --short` there. SSH to the cluster hung at 21:5x (control master stale after a workstation suspend).
+- Cluster checkout cleaned 28 Nov (R13 `JOBS.md` NOTE row): 82 data files of M48, X34, X36, X41 rewritten by their
+  jobs, no code; saved and stashed. `HOWTO.md` now checks it is clean before every submission. After M119: append a
+  line to R13 `LESSONS.md` on the cause (jobs writing into tracked files).
 - Next free IDs: M120, X59, S2.
-- Cluster: nothing queued or running (28 Nov 21:13); unreachable since about 21:50.
+- Cluster: nothing queued or running (28 Nov 22:48); reachable again.
 - Watcher: stopped since 28 Nov (reaped when memory ran low); restart only when the user says so. Its patterns:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig'`.
 
