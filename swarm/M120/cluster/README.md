@@ -142,3 +142,22 @@ Meaning: `dimension N > 0` at degree 18 or 19 with forms whose common zeros avoi
 (`maccert.py univ D "<phi>*r2" OUT --raw swarm/M120/lane/raw_m7.json --lm <file> --prime 2147483647 --solver abcd`,
 about 40 GB at degree 18) settles the first target of (ii-a) on the whole plane at stage 17. `dimension 0` at both
 degrees: the universal stage-17 degree is 20 or more; I then ask for degree 20.
+
+## UNIVCERT7 (draft; NOT registered: the target TARGET and the degree D come from UNIVPURE7)
+
+The decisive job for part (b), once UNIVPURE7 (or the workstation run `scratch/lane/univ_probe_m7_univ_D18.txt`) has
+named a form phi(kappa, b, g) with phi r2 in the universal stage-17 ideal mod p.
+
+```bash
+mkdir -p ../out/M120/UNIVCERT7 && python3 swarm/M120/lane/maccert.py univ D "TARGET" ../out/M120/UNIVCERT7/NAME.cert --raw swarm/M120/lane/raw_m7.json --lm ../out/M120/UNIVPURE7/lm_m7_univ_DD_p2147483647.txt --prime 2147483647 --threads 32 --solver abcd --batch 500 --work ../out/M120/UNIVCERT7/work_NAME 2>&1 | tee ../out/M120/UNIVCERT7/NAME.log && python3 swarm/M120/lane/certcheck.py ../out/M120/UNIVCERT7/NAME.cert swarm/M120/lane/raw_m7.json 2>&1 | tee ../out/M120/UNIVCERT7/NAME.check.log; sha256sum ../out/M120/UNIVCERT7/NAME.cert
+```
+
+Resources: 32 cores, 380 GB, 48 h. Needs python3, a C compiler with OpenMP (the script compiles
+`lane/dixon_abcd.c` into the work directory), no FLINT, no Singular (the leading monomials are read from the file).
+The log prints `abcd: .. dense part R2` before the allocation of 8 x (rows - triangular) x R2 bytes (expected at
+degree 18: about 55000 and 40 GB; LU 40 min on 8 cores; then lifting, about 2 s per step, a few thousand steps, a
+reconstruction attempt every 500).
+Expected end: `RESULT: CERTIFICATE VERIFIED: TARGET lies in the ideal over Q (degree D)` and `CERTIFICATE OK`.
+Meaning: an explicit identity DEN * phi * r2 = sum NUM_i m_i F_{j_i} over Z in the universal ring; at kappa = 1:
+phi(1, -h0, g0/2) nr2 = 0 on every jet of J_17(h0, g0, 0). With phi = g^16 (or forms without a common zero where
+g != 0): the first target of (ii-a) at every (h0, g0), exact, relative to the exporter at cutoff M = 7.

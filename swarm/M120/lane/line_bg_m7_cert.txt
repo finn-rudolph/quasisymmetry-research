@@ -1,0 +1,17 @@
+[      0 s] line 0:1, zero (), extra (): 25 variables, 47 generators, degree 18, parity 1: 69599 columns, 44320 rows; max |coefficient| 48 bits
+[      9 s] 7404 leading monomials mod 2147483647; dim of the graded piece mod p = 38439 (pivot columns)
+[     10 s] abcd: 44320 rows, 38439 columns, 18881 triangular pivot rows, dense part 19558
+[     10 s]   READ N=44320 r=38439 r1=18881 r2=19558 p=2147483647 nnz=3808966 time 0
+[     11 s]   SCHUR 25439 x 19558 time 1
+[    120 s]   LU rank=19558 time 110
+[    121 s]   READY
+[    215 s] abcd: 500 lifting steps, reconstruction not yet
+[    315 s] abcd: 1000 lifting steps, reconstruction not yet
+[    421 s] abcd: 1500 lifting steps, reconstruction not yet
+[    532 s] abcd: 2000 lifting steps, reconstruction not yet
+[    644 s] abcd: 2500 lifting steps, reconstruction not yet
+[   1063 s] abcd: 3000 lifting steps, reconstruction found
+[   1070 s] denominator 45909 bits, largest numerator 46027 bits, 27649 non-zero cofactor coefficients
+[   1070 s] exact check on all 69599 columns: PASSED
+[   1071 s] RESULT: CERTIFICATE VERIFIED: k^13*s^3*r2 lies in the ideal over Q (degree 18); written to swarm/M120/scratch/lane/line1/m7_bg_k13s3r2.cert, sha256 fc2e6b097798d07ca672016ab38acd329eb99069aa9e359634705eab9db854f0
+CERTIFICATE OK: 45909-bit DEN * (k^13*s^3*r2) = sum of 27649 terms NUM * m * F_j; line 0:1, zero [], extra [], degree [18]; sha256 of the file fc2e6b097798d07ca672016ab38acd329eb99069aa9e359634705eab9db854f0
