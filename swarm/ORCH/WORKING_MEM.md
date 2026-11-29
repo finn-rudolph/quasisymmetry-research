@@ -6,7 +6,8 @@ everything since commit 7f3423a (named at the top of R13's `LANES.md`).
 
 ## Now (29 Nov 07:20)
 
-- Running: M120 (Fable xhigh, Agent tool, background, cores 0-7, 6 GB; 29 Nov 07:20 to 17:20; continued by a fresh agent from
+- Running: M120 (Fable xhigh, Agent tool, background, cores 0-7, 6 GB; 29 Nov 07:20 to 21:00 (extended by the user for a 4 h suspend from
+  15:10); continued by a fresh agent from
   10:10 after an accidental stop; agent ID in `swarm/.state/M120.agent`): (ii-a) at every real (h0, g0), including its part (c), the second exporter (no X59: the user, 29 Nov).
 - Done 28 Nov: M112/AXREPRO check (29caeb2, ACCEPTED, relative to one exporter); M119 (ad36c71,
   the user's ultra experiment: sound; (i) at stage 10 known; modestly new: exact points, explicit surface containing

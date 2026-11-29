@@ -108,6 +108,8 @@ The first test suggests that the subsystem has no true exceptional set.
   2 GB.
 - Time limit 10 h. The cluster by request.
 - Started 2026-11-29 07:20 (the orchestrator); the time limit ends at 17:20. No other lane is running.
+- Extended 2026-11-29 15:10 (the user): the time limit now ends at 21:00, because the workstation is suspended for about
+  4 h from now.
 
 ## Reading
 
