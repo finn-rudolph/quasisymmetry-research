@@ -93,6 +93,18 @@ What to do with the answers:
    regenerate: `swarm/sw run M120 swarm/M120/lane/maccert.py 0:1 15 "k^15" OUT --extra "r2-3*k^2"`, 5 min, 5 GB).
    An instance only; shows the method.
 
+### Part (c), partly: a second implementation of the exporter (15:00)
+`lane/exporter2.py` (python-flint; written from the formulas (2)-(5) and Sec. 2 of M112's PROOF.md, not from
+verify.py's Singular program) recomputes the selected equations:
+- M = 6, every unknown kept (levels up to 11): all 29 polynomials equal those of raw29.json (32 s);
+  `swarm/sw run M120 swarm/M120/lane/exporter2.py 6 swarm/M120/lane/raw29.json`.
+- M = 7 with the unknowns of level > 7 set to 0 (`--low`): all 47 equal those of raw_m7.json (2 min, 5 GB).
+  With every unknown kept it needs more than 5 GB: cluster request EXPORTER2.
+- M = 4: 8 of 8.
+So the stage-15 system has two independent programs (Singular, python-flint) from the recursion on. It is NOT the
+brief's full (c) (a derivation from the statement's definitions, T and D directly): the recursion of PROOF.md
+Sec. 1 is still taken from M112 (reviewed there). `raw29.json` itself is reproduced bit for bit by the exporter.
+
 ### The statement behind item 0 (first seen mod two primes; now exact)
 **kappa^11 s^5 r2 lies in the degree-18 piece of I^h on the line b = 0** (also (a, c) = (3,13), (5,11), (7,9),
 (9,7); not (10,6), (13,3)): `scratch/lane/pd_b0_I_17_18.txt` (p = 2^31 - 1), `pure18_b0_p2.txt` (p = 2147483629).

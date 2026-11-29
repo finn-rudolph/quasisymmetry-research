@@ -7,7 +7,8 @@ g = g0/2 and the 19 unknowns r_k, i_k (k = 2..6), b_k (k = 2..5), t_k = t_{k,1} 
 `lane/raw29.json` (the exporter's output, sha256 48762baa..). I^h = the ideal of their homogenisations with an
 extra variable kappa (weights: kappa, b, g: 1; x_k: k), on the line b = 0 with s = g. Every statement "T lies in
 I^h" is, at kappa = 1, a polynomial identity in the original ring; the grading is only the way the identity was
-found. All results are relative to the exporter (one exporter; brief, part (c), not done).
+found. All results are relative to the exporter's equations (two implementations agree on them: item 5; the
+recursion behind them is M112's).
 
 ## Results
 
@@ -52,7 +53,13 @@ found. All results are relative to the exporter (one exporter; brief, part (c), 
    - If the universal stage-17 ideal contains phi r2 at degree 18 or 19 with forms phi(kappa, b, g) that have no
      common zero where g != 0 (best case g^16), one job `maccert.py univ .. --raw lane/raw_m7.json --solver abcd`
      (dense block about 40 GB at degree 18) gives the first target of (ii-a) at every (h0, g0), exact at stage 17.
-5. **Part (c): not done.**
+5. **Part (c): partly.** `lane/exporter2.py`, a second implementation of the selected equations in python-flint,
+   written from the formulas of M112's PROOF.md Sec. 1-2 (not from verify.py's Singular program), gives exactly
+   the 29 polynomials of raw29.json (M = 6, every unknown kept, 32 s) and the 47 of raw_m7.json (M = 7, with the
+   unknowns of level > 7 set to 0; the complete run is cluster request EXPORTER2). So the systems the
+   certificates use have two independent programs from the recursion on (exact comparison of polynomials). Not
+   done: a derivation from the statement's definitions (T and D directly); the recursion (2)-(5) is M112's,
+   reviewed there.
 
 ## What this says about the structure (heuristic unless marked)
 
@@ -130,6 +137,6 @@ found. All results are relative to the exporter (one exporter; brief, part (c), 
 3. **Fixed-slice family**: the exceptional values of c = r2/kappa^2 are the non-zero roots of the last invariant
    factor of a polynomial matrix; mod p for all c at once this is a gcd of two minors, and enough primes together
    with a Hadamard bound would transfer it to Q. Heavy; not started.
-4. **Part (c)**: untouched. The certificates here only need the 29 polynomials, so a second exporter that
-   reproduces `lane/raw29.json` (or shows that its polynomials follow from the stage-15 conditions) upgrades every
-   result above at once.
+4. **Part (c) in full**: a derivation of the 29 (or 47) polynomials from the statement's definitions (T and D
+   directly, with the dictionary to the line and plane data), or a proof that they follow from the stage-15
+   conditions. The certificates only need these polynomials, so this upgrades every result above at once.
