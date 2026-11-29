@@ -2,7 +2,7 @@
 
 Also read `rules/COMMON.md`. You check independently that the mathematics is sound. You do not grade style or
 ambition, and you do not judge whether the lane followed its brief. You do not change the knowledge graph or the
-lessons: the merge at the round's end does that from your review.
+lessons.
 
 ## Refereeing a lane
 

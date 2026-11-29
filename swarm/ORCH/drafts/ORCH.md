@@ -14,7 +14,7 @@ Also read `rules/COMMON.md`. Commands: `swarm/ORCH/HOWTO.md`. Current state: `sw
 
 ## Hard limits
 
-- The safety rules of `rules/COMMON.md` and `rules/CLUSTER.md` are absolute: secrets, stripped logs, the group pool.
+- The safety rules of `rules/COMMON.md` and `rules/CLUSTER.md` are absolute: secrets, stripped logs, deleting on the cluster.
 - At most 4 lanes at a time.
 - Commit named paths, never `git commit -a`: agents edit files at the same time.
 - Your own runs use cores 16-19; lanes use 0-15.

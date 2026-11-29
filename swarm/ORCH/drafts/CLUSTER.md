@@ -8,11 +8,7 @@ how the orchestrator runs them. Commands: `swarm/ORCH/HOWTO.md`, Cluster. Backgr
 
 - Never commit cluster user names, cluster home paths or e-mail addresses. `swarm/ORCH/cluster_out.py` strips copied
   logs and refuses if anything survives. By hand: `sed -E 's#/home/[^ ]*#~#g;
-  s#/orcd/pool/[0-9]+/[a-z0-9]+_shared/[a-z0-9]+#GPOOL#g; s#/orcd/scratch/orcd/[0-9]+/[a-z0-9]+#~/orcd/scratch#g;
-  s#/orcd/pool/[0-9]+/[a-z0-9]+#~/orcd/pool#g'`.
-- The group pool (`~/orcd/scratch/orch/gpool`, a symlink that exists only on the cluster): ours is only what lies
-  below the link's target. Never read, touch or delete anything outside it; it belongs to other people. At most
-  4.5 TB there. Never write the target path into a committed file.
+  s#/orcd/scratch/orcd/[0-9]+/[a-z0-9]+#~/orcd/scratch#g; s#/orcd/pool/[0-9]+/[a-z0-9]+#~/orcd/pool#g'`.
 - Delete on the cluster only with `swarm/ORCH/cluster_rm.sh`. Without asking: images of ended runs, partial images,
   redundant copies, regenerable scratch of ended lanes, unused worktrees. Ask the user first for anything else, above
   all results or certificates outside git that a fact cites. A `NOTE` row in `JOBS.md` for each deletion.
