@@ -1,0 +1,45 @@
+# Referee of M112/AXREPRO, 2026-11-28: the cluster job rerun on the workstation from a clean worktree of dc4a5495
+# swarm/sw run M112 (cores 8-11, 3 GB cap) swarm/M112/review/run_axrepro_clean.py <worktree> <log>; system FLINT 3.4.0, GMP 6.3.0,
+# Python 3.14.10, GCC 16.2.1, Singular 4.4.1. The workstation was suspended once between steps 2 and 3 (journal: resume 21:38:43);
+# each step's [time] line is its own and unaffected.
+worktree clean: True
+commit dc4a5495d6fa2cc33fdf13eec976d288d685d59d
+generic.py: OK
+jetcalc.py: OK
+parameter_rank.c: OK
+pivots_i.txt: OK
+PROOF.md: OK
+rank_check.c: OK
+STATEMENT.md: OK
+verify.py: OK
+=== python3 swarm/M112/astra/generic.py ii-a (2026-11-28 21:24:14)
+ii-a verified over the parameter field. 4812 rows, 4430 columns, nullity 581, 1394 selected columns, rank bound 813.
+[time] 65.38 s wall, 701836 KB peak
+=== python3 swarm/M112/astra/generic.py i (2026-11-28 21:25:20)
+i verified over the parameter field. 2762 rows, 2079 columns, nullity 86, 564 selected columns, rank bound 478.
+[time] 341.18 s wall, 1858460 KB peak
+=== python3 swarm/M112/astra/verify.py points (2026-11-28 21:43:39)
+rows 2762, columns 2079, modular nullity 86, selected columns 564, rational rank 478
+i parameter point verified
+rows 4812, columns 4427, modular nullity 578, selected columns 1391, rational rank 813
+ii-a parameter point verified
+[time] 22.72 s wall, 533476 KB peak
+=== env PYTHONPATH=. python3 swarm/M112/review/run_symII.py swarm/M112/review/symII.sing 7200 (2026-11-28 21:44:02)
+OK; script sha256 7e951a759d70c081; Singular 4.4.1 /usr/bin/Singular; 15.3 s; peak 0.04 GB
+RESULT rank bound 813 verified (clean run)
+[time] 15.38 s wall, 37604 KB peak
+=== done (2026-11-28 21:44:18), failures: 0
+rc=0
+
+# The input of step 4 (symII.sing) against the final code's A_O, regenerated here:
+# swarm/sw run M112 swarm/M112/review/pipeline.py generic-ii-a <dir>   (39 s)
+parameter_rank input sha256 5084e4f04a2b2b6872aa59caf7883b0d4b4dd2a276a85e1b0199692c88557573 (M112's pipeline.txt: 5084e4f0...)
+# PYTHONPATH=swarm/M112/review swarm/sw run M112 swarm/M112/review/compare_symII.py swarm/M112/review/symII.sing <dir>/parameter_rank_input_ii-a.txt
+.symII.sing: 2396 rows, 1394 columns, 813 pivots
+new: rows 2396, columns 1394, parameters 2, schedule 813
+36705 entries compared; global factor new/old = 2435759952657460593452469532023763501929219166080; mismatches: 0
+RESULT SAME MATRIX
+# symII.sing: 36705 entries (occurrences of gen(), all compared), 813 pivot statements, statement shapes: ring, cs/rs
+# definitions, 813 x (nonzero-pivot test, row set aside, row operations on listed rows), one final test that every row is 0.
+# Script hash in the cluster log, 7e951a759d70c081: recomputed here from symII.sing as run_symII.py and qslib.singular.run
+# rewrite it (last line, end marker): 7e951a759d70c08108f780680e6ed6d35d411c2da56e14d3348d2fbe38f9b119.

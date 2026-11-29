@@ -215,3 +215,104 @@ Files: `review/forward.py`, `trunc_check.py`, `sym_check.py`, `pipeline.py`, `co
 `review/symII.sing` is the experiment's Singular script (AXREPRO step 4). Every run went through `swarm/sw run M112`
 on cores 12-15 under a 3 GB cap; none was stopped by it (the largest process seen was the Singular jet build of
 `pipeline.py generic-i`, about 0.4 GB).
+
+## Addendum 2026-11-28: the cluster result AXREPRO (referee, Claude Opus 5.5, cores 8-11)
+
+Job 30779733 (`rounds/R12/JOBS.md`, OUT row 11-27 23:44; log `rounds/R12/cluster_out/M112_AXREPRO/AXREPRO_30779733.txt`):
+COMPLETED, exit 0, node4005, 6.5 min, 2.0 GB peak, no restart. All four steps print exactly the expected lines of
+`cluster/README.md`. My rerun and logs: `review/run_axrepro_clean.py`, `review/axrepro_clean_rerun.txt`.
+
+**Input.**
+- The job checked the eight copies against `astra/SHA256SUMS.txt`: all OK. That file is unchanged since dc4a5495, and
+  the copies equal the originals in `~/Code/astra-AX` byte for byte (checked 28 Nov).
+- Steps 1-3 build their matrices inside the run from these files.
+- Step 4's input `review/symII.sing` is pinned by `run_symII.py`, which exits 3 on any other sha256. The script hash
+  in the log, 7e951a759d70c081, is the hash `qslib.singular.run` gives for exactly that file after `run_symII.py`
+  rewrites its last line (recomputed here).
+- I regenerated the final code's (ii-a) A_O (`pipeline.py generic-ii-a`; sha256 5084e4f0..., as in `pipeline.txt`)
+  and reran `compare_symII.py`: the same matrix, all 36705 entries, up to one global factor.
+
+**Code.**
+- Checkout dc4a5495 is the commit that added the request. Nothing under `swarm/M112/` or in `qslib/singular.py` has
+  changed since.
+- The checkout was marked `+dirty` (`git diff --quiet HEAD` failed). So is every logged cluster job since 25 Nov
+  15:44 (commit fdfca11): a standing local change in the cluster checkout. Which file it is cannot be read from the
+  logs.
+- The job hash-checked the files that print the lines of steps 1-3 and step 4's input. It did not hash-check
+  `axrepro.sh`, `run_symII.py` or `qslib/singular.py`.
+- To close this gap, I reran `axrepro.sh` unchanged in a clean worktree of dc4a5495 on the workstation (system FLINT
+  3.4.0, Singular 4.4.1, a 3 GB cap). It printed the same four results line for line, with failures 0 and rc 0.
+  Step times were 65 s, 341 s, 23 s and 15 s; peak 1.9 GB.
+
+**Reading.** Each line is printed only after its check passes, and every failure exits nonzero: `check=True` on each
+compiled program, and `step` in `axrepro.sh` counts failures.
+- `rank_check.c --kernel` exits 1 if a target column lies in O, the support of the kernel mod 32003 at the test
+  point.
+- `parameter_rank.c`:
+  - Each step replaces every active row by (pivot_j/h) row - (row_j/h) pivot, where h is a gcd and pivot_j != 0 is
+    checked. That is an invertible row operation over Q(params).
+  - It divides rows only by nonzero common factors (exact, or abort), and it sets each pivot row aside.
+  - Exit 0 requires every remaining row to be identically zero. Hence rank over Q(params) <= the number of steps,
+    and so at every specialisation. `generic.py` checks that the number of steps equals |O| - nu.
+- The lower bound rank A >= n - nu is one rank mod 32003 at one point with p-integral entries: a minor that is
+  nonzero there is a nonzero polynomial. No step is probabilistic.
+- `symII.sing` contains only:
+  - the ring and the entries;
+  - 813 statements, each testing that the pivot is nonzero and setting the row aside;
+  - row operations;
+  - a final test that every row is zero.
+  `qslib.singular.run` fails closed on any `?` line or a missing end marker.
+- The counts agree: 1394 - 581 = 813, 564 - 86 = 478, 1391 - 578 = 813. The point checks exit 0 only if the rational
+  rank of A_O equals |O| - nu.
+- So rank A = n - nu over the parameter field. Wherever it does not drop (and rho gamma != 0: the only divisions),
+  every kernel vector of A is supported on O. Hence the target monomials are combinations of the rows: r2 and t2,1
+  for (ii-a), 1 for (i). This is the argument of verdict 4, now checked against the code that ran.
+
+**Grades** (they replace "accepted in outline" in verdicts 4-7):
+- Verdict 4, (ii-a) at stage 15 on a nonempty Zariski-open set: **ACCEPTED**, exact, computer-assisted. The decisive
+  bound was computed on two engines (FLINT fraction-free elimination; Singular over Q(p, g)) on the same matrix. It
+  has three runs: the cluster, a clean workstation checkout, and the experiment's own.
+- Verdict 5, (ii-a) at (h0, g0) = (-1, 2) and (1, -2): **ACCEPTED**, exact.
+  - At (b, g, a) = (1, 1, 0), step 3 gives the rational rank 813.
+  - Both points have (rho, gamma) = (1, 1), which M112's membership run puts in the set.
+  - The other membership points (`review/membership_ii-a.txt`) are now exact as well.
+- Verdict 6, (i) at stage 15, generic: **ACCEPTED**, exact, computer-assisted, on one engine: the experiment's
+  `.rankpoly.c` uses the same method in FLINT, so it is not a second engine. Not new: [fc3ae9bc] is stronger.
+- Verdict 7, (i) at (-1, 2, -1/2) and (1, -2, 1/2): **ACCEPTED**, exact. Step 3 covers the first point; both points
+  have (alpha, gamma, rho) = (1, 1, 1), which is in `review/membership_i.txt`. Not new.
+
+**Independence.** The two engines are independent only in the linear algebra. The stage-15 system has one exporter,
+the experiment's Singular jet code (`astra/verify.py`, `equations`). What supports it is verdicts 1-2:
+- the derivation, re-derived line by line;
+- `forward.py`, written from STATEMENT.md's definitions, which confirms the recursion through stage 8;
+- the truncation, checked against no truncation at M = 6;
+- the symmetric family, which solves all 29 equations.
+
+The result is therefore relative to that code, as [fc3ae9bc] is relative to qexp and CORE10.
+
+**Proposed graph text** (it replaces M112's "Graph changes" first item; the other items stand):
+- New fact, a part of (AX) at finite stages [71997388]: "(AX)(ii-a) at stage 15, generic (astra-AX)."
+  - Statement: let rho = h0^2 and gamma = -g0/(2 h0). The (h0, g0)-plane has a proper Zariski-closed set Z'. It
+    contains h0 g0 = 0, is given by a rank condition in (rho, gamma) and is not explicit. For every complex (h0, g0)
+    off Z', every invariant stage-15 jet over (h0, g0, 0) has n2 = 0 (nr2 = ni2 = 0). Off Z' lie: (-1, 2), (1, -2),
+    the points of `swarm/M112/review/membership_ii-a.txt`, and their images under (h0, g0) -> (-h0, -g0). Real
+    points off Z' are dense.
+  - Evidence: [exact | ACCEPTED], computer-assisted, relative to the experiment's jet code (verdicts 1-2).
+    - Rank bound over Q(rho, gamma): FLINT `parameter_rank.c` and Singular `review/symII.sing`, cluster job 30779733
+      and a clean workstation rerun.
+    - Lower bound: mod 32003 at one point.
+    - Files: `swarm/M112/astra/`, `swarm/M112/review/`, `rounds/R12/cluster_out/M112_AXREPRO/`.
+    - Verdicts: swarm/M112/REVIEW.md#4, #5, and this addendum.
+- On [f785685f]: an independent corroboration at stage 15 (verdicts 6-7, now ACCEPTED). No status change.
+
+**What it means.** Nothing in the graph changes status:
+- [f55883cb] is a stage-10 statement.
+- [71997388] still needs h0 = 0, the points of Z', and the points that Theorem 1 [4fdfb117] needs.
+- Testing one rational (rho, gamma) for membership is now exact, at the cost of one rank mod p in seconds
+  (`review/membership.py`). The same holds for a point over a number field, with one rank modulo a prime ideal.
+
+**Next steps.**
+- The R13 candidate lane: make Z' explicit, then settle h0 = 0 (ideas 1-2 above).
+- The certificate (2 GB, 7 min) runs on the workstation: no cluster is needed for reruns at other points or lines.
+- Optional, to make the result independent from the equations on: a second exporter of the 29 coefficients. One way
+  is qexp at stage 15 at one rational point, compared through the line-data dictionary.
