@@ -213,3 +213,21 @@ about 20-30 h and 30-60 GB. If it does not end in 48 h, that is an answer too (r
 Cancel it if UNIVCERT7 verifies a certificate.
 Meaning as for UNIVPURE7: `K_D: dimension N > 0` with monomials -> `univcert_auto.py ../out/M120/UNIVPURE7B .. --degrees 20`
 (it expects the log name `univ_m7_D20.log` and the lm file name used here).
+
+## EXPORTER2
+
+Priority: medium, cheap. Part (c) of the brief, completed for the stage-17 system.
+
+```bash
+mkdir -p ../out/M120/EXPORTER2 && python3 swarm/M120/lane/exporter2.py 7 swarm/M120/lane/raw_m7.json 2>&1 | tee ../out/M120/EXPORTER2/exporter2_m7.log
+```
+
+Resources: 2 cores, 128 GB, 6 h (one python-flint process; no Singular).
+`lane/exporter2.py` is a second implementation of the equations (written from the formulas of
+`swarm/M112/astra/PROOF.md` Sec. 1-2, in python-flint). On the workstation it reproduces all 29 polynomials of
+raw29.json (M = 6, every unknown kept, 32 s) and all 47 of raw_m7.json with the unknowns of level > 7 set to 0
+(2 min); with every unknown kept, M = 7 needs more than 5 GB (113 variables), hence this job: expected 10-40 GB,
+under an hour.
+Expected last line: `RESULT: 47 of 47 selected equations are identical to those of raw_m7.json (ALL)`. Meaning: two
+independent programs (Singular / python-flint) give the same stage-17 polynomials, and the selected coefficients do
+not involve the unknowns of level > 7. Any other count: send me the log (it names the groups that differ).
