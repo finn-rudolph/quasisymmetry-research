@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Last updated 2026-11-28 20:40 by M118 (Claude Opus 5.5)
+# Last updated 2026-11-28 20:37 by M118 (Claude Opus 5.5)
 # Tests of swarm/ORCH/watch_cluster_local.sh and swarm/ORCH/open_round.sh (and `swarm/sw status --tsv`) in a scratch
 # repository with a fake ssh and fake independent-lane launchers: no cluster, nothing in this repository changes.
 #   bash swarm/ORCH/test_watch_open_round.sh        (about a minute; exit 1 if a check fails)
@@ -90,8 +90,9 @@ cat > "$F/rounds/R99/JOBS.md" <<'EOF'
 | 11-28 09:00 | X1/OLD | NOTE | 29000001 | X1/OLD (round 98): an answer [1] closes the gate; X1 resumes on it |
 | 11-28 09:10 | M1/REQA | REQ | - | rerun at 65521 (swarm/M1/cluster/README.md) |
 | 11-28 09:20 | M1/REQA | SUB | 30000001, 30000002-30000004 (p = 65521) | four primes, 8 cores, 32G, 6 h |
-| 11-28 09:30 | M2/ARR | SUB | 31000005 (array 1-4) | an array, 1 core each |
 EOF
+printf '| 11-28 09:30 | M2/ARR | SUB | 31000005 (array 1-4) | an array, 1 core each; %s |\n' \
+  "$(printf 'é%.0s' {1..400})" >> "$F/rounds/R99/JOBS.md"   # long details with multibyte characters
 for i in 1 2 3 4; do mkdir -p "$F/swarm/M$i"; echo "# brief" > "$F/swarm/M$i/BRIEF.md"; done
 for i in 1 2 3; do printf 'STATUS 12:00 | now: M%s works | since last: - | next: -\n\nnotes\n' "$i" > "$F/swarm/M$i/NOTES.md"; done
 for i in 1 2 3; do mkdir -p "$F/lanes/I$i"; printf 'STATUS 12:00 | now: I%s works\n' "$i" > "$F/lanes/I$i/NOTES.md"; done
@@ -146,9 +147,10 @@ sed -i '1s/.*/STATUS 13:00 | now: M1 goes on/' "$F/swarm/M1/NOTES.md"
 watch; expect "status: a changed line is fresh" 124 '^$'
 age M1 95; watch; expect "status: changed, then stale: wakes again" 0 'M1 \(repo, running\) unchanged for 95 min: STATUS 13:00'
 age M2 500; watch; expect "status: a paused lane is never stale" 124 '^$'
-row M1 'PAUSED 14:00 for REQB'; age M1 200; touch -d '-5 hours' "$F/swarm/M1/NOTES.md"
-watch; expect "status: a lane paused after it was stale" 124 '^$'
-row M1 'RESUMED 15:00'; watch; expect "status: a resumed lane's clock restarts at the resumption" 124 '^$'
+sed -i '1s/.*/STATUS 13:30 | now: M1 waits for REQB/' "$F/swarm/M1/NOTES.md"
+row M1 'PAUSED 14:00 for REQB'; watch; expect "status: a lane pausing with a new line" 124 '^$'
+age M1 200; touch -d '-5 hours' "$F/swarm/M1/NOTES.md"; watch; expect "status: ... paused for hours" 124 '^$'
+age M1 300; row M1 'RESUMED 15:00'; watch; expect "status: a resumed lane's clock restarts at the resumption" 124 '^$'
 age M1 91; watch; expect "status: ... and runs from there" 0 'M1 \(repo, resumed\) unchanged for 91 min'
 age M4 120; watch; expect "status: a running lane without NOTES.md" 0 'M4 \(repo, running\) unchanged for 120 min: \(no status line: swarm/M4/NOTES.md\)'
 age I1 100; age I2 100; watch
@@ -205,6 +207,8 @@ expect "open_round: the new files" 0 "^Last merge commit: \`$H1\` \(.*\"first\"\
   'opened .* after round 99.s close' '^\| M1 \| repo lane' '^- M7: a next lane' '^# Round 100: cluster' \
   '^\| [0-9-]+ [0-9:]+ \| M1/REQA \| NOTE \| 30000002 \|' '^R100$' '!watch_' '!Round <n>' '!<n-1>' '!<date>' \
   '!<MM-DD HH:MM>' '!<YYYY' '!M<n>'
+iconv -f UTF-8 -t UTF-8 "$J" > /dev/null 2>&1; RC=$?; OUT=$(grep -F 'M2/ARR' "$J")
+expect "open_round: long details cut at a character, marked" 0 'ééé\.\.\. \|$'
 head -1 "$L" | grep -qE '^Last updated [0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2} by the orchestrator'; RC=$?; OUT=$(head -1 "$L")
 expect "open_round: Last updated line" 0
 OUT=$(cd "$F" && SW_LANES="$F/lanes" swarm/sw status --tsv | cut -f1 | tr '\n' ' '); RC=$?

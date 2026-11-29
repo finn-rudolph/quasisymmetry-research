@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Last updated 2026-11-28 20:25 by M118 (Claude Opus 5.5)
+# Last updated 2026-11-28 20:37 by M118 (Claude Opus 5.5)
 # Open round R<n> (orchestrator only; why: rules/ORCH.md, A round's life; commands: swarm/ORCH/HOWTO.md, Rounds).
 # It commits nothing.
 #
@@ -20,12 +20,13 @@
 #   --root <dir>    act on <dir>/rounds and <dir>/swarm (lane directories, .state) instead of the repository's (tests);
 #                   the merge commit still comes from the repository
 set -u
-export LC_ALL=C
+if locale -a 2>/dev/null | grep -qix 'c\.utf-\?8'; then export LC_ALL=C.UTF-8; else export LC_ALL=C; fi
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 SELF="$ROOT/swarm/ORCH/open_round.sh"
 die() { echo "open_round: $*" >&2; exit 2; }
 warn() { echo "open_round: warning: $*" >&2; }
 usage() { awk 'NR > 2 && /^#/ { sub(/^# ?/, ""); print; next } NR > 2 { exit }' "$SELF"; exit 2; }
+short() { if [ ${#1} -le "$2" ]; then printf '%s' "$1"; else printf '%s...' "${1:0:$2}"; fi; }   # <text> <characters>
 
 DRY=0 JOBS=1 BASE=$ROOT args=()
 while [ $# -gt 0 ]; do
@@ -54,7 +55,7 @@ PREV=${CUR#R}
 # --- the last merge commit -------------------------------------------------------------------------------------------
 C=${args[1]:-HEAD}
 SHA=$(git -C "$ROOT" rev-parse -q --verify "$C^{commit}") || die "not a commit: $C"
-SUBJ=$(git -C "$ROOT" log -1 --format=%s "$SHA" | cut -c1-120)
+SUBJ=$(short "$(git -C "$ROOT" log -1 --format=%s "$SHA")" 120)
 CDATE=$(git -C "$ROOT" log -1 --format=%cd --date=format:'%Y-%m-%d %H:%M' "$SHA")
 MERGE="Last merge commit: \`$SHA\` ($CDATE, \"$SUBJ\")."
 
@@ -124,7 +125,7 @@ if [ "$JOBS" = 1 ]; then
     m=$(printf '%s\n' "$REQS" | awk -F'\t' -v id="$id" '$1 == id' | head -1)
     if [ -n "$m" ]; then
       IFS=$'\t' read -r _ ev t req d <<< "$m"
-      d=$(printf '%s' "$d" | cut -c1-300)
+      d=$(short "$d" 300)
       case $ev in
         SUB) txt="$st at the opening (job $name). Submitted in $CUR, SUB row $t: $d" ;;
         *) txt="$st at the opening (job $name). From $CUR's NOTE row $t: $d" ;;
@@ -177,7 +178,7 @@ awk "$REP"'
   END { if (!d) { print "no \"| <MM-DD HH:MM> | ... log opened\" row" > "/dev/stderr"; exit 1 } }' \
   "$RD/template/JOBS.md" > "$T/JOBS.md" || die "rounds/template/JOBS.md does not have the expected form (above)"
 OTHER=$(cd "$RD/template" && find . -mindepth 1 -maxdepth 1 ! -name LANES.md ! -name JOBS.md -printf '%f ')
-WS=$(cd "$BASE/swarm/.state" 2>/dev/null && ls watch_*.txt 2>/dev/null | tr '\n' ' ')
+WS=$(cd "$BASE/swarm/.state" 2>/dev/null && ls watch_*.txt 2>/dev/null | tr '\n' ' '); WS=${WS% }
 
 # --- report, and write ------------------------------------------------------------------------------------------------
 rel() { printf '%s' "${1#"$BASE"/}"; }
