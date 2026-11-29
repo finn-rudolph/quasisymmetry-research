@@ -349,7 +349,8 @@ def solve_abcd(names, rows, row, C, cidx, Tp, P, threads, workdir, say, batch, c
                 pw *= P ** len(blocks)
             early = total < S + batch                         # the program stopped by itself (zero residual)
             S = total
-            rec = reconstruct(Y, pw)
+            step = max(1, r // 40)                            # a cheap test on a sample before the full pass
+            rec = reconstruct(Y, pw) if reconstruct(Y[::step], pw) else None
             say(f"abcd: {S} lifting steps, reconstruction {'found' if rec else 'not yet'}")
             if rec and check(R, rec[0], rec[1]):
                 return R, rec[0], rec[1]
