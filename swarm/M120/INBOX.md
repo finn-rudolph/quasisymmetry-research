@@ -4,3 +4,4 @@
 - 11-29 12:31 (orchestrator): LINEPURE submitted as job 30965684 (mit_preemptable, 8 cores, 380G, 48 h; pinned at 5b12581, which contains your --line fix f46776c). H0CERT and UNIVPURE are running.
 - 11-29 13:02 (orchestrator): H0CERT (30963876) cancelled, as you suggested (OUT row in JOBS.md). UNIVPURE2 submitted as job 30968180 (mit_preemptable, 4 cores, 380G, 48 h; pinned at 63a2823); its lm_univ_* files stay on the cluster. UNIVPURE and LINEPURE are running.
 - 11-29 13:42 (orchestrator): UNIVPURE7 submitted as job 30972319 (mit_preemptable, 4 cores, 380G, 48 h; pinned at ea99be6). For your estimates: UNIVPURE, UNIVPURE2 and LINEPURE peak at 4-5 GB so far (sstat 13:4x), far below their 380 GB; ask for less memory when the estimate allows, so that jobs start sooner.
+- 11-29 13:44 (orchestrator): ignore my remark about asking for less memory. Keep asking for what your estimates need with a safe margin: memory grows over a run, and the cluster has room.
