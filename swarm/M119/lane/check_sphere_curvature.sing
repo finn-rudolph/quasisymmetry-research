@@ -1,0 +1,36 @@
+// Work only to the orders needed by the curvature coefficients.
+// At most two derivatives lower either exponent before restriction to q=0.
+ring base=0,(v,q,k,c,d),dp;
+ideal truncation=std(ideal(v^12,q^3));
+intvec wts=1,1,0,0,0;
+proc invunit(poly f)
+{
+  poly result=1;
+  int i;
+  for(i=1;i<=15;i++) { result=reduce(1+(1-f)*result,truncation); }
+  if(reduce(f*result-1,truncation)!=0) { ERROR("expected a unit with constant term one"); }
+  return(result);
+}
+poly cc=2*(1-k)*c;
+poly m=1+q*cc*v+(q^2)/2*(d-(6*k-3)*c*cc*(v^2)/2);
+poly J=1+k*v^2+q*2*k*cc*(v^3)/3+(q^2)/2*(k*d*v^2-k*(6*k-3)*c*cc*(v^4)/4);
+poly K=J-k^2*v^2*m;
+poly im=invunit(m);
+poly iJ=invunit(J);
+poly iK=invunit(K);
+poly z=reduce(-k*v*diff(J,q)*iK/2,truncation);
+poly loghv=reduce((diff(m,v)*im+diff(K,v)*iK)/2-diff(J,v)*iJ,truncation);
+poly loghq=reduce((diff(m,q)*im+diff(K,q)*iK)/2-diff(J,q)*iJ,truncation);
+poly loglv=reduce((diff(m,v)*im-diff(J,v)*iJ-diff(K,v)*iK)/2,truncation);
+poly P=reduce(K*(diff(z,v)+z*loghv-loghq),truncation);
+poly P0=subst(P,q,0);
+poly Q0=reduce(subst(J*iK*loglv,q,0)+subst(z,q,0)*P0,truncation);
+poly E=reduce(diff(Q0,v)-Q0*subst(diff(J,v)*iJ,q,0)/2-subst(diff(P,q),q,0)
+       +P0*subst(diff(J,q)*iJ,q,0)/2+subst(m*iJ,q,0),truncation);
+poly Z=reduce(36*subst(K^3*iJ,q,0)*E,truncation);
+if(jet(Z,8,wts)-jet(Z,7,wts)!=c^2*k^3*(k-1)^4*(18*k-5)*v^8) { ERROR("v^8 mismatch"); }
+if(jet(Z,6,wts)-jet(Z,5,wts)!=-4*c^2*k^2*(k-1)^3*(20*k-11)*v^6) { ERROR("v^6 mismatch"); }
+poly zz=subst(Z,k,0);
+if(jet(zz,2,wts)-jet(zz,1,wts)!=-18*c^2*v^2) { ERROR("v^2 mismatch"); }
+"All three curvature coefficients verified.";
+quit;

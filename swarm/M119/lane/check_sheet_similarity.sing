@@ -1,0 +1,57 @@
+// Stage 5 under constancy of both normalized parameters on the line.
+ring r=(0,h,g),(k50,k51,k52,k53,k54,k55,k40,k41,k42,k43,a,b,x,y,z),lp;
+short=0;
+intvec spatial=0,0,0,0,0,0,0,0,0,0,0,0,1,1,1;
+proc lap(poly f){return(diff(diff(f,y),y)+diff(diff(f,z),z));}
+poly f3=a*z^3+b*y*z^2+(h-g/4)*y^2*z-(y^3)/3;
+poly f4=k40*z^3+k41*y*z^2+k42*y^2*z+k43*y^3;
+poly f5=k50*z^5+k51*y*z^4+k52*y^2*z^3+k53*y^3*z^2+k54*y^4*z+k55*y^5;
+poly potential=y+x*(y-h*z) + f3-x^2*lap(f3)/2 + x*f4-x^3*lap(f4)/6
+              +f5-x^2*lap(f5)/2+x^4*lap(lap(f5))/24;
+proc gradient(poly f){return(list(diff(f,x),diff(f,y),diff(f,z)));}
+proc inner(list A,list B,int d) {
+    return(jet(A[1]*B[1]+A[2]*B[2]+A[3]*B[3],d,spatial));
+}
+proc axCross(list A,list B,int d) {
+    return(list(jet(A[2]*B[3]-A[3]*B[2],d,spatial),
+                jet(A[3]*B[1]-A[1]*B[3],d,spatial),
+                jet(A[1]*B[2]-A[2]*B[1],d,spatial)));
+}
+list B=gradient(potential);
+poly F=inner(B,B,4); list dF=gradient(F);
+poly G=inner(B,dF,3); list dG=gradient(G);
+poly H=inner(B,dG,2);
+list N=axCross(dF,dG,2);
+poly W=inner(B,N,2);
+poly T=inner(N,gradient(H),1);
+poly D=inner(N,gradient(W),1);
+poly paramH=jet(B[2]*diff(B[3],x)-B[3]*diff(B[2],x)+h*dF[1]/2,3,spatial);
+poly paramG=jet(B[2]*dG[3]-B[3]*dG[2]+g*(dF[1]^2)/4,2,spatial);
+proc atzero(poly f){return(subst(subst(subst(f,x,0),y,0),z,0));}
+proc linecoef(poly f,int i){
+    int j;for(j=1;j<=i;j++){f=diff(f,x)/j;}return(atzero(f));
+}
+ideal E=linecoef(paramH,1),linecoef(paramH,2),linecoef(paramG,1),linecoef(H,1),
+        atzero(diff(T,y)),atzero(diff(T,z)),atzero(diff(D,y)),atzero(diff(D,z)),
+        linecoef(paramH,3),linecoef(paramG,2),linecoef(H,2);
+ideal pivots;
+poly f; int i,j;
+for(j=1;j<=3;j++){
+    for(i=1;i<=size(E);i++){
+        f=reduce(E[i],pivots);
+        if(deg(lead(f))==1){
+            print(lead(f));
+            pivots=pivots+ideal(f/leadcoef(f));
+            attrib(pivots,"isSB",1);
+        }
+    }
+}
+poly expected=32*b^2+(32*h^2-48*h*g+3*g^2+8)*b/2
+              +(-96*h^4+48*h^3*g-3*h^2*g^2-16*h^2-8*h*g-g^2)/4;
+int nonzero=0;
+for(i=1;i<=size(E);i++){
+    f=reduce(E[i],pivots);
+    if(f!=0){if(f!=expected){print("FAILED curvature identity");exit;} nonzero++;}
+}
+if(nonzero==1){print("Verified the stage-5 quadratic identity.");}
+quit;

@@ -79,7 +79,6 @@ Research project: an exact quasisymmetric MHD equilibrium, or a proof that none 
 - `reports/`: `guide.tex` (the user's long human-readable account and introduction, compiled `guide.pdf`; updated only
   when the user asks), `quasisymmetry.tex`, `quasisymmetric_search.tex` (reports of rounds 1-3, archives).
 - `refs/`: the papers (LaTeX sources); pointers in `PROBLEM_STATEMENT.md`.
-- `external/`: an offline mirror of the Stacks Project, outside git, no longer used (its tooling was removed).
 - `knowledge/`: `LESSONS.md` (the lessons); `graph/`: the fact graph (one file per fact, `layout.toml`, schema in
   `README.md`).
 - `qslib/`: the shared library (small, essential, tested; built by M39): `README.md` (policy, modules, usage, msolve
