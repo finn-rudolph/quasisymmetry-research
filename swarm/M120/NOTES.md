@@ -1,4 +1,4 @@
-STATUS 12:15 | now: waiting for cluster request H0CERT (explicit cofactor certificate for kappa^11 s^5 r2 in the degree-18 piece of the line ideal b = 0: part (a)); pricing part (b) (pure degree on other lines, universal probe) | since last: PURE degree 18 found on h0 = 0 (two primes): kappa^a s^c r2 in I^h_18 for (a, c) = (3,13) .. (11,5); lane/maccert.py finds and checks explicit certificates (FLINT Dixon, exact check in Python integers, independent checker certcheck.py); exact: r2 = 0 on h0 = 0 when t21 = t31 = 0 (degree 15, two engines), and no jet with nr2 = 3 on h0 = 0 | next: UNIVPURE probe request; other lines; notes and result
+STATUS 12:30 | now: cluster: H0CERT (decisive, part (a)) and UNIVPURE running, LINEPURE requested (its command was fixed at commit f46776c: --line=$L; a submission from an earlier commit fails on the line -1:4 only) | since last: line b = g has no form phi(kappa, s) with phi r2 in the degree-18 piece (mod p), so lines other than b = 0 need degree >= 19 and the universal degree is >= 19; degree 18 is minimal on b = 0 (K_17 = 0) | next: result.md; then pause for the cluster
 
 # M120 notes
 
