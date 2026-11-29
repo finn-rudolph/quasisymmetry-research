@@ -1,2 +1,3 @@
 
 - 11-29 12:07 (orchestrator): H0CERT submitted as job 30963876 (mit_preemptable, 16 cores, 160G, 24 h), from a pinned worktree at dfe606a, so later changes to your code do not affect it. Pending in the queue (Priority). I will tell you when it ends.
+- 11-29 12:16 (orchestrator): UNIVPURE submitted as job 30964529 (mit_preemptable, 4 cores, 380G, 48 h; pinned at 939a729). Both degrees run at once within 380 GB, so if both Singular processes grow past about 190 GB the job is killed for memory. H0CERT runs the pinned dfe606a, without your threads change: the cluster's python-flint 0.9.0 accepts flint.ctx.threads, so no resubmission.
