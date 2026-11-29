@@ -1,10 +1,78 @@
-STATUS 11:35 | now: slices r2 = c kappa^2 (c fixed): mod p the slice ideal contains kappa^15 at PURE degree 15 on the line h0 = 0 (c = 3, -1/8, -1/32), so a fixed slice is one small exact computation; testing the family over F_p(c) (Groebner basis over the function field, exceptional c explicit) | since last: raw targets (r2^n, r2 t2 ..) have pure degree > 17, Rabinowitsch > 17, blow-up chart > 18; full exact chain too tall (round 1 at D = 11: > 6700 bits); leaf mode added to exact_chain.py; leaf (t2 = t3 = 0 => r2 = 0) under exact verification | next: the c-family over Q(c) with its exceptional set; cluster requests rewritten accordingly
+STATUS 12:15 | now: waiting for cluster request H0CERT (explicit cofactor certificate for kappa^11 s^5 r2 in the degree-18 piece of the line ideal b = 0: part (a)); pricing part (b) (pure degree on other lines, universal probe) | since last: PURE degree 18 found on h0 = 0 (two primes): kappa^a s^c r2 in I^h_18 for (a, c) = (3,13) .. (11,5); lane/maccert.py finds and checks explicit certificates (FLINT Dixon, exact check in Python integers, independent checker certcheck.py); exact: r2 = 0 on h0 = 0 when t21 = t31 = 0 (degree 15, two engines), and no jet with nr2 = 3 on h0 = 0 | next: UNIVPURE probe request; other lines; notes and result
 
 # M120 notes
 
-(started 2026-11-29 07:20; limit 17:20)
+(started 2026-11-29 07:20; limit 17:20; the first agent was stopped at 10:05, this one continued at 10:08)
 
-## Findings so far (CLAIM unless marked exact)
+## RESUME HERE (if H0CERT is back)
+
+- `swarm/sw jobs M120`; logs under `rounds/R13/cluster_out/M120_H0CERT/` (or ask the orchestrator).
+- Last lines `RESULT: CERTIFICATE VERIFIED: k^11*s^5*r2 lies in the ideal over Q (degree 18)` and `CERTIFICATE OK`:
+  part (a) is exact: nr2 = 0 for every chi in J_15(0, g0, 0), every complex g0 != 0, no exceptional set; evidence =
+  the certificate file (on the cluster; sha256 in the log) + `lane/maccert.py`, `lane/certcheck.py`. Write it into
+  `result.md` as "exact (certificate checked by two programs), one exporter".
+- Any other ending: read the log; the usual cause would be memory (rerun with 380 GB). A failed exact check would
+  mean the mod p claim is wrong at this prime: rerun with `--prime 2147483587`.
+- Then part (b): see "Part (b)" below.
+
+## Where things stand (12:15)
+
+### Exact results
+1. **h0 = 0, jets with t_{2,1} = t_{3,1} = 0: nr2 = 0 for every g0 != 0.** kappa^10 s^3 r2 lies in I^h + (t2, t3)
+   (weighted degree 15). Two proofs: (i) truncated Groebner basis over Q, 874 elements, 2563-bit coefficients,
+   Buchberger check in Singular (`lane/exact_chain.py ... --extra t2j1,t3j1 --targets ..`, 31 min; summary in
+   `scratch/lane/leafA/summary.txt`); (ii) an explicit identity DEN * T = sum of 2277 terms NUM * m * F_j
+   (`lane/cert_leafA_15.txt`, 1.5 MB, in git; `python3 swarm/M120/lane/certcheck.py swarm/M120/lane/cert_leafA_15.txt`
+   takes 0.3 s). Exact, relative to the exporter.
+2. **h0 = 0: no jet has nr2 = 3 (any g0, also g0 = 0).** kappa^15 lies in I^h + (r2 - 3 kappa^2), degree 15, explicit
+   certificate (9919 x 9919 system, 6200-bit numerators; 10 MB, `scratch/lane/cert/slice3_15.txt`, sha256 cf8cecad..;
+   regenerate: `swarm/sw run M120 swarm/M120/lane/maccert.py 0:1 15 "k^15" OUT --extra "r2-3*k^2"`, 5 min, 5 GB).
+   An instance only; shows the method.
+
+### The decisive claim (CLAIM, two primes; exact certificate requested: H0CERT)
+**kappa^11 s^5 r2 lies in the degree-18 piece of I^h on the line b = 0** (also (a, c) = (3,13), (5,11), (7,9),
+(9,7); not (10,6), (13,3)): `scratch/lane/pd_b0_I_17_18.txt` (p = 2^31 - 1), `pure18_b0_p2.txt` (p = 2147483629).
+Nothing at degree <= 17. Degree 18, odd parity: 60217 monomials, dim I^h_18 = 34184, 40233 rows m * F_j.
+This is a PURE statement (no saturation): one linear system over Q with integer entries < 2^34.
+
+### Structure found (mod p unless marked)
+- I^h (line b = 0) is contained in the ideal a of S = {r = i = t = 0} (exact, trivial). The chain results say that
+  the saturation by kappa s is a itself: r2 * kappa^a s^c lies in I^h (not only a power of r2).
+- The hyperplane kappa = 0 carries a large part of V(I^h) (the truncated basis of I^h + (kappa) has 26 elements up
+  to degree 13): this is why truncated computations need saturation steps, and why no "full rank" statement (which
+  would transfer from one prime to Q) is available.
+- Slices: for a FIXED number c != 0, kappa^15 lies in I^h + (r2 - c kappa^2) at pure degree 15 (c = 3, -1/8, -1/32;
+  nothing at degree 14). On the line b = g the same needs degree 17. As a family in c the certificate has high
+  degree in c (bigraded probe `lane/slice_probe.py`: nothing with c-degree <= 5).
+- Degree schedule: saturating by (kappa, s) at degree bound 11 (4 rounds) and then one pure step at degree 15 gives
+  kappa^8 s^5 r2 (`lane/sched_modp.py`, `scratch/lane/sched_11.txt`); bound 9 or 10 is not enough up to 15.
+- Not found: raw targets up to degree 17; homogeneous Rabinowitsch (z r2 = kappa^3) up to 17; the bihomogeneous
+  blow-up chart (`lane/blowbi.py`) up to 18; the (sigma, beta) chart (`lane/chart_pure.py`): unfinished.
+
+### Why the exact saturation chain was dropped
+Coefficients of the reduced truncated bases over Q grow about five-fold per round: D = 12: 1375, 7414 bits;
+D = 11: 672, 3534 bits, round 2 exceeded 3 GB in the lift. Four rounds at D = 13 would need bases of 2000 elements
+with coefficients of 10^5 bits and an exact Buchberger check on them. The pure statement at degree 18 avoids all of
+this: Dixon lifting finds the cofactors (heights 2600 bits at degree 15, 6200 on the slice), and the proof is one
+exact multiplication.
+
+### Tools written in this continuation (`lane/`)
+- `maccert.py`: explicit cofactor certificate for a monomial in a graded piece (pivot columns from a Groebner basis
+  mod p, independent rows by FLINT rref, Dixon solve, exact check in Python integers). `certcheck.py`: independent
+  checker (standard library, own polynomial code).
+- `exact_chain.py`: leaf mode (`--extra`, `--targets`, `--newvars`, `--system blow:..`), generators above the degree
+  bound are carried along.
+- Probes mod p: `pure_deg.py` (pure degrees of targets; extra generators; new variables), `pure18.py` (dimensions),
+  `mono_probe.py`, `sched_modp.py`, `slice_probe.py`, `blowbi.py`, `chart_pure.py`, `univ_probe.py`.
+
+## Part (b): what is known and what to try
+- Line b = g: the degree-18 probe is in `scratch/lane/pure18_b1.txt` (see below when finished).
+- A certificate for the universal ideal (kappa, b, g free) would settle the whole plane with no exceptional set; the
+  request UNIVPURE measures its degree and size mod p.
+- Otherwise: lines b = beta g one by one (each a job like H0CERT if its pure degree is 18), and the family in beta
+  needs an explicit exceptional set (the brief's one-parameter template).
+
+## Findings of the first agent (07:20-10:05; CLAIM unless marked exact)
 
 1. **Weighted homogeneity (exact, `lane/hom.py`).** With kappa = d_x d_y chi(0) restored (normalised to 1 by (N2)),
    the 29 selected stage-15 equations at a = 0 are weighted-homogeneous: kappa, b, g of weight 1; r_k, i_k, b_k, t_k1
