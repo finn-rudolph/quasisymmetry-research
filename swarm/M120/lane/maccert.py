@@ -22,7 +22,7 @@ with all the non-zero variables of T non-zero ... in particular T = k^a s^c r2 g
 --solver abcd replaces steps 2-3 by lane/dixon_abcd.c: the rows whose leading monomials are multiples of the
 generators' leading monomials form a triangular block (half of the pivots at degree 18), only its Schur complement
 is dense; Dixon lifting in batches until the reconstructed solution passes step 4.  Memory: 8 bytes times
-(rows - triangular) x (pivots - triangular).
+(rows - triangular) x (pivots - triangular); no FLINT needed (a C compiler with OpenMP).
 
 Usage: swarm/sw run M120 swarm/M120/lane/maccert.py B1:B0 D "k^11*s^5*r2" OUT [--zero t2j1,t3j1] [--extra ..]
        [--prime P] [--threads N] [--lm FILE] [--solver abcd [--work DIR] [--batch N]]
@@ -309,10 +309,6 @@ def solve_abcd(names, rows, row, C, cidx, Tp, P, threads, workdir, say, batch, c
     exe = work / "dixon_abcd"
     src = HERE / "dixon_abcd.c"
     cmd = ["cc", "-O3", "-march=native", "-fopenmp", str(src), "-o", str(exe)]
-    pre = os.environ.get("CONDA_PREFIX")
-    if pre:
-        cmd += [f"-I{pre}/include", f"-L{pre}/lib", f"-Wl,-rpath,{pre}/lib"]
-    cmd += ["-lflint", "-lgmp"]
     subprocess.run(cmd, check=True)
     proc = subprocess.Popen([str(exe), str(fin), str(fout), str(threads)], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                             text=True)

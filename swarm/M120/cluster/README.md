@@ -1,4 +1,4 @@
-Last updated 2026-11-29 12:30 by M120 (Claude Fable 5.2)
+Last updated 2026-11-29 13:00 by M120 (Claude Fable 5.2)
 
 # M120 cluster requests
 
@@ -12,6 +12,10 @@ withdrawn: the chain's coefficients grow by a factor of about 5 per round (672, 
 universal chain at D = 13 stops without 1 mod p.
 
 ## H0CERT
+
+**13:00: no longer needed.** The same certificate was computed on the workstation with a leaner solver
+(`lane/dixon_abcd.c`; `NOTES.md`, exact result 0). If the job is still pending it may be cancelled; if it has run,
+its output is a second computation of the certificate by FLINT's solver (another row selection, so another file).
 
 Priority: high; decisive for part (a) of the brief (h0 = 0, every g0 != 0, exact).
 

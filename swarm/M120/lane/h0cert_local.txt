@@ -1,0 +1,17 @@
+[      0 s] line 0:1, zero (), extra (): 21 variables, 29 generators, degree 18, parity 1: 60217 columns, 40233 rows; max |coefficient| 34 bits
+[      5 s] 5410 leading monomials mod 2147483629; dim of the graded piece mod p = 34184 (pivot columns)
+[      5 s] abcd: 40233 rows, 34184 columns, 17065 triangular pivot rows, dense part 17119
+[      5 s]   READ N=40233 r=34184 r1=17065 r2=17119 p=2147483629 nnz=2383108 time 0
+[      6 s]   SCHUR 23168 x 17119 time 0
+[     71 s]   LU rank=17119 time 65
+[     71 s]   READY
+[    129 s] abcd: 300 lifting steps, reconstruction not yet
+[    186 s] abcd: 600 lifting steps, reconstruction not yet
+[    247 s] abcd: 900 lifting steps, reconstruction not yet
+[    306 s] abcd: 1200 lifting steps, reconstruction not yet
+[    368 s] abcd: 1500 lifting steps, reconstruction not yet
+[    522 s] abcd: 1800 lifting steps, reconstruction found
+[    525 s] denominator 27480 bits, largest numerator 27612 bits, 25388 non-zero cofactor coefficients
+[    525 s] exact check on all 60217 columns: PASSED
+[    525 s] RESULT: CERTIFICATE VERIFIED: k^11*s^5*r2 lies in the ideal over Q (degree 18); written to swarm/M120/scratch/lane/h0/h0_k11s5r2.cert, sha256 aae06976cd2c694ca97af53db60d28ab9cea59fb58378324ca1d8122c377b399
+CERTIFICATE OK: 27480-bit DEN * (k^11*s^5*r2) = sum of 25388 terms NUM * m * F_j; line 0:1, zero [], extra [], degree [18]; sha256 of the file aae06976cd2c694ca97af53db60d28ab9cea59fb58378324ca1d8122c377b399

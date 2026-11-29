@@ -1,23 +1,30 @@
-STATUS 12:30 | now: cluster: H0CERT (decisive, part (a)) and UNIVPURE running, LINEPURE requested (its command was fixed at commit f46776c: --line=$L; a submission from an earlier commit fails on the line -1:4 only) | since last: line b = g has no form phi(kappa, s) with phi r2 in the degree-18 piece (mod p), so lines other than b = 0 need degree >= 19 and the universal degree is >= 19; degree 18 is minimal on b = 0 (K_17 = 0) | next: result.md; then pause for the cluster
+STATUS 13:00 | now: PART (a) IS EXACT: kappa^11 s^5 r2 lies in the ideal of the 29 stage-15 equations on h0 = 0 (explicit cofactor identity over Z, 25388 terms, 27480-bit denominator; found on the workstation in 9 min by lane/dixon_abcd.c, checked by maccert.py and by the independent certcheck.py); so nr2 = 0 on J_15(0, g0, 0) for every g0 != 0 | since last: lean solver (triangular block out, own LU, Dixon lifting); the cluster job H0CERT is now only a second computation of the same certificate (orchestrator: it may be cancelled) | next: part (b): universal and line degrees (UNIVPURE, LINEPURE running; universal slice at degree 18 here)
 
 # M120 notes
 
 (started 2026-11-29 07:20; limit 17:20; the first agent was stopped at 10:05, this one continued at 10:08)
 
-## RESUME HERE (if H0CERT is back)
+## RESUME HERE
 
-- `swarm/sw jobs M120`; logs under `rounds/R13/cluster_out/M120_H0CERT/` (or ask the orchestrator).
-- Last lines `RESULT: CERTIFICATE VERIFIED: k^11*s^5*r2 lies in the ideal over Q (degree 18)` and `CERTIFICATE OK`:
-  part (a) is exact: nr2 = 0 for every chi in J_15(0, g0, 0), every complex g0 != 0, no exceptional set; evidence =
-  the certificate file (on the cluster; sha256 in the log) + `lane/maccert.py`, `lane/certcheck.py`. Write it into
-  `result.md` as "exact (certificate checked by two programs), one exporter".
-- Any other ending: read the log; the usual cause would be memory (rerun with 380 GB). A failed exact check would
-  mean the mod p claim is wrong at this prime: rerun with `--prime 2147483587`.
-- Then part (b): see "Part (b)" below.
+Part (a) is done (13:00): see "Exact results", item 0. Nothing depends on H0CERT any more (it would only repeat the
+certificate with FLINT's solver). Pending probes for part (b): UNIVPURE (universal, degrees 18-19), LINEPURE (lines
+b = g and b = -g/4, degrees 19-21); what their answers mean: `cluster/README.md` and "Part (b)" below.
 
 ## Where things stand (12:15)
 
 ### Exact results
+0. **Part (a): h0 = 0, every g0 != 0: nr2 = 0 on J_15(0, g0, 0).** kappa^11 s^5 r2 lies in I^h on the line b = 0
+   (weighted degree 18): DEN * kappa^11 s^5 r2 = sum of 25388 terms NUM_i m_i F_{j_i} over Z, DEN of 27480 bits.
+   At kappa = 1: g^5 r2 lies in the ideal of the 29 equations at b = 0, in Q[g, 19 unknowns]; no exceptional set.
+   - Certificate: `scratch/lane/h0/h0_k11s5r2.cert` (176 MB, not in git), sha256
+     aae06976cd2c694ca97af53db60d28ab9cea59fb58378324ca1d8122c377b399. Log: `lane/h0cert_local.txt`.
+   - Regenerate (17 min, SW_MEM_GB=6, 8 cores):
+     `swarm/sw run M120 swarm/M120/lane/maccert.py 0:1 18 "k^11*s^5*r2" OUT --lm LMFILE --threads 8 --solver abcd`
+     (the first 8 min are Singular's Groebner basis mod p for the pivot columns; `--lm` caches them).
+   - Checks: (i) `maccert.py`, exact integer arithmetic on all 60217 columns; (ii)
+     `python3 swarm/M120/lane/certcheck.py OUT` (4 s; standard library only, polynomials rebuilt from raw29.json by its
+     own code): `CERTIFICATE OK`.
+   - Evidence level: exact (a certificate checked by two programs; internally checked; one exporter).
 1. **h0 = 0, jets with t_{2,1} = t_{3,1} = 0: nr2 = 0 for every g0 != 0.** kappa^10 s^3 r2 lies in I^h + (t2, t3)
    (weighted degree 15). Two proofs: (i) truncated Groebner basis over Q, 874 elements, 2563-bit coefficients,
    Buchberger check in Singular (`lane/exact_chain.py ... --extra t2j1,t3j1 --targets ..`, 31 min; summary in
@@ -29,7 +36,7 @@ STATUS 12:30 | now: cluster: H0CERT (decisive, part (a)) and UNIVPURE running, L
    regenerate: `swarm/sw run M120 swarm/M120/lane/maccert.py 0:1 15 "k^15" OUT --extra "r2-3*k^2"`, 5 min, 5 GB).
    An instance only; shows the method.
 
-### The decisive claim (CLAIM, two primes; exact certificate requested: H0CERT)
+### The statement behind item 0 (first seen mod two primes; now exact)
 **kappa^11 s^5 r2 lies in the degree-18 piece of I^h on the line b = 0** (also (a, c) = (3,13), (5,11), (7,9),
 (9,7); not (10,6), (13,3)): `scratch/lane/pd_b0_I_17_18.txt` (p = 2^31 - 1), `pure18_b0_p2.txt` (p = 2147483629).
 Nothing at degree <= 17. Degree 18, odd parity: 60217 monomials, dim I^h_18 = 34184, 40233 rows m * F_j.
@@ -57,6 +64,10 @@ this: Dixon lifting finds the cofactors (heights 2600 bits at degree 15, 6200 on
 exact multiplication.
 
 ### Tools written in this continuation (`lane/`)
+- `dixon_abcd.c` (used by `maccert.py --solver abcd`): the rows whose leading monomials are multiples of the
+  generators' leading monomials are triangular (17065 of the 34184 pivots at degree 18); only the Schur complement
+  (23168 x 17119) is dense: in-place LU mod p with lazy 64-bit arithmetic (65 s on 8 cores), Dixon lifting in
+  batches (0.19 s per step, 1800 steps), no library. Polynomial targets and the universal ring are supported.
 - `maccert.py`: explicit cofactor certificate for a monomial in a graded piece (pivot columns from a Groebner basis
   mod p, independent rows by FLINT rref, Dixon solve, exact check in Python integers). `certcheck.py`: independent
   checker (standard library, own polynomial code).
