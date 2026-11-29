@@ -32,10 +32,24 @@ with the project's engine and compare; a known jet must satisfy them. Write `sta
 referee: the graph fact the statement states, how its conventions (frames, parameters, stages) map to the graph's,
 and what you checked.
 
+## First test
+
+Run the cheapest decisive test you can: a computation or argument of at most about an hour, on your cores, that
+shows early whether the problem is within reach (for example, whether it already holds at a computable stage at a
+sample point). Report it in your notes, not in the brief.
+
 ## The brief
 
 `swarm/<ID>/BRIEF.md`: the statement, then the known results and the angle the setup includes, then the setup in
 plain words (time limit with the start time, cores, memory).
 
-Your notes for the user and the referee go into `swarm/<ID>/BRIEF_NOTES.md`: what you searched, what you found, and
-why the brief looks as it does. Scripts go into `swarm/<ID>/brief/`. Do not commit.
+## Your notes
+
+`swarm/<ID>/BRIEF_NOTES.md`, for the user and the referee, as short as the matter allows:
+- **Closest earlier work:** lane, what it did, what came out, files.
+- **What is new** in the problem (or: nothing).
+- **First test:** what you ran and what it showed.
+- **Likely failure point,** from what is known, and why.
+- **Recommendation:** launch or not, and why; what the brief changed against the problem as given, and why.
+
+Scripts go into `swarm/<ID>/brief/`. Do not commit.

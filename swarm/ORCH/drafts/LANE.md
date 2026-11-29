@@ -31,7 +31,7 @@ repository only when you need it.
 - **Outputs:** `.txt` or `.json`, at most 2 MB. Regenerable data goes into `swarm/<ID>/scratch/` (not in git); commit
   the generator, the command and the sha256.
 
-## Cluster (only if your brief allows it)
+## Cluster
 
 You cannot reach the cluster; the orchestrator submits your requests at once. Use it to choose a direction, or for a
 computation that has no structural proof in sight. Requests of tens or hundreds of GB are cheap; never spend effort

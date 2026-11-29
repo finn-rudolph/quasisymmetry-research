@@ -11,10 +11,15 @@ lane, also the dictionary of its statement (`statements/<name>.dictionary.md`). 
 summary.
 
 1. List every result the lane states.
-2. Check each one: read the proof line by line, or rerun the key scripts on a copy (say which command and how long).
-   For a decisive claim, re-derive it independently or cross-check it with another engine. A rerun too heavy for the
-   workstation becomes a cluster request (`rules/LANE.md`, Cluster); finish what does not depend on it.
-3. Grade each: ACCEPTED, accepted in outline, CLAIM, rejected. Say what is missing for the next grade.
+2. Check each one: read the proof line by line, or rerun the key scripts on a copy; results must reproduce (say
+   which command and how long). For a decisive claim, re-derive it independently or cross-check it with another
+   engine. A rerun too heavy for the workstation becomes a cluster request (`rules/LANE.md`, Cluster); finish what
+   does not depend on it.
+3. Check each result's exact scope: which parameters (real or complex, all or off an exceptional set), which stage,
+   which hypotheses. For an independent lane, check that it proved the statement as given, not a weaker one.
+4. Check the citations the argument relies on (on the web if needed), and that every file cited as evidence is in
+   git (`git ls-files`).
+5. Grade each result: ACCEPTED, accepted in outline, CLAIM, rejected. Say what is missing for the next grade.
 
 Write `swarm/<ID>/REVIEW.md`:
 - **Verdicts:** per result, the statement with hypotheses, grade, evidence, file, what is missing.
@@ -27,6 +32,8 @@ Write `swarm/<ID>/REVIEW.md`:
 - **Open ends:** pending cluster requests, the smallest next steps.
 
 Your own scripts and logs go into `swarm/<ID>/review/` (nothing over 2 MB). Do not commit.
+
+A brief writer's first test whose result should enter the graph is refereed the same way.
 
 ## Checking a cluster result
 

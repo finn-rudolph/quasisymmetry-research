@@ -10,8 +10,10 @@ A lane is one agent on one focused problem. There are no lane types. For each la
 agree on:
 - the problem, the model, the time limit, cores and memory;
 - where it runs: outside the repository (no history) or inside (with the knowledge graph);
-- which known results the brief contains, which it withholds, and from which angle the lane should start;
-- whether it may use the cluster (lanes in the repository only).
+- for an independent lane, which known results the brief contains; for every lane, the angle to start from (if any).
+
+Lanes in the repository always have the cluster and are never denied knowledge, but their briefs carry only what the
+problem needs.
 
 Typical setups:
 - **Independent lane:** outside the repository, a self-contained brief, short. For fresh approaches.
@@ -50,8 +52,9 @@ with the graph fact it states; next to it the dictionary for referees and how it
 
 ## Brief writer (replaces the prior-art check)
 
-- Gets the problem in a few lines and our choices (where the lane runs, results to include or withhold, the angle,
-  the cluster).
+- Gets the problem in a few lines and our choices (where the lane runs, for an independent lane the results to
+  include, the angle).
+- Runs the cheapest decisive first test it can (at most about an hour) and reports it.
 - First checks whether we have solved it already; if so, it says so and writes no brief.
 - Writes the **brief** for the lane (for an independent lane self-contained, definitions checked exactly against the
   code) and a **dictionary** for the referee (the brief's notation and conventions against the graph's).

@@ -11,6 +11,12 @@ different words can describe the same problem, and the same words can hide a rea
 stratum or formulation). If the problem is solved, badly posed, or needs research before it can be stated, say so
 and write no brief.
 
+## First test
+
+Run the cheapest decisive test you can: a computation or argument of at most about an hour, on your cores, that
+shows early whether the approach can work or where it will stop. Report what it measured, or why it could not be
+run.
+
 ## The brief
 
 `swarm/<ID>/BRIEF.md`:
@@ -18,12 +24,19 @@ and write no brief.
 - what is known that this problem needs, with pointers to facts and files, and nothing else;
 - what is wanted, and what we learn if it works and if it fails;
 - the angle, if the setup gives one;
-- the setup: model, cores, time limit, cluster or not;
-- reading: only what is essential.
+- the setup: model, cores, time limit; the lane has the cluster, and the brief does not ration it;
+- reading: only what is essential. The lane may read anything, but its brief carries only what the problem needs.
 
 A brief is a starting point, not a procedure: state the problem and what is known, and leave the route to the lane.
 Point to the mathematics and the rules, never to earlier `REVIEW.md` files "to see what referees expect".
 
-Your notes for the user and the referee go into `swarm/<ID>/BRIEF_NOTES.md`: what you searched, what you found, the
-cheapest test you ran (if any), and why the brief looks as it does. Scripts go into `swarm/<ID>/brief/`. Do not
-commit.
+## Your notes
+
+`swarm/<ID>/BRIEF_NOTES.md`, for the user and the referee, as short as the matter allows:
+- **Closest earlier work:** lane, what it did, what came out, files.
+- **What is new** in the problem (or: nothing).
+- **First test:** what you ran and what it showed.
+- **Likely failure point,** from what is known, and why.
+- **Recommendation:** launch or not, and why; what the brief changed against the problem as given, and why.
+
+Scripts go into `swarm/<ID>/brief/`. Do not commit.

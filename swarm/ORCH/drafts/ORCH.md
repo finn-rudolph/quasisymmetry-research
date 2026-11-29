@@ -41,8 +41,10 @@ A lane is one agent on one focused problem.
 
 1. **Agree with the user** on the problem and the setup:
    - where it runs: **independent** (outside the repository, no history) or **in the repository** (with the graph);
-   - which known results the brief includes, which it withholds, and the angle to start from;
-   - cluster or not (lanes in the repository only); model; cores and memory; time limit.
+   - for an independent lane, which known results its brief includes; for every lane, the angle to start from (if
+     any);
+   - model; cores and memory; time limit. Lanes in the repository always have the cluster and are never denied
+     knowledge, but their briefs carry only what the problem needs.
 
    Typical setups: an independent lane for a fresh approach; a development lane in the repository that develops a
    fresh approach or a known line with the graph; a review lane (brief from `rules/templates/REVIEW_LANE.md`).

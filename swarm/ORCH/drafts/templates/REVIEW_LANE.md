@@ -16,4 +16,4 @@ The orchestrator fills in the brackets and writes the result to `swarm/<ID>/BRIE
 **Write** `swarm/<ID>/result.md` with one entry per item reviewed: sound as it stands / simpler argument (file) /
 standard (citation) / gap (where, and what would close it). New proofs and their checks go into `swarm/<ID>/`.
 
-**Setup:** model <model>, cores <a-b>, time limit <hours> from <start>, no cluster.
+**Setup:** model <model>, cores <a-b>, time limit <hours> from <start>.
