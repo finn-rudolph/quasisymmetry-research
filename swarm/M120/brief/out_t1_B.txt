@@ -1,0 +1,3 @@
+  B: 29 equations in 20 unknowns ['b2', 'b3', 'b4', 'b5', 'g', 'i2', 'i3', 'i4', 'i5', 'i6', 'r2', 'r3', 'r4', 'r5', 'r6', 't2j1', 't3j1', 't4j1', 't5j1', 't6j1']
+system B: 29 polynomials, variables ['b2', 'b3', 'b4', 'b5', 'g', 'i2', 'i3', 'i4', 'i5', 'i6', 'r2', 'r3', 'r4', 'r5', 'r6', 't2j1', 't3j1', 't4j1', 't5j1', 't6j1'], built in 10 s
+Terminated                 "${wrap[@]}" taskset -c "$cores" timeout "$t" "$py" "$@"

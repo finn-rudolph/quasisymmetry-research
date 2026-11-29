@@ -63,3 +63,8 @@ the round's close an agent merges this file into `knowledge/LESSONS.md` (`rules/
   into 82 tracked data files in the checkout (JSON, Singular inputs and outputs; no code). Saved and stashed; the
   orchestrator now checks `git status --short -uno` after every pull (`swarm/ORCH/HOWTO.md`, Cluster step 2). A
   cluster command writes under `../out/<lane>/`, never into tracked files. Evidence: R13 `JOBS.md`, NOTE of 11-28 22:48.
+- **One memory cap for all agents' runs (orchestrator, 28 Nov).** `swarm.slice` caps all runs together at the RAM
+  less 6 GB (9 GB here), independent lanes' scopes included. Two agents' runs of 3 GB or more collided at 23:11 and
+  were killed together (the M120 brief writer's and the R13 strategy agent's plane tests; neither is a result). Plan
+  the memory of concurrent agents so their shares sum to at most 9 GB, and give each its share in its prompt.
+  `SW_MEM_GB` takes integers only (`3.5` skips `swarm/sw`'s check of free memory).

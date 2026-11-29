@@ -1,0 +1,26 @@
+h0 = 0: eliminated ['i2', 'i3', 'i4', 'i5', 'i6']; left 24 polynomials in ['b', 'b2', 'b3', 'b4', 'b5', 'p', 'r2', 'r3', 'r4', 'r5', 'r6', 't2j1', 't3j1', 't4j1', 't5j1', 't6j1']; 59 s
+  terms 38
+  terms 167
+  terms 89
+  terms 169
+  terms 170
+  terms 603
+  terms 345
+  terms 588
+  terms 633
+  terms 356
+  terms 599
+  terms 601
+  terms 1787
+  terms 1685
+  terms 1081
+  terms 1074
+  terms 1731
+  terms 1858
+  terms 1110
+  terms 1760
+  terms 1888
+  terms 1120
+  terms 1770
+  terms 1772
+Terminated                 "${wrap[@]}" taskset -c "$cores" timeout "$t" "$py" "$@"

@@ -1,0 +1,29 @@
+h0 = 0: eliminated ['i2', 'i3', 'i4', 'i5', 'i6']; left 24 polynomials in ['b2', 'b3', 'b4', 'b5', 'p', 'r2', 'r3', 'r4', 'r5', 'r6', 't2j1', 't3j1', 't4j1', 't5j1']; 12 s
+  terms 12
+  terms 45
+  terms 22
+  terms 44
+  terms 45
+  terms 149
+  terms 76
+  terms 134
+  terms 167
+  terms 83
+  terms 141
+  terms 142
+  terms 418
+  terms 344
+  terms 221
+  terms 215
+  terms 362
+  terms 458
+  terms 238
+  terms 379
+  terms 476
+  terms 244
+  terms 385
+  terms 386
+h0=0 target r2 p 65521: 26 polys, 16 vars; UNIT; UNIT (g2, 1 elements); input sha256 6e76fc6d174bc874; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 2.7 s; peak 0.21 GB
+h0=0 target r2 p 65519: 26 polys, 16 vars; UNIT; UNIT (g2, 1 elements); input sha256 cd56f09e27173ae1; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 2.5 s; peak 0.21 GB
+h0=0 target t2j1 p 65521: 26 polys, 16 vars; UNIT; UNIT (g2, 1 elements); input sha256 0f8e65ee8a9db9c3; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 3.7 s; peak 0.38 GB
+h0=0 target t2j1 p 65519: 26 polys, 16 vars; UNIT; UNIT (g2, 1 elements); input sha256 746d04403f90d062; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 4.0 s; peak 0.38 GB

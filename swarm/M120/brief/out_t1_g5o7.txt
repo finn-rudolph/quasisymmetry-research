@@ -1,0 +1,6 @@
+  A from cache /home/d92/Code/mhd/swarm/M120/brief/out/systemA.json (sha256 233d5ecc09d89df7)
+system A_g5o7: 17 polynomials, variables ['r2', 'r3', 't2j1', 'b2', 'b3', 'b4', 'b5', 'p'], built in 0 s
+A_g5o7 target r2 p 65521: 19 polys, 10 vars; UNIT; UNIT (g2, 1 elements); input sha256 dd43f22b481c46ef; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 4.4 s; peak 0.31 GB
+A_g5o7 target r2 p 65519: 19 polys, 10 vars; UNIT; UNIT (g2, 1 elements); input sha256 6718b29d88a67425; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 3.9 s; peak 0.31 GB
+A_g5o7 target t2j1 p 65521: 19 polys, 10 vars; UNIT; UNIT (g2, 1 elements); input sha256 95e694d28eefc7cf; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 2.8 s; peak 0.26 GB
+A_g5o7 target t2j1 p 65519: 19 polys, 10 vars; UNIT; UNIT (g2, 1 elements); input sha256 7a23f577d85fa6e3; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 2.7 s; peak 0.25 GB
