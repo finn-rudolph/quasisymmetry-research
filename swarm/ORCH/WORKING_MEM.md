@@ -6,7 +6,9 @@ everything since commit 7f3423a (named at the top of R13's `LANES.md`). Lessons 
 
 ## Now (28 Nov 22:55)
 
-- Running: nothing. M119 ended 28 Nov 22:52 (`swarm/M119/REVIEW.md`): the experiment is sound; its (i) at stage 10
+- Running: the R13 strategy agent (Opus xhigh, Agent tool, background, not a lane; agent ID in
+  `swarm/.state/STRAT13.agent`): writes `rounds/R13/STRATEGY.md` on X58's proposed lanes and M120; does not commit.
+- M119 ended 28 Nov 22:52 (`swarm/M119/REVIEW.md`): the experiment is sound; its (i) at stage 10
   is [fc3ae9bc]; modestly new: four exact stage-10 points (one on h0 = 0), an explicit surface containing Z with a
   one-rank test, planes v = 0 and s0 = -2h0, J_8 nonempty everywhere; proposed graph text in its REVIEW.md.
 - Done: M112/AXREPRO check (29caeb2): verdicts 4-7 ACCEPTED, relative to the experiment's single exporter (addendum
