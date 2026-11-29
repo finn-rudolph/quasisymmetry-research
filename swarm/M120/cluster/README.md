@@ -79,7 +79,7 @@ will say `dimension 0`. Its degree 19 and the sizes it prints are still wanted.
 Priority: medium; mod p only (a CLAIM-level probe). The pure degree of the first target on lines other than b = 0.
 
 ```bash
-mkdir -p ../out/M120/LINEPURE && for L in 1:1 -1:4; do for D in 19 20 21; do python3 swarm/M120/lane/univ_probe.py $D ../out/M120/LINEPURE/forms_${L/:/_}_D$D.txt --line $L --mem 60 --timeout 160000 > ../out/M120/LINEPURE/line_${L/:/_}_D$D.log 2>&1 & done; done; wait; tail -n 8 ../out/M120/LINEPURE/*.log
+mkdir -p ../out/M120/LINEPURE && for L in 1:1 -1:4; do for D in 19 20 21; do python3 swarm/M120/lane/univ_probe.py $D ../out/M120/LINEPURE/forms_${L/:/_}_D$D.txt --line=$L --mem 60 --timeout 160000 > ../out/M120/LINEPURE/line_${L/:/_}_D$D.log 2>&1 & done; done; wait; tail -n 8 ../out/M120/LINEPURE/*.log
 ```
 
 Resources: 8 cores, 380 GB, 48 h (six Singular processes, each capped at 60 GB by the script).
