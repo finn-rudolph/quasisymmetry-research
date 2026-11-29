@@ -227,7 +227,10 @@ def main():
     ap.add_argument("--timeout", type=float, default=3300); ap.add_argument("--mem", type=float, default=2.5)
     args = ap.parse_args()
     import flint
-    flint.ctx.threads = args.threads
+    try:
+        flint.ctx.threads = args.threads
+    except Exception as err:          # older python-flint: one thread
+        print('threads not set:', err, flush=True)
     t0 = time.time()
 
     def say(msg):
