@@ -194,6 +194,13 @@ int main(int argc, char **argv)
     printf("LU rank=%ld time %.0f\n", (long) r2, now() - t0); fflush(stdout);
     uint64_t *invd = malloc((r2 + 1) * 8);
     for (int64_t i = 0; i < r2; i++) invd[i] = modinv(S[i][i]);
+    /* pack the r2 pivot rows to 32 bits in place (all their entries are reduced): half the memory traffic per sweep */
+    #pragma omp parallel for schedule(static)
+    for (int64_t i = 0; i < r2; i++) {
+        uint64_t *src = S[i];
+        uint32_t *dst = (uint32_t *) S[i];
+        for (int64_t j = 0; j < r2; j++) dst[j] = (uint32_t) (src[j] % pp);
+    }
     int64_t *R = malloc(r * 8);                      /* rows in the order of the digits */
     for (int64_t k = 0; k < r1; k++) R[k] = pivrow[k];
     for (int64_t k = 0; k < r2; k++) R[r1 + k] = rest[P[k]];
@@ -226,7 +233,7 @@ int main(int argc, char **argv)
                 b[i] = zi;
                 if (zi && i + 1 < r2) {
                     uint64_t w = pp - zi;
-                    const uint64_t *row = S[i];
+                    const uint32_t *row = (const uint32_t *) S[i];
                     #pragma omp parallel for simd schedule(static) if (r2 - i > 16384)
                     for (int64_t j = i + 1; j < r2; j++) {
                         uint64_t a = b[j] + (uint64_t) row[j] * w;
@@ -239,7 +246,7 @@ int main(int argc, char **argv)
                 x[r1 + i] = (uint32_t) xi;
                 if (xi && i > 0) {
                     uint64_t w = pp - xi;
-                    const uint64_t *row = S[i];
+                    const uint32_t *row = (const uint32_t *) S[i];
                     #pragma omp parallel for simd schedule(static) if (i > 16384)
                     for (int64_t j = 0; j < i; j++) {
                         uint64_t a = b[j] + (uint64_t) row[j] * w;
