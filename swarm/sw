@@ -12,6 +12,8 @@
 #   swarm/sw status                                        the status line (first line of NOTES.md) of every running
 #                                                          lane: the round's LANES.md and the independent lanes in
 #                                                          ~/Code/lanes/*/ (SW_LANES=<dir> for another place)
+#   swarm/sw status --tsv [<LANES.md>]                     the same lanes for scripts (the watcher, open_round.sh):
+#                                                          ID, where, state, NOTES.md, line of the row in LANES.md
 #   swarm/sw changed <ID>                                  your uncommitted files in swarm/<ID>/ (instead of git status)
 #   swarm/sw facts  <command> [args]                       the fact graph knowledge/graph/: render, check, show,
 #                                                          search, revoke, id (swarm/facts.py; no agent id)
@@ -211,27 +213,41 @@ show_lane() {   # <ID> <where> <state> <NOTES.md>
     printf '%-5s %-5s %-8s %4s  %s\n' "$1" "$2" "$3" "-" "(no ${4/#$HOME/\~})"
   fi
 }
-do_status() {
-  local id st w seen=" " d
-  echo "ID    where state     age  first line of NOTES.md (lanes of rounds/$ROUND/LANES.md not ended, independent lanes running)"
-  while IFS=$'\t' read -r id st; do
+# The lanes `status` shows, one line each: <ID> TAB <where> TAB <state> TAB <NOTES.md> TAB <line of the row in LANES.md>.
+# A row of LANES.md (an ID like M41 or X37 in the first column) counts unless its State (last column) starts with ENDED,
+# DROPPED or another word of an end; <state> is that first word in lower case (running, paused, ...; ? when empty).
+# A lane with a directory in ~/Code/lanes/ is independent: state running while its launcher runs, else ended. Running
+# independent lanes without a row are added (no line number). Repository paths are relative to the repository root.
+list_lanes() {   # [<LANES.md>]
+  local f=${1:-rounds/$ROUND/LANES.md} n id st w seen=" " d
+  while IFS=$'\t' read -r n id st; do
     w=$(printf '%s' "${st%% *}" | tr -cd 'A-Za-z' | tr 'A-Z' 'a-z')
     case $w in ended|dropped|stopped|done|cancelled|canceled|killed|failed|abandoned|superseded|finished) continue ;; esac
     seen="$seen$id "
     if [ -d "$LANES_ROOT/$id" ]; then
       if indep_alive "$id"; then w=running; else w=ended; fi
-      show_lane "$id" indep "$w" "$LANES_ROOT/$id/NOTES.md"
+      printf '%s\tindep\t%s\t%s\t%s\n' "$id" "$w" "$LANES_ROOT/$id/NOTES.md" "$n"
     else
-      show_lane "$id" repo "${w:-?}" "swarm/$id/NOTES.md"
+      printf '%s\trepo\t%s\t%s\t%s\n' "$id" "${w:-?}" "swarm/$id/NOTES.md" "$n"
     fi
   done < <(awk -F'|' 'NF >= 4 { id = $2; gsub(/[ *`]/, "", id); st = $(NF-1); sub(/^ +/, "", st)
-                                if (id ~ /^[A-Z][0-9]+$/) print id "\t" st }' "rounds/$ROUND/LANES.md" 2>/dev/null)
+                                if (id ~ /^[A-Z][0-9]+$/) print NR "\t" id "\t" st }' "$f" 2>/dev/null)
   for d in "$LANES_ROOT"/*/; do
     [ -d "$d" ] || continue
     id=$(basename "$d")
     case $seen in *" $id "*) continue ;; esac
-    if indep_alive "$id"; then show_lane "$id" indep running "${d%/}/NOTES.md"; fi
+    if indep_alive "$id"; then printf '%s\tindep\trunning\t%s\t\n' "$id" "${d%/}/NOTES.md"; fi
   done
+  return 0
+}
+do_status() {   # [--tsv [<LANES.md>]]
+  local id where w notes n
+  if [ "${1:-}" = --tsv ]; then
+    [ -z "${2:-}" ] || [ -f "$2" ] || die "no file $2"
+    list_lanes "${2:-}"; return 0
+  fi
+  echo "ID    where state     age  first line of NOTES.md (lanes of rounds/$ROUND/LANES.md not ended, independent lanes running)"
+  while IFS=$'\t' read -r id where w notes n; do show_lane "$id" "$where" "$w" "$notes"; done < <(list_lanes)
   return 0
 }
 
@@ -260,7 +276,7 @@ case $cmd in
   jobs)
     [ $# -eq 1 ] || die "usage: swarm/sw jobs <ID>"
     need_id "$1"; do_jobs "$1" ;;
-  status) do_status ;;
+  status) do_status "$@" ;;
   changed)
     [ $# -eq 1 ] || die "usage: swarm/sw changed <ID>"
     need_id "$1"; git -C "$ROOT" status --short -- "swarm/$1" ;;
