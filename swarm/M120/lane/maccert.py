@@ -67,9 +67,12 @@ def parse(poly, names):
     return {m: c for m, c in out.items() if c}
 
 
+RAW = HERE / "raw29.json"          # the exporter's output; --raw FILE replaces it (e.g. the stage-17 system)
+
+
 def line_generators(which, zero=(), extra=()):
     """names, weights, parities, integer polynomials [{exponent tuple: int}] of the ideal on the line."""
-    d = json.loads((HERE / "raw29.json").read_text())
+    d = json.loads(Path(RAW).read_text())
     names0 = d["names"]
     univ = which == "univ"
     B1, B0 = (None, None) if univ else map(Fraction, which.split(":"))
@@ -371,6 +374,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("which"); ap.add_argument("D", type=int); ap.add_argument("target"); ap.add_argument("out")
     ap.add_argument("--zero", default=""); ap.add_argument("--extra", default="")
+    ap.add_argument("--raw", default=None, help="another system in the format of raw29.json (default lane/raw29.json)")
     ap.add_argument("--prime", type=int, default=2147483629)
     ap.add_argument("--threads", type=int, default=1)
     ap.add_argument("--solver", default="flint", choices=("flint", "abcd"),
@@ -392,6 +396,9 @@ def main():
     def say(msg):
         print(f"[{time.time() - t0:7.0f} s] {msg}", flush=True)
 
+    global RAW
+    if args.raw:
+        RAW = Path(args.raw)
     zero = tuple(v for v in args.zero.split(",") if v)
     extra = tuple(v for v in args.extra.split(",") if v)
     names, w, odd, gens = line_generators(args.which, zero, extra)
@@ -496,7 +503,7 @@ def main():
             fh.write(s)
             h.update(s.encode())
         put(json.dumps({"line": args.which, "zero": zero, "extra": extra, "degree": D, "target": args.target,
-                        "names": names, "raw29_sha256": hashlib.sha256((HERE / "raw29.json").read_bytes()).hexdigest(),
+                        "names": names, "raw": Path(RAW).name, "raw29_sha256": hashlib.sha256(Path(RAW).read_bytes()).hexdigest(),
                         "format": "DEN hex; then per line: generator index, multiplier exponents, NUM hex"}) + "\n")
         put(f"{den:x}\n")
         for a, i in enumerate(R):

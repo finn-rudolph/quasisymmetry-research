@@ -1,4 +1,4 @@
-STATUS 13:00 | now: PART (a) IS EXACT: kappa^11 s^5 r2 lies in the ideal of the 29 stage-15 equations on h0 = 0 (explicit cofactor identity over Z, 25388 terms, 27480-bit denominator; found on the workstation in 9 min by lane/dixon_abcd.c, checked by maccert.py and by the independent certcheck.py); so nr2 = 0 on J_15(0, g0, 0) for every g0 != 0 | since last: lean solver (triangular block out, own LU, Dixon lifting); the cluster job H0CERT is now only a second computation of the same certificate (orchestrator: it may be cancelled) | next: part (b): universal and line degrees (UNIVPURE, LINEPURE running; universal slice at degree 18 here)
+STATUS 13:25 | now: part (b): waiting for the cluster probes UNIVPURE (universal degrees 18-19), LINEPURE (lines, 19-21), UNIVPURE2 (universal 20-21); here: stage-17 equations (M = 7) on lines, universal slice at degree 18 | since last: PART (a) EXACT (PROOF_A.md; certificate checked by two programs); H0CERT cancelled as agreed; maccert.py handles the universal ring, polynomial targets and other systems (--raw) | next: act on the probes (NOTES, RESUME HERE); if a universal degree <= 21 exists, one certificate job settles the first target of (ii-a)
 
 # M120 notes
 
@@ -6,9 +6,38 @@ STATUS 13:00 | now: PART (a) IS EXACT: kappa^11 s^5 r2 lies in the ideal of the 
 
 ## RESUME HERE
 
-Part (a) is done (13:00): see "Exact results", item 0. Nothing depends on H0CERT any more (it would only repeat the
-certificate with FLINT's solver). Pending probes for part (b): UNIVPURE (universal, degrees 18-19), LINEPURE (lines
-b = g and b = -g/4, degrees 19-21); what their answers mean: `cluster/README.md` and "Part (b)" below.
+Part (a) is done (13:00): "Exact results", item 0, and `PROOF_A.md`. What is left is part (b): the first target at
+every real (h0, g0) with h0 != 0, g0 != 0. Pending on the cluster (all mod p probes; `swarm/sw jobs M120`, logs in
+`rounds/R13/cluster_out/M120_<request>/`):
+
+- **UNIVPURE** (30964529): universal ideal, degrees 18 and 19. Degree 18 will say `K_D: dimension 0` (see below).
+- **LINEPURE** (30965684): lines b = g and b = -g/4, degrees 19, 20, 21.
+- **UNIVPURE2** (30968180): universal ideal, degrees 20 and 21; keeps `lm_univ_D*_p2147483647.txt` on the cluster.
+
+What to do with the answers:
+1. **Some universal degree D has `K_D: dimension N > 0`.** Read the forms (`forms_D*.txt`, coefficients mod
+   2147483647 over the monomials kappa^a b^i g^c). Wanted: forms phi_1, .., phi_m in K_D whose common zeros in the
+   projective plane avoid {kappa g != 0, real}; the per-line lines of the log ("a power of x") show this on nine
+   lines. Monomials kappa^a b^i g^c are the best case: with b-powers they cover b != 0 only, and b = 0 is part (a).
+   Non-monomial forms need integer coefficients: reconstruct them from the mod p values (small rationals), then
+   check phi_i * r2 mod a second prime with `lane/pure_deg.py univ ..`.
+   Then request, for each chosen phi (one job each; 32 cores, 380 GB or a larger node, 48 h):
+   `python3 swarm/M120/lane/maccert.py univ D "<phi>*r2" OUT.cert --lm <lm_univ_D..txt> --prime 2147483647 --threads 32 --solver abcd --batch 500 --work WORKDIR && python3 swarm/M120/lane/certcheck.py OUT.cert`
+   (for degrees 18-19 there is no LM file: leave out `--lm`, the job computes it; add `--timeout 150000 --mem 200`).
+   Memory: 8 bytes x (rows - triangular) x (pivots - triangular); the log line `abcd: .. dense part ..` appears
+   before the allocation. Estimates: 150 GB at degree 20, 450 GB at 21. A verified certificate for each phi_i plus
+   the exact check that the phi_i have no common zero with kappa g != 0 (a Groebner basis over Q in three
+   variables) proves the first target of (ii-a) on b != 0; with part (a): everywhere. Write it up like `PROOF_A.md`.
+2. **`dimension 0` up to degree 21.** The universal degree is 22 or more: out of reach of this route with Singular
+   (the degree-22 basis mod p needs more than 48 h) unless the pivot columns come from the LU itself (see
+   `result.md`, ideas). Then look at LINEPURE: if a line has `dimension > 0` at degree D <= 21, a line certificate
+   (`maccert.py B1:B0 D "k^a*s^c*r2" .. --solver abcd`) is a cluster job of 30-200 GB; but lines one by one do not
+   give the plane.
+3. **M = 7 (stage 17).** `lane/sysgen7.py 7 b=g` writes the 47 selected stage-17 equations on a line
+   (`scratch/lane/raw_m7_bg.json`; `--raw` in `maccert.py` and `univ_probe.py`). Mod p on b = g and b = 0: no
+   form at degrees 16, 17; degree 18 on b = g: see `scratch/lane/univ_probe_m7_bg_D18.txt` (if it is non-zero
+   there while M = 6 is zero, the universal M = 7 system is the better target; its generation with b and g
+   symbolic needs more than 3 GB: `SW_MEM_GB=6` or the cluster).
 
 ## Where things stand (12:15)
 

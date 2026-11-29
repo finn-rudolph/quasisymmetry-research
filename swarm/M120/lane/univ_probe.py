@@ -32,9 +32,13 @@ ap.add_argument("--extra", default="", help="extra generators, comma-separated (
 ap.add_argument("--mult", default="r2", help="K_D = forms phi with phi * MULT in the ideal (default r2; 1 with a slice)")
 ap.add_argument("--timeout", type=float, default=3300); ap.add_argument("--mem", type=float, default=2.5)
 ap.add_argument("--lm-out", default=None, help="write the leading monomials in the format of maccert.py --lm")
+ap.add_argument("--raw", default=None, help="another system in the format of raw29.json (e.g. scratch/lane/raw_m7.json)")
+ap.add_argument("--zero", default="", help="variables set to 0")
 args = ap.parse_args()
+if args.raw:
+    maccert.RAW = Path(args.raw)
 P, D = args.prime, args.D
-names, w, odd, igens = maccert.line_generators(args.line or "univ")    # maccert's ring: its --lm file can be reused
+names, w, odd, igens = maccert.line_generators(args.line or "univ", tuple(v for v in args.zero.split(",") if v))
 par = [v for v in ("k", "b", "g", "s") if v in names]              # the parameter variables
 gens = ["+".join(str(c % P) + "".join(f"*{n}^{e}" for n, e in zip(names, m) if e) for m, c in g.items()) for g in igens] \
     + [e for e in args.extra.split(",") if e]

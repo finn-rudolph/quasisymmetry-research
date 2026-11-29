@@ -11,7 +11,8 @@ variables set to 0, homogenised with k to their weighted degree (weights k, s: 1
 dropped, then the extra generators; each F_j multiplied by the least common denominator of its coefficients.
 Exit status 0 and the line "CERTIFICATE OK" only if the identity holds.
 
-Usage: python3 swarm/M120/lane/certcheck.py CERTFILE
+Usage: python3 swarm/M120/lane/certcheck.py CERTFILE [RAWFILE]
+(RAWFILE: the system the certificate names in its header, if it is not lane/raw29.json; its sha256 must match.)
 """
 import hashlib
 import json
@@ -49,11 +50,11 @@ def read_poly(text, variables):
     return {m: c for m, c in poly.items() if c != 0}
 
 
-def main(path):
+def main(path, rawfile=None):
     here = Path(__file__).resolve().parent
-    raw_bytes = (here / "raw29.json").read_bytes()
     with open(path) as fh:
         head = json.loads(fh.readline())
+        raw_bytes = Path(rawfile).read_bytes() if rawfile else (here / "raw29.json").read_bytes()
         if hashlib.sha256(raw_bytes).hexdigest() != head["raw29_sha256"]:
             print("raw29.json differs from the one of the certificate"); return 3
         raw = json.loads(raw_bytes)
@@ -121,4 +122,4 @@ def main(path):
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1]))
+    sys.exit(main(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else None))
