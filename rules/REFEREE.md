@@ -30,7 +30,7 @@ summary. Your work is split into two phases:
     For an independent lane, carefully check the dictionary. 
   - If the results hold exactly as stated, what follows for the equilibrium problem (which facts and theorems),
     and which cases remain?
-  - IMPORTANT: Did the lane develop new tools or techniques? Can they be used elsewhere? Should they be further
+  - Did the lane develop new tools or techniques? Can they be used elsewhere? Should they be further
     developed? Feel free to introduce your own ideas now. Even if a lane did not answer its question, its 
     techniques might be very valuable.
 
@@ -45,7 +45,7 @@ Write `swarm/<ID>/REVIEW.md`:
 - **Tools and techniques:** Only what is new and possibly relevant in the future. Be selective.
 - **Important:** anything that should be done now, above all an accepted fact that the lane's work shows wrong or
   incomplete. Put it in your final message too.
-- **Next steps:** what is worth doing next, and pending cluster requests.
+- **Next steps:** what is worth doing next, your ideas, and pending cluster requests.
 
 Append the lessons that hold, the lane's and your own, to the round's `LESSONS.md` (`rules/COMMON.md`, Lessons).
 Your own scripts and logs go into `swarm/<ID>/review/` (nothing over 2 MB). Do not commit.
