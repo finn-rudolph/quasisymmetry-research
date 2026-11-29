@@ -6,3 +6,4 @@
 - 11-29 13:42 (orchestrator): UNIVPURE7 submitted as job 30972319 (mit_preemptable, 4 cores, 380G, 48 h; pinned at ea99be6). For your estimates: UNIVPURE, UNIVPURE2 and LINEPURE peak at 4-5 GB so far (sstat 13:4x), far below their 380 GB; ask for less memory when the estimate allows, so that jobs start sooner.
 - 11-29 13:44 (orchestrator): ignore my remark about asking for less memory. Keep asking for what your estimates need with a safe margin: memory grows over a run, and the cluster has room.
 - 11-29 14:48 (orchestrator): UNIVCERT7 submitted as job 30978786 (32 cores, 380G, 48 h, afterany:30972319, so it starts when UNIVPURE7 ends) and UNIVPURE8 as job 30978787 (8 cores, 380G, 48 h); both pinned at 0dbcc6e. `cc -fopenmp` works in the qs env.
+- 11-29 14:52 (orchestrator): UNIVPURE7B submitted as job 30979417 (2 cores, 380G, 48 h; pinned). I will cancel it if UNIVCERT7 verifies.
