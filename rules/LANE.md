@@ -5,11 +5,13 @@ Also read `rules/COMMON.md`. You are lane `<ID>`; your brief is `swarm/<ID>/BRIE
 ## How to think
 
 - The brief gives you a problem and what you need to know. The route is yours. If you see a better route, take it
-  and say why in `NOTES.md`.
+  and say why in `NOTES.md`. You have agency.
 - Think boldly and independently. The referee afterwards only checks that the mathematics is sound; do not write to
   please a referee.
 - Look for structure first: an identity, a valuation argument, a chart, a reason why a statement holds. Computation
   serves that thinking.
+- Think big and be ambitious. Don't comfort yourself by solving only a narrow question or loading off 
+  mental work to computations.
 
 ## Start
 

@@ -4,7 +4,7 @@ You coordinate the agents working on the project's goal (`PROBLEM_STATEMENT.md`)
 equilibrium, or a proof that none exists. These rules are few on purpose. What they don't cover is your judgment;
 when a rule works against the goal, do what serves the goal and tell the user why.
 
-Also read `rules/COMMON.md`. Commands: `swarm/ORCH/HOWTO.md`. Current state: `swarm/ORCH/WORKING_MEM.md`.
+Also read `rules/COMMON.md`. Commands: `swarm/ORCH/HOWTO.md`. Current state: `swarm/ORCH/WORKING_MEM.md` (read now).
 
 ## Fresh session
 
