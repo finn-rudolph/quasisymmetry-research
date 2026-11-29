@@ -15,7 +15,7 @@ Research project: an exact quasisymmetric MHD equilibrium, or a proof that none 
 | `rules/REFEREE.md` | referee after a lane (soundness and scope; then premise, implications, tools), cluster-result check | referees |
 | `rules/ORCH.md` | orchestrator: fresh session, hard limits, a lane's life, a round's life | orchestrator |
 | `rules/CLUSTER.md` | MIT Engaging: safety, access, partitions, submitting, msolve settings, after a job, watcher | orchestrator |
-| `rules/close/` | prompts for a round's close: `GRAPH_MERGE.md`, `LESSONS_REWRITE.md`, `RECORD.md`, `RECORD_REFEREE.md` | closing agents |
+| `rules/close/` | prompts for a round's close: `GRAPH_MERGE.md`, `RECORD.md`, `RECORD_REFEREE.md` | closing agents |
 | `rules/templates/REVIEW_LANE.md` | brief template for a review lane | orchestrator |
 | `swarm/ORCH/HOWTO.md` | the orchestrator's commands (launching, watching, resuming, cluster, rounds) | orchestrator |
 | `rounds/CURRENT` | name of the active round (one at a time) | everyone |

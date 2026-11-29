@@ -22,8 +22,8 @@ everything since commit 7f3423a (named at the top of R13's `LANES.md`).
 
 ## Waiting for the user
 
-0. Lessons dropped (29 Nov): the user edits the rules that mention them (COMMON Lessons and "Where things are",
-   REFEREE's lessons line, ORCH's "A round's life" and "Your files", CLUSTER line 5, `rules/close/LESSONS_REWRITE.md`).
+0. Lessons dropped (29 Nov); the user's rule edits remove them (uncommitted at 15:0x). Leftovers flagged to the user:
+   COMMON "Where things are" (two lines), `rules/close/RECORD_REFEREE.md` line 4, K numbers in `rules/CLUSTER.md`.
 1. No (i) lane until M120 has its curve list (STRATEGY.md), unless the user wants two proof lanes.
 2. Later: X58's four lanes (parked; STRATEGY.md says none serves (i) or (ii-a) directly); exact Q-models as tool facts.
 
