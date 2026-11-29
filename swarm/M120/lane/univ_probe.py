@@ -9,7 +9,10 @@ monomials mu, then linear algebra mod p here).  Printed:
     x = g at k = 1.  If the gcd is a power of x, then on that line r2 = 0 wherever kappa g != 0 (mod p);
   - the dimension of I_D per z-parity (the size of an exact certificate, lane/maccert.py).
 
+With --extra "r2-3*k^2" --mult 1: the same for a fixed slice (forms phi with phi in the slice ideal).
+
 Usage: swarm/sw run M120 swarm/M120/lane/univ_probe.py D OUT [--line B1:B0] [--prime P] [--mem GB] [--timeout S]
+       [--extra GENS --mult 1]
 """
 import argparse
 import re
@@ -26,12 +29,14 @@ ap = argparse.ArgumentParser()
 ap.add_argument("D", type=int); ap.add_argument("out")
 ap.add_argument("--line", default=None); ap.add_argument("--prime", type=int, default=2147483647)
 ap.add_argument("--betas", default="0,1,-1,1/2,-1/2,2,-2,1/4,3")
+ap.add_argument("--extra", default="", help="extra generators, comma-separated (e.g. the slice r2-3*k^2)")
+ap.add_argument("--mult", default="r2", help="K_D = forms phi with phi * MULT in the ideal (default r2; 1 with a slice)")
 ap.add_argument("--timeout", type=float, default=3300); ap.add_argument("--mem", type=float, default=2.5)
 args = ap.parse_args()
 P, D = args.prime, args.D
 names, w, polys = hgb.ring_and_polys(args.line or "univ")
 par = [v for v in ("k", "b", "g", "s") if v in names]              # the parameter variables
-gens = [hgb.txt(f, names, P) for f in polys]
+gens = [hgb.txt(f, names, P) for f in polys] + [e for e in args.extra.split(",") if e]
 mus = []
 
 
@@ -43,7 +48,8 @@ def rec(i, left, cur):
         rec(i + 1, left - e, cur + [e])
 
 
-rec(0, D - 2, [])
+DM = D - {"r2": 2, "1": 0}[args.mult]
+rec(0, DM, [])
 mu_txt = ["*".join(f"{v}^{e}" for v, e in zip(par, m) if e) or "1" for m in mus]
 script = [f"ring r = {P}, ({','.join(names)}), wp({','.join(map(str, w))}); short = 0;",
           "ideal I = " + ",\n".join(gens) + ";", "int i; poly f;",
@@ -51,7 +57,7 @@ script = [f"ring r = {P}, ({','.join(names)}), wp({','.join(map(str, w))}); shor
           'print("SIZE " + string(size(G)) + " time " + string(rtimer - t0));',
           f'for (i = 1; i <= ncols(G); i++) {{ if (deg(G[i]) <= {D}) {{ print("LM " + string(leadmonom(G[i]))); }} }}']
 for n, t in enumerate(mu_txt):
-    script.append(f'f = reduce(({t})*r2, G); print("NF {n} " + string(f));')
+    script.append(f'f = reduce(({t})*{args.mult}, G); print("NF {n} " + string(f));')
 run = singular.run("\n".join(script), timeout=args.timeout, max_rss_gb=args.mem)
 print(f"{args.line or 'univ'} D = {D} p = {P}: {run.summary()}", flush=True)
 if not run.ok:
@@ -107,9 +113,9 @@ for n in range(len(mus)):
         pivots[min(vec)] = (vec, comb)
     else:
         kernel.append(comb)
-print(f"K_D: dimension {len(kernel)} (of {len(mus)} monomials of degree {D - 2} in {par})")
+print(f"K_D: dimension {len(kernel)} (of {len(mus)} monomials of degree {DM} in {par}; multiplier {args.mult}; extra [{args.extra}])")
 inside = [mu_txt[n] for n in range(len(mus)) if not nfs[n]]
-print("monomials mu with mu * r2 in the ideal:", ", ".join(inside) or "none")
+print(f"monomials mu with mu * {args.mult} in the ideal:", ", ".join(inside) or "none")
 Path(args.out).write_text("\n".join(" + ".join(f"{c}*{mu_txt[n]}" for n, c in sorted(comb.items())) for comb in kernel) + "\n")
 
 
@@ -141,7 +147,7 @@ if "b" in par and kernel:
         bp = beta.numerator * pow(beta.denominator, -1, P) % P
         g = []
         for comb in kernel:
-            pol = [0] * (D - 1)
+            pol = [0] * (DM + 1)
             for n, c in comb.items():
                 m = mus[n]
                 pol[m[ib] + m[ig]] = (pol[m[ib] + m[ig]] + c * pow(bp, m[ib], P)) % P
