@@ -4,7 +4,7 @@ stage 17), at a = 0, written in the format of lane/raw29.json to swarm/M120/scra
 Extra arguments fix variables by Singular expressions, e.g. `b=g` (the line b = g: the file then has no b; use it
 with the line "0:1" of maccert.py / univ_probe.py, where s = g) or `b=0`.
 
-Usage: swarm/sw run M120 swarm/M120/lane/sysgen7.py [M] [b=g]
+Usage: swarm/sw run M120 swarm/M120/lane/sysgen7.py [M] [b=g] [out=FILE]
 """
 import json
 import re
@@ -20,8 +20,12 @@ from sysgen import verify, SCR  # noqa: E402
 M = int(sys.argv[1]) if len(sys.argv) > 1 else 7
 fixed = {"a": 0}
 tag = f"raw_m{M}"
-for spec in sys.argv[2:]:                      # e.g. b=g (the line b = g, g symbolic) or b=0
+outpath = None
+for spec in sys.argv[2:]:                      # e.g. b=g (the line b = g, g symbolic) or b=0; out=FILE
     n, v = spec.split("=")
+    if n == "out":
+        outpath = Path(v)
+        continue
     fixed[n] = v
     tag += f"_{n}{v.replace('/', 'o').replace('*', 'x').replace('-', 'm')}"
 t0 = time.time()
@@ -52,6 +56,7 @@ except RuntimeError as err:
     assert [len(groups[i]) for i in groups][:5] == [1, 2, 5, 8, 13]
 raw = list(chain.from_iterable(groups.values()))
 names = sorted(set(re.findall(r"\b[a-z]\w*", " ".join(raw))))
-out = SCR / f"{tag}.json"
+out = outpath or SCR / f"{tag}.json"
+out.parent.mkdir(parents=True, exist_ok=True)
 out.write_text(json.dumps({"groups": groups, "names": names}))
 print(f"M = {M}: groups", {k: len(v) for k, v in groups.items()}, "variables", names, f"{time.time() - t0:.0f} s; written to {out}")

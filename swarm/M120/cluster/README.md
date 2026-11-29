@@ -176,3 +176,24 @@ Endings and what they mean:
   file; I choose forms by hand. If both are 0, the universal stage-17 degree is 20 or more: I ask for degree 20.
 - `FAIL rank`, `no certificate (the exact check failed)`, a compile error, or a kill for memory: not a result; send
   me the log (for memory: the line `abcd: .. dense part ..` gives the block; rerun on a larger node).
+
+## UNIVPURE8
+
+Priority: medium (plan B for part (b), in case UNIVPURE7 finds no universal form at degrees 18-19); mod p only.
+
+```bash
+O=../out/M120/UNIVPURE8; mkdir -p $O && python3 swarm/M120/lane/sysgen7.py 8 b=g out=$O/raw_m8_bg.json > $O/gen_bg.log 2>&1 && (for D in 16 17 18; do python3 swarm/M120/lane/univ_probe.py $D $O/forms_m8_bg_D$D.txt --line 0:1 --raw $O/raw_m8_bg.json --mem 60 --timeout 100000 > $O/line_m8_bg_D$D.log 2>&1 & done; python3 swarm/M120/lane/sysgen7.py 8 out=$O/raw_m8.json > $O/gen.log 2>&1 && (for D in 17 18; do python3 swarm/M120/lane/univ_probe.py $D $O/forms_m8_D$D.txt --raw $O/raw_m8.json --lm-out $O/lm_m8_univ_D${D}_p2147483647.txt --mem 100 --timeout 160000 > $O/univ_m8_D$D.log 2>&1 & done; wait); wait); sha256sum $O/raw_m8*.json; tail -n 12 $O/*.log
+```
+
+Resources: 8 cores, 380 GB, 48 h. Needs Singular (the exporter `swarm/M112/astra/verify.py` runs through
+`lane/sysgen7.py`, which pins its sha256) and python3.
+What it does: the selected equations with cutoff M = 8 (stage 19; the exporter's own selection rule; `sysgen7.py`
+skips only the count check that `verify.equations` hard-codes for M <= 6), on the line b = g and with b, g free;
+then the probe `univ_probe.py` on the line (degrees 16-18) and on the universal ideal (degrees 17, 18).
+Unknown size: for M = 7 the generation took 1 min (line) and 4 min, under 6 GB (b, g free); expect ten times that.
+The universal probe at degree 18 took over an hour here for M = 7.
+Each probe log ends with `K_D: dimension N`, the monomials, and the dimensions. Meaning: going from M = 6 to M = 7
+moved the line b = g from "nothing at degree 18" to "everything at degree 18"; this run says whether M = 8 lowers the
+degree again (line at 16 or 17; universal at 17 or 18). A universal `dimension N > 0` with monomials makes
+`maccert.py univ D .. --raw raw_m8.json` the certificate job (please keep `raw_m8.json`, its sha256 and the lm
+files). If the generation fails or is killed: say at which step (`gen_bg.log`, `gen.log`).
