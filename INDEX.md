@@ -23,9 +23,7 @@ Research project: an exact quasisymmetric MHD equilibrium, or a proof that none 
 | `statements/` | clean, self-contained statements of open questions, each with a dictionary to the graph (`README.md`) | brief writers, referees |
 | `rounds/<round>/LANES.md` | the round's lanes and next lanes; the last merge commit at the top (from R13) | everyone |
 | `rounds/<round>/JOBS.md` | cluster requests and jobs of the round; stripped logs cited as evidence in `rounds/<round>/cluster_out/<lane>_<request>/` | lanes, orchestrator |
-| `rounds/<round>/LESSONS.md` | the round's lessons, append-only (from R13); merged into `knowledge/LESSONS.md` at the round's close | referees, orchestrator |
 | `rounds/<round>/RESULTS.md` | the round's refereed record, "what we understand now" (from R8; review in `RESULTS_REVIEW.md`) | everyone |
-| `knowledge/LESSONS.md` | the lessons that would change a future decision, one or two lines each with scope and pointer; rewrite-only, at most about 1,500 words; the old knowledge base is in commit 1c3e235 | everyone |
 | `swarm/ORCH/WORKING_MEM.md` | the orchestrator's current state | orchestrator |
 | `IDEAS.md` | parked long-range ideas (archive) | the user |
 | `pyproject.toml`, `uv.lock` | the project's Python dependencies, pinned (`uv sync` builds `.venv`) | orchestrator |
@@ -52,8 +50,9 @@ Research project: an exact quasisymmetric MHD equilibrium, or a proof that none 
   per lane, cluster addenda), `referee_checks/` (scripts of those referees), `vacuum_U_background.md`,
   `guide_factcheck.md`. The checkpointing msolve driver is M84's: `swarm/M84/cluster/msolve_ckpt.sbatch`
   (`rules/CLUSTER.md`, Submitting).
-- `rounds/template/`: templates for a new round's `LANES.md`, `JOBS.md` and `LESSONS.md` (`swarm/ORCH/open_round.sh`).
-- `rounds/R13/`: round 13 (current): `LANES.md`, `JOBS.md`, `LESSONS.md`.
+- `rounds/template/`: templates for a new round's `LANES.md` and `JOBS.md` (`swarm/ORCH/open_round.sh`).
+- `rounds/R13/`: round 13 (current): `LANES.md`, `JOBS.md`, `STRATEGY.md` (with its tests in `strategy/`),
+  `LESSONS.md` (the round's lessons until 29 Nov, when the user dropped lessons), `cluster_out/`.
 - `rounds/R12/`: round 12 (not closed; the last round with `IDEAS.md` and `BULLETIN.md`): `LANES.md`, `IDEAS.md`,
   `BULLETIN.md`, `JOBS.md`.
 - `rounds/R11/`: round 11 (closed): `LANES.md`, `IDEAS.md` (with the entries carried over from round 10),
@@ -79,8 +78,9 @@ Research project: an exact quasisymmetric MHD equilibrium, or a proof that none 
 - `reports/`: `guide.tex` (the user's long human-readable account and introduction, compiled `guide.pdf`; updated only
   when the user asks), `quasisymmetry.tex`, `quasisymmetric_search.tex` (reports of rounds 1-3, archives).
 - `refs/`: the papers (LaTeX sources); pointers in `PROBLEM_STATEMENT.md`.
-- `knowledge/`: `LESSONS.md` (the lessons); `graph/`: the fact graph (one file per fact, `layout.toml`, schema in
-  `README.md`).
+- `knowledge/`: `graph/`, the fact graph (one file per fact, `layout.toml`, schema in `README.md`). Lessons were
+  dropped on 29 Nov (the user); "K<n>" in older texts is a lesson of the old knowledge base, commit 1c3e235
+  (`git show 1c3e235:knowledge/INDEX.md`).
 - `qslib/`: the shared library (small, essential, tested; built by M39): `README.md` (policy, modules, usage, msolve
   format pitfalls), `msolve.py` (with `msolve_suite.py` and `msolve_passes.jsonl`: the master suite and the admitted
   builds), `weights.py` and `calibrate.py` (guard weights, the line check), `singular.py`, `exact.py`,

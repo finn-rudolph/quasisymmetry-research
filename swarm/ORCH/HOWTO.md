@@ -7,6 +7,11 @@ Commands only; the why is in `rules/ORCH.md`. The orchestrator keeps this file c
 Every agent: effort xhigh unless the user chose otherwise. Before launching a lane, write its cores into
 `swarm/.state/<ID>.cores`.
 
+Workstation memory: all agents' runs share one cap, `swarm.slice` (the RAM less 6 GB, so 9 GB), independent lanes'
+scopes included. When agents run side by side, give each a memory share in its prompt, the shares summing to at most
+9 GB; two runs of 3 GB or more collide otherwise. `SW_MEM_GB` takes whole numbers (`3.5` skips `swarm/sw`'s check of
+free memory). The orchestrator's own runs: `swarm/sw run ORCH` (cores in `swarm/.state/ORCH.cores`, 16-19).
+
 - **Brief writer:** Agent tool, opus, in the background. Prompt: the few lines agreed with the user, then "You are
   the brief writer for lane <ID>. Read `rules/BRIEF_INDEPENDENT.md` (or `rules/BRIEF_REPO.md`). Setup: <for an
   independent lane the results to include; angle; model, cores, memory, time limit>. Cores <a-b>."

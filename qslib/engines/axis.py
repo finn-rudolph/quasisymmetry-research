@@ -79,7 +79,7 @@ def _dedupe(polys):
 
 
 def lin_elim(polys, names, p, protect=(), params=(), parameter_pivots=False):
-    """Fraction-free linear elimination (knowledge/LESSONS.md K19): repeatedly take a polynomial c*v + g with g free
+    """Fraction-free linear elimination (K19 of the old knowledge base, commit 1c3e235): repeatedly take a polynomial c*v + g with g free
     of v and c a non-zero NUMBER (or, with parameter_pivots, a non-zero polynomial in the symbolic parameters only),
     and substitute v = -g/c everywhere: h -> sum_k h_k (-g)^k c^(d-k).  Parameter pivots are recorded as guards
     (their irreducible factors), and powers of the guards are divided out of the substituted polynomials.

@@ -68,3 +68,6 @@ the round's close an agent merges this file into `knowledge/LESSONS.md` (`rules/
   were killed together (the M120 brief writer's and the R13 strategy agent's plane tests; neither is a result). Plan
   the memory of concurrent agents so their shares sum to at most 9 GB, and give each its share in its prompt.
   `SW_MEM_GB` takes integers only (`3.5` skips `swarm/sw`'s check of free memory).
+- **No further entries (orchestrator, 29 Nov).** The user dropped lessons: no `knowledge/LESSONS.md`, no round
+  `LESSONS.md` from round 14 on. This file stays as the record of round 13; operational points moved to
+  `swarm/ORCH/HOWTO.md`.

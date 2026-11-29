@@ -2,7 +2,7 @@
 
 Only the current state (`rules/ORCH.md`). Current round: R13 (`rounds/R13/LANES.md`), opened 28 Nov 21:02, the first
 round of the new process; its aim is agreed with the user after M119. R12 was not closed: R13's close merges
-everything since commit 7f3423a (named at the top of R13's `LANES.md`). Lessons go to `rounds/R13/LESSONS.md`.
+everything since commit 7f3423a (named at the top of R13's `LANES.md`).
 
 ## Now (29 Nov 07:20)
 
@@ -13,8 +13,7 @@ everything since commit 7f3423a (named at the top of R13's `LANES.md`). Lessons 
   Z, planes, J_8 nonempty); `rounds/R13/STRATEGY.md` (8646af4); M120's brief (`swarm/M120/BRIEF.md`, `BRIEF_NOTES.md`).
 - Strategy in short: (ii-a) first, then (i), by recording the pivots of the elimination over Z[params] (low degree,
   so explicit curve lists), never minors; drop one-prime and modular-lift routes; park X58's lanes.
-- Memory: one 9 GB cap for all agents' runs (`swarm.slice`, the RAM less 6 GB; lesson in R13 `LESSONS.md`). Give
-  concurrent agents shares that sum to at most 9 GB.
+- Memory: one 9 GB cap for all agents' runs on the workstation (`HOWTO.md`, Agents).
 - Cluster checkout cleaned 28 Nov (R13 `JOBS.md` NOTE row); `HOWTO.md` checks it before every submission.
 - Next free IDs: M121, X59, S2.
 - Cluster: nothing queued or running (28 Nov 22:48).
@@ -23,10 +22,8 @@ everything since commit 7f3423a (named at the top of R13's `LANES.md`). Lessons 
 
 ## Waiting for the user
 
-0. Lessons: `rounds/R13/LESSONS_HOMES.md` (read-only agent, 29 Nov) proposes a home for each lesson; the user doubts
-   `knowledge/LESSONS.md` is read. Decide: retire it? who applies which part (tool docs and HOWTO: orchestrator;
-   graph notes: R13's graph merge; rules: the user); the close's lessons step becomes a placement step (the user's
-   `rules/close/`). No K-number sweep: one line in `knowledge/graph/README.md`, replace on touch.
+0. Lessons dropped (29 Nov): the user edits the rules that mention them (COMMON Lessons and "Where things are",
+   REFEREE's lessons line, ORCH's "A round's life" and "Your files", CLUSTER line 5, `rules/close/LESSONS_REWRITE.md`).
 1. No (i) lane until M120 has its curve list (STRATEGY.md), unless the user wants two proof lanes.
 2. Later: X58's four lanes (parked; STRATEGY.md says none serves (i) or (ii-a) directly); exact Q-models as tool facts.
 
