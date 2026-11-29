@@ -25,7 +25,7 @@ summary. Your work is split into two phases:
 
 2. **Placement into a broader context and implications.**
   - Compare the brief and the lane's results to the knowledge graph: Does the lane actually answer the open 
-    questions it was supposed to settle, or did it cheat by proving a related, simpler statement? 
+    question it was supposed to settle, or did it only prove a weaker statement? 
     For an independent lane, carefully check the dictionary. 
   - If the results hold exactly as stated, what follows for the equilibrium problem (which facts and theorems),
     and which cases remain?
