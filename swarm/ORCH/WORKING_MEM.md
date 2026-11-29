@@ -43,7 +43,7 @@ round 11's record: `rounds/R11/RESULTS.md` (refereed); results: `swarm/sw facts 
   only a statement of (AX) at finite stages, in `~/Code/astra-AX/`. Killed 27 Nov 20:53 by the 4 GB memory cap of
   its systemd scope (a child hit the cap and the scope stopped). It left `PROOF.md`; the user chose not to resume.
   Lesson: a capped scope needs `-p OOMPolicy=continue`, or one child's OOM kills the agent.
-- Next free IDs: M119, X59, S2. Running: M118 (tools: watcher on status lines, open_round.sh; worktree).
+- Next free IDs: M119, X59, S2.
 - Governance: the new process is drafted in `swarm/ORCH/drafts/` (SHAPE, rules, HOWTO). M116's tools are merged
   (e3a9ab0). M117 replaced the knowledge base by `knowledge/LESSONS.md`; its 45 results not yet in the graph
   (`swarm/M117/RESULTS_NOT_IN_GRAPH.md`) go to the next merge. Then the user moves the drafts

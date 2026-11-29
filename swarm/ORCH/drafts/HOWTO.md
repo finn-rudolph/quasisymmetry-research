@@ -52,12 +52,17 @@ Every agent: effort xhigh unless the user chose otherwise. Before launching a la
 A background Bash task, restarted after every exit:
 `WATCH_IGNORE='<patterns of old jobs>' bash swarm/ORCH/watch_cluster_local.sh` (current patterns in
 `WORKING_MEM.md`). It wakes on our jobs leaving the queue, new `REQ` rows in `JOBS.md`, lanes pausing or ending, a
-status line older than about 90 minutes, and a status line containing `URGENT:` (new). `swarm/sw status` shows all
+status line older than about 90 minutes (`WATCH_STALE_MIN`), and a status line containing `URGENT:`. Before
+restarting it after a change to the script, stop the old one. `swarm/sw status` shows all
 status lines.
 
 ## Rounds
 
-- Opening (new): `swarm/ORCH/open_round.sh <n>`, then restart the watcher and commit.
+- Opening: `swarm/ORCH/open_round.sh [--dry-run] [--no-jobs] <n> [<merge commit>]` right after committing the
+  close (the merge commit defaults to HEAD; `--no-jobs` without a Duo session, then add the NOTE rows by hand). It
+  prints what is left to fill in. `git add rounds/R<n> rounds/CURRENT`, commit, restart the watcher.
+- Keep the first word of each State cell in `LANES.md` current: `sw status` and the watcher read it (PAUSED or
+  WAITING: paused; ENDED or DROPPED: gone; anything else: running).
 - Closing: the prompts in `rules/close/`, with the round number, the cores and the last merge commit (named at the
   top of the round's `LANES.md`) filled in.
 
