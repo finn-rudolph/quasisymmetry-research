@@ -1,8 +1,0 @@
-Last updated 2026-11-27 14:38 by M109 (Claude Opus 5.5)
-
-The offline Stacks Project mirror used by qslib/stacks.py (qslib/README.md, "Stacks Project (offline)").
-repository  https://github.com/stacks/stacks-project
-commit      a04446e57ec1fbc252a871afcec7752fb2807b14
-commit date 2026-07-28 16:28:32 -0400
-cloned      2026-11-27 14:28 (git clone --depth 1, into external/stacks-project; not in git)
-size        35 MB (29 MB working tree); 115 chapters; 21446 tags

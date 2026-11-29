@@ -1,4 +1,4 @@
-Last updated 2026-11-27 19:09 by M111 (Claude Opus 5.5): `qslib.stacks check` across line breaks, counts, `--all`
+Last updated 2026-11-28 18:45 by M116 (Claude Opus 5.5): the Stacks Project tooling removed (`qslib.stacks`, its tests)
 
 # qslib: the shared library of the quasisymmetry project
 
@@ -18,7 +18,7 @@ mathematics of its own.
   matplotlib; pytest for the tests). A new one needs the orchestrator. Heavy ones (jax, sympy) are imported inside
   the function that needs them: `import qslib.msolve` costs only the standard library.
 - Stable, explicit interfaces; no printing in library functions (the command line of `qslib.msolve` prints); no disk
-  caches (one exception: the index of `qslib.stacks`, under `external/`, outside git); deterministic. Inside the package imports are relative, so a lane's own module of the same name cannot
+  caches; deterministic. Inside the package imports are relative, so a lane's own module of the same name cannot
   replace a library module.
 - The library does not replace the second engine: a decisive claim is still cross-checked by an independently
   written engine (`rules/COMMON.md`, Standards). It makes that check cheap.
@@ -34,7 +34,6 @@ mathematics of its own.
 | `qslib.singular` | Singular: fail-closed runner, polynomials as Singular text, `check_basis` ((G'1)-(G'3)) | standard library, Singular |
 | `qslib.exact` | rationals, residues mod p, rational reconstruction, primality, sympy <-> flint; prime lists, CRT, multi-modular reconstruction with hold-out primes, Pade mod p | sympy / python-flint only in the converters and in `rational_function` |
 | `qslib.lanes` | import an engine from a lane directory by path, pinned by sha256 | standard library |
-| `qslib.stacks` | the Stacks Project offline: a parser of the local mirror (statements without proofs, tags, computed numbers), keyword search (BM25), tag and label lookup, the citations of a file checked | standard library, the mirror in `external/` |
 | `qslib.acceptance` | acceptance tests of `PROBLEM_STATEMENT.md` for a closed-form candidate | jax, numpy |
 | `qslib/cluster/gen_solve.sh` | generic cluster driver: generator, then msolve on each target, honest exit status | bash, python3, an admitted msolve build |
 | `qslib.engines` | reference jet engines: `pline`, `pcross`, `axis` (M35: symmetry line and axis-type point, vacuum and pressure), `jetsys` (M36: generic points of U) | python-flint (`jetsys`: numpy) |
@@ -423,87 +422,6 @@ that import the module, all rounds, 24 Nov.
 | `swarm/M46/m46lib.py` (63706a49b4d4c6c1) | the symbolic stage-10 core CORE10 of (AX)(i), its B-layers, charts, Singular text | 73 files, 15 places | reads `rounds/R8/cluster_out/M43_CORE10/coresym_L10.json.gz` and checks its sha256 (pinned too); put `swarm/M46` first or use `lanes.load` | M40's engine; M50's own core (same ideal, [ec89daa4]) |
 | `swarm/M56/m56_qmodel.py` (0d728409bf28b743) | M40's stage-9 model with (h, g, s) symbolic, lifted to Q by CRT | 1 file (M70) | one check prime in its CRT; imports `m40_engine` and `swarm/M40/m40_crt.py` (pinned) | - |
 
-## Stacks Project (offline)
-
-Before proving a general statement, look for it in the Stacks Project and cite its tag (`rules/COMMON.md`,
-Standards, "Do not prove what is standard"). Agents without network cited tags from memory; `qslib.stacks` answers
-offline what a tag says and which tag states a result.
-
-**Mirror.** `external/stacks-project`, a shallow clone of https://github.com/stacks/stacks-project, never committed
-(`/external/` is in `.gitignore`). Its commit is recorded in `qslib/stacks_version.txt`: a04446e5 of 2026-07-28,
-cloned 27 Nov; 35 MB, 115 chapters, 21446 tags. **Index:** `external/stacks_index.json` (24 MB), built in about 3 s
-and rebuilt by itself when the mirror's commit or `qslib/stacks.py` changes; a lookup takes about 0.2 s, under
-100 MB. `STACKS_MIRROR` and `STACKS_INDEX` override the two paths; a machine without the mirror can use a copied index
-alone.
-
-    swarm/sw stacks search "valuation ring dominating local subring"   # 10 hits; -k N, -l LINES (statement lines)
-    swarm/sw stacks search "Fitting ideal locally free" --kind lemma,proposition --chapter more-algebra
-    swarm/sw stacks tag 00IA            # the full statement, label, source line, the tags it refers to, URL
-    swarm/sw stacks tag 00IA 01KE 0BBZ --short   # one line per tag: check a list of citations
-    swarm/sw stacks label algebra-lemma-dominate  # or a local label (lemma-dominate): the candidates
-    swarm/sw stacks check swarm/X50/REVIEW.md      # the citations of a file, resolved, with counts (below)
-    swarm/sw stacks check --all swarm/X50/REVIEW.md  # every tag-like token (0XXX), cited or not
-    swarm/sw stacks info                # mirror, commit, index, counts; `build` rebuilds
-
-(`swarm/sw stacks ...` is `python -m qslib.stacks ...` with the project Python.) A hit prints the tag, kind and
-number, chapter, section, the first lines of the statement (LaTeX; lists as (1), (2)) and the URL:
-
-```
- 1. 00IA  Lemma 10.50.2  algebra (Commutative Algebra), section Valuation rings   score 31.56
-    Let $K$ be a field. Let $A \subset K$ be a local subring. Then there exists a valuation ring with fraction
-    field $K$ dominating $A$.
-    https://stacks.math.columbia.edu/tag/00IA
-```
-
-```python
-from qslib import stacks
-e = stacks.tag("00IA")              # Entry, or None if the mirror has no such tag
-e.kind, e.title, e.statement, e.url # 'lemma', 'Lemma 10.50.2', the LaTeX body (no proof), the website
-for h in stacks.search("flat finite presentation open", k=5, kinds=["lemma", "proposition"], chapter="algebra"):
-    print(h.entry.tag, h.entry.title, h.entry.first_lines(1)[0])
-stacks.label("algebra-lemma-NAK").tag   # '00DV'
-```
-
-**What is indexed.** Every chapter of the mirror's Makefile: the statements (lemma, proposition, theorem,
-definition, remark, remarks, example, situation, exercise) with kind, label, name (`[Nakayama's lemma]`), the body up
-to `\end` (the proof is not part of it), slogan and reference; sections (searched only with `--kind section` or
-`all`); labelled equations and list items (lookup only, with the statement that contains them). Labels map to tags
-through `tags/tags` ("TAG,stem-label"). On the mirror above every tag resolves except the 9 book parts and 12 sections
-of the license; 9 recent labels have no tag yet. Numbers ("Lemma 10.50.2") are computed from the source as LaTeX
-numbers them and agreed with the website on the tags we know; **cite the tag**: tags are permanent, numbers move.
-
-**Limits.**
-- Keyword search (BM25 over the cleaned statement, the section title, the label words and the name; a light
-  stemmer; a word also matches longer words it begins: hensel -> henselian). It finds words, not mathematics: **try
-  several formulations**, in Stacks' vocabulary ("quasi-compact", "finite presentation", "Noetherian", "specializations
-  lift"). A result known under a name the source does not use is found by its content words, not the name (Krull's
-  principal ideal theorem is 0BBZ, "minimal over (f_1, ..., f_r) ... height"); named results are found by name.
-  Exercises are left out unless asked for (`--kind exercise`, `all`).
-- A hit is a suggestion: read the statement and its hypotheses before citing it, including the Situation or
-  Definition it refers to ("refers to" in `tag` lists them as tags).
-- **Textbooks are not covered** (Matsumura, Eisenbud, Hartshorne, ...): cite them with theorem and page; a referee
-  checks such a citation by other means.
-- The mirror is a snapshot: a tag created after its commit is "NOT A TAG of the mirror" here. Update (network, the
-  orchestrator): `git -C external/stacks-project pull --depth 1`, then `swarm/sw stacks info` and the new commit into
-  `qslib/stacks_version.txt`. A fresh checkout: `git clone --depth 1 https://github.com/stacks/stacks-project
-  external/stacks-project`.
-- **What `check` takes as a citation**: a tag-like token (`0` and three digits or capitals, not inside a word or a
-  decimal number such as 0.0123) at most 200 characters from the word "Stacks" or "Tag"/"Tags" (any case, also inside
-  a URL), before or after it and across line breaks, or at most 200 characters from another citation (so a list after
-  one "Stacks tags:" counts while its tags are at most 200 characters apart); a run of whitespace, such as a line
-  break with the next line's indent, counts as one character. So "(Stacks\n01KE)" and "00IA (Stacks)" are found. It
-  prints each citation (`file:line`, tag, number, chapter, section, the statement's first line), then per file the
-  number of citations found, of distinct tags, resolved and not a tag of the mirror, and the lines of the other
-  tag-like tokens; `--all` prints those too, marked "(not near Stacks/Tag)". Exit 1: a citation (with `--all`: any
-  token) that is not a tag of the mirror; a file citing nothing prints "0 citations found" and exits 0. Missed: a tag
-  with neither word within 200 characters (X50's REVIEW: "the height theorem (0BBZ; ...)"; the summary line names its
-  line), a tag in lower case. Taken wrongly: 997 of the numbers 0000-0999 are tags, so such a number near the word
-  resolves to an unrelated statement (`-0400`, a time zone, in `qslib/stacks_version.txt`): compare each statement
-  with its use. On the tracked .md, .tex and .txt files (27 Nov) this rule finds 174 citations, the earlier one (80
-  characters after the word, same line; M109 REVIEW, Errors 1) 130, all among the 174. Code: `scan_tags`, `find_tags`
-  (`CITE_GAP = 200`).
-- Macros are not expanded; a section's text is what precedes its first statement (at most 1500 characters).
-
 ## msolve format pitfalls (msolve 0.11.0; master)
 
 Use `write_input`; lint anything else. The strict grammar (module docstring of `qslib/msolve.py`): one polynomial per
@@ -586,8 +504,9 @@ Reading the answer (the details behind `rules/COMMON.md`, msolve; not re-tested 
 
 Measured: 240 tests in 172 s on two cores (11-24, before M90); 322 tests in 168 s on four cores (11-24, M90); 335
 in 303 s, 337 in 307 s on four cores (11-25, M91: the master suite inside takes about 70 s); 385 in 337 s on four
-cores (11-26, M105; `test_weights.py` 2 s, `test_calibrate.py` 11 s); 400 in 190 s on four cores (11-27, M109;
-`test_stacks.py` 1-4 s, a rebuild of the index included); most of the time is `test_engines.py`.
+cores (11-26, M105; `test_weights.py` 2 s, `test_calibrate.py` 11 s); 400 in 190 s on four cores (11-27, M109,
+with the Stacks tests); 385 (one skipped) in 336 s on four cores (11-28, M116, after the Stacks tooling was removed,
+with other runs beside it); most of the time is `test_engines.py`.
 
 JAX under a 3 GiB address-space limit aborts unless malloc arenas are
 capped; `qslib.acceptance` does this itself at its first use of JAX, the variable covers scripts that use JAX before.
@@ -608,7 +527,6 @@ keyed on the binary: master also answers `-V` with 0.11.0, and `msolve_version` 
 | `tests/test_calibrate.py` | the verdict rule; the check against a stub msolve (slack, pick, two lines, temporary directory, warnings: INCONSISTENT and `-l 44`, the grid's doubling, the command line with `--write`, `--json`, `--print-cluster`, exit status); live: `[1]` unchanged under g = 1-8, vdim x prod w at two primes, membership of guard-free polynomials (Singular), `Run.cpu_seconds`, the check end to end |
 | `tests/test_singular.py` | `qslib.singular`: errors, fatal texts (X41's log), early stop, spin, memory hog, exit status, signal, output limit; `poly` round trips through Singular (rationals, coefficients above 2^64); `check_basis` against msolve's bases (two primes and Q), a non-basis, a missing generator, over Q(t) |
 | `tests/test_lane_engines.py` | the sha256 pins of "Engines outside the library"; `qslib.lanes.load` |
-| `tests/test_stacks.py` | `qslib.stacks`: the parser on a synthetic chapter (statement without proof, slogan, name, items, equations in a statement and in its proof, verbatim and comments, numbering); a synthetic mirror (tag map and both unmatched counts, filters, the cache: fresh, planted, stale after a new commit, index without mirror, `MirrorMissing`); tokens; `find_tags` and `scan_tags` (citations across line breaks, before the word, chains of a list, the 200-character limit) and `check` on the synthetic mirror (counts, `--all`, exit status); the real mirror (skipped without it): every tag against `tags/tags`, 300 random tags against a grep of their `\label`, known tags (00IA, 00DV, 00DW, 001P, 00FV, 01KE, 00I8; numbers when the mirror is the recorded commit), six searches with a known answer in the top 5, the command line (the wrapped citation of M109's REVIEW, fault case "(Stacks\n0ZZZ)"); about 1 s |
 | `tests/test_acceptance.py` | helical, Solov'ev, Landreman fields; coordinate map against the Cartesian form; Killing defect on synthetic samples |
 | `tests/test_cluster_driver.py` | `gen_solve.sh` on tiny inputs: exit status 0 / 1 / 2, stale and rejected targets, the build in the header, no admitted build (exit 1 before the generator), `-M` with a registered stand-in |
 | `tests/test_engines.py` (+ `engine_checks.py`, `data/`) | the regression table of "Usage: `qslib.engines`"; flint-heavy checks in subprocesses; needs the lane directories `swarm/M31`, `swarm/M35/review_checks`, `swarm/M16` for the second engines (skipped without them); the `axis` command line exits 3 when it writes nothing |
@@ -617,9 +535,8 @@ keyed on the binary: master also answers `-V` with 0.11.0, and `msolve_version` 
 
 0: an answer (or, for a generator, its files written); 3: NO ANSWER (`qslib.msolve run|answer|version`,
 `qslib.singular run`, `qslib.engines.axis` with no condition left); 1: `qslib.msolve lint` found an error,
-`gen_solve.sh` had a target without answer, `qslib.stacks tag|label` found no such tag or label, `qslib.stacks check`
-met a citation that is not a tag (with `--all`: any tag-like token); 2: `gen_solve.sh`'s generator failed
-(argparse: a usage error; `qslib.stacks`: neither mirror nor index);
+`gen_solve.sh` had a target without answer; 2: `gen_solve.sh`'s generator failed
+(argparse: a usage error);
 64: `gen_solve.sh` usage. A script that ends without an answer should exit non-zero likewise, so that a cluster job
 does not end COMPLETED (K37).
 
