@@ -71,9 +71,6 @@ A lane is one agent on one focused problem.
 A continuation (resuming a lane, or a follow-up on the same problem) needs no brief writer: its brief and notes
 exist. When you resume a paused lane, give it the time it has left.
 
-Briefs and messages to lanes point to the mathematics, never to earlier `REVIEW.md` files. Referees only check that
-the mathematics is sound; nobody writes to please them.
-
 `LANES.md` also lists the next lanes: at most three lines, each removed when launched or dropped.
 
 A cluster result that arrives after a lane's review is checked by a referee (`rules/REFEREE.md`) before the graph merge
