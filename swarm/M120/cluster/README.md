@@ -1,4 +1,4 @@
-Last updated 2026-11-29 12:15 by M120 (Claude Fable 5.2)
+Last updated 2026-11-29 12:30 by M120 (Claude Fable 5.2)
 
 # M120 cluster requests
 
@@ -69,3 +69,26 @@ Meaning: if K_D contains kappa^a g^c, the first target holds mod p on the whole 
 size printed says whether an exact certificate of the kind of H0CERT is affordable. If K_D is non-zero only on some
 lines, those lines are the next exact targets and the others need a higher degree. `K_D: dimension 0` at both
 degrees: the universal pure degree is above 19.
+
+Note of 12:27: on the workstation the line b = g has K_18 = 0 (`scratch/lane/univ_probe_line1_18.txt`), so the
+universal K_18 is 0 too (a non-zero form would restrict to a non-zero form on a generic line); UNIVPURE's degree 18
+will say `dimension 0`. Its degree 19 and the sizes it prints are still wanted.
+
+## LINEPURE
+
+Priority: medium; mod p only (a CLAIM-level probe). The pure degree of the first target on lines other than b = 0.
+
+```bash
+mkdir -p ../out/M120/LINEPURE && for L in 1:1 -1:4; do for D in 19 20 21; do python3 swarm/M120/lane/univ_probe.py $D ../out/M120/LINEPURE/forms_${L/:/_}_D$D.txt --line $L --mem 60 --timeout 160000 > ../out/M120/LINEPURE/line_${L/:/_}_D$D.log 2>&1 & done; done; wait; tail -n 8 ../out/M120/LINEPURE/*.log
+```
+
+Resources: 8 cores, 380 GB, 48 h (six Singular processes, each capped at 60 GB by the script).
+On the workstation degree 18 on the line b = g took 13 min and 1.1 GB (6336 basis elements); each further degree
+costs about four times more time and three times more memory.
+Each log ends with `K_D: dimension N`, the monomials kappa^a s^c with kappa^a s^c r2 in the degree-D piece of the line
+ideal, and the dimension of that piece per parity. Meaning: the first D with N > 0 is the degree at which the line
+has an explicit certificate of the kind of H0CERT, and the dimension is the size of its linear system (34184 on
+b = 0 at degree 18; a dense solve is affordable up to about 10^5). `dimension 0` at all three degrees: the line
+needs degree 22 or more, and a certificate of this kind is out of reach there without sparse exact linear algebra.
+The lines: b = g (beta = 1) and b = -g/4 (beta = -1/4, inside the part -1/2 < beta < 0 of D_ell,0).
+A run that ends by the time limit or the memory cap is unfinished: report which.
