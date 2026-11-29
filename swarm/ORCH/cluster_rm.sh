@@ -3,12 +3,9 @@
 #   swarm/ORCH/cluster_rm.sh [--dry-run] [--inside-job-dir] <path> [...]
 #   swarm/ORCH/cluster_rm.sh [--dry-run] --worktree <mhd_name> [...]      git worktree remove (a pinned worktree)
 # <path>: relative to ~/orcd/scratch/orch (e.g. out/M83/RECON72/scr_Bn, mhd/swarm/X38/work/plane_campaign), or
-# pool/<path> for ~/orcd/pool/orch/<path>, or gpool/<path> below the target of ~/orcd/scratch/orch/gpool (the user's
-# own directory in the group pool, rules/CLUSTER.md: nothing outside it is ever touched; the target must be one level
-# below a *_shared directory and owned by us, else every gpool path is refused); globs (quoted) are expanded on the
-# cluster.
+# pool/<path> for ~/orcd/pool/orch/<path>; globs (quoted) are expanded on the cluster.
 # Refused (exit 64; if one argument is refused, nothing is deleted):
-#   - anything outside ~/orcd/scratch/orch, ~/orcd/pool/orch and the gpool target; their top levels (out, in, out/<lane>, in/<x>); a
+#   - anything outside ~/orcd/scratch/orch and ~/orcd/pool/orch; their top levels (out, in, out/<lane>, in/<x>); a
 #     checkout or worktree itself (mhd, mhd_*; worktrees only with --worktree) or its .git; a symlink given as a path
 #   - a path holding a file git tracks
 #   - a path that a queued or running job names (output file, path arguments) or that contains one; a path inside a
@@ -31,11 +28,8 @@ REMOTE=$(cat <<'EOS'
 set -u
 DRY=$1; INSIDE=$2; MODE=$3; shift 3
 S=$(readlink -f ~/orcd/scratch)/orch; P=$(readlink -f ~/orcd/pool)/orch
-# the group pool: only the user's own directory, one level below a *_shared directory, owned by us (rules/CLUSTER.md)
-G=$(readlink -f "$S/gpool" 2>/dev/null)
-if ! [[ $G =~ ^/orcd/pool/[^/]+/[^/]+_shared/[^/]+$ ]] || [ ! -d "$G" ] || [ "$(stat -c %U "$G")" != "$USER" ]; then G=/nonexistent-gpool; fi
 shopt -s nullglob
-show() { local x=$1; case $x in "$S"/*) echo "scratch:${x#$S/}" ;; "$P"/*) echo "pool:${x#$P/}" ;; "$G"/*) echo "gpool:${x#$G/}" ;; *) echo "(outside)" ;; esac; }
+show() { local x=$1; case $x in "$S"/*) echo "scratch:${x#$S/}" ;; "$P"/*) echo "pool:${x#$P/}" ;; *) echo "(outside)" ;; esac; }
 # paths that queued or running jobs name: output files and path-like arguments (resolved), and working directories
 refs=(); wds=(); declare -A LIVECK; ids=$(squeue -h -u "$USER" -o %i | paste -sd, -)
 if [ -n "$ids" ]; then
@@ -61,7 +55,7 @@ check_path() {
   local lit=$1 x rel top r rp id
   if [ -L "$lit" ]; then echo "refused: $(show "$lit") is a symlink"; return 1; fi
   x=$(readlink -m "$lit")
-  case $x in "$S"/*) rel=${x#$S/} ;; "$P"/*) rel=${x#$P/} ;; "$G"/*) rel=${x#$G/} ;; *) echo "refused: $lit is outside scratch/orch, pool/orch and gpool"; return 1 ;; esac
+  case $x in "$S"/*) rel=${x#$S/} ;; "$P"/*) rel=${x#$P/} ;; *) echo "refused: $lit is outside scratch/orch and pool/orch"; return 1 ;; esac
   [ -e "$x" ] || { echo "refused: $(show "$x") does not exist"; return 1; }
   if [[ $rel =~ ^(out|in)(/[^/]+)?$ ]] || [[ $rel =~ ^mhd[^/]*$ ]] || [[ $rel =~ ^mhd[^/]*/\.git(/|$) ]]; then
     echo "refused: $(show "$x") is a top level, a checkout or its .git"; return 1; fi
@@ -70,7 +64,7 @@ check_path() {
     if [ -n "$(git -C "$top" ls-files -- "${BASH_REMATCH[2]}" 2>/dev/null | head -1)" ]; then
       echo "refused: $(show "$x") holds files git tracks"; return 1; fi
   fi
-  # live checkpoint directories, resolved (a <tag>.ckpt may be a symlink to pool or gpool): never it, in it, or above it
+  # live checkpoint directories, resolved (a <tag>.ckpt may be a symlink to pool): never it, in it, or above it
   for id in "${!LIVECK[@]}"; do
     rp=${LIVECK[$id]}
     if [ "$rp" = "$x" ] || [[ $x == "$rp"/* ]] || [[ $rp == "$x"/* ]]; then
@@ -108,7 +102,7 @@ check_worktree() {
 }
 for a in "$@"; do
   if [ "$MODE" = worktree ]; then check_worktree "$a" || bad=1; continue; fi
-  case $a in pool/*) t=$P/${a#pool/} ;; gpool/*) t=$G/${a#gpool/} ;; /*) t=$a ;; *) t=$S/$a ;; esac
+  case $a in pool/*) t=$P/${a#pool/} ;; /*) t=$a ;; *) t=$S/$a ;; esac
   m=($t)
   [ ${#m[@]} -gt 0 ] || { echo "refused: nothing matches $a"; bad=1; continue; }
   for lit in "${m[@]}"; do check_path "$lit" || bad=1; done
@@ -126,7 +120,7 @@ EOS
 )
 out=$(timeout 1800 ssh -o BatchMode=yes engaging "bash -s -- $DRY $INSIDE $MODE$(printf ' %q' "$@")" <<< "$REMOTE" 2>&1); rc=$?
 [ $rc -eq 255 ] || [ $rc -eq 124 ] && { echo "$out" >&2; echo "ssh failed or timed out (rc $rc)" >&2; exit 75; }
-out=$(sed -E 's#/home/[^ ]*#~#g; s#/orcd/pool/[0-9]+/[a-z0-9]+_shared/[a-z0-9]+#GPOOL#g; s#/orcd/scratch/orcd/[0-9]+/[a-z0-9]+#~/orcd/scratch#g; s#/orcd/pool/[0-9]+/[a-z0-9]+#~/orcd/pool#g; s#/pool/[0-9]+/[a-z0-9]+#~/orcd/pool#g' <<< "$out")
+out=$(sed -E 's#/home/[^ ]*#~#g; s#/orcd/scratch/orcd/[0-9]+/[a-z0-9]+#~/orcd/scratch#g; s#/orcd/pool/[0-9]+/[a-z0-9]+#~/orcd/pool#g; s#/pool/[0-9]+/[a-z0-9]+#~/orcd/pool#g' <<< "$out")
 echo "$out"
 mkdir -p swarm/.state
 grep -E '^(deleted|FAILED) ' <<< "$out" | while read -r l; do echo "$(date '+%F %T') $l" >> swarm/.state/cluster_rm.log; done

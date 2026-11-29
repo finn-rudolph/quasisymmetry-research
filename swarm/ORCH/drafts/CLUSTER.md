@@ -12,7 +12,6 @@ how the orchestrator runs them. Commands: `swarm/ORCH/HOWTO.md`, Cluster. Backgr
 - Delete on the cluster only with `swarm/ORCH/cluster_rm.sh`. Without asking: images of ended runs, partial images,
   redundant copies, regenerable scratch of ended lanes, unused worktrees. Ask the user first for anything else, above
   all results or certificates outside git that a fact cites. A `NOTE` row in `JOBS.md` for each deletion.
-- AWS costs money: only when the user asks.
 
 ## Access and places
 

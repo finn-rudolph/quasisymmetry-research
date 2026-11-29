@@ -148,7 +148,7 @@ no answer at 65521: 22 h, 130 GB, F4 degree 11; `rounds/R10/JOBS.md` 11-23 12:10
   weighted form out; they were unreduced.
 - **Cheapest first test.** Not an hour: one weighted plane of the stage-11 core on a 380 GB node (closing degree,
   memory, time). It prices the route and nothing else.
-- **Cost.** 1e5 to 1e6 core-h for a CLAIM (AWS scale), with a solver that does not exist in the needed form.
+- **Cost.** 1e5 to 1e6 core-h for a CLAIM, with a solver that does not exist in the needed form.
 - **If it fails.** Nothing beyond the price. I do not recommend the first test unless the user wants that campaign.
 
 ### Route E. A global statement on a closed axis (I53; Q8 with stellarator symmetry)
@@ -204,7 +204,7 @@ CLAIM level only:
 | Certified boxes of D_ell | three dimensions, about 60 real sheets, rows with 1e-8 cancellation | compact parts only |
 | Exactness from mod p | no all-parameter mod-p input to transfer; rank transfer blocked at infinity **[checked]** | none |
 
-A workstation, a 1.5 TB node and a moderate AWS budget do not change this. The evidence points to a different
+A workstation or a 1.5 TB node does not change this. The evidence points to a different
 statement for now (Route A, then perhaps C), and to keeping (i) itself as the open core.
 
 ## 5. Stop doing (for (i))

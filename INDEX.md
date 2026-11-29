@@ -1,4 +1,4 @@
-Last updated 2026-11-27 17:04 by the orchestrator (Claude Opus 5.5): round 12 opened
+Last updated 2026-11-28 20:04 by M117 (Claude Opus 5.5): knowledge base replaced by knowledge/LESSONS.md
 
 # Index
 
@@ -22,7 +22,7 @@ Research project: an exact quasisymmetric MHD equilibrium, or a proof that none 
 | `rounds/<round>/LANES.md` | the round's plan and lanes | everyone |
 | `rounds/<round>/BULLETIN.md` | the round's bulletin (via `swarm/sw`) | lanes, orchestrator |
 | `rounds/<round>/JOBS.md` | cluster requests and jobs of the round; stripped logs cited as evidence in `rounds/<round>/cluster_out/<lane>_<request>/` | lanes, orchestrator |
-| `knowledge/INDEX.md` | the knowledge base: one line per lesson with its scope, tool pitfalls in full; topic files `mathematics.md`, `methods.md`, `process.md`; `attempts.md` (what was tried per open statement); `review_log.md` | everyone (index; the rest on demand) |
+| `knowledge/LESSONS.md` | the lessons that would change a future decision (tool pitfalls, methods that worked or failed, mathematical lessons), one or two lines each with scope and pointer; rewrite-only; the old knowledge base (topic files, the ledger of attempts, the review log) is in commit 1c3e235 | everyone |
 | `IDEAS.md` | parked ideas for later rounds (not tasks until the user picks them up) | orchestrator, the user |
 | `swarm/ORCH/WORKING_MEM.md` | orchestrator's working state: running jobs, pending tasks | orchestrator |
 | `pyproject.toml`, `uv.lock` | the project's Python dependencies, pinned (`uv sync` builds `.venv`) | orchestrator |
@@ -45,9 +45,8 @@ Research project: an exact quasisymmetric MHD equilibrium, or a proof that none 
   `m83_recon_more.sh`: M83's Lemma G' reconstruction with more primes), `watch_cluster_local.sh` (watcher),
   `cancel.sh` (cancels, requeues or deprioritises cluster jobs), `cluster_rm.sh` (deletions on the cluster with
   safeguards; both log to `swarm/.state/`), `cluster_out.py` (drafts JOBS.md OUT rows, copies stripped logs; tests
-  `test_cluster_out.py`, fixtures `test_data/`), `codex_lane.sh` (Codex launcher: a lane, or its prior-art check from
-  `QUESTION.md`), `rules_cleanup_2026-11-24.md` (the rules cleanup of 24 Nov: proposals, the user's decisions, where
-  removed text lives); archives: `referee_round2.md`, `referee_round3.md` (referee reports of rounds 2-7, one section
+  `test_cluster_out.py`, fixtures `test_data/`), `codex_lane.sh` (Codex launcher of a lane),
+  `independent_lane.sh` (launcher of independent lanes outside the repository); archives: `referee_round2.md`, `referee_round3.md` (referee reports of rounds 2-7, one section
   per lane, cluster addenda), `referee_checks/` (scripts of those referees), `vacuum_U_background.md`,
   `guide_factcheck.md`. The checkpointing msolve driver is M84's: `swarm/M84/cluster/msolve_ckpt.sbatch`
   (`rules/CLUSTER.md`, Submitting).
@@ -80,9 +79,8 @@ Research project: an exact quasisymmetric MHD equilibrium, or a proof that none 
 - `refs/`: the papers (LaTeX sources); pointers in `PROBLEM_STATEMENT.md`.
 - `external/`: offline mirrors of external projects, outside git: the Stacks Project (`swarm/sw stacks`,
   `qslib/stacks.py`; its version in `qslib/stacks_version.txt`).
-- `knowledge/`: the knowledge base: `INDEX.md` (always read), topic files `mathematics.md`, `methods.md`,
-  `process.md`, `attempts.md` (ledger of attempts per open statement), `review_log.md` (one table per knowledge
-  review); `graph/`: the fact graph (one file per fact, `layout.toml`, schema in `README.md`).
+- `knowledge/`: `LESSONS.md` (the lessons); `graph/`: the fact graph (one file per fact, `layout.toml`, schema in
+  `README.md`).
 - `qslib/`: the shared library (small, essential, tested; built by M39): `README.md` (policy, modules, usage, msolve
   format pitfalls), `msolve.py` (with `msolve_suite.py` and `msolve_passes.jsonl`: the master suite and the admitted
   builds), `weights.py` and `calibrate.py` (guard weights, the line check), `singular.py`, `stacks.py`, `exact.py`,

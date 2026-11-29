@@ -17,14 +17,8 @@ Lanes request jobs as in `rules/LANE.md` (Cluster requests). This file is how th
   scipy, Singular); msolve builds in `~/opt`, one per CPU type (picked by the drivers): master and 0.11.0.
 - Storage: scratch and pool (`~/orcd/pool`) have 1 TB per user each, which `df` does not show (a full quota shows only
   as "Disk quota exceeded" on a write, and every job writing there fails). Checkpoint images fill it (K90).
-  A third place, given by the user: `~/orcd/scratch/orch/gpool`, a symlink (on the cluster, not in git) to the user's
-  own directory in their group's shared pool (5 TB, shared with other people), for checkpoint images when scratch and
-  pool are tight. Ours is only what lies below the link's target: never read, touch or delete anything outside it
-  (the other directories belong to other people). Write at most 4.5 TB there. Never write the target path into a
-  committed file (it names people): the strip below turns it into `GPOOL`.
 - Deleting on the cluster (orchestrator only): `swarm/ORCH/cluster_rm.sh [--dry-run] <path> ...` (paths under
-  `~/orcd/scratch/orch`, `pool/<path>`, or `gpool/<path>`, which must lie below the gpool link's target; worktrees
-  with `--worktree mhd_<name>`). It refuses top levels, checkouts, files git tracks, and whatever a queued or running
+  `~/orcd/scratch/orch` or `pool/<path>`; worktrees with `--worktree mhd_<name>`). It refuses top levels, checkouts, files git tracks, and whatever a queued or running
   job names (inside a job's directory only with `--inside-job-dir`, never in a live `<tag>.ckpt`). Delete without
   asking: images of runs that ended and will not be continued (also cancelled ones), partial `.temp` images, a copy
   made redundant by a verified copy, regenerable scratch of ended lanes (generator in git), worktrees no job uses. Ask
@@ -32,14 +26,13 @@ Lanes request jobs as in `rules/LANE.md` (Cluster requests). This file is how th
   `out/M55/L1CERT`). A NOTE row in `JOBS.md` for each deletion (what, size, why); the script logs to
   `swarm/.state/cluster_rm.log`.
 - Strip user names and home paths from anything copied into the repository (`swarm/ORCH/cluster_out.py` does):
-  `sed -E 's#/home/[^ ]*#~#g; s#/orcd/pool/[0-9]+/[a-z0-9]+_shared/[a-z0-9]+#GPOOL#g; s#/orcd/scratch/orcd/[0-9]+/[a-z0-9]+#~/orcd/scratch#g; s#/orcd/pool/[0-9]+/[a-z0-9]+#~/orcd/pool#g'`.
+  `sed -E 's#/home/[^ ]*#~#g; s#/orcd/scratch/orcd/[0-9]+/[a-z0-9]+#~/orcd/scratch#g; s#/orcd/pool/[0-9]+/[a-z0-9]+#~/orcd/pool#g'`.
 
 ## Partitions and limits
 
 - Cost: Engaging costs the project no money. Its costs are the user's slurm fair share (later jobs wait longer) and
   the per-user caps (4 TB of memory for running jobs, 256 jobs): a large request delays the other lanes' jobs. A
-  second prime for a decisive mod-p step needs no special justification. AWS costs money (`rules/ORCH.md`, standing
-  rules).
+  second prime for a decisive mod-p step needs no special justification.
 - `mit_normal`: 96 cores / 386 GB / 12 h per user, never preempted. Its queue can be days long on priority (start
   estimates of days, even for small jobs, while mit_preemptable started within hours): check `squeue --start -j <id>`
   after submitting.
@@ -115,7 +108,7 @@ Lanes request jobs as in `rules/LANE.md` (Cluster requests). This file is how th
   answer <tag>.answer --mode g2`. Delete `<tag>.ckpt/` after the run, also after a cancel. Each checkpoint write needs
   room for a second image (about the run's memory peak) and a failed write stops msolve (K90): before submitting, add
   the running runs' images (`find ~/orcd/scratch -name '*.dmtcp*' -size +1G`) and twice the new one's; put a run that
-  does not fit in an `<outdir>` on pool or gpool (Storage), or submit it with `CKPT_ONE=1` (room for one image; no
+  does not fit in an `<outdir>` on pool (Storage), or submit it with `CKPT_ONE=1` (room for one image; no
   image while a write runs). The interval cannot be changed once the run has started.
 - **msolve master (commit 0ae16f24) is the build for every run**, trusted like a release: 4-6x faster than 0.11.0
   on our inputs and the same F4 computation (K81), so its answers need no 0.11.0 run. The tooling uses a master

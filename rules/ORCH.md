@@ -34,7 +34,7 @@ Also binding: `rules/COMMON.md`; cluster work: `rules/CLUSTER.md`. Working state
   Resume it when the answers are in (Claude: SendMessage; Codex: `CODEX_THREAD`), or earlier if it can do useful
   work meanwhile. Tell a lane that spends its effort fitting a computation into the workstation to send it to the
   cluster instead.
-- Push whenever needed. Cluster jobs and agents on the cluster: allowed. AWS: only when the user asks for it.
+- Push whenever needed. Cluster jobs and agents on the cluster: allowed.
 
 ## A lane's life
 

@@ -244,7 +244,7 @@ Added to `rounds/R11/IDEAS.md`:
   gcd of the two line determinants mod a prime: minutes); I107 (the g1-edge rank-drop normal schemes; the z-unit
   order-2 coefficient ideal).
 - The fans of verdict 8 need a rerun before any of their closures is used.
-- The BPLANE certificates on the cluster and in the group pool can be deleted (regenerable byte-identical,
+- The BPLANE certificates on the cluster and in extra storage can be deleted (regenerable byte-identical,
   verdict 1); the orchestrator decides.
 
 ## Addendum A (2026-11-27 09:43): cluster-result check of BPLANE (30677661) and HSTRICT3 (30679652)
