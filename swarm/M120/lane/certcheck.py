@@ -5,7 +5,8 @@ order `names`, sha256 of raw29.json); line 2 DEN (hex); then lines "j e_1,..,e_n
 exponents of the multiplier monomial m in the order `names`, integer NUM.
 Checked here, in exact integer arithmetic, with polynomials rebuilt from lane/raw29.json by this file's own code:
         sum_lines NUM * m * F_j  ==  DEN * target,          DEN != 0,
-where F_1.. are the 29 polynomials of raw29.json in their order (groups 2..6), with (b, g) = (B1 s, B0 s), the zero
+where F_1.. are the 29 polynomials of raw29.json in their order (groups 2..6), with (b, g) = (B1 s, B0 s) (or, for
+the line "univ", with b and g kept as variables), the zero
 variables set to 0, homogenised with k to their weighted degree (weights k, s: 1; x_j: j), polynomials that vanish
 dropped, then the extra generators; each F_j multiplied by the least common denominator of its coefficients.
 Exit status 0 and the line "CERTIFICATE OK" only if the identity holds.
@@ -57,7 +58,8 @@ def main(path):
             print("raw29.json differs from the one of the certificate"); return 3
         raw = json.loads(raw_bytes)
         names = head["names"]
-        B1, B0 = (Fraction(x) for x in head["line"].split(":"))
+        univ = head["line"] == "univ"                      # the universal ideal: b and g stay variables
+        B1, B0 = (None, None) if univ else (Fraction(x) for x in head["line"].split(":"))
         zero = set(head["zero"])
         where = {v: i for i, v in enumerate(names)}
         gens = []
@@ -73,10 +75,10 @@ def main(path):
                     used = 0
                     for v, e in zip(raw["names"], m):
                         used += wt(v) * e
-                        if v == "b":
+                        if v == "b" and not univ:
                             c *= B1 ** e
                             expo[where["s"]] += e
-                        elif v == "g":
+                        elif v == "g" and not univ:
                             c *= B0 ** e
                             expo[where["s"]] += e
                         elif e:

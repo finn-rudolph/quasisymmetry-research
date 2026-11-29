@@ -1,0 +1,257 @@
+/* M120: p-adic (Dixon) lifting for  y A[R, :] = e_t  on a Macaulay matrix, with a triangular block taken out.
+
+   Input (binary, little-endian int64): N, r, r1, p, nt; then nt pairs (col, val): the right-hand side e_t (a sparse
+   integer vector); then r1 pairs (column, row): the "pivot rows", pivot columns ascending; then for each of the N
+   rows: nnz, then nnz pairs (col, val).  A is the N x r integer matrix (sparse rows, |val| < 2^62), p a prime < 2^31.  Required: the pivot row of column c has its first non-zero
+   entry at column c (so the pivot rows are triangular on the pivot columns), and A has rank r mod p.
+   1. Schur complement mod p: every other row is reduced by the pivot rows (sparse), its entries on the r2 = r - r1
+      non-pivot columns form a row of the dense matrix S ((N - r1) x r2).
+   2. LU decomposition of S mod p (FLINT nmod_mat_lu, in place): the first r2 permuted rows are the rows R2.
+      R = pivot rows + R2;  A[R, :] is square and regular mod p.
+   3. On each command "n" from stdin: n lifting steps.  State: integer vector d (d = e_t at the start).
+        x = solution of x A[R, :] = d mod p  (reduction by the pivot rows, two triangular sweeps over the LU of S,
+            a second reduction)
+        d = (d - x A[R, :]) / p   (exact; 128-bit integers);  the digits x (uint32, r of them) go to the output.
+      After S steps  y = sum_{s < S} x_s p^s  satisfies  y A[R, :] = e_t  modulo p^S.  Command "0" ends.
+   Output file: int64 r, p; then R (r int64, in the order of the digits); then the digit blocks.
+   The caller reconstructs the rational solution and CHECKS it exactly; nothing here is trusted.
+
+   Build: cc -O3 -march=native -fopenmp dixon_abcd.c -lflint -lgmp -o dixon_abcd
+   Usage: dixon_abcd IN OUT THREADS   (commands on stdin; progress lines on stdout) */
+#include <stdio.h>
+#include <stdlib.h>
+#include <stdint.h>
+#include <string.h>
+#include <time.h>
+#include <omp.h>
+#include <flint/flint.h>
+#include <flint/nmod.h>
+#include <flint/nmod_mat.h>
+#include <flint/perm.h>
+
+typedef __int128 i128;
+
+static double now(void)
+{
+    struct timespec ts;
+    clock_gettime(CLOCK_MONOTONIC, &ts);
+    return ts.tv_sec + 1e-9 * ts.tv_nsec;
+}
+
+static int64_t rd(FILE *f)
+{
+    int64_t v;
+    if (fread(&v, 8, 1, f) != 1) { fprintf(stderr, "short input\n"); exit(2); }
+    return v;
+}
+
+static int64_t N, r, r1, r2, p, t;
+static int64_t *rowptr, *val;
+static int32_t *col;
+static uint32_t *vmod;
+static int64_t *pivcol, *pivrow, *ispiv, *dcol, *rest;
+static uint64_t *pivinv, pp, M;
+
+static inline uint64_t lazy(uint64_t a) { return a >= M ? a - M : a; }
+
+/* reduce the vector work (entries < 2^63, length r) by the pivot rows from column `from` on; if u != NULL the
+   coefficients are stored there (index: pivot number) */
+static void reduce(uint64_t *work, int64_t from, uint32_t *u)
+{
+    for (int64_t k = 0; k < r1; k++) {
+        int64_t c = pivcol[k];
+        if (c < from) { if (u) u[k] = 0; continue; }
+        uint64_t a = work[c] % pp;
+        if (!a) { if (u) u[k] = 0; work[c] = 0; continue; }
+        uint64_t coef = (a * pivinv[k]) % pp;
+        if (u) u[k] = (uint32_t) coef;
+        uint64_t w = pp - coef;
+        int64_t i = pivrow[k];
+        for (int64_t e = rowptr[i]; e < rowptr[i + 1]; e++)
+            work[col[e]] = lazy(work[col[e]] + (uint64_t) vmod[e] * w);
+        work[c] = 0;
+    }
+}
+
+int main(int argc, char **argv)
+{
+    if (argc != 4) { fprintf(stderr, "usage: dixon_abcd IN OUT THREADS\n"); return 2; }
+    int threads = atoi(argv[3]);
+    omp_set_num_threads(threads);
+    flint_set_num_threads(threads);
+    double t0 = now();
+    FILE *in = fopen(argv[1], "rb");
+    if (!in) { perror("input"); return 2; }
+    N = rd(in); r = rd(in); r1 = rd(in); p = rd(in); t = rd(in);          /* t = number of entries of the right-hand side */
+    if (p <= 2 || p >= ((int64_t) 1 << 31) || r <= 0 || N < r || r1 < 0 || r1 > r || t < 1 || t > r) { fprintf(stderr, "bad header\n"); return 2; }
+    int64_t *tcol = malloc(t * 8), *tval = malloc(t * 8);
+    for (int64_t e = 0; e < t; e++) {
+        tcol[e] = rd(in); tval[e] = rd(in);
+        if (tcol[e] < 0 || tcol[e] >= r) { fprintf(stderr, "bad right-hand side\n"); return 2; }
+    }
+    r2 = r - r1; pp = (uint64_t) p; M = (((uint64_t) 1 << 63) / pp) * pp;
+    nmod_t mod; nmod_init(&mod, pp);
+    pivcol = malloc((r1 + 1) * 8); pivrow = malloc((r1 + 1) * 8); pivinv = malloc((r1 + 1) * 8);
+    ispiv = malloc(r * 8); dcol = malloc(r * 8);
+    int64_t *rowkind = malloc(N * 8);
+    for (int64_t c = 0; c < r; c++) ispiv[c] = -1;
+    for (int64_t i = 0; i < N; i++) rowkind[i] = -1;
+    for (int64_t k = 0; k < r1; k++) {
+        pivcol[k] = rd(in); pivrow[k] = rd(in);
+        if (pivcol[k] < 0 || pivcol[k] >= r || pivrow[k] < 0 || pivrow[k] >= N || (k && pivcol[k] <= pivcol[k - 1])
+            || rowkind[pivrow[k]] != -1) { fprintf(stderr, "bad pivot list\n"); return 2; }
+        ispiv[pivcol[k]] = k; rowkind[pivrow[k]] = k;
+    }
+    int64_t nd = 0;
+    for (int64_t c = 0; c < r; c++) dcol[c] = ispiv[c] < 0 ? nd++ : -1;
+    rest = malloc((N - r1 + 1) * 8);
+    int64_t nrest = 0;
+    for (int64_t i = 0; i < N; i++) if (rowkind[i] < 0) rest[nrest++] = i;
+    rowptr = malloc((N + 1) * 8);
+    int64_t cap = 1 << 20, nnz = 0;
+    col = malloc(cap * 4); val = malloc(cap * 8); vmod = malloc(cap * 4);
+    for (int64_t i = 0; i < N; i++) {
+        rowptr[i] = nnz;
+        int64_t k = rd(in);
+        if (nnz + k > cap) {
+            while (nnz + k > cap) cap *= 2;
+            col = realloc(col, cap * 4); val = realloc(val, cap * 8); vmod = realloc(vmod, cap * 4);
+        }
+        int64_t first = r; uint32_t lead = 0;
+        for (int64_t e = 0; e < k; e++) {
+            int64_t c = rd(in), v = rd(in);
+            if (c < 0 || c >= r) { fprintf(stderr, "bad column\n"); return 2; }
+            int64_t m = v % p; if (m < 0) m += p;
+            col[nnz] = (int32_t) c; val[nnz] = v; vmod[nnz] = (uint32_t) m; nnz++;
+            if (m && c < first) { first = c; lead = (uint32_t) m; }
+        }
+        if (rowkind[i] >= 0) {
+            if (first != pivcol[rowkind[i]]) { fprintf(stderr, "pivot row %ld is not triangular\n", (long) i); return 2; }
+            pivinv[rowkind[i]] = nmod_inv(lead, mod);
+        }
+    }
+    rowptr[N] = nnz;
+    fclose(in);
+    printf("READ N=%ld r=%ld r1=%ld r2=%ld p=%ld nnz=%ld time %.0f\n", (long) N, (long) r, (long) r1, (long) r2, (long) p, (long) nnz, now() - t0); fflush(stdout);
+    /* 1. Schur complement */
+    nmod_mat_t S;
+    nmod_mat_init(S, nrest, r2 > 0 ? r2 : 1, pp);
+    #pragma omp parallel
+    {
+        uint64_t *work = malloc(r * 8);
+        #pragma omp for schedule(dynamic, 16)
+        for (int64_t q = 0; q < nrest; q++) {
+            int64_t i = rest[q], first = r;
+            memset(work, 0, r * 8);
+            for (int64_t e = rowptr[i]; e < rowptr[i + 1]; e++) { work[col[e]] = vmod[e]; if (col[e] < first) first = col[e]; }
+            reduce(work, first, NULL);
+            ulong *srow = nmod_mat_entry_ptr(S, q, 0);
+            for (int64_t c = first; c < r; c++) if (dcol[c] >= 0) srow[dcol[c]] = work[c] % pp;
+        }
+        free(work);
+    }
+    printf("SCHUR %ld x %ld time %.0f\n", (long) nrest, (long) r2, now() - t0); fflush(stdout);
+    /* 2. LU of S */
+    slong *P = _perm_init(nrest);
+    slong rank = r2 ? nmod_mat_lu(P, S, 0) : 0;
+    printf("LU rank=%ld time %.0f\n", (long) rank, now() - t0); fflush(stdout);
+    if (rank != r2) { printf("FAIL rank\n"); return 3; }
+    uint64_t *invd = malloc((r2 + 1) * 8);
+    for (int64_t i = 0; i < r2; i++) {
+        ulong u = *nmod_mat_entry_ptr(S, i, i);
+        if (!u) { printf("FAIL zero pivot\n"); return 3; }
+        invd[i] = nmod_inv(u, mod);
+    }
+    int64_t *R = malloc(r * 8);                      /* rows in the order of the digits */
+    for (int64_t k = 0; k < r1; k++) R[k] = pivrow[k];
+    for (int64_t k = 0; k < r2; k++) R[r1 + k] = rest[P[k]];
+    FILE *out = fopen(argv[2], "wb");
+    if (!out) { perror("output"); return 2; }
+    int64_t head[2] = { r, p };
+    fwrite(head, 8, 2, out);
+    fwrite(R, 8, r, out);
+    fflush(out);
+    /* 3. lifting */
+    i128 *d = calloc(r, sizeof(i128)), *v = malloc(r * sizeof(i128));
+    uint64_t *work = malloc(r * 8), *b = malloc((r2 + 1) * 8);
+    uint32_t *x = malloc(r * 4);
+    for (int64_t e = 0; e < t; e++) d[tcol[e]] += tval[e];
+    long total = 0, n;
+    printf("READY\n"); fflush(stdout);
+    while (scanf("%ld", &n) == 1 && n > 0) {
+        for (long s = 0; s < n; s++) {
+            for (int64_t j = 0; j < r; j++) {
+                int64_t m = (int64_t) (d[j] % (i128) p);
+                if (m < 0) m += p;
+                work[j] = (uint64_t) m;
+            }
+            /* pass A: reduce by the pivot rows; the dense part of the right-hand side is left on the non-pivot columns */
+            reduce(work, 0, NULL);
+            for (int64_t c = 0; c < r; c++) if (dcol[c] >= 0) b[dcol[c]] = work[c] % pp;
+            /* y2 (L_top U) = b:  U^T z = b (forward over the rows of U), then L_top^T y2 = z (backward over the rows of L) */
+            for (int64_t i = 0; i < r2; i++) {
+                uint64_t zi = ((b[i] % pp) * invd[i]) % pp;
+                b[i] = zi;
+                if (zi && i + 1 < r2) {
+                    uint64_t w = pp - zi;
+                    const ulong *row = nmod_mat_entry_ptr(S, i, 0);
+                    #pragma omp parallel for simd schedule(static) if (r2 - i > 16384)
+                    for (int64_t j = i + 1; j < r2; j++) {
+                        uint64_t a = b[j] + (uint64_t) row[j] * w;
+                        b[j] = a >= M ? a - M : a;
+                    }
+                }
+            }
+            for (int64_t i = r2 - 1; i >= 0; i--) {
+                uint64_t xi = b[i] % pp;
+                x[r1 + i] = (uint32_t) xi;
+                if (xi && i > 0) {
+                    uint64_t w = pp - xi;
+                    const ulong *row = nmod_mat_entry_ptr(S, i, 0);
+                    #pragma omp parallel for simd schedule(static) if (i > 16384)
+                    for (int64_t j = 0; j < i; j++) {
+                        uint64_t a = b[j] + (uint64_t) row[j] * w;
+                        b[j] = a >= M ? a - M : a;
+                    }
+                }
+            }
+            /* pass B: work = d - y2 A[R2, :] mod p, then the coefficients of the pivot rows */
+            for (int64_t j = 0; j < r; j++) {
+                int64_t m = (int64_t) (d[j] % (i128) p);
+                if (m < 0) m += p;
+                work[j] = (uint64_t) m;
+            }
+            for (int64_t k = 0; k < r2; k++) {
+                if (!x[r1 + k]) continue;
+                uint64_t w = pp - x[r1 + k];
+                int64_t i = R[r1 + k];
+                for (int64_t e = rowptr[i]; e < rowptr[i + 1]; e++)
+                    work[col[e]] = lazy(work[col[e]] + (uint64_t) vmod[e] * w);
+            }
+            reduce(work, 0, x);
+            for (int64_t c = 0; c < r; c++) if (work[c] % pp) { printf("FAIL the solve mod p is wrong at step %ld\n", total); return 3; }
+            /* d = (d - x A[R, :]) / p */
+            memset(v, 0, r * sizeof(i128));
+            for (int64_t k = 0; k < r; k++) {
+                if (!x[k]) continue;
+                int64_t i = R[k];
+                for (int64_t e = rowptr[i]; e < rowptr[i + 1]; e++)
+                    v[col[e]] += (i128) val[e] * (i128) x[k];
+            }
+            int zero = 1;
+            for (int64_t j = 0; j < r; j++) {
+                i128 q = d[j] - v[j];
+                if (q % (i128) p != 0) { printf("FAIL inexact division at step %ld\n", total); return 3; }
+                d[j] = q / (i128) p;
+                if (d[j] != 0) zero = 0;
+            }
+            fwrite(x, 4, r, out);
+            total++;
+            if (zero) { printf("ZERO residual after %ld steps\n", total); break; }
+        }
+        fflush(out);
+        printf("BATCH total=%ld time %.0f\n", total, now() - t0); fflush(stdout);
+    }
+    fclose(out);
+    return 0;
+}

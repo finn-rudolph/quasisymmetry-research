@@ -1,9 +1,11 @@
-"""M120: an explicit cofactor certificate  DEN * T = sum_i NUM_i * m_i * F_{j_i}  over Z for a monomial T in a graded
+"""M120: an explicit cofactor certificate  DEN * T = sum_i NUM_i * m_i * F_{j_i}  over Z for a form T in a graded
 piece of the weighted-homogeneous stage-15 (ii-a) ideal on a line, found by p-adic lifting and checked exactly.
 
 Ideal: F_1..F_29 = the 29 polynomials of lane/raw29.json at a = 0, homogenised with k = kappa (weights: k, b, g: 1;
 r_j, i_j, b_j, t_j1: j), restricted to the line (b, g) = s (B1, B0) (variables k, s and the 19 unknowns), each
-multiplied by the least positive integer that clears its denominators.  Options: --zero v1,v2 sets variables to 0
+multiplied by the least positive integer that clears its denominators.  With "univ" in place of B1:B0 the
+universal ideal (variables k, b, g and the unknowns; T may then be phi(k, b, g) * r2 with integer coefficients).
+Options: --zero v1,v2 sets variables to 0
 (the ideal I + (v1, v2)); --extra "r2-3*k^2" adds generators (each must be weighted-homogeneous with a z-parity).
 
 Steps (only step 4 is the proof; steps 1-3 may fail but cannot produce a wrong certificate):
@@ -17,8 +19,13 @@ The certificate (DEN, and for each row its multiplier m_i, the index j_i and NUM
 code.  If step 4 succeeds: T lies in the ideal over Q, hence on every zero of the 29 polynomials (over C) on the line
 with all the non-zero variables of T non-zero ... in particular T = k^a s^c r2 gives r2 = 0 where kappa s != 0.
 
+--solver abcd replaces steps 2-3 by lane/dixon_abcd.c: the rows whose leading monomials are multiples of the
+generators' leading monomials form a triangular block (half of the pivots at degree 18), only its Schur complement
+is dense; Dixon lifting in batches until the reconstructed solution passes step 4.  Memory: 8 bytes times
+(rows - triangular) x (pivots - triangular).
+
 Usage: swarm/sw run M120 swarm/M120/lane/maccert.py B1:B0 D "k^11*s^5*r2" OUT [--zero t2j1,t3j1] [--extra ..]
-       [--prime P] [--threads N] [--lm FILE]
+       [--prime P] [--threads N] [--lm FILE] [--solver abcd [--work DIR] [--batch N]]
 """
 import argparse
 import hashlib
@@ -64,9 +71,11 @@ def line_generators(which, zero=(), extra=()):
     """names, weights, parities, integer polynomials [{exponent tuple: int}] of the ideal on the line."""
     d = json.loads((HERE / "raw29.json").read_text())
     names0 = d["names"]
-    B1, B0 = map(Fraction, which.split(":"))
+    univ = which == "univ"
+    B1, B0 = (None, None) if univ else map(Fraction, which.split(":"))
     unk = [n for n in names0 if n not in ("b", "g")]
-    names = [n for n in unk if n != "r2" and n not in zero] + [n for n in ("r2",) if n not in zero] + ["s", "k"]
+    names = [n for n in unk if n != "r2" and n not in zero] + [n for n in ("r2",) if n not in zero] \
+        + (["b", "g", "k"] if univ else ["s", "k"])
     w = [weight(n) for n in names]
     pos = {n: i for i, n in enumerate(names)}
     polys = []
@@ -83,10 +92,10 @@ def line_generators(which, zero=(), extra=()):
                     deg += weight(n) * x
                     if not x:
                         continue
-                    if n == "b":
+                    if n == "b" and not univ:
                         c = c * B1 ** x
                         e[pos["s"]] += x
-                    elif n == "g":
+                    elif n == "g" and not univ:
                         c = c * B0 ** x
                         e[pos["s"]] += x
                     elif n in zero:
@@ -217,13 +226,163 @@ def nonstandard(w, odd, D, parity, lms):
     return out
 
 
+def lead_key(m, n):
+    """Sort key: ascending key = descending monomial order (wp: equal weighted degree, then reverse lexicographic)."""
+    return tuple(reversed(unpack(m, n)))
+
+
+def ratrec(a, N, bound):
+    a %= N
+    if a == 0:
+        return 0, 1
+    r0, r1, s0, s1 = N, a, 0, 1
+    while r1 > bound:
+        q = r0 // r1
+        r0, r1, s0, s1 = r1, r0 - q * r1, s1, s0 - q * s1
+    if s1 == 0 or abs(s1) > bound:
+        return None
+    return (r1, s1) if s1 > 0 else (-r1, -s1)
+
+
+def reconstruct(Y, N):
+    """Common denominator and numerators of the rational vector congruent to Y modulo N, or None."""
+    from math import isqrt
+    bound = isqrt(N // 2)
+    half = N // 2
+    den = 1
+    for y in Y:
+        z = y * den % N
+        if z > half:
+            z -= N
+        if abs(z).bit_length() * 2 + 64 < N.bit_length():
+            continue
+        q = ratrec(z, N, bound)
+        if q is None:
+            return None
+        den *= q[1]
+        if den > bound:
+            return None
+    nums = []
+    for y in Y:
+        z = y * den % N
+        if z > half:
+            z -= N
+        if abs(z) > bound:
+            return None
+        nums.append(z)
+    return den, nums
+
+
+def solve_abcd(names, rows, row, C, cidx, Tp, P, threads, workdir, say, batch, check):
+    """Rows R and integers (den, nums) with sum nums_i row_{R_i} = den e_T on the columns C (mod p^S, reconstructed);
+    lane/dixon_abcd.c does the linear algebra; `check(R, den, nums)` is the exact test that ends the lifting."""
+    import array
+    import os
+    import subprocess
+    n = len(names)
+    order = sorted(C, key=lambda m: lead_key(m, n))            # column 0 = the largest monomial
+    pos = {m: i for i, m in enumerate(order)}
+    r = len(order)
+    piv = {}                                                   # pivot column -> row
+    data = array.array("q")
+    counts = []
+    for i in range(len(rows)):
+        ent = [(pos[m], c) for m, c in row(i) if m in pos]
+        lead = min((j for j, c in ent if c % P), default=None)
+        if lead is not None and lead not in piv:
+            piv[lead] = i
+        counts.append(len(ent))
+        data.append(len(ent))
+        for j, c in ent:
+            data.append(j); data.append(c)
+    pl = sorted(piv.items())
+    work = Path(workdir)
+    work.mkdir(parents=True, exist_ok=True)
+    fin, fout = work / "abcd.in", work / "abcd.out"
+    with open(fin, "wb") as fh:
+        array.array("q", [len(rows), r, len(pl), P, len(Tp)]).tofile(fh)
+        array.array("q", [x for m, c in Tp.items() for x in (pos[m], c)]).tofile(fh)
+        array.array("q", [x for pr in pl for x in pr]).tofile(fh)
+        data.tofile(fh)
+    del data
+    say(f"abcd: {len(rows)} rows, {r} columns, {len(pl)} triangular pivot rows, dense part {r - len(pl)}")
+    exe = work / "dixon_abcd"
+    src = HERE / "dixon_abcd.c"
+    cmd = ["cc", "-O3", "-march=native", "-fopenmp", str(src), "-o", str(exe)]
+    pre = os.environ.get("CONDA_PREFIX")
+    if pre:
+        cmd += [f"-I{pre}/include", f"-L{pre}/lib", f"-Wl,-rpath,{pre}/lib"]
+    cmd += ["-lflint", "-lgmp"]
+    subprocess.run(cmd, check=True)
+    proc = subprocess.Popen([str(exe), str(fin), str(fout), str(threads)], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                            text=True)
+
+    def wait_for(word):
+        while True:
+            ln = proc.stdout.readline()
+            if not ln:
+                raise RuntimeError("dixon_abcd ended early")
+            say("  " + ln.strip())
+            if ln.startswith("FAIL"):
+                raise RuntimeError(ln.strip())
+            if ln.startswith(word):
+                return ln
+    wait_for("READY")
+    Y, S, R, pw = None, 0, None, 1
+    try:
+        while True:
+            proc.stdin.write(f"{batch}\n"); proc.stdin.flush()
+            ln = wait_for("BATCH")
+            total = int(ln.split("total=")[1].split()[0])
+            with open(fout, "rb") as fh:
+                head = array.array("q"); head.fromfile(fh, 2)
+                if R is None:
+                    R = array.array("q"); R.fromfile(fh, r); R = list(R)
+                    Y = [0] * r
+                fh.seek(16 + 8 * r + 4 * r * S)
+                dig = array.array("I"); dig.fromfile(fh, r * (total - S))
+            G = 16
+            for s0 in range(0, total - S, G):
+                blocks = [dig[(s0 + j) * r:(s0 + j + 1) * r] for j in range(min(G, total - S - s0))]
+                for k in range(r):
+                    v = 0
+                    for blk in reversed(blocks):
+                        v = v * P + blk[k]
+                    if v:
+                        Y[k] += v * pw
+                pw *= P ** len(blocks)
+            early = total < S + batch                         # the program stopped by itself (zero residual)
+            S = total
+            rec = reconstruct(Y, pw)
+            say(f"abcd: {S} lifting steps, reconstruction {'found' if rec else 'not yet'}")
+            if rec and check(R, rec[0], rec[1]):
+                return R, rec[0], rec[1]
+            if early:
+                raise RuntimeError("zero residual but no certificate")
+    finally:
+        try:
+            proc.stdin.write("0\n"); proc.stdin.flush()
+        except Exception:
+            pass
+        proc.wait()
+        for f in (fin, fout):
+            if f.exists():
+                f.unlink()
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("which"); ap.add_argument("D", type=int); ap.add_argument("target"); ap.add_argument("out")
     ap.add_argument("--zero", default=""); ap.add_argument("--extra", default="")
     ap.add_argument("--prime", type=int, default=2147483629)
     ap.add_argument("--threads", type=int, default=1)
-    ap.add_argument("--lm", default=None, help="file of leading monomials (exponent tuples in this script's variable order)")
+    ap.add_argument("--solver", default="flint", choices=("flint", "abcd"),
+                    help="flint: rref + fmpz_mat.solve; abcd: lane/dixon_abcd.c (triangular block out, lean memory)")
+    ap.add_argument("--work", default=None, help="directory for the files of --solver abcd (default: beside OUT)")
+    ap.add_argument("--batch", type=int, default=300, help="lifting steps between reconstruction attempts (abcd)")
+    ap.add_argument("--lm", default=None, help="file of leading monomials (exponent tuples in this script's variable order); "
+                    "read if it exists, else written (it belongs to the ideal, the degree and the prime)")
+    ap.add_argument("--lm-only", action="store_true", help="stop after the leading monomials")
     ap.add_argument("--timeout", type=float, default=3300); ap.add_argument("--mem", type=float, default=2.5)
     args = ap.parse_args()
     import flint
@@ -241,80 +400,95 @@ def main():
     names, w, odd, gens = line_generators(args.which, zero, extra)
     D, P = args.D, args.prime
     T = parse(args.target, names)
-    assert len(T) == 1 and list(T.values()) == [1], "the target must be a monomial"
-    Tm = next(iter(T))
-    assert sum(a * b for a, b in zip(w, Tm)) == D, "the target does not have degree D"
-    parity = sum(a * b for a, b in zip(odd, Tm)) % 2
-    Tp = pack(Tm)
+    assert T and all(c.denominator == 1 for c in T.values()), "the target must be a polynomial with integer coefficients"
+    assert {sum(a * b for a, b in zip(w, m)) for m in T} == {D}, "the target is not homogeneous of degree D"
+    pars = {sum(a * b for a, b in zip(odd, m)) % 2 for m in T}
+    assert len(pars) == 1, "the target has no z-parity"
+    parity = pars.pop()
+    Tp = {pack(m): int(c) for m, c in T.items()}          # the target as a vector: packed monomial -> integer
     cols = monomials(w, odd, D, parity)
     rows, row = rows_of(names, w, odd, gens, D, parity)
     say(f"line {args.which}, zero {zero}, extra {extra}: {len(names)} variables, {len(gens)} generators, degree {D}, "
         f"parity {parity}: {len(cols)} columns, {len(rows)} rows; max |coefficient| "
         f"{max(abs(c) for g in gens for c in g.values()).bit_length()} bits")
     # pivot columns
-    if args.lm:
+    if args.lm and Path(args.lm).exists():
         lms = [tuple(map(int, ln.split(","))) for ln in Path(args.lm).read_text().split()]
     else:
         lms = leading_monomials(args.which, names, w, gens, D, P, args.timeout, args.mem)
+        if args.lm:
+            Path(args.lm).write_text("\n".join(",".join(map(str, e)) for e in lms) + "\n")
+            say(f"leading monomials written to {args.lm}")
+    if args.lm_only:
+        return
     C = nonstandard(w, odd, D, parity, lms)
     cidx = {m: i for i, m in enumerate(C)}
     say(f"{len(lms)} leading monomials mod {P}; dim of the graded piece mod p = {len(C)} (pivot columns)")
-    if Tp not in cidx:
-        say("RESULT: the target is a standard monomial mod p: it is not in the ideal mod p; no certificate")
+    if any(m not in cidx for m in Tp):
+        say("RESULT: the target has a standard monomial mod p: it is not in the ideal mod p; no certificate")
         sys.exit(3)
     r = len(C)
-    # independent rows: row reduction of the transpose of A[:, C] mod p
-    M = flint.nmod_mat(r, len(rows), P)
-    for i in range(len(rows)):
-        for m, c in row(i):
-            j = cidx.get(m)
-            if j is not None:
-                M[j, i] = c % P
-    say("matrix mod p filled")
-    E, rank = M.rref()
-    del M
-    say(f"rank mod p of the rows on the pivot columns: {rank}")
-    if rank != r:
-        say("RESULT: the rows do not have the rank of the graded piece mod p (wrong leading monomials?); no certificate")
-        sys.exit(3)
-    R, j = [], 0
-    for i in range(r):
-        while int(E[i, j]) == 0:
+
+    def exact_check(R, den, nums):
+        """sum_i nums_i row_{R_i} == den e_T on ALL columns, in Python integers."""
+        acc = {}
+        for a, i in enumerate(R):
+            x = nums[a]
+            if x:
+                for m, c in row(i):
+                    acc[m] = acc.get(m, 0) + x * c
+        return den != 0 and {m: v for m, v in acc.items() if v} == {m: den * c for m, c in Tp.items()}
+
+    if args.solver == "abcd":
+        R, den, nums = solve_abcd(names, rows, row, C, cidx, Tp, P, args.threads, args.work or (args.out + ".work"), say,
+                                  args.batch, exact_check)
+        ok = True                                  # solve_abcd returns only after exact_check has passed
+    else:
+        # independent rows: row reduction of the transpose of A[:, C] mod p
+        M = flint.nmod_mat(r, len(rows), P)
+        for i in range(len(rows)):
+            for m, c in row(i):
+                j = cidx.get(m)
+                if j is not None:
+                    M[j, i] = c % P
+        say("matrix mod p filled")
+        E, rank = M.rref()
+        del M
+        say(f"rank mod p of the rows on the pivot columns: {rank}")
+        if rank != r:
+            say("RESULT: the rows do not have the rank of the graded piece mod p (wrong leading monomials?); no certificate")
+            sys.exit(3)
+        R, j = [], 0
+        for i in range(r):
+            while int(E[i, j]) == 0:
+                j += 1
+            R.append(j)
             j += 1
-        R.append(j)
-        j += 1
-    del E
-    # the square system over Q
-    A = flint.fmpz_mat(r, r)
-    for a, i in enumerate(R):
-        for m, c in row(i):
-            j = cidx.get(m)
-            if j is not None:
-                A[j, a] = c                      # transposed: columns of A are the chosen rows
-    b = flint.fmpz_mat(r, 1)
-    b[cidx[Tp], 0] = 1
-    say(f"square system {r} x {r} built; solving over Q (Dixon)")
-    y = A.solve(b)
-    del A
-    say("solved")
-    nums, den = [], 1
-    ys = [y[a, 0] for a in range(r)]
-    for q in ys:
-        den = lcm(den, int(q.q))
-    for q in ys:
-        nums.append(int(q.p) * (den // int(q.q)))
-    del y, ys
+        del E
+        # the square system over Q
+        A = flint.fmpz_mat(r, r)
+        for a, i in enumerate(R):
+            for m, c in row(i):
+                j = cidx.get(m)
+                if j is not None:
+                    A[j, a] = c                      # transposed: columns of A are the chosen rows
+        b = flint.fmpz_mat(r, 1)
+        for m, c in Tp.items():
+            b[cidx[m], 0] = c
+        say(f"square system {r} x {r} built; solving over Q (Dixon)")
+        y = A.solve(b)
+        del A
+        say("solved")
+        nums, den = [], 1
+        ys = [y[a, 0] for a in range(r)]
+        for q in ys:
+            den = lcm(den, int(q.q))
+        for q in ys:
+            nums.append(int(q.p) * (den // int(q.q)))
+        del y, ys
+        ok = exact_check(R, den, nums)
     say(f"denominator {den.bit_length()} bits, largest numerator {max(abs(x) for x in nums).bit_length()} bits, "
         f"{sum(1 for x in nums if x)} non-zero cofactor coefficients")
-    # exact check on all columns
-    acc = {}
-    for a, i in enumerate(R):
-        x = nums[a]
-        if x:
-            for m, c in row(i):
-                acc[m] = acc.get(m, 0) + x * c
-    bad = [m for m, v in acc.items() if v and not (m == Tp and v == den)]
-    ok = not bad and acc.get(Tp, 0) == den and den != 0
     say(f"exact check on all {len(cols)} columns: {'PASSED' if ok else 'FAILED'}")
     if not ok:
         say("RESULT: no certificate (the exact check failed)")
