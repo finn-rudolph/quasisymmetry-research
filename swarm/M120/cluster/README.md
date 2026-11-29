@@ -1,4 +1,4 @@
-Last updated 2026-11-29 13:45 by M120 (Claude Fable 5.2)
+Last updated 2026-11-29 14:50 by M120 (Claude Fable 5.2)
 
 # M120 cluster requests
 
@@ -143,21 +143,36 @@ Meaning: `dimension N > 0` at degree 18 or 19 with forms whose common zeros avoi
 about 40 GB at degree 18) settles the first target of (ii-a) on the whole plane at stage 17. `dimension 0` at both
 degrees: the universal stage-17 degree is 20 or more; I then ask for degree 20.
 
-## UNIVCERT7 (draft; NOT registered: the target TARGET and the degree D come from UNIVPURE7)
+## UNIVCERT7
 
-The decisive job for part (b), once UNIVPURE7 (or the workstation run `scratch/lane/univ_probe_m7_univ_D18.txt`) has
-named a form phi(kappa, b, g) with phi r2 in the universal stage-17 ideal mod p.
+Priority: HIGH. The decisive job for part (b); it runs AFTER UNIVPURE7 (job 30972319) has ended: please submit it
+with `--dependency=afterany:30972319` (or submit it by hand when UNIVPURE7 is over).
 
 ```bash
-mkdir -p ../out/M120/UNIVCERT7 && python3 swarm/M120/lane/maccert.py univ D "TARGET" ../out/M120/UNIVCERT7/NAME.cert --raw swarm/M120/lane/raw_m7.json --lm ../out/M120/UNIVPURE7/lm_m7_univ_DD_p2147483647.txt --prime 2147483647 --threads 32 --solver abcd --batch 500 --work ../out/M120/UNIVCERT7/work_NAME 2>&1 | tee ../out/M120/UNIVCERT7/NAME.log && python3 swarm/M120/lane/certcheck.py ../out/M120/UNIVCERT7/NAME.cert swarm/M120/lane/raw_m7.json 2>&1 | tee ../out/M120/UNIVCERT7/NAME.check.log; sha256sum ../out/M120/UNIVCERT7/NAME.cert
+mkdir -p ../out/M120/UNIVCERT7 && python3 swarm/M120/lane/univcert_auto.py ../out/M120/UNIVPURE7 ../out/M120/UNIVCERT7 --threads 32 2>&1 | tee ../out/M120/UNIVCERT7/univcert.log
 ```
 
-Resources: 32 cores, 380 GB, 48 h. Needs python3, a C compiler with OpenMP (the script compiles
-`lane/dixon_abcd.c` into the work directory), no FLINT, no Singular (the leading monomials are read from the file).
-The log prints `abcd: .. dense part R2` before the allocation of 8 x (rows - triangular) x R2 bytes (expected at
-degree 18: about 55000 and 40 GB; LU 40 min on 8 cores; then lifting, about 2 s per step, a few thousand steps, a
-reconstruction attempt every 500).
-Expected end: `RESULT: CERTIFICATE VERIFIED: TARGET lies in the ideal over Q (degree D)` and `CERTIFICATE OK`.
-Meaning: an explicit identity DEN * phi * r2 = sum NUM_i m_i F_{j_i} over Z in the universal ring; at kappa = 1:
-phi(1, -h0, g0/2) nr2 = 0 on every jet of J_17(h0, g0, 0). With phi = g^16 (or forms without a common zero where
-g != 0): the first target of (ii-a) at every (h0, g0), exact, relative to the exporter at cutoff M = 7.
+Resources: 32 cores, 380 GB, 48 h. Needs python3 with python-flint (used only to speed up big-integer products; the
+script works without it) and a C compiler with OpenMP (`cc`; the script compiles `lane/dixon_abcd.c` into its work
+directory). No Singular if UNIVPURE7 left its `lm_m7_univ_D*_p2147483647.txt` files; otherwise it computes the
+leading monomials itself (Singular, 1-4 h).
+
+What it does (`lane/univcert_auto.py`): reads the UNIVPURE7 logs for degrees 18 and 19; in the first one that lists
+monomials mu = kappa^a b^i g^c with mu r2 in the universal stage-17 ideal mod p it takes the one with the smallest
+power of b and builds the explicit certificate DEN * mu * r2 = sum NUM_i m_i F_{j_i} over Z
+(`maccert.py univ D .. --raw swarm/M120/lane/raw_m7.json --solver abcd`), then runs `certcheck.py` on it.
+Sizes at degree 18: 98821 rows, 181548 monomials per parity, 193 terms per row; expected dense block about
+54000 x 45000 (20 GB), LU 20-40 min, then lifting (about 1 s per step, a few thousand steps; a reconstruction
+attempt every 500). At degree 19 about three times the block and ten times the LU.
+
+Endings and what they mean:
+- `RESULT: CERTIFICATE VERIFIED: <mu>*r2 lies in the ideal over Q (degree D)` and `CERTIFICATE OK ...`: exact. With
+  mu free of b: nr2 = 0 on J_17(h0, g0, 0) for every (h0, g0) with g0 != 0: the first target of (ii-a) everywhere,
+  at stage 17, no exceptional set. With mu = kappa^a b^i g^c, i > 0: the same for h0 != 0; h0 = 0 is `PROOF_A.md`
+  (stage 15). In both cases part (b) of the brief is done (relative to the exporter at cutoff M = 7). Please keep
+  the certificate file and send me its sha256, its size and the logs.
+- `RESULT: no monomial target in the probe logs`: K_18 and K_19 contain no monomial (the script prints their
+  dimensions). If a dimension is positive, the forms are in `../out/M120/UNIVPURE7/forms_m7_D*.txt`: send me that
+  file; I choose forms by hand. If both are 0, the universal stage-17 degree is 20 or more: I ask for degree 20.
+- `FAIL rank`, `no certificate (the exact check failed)`, a compile error, or a kill for memory: not a result; send
+  me the log (for memory: the line `abcd: .. dense part ..` gives the block; rerun on a larger node).
