@@ -14,7 +14,7 @@ commit 7f3423a (named at the top of R13's `LANES.md`). Lessons go to `rounds/R13
 ## Waiting for the user
 
 1. The astra-AX result (M112, `swarm/M112/REVIEW.md`; its rerun M112/AXREPRO passed): new, exact (ii-a) first target
-   at L = 15 off an implicit exceptional set. Into the graph at R12's close?
+   at L = 15 off an implicit exceptional set. Into the graph at R13's close?
 2. Candidate lane: make the exceptional set explicit, then settle h0 = 0 (closes the (ii-a) first target at finite
    stages; Theorem 1's container form unconditional).
 3. The (AX_p) experiment (`~/Code/astra-AXp/PROOF.md`, unchecked): a short check, or resume its thread on (i), (ii-a)?
