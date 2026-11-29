@@ -231,3 +231,19 @@ under an hour.
 Expected last line: `RESULT: 47 of 47 selected equations are identical to those of raw_m7.json (ALL)`. Meaning: two
 independent programs (Singular / python-flint) give the same stage-17 polynomials, and the selected coefficients do
 not involve the unknowns of level > 7. Any other count: send me the log (it names the groups that differ).
+
+## UNIVCERT7B
+
+Priority: HIGH if UNIVCERT7 ends with `no monomial target` (likely: on the workstation the universal stage-17
+slices are still empty at degree 17, which points to degree 20). It runs AFTER UNIVPURE7B: please submit it with
+`--dependency=afterany:<job of UNIVPURE7B>`; cancel it if UNIVCERT7 verifies a certificate.
+
+```bash
+mkdir -p ../out/M120/UNIVCERT7B && python3 swarm/M120/lane/univcert_auto.py ../out/M120/UNIVPURE7B ../out/M120/UNIVCERT7B --degrees 20 --threads 32 2>&1 | tee ../out/M120/UNIVCERT7B/univcert.log
+```
+
+Resources: 32 cores, 760 GB if a node has it (else 380 GB), 48 h.
+The same as UNIVCERT7 at degree 20. Sizes: about 460000 monomials per parity; the dense block is printed by the
+log line `abcd: .. dense part ..` before its allocation (estimate 130000 x 120000 x 8 bytes = 125 GB; LU 2-7 h on
+32 cores; lifting 5-10 s per step, some 10^4 steps: it may need most of the 48 h). Endings and meanings as for
+UNIVCERT7. If it is stopped by the time limit during the lifting, tell me the last `abcd: N lifting steps` line.
