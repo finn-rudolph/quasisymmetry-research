@@ -19,6 +19,15 @@
 - Lanes live in `swarm/<ID>/`. File map: `INDEX.md`.
 - One home per fact: point to sources instead of restating them.
 
+## Current big open questions
+
+The main open questions on the way to the goal, each a finite-stage statement about jets at a crossing on the
+symmetry line:
+
+- (AX) [71997388]: vacuum, a crossing with W != 0; open: part (i) and the first target of part (ii-a);
+- (AX0) [67940337]: vacuum, a crossing where W has a simple zero on the line; open: part (i) over Q;
+- (AX_p) [5120c321]: with pressure, on the elliptic region with p0 != 0; open: parts (i), (ii-a), (ii-b).
+
 ## Git
 
 - Never commit cluster user names, cluster home paths or e-mail addresses. Strip them from logs first.
@@ -82,12 +91,3 @@ scope) goes into the round's `LESSONS.md`: append-only, a few lines with a point
 - Waiting: give every wait loop a timeout and stop it when the process has ended. Claude agents wait in the
   foreground (Bash `timeout` up to 600000; a loop inside `timeout 590 bash -c '...'`), and never end a turn while
   their runs are going.
-
-## Current big open questions
-
-The main open questions on the way to the goal, each a finite-stage statement about jets at a crossing on the
-symmetry line:
-
-- (AX) [71997388]: vacuum, a crossing with W != 0; open: part (i) and the first target of part (ii-a);
-- (AX0) [67940337]: vacuum, a crossing where W has a simple zero on the line; open: part (i) over Q;
-- (AX_p) [5120c321]: with pressure, on the elliptic region with p0 != 0; open: parts (i), (ii-a), (ii-b).
