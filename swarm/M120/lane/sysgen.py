@@ -1,7 +1,8 @@
 """M120: build and cache the stage-15 (ii-a) systems of the astra-AX exporter (swarm/M112/astra/verify.py, sha256 pinned).
 
 raw29(): the 29 selected coefficients at a = 0 (s0 = 0), b and g symbolic, as {group: [str]} and the variable names.
-Cached in swarm/M120/scratch/lane/raw29.json (regenerable; about 60 s).
+Cached in swarm/M120/scratch/lane/raw29.json (regenerable; about 60 s); a copy is committed as
+lane/raw29.json (sha256 RAW29_SHA256), used when the cache is absent, so that no Singular is needed.
 
 Usage: swarm/sw run M120 swarm/M120/lane/sysgen.py
 """
@@ -24,11 +25,18 @@ for name, h in PINS.items():
 sys.path.insert(0, str(ASTRA))
 import verify  # noqa: E402
 
+RAW29_SHA256 = "48762baaeebabbfb2e789bfb78b744cdeae77309c32645f7d52f8bb7cf2f6487"
+
 
 def raw29(fixed=None, tag="raw29"):
     """The 29 selected equations (strings), grouped; fixed: dict of substitutions (a = 0 always)."""
     SCR.mkdir(parents=True, exist_ok=True)
     cache = SCR / f"{tag}.json"
+    pinned = Path(__file__).resolve().parent / "raw29.json"      # the exporter's output, committed (RAW29_SHA256)
+    if tag == "raw29" and not fixed and not cache.exists() and pinned.exists():
+        if hashlib.sha256(pinned.read_bytes()).hexdigest() != RAW29_SHA256:
+            print("sha256 mismatch for lane/raw29.json"); sys.exit(3)
+        cache = pinned
     if cache.exists():
         d = json.loads(cache.read_text())
         return {int(k): v for k, v in d["groups"].items()}, d["names"]

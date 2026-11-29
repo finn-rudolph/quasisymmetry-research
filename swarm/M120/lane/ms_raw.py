@@ -28,6 +28,7 @@ ap.add_argument("--threads", type=int, default=8)
 ap.add_argument("--primes", default="65521,65519")
 ap.add_argument("--mem", type=float, default=5.0)
 ap.add_argument("--tag", default=None)
+ap.add_argument("--maxgroup", type=int, default=6)
 args = ap.parse_args()
 
 names0, w0, polys0 = hom.homog29()
@@ -43,7 +44,7 @@ names = [n for n in names0 if n not in gone]
 wmap = dict(zip(names0, w0))
 pos = {n: i for i, n in enumerate(names)}
 polys = []
-for d, f in polys0:
+for d, f in [x for x in polys0 if x[0] <= args.maxgroup]:
     h = {}
     for m, c in f.items():
         e = [0] * len(names)
@@ -74,7 +75,7 @@ def unit(v, power=1):
 
 
 guards = [unit(v) for v in args.guards.split(",") if v]
-tag = args.tag or ("raw_" + (args.fix + "_" + args.sub).replace("=", "").replace(",", "_").replace("*", "x").replace("/", "o")
+tag = args.tag or (f"rawM{args.maxgroup}_" + (args.fix + "_" + args.sub).replace("=", "").replace(",", "_").replace("*", "x").replace("/", "o")
                    + ("_K" if args.kummer else "") + ("_G" + args.guards.replace(",", "") if args.guards else ""))
 print(f"{len(polys)} polynomials, variables {names}, kummer {args.kummer}, guards {args.guards or 'none'}", flush=True)
 ok = True
