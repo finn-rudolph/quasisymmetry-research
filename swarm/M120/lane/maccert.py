@@ -435,6 +435,9 @@ def main():
         if args.lm:
             Path(args.lm).write_text("\n".join(",".join(map(str, e)) for e in lms) + "\n")
             say(f"leading monomials written to {args.lm}")
+    if any(len(e) != len(names) for e in lms):
+        say("RESULT: the leading-monomial file does not belong to this ring (wrong number of variables); no certificate")
+        sys.exit(3)
     if args.lm_only:
         return
     C = nonstandard(w, odd, D, parity, lms)
