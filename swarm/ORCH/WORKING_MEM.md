@@ -4,31 +4,30 @@ Only the current state (`rules/ORCH.md`). Current round: R13 (`rounds/R13/LANES.
 round of the new process; its aim is agreed with the user after M119. R12 was not closed: R13's close merges
 everything since commit 7f3423a (named at the top of R13's `LANES.md`). Lessons go to `rounds/R13/LESSONS.md`.
 
-## Now (28 Nov 22:55)
+## Now (29 Nov 00:00)
 
-- Running: the R13 strategy agent (Opus xhigh, Agent tool, background, not a lane; agent ID in
-  `swarm/.state/STRAT13.agent`): writes `rounds/R13/STRATEGY.md` on X58's proposed lanes and M120; does not commit.
-- Running: M120's brief writer (Opus xhigh, background, cores 0-7; agent ID in `swarm/.state/M120-brief.agent`):
-  writes `swarm/M120/BRIEF.md` (now a placeholder) and `BRIEF_NOTES.md`; does not commit. Read critically, show the
-  user; launch only on the user's go.
-- M119 ended 28 Nov 22:52 (`swarm/M119/REVIEW.md`): the experiment is sound; its (i) at stage 10
-  is [fc3ae9bc]; modestly new: four exact stage-10 points (one on h0 = 0), an explicit surface containing Z with a
-  one-rank test, planes v = 0 and s0 = -2h0, J_8 nonempty everywhere; proposed graph text in its REVIEW.md.
-- Done: M112/AXREPRO check (29caeb2): verdicts 4-7 ACCEPTED, relative to the experiment's single exporter (addendum
-  in `swarm/M112/REVIEW.md`). M112 enters R13's graph merge.
-- Cluster checkout cleaned 28 Nov (R13 `JOBS.md` NOTE row, lesson in R13 `LESSONS.md`); `HOWTO.md` checks it is clean
-  before every submission.
-- Next free IDs: M121, X59, S2 (M120 reserved for the proposed lane).
-- Cluster: nothing queued or running (28 Nov 22:48); reachable again.
+- Running: nothing. Done tonight: M112/AXREPRO check (29caeb2, ACCEPTED, relative to one exporter); M119 (ad36c71,
+  the user's ultra experiment: sound; (i) at stage 10 known; modestly new: exact points, explicit surface containing
+  Z, planes, J_8 nonempty); `rounds/R13/STRATEGY.md` (8646af4); M120's brief (`swarm/M120/BRIEF.md`, `BRIEF_NOTES.md`).
+- Strategy in short: (ii-a) first, then (i), by recording the pivots of the elimination over Z[params] (low degree,
+  so explicit curve lists), never minors; drop one-prime and modular-lift routes; park X58's lanes.
+- Memory: one 9 GB cap for all agents' runs (`swarm.slice`, the RAM less 6 GB; lesson in R13 `LESSONS.md`). Give
+  concurrent agents shares that sum to at most 9 GB.
+- Cluster checkout cleaned 28 Nov (R13 `JOBS.md` NOTE row); `HOWTO.md` checks it before every submission.
+- Next free IDs: M121, X59, S2 (M120 reserved).
+- Cluster: nothing queued or running (28 Nov 22:48).
 - Watcher: stopped since 28 Nov (reaped when memory ran low); restart only when the user says so. Its patterns:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig'`.
 
 ## Waiting for the user
 
-1. The round's aim, and the candidate lane (R13 `LANES.md`, Next lanes): make M112's exceptional set explicit, then
-   settle h0 = 0; M119's dual-functional bound and zero-h route as tools; a second exporter at stage 15 (M112's
-   single-exporter caveat). Proposed: M120, Fable xhigh, in the repository, cores 0-7, about 6 GB, 10 h (or X59).
-2. Later: X58's four proposed lanes (`swarm/X58/strategy.md`); the user said wait. Exact Q-models as tool facts.
+1. Launch M120 (Fable xhigh, in the repository, cores 0-7, 10 h; memory 5 GB if X59 runs beside it, else 6 GB). Its
+   part (c), the second exporter, is dropped from the brief if X59 runs.
+2. X59 (STRATEGY.md): an independent Codex lane on (ii-a) at every real (h0, g0) from `statements/AX.md`, none of
+   M112's code; cores 8-11, about 4 GB, 4-6 h; needs a brief writer (`rules/BRIEF_INDEPENDENT.md`) and the user's
+   choice of known results to include.
+3. No (i) lane until M120 has its curve list (STRATEGY.md), unless the user wants two proof lanes.
+4. Later: X58's four lanes (parked; STRATEGY.md says none serves (i) or (ii-a) directly); exact Q-models as tool facts.
 
 ## For R13's close
 
