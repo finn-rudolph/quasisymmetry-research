@@ -1,0 +1,40 @@
+cluster_out.py copy of job 30650914 (request M88/I95SING), 11-28 21:01 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30650914|M88-i95sing-ctl9wp-65519|mit_preemptable|FAILED|3:0|1-21:51:33|2-00:00:00|2026-11-26T20:20:51|2026-11-28T18:12:24|0|node1380|2|32G||~/orcd/scratch/orch/mhd|~/orcd/scratch/orch/mhd/../out/M88/I95S_ctl9wp_65519/sing.slurm.out
+30650914.batch|batch||FAILED|3:0|1-21:51:33||2026-11-26T20:20:51|2026-11-28T18:12:24||node1380|2||4331140K||
+30650914.extern|extern||COMPLETED|0:0|1-21:51:33||2026-11-26T20:20:51|2026-11-28T18:12:24||node1380|2||||
+
+== Slurm log sing.slurm.out (2877 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd/../out/M88/I95S_ctl9wp_65519/sing.slurm.out
+host node1380 job 30650914 restart 0 start 2026-11-26T20:20:54-05:00 checkout f742730d+dirty: bash swarm/M88/review/i95_gen.sh 65519 ../out/M88/I95S_ctl9wp_65519 && python swarm/M88/review/i95_sing.py ../out/M88/I95S_ctl9wp_65519/ctl9wp_65519.sing 165000
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+EXPORTED L=11 (0,sym,sym): 85 conditions, 30 variables, 42.0s -> raw_L11_0ss.json.tmp
+raw sha256 f33e0798ffd46da696488cc85be974f128c2c7dcc7c5d2c4bbbd090fa0a6617d
+core: 70 polys in ['s1v', 's2v', 'nr2', 'nr3', 'nr4', 'nr5', 'nr6', 'nr7', 'ni2', 'ni3', 'ni4', 'ni5', 'ni6', 'ni7'] + ['t', 'u']; ... guards ['u', 't']; pivots [('a2v', 5), ('a3v', 6), ('a4v', 7), ('s3v', 9), ('a5v', 9), ('s4v', 9), ('a6v', 10), ('s5v', 10), ('a7v', 10), ('s6v', 10), ('a8v', 11), ('s7v', 11)] (12.0s)
+core: 24 polys in ['s1v', 's2v', 'nr2', 'nr3', 'nr4', 'nr5', 'ni2', 'ni3', 'ni4', 'ni5'] + ['t', 'u']; ... guards ['u', 't']; pivots [('a2v', 5), ('a3v', 6), ('a4v', 7), ('s3v', 9), ('a5v', 9), ('s4v', 9), ('a6v', 9), ('s5v', 9)] (2.5s)
+input h0p_wlev_65519.ms: 70 polys, tdeg max 26, 269936 terms, 7.4 MB (7.6s)
+core core_h0_65519.pkl: 70 polys -> 70 non-zero on the line g0 = 44669 + 3566 T, s0 = 34119 + 19859 T (p 65519)
+wrote l11w_65519.ms
+core core_h0_65519.pkl: 70 polys -> 70 non-zero on the line g0 = 44669 + 3566 T, s0 = 34119 + 19859 T (p 65519)
+wrote l11wp_65519.sing order wp(1,3,5,2,4,6,8,10,12,3,5,7,9,11,13,1) rows 71
+core core9_h0_65519.pkl: 24 polys -> 24 non-zero on the line g0 = 44669 + 3566 T, s0 = 34119 + 19859 T (p 65519)
+wrote ctl9_65519.ms
+core core9_h0_65519.pkl: 24 polys -> 24 non-zero on the line g0 = 44669 + 3566 T, s0 = 34119 + 19859 T (p 65519)
+wrote ctl9wp_65519.sing order wp(1,3,5,2,4,6,8,3,5,7,9,1) rows 25
+core core9_h0_65519.pkl: 24 polys -> 24 non-zero on the line g0 = 0 + 1 T, s0 = 34119 + 0 T (p 65519)
+wrote ctl9g_65519.ms
+4 files: 0 with errors, 4 with warnings only, 0 clean
+    warning  duplicate-polynomial     4 files
+03f243130bfa99b7a80205cbd4cbe6e568b4f737aa01ffddcbb3ca8d3c932762  h0p_wlev_65519.ms
+b740d68096bc040e1aeab9c2f5358bcadc47dd33f11c69fbed5782aa46076942  l11w_65519.ms
+c58b1ba2e48043dceec013bf8a8d0fbb8081241e4ff8b47626b648842af13c87  ctl9_65519.ms
+309149f407c33e5aa56f6357ea5732dbfbc8e15f08ee3c9b56a67fcd9f5a37a6  l11wp_65519.sing
+293c6ccaed13d745e5ce7bc5cf5e89425c07772eb1690d246e075a3952474556  ctl9wp_65519.sing
+32fcf88f6631253f27fe7a9efb541e1276412e3e447f9ae4c9dc2f05edab90fc  ctl9g_65519.ms
+input hashes as tested on the workstation (plane, line, two controls, two Singular scripts): OK
+script ctl9wp_65519.sing sha256 293c6ccaed13d745e5ce7bc5cf5e89425c07772eb1690d246e075a3952474556
+FAILED (timeout after 165000 s (killed)); script sha256 a04f917cc1fb5008; Singular 4.4.1 ~/.conda/envs/qs/bin/Singular; 165000.1 s; peak 4.06 GB
+raw values {} errors () ()
+rc=3 end 2026-11-28T18:12:24-05:00
+

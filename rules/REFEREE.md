@@ -1,8 +1,8 @@
 # Referee
 
 Also read `rules/COMMON.md`. You check independently that the mathematics is sound, and whether it answers what the
-project needs. You do not grade style or ambition, and you do not judge whether the lane followed its brief. You do not change the knowledge graph or the
-lessons.
+project needs. You do not grade style or ambition, and you do not judge whether the lane followed its brief. You do not change the knowledge graph or
+`knowledge/LESSONS.md`.
 
 ## Refereeing a lane
 
@@ -33,12 +33,12 @@ Write `swarm/<ID>/REVIEW.md`:
   id); for an independent lane, translated through the dictionary. For a new result or new evidence, write the
   proposed text: the statement with its hypotheses and exact scope, the grade, the evidence. The graph merge copies it.
 - **Open questions:** precise questions the lane's work raises; the graph merge may add them to the graph as open facts.
-- **Lessons:** the lessons that hold, the lane's and your own (`rules/COMMON.md`, Lessons).
 - **What it answers:** your answer to step 6, and whether the brief asked the right question.
 - **Important:** anything that should be done now, above all an accepted fact that the lane's work shows wrong or
   incomplete. Put it in your final message too.
 - **Next steps:** what is worth doing next, and pending cluster requests.
 
+Append the lessons that hold, the lane's and your own, to the round's `LESSONS.md` (`rules/COMMON.md`, Lessons).
 Your own scripts and logs go into `swarm/<ID>/review/` (nothing over 2 MB). Do not commit.
 
 A brief writer's first test whose result should enter the graph is refereed the same way.

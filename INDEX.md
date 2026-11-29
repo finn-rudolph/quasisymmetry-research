@@ -23,6 +23,7 @@ Research project: an exact quasisymmetric MHD equilibrium, or a proof that none 
 | `statements/` | clean, self-contained statements of open questions, each with a dictionary to the graph (`README.md`) | brief writers, referees |
 | `rounds/<round>/LANES.md` | the round's lanes and next lanes; the last merge commit at the top (from R13) | everyone |
 | `rounds/<round>/JOBS.md` | cluster requests and jobs of the round; stripped logs cited as evidence in `rounds/<round>/cluster_out/<lane>_<request>/` | lanes, orchestrator |
+| `rounds/<round>/LESSONS.md` | the round's lessons, append-only (from R13); merged into `knowledge/LESSONS.md` at the round's close | referees, orchestrator |
 | `rounds/<round>/RESULTS.md` | the round's refereed record, "what we understand now" (from R8; review in `RESULTS_REVIEW.md`) | everyone |
 | `knowledge/LESSONS.md` | the lessons that would change a future decision, one or two lines each with scope and pointer; rewrite-only, at most about 1,500 words; the old knowledge base is in commit 1c3e235 | everyone |
 | `swarm/ORCH/WORKING_MEM.md` | the orchestrator's current state | orchestrator |
@@ -51,7 +52,7 @@ Research project: an exact quasisymmetric MHD equilibrium, or a proof that none 
   per lane, cluster addenda), `referee_checks/` (scripts of those referees), `vacuum_U_background.md`,
   `guide_factcheck.md`. The checkpointing msolve driver is M84's: `swarm/M84/cluster/msolve_ckpt.sbatch`
   (`rules/CLUSTER.md`, Submitting).
-- `rounds/template/`: templates for a new round's `LANES.md` and `JOBS.md` (`swarm/ORCH/open_round.sh`).
+- `rounds/template/`: templates for a new round's `LANES.md`, `JOBS.md` and `LESSONS.md` (`swarm/ORCH/open_round.sh`).
 - `rounds/R12/`: round 12 (current; the last round with `IDEAS.md` and `BULLETIN.md`): `LANES.md`, `IDEAS.md`,
   `BULLETIN.md`, `JOBS.md`.
 - `rounds/R11/`: round 11 (closed): `LANES.md`, `IDEAS.md` (with the entries carried over from round 10),

@@ -1,11 +1,9 @@
 # Round close: the lessons
 
 You rewrite `knowledge/LESSONS.md` after round R<n> of the quasisymmetry swarm (`~/Code/mhd`, branch `swarm`). Read
-`rules/COMMON.md` and `knowledge/LESSONS.md`. Cores <a-b>. The last merge was commit <last merge commit>.
+`rules/COMMON.md` and `knowledge/LESSONS.md`. Cores <a-b>.
 
-Input: the Lessons sections of every review that changed since then
-(`git diff --name-only <last merge commit> -- 'swarm/*/REVIEW.md'`), and the lessons the orchestrator noted in
-`swarm/ORCH/WORKING_MEM.md`.
+Input: `rounds/R<n>/LESSONS.md`, appended to during the round by referees and the orchestrator; nothing else.
 
 Rewrite the file; do not append:
 - a lesson that corrects or refines a line replaces it;

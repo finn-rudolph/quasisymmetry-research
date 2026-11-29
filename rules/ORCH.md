@@ -82,8 +82,8 @@ uses it.
 ## A round's life
 
 - A round ends at a merge point. You or the user propose it; you agree on it. No schedule.
-- During a round, results and lessons stand in the lanes' files and their reviews. The graph and
-  `knowledge/LESSONS.md` change only at the round's close.
+- During a round, results stand in the lanes' files and their reviews, lessons in the round's `LESSONS.md`
+  (append-only). The graph and `knowledge/LESSONS.md` change only at the round's close.
 - Closing, with the prompts in `rules/close/` (Opus, fresh context):
   1. the graph merge (`GRAPH_MERGE.md`), the lessons rewrite (`LESSONS_REWRITE.md`) and the record (`RECORD.md`),
      three agents side by side;
@@ -102,7 +102,7 @@ uses it.
 - `LANES.md`: about 20 words and a pointer per lane. `JOBS.md`: the cluster jobs.
 - Check every diff's scope, not its content: the agent touched only what its role allows, no secrets, and
   `swarm/sw facts check` passes before every commit that touches the graph. The record's referee checks the content.
-- After a repeated failure of a method, tool or process, note a lesson in `WORKING_MEM.md` for the lessons rewrite if it would
+- After a repeated failure of a method, tool or process, append a lesson to the round's `LESSONS.md` if it would
   change a future decision.
 - `WORKING_MEM.md` holds only the current state and is rewritten at every change. Your memory outside the
   repository points to `INDEX.md` and `WORKING_MEM.md`.

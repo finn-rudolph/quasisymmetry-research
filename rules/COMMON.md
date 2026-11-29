@@ -14,7 +14,8 @@
   `swarm/sw facts show <id>` for detail). Use it when you need it; nothing in it is required reading.
 - Lessons about methods and tools: `knowledge/LESSONS.md`.
 - Clean, self-contained statements of open questions: `statements/`.
-- The current round is named in `rounds/CURRENT`; its directory holds `LANES.md` and `JOBS.md`.
+- The current round is named in `rounds/CURRENT`; its directory holds `LANES.md`, `JOBS.md` and
+  `LESSONS.md`.
 - Lanes live in `swarm/<ID>/`. File map: `INDEX.md`.
 - One home per fact: point to sources instead of restating them.
 
@@ -61,8 +62,11 @@ not only a second solver of the same system.
 
 ## Lessons
 
-A lesson that would change a future decision goes into your `result.md` or your review, naming the line of
-`knowledge/LESSONS.md` it corrects, if any. At a round's close an agent rewrites `LESSONS.md` from them.
+A lesson that would change a future decision (a tool pitfall, a method that worked or failed and why, with its
+scope) goes into the round's `LESSONS.md`: append-only, a few lines with a pointer, naming the line of
+`knowledge/LESSONS.md` it corrects, if any. Referees and the orchestrator append to it; lanes write their lessons into
+`result.md`, and the referee appends those that hold. At the round's close an agent merges the round's file into
+`knowledge/LESSONS.md`.
 
 ## Running code on the workstation
 
