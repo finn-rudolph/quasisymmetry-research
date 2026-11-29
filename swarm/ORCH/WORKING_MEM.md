@@ -8,10 +8,6 @@ everything since commit 7f3423a (named at the top of R13's `LANES.md`). Lessons 
 
 - Running: M120 (Fable xhigh, Agent tool, background, cores 0-7, 6 GB; 29 Nov 07:20 to 17:20; continued by a fresh agent from
   10:10 after an accidental stop; agent ID in `swarm/.state/M120.agent`): (ii-a) at every real (h0, g0), including its part (c), the second exporter (no X59: the user, 29 Nov).
-- Running: the lessons-homes agent (Opus xhigh, background, read-only; agent ID in `swarm/.state/LESSONS-homes.agent`):
-  proposes where each lesson of `knowledge/LESSONS.md` and R13 `LESSONS.md` should live (tool docs, the graph fact
-  of its open question, rules or HOWTO, or nowhere). The user doubts that `knowledge/LESSONS.md` is read at decision
-  time; no K numbers any more; the rewrite agent was stopped before it changed anything. Show the user the proposal.
 - Done 28 Nov: M112/AXREPRO check (29caeb2, ACCEPTED, relative to one exporter); M119 (ad36c71,
   the user's ultra experiment: sound; (i) at stage 10 known; modestly new: exact points, explicit surface containing
   Z, planes, J_8 nonempty); `rounds/R13/STRATEGY.md` (8646af4); M120's brief (`swarm/M120/BRIEF.md`, `BRIEF_NOTES.md`).
@@ -27,6 +23,10 @@ everything since commit 7f3423a (named at the top of R13's `LANES.md`). Lessons 
 
 ## Waiting for the user
 
+0. Lessons: `rounds/R13/LESSONS_HOMES.md` (read-only agent, 29 Nov) proposes a home for each lesson; the user doubts
+   `knowledge/LESSONS.md` is read. Decide: retire it? who applies which part (tool docs and HOWTO: orchestrator;
+   graph notes: R13's graph merge; rules: the user); the close's lessons step becomes a placement step (the user's
+   `rules/close/`). No K-number sweep: one line in `knowledge/graph/README.md`, replace on touch.
 1. No (i) lane until M120 has its curve list (STRATEGY.md), unless the user wants two proof lanes.
 2. Later: X58's four lanes (parked; STRATEGY.md says none serves (i) or (ii-a) directly); exact Q-models as tool facts.
 
