@@ -1,7 +1,6 @@
 # Orchestrator: how to
 
 Commands only; the why is in `rules/ORCH.md`. The orchestrator keeps this file correct when a tool changes.
-Marked (new): scripts the new process needs and that do not exist yet.
 
 ## Agents
 
@@ -15,26 +14,31 @@ Every agent: effort xhigh unless the user chose otherwise. Before launching a la
   of the quasisymmetry swarm (`~/Code/mhd`, branch `swarm`). Read `rules/LANE.md`. Cores <a-b>." For a lane that
   edits shared code, add `isolation: "worktree"`. Write the agent's ID into `swarm/.state/<ID>.agent`.
 - **Lane in the repository, Codex:** `setsid nohup swarm/ORCH/codex_lane.sh <ID> <a-b> >/dev/null 2>&1 & disown`.
-  Logs: `swarm/.state/codex_<ID>.{log,jsonl}`, `<ID>.thread`, `<ID>.last.md`.
-- **Independent lane (new):** `swarm/ORCH/independent_lane.sh <ID> codex|claude <a-b> <memory MB> <hours>`. It
-  creates `~/Code/lanes/<ID>/` with `BRIEF.md` (from `swarm/<ID>/BRIEF.md`), `RULES.md` (from
-  `rules/INDEPENDENT_LANE.md`), empty `NOTES.md` and `INBOX.md`; starts the agent (Codex: `codex exec --search`;
-  Claude: `claude -p`) under `systemd-run --user --scope -p MemoryMax=<n>M -p MemorySwapMax=0 -p OOMPolicy=continue
-  taskset -c <a-b>`; stops it at the time limit plus 15 minutes and gives it one short turn to finish `PROOF.md`.
-  At the end, `swarm/ORCH/independent_lane.sh --collect <ID>` copies the directory into `swarm/<ID>/lane/` with
-  `SHA256SUMS.txt`.
+  Time limit: `CODEX_HOURS=<h>` (stop at the limit plus 15 minutes, then a final turn). Logs:
+  `swarm/.state/codex_<ID>.{log,jsonl}`, `<ID>.thread`, `<ID>.last.md`.
+- **Independent lane:** `swarm/ORCH/independent_lane.sh <ID> codex|claude <a-b> <memory MB> <hours>` (model and
+  effort: `LANE_MODEL`, `LANE_EFFORT`; defaults gpt-6.2-astra or fable, xhigh). It creates `~/Code/lanes/<ID>/` with
+  `BRIEF.md` (from `swarm/<ID>/BRIEF.md`, plus start time and limits), `RULES.md` (from `rules/INDEPENDENT_LANE.md`),
+  `NOTES.md` and `INBOX.md`; runs the agent (`codex --search exec`, or `claude -p` in Claude Code's sandbox) in a
+  capped systemd scope with `OOMPolicy=continue`, pinned to its cores; stops it at the limit plus 15 minutes and gives
+  it one final turn to finish `PROOF.md`. Other modes: `--message <ID> <file>`, `--stop <ID>`,
+  `--resume <ID> <file> <hours>`, `--collect <ID>` (copies the directory into `swarm/<ID>/lane/` with
+  `SHA256SUMS.txt`). Logs: `swarm/.state/indep_<ID>.*`. Codex's sandbox limits writes only: the lane could read
+  outside its directory, and only its rules tell it not to.
 - **Referee:** Agent tool, opus. Prompt: "You are the referee of lane <ID>. Read `rules/REFEREE.md`. Cores <a-b>.
   Running beside you: <IDs>." Add any decision already taken. A cluster result: the same, naming the request.
 - **Round close:** Agent tool, opus; the prompts in `rules/close/`, with the round number and cores filled in.
 
 ## Watching lanes
 
-- Status lines: `head -1 swarm/<ID>/NOTES.md` (independent lanes: `head -1 ~/Code/lanes/<ID>/NOTES.md`).
-- A message to a running lane: append it to its `INBOX.md` (the lane reads it at its next status update).
+- Status lines of all running lanes: `swarm/sw status`.
+- A message to a running lane: append it to its `INBOX.md` (independent lanes: `independent_lane.sh --message`); the
+  lane reads it at its next status update.
 - Urgent: interrupt and resume with the message. Codex: kill the `codex exec` process, then
   `codex exec resume <thread> "<message>"` (or `codex queue --thread <thread> --message ...`, delivered at the next
-  resume). Claude in the repository: SendMessage to the ID in `swarm/.state/<ID>.agent`. Claude independent:
-  `claude --resume <session> -p "<message>"`.
+  resume). Claude in the repository: SendMessage to the ID in `swarm/.state/<ID>.agent`. Independent lanes:
+  `independent_lane.sh --stop <ID>`, then `--resume <ID> <file> <hours>` (never a raw `claude --resume`, which
+  escapes the memory cap and the core pinning).
 - Resuming a paused Codex lane: rename `swarm/<ID>/result.md` to `result_<n>.md` if it exists; check
   `pgrep -f "^codex exec resume $(cat swarm/.state/<ID>.thread)"` prints nothing; then
   `CODEX_THREAD=$(cat swarm/.state/<ID>.thread) CODEX_RESUME_MSG=<file> setsid nohup swarm/ORCH/codex_lane.sh <ID>
@@ -46,7 +50,8 @@ Every agent: effort xhigh unless the user chose otherwise. Before launching a la
 
 A background Bash task, restarted after every exit:
 `WATCH_IGNORE='<patterns of old jobs>' bash swarm/ORCH/watch_cluster_local.sh` (current patterns in
-`WORKING_MEM.md`). (new) It watches `REQ` rows in `JOBS.md` instead of the bulletin. At a round's opening delete `swarm/.state/watch_*.txt` first.
+`WORKING_MEM.md`). It wakes on our jobs leaving the queue, new `REQ` rows in `JOBS.md`, and Codex or independent
+lanes ending. At a round's opening delete `swarm/.state/watch_*.txt` first.
 
 ## Cluster
 
