@@ -2,7 +2,8 @@ Last updated 2026-11-27 21:45 by the orchestrator (Claude Opus 5.5)
 
 # Round 12: lanes
 
-Status: opened 27 Nov 17:03 after round 11's close (record `rounds/R11/RESULTS.md`, refereed). The user's aim (27 Nov):
+Status: not closed (the user, 28 Nov: little happened in it); its reviews go to round 13's close. Opened 27 Nov 17:03
+after round 11's close (record `rounds/R11/RESULTS.md`, refereed). The user's aim (27 Nov):
 take a step back and see what can be done on a large scale to crack (AX) or (AX0), not forgetting the pressure case
 and general vacuum. Ideas: `IDEAS.md` (new programmes I119-I126, X57). Lanes: to be agreed with the user.
 

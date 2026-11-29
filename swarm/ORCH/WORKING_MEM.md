@@ -1,14 +1,15 @@
 # Orchestrator working memory
 
-Only the current state (`rules/ORCH.md`). The new process is live since 28 Nov. Current round: R12
-(`rounds/R12/LANES.md`); its `IDEAS.md` and `BULLETIN.md` are the last of their kind and freeze at its close. The last
-merge for R12's close is R11's close, commit 7f3423a. R13 opens with `swarm/ORCH/open_round.sh 13`.
+Only the current state (`rules/ORCH.md`). Current round: R13 (`rounds/R13/LANES.md`), opened 28 Nov 21:02, the first
+round of the new process; aim to be agreed with the user. R12 was not closed: R13's close merges everything since
+commit 7f3423a (named at the top of R13's `LANES.md`). Lessons go to `rounds/R13/LESSONS.md`.
 
 ## Now
 
-- Lanes: X43 (Codex, paused, cores 8-11) waits for X43/PLANEBOUND nr3wt; probably superseded (decision 2). No other
+- Lanes: X43 (Codex, paused, cores 8-11); its jobs all ended without answers; probably superseded (decision 2). No other
   lane runs. Next free IDs: M119, X59, S2.
-- Cluster: X43/PLANEBOUND nr3wt; the I95SING controls, then a cluster-result check on d8c90967 (`JOBS.md` NOTE rows).
+- Cluster: nothing queued or running (28 Nov 21:02). X43/PLANEBOUND nr3wt and the I95SING controls all timed out
+  without answers (`rounds/R12/JOBS.md` OUT rows).
 - Watcher: stopped since 28 Nov (reaped when memory ran low); restart only when the user says so. Its patterns:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig'`.
 
@@ -24,16 +25,6 @@ merge for R12's close is R11's close, commit 7f3423a. R13 opens with `swarm/ORCH
    (`swarm/M117/RESULTS_NOT_IN_GRAPH.md`).
 6. Later: X58's four proposed lanes (`swarm/X58/strategy.md`); exact Q-models as tool facts; the unused Stacks mirror
    in `external/` (59 MB) can be deleted.
-
-## Lessons for the next lessons rewrite
-
-- Shell heredocs with backticks: quote the delimiter (`<<'EOF'`), or the shell runs the backticked text.
-- Python edits: read the file before opening it for writing (`open(p,'w').write(f(open(p).read()))` empties it).
-- Never edit a running script in place: write a copy and `mv` it over; stop the watcher before restarting it on a
-  changed script.
-- A memory-capped systemd scope needs `-p OOMPolicy=continue`, or one child killed for memory stops the agent
-  (astra-AX, 27 Nov).
-- Codex `exec` cannot receive a message during a turn; `codex queue` delivers at the next resume (tested 28 Nov).
 
 ## Large files outside git
 

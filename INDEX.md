@@ -53,7 +53,8 @@ Research project: an exact quasisymmetric MHD equilibrium, or a proof that none 
   `guide_factcheck.md`. The checkpointing msolve driver is M84's: `swarm/M84/cluster/msolve_ckpt.sbatch`
   (`rules/CLUSTER.md`, Submitting).
 - `rounds/template/`: templates for a new round's `LANES.md`, `JOBS.md` and `LESSONS.md` (`swarm/ORCH/open_round.sh`).
-- `rounds/R12/`: round 12 (current; the last round with `IDEAS.md` and `BULLETIN.md`): `LANES.md`, `IDEAS.md`,
+- `rounds/R13/`: round 13 (current): `LANES.md`, `JOBS.md`, `LESSONS.md`.
+- `rounds/R12/`: round 12 (not closed; the last round with `IDEAS.md` and `BULLETIN.md`): `LANES.md`, `IDEAS.md`,
   `BULLETIN.md`, `JOBS.md`.
 - `rounds/R11/`: round 11 (closed): `LANES.md`, `IDEAS.md` (with the entries carried over from round 10),
   `BULLETIN.md`, `JOBS.md`, `cluster_out/` (cluster logs cited as evidence); at the close the refereed record
