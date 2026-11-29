@@ -1,0 +1,145 @@
+== stage eight: regular
+Stage 4
+Stage 5
+Stage 5 equations
+0
+basis
+0
+Stage 6
+Stage 6 equations
+0
+basis
+0
+Stage 7
+Stage 7 equations
+3
+(192*h)/(g)*a5k1
+(96*h)/(g)*a5k2
+(-96*h-48*s)/(g)*a6k2
+basis
+3
+Stage 8
+Stage 8 equations
+3
+(64*h)/(g)*a6k1
+(320*h*s)/(2*h*g+g*s)*a5k0
+(640*h+320*s)/(g)*a7k2
+basis
+6
+== exit 0 after 0 s
+== stage eight: zero-h
+Stage 4
+Stage 5
+Stage 5 equations
+0
+basis
+0
+Stage 6
+Stage 6 equations
+0
+basis
+0
+Stage 7
+Stage 7 equations
+3
+(48*g*s+96*s^2-672*tau-24)/(g)*a5k2
+(128*tau+4)/(g)*a4k1
+(-48*s)/(g)*a6k2
+basis
+3
+Stage 8
+Stage 8 equations
+3
+(-1920*tau-80)/(g)*a5k0
+(-512*tau-16)/(g)*a5k1
+(320*s)/(g)*a7k2
+basis
+6
+== exit 0 after 1 s
+== stage eight: resonant
+Stage 4
+Stage 5
+Stage 5 equations
+0
+basis
+0
+Stage 6
+Stage 6 equations
+0
+basis
+0
+Stage 7
+Stage 7 equations
+3
+(192*h)/(g)*a5k1
+(96*h)/(g)*a5k2
+(-960*h)/(g)*a5k0
+basis
+3
+Stage 8
+Stage 8 equations
+3
+(64*h)/(g)*a6k1
+(32*h)/(g)*a6k2
+(-320*h)/(g)*a6k0
+basis
+6
+== exit 0 after 0 s
+== /home/d92/Code/mhd/.venv/bin/python -B check_parameter_line.py
+59 independent kernel vectors verified. The products have degree at most 20.
+== exit 0 after 9 s
+== /home/d92/Code/mhd/.venv/bin/python -B check_zero_sample.py
+2 2*Q-3
+2 8*Q+1
+59 24*Q+1
+105 28*Q-5
+275 32*Q+1
+All five exceptional cases have the rational unit ideal.
+== exit 0 after 80 s
+== /home/d92/Code/mhd/.venv/bin/python -B check_sheet_generic.py
+Verified the point at infinity and the degree-13 quotient dimension.
+== exit 0 after 84 s
+== /home/d92/Code/mhd/.venv/bin/python -B check_sheet_diagonal.py
+The two diagonal-pencil minors have primitive gcd t^149.
+== exit 0 after 252 s
+== /home/d92/Code/mhd/.venv/bin/python -B verify_sheet_zero.py
+29 Q
+1 14*Q^2-21*Q+5
+23 8*Q+1
+30 24*Q+1
+34 16*Q+1
+61 32*Q+1
+All six exceptional conditions excluded over the rationals.
+== exit 0 after 24 s
+== Singular -q check_sphere_curvature.sing
+All three curvature coefficients verified.
+== exit 0 after 0 s
+== Singular -q check_homogeneous.sing
+12*a3
+4*b3
+(96*k*g-96*g*scale)*b5
+(480*k*g-480*g*scale)*a5
+(-480*k*g+480*g*scale)*b7
+(-10080*k*g+10080*g*scale)*a7
+Rotating dilation with scale=1, saturated by g*(k-1):
+zz[1]=2*k-1
+zz[2]=g-2*omega
+zz[3]=4*omega^2+1
+Rotating translation with scale=0, normalized k=1, saturated by g:
+exponential[1]=1
+All three polynomial identities verified.
+1
+== exit 0 after 0 s
+== Singular -q check_sheet_similarity.sing
+-6*a
+-3*k40
+4*k42
+12*k43
+(480*g)*k55
+(96*g)*k54
+(-96*g)*k53
+20*k50
+-12*k52
+Verified the stage-5 quadratic identity.
+== exit 0 after 0 s
+[incopy] exit 0, 450.4 s

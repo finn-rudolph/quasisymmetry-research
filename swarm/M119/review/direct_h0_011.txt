@@ -1,0 +1,13 @@
+== h0=0: (0,1,1), direct remainders (37 pivots, 39 polynomials in 12 unknowns), mod 32003
+RESULT unit ideal (remainders)
+
+[run_sing] /tmp/claude-1000/-home-d92-Code-mhd/3870e580-8406-4e27-801d-8831cdbb5462/scratchpad/direct/L10_0_1_1_p32003.sing: ok=True, 5.3 s, peak RSS 36272 kB
+== mod 65521
+RESULT unit ideal (remainders)
+
+[run_sing] /tmp/claude-1000/-home-d92-Code-mhd/3870e580-8406-4e27-801d-8831cdbb5462/scratchpad/direct/L10_0_1_1_p65521.sing: ok=True, 5.9 s, peak RSS 36720 kB
+== over Q
+
+[run_sing] reason: timeout after 2300 s (killed) () ()
+[run_sing] /tmp/claude-1000/-home-d92-Code-mhd/3870e580-8406-4e27-801d-8831cdbb5462/scratchpad/direct/L10_0_1_1.sing: ok=False, 2300.1 s, peak RSS 750320 kB
+(referee's note: the run over Q was stopped by its 2300 s limit, peak 0.75 GB: unfinished, not a result. (0,1,1) rests on M119's exact proof, rerun, with this engine's agreement mod two primes.)

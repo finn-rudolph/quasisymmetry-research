@@ -1,0 +1,15 @@
+== stage 10, direct remainders at 1_1_1
+19 polynomials, weights {'a3k0': 2, 'a3k1': 1, 'a4k0': 4, 'a4k1': 3, 'a4k2': 2}, D = 18: 3053 rows x 1461 columns
+rank mod 32003: 1402; constant column among the pivot columns: True  (2.5 s)
+exact check over all 1461 columns: True; denominator 11649 bits; 1390 rows used (7.2 s)
+RESULT unit ideal (exact certificate)
+== stage 10, direct remainders at 1_1_m2
+19 polynomials, weights {'a3k0': 2, 'a3k1': 1, 'a4k0': 4, 'a4k1': 3, 'a4k2': 2}, D = 18: 3053 rows x 1461 columns
+rank mod 32003: 1402; constant column among the pivot columns: True  (2.5 s)
+exact check over all 1461 columns: True; denominator 12433 bits; 1390 rows used (7.2 s)
+RESULT unit ideal (exact certificate)
+== stage 10, direct remainders at 1_1_3o4
+19 polynomials, weights {'a3k0': 2, 'a3k1': 1, 'a4k0': 4, 'a4k1': 3, 'a4k2': 2}, D = 18: 3053 rows x 1461 columns
+rank mod 32003: 1402; constant column among the pivot columns: True  (2.5 s)
+exact check over all 1461 columns: True; denominator 12215 bits; 1390 rows used (9.5 s)
+RESULT unit ideal (exact certificate)

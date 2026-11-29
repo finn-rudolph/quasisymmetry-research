@@ -13,14 +13,14 @@ agreed with the user after M119 (28 Nov 21:18).
 - Decisions waiting for the user: `swarm/ORCH/WORKING_MEM.md`, "Waiting for the user".
 - For this round's graph merge: the reviews since the last merge commit (R12's M93, M107-M112, M115 among them), M115's
   optional side facts and the results M117 found outside the graph (`swarm/M117/RESULTS_NOT_IN_GRAPH.md`); the user
-  agreed (28 Nov). M112 goes in after the cluster-result check of M112/AXREPRO (referee, from 28 Nov 21:18).
+  agreed (28 Nov). M112 goes in: its cluster-result check of M112/AXREPRO passed (28 Nov, 29caeb2; referee 185k tokens, 29 min).
 
 ## Next lanes
 
 At most three lines, each removed when its lane is launched or dropped (`rules/ORCH.md`, A lane's life).
 
 - Make M112's exceptional set explicit, then settle h0 = 0 (the (ii-a) first target at finite stages); in the
-  repository; waits for M119 (the user, 28 Nov).
+  repository; M119 is done, waits for the user's go.
 
 ## Lanes
 
@@ -31,4 +31,4 @@ this table: the ID in the first column, the State in the last, starting with END
 
 | ID | Problem | Setup | Started, time limit | State |
 |---|---|---|---|---|
-| M119 | Is the user's astra-ultra-AX experiment ((AX), outside the repository, 28 Nov) sound, and is anything in it new? | The experiment's directory collected into `swarm/M119/lane/`; referee Opus xhigh (`rules/REFEREE.md`), cores 0-7, cluster by request | 28 Nov 21:18, no limit set | Referee running; `swarm/M119/BRIEF.md` |
+| M119 | Is the user's astra-ultra-AX experiment ((AX), outside the repository, 28 Nov) sound, and is anything in it new? | The experiment's directory collected into `swarm/M119/lane/`; referee Opus xhigh (`rules/REFEREE.md`), cores 0-7, cluster by request | 28 Nov 21:18, no limit set | ENDED 28 Nov 22:52: sound (two engines); (i) at stage 10 known [fc3ae9bc]; new: four exact points incl. h0 = 0, explicit surface containing Z, planes, J_8 nonempty; `swarm/M119/REVIEW.md`. Referee 389k tokens, 93 min |

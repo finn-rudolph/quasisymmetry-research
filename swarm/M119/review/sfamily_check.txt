@@ -1,0 +1,18 @@
+L=10, (h0,g0,s0)=(3/4,3,0): 84 equations evaluated; 0 nonzero; unknowns without a value (set to 0): []
+exit 0
+--- negative control: same jet, declared s0 = 1
+L=10, (h0,g0,s0)=(3/4,3,1): 84 equations evaluated; 1 nonzero; unknowns without a value (set to 0): []
+  nonzero: s0 12
+exit 1
+--- negative control: declared g0 = 2
+L=10, (h0,g0,s0)=(3/4,2,0): 84 equations evaluated; 1 nonzero; unknowns without a value (set to 0): []
+  nonzero: W(0)=2g 2
+exit 1
+--- negative control: the same jet with a7k1 changed by 1/5
+L=10, (h0,g0,s0)=(3/4,3,0): 84 equations evaluated; 37 nonzero; unknowns without a value (set to 0): []
+  nonzero: D[1, 0, 3] 2304
+  nonzero: D[3, 0, 1] -2304
+  nonzero: T[0, 0, 5] 1188/5
+  nonzero: T[0, 1, 4] -1296
+  nonzero: T[2, 0, 3] 1944
+exit 1

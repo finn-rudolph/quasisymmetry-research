@@ -1,0 +1,8 @@
+Direct stage-8 determinant and normal-form checks passed.
+Displacement < 1e-18: True
+Lipschitz bound < 1/100: True
+The radius-1e-12 cube contracts into itself.
+Macaulay matrix: 1560 rows, 1461 monomials
+independent rows: 1402 of 1560; columns: 1461
+exact certificate verified; denominator bits: 11433
+[incopy] exit 0, 7.8 s

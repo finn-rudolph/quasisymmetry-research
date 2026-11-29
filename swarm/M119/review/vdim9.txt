@@ -1,0 +1,26 @@
+# vdim9.py: stage-9 point counts (Singular std, wp(4,3,2,2,1)), M119's five residuals vs the referee's direct remainders
+== 2_5_3 mod 32003
+M119: ok=True 1.0 s -> dim 0 vdim 536
+direct: ok=True 1.0 s -> dim 0 vdim 536
+== 3_m7_5 mod 32003
+M119: ok=True 1.0 s -> dim 0 vdim 536
+direct: ok=True 1.0 s -> dim 0 vdim 536
+== 3_m7_5 mod 65521
+M119: ok=True 1.1 s -> dim 0 vdim 536
+direct: ok=True 1.1 s -> dim 0 vdim 536
+== m2_3_7 mod 32003
+M119: ok=True 1.0 s -> dim 0 vdim 536
+direct: ok=True 1.0 s -> dim 0 vdim 536
+== m2_3_7 mod 65521
+M119: ok=True 1.1 s -> dim 0 vdim 536
+direct: ok=True 1.0 s -> dim 0 vdim 536
+== 2_5_3 over Q
+M119: ok=True 225.5 s -> dim 0 vdim 536
+direct: ok=True 225.5 s -> dim 0 vdim 536
+
+== 1_1_1 mod 32003
+M119: ok=True 1.0 s -> dim 0 vdim 535
+direct: ok=True 1.0 s -> dim 0 vdim 535
+== 1_1_1 mod 65521
+M119: ok=True 1.2 s -> dim 0 vdim 535
+direct: ok=True 1.1 s -> dim 0 vdim 535

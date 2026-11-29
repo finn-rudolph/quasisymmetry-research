@@ -1,0 +1,31 @@
+== stage 8 at (1,1,1)
+linear phase: 25 pivots, 0 nonlinear remainders, unit=False
+"RESULT triangular: no nonlinear remainders";
+== stage 8 at (3,-7,5)
+linear phase: 25 pivots, 0 nonlinear remainders, unit=False
+"RESULT triangular: no nonlinear remainders";
+== stage 8 at (-2,3,7)
+linear phase: 25 pivots, 0 nonlinear remainders, unit=False
+"RESULT triangular: no nonlinear remainders";
+== stage 8 at (0,1,1)
+linear phase: 21 pivots, 9 nonlinear remainders, unit=False
+== stage 8 at (0,-2,5)
+linear phase: 21 pivots, 9 nonlinear remainders, unit=False
+== stage 8 at (1,1,-2)
+linear phase: 25 pivots, 0 nonlinear remainders, unit=False
+"RESULT triangular: no nonlinear remainders";
+== stage 8 at (-3,2,6)
+linear phase: 25 pivots, 0 nonlinear remainders, unit=False
+"RESULT triangular: no nonlinear remainders";
+== stage 8 at (1,4,1/4)
+linear phase: 25 pivots, 0 nonlinear remainders, unit=False
+"RESULT triangular: no nonlinear remainders";
+== stage 8 at (1,4,3)
+linear phase: 25 pivots, 0 nonlinear remainders, unit=False
+"RESULT triangular: no nonlinear remainders";
+== stage 8 at (0,1,1) with a3k1 = 1/7
+linear phase: 26 pivots, 0 nonlinear remainders, unit=False
+"RESULT triangular: no nonlinear remainders";
+== stage 8 at (0,-2,5) with a3k1 = 1/7
+linear phase: 26 pivots, 0 nonlinear remainders, unit=False
+"RESULT triangular: no nonlinear remainders";

@@ -1,0 +1,47 @@
+== /home/d92/Code/mhd/.venv/bin/python -B generic_residuals.py
+All ten full residuals match the independent (1,1,1) calculation.
+Checked generic_layers.txt against SHA-256 16d932060bafdb96fdcdd7167f0681a74b53182c105204cf8cddd50b95f84021.
+== exit 0 after 5 s
+== geometry
+component I residual count
+0
+component II residual count
+0
+component III residual count
+0
+component IV residual count
+0
+component V residual count
+0
+component VI residual count
+0
+moving-point rank
+3
+== exit 0 after 1 s
+== local length
+stage 9 local length
+39
+stage 10 local length
+35
+input remainders
+0
+== exit 0 after 11 s
+== /home/d92/Code/mhd/.venv/bin/python -B alg_generic_witness.py generic_layers.txt
+Point-evaluation rank 41
+With the extra tangent direction 42
+Order-six local length 35
+Total independent functionals 59
+== exit 0 after 2 s
+== /home/d92/Code/mhd/.venv/bin/python -B generic_residuals.py --fiber 1 1 -2
+independent rows: 1402 of 1560; columns: 1461
+exact certificate verified; denominator bits: 12293
+Macaulay matrix: 1560 rows, 1461 monomials
+Stage 10 is empty at ('1', '1', '-2').
+== exit 0 after 8 s
+== /home/d92/Code/mhd/.venv/bin/python -B generic_residuals.py --fiber 1 1 3/4
+independent rows: 1402 of 1560; columns: 1461
+exact certificate verified; denominator bits: 11999
+Macaulay matrix: 1560 rows, 1461 monomials
+Stage 10 is empty at ('1', '1', '3/4').
+== exit 0 after 9 s
+[incopy] exit 0, 35.9 s

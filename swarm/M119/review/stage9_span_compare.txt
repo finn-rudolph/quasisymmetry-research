@@ -1,0 +1,21 @@
+== stage 9 at (3,-7,5)
+2 /tmp/claude-1000/-home-d92-Code-mhd/3870e580-8406-4e27-801d-8831cdbb5462/scratchpad/direct/m119_res_3_m7_5.txt
+linear phase: 35 pivots, 7 nonlinear remainders, unit=False
+M119: 5 polynomials, rank 5; direct: 7 polynomials, rank 5; together rank 5
+M119 residuals lie in the Q-span of the direct remainders: True
+direct remainders lie in the Q-span of M119 residuals: True
+== stage 9 at (2,5,3)
+2 /tmp/claude-1000/-home-d92-Code-mhd/3870e580-8406-4e27-801d-8831cdbb5462/scratchpad/direct/m119_res_2_5_3.txt
+linear phase: 35 pivots, 7 nonlinear remainders, unit=False
+M119: 5 polynomials, rank 5; direct: 7 polynomials, rank 5; together rank 5
+M119 residuals lie in the Q-span of the direct remainders: True
+direct remainders lie in the Q-span of M119 residuals: True
+== stage 9 at (-2,3,7)
+linear phase: 35 pivots, 7 nonlinear remainders, unit=False
+M119: 5 polynomials, rank 5; direct: 7 polynomials, rank 5; together rank 5
+M119 residuals lie in the Q-span of the direct remainders: True
+direct remainders lie in the Q-span of M119 residuals: True
+== stage 9 at (1,1,1)
+M119: 5 polynomials, rank 5; direct: 7 polynomials, rank 5; together rank 5
+M119 residuals lie in the Q-span of the direct remainders: True
+direct remainders lie in the Q-span of M119 residuals: True
