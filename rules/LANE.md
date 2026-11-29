@@ -9,7 +9,7 @@ Also read `rules/COMMON.md`. You are lane `<ID>`; your brief is `swarm/<ID>/BRIE
 - Think boldly and independently. Do not write to please a referee.
 - Look for structure first: an identity, a valuation argument, a chart, a reason why a statement holds. Computation
   serves that thinking.
-- Think big and be ambitious. Don't comfort yourself by solving only a narrow question or loading off 
+- Think big and be ambitious. Don't comfort yourself by solving only a narrow question or loading off
   mental work to computations.
 
 ## Start

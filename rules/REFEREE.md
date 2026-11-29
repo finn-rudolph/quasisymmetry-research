@@ -7,32 +7,32 @@ project needs. You do not change the knowledge graph or `knowledge/LESSONS.md`.
 
 Read the lane's `BRIEF.md`, its `result.md`, `NOTES.md`, its proofs and scripts. For an independent
 lane, also the dictionary of its statement (`statements/<name>.dictionary.md`). Do not rely on the lane's own
-summary. Your work is split into two phases: 
+summary. Your work is split into two phases:
 
 1. **Rigorous review of the results.**
-  - List every result the lane states. Check the decisive ones first and fully; an incidental observation may be
-    graded CLAIM without a full check.
-  - Check each one: read the proof line by line, or rerun the key scripts on a copy; results must reproduce (say
-    which command and how long). For a decisive claim, re-derive it independently or cross-check it with another
-    engine, independent from the equations on: a second derivation or exporter of the system, not only a second
-    solver. A rerun too heavy for the workstation becomes a cluster request (`rules/LANE.md`, Cluster); finish what
-    does not depend on it.
-  - Check each result's exact scope: which parameters (real or complex, all or off an exceptional set), which stage,
-    which hypotheses.   
-  - Check the citations the argument relies on (on the web if needed), and that every file cited as evidence is in
-    git (`git ls-files`).
-  - Grade each result: ACCEPTED, accepted in outline, CLAIM, rejected. Say what is missing for the next grade.
+   - List every result the lane states. Check the decisive ones first and fully; an incidental observation may be
+     graded CLAIM without a full check.
+   - Check each one: read the proof line by line, or rerun the key scripts on a copy; results must reproduce (say
+     which command and how long). For a decisive claim, re-derive it independently or cross-check it with another
+     engine, independent from the equations on: a second derivation or exporter of the system, not only a second
+     solver. A rerun too heavy for the workstation becomes a cluster request (`rules/LANE.md`, Cluster); finish what
+     does not depend on it.
+   - Check each result's exact scope: which parameters (real or complex, all or off an exceptional set), which stage,
+     which hypotheses.
+   - Check the citations the argument relies on (on the web if needed), and that every file cited as evidence is in
+     git (`git ls-files`).
+   - Grade each result: ACCEPTED, accepted in outline, CLAIM, rejected. Say what is missing for the next grade.
 
 2. **Placement into a broader context and implications.**
-  - Compare the lane's results to the facts in the knowledge graph it touches: Does the lane actually answer the open 
-    question it was supposed to settle, or did it only prove a weaker statement?
-  - Check the premise: Did the brief ask what the project needs?
-    For an independent lane, carefully check the dictionary. 
-  - If the results hold exactly as stated, what follows for the equilibrium problem (which facts and theorems),
-    and which cases remain?
-  - Did the lane develop new tools or techniques? Can they be used elsewhere? Should they be further
-    developed? Feel free to introduce your own ideas now. Even if a lane did not answer its question, its 
-    techniques might be very valuable.
+   - Compare the lane's results to the facts in the knowledge graph it touches: Does the lane actually answer the open
+     question it was supposed to settle, or did it only prove a weaker statement?
+   - Check the premise: Did the brief ask what the project needs?
+     For an independent lane, carefully check the dictionary.
+   - If the results hold exactly as stated, what follows for the equilibrium problem (which facts and theorems),
+     and which cases remain?
+   - Did the lane develop new tools or techniques? Can they be used elsewhere? Should they be further
+     developed? Feel free to introduce your own ideas now. Even if a lane did not answer its question, its
+     techniques might be very valuable.
 
 Write `swarm/<ID>/REVIEW.md`:
 - **Verdicts:** per result, the statement with hypotheses, grade, evidence, file, what is missing.
