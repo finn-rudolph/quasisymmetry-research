@@ -7,7 +7,7 @@ everything since commit 7f3423a (named at the top of R13's `LANES.md`). Lessons 
 ## Now (29 Nov 07:20)
 
 - Running: M120 (Fable xhigh, Agent tool, background, cores 0-7, 6 GB; 29 Nov 07:20 to 17:20; agent ID in
-  `swarm/.state/M120.agent`): (ii-a) at every real (h0, g0). Its part (c), the second exporter, goes if X59 runs.
+  `swarm/.state/M120.agent`): (ii-a) at every real (h0, g0), including its part (c), the second exporter (no X59: the user, 29 Nov).
 - Done 28 Nov: M112/AXREPRO check (29caeb2, ACCEPTED, relative to one exporter); M119 (ad36c71,
   the user's ultra experiment: sound; (i) at stage 10 known; modestly new: exact points, explicit surface containing
   Z, planes, J_8 nonempty); `rounds/R13/STRATEGY.md` (8646af4); M120's brief (`swarm/M120/BRIEF.md`, `BRIEF_NOTES.md`).
@@ -18,17 +18,13 @@ everything since commit 7f3423a (named at the top of R13's `LANES.md`). Lessons 
 - Cluster checkout cleaned 28 Nov (R13 `JOBS.md` NOTE row); `HOWTO.md` checks it before every submission.
 - Next free IDs: M121, X59, S2.
 - Cluster: nothing queued or running (28 Nov 22:48).
-- Watcher: stopped since 28 Nov (reaped when memory ran low); restart only when the user says so. Its patterns:
+- Watcher: running since 29 Nov 07:3x (background Bash task of this session; restart after every exit). Its patterns:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig'`.
 
 ## Waiting for the user
 
-1. X59 (STRATEGY.md): an independent Codex lane on (ii-a) at every real (h0, g0) from `statements/AX.md`, none of
-   M112's code; cores 8-11, about 4 GB, 4-6 h; needs a brief writer (`rules/BRIEF_INDEPENDENT.md`) and the user's
-   choice of known results to include.
-2. No (i) lane until M120 has its curve list (STRATEGY.md), unless the user wants two proof lanes.
-3. Restart the watcher? (asked 29 Nov; M120's status line is otherwise read by hand.)
-4. Later: X58's four lanes (parked; STRATEGY.md says none serves (i) or (ii-a) directly); exact Q-models as tool facts.
+1. No (i) lane until M120 has its curve list (STRATEGY.md), unless the user wants two proof lanes.
+2. Later: X58's four lanes (parked; STRATEGY.md says none serves (i) or (ii-a) directly); exact Q-models as tool facts.
 
 ## For R13's close
 
