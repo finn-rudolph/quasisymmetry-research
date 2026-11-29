@@ -1,4 +1,4 @@
-Last updated 2026-11-29 13:10 by M120 (Claude Fable 5.2)
+Last updated 2026-11-29 13:45 by M120 (Claude Fable 5.2)
 
 # M120 cluster requests
 
@@ -119,3 +119,26 @@ Meaning of the answers:
 - `dimension 0` at both degrees: the universal pure degree is above 21; a certificate of this kind then needs
   either degree 22 or more (beyond a 48 h Groebner run in Singular) or another formulation.
 - A run that ends by the time limit or the memory cap is unfinished: report which, and the last `SIZE` line if any.
+
+## UNIVPURE7
+
+Priority: HIGH (now the main route to part (b)); mod p only (a CLAIM-level probe).
+
+```bash
+mkdir -p ../out/M120/UNIVPURE7 && for D in 18 19; do python3 swarm/M120/lane/univ_probe.py $D ../out/M120/UNIVPURE7/forms_m7_D$D.txt --raw swarm/M120/lane/raw_m7.json --lm-out ../out/M120/UNIVPURE7/lm_m7_univ_D${D}_p2147483647.txt --mem 180 --timeout 170000 > ../out/M120/UNIVPURE7/univ_m7_D$D.log 2>&1 & done; wait; tail -n 30 ../out/M120/UNIVPURE7/*.log
+```
+
+Resources: 4 cores, 380 GB, 48 h (two Singular processes, each capped at 180 GB by the script).
+The same probe as UNIVPURE, for the stage-17 system: `lane/raw_m7.json` = the 29 stage-15 equations and the 18
+selected equations of group 7 (the exporter with cutoff M = 7; `lane/sysgen7.py`; sha256 0242d497..), 26 variables.
+Why: with these 47 equations the line b = g has the forms kappa^a s^c (a = 0..13) with kappa^a s^c r2 in the ideal
+already at degree 18 (workstation, `scratch/lane/univ_probe_m7_bg_D18.txt`: 16 min, 1.2 GB), where the 29 equations
+have none; and for the 29 equations the universal slices are empty up to degree 18, so their universal degree is
+probably 22 or more (UNIVPURE2 will say). Expected here: degree 18 about 1-2 h and 5 GB, degree 19 about 4-6 h and
+15 GB (three times the line's cost per extra parameter, three times per degree).
+Each log ends with `K_D: dimension N`, the monomials kappa^a b^i g^c in K_D, the per-line lines, the name of the
+leading-monomial file (keep it on the cluster) and the dimensions per parity.
+Meaning: `dimension N > 0` at degree 18 or 19 with forms whose common zeros avoid kappa g != 0: one certificate job
+(`maccert.py univ D "<phi>*r2" OUT --raw swarm/M120/lane/raw_m7.json --lm <file> --prime 2147483647 --solver abcd`,
+about 40 GB at degree 18) settles the first target of (ii-a) on the whole plane at stage 17. `dimension 0` at both
+degrees: the universal stage-17 degree is 20 or more; I then ask for degree 20.
