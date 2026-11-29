@@ -1,0 +1,9 @@
+D  seed=41 (h0,g0)=(1,-1): my 40 conditions of nominal stage <= 7 all zero: True (nonzero: []); my quantities = chart values: True; (nr3, ni3, s2) = (0, 0, 0); relations: True, True
+D  seed=42 (h0,g0)=(-6,-1/2): my 40 conditions of nominal stage <= 7 all zero: True (nonzero: []); my quantities = chart values: True; (nr3, ni3, s2) = (-2/3, 39875/9, -20075/3); relations: True, True
+D  seed=43 (h0,g0)=(-8/3,-5/4): my 40 conditions of nominal stage <= 7 all zero: True (nonzero: []); my quantities = chart values: True; (nr3, ni3, s2) = (3, -203229/160, 316311/160); relations: True, True
+D- seed=44 (h0,g0)=(4/5,4/3): relation 1 holds, relation 2 value -28324/1325; project conditions all zero: False
+D- seed=44 (h0,g0)=(4/5,4/3): my 40 conditions of nominal stage <= 7 all zero: False (nonzero: ['T[2,1,0]']); my quantities = chart values: True; (nr3, ni3, s2) = (-4, 4, -1806/265); relations: True, False
+D- seed=45 (h0,g0)=(-1/4,2): relation 1 holds, relation 2 value -61/2; project conditions all zero: False
+D- seed=45 (h0,g0)=(-1/4,2): my 40 conditions of nominal stage <= 7 all zero: False (nonzero: ['T[2,1,0]']); my quantities = chart values: True; (nr3, ni3, s2) = (-4/3, 3/2, -6); relations: True, False
+   L=8: the project system is not affine-solvable in ['s2v', 'ni3', 'nr4', 's3v', 'ni4', 's4v', 'nr5', 'ni5'] at this point; skipped
+ALL OK
