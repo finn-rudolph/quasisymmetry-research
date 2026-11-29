@@ -22,3 +22,17 @@ commit 7f3423a (named at the top of R13's `LANES.md`). Lessons go to `rounds/R13
    (`swarm/M117/RESULTS_NOT_IN_GRAPH.md`).
 5. Later: X58's four proposed lanes (`swarm/X58/strategy.md`); exact Q-models as tool facts; the unused Stacks mirror
    in `external/` (59 MB) can be deleted.
+
+## For R13's close
+
+- The graph merge reads every review changed since 7f3423a. The batched short referee of 27 Nov (31c0dfc: M93,
+  M107, M108, X43's check, M109) worked under the old rules and already made its graph changes: tell the merge not
+  to repeat them. M112 and M115 changed nothing; their `REVIEW.md` only propose graph changes (old format). The
+  change to `swarm/X47/REVIEW.md` in 50c48bc is wording only. M117's list comes on top.
+
+## Outside the repository
+
+- The user's own experiment: `~/Code/astra-ultra-AX` (Astra at ultra effort; the user said it reached (AX)(i)
+  generically at stage 10 in 40 min). The user will report back; nothing to do until then.
+- The three experiments of 27-28 Nov: `~/Code/astra-AX`, `astra-AX0`, `astra-AXp` (logs next to them). The first two
+  are copied into `swarm/M112/astra/` and `swarm/M115/astra/`; astra-AXp's `PROOF.md` exists only in its directory.
