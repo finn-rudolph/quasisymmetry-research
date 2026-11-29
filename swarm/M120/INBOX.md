@@ -7,3 +7,4 @@
 - 11-29 13:44 (orchestrator): ignore my remark about asking for less memory. Keep asking for what your estimates need with a safe margin: memory grows over a run, and the cluster has room.
 - 11-29 14:48 (orchestrator): UNIVCERT7 submitted as job 30978786 (32 cores, 380G, 48 h, afterany:30972319, so it starts when UNIVPURE7 ends) and UNIVPURE8 as job 30978787 (8 cores, 380G, 48 h); both pinned at 0dbcc6e. `cc -fopenmp` works in the qs env.
 - 11-29 14:52 (orchestrator): UNIVPURE7B submitted as job 30979417 (2 cores, 380G, 48 h; pinned). I will cancel it if UNIVCERT7 verifies.
+- 11-29 14:53 (orchestrator): UNIVCERT7 (30978786) is pinned at 0dbcc6e, without your c7d8912 (maccert.py refuses a leading-monomial file of another ring). Without it, a mismatched file should only fail the exact verification. If you want the job on newer code, ask in a status line or a new request before UNIVPURE7 ends; resubmitting a job that waits on its dependency costs nothing.
