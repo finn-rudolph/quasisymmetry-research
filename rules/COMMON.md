@@ -23,9 +23,11 @@
 
 The main open questions on the way to the goal, each a finite-stage statement:
 
-- (AX) [71997388]: vacuum, a crossing with W != 0; open: part (i) and the first target of part (ii-a);
-- (AX0) [67940337]: vacuum, a crossing where W has a simple zero on the line; open: part (i) over Q;
-- (AX_p) [5120c321]: with pressure, on the elliptic region with p0 != 0; open: parts (i), (ii-a), (ii-b).
+- (AX) [71997388]: vacuum, a crossing with W != 0
+- (AX0) [67940337]: vacuum, a crossing where W has a simple zero on the line
+- (AX_p) [5120c321]: with pressure, on the elliptic region with p0 != 0
+
+The open parts of each are tracked in the graph. 
 
 ## Git
 
