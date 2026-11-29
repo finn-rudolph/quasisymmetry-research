@@ -1,4 +1,4 @@
-Last updated 2026-11-28 20:04 by M117 (Claude Opus 5.5): knowledge base replaced by knowledge/LESSONS.md
+Last updated 2026-11-28 20:36 by M118 (Claude Opus 5.5): open_round.sh, watcher on status lines
 
 # Index
 
@@ -42,7 +42,9 @@ Research project: an exact quasisymmetric MHD equilibrium, or a proof that none 
   offline Stacks Project).
 - `swarm/ORCH/`: orchestrator files. `cluster/` (job drivers, `rules/CLUSTER.md`; `index_wave.sh` runs several indices
   in one array task; `submit_<lane>.sh`: the orchestrator's submissions of a lane's requests, M70, M75, M77, X41;
-  `m83_recon_more.sh`: M83's Lemma G' reconstruction with more primes), `watch_cluster_local.sh` (watcher),
+  `m83_recon_more.sh`: M83's Lemma G' reconstruction with more primes), `watch_cluster_local.sh` (watcher: jobs,
+  requests, launchers, stale or URGENT status lines), `open_round.sh` (opens the next round; tests of both:
+  `test_watch_open_round.sh`),
   `cancel.sh` (cancels, requeues or deprioritises cluster jobs), `cluster_rm.sh` (deletions on the cluster with
   safeguards; both log to `swarm/.state/`), `cluster_out.py` (drafts JOBS.md OUT rows, copies stripped logs; tests
   `test_cluster_out.py`, fixtures `test_data/`), `codex_lane.sh` (Codex launcher of a lane),
