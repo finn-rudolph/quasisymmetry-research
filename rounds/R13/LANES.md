@@ -5,8 +5,8 @@ Last updated 2026-11-28 21:02 by the orchestrator (swarm/ORCH/open_round.sh)
 Last merge commit: `7f3423a1152aa4a20fec79ed7c17059042361656` (2026-11-27 17:03, "[ORCH] round 11 closed; round 12 opened (LANES, JOBS with NOTE rows for six running jobs, BULLETIN, IDEAS by X57; CURREN...").
 
 Status: opened 28 Nov 21:02, the first round of the new process. Round 12 was not closed (the user: little happened
-in it); its reviews go to this round's close, which merges everything since the last merge commit above. Aim: to be
-agreed with the user after M119 (28 Nov 21:18).
+in it); its reviews go to this round's close, which merges everything since the last merge commit above. Aim (29 Nov): settle
+(AX)(ii-a) at every real (h0, g0), then (i) by the same method (`STRATEGY.md`).
 
 ## Open items carried over
 
@@ -19,8 +19,7 @@ agreed with the user after M119 (28 Nov 21:18).
 
 At most three lines, each removed when its lane is launched or dropped (`rules/ORCH.md`, A lane's life).
 
-- Make M112's exceptional set explicit, then settle h0 = 0 (the (ii-a) first target at finite stages); in the
-  repository; M119 is done, waits for the user's go.
+- none
 
 ## Lanes
 
@@ -32,3 +31,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | ID | Problem | Setup | Started, time limit | State |
 |---|---|---|---|---|
 | M119 | Is the user's astra-ultra-AX experiment ((AX), outside the repository, 28 Nov) sound, and is anything in it new? | The experiment's directory collected into `swarm/M119/lane/`; referee Opus xhigh (`rules/REFEREE.md`), cores 0-7, cluster by request | 28 Nov 21:18, no limit set | ENDED 28 Nov 22:52: sound (two engines); (i) at stage 10 known [fc3ae9bc]; new: four exact points incl. h0 = 0, explicit surface containing Z, planes, J_8 nonempty; `swarm/M119/REVIEW.md`. Referee 389k tokens, 93 min |
+| M120 | The (ii-a) first target of (AX) at finite stages, at every real (h0, g0): exact certificates with explicit, decided exceptional sets; h0 = 0; a second exporter of the stage-15 equations | In the repository, cluster; Fable xhigh; cores 0-7, 6 GB; brief by an Opus brief writer (279k tokens, 38 min) | 29 Nov 07:20, 10 h (until 17:20) | Running; `swarm/M120/BRIEF.md` |

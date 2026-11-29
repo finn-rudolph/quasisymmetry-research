@@ -107,6 +107,7 @@ The first test suggests that the subsystem has no true exceptional set.
 - The memory limit of `swarm.slice` (9 GB) is shared with other agents' runs: check `free -g` before a run above
   2 GB.
 - Time limit 10 h. The cluster by request.
+- Started 2026-11-29 07:20 (the orchestrator); the time limit ends at 17:20. No other lane is running.
 
 ## Reading
 

@@ -4,9 +4,11 @@ Only the current state (`rules/ORCH.md`). Current round: R13 (`rounds/R13/LANES.
 round of the new process; its aim is agreed with the user after M119. R12 was not closed: R13's close merges
 everything since commit 7f3423a (named at the top of R13's `LANES.md`). Lessons go to `rounds/R13/LESSONS.md`.
 
-## Now (29 Nov 00:00)
+## Now (29 Nov 07:20)
 
-- Running: nothing. Done tonight: M112/AXREPRO check (29caeb2, ACCEPTED, relative to one exporter); M119 (ad36c71,
+- Running: M120 (Fable xhigh, Agent tool, background, cores 0-7, 6 GB; 29 Nov 07:20 to 17:20; agent ID in
+  `swarm/.state/M120.agent`): (ii-a) at every real (h0, g0). Its part (c), the second exporter, goes if X59 runs.
+- Done 28 Nov: M112/AXREPRO check (29caeb2, ACCEPTED, relative to one exporter); M119 (ad36c71,
   the user's ultra experiment: sound; (i) at stage 10 known; modestly new: exact points, explicit surface containing
   Z, planes, J_8 nonempty); `rounds/R13/STRATEGY.md` (8646af4); M120's brief (`swarm/M120/BRIEF.md`, `BRIEF_NOTES.md`).
 - Strategy in short: (ii-a) first, then (i), by recording the pivots of the elimination over Z[params] (low degree,
@@ -14,19 +16,18 @@ everything since commit 7f3423a (named at the top of R13's `LANES.md`). Lessons 
 - Memory: one 9 GB cap for all agents' runs (`swarm.slice`, the RAM less 6 GB; lesson in R13 `LESSONS.md`). Give
   concurrent agents shares that sum to at most 9 GB.
 - Cluster checkout cleaned 28 Nov (R13 `JOBS.md` NOTE row); `HOWTO.md` checks it before every submission.
-- Next free IDs: M121, X59, S2 (M120 reserved).
+- Next free IDs: M121, X59, S2.
 - Cluster: nothing queued or running (28 Nov 22:48).
 - Watcher: stopped since 28 Nov (reaped when memory ran low); restart only when the user says so. Its patterns:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig'`.
 
 ## Waiting for the user
 
-1. Launch M120 (Fable xhigh, in the repository, cores 0-7, 10 h; memory 5 GB if X59 runs beside it, else 6 GB). Its
-   part (c), the second exporter, is dropped from the brief if X59 runs.
-2. X59 (STRATEGY.md): an independent Codex lane on (ii-a) at every real (h0, g0) from `statements/AX.md`, none of
+1. X59 (STRATEGY.md): an independent Codex lane on (ii-a) at every real (h0, g0) from `statements/AX.md`, none of
    M112's code; cores 8-11, about 4 GB, 4-6 h; needs a brief writer (`rules/BRIEF_INDEPENDENT.md`) and the user's
    choice of known results to include.
-3. No (i) lane until M120 has its curve list (STRATEGY.md), unless the user wants two proof lanes.
+2. No (i) lane until M120 has its curve list (STRATEGY.md), unless the user wants two proof lanes.
+3. Restart the watcher? (asked 29 Nov; M120's status line is otherwise read by hand.)
 4. Later: X58's four lanes (parked; STRATEGY.md says none serves (i) or (ii-a) directly); exact Q-models as tool facts.
 
 ## For R13's close
