@@ -106,19 +106,22 @@ def ratrec(a, N, bound):
     return r1, s1
 
 
-def modp_script(names, w, gens, D, p):
-    """Reduced Groebner basis mod p up to degree D of the ideal of the (rational) generators, denominators cleared."""
-    return "\n".join([
-        f"ring r0 = 0, ({','.join(names)}), wp({','.join(map(str, w))}); short = 0;",
-        "ideal I = " + ",\n".join(gens) + ";", "I = simplify(I, 2); int i;",
-        'for (i = 1; i <= ncols(I); i++) { if (deg(I[i]) > %d) { ERROR("generator above the degree bound"); } }' % D,
-        "for (i = 1; i <= ncols(I); i++) { I[i] = cleardenom(I[i]); }",
-        f"ring rp = {p}, ({','.join(names)}), wp({','.join(map(str, w))}); short = 0; option(redSB);",
-        "ideal I = fetch(r0, I);",
-        'if (ncols(simplify(I, 2)) != ncols(I)) { ERROR("a generator vanishes mod p"); }',
-        f"int t0 = rtimer; degBound = {D}; ideal G = std(I); degBound = 0; G = simplify(G, 1);",
-        'print("MODP size " + string(ncols(G)) + " time " + string(rtimer - t0));',
-        'for (i = 1; i <= ncols(G); i++) { print("GB " + string(G[i])); }'])
+def modp_script(names, w, gens, D, primes):
+    """Reduced Groebner bases mod each prime up to degree D of the ideal of the (rational) generators, denominators
+    cleared (the generators are parsed once)."""
+    s = [f"ring r0 = 0, ({','.join(names)}), wp({','.join(map(str, w))}); short = 0;",
+         "ideal I = " + ",\n".join(gens) + ";", "I = simplify(I, 2); int i; int t0;",
+         'for (i = 1; i <= ncols(I); i++) { if (deg(I[i]) > %d) { ERROR("generator above the degree bound"); } }' % D,
+         "for (i = 1; i <= ncols(I); i++) { I[i] = cleardenom(I[i]); }"]
+    for n, p in enumerate(primes):
+        s += [f"ring rp{n} = {p}, ({','.join(names)}), wp({','.join(map(str, w))}); short = 0; option(redSB);",
+              "ideal I = fetch(r0, I);",
+              'if (ncols(simplify(I, 2)) != ncols(I)) { ERROR("a generator vanishes mod p"); }',
+              f"t0 = rtimer; degBound = {D}; ideal G = std(I); degBound = 0; G = simplify(G, 1);",
+              f'print("PRIME {p} size " + string(ncols(G)) + " time " + string(rtimer - t0));',
+              'for (i = 1; i <= ncols(G); i++) { print("GB " + string(G[i])); }',
+              "kill G; kill I; setring r0;"]
+    return "\n".join(s)
 
 
 def verify_script(names, w, gens, cand, lead_p, D, sat):
@@ -167,21 +170,37 @@ class Lifter:
             h.update(("|".join(m for m, _ in f) + "\n").encode())
         return h.hexdigest()
 
-    def add(self, p, shape, coeffs, monos=None):
+    def add_batch(self, batch):
+        """batch: [(p, shape, coefficient lists, monomial lists or None)].  One big-integer update per coefficient:
+        the residues of the batch are first combined modulo the product of its primes."""
+        ps = [x[0] for x in batch]
+        P = 1
+        for q in ps:
+            P *= q
+        es = [(P // q) * pow(P // q, -1, q) for q in ps]
+        for q, shape, cf, monos in batch:
+            if self.shape is None:
+                self.shape, self.monos = shape, monos
+            elif shape != self.shape:
+                raise RuntimeError(f"basis of another shape mod {q} (an unlucky prime)")
+        cols = [x[2] for x in batch]
+        nb = len(batch)
         if self.vals is None:
-            self.monos, self.shape = monos, shape
-            self.vals = [[c % p for c in f] for f in coeffs]
-            self.N = p
+            self.vals = [[sum(cols[t][i][j] * es[t] for t in range(nb)) % P for j in range(len(cols[0][i]))]
+                         for i in range(len(cols[0]))]
+            self.N = P
         else:
-            if shape != self.shape:
-                raise RuntimeError(f"basis of another shape mod {p} (an unlucky prime)")
-            inv = pow(self.N, -1, p)
             N = self.N
-            for v, f in zip(self.vals, coeffs):
+            inv = pow(N, -1, P)
+            for i, v in enumerate(self.vals):
+                fs = [cols[t][i] for t in range(nb)]
                 for j in range(len(v)):
-                    v[j] += N * ((f[j] - v[j]) * inv % p)
-            self.N = N * p
-        self.primes.append(p)
+                    a = 0
+                    for t in range(nb):
+                        a += fs[t][j] * es[t]
+                    v[j] += N * ((a - v[j]) * inv % P)
+            self.N = N * P
+        self.primes += ps
 
     def sample(self, step=997):
         """Reconstruction of every step-th coefficient (None where it fails): a cheap stability test."""
@@ -190,29 +209,49 @@ class Lifter:
         return [ratrec(x, self.N, bound) for x in flat[::step]]
 
     def candidate(self):
-        """([polynomial text], [[(num, den)]], bits) or None if some coefficient cannot be reconstructed."""
-        bound = isqrt(self.N // 2)
+        """([polynomial text], [(common denominator, [numerators])], bits) or None if a coefficient cannot be
+        reconstructed.  Per polynomial: a common denominator D is built from full reconstructions of the few
+        coefficients that D does not clear yet; every coefficient is then x D mod N, centred."""
+        N = self.N
+        bound = isqrt(N // 2)
+        half = N // 2
         cand, rats, bits = [], [], 0
         for ms, v in zip(self.monos, self.vals):
-            terms, rr = [], []
-            for m, x in zip(ms, v):
-                r = ratrec(x, self.N, bound)
+            D = 1
+            for x in v:
+                y = x * D % N
+                if y > half:
+                    y -= N
+                if abs(y).bit_length() * 2 + 64 < N.bit_length():
+                    continue
+                r = ratrec(y, N, bound)
                 if r is None:
                     return None
-                rr.append(r)
-                bits = max(bits, abs(r[0]).bit_length(), r[1].bit_length())
-                c = f"({r[0]}/{r[1]})" if r[1] != 1 else f"({r[0]})"
-                terms.append(c if m == "1" else c + "*" + m)
-            cand.append("+".join(terms))
-            rats.append(rr)
+                D *= r[1]
+                if D > bound:
+                    return None
+            nums = []
+            for x in v:
+                y = x * D % N
+                if y > half:
+                    y -= N
+                if abs(y) > bound:
+                    return None
+                nums.append(y)
+                bits = max(bits, abs(y).bit_length())
+            bits = max(bits, D.bit_length())
+            body = "+".join((f"({n})" if m == "1" else f"({n})*{m}") for m, n in zip(ms, nums))
+            cand.append(body if D == 1 else f"(1/{D})*({body})")
+            rats.append((D, nums))
         return cand, rats, bits
 
 
 def agrees(rats, coeffs, p):
     """Does the rational candidate reduce to the basis mod p?"""
-    for rr, f in zip(rats, coeffs):
-        for (num, den), c in zip(rr, f):
-            if (num - c * den) % p:
+    for (den, nums), f in zip(rats, coeffs):
+        d = den % p
+        for num, c in zip(nums, f):
+            if (num - c * d) % p:
                 return False
     return True
 
@@ -231,6 +270,7 @@ if __name__ == "__main__":
     ap.add_argument("--mem", type=float, default=3.0)
     ap.add_argument("--start", type=int, default=0)
     ap.add_argument("--jobs", type=int, default=7)
+    ap.add_argument("--ppr", type=int, default=2, help="primes per Singular run")
     args = ap.parse_args()
     work = Path(args.workdir)
     work.mkdir(parents=True, exist_ok=True)
@@ -252,29 +292,41 @@ if __name__ == "__main__":
         gens = [ln for ln in (work / f"round{lev}.gens").read_text().splitlines() if ln.strip()]
         sha = hashlib.sha256("\n".join(gens).encode()).hexdigest()[:16]
         t0 = time.time()
-        def one(p):
-            r = singular.run(modp_script(names, w, gens, args.D, p), timeout=args.timeout, max_rss_gb=args.mem)
+        def one(ps):
+            r = singular.run(modp_script(names, w, gens, args.D, ps), timeout=args.timeout, max_rss_gb=args.mem)
             if not r.ok:
-                raise RuntimeError(f"mod {p}: {r.reason}")
-            basis = [parse(ln[3:]) for ln in r.output.splitlines() if ln.startswith("GB ")]
-            return p, Lifter.shape_of(basis), [[c for _, c in f] for f in basis], [[m for m, _ in f] for f in basis]
+                raise RuntimeError(f"mod {ps}: {r.reason}")
+            res, cur = [], None
+            for ln in r.output.splitlines():
+                if ln.startswith("PRIME "):
+                    cur = []
+                    res.append((int(ln.split()[1]), cur))
+                elif ln.startswith("GB "):
+                    cur.append(parse(ln[3:]))
+            out = []
+            for q, basis in res:
+                out.append((q, Lifter.shape_of(basis), [[c for _, c in f] for f in basis],
+                            [[m for m, _ in f] for f in basis]))
+            return out
 
         lifter, cand, prev, used, lead_p = Lifter(), None, None, 0, None
         with ThreadPoolExecutor(args.jobs) as ex:
             while cand is None and used < len(PRIMES):
-                chunk = PRIMES[used:used + 2 * args.jobs]
+                chunk = PRIMES[used:used + args.ppr * args.jobs]
                 used += len(chunk)
-                fresh = list(ex.map(one, chunk))
-                if prev is not None and all(agrees(prev[1], cf, p) for p, _, cf, _ in fresh):
+                groups = [chunk[i:i + args.ppr] for i in range(0, len(chunk), args.ppr)]
+                fresh = [x for part in ex.map(one, groups) for x in part]
+                if prev is not None and all(agrees(prev[1], cf, q) for q, _, cf, _ in fresh):
                     cand, bits = prev[0], prev[2]          # the candidate reduces correctly at primes not used for it
                     break
-                for p, shape, cf, monos in fresh:
-                    lifter.add(p, shape, cf, monos if lifter.vals is None else None)
-                    if lead_p is None:
-                        lead_p = [ms[0] for ms in monos]
+                if lead_p is None:
+                    lead_p = [ms[0] for ms in fresh[0][3]]
+                lifter.add_batch(fresh)
                 del fresh
                 smp = lifter.sample()
                 prev = lifter.candidate() if all(x is not None for x in smp) else None
+                print(f"  round {lev}: {used} primes, {time.time() - t0:.0f} s, candidate "
+                      f"{'none' if prev is None else str(prev[2]) + ' bits'}", flush=True)
         nprimes = used
         t1 = time.time()
         if cand is None:

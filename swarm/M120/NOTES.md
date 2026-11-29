@@ -1,4 +1,4 @@
-STATUS 09:40 | now: exact saturation chain verified over Q (modular Groebner bases + exact Buchberger check, rigorous for the weighted-homogeneous ideal); round 0 passes at D = 12; the line h0 = 0 needs D = 13 (4 rounds mod p), too heavy for the workstation's free memory -> cluster requests | since last: no guards needed; chain reaches 1 mod p on the line b = 0; heights of the reduced basis measured (1370 bits at D = 12) | next: cluster requests H0CHAIN and UNIVCHAIN; universal preview mod p; write-up
+STATUS 10:55 | now: (continuation after the accidental stop) looking for a proof tree with monomial case splits whose leaves have low PURE degree, because the full exact chain is too tall (round 1 at D = 12 already has 7414-bit coefficients; the run was killed at the 5 GB cap) | since last: mod p: k^10 s^3 r2 lies in I^h + (t2, t3) at pure degree 15 and t2, t3 lie in I^h + (r2) at degree 14 (line b = 0); the universal chain at D = 13 stops without 1 | next: a low-degree leaf for the region r2 != 0, t != 0 (homogeneous Rabinowitsch); then exact certificates of the leaves
 
 # M120 notes
 
