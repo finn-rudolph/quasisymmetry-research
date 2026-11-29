@@ -29,4 +29,3 @@ this table: the ID in the first column, the State in the last, starting with END
 
 | ID | Problem | Setup | Started, time limit | State |
 |---|---|---|---|---|
-| X43 | target with a gate, phase 1 (the user, 26 Nov): the (ii-a) first target towards characteristic 0 by the one-prime route on the whole plane at 65521: seven deliverables and a priced go/no-go for phase 2 (`swarm/X43/MISSION.md`) | Astra (Codex gpt-6.2-astra; its turns after 26 Nov 23:48 ran on gpt-6.2-sol, launcher fixed 9cbdc79), effort xhigh, cores 8-11 | 26 Nov 18:24 | PAUSED since 27 Nov 06:34 (RESUME HERE in its NOTES.md); all its cluster jobs ended without answers (`rounds/R12/JOBS.md`); probably superseded by the astra-AX result |
