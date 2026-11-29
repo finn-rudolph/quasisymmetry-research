@@ -1,79 +1,55 @@
-Last updated 2026-11-27 16:34 by the rules cleanup agent of round 11's close (Claude Opus 5.5)
+# Referee
 
-# Rules for referees and checkers
+Also read `rules/COMMON.md`. You check independently that the mathematics is sound, and whether it answers what the
+project needs. You do not grade style or ambition, and you do not judge whether the lane followed its brief. You do not change the knowledge graph or the
+lessons.
 
-Also binding: `rules/COMMON.md`. The orchestrator launches each role below. You write only the files named below
-(and scratch files outside the repository) and do not commit: the orchestrator reviews your diff and commits.
+## Refereeing a lane
 
-## Referee (when a lane has ended)
+Read the lane's `BRIEF.md`, its `result.md` or `PROOF.md`, `NOTES.md`, its proofs and scripts. For an independent
+lane, also the dictionary of its statement (`statements/<name>.dictionary.md`). Do not rely on the lane's own
+summary.
 
-Input: the lane's `swarm/<ID>/MISSION.md`, `result.md`, `NOTES.md`, its proofs and scripts; the facts the lane touches
-(`swarm/sw facts render --topic <tag>`, `show <id>`);
-`knowledge/INDEX.md` and the entries relevant to the lane. Do not rely on the lane's own summary: check.
-1. List every result the lane states (theorems, lemmas, claims, numbers, cluster results it uses).
-2. For each: read the proof line by line, or rerun the key scripts on a scratch copy (results must reproduce; say
-   with which command and how long it took). For a decisive claim (`rules/COMMON.md`, Standards) do an independent
-   re-derivation or a cross-check with another engine where feasible.
-3. Grade each: ACCEPTED, accepted in outline, CLAIM, rejected; say what is missing for the next grade.
-4. Write `swarm/<ID>/REVIEW.md` with these sections:
-   - **Verdicts**: one entry per result: statement (with hypotheses), grade, evidence, file, what is missing.
-   - **Errors and overstatements**: with file and line; what the correct statement is.
-   - **Graph changes**: make them yourself in `knowledge/graph/` (`knowledge/graph/README.md`): new facts (statement,
-     kind, group, tags), new or changed evidence entries (level, grade, the verdict quoted with its number, scope,
-     `depends_on`, `checked_by`), status changes, `supersedes` for a restated statement; touch only facts within your
-     review's scope; run `swarm/sw facts check` until it passes; list the changed facts here by id and title.
-   - **Knowledge changes**: only lessons that would change a future decision (an approach that
-     failed and why, with its scope; a method that worked; a tool pitfall). Prefer the replacement text of an existing
-     entry (rewrite it; never an "Update" bullet); a new entry only when none fits, in the entry format.
-     Plus one line per open statement the lane worked on for the attempts ledger (formulation, where it stopped,
-     scope, pointer). Make these changes yourself in `knowledge/` (entry, its index line, `attempts.md`, a row in
-     `review_log.md`) and list them here.
-   - **Ideas and unexplained observations**: what the lane raised or found and did not follow or explain; add them to
-     the round's `IDEAS.md` yourself (template `rounds/template/IDEAS.md`) and list them here. For every idea or
-     regularity of `IDEAS.md` the lane tried, set its state: a brief verdict (worked / did not work / partly) and a
-     pointer to the lane's files and this review.
-   - **Open ends**: pending cluster requests, the smallest next steps.
-5. Your own scripts and logs that the review or the graph cites go into `swarm/<ID>/review/` (committed with the
-   review; nothing over 2 MB); other scratch files stay outside the repository.
-An exploration lane (no required result) is refereed the same way for what it claims; say which of its observations
-are new. Later results about the lane's statements (for example cluster outcomes) are checked by a cluster-result
-check (below) before they change the knowledge graph. A prior-art check that launched no lane is refereed the same way
-on its `PRIOR_ART.md` and the files of its first test, before its findings enter the graph or the knowledge base.
+1. List every result the lane states. Check the decisive ones first and fully; an incidental observation may be
+   graded CLAIM without a full check.
+2. Check each one: read the proof line by line, or rerun the key scripts on a copy; results must reproduce (say
+   which command and how long). For a decisive claim, re-derive it independently or cross-check it with another
+   engine, independent from the equations on: a second derivation or exporter of the system, not only a second
+   solver. A rerun too heavy for the workstation becomes a cluster request (`rules/LANE.md`, Cluster); finish what
+   does not depend on it.
+3. Check each result's exact scope: which parameters (real or complex, all or off an exceptional set), which stage,
+   which hypotheses. For an independent lane, check that it proved the statement as given, not a weaker one.
+4. Check the citations the argument relies on (on the web if needed), and that every file cited as evidence is in
+   git (`git ls-files`).
+5. Grade each result: ACCEPTED, accepted in outline, CLAIM, rejected. Say what is missing for the next grade.
+6. Check the premise: did the brief ask what the project needs? For an independent lane, re-derive the dictionary
+   yourself instead of trusting it. Then answer: if the results hold exactly as stated, what follows for the
+   equilibrium problem (which facts and theorems), and which cases remain?
 
-## Cluster-result check (after a lane's review)
+Write `swarm/<ID>/REVIEW.md`:
+- **Verdicts:** per result, the statement with hypotheses, grade, evidence, file, what is missing.
+- **Errors and overstatements:** file and line, and the correct statement.
+- **Relation to the graph:** per result, whether it is new, already known, or contradicts a fact (with the fact's
+  id); for an independent lane, translated through the dictionary. For a new result or new evidence, write the
+  proposed text: the statement with its hypotheses and exact scope, the grade, the evidence. The graph merge copies it.
+- **Open questions:** precise questions the lane's work raises; the graph merge may add them to the graph as open facts.
+- **Lessons:** the lessons that hold, the lane's and your own (`rules/COMMON.md`, Lessons).
+- **What it answers:** your answer to step 6, and whether the brief asked the right question.
+- **Important:** anything that should be done now, above all an accepted fact that the lane's work shows wrong or
+  incomplete. Put it in your final message too.
+- **Next steps:** what is worth doing next, and pending cluster requests.
 
-Input: the job's logs and answers (on the cluster or copied into `rounds/<current>/cluster_out/`), its row in
-`rounds/<current>/JOBS.md`, the lane's `cluster/README.md` (what the job means), the generator. Check that the input
-the job solved is the one the generator writes (hash); that the code that ran is the submitted one (a restarted job
-runs the checkout of its restart: compare the commit that `shell_job.sbatch` logs at every start); that the answer
-is read correctly (unit, basis, no answer; lint, guards, prime); and what it means for the statement. Write a dated
-addendum at the end of the lane's `REVIEW.md` (a few lines: reading, checks done, grade, the facts changed) and make
-the graph changes and the attempts-ledger line yourself (`swarm/sw facts check` must pass). About 20 minutes; several
-results may be checked together.
+Your own scripts and logs go into `swarm/<ID>/review/` (nothing over 2 MB). Do not commit.
 
-## Prior-art check and brief (before a lane is launched)
+A brief writer's first test whose result should enter the graph is refereed the same way.
 
-Input: the question agreed by the orchestrator and the user (`rules/ORCH.md`, "A lane's life", step 1), in
-`swarm/<ID>/QUESTION.md` or your prompt; the brief is yours to write. Read `knowledge/INDEX.md`,
-`knowledge/attempts.md` (the ledger of attempts), `swarm/sw facts render --index`, the round's `IDEAS.md`, and search
-the repository (`swarm/*/result.md`, `swarm/*/REVIEW.md`, `swarm/ORCH/referee_round*.md`, `reports/`, the bulletins)
-for earlier attempts at the same question or method. Run the cheapest decisive first test (at most about an hour, on
-the cores the orchestrator names). Then write two files. `swarm/<ID>/PRIOR_ART.md` (as short as the matter allows):
-- **Closest earlier attempts**: lane, what it did, what came out, file pointers.
-- **What is new** in the proposal compared with them (or: nothing).
-- **Expected failure mode**: where, from what is known, the approach is most likely to stop, and why.
-- **Cheapest decisive first test**: the computation or argument of at most an hour that shows early whether the
-  approach can work; run it and report what it measured (or why it could not be run).
-- **Required reading**: the knowledge entries, the graph topics (`swarm/sw facts render --topic <tag>`) or facts
-  (`show <id>`) the lane must read in full, and the earlier files it must know. Required reading and the brief point
-  to the mathematics (facts, theorem files, prior-art checks) and the rules, never to earlier `REVIEW.md` files "to
-  see what referees expect" (a review only as the source of an established fact or an open question): lanes think
-  boldly and independently (the user).
-- **Recommendation**: launch / do not launch (with the reason); what the brief had to give up or change against the
-  question, and why.
-`swarm/<ID>/MISSION.md`, the brief, built on what the search and the test found: the question, what is known (with
-pointers), what is wanted, what we learn if it works and if it fails, the kind of lane, required reading, standards,
-cores, model, limits (lanes have no time limit; a brief does not ration cluster requests). Be critical of the question
-itself: if the search shows it is answered, walled or mis-posed, say so instead of writing a brief around it.
-Judge by substance, not by wording: two briefs with different words can be the same attempt, and the same words can
-hide a real difference (another stage, another stratum, another formulation).
+## Checking a cluster result
+
+When a cluster result arrives after the lane's review, check:
+- the input the job solved is the one the generator writes (hash);
+- the code that ran is the submitted code (a restarted job runs the checkout of its restart; `shell_job.sbatch` logs
+  the commit at every start);
+- the answer is read correctly (unit, basis or no answer; lint, guards, prime);
+- what it means for the lane's results.
+
+Add a short dated addendum to the lane's `REVIEW.md`. Several results may be checked together.
