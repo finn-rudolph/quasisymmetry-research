@@ -19,7 +19,7 @@ and general vacuum. Ideas: `IDEAS.md` (new programmes I119-I126, X57). Lanes: to
 
 ## Lanes
 
-Next free IDs: M117 (Claude), X59 (Codex), S2 (M110: the cores of the writer of the astra-AX statement, the user's experiment outside the swarm; M111: the stacks-check fix). A lane's State cell holds at most about 20 words plus a pointer
+Next free IDs: M118 (Claude), X59 (Codex), S2 (M110: the cores of the writer of the astra-AX statement, the user's experiment outside the swarm; M111: the stacks-check fix). A lane's State cell holds at most about 20 words plus a pointer
 (`rules/ORCH.md`, "Keeping the files clean"); when the lane ends, the usage (tokens, tool calls, duration) of the lane
 and of its referee goes into it (`rules/ORCH.md`, "A lane's life" 5).
 
@@ -33,3 +33,4 @@ and of its referee goes into it (`rules/ORCH.md`, "A lane's life" 5).
 | M114 | writer for the user's experiment outside the swarm: a self-contained statement of (AX_p) for an independent Astra agent (`~/Code/astra-AXp/`) | Opus xhigh, cores 4-7 | 27 Nov 23:55 | ENDED 01:35 (379k tokens, 102 tool calls, 1 h 50): `~/Code/astra-AXp/STATEMENT.md` (elliptic scope, p0 != 0), checked against `qslib.engines.pcross` exactly at L = 6-8 (`swarm/M114/NOTES.md`); its Astra agent started 01:35 |
 | M115 | short check (the orchestrator, as M112): are the astra-AX0 experiment's claims ((AX0) at L = 9 off proper algebraic subsets; on h = 0, (ii) for all g1 and (i) for s g1 >= 1/16) correct and new to the graph? Report only, no graph changes (`swarm/M115/REVIEW.md`) | Opus xhigh, cores 0-3 | 28 Nov 01:30 | ENDED 02:00 (291k tokens, 71 tool calls, 28 min): all claims correct (ACCEPTED), mostly not new; new only at stage 9 (generic, exact) and the real bound s g1 <= 1/16 on h = 0; Theorem A0 unchanged (`swarm/M115/REVIEW.md`) |
 | M116 | tools for the new process (`swarm/ORCH/drafts/SHAPE.md`): `swarm/sw` without the bulletin, watcher, `independent_lane.sh`, `codex_lane.sh`, round template, `statements/`; in a worktree | Opus xhigh, cores 12-15 | 28 Nov | ENDED (381k tokens, 209 tool calls, 36 min; merged e3a9ab0): tools for the new process; `statements/` with dictionaries |
+| M117 | knowledge cleanup (the user): replace the knowledge base by one rewrite-only `knowledge/LESSONS.md` of at most about 1,500 words; the graph stays | Opus xhigh, cores 12-15 | 28 Nov | running |

@@ -43,9 +43,10 @@ round 11's record: `rounds/R11/RESULTS.md` (refereed); results: `swarm/sw facts 
   only a statement of (AX) at finite stages, in `~/Code/astra-AX/`. Killed 27 Nov 20:53 by the 4 GB memory cap of
   its systemd scope (a child hit the cap and the scope stopped). It left `PROOF.md`; the user chose not to resume.
   Lesson: a capped scope needs `-p OOMPolicy=continue`, or one child's OOM kills the agent.
-- Next free IDs: M117, X59, S2.
-- Governance: the new process is drafted in `swarm/ORCH/drafts/` (SHAPE, rules, HOWTO). M116 (worktree, cores 12-15)
-  changes the tools; then the user moves the drafts into `rules/`, and I update INDEX.md and my memory pointer.
+- Next free IDs: M118, X59, S2.
+- Governance: the new process is drafted in `swarm/ORCH/drafts/` (SHAPE, rules, HOWTO). M116's tools are merged
+  (e3a9ab0). M117 (cores 12-15) replaces the knowledge base by `knowledge/LESSONS.md`. Then the user moves the drafts
+  into `rules/`, and I update INDEX.md and my memory pointer.
 - The watcher is stopped (28 Nov: Claude Code reaped it when memory ran low). Restart it only when the user says so;
   until then check `squeue --me` by hand. Waiting on it: X43/PLANEBOUND nr3wt, the I95SING controls (`JOBS.md`).
 - The user's experiments outside the swarm (no lanes, no referees unless the user asks): independent Astra agents
