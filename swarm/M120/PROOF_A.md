@@ -1,4 +1,4 @@
-Last updated 2026-11-29 13:15 by M120 (Claude Fable 5.2)
+Last updated 2026-11-29 15:00 by M120 (Claude Fable 5.2)
 
 # The first target of (ii-a) on h0 = 0, at stage 15
 
@@ -82,3 +82,31 @@ Proposition. Both checkers were written by this lane ("internally checked").
 
 - kappa^10 s^3 r_2 lies in (F_1, .., F_29, t_2, t_3), degree 15: `lane/cert_leafA_15.txt` (in git; 0.3 s to check).
 - kappa^15 lies in (F_1, .., F_29, r_2 - 3 kappa^2), degree 15 (no jet with nr2 = 3 over h0 = 0).
+
+## The same at stage 17 on a line with h0 != 0
+
+**Theorem A'.** Let h0 != 0 and chi in J_17(h0, -2 h0, 0). Then nr2 = 0.
+
+Relative to: the necessity of the selected equations for a general cutoff M (`swarm/M112/astra/PROOF.md`, Sec. 2,
+is written for general M; M = 7 means k <= 14, i.e. stage 17) and their export by `verify.equations(7, ..)`, run
+through `lane/sysgen7.py` (which reads the Singular output of the unchanged exporter and skips only the count check
+`[1, 2, 5, 8, 13]` that the exporter hard-codes for M <= 6; group 7 has 18 equations). Systems:
+`lane/raw_m7.json` (b, g free; sha256 0242d4974ba69cd034099073bd8253095addbe5d974f018bd1705090294671b6; its groups
+2-6 are the strings of raw29.json) and `lane/raw_m7_bg.json` (b = g set inside the exporter; sha256
+f71b0ca91c791aabf1e6b0860ec1e5acc326d277fcabb25284365afa0a2535d0; equal to raw_m7.json with b -> g, checked
+polynomial by polynomial). No second engine has checked the group-7 equations.
+
+The line g0 = -2 h0 is b = g. With F_1, .., F_47 the 47 polynomials of raw_m7_bg.json homogenised with kappa
+(s = g) and scaled to integer coefficients:
+
+        DEN * kappa^13 s^3 r_2 = sum_i NUM_i m_i F_{j_i}      (27649 terms, DEN of 45909 bits, weighted degree 18).
+
+At kappa = 1: g^3 r_2 lies in the ideal of the 47 equations on b = g; so r_2 = 0 on every jet over (h0, -2 h0, 0),
+h0 != 0.
+- Certificate: `swarm/M120/scratch/lane/line1/m7_bg_k13s3r2.cert` (319 MB, not in git), sha256
+  fc2e6b097798d07ca672016ab38acd329eb99069aa9e359634705eab9db854f0; log with the checker's line:
+  `lane/line_bg_m7_cert.txt`.
+- Rebuild (18 min, 6 GB): `SW_MEM_GB=6 SW_TIMEOUT=3400 swarm/sw run M120 swarm/M120/lane/maccert.py 0:1 18 "k^13*s^3*r2" OUT --raw swarm/M120/lane/raw_m7_bg.json --lm swarm/M120/lane/lm_m7_bg_D18_p2147483647.txt --prime 2147483647 --threads 6 --solver abcd --batch 500`
+- Check: `python3 swarm/M120/lane/certcheck.py OUT swarm/M120/lane/raw_m7_bg.json` (11 s).
+With the 29 stage-15 equations this line has no such identity at degree 18 (mod p); one more stage makes the
+statement as cheap as on h0 = 0.
