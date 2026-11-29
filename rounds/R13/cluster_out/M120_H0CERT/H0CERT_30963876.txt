@@ -1,0 +1,18 @@
+cluster_out.py copy of job 30963876 (request M120/H0CERT), 11-29 13:02 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30963876|M120-h0cert|mit_preemptable|CANCELLED by <uid>|0:0|00:52:10|1-00:00:00|2026-11-29T12:09:16|2026-11-29T13:01:26|0|node1916|16|160G||~/orcd/scratch/orch/mhd_m120_h0cert|~/orcd/scratch/orch/mhd_m120_h0cert/../out/M120/H0CERT/slurm-%j.out
+30963876.batch|batch||CANCELLED|0:15|00:52:11||2026-11-29T12:09:16|2026-11-29T13:01:27||node1916|16||34178372K||
+30963876.extern|extern||COMPLETED|0:0|00:52:13||2026-11-29T12:09:16|2026-11-29T13:01:29||node1916|16||||
+
+== Slurm log slurm-30963876.out (1074 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd_m120_h0cert/../out/M120/H0CERT/slurm-30963876.out
+host node1916 job 30963876 restart 0 start 2026-11-29T12:09:19-05:00 checkout dfe606a0: mkdir -p ../out/M120/H0CERT && python3 swarm/M120/lane/maccert.py 0:1 18 "k^11*s^5*r2" ../out/M120/H0CERT/h0_k11s5r2.cert --threads 16 --timeout 40000 --mem 8 2>&1 | tee ../out/M120/H0CERT/h0cert.log && python3 swarm/M120/lane/certcheck.py ../out/M120/H0CERT/h0_k11s5r2.cert 2>&1 | tee ../out/M120/H0CERT/certcheck.log; sha256sum ../out/M120/H0CERT/h0_k11s5r2.cert
+msolve: 0.11.0+dev ~/opt/msolve-master-znver4/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+[      0 s] line 0:1, zero (), extra (): 21 variables, 29 generators, degree 18, parity 1: 60217 columns, 40233 rows; max |coefficient| 34 bits
+[    583 s] 5410 leading monomials mod 2147483629; dim of the graded piece mod p = 34184 (pivot columns)
+[    584 s] matrix mod p filled
+[   2052 s] rank mod p of the rows on the pivot columns: 34184
+[   2054 s] square system 34184 x 34184 built; solving over Q (Dixon)
+[2026-11-29T13:01:26.396] error: *** JOB 30963876 ON node1916 CANCELLED AT 2026-11-29T13:01:26 DUE to SIGNAL Terminated ***
+
