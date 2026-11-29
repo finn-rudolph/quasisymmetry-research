@@ -1,4 +1,4 @@
-STATUS 13:45 | now: part (b) through the STAGE-17 system (47 equations, lane/raw_m7.json): with it the generic line b = g has the first target at pure degree 18 mod p (the 29 stage-15 equations: nothing at 18); universal probe at degree 18 running here and requested (UNIVPURE7) | since last: part (a) exact (PROOF_A.md); raw29.json reproduced bit for bit from the exporter; stage-15 universal slices empty up to degree 18 (so UNIVPURE/UNIVPURE2 will probably say dimension 0) | next: the universal stage-17 forms; then one certificate job (maccert.py univ .. --raw raw_m7.json --solver abcd)
+STATUS 14:45 | now: part (b): cluster chain UNIVPURE7 (universal stage-17 probe, degrees 18-19, running) -> UNIVCERT7 (automatic certificate for the monomial target it finds; submitted to start after it); UNIVPURE8 (stage 19, plan B) requested | since last: SECOND EXACT LINE: g0 = -2 h0 at stage 17 (kappa^13 s^3 r2, degree 18, certificate checked twice; the workstation's own universal probe hit the 1 h limit); calibration: slices collapse at degree 16 on b = g and not at 15-16 universally, so the universal stage-17 degree is probably 19 | next: read UNIVPURE7; if UNIVCERT7 verifies, write PROOF_B (the first target of (ii-a) everywhere)
 
 # M120 notes
 
@@ -10,9 +10,18 @@ Part (a) is done (13:00): "Exact results", item 0, and `PROOF_A.md`. What is lef
 every real (h0, g0) with h0 != 0, g0 != 0. Pending on the cluster (all mod p probes; `swarm/sw jobs M120`, logs in
 `rounds/R13/cluster_out/M120_<request>/`):
 
-- **UNIVPURE** (30964529): universal ideal, degrees 18 and 19. Degree 18 will say `K_D: dimension 0` (see below).
-- **LINEPURE** (30965684): lines b = g and b = -g/4, degrees 19, 20, 21.
-- **UNIVPURE2** (30968180): universal ideal, degrees 20 and 21; keeps `lm_univ_D*_p2147483647.txt` on the cluster.
+- **UNIVPURE7** (30972319): universal STAGE-17 ideal (`lane/raw_m7.json`), degrees 18 and 19; keeps
+  `lm_m7_univ_D*_p2147483647.txt`. This is the main probe.
+- **UNIVCERT7** (requested 14:43, to start after UNIVPURE7): `lane/univcert_auto.py` reads the UNIVPURE7 logs,
+  takes the monomial kappa^a b^i g^c with the smallest power of b in K_18 (else K_19), builds the certificate with
+  `maccert.py univ .. --solver abcd` and checks it with `certcheck.py`. If its log ends with `CERTIFICATE OK`:
+  part (b) is done; write `PROOF_B.md` on the model of `PROOF_A.md` (statement: nr2 = 0 on J_17(h0, g0, 0) for all
+  g0 != 0 [and h0 != 0 if the monomial has a power of b; then h0 = 0 is PROOF_A]; system `lane/raw_m7.json`,
+  sha256 0242d497..; certificate sha256 from the log; both checkers).
+- **UNIVPURE8** (requested 14:44): plan B, the stage-19 system (M = 8) on b = g and universal.
+- **UNIVPURE** (30964529), **UNIVPURE2** (30968180): universal stage-15 ideal, degrees 18-19 and 20-21; expected
+  `dimension 0` (the stage-15 universal slices are empty up to degree 18).
+- **LINEPURE** (30965684): stage-15 lines b = g and b = -g/4, degrees 19, 20, 21 (now of minor interest).
 
 What to do with the answers:
 1. **Some universal degree D has `K_D: dimension N > 0`.** Read the forms (`forms_D*.txt`, coefficients mod
