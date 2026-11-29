@@ -1,66 +1,71 @@
-Last updated 2026-11-29 09:45 by M120 (Claude Fable 5.2)
+Last updated 2026-11-29 12:15 by M120 (Claude Fable 5.2)
 
 # M120 cluster requests
 
-All commands run from the repository root of a checkout at the commit that contains this file. They need python3
-(>= 3.10, standard library only) and Singular on PATH (conda env `qs`); no msolve, no FLINT. The 29 equations are
-read from `swarm/M120/lane/raw29.json` (the output of the astra-AX exporter `swarm/M112/astra/verify.py`, sha256
-pinned in `lane/sysgen.py`), so the jobs do not rebuild them.
+All commands run from the repository root of a checkout at the commit that contains this file, in the conda env
+`qs` (python-flint, Singular on PATH). No msolve. The 29 equations are read from `swarm/M120/lane/raw29.json` (the
+output of the astra-AX exporter `swarm/M112/astra/verify.py`; sha256 pinned in `lane/sysgen.py` and written into
+every certificate), so the jobs do not rebuild them.
 
-What the chain proves is written at the top of `swarm/M120/lane/exact_chain.py`: every round is checked in exact
-rational arithmetic (Singular, characteristic 0); the modular bases only propose the candidate. A run proves its
-statement only if its last line is `RESULT: 1 lies in J_...`. Any other end (a time-out, a memory stop, `verification
-failed`, `the chain stops without 1`) is not a result. A stopped run can be continued with `--start <round>` in the
-same work directory (the generators of each round are kept as `round<l>.gens`).
+The earlier drafts H0CHAIN, UNIVPREVIEW and UNIVCHAIN (the exact saturation chain) were never registered and are
+withdrawn: the chain's coefficients grow by a factor of about 5 per round (672, 3534, .. bits at D = 11), and the
+universal chain at D = 13 stops without 1 mod p.
 
-## H0CHAIN
+## H0CERT
 
-Priority: high. The exact (ii-a) first target on h0 = 0, for every g0 != 0, at stage 15: part (a) of the brief.
+Priority: high; decisive for part (a) of the brief (h0 = 0, every g0 != 0, exact).
 
 ```bash
-mkdir -p ../out/M120/H0CHAIN && python3 swarm/M120/lane/exact_chain.py 0:1 13 ../out/M120/H0CHAIN/work --sat k,s,r2 --jobs 30 --mem 340 --timeout 160000 2>&1 | tee ../out/M120/H0CHAIN/h0chain.log
+mkdir -p ../out/M120/H0CERT && python3 swarm/M120/lane/maccert.py 0:1 18 "k^11*s^5*r2" ../out/M120/H0CERT/h0_k11s5r2.cert --threads 16 --timeout 40000 --mem 8 2>&1 | tee ../out/M120/H0CERT/h0cert.log && python3 swarm/M120/lane/certcheck.py ../out/M120/H0CERT/h0_k11s5r2.cert 2>&1 | tee ../out/M120/H0CERT/certcheck.log; sha256sum ../out/M120/H0CERT/h0_k11s5r2.cert
 ```
 
-Resources: 32 cores, 380 GB, 48 h. Mod p preview on the workstation (`lane/chain_modp.py 0:1 13 --sat k,s,r2`): 1
-after 4 rounds, bases of 470, 1540, 1998 and 1317 elements, 2 to 90 s per prime and round. Expected here: 150-400
-primes per round (coefficients of 1400 bits at D = 12), so minutes per round for the modular part on 30 cores; the
-exact verification is one Singular process per round and is the unknown (47 s for 255 elements at D = 12; hours are
-possible for 2000 elements).
+Resources: 16 cores, 160 GB, 24 h (one process; FLINT may use the threads).
 
-Expected last line: `RESULT: 1 lies in J_4: the chain ends at round 3 (every round verified over Q)`. Meaning: a
-power of kappa s r2 lies in the homogeneous ideal of the 29 selected stage-15 equations on the line b = 0; hence
-nr2 = 0 for every chi in J_15(0, g0, 0), every complex g0 != 0. Exact, one engine (Singular), relative to the
-exporter.
-`the chain stops without 1 at D = 13`: the preview's prime was unlucky or the bound is too small; rerun with 14.
+What it does (`lane/maccert.py`, top of the file): the Macaulay matrix of the weighted-homogeneous ideal of the 29
+selected stage-15 equations on the line b = 0 (variables kappa, s = g and the 19 unknowns) in weighted degree 18,
+z-parity odd: 40233 rows, 60217 columns, integer entries below 2^34, about 63 non-zero entries per row. Mod two
+primes (Singular on the workstation, `scratch/lane/pure18_b0_p2.txt`, `pd_b0_I_17_18.txt`) the monomial
+kappa^11 s^5 r2 lies in this graded piece, whose dimension mod p is 34184. The job (1) takes the 34184 pivot
+columns from a Groebner basis mod p (Singular, about 15 min, 0.7 GB), (2) row-reduces a 34184 x 40233 matrix mod p
+to choose independent rows (FLINT; 12 GB for the matrix, twice that at the peak), (3) solves the 34184 x 34184
+integer system by Dixon lifting (FLINT; the matrix is 9.3 GB, a few times that inside the solver), (4) checks the
+resulting identity DEN * kappa^11 s^5 r2 = sum NUM_i m_i F_{j_i} on all 60217 columns in Python integers and writes
+the certificate. `lane/certcheck.py` then re-checks the file with the standard library only and its own code for
+the polynomials.
+Measured on the workstation with the same program: degree 15 with t2 = t3 = 0 (3860 x 3860): 20 s in all; degree 15
+on the slice r2 = 3 kappa^2 (9919 x 9919): row reduction 98 s, Dixon 219 s, numerators of 6200 bits. Cubic scaling
+gives about 1.2 h + 2.5 h here; the certificate file should be 50-300 MB.
 
-## UNIVPREVIEW
+Expected last lines: `[..] RESULT: CERTIFICATE VERIFIED: k^11*s^5*r2 lies in the ideal over Q (degree 18); ...` and
+`CERTIFICATE OK: ...` from the checker. Meaning: an explicit identity over Z; hence r2 = 0 on every complex zero of
+the 29 polynomials with kappa = 1, b = 0, g != 0: nr2 = 0 for every chi in J_15(0, g0, 0), every g0 != 0, with no
+exceptional set. Exact, a certificate checked by two programs, relative to the exporter. Please keep the
+certificate file (it is the evidence; too large for git) and send me its sha256, size and both logs.
+Other endings:
+- `RESULT: no certificate (the exact check failed)` or `the rows do not have the rank ...`: not a result; tell me.
+- killed for memory in step 2 or 3: rerun with 380 GB.
+- a FLINT error or ZeroDivisionError in step 3 (the square matrix singular over Q although regular mod p cannot
+  happen; so this would be a bug): tell me.
 
-Priority: high, cheap. Does the chain of the universal ideal (b and g unknowns: the whole plane at once) reach 1, and
-at which degree bound? Mod one prime each (a CLAIM); it prices UNIVCHAIN.
+## UNIVPURE
+
+Priority: medium; it prices part (b). Mod p only (a CLAIM-level probe).
 
 ```bash
-mkdir -p ../out/M120/UNIVPREVIEW && for D in 13 14; do for P in 2147483647 2147483629; do python3 swarm/M120/lane/chain_modp.py univ $D --sat k,g,r2 --prime $P --mem 80 --timeout 80000 > ../out/M120/UNIVPREVIEW/univ_D${D}_p$P.txt 2>&1 & done; done; wait; tail -n 30 ../out/M120/UNIVPREVIEW/*.txt
+mkdir -p ../out/M120/UNIVPURE && for D in 18 19; do python3 swarm/M120/lane/univ_probe.py $D ../out/M120/UNIVPURE/forms_D$D.txt --mem 300 --timeout 150000 > ../out/M120/UNIVPURE/univ_D$D.log 2>&1 & done; wait; tail -n 25 ../out/M120/UNIVPURE/*.log
 ```
 
-Resources: 4 cores, 380 GB, 24 h (four Singular processes, each capped at 80 GB by the script). On the workstation
-D = 13 reached round 2 (bases 712, 1846, ... elements) before the 2.5 GB cap.
-Each file ends with `FINAL unit=1 rounds=N` (mod that prime, r2 vanishes on every zero of the 29 equations with
-kappa g != 0, over every (b, g): the first target on the whole plane, a CLAIM) or `FINAL unit=0` (the chain stops at
-this degree bound: use the next one).
+Resources: 4 cores, 380 GB (more if a node has it), 48 h. Two Singular processes, each capped at 300 GB by the
+script; if the node has less than 600 GB run D = 18 alone first.
 
-## UNIVCHAIN
-
-Priority: high; the decisive run: parts (a) and (b) of the brief in one certificate.
-
-```bash
-mkdir -p ../out/M120/UNIVCHAIN && python3 swarm/M120/lane/exact_chain.py univ 13 ../out/M120/UNIVCHAIN/work --sat k,g,r2 --jobs 30 --mem 340 --timeout 160000 2>&1 | tee ../out/M120/UNIVCHAIN/univchain.log
-```
-
-Resources: 32 cores, 380 GB (more if a node has it), 48 h. If UNIVPREVIEW says `unit=0` at D = 13 and `unit=1` at
-D = 14, replace 13 by 14.
-Expected last line: `RESULT: 1 lies in J_...`. Meaning: (kappa g r2)^N lies in the weighted-homogeneous ideal of the
-29 selected stage-15 equations in Q[kappa, b, g, unknowns]; hence nr2 = 0 for every chi in J_15(h0, g0, 0), for every
-complex (h0, g0) with g0 != 0: the (ii-a) first target at stage 15 at every parameter point, with no exceptional set.
-Exact, one engine, relative to the exporter. Unknown price: the bases are larger than on the line (2481 elements at
-round 2 mod p) and so are the coefficients. If a round's verification does not fit 48 h, the result is the list of
-verified rounds (they stay valid); say so and I split the Buchberger check over processes.
+What it does (`lane/univ_probe.py`): the truncated Groebner basis mod 2147483647 of the universal ideal (kappa, b, g
+and the 19 unknowns: the whole (h0, g0)-plane at once) up to weighted degree D, then the space K_D of forms phi in
+(kappa, b, g) of degree D - 2 with phi * r2 in the ideal. Unknown size: on the workstation degree 16 took 4 min and
+0.7 GB (3061 elements); expect one to a few hours and 5-50 GB per degree step.
+Each log ends with `K_D: dimension N` and the list of the monomials kappa^a b^i g^c in K_D, then the dimension of the
+graded piece per parity (the size of an exact certificate) and, for the lines b = beta g with
+beta = 0, 1, -1, 1/2, -1/2, 2, -2, 1/4, 3, whether K_D restricted to the line contains a non-zero form.
+Meaning: if K_D contains kappa^a g^c, the first target holds mod p on the whole plane with one identity, and the
+size printed says whether an exact certificate of the kind of H0CERT is affordable. If K_D is non-zero only on some
+lines, those lines are the next exact targets and the others need a higher degree. `K_D: dimension 0` at both
+degrees: the universal pure degree is above 19.
