@@ -1,0 +1,24 @@
+B seed=21 h0=-1: stage 5: 6 unknowns (degree-5 coefficients), rank 3
+   negative control (random degree-5 part): my stage-5 conditions all zero: False; qexp stage-5 value: ['80016/245']
+   4 points of my stage-5 set: qexp raw conditions of stage <= 5 (1) vanish: True
+   stage 6: 6 unknowns, rank 3
+   4 points of my stage-6 set: qexp raw conditions of stage <= 6 (3) vanish: True
+B seed=22 h0=-5/2: stage 5: 6 unknowns (degree-5 coefficients), rank 3
+   negative control (random degree-5 part): my stage-5 conditions all zero: False; qexp stage-5 value: ['-28207/20']
+   4 points of my stage-5 set: qexp raw conditions of stage <= 5 (1) vanish: True
+   stage 6: 6 unknowns, rank 3
+   4 points of my stage-6 set: qexp raw conditions of stage <= 6 (3) vanish: True
+C1 seed=31 (h0, g0) = (-9/4, -6/7), 16 h0 + g0 = -258/7, s1 = 3/2 [my quantities: h0, g0, s0 = 0, s1, n2 = 0, axis-type: True]: my stage-5 conditions solvable for the c_5(0) part: False
+C1 seed=32 (h0, g0) = (-7/2, -5/3), 16 h0 + g0 = -173/3, s1 = -1/2 [my quantities: h0, g0, s0 = 0, s1, n2 = 0, axis-type: True]: my stage-5 conditions solvable for the c_5(0) part: False
+C1 seed=33 (h0, g0) = (9/2, -72), 16 h0 + g0 = 0, s1 = -2/7 [my quantities: h0, g0, s0 = 0, s1, n2 = 0, axis-type: True]: my stage-5 conditions solvable for the c_5(0) part: True
+C1 seed=34 (h0, g0) = (7/3, -112/3), 16 h0 + g0 = 0, s1 = 9 [my quantities: h0, g0, s0 = 0, s1, n2 = 0, axis-type: True]: my stage-5 conditions solvable for the c_5(0) part: True
+C1 seed=35 (h0, g0) = (8/3, -5/6), 16 h0 + g0 = 251/6, s1 = 0 [my quantities: h0, g0, s0 = 0, s1, n2 = 0, axis-type: True]: my stage-5 conditions solvable for the c_5(0) part: True
+C1 seed=36 (h0, g0) = (1, -9/7), 16 h0 + g0 = 103/7, s1 = 0 [my quantities: h0, g0, s0 = 0, s1, n2 = 0, axis-type: True]: my stage-5 conditions solvable for the c_5(0) part: True
+   stage 6 (unknowns: coefficients of degree [6], 6 of them, rank 3), 4 points, (nr3, ni3, s2) varies: False; relation 1 holds: True; relation 2 holds: False
+      (relation 2 at stage 6 alone: False, expected not to be forced)
+   extension to stage 7: inconsistent
+C1 seed=37 (h0, g0) = (-7/5, 7), 16 h0 + g0 = -77/5, s1 = 0 [my quantities: h0, g0, s0 = 0, s1, n2 = 0, axis-type: True]: my stage-5 conditions solvable for the c_5(0) part: True
+   stage 6 (unknowns: coefficients of degree [6], 6 of them, rank 3), 4 points, (nr3, ni3, s2) varies: False; relation 1 holds: True; relation 2 holds: False
+      (relation 2 at stage 6 alone: False, expected not to be forced)
+   extension to stage 7: inconsistent
+FAILURE (see above)

@@ -1,0 +1,23 @@
+Last updated 2026-11-28 18:59 by M116 (Claude Opus 5.5)
+
+# statements/
+
+The clean, self-contained problem statements that brief writers have written, kept for reuse (`rules/BRIEF_WRITER.md`,
+items 1-2; until the drafts move there, `swarm/ORCH/drafts/BRIEF_WRITER.md`). Before reusing a statement, check that
+it states what is asked.
+
+Each statement has two files:
+- `<name>.md` is the statement itself, verbatim, exactly as it is handed to a lane. It has no `Last updated` line,
+  which makes it an exception to `rules/COMMON.md`.
+- `<name>.dictionary.md` is for referees and brief writers. It names the graph fact the statement states and the form
+  chosen, maps the conventions to the graph's, and records how the statement was checked against the code.
+Scripts of a check that belong to no lane directory go into `<name>.checks/` (so far only `AX.checks/`).
+
+The statements:
+- `AX.md` states [71997388], (AX) at finite stages: vacuum, a crossing with W != 0, parts (i), (ii-a), (ii-b), for
+  all real g0 != 0.
+- `AX0.md` states [67940337], (AX0): vacuum, a crossing where W has a simple zero on the line, jets (chi, u), parts
+  (i) and (ii).
+- `AXp.md` states [5120c321], (AX_p): pressure, parts (i), (ii-a), (ii-b), on the elliptic region with p0 != 0.
+
+In all three, each part holds at its own finite stage, which may depend on the parameter point.
