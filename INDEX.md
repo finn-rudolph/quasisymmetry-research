@@ -12,7 +12,7 @@ Research project: an exact quasisymmetric MHD equilibrium, or a proof that none 
 | `rules/LANE.md` | lanes in the repository: status line, inbox, time limit, cluster requests, `result.md` | lanes |
 | `rules/INDEPENDENT_LANE.md` | rules of an independent lane, copied into its directory as `RULES.md` | independent lanes |
 | `rules/BRIEF_INDEPENDENT.md`, `rules/BRIEF_REPO.md` | brief writers for independent lanes and for lanes in the repository | brief writers |
-| `rules/REFEREE.md` | referee after a lane (soundness, scope, premise), cluster-result check | referees |
+| `rules/REFEREE.md` | referee after a lane (soundness and scope; then premise, implications, tools), cluster-result check | referees |
 | `rules/ORCH.md` | orchestrator: fresh session, hard limits, a lane's life, a round's life | orchestrator |
 | `rules/CLUSTER.md` | MIT Engaging: safety, access, partitions, submitting, msolve settings, after a job, watcher | orchestrator |
 | `rules/close/` | prompts for a round's close: `GRAPH_MERGE.md`, `LESSONS_REWRITE.md`, `RECORD.md`, `RECORD_REFEREE.md` | closing agents |
