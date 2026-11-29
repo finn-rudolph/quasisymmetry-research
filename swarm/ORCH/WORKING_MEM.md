@@ -45,7 +45,8 @@ round 11's record: `rounds/R11/RESULTS.md` (refereed); results: `swarm/sw facts 
   Lesson: a capped scope needs `-p OOMPolicy=continue`, or one child's OOM kills the agent.
 - Next free IDs: M118, X59, S2.
 - Governance: the new process is drafted in `swarm/ORCH/drafts/` (SHAPE, rules, HOWTO). M116's tools are merged
-  (e3a9ab0). M117 (cores 12-15) replaces the knowledge base by `knowledge/LESSONS.md`. Then the user moves the drafts
+  (e3a9ab0). M117 replaced the knowledge base by `knowledge/LESSONS.md`; its 45 results not yet in the graph
+  (`swarm/M117/RESULTS_NOT_IN_GRAPH.md`) go to the next merge. Then the user moves the drafts
   into `rules/`, and I update INDEX.md and my memory pointer.
 - The watcher is stopped (28 Nov: Claude Code reaped it when memory ran low). Restart it only when the user says so;
   until then check `squeue --me` by hand. Waiting on it: X43/PLANEBOUND nr3wt, the I95SING controls (`JOBS.md`).

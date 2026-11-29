@@ -4,7 +4,7 @@ Last updated 2026-11-20 22:07 by the orchestrator (Claude Opus 5.5)
 
 The fixed statement of the problem: goal, equations, acceptance tests, references. What is proved and what is open:
 the knowledge graph (`swarm/sw facts render --index`; files in `knowledge/graph/`); lessons from earlier attempts:
-`knowledge/INDEX.md`; the long human-readable account: `reports/guide.tex`.
+`knowledge/LESSONS.md`; the long human-readable account: `reports/guide.tex`.
 
 ## Goal
 

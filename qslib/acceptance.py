@@ -194,7 +194,7 @@ def killing_defect(d, x0=None) -> dict:
     smallest singular value, k(x) = a + w x (x - x0) (meaningful when the defect is small); for |w| > 0 also axis
     (unit vector), axis_point (a point of the rotation axis) and pitch (advance along the axis per radian: 0 for a
     rotation); second = singular_values[-2] / singular_values[0] (also small: a two-parameter symmetry group).
-    The closed form is not truncated, so the trap of truncated jets (knowledge/methods.md K26) does not arise."""
+    The closed form is not truncated, so the trap of truncated jets (knowledge/LESSONS.md K26) does not arise."""
     x, B = np.asarray(d["x"], dtype=float), np.asarray(d["B"], dtype=float)
     dB, g = np.asarray(d["dB"], dtype=float), np.asarray(d["gpsi"], dtype=float)
     n = len(x)
