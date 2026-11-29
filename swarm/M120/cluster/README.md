@@ -197,3 +197,19 @@ moved the line b = g from "nothing at degree 18" to "everything at degree 18"; t
 degree again (line at 16 or 17; universal at 17 or 18). A universal `dimension N > 0` with monomials makes
 `maccert.py univ D .. --raw raw_m8.json` the certificate job (please keep `raw_m8.json`, its sha256 and the lm
 files). If the generation fails or is killed: say at which step (`gen_bg.log`, `gen.log`).
+
+## UNIVPURE7B
+
+Priority: medium (insurance: only needed if UNIVPURE7 finds nothing at degrees 18 and 19); mod p only.
+
+```bash
+mkdir -p ../out/M120/UNIVPURE7B && python3 swarm/M120/lane/univ_probe.py 20 ../out/M120/UNIVPURE7B/forms_m7_D20.txt --raw swarm/M120/lane/raw_m7.json --lm-out ../out/M120/UNIVPURE7B/lm_m7_univ_D20_p2147483647.txt --mem 350 --timeout 170000 > ../out/M120/UNIVPURE7B/univ_m7_D20.log 2>&1; tail -n 30 ../out/M120/UNIVPURE7B/univ_m7_D20.log
+```
+
+Resources: 2 cores, 380 GB, 48 h (one Singular process, capped at 350 GB by the script).
+The universal stage-17 probe at degree 20. Measured on the workstation for this system: degree 16 takes more than
+17 min and 1.3 GB, degree 18 more than 59 min (cut by the limit at 2.4 GB); with a factor 3 per degree: degree 20
+about 20-30 h and 30-60 GB. If it does not end in 48 h, that is an answer too (report the last line).
+Cancel it if UNIVCERT7 verifies a certificate.
+Meaning as for UNIVPURE7: `K_D: dimension N > 0` with monomials -> `univcert_auto.py ../out/M120/UNIVPURE7B .. --degrees 20`
+(it expects the log name `univ_m7_D20.log` and the lm file name used here).
