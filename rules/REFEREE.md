@@ -25,7 +25,8 @@ summary. Your work is split into two phases:
 
 2. **Placement into a broader context and implications.**
   - Compare the brief and the lane's results to the knowledge graph: Does the lane actually answer the open 
-    question it was supposed to settle, or did it only prove a weaker statement? Did the brief ask what the project needs?
+    question it was supposed to settle, or did it only prove a weaker statement?
+  - Check the premise: Did the brief ask what the project needs?
     For an independent lane, carefully check the dictionary. 
   - If the results hold exactly as stated, what follows for the equilibrium problem (which facts and theorems),
     and which cases remain?
@@ -40,7 +41,7 @@ Write `swarm/<ID>/REVIEW.md`:
   id); for an independent lane, translated through the dictionary. For a new result or new evidence, write the
   proposed text: the statement with its hypotheses and exact scope, the grade, the evidence. The graph merge copies it.
 - **Open questions:** precise questions the lane's work raises; the graph merge may add them to the graph as open facts.
-- **What it answers:** your answer to the first two bullet points of step 2.
+- **What it answers:** How the results relate to the open questions + the premise check.
 - **Tools and techniques:** Only what is new and possibly relevant in the future. Be selective.
 - **Important:** anything that should be done now, above all an accepted fact that the lane's work shows wrong or
   incomplete. Put it in your final message too.
