@@ -1,6 +1,6 @@
 Last updated 2026-11-29 14:30 by M120 (Claude Fable 5.2)
 
-# M120 result (interim: part (a) is exact; probes for part (b) are pending on the cluster)
+# M120 result (part (a) exact; part (b) reduced to cluster jobs that are running; part (c) partly)
 
 Notation: the 29 selected stage-15 equations of `swarm/M112/astra/PROOF.md` Sec. 2 at a = 0 (s0 = 0), in b = -h0,
 g = g0/2 and the 19 unknowns r_k, i_k (k = 2..6), b_k (k = 2..5), t_k = t_{k,1} (k = 2..6); file
@@ -95,13 +95,27 @@ recursion behind them is M112's).
 - **(sigma, beta) chart with i2..i6 eliminated** (`lane/chart_pure.py`): on beta = 0 the target appears at chart
   degree 20, where the chart ring has 336218 monomials: larger than the raw problem (60217 per parity).
 
-## Unfinished runs and pending requests
+## Unfinished runs and pending requests (which job decides what)
 
-- Cluster, all probes mod p for part (b): UNIVPURE (job 30964529: universal ideal, degrees 18-19), LINEPURE
-  (30965684: lines b = g and b = -g/4, degrees 19-21), UNIVPURE2 (requested 13:00: universal, degrees 20-21, keeps
-  the leading monomials). What each answer means: `cluster/README.md`.
-- H0CERT (job 30963876) is superseded by item 1; if it ran, it is a second computation of the same statement with
-  FLINT's solver.
+All commands and the meaning of every ending: `cluster/README.md`. Logs arrive in
+`rounds/R13/cluster_out/M120_<request>/`. How to continue: `NOTES.md`, "RESUME HERE".
+
+| request (job) | what it is | what its answer decides |
+| --- | --- | --- |
+| UNIVPURE7 (30972319) | mod p: universal stage-17 ideal, degrees 18, 19: the forms phi(kappa, b, g) with phi r2 in it | whether part (b) has a universal certificate at degree 18 or 19 (workstation evidence says probably not: universal slices are empty up to degree 17) |
+| **UNIVCERT7 (30978786, after UNIVPURE7)** | `univcert_auto.py`: picks the monomial target from UNIVPURE7's logs, builds the certificate, checks it | **`CERTIFICATE OK` = part (b) proved**: nr2 = 0 on J_17(h0, g0, 0) for all g0 != 0 (h0 != 0 if the monomial has a power of b; h0 = 0 is item 1). `no monomial target` = look at UNIVPURE7B |
+| UNIVPURE7B (30979417) | the same probe at degree 20 (20-30 h) | whether the universal stage-17 degree is 20 |
+| **UNIVCERT7B (30980546, after UNIVPURE7B)** | the certificate at degree 20 (dense block about 200 GB; may need most of 48 h) | **`CERTIFICATE OK` = part (b) proved** (as above) |
+| UNIVPURE8 (30978787) | mod p: the stage-19 system (cutoff M = 8) on the line b = g (degrees 16-18) and universal (17, 18) | plan B: whether one more stage lowers the universal degree (M = 7 did that for lines); a positive universal answer makes `maccert.py univ D .. --raw raw_m8.json` the job |
+| EXPORTER2 (30980545) | second implementation of the stage-17 equations with every unknown kept | completes item 5 for raw_m7.json (`47 of 47 .. (ALL)`) |
+| UNIVPURE (30964529), UNIVPURE2 (30968180), LINEPURE (30965684) | mod p: stage-15 universal ideal (degrees 18-21) and stage-15 lines (19-21) | only the price of the stage-15 route; expected `dimension 0` for the universal ones. Superseded by the stage-17 route; may be cancelled |
+
+H0CERT (30963876) was cancelled: item 1 was computed on the workstation.
+If UNIVCERT7 or UNIVCERT7B ends with `CERTIFICATE OK`: write `PROOF_B.md` on the model of `PROOF_A.md` (system
+`lane/raw_m7.json`, the target and the certificate's sha256 from the log, both checkers), and the first target of
+(ii-a) is exact at every (h0, g0) with g0 != 0, relative to the exporter's equations at cutoff 7.
+If both end without a target and UNIVPURE8 is negative too: the universal route needs degree 21 or more (Singular's
+basis mod p then exceeds 48 h; see "Ideas").
 
 ## Lessons that would change a future decision
 
