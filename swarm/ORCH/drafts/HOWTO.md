@@ -23,11 +23,11 @@ Every agent: effort xhigh unless the user chose otherwise. Before launching a la
   capped systemd scope with `OOMPolicy=continue`, pinned to its cores; stops it at the limit plus 15 minutes and gives
   it one final turn to finish `PROOF.md`. Other modes: `--message <ID> <file>`, `--stop <ID>`,
   `--resume <ID> <file> <hours>`, `--collect <ID>` (copies the directory into `swarm/<ID>/lane/` with
-  `SHA256SUMS.txt`). Logs: `swarm/.state/indep_<ID>.*`. Codex's sandbox limits writes only: the lane could read
-  outside its directory, and only its rules tell it not to.
+  `SHA256SUMS.txt`; run it before the referee). Logs: `swarm/.state/indep_<ID>.*`. Codex's sandbox limits writes
+  only: the lane could read outside its directory, and only its rules tell it not to; when withholding matters, use
+  Claude.
 - **Referee:** Agent tool, opus. Prompt: "You are the referee of lane <ID>. Read `rules/REFEREE.md`. Cores <a-b>.
   Running beside you: <IDs>." Add any decision already taken. A cluster result: the same, naming the request.
-- **Round close:** Agent tool, opus; the prompts in `rules/close/`, with the round number and cores filled in.
 
 ## Watching lanes
 
@@ -50,8 +50,15 @@ Every agent: effort xhigh unless the user chose otherwise. Before launching a la
 
 A background Bash task, restarted after every exit:
 `WATCH_IGNORE='<patterns of old jobs>' bash swarm/ORCH/watch_cluster_local.sh` (current patterns in
-`WORKING_MEM.md`). It wakes on our jobs leaving the queue, new `REQ` rows in `JOBS.md`, and Codex or independent
-lanes ending. At a round's opening delete `swarm/.state/watch_*.txt` first.
+`WORKING_MEM.md`). It wakes on our jobs leaving the queue, new `REQ` rows in `JOBS.md`, lanes pausing or ending, a
+status line older than about 90 minutes, and a status line containing `URGENT:` (new). `swarm/sw status` shows all
+status lines.
+
+## Rounds
+
+- Opening (new): `swarm/ORCH/open_round.sh <n>`, then restart the watcher and commit.
+- Closing: the prompts in `rules/close/`, with the round number, the cores and the last merge commit (named at the
+  top of the round's `LANES.md`) filled in.
 
 ## Cluster
 

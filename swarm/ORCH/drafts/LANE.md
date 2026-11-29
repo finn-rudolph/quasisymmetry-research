@@ -26,10 +26,11 @@ repository only when you need it.
 - **Time limit.** Your brief gives it, with the start time. Wrap up before it.
 - **`NOTES.md` is your memory.** Below the status line: what was done (result, evidence level, file), dead ends with
   the reason, next steps. A fresh agent must be able to continue from your brief and `NOTES.md` alone.
-- **Own directory only.** Write only in `swarm/<ID>/`. No git commands: `swarm/sw sync <ID> "<one line>"` commits
-  your directory. Sync at every status update. If a tool call is denied, do not retry it in another form.
-- **Outputs:** `.txt` or `.json`, at most 2 MB. Regenerable data goes into `swarm/<ID>/scratch/` (not in git); commit
-  the generator, the command and the sha256.
+- **Own directory only.** Write only in `swarm/<ID>/`, unless your brief lets you edit shared code; then only in your
+  own git worktree. No git commands: `swarm/sw sync <ID> "<one line>"` commits your directory. Sync at every status
+  update. If a tool call is denied, do not retry it in another form.
+- **Urgent.** If you find a pitfall that could falsify other lanes' results, put it into your status line at once:
+  `STATUS HH:MM | URGENT: ...`.
 
 ## Cluster
 
@@ -38,8 +39,10 @@ computation that has no structural proof in sight. Requests of tens or hundreds 
 fitting one into the workstation. Limits per job: 32 cores, 380 GB (nodes up to 1.5 TB), 48 h.
 
 1. Write the request as a section of `swarm/<ID>/cluster/README.md`: the exact command from the repository root,
-   resources, the expected answer and what each answer means. For msolve, follow `rules/CLUSTER.md`, Submitting
-   (linear algebra `-l 44` or `-l 2`, weights).
+   resources, the expected answer and what each answer means. In every msolve command name the linear algebra:
+   `-l 44` where the expected answer is `[1]`, exact `-l 2` where a non-unit answer is read. A run with two or more
+   symbolic parameters, or expected above 32 GB, weights its guards (g = 4 by default; `python -m qslib.calibrate`
+   compares weights on a line).
 2. Register it: `swarm/sw ask <ID> <request> "<what and why>"`. `swarm/sw jobs <ID>` shows its job IDs and outcome.
 3. If your next step depends on the answer, pause: write `RESUME HERE` in `NOTES.md` (what each answer changes, what
    to do next), sync, and return "PAUSED: waiting for <requests>". Work that does not depend on the answer may go on
@@ -52,7 +55,9 @@ up, or the orchestrator asks you to stop. A pause is not an end.
 
 Write `swarm/<ID>/result.md`:
 - results, each with its evidence level and file;
-- what failed and why; unfinished runs; pending cluster requests;
+- what this says about the structure of the problem (graded, usually heuristic);
+- what failed and why, with its exact scope: what was shown to fail, under which conditions, what might still work;
+- unfinished runs; pending cluster requests;
 - lessons that would change a future decision;
 - ideas you did not pursue, and what you would try next, with time and resources.
 

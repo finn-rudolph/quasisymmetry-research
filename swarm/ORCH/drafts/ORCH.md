@@ -54,12 +54,14 @@ A lane is one agent on one focused problem.
 3. **Launch** on the user's go: record the cores, add a row to `LANES.md` (problem, setup, model, cores, time limit,
    start), commit, launch (`HOWTO.md`). A lane that edits shared code works in its own git worktree.
 4. **While it runs:**
-   - Read its status line every hour or two. If two updates show no progress, tell the user or write to its
-     `INBOX.md`.
+   - The watcher wakes you when its status line is older than about 90 minutes or contains `URGENT:`; read it
+     then. If two updates show no progress, tell the user or write to its `INBOX.md`. An urgent pitfall goes to the
+     user and into the `INBOX.md` of every running lane.
    - Submit its cluster requests at once. A lane waiting for answers pauses; resume it when they are in.
    - At its time limit plus a grace period, stop it; a short final turn writes its result.
-5. **When it ends:** a fresh referee (`rules/REFEREE.md`). Its prompt names the lane, its cores, who runs beside it
-   and decisions already taken; nothing more. Then add the usage to `LANES.md`, commit, push, tell the user.
+5. **When it ends:** for an independent lane, first collect its directory into the repository (`HOWTO.md`). Then a
+   fresh referee (`rules/REFEREE.md`). Its prompt names the lane, its cores, who runs beside it and decisions already
+   taken; nothing more. Then add the usage to `LANES.md`, commit, push, tell the user.
 6. **Anything really important** that a lane or referee flags goes to the user at once: we do it as a next lane, or
    let it go. A fresh approach that did not reach a full proof is a candidate for a development lane.
 
@@ -80,19 +82,18 @@ uses it.
   1. the merge (`MERGE.md`) and the record (`RECORD.md`), side by side;
   2. then the record's referee (`RECORD_REFEREE.md`), which also checks the merge.
 
-  Review the diffs, commit, push; from then on the round's files are frozen.
-- Opening: `rounds/R<n>/` from `rounds/template/`, update `rounds/CURRENT`, reset and restart the watcher, commit.
+  Give the merge and the record's referee the last merge commit (named in the round's `LANES.md`). Review the
+  diffs, commit, push; from then on the round's files are frozen.
+- Opening: `swarm/ORCH/open_round.sh <n>` creates `rounds/R<n>/` from the template, carries the running and paused
+  lanes and the next lanes into its `LANES.md` and the running jobs into its `JOBS.md`, records the merge commit,
+  updates `rounds/CURRENT` and resets the watcher's state. Restart the watcher, commit.
 
-## Where things live
+## Your files
 
-- One home per fact. What is true and what is open: the knowledge graph. Lessons: `knowledge/LESSONS.md`
-  (rewrite-only, short). Clean statements: `statements/`. Lanes: `LANES.md`, about 20 words and a
-  pointer each. Cluster jobs: `JOBS.md`.
-- `swarm/sw facts check` passes before every commit that touches the graph.
-- Check every diff's scope, not its content: the agent touched only what its role allows, the facts check passes, no
-  secrets. Read a hunk only when a grade rises or a fact disappears.
+- `LANES.md`: about 20 words and a pointer per lane. `JOBS.md`: the cluster jobs.
+- Check every diff's scope, not its content: the agent touched only what its role allows, no secrets, and
+  `swarm/sw facts check` passes before every commit that touches the graph. The record's referee checks the content.
 - After a repeated failure of a method, tool or process, note a lesson in `WORKING_MEM.md` for the merge if it would
   change a future decision.
 - `WORKING_MEM.md` holds only the current state and is rewritten at every change. Your memory outside the
   repository points to `INDEX.md` and `WORKING_MEM.md`.
-- Don't record who proposed something or when, unless a future reader needs it.

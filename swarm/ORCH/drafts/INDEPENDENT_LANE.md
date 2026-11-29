@@ -1,7 +1,5 @@
 # How you work
 
-This file is copied into the directory of every independent lane as `RULES.md`, next to its `BRIEF.md`.
-
 You work alone on the problem in `BRIEF.md`. Nobody answers questions; decide for yourself. You may use the tools on
 this machine (for example Python and computer algebra) and web search. Work only inside this directory, and do not
 search the rest of the file system.

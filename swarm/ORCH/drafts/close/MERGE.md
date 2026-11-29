@@ -1,15 +1,17 @@
 # Round close: the merge
 
 You merge round R<n> of the quasisymmetry swarm (`~/Code/mhd`, branch `swarm`) into the knowledge graph and
-`knowledge/LESSONS.md`. Read `rules/COMMON.md` and `knowledge/graph/README.md`. Cores <a-b>.
+`knowledge/LESSONS.md`. Read `rules/COMMON.md` and `knowledge/graph/README.md`. Cores <a-b>. The last merge was
+commit <last merge commit>.
 
 ## The graph
 
-Input: the round's reviews (`swarm/<ID>/REVIEW.md` of the lanes in `rounds/R<n>/LANES.md`, with their addenda).
+Input: every review that changed since the last merge, addenda included:
+`git diff --name-only <last merge commit> -- 'swarm/*/REVIEW.md'`.
 
 For each review, from its sections Verdicts and Relation to the graph:
-- a new result becomes a new fact, or new evidence on an existing fact; quote the verdict (file and number) in the
-  evidence entry, with its grade and scope;
+- a new result becomes a new fact, or new evidence on an existing fact. Use the review's proposed text, changed only
+  to fit the graph's form; quote the verdict (file and number);
 - a result that settles an open fact changes that fact's status;
 - a result that contradicts a fact: change nothing, list it for the orchestrator;
 - the review's Open questions become open facts, where they are precise.

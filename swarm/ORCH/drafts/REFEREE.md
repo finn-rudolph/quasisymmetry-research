@@ -25,7 +25,8 @@ Write `swarm/<ID>/REVIEW.md`:
 - **Verdicts:** per result, the statement with hypotheses, grade, evidence, file, what is missing.
 - **Errors and overstatements:** file and line, and the correct statement.
 - **Relation to the graph:** per result, whether it is new, already known, or contradicts a fact (with the fact's
-  id); for an independent lane, translated through the dictionary. The merge works from this section.
+  id); for an independent lane, translated through the dictionary. For a new result or new evidence, write the
+  proposed text: the statement with its hypotheses and exact scope, the grade, the evidence. The merge copies it.
 - **Open questions:** precise questions the lane's work raises; the merge may add them to the graph as open facts.
 - **Lessons:** the lessons that hold, the lane's and your own (`rules/COMMON.md`, Lessons).
 - **Important:** anything that should be done now. Put it in your final message too.

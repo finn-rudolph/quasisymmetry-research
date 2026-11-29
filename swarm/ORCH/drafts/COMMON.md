@@ -22,7 +22,8 @@
 
 - Never commit cluster user names, cluster home paths or e-mail addresses. Strip them from logs first.
 - Never commit `reports/notes.md`; it is the user's.
-- Nothing over 2 MB. A file cited as evidence must be in git (write it as `.txt`).
+- Nothing over 2 MB. A file cited as evidence must be in git (write it as `.txt` or `.json`). Regenerable data goes
+  into `scratch/` (not in git); commit the generator, the command and the sha256.
 
 ## Evidence levels
 
@@ -45,6 +46,7 @@ needs a second, independent engine or a referee's re-derivation before it change
   (`python -m qslib.msolve lint`). Its `-S` does not reliably saturate; use an explicit inverse. Reading answers:
   `qslib/README.md`.
 - A result with free parameters holds off the guard loci only.
+- msolve's characteristic 0 (`-P 0`) is evidence, not a certificate.
 - A Singular error does not stop a script: run Singular through `qslib.singular.run`, which fails closed.
 - A run stopped by a limit (time, memory) is unfinished, not a result. A script that ends without its answer prints
   why and exits with status 3.
@@ -58,10 +60,8 @@ needs a second, independent engine or a referee's re-derivation before it change
 
 ## Lessons
 
-`knowledge/LESSONS.md` holds the lessons that would change a future decision: a tool pitfall, a method that worked or
-failed and why (with its scope). It is short and rewrite-only: a lesson replaces or edits a line, nobody appends, and
-only the merge at a round's end changes it. Lanes write their lessons into `result.md`, referees into their review;
-name the line a lesson corrects ("corrects K63").
+A lesson that would change a future decision goes into your `result.md` or your review, naming the line of
+`knowledge/LESSONS.md` it corrects, if any. The merge at a round's end rewrites `LESSONS.md` from them.
 
 ## Running code on the workstation
 

@@ -38,7 +38,6 @@ how the orchestrator runs them. Commands: `swarm/ORCH/HOWTO.md`, Cluster. Backgr
   submitted from a pinned worktree (`git worktree add --detach ../mhd_<name> <commit>`).
 - Users cannot raise a pending job's time limit: cancel and resubmit. To continue after a likely timeout, queue a
   replacement with `--dependency=afternotok:<id>`. An `afterany` dependency also fires when the parent failed.
-- Jobs that may be preempted must not repeat sampled work on restart (use `SLURM_RESTART_COUNT`).
 
 ## Submitting
 
@@ -57,7 +56,7 @@ how the orchestrator runs them. Commands: `swarm/ORCH/HOWTO.md`, Cluster. Backgr
     (`qslib/README.md`, "Weighted inputs").
   - For `-e` runs set `--elim-drl` explicitly. Record the binary's path (master's `msolve -V` prints 0.11.0).
   - Over about 12 h: the checkpointing driver `swarm/M84/cluster/msolve_ckpt.sbatch`, images every 2-4 h, room for
-    two images (K82, K90).
+    two images (K82, K90). Delete `<tag>.ckpt/` after the run, also after a cancel.
   - Lint every input.
 - When an answer gates a lane or a statement, submit both primes at once.
 - Heavy (AX)-type runs: 32 cores, 380 GB, 24-48 h on `mit_preemptable`.
@@ -74,6 +73,7 @@ how the orchestrator runs them. Commands: `swarm/ORCH/HOWTO.md`, Cluster. Backgr
 ## Watcher
 
 `swarm/ORCH/watch_cluster_local.sh` runs as a background task and exits when one of our jobs leaves the queue, a new
-`REQ` row appears in `JOBS.md`, or a Codex lane pauses or ends. On each exit:
+`REQ` row appears in `JOBS.md`, a lane pauses or ends, a lane's status line is older than about 90 minutes, or a
+status line contains `URGENT:`. On each exit:
 read its output, act, restart it. It retries silently while ssh is down and keeps its state in
 `swarm/.state/watch_*.txt`; `WATCH_IGNORE` (a regex) leaves out jobs such as a census's array tasks.
