@@ -22,7 +22,7 @@ Every agent: effort xhigh unless the user chose otherwise. Before launching a la
   `BRIEF.md` (from `swarm/<ID>/BRIEF.md`, plus start time and limits), `RULES.md` (from `rules/INDEPENDENT_LANE.md`),
   `NOTES.md` and `INBOX.md`; runs the agent (`codex --search exec`, or `claude -p` in Claude Code's sandbox) in a
   capped systemd scope with `OOMPolicy=continue`, pinned to its cores; stops it at the limit plus 15 minutes and gives
-  it one final turn to finish `PROOF.md`. Other modes: `--message <ID> <file>`, `--stop <ID>`,
+  it one final turn to finish `result.md`. Other modes: `--message <ID> <file>`, `--stop <ID>`,
   `--resume <ID> <file> <hours>`, `--collect <ID>` (copies the directory into `swarm/<ID>/lane/` with
   `SHA256SUMS.txt`; run it before the referee). Logs: `swarm/.state/indep_<ID>.*`. Codex's sandbox limits writes
   only: the lane could read outside its directory, and only its rules tell it not to; when withholding matters, use

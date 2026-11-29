@@ -30,8 +30,8 @@
 #   agents' runs, the RAM less 6 GB) with MemoryMax=<memory MB>, MemorySwapMax=0 and OOMPolicy=continue (a process
 #   above the cap is killed, the agent goes on), pinned to <cores> with taskset; OMP_NUM_THREADS etc. = the core count.
 # Time: the agent is told its limit (first message and BRIEF.md). At the limit plus GRACE_MIN minutes (default 15)
-#   the scope is stopped and one short final turn (at most FINAL_MIN minutes, default 15) brings PROOF.md up to date.
-#   The final turn also runs when the agent ended earlier without PROOF.md, or was stopped with --stop. An agent that
+#   the scope is stopped and one short final turn (at most FINAL_MIN minutes, default 15) brings result.md up to date.
+#   The final turn also runs when the agent ended earlier without result.md, or was stopped with --stop. An agent that
 #   dies before its limit (a signal: e.g. its own process killed for memory) is resumed, at most twice.
 # Files (swarm/.state/): indep_<ID>.log (one line per event; the last is 'launcher exits', which the watcher
 #   reports), indep_<ID>.jsonl (the agent's events), indep_<ID>.err, indep_<ID>.last.md (the last message of the last
@@ -181,20 +181,20 @@ $(hm "$DEADLINE")." "$left"; rc=$?
     wrap=""
     if [ -f "$S/indep_$ID.stop" ] || [ "$rc" = 124 ]; then
       wrap="Your time is up and your run has been stopped."
-    elif [ ! -s "$DIR/PROOF.md" ]; then
+    elif [ ! -s "$DIR/result.md" ]; then
       if [ "$rc" != 0 ] && [ "$rc" -lt 128 ] && [ "${DT:-0}" -lt 120 ]; then log "the agent failed at once (rc $rc; see indep_$ID.err): no final turn"
-      else wrap="You stopped without writing PROOF.md."; fi
+      else wrap="You stopped without writing result.md."; fi
     fi
     if [ -n "$wrap" ]; then
       log "final turn"
-      run_turn resume "$wrap Now bring PROOF.md up to date with everything you have: what you proved, with complete \
+      run_turn resume "$wrap Now bring result.md up to date with everything you have: what you proved, with complete \
 arguments; what remains open; the ideas you did not pursue and what you would try next. Start no new computations: you \
 have $((FINAL / 60)) minutes. Then stop." "$FINAL"
     fi
   fi
   [ -f "$S/indep_$ID.msg" ] && log "a message was not delivered: $S/indep_$ID.msg"
   rm -f "$S/indep_$ID.stop" "$S/indep_$ID.pid"
-  log "launcher exits after $TURN turns ($([ -s "$DIR/PROOF.md" ] && echo 'PROOF.md present' || echo 'no PROOF.md'))"
+  log "launcher exits after $TURN turns ($([ -s "$DIR/result.md" ] && echo 'result.md present' || echo 'no result.md'))"
 }
 
 # --- launch --------------------------------------------------------------------------------------------------------
