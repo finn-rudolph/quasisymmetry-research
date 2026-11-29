@@ -309,7 +309,9 @@ def solve_abcd(names, rows, row, C, cidx, Tp, P, threads, workdir, say, batch, c
         counts.append(len(ent))
         data.append(len(ent))
         for j, c in ent:
-            data.append(j); data.append(c)
+            if abs(c) >> 78:
+                raise RuntimeError("a coefficient of 78 bits or more: dixon_abcd.c's 128-bit residual could overflow")
+            data.append(j); data.append(c >> 32); data.append(c & 0xFFFFFFFF)
     pl = sorted(piv.items())
     work = Path(workdir)
     work.mkdir(parents=True, exist_ok=True)

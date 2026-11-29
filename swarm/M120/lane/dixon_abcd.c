@@ -3,7 +3,8 @@
 
    Input (binary, little-endian int64): N, r, r1, p, nt; then nt pairs (col, val): the right-hand side e_t (a sparse
    integer vector); then r1 pairs (column, row): the "pivot rows", pivot columns ascending; then for each of the N
-   rows: nnz, then nnz pairs (col, val).  A is the N x r integer matrix (sparse rows, |val| < 2^62), p a prime < 2^31.  Required: the pivot row of column c has its first non-zero
+   rows: nnz, then nnz triples (col, hi, lo) with val = hi * 2^32 + lo, 0 <= lo < 2^32.  A is the N x r integer
+   matrix (sparse rows, |val| < 2^78 so that the 128-bit sums of the residual cannot overflow), p a prime < 2^31.  Required: the pivot row of column c has its first non-zero
    entry at column c (so the pivot rows are triangular on the pivot columns), and A has rank r mod p.
    1. Schur complement mod p: every other row is reduced by the pivot rows (sparse), its entries on the r2 = r - r1
       non-pivot columns form a row of the dense matrix S ((N - r1) x r2).
@@ -46,7 +47,8 @@ static int64_t rd(FILE *f)
 }
 
 static int64_t N, r, r1, r2, p, t;
-static int64_t *rowptr, *val;
+static int64_t *rowptr;
+static i128 *val;
 static int32_t *col;
 static uint32_t *vmod;
 static int64_t *pivcol, *pivrow, *ispiv, *dcol, *rest;
@@ -119,19 +121,20 @@ int main(int argc, char **argv)
     for (int64_t i = 0; i < N; i++) if (rowkind[i] < 0) rest[nrest++] = i;
     rowptr = malloc((N + 1) * 8);
     int64_t cap = 1 << 20, nnz = 0;
-    col = malloc(cap * 4); val = malloc(cap * 8); vmod = malloc(cap * 4);
+    col = malloc(cap * 4); val = malloc(cap * sizeof(i128)); vmod = malloc(cap * 4);
     for (int64_t i = 0; i < N; i++) {
         rowptr[i] = nnz;
         int64_t k = rd(in);
         if (nnz + k > cap) {
             while (nnz + k > cap) cap *= 2;
-            col = realloc(col, cap * 4); val = realloc(val, cap * 8); vmod = realloc(vmod, cap * 4);
+            col = realloc(col, cap * 4); val = realloc(val, cap * sizeof(i128)); vmod = realloc(vmod, cap * 4);
         }
         int64_t first = r; uint32_t lead = 0;
         for (int64_t e = 0; e < k; e++) {
-            int64_t c = rd(in), v = rd(in);
-            if (c < 0 || c >= r) { fprintf(stderr, "bad column\n"); return 2; }
-            int64_t m = v % p; if (m < 0) m += p;
+            int64_t c = rd(in), hi = rd(in), lo = rd(in);
+            if (c < 0 || c >= r || lo < 0 || lo >= ((int64_t) 1 << 32)) { fprintf(stderr, "bad entry\n"); return 2; }
+            i128 v = (i128) hi * ((i128) 1 << 32) + (i128) lo;
+            int64_t m = (int64_t) (v % (i128) p); if (m < 0) m += p;
             col[nnz] = (int32_t) c; val[nnz] = v; vmod[nnz] = (uint32_t) m; nnz++;
             if (m && c < first) { first = c; lead = (uint32_t) m; }
         }
@@ -287,7 +290,7 @@ int main(int argc, char **argv)
                 if (!x[k]) continue;
                 int64_t i = R[k];
                 for (int64_t e = rowptr[i]; e < rowptr[i + 1]; e++)
-                    v[col[e]] += (i128) val[e] * (i128) x[k];
+                    v[col[e]] += val[e] * (i128) x[k];
             }
             int zero = 1;
             for (int64_t j = 0; j < r; j++) {
