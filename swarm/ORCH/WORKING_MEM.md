@@ -8,6 +8,9 @@ everything since commit 7f3423a (named at the top of R13's `LANES.md`). Lessons 
 
 - Running: the R13 strategy agent (Opus xhigh, Agent tool, background, not a lane; agent ID in
   `swarm/.state/STRAT13.agent`): writes `rounds/R13/STRATEGY.md` on X58's proposed lanes and M120; does not commit.
+- Running: M120's brief writer (Opus xhigh, background, cores 0-7; agent ID in `swarm/.state/M120-brief.agent`):
+  writes `swarm/M120/BRIEF.md` (now a placeholder) and `BRIEF_NOTES.md`; does not commit. Read critically, show the
+  user; launch only on the user's go.
 - M119 ended 28 Nov 22:52 (`swarm/M119/REVIEW.md`): the experiment is sound; its (i) at stage 10
   is [fc3ae9bc]; modestly new: four exact stage-10 points (one on h0 = 0), an explicit surface containing Z with a
   one-rank test, planes v = 0 and s0 = -2h0, J_8 nonempty everywhere; proposed graph text in its REVIEW.md.
@@ -15,7 +18,7 @@ everything since commit 7f3423a (named at the top of R13's `LANES.md`). Lessons 
   in `swarm/M112/REVIEW.md`). M112 enters R13's graph merge.
 - Cluster checkout cleaned 28 Nov (R13 `JOBS.md` NOTE row, lesson in R13 `LESSONS.md`); `HOWTO.md` checks it is clean
   before every submission.
-- Next free IDs: M120, X59, S2.
+- Next free IDs: M121, X59, S2 (M120 reserved for the proposed lane).
 - Cluster: nothing queued or running (28 Nov 22:48); reachable again.
 - Watcher: stopped since 28 Nov (reaped when memory ran low); restart only when the user says so. Its patterns:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig'`.
