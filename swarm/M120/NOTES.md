@@ -1,4 +1,4 @@
-STATUS 13:25 | now: part (b): waiting for the cluster probes UNIVPURE (universal degrees 18-19), LINEPURE (lines, 19-21), UNIVPURE2 (universal 20-21); here: stage-17 equations (M = 7) on lines, universal slice at degree 18 | since last: PART (a) EXACT (PROOF_A.md; certificate checked by two programs); H0CERT cancelled as agreed; maccert.py handles the universal ring, polynomial targets and other systems (--raw) | next: act on the probes (NOTES, RESUME HERE); if a universal degree <= 21 exists, one certificate job settles the first target of (ii-a)
+STATUS 13:45 | now: part (b) through the STAGE-17 system (47 equations, lane/raw_m7.json): with it the generic line b = g has the first target at pure degree 18 mod p (the 29 stage-15 equations: nothing at 18); universal probe at degree 18 running here and requested (UNIVPURE7) | since last: part (a) exact (PROOF_A.md); raw29.json reproduced bit for bit from the exporter; stage-15 universal slices empty up to degree 18 (so UNIVPURE/UNIVPURE2 will probably say dimension 0) | next: the universal stage-17 forms; then one certificate job (maccert.py univ .. --raw raw_m7.json --solver abcd)
 
 # M120 notes
 
@@ -33,11 +33,22 @@ What to do with the answers:
    `result.md`, ideas). Then look at LINEPURE: if a line has `dimension > 0` at degree D <= 21, a line certificate
    (`maccert.py B1:B0 D "k^a*s^c*r2" .. --solver abcd`) is a cluster job of 30-200 GB; but lines one by one do not
    give the plane.
-3. **M = 7 (stage 17).** `lane/sysgen7.py 7 b=g` writes the 47 selected stage-17 equations on a line
-   (`scratch/lane/raw_m7_bg.json`; `--raw` in `maccert.py` and `univ_probe.py`). Mod p on b = g and b = 0: no
-   form at degrees 16, 17; degree 18 on b = g: see `scratch/lane/univ_probe_m7_bg_D18.txt` (if it is non-zero
-   there while M = 6 is zero, the universal M = 7 system is the better target; its generation with b and g
-   symbolic needs more than 3 GB: `SW_MEM_GB=6` or the cluster).
+3. **M = 7 (stage 17): the main route since 13:35.** `lane/raw_m7.json` = the exporter's selection with cutoff
+   M = 7 at a = 0 (`lane/sysgen7.py 7`, 4 min, 6 GB; sha256 0242d497..): 47 equations = the 29 of raw29.json
+   (identical strings) + 18 of group 7; unknowns + b6, i7, r7, t7j1. They are necessary for jets in J_17 (M112
+   PROOF.md Sec. 2 is written for a general cutoff M; `verify.equations` only hard-codes a count check for M <= 6,
+   which sysgen7.py bypasses by reading the same Singular output).
+   - Mod p, line b = g (`sysgen7.py 7 b=g` -> `scratch/lane/raw_m7_bg.json`; `univ_probe.py 18 .. --line 0:1 --raw ..`):
+     K_18 has dimension 14: kappa^a s^c r2 in the degree-18 piece for a = 0..13 (also s^16 r2). With M = 6: K_18 = 0.
+     Dimension 38439 (parity 1), triangular 18881, dense block 25439 x 19558 = 3.7 GB: a certificate on this line fits
+     the workstation (`maccert.py 0:1 18 "k^13*s^3*r2" OUT --raw scratch/lane/raw_m7_bg.json --lm scratch/lane/lm_m7_bg_D18.txt --prime 2147483647 --solver abcd`).
+   - Universal (26 variables; 181k monomials per parity at degree 18): probe running here
+     (`scratch/lane/univ_probe_m7_univ_D18.txt`, may hit the 1 h limit) and requested as UNIVPURE7 (degrees 18, 19).
+     If K_18 or K_19 is good (item 1 above with `--raw swarm/M120/lane/raw_m7.json`), ONE certificate job settles
+     the first target of (ii-a) on the whole plane at stage 17. Estimated dense block at degree 18: about 40 GB,
+     LU 40 min on 8 cores.
+   - For M = 6 the universal slices are empty up to degree 18 (`scratch/lane/univ_probe_slice3_18.txt`), so the
+     universal degree with 29 equations is probably >= 22: UNIVPURE and UNIVPURE2 will most likely say `dimension 0`.
 
 ## Where things stand (12:15)
 
