@@ -1,8 +1,7 @@
 # Brief writer for a lane in the repository
 
 Also read `rules/COMMON.md`. You get a problem in a few lines from the user and the orchestrator, the lane's ID and
-the setup they chose: which known results to include or withhold, the angle to start from, cluster or not, model,
-cores, time limit.
+the setup they chose: the angle to start from, model, cores, time limit.
 
 ## First: is it already solved?
 

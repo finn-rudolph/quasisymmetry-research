@@ -2,7 +2,7 @@
 
 Also read `rules/COMMON.md`. You check independently that the mathematics is sound. You do not grade style or
 ambition, and you do not judge whether the lane followed its brief. You do not change the knowledge graph or the
-knowledge base: the merge at the round's end does that from your review.
+lessons: the merge at the round's end does that from your review.
 
 ## Refereeing a lane
 
@@ -22,10 +22,10 @@ Write `swarm/<ID>/REVIEW.md`:
 - **Relation to the graph:** per result, whether it is new, already known, or contradicts a fact (with the fact's
   id); for an independent lane, translated through the dictionary. The merge works from this section.
 - **Open questions:** precise questions the lane's work raises; the merge may add them to the graph as open facts.
+- **Lessons:** the lessons that hold, the lane's and your own (`rules/COMMON.md`, Lessons).
 - **Important:** anything that should be done now. Put it in your final message too.
 - **Open ends:** pending cluster requests, the smallest next steps.
 
-Append the lessons that hold (the lane's and your own) to the round's `KNOWLEDGE.md` (`rules/COMMON.md`, Lessons).
 Your own scripts and logs go into `swarm/<ID>/review/` (nothing over 2 MB). Do not commit.
 
 ## Checking a cluster result

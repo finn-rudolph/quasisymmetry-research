@@ -12,9 +12,9 @@
 
 - What is proved, claimed and open: the knowledge graph (`swarm/sw facts render --index`; `--topic <tag>` and
   `swarm/sw facts show <id>` for detail). Use it when you need it; nothing in it is required reading.
-- Lessons about methods and tools: `knowledge/INDEX.md` and the round's `KNOWLEDGE.md`.
+- Lessons about methods and tools: `knowledge/LESSONS.md`.
 - Clean, self-contained statements of open questions: `statements/`.
-- The current round is named in `rounds/CURRENT`; its directory holds `LANES.md`, `KNOWLEDGE.md` and `JOBS.md`.
+- The current round is named in `rounds/CURRENT`; its directory holds `LANES.md` and `JOBS.md`.
 - Lanes live in `swarm/<ID>/`. File map: `INDEX.md`.
 - One home per fact: point to sources instead of restating them.
 
@@ -58,10 +58,10 @@ needs a second, independent engine or a referee's re-derivation before it change
 
 ## Lessons
 
-Append a lesson to the round's `KNOWLEDGE.md` only if it would change a future decision: a method that worked, an
-approach that failed and why (with its scope), a tool pitfall. A few lines, with a pointer; if it corrects an entry of
-the knowledge base, name it ("corrects K63"). Lanes put their lessons into `result.md`; the referee appends those
-that hold.
+`knowledge/LESSONS.md` holds the lessons that would change a future decision: a tool pitfall, a method that worked or
+failed and why (with its scope). It is short and rewrite-only: a lesson replaces or edits a line, nobody appends, and
+only the merge at a round's end changes it. Lanes write their lessons into `result.md`, referees into their review;
+name the line a lesson corrects ("corrects K63").
 
 ## Running code on the workstation
 

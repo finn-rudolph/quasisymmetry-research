@@ -72,8 +72,8 @@ uses it.
 ## A round's life
 
 - A round ends at a merge point. You or the user propose it; you agree on it. No schedule.
-- During a round, results stand in the lanes' files and their reviews; lessons are appended to the round's
-  `KNOWLEDGE.md`. The graph and the knowledge base change only at the merge.
+- During a round, results and lessons stand in the lanes' files and their reviews. The graph and
+  `knowledge/LESSONS.md` change only at the merge.
 - Closing, with the prompts in `rules/close/` (Opus, fresh context):
   1. the merge (`MERGE.md`) and the record (`RECORD.md`), side by side;
   2. then the record's referee (`RECORD_REFEREE.md`), which also checks the merge.
@@ -83,13 +83,13 @@ uses it.
 
 ## Where things live
 
-- One home per fact. What is true and what is open: the knowledge graph. Lessons: the knowledge base (during a
-  round, the round's `KNOWLEDGE.md`). Clean statements: `statements/`. Lanes: `LANES.md`, about 20 words and a
+- One home per fact. What is true and what is open: the knowledge graph. Lessons: `knowledge/LESSONS.md`
+  (rewrite-only, short). Clean statements: `statements/`. Lanes: `LANES.md`, about 20 words and a
   pointer each. Cluster jobs: `JOBS.md`.
 - `swarm/sw facts check` passes before every commit that touches the graph.
 - Check every diff's scope, not its content: the agent touched only what its role allows, the facts check passes, no
   secrets. Read a hunk only when a grade rises or a fact disappears.
-- After a repeated failure of a method, tool or process, append a lesson to the round's `KNOWLEDGE.md` if it would
+- After a repeated failure of a method, tool or process, note a lesson in `WORKING_MEM.md` for the merge if it would
   change a future decision.
 - `WORKING_MEM.md` holds only the current state and is rewritten at every change. Your memory outside the
   repository points to `INDEX.md` and `WORKING_MEM.md`.

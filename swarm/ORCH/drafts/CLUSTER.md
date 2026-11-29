@@ -1,8 +1,8 @@
 # Cluster (orchestrator only)
 
 Lanes in the repository request jobs (`rules/LANE.md`, Cluster); independent lanes have no cluster. This file is
-how the orchestrator runs them. Commands: `swarm/ORCH/HOWTO.md`, Cluster. Background and measurements: the knowledge base
-entries named below.
+how the orchestrator runs them. Commands: `swarm/ORCH/HOWTO.md`, Cluster. Background and measurements: the lessons
+(`knowledge/LESSONS.md`) named below.
 
 ## Safety
 

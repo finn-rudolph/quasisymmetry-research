@@ -65,11 +65,11 @@ writes `REVIEW.md`. It does not touch the graph.
 ## Rounds
 
 - A round ends at a merge point. Either of us proposes it; we agree. No schedule; rounds will be short.
-- During a round: agents append lessons to the round's `KNOWLEDGE.md`; brief writers read the round's reviews, since
-  the graph is not yet updated.
+- During a round: lessons stand in the reviews; brief writers read the round's reviews, since the graph is not yet
+  updated.
 - Closing:
-  1. A merge agent brings the reviews into the graph (results and the open questions they raise) and
-     `KNOWLEDGE.md` into the knowledge base.
+  1. A merge agent brings the reviews into the graph (results and the open questions they raise) and rewrites
+     `knowledge/LESSONS.md` (short, rewrite-only) with their lessons.
   2. A drafter writes `RESULTS.md`, what we understand now.
   3. A referee checks the record and the merge.
 

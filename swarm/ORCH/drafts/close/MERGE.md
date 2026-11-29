@@ -1,7 +1,7 @@
 # Round close: the merge
 
-You merge round R<n> of the quasisymmetry swarm (`~/Code/mhd`, branch `swarm`) into the knowledge graph and the
-knowledge base. Read `rules/COMMON.md` and `knowledge/graph/README.md`. Cores <a-b>.
+You merge round R<n> of the quasisymmetry swarm (`~/Code/mhd`, branch `swarm`) into the knowledge graph and
+`knowledge/LESSONS.md`. Read `rules/COMMON.md` and `knowledge/graph/README.md`. Cores <a-b>.
 
 ## The graph
 
@@ -17,23 +17,15 @@ For each review, from its sections Verdicts and Relation to the graph:
 Then tidy what you touched: merge duplicates, mark restatements with `supersedes`, fix `depends_on` links. Run
 `swarm/sw facts check` until it passes.
 
-## The knowledge base
+## Lessons
 
-Input: `rounds/R<n>/KNOWLEDGE.md`, appended to during the round without cleanup. The knowledge base:
-`knowledge/INDEX.md` (one line per entry), the topic files `mathematics.md`, `methods.md`, `process.md`, and
-`knowledge/attempts.md` (attempts per open statement).
-
-For each entry, decide:
-- **merge** into an existing entry: rewrite it as one current statement (no "update" bullets);
-- **new** entry, only if none fits, with its line in `INDEX.md`;
-- **attempt:** a line in `attempts.md`, under its statement;
-- **drop:** a result (those belong in the graph), a one-off, or already known.
-
-Remove what the round made stale: superseded lessons, attempts a result has closed. Each removal gets a row in
-`knowledge/review_log.md` (reason, the commit that holds the text). A pitfall that can silently falsify a result is
-stated in full in `INDEX.md`.
+Input: the Lessons sections of the round's reviews, and the lessons the orchestrator noted in
+`swarm/ORCH/WORKING_MEM.md`. Rewrite `knowledge/LESSONS.md` with them: a lesson that corrects or refines a line
+replaces it; a new one gets a line only if it would change a future decision; lines the round made stale go. Keep the
+file under its limit (about 1,500 words): what does not fit, the weakest goes. One or two lines per lesson, with its
+scope and a pointer.
 
 ## Report
 
 Do not commit. End with two tables: fact -> new / evidence added / status changed / opened / contradiction, and
-knowledge entry -> merged into / new / attempt / dropped / removed, each with the reason.
+lesson -> new / replaced / removed, each with the reason.
