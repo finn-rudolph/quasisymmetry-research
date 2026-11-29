@@ -1,3 +1,4 @@
+#define _DEFAULT_SOURCE
 /* M120: p-adic (Dixon) lifting for  y A[R, :] = e_t  on a Macaulay matrix, with a triangular block taken out.
 
    Input (binary, little-endian int64): N, r, r1, p, nt; then nt pairs (col, val): the right-hand side e_t (a sparse
@@ -25,6 +26,8 @@
 #include <string.h>
 #include <time.h>
 #include <omp.h>
+#include <unistd.h>
+#include <sys/mman.h>
 
 typedef __int128 i128;
 
@@ -194,12 +197,21 @@ int main(int argc, char **argv)
     printf("LU rank=%ld time %.0f\n", (long) r2, now() - t0); fflush(stdout);
     uint64_t *invd = malloc((r2 + 1) * 8);
     for (int64_t i = 0; i < r2; i++) invd[i] = modinv(S[i][i]);
-    /* pack the r2 pivot rows to 32 bits in place (all their entries are reduced): half the memory traffic per sweep */
+    /* pack the r2 pivot rows to 32 bits in place (all their entries are reduced): half the memory traffic per sweep;
+       the freed halves and the rows that are not pivot rows go back to the system */
     #pragma omp parallel for schedule(static)
     for (int64_t i = 0; i < r2; i++) {
         uint64_t *src = S[i];
         uint32_t *dst = (uint32_t *) S[i];
         for (int64_t j = 0; j < r2; j++) dst[j] = (uint32_t) (src[j] % pp);
+    }
+    {
+        uintptr_t page = (uintptr_t) sysconf(_SC_PAGESIZE);
+        for (int64_t i = 0; i < nrest; i++) {
+            uintptr_t lo = (uintptr_t) S[i] + (i < r2 ? (uintptr_t) r2 * 4 : 0), hi = (uintptr_t) S[i] + (uintptr_t) w2 * 8;
+            lo = (lo + page - 1) / page * page; hi = hi / page * page;
+            if (hi > lo) madvise((void *) lo, hi - lo, MADV_DONTNEED);
+        }
     }
     int64_t *R = malloc(r * 8);                      /* rows in the order of the digits */
     for (int64_t k = 0; k < r1; k++) R[k] = pivrow[k];
