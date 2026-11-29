@@ -1,6 +1,6 @@
 """M120: the universal pure-degree probe, mod p (CLAIM level).
 
-Universal ideal I: the 29 homogenised polynomials in kappa = k, b, g and the 19 unknowns (hgb.ring_and_polys("univ")),
+Universal ideal I: the 29 homogenised polynomials in kappa = k, b, g and the 19 unknowns (maccert.line_generators),
 or with --line B1:B0 the line ideal (variables k, s) as a test.  Truncated Groebner basis mod p up to degree D
 (Singular).  K_D = { forms phi in (k, b, g) of degree D - 2 : phi * r2 in I_D }  (the normal forms of mu * r2 for all
 monomials mu, then linear algebra mod p here).  Printed:
@@ -21,7 +21,6 @@ from fractions import Fraction
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import hgb  # noqa: E402
 import maccert  # noqa: E402
 from qslib import singular  # noqa: E402
 
@@ -32,11 +31,13 @@ ap.add_argument("--betas", default="0,1,-1,1/2,-1/2,2,-2,1/4,3")
 ap.add_argument("--extra", default="", help="extra generators, comma-separated (e.g. the slice r2-3*k^2)")
 ap.add_argument("--mult", default="r2", help="K_D = forms phi with phi * MULT in the ideal (default r2; 1 with a slice)")
 ap.add_argument("--timeout", type=float, default=3300); ap.add_argument("--mem", type=float, default=2.5)
+ap.add_argument("--lm-out", default=None, help="write the leading monomials in the format of maccert.py --lm")
 args = ap.parse_args()
 P, D = args.prime, args.D
-names, w, polys = hgb.ring_and_polys(args.line or "univ")
+names, w, odd, igens = maccert.line_generators(args.line or "univ")    # maccert's ring: its --lm file can be reused
 par = [v for v in ("k", "b", "g", "s") if v in names]              # the parameter variables
-gens = [hgb.txt(f, names, P) for f in polys] + [e for e in args.extra.split(",") if e]
+gens = ["+".join(str(c % P) + "".join(f"*{n}^{e}" for n, e in zip(names, m) if e) for m, c in g.items()) for g in igens] \
+    + [e for e in args.extra.split(",") if e]
 mus = []
 
 
@@ -159,7 +160,9 @@ if "b" in par and kernel:
             print(f"line b = {bt} g: gcd of the restrictions has degree {len(g) - 1} in x = g/kappa, lowest power x^{low}"
                   + (": a power of x, so r2 = 0 on this line where kappa g != 0 (mod p)" if low == len(g) - 1 else
                      f": {len(g) - 1 - low} possible exceptional values of g/kappa (roots mod p or in an extension)"))
-odd = [1 if (n in ("s", "b", "g") or n[0] in "ibt") else 0 for n in names]
+if args.lm_out:
+    Path(args.lm_out).write_text("\n".join(",".join(map(str, e)) for e in lms) + "\n")
+    print(f"leading monomials (maccert.py --lm; prime {P}; only valid without --extra) written to {args.lm_out}", flush=True)
 for parity in (0, 1):
     C = maccert.nonstandard(w, odd, D, parity, lms)
     tot = len(maccert.monomials(w, odd, D, parity))

@@ -1,4 +1,4 @@
-Last updated 2026-11-29 13:00 by M120 (Claude Fable 5.2)
+Last updated 2026-11-29 13:10 by M120 (Claude Fable 5.2)
 
 # M120 cluster requests
 
@@ -96,3 +96,26 @@ b = 0 at degree 18; a dense solve is affordable up to about 10^5). `dimension 0`
 needs degree 22 or more, and a certificate of this kind is out of reach there without sparse exact linear algebra.
 The lines: b = g (beta = 1) and b = -g/4 (beta = -1/4, inside the part -1/2 < beta < 0 of D_ell,0).
 A run that ends by the time limit or the memory cap is unfinished: report which.
+
+## UNIVPURE2
+
+Priority: high for part (b) (the first target of (ii-a) at every (h0, g0)); mod p only (a CLAIM-level probe).
+
+```bash
+mkdir -p ../out/M120/UNIVPURE2 && for D in 20 21; do python3 swarm/M120/lane/univ_probe.py $D ../out/M120/UNIVPURE2/forms_D$D.txt --lm-out ../out/M120/UNIVPURE2/lm_univ_D${D}_p2147483647.txt --mem 180 --timeout 170000 > ../out/M120/UNIVPURE2/univ_D$D.log 2>&1 & done; wait; tail -n 25 ../out/M120/UNIVPURE2/*.log
+```
+
+Resources: 4 cores, 380 GB, 48 h (two Singular processes, each capped at 180 GB by the script).
+The same probe as UNIVPURE, two degrees higher, and it keeps the leading monomials (the `lm_univ_*` files: please
+keep them on the cluster; a certificate job would read them). Extrapolation from the workstation (the universal
+ideal with one extra generator: 79 s, 231 s, 631 s at degrees 15, 16, 17; 1.2 GB at 17): a factor 3 in time and 2.5
+in memory per degree, so about 6 h and 20 GB at degree 20, 18 h and 50 GB at degree 21. The last step of the script
+(counting the dimension per parity in Python) may take another hour or two; the lines `K_D: ...` come before it.
+Meaning of the answers:
+- `K_D: dimension N > 0` and, for the lines listed, `a power of x`: the forms of K_D (file `forms_D*.txt`) are the
+  targets of universal certificates; I then check that their common zeros avoid kappa g != 0 and request the exact
+  certificate (`maccert.py univ D .. --solver abcd`, which needs 8 bytes times (rows - triangular) x (pivots -
+  triangular): 150-450 GB at these degrees). That would settle the first target of (ii-a) on the whole plane.
+- `dimension 0` at both degrees: the universal pure degree is above 21; a certificate of this kind then needs
+  either degree 22 or more (beyond a 48 h Groebner run in Singular) or another formulation.
+- A run that ends by the time limit or the memory cap is unfinished: report which, and the last `SIZE` line if any.
