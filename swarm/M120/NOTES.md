@@ -18,7 +18,19 @@ every real (h0, g0) with h0 != 0, g0 != 0. Pending on the cluster (all mod p pro
   part (b) is done; write `PROOF_B.md` on the model of `PROOF_A.md` (statement: nr2 = 0 on J_17(h0, g0, 0) for all
   g0 != 0 [and h0 != 0 if the monomial has a power of b; then h0 = 0 is PROOF_A]; system `lane/raw_m7.json`,
   sha256 0242d497..; certificate sha256 from the log; both checkers).
-- **UNIVPURE8** (requested 14:44): plan B, the stage-19 system (M = 8) on b = g and universal.
+- **UNIVPURE7B** (30979417) -> **UNIVCERT7B** (30980546, after it; 760 GB): the same pair at degree 20. The
+  workstation says the universal stage-17 slices are empty up to degree 17 (on b = g they collapse at 16, two below
+  the raw degree 18), so degree 20 is the likely one. `CERTIFICATE OK` in UNIVCERT7B's log = part (b) done.
+- **UNIVPURE8** (30978787): plan B, the stage-19 system (M = 8) on b = g and universal.
+- **EXPORTER2** (30980545): `exporter2.py 7` with every unknown kept; expected `47 of 47 .. (ALL)`.
+- The table in `result.md` ("Unfinished runs and pending requests") says what each answer decides.
+- Workstation runs cut by the suspension of 15:10 (restart if wanted): `lane/linechain.sh g8 g/8`,
+  `linechain.sh g4 g/4`, `linechain.sh mg2 -g/2` (stage-17 certificates on the special lines 16 h0 + g0 = 0,
+  8 h0 + g0 = 0, g0 = 4 h0; 45 min each, one at a time: the certificate step needs 4 GB); the line b = -g/4:
+  probe done (`scratch/lane/line2/probe18.log`: the same 14 monomials as on b = g), certificate
+  `scratch/lane/line2/` (rerun the maccert.py command of `line2/run.sh` if `check.log` is missing); the universal
+  stage-17 slice at degree 18 (`scratch/lane/univ_probe_m7_univ_slice3_D18.txt`; needs about an hour, so it sits at
+  the workstation's limit).
 - **UNIVPURE** (30964529), **UNIVPURE2** (30968180): universal stage-15 ideal, degrees 18-19 and 20-21; expected
   `dimension 0` (the stage-15 universal slices are empty up to degree 18).
 - **LINEPURE** (30965684): stage-15 lines b = g and b = -g/4, degrees 19, 20, 21 (now of minor interest).
