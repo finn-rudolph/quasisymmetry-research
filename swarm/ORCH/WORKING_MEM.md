@@ -6,13 +6,15 @@ everything since commit 7f3423a (named at the top of R13's `LANES.md`). Lessons 
 
 ## Now (28 Nov 21:18)
 
-- Running: two Opus xhigh referees (Agent tool, background; agent IDs in `swarm/.state/<ID>.agent`):
-  - M119, cores 0-7: soundness and novelty of the user's astra-ultra-AX experiment (`swarm/M119/BRIEF.md`; copy in
-    `swarm/M119/lane/`). Writes `swarm/M119/REVIEW.md`; does not commit.
-  - M112/AXREPRO cluster-result check, cores 8-11: a dated addendum to `swarm/M112/REVIEW.md`. Then M112 enters
-    R13's graph merge (the user agreed).
+- Running: M119's referee (Opus xhigh, Agent tool, background, cores 0-7; agent ID in `swarm/.state/M119.agent`):
+  soundness and novelty of the user's astra-ultra-AX experiment (`swarm/M119/BRIEF.md`; copy in `swarm/M119/lane/`).
+  Writes `swarm/M119/REVIEW.md`; does not commit.
+- Done: M112/AXREPRO check (29caeb2): verdicts 4-7 ACCEPTED, relative to the experiment's single exporter (addendum
+  in `swarm/M112/REVIEW.md`). M112 enters R13's graph merge.
+- Open: the cluster checkout has been `+dirty` since 25 Nov (R13 `LESSONS.md`); find out why with
+  `git status --short` there. SSH to the cluster hung at 21:5x (control master stale after a workstation suspend).
 - Next free IDs: M120, X59, S2.
-- Cluster: nothing queued or running (28 Nov 21:13).
+- Cluster: nothing queued or running (28 Nov 21:13); unreachable since about 21:50.
 - Watcher: stopped since 28 Nov (reaped when memory ran low); restart only when the user says so. Its patterns:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig'`.
 
