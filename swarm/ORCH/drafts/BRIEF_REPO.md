@@ -9,7 +9,7 @@ Search the knowledge graph (`swarm/sw facts render --index`, `swarm/sw facts sho
 `REVIEW.md` files (the graph is updated only at the round's end) and the lanes' `result.md`. Judge by substance:
 different words can describe the same problem, and the same words can hide a real difference (another stage,
 stratum or formulation). If the problem is solved, badly posed, or needs research before it can be stated, say so
-and write no brief.
+and write no brief; if it needs research, propose that research as a lane of its own.
 
 ## First test
 
@@ -24,7 +24,8 @@ run.
 - what is known that this problem needs, with pointers to facts and files, and nothing else;
 - what is wanted, and what we learn if it works and if it fails;
 - the angle, if the setup gives one;
-- the setup: model, cores, time limit; the lane has the cluster, and the brief does not ration it;
+- the setup: model, cores, time limit (the orchestrator adds the start time at launch); the lane has the cluster,
+  and the brief does not ration it;
 - reading: only what is essential. The lane may read anything, but its brief carries only what the problem needs.
 
 A brief is a starting point, not a procedure: state the problem and what is known, and leave the route to the lane.

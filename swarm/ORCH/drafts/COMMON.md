@@ -36,7 +36,8 @@
 - **heuristic:** plausibility, counting, analogy.
 
 Your own checks, or checks by sub-agents you start, are "internally checked", never "independent". A decisive claim
-needs a second, independent engine or a referee's re-derivation before it changes the graph.
+needs a referee's re-derivation or a second engine before it changes the graph; independent from the equations on,
+not only a second solver of the same system.
 
 ## Pitfalls that silently falsify results
 
@@ -69,8 +70,8 @@ A lesson that would change a future decision goes into your `result.md` or your 
 - Every computation runs through `swarm/sw run <ID> script.py [args]` (3 GB and 15 min by default; `SW_TIMEOUT=<s>` up
   to an hour, `SW_MEM_GB=<n>` for more memory; check `free -g`). One heavy process at a time. A process killed for
   memory outside `swarm/sw run` can stop every agent's session.
-- Make a computation small by reformulating the mathematics, never by engineering the same computation to squeeze
-  into memory. If it does not fit, write down what it would need.
+- Simple fixes to make a computation fit are fine (streaming cases, freeing memory). Never spend hours making the same
+  computation fit: reformulate the mathematics, or send it to the cluster.
 - Kill only your own processes, by PID; never `pkill -f`.
 - Python: `.venv` from `pyproject.toml`. You cannot install packages; ask the orchestrator.
 - Shared code: `qslib/` (`qslib/README.md`). Tests: `MALLOC_ARENA_MAX=2 swarm/sw run <ID> -m pytest -q qslib/tests`.

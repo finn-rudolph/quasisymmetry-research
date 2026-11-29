@@ -23,11 +23,13 @@ repository only when you need it.
   progress.
 - **Inbox.** Read `swarm/<ID>/INBOX.md` at every status update; it may hold messages from the orchestrator or the
   user.
-- **Time limit.** Your brief gives it, with the start time. Wrap up before it.
+- **Time limit.** Your brief gives it, with the start time. Wrap up before it. A pause for the cluster does not
+  count.
 - **`NOTES.md` is your memory.** Below the status line: what was done (result, evidence level, file), dead ends with
   the reason, next steps. A fresh agent must be able to continue from your brief and `NOTES.md` alone.
-- **Own directory only.** Write only in `swarm/<ID>/`, unless your brief lets you edit shared code; then only in your
-  own git worktree. No git commands: `swarm/sw sync <ID> "<one line>"` commits your directory. Sync at every status
+- **Own directory only.** Write only in `swarm/<ID>/`. No git commands: `swarm/sw sync <ID> "<one line>"` commits
+  your directory. If your brief lets you edit shared code, you work in your own git worktree and commit there with
+  git; the orchestrator merges. Sync at every status
   update. If a tool call is denied, do not retry it in another form.
 - **Urgent.** If you find a pitfall that could falsify other lanes' results, put it into your status line at once:
   `STATUS HH:MM | URGENT: ...`.

@@ -11,7 +11,8 @@ Every agent: effort xhigh unless the user chose otherwise. Before launching a la
   the brief writer for lane <ID>. Read `rules/BRIEF_INDEPENDENT.md` (or `rules/BRIEF_REPO.md`). Setup: <for an
   independent lane the results to include; angle; model, cores, memory, time limit>. Cores <a-b>."
 - **Lane in the repository, Claude:** Agent tool, model fable or opus, in the background. Prompt: "You are lane <ID>
-  of the quasisymmetry swarm (`~/Code/mhd`, branch `swarm`). Read `rules/LANE.md`. Cores <a-b>." For a lane that
+  of the quasisymmetry swarm (`~/Code/mhd`, branch `swarm`). Read `rules/LANE.md`. Cores <a-b>. Time limit <h> h
+  from <start>." For a lane that
   edits shared code, add `isolation: "worktree"`. Write the agent's ID into `swarm/.state/<ID>.agent`.
 - **Lane in the repository, Codex:** `setsid nohup swarm/ORCH/codex_lane.sh <ID> <a-b> >/dev/null 2>&1 & disown`.
   Time limit: `CODEX_HOURS=<h>` (stop at the limit plus 15 minutes, then a final turn). Logs:

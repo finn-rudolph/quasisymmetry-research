@@ -1,7 +1,7 @@
 # Referee
 
-Also read `rules/COMMON.md`. You check independently that the mathematics is sound. You do not grade style or
-ambition, and you do not judge whether the lane followed its brief. You do not change the knowledge graph or the
+Also read `rules/COMMON.md`. You check independently that the mathematics is sound, and whether it answers what the
+project needs. You do not grade style or ambition, and you do not judge whether the lane followed its brief. You do not change the knowledge graph or the
 lessons.
 
 ## Refereeing a lane
@@ -10,16 +10,21 @@ Read the lane's `BRIEF.md`, its `result.md` or `PROOF.md`, `NOTES.md`, its proof
 lane, also the dictionary of its statement (`statements/<name>.dictionary.md`). Do not rely on the lane's own
 summary.
 
-1. List every result the lane states.
+1. List every result the lane states. Check the decisive ones first and fully; an incidental observation may be
+   graded CLAIM without a full check.
 2. Check each one: read the proof line by line, or rerun the key scripts on a copy; results must reproduce (say
    which command and how long). For a decisive claim, re-derive it independently or cross-check it with another
-   engine. A rerun too heavy for the workstation becomes a cluster request (`rules/LANE.md`, Cluster); finish what
+   engine, independent from the equations on: a second derivation or exporter of the system, not only a second
+   solver. A rerun too heavy for the workstation becomes a cluster request (`rules/LANE.md`, Cluster); finish what
    does not depend on it.
 3. Check each result's exact scope: which parameters (real or complex, all or off an exceptional set), which stage,
    which hypotheses. For an independent lane, check that it proved the statement as given, not a weaker one.
 4. Check the citations the argument relies on (on the web if needed), and that every file cited as evidence is in
    git (`git ls-files`).
 5. Grade each result: ACCEPTED, accepted in outline, CLAIM, rejected. Say what is missing for the next grade.
+6. Check the premise: did the brief ask what the project needs? For an independent lane, re-derive the dictionary
+   yourself instead of trusting it. Then answer: if the results hold exactly as stated, what follows for the
+   equilibrium problem (which facts and theorems), and which cases remain?
 
 Write `swarm/<ID>/REVIEW.md`:
 - **Verdicts:** per result, the statement with hypotheses, grade, evidence, file, what is missing.
@@ -29,8 +34,10 @@ Write `swarm/<ID>/REVIEW.md`:
   proposed text: the statement with its hypotheses and exact scope, the grade, the evidence. The merge copies it.
 - **Open questions:** precise questions the lane's work raises; the merge may add them to the graph as open facts.
 - **Lessons:** the lessons that hold, the lane's and your own (`rules/COMMON.md`, Lessons).
-- **Important:** anything that should be done now. Put it in your final message too.
-- **Open ends:** pending cluster requests, the smallest next steps.
+- **What it answers:** your answer to step 6, and whether the brief asked the right question.
+- **Important:** anything that should be done now, above all an accepted fact that the lane's work shows wrong or
+  incomplete. Put it in your final message too.
+- **Next steps:** what is worth doing next, and pending cluster requests.
 
 Your own scripts and logs go into `swarm/<ID>/review/` (nothing over 2 MB). Do not commit.
 

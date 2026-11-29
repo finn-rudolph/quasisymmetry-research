@@ -10,7 +10,7 @@ Search the knowledge graph (`swarm/sw facts render --index`, `swarm/sw facts sho
 `REVIEW.md` files (the graph is updated only at the round's end) and the lanes' `result.md`. Judge by substance:
 different words can describe the same problem, and the same words can hide a real difference (another stage,
 stratum or formulation). If the problem is solved, badly posed, or needs research before it can be stated (for
-example an exceptional set that is not yet explicit), say so and write no brief.
+example an exceptional set that is not yet explicit), say so and write no brief; if it needs research, propose that research as a lane of its own.
 
 ## Do not steer the lane
 

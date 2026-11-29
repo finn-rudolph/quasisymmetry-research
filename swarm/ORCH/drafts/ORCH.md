@@ -64,6 +64,12 @@ A lane is one agent on one focused problem.
    taken; nothing more. Then add the usage to `LANES.md`, commit, push, tell the user.
 6. **Anything really important** that a lane or referee flags goes to the user at once: we do it as a next lane, or
    let it go. A fresh approach that did not reach a full proof is a candidate for a development lane.
+7. **An accepted fact shown wrong or incomplete** cannot wait for the merge. Mark it disputed in its text at once,
+   pointing to the review; list what rests on it (`swarm/sw facts revoke <id> --dry-run`); tell the user and write to
+   the `INBOX.md` of every running lane that uses it.
+
+A continuation (resuming a lane, or a follow-up on the same problem) needs no brief writer: its brief and notes
+exist. When you resume a paused lane, give it the time it has left.
 
 Briefs and messages to lanes point to the mathematics, never to earlier `REVIEW.md` files. Referees only check that
 the mathematics is sound; nobody writes to please them.
@@ -80,7 +86,9 @@ uses it.
   `knowledge/LESSONS.md` change only at the merge.
 - Closing, with the prompts in `rules/close/` (Opus, fresh context):
   1. the merge (`MERGE.md`) and the record (`RECORD.md`), side by side;
-  2. then the record's referee (`RECORD_REFEREE.md`), which also checks the merge.
+  2. then the record's referee (`RECORD_REFEREE.md`), which also checks the merge;
+
+  3. then the record's drafter applies the referee's corrections.
 
   Give the merge and the record's referee the last merge commit (named in the round's `LANES.md`). Review the
   diffs, commit, push; from then on the round's files are frozen.

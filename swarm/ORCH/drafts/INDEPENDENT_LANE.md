@@ -13,6 +13,6 @@ search the rest of the file system.
 - **Time limit.** `BRIEF.md` gives it, with the start time. Before it runs out, bring `PROOF.md` up to date with
   everything you have.
 - **Resources.** `BRIEF.md` gives your cores and memory. A process that exceeds the memory is killed, but you keep
-  running. Make a computation small by reformulating the mathematics, never by engineering the same computation to
-  squeeze into memory. If it does not fit, write down what it would need and move on.
+  running. Simple fixes to make a computation fit are fine; never spend hours making the same computation fit:
+  reformulate the mathematics, or write down what it would need and move on.
 - **At the end,** add to `PROOF.md` the ideas you did not pursue and what you would try next.

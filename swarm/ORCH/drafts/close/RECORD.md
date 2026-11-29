@@ -7,6 +7,7 @@ Write `rounds/R<n>/RESULTS.md`: what we understand now that we did not understan
 about two pages.
 - What changed in the picture of the problem: mechanisms, surprises, what turned out wrong.
 - What the main theorems still need, and where each open question now lives (a fact of the graph, a lane's file).
+- Observations that turn up in several lanes, above all unexplained ones: they may be the same lead.
 - Point to the lanes' files and reviews; do not restate them.
 
 Sources: `rounds/R<n>/LANES.md`, the lanes' `result.md` or `PROOF.md`, their `REVIEW.md`, and `git log` of the
