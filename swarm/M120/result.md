@@ -1,4 +1,4 @@
-Last updated 2026-11-29 13:20 by M120 (Claude Fable 5.2)
+Last updated 2026-11-29 14:30 by M120 (Claude Fable 5.2)
 
 # M120 result (interim: part (a) is exact; probes for part (b) are pending on the cluster)
 
@@ -23,6 +23,13 @@ found. All results are relative to the exporter (one exporter; brief, part (c), 
    - Evidence level: exact (a certificate checked by two programs of this lane; no referee yet); one exporter.
    - Degree 18 is minimal mod p (`scratch/lane/univ_probe_line0_17.txt`); the degree-18 forms phi(kappa, s) with
      phi r2 in the ideal are spanned by kappa^a s^c, (a, c) = (3,13), (5,11), (7,9), (9,7), (11,5).
+1b. **A generic line, exact at stage 17: g0 = -2 h0.** For every h0 != 0 every chi in J_17(h0, -2 h0, 0) has
+   nr2 = 0. kappa^13 s^3 r2 lies in the ideal of the 47 selected stage-17 equations (`lane/raw_m7.json`: the
+   exporter with cutoff M = 7; its first 29 are raw29.json) on the line b = g, weighted degree 18; 27649 terms, DEN
+   of 45909 bits; certificate `scratch/lane/line1/m7_bg_k13s3r2.cert` (319 MB, sha256 fc2e6b09..), log and
+   checker line `lane/line_bg_m7_cert.txt`; rebuilt in 18 min (command in `NOTES.md`, exact result 0b).
+   Exact (two checkers), relative to the exporter at M = 7. With the 29 stage-15 equations this line has nothing
+   at degree 18: **the stage-17 system is the one to use off h0 = 0.**
 2. **Exact: h0 = 0, jets with t_{2,1} = t_{3,1} = 0 have nr2 = 0 (every g0 != 0).** kappa^10 s^3 r2 lies in
    I^h + (t2, t3), degree 15.
    - Certificate in git: `lane/cert_leafA_15.txt` (2277 terms, 2559-bit denominator); check:
@@ -35,13 +42,16 @@ found. All results are relative to the exporter (one exporter; brief, part (c), 
    I^h + (r2 - 3 kappa^2), degree 15; certificate of 6212 terms (10 MB, `scratch/lane/cert/slice3_15.txt`, sha256
    cf8cecad73f7629bd68a27849065be9ab99ed4189e42c8746e36591fdd40bbfd; regenerate:
    `swarm/sw run M120 swarm/M120/lane/maccert.py 0:1 15 "k^15" OUT --extra "r2-3*k^2"`, 5 min, SW_MEM_GB=5).
-4. **Part (b): open.** Mod p (CLAIM, one prime each):
-   - line b = g: no form phi(kappa, s) with phi r2 in the degree-18 piece (`scratch/lane/univ_probe_line1_18.txt`);
-     so lines other than b = 0 need degree >= 19 and so does the universal ideal;
-   - fixed slices r2 = c kappa^2 on b = g: kappa^17 in the slice ideal (degree 15 on b = 0);
-   - universal ideal: nothing for r2 kappa^a g^c up to degree 17 even with t2 = t3 = 0 added.
-   Requests UNIVPURE (universal, degrees 18-19) and LINEPURE (lines b = g, b = -g/4, degrees 19-21) measure the
-   degree and the size of the linear system.
+4. **Part (b): open; the route is a universal stage-17 certificate.** Mod p (CLAIM, one prime each):
+   - 29 equations (stage 15): line b = g: no form phi(kappa, s) with phi r2 in the degree-18 piece; universal
+     slices r2 = 3 kappa^2: nothing up to degree 18 (they collapse at 15 on b = 0, at 17 on b = g). So the universal
+     degree at stage 15 is probably 22 or more: out of reach.
+   - 47 equations (stage 17): line b = g: kappa^a s^c r2 in the degree-18 piece for all a <= 13 (also s^16 r2);
+     degree 17: nothing (b = g and b = 0). Universal: probes at degrees 18, 19 running (UNIVPURE7; and
+     `scratch/lane/univ_probe_m7_univ_D18.txt` here).
+   - If the universal stage-17 ideal contains phi r2 at degree 18 or 19 with forms phi(kappa, b, g) that have no
+     common zero where g != 0 (best case g^16), one job `maccert.py univ .. --raw lane/raw_m7.json --solver abcd`
+     (dense block about 40 GB at degree 18) gives the first target of (ii-a) at every (h0, g0), exact at stage 17.
 5. **Part (c): not done.**
 
 ## What this says about the structure (heuristic unless marked)

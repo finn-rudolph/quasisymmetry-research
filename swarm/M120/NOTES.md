@@ -65,6 +65,14 @@ What to do with the answers:
      `python3 swarm/M120/lane/certcheck.py OUT` (4 s; standard library only, polynomials rebuilt from raw29.json by its
      own code): `CERTIFICATE OK`.
    - Evidence level: exact (a certificate checked by two programs; internally checked; one exporter).
+0b. **The line g0 = -2 h0 (b = g), stage 17: nr2 = 0 on J_17(h0, -2 h0, 0) for every h0 != 0.** kappa^13 s^3 r2
+   lies in the ideal of the 47 stage-17 equations on the line b = g (weighted degree 18): 27649 terms, DEN of 45909
+   bits. Certificate `scratch/lane/line1/m7_bg_k13s3r2.cert` (319 MB), sha256 fc2e6b09..; log and checker line:
+   `lane/line_bg_m7_cert.txt`. System: `lane/raw_m7_bg.json` (the exporter with M = 7 and b = g; equal, polynomial
+   by polynomial, to `lane/raw_m7.json` with b -> g: checked). Rebuild (18 min, SW_MEM_GB=6):
+   `swarm/sw run M120 swarm/M120/lane/maccert.py 0:1 18 "k^13*s^3*r2" OUT --raw swarm/M120/lane/raw_m7_bg.json --lm swarm/M120/lane/lm_m7_bg_D18_p2147483647.txt --prime 2147483647 --threads 6 --solver abcd --batch 500`;
+   check: `python3 swarm/M120/lane/certcheck.py OUT swarm/M120/lane/raw_m7_bg.json` (11 s). Exact, two checkers,
+   relative to the exporter at cutoff M = 7. A generic line: the method is not special to h0 = 0.
 1. **h0 = 0, jets with t_{2,1} = t_{3,1} = 0: nr2 = 0 for every g0 != 0.** kappa^10 s^3 r2 lies in I^h + (t2, t3)
    (weighted degree 15). Two proofs: (i) truncated Groebner basis over Q, 874 elements, 2563-bit coefficients,
    Buchberger check in Singular (`lane/exact_chain.py ... --extra t2j1,t3j1 --targets ..`, 31 min; summary in
