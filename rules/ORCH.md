@@ -91,7 +91,7 @@ uses it.
 
   3. then the record's drafter applies the referee's corrections.
 
-  Give the closing agents the last merge commit (named in the round's `LANES.md`). Review the
+  Give the closing agents the last merge commit (named in the round's `LANES.md`) and their cores. Review the
   diffs, commit, push; from then on the round's files are frozen.
 - Opening: `swarm/ORCH/open_round.sh <n>` creates `rounds/R<n>/` from the template, carries the running and paused
   lanes and the next lanes into its `LANES.md` and the running jobs into its `JOBS.md`, records the merge commit,
