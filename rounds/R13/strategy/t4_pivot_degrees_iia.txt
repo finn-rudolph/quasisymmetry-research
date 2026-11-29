@@ -1,0 +1,45 @@
+parameter field ii-a: params ['p', 'g'], test point [7, 5]; 17 polynomials in ['r2', 'r3', 't2j1', 'b2', 'b3', 'b4', 'b5']; rows 4812, columns 4430, nullity mod 32003 at the test point 581, |O| 1394, targets ['r2', 't2j1'] outside O; A_O: 2396 nonzero rows, 1394 columns; schedule 813 = |O| - nu: True; parameter_rank input /tmp/claude-1000/-home-d92-Code-mhd/3870e580-8406-4e27-801d-8831cdbb5462/scratchpad/t4/parameter_rank_input_ii-a.txt sha256 5084e4f04a2b2b6872aa59caf7883b0d4b4dd2a276a85e1b0199692c88557573; 119 s (kernel 13.8 s)
+exit 0 (0: the rank bound holds), 813 steps, 13 s
+pivots of positive degree: 809 of 813; max total degree 34; sum of degrees 4533; max terms 50; max bits 143
+step 0 row 1 col 1392 totdeg 1 degs 0 1 0 terms 2 bits 11
+step 20 row 66 col 1220 totdeg 1 degs 0 1 0 terms 2 bits 11
+step 40 row 54 col 1180 totdeg 1 degs 0 1 0 terms 1 bits 7
+step 60 row 56 col 888 totdeg 2 degs 1 1 0 terms 1 bits 3
+step 80 row 236 col 411 totdeg 2 degs 1 1 0 terms 1 bits 2
+step 100 row 225 col 118 totdeg 4 degs 2 2 0 terms 2 bits 7
+step 120 row 81 col 300 totdeg 4 degs 2 2 0 terms 1 bits 5
+step 140 row 61 col 282 totdeg 7 degs 2 5 0 terms 5 bits 38
+step 160 row 102 col 193 totdeg 4 degs 2 2 0 terms 1 bits 5
+step 180 row 1758 col 219 totdeg 2 degs 1 1 0 terms 1 bits 11
+step 200 row 1207 col 758 totdeg 1 degs 0 1 0 terms 2 bits 8
+step 220 row 498 col 732 totdeg 1 degs 0 1 0 terms 1 bits 6
+step 240 row 328 col 1244 totdeg 2 degs 0 2 0 terms 3 bits 17
+step 260 row 489 col 981 totdeg 0 degs 0 0 0 terms 1 bits 11
+step 280 row 298 col 125 totdeg 3 degs 1 2 0 terms 1 bits 10
+step 300 row 684 col 964 totdeg 6 degs 1 5 0 terms 5 bits 24
+step 320 row 165 col 1045 totdeg 3 degs 0 3 0 terms 3 bits 18
+step 340 row 581 col 51 totdeg 4 degs 2 2 0 terms 1 bits 5
+step 360 row 245 col 259 totdeg 4 degs 2 2 0 terms 2 bits 7
+step 380 row 160 col 1049 totdeg 2 degs 0 2 0 terms 2 bits 17
+step 400 row 623 col 527 totdeg 5 degs 3 2 0 terms 1 bits 3
+step 420 row 240 col 541 totdeg 3 degs 1 2 0 terms 2 bits 10
+step 440 row 683 col 1316 totdeg 5 degs 0 5 0 terms 6 bits 39
+step 460 row 1638 col 42 totdeg 6 degs 2 4 0 terms 4 bits 12
+step 480 row 1142 col 237 totdeg 7 degs 2 5 0 terms 4 bits 28
+step 500 row 555 col 316 totdeg 4 degs 2 2 0 terms 2 bits 4
+step 520 row 1798 col 778 totdeg 6 degs 1 5 0 terms 6 bits 29
+step 540 row 603 col 242 totdeg 5 degs 2 3 0 terms 2 bits 10
+step 560 row 1229 col 395 totdeg 5 degs 1 4 0 terms 3 bits 19
+step 580 row 2269 col 752 totdeg 4 degs 1 3 0 terms 4 bits 35
+step 600 row 1060 col 956 totdeg 11 degs 1 10 0 terms 10 bits 64
+step 620 row 2276 col 349 totdeg 2 degs 1 1 0 terms 1 bits 5
+step 640 row 906 col 767 totdeg 5 degs 1 4 0 terms 5 bits 29
+step 660 row 493 col 244 totdeg 13 degs 2 11 0 terms 10 bits 73
+step 680 row 1181 col 405 totdeg 12 degs 2 10 0 terms 9 bits 62
+step 700 row 1527 col 470 totdeg 4 degs 1 3 0 terms 3 bits 14
+step 720 row 2035 col 22 totdeg 15 degs 2 13 0 terms 13 bits 116
+step 740 row 1369 col 417 totdeg 12 degs 2 10 0 terms 10 bits 78
+step 760 row 615 col 109 totdeg 10 degs 2 8 0 terms 7 bits 56
+step 780 row 201 col 213 totdeg 12 degs 3 9 0 terms 7 bits 43
+step 800 row 506 col 613 totdeg 16 degs 2 14 0 terms 12 bits 79
+step 812 row 310 col 14 totdeg 34 degs 5 29 0 terms 50 bits 143

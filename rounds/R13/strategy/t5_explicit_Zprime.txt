@@ -1,0 +1,4 @@
+swarm/sw: line 149: [: 3.5: integer expected
+A: 4812 rows, 4430 columns; built in 132 s
+schedule mod 32003 at (7, 5): 3849 steps (rank of A there); n - nu = 3849; 95 s
+Terminated                 "${wrap[@]}" taskset -c "$cores" timeout "$t" "$py" "$@"

@@ -221,13 +221,13 @@ All ran through `swarm/sw run ORCH` (cores 16-17). msolve is the machine's admit
 
 | Test | What | Result | Log |
 |---|---|---|---|
-| T1 point | M119's ten stage-10 residual numerators (A, B, C, Y, Z = a40, a41, a42, a30, a31; necessary conditions wherever h0 g0 s0 != 0, M119 verdict 4) at (h0, g0, s0) = (1, 1, 1), mod 65521 | `[1]`, 0.1 s (a calibration; known exactly) | `t1_point_111.log` |
-| T1 line | the same with g0 an unknown, (h0, s0) = (1, 1), guard g0 | `[1]`, 110 s, 1.2 GB: on this line every exceptional g0 of M119's certificate is an artifact mod p | `t1_line_h1_s1.log` |
-| T1 plane | g0 and s0 unknowns, h0 = 1, guard g0 s0 | killed by the slice memory limit at 3.5 GB after 4.5 min: not a result | `t1_plane_h1.log` |
-| T3 | Groebner basis of M112's 17 stage-15 (ii-a) polynomials plus z r2 - 1 over F_32003(rho, gamma) (Singular std) | no answer in 1100 s (0.24 GB): not a result. A generic GB over the parameter field is expensive. | `t3_std_Fp.log` |
-| T4 (ii-a) | the experiment's fraction-free elimination of A_O over Z[rho, gamma] (`pivot_degrees.c`, a copy of `parameter_rank.c` that prints the pivots' degrees) | exit 0 (the bound 813 holds again); 813 pivots, 809 of positive degree, total degree <= 34 (the last one; most <= 16), <= 50 terms, <= 143-bit coefficients; 13 s | `t4_pivot_degrees_iia.log` |
-| T4 (i) | the same for M112's (i) at stage 15 over Z[alpha, gamma, rho], with the experiment's stored schedule | exit 0 (the bound 478 holds again); 478 pivots, 253 of positive degree, total degree <= 24, <= 188 terms, <= 145-bit coefficients; 708 s on two cores | `t4_pivot_degrees_i.log` |
-| T5 | the full A (4812 x 4430) of the (ii-a) certificate: a schedule mod 32003 at (7, 5), then the recorded elimination over Z[rho, gamma] (`pivot_full.c`) | the schedule has 3849 = n - nu steps (95 s); the elimination over Z ran out of its 3.5 GB cap after 7 min: unfinished, not a result | `t5_explicit_Zprime.log` |
+| T1 point | M119's ten stage-10 residual numerators (A, B, C, Y, Z = a40, a41, a42, a30, a31; necessary conditions wherever h0 g0 s0 != 0, M119 verdict 4) at (h0, g0, s0) = (1, 1, 1), mod 65521 | `[1]`, 0.1 s (a calibration; known exactly) | `t1_point_111.txt` |
+| T1 line | the same with g0 an unknown, (h0, s0) = (1, 1), guard g0 | `[1]`, 110 s, 1.2 GB: on this line every exceptional g0 of M119's certificate is an artifact mod p | `t1_line_h1_s1.txt` |
+| T1 plane | g0 and s0 unknowns, h0 = 1, guard g0 s0 | killed by the slice memory limit at 3.5 GB after 4.5 min: not a result | `t1_plane_h1.txt` |
+| T3 | Groebner basis of M112's 17 stage-15 (ii-a) polynomials plus z r2 - 1 over F_32003(rho, gamma) (Singular std) | no answer in 1100 s (0.24 GB): not a result. A generic GB over the parameter field is expensive. | `t3_std_Fp.txt` |
+| T4 (ii-a) | the experiment's fraction-free elimination of A_O over Z[rho, gamma] (`pivot_degrees.c`, a copy of `parameter_rank.c` that prints the pivots' degrees) | exit 0 (the bound 813 holds again); 813 pivots, 809 of positive degree, total degree <= 34 (the last one; most <= 16), <= 50 terms, <= 143-bit coefficients; 13 s | `t4_pivot_degrees_iia.txt` |
+| T4 (i) | the same for M112's (i) at stage 15 over Z[alpha, gamma, rho], with the experiment's stored schedule | exit 0 (the bound 478 holds again); 478 pivots, 253 of positive degree, total degree <= 24, <= 188 terms, <= 145-bit coefficients; 708 s on two cores | `t4_pivot_degrees_i.txt` |
+| T5 | the full A (4812 x 4430) of the (ii-a) certificate: a schedule mod 32003 at (7, 5), then the recorded elimination over Z[rho, gamma] (`pivot_full.c`) | the schedule has 3849 = n - nu steps (95 s); the elimination over Z ran out of its 3.5 GB cap after 7 min: unfinished, not a result | `t5_explicit_Zprime.txt` |
 
 Inputs:
 - M119's residuals: `full_residuals.txt`, written by `swarm/M119/review/gen_full.py` (sha256 f75c7748...;

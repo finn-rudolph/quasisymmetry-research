@@ -1,0 +1,7 @@
+residuals /tmp/claude-1000/-home-d92-Code-mhd/3870e580-8406-4e27-801d-8831cdbb5462/scratchpad/m119/full_residuals.txt sha256 f75c7748523b1cda42d96e7c05761142d43a24e9b91af806558f1510d9db8528
+10 numerators, terms [1655, 489, 5340, 2374, 13525, 7292, 3151, 21782, 11096, 44017]
+input /tmp/claude-1000/-home-d92-Code-mhd/3870e580-8406-4e27-801d-8831cdbb5462/scratchpad/t1/line_h1_s1_p65521.ms: vars ('zg0', 'A', 'B', 'C', 'Y', 'Z', 'g'), 11 polys, sha256 305607bbdcc7bb4fdb3f428606ef4ec304cc00b838548a45fbc1d72440ed9671
+UNIT (g2, 1 elements); input sha256 305607bbdcc7bb4f; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 110.0 s; peak 1.21 GB
+UNIT [1]
+
+[exited with code 0]
