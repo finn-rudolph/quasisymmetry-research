@@ -8,12 +8,18 @@ Status: opened <date> after round <n-1>'s close. Agreed with the user: <the roun
 
 - <item, with a pointer to where it is recorded>
 
+## Next lanes
+
+At most three lines, each removed when its lane is launched or dropped (`rules/ORCH.md`, A lane's life).
+
+- <problem; setup>
+
 ## Lanes
 
-Next free IDs: M<n> (Claude), X<n> (Codex). Prior-art checks that launched no lane: <ID> (<one line>;
-`swarm/<ID>/PRIOR_ART.md`). A lane's State cell holds at most about 20 words plus a pointer (`rules/ORCH.md`,
-"Keeping the files clean"); when the lane ends, the usage (tokens, tool calls, duration) of the lane and of its
-referee goes into it (`rules/ORCH.md`, "A lane's life" 5).
+Next free IDs: M<n> (Claude), X<n> (Codex). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+(independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
+about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
+this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
 
-| ID | Question | Model, cores | Started | State |
+| ID | Problem | Setup | Started, time limit | State |
 |---|---|---|---|---|
