@@ -1,10 +1,10 @@
-Last updated 2026-11-28 18:59 by M116 (Claude Opus 5.5)
+Last updated 2026-11-28 19:03 by M116 (Claude Opus 5.5)
 
 # statements/
 
-The clean, self-contained problem statements that brief writers have written, kept for reuse (`rules/BRIEF_WRITER.md`,
-items 1-2; until the drafts move there, `swarm/ORCH/drafts/BRIEF_WRITER.md`). Before reusing a statement, check that
-it states what is asked.
+The clean, self-contained problem statements that brief writers have written, kept for reuse
+(`rules/BRIEF_INDEPENDENT.md`; until the drafts move there, `swarm/ORCH/drafts/BRIEF_INDEPENDENT.md`). Before reusing
+a statement, check that it states exactly what is asked.
 
 Each statement has two files:
 - `<name>.md` is the statement itself, verbatim, exactly as it is handed to a lane. It has no `Last updated` line,
