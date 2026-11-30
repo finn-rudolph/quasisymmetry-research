@@ -14,10 +14,12 @@ request with its command). Short form:
 - Exact: part (a) (h0 = 0); the lines g0 = -2 h0 and g0 = 8 h0 at stage 17; the whole (h0, g0)-plane for the
   jets with all t_{k,1} = 0 (stage 15, one universal certificate of degree 17).
 - Part (b) in general: open. Mod p: no universal form at degree 18 at stage 17 (LUCERT18). In two models the
-  universal degree is the line degree + 3, so 21 is the likely degree. Pending: LUCERT19, LUCERT20B (probe +
-  certificate), MODELA, MODELB (lower bounds through models), LUPROBE21 (probe only, after MODELA).
+  universal degree is the line degree + 3 (14 -> 17 with all t = 0; 15 -> 18 with t2 = t3 = 0: MODELA, MODELB), so
+  21 is the predicted degree. Pending: LUCERT19, LUCERT20B (probe + certificate at 19, 20), LUPROBE21B (probe at
+  21, 32-bit storage, running since 21:28) -> CERT21B (the exact certificate at 21, checkpointed; resubmit the same
+  command if the time limit kills it), MODELCERT (exact certificate for the jets with t21 = t31 = 0).
 - Part (i): mod p a pure statement of degree 19 on the line (s0, h0, g0) = (-s/2, -s, 2s) at stage 17; ILINE7 was
-  lifting its certificate; ILINE6 (stage 15) had nothing at 19.
+  lifting its certificate; ILINE6 (stage 15) had nothing at 19; ILINE7B, ILINE7C: two lines of the plane h0 = 0.
 - New tools of this evening: `lane/luprobe.py`, `lane/lucert_auto.py`, `lane/model_probe.sh`, `lane/ms_i.py`,
   `maccert.py --cols/--newvars`, lines `A:B1:B0` and `aff:g=C`, the blocked `eliminate` in `dixon_abcd.c`,
   `exporter2.py --afree`, `sysgen7.py a=free`.

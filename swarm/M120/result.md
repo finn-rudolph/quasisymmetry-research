@@ -127,6 +127,12 @@ recursion behind them is M112's).
    the probe and for the LU of the certificate: the same pivots as the plain loop (same ranks, same K_D,
    bit-identical certificates on three test chains; `ABCD_BLOCK=1` gives the plain loop); it reads the matrix once
    per block instead of once per pivot, which matters when the block is hundreds of GB (LUCERT20B, LUPROBE21).
+   Later the same evening, for the degree-21 jobs: `ABCD_S32=1` stores the probe's dense block in 32 bits
+   (`eliminate32`; same rank, K_D and pivot columns as 64 bits on three cases); `maccert.py` checkpoints the lifting
+   every hour and the same command continues from the checkpoint (a run killed after 900 of 1500 steps and
+   restarted gave the bit-identical certificate); the digits of the solution are kept per batch and put together
+   lazily (before, r * S^2 big-integer work in Python: 0.3 ms per entry and group at 30000 steps);
+   `lucert_auto.py --probe-only` / `--reuse-probe` split probe and certificate into two jobs; `model_probe.sh`.
    Evidence level of the probe: CLAIM (one prime); of a certificate it leads to: exact.
 7. **Part (i), first probes with the same method (CLAIM, mod p; no certificate).** `lane/raw_i_m6.json` (sha256
    ce2507bf..): the exporter at cutoff M = 6 with a = -2 s0 kept: 29 equations in a, b, g and 20 unknowns (b6 is
