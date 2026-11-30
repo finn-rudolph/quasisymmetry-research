@@ -4,7 +4,7 @@ Only the current state (`rules/ORCH.md`). Current round: R13 (`rounds/R13/LANES.
 round of the new process; its aim is agreed with the user after M119. R12 was not closed: R13's close merges
 everything since commit 7f3423a (named at the top of R13's `LANES.md`).
 
-## Now (30 Nov 04:45)
+## Now (30 Nov 06:06)
 
 - M120 ENDED 29 Nov 22:05; refereed 22:07-23:03 (`swarm/M120/REVIEW.md`, c8d6c99): E1 (part (a)), E2-E3 (lines of
   (b)), E4-E6, E7-E8 ((i) lines) ACCEPTED; ILINE7 and MODELCERT ACCEPTED after REFCHK1 (31026947, passed 23:07);
@@ -19,7 +19,9 @@ everything since commit 7f3423a (named at the top of R13's `LANES.md`).
 - M121 DROPPED before launch (30 Nov 00:26): its brief writer's first test tripped the agreed stop rule (no pure line
   identity up to degree 22 on M119's raw stage-10/11 system; `swarm/M121/BRIEF_NOTES.md`).
 - Running (30 Nov 03:35): M123 (Opus max, cores 0-7, 5 GB, until 13:40; ID in `swarm/.state/M123.agent`): (i) at stage
-  10 by family certificates on M119's degree-18 matrix; its FAMILIES msolve jobs on the cluster (cone_hs [1]).
+  10 by family certificates on M119's degree-18 matrix; its FAMILIES msolve jobs on the cluster (cone_hs [1] 03:07,
+  plane1gs [1] 06:01, both mod 65521; chart_h1 at two primes running), LINES, CONES, EPS0 (`rounds/R13/JOBS.md`).
+  Its cluster results get checked by M123's referee at lane end (batched). LINES 1m2s was preempted once (06:01).
 - M124 ENDED 02:45 and refereed (`swarm/M124/REVIEW.md`, 03:3x). **Switch CERT21D -> CERT21E** (only if CERT21D is
   preempted before `abcd.out.lu`/`abcd.ckpt` exist): 1. cancel CERT21D and confirm it ended (sacct); 2. if
   `work_cert_D21_k_2_g_17_r2/abcd.out.lu` or `abcd.ckpt` exists, keep CERT21D (resubmit it); 3. delete
