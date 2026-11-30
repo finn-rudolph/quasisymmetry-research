@@ -5,6 +5,25 @@ STATUS 21:22 | now: final pass over result.md, PROOF_A.md, NOTES | TO THE ORCHES
 (started 2026-11-29 07:20; limit 17:20; the first agent was stopped at 10:05, this one continued at 10:08)
 (third agent from 19:35, after the reboot; limit 21:00 unless the user extends it)
 
+## State at the end of the lane (29 Nov, 21:30; the lane is not resumed)
+
+Everything a reader needs is in `result.md` (results with evidence levels, the table of pending cluster jobs and
+how to read each end, ideas), `PROOF_A.md` (the exact statements: Theorems A, A', A'', A'''), `PROOF_B.md`
+(conditional write-up of part (b) for a `CERTIFICATE OK` of LUCERT19 / LUCERT20B) and `cluster/README.md` (every
+request with its command). Short form:
+- Exact: part (a) (h0 = 0); the lines g0 = -2 h0 and g0 = 8 h0 at stage 17; the whole (h0, g0)-plane for the
+  jets with all t_{k,1} = 0 (stage 15, one universal certificate of degree 17).
+- Part (b) in general: open. Mod p: no universal form at degree 18 at stage 17 (LUCERT18). In two models the
+  universal degree is the line degree + 3, so 21 is the likely degree. Pending: LUCERT19, LUCERT20B (probe +
+  certificate), MODELA, MODELB (lower bounds through models), LUPROBE21 (probe only, after MODELA).
+- Part (i): mod p a pure statement of degree 19 on the line (s0, h0, g0) = (-s/2, -s, 2s) at stage 17; ILINE7 was
+  lifting its certificate; ILINE6 (stage 15) had nothing at 19.
+- New tools of this evening: `lane/luprobe.py`, `lane/lucert_auto.py`, `lane/model_probe.sh`, `lane/ms_i.py`,
+  `maccert.py --cols/--newvars`, lines `A:B1:B0` and `aff:g=C`, the blocked `eliminate` in `dixon_abcd.c`,
+  `exporter2.py --afree`, `sysgen7.py a=free`.
+- The estimates of the 19:45 report below are superseded: its odds for degrees 18-20 were too high (it sized the
+  universal problem from the lines).
+
 ## Report to the orchestrator, 19:45 (the user decides on the time limit from it)
 
 No run was started for it; nothing of M120 runs on the workstation.
@@ -58,7 +77,7 @@ UNIVPURE7's answer is the best predictor.
 Without an extension nothing is lost: the lane is PAUSED on UNIVPURE7, UNIVCERT7, UNIVPURE7B, UNIVCERT7B, UNIVPURE8
 and needs about 1 h when UNIVCERT7 or UNIVCERT7B ends.
 
-## RESUME HERE
+## RESUME HERE (history: written for continuations during the day; the lane is not resumed, see the top)
 
 **Work of the third agent (from 19:50; limit 23:30; a sudden stop is possible, so this list is kept current).**
 Order: (1) part (i) with the lane's method; (2) pivot search inside `dixon_abcd.c`; (3) the cut line certificates.
