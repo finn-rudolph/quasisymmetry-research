@@ -22,10 +22,10 @@ certificate, so the new LU code is not in the trust base of the proof.
    --reuse-probe --lu-chunk` in that directory: `CERTIFICATE OK`, the same certificate as an uninterrupted
    `--lu-chunk` run.
 3. A preemption of CERT21E during its LU costs at most one chunk plus the restart, and the resumed run gives the
-   uninterrupted run's LU and certificate byte for byte: SIGKILL tests on synthetic systems (`tests/luck_kill.txt`;
-   kills at random moments, also during appends and commits) and on the real D15 system (T13: killed after chunk 3,
+   uninterrupted run's LU and certificate byte for byte: SIGKILL tests on synthetic systems (`tests/luck_kill.txt`:
+   10 systems, 56 kills at random moments, also during appends and commits, 0 failures) and on the real D15 system (T13: killed after chunk 3,
    resumed); stops, damaged and foreign checkpoints (`tests/luck_test_s2.txt`, `_s3.txt`: 100 systems; a damaged
-   checkpoint or one of another input stops with status 4, never used). A restart during the lifting reads the
+   checkpoint or one of another input stops with status 4, never used; `_s4.txt`: 60 more). A restart during the lifting reads the
    complete LU and the lifting checkpoint (T14).
 4. It does not mix with CERT21D's state. CERT21E never reads M122's LU file and writes none; after a lifting
    checkpoint of CERT21D it stops loudly (`the checkpoint belongs to another row selection`, T16). Hence the
@@ -98,7 +98,13 @@ Tests:
   (flint) and y A[R,:] = e_t mod p^S on every column; stops, junk appended, resumes with other block sizes, threads
   and chunk settings: byte-identical; a flipped byte or another input's checkpoint: status 4; one chunk:
   byte-identical to M120's program (120/120, seeds 3 and 4). 0 failures.
-- `tests/luck_kill.py` (r2 > 2048, 8-40 chunks, SIGKILL after random delays) -> `tests/luck_kill.txt`.
+- `tests/luck_kill.py 10 2` -> `tests/luck_kill.txt`: 10 systems with r2 = 2126-3240 (several column tiles), 9-39
+  chunks, 56 SIGKILLs at random moments (also inside appends and commits), restarts with other ABCD_BLOCK, thread
+  counts and ABCD_CHUNK settings: every final output byte-identical to the uninterrupted run, every reference
+  solution checked in Python. 0 failures.
+- The tests see errors of the bookkeeping (`tests/mutants.txt`): three mutants (an E multiplier stored under the
+  pivot-order index; the last in-chunk multiplier dropped; the source rows not permuted with the rows) fail 2, 7
+  and 8 of 8 cases of `luck_test.py`.
 - On the real system (`tests/results_fix.txt`, line 0:1, degree 15, chunks of 150 rows, 16 chunks): T12 the
   certificate passes `certcheck.py` (sha256 f372949c.., another than M120's 5eadf387..); T13 SIGKILL after chunk 3
   of the LU, resumed with another ABCD_CHUNK in the environment (ignored): identical certificate; T14 SIGKILL after a

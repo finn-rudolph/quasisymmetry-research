@@ -1,4 +1,4 @@
-STATUS 02:36 | now: chunked-LU SIGKILL test running (tests/luck_kill.txt) | since last: result.md and cluster README final apart from the kill-test line | next: kill test result, final sync, end
+STATUS 02:45 | now: done (lane ended) | since last: kill test of the chunked LU 10 rounds, 56 SIGKILLs, 0 fails; mutants caught; result.md answers whether CERT21E is safe to switch to (yes, with the When-rule) | next: none
 
 # M124 notes
 
@@ -67,5 +67,6 @@ Brief: `BRIEF.md`. Started 30 Nov 01:39 (brief: 01:45), ends 04:45. Lane code co
 - `tests/time_lu.txt` (time_lu.py): model D17 parity 1 certificate system, dense 14883 x 11568: M120 LU 70/60 s
   (1.41 GB), chunked h=8192 82/67 s (1.15 GB), h=2048 76/69 s (0.76 GB); all rows needed (rank reached in the last
   chunk). Each run did one lifting step, checked by the program (status 0).
-- `tests/luck_test_s4.txt`: 60/60. `tests/luck_kill.txt`: 10 rounds (first attempt interrupted by me to keep the
-  timing clean: scratch/luck_kill_s2_interrupted.txt, rounds 0-2 PASS).
+- `tests/luck_test_s4.txt`: 60/60. `tests/luck_kill.txt`: 10 rounds, 56 SIGKILLs, 0 fails (a first attempt was stopped by me
+  to keep the LU timing clean: scratch/luck_kill_s2_interrupted.txt, rounds 0-2 PASS).
+- `tests/mutants.txt`: three LU-bookkeeping mutants fail 2, 7, 8 of 8 luck_test cases.

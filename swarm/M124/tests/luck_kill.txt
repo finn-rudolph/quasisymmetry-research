@@ -1,1 +1,11 @@
 round 0: p=65521 r=2587 r2=2501 nrest=3395 h=424 (9 chunks), reference 1.9 s, 7 kills: PASS
+round 1: p=1000003 r=3361 r2=2930 nrest=4276 h=185 (24 chunks), reference 4.3 s, 4 kills: PASS
+round 2: p=2147483647 r=3227 r2=2554 nrest=4166 h=208 (21 chunks), reference 2.6 s, 8 kills: PASS
+round 3: p=65521 r=3064 r2=2337 nrest=3546 h=177 (21 chunks), reference 2.6 s, 6 kills: PASS
+round 4: p=2147483647 r=2613 r2=2563 nrest=3696 h=142 (27 chunks), reference 3.4 s, 7 kills: PASS
+round 5: p=1000003 r=2593 r2=2126 nrest=3275 h=90 (37 chunks), reference 2.3 s, 3 kills: PASS
+round 6: p=2147483647 r=3106 r2=2665 nrest=4001 h=105 (39 chunks), reference 3.6 s, 2 kills: PASS
+round 7: p=65521 r=3088 r2=2377 nrest=3711 h=109 (35 chunks), reference 3.0 s, 5 kills: PASS
+round 8: p=2147483647 r=3149 r2=3102 nrest=4579 h=208 (23 chunks), reference 4.9 s, 2 kills: PASS
+round 9: p=1000003 r=3243 r2=3240 nrest=4767 h=340 (15 chunks), reference 4.1 s, 12 kills: PASS
+seed 2: 10 rounds, 56 kills; FAILS 0
