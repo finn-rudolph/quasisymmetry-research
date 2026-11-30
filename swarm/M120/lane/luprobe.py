@@ -142,8 +142,7 @@ for parity in ((0, 1) if args.parity == "both" else (int(args.parity),)):
     last = ""
     for ln in proc.stdout:
         last = ln.strip()
-        if not last.startswith("PROBE pivot") or last.split()[2].endswith("0000"):
-            say("  " + last)
+        say("  " + last)                         # the C program prints a progress line every 10000 pivots
     if proc.wait() != 0 or not last.startswith("PROBE rank"):
         say(f"RESULT parity {parity}: the probe failed ({last})")
         sys.exit(3)

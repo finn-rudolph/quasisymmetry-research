@@ -471,3 +471,10 @@ Endings: `CERTIFICATE OK: .. DEN * (k^A*b^I*g^C*r2) = .. line univ .. degree [21
 `PROOF_B.md`). `FAIL ..`, `no certificate (the exact check failed)`: not a result. A kill for memory: the line
 `abcd: .. dense part N` gives the block (8 bytes x (rows - triangular) x N); rerun on a 1.5 TB node.
 
+## Note on progress lines (21:35)
+
+The jobs LUCERT20B, LUPROBE21B, MODELCERT, ILINE7B, ILINE7C run `luprobe.py` as it was before 21:35: it drops the
+`PROBE pivot ..` progress lines of the blocked elimination (a filter that expected multiples of 10000), so their
+probe logs show nothing between `abcd probe: .. dense block ..` and `PROBE rank=..`. That is not a hang. CERT21 and
+later checkouts print the progress lines.
+
