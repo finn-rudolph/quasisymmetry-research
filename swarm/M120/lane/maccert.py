@@ -25,7 +25,7 @@ is dense; Dixon lifting in batches until the reconstructed solution passes step 
 (rows - triangular) x (pivots - triangular); no FLINT needed (a C compiler with OpenMP).
 
 Usage: swarm/sw run M120 swarm/M120/lane/maccert.py B1:B0 D "k^11*s^5*r2" OUT [--zero t2j1,t3j1] [--extra ..]
-       [--prime P] [--threads N] [--lm FILE] [--solver abcd [--work DIR] [--batch N]]
+       [--prime P] [--threads N] [--lm FILE | --cols FILE] [--solver abcd [--work DIR] [--batch N]]
 """
 import argparse
 import hashlib
@@ -400,6 +400,8 @@ def main():
     ap.add_argument("--lm", default=None, help="file of leading monomials (exponent tuples in this script's variable order); "
                     "read if it exists, else written (it belongs to the ideal, the degree and the prime)")
     ap.add_argument("--lm-only", action="store_true", help="stop after the leading monomials")
+    ap.add_argument("--cols", default=None, help="file of pivot columns written by lane/luprobe.py --cols (same ideal, "
+                    "degree, parity and prime): used in place of the leading monomials, no Groebner basis is computed")
     ap.add_argument("--timeout", type=float, default=3300); ap.add_argument("--mem", type=float, default=2.5)
     args = ap.parse_args()
     import flint
@@ -432,7 +434,15 @@ def main():
         f"parity {parity}: {len(cols)} columns, {len(rows)} rows; max |coefficient| "
         f"{max(abs(c) for g in gens for c in g.values()).bit_length()} bits")
     # pivot columns
-    if args.lm and Path(args.lm).exists():
+    if args.cols:
+        lms = []
+        C = [pack(tuple(map(int, ln.split(",")))) for ln in Path(args.cols).read_text().split()]
+        allc = set(cols)
+        if not C or len(C[0:1]) and any(len(ln.split(",")) != len(names) for ln in Path(args.cols).read_text().split()[:5]) \
+                or any(m not in allc for m in C):
+            say("RESULT: the file of pivot columns does not belong to this ring, degree or parity; no certificate")
+            sys.exit(3)
+    elif args.lm and Path(args.lm).exists():
         lms = [tuple(map(int, ln.split(","))) for ln in Path(args.lm).read_text().split()]
     else:
         lms = leading_monomials(args.which, names, w, gens, D, P, args.timeout, args.mem)
@@ -444,9 +454,11 @@ def main():
         sys.exit(3)
     if args.lm_only:
         return
-    C = nonstandard(w, odd, D, parity, lms)
+    if not args.cols:
+        C = nonstandard(w, odd, D, parity, lms)
     cidx = {m: i for i, m in enumerate(C)}
-    say(f"{len(lms)} leading monomials mod {P}; dim of the graded piece mod p = {len(C)} (pivot columns)")
+    say(f"{len(lms)} leading monomials mod {P}; dim of the graded piece mod p = {len(C)} (pivot columns"
+        f"{' from ' + args.cols if args.cols else ''})")
     if any(m not in cidx for m in Tp):
         say("RESULT: the target has a standard monomial mod p: it is not in the ideal mod p; no certificate")
         sys.exit(3)

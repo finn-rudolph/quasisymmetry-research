@@ -1,4 +1,4 @@
-Last updated 2026-11-29 14:50 by M120 (Claude Fable 5.2)
+Last updated 2026-11-29 20:10 by M120 (Claude Fable 5.2)
 
 # M120 cluster requests
 
@@ -247,3 +247,65 @@ The same as UNIVCERT7 at degree 20. Sizes: about 460000 monomials per parity; th
 log line `abcd: .. dense part ..` before its allocation (estimate 130000 x 120000 x 8 bytes = 125 GB; LU 2-7 h on
 32 cores; lifting 5-10 s per step, some 10^4 steps: it may need most of the 48 h). Endings and meanings as for
 UNIVCERT7. If it is stopped by the time limit during the lifting, tell me the last `abcd: N lifting steps` line.
+
+## LUCERT18, LUCERT19, LUCERT20 (requested 20:10; the lane ends tonight: these sections are written for whoever reads the logs)
+
+Priority: HIGH. Part (b) of the brief by a route that needs no Groebner basis (so no Singular): one job per degree,
+each does the probe AND, if the probe finds a target, the certificate and its independent check.
+
+```bash
+# LUCERT18: 32 cores, 380 GB, 48 h
+mkdir -p ../out/M120/LUCERT18 && python3 swarm/M120/lane/lucert_auto.py univ 18 ../out/M120/LUCERT18 --raw swarm/M120/lane/raw_m7.json --threads 32 --all-parities 2>&1 | tee ../out/M120/LUCERT18/lucert.log
+# LUCERT19: 32 cores, 380 GB, 48 h
+mkdir -p ../out/M120/LUCERT19 && python3 swarm/M120/lane/lucert_auto.py univ 19 ../out/M120/LUCERT19 --raw swarm/M120/lane/raw_m7.json --threads 32 2>&1 | tee ../out/M120/LUCERT19/lucert.log
+# LUCERT20: 32 cores, 760 GB, 48 h
+mkdir -p ../out/M120/LUCERT20 && python3 swarm/M120/lane/lucert_auto.py univ 20 ../out/M120/LUCERT20 --raw swarm/M120/lane/raw_m7.json --threads 32 2>&1 | tee ../out/M120/LUCERT20/lucert.log
+```
+
+Needs python3 with python-flint (imported by `maccert.py`) and `cc` with OpenMP (the scripts compile
+`lane/dixon_abcd.c` into the output directory). No Singular, no msolve. The three jobs are independent.
+Cancel LUCERT19 and LUCERT20 when LUCERT18 ends with `CERTIFICATE OK`; cancel LUCERT20 when LUCERT19 does.
+They also make UNIVPURE7 -> UNIVCERT7 and UNIVPURE7B -> UNIVCERT7B redundant (same question through Singular);
+those may run on as a cross-check (`dim I_D` per parity must agree) or be cancelled once the LUCERT job of the same
+degree has ended with a `RESULT` line.
+
+What a job does (`lane/lucert_auto.py`; the system is the 47 selected stage-17 equations `lane/raw_m7.json`, sha256
+0242d497.., homogenised with kappa; universal ideal: kappa, b = -h0, g = g0/2 are variables):
+1. `lane/luprobe.py univ D` mod p = 2147483647, z-parity 1 first, then 0: the Macaulay matrix of all products
+   m F_j of degree D, eliminated with column skipping. Prints `RESULT parity p: .. dim I_D = .. K_D: dimension ..`
+   and the monomials mu = kappa^a b^i g^c with mu r2 in the ideal. CLAIM level (one prime).
+   Sizes (per parity, measured with `luprobe.py --sizes`; memory = 8 bytes x the dense block):
+   degree 18: 99026 rows, 181442 columns, dense block 54527 x 136943 = 55.6 GB;
+   degree 19: 175507 rows, 290737 columns, dense block 99601 x 214831 = 159.4 GB;
+   degree 20: 306507 rows, 460035 columns, dense block 179239 x 332767 = 444.4 GB.
+   Time: on the workstation a block of 13117 x 29922 took 32 s on 5 threads; scaled by pivots x rows x columns:
+   about 1 h, 4.5 h, 23 h per parity on 5 threads, so on 32 cores my guess is 10-30 min, 1-2.5 h, 5-12 h per parity.
+2. If a monomial is found: the one with the smallest power of b (then of kappa) is the target, and
+   `lane/maccert.py univ D "<mu>*r2" .. --cols <pivot columns of step 1> --solver abcd` builds the identity
+   DEN * mu * r2 = sum NUM_i m_i F_{j_i} over Z and checks it in exact integer arithmetic; `lane/certcheck.py`
+   checks the file again (independent code, standard library). Dense block of this step: 20-25 GB at degree 18,
+   about 90 GB at 19, about 235 GB at 20; lifting: a few thousand to 10^4 steps of 1-5 s.
+   At degree 20 the whole chain may not fit 48 h; the probe's `RESULT` lines are then still valid, and the
+   certificate alone is the `maccert.py` command printed in the log (it reuses `cols_D20_p<parity>.txt`).
+
+Endings and what they mean:
+- `CERTIFICATE OK: <n>-bit DEN * (k^a*b^i*g^c*r2) = sum of .. terms NUM * m * F_j; line univ, .. degree [D]; sha256 ..`
+  (exit status 0): EXACT. kappa^a b^i g^c r2 lies in the universal ideal of the 47 stage-17 equations, so at
+  kappa = 1: nr2 = 0 on J_17(h0, g0, 0) for every (h0, g0) with g0 != 0 (if i > 0: with h0 != 0 as well; h0 = 0
+  is `PROOF_A.md`, stage 15). This is part (b) of the brief, the first target of (ii-a) at every real (and
+  complex) point, relative to the exporter's stage-17 equations (two implementations agree on them: EXPORTER2).
+  The write-up is `PROOF_B.md` (conditional on this line; it says what to fill in). Keep the `.cert` file.
+- `RESULT: K_D = 0 at degree D (..; parities probed: 2 of 2)`: mod p, no universal form at this degree: the universal
+  degree is larger. Not a failure.
+- `RESULT: K_D has dimension N at degree D but no monomial`: forms phi(kappa, b, g) with phi r2 in the ideal exist
+  (file `forms_D<D>_p<parity>.txt`, coefficients mod p) but none is a monomial. Next step by hand: `result.md`,
+  "If a probe finds forms but no monomial".
+- `RESULT: luprobe.py ended with status ..`, `FAIL ..`, `no certificate (the exact check failed)`, a kill for memory
+  or time: not a result. For memory: the line `abcd probe: .. dense block .. GB` or `abcd: .. dense part ..` gives
+  the size; rerun on a larger node.
+
+Tests of this chain on the workstation (29 Nov, 20:00): `luprobe.py` reproduces Singular's dim I_D on (i) lines at
+degrees 14, 16, 17 and K_D on a small universal case (38 forms at degree 10 with 14 unknowns set to 0);
+`lucert_auto.py` ends with `CERTIFICATE OK` on that case and on the line b = 0 with t2 = t3 = 0 at degree 15, and
+with the two other `RESULT` endings at degrees 8 and 7.
+

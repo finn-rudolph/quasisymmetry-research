@@ -31,6 +31,7 @@ ap.add_argument("--raw", default=None); ap.add_argument("--mult", default="r2", 
 ap.add_argument("--parity", default="both"); ap.add_argument("--prime", type=int, default=2147483647)
 ap.add_argument("--threads", type=int, default=1); ap.add_argument("--work", default=None)
 ap.add_argument("--cols", default=None); ap.add_argument("--zero", default=""); ap.add_argument("--extra", default="")
+ap.add_argument("--sizes", action="store_true", help="print the sizes of the matrices and stop (no elimination)")
 args = ap.parse_args()
 t0 = time.time()
 
@@ -90,6 +91,8 @@ for parity in ((0, 1) if args.parity == "both" else (int(args.parity),)):
         lead = min((j for j, c in ent if c % P), default=None)
         if lead is not None and lead not in piv:
             piv[lead] = i
+        if args.sizes:
+            continue
         data.append(len(ent))
         for j, c in ent:
             if abs(c) >> 78:
@@ -97,14 +100,17 @@ for parity in ((0, 1) if args.parity == "both" else (int(args.parity),)):
             data.append(j); data.append(c >> 32); data.append(c & 0xFFFFFFFF)
     pl = sorted(piv.items())
     fin, fout = work / f"probe_p{parity}.in", work / f"probe_p{parity}.out"
-    with open(fin, "wb") as fh:
-        array.array("q", [len(rows), len(order), len(pl), P, 1, 0, 1]).tofile(fh)       # dummy right-hand side
-        array.array("q", [x for pr in pl for x in pr]).tofile(fh)
-        data.tofile(fh)
+    if not args.sizes:
+        with open(fin, "wb") as fh:
+            array.array("q", [len(rows), len(order), len(pl), P, 1, 0, 1]).tofile(fh)   # dummy right-hand side
+            array.array("q", [x for pr in pl for x in pr]).tofile(fh)
+            data.tofile(fh)
     del data
     nr, nc = len(rows) - len(pl), len(order) - len(pl)
     say(f"parity {parity}: abcd probe: {len(rows)} rows, {len(order)} columns ({len(target)} target columns), "
         f"{len(pl)} triangular pivot rows; dense block {nr} x {nc} = {8 * nr * nc / 2**30:.1f} GB")
+    if args.sizes:
+        continue
     proc = subprocess.Popen([str(exe), str(fin), str(fout), str(args.threads), "probe", str(len(target))],
                             stdout=subprocess.PIPE, text=True)
     last = ""
@@ -149,5 +155,7 @@ for parity in ((0, 1) if args.parity == "both" else (int(args.parity),)):
         f = Path(f"{args.cols}_p{parity}.txt")
         f.write_text("\n".join(",".join(map(str, maccert.unpack(order[j], n))) for j in sorted(pc)) + "\n")
         say(f"pivot columns (maccert.py --cols) written to {f}")
+if args.sizes:
+    sys.exit(0)
 Path(args.out).write_text("\n".join(forms) + "\n")
 say(f"K_D: total dimension {len(forms)}; basis written to {args.out}")
