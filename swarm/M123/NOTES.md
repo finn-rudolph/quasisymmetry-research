@@ -1,4 +1,4 @@
-STATUS 04:53 | now: exact rays (1,1,1) running, then (1,-2,3/2), (1,1,3/4) | since last: EXACT ray through (3,-7,2) (DEN 168744 bits, 632 MB); cluster: six LINES jobs running (1g1, 1m2s, 36s, 3m12s, 3g2, 3m7s), hm72/M60gen/lineA/CONES/EPS0 wait for memory, FAMILIES chart_h1 (2 primes) and plane1gs running | next: rays, cluster results, result.md. ORCH: please resubmit LINES/M60gen (31054958) from the current commit before it starts (wide right-hand side fix)
+STATUS 05:15 | now: exact ray (1,-2,3/2) (X29's point, on v=0), then (1,1,3/4), (1,1,-2) | since last: EXACT rays through (3,-7,2) and (1,1,1) (both checkers); grading is unique (no second symmetry); resume notes | next: more rays, cluster results (FAMILIES chart_h1/plane1gs, LINES x6 running), result.md. ORCH: LINES/M60gen should run from >= e704d7f
 
 # M123 notes
 
