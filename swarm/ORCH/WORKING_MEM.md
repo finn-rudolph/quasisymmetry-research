@@ -7,7 +7,7 @@ everything since commit 7f3423a (named at the top of R13's `LANES.md`).
 ## Now (29 Nov 23:07)
 
 - M120 ENDED 29 Nov 22:05; refereed 22:07-23:03 (`swarm/M120/REVIEW.md`, c8d6c99): E1 (part (a)), E2-E3 (lines of
-  (b)), E4-E6, E7-E8 ((i) lines) ACCEPTED; ILINE7 and MODELCERT accepted in outline until REFCHK1 (31026947) passes;
+  (b)), E4-E6, E7-E8 ((i) lines) ACCEPTED; ILINE7 and MODELCERT ACCEPTED after REFCHK1 (31026947, passed 23:07);
   P1-P5 CLAIM. Every later CERTIFICATE OK of M120's jobs needs the same two-checker run (README REFCHK1). For R13's
   close: M120's review and its proposed fact texts. Follow-up lanes proposed to the user (22:00), not agreed: (i)
   development lane; a second exporter with a kept (the referee has since confirmed group 7 by a patched exporter2).
