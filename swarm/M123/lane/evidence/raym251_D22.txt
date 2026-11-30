@@ -1,0 +1,67 @@
+# M123 certificate run raym251_D22 (scratch/lane/cert/raym251_D22.cert is not in git; regenerate: bash swarm/M123/lane/run_family.sh raym251 22 "e (-2) 5 1 e" --weights 4,3,2,2,1,1 --solve --s32 --lean --batch 400)
+## affcert.py log
+[      2 s] variables ['A', 'B', 'C', 'Y', 'Z', 'e'], weights (4, 3, 2, 2, 1, 1), D = 22: 18513 rows, 16303 columns; generator degrees [7, 6, 9, 8, 10, 9, 8, 11, 10, 12]
+[     13 s] probe: 5711 triangular pivot rows; dense block 12802 x 10592 = 0.51 GB
+[     76 s] RESULT probe D = 22: rank 15311 (triangular 5711) of 18513 rows; the row space meets the span of the 1 targets in dimension 1; target monomials in the row span mod p: 1
+[     76 s] solving for the target 1
+[     78 s] the solver lane/dixon_wide.c (wide entries; 32-bit LU)
+[     89 s] solve: 15311 pivot columns, 5711 triangular pivot rows, dense part 9600
+[    151 s]   READY
+[    198 s]   BATCH total=400 time 109
+[    198 s] lifting: 400 steps (12400 bits), sample reconstruction not yet
+[    241 s]   BATCH total=800 time 152
+[    241 s] lifting: 800 steps (24800 bits), sample reconstruction not yet
+[    285 s]   BATCH total=1200 time 196
+[    285 s] lifting: 1200 steps (37200 bits), sample reconstruction not yet
+[    329 s]   BATCH total=1600 time 240
+[    329 s] lifting: 1600 steps (49600 bits), sample reconstruction not yet
+[    373 s]   BATCH total=2000 time 284
+[    373 s] lifting: 2000 steps (62000 bits), sample reconstruction not yet
+[    417 s]   BATCH total=2400 time 328
+[    418 s] lifting: 2400 steps (74400 bits), sample reconstruction not yet
+[    462 s]   BATCH total=2800 time 373
+[    463 s] lifting: 2800 steps (86800 bits), sample reconstruction not yet
+[    506 s]   BATCH total=3200 time 417
+[    508 s] lifting: 3200 steps (99200 bits), sample reconstruction not yet
+[    551 s]   BATCH total=3600 time 462
+[    553 s] lifting: 3600 steps (111600 bits), sample reconstruction not yet
+[    597 s]   BATCH total=4000 time 508
+[    599 s] lifting: 4000 steps (124000 bits), sample reconstruction not yet
+[    644 s]   BATCH total=4400 time 555
+[    647 s] lifting: 4400 steps (136400 bits), sample reconstruction not yet
+[    690 s]   BATCH total=4800 time 601
+[    692 s] lifting: 4800 steps (148800 bits), sample reconstruction not yet
+[    736 s]   BATCH total=5200 time 647
+[    740 s] lifting: 5200 steps (161200 bits), sample reconstruction not yet
+[    783 s]   BATCH total=5600 time 694
+[    788 s] lifting: 5600 steps (173600 bits), sample reconstruction not yet
+[    832 s]   BATCH total=6000 time 743
+[    837 s] lifting: 6000 steps (186000 bits), sample reconstruction not yet
+[    881 s]   BATCH total=6400 time 792
+[    884 s] lifting: 6400 steps (198400 bits), sample reconstruction not yet
+[    928 s]   BATCH total=6800 time 839
+[    935 s] lifting: 6800 steps (210800 bits), sample reconstruction not yet
+[    979 s]   BATCH total=7200 time 890
+[    986 s] lifting: 7200 steps (223200 bits), sample reconstruction not yet
+[   1030 s]   BATCH total=7600 time 941
+[   1036 s] lifting: 7600 steps (235600 bits), sample reconstruction not yet
+[   1080 s]   BATCH total=8000 time 991
+[   1087 s] lifting: 8000 steps (248000 bits), sample reconstruction not yet
+[   1131 s]   BATCH total=8400 time 1042
+[   1138 s] lifting: 8400 steps (260400 bits), sample reconstruction not yet
+[   1182 s]   BATCH total=8800 time 1093
+[   1189 s] lifting: 8800 steps (272800 bits), sample reconstruction not yet
+[   1233 s]   BATCH total=9200 time 1144
+[   1240 s] lifting: 9200 steps (285200 bits), sample reconstruction not yet
+[   1284 s]   BATCH total=9600 time 1195
+[   1291 s] lifting: 9600 steps (297600 bits), sample reconstruction not yet
+[   1335 s]   BATCH total=10000 time 1246
+[   1343 s] lifting: 10000 steps (310000 bits), sample reconstruction found
+[   1582 s] reconstruction after 10000 steps: DEN 153305 bits
+[   1668 s] EXACT CHECK (columns, Python integers): sum NUM_i m_i F_j_i == DEN * (1): True; 14963 rows used; DEN 153305 bits, numerators up to 153337 bits
+[   1669 s] RESULT: CERTIFICATE VERIFIED; written to swarm/M123/scratch/lane/cert/raym251_D22.cert (573.8 MB)
+## certcheck.py
+CERTIFICATE OK: sum NUM * m * F_j = DEN * (1*(0, 0, 0, 0, 0, 0)) over Z with 14963 rows; DEN has 153305 bits; generators recomputed from the residual file (sha256 f75c7748523b1cda...); family: params e; h = (-2); g = 5; s = 1; eps = e; guards none; divided none
+## sha256
+2969729581deef9d2686fc01054775439434a1bba20126276870e86cd88577e6  swarm/M123/scratch/lane/cert/raym251_D22.cert
+## size 573825056 bytes
