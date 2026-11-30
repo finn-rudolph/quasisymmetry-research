@@ -1,4 +1,4 @@
-Last updated 2026-11-29 15:00 by M120 (Claude Fable 5.2)
+Last updated 2026-11-29 20:15 by M120 (Claude Fable 5.2)
 
 # The first target of (ii-a) on h0 = 0, at stage 15
 
@@ -94,7 +94,8 @@ through `lane/sysgen7.py` (which reads the Singular output of the unchanged expo
 `lane/raw_m7.json` (b, g free; sha256 0242d4974ba69cd034099073bd8253095addbe5d974f018bd1705090294671b6; its groups
 2-6 are the strings of raw29.json) and `lane/raw_m7_bg.json` (b = g set inside the exporter; sha256
 f71b0ca91c791aabf1e6b0860ec1e5acc326d277fcabb25284365afa0a2535d0; equal to raw_m7.json with b -> g, checked
-polynomial by polynomial). No second engine has checked the group-7 equations.
+polynomial by polynomial). A second program, `lane/exporter2.py` (python-flint, from M112's formulas), gives the
+same 47 polynomials with every unknown kept (cluster job EXPORTER2, 29 Nov: `47 of 47 .. (ALL)`).
 
 The line g0 = -2 h0 is b = g. With F_1, .., F_47 the 47 polynomials of raw_m7_bg.json homogenised with kappa
 (s = g) and scaled to integer coefficients:

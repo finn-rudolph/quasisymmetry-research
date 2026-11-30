@@ -1,6 +1,10 @@
-Last updated 2026-11-29 19:50 by M120 (Claude Fable 5.2)
+Last updated 2026-11-29 20:20 by M120 (Claude Fable 5.2)
 
-# M120 result (part (a) exact; part (b) reduced to cluster jobs that are running; part (c) partly)
+**The lane ends on 29 Nov at 23:30 (or at the orchestrator's "wrap up") and is not resumed.** Cluster jobs of the
+lane are still running or queued then: the section "Pending cluster jobs" says how to read each of them without
+the lane. `PROOF_B.md` is a conditional write-up for the case that one of them ends with `CERTIFICATE OK`.
+
+# M120 result (part (a) exact; part (b) reduced to cluster jobs that end with a checked certificate or a mod p answer; part (c) partly; part (i): first probes on lines, no certificate)
 
 Notation: the 29 selected stage-15 equations of `swarm/M112/astra/PROOF.md` Sec. 2 at a = 0 (s0 = 0), in b = -h0,
 g = g0/2 and the 19 unknowns r_k, i_k (k = 2..6), b_k (k = 2..5), t_k = t_{k,1} (k = 2..6); file
@@ -43,16 +47,23 @@ recursion behind them is M112's).
    I^h + (r2 - 3 kappa^2), degree 15; certificate of 6212 terms (10 MB, `scratch/lane/cert/slice3_15.txt`, sha256
    cf8cecad73f7629bd68a27849065be9ab99ed4189e42c8746e36591fdd40bbfd; regenerate:
    `swarm/sw run M120 swarm/M120/lane/maccert.py 0:1 15 "k^15" OUT --extra "r2-3*k^2"`, 5 min, SW_MEM_GB=5).
-4. **Part (b): open; the route is a universal stage-17 certificate.** Mod p (CLAIM, one prime each):
-   - 29 equations (stage 15): line b = g: no form phi(kappa, s) with phi r2 in the degree-18 piece; universal
-     slices r2 = 3 kappa^2: nothing up to degree 18 (they collapse at 15 on b = 0, at 17 on b = g). So the universal
-     degree at stage 15 is probably 22 or more: out of reach.
-   - 47 equations (stage 17): line b = g: kappa^a s^c r2 in the degree-18 piece for all a <= 13 (also s^16 r2);
-     degree 17: nothing (b = g and b = 0). Universal: probes at degrees 18, 19 running (UNIVPURE7; and
-     `scratch/lane/univ_probe_m7_univ_D18.txt` here).
-   - If the universal stage-17 ideal contains phi r2 at degree 18 or 19 with forms phi(kappa, b, g) that have no
-     common zero where g != 0 (best case g^16), one job `maccert.py univ .. --raw lane/raw_m7.json --solver abcd`
-     (dense block about 40 GB at degree 18) gives the first target of (ii-a) at every (h0, g0), exact at stage 17.
+4. **Part (b): open; the route is a universal stage-17 certificate.** Mod p (CLAIM, one prime each, p = 2^31 - 1):
+   - Lines through the origin of the (h0, g0)-plane, 47 equations (stage 17): the forms phi(kappa, s) with phi r2 in
+     the degree-18 piece are s^3 times all forms of degree 13 on b = g and on b = -g/4 (14 monomials), and
+     kappa^2 s^3 times all forms of degree 11 on b = 0; nothing at degrees 16, 17 (b = g, b = 0).
+     29 equations (stage 15): nothing at 18 on b = g; at degrees 19, 20, 21 on b = g and b = -g/4: s^4 times all
+     forms of degree D - 6 (cluster job LINEPURE). 72 equations (stage 19, cutoff M = 8) on b = g: nothing at 16,
+     17, the same 14 forms at 18 (cluster job UNIVPURE8): one more stage does not lower the line degree again.
+   - Consequence for the universal ideal (kappa, b, g free), if the tested lines are generic: a universal form
+     restricts to every line, so there is none below degree 18 at stages 17 and 19 and none below 19 at stage 15,
+     and every universal form phi lies in (b, g)^3 (order 3 at b = g = 0). Best case: kappa^13 g^3 r2 at degree 18.
+     UNIVPURE8 found `dimension 0` at universal degree 17 (stage 19), as this predicts.
+   - Universal slices r2 = 3 kappa^2: nothing up to degree 17 at stage 17 (on b = g they collapse at 16), nothing
+     up to 18 at stage 15.
+   - The universal degree D at stage 17 is NOT known. It is decided by the cluster jobs below; the first of
+     them that ends with `CERTIFICATE OK` proves part (b) (`PROOF_B.md`).
+   - Any single rational line through the origin is a workstation job at stage 17 (`lane/linechain.sh NAME EXPR`,
+     45 min, 6 GB): done exactly for b = g only (item 1b).
 5. **Part (c): partly.** `lane/exporter2.py`, a second implementation of the selected equations in python-flint,
    written from the formulas of M112's PROOF.md Sec. 1-2 (not from verify.py's Singular program), gives exactly
    the 29 polynomials of raw29.json (M = 6, every unknown kept, 32 s) and the 47 of raw_m7.json (M = 7, with the
@@ -61,6 +72,30 @@ recursion behind them is M112's).
    certificates use have two independent programs from the recursion on (exact comparison of polynomials). Not
    done: a derivation from the statement's definitions (T and D directly); the recursion (2)-(5) is M112's,
    reviewed there.
+
+6. **Tools for the universal problem without a Groebner basis (new, 29 Nov 20:00).** Singular's truncated basis
+   mod p was the bottleneck (no universal run at degree >= 18 ended within 6 h). `lane/luprobe.py` builds the
+   Macaulay matrix of all products m F_j of one degree and z-parity, puts the target columns last, takes out the
+   triangular block and eliminates the dense rest mod p with column skipping (`lane/dixon_abcd.c`, probe mode). It
+   prints dim I_D and K_D and writes the pivot columns; `lane/maccert.py --cols` builds the certificate from them;
+   `lane/lucert_auto.py` chains probe, choice of the target, certificate and `certcheck.py`.
+   Tests: dim I_D equal to Singular's on (i) lines at degrees 14, 16, 17 (2 s, 15 s, 67 s for both parities;
+   Singular 82 s at 16, 334 s at 17); K_D equal to Singular's on a small universal case (38 forms at degree 10);
+   `CERTIFICATE OK` through the whole chain on that case and on the line b = 0 with t2 = t3 = 0 at degree 15.
+   Evidence level of the probe: CLAIM (one prime); of a certificate it leads to: exact.
+7. **Part (i), first probes with the same method (CLAIM, mod p; no certificate).** `lane/raw_i_m6.json` (sha256
+   ce2507bf..): the exporter at cutoff M = 6 with a = -2 s0 kept: 29 equations in a, b, g and 20 unknowns (b6 is
+   new). They are weighted-homogeneous with a of weight 1 and odd z-parity (exact: the assertions of
+   `maccert.line_generators`). `maccert.py`, `certcheck.py`, `univ_probe.py`, `luprobe.py` take lines
+   (a, b, g) = s (A, B1, B0), written `A:B1:B0`; the target of (i) is a monomial kappa^x s^y in the ideal
+   (`--mult 1`).
+   - Stage 15: on the lines (1,0,1), (1,1,1), (2,-1,3) no form phi(kappa, s) lies in the ideal up to degree 16;
+     none at 17 on (1,0,1) and (1,1,1) (Singular and luprobe agree: dim I_17 = 21054/21007 of 40431/40439
+     monomials per parity on (1,1,1)).
+   - Stage 17 on the line (1,1,1) (`scratch/lane/i/raw_i_m7_L111.json`, the exporter with a = g, b = g): nothing
+     up to degree 17 (luprobe; dim I_17 = 22711/22636 of 44957/44969).
+   - So for (i) the pure degree on a line is at least 18 at both stages: not lower than for the first target of
+     (ii-a), against my expectation. Degree 18 and the Rabinowitsch test of (i) on a line: see "Part (i)" below.
 
 ## What this says about the structure (heuristic unless marked)
 
@@ -76,6 +111,11 @@ recursion behind them is M112's).
   Its solution is short (2600 bits at degree 15, 6200 bits on a slice), far below the Hadamard bound, so Dixon
   lifting with early termination finds it quickly, and the proof is one exact multiplication.
 - b = 0 is special: slices collapse at degree 15 there and at 17 on b = g.
+- On a generic line through the origin of the (b, g)-plane the forms phi with phi r2 in the ideal are exactly the
+  multiples of s^3 (stage 17, degree 18; s^4 at stage 15, degree 19): the scheme of the equations has a component
+  over b = g = 0 on which r2 does not vanish, of order 3 (4) along every line. A universal certificate has to pay
+  for it with a form in (b, g)^3; whether it also needs extra degree is the open question of part (b).
+- Stage 17 lowers the line degree from 19 to 18; stage 19 does not lower it further (line b = g).
 
 ## What failed, with scope
 
@@ -96,31 +136,52 @@ recursion behind them is M112's).
 - **(sigma, beta) chart with i2..i6 eliminated** (`lane/chart_pure.py`): on beta = 0 the target appears at chart
   degree 20, where the chart ring has 336218 monomials: larger than the raw problem (60217 per parity).
 
-## Unfinished runs and pending requests (which job decides what)
+## Pending cluster jobs: how to read each of them without the lane
 
-All commands and the meaning of every ending: `cluster/README.md`. Logs arrive in
-`rounds/R13/cluster_out/M120_<request>/`. How to continue: `NOTES.md`, "RESUME HERE".
+Commands and sizes: `cluster/README.md`. Logs: `rounds/R13/cluster_out/M120_<request>/`; `swarm/sw jobs M120`.
+All probes are mod p = 2147483647 (CLAIM level). A certificate is exact whatever led to it.
+Notation: K_D = the forms phi(kappa, b, g) of degree D - 2 with phi r2 in the degree-D piece of the universal ideal
+of the 47 stage-17 equations (`lane/raw_m7.json`).
 
-| request (job) | what it is | what its answer decides |
+| request (job) | what it is | how to read its end |
 | --- | --- | --- |
-| UNIVPURE7 (30972319) | mod p: universal stage-17 ideal, degrees 18, 19: the forms phi(kappa, b, g) with phi r2 in it | whether part (b) has a universal certificate at degree 18 or 19 (workstation evidence says probably not: universal slices are empty up to degree 17) |
-| **UNIVCERT7 (30978786, after UNIVPURE7)** | `univcert_auto.py`: picks the monomial target from UNIVPURE7's logs, builds the certificate, checks it | **`CERTIFICATE OK` = part (b) proved**: nr2 = 0 on J_17(h0, g0, 0) for all g0 != 0 (h0 != 0 if the monomial has a power of b; h0 = 0 is item 1). `no monomial target` = look at UNIVPURE7B |
-| UNIVPURE7B (30979417) | the same probe at degree 20 (20-30 h) | whether the universal stage-17 degree is 20 |
-| **UNIVCERT7B (30980546, after UNIVPURE7B)** | the certificate at degree 20 (dense block about 200 GB; may need most of 48 h) | **`CERTIFICATE OK` = part (b) proved** (as above) |
-| UNIVPURE8 (30978787) | mod p: the stage-19 system (cutoff M = 8) on the line b = g (degrees 16-18) and universal (17, 18). Partial at 19:33: on b = g nothing at 16, 17 and the same 14 forms at 18 as at stage 17; universal 17: `dimension 0`; universal 18 running | plan B: whether one more stage lowers the universal degree (M = 7 did that for lines); a positive universal answer makes `maccert.py univ D .. --raw raw_m8.json` the job |
-| EXPORTER2 (30980545) | FINISHED 15:12: second implementation of the stage-17 equations with every unknown kept | `47 of 47 .. (ALL)`: item 5 is complete for raw_m7.json |
-| LINEPURE (30965684) | FINISHED 16:34 (mod p): stage-15 lines b = g, b = -g/4 at degrees 19-21 | K_D = s^4 times all forms of degree D - 6 in (kappa, s): the stage-15 line degree is 19 (dim I_19 per parity 56876/57078). Only the price of the stage-15 route |
-| UNIVPURE (30964529), UNIVPURE2 (30968180) | mod p: stage-15 universal ideal, degrees 18-21 | superseded by the stage-17 route; degree 18 is forced to `dimension 0` by the lines; may be cancelled |
+| **LUCERT18** (requested 20:06) | `lucert_auto.py univ 18`: probe by elimination (both parities; dense block 55.6 GB), then certificate and check if K_18 has a monomial | **`CERTIFICATE OK: .. (k^A*b^I*g^C*r2) .. line univ .. degree [18]` = part (b) PROVED** (exact; `PROOF_B.md` says what follows and what a referee checks). `RESULT: K_D = 0 at degree 18 (.. parities probed: 2 of 2)` = no universal form at 18 (mod p): look at LUCERT19. `RESULT: K_D has dimension N .. but no monomial` = see "If a probe finds forms but no monomial" below. Anything else (kill, `FAIL`, status of luprobe) = not a result |
+| **LUCERT19** (requested 20:06) | the same at degree 19 (parity 1 first; dense block 159.4 GB) | the same lines with degree [19]. Cancel it when LUCERT18 ends with `CERTIFICATE OK` |
+| **LUCERT20** (requested 20:06; 760 GB) | the same at degree 20 (dense block 444.4 GB; the whole chain may not fit 48 h) | the same lines with degree [20]. If it is killed by the time limit after `RESULT parity ..` lines: those lines stand (mod p), and the certificate alone is the `maccert.py .. --cols ..` command printed in its log (48 h, 380 GB). Cancel it when LUCERT18 or LUCERT19 ends with `CERTIFICATE OK` |
+| UNIVPURE7 (30972319), running | the same question as LUCERT18/19 through Singular: K_18, K_19 | `K_D: dimension N`, `monomials mu with mu * r2 in the ideal: ..`, `parity p: .. dim I_D = ..` per degree. Its dim I_D must equal the `dim I_D` of the LUCERT job of that degree (two independent computations of a rank mod p); a difference means one of the two programs is wrong |
+| **UNIVCERT7** (30978786, after UNIVPURE7) | certificate for the monomial UNIVPURE7 finds (degree 18, else 19) | `CERTIFICATE OK` = part (b) proved, as for LUCERT18. `RESULT: no monomial target in the probe logs` = nothing new |
+| UNIVPURE7B (30979417), running | K_20 through Singular (may not end in 48 h) | as UNIVPURE7; redundant once LUCERT20 has printed its `RESULT` lines |
+| **UNIVCERT7B** (30980546, after UNIVPURE7B; 760 GB) | certificate at degree 20 | `CERTIFICATE OK` = part (b) proved |
+| UNIVPURE8 (30978787), running | stage-19 system (72 equations): line b = g done (nothing at 16, 17; the 14 forms at 18); universal 17 done (`dimension 0`); universal 18 running since 17:49 | `K_D: dimension N > 0` at universal degree 18 while LUCERT18 says K_18 = 0: stage 19 has a universal form where stage 17 has none; the job to run is then `lucert_auto.py univ 18 OUT --raw <raw_m8.json of that job>` (the system is in its output directory). `dimension 0`: nothing new |
 
-State of this table: 19:50, after the orchestrator's message of 19:35; the estimate of what is in reach is the
-report at the top of `NOTES.md`.
+Finished: EXPORTER2 (30980545; `47 of 47 .. (ALL)`: item 5), LINEPURE (30965684; item 4). Cancelled: H0CERT (30963876;
+item 1 was computed on the workstation), UNIVPURE (30964529) and UNIVPURE2 (30968180) (stage-15 universal probes,
+superseded; no result).
 
-H0CERT (30963876) was cancelled: item 1 was computed on the workstation.
-If UNIVCERT7 or UNIVCERT7B ends with `CERTIFICATE OK`: write `PROOF_B.md` on the model of `PROOF_A.md` (system
-`lane/raw_m7.json`, the target and the certificate's sha256 from the log, both checkers), and the first target of
-(ii-a) is exact at every (h0, g0) with g0 != 0, relative to the exporter's equations at cutoff 7.
-If both end without a target and UNIVPURE8 is negative too: the universal route needs degree 21 or more (Singular's
-basis mod p then exceeds 48 h; see "Ideas").
+What the ends add up to:
+- A `CERTIFICATE OK` from any of LUCERT18/19/20, UNIVCERT7, UNIVCERT7B: part (b) of the brief is proved at stage 17,
+  with part (a) the first target of (ii-a) holds at every (h0, g0) with g0 != 0, exactly, relative to the
+  exporter's equations. Cancel the other jobs. Keep the certificate file; record its sha256 from the log.
+- K_18 = K_19 = K_20 = 0 (mod p): the universal degree at stage 17 is at least 21. Then this route needs
+  `lucert_auto.py univ 21` (dense block about 1.2 TB by the growth of 2.8 per degree; a 1.5 TB node and probably
+  more than 48 h: the elimination would need checkpoints) or a new idea ("Ideas", 1). Part (b) stays open; what
+  is exact is part (a) and the line b = g.
+
+### If a probe finds forms but no monomial
+
+K_D is then spanned by forms phi_1, .., phi_N (file `forms_D<D>_p<parity>.txt`, coefficients mod p over the monomials
+kappa^a b^i g^c). All of them vanish to order 3 at b = g = 0 (expected: phi = g^3 times something, or products with
+a form Delta(b, g)). What is needed: forms in K_D whose common zeros in {kappa = 1, g != 0, real} are empty, or a
+finite set of lines b = beta g.
+1. Reconstruct integer coefficients (they should be small rationals mod p; `fractions` and a rational
+   reconstruction with bound 10^4), check the candidate with a second prime (`luprobe.py .. --prime 2147483629`).
+2. One certificate per chosen form: `maccert.py univ D "<phi>*r2" OUT --raw swarm/M120/lane/raw_m7.json --cols
+   <cols_D<D>_p<parity>.txt of the probe> --prime 2147483647 --threads 32 --solver abcd --batch 500`, then
+   `certcheck.py OUT swarm/M120/lane/raw_m7.json` (polynomial targets with integer coefficients are supported).
+3. The common zeros of the chosen forms with g != 0: a computation in Q[kappa, b, g] (three variables). Each real
+   exceptional line b = beta g with rational beta is one run of `lane/linechain.sh NAME "beta*g"` (45 min, 6 GB;
+   it stops if kappa^13 s^3 is not in K_18 of that line). An irrational beta needs the line certificate over a
+   number field: not built.
 
 ## Lessons that would change a future decision
 
@@ -143,19 +204,21 @@ basis mod p then exceeds 48 h; see "Ideas").
 
 ## Ideas not pursued, and what I would try next
 
-1. **Universal certificate (part (b) with no exceptional set).** If UNIVPURE or UNIVPURE2 finds forms
-   phi(kappa, b, g) with phi r2 in the universal ideal whose common zeros avoid kappa g != 0, the proof is again one
-   linear system, and `maccert.py univ D "<phi>*r2" OUT --lm LMFILE --solver abcd` is the job (tested on a small
-   universal case). Its dense block costs 8 bytes times (rows - triangular) x (pivots - triangular): about 150 GB
-   at degree 20 and 450 GB at degree 21, with an LU of about 5 h and 25 h on 8 cores (cubic extrapolation from 65 s
-   at 17119). Beyond degree 21 the Groebner basis mod p for the pivot columns does not fit 48 h in Singular; then
-   the pivot columns must come from the LU itself (column skipping; 2-3 times the memory) or the triangular block
-   must be enlarged with certified low-degree basis elements.
-2. **Lines one by one** (job like H0CERT each, if LINEPURE gives degree 19-20): exact but only countably many lines;
-   the family in beta = b/g then needs an explicit exceptional set, which I do not know how to get at this size.
-3. **Fixed-slice family**: the exceptional values of c = r2/kappa^2 are the non-zero roots of the last invariant
-   factor of a polynomial matrix; mod p for all c at once this is a gcd of two minors, and enough primes together
-   with a Hadamard bound would transfer it to Q. Heavy; not started.
-4. **Part (c) in full**: a derivation of the 29 (or 47) polynomials from the statement's definitions (T and D
-   directly, with the dictionary to the line and plane data), or a proof that they follow from the stage-15
-   conditions. The certificates only need these polynomials, so this upgrades every result above at once.
+1. **If the universal degree is 21 or more.** (a) Checkpoints in `dixon_abcd.c` (elimination state to disk) and a
+   1.5 TB node: degree 21, several days. (b) Shrink the problem: the universal piece of degree D is only 2.6 times
+   the line piece (181442 against 69599 monomials at 18), because b adds one grading variable; a certificate in the
+   chart beta = b/g over Q[beta] with a denominator Delta(beta) is the same object with unbounded g-degree. Its
+   beta-degree could be measured on the workstation by solving the line system at 10-30 values of beta mod p with a
+   FIXED set of rows and columns and interpolating one cofactor (each solve 2 min): 1-2 days of work. (c) The
+   first-order problem at b = 0 (the ideal I + (b^2) at degree 18, 115000 monomials) says whether the degree-18
+   certificate deforms at all; `luprobe.py` with `--extra b^2` on the universal ring does it on the cluster in
+   minutes (dense block about 25 GB).
+2. **Part (i) by the same method.** See "Part (i)" below: line probes at degrees 18-20 (cluster, minutes to an hour
+   each with `luprobe.py`), then line certificates, then the universal ideal in (kappa, a, b, g).
+3. **Lines one by one**: exact, 45 min each at stage 17 (`lane/linechain.sh`), but lines do not give the plane.
+   The certificates cut by the suspension of 15:10 (b = -g/4, g/8, g/4, -g/2) were not rerun.
+4. **Fixed-slice family**: the exceptional values of c = r2/kappa^2 are the non-zero roots of the last invariant
+   factor of a polynomial matrix; heavy; not started.
+5. **Part (c) in full**: a derivation of the 29 (or 47) polynomials from the statement's definitions (T and D
+   directly), or a proof that they follow from the stage-15 (17) conditions. The certificates only need these
+   polynomials, so this upgrades every result above at once.
