@@ -1,4 +1,4 @@
-STATUS 06:56 | now: exact rays (1,3,2), then (-2,5,1) | since last: EXACT ray through (1,1,-2) (six exact rays); plane (1,g,s) [1] mod 65521 (cluster, 3 h, 386 GB); 100/100 random rays [1] mod 65521; PLANE2 requested; lean reconstruction now in GMP, affcert --finish resumes from a digit file | next: cluster results (chart_h1 x2, LINES running; CONES, EPS0, lineA, PLANE2 waiting), result.md. ORCH: LINES/M60gen should run from >= e704d7f
+STATUS 07:25 | now: exact ray (-2,5,1) lifting; then the s-line (1,-2,s) exact certificate locally in chained one-hour runs (about 3 h) | since last: EXACT rays through (1,1,-2) and (1,3,2) (seven exact rays); resumable lifting (affcert --budget/--resume/--stop-at-sample/--finish, lane/chain_cert.sh) tested | next: cluster results (chart_h1 x2, LINES running; CONES, EPS0, lineA, PLANE2 waiting), result.md at about 12:30. ORCH: LINES/M60gen should run from >= e704d7f
 
 # M123 notes
 
@@ -142,6 +142,12 @@ STATUS 06:56 | now: exact rays (1,3,2), then (-2,5,1) | since last: EXACT ray th
 
 21. Third reader (probabilistic, `lane/spotcheck.py`): the M112 ray certificate's identity vanishes at random points
     modulo 10^9+7, 998244353 and 2^61-1 (generators as listed in the file).
+
+23. **Resumable exact certificates on the workstation** (`lane/chain_cert.sh`, affcert `--budget`, `--resume`,
+    `--stop-at-sample`, `--finish`): the lifting stops cleanly at a time budget with the residual and digits on disk;
+    a resumed run recomputes the LU and lifts on into a new digit file; the reconstruction reads all segments; a final
+    `--finish` run reconstructs, checks and writes. Tested on the point certificate (three segments; identical DEN).
+    This removes the one-hour limit's block on exact line certificates (item 13).
 
 ## Cluster requests (cluster/README.md; job IDs in rounds/R13/JOBS.md)
 - FAMILIES (msolve mod p): cone_hs [1] at 65521 (done); chart_h1 at 65521 and 65519 (all h0 != 0; if both [1]: (i) at
