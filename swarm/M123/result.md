@@ -38,6 +38,7 @@ referee yet)
 | R3b | the same on the ray t(3, -7, 2) (M60's four lines meet at (3, -7, 2); in D_ell) | exact, two programs | `lane/evidence/ray3m72_D22.txt` |
 | R3c | the same on the ray t(1, 1, 1) (M119's base point; h = s, where a stage-9 branch escapes) | exact, two programs | `lane/evidence/ray111_D22.txt` |
 | R3d | the same on the ray t(1, -2, 3/2) (X29's exact point; on v = 0, the boundary of D_ell) | exact, two programs | `lane/evidence/ray1m2x_D22.txt` |
+| R3e | the same on the ray t(1, 1, 3/4) (M119's exact point on v = 0) | exact, two programs | `lane/evidence/ray11v_D22.txt` |
 | R4 | J_10(3, -7, 2) = {} (M60's four lines meet there); J_10(-1, 2, -1/2) = {} | exact, two programs | `lane/evidence/ptM60_D18.txt`, `pt112test_D18.txt` |
 | R5 | eps-line of M112's direction: the ideal of the P^_i in Q[w, eps] is the unit ideal mod 65521 (msolve 1.4 s): no zero at any eps, eps = 0 included | CLAIM (one prime) | NOTES item 4 |
 | R6 | eps = 0 is regular: at (Q, 0) for Q = (-1,2,-1/2), (2,-1,3), (1,1,1) M119's degree-18 matrix has rank 1402 and e_0 in its row span | CLAIM (mod 2^31-1) | NOTES item 2 |
@@ -89,19 +90,28 @@ h0 g0 s0 != 0 (M119 REVIEW verdicts 1, 4, ACCEPTED).
 
 ## What this says about the structure of the problem (graded)
 
-- (heuristic, from M119's coordinates) The grading is the anisotropic scaling (x, y, z) -> (lam^2 x, y, lam z) of
-  the axis-type normal form chi = y + eps (xy - h xz) + ..: eps normalises the quadratic part. The determinant
-  conditions are invariant under linear changes of coordinates, so the scaling maps solutions to solutions.
-  Consequence: every line of the chart R^3 meets the divisor eps = 0 at t = infinity; and a ray is a single
-  "direction" with eps varying.
+- (exact, `lane/grading.py`; reading from M119's coordinates) The grading: the coefficient of x^a y^b z^c in chi has
+  weight 2a + c, h, g, s weight 1, and a hidden constant eps of weight 2 normalises the quadratic part
+  (chi = y + eps (xy - h xz) + ..). It is the PARABOLIC scaling (x, y, z) -> (mu^2 x, y, mu z) with the field
+  direction y fixed; the determinant conditions are invariant under linear coordinate changes up to a constant, so
+  the scaling maps jets to jets. What is not trivial (any system can be homogenised): all defects are even (the known
+  z-parity, so eps = kappa^2 is a variable), and with these jet weights eps has degree <= 9 and never raises M119's
+  weighted degree. The grading is unique (the term-difference lattice has rank 8 of 8 without eps, 8 of 9 with it),
+  so the parameter space P(1,1,1,2) is genuinely 3-dimensional. M121's dilation weights with a homogenising kappa
+  of weight 1 on the raw Cauchy system are a different homogenisation (and gave no identity up to degree 22).
+- (exact consequence) Every line P + tQ of the chart R^3 meets the divisor eps = 0 at t = infinity, at (Q : 0); a
+  ray tQ is the single direction Q with eps varying, and its guards are constant. Hence the brief writer's t^15 at
+  the origin of M112's ray is a chart effect: on the eps-line the annihilator is 1 (no exceptional point at all,
+  eps = 0 included).
 - (computed) The cost of an exact family certificate is governed by how the family parameter enters the generators.
   In M119's jet weights (4,3,2,2,1), the excess of the generators' weighted degrees over M119's (7..12) is 0 for eps,
-  at most 4 (half units) for g or s with the parameter at half weight, about 11-12 for h and for general lines. The
-  observed Macaulay degree is 22 (eps-line; 18 + 4) and 2 * 22 + excess for lines (48 for (1, g, 1), 46 for
-  (1, -2, s)).
-- (computed) No exceptional point was found anywhere: rays, the line (1, g, 1), the plane h = s are all the unit
-  ideal mod p (off the guards). Together with the census [73f54d5f] this supports: (i) at stage 10 holds for every
-  complex (h0, g0, s0) with h0 g0 s0 != 0 (M119's open question 1). The decisive mod-p test is FAMILIES' chart_h1.
+  at most 4 (in half units) for g or s with the parameter at half weight, 11-12 for h and for general lines. The
+  observed Macaulay degree is 22 for rays (18 + 4; no eps^b target helps at 20 or 21) and 2 x 22 + excess for lines
+  (48 for (1, g, 1), 46 for (1, -2, s)). The certificate's height is about 7 bits per unit of rank on rays (3 at
+  points): 110-170 kbit, so 7-11k lifting steps.
+- (computed, mod p) No exceptional point anywhere: rays, the six coordinate lines, the plane h = s are all the unit
+  ideal off the guards. Together with the census [73f54d5f] this supports: (i) at stage 10 holds for every complex
+  (h0, g0, s0) with h0 g0 s0 != 0 (M119's open question 1). The decisive mod-p test is FAMILIES' chart_h1.
 
 ## What failed, and its exact scope
 
@@ -132,6 +142,13 @@ h0 g0 s0 != 0 (M119 REVIEW verdicts 1, 4, ACCEPTED).
 - **All of h0 != 0 from one rank statement** (NOTES item 18): the degree-22 ray matrix M(a, b) over the plane of
   directions (1, a, b); if its rank never drops off a b = 0, every ray has a degree-22 certificate. Mod p the
   rank-drop locus could be searched along lines of directions (a cone family); a proof needs the minors.
+- **D_ell by a covering of directions.** D_ell is a cone; a ray certificate at degree 22 exists on a Zariski-open set
+  of directions (rank 15311 with 1 in the row span is an open condition). Interval arithmetic on the 18513 x 16303
+  ray matrix over a box of directions (a lower bound for a 15311-minor's smallest singular value against the
+  variation over the box) would certify whole boxes; finitely many boxes cover any compact set of directions inside
+  D_ell. The obstacle is the boundary (guards g s = 0 and v = 0), near which boxes must shrink: it needs a separate
+  local argument there (the guard annihilators). Large but conceivable; it would give (i) on compact parts of D_ell
+  exactly.
 - **Exact planes.** msolve decides a plane through the origin in minutes (F4 matrices about 50k x 70k), but a single
   Macaulay certificate for a cone family is about 200k x 200k at degree 48 (7 variables): out of reach. An exact
   route would trace F4 over Q (sequence of exact reductions, Traverso-style trace), or the rank statement above
