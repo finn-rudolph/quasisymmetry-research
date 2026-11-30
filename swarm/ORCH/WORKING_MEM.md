@@ -4,34 +4,35 @@ Only the current state (`rules/ORCH.md`). Current round: R13 (`rounds/R13/LANES.
 (AX)(ii-a) at every real (h0, g0), then (i) by the same method (`rounds/R13/STRATEGY.md`). R13's close merges
 everything since 7f3423a (named at the top of R13's `LANES.md`).
 
-## Now (30 Nov 09:35)
+## Now (30 Nov 10:20)
 
-- **No lane running; M123's referee running.** The overnight mandate of 30 Nov 00:00 has lapsed (the user, 09:4x):
-  lanes start only with the user; referees always start at once, without asking. Never without the user: closing
-  the round, graph changes, rules.
+- **No lane running.** Lanes start only with the user; referees always start at once, without asking (the user,
+  30 Nov 09:4x). Never without the user: closing the round, graph changes, rules.
 - Lane time limit: at most 5 h (the user, 30 Nov). Workstation memory: one 9 GB cap for all agents' runs.
 - Watcher: started 09:2x by this session (background Bash; restart after every exit):
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`.
   The ssh ControlMaster was renewed 30 Nov 08:2x (24 h); after a drop the watcher stays alive but silent.
 - Next free IDs: M125, X59, S2.
 
-## M123 ((i) at stage 10 by family certificates): ENDED 08:55, referee running
+## M123 ((i) at stage 10 by family certificates): ENDED 08:55, refereed 10:17
 
-- **Referee started 09:4x** (Opus xhigh, cores 0-7, 6 GB; ID in `swarm/.state/M123.referee`). It reviews what is in;
-  its cluster requests (refcheck on the LINES certificates, kept on the cluster) come as `swarm/M123/cluster/README.md`
-  sections, which I submit; later results of M123's jobs go to it as addenda. REFCHK (31074269): all four line
-  certificates pass its refcheck (10:16, relayed). Final `swarm/M123/result.md`
-  (a315064). `pgrep -f` pitfall (result.md §12): wording for COMMON.md proposed to the user (09:4x).
-- Exact by the lane's two checkers (cluster, `rounds/R13/JOBS.md`): LINES 36s, 3m12s, 3m7s (08:29), **1m2s (09:19:
-  CERTIFICATE OK, sha256 d50c7dcd..)**. So M123's local checkpoint `swarm/M123/scratch/lane/cert/1m2s_D46.cert.work/`
-  (1.4 GB) is no longer needed (result.md §7); deleting it was refused by the permission check: the user decides.
+- `swarm/M123/REVIEW.md` (8161507): eight rays, four lines ((3,6,s), (3,-12,s), (3,-7,s), (1,-2,s)), two points and
+  the grading ACCEPTED (exact, relative to M119's presentation; REFCHK 31074269 passed); plane runs CLAIM. Its
+  proposed graph changes go to R13's close. Referee ID in `swarm/.state/M123.referee`: resume it with SendMessage for
+  addenda.
+- Each later M123 result: OUT row, then a referee addendum; each new line certificate (CERTIFICATE OK) first gets the
+  REFCHK driver on the cluster (`swarm/M123/cluster/README.md` REFCHK, last paragraph; 64 GB and 6 h for M60gen and
+  lineA), submitted by me from a pinned worktree.
+- M123's local checkpoint `swarm/M123/scratch/lane/cert/1m2s_D46.cert.work/`
+  (1.4 GB) is superseded (result.md §7, the referee agrees); deleting it was refused by the permission check: the user
+  decides.
 - Its cluster jobs still out, how to read them and which to cancel: result.md §8. In short:
   - FAMILIES chart_h1 at 65521 (31049913) and 65519 (31049914), 760G each, running since 02:54: decisive.
   - LINES running: 1g1 (31054940, preempted, restarted from scratch 09:10), 3g2 (31054946, lifting), hm72
     (31054957, D = 53, lifting), M60gen (31054958, D = 55, lifting; runs from bd5099c, target < 2^63, kept), lineA
     (31054959, D = 55, lifting; first to cancel if memory is short).
-  - Waiting for memory (QOSMaxMemoryPerUser): CONES 31055221/31055222 (cancel if both chart_h1 are `[1]`), PLANE2
-    31060928 (cancel if chart_h1 at 65519 is `[1]`).
+  - Waiting for memory (QOSMaxMemoryPerUser): CONES 31055221/31055222, PLANE2 31060928 (at 65519). All lie inside
+    h0 != 0: once chart_h1 is `[1]` at a prime, cancel CONES and PLANE2 at that prime (lane and referee).
   - Each end: OUT row (`cluster_out.py`, logs as `rounds/R13/cluster_out/M123_<REQ>/<TAG>_<job>.txt`), relay to the
     user; the check goes to M123's referee.
 
@@ -57,7 +58,10 @@ everything since 7f3423a (named at the top of R13's `LANES.md`).
 
 ## Waiting for the user
 
-1. Follow-up lanes proposed to the user (30 Nov 09:4x; M120's of 29 Nov 22:00 folded in), not agreed. Next lanes
+1. Follow-up lanes proposed to the user (30 Nov 09:4x, revised 10:2x with M123's referee: A all directions, B the
+   grading at every stage, C (ii-a) after CERT21D), not agreed. Cancel lineA (patchwork, 256 GB)? The user's draft
+   `rounds/R13/MATH_LANE_I_BRIEF.md` (untracked, theirs). Rule wording against patchwork proposed (09:5x). Rule
+   problem to tell the user: REFEREE.md "Do not commit" vs `sw ask`, which commits the lane directory. Next lanes
    in R13's `LANES.md`: theory of the cokernel at infinity (assessment D5, `rounds/R13/astra_ultra_assessment.md`),
    held.
 2. Parked: X58's four lanes (STRATEGY.md: none serves (i) or (ii-a) directly); exact Q-models as tool facts.
@@ -69,7 +73,8 @@ everything since 7f3423a (named at the top of R13's `LANES.md`).
   to repeat them. M112 and M115 changed nothing; their `REVIEW.md` only propose graph changes (old format). The
   change to `swarm/X47/REVIEW.md` in 50c48bc is wording only. On top, by the user's decision: M115's three optional
   side facts, M117's list (`swarm/M117/RESULTS_NOT_IN_GRAPH.md`), M112 (AXREPRO checked), M119's review. Also M120's
-  review with its proposed fact texts, M122's and M124's reviews, M123's once refereed.
+  review with its proposed fact texts, M122's and M124's reviews, M123's review (with its proposed changes to
+  [7773d0ac], [0ffe66e9], [1de2d8ff], [73f54d5f] and two new facts).
 
 ## Outside the repository
 
