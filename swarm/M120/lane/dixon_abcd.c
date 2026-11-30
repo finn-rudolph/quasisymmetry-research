@@ -19,6 +19,9 @@
         d = (d - x A[R, :]) / p   (exact; 128-bit integers);  the digits x (uint32, r of them) go to the output.
       After S steps  y = sum_{s < S} x_s p^s  satisfies  y A[R, :] = e_t  modulo p^S.  Command "0" ends.
    Output file: int64 r, p; then R (r int64, in the order of the digits); then the digit blocks.
+   After every batch the residual d is also written to OUT.d (r values of 16 bytes); `dixon_abcd IN OUT THREADS
+   resume DFILE` starts the lifting from such a residual instead of e_t (the LU is computed again; the digits
+   written are those of the continuation).  lane/maccert.py keeps the matching partial solution (--solver abcd).
    The caller reconstructs the rational solution and CHECKS it exactly; nothing here is trusted.
 
    Probe mode (dixon_abcd IN OUT THREADS probe NT; used by lane/luprobe.py): the columns are ALL the monomials, the
@@ -307,7 +310,8 @@ static int64_t eliminate32(uint32_t **S, int64_t nrest, int64_t r2_, int64_t *pc
 int main(int argc, char **argv)
 {
     int probe = argc == 6 && !strcmp(argv[4], "probe");
-    if (argc != 4 && !probe) { fprintf(stderr, "usage: dixon_abcd IN OUT THREADS [probe NT]\n"); return 2; }
+    int resume = argc == 6 && !strcmp(argv[4], "resume");      /* argv[5]: a saved residual d (r values of 16 bytes) */
+    if (argc != 4 && !probe && !resume) { fprintf(stderr, "usage: dixon_abcd IN OUT THREADS [probe NT | resume DFILE]\n"); return 2; }
     int64_t ntc = probe ? atol(argv[5]) : 0;
     int threads = atoi(argv[3]);
     omp_set_num_threads(threads);
@@ -519,6 +523,15 @@ int main(int argc, char **argv)
     uint64_t *work = malloc(r * 8), *b = malloc((r2 + 1) * 8);
     uint32_t *x = malloc(r * 4);
     for (int64_t e = 0; e < t; e++) d[tcol[e]] += tval[e];
+    char dpath[4096], dtmp[4096];
+    snprintf(dpath, sizeof dpath, "%s.d", argv[2]);
+    snprintf(dtmp, sizeof dtmp, "%s.d.tmp", argv[2]);
+    if (resume) {                                    /* continue a lifting: the residual after the steps done so far */
+        FILE *df = fopen(argv[5], "rb");
+        if (!df || fread(d, sizeof(i128), r, df) != (size_t) r) { fprintf(stderr, "cannot read the saved residual\n"); return 2; }
+        fclose(df);
+        printf("RESUME residual read from %s\n", argv[5]); fflush(stdout);
+    }
     long total = 0, n;
     printf("READY\n"); fflush(stdout);
     while (scanf("%ld", &n) == 1 && n > 0) {
@@ -593,6 +606,10 @@ int main(int argc, char **argv)
             if (zero) { printf("ZERO residual after %ld steps\n", total); break; }
         }
         fflush(out);
+        {                                            /* the residual after `total` steps, for a later resume */
+            FILE *df = fopen(dtmp, "wb");
+            if (df) { fwrite(d, sizeof(i128), r, df); fclose(df); rename(dtmp, dpath); }
+        }
         printf("BATCH total=%ld time %.0f\n", total, now() - t0); fflush(stdout);
     }
     fclose(out);

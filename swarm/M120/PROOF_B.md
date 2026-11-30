@@ -1,10 +1,11 @@
-Last updated 2026-11-29 20:15 by M120 (Claude Fable 5.2)
+Last updated 2026-11-29 21:35 by M120 (Claude Fable 5.2)
 
 # The first target of (ii-a) at every (h0, g0), at stage 17: CONDITIONAL write-up
 
-**Status on 29 Nov, 20:15: no certificate exists yet. This is not a proof.** The lane ends tonight, so the
-write-up is prepared in advance. It becomes a proof when one of the cluster jobs LUCERT18, LUCERT19, LUCERT20,
-UNIVCERT7 or UNIVCERT7B ends with a line
+**Status on 29 Nov, 21:35: no certificate exists yet. This is not a proof.** (Degree 18 is excluded: LUCERT18
+found no universal form there; the models point to degree 21: `result.md`, item 4.) The lane ends tonight, so the
+write-up is prepared in advance. It becomes a proof when one of the cluster jobs LUCERT19, LUCERT20B, CERT21
+(after LUPROBE21B), UNIVCERT7 or UNIVCERT7B ends with a line
 
     CERTIFICATE OK: <n>-bit DEN * (k^A*b^I*g^C*r2) = sum of <N> terms NUM * m * F_j; line univ, zero [], extra [], degree [D]; sha256 of the file <H>
 
@@ -49,7 +50,7 @@ g and the unknowns, NUM_i an integer, with
 
 At kappa = 1 this is the Proposition. The homogenisation is only how (*) was found.
 
-File: on the cluster, `../out/M120/<JOB>/cert_D<D>_*.cert` (for UNIVCERT7 and UNIVCERT7B:
+File: on the cluster, `../out/M120/<JOB>/cert_D<D>_*.cert` (CERT21 writes into `../out/M120/LUPROBE21B/`; for UNIVCERT7 and UNIVCERT7B:
 `univ_m7_D<D>_k<A>_b<I>_g<C>_r2.cert`); its sha256 is H. Line 1 is a JSON header (line "univ", degree, target,
 variable order, sha256 of raw_m7.json), line 2 DEN in hex, then one line per triple. Expect 2-10 GB.
 

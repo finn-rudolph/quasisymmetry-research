@@ -1,4 +1,4 @@
-Last updated 2026-11-29 21:35 by M120 (Claude Fable 5.2)
+Last updated 2026-11-29 21:40 by M120 (Claude Fable 5.2)
 
 **The lane ends on 29 Nov at 23:30 (or at the orchestrator's "wrap up") and is not resumed.** Cluster jobs of the
 lane are still running or queued then: the section "Pending cluster jobs" says how to read each of them without
@@ -94,8 +94,8 @@ recursion behind them is M112's).
    - The line g = kappa (g0 = 2, all h0; not through the origin; `--line aff:g=1`): no form phi(kappa, b) up to
      degree 17 (luprobe 14-16, Singular 17). So lines that avoid b = g = 0 are not cheaper.
    - The universal degree D at stage 17 is still NOT known beyond D >= 19. Degrees 19 and 20 are decided by
-     LUCERT19 and LUCERT20B (a `CERTIFICATE OK` there proves part (b): `PROOF_B.md`); degree 21 by LUPROBE21B,
-     which is a probe only (mod p): an exact certificate at degree 21 is not built by any pending job.
+     LUCERT19 and LUCERT20B (a `CERTIFICATE OK` there proves part (b): `PROOF_B.md`); degree 21 by LUPROBE21B
+     (probe, mod p) and, if that finds a target, CERT21 (the exact certificate; one or two runs of 48 h).
    - Any single rational line through the origin is a workstation job at stage 17 (`lane/linechain.sh NAME EXPR`,
      45 min, 6 GB): done exactly for b = g and b = -g/4 (items 1b, 1c).
    - On b = g at stage 17 the line ideal has no element that is linear in the unknowns (coefficients forms in
@@ -231,6 +231,7 @@ of the 47 stage-17 equations (`lane/raw_m7.json`).
 | ILINE7B, ILINE7C (requested 21:16) | part (i) at stage 17 on two lines of the plane h0 = 0: (s0, h0, g0) = (-s/2, 0, 2s) (`lane/raw_i_m7_L101.json`) and (s, 0, 2s) (`lane/raw_i_m7_Lm201.json`); `lucert_auto.py 0:1 D .. --mult 1`, D = 18, 19, 20 | `CERTIFICATE OK: .. DEN * (k^X*s^Y) = .. line 0:1 .. degree [D]` = EXACT: J_17 of these points is empty for every s != 0: part (i) on that line (the first exact results on (i) over h0 = 0; one exporter). `K_D = 0` at all three degrees: no pure statement up to 20 on that line |
 | MODELA (31013481), MODELB (31013482), FINISHED 21:13 | universal probes of the model with t_{2,1} = t_{3,1} = 0 at stage 17 and stage 15 | both: `MODEL: a form at degree 18`: K_17 = 0, K_18 of dimension 136 (66 + 70), target kappa^2 g^14 r2. The model's lines have forms at 15: gap 3. For the real ideal this only repeats K_17 = 0 |
 | **LUPROBE21B** (requested 21:18; 700 GB; replaces LUPROBE21) | `ABCD_S32=1 lucert_auto.py univ 21 --probe-only`: the real universal stage-17 ideal at degree 21, dense block stored in 32 bits (598.5 GB per parity; about 10 h per parity by my estimate); parity 1 first | `K_D: dimension N ..; .. target chosen: k^A*b^I*g^C*r2 (degree 21 ..)`: mod p (CLAIM) the first target of (ii-a) holds at every (h0, g0) with g0 != 0 (h0 != 0 if I > 0) with no exceptional set, as ONE identity of degree 21; the exact certificate is then a job of known size that no pending job runs ("Ideas", 1). `RESULT: K_D = 0 at degree 21`: universal degree >= 22: out of reach of this route. `FAIL` or `inconsistent pivot`: not a result (then run LUPROBE21 of `cluster/README.md`, 64 bits, 1300 GB). Cancel it if LUCERT19 or LUCERT20B finds K_D != 0 |
+| **CERT21** (requested 21:30; 1000 GB; starts after LUPROBE21B if that found a monomial target (afterok)) | `lucert_auto.py univ 21 <LUPROBE21B's directory> --reuse-probe`: the exact certificate for LUPROBE21B's target (LU block 380-560 GB, lifting 8-29 h; checkpoints every hour) | **`CERTIFICATE OK: .. (k^A*b^I*g^C*r2) .. line univ .. degree [21]` = part (b) PROVED** (exact; `PROOF_B.md`). Killed by the time limit: SUBMIT THE SAME COMMAND AGAIN, it continues from its checkpoint (`cluster/README.md`, CERT21). `FAIL`, a failed exact check, a kill for memory: not a result |
 | LUPROBE21 (31013483; 1300 GB), pending; to be cancelled (replaced by LUPROBE21B) | the same probe with 64-bit storage | as LUPROBE21B |
 | **MODELCERT** (requested 21:18) | `lucert_auto.py univ 18 .. --raw lane/raw29.json --zero t2j1,t3j1`: probe, target, certificate, check for the model at stage 15 | `CERTIFICATE OK: .. DEN * (k^2*g^14*r2) = .. line univ, zero ['t2j1', 't3j1'] .. degree [18]` = EXACT: for every real or complex (h0, g0) with g0 != 0, every jet of J_15(h0, g0, 0) with t_{2,1} = t_{3,1} = 0 has nr2 = 0; no exceptional set (extends result 2 from h0 = 0 to the plane and result 1d from "all t = 0" to "t_2 = t_3 = 0") |
 
@@ -249,9 +250,10 @@ What the ends add up to:
   with part (a) the first target of (ii-a) holds at every (h0, g0) with g0 != 0, exactly, relative to the
   exporter's equations. Cancel the other jobs. Keep the certificate file; record its sha256 from the log.
 - K_18 = 0 is known. If also K_19 = K_20 = 0 (LUCERT19, LUCERT20B; expected from the models): the universal degree
-  at stage 17 is at least 21, and LUPROBE21B says whether it is 21 (mod p). An exact certificate at degree 21
-  is beyond the pending jobs: LU block about 660 GB, lifting several days ("Ideas", 1). Part (b) then stays open
-  as an exact statement; what is exact is part (a), the lines 1b, 1c and the sub-family 1d.
+  at stage 17 is at least 21. LUPROBE21B says whether it is 21 (mod p); if so, CERT21 builds the exact
+  certificate (resubmit it if the time limit kills it), and its `CERTIFICATE OK` proves part (b).
+  If LUPROBE21B says `K_D = 0 at degree 21`: the degree is 22 or more and part (b) stays open; what is exact is
+  part (a), the lines 1b, 1c and the sub-family 1d (and MODELCERT's sub-family, if it verifies).
 
 ### If a probe finds forms but no monomial
 
@@ -302,18 +304,17 @@ finite set of lines b = beta g.
 
 ## Ideas not pursued, and what I would try next
 
-1. **If the universal degree is 21 (LUPROBE21B positive).** The proof is then one certificate with a dense LU block of
-   about 660 GB and 3 * 10^5 unknowns. Needed in `dixon_abcd.c`: (a) the 32-bit storage of the probe
-   (`eliminate32`, ABCD_S32=1: written and tested this evening) also for the LU of the certificate (the lifting
-   already packs the pivot rows to 32 bits): 330 GB instead of 660 GB; (b) checkpoints: the LU to disk once, the lifting state
-   (the digit file and the residual d) every batch, so that the lifting (2 * 10^4 steps or more of 5-10 s) can
-   span several 48 h jobs; (c) the exact check and `certcheck.py` hold one big integer per column: about 50 GB at
-   degree 21, fine on the cluster. A week of work and 4-6 days of a 1.5 TB node.
+1. **If the universal degree is 21 (LUPROBE21B positive) and CERT21 fails for size.** CERT21 is sized from
+   estimates (LU block 380-560 GB, 20000-35000 lifting steps); it checkpoints the lifting and can be resubmitted.
+   If it still does not fit: 32-bit storage for the LU as well (`eliminate32` exists for the probe; the lifting
+   already packs the pivot rows to 32 bits), which halves the block; a checkpoint of the LU itself (now it is
+   recomputed at every restart, 3-7 h); the exact check and `certcheck.py` hold one big integer per column (about
+   50 GB at degree 21: fine on the cluster, not on the workstation).
    Cheaper, if it exists: understand the gap of 3. The universal piece of degree D is only 2.6 times the line
    piece; the cost is the three extra degrees (4 times per line). In the model with all t = 0 the universal forms
-   at 17 include kappa^2 g^13 r2, so the extra degrees are not powers of kappa; a look at the b-degrees of the
-   cofactors of the model's certificate (`lucert_auto.py univ 17 OUT --raw lane/raw29.json --zero t2j1,..,t6j1`,
-   a workstation job) would show whether a bigraded or filtered formulation is smaller. Not done.
+   at 17 include kappa^2 g^13 r2, so the extra degrees are not powers of kappa, and the cofactors of its
+   certificate use every power of b up to 13; the universal ideal of that model has elements linear in the
+   unknowns r_k, i_k from degree 16 on, one degree before the r2-forms (none at 15).
 2. **Part (i).** The pure-degree method is a poor fit as it stands (item 7: line degree >= 19; universal blocks of
    hundreds of GB). What the probes suggest instead: F4 with weights proves (i) on a line in a second mod p, so
    an exact certificate should follow F4's shape: a chain of small exact steps, each "kappa^e f_new = sum of

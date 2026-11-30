@@ -446,3 +446,28 @@ Both need a checkout at the commit of this request or later.
   equations). It extends result 2 of result.md from h0 = 0 to the whole plane, and Theorem A''' of PROOF_A.md from
   "all t_{k,1} = 0" to "t_{2,1} = t_{3,1} = 0". Keep the certificate file and its sha256.
 
+## CERT21 (requested 21:30): the exact certificate at degree 21, AFTER LUPROBE21B (afterok)
+
+Priority: HIGH if LUPROBE21B finds a monomial target (it then exits with status 0; otherwise 3, and CERT21 must not
+run). With LUPROBE21B this is the complete route to part (b) if the universal degree is 21.
+
+```bash
+# CERT21: 32 cores, 1000 GB, 48 h; --dependency=afterok:<LUPROBE21B>; checkout at the commit of this request or later
+python3 swarm/M120/lane/lucert_auto.py univ 21 ../out/M120/LUPROBE21B --raw swarm/M120/lane/raw_m7.json --threads 32 --reuse-probe 2>&1 | tee -a ../out/M120/LUPROBE21B/cert21.log
+```
+
+It runs in LUPROBE21B's output directory: it reads the probe logs there (no new probe for a parity that has its
+`RESULT` lines), takes the target LUPROBE21B chose, and runs `maccert.py univ 21 "<target>" .. --cols
+cols_D21_p<parity>.txt --solver abcd`, then `certcheck.py`.
+**If the job is killed by the time limit, submit the same command again** (as often as needed): the lifting writes
+a checkpoint every hour (`work_cert_*/abcd.ckpt`: the steps done, the rows, the partial solution, the residual), and
+the same command continues from it after computing the LU again (tested on the workstation: a run killed after 900
+of 1500 steps and restarted gave the bit-identical certificate).
+Sizes (estimates; the rank is known only after the probe): LU block (rows - triangular) x (rank - triangular)
+x 8 bytes = 314921 x (150000 to 220000) x 8 = 380 to 560 GB, LU 3-7 h with the blocked elimination; lifting
+20000-35000 steps of 1.5-3 s (8-29 h); Python (reconstruction, exact check with one big integer per column,
+writing a certificate of about 40 GB): 5-10 h and up to 100 GB. So one or two runs of 48 h.
+Endings: `CERTIFICATE OK: .. DEN * (k^A*b^I*g^C*r2) = .. line univ .. degree [21]` = part (b) PROVED (exact;
+`PROOF_B.md`). `FAIL ..`, `no certificate (the exact check failed)`: not a result. A kill for memory: the line
+`abcd: .. dense part N` gives the block (8 bytes x (rows - triangular) x N); rerun on a 1.5 TB node.
+

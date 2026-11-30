@@ -29,6 +29,7 @@ Usage: swarm/sw run M120 swarm/M120/lane/maccert.py B1:B0 D "k^11*s^5*r2" OUT [-
 """
 import argparse
 import hashlib
+import os
 import json
 import re
 import sys
@@ -299,7 +300,7 @@ def reconstruct(Y, N):
     return den, nums
 
 
-def solve_abcd(names, rows, row, C, cidx, Tp, P, threads, workdir, say, batch, check):
+def solve_abcd(names, rows, row, C, cidx, Tp, P, threads, workdir, say, batch, check, ckpt_every=3600.0):
     """Rows R and integers (den, nums) with sum nums_i row_{R_i} = den e_T on the columns C (mod p^S, reconstructed);
     lane/dixon_abcd.c does the linear algebra; `check(R, den, nums)` is the exact test that ends the lifting."""
     import array
@@ -338,8 +339,26 @@ def solve_abcd(names, rows, row, C, cidx, Tp, P, threads, workdir, say, batch, c
     src = HERE / "dixon_abcd.c"
     cmd = ["cc", "-O3", "-march=native", "-fopenmp", str(src), "-o", str(exe)]
     subprocess.run(cmd, check=True)
-    proc = subprocess.Popen([str(exe), str(fin), str(fout), str(threads)], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-                            text=True)
+    # checkpoint of an interrupted lifting (same matrix, right-hand side and prime): the steps done, the rows R, the
+    # partial solution Y and the residual d; the C program then starts from d (`resume`), after computing the LU again
+    import pickle
+    ckpt = work / "abcd.ckpt"
+    key = hashlib.sha256(repr((len(rows), r, len(pl), P, sorted(Tp.items()), counts[:1000], sum(counts))).encode()).hexdigest()
+    state = None
+    if ckpt.exists():
+        with open(ckpt, "rb") as fh:
+            st = pickle.load(fh)
+        if st.get("key") == key:
+            state = (st["S"], st["R"], st["Y"])
+            dres = Path(str(ckpt) + ".dres")
+            dres.write_bytes(st["d"])
+            say(f"abcd: checkpoint found: {st['S']} lifting steps done; the lifting continues from there")
+        else:
+            say("abcd: a checkpoint of another system is in the work directory: ignored")
+        del st
+    extra_args = ["resume", str(Path(str(ckpt) + ".dres"))] if state is not None else []
+    proc = subprocess.Popen([str(exe), str(fin), str(fout), str(threads)] + extra_args, stdin=subprocess.PIPE,
+                            stdout=subprocess.PIPE, text=True)
 
     def wait_for(word):
         while True:
@@ -353,17 +372,26 @@ def solve_abcd(names, rows, row, C, cidx, Tp, P, threads, workdir, say, batch, c
                 return ln
     wait_for("READY")
     Y, S, R, pw = None, 0, None, 1
+    base = 0                                                   # lifting steps done before this run of the C program
+    if state is not None:
+        base, R0, Y = state
+        S, pw = base, P ** base
+    last_ckpt = time.time()
+    done = False
     try:
         while True:
             proc.stdin.write(f"{batch}\n"); proc.stdin.flush()
             ln = wait_for("BATCH")
-            total = int(ln.split("total=")[1].split()[0])
+            total = base + int(ln.split("total=")[1].split()[0])
             with open(fout, "rb") as fh:
                 head = array.array("q"); head.fromfile(fh, 2)
                 if R is None:
                     R = array.array("q"); R.fromfile(fh, r); R = list(R)
-                    Y = [0] * r
-                fh.seek(16 + 8 * r + 4 * r * S)
+                    if state is not None and R != R0:
+                        raise RuntimeError("the checkpoint belongs to another row selection; remove it and start again")
+                    if Y is None:
+                        Y = [0] * r
+                fh.seek(16 + 8 * r + 4 * r * (S - base))
                 dig = array.array("I"); dig.fromfile(fh, r * (total - S))
             G = 16
             for s0 in range(0, total - S, G):
@@ -381,16 +409,25 @@ def solve_abcd(names, rows, row, C, cidx, Tp, P, threads, workdir, say, batch, c
             rec = reconstruct(Y, pw) if reconstruct(Y[::step], pw) else None
             say(f"abcd: {S} lifting steps, reconstruction {'found' if rec else 'not yet'}")
             if rec and check(R, rec[0], rec[1]):
+                done = True
                 return R, rec[0], rec[1]
             if early:
                 raise RuntimeError("zero residual but no certificate")
+            if time.time() - last_ckpt >= ckpt_every:        # checkpoint: the partial solution and the residual
+                tmp = ckpt.with_suffix(".tmp")
+                with open(tmp, "wb") as fh:
+                    pickle.dump({"key": key, "S": S, "R": R, "Y": Y, "d": Path(str(fout) + ".d").read_bytes()}, fh,
+                                protocol=pickle.HIGHEST_PROTOCOL)
+                os.replace(tmp, ckpt)
+                last_ckpt = time.time()
+                say(f"abcd: checkpoint after {S} steps written to {ckpt}")
     finally:
         try:
             proc.stdin.write("0\n"); proc.stdin.flush()
         except Exception:
             pass
         proc.wait()
-        for f in (fin, fout):
+        for f in (fin, fout, Path(str(fout) + ".d"), Path(str(ckpt) + ".dres")) + ((ckpt,) if done else ()):
             if f.exists():
                 f.unlink()
 
@@ -407,6 +444,8 @@ def main():
                     help="flint: rref + fmpz_mat.solve; abcd: lane/dixon_abcd.c (triangular block out, lean memory)")
     ap.add_argument("--work", default=None, help="directory for the files of --solver abcd (default: beside OUT)")
     ap.add_argument("--batch", type=int, default=300, help="lifting steps between reconstruction attempts (abcd)")
+    ap.add_argument("--ckpt-every", type=float, default=3600.0, help="seconds between checkpoints of the lifting (abcd): "
+                    "the file abcd.ckpt in the work directory; the same command run again continues from it")
     ap.add_argument("--lm", default=None, help="file of leading monomials (exponent tuples in this script's variable order); "
                     "read if it exists, else written (it belongs to the ideal, the degree and the prime)")
     ap.add_argument("--lm-only", action="store_true", help="stop after the leading monomials")
@@ -486,7 +525,7 @@ def main():
 
     if args.solver == "abcd":
         R, den, nums = solve_abcd(names, rows, row, C, cidx, Tp, P, args.threads, args.work or (args.out + ".work"), say,
-                                  args.batch, exact_check)
+                                  args.batch, exact_check, args.ckpt_every)
         ok = True                                  # solve_abcd returns only after exact_check has passed
     else:
         # independent rows: row reduction of the transpose of A[:, C] mod p

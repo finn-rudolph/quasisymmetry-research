@@ -14,8 +14,11 @@ Endings: `RESULT: K_D = 0 ..` (no form at this degree, mod p); `RESULT: K_D has 
 MULT = r2: part (ii-a), the first target (r2 = 0 where the monomial does not vanish);
 MULT = 1:  part (i) (no jet where the monomial does not vanish); needs a system with a = -2 s0 (raw_i_*.json).
 
+The certificate step checkpoints its lifting (maccert.py --ckpt-every): the SAME command run again, with
+--reuse-probe, continues an interrupted run from the probe logs and the checkpoint in OUT_DIR.
+
 Usage: python3 swarm/M120/lane/lucert_auto.py WHICH D OUT_DIR --raw FILE [--mult r2|1] [--threads 32]
-       [--prime 2147483647] [--batch 500] [--probe-only]
+       [--prime 2147483647] [--batch 500] [--probe-only] [--reuse-probe]
 """
 import argparse
 import re
@@ -32,6 +35,8 @@ ap.add_argument("--batch", type=int, default=500); ap.add_argument("--probe-only
 ap.add_argument("--zero", default=""); ap.add_argument("--extra", default=""); ap.add_argument("--newvars", default="")
 ap.add_argument("--parity-order", default="1,0", help="z-parities of the degree-D piece, in the order they are probed")
 ap.add_argument("--all-parities", action="store_true", help="probe every parity even after a monomial target is found")
+ap.add_argument("--reuse-probe", action="store_true", help="do not probe a parity whose log luprobe_D<D>_p<parity>.log with its "
+                "RESULT lines is already in OUT_DIR (from an earlier --probe-only run): go on to the certificate")
 args = ap.parse_args()
 out = Path(args.out_dir)
 out.mkdir(parents=True, exist_ok=True)
@@ -45,15 +50,20 @@ for parity in map(int, args.parity_order.split(",")):
     cmd = [sys.executable, str(HERE / "luprobe.py"), args.which, str(D), str(out / f"forms_{tag}_p{parity}.txt"), "--raw", args.raw,
            "--mult", args.mult, "--prime", str(args.prime), "--threads", str(args.threads), "--parity", str(parity),
            "--work", str(out / f"work_probe_{tag}"), "--cols", str(out / f"cols_{tag}")] + zero
-    print(" ".join(cmd), flush=True)
-    with open(log, "w") as fh:
-        proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
-        for ln in proc.stdout:
-            fh.write(ln); fh.flush()
-            print(ln, end="", flush=True)
-    if proc.wait() != 0:
-        print(f"RESULT: luprobe.py ended with status {proc.returncode} (parity {parity}): not a result")
-        sys.exit(3)
+    if args.reuse_probe and log.exists() and f"RESULT parity {parity}: monomials" in log.read_text():
+        print(f"parity {parity}: the probe log {log} is reused", flush=True)
+    else:
+        if args.reuse_probe and len(dims) + len(found) > 0 and not log.exists():
+            pass                                   # an earlier probe stopped before this parity: probe it now
+        print(" ".join(cmd), flush=True)
+        with open(log, "w") as fh:
+            proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+            for ln in proc.stdout:
+                fh.write(ln); fh.flush()
+                print(ln, end="", flush=True)
+        if proc.wait() != 0:
+            print(f"RESULT: luprobe.py ended with status {proc.returncode} (parity {parity}): not a result")
+            sys.exit(3)
     text = log.read_text()
     dims += [int(x) for x in re.findall(r"RESULT parity \d: .*K_D: dimension (\d+)", text)]
     for par, lst in re.findall(r"RESULT parity (\d): monomials mu with mu \* \S+ in the ideal: (.*)", text):
