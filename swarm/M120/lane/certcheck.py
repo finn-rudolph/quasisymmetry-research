@@ -6,7 +6,8 @@ exponents of the multiplier monomial m in the order `names`, integer NUM.
 Checked here, in exact integer arithmetic, with polynomials rebuilt from lane/raw29.json by this file's own code:
         sum_lines NUM * m * F_j  ==  DEN * target,          DEN != 0,
 where F_1.. are the 29 polynomials of raw29.json in their order (groups 2..6), with (b, g) = (B1 s, B0 s) (or, for
-the line "univ", with b and g kept as variables), the zero
+the line "univ", with b and g kept as variables; for a system with a = -2 s0 the line is "A:B1:B0":
+(a, b, g) = s (A, B1, B0), and "univ" keeps a, b, g), the zero
 variables set to 0, homogenised with k to their weighted degree (weights k, s: 1; x_j: j), polynomials that vanish
 dropped, then the extra generators; each F_j multiplied by the least common denominator of its coefficients.
 Exit status 0 and the line "CERTIFICATE OK" only if the identity holds.
@@ -23,7 +24,7 @@ from pathlib import Path
 
 
 def wt(v):
-    return 1 if v in ("k", "s", "b", "g") else int(v[1])
+    return 1 if v in ("k", "s", "a", "b", "g") else int(v[1])
 
 
 def read_poly(text, variables):
@@ -60,7 +61,10 @@ def main(path, rawfile=None):
         raw = json.loads(raw_bytes)
         names = head["names"]
         univ = head["line"] == "univ"                      # the universal ideal: b and g stay variables
-        B1, B0 = (None, None) if univ else (Fraction(x) for x in head["line"].split(":"))
+        # a line "B1:B0": (b, g) = s (B1, B0); "A:B1:B0" (a system with a): (a, b, g) = s (A, B1, B0)
+        on_line = {} if univ else dict(zip(("g", "b", "a"), reversed([Fraction(x) for x in head["line"].split(":")])))
+        if not univ and len(on_line) != (3 if "a" in raw["names"] else 2):
+            print("the line of the certificate does not fit the system"); return 3
         zero = set(head["zero"])
         where = {v: i for i, v in enumerate(names)}
         gens = []
@@ -76,11 +80,8 @@ def main(path, rawfile=None):
                     used = 0
                     for v, e in zip(raw["names"], m):
                         used += wt(v) * e
-                        if v == "b" and not univ:
-                            c *= B1 ** e
-                            expo[where["s"]] += e
-                        elif v == "g" and not univ:
-                            c *= B0 ** e
+                        if v in on_line:
+                            c *= on_line[v] ** e
                             expo[where["s"]] += e
                         elif e:
                             expo[where[v]] += e

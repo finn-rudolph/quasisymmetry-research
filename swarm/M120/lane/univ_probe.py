@@ -39,7 +39,7 @@ if args.raw:
     maccert.RAW = Path(args.raw)
 P, D = args.prime, args.D
 names, w, odd, igens = maccert.line_generators(args.line or "univ", tuple(v for v in args.zero.split(",") if v))
-par = [v for v in ("k", "b", "g", "s") if v in names]              # the parameter variables
+par = [v for v in ("k", "a", "b", "g", "s") if v in names]         # the parameter variables
 gens = ["+".join(str(c % P) + "".join(f"*{n}^{e}" for n, e in zip(names, m) if e) for m, c in g.items()) for g in igens] \
     + [e for e in args.extra.split(",") if e]
 mus = []
@@ -145,7 +145,7 @@ def pgcd(a, b):
     return a
 
 
-if "b" in par and kernel:
+if "b" in par and "a" not in par and kernel:
     ik, ib, ig = par.index("k"), par.index("b"), par.index("g")
     for bt in args.betas.split(","):
         beta = Fraction(bt)

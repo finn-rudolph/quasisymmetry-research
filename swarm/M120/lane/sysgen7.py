@@ -4,7 +4,9 @@ stage 17), at a = 0, written in the format of lane/raw29.json to swarm/M120/scra
 Extra arguments fix variables by Singular expressions, e.g. `b=g` (the line b = g: the file then has no b; use it
 with the line "0:1" of maccert.py / univ_probe.py, where s = g) or `b=0`.
 
-Usage: swarm/sw run M120 swarm/M120/lane/sysgen7.py [M] [b=g] [out=FILE]
+`a=free` keeps a = -2 s0 as a variable (the system of part (i)); `a=g`, `a=2*g` etc. put it on a line.
+
+Usage: swarm/sw run M120 swarm/M120/lane/sysgen7.py [M] [b=g] [a=free] [out=FILE]
 """
 import json
 import re
@@ -25,6 +27,10 @@ for spec in sys.argv[2:]:                      # e.g. b=g (the line b = g, g sym
     n, v = spec.split("=")
     if n == "out":
         outpath = Path(v)
+        continue
+    if (n, v) == ("a", "free"):                # part (i): a = -2 s0 stays a variable
+        del fixed["a"]
+        tag += "_afree"
         continue
     fixed[n] = v
     tag += f"_{n}{v.replace('/', 'o').replace('*', 'x').replace('-', 'm')}"

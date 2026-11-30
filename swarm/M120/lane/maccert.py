@@ -42,11 +42,11 @@ BITS = 5                       # bits per exponent in a packed monomial (every e
 
 
 def weight(name):
-    return 1 if name in ("k", "b", "g", "s") else int(name[1])
+    return 1 if name in ("k", "a", "b", "g", "s") else int(name[1])
 
 
 def is_odd(name):
-    return name in ("b", "g", "s") or name[0] in "ibt"
+    return name in ("a", "b", "g", "s") or name[0] in "ibt"
 
 
 def parse(poly, names):
@@ -75,10 +75,15 @@ def line_generators(which, zero=(), extra=()):
     d = json.loads(Path(RAW).read_text())
     names0 = d["names"]
     univ = which == "univ"
-    B1, B0 = (None, None) if univ else map(Fraction, which.split(":"))
-    unk = [n for n in names0 if n not in ("b", "g")]
+    # a line: (b, g) = s (B1, B0), written "B1:B0"; for a system with a = -2 s0 (part (i)): (a, b, g) = s (A, B1, B0),
+    # written "A:B1:B0".  "univ" keeps the parameters as variables (those of the file, if it has a).
+    comps = [] if univ else [Fraction(x) for x in which.split(":")]
+    assert univ or len(comps) == (3 if "a" in names0 else 2), "the line needs one coefficient per parameter"
+    coef = dict(zip(("g", "b", "a"), reversed(comps)))
+    pars = [n for n in ("a", "b", "g") if n in names0] if "a" in names0 else ["b", "g"]
+    unk = [n for n in names0 if n not in ("a", "b", "g")]
     names = [n for n in unk if n != "r2" and n not in zero] + [n for n in ("r2",) if n not in zero] \
-        + (["b", "g", "k"] if univ else ["s", "k"])
+        + (pars + ["k"] if univ else ["s", "k"])
     w = [weight(n) for n in names]
     pos = {n: i for i, n in enumerate(names)}
     polys = []
@@ -95,11 +100,8 @@ def line_generators(which, zero=(), extra=()):
                     deg += weight(n) * x
                     if not x:
                         continue
-                    if n == "b" and not univ:
-                        c = c * B1 ** x
-                        e[pos["s"]] += x
-                    elif n == "g" and not univ:
-                        c = c * B0 ** x
+                    if n in ("a", "b", "g") and not univ:
+                        c = c * coef[n] ** x
                         e[pos["s"]] += x
                     elif n in zero:
                         dead = True

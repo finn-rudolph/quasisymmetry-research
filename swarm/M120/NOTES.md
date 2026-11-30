@@ -1,4 +1,4 @@
-STATUS 19:48 | now: continued by a fresh agent after the reboot; report to the orchestrator written (below); nothing runs on the workstation; waiting for the user's decision on the time limit | since last: EXPORTER2 47 of 47 (ALL); LINEPURE: stage-15 lines have the target at degree 19; UNIVPURE8: stage 19 = stage 17 on b = g at degree 18, universal degree 17 empty; no universal run at degree >= 18 has finished | next: by the decision: (i) line probes, pivot search inside dixon_abcd.c, the cut line certificates; else PAUSED on UNIVPURE7, UNIVCERT7, UNIVPURE7B, UNIVCERT7B, UNIVPURE8
+STATUS 20:05 | now: limit extended to 23:30 (user, INBOX 19:47); part (i) by the lane's method: the stage-15 system with a = -2 s0 kept is generated (lane/raw_i_m6.json), line probes mod p next | since last: report delivered; maccert.py, certcheck.py, univ_probe.py take a third parameter (lines "A:B1:B0") | next: pure degree of kappa^x s^y on lines of (a, b, g), exact line certificates, universal probe request; then the pivot search in dixon_abcd.c
 
 # M120 notes
 
@@ -59,6 +59,14 @@ Without an extension nothing is lost: the lane is PAUSED on UNIVPURE7, UNIVCERT7
 and needs about 1 h when UNIVCERT7 or UNIVCERT7B ends.
 
 ## RESUME HERE
+
+**Work of the third agent (from 19:50; limit 23:30; a sudden stop is possible, so this list is kept current).**
+Order: (1) part (i) with the lane's method; (2) pivot search inside `dixon_abcd.c`; (3) the cut line certificates.
+- (i), 20:05: `lane/raw_i_m6.json` = the exporter at M = 6 with a = -2 s0 kept (`sysgen7.py 6 a=free out=..`, 72 s):
+  29 equations, unknowns b2..b6, i2..i6, r2..r6, t2..t6 (b6 is new), parameters a, b, g. Weighted-homogeneous with a
+  of weight 1 and odd z-parity (the assertions of `maccert.line_generators` pass). Lines of the parameter space:
+  `--line A:B1:B0` means (a, b, g) = s (A, B1, B0); `univ` keeps a, b, g. Target of (i): a monomial kappa^x s^y in the
+  ideal (`univ_probe.py D OUT --line A:B1:B0 --raw swarm/M120/lane/raw_i_m6.json --mult 1`).
 
 Part (a) is done (13:00): "Exact results", item 0, and `PROOF_A.md`. What is left is part (b): the first target at
 every real (h0, g0) with h0 != 0, g0 != 0. Pending on the cluster (all mod p probes; `swarm/sw jobs M120`, logs in
