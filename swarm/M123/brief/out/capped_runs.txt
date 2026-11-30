@@ -1,0 +1,6 @@
+# capped.c runs (mod 2147483647): model 1, target k^10 s^2 r2 (m0_14.txt), K = 1, 2, 3; target k^2 s^10 r2 (m0_14b.txt), K = 3; (1, t, 1), K = 6, shift 7
+K = 1, shift 0: rank A = 4308, rank [A; e] = 4309 (of 4308 rows): no solution
+K = 2, shift 0: rank A = 6450, rank [A; e] = 6451 (of 6462 rows): no solution
+K = 3, shift 0: rank A = 8480, rank [A; e] = 8481 (of 8616 rows): no solution
+[k^2 s^10 r2] K = 3, shift 0: rank A = 8480, rank [A; e] = 8481 (of 8616 rows): no solution
+[(1, t, 1)] K = 6, shift 7: rank A = 10893, rank [A; e] = 10894 (of 10920 rows): no solution

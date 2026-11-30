@@ -1,0 +1,4 @@
+swarm/M123/scratch/brief/LrB.K0.txt: N = 40000, best quotient degree 30274: deg num 4851, deg den 4875 -> STABLE
+swarm/M123/scratch/brief/LrB.K1.txt: N = 40000, best quotient degree 30274: deg num 4851, deg den 4875 -> STABLE
+gcd of 2 denominators: degree 20
+gcd factors: (t - 1431655765)^6 (t - 2147483642)^7 (t - 2)^7

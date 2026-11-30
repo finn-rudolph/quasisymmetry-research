@@ -1,0 +1,5 @@
+swarm/M123/scratch/brief/L1g1.K0.txt: N = 30000, best quotient degree 23112: deg num 3439, deg den 3449 -> STABLE
+swarm/M123/scratch/brief/L1g1.K1.txt: N = 30000, best quotient degree 23112: deg num 3439, deg den 3449 -> STABLE
+swarm/M123/scratch/brief/L1g1.K2.txt: N = 30000, best quotient degree 23112: deg num 3439, deg den 3449 -> STABLE
+gcd of 3 denominators: degree 7
+gcd factors: (t - 0)^7

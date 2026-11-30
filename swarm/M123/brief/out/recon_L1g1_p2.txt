@@ -1,0 +1,7 @@
+2 jobs, 103.0 s; failed: []
+swarm/M123/scratch/brief/L1g1_p2.K0.txt: N = 9000, best quotient degree 2112: deg num 3439, deg den 3449 -> STABLE
+swarm/M123/scratch/brief/L1g1_p2.K1.txt: N = 9000, best quotient degree 2112: deg num 3439, deg den 3449 -> STABLE
+gcd of 2 denominators: degree 7
+gcd factors: (t - 0)^7
+
+[exited with code 0]

@@ -1,0 +1,7 @@
+p 2147483647 t* 627338976 rank 1402, preconditioner -1, order 12000; nnz per degree: 164386 164386 154313 126642 93284 64411 42737 26994 16206 9189 4800 2290 899 352 132
+[run_bin] exit 0, 169.7 s
+swarm/M123/scratch/brief/L1g1.Kneg.txt: N = 12000, best quotient degree 7339: deg num 2329, deg den 2332 -> STABLE
+gcd of 1 denominators: degree 2332
+gcd factors: (t - 2027998242)^1 (t - 46187630)^1 (t - 0)^12 [deg 2]^1 [deg 2]^1 [deg 2]^1 [deg 3]^1 [deg 4]^1 [deg 7]^1 [deg 31]^1 [deg 45]^1 [deg 99]^1 [deg 104]^1 [deg 318]^1 [deg 1701]^1
+
+[exited with code 0]

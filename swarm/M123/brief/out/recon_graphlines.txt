@@ -1,0 +1,11 @@
+4 jobs, 330.7 s; failed: []
+swarm/M123/scratch/brief/L1m2t.K0.txt: N = 16000, best quotient degree 10095: deg num 2950, deg den 2955 -> STABLE
+swarm/M123/scratch/brief/L1m2t.K1.txt: N = 16000, best quotient degree 10095: deg num 2950, deg den 2955 -> STABLE
+gcd of 2 denominators: degree 6
+gcd factors: (t - 0)^6
+swarm/M123/scratch/brief/LM60g.K0.txt: N = 16000, best quotient degree 6274: deg num 4851, deg den 4875 -> STABLE
+swarm/M123/scratch/brief/LM60g.K1.txt: N = 16000, best quotient degree 6274: deg num 4851, deg den 4875 -> STABLE
+gcd of 2 denominators: degree 20
+gcd factors: (t - 390451572)^6 (t - 1717986917)^7 (t - 1073741827)^7
+
+[exited with code 0]
