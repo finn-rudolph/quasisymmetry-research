@@ -1,0 +1,64 @@
+cluster_out.py copy of job 30978787 (request M120/UNIVPURE8), 11-30 01:12 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30978787|M120-univpure8|mit_preemptable|COMPLETED|0:0|10:21:33|2-00:00:00|2026-11-29T14:50:43|2026-11-30T01:12:16|0|node2809|8|380G||~/orcd/scratch/orch/mhd_m120_cert7|~/orcd/scratch/orch/mhd_m120_cert7/../out/M120/UNIVPURE8/slurm-%j.out
+30978787.batch|batch||COMPLETED|0:0|10:21:33||2026-11-29T14:50:43|2026-11-30T01:12:16||node2809|8||21541216K||
+30978787.extern|extern||COMPLETED|0:0|10:21:33||2026-11-29T14:50:43|2026-11-30T01:12:16||node2809|8||||
+
+== Slurm log slurm-30978787.out (4616 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd_m120_cert7/../out/M120/UNIVPURE8/slurm-30978787.out
+host node2809 job 30978787 restart 0 start 2026-11-29T14:50:46-05:00 checkout 0dbcc6e5: O=../out/M120/UNIVPURE8; mkdir -p $O && python3 swarm/M120/lane/sysgen7.py 8 b=g out=$O/raw_m8_bg.json > $O/gen_bg.log 2>&1 && (for D in 16 17 18; do python3 swarm/M120/lane/univ_probe.py $D $O/forms_m8_bg_D$D.txt --line 0:1 --raw $O/raw_m8_bg.json --mem 60 --timeout 100000 > $O/line_m8_bg_D$D.log 2>&1 & done; python3 swarm/M120/lane/sysgen7.py 8 out=$O/raw_m8.json > $O/gen.log 2>&1 && (for D in 17 18; do python3 swarm/M120/lane/univ_probe.py $D $O/forms_m8_D$D.txt --raw $O/raw_m8.json --lm-out $O/lm_m8_univ_D${D}_p2147483647.txt --mem 100 --timeout 160000 > $O/univ_m8_D$D.log 2>&1 & done; wait); wait); sha256sum $O/raw_m8*.json; tail -n 12 $O/*.log
+msolve: 0.11.0+dev ~/opt/msolve-master-znver4/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+dc5278d15538a9cfed95d5b386bb15566e7c33e4550ec41f6c4b6fcb21f9a6fa  ../out/M120/UNIVPURE8/raw_m8.json
+9fbb3a2abc8c3f6709337d65420975581b8459c8df92673118a2e1dedc95e768  ../out/M120/UNIVPURE8/raw_m8_bg.json
+==> ../out/M120/UNIVPURE8/gen.log <==
+count check of verify.equations skipped (M > 6); equations per group: [1, 2, 5, 8, 13, 18, 25]
+M = 8: groups {2: 1, 3: 2, 4: 5, 5: 8, 6: 13, 7: 18, 8: 25} variables ['b', 'b2', 'b3', 'b4', 'b5', 'b6', 'b7', 'g', 'i2', 'i3', 'i4', 'i5', 'i6', 'i7', 'i8', 'r2', 'r3', 'r4', 'r5', 'r6', 'r7', 'r8', 't2j1', 't3j1', 't4j1', 't5j1', 't6j1', 't7j1', 't8j1'] 2145 s; written to ../out/M120/UNIVPURE8/raw_m8.json
+
+==> ../out/M120/UNIVPURE8/gen_bg.log <==
+count check of verify.equations skipped (M > 6); equations per group: [1, 2, 5, 8, 13, 18, 25]
+M = 8: groups {2: 1, 3: 2, 4: 5, 5: 8, 6: 13, 7: 18, 8: 25} variables ['b2', 'b3', 'b4', 'b5', 'b6', 'b7', 'g', 'i2', 'i3', 'i4', 'i5', 'i6', 'i7', 'i8', 'r2', 'r3', 'r4', 'r5', 'r6', 'r7', 'r8', 't2j1', 't3j1', 't4j1', 't5j1', 't6j1', 't7j1', 't8j1'] 540 s; written to ../out/M120/UNIVPURE8/raw_m8_bg.json
+
+==> ../out/M120/UNIVPURE8/line_m8_bg_D16.log <==
+0:1 D = 16 p = 2147483647: OK; script sha256 a064632ec1c5e3a1; Singular 4.4.1 ~/.conda/envs/qs/bin/Singular; 113.3 s; peak 0.54 GB
+SIZE 2965 time 111
+K_D: dimension 0 (of 15 monomials of degree 14 in ['k', 's']; multiplier r2; extra [])
+monomials mu with mu * r2 in the ideal: none
+parity 0: 28910 monomials of degree 16, dim I_D = 13089
+parity 1: 28891 monomials of degree 16, dim I_D = 13089
+
+==> ../out/M120/UNIVPURE8/line_m8_bg_D17.log <==
+0:1 D = 17 p = 2147483647: OK; script sha256 504be08af0567ac6; Singular 4.4.1 ~/.conda/envs/qs/bin/Singular; 403.5 s; peak 0.96 GB
+SIZE 5111 time 398
+K_D: dimension 0 (of 16 monomials of degree 15 in ['k', 's']; multiplier r2; extra [])
+monomials mu with mu * r2 in the ideal: none
+parity 0: 46835 monomials of degree 17, dim I_D = 23267
+parity 1: 46847 monomials of degree 17, dim I_D = 23169
+
+==> ../out/M120/UNIVPURE8/line_m8_bg_D18.log <==
+0:1 D = 18 p = 2147483647: OK; script sha256 1969d7bf5c922911; Singular 4.4.1 ~/.conda/envs/qs/bin/Singular; 1246.1 s; peak 1.39 GB
+SIZE 7758 time 1238
+K_D: dimension 14 (of 17 monomials of degree 16 in ['k', 's']; multiplier r2; extra [])
+monomials mu with mu * r2 in the ideal: s^16, k^1*s^15, k^2*s^14, k^3*s^13, k^4*s^12, k^5*s^11, k^6*s^10, k^7*s^9, k^8*s^8, k^9*s^7, k^10*s^6, k^11*s^5, k^12*s^4, k^13*s^3
+parity 0: 75108 monomials of degree 18, dim I_D = 39966
+parity 1: 75083 monomials of degree 18, dim I_D = 40046
+
+==> ../out/M120/UNIVPURE8/univ_m8_D17.log <==
+univ D = 17 p = 2147483647: OK; script sha256 72dd56462636869c; Singular 4.4.1 ~/.conda/envs/qs/bin/Singular; 7983.2 s; peak 9.38 GB
+SIZE 9096 time 7570
+K_D: dimension 0 (of 136 monomials of degree 15 in ['k', 'b', 'g']; multiplier r2; extra [])
+monomials mu with mu * r2 in the ideal: none
+leading monomials (maccert.py --lm; prime 2147483647; only valid without --extra) written to ../out/M120/UNIVPURE8/lm_m8_univ_D17_p2147483647.txt
+parity 0: 118162 monomials of degree 17, dim I_D = 51539
+parity 1: 118253 monomials of degree 17, dim I_D = 51372
+
+==> ../out/M120/UNIVPURE8/univ_m8_D18.log <==
+univ D = 18 p = 2147483647: OK; script sha256 5a53e77ca43c1525; Singular 4.4.1 ~/.conda/envs/qs/bin/Singular; 34538.4 s; peak 20.23 GB
+SIZE 15953 time 33593
+K_D: dimension 0 (of 153 monomials of degree 16 in ['k', 'b', 'g']; multiplier r2; extra [])
+monomials mu with mu * r2 in the ideal: none
+leading monomials (maccert.py --lm; prime 2147483647; only valid without --extra) written to ../out/M120/UNIVPURE8/lm_m8_univ_D18_p2147483647.txt
+parity 0: 193361 monomials of degree 18, dim I_D = 92051
+parity 1: 193245 monomials of degree 18, dim I_D = 92252
+rc=0 end 2026-11-30T01:12:15-05:00
+
