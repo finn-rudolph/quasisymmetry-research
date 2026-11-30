@@ -4,15 +4,12 @@ Only the current state (`rules/ORCH.md`). Current round: R13 (`rounds/R13/LANES.
 round of the new process; its aim is agreed with the user after M119. R12 was not closed: R13's close merges
 everything since commit 7f3423a (named at the top of R13's `LANES.md`).
 
-## Now (29 Nov 19:40)
+## Now (29 Nov 22:07)
 
-- Running: M120 (Fable xhigh, Agent tool, background, cores 0-7, 6 GB; started 29 Nov 07:20; limit 23:30 (extended by
-  the user: 21:00 for the 4 h suspend from 15:10, then 23:30); continued by fresh agents from 10:10 (accidental stop) and from 19:40 (the
-  session ended; the workstation rebooted ~19:22); agent ID in `swarm/.state/M120.agent`): (ii-a) at every real
-  (h0, g0), including its part (c), the second exporter (no X59: the user, 29 Nov). After its report (19:50, top of
-  `swarm/M120/NOTES.md`) the user extended the limit to 23:30 and allowed work on (i) in M120 (19:47). When the user says
-  their usage is at 90% (or at 23:30): send M120 "wrap up": final `result.md`, sync, the lane ENDS (no resume; the
-  user, 29 Nov). Then the referee (`rules/REFEREE.md`) in a later session; the pending jobs' results go to a referee too.
+- M120 ENDED 29 Nov ~22:05 (the user ended it early; final `swarm/M120/result.md`, 6c86bd1). Its referee (Opus,
+  cores 0-7) runs from 22:07; agent ID in `swarm/.state/M120.referee`. Next: the referee's verdict to the user, usage
+  into LANES.md, commit, push. Follow-up lanes proposed to the user (22:00): (i) development lane with M120's method;
+  a second exporter with a kept (all (i) results rest on one exporter for group 7); not yet agreed.
 - M120's cluster jobs: `rounds/R13/JOBS.md`. The Singular route (UNIVPURE7B, UNIVCERT7B, UNIVCERT7) duplicates the
   LUCERT jobs: cancel them only if they block more urgent jobs (the user, 29 Nov 21:1x), e.g. LUPROBE21 (1.3 TB,
   after MODELA) or LUCERT20B waiting for memory (4 TB per user). Keep UNIVPURE7 (second engine for degree 19).
