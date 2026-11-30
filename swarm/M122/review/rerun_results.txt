@@ -1,0 +1,10 @@
+M122 tests, 2026-11-30T01:24:59-05:00, commit 339ca8c
+T1 univ D14 raw29, 64-bit reference vs chunked (700): forms PASS, cols p0 PASS, cols p1 PASS; RESULT parity 0: 22448 monomials of degree 14, dim I_D = 7413 (triangular 4154); K_D: dime
+T2 model D17, 32-bit reference vs chunked (8192): forms (121 lines) PASS, cols p0 PASS, cols p1 PASS
+   probe times: reference 91 85 s; chunked 100 96 s
+T3 model D17 parity 1, kill/resume x2 + partial append: run 1 stopped PASS, run 2 resumed PASS and killed PASS, run 3 resumed PASS and cut the junk PASS; forms PASS, cols PASS; chunk 3 done (chunk size 2048), 4740 echelon rows, 0.21 GB, read in 0 s;chunk 5 done (chunk size 2048), 7816 echelon rows, 0.32 GB, read in 0 s;
+   checkpoint removed after the RESULT lines: PASS
+T4 end to end (0:1, D15): run 1 status 3, run 2 status 0; certificate sha256 reference 5eadf38706ffe4e5.. resumed 5eadf38706ffe4e5..: PASS; CERTIFICATE OK: 2912-bit DEN * (k^2*s^11*r2) = sum of 2460 t
+T5 M122 --probe-only (status 3, then 0) + M120 --reuse-probe (status 0, log reused: PASS): certificate identical to T4's reference: PASS
+T6 model D16, kill in parity 0 (killed PASS): parity 1 reused PASS, resumed PASS; cols p0 PASS, p1 PASS; RESULT lines PASS; last line: RESULT: K_D = 0 at degree 16 (mod 2147483647; parities probe
+FAIL count: 0
