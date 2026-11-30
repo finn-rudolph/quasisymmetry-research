@@ -11,6 +11,11 @@ everything since commit 7f3423a (named at the top of R13's `LANES.md`).
   P1-P5 CLAIM. Every later CERTIFICATE OK of M120's jobs needs the same two-checker run (README REFCHK1). For R13's
   close: M120's review and its proposed fact texts. Follow-up lanes proposed to the user (22:00), not agreed: (i)
   development lane; a second exporter with a kept (the referee has since confirmed group 7 by a patched exporter2).
+- **Overnight mandate (the user, 30 Nov ~00:00, asleep):** when M121's brief writer finishes, launch M121 on Opus,
+  effort max, taking its suggestions into account (no showing the brief first). When M122 finishes, resubmit M120's
+  cluster jobs with its code where sensible. When M121 ends: referee, then the follow-up lanes the referee
+  recommends; keep going by judgement. Every incoming cluster result is checked by a referee agent. Not without the
+  user: closing the round, graph changes, rules.
 - Running (29 Nov 23:56): M121's brief writer (Opus xhigh, cores 0-7, 5 GB; agent ID in `swarm/.state/M121.briefwriter`;
   (i) by M120's certificates on M119's raw stage-10/11 system, assessment D1); show its brief to the user before launch.
   M122 (Opus xhigh, cores 8-11, 3 GB, until 30 Nov 02:56; agent ID in `swarm/.state/M122.agent`): resumable probe, then
