@@ -1,0 +1,8 @@
+1g1 p=65521: family (1, t, 1, 1) in t, guards t, p = 65521: terms [221, 99, 568, 288, 1105, 612, 349, 1450, 841, 2442]; wrote swarm/M123/scratch/review/ms/line_1g1_p65521.ms sha256 25a4bc16ea57706e9b9d686b302a7f02f8d0a9e77c467b3c1ecfdc036a56982a; lint OK
+1g1 p=65521: msolve -g 2 -l 44: UNIT (g2, 1 elements); input sha256 25a4bc16ea57706e; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 11.7 s; peak 1.22 GB
+3g2 p=65521: family (3, t, 2, 1) in t, guards t, p = 65521: terms [221, 100, 569, 290, 1105, 643, 349, 1451, 841, 2446]; wrote swarm/M123/scratch/review/ms/line_3g2_p65521.ms sha256 ed53e0f16f2e1231c5431fa58ee4b6031117ef480f0dc79daa76165f5abada26; lint OK
+3g2 p=65521: msolve -g 2 -l 44: UNIT (g2, 1 elements); input sha256 ed53e0f16f2e1231; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 11.6 s; peak 1.22 GB
+1g1 p=65519: family (1, t, 1, 1) in t, guards t, p = 65519: terms [221, 99, 568, 288, 1105, 612, 349, 1450, 841, 2442]; wrote swarm/M123/scratch/review/ms/line_1g1_p65519.ms sha256 2ab68fc4a7dca5da67d38a663e7944ae3e321d0ef515bfe64ea0946a363455a1; lint OK
+1g1 p=65519: msolve -g 2 -l 44: UNIT (g2, 1 elements); input sha256 2ab68fc4a7dca5da; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 11.9 s; peak 1.22 GB
+3g2 p=65519: family (3, t, 2, 1) in t, guards t, p = 65519: terms [221, 100, 569, 290, 1105, 643, 349, 1451, 841, 2446]; wrote swarm/M123/scratch/review/ms/line_3g2_p65519.ms sha256 973f6265be87b88911b0c345df489334cf8772322e3e7a17b819deb7a00854e9; lint OK
+3g2 p=65519: msolve -g 2 -l 44: UNIT (g2, 1 elements); input sha256 973f6265be87b889; msolve 0.11.0+dev ~/opt/msolve-master-ws/bin/msolve; 11.7 s; peak 1.22 GB

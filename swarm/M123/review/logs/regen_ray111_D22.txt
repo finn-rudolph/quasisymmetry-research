@@ -1,0 +1,48 @@
+[      2 s] variables ['A', 'B', 'C', 'Y', 'Z', 'e'], weights (4, 3, 2, 2, 1, 1), D = 22: 18513 rows, 16303 columns; generator degrees [7, 6, 9, 8, 10, 9, 8, 11, 10, 12]
+[     14 s] probe: 5711 triangular pivot rows; dense block 12802 x 10592 = 0.51 GB
+[     60 s] RESULT probe D = 22: rank 15311 (triangular 5711) of 18513 rows; the row space meets the span of the 1 targets in dimension 1; target monomials in the row span mod p: 1
+[     60 s] solving for the target 1
+[     62 s] the solver lane/dixon_wide.c (wide entries; 32-bit LU)
+[     74 s] solve: 15311 pivot columns, 5711 triangular pivot rows, dense part 9600
+[    120 s]   READY
+[    164 s]   BATCH total=400 time 91
+[    170 s] lifting: 400 steps (12400 bits), reconstruction not yet
+[    215 s]   BATCH total=800 time 142
+[    221 s] lifting: 800 steps (24800 bits), reconstruction not yet
+[    266 s]   BATCH total=1200 time 192
+[    271 s] lifting: 1200 steps (37200 bits), reconstruction not yet
+[    316 s]   BATCH total=1600 time 242
+[    322 s] lifting: 1600 steps (49600 bits), reconstruction not yet
+[    367 s]   BATCH total=2000 time 293
+[    372 s] lifting: 2000 steps (62000 bits), reconstruction not yet
+[    417 s]   BATCH total=2400 time 344
+[    424 s] lifting: 2400 steps (74400 bits), reconstruction not yet
+[    468 s]   BATCH total=2800 time 395
+[    475 s] lifting: 2800 steps (86800 bits), reconstruction not yet
+[    519 s]   BATCH total=3200 time 445
+[    526 s] lifting: 3200 steps (99200 bits), reconstruction not yet
+[    570 s]   BATCH total=3600 time 497
+[    577 s] lifting: 3600 steps (111600 bits), reconstruction not yet
+[    622 s]   BATCH total=4000 time 548
+[    630 s] lifting: 4000 steps (124000 bits), reconstruction not yet
+[    675 s]   BATCH total=4400 time 601
+[    683 s] lifting: 4400 steps (136400 bits), reconstruction not yet
+[    727 s]   BATCH total=4800 time 654
+[    736 s] lifting: 4800 steps (148800 bits), reconstruction not yet
+[    780 s]   BATCH total=5200 time 707
+[    790 s] lifting: 5200 steps (161200 bits), reconstruction not yet
+[    834 s]   BATCH total=5600 time 761
+[    845 s] lifting: 5600 steps (173600 bits), reconstruction not yet
+[    889 s]   BATCH total=6000 time 816
+[    899 s] lifting: 6000 steps (186000 bits), reconstruction not yet
+[    943 s]   BATCH total=6400 time 869
+[    952 s] lifting: 6400 steps (198400 bits), reconstruction not yet
+[    997 s]   BATCH total=6800 time 923
+[   1006 s] lifting: 6800 steps (210800 bits), reconstruction not yet
+[   1051 s]   BATCH total=7200 time 977
+[   1060 s] lifting: 7200 steps (223200 bits), reconstruction not yet
+[   1105 s]   BATCH total=7600 time 1031
+[   1199 s] lifting: 7600 steps (235600 bits), reconstruction found
+[   1208 s] EXACT CHECK (python-flint fmpz_mpoly): sum NUM_i m_i F_j_i == DEN * (1): True; 14963 rows used; DEN 115397 bits, numerators up to 115455 bits
+[   1210 s] RESULT: CERTIFICATE VERIFIED; written to swarm/M123/scratch/review/regen/ray111_D22.cert (432.2 MB)
+9cdf50c6c2817fedcfdc8577b0c9b0a3f768049bc7c9dc88dfd13498cd1ba231  swarm/M123/scratch/review/regen/ray111_D22.cert

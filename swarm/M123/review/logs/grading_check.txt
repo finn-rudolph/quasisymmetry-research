@@ -1,0 +1,4 @@
+difference lattice rank: 8 of 8 without eps; 8 of 9 with eps (a grading of the homogenised system is a weight vector orthogonal to all differences)
+max (M119 weight + eps power) per numerator: [7, 6, 9, 8, 10, 9, 8, 11, 10, 12] (M119 generic degrees [7, 6, 9, 8, 10, 9, 8, 11, 10, 12])
+largest monomial h^a g^b s^c dividing each numerator: [(0, 0, 0), (0, 1, 1), (1, 0, 1), (1, 1, 1), (0, 0, 0), (0, 0, 0), (0, 1, 1), (1, 0, 1), (1, 1, 1), (0, 0, 0)]
+file shifts (sh, sg, ss): [(-3, -2, -1), (-2, -2, -1), (-5, -3, -2), (-4, -3, -2), (-5, -4, -2), (-5, -3, -2), (-4, -3, -2), (-7, -4, -3), (-6, -4, -3), (-7, -5, -3)]

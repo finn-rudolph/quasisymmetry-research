@@ -1,0 +1,70 @@
+== (3, 6, 1) line36s
+   19 polynomials, weights {'a3k0': 2, 'a3k1': 1, 'a4k0': 4, 'a4k1': 3, 'a4k2': 2}, D = 18: 3053 rows x 1461 columns
+   rank mod 32003: 1402; constant column among the pivot columns: True  (4.1 s)
+   exact check over all 1461 columns: True; denominator 14024 bits; 1390 rows used (15.6 s)
+   RESULT unit ideal (exact certificate)
+== (3, 6, 2) line36s_DEll
+   19 polynomials, weights {'a3k0': 2, 'a3k1': 1, 'a4k0': 4, 'a4k1': 3, 'a4k2': 2}, D = 18: 3053 rows x 1461 columns
+   rank mod 32003: 1402; constant column among the pivot columns: True  (4.0 s)
+   exact check over all 1461 columns: True; denominator 14479 bits; 1390 rows used (15.4 s)
+   RESULT unit ideal (exact certificate)
+== (3, -12, 1) line3m12s
+   19 polynomials, weights {'a3k0': 2, 'a3k1': 1, 'a4k0': 4, 'a4k1': 3, 'a4k2': 2}, D = 18: 3053 rows x 1461 columns
+   rank mod 32003: 1402; constant column among the pivot columns: True  (4.2 s)
+   exact check over all 1461 columns: True; denominator 15873 bits; 1390 rows used (19.5 s)
+   RESULT unit ideal (exact certificate)
+== (3, -7, 1) line3m7s
+   19 polynomials, weights {'a3k0': 2, 'a3k1': 1, 'a4k0': 4, 'a4k1': 3, 'a4k2': 2}, D = 18: 3053 rows x 1461 columns
+   rank mod 32003: 1402; constant column among the pivot columns: True  (4.2 s)
+   exact check over all 1461 columns: True; denominator 17215 bits; 1390 rows used (20.3 s)
+   RESULT unit ideal (exact certificate)
+== (1, -2, 1) line1m2s
+   19 polynomials, weights {'a3k0': 2, 'a3k1': 1, 'a4k0': 4, 'a4k1': 3, 'a4k2': 2}, D = 18: 3053 rows x 1461 columns
+   rank mod 32003: 1402; constant column among the pivot columns: True  (4.3 s)
+   exact check over all 1461 columns: True; denominator 11475 bits; 1390 rows used (12.0 s)
+   RESULT unit ideal (exact certificate)
+== (-2, 4, -1) ray112_t2
+   19 polynomials, weights {'a3k0': 2, 'a3k1': 1, 'a4k0': 4, 'a4k1': 3, 'a4k2': 2}, D = 18: 3053 rows x 1461 columns
+   rank mod 32003: 1402; constant column among the pivot columns: True  (4.3 s)
+   exact check over all 1461 columns: True; denominator 13472 bits; 1390 rows used (16.1 s)
+   RESULT unit ideal (exact certificate)
+== (1/2, -1, 1/4) ray112_tm1o2
+   19 polynomials, weights {'a3k0': 2, 'a3k1': 1, 'a4k0': 4, 'a4k1': 3, 'a4k2': 2}, D = 18: 3053 rows x 1461 columns
+   rank mod 32003: 1402; constant column among the pivot columns: True  (4.2 s)
+   exact check over all 1461 columns: True; denominator 10676 bits; 1390 rows used (13.4 s)
+   RESULT unit ideal (exact certificate)
+== (6, -14, 4) ray3m72_t2
+   19 polynomials, weights {'a3k0': 2, 'a3k1': 1, 'a4k0': 4, 'a4k1': 3, 'a4k2': 2}, D = 18: 3053 rows x 1461 columns
+   rank mod 32003: 1402; constant column among the pivot columns: True  (4.2 s)
+   exact check over all 1461 columns: True; denominator 18859 bits; 1390 rows used (20.4 s)
+   RESULT unit ideal (exact certificate)
+== (-3, -3, -3) ray111_tm3
+   19 polynomials, weights {'a3k0': 2, 'a3k1': 1, 'a4k0': 4, 'a4k1': 3, 'a4k2': 2}, D = 18: 3053 rows x 1461 columns
+   rank mod 32003: 1402; constant column among the pivot columns: True  (4.2 s)
+   exact check over all 1461 columns: True; denominator 15206 bits; 1390 rows used (16.2 s)
+   RESULT unit ideal (exact certificate)
+== (2, -4, 3) ray1m2x_t2
+   19 polynomials, weights {'a3k0': 2, 'a3k1': 1, 'a4k0': 4, 'a4k1': 3, 'a4k2': 2}, D = 18: 3053 rows x 1461 columns
+   rank mod 32003: 1402; constant column among the pivot columns: True  (4.3 s)
+   exact check over all 1461 columns: True; denominator 14083 bits; 1390 rows used (16.1 s)
+   RESULT unit ideal (exact certificate)
+== (2, 2, 3/2) ray11v_t2
+   19 polynomials, weights {'a3k0': 2, 'a3k1': 1, 'a4k0': 4, 'a4k1': 3, 'a4k2': 2}, D = 18: 3053 rows x 1461 columns
+   rank mod 32003: 1402; constant column among the pivot columns: True  (4.2 s)
+   exact check over all 1461 columns: True; denominator 13035 bits; 1390 rows used (15.9 s)
+   RESULT unit ideal (exact certificate)
+== (-1, -1, 2) ray11m2_tm1
+   19 polynomials, weights {'a3k0': 2, 'a3k1': 1, 'a4k0': 4, 'a4k1': 3, 'a4k2': 2}, D = 18: 3053 rows x 1461 columns
+   rank mod 32003: 1402; constant column among the pivot columns: True  (4.2 s)
+   exact check over all 1461 columns: True; denominator 12433 bits; 1390 rows used (11.8 s)
+   RESULT unit ideal (exact certificate)
+== (2, 6, 4) ray132_t2
+   19 polynomials, weights {'a3k0': 2, 'a3k1': 1, 'a4k0': 4, 'a4k1': 3, 'a4k2': 2}, D = 18: 3053 rows x 1461 columns
+   rank mod 32003: 1402; constant column among the pivot columns: True  (4.2 s)
+   exact check over all 1461 columns: True; denominator 15109 bits; 1390 rows used (16.2 s)
+   RESULT unit ideal (exact certificate)
+== (2, -5, -1) raym251_tm1
+   19 polynomials, weights {'a3k0': 2, 'a3k1': 1, 'a4k0': 4, 'a4k1': 3, 'a4k2': 2}, D = 18: 3053 rows x 1461 columns
+   rank mod 32003: 1402; constant column among the pivot columns: True  (4.2 s)
+   exact check over all 1461 columns: True; denominator 15469 bits; 1390 rows used (19.6 s)
+   RESULT unit ideal (exact certificate)
