@@ -33,6 +33,9 @@ everything since commit 7f3423a (named at the top of R13's `LANES.md`).
   dimension 82): part (b) at every (h0, g0) with g0 != 0, CLAIM until CERT21D (31040320, M122's code, 1000G; eligible
   01:47) gives the exact certificate; then REFCHK-type two-checker run (`swarm/M120/cluster/README.md` REFCHK1,
   `review/refcheck.py`), a referee, and PROOF_B.md (M120's conditional write-up) to be completed. Tell the user first.
+- CERT21D (31040320) RUNNING since ~02:10 (LU 3-7 h, then lifting 8-29 h). If it is preempted before
+  `work_cert_D21_k_2_g_17_r2/abcd.out.lu` exists: cancel it and submit M124's CERT21E (`swarm/M124/cluster/README.md`,
+  resumable LU), once M124's chunked-LU kill test passed. A background poll checks its restarts every 10 min.
 - Cluster-result check done (02:2x, 247k tokens, 24 min; addendum in `swarm/M120/REVIEW.md`, 898582c): LUCERT19,
   LUCERT20B, UNIVPURE8, LUPROBE21B correct as read, CLAIM; universal pure degree mod p exactly 21. Still to check
   later: UNIVPURE7 (ranks must match LUCERT18/19), ILINE6, CERT21D. UNIVCERT7 can only end without a target
