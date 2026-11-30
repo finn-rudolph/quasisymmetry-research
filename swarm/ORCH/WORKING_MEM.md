@@ -19,9 +19,8 @@ everything since commit 7f3423a (named at the top of R13's `LANES.md`).
 - M121 DROPPED before launch (30 Nov 00:26): its brief writer's first test tripped the agreed stop rule (no pure line
   identity up to degree 22 on M119's raw stage-10/11 system; `swarm/M121/BRIEF_NOTES.md`).
 - **M123 told to wrap up now (the user, 30 Nov 08:5x)**: context at 948k of 1M. A draft `swarm/M123/result.md`
-  (header 04:20, committed with 62002b1) exists; the final one is due from the wrap-up. New session: check that
-  result.md is final (header not DRAFT) and committed; if M123 was cut off before, resume its wrap-up with a fresh
-  agent (result.md only, no new runs). **Do not start M123's referee until the user says so** (the user, 08:5x).
+  (header 04:20, committed with 62002b1) exists; the final one is due from the wrap-up (the user waits for it before
+  closing this session). **Do not start M123's referee until the user says so** (the user, 08:5x).
   Later: OUT rows for its running jobs; the referee runs refcheck.py on the LINES certificates.
 - New orchestrator session (the user, 30 Nov ~09:00): restart the watcher (command at the end of 'Now'); the ssh
   ControlMaster was renewed 08:2x (24 h).
