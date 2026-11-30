@@ -4,7 +4,7 @@ Only the current state (`rules/ORCH.md`). Current round: R13 (`rounds/R13/LANES.
 round of the new process; its aim is agreed with the user after M119. R12 was not closed: R13's close merges
 everything since commit 7f3423a (named at the top of R13's `LANES.md`).
 
-## Now (30 Nov 02:50)
+## Now (30 Nov 03:35)
 
 - M120 ENDED 29 Nov 22:05; refereed 22:07-23:03 (`swarm/M120/REVIEW.md`, c8d6c99): E1 (part (a)), E2-E3 (lines of
   (b)), E4-E6, E7-E8 ((i) lines) ACCEPTED; ILINE7 and MODELCERT ACCEPTED after REFCHK1 (31026947, passed 23:07);
@@ -18,12 +18,15 @@ everything since commit 7f3423a (named at the top of R13's `LANES.md`).
   user: closing the round, graph changes, rules.
 - M121 DROPPED before launch (30 Nov 00:26): its brief writer's first test tripped the agreed stop rule (no pure line
   identity up to degree 22 on M119's raw stage-10/11 system; `swarm/M121/BRIEF_NOTES.md`).
-- Running (30 Nov 02:50): M123 (Opus max, cores 0-7, 5 GB, until 13:40; ID in `swarm/.state/M123.agent`): (i) at stage
-  10 on whole lines by family certificates on M119's degree-18 matrix. M124's referee (Opus xhigh, cores 8-11, 3 GB;
-  ID in `swarm/.state/M124.referee`).
-- M124 ENDED 02:45 (349k tokens): fixes of M122's defects (`swarm/M124/lane/`, the code to use for future long probes
-  once refereed) and the opt-in resumable LU; CERT21E safe to switch to only at a preemption of CERT21D before
-  `abcd.out.lu` and `abcd.ckpt` exist (delete a partial `abcd.out.lu.tmp` first).
+- Running (30 Nov 03:35): M123 (Opus max, cores 0-7, 5 GB, until 13:40; ID in `swarm/.state/M123.agent`): (i) at stage
+  10 by family certificates on M119's degree-18 matrix; its FAMILIES msolve jobs on the cluster (cone_hs [1]).
+- M124 ENDED 02:45 and refereed (`swarm/M124/REVIEW.md`, 03:3x). **Switch CERT21D -> CERT21E** (only if CERT21D is
+  preempted before `abcd.out.lu`/`abcd.ckpt` exist): 1. cancel CERT21D and confirm it ended (sacct); 2. if
+  `work_cert_D21_k_2_g_17_r2/abcd.out.lu` or `abcd.ckpt` exists, keep CERT21D (resubmit it); 3. delete
+  `abcd.out.lu.tmp`; 4. submit CERT21E (`swarm/M124/cluster/README.md`) from ONE pinned worktree, the same at every
+  restart; 5. never run CERT21D's command there afterwards. Small open fixes in M124's code (old logs under
+  --reuse-probe: compare the whole header incl. --newvars; require a header; hash the commit record): before it
+  becomes the default for reuse of M120/M122 logs.
 - For the user: M124 says waits longer than about 2 min in Bash go to the background even with timeout 600000, so
   `rules/COMMON.md`'s "wait in the foreground" does not hold as written.
 - M122 refereed (`swarm/M122/REVIEW.md`): tool ACCEPTED; until M124's fix, run M122's scripts with one fresh output
