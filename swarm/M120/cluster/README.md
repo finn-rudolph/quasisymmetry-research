@@ -478,3 +478,23 @@ The jobs LUCERT20B, LUPROBE21B, MODELCERT, ILINE7B, ILINE7C run `luprobe.py` as 
 probe logs show nothing between `abcd probe: .. dense block ..` and `PROBE rank=..`. That is not a hang. CERT21 and
 later checkouts print the progress lines.
 
+## CERT21B (requested 21:35): REPLACES CERT21 (31015395; cancel that one, it is still waiting on LUPROBE21B)
+
+Same command, same resources, same dependency (afterok: LUPROBE21B, 31014721), same endings and the same rule
+("killed by the time limit: submit the same command again"); only the checkout must be at commit b52a9c7 or later:
+
+```bash
+# CERT21B: 32 cores, 1000 GB, 48 h; --dependency=afterok:31014721; checkout at b52a9c7 or later
+python3 swarm/M120/lane/lucert_auto.py univ 21 ../out/M120/LUPROBE21B --raw swarm/M120/lane/raw_m7.json --threads 32 --reuse-probe 2>&1 | tee -a ../out/M120/LUPROBE21B/cert21.log
+```
+
+Why: in the checkout of CERT21 (9fc27c2) `maccert.py` adds every batch of lifting digits into r growing integers:
+r * S^2 big-integer work, measured 0.3 ms per entry and group at 30000 steps: about 30 h of Python for r = 400000
+unknowns, with the C program idle. From b52a9c7 on the digits are kept per batch and put together only for a
+sample of 40 entries at each attempt and once in full at the end (pairwise, python-flint): about half an hour in
+all. Same certificates (bit-identical on four test chains, also after a kill and a restart). The checkpoint files
+of the two versions do not mix: a restart must use the same checkout (b52a9c7 or later).
+Estimate for the whole job now: LU 3-7 h, lifting 8-29 h, Python (digits, reconstruction, exact check, writing)
+3-5 h. The certificate file may reach 100 GB (one line of up to 250000 hex digits per term): it needs that much
+disk in `../out/M120/LUPROBE21B/`; `certcheck.py` on it needs about 100 GB of memory and 2 h.
+
