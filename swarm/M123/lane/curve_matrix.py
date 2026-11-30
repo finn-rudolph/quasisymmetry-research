@@ -13,7 +13,8 @@ usage: swarm/sw run M123 swarm/M123/lane/curve_matrix.py RESIDUALS OUT P Q E [--
               excluded: a guard, or eps = 0). The power removed is printed.
 Multiplier sets and columns as in the brief's line_matrix.py (generic weighted degrees 7, 6, 9, 8, 10, 9, 8, 11, 10, 12;
 1560 rows, 1461 columns; column 0 = the constant monomial). OUT has line_matrix.py's format:
-'nrows ncols maxdeg prime' then per row 'nnz  col deg c_0 .. c_deg  ...'.
+'nrows ncols maxdeg prime' then per row 'nnz  col deg c_0 .. c_deg  ...'. OUT.deg: the graded degrees, line 1
+R_r = rho_i + nu.mu per row (i, mu), line 2 nu.gamma per column gamma (entry (r, gamma) has t-degree <= R_r - nu.gamma).
 """
 import sys
 import re
@@ -138,6 +139,11 @@ def main():
             nnz += len(poly)
             lines.append(f'{len(poly)}  ' + '  '.join(ent))
     assert len(lines) == nrows
+    rhos = [homogenized_terms(l.split(':', 1)[1].strip())[0] for l in open(res).read().splitlines()]
+    rdeg = [rhos[n] + sum(a * b for a, b in zip(NU, m)) for n in range(10) for m in monomials(0, DEG - GENERIC_WDEG[n])]
+    cdeg = [sum(a * b for a, b in zip(NU, m)) for m in basis]
+    with open(out + '.deg', 'w') as f:
+        f.write(' '.join(map(str, rdeg)) + '\n' + ' '.join(map(str, cdeg)) + '\n')
     with open(out, 'w') as f:
         f.write(f'{nrows} {len(basis)} {maxdeg} {p}\n')
         f.write('\n'.join(lines) + '\n')
