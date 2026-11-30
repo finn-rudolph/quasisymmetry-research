@@ -111,3 +111,31 @@ Reading (the job's stdout; full logs in ../out/M123/LINES/TAG/):
   the job then continues to the next D. Tell me the factors printed.
 - `no target in the row span up to D = DMAX`: not decided; tell me the last rank lines.
 - killed for memory or time: no answer; tell me the last D and step reached.
+
+## CONES
+
+Priority: high (cheap; each plane through the origin decided mod p is a 2-parameter (i) statement with no
+exceptional set). Mod p, CLAIM level. Background: FAMILIES' cone_hs (the plane h0 = s0) came back `[1]` at 65521
+in 226 s, 32 GB (job 31049916). A cone family (h, g, s, eps) = (linear forms in a, eps = c) with eps free covers a
+whole plane through the origin (hidden grading, NOTES item 1).
+
+Generator (`lane/gen_cones.sh`, about 1 min; residuals regenerated and sha256-checked), then msolve on ten planes,
+cheapest first (one job per prime, targets run in sequence):
+
+```bash
+qslib/cluster/gen_solve.sh -g "bash swarm/M123/lane/gen_cones.sh ../out/M123/CONES/in_p65521 65521" -t 30000 -l 44 -o ../out/M123/CONES/p65521 -- ../out/M123/CONES/in_p65521/cone_hs_p65521_zg4.ms ../out/M123/CONES/in_p65521/cone_g2h_p65521_zg4.ms ../out/M123/CONES/in_p65521/cone_g2hp_p65521_zg4.ms ../out/M123/CONES/in_p65521/cone_g4h_p65521_zg4.ms ../out/M123/CONES/in_p65521/cone_3g7h_p65521_zg4.ms ../out/M123/CONES/in_p65521/cone_2h3s_p65521_zg4.ms ../out/M123/CONES/in_p65521/cone_s2h_p65521_zg4.ms ../out/M123/CONES/in_p65521/cone_v0_p65521_zg4.ms ../out/M123/CONES/in_p65521/cone_2g7s_p65521_zg4.ms ../out/M123/CONES/in_p65521/cone_M60_p65521_zg4.ms
+```
+
+and the same with 65519 in place of 65521 everywhere. Resources: 32 cores, 380 GB, 48 h each.
+Input hashes at 65521 (workstation): cone_hs cec7636e.., cone_g2h aec7b1fc.., cone_g2hp 0b407fd8.., cone_g4h
+beef5cab.., cone_3g7h 0bf7c692.., cone_2h3s 0028d7f9.., cone_s2h 01d3d41f.., cone_v0 6eca5d88.., cone_2g7s
+30ed724e.., cone_M60 fe2a84ea.. (full hashes: the generator prints them).
+
+The planes (`lane/gen_cones.sh` header): h = s; g = -2h ([0ffe66e9]'s line); g = 2h, g = -4h ([7773d0ac]); 3g = -7h,
+2h = 3s, 2g = -7s and the plane of M60's general line ([1de2d8ff]); s = -2h (M119); v = g - 4h + 4s = 0 (the
+boundary of D_ell, which Theorem 1's strict-extremum variant needs, [6394de0d]). Each contains the graph's line(s)
+named, so `[1]` there also decides those lines mod p.
+
+Reading: `[1]`: mod that prime no common zero on the plane with the guards non-zero (complex jets), relative to
+M119's presentation. Anything else under `-l 44`: no conclusion. Timeout or memory: no answer; the later targets
+still run.
