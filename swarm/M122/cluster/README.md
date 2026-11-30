@@ -11,8 +11,11 @@ What changed against M120's jobs (`swarm/M122/NOTES.md`, "Design"; the code: `sw
 comment above `probe_chunked`): the probe no longer holds the dense block. It takes the rows of the block in chunks
 of 8192, reduces each chunk by the echelon rows found so far, eliminates it, and APPENDS its new echelon rows to a
 file; after every chunk a commit record is written. A killed job, started again with the same command, reads the
-echelon rows back and continues with the next chunk (a preemption costs at most one chunk, about 10-30 min, plus the
-restart: input generation and reading the file back, a few minutes). Finished parities are never probed again.
+echelon rows back and continues with the next chunk. A preemption costs the chunk in progress (degree 21: 39 chunks
+per parity, 15-60 min each; degree 20: 22 chunks, 5-20 min each) plus the restart (input generation, compilation, and
+reading E back with its checks: about 5-10 min at degree 21). Finished parities are never probed again. The chunk
+size is ABCD_CHUNK in the environment (8192 by default; smaller chunks lose less per preemption, at a few seconds
+of overhead per chunk); a restart keeps the chunk size of its checkpoint.
 The outputs (rank, dim I_D, K_D, the monomials, `cols_D<D>_p<parity>.txt`, `forms_D<D>_p<parity>.txt`) are the
 same as those of M120's probe (they are invariants of the row space; tested bit for bit against M120's 64-bit and
 32-bit probes, with kills: `swarm/M122/tests/results.txt`), so the certificates are the same.
@@ -35,6 +38,9 @@ parity's RESULT lines are written. Only one parity's checkpoint exists at a time
 
 Progress lines in the log: `CHUNK j of n: .. rows, .. new pivots, .. echelon rows (X GB); schur .., reduce ..,
 eliminate ..; committed; time T` after every chunk; `RESUME checkpoint ..: chunk j done ..` after a restart.
+The final size of E is fixed by the pivot columns (one row of length r2 - c per pivot column c), and the first
+chunks find the widest rows: X * n / j after chunk j was an upper bound in the tests (0.28 GB after 1 of 2 chunks,
+final 0.39 GB). The time per chunk grows with E (the last chunks take about twice the average).
 
 ## LUCERT20C (requested 30 Nov): REPLACES LUCERT20B (31010842, pending; nothing is lost)
 
@@ -57,8 +63,9 @@ Endings (as M120's LUCERT20B, `swarm/M120/cluster/README.md`):
 - `K_D: dimension N ..; .. target chosen: k^A*b^I*g^C*r2 (degree 20, parity P)`, exit 0: a target; CERT20C starts.
 - `RESULT: K_D has dimension N at degree 20 but no monomial ..`, exit 3: forms in `forms_D20_p*.txt`; next steps as
   in `swarm/M120/result.md`, Section 6 ("If a probe ends with .. but no monomial").
-- `the checkpoint in .. belongs to another input`, `FAIL`, `bad pivot`, `no memory ..`, a kill for memory: not a
-  result. For memory: rerun with more memory (the same command continues from the checkpoint).
+- `RESULT: luprobe.py ended with status ..`, `the checkpoint in .. belongs to another input`, `FAIL`, `bad pivot`,
+  `no memory ..`, a kill for memory: not a result. For memory: resubmit with more memory from the same worktree (the
+  same command continues from the checkpoint).
 
 ## CERT20C (requested 30 Nov): the certificate at degree 20, only if LUCERT20C finds a target
 
@@ -95,16 +102,17 @@ python3 swarm/M122/lane/lucert_auto.py univ 21 ../out/M122/LUPROBE21C --raw swar
 
 Order: cancel LUPROBE21B (31014721); CERT21B (31015961) then can never start (afterok on a cancelled job): cancel it
 too; submit LUPROBE21C, then CERT21C with `--dependency=afterok:<LUPROBE21C>`. CERT21B has not started, so it has no
-checkpoint to lose. (Alternative that keeps CERT21B's job, without the LU file: run LUPROBE21C with `../out/M120/LUPROBE21B` as its
-directory, and `scontrol update JobId=31015961 Dependency=afterok:<LUPROBE21C>`; the old partial
-`luprobe_D21_p1.log` there has no RESULT lines and is appended to. I prefer the new directory and CERT21C.)
+checkpoint to lose. (Alternative that keeps CERT21B's job, without the LU file: run LUPROBE21C with
+`../out/M120/LUPROBE21B` as its directory, and `scontrol update JobId=31015961 Dependency=afterok:<LUPROBE21C>`; the
+old partial `luprobe_D21_p1.log` there has no RESULT lines and is appended to. I prefer the new directory and
+CERT21C.)
 
 How CERT21C reads the new outputs (M122's and M120's `lucert_auto.py` read them in the same way; tests T5, T10):
-`lucert_auto.py --reuse-probe` looks in OUT_DIR for
-`luprobe_D21_p<parity>.log` with the line `RESULT parity <parity>: monomials ..`, skips the probe of that parity,
-takes the target from those lines (smallest power of b, then of kappa) and runs `maccert.py .. --cols
-OUT_DIR/cols_D21_p<parity>.txt` (M122's copy: M120's plus the LU file). M122's `lucert_auto.py` writes exactly these files and lines (a killed run of a
-parity leaves no RESULT line; the finished run writes them once, after the cols and forms files).
+`lucert_auto.py --reuse-probe` looks in OUT_DIR for `luprobe_D21_p<parity>.log` with the line
+`RESULT parity <parity>: monomials ..`, skips the probe of that parity, takes the target from those lines (smallest
+power of b, then of kappa) and runs `maccert.py .. --cols OUT_DIR/cols_D21_p<parity>.txt` (M122's copy: M120's plus
+the LU file). M122's `lucert_auto.py` writes exactly these files and lines (a killed run of a parity leaves no
+RESULT line; the finished run writes them once, after the cols and forms files).
 
 Endings of LUPROBE21C: as LUPROBE21B (`swarm/M120/cluster/README.md`, LUPROBE21B; `swarm/M120/result.md`,
 Section 6): `.. target chosen: k^A*b^I*g^C*r2 (degree 21 ..)`, exit 0: mod p, the first target holds on the whole

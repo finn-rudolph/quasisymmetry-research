@@ -1,4 +1,4 @@
-STATUS 00:30 | now: final test runs (tests/run_tests.sh, run_tests_lu.sh), then cluster requests and result.md | since last: LU file for the certificate step (maccert.py copy), its kill test passes (bit-identical certificate) | next: register LUCERT20C, CERT20C; LUPROBE21C, CERT21C ready
+STATUS 00:37 | now: final test runs on the final code (a85d135), then register LUCERT20C, CERT20C, LUPROBE21C, CERT21C | since last: all tests passed (T1-T10) on the code before the commit-record guard; README final | next: sw ask, result.md
 
 # M122 notes
 
@@ -88,3 +88,7 @@ Brief: `BRIEF.md` (make M120's probe survive preemption). Started 29 Nov 23:56, 
   right-looking LU, so its certificates would differ from M120's (both valid; each run reproducible). 1-2 days.
 - A timing of the chunked probe at cluster size before relying on the 10-20 h per parity at degree 21 (e.g. the
   degree-19 probe as a 32-core job, 44 min per parity with M120's code).
+## Inbox (00:3x)
+- Orchestrator, from M121's brief writer: M120's `maccert.line_generators` always adds the variable r2; for systems
+  without r2 (part (i) line systems, non-M112 systems) `--zero r2` avoids inflated matrices. M122's scripts pass
+  `--zero` through unchanged (luprobe, maccert), so this holds for them too. The (b) jobs here (raw_m7.json) need r2.
