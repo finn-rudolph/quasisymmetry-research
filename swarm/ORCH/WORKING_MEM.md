@@ -42,7 +42,8 @@ everything since commit 7f3423a (named at the top of R13's `LANES.md`).
   resumable LU), once M124's chunked-LU kill test passed. A background poll checks its restarts every 10 min.
 - Cluster-result check done (02:2x, 247k tokens, 24 min; addendum in `swarm/M120/REVIEW.md`, 898582c): LUCERT19,
   LUCERT20B, UNIVPURE8, LUPROBE21B correct as read, CLAIM; universal pure degree mod p exactly 21. Still to check
-  later: UNIVPURE7 (ranks must match LUCERT18/19), ILINE6, CERT21D. UNIVCERT7 can only end without a target
+  later: UNIVPURE7 (ranks must match LUCERT18/19), CERT21D, and ILINE6 ((i) on s(1,1,1) at stage 15; its
+  certificate passed both checkers, REFCHK2 02:41; a referee addendum is still due, batch it with the next result). UNIVCERT7 can only end without a target
   (cancel only if it blocks, the user's rule).
 - M120's cluster jobs: `rounds/R13/JOBS.md`. The Singular route (UNIVPURE7B, UNIVCERT7B, UNIVCERT7) duplicates the
   LUCERT jobs: cancel them only if they block more urgent jobs (the user, 29 Nov 21:1x), e.g. LUPROBE21 (1.3 TB,
