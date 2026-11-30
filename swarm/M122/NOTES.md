@@ -1,4 +1,4 @@
-STATUS 00:43 | now: final test runs (T1-T11) on the final code a85d135 | since last: LUCERT20C/CERT20C withdrawn (orchestrator); LUPROBE21C, CERT21C, CERT21D ready, not registered; default-use section; result.md written | next: record test results, final sync, end
+STATUS 01:01 | now: done | since last: final suites T1-T11 all PASS with asserted kills (tests/results.txt, results_lu.txt; suite commit 3b73e2a, lane code a85d135); LUCERT20C/CERT20C withdrawn; LUPROBE21C, CERT21C, CERT21D ready, not registered | next: none (lane ended)
 
 # M122 notes
 
@@ -100,3 +100,11 @@ Brief: `BRIEF.md` (make M120's probe survive preemption). Started 29 Nov 23:56, 
   the default for future long probes: `cluster/README.md`, last section (I cannot edit shared code or M120).
 - Added CERT21D (CERT21B's job with the LU file on LUPROBE21B's directory; T11 tests that route).
 - From LUCERT20B's log: staircase 28 % at degree 20 (68 GB in 32 bits); degree 21 estimate 3-4 h per parity.
+
+## Test-suite note (00:50)
+- The first two runs of `tests/run_tests.sh` (00:23, 00:36) did NOT kill run 2 of T3: the kill loop waited for a line
+  in a file written through `grep` without --line-buffered, so the line came only at the end; run 3 then started
+  fresh. Those T3 PASS lines tested identity only. Fixed (line-buffered; the suites now assert each kill). The manual
+  kill tests of 00:10-00:12 (in `Results` above) did kill (PIDs printed, RESUME at chunk 3 and chunk 5).
+- On the loaded workstation (load 5) the suite's T2 gave chunked/M120 32-bit = 114/85 and 89/79 s; the sequential
+  timing runs (00:15, `tests/time_probe.py`) 1.09-1.15. So 1.1-1.35 on this machine depending on load.

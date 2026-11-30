@@ -28,10 +28,10 @@ about 28-32 % on the pivot trajectories of LUCERT18, LUCERT19, LUCERT20B; I size
 | 20 | 179239 x 332767 | 444 GB (64-bit; peak 298 GB) | 68 GB (from LUCERT20B's pivots) / 90 GB | 11 GB | 160 GB |
 | 21 | 314921 x 510127 | 599 GB (32-bit) | 150-190 GB / 240 GB | 17 GB | 380 GB |
 
-Time: the chunked probe took 1.09-1.15 times M120's 32-bit probe on the workstation (model D17, 2 to 15 chunks);
-I expect the same ratio on the cluster (the same number of operations and about the same memory traffic; not measured
-at this size). M120's blocked probe took 42 min per parity at degree 20 (LUCERT20B, 64-bit, 32 cores); the work
-grows about 4.7 times to degree 21, so about 3-4 h per parity for LUPROBE21B and about 3.5-4.5 h for LUPROBE21C.
+Time: the chunked probe took 1.09-1.15 times M120's 32-bit probe on the quiet workstation (model D17, 2 to 15
+chunks), 1.13-1.34 under load; I expect a similar ratio on the cluster (the same number of operations and about the
+same memory traffic; not measured at this size). M120's blocked probe took 42 min per parity at degree 20 (LUCERT20B, 64-bit, 32 cores); the work
+grows about 4.7 times to degree 21, so about 3-4 h per parity for LUPROBE21B and about 3.5-5.5 h for LUPROBE21C.
 
 Disk: `<OUT>/work_probe_D<D>/ck_p<parity>/E.bin` grows to the size of E (column above) and is deleted when the
 parity's RESULT lines are written. Only one parity's checkpoint exists at a time. Nothing else is large.

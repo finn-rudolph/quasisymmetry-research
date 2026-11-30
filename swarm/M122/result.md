@@ -10,8 +10,8 @@ a file and a commit record is written after every chunk. A preempted job, requeu
 rows back and continues with the next chunk: it loses at most one chunk (about 6-12 min at degree 21) plus 5-10
 minutes of restart. The file is the staircase of the echelon form, about 30 % of the 32-bit block (68 GB at degree
 20 from LUCERT20B's pivots, 150-240 GB at degree 21), and the probe's memory drops by the same factor (it never
-holds the block): degree 21 fits in 380 GB instead of 700 GB. On the workstation the chunked probe takes 1.09-1.15
-times M120's 32-bit probe, gives cols and forms files identical to M120's 64-bit and 32-bit probes, and after kills
+holds the block): degree 21 fits in 380 GB instead of 700 GB. On the workstation the chunked probe takes 1.1-1.35
+times M120's 32-bit probe (1.09-1.15 when the machine was quiet), gives cols and forms files identical to M120's 64-bit and 32-bit probes, and after kills
 (stops, SIGKILL, a damaged partial append) the same files and the same certificate (sha256 identical to M120's
 uninterrupted run). Cluster: LUCERT20B finished by itself (K_20 = 0), so its replacement was withdrawn at the
 orchestrator's request; LUPROBE21C and CERT21C are ready (not registered) in case LUPROBE21B is preempted.
@@ -34,7 +34,8 @@ checkpoint of another input is refused (exit 2, "not a result"). Finished pariti
 lines in `luprobe_D<D>_p<parity>.log`), logs are appended to, and the cols and forms files are written before the
 RESULT lines, so a RESULT line in a log means that its files exist.
 
-**R2. Identical outputs** (`tests/run_tests.sh` -> `tests/results.txt`, T1-T6):
+**R2. Identical outputs** (`tests/run_tests.sh` -> `tests/results.txt`, T1-T6; the final runs of both suites, at
+01:00 on commit 3b73e2a with the lane code of a85d135, pass all 11 tests and assert that every kill happened):
 - T1: universal raw29.json, degree 14, both parities, 6 chunks: cols and forms identical to M120's 64-bit probe.
 - T2: model t_{2..6,1} = 0, degree 17, both parities, K_D = 57 + 64 = 121 forms (so the rows on the target columns
   are used): identical to M120's 32-bit probe (ABCD_S32=1).
@@ -49,14 +50,14 @@ RESULT lines, so a RESULT line in a log means that its files exist.
 - The probe input is byte-identical across Python hash seeds (needed for the fingerprint check).
 
 **R3. Cost** (`tests/time_probe.py`; model degree 17, parity 0, block 15049 x 23979, 4 threads, sequential runs;
-on a loaded machine in T2: 79/77 s against 89/87 s):
+in the test suites on the loaded workstation the ratio was 1.13 and 1.34, T2):
 M120's 32-bit probe 36.4 s; chunked 39.5-41.8 s for chunks of 1024-8192 rows (2-15 chunks), the same rank and pivot
 columns in every run. Argument for large sizes: the same multiply-adds as the right-looking elimination (each
 pair (row, earlier pivot row) costs the width of the pivot row in both) and about the same memory traffic; not
 measured at cluster size. Storage: the staircase was 38 % (degree 14) and 27 % (model, degree 17) of the 32-bit
 block, and 28-32 % from the pivot trajectories of LUCERT18, LUCERT19 and LUCERT20B; I size with 40 %. With
 LUCERT20B's rate (42 min per parity at degree 20 on 32 cores, blocked 64-bit) the degree-21 probe should take about
-3-4 h per parity with M120's code and 3.5-4.5 h with M122's (39 chunks of about 6 min).
+3-4 h per parity with M120's code and 3.5-5.5 h with M122's (39 chunks of about 6-8 min).
 
 **R4. The LU file of the certificate step** (beyond the brief; `lane/maccert.py` = M120's with M122's C program;
 `lu_load`/`lu_save` in `lane/dixon_abcd.c`). After the LU the program writes the packed LU (r2 x r2 x 4 bytes, the
