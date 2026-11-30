@@ -1,4 +1,4 @@
-STATUS 02:10 | now: CERT21E (CERT21D with --lu-chunk) written as a conditional request; final test reruns | since last: all suites PASS on lane code fff1806 (T7-T11, Q1-Q4, T12-T16; T1-T6 earlier run), synthetic LU, chunked-LU and probe fuzz tests 0 fails | next: register CERT21E, rerun T1-T6, kill test of the chunked LU, result.md
+STATUS 02:22 | now: CERT21E safety evidence for the orchestrator (CERT21D running since 02:10; switch only if preempted before abcd.out.lu) | since last: CERT21E registered (REQ 7406e12, conditional); LUPROBE21B's real log lines accepted by M124 --reuse-probe (tests/cert21_route.txt); T1-T3 rerun PASS | next: luck_kill (running), T4-T6, LU timing model D17, result.md
 
 # M124 notes
 
@@ -44,3 +44,22 @@ Brief: `BRIEF.md`. Started 30 Nov 01:39 (brief: 01:45), ends 04:45. Lane code co
 - `tests/luck_test.py 40 2` -> `tests/luck_test_s2.txt`: 40/40 (516 chunks, 45 resumes); independent check in
   Python of each solution (A[R,:] regular by flint, y A[R,:] = e_t mod p^S); stops/junk/resume with other block,
   threads, chunk env identical; damaged byte -> 4; other input -> 4. 12/40 small cases chose M120's R.
+
+- `tests/results_fix.txt` (run_tests_fix.sh): Q1-Q4 (items 1-3) and T12-T16 (item 5 on the real D15 line system,
+  chunks of 150): all PASS. T16 first version (one chunk: h=8192 > nrest=2399) gave M120's certificate 5eadf387 --
+  with one chunk the chunked LU IS M120's elimination; now T16 uses h=150 and is refused loudly.
+- `tests/results_lu.txt` (T7-T11 on M124 code): all PASS, every certificate 5eadf387.
+- `tests/fuzz_small.txt`, `fuzz_big.txt`, `kill_test.txt` (referee's probe tests on M124's binary): 0 fails.
+- `tests/luck_test_s3.txt`: 60/60 incl. check h (one chunk: byte-identical to M120's program).
+- `tests/cert21_route.txt`: LUPROBE21B's own luprobe lines (from its job output) as a log in an empty directory:
+  M124 lucert_auto refuses them without --reuse-probe, reuses them with it: target k^2*g^17*r2, parity 1.
+
+## Cluster
+
+- CERT21E registered 02:08 (REQ commit 7406e12, lane code = fff1806), conditional (cluster/README.md). The
+  orchestrator (02:1x): CERT21D runs since about 02:10, so CERT21E is not submitted; switch only if CERT21D is
+  preempted before abcd.out.lu exists.
+
+## Dead ends / notes
+
+- The Bash tool moves waits over ~2 min to the background; poll instead.

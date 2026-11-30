@@ -25,7 +25,8 @@ python3 swarm/M124/lane/lucert_auto.py univ 21 ../out/M120/LUPROBE21B --raw swar
 **When** (look at `../out/M120/LUPROBE21B/work_cert_D21_k_2_g_17_r2/` first):
 - CERT21D has not started, or it was preempted/requeued and that directory has NO `abcd.out.lu` (M122's LU file)
   and NO `abcd.ckpt` (its lifting checkpoint): its LU was not finished, a switch loses nothing. Cancel CERT21D
-  (`swarm/ORCH/cancel.sh`), submit CERT21E. The files CERT21D left there (`abcd.in`, `dixon_abcd`) are rewritten.
+  (`swarm/ORCH/cancel.sh`), submit CERT21E. The files CERT21D left there (`abcd.in`, `dixon_abcd`) are rewritten;
+  a partial `abcd.out.lu.tmp` (a kill while M122's code wrote its LU file) is never read: delete it (up to 210 GB).
 - CERT21D is running its LU now: let it run. Switch only if it is preempted before `abcd.out.lu` exists (above).
 - `abcd.out.lu` or `abcd.ckpt` exists: keep CERT21D. Its LU is done and its restarts read it; CERT21E would compute
   another LU (another choice of rows), and after a lifting checkpoint of CERT21D it stops with

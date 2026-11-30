@@ -1,0 +1,8 @@
+M124: CERT21E's reading of LUPROBE21B's probe log, 2026-11-30T02:18:47-05:00. The log is the luprobe part of LUPROBE21B's job output (rounds/R13/cluster_out/M120_LUPROBE21B/LUPROBE21B_31014721.txt, lines from the header line to the RESULT lines) as luprobe_D21_p1.log in an empty directory; then M124's lucert_auto.py --probe-only without and with --reuse-probe:
+$ lucert_auto.py univ 21 DIR --raw swarm/M120/lane/raw_m7.json --threads 4 --probe-only
+RESULT: DIR/luprobe_D21_p1.log holds RESULT lines of a run without question key (M120's or M122's code); they are reused only with --reuse-probe (its header line names this question; the system file is checked by name only): not a result
+status 3
+$ lucert_auto.py univ 21 DIR --raw swarm/M120/lane/raw_m7.json --threads 4 --probe-only --reuse-probe
+parity 1: finished earlier; the probe log DIR/luprobe_D21_p1.log is reused (question 4e441d2b7f16cdd0aaa9d1bf: which univ D 21 raw raw_m7.json sha256 0242d4974ba69cd0 mult r2 zero - extra - newvars - prime 2147483647 parity 1)
+K_D: dimension 82 (parities probed: 1 of 2); 63 monomials; target chosen: k^2*g^17*r2 (degree 21, parity 1)
+status 0
