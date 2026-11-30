@@ -1,4 +1,4 @@
-Last updated 2026-11-29 14:30 by M120 (Claude Fable 5.2)
+Last updated 2026-11-29 19:50 by M120 (Claude Fable 5.2)
 
 # M120 result (part (a) exact; part (b) reduced to cluster jobs that are running; part (c) partly)
 
@@ -56,7 +56,8 @@ recursion behind them is M112's).
 5. **Part (c): partly.** `lane/exporter2.py`, a second implementation of the selected equations in python-flint,
    written from the formulas of M112's PROOF.md Sec. 1-2 (not from verify.py's Singular program), gives exactly
    the 29 polynomials of raw29.json (M = 6, every unknown kept, 32 s) and the 47 of raw_m7.json (M = 7, with the
-   unknowns of level > 7 set to 0; the complete run is cluster request EXPORTER2). So the systems the
+   unknowns of level > 7 set to 0 on the workstation; with every unknown kept on the cluster: EXPORTER2, 392 s,
+   `47 of 47 .. (ALL)`, `rounds/R13/cluster_out/M120_EXPORTER2/`). So the systems the
    certificates use have two independent programs from the recursion on (exact comparison of polynomials). Not
    done: a derivation from the statement's definitions (T and D directly); the recursion (2)-(5) is M112's,
    reviewed there.
@@ -106,9 +107,13 @@ All commands and the meaning of every ending: `cluster/README.md`. Logs arrive i
 | **UNIVCERT7 (30978786, after UNIVPURE7)** | `univcert_auto.py`: picks the monomial target from UNIVPURE7's logs, builds the certificate, checks it | **`CERTIFICATE OK` = part (b) proved**: nr2 = 0 on J_17(h0, g0, 0) for all g0 != 0 (h0 != 0 if the monomial has a power of b; h0 = 0 is item 1). `no monomial target` = look at UNIVPURE7B |
 | UNIVPURE7B (30979417) | the same probe at degree 20 (20-30 h) | whether the universal stage-17 degree is 20 |
 | **UNIVCERT7B (30980546, after UNIVPURE7B)** | the certificate at degree 20 (dense block about 200 GB; may need most of 48 h) | **`CERTIFICATE OK` = part (b) proved** (as above) |
-| UNIVPURE8 (30978787) | mod p: the stage-19 system (cutoff M = 8) on the line b = g (degrees 16-18) and universal (17, 18) | plan B: whether one more stage lowers the universal degree (M = 7 did that for lines); a positive universal answer makes `maccert.py univ D .. --raw raw_m8.json` the job |
-| EXPORTER2 (30980545) | second implementation of the stage-17 equations with every unknown kept | completes item 5 for raw_m7.json (`47 of 47 .. (ALL)`) |
-| UNIVPURE (30964529), UNIVPURE2 (30968180), LINEPURE (30965684) | mod p: stage-15 universal ideal (degrees 18-21) and stage-15 lines (19-21) | only the price of the stage-15 route; expected `dimension 0` for the universal ones. Superseded by the stage-17 route; may be cancelled |
+| UNIVPURE8 (30978787) | mod p: the stage-19 system (cutoff M = 8) on the line b = g (degrees 16-18) and universal (17, 18). Partial at 19:33: on b = g nothing at 16, 17 and the same 14 forms at 18 as at stage 17; universal 17: `dimension 0`; universal 18 running | plan B: whether one more stage lowers the universal degree (M = 7 did that for lines); a positive universal answer makes `maccert.py univ D .. --raw raw_m8.json` the job |
+| EXPORTER2 (30980545) | FINISHED 15:12: second implementation of the stage-17 equations with every unknown kept | `47 of 47 .. (ALL)`: item 5 is complete for raw_m7.json |
+| LINEPURE (30965684) | FINISHED 16:34 (mod p): stage-15 lines b = g, b = -g/4 at degrees 19-21 | K_D = s^4 times all forms of degree D - 6 in (kappa, s): the stage-15 line degree is 19 (dim I_19 per parity 56876/57078). Only the price of the stage-15 route |
+| UNIVPURE (30964529), UNIVPURE2 (30968180) | mod p: stage-15 universal ideal, degrees 18-21 | superseded by the stage-17 route; degree 18 is forced to `dimension 0` by the lines; may be cancelled |
+
+State of this table: 19:50, after the orchestrator's message of 19:35; the estimate of what is in reach is the
+report at the top of `NOTES.md`.
 
 H0CERT (30963876) was cancelled: item 1 was computed on the workstation.
 If UNIVCERT7 or UNIVCERT7B ends with `CERTIFICATE OK`: write `PROOF_B.md` on the model of `PROOF_A.md` (system

@@ -1,8 +1,62 @@
-STATUS 15:10 | now: (time limit extended to 21:00; the workstation is suspended for about 4 h from 15:10) part (b) runs on the cluster: UNIVPURE7 -> UNIVCERT7, UNIVPURE7B -> UNIVCERT7B, UNIVPURE8, EXPORTER2 | since last: line b = -g/4 at stage 17 has the same 14 monomials at degree 18 (mod p); its certificate and the chain for the special line b = g/8 were running here and will probably be cut by the suspension (rerun: swarm/M120/lane/linechain.sh NAME EXPR) | next (after the suspension): read the cluster logs; rerun the line chains (special lines b = g/8, g/4, -g/2); PROOF_B if a universal certificate verifies
+STATUS 19:48 | now: continued by a fresh agent after the reboot; report to the orchestrator written (below); nothing runs on the workstation; waiting for the user's decision on the time limit | since last: EXPORTER2 47 of 47 (ALL); LINEPURE: stage-15 lines have the target at degree 19; UNIVPURE8: stage 19 = stage 17 on b = g at degree 18, universal degree 17 empty; no universal run at degree >= 18 has finished | next: by the decision: (i) line probes, pivot search inside dixon_abcd.c, the cut line certificates; else PAUSED on UNIVPURE7, UNIVCERT7, UNIVPURE7B, UNIVCERT7B, UNIVPURE8
 
 # M120 notes
 
 (started 2026-11-29 07:20; limit 17:20; the first agent was stopped at 10:05, this one continued at 10:08)
+(third agent from 19:35, after the reboot; limit 21:00 unless the user extends it)
+
+## Report to the orchestrator, 19:45 (the user decides on the time limit from it)
+
+No run was started for it; nothing of M120 runs on the workstation.
+
+**1. State.** Exact (cofactor certificates over Z, each checked by `maccert.py` and the independent `certcheck.py`;
+relative to the exporter's equations; no referee yet):
+- Part (a): h0 = 0, every g0 != 0 (complex too): nr2 = 0 on J_15(0, g0, 0), no exceptional set (`PROOF_A.md`).
+- One generic line at stage 17, g0 = -2 h0: nr2 = 0 on J_17 for every h0 != 0.
+- Part (c), partly: EXPORTER2 finished: the second implementation reproduces all 29 stage-15 and all 47 stage-17
+  equations with every unknown kept. Still relative to M112's recursion (no derivation from T and D).
+
+Part (b) is open. Mod p, one prime (CLAIM):
+- Lines at stage 17: the target appears at degree 18 on b = 0, b = g, b = -g/4 (nothing at 17 on the first two).
+  Stage 15 needs degree 19 on the two generic lines (LINEPURE, new). Stage 19 changes nothing on b = g (UNIVPURE8,
+  new: nothing at 16, 17; the same 14 forms at 18). Any rational line is a workstation certificate of 20-45 min.
+- A universal form phi(kappa, b, g) restricts to each line. If the two tested lines are generic: no universal form
+  below degree 18 at stages 17 and 19 (UNIVPURE8's `dimension 0` at universal degree 17 was forced: no news), none
+  below 19 at stage 15, and every universal form lies in (b, g)^3 (best case kappa^13 g^3 r2).
+- All of (b) is one universal certificate at a degree D >= 18 that is still unknown: no universal Singular run at
+  degree >= 18 has finished after 4.5-7 h.
+
+Pending, and what each decides now:
+- UNIVPURE7 (stage 17, D = 18, 19) -> UNIVCERT7: the main pair. A monomial in K_18 or K_19, then `CERTIFICATE OK`
+  (dense block 30-40 GB at 18, about 100 GB at 19, my estimates) = part (b) proved at stage 17. My guess for the
+  probes' end: D = 18 tonight, D = 19 tomorrow afternoon or evening.
+- UNIVPURE7B (D = 20) -> UNIVCERT7B: the same at 20. At about 3 times per degree the Singular run may not fit its
+  48 h; the certificate (about 235 GB dense, LU 10 h, lifting about a day) is near the limit too.
+- UNIVPURE8 (stage 19, universal D = 18, since 17:49): can only add forms to UNIVPURE7's K_18. Low odds of news.
+- UNIVPURE, UNIVPURE2 (stage 15, universal 18-21): superseded (D = 18 forced to 0); I have no use for their answers.
+
+**2. In reach.** Part (b), my odds for the first universal degree at stage 17: 18: 20 %; 19: 15 %; 20: 20 %; 21 or
+more: 45 % (for a gap: universal slices r2 = 3 kappa^2 are empty up to 17; on lines they collapse 2 below the target).
+- 18 or 19: (b) is proved by jobs already queued, in 1-2 days, plus about 1 h of lane work (`PROOF_B.md`; choosing
+  forms if K has no monomial; real exceptional lines, if any, are line certificates). 90 % that it then verifies.
+- 20: needs item b below; 3-4 days; 60 %. 21 or more: out of reach as built; (b) stays at "any rational line".
+- Overall 35-40 % that (b) is exact on the whole plane within 3 days by this route.
+
+(i): the same method applies with a = -2 s0 kept (target: a monomial kappa^x a^y g^z in the ideal). Unpriced: no
+equation with a != 0 is generated yet. As 1 itself lies in the ideal I expect a lower degree than for r2 (15-17 on
+lines, by the slices; M112's point certificate for (i) is half the size of its (ii-a) one). Exact certificates on
+lines through the origin of (s0, h0, g0): 70 %, the same evening. All of g0 s0 != 0 needs a universal certificate
+with one more parameter: 20-25 %, days; it has the same unknown gap between line and universal degree, so
+UNIVPURE7's answer is the best predictor.
+
+**With a longer limit** I would ask for 5 h of work (to about 01:30), then pause until UNIVPURE7 reports:
+ a. (2 h) (i): system with a symbolic, grading check, line probes mod p, first exact line certificates, and the
+    universal probe as a cluster request.
+ b. (2-3 h) `dixon_abcd.c` finds its pivot columns itself (elimination mod p with column skipping, checkpoints), so
+    that universal probes and certificates at D = 19, 20 no longer wait for Singular's basis; cluster requests.
+ c. background, 6 GB: the certificates cut by the suspension (lines b = -g/4, g/8, g/4, -g/2), 45 min each.
+Without an extension nothing is lost: the lane is PAUSED on UNIVPURE7, UNIVCERT7, UNIVPURE7B, UNIVCERT7B, UNIVPURE8
+and needs about 1 h when UNIVCERT7 or UNIVCERT7B ends.
 
 ## RESUME HERE
 
@@ -21,8 +75,11 @@ every real (h0, g0) with h0 != 0, g0 != 0. Pending on the cluster (all mod p pro
 - **UNIVPURE7B** (30979417) -> **UNIVCERT7B** (30980546, after it; 760 GB): the same pair at degree 20. The
   workstation says the universal stage-17 slices are empty up to degree 17 (on b = g they collapse at 16, two below
   the raw degree 18), so degree 20 is the likely one. `CERTIFICATE OK` in UNIVCERT7B's log = part (b) done.
-- **UNIVPURE8** (30978787): plan B, the stage-19 system (M = 8) on b = g and universal.
-- **EXPORTER2** (30980545): `exporter2.py 7` with every unknown kept; expected `47 of 47 .. (ALL)`.
+- **UNIVPURE8** (30978787): plan B, the stage-19 system (M = 8) on b = g and universal. Partial at 19:33: line
+  b = g: nothing at 16, 17, the same 14 forms at 18 as at stage 17; universal degree 17: `dimension 0`; universal
+  degree 18 running since 17:49.
+- **EXPORTER2** (30980545): FINISHED: `47 of 47 selected equations are identical to those of raw_m7.json (ALL)`
+  (392 s, 9.8 GB; `rounds/R13/cluster_out/M120_EXPORTER2/`).
 - The table in `result.md` ("Unfinished runs and pending requests") says what each answer decides.
 - Workstation runs cut by the suspension of 15:10 (restart if wanted): `lane/linechain.sh g8 g/8`,
   `linechain.sh g4 g/4`, `linechain.sh mg2 -g/2` (stage-17 certificates on the special lines 16 h0 + g0 = 0,
@@ -33,7 +90,11 @@ every real (h0, g0) with h0 != 0, g0 != 0. Pending on the cluster (all mod p pro
   the workstation's limit).
 - **UNIVPURE** (30964529), **UNIVPURE2** (30968180): universal stage-15 ideal, degrees 18-19 and 20-21; expected
   `dimension 0` (the stage-15 universal slices are empty up to degree 18).
-- **LINEPURE** (30965684): stage-15 lines b = g and b = -g/4, degrees 19, 20, 21 (now of minor interest).
+- **LINEPURE** (30965684): FINISHED: stage-15 lines b = g and b = -g/4: K_D = s^4 times all forms of degree D - 6
+  in (kappa, s) at D = 19, 20, 21 (14, 15, 16 monomials; dim I_19 per parity 56876/57078). So the stage-15 line
+  degree is 19 (`rounds/R13/cluster_out/M120_LINEPURE/`).
+- After the reboot (19:22) no workstation run of the lane is alive; `scratch/lane/line2/cert.log` stops inside the
+  LU, `scratch/lane/line_g8/` has only the generated system.
 
 What to do with the answers:
 1. **Some universal degree D has `K_D: dimension N > 0`.** Read the forms (`forms_D*.txt`, coefficients mod
