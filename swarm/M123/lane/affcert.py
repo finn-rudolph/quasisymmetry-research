@@ -158,15 +158,26 @@ def lean_finish(args, proc, wait_for, fin, fout, r, P, rows, row, gens, names, W
         except Exception:
             pass
         proc.wait()                                                     # the solver's memory is free from here on
-    # chunked reconstruction: pass 1 the common denominator, pass 2 the numerators
+    return lean_reconstruct(args, fin, fout, r, S, R, P, rows, row, gens, names, W, D, Tpoly, tdesc, divided, cpos)
+
+
+def lean_reconstruct(args, fin, fout, r, S, R, P, rows, row, gens, names, W, D, Tpoly, tdesc, divided, cpos):
+    """rational reconstruction from the digit file (S steps), the column check, the certificate."""
+    import math
+    sys.path.insert(0, str(M120))
+    import maccert
+    pw = P ** S
+    # chunked reconstruction: pass 1 the common denominator, pass 2 the numerators (products mod N in GMP: fmpz)
+    from flint import fmpz
     N = pw
+    Nf = fmpz(N)
     bound = math.isqrt(N // 2)
     half = N // 2
     den = 1
     CH = 2000
     for c0 in range(0, r, CH):
         for y in column_ints(fout, r, S, range(c0, min(r, c0 + CH)), P):
-            z = (y * den) % N
+            z = int(fmpz(y) * den % Nf) if den != 1 else y % N
             if z > half:
                 z -= N
             if abs(z) <= bound:
@@ -178,9 +189,10 @@ def lean_finish(args, proc, wait_for, fin, fout, r, P, rows, row, gens, names, W
             if den > bound:
                 say('RESULT: no certificate (denominator above the bound; more lifting steps needed)'); return 3
     nums = []
+    denf = fmpz(den)
     for c0 in range(0, r, CH):
         for y in column_ints(fout, r, S, range(c0, min(r, c0 + CH)), P):
-            z = (y * den) % N
+            z = int(fmpz(y) * denf % Nf)
             if z > half:
                 z -= N
             if abs(z) > bound:
@@ -247,6 +259,8 @@ def main():
     ap.add_argument('--solve', action='store_true'); ap.add_argument('--batch', type=int, default=200)
     ap.add_argument('--s32', action='store_true', help='32-bit dense block in the probe (ABCD_S32=1)')
     ap.add_argument('--force-wide', action='store_true', help='use lane/dixon_wide.c for the solve (tests)')
+    ap.add_argument('--finish', action='store_true', help='no probe, no lifting: reconstruct from the digit file '
+                    'OUT.work/abcd.out left by an interrupted --lean run (same arguments), check, write')
     ap.add_argument('--lean', action='store_true', help='memory-lean lifting bookkeeping: digits stay on disk, the '
                     'solver stops before the full reconstruction, the exact check accumulates column by column')
     ap.add_argument('--tvar', default=None, help='targets t^0..t^K in this variable (a family parameter) instead of 1')
@@ -291,6 +305,17 @@ def main():
         j, mu = rows[i]
         return [(cpos[tuple(a + b for a, b in zip(m, mu))], c) for m, c in gens[j]]
     work = Path(args.out + '.work'); work.mkdir(parents=True, exist_ok=True)
+    if args.finish:                                                # resume after an interrupted lean run
+        fout = work / 'abcd.out'
+        with open(fout, 'rb') as fh:
+            hd = array.array('q'); hd.fromfile(fh, 2)
+            r_ = hd[0]
+            R = array.array('q'); R.fromfile(fh, r_); R = list(R)
+        S = (fout.stat().st_size - 16 - 8 * r_) // (4 * r_)
+        Tpoly = {(0,) * n: 1}
+        say(f'finish: {r_} unknowns, {S} lifting steps on disk; target 1')
+        return lean_reconstruct(args, work / 'abcd.in', fout, r_, S, R, P, rows, row, gens, names, W, D, Tpoly, '1',
+                                divided, cpos)
     exe = work / 'dixon_abcd'
     subprocess.run(['cc', '-O3', '-march=native', '-fopenmp', str(M120 / 'dixon_abcd.c'), '-o', str(exe)], check=True)
     # 2. probe
