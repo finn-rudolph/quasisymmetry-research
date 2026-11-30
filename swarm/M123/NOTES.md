@@ -1,4 +1,4 @@
-STATUS 03:20 | now: exact certificate for M112's ray (restarted with faster digit assembly; entries > 90 kbit) | since last: FAMILIES on the cluster (4 jobs); cost model: rays cheap (D 22), g/s-lines moderate, general lines need D >= 40 in weights (4,3,2,2,1|1) but half weight for t (8,6,4,4,2|1) cuts their excess by ~2.7x | next: certcheck on the ray, probes of (1,g,1) in both weightings, another ray in D_ell, cluster request LINES
+STATUS 04:08 | now: cluster request LINES (coordinate and general lines), then more exact rays | since last: EXACT: stage 10 on the whole ray t(-1,2,-1/2) (M112's point), certificate checked by two programs (DEN 109375 bits, 410 MB, 30 min); exact points (3,-7,2), (-1,2,-1/2); mod p: (1,g,1) has g^6 at D'=48 and (1,-2,s) has s^5 at D'=46 (half weight for the line parameter); wide-coefficient Dixon (lane/dixon_wide.c) | next: LINES on the cluster; rays (3,-7,2), (1,1,1), (1,-2,3/2), (1,1,3/4)
 
 # M123 notes
 
@@ -49,6 +49,42 @@ STATUS 03:20 | now: exact certificate for M112's ray (restarted with faster digi
    - With eps of weight 1 the generators keep M119's generic weighted degrees 7..12: the family costs 4 degrees
      over M119's point certificate (D = 18).
    - Singular std+lift mod 32003 on the same system: no answer in 1100 s (1 GB). msolve: [1] in 1.4 s.
+
+6. **Point certificate at (-1, 2, -1/2)** (exact, both checkers): pipeline test, D = 18, DEN 12772 bits, 1395 rows,
+   19 s (`scratch/lane/cert/pt112test_D18.cert`, sha256 464847fd...).
+7. **M119's numerators carry monomial factors** (exact, from the residual file): numerators 1, 2, 3, 6, 7, 8 are
+   divisible by gs, hs, hgs, gs, hs, hgs; the true Laurent shifts are (-3,-2,-1), (-2,-1,0), (-4,-3,-1), (-3,-2,-1),
+   (-5,-4,-2), (-5,-3,-2), (-4,-2,-1), (-6,-4,-2), (-5,-3,-2), (-7,-5,-3). Units off the guards, so dividing them
+   out is free (affcert --divide-guards); it lowers the parameter degrees on lines and spurious guard structure.
+8. **Coordinate lines are dearer than rays** (mod 2^31-1, `scratch/lane/probes_*.txt`): (1, g, 1), targets g^k
+   (k <= 16), weights (4,3,2,2,1|1): nothing at D = 24, 25 (raw) and D = 24, 25, 26 (divided; cokernel 4682, 4316,
+   3745, shrinking); half weight for g (8,6,4,4,2|1) D' = 46 raw: nothing. Extrapolation: D about 29-31, 80-130k
+   rows: cluster scale. General lines: generator excess up to 16 (weights 1) or 6 (half weight) over M119's
+   degrees: D' >= 56, beyond reach with this method (matrices of 10^5-10^6).
+
+9. **EXACT: (AX)(i) at stage 10 on the whole ray t (-1, 2, -1/2), t != 0 (M112's point), complex jets included.**
+   Certificate DEN = sum NUM * m * P^_j(w; (-1,2,-1/2), eps) over Z (1 = DEN/DEN on the eps-line; P^ the
+   quasi-homogeneous numerators), Macaulay degree 22 in weights (4,3,2,2,1|eps 1), 14961 rows used, DEN 109375 bits,
+   numerators up to 109460 bits, 410 MB (hex), 30 min on 8 cores (probe 76 s, lifting 7200 steps of p = 2^31-1).
+   Checked by affcert.py (python-flint) and certcheck.py (standard library, own parser, generators recomputed from
+   the residual file). Evidence `lane/evidence/ray112_D22.txt`; the certificate `scratch/lane/cert/ray112_D22.cert`,
+   sha256 54cbd95795075544252c934839a993b22e795331553d01caa06e7b52b07b293c. Regenerate:
+   `bash swarm/M123/lane/run_family.sh ray112 22 "e (-1) 2 (-1)/2 e" --weights 4,3,2,2,1,1 --solve --s32 --batch 400`.
+   Why it proves the ray: if w' were a common zero of the numerators at tQ (t != 0), then w = t^(-nu) w' is a common
+   zero of P^_j(.; Q, 1/t^2) (quasi-homogeneity), and the identity gives DEN = 0. Relative to M119's presentation
+   (residuals necessary where h g s != 0: M119 REVIEW verdicts 1, 4).
+10. **EXACT points** (both checkers): J_10(3, -7, 2) = {} (M60's four lines meet there; DEN 19805 bits, wide solver;
+    `lane/evidence/ptM60_D18.txt`); J_10(-1, 2, -1/2) = {} (DEN 12772 bits; `pt112test_D18.txt`).
+11. **Lines, mod 2^31-1, with the line parameter at half weight (8,6,4,4,2|t 1) and the guard factors divided out:**
+    - (1, g, 1): at D' = 48 the lowest d(g) in the row span is g^6 (and g^6..g^24 all lie in it); rank 39360 of
+      47151 rows; nothing at D' = 46 (raw). `lane/evidence/probe_1g1div_w864421_D48.txt`.
+    - (1, -2, s): at D' = 46 the lowest d(s) is s^5; rank 31361 of 36421 rows. `probe_1m2sdiv_w864421_D46.txt`.
+    - So the price rule observed: D' = 2 * 22 + (max excess of the generators in half units): 44 + 4 = 48 for the
+      g-line, 44 + 3 = 47 >= 46 for the s-line (one less than the rule).
+    - The exact solves need 4-6 GB of dense LU: cluster (LINES).
+12. **Wide coefficients**: on lines with base point (3, ., .) the generators' integers reach 80-127 bits; M120's
+    dixon_abcd.c takes < 2^78. `lane/dixon_wide.c` (a copy with two-limb entries and a 256-bit residual) handles
+    < 2^127; tested on the point (3,-7,2) (item 10). affcert.py picks it automatically; its probe now feeds residues.
 
 ## Tools (lane/)
 - `grading.py` (the hidden grading), `curve_matrix.py` (degree-18 matrix along a curve (P + tQ, E(t)), with .deg),

@@ -1,0 +1,25 @@
+# M123 certificate run pt112test_D18 (scratch/lane/cert/pt112test_D18.cert is not in git; regenerate with the command in NOTES.md)
+## affcert.py log
+[      2 s] variables ['A', 'B', 'C', 'Y', 'Z', 'e'], weights (4, 3, 2, 2, 1, 1), D = 18: 4851 rows, 6565 columns; generator degrees [7, 6, 9, 8, 10, 9, 8, 11, 10, 12]
+[      5 s] probe: 1781 triangular pivot rows; dense block 3070 x 4784 = 0.05 GB
+[      7 s] RESULT probe D = 18: rank 4571 (triangular 1781) of 4851 rows; the row space meets the span of the 1 targets in dimension 1; target monomials in the row span mod p: 1
+[      7 s] solving for the target 1
+[      9 s] solve: 4571 pivot columns, 1781 triangular pivot rows, dense part 2790
+[     10 s]   READY
+[     12 s]   BATCH total=200 time 3
+[     12 s] lifting: 200 steps (6200 bits), reconstruction not yet
+[     13 s]   BATCH total=400 time 4
+[     14 s] lifting: 400 steps (12400 bits), reconstruction not yet
+[     15 s]   BATCH total=600 time 6
+[     15 s] lifting: 600 steps (18600 bits), reconstruction not yet
+[     17 s]   BATCH total=800 time 8
+[     17 s] lifting: 800 steps (24800 bits), reconstruction not yet
+[     18 s]   BATCH total=1000 time 9
+[     19 s] lifting: 1000 steps (31000 bits), reconstruction found
+[     19 s] EXACT CHECK (python-flint fmpz_mpoly): sum NUM_i m_i F_j_i == DEN * (1): True; 1395 rows used; DEN 12772 bits, numerators up to 12789 bits
+[     19 s] RESULT: CERTIFICATE VERIFIED; written to swarm/M123/scratch/lane/cert/pt112test_D18.cert (4.5 MB)
+## certcheck.py
+CERTIFICATE OK: sum NUM * m * F_j = DEN * (1*(0, 0, 0, 0, 0, 0)) over Z with 1395 rows; DEN has 12772 bits; generators recomputed from the residual file (sha256 f75c7748523b1cda...); family: params e; h = (-1); g = 2; s = (-1)/2; eps = 1; guards none
+## sha256
+464847fd96878da7a02df108531c8c500dbce8328a59644758120715d5b984f1  swarm/M123/scratch/lane/cert/pt112test_D18.cert
+## size 4514072 bytes

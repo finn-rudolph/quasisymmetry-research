@@ -15,6 +15,7 @@ usage: python3 swarm/M123/lane/certcheck.py CERT RESIDUALS
 import hashlib
 import re
 import sys
+sys.set_int_max_str_digits(0)
 from fractions import Fraction
 from math import lcm
 
@@ -155,10 +156,11 @@ def main():
     hdr = lines[0] + ' ' + lines[1]
     mv = re.search(r'variables ([\w,]+);', lines[0])
     names = mv.group(1).split(',')
-    fam = re.search(r'params ([\w,]+); h = (.*); g = (.*); s = (.*); eps = (.*); guards (.*)$', lines[1])
+    fam = re.search(r'params ([\w,]+); h = (.*); g = (.*); s = (.*); eps = (.*); guards (.*?)(?:; divided (.*))?$', lines[1])
     params = fam.group(1).split(',')
     hgse = [fam.group(k) for k in (2, 3, 4, 5)]
     guards = [] if fam.group(6) == 'none' else fam.group(6).split(',')
+    dguards = [] if fam.group(7) in (None, 'none') else fam.group(7).split(',')
     n = len(names)
     if tuple(names[:5]) != JETS or names[5:5 + len(params)] != params or \
             names[5 + len(params):] != [f'u{k}' for k in range(len(guards))]:
@@ -201,25 +203,42 @@ def main():
         for tok in lines[i + 1 + k].split():
             c, _, m = tok.partition(':')
             g[tuple(int(x) for x in m.split(','))] = int(c)
-        f = expected[k]
-        if set(g) != set(f):
-            fail(f'generator {k}: monomials differ from the recomputed one')
-        ratios = {Fraction(g[m]) / f[m] for m in f}
-        if len(ratios) != 1 or next(iter(ratios)) <= 0:
-            fail(f'generator {k} is not a positive multiple of the recomputed one')
         gens.append(g)
     i += 1 + ng
-    T = (0,) * n
-    if lines[i].startswith('TARGET '):
-        T = tuple(int(x) for x in lines[i].split()[1].split(','))
+    powers = [[0] * len(dguards) for _ in range(ng)]
+    if lines[i].startswith('DIVIDED '):
+        for k, part in enumerate(lines[i].split()[1].split(';')):
+            powers[k] = [int(x) for x in part.split(',')]
         i += 1
-    den = int(lines[i].split()[1])
+    dpolys = [parse_expr(x, names) for x in dguards]
+    for k in range(ng):
+        g = {m: Fraction(c) for m, c in gens[k].items()}
+        if k < len(expected) - len(guards):                 # a residual: (listed) * prod guard^power = c * recomputed
+            for dp, e in zip(dpolys, powers[k]):
+                g = pmul(g, ppow(dp, e, one))
+        f = expected[k]
+        if set(g) != set(f):
+            fail(f'generator {k}: monomials differ from the recomputed one (times the guard powers {powers[k]})')
+        ratios = {g[m] / f[m] for m in f}
+        if len(ratios) != 1 or next(iter(ratios)) <= 0:
+            fail(f'generator {k} is not a positive multiple of the recomputed one')
+    T = {(0,) * n: 1}                                   # the target polynomial (default: the constant 1)
+    if lines[i].startswith('TARGET '):
+        T = {}
+        for tok in lines[i].split()[1:]:
+            if ':' in tok:
+                c, _, m = tok.partition(':')
+                T[tuple(int(x) for x in m.split(','))] = int(c)
+            else:
+                T[tuple(int(x) for x in tok.split(','))] = 1
+        i += 1
+    den = int(lines[i].split()[1], 0)
     nrows = int(lines[i + 1].split()[1])
     # 3. the identity, in integers
     acc = {}
     for ln in lines[i + 2:i + 2 + nrows]:
         j, mu, num = ln.split()
-        j, num = int(j), int(num)
+        j, num = int(j), int(num, 0)
         mu = tuple(int(x) for x in mu.split(','))
         for m, c in gens[j].items():
             key = tuple(a + b for a, b in zip(m, mu))
@@ -228,10 +247,12 @@ def main():
                 acc[key] = v
             else:
                 acc.pop(key, None)
-    if den == 0 or acc != {T: den}:
-        bad = sum(1 for m, c in acc.items() if m != T)
-        fail(f'the identity does not hold ({bad} other monomials non-zero; at the target {acc.get(T)})')
-    print(f'CERTIFICATE OK: sum NUM * m * F_j = DEN * {T} over Z with {nrows} rows; DEN has {den.bit_length()} bits; '
+    want = {m: den * c for m, c in T.items() if c}
+    if den == 0 or not want or acc != want:
+        bad = sum(1 for m in set(acc) | set(want) if acc.get(m) != want.get(m))
+        fail(f'the identity does not hold ({bad} monomials differ)')
+    tdesc = ' + '.join(f'{c}*{m}' for m, c in sorted(T.items()))
+    print(f'CERTIFICATE OK: sum NUM * m * F_j = DEN * ({tdesc}) over Z with {nrows} rows; DEN has {den.bit_length()} bits; '
           f'generators recomputed from the residual file (sha256 {PINNED[:16]}...); family: {hdr[hdr.find("params"):]}')
     return 0
 

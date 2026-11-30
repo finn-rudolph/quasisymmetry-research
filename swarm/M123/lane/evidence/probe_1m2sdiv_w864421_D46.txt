@@ -1,0 +1,7 @@
+[      2 s] divided by the guards t: powers [[0], [1], [1], [1], [0], [0], [1], [1], [1], [0]]
+[      2 s] variables ['A', 'B', 'C', 'Y', 'Z', 't'], weights (8, 6, 4, 4, 2, 1), D = 46: 36421 rows, 36352 columns; generator degrees [15, 12, 19, 17, 22, 20, 17, 24, 22, 27]
+[     51 s] probe: 12599 triangular pivot rows; dense block 23822 x 23753 = 2.11 GB
+[    412 s] RESULT probe D = 46: rank 31361 (triangular 12599) of 36421 rows; the row space meets the span of the 25 targets in dimension 17; target monomials in the row span mod p: t^21, t^20, t^19, t^18, t^17, t^16, t^15, t^14, t^13, t^12, t^11, t^10, t^9, t^8, t^7, t^6, t^5
+[    412 s] RESULT probe D = 46: lowest-degree d(t) in the row span: degree 5, mod p factors (t - 0)^5
+[    412 s] RESULT probe D = 46: d(t) is a guard product mod p: target (t)^5
+[    412 s] the target polynomial (t)^5 lies in the row span mod p

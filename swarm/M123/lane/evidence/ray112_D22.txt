@@ -1,0 +1,51 @@
+# M123 certificate run ray112_D22 (scratch/lane/cert/ray112_D22.cert is not in git; regenerate with the command in NOTES.md)
+## affcert.py log
+[      2 s] variables ['A', 'B', 'C', 'Y', 'Z', 'e'], weights (4, 3, 2, 2, 1, 1), D = 22: 18513 rows, 16303 columns; generator degrees [7, 6, 9, 8, 10, 9, 8, 11, 10, 12]
+[     13 s] probe: 5711 triangular pivot rows; dense block 12802 x 10592 = 0.51 GB
+[     76 s] RESULT probe D = 22: rank 15311 (triangular 5711) of 18513 rows; the row space meets the span of the 1 targets in dimension 1; target monomials in the row span mod p: 1
+[     76 s] solving for the target 1
+[     88 s] solve: 15311 pivot columns, 5711 triangular pivot rows, dense part 9600
+[    157 s]   READY
+[    218 s]   BATCH total=400 time 130
+[    225 s] lifting: 400 steps (12400 bits), reconstruction not yet
+[    301 s]   BATCH total=800 time 213
+[    312 s] lifting: 800 steps (24800 bits), reconstruction not yet
+[    378 s]   BATCH total=1200 time 290
+[    386 s] lifting: 1200 steps (37200 bits), reconstruction not yet
+[    441 s]   BATCH total=1600 time 353
+[    449 s] lifting: 1600 steps (49600 bits), reconstruction not yet
+[    536 s]   BATCH total=2000 time 448
+[    548 s] lifting: 2000 steps (62000 bits), reconstruction not yet
+[    633 s]   BATCH total=2400 time 545
+[    645 s] lifting: 2400 steps (74400 bits), reconstruction not yet
+[    717 s]   BATCH total=2800 time 629
+[    727 s] lifting: 2800 steps (86800 bits), reconstruction not yet
+[    788 s]   BATCH total=3200 time 700
+[    796 s] lifting: 3200 steps (99200 bits), reconstruction not yet
+[    843 s]   BATCH total=3600 time 755
+[    851 s] lifting: 3600 steps (111600 bits), reconstruction not yet
+[    915 s]   BATCH total=4000 time 827
+[    927 s] lifting: 4000 steps (124000 bits), reconstruction not yet
+[   1000 s]   BATCH total=4400 time 912
+[   1014 s] lifting: 4400 steps (136400 bits), reconstruction not yet
+[   1094 s]   BATCH total=4800 time 1006
+[   1107 s] lifting: 4800 steps (148800 bits), reconstruction not yet
+[   1192 s]   BATCH total=5200 time 1104
+[   1209 s] lifting: 5200 steps (161200 bits), reconstruction not yet
+[   1295 s]   BATCH total=5600 time 1207
+[   1310 s] lifting: 5600 steps (173600 bits), reconstruction not yet
+[   1376 s]   BATCH total=6000 time 1288
+[   1389 s] lifting: 6000 steps (186000 bits), reconstruction not yet
+[   1448 s]   BATCH total=6400 time 1360
+[   1460 s] lifting: 6400 steps (198400 bits), reconstruction not yet
+[   1515 s]   BATCH total=6800 time 1427
+[   1528 s] lifting: 6800 steps (210800 bits), reconstruction not yet
+[   1623 s]   BATCH total=7200 time 1535
+[   1794 s] lifting: 7200 steps (223200 bits), reconstruction found
+[   1808 s] EXACT CHECK (python-flint fmpz_mpoly): sum NUM_i m_i F_j_i == DEN * (1): True; 14961 rows used; DEN 109375 bits, numerators up to 109460 bits
+[   1811 s] RESULT: CERTIFICATE VERIFIED; written to swarm/M123/scratch/lane/cert/ray112_D22.cert (409.6 MB)
+## certcheck.py
+CERTIFICATE OK: sum NUM * m * F_j = DEN * (1*(0, 0, 0, 0, 0, 0)) over Z with 14961 rows; DEN has 109375 bits; generators recomputed from the residual file (sha256 f75c7748523b1cda...); family: params e; h = (-1); g = 2; s = (-1)/2; eps = e; guards none
+## sha256
+54cbd95795075544252c934839a993b22e795331553d01caa06e7b52b07b293c  swarm/M123/scratch/lane/cert/ray112_D22.cert
+## size 409601326 bytes

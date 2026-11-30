@@ -1,0 +1,30 @@
+# M123 certificate run ptM60_D18 (scratch/lane/cert/ptM60_D18.cert is not in git; regenerate with the command in NOTES.md)
+## affcert.py log
+[      2 s] variables ['A', 'B', 'C', 'Y', 'Z', 'e'], weights (4, 3, 2, 2, 1, 1), D = 18: 4851 rows, 6565 columns; generator degrees [7, 6, 9, 8, 10, 9, 8, 11, 10, 12]
+[      6 s] probe: 1781 triangular pivot rows; dense block 3070 x 4784 = 0.05 GB
+[      8 s] RESULT probe D = 18: rank 4571 (triangular 1781) of 4851 rows; the row space meets the span of the 1 targets in dimension 1; target monomials in the row span mod p: 1
+[      8 s] solving for the target 1
+[     10 s] coefficients of 78 bits or more: the wide solver lane/dixon_wide.c
+[     12 s] solve: 4571 pivot columns, 1781 triangular pivot rows, dense part 2790
+[     13 s]   READY
+[     15 s]   BATCH total=200 time 3
+[     15 s] lifting: 200 steps (6200 bits), reconstruction not yet
+[     17 s]   BATCH total=400 time 5
+[     17 s] lifting: 400 steps (12400 bits), reconstruction not yet
+[     19 s]   BATCH total=600 time 7
+[     19 s] lifting: 600 steps (18600 bits), reconstruction not yet
+[     21 s]   BATCH total=800 time 9
+[     21 s] lifting: 800 steps (24800 bits), reconstruction not yet
+[     23 s]   BATCH total=1000 time 11
+[     23 s] lifting: 1000 steps (31000 bits), reconstruction not yet
+[     25 s]   BATCH total=1200 time 13
+[     25 s] lifting: 1200 steps (37200 bits), reconstruction not yet
+[     27 s]   BATCH total=1400 time 15
+[     29 s] lifting: 1400 steps (43400 bits), reconstruction found
+[     29 s] EXACT CHECK (python-flint fmpz_mpoly): sum NUM_i m_i F_j_i == DEN * (1): True; 1396 rows used; DEN 19805 bits, numerators up to 19797 bits
+[     30 s] RESULT: CERTIFICATE VERIFIED; written to swarm/M123/scratch/lane/cert/ptM60_D18.cert (7.0 MB)
+## certcheck.py
+CERTIFICATE OK: sum NUM * m * F_j = DEN * (1*(0, 0, 0, 0, 0, 0)) over Z with 1396 rows; DEN has 19805 bits; generators recomputed from the residual file (sha256 f75c7748523b1cda...); family: params e; h = 3; g = (-7); s = 2; eps = 1; guards none; divided none
+## sha256
+d5375dfa916ceca753a355651065a7f9e24c917477c579fdb41db89a5eea3ff6  swarm/M123/scratch/lane/cert/ptM60_D18.cert
+## size 6966426 bytes

@@ -57,3 +57,29 @@ Guard weight: g = 4 by the default rule (two or more symbolic parameters). No li
 lines of these families (general lines in (a, b, c)) already exceed the workstation's 4 GB (a general line of the
 chart eps = 1 ran out of 4 GB). If you prefer a check first: `python -m qslib.calibrate <input> --par a,b,c --linalg 44
 --print-cluster --lane M123 --cores 16 --mem 128 --hours 6`.
+
+## LINES
+
+Priority: high for `1g1` (closes M119's PARAMETER_LINE: stage 10 on the whole line (1, g0, 1), g0 != 0, exact) and
+`1m2s` (makes the graph's CLAIM fact [0ffe66e9] exact); medium for the other four coordinate lines of the graph
+([7773d0ac]: (3, 6, s0), (3, -12, s0); [1de2d8ff]: (3, g0, 2), (3, -7, s0)). Exact (a certificate checked by two
+programs in the job).
+
+What it does (`lane/auto_cert.sh`, `lane/affcert.py`, `lane/certcheck.py`): on the line, the ten stage-10 numerators
+are polynomials in the jets w = (A, B, C, Y, Z) and the line parameter t; the numerators' factors t (they carry
+monomial factors in h, g, s, NOTES item 7) are divided out, which is legitimate off the guard t = 0. For D = DMIN,
+DMIN+1, ..: the Macaulay matrix of all products m * F_j of weighted degree <= D (weights below) with the columns
+t^0..t^24 last; a probe mod p (M120's `dixon_abcd.c`, 32-bit dense block) decides whether some t^k lies in the row
+span. At the first such D: the exact certificate DEN * t^k = sum NUM * m * F_j over Z by Dixon lifting, checked by
+affcert.py (python-flint) and by certcheck.py (standard library only, recomputing the generators from the residual
+file). Hence J_10 is empty, complex jets included, at every point of the line with t != 0 (h0 g0 s0 != 0).
+
+Measured on the workstation (mod 2^31-1): the eps-line (a ray) needs D = 22 (weights 4,3,2,2,1 | 1): 18513 rows,
+certificate in about 30 min. On (1, g, 1) no t^k (k <= 16) at D = 24, 25, 26 (divided; cokernel 4682, 4316, 3745):
+expected D about 29-31, i.e. 80-130k rows, 60-100k columns.
+
+Command per line (TAG, family, weights; one job each):
+
+```bash
+mkdir -p ../out/M123/LINES/TAG && bash swarm/M123/lane/gen_residuals.sh ../out/M123/LINES/TAG/res && bash swarm/M123/lane/auto_cert.sh ../out/M123/LINES/TAG TAG DMIN DMAX ../out/M123/LINES/TAG/res/full_residuals.txt "FAMILY" --weights WEIGHTS --tvar t --tmax 24 --guard-target t --divide-guards t --threads 32 --batch 1000
+```

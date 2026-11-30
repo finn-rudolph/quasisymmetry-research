@@ -11,7 +11,9 @@ check. Steps 1-3 may fail but cannot produce a wrong certificate; step 4 is the 
   3. (--solve) the square system  y A[R, C] = e_1[C]  on the pivot columns C, by Dixon lifting (dixon_abcd.c), the
      rational solution by reconstruction.
   4. EXACT CHECK in integers (python-flint fmpz_mpoly), on all monomials: sum_i NUM_i * m_i * F_{j_i} == DEN * T,
-     T = 1, or with --tvar t --tmax K the lowest t^k (k <= K) that the probe finds in the row span.
+     T = 1, or with --tvar t --tmax K the lowest t^k (k <= K) that the probe finds in the row span, or with
+     --target-poly a given polynomial in t (cleared to integers), e.g. a product of guard factors. The probe also
+     prints the lowest-degree d(t) in the row span (targets t^0..t^K) and its factors mod p.
      The certificate file (text): header, the generators F_j (their sha256), then one line per used row:
      'j  exponents of m  NUM' ; DEN on its own line. lane/certcheck.py re-checks it independently.
 
@@ -36,6 +38,7 @@ from param_system import build, parse_poly  # noqa: E402
 
 M120 = HERE.parent.parent / 'M120' / 'lane'
 T0 = time.time()
+sys.set_int_max_str_digits(0)
 
 
 def say(msg):
@@ -60,6 +63,23 @@ def system(args):
     params = args.params.split(',')
     ctx, ps = build(args.residuals, params, args.h, args.g, args.s, args.eps)
     names = list(ctx.names())
+    divided = []
+    if args.divide_guards:                                         # F_j / (guard)^k: the same zeros off the guards
+        gl = [parse_poly(ctx, x) for x in args.divide_guards.split(',') if x]
+        new = []
+        for f in ps:
+            k = []
+            for g in gl:
+                e = 0
+                while True:
+                    q, r = divmod(f, g)
+                    if r != 0:
+                        break
+                    f, e = q, e + 1
+                k.append(e)
+            new.append(f)
+            divided.append(k)
+        ps = new
     polys = [{tuple(m): Fraction(int(c.p), int(c.q)) for m, c in zip(f.monoms(), f.coeffs())} for f in ps]
     guards = [x for x in (args.guards or '').split(',') if x]
     if guards:
@@ -79,7 +99,9 @@ def system(args):
     for f in polys:
         L = lcm(*(c.denominator for c in f.values()))
         gens.append(sorted(((m, int(c * L)) for m, c in f.items() if c), reverse=True))
-    return names, gens
+    if divided:
+        say(f'divided by the guards {args.divide_guards}: powers {divided}')
+    return names, gens, divided
 
 
 def main():
@@ -91,10 +113,18 @@ def main():
     ap.add_argument('--prime', type=int, default=2147483647); ap.add_argument('--threads', type=int, default=8)
     ap.add_argument('--solve', action='store_true'); ap.add_argument('--batch', type=int, default=200)
     ap.add_argument('--s32', action='store_true', help='32-bit dense block in the probe (ABCD_S32=1)')
+    ap.add_argument('--force-wide', action='store_true', help='use lane/dixon_wide.c for the solve (tests)')
     ap.add_argument('--tvar', default=None, help='targets t^0..t^K in this variable (a family parameter) instead of 1')
     ap.add_argument('--tmax', type=int, default=0, help='K for --tvar')
+    ap.add_argument('--target-poly', default=None, help='with --tvar and --solve: solve for this polynomial in tvar '
+                    '(e.g. a guard product) instead of the lowest monomial t^k in the row span')
+    ap.add_argument('--divide-guards', default=None, help='comma-separated guard polynomials (in the parameters): divide '
+                    'every generator by the largest power of each that divides it (legitimate off the guards)')
+    ap.add_argument('--guard-target', default=None, help='with --tvar: comma-separated guard polynomials of degree 1 in '
+                    'tvar; if the lowest-degree d(t) in the row span is, mod p, a product of their powers, the target is '
+                    'that product over Q')
     args = ap.parse_args()
-    names, gens = system(args)
+    names, gens, divided = system(args)
     n = len(names)
     W = tuple(int(x) for x in args.weights.split(',')) if args.weights else (1,) * n
     assert len(W) == n, (names, W)
@@ -136,10 +166,8 @@ def main():
         if lead is not None and lead not in piv:
             piv[lead] = i
         data.append(len(ent))
-        for cj, c in ent:
-            if abs(c) >> 78:
-                raise RuntimeError('a coefficient of 78 bits or more')
-            data.append(cj); data.append(c >> 32); data.append(c & 0xFFFFFFFF)
+        for cj, c in ent:                                          # the probe needs the residues only
+            data.append(cj); data.append(0); data.append(c % P)
     pl = sorted(piv.items())
     fin, fout = work / 'probe.in', work / 'probe.out'
     with open(fin, 'wb') as fh:
@@ -190,17 +218,95 @@ def main():
     say(f'RESULT probe D = {D}: rank {rank} (triangular {r1}) of {len(rows)} rows; the row space meets the span of '
         f'the {NT} targets in dimension {len(red)}; target monomials in the row span mod p: '
         f'{", ".join(tname(m) for m in inside_t) or "none"}')
-    if not (inside_t and args.solve):
-        return 0 if inside_t else 1
-    T = min(inside_t, key=wdeg)                                    # the lowest target monomial in the row span
-    tcol = cpos[T]
-    say(f'solving for the target {tname(T)}')
+    if args.tvar and red:
+        import flint
+        v, c = max(zip(red, pcs), key=lambda vc: vc[1])            # the lowest-degree polynomial d(t) in the span
+        coeffs = [0] * (NT)
+        for j, x in enumerate(v):
+            coeffs[NT - 1 - j] = x                                 # targets are t^K .. t^0
+        dpoly = flint.nmod_poly(coeffs, P)
+        fac = dpoly.factor()[1]
+        desc = []
+        for f, m in sorted(fac, key=lambda fm: (fm[0].degree(), fm[1])):
+            if f.degree() == 1:
+                cs = f.coeffs(); desc.append(f'(t - {(-int(cs[0]) * pow(int(cs[1]), -1, P)) % P})^{m}')
+            else:
+                desc.append(f'[deg {f.degree()}]^{m}')
+        say(f'RESULT probe D = {D}: lowest-degree d(t) in the row span: degree {dpoly.degree()}, mod p factors '
+            f'{" ".join(desc) or "1"}')
+    if args.tvar and red and args.guard_target and not args.target_poly:
+        gl = [x for x in args.guard_target.split(',') if x]
+        gctx = flint.fmpq_mpoly_ctx.get(('A', 'B', 'C', 'Y', 'Z') + tuple(args.params.split(',')), 'degrevlex')
+        ti5 = 5 + args.params.split(',').index(args.tvar)
+        roots = {}
+        for gtxt in gl:
+            gp = parse_poly(gctx, gtxt)
+            c1 = c0 = 0
+            for m, c in zip(gp.monoms(), gp.coeffs()):
+                if sum(m) == 0:
+                    c0 = c
+                elif m[ti5] == 1 and sum(m) == 1:
+                    c1 = c
+                else:
+                    raise SystemExit(f'guard {gtxt} is not linear in {args.tvar}')
+            c0 = flint.fmpq(c0)
+            r0 = (-int(c0.p) * pow(int(c0.q), -1, P) * pow(int(c1.p) * pow(int(c1.q), -1, P) % P, -1, P)) % P
+            roots[r0] = gtxt
+        mult = {}
+        ok_guard = True
+        for f, m in fac:
+            cs = f.coeffs()
+            if f.degree() != 1:
+                ok_guard = False; break
+            r0 = (-int(cs[0]) * pow(int(cs[1]), -1, P)) % P
+            if r0 not in roots:
+                ok_guard = False; break
+            mult[roots[r0]] = m
+        if ok_guard:
+            args.target_poly = '*'.join(f'({g})^{m}' for g, m in mult.items()) or '1'
+            say(f'RESULT probe D = {D}: d(t) is a guard product mod p: target {args.target_poly}')
+        else:
+            say(f'RESULT probe D = {D}: d(t) has a non-guard factor mod p: no guard target')
+    Tpoly = None
+    if args.target_poly:
+        import flint
+        tctx = flint.fmpq_mpoly_ctx.get(('A', 'B', 'C', 'Y', 'Z') + tuple(args.params.split(',')), 'degrevlex')
+        tp = parse_poly(tctx, args.target_poly)
+        L = lcm(*(int(c.q) for c in tp.coeffs()))
+        Tpoly = {}
+        for m, c in zip(tp.monoms(), tp.coeffs()):
+            e = tuple(m) + (0,) * (n - len(m))
+            Tpoly[e] = int(c * L)
+        vec = [0] * NT
+        for m, c in Tpoly.items():
+            if m not in cpos or cpos[m] < len(cols) - NT:
+                say('RESULT: the target polynomial is not supported on the target columns'); return 3
+            vec[cpos[m] - (len(cols) - NT)] = c % P
+        for rv, c in zip(red, pcs):
+            if vec[c]:
+                f = vec[c]; vec = [(x - f * y) % P for x, y in zip(vec, rv)]
+        if any(vec):
+            say('RESULT: the target polynomial is NOT in the row span mod p'); return 1
+        say(f'the target polynomial {args.target_poly} lies in the row span mod p')
+    if not ((inside_t or Tpoly) and args.solve):
+        return 0 if (inside_t or Tpoly) else 1
+    if Tpoly is None:
+        T = min(inside_t, key=wdeg)                                # the lowest target monomial in the row span
+        Tpoly = {T: 1}
+    tdesc = args.target_poly or tname(next(iter(Tpoly)))
+    say(f'solving for the target {tdesc}')
     # 3. Dixon lifting on the pivot columns C
     sys.path.insert(0, str(M120))
     import maccert                                                 # reconstruct()
     C = sorted(pc)
-    assert tcol in C
     cnew = {c: k for k, c in enumerate(C)}
+    tpairs = [(cnew[cpos[m]], c) for m, c in Tpoly.items() if cpos[m] in cnew]   # e restricted to the pivot columns
+    wide = args.force_wide or max(abs(c).bit_length() for f in gens for m, c in f) >= 78
+    if wide:                                                       # lane/dixon_wide.c: entries hi * 2^64 + lo
+        exe = work / 'dixon_wide'
+        subprocess.run(['cc', '-O3', '-march=native', '-fopenmp', str(HERE / 'dixon_wide.c'), '-o', str(exe)], check=True)
+        say('coefficients of 78 bits or more: the wide solver lane/dixon_wide.c')
+    M64 = (1 << 64) - 1
     piv2, data = {}, array.array('q')
     for i in range(len(rows)):
         ent = [(cnew[cj], c) for cj, c in row(i) if cj in cnew]
@@ -209,12 +315,16 @@ def main():
             piv2[lead] = i
         data.append(len(ent))
         for cj, c in ent:
-            data.append(cj); data.append(c >> 32); data.append(c & 0xFFFFFFFF)
+            if wide:
+                lo = c & M64
+                data.append(cj); data.append(c >> 64); data.append(lo - (1 << 64) if lo >> 63 else lo)
+            else:
+                data.append(cj); data.append(c >> 32); data.append(c & 0xFFFFFFFF)
     pl2 = sorted(piv2.items())
     r = len(C)
     fin, fout = work / 'abcd.in', work / 'abcd.out'
     with open(fin, 'wb') as fh:
-        array.array('q', [len(rows), r, len(pl2), P, 1, cnew[tcol], 1]).tofile(fh)  # target: the monomial T
+        array.array('q', [len(rows), r, len(pl2), P, len(tpairs)] + [x for pr in tpairs for x in pr]).tofile(fh)
         array.array('q', [x for pr in pl2 for x in pr]).tofile(fh)
         data.tofile(fh)
     del data
@@ -298,16 +408,20 @@ def main():
     import flint
     ctx = flint.fmpz_mpoly_ctx.get(tuple(names), 'degrevlex')
     G = [ctx.from_dict({m: c for m, c in f}) for f in gens]
-    acc = ctx.from_dict({})
+    cof = {}                                                       # generator j -> {multiplier: numerator}
     used = 0
-    for k, (ri, num) in enumerate(zip(R, nums)):
+    for ri, num in zip(R, nums):
         if num:
             j, mu = rows[ri]
-            acc += num * ctx.from_dict({mu: 1}) * G[j]
+            d = cof.setdefault(j, {})
+            d[mu] = d.get(mu, 0) + num
             used += 1
-    ok = acc == ctx.from_dict({T: den})
+    acc = ctx.from_dict({})
+    for j, d in cof.items():                                       # sum_j (cofactor_j) * F_j: ten products
+        acc += ctx.from_dict(d) * G[j]
+    ok = acc == ctx.from_dict({m: den * c for m, c in Tpoly.items()})
     bits = max(abs(x).bit_length() for x in nums)
-    say(f'EXACT CHECK (python-flint fmpz_mpoly): sum NUM_i m_i F_j_i == DEN * {tname(T)}: {ok}; {used} rows used; '
+    say(f'EXACT CHECK (python-flint fmpz_mpoly): sum NUM_i m_i F_j_i == DEN * ({tdesc}): {ok}; {used} rows used; '
         f'DEN {den.bit_length()} bits, numerators up to {bits} bits')
     if not ok:
         say('RESULT: no certificate (the exact check failed)'); return 3
@@ -317,18 +431,20 @@ def main():
             fh.write(s + '\n'); h.update((s + '\n').encode())
         put(f'# M123 affcert: DEN = sum NUM * m * F_j over Z; variables {",".join(names)}; weights {W}; D {D}')
         put(f'# family: params {args.params}; h = {args.h}; g = {args.g}; s = {args.s}; eps = {args.eps}; '
-            f'guards {args.guards or "none"}')
+            f'guards {args.guards or "none"}; divided {args.divide_guards or "none"}')
         put(f'# residuals sha256 {hashlib.sha256(open(args.residuals, "rb").read()).hexdigest()}')
         put(f'generators {len(gens)}')
         for f in gens:
             put(' '.join(f'{c}:' + ','.join(map(str, m)) for m, c in f))
-        put(f'TARGET {",".join(map(str, T))}')
-        put(f'DEN {den}')
+        if divided:
+            put('DIVIDED ' + ';'.join(','.join(map(str, k)) for k in divided))
+        put('TARGET ' + ' '.join(f'{c}:' + ','.join(map(str, m)) for m, c in sorted(Tpoly.items())))
+        put(f'DEN {hex(den)}')
         put(f'rows {used}')
         for ri, num in zip(R, nums):
             if num:
                 j, mu = rows[ri]
-                put(f'{j} {",".join(map(str, mu))} {num}')
+                put(f'{j} {",".join(map(str, mu))} {hex(num)}')
     say(f'RESULT: CERTIFICATE VERIFIED; written to {args.out} ({Path(args.out).stat().st_size / 1e6:.1f} MB)')
     return 0
 
