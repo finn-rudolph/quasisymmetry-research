@@ -19,14 +19,14 @@ in it); its reviews go to this round's close, which merges everything since the 
 
 At most three lines, each removed when its lane is launched or dropped (`rules/ORCH.md`, A lane's life).
 
-- M121: (AX)(i) with M120's pure-degree certificates on M119's raw stage-10/11 Cauchy system
-  (`rounds/R13/astra_ultra_assessment.md` D1); Fable xhigh, repo, cluster, cores 0-7, 5 GB, 12 h; brief writer running (29 Nov)
-- Held (the user's choice, 29 Nov): family-certificate pricing (assessment D2, M120 referee step 2), Opus; theory of the
-  cokernel at infinity (D5)
+- M123: price (then build, if cheap) certificates along one-parameter families with explicit exceptional sets: (i) on
+  M119's stage-10 degree-18 matrix (assessment D2), (b) on M120's line certificate over Q(b/g) (M120 referee step 2);
+  Opus max, repo, cluster, cores 0-7, 5 GB, 12 h; brief writer running (30 Nov 00:3x)
+- Held: theory of the cokernel at infinity (assessment D5)
 
 ## Lanes
 
-Next free IDs: M123 (Claude), X59 (Codex). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
+Next free IDs: M124 (Claude), X59 (Codex). One row per lane (`rules/ORCH.md`, A lane's life): the problem; the setup
 (independent or in the repository, model, cores, memory, cluster or not); the start and the time limit; a State of
 about 20 words and a pointer, and when the lane ends, the usage of the lane and of its referee. `swarm/sw status` reads
 this table: the ID in the first column, the State in the last, starting with ENDED or DROPPED once the lane is over.
@@ -36,3 +36,4 @@ this table: the ID in the first column, the State in the last, starting with END
 | M119 | Is the user's astra-ultra-AX experiment ((AX), outside the repository, 28 Nov) sound, and is anything in it new? | The experiment's directory collected into `swarm/M119/lane/`; referee Opus xhigh (`rules/REFEREE.md`), cores 0-7, cluster by request | 28 Nov 21:18, no limit set | ENDED 28 Nov 22:52: sound (two engines); (i) at stage 10 known [fc3ae9bc]; new: four exact points incl. h0 = 0, explicit surface containing Z, planes, J_8 nonempty; `swarm/M119/REVIEW.md`. Referee 389k tokens, 93 min |
 | M120 | The (ii-a) first target of (AX) at finite stages, at every real (h0, g0): exact certificates with explicit, decided exceptional sets; h0 = 0; a second exporter of the stage-15 equations | In the repository, cluster; Fable xhigh; cores 0-7, 6 GB; brief by an Opus brief writer (279k tokens, 38 min) | 29 Nov 07:20, 10 h (until 17:20); extended to 21:00 (the user: the workstation is suspended for 4 h from about 15:10); extended to 23:30 (the user, 19:47) | ENDED 29 Nov 22:05 (wrapped up early at the user's word): (a) exact; exact lines g0 = -2 h0, 8 h0; whole plane for jets with all t_k1 = 0; (i) exact on two lines of h0 = 0; (b) open (mod p: no universal form at 18, none at 19 parity 1); ten cluster jobs pending (LUPROBE21B -> CERT21B decisive); `swarm/M120/result.md`. Third agent (19:40-22:05): 603k tokens, 134 min. Referee (Opus xhigh, 22:07-23:03): 378k tokens, 62 min; `swarm/M120/REVIEW.md`: E1-E8 ACCEPTED, ILINE7 and MODELCERT ACCEPTED after REFCHK1 (23:10), P1-P5 CLAIM |
 | M122 | Make M120's mod-p probe survive preemption (checkpoint and resume within the cluster's storage), and replace LUCERT20B | In the repository, cluster; Opus xhigh; cores 8-11, 3 GB; brief by the orchestrator (a tooling task) | 29 Nov 23:56, 3 h (until 02:56) | Running; `swarm/M122/NOTES.md` |
+| M121 | (AX)(i) by M120's pure-degree certificates on M119's raw stage-10/11 Cauchy system (assessment D1) | Planned: repo, cluster, Opus max, cores 0-7, 5 GB, 12 h | not launched | DROPPED 30 Nov 00:26 before launch: the brief writer's first test tripped the agreed stop rule (no pure line identity up to degree 22 at stages 10, 11, mod p; universal sizes 256 GB+ at 22); `swarm/M121/BRIEF_NOTES.md`. Brief writer 242k tokens, 31 min |
