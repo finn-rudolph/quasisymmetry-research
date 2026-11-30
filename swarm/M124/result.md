@@ -31,8 +31,8 @@ certificate, so the new LU code is not in the trust base of the proof.
    checkpoint of CERT21D it stops loudly (`the checkpoint belongs to another row selection`, T16). Hence the
    When-rule: switch only while `abcd.out.lu` and `abcd.ckpt` are absent (a partial `abcd.out.lu.tmp` may be
    deleted).
-Not known: its speed at degree 21 (workstation: 1.07-1.17 times M120's LU, R7), and a defect that shows only at size would be a
-loud stop (status not 0, "not a result"), a loss of time, not of correctness.
+Not known: its speed at degree 21 (workstation: 1.07-1.17 times M120's LU, R7). A defect that shows only at size
+would be a loud stop (status not 0, "not a result"): a loss of time, not of correctness.
 
 ## 1. Results (all internally checked on the workstation, 2-4 threads, under 3 GB; no referee)
 
@@ -93,11 +93,11 @@ nrest x r2 x 8 bytes. Deterministic given the chunk size (the reduced rows are u
 non-zero; threads and ABCD_BLOCK do not matter), and the checkpoint keeps the chunk size, so a resumed run gives
 the certificate of an uninterrupted one. With one chunk it is M120's elimination (same R, same digits).
 Tests:
-- `tests/luck_test.py` (seeds 2, 3: 100 random full-rank systems, `tests/luck_test_s2.txt`, `luck_test_s3.txt`):
+- `tests/luck_test.py` (seeds 2, 3, 4: 160 random full-rank systems, `tests/luck_test_s2.txt`, `_s3.txt`, `_s4.txt`):
   every lifting step checked by the program on the sparse rows; independently in Python, A[R,:] regular mod p
   (flint) and y A[R,:] = e_t mod p^S on every column; stops, junk appended, resumes with other block sizes, threads
   and chunk settings: byte-identical; a flipped byte or another input's checkpoint: status 4; one chunk:
-  byte-identical to M120's program (60/60). 0 failures.
+  byte-identical to M120's program (120/120, seeds 3 and 4). 0 failures.
 - `tests/luck_kill.py` (r2 > 2048, 8-40 chunks, SIGKILL after random delays) -> `tests/luck_kill.txt`.
 - On the real system (`tests/results_fix.txt`, line 0:1, degree 15, chunks of 150 rows, 16 chunks): T12 the
   certificate passes `certcheck.py` (sha256 f372949c.., another than M120's 5eadf387..); T13 SIGKILL after chunk 3
@@ -111,7 +111,8 @@ Tests:
 t_{2..6,1} = 0, degree 17, parity 1, target k^2*g^13*r2: dense block 14883 x 11568, rank 11568; 4 threads,
 sequential runs, two rounds). M120's right-looking LU 70 s and 60 s (1.41 GB); chunked h = 8192 (2 chunks) 82 s
 and 67 s (1.15 GB); h = 2048 (8 chunks) 76 s and 69 s (0.76 GB): 1.07-1.17 times M120's LU. Here the rank was
-reached only in the last chunk (all rows were used). At degree 21 the memory of the C program becomes
+reached only in the last chunk (all rows were used); each run did one lifting step, checked by the program on the
+sparse rows (status 0). At degree 21 the memory of the C program becomes
 4 r2^2 bytes plus two chunks instead of 8 x 314921 x r2 bytes; the time at that size is not measured (CLAIM: the
 same ratio, as for M122's chunked probe).
 
@@ -135,12 +136,20 @@ same ratio, as for M122's chunked probe).
 
 ## 4. Pending cluster requests
 
-CERT21E (registered 02:08, conditional; `cluster/README.md`): submit only if CERT21D has not started, or is
-preempted before `abcd.out.lu` exists; then cancel CERT21D. Otherwise keep CERT21D as it is.
+CERT21E (registered 02:08, REQ commit 7406e12, conditional; `cluster/README.md`): submit only if CERT21D has not
+started, or is preempted before `abcd.out.lu` exists; then cancel CERT21D. Otherwise keep CERT21D as it is. The
+orchestrator's decision (02:1x): CERT21D runs since about 02:10, so CERT21E stays unsubmitted unless CERT21D is
+preempted before `abcd.out.lu` exists. No job of this lane has run; no unfinished runs on the workstation.
 
 ## 5. Next steps
 
 1. A referee for R1-R6 (the LU-mode bookkeeping in `eliminate32` and `lu_chunked`, the lifting sweeps).
 2. If CERT21E runs: its `LUCHUNK` lines give the chunked LU's time at size; compare with CERT21D-type LU times.
 3. The referee's square-system variant for future probes with M124's code (record the pivot rows' origins in
-   `probe_chunked`: the `orig` array of `eliminate32` is already there).
+   `probe_chunked`: the `orig` array of `eliminate32` is already there; `luprobe.py` writes them as
+   `rows_D<D>_p<parity>.txt`; `maccert.py --rows` keeps only those rows, which are a regular square system on the
+   pivot columns because they are a basis of the row space and the pivot columns are its column rank profile). It
+   saves the rows of the certificate's block that turn out dependent (3315 of 14883 on the D17 model, R7) and
+   shrinks a degree-22 certificate's input; about 2 h with tests. Only worth it if a degree-22 chain is needed.
+4. Not done on purpose: a damaged LU checkpoint (status 4) is not removed automatically; one of another input can
+   only come from a changed code or input, and 90-210 GB of work should not be deleted without a look.

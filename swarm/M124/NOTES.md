@@ -1,4 +1,4 @@
-STATUS 02:31 | now: chunked-LU SIGKILL test (tests/luck_kill.txt, running) | since last: T1-T6 rerun all PASS on final lane code; LU timing model D17 (14883 x 11568): chunked 1.07-1.17 x M120's LU (tests/time_lu.txt); luck_test seed 4 60/60; result.md answers 'is CERT21E safe to switch to' | next: finish kill test, final result.md, sync
+STATUS 02:36 | now: chunked-LU SIGKILL test running (tests/luck_kill.txt) | since last: result.md and cluster README final apart from the kill-test line | next: kill test result, final sync, end
 
 # M124 notes
 
