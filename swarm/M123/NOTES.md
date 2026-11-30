@@ -1,4 +1,4 @@
-STATUS 05:38 | now: exact ray (1,1,3/4) (v=0), then (1,1,-2), (1,3,2), (-2,5,1) | since last: EXACT ray through (1,-2,3/2) (X29's point); third reader spotcheck.py agrees on the M112 ray | next: rays, cluster results (FAMILIES chart_h1/plane1gs, six LINES running), result.md. ORCH: LINES/M60gen should run from >= e704d7f
+STATUS 05:58 | now: follow-up exact rays (1,1,-2), (1,3,2), (-2,5,1) with the lean bookkeeping | since last: EXACT rays through (1,-2,3/2) and (1,1,3/4) (both on v=0): five exact rays so far | next: cluster results (FAMILIES chart_h1/plane1gs, six LINES running; CONES, EPS0, three LINES waiting), result.md. ORCH: LINES/M60gen should run from >= e704d7f
 
 # M123 notes
 
