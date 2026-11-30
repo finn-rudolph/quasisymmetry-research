@@ -37,3 +37,6 @@
   `[   1489 s] RESULT: CERTIFICATE VERIFIED: k^4*s^14 lies in the ideal over Q (degree 18); written to ../out/M120/ILINE7C/D18/cert_D18_k_4_s_14.cert, sha256 16a2326cde4e635b93ec07800ecdaed15ef38612e4ff8ffee8a9540a1f6b84e4`
   `CERTIFICATE OK: 34235-bit DEN * (k^4*s^14) = sum of 26233 terms NUM * m * F_j; line 0:1, zero [], extra [], degree [18]; sha256 of the file 16a2326cde4e635b93ec07800ecdaed15ef38612e4ff8ffee8a9540a1f6b84e4`
   (degree 18, not 19 as on the line of ILINE7). The job ends with its loop; OUT row when it leaves the queue. LUCERT19 parity 0, ILINE6 (D = 20), ILINE7 (D = 19 certificate) and ILINE7B still running.
+- 11-29 21:58 (orchestrator): ILINE7B (31014237), ../out/M120/ILINE7B/lucert_D18.log:
+  `[   2055 s] RESULT: CERTIFICATE VERIFIED: k^8*s^10 lies in the ideal over Q (degree 18); written to ../out/M120/ILINE7B/D18/cert_D18_k_8_s_10.cert, sha256 9bde771b3369d41d788213fdfd93944de08dc3bf5ee05dd76ab509c01f8f25e7`
+  `CERTIFICATE OK: 32311-bit DEN * (k^8*s^10) = sum of 28767 terms NUM * m * F_j; line 0:1, zero [], extra [], degree [18]; sha256 of the file 9bde771b3369d41d788213fdfd93944de08dc3bf5ee05dd76ab509c01f8f25e7`
