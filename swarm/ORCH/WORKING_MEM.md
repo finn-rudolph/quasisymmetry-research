@@ -4,7 +4,7 @@ Only the current state (`rules/ORCH.md`). Current round: R13 (`rounds/R13/LANES.
 round of the new process; its aim is agreed with the user after M119. R12 was not closed: R13's close merges
 everything since commit 7f3423a (named at the top of R13's `LANES.md`).
 
-## Now (30 Nov 01:55)
+## Now (30 Nov 02:25)
 
 - M120 ENDED 29 Nov 22:05; refereed 22:07-23:03 (`swarm/M120/REVIEW.md`, c8d6c99): E1 (part (a)), E2-E3 (lines of
   (b)), E4-E6, E7-E8 ((i) lines) ACCEPTED; ILINE7 and MODELCERT ACCEPTED after REFCHK1 (31026947, passed 23:07);
@@ -33,8 +33,10 @@ everything since commit 7f3423a (named at the top of R13's `LANES.md`).
   dimension 82): part (b) at every (h0, g0) with g0 != 0, CLAIM until CERT21D (31040320, M122's code, 1000G; eligible
   01:47) gives the exact certificate; then REFCHK-type two-checker run (`swarm/M120/cluster/README.md` REFCHK1,
   `review/refcheck.py`), a referee, and PROOF_B.md (M120's conditional write-up) to be completed. Tell the user first.
-- Cluster-result referee for LUCERT19, LUCERT20B, UNIVPURE8, LUPROBE21B running (Opus xhigh, cores 12-15 via
-  `swarm/.state/M120.cores`, 1 GB; addendum to `swarm/M120/REVIEW.md`).
+- Cluster-result check done (02:2x, 247k tokens, 24 min; addendum in `swarm/M120/REVIEW.md`, 898582c): LUCERT19,
+  LUCERT20B, UNIVPURE8, LUPROBE21B correct as read, CLAIM; universal pure degree mod p exactly 21. Still to check
+  later: UNIVPURE7 (ranks must match LUCERT18/19), ILINE6, CERT21D. UNIVCERT7 can only end without a target
+  (cancel only if it blocks, the user's rule).
 - M120's cluster jobs: `rounds/R13/JOBS.md`. The Singular route (UNIVPURE7B, UNIVCERT7B, UNIVCERT7) duplicates the
   LUCERT jobs: cancel them only if they block more urgent jobs (the user, 29 Nov 21:1x), e.g. LUPROBE21 (1.3 TB,
   after MODELA) or LUCERT20B waiting for memory (4 TB per user). Keep UNIVPURE7 (second engine for degree 19).
