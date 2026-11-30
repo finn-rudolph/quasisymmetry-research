@@ -1,186 +1,361 @@
-Last updated 2026-11-30 04:20 by M123 (Claude Opus 5.5) -- DRAFT; finished at the end of the lane
+Last updated 2026-11-30 09:00 by M123 (Claude Opus 5.5) -- final (lane ended at 08:55 at the orchestrator's request)
 
 # M123 result: (AX)(i) at stage 10 on families, by exact certificates in the jets AND the family parameter
 
 ## Most important first
 
-0. **Exact: stage 10 holds on whole lines of the graph.** On (3, 6, s0), (3, -12, s0) (X38's lines [7773d0ac]) and
-   (3, -7, s0) (one of M60's lines [1de2d8ff]), J_10 is empty at every s0 != 0, complex jets included, relative to
-   M119's presentation: one identity DEN * s^5 = sum NUM * m * F_j over Z per line (about 30k rows, DEN 230-307 kbit,
-   1.7-2.3 GB), computed and checked by both programs on the cluster in 2 h 45 - 3 h 19 each (LINES). These CLAIM
-   facts become exact (pending the referee). Running: (1, g0, 1) (M119's PARAMETER_LINE), (1, -2, s0) [0ffe66e9]
-   (also locally), (3, g0, 2), the h-line (t, -7, 2), M60's general line (certificate degree 55 found, target
-   (3+5t)^5 (2t-7)^6 (2+11t)^5, lifting) and a random line.
-1. **Exact: stage 10 holds on whole rays.** For eight directions Q, J_10(t Q) is empty for every t != 0, complex
-   jets included, relative to M119's presentation: (-1, 2, -1/2) (M112's point), (3, -7, 2) (where M60's four lines
-   meet), (1, 1, 1) (M119's base point, on h = s), (1, -2, 3/2) (X29's exact point) and (1, 1, 3/4) (both on the
-   boundary v = 0 of D_ell), (1, 1, -2) (on s = -2h), (1, 3, 2) and (-2, 5, 1) (base points of the brief writer's
-   random lines). Each is one identity DEN = sum NUM * m * P^_j over Z (about 15k rows, DEN 109-169 kbit,
-   0.4-0.6 GB), checked by two programs that share no code (and a third, probabilistic reader on the first);
-   20-58 min each on the workstation. Proof and certificates: `lane/RAYS.md`, `lane/evidence/ray*.txt`.
-2. **Mod p, whole planes have no exceptional point:** the plane h0 = s0 through the origin (msolve `[1]` at 65521,
-   226 s, 32 GB) and the brief's plane (1, g0, s0) (`[1]` at 65521, 3 h 07, 386 GB): the ten stage-10 numerators have
-   no common zero there off the guards. The first planes decided at stage 10 (the graph: "no plane is decided at
-   stage 10"). Running: the chart h0 = 1 of all parameters (FAMILIES, two primes) and nine more planes (CONES). Mod p
-   at two primes, msolve also decides all six coordinate lines of the graph (`[1]`).
-3. **Rays are cheap because of a grading.** With weights nu = M119's + 1 = (5,4,3,3,2) on the jets and 1 on h, g, s,
-   all terms of a numerator differ in weight by even numbers (the z-parity), so the numerators are the slice eps = 1
-   of quasi-homogeneous P^_i(w; h, g, s, eps), eps of weight 2 (the normalisation of the quadratic part of chi; the
-   grading is the parabolic scaling (x, y, z) -> (mu^2 x, y, mu z)). The parameter space is P(1,1,1,2); a ray tQ is
-   the eps-line (Q, 1/t^2), on which the guards are constant and eps (degree <= 9) never raises M119's weighted
-   degree. The grading is unique (no second one exists), so the parameter space is genuinely 3-dimensional.
-4. **The price of a family is paid in jet weight, not in parameter degree.** The brief's form (M119's degree-18
-   multiplier sets, cofactors polynomial in the parameter) needs graded degree > 40 even on a ray where nothing is
-   exceptional; one Macaulay matrix in the jets and the parameter together (M119's weights, parameter of weight 1)
-   gives the ray at degree 22 = 18 + 4. Lines cost 2 x 22 + (the parameter's excess degree) with the parameter at
-   half weight: 46-48 for coordinate lines (exact solves on the cluster: LINES), about 56 for general lines.
+0. **Exact: stage 10 holds on three whole lines of the graph.** On (3, 6, s0) and (3, -12, s0) (X38's lines
+   [7773d0ac]) and on (3, -7, s0) (one of M60's lines [1de2d8ff]), J_10 is empty at every s0 != 0, complex jets
+   included, relative to M119's presentation. Each line has one identity DEN * s^5 = sum NUM * m * F_j over Z
+   (about 30k rows, DEN 230-307 kbit, 1.7-2.3 GB). Each was computed and checked by both of the lane's programs on the
+   cluster (LINES, 2 h 45 - 3 h 19 each). A referee's independent check is still to come (Section 1a).
+1. **Exact: stage 10 holds on eight whole rays** t Q (t != 0), among them the rays through M112's point
+   (-1, 2, -1/2) and through (3, -7, 2), where M60's four lines meet. Each is one identity DEN = sum NUM * m * P^_j
+   over Z (about 15k rows, DEN 109-169 kbit, 0.4-0.6 GB), checked by two programs that share no code, 20-58 min each
+   on the workstation (Section 1b, proof in `lane/RAYS.md`).
+2. **Mod p (CLAIM): whole planes have no exceptional point.** The plane h0 = s0 through the origin (msolve `[1]` at
+   65521, 226 s) and the brief's plane (1, g0, s0) (`[1]` at 65521, 3 h 07, 386 GB). In a sample of 100 random
+   directions, the whole ray is `[1]` in all 100. All six coordinate lines of the graph are `[1]` at two primes.
+3. **Why rays are cheap: a hidden grading.** M119's numerators are the slice eps = 1 of quasi-homogeneous polynomials,
+   with eps of weight 2. So the parameter space is P(1,1,1,2), and a ray is an "eps-line" on which eps never raises
+   M119's weighted degree (Section 5).
+4. **The price of a family is paid in jet weight, not in parameter degree.** A ray costs Macaulay degree 22 (18 + 4).
+   A coordinate line costs 46-48 with the parameter at half weight. M60's general line costs 55, and its target, a
+   product of guard factors, is found mod p. The brief's form (M119's degree-18 multiplier sets) fails up to
+   degree 40 even on a ray where nothing is exceptional (Section 3).
 
-## Results
+## 1. Exact results
 
-(evidence levels as in rules/COMMON.md; "exact" = an identity over Z checked by two programs of this lane; no
-referee yet)
+**What "exact" means here.** Each certificate (written by `lane/affcert.py`) is an identity over Z:
 
-| # | statement | level | where |
-|---|---|---|---|
-| R1 | Hidden grading: every term of numerator i has weight rho_i - 2k (weights 5,4,3,3,2 / 1,1,1), rho = (14,12,20,18,22,20,18,26,24,28); so the numerators are P^_i(w; h, g, s, 1) with P^_i quasi-homogeneous, eps of weight 2 | exact (all terms checked) | `lane/grading.py` |
-| R2 | Numerators 1, 2, 3, 6, 7, 8 are divisible by gs, hs, hgs, gs, hs, hgs (the Laurent shifts are not tight) | exact | NOTES item 7 |
-| R3 | J_10 empty on the whole ray t(-1, 2, -1/2), t != 0 (M112's point; in D_ell) | exact, two programs | `lane/evidence/ray112_D22.txt` |
-| R3b | the same on the ray t(3, -7, 2) (M60's four lines meet at (3, -7, 2); in D_ell) | exact, two programs | `lane/evidence/ray3m72_D22.txt` |
-| R3c | the same on the ray t(1, 1, 1) (M119's base point; h = s, where a stage-9 branch escapes) | exact, two programs | `lane/evidence/ray111_D22.txt` |
-| R3d | the same on the ray t(1, -2, 3/2) (X29's exact point; on v = 0, the boundary of D_ell) | exact, two programs | `lane/evidence/ray1m2x_D22.txt` |
-| R3e | the same on the ray t(1, 1, 3/4) (M119's exact point on v = 0) | exact, two programs | `lane/evidence/ray11v_D22.txt` |
-| R3f | the same on the ray t(1, 1, -2) (M119's exact point on s = -2h) | exact, two programs | `lane/evidence/ray11m2_D22.txt` |
-| R3g | the same on the ray t(1, 3, 2) (the brief writer's random line A's base point; in D_ell) | exact, two programs | `lane/evidence/ray132_D22.txt` |
-| R3h | the same on the ray t(-2, 5, 1) (random line B's base point; in D_ell) | exact, two programs | `lane/evidence/raym251_D22.txt` |
-| R10 | **J_10 empty on the whole line (3, 6, s0), s0 != 0** (X38's line, [7773d0ac]): D' = 46, DEN * s^5, 29926 rows, DEN 230267 bits, 1.7 GB | exact, two programs (cluster) | `rounds/R13/cluster_out/M123_LINES/36s_31054943.txt` |
-| R11 | **the same on the line (3, -12, s0)** ([7773d0ac]): DEN 268918 bits, 2.0 GB | exact, two programs (cluster) | `.../3m12s_31054944.txt` |
-| R12 | **the same on the line (3, -7, s0)** (M60's, [1de2d8ff]): DEN 306829 bits, 2.3 GB | exact, two programs (cluster) | `.../3m7s_31054947.txt` |
-| R4 | J_10(3, -7, 2) = {} (M60's four lines meet there); J_10(-1, 2, -1/2) = {} | exact, two programs | `lane/evidence/ptM60_D18.txt`, `pt112test_D18.txt` |
-| R5 | eps-line of M112's direction: the ideal of the P^_i in Q[w, eps] is the unit ideal mod 65521 (msolve 1.4 s): no zero at any eps, eps = 0 included | CLAIM (one prime) | NOTES item 4 |
-| R6 | eps = 0 is regular: at (Q, 0) for Q = (-1,2,-1/2), (2,-1,3), (1,1,1) M119's degree-18 matrix has rank 1402 and e_0 in its row span | CLAIM (mod 2^31-1) | NOTES item 2 |
-| R7 | Plane h0 = s0 (through the origin): no common zero with g0 h0 != 0 | CLAIM (one prime; second prime in CONES) | cluster 31049916 |
-| R7b | The brief's plane (1, g0, s0): no common zero with g0 s0 != 0 (msolve 3 h 07, 386 GB, F4 to degree 18) | CLAIM (one prime) | cluster 31049915 |
-| R7c | 100 of 100 random rational directions (1, a, b): the eps-line (whole ray) is the unit ideal | CLAIM (one prime, a sample) | `lane/evidence/ray_sample_p65521.txt` |
-| R8 | Line (1, g0, 1): no zero for g0 != 0 (msolve with guard, 44 s); joint Macaulay matrix: lowest d(g) in the row span is g^6 at degree 48 | CLAIM (mod p) | NOTES items 4, 11 |
-| R9 | Line (1, -2, s0): lowest d(s) is s^5 at degree 46; msolve with guard s: [1] at 65521 and 65519 | CLAIM (two primes) | NOTES item 11, `scratch/lane/msl/summary.txt` |
+    DEN * T = sum_r NUM_r * m_r * F_(j_r)
 
-(further rays and cluster results: below and in `lane/RAYS.md`)
+- **F_j:** M119's ten stage-10 numerators, from the file `full_residuals.txt` written by
+  `swarm/M119/review/gen_full.py` (sha256 f75c7748523b1cda42d96e7c05761142d43a24e9b91af806558f1510d9db8528,
+  regenerated by `lane/gen_residuals.sh`).
+  - They are made quasi-homogeneous with eps and substituted on the family.
+  - Each is multiplied by the least positive integer that clears its denominators.
+  - On lines, each is also divided by the guard t where t divides it.
+- **T:** 1 on rays; the guard product found by the mod-p probe on lines.
 
-## The price of a family certificate (item 2 of the brief)
+Each certificate below passed two checks that share no code:
+- `affcert.py`'s exact check of the identity: FLINT polynomial products, or, with `--lean`, column by column in
+  Python integers.
+- `lane/certcheck.py` (standard library only, its own parser). It recomputes the generators from the residual
+  file, with its own homogenisation, substitution and guard-division check. It checks that each listed generator
+  is a positive multiple of the recomputed one, then checks the identity coefficient by coefficient. Its output
+  ends `CERTIFICATE OK`.
 
-The brief's "line annihilator" is here the lowest-degree d(t) whose product with 1 lies in the row span of the
-Macaulay matrix in the jets AND the parameter at degree D (affcert.py's probe reports it, factored mod p). All mod
-2^31-1 unless stated; "exact" rows are certificates checked by two programs.
+The M112 ray was also read by `lane/spotcheck.py`, a third, probabilistic reader (random points mod three primes).
+All of these checks are internal to the lane ("internally checked"). No referee has checked anything yet.
+
+**Why an identity proves the family** (written out in `lane/RAYS.md`):
+- **Lines:** at any point s0 != 0 of the line, a common zero of the F_j would give 0 = DEN * s0^5 != 0. The F_j have
+  the same zeros there as M119's numerators.
+- **Rays:** by the grading (Section 5), a jet w at t Q gives the common zero t^-nu w of P^_j(.; Q, eps) at
+  eps = t^-2. The identity excludes common zeros at every eps.
+- **M119's residuals:** they are necessary conditions where h0 g0 s0 != 0 (M119 REVIEW verdicts 1 and 4,
+  ACCEPTED). Every statement is relative to M119's presentation and independent of qexp, CORE10 and M112.
+
+### 1a. Lines (cluster job LINES)
+
+- **Records:** OUT row of 08:29 in `rounds/R13/JOBS.md`; stripped logs in `rounds/R13/cluster_out/M123_LINES/`.
+- **Certificates:** kept on the cluster at `../out/M123/LINES/TAG/TAG_D46.cert`; too large for git.
+- **Setup:** weights (8,6,4,4,2) on (A, B, C, Y, Z) = (a40, a41, a42, a30, a31) and 1 on t. The probe found
+  degree D = 46 with d(t) = t^5, a guard product. The identity is DEN * t^5 = sum NUM m F_j.
+- **Checks inside each job:**
+  - `RESULT: CERTIFICATE VERIFIED` (affcert.py);
+  - `CERTIFICATE OK: sum NUM * m * F_j = DEN * (1*(0, 0, 0, 0, 0, 5))` (certcheck.py, generators recomputed,
+    residual sha256 f75c7748..).
+- **Command:** the template in `cluster/README.md`, section LINES, with the table row for TAG. The exact script
+  that ran is `../out/M123/LINES/cmd_TAG.sh` on the cluster (SUB rows of 04:09). The run used a pinned worktree,
+  mit_preemptable, 32 cores, 96 GB, 24 h.
+
+| TAG | line (h0, g0, s0) | graph | rows | DEN bits | certificate | sha256 | time, peak | log |
+|---|---|---|---|---|---|---|---|---|
+| 36s | (3, 6, t) | [7773d0ac] | 29926 | 230267 | 1723.6 MB | 0ec2a7a2802786dce00764db5123cfb540d4a24fddca159162674030b7260cd1 | 3 h 19, 17.3 GB | `36s_31054943.txt` |
+| 3m12s | (3, -12, t) | [7773d0ac] | 29888 | 268918 | 2010.1 MB | 6f0b4c50c6407949318502ef5ce40619a5532b82d89f6128506ec0732aca81db | 2 h 45, 20.6 GB | `3m12s_31054944.txt` |
+| 3m7s | (3, -7, t) | [1de2d8ff] | 29964 | 306829 | 2299.2 MB | c5ba1950aaa58ba3e6684237ac44dffabc76d657c2e3555d38185bf2f1b0c167 | 2 h 48, 22.4 GB | `3m7s_31054947.txt` |
+
+Each line lies in the domain h0 g0 s0 != 0 everywhere except s0 = 0, so each certificate covers the whole line
+inside the domain.
+
+### 1b. Rays (workstation)
+
+- **Proof and records:** proof in `lane/RAYS.md`. Each `lane/evidence/TAG_D22.txt` holds the full affcert log, the
+  certcheck output, the sha256, the size and the exact command of that run.
+- **Setup:** family (h, g, s, eps) = (Q, eps); variables (A, B, C, Y, Z, eps); weights (4,3,2,2,1 | 1); degree 22
+  (21 fails); T = 1.
+- **Certificates:** `swarm/M123/scratch/lane/cert/TAG_D22.cert`, not in git. Regenerate one with
+  `SW_MEM_GB=5 bash swarm/M123/lane/run_family.sh TAG 22 "e Qh Qg Qs e" --weights 4,3,2,2,1,1 --solve --s32 --lean
+  --batch 400` from the repository root. Write negative entries in parentheses, e.g. `"e (-1) 2 (-1)/2 e"`. The run
+  takes 8 cores and under 5 GB, and runs affcert then certcheck.
+
+| TAG | direction Q | why | rows | DEN bits | size | sha256 | time |
+|---|---|---|---|---|---|---|---|
+| ray112 | (-1, 2, -1/2) | M112's point (ILINE6/7's line); in D_ell | 14961 | 109375 | 410 MB | 54cbd95795075544252c934839a993b22e795331553d01caa06e7b52b07b293c | 30 min |
+| ray3m72 | (3, -7, 2) | M60's four lines meet there; in D_ell | 14963 | 168744 | 632 MB | c49edd978a7ddf089507addb5fa9ddf8adc234e39ed8f523689627c66a97054f | 41 min |
+| ray111 | (1, 1, 1) | M119's base point; h = s | 14963 | 115397 | 432 MB | 9cdf50c6c2817fedcfdc8577b0c9b0a3f768049bc7c9dc88dfd13498cd1ba231 | 20 min |
+| ray1m2x | (1, -2, 3/2) | X29's exact point; on v = 0, the boundary of D_ell | 14961 | 114691 | 430 MB | 00b6ed004c6e7756f227c487222f2a6da97bf28567b9f6a5de4fa48dbb48006e | 20 min |
+| ray11v | (1, 1, 3/4) | M119's exact point on v = 0 | 14963 | 123528 | 463 MB | e529205b574830721a40b4d3d028e48bdd39b02437326c73497caafa93928621 | 21 min |
+| ray11m2 | (1, 1, -2) | M119's exact point on s = -2h | 14963 | 122206 | 458 MB | 9a0c7c2c137670237935e885c04f4a8d04e1d030810e639c8445dfb46c056362 | 58 min |
+| ray132 | (1, 3, 2) | base point of the random line A; in D_ell | 14960 | 133107 | 498 MB | 9757571755402dd2546a0c0d8b710214912a635c9d53462a2fe463bfe8262bf2 | 24 min |
+| raym251 | (-2, 5, 1) | base point of the random line B; in D_ell | 14963 | 153305 | 574 MB | 2969729581deef9d2686fc01054775439434a1bba20126276870e86cd88577e6 | 28 min |
+
+A ray through Q with h g s != 0 at Q stays in the domain for every t != 0, so each certificate covers the whole ray.
+Consequence noted in the graph proposal: (i) at stage 10 on M112's ray, and therefore at stages 15 and 17 on M112's
+line, where M120's ILINE6/ILINE7 live (in M112's presentation).
+
+### 1c. Points (pipeline tests, the same checks)
+
+- J_10(3, -7, 2) = {}: degree 18, DEN 19805 bits, sha256 d5375dfa916ceca753a355651065a7f9e24c917477c579fdb41db89a5eea3ff6,
+  `lane/evidence/ptM60_D18.txt`.
+- J_10(-1, 2, -1/2) = {}: DEN 12772 bits, sha256 464847fd96878da7a02df108531c8c500dbce8328a59644758120715d5b984f1,
+  `lane/evidence/pt112test_D18.txt`.
+
+## 2. Mod-p results (CLAIM)
+
+| statement | prime(s) | evidence |
+|---|---|---|
+| The plane h0 = s0 through the origin (cone family (h, g, s, eps) = (1, a, 1, c), guards a, c): `[1]`; no zero with g0 h0 != 0 | 65521 (226 s, 32 GB) | job 31049916; `rounds/R13/cluster_out/M123_FAMILIES/FAMILIES_31049916.txt` |
+| The brief's plane (1, g0, s0) ((1, a, b, 1), guards a, b): `[1]`; no zero with g0 s0 != 0 | 65521 (3 h 07, 386 GB) | job 31049915; `.../M123_FAMILIES/plane1gs_p65521_31049915.txt` |
+| 100 of 100 random rational directions (1, a, b): the whole ray (eps-line) is `[1]` | 65521 | `lane/evidence/ray_sample_p65521.txt` (`lane/ray_sample.py`) |
+| The six coordinate lines (1, g, 1), (1, -2, s), (3, 6, s), (3, -12, s), (3, g, 2), (3, -7, s), guard t: `[1]` | 65521 and 65519 | `lane/evidence/msolve_lines.txt` |
+| The eps-line of M112's direction: `[1]` in 1.4 s, eps = 0 included | 65521 | NOTES item 4 |
+| eps = 0 is regular at Q = (-1,2,-1/2), (2,-1,3), (1,1,1): degree-18 rank 1402, e_0 in the row span | 2^31-1 | NOTES item 2 |
+| Joint Macaulay probes: (1, g, 1) has lowest d(g) = g^6 at D = 48 (46 fails); (1, -2, s) has d(s) = s^5 at D = 46 | 2^31-1 | `lane/evidence/probe_1g1div_w864421_D48.txt`, `probe_1m2sdiv_w864421_D46.txt` |
+| M60's general line (3+5t, -7+2t, 2+11t): the guard product (3+5t)^5 (2t-7)^6 (2+11t)^5 lies in the row span at D = 55; no exceptional point off the guards | 2^31-1 (one prime) | LINES M60gen log, read by the orchestrator (INBOX 08:30); the job is still running |
+
+## 3. The price of a family certificate (brief item 2), and the prediction for more parameters (item 3)
+
+**Line annihilator.** The brief's "line annihilator" is the lowest-degree d(t) in the row span of the Macaulay matrix
+in the jets AND the parameter at degree D. `affcert.py`'s probe reports it, factored mod 2^31-1.
 
 | family | weights (jets / parameter) | D | d(t) | rank (rows) | exact certificate |
 |---|---|---|---|---|---|
 | eps-line of M112's direction (= the ray) | 4,3,2,2,1 / 1 | 22 (21 fails) | 1 | 15311 (18513) | 14961 rows, DEN 109375 bits, 410 MB, 30 min |
-| the point (-1,2,-1/2) | 4,3,2,2,1 / - | 18 | 1 | 4571 | DEN 12772 bits, 4.5 MB, 20 s |
-| the point (3,-7,2) | 4,3,2,2,1 / - | 18 | 1 | 4571 | DEN 19805 bits, 7 MB, 30 s |
-| line (1, g, 1), factors g divided out | 8,6,4,4,2 / 1 | 48 (46 fails) | g^6 | 39360 (47151) | cluster (LINES) |
-| line (1, -2, s), factors s divided out | 8,6,4,4,2 / 1 | 46 | s^5 | 31361 (36421) | cluster (LINES); local chain running |
-| line (3, 6, s) | 8,6,4,4,2 / 1 | 46 | s^5 | - | 29926 rows, DEN 230267 bits, 1.7 GB, 3 h 19 (cluster, 32 cores) |
+| the point (-1, 2, -1/2) | 4,3,2,2,1 / - | 18 | 1 | 4571 | DEN 12772 bits, 4.5 MB, 20 s |
+| the point (3, -7, 2) | 4,3,2,2,1 / - | 18 | 1 | 4571 | DEN 19805 bits, 7 MB, 30 s |
+| line (1, g, 1), factors g divided out | 8,6,4,4,2 / 1 | 48 (46 fails) | g^6 | 39360 (47151) | cluster LINES 1g1 running |
+| line (1, -2, s), factors s divided out | 8,6,4,4,2 / 1 | 46 | s^5 | 31361 (36421) | cluster LINES 1m2s running; local run stopped at 8000 of about 15-20k lifting steps (Section 7) |
+| line (3, 6, s) | 8,6,4,4,2 / 1 | 46 | s^5 | - | 29926 rows, DEN 230267 bits, 1.7 GB, 3 h 19 (32 cores) |
 | line (3, -12, s) | 8,6,4,4,2 / 1 | 46 | s^5 | - | 29888 rows, DEN 268918 bits, 2.0 GB, 2 h 45 |
 | line (3, -7, s) | 8,6,4,4,2 / 1 | 46 | s^5 | - | 29964 rows, DEN 306829 bits, 2.3 GB, 2 h 48 |
-| M60's general line (3+5t, -7+2t, 2+11t), guards divided out | 8,6,4,4,2 / 1 | 55 | (3+5t)^5 (2t-7)^6 (2+11t)^5 | - | lifting on the cluster |
-| line (1, g, 1), weights 4,3,2,2,1 / 1 | | 24, 25, 26 fail | - | - | - |
-| brief's form on the ray (M119's degree-18 multipliers, cofactors in eps) | graded | N > 40 | - | - | - |
+| M60's general line (3+5t, -7+2t, 2+11t), guards divided out | 8,6,4,4,2 / 1 | 55 | (3+5t)^5 (2t-7)^6 (2+11t)^5 | - | lifting on the cluster (about 2 s per step) |
+| line (1, g, 1), weights 4,3,2,2,1 / 1 | - | 24, 25, 26 fail | - | - | - |
+| the brief's form on the ray (M119's degree-18 multipliers, cofactors in eps) | graded | fails up to N = 40 | - | - | - |
 
-msolve (F4 mod p, guard by a Rabinowitsch row) on the same families: ray 1.4 s; (1, g, 1) 44-76 s, 1.3 GB;
-(1, -2, s) 57 s, 0.8 GB, both [1] at two primes; plane h0 = s0 226 s, 32 GB (cluster); a general line and the plane
-h0 = 1: more than 3-4 GB (cluster).
+**d_l mod two primes.**
+- msolve (F4 mod p, guard by a Rabinowitsch row) decides every coordinate line at 65521 and 65519: (1, g, 1) in 44-76 s
+  and 1.3 GB; (1, -2, s) in 57 s and 0.8 GB.
+- The Macaulay d(t) at a second prime is not computed: where an exact identity exists, it supersedes a second
+  prime.
 
-## Relation to the graph (proposals for the referee and the merge)
+**Heights.**
+- About 7 bits per unit of rank on rays (3 at points).
+- A ray certificate is about 8.5 times the point certificate in the same direction: 109375/12772 for M112's
+  direction, 168744/19805 for (3, -7, 2).
+- Lines at D = 46: 230-307 kbit, about 8-10 bits per row.
 
-All under the graph's quantifiers in (h0, g0, s0) = M119's (h, g, s); stage = the nominal stage; "relative to M119's
-presentation" = the residuals of `swarm/M119/review/gen_full.py` (sha256 f75c7748..) are necessary conditions where
-h0 g0 s0 != 0 (M119 REVIEW verdicts 1, 4, ACCEPTED).
+**Two parameters (item 3).** Mod p, msolve decides a plane through the origin in minutes (32 GB) and the affine plane
+(1, g, s) in 3 h (386 GB). Exactly, a single Macaulay certificate for a cone family is about 200k x 200k at degree
+48 (7 variables), and its lifting would take weeks: out of reach in this form.
 
-- New fact, part of (AX)(i) [73f54d5f]: **(AX)(i) at stage 10 on eight whole rays (M123).** For Q = (-1, 2, -1/2)
-  (M112's point), (3, -7, 2) (M60's lines meet there), (1, 1, 1), (1, -2, 3/2) (X29's point), (1, 1, 3/4),
-  (1, 1, -2), (1, 3, 2), (-2, 5, 1), J_10(t Q) is empty for every t != 0, complex jets included. [exact | internally checked by two programs], relative to M119's
-  presentation; independent of qexp, CORE10, M112. Files `swarm/M123/lane/RAYS.md`, `lane/evidence/ray*.txt`.
-  Note: implies stage 15 and 17 on M112's line (M120's ILINE6/ILINE7 there in M112's presentation).
-- New structure fact: **the hidden grading of M119's stage-10 numerators** (exact; `lane/grading.py`), with the
-  consequences "parameter space P(1,1,1,2)", "a ray is an eps-line" and "lines meet eps = 0 at infinity".
-- **[7773d0ac] becomes exact** (both lines (3, 6, t) and (3, -12, t)) and **M60's line (3, -7, t) of [1de2d8ff]**:
-  exact certificates checked by two programs inside the cluster jobs (R10-R12), relative to M119's presentation;
-  a referee's independent check of the certificates (on the cluster, where they are kept) is the next step.
-- Evidence lines (CLAIM, a second engine: M119's presentation, msolve, guard t, two primes 65521/65519) for
-  [0ffe66e9] (1, -2, t), [1de2d8ff] (3, t, 2); and for M119's line (1, t, 1). `lane/evidence/msolve_lines.txt`.
-  Their exact certificates are running (LINES 1g1, 1m2s, 3g2).
-- Note on [73f54d5f]: "the plane h0 = s0 is decided at stage 10 mod 65521 (M123, msolve on the cone family
-  (1, a, 1, eps), 226 s; second prime: CONES)" -- the first plane decided at stage 10. Further planes: CONES;
-  everything with h0 != 0: FAMILIES chart_h1.
+**Three parameters (prediction).** The chart h = 1 (job chart_h1, 760 GB) is about the limit of msolve mod p. An
+exact statement for all of h0 != 0 needs a different route (Section 10): a rank statement on the degree-22 ray
+matrix over the plane of directions, or interval-certified boxes of directions. The grading makes rays the natural
+unit; certificates cost degree 22 on every ray tested.
 
-## What this says about the structure of the problem (graded)
+## 4. Relation to the graph (proposals for the referee and the merge)
 
-- (exact, `lane/grading.py`; reading from M119's coordinates) The grading: the coefficient of x^a y^b z^c in chi has
-  weight 2a + c, h, g, s weight 1, and a hidden constant eps of weight 2 normalises the quadratic part
-  (chi = y + eps (xy - h xz) + ..). It is the PARABOLIC scaling (x, y, z) -> (mu^2 x, y, mu z) with the field
-  direction y fixed; the determinant conditions are invariant under linear coordinate changes up to a constant, so
-  the scaling maps jets to jets. What is not trivial (any system can be homogenised): all defects are even (the known
-  z-parity, so eps = kappa^2 is a variable), and with these jet weights eps has degree <= 9 and never raises M119's
-  weighted degree. The grading is unique (the term-difference lattice has rank 8 of 8 without eps, 8 of 9 with it),
-  so the parameter space P(1,1,1,2) is genuinely 3-dimensional. M121's dilation weights with a homogenising kappa
-  of weight 1 on the raw Cauchy system are a different homogenisation (and gave no identity up to degree 22).
-- (exact consequence) Every line P + tQ of the chart R^3 meets the divisor eps = 0 at t = infinity, at (Q : 0); a
-  ray tQ is the single direction Q with eps varying, and its guards are constant. Hence the brief writer's t^15 at
-  the origin of M112's ray is a chart effect: on the eps-line the annihilator is 1 (no exceptional point at all,
-  eps = 0 included).
-- (computed) The cost of an exact family certificate is governed by how the family parameter enters the generators.
-  In M119's jet weights (4,3,2,2,1), the excess of the generators' weighted degrees over M119's (7..12) is 0 for eps,
-  at most 4 (in half units) for g or s with the parameter at half weight, 11-12 for h and for general lines. The
-  observed Macaulay degree is 22 for rays (18 + 4; no eps^b target helps at 20 or 21) and 2 x 22 + excess for lines
-  (48 for (1, g, 1), 46 for (1, -2, s)). The certificate's height is about 7 bits per unit of rank on rays (3 at
-  points): 110-170 kbit, so 7-11k lifting steps.
-- (computed, mod p) No exceptional point anywhere: rays, the six coordinate lines, the plane h = s are all the unit
-  ideal off the guards. Together with the census [73f54d5f] this supports: (i) at stage 10 holds for every complex
-  (h0, g0, s0) with h0 g0 s0 != 0 (M119's open question 1). The decisive mod-p test is FAMILIES' chart_h1.
+All statements use the graph's quantifiers in (h0, g0, s0) = M119's (h, g, s). "Relative to M119's presentation"
+means: the residuals of `swarm/M119/review/gen_full.py` (sha256 f75c7748..) are necessary conditions where
+h0 g0 s0 != 0 (M119 REVIEW verdicts 1 and 4, ACCEPTED).
 
-## What failed, and its exact scope
+- **[7773d0ac] becomes exact** (both lines (3, 6, t) and (3, -12, t)), and so does **M60's line (3, -7, t) of
+  [1de2d8ff]**: [exact | internally checked by two programs, inside the cluster jobs], relative to M119's
+  presentation. Files: Section 1a. Next step: a referee's check of the certificates on the cluster.
+- New fact, part of (AX)(i) [73f54d5f]: **(AX)(i) at stage 10 on eight whole rays (M123).** For Q = (-1, 2, -1/2),
+  (3, -7, 2), (1, 1, 1), (1, -2, 3/2), (1, 1, 3/4), (1, 1, -2), (1, 3, 2), (-2, 5, 1), J_10(t Q) is empty for every
+  t != 0, complex jets included. [exact | internally checked by two programs], relative to M119's presentation.
+  Files: `swarm/M123/lane/RAYS.md`, `lane/evidence/ray*.txt`.
+- New structure fact: **the hidden grading of M119's stage-10 numerators** (exact; `lane/grading.py`). Consequences:
+  the parameter space is P(1,1,1,2); a ray is an eps-line; every line meets eps = 0 at infinity.
+- Note on [73f54d5f]: "the plane h0 = s0 and the plane (1, g0, s0) are decided at stage 10 mod 65521 (M123, msolve:
+  the cone family (1, a, 1, eps) in 226 s; the plane in 3 h 07)". These are the first planes decided at stage 10.
+- Evidence lines (CLAIM, a second engine: M119's presentation, msolve, guard t, two primes 65521 and 65519):
+  [0ffe66e9] (1, -2, t), [1de2d8ff] (3, t, 2), and M119's line (1, t, 1). File: `lane/evidence/msolve_lines.txt`.
+  Their exact certificates are running (LINES 1m2s, 3g2, 1g1).
+- M60's general line of [1de2d8ff]: a guard-product target at D = 55 mod 2^31-1 (CLAIM, one prime); exact certificate
+  running (M60gen).
 
-- The brief's certificate form on a ray: M119's degree-18 multiplier sets with cofactors polynomial in the parameter,
-  in the graded shape (cofactor of row (i, mu) of degree <= N - rho_i - nu.mu): no certificate up to N = 40 on M112's
-  eps-line (mod 2^31-1), although the line has no exceptional point. Scope: only this multiplier set; the joint
-  Macaulay matrix (jet weight allowed to exceed 18) succeeds at degree 22.
-- Singular std/lift mod 32003 on the eps-line system: no answer in 1100 s (msolve: 1.4 s). Scope: Singular's
+## 5. What this says about the structure of the problem (graded)
+
+- **The grading** (exact, `lane/grading.py`; the reading comes from M119's coordinates).
+  - Weights: the coefficient of x^a y^b z^c in chi has weight 2a + c, and h, g, s have weight 1. A hidden constant
+    eps of weight 2 normalises the quadratic part (chi = y + eps (xy - h xz) + ..).
+  - In jet weights nu = (5,4,3,3,2) on w = (a40, a41, a42, a30, a31), every term of numerator i has weight
+    rho_i - 2k, with rho = (14,12,20,18,22,20,18,26,24,28).
+  - So P^_i(lam^nu w; lam h, lam g, lam s, lam^2 eps) = lam^rho_i P^_i(w; h, g, s, eps).
+  - It is the PARABOLIC scaling (x, y, z) -> (mu^2 x, y, mu z), with the field direction y fixed.
+  - What is not trivial (any system can be homogenised): all defects are even (the known z-parity). With these jet
+    weights, eps has degree <= 9 and never raises M119's weighted degree.
+  - The grading is unique: the term-difference lattice has rank 8 of 8 without eps and 8 of 9 with it. So the
+    parameter space P(1,1,1,2) is genuinely 3-dimensional.
+  - M121's dilation weights, with a homogenising kappa of weight 1 on the raw Cauchy system, are a different
+    homogenisation; they gave no identity up to degree 22. The brief's premise "no grading" holds only for the raw
+    system.
+- (exact consequence) Every line P + tQ of the chart R^3 meets the divisor eps = 0 at t = infinity. A ray t Q is the
+  single direction Q with eps varying, and its guards are constant. Hence the t^15 the brief writer found at the
+  origin of M112's ray is an effect of the chart: on the eps-line the annihilator is 1.
+- (exact) Numerators 1, 2, 3, 6, 7, 8 are divisible by gs, hs, hgs, gs, hs, hgs, so the Laurent shifts are not
+  tight. Guard multiplicities read from the raw numerators include these monomial factors.
+- (computed) **Cost** depends on how the parameter enters the generators. In M119's jet weights (4,3,2,2,1), the
+  generators' weighted degrees exceed M119's (7..12) by:
+  - 0 for eps;
+  - at most 4 (in half units) for g or s, with the parameter at half weight;
+  - 11-12 for h and for general lines.
+
+  The observed degree is 22 for rays. For lines it is 2 x 22 + the excess: 46 for s-lines, 48 for (1, g, 1), 55 for
+  M60's general line.
+- (computed, mod p) No exceptional point anywhere: the rays, the six coordinate lines, two planes and M60's general
+  line give the unit ideal off the guards. With the census [73f54d5f], this supports (i) at stage 10 for every
+  complex (h0, g0, s0) with h0 g0 s0 != 0 (M119's open question 1). The decisive mod-p test is chart_h1 (Section 8).
+
+## 6. What failed, and its exact scope
+
+- **The brief's certificate form on a ray.** These are M119's degree-18 multiplier sets with cofactors polynomial in
+  the parameter, in the graded shape (the cofactor of row (i, mu) has degree <= N - rho_i - nu.mu). No certificate up
+  to N = 40 on M112's eps-line (mod 2^31-1), although that line has no exceptional point. Scope: only this multiplier
+  set. The joint Macaulay matrix, with jet weight allowed to exceed 18, succeeds at degree 22.
+- **Line weights.** On (1, g, 1), the weights (4,3,2,2,1 | 1) fail at degrees 24-26. The parameter needs half weight
+  on lines.
+- **Singular** std/lift mod 32003 on the eps-line system: no answer in 1100 s (msolve: 1.4 s). Scope: Singular's
   default std in dp, one run.
-- Workstation msolve on the plane h = 1 (two parameters) and on a general line: out of memory at 3-4 GB. Scope:
-  memory only; the cluster runs these.
-- Exact certificates for general lines (and the h-line) in this form: the generators' integers reach 80-127 bits
-  (handled now by `lane/dixon_wide.c`) and the Macaulay degree is expected near 56 (half weight), i.e. 70-110k rows:
-  cluster scale, possibly days. Not shown to fail; LINES measures it.
+- **Workstation memory (3-5 GB).**
+  - msolve on the plane h = 1, on general lines and on eps = 0 over all directions: out of memory. These went to the
+    cluster.
+  - FLINT's nmod_mat rref/lu at N = 44: out of memory. Replaced by M120's Dixon solver.
+- **Exact lines on the workstation.** The one-hour limit of `swarm/sw run` stopped them until the lifting was made
+  resumable (`--resume`, `chain_cert.sh`). The first chained run lost its state file to a JSON bug: FLINT integers
+  in the target. This is fixed, and its 400 steps were recovered.
+- **Exact planes.** A single Macaulay certificate is about 200k x 200k; not attempted (Section 3).
 
-## Unfinished runs; pending cluster requests
+## 7. Unfinished local run: the line (1, -2, s0) [0ffe66e9]
 
-(state at the end of the lane; `cluster/README.md` has the commands and how to read each end)
+**State.**
+- Stopped cleanly at 08:50 by its time budget, on the orchestrator's request, after **8000 lifting steps** (248000
+  bits mod 2^31-1).
+- The digits are in `abcd.out` (400 steps) and `abcd_1.out` (7600 steps), with the last residual in
+  `abcd_1.out.d`. `state.json` lists both segments, the residual's checkpoint and the target t^5.
+- All files are in `swarm/M123/scratch/lane/cert/1m2s_D46.cert.work/`, about 1.4 GB with `abcd.in`. Keep them to
+  resume.
+- Probe at D = 46: d(s) = s^5. The system has 36421 rows x 36352 columns, 31361 unknowns.
 
-- FAMILIES (msolve mod p): chart_h1 at 65521 and 65519 (all of h0 != 0; 760 GB each), plane1gs (the plane h0 = 1).
-- LINES (exact certificates): 1g1, 1m2s, 36s, 3m12s, 3g2, 3m7s (running at 04:16), hm72, M60gen, lineA (waiting).
-  M60gen should be resubmitted from a commit at or after e704d7f (wide right-hand side; see the README's correction).
-- CONES (msolve mod p, two primes): ten planes through the origin, each containing graph lines.
-- EPS0 (msolve mod p): the divisor eps = 0 over all directions.
+**Resume.** From the repository root; each run fits the one-hour limit:
 
-## Ideas not pursued; what I would try next
+    SW_MEM_GB=5 SW_TIMEOUT=3600 swarm/sw run M123 swarm/M123/lane/affcert.py swarm/M123/scratch/brief/m119/full_residuals.txt t 1 "(-2)" t 1 46 swarm/M123/scratch/lane/cert/1m2s_D46.cert --weights 8,6,4,4,2,1 --tvar t --tmax 24 --guard-target t --divide-guards t --threads 8 --solve --s32 --lean --batch 400 --resume --budget 2700 --stop-at-sample
 
-- **All of h0 != 0 from one rank statement** (NOTES item 18): the degree-22 ray matrix M(a, b) over the plane of
-  directions (1, a, b); if its rank never drops off a b = 0, every ray has a degree-22 certificate. Mod p the
-  rank-drop locus could be searched along lines of directions (a cone family); a proof needs the minors.
-- **D_ell by a covering of directions.** D_ell is a cone; a ray certificate at degree 22 exists on a Zariski-open set
-  of directions (rank 15311 with 1 in the row span is an open condition). Interval arithmetic on the 18513 x 16303
-  ray matrix over a box of directions (a lower bound for a 15311-minor's smallest singular value against the
-  variation over the box) would certify whole boxes; finitely many boxes cover any compact set of directions inside
-  D_ell. The obstacle is the boundary (guards g s = 0 and v = 0), near which boxes must shrink: it needs a separate
-  local argument there (the guard annihilators). Large but conceivable; it would give (i) on compact parts of D_ell
-  exactly.
-- **Exact planes.** msolve decides a plane through the origin in minutes (F4 matrices about 50k x 70k), but a single
-  Macaulay certificate for a cone family is about 200k x 200k at degree 48 (7 variables): out of reach. An exact
-  route would trace F4 over Q (sequence of exact reductions, Traverso-style trace), or the rank statement above
-  restricted to a line of directions. Estimate: weeks of engineering, cluster days.
-- **Lines on the workstation**: resumable lifting across several one-hour `sw run`s (dixon's resume mode and the
-  digits on disk, both in place) would make (1, -2, s) and (1, g, 1) local (about 2-3 h each). Not done: the
-  cluster has them.
-- **The parabolic scaling at every stage**: if each stage's jet equations carry the same grading (expected from the
-  invariance of the determinant conditions), the ray trick applies at stages 11-17 and to (ii-a) (rays of M120's
-  systems), and every line study (M60, X38, M119) can be redone on rays and cones.
+- Exit 4: run the same command again.
+- Exit 5: the 40-entry sample reconstructed. Run the same command with `--finish` in place of
+  `--resume --budget 2700 --stop-at-sample`. That run reconstructs, checks exactly and writes the certificate.
+- Then run `swarm/sw run M123 swarm/M123/lane/certcheck.py swarm/M123/scratch/lane/cert/1m2s_D46.cert
+  swarm/M123/scratch/brief/m119/full_residuals.txt`.
+- Alternatively, `bash swarm/M123/lane/chain_cert.sh 1m2s 46 "t 1 (-2) t 1" --weights 8,6,4,4,2,1 --tvar t
+  --tmax 24 --guard-target t --divide-guards t` does all of this. It resumes from `state.json`.
+
+**Expected remaining time.**
+- The other s-lines needed DEN 230-307 kbit, so about 15-20k steps in all, i.e. 7-12k more.
+- The resumed run did 0.33 s per step after 4.5 min of LU. That is one or two more runs (45-90 min).
+- Then the finishing run: about 2 GB of output, untested at this size, and it may approach the one-hour limit.
+- Then certcheck.
+- In all 2-3 h.
+
+**Recommendation.** The cluster job LINES 1m2s (restarted at 06:01; similar lines took 2 h 45 - 3 h 19) computes the
+same certificate and should finish first. Resume locally only if it fails. Otherwise delete the work directory.
+
+## 8. Cluster jobs still running or waiting, and how to read them
+
+The commands are in `cluster/README.md` and the SUB rows in `rounds/R13/JOBS.md`.
+
+**General rules.**
+- **msolve with `-l 44`:**
+  - `[1]` means the unit ideal mod p: no zero off the guards (CLAIM).
+  - Any other basis means a non-trivial ideal mod p, either candidate exceptional points or an artefact of a guard.
+    It needs a follow-up and is not expected.
+  - Out of memory or time: no conclusion.
+- **LINES (`lane/auto_cert.sh`):**
+  - `== TAG: a target lies in the row span at D = ..`, then `RESULT: CERTIFICATE VERIFIED` and `CERTIFICATE OK`,
+    plus a sha256 line: exact, lane-checked, as in Section 1a.
+  - No target up to DMAX: no conclusion. A higher degree is needed; this does not indicate an exceptional point.
+  - A d(t) with a factor other than the guards at every D: the roots of that factor are candidate exceptional
+    points. Check them with msolve at the point.
+  - mit_preemptable: a preempted job restarts from scratch; its pinned commit cannot resume. A job that times out
+    has no result.
+
+| job | what | outcomes and their meaning | keep? |
+|---|---|---|---|
+| FAMILIES chart_h1, 65521 (31049913) and 65519 (31049914); 760 GB each; running since 02:54 | msolve on (h, g, s, eps) = (1, a, b, c), guards a, b, c: every (h0, g0, s0) with h0 g0 s0 != 0, as (1, g0/h0, s0/h0, 1/h0^2) | `[1]` at both primes: (i) at stage 10 for EVERY complex (h0, g0, s0) with h0 g0 s0 != 0, mod p (CLAIM at two primes). This is the strongest statement for (i) at stage 10 and answers M119's open question 1 mod p. It subsumes every plane and line result mod p at the same prime. `[1]` at one prime: the same at one prime | yes, decisive |
+| LINES 1g1 (31054940), 96 GB, 24 h | exact; (1, g0, 1), M119's PARAMETER_LINE; D = 48, target g^6 | certificate: the parameter line is closed exactly, with no exceptional g0 != 0 | yes |
+| LINES 1m2s (31054942), restarted 06:01 | exact; (1, -2, s0) [0ffe66e9]; D = 46, target s^5 | certificate: [0ffe66e9] is exact; delete the local state (Section 7) | yes |
+| LINES 3g2 (31054946) | exact; (3, g0, 2) [1de2d8ff]; expected D 46-48 | certificate: a second line of [1de2d8ff] is exact | yes |
+| LINES hm72 (31054957), 256 GB, 48 h | exact; the h-line (t, -7, 2) [1de2d8ff]; DMIN 52, DMAX 60 | certificate: a third line of [1de2d8ff] is exact, and the price of an h-line is measured | yes |
+| LINES M60gen (31054958), 256 GB, 48 h; started 06:01 at bd5099c | exact; (3+5t, -7+2t, 2+11t) [1de2d8ff]; D = 55 found, target (3+5t)^5 (2t-7)^6 (2+11t)^5; lifting, 3000 steps at 7168 s | certificate: M60's general line is exact, and the price of a general line is measured. Expected DEN of a few hundred kbit to 1 Mbit and several GB; it should fit in 48 h. bd5099c predates the wide right-hand side, but the orchestrator checked that the target's coefficients stay below 2^63 | yes |
+| LINES lineA (31054959), 256 GB, 48 h | exact; the random line (1+2t, 3-t, 2+3t) through (1, 3, 2), which lies in D_ell (the brief's "random lines through D_ell") | certificate: a random general line is exact | yes; cancel it first if memory is short, since M60gen also measures the price of a general line |
+| CONES, 65521 (31055221) and 65519 (31055222); waiting | msolve on ten planes through the origin, in sequence (`lane/gen_cones.sh`): h = s, and the planes through the origin containing the graph's CLAIM lines, s = -2h, v = 0 (the boundary of D_ell) | `[1]` per plane: no exceptional point on that whole plane mod p. Each plane contains graph lines, so this is a second engine for them. h = s at 65519 is the second prime for R7 | yes until chart_h1 returns; **cancel if both chart_h1 jobs return `[1]`** (subsumed) |
+| EPS0 (31056532), 380 GB, 24 h; waiting | msolve: the divisor eps = 0 (parameter infinity) over all directions (1, a, b), guards a, b | `[1]`: no direction carries a stage-10 jet at parameter infinity. This is structural only; it explains why rays need no eps^b target, and does not bear on (i) at any point. Not `[1]`: some rays would need an eps^b target, which is harmless for t != 0 | **could be cancelled** (low value per GB) |
+| PLANE2 (31060928), 500 GB; waiting | msolve at 65519 on the brief's plane (1, g0, s0) | `[1]`: the brief's plane at two primes | **cancel if chart_h1 at 65519 returns `[1]`** (subsumed); otherwise yes |
+
+## 9. What is open
+
+- **Exact:**
+  - the lines (1, g0, 1), (1, -2, s0), (3, g0, 2), (t, -7, 2), M60's general line and the random line A (running on
+    the cluster, Section 8);
+  - a referee's check of the three line certificates (on the cluster) and of the eight ray certificates
+    (workstation scratch, regenerable);
+  - all of h0 != 0, D_ell, and any plane: no route at this cost in this form (Sections 3 and 10).
+- **Mod p:** chart_h1 (all of h0 != 0), the CONES planes, the second prime of both planes, and eps = 0.
+- **Not in this lane:** h0 = 0, and part (b) of (ii-a).
+
+## 10. Ideas not pursued; what I would try next
+
+- **All of h0 != 0 from one rank statement** (NOTES item 18). Take the degree-22 ray matrix M(a, b) over the plane of
+  directions (1, a, b). If its rank never drops off a b = 0, every ray has a degree-22 certificate. Mod p, the locus
+  where the rank drops could be searched along lines of directions (a cone family); a proof needs the minors.
+- **D_ell by a covering of directions.** A degree-22 ray certificate exists on a Zariski-open set of directions.
+  Interval arithmetic on the 18513 x 16303 ray matrix over a box of directions would certify whole boxes; finitely
+  many boxes cover a compact set of directions inside D_ell. The boundary (g s = 0, v = 0) needs a separate local
+  argument. This is large but conceivable, and would give (i) exactly on compact parts of D_ell.
+- **Exact planes.** Trace msolve's F4 over Q (matrices about 50k x 70k) instead of one Macaulay matrix. Estimate:
+  weeks of engineering and days on the cluster.
+- **The parabolic scaling at every stage.** If each stage's jet equations carry the same grading (expected from the
+  invariance of the determinant conditions), the ray trick applies at stages 11-17 and to (ii-a). Every line study
+  (M60, X38, M119) can then be redone on rays and cones.
+- **Faster lifting.** The single right-hand side makes each step memory-bound: 0.3-0.5 s for a dense LU 19-24k wide.
+  Several right-hand sides, or digits of several primes per sweep, would cut the time of line certificates.
+
+## 11. Tools (lane/), for the next lane
+
+- `grading.py`.
+- `param_system.py`: the system on any family, with msolve input and guards.
+- `affcert.py`: probe, Dixon lifting, exact check and certificate. Options: `--lean`, `--budget`, `--resume`,
+  `--stop-at-sample`, `--finish`, `--guard-target`, `--divide-guards`, `--s32`.
+- `certcheck.py` and `spotcheck.py`.
+- `dixon_wide.c`: M120's solver with entries below 2^127, a wide right-hand side, and a 32-bit LU in solve mode.
+- Scripts: `run_family.sh`, `auto_cert.sh`, `chain_cert.sh`, `ray_queue.sh`, `gen_residuals.sh`, `gen_cluster.sh`,
+  `gen_cones.sh`, `ray_sample.py`.
+- `RAYS.md`: the proof for rays.
+
+## 12. Found outside the task; rule problems
+
+- `lane/dixon_wide.c`'s 32-bit LU in solve mode halves the dense memory of a Dixon solve. It could help
+  M120/M122/M124-type solves (CERT21D holds 1 TB). Tested on point and ray certificates: identical DEN, and the exact
+  checks guard correctness.
+- **Rule problem:** `swarm/sw run` has a one-hour limit, so a local exact line certificate is impossible unless the
+  lifting is resumable (it now is, Section 7).
+- **Rule problem:** a non-integer `SW_MEM_GB` (such as 4.5) makes `sw`'s test "capped at the RAM available" fail with
+  a bash error. systemd still applies the cap.
+- **Pitfall:** `pgrep -f` or `pkill -f` with a pattern that also occurs in the calling shell's command line kills
+  that shell. Kill by PID only, as the rules say.
+- The brief's premise "M119's system has no grading" (from M121) holds only without a homogenising variable. With
+  eps of weight 2, the eliminated numerators are graded, and that is what makes rays cheap.

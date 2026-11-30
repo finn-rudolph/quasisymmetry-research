@@ -1,4 +1,4 @@
-STATUS 08:35 | now: local exact chain for (1,-2,s) (resumed run lifting); cluster LINES 1g1, 1m2s, 3g2, hm72, M60gen (D'=55, lifting), lineA running | since last: EXACT lines (3,6,s), (3,-12,s), (3,-7,s) from the cluster (two checkers): [7773d0ac] and a line of [1de2d8ff] exact | next: further LINES, chart_h1, CONES/EPS0/PLANE2 (waiting for memory), result.md at about 12:30
+STATUS 08:58 | ended (wrap-up on the orchestrator's request): result.md final | since last: EXACT lines (3,6,s), (3,-12,s), (3,-7,s) (cluster); local s-line run stopped at 8000 steps, resumable | next: none; cluster jobs and their reading in result.md section 8
 
 # M123 notes
 
@@ -153,7 +153,8 @@ STATUS 08:35 | now: local exact chain for (1,-2,s) (resumed run lifting); cluste
     348 s (d(t) = t^5), solve setup 387 s, 32-bit LU done at 651 s, lifting about 0.5 s per step (memory-bound sweeps
     over the 18762-wide LU). The first run died at 08:03 after 400 steps (the state file could not take a FLINT
     integer from the guard target; fixed: explicit ints) and was resumed from its digits and residual (state.json
-    written by hand); the resumed run continues into abcd_1.out. Runs of 45 min with resumes; state in `scratch/lane/cert/1m2s_D46.cert.work/state.json`.
+    written by hand); the resumed run continues into abcd_1.out. Stopped cleanly at 08:50 (orchestrator: wrap up) after 8000 steps
+    (abcd.out 400 + abcd_1.out 7600; state.json current); resume as below or by chain_cert.sh; result.md section 7. Runs of 45 min with resumes; state in `scratch/lane/cert/1m2s_D46.cert.work/state.json`.
     To continue by hand if the chain stops: `SW_MEM_GB=5 SW_TIMEOUT=3600 swarm/sw run M123 swarm/M123/lane/affcert.py
     swarm/M123/scratch/brief/m119/full_residuals.txt t 1 "(-2)" t 1 46 swarm/M123/scratch/lane/cert/1m2s_D46.cert
     --weights 8,6,4,4,2,1 --tvar t --tmax 24 --guard-target t --divide-guards t --threads 8 --solve --s32 --lean
