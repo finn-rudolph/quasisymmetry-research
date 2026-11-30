@@ -9,10 +9,11 @@ Last updated 2026-11-30 04:20 by M123 (Claude Opus 5.5) -- DRAFT; finished at th
    t != 0, complex jets included, relative to M119's presentation. Each is one identity DEN = sum NUM * m * P^_j over
    Z (about 15k rows, DEN 109-169 kbit, 0.4-0.6 GB), checked by two programs that share no code; 20-41 min on the
    workstation. Proof and certificates: `lane/RAYS.md`, `lane/evidence/ray*.txt`.
-2. **Mod p, a whole plane has no exceptional point:** on the plane h0 = s0 through the origin the ten stage-10
-   numerators have no common zero with g0 h0 != 0 (msolve `[1]` at 65521, 226 s, cluster job 31049916): the first
-   plane decided at stage 10. Running: the chart h0 = 1 of all parameters (FAMILIES, two primes) and nine more planes
-   (CONES). Mod p at two primes, msolve also decides all six coordinate lines of the graph (`[1]`).
+2. **Mod p, whole planes have no exceptional point:** the plane h0 = s0 through the origin (msolve `[1]` at 65521,
+   226 s, 32 GB) and the brief's plane (1, g0, s0) (`[1]` at 65521, 3 h 07, 386 GB): the ten stage-10 numerators have
+   no common zero there off the guards. The first planes decided at stage 10 (the graph: "no plane is decided at
+   stage 10"). Running: the chart h0 = 1 of all parameters (FAMILIES, two primes) and nine more planes (CONES). Mod p
+   at two primes, msolve also decides all six coordinate lines of the graph (`[1]`).
 3. **Rays are cheap because of a grading.** With weights nu = M119's + 1 = (5,4,3,3,2) on the jets and 1 on h, g, s,
    all terms of a numerator differ in weight by even numbers (the z-parity), so the numerators are the slice eps = 1
    of quasi-homogeneous P^_i(w; h, g, s, eps), eps of weight 2 (the normalisation of the quadratic part of chi; the
@@ -42,7 +43,8 @@ referee yet)
 | R4 | J_10(3, -7, 2) = {} (M60's four lines meet there); J_10(-1, 2, -1/2) = {} | exact, two programs | `lane/evidence/ptM60_D18.txt`, `pt112test_D18.txt` |
 | R5 | eps-line of M112's direction: the ideal of the P^_i in Q[w, eps] is the unit ideal mod 65521 (msolve 1.4 s): no zero at any eps, eps = 0 included | CLAIM (one prime) | NOTES item 4 |
 | R6 | eps = 0 is regular: at (Q, 0) for Q = (-1,2,-1/2), (2,-1,3), (1,1,1) M119's degree-18 matrix has rank 1402 and e_0 in its row span | CLAIM (mod 2^31-1) | NOTES item 2 |
-| R7 | Plane h0 = s0: no common zero with g0 h0 != 0 | CLAIM (one prime; second prime in CONES) | cluster 31049916 |
+| R7 | Plane h0 = s0 (through the origin): no common zero with g0 h0 != 0 | CLAIM (one prime; second prime in CONES) | cluster 31049916 |
+| R7b | The brief's plane (1, g0, s0): no common zero with g0 s0 != 0 (msolve 3 h 07, 386 GB, F4 to degree 18) | CLAIM (one prime) | cluster 31049915 |
 | R8 | Line (1, g0, 1): no zero for g0 != 0 (msolve with guard, 44 s); joint Macaulay matrix: lowest d(g) in the row span is g^6 at degree 48 | CLAIM (mod p) | NOTES items 4, 11 |
 | R9 | Line (1, -2, s0): lowest d(s) is s^5 at degree 46; msolve with guard s: [1] at 65521 and 65519 | CLAIM (two primes) | NOTES item 11, `scratch/lane/msl/summary.txt` |
 

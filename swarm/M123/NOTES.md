@@ -106,7 +106,10 @@ STATUS 05:58 | now: follow-up exact rays (1,1,-2), (1,3,2), (-2,5,1) with the le
     which come from qexp/CORE10/M25/M60 engines).
 15. **Cluster, FAMILIES (msolve, -l 44, guards at weight 4):** cone_hs = the plane h0 = s0 through the origin,
     (1, a, 1, eps), guards a, eps: [1] at 65521 in 226 s, 32 GB (job 31049916): no exceptional point on the whole plane
-    mod p (CLAIM, one prime; the second prime is in CONES). chart_h1 (both primes) and plane1gs: running.
+    mod p (CLAIM, one prime; the second prime is in CONES). **plane1gs = the brief's plane (1, g, s), guards g, s: [1]
+    at 65521 in 3 h 07, 386 GB, F4 up to degree 18 (job 31049915)**: the plane h0 = 1 has no exceptional point mod p.
+    Note the cost ratio: the cone (one direction parameter + eps) 226 s / 32 GB against the affine plane (two
+    direction parameters) 3 h / 386 GB: the eps-direction is cheap for msolve too. chart_h1 (both primes): running.
 
 16. In the joint weights (4,3,2,2,1 | eps 1) the maximum of (M119 weight + eps-power) over the terms of each
     numerator is exactly M119's generic degree, and eps-terms attain it (36..2053 terms per numerator): eps acts as
@@ -150,6 +153,19 @@ STATUS 05:58 | now: follow-up exact rays (1,1,-2), (1,3,2), (-2,5,1) with the le
   30-60 min (certcheck is pure Python): the six coordinate lines should end about 2-4 h after their start (04:16).
 - If a fresh agent continues: read the OUT rows, record each result in result.md (the tables there), and for each
   exact line propose the graph change (result.md, "Relation to the graph").
+
+## Found outside the task (for the final message)
+- M119's numerators carry monomial factors (item 7): any multiplicity count at the guards from them (e.g. the brief
+  writer's (7, 7, 6)) includes spurious factors.
+- lane/dixon_wide.c: wide entries (< 2^127), a wide right-hand side, and a 32-bit LU in the SOLVE mode
+  (ABCD_S32=1): half the dense memory of M120/M122/M124's Dixon solves (CERT21D holds 1 TB). Tested on point and ray
+  certificates (identical DEN; the exact checks guard correctness).
+- swarm/sw run: a non-integer SW_MEM_GB (4.5) makes the "capped at the RAM available" test fail with a bash error and
+  skips it (systemd still gets MemoryMax=4.5G). The one-hour limit of sw run blocks local exact line certificates
+  (they need about 1.5-2 h of LU and lifting); a resumable mode would fix it (dixon resume + digits on disk).
+- The brief's premise "M119's system has no grading" (from M121) holds for the raw Cauchy system without a
+  homogenising variable; the eliminated numerators have the parabolic grading with eps of weight 2 (item 1), which
+  is what makes rays cheap.
 
 ## Pitfall met
 - `pgrep -f`/`pkill -f` with a pattern that also occurs in the calling shell's command line kills that shell (exit
