@@ -6,20 +6,21 @@ everything since 7f3423a (named at the top of R13's `LANES.md`).
 
 ## Now (30 Nov 09:35)
 
-- **No lane running.** The user is back (08:4x); the overnight mandate of 30 Nov 00:00 has lapsed: new lanes,
-  referees and follow-ups wait for the user. Never without the user: closing the round, graph changes, rules.
+- **No lane running; M123's referee running.** The overnight mandate of 30 Nov 00:00 has lapsed (the user, 09:4x):
+  lanes start only with the user; referees always start at once, without asking. Never without the user: closing
+  the round, graph changes, rules.
 - Lane time limit: at most 5 h (the user, 30 Nov). Workstation memory: one 9 GB cap for all agents' runs.
 - Watcher: started 09:2x by this session (background Bash; restart after every exit):
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig' bash swarm/ORCH/watch_cluster_local.sh`.
   The ssh ControlMaster was renewed 30 Nov 08:2x (24 h); after a drop the watcher stays alive but silent.
 - Next free IDs: M125, X59, S2.
 
-## M123 ((i) at stage 10 by family certificates): ENDED 08:55, referee held
+## M123 ((i) at stage 10 by family certificates): ENDED 08:55, referee running
 
-- **Do not start M123's referee until the user says so.** Final `swarm/M123/result.md` (a315064). The referee batches
-  M123's cluster results and runs refcheck.py on the LINES certificates (1.5-2.3 GB each on the cluster, as in
-  M120's REFCHK). M123's rule notes for the user: `pgrep -f` matching the caller's own command line kills the caller
-  (SW_MEM_GB whole numbers: already in HOWTO).
+- **Referee started 09:4x** (Opus xhigh, cores 0-7, 6 GB; ID in `swarm/.state/M123.referee`). It reviews what is in;
+  its cluster requests (refcheck on the LINES certificates, kept on the cluster) come as `swarm/M123/cluster/README.md`
+  sections, which I submit; later results of M123's jobs go to it as addenda. Final `swarm/M123/result.md`
+  (a315064). `pgrep -f` pitfall (result.md §12): wording for COMMON.md proposed to the user (09:4x).
 - Exact by the lane's two checkers (cluster, `rounds/R13/JOBS.md`): LINES 36s, 3m12s, 3m7s (08:29), **1m2s (09:19:
   CERTIFICATE OK, sha256 d50c7dcd..)**. So M123's local checkpoint `swarm/M123/scratch/lane/cert/1m2s_D46.cert.work/`
   (1.4 GB) is no longer needed (result.md §7); deleting it was refused by the permission check: the user decides.
@@ -55,11 +56,10 @@ everything since 7f3423a (named at the top of R13's `LANES.md`).
 
 ## Waiting for the user
 
-1. M123's referee (held). M120's follow-up lanes (proposed 29 Nov 22:00). Next lanes in R13's `LANES.md`: theory of
-   the cokernel at infinity (assessment D5), held.
-2. `rounds/R13/astra_ultra_assessment.md` (assessment for the user, 29 Nov 23:40; its D1, D2, D5 are cited in
-   `LANES.md`) is untracked: commit it or not.
-3. Parked: X58's four lanes (STRATEGY.md: none serves (i) or (ii-a) directly); exact Q-models as tool facts.
+1. Follow-up lanes proposed to the user (30 Nov 09:4x; M120's of 29 Nov 22:00 folded in), not agreed. Next lanes
+   in R13's `LANES.md`: theory of the cokernel at infinity (assessment D5, `rounds/R13/astra_ultra_assessment.md`),
+   held.
+2. Parked: X58's four lanes (STRATEGY.md: none serves (i) or (ii-a) directly); exact Q-models as tool facts.
 
 ## For R13's close
 
