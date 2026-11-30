@@ -1,0 +1,71 @@
+cluster_out.py copy of job 31014723 (request M120/MODELCERT), 11-29 22:09 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+31014723|M120-modelcert|mit_preemptable|COMPLETED|0:0|00:35:10|1-00:00:00|2026-11-29T21:31:09|2026-11-29T22:06:19|0|node4002|32|128G||~/orcd/scratch/orch/mhd_m120_l21b|~/orcd/scratch/orch/mhd_m120_l21b/../out/M120/MODELCERT/slurm-%j.out
+31014723.batch|batch||COMPLETED|0:0|00:35:10||2026-11-29T21:31:09|2026-11-29T22:06:19||node4002|32||7973704K||
+31014723.extern|extern||COMPLETED|0:0|00:35:43||2026-11-29T21:31:09|2026-11-29T22:06:52||node4002|32||||
+
+== Slurm log slurm-31014723.out (6391 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd_m120_l21b/../out/M120/MODELCERT/slurm-31014723.out
+host node4002 job 31014723 restart 0 start 2026-11-29T21:31:10-05:00 checkout 4b278735: mkdir -p ../out/M120/MODELCERT && python3 swarm/M120/lane/lucert_auto.py univ 18 ../out/M120/MODELCERT --raw swarm/M120/lane/raw29.json --zero t2j1,t3j1 --threads 32 2>&1 | tee ../out/M120/MODELCERT/lucert.log
+msolve: 0.11.0+dev ~/opt/msolve-master-znver4/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+~ ~/orcd/scratch/orch/mhd_m120_l21b/swarm/M120/lane/luprobe.py univ 18 ../out/M120/MODELCERT/forms_D18_p1.txt --raw swarm/M120/lane/raw29.json --mult r2 --prime 2147483647 --threads 32 --parity 1 --work ../out/M120/MODELCERT/work_probe_D18 --cols ../out/M120/MODELCERT/cols_D18 --zero t2j1,t3j1
+[      1 s] univ, zero ('t2j1', 't3j1'), extra (), system raw29.json: 20 variables, 29 generators, degree 18, multiplier r2, prime 2147483647
+[      3 s] parity 1: abcd probe: 52381 rows, 74280 columns (72 target columns), 21860 triangular pivot rows; dense block 30521 x 52420 = 11.9 GB
+[      3 s]   READ N=52381 r=74280 r1=21860 r2=52420 p=2147483647 nnz=5343474 time 0
+[      4 s]   SCHUR 30521 x 52420 time 1
+[     36 s]   PROBE rank=45198 (triangular 21860, dense 23338 of 52420 columns, 30521 rows) target pivots 66 time 32
+[     36 s] RESULT parity 1: 74280 monomials of degree 18, dim I_D = 45198 (triangular 21860); K_D: dimension 66 (of 72 target monomials (forms in ['k', 'b', 'g'] times the multiplier) with this parity; multiplier r2)
+[     36 s] RESULT parity 1: monomials mu with mu * r2 in the ideal: k^1*b^1*g^14, k^1*b^2*g^13, k^1*b^3*g^12, k^1*b^4*g^11, k^1*b^5*g^10, k^1*b^6*g^9, k^1*b^7*g^8, k^1*b^8*g^7, k^1*b^9*g^6, k^1*b^10*g^5, k^1*b^11*g^4, k^1*b^12*g^3, k^1*b^13*g^2, k^1*b^14*g^1, k^3*g^13, k^3*b^1*g^12, k^3*b^2*g^11, k^3*b^3*g^10, k^3*b^4*g^9, k^3*b^5*g^8, k^3*b^6*g^7, k^3*b^7*g^6, k^3*b^8*g^5, k^3*b^9*g^4, k^3*b^10*g^3, k^3*b^11*g^2, k^3*b^12*g^1, k^5*g^11, k^5*b^1*g^10, k^5*b^2*g^9, k^5*b^3*g^8, k^5*b^4*g^7, k^5*b^5*g^6, k^5*b^6*g^5, k^5*b^7*g^4, k^5*b^8*g^3, k^5*b^9*g^2, k^5*b^10*g^1, k^7*g^9, k^7*b^1*g^8, k^7*b^2*g^7, k^7*b^3*g^6, k^7*b^4*g^5, k^7*b^5*g^4, k^7*b^6*g^3, k^7*b^7*g^2, k^7*b^8*g^1, k^9*g^7, k^9*b^1*g^6, k^9*b^2*g^5, k^9*b^3*g^4, k^9*b^4*g^3, k^9*b^5*g^2, k^9*b^6*g^1, k^11*g^5, k^11*b^1*g^4, k^11*b^2*g^3, k^11*b^3*g^2, k^11*b^4*g^1, k^13*g^3, k^13*b^1*g^2, k^13*b^2*g^1
+[     36 s] pivot columns (maccert.py --cols) written to ../out/M120/MODELCERT/cols_D18_p1.txt
+[     36 s] K_D: total dimension 66; basis written to ../out/M120/MODELCERT/forms_D18_p1.txt
+K_D: dimension 66 (parities probed: 1 of 2); 62 monomials; target chosen: k^3*g^13*r2 (degree 18, parity 1)
+~ ~/orcd/scratch/orch/mhd_m120_l21b/swarm/M120/lane/maccert.py univ 18 k^3*g^13*r2 ../out/M120/MODELCERT/cert_D18_k_3_g_13_r2.cert --raw swarm/M120/lane/raw29.json --prime 2147483647 --threads 32 --solver abcd --batch 500 --work ../out/M120/MODELCERT/work_cert_D18_k_3_g_13_r2 --cols ../out/M120/MODELCERT/cols_D18_p1.txt --zero t2j1,t3j1
+[      0 s] line univ, zero ('t2j1', 't3j1'), extra (): 20 variables, 29 generators, degree 18, parity 1: 74280 columns, 52381 rows; max |coefficient| 36 bits
+[      0 s] 0 leading monomials mod 2147483647; dim of the graded piece mod p = 45198 (pivot columns from ../out/M120/MODELCERT/cols_D18_p1.txt)
+[      2 s] abcd: 52381 rows, 45198 columns, 21860 triangular pivot rows, dense part 23338
+[      3 s]   READ N=52381 r=45198 r1=21860 r2=23338 p=2147483647 nnz=5044026 time 0
+[      4 s]   SCHUR 30521 x 23338 time 1
+[      4 s]   LU column 1024 (scanned 1024) of 23338 time 0
+[      4 s]   LU column 2048 (scanned 2048) of 23338 time 1
+[      5 s]   LU column 3008 (scanned 3008) of 23338 time 1
+[      5 s]   LU column 4032 (scanned 4032) of 23338 time 2
+[      6 s]   LU column 5056 (scanned 5056) of 23338 time 3
+[      7 s]   LU column 6016 (scanned 6016) of 23338 time 3
+[      8 s]   LU column 7040 (scanned 7040) of 23338 time 5
+[      9 s]   LU column 8000 (scanned 8000) of 23338 time 6
+[     11 s]   LU column 9024 (scanned 9024) of 23338 time 7
+[     12 s]   LU column 10048 (scanned 10048) of 23338 time 9
+[     14 s]   LU column 11008 (scanned 11008) of 23338 time 11
+[     16 s]   LU column 12032 (scanned 12032) of 23338 time 13
+[     18 s]   LU column 13056 (scanned 13056) of 23338 time 14
+[     19 s]   LU column 14016 (scanned 14016) of 23338 time 15
+[     20 s]   LU column 15040 (scanned 15040) of 23338 time 16
+[     22 s]   LU column 16000 (scanned 16000) of 23338 time 18
+[     23 s]   LU column 17024 (scanned 17024) of 23338 time 20
+[     24 s]   LU column 18048 (scanned 18048) of 23338 time 21
+[     25 s]   LU column 19008 (scanned 19008) of 23338 time 22
+[     26 s]   LU column 20032 (scanned 20032) of 23338 time 23
+[     27 s]   LU column 21056 (scanned 21056) of 23338 time 24
+[     28 s]   LU column 22016 (scanned 22016) of 23338 time 24
+[     28 s]   LU column 23040 (scanned 23040) of 23338 time 25
+[     28 s]   LU rank=23338 time 25
+[     29 s]   READY
+[    416 s]   BATCH total=500 time 413
+[    420 s] abcd: 500 lifting steps, reconstruction not yet
+[    798 s]   BATCH total=1000 time 795
+[    809 s] abcd: 1000 lifting steps, reconstruction not yet
+[   1190 s]   BATCH total=1500 time 1187
+[   1206 s] abcd: 1500 lifting steps, reconstruction not yet
+[   1600 s]   BATCH total=2000 time 1597
+[   1622 s] abcd: 2000 lifting steps, reconstruction not yet
+[   2002 s]   BATCH total=2500 time 1999
+[   2045 s] abcd: 2500 lifting steps, reconstruction found
+[   2055 s] denominator 35097 bits, largest numerator 35202 bits, 35126 non-zero cofactor coefficients
+[   2055 s] exact check on all 74280 columns: PASSED
+[   2056 s] RESULT: CERTIFICATE VERIFIED: k^3*g^13*r2 lies in the ideal over Q (degree 18); written to ../out/M120/MODELCERT/cert_D18_k_3_g_13_r2.cert, sha256 d3df0f38aff1c599f663834e6da72e66b806388d5067b24b350305abc451db98
+CERTIFICATE OK: 35097-bit DEN * (k^3*g^13*r2) = sum of 35126 terms NUM * m * F_j; line univ, zero ['t2j1', 't3j1'], extra [], degree [18]; sha256 of the file d3df0f38aff1c599f663834e6da72e66b806388d5067b24b350305abc451db98
+d3df0f38aff1c599f663834e6da72e66b806388d5067b24b350305abc451db98  ../out/M120/MODELCERT/cert_D18_k_3_g_13_r2.cert
+48762baaeebabbfb2e789bfb78b744cdeae77309c32645f7d52f8bb7cf2f6487  swarm/M120/lane/raw29.json
+rc=0 end 2026-11-29T22:06:15-05:00
+
