@@ -4,7 +4,8 @@ Changes to M120's file (swarm/M120/lane/lucert_auto.py):
   - a parity whose log OUT_DIR/luprobe_D<D>_p<parity>.log has its RESULT lines is never probed again (M120 did this
     only with --reuse-probe; the flag is still accepted);
   - the probe logs are appended to, with a line `=== start ..` per run (M120 overwrote them);
-  - maccert.py and certcheck.py are M120's (swarm/M120/lane/), unchanged; the certificate step is M120's.
+  - the certificate step is M120's with M122's copy of maccert.py (it keeps the LU in a file, so that a restart of
+    the lifting does not compute the LU again; the same certificate) and M120's certcheck.py.
 The log names, the RESULT lines and the files (cols_D<D>_p<parity>.txt, forms_D<D>_p<parity>.txt) are M120's, so
 M120's lucert_auto.py --reuse-probe (CERT21B) reads an OUT_DIR written by this script.
 
@@ -39,8 +40,9 @@ import subprocess
 import sys
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parents[2] / "M120" / "lane"     # maccert.py, certcheck.py (M120's, unchanged)
+M120 = Path(__file__).resolve().parents[2] / "M120" / "lane"     # certcheck.py (M120's, unchanged)
 PROBE = Path(__file__).resolve().parent / "luprobe.py"          # M122's resumable probe
+MACCERT = Path(__file__).resolve().parent / "maccert.py"        # M122's copy: M120's maccert.py with the LU file
 ap = argparse.ArgumentParser()
 ap.add_argument("which"); ap.add_argument("D", type=int); ap.add_argument("out_dir")
 ap.add_argument("--raw", required=True); ap.add_argument("--mult", default="r2")
@@ -117,7 +119,7 @@ if args.probe_only:
     sys.exit(0)
 name = "cert_" + tag + "_" + re.sub(r"[^a-z0-9]+", "_", target)
 cert = out / f"{name}.cert"
-cmd = [sys.executable, str(HERE / "maccert.py"), args.which, str(D), target, str(cert), "--raw", args.raw, "--prime", str(args.prime),
+cmd = [sys.executable, str(MACCERT), args.which, str(D), target, str(cert), "--raw", args.raw, "--prime", str(args.prime),
        "--threads", str(args.threads), "--solver", "abcd", "--batch", str(args.batch), "--work", str(out / f"work_{name}"),
        "--cols", str(out / f"cols_{tag}_p{parity}.txt")] + zero
 print(" ".join(cmd), flush=True)
@@ -125,6 +127,6 @@ rc = subprocess.run(cmd).returncode
 if rc != 0:
     print(f"RESULT: maccert.py ended with status {rc}; no certificate")
     sys.exit(3)
-rc = subprocess.run([sys.executable, str(HERE / "certcheck.py"), str(cert), args.raw]).returncode
+rc = subprocess.run([sys.executable, str(M120 / "certcheck.py"), str(cert), args.raw]).returncode
 subprocess.run(["sha256sum", str(cert), args.raw])
 sys.exit(rc)

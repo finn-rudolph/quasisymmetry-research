@@ -595,6 +595,67 @@ static int probe_chunked(const char *outpath, int64_t nrest, int64_t ntc, const 
     return 0;
 }
 
+/* M122: the LU of the certificate step, kept beside OUT as OUT.lu after it is computed (header, the row permutation P,
+   the r2 packed rows of L and U, 4 bytes per entry), so that a restart of the lifting (maccert.py's checkpoint) reads
+   it instead of computing it again.  Same input (fingerprint), same LU, same digits: the certificate is unchanged.
+   ABCD_NO_LUFILE=1 in the environment disables it. */
+static const int64_t LUMAGIC = 0x4d3132324c553031LL;    /* "M122LU01" */
+
+static int lu_load(const char *outpath, int64_t nrest, uint64_t ***Sp, int64_t **Pp, uint64_t **invdp)
+{
+    char path[4096];
+    snprintf(path, sizeof path, "%s.lu", outpath);
+    FILE *f = fopen(path, "rb");
+    if (!f) return 0;
+    double t0_ = now();
+    int64_t h[8];
+    if (fread(h, 8, 8, f) != 8 || h[0] != LUMAGIC || (uint64_t) h[1] != fph || h[2] != N || h[3] != r || h[4] != r1
+        || h[5] != r2 || h[6] != nrest || h[7] != p) {
+        fclose(f);
+        printf("LU file %s belongs to another input: ignored (the LU is computed)\n", path); fflush(stdout);
+        return 0;
+    }
+    int64_t st = r2 + (r2 & 1);                          /* row stride in uint32 (even: 8-byte aligned rows) */
+    uint32_t *buf = malloc((size_t) (r2 > 0 ? r2 : 1) * (size_t) (st > 0 ? st : 2) * 4);
+    uint64_t **S = malloc((nrest + 1) * sizeof(uint64_t *));
+    int64_t *P = malloc((nrest + 1) * 8);
+    uint64_t *invd = malloc((r2 + 1) * 8);
+    if (!buf || !S || !P || !invd) { fprintf(stderr, "no memory for the LU file\n"); exit(2); }
+    int ok = fread(P, 8, nrest, f) == (size_t) nrest;
+    for (int64_t i = 0; i < nrest; i++) S[i] = NULL;
+    for (int64_t i = 0; ok && i < r2; i++) {
+        uint32_t *row = buf + (size_t) i * (size_t) st;
+        ok = fread(row, 4, r2, f) == (size_t) r2 && row[i] && row[i] < pp;
+        S[i] = (uint64_t *) row;
+        if (ok) invd[i] = modinv(row[i]);
+    }
+    fclose(f);
+    if (!ok) {
+        free(buf); free(S); free(P); free(invd);
+        printf("LU file %s is short or damaged: ignored (the LU is computed)\n", path); fflush(stdout);
+        return 0;
+    }
+    *Sp = S; *Pp = P; *invdp = invd;
+    printf("LU read from %s (%.1f GB) in %.0f s\n", path, (double) r2 * r2 * 4 / 1073741824.0, now() - t0_); fflush(stdout);
+    return 1;
+}
+
+static void lu_save(const char *outpath, int64_t nrest, uint64_t **S, const int64_t *P)
+{
+    char path[4096], tmp[4096];
+    snprintf(path, sizeof path, "%s.lu", outpath);
+    snprintf(tmp, sizeof tmp, "%s.lu.tmp", outpath);
+    double t0_ = now();
+    FILE *f = fopen(tmp, "wb");
+    int64_t h[8] = { LUMAGIC, (int64_t) fph, N, r, r1, r2, nrest, p };
+    int ok = f && fwrite(h, 8, 8, f) == 8 && fwrite(P, 8, nrest, f) == (size_t) nrest;
+    for (int64_t i = 0; ok && i < r2; i++) ok = fwrite((const uint32_t *) S[i], 4, r2, f) == (size_t) r2;
+    if (f) { ok = ok && !fflush(f) && !fsync(fileno(f)); ok = !fclose(f) && ok; }
+    if (ok && !rename(tmp, path)) printf("LU saved to %s (%.1f GB) in %.0f s\n", path, (double) r2 * r2 * 4 / 1073741824.0, now() - t0_);
+    else { remove(tmp); printf("LU not saved (%s): a restart computes it again\n", path); }
+    fflush(stdout);
+}
+
 int main(int argc, char **argv)
 {
     int probe = (argc == 6 || argc == 7) && !strcmp(argv[4], "probe");     /* argv[6]: checkpoint directory (M122) */
@@ -658,16 +719,20 @@ int main(int argc, char **argv)
     fclose(in);
     printf("READ N=%ld r=%ld r1=%ld r2=%ld p=%ld nnz=%ld time %.0f\n", (long) N, (long) r, (long) r1, (long) r2, (long) p, (long) nnz, now() - t0); fflush(stdout);
     if (probe && argc == 7) return probe_chunked(argv[2], nrest, ntc, argv[6], t0);      /* M122: resumable probe */
+    uint64_t **S = NULL, *invd = NULL;
+    int64_t *P = NULL;
+    int use_lufile = !probe && !getenv("ABCD_NO_LUFILE");
+    if (!(use_lufile && lu_load(argv[2], nrest, &S, &P, &invd))) {             /* M122: else the LU is computed */
     /* 1. Schur complement */
     int64_t w2 = r2 > 0 ? r2 : 1;
     int s32 = probe && getenv("ABCD_S32") && atol(getenv("ABCD_S32")) > 0;         /* probe on 32-bit storage */
     uint64_t *Sdata = calloc(s32 ? 1 : (size_t) nrest * (size_t) w2, 8);
-    uint64_t **S = malloc((nrest + 1) * sizeof(uint64_t *));
+    S = malloc((nrest + 1) * sizeof(uint64_t *));
     uint32_t *Sdata32 = s32 ? calloc((size_t) nrest * (size_t) w2, 4) : NULL;
     uint32_t **S32 = malloc((nrest + 1) * sizeof(uint32_t *));
     if (s32 && !Sdata32) { fprintf(stderr, "no memory for the dense block\n"); return 2; }
     if (s32) for (int64_t q = 0; q < nrest; q++) S32[q] = Sdata32 + (size_t) q * (size_t) w2;
-    int64_t *P = malloc((nrest + 1) * 8);
+    P = malloc((nrest + 1) * 8);
     if (!Sdata) { fprintf(stderr, "no memory for the dense block\n"); return 2; }
     for (int64_t q = 0; q < nrest; q++) { S[q] = s32 ? NULL : Sdata + (size_t) q * (size_t) w2; P[q] = q; }
     #pragma omp parallel
@@ -780,7 +845,7 @@ int main(int argc, char **argv)
         if (k % 1000 == 999) { printf("LU column %ld of %ld time %.0f\n", (long) k + 1, (long) r2, now() - tl); fflush(stdout); }
     }
     printf("LU rank=%ld time %.0f\n", (long) r2, now() - t0); fflush(stdout);
-    uint64_t *invd = malloc((r2 + 1) * 8);
+    invd = malloc((r2 + 1) * 8);
     for (int64_t i = 0; i < r2; i++) invd[i] = modinv(S[i][i]);
     /* pack the r2 pivot rows to 32 bits in place (all their entries are reduced): half the memory traffic per sweep;
        the freed halves and the rows that are not pivot rows go back to the system */
@@ -797,6 +862,8 @@ int main(int argc, char **argv)
             lo = (lo + page - 1) / page * page; hi = hi / page * page;
             if (hi > lo) madvise((void *) lo, hi - lo, MADV_DONTNEED);
         }
+    }
+    if (use_lufile) lu_save(argv[2], nrest, S, P);
     }
     int64_t *R = malloc(r * 8);                      /* rows in the order of the digits */
     for (int64_t k = 0; k < r1; k++) R[k] = pivrow[k];

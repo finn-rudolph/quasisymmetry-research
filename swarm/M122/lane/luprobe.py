@@ -47,6 +47,7 @@ ap.add_argument("--cols", default=None); ap.add_argument("--zero", default=""); 
 ap.add_argument("--sizes", action="store_true", help="print the sizes of the matrices and stop (no elimination)")
 ap.add_argument("--newvars", default="", help="extra variables used by --extra (z: weight 1, odd); they count as parameters")
 ap.add_argument("--no-ckpt", action="store_true", help="M120's right-looking probe (no checkpoint; for comparisons)")
+ap.add_argument("--keep-input", action="store_true", help="keep WORK/probe_p<parity>.in (tests: rerun dixon_abcd on it)")
 args = ap.parse_args()
 t0 = time.time()
 
@@ -161,14 +162,16 @@ for parity in ((0, 1) if args.parity == "both" else (int(args.parity),)):
         last = ln.strip()
         say("  " + last)                         # the C program prints a progress line every 10000 pivots
     if proc.wait() != 0 or not last.startswith("PROBE rank"):
-        say(f"RESULT parity {parity}: the probe failed ({last})")
+        say(f"parity {parity}: the probe stopped ({last}); not a result (the same command continues from the checkpoint)")
         sys.exit(3)
     with open(fout, "rb") as fh:
         head = array.array("q"); head.fromfile(fh, 4)
         rank, r1, rank2, nk = head
         pc = array.array("q"); pc.fromfile(fh, rank)
         kk = array.array("q"); kk.fromfile(fh, nk * len(target))
-    fin.unlink(); fout.unlink()
+    if not args.keep_input:
+        fin.unlink()
+    fout.unlink()
     tl = list(target.values())
     # reduced echelon form of the rows on the target columns (dense pivots there, and the triangular rows there)
     M = tri_k + [list(kk[i * nt:(i + 1) * nt]) for i in range(nk)]
