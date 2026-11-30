@@ -10,6 +10,8 @@
       non-pivot columns form a row of the dense matrix S ((N - r1) x r2).
    2. LU decomposition of S mod p in place (row pivoting, 64-bit entries with lazy reduction; no temporaries, so
       the memory is 8 bytes per entry of S): the first r2 permuted rows are the rows R2.
+      The elimination is blocked (64 pivots at a time, delayed updates applied tile by tile; `eliminate`), so that
+      the matrix is read once per block and not once per pivot; ABCD_BLOCK=1 in the environment gives the plain loop.
       R = pivot rows + R2;  A[R, :] is square and regular mod p.
    3. On each command "n" from stdin: n lifting steps.  State: integer vector d (d = e_t at the start).
         x = solution of x A[R, :] = d mod p  (reduction by the pivot rows, two triangular sweeps over the LU of S,
@@ -96,6 +98,112 @@ static void reduce(uint64_t *work, int64_t from, uint32_t *u)
     }
 }
 
+/* Blocked elimination of the dense block S (nrest rows of length r2 behind the row pointers S[]; entries < M, lazily
+   reduced), B pivots at a time: the updates of the rows below a block are delayed and applied in one pass, column
+   tile by column tile, so that the matrix is read once per block instead of once per pivot.
+   probe = 1: column skipping; pc[a] = the column of pivot a; the pivot rows end at the positions 0..rank-1, reduced
+              mod p and up to date from their pivot column on (the rest of every row is not meaningful).  Returns the rank.
+   probe = 0: in-place LU with row pivoting (P is permuted with the rows): afterwards row k holds the multipliers
+              L[k][j] (j < k) and U[k][j] (j >= k).  Returns r2, or -1 - k if column k has no pivot. */
+static int64_t eliminate(uint64_t **S, int64_t *P, int64_t nrest, int64_t r2_, int probe, int64_t *pc, int64_t B, double tl)
+{
+    const int64_t TILE = 2048;
+    int64_t rank = 0, k = 0;
+    uint32_t *Mm = malloc((size_t) (nrest + 1) * (size_t) B * 4);        /* multipliers of the block, by row position */
+    uint64_t *colv = malloc((nrest + 1) * 8), *wk = malloc(B * 8);
+    int64_t *cb = malloc(B * 8);
+    if (!Mm || !colv) { fprintf(stderr, "no memory for the block multipliers\n"); exit(2); }
+    while (k < r2_ && rank < nrest) {
+        int64_t rank0 = rank, nb = 0;
+        while (nb < B && k < r2_ && rank0 + nb < nrest) {
+            int64_t first = rank0 + nb, qmin = nrest;
+            for (int64_t t_ = 0; t_ < nb; t_++) wk[t_] = pp - S[rank0 + t_][k];       /* pivot rows are reduced there */
+            #pragma omp parallel for schedule(static) reduction(min:qmin)
+            for (int64_t i = first; i < nrest; i++) {
+                uint64_t v_ = S[i][k] % pp;
+                const uint32_t *mi = Mm + (size_t) i * (size_t) B;
+                for (int64_t t_ = 0; t_ < nb; t_++) {
+                    uint64_t x_ = v_ + (uint64_t) mi[t_] * wk[t_];
+                    v_ = x_ >= M ? x_ - M : x_;
+                }
+                v_ %= pp;
+                colv[i] = v_;
+                if (v_ && i < qmin) qmin = i;
+            }
+            if (qmin == nrest) {
+                if (!probe) { free(Mm); free(colv); free(wk); free(cb); return -1 - k; }
+                k++;
+                continue;
+            }
+            if (qmin != first) {
+                uint64_t *tr = S[first]; S[first] = S[qmin]; S[qmin] = tr;
+                if (P) { int64_t ti = P[first]; P[first] = P[qmin]; P[qmin] = ti; }
+                uint32_t *ma = Mm + (size_t) first * (size_t) B, *mb = Mm + (size_t) qmin * (size_t) B;
+                for (int64_t t_ = 0; t_ < nb; t_++) { uint32_t tm = ma[t_]; ma[t_] = mb[t_]; mb[t_] = tm; }
+                uint64_t tc = colv[first]; colv[first] = colv[qmin]; colv[qmin] = tc;
+            }
+            uint64_t *pr = S[first];
+            const uint32_t *mp = Mm + (size_t) first * (size_t) B;
+            for (int64_t t_ = 0; t_ < nb; t_++) {                 /* bring the new pivot row up to date from column k on */
+                if (!mp[t_]) continue;
+                uint64_t w = pp - mp[t_];
+                const uint64_t *ut = S[rank0 + t_];
+                #pragma omp parallel for simd schedule(static) if (r2_ - k > 32768)
+                for (int64_t j = k; j < r2_; j++) {
+                    uint64_t x_ = pr[j] + ut[j] * w;
+                    pr[j] = x_ >= M ? x_ - M : x_;
+                }
+            }
+            #pragma omp parallel for simd schedule(static) if (r2_ - k > 32768)
+            for (int64_t j = k; j < r2_; j++) pr[j] %= pp;
+            if (pr[k] != colv[first]) { fprintf(stderr, "blocked elimination: inconsistent pivot\n"); exit(2); }
+            if (!probe) for (int64_t t_ = 0; t_ < nb; t_++) pr[cb[t_]] = mp[t_];       /* its L part inside the block */
+            uint64_t inv = modinv(pr[k]);
+            #pragma omp parallel for schedule(static)
+            for (int64_t i = first + 1; i < nrest; i++)
+                Mm[(size_t) i * (size_t) B + nb] = (uint32_t) ((colv[i] * inv) % pp);
+            cb[nb] = k;
+            if (pc) pc[first] = k;
+            nb++; k++;
+        }
+        if (nb) {
+            int64_t ntile = (r2_ - k + TILE - 1) / TILE;
+            #pragma omp parallel for schedule(dynamic, 1)
+            for (int64_t tile = 0; tile < ntile; tile++) {
+                int64_t j0 = k + tile * TILE, j1 = j0 + TILE < r2_ ? j0 + TILE : r2_;
+                for (int64_t i = rank0 + nb; i < nrest; i++) {
+                    uint64_t *ri = S[i];
+                    const uint32_t *mi = Mm + (size_t) i * (size_t) B;
+                    for (int64_t t_ = 0; t_ < nb; t_++) {
+                        if (!mi[t_]) continue;
+                        uint64_t w = pp - mi[t_];
+                        const uint64_t *ut = S[rank0 + t_];
+                        #pragma omp simd
+                        for (int64_t j = j0; j < j1; j++) {
+                            uint64_t x_ = ri[j] + ut[j] * w;
+                            ri[j] = x_ >= M ? x_ - M : x_;
+                        }
+                    }
+                }
+            }
+            if (!probe) {
+                #pragma omp parallel for schedule(static)
+                for (int64_t i = rank0 + nb; i < nrest; i++)
+                    for (int64_t t_ = 0; t_ < nb; t_++) S[i][cb[t_]] = Mm[(size_t) i * (size_t) B + t_];
+            }
+            rank = rank0 + nb;
+            int64_t step = probe ? 10000 : 1000;
+            if (rank / step != rank0 / step) {
+                printf(probe ? "PROBE pivot %ld at dense column %ld of %ld time %.0f\n" : "LU column %ld (scanned %ld) of %ld time %.0f\n",
+                       (long) rank, (long) k, (long) r2_, now() - tl);
+                fflush(stdout);
+            }
+        }
+    }
+    free(Mm); free(colv); free(wk); free(cb);
+    return rank;
+}
+
 int main(int argc, char **argv)
 {
     int probe = argc == 6 && !strcmp(argv[4], "probe");
@@ -179,6 +287,7 @@ int main(int argc, char **argv)
     }
     printf("SCHUR %ld x %ld time %.0f\n", (long) nrest, (long) r2, now() - t0); fflush(stdout);
     double tl = now();
+    int64_t blk = getenv("ABCD_BLOCK") ? atol(getenv("ABCD_BLOCK")) : 64;      /* pivots per block; 1 = the plain loop */
     if (probe) {
         /* elimination with column skipping: pivot number `rank` sits in dense column pc[rank] */
         if (ntc < 0 || ntc > r2) { fprintf(stderr, "bad number of target columns\n"); return 2; }
@@ -188,7 +297,8 @@ int main(int argc, char **argv)
         for (int64_t c = r - ntc; c < r; c++) if (dcol[c] >= 0) ntd++;
         int64_t rank = 0, *pc = malloc((r2 + 1) * 8), *dorig = malloc((r2 + 1) * 8);
         for (int64_t c = 0; c < r; c++) if (dcol[c] >= 0) dorig[dcol[c]] = c;
-        for (int64_t k = 0; k < r2 && rank < nrest; k++) {
+        if (blk > 1) rank = eliminate(S, NULL, nrest, r2, 1, pc, blk, tl);
+        else for (int64_t k = 0; k < r2 && rank < nrest; k++) {
             int64_t q = -1;
             for (int64_t i = rank; i < nrest; i++) {
                 uint64_t a = S[i][k] % pp;
@@ -238,7 +348,10 @@ int main(int argc, char **argv)
         return 0;
     }
     /* 2. LU of S in place: afterwards row k (k < r2) holds the multipliers L[k][j] (j < k) and U[k][j] (j >= k) */
-    for (int64_t k = 0; k < r2; k++) {
+    if (blk > 1) {
+        int64_t rk = eliminate(S, P, nrest, r2, 0, NULL, blk, tl);
+        if (rk < 0) { printf("FAIL rank (column %ld of the dense block)\n", (long) (-1 - rk)); return 3; }
+    } else for (int64_t k = 0; k < r2; k++) {
         int64_t q = -1;
         for (int64_t i = k; i < nrest; i++) {
             uint64_t a = S[i][k] % pp;
