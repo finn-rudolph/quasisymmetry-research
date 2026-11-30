@@ -63,17 +63,20 @@ Endings (as M120's LUCERT20B, `swarm/M120/cluster/README.md`):
 ## CERT20C (requested 30 Nov): the certificate at degree 20, only if LUCERT20C finds a target
 
 ```bash
-# CERT20C: mit_preemptable, 32 cores, 400 GB, 48 h; --dependency=afterok:<LUCERT20C>; a checkout at b52a9c7 or later
-# (M120's code; the pinned worktree of CERT21B, ../mhd_m120_cert21b at d21cfd0, will do)
-python3 swarm/M120/lane/lucert_auto.py univ 20 ../out/M122/LUCERT20C --raw swarm/M120/lane/raw_m7.json --threads 32 --reuse-probe 2>&1 | tee -a ../out/M122/LUCERT20C/cert20.log
+# CERT20C: mit_preemptable, 32 cores, 400 GB, 48 h; --dependency=afterok:<LUCERT20C>; the same pinned worktree as LUCERT20C
+python3 swarm/M122/lane/lucert_auto.py univ 20 ../out/M122/LUCERT20C --raw swarm/M120/lane/raw_m7.json --threads 32 --reuse-probe 2>&1 | tee -a ../out/M122/LUCERT20C/cert20.log
 ```
 
-M120's certificate step, unchanged (as CERT21B): it reuses the probe logs `luprobe_D20_p<parity>.log` and
-`cols_D20_p<parity>.txt` of LUCERT20C (tested on the workstation: M120's `lucert_auto.py --reuse-probe` on a
-directory written by M122's `--probe-only`, after a kill and a resume, gives the bit-identical certificate; test T5).
-Memory: M120's LU block 179239 x (about 142000) x 8 bytes = about 205 GB, plus the exact check. Endings and the
-restart rule as CERT21B: `CERTIFICATE OK: .. degree [20]` = part (b) proved (exact, `swarm/M120/PROOF_B.md`); killed
-by the time limit: submit the same command again from the same worktree (its lifting checkpoints).
+It reuses LUCERT20C's probe logs (`luprobe_D20_p<parity>.log` with their RESULT lines; no new probe), takes the
+target, and runs M120's certificate step with M122's copy of `maccert.py`: the same LU, lifting, reconstruction and
+exact check as M120's, plus the LU file (after the LU, `work_cert_*/abcd.out.lu`, about 80 GB here, is written; a
+restart reads it instead of computing the LU again; the certificate is the same: tests T7-T10). Then M120's
+`certcheck.py`. Memory: M120's LU block 179239 x (about 142000) x 8 bytes = about 205 GB, plus the exact check.
+Endings as LUCERT20B's certificate part: `CERTIFICATE OK: .. degree [20]` = part (b) proved (exact; write-up
+`swarm/M120/PROOF_B.md`). Killed by the time limit or preempted: the same command continues (lifting checkpoint
+every hour, LU file). `FAIL ..`, `no certificate (the exact check failed)`, a kill for memory: not a result.
+(M120's own `lucert_auto.py --reuse-probe` from a checkout at b52a9c7 or later also reads LUCERT20C's directory,
+test T5, but recomputes the LU at every restart.)
 
 ## LUPROBE21C (ready; to replace LUPROBE21B, 31014721) and CERT21C (replaces CERT21B, 31015961)
 
@@ -85,21 +88,22 @@ most the hours since its last start, a preemption later loses everything up to t
 ```bash
 # LUPROBE21C: mit_preemptable, 32 cores, 380 GB, 48 h; pinned worktree at the commit of this request
 mkdir -p ../out/M122/LUPROBE21C && python3 swarm/M122/lane/lucert_auto.py univ 21 ../out/M122/LUPROBE21C --raw swarm/M120/lane/raw_m7.json --threads 32 --probe-only 2>&1 | tee -a ../out/M122/LUPROBE21C/lucert.log
-# CERT21C: = CERT21B with LUPROBE21C's directory; mit_preemptable, 32 cores, 1000 GB, 48 h;
-# --dependency=afterok:<LUPROBE21C>; the same pinned worktree as CERT21B (../mhd_m120_cert21b at d21cfd0)
-python3 swarm/M120/lane/lucert_auto.py univ 21 ../out/M122/LUPROBE21C --raw swarm/M120/lane/raw_m7.json --threads 32 --reuse-probe 2>&1 | tee -a ../out/M122/LUPROBE21C/cert21.log
+# CERT21C: CERT21B's certificate step with the LU file, on LUPROBE21C's directory; mit_preemptable, 32 cores,
+# 1000 GB, 48 h; --dependency=afterok:<LUPROBE21C>; the same pinned worktree as LUPROBE21C
+python3 swarm/M122/lane/lucert_auto.py univ 21 ../out/M122/LUPROBE21C --raw swarm/M120/lane/raw_m7.json --threads 32 --reuse-probe 2>&1 | tee -a ../out/M122/LUPROBE21C/cert21.log
 ```
 
 Order: cancel LUPROBE21B (31014721); CERT21B (31015961) then can never start (afterok on a cancelled job): cancel it
 too; submit LUPROBE21C, then CERT21C with `--dependency=afterok:<LUPROBE21C>`. CERT21B has not started, so it has no
-checkpoint to lose. (Alternative that keeps CERT21B's job: run LUPROBE21C with `../out/M120/LUPROBE21B` as its
+checkpoint to lose. (Alternative that keeps CERT21B's job, without the LU file: run LUPROBE21C with `../out/M120/LUPROBE21B` as its
 directory, and `scontrol update JobId=31015961 Dependency=afterok:<LUPROBE21C>`; the old partial
-`luprobe_D21_p1.log` there has no RESULT lines and is appended to. I prefer the new directory.)
+`luprobe_D21_p1.log` there has no RESULT lines and is appended to. I prefer the new directory and CERT21C.)
 
-How CERT21C reads the new outputs: M120's `lucert_auto.py --reuse-probe` looks in OUT_DIR for
+How CERT21C reads the new outputs (M122's and M120's `lucert_auto.py` read them in the same way; tests T5, T10):
+`lucert_auto.py --reuse-probe` looks in OUT_DIR for
 `luprobe_D21_p<parity>.log` with the line `RESULT parity <parity>: monomials ..`, skips the probe of that parity,
-takes the target from those lines (smallest power of b, then of kappa) and runs M120's `maccert.py .. --cols
-OUT_DIR/cols_D21_p<parity>.txt`. M122's `lucert_auto.py` writes exactly these files and lines (a killed run of a
+takes the target from those lines (smallest power of b, then of kappa) and runs `maccert.py .. --cols
+OUT_DIR/cols_D21_p<parity>.txt` (M122's copy: M120's plus the LU file). M122's `lucert_auto.py` writes exactly these files and lines (a killed run of a
 parity leaves no RESULT line; the finished run writes them once, after the cols and forms files).
 
 Endings of LUPROBE21C: as LUPROBE21B (`swarm/M120/cluster/README.md`, LUPROBE21B; `swarm/M120/result.md`,
@@ -107,7 +111,13 @@ Section 6): `.. target chosen: k^A*b^I*g^C*r2 (degree 21 ..)`, exit 0: mod p, th
 plane as one identity of degree 21; CERT21C starts. `RESULT: K_D = 0 at degree 21 ..`, exit 3: the universal degree
 is 22 or more; cancel CERT21C. Anything else: not a result (for memory: rerun with more; it continues).
 
-Warning on CERT21B/CERT21C (not changed by this lane): M120's certificate step recomputes its LU (3-7 h at degree 21,
-M120's estimate) at every start, also after a preemption during the 8-29 h of lifting; only the lifting has a
-checkpoint. Under today's preemption rate the job may restart many times. `swarm/M122/result.md` says what would
-fix it.
+The certificate step at degree 21 (M120's estimates): LU 3-7 h, lifting 8-29 h with a checkpoint every hour,
+Python 3-5 h. M120's code (CERT21B) recomputes the LU at every start, so every preemption during the lifting costs
+3-7 h more; CERT21C reads the LU file instead (90-190 GB on disk in `work_cert_*/`, deleted at the end with the
+other work files; the lifting's own files, the digits and the checkpoint, add tens of GB, as in CERT21B). A
+preemption DURING the LU still restarts the LU: that phase is not resumable (`swarm/M122/result.md`, Section 5).
+If CERT21B is kept instead of CERT21C (option above), it works as before, without the LU file.
+
+Disk at the worst moment of the degree-21 chain: E.bin (up to 240 GB) is deleted before CERT21C starts; CERT21C then
+holds the LU file and the lifting files (about 150-300 GB). LUCERT20C's E.bin (up to 90 GB) may coexist. Please
+check the quota (`rules/CLUSTER.md`: 1 TB on scratch, shared by all jobs) before submitting LUPROBE21C.

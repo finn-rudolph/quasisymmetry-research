@@ -1,0 +1,103 @@
+Last updated 2026-11-30 by M122 (Claude Opus 5.5)
+
+# M122 result: M120's mod-p probe survives preemption
+
+**In one paragraph.** The probe can be made resumable within the storage limit, by changing the order of the
+elimination rather than by dumping it. The probe's outputs (rank, pivot columns, K_D, the forms) are invariants of
+the row space, so any echelon form gives them bit for bit. M122's probe takes the rows of the dense block in chunks
+of 8192, reduces each chunk by the echelon rows found so far and eliminates it; its new echelon rows are APPENDED to
+a file and a commit record is written after every chunk. A preempted job, requeued with the same command, reads the
+rows back and continues with the next chunk: it loses at most one chunk (10-30 min at degrees 20-21) plus a few
+minutes. The file is the staircase of the echelon form, about 30 % of the 32-bit block (60-90 GB at degree 20,
+150-240 GB at degree 21), and the probe's memory drops by the same factor (it never holds the block): degree 21 fits
+in 380 GB instead of 700 GB. On the workstation the chunked probe takes 1.09-1.15 times M120's 32-bit probe, gives
+cols and forms files identical to M120's 64-bit and 32-bit probes, and after kills (stops, SIGKILL, a damaged
+partial append) the same files and the same certificate (sha256 identical to M120's uninterrupted run). Requests:
+LUCERT20C (replaces LUCERT20B, probe only, 160 GB) with CERT20C behind it; LUPROBE21C and CERT21C ready to replace
+LUPROBE21B and CERT21B, which I recommend doing now. Downstream, M120's certificate step recomputes a 3-7 h LU at
+every restart of its lifting; M122's copy keeps the LU in a file and reads it back (same certificate). The LU phase
+itself is still not resumable.
+
+## 1. Results
+
+Evidence: internally checked (my own tests on the workstation, 4 threads, under 3 GB; no referee). Nothing here is a
+mathematical result; the probes stay CLAIM-level (mod p), the certificates exact as before.
+
+**R1. A resumable probe** (`lane/dixon_abcd.c`, function `probe_chunked` and the comment above it; `lane/luprobe.py`,
+`lane/lucert_auto.py`). Design and correctness argument: `NOTES.md`, "Design". The checkpoint (`E.bin`, `E.commit`
+in `<OUT>/work_probe_D<D>/ck_p<parity>/`) is checked on resume: the input's fingerprint, the bytes and a hash of
+`E.bin`, every residue below p, non-zero and distinct pivots; a partial append after the last commit is cut off; a
+checkpoint of another input is refused (exit 2, "not a result"). Finished parities are never recomputed (their RESULT
+lines in `luprobe_D<D>_p<parity>.log`), logs are appended to, and the cols and forms files are written before the
+RESULT lines, so a RESULT line in a log means that its files exist.
+
+**R2. Identical outputs** (`tests/run_tests.sh` -> `tests/results.txt`, T1-T6):
+- T1: universal raw29.json, degree 14, both parities, 6 chunks: cols and forms identical to M120's 64-bit probe.
+- T2: model t_{2..6,1} = 0, degree 17, both parities, K_D = 57 + 64 = 121 forms (so the rows on the target columns
+  are used): identical to M120's 32-bit probe (ABCD_S32=1).
+- T3: the same, parity 1, 8 chunks, stopped after chunk 3, SIGKILL during chunk 6, 1.2 MB of junk appended to the
+  file, resumed twice: identical files; the checkpoint is removed at the end.
+- T4: end to end, line b = 0 with t2 = t3 = 0, degree 15, stopped after chunk 4 of 8 and run again: the certificate
+  is bit-identical to M120's uninterrupted `lucert_auto.py` (sha256 5eadf387..61287b75, `CERTIFICATE OK`).
+- T5: M120's `lucert_auto.py --reuse-probe` (the route of CERT21B) on a directory written by M122's `--probe-only`
+  after a stop and a resume: it reuses the logs and gives the same certificate.
+- T6: model degree 16 (K_D = 0), SIGKILL during parity 0 after parity 1 finished: parity 1 reused, parity 0
+  resumed; cols and RESULT lines identical to M120's.
+- The probe input is byte-identical across Python hash seeds (needed for the fingerprint check).
+
+**R3. Cost** (`tests/time_probe.py`; model degree 17, parity 0, block 15049 x 23979, 4 threads, sequential runs):
+M120's 32-bit probe 36.4 s; chunked 39.5-41.8 s for chunks of 1024-8192 rows (2-15 chunks), the same rank and pivot
+columns in every run. Argument for large sizes: the same multiply-adds as the right-looking elimination (each
+pair (row, earlier pivot row) costs the width of the pivot row in both) and about the same memory traffic; not
+measured at cluster size. Storage: the staircase was 38 % (degree 14) and 27 % (model, degree 17) of the 32-bit
+block, and about 30 % from the pivot trajectories of LUCERT18 and LUCERT19; I size with 40 %.
+
+**R4. The LU file of the certificate step** (beyond the brief; `lane/maccert.py` = M120's with M122's C program;
+`lu_load`/`lu_save` in `lane/dixon_abcd.c`). After the LU the program writes the packed LU (r2 x r2 x 4 bytes, the
+permutation, the input's fingerprint) to `abcd.out.lu`; a later start on the same input reads it. Tests
+(`tests/run_tests_lu.sh` -> `tests/results_lu.txt`, T7-T10): a kill after a lifting checkpoint, a kill after the LU
+file and before any checkpoint, a truncated LU file (ignored, LU recomputed), and the chain M122 `--probe-only` ->
+M122 certificate step: every certificate bit-identical to M120's uninterrupted run. At degree 21 the file is
+90-190 GB (r2 = 150000-220000) and saves 3-7 h at every restart during the 8-29 h of lifting.
+
+**R5. Cluster requests** (`cluster/README.md`): LUCERT20C (replaces LUCERT20B: probe only, 32 cores, 160 GB),
+CERT20C (afterok LUCERT20C, only runs if a target is found; 400 GB), LUPROBE21C (replaces LUPROBE21B: 32 cores,
+380 GB instead of 700 GB) and CERT21C (replaces CERT21B: the same certificate step, M122's lucert_auto with the LU
+file, afterok LUPROBE21C, 1000 GB). Each section says how to read the endings and how CERT reads the probe's files.
+
+## 2. What this says about the problem (heuristic)
+
+- The decisive universal probes of part (b) are limited by preemption, not by memory or time: a 10-20 h elimination
+  on `mit_preemptable` needs a state that can be saved, and the right-looking elimination's state is the whole
+  block for most of its run. The row-incremental order has a state that starts at zero and grows to about 30 %:
+  this is what makes a checkpoint fit, and it also cuts the memory by a factor of about 3.
+- That the outputs are row-space invariants is what frees the elimination order. A certificate (a choice of rows)
+  is not an invariant, so the same trick for the certificate's LU changes the certificate (still valid, still
+  reproducible); that is why R4 only keeps the finished LU.
+
+## 3. What failed or was not done, with scope
+
+- Checkpointing M120's right-looking elimination: not done, by design. Its remaining block is 45-100 % of the block
+  during the first 16 % of the time (LUCERT19's trajectory), 400-600 GB at degree 21; only the late part of a run
+  could be protected. Recomputing it from the pivot rows costs about the elapsed time.
+- Not measured: the chunked probe at cluster size (the 1.1 ratio is from blocks of 15000 x 24000 on 4 threads).
+  If it is slower on 32 cores (memory traffic), the chunk size and ABCD_BLOCK (rows of E per pass, 64) are the knobs;
+  B = 128 gave the same time on the workstation.
+- The LU of the certificate step (3-7 h at degree 21) is still not resumable; a preemption during it restarts it.
+
+## 4. Pending cluster requests (`cluster/README.md`)
+
+LUCERT20C and CERT20C registered; LUPROBE21C and CERT21C written as ready commands with my recommendation to
+replace LUPROBE21B and CERT21B now. No job of this lane has run yet.
+
+## 5. Ideas not pursued, next steps
+
+1. A resumable LU for the certificate (row-incremental as the probe, keeping for each new echelon row its
+   multipliers on the earlier rows; E plus a triangular T, r2^2 entries in all, as the packed LU now). Its rows R
+   differ from M120's right-looking choice, so its certificates differ from M120's (each valid and reproducible).
+   1-2 days with tests; needed only if CERT21 cannot get through its LU between preemptions.
+2. A 32-core timing of the chunked probe at degree 19 (44 min per parity with M120's code; 32 cores, 100 GB,
+   1-2 h) to check the 1.1 ratio at size before reading LUPROBE21C's progress.
+3. The same chunked elimination would serve any other large Macaulay probe of the swarm (e.g. M120's part (i)
+   universal problem, 86-267 GB dense blocks at stage 15): it needs about a third of the memory and survives
+   preemption.

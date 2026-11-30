@@ -465,6 +465,9 @@ static int probe_chunked(const char *outpath, int64_t nrest, int64_t ntc, const 
             return 2;
         }
         h = rec[8]; done = rec[9]; int64_t ne = rec[10]; bytes = rec[11];
+        if (h < 1 || done < 0 || done > (nrest + h - 1) / h || ne < 0 || ne > r2 || bytes < 0) {
+            fprintf(stderr, "the commit record %s is not consistent; not resumed\n", compath); return 2;
+        }
         double tr = now();
         eb = fopen(binpath, "r+b");
         if (!eb) { fprintf(stderr, "checkpoint %s without %s\n", compath, binpath); return 2; }
