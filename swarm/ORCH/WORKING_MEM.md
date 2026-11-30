@@ -22,8 +22,8 @@ everything since commit 7f3423a (named at the top of R13's `LANES.md`).
   10 on whole lines by family certificates on M119's degree-18 matrix; its brief writer took part (b) out (a family
   certificate of beta-degree K is a universal identity at 18 + K, which LUPROBE21B/CERT21D test). M122's referee
   (Opus xhigh, cores 8-11, 3 GB; ID in `swarm/.state/M122.referee`).
-- For the user: `swarm/sw run` reports a memory kill as 143 (SIGTERM from systemd), not 137, so its memory hint does
-  not print (M123's brief writer lost six runs); a small fix in swarm/sw.
+- Fixed 30 Nov 01:5x: `swarm/sw run` now prints its memory hint also for exit 143 when the scope's Result is oom-kill
+  (M123's brief writer lost six runs to the silent case).
 - M122 ENDED 01:01: resumable probe + LU file (`swarm/M122/lane/`, drop-in for M120's scripts: use them for any long
   probe or certificate job; a rule line in CLUSTER.md is the user's call). CERT21D (31040320, M122's code, after
   LUPROBE21B) replaced CERT21B. If LUPROBE21B is preempted: M122 README LUPROBE21C + CERT21C (cancel CERT21D).
