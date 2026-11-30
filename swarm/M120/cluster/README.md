@@ -399,3 +399,23 @@ All three need a checkout at commit b0c2fce or later (blocked elimination), pyth
   Cancel LUPROBE21 if LUCERT19 or LUCERT20B ends with `CERTIFICATE OK`, or finds `K_D` of positive dimension
   (then the universal degree is 19 or 20), or if MODELA ends with `MODEL: K_D = 0 for D = 17..21`.
 
+## ILINE7B, ILINE7C (requested 21:16): part (i) at stage 17 on two lines of the plane h0 = 0
+
+Priority: medium. As ILINE7, on lines with b = 0 (h0 = 0, where no exact result on (i) exists).
+
+```bash
+# ILINE7B: (a, b, g) = s (1, 0, 1), i.e. (s0, h0, g0) = (-s/2, 0, 2s): 32 cores, 128 GB, 24 h
+mkdir -p ../out/M120/ILINE7B && for D in 18 19 20; do python3 swarm/M120/lane/lucert_auto.py 0:1 $D ../out/M120/ILINE7B/D$D --raw swarm/M120/lane/raw_i_m7_L101.json --mult 1 --threads 32 --parity-order 0,1 2>&1 | tee ../out/M120/ILINE7B/lucert_D$D.log; grep -q "^CERTIFICATE OK" ../out/M120/ILINE7B/lucert_D$D.log && break; done
+# ILINE7C: (a, b, g) = s (-2, 0, 1), i.e. (s0, h0, g0) = (s, 0, 2s): 32 cores, 128 GB, 24 h
+mkdir -p ../out/M120/ILINE7C && for D in 18 19 20; do python3 swarm/M120/lane/lucert_auto.py 0:1 $D ../out/M120/ILINE7C/D$D --raw swarm/M120/lane/raw_i_m7_Lm201.json --mult 1 --threads 32 --parity-order 0,1 2>&1 | tee ../out/M120/ILINE7C/lucert_D$D.log; grep -q "^CERTIFICATE OK" ../out/M120/ILINE7C/lucert_D$D.log && break; done
+```
+
+Systems: `lane/raw_i_m7_L101.json` (sha256 faef6a85..: `sysgen7.py 7 a=g b=0`) and `lane/raw_i_m7_Lm201.json`
+(sha256 beddb56d..: `sysgen7.py 7 a=-2*g b=0`): the exporter at cutoff M = 7 with a and b set inside it, 47
+equations each, the only parameter is g (line written `0:1`). Dense blocks as for ILINE7: 10 GB at degree 18,
+27.5 GB at 19, about 70 GB at 20 (hence 128 GB). msolve says (mod 65521) that both systems have no zero with
+g != 0. Expected from ILINE7: `K_D = 0` at 18, forms at 19, then the certificate (an hour or two).
+Endings as for ILINE7: `CERTIFICATE OK: .. DEN * (k^X*s^Y) = .. line 0:1 .. degree [D]` = EXACT: J_17(0, 2s, -s/2)
+(ILINE7B) or J_17(0, 2s, s) (ILINE7C) is empty for every real or complex s != 0: part (i) on that line of the plane
+h0 = 0, relative to the exporter's stage-17 equations with a kept (one exporter).
+
