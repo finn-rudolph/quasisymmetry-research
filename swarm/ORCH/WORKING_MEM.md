@@ -10,7 +10,9 @@ everything since commit 7f3423a (named at the top of R13's `LANES.md`).
   the user: 21:00 for the 4 h suspend from 15:10, then 23:30); continued by fresh agents from 10:10 (accidental stop) and from 19:40 (the
   session ended; the workstation rebooted ~19:22); agent ID in `swarm/.state/M120.agent`): (ii-a) at every real
   (h0, g0), including its part (c), the second exporter (no X59: the user, 29 Nov). After its report (19:50, top of
-  `swarm/M120/NOTES.md`) the user extended the limit to 23:30 and allowed work on (i) in M120 (19:47).
+  `swarm/M120/NOTES.md`) the user extended the limit to 23:30 and allowed work on (i) in M120 (19:47). When the user says
+  their usage is at 90% (or at 23:30): send M120 "wrap up": final `result.md`, sync, the lane ENDS (no resume; the
+  user, 29 Nov). Then the referee (`rules/REFEREE.md`) in a later session; the pending jobs' results go to a referee too.
 - M120's cluster jobs (19:47): LINEPURE and EXPORTER2 done; UNIVPURE, UNIVPURE2 cancelled (the user; OUT rows);
   UNIVPURE7, UNIVPURE7B, UNIVPURE8 running; UNIVCERT7, UNIVCERT7B pending on dependencies.
 - Done 28 Nov: M112/AXREPRO check (29caeb2, ACCEPTED, relative to one exporter); M119 (ad36c71,
