@@ -348,8 +348,8 @@ def solve_abcd(names, rows, row, C, cidx, Tp, P, threads, workdir, say, batch, c
     if ckpt.exists():
         with open(ckpt, "rb") as fh:
             st = pickle.load(fh)
-        if st.get("key") == key:
-            state = (st["S"], st["R"], st["Y"])
+        if st.get("key") == key and "batches" in st:
+            state = (st["S"], st["R"], st["batches"])
             dres = Path(str(ckpt) + ".dres")
             dres.write_bytes(st["d"])
             say(f"abcd: checkpoint found: {st['S']} lifting steps done; the lifting continues from there")
@@ -371,11 +371,36 @@ def solve_abcd(names, rows, row, C, cidx, Tp, P, threads, workdir, say, batch, c
             if ln.startswith(word):
                 return ln
     wait_for("READY")
-    Y, S, R, pw = None, 0, None, 1
+    # The partial solution is kept as one list of r integers per batch of lifting steps (each < P^steps); the big
+    # integers y_k = sum_b batch_b[k] * P^(steps before b) are put together only when they are needed (a sample of
+    # 40 entries at every attempt, all of them once the sample reconstructs), pairwise and with python-flint when it
+    # is there.  Adding every batch into r growing integers costs r * S^2 and took most of the time at large sizes.
+    S, R, pw = 0, None, 1
+    batches = []                                               # [(steps, [r integers])]
     base = 0                                                   # lifting steps done before this run of the C program
     if state is not None:
-        base, R0, Y = state
+        base, R0, batches = state
         S, pw = base, P ** base
+    try:
+        from flint import fmpz as _big
+    except Exception:
+        _big = int
+
+    def assemble(idx):
+        cur = [[_big(b[1][k]) for k in idx] for b in batches]
+        lens = [b[0] for b in batches]
+        while len(cur) > 1:
+            nxt, nl = [], []
+            for i in range(0, len(cur), 2):
+                if i + 1 < len(cur):
+                    sh = _big(P) ** lens[i]
+                    nxt.append([lo + hi * sh for lo, hi in zip(cur[i], cur[i + 1])])
+                    nl.append(lens[i] + lens[i + 1])
+                else:
+                    nxt.append(cur[i]); nl.append(lens[i])
+            cur, lens = nxt, nl
+        return [int(x) for x in cur[0]]
+
     last_ckpt = time.time()
     done = False
     try:
@@ -389,11 +414,10 @@ def solve_abcd(names, rows, row, C, cidx, Tp, P, threads, workdir, say, batch, c
                     R = array.array("q"); R.fromfile(fh, r); R = list(R)
                     if state is not None and R != R0:
                         raise RuntimeError("the checkpoint belongs to another row selection; remove it and start again")
-                    if Y is None:
-                        Y = [0] * r
                 fh.seek(16 + 8 * r + 4 * r * (S - base))
                 dig = array.array("I"); dig.fromfile(fh, r * (total - S))
             G = 16
+            vb, shift = [0] * r, 1
             for s0 in range(0, total - S, G):
                 blocks = [dig[(s0 + j) * r:(s0 + j + 1) * r] for j in range(min(G, total - S - s0))]
                 for k in range(r):
@@ -401,12 +425,18 @@ def solve_abcd(names, rows, row, C, cidx, Tp, P, threads, workdir, say, batch, c
                     for blk in reversed(blocks):
                         v = v * P + blk[k]
                     if v:
-                        Y[k] += v * pw
-                pw *= P ** len(blocks)
+                        vb[k] += v * shift
+                shift *= P ** len(blocks)
             early = total < S + batch                         # the program stopped by itself (zero residual)
+            if total > S:
+                batches.append((total - S, vb))
+            del dig, vb
             S = total
+            pw = P ** S
             step = max(1, r // 40)                            # a cheap test on a sample before the full pass
-            rec = reconstruct(Y, pw) if reconstruct(Y[::step], pw) else None
+            rec = None
+            if reconstruct(assemble(range(0, r, step)), pw):
+                rec = reconstruct(assemble(range(r)), pw)
             say(f"abcd: {S} lifting steps, reconstruction {'found' if rec else 'not yet'}")
             if rec and check(R, rec[0], rec[1]):
                 done = True
@@ -416,8 +446,8 @@ def solve_abcd(names, rows, row, C, cidx, Tp, P, threads, workdir, say, batch, c
             if time.time() - last_ckpt >= ckpt_every:        # checkpoint: the partial solution and the residual
                 tmp = ckpt.with_suffix(".tmp")
                 with open(tmp, "wb") as fh:
-                    pickle.dump({"key": key, "S": S, "R": R, "Y": Y, "d": Path(str(fout) + ".d").read_bytes()}, fh,
-                                protocol=pickle.HIGHEST_PROTOCOL)
+                    pickle.dump({"key": key, "S": S, "R": R, "batches": batches,
+                                 "d": Path(str(fout) + ".d").read_bytes()}, fh, protocol=pickle.HIGHEST_PROTOCOL)
                 os.replace(tmp, ckpt)
                 last_ckpt = time.time()
                 say(f"abcd: checkpoint after {S} steps written to {ckpt}")
