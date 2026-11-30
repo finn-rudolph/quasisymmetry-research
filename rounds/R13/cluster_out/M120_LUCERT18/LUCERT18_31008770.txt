@@ -1,0 +1,42 @@
+cluster_out.py copy of job 31008770 (request M120/LUCERT18), 11-29 20:54 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+31008770|M120-lucert18|mit_preemptable|COMPLETED|0:0|00:33:12|2-00:00:00|2026-11-29T20:17:02|2026-11-29T20:50:14|0|node2111|32|380G||~/orcd/scratch/orch/mhd_m120_lucert|~/orcd/scratch/orch/mhd_m120_lucert/../out/M120/LUCERT18/slurm-%j.out
+31008770.batch|batch||COMPLETED|0:0|00:33:12||2026-11-29T20:17:02|2026-11-29T20:50:14||node2111|32||59564764K||
+31008770.extern|extern||COMPLETED|0:0|00:33:12||2026-11-29T20:17:02|2026-11-29T20:50:14||node2111|32||||
+
+== Slurm log slurm-31008770.out (3736 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd_m120_lucert/../out/M120/LUCERT18/slurm-31008770.out
+host node2111 job 31008770 restart 0 start 2026-11-29T20:17:04-05:00 checkout f21224c7: mkdir -p ../out/M120/LUCERT18 && python3 swarm/M120/lane/lucert_auto.py univ 18 ../out/M120/LUCERT18 --raw swarm/M120/lane/raw_m7.json --threads 32 --all-parities 2>&1 | tee ../out/M120/LUCERT18/lucert.log
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+~ ~/orcd/scratch/orch/mhd_m120_lucert/swarm/M120/lane/luprobe.py univ 18 ../out/M120/LUCERT18/forms_D18_p1.txt --raw swarm/M120/lane/raw_m7.json --mult r2 --prime 2147483647 --threads 32 --parity 1 --work ../out/M120/LUCERT18/work_probe_D18 --cols ../out/M120/LUCERT18/cols_D18
+[      3 s] univ, zero (), extra (), system raw_m7.json: 26 variables, 47 generators, degree 18, multiplier r2, prime 2147483647
+[     17 s] parity 1: abcd probe: 99026 rows, 181442 columns (72 target columns), 44499 triangular pivot rows; dense block 54527 x 136943 = 55.6 GB
+[     18 s]   READ N=99026 r=181442 r1=44499 r2=136943 p=2147483647 nnz=19032632 time 1
+[     19 s]   SCHUR 54527 x 136943 time 2
+[    119 s]   PROBE pivot 10000 at dense column 48759 of 136943 time 100
+[    501 s]   PROBE pivot 20000 at dense column 87759 of 136943 time 482
+[    831 s]   PROBE pivot 30000 at dense column 109058 of 136943 time 812
+[    995 s]   PROBE pivot 40000 at dense column 126925 of 136943 time 975
+[   1002 s]   PROBE rank=89076 (triangular 44499, dense 44577 of 136943 columns, 54527 rows) target pivots 0 time 985
+[   1003 s] RESULT parity 1: 181442 monomials of degree 18, dim I_D = 89076 (triangular 44499); K_D: dimension 0 (of 72 monomials of degree 16 in ['k', 'b', 'g'] with this parity; multiplier r2)
+[   1003 s] RESULT parity 1: monomials mu with mu * r2 in the ideal: none
+[   1004 s] pivot columns (maccert.py --cols) written to ../out/M120/LUCERT18/cols_D18_p1.txt
+[   1004 s] K_D: total dimension 0; basis written to ../out/M120/LUCERT18/forms_D18_p1.txt
+~ ~/orcd/scratch/orch/mhd_m120_lucert/swarm/M120/lane/luprobe.py univ 18 ../out/M120/LUCERT18/forms_D18_p0.txt --raw swarm/M120/lane/raw_m7.json --mult r2 --prime 2147483647 --threads 32 --parity 0 --work ../out/M120/LUCERT18/work_probe_D18 --cols ../out/M120/LUCERT18/cols_D18
+[      4 s] univ, zero (), extra (), system raw_m7.json: 26 variables, 47 generators, degree 18, multiplier r2, prime 2147483647
+[     18 s] parity 0: abcd probe: 98821 rows, 181548 columns (81 target columns), 44518 triangular pivot rows; dense block 54303 x 137030 = 55.4 GB
+[     19 s]   READ N=98821 r=181548 r1=44518 r2=137030 p=2147483647 nnz=18823986 time 1
+[     20 s]   SCHUR 54303 x 137030 time 2
+[    141 s]   PROBE pivot 10000 at dense column 49060 of 137030 time 121
+[    447 s]   PROBE pivot 20000 at dense column 82689 of 137030 time 427
+[    828 s]   PROBE pivot 30000 at dense column 111492 of 137030 time 808
+[    977 s]   PROBE pivot 40000 at dense column 127030 of 137030 time 957
+[    983 s]   PROBE rank=88909 (triangular 44518, dense 44391 of 137030 columns, 54303 rows) target pivots 0 time 965
+[    984 s] RESULT parity 0: 181548 monomials of degree 18, dim I_D = 88909 (triangular 44518); K_D: dimension 0 (of 81 monomials of degree 16 in ['k', 'b', 'g'] with this parity; multiplier r2)
+[    984 s] RESULT parity 0: monomials mu with mu * r2 in the ideal: none
+[    984 s] pivot columns (maccert.py --cols) written to ../out/M120/LUCERT18/cols_D18_p0.txt
+[    984 s] K_D: total dimension 0; basis written to ../out/M120/LUCERT18/forms_D18_p0.txt
+RESULT: K_D = 0 at degree 18 (mod 2147483647; parities probed: 2 of 2): no form in the parameters times r2 in the ideal
+rc=0 end 2026-11-29T20:50:14-05:00
+
