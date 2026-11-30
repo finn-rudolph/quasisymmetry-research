@@ -45,6 +45,9 @@ referee yet)
 | R3f | the same on the ray t(1, 1, -2) (M119's exact point on s = -2h) | exact, two programs | `lane/evidence/ray11m2_D22.txt` |
 | R3g | the same on the ray t(1, 3, 2) (the brief writer's random line A's base point; in D_ell) | exact, two programs | `lane/evidence/ray132_D22.txt` |
 | R3h | the same on the ray t(-2, 5, 1) (random line B's base point; in D_ell) | exact, two programs | `lane/evidence/raym251_D22.txt` |
+| R10 | **J_10 empty on the whole line (3, 6, s0), s0 != 0** (X38's line, [7773d0ac]): D' = 46, DEN * s^5, 29926 rows, DEN 230267 bits, 1.7 GB | exact, two programs (cluster) | `rounds/R13/cluster_out/M123_LINES/36s_31054943.txt` |
+| R11 | **the same on the line (3, -12, s0)** ([7773d0ac]): DEN 268918 bits, 2.0 GB | exact, two programs (cluster) | `.../3m12s_31054944.txt` |
+| R12 | **the same on the line (3, -7, s0)** (M60's, [1de2d8ff]): DEN 306829 bits, 2.3 GB | exact, two programs (cluster) | `.../3m7s_31054947.txt` |
 | R4 | J_10(3, -7, 2) = {} (M60's four lines meet there); J_10(-1, 2, -1/2) = {} | exact, two programs | `lane/evidence/ptM60_D18.txt`, `pt112test_D18.txt` |
 | R5 | eps-line of M112's direction: the ideal of the P^_i in Q[w, eps] is the unit ideal mod 65521 (msolve 1.4 s): no zero at any eps, eps = 0 included | CLAIM (one prime) | NOTES item 4 |
 | R6 | eps = 0 is regular: at (Q, 0) for Q = (-1,2,-1/2), (2,-1,3), (1,1,1) M119's degree-18 matrix has rank 1402 and e_0 in its row span | CLAIM (mod 2^31-1) | NOTES item 2 |
@@ -68,7 +71,11 @@ Macaulay matrix in the jets AND the parameter at degree D (affcert.py's probe re
 | the point (-1,2,-1/2) | 4,3,2,2,1 / - | 18 | 1 | 4571 | DEN 12772 bits, 4.5 MB, 20 s |
 | the point (3,-7,2) | 4,3,2,2,1 / - | 18 | 1 | 4571 | DEN 19805 bits, 7 MB, 30 s |
 | line (1, g, 1), factors g divided out | 8,6,4,4,2 / 1 | 48 (46 fails) | g^6 | 39360 (47151) | cluster (LINES) |
-| line (1, -2, s), factors s divided out | 8,6,4,4,2 / 1 | 46 | s^5 | 31361 (36421) | cluster (LINES) |
+| line (1, -2, s), factors s divided out | 8,6,4,4,2 / 1 | 46 | s^5 | 31361 (36421) | cluster (LINES); local chain running |
+| line (3, 6, s) | 8,6,4,4,2 / 1 | 46 | s^5 | - | 29926 rows, DEN 230267 bits, 1.7 GB, 3 h 19 (cluster, 32 cores) |
+| line (3, -12, s) | 8,6,4,4,2 / 1 | 46 | s^5 | - | 29888 rows, DEN 268918 bits, 2.0 GB, 2 h 45 |
+| line (3, -7, s) | 8,6,4,4,2 / 1 | 46 | s^5 | - | 29964 rows, DEN 306829 bits, 2.3 GB, 2 h 48 |
+| M60's general line (3+5t, -7+2t, 2+11t), guards divided out | 8,6,4,4,2 / 1 | 55 | (3+5t)^5 (2t-7)^6 (2+11t)^5 | - | lifting on the cluster |
 | line (1, g, 1), weights 4,3,2,2,1 / 1 | | 24, 25, 26 fail | - | - | - |
 | brief's form on the ray (M119's degree-18 multipliers, cofactors in eps) | graded | N > 40 | - | - | - |
 
@@ -89,9 +96,12 @@ h0 g0 s0 != 0 (M119 REVIEW verdicts 1, 4, ACCEPTED).
   Note: implies stage 15 and 17 on M112's line (M120's ILINE6/ILINE7 there in M112's presentation).
 - New structure fact: **the hidden grading of M119's stage-10 numerators** (exact; `lane/grading.py`), with the
   consequences "parameter space P(1,1,1,2)", "a ray is an eps-line" and "lines meet eps = 0 at infinity".
+- **[7773d0ac] becomes exact** (both lines (3, 6, t) and (3, -12, t)) and **M60's line (3, -7, t) of [1de2d8ff]**:
+  exact certificates checked by two programs inside the cluster jobs (R10-R12), relative to M119's presentation;
+  a referee's independent check of the certificates (on the cluster, where they are kept) is the next step.
 - Evidence lines (CLAIM, a second engine: M119's presentation, msolve, guard t, two primes 65521/65519) for
-  [0ffe66e9] (1, -2, t), [7773d0ac] (3, 6, t) and (3, -12, t), [1de2d8ff] (3, t, 2) and (3, -7, t); and for M119's
-  line (1, t, 1). `lane/evidence/msolve_lines.txt`. If LINES returns certificates, these become exact.
+  [0ffe66e9] (1, -2, t), [1de2d8ff] (3, t, 2); and for M119's line (1, t, 1). `lane/evidence/msolve_lines.txt`.
+  Their exact certificates are running (LINES 1g1, 1m2s, 3g2).
 - Note on [73f54d5f]: "the plane h0 = s0 is decided at stage 10 mod 65521 (M123, msolve on the cone family
   (1, a, 1, eps), 226 s; second prime: CONES)" -- the first plane decided at stage 10. Further planes: CONES;
   everything with h0 != 0: FAMILIES chart_h1.

@@ -160,6 +160,15 @@ STATUS 08:14 | now: exact certificate for the line (1,-2,s) locally, chained one
     --batch 400 --resume --budget 2700 --stop-at-sample` (exit 4: resume again; exit 5: run the same with `--finish`
     in place of `--resume --budget 2700 --stop-at-sample`; then certcheck.py on the certificate).
 
+25. **EXACT LINES on the cluster (both checkers inside the jobs; OUT 08:29, `rounds/R13/cluster_out/M123_LINES/`):**
+    - (3, 6, s0), s0 != 0: D' = 46, d(s) = s^5, 29926 rows, DEN 230267 bits, 1723.6 MB, sha256 0ec2a7a2.., 3 h 19.
+    - (3, -12, s0): D' = 46, s^5, 29888 rows, DEN 268918 bits, 2010.1 MB, sha256 6f0b4c50.., 2 h 45.
+    - (3, -7, s0): D' = 46, s^5, 29964 rows, DEN 306829 bits, 2299.2 MB, sha256 c5ba1950.., 2 h 48.
+    So [7773d0ac] (both lines) and M60's line (3, -7, t) of [1de2d8ff] are exact (relative to M119's presentation).
+    - M60's general line (3+5t, -7+2t, 2+11t): the probe found D' = 55 with d(t) = (3+5t)^5 (2t-7)^6 (2+11t)^5, a
+      guard product (the predicted 2 x 22 + 12 = 56, one less); exact lifting running (about 2.4 s per step).
+    Certificates are kept on the cluster (../out/M123/LINES/TAG/).
+
 ## Cluster requests (cluster/README.md; job IDs in rounds/R13/JOBS.md)
 - FAMILIES (msolve mod p): cone_hs [1] at 65521 (done); chart_h1 at 65521 and 65519 (all h0 != 0; if both [1]: (i) at
   stage 10 for every h0 g0 s0 != 0 mod p, a strong CLAIM); plane1gs (the plane h0 = 1).
