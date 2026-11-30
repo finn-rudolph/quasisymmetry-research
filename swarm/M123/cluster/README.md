@@ -158,3 +158,14 @@ qslib/cluster/gen_solve.sh -g "bash swarm/M123/lane/gen_residuals.sh ../out/M123
 ```
 
 Resources: 32 cores, 380 GB, 24 h. Reading as in FAMILIES.
+
+## PLANE2
+
+Priority: medium. The second prime for FAMILIES' plane1gs (the brief's plane (1, g0, s0), `[1]` at 65521 in
+3 h 07 with 386 GB, job 31049915). Mod p, CLAIM.
+
+```bash
+qslib/cluster/gen_solve.sh -g "bash swarm/M123/lane/gen_cluster.sh ../out/M123/PLANE2/in 65519" -t 170000 -l 44 -o ../out/M123/PLANE2/plane1gs_p65519 -- ../out/M123/PLANE2/in/plane1gs_p65519_zg4.ms
+```
+
+Resources: 32 cores, 500 GB (the 65521 run peaked at 386 GB), 48 h. Reading as in FAMILIES.
