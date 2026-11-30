@@ -340,3 +340,25 @@ Endings, per degree D:
 - All degrees end with `K_D = 0`: the pure degree of (i) on this line is above 21 (stage 15) or 20 (stage 17):
   the pure-degree method is then the wrong tool for (i); see `result.md`, "Part (i)".
 
+## LUCERT20B (requested 20:30): LUCERT20 with the blocked elimination; it REPLACES LUCERT20
+
+Priority: HIGH if LUCERT18 and LUCERT19 find no certificate. Same question and same endings as LUCERT20.
+
+```bash
+# LUCERT20B: 32 cores, 760 GB, 48 h; needs a checkout at commit b0c2fce or later (the blocked `eliminate` in dixon_abcd.c)
+mkdir -p ../out/M120/LUCERT20B && python3 swarm/M120/lane/lucert_auto.py univ 20 ../out/M120/LUCERT20B --raw swarm/M120/lane/raw_m7.json --threads 32 2>&1 | tee ../out/M120/LUCERT20B/lucert.log
+```
+
+Why: LUCERT20 (31008779) runs the code of 20:06, whose elimination reads the whole 444 GB block once per pivot
+(about 170000 pivots). With the zero multipliers skipped I estimate 27-55 h for ONE elimination there, and the chain
+needs two or three (probe parity 1, perhaps parity 0, then the LU of the certificate): it will probably be killed at
+48 h without a result. The code of 20:25 (`eliminate`: 64 pivots per block, delayed updates applied tile by tile)
+reads the block once per 64 pivots: about 4-5 h per elimination by memory traffic, so probe + LU + lifting
+(about 15 h) should fit 48 h. On the workstation the two codes choose the same pivots (same rank, same K_D, and
+bit-identical certificates on three test chains); the gain there is only 1.4 at 2.9 GB on 2 threads, because the
+workstation is not bound by memory bandwidth at that size.
+Please cancel LUCERT20 (31008779) when LUCERT20B has started. LUCERT18 and LUCERT19 stay as they are (their blocks
+are 8 and 2.8 times smaller). Cancel LUCERT20B when LUCERT18 or LUCERT19 ends with `CERTIFICATE OK`.
+The log shows `PROBE pivot N at dense column C of 332767 time T` every 10000 pivots: the rate tells early whether
+the 48 h suffice.
+
