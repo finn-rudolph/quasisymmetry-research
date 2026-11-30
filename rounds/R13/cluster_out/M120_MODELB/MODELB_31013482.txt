@@ -1,0 +1,39 @@
+cluster_out.py copy of job 31013482 (request M120/MODELB), 11-29 21:17 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+31013482|M120-modelb|mit_preemptable|COMPLETED|0:0|00:04:28|2-00:00:00|2026-11-29T21:09:55|2026-11-29T21:14:23|0|node5204|32|380G||~/orcd/scratch/orch/mhd_m120_model|~/orcd/scratch/orch/mhd_m120_model/../out/M120/MODELB/slurm-%j.out
+31013482.batch|batch||COMPLETED|0:0|00:04:28||2026-11-29T21:09:55|2026-11-29T21:14:23||node5204|32||12709880K||
+31013482.extern|extern||COMPLETED|0:0|00:04:28||2026-11-29T21:09:55|2026-11-29T21:14:23||node5204|32||||
+
+== Slurm log slurm-31013482.out (5467 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd_m120_model/../out/M120/MODELB/slurm-31013482.out
+host node5204 job 31013482 restart 0 start 2026-11-29T21:10:00-05:00 checkout 01fdfd3e: swarm/M120/lane/model_probe.sh ../out/M120/MODELB swarm/M120/lane/raw29.json t2j1,t3j1 18 21 32
+msolve: 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+~ ~/orcd/scratch/orch/mhd_m120_model/swarm/M120/lane/luprobe.py univ 18 ../out/M120/MODELB/D18/forms_D18_p1.txt --raw swarm/M120/lane/raw29.json --mult r2 --prime 2147483647 --threads 32 --parity 1 --work ../out/M120/MODELB/D18/work_probe_D18 --cols ../out/M120/MODELB/D18/cols_D18 --zero t2j1,t3j1
+cc1: warning: '-mavx10.1' is aliased to 512 bit since GCC14.3 and GCC15.1 while '-mavx10.1-256' and '-mavx10.1-512' will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+cc1: warning: '-mavx10.1' is aliased to 512 bit since GCC14.3 and GCC15.1 while '-mavx10.1-256' and '-mavx10.1-512' will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+[      1 s] univ, zero ('t2j1', 't3j1'), extra (), system raw29.json: 20 variables, 29 generators, degree 18, multiplier r2, prime 2147483647
+[      4 s] parity 1: abcd probe: 52381 rows, 74280 columns (72 target columns), 21860 triangular pivot rows; dense block 30521 x 52420 = 11.9 GB
+[      5 s]   READ N=52381 r=74280 r1=21860 r2=52420 p=2147483647 nnz=5343474 time 0
+[      5 s]   SCHUR 30521 x 52420 time 1
+[    134 s]   PROBE rank=45198 (triangular 21860, dense 23338 of 52420 columns, 30521 rows) target pivots 66 time 130
+[    135 s] RESULT parity 1: 74280 monomials of degree 18, dim I_D = 45198 (triangular 21860); K_D: dimension 66 (of 72 target monomials (forms in ['k', 'b', 'g'] times the multiplier) with this parity; multiplier r2)
+[    135 s] RESULT parity 1: monomials mu with mu * r2 in the ideal: k^1*b^1*g^14, k^1*b^2*g^13, k^1*b^3*g^12, k^1*b^4*g^11, k^1*b^5*g^10, k^1*b^6*g^9, k^1*b^7*g^8, k^1*b^8*g^7, k^1*b^9*g^6, k^1*b^10*g^5, k^1*b^11*g^4, k^1*b^12*g^3, k^1*b^13*g^2, k^1*b^14*g^1, k^3*g^13, k^3*b^1*g^12, k^3*b^2*g^11, k^3*b^3*g^10, k^3*b^4*g^9, k^3*b^5*g^8, k^3*b^6*g^7, k^3*b^7*g^6, k^3*b^8*g^5, k^3*b^9*g^4, k^3*b^10*g^3, k^3*b^11*g^2, k^3*b^12*g^1, k^5*g^11, k^5*b^1*g^10, k^5*b^2*g^9, k^5*b^3*g^8, k^5*b^4*g^7, k^5*b^5*g^6, k^5*b^6*g^5, k^5*b^7*g^4, k^5*b^8*g^3, k^5*b^9*g^2, k^5*b^10*g^1, k^7*g^9, k^7*b^1*g^8, k^7*b^2*g^7, k^7*b^3*g^6, k^7*b^4*g^5, k^7*b^5*g^4, k^7*b^6*g^3, k^7*b^7*g^2, k^7*b^8*g^1, k^9*g^7, k^9*b^1*g^6, k^9*b^2*g^5, k^9*b^3*g^4, k^9*b^4*g^3, k^9*b^5*g^2, k^9*b^6*g^1, k^11*g^5, k^11*b^1*g^4, k^11*b^2*g^3, k^11*b^3*g^2, k^11*b^4*g^1, k^13*g^3, k^13*b^1*g^2, k^13*b^2*g^1
+[    135 s] pivot columns (maccert.py --cols) written to ../out/M120/MODELB/D18/cols_D18_p1.txt
+[    135 s] K_D: total dimension 66; basis written to ../out/M120/MODELB/D18/forms_D18_p1.txt
+~ ~/orcd/scratch/orch/mhd_m120_model/swarm/M120/lane/luprobe.py univ 18 ../out/M120/MODELB/D18/forms_D18_p0.txt --raw swarm/M120/lane/raw29.json --mult r2 --prime 2147483647 --threads 32 --parity 0 --work ../out/M120/MODELB/D18/work_probe_D18 --cols ../out/M120/MODELB/D18/cols_D18 --zero t2j1,t3j1
+cc1: warning: '-mavx10.1' is aliased to 512 bit since GCC14.3 and GCC15.1 while '-mavx10.1-256' and '-mavx10.1-512' will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+cc1: warning: '-mavx10.1' is aliased to 512 bit since GCC14.3 and GCC15.1 while '-mavx10.1-256' and '-mavx10.1-512' will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+[      1 s] univ, zero ('t2j1', 't3j1'), extra (), system raw29.json: 20 variables, 29 generators, degree 18, multiplier r2, prime 2147483647
+[      4 s] parity 0: abcd probe: 52245 rows, 74373 columns (81 target columns), 21892 triangular pivot rows; dense block 30353 x 52481 = 11.9 GB
+[      4 s]   READ N=52245 r=74373 r1=21892 r2=52481 p=2147483647 nnz=5296069 time 1
+[      5 s]   SCHUR 30353 x 52481 time 1
+[    126 s]   PROBE rank=45140 (triangular 21892, dense 23248 of 52481 columns, 30353 rows) target pivots 70 time 122
+[    126 s] RESULT parity 0: 74373 monomials of degree 18, dim I_D = 45140 (triangular 21892); K_D: dimension 70 (of 81 target monomials (forms in ['k', 'b', 'g'] times the multiplier) with this parity; multiplier r2)
+[    126 s] RESULT parity 0: monomials mu with mu * r2 in the ideal: k^2*g^14, k^2*b^1*g^13, k^2*b^2*g^12, k^2*b^3*g^11, k^2*b^4*g^10, k^2*b^5*g^9, k^2*b^6*g^8, k^2*b^7*g^7, k^2*b^8*g^6, k^2*b^9*g^5, k^2*b^10*g^4, k^2*b^11*g^3, k^2*b^12*g^2, k^2*b^13*g^1, k^4*g^12, k^4*b^1*g^11, k^4*b^2*g^10, k^4*b^3*g^9, k^4*b^4*g^8, k^4*b^5*g^7, k^4*b^6*g^6, k^4*b^7*g^5, k^4*b^8*g^4, k^4*b^9*g^3, k^4*b^10*g^2, k^4*b^11*g^1, k^6*g^10, k^6*b^1*g^9, k^6*b^2*g^8, k^6*b^3*g^7, k^6*b^4*g^6, k^6*b^5*g^5, k^6*b^6*g^4, k^6*b^7*g^3, k^6*b^8*g^2, k^6*b^9*g^1, k^8*g^8, k^8*b^1*g^7, k^8*b^2*g^6, k^8*b^3*g^5, k^8*b^4*g^4, k^8*b^5*g^3, k^8*b^6*g^2, k^8*b^7*g^1, k^10*g^6, k^10*b^1*g^5, k^10*b^2*g^4, k^10*b^3*g^3, k^10*b^4*g^2, k^10*b^5*g^1, k^12*g^4, k^12*b^1*g^3, k^12*b^2*g^2, k^12*b^3*g^1
+[    126 s] pivot columns (maccert.py --cols) written to ../out/M120/MODELB/D18/cols_D18_p0.txt
+[    126 s] K_D: total dimension 70; basis written to ../out/M120/MODELB/D18/forms_D18_p0.txt
+K_D: dimension 136 (parities probed: 2 of 2); 116 monomials; target chosen: k^2*g^14*r2 (degree 18, parity 0)
+MODEL: a form at degree 18 (zero: t2j1,t3j1)
+rc=0 end 2026-11-29T21:14:23-05:00
+

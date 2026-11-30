@@ -1,0 +1,56 @@
+cluster_out.py copy of job 31013481 (request M120/MODELA), 11-29 21:17 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+31013481|M120-modela|mit_preemptable|COMPLETED|0:0|00:04:58|2-00:00:00|2026-11-29T21:08:03|2026-11-29T21:13:01|0|node3803|32|380G||~/orcd/scratch/orch/mhd_m120_model|~/orcd/scratch/orch/mhd_m120_model/../out/M120/MODELA/slurm-%j.out
+31013481.batch|batch||COMPLETED|0:0|00:04:58||2026-11-29T21:08:03|2026-11-29T21:13:01||node3803|32||17037464K||
+31013481.extern|extern||COMPLETED|0:0|00:04:58||2026-11-29T21:08:03|2026-11-29T21:13:01||node3803|32||||
+
+== Slurm log slurm-31013481.out (7536 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd_m120_model/../out/M120/MODELA/slurm-31013481.out
+host node3803 job 31013481 restart 0 start 2026-11-29T21:08:07-05:00 checkout 01fdfd3e: swarm/M120/lane/model_probe.sh ../out/M120/MODELA swarm/M120/lane/raw_m7.json t2j1,t3j1 17 21 32
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+~ ~/orcd/scratch/orch/mhd_m120_model/swarm/M120/lane/luprobe.py univ 17 ../out/M120/MODELA/D17/forms_D17_p1.txt --raw swarm/M120/lane/raw_m7.json --mult r2 --prime 2147483647 --threads 32 --parity 1 --work ../out/M120/MODELA/D17/work_probe_D17 --cols ../out/M120/MODELA/D17/cols_D17 --zero t2j1,t3j1
+[      3 s] univ, zero ('t2j1', 't3j1'), extra (), system raw_m7.json: 24 variables, 47 generators, degree 17, multiplier r2, prime 2147483647
+[      6 s] parity 1: abcd probe: 32878 rows, 54999 columns (72 target columns), 14485 triangular pivot rows; dense block 18393 x 40514 = 5.6 GB
+[      7 s]   READ N=32878 r=54999 r1=14485 r2=40514 p=2147483647 nnz=4005332 time 1
+[      7 s]   SCHUR 18393 x 40514 time 1
+[     38 s]   PROBE rank=29432 (triangular 14485, dense 14947 of 40514 columns, 18393 rows) target pivots 0 time 32
+[     38 s] RESULT parity 1: 54999 monomials of degree 17, dim I_D = 29432 (triangular 14485); K_D: dimension 0 (of 72 target monomials (forms in ['k', 'b', 'g'] times the multiplier) with this parity; multiplier r2)
+[     38 s] RESULT parity 1: monomials mu with mu * r2 in the ideal: none
+[     38 s] pivot columns (maccert.py --cols) written to ../out/M120/MODELA/D17/cols_D17_p1.txt
+[     38 s] K_D: total dimension 0; basis written to ../out/M120/MODELA/D17/forms_D17_p1.txt
+~ ~/orcd/scratch/orch/mhd_m120_model/swarm/M120/lane/luprobe.py univ 17 ../out/M120/MODELA/D17/forms_D17_p0.txt --raw swarm/M120/lane/raw_m7.json --mult r2 --prime 2147483647 --threads 32 --parity 0 --work ../out/M120/MODELA/D17/work_probe_D17 --cols ../out/M120/MODELA/D17/cols_D17 --zero t2j1,t3j1
+[      2 s] univ, zero ('t2j1', 't3j1'), extra (), system raw_m7.json: 24 variables, 47 generators, degree 17, multiplier r2, prime 2147483647
+[      7 s] parity 0: abcd probe: 33026 rows, 54926 columns (64 target columns), 14465 triangular pivot rows; dense block 18561 x 40461 = 5.6 GB
+[      8 s]   READ N=33026 r=54926 r1=14465 r2=40461 p=2147483647 nnz=4100370 time 1
+[      9 s]   SCHUR 18561 x 40461 time 1
+[     39 s]   PROBE rank=29550 (triangular 14465, dense 15085 of 40461 columns, 18561 rows) target pivots 0 time 32
+[     39 s] RESULT parity 0: 54926 monomials of degree 17, dim I_D = 29550 (triangular 14465); K_D: dimension 0 (of 64 target monomials (forms in ['k', 'b', 'g'] times the multiplier) with this parity; multiplier r2)
+[     39 s] RESULT parity 0: monomials mu with mu * r2 in the ideal: none
+[     39 s] pivot columns (maccert.py --cols) written to ../out/M120/MODELA/D17/cols_D17_p0.txt
+[     39 s] K_D: total dimension 0; basis written to ../out/M120/MODELA/D17/forms_D17_p0.txt
+RESULT: K_D = 0 at degree 17 (mod 2147483647; parities probed: 2 of 2): no form in the parameters times r2 in the ideal
+~ ~/orcd/scratch/orch/mhd_m120_model/swarm/M120/lane/luprobe.py univ 18 ../out/M120/MODELA/D18/forms_D18_p1.txt --raw swarm/M120/lane/raw_m7.json --mult r2 --prime 2147483647 --threads 32 --parity 1 --work ../out/M120/MODELA/D18/work_probe_D18 --cols ../out/M120/MODELA/D18/cols_D18 --zero t2j1,t3j1
+[      2 s] univ, zero ('t2j1', 't3j1'), extra (), system raw_m7.json: 24 variables, 47 generators, degree 18, multiplier r2, prime 2147483647
+[      8 s] parity 1: abcd probe: 57900 rows, 86550 columns (72 target columns), 24294 triangular pivot rows; dense block 33606 x 62256 = 15.6 GB
+[     10 s]   READ N=57900 r=86550 r1=24294 r2=62256 p=2147483647 nnz=7786022 time 2
+[     10 s]   SCHUR 33606 x 62256 time 2
+[    108 s]   PROBE rank=49807 (triangular 24294, dense 25513 of 62256 columns, 33606 rows) target pivots 66 time 100
+[    109 s] RESULT parity 1: 86550 monomials of degree 18, dim I_D = 49807 (triangular 24294); K_D: dimension 66 (of 72 target monomials (forms in ['k', 'b', 'g'] times the multiplier) with this parity; multiplier r2)
+[    109 s] RESULT parity 1: monomials mu with mu * r2 in the ideal: k^1*b^1*g^14, k^1*b^2*g^13, k^1*b^3*g^12, k^1*b^4*g^11, k^1*b^5*g^10, k^1*b^6*g^9, k^1*b^7*g^8, k^1*b^8*g^7, k^1*b^9*g^6, k^1*b^10*g^5, k^1*b^11*g^4, k^1*b^12*g^3, k^1*b^13*g^2, k^1*b^14*g^1, k^3*g^13, k^3*b^1*g^12, k^3*b^2*g^11, k^3*b^3*g^10, k^3*b^4*g^9, k^3*b^5*g^8, k^3*b^6*g^7, k^3*b^7*g^6, k^3*b^8*g^5, k^3*b^9*g^4, k^3*b^10*g^3, k^3*b^11*g^2, k^3*b^12*g^1, k^5*g^11, k^5*b^1*g^10, k^5*b^2*g^9, k^5*b^3*g^8, k^5*b^4*g^7, k^5*b^5*g^6, k^5*b^6*g^5, k^5*b^7*g^4, k^5*b^8*g^3, k^5*b^9*g^2, k^5*b^10*g^1, k^7*g^9, k^7*b^1*g^8, k^7*b^2*g^7, k^7*b^3*g^6, k^7*b^4*g^5, k^7*b^5*g^4, k^7*b^6*g^3, k^7*b^7*g^2, k^7*b^8*g^1, k^9*g^7, k^9*b^1*g^6, k^9*b^2*g^5, k^9*b^3*g^4, k^9*b^4*g^3, k^9*b^5*g^2, k^9*b^6*g^1, k^11*g^5, k^11*b^1*g^4, k^11*b^2*g^3, k^11*b^3*g^2, k^11*b^4*g^1, k^13*g^3, k^13*b^1*g^2, k^13*b^2*g^1
+[    109 s] pivot columns (maccert.py --cols) written to ../out/M120/MODELA/D18/cols_D18_p1.txt
+[    109 s] K_D: total dimension 66; basis written to ../out/M120/MODELA/D18/forms_D18_p1.txt
+~ ~/orcd/scratch/orch/mhd_m120_model/swarm/M120/lane/luprobe.py univ 18 ../out/M120/MODELA/D18/forms_D18_p0.txt --raw swarm/M120/lane/raw_m7.json --mult r2 --prime 2147483647 --threads 32 --parity 0 --work ../out/M120/MODELA/D18/work_probe_D18 --cols ../out/M120/MODELA/D18/cols_D18 --zero t2j1,t3j1
+[      2 s] univ, zero ('t2j1', 't3j1'), extra (), system raw_m7.json: 24 variables, 47 generators, degree 18, multiplier r2, prime 2147483647
+[      8 s] parity 0: abcd probe: 57698 rows, 86644 columns (81 target columns), 24309 triangular pivot rows; dense block 33389 x 62335 = 15.5 GB
+[      9 s]   READ N=57698 r=86644 r1=24309 r2=62335 p=2147483647 nnz=7647148 time 1
+[     10 s]   SCHUR 33389 x 62335 time 2
+[    105 s]   PROBE rank=49681 (triangular 24309, dense 25372 of 62335 columns, 33389 rows) target pivots 70 time 97
+[    105 s] RESULT parity 0: 86644 monomials of degree 18, dim I_D = 49681 (triangular 24309); K_D: dimension 70 (of 81 target monomials (forms in ['k', 'b', 'g'] times the multiplier) with this parity; multiplier r2)
+[    105 s] RESULT parity 0: monomials mu with mu * r2 in the ideal: k^2*g^14, k^2*b^1*g^13, k^2*b^2*g^12, k^2*b^3*g^11, k^2*b^4*g^10, k^2*b^5*g^9, k^2*b^6*g^8, k^2*b^7*g^7, k^2*b^8*g^6, k^2*b^9*g^5, k^2*b^10*g^4, k^2*b^11*g^3, k^2*b^12*g^2, k^2*b^13*g^1, k^4*g^12, k^4*b^1*g^11, k^4*b^2*g^10, k^4*b^3*g^9, k^4*b^4*g^8, k^4*b^5*g^7, k^4*b^6*g^6, k^4*b^7*g^5, k^4*b^8*g^4, k^4*b^9*g^3, k^4*b^10*g^2, k^4*b^11*g^1, k^6*g^10, k^6*b^1*g^9, k^6*b^2*g^8, k^6*b^3*g^7, k^6*b^4*g^6, k^6*b^5*g^5, k^6*b^6*g^4, k^6*b^7*g^3, k^6*b^8*g^2, k^6*b^9*g^1, k^8*g^8, k^8*b^1*g^7, k^8*b^2*g^6, k^8*b^3*g^5, k^8*b^4*g^4, k^8*b^5*g^3, k^8*b^6*g^2, k^8*b^7*g^1, k^10*g^6, k^10*b^1*g^5, k^10*b^2*g^4, k^10*b^3*g^3, k^10*b^4*g^2, k^10*b^5*g^1, k^12*g^4, k^12*b^1*g^3, k^12*b^2*g^2, k^12*b^3*g^1
+[    106 s] pivot columns (maccert.py --cols) written to ../out/M120/MODELA/D18/cols_D18_p0.txt
+[    106 s] K_D: total dimension 70; basis written to ../out/M120/MODELA/D18/forms_D18_p0.txt
+K_D: dimension 136 (parities probed: 2 of 2); 116 monomials; target chosen: k^2*g^14*r2 (degree 18, parity 0)
+MODEL: a form at degree 18 (zero: t2j1,t3j1)
+rc=0 end 2026-11-29T21:13:01-05:00
+
