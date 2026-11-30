@@ -11,16 +11,25 @@ STATUS 04:53 | now: exact rays (1,1,1) running, then (1,-2,3/2), (1,1,3/4) | sin
    w = (A,B,C,Y,Z) (M119's weights + 1) and 1 on h, g, s, every term of numerator i has weight rho_i - 2k,
    rho = (14,12,20,18,22,20,18,26,24,28). So the numerators are the slice eps = 1 of quasi-homogeneous
    P^_i(w; h, g, s, eps), eps of weight 2:  P^_i(lam^nu w; lam p, lam^2 eps) = lam^rho_i P^_i(w; p, eps).
+   - What is not trivial here (any system can be homogenised by a new variable): (a) every defect is EVEN, which is
+     the known z-parity (z -> -z, h, g, s odd; M121 BRIEF_NOTES), so eps = kappa^2 is a variable; (b) the weights
+     nu = wt + 1 (the parabolic scaling below) keep eps's degree low (<= 9) and never above M119's weighted degree
+     (item 16); with weight 0 on w, the same homogenisation gives a parameter of degree up to 28. The grading
+     lattice: no grading without eps (the term-difference lattice has rank 8 of 8), exactly one with eps (rank 8 of 9):
+     no second symmetry, the parameter space is genuinely 3-dimensional. M121's dilation weights with kappa of
+     weight 1 (raw Cauchy system) are a different homogenisation.
    - Consequence: the parameter space is the weighted projective space P(1,1,1,2); the chart eps = 1 is R^3.
      The zero set at (p, eps), eps != 0, is that of the chart point p/sqrt(eps) (w -> lam^nu w): complex jets
      always, real chart point when eps > 0.
    - Every line P + tQ of the chart meets eps = 0 at t = infinity, at the point (Q : 0).
    - A ray tQ is the eps-line (Q, eps), eps = 1/t^2 (both signs of t). On it the guards hgs are constant.
-   - Reading (heuristic, from M119's coordinates, AX_COMPUTATION.md: a_kj = coefficient of x^p y^j z^(n-j)):
-     nu(a_kj) = (z-exponent) + 2 (x-exponent), i.e. weights x: -2, y: 0, z: -1 for the coordinates, chi of weight 0.
-     The normal form chi = y + xy - hxz + .. then reads chi = y + eps (xy - h xz) + ..: eps is the normalisation of the
-     quadratic part, and the grading is the anisotropic scaling (x, y, z) -> (lam^2 x, y, lam z) under which the
-     determinant conditions are invariant (any linear change of coordinates multiplies them by a constant).
+   - Reading (from M119's coordinates, AX_COMPUTATION.md: a_kj = coefficient of x^p y^j z^(n-j)):
+     nu(a_kj) = 2 (x-exponent) + (z-exponent): the coefficient of x^a y^b z^c has weight 2a + c (x: -2, y: 0,
+     z: -1 as coordinates, chi of weight 0). Consistent with the normal form: y (weight 0), the xy-coefficient = eps
+     (weight 2), the xz-coefficient = -eps h (weight 3), a33 = -1/3 (weight 0), a32 = h - g/4 (weight 1). So the
+     grading is the PARABOLIC scaling (x, y, z) -> (mu^2 x, y, mu z) (field direction y fixed, x ~ z^2), with eps
+     the normalisation of the quadratic part; the determinant conditions are invariant under linear coordinate
+     changes up to a constant factor, which is why the scaling maps jets to jets. Presumably every stage has it.
    - Cost model (lane/param_system.py; joint weights (4,3,2,2,1 | parameter 1)): the generators' weighted degrees on a
      family are  eps-line: 7,6,9,8,10,9,8,11,10,12 (= M119's generic degrees: eps never raises the weight);
      g- or s-line (1,t,1), (1,-2,t), (3,t,2): 7..17; h-line (t,-7,2): 10..24; general line: 12..28 (= rho_i).
@@ -112,6 +121,10 @@ STATUS 04:53 | now: exact rays (1,1,1) running, then (1,-2,3/2), (1,1,3/4) | sin
     at every such direction, so every ray with h0 g0 s0 != 0 has a degree-22 certificate: (i) at stage 10 on all of
     h0 != 0. Exactness would need the 15311-minors' common zeros (huge); mod p the rank-drop locus could be searched
     on lines of directions. Cheaper in mod-p evidence than in proof.
+
+19. Heights: a ray certificate has about 8.5x the bits of the point certificate in the same direction (109375 vs
+    12772 at (-1,2,-1/2); 168744 vs 19805 at (3,-7,2)), at 3.35x the rank (15311 vs 4571): about 7 bits per rank
+    unit on rays against 3 at points. Lifting steps = 2 x bits / 31 (7200 and 11000 steps).
 
 ## Tools (lane/)
 - `grading.py` (the hidden grading), `curve_matrix.py` (degree-18 matrix along a curve (P + tQ, E(t)), with .deg),

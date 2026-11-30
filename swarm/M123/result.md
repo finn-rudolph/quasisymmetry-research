@@ -110,8 +110,26 @@ h0 g0 s0 != 0 (M119 REVIEW verdicts 1, 4, ACCEPTED).
 
 ## Unfinished runs; pending cluster requests
 
-(to be completed)
+(state at the end of the lane; `cluster/README.md` has the commands and how to read each end)
+
+- FAMILIES (msolve mod p): chart_h1 at 65521 and 65519 (all of h0 != 0; 760 GB each), plane1gs (the plane h0 = 1).
+- LINES (exact certificates): 1g1, 1m2s, 36s, 3m12s, 3g2, 3m7s (running at 04:16), hm72, M60gen, lineA (waiting).
+  M60gen should be resubmitted from a commit at or after e704d7f (wide right-hand side; see the README's correction).
+- CONES (msolve mod p, two primes): ten planes through the origin, each containing graph lines.
+- EPS0 (msolve mod p): the divisor eps = 0 over all directions.
 
 ## Ideas not pursued; what I would try next
 
-(to be completed)
+- **All of h0 != 0 from one rank statement** (NOTES item 18): the degree-22 ray matrix M(a, b) over the plane of
+  directions (1, a, b); if its rank never drops off a b = 0, every ray has a degree-22 certificate. Mod p the
+  rank-drop locus could be searched along lines of directions (a cone family); a proof needs the minors.
+- **Exact planes.** msolve decides a plane through the origin in minutes (F4 matrices about 50k x 70k), but a single
+  Macaulay certificate for a cone family is about 200k x 200k at degree 48 (7 variables): out of reach. An exact
+  route would trace F4 over Q (sequence of exact reductions, Traverso-style trace), or the rank statement above
+  restricted to a line of directions. Estimate: weeks of engineering, cluster days.
+- **Lines on the workstation**: resumable lifting across several one-hour `sw run`s (dixon's resume mode and the
+  digits on disk, both in place) would make (1, -2, s) and (1, g, 1) local (about 2-3 h each). Not done: the
+  cluster has them.
+- **The parabolic scaling at every stage**: if each stage's jet equations carry the same grading (expected from the
+  invariance of the determinant conditions), the ray trick applies at stages 11-17 and to (ii-a) (rays of M120's
+  systems), and every line study (M60, X38, M119) can be redone on rays and cones.
