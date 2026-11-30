@@ -1,0 +1,10 @@
+round 0: p=3 r=2273 nrest=1769 h=100 chunks=18 uninterrupted 0.4 s; 7 SIGKILLs, 7 resumes; output identical True; engine True
+round 1: p=3 r=2845 nrest=1731 h=64 chunks=28 uninterrupted 0.7 s; 12 SIGKILLs, 12 resumes; output identical True; engine True
+round 2: p=5 r=2610 nrest=1449 h=100 chunks=15 uninterrupted 0.6 s; 8 SIGKILLs, 7 resumes; output identical True; engine True
+round 3: p=1000003 r=2626 nrest=2190 h=64 chunks=35 uninterrupted 0.8 s; 9 SIGKILLs, 9 resumes; output identical True; engine True
+round 4: p=1000003 r=2367 nrest=2829 h=100 chunks=29 uninterrupted 0.9 s; 5 SIGKILLs, 5 resumes; output identical True; engine True
+round 5: p=1000003 r=3871 nrest=2433 h=40 chunks=61 uninterrupted 2.0 s; 11 SIGKILLs, 11 resumes; output identical True; engine True
+round 6: p=5 r=2170 nrest=1897 h=64 chunks=30 uninterrupted 0.7 s; 15 SIGKILLs, 15 resumes; output identical True; engine True
+round 7: p=7 r=3870 nrest=2601 h=40 chunks=66 uninterrupted 2.5 s; 5 SIGKILLs, 5 resumes; output identical True; engine True
+FAILS 0
+SYNTH DONE

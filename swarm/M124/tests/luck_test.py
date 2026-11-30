@@ -14,7 +14,9 @@ M122's referee, swarm/M122/review/lu_test.py), with a random chunk size h (1 to 
   e. the checkpoint with one committed byte changed: refused, exit status 4;
   f. the checkpoint of (a) with another input (another right-hand side): refused, exit status 4;
   g. M120's program (right-looking LU) on the same input: the same number of digits per step; its R differs in
-     general (another choice of rows), both solve their systems.
+     general (another choice of rows), both solve their systems;
+  h. one chunk (h >= nrest): the chunked LU is then M120's elimination (first non-zero pivot, the same row swaps), so
+     its output (R and every digit) must be byte-identical to M120's.
 Usage: python luck_test.py NCASES SEED BINDIR   (BINDIR/new built from swarm/M124/lane/dixon_abcd.c, BINDIR/ref from
 swarm/M120/lane/dixon_abcd.c)
 """
@@ -160,6 +162,11 @@ def main():
             bad.append("g")
         if G[:16 + 8 * r] == A[:16 + 8 * r]:
             stats["same_R_as_M120"] += 1
+        (d / "ck_h").mkdir()
+        rc, log = run(bindir / "new", fin, d / "h.out", steps,
+                      {"ABCD_LUCK": str(d / "ck_h"), "ABCD_CHUNK": str(nrest + rng.randint(0, 3)), "ABCD_BLOCK": str(rng.choice([2, 5, 64]))})
+        if rc or (d / "h.out").read_bytes() != G:
+            bad.append("h")
         if bad:
             fails += 1
             print(f"FAIL case {case}: p={p} r={r} r1={len(pl)} N={N} h={h} chunks={nchunk} used={used} steps={steps}: {bad}", flush=True)

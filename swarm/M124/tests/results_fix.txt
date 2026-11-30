@@ -1,0 +1,12 @@
+M124 fix tests, 2026-11-30T02:02:00-05:00, commit fff1806
+Q1 another question in one OUT_DIR: line 0:1 (status 0: k^2*s^11*r2 (degree 15, parity 1)); line 1:1 there: status 3, refused PASS, files unchanged PASS; another --zero order with --reuse-probe: status 3, refused PASS
+   line 1:1 in its own OUT_DIR (status 0) = M120 (status 0): PASS (K_D: dimension 7 (parities probed: 2 of 2); 5 monomials; target chosen: k^1*s^12*r2 (degre); line 0:1 again in OUT: reused PASS, same target PASS
+Q2 M120's logs (status 0): M124 without --reuse-probe: status 3, refused PASS; with it: status 0, reused PASS, same target PASS; line 1:1: status 3, refused PASS; other --zero: status 3, refused PASS
+Q3 stop: status 3, says it continues PASS; another input: status 3, says it fails again PASS, not 'continues' PASS; damaged E.bin: status 3, refused PASS; the good checkpoint again: resumed PASS, status 0, cols = Q2's PASS
+Q4 killed after the RESULT lines (status 3, E.bin left PASS): rerun status 0, reused PASS, removed PASS PASS, same target as Q1 PASS
+T12 --lu-chunk uninterrupted: status 0, LU rank=1890 (chunked, resumable) time 1, 16 chunks; certcheck OK PASS; sha256 f372949c3c61f40f..; work files removed PASS
+T13 SIGKILL during the LU (after chunk 3; killed PASS): resumed PASS (chunk 4 done (chunk size 150), 480 of 1890 rows of the LU, 0), certificate identical to T12 PASS
+T14 SIGKILL after a lifting checkpoint (killed PASS): complete LU read PASS, no chunk recomputed PASS, lifting checkpoint read PASS, certificate identical to T12 PASS, work files removed PASS
+T15 switch at a restart during the LU (M122 killed before the end of its LU PASS, no LU file PASS, no lifting checkpoint PASS): M124 --reuse-probe --lu-chunk status 0, CERTIFICATE OK: 2658-bit DEN *, certificate identical to T12 PASS
+T16 M122 lifting checkpoint (written PASS), then M124 --lu-chunk: refused loudly (status 1, no certificate PASS)
+FAIL count: 0

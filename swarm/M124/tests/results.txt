@@ -6,3 +6,5 @@ T3 model D17 parity 1, kill/resume x2 + partial append: run 1 stopped PASS, run 
    checkpoint removed after the RESULT lines: PASS
 T4 end to end (0:1, D15): run 1 status 3, run 2 status 0; certificate sha256 reference 5eadf38706ffe4e5.. resumed 5eadf38706ffe4e5..: PASS; CERTIFICATE OK: 2912-bit DEN * (k^2*s^11*r2) = sum of 2460 t
 T5 M122 --probe-only (status 3, then 0) + M120 --reuse-probe (status 0, log reused: PASS): certificate identical to T4's reference: PASS
+T6 model D16, kill in parity 0 (killed PASS): parity 1 reused PASS, resumed PASS; cols p0 PASS, p1 PASS; RESULT lines PASS; last line: RESULT: K_D = 0 at degree 16 (mod 2147483647; parities probe
+FAIL count: 0

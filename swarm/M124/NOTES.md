@@ -1,4 +1,4 @@
-STATUS 01:58 | now: test suites on M124 code (T1-T6 rerun: T1-T4 PASS so far) | since last: items 1-4 coded + LU-file test 60/60; item 5 (resumable chunked LU, opt-in --lu-chunk) coded, synthetic test 40/40 + 5/5 | next: run_tests_fix.sh (Q1-Q4, T12-T16), T7-T11 rerun; CERT21D switch advice
+STATUS 02:10 | now: CERT21E (CERT21D with --lu-chunk) written as a conditional request; final test reruns | since last: all suites PASS on lane code fff1806 (T7-T11, Q1-Q4, T12-T16; T1-T6 earlier run), synthetic LU, chunked-LU and probe fuzz tests 0 fails | next: register CERT21E, rerun T1-T6, kill test of the chunked LU, result.md
 
 # M124 notes
 

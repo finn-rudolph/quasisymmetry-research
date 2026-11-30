@@ -96,12 +96,13 @@ ABCD_CHUNK=150 run swarm/M124/lane/lucert_auto.py 0:1 15 $SC/t15 --raw $RAW $Z -
 H=$(sha256sum $SC/t15/*.cert 2>/dev/null | cut -c1-64)
 say "T15 switch at a restart during the LU ($st): M124 --reuse-probe --lu-chunk status $r15, $(grep -h '^CERTIFICATE OK' $SC/t15_c.txt | cut -c1-30), certificate identical to T12 $(check test "$H" = "$H1")"
 # T16: no switch after the lifting started: M122's certificate step killed after a lifting checkpoint; M124 --lu-chunk
-# must refuse loudly (another choice of rows), not continue
+# with chunks of 150 rows (another choice of rows than M120's) must refuse loudly, not continue. (With one chunk,
+# h >= nrest, the chunked LU is M120's elimination: the same rows R, the same certificate.)
 mkdir -p $SC/t16
 M122C="swarm/M122/lane/maccert.py 0:1 15 k^2*s^11*r2 $SC/t16/cert.cert --raw $RAW $Z --prime 2147483647 --threads 2 --solver abcd --batch 4 --ckpt-every 0 --work $SC/t16/work --cols $SC/cols.txt"
 ( run $M122C > $SC/t16/run1.txt ) &
 killrun t16 'checkpoint after 8 steps'
-run $(mc t16 0 4) > $SC/t16/run2.txt; r16=$?
+ABCD_CHUNK=150 run $(mc t16 0 4) > $SC/t16/run2.txt; r16=$?
 if grep -q 'another row selection' $SC/t16/run2.txt; then o16="refused loudly (status $r16, no certificate $(check test ! -e $SC/t16/cert.cert))"; else o16="not refused: the chunked LU chose M120's rows (certcheck OK $(check test "$(ccheck $SC/t16/cert.cert)" = 1))"; fi
 say "T16 M122 lifting checkpoint (written $(check grep -q 'checkpoint after 8 steps' $SC/t16/run1.txt)), then M124 --lu-chunk: $o16"
 grep -c FAIL "$RES" | sed 's/^/FAIL count: /' | tee -a "$RES"

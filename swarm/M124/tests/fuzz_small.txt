@@ -1,0 +1,1 @@
+seed 201: {'cases': 100, 'resumes': 239, 'kd_pos': 94, 'p_small': 51, 'multi_chunk': 86}; FAILS 0

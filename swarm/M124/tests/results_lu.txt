@@ -1,0 +1,8 @@
+M124 copy of M122's LU-file tests T7-T11 on M124's lane code, 2026-11-30T02:03:44-05:00, commit fff1806
+reference (M120 lucert_auto.py, uninterrupted): CERTIFICATE OK: 2912-bit DEN * (k^2*s^11*r2) = sum of 2460 terms NUM *..; sha256 5eadf38706ffe4e5..
+T7 kill after a lifting checkpoint (killed PASS, LU file PASS, checkpoint PASS before the restart): LU read PASS, checkpoint read PASS, certificate identical PASS, work files removed PASS
+T8 kill after the LU file, before a checkpoint (killed PASS, LU file PASS, no checkpoint PASS): LU read PASS, certificate identical PASS
+T9 truncated LU file (run 1 killed PASS): ignored PASS, LU computed PASS, certificate identical PASS
+T10 probe-only (status 3, 0) then the certificate step (status 0; probe reused PASS, LU saved PASS): certificate identical PASS; CERTIFICATE OK: 2912-bit DEN * (k^2*s^11
+T11 M120 --probe-only (status 0) then M122 certificate step (status 0; probe reused PASS): certificate identical PASS
+FAIL count: 0
