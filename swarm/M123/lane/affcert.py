@@ -161,6 +161,7 @@ def lean_finish(args, proc, wait_for, fin, fout, r, P, rows, row, gens, names, W
     S, R = 0, None
     S_prev = sum(S_ for _, S_ in prev)
     unfinished = False
+    stop_sample = False
     try:
         while True:
             proc.stdin.write(f'{args.batch}\n'); proc.stdin.flush()
@@ -182,6 +183,8 @@ def lean_finish(args, proc, wait_for, fin, fout, r, P, rows, row, gens, names, W
             say(f'lifting: {S_prev + S} steps ({(S_prev + S) * 31} bits), sample reconstruction '
                 f'{"found" if ok else "not yet"}')
             if ok:
+                if args.stop_at_sample:
+                    stop_sample = True
                 break
             if early:
                 raise RuntimeError('zero residual but no reconstruction')
@@ -197,6 +200,9 @@ def lean_finish(args, proc, wait_for, fin, fout, r, P, rows, row, gens, names, W
     if unfinished:
         say(f'UNFINISHED: time budget reached after {S_prev + S} steps; continue with --resume (state.json)')
         return 4
+    if stop_sample:
+        say(f'SAMPLE RECONSTRUCTED after {S_prev + S} steps; finish with --finish (state.json)')
+        return 5
     return lean_reconstruct(args, fin, parts, r, S_prev + S, R, P, rows, row, gens, names, W, D, Tpoly, tdesc,
                             divided, cpos)
 
@@ -303,6 +309,8 @@ def main():
     ap.add_argument('--force-wide', action='store_true', help='use lane/dixon_wide.c for the solve (tests)')
     ap.add_argument('--budget', type=float, default=0, help='--lean: stop the lifting cleanly after this many seconds '
                     '(state.json, digits and residual stay in OUT.work; continue with --resume)')
+    ap.add_argument('--stop-at-sample', action='store_true', help='--lean: exit (status 5) once the sample '
+                    'reconstructs, leaving the digits; the reconstruction then runs with --finish in a fresh run')
     ap.add_argument('--resume', action='store_true', help='--lean: continue an unfinished lifting (OUT.work/state.json): '
                     'the solver recomputes the LU and lifts on from the saved residual, into a new digit file')
     ap.add_argument('--finish', action='store_true', help='no probe, no lifting: reconstruct from the digit file '
@@ -352,16 +360,26 @@ def main():
         return [(cpos[tuple(a + b for a, b in zip(m, mu))], c) for m, c in gens[j]]
     work = Path(args.out + '.work'); work.mkdir(parents=True, exist_ok=True)
     if args.finish:                                                # resume after an interrupted lean run
-        fout = work / 'abcd.out'
-        with open(fout, 'rb') as fh:
+        import json
+        stf = work / 'state.json'
+        if stf.exists():                                           # the segments of a budgeted / resumed lifting
+            st = json.loads(stf.read_text())
+            parts = [(Path(p_), S_) for p_, S_ in st['parts']]
+            Tpoly = {tuple(m): c for m, c in st['target']}
+            tdesc = st['tdesc']
+        else:
+            parts = [(work / 'abcd.out', None)]
+            Tpoly = {(0,) * n: 1}
+            tdesc = '1'
+        with open(parts[0][0], 'rb') as fh:
             hd = array.array('q'); hd.fromfile(fh, 2)
             r_ = hd[0]
             R = array.array('q'); R.fromfile(fh, r_); R = list(R)
-        S = (fout.stat().st_size - 16 - 8 * r_) // (4 * r_)
-        Tpoly = {(0,) * n: 1}
-        say(f'finish: {r_} unknowns, {S} lifting steps on disk; target 1')
-        return lean_reconstruct(args, work / 'abcd.in', fout, r_, S, R, P, rows, row, gens, names, W, D, Tpoly, '1',
-                                divided, cpos)
+        parts = [(p_, S_ if S_ is not None else (Path(p_).stat().st_size - 16 - 8 * r_) // (4 * r_)) for p_, S_ in parts]
+        S = sum(S_ for _, S_ in parts)
+        say(f'finish: {r_} unknowns, {S} lifting steps on disk in {len(parts)} segment(s); target {tdesc}')
+        return lean_reconstruct(args, work / 'abcd.in', parts, r_, S, R, P, rows, row, gens, names, W, D, Tpoly,
+                                tdesc, divided, cpos)
     if args.resume:                                                # continue an unfinished lean lifting
         import json
         st = json.loads((work / 'state.json').read_text())
