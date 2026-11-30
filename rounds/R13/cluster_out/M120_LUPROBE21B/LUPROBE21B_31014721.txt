@@ -1,0 +1,31 @@
+cluster_out.py copy of job 31014721 (request M120/LUPROBE21B), 11-30 01:48 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+31014721|M120-luprobe21b|mit_preemptable|COMPLETED|0:0|04:18:50|2-00:00:00|2026-11-29T21:25:46|2026-11-30T01:44:36|0|node5204|32|700G||~/orcd/scratch/orch/mhd_m120_l21b|~/orcd/scratch/orch/mhd_m120_l21b/../out/M120/LUPROBE21B/slurm-%j.out
+31014721.batch|batch||COMPLETED|0:0|04:18:50||2026-11-29T21:25:46|2026-11-30T01:44:36||node5204|32||392915356K||
+31014721.extern|extern||COMPLETED|0:0|04:18:50||2026-11-29T21:25:46|2026-11-30T01:44:36||node5204|32||||
+
+== Slurm log slurm-31014721.out (3496 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd_m120_l21b/../out/M120/LUPROBE21B/slurm-31014721.out
+host node5204 job 31014721 restart 0 start 2026-11-29T21:25:51-05:00 checkout 4b278735: mkdir -p ../out/M120/LUPROBE21B && ABCD_S32=1 python3 swarm/M120/lane/lucert_auto.py univ 21 ../out/M120/LUPROBE21B --raw swarm/M120/lane/raw_m7.json --threads 32 --probe-only 2>&1 | tee ../out/M120/LUPROBE21B/lucert.log
+msolve: 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+~ ~/orcd/scratch/orch/mhd_m120_l21b/swarm/M120/lane/luprobe.py univ 21 ../out/M120/LUPROBE21B/forms_D21_p1.txt --raw swarm/M120/lane/raw_m7.json --mult r2 --prime 2147483647 --threads 32 --parity 1 --work ../out/M120/LUPROBE21B/work_probe_D21 --cols ../out/M120/LUPROBE21B/cols_D21
+cc1: warning: '-mavx10.1' is aliased to 512 bit since GCC14.3 and GCC15.1 while '-mavx10.1-256' and '-mavx10.1-512' will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+cc1: warning: '-mavx10.1' is aliased to 512 bit since GCC14.3 and GCC15.1 while '-mavx10.1-256' and '-mavx10.1-512' will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+[      2 s] univ, zero (), extra (), system raw_m7.json: 26 variables, 47 generators, degree 21, multiplier r2, prime 2147483647
+[     85 s] parity 1: abcd probe: 525173 rows, 720379 columns (110 target columns), 210252 triangular pivot rows; dense block 314921 x 510127 = 1196.9 GB
+[     98 s]   READ N=525173 r=720379 r1=210252 r2=510127 p=2147483647 nnz=124745291 time 13
+[    133 s]   SCHUR 314921 x 510127 time 48
+[   1450 s]   PROBE pivot 40000 at dense column 163442 of 510127 time 1317
+[   5093 s]   PROBE pivot 80000 at dense column 282684 of 510127 time 4959
+[   9501 s]   PROBE pivot 120000 at dense column 368350 of 510127 time 9368
+[  12818 s]   PROBE pivot 160000 at dense column 431398 of 510127 time 12685
+[  14802 s]   PROBE pivot 200000 at dense column 476996 of 510127 time 14668
+[  15485 s]   PROBE rank=438966 (triangular 210252, dense 228714 of 510127 columns, 314921 rows) target pivots 82 time 15400
+[  15521 s] RESULT parity 1: 720379 monomials of degree 21, dim I_D = 438966 (triangular 210252); K_D: dimension 82 (of 110 target monomials (forms in ['k', 'b', 'g'] times the multiplier) with this parity; multiplier r2)
+[  15521 s] RESULT parity 1: monomials mu with mu * r2 in the ideal: k^2*g^17, k^2*b^1*g^16, k^2*b^2*g^15, k^2*b^3*g^14, k^2*b^4*g^13, k^2*b^5*g^12, k^2*b^6*g^11, k^2*b^7*g^10, k^2*b^8*g^9, k^2*b^9*g^8, k^2*b^10*g^7, k^2*b^11*g^6, k^2*b^12*g^5, k^2*b^13*g^4, k^2*b^14*g^3, k^4*g^15, k^4*b^1*g^14, k^4*b^2*g^13, k^4*b^3*g^12, k^4*b^4*g^11, k^4*b^5*g^10, k^4*b^6*g^9, k^4*b^7*g^8, k^4*b^8*g^7, k^4*b^9*g^6, k^4*b^10*g^5, k^4*b^11*g^4, k^4*b^12*g^3, k^6*g^13, k^6*b^1*g^12, k^6*b^2*g^11, k^6*b^3*g^10, k^6*b^4*g^9, k^6*b^5*g^8, k^6*b^6*g^7, k^6*b^7*g^6, k^6*b^8*g^5, k^6*b^9*g^4, k^6*b^10*g^3, k^8*g^11, k^8*b^1*g^10, k^8*b^2*g^9, k^8*b^3*g^8, k^8*b^4*g^7, k^8*b^5*g^6, k^8*b^6*g^5, k^8*b^7*g^4, k^8*b^8*g^3, k^10*g^9, k^10*b^1*g^8, k^10*b^2*g^7, k^10*b^3*g^6, k^10*b^4*g^5, k^10*b^5*g^4, k^10*b^6*g^3, k^12*g^7, k^12*b^1*g^6, k^12*b^2*g^5, k^12*b^3*g^4, k^12*b^4*g^3, k^14*g^5, k^14*b^1*g^4, k^14*b^2*g^3
+[  15522 s] pivot columns (maccert.py --cols) written to ../out/M120/LUPROBE21B/cols_D21_p1.txt
+[  15522 s] K_D: total dimension 82; basis written to ../out/M120/LUPROBE21B/forms_D21_p1.txt
+K_D: dimension 82 (parities probed: 1 of 2); 63 monomials; target chosen: k^2*g^17*r2 (degree 21, parity 1)
+rc=0 end 2026-11-30T01:44:36-05:00
+
