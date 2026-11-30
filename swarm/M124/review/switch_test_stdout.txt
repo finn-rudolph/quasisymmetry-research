@@ -1,0 +1,7 @@
+M124 referee: switch tests, 2026-11-30T02:59:33-05:00, commit 3a44296
+U  uninterrupted M124 --lu-chunk: status 0, CERTIFICATE OK: 2658-bit DEN * (k^2*s^11, sha256 f372949c3c61f40f..
+S1 kill before M122's LU file + partial .lu.tmp (no LU file PASS, no lifting checkpoint PASS, partial .lu.tmp planted PASS): M124 status 0, CERTIFICATE OK: 2658-bit DEN *, = U PASS, .lu.tmp never read PASS, .lu.tmp still there (delete by hand) PASS
+S2 M122's LU file complete, no lifting checkpoint (M122's LU file there PASS, no lifting checkpoint PASS): M124 status 0, CERTIFICATE OK: 2658-bit DEN *, = U PASS, M122's LU file not read PASS, removed at the end PASS
+S3 CERT21E's lifting checkpoint (written PASS), then M122's code: status 1, refused PASS, no certificate PASS, CERT21E's checkpoint kept PASS, chunked LU kept PASS
+S4 then CERT21E's command again: status 0, complete LU read PASS, no chunk recomputed PASS, lifting checkpoint read PASS, certcheck PASS
+FAIL count: 0
