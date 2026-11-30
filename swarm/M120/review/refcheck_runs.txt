@@ -1,0 +1,42 @@
+== swarm/M120/scratch/lane/h0/h0_k11s5r2.cert swarm/M120/lane/raw29.json
+system swarm/M120/lane/raw29.json: 29 generators after restriction (+0 extra); line 0:1; zero []; names ['b2', 'b3', 'b4', 'b5', 'i2', 'i3', 'i4', 'i5', 'i6', 'r3', 'r4', 'r5', 'r6', 't2j1', 't3j1', 't4j1', 't5j1', 't6j1', 'r2', 's', 'k']
+certificate swarm/M120/scratch/lane/h0/h0_k11s5r2.cert: 25388 lines, 29 generators used, DEN 27480 bits, target k^11*s^5*r2, degree 18; read 0.8 s, products 1.2 s
+REFCHECK OK: DEN * (k^11*s^5*r2) = sum_j C_j F_j exactly (fmpz_mpoly); sha256 of the certificate aae06976cd2c694ca97af53db60d28ab9cea59fb58378324ca1d8122c377b399
+exit 0
+== swarm/M120/scratch/lane/line1/m7_bg_k13s3r2.cert swarm/M120/lane/raw_m7_bg.json
+system swarm/M120/lane/raw_m7_bg.json: 47 generators after restriction (+0 extra); line 0:1; zero []; names ['b2', 'b3', 'b4', 'b5', 'b6', 'i2', 'i3', 'i4', 'i5', 'i6', 'i7', 'r3', 'r4', 'r5', 'r6', 'r7', 't2j1', 't3j1', 't4j1', 't5j1', 't6j1', 't7j1', 'r2', 's', 'k']
+certificate swarm/M120/scratch/lane/line1/m7_bg_k13s3r2.cert: 27649 lines, 45 generators used, DEN 45909 bits, target k^13*s^3*r2, degree 18; read 1.0 s, products 2.3 s
+REFCHECK OK: DEN * (k^13*s^3*r2) = sum_j C_j F_j exactly (fmpz_mpoly); sha256 of the certificate fc2e6b097798d07ca672016ab38acd329eb99069aa9e359634705eab9db854f0
+exit 0
+== swarm/M120/scratch/lane/line2/m7_b-g4_k13s3r2.cert swarm/M120/scratch/lane/line2/raw_m7_b-g4.json
+system swarm/M120/scratch/lane/line2/raw_m7_b-g4.json: 47 generators after restriction (+0 extra); line 0:1; zero []; names ['b2', 'b3', 'b4', 'b5', 'b6', 'i2', 'i3', 'i4', 'i5', 'i6', 'i7', 'r3', 'r4', 'r5', 'r6', 'r7', 't2j1', 't3j1', 't4j1', 't5j1', 't6j1', 't7j1', 'r2', 's', 'k']
+certificate swarm/M120/scratch/lane/line2/m7_b-g4_k13s3r2.cert: 27507 lines, 45 generators used, DEN 48328 bits, target k^13*s^3*r2, degree 18; read 1.1 s, products 2.4 s
+REFCHECK OK: DEN * (k^13*s^3*r2) = sum_j C_j F_j exactly (fmpz_mpoly); sha256 of the certificate c237dd595a9f32626defc5919a22f269e86026033cd7b0cf94f719fa50ec0be6
+exit 0
+== swarm/M120/scratch/lane/lu/m2_cert/cert_D17_k_2_g_13_r2.cert swarm/M120/lane/raw29.json
+system swarm/M120/lane/raw29.json: 29 generators after restriction (+0 extra); line univ; zero ['t2j1', 't3j1', 't4j1', 't5j1', 't6j1']; names ['b2', 'b3', 'b4', 'b5', 'i2', 'i3', 'i4', 'i5', 'i6', 'r3', 'r4', 'r5', 'r6', 'r2', 'b', 'g', 'k']
+certificate swarm/M120/scratch/lane/lu/m2_cert/cert_D17_k_2_g_13_r2.cert: 15893 lines, 28 generators used, DEN 19079 bits, target k^2*g^13*r2, degree 17; read 0.4 s, products 0.5 s
+REFCHECK OK: DEN * (k^2*g^13*r2) = sum_j C_j F_j exactly (fmpz_mpoly); sha256 of the certificate dd8e66052f4f86791aa72bfede80b3e023971b543cbdcfebe372b2c20435fd78
+exit 0
+== swarm/M120/lane/cert_leafA_15.txt swarm/M120/lane/raw29.json
+system swarm/M120/lane/raw29.json: 29 generators after restriction (+0 extra); line 0:1; zero ['t2j1', 't3j1']; names ['b2', 'b3', 'b4', 'b5', 'i2', 'i3', 'i4', 'i5', 'i6', 'r3', 'r4', 'r5', 'r6', 't4j1', 't5j1', 't6j1', 'r2', 's', 'k']
+certificate swarm/M120/lane/cert_leafA_15.txt: 2277 lines, 25 generators used, DEN 2559 bits, target k^10*s^3*r2, degree 15; read 0.2 s, products 0.0 s
+REFCHECK OK: DEN * (k^10*s^3*r2) = sum_j C_j F_j exactly (fmpz_mpoly); sha256 of the certificate cb70424ae1054b1ef2e3835fa02ab9467dc9cc8f297ed32b02ec0e6b0676bab4
+exit 0
+== swarm/M120/scratch/lane/cert/slice3_15.txt swarm/M120/lane/raw29.json
+system swarm/M120/lane/raw29.json: 29 generators after restriction (+1 extra); line 0:1; zero []; names ['b2', 'b3', 'b4', 'b5', 'i2', 'i3', 'i4', 'i5', 'i6', 'r3', 'r4', 'r5', 'r6', 't2j1', 't3j1', 't4j1', 't5j1', 't6j1', 'r2', 's', 'k']
+certificate swarm/M120/scratch/lane/cert/slice3_15.txt: 6212 lines, 30 generators used, DEN 6182 bits, target k^15, degree 15; read 0.3 s, products 0.1 s
+REFCHECK OK: DEN * (k^15) = sum_j C_j F_j exactly (fmpz_mpoly); sha256 of the certificate cf8cecad73f7629bd68a27849065be9ab99ed4189e42c8746e36591fdd40bbfd
+exit 0
+== referee rebuild of E7 (prime 2147483629, workstation)
+16a2326cde4e635b93ec07800ecdaed15ef38612e4ff8ffee8a9540a1f6b84e4  swarm/M120/scratch/review/E7_p2147483629/cert_D18_k_4_s_14.cert
+system swarm/M120/lane/raw_i_m7_Lm201.json: 47 generators after restriction (+0 extra); line 0:1; zero []; names ['b2', 'b3', 'b4', 'b5', 'b6', 'b7', 'i2', 'i3', 'i4', 'i5', 'i6', 'i7', 'r3', 'r4', 'r5', 'r6', 'r7', 't2j1', 't3j1', 't4j1', 't5j1', 't6j1', 't7j1', 'r2', 's', 'k']
+certificate swarm/M120/scratch/review/E7_p2147483629/cert_D18_k_4_s_14.cert: 26233 lines, 45 generators used, DEN 34235 bits, target k^4*s^14, degree 18; read 0.9 s, products 1.9 s
+REFCHECK OK: DEN * (k^4*s^14) = sum_j C_j F_j exactly (fmpz_mpoly); sha256 of the certificate 16a2326cde4e635b93ec07800ecdaed15ef38612e4ff8ffee8a9540a1f6b84e4
+exit 0
+== referee rebuild of E8 (prime 2147483629, workstation)
+9bde771b3369d41d788213fdfd93944de08dc3bf5ee05dd76ab509c01f8f25e7  swarm/M120/scratch/review/E8_p2147483629/cert_D18_k_8_s_10.cert
+system swarm/M120/lane/raw_i_m7_L101.json: 47 generators after restriction (+0 extra); line 0:1; zero []; names ['b2', 'b3', 'b4', 'b5', 'b6', 'b7', 'i2', 'i3', 'i4', 'i5', 'i6', 'i7', 'r3', 'r4', 'r5', 'r6', 'r7', 't2j1', 't3j1', 't4j1', 't5j1', 't6j1', 't7j1', 'r2', 's', 'k']
+certificate swarm/M120/scratch/review/E8_p2147483629/cert_D18_k_8_s_10.cert: 28767 lines, 43 generators used, DEN 32311 bits, target k^8*s^10, degree 18; read 0.9 s, products 2.1 s
+REFCHECK OK: DEN * (k^8*s^10) = sum_j C_j F_j exactly (fmpz_mpoly); sha256 of the certificate 9bde771b3369d41d788213fdfd93944de08dc3bf5ee05dd76ab509c01f8f25e7
+exit 0

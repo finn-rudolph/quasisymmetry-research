@@ -1,0 +1,24 @@
+== swarm/M120/scratch/lane/h0/h0_k11s5r2.cert
+CERTIFICATE OK: 27480-bit DEN * (k^11*s^5*r2) = sum of 25388 terms NUM * m * F_j; line 0:1, zero [], extra [], degree [18]; sha256 of the file aae06976cd2c694ca97af53db60d28ab9cea59fb58378324ca1d8122c377b399
+4.47 s 277796 KB
+exit 0
+== swarm/M120/scratch/lane/line1/m7_bg_k13s3r2.cert swarm/M120/lane/raw_m7_bg.json
+CERTIFICATE OK: 45909-bit DEN * (k^13*s^3*r2) = sum of 27649 terms NUM * m * F_j; line 0:1, zero [], extra [], degree [18]; sha256 of the file fc2e6b097798d07ca672016ab38acd329eb99069aa9e359634705eab9db854f0
+8.54 s 541416 KB
+exit 0
+== swarm/M120/scratch/lane/line2/m7_b-g4_k13s3r2.cert swarm/M120/scratch/lane/line2/raw_m7_b-g4.json
+CERTIFICATE OK: 48328-bit DEN * (k^13*s^3*r2) = sum of 27507 terms NUM * m * F_j; line 0:1, zero [], extra [], degree [18]; sha256 of the file c237dd595a9f32626defc5919a22f269e86026033cd7b0cf94f719fa50ec0be6
+10.37 s 563756 KB
+exit 0
+== swarm/M120/scratch/lane/lu/m2_cert/cert_D17_k_2_g_13_r2.cert
+CERTIFICATE OK: 19079-bit DEN * (k^2*g^13*r2) = sum of 15893 terms NUM * m * F_j; line univ, zero ['t2j1', 't3j1', 't4j1', 't5j1', 't6j1'], extra [], degree [17]; sha256 of the file dd8e66052f4f86791aa72bfede80b3e023971b543cbdcfebe372b2c20435fd78
+2.45 s 153096 KB
+exit 0
+== swarm/M120/lane/cert_leafA_15.txt
+CERTIFICATE OK: 2559-bit DEN * (k^10*s^3*r2) = sum of 2277 terms NUM * m * F_j; line 0:1, zero ['t2j1', 't3j1'], extra [], degree [15]; sha256 of the file cb70424ae1054b1ef2e3835fa02ab9467dc9cc8f297ed32b02ec0e6b0676bab4
+0.30 s 23184 KB
+exit 0
+== swarm/M120/scratch/lane/cert/slice3_15.txt
+CERTIFICATE OK: 6182-bit DEN * (k^15) = sum of 6212 terms NUM * m * F_j; line 0:1, zero [], extra ['r2-3*k^2'], degree [15]; sha256 of the file cf8cecad73f7629bd68a27849065be9ab99ed4189e42c8746e36591fdd40bbfd
+0.59 s 38520 KB
+exit 0

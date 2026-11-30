@@ -507,3 +507,42 @@ Estimate for the whole job now: LU 3-7 h, lifting 8-29 h, Python (digits, recons
 3-5 h. The certificate file may reach 100 GB (one line of up to 250000 hex digits per term): it needs that much
 disk in `../out/M120/LUPROBE21B/`; `certcheck.py` on it needs about 100 GB of memory and 2 h.
 
+
+## REFCHK1 (requested 29 Nov, 22:20, by M120's referee): an independent check of the two certificates that exist only on the cluster
+
+Priority: medium (no lane waits on it; it upgrades two results from "the job's own checkers passed" to "checked by
+the referee": ILINE7, part (i) on the line through M112's point, and MODELCERT). Written by the referee, not by the
+lane. NOT registered with `swarm/sw ask`, because that commits `swarm/M120/` and the referee does not commit: the
+orchestrator registers it, commits `swarm/M120/review/refcheck.py` with the review, and submits from a checkout that
+contains that file. (ILINE7B and ILINE7C need no cluster check: the referee rebuilt both certificates on the
+workstation, bit-identical to the cluster files, and checked them; `swarm/M120/REVIEW.md`, verdicts 7-8.)
+
+`swarm/M120/review/refcheck.py` is the referee's checker, written from the certificate format and `PROOF_A.md`, not
+from `lane/certcheck.py`: it rebuilds the F_j from the system file, assembles one cofactor per generator and tests
+DEN * target = sum_j C_j F_j with python-flint (fmpz_mpoly), and it also refuses negative multiplier exponents,
+generator indices out of range and a variable list that does not fit the system. On the workstation it agrees with
+`certcheck.py` on all eight local certificates and fails on three corrupted copies.
+
+```bash
+# REFCHK1: 2 cores, 32 GB, 2 h; checkout containing swarm/M120/review/refcheck.py; python-flint (qs env)
+mkdir -p ../out/M120/REFCHK1 && for spec in \
+  "ILINE7/D19/cert_D19_k_1_s_18.cert swarm/M120/lane/raw_i_m7_L111.json" \
+  "MODELCERT/cert_D18_k_3_g_13_r2.cert swarm/M120/lane/raw29.json"; do
+  set -- $spec; echo "== $1"; sha256sum ../out/M120/$1 $2
+  python3 swarm/M120/review/refcheck.py ../out/M120/$1 $2; echo "refcheck exit $?"
+  python3 swarm/M120/lane/certcheck.py ../out/M120/$1 $2; echo "certcheck exit $?"
+done 2>&1 | tee ../out/M120/REFCHK1/refchk.log
+```
+
+Expected: for each file its sha256 as logged by the job (ILINE7 9e6054b8.., MODELCERT d3df0f38..), the system's
+sha256 (7158d21d.., 48762baa..), then a line `REFCHECK OK: DEN * (<target>) = sum_j C_j F_j exactly (fmpz_mpoly) ..`
+with exit 0, and `CERTIFICATE OK ..` with exit 0. Memory: about three times the file (the ILINE7 file is about
+0.6 GB). What each answer means:
+- `REFCHECK OK` and `CERTIFICATE OK`: the ILINE7 line and MODELCERT are ACCEPTED as exact identities
+  (`swarm/M120/REVIEW.md`, verdicts 6 and 9).
+- `REFCHECK FAILED` with `CERTIFICATE OK` (or the reverse): one of the two checkers is wrong; the result stays at
+  "accepted in outline" until the disagreement is understood (a referee compares the two on this file).
+- a sha256 that differs from the logged one: the file changed after the job; the result is not checked.
+Later certificates of M120's pending jobs (LUCERT19, LUCERT20B, CERT21B, ILINE6, UNIVCERT7): the same two commands on
+the file and the system that `result.md`, Section 6, names; a degree-21 universal certificate may need about 3 times
+its size in memory (up to several hundred GB).

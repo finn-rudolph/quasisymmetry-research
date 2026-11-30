@@ -1,0 +1,56 @@
+/home/d92/Code/mhd/.venv/bin/python /home/d92/Code/mhd/swarm/M120/lane/luprobe.py 0:1 18 swarm/M120/scratch/review/E7_p2147483629/forms_D18_p0.txt --raw swarm/M120/lane/raw_i_m7_Lm201.json --mult 1 --prime 2147483629 --threads 8 --parity 0 --work swarm/M120/scratch/review/E7_p2147483629/work_probe_D18 --cols swarm/M120/scratch/review/E7_p2147483629/cols_D18
+[      1 s] 0:1, zero (), extra (), system raw_i_m7_Lm201.json: 26 variables, 47 generators, degree 18, multiplier 1, prime 2147483629
+[      2 s] parity 0: abcd probe: 44761 rows, 71657 columns (10 target columns), 19177 triangular pivot rows; dense block 25584 x 52480 = 10.0 GB
+[      2 s]   READ N=44761 r=71657 r1=19177 r2=52480 p=2147483629 nnz=4218942 time 0
+[      4 s]   SCHUR 25584 x 52480 time 1
+[     40 s]   PROBE pivot 10048 at dense column 39779 of 52480 time 37
+[     68 s]   PROBE rank=38864 (triangular 19177, dense 19687 of 52480 columns, 25584 rows) target pivots 5 time 65
+[     68 s] RESULT parity 0: 71657 monomials of degree 18, dim I_D = 38864 (triangular 19177); K_D: dimension 5 (of 10 target monomials (forms in ['k', 's'] times the multiplier) with this parity; multiplier 1)
+[     68 s] RESULT parity 0: monomials mu with mu * 1 in the ideal: k^4*s^14, k^6*s^12, k^8*s^10, k^10*s^8, k^12*s^6
+[     68 s] pivot columns (maccert.py --cols) written to swarm/M120/scratch/review/E7_p2147483629/cols_D18_p0.txt
+[     68 s] K_D: total dimension 5; basis written to swarm/M120/scratch/review/E7_p2147483629/forms_D18_p0.txt
+K_D: dimension 5 (parities probed: 1 of 2); 5 monomials; target chosen: k^4*s^14 (degree 18, parity 0)
+/home/d92/Code/mhd/.venv/bin/python /home/d92/Code/mhd/swarm/M120/lane/maccert.py 0:1 18 k^4*s^14 swarm/M120/scratch/review/E7_p2147483629/cert_D18_k_4_s_14.cert --raw swarm/M120/lane/raw_i_m7_Lm201.json --prime 2147483629 --threads 8 --solver abcd --batch 500 --work swarm/M120/scratch/review/E7_p2147483629/work_cert_D18_k_4_s_14 --cols swarm/M120/scratch/review/E7_p2147483629/cols_D18_p0.txt
+[      0 s] line 0:1, zero (), extra (): 26 variables, 47 generators, degree 18, parity 0: 71657 columns, 44761 rows; max |coefficient| 48 bits
+[      0 s] 0 leading monomials mod 2147483629; dim of the graded piece mod p = 38864 (pivot columns from swarm/M120/scratch/review/E7_p2147483629/cols_D18_p0.txt)
+[      2 s] abcd: 44761 rows, 38864 columns, 19177 triangular pivot rows, dense part 19687
+[      2 s]   READ N=44761 r=38864 r1=19177 r2=19687 p=2147483629 nnz=3856922 time 0
+[      3 s]   SCHUR 25584 x 19687 time 1
+[      3 s]   LU column 1024 (scanned 1024) of 19687 time 0
+[      4 s]   LU column 2048 (scanned 2048) of 19687 time 1
+[      6 s]   LU column 3008 (scanned 3008) of 19687 time 3
+[      6 s]   LU column 4032 (scanned 4032) of 19687 time 3
+[      8 s]   LU column 5056 (scanned 5056) of 19687 time 5
+[     12 s]   LU column 6016 (scanned 6016) of 19687 time 9
+[     14 s]   LU column 7040 (scanned 7040) of 19687 time 11
+[     16 s]   LU column 8000 (scanned 8000) of 19687 time 13
+[     19 s]   LU column 9024 (scanned 9024) of 19687 time 16
+[     24 s]   LU column 10048 (scanned 10048) of 19687 time 21
+[     25 s]   LU column 11008 (scanned 11008) of 19687 time 22
+[     28 s]   LU column 12032 (scanned 12032) of 19687 time 25
+[     32 s]   LU column 13056 (scanned 13056) of 19687 time 29
+[     33 s]   LU column 14016 (scanned 14016) of 19687 time 31
+[     36 s]   LU column 15040 (scanned 15040) of 19687 time 33
+[     38 s]   LU column 16000 (scanned 16000) of 19687 time 35
+[     41 s]   LU column 17024 (scanned 17024) of 19687 time 38
+[     42 s]   LU column 18048 (scanned 18048) of 19687 time 39
+[     43 s]   LU column 19008 (scanned 19008) of 19687 time 40
+[     43 s]   LU rank=19687 time 41
+[     44 s]   READY
+[    120 s]   BATCH total=500 time 118
+[    123 s] abcd: 500 lifting steps, reconstruction not yet
+[    200 s]   BATCH total=1000 time 198
+[    203 s] abcd: 1000 lifting steps, reconstruction not yet
+[    280 s]   BATCH total=1500 time 278
+[    284 s] abcd: 1500 lifting steps, reconstruction not yet
+[    360 s]   BATCH total=2000 time 358
+[    364 s] abcd: 2000 lifting steps, reconstruction not yet
+[    441 s]   BATCH total=2500 time 438
+[    457 s] abcd: 2500 lifting steps, reconstruction found
+[    461 s] denominator 34235 bits, largest numerator 34314 bits, 26233 non-zero cofactor coefficients
+[    461 s] exact check on all 71657 columns: PASSED
+[    461 s] RESULT: CERTIFICATE VERIFIED: k^4*s^14 lies in the ideal over Q (degree 18); written to swarm/M120/scratch/review/E7_p2147483629/cert_D18_k_4_s_14.cert, sha256 16a2326cde4e635b93ec07800ecdaed15ef38612e4ff8ffee8a9540a1f6b84e4
+CERTIFICATE OK: 34235-bit DEN * (k^4*s^14) = sum of 26233 terms NUM * m * F_j; line 0:1, zero [], extra [], degree [18]; sha256 of the file 16a2326cde4e635b93ec07800ecdaed15ef38612e4ff8ffee8a9540a1f6b84e4
+16a2326cde4e635b93ec07800ecdaed15ef38612e4ff8ffee8a9540a1f6b84e4  swarm/M120/scratch/review/E7_p2147483629/cert_D18_k_4_s_14.cert
+beddb56da14394cab223d8c3c6f3f33266b6994fa37c03b976076398fd8e9494  swarm/M120/lane/raw_i_m7_Lm201.json
+[536.87 s wall, peak 4038036 KB]

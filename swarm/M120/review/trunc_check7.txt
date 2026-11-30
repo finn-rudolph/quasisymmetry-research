@@ -1,0 +1,5 @@
+m = 7, (b, g, a) = (2/3, -5/7, 3/11): truncated 36.8 s, untruncated 1372.1 s
+equations per group [1, 2, 5, 8, 13, 18] [1, 2, 5, 8, 13, 18]
+RESULT: 47 of 47 selected coefficients identical with and without truncation (ALL)
+[sw] 61 min since your last sync: update the status line of swarm/M120/NOTES.md, read swarm/M120/INBOX.md, then run  swarm/sw sync M120
+[1408.95 s wall, peak 2485484 KB]

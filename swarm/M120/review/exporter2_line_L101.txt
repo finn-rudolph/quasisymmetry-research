@@ -1,0 +1,37 @@
+  step 2 done (0 s)
+  step 3 done (0 s)
+  step 4 done (0 s)
+  step 5 done (0 s)
+  step 6 done (0 s)
+  step 7 done (1 s)
+  step 8 done (2 s)
+  step 9 done (3 s)
+  step 10 done (5 s)
+  step 11 done (7 s)
+  step 12 done (11 s)
+  step 13 done (19 s)
+M = 7: equations per group [1, 2, 5, 8, 13, 18]; 37 s
+RESULT: 47 of 47 selected equations are identical to those of raw_i_m7_L101.json (ALL)
+	Command being timed: "env SW_MEM_GB=7 SW_TIMEOUT=3500 swarm/sw run M120 swarm/M120/review/exporter2_line.py 7 swarm/M120/lane/raw_i_m7_L101.json 1 0"
+	User time (seconds): 33.59
+	System time (seconds): 3.57
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:37.28
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2136760
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 3750346
+	Voluntary context switches: 55
+	Involuntary context switches: 394
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 16
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

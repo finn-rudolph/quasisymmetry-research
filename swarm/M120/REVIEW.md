@@ -1,0 +1,309 @@
+Last updated 2026-11-29 23:03 by M120's referee (Claude Opus 5.5)
+
+# M120 REVIEW: the (ii-a) first target at finite stages; first exact line results on (i)
+
+Object: `swarm/M120/result.md` (final, 22:10), `PROOF_A.md`, `PROOF_B.md`, `NOTES.md`, `cluster/README.md`, the code in
+`lane/`, the certificates in `scratch/lane/` (workstation, not in git) and the stripped cluster logs in
+`rounds/R13/cluster_out/M120_*`. Two cluster results that arrived after the lane ended are checked here as well:
+MODELCERT (22:06) and ILINE7 (22:13). The referee's scripts and logs are in `swarm/M120/review/`; the referee's rebuilt
+certificates are in `swarm/M120/scratch/review/` (not in git). Nothing was committed, nothing in the graph was changed.
+
+## Short answer
+
+- **Part (a) is proved: on h0 = 0 the first target holds at stage 15, with no exceptional set (E1, ACCEPTED).**
+  With the second target [dc3f3ff7] this is (AX)(ii-a) at stage 15 on the whole line h0 = 0, the line where the
+  graph had only mod-p results [dc3541db] and where M112's generic result does not reach.
+- **Part (b) is proved on two lines** of D_ell,0, g0 = -2 h0 and g0 = 8 h0, at stage 17 (E2, E3, ACCEPTED), and on the
+  whole plane only for sub-families of jets (E4, all t_{k,1} = 0, ACCEPTED; MODELCERT, t_{2,1} = t_{3,1} = 0, accepted
+  in outline). In general it is open: mod p there is no universal certificate at degree 18 (CLAIM), and the jobs at
+  degrees 19-21 are still running.
+- **Part (c) is done in the form "two programs from M112's formulas"**, not from T and D: `exporter2.py` reproduces
+  every system the certificates use. The referee extended this to all line systems, including group 7 of the three
+  (i) systems, which the lane had left with one exporter.
+- **Part (i) on three lines, stage 17**: (h0, g0, s0) = (0, 2s, s), (0, 2s, -s/2) and (-s, 2s, -s/2) (the last
+  through M112's point, cluster job ILINE7, after the lane). The first two are ACCEPTED: the referee rebuilt both
+  certificates on the workstation with another prime, got files bit-identical to the cluster's, and checked them
+  with the referee's checker. The third is accepted in outline (degree 19, too large for the workstation); the cluster
+  request REFCHK1 checks it, and MODELCERT, with the referee's checker.
+- Every certificate the lane computed on the workstation (E1-E6), and the referee's rebuilds of E7 and E8, pass the
+  lane's checker and the referee's independent checker (`review/refcheck.py`, FLINT polynomial products; it fails on
+  corrupted copies). Every system file is reproduced bit for bit by the astra-AX exporter and polynomial by
+  polynomial by the second exporter.
+- No accepted fact is contradicted.
+
+## Verdicts
+
+The common footing of every exact result below: a jet in J_L(h0, g0, s0) gives a common zero of the selected
+equations of `swarm/M112/astra/PROOF.md` Sec. 1-2 with b = -h0, g = g0/2, a = -2 s0, r_k = nr_k (cutoff M: k <= 2M,
+stage L = 2M + 3). M112's referee accepted the derivation and selection for general M (`swarm/M112/REVIEW.md`,
+verdicts 1-2; the recursion checked against an independent forward engine through stage 8 only). Checked here:
+
+- **The systems.** `review/repro_systems.sh` (log `review/repro_systems.txt`; 11 min on cores 0-7):
+  - `lane/sysgen7.py` (which pins `verify.py`, sha256 396f5e05..) regenerates every system file with the sha256
+    recorded by the lane: raw29 (48762baa..), raw_m7_bg (f71b0ca9..), raw_m7_b-g4 (d074541e..), raw_i_m7_L101
+    (faef6a85..), raw_i_m7_Lm201 (beddb56d..), raw_i_m7_L111 (7158d21d..), 21-61 s each.
+  - The second exporter `lane/exporter2.py` (python-flint, sha256 e50d699a..) reproduces raw29 (29 of 29, 25 s). For
+    the line systems the referee patched a copy to a line (a, b) = (A g, B1 g) (`review/exporter2_line.py`; three
+    changed lines: the variable list, b and a as multiples of g): **47 of 47** on raw_i_m7_L101, raw_i_m7_Lm201,
+    raw_i_m7_L111, raw_m7_bg and raw_m7_b-g4 (37-64 s, 2.1-3.6 GB). So group 7 of the (i) systems now has two
+    exporters. The full raw_m7 (47 of 47) is the lane's cluster job EXPORTER2 (log in git).
+  - I read `exporter2.py` against PROOF.md (2)-(5) and Sec. 2: B_1, U_1 (with a), Q, the strain terms (its Sx is
+    2 (S_u v)_x, so E_x = -sum Sx and A = -sum Sy/2 are right), P, chi_{k+1} with C(f, h), U_{k,y}, X_k, [U_{k,z}]_0,
+    (5), the plane eliminations (constant pivots asserted), the selection (j >= 1, j + l odd,
+    d = k - 2 - floor((j-1)/2) <= M) and the weight cutoffs n, n - 1, n - 2, n + 1. It is a faithful second
+    implementation of the same formulas, in another system (FLINT, not Singular). It shares the formulas, hence
+    the truncation, with `verify.py`.
+  - Truncation at M = 7 (M112 checked it at M = 6 only): `review/trunc_check7.py` (see verdict 2).
+  - At a = 0 every term of every selected equation contains a deviation r_k, i_k or t_{k,1} (raw29: 15306 terms,
+    raw_m7: 56612 terms; `review/symfamily_check.txt`): the ideal lies in that of the symmetric family, as stated in
+    result.md Sec. 5 (exact).
+- **The certificates.** A certificate is an identity DEN * kappa^A (params)^C * T = sum_i NUM_i m_i F_{j_i} over Z,
+  F_j = c_j * (f_j restricted and homogenised with kappa), c_j the common denominator. At kappa = 1 it is an ideal
+  membership in the original ring; homogenisation is only how it was found. Two checks:
+  - `lane/certcheck.py` (the lane's; read line by line: header, sha256 of the system, line substitution "B1:B0" ->
+    (b, g) = s (B1, B0), zero variables, homogenisation to the top weighted degree of the unrestricted f_j, dropping
+    of vanishing generators, extra generators, dictionary accumulation). Rerun on all six workstation certificates:
+    CERTIFICATE OK, 0.3-10 s each (`review/certcheck_rerun.txt`). It does not test that multiplier exponents are
+    non-negative; the referee's checker does, and none is negative.
+  - `review/refcheck.py` (the referee's, written from the format and PROOF_A.md, not from certcheck.py): its own
+    parser and homogenisation; it checks the variable list against the system, exponents >= 0, indices in range,
+    DEN != 0; it assembles one cofactor C_j per generator and tests DEN * T = sum_j C_j F_j with FLINT fmpz_mpoly
+    products. REFCHECK OK on all six and on the referee's rebuilds of E7 and E8 (1-4 s each;
+    `review/refcheck_runs.txt`). Teeth: one NUM changed by 1, the line changed to 1:1, the target changed to r3:
+    both checkers fail (`review/refcheck_controls.txt`).
+  - For the cluster certificates: the stripped logs in git show the input sha256, the checkout, `maccert.py`'s exact
+    check on all columns and `certcheck.py`'s line. `certcheck.py` is unchanged between those checkouts and HEAD
+    except for the "aff:" line type (b3d1e63 -> HEAD), which these files do not use.
+
+1. **E1, Theorem A (part (a)).** For every real g0 != 0, every chi in J_15(0, g0, 0) has nr2 = 0 (no exceptional
+   set). Identity DEN * kappa^11 s^5 r2 in the ideal of the 29 equations on b = 0 (s = g), degree 18, 25388 terms,
+   DEN 27480 bits; at kappa = 1: g^5 r2 in the ideal of f_1(0, g, .), .., f_29(0, g, .).
+   **ACCEPTED** (exact, computer-assisted; relative to M112's recursion, PROOF.md Sec. 1-2, as M112's own result).
+   Evidence: certificate `scratch/lane/h0/h0_k11s5r2.cert` (sha256 aae06976.., matches), both checkers; system
+   reproduced by both exporters. File: `swarm/M120/PROOF_A.md` (Theorem A). Not rebuilt by the referee (the check is
+   the proof; the rebuild is 17 min). Missing for a derivation independent of M112's formulas: the 29 polynomials
+   from T and D directly (brief (c), not started); M112's forward engine covers the recursion only through stage 8.
+   With [dc3f3ff7] (s0 = nr2 = 0 implies ni2 = 0, stage 10, all (h0, g0)) and truncation (X40 verdict 13): n2 = 0 on
+   J_15(0, g0, 0).
+2. **E2, Theorem A' (line g0 = -2 h0, stage 17).** For every h0 != 0, every chi in J_17(h0, -2h0, 0) has nr2 = 0.
+   Identity DEN * kappa^13 s^3 r2, system raw_m7_bg (b = g), 27649 terms, DEN 45909 bits. **ACCEPTED** (exact,
+   relative to M112's recursion at cutoff M = 7). Evidence: `scratch/lane/line1/m7_bg_k13s3r2.cert` (fc2e6b09..),
+   both checkers, system by both exporters. The cutoff M = 7: PROOF.md Sec. 2 is written for general M and was
+   re-derived by M112's referee; `verify.py` hard-codes only the group counts for M <= 6, and `sysgen7.py` bypasses
+   exactly that check by reading the same Singular output (read). The weighted truncation at M = 7, which M112 had
+   tested only at M = 6: `review/trunc_check7.py` runs the exporter at (b, g, a) = (2/3, -5/7, 3/11) as written and
+   with the cutoff removed: **47 of 47** selected coefficients identical (37 s against 23 min, 2.5 GB;
+   `review/trunc_check7.txt`). One point, so evidence for the general argument of PROOF.md Sec. 2, not a proof.
+3. **E3, Theorem A'' (line g0 = 8 h0, stage 17).** As E2 on b = -g/4: DEN * kappa^13 s^3 r2, 27507 terms, DEN 48328
+   bits. **ACCEPTED** (same footing). Evidence: `scratch/lane/line2/m7_b-g4_k13s3r2.cert` (c237dd59..), both
+   checkers. The system file, `run.sh`, `cert.log` and `check.log` are not in git (Errors 2); the referee regenerated
+   the system bit for bit. Both lines lie in D_ell,0 (g0 (g0 - 4h0) = 12 h0^2, 32 h0^2).
+4. **E4, Theorem A''' (whole plane, jets with t_{2,1} = .. = t_{6,1} = 0, stage 15).** For every (h0, g0) with
+   g0 != 0, every chi in J_15(h0, g0, 0) with t_{k,1} = 0 for k = 2..6 has nr2 = 0. Identity DEN * kappa^2 g^13 r2 in
+   (f_1, .., f_29, t_2, .., t_6) of Q[b, g, unknowns] (all 29 restricted generators non-zero; 28 used), 15893 terms.
+   **ACCEPTED** (exact). Evidence: `scratch/lane/lu/m2_cert/cert_D17_k_2_g_13_r2.cert` (dd8e6605..), both checkers.
+   A sub-family: it decides no point. It shows that a universal identity exists for a model, and how it looks.
+5. **E5, E6 (h0 = 0; t_{2,1} = t_{3,1} = 0, resp. the slice nr2 = 3).** **ACCEPTED** (exact; both checkers;
+   `lane/cert_leafA_15.txt` in git, `scratch/lane/cert/slice3_15.txt`). Incidental: E5 is implied by E1 and by
+   MODELCERT; E6 by E1 where g0 != 0. The second proof of E5 (verified truncated Groebner basis,
+   `scratch/lane/leafA/summary.txt`) was not checked.
+6. **MODELCERT (cluster job 31014723, ended 22:06; a cluster result after the lane).** For every (h0, g0) with
+   g0 != 0, every chi in J_15(h0, g0, 0) with t_{2,1} = t_{3,1} = 0 has nr2 = 0: kappa^3 g^13 r2 lies in the ideal of
+   the 29 equations (b, g kept) plus (t_2, t_3), degree 18, 35126 terms, DEN 35097 bits. Cluster-result check:
+   input raw29.json sha256 48762baa.. as generated (reproduced here); checkout 4b278735, the pinned commit; the job's
+   `maccert.py` exact check on all 74280 columns PASSED and `certcheck.py` printed CERTIFICATE OK (log
+   `rounds/R13/cluster_out/M120_MODELCERT/`); read correctly (target without b: the whole plane g != 0). The probe's
+   parity-1 dimensions (74280 monomials, dim I_18 = 45198, K of dimension 66) equal MODELB's, an earlier job on
+   another checkout. **Accepted in outline**; ACCEPTED when REFCHK1 prints REFCHECK OK on the file
+   (d3df0f38..). Implies E5 and strengthens E4 (two plane data set to zero instead of five).
+7. **E7, Theorem I (part (i), line (h0, g0, s0) = (0, 2s, s), stage 17).** For every s != 0, J_17(0, 2s, s) is
+   empty: DEN * kappa^4 s^14 = sum of NUM m F_j on raw_i_m7_Lm201 ((a, b) = (-2g, 0)), degree 18, 26233 terms, DEN
+   34235 bits; at kappa = 1: g^14 lies in the ideal of the 47 equations on that line. Evidence in git: the job's log
+   (`rounds/R13/cluster_out/M120_ILINE7C/`: input sha256 beddb56d.., checkout de3b5cd6, exact check PASSED,
+   CERTIFICATE OK, file sha256 16a2326c..). The referee rebuilt the certificate on the workstation with the other
+   prime 2147483629 (`ABCD_S32=1 SW_MEM_GB=8 swarm/sw run M120 swarm/M120/lane/lucert_auto.py 0:1 18 OUT --raw
+   swarm/M120/lane/raw_i_m7_Lm201.json --mult 1 --threads 8 --parity-order 0,1 --prime 2147483629`; 9 min on cores
+   0-7, 4.0 GB; log `review/rebuild_E7.txt`, file in `scratch/review/E7_p2147483629/`). The probe gives the same
+   dim I_18 = 38864 and the same five monomials as the cluster's prime, and the certificate file is **bit-identical**
+   to the cluster's (sha256 16a2326c..: the rational solution of the chosen square system does not depend on the
+   prime once the same rows and columns are chosen). REFCHECK OK and CERTIFICATE OK on it. **ACCEPTED** (exact,
+   relative to M112's equations with a = -2 s0 kept, cutoff 7; the system by two exporters).
+   The line lies in D_ell (g v = 12 s^2 > 0, v = g - 4h + 4s).
+8. **E8, Theorem I' (line (0, 2s, -s/2), stage 17).** J_17(0, 2s, -s/2) is empty for s != 0: DEN * kappa^8 s^10,
+   raw_i_m7_L101 ((a, b) = (g, 0)), degree 18, 28767 terms, DEN 32311 bits. Evidence in git: the job's log
+   (`rounds/R13/cluster_out/M120_ILINE7B/`: input sha256 faef6a85.., checkout de3b5cd6, exact check PASSED,
+   CERTIFICATE OK, file sha256 9bde771b..); the system by both exporters (group 7 by the referee's run). Rebuilt by
+   the referee as E7 (`--raw swarm/M120/lane/raw_i_m7_L101.json`, prime 2147483629; 11 min, 5.1 GB; log
+   `review/rebuild_E8.txt`): the same dim I_18 = 41172 and monomials k^8 s^10, k^10 s^8, k^12 s^6, and a
+   bit-identical file (sha256 9bde771b..); REFCHECK OK and CERTIFICATE OK. **ACCEPTED** (exact, same footing as E7).
+   This line lies on v = 0 (g - 4h + 4s = 2s - 2s), outside D_ell: Theorem 1 does not need it (Errors 4).
+9. **ILINE7 (cluster job 31009630, ended 22:13; a cluster result after the lane).** J_17(-s, 2s, -s/2) is empty for
+   every s != 0: kappa s^18 lies in the ideal of the 47 equations on (a, b, g) = s (1, 1, 1) (raw_i_m7_L111),
+   degree 19 (K_18 = 0 in both parities, mod p), 45072 terms, DEN 67598 bits, file sha256 9e6054b8... Cluster-result
+   check: input sha256 7158d21d.. (reproduced here by both exporters), checkout b3d1e63b (pinned), exact check on
+   all 112717 columns PASSED, CERTIFICATE OK; read correctly (a = -2 s0 = s, b = -h0 = s, g = g0/2 = s). The line
+   passes through M112's point (-1, 2, -1/2) and lies in D_ell (g v = 8 s^2). **Accepted in outline**; ACCEPTED when
+   REFCHK1 prints REFCHECK OK.
+10. **C1 (part (c)).** "exporter2.py reproduces the selected equations": **ACCEPTED** as stated, and extended (see
+    "The systems"). It is a second program from M112's formulas, not a derivation from the statement's definitions.
+11. **P1-P5 (mod p).** **CLAIM** (one prime, 2147483647, unless two are named). Read against the logs in git where
+    they exist (LINEPURE, LUCERT18, MODELA, MODELB, ILINE7B/C, ILINE7): the quoted dimensions and forms are those of
+    the logs. Two consistency checks: the referee's rebuild of E7 at p = 2147483629 found the same dim I_18 = 38864
+    and the same five monomials as ILINE7C at 2147483647; MODELCERT and MODELB agree. P2 (no universal form at
+    degree 18; none at 19 in parity 1) is the decisive negative statement for part (b); it is one prime and a
+    rank computation in code written that day (`dixon_abcd.c`, probe mode), cross-checked against Singular on smaller
+    cases only (result.md Sec. 4). UNIVPURE7, still running, is the planned second engine at degree 18.
+12. **Structure (result.md Sec. 5).** The inclusion in the ideal of S is exact (verdict "The systems"). The rest is
+    heuristic or CLAIM, as the lane marks it.
+13. **PROOF_B.md** is a conditional write-up and no result. Its logic is right: an identity with target
+    kappa^A b^I g^C r2 gives nr2 = 0 where b^I g^C != 0, and h0 = 0 is then Theorem A (a stage-17 jet truncates to a
+    stage-15 jet; nr2 depends on the 5-jet). Its check list is the one to follow; add `review/refcheck.py`.
+
+## Errors and overstatements
+
+1. `result.md` l. 160 and `PROOF_A.md` (Theorems I, I'): "Not confirmed by a second program: group 7 (18 polynomials)
+   of the three raw_i_m7_L*.json". Now confirmed: the referee's patched exporter2 reproduces all 47 polynomials of
+   each (`review/repro_systems.txt`). Likewise `PROOF_A.md`, Theorem A, "There is one exporter" is out of date (C1).
+2. `result.md` E3 and `PROOF_A.md` Theorem A'': the evidence `scratch/lane/line2/raw_m7_b-g4.json`, `run.sh`,
+   `cert.log`, `check.log` is not in git. The system is regenerable with its sha256 recorded (`rules/COMMON.md`
+   allows that), but the rebuild command lives only in the untracked `run.sh`. In git it should read:
+   `swarm/sw run M120 swarm/M120/lane/sysgen7.py 7 b=-g/4 out=FILE` (sha256 d074541e..), then
+   `swarm/sw run M120 swarm/M120/lane/univ_probe.py 18 FORMS --line 0:1 --raw FILE --lm-out LM`, then
+   `SW_MEM_GB=6 swarm/sw run M120 swarm/M120/lane/maccert.py 0:1 18 "k^13*s^3*r2" OUT --raw FILE --lm LM --prime 2147483647 --solver abcd --batch 500`.
+3. `lane/certcheck.py` does not reject negative multiplier exponents or out-of-range generator indices (Python's
+   negative indexing). Neither occurs in any certificate checked here, and a negative index still names a
+   generator, so no result is affected; a negative exponent would turn the identity into a Laurent identity. The
+   referee's checker tests both.
+4. `result.md` E8 and `PROOF_A.md` Theorem I' do not say that the line (0, 2s, -s/2) lies on the plane
+   v = g - 4h + 4s = 0, outside the region D_ell where Theorem 1 uses (i) ([6394de0d]). The result is correct; it is
+   not needed for Theorem 1. E7's line and ILINE7's line are in D_ell.
+5. `result.md` E1-E8 say "real or complex". J_L is defined for real jets; "complex" means the same algebraic
+   statement for complex solutions of the same equations. Harmless, but the graph text should say "real (h0, g0)" for
+   the statement and "the identity holds over Q" for the strength.
+
+## Relation to the graph
+
+M112's stage-15 generic result (proposed in `swarm/M112/REVIEW.md`, addendum of 28 Nov) is not yet a fact; R12 has
+not been merged. The texts below are written so that they stand with or without it.
+
+1. **E1: new.** Proposed fact, a part of (AX) at finite stages [71997388]:
+   - Title: "(AX)(ii-a) on h0 = 0 at stage 15 (M120 Theorem A)".
+   - Statement: for every real g0 != 0, every invariant stage-15 jet over (0, g0, 0) has nr2 = 0; with (AX)(ii-a)
+     second target [dc3f3ff7] (stage 10, hence stage 15 by truncation) n2 = 0. So (ii-a) at finite stages holds on
+     the whole line h0 = 0, with L = 15.
+   - Evidence: [exact | ACCEPTED], computer-assisted, relative to M112's selected equations (astra-AX PROOF.md
+     Sec. 1-2; M112 REVIEW verdicts 1-2). Identity: g^5 nr2 lies in the ideal of the 29 selected stage-15 equations
+     at b = 0 over Q (homogenised: DEN kappa^11 s^5 r2, degree 18, 25388 terms, DEN 27480 bits). Certificate
+     176 MB, not in git: sha256 aae06976cd2c694ca97af53db60d28ab9cea59fb58378324ca1d8122c377b399, rebuild command in
+     `swarm/M120/PROOF_A.md`. Equations: two exporters (astra-AX `verify.py`, Singular; `swarm/M120/lane/exporter2.py`,
+     python-flint), both from M112's formulas. Checkers: `swarm/M120/lane/certcheck.py`, `swarm/M120/review/refcheck.py`.
+     Verdicts: swarm/M120/REVIEW.md#1.
+   - Relation: [dc3541db] (stage 10 on h0 = 0) stays open and CLAIM; E1 does not decide stage 10. E1 fills the
+     h0 = 0 gap of M112's generic set (Z' contains h0 = 0).
+2. **E2, E3: new.** Proposed fact, a part of [71997388]: "(AX)(ii-a) first target on g0 = -2 h0 and g0 = 8 h0 at
+   stage 17 (M120 Theorems A', A'')": for every real h0 != 0, every invariant stage-17 jet over (h0, -2h0, 0) and over
+   (h0, 8h0, 0) has nr2 = 0 (so n2 = 0 with [dc3f3ff7]). [exact | ACCEPTED], relative to M112's equations at cutoff 7
+   (47 equations, two exporters). Certificates (not in git): sha256 fc2e6b09.. (b = g) and c237dd59.. (b = -g/4).
+   Verdicts: swarm/M120/REVIEW.md#2, #3. Note: both lines lie in D_ell,0; g0 = 8 h0 is not one of the special lines
+   of [c4655d1a] (8 h0 + g0 = 0).
+3. **E4, MODELCERT: new, a note** (they decide no point). On [71997388] or on M112's generic fact: "For the jets
+   with t_{2,1} = t_{3,1} = 0 the first target holds at stage 15 at every (h0, g0) with g0 != 0, by one identity
+   kappa^3 g^13 r2 (M120 MODELCERT; accepted in outline, exact after REFCHK1); for t_{2,1} = .. = t_{6,1} = 0 also by
+   kappa^2 g^13 r2 at degree 17 (M120 E4, ACCEPTED). The general universal identity is not found: none at degree 18
+   (CLAIM)."
+4. **E7, E8, ILINE7: new.** Proposed fact, a part of (AX)(i) at finite stages [f785685f]: "(AX)(i) at stage 17 on three
+   lines (M120)": for every real s != 0 there is no invariant stage-17 jet over (h0, g0, s0) = (0, 2s, s),
+   (0, 2s, -s/2) or (-s, 2s, -s/2). Evidence per line: (0, 2s, s) and (0, 2s, -s/2) [exact | ACCEPTED] (identities
+   kappa^4 s^14 and kappa^8 s^10 at degree 18; certificates rebuilt by the referee, bit-identical to the cluster's,
+   sha256 16a2326c.. and 9bde771b.., not in git; verdicts 7-8); (-s, 2s, -s/2) [exact | accepted in outline]
+   (kappa s^18 at degree 19, sha256 9e6054b8..; verdict 9) until REFCHK1. Relative to M112's equations
+   with a = -2 s0 kept, cutoff 7 (two exporters). Note: the first and third lines lie in D_ell, the second on v = 0
+   outside it; [d8c90967] (stage 11, the whole plane h0 = 0, CLAIM two primes) is consistent with them.
+5. **C1**: new evidence for M112's proposed generic fact: its "relative to the experiment's jet code" now has a
+   second exporter, `swarm/M120/lane/exporter2.py`, which reproduces the 29 stage-15 equations (and the 47 of stage
+   17) exactly (M120 C1; referee rerun).
+6. **P2** (CLAIM): a note on [f55883cb] or the new fact 1: "No identity phi(kappa, b, g) r2 in the stage-17 ideal at
+   degree 18 (mod 2147483647, M120 LUCERT18)."
+7. **Theorem 1.** No status changes. With fact 1 and fact 2, the s0 = 0 part of the restricted container
+   [4fdfb117] loses the line h0 = 0 and the two lines: a field's crossing data with s0 = 0 lie in
+   (pi(E_A(R)) cap D_ell,0) minus {h0 = 0, g0 = -2 h0, g0 = 8 h0} (and, once M112's fact is merged, inside its implicit
+   Z'). It still decides no point of pi(E_A(R)) elsewhere.
+
+## Open questions
+
+1. Is there an identity phi(kappa, b, g) r2 in the stage-17 ideal (47 equations, b and g free) at degree 19, 20 or
+   21, with phi nonvanishing on {g != 0} (or on {b g != 0})? Pending: LUCERT19 parity 0, LUCERT20B, LUPROBE21B ->
+   CERT21B. Mod p: not at 18, not at 19 in parity 1.
+2. Why is the universal degree the line degree plus 3 in both models (14 -> 17, 15 -> 18)? The universal targets in
+   the models carry g^13-g^14, while the line targets carry s^3: the certificate must vanish to high order on g = 0,
+   b != 0 (the direction where the statement is not asked). Is the extra degree the price of polynomiality in
+   beta = b/g, i.e. of excluding an exceptional set?
+3. (i) on the whole plane h0 = 0 at stage 17: one identity phi(kappa, a, g) in the ideal on b = 0 with a, g free.
+   Lines need degree 18 there; what is the two-parameter degree?
+4. Does (ii-a) at stage 15 fail anywhere on h0 != 0 in D_ell,0? (No sign of it: every line probed mod p and every
+   M112 test point is fine.)
+
+## What it answers
+
+- The brief asked for (a), (b), (c). (a) is answered completely; (b) on two lines and for two sub-families; (c) in
+  the weaker form "second implementation of M112's formulas". The premise was right: Theorem 1's container form
+  needs the first target exactly at real points of D_ell,0, and h0 = 0 was the part no earlier result could reach.
+- The brief writer's reading of the first test (no exceptional set on lines; h0 = 0 cheap) was confirmed: every line
+  the lane tried has a pure certificate at degree 18 (stage 17). The brief's suggested routes (a recorded elimination
+  of M112's matrix to make Z' explicit; one parameter at a time with an explicit exceptional set) were not taken: the
+  lane went for one universal identity with no exceptional set. That is the cleanest possible outcome, and its
+  failure at degree 18 (mod p) is informative, but the explicit-exceptional-set route is still untried.
+- Part (i), added by the user in the evening, has its first exact statements on h0 = 0 and the first exact line
+  through M112's point.
+- What Theorem 1 gains is a smaller s0 = 0 container (Relation 7), not a decided case.
+
+## Tools and techniques
+
+- **Pure-degree cofactor certificates by Dixon lifting** (`lane/maccert.py`, `lane/dixon_abcd.c`, checked by
+  `lane/certcheck.py`): homogenise with a weight variable kappa; take the degree-D piece; remove the triangular rows
+  (multiples of leading monomials); LU mod p of the dense Schur complement; p-adic lifting; rational reconstruction;
+  exact check. It turns a mod-p ideal membership of a system with tens of thousands of monomials into a
+  standard-library-checkable identity in minutes on the workstation (E1: 34184 unknowns, 17 min; the referee's
+  rebuilds of E7 and E8: 9 and 11 min on 8 cores, 4-5 GB, with no Singular). The solutions are far below the
+  Hadamard bound (27-68 kbit), and they are reproducible: with another prime the rebuilds gave the cluster's files
+  bit for bit. This is the most valuable product of the lane: it applies to every CLAIM-level "unit ideal" or
+  "target in the ideal" result whose system is (or can be made) weighted-homogeneous, for example the h0 = 0 plane
+  of (i) at stage 11 [d8c90967] (70 rows, 14 unknowns) and the stage-10 statements on special lines. It needs the pure degree to be moderate; it gives no exceptional set to
+  manage because it works on lines through the origin of a graded parameter space or on the universal ideal.
+- **Probe by elimination mod p** (`lane/luprobe.py`): K_D and dim I_D without a Groebner basis, also choosing the
+  pivot columns for the certificate; 17 min at 181000 columns where Singular did not end in 7 h. One prime, CLAIM.
+- **Model probes** (the ideal plus a few unknowns as generators) give lower bounds for the universal degree in
+  minutes. Cheap and sound (K_D of the model contains K_D of the real ideal).
+- **Line systems by substitution inside the exporter**, with the referee's patched second exporter
+  (`review/exporter2_line.py`) as their cross-check: any rational line costs about a minute per exporter.
+
+## Important
+
+- Nothing in the graph is contradicted. No accepted fact needs a change.
+- Submit REFCHK1 (`swarm/M120/cluster/README.md`, last section; not registered with `swarm/sw ask`, which would have
+  committed): it moves ILINE7 and MODELCERT from "accepted in outline" to ACCEPTED. It needs
+  `swarm/M120/review/refcheck.py` committed first.
+- Each later `CERTIFICATE OK` of the pending jobs (LUCERT19, LUCERT20B, CERT21B, ILINE6, UNIVCERT7) needs the same
+  check; a universal certificate at degree 19-21 would prove part (b) on the whole plane (`PROOF_B.md`).
+
+## Next steps
+
+1. The pending jobs and REFCHK1 (above). Read each end with `result.md` Sec. 6; run `review/refcheck.py` and
+   `lane/certcheck.py` on every new certificate.
+2. If the universal degree is 22 or more: the explicit-exceptional-set route, in the form of the brief (M119's
+   template): treat beta = b/g as a coefficient, find the line certificate at degree 18 over Q(beta), and decide the
+   roots of its denominator. Its cost is the beta-degree of that denominator, unknown (M112's minors had degree in
+   the thousands; X47 and M108 failed there). Price it first, mod p: fix the rows and columns chosen at one generic
+   beta, solve the square system mod p at many beta values (one LU of about 20000 x 20000 each, about a minute on the
+   workstation) and reconstruct the solution as a rational function of beta; the degree is known when the
+   reconstruction stabilises. If it stabilises at a degree in the tens, the exact family certificate and its real
+   exceptional lines (each a line certificate, `lane/linechain.sh`) are days of work; if it has not stabilised after
+   a few hundred values (a few hours), drop it.
+3. More lines are cheap: any rational line of part (b) is a workstation certificate of 20-45 min (`lane/linechain.sh`),
+   any rational line of (i) through the origin of (a, b, g) a cluster job of 25 min. Lines do not add up to a region,
+   but special lines of the graph ([c4655d1a]: 8 h0 + g0 = 0; 16 h0 + g0 = 0; g0 = 4 h0) can be closed one by one.
+4. The certificate method on other CLAIM-level unit-ideal results (Tools), starting with (i) on the plane h0 = 0
+   ([d8c90967]); a two-parameter identity there is the same kind of job as part (b).
+5. Part (c) in full (the equations from T and D) would make every result here independent of M112's formulas at
+   once; M119's `direct_engine.py` (through stage 10) is the starting point. Lower priority than 1-4: M112's
+   derivation is ACCEPTED and two programs now agree on every system.

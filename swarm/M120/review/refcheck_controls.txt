@@ -1,0 +1,11 @@
+Controls: corrupted copies of lane/cert_leafA_15.txt (written by a python snippet in the referee's session):
+ bad_num: one NUM (line 11) changed by 1; bad_line: header line 0:1 -> 1:1; bad_target: target k^10*s^3*r2 -> k^10*s^3*r3
+== bad_num
+REFCHECK FAILED: the identity does not hold
+CERTIFICATE FAILED
+== bad_line
+REFCHECK FAILED: the identity does not hold
+CERTIFICATE FAILED
+== bad_target
+REFCHECK FAILED: the identity does not hold
+CERTIFICATE FAILED

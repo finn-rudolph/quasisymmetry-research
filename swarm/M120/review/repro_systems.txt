@@ -1,0 +1,48 @@
+== swarm/M120/review/exporter2_line.py 7 swarm/M120/lane/raw_i_m7_Lm201.json -2 0
+M = 7: equations per group [1, 2, 5, 8, 13, 18]; 44 s
+RESULT: 47 of 47 selected equations are identical to those of raw_i_m7_Lm201.json (ALL)
+  [44.78 s, peak 2578352 KB]
+== swarm/M120/review/exporter2_line.py 7 swarm/M120/lane/raw_m7_bg.json 0 1
+M = 7: equations per group [1, 2, 5, 8, 13, 18]; 63 s
+RESULT: 47 of 47 selected equations are identical to those of raw_m7_bg.json (ALL)
+  [63.03 s, peak 3374932 KB]
+== swarm/M120/review/exporter2_line.py 7 swarm/M120/scratch/lane/line2/raw_m7_b-g4.json 0 -1/4
+M = 7: equations per group [1, 2, 5, 8, 13, 18]; 64 s
+RESULT: 47 of 47 selected equations are identical to those of raw_m7_b-g4.json (ALL)
+  [64.34 s, peak 3648808 KB]
+== swarm/M120/lane/exporter2.py 6 swarm/M120/lane/raw29.json
+M = 6: equations per group [1, 2, 5, 8, 13]; 25 s
+RESULT: 29 of 29 selected equations are identical to those of raw29.json (ALL)
+  [24.76 s, peak 1575908 KB]
+== swarm/M120/lane/sysgen7.py 6 out=/tmp/claude-1000/-home-d92-Code-mhd/49d9112b-c694-47f2-9e1f-15803d01dc6c/scratchpad/sys/raw29.json
+M = 6: groups {2: 1, 3: 2, 4: 5, 5: 8, 6: 13} variables ['b', 'b2', 'b3', 'b4', 'b5', 'g', 'i2', 'i3', 'i4', 'i5', 'i6', 'r2', 'r3', 'r4', 'r5', 'r6', 't2j1', 't3j1', 't4j1', 't5j1', 't6j1'] 21 s; written to /tmp/claude-1000/-home-d92-Code-mhd/49d9112b-c694-47f2-9e1f-15803d01dc6c/scratchpad/sys/raw29.json
+  [21.08 s, peak 701664 KB]
+== swarm/M120/lane/sysgen7.py 7 b=g out=/tmp/claude-1000/-home-d92-Code-mhd/49d9112b-c694-47f2-9e1f-15803d01dc6c/scratchpad/sys/raw_m7_bg.json
+count check of verify.equations skipped (M > 6); equations per group: [1, 2, 5, 8, 13, 18]
+M = 7: groups {2: 1, 3: 2, 4: 5, 5: 8, 6: 13, 7: 18} variables ['b2', 'b3', 'b4', 'b5', 'b6', 'g', 'i2', 'i3', 'i4', 'i5', 'i6', 'i7', 'r2', 'r3', 'r4', 'r5', 'r6', 'r7', 't2j1', 't3j1', 't4j1', 't5j1', 't6j1', 't7j1'] 56 s; written to /tmp/claude-1000/-home-d92-Code-mhd/49d9112b-c694-47f2-9e1f-15803d01dc6c/scratchpad/sys/raw_m7_bg.json
+  [55.75 s, peak 1505124 KB]
+== swarm/M120/lane/sysgen7.py 7 b=-g/4 out=/tmp/claude-1000/-home-d92-Code-mhd/49d9112b-c694-47f2-9e1f-15803d01dc6c/scratchpad/sys/raw_m7_b-g4.json
+count check of verify.equations skipped (M > 6); equations per group: [1, 2, 5, 8, 13, 18]
+M = 7: groups {2: 1, 3: 2, 4: 5, 5: 8, 6: 13, 7: 18} variables ['b2', 'b3', 'b4', 'b5', 'b6', 'g', 'i2', 'i3', 'i4', 'i5', 'i6', 'i7', 'r2', 'r3', 'r4', 'r5', 'r6', 'r7', 't2j1', 't3j1', 't4j1', 't5j1', 't6j1', 't7j1'] 60 s; written to /tmp/claude-1000/-home-d92-Code-mhd/49d9112b-c694-47f2-9e1f-15803d01dc6c/scratchpad/sys/raw_m7_b-g4.json
+  [60.13 s, peak 1565660 KB]
+== swarm/M120/lane/sysgen7.py 7 a=g b=0 out=/tmp/claude-1000/-home-d92-Code-mhd/49d9112b-c694-47f2-9e1f-15803d01dc6c/scratchpad/sys/raw_i_m7_L101.json
+count check of verify.equations skipped (M > 6); equations per group: [1, 2, 5, 8, 13, 18]
+M = 7: groups {2: 1, 3: 2, 4: 5, 5: 8, 6: 13, 7: 18} variables ['b2', 'b3', 'b4', 'b5', 'b6', 'b7', 'g', 'i2', 'i3', 'i4', 'i5', 'i6', 'i7', 'r2', 'r3', 'r4', 'r5', 'r6', 'r7', 't2j1', 't3j1', 't4j1', 't5j1', 't6j1', 't7j1'] 36 s; written to /tmp/claude-1000/-home-d92-Code-mhd/49d9112b-c694-47f2-9e1f-15803d01dc6c/scratchpad/sys/raw_i_m7_L101.json
+  [35.84 s, peak 914312 KB]
+== swarm/M120/lane/sysgen7.py 7 a=-2*g b=0 out=/tmp/claude-1000/-home-d92-Code-mhd/49d9112b-c694-47f2-9e1f-15803d01dc6c/scratchpad/sys/raw_i_m7_Lm201.json
+count check of verify.equations skipped (M > 6); equations per group: [1, 2, 5, 8, 13, 18]
+M = 7: groups {2: 1, 3: 2, 4: 5, 5: 8, 6: 13, 7: 18} variables ['b2', 'b3', 'b4', 'b5', 'b6', 'b7', 'g', 'i2', 'i3', 'i4', 'i5', 'i6', 'i7', 'r2', 'r3', 'r4', 'r5', 'r6', 'r7', 't2j1', 't3j1', 't4j1', 't5j1', 't6j1', 't7j1'] 43 s; written to /tmp/claude-1000/-home-d92-Code-mhd/49d9112b-c694-47f2-9e1f-15803d01dc6c/scratchpad/sys/raw_i_m7_Lm201.json
+  [42.97 s, peak 1122428 KB]
+== sha256 of the regenerated files against the committed ones
+48762baaeebabbfb2e789bfb78b744cdeae77309c32645f7d52f8bb7cf2f6487 48762baaeebabbfb2e789bfb78b744cdeae77309c32645f7d52f8bb7cf2f6487 raw29
+f71b0ca91c791aabf1e6b0860ec1e5acc326d277fcabb25284365afa0a2535d0 f71b0ca91c791aabf1e6b0860ec1e5acc326d277fcabb25284365afa0a2535d0 raw_m7_bg
+faef6a854de8d54fe03eea713c2a464a3100c4960c521e24fb8aa6e8a37b3d67 faef6a854de8d54fe03eea713c2a464a3100c4960c521e24fb8aa6e8a37b3d67 raw_i_m7_L101
+beddb56da14394cab223d8c3c6f3f33266b6994fa37c03b976076398fd8e9494 beddb56da14394cab223d8c3c6f3f33266b6994fa37c03b976076398fd8e9494 raw_i_m7_Lm201
+d074541eb18db1daff91f783e743610a906e3d2afa45226a61450ff94d5676a1 d074541eb18db1daff91f783e743610a906e3d2afa45226a61450ff94d5676a1 raw_m7_b-g4
+== swarm/M120/review/exporter2_line.py 7 swarm/M120/lane/raw_i_m7_L111.json 1 1
+M = 7: equations per group [1, 2, 5, 8, 13, 18]; 63 s
+RESULT: 47 of 47 selected equations are identical to those of raw_i_m7_L111.json (ALL)
+== swarm/M120/lane/sysgen7.py 7 a=g b=g
+count check of verify.equations skipped (M > 6); equations per group: [1, 2, 5, 8, 13, 18]
+M = 7: groups {2: 1, 3: 2, 4: 5, 5: 8, 6: 13, 7: 18} variables ['b2', 'b3', 'b4', 'b5', 'b6', 'b7', 'g', 'i2', 'i3', 'i4', 'i5', 'i6', 'i7', 'r2', 'r3', 'r4', 'r5', 'r6', 'r7', 't2j1', 't3j1', 't4j1', 't5j1', 't6j1', 't7j1'] 61 s; written to /tmp/claude-1000/-home-d92-Code-mhd/49d9112b-c694-47f2-9e1f-15803d01dc6c/scratchpad/sys/raw_i_m7_L111.json
+7158d21d565183e762259e2f0d397acf0f87a711b510669aaf43a84ff312afe6 7158d21d565183e762259e2f0d397acf0f87a711b510669aaf43a84ff312afe6 raw_i_m7_L111
