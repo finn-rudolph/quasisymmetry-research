@@ -51,24 +51,38 @@ names, w, odd, gens = maccert.line_generators(args.which, zero, extra, tuple(v f
 n = len(names)
 pos = {v: i for i, v in enumerate(names)}
 par = [v for v in ("k", "a", "b", "g", "s", "z") if v in names]
-mult_e = [0] * n                                 # exponents of MULT
-if args.mult != "1":
-    for tok in args.mult.split("*"):
-        v, _, pw = tok.partition("^")
-        mult_e[pos[v]] += int(pw or 1)
-DM = D - sum(a * b for a, b in zip(w, mult_e))
-mus = []
+# multipliers: a comma-separated list of monomials in the unknowns ("1" for none); "linear" = 1 and every unknown
+mult_list = (["1"] + [v for v in names if v not in par]) if args.mult == "linear" else args.mult.split(",")
 
 
-def rec(i, left, cur):
-    if i == len(par) - 1:
-        mus.append(tuple(cur + [left]))
-        return
-    for e in range(left + 1):
-        rec(i + 1, left - e, cur + [e])
+def forms_of(DM):
+    out = []
+
+    def rec(i, left, cur):
+        if i == len(par) - 1:
+            out.append(tuple(cur + [left]))
+            return
+        for e in range(left + 1):
+            rec(i + 1, left - e, cur + [e])
+    if DM >= 0:
+        rec(0, DM, [])
+    return out
 
 
-rec(0, DM, [])
+targets_all = []                                  # (exponent tuple, text)
+for mt in mult_list:
+    mult_e = [0] * n
+    if mt != "1":
+        for tok in mt.split("*"):
+            v, _, pw = tok.partition("^")
+            mult_e[pos[v]] += int(pw or 1)
+    DM = D - sum(a * b for a, b in zip(w, mult_e))
+    for mu in forms_of(DM):
+        e = list(mult_e)
+        for v, x in zip(par, mu):
+            e[pos[v]] += x
+        txt = "*".join(f"{v}^{x}" for v, x in zip(par, mu) if x) or "1"
+        targets_all.append((tuple(e), txt if len(mult_list) == 1 else (txt + "*" + mt if mt != "1" else txt)))
 work = Path(args.work or (args.out + ".work"))
 work.mkdir(parents=True, exist_ok=True)
 exe = work / "dixon_abcd"
@@ -79,12 +93,9 @@ say(f"{args.which}, zero {zero}, extra {extra}, system {Path(maccert.RAW).name}:
 forms = []
 for parity in ((0, 1) if args.parity == "both" else (int(args.parity),)):
     target = {}                                  # packed target monomial -> text of mu
-    for mu in mus:
-        e = list(mult_e)
-        for v, x in zip(par, mu):
-            e[pos[v]] += x
+    for e, txt in targets_all:
         if sum(a * b for a, b in zip(odd, e)) % 2 == parity:
-            target[maccert.pack(tuple(e))] = "*".join(f"{v}^{x}" for v, x in zip(par, mu) if x) or "1"
+            target[maccert.pack(e)] = txt
     cols = maccert.monomials(w, odd, D, parity)
     colset = set(cols)
     assert all(m in colset for m in target)
@@ -162,7 +173,7 @@ for parity in ((0, 1) if args.parity == "both" else (int(args.parity),)):
     assert len(red) == nk
     inside = [tl[c] for v, c in zip(red, pivcols) if sum(1 for x in v if x) == 1]
     say(f"RESULT parity {parity}: {len(order)} monomials of degree {D}, dim I_D = {rank} (triangular {r1}); "
-        f"K_D: dimension {nk} (of {nt} monomials of degree {DM} in {par} with this parity; multiplier {args.mult})")
+        f"K_D: dimension {nk} (of {nt} target monomials (forms in {par} times the multiplier) with this parity; multiplier {args.mult})")
     say(f"RESULT parity {parity}: monomials mu with mu * {args.mult} in the ideal: {', '.join(inside) or 'none'}")
     for v in red:
         forms.append(" + ".join(f"{x}*{tl[j]}" for j, x in enumerate(v) if x))
