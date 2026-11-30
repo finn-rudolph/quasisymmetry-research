@@ -1,0 +1,13 @@
+cluster_out.py copy of job 30964529 (request M120/UNIVPURE), 11-29 19:46 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30964529|M120-univpure|mit_preemptable|CANCELLED by <uid>|0:0|07:26:29|2-00:00:00|2026-11-29T12:19:26|2026-11-29T19:45:55|0|node1620|4|380G||~/orcd/scratch/orch/mhd_m120_univpure|~/orcd/scratch/orch/mhd_m120_univpure/../out/M120/UNIVPURE/slurm-%j.out
+30964529.batch|batch||CANCELLED|0:15|07:26:31||2026-11-29T12:19:26|2026-11-29T19:45:57||node1620|4||9236940K||
+30964529.extern|extern||COMPLETED|0:0|07:26:31||2026-11-29T12:19:26|2026-11-29T19:45:57||node1620|4||||
+
+== Slurm log slurm-30964529.out (543 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd_m120_univpure/../out/M120/UNIVPURE/slurm-30964529.out
+host node1620 job 30964529 restart 0 start 2026-11-29T12:19:30-05:00 checkout 939a729c: mkdir -p ../out/M120/UNIVPURE && for D in 18 19; do python3 swarm/M120/lane/univ_probe.py $D ../out/M120/UNIVPURE/forms_D$D.txt --mem 300 --timeout 150000 > ../out/M120/UNIVPURE/univ_D$D.log 2>&1 & done; wait; tail -n 25 ../out/M120/UNIVPURE/*.log
+msolve: 0.11.0+dev ~/opt/msolve-master-znver4/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+[2026-11-29T19:45:55.625] error: *** JOB 30964529 ON node1620 CANCELLED AT 2026-11-29T19:45:55 DUE to SIGNAL Terminated ***
+

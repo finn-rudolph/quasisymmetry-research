@@ -6,14 +6,13 @@ everything since commit 7f3423a (named at the top of R13's `LANES.md`).
 
 ## Now (29 Nov 19:40)
 
-- Running: M120 (Fable xhigh, Agent tool, background, cores 0-7, 6 GB; started 29 Nov 07:20; limit 21:00 (extended by
-  the user for the 4 h suspend from 15:10); continued by fresh agents from 10:10 (accidental stop) and from 19:40 (the
+- Running: M120 (Fable xhigh, Agent tool, background, cores 0-7, 6 GB; started 29 Nov 07:20; limit 23:30 (extended by
+  the user: 21:00 for the 4 h suspend from 15:10, then 23:30); continued by fresh agents from 10:10 (accidental stop) and from 19:40 (the
   session ended; the workstation rebooted ~19:22); agent ID in `swarm/.state/M120.agent`): (ii-a) at every real
-  (h0, g0), including its part (c), the second exporter (no X59: the user, 29 Nov). The 19:40 agent first returns a
-  quick report (state, what is in reach, estimates); the user then decides on a longer limit; continue it by
-  SendMessage with the decision.
-- M120's cluster jobs (19:33): LINEPURE and EXPORTER2 done (OUT rows); UNIVPURE, UNIVPURE2, UNIVPURE7, UNIVPURE7B,
-  UNIVPURE8 running; UNIVCERT7, UNIVCERT7B pending on dependencies.
+  (h0, g0), including its part (c), the second exporter (no X59: the user, 29 Nov). After its report (19:50, top of
+  `swarm/M120/NOTES.md`) the user extended the limit to 23:30 and allowed work on (i) in M120 (19:47).
+- M120's cluster jobs (19:47): LINEPURE and EXPORTER2 done; UNIVPURE, UNIVPURE2 cancelled (the user; OUT rows);
+  UNIVPURE7, UNIVPURE7B, UNIVPURE8 running; UNIVCERT7, UNIVCERT7B pending on dependencies.
 - Done 28 Nov: M112/AXREPRO check (29caeb2, ACCEPTED, relative to one exporter); M119 (ad36c71,
   the user's ultra experiment: sound; (i) at stage 10 known; modestly new: exact points, explicit surface containing
   Z, planes, J_8 nonempty); `rounds/R13/STRATEGY.md` (8646af4); M120's brief (`swarm/M120/BRIEF.md`, `BRIEF_NOTES.md`).
@@ -29,7 +28,8 @@ everything since commit 7f3423a (named at the top of R13's `LANES.md`).
 
 0. Lessons dropped (29 Nov); the user's rule edits remove them (uncommitted at 15:0x). Leftovers flagged to the user:
    COMMON "Where things are" (two lines), `rules/close/RECORD_REFEREE.md` line 4, K numbers in `rules/CLUSTER.md`.
-1. No (i) lane until M120 has its curve list (STRATEGY.md), unless the user wants two proof lanes.
+1. No separate (i) lane until M120 has its curve list (STRATEGY.md), unless the user wants two proof lanes; M120
+   itself may work on (i) (the user, 29 Nov 19:47).
 2. Later: X58's four lanes (parked; STRATEGY.md says none serves (i) or (ii-a) directly); exact Q-models as tool facts.
 
 ## For R13's close
