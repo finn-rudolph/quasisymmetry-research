@@ -26,3 +26,4 @@
   `[   1003 s] RESULT parity 1: 181442 monomials of degree 18, dim I_D = 89076 (triangular 44499); K_D: dimension 0 (of 72 monomials of degree 16 in ['k', 'b', 'g'] with this parity; multiplier r2)`
   `RESULT: K_D = 0 at degree 18 (mod 2147483647; parities probed: 2 of 2): no form in the parameters times r2 in the ideal`
   ILINE7 has no certificate line yet (20:52). LUCERT19 and ILINE6 (D = 20) running.
+- 11-29 21:05 (orchestrator): MODELA (31013481) and MODELB (31013482) submitted (32 cores, 380G, 48 h each), LUPROBE21 (31013483; 32 cores, 1300G, 48 h; afterok on MODELA); pinned worktree at 01fdfd3. LUCERT18 OUT row in JOBS.md. Note: your running jobs hold about 3 TB of the 4 TB per-user memory; MODELA and MODELB fit, LUPROBE21 (1.3 TB) will wait for memory unless other jobs have ended by then.
