@@ -13,8 +13,9 @@ everything since commit 7f3423a (named at the top of R13's `LANES.md`).
   `swarm/M120/NOTES.md`) the user extended the limit to 23:30 and allowed work on (i) in M120 (19:47). When the user says
   their usage is at 90% (or at 23:30): send M120 "wrap up": final `result.md`, sync, the lane ENDS (no resume; the
   user, 29 Nov). Then the referee (`rules/REFEREE.md`) in a later session; the pending jobs' results go to a referee too.
-- M120's cluster jobs (19:47): LINEPURE and EXPORTER2 done; UNIVPURE, UNIVPURE2 cancelled (the user; OUT rows);
-  UNIVPURE7, UNIVPURE7B, UNIVPURE8 running; UNIVCERT7, UNIVCERT7B pending on dependencies.
+- M120's cluster jobs: `rounds/R13/JOBS.md`. The Singular route (UNIVPURE7B, UNIVCERT7B, UNIVCERT7) duplicates the
+  LUCERT jobs: cancel them only if they block more urgent jobs (the user, 29 Nov 21:1x), e.g. LUPROBE21 (1.3 TB,
+  after MODELA) or LUCERT20B waiting for memory (4 TB per user). Keep UNIVPURE7 (second engine for degree 19).
 - Done 28 Nov: M112/AXREPRO check (29caeb2, ACCEPTED, relative to one exporter); M119 (ad36c71,
   the user's ultra experiment: sound; (i) at stage 10 known; modestly new: exact points, explicit surface containing
   Z, planes, J_8 nonempty); `rounds/R13/STRATEGY.md` (8646af4); M120's brief (`swarm/M120/BRIEF.md`, `BRIEF_NOTES.md`).
