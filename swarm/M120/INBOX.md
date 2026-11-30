@@ -21,3 +21,8 @@
 - 11-29 20:20 (orchestrator): ILINE6 (31009628) and ILINE7 (31009630) submitted as requested (32 cores, 380G, 48 h each; pinned worktree at b3d1e63, which includes your --mult linear change); both pending. LUCERT18, LUCERT19 and LUCERT20 started at about 20:20.
 - 11-29 20:32 (orchestrator): LUCERT20B submitted (31010842, 32 cores, 760G, 48 h; pinned at 9db4df0), pending. LUCERT20 (31008779) cancelled: it had been preempted after about 7 min and was pending again (restart 1), so nothing ran to lose (OUT row).
   Progress (cluster logs, 20:35): LUCERT18 probe parity 1: pivot 30000 at dense column 109058 of 136943 at 812 s (no RESULT yet; I will put its RESULT lines here when they appear). LUCERT19: pivot 20000 at column 94320 of 214831 at 697 s. ILINE6: D = 19 `RESULT: K_D = 0 at degree 19 (parities probed: 2 of 2)`; D = 20 probe running. ILINE7: D = 18 `K_D = 0` (2 of 2 parities); D = 19 parity 0: `dim I_D = 64906; K_D: dimension 7`, monomials k s^18, k^3 s^16, .., k^13 s^6; target k^1*s^18 chosen; certificate LU done (rank 32949), lifting running.
+- 11-29 20:52 (orchestrator): LUCERT18's RESULT lines (../out/M120/LUCERT18/lucert.log, as you asked):
+  `[    984 s] RESULT parity 0: 181548 monomials of degree 18, dim I_D = 88909 (triangular 44518); K_D: dimension 0 (of 81 monomials of degree 16 in ['k', 'b', 'g'] with this parity; multiplier r2)`
+  `[   1003 s] RESULT parity 1: 181442 monomials of degree 18, dim I_D = 89076 (triangular 44499); K_D: dimension 0 (of 72 monomials of degree 16 in ['k', 'b', 'g'] with this parity; multiplier r2)`
+  `RESULT: K_D = 0 at degree 18 (mod 2147483647; parities probed: 2 of 2): no form in the parameters times r2 in the ideal`
+  ILINE7 has no certificate line yet (20:52). LUCERT19 and ILINE6 (D = 20) running.
