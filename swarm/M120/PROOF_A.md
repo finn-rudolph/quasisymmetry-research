@@ -1,4 +1,4 @@
-Last updated 2026-11-29 20:15 by M120 (Claude Fable 5.2)
+Last updated 2026-11-29 21:20 by M120 (Claude Fable 5.2)
 
 # The first target of (ii-a) on h0 = 0, at stage 15
 
@@ -111,3 +111,33 @@ h0 != 0.
 - Check: `python3 swarm/M120/lane/certcheck.py OUT swarm/M120/lane/raw_m7_bg.json` (11 s).
 With the 29 stage-15 equations this line has no such identity at degree 18 (mod p); one more stage makes the
 statement as cheap as on h0 = 0.
+
+## Two more exact statements of the same kind (29 Nov, evening)
+
+**Theorem A''.** Let h0 != 0 and chi in J_17(h0, 8 h0, 0). Then nr2 = 0.
+The line g0 = 8 h0 is b = -g/4. System: `swarm/M120/scratch/lane/line2/raw_m7_b-g4.json` (the exporter with cutoff
+M = 7 and b = -g/4 set inside it, `sysgen7.py 7 b=-g/4`; sha256
+d074541eb18db1daff91f783e743610a906e3d2afa45226a61450ff94d5676a1). Identity, with s = g:
+DEN * kappa^13 s^3 r_2 = sum of 27507 terms NUM_i m_i F_{j_i}, DEN of 48328 bits, weighted degree 18.
+Certificate `swarm/M120/scratch/lane/line2/m7_b-g4_k13s3r2.cert` (not in git), sha256
+c237dd595a9f32626defc5919a22f269e86026033cd7b0cf94f719fa50ec0be6; checker's line in
+`swarm/M120/scratch/lane/line2/check.log`. Rebuild (35 min, 6 GB; the probe step needs Singular): the commands of
+`swarm/M120/scratch/lane/line2/run.sh`. Relative to the exporter at M = 7 as in Theorem A'.
+
+**Theorem A''' (whole plane, a sub-family of jets).** Let (h0, g0) be real or complex with g0 != 0 and chi in
+J_15(h0, g0, 0) with t_{2,1} = t_{3,1} = t_{4,1} = t_{5,1} = t_{6,1} = 0. Then nr2 = 0.
+Identity in Z[kappa, b, g, 14 unknowns] (the 29 polynomials of raw29.json with t_2 = .. = t_6 = 0; the 28 that do
+not vanish, homogenised with kappa): DEN * kappa^2 g^13 r_2 = sum of 15893 terms NUM_i m_i F_{j_i}, DEN of 19079
+bits, weighted degree 17. At kappa = 1: g^13 r_2 lies in the ideal (f_1, .., f_29, t_2, .., t_6) of
+Q[b, g, unknowns]; no exceptional set in (h0, g0).
+Certificate `swarm/M120/scratch/lane/lu/m2_cert/cert_D17_k_2_g_13_r2.cert` (77 MB, not in git), sha256
+dd8e66052f4f86791aa72bfede80b3e023971b543cbdcfebe372b2c20435fd78; the header names the line "univ" and the zero
+variables. Log with the checker's line: `swarm/M120/lane/model_allt0_univ_cert.txt`. Rebuild (3 min, 5 GB, no
+Singular):
+`SW_MEM_GB=5 swarm/sw run M120 swarm/M120/lane/lucert_auto.py univ 17 OUT --raw swarm/M120/lane/raw29.json --zero t2j1,t3j1,t4j1,t5j1,t6j1 --threads 6 --batch 300`
+(the elimination mod p chooses the columns and the target; the certificate and both checks are exact).
+A referee should also read how `certcheck.py` treats the header's `zero` list (monomials containing a zero variable
+are dropped; polynomials that vanish are dropped, which shifts the generator indices exactly as in `maccert.py`).
+This statement is a model of part (b) (the same certificate for all jets is `PROOF_B.md`, conditional); it is not
+used by Theorem 1.
+
