@@ -144,3 +144,17 @@ named, so `[1]` there also decides those lines mod p.
 Reading: `[1]`: mod that prime no common zero on the plane with the guards non-zero (complex jets), relative to
 M119's presentation. Anything else under `-l 44`: no conclusion. Timeout or memory: no answer; the later targets
 still run.
+
+## EPS0
+
+Priority: low (structural). Mod p, CLAIM. The divisor eps = 0 of the weighted parameter space ("parameter
+infinity": the top homogeneous parts of the numerators in h, g, s) for every direction (1, a, b), guards a, b.
+On the workstation it ran out of 4 GB; at three single directions it is regular (NOTES item 2). If `[1]`: no
+direction carries a stage-10 jet at parameter infinity, so every line's point at infinity is regular and the line
+annihilators have no part there (which is what the line probes see).
+
+```bash
+qslib/cluster/gen_solve.sh -g "bash swarm/M123/lane/gen_residuals.sh ../out/M123/EPS0/in && python3 swarm/M123/lane/param_system.py ../out/M123/EPS0/in/full_residuals.txt a,b 1 a b 0 ../out/M123/EPS0/in/eps0_p65521.ms 65521 --guards a,b && python3 -B -m qslib.msolve reweight ../out/M123/EPS0/in/eps0_p65521.ms ../out/M123/EPS0/in/eps0_p65521_zg4.ms --guards 4" -t 80000 -l 44 -o ../out/M123/EPS0/p65521 -- ../out/M123/EPS0/in/eps0_p65521_zg4.ms
+```
+
+Resources: 32 cores, 380 GB, 24 h. Reading as in FAMILIES.
