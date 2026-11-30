@@ -301,12 +301,12 @@ def main():
     C = sorted(pc)
     cnew = {c: k for k, c in enumerate(C)}
     tpairs = [(cnew[cpos[m]], c) for m, c in Tpoly.items() if cpos[m] in cnew]   # e restricted to the pivot columns
-    wide = (args.force_wide or max(abs(c).bit_length() for f in gens for m, c in f) >= 78
-            or max(abs(c).bit_length() for c in Tpoly.values()) >= 62)
+    wide = (args.force_wide or args.s32 or max(abs(c).bit_length() for f in gens for m, c in f) >= 78
+            or max(abs(c).bit_length() for c in Tpoly.values()) >= 62)   # --s32: dixon_wide's 32-bit LU
     if wide:                                                       # lane/dixon_wide.c: entries hi * 2^64 + lo
         exe = work / 'dixon_wide'
         subprocess.run(['cc', '-O3', '-march=native', '-fopenmp', str(HERE / 'dixon_wide.c'), '-o', str(exe)], check=True)
-        say('coefficients of 78 bits or more: the wide solver lane/dixon_wide.c')
+        say('the solver lane/dixon_wide.c (wide entries' + ('; 32-bit LU' if args.s32 else '') + ')')
     M64 = (1 << 64) - 1
     piv2, data = {}, array.array('q')
     for i in range(len(rows)):
@@ -337,8 +337,11 @@ def main():
         data.tofile(fh)
     del data
     say(f'solve: {r} pivot columns, {len(pl2)} triangular pivot rows, dense part {r - len(pl2)}')
+    senv = dict(__import__('os').environ)
+    if args.s32:
+        senv['ABCD_S32'] = '1'
     proc = subprocess.Popen([str(exe), str(fin), str(fout), str(args.threads)], stdin=subprocess.PIPE,
-                            stdout=subprocess.PIPE, text=True)
+                            stdout=subprocess.PIPE, text=True, env=senv)
 
     def wait_for(word):
         while True:

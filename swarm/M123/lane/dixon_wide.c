@@ -316,6 +316,110 @@ static int64_t eliminate32(uint32_t **S, int64_t nrest, int64_t r2_, int64_t *pc
     return rank;
 }
 
+/* M123: the blocked LU of the dense block on 32-bit storage for the SOLVE mode (ABCD_S32=1): eliminate32 above with
+   the row permutation P and the multipliers kept (as `eliminate` with probe = 0): afterwards row k holds L[k][j]
+   (j < k) and U[k][j] (j >= k), all reduced mod p.  Returns r2, or -1 - k if column k has no pivot. */
+static int64_t eliminate32lu(uint32_t **S, int64_t *P, int64_t nrest, int64_t r2_, int64_t B, double tl)
+{
+    enum { TILE32 = 2048 };
+    int64_t rank = 0, k = 0;
+    uint32_t *Mm = malloc((size_t) (nrest + 1) * (size_t) B * 4);
+    uint64_t *colv = malloc((nrest + 1) * 8), *wk = malloc(B * 8);
+    int64_t *cb = malloc(B * 8);
+    if (!Mm || !colv) { fprintf(stderr, "no memory for the block multipliers\n"); exit(2); }
+    while (k < r2_ && rank < nrest) {
+        int64_t rank0 = rank, nb = 0;
+        while (nb < B && k < r2_ && rank0 + nb < nrest) {
+            int64_t first = rank0 + nb, qmin = nrest;
+            for (int64_t t_ = 0; t_ < nb; t_++) wk[t_] = pp - S[rank0 + t_][k];
+            #pragma omp parallel for schedule(static) reduction(min:qmin)
+            for (int64_t i = first; i < nrest; i++) {
+                uint64_t v_ = S[i][k];
+                const uint32_t *mi = Mm + (size_t) i * (size_t) B;
+                for (int64_t t_ = 0; t_ < nb; t_++) {
+                    uint64_t x_ = v_ + (uint64_t) mi[t_] * wk[t_];
+                    v_ = x_ >= M ? x_ - M : x_;
+                }
+                v_ %= pp;
+                colv[i] = v_;
+                if (v_ && i < qmin) qmin = i;
+            }
+            if (qmin == nrest) { free(Mm); free(colv); free(wk); free(cb); return -1 - k; }
+            if (qmin != first) {
+                uint32_t *tr = S[first]; S[first] = S[qmin]; S[qmin] = tr;
+                int64_t ti = P[first]; P[first] = P[qmin]; P[qmin] = ti;
+                uint32_t *ma = Mm + (size_t) first * (size_t) B, *mb = Mm + (size_t) qmin * (size_t) B;
+                for (int64_t t_ = 0; t_ < nb; t_++) { uint32_t tm = ma[t_]; ma[t_] = mb[t_]; mb[t_] = tm; }
+                uint64_t tc = colv[first]; colv[first] = colv[qmin]; colv[qmin] = tc;
+            }
+            uint32_t *pr = S[first];
+            const uint32_t *mp = Mm + (size_t) first * (size_t) B;
+            int64_t ntile = (r2_ - k + TILE32 - 1) / TILE32;
+            #pragma omp parallel for schedule(static) if (ntile > 16)
+            for (int64_t tile = 0; tile < ntile; tile++) {
+                uint64_t buf[TILE32];
+                int64_t j0 = k + tile * TILE32, j1 = j0 + TILE32 < r2_ ? j0 + TILE32 : r2_;
+                for (int64_t j = j0; j < j1; j++) buf[j - j0] = pr[j];
+                for (int64_t t_ = 0; t_ < nb; t_++) {
+                    if (!mp[t_]) continue;
+                    uint64_t w = pp - mp[t_];
+                    const uint32_t *ut = S[rank0 + t_];
+                    for (int64_t j = j0; j < j1; j++) {
+                        uint64_t x_ = buf[j - j0] + (uint64_t) ut[j] * w;
+                        buf[j - j0] = x_ >= M ? x_ - M : x_;
+                    }
+                }
+                for (int64_t j = j0; j < j1; j++) pr[j] = (uint32_t) (buf[j - j0] % pp);
+            }
+            if (pr[k] != colv[first]) { fprintf(stderr, "blocked LU (32 bits): inconsistent pivot\n"); exit(2); }
+            for (int64_t t_ = 0; t_ < nb; t_++) pr[cb[t_]] = mp[t_];        /* its L part inside the block */
+            uint64_t inv = modinv(pr[k]);
+            #pragma omp parallel for schedule(static)
+            for (int64_t i = first + 1; i < nrest; i++)
+                Mm[(size_t) i * (size_t) B + nb] = (uint32_t) ((colv[i] * inv) % pp);
+            cb[nb] = k;
+            nb++; k++;
+        }
+        if (nb) {
+            int64_t ntile = (r2_ - k + TILE32 - 1) / TILE32;
+            #pragma omp parallel for schedule(dynamic, 1)
+            for (int64_t tile = 0; tile < ntile; tile++) {
+                uint64_t buf[TILE32];
+                int64_t j0 = k + tile * TILE32, j1 = j0 + TILE32 < r2_ ? j0 + TILE32 : r2_;
+                for (int64_t i = rank0 + nb; i < nrest; i++) {
+                    const uint32_t *mi = Mm + (size_t) i * (size_t) B;
+                    int any = 0;
+                    for (int64_t t_ = 0; t_ < nb; t_++) if (mi[t_]) { any = 1; break; }
+                    if (!any) continue;
+                    uint32_t *ri = S[i];
+                    for (int64_t j = j0; j < j1; j++) buf[j - j0] = ri[j];
+                    for (int64_t t_ = 0; t_ < nb; t_++) {
+                        if (!mi[t_]) continue;
+                        uint64_t w = pp - mi[t_];
+                        const uint32_t *ut = S[rank0 + t_];
+                        #pragma omp simd
+                        for (int64_t j = j0; j < j1; j++) {
+                            uint64_t x_ = buf[j - j0] + (uint64_t) ut[j] * w;
+                            buf[j - j0] = x_ >= M ? x_ - M : x_;
+                        }
+                    }
+                    for (int64_t j = j0; j < j1; j++) ri[j] = (uint32_t) (buf[j - j0] % pp);
+                }
+            }
+            #pragma omp parallel for schedule(static)
+            for (int64_t i = rank0 + nb; i < nrest; i++)
+                for (int64_t t_ = 0; t_ < nb; t_++) S[i][cb[t_]] = Mm[(size_t) i * (size_t) B + t_];
+            rank = rank0 + nb;
+            if (rank / 1000 != rank0 / 1000) {
+                printf("LU32 column %ld of %ld time %.0f\n", (long) rank, (long) r2_, now() - tl);
+                fflush(stdout);
+            }
+        }
+    }
+    free(Mm); free(colv); free(wk); free(cb);
+    return rank == r2_ ? r2_ : -1 - k;
+}
+
 int main(int argc, char **argv)
 {
     int probe = argc == 6 && !strcmp(argv[4], "probe");
@@ -383,7 +487,7 @@ int main(int argc, char **argv)
     printf("READ N=%ld r=%ld r1=%ld r2=%ld p=%ld nnz=%ld time %.0f\n", (long) N, (long) r, (long) r1, (long) r2, (long) p, (long) nnz, now() - t0); fflush(stdout);
     /* 1. Schur complement */
     int64_t w2 = r2 > 0 ? r2 : 1;
-    int s32 = probe && getenv("ABCD_S32") && atol(getenv("ABCD_S32")) > 0;         /* probe on 32-bit storage */
+    int s32 = getenv("ABCD_S32") && atol(getenv("ABCD_S32")) > 0;         /* M123: 32-bit storage, probe AND solve */
     uint64_t *Sdata = calloc(s32 ? 1 : (size_t) nrest * (size_t) w2, 8);
     uint64_t **S = malloc((nrest + 1) * sizeof(uint64_t *));
     uint32_t *Sdata32 = s32 ? calloc((size_t) nrest * (size_t) w2, 4) : NULL;
@@ -471,7 +575,11 @@ int main(int argc, char **argv)
         return 0;
     }
     /* 2. LU of S in place: afterwards row k (k < r2) holds the multipliers L[k][j] (j < k) and U[k][j] (j >= k) */
-    if (blk > 1) {
+    if (s32) {                                       /* M123: the LU on 32-bit storage; the rows stay 32-bit */
+        int64_t rk = eliminate32lu(S32, P, nrest, r2, blk > 1 ? blk : 64, tl);
+        if (rk < 0) { printf("FAIL rank (column %ld of the dense block)\n", (long) (-1 - rk)); return 3; }
+        for (int64_t q = 0; q < nrest; q++) S[q] = (uint64_t *) S32[q];
+    } else if (blk > 1) {
         int64_t rk = eliminate(S, P, nrest, r2, 0, NULL, blk, tl);
         if (rk < 0) { printf("FAIL rank (column %ld of the dense block)\n", (long) (-1 - rk)); return 3; }
     } else for (int64_t k = 0; k < r2; k++) {
@@ -504,16 +612,18 @@ int main(int argc, char **argv)
     }
     printf("LU rank=%ld time %.0f\n", (long) r2, now() - t0); fflush(stdout);
     uint64_t *invd = malloc((r2 + 1) * 8);
-    for (int64_t i = 0; i < r2; i++) invd[i] = modinv(S[i][i]);
+    for (int64_t i = 0; i < r2; i++) invd[i] = modinv(s32 ? (uint64_t) S32[i][i] : S[i][i]);
     /* pack the r2 pivot rows to 32 bits in place (all their entries are reduced): half the memory traffic per sweep;
        the freed halves and the rows that are not pivot rows go back to the system */
+    if (!s32) {
     #pragma omp parallel for schedule(static)
     for (int64_t i = 0; i < r2; i++) {
         uint64_t *src = S[i];
         uint32_t *dst = (uint32_t *) S[i];
         for (int64_t j = 0; j < r2; j++) dst[j] = (uint32_t) (src[j] % pp);
     }
-    {
+    }
+    if (!s32) {
         uintptr_t page = (uintptr_t) sysconf(_SC_PAGESIZE);
         for (int64_t i = 0; i < nrest; i++) {
             uintptr_t lo = (uintptr_t) S[i] + (i < r2 ? (uintptr_t) r2 * 4 : 0), hi = (uintptr_t) S[i] + (uintptr_t) w2 * 8;

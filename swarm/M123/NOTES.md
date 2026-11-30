@@ -86,6 +86,11 @@ STATUS 04:25 | now: exact rays queue ((3,-7,2), (1,1,1), (1,-2,3/2), (1,1,3/4));
     dixon_abcd.c takes < 2^78. `lane/dixon_wide.c` (a copy with two-limb entries and a 256-bit residual) handles
     < 2^127; tested on the point (3,-7,2) (item 10). affcert.py picks it automatically; its probe now feeds residues.
 
+13. **Solver improvements** (tested on the point certificate, identical DEN): dixon_wide.c reads a wide right-hand
+    side (guard-product targets above 2^63) and has a 32-bit LU in the solve mode (ABCD_S32=1; affcert --s32 now
+    uses it): half the dense memory. Still beyond the workstation for lines: the digit bookkeeping (r x steps x 31
+    bits, about 2 GB for the s-line) and the exact check need several GB; lines stay on the cluster.
+
 ## Tools (lane/)
 - `grading.py` (the hidden grading), `curve_matrix.py` (degree-18 matrix along a curve (P + tQ, E(t)), with .deg),
   `pointrank.c`, `graded_capped.c` (graded capped certificate mod p, LU in place, solution checked on all equations),
