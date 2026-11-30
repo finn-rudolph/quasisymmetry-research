@@ -1,4 +1,4 @@
-Last updated 2026-11-29 20:25 by M120 (Claude Fable 5.2)
+Last updated 2026-11-29 20:58 by M120 (Claude Fable 5.2)
 
 **The lane ends on 29 Nov at 23:30 (or at the orchestrator's "wrap up") and is not resumed.** Cluster jobs of the
 lane are still running or queued then: the section "Pending cluster jobs" says how to read each of them without
@@ -60,8 +60,14 @@ recursion behind them is M112's).
      UNIVPURE8 found `dimension 0` at universal degree 17 (stage 19), as this predicts.
    - Universal slices r2 = 3 kappa^2: nothing up to degree 17 at stage 17 (on b = g they collapse at 16), nothing
      up to 18 at stage 15.
-   - The universal degree D at stage 17 is NOT known. It is decided by the cluster jobs below; the first of
-     them that ends with `CERTIFICATE OK` proves part (b) (`PROOF_B.md`).
+   - **Universal ideal, stage 17, degree 18: no form** (cluster job LUCERT18, 20:52: `K_D = 0 at degree 18`, both
+     parities; dim I_18 = 88909 (parity 0) and 89076 (parity 1) of 181548 and 181442 monomials; the probe took
+     1000 s per parity on 32 cores). So the universal degree at stage 17 is at least 19 (mod p).
+   - A small model shows the same gap: with t_{2,1} = t_{3,1} = 0 added (stage 15), the lines b = 0 and b = g
+     have forms at degree 15 (9 and 7 of them; all of s^3 times forms of degree 11 at degree 16 on b = g), but the
+     universal ideal of the model has none at degrees 15 and 16 (`luprobe.py univ D --zero t2j1,t3j1`).
+   - The universal degree D at stage 17 is still NOT known beyond D >= 19. It is decided by the cluster jobs
+     below; the first of them that ends with `CERTIFICATE OK` proves part (b) (`PROOF_B.md`).
    - Any single rational line through the origin is a workstation job at stage 17 (`lane/linechain.sh NAME EXPR`,
      45 min, 6 GB): done exactly for b = g only (item 1b).
 5. **Part (c): partly.** `lane/exporter2.py`, a second implementation of the selected equations in python-flint,
@@ -105,6 +111,14 @@ recursion behind them is M112's).
      unit ideal on the line (1,1,1) in 1.3 s and 0.1 GB (p = 65521): the 29 equations have no zero with s != 0 there
      (mod p). So (i) holds on the line and F4 sees it with tiny matrices, while the pure degree is 19 or more: the
      degree drops (divisions by kappa) do all the work.
+   - **Stage 17, degree 19 (cluster job ILINE7, 20:35, mod p): kappa^a s^(19-a) lies in the ideal on the line
+     (1,1,1) for a = 1, 3, .., 13** (parity 0: K_19 of dimension 7; dim I_19 = 64906). Stage 15: nothing at 19
+     (ILINE6). So one more stage lowers the pure degree for (i) as it did for (ii-a), and (i) on this line is a
+     pure statement of degree 19 at stage 17; its exact certificate (target kappa s^18) was being lifted when this
+     was written: the end of ILINE7 decides (table below).
+   - `lane/exporter2.py --afree` (the second implementation with a kept; only U_1 changes) reproduces all 29
+     equations of `raw_i_m6.json` with the unknowns of level > 6 set to 0 (`--low`; 56 s). With every unknown kept
+     it needs more than 3 GB (not finished here). The stage-17 system on the line has one exporter.
    - Cluster jobs ILINE6, ILINE7 (requested 20:15) try degrees 19-21 (stage 15) and 18-20 (stage 17) on the line
      (1,1,1) and build the certificate if a form appears: see "Pending cluster jobs".
    - The universal problem for (i) (kappa, a, b, g free; 24 variables at stage 15) has dense blocks of 86 GB at
@@ -159,17 +173,17 @@ of the 47 stage-17 equations (`lane/raw_m7.json`).
 
 | request (job) | what it is | how to read its end |
 | --- | --- | --- |
-| **LUCERT18** (31008770, submitted 20:08) | `lucert_auto.py univ 18`: probe by elimination (both parities; dense block 55.6 GB), then certificate and check if K_18 has a monomial | **`CERTIFICATE OK: .. (k^A*b^I*g^C*r2) .. line univ .. degree [18]` = part (b) PROVED** (exact; `PROOF_B.md` says what follows and what a referee checks). `RESULT: K_D = 0 at degree 18 (.. parities probed: 2 of 2)` = no universal form at 18 (mod p): look at LUCERT19. `RESULT: K_D has dimension N .. but no monomial` = see "If a probe finds forms but no monomial" below. Anything else (kill, `FAIL`, status of luprobe) = not a result |
-| **LUCERT19** (31008777) | the same at degree 19 (parity 1 first; dense block 159.4 GB) | the same lines with degree [19]. Cancel it when LUCERT18 ends with `CERTIFICATE OK` |
-| **LUCERT20B** (requested 20:30; 760 GB; replaces LUCERT20) | the same at degree 20 (dense block 444.4 GB) with the blocked elimination (`dixon_abcd.c` of 20:25, 4-5 h per elimination by my estimate; probe, LU and about 15 h of lifting should fit 48 h) | the same lines with degree [20]. If it is killed by the time limit after `RESULT parity ..` lines: those lines stand (mod p), and the certificate alone is the `maccert.py .. --cols ..` command printed in its log (48 h, 380 GB). Cancel it when LUCERT18 or LUCERT19 ends with `CERTIFICATE OK` |
-| LUCERT20 (31008779; 760 GB), to be cancelled when LUCERT20B starts | the same with the code of 20:06 (one pass over the block per pivot: probably more than 48 h) | as LUCERT20B, if it ends |
+| LUCERT18 (31008770), probe FINISHED 20:52 | `lucert_auto.py univ 18`: probe by elimination, both parities | **`RESULT: K_D = 0 at degree 18 (mod 2147483647; parities probed: 2 of 2)`**: no universal form at degree 18 at stage 17 (mod p). dim I_18 = 88909 / 89076 (parity 0 / 1): UNIVPURE7's degree-18 lines must show the same two numbers |
+| **LUCERT19** (31008777), running (at 20:35: pivot 20000 of the parity-1 probe after 697 s) | the same at degree 19 (parity 1 first; dense block 159.4 GB) | the same lines with degree [19]. Cancel it when LUCERT18 ends with `CERTIFICATE OK` |
+| **LUCERT20B** (31010842, submitted 20:32; 760 GB; replaces LUCERT20) | the same at degree 20 (dense block 444.4 GB) with the blocked elimination (`dixon_abcd.c` of 20:25, 4-5 h per elimination by my estimate; probe, LU and about 15 h of lifting should fit 48 h) | the same lines with degree [20]. If it is killed by the time limit after `RESULT parity ..` lines: those lines stand (mod p), and the certificate alone is the `maccert.py .. --cols ..` command printed in its log (48 h, 380 GB). Cancel it when LUCERT18 or LUCERT19 ends with `CERTIFICATE OK` |
+| LUCERT20 (31008779) | CANCELLED 20:32 (preempted after 7 min; replaced by LUCERT20B) | no result |
 | UNIVPURE7 (30972319), running | the same question as LUCERT18/19 through Singular: K_18, K_19 | `K_D: dimension N`, `monomials mu with mu * r2 in the ideal: ..`, `parity p: .. dim I_D = ..` per degree. Its dim I_D must equal the `dim I_D` of the LUCERT job of that degree (two independent computations of a rank mod p); a difference means one of the two programs is wrong |
 | **UNIVCERT7** (30978786, after UNIVPURE7) | certificate for the monomial UNIVPURE7 finds (degree 18, else 19) | `CERTIFICATE OK` = part (b) proved, as for LUCERT18. `RESULT: no monomial target in the probe logs` = nothing new |
 | UNIVPURE7B (30979417), running | K_20 through Singular (may not end in 48 h) | as UNIVPURE7; redundant once LUCERT20 has printed its `RESULT` lines |
 | **UNIVCERT7B** (30980546, after UNIVPURE7B; 760 GB) | certificate at degree 20 | `CERTIFICATE OK` = part (b) proved |
 | UNIVPURE8 (30978787), running | stage-19 system (72 equations): line b = g done (nothing at 16, 17; the 14 forms at 18); universal 17 done (`dimension 0`); universal 18 running since 17:49 | `K_D: dimension N > 0` at universal degree 18 while LUCERT18 says K_18 = 0: stage 19 has a universal form where stage 17 has none; the job to run is then `lucert_auto.py univ 18 OUT --raw <raw_m8.json of that job>` (the system is in its output directory). `dimension 0`: nothing new |
-| ILINE6 (31009628, submitted 20:20) | part (i), stage 15, line (a, b, g) = s (1,1,1) [(s0, h0, g0) = (-s/2, -s, 2s); M112's point is s = 1]: `lucert_auto.py 1:1:1 D .. --mult 1` for D = 19, 20, 21 | `CERTIFICATE OK: .. DEN * (k^X*s^Y) = .. line 1:1:1 .. degree [D]` = EXACT: s^Y lies in the ideal of the 29 equations with a kept, so J_15(-s, 2s, -s/2) is empty for every s != 0: part (i) on that line (one exporter; relative to M112's equations with a). `RESULT: K_D = 0 at degree D` for all three degrees: the pure degree on the line is above 21; (i) is then not a pure-degree statement of moderate size ("Part (i)" in "Ideas") |
-| ILINE7 (31009630) | the same line at stage 17 (`lane/raw_i_m7_L111.json`, line written `0:1`), D = 18, 19, 20 | as ILINE6 with J_17 |
+| ILINE6 (31009628), running; at 20:35: D = 19: `K_D = 0`, D = 20 running | part (i), stage 15, line (a, b, g) = s (1,1,1) [(s0, h0, g0) = (-s/2, -s, 2s); M112's point is s = 1]: `lucert_auto.py 1:1:1 D .. --mult 1` for D = 19, 20, 21 | `CERTIFICATE OK: .. DEN * (k^X*s^Y) = .. line 1:1:1 .. degree [D]` = EXACT: s^Y lies in the ideal of the 29 equations with a kept, so J_15(-s, 2s, -s/2) is empty for every s != 0: part (i) on that line (one exporter; relative to M112's equations with a). `RESULT: K_D = 0 at degree D` for all three degrees: the pure degree on the line is above 21; (i) is then not a pure-degree statement of moderate size ("Part (i)" in "Ideas") |
+| **ILINE7** (31009630), running | the same line at stage 17 (`lane/raw_i_m7_L111.json`, line written `0:1`), D = 18, 19, 20. At 20:35: D = 18: `K_D = 0`; **D = 19, parity 0: K_D of dimension 7: kappa s^18, kappa^3 s^16, .., kappa^13 s^6 lie in the ideal (mod p)**; the certificate for kappa s^18 was in its lifting phase (rank 32949 dense) | as ILINE6 with J_17: `CERTIFICATE OK: .. DEN * (k^1*s^18) = .. line 0:1 .. degree [19]` = EXACT: part (i) at stage 17 on the whole line (s0, h0, g0) = (-s/2, -s, 2s), s != 0 |
 
 Finished: EXPORTER2 (30980545; `47 of 47 .. (ALL)`: item 5), LINEPURE (30965684; item 4). Cancelled: H0CERT (30963876;
 item 1 was computed on the workstation), UNIVPURE (30964529) and UNIVPURE2 (30968180) (stage-15 universal probes,

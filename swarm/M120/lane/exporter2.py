@@ -15,7 +15,9 @@ M = 7).  It is written from the formulas of PROOF.md, not from verify.py's Singu
 
 Output: the equations grouped by d, each list sorted by (k, j, l), compared as polynomials with the reference file.
 
-Usage: swarm/sw run M120 swarm/M120/lane/exporter2.py M [REFERENCE.json] [--low]
+`--afree` keeps a (the systems of part (i), e.g. lane/raw_i_m6.json): only U_1 changes, U_{1,z} = (a - c) x.
+
+Usage: swarm/sw run M120 swarm/M120/lane/exporter2.py M [REFERENCE.json] [--low] [--afree]
 """
 import json
 import sys
@@ -30,7 +32,8 @@ ref_path = Path(sys.argv[2]) if len(sys.argv) > 2 and not sys.argv[2].startswith
 LOW = "--low" in sys.argv          # set the unknowns of level > M to 0 (less memory; then the comparison only shows
                                    # that the selected coefficients AT these zeros are the reference polynomials)
 last = 2 * M
-names = ["x", "y", "z", "b", "g"]
+AFREE = "--afree" in sys.argv      # keep a = -2 s0 as a variable: U_1 = (y + c z, -x, (a - c) x)   [(2) of PROOF.md]
+names = ["x", "y", "z", "b", "g"] + (["a"] if AFREE else [])
 for k in range(2, (M + 1) if LOW else last):
     names += [f"b{k}", f"r{k}", f"i{k}"] + [f"t{k}j{l}" for l in range(1, k + 1, 2)]
 ctx = flint.fmpq_mpoly_ctx.get(tuple(names), "degrevlex")
@@ -101,7 +104,7 @@ def substitute(f, var, repl):
 n = 2 * M + 2
 c = gen["b"] + gen["g"]
 B = {1: [y + gen["b"] * z, x, gen["b"] * x]}
-U = {1: [y + c * z, -x, -c * x]}
+U = {1: [y + c * z, -x, ((gen["a"] - c) if AFREE else -c) * x]}
 
 
 def stage(k):
