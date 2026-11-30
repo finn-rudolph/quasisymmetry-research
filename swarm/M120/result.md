@@ -1,370 +1,383 @@
-Last updated 2026-11-29 21:55 by M120 (Claude Fable 5.2)
+Last updated 2026-11-29 22:10 by M120 (Claude Fable 5.2)
 
-**The lane ends on 29 Nov at 23:30 (or at the orchestrator's "wrap up") and is not resumed.** Cluster jobs of the
-lane are still running or queued then: the section "Pending cluster jobs" says how to read each of them without
-the lane. `PROOF_B.md` is a conditional write-up for the case that one of them ends with `CERTIFICATE OK`.
+# M120 result: the first target of (ii-a) at finite stages, and first exact line results on (i)
 
-# M120 result (part (a) exact; part (b): exact on two lines and, on the whole plane, for the jets with all t_k1 = 0; in general open: the universal degree is at least 19, probably 21, and cluster jobs decide; part (c) partly; part (i): exact on one line of the plane h0 = 0 at stage 17; two more line certificates pending)
+The lane ended on 29 Nov 2026 at 22:10 and is not resumed. Three agents worked on it (07:20-10:05, 10:08-15:10,
+19:35-22:10). Ten cluster jobs of the lane were still running or queued at the end: Section 6 says how to read
+each of them without the lane.
 
-Notation: the 29 selected stage-15 equations of `swarm/M112/astra/PROOF.md` Sec. 2 at a = 0 (s0 = 0), in b = -h0,
-g = g0/2 and the 19 unknowns r_k, i_k (k = 2..6), b_k (k = 2..5), t_k = t_{k,1} (k = 2..6); file
-`lane/raw29.json` (the exporter's output, sha256 48762baa..). I^h = the ideal of their homogenisations with an
-extra variable kappa (weights: kappa, b, g: 1; x_k: k), on the line b = 0 with s = g. Every statement "T lies in
-I^h" is, at kappa = 1, a polynomial identity in the original ring; the grading is only the way the identity was
-found. All results are relative to the exporter's equations (two implementations agree on them: item 5; the
-recursion behind them is M112's).
+In one paragraph. Part (a) of the brief (h0 = 0) is proved exactly. Part (b) (all h0) is proved exactly on two
+lines and, on the whole (h0, g0)-plane with no exceptional set, for the jets whose plane data t_{k,1} vanish; in
+general it is open. The route to it is one polynomial identity ("universal certificate"); mod p it does not exist
+at degree 18, two models predict degree 21, and a probe at degree 21 with a certificate job behind it is running.
+Part (c) (a second exporter) is done from M112's recursion on, not from the statement's definitions. Part (i),
+which the user added in the evening, is proved exactly on two lines of the plane h0 = 0 at stage 17.
 
-## Results
+## 0. How to read this file
 
-1. **Part (a), h0 = 0: exact.** For every g0 != 0 (complex too) every chi in J_15(0, g0, 0) has nr2 = 0; no
-   exceptional set. Proof and how to check it: `PROOF_A.md`.
-   - The identity: DEN * kappa^11 s^5 r2 = sum of 25388 terms NUM_i m_i F_{j_i} over Z (weighted degree 18, DEN of
-     27480 bits); at kappa = 1: g^5 r2 lies in the ideal of the 29 equations at b = 0.
-   - Certificate: `scratch/lane/h0/h0_k11s5r2.cert` (176 MB, not in git), sha256
-     aae06976cd2c694ca97af53db60d28ab9cea59fb58378324ca1d8122c377b399; log `lane/h0cert_local.txt`; rebuilt in 17 min by
-     `swarm/sw run M120 swarm/M120/lane/maccert.py 0:1 18 "k^11*s^5*r2" OUT --lm LMFILE --threads 8 --solver abcd`.
-   - Checked in exact integer arithmetic by `lane/maccert.py` and by the independent `lane/certcheck.py` (standard
-     library, own polynomial code; tampered files fail).
-   - Evidence level: exact (a certificate checked by two programs of this lane; no referee yet); one exporter.
-   - Degree 18 is minimal mod p (`scratch/lane/univ_probe_line0_17.txt`); the degree-18 forms phi(kappa, s) with
-     phi r2 in the ideal are spanned by kappa^a s^c, (a, c) = (3,13), (5,11), (7,9), (9,7), (11,5).
-1b. **A generic line, exact at stage 17: g0 = -2 h0.** For every h0 != 0 every chi in J_17(h0, -2 h0, 0) has
-   nr2 = 0. kappa^13 s^3 r2 lies in the ideal of the 47 selected stage-17 equations (`lane/raw_m7.json`: the
-   exporter with cutoff M = 7; its first 29 are raw29.json) on the line b = g, weighted degree 18; 27649 terms, DEN
-   of 45909 bits; certificate `scratch/lane/line1/m7_bg_k13s3r2.cert` (319 MB, sha256 fc2e6b09..), log and
-   checker line `lane/line_bg_m7_cert.txt`; rebuilt in 18 min (command in `NOTES.md`, exact result 0b).
-   Exact (two checkers), relative to the exporter at M = 7. With the 29 stage-15 equations this line has nothing
-   at degree 18: **the stage-17 system is the one to use off h0 = 0.**
-1c. **A second line, exact at stage 17: g0 = 8 h0 (b = -g/4).** For every h0 != 0 every chi in J_17(h0, 8 h0, 0)
-   has nr2 = 0: kappa^13 s^3 r2 lies in the ideal of the 47 stage-17 equations on the line b = -g/4 (degree 18;
-   27507 terms, DEN of 48328 bits). Certificate `scratch/lane/line2/m7_b-g4_k13s3r2.cert` (not in git), sha256
-   c237dd595a9f32626defc5919a22f269e86026033cd7b0cf94f719fa50ec0be6; system `scratch/lane/line2/raw_m7_b-g4.json`
-   (the exporter with b = -g/4; sha256 d074541e..); logs `scratch/lane/line2/cert.log`, `check.log`
-   (`CERTIFICATE OK`); rebuilt in 33 min by the last two commands of `scratch/lane/line2/run.sh`. Exact, two
-   checkers, relative to the exporter at M = 7. Both lines 1b and 1c lie in D_ell,0 = {g0 (g0 - 4 h0) > 0}.
-1d. **The whole plane, exact, for the jets with t_{2,1} = t_{3,1} = .. = t_{6,1} = 0 (stage 15).** For every real
-   or complex (h0, g0) with g0 != 0, every chi in J_15(h0, g0, 0) whose plane data t_{k,1}, k = 2..6, vanish has
-   nr2 = 0; no exceptional set. kappa^2 g^13 r2 lies in the universal ideal (kappa, b, g free) of the 29 stage-15
-   equations with t_2 = .. = t_6 = 0, weighted degree 17: 15893 terms, DEN of 19079 bits.
-   Certificate `scratch/lane/lu/m2_cert/cert_D17_k_2_g_13_r2.cert` (77 MB, not in git), sha256
-   dd8e66052f4f86791aa72bfede80b3e023971b543cbdcfebe372b2c20435fd78; log with the checker's line:
-   `lane/model_allt0_univ_cert.txt`. Rebuilt in 3 min (5 GB, no Singular):
-   `SW_MEM_GB=5 swarm/sw run M120 swarm/M120/lane/lucert_auto.py univ 17 OUT --raw swarm/M120/lane/raw29.json --zero t2j1,t3j1,t4j1,t5j1,t6j1 --threads 6 --batch 300`
-   (probe by elimination, target, certificate, `certcheck.py`). Exact, two checkers, relative to the exporter.
-   This is the universal certificate of part (b) for a sub-family of jets: the proof of concept of the route
-   (and of `luprobe.py`, `maccert.py --cols`, `lucert_auto.py`), not a step of the theorem.
-2. **Exact: h0 = 0, jets with t_{2,1} = t_{3,1} = 0 have nr2 = 0 (every g0 != 0).** kappa^10 s^3 r2 lies in
-   I^h + (t2, t3), degree 15.
-   - Certificate in git: `lane/cert_leafA_15.txt` (2277 terms, 2559-bit denominator); check:
-     `python3 swarm/M120/lane/certcheck.py swarm/M120/lane/cert_leafA_15.txt` (0.3 s, standard library).
-   - Second engine: truncated Groebner basis over Q with an exact Buchberger check in Singular
-     (`lane/exact_chain.py 0:1 15 DIR --sat k,s,r2 --extra t2j1,t3j1 --targets "k^10*s^3*r2,k^9*s^4*r2"`, 35 min;
-     `scratch/lane/leafA/summary.txt`).
-   - Evidence level: exact (certificate checked by two programs; internally checked, no referee yet).
-3. **Exact (an instance): on h0 = 0 no jet has nr2 = 3, for any g0 (also g0 = 0).** kappa^15 lies in
-   I^h + (r2 - 3 kappa^2), degree 15; certificate of 6212 terms (10 MB, `scratch/lane/cert/slice3_15.txt`, sha256
-   cf8cecad73f7629bd68a27849065be9ab99ed4189e42c8746e36591fdd40bbfd; regenerate:
-   `swarm/sw run M120 swarm/M120/lane/maccert.py 0:1 15 "k^15" OUT --extra "r2-3*k^2"`, 5 min, SW_MEM_GB=5).
-4. **Part (b): open; the route is a universal stage-17 certificate.** Mod p (CLAIM, one prime each, p = 2^31 - 1):
-   - Lines through the origin of the (h0, g0)-plane, 47 equations (stage 17): the forms phi(kappa, s) with phi r2 in
-     the degree-18 piece are s^3 times all forms of degree 13 on b = g and on b = -g/4 (14 monomials), and
-     kappa^2 s^3 times all forms of degree 11 on b = 0; nothing at degrees 16, 17 (b = g, b = 0).
-     29 equations (stage 15): nothing at 18 on b = g; at degrees 19, 20, 21 on b = g and b = -g/4: s^4 times all
-     forms of degree D - 6 (cluster job LINEPURE). 72 equations (stage 19, cutoff M = 8) on b = g: nothing at 16,
-     17, the same 14 forms at 18 (cluster job UNIVPURE8): one more stage does not lower the line degree again.
-   - Consequence for the universal ideal (kappa, b, g free), if the tested lines are generic: a universal form
-     restricts to every line, so there is none below degree 18 at stages 17 and 19 and none below 19 at stage 15,
-     and every universal form phi lies in (b, g)^3 (order 3 at b = g = 0). Best case: kappa^13 g^3 r2 at degree 18.
-     UNIVPURE8 found `dimension 0` at universal degree 17 (stage 19), as this predicts.
-   - Universal slices r2 = 3 kappa^2: nothing up to degree 17 at stage 17 (on b = g they collapse at 16), nothing
-     up to 18 at stage 15.
-   - Universal ideal, stage 17, degree 19, z-parity 1 (the parity of kappa^a g^3 r2): no form (LUCERT19, 21:38;
-     dim I_19 = 154635 of 290737 monomials); parity 0 was still running.
-   - **Universal ideal, stage 17, degree 18: no form** (cluster job LUCERT18, 20:52: `K_D = 0 at degree 18`, both
-     parities; dim I_18 = 88909 (parity 0) and 89076 (parity 1) of 181548 and 181442 monomials; the probe took
-     1000 s per parity on 32 cores). So the universal degree at stage 17 is at least 19 (mod p).
-   - **Models show a gap of about 3 between the line degree and the universal degree** (workstation,
-     `luprobe.py .. --zero ..`; a model = the ideal plus some unknowns, so its K_D contains the real K_D):
-     all t_{k,1} = 0, stage 15 and stage 17 alike: lines b = 0, b = g: first forms at degree 14 (s^2 times forms
-     of degree 10 on b = g); universal: nothing at 14, 15, 16; at 17: 121 (123) of the 136 forms, among them
-     kappa^12 g^3, kappa^12 b g^2, kappa^12 b^2 g and kappa^2 g^13.
-     t_{2,1} = t_{3,1} = 0: lines: first forms at 15 (stage 15 and 17; s^3 times forms on b = g); universal:
-     nothing at 15, 16, 17; at 18: 136 of the 153 forms, 116 monomials, among them kappa^2 g^14 (cluster jobs
-     MODELA, stage 17, and MODELB, stage 15; 21:13; 5 min each).
-     Both models: universal degree = line degree + 3. If the real system (lines: 18) follows them, its universal
-     degree is 21, not 19 or 20: LUCERT19 and LUCERT20B would say `K_D = 0`, and LUPROBE21B decides.
-   - The line g = kappa (g0 = 2, all h0; not through the origin; `--line aff:g=1`): no form phi(kappa, b) up to
-     degree 17 (luprobe 14-16, Singular 17; degree 18 was stopped unfinished after 66 min of Singular). So lines
-     that avoid b = g = 0 are not cheaper.
-   - The universal degree D at stage 17 is still NOT known beyond D >= 19. Degrees 19 and 20 are decided by
-     LUCERT19 and LUCERT20B (a `CERTIFICATE OK` there proves part (b): `PROOF_B.md`); degree 21 by LUPROBE21B
-     (probe, mod p; running since 21:28) and, if that finds a target, CERT21B (the exact certificate; one or two
-     runs of 48 h).
-   - Any single rational line through the origin is a workstation job at stage 17 (`lane/linechain.sh NAME EXPR`,
-     45 min, 6 GB): done exactly for b = g and b = -g/4 (items 1b, 1c).
-   - On b = g at stage 17 the line ideal has no element that is linear in the unknowns (coefficients forms in
-     kappa, s) up to degree 17 (`luprobe.py 1:1 D --raw lane/raw_m7.json --mult linear`): no other linear target
-     (t_{2,1}, ..) is cheaper than r2, so a chain through other targets does not start below degree 18 either.
-5. **Part (c): partly.** `lane/exporter2.py`, a second implementation of the selected equations in python-flint,
-   written from the formulas of M112's PROOF.md Sec. 1-2 (not from verify.py's Singular program), gives exactly
-   the 29 polynomials of raw29.json (M = 6, every unknown kept, 32 s) and the 47 of raw_m7.json (M = 7, with the
-   unknowns of level > 7 set to 0 on the workstation; with every unknown kept on the cluster: EXPORTER2, 392 s,
-   `47 of 47 .. (ALL)`, `rounds/R13/cluster_out/M120_EXPORTER2/`). So the systems the
-   certificates use have two independent programs from the recursion on (exact comparison of polynomials). Not
-   done: a derivation from the statement's definitions (T and D directly); the recursion (2)-(5) is M112's,
-   reviewed there.
+**The problem** (`BRIEF.md`; `statements/AX.md`, part (ii-a), first target): for every real (h0, g0) with g0 != 0
+there is a stage L with nr2 = 0 on every jet of J_L(h0, g0, 0). Wanted: (a) h0 = 0; (b) every h0, with every
+exceptional set explicit; (c) a second exporter of the equations. Part (i): J_L(h0, g0, s0) is empty for s0 != 0.
 
-6. **Tools for the universal problem without a Groebner basis (new, 29 Nov 20:00).** Singular's truncated basis
-   mod p was the bottleneck (no universal run at degree >= 18 ended within 6 h). `lane/luprobe.py` builds the
-   Macaulay matrix of all products m F_j of one degree and z-parity, puts the target columns last, takes out the
-   triangular block and eliminates the dense rest mod p with column skipping (`lane/dixon_abcd.c`, probe mode). It
-   prints dim I_D and K_D and writes the pivot columns; `lane/maccert.py --cols` builds the certificate from them;
-   `lane/lucert_auto.py` chains probe, choice of the target, certificate and `certcheck.py`.
-   Tests: dim I_D equal to Singular's on (i) lines at degrees 14, 16, 17 (2 s, 15 s, 67 s for both parities;
-   Singular 82 s at 16, 334 s at 17); K_D equal to Singular's on a small universal case (38 forms at degree 10);
-   `CERTIFICATE OK` through the whole chain on that case and on the line b = 0 with t2 = t3 = 0 at degree 15.
-   At full size: item 1d (an exact universal certificate, 3 min) and LUCERT18 (the real universal ideal at
-   degree 18: 1000 s per parity on 32 cores, where Singular had not finished in 7 h).
-   `dixon_abcd.c` (20:25) eliminates in blocks of 64 pivots with delayed updates, tile by tile (`eliminate`), for
-   the probe and for the LU of the certificate: the same pivots as the plain loop (same ranks, same K_D,
-   bit-identical certificates on three test chains; `ABCD_BLOCK=1` gives the plain loop); it reads the matrix once
-   per block instead of once per pivot, which matters when the block is hundreds of GB (LUCERT20B, LUPROBE21).
-   Later the same evening, for the degree-21 jobs: `ABCD_S32=1` stores the probe's dense block in 32 bits
-   (`eliminate32`; same rank, K_D and pivot columns as 64 bits on three cases); `maccert.py` checkpoints the lifting
-   every hour and the same command continues from the checkpoint (a run killed after 900 of 1500 steps and
-   restarted gave the bit-identical certificate); the digits of the solution are kept per batch and put together
-   lazily (before, r * S^2 big-integer work in Python: 0.3 ms per entry and group at 30000 steps);
-   `lucert_auto.py --probe-only` / `--reuse-probe` split probe and certificate into two jobs; `model_probe.sh`.
-   Evidence level of the probe: CLAIM (one prime); of a certificate it leads to: exact.
-7. **Part (i), probes with the same method (CLAIM, mod p; the exact result is item 8).** `lane/raw_i_m6.json` (sha256
-   ce2507bf..): the exporter at cutoff M = 6 with a = -2 s0 kept: 29 equations in a, b, g and 20 unknowns (b6 is
-   new). They are weighted-homogeneous with a of weight 1 and odd z-parity (exact: the assertions of
-   `maccert.line_generators`). `maccert.py`, `certcheck.py`, `univ_probe.py`, `luprobe.py` take lines
-   (a, b, g) = s (A, B1, B0), written `A:B1:B0`; the target of (i) is a monomial kappa^x s^y in the ideal
-   (`--mult 1`).
-   - Stage 15: on the lines (1,0,1), (1,1,1), (2,-1,3) no form phi(kappa, s) lies in the ideal up to degree 16;
-     none at 17 on (1,0,1) and (1,1,1) (Singular and luprobe agree: dim I_17 = 21054/21007 of 40431/40439
-     monomials per parity on (1,1,1)).
-   - Stage 17 on the line (1,1,1) (`scratch/lane/i/raw_i_m7_L111.json`, the exporter with a = g, b = g): nothing
-     up to degree 17 (luprobe; dim I_17 = 22711/22636 of 44957/44969).
-   - Stage 15, degree 18 (Singular, 15 min each): still nothing on (1,0,1) and on (1,1,1) (dim I_18 =
-     35727/35722 of 63628/63619 on (1,1,1)). So the pure degree of (i) on these lines is at least 19 at stage 15
-     and at least 18 at stage 17: HIGHER than for the first target of (ii-a), against my expectation.
-   - No element of the line ideal on (1,1,1) is linear in the unknowns (coefficients forms in kappa, s) up to
-     degree 17 (`luprobe.py --mult linear`); none of the form phi(kappa, s) r2 up to 16; with a homogeneous
-     Rabinowitsch variable (z s = kappa^2, `--extra "z*s-k^2" --newvars z`) nothing but the multiples of that
-     generator up to degree 14.
-   - msolve (weights by the substitution v -> v^w, Rabinowitsch target s, kappa = 1; `lane/ms_i.py`) gives the
-     unit ideal on the line (1,1,1) in 1.3 s and 0.1 GB (p = 65521): the 29 equations have no zero with s != 0 there
-     (mod p). So (i) holds on the line and F4 sees it with tiny matrices, while the pure degree is 19 or more: the
-     degree drops (divisions by kappa) do all the work.
-   - **Stage 17, degree 19 (cluster job ILINE7, 20:35, mod p): kappa^a s^(19-a) lies in the ideal on the line
-     (1,1,1) for a = 1, 3, .., 13** (parity 0: K_19 of dimension 7; dim I_19 = 64906). Stage 15: nothing at 19
-     (ILINE6). So one more stage lowers the pure degree for (i) as it did for (ii-a), and (i) on this line is a
-     pure statement of degree 19 at stage 17; its exact certificate (target kappa s^18) was being lifted when this
-     was written: the end of ILINE7 decides (table below).
-   - `lane/exporter2.py --afree` (the second implementation with a kept; only U_1 changes: U_{1,z} = (a - c) x)
-     reproduces all 29 equations of `raw_i_m6.json` with every unknown kept (70 s, 6 GB:
-     `SW_MEM_GB=6 swarm/sw run M120 swarm/M120/lane/exporter2.py 6 swarm/M120/lane/raw_i_m6.json --afree`:
-     `29 of 29 .. (ALL)`). So the stage-15 system of (i) has two implementations from M112's recursion on. The
-     stage-17 system on the line (`raw_i_m7_L111.json`) has ONE exporter: not compared.
-   - Cluster jobs ILINE6, ILINE7 (requested 20:15) try degrees 19-21 (stage 15) and 18-20 (stage 17) on the line
-     (1,1,1) and build the certificate if a form appears: see "Pending cluster jobs".
-   - The universal problem for (i) (kappa, a, b, g free; 24 variables at stage 15) has dense blocks of 86 GB at
-     degree 17 and 267 GB at degree 18 (`luprobe.py --sizes`), about 700 GB at 19: with a line degree of 19 or more
-     a universal pure certificate for (i) is out of reach of this method.
+**The equations.** `swarm/M112/astra/PROOF.md` Sec. 1-2 turns a jet into a common zero of "selected equations":
+polynomials in b = -h0, g = g0/2, a = -2 s0 and the unknowns r_k = nr_k, i_k = ni_k, b_k, t_k = t_{k,1}. Cutoff
+M = 6 is stage 15 (29 equations), M = 7 is stage 17 (47 equations), M = 8 is stage 19 (72 equations). The files:
 
-8. **Part (i), EXACT on a line of the plane h0 = 0, at stage 17 (cluster job ILINE7C, 21:46).** For every real or
-   complex s != 0: J_17(h0, g0, s0) is empty at (s0, h0, g0) = (s, 0, 2s). kappa^4 s^14 lies in the ideal of the 47
-   selected stage-17 equations with a = -2 s0 kept, on the line (a, b, g) = s (-2, 0, 1), weighted degree 18:
-   DEN * kappa^4 s^14 = sum of 26233 terms NUM_i m_i F_{j_i}, DEN of 34235 bits. At kappa = 1: g^14 lies in the
-   ideal, so the equations have no common zero with g != 0 on that line.
-   - System: `lane/raw_i_m7_Lm201.json` (sha256 beddb56da14394cab223d8c3c6f3f33266b6994fa37c03b976076398fd8e9494;
-     `sysgen7.py 7 a=-2*g b=0`: the exporter at cutoff M = 7 with a = -2 g and b = 0 set inside it). Its groups 2-6
-     (29 polynomials) equal `raw_i_m6.json` restricted to the line (checked here, polynomial by polynomial), and
-     `raw_i_m6.json` has two implementations (item 7); group 7 (18 polynomials) comes from the exporter alone.
-   - Certificate: on the cluster, `../out/M120/ILINE7C/D18/cert_D18_k_4_s_14.cert`, sha256
-     16a2326cde4e635b93ec07800ecdaed15ef38612e4ff8ffee8a9540a1f6b84e4 (the job's lines are in `INBOX.md`, 21:46).
-     Check: `python3 swarm/M120/lane/certcheck.py CERT swarm/M120/lane/raw_i_m7_Lm201.json`. Rebuild:
-     `python3 swarm/M120/lane/lucert_auto.py 0:1 18 OUT --raw swarm/M120/lane/raw_i_m7_Lm201.json --mult 1 --threads 32 --parity-order 0,1`
-     (25 min on 32 cores; the probe's dense block is 10 GB, so not on the workstation).
-   - Evidence level: exact (certificate checked by `maccert.py` and by `certcheck.py` in the job; no referee yet),
-     relative to the necessity of the selected equations with a kept (`swarm/M112/astra/PROOF.md` Sec. 1-2) and
-     to the exporter at M = 7. Write-up: `PROOF_A.md`, Theorem I.
-   - This is the first exact statement on (i) over h0 = 0 (M112 has two points with h0 != 0 and a Zariski-open
-     set that is not explicit). On this line the pure degree is 18; on the line of ILINE7 it is 19.
-
-## What this says about the structure (heuristic unless marked)
-
-- I^h lies in the ideal a of the symmetric family S = {r = i = t = 0} (exact: every monomial of every equation
-  contains a deviation). On b = 0 the saturation of I^h by kappa s is a itself (mod p): r2 times a monomial in
-  kappa, s lies in I^h, not only a power of r2. So over h0 = 0 the scheme of the 29 equations is the reduced
-  family S, for every g0 != 0.
-- The hyperplane kappa = 0 carries a large part of V(I^h) (the truncated basis of I^h + (kappa) has 26 elements up
-  to degree 13). Consequences: truncated Groebner computations need saturation steps (degree drops); no
-  "full column rank" statement, which would transfer from one prime to Q, is available; Hilbert-function arguments
-  with the free bound I^h in a never close.
-- The statement is nevertheless a PURE one at a moderate degree (18): one linear system with small integer entries.
-  Its solution is short (2600 bits at degree 15, 6200 bits on a slice), far below the Hadamard bound, so Dixon
-  lifting with early termination finds it quickly, and the proof is one exact multiplication.
-- b = 0 is special: slices collapse at degree 15 there and at 17 on b = g.
-- On a generic line through the origin of the (b, g)-plane the forms phi with phi r2 in the ideal are exactly the
-  multiples of s^3 (stage 17, degree 18; s^4 at stage 15, degree 19): the scheme of the equations has a component
-  over b = g = 0 on which r2 does not vanish, of order 3 (4) along every line. A universal certificate has to pay
-  for it with a form in (b, g)^3, and it needs extra degree as well: none exists at degree 18 (LUCERT18), and in
-  the models the universal degree is the line degree plus 3 (item 4). Why 3 is not understood; in the model with
-  all t = 0 the universal forms at degree 17 include kappa^2 g^13 r2, so the extra degree is not a power of
-  kappa, and the cofactors of its certificate use every power of b up to 13.
-- For part (i) the same picture one degree later: on the line of M112's point nothing at stage 15 up to degree 19,
-  and at stage 17 forms kappa^a s^(19-a) at degree 19 with s-order 6 (mod p).
-- Stage 17 lowers the line degree from 19 to 18; stage 19 does not lower it further (line b = g).
-
-## What failed, with scope
-
-- **Exact saturation chain (the first agent's method; `lane/exact_chain.py`).** Shown: every round can be verified
-  over Q (round 0 at D = 12: 255 elements, 1375 bits; rounds 0-1 at D = 11: 159 and 399 elements, 672 and 3534
-  bits). Failed: the coefficients of the reduced bases grow about five-fold per round (D = 12, round 1: 7414 bits,
-  killed at 5 GB in the lift; D = 11, round 2: killed at 3 GB). Four rounds at D = 13 are out of reach on the
-  workstation and probably on the cluster. Might still work: nothing I would spend time on, since the pure
-  statement replaces it on b = 0.
-- **Universal chain mod p at D = 13** (saturation by kappa, g, r2): stops without 1 (`scratch/lane/cm_univ_D13_kgr2.txt`).
-- **Low pure degree for the raw ideal**: nothing up to 17 for r2^n (n <= 6), r2 t2, r2 t3 and others
-  (`scratch/lane/pd_b0_I*.txt`); homogeneous Rabinowitsch z r2 = kappa^3: nothing up to 17; bihomogeneous blow-up
-  chart of S (`lane/blowbi.py`): no monomial up to 18; saturation at bound 9 or 10 followed by a pure step up to 15:
-  nothing (bound 11 then 15 works).
-- **Slices as a family.** For fixed c the slice r2 = c kappa^2 is a small exact problem, but as a family in c the
-  certificate has high degree in c (nothing with c-degree <= 5 at weighted degree 15, `lane/slice_probe.py`); an
-  explicit exceptional set in c would need the rank-drop locus of a 10^4 x 10^4 polynomial matrix. Not pursued.
-- **(sigma, beta) chart with i2..i6 eliminated** (`lane/chart_pure.py`): on beta = 0 the target appears at chart
-  degree 20, where the chart ring has 336218 monomials: larger than the raw problem (60217 per parity).
-
-## Pending cluster jobs: how to read each of them without the lane
-
-Commands and sizes: `cluster/README.md`. Logs: `rounds/R13/cluster_out/M120_<request>/`; `swarm/sw jobs M120`.
-All probes are mod p = 2147483647 (CLAIM level). A certificate is exact whatever led to it.
-Notation: K_D = the forms phi(kappa, b, g) of degree D - 2 with phi r2 in the degree-D piece of the universal ideal
-of the 47 stage-17 equations (`lane/raw_m7.json`).
-
-| request (job) | what it is | how to read its end |
+| file (in `lane/` unless a path is given) | content | sha256 |
 | --- | --- | --- |
-| LUCERT18 (31008770), probe FINISHED 20:52 | `lucert_auto.py univ 18`: probe by elimination, both parities | **`RESULT: K_D = 0 at degree 18 (mod 2147483647; parities probed: 2 of 2)`**: no universal form at degree 18 at stage 17 (mod p). dim I_18 = 88909 / 89076 (parity 0 / 1): UNIVPURE7's degree-18 lines must show the same two numbers |
-| **LUCERT19** (31008777), running. At 21:38: parity 1 done: `K_D: dimension 0`, dim I_19 = 154635 of 290737 monomials (4785 s); parity 0 running | `lucert_auto.py univ 19`: probe by elimination (parity 1 first; dense block 159.4 GB), then certificate and check if K_19 has a monomial | **`CERTIFICATE OK: .. (k^A*b^I*g^C*r2) .. line univ .. degree [19]` = part (b) PROVED** (exact; `PROOF_B.md` says what follows and what a referee checks). `RESULT: K_D = 0 at degree 19 (.. parities probed: 2 of 2)` = no universal form at 19 (mod p): look at LUCERT20B. `RESULT: K_D has dimension N .. but no monomial` = see "If a probe finds forms but no monomial" below. Anything else (kill, `FAIL`, status of luprobe) = not a result |
-| **LUCERT20B** (31010842, submitted 20:32; 760 GB; replaces LUCERT20) | the same at degree 20 (dense block 444.4 GB) with the blocked elimination (`dixon_abcd.c` of 20:25, 4-5 h per elimination by my estimate; probe, LU and about 15 h of lifting should fit 48 h) | the same endings as LUCERT19, with degree [20]. If it is killed by the time limit after `RESULT parity ..` lines: those lines stand (mod p), and the certificate alone is the `maccert.py .. --cols ..` command printed in its log (48 h, 380 GB). Cancel it when LUCERT18 or LUCERT19 ends with `CERTIFICATE OK` |
-| LUCERT20 (31008779) | CANCELLED 20:32 (preempted after 7 min; replaced by LUCERT20B) | no result |
-| UNIVPURE7 (30972319), running | the same question as LUCERT18/19 through Singular: K_18, K_19 | `K_D: dimension N`, `monomials mu with mu * r2 in the ideal: ..`, `parity p: .. dim I_D = ..` per degree. Its dim I_D must equal the `dim I_D` of the LUCERT job of that degree (two independent computations of a rank mod p); a difference means one of the two programs is wrong |
-| **UNIVCERT7** (30978786, after UNIVPURE7) | certificate for the monomial UNIVPURE7 finds (degree 18, else 19) | `CERTIFICATE OK` = part (b) proved, as for LUCERT18. `RESULT: no monomial target in the probe logs` = nothing new |
-| UNIVPURE7B (30979417), UNIVCERT7B (30980546) | CANCELLED 21:31 (the same question as LUCERT20B through Singular; memory) | no result |
-| UNIVPURE8 (30978787), running | stage-19 system (72 equations): line b = g done (nothing at 16, 17; the 14 forms at 18); universal 17 done (`dimension 0`); universal 18 running since 17:49 | `K_D: dimension N > 0` at universal degree 18 while LUCERT18 says K_18 = 0: stage 19 has a universal form where stage 17 has none; the job to run is then `lucert_auto.py univ 18 OUT --raw <raw_m8.json of that job>` (the system is in its output directory). `dimension 0`: nothing new |
-| ILINE6 (31009628), running; at 20:35: D = 19: `K_D = 0`, D = 20 running | part (i), stage 15, line (a, b, g) = s (1,1,1) [(s0, h0, g0) = (-s/2, -s, 2s); M112's point is s = 1]: `lucert_auto.py 1:1:1 D .. --mult 1` for D = 19, 20, 21 | `CERTIFICATE OK: .. DEN * (k^X*s^Y) = .. line 1:1:1 .. degree [D]` = EXACT: s^Y lies in the ideal of the 29 equations with a kept, so J_15(-s, 2s, -s/2) is empty for every s != 0: part (i) on that line (one exporter; relative to M112's equations with a). `RESULT: K_D = 0 at degree D` for all three degrees: the pure degree on the line is above 21; (i) is then not a pure-degree statement of moderate size ("Part (i)" in "Ideas") |
-| **ILINE7** (31009630), running | the same line at stage 17 (`lane/raw_i_m7_L111.json`, line written `0:1`), D = 18, 19, 20. At 20:35: D = 18: `K_D = 0`; **D = 19, parity 0: K_D of dimension 7: kappa s^18, kappa^3 s^16, .., kappa^13 s^6 lie in the ideal (mod p)**; the certificate for kappa s^18 was in its lifting phase (rank 32949 dense) | as ILINE6 with J_17: `CERTIFICATE OK: .. DEN * (k^1*s^18) = .. line 0:1 .. degree [19]` = EXACT: part (i) at stage 17 on the whole line (s0, h0, g0) = (-s/2, -s, 2s), s != 0 |
-| **ILINE7C** (31014238), `CERTIFICATE OK` at 21:46 | part (i) at stage 17 on the line (s0, h0, g0) = (s, 0, 2s) of the plane h0 = 0 (`lane/raw_i_m7_Lm201.json`) | **EXACT: kappa^4 s^14 lies in the ideal (degree 18; 34235-bit DEN, 26233 terms; sha256 16a2326c..): item 8** |
-| ILINE7B (31014237), running | the same on the line (s0, h0, g0) = (-s/2, 0, 2s) (`lane/raw_i_m7_L101.json`), D = 18, 19, 20 | `CERTIFICATE OK: .. DEN * (k^X*s^Y) = .. line 0:1 .. degree [D]` = EXACT: J_17(0, 2s, -s/2) is empty for every s != 0 (as item 8). `K_D = 0` at all three degrees: no pure statement up to 20 on that line |
-| MODELA (31013481), MODELB (31013482), FINISHED 21:13 | universal probes of the model with t_{2,1} = t_{3,1} = 0 at stage 17 and stage 15 | both: `MODEL: a form at degree 18`: K_17 = 0, K_18 of dimension 136 (66 + 70), target kappa^2 g^14 r2. The model's lines have forms at 15: gap 3. For the real ideal this only repeats K_17 = 0 |
-| **LUPROBE21B** (31014721; 700 GB), running since 21:28 | `ABCD_S32=1 lucert_auto.py univ 21 --probe-only`: the real universal stage-17 ideal at degree 21, dense block stored in 32 bits (598.5 GB per parity; about 10 h per parity by my estimate); parity 1 first | `K_D: dimension N ..; .. target chosen: k^A*b^I*g^C*r2 (degree 21 ..)`: mod p (CLAIM) the first target of (ii-a) holds at every (h0, g0) with g0 != 0 (h0 != 0 if I > 0) with no exceptional set, as ONE identity of degree 21; the exact certificate is then a job of known size that no pending job runs ("Ideas", 1). `RESULT: K_D = 0 at degree 21`: universal degree >= 22: out of reach of this route. `FAIL` or `inconsistent pivot`: not a result (then run LUPROBE21 of `cluster/README.md`, 64 bits, 1300 GB). Cancel it if LUCERT19 or LUCERT20B finds K_D != 0 |
-| **CERT21B** (31015961; 1000 GB; pinned at d21cfd0; starts after LUPROBE21B if that found a monomial target (afterok); it replaced CERT21 (31015395, cancelled), whose older `maccert.py` had 30 h of avoidable big-integer work) | `lucert_auto.py univ 21 <LUPROBE21B's directory> --reuse-probe`: the exact certificate for LUPROBE21B's target (LU block 380-560 GB, lifting 8-29 h; checkpoints every hour) | **`CERTIFICATE OK: .. (k^A*b^I*g^C*r2) .. line univ .. degree [21]` = part (b) PROVED** (exact; `PROOF_B.md`). Killed by the time limit: SUBMIT THE SAME COMMAND AGAIN, it continues from its checkpoint (`cluster/README.md`, CERT21). `FAIL`, a failed exact check, a kill for memory: not a result |
-| LUPROBE21 (31013483; 1300 GB) | CANCELLED 21:24 while pending (replaced by LUPROBE21B) | no result |
-| **MODELCERT** (31014723, submitted 21:24) | `lucert_auto.py univ 18 .. --raw lane/raw29.json --zero t2j1,t3j1`: probe, target, certificate, check for the model at stage 15 | `CERTIFICATE OK: .. DEN * (k^2*g^14*r2) = .. line univ, zero ['t2j1', 't3j1'] .. degree [18]` = EXACT: for every real or complex (h0, g0) with g0 != 0, every jet of J_15(h0, g0, 0) with t_{2,1} = t_{3,1} = 0 has nr2 = 0; no exceptional set (extends result 2 from h0 = 0 to the plane and result 1d from "all t = 0" to "t_2 = t_3 = 0") |
+| `raw29.json` | stage 15, a = 0; b, g free; 19 unknowns | 48762baa..6487 |
+| `raw_m7.json` | stage 17, a = 0; b, g free; 23 unknowns | 0242d497..71b6 |
+| `raw_m7_bg.json` | stage 17, a = 0, b = g | f71b0ca9..35d0 |
+| `scratch/lane/line2/raw_m7_b-g4.json` | stage 17, a = 0, b = -g/4 | d074541e..76a1 |
+| `raw_i_m6.json` | stage 15 with a kept; a, b, g free; 20 unknowns | ce2507bf..4509 |
+| `raw_i_m7_L111.json`, `raw_i_m7_L101.json`, `raw_i_m7_Lm201.json` | stage 17 with (a, b) = (g, g), (g, 0), (-2g, 0) | 7158d21d.., faef6a85.., beddb56d.. |
 
-Finished: EXPORTER2 (30980545; `47 of 47 .. (ALL)`: item 5), LINEPURE (30965684; item 4). Cancelled: H0CERT (30963876;
-item 1 was computed on the workstation), UNIVPURE (30964529) and UNIVPURE2 (30968180) (stage-15 universal probes,
-superseded; no result).
+All are outputs of M112's exporter `swarm/M112/astra/verify.py` (through `lane/sysgen.py`, `lane/sysgen7.py`).
+Result C1 says how far a second program confirms them.
 
-Cross-checks only (cancel when memory is needed): UNIVPURE7 and UNIVCERT7 (UNIVPURE7's degree-18 lines should say
-`K_D: dimension 0` and dim I_D = 88909 / 89076: a second computation of LUCERT18's ranks by another algorithm; its
-degree 19 duplicates LUCERT19); UNIVPURE8 (its universal degree 18 at stage 19: expected `dimension 0`).
+**The method.** Give weight 1 to a new variable kappa (written k in the files) and to a, b, g, and weight j to r_j,
+i_j, b_j, t_j: the equations become weighted-homogeneous (exact; a, b, g, i_j, b_j, t_j are odd under a z-parity).
+A statement "T lies in the ideal" is then looked for in one graded piece, as an identity
 
-If LUCERT19 or LUCERT20B chooses a target but is killed by the time limit before `CERTIFICATE OK` (they run the
-`maccert.py` of 20:06: no checkpoint, and big-integer work in Python that grows with r * S^2): finish the
-certificate from a checkout at b52a9c7 or later with
-`python3 swarm/M120/lane/lucert_auto.py univ <D> ../out/M120/<LUCERT19 or LUCERT20B> --raw swarm/M120/lane/raw_m7.json --threads 32 --reuse-probe`
-(it reuses the probe logs and pivot columns of that directory, checkpoints the lifting, and can be resubmitted).
+    DEN * T = sum_i NUM_i * m_i * F_{j_i}      over Z,                                           (*)
 
-What the ends add up to:
-- A `CERTIFICATE OK` from LUCERT19, LUCERT20B, CERT21B or UNIVCERT7: part (b) of the brief is proved at stage 17,
-  with part (a) the first target of (ii-a) holds at every (h0, g0) with g0 != 0, exactly, relative to the
-  exporter's equations. Cancel the other jobs. Keep the certificate file; record its sha256 from the log.
-- K_18 = 0 is known. If also K_19 = K_20 = 0 (LUCERT19, LUCERT20B; expected from the models): the universal degree
-  at stage 17 is at least 21. LUPROBE21B says whether it is 21 (mod p); if so, CERT21B builds the exact
-  certificate (resubmit it, from the same checkout, if the time limit kills it), and its `CERTIFICATE OK` proves
-  part (b).
-  If LUPROBE21B says `K_D = 0 at degree 21`: the degree is 22 or more and part (b) stays open; what is exact is
-  part (a), the lines 1b, 1c and the sub-family 1d (and MODELCERT's sub-family, if it verifies).
+with F_j the homogenised equations scaled to integer coefficients, m_i monomials, NUM_i and DEN integers. At
+kappa = 1, (*) is an identity in the original ring: T = kappa^a g^c r2 gives r2 = 0 where g != 0. A line through
+the origin of the parameter space is written with one variable s: (b, g) = s (B1, B0) is the line `B1:B0`;
+(a, b, g) = s (A, B1, B0) is `A:B1:B0`. "Universal" means that b and g stay variables: one identity for the plane.
 
-### If a probe finds forms but no monomial
+**Evidence levels used here.**
+- *exact*: an identity (*) stored in a certificate file and verified in exact integer arithmetic by two programs
+  of this lane: `lane/maccert.py` (when it writes the file) and `lane/certcheck.py` (standard library only, its own
+  parser and its own construction of the F_j). No referee has checked them yet. Everything that finds a
+  certificate (Singular, the elimination mod p, the p-adic lifting) only proposes; if it were wrong, (*) would fail.
+- *mod p (CLAIM)*: a rank or membership computed modulo p = 2147483647, one prime unless said otherwise.
+- Every exact result is *relative to*: the necessity of the selected equations (M112, reviewed there) and the
+  exporter's polynomials (C1).
 
-K_D is then spanned by forms phi_1, .., phi_N (file `forms_D<D>_p<parity>.txt`, coefficients mod p over the monomials
-kappa^a b^i g^c). All of them vanish to order 3 at b = g = 0 (expected: phi = g^3 times something, or products with
-a form Delta(b, g)). What is needed: forms in K_D whose common zeros in {kappa = 1, g != 0, real} are empty, or a
-finite set of lines b = beta g.
-1. Reconstruct integer coefficients (they should be small rationals mod p; `fractions` and a rational
-   reconstruction with bound 10^4), check the candidate with a second prime (`luprobe.py .. --prime 2147483629`).
-2. One certificate per chosen form: `maccert.py univ D "<phi>*r2" OUT --raw swarm/M120/lane/raw_m7.json --cols
-   <cols_D<D>_p<parity>.txt of the probe> --prime 2147483647 --threads 32 --solver abcd --batch 500`, then
-   `certcheck.py OUT swarm/M120/lane/raw_m7.json` (polynomial targets with integer coefficients are supported).
-3. The common zeros of the chosen forms with g != 0: a computation in Q[kappa, b, g] (three variables). Each real
-   exceptional line b = beta g with rational beta is one run of `lane/linechain.sh NAME "beta*g"` (45 min, 6 GB;
-   it stops if kappa^13 s^3 is not in K_18 of that line). An irrational beta needs the line certificate over a
-   number field: not built.
+**To check a certificate:** `python3 swarm/M120/lane/certcheck.py CERTFILE [SYSTEMFILE]` (SYSTEMFILE if it is not
+`lane/raw29.json`); it prints `CERTIFICATE OK: <n>-bit DEN * (<target>) = sum of <N> terms ..; line .., zero ..,
+extra .., degree [D]; sha256 of the file ..` and exits with status 0 only if (*) holds. On 29 Nov, 21:57, the final
+`certcheck.py` printed this line for the six certificates on the workstation (E1-E6); E7 and E8 are on the cluster. The certificates are too
+large for git; they are in `swarm/M120/scratch/lane/` on the workstation, and each entry gives the command that
+rebuilds it.
 
-## Lessons that would change a future decision
+**Other files of the lane:** `PROOF_A.md` (the exact statements written out: Theorems A, A', A'', A''', I, I'),
+`PROOF_B.md` (a CONDITIONAL write-up of part (b), valid only if a pending job prints `CERTIFICATE OK`),
+`cluster/README.md` (every cluster request with its command), `NOTES.md` (history of the three agents).
 
-- The degree at which a target appears on lines says little about the degree of the two-parameter (universal)
-  certificate: in two models the universal degree is the line degree plus 3. Measure the universal degree in a
-  model first (the ideal plus a few unknowns: minutes on the workstation, and `K_D = 0` there is a rigorous lower
-  bound for the real problem), then size the cluster jobs. I sized them from the lines and lost half a day.
+## 1. Exact results
+
+**E1. Part (a): h0 = 0.** For every real or complex g0 != 0, every chi in J_15(0, g0, 0) has nr2 = 0. No
+exceptional set. (`PROOF_A.md`, Theorem A.)
+- Identity: DEN * kappa^11 s^5 r2 = sum of 25388 terms, on the line b = 0 of `raw29.json`; degree 18; DEN of
+  27480 bits.
+- Certificate: `scratch/lane/h0/h0_k11s5r2.cert` (176 MB), sha256
+  aae06976cd2c694ca97af53db60d28ab9cea59fb58378324ca1d8122c377b399; log `lane/h0cert_local.txt`.
+- Check: `python3 swarm/M120/lane/certcheck.py swarm/M120/scratch/lane/h0/h0_k11s5r2.cert` (4 s).
+- Rebuild (17 min, 8 cores, 6 GB, needs Singular):
+  `SW_MEM_GB=6 SW_TIMEOUT=3500 swarm/sw run M120 swarm/M120/lane/maccert.py 0:1 18 "k^11*s^5*r2" OUT --lm LMFILE --threads 8 --solver abcd`.
+
+**E2. Part (b) on the line g0 = -2 h0, stage 17.** For every h0 != 0, every chi in J_17(h0, -2 h0, 0) has nr2 = 0.
+(`PROOF_A.md`, Theorem A'.)
+- Identity: DEN * kappa^13 s^3 r2 = sum of 27649 terms, system `lane/raw_m7_bg.json` (b = g); degree 18; DEN of
+  45909 bits.
+- Certificate: `scratch/lane/line1/m7_bg_k13s3r2.cert` (319 MB), sha256
+  fc2e6b097798d07ca672016ab38acd329eb99069aa9e359634705eab9db854f0; log `lane/line_bg_m7_cert.txt`.
+- Check: `python3 swarm/M120/lane/certcheck.py swarm/M120/scratch/lane/line1/m7_bg_k13s3r2.cert swarm/M120/lane/raw_m7_bg.json` (11 s).
+- Rebuild (18 min, 6 GB): the command in `PROOF_A.md` under Theorem A'.
+
+**E3. Part (b) on the line g0 = 8 h0, stage 17.** For every h0 != 0, every chi in J_17(h0, 8 h0, 0) has nr2 = 0.
+(`PROOF_A.md`, Theorem A''.)
+- Identity: DEN * kappa^13 s^3 r2 = sum of 27507 terms, system `scratch/lane/line2/raw_m7_b-g4.json` (b = -g/4);
+  degree 18; DEN of 48328 bits.
+- Certificate: `scratch/lane/line2/m7_b-g4_k13s3r2.cert` (334 MB), sha256
+  c237dd595a9f32626defc5919a22f269e86026033cd7b0cf94f719fa50ec0be6; logs `scratch/lane/line2/cert.log`, `check.log`.
+- Check: `python3 swarm/M120/lane/certcheck.py swarm/M120/scratch/lane/line2/m7_b-g4_k13s3r2.cert swarm/M120/scratch/lane/line2/raw_m7_b-g4.json`.
+- Rebuild (35 min, 6 GB, needs Singular): `scratch/lane/line2/run.sh`.
+- Both lines E2 and E3 lie in the region D_ell,0 = {g0 (g0 - 4 h0) > 0} that Theorem 1 uses.
+
+**E4. Part (b) on the whole plane for the jets with t_{2,1} = .. = t_{6,1} = 0, stage 15.** For every real or
+complex (h0, g0) with g0 != 0, every chi in J_15(h0, g0, 0) whose plane data t_{k,1}, k = 2..6, vanish has nr2 = 0.
+No exceptional set. (`PROOF_A.md`, Theorem A'''.)
+- Identity: DEN * kappa^2 g^13 r2 = sum of 15893 terms in the universal ring (kappa, b, g and 14 unknowns), system
+  `raw29.json` with t_2 = .. = t_6 = 0; degree 17; DEN of 19079 bits.
+- Certificate: `scratch/lane/lu/m2_cert/cert_D17_k_2_g_13_r2.cert` (77 MB), sha256
+  dd8e66052f4f86791aa72bfede80b3e023971b543cbdcfebe372b2c20435fd78; log `lane/model_allt0_univ_cert.txt`.
+- Check: `python3 swarm/M120/lane/certcheck.py swarm/M120/scratch/lane/lu/m2_cert/cert_D17_k_2_g_13_r2.cert`.
+- Rebuild (3 min, 5 GB, no Singular):
+  `SW_MEM_GB=5 swarm/sw run M120 swarm/M120/lane/lucert_auto.py univ 17 OUT --raw swarm/M120/lane/raw29.json --zero t2j1,t3j1,t4j1,t5j1,t6j1 --threads 6 --batch 300`.
+- What it is: the universal certificate of part (b) for a sub-family of jets. It shows that the route works end to
+  end; it is not a step of the theorem (the vanishing of the t_{k,1} is an extra hypothesis).
+
+**E5, E6. Two earlier, smaller certificates on h0 = 0 (both implied by E1 where g0 != 0; kept as tests).**
+- E5: kappa^10 s^3 r2 lies in the ideal of the 29 equations at b = 0 together with t_2, t_3 (degree 15): jets over
+  h0 = 0 with t_{2,1} = t_{3,1} = 0 have nr2 = 0. Certificate in git: `lane/cert_leafA_15.txt` (2277 terms,
+  2559-bit DEN, sha256 cb70424a..bab4); check `python3 swarm/M120/lane/certcheck.py swarm/M120/lane/cert_leafA_15.txt`
+  (0.3 s). A second engine proved the same: a truncated Groebner basis over Q with an exact Buchberger check in
+  Singular (`lane/exact_chain.py`, summary `scratch/lane/leafA/summary.txt`).
+- E6: kappa^15 lies in the ideal of the 29 equations at b = 0 together with r2 - 3 kappa^2 (degree 15): no jet over
+  h0 = 0 has nr2 = 3. Certificate `scratch/lane/cert/slice3_15.txt` (10 MB, 6212 terms, 6182-bit DEN, sha256
+  cf8cecad73f7629bd68a27849065be9ab99ed4189e42c8746e36591fdd40bbfd); rebuild in 5 min:
+  `SW_MEM_GB=5 swarm/sw run M120 swarm/M120/lane/maccert.py 0:1 15 "k^15" OUT --extra "r2-3*k^2"`.
+
+**E7. Part (i) on a line of the plane h0 = 0, stage 17.** For every real or complex s != 0, J_17(h0, g0, s0) is
+empty at (h0, g0, s0) = (0, 2s, s). (`PROOF_A.md`, Theorem I.)
+- Identity: DEN * kappa^4 s^14 = sum of 26233 terms, system `lane/raw_i_m7_Lm201.json` (a = -2g, b = 0; s = g);
+  degree 18; DEN of 34235 bits.
+- Certificate: on the cluster, `../out/M120/ILINE7C/D18/cert_D18_k_4_s_14.cert`, sha256
+  16a2326cde4e635b93ec07800ecdaed15ef38612e4ff8ffee8a9540a1f6b84e4 (cluster job ILINE7C, 31014238, ended 21:45).
+- Check: `python3 swarm/M120/lane/certcheck.py CERT swarm/M120/lane/raw_i_m7_Lm201.json`.
+- Rebuild (25 min on 32 cores; the probe needs 11 GB):
+  `python3 swarm/M120/lane/lucert_auto.py 0:1 18 OUT --raw swarm/M120/lane/raw_i_m7_Lm201.json --mult 1 --threads 32 --parity-order 0,1`.
+- Caveat on the evidence: the job ran both checkers and printed `CERTIFICATE VERIFIED` and `CERTIFICATE OK`; the
+  lane saw these two lines as the orchestrator relayed them (`INBOX.md`, 21:46), not the file. A referee should run
+  the check on the file.
+- This is the first exact statement on (i) over h0 = 0 (M112 has two points with h0 != 0 and a Zariski-open set that
+  is not explicit).
+
+**E8. Part (i) on a second line of the plane h0 = 0, stage 17.** For every real or complex s != 0, J_17(h0, g0, s0)
+is empty at (h0, g0, s0) = (0, 2s, -s/2). (`PROOF_A.md`, Theorem I'.)
+- Identity: DEN * kappa^8 s^10 = sum of 28767 terms, system `lane/raw_i_m7_L101.json` (a = g, b = 0; s = g);
+  degree 18; DEN of 32311 bits.
+- Certificate: on the cluster, `../out/M120/ILINE7B/D18/cert_D18_k_8_s_10.cert`, sha256
+  9bde771b3369d41d788213fdfd93944de08dc3bf5ee05dd76ab509c01f8f25e7 (cluster job ILINE7B, 31014237; `INBOX.md`, 21:58).
+- Check: `python3 swarm/M120/lane/certcheck.py CERT swarm/M120/lane/raw_i_m7_L101.json`. Rebuild: the command of E7
+  with `raw_i_m7_L101.json`.
+- The same caveat as for E7: the lane saw the job's two lines, not the file.
+
+## 2. Part (c): how far the equations are confirmed (exact comparisons of polynomials)
+
+**C1.** `lane/exporter2.py` is a second implementation of the selected equations, in python-flint, written from the
+formulas of M112's PROOF.md Sec. 1-2 and not from `verify.py`'s Singular program. It reproduces, polynomial by
+polynomial:
+- the 29 equations of `raw29.json` (M = 6, every unknown kept; 32 s);
+- the 47 equations of `raw_m7.json` (M = 7, every unknown kept; cluster job EXPORTER2: `47 of 47 .. (ALL)`);
+- the 29 equations of `raw_i_m6.json` with a kept (`--afree`, every unknown kept; 70 s, 6 GB: `29 of 29 .. (ALL)`).
+The line systems are the general ones restricted to the line (checked on 29 Nov): `raw_m7_bg.json` and
+`raw_m7_b-g4.json` equal `raw_m7.json` with b = g and b = -g/4 (47 of 47 each); groups 2-6 of the three
+`raw_i_m7_L*.json` equal `raw_i_m6.json` on their lines (29 of 29 each).
+Not confirmed by a second program: group 7 (18 polynomials) of the three `raw_i_m7_L*.json`, which E7 and E8 use.
+Not done: the brief's full (c), a derivation of the polynomials from the statement's definitions (T and D
+directly). Both programs start from M112's recursion (2)-(5).
+
+## 3. Results mod p (CLAIM; one prime unless said otherwise)
+
+Notation: K_D = the forms phi in the parameters, of degree D - 2, with phi * r2 in the degree-D piece of the ideal.
+
+**P1. Lines through the origin of the (h0, g0)-plane, first target.**
+
+| system | line | first degree with a form | K at that degree |
+| --- | --- | --- | --- |
+| stage 15 | b = 0 | 18 (two primes) | kappa^a s^c, (a, c) = (3,13), (5,11), (7,9), (9,7), (11,5) |
+| stage 15 | b = g, b = -g/4 | 19 (cluster job LINEPURE) | s^4 times all forms of degree 13; the same shape at 20, 21 |
+| stage 17 | b = 0 | 18 | kappa^2 s^3 times all forms of degree 11 |
+| stage 17 | b = g, b = -g/4 | 18 | s^3 times all forms of degree 13 (14 monomials) |
+| stage 19 | b = g | 18 (cluster job UNIVPURE8) | the same 14 monomials as at stage 17 |
+
+Nothing below these degrees (stage 17: degrees 16, 17 on b = 0 and b = g). So stage 17 lowers the degree of a
+generic line from 19 to 18, and stage 19 does not lower it again. On b = g at stage 17 the line ideal has no element
+that is linear in the unknowns up to degree 17 (`luprobe.py .. --mult linear`): no other linear target is cheaper
+than r2. On the line g = kappa (g0 = 2, every h0; `aff:g=1`), which avoids b = g = 0: nothing up to degree 17.
+
+**P2. The universal ideal of the 47 stage-17 equations.**
+- Degree 18: K_18 = 0, both z-parities (cluster job LUCERT18: dim I_18 = 88909 and 89076 of 181548 and 181442
+  monomials).
+- Degree 19, z-parity 1 (the parity of kappa^a g^3 r2): K = 0 (LUCERT19 at 21:38: dim I_19 = 154635 of 290737).
+  Parity 0 was still running.
+- Stage 19, degree 17: K_17 = 0 (UNIVPURE8).
+- Every universal form restricts to every line, so by P1 (if the tested lines are generic) it lies in (b, g)^3.
+- Universal slices r2 = 3 kappa^2: nothing up to degree 17 (stage 17), up to 18 (stage 15).
+
+**P3. Models: the universal degree is the line degree plus 3.** A model is the ideal plus some unknowns; its K_D
+contains the real K_D, so `K_D = 0` for a model implies `K_D = 0` for the real ideal.
+
+| model | lines b = 0, b = g | universal ideal |
+| --- | --- | --- |
+| all t_{k,1} = 0, stage 15 and stage 17 | first forms at 14 | nothing at 14, 15, 16; at 17: 121 (stage 15) and 123 (stage 17) of 136 forms; E4 is the exact certificate for one of them |
+| t_{2,1} = t_{3,1} = 0, stage 15 and stage 17 | first forms at 15 | nothing at 15, 16, 17; at 18: 136 of 153 forms, among them kappa^2 g^14 (cluster jobs MODELB, MODELA) |
+
+If the real system (lines: 18) follows the models, its universal degree is 21. This is a prediction, not a result.
+
+**P4. Part (i) on lines (a, b, g) = s (A, B1, B0); target: a form phi(kappa, s) in the ideal.**
+- Stage 15 (`raw_i_m6.json`): nothing up to degree 18 on (1,0,1) and (1,1,1), up to 16 on (2,-1,3), and nothing at
+  19 on (1,1,1) (cluster job ILINE6).
+- Stage 17: on (1,1,1), the line of M112's point (h0, g0, s0) = (-1, 2, -1/2): nothing up to 18; at 19:
+  kappa^a s^(19-a) for a = 1, 3, .., 13 (cluster job ILINE7; its certificate was being lifted at the end). On
+  (-2,0,1) and on (1,0,1): degree 18 (exact: E7, E8).
+- msolve with the weights (substitution v -> v^w), Rabinowitsch target s, kappa = 1 (`lane/ms_i.py`, p = 65521):
+  the unit ideal in about 1 s on (1,0,1), (1,1,1), (2,-1,3) at stage 15 and on the three stage-17 line systems. So
+  (i) holds on these lines mod p, and F4 sees it with tiny matrices while the pure degree is 18-19.
+- On (1,1,1) at stage 15: no element linear in the unknowns up to degree 17; with a homogeneous Rabinowitsch
+  variable (z s = kappa^2) nothing but multiples of that generator up to 14.
+- The universal problem for (i) (kappa, a, b, g free) has dense blocks of 86 GB at degree 17 and 267 GB at 18
+  (stage 15): with line degrees of 18-19 and a gap of 3 it is out of reach of this method.
+
+**P5. Findings of the first agent** (msolve mod 65521 and 65519; details in `NOTES.md`, "Findings of the first
+agent"): with the Rabinowitsch target r2 the raw 29 equations give the unit ideal at 14 parameter points, including
+points with g = 0 and with kappa = 0; with the weights, whole lines take seconds; the plane (b, g both unknown) was
+killed at 3.5 GB; with the 16 equations of stage 13 the line g = 0 fails. A saturation chain (divide by kappa, s,
+r2 after each truncated basis) reaches 1 at degree bound 13 in 4 rounds on b = 0.
+
+## 4. Tools (all in `lane/`)
+
+- `maccert.py`: builds a certificate (*) for a target in one graded piece: pivot columns from Singular's leading
+  monomials (`--lm`) or from `luprobe.py` (`--cols`), Dixon lifting in `dixon_abcd.c` (`--solver abcd`), exact check,
+  file. It checkpoints the lifting every hour (`abcd.ckpt` in the work directory); the same command run again
+  continues (tested: a run killed after 900 of 1500 steps and restarted gave the bit-identical certificate).
+- `certcheck.py`: the independent checker (standard library).
+- `dixon_abcd.c`: the triangular block of the Macaulay matrix (rows with distinct leading monomials) is taken out,
+  the dense rest is eliminated mod p in blocks of 64 pivots (`eliminate`), then Dixon lifting. Probe mode: all
+  columns, column skipping, rank and pivot columns; `ABCD_S32=1` stores the probe's block in 32 bits
+  (`eliminate32`). The blocked and the 32-bit code choose the same pivots as the plain loop (same ranks, same K_D,
+  bit-identical certificates on the test chains).
+- `luprobe.py`: K_D and dim I_D mod p by that elimination, without a Groebner basis. It agrees with Singular on
+  every case compared (dim I_D on (i) lines at degrees 14, 16, 17; K_D on a universal case with 38 forms) and
+  did the real universal degree 18 in 17 min per parity on 32 cores, where Singular had not ended after 7 h.
+- `lucert_auto.py`: probe, choice of a monomial target, certificate, check, in one job (`--probe-only` and
+  `--reuse-probe` split it in two). `model_probe.sh`: the universal degree of a model.
+- `univ_probe.py` (the same probe through Singular), `sysgen7.py` (the exporter for any cutoff, with substitutions
+  and `a=free`), `exporter2.py` (C1), `ms_i.py` (P4), `linechain.sh` (a stage-17 line certificate in 45 min),
+  `exact_chain.py` and the mod p scripts of the first two agents (`NOTES.md`, "Tools").
+
+## 5. What this says about the structure (heuristic unless marked)
+
+- The ideal lies in the ideal of the symmetric family S = {r = i = t = 0} (exact: every monomial of every equation
+  contains a deviation). On b = 0 its saturation by kappa s is that ideal itself (mod p): r2 times a monomial in
+  kappa, s lies in it, not only a power of r2.
+- The hyperplane kappa = 0 carries a large part of the zero set. So truncated Groebner computations need degree
+  drops, and no "full column rank" statement, which would transfer from one prime to Q, is available.
+- The first target is nevertheless a pure statement of moderate degree on lines (18), with short solutions
+  (27000-48000 bits for 34000-38000 unknowns, far below the Hadamard bound).
+- On a generic line the forms phi with phi r2 in the ideal are the multiples of s^3 (stage 17): the scheme has a
+  component over b = g = 0 on which r2 does not vanish, of order 3 along every line.
+- The two-parameter statement costs three more degrees than the lines in both models (P3), and at least one more
+  in the real system (P2). Why is not understood. In the model with all t = 0 the universal forms at degree 17
+  include kappa^2 g^13 r2, so the extra degree is not a power of kappa; the cofactors of E4 use every power of b up
+  to 13; that model's universal ideal has elements linear in the r_k, i_k from degree 16 on, one degree before the
+  r2-forms.
+- Part (i) behaves like the first target one degree later, and one more stage helps there too (P4).
+
+## 6. Pending cluster jobs: how to read each of them
+
+Commands and sizes: `cluster/README.md`, section named after the request. Logs: `rounds/R13/cluster_out/M120_<request>/`
+when a job has ended; `swarm/sw jobs M120`. All probes are mod p = 2147483647 (CLAIM). A certificate is exact
+whatever led to it. State below: 29 Nov, 22:00.
+
+**Part (b).** K_D here is that of the universal stage-17 ideal (`lane/raw_m7.json`).
+
+| request (job) | what it does | how to read its end |
+| --- | --- | --- |
+| LUCERT19 (31008777), running; parity 1 done (P2), parity 0 running | probe at degree 19, then certificate and check if K_19 has a monomial | `CERTIFICATE OK: .. (k^A*b^I*g^C*r2) .. line univ .. degree [19]`: **part (b) proved** (`PROOF_B.md`). `RESULT: K_D = 0 at degree 19 (.. parities probed: 2 of 2)`: no universal form at 19 (expected) |
+| LUCERT20B (31010842), submitted 20:32; 760 GB | the same at degree 20 (dense block 444 GB) | the same two endings with degree [20]; `K_D = 0` is expected |
+| LUPROBE21B (31014721), running since 21:28; 700 GB | probe only, degree 21, 32-bit storage (599 GB per parity; my estimate 10 h per parity); parity 1 first | `K_D: dimension N ..; .. target chosen: k^A*b^I*g^C*r2 (degree 21 ..)` and exit status 0: mod p, the first target holds on the whole plane with no exceptional set, as one identity of degree 21; CERT21B then starts. `RESULT: K_D = 0 at degree 21`: the universal degree is 22 or more; this route ends. `FAIL` or `inconsistent pivot`: not a result |
+| CERT21B (31015961), waits on LUPROBE21B (afterok); 1000 GB | the exact certificate for LUPROBE21B's target (LU block 380-580 GB; lifting about 20000-35000 steps) | `CERTIFICATE OK: .. degree [21]`: **part (b) proved** (`PROOF_B.md`). Killed by the time limit: SUBMIT THE SAME COMMAND AGAIN from the same checkout; it continues from its checkpoint (`cluster/README.md`, CERT21 and CERT21B). `FAIL`, a failed exact check, a kill for memory: not a result |
+| UNIVPURE7 (30972319) with UNIVCERT7 (30978786) behind it; UNIVPURE8 (30978787) | the same questions as LUCERT18/19 through Singular (stage 17, degrees 18, 19); stage 19, universal degree 18 | cross-checks only. UNIVPURE7's degree-18 lines should say `K_D: dimension 0` and dim I_D = 88909 / 89076 (the ranks of LUCERT18 by another algorithm); a different number means one of the two programs is wrong. UNIVPURE8: `dimension 0` expected. Cancel them when memory is needed |
+
+- Any `K_D` of positive dimension at degree 19 or 20 would contradict the prediction of P3 and make the certificate
+  much cheaper than at 21; the jobs then go on to the certificate by themselves.
+- If LUCERT19 or LUCERT20B chooses a target but is killed by the time limit before `CERTIFICATE OK` (they run the
+  `maccert.py` of 20:06, without checkpoints): finish from a checkout at b52a9c7 or later with
+  `python3 swarm/M120/lane/lucert_auto.py univ <D> ../out/M120/<LUCERT19 or LUCERT20B> --raw swarm/M120/lane/raw_m7.json --threads 32 --reuse-probe`.
+- The logs of LUCERT20B and LUPROBE21B show no progress lines between `abcd probe: .. dense block ..` and
+  `PROBE rank=..` (a filter in the `luprobe.py` they run drops them). That is not a hang.
+- If a probe ends with `RESULT: K_D has dimension N at degree D but no monomial`: the forms are in
+  `forms_D<D>_p<parity>.txt` of its directory (coefficients mod p over the monomials kappa^a b^i g^c). Then:
+  (1) reconstruct integer coefficients (small rationals expected) and check the candidate with a second prime
+  (`luprobe.py .. --prime 2147483629`); (2) one certificate per chosen form:
+  `maccert.py univ D "<phi>*r2" OUT --raw swarm/M120/lane/raw_m7.json --cols <cols_D<D>_p<parity>.txt> --prime 2147483647 --threads 32 --solver abcd --batch 500`
+  (polynomial targets with integer coefficients are supported), then `certcheck.py`; (3) the common zeros of the
+  chosen forms with g != 0 are a computation in three variables; a real exceptional line b = beta g with rational
+  beta is one run of `lane/linechain.sh NAME "beta*g"`; an irrational beta needs a number field: not built.
+
+**Sub-family and part (i).**
+
+| request (job) | what it does | how to read its end |
+| --- | --- | --- |
+| MODELCERT (31014723), running since 21:31 | probe, target, certificate, check for the model t_{2,1} = t_{3,1} = 0 at stage 15, degree 18 | `CERTIFICATE OK: .. (k^2*g^14*r2) .. line univ, zero ['t2j1', 't3j1'] .. degree [18]`: EXACT: for every (h0, g0) with g0 != 0, every jet of J_15(h0, g0, 0) with t_{2,1} = t_{3,1} = 0 has nr2 = 0 (E4 with a weaker hypothesis; E5 on the whole plane) |
+| ILINE7 (31009630), running: degree-19 certificate | part (i), stage 17, line (s0, h0, g0) = (-s/2, -s, 2s) (`raw_i_m7_L111.json`) | `CERTIFICATE OK: .. DEN * (k^1*s^18) = .. line 0:1 .. degree [19]`: EXACT: J_17(-s, 2s, -s/2) is empty for every s != 0 (as E7; this line contains M112's point) |
+| ILINE6 (31009628), running: degree 19 gave `K_D = 0`, degree 20 running | part (i), stage 15, line (s0, h0, g0) = (-s/2, -s, 2s) (`raw_i_m6.json`, line `1:1:1`), degrees 19, 20, 21 | `CERTIFICATE OK: .. line 1:1:1 .. degree [D]`: EXACT: J_15(-s, 2s, -s/2) is empty for every s != 0. `K_D = 0` at 20 and 21: stage 15 has no pure statement up to 21 on this line |
+
+For each `CERTIFICATE OK` of these three: keep the `.cert` file, record its sha256 from the log, and run
+`certcheck.py` on it with the system file named in the row. The (i) statements are relative to the exporter with a
+kept (C1: group 7 has one exporter).
+
+**Finished** (results above): EXPORTER2 (C1), LINEPURE (P1), LUCERT18 (P2), MODELA and MODELB (P3), ILINE7C (E7),
+ILINE7B (E8).
+**Cancelled, no result:** H0CERT (E1 was computed on the workstation), UNIVPURE and UNIVPURE2 (stage-15 universal
+probes through Singular), LUCERT20 (replaced by LUCERT20B), LUPROBE21 (replaced by LUPROBE21B), CERT21 (replaced by
+CERT21B), UNIVPURE7B and UNIVCERT7B (degree 20 through Singular).
+
+## 7. What failed, with scope
+
+- **Sizing the universal problem from the lines (my error, third agent).** At 19:45 I gave odds of 20 %, 15 %, 20 %
+  for universal degrees 18, 19, 20. Degree 18 is excluded, and the models say 21. The jobs for 18-20 cost half a
+  day of cluster time; the model probes that correct the estimate take minutes.
+- **Exact saturation chain** (first agent's method, `lane/exact_chain.py`). Shown: every round can be verified over
+  Q (round 0 at degree bound 12: 255 elements, 1375 bits; rounds 0-1 at bound 11: 159 and 399 elements, 672 and
+  3534 bits). Failed: the coefficients of the reduced bases grow about five-fold per round (bound 12, round 1:
+  7414 bits, killed at 5 GB; bound 11, round 2: killed at 3 GB). Four rounds at bound 13 are out of reach on the
+  workstation and probably on the cluster. Might still work in another form: Section 9, item 2.
+- **Universal chain mod p at bound 13** (saturation by kappa, g, r2): stops without 1.
+- **Low pure degree for the raw ideal on b = 0, stage 15:** nothing up to 17 for r2^n (n <= 6), r2 t2, r2 t3 and
+  others; homogeneous Rabinowitsch z r2 = kappa^3: nothing up to 17; the bihomogeneous blow-up chart of S
+  (`lane/blowbi.py`): no monomial up to 18.
+- **Slices as a family.** For a fixed number c the slice r2 = c kappa^2 is a small exact problem (E6), but as a
+  family in c the certificate has high degree in c (nothing with c-degree <= 5 at degree 15). Not pursued.
+- **The (sigma, beta) chart with i2..i6 eliminated** (`lane/chart_pure.py`): on beta = 0 the target appears at chart
+  degree 20, where the chart ring has 336218 monomials: larger than the raw problem.
+- **Lines that avoid b = g = 0** (g = kappa): not cheaper (nothing up to 17), and without the z-parity the pieces
+  are twice as large.
+- **Part (i) as a pure statement at stage 15:** nothing up to degree 19 on the line of M112's point (P4).
+- **Singular for the universal probes:** no truncated basis mod p at degree >= 18 ended within 7 h (UNIVPURE,
+  UNIVPURE2, UNIVPURE7, UNIVPURE7B); replaced by `luprobe.py`.
+
+## 8. Lessons that would change a future decision
+
+- The degree at which a target appears on lines says little about the degree of the two-parameter certificate: in
+  two models it is the line degree plus 3. Measure the universal degree in a model first (the ideal plus a few
+  unknowns: minutes, and `K_D = 0` there is a lower bound for the real problem), then size the cluster jobs.
 - A probe of a graded piece mod p does not need a Groebner basis: all products m F_j, the triangular block taken
-  out, the rest eliminated with column skipping (`lane/luprobe.py`). At 181000 columns this took 17 min on 32
-  cores where Singular's truncated basis had not ended after 7 h; it also gives the pivot columns the certificate
-  needs. Eliminate in blocks once the dense block exceeds the memory bandwidth's reach.
+  out, the rest eliminated with column skipping. At 181000 columns: 17 min on 32 cores against more than 7 h of
+  Singular; it also gives the pivot columns the certificate needs.
+- For a monomial target in a graded piece, an explicit cofactor certificate by Dixon lifting is far cheaper than a
+  verified Groebner basis over Q (4 s against 35 min at degree 15), and it is checkable with the standard library.
+  Lift in batches and stop when the reconstruction passes the exact check; the solutions are 40 times shorter than
+  the Hadamard bound.
+- Do not add each batch of p-adic digits into the growing integers: that is r * S^2 big-integer work (0.3 ms per
+  entry and group of 16 steps at 30000 steps). Keep the batches and assemble pairwise at the end.
 - F4 with weights proves these statements on lines in a second while the pure degree is 18-19: the degree drops
-  carry the proof. A certificate that follows them (a chain of small steps) is the route to try before a pure
-  certificate of degree 21 ("Ideas", 2).
-
+  carry the proof. A certificate that follows them is the thing to try before a pure certificate of degree 21.
 - Before building an exact Groebner chain, test whether the target is a pure-degree statement at a slightly higher
-  degree: here degree 18 pure replaces four saturation rounds at degree 13, and its certificate is short.
-- For a monomial target in a graded piece, an explicit cofactor certificate by Dixon lifting (`lane/maccert.py`) is
-  far cheaper than a verified Groebner basis over Q: 4 s against 35 min at degree 15, and the proof is checkable
-  with the standard library. The pivot columns come free from a Groebner basis mod p.
-- In a Macaulay matrix half of the pivots are free: the products m F_j with distinct leading monomials form a sparse
-  triangular block. Taking it out (`lane/dixon_abcd.c`) made the degree-18 system (34184 unknowns) a 9-minute job in
-  4 GB on the workstation; FLINT's dense route needed about 50 GB. FLINT's `nmod_mat_lu` allocates temporaries of
-  the size of the matrix; a plain in-place LU with lazy 64-bit reduction was faster here.
-- The rational solutions are short: 27480 bits at 34184 unknowns, 40 times below the Hadamard bound. Lift in
-  batches and stop when the reconstruction passes the exact check; never lift to the a priori bound.
-- Homogenising with an extra variable is free for any weights; what matters is how thin the hyperplane at infinity
-  is. Here it is fat, which explains the degree drops.
-- Singular's `deg` and `degBound` ignore zero weights in `a(..)` and matrix orderings (they return the total
-  degree): a weight-zero parameter cannot be truncated that way.
-- `argparse` reads `--line -1:4` as an option; write `--line=-1:4`.
+  degree: on b = 0, degree 18 pure replaces four saturation rounds at bound 13.
+- Singular's `deg` and `degBound` ignore zero weights in `a(..)` and matrix orderings. `argparse` reads
+  `--line -1:4` as an option: write `--line=-1:4`. `pkill -f PATTERN` inside a shell command kills that shell.
 
-## Ideas not pursued, and what I would try next
+## 9. Ideas not pursued, and next steps (time and resources)
 
-1. **If the universal degree is 21 (LUPROBE21B positive) and CERT21B fails for size.** CERT21B is sized from
-   estimates (LU block 380-560 GB, 20000-35000 lifting steps); it checkpoints the lifting and can be resubmitted.
-   If it still does not fit: 32-bit storage for the LU as well (`eliminate32` exists for the probe; the lifting
-   already packs the pivot rows to 32 bits), which halves the block; a checkpoint of the LU itself (now it is
-   recomputed at every restart, 3-7 h); the exact check and `certcheck.py` hold one big integer per column (about
-   50 GB at degree 21: fine on the cluster, not on the workstation).
-   Cheaper, if it exists: understand the gap of 3. The universal piece of degree D is only 2.6 times the line
-   piece; the cost is the three extra degrees (4 times per line). In the model with all t = 0 the universal forms
-   at 17 include kappa^2 g^13 r2, so the extra degrees are not powers of kappa, and the cofactors of its
-   certificate use every power of b up to 13; the universal ideal of that model has elements linear in the
-   unknowns r_k, i_k from degree 16 on, one degree before the r2-forms (none at 15).
-2. **Part (i).** The pure-degree method is a poor fit as it stands (item 7: line degree >= 19; universal blocks of
-   hundreds of GB). What the probes suggest instead: F4 with weights proves (i) on a line in a second mod p, so
-   an exact certificate should follow F4's shape: a chain of small exact steps, each "kappa^e f_new = sum of
-   multiples of the generators and the earlier f's" at low degree (a saturation by kappa in steps), ending in a
-   monomial kappa^x s^y. The first agent's exact chain did this with verified Groebner bases and died of
-   coefficient growth (5-fold per round); done with one cofactor certificate per NEW element (Dixon lifting, as in
-   `maccert.py`) only the few elements that are used need exact coefficients. Needed: a solver for generators with
-   large integer coefficients (`dixon_abcd.c` takes 78 bits; FLINT's `fmpz_mat.solve` at sizes of a few thousand
-   would do), and the choice of the elements (from a traced F4 run, or from the kernel of mu -> kappa mu on
-   R_{D-1}/I_{D-1} -> R_D/I_D, which `luprobe.py` can compute with the kappa-divisible columns as targets). The
-   same idea would shrink the (ii-a) certificates and is the natural route to two parameters. 2-4 days.
-3. **Lines one by one**: exact, 45 min each at stage 17 (`lane/linechain.sh`), but lines do not give the plane.
-   The certificates cut by the suspension of 15:10 (b = -g/4, g/8, g/4, -g/2) were not rerun.
-4. **Fixed-slice family**: the exceptional values of c = r2/kappa^2 are the non-zero roots of the last invariant
-   factor of a polynomial matrix; heavy; not started.
-5. **Part (c) in full**: a derivation of the 29 (or 47) polynomials from the statement's definitions (T and D
-   directly), or a proof that they follow from the stage-15 (17) conditions. The certificates only need these
-   polynomials, so this upgrades every result above at once.
+1. **If LUPROBE21B finds a target and CERT21B does not fit** (it is sized from estimates). 32-bit storage for the LU
+   of the certificate as well (`eliminate32` exists for the probe; the lifting already packs the pivot rows):
+   halves the block. A checkpoint of the LU itself (now recomputed at every restart, 3-7 h). The exact check and
+   `certcheck.py` hold one big integer per column: about 100 GB at degree 21, and the certificate file may reach
+   100 GB. Two to four days of work; a 1.5 TB node for some days.
+2. **A certificate that follows F4's degree drops** (for part (b) if the universal degree is 22 or more, and for
+   (i) beyond lines). A chain of small exact steps, each "kappa^e f_new = sum of multiples of the generators and
+   of the earlier f's" at low degree, ending in the target. The first agent's exact chain did this with verified
+   Groebner bases and died of coefficient growth; with one cofactor certificate per NEW element only the elements
+   that are used need exact coefficients. Needed: a solver for generators with large integer coefficients
+   (`dixon_abcd.c` takes 78 bits; FLINT's `fmpz_mat.solve` at sizes of a few thousand), and the choice of the
+   elements (from a traced F4 run, or from the kernel of multiplication by kappa between graded pieces, which
+   `luprobe.py` can compute with the kappa-divisible columns as targets). Unknown outcome; 3-5 days to a first test
+   on b = 0, on the workstation.
+3. **Understand the gap of 3** (Section 5). A model where everything is computable in minutes exists (all t = 0:
+   lines 14, universal 17, certificate E4). If the gap has a structural reason, a formulation without it would
+   bring the real problem back to degree 18-19, where every job of this lane takes under an hour. 1-3 days of
+   thinking with the workstation.
+4. **More of part (i) by lines.** Each line is `sysgen7.py 7 a=..g b=..g` (2 min) and one job like ILINE7C (25 min,
+   32 cores, 128 GB). Lines do not add up to the three-parameter region; the universal problem for (i) is out of
+   reach (P4).
+5. **More of part (b) by lines:** `lane/linechain.sh NAME EXPR` (45 min, 6 GB, workstation). The certificates for
+   b = g/8, g/4, -g/2 (the special lines 16 h0 + g0 = 0, 8 h0 + g0 = 0, g0 = 4 h0) were cut by the suspension of
+   15:10 and not rerun.
+6. **Part (c) in full:** the 29 (47) polynomials from the statement's definitions, T and D directly. The
+   certificates only need these polynomials, so this upgrades every exact result above at once. Not started.

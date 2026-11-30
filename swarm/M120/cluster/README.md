@@ -1,4 +1,13 @@
-Last updated 2026-11-29 20:10 by M120 (Claude Fable 5.2)
+Last updated 2026-11-29 22:05 by M120 (Claude Fable 5.2)
+
+**State at the end of the lane (29 Nov, 22:05).** The sections are in the order of the requests and are kept as
+they were written, so that each job can be read against the text it was submitted with. `result.md`, Section 6, is
+the current table (which jobs are running, finished or cancelled, and how to read each end). Still live:
+LUCERT19 (section "LUCERT18, LUCERT19, LUCERT20"), LUCERT20B, LUPROBE21B and MODELCERT ("LUPROBE21B, MODELCERT"),
+CERT21B (read "CERT21" and then "CERT21B"), ILINE6 and ILINE7 ("ILINE6, ILINE7"), and the cross-checks UNIVPURE7,
+UNIVCERT7, UNIVPURE8. Everything else has ended or was cancelled. Checkouts: jobs submitted from 20:25 on need
+`dixon_abcd.c` with `eliminate` (b0c2fce); LUPROBE21B needs cf96f2f (32-bit storage); CERT21B needs b52a9c7
+(checkpoints and the lazy assembly of the solution); a resubmission of CERT21B must use the same checkout.
 
 # M120 cluster requests
 
@@ -299,7 +308,7 @@ Endings and what they mean:
   degree is larger. Not a failure.
 - `RESULT: K_D has dimension N at degree D but no monomial`: forms phi(kappa, b, g) with phi r2 in the ideal exist
   (file `forms_D<D>_p<parity>.txt`, coefficients mod p) but none is a monomial. Next step by hand: `result.md`,
-  "If a probe finds forms but no monomial".
+  Section 6 ("If a probe ends with .. but no monomial").
 - `RESULT: luprobe.py ended with status ..`, `FAIL ..`, `no certificate (the exact check failed)`, a kill for memory
   or time: not a result. For memory: the line `abcd probe: .. dense block .. GB` or `abcd: .. dense part ..` gives
   the size; rerun on a larger node.
@@ -338,7 +347,7 @@ Endings, per degree D:
   exporter: `lane/exporter2.py` was compared at a = 0 only). The loop stops there.
 - `RESULT: K_D = 0 at degree D`: no form at this degree (mod p); the loop goes on to the next degree.
 - All degrees end with `K_D = 0`: the pure degree of (i) on this line is above 21 (stage 15) or 20 (stage 17):
-  the pure-degree method is then the wrong tool for (i); see `result.md`, "Part (i)".
+  the pure-degree method is then the wrong tool for (i); see `result.md`, P4 and Section 9.
 
 ## LUCERT20B (requested 20:30): LUCERT20 with the blocked elimination; it REPLACES LUCERT20
 
@@ -393,8 +402,8 @@ All three need a checkout at commit b0c2fce or later (blocked elimination), pyth
   `K_D: dimension N (..); .. target chosen: k^A*b^I*g^C*r2 (degree 21, parity p)`: mod p (CLAIM) that monomial times
   r2 lies in the universal stage-17 ideal at degree 21: the first target of (ii-a) then holds at every (h0, g0)
   with g0 != 0 (h0 != 0 if I > 0) mod p, with NO exceptional set, and the exact proof is one certificate of that
-  size (`maccert.py univ 21 "<target>" .. --cols ..`; its LU block is about 660 GB and the lifting takes days:
-  it needs checkpoints or 32-bit storage first, see result.md "Ideas");
+  size (`maccert.py univ 21 "<target>" .. --cols ..`; it is the job CERT21B below; `result.md`, Section 6 and
+  Section 9, item 1);
   `RESULT: K_D = 0 at degree 21`: the universal degree is 22 or more: out of reach of this route.
   Cancel LUPROBE21 if LUCERT19 or LUCERT20B ends with `CERTIFICATE OK`, or finds `K_D` of positive dimension
   (then the universal degree is 19 or 20), or if MODELA ends with `MODEL: K_D = 0 for D = 17..21`.
@@ -443,7 +452,7 @@ Both need a checkout at the commit of this request or later.
   target (expected kappa^2 g^14 r2), certificate, check. `CERTIFICATE OK: .. DEN * (k^2*g^14*r2) = .. line univ,
   zero ['t2j1', 't3j1'] .. degree [18]` = EXACT: for every real or complex (h0, g0) with g0 != 0, every jet of
   J_15(h0, g0, 0) with t_{2,1} = t_{3,1} = 0 has nr2 = 0 (no exceptional set; relative to the exporter's 29
-  equations). It extends result 2 of result.md from h0 = 0 to the whole plane, and Theorem A''' of PROOF_A.md from
+  equations). It extends E5 of result.md from h0 = 0 to the whole plane, and E4 (Theorem A''' of PROOF_A.md) from
   "all t_{k,1} = 0" to "t_{2,1} = t_{3,1} = 0". Keep the certificate file and its sha256.
 
 ## CERT21 (requested 21:30): the exact certificate at degree 21, AFTER LUPROBE21B (afterok)

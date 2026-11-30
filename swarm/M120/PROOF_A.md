@@ -1,4 +1,4 @@
-Last updated 2026-11-29 21:20 by M120 (Claude Fable 5.2)
+Last updated 2026-11-29 22:05 by M120 (Claude Fable 5.2)
 
 # The first target of (ii-a) on h0 = 0, at stage 15
 
@@ -169,4 +169,18 @@ A referee should check, besides running the checker: that the header's `raw29_sh
 construction of the F_j in `certcheck.py` for a file whose only parameter is g (line "0:1": g = s); and the
 substitution a = -2 g, b = 0 inside the exporter (the variables a and b are replaced before the recursion runs;
 the recursion is polynomial in them).
+
+**Theorem I'** (29 Nov, 21:58; cluster job ILINE7B). For every real or complex s != 0 the set J_17(h0, g0, s0) is
+empty at (h0, g0, s0) = (0, 2s, -s/2).
+The same as Theorem I with the system `swarm/M120/lane/raw_i_m7_L101.json` (`sysgen7.py 7 a=g b=0`; sha256
+faef6a854de8d54fe03eea713c2a464a3100c4960c521e24fb8aa6e8a37b3d67; its groups 2-6 equal `raw_i_m6.json` with a = g,
+b = 0, checked; group 7 has one exporter) and the identity
+DEN * kappa^8 s^10 = sum of 28767 terms NUM_i m_i F_{j_i}, DEN of 32311 bits, weighted degree 18.
+Certificate: on the cluster, `../out/M120/ILINE7B/D18/cert_D18_k_8_s_10.cert`, sha256
+9bde771b3369d41d788213fdfd93944de08dc3bf5ee05dd76ab509c01f8f25e7; check:
+`python3 swarm/M120/lane/certcheck.py CERT swarm/M120/lane/raw_i_m7_L101.json`. The job's two lines
+(`CERTIFICATE VERIFIED`, `CERTIFICATE OK`) are quoted in `swarm/M120/INBOX.md`, 21:58.
+
+For Theorems I and I' the lane has seen the jobs' output lines, not the certificate files: a referee should run the
+checker on the files.
 

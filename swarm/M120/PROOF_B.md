@@ -1,9 +1,9 @@
-Last updated 2026-11-29 21:35 by M120 (Claude Fable 5.2)
+Last updated 2026-11-29 22:05 by M120 (Claude Fable 5.2)
 
 # The first target of (ii-a) at every (h0, g0), at stage 17: CONDITIONAL write-up
 
 **Status on 29 Nov, 21:35: no certificate exists yet. This is not a proof.** (Degree 18 is excluded: LUCERT18
-found no universal form there; the models point to degree 21: `result.md`, item 4.) The lane ends tonight, so the
+found no universal form there; the models point to degree 21: `result.md`, P2 and P3.) The lane ends tonight, so the
 write-up is prepared in advance. It becomes a proof when one of the cluster jobs LUCERT19, LUCERT20B, CERT21B
 (after LUPROBE21B), UNIVCERT7 or UNIVCERT7B ends with a line
 
@@ -11,7 +11,7 @@ write-up is prepared in advance. It becomes a proof when one of the cluster jobs
 
 and a referee has repeated the check below on the certificate file. The values A, I, C, D, n, N, H are read from
 that line (an exponent that is missing in the line is 0). If no job prints this line, nothing here holds; see
-`result.md` for what the other endings mean.
+`result.md`, Section 6, for what the other endings mean.
 
 ## Statement
 

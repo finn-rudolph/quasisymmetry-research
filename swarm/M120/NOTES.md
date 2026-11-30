@@ -1,32 +1,24 @@
-STATUS 21:50 | now: everything left waits on the cluster; nothing runs on the workstation; I record relayed results until "wrap up" or 23:30 | since last: EXACT, part (i): J_17 is empty on the line (s0, h0, g0) = (s, 0, 2s), s != 0 (ILINE7C: CERTIFICATE OK, kappa^4 s^14, degree 18, sha256 16a2326c..; result.md item 8, PROOF_A.md Theorem I); LUCERT19 parity 1: K_19 = 0; CERT21B (31015961) waits on LUPROBE21B (running since 21:28) | next: record ILINE7, ILINE7B, MODELCERT, LUCERT19 parity 0 when relayed
+STATUS 22:10 | END OF THE LANE (wrap-up asked by the orchestrator; not resumed). result.md is final; nothing runs on the workstation | since last: EXACT, part (i): J_17 is empty on a second line of h0 = 0, (s0, h0, g0) = (-s/2, 0, 2s) (ILINE7B: kappa^8 s^10, degree 18, sha256 9bde771b..); result.md rewritten (E1-E8, C1, P1-P5, Section 6: ten pending cluster jobs and how to read each end); every stored certificate re-checked with the final certcheck.py at 21:57 | next: nobody; for a referee: result.md Section 0, then PROOF_A.md; for the cluster jobs: result.md Section 6
 
 # M120 notes
 
 (started 2026-11-29 07:20; limit 17:20; the first agent was stopped at 10:05, this one continued at 10:08)
 (third agent from 19:35, after the reboot; limit 21:00 unless the user extends it)
 
-## State at the end of the lane (29 Nov, 21:30; the lane is not resumed)
+## State at the end of the lane (29 Nov, 22:10; the lane is not resumed)
 
-Everything a reader needs is in `result.md` (results with evidence levels, the table of pending cluster jobs and
-how to read each end, ideas), `PROOF_A.md` (the exact statements: Theorems A, A', A'', A'''), `PROOF_B.md`
-(conditional write-up of part (b) for a `CERTIFICATE OK` of LUCERT19 / LUCERT20B) and `cluster/README.md` (every
-request with its command). Short form:
-- Exact: part (a) (h0 = 0); the lines g0 = -2 h0 and g0 = 8 h0 at stage 17; the whole (h0, g0)-plane for the
-  jets with all t_{k,1} = 0 (stage 15, one universal certificate of degree 17).
-- Part (b) in general: open. Mod p: no universal form at degree 18 at stage 17 (LUCERT18). In two models the
-  universal degree is the line degree + 3 (14 -> 17 with all t = 0; 15 -> 18 with t2 = t3 = 0: MODELA, MODELB), so
-  21 is the predicted degree. Pending: LUCERT19, LUCERT20B (probe + certificate at 19, 20), LUPROBE21B (probe at
-  21, 32-bit storage, running since 21:28) -> CERT21B (the exact certificate at 21, checkpointed; resubmit the same
-  command if the time limit kills it), MODELCERT (exact certificate for the jets with t21 = t31 = 0).
-- Part (i): EXACT on the line (s0, h0, g0) = (s, 0, 2s) at stage 17 (ILINE7C, 21:46: kappa^4 s^14 in the ideal,
-  degree 18; PROOF_A.md, Theorem I; result.md item 8).
-- Part (i): mod p a pure statement of degree 19 on the line (s0, h0, g0) = (-s/2, -s, 2s) at stage 17; ILINE7 was
-  lifting its certificate; ILINE6 (stage 15) had nothing at 19; ILINE7B, ILINE7C: two lines of the plane h0 = 0.
-- New tools of this evening: `lane/luprobe.py`, `lane/lucert_auto.py`, `lane/model_probe.sh`, `lane/ms_i.py`,
-  `maccert.py --cols/--newvars`, lines `A:B1:B0` and `aff:g=C`, the blocked `eliminate` in `dixon_abcd.c`,
-  `exporter2.py --afree`, `sysgen7.py a=free`.
-- The estimates of the 19:45 report below are superseded: its odds for degrees 18-20 were too high (it sized the
-  universal problem from the lines).
+Read `result.md` (final): results E1-E8 (exact), C1 (the equations), P1-P5 (mod p), the tools, the pending cluster
+jobs and how to read each end (Section 6), what failed, ideas. `PROOF_A.md` has the exact statements (Theorems A,
+A', A'', A''', I, I'); `PROOF_B.md` is the conditional write-up of part (b) for a `CERTIFICATE OK` of LUCERT19,
+LUCERT20B or CERT21B; `cluster/README.md` has every request with its command.
+- Exact: part (a) (E1); the lines g0 = -2 h0 and g0 = 8 h0 at stage 17 (E2, E3); the whole plane for the jets with
+  all t_{k,1} = 0 (E4); part (i) on the lines (s0, h0, g0) = (s, 0, 2s) and (-s/2, 0, 2s) at stage 17 (E7, E8).
+- Part (b) in general: open. Mod p there is no universal form at degree 18 (and none at 19 in parity 1); two
+  models have universal degree = line degree + 3, which predicts 21. Running: LUPROBE21B (probe at 21) with
+  CERT21B behind it (the exact certificate; resubmit the same command if the time limit kills it), LUCERT19,
+  LUCERT20B, MODELCERT, ILINE6, ILINE7.
+- The rest of this file is the history of the three agents. The 19:45 report below is superseded in its
+  estimates: its odds for degrees 18-20 were too high (it sized the universal problem from the lines).
 
 ## Report to the orchestrator, 19:45 (the user decides on the time limit from it)
 
