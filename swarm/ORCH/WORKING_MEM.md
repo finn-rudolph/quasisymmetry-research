@@ -4,7 +4,7 @@ Only the current state (`rules/ORCH.md`). Current round: R13 (`rounds/R13/LANES.
 round of the new process; its aim is agreed with the user after M119. R12 was not closed: R13's close merges
 everything since commit 7f3423a (named at the top of R13's `LANES.md`).
 
-## Now (30 Nov 01:40)
+## Now (30 Nov 01:45)
 
 - M120 ENDED 29 Nov 22:05; refereed 22:07-23:03 (`swarm/M120/REVIEW.md`, c8d6c99): E1 (part (a)), E2-E3 (lines of
   (b)), E4-E6, E7-E8 ((i) lines) ACCEPTED; ILINE7 and MODELCERT ACCEPTED after REFCHK1 (31026947, passed 23:07);
@@ -18,10 +18,12 @@ everything since commit 7f3423a (named at the top of R13's `LANES.md`).
   user: closing the round, graph changes, rules.
 - M121 DROPPED before launch (30 Nov 00:26): its brief writer's first test tripped the agreed stop rule (no pure line
   identity up to degree 22 on M119's raw stage-10/11 system; `swarm/M121/BRIEF_NOTES.md`).
-- Running (30 Nov 01:40): M123 (Opus max, cores 0-7, 5 GB, until 13:40; ID in `swarm/.state/M123.agent`): (i) at stage
+- Running (30 Nov 01:45): M123 (Opus max, cores 0-7, 5 GB, until 13:40; ID in `swarm/.state/M123.agent`): (i) at stage
   10 on whole lines by family certificates on M119's degree-18 matrix; its brief writer took part (b) out (a family
-  certificate of beta-degree K is a universal identity at 18 + K, which LUPROBE21B/CERT21D test). M122's referee
-  (Opus xhigh, cores 8-11, 3 GB; ID in `swarm/.state/M122.referee`).
+  certificate of beta-degree K is a universal identity at 18 + K, which LUPROBE21B/CERT21D test). M124 (Opus xhigh,
+  cores 8-11, 3 GB, until 04:45; ID in `swarm/.state/M124.agent`): fixes of M122's review, resumable LU.
+- M122 refereed (`swarm/M122/REVIEW.md`): tool ACCEPTED; until M124's fix, run M122's scripts with one fresh output
+  directory per question (they reuse RESULT lines of another question). CERT21D is safe as submitted.
 - Fixed 30 Nov 01:5x: `swarm/sw run` now prints its memory hint also for exit 143 when the scope's Result is oom-kill
   (M123's brief writer lost six runs to the silent case).
 - M122 ENDED 01:01: resumable probe + LU file (`swarm/M122/lane/`, drop-in for M120's scripts: use them for any long
@@ -38,7 +40,7 @@ everything since commit 7f3423a (named at the top of R13's `LANES.md`).
   so explicit curve lists), never minors; drop one-prime and modular-lift routes; park X58's lanes.
 - Memory: one 9 GB cap for all agents' runs on the workstation (`HOWTO.md`, Agents).
 - Cluster checkout cleaned 28 Nov (R13 `JOBS.md` NOTE row); `HOWTO.md` checks it before every submission.
-- Next free IDs: M124, X59, S2.
+- Next free IDs: M125, X59, S2.
 - Watcher: restarted 29 Nov 19:4x (background Bash task of this session; restart after every exit). Its patterns:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig'`.
 
