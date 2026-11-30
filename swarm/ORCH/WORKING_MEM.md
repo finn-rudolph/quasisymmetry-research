@@ -4,11 +4,16 @@ Only the current state (`rules/ORCH.md`). Current round: R13 (`rounds/R13/LANES.
 round of the new process; its aim is agreed with the user after M119. R12 was not closed: R13's close merges
 everything since commit 7f3423a (named at the top of R13's `LANES.md`).
 
-## Now (29 Nov 07:20)
+## Now (29 Nov 19:40)
 
-- Running: M120 (Fable xhigh, Agent tool, background, cores 0-7, 6 GB; 29 Nov 07:20 to 21:00 (extended by the user for a 4 h suspend from
-  15:10); continued by a fresh agent from
-  10:10 after an accidental stop; agent ID in `swarm/.state/M120.agent`): (ii-a) at every real (h0, g0), including its part (c), the second exporter (no X59: the user, 29 Nov).
+- Running: M120 (Fable xhigh, Agent tool, background, cores 0-7, 6 GB; started 29 Nov 07:20; limit 21:00 (extended by
+  the user for the 4 h suspend from 15:10); continued by fresh agents from 10:10 (accidental stop) and from 19:40 (the
+  session ended; the workstation rebooted ~19:22); agent ID in `swarm/.state/M120.agent`): (ii-a) at every real
+  (h0, g0), including its part (c), the second exporter (no X59: the user, 29 Nov). The 19:40 agent first returns a
+  quick report (state, what is in reach, estimates); the user then decides on a longer limit; continue it by
+  SendMessage with the decision.
+- M120's cluster jobs (19:33): LINEPURE and EXPORTER2 done (OUT rows); UNIVPURE, UNIVPURE2, UNIVPURE7, UNIVPURE7B,
+  UNIVPURE8 running; UNIVCERT7, UNIVCERT7B pending on dependencies.
 - Done 28 Nov: M112/AXREPRO check (29caeb2, ACCEPTED, relative to one exporter); M119 (ad36c71,
   the user's ultra experiment: sound; (i) at stage 10 known; modestly new: exact points, explicit surface containing
   Z, planes, J_8 nonempty); `rounds/R13/STRATEGY.md` (8646af4); M120's brief (`swarm/M120/BRIEF.md`, `BRIEF_NOTES.md`).
@@ -17,8 +22,7 @@ everything since commit 7f3423a (named at the top of R13's `LANES.md`).
 - Memory: one 9 GB cap for all agents' runs on the workstation (`HOWTO.md`, Agents).
 - Cluster checkout cleaned 28 Nov (R13 `JOBS.md` NOTE row); `HOWTO.md` checks it before every submission.
 - Next free IDs: M121, X59, S2.
-- Cluster: nothing queued or running (28 Nov 22:48).
-- Watcher: running since 29 Nov 07:3x (background Bash task of this session; restart after every exit). Its patterns:
+- Watcher: restarted 29 Nov 19:4x (background Bash task of this session; restart after every exit). Its patterns:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig'`.
 
 ## Waiting for the user
