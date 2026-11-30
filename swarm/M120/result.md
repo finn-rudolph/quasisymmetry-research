@@ -1,4 +1,4 @@
-Last updated 2026-11-29 21:10 by M120 (Claude Fable 5.2)
+Last updated 2026-11-29 21:15 by M120 (Claude Fable 5.2)
 
 **The lane ends on 29 Nov at 23:30 (or at the orchestrator's "wrap up") and is not resumed.** Cluster jobs of the
 lane are still running or queued then: the section "Pending cluster jobs" says how to read each of them without
@@ -42,6 +42,17 @@ recursion behind them is M112's).
    (the exporter with b = -g/4; sha256 d074541e..); logs `scratch/lane/line2/cert.log`, `check.log`
    (`CERTIFICATE OK`); rebuilt in 33 min by the last two commands of `scratch/lane/line2/run.sh`. Exact, two
    checkers, relative to the exporter at M = 7. Both lines 1b and 1c lie in D_ell,0 = {g0 (g0 - 4 h0) > 0}.
+1d. **The whole plane, exact, for the jets with t_{2,1} = t_{3,1} = .. = t_{6,1} = 0 (stage 15).** For every real
+   or complex (h0, g0) with g0 != 0, every chi in J_15(h0, g0, 0) whose plane data t_{k,1}, k = 2..6, vanish has
+   nr2 = 0; no exceptional set. kappa^2 g^13 r2 lies in the universal ideal (kappa, b, g free) of the 29 stage-15
+   equations with t_2 = .. = t_6 = 0, weighted degree 17: 15893 terms, DEN of 19079 bits.
+   Certificate `scratch/lane/lu/m2_cert/cert_D17_k_2_g_13_r2.cert` (77 MB, not in git), sha256
+   dd8e66052f4f86791aa72bfede80b3e023971b543cbdcfebe372b2c20435fd78; log with the checker's line:
+   `lane/model_allt0_univ_cert.txt`. Rebuilt in 3 min (5 GB, no Singular):
+   `SW_MEM_GB=5 swarm/sw run M120 swarm/M120/lane/lucert_auto.py univ 17 OUT --raw swarm/M120/lane/raw29.json --zero t2j1,t3j1,t4j1,t5j1,t6j1 --threads 6 --batch 300`
+   (probe by elimination, target, certificate, `certcheck.py`). Exact, two checkers, relative to the exporter.
+   This is the universal certificate of part (b) for a sub-family of jets: the proof of concept of the route
+   (and of `luprobe.py`, `maccert.py --cols`, `lucert_auto.py`), not a step of the theorem.
 2. **Exact: h0 = 0, jets with t_{2,1} = t_{3,1} = 0 have nr2 = 0 (every g0 != 0).** kappa^10 s^3 r2 lies in
    I^h + (t2, t3), degree 15.
    - Certificate in git: `lane/cert_leafA_15.txt` (2277 terms, 2559-bit denominator); check:
@@ -199,7 +210,7 @@ of the 47 stage-17 equations (`lane/raw_m7.json`).
 | UNIVPURE8 (30978787), running | stage-19 system (72 equations): line b = g done (nothing at 16, 17; the 14 forms at 18); universal 17 done (`dimension 0`); universal 18 running since 17:49 | `K_D: dimension N > 0` at universal degree 18 while LUCERT18 says K_18 = 0: stage 19 has a universal form where stage 17 has none; the job to run is then `lucert_auto.py univ 18 OUT --raw <raw_m8.json of that job>` (the system is in its output directory). `dimension 0`: nothing new |
 | ILINE6 (31009628), running; at 20:35: D = 19: `K_D = 0`, D = 20 running | part (i), stage 15, line (a, b, g) = s (1,1,1) [(s0, h0, g0) = (-s/2, -s, 2s); M112's point is s = 1]: `lucert_auto.py 1:1:1 D .. --mult 1` for D = 19, 20, 21 | `CERTIFICATE OK: .. DEN * (k^X*s^Y) = .. line 1:1:1 .. degree [D]` = EXACT: s^Y lies in the ideal of the 29 equations with a kept, so J_15(-s, 2s, -s/2) is empty for every s != 0: part (i) on that line (one exporter; relative to M112's equations with a). `RESULT: K_D = 0 at degree D` for all three degrees: the pure degree on the line is above 21; (i) is then not a pure-degree statement of moderate size ("Part (i)" in "Ideas") |
 | **ILINE7** (31009630), running | the same line at stage 17 (`lane/raw_i_m7_L111.json`, line written `0:1`), D = 18, 19, 20. At 20:35: D = 18: `K_D = 0`; **D = 19, parity 0: K_D of dimension 7: kappa s^18, kappa^3 s^16, .., kappa^13 s^6 lie in the ideal (mod p)**; the certificate for kappa s^18 was in its lifting phase (rank 32949 dense) | as ILINE6 with J_17: `CERTIFICATE OK: .. DEN * (k^1*s^18) = .. line 0:1 .. degree [19]` = EXACT: part (i) at stage 17 on the whole line (s0, h0, g0) = (-s/2, -s, 2s), s != 0 |
-| MODELA (requested 21:03) | universal probes of the stage-17 model with t_{2,1} = t_{3,1} = 0 (`model_probe.sh`), degrees 17-21 | every `RESULT: K_D = 0 at degree D` also holds for the REAL universal stage-17 ideal (mod p). Last line `MODEL: a form at degree D`: D is a lower bound for the real universal degree (the model's lines have forms at 15). `MODEL: K_D = 0 for D = 17..21`: the real universal degree is 22 or more: the pure universal route is dead at stage 17 |
+| MODELA (requested 21:03) | universal probes of the stage-17 model with t_{2,1} = t_{3,1} = 0 (`model_probe.sh`), degrees 17-21 | every `RESULT: K_D = 0 at degree D` also holds for the REAL universal stage-17 ideal (mod p). Last line `MODEL: a form at degree D`: D is a lower bound for the real universal degree (the model's lines have forms at 15). A form at 18 = the gap of 3 of the smaller model (lines 15, universal 18): the real degree is then probably 21 (LUPROBE21 decides). A form only at 19 or later = a gap of 4 or more: the real degree is then probably 22 or more. `MODEL: K_D = 0 for D = 17..21`: the real universal degree is 22 or more: the pure universal route is dead at stage 17 |
 | MODELB (requested 21:03) | the same model at stage 15, degrees 18-21 | the same for the real stage-15 ideal; with MODELA it shows whether the gap of 3 seen in the smaller model persists |
 | **LUPROBE21** (requested 21:03; to run after MODELA if that finds a form; 1.3 TB) | `lucert_auto.py univ 21 --probe-only`: the real universal stage-17 ideal at degree 21 (dense block 1196.9 GB per parity; about 20 h per parity) | `K_D: dimension N ..; target chosen: k^A*b^I*g^C*r2 (degree 21 ..)`: mod p (CLAIM) the first target of (ii-a) holds at every (h0, g0) with g0 != 0 (h0 != 0 if I > 0) with no exceptional set, as ONE identity of degree 21; the exact certificate is then a job of known size that no pending job runs ("Ideas", 1). `RESULT: K_D = 0 at degree 21`: universal degree >= 22: out of reach. Cancel it if LUCERT19 or LUCERT20B finds K_D != 0 |
 

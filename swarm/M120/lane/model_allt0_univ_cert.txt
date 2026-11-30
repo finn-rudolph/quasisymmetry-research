@@ -1,0 +1,47 @@
+/home/d92/Code/mhd/.venv/bin/python /home/d92/Code/mhd/swarm/M120/lane/luprobe.py univ 17 swarm/M120/scratch/lane/lu/m2_cert/forms_D17_p1.txt --raw swarm/M120/lane/raw29.json --mult r2 --prime 2147483647 --threads 6 --parity 1 --work swarm/M120/scratch/lane/lu/m2_cert/work_probe_D17 --cols swarm/M120/scratch/lane/lu/m2_cert/cols_D17 --zero t2j1,t3j1,t4j1,t5j1,t6j1
+[      0 s] univ, zero ('t2j1', 't3j1', 't4j1', 't5j1', 't6j1'), extra (), system raw29.json: 17 variables, 29 generators, degree 17, multiplier r2, prime 2147483647
+[      1 s] parity 1: abcd probe: 25609 rows, 34757 columns (72 target columns), 10726 triangular pivot rows; dense block 14883 x 24031 = 2.7 GB
+[      1 s]   READ N=25609 r=34757 r1=10726 r2=24031 p=2147483647 nnz=2449212 time 0
+[      2 s]   SCHUR 14883 x 24031 time 0
+[     20 s]   PROBE rank=22294 (triangular 10726, dense 11568 of 24031 columns, 14883 rows) target pivots 64 time 19
+[     21 s] RESULT parity 1: 34757 monomials of degree 17, dim I_D = 22294 (triangular 10726); K_D: dimension 64 (of 72 target monomials (forms in ['k', 'b', 'g'] times the multiplier) with this parity; multiplier r2)
+[     21 s] RESULT parity 1: monomials mu with mu * r2 in the ideal: k^2*g^13, k^2*b^1*g^12, k^2*b^2*g^11, k^2*b^3*g^10, k^2*b^4*g^9, k^2*b^5*g^8, k^2*b^6*g^7, k^2*b^7*g^6, k^2*b^8*g^5, k^2*b^9*g^4, k^2*b^10*g^3, k^2*b^11*g^2, k^2*b^12*g^1, k^4*g^11, k^4*b^1*g^10, k^4*b^2*g^9, k^4*b^3*g^8, k^4*b^4*g^7, k^4*b^5*g^6, k^4*b^6*g^5, k^4*b^7*g^4, k^4*b^8*g^3, k^4*b^9*g^2, k^4*b^10*g^1, k^6*g^9, k^6*b^1*g^8, k^6*b^2*g^7, k^6*b^3*g^6, k^6*b^4*g^5, k^6*b^5*g^4, k^6*b^6*g^3, k^6*b^7*g^2, k^6*b^8*g^1, k^8*g^7, k^8*b^1*g^6, k^8*b^2*g^5, k^8*b^3*g^4, k^8*b^4*g^3, k^8*b^5*g^2, k^8*b^6*g^1, k^10*g^5, k^10*b^1*g^4, k^10*b^2*g^3, k^10*b^3*g^2, k^10*b^4*g^1, k^12*g^3, k^12*b^1*g^2, k^12*b^2*g^1
+[     21 s] pivot columns (maccert.py --cols) written to swarm/M120/scratch/lane/lu/m2_cert/cols_D17_p1.txt
+[     21 s] K_D: total dimension 64; basis written to swarm/M120/scratch/lane/lu/m2_cert/forms_D17_p1.txt
+K_D: dimension 64 (parities probed: 1 of 2); 48 monomials; target chosen: k^2*g^13*r2 (degree 17, parity 1)
+/home/d92/Code/mhd/.venv/bin/python /home/d92/Code/mhd/swarm/M120/lane/maccert.py univ 17 k^2*g^13*r2 swarm/M120/scratch/lane/lu/m2_cert/cert_D17_k_2_g_13_r2.cert --raw swarm/M120/lane/raw29.json --prime 2147483647 --threads 6 --solver abcd --batch 300 --work swarm/M120/scratch/lane/lu/m2_cert/work_cert_D17_k_2_g_13_r2 --cols swarm/M120/scratch/lane/lu/m2_cert/cols_D17_p1.txt --zero t2j1,t3j1,t4j1,t5j1,t6j1
+[      0 s] line univ, zero ('t2j1', 't3j1', 't4j1', 't5j1', 't6j1'), extra (): 17 variables, 29 generators, degree 17, parity 1: 34757 columns, 25609 rows; max |coefficient| 36 bits
+[      0 s] 0 leading monomials mod 2147483647; dim of the graded piece mod p = 22294 (pivot columns from swarm/M120/scratch/lane/lu/m2_cert/cols_D17_p1.txt)
+[      1 s] abcd: 25609 rows, 22294 columns, 10726 triangular pivot rows, dense part 11568
+[      1 s]   READ N=25609 r=22294 r1=10726 r2=11568 p=2147483647 nnz=2334803 time 0
+[      2 s]   SCHUR 14883 x 11568 time 0
+[      2 s]   LU column 1024 (scanned 1024) of 11568 time 1
+[      3 s]   LU column 2048 (scanned 2048) of 11568 time 1
+[      4 s]   LU column 3008 (scanned 3008) of 11568 time 2
+[      6 s]   LU column 4032 (scanned 4032) of 11568 time 4
+[      8 s]   LU column 5056 (scanned 5056) of 11568 time 7
+[     11 s]   LU column 6016 (scanned 6016) of 11568 time 9
+[     12 s]   LU column 7040 (scanned 7040) of 11568 time 11
+[     14 s]   LU column 8000 (scanned 8000) of 11568 time 12
+[     15 s]   LU column 9024 (scanned 9024) of 11568 time 14
+[     17 s]   LU column 10048 (scanned 10048) of 11568 time 15
+[     17 s]   LU column 11008 (scanned 11008) of 11568 time 16
+[     17 s]   LU rank=11568 time 16
+[     17 s]   READY
+[     35 s]   BATCH total=300 time 34
+[     36 s] abcd: 300 lifting steps, reconstruction not yet
+[     54 s]   BATCH total=600 time 52
+[     56 s] abcd: 600 lifting steps, reconstruction not yet
+[     73 s]   BATCH total=900 time 72
+[     76 s] abcd: 900 lifting steps, reconstruction not yet
+[     94 s]   BATCH total=1200 time 93
+[     98 s] abcd: 1200 lifting steps, reconstruction not yet
+[    115 s]   BATCH total=1500 time 114
+[    123 s] abcd: 1500 lifting steps, reconstruction found
+[    124 s] denominator 19079 bits, largest numerator 19157 bits, 15893 non-zero cofactor coefficients
+[    124 s] exact check on all 34757 columns: PASSED
+[    125 s] RESULT: CERTIFICATE VERIFIED: k^2*g^13*r2 lies in the ideal over Q (degree 17); written to swarm/M120/scratch/lane/lu/m2_cert/cert_D17_k_2_g_13_r2.cert, sha256 dd8e66052f4f86791aa72bfede80b3e023971b543cbdcfebe372b2c20435fd78
+CERTIFICATE OK: 19079-bit DEN * (k^2*g^13*r2) = sum of 15893 terms NUM * m * F_j; line univ, zero ['t2j1', 't3j1', 't4j1', 't5j1', 't6j1'], extra [], degree [17]; sha256 of the file dd8e66052f4f86791aa72bfede80b3e023971b543cbdcfebe372b2c20435fd78
+dd8e66052f4f86791aa72bfede80b3e023971b543cbdcfebe372b2c20435fd78  swarm/M120/scratch/lane/lu/m2_cert/cert_D17_k_2_g_13_r2.cert
+48762baaeebabbfb2e789bfb78b744cdeae77309c32645f7d52f8bb7cf2f6487  swarm/M120/lane/raw29.json
+exit 0
