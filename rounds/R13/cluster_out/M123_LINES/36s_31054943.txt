@@ -1,0 +1,30 @@
+cluster_out.py copy of job 31054943 (request M123/LINES), 11-30 08:29 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+31054943|M123-lines-36s|mit_preemptable|COMPLETED|0:0|03:18:47|1-00:00:00|2026-11-30T04:12:04|2026-11-30T07:30:51|0|node2428|32|96G||~/orcd/scratch/orch/mhd_m123_lines|~/orcd/scratch/orch/mhd_m123_lines/../out/M123/LINES/slurm-36s-%j.out
+31054943.batch|batch||COMPLETED|0:0|03:18:47||2026-11-30T04:12:04|2026-11-30T07:30:51||node2428|32||17284316K||
+31054943.extern|extern||COMPLETED|0:0|03:18:47||2026-11-30T04:12:04|2026-11-30T07:30:51||node2428|32||||
+
+== Slurm log slurm-36s-31054943.out (2945 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd_m123_lines/../out/M123/LINES/slurm-36s-31054943.out
+host node2428 job 31054943 restart 0 start 2026-11-30T04:12:08-05:00 checkout bd5099c8: mkdir -p ../out/M123/LINES/36s && bash swarm/M123/lane/gen_residuals.sh ../out/M123/LINES/36s/res && bash swarm/M123/lane/auto_cert.sh ../out/M123/LINES/36s 36s 45 52 ../out/M123/LINES/36s/res/full_residuals.txt "t 3 6 t 1" --weights 8,6,4,4,2,1 --tvar t --tmax 30 --guard-target "t" --divide-guards "t" --threads 32 --batch 1000
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+wrote full_residuals.txt; shifts [(-3, -2, -1), (-2, -2, -1), (-5, -3, -2), (-4, -3, -2), (-5, -4, -2), (-5, -3, -2), (-4, -3, -2), (-7, -4, -3), (-6, -4, -3), (-7, -5, -3)]
+../out/M123/LINES/36s/res/m119/full_residuals.txt: OK
+[      1 s] variables ['A', 'B', 'C', 'Y', 'Z', 't'], weights (8, 6, 4, 4, 2, 1), D = 45: 31337 rows, 32606 columns; generator degrees [15, 12, 19, 17, 22, 20, 17, 24, 22, 27]
+[     93 s] RESULT probe D = 45: rank 27490 (triangular 11022) of 31337 rows; the row space meets the span of the 31 targets in dimension 0; target monomials in the row span mod p: none
+[      1 s] variables ['A', 'B', 'C', 'Y', 'Z', 't'], weights (8, 6, 4, 4, 2, 1), D = 46: 36421 rows, 36352 columns; generator degrees [15, 12, 19, 17, 22, 20, 17, 24, 22, 27]
+[    117 s] RESULT probe D = 46: rank 31352 (triangular 12599) of 36421 rows; the row space meets the span of the 31 targets in dimension 17; target monomials in the row span mod p: t^21, t^20, t^19, t^18, t^17, t^16, t^15, t^14, t^13, t^12, t^11, t^10, t^9, t^8, t^7, t^6, t^5
+[    117 s] RESULT probe D = 46: lowest-degree d(t) in the row span: degree 5, mod p factors (t - 0)^5
+[    117 s] RESULT probe D = 46: d(t) is a guard product mod p: target (t)^5
+== 36s: a target lies in the row span at D = 46 (mod p); exact certificate
+[    119 s] RESULT probe D = 46: rank 31352 (triangular 12599) of 36421 rows; the row space meets the span of the 31 targets in dimension 17; target monomials in the row span mod p: t^21, t^20, t^19, t^18, t^17, t^16, t^15, t^14, t^13, t^12, t^11, t^10, t^9, t^8, t^7, t^6, t^5
+[    119 s] RESULT probe D = 46: lowest-degree d(t) in the row span: degree 5, mod p factors (t - 0)^5
+[    119 s] RESULT probe D = 46: d(t) is a guard product mod p: target (t)^5
+[    119 s] solving for the target (t)^5
+[  11456 s] EXACT CHECK (python-flint fmpz_mpoly): sum NUM_i m_i F_j_i == DEN * ((t)^5): True; 29926 rows used; DEN 230267 bits, numerators up to 230336 bits
+[  11461 s] RESULT: CERTIFICATE VERIFIED; written to ../out/M123/LINES/36s/36s_D46.cert (1723.6 MB)
+CERTIFICATE OK: sum NUM * m * F_j = DEN * (1*(0, 0, 0, 0, 0, 5)) over Z with 29926 rows; DEN has 230267 bits; generators recomputed from the residual file (sha256 f75c7748523b1cda...); family: params t; h = 3; g = 6; s = t; eps = 1; guards none; divided t
+0ec2a7a2802786dce00764db5123cfb540d4a24fddca159162674030b7260cd1  ../out/M123/LINES/36s/36s_D46.cert
+rc=0 end 2026-11-30T07:30:50-05:00
+
