@@ -169,7 +169,10 @@ do_run() {
   export PYTHONPATH="$ROOT/swarm/$id:$ROOT${PYTHONPATH:+:$PYTHONPATH}"
   "${wrap[@]}" taskset -c "$cores" timeout "$t" "$py" "$@"
   rc=$?
-  [ "$rc" -ne 137 ] || echo "[sw] killed (signal 9): most likely above ${mem} GB resident memory (SW_MEM_GB; the cap is the RAM available at the start less 1 GB, at least 6), or all agents' runs together above the shared cap (swarm.slice: the RAM less 6 GB)"
+  # a cgroup OOM kill inside the scope makes systemd stop the whole scope: the run then ends with 143 (SIGTERM), not
+  # 137 (M123's brief writer, 30 Nov); the scope's Result tells
+  if [ "$rc" -ne 0 ] && [ -n "${unit:-}" ] && [ "$(systemctl --user show "$unit.scope" -p Result --value 2>/dev/null)" = oom-kill ]; then rc_oom=1; fi
+  [ "$rc" -ne 137 ] && [ -z "${rc_oom:-}" ] || echo "[sw] killed for memory (exit $rc): most likely above ${mem} GB resident memory (SW_MEM_GB; the cap is the RAM available at the start less 1 GB, at least 6), or all agents' runs together above the shared cap (swarm.slice: the RAM less 6 GB)"
   # children that left the process group (e.g. msolve started by qslib in its own session) die with the scope (M83)
   [ -z "${unit:-}" ] || systemctl --user stop "$unit.scope" 2>/dev/null || true
   [ "$rc" -ne 124 ] || echo "[sw] stopped after ${t}s (prefix the command with SW_TIMEOUT=<seconds> for a longer limit)"
