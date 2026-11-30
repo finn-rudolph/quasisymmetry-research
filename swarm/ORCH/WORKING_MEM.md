@@ -4,7 +4,7 @@ Only the current state (`rules/ORCH.md`). Current round: R13 (`rounds/R13/LANES.
 round of the new process; its aim is agreed with the user after M119. R12 was not closed: R13's close merges
 everything since commit 7f3423a (named at the top of R13's `LANES.md`).
 
-## Now (29 Nov 23:56)
+## Now (30 Nov 00:35)
 
 - M120 ENDED 29 Nov 22:05; refereed 22:07-23:03 (`swarm/M120/REVIEW.md`, c8d6c99): E1 (part (a)), E2-E3 (lines of
   (b)), E4-E6, E7-E8 ((i) lines) ACCEPTED; ILINE7 and MODELCERT ACCEPTED after REFCHK1 (31026947, passed 23:07);
@@ -16,10 +16,12 @@ everything since commit 7f3423a (named at the top of R13's `LANES.md`).
   cluster jobs with its code where sensible. When M121 ends: referee, then the follow-up lanes the referee
   recommends; keep going by judgement. Every incoming cluster result is checked by a referee agent. Not without the
   user: closing the round, graph changes, rules.
-- Running (29 Nov 23:56): M121's brief writer (Opus xhigh, cores 0-7, 5 GB; agent ID in `swarm/.state/M121.briefwriter`;
-  (i) by M120's certificates on M119's raw stage-10/11 system, assessment D1); show its brief to the user before launch.
-  M122 (Opus xhigh, cores 8-11, 3 GB, until 30 Nov 02:56; agent ID in `swarm/.state/M122.agent`): resumable probe, then
-  replacement requests for LUCERT20B (and LUPROBE21B if preempted). Held: D2 pricing (Opus), D5 theory.
+- M121 DROPPED before launch (30 Nov 00:26): its brief writer's first test tripped the agreed stop rule (no pure line
+  identity up to degree 22 on M119's raw stage-10/11 system; `swarm/M121/BRIEF_NOTES.md`).
+- Running (30 Nov 00:3x): M123's brief writer (Opus xhigh, cores 0-7, 5 GB; ID in `swarm/.state/M123.briefwriter`):
+  family pricing (assessment D2 for (i); M120 referee step 2 for (b)); launch M123 on Opus max after it, by its
+  advice. M122 (Opus xhigh, cores 8-11, 3 GB, until 02:56; ID in `swarm/.state/M122.agent`): resumable probe written,
+  tests identical; next its cluster requests LUCERT20C, LUPROBE21C.
 - Preemption: LUCERT19 restarted from scratch 22:11, LUCERT20B twice; the long probes (LUCERT20B, LUPROBE21B) do not
   checkpoint (flagged to the user 23:0x).
 - M120's cluster jobs: `rounds/R13/JOBS.md`. The Singular route (UNIVPURE7B, UNIVCERT7B, UNIVCERT7) duplicates the
@@ -32,7 +34,7 @@ everything since commit 7f3423a (named at the top of R13's `LANES.md`).
   so explicit curve lists), never minors; drop one-prime and modular-lift routes; park X58's lanes.
 - Memory: one 9 GB cap for all agents' runs on the workstation (`HOWTO.md`, Agents).
 - Cluster checkout cleaned 28 Nov (R13 `JOBS.md` NOTE row); `HOWTO.md` checks it before every submission.
-- Next free IDs: M123, X59, S2.
+- Next free IDs: M124, X59, S2.
 - Watcher: restarted 29 Nov 19:4x (background Bash task of this session; restart after every exit). Its patterns:
   `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-| M67-cenq-[0-9]| m75leaf_| S1-|probe-| M97-z0cen-| M93-lintorig'`.
 
