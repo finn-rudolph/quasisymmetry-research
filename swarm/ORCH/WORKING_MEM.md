@@ -4,7 +4,7 @@ Only the current state (`rules/ORCH.md`). Current round: R13 (`rounds/R13/LANES.
 round of the new process; its aim is agreed with the user after M119. R12 was not closed: R13's close merges
 everything since commit 7f3423a (named at the top of R13's `LANES.md`).
 
-## Now (30 Nov 01:10)
+## Now (30 Nov 01:40)
 
 - M120 ENDED 29 Nov 22:05; refereed 22:07-23:03 (`swarm/M120/REVIEW.md`, c8d6c99): E1 (part (a)), E2-E3 (lines of
   (b)), E4-E6, E7-E8 ((i) lines) ACCEPTED; ILINE7 and MODELCERT ACCEPTED after REFCHK1 (31026947, passed 23:07);
@@ -18,9 +18,12 @@ everything since commit 7f3423a (named at the top of R13's `LANES.md`).
   user: closing the round, graph changes, rules.
 - M121 DROPPED before launch (30 Nov 00:26): its brief writer's first test tripped the agreed stop rule (no pure line
   identity up to degree 22 on M119's raw stage-10/11 system; `swarm/M121/BRIEF_NOTES.md`).
-- Running (30 Nov 01:10): M123's brief writer (Opus xhigh, cores 0-7, 5 GB; ID in `swarm/.state/M123.briefwriter`):
-  family pricing (assessment D2 for (i); M120 referee step 2 for (b)); launch M123 on Opus max after it, by its
-  advice. M122's referee (Opus xhigh, cores 8-11, 3 GB; ID in `swarm/.state/M122.referee`).
+- Running (30 Nov 01:40): M123 (Opus max, cores 0-7, 5 GB, until 13:40; ID in `swarm/.state/M123.agent`): (i) at stage
+  10 on whole lines by family certificates on M119's degree-18 matrix; its brief writer took part (b) out (a family
+  certificate of beta-degree K is a universal identity at 18 + K, which LUPROBE21B/CERT21D test). M122's referee
+  (Opus xhigh, cores 8-11, 3 GB; ID in `swarm/.state/M122.referee`).
+- For the user: `swarm/sw run` reports a memory kill as 143 (SIGTERM from systemd), not 137, so its memory hint does
+  not print (M123's brief writer lost six runs); a small fix in swarm/sw.
 - M122 ENDED 01:01: resumable probe + LU file (`swarm/M122/lane/`, drop-in for M120's scripts: use them for any long
   probe or certificate job; a rule line in CLUSTER.md is the user's call). CERT21D (31040320, M122's code, after
   LUPROBE21B) replaced CERT21B. If LUPROBE21B is preempted: M122 README LUPROBE21C + CERT21C (cancel CERT21D).
