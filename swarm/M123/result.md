@@ -58,6 +58,26 @@ msolve (F4 mod p, guard by a Rabinowitsch row) on the same families: ray 1.4 s; 
 (1, -2, s) 57 s, 0.8 GB, both [1] at two primes; plane h0 = s0 226 s, 32 GB (cluster); a general line and the plane
 h0 = 1: more than 3-4 GB (cluster).
 
+## Relation to the graph (proposals for the referee and the merge)
+
+All under the graph's quantifiers in (h0, g0, s0) = M119's (h, g, s); stage = the nominal stage; "relative to M119's
+presentation" = the residuals of `swarm/M119/review/gen_full.py` (sha256 f75c7748..) are necessary conditions where
+h0 g0 s0 != 0 (M119 REVIEW verdicts 1, 4, ACCEPTED).
+
+- New fact, part of (AX)(i) [73f54d5f]: **(AX)(i) at stage 10 on whole rays (M123).** For Q = (-1, 2, -1/2) (M112's
+  point) and Q = (3, -7, 2) (where M60's four lines meet) [and the further rays of `lane/RAYS.md`], J_10(t Q) is
+  empty for every t != 0, complex jets included. [exact | internally checked by two programs], relative to M119's
+  presentation; independent of qexp, CORE10, M112. Files `swarm/M123/lane/RAYS.md`, `lane/evidence/ray*.txt`.
+  Note: implies stage 15 and 17 on M112's line (M120's ILINE6/ILINE7 there in M112's presentation).
+- New structure fact: **the hidden grading of M119's stage-10 numerators** (exact; `lane/grading.py`), with the
+  consequences "parameter space P(1,1,1,2)", "a ray is an eps-line" and "lines meet eps = 0 at infinity".
+- Evidence lines (CLAIM, a second engine: M119's presentation, msolve, guard t, two primes 65521/65519) for
+  [0ffe66e9] (1, -2, t), [7773d0ac] (3, 6, t) and (3, -12, t), [1de2d8ff] (3, t, 2) and (3, -7, t); and for M119's
+  line (1, t, 1). `lane/evidence/msolve_lines.txt`. If LINES returns certificates, these become exact.
+- Note on [73f54d5f]: "the plane h0 = s0 is decided at stage 10 mod 65521 (M123, msolve on the cone family
+  (1, a, 1, eps), 226 s; second prime: CONES)" -- the first plane decided at stage 10. Further planes: CONES;
+  everything with h0 != 0: FAMILIES chart_h1.
+
 ## What this says about the structure of the problem (graded)
 
 - (heuristic, from M119's coordinates) The grading is the anisotropic scaling (x, y, z) -> (lam^2 x, y, lam z) of

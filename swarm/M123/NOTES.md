@@ -1,4 +1,4 @@
-STATUS 04:35 | now: exact rays queue (3,-7,2) lifting, then (1,1,1), (1,-2,3/2), (1,1,3/4) | since last: msolve [1] at two primes on all six coordinate lines of the graph; affcert --lean (digits on disk) works; lane/RAYS.md (statement, proof, certificates); eps=0 over all directions: out of memory locally (4 GB) | next: rays, cluster results (FAMILIES chart_h1/plane1gs running; LINES, CONES pending), result.md. ORCH: please resubmit LINES/M60gen from the current commit if not started
+STATUS 04:53 | now: exact rays (1,1,1) running, then (1,-2,3/2), (1,1,3/4) | since last: EXACT ray through (3,-7,2) (DEN 168744 bits, 632 MB); cluster: six LINES jobs running (1g1, 1m2s, 36s, 3m12s, 3g2, 3m7s), hm72/M60gen/lineA/CONES/EPS0 wait for memory, FAMILIES chart_h1 (2 primes) and plane1gs running | next: rays, cluster results, result.md. ORCH: please resubmit LINES/M60gen (31054958) from the current commit before it starts (wide right-hand side fix)
 
 # M123 notes
 
@@ -102,6 +102,16 @@ STATUS 04:35 | now: exact rays queue (3,-7,2) lifting, then (1,1,1), (1,-2,3/2),
 16. In the joint weights (4,3,2,2,1 | eps 1) the maximum of (M119 weight + eps-power) over the terms of each
     numerator is exactly M119's generic degree, and eps-terms attain it (36..2053 terms per numerator): eps acts as
     one more weight-1 variable that never raises a degree. Proof write-up for rays: `lane/RAYS.md`.
+
+17. **EXACT: the ray through (3, -7, 2)** (M60's four lines meet there): DEN 168744 bits, 14963 rows, 632 MB, 41 min
+    (wide solver), both checkers. `lane/evidence/ray3m72_D22.txt`, sha256 c49edd97...; `lane/RAYS.md`.
+18. **Idea (not pursued): all of h0 != 0 from one rank statement.** Let M(a, b) be the degree-22 joint matrix of the
+    eps-line of the direction (1, a, b) (constant in eps-structure, polynomial in a, b). Generically 1 is in its row
+    span (rank 15311 at the directions tried). If rank M(a, b) = 15311 at EVERY (a, b) with a b != 0, then by the
+    saturation argument (right kernel saturated, all its elements vanish on the constant column) 1 is in the row span
+    at every such direction, so every ray with h0 g0 s0 != 0 has a degree-22 certificate: (i) at stage 10 on all of
+    h0 != 0. Exactness would need the 15311-minors' common zeros (huge); mod p the rank-drop locus could be searched
+    on lines of directions. Cheaper in mod-p evidence than in proof.
 
 ## Tools (lane/)
 - `grading.py` (the hidden grading), `curve_matrix.py` (degree-18 matrix along a curve (P + tQ, E(t)), with .deg),
