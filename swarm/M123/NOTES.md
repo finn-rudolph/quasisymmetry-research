@@ -1,4 +1,4 @@
-STATUS 02:45 | now: exact certificate for M112's ray (eps-line, Macaulay D = 22 in weights (4,3,2,2,1|eps 1), Dixon lifting running) | since last: Macaulay+Dixon route found (M120's dixon_abcd.c); D = 22 is minimal mod p; Singular lift timed out | next: certcheck.py on the ray certificate, then coordinate lines with target t^k, more rays, cluster msolve for planes
+STATUS 03:20 | now: exact certificate for M112's ray (restarted with faster digit assembly; entries > 90 kbit) | since last: FAMILIES on the cluster (4 jobs); cost model: rays cheap (D 22), g/s-lines moderate, general lines need D >= 40 in weights (4,3,2,2,1|1) but half weight for t (8,6,4,4,2|1) cuts their excess by ~2.7x | next: certcheck on the ray, probes of (1,g,1) in both weightings, another ray in D_ell, cluster request LINES
 
 # M123 notes
 
@@ -16,6 +16,15 @@ STATUS 02:45 | now: exact certificate for M112's ray (eps-line, Macaulay D = 22 
      always, real chart point when eps > 0.
    - Every line P + tQ of the chart meets eps = 0 at t = infinity, at the point (Q : 0).
    - A ray tQ is the eps-line (Q, eps), eps = 1/t^2 (both signs of t). On it the guards hgs are constant.
+   - Reading (heuristic, from M119's coordinates, AX_COMPUTATION.md: a_kj = coefficient of x^p y^j z^(n-j)):
+     nu(a_kj) = (z-exponent) + 2 (x-exponent), i.e. weights x: -2, y: 0, z: -1 for the coordinates, chi of weight 0.
+     The normal form chi = y + xy - hxz + .. then reads chi = y + eps (xy - h xz) + ..: eps is the normalisation of the
+     quadratic part, and the grading is the anisotropic scaling (x, y, z) -> (lam^2 x, y, lam z) under which the
+     determinant conditions are invariant (any linear change of coordinates multiplies them by a constant).
+   - Cost model (lane/param_system.py; joint weights (4,3,2,2,1 | parameter 1)): the generators' weighted degrees on a
+     family are  eps-line: 7,6,9,8,10,9,8,11,10,12 (= M119's generic degrees: eps never raises the weight);
+     g- or s-line (1,t,1), (1,-2,t), (3,t,2): 7..17; h-line (t,-7,2): 10..24; general line: 12..28 (= rho_i).
+     The cone h = s, (1, a, 1, eps): 7..16; the chart h = 1, (1, a, b, eps): 10..23.
 2. **eps = 0 is regular** (mod 2^31-1, `lane/pointrank.c`): at (Q, 0) for Q = (-1,2,-1/2), (2,-1,3), (1,1,1) the
    degree-18 matrix has rank 1402 and e_0 in its row span. So the point at infinity of a line with non-guard
    direction is a regular point; the brief writer's lines' cost is not an annihilator at infinity.
@@ -48,6 +57,10 @@ STATUS 02:45 | now: exact certificate for M112's ray (eps-line, Macaulay D = 22 
   `macaulay.py` (Macaulay matrices in all variables), `singular_lift.py` (Singular std + lift),
   `affcert.py` (probe + Dixon + exact check; --tvar t --tmax K for targets t^k), `certcheck.py` (independent checker,
   standard library only), `gen_cluster.sh` (cluster generator: residuals + msolve inputs of planes/charts).
+
+## Pitfall met
+- `pgrep -f`/`pkill -f` with a pattern that also occurs in the calling shell's command line kills that shell (exit
+  144). Kill only by explicit PID.
 
 ## Dead ends
 - The degree-18 Macaulay family certificate (the brief's form) on rays: graded degree > 40 even with no exceptional

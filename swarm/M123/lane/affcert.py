@@ -232,8 +232,26 @@ def main():
             if ln.startswith(word):
                 say('  ' + ln.strip()); return ln
     wait_for('READY')
-    S, R, Y, pw = 0, None, None, 1
+    # digits are kept per batch (one integer per entry and batch, M120's maccert scheme); the big integers are put
+    # together by a balanced tree only for a sample at each attempt, and in full once the sample reconstructs
+    S, R, pw = 0, None, 1
+    batches = []
     result = None
+
+    def assemble(idx):
+        from flint import fmpz
+        cur = [[fmpz(b[1][k]) for k in idx] for b in batches]
+        lens = [b[0] for b in batches]
+        while len(cur) > 1:
+            nxt, nl = [], []
+            for a in range(0, len(cur), 2):
+                if a + 1 < len(cur):
+                    sh = fmpz(P) ** lens[a]
+                    nxt.append([lo + hi * sh for lo, hi in zip(cur[a], cur[a + 1])]); nl.append(lens[a] + lens[a + 1])
+                else:
+                    nxt.append(cur[a]); nl.append(lens[a])
+            cur, lens = nxt, nl
+        return [int(x) for x in cur[0]]
     try:
         while True:
             proc.stdin.write(f'{args.batch}\n'); proc.stdin.flush()
@@ -242,18 +260,25 @@ def main():
             with open(fout, 'rb') as fh:
                 hd = array.array('q'); hd.fromfile(fh, 2)
                 if R is None:
-                    R = array.array('q'); R.fromfile(fh, r); R = list(R); Y = [0] * r
+                    R = array.array('q'); R.fromfile(fh, r); R = list(R)
                 fh.seek(16 + 8 * r + 4 * r * S)
                 dig = array.array('I'); dig.fromfile(fh, r * (total - S))
-            for s in range(total - S):
-                blk = dig[s * r:(s + 1) * r]
-                for k in range(r):
-                    if blk[k]:
-                        Y[k] += blk[k] * pw
-                pw *= P
+            nst = total - S
+            vb = [0] * r
+            for k in range(r):
+                v = 0
+                for st in range(nst - 1, -1, -1):
+                    v = v * P + dig[st * r + k]
+                vb[k] = v
+            if nst:
+                batches.append((nst, vb))
             early = total < S + args.batch
             S = total
-            rec = maccert.reconstruct(Y[::max(1, r // 40)], pw) and maccert.reconstruct(Y, pw)
+            pw = P ** S
+            step = max(1, r // 40)
+            rec = None
+            if maccert.reconstruct(assemble(range(0, r, step)), pw):
+                rec = maccert.reconstruct(assemble(range(r)), pw)
             say(f'lifting: {S} steps ({S * 31} bits), reconstruction {"found" if rec else "not yet"}')
             if rec:
                 result = rec; break
