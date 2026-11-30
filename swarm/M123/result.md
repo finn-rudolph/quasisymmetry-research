@@ -1,19 +1,77 @@
-Last updated 2026-11-30 04:15 by M123 (Claude Opus 5.5) -- DRAFT, completed at the end of the lane
+Last updated 2026-11-30 04:20 by M123 (Claude Opus 5.5) -- DRAFT; finished at the end of the lane
 
 # M123 result: (AX)(i) at stage 10 on families, by exact certificates in the jets AND the family parameter
 
 ## Most important first
 
-1. **Exact: stage 10 holds on the whole ray through M112's point.** J_10(t(-1, 2, -1/2)) is empty for every t != 0
-   (complex jets included), relative to M119's presentation. One identity DEN = sum NUM * m * P^_j over Z, checked by
-   two programs (python-flint; standard library with its own parser). `lane/evidence/ray112_D22.txt`.
-2. **M119's ten numerators carry a hidden grading** (exact): with weights (5,4,3,3,2) on the jets and 1 on h, g, s
-   they are the slice eps = 1 of quasi-homogeneous polynomials with eps of weight 2. The parameter space is the weighted
-   projective space P(1,1,1,2); a ray tQ is the "eps-line" (Q, eps = 1/t^2), on which the guards h g s are constant.
-   That is why rays are cheap: the family parameter eps never raises the weighted degree of the generators.
-3. **The price of a family is paid in jet weight, not in parameter degree.** The brief's form (M119's degree-18
-   multiplier sets, cofactors polynomial in t) needs graded degree > 40 even on a ray where nothing is exceptional;
-   letting the jet weight grow with the parameter (one Macaulay matrix in w and the parameter together) gives the
-   ray at degree 22 = 18 + 4.
+1. **Exact: stage 10 holds on the whole ray through M112's point.** J_10(t(-1, 2, -1/2)) = {} for every t != 0,
+   complex jets included, relative to M119's presentation. One identity DEN = sum NUM * m * P^_j over Z (14961 rows,
+   DEN 109375 bits, 410 MB), checked by two programs. Evidence `lane/evidence/ray112_D22.txt`.
+2. **Mod p, a whole plane has no exceptional point:** on the plane h0 = s0 through the origin the ten stage-10
+   numerators have no common zero with g0 h0 != 0 (msolve, `[1]` at 65521 in 226 s, cluster job 31049916). The
+   chart h0 = 1 of all of parameter space is running (FAMILIES), and nine more planes (CONES).
+3. **M119's numerators carry a hidden grading** (exact): weights (5,4,3,3,2) on the jets, 1 on h, g, s, and a hidden
+   variable eps of weight 2 set to 1. The parameter space is the weighted projective space P(1,1,1,2). A ray tQ is
+   the eps-line (Q, eps = 1/t^2); on it the guards h g s are constant and eps never raises the weighted degree of the
+   generators. That is why rays are cheap.
+4. **The price of a family is paid in jet weight, not in parameter degree.** The brief's form (M119's degree-18
+   multiplier sets, cofactors polynomial in the parameter) needs graded degree > 40 even on a ray where nothing is
+   exceptional; one Macaulay matrix in the jets and the parameter together, in M119's weights with the parameter of
+   weight 1, gives the ray at degree 22 = 18 + 4.
 
-(sections below to be completed)
+## Results
+
+(evidence levels as in rules/COMMON.md; "exact" = an identity over Z checked by two programs of this lane; no
+referee yet)
+
+| # | statement | level | where |
+|---|---|---|---|
+| R1 | Hidden grading: every term of numerator i has weight rho_i - 2k (weights 5,4,3,3,2 / 1,1,1), rho = (14,12,20,18,22,20,18,26,24,28); so the numerators are P^_i(w; h, g, s, 1) with P^_i quasi-homogeneous, eps of weight 2 | exact (all terms checked) | `lane/grading.py` |
+| R2 | Numerators 1, 2, 3, 6, 7, 8 are divisible by gs, hs, hgs, gs, hs, hgs (the Laurent shifts are not tight) | exact | NOTES item 7 |
+| R3 | J_10 empty on the whole ray t(-1, 2, -1/2), t != 0 | exact, two programs | `lane/evidence/ray112_D22.txt` |
+| R4 | J_10(3, -7, 2) = {} (M60's four lines meet there); J_10(-1, 2, -1/2) = {} | exact, two programs | `lane/evidence/ptM60_D18.txt`, `pt112test_D18.txt` |
+| R5 | eps-line of M112's direction: the ideal of the P^_i in Q[w, eps] is the unit ideal mod 65521 (msolve 1.4 s): no zero at any eps, eps = 0 included | CLAIM (one prime) | NOTES item 4 |
+| R6 | eps = 0 is regular: at (Q, 0) for Q = (-1,2,-1/2), (2,-1,3), (1,1,1) M119's degree-18 matrix has rank 1402 and e_0 in its row span | CLAIM (mod 2^31-1) | NOTES item 2 |
+| R7 | Plane h0 = s0: no common zero with g0 h0 != 0 | CLAIM (one prime; second prime in CONES) | cluster 31049916 |
+| R8 | Line (1, g0, 1): no zero for g0 != 0 (msolve with guard, 44 s); joint Macaulay matrix: lowest d(g) in the row span is g^6 at degree 48 | CLAIM (mod p) | NOTES items 4, 11 |
+| R9 | Line (1, -2, s0): lowest d(s) is s^5 at degree 46 | CLAIM (mod 2^31-1) | NOTES item 11 |
+
+(rays R10.. and cluster results to be added)
+
+## What this says about the structure of the problem (graded)
+
+- (heuristic, from M119's coordinates) The grading is the anisotropic scaling (x, y, z) -> (lam^2 x, y, lam z) of
+  the axis-type normal form chi = y + eps (xy - h xz) + ..: eps normalises the quadratic part. The determinant
+  conditions are invariant under linear changes of coordinates, so the scaling maps solutions to solutions.
+  Consequence: every line of the chart R^3 meets the divisor eps = 0 at t = infinity; and a ray is a single
+  "direction" with eps varying.
+- (computed) The cost of an exact family certificate is governed by how the family parameter enters the generators.
+  In M119's jet weights (4,3,2,2,1), the excess of the generators' weighted degrees over M119's (7..12) is 0 for eps,
+  at most 4 (half units) for g or s with the parameter at half weight, about 11-12 for h and for general lines. The
+  observed Macaulay degree is 22 (eps-line; 18 + 4) and 2 * 22 + excess for lines (48 for (1, g, 1), 46 for
+  (1, -2, s)).
+- (computed) No exceptional point was found anywhere: rays, the line (1, g, 1), the plane h = s are all the unit
+  ideal mod p (off the guards). Together with the census [73f54d5f] this supports: (i) at stage 10 holds for every
+  complex (h0, g0, s0) with h0 g0 s0 != 0 (M119's open question 1). The decisive mod-p test is FAMILIES' chart_h1.
+
+## What failed, and its exact scope
+
+- The brief's certificate form on a ray: M119's degree-18 multiplier sets with cofactors polynomial in the parameter,
+  in the graded shape (cofactor of row (i, mu) of degree <= N - rho_i - nu.mu): no certificate up to N = 40 on M112's
+  eps-line (mod 2^31-1), although the line has no exceptional point. Scope: only this multiplier set; the joint
+  Macaulay matrix (jet weight allowed to exceed 18) succeeds at degree 22.
+- Singular std/lift mod 32003 on the eps-line system: no answer in 1100 s (msolve: 1.4 s). Scope: Singular's
+  default std in dp, one run.
+- Workstation msolve on the plane h = 1 (two parameters) and on a general line: out of memory at 3-4 GB. Scope:
+  memory only; the cluster runs these.
+- Exact certificates for general lines (and the h-line) in this form: the generators' integers reach 80-127 bits
+  (handled now by `lane/dixon_wide.c`) and the Macaulay degree is expected near 56 (half weight), i.e. 70-110k rows:
+  cluster scale, possibly days. Not shown to fail; LINES measures it.
+
+## Unfinished runs; pending cluster requests
+
+(to be completed)
+
+## Ideas not pursued; what I would try next
+
+(to be completed)

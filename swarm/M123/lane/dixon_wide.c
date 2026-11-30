@@ -330,8 +330,9 @@ int main(int argc, char **argv)
     N = rd(in); r = rd(in); r1 = rd(in); p = rd(in); t = rd(in);          /* t = number of entries of the right-hand side */
     if (p <= 2 || p >= ((int64_t) 1 << 31) || r <= 0 || (!probe && N < r) || r1 < 0 || r1 > r || t < 1 || t > r) { fprintf(stderr, "bad header\n"); return 2; }
     int64_t *tcol = malloc(t * 8), *tval = malloc(t * 8);
+    uint64_t *tlo = malloc(t * 8);                     /* M123: right-hand side entries are (col, hi, lo) = hi*2^64+lo */
     for (int64_t e = 0; e < t; e++) {
-        tcol[e] = rd(in); tval[e] = rd(in);
+        tcol[e] = rd(in); tval[e] = rd(in); tlo[e] = (uint64_t) rd(in);
         if (tcol[e] < 0 || tcol[e] >= r) { fprintf(stderr, "bad right-hand side\n"); return 2; }
     }
     r2 = r - r1; pp = (uint64_t) p; M = (((uint64_t) 1 << 63) / pp) * pp;
@@ -536,9 +537,8 @@ int main(int argc, char **argv)
     const uint64_t two64p = (uint64_t) ((((unsigned __int128) 1) << 64) % (unsigned __int128) p);
     uint64_t *work = malloc(r * 8), *b = malloc((r2 + 1) * 8);
     uint32_t *x = malloc(r * 4);
-    for (int64_t e = 0; e < t; e++) {                 /* M123: the right-hand side as (dhi, dlo) */
-        i128 cur = d[tcol[e]] * ((i128) 1 << 64) + (i128) dlo[tcol[e]] + (i128) tval[e];   /* |e_t| is small */
-        dlo[tcol[e]] = (uint64_t) cur; d[tcol[e]] = cur >> 64;
+    for (int64_t e = 0; e < t; e++) {                 /* M123: the right-hand side hi*2^64 + lo as (dhi, dlo) */
+        d[tcol[e]] = (i128) tval[e]; dlo[tcol[e]] = tlo[e];   /* each column appears once */
     }
     char dpath[4096], dtmp[4096];
     snprintf(dpath, sizeof dpath, "%s.d", argv[2]);

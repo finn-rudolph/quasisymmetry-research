@@ -1,4 +1,4 @@
-STATUS 04:08 | now: cluster request LINES (coordinate and general lines), then more exact rays | since last: EXACT: stage 10 on the whole ray t(-1,2,-1/2) (M112's point), certificate checked by two programs (DEN 109375 bits, 410 MB, 30 min); exact points (3,-7,2), (-1,2,-1/2); mod p: (1,g,1) has g^6 at D'=48 and (1,-2,s) has s^5 at D'=46 (half weight for the line parameter); wide-coefficient Dixon (lane/dixon_wide.c) | next: LINES on the cluster; rays (3,-7,2), (1,1,1), (1,-2,3/2), (1,1,3/4)
+STATUS 04:25 | now: exact rays queue ((3,-7,2), (1,1,1), (1,-2,3/2), (1,1,3/4)); msolve on the six coordinate lines at two primes | since last: plane h0=s0 is [1] mod 65521 (cluster, 226 s); LINES (9 jobs) and CONES (2 jobs) requested; NOTE for ORCH: please resubmit LINES/M60gen (31054958) from the current commit if it has not started (wide right-hand side fix, cluster/README.md) | next: ray results, cluster results, result.md
 
 # M123 notes
 

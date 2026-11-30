@@ -301,7 +301,8 @@ def main():
     C = sorted(pc)
     cnew = {c: k for k, c in enumerate(C)}
     tpairs = [(cnew[cpos[m]], c) for m, c in Tpoly.items() if cpos[m] in cnew]   # e restricted to the pivot columns
-    wide = args.force_wide or max(abs(c).bit_length() for f in gens for m, c in f) >= 78
+    wide = (args.force_wide or max(abs(c).bit_length() for f in gens for m, c in f) >= 78
+            or max(abs(c).bit_length() for c in Tpoly.values()) >= 62)
     if wide:                                                       # lane/dixon_wide.c: entries hi * 2^64 + lo
         exe = work / 'dixon_wide'
         subprocess.run(['cc', '-O3', '-march=native', '-fopenmp', str(HERE / 'dixon_wide.c'), '-o', str(exe)], check=True)
@@ -324,7 +325,14 @@ def main():
     r = len(C)
     fin, fout = work / 'abcd.in', work / 'abcd.out'
     with open(fin, 'wb') as fh:
-        array.array('q', [len(rows), r, len(pl2), P, len(tpairs)] + [x for pr in tpairs for x in pr]).tofile(fh)
+        if wide:                                                   # dixon_wide.c: right-hand side triples (col, hi, lo)
+            hdr = [len(rows), r, len(pl2), P, len(tpairs)]
+            for cj, c in tpairs:
+                lo = c & M64
+                hdr += [cj, c >> 64, lo - (1 << 64) if lo >> 63 else lo]
+            array.array('q', hdr).tofile(fh)
+        else:
+            array.array('q', [len(rows), r, len(pl2), P, len(tpairs)] + [x for pr in tpairs for x in pr]).tofile(fh)
         array.array('q', [x for pr in pl2 for x in pr]).tofile(fh)
         data.tofile(fh)
     del data

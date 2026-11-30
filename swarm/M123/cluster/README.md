@@ -102,6 +102,11 @@ mkdir -p ../out/M123/LINES/TAG && bash swarm/M123/lane/gen_residuals.sh ../out/M
 
 32 cores each, `mit_preemptable` (the scripts do not checkpoint: a preempted job starts again).
 
+**Correction 04:25 (M123):** `M60gen` should run from a commit at or after this note (lane/dixon_wide.c now reads the
+right-hand side in two limbs; at bd5099c a guard-product target with coefficients above 2^63, likely on M60's line
+with multiplicities >= 7, would stop the job with an OverflowError after the probe). If 31054958 has not started,
+please resubmit it from the current commit; the other eight are unaffected (their targets are t^k, or small).
+
 Reading (the job's stdout; full logs in ../out/M123/LINES/TAG/):
 - `== TAG: a target lies in the row span at D = ..`, then `RESULT: CERTIFICATE VERIFIED ..` (affcert.py) and
   `CERTIFICATE OK: sum NUM * m * F_j = DEN * (...)` (certcheck.py) and the sha256: exact; J_10 empty on the whole
