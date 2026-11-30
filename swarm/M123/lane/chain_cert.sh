@@ -14,9 +14,11 @@ F=swarm/M123/scratch/brief/m119/full_residuals.txt
 read -r PARAMS H G SS EPS <<< "$FAM"
 LOG=$S/${TAG}_D$D.chain.log
 OUT=$S/${TAG}_D$D.cert
+RESUME=""
+[ -f $OUT.work/state.json ] && RESUME=1                     # an earlier chain left a state: resume from it
 for run in 1 2 3 4 5 6 7; do
   extra="--budget 2700 --stop-at-sample"
-  [ $run -gt 1 ] && extra="--resume --budget 2700 --stop-at-sample"
+  [ $run -gt 1 ] || [ -n "$RESUME" ] && extra="--resume --budget 2700 --stop-at-sample"
   [ -n "${FINISH:-}" ] && extra="--finish"
   echo "== run $run ($extra) $(date +%H:%M)" >> $LOG
   SW_MEM_GB=${SW_MEM_GB:-5} SW_TIMEOUT=3600 swarm/sw run M123 swarm/M123/lane/affcert.py $F "$PARAMS" "$H" "$G" "$SS" "$EPS" $D $OUT \

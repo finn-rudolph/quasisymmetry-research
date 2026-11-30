@@ -1,4 +1,4 @@
-STATUS 07:51 | now: exact certificate for the line (1,-2,s) locally in chained one-hour runs (run 1 from 07:49; expected end about 11:15) | since last: EXACT rays through (1,3,2) and (-2,5,1): eight exact rays | next: chain runs, cluster results (chart_h1 x2, LINES running; CONES, EPS0, lineA, PLANE2 waiting), result.md at about 12:30. ORCH: LINES/M60gen should run from >= e704d7f
+STATUS 08:14 | now: exact certificate for the line (1,-2,s) locally, chained one-hour runs (resumed at 08:04 after a state-file bug; about 4800 steps per run, 0.5 s per step) | since last: eight exact rays; chain fixed and resumable | next: chain runs, cluster results (chart_h1 x2, LINES running; CONES, EPS0, lineA, PLANE2 waiting), result.md at about 12:30. ORCH: LINES/M60gen should run from >= e704d7f
 
 # M123 notes
 
@@ -151,7 +151,9 @@ STATUS 07:51 | now: exact certificate for the line (1,-2,s) locally in chained o
 
 24. **Local exact certificate for the line (1, -2, s)** (`lane/chain_cert.sh 1m2s 46 ...`, started 07:49): probe
     348 s (d(t) = t^5), solve setup 387 s, 32-bit LU done at 651 s, lifting about 0.5 s per step (memory-bound sweeps
-    over the 18762-wide LU). Runs of 45 min with resumes; state in `scratch/lane/cert/1m2s_D46.cert.work/state.json`.
+    over the 18762-wide LU). The first run died at 08:03 after 400 steps (the state file could not take a FLINT
+    integer from the guard target; fixed: explicit ints) and was resumed from its digits and residual (state.json
+    written by hand); the resumed run continues into abcd_1.out. Runs of 45 min with resumes; state in `scratch/lane/cert/1m2s_D46.cert.work/state.json`.
     To continue by hand if the chain stops: `SW_MEM_GB=5 SW_TIMEOUT=3600 swarm/sw run M123 swarm/M123/lane/affcert.py
     swarm/M123/scratch/brief/m119/full_residuals.txt t 1 "(-2)" t 1 46 swarm/M123/scratch/lane/cert/1m2s_D46.cert
     --weights 8,6,4,4,2,1 --tvar t --tmax 24 --guard-target t --divide-guards t --threads 8 --solve --s32 --lean

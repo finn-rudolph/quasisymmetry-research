@@ -144,8 +144,8 @@ def column_ints_multi(parts, r, idx, P):
 
 def save_state(work, parts, R, Tpoly, tdesc):
     import json
-    st = {'parts': [[str(p_), S] for p_, S in parts], 'R_sha': hashlib.sha256(repr(R).encode()).hexdigest(),
-          'target': [[list(m), c] for m, c in Tpoly.items()], 'tdesc': tdesc}
+    st = {'parts': [[str(p_), int(S)] for p_, S in parts], 'R_sha': hashlib.sha256(repr(R).encode()).hexdigest(),
+          'target': [[[int(x) for x in m], int(c)] for m, c in Tpoly.items()], 'tdesc': str(tdesc)}
     tmp = Path(work) / 'state.json.tmp'
     tmp.write_text(json.dumps(st)); tmp.replace(Path(work) / 'state.json')
 
