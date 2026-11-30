@@ -1,0 +1,27 @@
+cluster_out.py copy of job 30980545 (request M120/EXPORTER2), 11-29 19:30 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30980545|M120-exporter2|mit_preemptable|COMPLETED|0:0|00:06:32|06:00:00|2026-11-29T15:06:04|2026-11-29T15:12:36|0|node1300|2|128G||~/orcd/scratch/orch/mhd_m120_exp2|~/orcd/scratch/orch/mhd_m120_exp2/../out/M120/EXPORTER2/slurm-%j.out
+30980545.batch|batch||COMPLETED|0:0|00:06:32||2026-11-29T15:06:04|2026-11-29T15:12:36||node1300|2||9825380K||
+30980545.extern|extern||COMPLETED|0:0|00:06:32||2026-11-29T15:06:04|2026-11-29T15:12:36||node1300|2||||
+
+== Slurm log slurm-30980545.out (740 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd_m120_exp2/../out/M120/EXPORTER2/slurm-30980545.out
+host node1300 job 30980545 restart 0 start 2026-11-29T15:06:07-05:00 checkout a0cc0edd: mkdir -p ../out/M120/EXPORTER2 && python3 swarm/M120/lane/exporter2.py 7 swarm/M120/lane/raw_m7.json 2>&1 | tee ../out/M120/EXPORTER2/exporter2_m7.log
+msolve: 0.11.0+dev ~/opt/msolve-master-v3/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+  step 2 done (0 s)
+  step 3 done (0 s)
+  step 4 done (0 s)
+  step 5 done (0 s)
+  step 6 done (1 s)
+  step 7 done (3 s)
+  step 8 done (12 s)
+  step 9 done (22 s)
+  step 10 done (38 s)
+  step 11 done (60 s)
+  step 12 done (105 s)
+  step 13 done (194 s)
+M = 7: equations per group [1, 2, 5, 8, 13, 18]; 386 s
+RESULT: 47 of 47 selected equations are identical to those of raw_m7.json (ALL)
+rc=0 end 2026-11-29T15:12:36-05:00
+

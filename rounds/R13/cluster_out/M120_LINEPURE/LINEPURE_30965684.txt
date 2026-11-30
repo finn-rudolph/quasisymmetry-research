@@ -1,0 +1,60 @@
+cluster_out.py copy of job 30965684 (request M120/LINEPURE), 11-29 19:30 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+30965684|M120-linepure|mit_preemptable|COMPLETED|0:0|04:00:39|2-00:00:00|2026-11-29T12:33:21|2026-11-29T16:34:00|0|node2518|8|380G||~/orcd/scratch/orch/mhd_m120_linepure|~/orcd/scratch/orch/mhd_m120_linepure/../out/M120/LINEPURE/slurm-%j.out
+30965684.batch|batch||COMPLETED|0:0|04:00:39||2026-11-29T12:33:21|2026-11-29T16:34:00||node2518|8||5037820K||
+30965684.extern|extern||COMPLETED|0:0|04:00:39||2026-11-29T12:33:21|2026-11-29T16:34:00||node2518|8||||
+
+== Slurm log slurm-30965684.out (4031 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd_m120_linepure/../out/M120/LINEPURE/slurm-30965684.out
+host node2518 job 30965684 restart 0 start 2026-11-29T12:33:23-05:00 checkout 5b12581f: mkdir -p ../out/M120/LINEPURE && for L in 1:1 -1:4; do for D in 19 20 21; do python3 swarm/M120/lane/univ_probe.py $D ../out/M120/LINEPURE/forms_${L/:/_}_D$D.txt --line=$L --mem 60 --timeout 160000 > ../out/M120/LINEPURE/line_${L/:/_}_D$D.log 2>&1 & done; done; wait; tail -n 8 ../out/M120/LINEPURE/*.log
+msolve: 0.11.0+dev ~/opt/msolve-master-spr/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+==> ../out/M120/LINEPURE/line_-1_4_D19.log <==
+-1:4 D = 19 p = 2147483647: OK; script sha256 37caec03ccf96918; Singular 4.4.1 ~/.conda/envs/qs/bin/Singular; 2894.9 s; peak 1.33 GB
+SIZE 9013 time 2886
+K_D: dimension 14 (of 18 monomials of degree 17 in ['k', 's']; multiplier r2; extra [])
+monomials mu with mu * r2 in the ideal: s^17, k^1*s^16, k^2*s^15, k^3*s^14, k^4*s^13, k^5*s^12, k^6*s^11, k^7*s^10, k^8*s^9, k^9*s^8, k^10*s^7, k^11*s^6, k^12*s^5, k^13*s^4
+parity 0: 92970 monomials of degree 19, dim I_D = 56876
+parity 1: 93000 monomials of degree 19, dim I_D = 57078
+
+==> ../out/M120/LINEPURE/line_-1_4_D20.log <==
+-1:4 D = 20 p = 2147483647: OK; script sha256 8ad70093ae0a435a; Singular 4.4.1 ~/.conda/envs/qs/bin/Singular; 6868.0 s; peak 1.61 GB
+SIZE 11197 time 6857
+K_D: dimension 15 (of 19 monomials of degree 18 in ['k', 's']; multiplier r2; extra [])
+monomials mu with mu * r2 in the ideal: s^18, k^1*s^17, k^2*s^16, k^3*s^15, k^4*s^14, k^5*s^13, k^6*s^12, k^7*s^11, k^8*s^10, k^9*s^9, k^10*s^8, k^11*s^7, k^12*s^6, k^13*s^5, k^14*s^4
+parity 0: 142103 monomials of degree 20, dim I_D = 90790
+parity 1: 142069 monomials of degree 20, dim I_D = 91635
+
+==> ../out/M120/LINEPURE/line_-1_4_D21.log <==
+-1:4 D = 21 p = 2147483647: OK; script sha256 b18567f5926b7a59; Singular 4.4.1 ~/.conda/envs/qs/bin/Singular; 14097.3 s; peak 1.98 GB
+SIZE 13041 time 14083
+K_D: dimension 16 (of 20 monomials of degree 19 in ['k', 's']; multiplier r2; extra [])
+monomials mu with mu * r2 in the ideal: s^19, k^1*s^18, k^2*s^17, k^3*s^16, k^4*s^15, k^5*s^14, k^6*s^13, k^7*s^12, k^8*s^11, k^9*s^10, k^10*s^9, k^11*s^8, k^12*s^7, k^13*s^6, k^14*s^5, k^15*s^4
+parity 0: 214581 monomials of degree 21, dim I_D = 142599
+parity 1: 214621 monomials of degree 21, dim I_D = 143917
+
+==> ../out/M120/LINEPURE/line_1_1_D19.log <==
+1:1 D = 19 p = 2147483647: OK; script sha256 5808f35684e0da2e; Singular 4.4.1 ~/.conda/envs/qs/bin/Singular; 2886.7 s; peak 1.35 GB
+SIZE 9023 time 2878
+K_D: dimension 14 (of 18 monomials of degree 17 in ['k', 's']; multiplier r2; extra [])
+monomials mu with mu * r2 in the ideal: s^17, k^1*s^16, k^2*s^15, k^3*s^14, k^4*s^13, k^5*s^12, k^6*s^11, k^7*s^10, k^8*s^9, k^9*s^8, k^10*s^7, k^11*s^6, k^12*s^5, k^13*s^4
+parity 0: 92970 monomials of degree 19, dim I_D = 56876
+parity 1: 93000 monomials of degree 19, dim I_D = 57078
+
+==> ../out/M120/LINEPURE/line_1_1_D20.log <==
+1:1 D = 20 p = 2147483647: OK; script sha256 5487424c6ed080b0; Singular 4.4.1 ~/.conda/envs/qs/bin/Singular; 6897.6 s; peak 1.63 GB
+SIZE 11210 time 6886
+K_D: dimension 15 (of 19 monomials of degree 18 in ['k', 's']; multiplier r2; extra [])
+monomials mu with mu * r2 in the ideal: s^18, k^1*s^17, k^2*s^16, k^3*s^15, k^4*s^14, k^5*s^13, k^6*s^12, k^7*s^11, k^8*s^10, k^9*s^9, k^10*s^8, k^11*s^7, k^12*s^6, k^13*s^5, k^14*s^4
+parity 0: 142103 monomials of degree 20, dim I_D = 90790
+parity 1: 142069 monomials of degree 20, dim I_D = 91635
+
+==> ../out/M120/LINEPURE/line_1_1_D21.log <==
+1:1 D = 21 p = 2147483647: OK; script sha256 3ccfa03949696a69; Singular 4.4.1 ~/.conda/envs/qs/bin/Singular; 14330.6 s; peak 2.01 GB
+SIZE 13058 time 14316
+K_D: dimension 16 (of 20 monomials of degree 19 in ['k', 's']; multiplier r2; extra [])
+monomials mu with mu * r2 in the ideal: s^19, k^1*s^18, k^2*s^17, k^3*s^16, k^4*s^15, k^5*s^14, k^6*s^13, k^7*s^12, k^8*s^11, k^9*s^10, k^10*s^9, k^11*s^8, k^12*s^7, k^13*s^6, k^14*s^5, k^15*s^4
+parity 0: 214581 monomials of degree 21, dim I_D = 142599
+parity 1: 214621 monomials of degree 21, dim I_D = 143917
+rc=0 end 2026-11-29T16:34:00-05:00
+
