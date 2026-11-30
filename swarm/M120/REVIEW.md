@@ -1,12 +1,13 @@
-Last updated 2026-11-29 23:03 by M120's referee (Claude Opus 5.5)
+Last updated 2026-11-29 23:15 by M120's referee (Claude Opus 5.5)
 
 # M120 REVIEW: the (ii-a) first target at finite stages; first exact line results on (i)
 
 Object: `swarm/M120/result.md` (final, 22:10), `PROOF_A.md`, `PROOF_B.md`, `NOTES.md`, `cluster/README.md`, the code in
 `lane/`, the certificates in `scratch/lane/` (workstation, not in git) and the stripped cluster logs in
 `rounds/R13/cluster_out/M120_*`. Two cluster results that arrived after the lane ended are checked here as well:
-MODELCERT (22:06) and ILINE7 (22:13). The referee's scripts and logs are in `swarm/M120/review/`; the referee's rebuilt
-certificates are in `swarm/M120/scratch/review/` (not in git). Nothing was committed, nothing in the graph was changed.
+MODELCERT (22:06) and ILINE7 (22:13), with the referee's cluster check REFCHK1 of both (23:07). The referee's
+scripts and logs are in `swarm/M120/review/`; the referee's rebuilt certificates are in `swarm/M120/scratch/review/`
+(not in git). Nothing was committed, nothing in the graph was changed.
 
 ## Short answer
 
@@ -14,17 +15,17 @@ certificates are in `swarm/M120/scratch/review/` (not in git). Nothing was commi
   With the second target [dc3f3ff7] this is (AX)(ii-a) at stage 15 on the whole line h0 = 0, the line where the
   graph had only mod-p results [dc3541db] and where M112's generic result does not reach.
 - **Part (b) is proved on two lines** of D_ell,0, g0 = -2 h0 and g0 = 8 h0, at stage 17 (E2, E3, ACCEPTED), and on the
-  whole plane only for sub-families of jets (E4, all t_{k,1} = 0, ACCEPTED; MODELCERT, t_{2,1} = t_{3,1} = 0, accepted
-  in outline). In general it is open: mod p there is no universal certificate at degree 18 (CLAIM), and the jobs at
+  whole plane only for sub-families of jets (E4, all t_{k,1} = 0, ACCEPTED; MODELCERT, t_{2,1} = t_{3,1} = 0,
+  ACCEPTED). In general it is open: mod p there is no universal certificate at degree 18 (CLAIM), and the jobs at
   degrees 19-21 are still running.
 - **Part (c) is done in the form "two programs from M112's formulas"**, not from T and D: `exporter2.py` reproduces
   every system the certificates use. The referee extended this to all line systems, including group 7 of the three
   (i) systems, which the lane had left with one exporter.
 - **Part (i) on three lines, stage 17**: (h0, g0, s0) = (0, 2s, s), (0, 2s, -s/2) and (-s, 2s, -s/2) (the last
-  through M112's point, cluster job ILINE7, after the lane). The first two are ACCEPTED: the referee rebuilt both
-  certificates on the workstation with another prime, got files bit-identical to the cluster's, and checked them
-  with the referee's checker. The third is accepted in outline (degree 19, too large for the workstation); the cluster
-  request REFCHK1 checks it, and MODELCERT, with the referee's checker.
+  through M112's point, cluster job ILINE7, after the lane). All three are ACCEPTED. The referee rebuilt the first
+  two certificates on the workstation with another prime, got files bit-identical to the cluster's, and checked them
+  with the referee's checker; the third (degree 19, too large for the workstation) and MODELCERT were checked with
+  the referee's checker on the cluster (REFCHK1, job 31026947).
 - Every certificate the lane computed on the workstation (E1-E6), and the referee's rebuilds of E7 and E8, pass the
   lane's checker and the referee's independent checker (`review/refcheck.py`, FLINT polynomial products; it fails on
   corrupted copies). Every system file is reproduced bit for bit by the astra-AX exporter and polynomial by
@@ -114,8 +115,10 @@ verdicts 1-2; the recursion checked against an independent forward engine throug
    `maccert.py` exact check on all 74280 columns PASSED and `certcheck.py` printed CERTIFICATE OK (log
    `rounds/R13/cluster_out/M120_MODELCERT/`); read correctly (target without b: the whole plane g != 0). The probe's
    parity-1 dimensions (74280 monomials, dim I_18 = 45198, K of dimension 66) equal MODELB's, an earlier job on
-   another checkout. **Accepted in outline**; ACCEPTED when REFCHK1 prints REFCHECK OK on the file
-   (d3df0f38..). Implies E5 and strengthens E4 (two plane data set to zero instead of five).
+   another checkout. The referee's check, cluster job REFCHK1 (31026947, checkout 09474da4, with `review/refcheck.py`
+   and `lane/certcheck.py` identical to the working tree's; log `rounds/R13/cluster_out/M120_REFCHK1/`): the file's
+   sha256 d3df0f38.. as logged, the system's 48762baa.., then `REFCHECK OK` (28 of 29 generators used) and
+   `CERTIFICATE OK`, exit 0 each, in 5 s. **ACCEPTED** (exact; relative to M112's equations, as E4). Implies E5 and strengthens E4 (two plane data set to zero instead of five).
 7. **E7, Theorem I (part (i), line (h0, g0, s0) = (0, 2s, s), stage 17).** For every s != 0, J_17(0, 2s, s) is
    empty: DEN * kappa^4 s^14 = sum of NUM m F_j on raw_i_m7_Lm201 ((a, b) = (-2g, 0)), degree 18, 26233 terms, DEN
    34235 bits; at kappa = 1: g^14 lies in the ideal of the 47 equations on that line. Evidence in git: the job's log
@@ -142,8 +145,10 @@ verdicts 1-2; the recursion checked against an independent forward engine throug
    degree 19 (K_18 = 0 in both parities, mod p), 45072 terms, DEN 67598 bits, file sha256 9e6054b8... Cluster-result
    check: input sha256 7158d21d.. (reproduced here by both exporters), checkout b3d1e63b (pinned), exact check on
    all 112717 columns PASSED, CERTIFICATE OK; read correctly (a = -2 s0 = s, b = -h0 = s, g = g0/2 = s). The line
-   passes through M112's point (-1, 2, -1/2) and lies in D_ell (g v = 8 s^2). **Accepted in outline**; ACCEPTED when
-   REFCHK1 prints REFCHECK OK.
+   passes through M112's point (-1, 2, -1/2) and lies in D_ell (g v = 8 s^2). The referee's check, REFCHK1 (job
+   31026947, log `rounds/R13/cluster_out/M120_REFCHK1/`): the file's sha256 9e6054b8.. as logged, the system's
+   7158d21d.., then `REFCHECK OK` (33 of 47 generators used, 11 s) and `CERTIFICATE OK`, exit 0 each. **ACCEPTED**
+   (exact, same footing as E7).
 10. **C1 (part (c)).** "exporter2.py reproduces the selected equations": **ACCEPTED** as stated, and extended (see
     "The systems"). It is a second program from M112's formulas, not a derivation from the statement's definitions.
 11. **P1-P5 (mod p).** **CLAIM** (one prime, 2147483647, unless two are named). Read against the logs in git where
@@ -208,15 +213,16 @@ not been merged. The texts below are written so that they stand with or without 
    of [c4655d1a] (8 h0 + g0 = 0).
 3. **E4, MODELCERT: new, a note** (they decide no point). On [71997388] or on M112's generic fact: "For the jets
    with t_{2,1} = t_{3,1} = 0 the first target holds at stage 15 at every (h0, g0) with g0 != 0, by one identity
-   kappa^3 g^13 r2 (M120 MODELCERT; accepted in outline, exact after REFCHK1); for t_{2,1} = .. = t_{6,1} = 0 also by
+   kappa^3 g^13 r2 (M120 MODELCERT, ACCEPTED); for t_{2,1} = .. = t_{6,1} = 0 also by
    kappa^2 g^13 r2 at degree 17 (M120 E4, ACCEPTED). The general universal identity is not found: none at degree 18
    (CLAIM)."
 4. **E7, E8, ILINE7: new.** Proposed fact, a part of (AX)(i) at finite stages [f785685f]: "(AX)(i) at stage 17 on three
    lines (M120)": for every real s != 0 there is no invariant stage-17 jet over (h0, g0, s0) = (0, 2s, s),
    (0, 2s, -s/2) or (-s, 2s, -s/2). Evidence per line: (0, 2s, s) and (0, 2s, -s/2) [exact | ACCEPTED] (identities
    kappa^4 s^14 and kappa^8 s^10 at degree 18; certificates rebuilt by the referee, bit-identical to the cluster's,
-   sha256 16a2326c.. and 9bde771b.., not in git; verdicts 7-8); (-s, 2s, -s/2) [exact | accepted in outline]
-   (kappa s^18 at degree 19, sha256 9e6054b8..; verdict 9) until REFCHK1. Relative to M112's equations
+   sha256 16a2326c.. and 9bde771b.., not in git; verdicts 7-8); (-s, 2s, -s/2) [exact | ACCEPTED]
+   (kappa s^18 at degree 19, sha256 9e6054b8.., on the cluster, checked by the referee's checker in REFCHK1; verdict
+   9). All three relative to M112's equations
    with a = -2 s0 kept, cutoff 7 (two exporters). Note: the first and third lines lie in D_ell, the second on v = 0
    outside it; [d8c90967] (stage 11, the whole plane h0 = 0, CLAIM two primes) is consistent with them.
 5. **C1**: new evidence for M112's proposed generic fact: its "relative to the experiment's jet code" now has a
@@ -280,15 +286,13 @@ not been merged. The texts below are written so that they stand with or without 
 ## Important
 
 - Nothing in the graph is contradicted. No accepted fact needs a change.
-- Submit REFCHK1 (`swarm/M120/cluster/README.md`, last section; not registered with `swarm/sw ask`, which would have
-  committed): it moves ILINE7 and MODELCERT from "accepted in outline" to ACCEPTED. It needs
-  `swarm/M120/review/refcheck.py` committed first.
+- REFCHK1 (`swarm/M120/cluster/README.md`, last section) passed: ILINE7 and MODELCERT are ACCEPTED (verdicts 6, 9).
 - Each later `CERTIFICATE OK` of the pending jobs (LUCERT19, LUCERT20B, CERT21B, ILINE6, UNIVCERT7) needs the same
   check; a universal certificate at degree 19-21 would prove part (b) on the whole plane (`PROOF_B.md`).
 
 ## Next steps
 
-1. The pending jobs and REFCHK1 (above). Read each end with `result.md` Sec. 6; run `review/refcheck.py` and
+1. The pending jobs (above). Read each end with `result.md` Sec. 6; run `review/refcheck.py` and
    `lane/certcheck.py` on every new certificate.
 2. If the universal degree is 22 or more: the explicit-exceptional-set route, in the form of the brief (M119's
    template): treat beta = b/g as a coefficient, find the line certificate at degree 18 over Q(beta), and decide the
