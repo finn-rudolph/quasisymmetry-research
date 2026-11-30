@@ -43,8 +43,8 @@ A lane is one agent on one focused problem.
    - where it runs: **independent** (outside the repository, no history) or **in the repository** (with the graph);
    - for an independent lane, which known results its brief includes; for every lane, the angle to start from (if
      any);
-   - model; cores and memory; time limit. Lanes in the repository always have the cluster and are never denied
-     knowledge, but their briefs carry only what the problem needs.
+   - model, cores and memory, time limit (at most 5h). Lanes in the repository always have the cluster and are never 
+     denied knowledge, but their briefs carry only what the problem needs.
 
    Typical setups: an independent lane for a fresh approach; a development lane in the repository that develops a
    fresh approach or a known line with the graph; a review lane (brief from `rules/templates/REVIEW_LANE.md`).
@@ -79,15 +79,11 @@ uses it.
 ## A round's life
 
 - A round ends at a merge point. You or the user propose it; you agree on it. No schedule.
-- During a round, results stand in the lanes' files and their reviews, lessons in the round's `LESSONS.md`
-  (append-only). The graph and `knowledge/LESSONS.md` change only at the round's close.
+- During a round, results stand in the lanes' files and their reviews. The graph changes only at the round's close.
 - Closing, with the prompts in `rules/close/` (Opus, fresh context):
-  1. the graph merge (`GRAPH_MERGE.md`), the lessons rewrite (`LESSONS_REWRITE.md`) and the record (`RECORD.md`),
-     three agents side by side;
+  1. the graph merge (`GRAPH_MERGE.md`) and the record (`RECORD.md`), two agents side by side;
   2. then the record's referee (`RECORD_REFEREE.md`), which also checks the graph merge;
-
   3. then the record's drafter applies the referee's corrections.
-
   Give the closing agents the last merge commit (named in the round's `LANES.md`) and their cores. Review the
   diffs, commit, push; from then on the round's files are frozen.
 - Opening: `swarm/ORCH/open_round.sh <n>` creates `rounds/R<n>/` from the template, carries the running and paused
@@ -99,7 +95,6 @@ uses it.
 - `LANES.md`: about 20 words and a pointer per lane. `JOBS.md`: the cluster jobs.
 - Check every diff's scope, not its content: the agent touched only what its role allows, no secrets, and
   `swarm/sw facts check` passes before every commit that touches the graph. The record's referee checks the content.
-- After a repeated failure of a method, tool or process, append a lesson to the round's `LESSONS.md` if it would
-  change a future decision.
-- `WORKING_MEM.md` holds only the current state and is rewritten at every change. Your memory outside the
-  repository points to `INDEX.md` and `WORKING_MEM.md`.
+- `WORKING_MEM.md` holds only the current state and is rewritten at every change. Keep it clean, only record lanes
+  there that are running or still need attention for some reason. Your memory outside the repository points to
+  `INDEX.md` and `WORKING_MEM.md`.

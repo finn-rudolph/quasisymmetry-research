@@ -12,10 +12,8 @@
 
 - What is proved, claimed and open: the knowledge graph (`swarm/sw facts render --index`; `--topic <tag>` and
   `swarm/sw facts show <id>` for detail). Use it when you need it; nothing in it is required reading.
-- Lessons about methods and tools: `knowledge/LESSONS.md`.
 - Clean, self-contained statements of open questions: `statements/`.
-- The current round is named in `rounds/CURRENT`; its directory holds `LANES.md`, `JOBS.md` and
-  `LESSONS.md`.
+- The current round is named in `rounds/CURRENT`; its directory holds `LANES.md` and `JOBS.md`.
 - Lanes live in `swarm/<ID>/`. File map: `INDEX.md`.
 - One home per fact: point to sources instead of restating them.
 
@@ -69,14 +67,6 @@ not only a second solver of the same system.
 - A proof is complete and written down in your directory; a `FOUND` candidate passes all four conditions of
   `PROBLEM_STATEMENT.md` with a script that reproduces the check.
 - Report failures as plainly as successes.
-
-## Lessons
-
-A lesson that would change a future decision (a tool pitfall, a method that worked or failed and why, with its
-scope) goes into the round's `LESSONS.md`: append-only, a few lines with a pointer, naming the line of
-`knowledge/LESSONS.md` it corrects, if any. Referees and the orchestrator append to it; lanes write their lessons into
-`result.md`, and the referee appends those that hold. At the round's close an agent merges the round's file into
-`knowledge/LESSONS.md`.
 
 ## Running code on the workstation
 

@@ -61,7 +61,6 @@ Write `swarm/<ID>/result.md`:
 - what this says about the structure of the problem (graded, usually heuristic);
 - what failed and why, with its exact scope: what was shown to fail, under which conditions, what might still work;
 - unfinished runs; pending cluster requests;
-- lessons that would change a future decision;
 - ideas you did not pursue, and what you would try next, with time and resources.
 
 Then sync and return a short message. If you found something really important, put it first.

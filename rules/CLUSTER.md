@@ -1,8 +1,7 @@
 # Cluster (orchestrator only)
 
 Lanes in the repository request jobs (`rules/LANE.md`, Cluster); independent lanes have no cluster. This file is
-how the orchestrator runs them. Commands: `swarm/ORCH/HOWTO.md`, Cluster. Background and measurements: the lessons
-(`knowledge/LESSONS.md`) named below.
+how the orchestrator runs them. Commands: `swarm/ORCH/HOWTO.md`, Cluster.
 
 ## Safety
 
@@ -21,7 +20,7 @@ how the orchestrator runs them. Commands: `swarm/ORCH/HOWTO.md`, Cluster. Backgr
   scripts the checkout holds when it starts. Inputs `~/orcd/scratch/orch/in/`, outputs `~/orcd/scratch/orch/out/<lane>/`.
 - Conda env `qs`: python-flint, sympy, numpy, Singular, FLINT headers. msolve builds in `~/opt`, one per CPU type.
 - Scratch and pool (`~/orcd/pool`) have 1 TB per user each; `df` does not show it, a full quota shows only as "Disk
-  quota exceeded" and makes every job writing there fail. Checkpoint images fill it (K90).
+  quota exceeded" and makes every job writing there fail. Checkpoint images fill it.
 
 ## Partitions and limits
 
@@ -47,16 +46,16 @@ how the orchestrator runs them. Commands: `swarm/ORCH/HOWTO.md`, Cluster. Backgr
   running jobs use: add a mode or copy it.
 - msolve:
   - The master build (commit 0ae16f24) for every run; the tooling uses a binary only after it has passed the master
-    suite, per CPU type (K81). It cannot see scale: a decisive mod-p step gets a second prime.
-  - Expected answer `[1]` at a prime in (2^15, 2^16): `-l 44`. Where a non-unit answer is read: exact `-l 2` (K60).
+    suite, per CPU type. It cannot see scale: a decisive mod-p step gets a second prime.
+  - Expected answer `[1]` at a prime in (2^15, 2^16): `-l 44`. Where a non-unit answer is read: exact `-l 2`.
   - Exact Gröbner runs: `-g 2 -m 2000`.
   - Two or more symbolic parameters, or expected above 32 GB: weight the guards, g = 4 by default; before a run of
-    128 GB or more, compare g = 1, 4, 16 on a line with `python -m qslib.calibrate` and send the winner (K70).
+    128 GB or more, compare g = 1, 4, 16 on a line with `python -m qslib.calibrate` and send the winner.
     Never weight solve mode; read a weighted run's bases, leading ideals and vdim as the weighted ideal's
     (`qslib/README.md`, "Weighted inputs").
   - For `-e` runs set `--elim-drl` explicitly. Record the binary's path (master's `msolve -V` prints 0.11.0).
   - Over about 12 h: the checkpointing driver `swarm/M84/cluster/msolve_ckpt.sbatch`, images every 2-4 h, room for
-    two images (K82, K90). Delete `<tag>.ckpt/` after the run, also after a cancel.
+    two images. Delete `<tag>.ckpt/` after the run, also after a cancel.
   - Lint every input.
 - When an answer gates a lane or a statement, submit both primes at once.
 - Heavy (AX)-type runs: 32 cores, 380 GB, 24-48 h on `mit_preemptable`.

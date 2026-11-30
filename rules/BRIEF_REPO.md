@@ -8,8 +8,9 @@ the setup they chose: the angle to start from, model, cores, time limit.
 Search the knowledge graph (`swarm/sw facts render --index`, `swarm/sw facts show <id>`), the current round's
 `REVIEW.md` files (the graph is updated only at the round's end) and the lanes' `result.md`. Judge by substance:
 different words can describe the same problem, and the same words can hide a real difference (another stage,
-stratum or formulation). If the problem is solved, badly posed, or needs research before it can be stated, say so
-and write no brief; if it needs research, propose that research as a lane of its own.
+stratum or formulation). If the problem is solved, badly posed, or a first test (see below) indicates that the 
+lane is unlikely to succeed, say so and write no brief. Instead, based on the reason to drop the lane, you should 
+become creative, think about what work is actually necessary, and propose alternative lane(s).
 
 ## First test
 
