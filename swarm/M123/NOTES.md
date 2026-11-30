@@ -154,6 +154,9 @@ STATUS 05:58 | now: follow-up exact rays (1,1,-2), (1,3,2), (-2,5,1) with the le
 - If a fresh agent continues: read the OUT rows, record each result in result.md (the tables there), and for each
   exact line propose the graph change (result.md, "Relation to the graph").
 
+22. **Ray sample (msolve, mod 65521): 100 of 100 random rational directions (1, a, b) give [1] on their eps-lines**
+    (about 3 s each; `lane/evidence/ray_sample_p65521.txt`): no ray with a stage-10 jet in the sample (CLAIM).
+
 ## Found outside the task (for the final message)
 - M119's numerators carry monomial factors (item 7): any multiplicity count at the guards from them (e.g. the brief
   writer's (7, 7, 6)) includes spurious factors.

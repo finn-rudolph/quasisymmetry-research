@@ -45,6 +45,7 @@ referee yet)
 | R6 | eps = 0 is regular: at (Q, 0) for Q = (-1,2,-1/2), (2,-1,3), (1,1,1) M119's degree-18 matrix has rank 1402 and e_0 in its row span | CLAIM (mod 2^31-1) | NOTES item 2 |
 | R7 | Plane h0 = s0 (through the origin): no common zero with g0 h0 != 0 | CLAIM (one prime; second prime in CONES) | cluster 31049916 |
 | R7b | The brief's plane (1, g0, s0): no common zero with g0 s0 != 0 (msolve 3 h 07, 386 GB, F4 to degree 18) | CLAIM (one prime) | cluster 31049915 |
+| R7c | 100 of 100 random rational directions (1, a, b): the eps-line (whole ray) is the unit ideal | CLAIM (one prime, a sample) | `lane/evidence/ray_sample_p65521.txt` |
 | R8 | Line (1, g0, 1): no zero for g0 != 0 (msolve with guard, 44 s); joint Macaulay matrix: lowest d(g) in the row span is g^6 at degree 48 | CLAIM (mod p) | NOTES items 4, 11 |
 | R9 | Line (1, -2, s0): lowest d(s) is s^5 at degree 46; msolve with guard s: [1] at 65521 and 65519 | CLAIM (two primes) | NOTES item 11, `scratch/lane/msl/summary.txt` |
 
