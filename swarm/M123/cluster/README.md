@@ -60,26 +60,54 @@ chart eps = 1 ran out of 4 GB). If you prefer a check first: `python -m qslib.ca
 
 ## LINES
 
-Priority: high for `1g1` (closes M119's PARAMETER_LINE: stage 10 on the whole line (1, g0, 1), g0 != 0, exact) and
-`1m2s` (makes the graph's CLAIM fact [0ffe66e9] exact); medium for the other four coordinate lines of the graph
-([7773d0ac]: (3, 6, s0), (3, -12, s0); [1de2d8ff]: (3, g0, 2), (3, -7, s0)). Exact (a certificate checked by two
-programs in the job).
+Priority: high for `1g1` (closes M119's PARAMETER_LINE: stage 10 on the whole line (1, g0, 1), exact) and `1m2s`
+(makes the graph's CLAIM fact [0ffe66e9] exact); then `36s`, `3m12s` ([7773d0ac]), `3g2`, `3m7s` ([1de2d8ff]);
+lowest for the h-line `hm72` and the general lines `M60gen` ([1de2d8ff]) and `lineA` (a random line through
+D_ell), which are the price measurement for general lines (they may not finish). Exact: a certificate checked by
+two programs inside the job.
 
-What it does (`lane/auto_cert.sh`, `lane/affcert.py`, `lane/certcheck.py`): on the line, the ten stage-10 numerators
-are polynomials in the jets w = (A, B, C, Y, Z) and the line parameter t; the numerators' factors t (they carry
-monomial factors in h, g, s, NOTES item 7) are divided out, which is legitimate off the guard t = 0. For D = DMIN,
-DMIN+1, ..: the Macaulay matrix of all products m * F_j of weighted degree <= D (weights below) with the columns
-t^0..t^24 last; a probe mod p (M120's `dixon_abcd.c`, 32-bit dense block) decides whether some t^k lies in the row
-span. At the first such D: the exact certificate DEN * t^k = sum NUM * m * F_j over Z by Dixon lifting, checked by
-affcert.py (python-flint) and by certcheck.py (standard library only, recomputing the generators from the residual
-file). Hence J_10 is empty, complex jets included, at every point of the line with t != 0 (h0 g0 s0 != 0).
+What it does (`lane/auto_cert.sh` -> `lane/affcert.py`, `lane/certcheck.py`; M120's `dixon_abcd.c` for the
+probe, `lane/dixon_wide.c` for the solve when the coefficients have 78 bits or more): on the line, the ten
+stage-10 numerators are polynomials in the jets w = (A, B, C, Y, Z) and the line parameter t; their factors that
+are guard polynomials (h, g, s restricted to the line; NOTES item 7) are divided out, which is legitimate off the
+guards. Weights (8,6,4,4,2) on w and 1 on t (half weight for t: NOTES item 11). For D = DMIN, DMIN+1, ..: the
+Macaulay matrix of all m * F_j of weighted degree <= D with the columns t^0..t^30 last; a probe mod 2^31-1 finds
+the lowest-degree d(t) in the row span. If d(t) is a product of guard factors (mod p), the exact certificate
+DEN * d(t) = sum NUM * m * F_j over Z is computed by Dixon lifting and checked by affcert.py (python-flint) and by
+certcheck.py (standard library only; recomputes the generators from the residual file). Then J_10 is empty,
+complex jets included, at every point of the line where h0 g0 s0 != 0.
 
-Measured on the workstation (mod 2^31-1): the eps-line (a ray) needs D = 22 (weights 4,3,2,2,1 | 1): 18513 rows,
-certificate in about 30 min. On (1, g, 1) no t^k (k <= 16) at D = 24, 25, 26 (divided; cokernel 4682, 4316, 3745):
-expected D about 29-31, i.e. 80-130k rows, 60-100k columns.
+Measured on the workstation (mod 2^31-1): (1, g, 1) gives g^6 at D = 48 (47151 rows, rank 39360; probe 10 min,
+3.3 GB at 32-bit); (1, -2, s) gives s^5 at D = 46 (36421 rows, rank 31361; probe 7 min). The exact solve of these
+needs a dense LU of 4-6 GB (64-bit), beyond the workstation's share. The ray certificate (rank 15311) had
+110 kbit entries and 410 MB; these will be larger (guess 200-400 kbit, 1-3 GB; lifting 10-20k steps).
 
-Command per line (TAG, family, weights; one job each):
+Commands (one job each; TAG, DMIN, DMAX, family, guards in the table below):
 
 ```bash
-mkdir -p ../out/M123/LINES/TAG && bash swarm/M123/lane/gen_residuals.sh ../out/M123/LINES/TAG/res && bash swarm/M123/lane/auto_cert.sh ../out/M123/LINES/TAG TAG DMIN DMAX ../out/M123/LINES/TAG/res/full_residuals.txt "FAMILY" --weights WEIGHTS --tvar t --tmax 24 --guard-target t --divide-guards t --threads 32 --batch 1000
+mkdir -p ../out/M123/LINES/TAG && bash swarm/M123/lane/gen_residuals.sh ../out/M123/LINES/TAG/res && bash swarm/M123/lane/auto_cert.sh ../out/M123/LINES/TAG TAG DMIN DMAX ../out/M123/LINES/TAG/res/full_residuals.txt "FAMILY" --weights 8,6,4,4,2,1 --tvar t --tmax 30 --guard-target "GUARDS" --divide-guards "GUARDS" --threads 32 --batch 1000
 ```
+
+| TAG | DMIN | DMAX | FAMILY ("params h g s eps") | GUARDS | memory, time |
+|---|---|---|---|---|---|
+| 1g1 | 48 | 52 | `t 1 t 1 1` | `t` | 96 GB, 24 h |
+| 1m2s | 46 | 50 | `t 1 (-2) t 1` | `t` | 96 GB, 24 h |
+| 36s | 45 | 52 | `t 3 6 t 1` | `t` | 96 GB, 24 h |
+| 3m12s | 45 | 52 | `t 3 (-12) t 1` | `t` | 96 GB, 24 h |
+| 3g2 | 47 | 54 | `t 3 t 2 1` | `t` | 96 GB, 24 h |
+| 3m7s | 45 | 52 | `t 3 (-7) t 1` | `t` | 96 GB, 24 h |
+| hm72 | 52 | 60 | `t t (-7) 2 1` | `t` | 256 GB, 48 h |
+| M60gen | 54 | 62 | `t 3+5*t (-7)+2*t 2+11*t 1` | `3+5*t,(-7)+2*t,2+11*t` | 256 GB, 48 h |
+| lineA | 54 | 62 | `t 1+2*t 3-t 2+3*t 1` | `1+2*t,3-t,2+3*t` | 256 GB, 48 h |
+
+32 cores each, `mit_preemptable` (the scripts do not checkpoint: a preempted job starts again).
+
+Reading (the job's stdout; full logs in ../out/M123/LINES/TAG/):
+- `== TAG: a target lies in the row span at D = ..`, then `RESULT: CERTIFICATE VERIFIED ..` (affcert.py) and
+  `CERTIFICATE OK: sum NUM * m * F_j = DEN * (...)` (certcheck.py) and the sha256: exact; J_10 empty on the whole
+  line off the guards. Please keep TAG_D<D>.cert (the evidence; GBs, not for git) and send me the sha256, the size,
+  the `RESULT`/`EXACT` lines and the run times.
+- `d(t) has a non-guard factor mod p`: the line has an exceptional point at this degree (or the degree is too low);
+  the job then continues to the next D. Tell me the factors printed.
+- `no target in the row span up to D = DMAX`: not decided; tell me the last rank lines.
+- killed for memory or time: no answer; tell me the last D and step reached.
