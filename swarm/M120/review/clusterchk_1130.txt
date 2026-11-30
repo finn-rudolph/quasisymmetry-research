@@ -1,0 +1,36 @@
+== (1) raw_m7.json against the regenerated systems
+groups ['2', '3', '4', '5', '6'] of swarm/M120/lane/raw_m7.json identical (as strings) to swarm/M120/lane/raw29.json: True
+swarm/M120/lane/raw_m7_bg.json (b = 1 g): 47 of 47 restricted polynomials equal up to a constant; 0 differ
+swarm/M120/scratch/lane/line2/raw_m7_b-g4.json (b = -1/4 g): 47 of 47 restricted polynomials equal up to a constant; 0 differ
+  [2.68 s, peak 23768 KB]
+sha256 of raw_m7.json at 4b278735: 0242d4974ba69cd034099073bd8253095addbe5d974f018bd1705090294671b6
+== (2) model: raw_m7.json, univ, --zero t2j1,t3j1,t4j1,t5j1,t6j1,t7j1,i3,i4,i5,i6,i7
+D=14 s32 (exit 0): parity 0: 5744 monomials, dim I_D = 3424, dim K_D = 18; parity 1: 5722 monomials, dim I_D = 3463, dim K_D = 30; 
+D=14 blk64 (exit 0): parity 0: 5744 monomials, dim I_D = 3424, dim K_D = 18; parity 1: 5722 monomials, dim I_D = 3463, dim K_D = 30; 
+D=14 plain (exit 0): parity 0: 5744 monomials, dim I_D = 3424, dim K_D = 18; parity 1: 5722 monomials, dim I_D = 3463, dim K_D = 30; 
+D=14 Singular (exit 0): K_D: dimension 48 (of 91 monomials of degree 12 in ['k', 'b', 'g']; multiplier r2; extra []) parity 0: 5744 monomials of degree 14, dim I_D = 3424 parity 1: 5722 monomials of degree 14, dim I_D = 3463 
+  identical: forms_s32_D14.txt forms_blk64_D14.txt
+  identical: cols_s32_D14_p0.txt cols_blk64_D14_p0.txt
+  identical: cols_s32_D14_p1.txt cols_blk64_D14_p1.txt
+  identical: forms_s32_D14.txt forms_plain_D14.txt
+  identical: cols_s32_D14_p0.txt cols_plain_D14_p0.txt
+  identical: cols_s32_D14_p1.txt cols_plain_D14_p1.txt
+forms_s32_D14.txt: 48 rows, rank 48; forms_sing_D14.txt: 48 rows, rank 48; SAME SUBSPACE
+[      6 s] RESULT parity 0: monomials mu with mu * r2 in the ideal: none
+[      8 s] RESULT parity 1: monomials mu with mu * r2 in the ideal: none
+D=15 s32 (exit 0): parity 0: 8711 monomials, dim I_D = 5658, dim K_D = 49; parity 1: 8729 monomials, dim I_D = 5621, dim K_D = 52; 
+D=15 blk64 (exit 0): parity 0: 8711 monomials, dim I_D = 5658, dim K_D = 49; parity 1: 8729 monomials, dim I_D = 5621, dim K_D = 52; 
+D=15 plain (exit 0): parity 0: 8711 monomials, dim I_D = 5658, dim K_D = 49; parity 1: 8729 monomials, dim I_D = 5621, dim K_D = 52; 
+D=15 Singular (exit 0): K_D: dimension 101 (of 105 monomials of degree 13 in ['k', 'b', 'g']; multiplier r2; extra []) parity 0: 8711 monomials of degree 15, dim I_D = 5658 parity 1: 8729 monomials of degree 15, dim I_D = 5621 
+  identical: forms_s32_D15.txt forms_blk64_D15.txt
+  identical: cols_s32_D15_p0.txt cols_blk64_D15_p0.txt
+  identical: cols_s32_D15_p1.txt cols_blk64_D15_p1.txt
+  identical: forms_s32_D15.txt forms_plain_D15.txt
+  identical: cols_s32_D15_p0.txt cols_plain_D15_p0.txt
+  identical: cols_s32_D15_p1.txt cols_plain_D15_p1.txt
+forms_s32_D15.txt: 101 rows, rank 101; forms_sing_D15.txt: 101 rows, rank 101; SAME SUBSPACE
+[     12 s] RESULT parity 0: monomials mu with mu * r2 in the ideal: k^1*g^12, k^1*b^1*g^11, k^1*b^2*g^10, k^1*b^3*g^9, k^1*b^4*g^8, k^1*b^5*g^7, k^1*b^6*g^6, k
+[     19 s] RESULT parity 1: monomials mu with mu * r2 in the ideal: k^2*g^11, k^2*b^1*g^10, k^2*b^2*g^9, k^2*b^3*g^8, k^2*b^4*g^7, k^2*b^5*g^6, k^2*b^6*g^5, k^
+== (3) the real universal stage-17 system (raw_m7.json, nothing set to 0), degree 14
+ABCD_S32=1 (exit 0): parity 0: 24104 monomials, dim I_D = 7664, dim K_D = 0; parity 1: 24064 monomials, dim I_D = 7704, dim K_D = 0; 
+Singular (exit 0): K_D: dimension 0 (of 91 monomials of degree 12 in ['k', 'b', 'g']; multiplier r2; extra []) parity 0: 24104 monomials of degree 14, dim I_D = 7664 parity 1: 24064 monomials of degree 14, dim I_D = 7704 

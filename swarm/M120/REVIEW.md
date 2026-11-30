@@ -1,4 +1,4 @@
-Last updated 2026-11-29 23:15 by M120's referee (Claude Opus 5.5)
+Last updated 2026-11-30 02:20 by M120's cluster-result referee (Claude Opus 5.5): addendum at the end
 
 # M120 REVIEW: the (ii-a) first target at finite stages; first exact line results on (i)
 
@@ -311,3 +311,121 @@ not been merged. The texts below are written so that they stand with or without 
 5. Part (c) in full (the equations from T and D) would make every result here independent of M112's formulas at
    once; M119's `direct_engine.py` (through stage 10) is the starting point. Lower priority than 1-4: M112's
    derivation is ACCEPTED and two programs now agree on every system.
+
+## Addendum 2026-11-30: LUCERT19, LUCERT20B, UNIVPURE8, LUPROBE21B (cluster-result check)
+
+These four results arrived after the review. They are checked together as `rules/REFEREE.md`, "Checking a cluster
+result" asks. OUT rows: `rounds/R13/JOBS.md` (11-29 23:41, 11-30 00:36, 01:12, 01:48). Stripped logs (in git):
+`rounds/R13/cluster_out/M120_<request>/`. My script and log: `review/clusterchk_1130.sh` and
+`review/clusterchk_1130.txt` (with `review/restrict_check.py` and `review/cmp_forms.py`; 6 min on cores 12-15, under
+0.6 GB). Work files: `scratch/review/clusterchk/` (not in git). CERT21D (31040320) is not covered here.
+
+**Input.** LUCERT19, LUCERT20B and LUPROBE21B read `lane/raw_m7.json` from their checkouts:
+- The file is the same blob in f21224c7, 9db4df0c and 4b278735, in EXPORTER2's a0cc0edd and in HEAD: sha256
+  0242d497..71b6, git blob c304dcdf. It was committed once (7e0de5c), with the sha256 that the lane recorded for the
+  output of `lane/sysgen7.py 7` (NOTES.md l. 157).
+- It was not regenerated here, because the generator needs 6 GB. Three checks anchor it:
+  - EXPORTER2 (the second program, on the same blob) reproduced all 47 polynomials.
+  - Its groups 2-6 are raw29.json's strings.
+  - Restricted to b = g and to b = -g/4, its 47 polynomials equal, up to constants, those of raw_m7_bg.json and
+    raw_m7_b-g4.json: **47 of 47** each (`review/restrict_check.py`, 3 s). raw29.json and both line files were
+    regenerated bit for bit on 29 Nov.
+- UNIVPURE8 wrote its systems inside the job with the pinned generator (verify.py sha256 396f5e05..): raw_m8.json
+  dc5278d1.. and raw_m8_bg.json 9fbb3a2a... They exist only on the cluster and are not reproduced here. For a mod-p
+  probe that is enough.
+
+**Code.**
+- Each log names the commit of its last start. Each is the pinned worktree of the SUB row, and each command is,
+  character for character, the command of its README section:
+  - LUCERT19: f21224c7, restart 1. This is before b0c2fce, so it ran the plain 64-bit elimination, and its probe
+    stops with `FAIL` if a target column is a triangular pivot (no silent loss).
+  - LUCERT20B: 9db4df0c, restart 2. It contains b0c2fce, as requested.
+  - UNIVPURE8: 0dbcc6e5 (Singular).
+  - LUPROBE21B: 4b278735 with `ABCD_S32=1`. It contains cf96f2f (`eliminate32`).
+- LUCERT19's parity-1 result is the same before and after its preemption (dim I_19 = 154635; INBOX 21:38).
+- The probe path of `luprobe.py` and `dixon_abcd.c` has not changed from 4b278735 to HEAD; only the lifting's resume
+  and a progress filter changed.
+- I read that path (`luprobe.py`; `eliminate`, `eliminate32` and the probe output of `dixon_abcd.c`):
+  - The target columns come last, so the echelon rows with their pivot among them span I_D cap span(targets).
+    Together with the triangular rows there, that is K_D r2. The monomials printed are the unit rows of its reduced
+    echelon form.
+  - The lazy sums stay below 2^64 for p < 2^31.
+  - The delayed updates inside a block are those of a left-looking LU.
+  - No error found.
+- An independent test, on the code of 4b278735 (`review/clusterchk_1130.txt`):
+  - The model: the universal stage-17 system with t_{2..7,1} and i_3..i_7 set to 0, at degrees 14 and 15, both
+    parities.
+  - `ABCD_S32=1`, the 64-bit blocked elimination and the plain loop give byte-identical forms and pivot-column files.
+  - Singular (`univ_probe.py`) gives the same dim I_D per parity (3424/3463 and 5658/5621) and the same K_D as a
+    subspace. At degree 14 that is dimension 18 + 30 with no monomial in it; at degree 15, 49 + 52 with monomials.
+  - On the real universal system at degree 14, `ABCD_S32=1` and Singular agree: dim I_14 = 7664/7704, K_14 = 0.
+  - The rebuilds of E7 and E8 (verdicts 7-8: `ABCD_S32=1` at another prime against the cluster's 64-bit probe) test
+    `eliminate32` at a larger size.
+
+**Reading.** Every number in the four OUT rows is the log's.
+- LUCERT19: K_19 = 0 in both parities, so on all 171 forms of degree 17 (90 + 81). dim I_19 = 154635 in parity 1 and
+  154912 in parity 0.
+- LUCERT20B: K_20 = 0 in both parities, so on all 190 forms of degree 18 (90 + 100). dim I_20 = 263971 / 263618.
+- Since kappa K_D lies in K_{D+1}, K_20 = 0 gives K_D = 0 for every D <= 20. Mod p the universal pure degree is
+  exactly 21.
+- LUPROBE21B probed parity 1 only, the forms with even kappa exponent; parity 0 is not needed. In parity 1, dim K_21
+  = 82 of 110, with 63 monomials kappa^a b^i g^c. In all of them a is even and between 2 and 14, and c >= 3. The
+  target kappa^2 g^17 r2 is the one with the smallest power of b, then of kappa.
+  - No monomial is free of kappa, and none is free of g^3. That is as expected: the statement is not asked at g = 0.
+- UNIVPURE8 (stage 19, cutoff M = 8):
+  - On the line b = g: K_16 = K_17 = 0, and K_18 holds the same 14 monomials s^16, .., kappa^13 s^3 (times r2) as at
+    stage 17 (`scratch/lane/univ_probe_m7_bg_D18.txt`).
+  - Universal: K_17 = K_18 = 0.
+- One prime, 2147483647, throughout. The universal ideal has no guards; the factor g^17 plays their role.
+
+**Grades.**
+- All four: **CLAIM** (mod p, one prime).
+- LUPROBE21B's form becomes exact only through CERT21D, which gets its own check.
+- K_18 = K_19 = K_20 = 0 stay CLAIM. A second prime is not needed for anything decisive.
+
+**What it means for M120's results.**
+1. Verdict 11 (P2) and Open questions 1-2: mod p, the universal stage-17 identity first exists at degree 21, with
+   phi = kappa^2 g^17. At kappa = 1, phi is non-zero wherever g != 0, so it has no exceptional set and covers
+   h0 = 0 (I = 0 in `PROOF_B.md`). The two models' gap "line degree + 3" holds for the real system (18 -> 21).
+2. **If CERT21D ends with `CERTIFICATE OK .. (k^2*g^17*r2) .. line univ, zero [], extra [], degree [21]` and its
+   two-checker run passes:**
+   - `PROOF_B.md` Theorem B holds with A = 2, I = 0, C = 17: nr2 = 0 on J_17(h0, g0, 0) for every real (h0, g0)
+     with g0 != 0. This is relative to M112's equations at cutoff 7, with two exporters, the footing of E2.
+   - With [dc3f3ff7], (ii-a) then holds at stage 17 at every (h0, g0) with g0 != 0, so on all of D_ell,0.
+   - That is the hypothesis of Theorem 1, container form [30948700]: "the first target at some finite stage at every
+     real (h0, g0) with g0 (g0 - 4h0) > 0".
+   - Consequences for the graph:
+     - No field as in Theorem 1 has data outside pi(E_T(R)) at any crossing.
+     - The s0 = 0 piece (pi(E_A(R)) cap D_ell,0) x {0} of [4fdfb117] drops out.
+     - In [71997388], "the first target of (ii-a) at some finite stage" leaves "Missing". Only (i) [f785685f]
+       remains.
+   - E2 and E3 become special cases. E1 (stage 15 on h0 = 0), E4 and MODELCERT (stage 15, sub-families) stand as
+     they are. [f55883cb] is stated at stage 10 and stays open as stated.
+3. Until then, nothing in the graph changes beyond the CLAIM notes below.
+4. UNIVPURE8: one more stage does not lower the degrees up to 18, so plan B gives nothing there. It is no new
+   statement.
+   - Suppose groups 2-7 of raw_m8.json are raw_m7.json's 47 polynomials. The truncation of PROOF.md Sec. 2 says so;
+     it was checked for 6 -> 7, not for 7 -> 8.
+   - Then the stage-19 ideal contains the stage-17 one, and UNIVPURE8's universal K_17 = K_18 = 0 would be a
+     Singular confirmation of LUCERT18's K_18 = 0. That is the second engine that verdict 11 lacked.
+   - A one-minute comparison on the cluster would settle it (raw_m8.json stays there). Low priority now.
+
+**Proposed graph text (notes, CLAIM; for [f55883cb] or for the stage-17 fact, once there is one).**
+- "Universal pure degree at stage 17 (M120, mod 2147483647, one prime; CLAIM)":
+  - No form phi(kappa, b, g) with phi r2 in the degree-D piece of the homogenised ideal of the 47 selected stage-17
+    equations, for D = 18, 19, 20 (LUCERT18, LUCERT19, LUCERT20B; both parities).
+  - At D = 21, kappa^2 g^17 r2 lies in it (LUPROBE21B; in the parity probed, K_21 has dimension 82 and 63
+    monomials).
+  - Exact certificate: CERT21D (job 31040320).
+  - Logs: `rounds/R13/cluster_out/M120_{LUCERT18,LUCERT19,LUCERT20B,LUPROBE21B}/`. Verdicts: swarm/M120/REVIEW.md,
+    addendum 2026-11-30.
+- "At stage 19 (cutoff M = 8), the line b = g has its first forms at degree 18, as at stage 17, and the universal
+  ideal has none at degrees 17-18 (M120 UNIVPURE8; Singular, mod 2147483647; CLAIM)."
+
+**Next.**
+- CERT21D's check, as already decided. Nothing else is needed from these four jobs.
+- UNIVPURE7 (30972319, Singular on raw_m7.json at degrees 18 and 19) is still running.
+  - When it ends, its dim I_D per parity must equal LUCERT18's (88909/89076) and LUCERT19's (154912/154635, parity
+    0/1). That is a second engine for the negatives; the parity labels of the two programs agree (test above).
+  - UNIVCERT7 waits on it (afterany). With K_18 = K_19 = 0 it can only end with "no monomial target", or with no
+    log if UNIVPURE7 hits its time limit. It can be cancelled without loss.
