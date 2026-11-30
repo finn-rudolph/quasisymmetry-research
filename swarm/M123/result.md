@@ -34,9 +34,29 @@ referee yet)
 | R6 | eps = 0 is regular: at (Q, 0) for Q = (-1,2,-1/2), (2,-1,3), (1,1,1) M119's degree-18 matrix has rank 1402 and e_0 in its row span | CLAIM (mod 2^31-1) | NOTES item 2 |
 | R7 | Plane h0 = s0: no common zero with g0 h0 != 0 | CLAIM (one prime; second prime in CONES) | cluster 31049916 |
 | R8 | Line (1, g0, 1): no zero for g0 != 0 (msolve with guard, 44 s); joint Macaulay matrix: lowest d(g) in the row span is g^6 at degree 48 | CLAIM (mod p) | NOTES items 4, 11 |
-| R9 | Line (1, -2, s0): lowest d(s) is s^5 at degree 46 | CLAIM (mod 2^31-1) | NOTES item 11 |
+| R9 | Line (1, -2, s0): lowest d(s) is s^5 at degree 46; msolve with guard s: [1] at 65521 and 65519 | CLAIM (two primes) | NOTES item 11, `scratch/lane/msl/summary.txt` |
 
 (rays R10.. and cluster results to be added)
+
+## The price of a family certificate (item 2 of the brief)
+
+The brief's "line annihilator" is here the lowest-degree d(t) whose product with 1 lies in the row span of the
+Macaulay matrix in the jets AND the parameter at degree D (affcert.py's probe reports it, factored mod p). All mod
+2^31-1 unless stated; "exact" rows are certificates checked by two programs.
+
+| family | weights (jets / parameter) | D | d(t) | rank (rows) | exact certificate |
+|---|---|---|---|---|---|
+| eps-line of M112's direction (= the ray) | 4,3,2,2,1 / 1 | 22 (21 fails) | 1 | 15311 (18513) | 14961 rows, DEN 109375 bits, 410 MB, 30 min |
+| the point (-1,2,-1/2) | 4,3,2,2,1 / - | 18 | 1 | 4571 | DEN 12772 bits, 4.5 MB, 20 s |
+| the point (3,-7,2) | 4,3,2,2,1 / - | 18 | 1 | 4571 | DEN 19805 bits, 7 MB, 30 s |
+| line (1, g, 1), factors g divided out | 8,6,4,4,2 / 1 | 48 (46 fails) | g^6 | 39360 (47151) | cluster (LINES) |
+| line (1, -2, s), factors s divided out | 8,6,4,4,2 / 1 | 46 | s^5 | 31361 (36421) | cluster (LINES) |
+| line (1, g, 1), weights 4,3,2,2,1 / 1 | | 24, 25, 26 fail | - | - | - |
+| brief's form on the ray (M119's degree-18 multipliers, cofactors in eps) | graded | N > 40 | - | - | - |
+
+msolve (F4 mod p, guard by a Rabinowitsch row) on the same families: ray 1.4 s; (1, g, 1) 44-76 s, 1.3 GB;
+(1, -2, s) 57 s, 0.8 GB, both [1] at two primes; plane h0 = s0 226 s, 32 GB (cluster); a general line and the plane
+h0 = 1: more than 3-4 GB (cluster).
 
 ## What this says about the structure of the problem (graded)
 

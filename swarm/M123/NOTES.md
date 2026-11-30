@@ -1,4 +1,4 @@
-STATUS 04:25 | now: exact rays queue ((3,-7,2), (1,1,1), (1,-2,3/2), (1,1,3/4)); msolve on the six coordinate lines at two primes | since last: plane h0=s0 is [1] mod 65521 (cluster, 226 s); LINES (9 jobs) and CONES (2 jobs) requested; NOTE for ORCH: please resubmit LINES/M60gen (31054958) from the current commit if it has not started (wide right-hand side fix, cluster/README.md) | next: ray results, cluster results, result.md
+STATUS 04:35 | now: exact rays queue (3,-7,2) lifting, then (1,1,1), (1,-2,3/2), (1,1,3/4) | since last: msolve [1] at two primes on all six coordinate lines of the graph; affcert --lean (digits on disk) works; lane/RAYS.md (statement, proof, certificates); eps=0 over all directions: out of memory locally (4 GB) | next: rays, cluster results (FAMILIES chart_h1/plane1gs running; LINES, CONES pending), result.md. ORCH: please resubmit LINES/M60gen from the current commit if not started
 
 # M123 notes
 
@@ -90,6 +90,18 @@ STATUS 04:25 | now: exact rays queue ((3,-7,2), (1,1,1), (1,-2,3/2), (1,1,3/4));
     side (guard-product targets above 2^63) and has a 32-bit LU in the solve mode (ABCD_S32=1; affcert --s32 now
     uses it): half the dense memory. Still beyond the workstation for lines: the digit bookkeeping (r x steps x 31
     bits, about 2 GB for the s-line) and the exact check need several GB; lines stay on the cluster.
+
+14. **msolve on the six coordinate lines of the graph (guard t by a Rabinowitsch row), at 65521 and 65519: all
+    [1]** (CLAIM, two primes; 27-76 s, 0.8-1.3 GB each): (1, g, 1), (1, -2, s), (3, 6, s), (3, -12, s), (3, g, 2),
+    (3, -7, s). `lane/evidence/msolve_lines.txt`. Engine: M119's presentation (independent of the graph's CLAIMs,
+    which come from qexp/CORE10/M25/M60 engines).
+15. **Cluster, FAMILIES (msolve, -l 44, guards at weight 4):** cone_hs = the plane h0 = s0 through the origin,
+    (1, a, 1, eps), guards a, eps: [1] at 65521 in 226 s, 32 GB (job 31049916): no exceptional point on the whole plane
+    mod p (CLAIM, one prime; the second prime is in CONES). chart_h1 (both primes) and plane1gs: running.
+
+16. In the joint weights (4,3,2,2,1 | eps 1) the maximum of (M119 weight + eps-power) over the terms of each
+    numerator is exactly M119's generic degree, and eps-terms attain it (36..2053 terms per numerator): eps acts as
+    one more weight-1 variable that never raises a degree. Proof write-up for rays: `lane/RAYS.md`.
 
 ## Tools (lane/)
 - `grading.py` (the hidden grading), `curve_matrix.py` (degree-18 matrix along a curve (P + tQ, E(t)), with .deg),

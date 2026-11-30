@@ -103,6 +103,139 @@ def system(args):
         say(f'divided by the guards {args.divide_guards}: powers {divided}')
     return names, gens, divided
 
+def column_ints(fout, r, S, idx, P):
+    """y_k = sum_s digit[s][k] P^s for the columns k in idx, from the digit file of dixon (S blocks of r uint32)."""
+    import numpy as np
+    from flint import fmpz
+    mm = np.memmap(fout, dtype=np.uint32, mode='r', offset=16 + 8 * r, shape=(S, r))
+    blk = np.array(mm[:, list(idx)], dtype=np.uint64)                  # (S, n)
+    del mm
+    if S % 2:
+        blk = np.vstack([blk, np.zeros((1, blk.shape[1]), dtype=np.uint64)])
+    v = blk[0::2] + blk[1::2] * np.uint64(P)                            # base P^2, < 2^62
+    cur = [[fmpz(int(x)) for x in row_] for row_ in v]                  # levels as lists of rows
+    step = fmpz(P) ** 2
+    while len(cur) > 1:
+        nxt = []
+        for a in range(0, len(cur), 2):
+            if a + 1 < len(cur):
+                nxt.append([lo + hi * step for lo, hi in zip(cur[a], cur[a + 1])])
+            else:
+                nxt.append(cur[a])
+        cur = nxt
+        step = step * step
+    return [int(x) for x in cur[0]]
+
+
+def lean_finish(args, proc, wait_for, fin, fout, r, P, rows, row, gens, names, W, D, Tpoly, tdesc, divided, cols, cpos):
+    """the lifting with the digits left on disk; chunked reconstruction; a column-by-column exact check."""
+    import math
+    sys.path.insert(0, str(M120))
+    import maccert
+    S, R = 0, None
+    try:
+        while True:
+            proc.stdin.write(f'{args.batch}\n'); proc.stdin.flush()
+            ln = wait_for('BATCH')
+            total = int(ln.split('total=')[1].split()[0])
+            if R is None:
+                with open(fout, 'rb') as fh:
+                    hd = array.array('q'); hd.fromfile(fh, 2)
+                    R = array.array('q'); R.fromfile(fh, r); R = list(R)
+            early = total < S + args.batch
+            S = total
+            pw = P ** S
+            sample = list(range(0, r, max(1, r // 40)))
+            ok = maccert.reconstruct(column_ints(fout, r, S, sample, P), pw)
+            say(f'lifting: {S} steps ({S * 31} bits), sample reconstruction {"found" if ok else "not yet"}')
+            if ok:
+                break
+            if early:
+                raise RuntimeError('zero residual but no reconstruction')
+    finally:
+        try:
+            proc.stdin.write('0\n'); proc.stdin.flush()
+        except Exception:
+            pass
+        proc.wait()                                                     # the solver's memory is free from here on
+    # chunked reconstruction: pass 1 the common denominator, pass 2 the numerators
+    N = pw
+    bound = math.isqrt(N // 2)
+    half = N // 2
+    den = 1
+    CH = 2000
+    for c0 in range(0, r, CH):
+        for y in column_ints(fout, r, S, range(c0, min(r, c0 + CH)), P):
+            z = (y * den) % N
+            if z > half:
+                z -= N
+            if abs(z) <= bound:
+                continue
+            q = maccert.ratrec(z, N, bound)
+            if q is None:
+                say('RESULT: no certificate (the full reconstruction failed; more lifting steps needed)'); return 3
+            den *= q[1]
+            if den > bound:
+                say('RESULT: no certificate (denominator above the bound; more lifting steps needed)'); return 3
+    nums = []
+    for c0 in range(0, r, CH):
+        for y in column_ints(fout, r, S, range(c0, min(r, c0 + CH)), P):
+            z = (y * den) % N
+            if z > half:
+                z -= N
+            if abs(z) > bound:
+                say('RESULT: no certificate (a numerator above the bound)'); return 3
+            nums.append(z)
+    for f in (fin, fout, Path(str(fout) + '.d')):
+        if f.exists():
+            f.unlink()
+    say(f'reconstruction after {S} steps: DEN {den.bit_length()} bits')
+    # exact check on every column: sum_i NUM_i * row_{R_i} == DEN * Tpoly
+    acc = {}
+    used = 0
+    for ri, num in zip(R, nums):
+        if num:
+            used += 1
+            for cj, c in row(ri):
+                v = acc.get(cj, 0) + num * c
+                if v:
+                    acc[cj] = v
+                else:
+                    acc.pop(cj, None)
+    want = {cpos[m]: den * c for m, c in Tpoly.items()}
+    ok = acc == want
+    bits = max(abs(x).bit_length() for x in nums)
+    say(f'EXACT CHECK (columns, Python integers): sum NUM_i m_i F_j_i == DEN * ({tdesc}): {ok}; {used} rows used; '
+        f'DEN {den.bit_length()} bits, numerators up to {bits} bits')
+    del acc
+    if not ok:
+        say('RESULT: no certificate (the exact check failed)'); return 3
+    write_certificate(args, names, W, D, gens, divided, Tpoly, den, R, nums, rows)
+    return 0
+
+
+def write_certificate(args, names, W, D, gens, divided, Tpoly, den, R, nums, rows):
+    with open(args.out, 'w') as fh:
+        def put(s):
+            fh.write(s + '\n')
+        put(f'# M123 affcert: DEN = sum NUM * m * F_j over Z; variables {",".join(names)}; weights {W}; D {D}')
+        put(f'# family: params {args.params}; h = {args.h}; g = {args.g}; s = {args.s}; eps = {args.eps}; '
+            f'guards {args.guards or "none"}; divided {args.divide_guards or "none"}')
+        put(f'# residuals sha256 {hashlib.sha256(open(args.residuals, "rb").read()).hexdigest()}')
+        put(f'generators {len(gens)}')
+        for f in gens:
+            put(' '.join(f'{c}:' + ','.join(map(str, m)) for m, c in f))
+        if divided:
+            put('DIVIDED ' + ';'.join(','.join(map(str, k)) for k in divided))
+        put('TARGET ' + ' '.join(f'{c}:' + ','.join(map(str, m)) for m, c in sorted(Tpoly.items())))
+        put(f'DEN {hex(den)}')
+        put(f'rows {sum(1 for x in nums if x)}')
+        for ri, num in zip(R, nums):
+            if num:
+                j, mu = rows[ri]
+                put(f'{j} {",".join(map(str, mu))} {hex(num)}')
+    say(f'RESULT: CERTIFICATE VERIFIED; written to {args.out} ({Path(args.out).stat().st_size / 1e6:.1f} MB)')
+
 
 def main():
     ap = argparse.ArgumentParser()
@@ -114,6 +247,8 @@ def main():
     ap.add_argument('--solve', action='store_true'); ap.add_argument('--batch', type=int, default=200)
     ap.add_argument('--s32', action='store_true', help='32-bit dense block in the probe (ABCD_S32=1)')
     ap.add_argument('--force-wide', action='store_true', help='use lane/dixon_wide.c for the solve (tests)')
+    ap.add_argument('--lean', action='store_true', help='memory-lean lifting bookkeeping: digits stay on disk, the '
+                    'solver stops before the full reconstruction, the exact check accumulates column by column')
     ap.add_argument('--tvar', default=None, help='targets t^0..t^K in this variable (a family parameter) instead of 1')
     ap.add_argument('--tmax', type=int, default=0, help='K for --tvar')
     ap.add_argument('--target-poly', default=None, help='with --tvar and --solve: solve for this polynomial in tvar '
@@ -353,6 +488,9 @@ def main():
             if ln.startswith(word):
                 say('  ' + ln.strip()); return ln
     wait_for('READY')
+    if args.lean:
+        return lean_finish(args, proc, wait_for, fin, fout, r, P, rows, row, gens, names, W, D, Tpoly, tdesc, divided,
+                           cols, cpos)
     # digits are kept per batch (one integer per entry and batch, M120's maccert scheme); the big integers are put
     # together by a balanced tree only for a sample at each attempt, and in full once the sample reconstructs
     S, R, pw = 0, None, 1
