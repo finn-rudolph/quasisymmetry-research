@@ -1,0 +1,67 @@
+cluster_out.py copy of job 31014238 (request M120/ILINE7C), 11-29 21:48 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+31014238|M120-iline7c|mit_preemptable|COMPLETED|0:0|00:25:29|1-00:00:00|2026-11-29T21:19:44|2026-11-29T21:45:13|0|node3609|32|128G||~/orcd/scratch/orch/mhd_m120_iline7bc|~/orcd/scratch/orch/mhd_m120_iline7bc/../out/M120/ILINE7C/slurm-%j.out
+31014238.batch|batch||COMPLETED|0:0|00:25:29||2026-11-29T21:19:44|2026-11-29T21:45:13||node3609|32||11008744K||
+31014238.extern|extern||COMPLETED|0:0|00:25:29||2026-11-29T21:19:44|2026-11-29T21:45:13||node3609|32||||
+
+== Slurm log slurm-31014238.out (5444 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd_m120_iline7bc/../out/M120/ILINE7C/slurm-31014238.out
+host node3609 job 31014238 restart 0 start 2026-11-29T21:19:46-05:00 checkout de3b5cd6: mkdir -p ../out/M120/ILINE7C && for D in 18 19 20; do python3 swarm/M120/lane/lucert_auto.py 0:1 $D ../out/M120/ILINE7C/D$D --raw swarm/M120/lane/raw_i_m7_Lm201.json --mult 1 --threads 32 --parity-order 0,1 2>&1 | tee ../out/M120/ILINE7C/lucert_D$D.log; grep -q "^CERTIFICATE OK" ../out/M120/ILINE7C/lucert_D$D.log && break; done
+msolve: 0.11.0+dev ~/opt/msolve-master-znver4/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+~ ~/orcd/scratch/orch/mhd_m120_iline7bc/swarm/M120/lane/luprobe.py 0:1 18 ../out/M120/ILINE7C/D18/forms_D18_p0.txt --raw swarm/M120/lane/raw_i_m7_Lm201.json --mult 1 --prime 2147483647 --threads 32 --parity 0 --work ../out/M120/ILINE7C/D18/work_probe_D18 --cols ../out/M120/ILINE7C/D18/cols_D18
+[      1 s] 0:1, zero (), extra (), system raw_i_m7_Lm201.json: 26 variables, 47 generators, degree 18, multiplier 1, prime 2147483647
+[      4 s] parity 0: abcd probe: 44761 rows, 71657 columns (10 target columns), 19177 triangular pivot rows; dense block 25584 x 52480 = 10.0 GB
+[      4 s]   READ N=44761 r=71657 r1=19177 r2=52480 p=2147483647 nnz=4218942 time 0
+[      4 s]   SCHUR 25584 x 52480 time 0
+[     28 s]   PROBE rank=38864 (triangular 19177, dense 19687 of 52480 columns, 25584 rows) target pivots 5 time 25
+[     28 s] RESULT parity 0: 71657 monomials of degree 18, dim I_D = 38864 (triangular 19177); K_D: dimension 5 (of 10 target monomials (forms in ['k', 's'] times the multiplier) with this parity; multiplier 1)
+[     28 s] RESULT parity 0: monomials mu with mu * 1 in the ideal: k^4*s^14, k^6*s^12, k^8*s^10, k^10*s^8, k^12*s^6
+[     29 s] pivot columns (maccert.py --cols) written to ../out/M120/ILINE7C/D18/cols_D18_p0.txt
+[     29 s] K_D: total dimension 5; basis written to ../out/M120/ILINE7C/D18/forms_D18_p0.txt
+K_D: dimension 5 (parities probed: 1 of 2); 5 monomials; target chosen: k^4*s^14 (degree 18, parity 0)
+~ ~/orcd/scratch/orch/mhd_m120_iline7bc/swarm/M120/lane/maccert.py 0:1 18 k^4*s^14 ../out/M120/ILINE7C/D18/cert_D18_k_4_s_14.cert --raw swarm/M120/lane/raw_i_m7_Lm201.json --prime 2147483647 --threads 32 --solver abcd --batch 500 --work ../out/M120/ILINE7C/D18/work_cert_D18_k_4_s_14 --cols ../out/M120/ILINE7C/D18/cols_D18_p0.txt
+[      0 s] line 0:1, zero (), extra (): 26 variables, 47 generators, degree 18, parity 0: 71657 columns, 44761 rows; max |coefficient| 48 bits
+[      1 s] 0 leading monomials mod 2147483647; dim of the graded piece mod p = 38864 (pivot columns from ../out/M120/ILINE7C/D18/cols_D18_p0.txt)
+[      3 s] abcd: 44761 rows, 38864 columns, 19177 triangular pivot rows, dense part 19687
+[      3 s]   READ N=44761 r=38864 r1=19177 r2=19687 p=2147483647 nnz=3856922 time 0
+[      4 s]   SCHUR 25584 x 19687 time 0
+[      4 s]   LU column 1024 (scanned 1024) of 19687 time 0
+[      4 s]   LU column 2048 (scanned 2048) of 19687 time 0
+[      4 s]   LU column 3008 (scanned 3008) of 19687 time 1
+[      5 s]   LU column 4032 (scanned 4032) of 19687 time 1
+[      5 s]   LU column 5056 (scanned 5056) of 19687 time 2
+[      7 s]   LU column 6016 (scanned 6016) of 19687 time 4
+[      8 s]   LU column 7040 (scanned 7040) of 19687 time 4
+[      9 s]   LU column 8000 (scanned 8000) of 19687 time 5
+[     10 s]   LU column 9024 (scanned 9024) of 19687 time 6
+[     12 s]   LU column 10048 (scanned 10048) of 19687 time 8
+[     13 s]   LU column 11008 (scanned 11008) of 19687 time 9
+[     14 s]   LU column 12032 (scanned 12032) of 19687 time 10
+[     16 s]   LU column 13056 (scanned 13056) of 19687 time 12
+[     17 s]   LU column 14016 (scanned 14016) of 19687 time 14
+[     19 s]   LU column 15040 (scanned 15040) of 19687 time 15
+[     20 s]   LU column 16000 (scanned 16000) of 19687 time 16
+[     21 s]   LU column 17024 (scanned 17024) of 19687 time 18
+[     22 s]   LU column 18048 (scanned 18048) of 19687 time 19
+[     23 s]   LU column 19008 (scanned 19008) of 19687 time 19
+[     23 s]   LU rank=19687 time 20
+[     23 s]   READY
+[    271 s]   BATCH total=500 time 268
+[    274 s] abcd: 500 lifting steps, reconstruction not yet
+[    564 s]   BATCH total=1000 time 561
+[    572 s] abcd: 1000 lifting steps, reconstruction not yet
+[    864 s]   BATCH total=1500 time 861
+[    876 s] abcd: 1500 lifting steps, reconstruction not yet
+[   1154 s]   BATCH total=2000 time 1151
+[   1170 s] abcd: 2000 lifting steps, reconstruction not yet
+[   1451 s]   BATCH total=2500 time 1448
+[   1483 s] abcd: 2500 lifting steps, reconstruction found
+[   1488 s] denominator 34235 bits, largest numerator 34314 bits, 26233 non-zero cofactor coefficients
+[   1488 s] exact check on all 71657 columns: PASSED
+[   1489 s] RESULT: CERTIFICATE VERIFIED: k^4*s^14 lies in the ideal over Q (degree 18); written to ../out/M120/ILINE7C/D18/cert_D18_k_4_s_14.cert, sha256 16a2326cde4e635b93ec07800ecdaed15ef38612e4ff8ffee8a9540a1f6b84e4
+CERTIFICATE OK: 34235-bit DEN * (k^4*s^14) = sum of 26233 terms NUM * m * F_j; line 0:1, zero [], extra [], degree [18]; sha256 of the file 16a2326cde4e635b93ec07800ecdaed15ef38612e4ff8ffee8a9540a1f6b84e4
+16a2326cde4e635b93ec07800ecdaed15ef38612e4ff8ffee8a9540a1f6b84e4  ../out/M120/ILINE7C/D18/cert_D18_k_4_s_14.cert
+beddb56da14394cab223d8c3c6f3f33266b6994fa37c03b976076398fd8e9494  swarm/M120/lane/raw_i_m7_Lm201.json
+rc=0 end 2026-11-29T21:45:12-05:00
+
