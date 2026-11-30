@@ -419,3 +419,30 @@ Endings as for ILINE7: `CERTIFICATE OK: .. DEN * (k^X*s^Y) = .. line 0:1 .. degr
 (ILINE7B) or J_17(0, 2s, s) (ILINE7C) is empty for every real or complex s != 0: part (i) on that line of the plane
 h0 = 0, relative to the exporter's stage-17 equations with a kept (one exporter).
 
+## LUPROBE21B, MODELCERT (requested 21:25; after MODELA and MODELB)
+
+MODELA and MODELB (21:13): the model with t_{2,1} = t_{3,1} = 0 has its first universal forms at degree 18 (K_18 of
+dimension 136, 116 monomials, among them kappa^2 g^14; K_17 = 0), at stage 15 and at stage 17. Its lines have forms
+at 15. So both models show universal degree = line degree + 3; for the real system (lines: 18) that predicts 21.
+LUCERT19 and LUCERT20B will then say `K_D = 0`, and the degree-21 probe is the decisive job.
+
+```bash
+# LUPROBE21B: 32 cores, 700 GB, 48 h; REPLACES LUPROBE21 (31013483, 1300 GB, still pending): cancel that one
+mkdir -p ../out/M120/LUPROBE21B && ABCD_S32=1 python3 swarm/M120/lane/lucert_auto.py univ 21 ../out/M120/LUPROBE21B --raw swarm/M120/lane/raw_m7.json --threads 32 --probe-only 2>&1 | tee ../out/M120/LUPROBE21B/lucert.log
+# MODELCERT: 32 cores, 128 GB, 24 h
+mkdir -p ../out/M120/MODELCERT && python3 swarm/M120/lane/lucert_auto.py univ 18 ../out/M120/MODELCERT --raw swarm/M120/lane/raw29.json --zero t2j1,t3j1 --threads 32 2>&1 | tee ../out/M120/MODELCERT/lucert.log
+```
+
+Both need a checkout at the commit of this request or later.
+- LUPROBE21B = LUPROBE21 with the dense block stored in 32 bits (`ABCD_S32=1`: `eliminate32` in `dixon_abcd.c`,
+  written 21:20): 314921 x 510127 x 4 bytes = 598.5 GB per parity instead of 1196.9 GB, and half the memory traffic
+  (about 10 h per parity by my estimate). On the workstation it gives the same rank, the same K_D and the same
+  pivot columns as the 64-bit code on three cases (the largest: 14883 x 24031). Endings and cancel rules as for
+  LUPROBE21 (above). If it prints `FAIL` or `inconsistent pivot`: not a result; run LUPROBE21 (64 bits, 1300 GB).
+- MODELCERT: the exact universal certificate of the model at stage 15: probe at degree 18 (dense block 11.9 GB),
+  target (expected kappa^2 g^14 r2), certificate, check. `CERTIFICATE OK: .. DEN * (k^2*g^14*r2) = .. line univ,
+  zero ['t2j1', 't3j1'] .. degree [18]` = EXACT: for every real or complex (h0, g0) with g0 != 0, every jet of
+  J_15(h0, g0, 0) with t_{2,1} = t_{3,1} = 0 has nr2 = 0 (no exceptional set; relative to the exporter's 29
+  equations). It extends result 2 of result.md from h0 = 0 to the whole plane, and Theorem A''' of PROOF_A.md from
+  "all t_{k,1} = 0" to "t_{2,1} = t_{3,1} = 0". Keep the certificate file and its sha256.
+
