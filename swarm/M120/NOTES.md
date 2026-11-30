@@ -1,4 +1,4 @@
-STATUS 21:30 | now: everything left waits on the cluster; nothing runs on the workstation; result.md, PROOF_A.md, PROOF_B.md (conditional), cluster/README.md are final as of this sync | since last: MODELA/MODELB: the model t2 = t3 = 0 has universal degree 18 = line degree + 3 (as the smaller model: 14 -> 17): the real universal degree is predicted to be 21; LUPROBE21B (32-bit storage, 700 GB) -> CERT21 (afterok; exact certificate with checkpoints; RESUBMIT THE SAME COMMAND if the time limit kills it) is the complete route to part (b) in that case; MODELCERT (exact certificate for the jets with t21 = t31 = 0 on the whole plane); the lifting now checkpoints and resumes (tested: bit-identical certificate) | TO THE ORCHESTRATOR: progress lines of the blocked probes are not in the logs (README note); cancel rules: README sections | next: wrap-up (final message) when asked or at 23:30; until then I only record results you relay (ILINE7's certificate line, LUCERT19's RESULT lines)
+STATUS 21:50 | now: everything left waits on the cluster; nothing runs on the workstation; I record relayed results until "wrap up" or 23:30 | since last: EXACT, part (i): J_17 is empty on the line (s0, h0, g0) = (s, 0, 2s), s != 0 (ILINE7C: CERTIFICATE OK, kappa^4 s^14, degree 18, sha256 16a2326c..; result.md item 8, PROOF_A.md Theorem I); LUCERT19 parity 1: K_19 = 0; CERT21B (31015961) waits on LUPROBE21B (running since 21:28) | next: record ILINE7, ILINE7B, MODELCERT, LUCERT19 parity 0 when relayed
 
 # M120 notes
 
@@ -18,6 +18,8 @@ request with its command). Short form:
   21 is the predicted degree. Pending: LUCERT19, LUCERT20B (probe + certificate at 19, 20), LUPROBE21B (probe at
   21, 32-bit storage, running since 21:28) -> CERT21B (the exact certificate at 21, checkpointed; resubmit the same
   command if the time limit kills it), MODELCERT (exact certificate for the jets with t21 = t31 = 0).
+- Part (i): EXACT on the line (s0, h0, g0) = (s, 0, 2s) at stage 17 (ILINE7C, 21:46: kappa^4 s^14 in the ideal,
+  degree 18; PROOF_A.md, Theorem I; result.md item 8).
 - Part (i): mod p a pure statement of degree 19 on the line (s0, h0, g0) = (-s/2, -s, 2s) at stage 17; ILINE7 was
   lifting its certificate; ILINE6 (stage 15) had nothing at 19; ILINE7B, ILINE7C: two lines of the plane h0 = 0.
 - New tools of this evening: `lane/luprobe.py`, `lane/lucert_auto.py`, `lane/model_probe.sh`, `lane/ms_i.py`,

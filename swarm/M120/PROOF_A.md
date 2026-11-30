@@ -141,3 +141,32 @@ are dropped; polynomials that vanish are dropped, which shifts the generator ind
 This statement is a model of part (b) (the same certificate for all jets is `PROOF_B.md`, conditional); it is not
 used by Theorem 1.
 
+## Part (i) on a line of the plane h0 = 0 (29 Nov, 21:46; cluster job ILINE7C)
+
+**Theorem I.** For every real or complex s != 0 the set J_17(h0, g0, s0) of `statements/AX.md`, 4.6, is empty at
+(h0, g0, s0) = (0, 2s, s).
+
+Relative to: the necessity of the selected equations with a = -2 s0 kept, for a general cutoff M
+(`swarm/M112/astra/PROOF.md`, Sec. 1-2: every jet in J_17(h0, g0, s0) gives a common zero of the 47 selected
+polynomials with b = -h0, g = g0/2, a = -2 s0), and their export by `verify.equations(7, {"a": "-2*g", "b": 0})`
+through `lane/sysgen7.py 7 a=-2*g b=0` into `swarm/M120/lane/raw_i_m7_Lm201.json` (sha256
+beddb56da14394cab223d8c3c6f3f33266b6994fa37c03b976076398fd8e9494; 47 polynomials in g and 24 unknowns). Its
+groups 2-6 are the 29 polynomials of `lane/raw_i_m6.json` (a, b, g free; two implementations agree on them:
+`exporter2.py 6 .. --afree`) with a = -2 g, b = 0: checked polynomial by polynomial. Group 7 (18 polynomials)
+has one exporter.
+
+Identity, with s = g, kappa the homogenising variable and F_j the 47 polynomials homogenised and scaled to integer
+coefficients:   DEN * kappa^4 s^14 = sum of 26233 terms NUM_i m_i F_{j_i},   DEN of 34235 bits, weighted degree 18.
+At kappa = 1: g^14 lies in the ideal of the 47 polynomials; at a jet over (0, 2s, s) they all vanish with g = s,
+so s^14 = 0: there is no such jet for s != 0.
+
+Certificate: on the cluster, `../out/M120/ILINE7C/D18/cert_D18_k_4_s_14.cert`, sha256
+16a2326cde4e635b93ec07800ecdaed15ef38612e4ff8ffee8a9540a1f6b84e4 (header: line "0:1", degree 18, target k^4*s^14).
+Check: `python3 swarm/M120/lane/certcheck.py CERT swarm/M120/lane/raw_i_m7_Lm201.json` (prints
+`CERTIFICATE OK: 34235-bit DEN * (k^4*s^14) = sum of 26233 terms NUM * m * F_j; line 0:1, .. degree [18]`); the job
+ran it after `maccert.py`'s own exact check (the two lines are quoted in `swarm/M120/INBOX.md`, 21:46).
+A referee should check, besides running the checker: that the header's `raw29_sha256` is the sha256 above; the
+construction of the F_j in `certcheck.py` for a file whose only parameter is g (line "0:1": g = s); and the
+substitution a = -2 g, b = 0 inside the exporter (the variables a and b are replaced before the recursion runs;
+the recursion is polynomial in them).
+
