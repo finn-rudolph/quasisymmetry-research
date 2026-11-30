@@ -4,6 +4,13 @@ Last updated 2026-11-30 04:20 by M123 (Claude Opus 5.5) -- DRAFT; finished at th
 
 ## Most important first
 
+0. **Exact: stage 10 holds on whole lines of the graph.** On (3, 6, s0), (3, -12, s0) (X38's lines [7773d0ac]) and
+   (3, -7, s0) (one of M60's lines [1de2d8ff]), J_10 is empty at every s0 != 0, complex jets included, relative to
+   M119's presentation: one identity DEN * s^5 = sum NUM * m * F_j over Z per line (about 30k rows, DEN 230-307 kbit,
+   1.7-2.3 GB), computed and checked by both programs on the cluster in 2 h 45 - 3 h 19 each (LINES). These CLAIM
+   facts become exact (pending the referee). Running: (1, g0, 1) (M119's PARAMETER_LINE), (1, -2, s0) [0ffe66e9]
+   (also locally), (3, g0, 2), the h-line (t, -7, 2), M60's general line (certificate degree 55 found, target
+   (3+5t)^5 (2t-7)^6 (2+11t)^5, lifting) and a random line.
 1. **Exact: stage 10 holds on whole rays.** For eight directions Q, J_10(t Q) is empty for every t != 0, complex
    jets included, relative to M119's presentation: (-1, 2, -1/2) (M112's point), (3, -7, 2) (where M60's four lines
    meet), (1, 1, 1) (M119's base point, on h = s), (1, -2, 3/2) (X29's exact point) and (1, 1, 3/4) (both on the

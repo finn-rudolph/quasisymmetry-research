@@ -1,4 +1,4 @@
-STATUS 08:14 | now: exact certificate for the line (1,-2,s) locally, chained one-hour runs (resumed at 08:04 after a state-file bug; about 4800 steps per run, 0.5 s per step) | since last: eight exact rays; chain fixed and resumable | next: chain runs, cluster results (chart_h1 x2, LINES running; CONES, EPS0, lineA, PLANE2 waiting), result.md at about 12:30. ORCH: LINES/M60gen should run from >= e704d7f
+STATUS 08:35 | now: local exact chain for (1,-2,s) (resumed run lifting); cluster LINES 1g1, 1m2s, 3g2, hm72, M60gen (D'=55, lifting), lineA running | since last: EXACT lines (3,6,s), (3,-12,s), (3,-7,s) from the cluster (two checkers): [7773d0ac] and a line of [1de2d8ff] exact | next: further LINES, chart_h1, CONES/EPS0/PLANE2 (waiting for memory), result.md at about 12:30
 
 # M123 notes
 
