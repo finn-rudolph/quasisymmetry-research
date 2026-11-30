@@ -1,4 +1,4 @@
-STATUS 05:15 | now: exact ray (1,-2,3/2) (X29's point, on v=0), then (1,1,3/4), (1,1,-2) | since last: EXACT rays through (3,-7,2) and (1,1,1) (both checkers); grading is unique (no second symmetry); resume notes | next: more rays, cluster results (FAMILIES chart_h1/plane1gs, LINES x6 running), result.md. ORCH: LINES/M60gen should run from >= e704d7f
+STATUS 05:38 | now: exact ray (1,1,3/4) (v=0), then (1,1,-2), (1,3,2), (-2,5,1) | since last: EXACT ray through (1,-2,3/2) (X29's point); third reader spotcheck.py agrees on the M112 ray | next: rays, cluster results (FAMILIES chart_h1/plane1gs, six LINES running), result.md. ORCH: LINES/M60gen should run from >= e704d7f
 
 # M123 notes
 
@@ -146,6 +146,8 @@ STATUS 05:15 | now: exact ray (1,-2,3/2) (X29's point, on v=0), then (1,1,3/4), 
 - LINES (exact, auto_cert.sh): six coordinate lines running from bd5099c; hm72, M60gen, lineA waiting. A job prints
   `RESULT: CERTIFICATE VERIFIED` and `CERTIFICATE OK` and a sha256 when it succeeds: then the line is exact.
 - CONES (msolve mod p, both primes): ten planes through the origin (gen_cones.sh); EPS0: eps = 0, all directions.
+- Expected LINES timing (estimate): probe 5-10 min, 64-bit LU 10-20 min, lifting 15-20k steps (1-2 h), checks
+  30-60 min (certcheck is pure Python): the six coordinate lines should end about 2-4 h after their start (04:16).
 - If a fresh agent continues: read the OUT rows, record each result in result.md (the tables there), and for each
   exact line propose the graph change (result.md, "Relation to the graph").
 
