@@ -33,14 +33,16 @@ everything since commit 7f3423a (named at the top of R13's `LANES.md`).
   restart; 5. never run CERT21D's command there afterwards. Small open fixes in M124's code (old logs under
   --reuse-probe: compare the whole header incl. --newvars; require a header; hash the commit record): before it
   becomes the default for reuse of M120/M122 logs.
-- For the user: M124 says waits longer than about 2 min in Bash go to the background even with timeout 600000, so
-  `rules/COMMON.md`'s "wait in the foreground" does not hold as written.
+- The user's answers on the rule gaps (30 Nov 08:4x): referees no longer submit cluster requests; the stop-rule case
+  for brief writers is in the user's rule edits; no resumable cluster jobs by default (not worth it every time; use
+  M122/M124's code where a job is long and preemption likely); the waiting rule stays (M124's "moved to the
+  background" remark: no change unless it recurs).
 - M122 refereed (`swarm/M122/REVIEW.md`): tool ACCEPTED; until M124's fix, run M122's scripts with one fresh output
   directory per question (they reuse RESULT lines of another question). CERT21D is safe as submitted.
 - Fixed 30 Nov 01:5x: `swarm/sw run` now prints its memory hint also for exit 143 when the scope's Result is oom-kill
   (M123's brief writer lost six runs to the silent case).
-- M122 ENDED 01:01: resumable probe + LU file (`swarm/M122/lane/`, drop-in for M120's scripts: use them for any long
-  probe or certificate job; a rule line in CLUSTER.md is the user's call). CERT21D (31040320, M122's code, after
+- M122 ENDED 01:01: resumable probe + LU file (`swarm/M122/lane/`, drop-in for M120's scripts: use them for long
+  probe or certificate jobs at risk of preemption; not a default, the user 30 Nov). CERT21D (31040320, M122's code, after
   LUPROBE21B) replaced CERT21B. If LUPROBE21B is preempted: M122 README LUPROBE21C + CERT21C (cancel CERT21D).
 - **LUPROBE21B (01:44): mod p, kappa^2 g^17 r2 lies in the universal stage-17 ideal at degree 21** (parity 1, K_21 of
   dimension 82): part (b) at every (h0, g0) with g0 != 0, CLAIM until CERT21D (31040320, M122's code, 1000G; eligible
