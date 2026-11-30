@@ -24,7 +24,7 @@ from pathlib import Path
 
 
 def wt(v):
-    return 1 if v in ("k", "s", "a", "b", "g") else int(v[1])
+    return 1 if v in ("k", "s", "a", "b", "g", "z") else int(v[1])       # z: an extra variable of an extra generator
 
 
 def read_poly(text, variables):

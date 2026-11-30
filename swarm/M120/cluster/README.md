@@ -309,3 +309,34 @@ degrees 14, 16, 17 and K_D on a small universal case (38 forms at degree 10 with
 `lucert_auto.py` ends with `CERTIFICATE OK` on that case and on the line b = 0 with t2 = t3 = 0 at degree 15, and
 with the two other `RESULT` endings at degrees 8 and 7.
 
+## ILINE6, ILINE7 (requested 20:20; part (i) on one line, exact if a certificate comes out)
+
+Priority: medium. Part (i) of (AX) with the lane's method, on the line (a, b, g) = s (1, 1, 1), that is
+(s0, h0, g0) = (-s/2, -s, 2s): it contains M112's point (h0, g0, s0) = (-1, 2, -1/2) (s = 1).
+
+```bash
+# ILINE6 (stage 15, the 29 equations with a kept): 32 cores, 380 GB, 48 h
+mkdir -p ../out/M120/ILINE6 && for D in 19 20 21; do python3 swarm/M120/lane/lucert_auto.py 1:1:1 $D ../out/M120/ILINE6/D$D --raw swarm/M120/lane/raw_i_m6.json --mult 1 --threads 32 --parity-order 0,1 2>&1 | tee ../out/M120/ILINE6/lucert_D$D.log; grep -q "^CERTIFICATE OK" ../out/M120/ILINE6/lucert_D$D.log && break; done
+# ILINE7 (stage 17, 47 equations, generated on this line): 32 cores, 380 GB, 48 h
+mkdir -p ../out/M120/ILINE7 && for D in 18 19 20; do python3 swarm/M120/lane/lucert_auto.py 0:1 $D ../out/M120/ILINE7/D$D --raw swarm/M120/lane/raw_i_m7_L111.json --mult 1 --threads 32 --parity-order 0,1 2>&1 | tee ../out/M120/ILINE7/lucert_D$D.log; grep -q "^CERTIFICATE OK" ../out/M120/ILINE7/lucert_D$D.log && break; done
+```
+
+Systems: `lane/raw_i_m6.json` (sha256 ce2507bf..: `sysgen7.py 6 a=free`, the astra-AX exporter at cutoff M = 6 with
+a = -2 s0 kept; 29 equations, parameters a, b, g, 20 unknowns) and `lane/raw_i_m7_L111.json` (sha256 7158d21d..:
+`sysgen7.py 7 a=g b=g`, cutoff M = 7 with a = b = g set inside the exporter; 47 equations; its only parameter is g,
+so the line is written `0:1`). No Singular. Dense blocks (8 bytes per entry; `luprobe.py --sizes`): stage 15:
+21.6 GB at degree 19, 55.9 GB at 20, about 140 GB at 21; stage 17: 27.5 GB at 19, about 70 GB at 20.
+Known on the workstation (mod p): no form phi(kappa, s) in the ideal up to degree 18 at stage 15 and up to 17 at
+stage 17; msolve (weights, Rabinowitsch) says the 29 equations have no zero with s != 0 on this line, so a form
+exists at some degree.
+
+Endings, per degree D:
+- `CERTIFICATE OK: <n>-bit DEN * (k^X*s^Y) = sum of .. terms NUM * m * F_j; line 1:1:1 (or 0:1), .. degree [D]`:
+  EXACT. At kappa = 1: s^Y lies in the ideal of the selected equations on the line, so they have no common zero
+  with s != 0: J_15 (ILINE6) or J_17 (ILINE7) of (h0, g0, s0) = (-s, 2s, -s/2) is empty for every real or complex
+  s != 0. This is (i) on that line, relative to the exporter's equations with a kept (M112 PROOF.md Sec. 1-2; ONE
+  exporter: `lane/exporter2.py` was compared at a = 0 only). The loop stops there.
+- `RESULT: K_D = 0 at degree D`: no form at this degree (mod p); the loop goes on to the next degree.
+- All degrees end with `K_D = 0`: the pure degree of (i) on this line is above 21 (stage 15) or 20 (stage 17):
+  the pure-degree method is then the wrong tool for (i); see `result.md`, "Part (i)".
+

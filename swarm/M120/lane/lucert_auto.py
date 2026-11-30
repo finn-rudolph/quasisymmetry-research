@@ -26,10 +26,10 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ap = argparse.ArgumentParser()
 ap.add_argument("which"); ap.add_argument("D", type=int); ap.add_argument("out_dir")
-ap.add_argument("--raw", required=True); ap.add_argument("--mult", default="r2", choices=("r2", "1"))
+ap.add_argument("--raw", required=True); ap.add_argument("--mult", default="r2")
 ap.add_argument("--threads", type=int, default=32); ap.add_argument("--prime", type=int, default=2147483647)
 ap.add_argument("--batch", type=int, default=500); ap.add_argument("--probe-only", action="store_true")
-ap.add_argument("--zero", default="")
+ap.add_argument("--zero", default=""); ap.add_argument("--extra", default=""); ap.add_argument("--newvars", default="")
 ap.add_argument("--parity-order", default="1,0", help="z-parities of the degree-D piece, in the order they are probed")
 ap.add_argument("--all-parities", action="store_true", help="probe every parity even after a monomial target is found")
 args = ap.parse_args()
@@ -37,7 +37,8 @@ out = Path(args.out_dir)
 out.mkdir(parents=True, exist_ok=True)
 D = args.D
 tag = f"D{D}"
-zero = ["--zero", args.zero] if args.zero else []
+zero = (["--zero", args.zero] if args.zero else []) + (["--extra", args.extra] if args.extra else []) \
+    + (["--newvars", args.newvars] if args.newvars else [])
 dims, found = [], []                               # found: (parity, monomial)
 for parity in map(int, args.parity_order.split(",")):
     log = out / f"luprobe_{tag}_p{parity}.log"
@@ -80,7 +81,7 @@ def expo(mu):
 
 found.sort(key=lambda pm: (expo(pm[1])["b"], expo(pm[1])["k"]))
 parity, mu = found[0]
-target = mu if args.mult == "1" else (mu + "*r2" if mu != "1" else "r2")
+target = mu if args.mult == "1" else (mu + "*" + args.mult if mu != "1" else args.mult)
 print(f"K_D: dimension {sum(dims)} ({done}); {len(found)} monomials; target chosen: {target} (degree {D}, parity {parity})", flush=True)
 if args.probe_only:
     sys.exit(0)

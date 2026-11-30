@@ -42,11 +42,11 @@ BITS = 5                       # bits per exponent in a packed monomial (every e
 
 
 def weight(name):
-    return 1 if name in ("k", "a", "b", "g", "s") else int(name[1])
+    return 1 if name in ("k", "a", "b", "g", "s", "z") else int(name[1])
 
 
 def is_odd(name):
-    return name in ("a", "b", "g", "s") or name[0] in "ibt"
+    return name in ("a", "b", "g", "s", "z") or name[0] in "ibt"
 
 
 def parse(poly, names):
@@ -70,8 +70,10 @@ def parse(poly, names):
 RAW = HERE / "raw29.json"          # the exporter's output; --raw FILE replaces it (e.g. the stage-17 system)
 
 
-def line_generators(which, zero=(), extra=()):
-    """names, weights, parities, integer polynomials [{exponent tuple: int}] of the ideal on the line."""
+def line_generators(which, zero=(), extra=(), newvars=()):
+    """names, weights, parities, integer polynomials [{exponent tuple: int}] of the ideal on the line.
+    newvars: extra variables for the extra generators; only "z" (weight 1, odd: the homogeneous Rabinowitsch
+    variable of part (i), with the extra generator z*s-k^2) is known to weight() and is_odd()."""
     d = json.loads(Path(RAW).read_text())
     names0 = d["names"]
     univ = which == "univ"
@@ -83,7 +85,7 @@ def line_generators(which, zero=(), extra=()):
     pars = [n for n in ("a", "b", "g") if n in names0] if "a" in names0 else ["b", "g"]
     unk = [n for n in names0 if n not in ("a", "b", "g")]
     names = [n for n in unk if n != "r2" and n not in zero] + [n for n in ("r2",) if n not in zero] \
-        + (pars + ["k"] if univ else ["s", "k"])
+        + list(newvars) + (pars + ["k"] if univ else ["s", "k"])
     w = [weight(n) for n in names]
     pos = {n: i for i, n in enumerate(names)}
     polys = []
@@ -390,6 +392,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("which"); ap.add_argument("D", type=int); ap.add_argument("target"); ap.add_argument("out")
     ap.add_argument("--zero", default=""); ap.add_argument("--extra", default="")
+    ap.add_argument("--newvars", default="", help="extra variables used by --extra (z: weight 1, odd)")
     ap.add_argument("--raw", default=None, help="another system in the format of raw29.json (default lane/raw29.json)")
     ap.add_argument("--prime", type=int, default=2147483629)
     ap.add_argument("--threads", type=int, default=1)
@@ -419,7 +422,7 @@ def main():
         RAW = Path(args.raw)
     zero = tuple(v for v in args.zero.split(",") if v)
     extra = tuple(v for v in args.extra.split(",") if v)
-    names, w, odd, gens = line_generators(args.which, zero, extra)
+    names, w, odd, gens = line_generators(args.which, zero, extra, tuple(v for v in args.newvars.split(",") if v))
     D, P = args.D, args.prime
     T = parse(args.target, names)
     assert T and all(c.denominator == 1 for c in T.values()), "the target must be a polynomial with integer coefficients"

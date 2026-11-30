@@ -27,11 +27,13 @@ import maccert  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("which"); ap.add_argument("D", type=int); ap.add_argument("out")
-ap.add_argument("--raw", default=None); ap.add_argument("--mult", default="r2", choices=("r2", "1"))
+ap.add_argument("--raw", default=None)
+ap.add_argument("--mult", default="r2", help="r2 (default), 1, or any monomial in the unknowns, e.g. t2j1 or r2^2")
 ap.add_argument("--parity", default="both"); ap.add_argument("--prime", type=int, default=2147483647)
 ap.add_argument("--threads", type=int, default=1); ap.add_argument("--work", default=None)
 ap.add_argument("--cols", default=None); ap.add_argument("--zero", default=""); ap.add_argument("--extra", default="")
 ap.add_argument("--sizes", action="store_true", help="print the sizes of the matrices and stop (no elimination)")
+ap.add_argument("--newvars", default="", help="extra variables used by --extra (z: weight 1, odd); they count as parameters")
 args = ap.parse_args()
 t0 = time.time()
 
@@ -45,11 +47,16 @@ if args.raw:
 P, D = args.prime, args.D
 zero = tuple(v for v in args.zero.split(",") if v)
 extra = tuple(v for v in args.extra.split(",") if v)
-names, w, odd, gens = maccert.line_generators(args.which, zero, extra)
+names, w, odd, gens = maccert.line_generators(args.which, zero, extra, tuple(v for v in args.newvars.split(",") if v))
 n = len(names)
 pos = {v: i for i, v in enumerate(names)}
-par = [v for v in ("k", "a", "b", "g", "s") if v in names]
-DM = D - (2 if args.mult == "r2" else 0)
+par = [v for v in ("k", "a", "b", "g", "s", "z") if v in names]
+mult_e = [0] * n                                 # exponents of MULT
+if args.mult != "1":
+    for tok in args.mult.split("*"):
+        v, _, pw = tok.partition("^")
+        mult_e[pos[v]] += int(pw or 1)
+DM = D - sum(a * b for a, b in zip(w, mult_e))
 mus = []
 
 
@@ -73,15 +80,15 @@ forms = []
 for parity in ((0, 1) if args.parity == "both" else (int(args.parity),)):
     target = {}                                  # packed target monomial -> text of mu
     for mu in mus:
-        e = [0] * n
+        e = list(mult_e)
         for v, x in zip(par, mu):
-            e[pos[v]] = x
-        if args.mult == "r2":
-            e[pos["r2"]] += 1
+            e[pos[v]] += x
         if sum(a * b for a, b in zip(odd, e)) % 2 == parity:
             target[maccert.pack(tuple(e))] = "*".join(f"{v}^{x}" for v, x in zip(par, mu) if x) or "1"
     cols = maccert.monomials(w, odd, D, parity)
-    assert all(m in set(cols) for m in target)
+    colset = set(cols)
+    assert all(m in colset for m in target)
+    del colset
     order = sorted((m for m in cols if m not in target), key=lambda m: maccert.lead_key(m, n)) + list(target)
     cpos = {m: i for i, m in enumerate(order)}
     rows, row = maccert.rows_of(names, w, odd, gens, D, parity)
@@ -99,6 +106,14 @@ for parity in ((0, 1) if args.parity == "both" else (int(args.parity),)):
                 raise RuntimeError("a coefficient of 78 bits or more")
             data.append(j); data.append(c >> 32); data.append(c & 0xFFFFFFFF)
     pl = sorted(piv.items())
+    nt = len(target)
+    tri_k = []                                   # triangular pivot rows that lie in the target columns: elements of K_D
+    for lead, i in pl:
+        if lead >= len(order) - nt:
+            v = [0] * nt
+            for m, c in row(i):
+                v[cpos[m] - (len(order) - nt)] = c % P
+            tri_k.append(v)
     fin, fout = work / f"probe_p{parity}.in", work / f"probe_p{parity}.out"
     if not args.sizes:
         with open(fin, "wb") as fh:
@@ -128,9 +143,9 @@ for parity in ((0, 1) if args.parity == "both" else (int(args.parity),)):
         kk = array.array("q"); kk.fromfile(fh, nk * len(target))
     fin.unlink(); fout.unlink()
     tl = list(target.values())
-    nt = len(tl)
-    # reduced echelon form of the nk rows on the target columns
-    M = [list(kk[i * nt:(i + 1) * nt]) for i in range(nk)]
+    # reduced echelon form of the rows on the target columns (dense pivots there, and the triangular rows there)
+    M = tri_k + [list(kk[i * nt:(i + 1) * nt]) for i in range(nk)]
+    nk = len(M)
     red, pivcols = [], []
     for v in M:
         for rv, c in zip(red, pivcols):

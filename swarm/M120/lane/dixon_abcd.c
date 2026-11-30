@@ -23,9 +23,10 @@
    last NT of them are "target" columns, the right-hand side is ignored.  Step 2 becomes an elimination with column
    skipping (a column of the dense block without a pivot is left out), so the rank of A mod p and a set of pivot
    columns come out without a Groebner basis; the pivot rows whose pivot lies in a target column span, on the target
-   columns, the intersection of the row space with the span of the target columns.  Output (int64): r1 + rank2, r1,
+   columns, the intersection of the row space with the span of the target columns (together with the triangular
+   pivot rows whose pivot is a target column: the caller adds them).  Output (int64): r1 + rank2, r1,
    rank2, NK; the pivot columns (r1 triangular, then rank2 of the dense block); then NK rows of NT residues (the
-   echelon rows on the target columns).  No lifting.
+   echelon rows of the dense block on the target columns).  No lifting.
 
    Build: cc -O3 -march=native -fopenmp dixon_abcd.c -o dixon_abcd   (no library needed)
    Usage: dixon_abcd IN OUT THREADS   (commands on stdin; progress lines on stdout) */
@@ -181,7 +182,10 @@ int main(int argc, char **argv)
     if (probe) {
         /* elimination with column skipping: pivot number `rank` sits in dense column pc[rank] */
         if (ntc < 0 || ntc > r2) { fprintf(stderr, "bad number of target columns\n"); return 2; }
-        for (int64_t c = r - ntc; c < r; c++) if (dcol[c] < 0) { printf("FAIL a target column is a triangular pivot\n"); return 3; }
+        /* target columns that are triangular pivots (rows supported on target columns only) stay in the triangular
+           block; the caller adds those rows to the span.  ntd = the target columns of the dense block (its last ones). */
+        int64_t ntd = 0;
+        for (int64_t c = r - ntc; c < r; c++) if (dcol[c] >= 0) ntd++;
         int64_t rank = 0, *pc = malloc((r2 + 1) * 8), *dorig = malloc((r2 + 1) * 8);
         for (int64_t c = 0; c < r; c++) if (dcol[c] >= 0) dorig[dcol[c]] = c;
         for (int64_t k = 0; k < r2 && rank < nrest; k++) {
@@ -213,19 +217,19 @@ int main(int argc, char **argv)
             if (rank % 1000 == 0) { printf("PROBE pivot %ld at dense column %ld of %ld time %.0f\n", (long) rank, (long) k + 1, (long) r2, now() - tl); fflush(stdout); }
         }
         int64_t nk = 0;
-        for (int64_t a = 0; a < rank; a++) if (pc[a] >= r2 - ntc) nk++;
+        for (int64_t a = 0; a < rank; a++) if (pc[a] >= r2 - ntd) nk++;
         FILE *out = fopen(argv[2], "wb");
         if (!out) { perror("output"); return 2; }
         int64_t head[4] = { r1 + rank, r1, rank, nk };
         fwrite(head, 8, 4, out);
         fwrite(pivcol, 8, r1, out);
         for (int64_t a = 0; a < rank; a++) fwrite(&dorig[pc[a]], 8, 1, out);
+        int64_t *krow = malloc((ntc + 1) * 8);
         for (int64_t a = 0; a < rank; a++) {
-            if (pc[a] < r2 - ntc) continue;
-            for (int64_t j = r2 - ntc; j < r2; j++) {
-                int64_t v_ = j < pc[a] ? 0 : (int64_t) (S[a][j] % pp);
-                fwrite(&v_, 8, 1, out);
-            }
+            if (pc[a] < r2 - ntd) continue;
+            memset(krow, 0, (ntc + 1) * 8);
+            for (int64_t j = pc[a]; j < r2; j++) krow[dorig[j] - (r - ntc)] = (int64_t) (S[a][j] % pp);
+            fwrite(krow, 8, ntc, out);
         }
         fclose(out);
         printf("PROBE rank=%ld (triangular %ld, dense %ld of %ld columns, %ld rows) target pivots %ld time %.0f\n",
