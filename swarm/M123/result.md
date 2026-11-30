@@ -4,11 +4,13 @@ Last updated 2026-11-30 04:20 by M123 (Claude Opus 5.5) -- DRAFT; finished at th
 
 ## Most important first
 
-1. **Exact: stage 10 holds on whole rays.** For Q = (-1, 2, -1/2) (M112's point), (3, -7, 2) (where M60's four
-   lines meet) and (1, 1, 1) (M119's base point, on h = s) [more in `lane/RAYS.md`], J_10(t Q) is empty for every
-   t != 0, complex jets included, relative to M119's presentation. Each is one identity DEN = sum NUM * m * P^_j over
-   Z (about 15k rows, DEN 109-169 kbit, 0.4-0.6 GB), checked by two programs that share no code; 20-41 min on the
-   workstation. Proof and certificates: `lane/RAYS.md`, `lane/evidence/ray*.txt`.
+1. **Exact: stage 10 holds on whole rays.** For eight directions Q, J_10(t Q) is empty for every t != 0, complex
+   jets included, relative to M119's presentation: (-1, 2, -1/2) (M112's point), (3, -7, 2) (where M60's four lines
+   meet), (1, 1, 1) (M119's base point, on h = s), (1, -2, 3/2) (X29's exact point) and (1, 1, 3/4) (both on the
+   boundary v = 0 of D_ell), (1, 1, -2) (on s = -2h), (1, 3, 2) and (-2, 5, 1) (base points of the brief writer's
+   random lines). Each is one identity DEN = sum NUM * m * P^_j over Z (about 15k rows, DEN 109-169 kbit,
+   0.4-0.6 GB), checked by two programs that share no code (and a third, probabilistic reader on the first);
+   20-58 min each on the workstation. Proof and certificates: `lane/RAYS.md`, `lane/evidence/ray*.txt`.
 2. **Mod p, whole planes have no exceptional point:** the plane h0 = s0 through the origin (msolve `[1]` at 65521,
    226 s, 32 GB) and the brief's plane (1, g0, s0) (`[1]` at 65521, 3 h 07, 386 GB): the ten stage-10 numerators have
    no common zero there off the guards. The first planes decided at stage 10 (the graph: "no plane is decided at
@@ -80,9 +82,9 @@ All under the graph's quantifiers in (h0, g0, s0) = M119's (h, g, s); stage = th
 presentation" = the residuals of `swarm/M119/review/gen_full.py` (sha256 f75c7748..) are necessary conditions where
 h0 g0 s0 != 0 (M119 REVIEW verdicts 1, 4, ACCEPTED).
 
-- New fact, part of (AX)(i) [73f54d5f]: **(AX)(i) at stage 10 on whole rays (M123).** For Q = (-1, 2, -1/2) (M112's
-  point) and Q = (3, -7, 2) (where M60's four lines meet) [and the further rays of `lane/RAYS.md`], J_10(t Q) is
-  empty for every t != 0, complex jets included. [exact | internally checked by two programs], relative to M119's
+- New fact, part of (AX)(i) [73f54d5f]: **(AX)(i) at stage 10 on eight whole rays (M123).** For Q = (-1, 2, -1/2)
+  (M112's point), (3, -7, 2) (M60's lines meet there), (1, 1, 1), (1, -2, 3/2) (X29's point), (1, 1, 3/4),
+  (1, 1, -2), (1, 3, 2), (-2, 5, 1), J_10(t Q) is empty for every t != 0, complex jets included. [exact | internally checked by two programs], relative to M119's
   presentation; independent of qexp, CORE10, M112. Files `swarm/M123/lane/RAYS.md`, `lane/evidence/ray*.txt`.
   Note: implies stage 15 and 17 on M112's line (M120's ILINE6/ILINE7 there in M112's presentation).
 - New structure fact: **the hidden grading of M119's stage-10 numerators** (exact; `lane/grading.py`), with the
