@@ -4,12 +4,15 @@ Only the current state (`rules/ORCH.md`). Current round: R13 (`rounds/R13/LANES.
 round of the new process; its aim is agreed with the user after M119. R12 was not closed: R13's close merges
 everything since commit 7f3423a (named at the top of R13's `LANES.md`).
 
-## Now (29 Nov 22:07)
+## Now (29 Nov 23:07)
 
-- M120 ENDED 29 Nov ~22:05 (the user ended it early; final `swarm/M120/result.md`, 6c86bd1). Its referee (Opus,
-  cores 0-7) runs from 22:07; agent ID in `swarm/.state/M120.referee`. Next: the referee's verdict to the user, usage
-  into LANES.md, commit, push. Follow-up lanes proposed to the user (22:00): (i) development lane with M120's method;
-  a second exporter with a kept (all (i) results rest on one exporter for group 7); not yet agreed.
+- M120 ENDED 29 Nov 22:05; refereed 22:07-23:03 (`swarm/M120/REVIEW.md`, c8d6c99): E1 (part (a)), E2-E3 (lines of
+  (b)), E4-E6, E7-E8 ((i) lines) ACCEPTED; ILINE7 and MODELCERT accepted in outline until REFCHK1 (31026947) passes;
+  P1-P5 CLAIM. Every later CERTIFICATE OK of M120's jobs needs the same two-checker run (README REFCHK1). For R13's
+  close: M120's review and its proposed fact texts. Follow-up lanes proposed to the user (22:00), not agreed: (i)
+  development lane; a second exporter with a kept (the referee has since confirmed group 7 by a patched exporter2).
+- Preemption: LUCERT19 restarted from scratch 22:11, LUCERT20B twice; the long probes (LUCERT20B, LUPROBE21B) do not
+  checkpoint (flagged to the user 23:0x).
 - M120's cluster jobs: `rounds/R13/JOBS.md`. The Singular route (UNIVPURE7B, UNIVCERT7B, UNIVCERT7) duplicates the
   LUCERT jobs: cancel them only if they block more urgent jobs (the user, 29 Nov 21:1x), e.g. LUPROBE21 (1.3 TB,
   after MODELA) or LUCERT20B waiting for memory (4 TB per user). Keep UNIVPURE7 (second engine for degree 19).
