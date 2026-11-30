@@ -18,7 +18,7 @@ the lifting reads it and continues from the lifting checkpoint, as CERT21D).
 
 ```bash
 # CERT21E: mit_preemptable, 32 cores, 1000 GB (as CERT21D; 600 GB should do, below), 48 h, no dependency
-# (LUPROBE21B has ended); pinned worktree at the commit of this request (see JOBS.md REQ row) or later
+# (LUPROBE21B has ended); pinned worktree at 7406e12 (the REQ commit; lane code of fff1806) or later
 python3 swarm/M124/lane/lucert_auto.py univ 21 ../out/M120/LUPROBE21B --raw swarm/M120/lane/raw_m7.json --threads 32 --reuse-probe --lu-chunk 2>&1 | tee -a ../out/M120/LUPROBE21B/cert21.log
 ```
 
