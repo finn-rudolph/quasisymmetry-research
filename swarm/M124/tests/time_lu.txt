@@ -1,0 +1,23 @@
+abcd: 25609 rows, 22294 columns, 10726 triangular pivot rows, dense part 11568
+== run 1, M120's right-looking LU (64-bit blocked): status 0, wall 70.8 s (incl. reading the input and one lifting step); max RSS 1407252 kB
+   SCHUR 14883 x 11568 time 2
+   LU rank=11568 time 70
+== run 1, chunked LU h = 8192: status 0, wall 82.3 s (incl. reading the input and one lifting step); max RSS 1147000 kB
+   CHUNKED LU: 14883 rows of the dense block in 2 chunks of 8192, 11568 columns; block of 64 echelon rows; checkpoint /home/d92/Code/mhd/swarm/M124/scratch/timing/w/luck
+   LU rank=11568 (chunked, resumable) time 82
+   LUCHUNK 2 of 2: 6691 rows, 5201 new pivots, 11568 of 11568 rows of the LU (0.50 GB); schur 0 s, reduce 48 s, eliminate 14 s; committed; time 82
+== run 1, chunked LU h = 2048: status 0, wall 76.0 s (incl. reading the input and one lifting step); max RSS 761272 kB
+   CHUNKED LU: 14883 rows of the dense block in 8 chunks of 2048, 11568 columns; block of 64 echelon rows; checkpoint /home/d92/Code/mhd/swarm/M124/scratch/timing/w/luck
+   LU rank=11568 (chunked, resumable) time 76
+   LUCHUNK 8 of 8: 547 rows, 373 new pivots, 11568 of 11568 rows of the LU (0.50 GB); schur 0 s, reduce 6 s, eliminate 0 s; committed; time 76
+== run 2, M120's right-looking LU (64-bit blocked): status 0, wall 60.3 s (incl. reading the input and one lifting step); max RSS 1407388 kB
+   SCHUR 14883 x 11568 time 1
+   LU rank=11568 time 60
+== run 2, chunked LU h = 8192: status 0, wall 67.3 s (incl. reading the input and one lifting step); max RSS 1146740 kB
+   CHUNKED LU: 14883 rows of the dense block in 2 chunks of 8192, 11568 columns; block of 64 echelon rows; checkpoint /home/d92/Code/mhd/swarm/M124/scratch/timing/w/luck
+   LU rank=11568 (chunked, resumable) time 67
+   LUCHUNK 2 of 2: 6691 rows, 5201 new pivots, 11568 of 11568 rows of the LU (0.50 GB); schur 0 s, reduce 41 s, eliminate 13 s; committed; time 67
+== run 2, chunked LU h = 2048: status 0, wall 68.9 s (incl. reading the input and one lifting step); max RSS 761404 kB
+   CHUNKED LU: 14883 rows of the dense block in 8 chunks of 2048, 11568 columns; block of 64 echelon rows; checkpoint /home/d92/Code/mhd/swarm/M124/scratch/timing/w/luck
+   LU rank=11568 (chunked, resumable) time 69
+   LUCHUNK 8 of 8: 547 rows, 373 new pivots, 11568 of 11568 rows of the LU (0.50 GB); schur 0 s, reduce 4 s, eliminate 0 s; committed; time 69

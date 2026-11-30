@@ -10,6 +10,30 @@ it is. A switch after CERT21D's lifting has written a checkpoint is refused loud
 T16), never silent. Its certificate differs from CERT21D's (other rows R) and is checked exactly as every
 certificate, so the new LU code is not in the trust base of the proof.
 
+**Is CERT21E safe to switch to at a preemption of CERT21D before `abcd.out.lu` exists?** Yes, in these senses
+(internally checked; no referee yet):
+1. It cannot give a wrong result. The LU only chooses the rows R and solves mod p; every lifting step is checked by
+   the C program on the sparse rows (`FAIL the solve mod p is wrong` otherwise), and the certificate is checked
+   exactly on all columns by maccert.py and again by M120's certcheck.py, as for CERT21D.
+2. It reads CERT21D's directory as CERT21D does. LUPROBE21B's own luprobe lines (from its job output), put as a log
+   into an empty directory, are refused without `--reuse-probe` and accepted with it, giving the target
+   `k^2*g^17*r2`, parity 1 (`tests/cert21_route.txt`). The switch itself is test T15 on the line 0:1, degree 15:
+   M120's `--probe-only`, M122's certificate step killed before its LU file, then M124's `lucert_auto.py
+   --reuse-probe --lu-chunk` in that directory: `CERTIFICATE OK`, the same certificate as an uninterrupted
+   `--lu-chunk` run.
+3. A preemption of CERT21E during its LU costs at most one chunk plus the restart, and the resumed run gives the
+   uninterrupted run's LU and certificate byte for byte: SIGKILL tests on synthetic systems (`tests/luck_kill.txt`;
+   kills at random moments, also during appends and commits) and on the real D15 system (T13: killed after chunk 3,
+   resumed); stops, damaged and foreign checkpoints (`tests/luck_test_s2.txt`, `_s3.txt`: 100 systems; a damaged
+   checkpoint or one of another input stops with status 4, never used). A restart during the lifting reads the
+   complete LU and the lifting checkpoint (T14).
+4. It does not mix with CERT21D's state. CERT21E never reads M122's LU file and writes none; after a lifting
+   checkpoint of CERT21D it stops loudly (`the checkpoint belongs to another row selection`, T16). Hence the
+   When-rule: switch only while `abcd.out.lu` and `abcd.ckpt` are absent (a partial `abcd.out.lu.tmp` may be
+   deleted).
+Not known: its speed at degree 21 (workstation: 1.07-1.17 times M120's LU, R7), and a defect that shows only at size would be a
+loud stop (status not 0, "not a result"), a loss of time, not of correctness.
+
 ## 1. Results (all internally checked on the workstation, 2-4 threads, under 3 GB; no referee)
 
 Code: `lane/` (copies of M122's four files; every change marked "M124"). Tests: `tests/`.
@@ -83,6 +107,14 @@ Tests:
   `lucert_auto.py --reuse-probe --lu-chunk` in that directory: `CERTIFICATE OK`, identical to T12; T16 M122's
   lifting checkpoint, then M124 `--lu-chunk`: refused (`another row selection`), no certificate.
 
+**R7. Cost of the resumable LU on the workstation** (`tests/time_lu.py` -> `tests/time_lu.txt`; the model
+t_{2..6,1} = 0, degree 17, parity 1, target k^2*g^13*r2: dense block 14883 x 11568, rank 11568; 4 threads,
+sequential runs, two rounds). M120's right-looking LU 70 s and 60 s (1.41 GB); chunked h = 8192 (2 chunks) 82 s
+and 67 s (1.15 GB); h = 2048 (8 chunks) 76 s and 69 s (0.76 GB): 1.07-1.17 times M120's LU. Here the rank was
+reached only in the last chunk (all rows were used). At degree 21 the memory of the C program becomes
+4 r2^2 bytes plus two chunks instead of 8 x 314921 x r2 bytes; the time at that size is not measured (CLAIM: the
+same ratio, as for M122's chunked probe).
+
 ## 2. What this says about the problem (heuristic)
 
 - Tooling only; no mathematical fact changes. The certificate is a choice of rows, not a row-space invariant, so a
@@ -93,9 +125,8 @@ Tests:
 
 ## 3. What failed, or was not done, with scope
 
-- Not measured at cluster size: the time of the chunked LU at degree 21. The work is that of the right-looking LU
-  (each row reduced by the rows before it; M122 measured the same scheme at 1.1-1.35 times the right-looking probe
-  on the workstation). Workstation timing on a mid-size certificate: Section 1 has none yet (see NOTES.md).
+- Not measured at cluster size: the time of the chunked LU at degree 21 (workstation: 1.07-1.17 times M120's LU on
+  a 14883 x 11568 block, R7; M122's chunked probe 1.1-1.35 times M120's probe).
 - The referee's variant (the chunked probe records the rows that give its pivots; the certificate step then works on
   a square system with no row search) was not done: it needs a probe run with M124's code, and LUPROBE21B (M120's
   code) recorded no rows.

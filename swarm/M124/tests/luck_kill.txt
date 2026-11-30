@@ -1,2 +1,0 @@
-round 0: p=65521 r=2587 r2=2501 nrest=3395 h=424 (9 chunks), reference 8.4 s, 4 kills: PASS
-round 1: p=1000003 r=2851 r2=2471 nrest=3740 h=340 (11 chunks), reference 2.7 s, 13 kills: PASS

@@ -58,7 +58,8 @@ two chunks of 8192 x r2 x 4 bytes (5-15 GB) and the sparse input (124.7 M non-ze
 314921 x r2 x 8 bytes (380-560 GB) for M120's LU. Python as in CERT21D (digits, reconstruction, exact check: up to
 about 100 GB, partly while the C program still holds its LU). So 600 GB is enough by this count; 1000 GB keeps
 CERT21D's margin. Disk: `luck/LU.bin` = 4 r2^2 bytes (90-210 GB), the size of M122's LU file, removed at the end
-with the other work files; the lifting files as CERT21D. Time: not measured at this size. The work is that of the
+with the other work files; the lifting files as CERT21D. Time: not measured at this size (workstation, a 14883 x
+11568 block: 1.07-1.17 times M120's LU, `swarm/M124/tests/time_lu.txt`). The work is that of the
 right-looking LU (each row is reduced by the echelon rows before it; M122 measured the same scheme at 1.1-1.35 times
 the right-looking probe on the workstation), and it stops as soon as r2 pivots are found. Expect M120's 3-7 h,
 perhaps up to 1.35 times that, plus the checkpoint writes (4 r2^2 bytes in all) and at most a few minutes per chunk
@@ -68,3 +69,12 @@ late in the LU.
 `mit_preemptable`, where LUCERT20B needed three starts and LUCERT19 two (LUPROBE21B ran 4 h 19 without one). If
 CERT21D has not started or loses its LU, switching costs nothing and caps each later preemption at about 15-30 min.
 Internally checked only (no referee yet): `swarm/M124/result.md`.
+
+## Default for future long probes and certificates (replaces M122's section of the same name)
+
+`swarm/M124/lane/lucert_auto.py`, `luprobe.py`, `maccert.py` take M122's (= M120's) arguments and write the same
+files, lines and (without `--lu-chunk`) the same certificates; they enforce one question per OUT_DIR (a log of
+another question stops the script before anything runs). Use them with M122's rules (pinned worktree, `tee -a`, one
+job per directory), and add `--lu-chunk` to a certificate step whose LU takes more than about an hour (its LU is
+then resumable; memory 4 r2^2 bytes plus two chunks instead of 8 x rows x r2). Logs written by M120's or M122's
+code are reused only with `--reuse-probe`.

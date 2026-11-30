@@ -1,4 +1,4 @@
-STATUS 02:22 | now: CERT21E safety evidence for the orchestrator (CERT21D running since 02:10; switch only if preempted before abcd.out.lu) | since last: CERT21E registered (REQ 7406e12, conditional); LUPROBE21B's real log lines accepted by M124 --reuse-probe (tests/cert21_route.txt); T1-T3 rerun PASS | next: luck_kill (running), T4-T6, LU timing model D17, result.md
+STATUS 02:31 | now: chunked-LU SIGKILL test (tests/luck_kill.txt, running) | since last: T1-T6 rerun all PASS on final lane code; LU timing model D17 (14883 x 11568): chunked 1.07-1.17 x M120's LU (tests/time_lu.txt); luck_test seed 4 60/60; result.md answers 'is CERT21E safe to switch to' | next: finish kill test, final result.md, sync
 
 # M124 notes
 
@@ -63,3 +63,9 @@ Brief: `BRIEF.md`. Started 30 Nov 01:39 (brief: 01:45), ends 04:45. Lane code co
 ## Dead ends / notes
 
 - The Bash tool moves waits over ~2 min to the background; poll instead.
+
+- `tests/time_lu.txt` (time_lu.py): model D17 parity 1 certificate system, dense 14883 x 11568: M120 LU 70/60 s
+  (1.41 GB), chunked h=8192 82/67 s (1.15 GB), h=2048 76/69 s (0.76 GB); all rows needed (rank reached in the last
+  chunk). Each run did one lifting step, checked by the program (status 0).
+- `tests/luck_test_s4.txt`: 60/60. `tests/luck_kill.txt`: 10 rounds (first attempt interrupted by me to keep the
+  timing clean: scratch/luck_kill_s2_interrupted.txt, rounds 0-2 PASS).
