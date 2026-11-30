@@ -4,7 +4,7 @@ Only the current state (`rules/ORCH.md`). Current round: R13 (`rounds/R13/LANES.
 round of the new process; its aim is agreed with the user after M119. R12 was not closed: R13's close merges
 everything since commit 7f3423a (named at the top of R13's `LANES.md`).
 
-## Now (30 Nov 00:35)
+## Now (30 Nov 01:10)
 
 - M120 ENDED 29 Nov 22:05; refereed 22:07-23:03 (`swarm/M120/REVIEW.md`, c8d6c99): E1 (part (a)), E2-E3 (lines of
   (b)), E4-E6, E7-E8 ((i) lines) ACCEPTED; ILINE7 and MODELCERT ACCEPTED after REFCHK1 (31026947, passed 23:07);
@@ -18,12 +18,13 @@ everything since commit 7f3423a (named at the top of R13's `LANES.md`).
   user: closing the round, graph changes, rules.
 - M121 DROPPED before launch (30 Nov 00:26): its brief writer's first test tripped the agreed stop rule (no pure line
   identity up to degree 22 on M119's raw stage-10/11 system; `swarm/M121/BRIEF_NOTES.md`).
-- Running (30 Nov 00:3x): M123's brief writer (Opus xhigh, cores 0-7, 5 GB; ID in `swarm/.state/M123.briefwriter`):
+- Running (30 Nov 01:10): M123's brief writer (Opus xhigh, cores 0-7, 5 GB; ID in `swarm/.state/M123.briefwriter`):
   family pricing (assessment D2 for (i); M120 referee step 2 for (b)); launch M123 on Opus max after it, by its
-  advice. M122 (Opus xhigh, cores 8-11, 3 GB, until 02:56; ID in `swarm/.state/M122.agent`): resumable probe written,
-  tests identical; next its cluster requests LUCERT20C, LUPROBE21C.
-- Preemption: LUCERT19 restarted from scratch 22:11, LUCERT20B twice; the long probes (LUCERT20B, LUPROBE21B) do not
-  checkpoint (flagged to the user 23:0x).
+  advice. M122's referee (Opus xhigh, cores 8-11, 3 GB; ID in `swarm/.state/M122.referee`).
+- M122 ENDED 01:01: resumable probe + LU file (`swarm/M122/lane/`, drop-in for M120's scripts: use them for any long
+  probe or certificate job; a rule line in CLUSTER.md is the user's call). CERT21D (31040320, M122's code, after
+  LUPROBE21B) replaced CERT21B. If LUPROBE21B is preempted: M122 README LUPROBE21C + CERT21C (cancel CERT21D).
+- Cluster results to referee together: LUCERT19, LUCERT20B (both K = 0, after M120's review), LUPROBE21B when it ends.
 - M120's cluster jobs: `rounds/R13/JOBS.md`. The Singular route (UNIVPURE7B, UNIVCERT7B, UNIVCERT7) duplicates the
   LUCERT jobs: cancel them only if they block more urgent jobs (the user, 29 Nov 21:1x), e.g. LUPROBE21 (1.3 TB,
   after MODELA) or LUCERT20B waiting for memory (4 TB per user). Keep UNIVPURE7 (second engine for degree 19).
