@@ -1,0 +1,114 @@
+cluster_out.py copy of job 31009630 (request M120/ILINE7), 11-29 22:14 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+31009630|M120-iline7|mit_preemptable|COMPLETED|0:0|01:51:32|2-00:00:00|2026-11-29T20:21:45|2026-11-29T22:13:17|0|node4002|32|380G||~/orcd/scratch/orch/mhd_m120_iline|~/orcd/scratch/orch/mhd_m120_iline/../out/M120/ILINE7/slurm-%j.out
+31009630.batch|batch||COMPLETED|0:0|01:51:32||2026-11-29T20:21:45|2026-11-29T22:13:17||node4002|32||29649424K||
+31009630.extern|extern||COMPLETED|0:0|01:51:32||2026-11-29T20:21:45|2026-11-29T22:13:17||node4002|32||||
+
+== Slurm log slurm-31009630.out (9336 bytes, found via sacct StdOut); path ~/orcd/scratch/orch/mhd_m120_iline/../out/M120/ILINE7/slurm-31009630.out
+host node4002 job 31009630 restart 0 start 2026-11-29T20:21:47-05:00 checkout b3d1e63b: mkdir -p ../out/M120/ILINE7 && for D in 18 19 20; do python3 swarm/M120/lane/lucert_auto.py 0:1 $D ../out/M120/ILINE7/D$D --raw swarm/M120/lane/raw_i_m7_L111.json --mult 1 --threads 32 --parity-order 0,1 2>&1 | tee ../out/M120/ILINE7/lucert_D$D.log; grep -q "^CERTIFICATE OK" ../out/M120/ILINE7/lucert_D$D.log && break; done
+msolve: 0.11.0+dev ~/opt/msolve-master-znver4/bin/msolve (OMP_WAIT_POLICY=PASSIVE)
+~ ~/orcd/scratch/orch/mhd_m120_iline/swarm/M120/lane/luprobe.py 0:1 18 ../out/M120/ILINE7/D18/forms_D18_p0.txt --raw swarm/M120/lane/raw_i_m7_L111.json --mult 1 --prime 2147483647 --threads 32 --parity 0 --work ../out/M120/ILINE7/D18/work_probe_D18 --cols ../out/M120/ILINE7/D18/cols_D18
+[      1 s] 0:1, zero (), extra (), system raw_i_m7_L111.json: 26 variables, 47 generators, degree 18, multiplier 1, prime 2147483647
+[      3 s] parity 0: abcd probe: 44761 rows, 71657 columns (10 target columns), 19177 triangular pivot rows; dense block 25584 x 52480 = 10.0 GB
+[      4 s]   READ N=44761 r=71657 r1=19177 r2=52480 p=2147483647 nnz=4598000 time 0
+[      4 s]   SCHUR 25584 x 52480 time 0
+[     32 s]   PROBE pivot 10000 at dense column 39021 of 52480 time 28
+[     50 s]   PROBE rank=39085 (triangular 19177, dense 19908 of 52480 columns, 25584 rows) target pivots 0 time 46
+[     50 s] RESULT parity 0: 71657 monomials of degree 18, dim I_D = 39085 (triangular 19177); K_D: dimension 0 (of 10 target monomials (forms in ['k', 's'] times the multiplier) with this parity; multiplier 1)
+[     50 s] RESULT parity 0: monomials mu with mu * 1 in the ideal: none
+[     50 s] pivot columns (maccert.py --cols) written to ../out/M120/ILINE7/D18/cols_D18_p0.txt
+[     50 s] K_D: total dimension 0; basis written to ../out/M120/ILINE7/D18/forms_D18_p0.txt
+~ ~/orcd/scratch/orch/mhd_m120_iline/swarm/M120/lane/luprobe.py 0:1 18 ../out/M120/ILINE7/D18/forms_D18_p1.txt --raw swarm/M120/lane/raw_i_m7_L111.json --mult 1 --prime 2147483647 --threads 32 --parity 1 --work ../out/M120/ILINE7/D18/work_probe_D18 --cols ../out/M120/ILINE7/D18/cols_D18
+[      1 s] 0:1, zero (), extra (), system raw_i_m7_L111.json: 26 variables, 47 generators, degree 18, multiplier 1, prime 2147483647
+[      3 s] parity 1: abcd probe: 44821 rows, 71628 columns (9 target columns), 19179 triangular pivot rows; dense block 25642 x 52449 = 10.0 GB
+[      3 s]   READ N=44821 r=71628 r1=19179 r2=52449 p=2147483647 nnz=4614947 time 0
+[      3 s]   SCHUR 25642 x 52449 time 0
+[     29 s]   PROBE pivot 10000 at dense column 39736 of 52449 time 26
+[     49 s]   PROBE rank=39099 (triangular 19179, dense 19920 of 52449 columns, 25642 rows) target pivots 0 time 46
+[     49 s] RESULT parity 1: 71628 monomials of degree 18, dim I_D = 39099 (triangular 19179); K_D: dimension 0 (of 9 target monomials (forms in ['k', 's'] times the multiplier) with this parity; multiplier 1)
+[     49 s] RESULT parity 1: monomials mu with mu * 1 in the ideal: none
+[     49 s] pivot columns (maccert.py --cols) written to ../out/M120/ILINE7/D18/cols_D18_p1.txt
+[     49 s] K_D: total dimension 0; basis written to ../out/M120/ILINE7/D18/forms_D18_p1.txt
+RESULT: K_D = 0 at degree 18 (mod 2147483647; parities probed: 2 of 2): no form in the parameters times 1 in the ideal
+~ ~/orcd/scratch/orch/mhd_m120_iline/swarm/M120/lane/luprobe.py 0:1 19 ../out/M120/ILINE7/D19/forms_D19_p0.txt --raw swarm/M120/lane/raw_i_m7_L111.json --mult 1 --prime 2147483647 --threads 32 --parity 0 --work ../out/M120/ILINE7/D19/work_probe_D19 --cols ../out/M120/ILINE7/D19/cols_D19
+[      1 s] 0:1, zero (), extra (), system raw_i_m7_L111.json: 26 variables, 47 generators, degree 19, multiplier 1, prime 2147483647
+[      5 s] parity 0: abcd probe: 77793 rows, 112717 columns (10 target columns), 31957 triangular pivot rows; dense block 45836 x 80760 = 27.6 GB
+[      5 s]   READ N=77793 r=112717 r1=31957 r2=80760 p=2147483647 nnz=8554900 time 0
+[      6 s]   SCHUR 45836 x 80760 time 1
+[     54 s]   PROBE pivot 10000 at dense column 46546 of 80760 time 48
+[    145 s]   PROBE pivot 20000 at dense column 66160 of 80760 time 139
+[    209 s]   PROBE pivot 30000 at dense column 77517 of 80760 time 203
+[    212 s]   PROBE rank=64906 (triangular 31957, dense 32949 of 80760 columns, 45836 rows) target pivots 7 time 207
+[    212 s] RESULT parity 0: 112717 monomials of degree 19, dim I_D = 64906 (triangular 31957); K_D: dimension 7 (of 10 target monomials (forms in ['k', 's'] times the multiplier) with this parity; multiplier 1)
+[    212 s] RESULT parity 0: monomials mu with mu * 1 in the ideal: k^1*s^18, k^3*s^16, k^5*s^14, k^7*s^12, k^9*s^10, k^11*s^8, k^13*s^6
+[    212 s] pivot columns (maccert.py --cols) written to ../out/M120/ILINE7/D19/cols_D19_p0.txt
+[    212 s] K_D: total dimension 7; basis written to ../out/M120/ILINE7/D19/forms_D19_p0.txt
+K_D: dimension 7 (parities probed: 1 of 2); 7 monomials; target chosen: k^1*s^18 (degree 19, parity 0)
+~ ~/orcd/scratch/orch/mhd_m120_iline/swarm/M120/lane/maccert.py 0:1 19 k^1*s^18 ../out/M120/ILINE7/D19/cert_D19_k_1_s_18.cert --raw swarm/M120/lane/raw_i_m7_L111.json --prime 2147483647 --threads 32 --solver abcd --batch 500 --work ../out/M120/ILINE7/D19/work_cert_D19_k_1_s_18 --cols ../out/M120/ILINE7/D19/cols_D19_p0.txt
+[      1 s] line 0:1, zero (), extra (): 26 variables, 47 generators, degree 19, parity 0: 112717 columns, 77793 rows; max |coefficient| 46 bits
+[      1 s] 0 leading monomials mod 2147483647; dim of the graded piece mod p = 64906 (pivot columns from ../out/M120/ILINE7/D19/cols_D19_p0.txt)
+[      4 s] abcd: 77793 rows, 64906 columns, 31957 triangular pivot rows, dense part 32949
+[      5 s]   READ N=77793 r=64906 r1=31957 r2=32949 p=2147483647 nnz=7922121 time 0
+[      5 s]   SCHUR 45836 x 32949 time 1
+[      5 s]   LU column 1000 of 32949 time 0
+[      6 s]   LU column 2000 of 32949 time 1
+[      6 s]   LU column 3000 of 32949 time 1
+[      7 s]   LU column 4000 of 32949 time 2
+[     10 s]   LU column 5000 of 32949 time 5
+[     15 s]   LU column 6000 of 32949 time 10
+[     16 s]   LU column 7000 of 32949 time 11
+[     18 s]   LU column 8000 of 32949 time 13
+[     21 s]   LU column 9000 of 32949 time 16
+[     33 s]   LU column 10000 of 32949 time 28
+[     50 s]   LU column 11000 of 32949 time 45
+[     52 s]   LU column 12000 of 32949 time 47
+[     55 s]   LU column 13000 of 32949 time 50
+[     58 s]   LU column 14000 of 32949 time 53
+[     62 s]   LU column 15000 of 32949 time 57
+[     69 s]   LU column 16000 of 32949 time 64
+[     86 s]   LU column 17000 of 32949 time 81
+[     91 s]   LU column 18000 of 32949 time 86
+[     97 s]   LU column 19000 of 32949 time 92
+[    105 s]   LU column 20000 of 32949 time 100
+[    118 s]   LU column 21000 of 32949 time 113
+[    125 s]   LU column 22000 of 32949 time 120
+[    129 s]   LU column 23000 of 32949 time 124
+[    134 s]   LU column 24000 of 32949 time 129
+[    140 s]   LU column 25000 of 32949 time 135
+[    147 s]   LU column 26000 of 32949 time 142
+[    151 s]   LU column 27000 of 32949 time 146
+[    156 s]   LU column 28000 of 32949 time 151
+[    159 s]   LU column 29000 of 32949 time 154
+[    161 s]   LU column 30000 of 32949 time 156
+[    162 s]   LU column 31000 of 32949 time 157
+[    162 s]   LU column 32000 of 32949 time 157
+[    162 s]   LU rank=32949 time 158
+[    163 s]   READY
+[    807 s]   BATCH total=500 time 803
+[    813 s] abcd: 500 lifting steps, reconstruction not yet
+[   1482 s]   BATCH total=1000 time 1478
+[   1495 s] abcd: 1000 lifting steps, reconstruction not yet
+[   2123 s]   BATCH total=1500 time 2119
+[   2145 s] abcd: 1500 lifting steps, reconstruction not yet
+[   2785 s]   BATCH total=2000 time 2781
+[   2815 s] abcd: 2000 lifting steps, reconstruction not yet
+[   3430 s]   BATCH total=2500 time 3425
+[   3466 s] abcd: 2500 lifting steps, reconstruction not yet
+[   4090 s]   BATCH total=3000 time 4086
+[   4135 s] abcd: 3000 lifting steps, reconstruction not yet
+[   4800 s]   BATCH total=3500 time 4795
+[   4850 s] abcd: 3500 lifting steps, reconstruction not yet
+[   5506 s]   BATCH total=4000 time 5502
+[   5564 s] abcd: 4000 lifting steps, reconstruction not yet
+[   6222 s]   BATCH total=4500 time 6218
+[   6337 s] abcd: 4500 lifting steps, reconstruction found
+[   6353 s] denominator 67598 bits, largest numerator 67720 bits, 45072 non-zero cofactor coefficients
+[   6353 s] exact check on all 112717 columns: PASSED
+[   6355 s] RESULT: CERTIFICATE VERIFIED: k^1*s^18 lies in the ideal over Q (degree 19); written to ../out/M120/ILINE7/D19/cert_D19_k_1_s_18.cert, sha256 9e6054b8c3270732c74278e333e156e4b6cc95fd0540e3f1852570aa876b98dc
+CERTIFICATE OK: 67598-bit DEN * (k^1*s^18) = sum of 45072 terms NUM * m * F_j; line 0:1, zero [], extra [], degree [19]; sha256 of the file 9e6054b8c3270732c74278e333e156e4b6cc95fd0540e3f1852570aa876b98dc
+9e6054b8c3270732c74278e333e156e4b6cc95fd0540e3f1852570aa876b98dc  ../out/M120/ILINE7/D19/cert_D19_k_1_s_18.cert
+7158d21d565183e762259e2f0d397acf0f87a711b510669aaf43a84ff312afe6  swarm/M120/lane/raw_i_m7_L111.json
+rc=0 end 2026-11-29T22:13:16-05:00
+
