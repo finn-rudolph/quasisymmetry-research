@@ -1,0 +1,20 @@
+[     1.0 s] residuals sha256 f75c7748523b1cda..: 10 numerators, 110721 terms; grading OK with eps of weight 2: rho = (14, 12, 20, 18, 22, 20, 18, 26, 24, 28) (lane: same), max eps power (4, 3, 6, 5, 7, 6, 5, 8, 7, 9)
+[     1.9 s] generators recomputed on the family h = 1, g = 1, s = 3/4, eps = e (parameter e): terms [136, 77, 312, 187, 540, 360, 229, 734, 488, 1136]
+[     1.9 s] cert header: # M123 affcert: DEN = sum NUM * m * F_j over Z; variables A,B,C,Y,Z,e; weights (4, 3, 2, 2, 1, 1); D 22
+[     1.9 s] cert header: # family: params e; h = 1; g = 1; s = 3/4; eps = e; guards none; divided none
+[     1.9 s] cert header: # residuals sha256 f75c7748523b1cda42d96e7c05761142d43a24e9b91af806558f1510d9db8528
+[     2.0 s] generators: listed * guard^e = c * recomputed for all ten; (c, e, largest e possible): 8192 [] []; 512 [] []; 262144 [] []; 65536 [] []; 3145728 [] []; 1572864 [] []; 393216 [] []; 167772160 [] []; 20971520 [] []; 2013265920 [] []
+[     2.0 s] target 1 (certificate: {0: 1}); DEN 123528 bits; 14963 rows
+[     4.0 s] rows read: per generator [2925, 3455, 1310, 1664, 989, 1272, 1487, 693, 899, 269]; numerators up to 123606 bits
+[     9.5 s] generator 0 done; 15708 monomials so far
+[    12.9 s] generator 1 done; 15773 monomials so far
+[    19.4 s] generator 2 done; 15824 monomials so far
+[    23.9 s] generator 3 done; 15824 monomials so far
+[    32.8 s] generator 4 done; 15948 monomials so far
+[    40.4 s] generator 5 done; 15958 monomials so far
+[    45.6 s] generator 6 done; 15958 monomials so far
+[    54.3 s] generator 7 done; 15958 monomials so far
+[    61.8 s] generator 8 done; 15958 monomials so far
+[    67.2 s] generator 9 done; 15958 monomials so far
+[    67.2 s] largest exponents: generators [2, 4, 6, 6, 11, 9], multipliers [4, 5, 8, 8, 15, 13]
+REFCHECK OK: sum NUM * m * F_j = DEN * (1) * c over Z, 14963 rows, DEN 123528 bits; F_j = c_j * G_j / guards^e_j with G_j recomputed from the residual file (sha256 f75c7748523b1cda..) on the family (h, g, s, eps) = (1, 1, 3/4, e) in e

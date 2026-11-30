@@ -1,0 +1,20 @@
+[     1.0 s] residuals sha256 f75c7748523b1cda..: 10 numerators, 110721 terms; grading OK with eps of weight 2: rho = (14, 12, 20, 18, 22, 20, 18, 26, 24, 28) (lane: same), max eps power (4, 3, 6, 5, 7, 6, 5, 8, 7, 9)
+[     1.9 s] generators recomputed on the family h = -2, g = 5, s = 1, eps = e (parameter e): terms [136, 77, 312, 187, 540, 360, 229, 734, 488, 1136]
+[     1.9 s] cert header: # M123 affcert: DEN = sum NUM * m * F_j over Z; variables A,B,C,Y,Z,e; weights (4, 3, 2, 2, 1, 1); D 22
+[     1.9 s] cert header: # family: params e; h = (-2); g = 5; s = 1; eps = e; guards none; divided none
+[     1.9 s] cert header: # residuals sha256 f75c7748523b1cda42d96e7c05761142d43a24e9b91af806558f1510d9db8528
+[     1.9 s] generators: listed * guard^e = c * recomputed for all ten; (c, e, largest e possible): 32 [] []; 24 [] []; 768 [] []; 192 [] []; 6144 [] []; 1536 [] []; 1152 [] []; 61440 [] []; 3072 [] []; 491520 [] []
+[     1.9 s] target 1 (certificate: {0: 1}); DEN 153305 bits; 14963 rows
+[     4.3 s] rows read: per generator [2925, 3457, 1311, 1661, 986, 1275, 1487, 693, 899, 269]; numerators up to 153337 bits
+[    10.9 s] generator 0 done; 15708 monomials so far
+[    15.0 s] generator 1 done; 15773 monomials so far
+[    23.0 s] generator 2 done; 15824 monomials so far
+[    28.8 s] generator 3 done; 15824 monomials so far
+[    40.2 s] generator 4 done; 15948 monomials so far
+[    49.4 s] generator 5 done; 15958 monomials so far
+[    55.9 s] generator 6 done; 15958 monomials so far
+[    67.0 s] generator 7 done; 15958 monomials so far
+[    76.2 s] generator 8 done; 15958 monomials so far
+[    83.6 s] generator 9 done; 15958 monomials so far
+[    83.6 s] largest exponents: generators [2, 4, 6, 6, 11, 9], multipliers [4, 5, 8, 8, 15, 13]
+REFCHECK OK: sum NUM * m * F_j = DEN * (1) * c over Z, 14963 rows, DEN 153305 bits; F_j = c_j * G_j / guards^e_j with G_j recomputed from the residual file (sha256 f75c7748523b1cda..) on the family (h, g, s, eps) = (-2, 5, 1, e) in e

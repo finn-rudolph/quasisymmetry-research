@@ -169,3 +169,41 @@ qslib/cluster/gen_solve.sh -g "bash swarm/M123/lane/gen_cluster.sh ../out/M123/P
 ```
 
 Resources: 32 cores, 500 GB (the 65521 run peaked at 386 GB), 48 h. Reading as in FAMILIES.
+
+## REFCHK (M123's referee)
+
+Priority: high (cheap). The referee's independent check of the exact LINES certificates kept on the cluster; it
+upgrades the lines (3, 6, s0), (3, -12, s0), (3, -7, s0), (1, -2, s0) from "lane-checked" to refereed. Exact (no
+prime): a pass is a proof, a failure is a finding.
+
+What it does (`swarm/M123/review/refcheck_lines.sh` -> `swarm/M123/review/refcheck.py`, the referee's own code,
+standard library only, no code shared with the lane): for each TAG, the certificate's sha256 against the logged one;
+then the referee recomputes the ten generators from the residual file (sha256 pinned) on the family named in the
+driver (not read from the certificate), checks that each listed generator times its divided guard power is a non-zero
+constant multiple of the recomputed one, that the target is the given one up to a constant, and the identity
+sum NUM * m * F_j = DEN * T coefficient by coefficient in Python integers. Tested on the workstation on all eight ray
+certificates and both point certificates (all pass, 54-97 s, 0.5 GB each), on the lane's generators of all nine
+LINES families (all match, guard powers included), and on corrupted inputs (all rejected).
+
+Command (repository root of a checkout at a commit that contains `swarm/M123/review/`; any python3 >= 3.8, no
+packages; it reads `../out/M123/LINES/TAG/TAG_D*.cert` and `../out/M123/LINES/TAG/res/full_residuals.txt`):
+
+```bash
+bash swarm/M123/review/refcheck_lines.sh 36s 0ec2a7a2802786dce00764db5123cfb540d4a24fddca159162674030b7260cd1 't^5' 3m12s 6f0b4c50c6407949318502ef5ce40619a5532b82d89f6128506ec0732aca81db 't^5' 3m7s c5ba1950aaa58ba3e6684237ac44dffabc76d657c2e3555d38185bf2f1b0c167 't^5' 1m2s d50c7dcd44060d5109921a99f6bfd3304d490fa1c8afc3f0a0b92c8d682d0ab2 't^5'
+```
+
+Resources: 2 cores, 32 GB, 3 h, `mit_preemptable` (a restart simply reruns it). Estimate: 10-25 min and 4-10 GB per
+certificate (lines have about twice the rows, twice the generator terms and 2-3 times the bits of a ray).
+
+Reading (the job's stdout):
+- `REFCHECK OK: ...` and `== TAG: refcheck exit 0` for a TAG: the identity holds exactly with the referee's own
+  generators; J_10 is empty on that whole line off t = 0, relative to M119's presentation (refereed). Please send me
+  the four `REFCHECK OK` lines, the `time ..., max rss ...` lines and the final `exit` line.
+- `SHA256 MISMATCH`: the file is not the logged certificate; nothing checked for that TAG.
+- `REFCHECK FAILED: ...` (exit 3): the certificate does not prove the line as stated; send me the message.
+- killed for time or memory: no answer; send me the last `[ .. s]` line.
+
+Later certificates (LINES 1g1, 3g2, hm72, M60gen, lineA, when they end with `CERTIFICATE OK`): the same driver with
+`TAG SHA256 TARGET` from the job's OUT row and its `target` line, e.g. `1g1 <sha256> 't^6'`, or `M60gen <sha256>
+'(3+5*t)^5*((-7)+2*t)^6*(2+11*t)^5'` (the target is matched up to a constant). The driver knows all nine families. For
+M60gen and lineA allow 64 GB and 6 h.
